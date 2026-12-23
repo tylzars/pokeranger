@@ -116,8 +116,8 @@ s32 Yakumono::func_0200231c() {
 
 s32 Yakumono::func_0200233c(s32 a) {
     Unk02092d04L *p;
-    if (UnkStruct_020e421c::mUnk_00 != 0) {
-        switch (func_020589d4(UnkStruct_020e421c::mUnk_00->mUnk_19e4, mUnk_516)) {
+    if (MapAccess::mUnk_00 != 0) {
+        switch (func_020589d4(MapAccess::mUnk_00->mUnk_19e4, mUnk_516)) {
             case 0:
                 return 4;
             case 1:
@@ -205,8 +205,8 @@ s32 Yakumono::func_02003e88(s32 a) {
 
 void Yakumono::vfunc_14() {
     Unk02040018F *b;
-    if (UnkStruct_020e421c::mUnk_00 != 0) {
-        Unk02040018F u = func_020567c4(&this->UnkStruct_020e421c::mUnk_00, vfunc_08());
+    if (MapAccess::mUnk_00 != 0) {
+        Unk02040018F u = func_020567c4(&this->MapAccess::mUnk_00, vfunc_08());
         s32 x = u.mUnk_00;
         b = (Unk02040018F *) (&u);
         s32 y = b->mUnk_04;
@@ -451,7 +451,7 @@ s32 func_02091280(Yakumono *a) {
         return 0;
     }
     if (a->mUnk_494 != 0 && a->mUnk_494->mUnk_23 == 1) {
-        r6 = (Unk02003260C *) a->UnkStruct_020e421c::mUnk_00;
+        r6 = (Unk02003260C *) a->MapAccess::mUnk_00;
         if (r6 == 0) {
             MapMgr *g = data_020f44bc;
             Vec3 *v = a->vfunc_08();
@@ -482,7 +482,7 @@ s32 func_02091280(Yakumono *a) {
             x1 = (w.x + (a->mUnk_494->mUnk_30 << 9)) / 0x1000;
             z0 = (w.z - (a->mUnk_494->mUnk_32 << 9)) / 0x1000;
             z1 = (w.z - (a->mUnk_494->mUnk_34 << 9)) / 0x1000;
-            a->mUnk_644 = func_0204fc00(a->UnkStruct_020e421c::mUnk_00, (z1 - z0 + 1) * (x1 - x0 + 1));
+            a->mUnk_644 = func_0204fc00(a->MapAccess::mUnk_00, (z1 - z0 + 1) * (x1 - x0 + 1));
             n = a->mUnk_644;
             for (j = z0; j <= z1; j++) {
                 for (k = x0; k <= x1; k++) {
@@ -499,7 +499,7 @@ s32 func_02091280(Yakumono *a) {
             for (n = a->mUnk_644; n != 0; n = n->mUnk_04) {
                 s.mUnk_00 = n->mUnk_08;
                 s.mUnk_04 = n->mUnk_0a;
-                func_02058298(&a->UnkStruct_020e423c::mUnk_00, r6, &s, n);
+                func_02058298(&a->MapColl::mUnk_00, r6, &s, n);
             }
         }
         return 1;

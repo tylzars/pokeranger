@@ -657,24 +657,6 @@ struct Unk020fd920C {
     /* 00 */ s32 mUnk_00[3];
 };
 
-struct Unk020fd920B {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 pad_01[0x3];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ u8 mUnk_14;
-    /* 15 */ u8 mUnk_15;
-    /* 16 */ u8 pad_16[0x2];
-    /* 18 */ Vec3 mUnk_18;
-    /* 24 */ Vec3 mUnk_24;
-    /* 30 */ Vec3 mUnk_30;
-    /* 3c */ s32 mUnk_3c;
-    /* 40 */ s32 mUnk_40;
-    /* 44 */ s32 mUnk_44;
-};
-
 Vec3 func_ov002_020fd94c(Unk02003260C *a, Vec3 *b, Vec3 *c);
 void func_ov002_020fdb80(Yakumono *a, Character *b);
 s32 func_ov002_020fdb88(Yakumono *a);

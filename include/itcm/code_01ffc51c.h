@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct Unk02058450E;
+struct MapColl;
 
 struct VecXz {
     /* 0 */ s32 mX;
@@ -10,5 +10,5 @@ struct VecXz {
 };
 
 extern "C" {
-s32 func_01ffc51c(void *probe, Vec3 *start, Vec3 *target);
+s32 func_01ffc51c(MapColl *probe, Vec3 *start, Vec3 *target);
 }

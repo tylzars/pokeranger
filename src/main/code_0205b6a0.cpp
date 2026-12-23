@@ -1470,7 +1470,7 @@ UnkStruct_020346f0 *func_0205bfa4(Unk02040018E *a, Vec3 *b) {
     } else {
         r->vfunc_74(*b);
     }
-    r->mUnk_2fc = 1;
+    r->mUnk_2fc.mUnk_00 = 1;
     r->mUnk_418 |= 0x80000;
     r->mUnk_470 = 0x12e0025;
     func_02002770(data_020f1884, (Unk02003260A *) r, 0x8001);
@@ -1495,7 +1495,7 @@ UnkStruct_020346f0 *func_0205bea8(Unk02040018E *a, Vec3 *b) {
     s.mUnk_10 = 0;
     s.mUnk_12 = -1;
     o = (UnkStruct_020346f0 *) new (func_020038b0(data_020f1884)) Yakumono(&s, a);
-    o->mUnk_2fc = 1;
+    o->mUnk_2fc.mUnk_00 = 1;
     o->mUnk_418 |= 0x80000;
     o->mUnk_418 |= 0x200000;
     o->mUnk_470 = 0x12e002b;

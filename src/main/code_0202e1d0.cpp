@@ -879,7 +879,7 @@ void Pokemon::vfunc_14() {
     s32 y;
     s32 z;
     s32 t;
-    if (UnkStruct_020e421c::mUnk_00 == 0) {
+    if (MapAccess::mUnk_00 == 0) {
         return;
     }
     if (mUnk_626 != 0 && mUnk_65d != 0) {
@@ -913,7 +913,7 @@ void Pokemon::vfunc_14() {
     func_020b1468(&v, x, y, z);
     w = *vfunc_08();
     func_020b1434(&v, &w);
-    Unk02040018F r = func_020567c4(&this->UnkStruct_020e421c::mUnk_00, &v);
+    Unk02040018F r = func_020567c4(&this->MapAccess::mUnk_00, &v);
     TPTarget::mUnk_18 = r.mUnk_00;
     TPTarget::mUnk_1c = r.mUnk_04;
     TPTarget::mUnk_20 = v.z;

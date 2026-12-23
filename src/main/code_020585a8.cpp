@@ -4,7 +4,7 @@
 
 #pragma thumb off
 
-s32 func_02058668(s32 a, s32 b) {
+s32 func_02058668(MapColl *a, s32 b) {
     s32 t = b - (b & -0x1000);
     u32 c;
     if (((t < 0) ? (-t) : (t)) < 0x200) {
@@ -20,7 +20,7 @@ s32 func_02058668(s32 a, s32 b) {
     return b;
 }
 
-s32 GetCellCollision(Unk02058450E *probe, Unk02058450D *cell) {
+s32 GetCellCollision(MapColl *probe, Unk02058450D *cell) {
     Unk02003260C *map = probe->mUnk_44;
     s32 collision;
     if (map != NULL) {

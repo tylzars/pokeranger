@@ -81,7 +81,7 @@ void func_01ff9620(Unk02003260A *character) {
 
 enum ProbeFlag { PROBE_FLAG_OFF, PROBE_FLAG_ON };
 
-static inline s32 GetCharacterFlowCollisionBitsAt(Unk02058450E *probe, Vec3 *point) {
+static inline s32 GetCharacterFlowCollisionBitsAt(MapColl *probe, Vec3 *point) {
     s32 bits = func_02058540(probe, point, 0x80000033);
     if ((bits & 0x80000000) == 0) {
         bits = 0;
@@ -143,19 +143,18 @@ Vec3 func_01ff91f0(Unk02003260A *character) {
         }
     }
     if ((character->mUnk_464 == 0 || (character->mUnk_418 & 0x40000) != 0) && character->mUnk_48c == 1) {
-        Unk02053e88A flowPush =
-            GetFlowPushAt((Unk02058450E *) &character->mUnk_2fc, character->vfunc_130(), character->mUnk_600);
+        Unk02053e88A flowPush = GetFlowPushAt(&character->mUnk_2fc, character->vfunc_130(), character->mUnk_600);
         push = flowPush;
         pushLength = VEC_Mag(&push);
         flowLocked = PROBE_FLAG_OFF;
         onFlow = PROBE_FLAG_OFF;
         if (pushLength > 0) {
-            if (GetCharacterFlowCollisionBitsAt((Unk02058450E *) &character->mUnk_2fc, &position) & 0x80000000) {
+            if (GetCharacterFlowCollisionBitsAt(&character->mUnk_2fc, &position) & 0x80000000) {
                 onFlow = PROBE_FLAG_ON;
             }
         }
         if (onFlow != 0) {
-            if (IsFlowLockedAt((Unk02058450E *) &character->mUnk_2fc, &position) != 0) {
+            if (IsFlowLockedAt(&character->mUnk_2fc, &position) != 0) {
                 flowLocked = PROBE_FLAG_ON;
             }
         }

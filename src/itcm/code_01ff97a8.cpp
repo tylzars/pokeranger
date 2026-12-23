@@ -129,14 +129,14 @@ extern "C" void func_01ff97a8(UnkStruct_02007bc4 *a) {
         e = f;
     }
     i = func_02058154(&a->mUnk_2fc, &q);
-    j = func_02058084((Unk02058450E *) &a->mUnk_2fc, &q);
+    j = func_02058084(&a->mUnk_2fc, &q);
     k = q.y >> 9;
     l = i - k;
     if (l > 0) {
         a->mUnk_8c |= 2;
         a->mUnk_8a = l;
         a->mUnk_507 = 1;
-        if (func_020580d0((Unk02058450E *) &a->mUnk_2fc, &q) != 0) {
+        if (func_020580d0(&a->mUnk_2fc, &q) != 0) {
             f = 1;
         }
     } else if (e != 0 && (m = j - k) > 0) {

@@ -105,7 +105,7 @@ void func_02006c08(Character *a) {
 
             case 5: {
                 Unk020b60f8 *o = GetBillboardTexture((Billboard *) ((u8 *) a + 8));
-                Unk02007048B *g = a->mUnk_30;
+                Unk02007048B *g = a->Billboard::mUnk_30;
                 u16 *d = (u16 *) (*((u32 *) (&g->mUnk_0c->mUnk_00)) + r->mUnk_01 * 32);
                 u32 j;
                 for (j = 0; j < 16; j++) {

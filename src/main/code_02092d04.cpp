@@ -98,7 +98,7 @@ void Yakumono::func_020023b8() {
             if (func_02092d04_inline(this)) {
                 if (func_02092d04_inline3(this)) {
                     if (mUnk_4f4 == 0) {
-                        if (func_020950cc(UnkStruct_020e421c::mUnk_00, mUnk_516) == 0) {
+                        if (func_020950cc(MapAccess::mUnk_00, mUnk_516) == 0) {
                             if (mUnk_518 != 0) {
                                 mUnk_518 = mUnk_518 - 1;
                             } else {
@@ -133,7 +133,7 @@ void Yakumono::func_020023b8() {
                 break;
             }
             if (mUnk_51c->mUnk_10 != 0) {
-                if (func_020020d4(&mUnk_2a0, mUnk_30) == 0) {
+                if (func_020020d4(&mUnk_2a0, Billboard::mUnk_30) == 0) {
                     break;
                 }
             }
@@ -174,7 +174,7 @@ void Yakumono::func_020023b8() {
                 s.mUnk_04.z = s.mUnk_04.z + (mUnk_520.mUnk_4c << 9);
                 s.mUnk_10 = mUnk_514;
                 s.mUnk_12 = mUnk_516;
-                r8 = ::new (func_020038b0(data_020f1884)) Yakumono(&s, UnkStruct_020e421c::mUnk_00);
+                r8 = ::new (func_020038b0(data_020f1884)) Yakumono(&s, MapAccess::mUnk_00);
                 if (mUnk_520.mUnk_1c != 0) {
                     func_02091548(r8, 1, mUnk_520.mUnk_1c);
                 }
@@ -182,7 +182,7 @@ void Yakumono::func_020023b8() {
                 func_02093704(r8, mUnk_51a);
             }
             s16 r6;
-            Unk02059db8E *r5 = UnkStruct_020e421c::mUnk_00->mUnk_19e4;
+            Unk02059db8E *r5 = MapAccess::mUnk_00->mUnk_19e4;
             if (mUnk_51c->mUnk_18 != 0) {
                 int i;
                 if (mUnk_50c == 2) {
@@ -227,7 +227,7 @@ void Yakumono::func_020023b8() {
                     v3.mUnk_28 = 1;
                     v3.mUnk_2c = 0;
                     v3.mUnk_2a = 0;
-                    v1 = (Unk02003260A *) new (func_020038b0(data_020f1884)) Pokemon(&v3, UnkStruct_020e421c::mUnk_00);
+                    v1 = (Unk02003260A *) new (func_020038b0(data_020f1884)) Pokemon(&v3, MapAccess::mUnk_00);
                     if (func_02092d04_inline(this)) {
                         ((UnkStruct_020346f0 *) v1)->func_02043b2c();
                     } else if (mUnk_5e4[i].mUnk_0a == 1) {

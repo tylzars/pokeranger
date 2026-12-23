@@ -38,24 +38,28 @@ struct FlowKind {
     /* 0a */ u8 pad_0a[2];
 };
 
-struct Unk02058450E {
+class MapColl {
+public:
+    MapColl() {}
+    MapColl(s32 a);
+
     /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 pad_01[0x7];
+    /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
+    /* 0c */ Unk02058450D mUnk_0c;
     /* 14 */ u8 mUnk_14;
     /* 15 */ u8 mUnk_15;
-    /* 16 */ u8 pad_16[2];
     /* 18 */ Vec3 mUnk_18;
     /* 24 */ Vec3 mUnk_24;
     /* 30 */ Vec3 mUnk_30;
-    /* 3c */ s32 mUnk_3c;
-    /* 40 */ s32 mUnk_40;
+    /* 3c */ Unk02058450D mUnk_3c;
     /* 44 */ Unk02003260C *mUnk_44;
-    /* 48 */ u8 pad_48[4];
+};
+
+struct Unk02058450E {
+    /* 00 */ u8 pad_00[0x4c];
     /* 4c */ s32 mUnk_4c;
     /* 50 */ FlowKind mUnk_50[1];
 };
 
-s32 GetCellTerrain(Unk02058450E *probe, Unk02058450D *cell);
+s32 GetCellTerrain(MapColl *probe, Unk02058450D *cell);

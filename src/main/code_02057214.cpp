@@ -10,7 +10,7 @@
 
 #pragma thumb off
 
-static inline s32 func_02057214_inline(Unk02058450E *probe, Vec3 *pos) {
+static inline s32 func_02057214_inline(MapColl *probe, Vec3 *pos) {
     s32 collision = func_02058540(probe, pos, 0x80000033);
     if ((collision & 0x80000000) == 0) {
         collision = 0;
@@ -152,7 +152,7 @@ s32 IsMapCellOverridden(Vec3 *pos) {
     return FALSE;
 }
 
-s32 IsAreaFreeAtCellOffset(Unk02058450E *probe, Vec3 *pos, s32 cellsX, s32 cellsZ) {
+s32 IsAreaFreeAtCellOffset(MapColl *probe, Vec3 *pos, s32 cellsX, s32 cellsZ) {
     Vec3 target;
     target.x = pos->x + (cellsX << 12);
     target.y = pos->y;
@@ -160,8 +160,7 @@ s32 IsAreaFreeAtCellOffset(Unk02058450E *probe, Vec3 *pos, s32 cellsX, s32 cells
     return func_020587c8(probe, &target);
 }
 
-s32 func_0205777c(void *p, Vec3 *b, Vec3 *c, Vec3 *d) {
-    Unk02058450E *a = (Unk02058450E *) p;
+s32 func_0205777c(MapColl *a, Vec3 *b, Vec3 *c, Vec3 *d) {
     s32 x;
     s32 z;
     Vec3 v;
@@ -298,7 +297,7 @@ found:
     return TRUE;
 }
 
-s32 func_02057738(void *a, Vec3 *b, Vec3 *c, Vec3 *d) {
+s32 func_02057738(MapColl *a, Vec3 *b, Vec3 *c, Vec3 *d) {
     if (func_020587ec(a) != 0) {
         func_020587e8(a);
     }
@@ -306,8 +305,7 @@ s32 func_02057738(void *a, Vec3 *b, Vec3 *c, Vec3 *d) {
     return FALSE;
 }
 
-s32 func_0205768c(void *p, Vec3 *b, Vec3 *c, Vec3 *d) {
-    Unk02058450E *a = (Unk02058450E *) p;
+s32 func_0205768c(MapColl *a, Vec3 *b, Vec3 *c, Vec3 *d) {
     Vec3 v = *c;
     s32 y = v.y;
     BOOL r = FALSE;
@@ -349,7 +347,7 @@ u8 GetFlowKindCentering(Unk02058450E *mapSpecial, s32 kind) {
     return mapSpecial->mUnk_50[kind].mCentering;
 }
 
-Unk02053e88A GetFlowPushAt(Unk02058450E *probe, Vec3 *pos, s32 applyAll) {
+Unk02053e88A GetFlowPushAt(MapColl *probe, Vec3 *pos, s32 applyAll) {
     Vec3 push;
     Vec3 cellPush;
     Vec3 center;
@@ -441,7 +439,7 @@ u8 GetFlowKindLock(Unk02058450E *mapSpecial, s32 kind) {
     return mapSpecial->mUnk_50[kind].mLock;
 }
 
-s32 IsFlowLockedAt(Unk02058450E *probe, Vec3 *pos) {
+s32 IsFlowLockedAt(MapColl *probe, Vec3 *pos) {
     s32 kind;
     s32 locked;
     Unk02003260C *map;

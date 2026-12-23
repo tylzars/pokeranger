@@ -34,7 +34,7 @@ s32 func_02091160(Yakumono *a) {
         return 0;
     }
     if (a->mUnk_494 != 0 && a->mUnk_494->mUnk_23 == 1 && a->mUnk_644 != 0) {
-        r = (Unk02003260C *) a->UnkStruct_020e421c::mUnk_00;
+        r = (Unk02003260C *) a->MapAccess::mUnk_00;
         if (r == 0) {
             g = data_020f44bc;
             v = a->vfunc_08();
@@ -50,9 +50,9 @@ s32 func_02091160(Yakumono *a) {
         for (p = a->mUnk_644; p != 0; p = p->mUnk_04) {
             t.mUnk_00 = p->mUnk_08;
             t.mUnk_04 = p->mUnk_0a;
-            func_02058244(&a->UnkStruct_020e423c::mUnk_00, r, &t, p);
+            func_02058244(&a->MapColl::mUnk_00, r, &t, p);
         }
-        func_0204fbb4((Map *) a->UnkStruct_020e421c::mUnk_00, (Unk020519ccI *) a->mUnk_644);
+        func_0204fbb4((Map *) a->MapAccess::mUnk_00, (Unk020519ccI *) a->mUnk_644);
         a->mUnk_644 = 0;
         return 1;
     }

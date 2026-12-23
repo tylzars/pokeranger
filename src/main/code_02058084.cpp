@@ -9,7 +9,7 @@
 
 #pragma thumb off
 
-static inline s32 func_02058108_inline(Unk02058450E *probe, u32 terrain) {
+static inline s32 func_02058108_inline(MapColl *probe, u32 terrain) {
     if (probe->mUnk_44 != NULL) {
         return func_0205017c(probe->mUnk_44, terrain);
     }
@@ -19,8 +19,7 @@ static inline s32 func_02058108_inline(Unk02058450E *probe, u32 terrain) {
     return func_0205017c(data_020f44bc->mUnk_6f2c, terrain);
 }
 
-s32 func_020583fc(void *p, Vec3 *b) {
-    Unk02058450E *a = (Unk02058450E *) p;
+s32 func_020583fc(MapColl *a, Vec3 *b) {
     if (a->mUnk_44 != NULL) {
         Unk02058450D d;
         Unk02058450D v;
@@ -31,7 +30,7 @@ s32 func_020583fc(void *p, Vec3 *b) {
     return func_02057c68(b);
 }
 
-s32 func_020583e8(void *a, Vec3 *b, s32 c) {
+s32 func_020583e8(MapColl *a, Vec3 *b, s32 c) {
     return c & func_020583fc(a, b);
 }
 
@@ -41,8 +40,7 @@ static inline Unk02058450D func_02058360_inline(Unk02003260C *map, Vec3 *pos) {
     return cell;
 }
 
-s32 func_02058360(void *p, Vec3 *b) {
-    Unk02058450E *a = (Unk02058450E *) p;
+s32 func_02058360(MapColl *a, Vec3 *b) {
     if (a->mUnk_44 != NULL) {
         Unk02058450D d = func_02058360_inline(a->mUnk_44, b);
         Unk02058450M *m;
@@ -107,8 +105,7 @@ s32 func_02058244(void *probe, Unk02003260C *map, Unk02058450D *cell, Unk0204fc0
     return FALSE;
 }
 
-s32 func_02058154(void *probeArg, Vec3 *pos) {
-    Unk02058450E *probe = (Unk02058450E *) probeArg;
+s32 func_02058154(MapColl *probe, Vec3 *pos) {
     s32 maxHeight;
     s32 height = 0;
     u32 terrain = func_020583fc(probe, pos);
@@ -142,12 +139,12 @@ s32 func_02058154(void *probeArg, Vec3 *pos) {
     return height;
 }
 
-s32 GetProbeTerrainHeight(Unk02058450E *probe, Vec3 *pos) {
+s32 GetProbeTerrainHeight(MapColl *probe, Vec3 *pos) {
     u32 terrain = func_020583fc(probe, pos);
     return func_02058108_inline(probe, terrain);
 }
 
-s32 func_020580d0(Unk02058450E *probe, Vec3 *pos) {
+s32 func_020580d0(MapColl *probe, Vec3 *pos) {
     s32 height = GetProbeTerrainHeight(probe, pos);
     if (height == 0) {
         return FALSE;
@@ -155,7 +152,7 @@ s32 func_020580d0(Unk02058450E *probe, Vec3 *pos) {
     return height == func_02058154(probe, pos);
 }
 
-s32 func_02058084(Unk02058450E *probe, Vec3 *pos) {
+s32 func_02058084(MapColl *probe, Vec3 *pos) {
     u32 terrain = func_020583fc(probe, pos);
     if (probe->mUnk_44 != NULL) {
         return func_02050110(probe->mUnk_44, terrain);

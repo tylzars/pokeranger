@@ -127,7 +127,7 @@ s32 Character::func_020024ec() {
     return mUnk_41e;
 }
 
-void Character::func_020024e8() {}
+void Character::func_020024e8(s32 a) {}
 
 void Character::func_020024e4() {}
 
@@ -137,7 +137,7 @@ s32 Character::func_020024dc() {
     return 1;
 }
 
-s32 Character::func_020024d8() {
+s32 Character::func_020024d8(Vec3 *a) {
     return 0;
 }
 
@@ -153,7 +153,7 @@ s32 Character::func_020024cc() {
     return 0;
 }
 
-s32 Character::func_020024c8() {
+s32 Character::func_020024c8(Character *a) {
     return 0;
 }
 
@@ -165,7 +165,7 @@ s32 Character::func_020024c0() {
     return 0;
 }
 
-s32 Character::func_020024bc() {
+s32 Character::func_020024bc(s32 a) {
     return 0;
 }
 

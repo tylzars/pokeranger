@@ -470,20 +470,6 @@ struct Unk0201233cB {
     /* 0x04 */ s32 mUnk_04;
 };
 
-struct Unk0201233cA {
-    /* 0x00 */ u8 mUnk_00;
-    /* 0x04 */ s32 mUnk_04;
-    /* 0x08 */ s32 mUnk_08;
-    /* 0x0c */ Unk0201233cB mUnk_0c;
-    /* 0x14 */ u8 mUnk_14;
-    /* 0x15 */ u8 mUnk_15;
-    /* 0x18 */ Vec3 mUnk_18;
-    /* 0x24 */ Vec3 mUnk_24;
-    /* 0x30 */ Vec3 mUnk_30;
-    /* 0x3c */ Unk0201233cB mUnk_3c;
-    /* 0x44 */ s32 mUnk_44;
-};
-
 struct Unk02003260A {
     virtual void vfunc_00();
     virtual void vfunc_04();
@@ -601,7 +587,7 @@ struct Unk02003260A {
     /* 0x2bf */ u8 mUnk_2bf;
     /* 0x2c0 */ u8 mUnk_2c0[0x38];
     /* 0x2f8 */ Unk02040018E *mUnk_2f8;
-    /* 0x2fc */ Unk0201233cA mUnk_2fc;
+    /* 0x2fc */ MapColl mUnk_2fc;
     /* 0x344 */ u32 mUnk_344;
     /* 0x348 */ u8 mUnk_348[0x8];
     /* 0x350 */ u8 mUnk_350;

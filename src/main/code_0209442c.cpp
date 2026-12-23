@@ -353,12 +353,12 @@ Yakumono::~Yakumono() {
 }
 
 s32 Yakumono::func_020043f4(Vec3 *a, s32 b) {
-    if (UnkStruct_020e421c::mUnk_00 != 0) {
+    if (MapAccess::mUnk_00 != 0) {
         if (mUnk_498 != 0) {
             Vec3 v = *a;
             v.x += mUnk_498->mUnk_1b << 9;
             v.z -= mUnk_498->mUnk_1c << 9;
-            return func_0204fe90((Unk0204fe90 *) UnkStruct_020e421c::mUnk_00, &v, mUnk_498->mUnk_19, mUnk_498->mUnk_1a);
+            return func_0204fe90((Unk0204fe90 *) MapAccess::mUnk_00, &v, mUnk_498->mUnk_19, mUnk_498->mUnk_1a);
         }
         return Character::func_020043f4(a, 0x9470);
     }

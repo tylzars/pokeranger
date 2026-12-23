@@ -191,7 +191,7 @@ void func_02093ec8(Yakumono *a) {
     s32 k;
     r9 = 0;
     if (a->mUnk_516 != -1) {
-        void *s = a->UnkStruct_020e421c::mUnk_00;
+        void *s = a->MapAccess::mUnk_00;
         if (s == 0) {
             s = func_02093ec8_inline(a);
         }
@@ -234,9 +234,9 @@ void func_02093ec8(Yakumono *a) {
                 }
                 if (a->mUnk_5e4[i].mUnk_00 != 0) {
                     Unk020f398cC *f = data_020f398c->mUnk_00[a->mUnk_5e4[i].mUnk_00].mUnk_00;
-                    if (a->UnkStruct_020e421c::mUnk_00 != 0) {
+                    if (a->MapAccess::mUnk_00 != 0) {
                         u16 x = f->mUnk_22;
-                        u8 *g = a->UnkStruct_020e421c::mUnk_00->mUnk_1a38;
+                        u8 *g = a->MapAccess::mUnk_00->mUnk_1a38;
                         if (g != 0) {
                             g[x] &= 1;
                         }
@@ -380,7 +380,7 @@ void func_02093818(Yakumono *a) {
             Billboard *p = a->mUnk_5c4[i];
             if (p != 0) {
                 func_01ff8b04(p);
-                if (func_020020d4(&p->mUnk_2a0, p->mUnk_30) != 0) {
+                if (func_020020d4(&p->mUnk_2a0, p->Billboard::mUnk_30) != 0) {
                     Vec3 v = *a->vfunc_08();
                     v.x += func_02093a2c_inline(&data_020f44bc->mUnk_04, 0x3fff) - 0x1fff;
                     v.z += func_02093a2c_inline(&data_020f44bc->mUnk_04, 0x3fff) - 0x1fff;
@@ -388,7 +388,7 @@ void func_02093818(Yakumono *a) {
                 }
             }
         }
-        if (func_020020d4(&a->mUnk_2a0, a->mUnk_30) != 0) {
+        if (func_020020d4(&a->mUnk_2a0, a->Billboard::mUnk_30) != 0) {
             a->mUnk_5b8 = func_02093a2c_inline(&data_020f44bc->mUnk_04, 0x3fff) - 0x1fff;
             a->mUnk_5bc = func_02093a2c_inline(&data_020f44bc->mUnk_04, 0x3fff) - 0x1fff;
         }
@@ -437,7 +437,7 @@ void func_02093698(Yakumono *a, s32 b) {
 enum Unk020935ecA { Unk020935ecA_0 = 10000 };
 
 void func_020935ec(Yakumono *a) {
-    Unk02040018F q = func_020567c4(&a->UnkStruct_020e421c::mUnk_00, a->vfunc_08());
+    Unk02040018F q = func_020567c4(&a->MapAccess::mUnk_00, a->vfunc_08());
     s32 x = q.mUnk_00 - 128;
     s32 y;
     if (x < 0) {

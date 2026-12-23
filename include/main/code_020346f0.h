@@ -3,6 +3,7 @@
 #include "main/code_02067cf4.h"
 
 #include "types.h"
+#include "main/code_02058450.h"
 #include "main/code_0201e754.h"
 #include "main/code_0206549c.h"
 #include "main/code_02003260.h"
@@ -480,10 +481,7 @@ public:
     /* 2bf */ u8 mUnk_2bf;
     /* 2c0 */ u8 mUnk_2c0[0x38];
     /* 2f8 */ struct Unk02040018E *mUnk_2f8;
-    /* 2fc */ u8 mUnk_2fc;
-    /* 2fd */ u8 pad_2fd[0xb];
-    /* 308 */ s32 mUnk_308;
-    /* 30c */ u8 mUnk_30c[0x38];
+    /* 2fc */ MapColl mUnk_2fc;
     /* 344 */ Unk02045a44B mUnk_344;
     /* 354 */ s32 mUnk_354;
     /* 358 */ s32 mUnk_358;

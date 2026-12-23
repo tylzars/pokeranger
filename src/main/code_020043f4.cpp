@@ -104,7 +104,7 @@ s32 func_0200446c(Character *a) {
 }
 
 s32 Character::func_020043f4(Vec3 *a, s32 b) {
-    if (UnkStruct_020e421c::mUnk_00 != 0) {
+    if (MapAccess::mUnk_00 != 0) {
         Vec3 v = *a;
         Vec3 p;
         Vec3 q;
@@ -123,7 +123,7 @@ s32 Character::func_020043f4(Vec3 *a, s32 b) {
             q.y = v.y;
             q.z = v.z - 0x3000;
         }
-        if (func_0204fe18((Unk0204fe90 *) UnkStruct_020e421c::mUnk_00, &p, &q) == 0) {
+        if (func_0204fe18((Unk0204fe90 *) MapAccess::mUnk_00, &p, &q) == 0) {
             return 0;
         }
     }

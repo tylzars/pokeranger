@@ -70,7 +70,7 @@ s32 func_0200405c(Character *a) {
     if ((a->TPTarget::mUnk_0c & 1) > 0) {
         p = func_0200405c_inline(a);
     } else {
-        p = func_020567c4(&a->UnkStruct_020e421c::mUnk_00, a->vfunc_08());
+        p = func_020567c4(&a->MapAccess::mUnk_00, a->vfunc_08());
     }
     if (a->TPTarget::mUnk_10 == 0) {
         b = *(s32 *) &a->TPTarget::mUnk_24;

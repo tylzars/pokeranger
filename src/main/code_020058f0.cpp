@@ -36,7 +36,7 @@ inline TPTargetCharacter::TPTargetCharacter() {
     mUnk_28 = 0;
 }
 
-Character::Character(Unk02040018E *b) : CollCommon(0, (s32) this), UnkStruct_020e421c(b) {
+Character::Character(Unk02040018E *b) : CollCommon(0, (s32) this), MapAccess(b), MapColl(0x1000) {
     mUnk_37c = 0;
     mUnk_380 = 0;
     mUnk_3cc = 0;

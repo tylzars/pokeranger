@@ -237,8 +237,8 @@ void Item::func_020023b8() {
     Vec3 *p;
     s32 e;
     s32 t;
-    if (mUnk_4a3 == 0 && UnkStruct_020e421c::mUnk_00 != 0) {
-        if (UnkStruct_020e421c::mUnk_00->mUnk_1a2d != 0) {
+    if (mUnk_4a3 == 0 && MapAccess::mUnk_00 != 0) {
+        if (MapAccess::mUnk_00->mUnk_1a2d != 0) {
             mUnk_07 &= ~1;
         } else {
             t = func_020b024c(this) > 0 ? 1 : 0;
@@ -353,7 +353,7 @@ void Item::func_0200455c() {
     if (mUnk_494 != 0 && mUnk_494->mUnk_12 == 1) {
         c = mUnk_410;
         n = mUnk_412;
-        if (mUnk_4a2 != 0 && (UnkStruct_020e421c::mUnk_00 != 0 ? UnkStruct_020e421c::mUnk_00->mUnk_1a2d : 0) == 0) {
+        if (mUnk_4a2 != 0 && (MapAccess::mUnk_00 != 0 ? MapAccess::mUnk_00->mUnk_1a2d : 0) == 0) {
             q = mUnk_480;
             t = q->mUnk_0006;
             d = (t << 14) / (t + n);
@@ -442,8 +442,8 @@ s32 Item::func_02003e88(s32 a) {
 }
 
 void Item::vfunc_14() {
-    if (UnkStruct_020e421c::mUnk_00 != 0) {
-        Unk02040018F t = func_020567c4(&this->UnkStruct_020e421c::mUnk_00, vfunc_08());
+    if (MapAccess::mUnk_00 != 0) {
+        Unk02040018F t = func_020567c4(&this->MapAccess::mUnk_00, vfunc_08());
         TPTarget::mUnk_18 = t.mUnk_00;
         TPTarget::mUnk_1c = t.mUnk_04;
         TPTarget::mUnk_20 = vfunc_08()->z;

@@ -4,7 +4,7 @@
 
 #pragma thumb off
 
-s32 GetCellTerrain(Unk02058450E *probe, Unk02058450D *cell) {
+s32 GetCellTerrain(MapColl *probe, Unk02058450D *cell) {
     Unk02003260C *map = probe->mUnk_44;
     s32 terrain;
     if (map != NULL) {

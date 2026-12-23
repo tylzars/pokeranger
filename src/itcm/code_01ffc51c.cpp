@@ -33,7 +33,7 @@
 
 #pragma thumb off
 
-static inline void ClampCellToMap(Unk02058450E *probe, s32 *x, s32 *z) {
+static inline void ClampCellToMap(MapColl *probe, s32 *x, s32 *z) {
     Unk02058450M *header = probe->mUnk_44->mUnk_354;
     if (header != NULL) {
         if (*x < 0) {
@@ -49,7 +49,7 @@ static inline void ClampCellToMap(Unk02058450E *probe, s32 *x, s32 *z) {
     }
 }
 
-static inline Unk02058450D *GetProbeCellAttr(Unk02058450E *probe, s32 x, s32 z) {
+static inline Unk02058450D *GetProbeCellAttr(MapColl *probe, s32 x, s32 z) {
     Unk02003260C *map = probe->mUnk_44;
     Unk02058450M *header = map->mUnk_354;
     if (header != NULL && x >= 0 && x < header->mUnk_04 && z >= 0 && z < header->mUnk_08) {
@@ -152,8 +152,7 @@ static inline void SubtractCopyFromVec(Vec3 *target, Vec3 *source) {
     func_020b141c(target, &copy);
 }
 
-extern "C" s32 func_01ffc51c(void *probeArg, Vec3 *start, Vec3 *target) {
-    Unk02058450E *probe = (Unk02058450E *) probeArg;
+extern "C" s32 func_01ffc51c(MapColl *probe, Vec3 *start, Vec3 *target) {
     Vec3 delta;
     VecXz startLocal;
     VecXz move;
@@ -176,8 +175,8 @@ extern "C" s32 func_01ffc51c(void *probeArg, Vec3 *start, Vec3 *target) {
     func_020b126c(&delta);
     probe->mUnk_14 = FALSE;
     probe->mUnk_15 = FALSE;
-    probe->mUnk_3c = 0;
-    probe->mUnk_40 = 0;
+    probe->mUnk_3c.mUnk_00 = 0;
+    probe->mUnk_3c.mUnk_04 = 0;
     if (probe->mUnk_00 != 0) {
         return FALSE;
     }
@@ -671,8 +670,8 @@ extern "C" s32 func_01ffc51c(void *probeArg, Vec3 *start, Vec3 *target) {
         hitCol = stopPos.x >> 12;
         hitRow = stopPos.z >> 12;
         hitAttr = GetProbeCellAttr(probe, hitCol, hitRow);
-        probe->mUnk_3c = hitAttr->mUnk_00;
-        probe->mUnk_40 = hitAttr->mUnk_04;
+        probe->mUnk_3c.mUnk_00 = hitAttr->mUnk_00;
+        probe->mUnk_3c.mUnk_04 = hitAttr->mUnk_04;
         probe->mUnk_14 = TRUE;
     } else {
         if ((moveOctant == MOVE_DIR_NEG_X && bestKind == WALL_HIT_EDGE_MAX_X) ||
@@ -772,8 +771,8 @@ extern "C" s32 func_01ffc51c(void *probeArg, Vec3 *start, Vec3 *target) {
         probe->mUnk_30.y = start->y;
         probe->mUnk_30.z = origin.z + (slideZ >> 6);
         hitAttr = GetProbeCellAttr(probe, hitCol, hitRow);
-        probe->mUnk_3c = hitAttr->mUnk_00;
-        probe->mUnk_40 = hitAttr->mUnk_04;
+        probe->mUnk_3c.mUnk_00 = hitAttr->mUnk_00;
+        probe->mUnk_3c.mUnk_04 = hitAttr->mUnk_04;
         probe->mUnk_14 = TRUE;
     }
     return TRUE;

@@ -24,48 +24,33 @@ void func_020025a0(CharacterMgr *a);
 s32 func_0200253c();
 s32 func_02002538();
 
-class UnkStruct_020e421c {
+class MapAccess {
 public:
-    UnkStruct_020e421c(Unk02040018E *a) {
+    MapAccess(Unk02040018E *a) {
         mUnk_00 = a;
     }
 
     /* 00 */ Unk02040018E *mUnk_00;
 };
 
-class UnkStruct_020e423c {
-public:
-    UnkStruct_020e423c() {
-        mUnk_00 = 0;
-        mUnk_44 = 0;
-        mUnk_04 = 0x1000;
-        mUnk_08 = func_02058668((s32) this, 0x1000);
-        mUnk_0c = 6;
-        mUnk_10 = 0;
-        mUnk_14 = 0;
-        mUnk_15 = 0;
-        mUnk_3c = 0;
-        mUnk_40 = 0;
-    }
-
-    /* 00 */ u8 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ u8 mUnk_14;
-    /* 15 */ u8 mUnk_15;
-    /* 16 */ u8 pad_16[0x26];
-    /* 3c */ s32 mUnk_3c;
-    /* 40 */ s32 mUnk_40;
-    /* 44 */ s32 mUnk_44;
-};
+inline MapColl::MapColl(s32 a) {
+    mUnk_00 = 0;
+    mUnk_44 = 0;
+    mUnk_04 = a;
+    mUnk_08 = func_02058668(this, a);
+    mUnk_0c.mUnk_00 = 6;
+    mUnk_0c.mUnk_04 = 0;
+    mUnk_14 = 0;
+    mUnk_15 = 0;
+    mUnk_3c.mUnk_00 = 0;
+    mUnk_3c.mUnk_04 = 0;
+}
 
 class Character : public CharacterHandleKey,
                   public Billboard,
                   public CollCommon,
-                  public UnkStruct_020e421c,
-                  public UnkStruct_020e423c,
+                  public MapAccess,
+                  public MapColl,
                   public TPTargetCharacter {
 public:
     static void operator delete(void *a) {}
@@ -156,18 +141,18 @@ public:
     virtual void func_020024b0();
     virtual s32 func_020024b4(s32 a);
     virtual s32 func_020024b8(s32 a, s32 b);
-    virtual s32 func_020024bc();
+    virtual s32 func_020024bc(s32 a);
     virtual s32 func_020024c0();
     virtual s32 func_020024c4(s32 a);
-    virtual s32 func_020024c8();
+    virtual s32 func_020024c8(Character *a);
     virtual s32 func_020024cc();
     virtual s32 func_020024d0(s32 a);
     virtual s32 func_020024d4();
-    virtual s32 func_020024d8();
+    virtual s32 func_020024d8(Vec3 *a);
     virtual s32 func_020024dc();
     virtual void func_020024e0(s32 a);
     virtual void func_020024e4();
-    virtual void func_020024e8();
+    virtual void func_020024e8(s32 a);
     virtual s32 func_020024ec();
     virtual void func_020024f8(s32 a);
     virtual Vec3 func_02002504(s32 a);

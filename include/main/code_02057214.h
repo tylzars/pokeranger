@@ -15,18 +15,18 @@ struct Unk02057214B {
     /* 48 */ s32 mBaseFlowSpeed;
 };
 
-s32 IsFlowLockedAt(Unk02058450E *probe, Vec3 *pos);
+s32 IsFlowLockedAt(MapColl *probe, Vec3 *pos);
 u8 GetFlowKindLock(Unk02058450E *mapSpecial, s32 kind);
-Unk02053e88A GetFlowPushAt(Unk02058450E *probe, Vec3 *pos, s32 applyAll);
+Unk02053e88A GetFlowPushAt(MapColl *probe, Vec3 *pos, s32 applyAll);
 u8 GetFlowKindCentering(Unk02058450E *mapSpecial, s32 kind);
 s32 GetFlowKindSpeed(Unk02058450E *mapSpecial, s32 kind);
 s32 GetFlowKindMode(Unk02058450E *mapSpecial, s32 kind);
 Vec3 GetBaseFlowVelocity(Unk02057214B *mapSpecial);
 s32 GetBaseFlowMode(Unk02058450E *mapSpecial);
-s32 func_0205768c(void *a, Vec3 *b, Vec3 *c, Vec3 *d);
-s32 func_02057738(void *a, Vec3 *b, Vec3 *c, Vec3 *d);
-s32 func_0205777c(void *a, Vec3 *b, Vec3 *c, Vec3 *d);
-s32 IsAreaFreeAtCellOffset(Unk02058450E *probe, Vec3 *pos, s32 cellsX, s32 cellsZ);
+s32 func_0205768c(MapColl *a, Vec3 *b, Vec3 *c, Vec3 *d);
+s32 func_02057738(MapColl *a, Vec3 *b, Vec3 *c, Vec3 *d);
+s32 func_0205777c(MapColl *a, Vec3 *b, Vec3 *c, Vec3 *d);
+s32 IsAreaFreeAtCellOffset(MapColl *probe, Vec3 *pos, s32 cellsX, s32 cellsZ);
 s32 IsMapCellOverridden(Vec3 *pos);
 s32 func_02057c68(Vec3 *a);
 s32 func_02057d9c(Vec3 *pos, s32 mask);

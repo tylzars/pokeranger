@@ -28,8 +28,7 @@ static inline s32 GetBgCellTiles(const Unk02096248C *info) {
     return info->mUnk_28;
 }
 
-extern "C" Unk01ffc46cA func_01ffc46c(void *probeArg) {
-    Unk02058450E *probe = (Unk02058450E *) probeArg;
+extern "C" Unk01ffc46cA func_01ffc46c(MapColl *probe) {
     Vec3 normal;
     s32 length;
     s32 scale;
@@ -84,7 +83,7 @@ static inline Vec3 GetProbeMapOrigin(Unk02003260C *map) {
     return map->mUnk_19ec;
 }
 
-extern "C" s32 IsProbeFreeAt(Unk02058450E *probe, Vec3 *position, s32 radius) {
+extern "C" s32 IsProbeFreeAt(MapColl *probe, Vec3 *position, s32 radius) {
     s32 localPos[2];
     s32 cell[2];
     Unk02003260C *map = probe->mUnk_44;
@@ -147,8 +146,7 @@ extern "C" s32 IsProbeFreeAt(Unk02058450E *probe, Vec3 *position, s32 radius) {
     return TRUE;
 }
 
-extern "C" s32 func_01ffbe68(void *probeArg, Vec3 *start, Vec3 *target, Vec3 *result) {
-    Unk02058450E *probe = (Unk02058450E *) probeArg;
+extern "C" s32 func_01ffbe68(MapColl *probe, Vec3 *start, Vec3 *target, Vec3 *result) {
     Vec3 from = *start;
     Vec3 wanted;
     Vec3 normal;
@@ -253,8 +251,7 @@ extern "C" s32 func_01ffbe68(void *probeArg, Vec3 *start, Vec3 *target, Vec3 *re
     return hit;
 }
 
-extern "C" s32 func_01ffbab0(void *probeArg, Vec3 *start, Vec3 *target, Vec3 *result) {
-    Unk02058450E *probe = (Unk02058450E *) probeArg;
+extern "C" s32 func_01ffbab0(MapColl *probe, Vec3 *start, Vec3 *target, Vec3 *result) {
     Vec3 from = *start;
     Vec3 wanted;
     Vec3 normal;

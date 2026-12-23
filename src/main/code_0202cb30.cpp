@@ -131,13 +131,13 @@ template <class T> inline HSN::ObjLink<T>::~ObjLink() {
 }
 
 HSN::ObjLink<Pokemon> *data_020f3998;
-HSN::ObjLink<Pokemon> *data_020f3994;
 s32 data_020f3990;
+HSN::ObjLink<Pokemon> *data_020f3994;
 
 #pragma thumb on
 
-static char data_020e6584[] = "flyObjDesc";
 static char data_020e6590[] = "runObjDesc";
+static char data_020e6584[] = "flyObjDesc";
 static char data_020e659c[] = "walkObjDesc";
 static char data_020e65a8[] = "hoverObjDesc";
 static char data_020e65b8[] = "standObjDesc";

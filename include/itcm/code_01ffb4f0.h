@@ -15,8 +15,8 @@ extern Unk020c1404 gBg3Matrix;
 extern "C" {
 void AdvanceMapBgScroll(MapBg *mapBg);
 void func_01ffb8b4(MapBg *mapBg);
-BOOL IsProbeFreeAt(Unk02058450E *probe, Vec3 *position, s32 radius);
-Unk01ffc46cA func_01ffc46c(void *a);
-s32 func_01ffbab0(void *probe, Vec3 *start, Vec3 *target, Vec3 *result);
-s32 func_01ffbe68(void *probe, Vec3 *start, Vec3 *target, Vec3 *result);
+BOOL IsProbeFreeAt(MapColl *probe, Vec3 *position, s32 radius);
+Unk01ffc46cA func_01ffc46c(MapColl *a);
+s32 func_01ffbab0(MapColl *probe, Vec3 *start, Vec3 *target, Vec3 *result);
+s32 func_01ffbe68(MapColl *probe, Vec3 *start, Vec3 *target, Vec3 *result);
 }
