@@ -9,17 +9,17 @@
 #pragma thumb on
 
 void Pokemon::RemoveFromPlay() {
-    mCharacterFlags &= ~0x10;
+    mCharacterFlags &= ~CHARACTER_FLAG_IN_PLAY;
     SetState(POKEMON_STATE_OUT_OF_PLAY);
-    mCharacterFlags |= 4;
+    mCharacterFlags |= CHARACTER_FLAG_DELETE_REQUESTED;
 }
 
 int Pokemon::PickOtherInSightState() {
     Pokemon *best = NULL;
     s32 bestDistance = 0x7fffffff;
     for (Pokemon *other = mList->mFirst; other != NULL; other = other->mNext) {
-        if (other != this && (other->mCharacterFlags & 0x10) && other->mKind == 2 && other->mHiddenInObject == 0 &&
-            other->mTransformed == 0) {
+        if (other != this && (other->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) && other->mKind == 2 &&
+            other->mHiddenInObject == 0 && other->mTransformed == 0) {
             if (GetCharacterId() != other->GetCharacterId()) {
                 Vec3 *ownPos = GetPosition();
                 Vec3 *otherPos = other->GetPosition();

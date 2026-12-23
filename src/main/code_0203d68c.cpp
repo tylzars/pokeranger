@@ -43,7 +43,7 @@ void Pokemon::SpawnOrbitEffects() {
 }
 
 void Pokemon::UpdateMoveEffects(Vec3 *velocity) {
-    if (mCharacterFlags & 0x10) {
+    if (mCharacterFlags & CHARACTER_FLAG_IN_PLAY) {
         UpdateOrbitEffects();
         if (mSlowed != 0 && (mUpdateFrames & 31) == 0) {
             SpawnSlowedEffect();
@@ -149,7 +149,7 @@ void Pokemon::UpdateTerrainAndKindEffects(Vec3 *velocity) {
         if (mAnimation == 12) {
             s32 depth = -GetPosition()->y << 7 >> 16;
             mClipHeight = depth;
-            mDrawFlags |= 2;
+            mDrawFlags |= BILLBOARD_FLAG_CLIPPED;
             if (depth >= -96 && (mUpdateFrames & 15) == 0) {
                 s32 posX = GetPosition()->x;
                 s32 posZ = GetPosition()->z + 0x1000;
@@ -164,7 +164,7 @@ void Pokemon::UpdateTerrainAndKindEffects(Vec3 *velocity) {
                 SpawnEffectPairAt(&rightPos);
             }
         } else {
-            mDrawFlags &= ~2;
+            mDrawFlags &= ~BILLBOARD_FLAG_CLIPPED;
         }
     }
 }
@@ -263,7 +263,7 @@ void Pokemon::UpdateShadowAlpha() {
         s32 height = GetPosition()->y;
         if (mMoveKind == 20) {
             height = 0;
-        } else if (mPokemonFlags & 0x80) {
+        } else if (mPokemonFlags & POKEMON_FLAG_REVEAL_FALL_ATTACK) {
             height = 0;
         }
         s32 alpha = 32 - (height >> 31);
@@ -286,25 +286,25 @@ void Pokemon::UpdateClipAndShadow(int onClipTerrain) {
     if (hidden != 0 || onClipTerrain != 0) {
         // A hidden one vanishes; on covering terrain some species are cut off at its height and others vanish too.
         if (hidden != 0) {
-            mDrawFlags |= 1;
+            mDrawFlags |= BILLBOARD_FLAG_HIDDEN;
         } else if (mRecord->mClipsAtTerrainHeight == 1) {
             s32 terrainHeight = GetRampedTerrainHeight(*this, GetPosition());
             s32 clipHeight = terrainHeight - (GetPosition()->y >> 9);
             if (clipHeight > 0) {
                 mClipHeight = clipHeight;
-                mDrawFlags |= 2;
+                mDrawFlags |= BILLBOARD_FLAG_CLIPPED;
             } else {
-                mDrawFlags &= ~2;
+                mDrawFlags &= ~BILLBOARD_FLAG_CLIPPED;
             }
-            mDrawFlags &= ~1;
+            mDrawFlags &= ~BILLBOARD_FLAG_HIDDEN;
         } else {
-            mDrawFlags |= 1;
+            mDrawFlags |= BILLBOARD_FLAG_HIDDEN;
             mHiddenByTerrain = 1;
         }
         mShadow.mHidden = 1;
     } else {
-        mDrawFlags &= ~2;
-        mDrawFlags &= ~1;
+        mDrawFlags &= ~BILLBOARD_FLAG_CLIPPED;
+        mDrawFlags &= ~BILLBOARD_FLAG_HIDDEN;
         u32 state = mState;
         if (state == POKEMON_STATE_WARP || state == POKEMON_STATE_SPAWN_PAIR || state == POKEMON_STATE_HIDDEN_RUN) {
             mShadow.mHidden = 1;
@@ -312,7 +312,7 @@ void Pokemon::UpdateClipAndShadow(int onClipTerrain) {
             mShadow.mHidden = 0;
         }
     }
-    if (mDrawFlags & 2) {
+    if (mDrawFlags & BILLBOARD_FLAG_CLIPPED) {
         if (IsEffectAlive(&mClipEffect) == 0) {
             SpawnEffectBelow(&mClipEffect);
         }
@@ -335,10 +335,10 @@ void Pokemon::UpdateClipAndShadow(int onClipTerrain) {
 
 void Pokemon::UpdateHiddenGroundEffect() {
     if (mHidden != 0) {
-        mDrawFlags |= 1;
+        mDrawFlags |= BILLBOARD_FLAG_HIDDEN;
         mShadow.mHidden = 1;
     } else {
-        mDrawFlags &= ~1;
+        mDrawFlags &= ~BILLBOARD_FLAG_HIDDEN;
         if (mMoveKind != 28) {
             mShadow.mHidden = 0;
         }

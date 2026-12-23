@@ -1343,7 +1343,7 @@ Player *SpawnMemberCharacter(PartyMember *member, Map *map) {
             character->EnterOutOfPlayState();
         }
         if (member->mData.mNotRemovable != 0) {
-            character->mCharacterFlags |= 0x01000000;
+            character->mCharacterFlags |= CHARACTER_FLAG_NOT_REMOVABLE;
         }
     }
     SetCharacterHandle(&member->mCharacter, character);
@@ -1385,7 +1385,7 @@ void SaveMemberState(PartyMember *member) {
                 member->mData.mRecord.mPokemon.mPosition.mVec.z = position->z;
                 member->mData.mRecord.mPokemon.mHeading = character->GetHeading();
                 member->mData.mRecord.mPokemon.mPokemonFlags = ((Pokemon *) character)->mPokemonFlags;
-                member->mData.mNotRemovable = (character->mCharacterFlags & 0x01000000) != 0 ? 1 : 0;
+                member->mData.mNotRemovable = (character->mCharacterFlags & CHARACTER_FLAG_NOT_REMOVABLE) != 0 ? 1 : 0;
             }
             member->mTalkScriptId = character->mTalkScriptId;
             member->mSpawnCharacterId = character->mSpawnCharacterId;
@@ -1701,7 +1701,7 @@ BOOL IsRemovableCharacter(Party *party, Character *character) {
     }
     if (character->GetCharacterKind() == 4) {
         PokemonDataTable *pokemonDataTable;
-        if (character->mCharacterFlags & 0x01000000) {
+        if (character->mCharacterFlags & CHARACTER_FLAG_NOT_REMOVABLE) {
             return FALSE;
         }
         pokemonDataTable = gPokemonDataTable;
@@ -1726,9 +1726,9 @@ void SetMemberRemovable(Party *party, s32 index, s32 removable) {
         character = party->mMembers[index].mCharacter.GetCharacter();
         if (character != NULL) {
             if (isExcluded) {
-                character->mCharacterFlags |= 0x01000000;
+                character->mCharacterFlags |= CHARACTER_FLAG_NOT_REMOVABLE;
             } else {
-                character->mCharacterFlags &= 0xfeffffff;
+                character->mCharacterFlags &= ~CHARACTER_FLAG_NOT_REMOVABLE;
             }
         }
     }

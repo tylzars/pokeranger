@@ -16,7 +16,7 @@
 #pragma thumb on
 
 BOOL Pokemon::IsHiddenOutOfPlay() {
-    if ((mPokemonFlags & 0x200) != 0) {
+    if ((mPokemonFlags & POKEMON_FLAG_HIDDEN_OUT_OF_PLAY) != 0) {
         return TRUE;
     }
     return FALSE;
@@ -48,7 +48,7 @@ BOOL Character::TryStartTalkOrScript(s32 playerIndex) {
     Map *map;
     MapSpawnMgr *spawns;
     s32 mapScript;
-    if ((mCharacterFlags & 0xe000) != 0 ||
+    if ((mCharacterFlags & CHARACTER_FLAGS_HIDDEN) != 0 ||
         ((GetCharacterKind() == 3 || GetCharacterKind() == 4) && IsHiddenOutOfPlay() != 0)) {
         return FALSE;
     }

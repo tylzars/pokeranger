@@ -211,7 +211,7 @@ BOOL TrySaveCharacter(MapSpawnMgr *mgr, SaveData *saved, u32 entryIndex, MapSpaw
         saved->mMapState.mCharacters[entryIndex].mKindValue = GetStatusValues((Player *) character);
     } else if (kind == 3) {
         Pokemon *pokemon = (Pokemon *) character;
-        if ((pokemon->mPokemonFlags & 0x20) == 0) {
+        if ((pokemon->mPokemonFlags & POKEMON_FLAG_HIDDEN_WAIT) == 0) {
             needsSave = TRUE;
             *(u32 *) &saved->mMapState.mCharacters[entryIndex].mKindValue = pokemon->mPokemonFlags;
         }
@@ -365,8 +365,8 @@ void RestoreCharacter(SaveData *saved, u32 entryIndex, Character *character) {
     } else if (kind == 3) {
         u32 flags = *(u32 *) &saved->mMapState.mCharacters[entryIndex].mKindValue;
         // One Pokemon flag is not restored as it is: it hides the character instead.
-        if ((flags & 0x200) != 0) {
-            flags &= ~0x200;
+        if ((flags & POKEMON_FLAG_HIDDEN_OUT_OF_PLAY) != 0) {
+            flags &= ~POKEMON_FLAG_HIDDEN_OUT_OF_PLAY;
             hadBit9 = TRUE;
         }
         Pokemon *pokemon = (Pokemon *) character;
@@ -374,8 +374,8 @@ void RestoreCharacter(SaveData *saved, u32 entryIndex, Character *character) {
         pokemon->ApplyPokemonFlags(pokemon->mPokemonFlags);
     } else if (kind == 4) {
         u32 flags = *(u32 *) &saved->mMapState.mCharacters[entryIndex].mKindValue;
-        if ((flags & 0x200) != 0) {
-            flags &= ~0x200;
+        if ((flags & POKEMON_FLAG_HIDDEN_OUT_OF_PLAY) != 0) {
+            flags &= ~POKEMON_FLAG_HIDDEN_OUT_OF_PLAY;
             hadBit9 = TRUE;
         }
         Pokemon *pokemon = (Pokemon *) character;
@@ -387,7 +387,8 @@ void RestoreCharacter(SaveData *saved, u32 entryIndex, Character *character) {
     character->SetPosition(&saved->mMapState.mCharacters[entryIndex].mPosition);
     character->SetHeading(saved->mMapState.mCharacters[entryIndex].mHeading);
     character->mSpawnCharacterId = saved->mMapState.mCharacters[entryIndex].mSpawnCharacterId;
-    if ((saved->mMapState.mCharacters[entryIndex].mCharacterFlags & 0x4000) != 0 || hadBit9 != 0) {
+    if ((saved->mMapState.mCharacters[entryIndex].mCharacterFlags & CHARACTER_FLAG_SCRIPT_HIDDEN) != 0 ||
+        hadBit9 != 0) {
         SetCharacterScriptHidden(character, 1);
     }
     character->mCharacterFlags =

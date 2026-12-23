@@ -61,7 +61,7 @@ void Player::UpdateSounds() {
     if (volume == 0) {
         return;
     }
-    if ((mCharacterFlags & 0xe000) != 0) {
+    if ((mCharacterFlags & CHARACTER_FLAGS_HIDDEN) != 0) {
         return;
     }
     if (mKind != 1) {

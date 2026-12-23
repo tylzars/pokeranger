@@ -48,15 +48,15 @@ void TurnCharacterTowardHeading(Character *character, s32 targetHeading) {
 
 void SetCharacterTurnEnabled(Character *character, s32 enabled) {
     if (enabled) {
-        if ((character->mCharacterFlags & 0x1000) == 0) {
-            character->mCharacterFlags |= 0x1000;
+        if ((character->mCharacterFlags & CHARACTER_FLAG_TURN_ENABLED) == 0) {
+            character->mCharacterFlags |= CHARACTER_FLAG_TURN_ENABLED;
             SetCharacterAnim(
                 character,
                 GetDirectionAnimIndex(character->mFacing, character->mCharacterHeading, character->mFacingMode), FALSE);
         }
     } else {
-        if ((character->mCharacterFlags & 0x1000) != 0) {
-            character->mCharacterFlags &= ~0x1000;
+        if ((character->mCharacterFlags & CHARACTER_FLAG_TURN_ENABLED) != 0) {
+            character->mCharacterFlags &= ~CHARACTER_FLAG_TURN_ENABLED;
         }
     }
 }

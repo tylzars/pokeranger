@@ -10,14 +10,14 @@
 void AnimateSegmentChain(SegmentChain *chain, s32 animKind) {
     u8 flags = chain->mFlags;
     BOOL enabled;
-    if ((flags & 1) == 0) {
+    if ((flags & SEGMENT_CHAIN_ENABLED) == 0) {
         enabled = FALSE;
     } else {
         enabled = TRUE;
     }
     if (enabled != FALSE) {
         BOOL animating;
-        if ((flags & 4) == 0) {
+        if ((flags & SEGMENT_CHAIN_ANIM_PAUSED) == 0) {
             animating = TRUE;
         } else {
             animating = FALSE;

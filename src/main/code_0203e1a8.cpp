@@ -14,8 +14,8 @@
 void Pokemon::UpdateCurrentState() {
     Vec3 velocity;
     mCharacterVelocity.x = mCharacterVelocity.y = mCharacterVelocity.z = 0;
-    if (mCharacterFlags & 0x10) {
-        if (mKind == 0 && (mCharacterFlags & 3) == 0) {
+    if (mCharacterFlags & CHARACTER_FLAG_IN_PLAY) {
+        if (mKind == 0 && (mCharacterFlags & (CHARACTER_FLAG_NEAR_VIEW | CHARACTER_FLAG_ALWAYS_UPDATE)) == 0) {
             UpdateCharacterInView(this);
             return;
         }

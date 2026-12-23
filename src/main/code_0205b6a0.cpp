@@ -1509,7 +1509,7 @@ Yakumono *SpawnZero1Yakumono(Map *map, Vec3 *position) {
     object = new (TakeFreeCharacter(gCharacterMgr)) Yakumono(&spawn, map);
     object->mDisabled = TRUE;
     object->mCharacterFlags |= 0x80000;
-    object->mCharacterFlags |= 0x200000;
+    object->mCharacterFlags |= CHARACTER_FLAG_NOT_SHOWN_ON_MAP;
     object->mTalkMessageId = 0x12e002b;
     SetCharacterScript(gCharacterMgr, object, CHARACTER_SCRIPT_RANDOM_DIR);
     return object;

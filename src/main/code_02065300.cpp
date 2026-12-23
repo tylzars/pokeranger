@@ -5,7 +5,7 @@
 BOOL RequestHitAreaRemovalBySerial(HitAreaList *list, s32 areaId) {
     HitArea *area = FindHitArea(list, areaId);
     if (area) {
-        area->mFlags = 4;
+        area->mFlags = HIT_AREA_FLAG_REMOVAL_REQUESTED;
         return TRUE;
     }
     return FALSE;

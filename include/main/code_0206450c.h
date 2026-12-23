@@ -5,6 +5,8 @@
 #include "main/code_020b4f84.h"
 #include "main/code_020b20b0.h"
 #include "main/code_02064648.h"
+// CachedDataFile::mFlags
+#define DATA_FILE_RELOAD_IN_PLACE 1
 #define DATA_FILE_KEEP_BITS 3
 #define DATA_FILE_DELETE_ON_RELEASE 4
 

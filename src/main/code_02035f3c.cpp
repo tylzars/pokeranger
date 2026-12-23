@@ -46,7 +46,7 @@ void Pokemon::UpdateHiddenWaitState(Vec3 *velocity) {
         }
         mHidden = 0;
         if (mUsesSpawnHeading == 0) {
-            if ((mPokemonFlags & 0x40) != 0) {
+            if ((mPokemonFlags & POKEMON_FLAG_REVEAL_FALL) != 0) {
                 mVelocityY = 0;
                 Vec3 *playerPosition = GetPlayerPosition();
                 mTarget.x = playerPosition->x;
@@ -56,7 +56,7 @@ void Pokemon::UpdateHiddenWaitState(Vec3 *velocity) {
                 FaceHeading();
                 mFgmHandle[0].Play(46);
                 SetState(POKEMON_STATE_FALL);
-            } else if ((mPokemonFlags & 0x80) != 0) {
+            } else if ((mPokemonFlags & POKEMON_FLAG_REVEAL_FALL_ATTACK) != 0) {
                 mVelocityY = 0;
                 Vec3 *playerPosition = GetPlayerPosition();
                 mTarget.x = playerPosition->x;
@@ -101,7 +101,7 @@ void Pokemon::UpdateHiddenWaitState(Vec3 *velocity) {
             }
             SetState(POKEMON_STATE_JUMP_AHEAD);
         }
-        mPokemonFlags = mPokemonFlags & ~0x20;
+        mPokemonFlags = mPokemonFlags & ~POKEMON_FLAG_HIDDEN_WAIT;
         if (GetPosition()->y == 0) {
             SpawnTerrainEffect();
             PlayLandingFgm();
@@ -553,7 +553,7 @@ void Pokemon::UpdateForcedLeaveState(Vec3 *velocity) {
             break;
         case 100:
             mForcedLeaveFinished = 1;
-            mCharacterFlags = mCharacterFlags & ~0x10;
+            mCharacterFlags = mCharacterFlags & ~CHARACTER_FLAG_IN_PLAY;
             SetState(POKEMON_STATE_OUT_OF_PLAY);
             if (mRemoveAfterLeave != 0) {
                 RemoveFromPlay();
@@ -731,11 +731,11 @@ void Pokemon::UpdateLeaveState(Vec3 *velocity) {
             break;
         case 100:
             mHidden = 1;
-            mDrawFlags = mDrawFlags | 1;
+            mDrawFlags = mDrawFlags | BILLBOARD_FLAG_HIDDEN;
             mShadow.mHidden = 1;
-            mCharacterFlags = mCharacterFlags & ~0x10;
+            mCharacterFlags = mCharacterFlags & ~CHARACTER_FLAG_IN_PLAY;
             mCanHide = 0;
-            mPokemonFlags = mPokemonFlags & ~0x400;
+            mPokemonFlags = mPokemonFlags & ~POKEMON_FLAG_HIDING;
             SetState(POKEMON_STATE_OUT_OF_PLAY);
             break;
     }

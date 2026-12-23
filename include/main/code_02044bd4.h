@@ -31,6 +31,12 @@ struct SegmentChainData {
     /* 0c */ SegmentHitAreaDef *mHitAreaDefs;
 };
 
+// SegmentChain::mFlags
+#define SEGMENT_CHAIN_ENABLED 1
+#define SEGMENT_CHAIN_ANIM_PAUSED 4
+#define SEGMENT_CHAIN_HIT_AREAS_ENABLED 0x10
+#define SEGMENT_CHAIN_FILL_TRAIL 0x40
+#define SEGMENT_CHAIN_OLD_END_EXTENDED 0x80
 // Chain of billboard segments placed along a ring of past positions.
 struct SegmentChain {
     SegmentChain(Pokemon *b, s32 c);

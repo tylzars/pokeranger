@@ -54,16 +54,16 @@ void Player::DrawCharacter() {
     if (ShouldSkipUpdate(player) != 0) {
         return;
     }
-    if ((player->mCharacterFlags & 0xe000) != 0) {
+    if ((player->mCharacterFlags & CHARACTER_FLAGS_HIDDEN) != 0) {
         return;
     }
     paletteWord = player->mColorOffset;
     player->mPaletteBlend.mWhiteWeights = paletteWord;
-    player->mDrawFlags |= 0x100;
+    player->mDrawFlags |= BILLBOARD_FLAG_PALETTE_DIRTY;
     secondBillboard = player->mExtraBillboard;
     if (secondBillboard != NULL) {
         secondBillboard->mPaletteBlend.mWhiteWeights = paletteWord;
-        secondBillboard->mDrawFlags |= 0x100;
+        secondBillboard->mDrawFlags |= BILLBOARD_FLAG_PALETTE_DIRTY;
     }
     billboardColor = player->mVertexColor;
     SetBillboardColor(*player, billboardColor);
@@ -109,12 +109,12 @@ void Player::DrawCharacter() {
     }
     player->mPaletteBlend.mTintColor = blendColor;
     player->mPaletteBlend.mTintWeight = blendStrength;
-    player->mDrawFlags |= 0x100;
+    player->mDrawFlags |= BILLBOARD_FLAG_PALETTE_DIRTY;
     secondBillboard = player->mExtraBillboard;
     if (secondBillboard != NULL) {
         secondBillboard->mPaletteBlend.mTintColor = blendColor;
         secondBillboard->mPaletteBlend.mTintWeight = blendStrength;
-        secondBillboard->mDrawFlags |= 0x100;
+        secondBillboard->mDrawFlags |= BILLBOARD_FLAG_PALETTE_DIRTY;
     }
     // One collision kind nudges the sprite up on every other pixel row.
     drawPos = *player->GetPosition();
@@ -137,20 +137,20 @@ void Player::DrawCharacter() {
     k = drawPos.y >> 9;
     clipHeightOrState = i - k;
     if (clipHeightOrState > 0) {
-        player->mDrawFlags |= 2;
+        player->mDrawFlags |= BILLBOARD_FLAG_CLIPPED;
         player->mClipHeight = clipHeightOrState;
         player->mShadow.mHidden = 1;
         if (IsAtFullTerrainHeight(*player, &drawPos) != 0) {
             atFullHeight = 1;
         }
     } else if (useDepth != 0 && (depthClipHeight = j - k) > 0) {
-        player->mDrawFlags |= 2;
+        player->mDrawFlags |= BILLBOARD_FLAG_CLIPPED;
         player->mClipHeight = depthClipHeight;
         drawPos.y = -(depthClipHeight << 9);
         player->mShadow.mHidden = 1;
     } else {
         // A few states have no shadow.
-        player->mDrawFlags &= ~2;
+        player->mDrawFlags &= ~BILLBOARD_FLAG_CLIPPED;
         clipHeightOrState = player->mState;
         if (clipHeightOrState == PLAYER_STATE_LADDER) {
             player->mShadow.mHidden = 1;
@@ -182,16 +182,16 @@ void Player::DrawCharacter() {
         k = secondPos.y >> 9;
         clipHeightOrState = i - k;
         if (clipHeightOrState > 0) {
-            player->mExtraBillboard->mDrawFlags |= 2;
+            player->mExtraBillboard->mDrawFlags |= BILLBOARD_FLAG_CLIPPED;
             player->mExtraBillboard->mClipHeight = clipHeightOrState;
             player->mShadow.mHidden = 1;
         } else if (useDepth != 0 && (j -= k) > 0) {
-            player->mExtraBillboard->mDrawFlags |= 2;
+            player->mExtraBillboard->mDrawFlags |= BILLBOARD_FLAG_CLIPPED;
             player->mExtraBillboard->mClipHeight = j;
             secondPos.y = -(j << 9);
             player->mShadow.mHidden = 1;
         } else {
-            player->mExtraBillboard->mDrawFlags &= ~2;
+            player->mExtraBillboard->mDrawFlags &= ~BILLBOARD_FLAG_CLIPPED;
         }
     }
     // Fade the shadow with the character.

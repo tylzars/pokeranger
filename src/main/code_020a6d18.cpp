@@ -351,7 +351,10 @@ BOOL UpdateTrialConditions(Trial *trial) {
                 character = trial->mMap->GetPokemonList()->mFirst;
                 for (; character != NULL; character = character->mNext) {
                     if (character->mKind != 3 && otherSpeciesNo == character->GetNoInKind()) {
-                        met = (character->mCharacterFlags & 0x10) == 0 && character->mCaptureStarted != 0 ? 1 : 0;
+                        met = (character->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) == 0 &&
+                                      character->mCaptureStarted != 0
+                                  ? 1
+                                  : 0;
                         if ((negated ^ met) != 0) {
                             newlyMet = TRUE;
                             condition->mMet = TRUE;
@@ -404,7 +407,7 @@ BOOL UpdateTrialConditions(Trial *trial) {
                 count = 0;
                 character = trial->mMap->GetPokemonList()->mFirst;
                 for (; character != NULL; character = character->mNext) {
-                    if (character->mKind != 3 && (character->mCharacterFlags & 0x10) != 0) {
+                    if (character->mKind != 3 && (character->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) != 0) {
                         count++;
                     }
                 }
@@ -421,7 +424,7 @@ BOOL UpdateTrialConditions(Trial *trial) {
                                 .mRecord->mSpeciesNo;
                 character = trial->mMap->GetPokemonList()->mFirst;
                 for (; character != NULL; character = character->mNext) {
-                    if (character->mKind != 3 && (character->mCharacterFlags & 0x10) != 0 &&
+                    if (character->mKind != 3 && (character->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) != 0 &&
                         speciesNo == character->GetNoInKind()) {
                         activeCount++;
                     }

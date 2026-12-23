@@ -6,12 +6,12 @@
 
 void SetCondition4EffectHold(Character *character, int enabled) {
     if (enabled) {
-        if ((character->mConditionFlags & 0x200) == 0) {
-            character->mConditionFlags |= 0x200;
+        if ((character->mConditionFlags & CONDITION_FLAG_CONDITION4_HOLD) == 0) {
+            character->mConditionFlags |= CONDITION_FLAG_CONDITION4_HOLD;
             character->mCondition4Frames = 0;
         }
     } else {
-        character->mConditionFlags &= ~0x300;
+        character->mConditionFlags &= ~CONDITION_FLAGS_CONDITION4;
         if (IsEffectAlive(&character->mCondition4Effect) != 0) {
             StopEffect(&character->mCondition4Effect);
         }

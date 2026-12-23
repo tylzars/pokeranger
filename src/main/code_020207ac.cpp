@@ -51,8 +51,9 @@ BOOL CollideLineWithCharacters(CaptureLine *line) {
         s32 deltaZ;
         s32 angle;
         s32 sine;
-        if ((character->mCharacterFlags & 16) != 0 && (character->mFlags & COLLISION_FLAG_ENABLED) != 0 &&
-            character->mCaptureStarted == 0 && character->IsCapturableNow() != 0) {
+        if ((character->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) != 0 &&
+            (character->mFlags & COLLISION_FLAG_ENABLED) != 0 && character->mCaptureStarted == 0 &&
+            character->IsCapturableNow() != 0) {
             worldPos = character->GetShapePosition();
             SetVec(&charPos, (worldPos->x - viewOrigin.x - 0x1000) >> 9, 0,
                    (worldPos->z - worldPos->y - viewOrigin.z - 0x600) >> 9);
@@ -142,7 +143,7 @@ BOOL CollideLineWithHitAreas(CaptureLine *line) {
     z = viewOrigin.z;
     areas = &mapMgr->mCurrentMap->mHitAreas.mActiveList;
     for (area = areas->mHead; area != NULL; area = GetNextHitArea(area)) {
-        if ((area->mFlags & 1) != 0 && (area->mTargetMask & 1) != 0) {
+        if ((area->mFlags & HIT_AREA_FLAG_ENABLED) != 0 && (area->mTargetMask & 1) != 0) {
             s32 strength;
             worldPos.x = area->mPos.x;
             worldPos.y = area->mPos.y;

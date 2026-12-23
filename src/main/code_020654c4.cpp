@@ -19,7 +19,7 @@ void CollideHitAreaWithLater(HitArea *area, HitAreaPool *pool) {
         return;
     }
     for (other = area->mNext; other != NULL; other = other->mNext) {
-        if ((other->mFlags & 1) == 0) {
+        if ((other->mFlags & HIT_AREA_FLAG_ENABLED) == 0) {
             continue;
         }
         if ((other->mTargetMask & 0x40) == 0) {
@@ -31,7 +31,7 @@ void CollideHitAreaWithLater(HitArea *area, HitAreaPool *pool) {
         if (other->mHitCallback != NULL) {
             other->mHitCallback(other, area);
         }
-        if ((area->mFlags & 1) != 0) {
+        if ((area->mFlags & HIT_AREA_FLAG_ENABLED) != 0) {
             area->mHitCallback(area, other);
         }
     }

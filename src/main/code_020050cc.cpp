@@ -10,12 +10,12 @@
 
 void SetCondition8EffectHold(Character *character, int enabled) {
     if (enabled) {
-        if ((character->mConditionFlags & 8) == 0) {
+        if ((character->mConditionFlags & CONDITION_FLAG_CONDITION8_HOLD) == 0) {
             Vec3 offset;
             Vec3 position;
             Vec3 *characterPosition;
             EffectHandle effectHandle;
-            character->mConditionFlags |= 8;
+            character->mConditionFlags |= CONDITION_FLAG_CONDITION8_HOLD;
             character->mConditionFrames = 0;
             offset = character->GetEffectOffset();
             characterPosition = character->GetPosition();
@@ -27,7 +27,7 @@ void SetCondition8EffectHold(Character *character, int enabled) {
             character->mCondition8Effect.mUnk_04 = effectHandle.mUnk_04;
         }
     } else {
-        character->mConditionFlags &= ~0xc;
+        character->mConditionFlags &= ~CONDITION_FLAGS_CONDITION8;
         if (IsEffectAlive(&character->mCondition8Effect) != 0) {
             StopEffect(&character->mCondition8Effect);
         }

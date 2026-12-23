@@ -115,9 +115,9 @@ DistselectPlayer::DistselectPlayer(s32 isHeroine) {
     }
     mStandDesc = FindEffectBaseEntry(this, "standObjDesc");
     SetBillboardDataAndRestart(*this, mStandDesc);
-    mDrawFlags &= ~1;
+    mDrawFlags &= ~BILLBOARD_FLAG_HIDDEN;
     SetBillboardPosition(*this, *gDistselectIconPositions[mIsHeroine]);
-    mDrawFlags |= 4;
+    mDrawFlags |= BILLBOARD_FLAG_REVERSE_PARTS;
 }
 
 void DistselectPlayer::Update() {
@@ -242,7 +242,7 @@ void DistselectPlayer::UpdateColorFade() {
         u16 color = mColorFade.mColor;
         mPaletteBlend.mTintColor = color;
         mPaletteBlend.mTintWeight = alpha;
-        mDrawFlags |= 0x100;
+        mDrawFlags |= BILLBOARD_FLAG_PALETTE_DIRTY;
     }
 }
 
@@ -320,8 +320,8 @@ ModeDistselect::ModeDistselect()
     if (IsFileOpen(&file) != 0) {
         FS_CloseFile(&file);
     }
-    mHeroIcon.mDrawFlags &= ~1;
-    mHeroineIcon.mDrawFlags &= ~1;
+    mHeroIcon.mDrawFlags &= ~BILLBOARD_FLAG_HIDDEN;
+    mHeroineIcon.mDrawFlags &= ~BILLBOARD_FLAG_HIDDEN;
 }
 
 ModeDistselect::~ModeDistselect() {

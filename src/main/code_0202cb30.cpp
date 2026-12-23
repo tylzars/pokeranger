@@ -380,7 +380,7 @@ Pokemon::Pokemon(PokemonSpawnParams *spawn, Map *map)
     self->mScale.x = scale.x;
     self->mScale.y = scale.y;
     self->mScale.z = scale.z;
-    self->mCharacterFlags |= 0x10;
+    self->mCharacterFlags |= CHARACTER_FLAG_IN_PLAY;
     self->SetBodyOffsetAndRadius(1);
     self->mHeading = self->mSpawnHeading;
     self->FaceHeading();
@@ -428,12 +428,12 @@ Pokemon::Pokemon(PokemonSpawnParams *spawn, Map *map)
         case 1:
         case 2:
         case 3:
-            self->mCharacterFlags |= 0x10000;
-            self->mCharacterFlags |= 0x20000;
+            self->mCharacterFlags |= CHARACTER_FLAG_MAP_TINT0_DISABLED;
+            self->mCharacterFlags |= CHARACTER_FLAG_MAP_TINT3_DISABLED;
             break;
         default:
-            self->mCharacterFlags &= 0xfffeffff;
-            self->mCharacterFlags &= 0xfffdffff;
+            self->mCharacterFlags &= ~CHARACTER_FLAG_MAP_TINT0_DISABLED;
+            self->mCharacterFlags &= ~CHARACTER_FLAG_MAP_TINT3_DISABLED;
             break;
     }
     if (self->mKind != 1) {
@@ -570,20 +570,20 @@ void SetPokemonSpecies(Pokemon *pokemon, s32 species) {
             pokemon->mSegmentChain = newChain;
         }
         if (pokemon->mSegmentChain->mData != NULL) {
-            pokemon->mSegmentChain->mFlags |= 1;
+            pokemon->mSegmentChain->mFlags |= SEGMENT_CHAIN_ENABLED;
         } else {
-            pokemon->mSegmentChain->mFlags &= ~1;
+            pokemon->mSegmentChain->mFlags &= ~SEGMENT_CHAIN_ENABLED;
         }
         for (i = 0; i < ((const SegmentChain *) pokemon->mSegmentChain)->mData->mSegmentCount; i++) {
             if (pokemon->mMoveKind == 30) {
                 SegmentChain *chain = pokemon->mSegmentChain;
                 if (chain->mData != NULL && i <= chain->mData->mSegmentCount) {
-                    chain->mSegments[i].mBillboard->mDrawFlags |= 1;
+                    chain->mSegments[i].mBillboard->mDrawFlags |= BILLBOARD_FLAG_HIDDEN;
                 }
             } else {
                 SegmentChain *chain = pokemon->mSegmentChain;
                 if (chain->mData != NULL && i <= chain->mData->mSegmentCount) {
-                    chain->mSegments[i].mBillboard->mDrawFlags &= ~1;
+                    chain->mSegments[i].mBillboard->mDrawFlags &= ~BILLBOARD_FLAG_HIDDEN;
                 }
             }
         }
@@ -622,11 +622,11 @@ void Pokemon::DrawCharacter() {
     s32 scaledBlue = FX_DivS32(blue, 31);
     SetBillboardColor(*this, (scaledBlue << 10) | (scaledRed | (scaledGreen << 5)));
     mPaletteBlend.mWhiteWeights = mColorOffset;
-    mDrawFlags |= 0x100;
+    mDrawFlags |= BILLBOARD_FLAG_PALETTE_DIRTY;
     u8 tintAlpha = mTintAlpha;
     mPaletteBlend.mTintColor = mTintColor;
     mPaletteBlend.mTintWeight = tintAlpha;
-    mDrawFlags |= 0x100;
+    mDrawFlags |= BILLBOARD_FLAG_PALETTE_DIRTY;
     if (mToonShaded != 0) {
         reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcffd) | 2;
         G3X_SetToonTable(GetToonTable());

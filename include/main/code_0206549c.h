@@ -5,6 +5,9 @@
 #include "main/code_02003260.h"
 #include "main/code_020651f8.h"
 
+// HitArea::mFlags
+#define HIT_AREA_FLAG_ENABLED 1
+#define HIT_AREA_FLAG_REMOVAL_REQUESTED 4
 // A placed ring-shaped area that characters, the capture line and other areas test against.
 typedef struct HitArea : CollisionShape {
     HitArea();

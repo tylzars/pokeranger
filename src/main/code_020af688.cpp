@@ -138,7 +138,7 @@ Item::Item(MapObjectSpawnParams *spawn, Map *map, Character *collector) : Charac
     mPrevPos.z = spawn->mPosition.z;
     mFacingMode = 0;
     SetCharacterObjDesc(this, 0);
-    mCharacterFlags |= 0x10;
+    mCharacterFlags |= CHARACTER_FLAG_IN_PLAY;
     if (GetItemCollisionRadius(this) > 0) {
         mBodyRadiusScale = 0x1000;
         mBodyRadius = GetItemCollisionRadius(this) << 9;
@@ -269,7 +269,7 @@ void Item::UpdateCurrentState() {
                 AddToVec(&flyPos, flyBase);
                 SetPosition(&flyPos);
             } else {
-                mCharacterFlags |= 4;
+                mCharacterFlags |= CHARACTER_FLAG_DELETE_REQUESTED;
                 mState = 3;
             }
             mStateFrames++;
@@ -335,17 +335,17 @@ void Item::DrawCharacter() {
     u16 listColor;
     MapItemList *list;
     flags = mCharacterFlags;
-    if ((flags & 3) == 0) {
+    if ((flags & (CHARACTER_FLAG_NEAR_VIEW | CHARACTER_FLAG_ALWAYS_UPDATE)) == 0) {
         return;
     }
-    if ((flags & 0xe000) != 0) {
+    if ((flags & CHARACTER_FLAGS_HIDDEN) != 0) {
         return;
     }
     if (mDesc == NULL) {
         return;
     }
     mPaletteBlend.mWhiteWeights = mColorOffset;
-    mDrawFlags |= 0x100;
+    mDrawFlags |= BILLBOARD_FLAG_PALETTE_DIRTY;
     SetBillboardColor(*this, mVertexColor);
     if (mParam != NULL && mParam->mUseTint == 1) {
         color = mTintColor;
@@ -401,7 +401,7 @@ void Item::DrawCharacter() {
         }
         mPaletteBlend.mTintColor = color;
         mPaletteBlend.mTintWeight = blend;
-        mDrawFlags |= 0x100;
+        mDrawFlags |= BILLBOARD_FLAG_PALETTE_DIRTY;
     }
     position = GetPosition();
     Vec3 drawPos = *position;
@@ -476,7 +476,7 @@ void PickUpItem(Item *item, Player *player) {
     pickupKind = item->mParam->mPickUpKind;
     if (pickupKind == 0) {
         GiveItemToPlayer(item, player);
-        item->mCharacterFlags |= 4;
+        item->mCharacterFlags |= CHARACTER_FLAG_DELETE_REQUESTED;
         item->mState = 3;
         item->mStateFrames = 0;
     } else if (pickupKind == 1) {
@@ -493,7 +493,7 @@ void PickUpItem(Item *item, Player *player) {
         mode = gModeMgr;
         playerIndex = player->GetCharacterPartyIndex();
         mode->RequestItem(playerIndex, item->GetCharacterId());
-        item->mCharacterFlags |= 4;
+        item->mCharacterFlags |= CHARACTER_FLAG_DELETE_REQUESTED;
     }
 }
 

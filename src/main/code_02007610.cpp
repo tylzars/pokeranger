@@ -59,9 +59,9 @@ void SetCharacterKindOutline(CharacterHandle *handle, s32 enable) {
     if (IsCharacterHandleValid(handle) != 0) {
         Character *character = handle->mCharacter;
         if (enable != 0) {
-            character->mCharacterFlags |= 0x20;
+            character->mCharacterFlags |= CHARACTER_FLAG_KIND_OUTLINE;
         } else {
-            character->mCharacterFlags &= ~0x20;
+            character->mCharacterFlags &= ~CHARACTER_FLAG_KIND_OUTLINE;
         }
     }
 }
@@ -70,9 +70,9 @@ void SetCharacterCyanOutline(CharacterHandle *handle, s32 enable) {
     if (IsCharacterHandleValid(handle) != 0) {
         Character *character = handle->mCharacter;
         if (enable != 0) {
-            character->mCharacterFlags |= 0x40;
+            character->mCharacterFlags |= CHARACTER_FLAG_CYAN_OUTLINE;
         } else {
-            character->mCharacterFlags &= ~0x40;
+            character->mCharacterFlags &= ~CHARACTER_FLAG_CYAN_OUTLINE;
         }
     }
 }
@@ -81,9 +81,9 @@ void SetCharacterOrangeOutline(CharacterHandle *handle, s32 enable) {
     if (IsCharacterHandleValid(handle) != 0) {
         Character *character = handle->mCharacter;
         if (enable != 0) {
-            character->mCharacterFlags |= 0x80;
+            character->mCharacterFlags |= CHARACTER_FLAG_ORANGE_OUTLINE;
         } else {
-            character->mCharacterFlags &= ~0x80;
+            character->mCharacterFlags &= ~CHARACTER_FLAG_ORANGE_OUTLINE;
         }
     }
 }

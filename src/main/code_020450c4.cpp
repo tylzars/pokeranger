@@ -7,8 +7,8 @@
 
 // Adds the position once it is over half a unit from the newest point; returns the distance, less half a unit if added.
 s32 RecordTrailPoint(SegmentChain *chain, Vec3 *position) {
-    if (chain->mFlags & 0x40) {
-        chain->mFlags &= ~0x40;
+    if (chain->mFlags & SEGMENT_CHAIN_FILL_TRAIL) {
+        chain->mFlags &= ~SEGMENT_CHAIN_FILL_TRAIL;
         FillTrail(chain, position);
         return 0;
     }
@@ -19,14 +19,14 @@ s32 RecordTrailPoint(SegmentChain *chain, Vec3 *position) {
     if (length > 0x800) {
         PushTrailPoint(chain, position);
         length -= 0x800;
-        chain->mFlags &= ~0x80;
+        chain->mFlags &= ~SEGMENT_CHAIN_OLD_END_EXTENDED;
     }
     return length;
 }
 
 void ExtendTrailTo(SegmentChain *chain, Vec3 *goal) {
-    if (chain->mFlags & 0x40) {
-        chain->mFlags &= ~0x40;
+    if (chain->mFlags & SEGMENT_CHAIN_FILL_TRAIL) {
+        chain->mFlags &= ~SEGMENT_CHAIN_FILL_TRAIL;
         FillTrail(chain, goal);
         return;
     }

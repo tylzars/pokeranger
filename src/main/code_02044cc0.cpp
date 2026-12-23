@@ -33,7 +33,7 @@ void UpdateSegmentHitAreas(SegmentChain *chain) {
             area = FindHitArea(&gMapMgr->mCurrentMap->mHitAreas.mActiveList, chain->mHitAreaIds[i]);
         }
         if (area != 0) {
-            if ((chain->mFlags & 0x10) != 0 && capturable != 0) {
+            if ((chain->mFlags & SEGMENT_CHAIN_HIT_AREAS_ENABLED) != 0 && capturable != 0) {
                 Vec3 position = *GetTrailPoint(chain, (distance - chain->mHeadDistance) >> 11);
                 if (strength == ~0) {
                     if (chain->mOwner->GetCharacterKind() != 3) {
@@ -46,11 +46,11 @@ void UpdateSegmentHitAreas(SegmentChain *chain) {
                 area->mPos.x = position.x;
                 area->mPos.y = position.y;
                 area->mPos.z = position.z;
-                area->mFlags |= 1;
+                area->mFlags |= HIT_AREA_FLAG_ENABLED;
                 area->mKindBits = chain->mHitTypeBits;
                 area->mTargetMask = chain->mHitTargetMask;
             } else {
-                area->mFlags &= ~1;
+                area->mFlags &= ~HIT_AREA_FLAG_ENABLED;
             }
         }
     }

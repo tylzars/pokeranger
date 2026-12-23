@@ -285,7 +285,7 @@ CommuCharCtrl::CommuChar::CommuChar(s32 charIndex) {
     for (i = 0; i < 9; i++) {
         mUnk_2b4[i] = (ObjDescEntry *) FindDataFileEntry(&data, gCharDescNames[i]);
     }
-    GetBillboardTexture(*this)->mFlags |= 0x20;
+    GetBillboardTexture(*this)->mFlags |= TEXTURE_VRAM_LARGE_PALETTE;
     SetDesc(mUnk_2e8);
     if (IsFileOpen(&file) != 0) {
         FS_CloseFile(&file);
@@ -778,7 +778,7 @@ CommuMachineCtrl::CommuMachine::CommuMachine(s32 machineKind) {
             mUnk_2b4[i] = (ObjDescEntry *) FindDataFileEntry(&data, gHyoujiDescNames[i]);
         }
     }
-    GetBillboardTexture(*this)->mFlags |= 0x20;
+    GetBillboardTexture(*this)->mFlags |= TEXTURE_VRAM_LARGE_PALETTE;
     SetDesc(mUnk_2c4);
     if (IsFileOpen(&file) != 0) {
         FS_CloseFile(&file);
@@ -915,7 +915,7 @@ CommuEggCtrl::CommuEgg::CommuEgg(u8 eggIndex) : mUnk_2b0(0), mUnk_2b4(0), mUnk_2
     mUnk_302 = 0;
     mUnk_304 = eggIndex;
     mUnk_305 = 0;
-    GetBillboardTexture(*this)->mFlags |= 0x20;
+    GetBillboardTexture(*this)->mFlags |= TEXTURE_VRAM_LARGE_PALETTE;
 }
 
 // Advances the egg one frame: its script, then any move, resize, fade or turn under way.
@@ -1590,7 +1590,7 @@ CommuSetString::CommuCursor::CommuCursor(ObjDescEntry *desc) {
     mUnk_2b8 = 15;
     SetBillboardDataAndRestart(*this, desc);
     SetAnim(&mAnim, mData, 0);
-    mDrawFlags |= 1;
+    mDrawFlags |= BILLBOARD_FLAG_HIDDEN;
 }
 
 CommuSetString::CommuCursor::~CommuCursor() {}
@@ -1601,7 +1601,7 @@ void CommuSetString::CommuCursor::Update(s32 scrollY) {
     if (mUnk_2b7 > 0) {
         mUnk_2b7 = mUnk_2b7 - 1;
         if (mUnk_2b7 == 0) {
-            mDrawFlags |= 1;
+            mDrawFlags |= BILLBOARD_FLAG_HIDDEN;
         }
     }
     y = mUnk_2b2 + scrollY;
@@ -1630,9 +1630,9 @@ void CommuSetString::CommuCursor::Place(u8 animId, s32 x, s32 y, s32 z, s8 frame
     mUnk_2b7 = frames;
     SetAnim(&mAnim, mData, mUnk_2b6);
     if (mUnk_2b7 == 0) {
-        mDrawFlags |= 1;
+        mDrawFlags |= BILLBOARD_FLAG_HIDDEN;
     } else {
-        mDrawFlags &= ~1;
+        mDrawFlags &= ~BILLBOARD_FLAG_HIDDEN;
     }
     SetVec(&pos, (mUnk_2b0 - 128) << 5, (mUnk_2b2 - 96) << 5, mUnk_2b4);
     SetBillboardPosition(*this, pos);

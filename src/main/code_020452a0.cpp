@@ -5,7 +5,7 @@
 #pragma thumb on
 
 void AdvanceSegmentChain(SegmentChain *chain) {
-    s32 enabled = (chain->mFlags & 1) != 0;
+    s32 enabled = (chain->mFlags & SEGMENT_CHAIN_ENABLED) != 0;
     if (enabled) {
         PlaceSegmentsAlongTrail(chain);
         UpdateSegmentHitAreas(chain);

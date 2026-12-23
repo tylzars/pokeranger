@@ -44,7 +44,7 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
             }
             mCapturable = 0;
             mHidden = 0;
-            if ((mPokemonFlags & 0x10) == 0) {
+            if ((mPokemonFlags & POKEMON_FLAG_CAPTURE_BLOCKED) == 0) {
                 SetRecordAnim();
             }
             ClearCaptureBlockedFlag();
@@ -267,7 +267,7 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
                     for (i = 0; (u32) i < ((const SegmentChain *) mSegmentChain)->mData->mSegmentCount; i++) {
                         SegmentChain *chain = mSegmentChain;
                         if (chain->mData != 0 && (u32) i <= chain->mData->mSegmentCount) {
-                            chain->mSegments[i].mBillboard->mDrawFlags |= 1;
+                            chain->mSegments[i].mBillboard->mDrawFlags |= BILLBOARD_FLAG_HIDDEN;
                         }
                     }
                 }
@@ -305,9 +305,9 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
                 SetPokemonSpecies(this, 6);
             }
             mHidden = 1;
-            mDrawFlags |= 1;
+            mDrawFlags |= BILLBOARD_FLAG_HIDDEN;
             mShadow.mHidden = 1;
-            mCharacterFlags &= ~0x10;
+            mCharacterFlags &= ~CHARACTER_FLAG_IN_PLAY;
             mFgmHandle[0].Play(54);
             SetState(POKEMON_STATE_OUT_OF_PLAY);
             break;

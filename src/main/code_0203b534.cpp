@@ -259,7 +259,7 @@ BOOL Pokemon::TryGroupReaction() {
         notState52Count = 0;
         inViewCount = 0;
         for (other = mList->mFirst; other != NULL; other = other->mNext) {
-            if (other != this && (other->mCharacterFlags & 0x10) != 0 && other->mKind == 2 &&
+            if (other != this && (other->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) != 0 && other->mKind == 2 &&
                 other->mHiddenInObject != 0) {
                 int group = GetNoInKind();
                 if (group == other->GetNoInKind()) {
@@ -275,7 +275,7 @@ BOOL Pokemon::TryGroupReaction() {
         }
         if (mGroupTurnBlockTimer == 0 && notState52Count >= 1 && groupCount == inViewCount) {
             for (other = mList->mFirst; other != NULL; other = other->mNext) {
-                if (other != this && (other->mCharacterFlags & 0x10) != 0 && other->mKind == 2 &&
+                if (other != this && (other->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) != 0 && other->mKind == 2 &&
                     other->mHiddenInObject != 0) {
                     int ownGroup = GetNoInKind();
                     if (ownGroup == other->GetNoInKind()) {

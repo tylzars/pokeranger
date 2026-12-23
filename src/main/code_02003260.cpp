@@ -30,7 +30,7 @@ BOOL IsCharacterShownOnMap(Character *character) {
             return FALSE;
         }
     }
-    if ((character->mCharacterFlags & 0x200000) == 0) {
+    if ((character->mCharacterFlags & CHARACTER_FLAG_NOT_SHOWN_ON_MAP) == 0) {
         return TRUE;
     }
     return FALSE;
@@ -78,14 +78,14 @@ s32 Character::GetMapIconKind() {
 
 void SetCharacterAnimPaused(Character *character, s32 paused) {
     if (paused != 0) {
-        character->mCharacterFlags &= ~0x400;
+        character->mCharacterFlags &= ~CHARACTER_FLAG_ANIM_ADVANCES;
     } else {
-        character->mCharacterFlags |= 0x400;
+        character->mCharacterFlags |= CHARACTER_FLAG_ANIM_ADVANCES;
     }
 }
 
 s32 SetCharacterAnim(Character *character, u32 facing, s32 force) {
-    if ((character->mCharacterFlags & 0x800) != 0 || force != 0) {
+    if ((character->mCharacterFlags & CHARACTER_FLAG_ANIM_UPDATES) != 0 || force != 0) {
         SetAnim(&character->mAnim, character->mData, facing);
         character->mFacing = facing;
         character->mAnimWritten = 1;
@@ -243,7 +243,7 @@ void UpdateCharacters(CharacterMgr *mgr, MapCamera *views, s32 viewCount) {
     updated = mgr->mUsedHead;
     while (updated != NULL) {
         Character *next = updated->mMgrNext;
-        if ((updated->mCharacterFlags & 4) != 0) {
+        if ((updated->mCharacterFlags & CHARACTER_FLAG_DELETE_REQUESTED) != 0) {
             delete updated;
         }
         updated = next;
@@ -261,9 +261,9 @@ void UpdateCharacters(CharacterMgr *mgr, MapCamera *views, s32 viewCount) {
             }
         }
         if (near != FALSE) {
-            checked->mCharacterFlags |= 1;
+            checked->mCharacterFlags |= CHARACTER_FLAG_NEAR_VIEW;
         } else {
-            checked->mCharacterFlags &= ~1;
+            checked->mCharacterFlags &= ~CHARACTER_FLAG_NEAR_VIEW;
         }
         checked = next;
     }

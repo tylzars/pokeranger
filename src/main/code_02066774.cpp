@@ -65,7 +65,7 @@ void LoadEffectBaseFile(EffectBase *effect, char *path) {
     if (ref != NULL) {
         CachedDataFile *file = ref->mFile;
         GetDataFileCache();
-        BOOL flagSet = file != NULL && (file->mFlags & 1) != 0;
+        BOOL flagSet = file != NULL && (file->mFlags & DATA_FILE_RELOAD_IN_PLACE) != 0;
         if (flagSet != FALSE) {
             CachedDataFile *reloadFile = effect->mDataFileRef->mFile;
             GetDataFileCache();

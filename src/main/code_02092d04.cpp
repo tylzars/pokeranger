@@ -77,14 +77,14 @@ void Yakumono::UpdateCurrentState() {
     SetYakumonoVolumeByDistance(this);
     // At rest, unless flagged to keep running, it only updates whether it is in view.
     if (mState == YAKUMONO_STATE_REST) {
-        if ((mCharacterFlags & 3) == 0) {
+        if ((mCharacterFlags & (CHARACTER_FLAG_NEAR_VIEW | CHARACTER_FLAG_ALWAYS_UPDATE)) == 0) {
             UpdateCharacterInView(this);
             return;
         }
     }
     UpdateCharacterTintAndEffects(this);
     Character::UpdateVelocity();
-    if ((mCharacterFlags & 0xe000) == 0) {
+    if ((mCharacterFlags & CHARACTER_FLAGS_HIDDEN) == 0) {
         AdvanceYakumonoCommands(&mCommandRunner, this, isControlled);
     }
     if (mSegmentChain != 0) {
@@ -157,7 +157,7 @@ void Yakumono::UpdateCurrentState() {
                         mObjectData->mYakumonoStatus = 5;
                     }
                 }
-                mCharacterFlags = mCharacterFlags | 4;
+                mCharacterFlags = mCharacterFlags | CHARACTER_FLAG_DELETE_REQUESTED;
                 if (RestoreYakumonoCells(this) != 0) {
                     Yakumono *other = *mListHead;
                     while (other != 0) {
@@ -171,7 +171,7 @@ void Yakumono::UpdateCurrentState() {
                     mObjectData->mYakumonoStatus = 6;
                     mObjectData->mYakumonoId = mReaction->mReplacementYakumonoId;
                 }
-                mCharacterFlags = mCharacterFlags | 4;
+                mCharacterFlags = mCharacterFlags | CHARACTER_FLAG_DELETE_REQUESTED;
                 spawnParams.mObjectId = mReaction->mReplacementYakumonoId;
                 Vec3 *position = GetPosition();
                 spawnParams.mPosition.x = position->x;
@@ -210,7 +210,7 @@ void Yakumono::UpdateCurrentState() {
                 }
                 spawnId = mSpawnId;
                 // Take a spawn slot so that the same Pokemon is not released twice.
-                if ((mCharacterFlags & 4) == 0) {
+                if ((mCharacterFlags & CHARACTER_FLAG_DELETE_REQUESTED) == 0) {
                     if (spawnManager != 0) {
                         if (mObjectData != 0) {
                             if (mObjectData->mSpawnSlotId == -1) {
@@ -273,7 +273,7 @@ void Yakumono::UpdateCurrentState() {
                 Character *spawned = newYakumono != 0 ? (Character *) newYakumono : newPokemon;
                 if (spawned != 0) {
                     if (spawnManager != 0) {
-                        if ((mCharacterFlags & 4) != 0) {
+                        if ((mCharacterFlags & CHARACTER_FLAG_DELETE_REQUESTED) != 0) {
                             int slotIndex = FindSpawnId(spawnManager, this);
                             if (slotIndex != -1) {
                                 SetSpawnSlotCharacter(spawnManager, spawned, slotIndex);

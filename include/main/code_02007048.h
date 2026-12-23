@@ -24,6 +24,15 @@ struct ObjDescEntry {
     /* 0x0c */ ObjDescPalette *mPalette;
 };
 
+// Billboard::mDrawFlags
+#define BILLBOARD_FLAG_HIDDEN 1
+#define BILLBOARD_FLAG_CLIPPED 2
+#define BILLBOARD_FLAG_REVERSE_PARTS 4
+#define BILLBOARD_FLAG_STREAM_CHARS 0x10
+#define BILLBOARD_FLAG_CHARS_DIRTY 0x40
+#define BILLBOARD_FLAG_ANIM_ADVANCED 0x80
+#define BILLBOARD_FLAG_PALETTE_DIRTY 0x100
+#define BILLBOARD_FLAG_HIDDEN_AS_OTHER 0x200
 struct Billboard : public ZSort {
     Billboard();
     Billboard(ObjDescEntry *data);

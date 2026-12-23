@@ -69,7 +69,7 @@ void AddEffectHitArea(Unk0206a944 *manager, EffectEmitter *emitter, EffectContro
             area->mPos.y = emitter->mPos.y;
             area->mPos.z = emitter->mPos.z;
             if (effect->mHitAreaDisabled != 0) {
-                area->mFlags &= ~1;
+                area->mFlags &= ~HIT_AREA_FLAG_ENABLED;
             }
             size = effect->mStartSize >> 4;
             extent = MUL_FIXED12_ROUNDED(effect->mHitExtentScale, size);

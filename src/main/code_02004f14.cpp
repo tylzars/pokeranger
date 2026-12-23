@@ -12,8 +12,8 @@ struct Unk02004f14A {
 void SetCondition4Effect(Character *character, int enabled) {
     Unk02004f14A unused;
     if (enabled) {
-        if ((*(const u16 *) &character->mConditionFlags & 0x300) <= 0) {
-            character->mConditionFlags |= 0x100;
+        if ((*(const u16 *) &character->mConditionFlags & CONDITION_FLAGS_CONDITION4) <= 0) {
+            character->mConditionFlags |= CONDITION_FLAG_CONDITION4_EFFECT;
             character->mCondition4Frames = 0;
         }
     } else {

@@ -93,7 +93,7 @@ void Pokemon::UpdateConditionWaitState(Vec3 *move) {
         ClearCaptureBlockedFlag();
         SetAnimation(0);
         ApplyFall(move);
-        if ((mPokemonFlags & 2) == 0) {
+        if ((mPokemonFlags & POKEMON_FLAG_CONDITION2) == 0) {
             SetState(POKEMON_STATE_DECIDE);
         }
     }

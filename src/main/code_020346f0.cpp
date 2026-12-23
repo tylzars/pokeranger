@@ -48,7 +48,7 @@ void Pokemon::UpdateFlyAwayState(Vec3 *velocity) {
         case 3:
             if (IsAnimEnding(&mAnim, mData)) {
                 mHidden = 1;
-                mDrawFlags = mDrawFlags | 1;
+                mDrawFlags = mDrawFlags | BILLBOARD_FLAG_HIDDEN;
                 mShadow.mHidden = 1;
                 mStep = 10;
             }
@@ -57,10 +57,10 @@ void Pokemon::UpdateFlyAwayState(Vec3 *velocity) {
             ModeMgr *modeMgr = gModeMgr;
             modeMgr->func_v78(GetCharacterPartyIndex(), this);
             mHidden = 1;
-            mDrawFlags = mDrawFlags | 1;
+            mDrawFlags = mDrawFlags | BILLBOARD_FLAG_HIDDEN;
             mShadow.mHidden = 1;
             SetCollisionEnabled(0);
-            mCharacterFlags &= ~0x10;
+            mCharacterFlags &= ~CHARACTER_FLAG_IN_PLAY;
             SetState(POKEMON_STATE_OUT_OF_PLAY);
             break;
         }
@@ -159,7 +159,7 @@ void Pokemon::UpdateCarryAwayState(Vec3 *velocity) {
         case 2:
             if (AdvanceMove(velocity, 0x600) || !IsInView()) {
                 ((Pokemon *) mOtherObject.GetCharacter())->EndStateHold(this);
-                mCharacterFlags &= ~0x10;
+                mCharacterFlags &= ~CHARACTER_FLAG_IN_PLAY;
                 SetState(POKEMON_STATE_OUT_OF_PLAY);
             } else {
                 position.x = GetPosition()->x;
@@ -207,7 +207,7 @@ void Pokemon::UpdateDeliverState(Vec3 *velocity) {
         case 2:
             if (AdvanceMove(velocity, 0x600) || !IsInView()) {
                 ((Pokemon *) mOtherObject.GetCharacter())->EndStateHoldAndRemove(this);
-                mCharacterFlags &= ~0x10;
+                mCharacterFlags &= ~CHARACTER_FLAG_IN_PLAY;
                 SetState(POKEMON_STATE_OUT_OF_PLAY);
             }
             break;

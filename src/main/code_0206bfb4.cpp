@@ -75,27 +75,27 @@ void DrawEffect(EffectControl *effect, s32 tint) {
             // Some species leave one effect of their own undrawn while a draw flag is set on them.
             ownerNumber = owner->GetCharacterId();
             if (ownerNumber == 30 || ownerNumber == 31 || ownerNumber == 178) {
-                if (effect->mEffectId == 101 && (owner->mDrawFlags & 0x200) != 0) {
+                if (effect->mEffectId == 101 && (owner->mDrawFlags & BILLBOARD_FLAG_HIDDEN_AS_OTHER) != 0) {
                     return;
                 }
             }
             if (ownerNumber == 58) {
-                if (effect->mEffectId == 100 && (owner->mDrawFlags & 0x200) != 0) {
+                if (effect->mEffectId == 100 && (owner->mDrawFlags & BILLBOARD_FLAG_HIDDEN_AS_OTHER) != 0) {
                     return;
                 }
             }
             if (ownerNumber == 59) {
-                if (effect->mEffectId == 0x176 && (owner->mDrawFlags & 0x200) != 0) {
+                if (effect->mEffectId == 0x176 && (owner->mDrawFlags & BILLBOARD_FLAG_HIDDEN_AS_OTHER) != 0) {
                     return;
                 }
             }
             if (ownerNumber == 124) {
-                if (effect->mEffectId == 0x13f && (owner->mDrawFlags & 0x200) != 0) {
+                if (effect->mEffectId == 0x13f && (owner->mDrawFlags & BILLBOARD_FLAG_HIDDEN_AS_OTHER) != 0) {
                     return;
                 }
             }
             if (ownerNumber == 125) {
-                if (effect->mEffectId == 0x179 && (owner->mDrawFlags & 0x200) != 0) {
+                if (effect->mEffectId == 0x179 && (owner->mDrawFlags & BILLBOARD_FLAG_HIDDEN_AS_OTHER) != 0) {
                     return;
                 }
             }

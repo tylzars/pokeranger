@@ -132,7 +132,7 @@ Telop::Telop(s32 rowId)
     SetBillboardPosition(mBillboard, billboardPosition);
     SetVec(&secondPosition, 0, 0, 0x800);
     SetBillboardPosition(mSecondBillboard, secondPosition);
-    GetBillboardTexture(mBillboard)->mFlags |= 0x20;
+    GetBillboardTexture(mBillboard)->mFlags |= TEXTURE_VRAM_LARGE_PALETTE;
     GetBillboardTexture(mSecondBillboard)->mFlags |= TEXTURE_VRAM_LARGE_PALETTE;
     Start(rowId);
 }

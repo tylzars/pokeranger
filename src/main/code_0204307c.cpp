@@ -152,19 +152,19 @@ void Pokemon::GetMemberFollowPosition(s32 player, s32 member, Vec3 *output) {
 void Pokemon::ApplyPokemonFlags(u32 flags) {
     Vec3 unused;
     SetVec(&unused, 0, 0, 0);
-    if ((flags & 0x20) != 0 && mKind == 0) {
+    if ((flags & POKEMON_FLAG_HIDDEN_WAIT) != 0 && mKind == 0) {
         if (mUsesSpawnHeading != 0) {
             SetHiddenWaitStateWithAngle(mSpawnHeading);
         } else {
             SetHiddenWaitState();
         }
-    } else if ((flags & 0x10) != 0) {
-        mPokemonFlags &= ~0x10;
-    } else if ((flags & 2) != 0) {
+    } else if ((flags & POKEMON_FLAG_CAPTURE_BLOCKED) != 0) {
+        mPokemonFlags &= ~POKEMON_FLAG_CAPTURE_BLOCKED;
+    } else if ((flags & POKEMON_FLAG_CONDITION2) != 0) {
         ApplyCondition2();
-    } else if ((flags & 4) != 0) {
+    } else if ((flags & POKEMON_FLAG_CONDITION4) != 0) {
         ApplyCondition4();
-    } else if ((flags & 8) != 0) {
+    } else if ((flags & POKEMON_FLAG_CONDITION8) != 0) {
         ApplyCondition8();
     } else if ((flags & 0x100) != 0 && mKind == 0) {
         Vec3 *playerPosition = GetPlayerPosition();
@@ -174,9 +174,9 @@ void Pokemon::ApplyPokemonFlags(u32 flags) {
         mTargetSet = 1;
         mRunning = 1;
         SetState(POKEMON_STATE_MOVE);
-    } else if ((flags & 0x400) != 0) {
+    } else if ((flags & POKEMON_FLAG_HIDING) != 0) {
         mHidden = 1;
-        mDrawFlags |= 1;
+        mDrawFlags |= BILLBOARD_FLAG_HIDDEN;
         mShadow.mHidden = 1;
         SetGroundEffect(1);
     }
@@ -409,7 +409,7 @@ BOOL Pokemon::IsInSteeredState() {
 
 // True when a line loop adds nothing to the count.
 s32 Pokemon::IgnoresLoops() {
-    if ((mPokemonFlags & 0x10) != 0) {
+    if ((mPokemonFlags & POKEMON_FLAG_CAPTURE_BLOCKED) != 0) {
         return 1;
     }
     return mIgnoresHits;
@@ -470,7 +470,7 @@ void Pokemon::RequestLineHitReaction() {
     if ((s32) mLineHitReaction > 0) {
         return;
     }
-    if ((mPokemonFlags & 0x10) != 0) {
+    if ((mPokemonFlags & POKEMON_FLAG_CAPTURE_BLOCKED) != 0) {
         return;
     }
     if (mIgnoresHits != 0) {
@@ -617,7 +617,7 @@ BOOL Pokemon::IsHidden() {
     if (mCanHide != 0 && mHidden != 0) {
         return TRUE;
     }
-    if (mHiddenByTerrain != 0 && (mDrawFlags & 1) != 0) {
+    if (mHiddenByTerrain != 0 && (mDrawFlags & BILLBOARD_FLAG_HIDDEN) != 0) {
         return TRUE;
     }
     return FALSE;
@@ -747,7 +747,7 @@ void Pokemon::StartFadeOut() {
 void Pokemon::RequestOtherKind2Leave() {
     Pokemon *other;
     for (other = mList->mFirst; other != NULL; other = other->mNext) {
-        if (other != this && (other->mCharacterFlags & 0x10) != 0 && other->mKind == 2) {
+        if (other != this && (other->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) != 0 && other->mKind == 2) {
             if (GetCharacterId() == 0x52) {
                 SetPokemonSpecies(this, 0x51);
             }
@@ -795,13 +795,13 @@ void Pokemon::SetHiddenWaitStateWithAngle(s32 angle) {
 
 void Pokemon::SetHiddenWaitStateWithFall() {
     PrepareHiddenWaitState();
-    mPokemonFlags |= 0x40;
+    mPokemonFlags |= POKEMON_FLAG_REVEAL_FALL;
     SetState(POKEMON_STATE_HIDDEN_WAIT);
 }
 
 void Pokemon::SetHiddenWaitStateWithFallAttack() {
     PrepareHiddenWaitState();
-    mPokemonFlags |= 0x80;
+    mPokemonFlags |= POKEMON_FLAG_REVEAL_FALL_ATTACK;
     SetState(POKEMON_STATE_HIDDEN_WAIT);
 }
 
@@ -810,10 +810,10 @@ void Pokemon::PrepareHiddenWaitState() {
     SetCollisionEnabled(0);
     ResetCaptureCount();
     mHidden = 1;
-    mDrawFlags |= 1;
+    mDrawFlags |= BILLBOARD_FLAG_HIDDEN;
     mShadow.mHidden = 1;
     mHitKind = 0;
-    mPokemonFlags |= 0x20;
+    mPokemonFlags |= POKEMON_FLAG_HIDDEN_WAIT;
 }
 
 static s32 gIndexedAnimationIds[14] = {0, 1, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15};
@@ -871,24 +871,24 @@ void Pokemon::StartPushSpinState(Vec3 *velocity) {
 }
 
 void Pokemon::EnterOutOfPlayState() {
-    mPokemonFlags |= 0x200;
+    mPokemonFlags |= POKEMON_FLAG_HIDDEN_OUT_OF_PLAY;
     SetCollisionEnabled(0);
     mHidden = 1;
-    mDrawFlags |= 1;
+    mDrawFlags |= BILLBOARD_FLAG_HIDDEN;
     mShadow.mHidden = 1;
-    mCharacterFlags &= ~0x10;
+    mCharacterFlags &= ~CHARACTER_FLAG_IN_PLAY;
     mHitKind = 0;
     SetTouchable(0);
     SetState(POKEMON_STATE_OUT_OF_PLAY);
 }
 
 void Pokemon::LeaveOutOfPlayState() {
-    mPokemonFlags &= ~0x200;
+    mPokemonFlags &= ~POKEMON_FLAG_HIDDEN_OUT_OF_PLAY;
     SetCollisionEnabled(1);
     mHidden = 0;
-    mDrawFlags &= ~1;
+    mDrawFlags &= ~BILLBOARD_FLAG_HIDDEN;
     mShadow.mHidden = 0;
-    mCharacterFlags |= 0x10;
+    mCharacterFlags |= CHARACTER_FLAG_IN_PLAY;
     SetState(POKEMON_STATE_INITIAL);
 }
 
@@ -1072,7 +1072,7 @@ s32 Pokemon::GetBestPercentAgainstSelf() {
     best = 0;
     other = mList->mFirst;
     while (other != NULL) {
-        if (other != this && (other->mCharacterFlags & 0x10) != 0 && other->mKind == 2) {
+        if (other != this && (other->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) != 0 && other->mKind == 2) {
             percent = other->GetPercentAgainstKind(kind);
             if (percent > best) {
                 best = percent;
@@ -1147,11 +1147,11 @@ void Pokemon::SetIgnoresHomeArea(u8 ignores) {
 
 void Pokemon::ApplyCondition8() {
     s32 frames;
-    if ((mPokemonFlags & 8) == 0) {
+    if ((mPokemonFlags & POKEMON_FLAG_CONDITION8) == 0) {
         PlayWazaSound(gWazaSound, 0x202f);
     }
     SetAnimation(0);
-    mPokemonFlags |= 8;
+    mPokemonFlags |= POKEMON_FLAG_CONDITION8;
     SetCondition8Effect(this, 1);
     frames = (mRecord->mHitRates->mHitType2Rate * 240) / 100;
     if (mConditionTimer < frames) {
@@ -1163,7 +1163,7 @@ void Pokemon::ApplyCondition8() {
 void Pokemon::ApplyCondition4() {
     s32 frames;
     SetAnimation(0);
-    mPokemonFlags |= 4;
+    mPokemonFlags |= POKEMON_FLAG_CONDITION4;
     SetCondition4Effect(this, 1);
     frames = (mRecord->mHitRates->mCondition4TimeRate * 300) / 100;
     if (mConditionTimer < frames) {
@@ -1175,7 +1175,7 @@ void Pokemon::ApplyCondition4() {
 void Pokemon::ApplyCondition2() {
     s32 frames;
     SetAnimation(0);
-    mPokemonFlags |= 2;
+    mPokemonFlags |= POKEMON_FLAG_CONDITION2;
     frames = (mRecord->mHitRates->mCondition2TimeRate * 180) / 100;
     if (mConditionTimer < frames) {
         mConditionTimer = frames;

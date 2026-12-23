@@ -197,7 +197,7 @@ void Pokemon::UpdateRiseAwayState(Vec3 *velocity) {
     velocity->y += 0x400;
     if (HasRisenOutOfView(this) != 0) {
         mHitKind = 0;
-        mCharacterFlags &= ~0x10;
+        mCharacterFlags &= ~CHARACTER_FLAG_IN_PLAY;
         SetState(POKEMON_STATE_OUT_OF_PLAY);
         if (IsCharacterHandleValid(&mOtherObject) != 0) {
             released = (Pokemon *) mOtherObject.GetCharacter();
@@ -286,12 +286,12 @@ void Pokemon::UpdateSinkState(Vec3 *velocity) {
             if (velocity->y + GetPosition()->y < -0x8000) {
                 SetPositionCoords(GetPosition()->x, 0, GetPosition()->z);
                 mHidden = 1;
-                mDrawFlags &= ~2;
+                mDrawFlags &= ~BILLBOARD_FLAG_CLIPPED;
                 SetState(POKEMON_STATE_MOVE);
             } else {
                 mHidden = 0;
                 mClipHeight = -GetPosition()->y >> 9;
-                mDrawFlags |= 2;
+                mDrawFlags |= BILLBOARD_FLAG_CLIPPED;
                 SetGroundEffect(1);
             }
             break;
@@ -314,9 +314,9 @@ void Pokemon::UpdateEmergeState(Vec3 *velocity) {
             mHidden = 0;
             if (velocity->y + GetPosition()->y < 0) {
                 mClipHeight = -GetPosition()->y >> 9;
-                mDrawFlags |= 2;
+                mDrawFlags |= BILLBOARD_FLAG_CLIPPED;
             } else {
-                mDrawFlags &= ~2;
+                mDrawFlags &= ~BILLBOARD_FLAG_CLIPPED;
                 mStep = 2;
             }
             break;
@@ -372,11 +372,11 @@ void Pokemon::UpdateLeapOutState(Vec3 *velocity) {
                     segment = GetSegmentPosition(mSegmentChain, i);
                     if (segment->y > 0) {
                         if (mSegmentChain->mData != NULL && i <= mSegmentChain->mData->mSegmentCount) {
-                            mSegmentChain->mSegments[i].mBillboard->mDrawFlags &= ~1;
+                            mSegmentChain->mSegments[i].mBillboard->mDrawFlags &= ~BILLBOARD_FLAG_HIDDEN;
                         }
                     } else {
                         if (mSegmentChain->mData != NULL && i <= mSegmentChain->mData->mSegmentCount) {
-                            mSegmentChain->mSegments[i].mBillboard->mDrawFlags |= 1;
+                            mSegmentChain->mSegments[i].mBillboard->mDrawFlags |= BILLBOARD_FLAG_HIDDEN;
                         }
                         if (spawned == 0 && (mUpdateFrames & 15) == 0) {
                             spawned = 1;
@@ -422,7 +422,7 @@ void Pokemon::UpdateLeapOutState(Vec3 *velocity) {
                 if (segment->y > 0) {
                     anyAbove = 1;
                     if (mSegmentChain->mData != NULL && i <= mSegmentChain->mData->mSegmentCount) {
-                        mSegmentChain->mSegments[i].mBillboard->mDrawFlags &= ~1;
+                        mSegmentChain->mSegments[i].mBillboard->mDrawFlags &= ~BILLBOARD_FLAG_HIDDEN;
                     }
                     if (spawned == 0 && (mUpdateFrames & 15) == 0) {
                         spawned = 1;
@@ -433,7 +433,7 @@ void Pokemon::UpdateLeapOutState(Vec3 *velocity) {
                     }
                 } else {
                     if (mSegmentChain->mData != NULL && i <= mSegmentChain->mData->mSegmentCount) {
-                        mSegmentChain->mSegments[i].mBillboard->mDrawFlags |= 1;
+                        mSegmentChain->mSegments[i].mBillboard->mDrawFlags |= BILLBOARD_FLAG_HIDDEN;
                     }
                 }
             }

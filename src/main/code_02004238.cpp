@@ -11,9 +11,9 @@
 
 void UpdateCharacterInView(Character *character) {
     if (character->IsPointInView(character->GetPosition(), character->mViewExtent) != 0) {
-        character->mCharacterFlags &= 0xfdffffff;
+        character->mCharacterFlags &= ~CHARACTER_FLAG_OUT_OF_VIEW;
     } else {
-        character->mCharacterFlags |= 0x2000000;
+        character->mCharacterFlags |= CHARACTER_FLAG_OUT_OF_VIEW;
     }
 }
 
@@ -21,7 +21,7 @@ void Character::Draw() {
     u16 color;
     Vec3 *positionPtr;
     Billboard::Draw();
-    if ((mCharacterFlags & 0x3e0) != 0) {
+    if ((mCharacterFlags & CHARACTER_FLAGS_OUTLINES) != 0) {
         s32 outlinePalette = GetCharacterOutlinePalette(this);
         if (outlinePalette != 0) {
             mPaletteOverride = outlinePalette;
@@ -60,7 +60,7 @@ void Character::Draw() {
 }
 
 void RefreshCharacterTouchable(Character *character) {
-    if ((character->mCharacterFlags & 0xe000) != 0) {
+    if ((character->mCharacterFlags & CHARACTER_FLAGS_HIDDEN) != 0) {
         character->TPTarget::mTouchFlags &= ~2;
     } else {
         character->TPTarget::mTouchFlags |= 2;

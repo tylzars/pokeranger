@@ -29,7 +29,7 @@ Pokemon *Pokemon::StateFindNearestFollower() {
     Pokemon *nearest = NULL;
     int nearestDist = 0x7fffffff;
     for (object = mList->mFirst; object != NULL; object = object->mNext) {
-        if (object != this && (object->mCharacterFlags & 0x10) && object->mKind == 1) {
+        if (object != this && (object->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) && object->mKind == 1) {
             void *speciesTable = gPokemonDataTable;
             if (IsExcludedSpecies(speciesTable, object->GetCharacterId()) == 0) {
                 Vec3 *pos = GetPosition();
@@ -56,7 +56,7 @@ void Pokemon::UpdateBlockCaptureState(Vec3 *velocity) {
     switch (mStep) {
         case 0:
             mFallAccel = mBaseFallAccel;
-            mPokemonFlags |= 0x10;
+            mPokemonFlags |= POKEMON_FLAG_CAPTURE_BLOCKED;
             SpawnFacingRecordEffect();
             if (mAnimData10) {
                 SetAnimation(10);

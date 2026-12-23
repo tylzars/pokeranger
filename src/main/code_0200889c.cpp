@@ -34,7 +34,7 @@ void Player::CollideWithHitAreas() {
     if (mKind == 1) {
         HitArea *area;
         for (area = hitAreas->mHead; area != NULL; area = GetNextHitArea(area)) {
-            if ((area->mFlags & 1) != 0) {
+            if ((area->mFlags & HIT_AREA_FLAG_ENABLED) != 0) {
                 Character *owner = area->mOwner.GetCharacter();
                 if (owner != this) {
                     if ((area->mTargetMask & 0x10) != 0) {
@@ -50,7 +50,7 @@ void Player::CollideWithHitAreas() {
     } else if (mKind == 2) {
         HitArea *area;
         for (area = hitAreas->mHead; area != NULL; area = GetNextHitArea(area)) {
-            if ((area->mFlags & 1) != 0) {
+            if ((area->mFlags & HIT_AREA_FLAG_ENABLED) != 0) {
                 Character *owner = area->mOwner.GetCharacter();
                 if (owner != this) {
                     if ((area->mTargetMask & 0x20) != 0) {
@@ -142,7 +142,7 @@ s32 Player::StopAndEnterDropWaitState() {
 
 s32 Player::EndStateHoldAndRemove(Character *character) {
     EnterRestState();
-    character->mCharacterFlags |= 4;
+    character->mCharacterFlags |= CHARACTER_FLAG_DELETE_REQUESTED;
     mStateHeld = FALSE;
     return 1;
 }

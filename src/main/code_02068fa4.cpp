@@ -122,7 +122,7 @@ void UpdateCurveBeamEffect(PolygonEffect *effect) {
         for (i = 0; i < POLYGON_EFFECT_HIT_AREA_COUNT; i++) {
             HitArea *area = FindHitArea(&gMapMgr->mCurrentMap->mHitAreas.mActiveList, hitParams->mHitAreaIds[i]);
             if (area != NULL) {
-                area->mFlags |= 1;
+                area->mFlags |= HIT_AREA_FLAG_ENABLED;
                 VEC_Subtract(&point, &params->mStart, &areaPosition);
                 VEC_MultAdd(
                     (((i << 12) / POLYGON_EFFECT_HIT_AREA_COUNT) + (effect->mCurveBeamParams.mElapsedFrames << 8)) &
@@ -225,9 +225,9 @@ void UpdateJaggedBeamEffect(PolygonEffect *effect) {
             HitArea *area = FindHitArea(&gMapMgr->mCurrentMap->mHitAreas.mActiveList, params->mHitAreaIds[i]);
             if (area != NULL) {
                 if (distance >= params->mLength) {
-                    area->mFlags &= ~1;
+                    area->mFlags &= ~HIT_AREA_FLAG_ENABLED;
                 } else {
-                    area->mFlags |= 1;
+                    area->mFlags |= HIT_AREA_FLAG_ENABLED;
                     s32 x = params->mStart.x;
                     s32 y = params->mStart.y;
                     s32 z = params->mStart.z;

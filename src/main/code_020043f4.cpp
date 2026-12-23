@@ -39,7 +39,7 @@ void Character::UpdateAnim() {
     Billboard *billboard;
     s32 animIndex;
     u32 prevAnimIndex;
-    if ((mCharacterFlags & 0x400) != 0) {
+    if ((mCharacterFlags & CHARACTER_FLAG_ANIM_ADVANCES) != 0) {
         if (GetCharacterKind() != 3 && GetCharacterKind() != 4 && mAnimWritten == 0) {
             prevAnimIndex = mFacing;
             animIndex = GetDirectionAnimIndex(prevAnimIndex, GetHeading(), mFacingMode);
@@ -58,7 +58,7 @@ void Character::UpdateBillboardPosition() {
 }
 
 void Character::DrawCharacter() {
-    if ((mCharacterFlags & 0xe000) == 0) {
+    if ((mCharacterFlags & CHARACTER_FLAGS_HIDDEN) == 0) {
         SetZSortPolygonAttr(*this, 0, 0, 3, 0, mAlpha, 0);
         SetBillboardColor(*this, 0x7fff);
         DrawOrAddZSort(*this, GetPosition()->z, 3);
@@ -68,13 +68,13 @@ void Character::DrawCharacter() {
 s32 GetCharacterOutlinePalette(Character *character) {
     u32 flags = character->mCharacterFlags;
     s32 kind;
-    if ((flags & 0x80) != 0) {
+    if ((flags & CHARACTER_FLAG_ORANGE_OUTLINE) != 0) {
         return GetVramPaletteOffset(&gCharacterMgr->mOutlinePaletteVram[2]);
     }
-    if ((flags & 0x100) != 0) {
+    if ((flags & CHARACTER_FLAG_GREEN_OUTLINE) != 0) {
         return GetVramPaletteOffset(&gCharacterMgr->mOutlinePaletteVram[3]);
     }
-    if ((flags & 0x20) != 0) {
+    if ((flags & CHARACTER_FLAG_KIND_OUTLINE) != 0) {
         kind = character->GetShownKind();
         if (kind == 4 || kind == 0) {
             return GetVramPaletteOffset(&gCharacterMgr->mOutlinePaletteVram[1]);
@@ -93,10 +93,10 @@ s32 GetCharacterOutlinePalette(Character *character) {
         }
         return GetVramPaletteOffset(&gCharacterMgr->mOutlinePaletteVram[0]);
     }
-    if ((flags & 0x40) != 0) {
+    if ((flags & CHARACTER_FLAG_CYAN_OUTLINE) != 0) {
         return GetVramPaletteOffset(&gCharacterMgr->mOutlinePaletteVram[1]);
     }
-    if ((flags & 0x200) != 0) {
+    if ((flags & CHARACTER_FLAG_PURPLE_OUTLINE) != 0) {
         return GetVramPaletteOffset(&gCharacterMgr->mOutlinePaletteVram[4]);
     }
     return 0;

@@ -43,7 +43,7 @@ void CheckYakumonoHits(Yakumono *yakumono) {
     HitAreaList *list;
     HitArea *area;
     Character *none;
-    if ((yakumono->mCharacterFlags & 3) == 0) {
+    if ((yakumono->mCharacterFlags & (CHARACTER_FLAG_NEAR_VIEW | CHARACTER_FLAG_ALWAYS_UPDATE)) == 0) {
         return;
     }
     if (yakumono->mHitEnabled == FALSE) {
@@ -55,7 +55,7 @@ void CheckYakumonoHits(Yakumono *yakumono) {
     }
     none = NULL;
     for (area = list->mHead; area != NULL; area = GetNextHitArea(area)) {
-        if ((area->mFlags & 1) != 0) {
+        if ((area->mFlags & HIT_AREA_FLAG_ENABLED) != 0) {
             if ((area->mTargetMask & 8) != 0) {
                 if (area->mOwner.GetCharacter() != yakumono) {
                     CollCommon &coll = *yakumono;
@@ -81,7 +81,7 @@ void Yakumono::UpdateAnim() {
         return;
     }
     Character::UpdateAnim();
-    if (mSecondBillboard != NULL && (mCharacterFlags & 0x400) != 0) {
+    if (mSecondBillboard != NULL && (mCharacterFlags & CHARACTER_FLAG_ANIM_ADVANCES) != 0) {
         AdvanceBillboardAnim(mSecondBillboard);
     }
     if (mSegmentChain != NULL) {
@@ -128,13 +128,13 @@ static inline u16 MultiplyYakumonoColors(s32 color, s32 color2) {
 
 static inline void SetBillboardWhiteWeights(Billboard *billboard, u16 color) {
     billboard->mPaletteBlend.mWhiteWeights = color;
-    billboard->mDrawFlags |= 0x100;
+    billboard->mDrawFlags |= BILLBOARD_FLAG_PALETTE_DIRTY;
 }
 
 static inline void SetBillboardTint(Billboard *billboard, u16 value, u8 value2) {
     billboard->mPaletteBlend.mTintColor = value;
     billboard->mPaletteBlend.mTintWeight = value2;
-    billboard->mDrawFlags |= 0x100;
+    billboard->mDrawFlags |= BILLBOARD_FLAG_PALETTE_DIRTY;
 }
 
 static inline u16 AddColors(s32 color, s32 color2) {
@@ -167,7 +167,7 @@ void Yakumono::DrawCharacter() {
         SetBillboardPosition(*this, *GetPosition());
         return;
     }
-    if ((mCharacterFlags & 0xe000) == 0) {
+    if ((mCharacterFlags & CHARACTER_FLAGS_HIDDEN) == 0) {
         if (mDrawDesc != NULL) {
             u16 color;
             u16 vertexColor;
@@ -177,7 +177,7 @@ void Yakumono::DrawCharacter() {
             s32 tint = mCommandRunner.mAddColorFade.mColor;
             color = AddColors(baseColor, tint);
             Billboard::mPaletteBlend.mWhiteWeights = color;
-            mDrawFlags |= 0x100;
+            mDrawFlags |= BILLBOARD_FLAG_PALETTE_DIRTY;
             if (mSecondBillboard != NULL) {
                 SetBillboardWhiteWeights(mSecondBillboard, color);
             }
@@ -192,7 +192,7 @@ void Yakumono::DrawCharacter() {
             value = mTintAlpha;
             Billboard::mPaletteBlend.mTintColor = color;
             Billboard::mPaletteBlend.mTintWeight = value;
-            mDrawFlags |= 0x100;
+            mDrawFlags |= BILLBOARD_FLAG_PALETTE_DIRTY;
             if (mSecondBillboard != NULL) {
                 SetBillboardTint(mSecondBillboard, color, value);
             }
@@ -200,9 +200,9 @@ void Yakumono::DrawCharacter() {
             mAlpha = (((mCommandRunner.mAlphaLevel << 8) / 30) * mDrawDesc->mAlpha) >> 8;
             clipHeight = mCommandRunner.mClipHeight;
             if (clipHeight == 0) {
-                mDrawFlags &= ~2;
+                mDrawFlags &= ~BILLBOARD_FLAG_CLIPPED;
             } else {
-                mDrawFlags |= 2;
+                mDrawFlags |= BILLBOARD_FLAG_CLIPPED;
                 mClipHeight = clipHeight;
             }
             Vec3 pos = *GetPosition();
@@ -253,9 +253,9 @@ void Yakumono::DrawCharacter() {
                         if (mSegmentChain->mData != NULL && i <= mSegmentChain->mData->mSegmentCount) {
                             Billboard *billboard = mSegmentChain->mSegments[i].mBillboard;
                             if (hidden != FALSE) {
-                                billboard->mDrawFlags |= 1;
+                                billboard->mDrawFlags |= BILLBOARD_FLAG_HIDDEN;
                             } else {
-                                billboard->mDrawFlags &= ~1;
+                                billboard->mDrawFlags &= ~BILLBOARD_FLAG_HIDDEN;
                             }
                         }
                     }
@@ -312,7 +312,7 @@ void Yakumono::Draw() {
     BOOL outlineExtras;
     DrawYakumonoExtras(this);
     Character::Draw();
-    if ((mCharacterFlags & 0x3e0) == 0) {
+    if ((mCharacterFlags & CHARACTER_FLAGS_OUTLINES) == 0) {
         return;
     }
     outlinePalette = GetCharacterOutlinePalette(this);
@@ -342,7 +342,7 @@ void DrawYakumonoShadow(Yakumono *yakumono) {
     s32 alpha;
     s32 shadowAlpha;
     if (yakumono->IsInView() != FALSE) {
-        if ((yakumono->mCharacterFlags & 0xe000) == 0) {
+        if ((yakumono->mCharacterFlags & CHARACTER_FLAGS_HIDDEN) == 0) {
             Vec3 ground = *yakumono->GetPosition();
             ground.y = 0;
             if (yakumono->mDrawDesc != NULL) {

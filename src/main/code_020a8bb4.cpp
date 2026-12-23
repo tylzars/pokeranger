@@ -58,7 +58,7 @@ void InitTrialFields(Trial *trial) {
     trial->mSoundSeqId = 0xffff0000;
     trial->mUseDemoPen = FALSE;
     trial->mUsedDemoPen = FALSE;
-    trial->mArrow.mDrawFlags |= 1;
+    trial->mArrow.mDrawFlags |= BILLBOARD_FLAG_HIDDEN;
     SetVec(&scale, 0x10000, 0x10000, 0x1000);
     trial->mArrow.mScale.x = scale.x;
     trial->mArrow.mScale.y = scale.y;

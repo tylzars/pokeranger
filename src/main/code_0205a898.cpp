@@ -279,14 +279,14 @@ MapSpawnSlot *InitCharacterSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, C
                     if ((spawn->mFlags & 2) != 0) {
                         pokemon->mCharacterFlags |= 0x80000;
                     }
-                    if ((spawn->mFlags & 8) != 0) {
-                        pokemon->mCharacterFlags |= 0x1000000;
+                    if ((spawn->mFlags & SPAWN_FLAG_NOT_REMOVABLE) != 0) {
+                        pokemon->mCharacterFlags |= CHARACTER_FLAG_NOT_REMOVABLE;
                     }
-                    if ((spawn->mFlags & 4) != 0) {
+                    if ((spawn->mFlags & SPAWN_FLAG_DISABLED) != 0) {
                         pokemon->mDisabled = 1;
                     }
-                    if ((spawn->mFlags & 0x100) != 0) {
-                        pokemon->mCharacterFlags |= 0x200000;
+                    if ((spawn->mFlags & SPAWN_FLAG_NOT_SHOWN_ON_MAP) != 0) {
+                        pokemon->mCharacterFlags |= CHARACTER_FLAG_NOT_SHOWN_ON_MAP;
                     }
                     if ((spawn->mFlags & SPAWN_FLAG_KEEPS_HOME_AREA) != 0) {
                         pokemon->SetIgnoresHomeArea(0);
@@ -670,13 +670,13 @@ Character *UpdatePlayerSpawnSlot(MapSpawnSlot *slot, Map *map, s32 slotId) {
             if (value > 0) {
                 SetCharacterScript(gCharacterMgr, character, value);
             }
-            if ((firstMetOrFlags & 4) != 0) {
+            if ((firstMetOrFlags & SPAWN_FLAG_DISABLED) != 0) {
                 character->mDisabled = 1;
             }
-            if ((firstMetOrFlags & 0x100) != 0) {
-                character->mCharacterFlags |= 0x200000;
+            if ((firstMetOrFlags & SPAWN_FLAG_NOT_SHOWN_ON_MAP) != 0) {
+                character->mCharacterFlags |= CHARACTER_FLAG_NOT_SHOWN_ON_MAP;
             }
-            if ((firstMetOrFlags & 0x40) != 0) {
+            if ((firstMetOrFlags & SPAWN_FLAG_STARTS_HOVERING) != 0) {
                 player->StartHover(0);
             }
             slot->mSpawnCharacterId = character->mSpawnCharacterId;

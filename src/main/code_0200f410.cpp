@@ -186,14 +186,14 @@ static inline void RemoveCharacterFromList(Player *character) {
 
 void SetCharacterHeading(Player *character, s32 heading) {
     character->mCharacterHeading = heading;
-    if (character->mCharacterFlags & 0x800) {
+    if (character->mCharacterFlags & CHARACTER_FLAG_ANIM_UPDATES) {
         character->mAnimator.mAngle = heading;
         character->mAnimator.mIsDirectionSet = 0;
     }
 }
 
 void Player::SetRideHeading(s32 heading) {
-    if (mCharacterFlags & 0x800) {
+    if (mCharacterFlags & CHARACTER_FLAG_ANIM_UPDATES) {
         mRideAnimator.mAngle = heading;
         mRideAnimator.mIsDirectionSet = 0;
     }
@@ -481,8 +481,8 @@ Player::Player(PlayerMemberRecord *spawn, Map *map)
                 }
             }
             self->mPlayerPad.mPlayerIndex = spawn->mPlayerIndex;
-            self->mCharacterFlags |= 0x10000;
-            self->mCharacterFlags |= 0x20000;
+            self->mCharacterFlags |= CHARACTER_FLAG_MAP_TINT0_DISABLED;
+            self->mCharacterFlags |= CHARACTER_FLAG_MAP_TINT3_DISABLED;
         } else if (self->mKind == 2) {
             if (gMissionData != NULL) {
                 self->mCharacterId = spawn->mIds.mPlayerIdOrDataIndex;
@@ -536,9 +536,9 @@ Player::Player(PlayerMemberRecord *spawn, Map *map)
         }
         self->mCharacterData = gPlayerData->mCharacterTable + characterIndex;
         if (self->mCharacterData->mDrawsPartsReversed != 0) {
-            self->mDrawFlags |= 4;
+            self->mDrawFlags |= BILLBOARD_FLAG_REVERSE_PARTS;
         } else {
-            self->mDrawFlags &= ~4;
+            self->mDrawFlags &= ~BILLBOARD_FLAG_REVERSE_PARTS;
         }
         if (self->mCharacterData->mDirectionModeIndex == 0) {
             self->mFacingMode = 1;
@@ -575,7 +575,7 @@ Player::Player(PlayerMemberRecord *spawn, Map *map)
         if (rideKind != 0) {
             self->SetupRide(rideKind, FALSE);
         }
-        self->mCharacterFlags |= 0x10;
+        self->mCharacterFlags |= CHARACTER_FLAG_IN_PLAY;
         TPTarget &base = *self;
         base.func_v2(self);
         self->mTouchPriority = 4;
@@ -717,11 +717,11 @@ s32 Player::GetPlayerKind() {
 void Player::SetMemberIndex(s32 memberIndex) {
     mMemberIndex = memberIndex;
     if (memberIndex == 255) {
-        mCharacterFlags = mCharacterFlags & ~0x10000;
-        mCharacterFlags = mCharacterFlags & ~0x20000;
+        mCharacterFlags = mCharacterFlags & ~CHARACTER_FLAG_MAP_TINT0_DISABLED;
+        mCharacterFlags = mCharacterFlags & ~CHARACTER_FLAG_MAP_TINT3_DISABLED;
     } else {
-        mCharacterFlags = mCharacterFlags | 0x10000;
-        mCharacterFlags = mCharacterFlags | 0x20000;
+        mCharacterFlags = mCharacterFlags | CHARACTER_FLAG_MAP_TINT0_DISABLED;
+        mCharacterFlags = mCharacterFlags | CHARACTER_FLAG_MAP_TINT3_DISABLED;
     }
 }
 
@@ -732,7 +732,7 @@ BOOL ShouldSkipUpdate(Player *character) {
     if (character->mState == 36) {
         return FALSE;
     }
-    if (character->mCharacterFlags & 3) {
+    if (character->mCharacterFlags & (CHARACTER_FLAG_NEAR_VIEW | CHARACTER_FLAG_ALWAYS_UPDATE)) {
         return FALSE;
     }
     if (character->mControl != NULL) {
@@ -897,13 +897,13 @@ void Player::UpdateOccasionalMotion() {
 }
 
 void Player::SetAnimUpdatesEnabled(s32 enabled) {
-    if (enabled == ((mCharacterFlags & 0x800) != 0)) {
+    if (enabled == ((mCharacterFlags & CHARACTER_FLAG_ANIM_UPDATES) != 0)) {
         return;
     }
     if (enabled != 0) {
-        mCharacterFlags = mCharacterFlags | 0x800;
+        mCharacterFlags = mCharacterFlags | CHARACTER_FLAG_ANIM_UPDATES;
     } else {
-        mCharacterFlags = mCharacterFlags & ~0x800;
+        mCharacterFlags = mCharacterFlags & ~CHARACTER_FLAG_ANIM_UPDATES;
     }
     if (enabled != 0) {
         SetCharacterHeading(this, mSavedHeading);
@@ -1808,9 +1808,9 @@ void Player::ReleaseRide() {
         }
         ResetBillboardAnimator(&mRideAnimator);
         if (mCharacterData->mDrawsPartsReversed != 0) {
-            mDrawFlags |= 4;
+            mDrawFlags |= BILLBOARD_FLAG_REVERSE_PARTS;
         } else {
-            mDrawFlags &= ~4;
+            mDrawFlags &= ~BILLBOARD_FLAG_REVERSE_PARTS;
         }
     }
     mRideKind = 0;
@@ -1846,7 +1846,7 @@ void Player::SetupRide(s32 rideKind, s32 loadFile) {
         }
     }
     mRideKind = rideKind;
-    mDrawFlags |= 4;
+    mDrawFlags |= BILLBOARD_FLAG_REVERSE_PARTS;
     SetupMoveParams();
 }
 

@@ -117,7 +117,7 @@ TrialCommand *ExecTrialMapCommands(Trial *trial, TrialCommand *command) {
                     upPos.z += (96 - command->mArg2) << 9;
                     SetBillboardPosition(trial->mArrow, upPos);
                     trial->mArrow.mAngle = 0;
-                    trial->mArrow.mDrawFlags &= ~1;
+                    trial->mArrow.mDrawFlags &= ~BILLBOARD_FLAG_HIDDEN;
                     RestartBillboardAnim(&trial->mArrow);
                     AdvanceBillboardAnim(&trial->mArrow);
                     trial->mArrow.mAnim.mFlags &= ~ANIM_FLAG_PAUSED;
@@ -128,7 +128,7 @@ TrialCommand *ExecTrialMapCommands(Trial *trial, TrialCommand *command) {
                     downPos.z += (96 - command->mArg2) << 9;
                     SetBillboardPosition(trial->mArrow, downPos);
                     trial->mArrow.mAngle = -0x8000;
-                    trial->mArrow.mDrawFlags &= ~1;
+                    trial->mArrow.mDrawFlags &= ~BILLBOARD_FLAG_HIDDEN;
                     RestartBillboardAnim(&trial->mArrow);
                     AdvanceBillboardAnim(&trial->mArrow);
                     trial->mArrow.mAnim.mFlags &= ~ANIM_FLAG_PAUSED;
@@ -139,7 +139,7 @@ TrialCommand *ExecTrialMapCommands(Trial *trial, TrialCommand *command) {
                     rightPos.z += (96 - command->mArg2) << 9;
                     SetBillboardPosition(trial->mArrow, rightPos);
                     trial->mArrow.mAngle = 0x4000;
-                    trial->mArrow.mDrawFlags &= ~1;
+                    trial->mArrow.mDrawFlags &= ~BILLBOARD_FLAG_HIDDEN;
                     RestartBillboardAnim(&trial->mArrow);
                     AdvanceBillboardAnim(&trial->mArrow);
                     trial->mArrow.mAnim.mFlags &= ~ANIM_FLAG_PAUSED;
@@ -150,13 +150,13 @@ TrialCommand *ExecTrialMapCommands(Trial *trial, TrialCommand *command) {
                     leftPos.z += (96 - command->mArg2) << 9;
                     SetBillboardPosition(trial->mArrow, leftPos);
                     trial->mArrow.mAngle = -0x4000;
-                    trial->mArrow.mDrawFlags &= ~1;
+                    trial->mArrow.mDrawFlags &= ~BILLBOARD_FLAG_HIDDEN;
                     RestartBillboardAnim(&trial->mArrow);
                     AdvanceBillboardAnim(&trial->mArrow);
                     trial->mArrow.mAnim.mFlags &= ~ANIM_FLAG_PAUSED;
                     trial->mUnk_2d8 = 60;
                 } else if (command->mVariant == 17) {
-                    trial->mArrow.mDrawFlags |= 1;
+                    trial->mArrow.mDrawFlags |= BILLBOARD_FLAG_HIDDEN;
                 }
                 command++;
                 break;

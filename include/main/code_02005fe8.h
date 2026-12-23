@@ -19,6 +19,10 @@ struct PaletteAnimCommand {
     /* 03 */ u8 mUnk_03;
 };
 
+// PaletteAnimPlayer::mFlags
+#define PALETTE_ANIM_DONE 4
+#define PALETTE_ANIM_JUMPED 8
+#define PALETTE_ANIM_IN_LOOP 0x10
 struct PaletteAnimPlayer {
     /* 00 */ u8 mCommandPos;
     /* 01 */ u8 mWaitTimer;

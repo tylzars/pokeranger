@@ -1749,7 +1749,7 @@ BOOL MapSnatch::AreAllPokemonCaptured() {
     Pokemon *pokemon = GetPokemonList()->mFirst;
     while (pokemon != NULL) {
         if (pokemon->mKind != 3) {
-            if (pokemon->IsCaptured() == 0 || (pokemon->mCharacterFlags & 0x10) != 0) {
+            if (pokemon->IsCaptured() == 0 || (pokemon->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) != 0) {
                 return FALSE;
             }
         }
@@ -2048,7 +2048,7 @@ void MoveDoneTargetToLineup(MapSnatch *mapSnatch) {
                                        ? (Pokemon *) mapSnatch->mTargets[i].mCharacter.mCharacter
                                        : 0;
                 if (pokemon->IsCaptured() != 0) {
-                    if ((pokemon->mCharacterFlags & 0x10) == 0) {
+                    if ((pokemon->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) == 0) {
                         if (mapSnatch->mTargets[i].mStaysCounted == 0) {
                             if (mapSnatch->mTargets[i].mCaptureRecorded != 0) {
                                 mapSnatch->mTargets[i].mFinished = 1;
@@ -2079,7 +2079,7 @@ void RecreatePartnerLineupPokemon(MapSnatch *mapSnatch) {
         if (mapSnatch->mLineup[i].mIsPartner != 0) {
             MapLineupEntry *entry = &mapSnatch->mLineup[i];
             if (mapSnatch->mLineup[i].mPokemon != NULL) {
-                mapSnatch->mLineup[i].mPokemon->mCharacterFlags |= 4;
+                mapSnatch->mLineup[i].mPokemon->mCharacterFlags |= CHARACTER_FLAG_DELETE_REQUESTED;
             }
             entry->mPokemon =
                 CreateLineupPokemon(mapSnatch, mapSnatch->mLineup[i].mSpecies, &mapSnatch->mLineup[i].mPosition, 0);
@@ -2233,7 +2233,7 @@ void DismissUnlinedPokemon(MapSnatch *mapSnatch) {
                           ? (Pokemon *) mapSnatch->mTargets[i].mCharacter.mCharacter
                           : 0;
             if (pokemon != NULL) {
-                if ((pokemon->mCharacterFlags & 0x10) != 0) {
+                if ((pokemon->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) != 0) {
                     if (pokemon->mCaptureStarted == 0) {
                         if (pokemon->IsCaptured() == 0) {
                             pokemon->StartForcedLeaveWithEffect();
@@ -2381,7 +2381,7 @@ void UpdateCaptureMenuButtons(MapSnatch *mapSnatch) {
     // Two of the icons need an uncaptured Pokemon in play.
     hasUncaptured = 0;
     for (pokemon = mapSnatch->mPokemonList.mFirst; pokemon != NULL; pokemon = pokemon->mNext) {
-        if ((pokemon->mCharacterFlags & 0x10) != 0) {
+        if ((pokemon->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) != 0) {
             if (pokemon->mCaptureStarted != 0 && pokemon->IsCaptureRollWon() != 0) {
                 continue;
             }
@@ -2570,7 +2570,7 @@ void SpawnAssistRateEffects(MapSnatch *mapSnatch) {
         Pokemon *pokemon = mapSnatch->GetPokemonList()->mFirst;
         while (pokemon != NULL) {
             if (pokemon->mKind != 3) {
-                if ((pokemon->mCharacterFlags & 0x10) != 0) {
+                if ((pokemon->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) != 0) {
                     pokemon->SpawnRateEffect(mapSnatch->mAssistType);
                 }
             }
@@ -2586,7 +2586,7 @@ int CountMarkedLineupPokemon(MapSnatch *mapSnatch) {
     for (i = 0; i < lineupCount; i++) {
         Pokemon *pokemon = mapSnatch->mLineup[i].mPokemon;
         if (pokemon != NULL) {
-            if ((pokemon->mCharacterFlags & 0x3e0) != 0 || mapSnatch->mLineup[i].mSpecies == 0) {
+            if ((pokemon->mCharacterFlags & CHARACTER_FLAGS_OUTLINES) != 0 || mapSnatch->mLineup[i].mSpecies == 0) {
                 count++;
             }
         }
@@ -2765,7 +2765,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
                 mLineupFgm.Play(31);
                 if (mPickedIndex != -1) {
                     if (mLineup[mPickedIndex].mPokemon != 0) {
-                        mLineup[mPickedIndex].mPokemon->mCharacterFlags &= ~0x200;
+                        mLineup[mPickedIndex].mPokemon->mCharacterFlags &= ~CHARACTER_FLAG_PURPLE_OUTLINE;
                     }
                 }
                 CloseCaptureMessage(this);
@@ -2823,7 +2823,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
                 pickedPokemon = mLineup[mPickedIndex].mPokemon;
                 gWazaSound->mUseFullVolume = 1;
                 SetCharacterHandle(&mFlyingPokemon, pickedPokemon);
-                pickedPokemon->mCharacterFlags &= ~0x200;
+                pickedPokemon->mCharacterFlags &= ~CHARACTER_FLAG_PURPLE_OUTLINE;
                 gModeMgr->AddUsedPokemon(mPlayerIndex, pickedPokemon,
                                          mLineup[mPickedIndex].mMemberIndex != -1 ? LINEUP_ENTRY_MEMBER
                                                                                   : LINEUP_ENTRY_NOT_MEMBER);
@@ -2941,7 +2941,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
                     if (IsCharacterHandleValid(&mTargets[i]) != 0) {
                         pokemon = (Pokemon *) mTargets[i].mCharacter.GetCharacter();
                         if (pokemon != 0) {
-                            if ((pokemon->mCharacterFlags & 0x10) != 0) {
+                            if ((pokemon->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) != 0) {
                                 if (pokemon->mCaptureStarted == 0) {
                                     if (pokemon->IsCaptured() == 0) {
                                         if (pokemon->HasFinishedForcedLeave() == 0) {
@@ -3157,7 +3157,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
                     if (mLineup[i].mPokemon != 0) {
                         if (IsRemovableMember(&gGameData->mParties[mPlayerIndex], mLineup[i].mMemberIndex) != 0) {
                             excessCount = excessCount - 1;
-                            mLineup[i].mPokemon->mCharacterFlags |= 0x200;
+                            mLineup[i].mPokemon->mCharacterFlags |= CHARACTER_FLAG_PURPLE_OUTLINE;
                         }
                     }
                     i = i - 1;
@@ -3258,7 +3258,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
                 for (s32 i = 0; i < mLineupCount; i++) {
                     pokemon = mLineup[i].mPokemon;
                     if (pokemon != 0) {
-                        if ((pokemon->mCharacterFlags & 0x3e0) != 0) {
+                        if ((pokemon->mCharacterFlags & CHARACTER_FLAGS_OUTLINES) != 0) {
                             if (soleMarkedPokemon == 0) {
                                 soleMarkedPokemon = pokemon;
                             } else {
@@ -3270,8 +3270,8 @@ s32 MapSnatch::UpdateEffectsAndState() {
                 }
                 for (s32 i = 0; i < mLineupCount; i++) {
                     if (mLineup[i].mPokemon != 0) {
-                        if ((*(const u32 *) &mLineup[i].mPokemon->mCharacterFlags & 0x3e0) != 0) {
-                            mLineup[i].mPokemon->mCharacterFlags &= ~0x200;
+                        if ((*(const u32 *) &mLineup[i].mPokemon->mCharacterFlags & CHARACTER_FLAGS_OUTLINES) != 0) {
+                            mLineup[i].mPokemon->mCharacterFlags &= ~CHARACTER_FLAG_PURPLE_OUTLINE;
                             mLineup[i].mPokemon->StartForcedLeave();
                             mLineup[i].mSpecies = 0;
                         }
@@ -3702,7 +3702,7 @@ s32 MapSnatch::PickPokemon(Character *pokemon) {
                 SetMapIcon12Locked(0);
                 if (mPickedIndex != -1) {
                     if (mLineup[mPickedIndex].mPokemon != 0) {
-                        mLineup[mPickedIndex].mPokemon->mCharacterFlags &= ~0x200;
+                        mLineup[mPickedIndex].mPokemon->mCharacterFlags &= ~CHARACTER_FLAG_PURPLE_OUTLINE;
                     }
                 }
                 CloseCaptureMessage(this);
@@ -3711,7 +3711,7 @@ s32 MapSnatch::PickPokemon(Character *pokemon) {
             } else if (mState == MAP_SNATCH_STATE_LINEUP) {
                 if (mPickedIndex != -1) {
                     if (mLineup[mPickedIndex].mPokemon != 0) {
-                        mLineup[mPickedIndex].mPokemon->mCharacterFlags &= ~0x200;
+                        mLineup[mPickedIndex].mPokemon->mCharacterFlags &= ~CHARACTER_FLAG_PURPLE_OUTLINE;
                     }
                 }
                 CloseCaptureMessage(this);
@@ -3731,10 +3731,10 @@ s32 MapSnatch::PickPokemon(Character *pokemon) {
                     if (isAlreadyPicked == 0) {
                         if (mPickedIndex != -1) {
                             if (mLineup[mPickedIndex].mPokemon != 0) {
-                                mLineup[mPickedIndex].mPokemon->mCharacterFlags &= ~0x200;
+                                mLineup[mPickedIndex].mPokemon->mCharacterFlags &= ~CHARACTER_FLAG_PURPLE_OUTLINE;
                             }
                         }
-                        pokemon->mCharacterFlags |= 0x200;
+                        pokemon->mCharacterFlags |= CHARACTER_FLAG_PURPLE_OUTLINE;
                         mPickedIndex = i;
                         ModeMgr *modeMgr = gModeMgr;
                         pickedCharacterId = pokemon->GetCharacterId();
@@ -3783,7 +3783,7 @@ s32 MapSnatch::PickPokemon(Character *pokemon) {
                 previousPickedIndex = mPickedIndex;
                 mPickedIndex = memberIndex;
                 if (IsRemovableMember(&gGameData->mParties[mPlayerIndex], memberIndex) == 0) {
-                    pokemon->mCharacterFlags &= ~0x200;
+                    pokemon->mCharacterFlags &= ~CHARACTER_FLAG_PURPLE_OUTLINE;
                     mRefusedTimer = 200;
                     mRefusedName = pokemon->GetNameNo();
                     if (mPickedIndex != previousPickedIndex) {
@@ -3794,8 +3794,8 @@ s32 MapSnatch::PickPokemon(Character *pokemon) {
                     }
                     return 5;
                 }
-                if ((*(s32 *) &pokemon->mCharacterFlags & 0x3e0) == 0) {
-                    pokemon->mCharacterFlags |= 0x200;
+                if ((*(s32 *) &pokemon->mCharacterFlags & CHARACTER_FLAGS_OUTLINES) == 0) {
+                    pokemon->mCharacterFlags |= CHARACTER_FLAG_PURPLE_OUTLINE;
                     if (mPickedIndex != previousPickedIndex) {
                         ModeMgr *modeMgr = gModeMgr;
                         releaseCharacterId = pokemon->GetCharacterId();
@@ -3804,7 +3804,7 @@ s32 MapSnatch::PickPokemon(Character *pokemon) {
                     }
                     return 3;
                 }
-                pokemon->mCharacterFlags &= ~0x200;
+                pokemon->mCharacterFlags &= ~CHARACTER_FLAG_PURPLE_OUTLINE;
                 gModeMgr->RequestMenu(2, 0, 0, 0);
                 ClearLineupPick(this);
                 return 4;
@@ -3952,7 +3952,7 @@ void MapSnatch::DeleteTargetsOfSpecies(s32 species) {
         if (IsCharacterHandleValid(&mTargets[i])) {
             pokemon = (Pokemon *) mTargets[i].mCharacter.GetCharacter();
             if (species == pokemon->GetSpeciesId()) {
-                if ((pokemon->mCharacterFlags & 0x10) != 0) {
+                if ((pokemon->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) != 0) {
                     if (pokemon->IsCaptured() == 0) {
                         delete pokemon;
                         SetCharacterHandle(&mTargets[i].mCharacter, 0);
@@ -4066,9 +4066,9 @@ void StartAssistTint(MapSnatch *mapSnatch, s32 assistOnly) {
     StartMapExtraTint(mapSnatch, 0x5294, 20);
     for (pokemon = mapSnatch->mPokemonList.mFirst; pokemon != 0; pokemon = pokemon->mNext) {
         if (assistOnly == 0 || pokemon == mapSnatch->mAssistPokemon) {
-            pokemon->mCharacterFlags |= 0x20000;
+            pokemon->mCharacterFlags |= CHARACTER_FLAG_MAP_TINT3_DISABLED;
         } else {
-            pokemon->mCharacterFlags &= ~0x20000;
+            pokemon->mCharacterFlags &= ~CHARACTER_FLAG_MAP_TINT3_DISABLED;
         }
     }
 }
@@ -4142,7 +4142,7 @@ s32 MapSnatch::RecordCapture(Pokemon *pokemon) {
             mRecordCount++;
         }
     } else {
-        pokemon->mCharacterFlags |= 4;
+        pokemon->mCharacterFlags |= CHARACTER_FLAG_DELETE_REQUESTED;
         if (mRecordCount < 8) {
             mRecords[mRecordCount].mPokemon = 0;
             mRecords[mRecordCount].mTargetIndex = -1;
@@ -4184,7 +4184,7 @@ int RecordFreshCaptures(MapSnatch *mapSnatch) {
     while (pokemon != 0) {
         if (pokemon->IsCaptured() != 0) {
             u32 flags = pokemon->mCharacterFlags;
-            if ((flags & 0x10) == 0 && (flags & 4) == 0) {
+            if ((flags & CHARACTER_FLAG_IN_PLAY) == 0 && (flags & CHARACTER_FLAG_DELETE_REQUESTED) == 0) {
                 if (mapSnatch->RecordCapture(pokemon) != 0) {
                     leveledUp = 1;
                 }
@@ -4298,7 +4298,7 @@ void ClearReleaseSelection(MapSnatch *mapSnatch) {
     s32 i;
     for (i = 0; i < mapSnatch->mLineupCount; i++) {
         if (mapSnatch->mLineup[i].mPokemon != 0) {
-            mapSnatch->mLineup[i].mPokemon->mCharacterFlags &= ~0x200;
+            mapSnatch->mLineup[i].mPokemon->mCharacterFlags &= ~CHARACTER_FLAG_PURPLE_OUTLINE;
         }
     }
     gModeMgr->RequestMenu(2, 0, 0, 0);

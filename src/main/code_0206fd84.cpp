@@ -12811,7 +12811,7 @@ void PrintContestLabels(MenuContest *menu) {
     holder = LoadFont(0);
     SetTextFont(&menu->mTextPrinter, holder->mFont);
     SetTextColors(&menu->mTextPrinter, 1, 2, 0);
-    menu->mTextPrinter.mFlags &= ~2;
+    menu->mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextStart(&menu->mTextPrinter, 0, 0);
     SetTextSpacing(&menu->mTextPrinter, 0, 2);
     ClearTextBuffer(&menu->mTextPrinter);
@@ -13925,7 +13925,7 @@ void PrintDictionaryTitle(MenuDictionary *menu, u16 *text) {
     holder = LoadFont(0);
     SetTextFont((&menu->mTextPrinter), holder->mFont);
     SetTextColors((&menu->mTextPrinter), 1, 3, 2);
-    menu->mTextPrinter.mFlags &= ~2;
+    menu->mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextStart((&menu->mTextPrinter), 0, 3);
     SetTextSpacing((&menu->mTextPrinter), 0, 3);
     ClearTextBuffer((&menu->mTextPrinter));
@@ -13960,7 +13960,7 @@ void PrintDictionaryBody(MenuDictionary *menu, u16 *text) {
             } else {
                 SetTextColors((&menu->mTextPrinter), 1, 4, 2);
             }
-            menu->mTextPrinter.mFlags &= ~2;
+            menu->mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
             SetTextStart((&menu->mTextPrinter), 14, 0);
             SetTextSpacing((&menu->mTextPrinter), 0, 3);
             ClearTextBuffer((&menu->mTextPrinter));
@@ -13987,7 +13987,7 @@ void PrintDictionaryBody(MenuDictionary *menu, u16 *text) {
         } else {
             SetTextColors((&menu->mTextPrinter), 1, 4, 2);
         }
-        menu->mTextPrinter.mFlags &= ~2;
+        menu->mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
         SetTextStart((&menu->mTextPrinter), 0, 0);
         SetTextSpacing((&menu->mTextPrinter), 0, 3);
         ClearTextBuffer((&menu->mTextPrinter));
@@ -14007,7 +14007,7 @@ void PrintDictionaryListText(MenuDictionary *menu, u16 *text) {
     holder = LoadFont(0);
     SetTextFont((&menu->mTextPrinter), holder->mFont);
     SetTextColors((&menu->mTextPrinter), 1, 2, 0);
-    menu->mTextPrinter.mFlags &= ~2;
+    menu->mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextStart((&menu->mTextPrinter), 2, 0);
     SetTextSpacing((&menu->mTextPrinter), 0, 3);
     ClearTextBuffer((&menu->mTextPrinter));
@@ -14023,7 +14023,7 @@ void PrintDictionaryButtonLabel(MenuDictionary *menu) {
     holder = LoadFont(0);
     SetTextFont((&menu->mTextPrinter), holder->mFont);
     SetTextColors((&menu->mTextPrinter), 2, 3, 0);
-    menu->mTextPrinter.mFlags &= ~2;
+    menu->mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextStart((&menu->mTextPrinter), 0, 0);
     ClearTextBuffer((&menu->mTextPrinter));
     PrintText((&menu->mTextPrinter), GetKindText(gMessageTextMgr, 18, 0x00d80002));
@@ -14045,7 +14045,7 @@ void PrintDictionaryRow(MenuDictionary *menu, s32 row, u16 *text) {
     } else {
         SetTextColors((&menu->mTextPrinter), 1, 4, 2);
     }
-    menu->mTextPrinter.mFlags &= ~2;
+    menu->mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextStart((&menu->mTextPrinter), 0, 0);
     ClearTextBuffer((&menu->mTextPrinter));
     PrintText((&menu->mTextPrinter), text);

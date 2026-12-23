@@ -174,16 +174,16 @@ void UpdateAfterState(Pokemon *pokemon) {
             break;
     }
     if (pokemon->mCanHide != 0 && pokemon->mHidden != 0) {
-        pokemon->mPokemonFlags |= 0x400;
+        pokemon->mPokemonFlags |= POKEMON_FLAG_HIDING;
         pokemon->SetBodyOffsetAndRadius(FALSE);
     } else {
-        pokemon->mPokemonFlags &= ~0x400;
+        pokemon->mPokemonFlags &= ~POKEMON_FLAG_HIDING;
         pokemon->SetBodyOffsetAndRadius(TRUE);
     }
-    if ((pokemon->mCharacterFlags & 0x10) != 0) {
+    if ((pokemon->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) != 0) {
         if (pokemon->mHiddenInObject != 0 && pokemon->mState != POKEMON_STATE_FADE_OUT) {
             if (IsCharacterHandleValid(&pokemon->mOtherObject) == 0 ||
-                (pokemon->mOtherObject.GetCharacter()->mCharacterFlags & 0x10) == 0) {
+                (pokemon->mOtherObject.GetCharacter()->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) == 0) {
                 pokemon->StartFadeOut();
             }
         }
@@ -191,7 +191,7 @@ void UpdateAfterState(Pokemon *pokemon) {
             pokemon->mUnk_724 = pokemon->mUnk_724 + 1;
         }
     } else {
-        pokemon->mDrawFlags |= 1;
+        pokemon->mDrawFlags |= BILLBOARD_FLAG_HIDDEN;
         pokemon->mShadow.mHidden = TRUE;
     }
     PolygonEffect *effect = pokemon->mPolygonEffect.mEffect;
@@ -478,7 +478,7 @@ void SetupInitialState(Pokemon *pokemon) {
 
 // Chooses what comes next: leaving, a species special, outside control, a condition or the usual idling.
 void UpdateDecideState(Pokemon *pokemon) {
-    if (pokemon->mHidden != 0 && (pokemon->mDrawFlags & 1) == 0) {
+    if (pokemon->mHidden != 0 && (pokemon->mDrawFlags & BILLBOARD_FLAG_HIDDEN) == 0) {
         pokemon->SpawnEffectPairBelow();
     }
     pokemon->ResetActionFields();
@@ -503,11 +503,11 @@ void UpdateDecideState(Pokemon *pokemon) {
         return;
     }
     u32 conditions = pokemon->mPokemonFlags;
-    if ((conditions & 2) != 0) {
+    if ((conditions & POKEMON_FLAG_CONDITION2) != 0) {
         pokemon->ApplyCondition2();
         return;
     }
-    if ((conditions & 0x10) != 0) {
+    if ((conditions & POKEMON_FLAG_CAPTURE_BLOCKED) != 0) {
         pokemon->SetState(POKEMON_STATE_BLOCK_CAPTURE);
         return;
     }

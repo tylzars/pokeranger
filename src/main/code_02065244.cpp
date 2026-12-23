@@ -5,7 +5,7 @@
 #pragma thumb off
 
 void RequestHitAreaRemoval(HitAreaList *list, HitArea *area) {
-    area->mFlags = 4;
+    area->mFlags = HIT_AREA_FLAG_REMOVAL_REQUESTED;
 }
 
 void SetHitAreaEnabled(HitAreaList *list, s32 areaId, s32 enabled) {
@@ -14,9 +14,9 @@ void SetHitAreaEnabled(HitAreaList *list, s32 areaId, s32 enabled) {
         return;
     }
     if (enabled != 0) {
-        area->mFlags |= 1;
+        area->mFlags |= HIT_AREA_FLAG_ENABLED;
     } else {
-        area->mFlags &= ~1;
+        area->mFlags &= ~HIT_AREA_FLAG_ENABLED;
     }
 }
 
@@ -34,7 +34,7 @@ void UpdateHitAreas(HitAreaPool *pool) {
     HitArea *current = activeList->mHead;
     while (current != NULL) {
         next = current->mNext;
-        if ((current->mFlags & 4) != 0) {
+        if ((current->mFlags & HIT_AREA_FLAG_REMOVAL_REQUESTED) != 0) {
             RequestHitEffectFinish(current);
             UnlinkHitArea(current, &pool->mActiveList);
             LinkHitArea(current, &pool->mFreeList);

@@ -177,7 +177,7 @@ void Player::UpdateCurrentState() {
         ClearVelocity();
     }
     // Face the input direction at once, then restore the normal turn rate.
-    if ((mCharacterFlags & 0x800) == 0 && inputLength > PLAYER_INPUT_MIN_LENGTH) {
+    if ((mCharacterFlags & CHARACTER_FLAG_ANIM_UPDATES) == 0 && inputLength > PLAYER_INPUT_MIN_LENGTH) {
         mTurnPerFrame = 0x6488;
         TurnCharacterTowardHeading(this, GetMoveInputHeading());
         mTurnPerFrame = mBaseTurnPerFrame;
@@ -289,7 +289,7 @@ void Player::UpdateCurrentState() {
         case PLAYER_STATE_RUN:
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
-            if ((mStateFrames & 15) == 0 && (mCharacterFlags & 0xe000) == 0) {
+            if ((mStateFrames & 15) == 0 && (mCharacterFlags & CHARACTER_FLAGS_HIDDEN) == 0) {
                 Map *map = mAccessMap;
                 Vec3 *position = GetPosition();
                 SpawnStepEffects(map, position, GetHeading());
@@ -480,7 +480,7 @@ void Player::UpdateCurrentState() {
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
             ClearVelocity();
-            if (mStateFrames == 1 && (mCharacterFlags & 0xe000) == 0) {
+            if (mStateFrames == 1 && (mCharacterFlags & CHARACTER_FLAGS_HIDDEN) == 0) {
                 StartLandingFgm(mFgmHandles);
                 Map *map = mAccessMap;
                 NopSpawnLandingEffects(map, GetPosition());
@@ -551,7 +551,7 @@ void Player::UpdateCurrentState() {
             }
             if (ridden != NULL) {
                 ridden->EnterOutOfPlayState();
-                ridden->mCharacterFlags = ridden->mCharacterFlags | 0x200000;
+                ridden->mCharacterFlags = ridden->mCharacterFlags | CHARACTER_FLAG_NOT_SHOWN_ON_MAP;
             }
             EnterRideMountState();
             break;
@@ -563,7 +563,7 @@ void Player::UpdateCurrentState() {
                 Character *ridden = mRideHandle.GetCharacter();
                 if (ridden != NULL) {
                     ridden->EnterOutOfPlayState();
-                    ridden->mCharacterFlags = ridden->mCharacterFlags | 0x200000;
+                    ridden->mCharacterFlags = ridden->mCharacterFlags | CHARACTER_FLAG_NOT_SHOWN_ON_MAP;
                 }
                 EnterRideMountState();
             }
@@ -653,7 +653,7 @@ void Player::UpdateCurrentState() {
             mVerticalVelocity = 0;
             playRate = 0x1000;
             rideRate = 0x1000;
-            if ((mStateFrames & 15) == 0 && (mCharacterFlags & 0xe000) == 0) {
+            if ((mStateFrames & 15) == 0 && (mCharacterFlags & CHARACTER_FLAGS_HIDDEN) == 0) {
                 Map *map = mAccessMap;
                 Vec3 *position = GetPosition();
                 SpawnStepEffects(map, position, GetHeading());
@@ -1114,7 +1114,7 @@ void Player::UpdateCurrentState() {
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
             ClearVelocity();
-            if (mStateFrames == 1 && (mCharacterFlags & 0xe000) == 0) {
+            if (mStateFrames == 1 && (mCharacterFlags & CHARACTER_FLAGS_HIDDEN) == 0) {
                 StartLandingFgm(mFgmHandles);
                 Map *map = mAccessMap;
                 NopSpawnLandingEffects(map, GetPosition());

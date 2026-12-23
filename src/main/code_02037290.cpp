@@ -77,9 +77,9 @@ void Pokemon::UpdateFallState(Vec3 *velocity) {
                 SetCollisionEnabled(1);
                 mUsesFlyingCollision = 0;
                 flags = mPokemonFlags;
-                if (flags & 0x80) {
+                if (flags & POKEMON_FLAG_REVEAL_FALL_ATTACK) {
                     mFgmHandle[0].Play(0x54);
-                } else if (flags & 0x40) {
+                } else if (flags & POKEMON_FLAG_REVEAL_FALL) {
                     mFgmHandle[0].Play(0x40);
                 }
                 mStateTimer = 10;

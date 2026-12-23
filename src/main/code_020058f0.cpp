@@ -88,6 +88,6 @@ Character::Character(Map *map) : CollCommon(0, this), MapAccess(map), MapColl(0x
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mCharacterFlags = 0x1c00;
+    mCharacterFlags = (CHARACTER_FLAG_ANIM_ADVANCES | CHARACTER_FLAG_ANIM_UPDATES | CHARACTER_FLAG_TURN_ENABLED);
     ClearPaletteAnim();
 }

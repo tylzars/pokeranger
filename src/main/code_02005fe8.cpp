@@ -83,9 +83,9 @@ void AdvancePaletteAnim(Character *character) {
                 break;
 
             case 3:
-                if ((player->mFlags & 0x10) != 0) {
+                if ((player->mFlags & PALETTE_ANIM_IN_LOOP) != 0) {
                     if (player->mLoopRemaining == 1) {
-                        player->mFlags = player->mFlags & ~0x10;
+                        player->mFlags = player->mFlags & ~PALETTE_ANIM_IN_LOOP;
                         player->mLoopRemaining = 0;
                         break;
                     }
@@ -94,7 +94,7 @@ void AdvancePaletteAnim(Character *character) {
                     }
                     player->mCommandPos = player->mLoopStartPos;
                 } else {
-                    player->mFlags = player->mFlags | 0x10;
+                    player->mFlags = player->mFlags | PALETTE_ANIM_IN_LOOP;
                     player->mLoopRemaining = command->mValue;
                     player->mCommandPos = player->mLoopStartPos;
                 }
@@ -102,7 +102,7 @@ void AdvancePaletteAnim(Character *character) {
 
             case 4:
                 player->mCommandPos = command->mValue;
-                player->mFlags = player->mFlags | 8;
+                player->mFlags = player->mFlags | PALETTE_ANIM_JUMPED;
                 break;
 
             case 5: {
@@ -123,18 +123,18 @@ void AdvancePaletteAnim(Character *character) {
             case 6:
                 if ((player->mFlags & 2) != 0) {
                     player->mCommandPos = 0;
-                    player->mFlags = player->mFlags | 8;
+                    player->mFlags = player->mFlags | PALETTE_ANIM_JUMPED;
                 } else {
-                    player->mFlags |= 4;
+                    player->mFlags |= PALETTE_ANIM_DONE;
                 }
                 break;
         }
 
-        if ((player->mFlags & 4) != 0) {
+        if ((player->mFlags & PALETTE_ANIM_DONE) != 0) {
             return;
         }
-        if ((player->mFlags & 8) != 0) {
-            player->mFlags = player->mFlags & ~8;
+        if ((player->mFlags & PALETTE_ANIM_JUMPED) != 0) {
+            player->mFlags = player->mFlags & ~PALETTE_ANIM_JUMPED;
         } else {
             player->mCommandPos = player->mCommandPos + 1;
         }

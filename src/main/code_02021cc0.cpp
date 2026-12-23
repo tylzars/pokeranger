@@ -85,13 +85,13 @@ inline void Anchor::LoadNormalAnchor(s32 type) {
     file = mDataFileRef->mFile;
     GetDataFileCache();
     if (file) {
-        file->mFlags |= 1;
+        file->mFlags |= DATA_FILE_RELOAD_IN_PLACE;
     }
     LoadEffectBaseFile(this, path);
     file = mDataFileRef->mFile;
     GetDataFileCache();
     if (file) {
-        file->mFlags &= ~1;
+        file->mFlags &= ~DATA_FILE_RELOAD_IN_PLACE;
     }
     mStandDesc = FindEffectBaseEntry(this, "standObjDesc");
     SetBillboardDataAndRestart(*this, mStandDesc);
@@ -124,7 +124,7 @@ inline Anchor::Anchor() : EffectBase(0x898, 0) {
 
 inline LineFlash::LineFlash() : EffectBase("flash.dat") {
     Vec3 position;
-    GetBillboardTexture(*this)->mFlags |= 0x20;
+    GetBillboardTexture(*this)->mFlags |= TEXTURE_VRAM_LARGE_PALETTE;
     SetEffectBasePolygonId(this, 0x15);
     SetEffectBaseAlpha(this, 0x1e);
     mStandDesc = FindEffectBaseEntry(this, "standObjDesc");
@@ -206,8 +206,8 @@ CaptureLine::CaptureLine()
     for (i = 0; i < 5; i++) {
         mLoops[i].mPointCount = -1;
     }
-    mAnchor.mDrawFlags |= 1;
-    mLineFlash.mDrawFlags |= 1;
+    mAnchor.mDrawFlags |= BILLBOARD_FLAG_HIDDEN;
+    mLineFlash.mDrawFlags |= BILLBOARD_FLAG_HIDDEN;
     ((vu8 *) &reg_G2_MOSAIC)[0] = 0;
     reg_G2_BG3CNT |= 0x40;
     mSavedVisiblePlanes = GetMainVisiblePlanes(gModeMgr);
@@ -933,8 +933,8 @@ void BreakCaptureLine(CaptureLine *line) {
         }
     }
     StartLineBreakFgm(line);
-    line->mAnchor.mDrawFlags |= 1;
-    line->mLineFlash.mDrawFlags |= 1;
+    line->mAnchor.mDrawFlags |= BILLBOARD_FLAG_HIDDEN;
+    line->mLineFlash.mDrawFlags |= BILLBOARD_FLAG_HIDDEN;
     line->mLength = 0;
     line->mHeadIndex = -1;
 }
@@ -1984,11 +1984,11 @@ void UpdateLineBillboards(CaptureLine *line) {
         if (line->mTouchPressed != 0) {
             line->mTailPos.x = (x - 128) << 5;
             line->mTailPos.y = (y - 96) << 5;
-            line->mAnchor.mDrawFlags &= ~1;
+            line->mAnchor.mDrawFlags &= ~BILLBOARD_FLAG_HIDDEN;
             SetBillboardPosition(line->mAnchor, line->mTailPos);
             SetBillboardDataAndRestart(line->mAnchor, line->mAnchor.mStandDesc);
             line->mAnchor.mAngle = -0x8000;
-            line->mLineFlash.mDrawFlags &= ~1;
+            line->mLineFlash.mDrawFlags &= ~BILLBOARD_FLAG_HIDDEN;
             SetBillboardPosition(line->mLineFlash, line->mTailPos);
             SetBillboardDataAndRestart(line->mLineFlash, line->mLineFlash.mStandDesc);
             line->mLineFlash.mAngle = -0x8000;
@@ -1998,8 +1998,8 @@ void UpdateLineBillboards(CaptureLine *line) {
         SetBillboardPosition(line->mAnchor, touchPos);
         SetBillboardPosition(line->mLineFlash, line->mTailPos);
     } else if (line->mTouchReleased != 0) {
-        line->mAnchor.mDrawFlags |= 1;
-        line->mLineFlash.mDrawFlags |= 1;
+        line->mAnchor.mDrawFlags |= BILLBOARD_FLAG_HIDDEN;
+        line->mLineFlash.mDrawFlags |= BILLBOARD_FLAG_HIDDEN;
     }
 }
 
@@ -2276,7 +2276,7 @@ void FinishLineCaptures(CaptureLine *line) {
         LineCharacter *entry = &line->mLoopedCharacters[i];
         if (IsCharacterHandleValid(entry) != 0) {
             character = (Pokemon *) entry->mCharacter.GetCharacter();
-            if ((character->mCharacterFlags & 0x10) && (character->mFlags & COLLISION_FLAG_ENABLED) &&
+            if ((character->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) && (character->mFlags & COLLISION_FLAG_ENABLED) &&
                 character->mCaptureStarted == 0 && character->mCaptureOrder == 0 && character->mCaptureCount != 0 &&
                 character->IsIgnoringHits() == 0) {
                 looped[loopedCount] = character;
@@ -2297,7 +2297,7 @@ void FinishLineCaptures(CaptureLine *line) {
         neededCount = 0;
         other = gMapMgr->mCurrentMap->GetPokemonList()->mFirst;
         while (other != 0) {
-            if ((other->mCharacterFlags & 0x10) && other->mKind == 2) {
+            if ((other->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) && other->mKind == 2) {
                 neededCount++;
             }
             other = other->mNext;

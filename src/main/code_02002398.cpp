@@ -15,10 +15,10 @@ void SetAllCharacterGreenOutlines(CharacterMgr *mgr, s32 marked) {
     Character *character = mgr->mUsedHead;
     while (character != NULL) {
         if (marked != 0) {
-            character->mCharacterFlags &= 0xfffffc1f;
-            character->mCharacterFlags |= 0x100;
+            character->mCharacterFlags &= ~CHARACTER_FLAGS_OUTLINES;
+            character->mCharacterFlags |= CHARACTER_FLAG_GREEN_OUTLINE;
         } else {
-            character->mCharacterFlags &= 0xfffffeff;
+            character->mCharacterFlags &= ~CHARACTER_FLAG_GREEN_OUTLINE;
         }
         character = character->mMgrNext;
     }
@@ -27,10 +27,10 @@ void SetAllCharacterGreenOutlines(CharacterMgr *mgr, s32 marked) {
 void ClearAllCharacterOutlines(CharacterMgr *mgr) {
     Character *character = mgr->mUsedHead;
     while (character != NULL) {
-        character->mCharacterFlags &= ~0x20;
-        character->mCharacterFlags &= ~0x40;
-        character->mCharacterFlags &= ~0x80;
-        character->mCharacterFlags &= 0xfffffeff;
+        character->mCharacterFlags &= ~CHARACTER_FLAG_KIND_OUTLINE;
+        character->mCharacterFlags &= ~CHARACTER_FLAG_CYAN_OUTLINE;
+        character->mCharacterFlags &= ~CHARACTER_FLAG_ORANGE_OUTLINE;
+        character->mCharacterFlags &= ~CHARACTER_FLAG_GREEN_OUTLINE;
         character = character->mMgrNext;
     }
 }
@@ -255,9 +255,9 @@ void Character::SetHelpDoneScriptId(s32 scriptId) {}
 
 void Character::SetAnimUpdatesEnabled(s32 isSet) {
     if (isSet != 0) {
-        mCharacterFlags |= 0x800;
+        mCharacterFlags |= CHARACTER_FLAG_ANIM_UPDATES;
     } else {
-        mCharacterFlags &= ~0x800;
+        mCharacterFlags &= ~CHARACTER_FLAG_ANIM_UPDATES;
     }
 }
 

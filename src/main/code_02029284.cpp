@@ -15,7 +15,7 @@
 
 static inline BOOL CanReuseDataFile(CachedDataFile *file) {
     if (file != NULL) {
-        if ((file->mFlags & 1) != 0) {
+        if ((file->mFlags & DATA_FILE_RELOAD_IN_PLACE) != 0) {
             return TRUE;
         }
     }
@@ -31,7 +31,7 @@ ObjBase::ObjBase(u16 flags, u32 size) : Obj(flags) {
     if (size != 0) {
         CachedDataFileRef *file = (CachedDataFileRef *) ::operator new(4);
         if (file != NULL) {
-            file = CreateEmptyDataFileRef(file, size, 1);
+            file = CreateEmptyDataFileRef(file, size, DATA_FILE_RELOAD_IN_PLACE);
         }
         mDataFile = file;
     }

@@ -49,7 +49,7 @@ void DrawCharacterShadow(Player *character) {
     if (ShouldSkipUpdate(character) != 0) {
         return;
     }
-    if ((character->mCharacterFlags & 0xe000) != 0) {
+    if ((character->mCharacterFlags & CHARACTER_FLAGS_HIDDEN) != 0) {
         return;
     }
     position.z = 0;
@@ -492,12 +492,12 @@ void AdvanceBillboardAnim(Billboard *billboard) {
     if (billboard->mData == NULL) {
         return;
     }
-    billboard->mDrawFlags = billboard->mDrawFlags | 0x100;
-    if (billboard->mDrawFlags & 0x10) {
+    billboard->mDrawFlags = billboard->mDrawFlags | BILLBOARD_FLAG_PALETTE_DIRTY;
+    if (billboard->mDrawFlags & BILLBOARD_FLAG_STREAM_CHARS) {
         AdvanceAnim(&billboard->mAnim, billboard->mData, &billboard->mOffsetVelocityX, &billboard->mOffsetAccelerationX,
                     FALSE);
         cell = billboard->mAnim.mCellIndex;
-        if ((billboard->mDrawFlags & 0x40) != 0 || billboard->mLoadedCell != cell) {
+        if ((billboard->mDrawFlags & BILLBOARD_FLAG_CHARS_DIRTY) != 0 || billboard->mLoadedCell != cell) {
             QueueBillboardCellLoad(billboard, cell);
             billboard->mLoadedCell = cell;
         }
@@ -505,8 +505,8 @@ void AdvanceBillboardAnim(Billboard *billboard) {
         AdvanceAnim(&billboard->mAnim, billboard->mData, &billboard->mOffsetVelocityX, &billboard->mOffsetAccelerationX,
                     FALSE);
     }
-    billboard->mDrawFlags = billboard->mDrawFlags & ~0x40;
-    billboard->mDrawFlags = billboard->mDrawFlags | 0x80;
+    billboard->mDrawFlags = billboard->mDrawFlags & ~BILLBOARD_FLAG_CHARS_DIRTY;
+    billboard->mDrawFlags = billboard->mDrawFlags | BILLBOARD_FLAG_ANIM_ADVANCED;
 }
 
 void QueueBillboardCellLoad(Billboard *billboard, u32 cell) {

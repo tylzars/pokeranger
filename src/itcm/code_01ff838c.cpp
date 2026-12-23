@@ -16,7 +16,7 @@ enum TexParamBit {
 };
 
 static inline s32 GetBillboardStreamBit(const Billboard *billboard) {
-    return billboard->mDrawFlags & 0x10;
+    return billboard->mDrawFlags & BILLBOARD_FLAG_STREAM_CHARS;
 }
 
 // Draws one sprite as textured quads, one for each part of the current animation cell.
@@ -29,10 +29,10 @@ void Billboard::Draw() {
     if (mData == NULL) {
         return;
     }
-    if ((mDrawFlags & 1) != 0 || (mDrawFlags & 0x200) != 0) {
+    if ((mDrawFlags & BILLBOARD_FLAG_HIDDEN) != 0 || (mDrawFlags & BILLBOARD_FLAG_HIDDEN_AS_OTHER) != 0) {
         return;
     }
-    if ((mDrawFlags & 0x80) == 0) {
+    if ((mDrawFlags & BILLBOARD_FLAG_ANIM_ADVANCED) == 0) {
         AdvanceBillboardAnim(this);
     }
     UpdateBillboardPalette(this);
@@ -53,7 +53,7 @@ void Billboard::Draw() {
     parts = (ObjStreamPart *) mCells[mAnim.mCellIndex].mData;
     partCount = mCells[mAnim.mCellIndex].mSize;
     // With the parts drawn in reverse, find where the last part's texture starts.
-    if ((mDrawFlags & 4) != 0) {
+    if ((mDrawFlags & BILLBOARD_FLAG_REVERSE_PARTS) != 0) {
         reverseOffset = 0;
         for (i = 0; i < partCount - 1; i++) {
             if (GetBillboardStreamBit(this) != 0) {
@@ -63,11 +63,11 @@ void Billboard::Draw() {
     }
     texOffset = 0;
     for (i = 0; i < partCount; i++) {
-        s32 j = (mDrawFlags & 4) != 0 ? partCount - i - 1 : i;
+        s32 j = (mDrawFlags & BILLBOARD_FLAG_REVERSE_PARTS) != 0 ? partCount - i - 1 : i;
         ObjStreamPart *part;
         // Parts either share one running texture stream or each have their own fixed place.
-        if ((mDrawFlags & 0x10) != 0) {
-            if ((mDrawFlags & 4) != 0) {
+        if ((mDrawFlags & BILLBOARD_FLAG_STREAM_CHARS) != 0) {
+            if ((mDrawFlags & BILLBOARD_FLAG_REVERSE_PARTS) != 0) {
                 texOffset = reverseOffset;
                 if (j > 0) {
                     reverseOffset -= mTexturePieces[parts[j - 1].mTileIndex].mSize;
@@ -119,7 +119,7 @@ void Billboard::Draw() {
         s32 partX = (part->mX + (mAnim.mOffsetX >> 8)) << 5;
         s32 partY = (part->mY + (mAnim.mOffsetY >> 8)) << 5;
         // Cut off what lies below the clip line.
-        if ((mDrawFlags & 2) != 0) {
+        if ((mDrawFlags & BILLBOARD_FLAG_CLIPPED) != 0) {
             s32 clipHeight = mClipHeight;
             if ((partY >> 5) >= -clipHeight) {
                 continue;

@@ -794,10 +794,10 @@ void Pokemon::UpdateSpawnFlanksState(Vec3 *velocity) {
                     SpawnPokemonFromCharacter(this, 82, &leftPoint, WrapRadians(GetPointHeading(&leftPoint) + 12868));
                 if (spawned != NULL) {
                     spawned->PlaySpeciesStreamSound();
-                    if ((mCharacterFlags & 0x20000) != 0) {
-                        spawned->mCharacterFlags |= 0x20000;
+                    if ((mCharacterFlags & CHARACTER_FLAG_MAP_TINT3_DISABLED) != 0) {
+                        spawned->mCharacterFlags |= CHARACTER_FLAG_MAP_TINT3_DISABLED;
                     } else {
-                        spawned->mCharacterFlags &= ~0x20000;
+                        spawned->mCharacterFlags &= ~CHARACTER_FLAG_MAP_TINT3_DISABLED;
                     }
                 }
                 SetAnimation(0);
@@ -812,10 +812,10 @@ void Pokemon::UpdateSpawnFlanksState(Vec3 *velocity) {
                     SpawnPokemonFromCharacter(this, 82, &rightPoint, WrapRadians(GetPointHeading(&rightPoint) + 12868));
                 if (spawned != NULL) {
                     spawned->PlaySpeciesStreamSound();
-                    if ((mCharacterFlags & 0x20000) != 0) {
-                        spawned->mCharacterFlags |= 0x20000;
+                    if ((mCharacterFlags & CHARACTER_FLAG_MAP_TINT3_DISABLED) != 0) {
+                        spawned->mCharacterFlags |= CHARACTER_FLAG_MAP_TINT3_DISABLED;
                     } else {
-                        spawned->mCharacterFlags &= ~0x20000;
+                        spawned->mCharacterFlags &= ~CHARACTER_FLAG_MAP_TINT3_DISABLED;
                     }
                 }
                 SetState(POKEMON_STATE_DECIDE);

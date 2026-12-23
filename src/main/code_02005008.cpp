@@ -9,12 +9,12 @@
 
 void SetCondition8Effect(Character *character, int enabled) {
     if (enabled) {
-        if ((*(const u16 *) &character->mConditionFlags & 0xc) <= 0) {
+        if ((*(const u16 *) &character->mConditionFlags & CONDITION_FLAGS_CONDITION8) <= 0) {
             Vec3 offset;
             Vec3 position;
             Vec3 *characterPosition;
             EffectHandle effectHandle;
-            character->mConditionFlags |= 4;
+            character->mConditionFlags |= CONDITION_FLAG_CONDITION8_EFFECT;
             character->mConditionFrames = 0;
             offset = character->GetEffectOffset();
             characterPosition = character->GetPosition();

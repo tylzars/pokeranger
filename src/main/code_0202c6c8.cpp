@@ -102,7 +102,7 @@ void DrawPokemonList(PokemonList *list) {
 void DrawFlaggedPokemon(PokemonList *list) {
     Pokemon *object;
     for (object = list->mFirst; object != NULL; object = object->mNext) {
-        if (object->mCharacterFlags & 0x100000) {
+        if (object->mCharacterFlags & CHARACTER_FLAG_DRAW_OVER_COVER) {
             object->DrawCharacter();
             if (object->mSegmentChain != NULL) {
                 DrawSegmentChain(object->mSegmentChain);
@@ -130,7 +130,7 @@ void DrawPokemonShadows(PokemonList *list) {
 BOOL IsOnlyKind3Active(PokemonList *list) {
     Pokemon *object;
     for (object = list->mFirst; object != NULL; object = object->mNext) {
-        if (object->mKind != 3 && (object->mCharacterFlags & 0x10)) {
+        if (object->mKind != 3 && (object->mCharacterFlags & CHARACTER_FLAG_IN_PLAY)) {
             return FALSE;
         }
     }
@@ -142,7 +142,8 @@ void UpdateDiscLatch(PokemonList *list) {
     BOOL discShown = FALSE;
     Pokemon *object;
     for (object = list->mFirst; object != NULL; object = object->mNext) {
-        if ((object->mCharacterFlags & 0x10) && object->mKind == 2 && object->mCaptureRingVisible != 0) {
+        if ((object->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) && object->mKind == 2 &&
+            object->mCaptureRingVisible != 0) {
             discShown = TRUE;
         }
     }
@@ -165,7 +166,7 @@ void ResetFollowersOnPartyChange(PokemonList *list) {
     }
     list->mPrevMemberCount = memberCount;
     for (object = list->mFirst; object != NULL; object = object->mNext) {
-        if (object->mCharacterFlags & 0x10) {
+        if (object->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) {
             if (object->mKind == 1) {
                 object->mUnk_664 = 0;
                 object->mFollowPointPicked = 0;

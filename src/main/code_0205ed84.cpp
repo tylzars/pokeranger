@@ -121,10 +121,10 @@ void ScrollPath::AdvanceScrollPath(s32 distance) {
     mSegmentLength = DivideFixed(0x40000, mPoints->mSpeed);
     position = mSegmentDistance + growth;
     if (position > mSegmentLength) {
-        if ((mFlags & 2) != 0) {
+        if ((mFlags & SCROLL_PATH_LAST_NODE) != 0) {
             if ((mPoints + mPointIndex)[1].mSpeed == 0) {
                 mSegmentDistance = mSegmentLength;
-                mFlags |= 1;
+                mFlags |= SCROLL_PATH_FINISHED;
             } else {
                 AdvanceScrollPathPoint(growth);
             }
@@ -139,7 +139,7 @@ void ScrollPath::AdvanceScrollPath(s32 distance) {
                 mPoints = mNode->mPoints;
             } else {
                 AdvanceScrollPathPoint(growth);
-                mFlags |= 2;
+                mFlags |= SCROLL_PATH_LAST_NODE;
             }
         }
     } else {

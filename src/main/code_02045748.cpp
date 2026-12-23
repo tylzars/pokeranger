@@ -57,12 +57,12 @@ SegmentChain::SegmentChain(Pokemon *character, s32 kind)
     }
     mData = GetSegmentChainData(kind);
     mFlags = mData->mFlags;
-    mFlags |= 0x40;
+    mFlags |= SEGMENT_CHAIN_FILL_TRAIL;
     if (mData == NULL) {
-        mFlags &= ~1;
+        mFlags &= ~SEGMENT_CHAIN_ENABLED;
         return;
     }
-    mFlags |= 0x10;
+    mFlags |= SEGMENT_CHAIN_HIT_AREAS_ENABLED;
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 4; j++) {
             mAnimations[i][j] = character->FindPokemonDataFileRefEntry(BuildSegmentDescName(i, j));

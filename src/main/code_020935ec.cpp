@@ -133,9 +133,9 @@ void InitYakumonoSegmentChain(Yakumono *yakumono) {
         Vec3 start = *yakumono->GetPosition();
         yakumono->mSegmentChain = new SegmentChain((Pokemon *) yakumono, 119);
         if (yakumono->mSegmentChain->mData != 0) {
-            yakumono->mSegmentChain->mFlags |= 1;
+            yakumono->mSegmentChain->mFlags |= SEGMENT_CHAIN_ENABLED;
         } else {
-            yakumono->mSegmentChain->mFlags &= ~1;
+            yakumono->mSegmentChain->mFlags &= ~SEGMENT_CHAIN_ENABLED;
         }
         Vec3 point = start;
         z = start.z;
@@ -366,7 +366,7 @@ void AdvanceYakumonoExtraSpawn(Yakumono *yakumono) {
 
 void AdvanceYakumonoExtras(Yakumono *yakumono) {
     s32 i;
-    if (HasYakumonoExtras(yakumono) != 0 && (yakumono->mCharacterFlags & 0x400) != 0) {
+    if (HasYakumonoExtras(yakumono) != 0 && (yakumono->mCharacterFlags & CHARACTER_FLAG_ANIM_ADVANCES) != 0) {
         for (i = 0; i < 3; i++) {
             Billboard *billboard = yakumono->mScatterBillboards[i];
             if (billboard != 0) {

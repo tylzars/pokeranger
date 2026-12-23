@@ -973,8 +973,8 @@ s32 ScriptThread::ScriptShowSpeakerMessage(s32 step) {
     if (step == 0) {
         Character *character = FindCharacter(gCharacterMgr, characterId);
         if (character != NULL) {
-            character->mCharacterFlags &= 0xfffffc1f;
-            character->mCharacterFlags |= 0x100;
+            character->mCharacterFlags &= ~CHARACTER_FLAGS_OUTLINES;
+            character->mCharacterFlags |= CHARACTER_FLAG_GREEN_OUTLINE;
             MessageWindow *oldWindow = mMessageWindow;
             if (oldWindow != NULL) {
                 if (oldWindow != NULL) {
@@ -1147,7 +1147,7 @@ s32 ScriptThread::ScriptWalkToMapPoint(s32) {
     if (character != NULL) {
         Vec3 point = GetMapPointPosition(gScriptMgr, pointId);
         SetWalkControl(gCharacterMgr, character, &point);
-        character->mCharacterFlags = character->mCharacterFlags | 2;
+        character->mCharacterFlags = character->mCharacterFlags | CHARACTER_FLAG_ALWAYS_UPDATE;
     }
     return 3;
 }
@@ -1158,7 +1158,7 @@ s32 ScriptThread::ScriptRunToMapPoint(s32) {
     if (character != NULL) {
         Vec3 point = GetMapPointPosition(gScriptMgr, pointId);
         SetRunControl(gCharacterMgr, character, &point);
-        character->mCharacterFlags = character->mCharacterFlags | 2;
+        character->mCharacterFlags = character->mCharacterFlags | CHARACTER_FLAG_ALWAYS_UPDATE;
     }
     return 3;
 }
@@ -1181,7 +1181,7 @@ s32 ScriptThread::ScriptWalkPoints(s32) {
             }
         }
         SetWalkPointsControl(gCharacterMgr, character, first, last);
-        character->mCharacterFlags = character->mCharacterFlags | 2;
+        character->mCharacterFlags = character->mCharacterFlags | CHARACTER_FLAG_ALWAYS_UPDATE;
     }
     return 3;
 }
@@ -1203,7 +1203,7 @@ s32 ScriptThread::ScriptRunPoints(s32) {
             }
         }
         SetRunPointsControl(gCharacterMgr, character, first, last);
-        character->mCharacterFlags = character->mCharacterFlags | 2;
+        character->mCharacterFlags = character->mCharacterFlags | CHARACTER_FLAG_ALWAYS_UPDATE;
     }
     return 3;
 }
@@ -1214,7 +1214,7 @@ s32 ScriptThread::ScriptTurnToHeading(s32) {
     if (character != NULL) {
         CharacterMgr *characterMgr = gCharacterMgr;
         SetTurnControl(characterMgr, character, GetEighthTurnHeading(eighth), 0x6488);
-        character->mCharacterFlags = character->mCharacterFlags | 2;
+        character->mCharacterFlags = character->mCharacterFlags | CHARACTER_FLAG_ALWAYS_UPDATE;
     }
     return 3;
 }
@@ -1225,7 +1225,7 @@ s32 ScriptThread::ScriptTurnToCharacter(s32) {
     Character *target = FindCharacter(gCharacterMgr, targetId);
     if (character != NULL && target != NULL) {
         SetTurnToCharacterControl(gCharacterMgr, character, target, 0x6488);
-        character->mCharacterFlags = character->mCharacterFlags | 2;
+        character->mCharacterFlags = character->mCharacterFlags | CHARACTER_FLAG_ALWAYS_UPDATE;
     }
     return 3;
 }
@@ -1236,7 +1236,7 @@ s32 ScriptThread::ScriptKeepTurnedToCharacter(s32) {
     Character *target = FindCharacter(gCharacterMgr, targetId);
     if (character != NULL && target != NULL) {
         SetKeepTurnedControl(gCharacterMgr, character, target, 0x6488);
-        character->mCharacterFlags = character->mCharacterFlags | 2;
+        character->mCharacterFlags = character->mCharacterFlags | CHARACTER_FLAG_ALWAYS_UPDATE;
     }
     return 3;
 }
@@ -1256,7 +1256,7 @@ s32 ScriptThread::ScriptWalkTowardHeading(s32) {
         position.x = position.x + MUL_FIXED12_ROUNDED(offset.x, 0x2000);
         position.z = position.z + MUL_FIXED12_ROUNDED(offset.z, 0x2000);
         SetWalkControl(gCharacterMgr, character, &position);
-        character->mCharacterFlags = character->mCharacterFlags | 2;
+        character->mCharacterFlags = character->mCharacterFlags | CHARACTER_FLAG_ALWAYS_UPDATE;
     }
     return 3;
 }
@@ -1295,7 +1295,7 @@ s32 ScriptThread::ScriptWalkCharacterBack(s32) {
         goal.x = goal.x + MUL_FIXED12_ROUNDED(direction.x, 0x2000);
         goal.z = goal.z + MUL_FIXED12_ROUNDED(direction.z, 0x2000);
         SetWalkControl(gCharacterMgr, character, &goal);
-        character->mCharacterFlags = character->mCharacterFlags | 2;
+        character->mCharacterFlags = character->mCharacterFlags | CHARACTER_FLAG_ALWAYS_UPDATE;
     }
     return 3;
 }
@@ -1315,7 +1315,7 @@ s32 ScriptThread::ScriptWalkCharacterAhead(s32) {
         goal.x = goal.x + MUL_FIXED12_ROUNDED(direction.x, 0x2000);
         goal.z = goal.z + MUL_FIXED12_ROUNDED(direction.z, 0x2000);
         SetWalkControl(gCharacterMgr, character, &goal);
-        character->mCharacterFlags = character->mCharacterFlags | 2;
+        character->mCharacterFlags = character->mCharacterFlags | CHARACTER_FLAG_ALWAYS_UPDATE;
     }
     return 3;
 }
@@ -1342,7 +1342,7 @@ s32 ScriptThread::ScriptSetCharacterControlWait(s32) {
 s32 ScriptThread::ScriptHideCharacter(s32) {
     Character *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
     if (character != 0) {
-        character->mCharacterFlags = character->mCharacterFlags | 0x200000;
+        character->mCharacterFlags = character->mCharacterFlags | CHARACTER_FLAG_NOT_SHOWN_ON_MAP;
         SetCharacterScriptHidden(character, 1);
     }
     return 3;
@@ -1351,7 +1351,7 @@ s32 ScriptThread::ScriptHideCharacter(s32) {
 s32 ScriptThread::ScriptShowCharacter(s32) {
     Character *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
     if (character != 0) {
-        character->mCharacterFlags = character->mCharacterFlags & 0xffdfffff;
+        character->mCharacterFlags = character->mCharacterFlags & ~CHARACTER_FLAG_NOT_SHOWN_ON_MAP;
         SetCharacterScriptHidden(character, 0);
     }
     return 3;
@@ -1364,7 +1364,7 @@ s32 ScriptThread::ScriptIsCharacterHidden(s32) {
             BOOL isHidden = character->IsHiddenOutOfPlay();
             mStack[++mStackTop] = isHidden;
         } else {
-            s32 isHidden = (character->mCharacterFlags & 0xe000) != 0 ? 1 : 0;
+            s32 isHidden = (character->mCharacterFlags & CHARACTER_FLAGS_HIDDEN) != 0 ? 1 : 0;
             mStack[++mStackTop] = isHidden;
         }
     } else {
@@ -1378,7 +1378,7 @@ s32 ScriptThread::ScriptIsCharacterOnScreen(s32) {
     s32 characterId = mStack[mStackTop--];
     s32 isOnScreen = 0;
     Character *character = FindCharacter(gCharacterMgr, characterId);
-    if (character != 0 && (character->mCharacterFlags & 0xe000) == 0) {
+    if (character != 0 && (character->mCharacterFlags & CHARACTER_FLAGS_HIDDEN) == 0) {
         Map *map = character->mAccessMap;
         Vec3 *position = character->GetPosition();
         SetFlagIfOnScreen(MakeScreenPixel((EnumInt) (((position->z - map->mLookAtInMap.z - map->mOrigin.z) >> 9) -
@@ -1590,7 +1590,7 @@ s32 ScriptThread::ScriptWalkPlayerToMapPoint(s32) {
     if (player != NULL) {
         Vec3 position = GetMapPointPosition(gScriptMgr, pointId);
         SetWalkControl(gCharacterMgr, player, &position);
-        player->mCharacterFlags = player->mCharacterFlags | 2;
+        player->mCharacterFlags = player->mCharacterFlags | CHARACTER_FLAG_ALWAYS_UPDATE;
     }
     return 3;
 }
@@ -1601,7 +1601,7 @@ s32 ScriptThread::ScriptWalkPlayerToMapPoint50(s32) {
     if (player != NULL) {
         Vec3 position = GetMapPointPosition(gScriptMgr, pointId);
         SetWalkControl(gCharacterMgr, player, &position);
-        player->mCharacterFlags = player->mCharacterFlags | 2;
+        player->mCharacterFlags = player->mCharacterFlags | CHARACTER_FLAG_ALWAYS_UPDATE;
     }
     return 3;
 }
@@ -1620,7 +1620,7 @@ s32 ScriptThread::ScriptTurnPlayerToDirection(s32) {
     if (player != NULL) {
         CharacterMgr *mgr = gCharacterMgr;
         SetTurnControl(mgr, player, GetEighthTurnHeading(direction), 0x6488);
-        player->mCharacterFlags = player->mCharacterFlags | 2;
+        player->mCharacterFlags = player->mCharacterFlags | CHARACTER_FLAG_ALWAYS_UPDATE;
     }
     return 3;
 }
@@ -1632,7 +1632,7 @@ s32 ScriptThread::ScriptTurnPlayerToNpc(s32) {
     Character *npc = FindCharacter(mgr, FindKind2Character(mgr, npcId));
     if (player != NULL && npc != NULL) {
         SetTurnToCharacterControl(gCharacterMgr, player, npc, 0x6488);
-        player->mCharacterFlags = player->mCharacterFlags | 2;
+        player->mCharacterFlags = player->mCharacterFlags | CHARACTER_FLAG_ALWAYS_UPDATE;
     }
     return 3;
 }
@@ -1648,7 +1648,7 @@ s32 ScriptThread::ScriptKeepPlayerTurnedToNpc(s32) {
     Character *npc = FindCharacter(mgr, FindKind2Character(mgr, npcId));
     if (player != NULL && npc != NULL) {
         SetKeepTurnedControl(gCharacterMgr, player, npc, 0x6488);
-        player->mCharacterFlags = player->mCharacterFlags | 2;
+        player->mCharacterFlags = player->mCharacterFlags | CHARACTER_FLAG_ALWAYS_UPDATE;
     }
     return 3;
 }
@@ -1696,7 +1696,7 @@ s32 ScriptThread::ScriptSetPlayerHeadingToNpc(s32) {
         SubtractFromVec(&npcPosition, playerPosition);
         NormalizeVec(&npcPosition);
         player->SetHeading(FX_Atan2(-npcPosition.x, -npcPosition.z));
-        player->mCharacterFlags = player->mCharacterFlags | 2;
+        player->mCharacterFlags = player->mCharacterFlags | CHARACTER_FLAG_ALWAYS_UPDATE;
     }
     return 3;
 }
@@ -1724,7 +1724,7 @@ s32 ScriptThread::ScriptWalkPlayerInDirection(s32) {
         point.x = point.x + MUL_FIXED12_ROUNDED(forward.x, 0x2000);
         point.z = point.z + MUL_FIXED12_ROUNDED(forward.z, 0x2000);
         SetWalkControl(gCharacterMgr, player, &point);
-        player->mCharacterFlags = player->mCharacterFlags | 2;
+        player->mCharacterFlags = player->mCharacterFlags | CHARACTER_FLAG_ALWAYS_UPDATE;
     }
     return 3;
 }
@@ -1743,7 +1743,7 @@ s32 ScriptThread::ScriptWalkPlayerBack(s32) {
         point.x = point.x + MUL_FIXED12_ROUNDED(backward.x, 0x2000);
         point.z = point.z + MUL_FIXED12_ROUNDED(backward.z, 0x2000);
         SetWalkControl(gCharacterMgr, player, &point);
-        player->mCharacterFlags = player->mCharacterFlags | 2;
+        player->mCharacterFlags = player->mCharacterFlags | CHARACTER_FLAG_ALWAYS_UPDATE;
     }
     return 3;
 }
@@ -2099,8 +2099,8 @@ s32 ScriptThread::ScriptWalkNpcsBelowPlayer(s32) {
         secondPoint.y = 0;
         SetWalkControl(gCharacterMgr, first, &firstPoint);
         SetWalkControl(gCharacterMgr, second, &secondPoint);
-        first->mCharacterFlags = first->mCharacterFlags | 2;
-        second->mCharacterFlags = second->mCharacterFlags | 2;
+        first->mCharacterFlags = first->mCharacterFlags | CHARACTER_FLAG_ALWAYS_UPDATE;
+        second->mCharacterFlags = second->mCharacterFlags | CHARACTER_FLAG_ALWAYS_UPDATE;
     }
     return 3;
 }
@@ -2128,7 +2128,7 @@ s32 ScriptThread::ScriptWalkNpcBelowPlayer(s32) {
         point.z = point.z + 0x6000;
         point.y = 0;
         SetWalkControl(gCharacterMgr, npc, &point);
-        npc->mCharacterFlags = npc->mCharacterFlags | 2;
+        npc->mCharacterFlags = npc->mCharacterFlags | CHARACTER_FLAG_ALWAYS_UPDATE;
     }
     return 3;
 }
@@ -2170,7 +2170,7 @@ s32 ScriptThread::ScriptWalkNpcLeftOfPlayer(s32) {
         point.x = point.x - 0x6000;
         point.y = 0;
         SetWalkControl(gCharacterMgr, npc, &point);
-        npc->mCharacterFlags = npc->mCharacterFlags | 2;
+        npc->mCharacterFlags = npc->mCharacterFlags | CHARACTER_FLAG_ALWAYS_UPDATE;
     }
     return 3;
 }
@@ -2330,7 +2330,7 @@ s32 ScriptThread::ScriptWalkCharacterToMapPoint(s32) {
     if (character != NULL) {
         Vec3 position = GetMapPointPosition(gScriptMgr, pointId);
         SetWalkControl(gCharacterMgr, character, &position);
-        character->mCharacterFlags = character->mCharacterFlags | 2;
+        character->mCharacterFlags = character->mCharacterFlags | CHARACTER_FLAG_ALWAYS_UPDATE;
     }
     return 3;
 }
@@ -2341,7 +2341,7 @@ s32 ScriptThread::ScriptRunCharacterToMapPoint(s32) {
     if (character != NULL) {
         Vec3 position = GetMapPointPosition(gScriptMgr, pointId);
         SetRunControl(gCharacterMgr, character, &position);
-        character->mCharacterFlags = character->mCharacterFlags | 2;
+        character->mCharacterFlags = character->mCharacterFlags | CHARACTER_FLAG_ALWAYS_UPDATE;
     }
     return 3;
 }
@@ -2352,7 +2352,7 @@ s32 ScriptThread::ScriptKeepPlayerTurnedToCharacter(s32) {
     Character *character = FindCharacter(gCharacterMgr, characterId);
     if (player != NULL && character != NULL) {
         SetKeepTurnedControl(gCharacterMgr, player, character, 0x6488);
-        player->mCharacterFlags = player->mCharacterFlags | 2;
+        player->mCharacterFlags = player->mCharacterFlags | CHARACTER_FLAG_ALWAYS_UPDATE;
     }
     return 3;
 }
@@ -2390,7 +2390,7 @@ s32 ScriptThread::ScriptWalkCharacterToPlayer(s32) {
     if (player != NULL && character != NULL) {
         Vec3 position = *player->GetPosition();
         SetWalkControl(gCharacterMgr, character, &position);
-        character->mCharacterFlags = character->mCharacterFlags | 2;
+        character->mCharacterFlags = character->mCharacterFlags | CHARACTER_FLAG_ALWAYS_UPDATE;
     }
     return 3;
 }
@@ -2508,7 +2508,7 @@ s32 ScriptThread::ScriptRequestCapture(s32) {
         request.mPokemon.mEntries[0].mHasCharacter = 1;
         SetCharacterHandle(&request.mPokemon.mEntries[0].mHandle, character);
         request.mPokemon.mEntries[0].mHeading = character->GetHeading();
-        request.mPokemon.mEntries[0].mNotRemovable = (character->mCharacterFlags & 0x1000000) != 0;
+        request.mPokemon.mEntries[0].mNotRemovable = (character->mCharacterFlags & CHARACTER_FLAG_NOT_REMOVABLE) != 0;
         if (requestValue != 0) {
             request.mCaptureMapId = requestValue;
         }
@@ -2554,14 +2554,14 @@ s32 ScriptThread::ScriptRequestPairCapture(s32) {
     request.mPokemon.mEntries[0].mHasCharacter = 1;
     SetCharacterHandle(&request.mPokemon.mEntries[0].mHandle, first);
     request.mPokemon.mEntries[0].mHeading = first->GetHeading();
-    request.mPokemon.mEntries[0].mNotRemovable = (first->mCharacterFlags & 0x1000000) != 0;
+    request.mPokemon.mEntries[0].mNotRemovable = (first->mCharacterFlags & CHARACTER_FLAG_NOT_REMOVABLE) != 0;
     if (second != NULL) {
         request.mPokemonCount = 2;
         request.mPokemon.mEntries[1].mSpecies = second->GetCharacterId();
         request.mPokemon.mEntries[1].mHasCharacter = 1;
         SetCharacterHandle(&request.mPokemon.mEntries[1].mHandle, second);
         request.mPokemon.mEntries[1].mHeading = second->GetHeading();
-        request.mPokemon.mEntries[1].mNotRemovable = (second->mCharacterFlags & 0x1000000) != 0;
+        request.mPokemon.mEntries[1].mNotRemovable = (second->mCharacterFlags & CHARACTER_FLAG_NOT_REMOVABLE) != 0;
     }
     if (requestValue != 0) {
         request.mCaptureMapId = requestValue;
@@ -2747,8 +2747,8 @@ s32 ScriptThread::ScriptTurnToEachOther(s32) {
     if (first != NULL && second != NULL) {
         SetTurnToCharacterControl(gCharacterMgr, first, second, 0x6488);
         SetTurnToCharacterControl(gCharacterMgr, second, first, 0x6488);
-        first->mCharacterFlags = first->mCharacterFlags | 2;
-        second->mCharacterFlags = second->mCharacterFlags | 2;
+        first->mCharacterFlags = first->mCharacterFlags | CHARACTER_FLAG_ALWAYS_UPDATE;
+        second->mCharacterFlags = second->mCharacterFlags | CHARACTER_FLAG_ALWAYS_UPDATE;
     }
     return 3;
 }
@@ -3132,7 +3132,7 @@ s32 ScriptThread::ScriptProcessTargetCharacter(s32) {
             mStack[++mStackTop] = 0;
             break;
         case 10:
-            character->mCharacterFlags |= 0x00800000;
+            character->mCharacterFlags |= CHARACTER_FLAG_ALWAYS_ON_SCREEN;
             mStack[++mStackTop] = 0;
             break;
         // Join the party; a character of one kind is rebuilt as a party member first.
@@ -3165,11 +3165,11 @@ s32 ScriptThread::ScriptProcessTargetCharacter(s32) {
             mStack[++mStackTop] = character->GetPlayerKind();
             break;
         case 13:
-            character->mCharacterFlags |= 0x00010000;
+            character->mCharacterFlags |= CHARACTER_FLAG_MAP_TINT0_DISABLED;
             mStack[++mStackTop] = 0;
             break;
         case 14:
-            character->mCharacterFlags &= 0xfffeffff;
+            character->mCharacterFlags &= ~CHARACTER_FLAG_MAP_TINT0_DISABLED;
             mStack[++mStackTop] = 0;
             break;
         case 15:
@@ -3195,9 +3195,9 @@ s32 ScriptThread::ScriptProcessTargetCharacter(s32) {
         }
         case 18:
             if (mStack[mStackTop--] != 0) {
-                character->mCharacterFlags &= 0xffdfffff;
+                character->mCharacterFlags &= ~CHARACTER_FLAG_NOT_SHOWN_ON_MAP;
             } else {
-                character->mCharacterFlags |= 0x00200000;
+                character->mCharacterFlags |= CHARACTER_FLAG_NOT_SHOWN_ON_MAP;
             }
             mStack[++mStackTop] = 0;
             break;
@@ -3293,7 +3293,7 @@ s32 ScriptThread::ScriptProcessTargetCharacter(s32) {
             pointCopy = pointPosition;
             CopyVec(&position, &pointCopy);
             SetRunSpeedControl(gCharacterMgr, character, &position, mStack[mStackTop--] << 16);
-            character->mCharacterFlags |= 2;
+            character->mCharacterFlags |= CHARACTER_FLAG_ALWAYS_UPDATE;
             mStack[++mStackTop] = 0;
             break;
         case 33:
@@ -3328,8 +3328,8 @@ s32 ScriptThread::ScriptShowCharacterMessage(s32 isWaiting) {
     if (isWaiting == 0) {
         Character *speaker = FindCharacter(gCharacterMgr, speakerId);
         if (speaker != NULL) {
-            speaker->mCharacterFlags &= 0xfffffc1f;
-            speaker->mCharacterFlags |= 0x100;
+            speaker->mCharacterFlags &= ~CHARACTER_FLAGS_OUTLINES;
+            speaker->mCharacterFlags |= CHARACTER_FLAG_GREEN_OUTLINE;
             MessageWindow *oldWindow = mMessageWindow;
             if (oldWindow != NULL) {
                 delete oldWindow;
@@ -4758,8 +4758,8 @@ s32 ScriptThread::ScriptProcessMessage(s32 isWaiting) {
             if (isWaiting == 0) {
                 Character *speaker = FindCharacter(gCharacterMgr, speakerId);
                 if (speaker != NULL) {
-                    speaker->mCharacterFlags &= 0xfffffc1f;
-                    speaker->mCharacterFlags |= 0x100;
+                    speaker->mCharacterFlags &= ~CHARACTER_FLAGS_OUTLINES;
+                    speaker->mCharacterFlags |= CHARACTER_FLAG_GREEN_OUTLINE;
                     MessageWindow *oldWindow = mMessageWindow;
                     if (oldWindow != NULL) {
                         delete oldWindow;
@@ -5385,7 +5385,8 @@ void RequestListedCapture(ScriptMgr *mgr, s32 partyIndex, s32 captureMapId, s32 
             request.mPokemon.mEntries[i].mHasCharacter = 1;
             SetCharacterHandle(&request.mPokemon.mEntries[i].mHandle, character);
             request.mPokemon.mEntries[i].mHeading = character->GetHeading();
-            request.mPokemon.mEntries[i].mNotRemovable = (character->mCharacterFlags & 0x1000000) != 0 ? 1 : 0;
+            request.mPokemon.mEntries[i].mNotRemovable =
+                (character->mCharacterFlags & CHARACTER_FLAG_NOT_REMOVABLE) != 0 ? 1 : 0;
         } else {
             request.mPokemon.mEntries[i].mSpecies = entry & 0xffffff;
             request.mPokemon.mEntries[i].mHasCharacter = 0;

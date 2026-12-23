@@ -24,7 +24,7 @@ void AllocBillboardDescTexture(Billboard *billboard, ObjDescEntry **entries, s32
             }
         }
         AllocTextureVram(GetBillboardTexture(*billboard), textureSize, paletteSize);
-        billboard->mDrawFlags |= 0x10;
+        billboard->mDrawFlags |= BILLBOARD_FLAG_STREAM_CHARS;
     } else {
         for (entryIndex = 0; entryIndex < count; entryIndex++) {
             ObjDescEntry *entry = entries[entryIndex];

@@ -165,7 +165,7 @@ Pokemon *Pokemon::FindNearestFollower() {
     s32 bestDistance = 0x7fffffff;
     Pokemon *other = mList->mFirst;
     while (other != NULL) {
-        if (other != this && (other->mCharacterFlags & 0x10) != 0 && other->mKind == 1) {
+        if (other != this && (other->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) != 0 && other->mKind == 1) {
             void *table = gPokemonDataTable;
             if (IsExcludedSpecies(table, other->GetCharacterId()) == 0) {
                 Vec3 *positionForX = GetPosition();
@@ -197,12 +197,12 @@ void Pokemon::HideInObject(Pokemon *object) {
     }
     mHidden = 1;
     SetCollisionEnabled(0);
-    mDrawFlags |= 1;
+    mDrawFlags |= BILLBOARD_FLAG_HIDDEN;
     mShadow.mHidden = 1;
-    if ((object->mCharacterFlags & 0x20000) != 0) {
-        mCharacterFlags |= 0x20000;
+    if ((object->mCharacterFlags & CHARACTER_FLAG_MAP_TINT3_DISABLED) != 0) {
+        mCharacterFlags |= CHARACTER_FLAG_MAP_TINT3_DISABLED;
     } else {
-        mCharacterFlags &= 0xfffdffff;
+        mCharacterFlags &= ~CHARACTER_FLAG_MAP_TINT3_DISABLED;
     }
     SetState(POKEMON_STATE_SPAWN_PAIR);
     mStep = 10;

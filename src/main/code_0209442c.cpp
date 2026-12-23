@@ -171,7 +171,7 @@ Yakumono::Yakumono(MapObjectSpawnParams *spawnParams, Map *map)
         mDrawDesc = 0;
     }
     if (mDrawDesc != 0 && mDrawDesc->mUsesLargePalette != 0) {
-        GetBillboardTexture(*this)->mFlags |= 0x20;
+        GetBillboardTexture(*this)->mFlags |= TEXTURE_VRAM_LARGE_PALETTE;
     }
     YakumonoListEntry *listEntry = gYakumonoCsv->mYakumonoList[mYakumonoId].mEntry;
     const char *fileName;
@@ -208,7 +208,7 @@ Yakumono::Yakumono(MapObjectSpawnParams *spawnParams, Map *map)
     mPaletteRow = mYakumonoData != 0 ? mYakumonoData->mPaletteRow : mListEntry != 0 ? mListEntry->mPaletteRow : 0;
     if (mDrawDesc != 0) {
         if (mDrawDesc->mDrawsPartsInOrder != 0) {
-            mDrawFlags = mDrawFlags & ~4;
+            mDrawFlags = mDrawFlags & ~BILLBOARD_FLAG_REVERSE_PARTS;
         }
     }
     s32 scaleFactor;
@@ -235,7 +235,7 @@ Yakumono::Yakumono(MapObjectSpawnParams *spawnParams, Map *map)
     SetHeading(0x3244);
     mTurnPerFrame = 0x6488;
     InitYakumonoSegmentChain(this);
-    mCharacterFlags = mCharacterFlags | 0x10;
+    mCharacterFlags = mCharacterFlags | CHARACTER_FLAG_IN_PLAY;
     CollCommon::mFlags &= ~COLLISION_FLAG_ENABLED;
     mHitEnabled = 0;
     if (mListEntry != 0 && mListEntry->mBodyRadius != 0) {

@@ -386,7 +386,7 @@ void Pokemon::UpdateHoldOthersState(Vec3 *velocity) {
         case 20: {
             Pokemon *other;
             for (other = mList->mFirst; other != NULL; other = other->mNext) {
-                if (other != this && (other->mCharacterFlags & 0x10) && other->mKind == 2 &&
+                if (other != this && (other->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) && other->mKind == 2 &&
                     (other->mFlags & COLLISION_FLAG_ENABLED) && other->mCaptureOrder == 0) {
                     other->ApplyHit(0x400, NULL);
                 }
@@ -430,8 +430,8 @@ void Pokemon::UpdateHoldOthersState(Vec3 *velocity) {
         case 30: {
             Pokemon *held;
             for (held = mList->mFirst; held != NULL; held = held->mNext) {
-                if (held != this && (held->mCharacterFlags & 0x10) && (held->mCharacterFlags & 0x10) &&
-                    held->mKind == 2) {
+                if (held != this && (held->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) &&
+                    (held->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) && held->mKind == 2) {
                     held->RequestHeldEnd();
                 }
             }

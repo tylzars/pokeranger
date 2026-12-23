@@ -243,7 +243,7 @@ void Pokemon::UpdateGroupLeadership() {
     }
     leader = NULL;
     for (other = mList->mFirst; other != NULL; other = other->mNext) {
-        if (other != this && (other->mCharacterFlags & 0x10) != 0 && other->mLeadsGroup != 0 &&
+        if (other != this && (other->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) != 0 && other->mLeadsGroup != 0 &&
             GetCharacterId() == other->GetCharacterId()) {
             position = other->GetPosition();
             x = position->x;
@@ -260,8 +260,8 @@ void Pokemon::UpdateGroupLeadership() {
     }
     mLeadsGroup = 1;
     for (other = mList->mFirst; other != NULL; other = other->mNext) {
-        if (other != this && (other->mCharacterFlags & 0x10) != 0 && (other->mKind == 0 || other->mKind == 2) &&
-            GetCharacterId() == other->GetCharacterId()) {
+        if (other != this && (other->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) != 0 &&
+            (other->mKind == 0 || other->mKind == 2) && GetCharacterId() == other->GetCharacterId()) {
             position = other->GetPosition();
             x = position->x;
             z = position->z;

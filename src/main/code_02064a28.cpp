@@ -128,7 +128,7 @@ BOOL PushOutOfCharacters(CollCommon &object, Vec3 *newPosition, Vec3 *pushedPosi
         if (owner == NULL) {
             continue;
         }
-        if ((owner->mCharacterFlags & 0xe000) != 0) {
+        if ((owner->mCharacterFlags & CHARACTER_FLAGS_HIDDEN) != 0) {
             continue;
         }
         if (owner->IsHiddenOutOfPlay() != 0) {

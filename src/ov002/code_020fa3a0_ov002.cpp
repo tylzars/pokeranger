@@ -1300,7 +1300,7 @@ void ModeField::DrawMode() {
 
 BOOL IsAllowedCharacter(Character *character) {
     PokemonDataTable *pokemonDataTable;
-    if (character != 0 && (character->mCharacterFlags & 0x1000000) == 0) {
+    if (character != 0 && (character->mCharacterFlags & CHARACTER_FLAG_NOT_REMOVABLE) == 0) {
         if (character->GetCharacterKind() == 3) {
             pokemonDataTable = gPokemonDataTable;
             if (IsAllowedSpecies(pokemonDataTable, character->GetCharacterId()) != 0) {
@@ -3066,7 +3066,8 @@ found:
             heading = 0x3244;
         }
         result.mPokemon.mEntries[0].mHeading = heading;
-        result.mPokemon.mEntries[0].mNotRemovable = (character->mCharacterFlags & 0x1000000) != 0 ? 1 : 0;
+        result.mPokemon.mEntries[0].mNotRemovable =
+            (character->mCharacterFlags & CHARACTER_FLAG_NOT_REMOVABLE) != 0 ? 1 : 0;
         foundCount++;
     }
     other = map->GetPokemonList()->mFirst;
@@ -3089,7 +3090,7 @@ found:
                         SetCharacterHandle(&result.mPokemon.mEntries[foundCount].mHandle, other);
                         result.mPokemon.mEntries[foundCount].mHeading = other->mHeading;
                         result.mPokemon.mEntries[foundCount].mNotRemovable =
-                            (other->mCharacterFlags & 0x1000000) != 0 ? 1 : 0;
+                            (other->mCharacterFlags & CHARACTER_FLAG_NOT_REMOVABLE) != 0 ? 1 : 0;
                         foundCount++;
                         if (foundCount == 8) {
                             break;
@@ -4139,9 +4140,9 @@ Player *CharacterList::GetFirstCharacter() {
 
 void SetMapTint0Disabled(Character *character, s32 enabled) {
     if (enabled != 0) {
-        character->mCharacterFlags |= 0x10000;
+        character->mCharacterFlags |= CHARACTER_FLAG_MAP_TINT0_DISABLED;
     } else {
-        character->mCharacterFlags &= ~0x10000;
+        character->mCharacterFlags &= ~CHARACTER_FLAG_MAP_TINT0_DISABLED;
     }
 }
 
@@ -4551,7 +4552,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                     character->HoldInStandState();
                     carried = fieldPlayer->mCarriedCharacter.GetCharacter();
                     RemoveActionControl(gCharacterMgr, carried);
-                    carried->mCharacterFlags |= 2;
+                    carried->mCharacterFlags |= CHARACTER_FLAG_ALWAYS_UPDATE;
                     carried->SetCarryAwayState(character);
                 }
                 fieldPlayer->mState = FIELD_PLAYER_STATE_CARRY_WAIT;
@@ -5724,8 +5725,8 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 }
             }
             if (talkCharacter != NULL) {
-                talkCharacter->mCharacterFlags &= 0xfffffc1f;
-                talkCharacter->mCharacterFlags |= 0x100;
+                talkCharacter->mCharacterFlags &= ~CHARACTER_FLAGS_OUTLINES;
+                talkCharacter->mCharacterFlags |= CHARACTER_FLAG_GREEN_OUTLINE;
                 ShowCharacterMessage(6, FindOrAddCharacterHandle(gCharacterMgr, talkCharacter),
                                      fieldPlayer->mTalkMessageId);
             } else {
@@ -7905,7 +7906,7 @@ void FieldPlayer::StartEncountWipe() {
             x = nullCharacter;
         }
         if (x != NULL) {
-            x->mCharacterFlags |= 0x100000;
+            x->mCharacterFlags |= CHARACTER_FLAG_DRAW_OVER_COVER;
         }
     }
 }
@@ -7928,7 +7929,7 @@ void FieldPlayer::EndEncountWipe() {
             character = z;
         }
         if (character != NULL) {
-            character->mCharacterFlags &= 0xffefffff;
+            character->mCharacterFlags &= ~CHARACTER_FLAG_DRAW_OVER_COVER;
         }
     }
 }
@@ -8778,8 +8779,8 @@ BOOL FieldPlayer::SpawnCarriedPokemon(MapRecord *recordIndex, MapSnatch *mapSnat
         pokemonParams.mUnk_2a = 0;
         Character *pokemon = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&pokemonParams, mMap);
         pokemon->mCharacterFlags |= 0x80000;
-        pokemon->mCharacterFlags |= 0x200000;
-        pokemon->mCharacterFlags |= 2;
+        pokemon->mCharacterFlags |= CHARACTER_FLAG_NOT_SHOWN_ON_MAP;
+        pokemon->mCharacterFlags |= CHARACTER_FLAG_ALWAYS_UPDATE;
         pokemon->SetDeliverState(leader, &spawnPos);
         leader->HoldInCatchState();
         leader->SetPosition(&startPos);
@@ -9725,9 +9726,9 @@ void FieldPlayer::SetPartyCyanOutline(s32 set) {
             Character *pokemon = member->mCharacter.GetCharacter();
             if (pokemon != NULL) {
                 if (set != 0) {
-                    pokemon->mCharacterFlags |= 0x40;
+                    pokemon->mCharacterFlags |= CHARACTER_FLAG_CYAN_OUTLINE;
                 } else {
-                    pokemon->mCharacterFlags &= ~0x40;
+                    pokemon->mCharacterFlags &= ~CHARACTER_FLAG_CYAN_OUTLINE;
                 }
             }
         }
@@ -9954,7 +9955,7 @@ void FieldPlayer::SetOtherCharactersHidden(s32 set, Character *keptObject, Chara
         for (character = mMap->GetPokemonList()->mFirst; character != NULL; character = character->mNext) {
             if (character != keptCharacter) {
                 if (IsHelper(character) == 0) {
-                    character->mDrawFlags |= 0x200;
+                    character->mDrawFlags |= BILLBOARD_FLAG_HIDDEN_AS_OTHER;
                 }
             }
         }
@@ -9972,7 +9973,7 @@ void FieldPlayer::SetOtherCharactersHidden(s32 set, Character *keptObject, Chara
             SetCharacterHidden(object, 0);
         }
         for (character = mMap->GetPokemonList()->mFirst; character != NULL; character = character->mNext) {
-            character->mDrawFlags &= ~0x200;
+            character->mDrawFlags &= ~BILLBOARD_FLAG_HIDDEN_AS_OTHER;
         }
         for (yakumono = mMap->mYakumonoList.mHead; yakumono != NULL; yakumono = yakumono->mNext) {
             SetCharacterHidden(yakumono, 0);
@@ -10682,19 +10683,19 @@ EncountWipe::EncountWipe(EncountWipeParams *params)
     charDesc = FindDataFileEntry(&encData, "enc_charObjDesc");
     data = FindDataFileEntry(&encData, "enc_bgObjDesc");
     mBgBillboard = CreateBillboard(gBillboardPool, (ObjDescEntry *) data);
-    mBgBillboard->mDrawFlags |= 1;
+    mBgBillboard->mDrawFlags |= BILLBOARD_FLAG_HIDDEN;
     mBgBillboard->mAnim.mFlags |= ANIM_FLAG_PAUSED;
     mBgBillboard->mBillboardPos.x = 0x1000;
     mBgBillboard->mBillboardPos.y = -0x1000;
     mBgBillboard->mBillboardPos.z = 0;
     mMirroredBgBillboard = CreateBillboard(gBillboardPool, (ObjDescEntry *) data);
-    mMirroredBgBillboard->mDrawFlags |= 1;
+    mMirroredBgBillboard->mDrawFlags |= BILLBOARD_FLAG_HIDDEN;
     mMirroredBgBillboard->mAnim.mFlags |= ANIM_FLAG_PAUSED;
     mMirroredBgBillboard->mBillboardPos.x = 0x1000;
     mMirroredBgBillboard->mBillboardPos.y = -0x1000;
     mMirroredBgBillboard->mBillboardPos.z = 0;
     mCharBillboard = CreateBillboard(gBillboardPool, (ObjDescEntry *) charDesc);
-    mCharBillboard->mDrawFlags |= 1;
+    mCharBillboard->mDrawFlags |= BILLBOARD_FLAG_HIDDEN;
     mCharBillboard->mAnim.mFlags |= ANIM_FLAG_PAUSED;
     mCharBillboard->mBillboardPos.x = 0x2600;
     mCharBillboard->mBillboardPos.y = -0x1400;
@@ -10712,7 +10713,7 @@ EncountWipe::EncountWipe(EncountWipeParams *params)
     ClearDataFile(&wipeData);
     LoadDataFileData(&wipeData, data, fileSize);
     mStandBillboard = CreateBillboard(gBillboardPool, (ObjDescEntry *) FindDataFileEntry(&wipeData, gStandObjDescName));
-    mStandBillboard->mDrawFlags |= 1;
+    mStandBillboard->mDrawFlags |= BILLBOARD_FLAG_HIDDEN;
     mStandBillboard->mAnim.mFlags |= ANIM_FLAG_PAUSED;
     mStandBillboard->mBillboardPos.x = 0x1800;
     mStandBillboard->mBillboardPos.y = -0x1000;
@@ -10790,30 +10791,30 @@ void EncountWipe::Update() {
         billboard->mScale.x = 0x1000;
         billboard->mScale.y = stretch;
         billboard->mScale.z = 0x1000;
-        mBgBillboard->mDrawFlags &= ~1;
+        mBgBillboard->mDrawFlags &= ~BILLBOARD_FLAG_HIDDEN;
         mMirroredBgBillboard->mBillboardPos.x = 0x1000;
         mMirroredBgBillboard->mBillboardPos.y = -0x1000;
         billboard = mMirroredBgBillboard;
         billboard->mScale.x = 0x1000;
         billboard->mScale.y = -stretch;
         billboard->mScale.z = 0x1000;
-        mMirroredBgBillboard->mDrawFlags &= ~1;
+        mMirroredBgBillboard->mDrawFlags &= ~BILLBOARD_FLAG_HIDDEN;
     }
     if (mWipeFrames >= 138 && mWipeFrames <= 153) {
         mCharBillboard->mBillboardPos.x = ((mWipeFrames - 138) * -17 + 304) << 5;
         mCharBillboard->mBillboardPos.y = -0x1400;
-        mCharBillboard->mDrawFlags &= ~1;
+        mCharBillboard->mDrawFlags &= ~BILLBOARD_FLAG_HIDDEN;
     } else if (mWipeFrames >= 203 && mWipeFrames <= 218) {
         mCharBillboard->mBillboardPos.x = ((mWipeFrames - 203) * -17 + 48) << 5;
         mCharBillboard->mBillboardPos.y = -0x1400;
     }
     if (mWipeFrames == 218) {
-        mBgBillboard->mDrawFlags |= 1;
-        mMirroredBgBillboard->mDrawFlags |= 1;
-        mCharBillboard->mDrawFlags |= 1;
+        mBgBillboard->mDrawFlags |= BILLBOARD_FLAG_HIDDEN;
+        mMirroredBgBillboard->mDrawFlags |= BILLBOARD_FLAG_HIDDEN;
+        mCharBillboard->mDrawFlags |= BILLBOARD_FLAG_HIDDEN;
     }
     if (mWipeFrames == 218) {
-        mStandBillboard->mDrawFlags |= 1;
+        mStandBillboard->mDrawFlags |= BILLBOARD_FLAG_HIDDEN;
     }
     if (mWipeFrames == 118) {
         ShowMessageWithArgs(4, mTextId, mSpeciesNo, 0, 0, 0);
@@ -10838,7 +10839,7 @@ void EncountWipe::Update() {
         if (mWipeFrames == 155) {
             if (mConfirmPressed != 0) {
                 mCharBillboard->mAnim.mFlags &= ~ANIM_FLAG_PAUSED;
-                mStandBillboard->mDrawFlags &= ~1;
+                mStandBillboard->mDrawFlags &= ~BILLBOARD_FLAG_HIDDEN;
                 mStandBillboard->mAnim.mFlags &= ~ANIM_FLAG_PAUSED;
                 mWipeFrames = mWipeFrames + 1;
             }

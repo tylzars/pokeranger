@@ -8,6 +8,6 @@ void SetWaitControl(void *mgr, Character *character) {
         RemoveActionControl(mgr, character);
         control = new (gCharacterMgr) ControlWait;
         character->mControl = control;
-        character->mCharacterFlags &= ~2;
+        character->mCharacterFlags &= ~CHARACTER_FLAG_ALWAYS_UPDATE;
     }
 }

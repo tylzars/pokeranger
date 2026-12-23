@@ -9,9 +9,9 @@
 void SetObjParked(Obj *obj, s32 parked) {
     Obj **head;
     if (parked != 0) {
-        if ((obj->mFlags & 1) == 0 && (obj->mFlags & 0x2000) == 0) {
+        if ((obj->mFlags & OBJ_FLAG_PARKED) == 0 && (obj->mFlags & OBJ_FLAG_STAY_LINKED) == 0) {
             UnlinkObj(obj);
-            if ((obj->mFlags & 0x800) != 0) {
+            if ((obj->mFlags & OBJ_FLAG_LINK_AT_TAIL) != 0) {
                 head = GetParkedObjHead(obj);
                 LinkObjAtTail(obj, head, GetParkedObjTail(obj));
             } else {

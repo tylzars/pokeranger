@@ -4,6 +4,6 @@
 #pragma thumb off
 
 void MarkEffectFinished(EffectControl *effect) {
-    effect->mDrawFlags |= 1;
+    effect->mDrawFlags |= BILLBOARD_FLAG_HIDDEN;
     effect->mState = EFFECT_STATE_ENDED;
 }

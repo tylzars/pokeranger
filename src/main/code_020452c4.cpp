@@ -16,7 +16,7 @@ void PlaceSegmentsAlongTrail(SegmentChain *chain) {
     Vec3 *position;
     u32 i;
 
-    if ((chain->mFlags & 0x80) == 0) {
+    if ((chain->mFlags & SEGMENT_CHAIN_OLD_END_EXTENDED) == 0) {
         position = chain->mOwner->GetPosition();
         Vec3 ownerPosition = *position;
         chain->mHeadDistance = RecordTrailPoint(chain, &ownerPosition);
@@ -29,7 +29,7 @@ void PlaceSegmentsAlongTrail(SegmentChain *chain) {
         SetBillboardPosition(*chain->mSegments[i].mBillboard, segmentPos);
         SetAnim(&chain->mSegments[i].mBillboard->mAnim, chain->mSegments[i].mBillboard->mData, octant);
     }
-    if ((chain->mFlags & 0x80) != 0) {
+    if ((chain->mFlags & SEGMENT_CHAIN_OLD_END_EXTENDED) != 0) {
         Vec3 headPos;
         distance = chain->mHeadDistance;
         SampleTrail(chain, &distance, &headPos, &headOctant);

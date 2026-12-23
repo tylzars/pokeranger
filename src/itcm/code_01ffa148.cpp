@@ -104,7 +104,7 @@ extern "C" void DrawPokemonShadow(Pokemon *pokemon) {
     Vec3 position;
     s32 offsetX, offsetZ;
 
-    if ((pokemon->mCharacterFlags & 0x10) != 0 && pokemon->mHiddenInObject == 0) {
+    if ((pokemon->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) != 0 && pokemon->mHiddenInObject == 0) {
         *(Unk01ffb1d4A *) &position = *(Unk01ffb1d4A *) pokemon->GetPosition();
         offsetX = pokemon->mRecord->mDrawParams->mShadowOffsetX;
         offsetZ = pokemon->mRecord->mDrawParams->mShadowOffsetZ;

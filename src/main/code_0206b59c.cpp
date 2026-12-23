@@ -63,9 +63,9 @@ void SetEffectHiddenBySerial(EffectMgr *manager, EffectHandle *handle, BOOL hidd
     for (effect = manager->mActiveList; effect != NULL; effect = effect->mNextEffect) {
         if (handle->mUnk_04 == effect->mSerial) {
             if (hidden != 0) {
-                effect->mDrawFlags |= 1;
+                effect->mDrawFlags |= BILLBOARD_FLAG_HIDDEN;
             } else {
-                effect->mDrawFlags &= ~1;
+                effect->mDrawFlags &= ~BILLBOARD_FLAG_HIDDEN;
             }
         }
     }

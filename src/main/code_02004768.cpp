@@ -24,12 +24,12 @@
 
 void Character::SetDamageFlash(s32 isOn) {
     if (isOn) {
-        if ((mConditionFlags & 0x1000) == 0) {
-            mConditionFlags |= 0x1000;
+        if ((mConditionFlags & CONDITION_FLAG_DAMAGE_FLASH) == 0) {
+            mConditionFlags |= CONDITION_FLAG_DAMAGE_FLASH;
             mDamageFlashFrames = 0;
         }
     } else {
-        mConditionFlags &= ~0x1000;
+        mConditionFlags &= ~CONDITION_FLAG_DAMAGE_FLASH;
     }
 }
 
@@ -62,11 +62,11 @@ void UpdateCharacterTintAndEffects(Character *character) {
     UpdateCharacterInView(character);
     character->mColorOffset = 0;
     character->mVertexColor = 0x7fff;
-    if ((character->mCharacterFlags & 0x10000) == 0) {
+    if ((character->mCharacterFlags & CHARACTER_FLAG_MAP_TINT0_DISABLED) == 0) {
         color = GetMapTintColor0(&character->mAccessMap);
         character->mVertexColor = MultiplyColors(character->mVertexColor, color);
     }
-    if ((character->mCharacterFlags & 0x20000) == 0) {
+    if ((character->mCharacterFlags & CHARACTER_FLAG_MAP_TINT3_DISABLED) == 0) {
         color = GetMapTintColor3(&character->mAccessMap);
         character->mVertexColor = MultiplyColors(character->mVertexColor, color);
     }
@@ -75,7 +75,7 @@ void UpdateCharacterTintAndEffects(Character *character) {
     alpha = 0;
     flags = character->mConditionFlags;
     // The tint pulses in a slow cycle: wait, fade in, hold, fade out.
-    if ((flags & 8) != 0) {
+    if ((flags & CONDITION_FLAG_CONDITION8_HOLD) != 0) {
         character->mConditionFrames++;
         character->mTintColor = 0x5014;
         frame = gConditionTintPhase;
@@ -96,7 +96,7 @@ void UpdateCharacterTintAndEffects(Character *character) {
             }
         }
         character->mTintAlpha = alpha;
-    } else if ((flags & 4) != 0) {
+    } else if ((flags & CONDITION_FLAG_CONDITION8_EFFECT) != 0) {
         // This condition blinks once, for two seconds, then turns into the pulsing one above.
         if (character->mConditionFrames == 120) {
             SetCondition8EffectHold(character, 1);
@@ -114,7 +114,7 @@ void UpdateCharacterTintAndEffects(Character *character) {
         }
     }
     // A small effect is spawned at regular intervals while either lasts.
-    if ((character->mConditionFlags & 0xc) > 0 && (character->mConditionFrames & 31) == 0 &&
+    if ((character->mConditionFlags & CONDITION_FLAGS_CONDITION8) > 0 && (character->mConditionFrames & 31) == 0 &&
         character->mEffectsHidden == 0) {
         offset = character->GetEffectOffset();
         pos = *character->GetPosition();
@@ -125,16 +125,16 @@ void UpdateCharacterTintAndEffects(Character *character) {
         character->mCondition8Effect.mUnk_04 = handle.mUnk_04;
     }
     flags = character->mConditionFlags;
-    if ((flags & 0x200) != 0) {
+    if ((flags & CONDITION_FLAG_CONDITION4_HOLD) != 0) {
         character->mCondition4Frames++;
-    } else if ((flags & 0x100) != 0) {
+    } else if ((flags & CONDITION_FLAG_CONDITION4_EFFECT) != 0) {
         character->mCondition4Frames++;
         if (character->mCondition4Frames == 120) {
             SetCondition4EffectHold(character, 1);
         }
     }
     // The other pair of conditions keeps one effect alive that follows the character.
-    if ((character->mConditionFlags & 0x300) > 0) {
+    if ((character->mConditionFlags & CONDITION_FLAGS_CONDITION4) > 0) {
         if (IsEffectAlive(&character->mCondition4Effect) == 0) {
             if (character->mEffectsHidden == 0) {
                 emitOffset = character->GetEffectOffset();
@@ -149,7 +149,7 @@ void UpdateCharacterTintAndEffects(Character *character) {
         }
     }
     // A short run of flashes after damage.
-    if ((character->mConditionFlags & 0x1000) != 0) {
+    if ((character->mConditionFlags & CONDITION_FLAG_DAMAGE_FLASH) != 0) {
         if (character->mDamageFlashFrames == 0x20) {
             character->SetDamageFlash(FALSE);
         } else {
@@ -165,8 +165,8 @@ void UpdateCharacterTintAndEffects(Character *character) {
             character->mTintAlpha = character->mDamageFlashFade.mAlpha;
         }
     }
-    if (character->mEffectsHidden != ((character->mCharacterFlags & 0xe000) != 0)) {
-        character->mEffectsHidden = (character->mCharacterFlags & 0xe000) != 0;
+    if (character->mEffectsHidden != ((character->mCharacterFlags & CHARACTER_FLAGS_HIDDEN) != 0)) {
+        character->mEffectsHidden = (character->mCharacterFlags & CHARACTER_FLAGS_HIDDEN) != 0;
         isHidden = character->mEffectsHidden;
         SetEffectHidden(&character->mCondition8Effect, isHidden);
         SetEffectHidden(&character->mCondition4Effect, isHidden);
@@ -200,7 +200,7 @@ void Character::UpdateVelocity() {
         UpdateMoveInput();
     }
     if (mMoveInputX != 0 || mMoveInputY != 0) {
-        if ((mCharacterFlags & 0x1000) != 0) {
+        if ((mCharacterFlags & CHARACTER_FLAG_TURN_ENABLED) != 0) {
             TurnCharacterTowardHeading(this, GetMoveInputHeading());
         }
         speed = MUL_FIXED12_ROUNDED(mCharacterSpeed, mSpeedScale);

@@ -462,7 +462,7 @@ NameselectSetString::NameselectCursor::NameselectCursor(ObjDescEntry *desc) {
     mAlpha = 15;
     SetBillboardDataAndRestart(*this, desc);
     SetAnim(&mAnim, mData, mAnimId);
-    mDrawFlags |= 1;
+    mDrawFlags |= BILLBOARD_FLAG_HIDDEN;
 }
 
 NameselectSetString::NameselectCursor::~NameselectCursor() {}
@@ -471,7 +471,7 @@ void NameselectSetString::NameselectCursor::Update() {
     if (mTimer > 0) {
         mTimer--;
         if (mTimer == 0) {
-            mDrawFlags |= 1;
+            mDrawFlags |= BILLBOARD_FLAG_HIDDEN;
         }
     }
 }
@@ -489,9 +489,9 @@ void NameselectSetString::NameselectCursor::Place(s8 animId, s32 x, s32 y, s32 z
     mTimer = frames;
     SetAnim(&mAnim, mData, mAnimId);
     if (mTimer == 0) {
-        mDrawFlags |= 1;
+        mDrawFlags |= BILLBOARD_FLAG_HIDDEN;
     } else {
-        mDrawFlags &= ~1;
+        mDrawFlags &= ~BILLBOARD_FLAG_HIDDEN;
     }
     SetVec(&position, (x - 128) << 5, (y - 96) << 5, z);
     SetBillboardPosition(*this, position);
@@ -913,7 +913,7 @@ MenuNameselectInput::MenuNameselectInput(const MenuParams &params)
     CopyVec(&mCamera.mLookAt, &lookAt);
     SetVec(&playerPos, -0x800, 0x400, 0x400);
     mPlayer = new NameselectPlayerS(gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mPlayerKind);
-    mPlayer->mDrawFlags &= ~1;
+    mPlayer->mDrawFlags &= ~BILLBOARD_FLAG_HIDDEN;
     SetBillboardPosition(*mPlayer, playerPos);
     mPlayer->mAnim.mFlags &= ~ANIM_FLAG_PAUSED;
     SetNameselectPlayerSDesc(mPlayer, NAMESELECT_PLAYER_DESC_STAND);

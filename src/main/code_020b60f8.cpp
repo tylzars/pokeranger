@@ -11,7 +11,7 @@
 void UploadOrQueueTexture(TextureVram *handle, VramRef *ref, s32 format, const void *texels, u32 size,
                           TexturePiece *pieces, s32 indexSize) {
     u32 address = ref->mBlock->mStart;
-    if (!(handle->mFlags & 0x10)) {
+    if (!(handle->mFlags & TEXTURE_VRAM_UPLOAD_NOW)) {
         QueueCall(gCallQueue, QUEUED_CALL_START_TEXTURE_UPLOAD);
         if (format == TEXTURE_FORMAT_TWO_PART) {
             QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_TEXTURE, (s32) texels, address, size);
@@ -48,6 +48,6 @@ void UploadOrQueueTexture(TextureVram *handle, VramRef *ref, s32 format, const v
             GX_LoadTex(texels, address, size);
         }
         GX_EndLoadTex();
-        handle->mFlags |= 4;
+        handle->mFlags |= TEXTURE_VRAM_TEXTURE_UPLOADED;
     }
 }

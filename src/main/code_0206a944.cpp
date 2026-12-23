@@ -38,11 +38,11 @@ EffectControl *SpawnEmitterEffect(Unk0206a944 *manager, EffectEmitter *emitter) 
             row = GetEffectCsvRow(gEffectCsvTables, emitter->mEffectId);
             StartDivide(row->mHitExtentPercent << 12, 100);
             if (emitter->mEffectId == 0x12a || emitter->mEffectId == 300) {
-                GetBillboardTexture(*effect)->mFlags |= 0x20;
+                GetBillboardTexture(*effect)->mFlags |= TEXTURE_VRAM_LARGE_PALETTE;
             }
             SetBillboardData(effect, data);
             ResetBillboardAnim(effect);
-            effect->mDrawFlags &= ~1;
+            effect->mDrawFlags &= ~BILLBOARD_FLAG_HIDDEN;
             SetBillboardPosition(*effect, emitter->mPos);
             effect->mTintColor = 0x7fff;
             effect->mAngle = 0;
@@ -182,7 +182,7 @@ EffectControl *SpawnEmitterEffect(Unk0206a944 *manager, EffectEmitter *emitter) 
                 SetEffectAnimByOwnerAnim(effect, character->mAnim.mAnimIndex, character->mFacingMode);
             }
             if (emitter->mHidden != 0) {
-                effect->mDrawFlags |= 1;
+                effect->mDrawFlags |= BILLBOARD_FLAG_HIDDEN;
             }
             return effect;
         }

@@ -18,7 +18,7 @@ void Pokemon::UpdateShrinkRingState(Vec3 *velocity) {
         case 0:
             mCapturable = 0;
             mHidden = 0;
-            if ((mPokemonFlags & 0x10) == 0) {
+            if ((mPokemonFlags & POKEMON_FLAG_CAPTURE_BLOCKED) == 0) {
                 SetAnimation(0);
             }
             ClearCaptureBlockedFlag();

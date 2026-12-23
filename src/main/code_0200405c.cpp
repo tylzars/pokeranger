@@ -9,19 +9,19 @@
 
 void SetCharacterScriptHidden(Character *character, s32 hidden) {
     s32 wasHidden;
-    if ((character->mCharacterFlags & 0xe000) != 0) {
+    if ((character->mCharacterFlags & CHARACTER_FLAGS_HIDDEN) != 0) {
         wasHidden = 1;
     } else {
         wasHidden = 0;
     }
     if (hidden != 0) {
-        character->mCharacterFlags |= 0x4000;
+        character->mCharacterFlags |= CHARACTER_FLAG_SCRIPT_HIDDEN;
     } else {
-        character->mCharacterFlags &= 0xffffbfff;
+        character->mCharacterFlags &= ~CHARACTER_FLAG_SCRIPT_HIDDEN;
     }
     if (character->GetCharacterKind() == 3 || character->GetCharacterKind() == 4) {
         s32 isHidden;
-        if ((character->mCharacterFlags & 0xe000) != 0) {
+        if ((character->mCharacterFlags & CHARACTER_FLAGS_HIDDEN) != 0) {
             isHidden = 1;
         } else {
             isHidden = 0;
@@ -43,9 +43,9 @@ void SetCharacterScriptHidden(Character *character, s32 hidden) {
 
 void SetCharacterHidden(Character *character, s32 hidden) {
     if (hidden != 0) {
-        character->mCharacterFlags |= 0x8000;
+        character->mCharacterFlags |= CHARACTER_FLAG_HIDDEN;
     } else {
-        character->mCharacterFlags &= 0xffff7fff;
+        character->mCharacterFlags &= ~CHARACTER_FLAG_HIDDEN;
     }
     RefreshCharacterTouchable(character);
 }
@@ -64,7 +64,7 @@ BOOL IsCharacterOnScreen(Character *character) {
     s32 bottom;
     s32 left;
     s32 right;
-    if ((character->mCharacterFlags & 0x800000) != 0) {
+    if ((character->mCharacterFlags & CHARACTER_FLAG_ALWAYS_ON_SCREEN) != 0) {
         return TRUE;
     }
     if ((character->TPTarget::mTouchFlags & 1) > 0) {

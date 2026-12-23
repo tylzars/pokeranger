@@ -77,7 +77,7 @@ void Pokemon::StartOthersCaptureReaction() {
     if (mCaptureFrames != 0) {
         mCaptureFrames = 0;
         for (other = mList->mFirst; other != NULL; other = other->mNext) {
-            if (other != this && (other->mCharacterFlags & 0x10) != 0) {
+            if (other != this && (other->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) != 0) {
                 source = GetPosition();
                 position.x = source->x;
                 position.y = source->y;

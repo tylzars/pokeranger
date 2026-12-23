@@ -325,7 +325,7 @@ void SetYakumonoAction(Yakumono *yakumono, s32 actionId) {
     if (actionId == 1) {
         SetYakumonoObjDesc(yakumono, 0);
         if (yakumono->mSegmentChain != NULL) {
-            yakumono->mSegmentChain->mFlags &= ~4;
+            yakumono->mSegmentChain->mFlags &= ~SEGMENT_CHAIN_ANIM_PAUSED;
         }
     } else if (actionId == 2) {
         SetYakumonoObjDesc(yakumono, 1);
@@ -381,12 +381,12 @@ void SetYakumonoAction(Yakumono *yakumono, s32 actionId) {
     } else if (actionId == 17) {
         SetYakumonoObjDesc(yakumono, 13);
         if (yakumono->mSegmentChain != NULL) {
-            yakumono->mSegmentChain->mFlags |= 4;
+            yakumono->mSegmentChain->mFlags |= SEGMENT_CHAIN_ANIM_PAUSED;
         }
     } else if (actionId == 18) {
         SetYakumonoObjDesc(yakumono, 14);
         if (yakumono->mSegmentChain != NULL) {
-            yakumono->mSegmentChain->mFlags &= ~4;
+            yakumono->mSegmentChain->mFlags &= ~SEGMENT_CHAIN_ANIM_PAUSED;
         }
     } else if (actionId == 23) {
         SetupYakumonoSecondBillboard(yakumono, 0);
@@ -462,7 +462,7 @@ static inline Map *FindOverrideYakumonoMap(Yakumono *yakumono) {
 // Overrides the map cells the object covers.
 BOOL OverrideYakumonoCells(Yakumono *yakumono) {
     Map *map;
-    if ((yakumono->mCharacterFlags & 4) != 0) {
+    if ((yakumono->mCharacterFlags & CHARACTER_FLAG_DELETE_REQUESTED) != 0) {
         return FALSE;
     }
     if (yakumono->mListHead == NULL) {

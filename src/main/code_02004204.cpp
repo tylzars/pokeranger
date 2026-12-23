@@ -7,9 +7,9 @@
 
 void Player::SetHiddenByState(s32 hidden) {
     if (hidden != 0) {
-        mCharacterFlags |= 0x2000;
+        mCharacterFlags |= CHARACTER_FLAG_HIDDEN_BY_STATE;
     } else {
-        mCharacterFlags &= ~0x2000;
+        mCharacterFlags &= ~CHARACTER_FLAG_HIDDEN_BY_STATE;
     }
     RefreshCharacterTouchable(this);
 }

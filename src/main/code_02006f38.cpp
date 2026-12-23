@@ -15,7 +15,7 @@ void InitBillboard(Billboard *billboard) {
     billboard->mAngle = 0;
     billboard->mPivotY = 0;
     billboard->mPivotX = billboard->mPivotY;
-    billboard->mDrawFlags = 4;
+    billboard->mDrawFlags = BILLBOARD_FLAG_REVERSE_PARTS;
     billboard->mLoadedCell = 0xff;
     billboard->mClipHeight = 0;
     billboard->mScale.z = 0x1000;
