@@ -36,12 +36,12 @@ void Pokemon::AdvanceMoveState(Vec3 *move) {
         case 0:
             mHeading = GetFacingHeading(GetFacing());
             mTurnOnly = FALSE;
-            if (mState != 101) {
+            if (mState != POKEMON_STATE_MOVE_TO_POINT) {
                 if (mKind == 1) {
                     if (gModeMgr->IsDraggingOrHelping()) {
                         Map *view = mAccessMap;
                         if (IsBoxInMapView(view, GetPosition(), -32, -32)) {
-                            SetState(4);
+                            SetState(POKEMON_STATE_GROUND_REST);
                             return;
                         }
                     }
@@ -50,7 +50,7 @@ void Pokemon::AdvanceMoveState(Vec3 *move) {
                     PickMoveTarget(this);
                 }
             }
-            if (mState == 11) {
+            if (mState == POKEMON_STATE_MOVE_ATTACK) {
                 SpawnOverheadEffect();
                 PlaySpeciesStreamSound();
                 StopRecordEffect();
@@ -173,7 +173,7 @@ void Pokemon::AdvanceMoveState(Vec3 *move) {
                 mTarget.y = y;
                 mTarget.z = z;
             }
-            if (mState == 101) {
+            if (mState == POKEMON_STATE_MOVE_TO_POINT) {
                 speed = mMoveToSpeed;
             } else if (mRunning != 0) {
                 speed = GetRunSpeed();
@@ -189,22 +189,22 @@ void Pokemon::AdvanceMoveState(Vec3 *move) {
                     StopActionEffect(this);
                 }
                 switch (mState) {
-                    case 50:
+                    case POKEMON_STATE_RANDOM_TARGET_MOVE:
                         switch (nextState) {
-                            case 4:
-                            case 5:
-                                nextState = 2;
+                            case POKEMON_STATE_GROUND_REST:
+                            case POKEMON_STATE_AIR_REST:
+                                nextState = POKEMON_STATE_DECIDE;
                                 break;
                         }
                         break;
-                    case 11:
+                    case POKEMON_STATE_MOVE_ATTACK:
                         value = GetNoActionTime();
                         if (mNoActionTimer < value) {
                             mNoActionTimer = value;
                         }
                         break;
-                    case 101:
-                        nextState = 2;
+                    case POKEMON_STATE_MOVE_TO_POINT:
+                        nextState = POKEMON_STATE_DECIDE;
                         break;
                 }
                 if (mFollowPointPicked != 0) {
@@ -215,7 +215,7 @@ void Pokemon::AdvanceMoveState(Vec3 *move) {
                 if (mFollowPointPicked != 0) {
                     mUnk_664 = TRUE;
                 }
-                SetState(2);
+                SetState(POKEMON_STATE_DECIDE);
             }
             break;
         case 20:

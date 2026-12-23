@@ -14,10 +14,10 @@ void Pokemon::SetKind2IdleState() {
         state = PickKind2IdleState();
     }
     if (state == 0) {
-        state = 3;
+        state = POKEMON_STATE_MOVE;
     }
-    if (mMoveKind == 0x23 && state == 3) {
-        state = 4;
+    if (mMoveKind == 0x23 && state == POKEMON_STATE_MOVE) {
+        state = POKEMON_STATE_GROUND_REST;
     }
     SetState(state);
 }

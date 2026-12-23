@@ -173,7 +173,7 @@ void Pokemon::ApplyPokemonFlags(u32 flags) {
         mTarget.z = playerPosition->z;
         mTargetSet = 1;
         mRunning = 1;
-        SetState(3);
+        SetState(POKEMON_STATE_MOVE);
     } else if ((flags & 0x400) != 0) {
         mHidden = 1;
         mDrawFlags |= 1;
@@ -201,7 +201,7 @@ void Pokemon::SetCaptureCount(s32 loopCount, s32 loopCharacterCount) {
     previousCount = mCaptureCount;
     if (mHiddenInObject != 0) {
         mHiddenInObjectTimer = 0;
-        SetState(2);
+        SetState(POKEMON_STATE_DECIDE);
     }
     if (loopCount > 255) {
         loopCount = 255;
@@ -211,30 +211,30 @@ void Pokemon::SetCaptureCount(s32 loopCount, s32 loopCharacterCount) {
         mLoopFlashPending = 1;
     }
     switch (mState) {
-        case 0x39:
-        case 0x3a:
+        case POKEMON_STATE_HOP_THEN_RUN:
+        case POKEMON_STATE_HOP_BACK:
         case 0x3b:
         case 0x3c:
         case 0x3d:
-        case 0x3e:
+        case POKEMON_STATE_ORBITING_EFFECT:
         case 0x3f:
         case 0x40:
-        case 0x43:
-        case 0x44:
-        case 0x45:
-        case 0x47:
-        case 0x4a:
-        case 0x5a:
+        case POKEMON_STATE_FLOAT:
+        case POKEMON_STATE_KNOCKBACK:
+        case POKEMON_STATE_PAUSED:
+        case POKEMON_STATE_HIT_BOUNCE:
+        case POKEMON_STATE_HELD:
+        case POKEMON_STATE_HIT_SPIN:
             break;
         default:
             switch (GetCaptureAction()) {
                 case 0x34:
                     mGrowsByStretching = 0;
-                    SetState(0x21);
+                    SetState(POKEMON_STATE_GROW);
                     break;
                 case 0x35:
                     mGrowsByStretching = 1;
-                    SetState(0x21);
+                    SetState(POKEMON_STATE_GROW);
                     break;
             }
     }
@@ -335,13 +335,13 @@ void Pokemon::ReactToLineBreak() {
     }
     switch (GetCharacterId()) {
         case 8:
-            if (mState == 0x5f) {
+            if (mState == POKEMON_STATE_RANDOM_EFFECT) {
                 return;
             }
             mLineHitReaction = 0;
             StopEffects();
             SetPokemonSpecies(this, 6);
-            SetState(0x5f);
+            SetState(POKEMON_STATE_RANDOM_EFFECT);
             return;
         case 0xdb:
             if (GetPosition()->y != 0) {
@@ -379,24 +379,24 @@ void Pokemon::CountDrawnLoop() {
 
 BOOL Pokemon::IsNotInState15To18() {
     switch (mState) {
-        case 0xf:
+        case POKEMON_STATE_FALL:
         case 0x10:
-        case 0x11:
-        case 0x12:
+        case POKEMON_STATE_JUMP:
+        case POKEMON_STATE_JUMP_AHEAD:
             return FALSE;
     }
     return TRUE;
 }
 
 BOOL Pokemon::IsMovingToPoint() {
-    if (mState == 0x65) {
+    if (mState == POKEMON_STATE_MOVE_TO_POINT) {
         return TRUE;
     }
     return FALSE;
 }
 
 BOOL Pokemon::IsInSteeredState() {
-    if (mState == 1) {
+    if (mState == POKEMON_STATE_STEERED) {
         return TRUE;
     }
     return FALSE;
@@ -474,59 +474,59 @@ void Pokemon::RequestLineHitReaction() {
         return;
     }
     switch (mState) {
-        case 8:
-        case 9:
-        case 10:
-        case 11:
-        case 0xf:
+        case POKEMON_STATE_RECORD_EFFECT:
+        case POKEMON_STATE_KEPT_RECORD_EFFECT:
+        case POKEMON_STATE_TURN_TO_FOCUS:
+        case POKEMON_STATE_MOVE_ATTACK:
+        case POKEMON_STATE_FALL:
         case 0x10:
-        case 0x11:
-        case 0x13:
-        case 0x16:
-        case 0x18:
-        case 0x22:
-        case 0x23:
-        case 0x25:
-        case 0x27:
-        case 0x2c:
-        case 0x2d:
-        case 0x2e:
-        case 0x2f:
-        case 0x30:
-        case 0x31:
-        case 0x34:
-        case 0x35:
-        case 0x38:
-        case 0x39:
-        case 0x3a:
+        case POKEMON_STATE_JUMP:
+        case POKEMON_STATE_PEEK_OUT:
+        case POKEMON_STATE_CHASE:
+        case POKEMON_STATE_RUN_PAST:
+        case POKEMON_STATE_ATTACK:
+        case POKEMON_STATE_ACTION_EFFECT:
+        case POKEMON_STATE_STREAM_SOUND:
+        case POKEMON_STATE_AHEAD_EFFECT:
+        case POKEMON_STATE_SINK:
+        case POKEMON_STATE_EMERGE:
+        case POKEMON_STATE_LEAP_OUT:
+        case POKEMON_STATE_PULSE_KIRI_ON:
+        case POKEMON_STATE_PULSE_KIRI_OFF:
+        case POKEMON_STATE_TURNING_EFFECT:
+        case POKEMON_STATE_SPAWN_PAIR:
+        case POKEMON_STATE_CIRCLING:
+        case POKEMON_STATE_OUT_AND_BACK:
+        case POKEMON_STATE_HOP_THEN_RUN:
+        case POKEMON_STATE_HOP_BACK:
         case 0x3b:
         case 0x3c:
         case 0x3d:
-        case 0x3e:
+        case POKEMON_STATE_ORBITING_EFFECT:
         case 0x3f:
         case 0x40:
         case 0x41:
-        case 0x42:
-        case 0x43:
-        case 0x44:
-        case 0x45:
-        case 0x46:
-        case 0x47:
+        case POKEMON_STATE_CONDITION_WAIT:
+        case POKEMON_STATE_FLOAT:
+        case POKEMON_STATE_KNOCKBACK:
+        case POKEMON_STATE_PAUSED:
+        case POKEMON_STATE_PUSH_SPIN:
+        case POKEMON_STATE_HIT_BOUNCE:
         case 0x48:
-        case 0x49:
-        case 0x4a:
-        case 0x57:
-        case 0x58:
-        case 0x59:
-        case 0x5a:
-        case 0x5b:
-        case 0x5c:
-        case 0x5d:
-        case 0x5e:
-        case 0x5f:
-        case 0x60:
-        case 0x61:
-        case 0x62:
+        case POKEMON_STATE_LOOK_AROUND:
+        case POKEMON_STATE_HELD:
+        case POKEMON_STATE_SHAKE:
+        case POKEMON_STATE_DROP_SHAKE:
+        case POKEMON_STATE_SPIN:
+        case POKEMON_STATE_HIT_SPIN:
+        case POKEMON_STATE_LEAVE:
+        case POKEMON_STATE_CAPTURED:
+        case POKEMON_STATE_SHRINK_RING:
+        case POKEMON_STATE_NEW_SPECIES:
+        case POKEMON_STATE_RANDOM_EFFECT:
+        case POKEMON_STATE_START_EFFECT_SERIES:
+        case POKEMON_STATE_SPAWN_FLANKS:
+        case POKEMON_STATE_AIMED_EFFECT:
             return;
     }
     if (GetCharacterId() == 0xdb) {
@@ -600,7 +600,7 @@ int Pokemon::GetSightAngle() {
 }
 
 BOOL Pokemon::HasMapIcon() {
-    if (mState == 0 || mState == 0x15) {
+    if (mState == POKEMON_STATE_INITIAL || mState == POKEMON_STATE_HIDDEN_WAIT) {
         return FALSE;
     }
     return TRUE;
@@ -648,7 +648,7 @@ BOOL Pokemon::StartFollowerJumpSpin(Character *target) {
         SetCharacterHandle(&mOtherObject, target);
         SetTouchable(0);
         mClaimed = 1;
-        SetState(0x4f);
+        SetState(POKEMON_STATE_JUMP_SPIN);
         return TRUE;
     }
     return FALSE;
@@ -658,7 +658,7 @@ BOOL Pokemon::DismissFollower(s32 unused) {
     if (mKind == 1) {
         RemovePartyCharacter(GetCharacterPartyIndex(), this);
         SetCollisionEnabled(0);
-        SetState(0x1f);
+        SetState(POKEMON_STATE_FADE_OUT);
         return TRUE;
     }
     return FALSE;
@@ -674,8 +674,8 @@ void Pokemon::FollowGroupLeader(Character *leader) {
     if (mKind != 1) {
         mLeadsGroup = 0;
         SetCharacterHandle(&mOtherObject, leader);
-        if (mState != 0x1e) {
-            SetState(0x1e);
+        if (mState != POKEMON_STATE_FOLLOW_LEADER) {
+            SetState(POKEMON_STATE_FOLLOW_LEADER);
         }
     }
 }
@@ -691,12 +691,12 @@ void Pokemon::SetState42() {
 }
 
 void Pokemon::StartTurnToFocusState() {
-    if (mState != 10) {
+    if (mState != POKEMON_STATE_TURN_TO_FOCUS) {
         if (mStandAttack1Desc != 0) {
             SetAnimation(8);
         }
         mLineHitReaction = 0;
-        SetState(10);
+        SetState(POKEMON_STATE_TURN_TO_FOCUS);
     }
 }
 
@@ -705,11 +705,11 @@ void Pokemon::StartState22(Vec3 *position) {
     s32 index2;
     Vec3 point;
     switch (mState) {
-        case 3:
-        case 4:
+        case POKEMON_STATE_MOVE:
+        case POKEMON_STATE_GROUND_REST:
             mChaseEndsInEffect = 1;
             mStateValue = 0;
-            SetState(0x16);
+            SetState(POKEMON_STATE_CHASE);
             if (FindLineEndInSight(this, &point, &index, &index2) != 0) {
                 mTarget.x = point.x;
                 mTarget.y = point.y;
@@ -733,7 +733,7 @@ void Pokemon::StartFadeOut() {
     StopEffects();
     mHitKind = 0;
     SetCollisionEnabled(0);
-    SetState(0x1f);
+    SetState(POKEMON_STATE_FADE_OUT);
 }
 
 // Asks every other active object of kind 2 to leave.
@@ -753,12 +753,12 @@ BOOL Pokemon::StartRiseAwayState(Character *target) {
     SetCharacterHandle(&mOtherObject, target);
     mHitKind = 0;
     SetAnimation(5);
-    SetState(0x4e);
+    SetState(POKEMON_STATE_RISE_AWAY);
     return TRUE;
 }
 
 BOOL Pokemon::SetState76Step2(Character *target) {
-    if (mState == 0x4c && mStep == 1) {
+    if (mState == POKEMON_STATE_LAUNCH_PLAYER && mStep == 1) {
         SetCharacterHandle(&mOtherObject, target);
         mTarget = GetMapRecordOrCenter(&mAccessMap, GetSpawnId());
         mHitKind = 0;
@@ -776,26 +776,26 @@ BOOL Pokemon::SetState76Step2(Character *target) {
 
 void Pokemon::SetState21() {
     PrepareState21();
-    SetState(21);
+    SetState(POKEMON_STATE_HIDDEN_WAIT);
 }
 
 void Pokemon::SetState21WithAngle(s32 angle) {
     mUsesSpawnHeading = 1;
     mSpawnHeading = WrapRadians(angle);
     PrepareState21();
-    SetState(21);
+    SetState(POKEMON_STATE_HIDDEN_WAIT);
 }
 
 void Pokemon::SetState21WithBit6() {
     PrepareState21();
     mPokemonFlags |= 0x40;
-    SetState(0x15);
+    SetState(POKEMON_STATE_HIDDEN_WAIT);
 }
 
 void Pokemon::SetState21WithBit7() {
     PrepareState21();
     mPokemonFlags |= 0x80;
-    SetState(0x15);
+    SetState(POKEMON_STATE_HIDDEN_WAIT);
 }
 
 void Pokemon::PrepareState21() {
@@ -833,7 +833,7 @@ void Pokemon::StartState18Ahead(s32 angle) {
     mTarget.x = aheadX;
     mTarget.y = aheadY;
     mTarget.z = aheadZ;
-    SetState(0x12);
+    SetState(POKEMON_STATE_JUMP_AHEAD);
 }
 
 void Pokemon::StartState18WithAngle(s32 angle) {
@@ -847,7 +847,7 @@ void Pokemon::StartState18WithAngle(s32 angle) {
 
 void Pokemon::SetState15() {
     mVelocityY = 0;
-    SetState(0xf);
+    SetState(POKEMON_STATE_FALL);
 }
 
 void Pokemon::StartState15Ahead(s32 angle) {
@@ -855,12 +855,12 @@ void Pokemon::StartState15Ahead(s32 angle) {
     SetCollisionEnabled(0);
     mUsesFlyingCollision = 1;
     StartState18Ahead(angle);
-    SetState(0xf);
+    SetState(POKEMON_STATE_FALL);
 }
 
 void Pokemon::StartState70WithVelocity(Vec3 *velocity) {
     CopyVec(&mHitVelocity, velocity);
-    SetState(0x46);
+    SetState(POKEMON_STATE_PUSH_SPIN);
 }
 
 void Pokemon::EnterState115() {
@@ -872,7 +872,7 @@ void Pokemon::EnterState115() {
     mCharacterFlags &= ~0x10;
     mHitKind = 0;
     SetTouchable(0);
-    SetState(0x73);
+    SetState(POKEMON_STATE_OUT_OF_PLAY);
 }
 
 void Pokemon::LeaveState115() {
@@ -882,7 +882,7 @@ void Pokemon::LeaveState115() {
     mDrawFlags &= ~1;
     mShadow.mHidden = 0;
     mCharacterFlags |= 0x10;
-    SetState(0);
+    SetState(POKEMON_STATE_INITIAL);
 }
 
 void Pokemon::StartState101Toward(Vec3 *position, s32 callCount) {
@@ -894,21 +894,21 @@ void Pokemon::StartState101Toward(Vec3 *position, s32 callCount) {
     mTarget.y = 0;
     mTarget.z = targetZ;
     mMoveToSpeed = FX_DivS32(GetTargetDistance(), callCount);
-    SetState(0x65);
+    SetState(POKEMON_STATE_MOVE_TO_POINT);
 }
 
 void Pokemon::StartIndexedAction(s32 index) {
     if (index <= 13) {
         SetAnimation(gIndexedAnimationIds[index]);
         mHidden = 0;
-        SetState(0x72);
+        SetState(POKEMON_STATE_ANIM_THEN_REST);
     } else if (index == 14) {
-        SetState(0x5f);
+        SetState(POKEMON_STATE_RANDOM_EFFECT);
     }
 }
 
 void Pokemon::SetState8() {
-    SetState(8);
+    SetState(POKEMON_STATE_RECORD_EFFECT);
 }
 
 void Pokemon::SetState106() {
@@ -924,88 +924,88 @@ void Pokemon::SetState107() {
 }
 
 void Pokemon::SetState109WithValue(s32 value) {
-    if (mState != 0x6d) {
+    if (mState != POKEMON_STATE_ASSIST_CENTER_EFFECT) {
         mStateValue = value;
-        SetState(0x6d);
+        SetState(POKEMON_STATE_ASSIST_CENTER_EFFECT);
     }
 }
 
 BOOL Pokemon::IsNotInState109() {
-    if (mState != 0x6d) {
+    if (mState != POKEMON_STATE_ASSIST_CENTER_EFFECT) {
         return TRUE;
     }
     return FALSE;
 }
 
 void Pokemon::SetState110WithValue(s32 value) {
-    if (mState != 0x6e) {
+    if (mState != POKEMON_STATE_LEAVE_CENTER_EFFECT) {
         mStateValue = value;
-        SetState(0x6e);
+        SetState(POKEMON_STATE_LEAVE_CENTER_EFFECT);
     }
 }
 
 BOOL Pokemon::IsNotInState110() {
-    if (mState != 0x6e) {
+    if (mState != POKEMON_STATE_LEAVE_CENTER_EFFECT) {
         return TRUE;
     }
     return FALSE;
 }
 
 void Pokemon::SetState111() {
-    if (mState != 0x6f) {
-        SetState(0x6f);
+    if (mState != POKEMON_STATE_HEAL) {
+        SetState(POKEMON_STATE_HEAL);
     }
 }
 
 BOOL Pokemon::IsNotInState111() {
-    if (mState != 0x6f) {
+    if (mState != POKEMON_STATE_HEAL) {
         return TRUE;
     }
     return FALSE;
 }
 
 void Pokemon::SetState112() {
-    if (mState != 0x70) {
-        SetState(0x70);
+    if (mState != POKEMON_STATE_HP_TO_LINE_TYPE) {
+        SetState(POKEMON_STATE_HP_TO_LINE_TYPE);
     }
 }
 
 BOOL Pokemon::IsNotInState112() {
-    if (mState != 0x70) {
+    if (mState != POKEMON_STATE_HP_TO_LINE_TYPE) {
         return TRUE;
     }
     return FALSE;
 }
 
 void Pokemon::SetState113() {
-    if (mState != 0x71) {
-        SetState(0x71);
+    if (mState != POKEMON_STATE_HOLD_OTHERS) {
+        SetState(POKEMON_STATE_HOLD_OTHERS);
     }
 }
 
 BOOL Pokemon::IsNotInState113() {
-    if (mState != 0x71) {
+    if (mState != POKEMON_STATE_HOLD_OTHERS) {
         return TRUE;
     }
     return FALSE;
 }
 
 void Pokemon::SetState74Step10() {
-    if (mState == 0x4a) {
+    if (mState == POKEMON_STATE_HELD) {
         mStep = 10;
     }
 }
 
 void Pokemon::SetState108() {
-    if (mState != 0x6c) {
-        SetState(0x6c);
+    if (mState != POKEMON_STATE_ATTACK_ANIM_HOLD) {
+        SetState(POKEMON_STATE_ATTACK_ANIM_HOLD);
     }
 }
 
 void Pokemon::LeaveState108() {
-    if (mState == 0x6c) {
+    if (mState == POKEMON_STATE_ATTACK_ANIM_HOLD) {
         SetAnimation(0);
-        SetState(2);
+        SetState(POKEMON_STATE_DECIDE);
     }
 }
 
@@ -1104,7 +1104,7 @@ s32 Pokemon::GetPercentAgainstKind(s32 kind) {
 
 void Pokemon::SetState102AtObject(Character *object) {
     Vec3 *position;
-    if (mState != 0x66) {
+    if (mState != POKEMON_STATE_CARRY_AWAY) {
         SetCharacterHandle(&mOtherObject, object);
         Vec3 copy;
         position = GetCharacterHandlePosition(&mOtherObject);
@@ -1113,26 +1113,26 @@ void Pokemon::SetState102AtObject(Character *object) {
         mTarget.x = copy.x;
         mTarget.y = copy.y;
         mTarget.z = copy.z;
-        SetState(0x66);
+        SetState(POKEMON_STATE_CARRY_AWAY);
     }
 }
 
 void Pokemon::SetState103WithTarget(Character *object, Vec3 *position) {
-    if (mState != 0x67) {
+    if (mState != POKEMON_STATE_DELIVER) {
         SetCharacterHandle(&mOtherObject, object);
         mTarget.x = position->x;
         mTarget.y = position->y;
         mTarget.z = position->z;
-        SetState(0x67);
+        SetState(POKEMON_STATE_DELIVER);
     }
 }
 
 void Pokemon::SetState93() {
-    if (mState != 0x5d) {
+    if (mState != POKEMON_STATE_SHRINK_RING) {
         SetCollisionEnabled(0);
         StopRecordEffect();
         StopEffects();
-        SetState(0x5d);
+        SetState(POKEMON_STATE_SHRINK_RING);
     }
 }
 
@@ -1152,7 +1152,7 @@ void Pokemon::ApplyCondition8() {
     if (mConditionTimer < frames) {
         mConditionTimer = frames;
     }
-    SetState(4);
+    SetState(POKEMON_STATE_GROUND_REST);
 }
 
 void Pokemon::ApplyCondition4() {
@@ -1164,7 +1164,7 @@ void Pokemon::ApplyCondition4() {
     if (mConditionTimer < frames) {
         mConditionTimer = frames;
     }
-    SetState(4);
+    SetState(POKEMON_STATE_GROUND_REST);
 }
 
 void Pokemon::ApplyCondition2() {
@@ -1176,5 +1176,5 @@ void Pokemon::ApplyCondition2() {
         mConditionTimer = frames;
     }
     SpawnCondition2Effect();
-    SetState(0x42);
+    SetState(POKEMON_STATE_CONDITION_WAIT);
 }

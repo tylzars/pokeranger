@@ -58,8 +58,8 @@ u16 Pokemon::PickOtherAsTarget() {
                 mTarget.z = position->z;
             }
             mTargetSet = TRUE;
-            return 3;
+            return POKEMON_STATE_MOVE;
         }
     }
-    return 36;
+    return POKEMON_STATE_RUN_AHEAD;
 }

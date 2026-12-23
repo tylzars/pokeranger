@@ -24,13 +24,13 @@ u16 Pokemon::AdvanceSteadyHeightMove(Vec3 *move, s32 speed) {
             mMoveStarting = FALSE;
         }
         switch (mState) {
-            case 22:
+            case POKEMON_STATE_CHASE:
                 mTargetHeight = 0;
                 break;
-            case 11:
+            case POKEMON_STATE_MOVE_ATTACK:
                 mTargetHeight = GetRandomHeight();
                 break;
-            case 101:
+            case POKEMON_STATE_MOVE_TO_POINT:
                 break;
             default:
                 switch (GetCharacterId()) {
@@ -57,7 +57,7 @@ u16 Pokemon::AdvanceSteadyHeightMove(Vec3 *move, s32 speed) {
                 }
                 break;
         }
-        if (mState == 11) {
+        if (mState == POKEMON_STATE_MOVE_ATTACK) {
             SetState11Animation();
         } else {
             if (mTargetHeight > 0 || GetPosition()->y > 0) {
@@ -96,7 +96,7 @@ u16 Pokemon::AdvanceSteadyHeightMove(Vec3 *move, s32 speed) {
     }
     if (IsAnimEnding(&mAnim, mData)) {
         mMoveEffectFrames = 0;
-        if (mState == 11) {
+        if (mState == POKEMON_STATE_MOVE_ATTACK) {
             SetState11Animation();
         } else {
             switch (GetAnimation()) {
@@ -131,7 +131,7 @@ u16 Pokemon::AdvanceSteadyHeightMove(Vec3 *move, s32 speed) {
             SetAnimation(1);
         }
     }
-    if (mState != 101) {
+    if (mState != POKEMON_STATE_MOVE_TO_POINT) {
         s32 animation = GetAnimation();
         if (animation == 3 || animation == 13) {
             speed = GetRunSpeed();

@@ -309,7 +309,7 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
             mShadow.mHidden = 1;
             mCharacterFlags &= ~0x10;
             mFgmHandle[0].Play(54);
-            SetState(115);
+            SetState(POKEMON_STATE_OUT_OF_PLAY);
             break;
     }
 }

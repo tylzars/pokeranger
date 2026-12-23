@@ -77,7 +77,7 @@ void Pokemon::UpdateState64(Vec3 *move) {
                 if (mStateCounter == 0) {
                     SetEffect152(0);
                     SetAnimation(0);
-                    SetState(2);
+                    SetState(POKEMON_STATE_DECIDE);
                 }
             }
             break;
@@ -94,7 +94,7 @@ void Pokemon::UpdateState66(Vec3 *move) {
         SetAnimation(0);
         ApplyFall(move);
         if ((mPokemonFlags & 2) == 0) {
-            SetState(2);
+            SetState(POKEMON_STATE_DECIDE);
         }
     }
 }
@@ -159,7 +159,7 @@ void Pokemon::UpdateFloatState(Vec3 *move) {
         case 4:
             ApplyFall(move);
             if (GetPosition()->y <= 0) {
-                SetState(2);
+                SetState(POKEMON_STATE_DECIDE);
             }
             break;
     }
@@ -238,7 +238,7 @@ void Pokemon::UpdateKnockbackState(Vec3 *move) {
             break;
         case 100:
             if (mStateTimer == 0) {
-                SetState(2);
+                SetState(POKEMON_STATE_DECIDE);
             }
             break;
     }
@@ -273,7 +273,7 @@ void Pokemon::UpdateState69(Vec3 *move) {
                 SetSizedEffect14e(0);
                 mState69HitIgnoreTimer = 60;
                 SetAnimation(0);
-                SetState(2);
+                SetState(POKEMON_STATE_DECIDE);
             }
             break;
     }
@@ -314,7 +314,7 @@ void Pokemon::UpdatePushSpinState(Vec3 *move) {
             }
             SetFacing(facing);
             if (mStateTimer == 0) {
-                SetState(2);
+                SetState(POKEMON_STATE_DECIDE);
                 return;
             }
             mTurnHeading += 0x1ac;
@@ -339,7 +339,7 @@ void Pokemon::UpdateState71(Vec3 *move) {
             break;
         case 1:
             if (mStateTimer == 0) {
-                SetState(2);
+                SetState(POKEMON_STATE_DECIDE);
             }
             break;
     }
@@ -372,7 +372,7 @@ void Pokemon::UpdateState72(Vec3 *move) {
             break;
         case 2:
             if (mStateTimer == 0) {
-                SetState(2);
+                SetState(POKEMON_STATE_DECIDE);
             }
             break;
     }
@@ -407,7 +407,7 @@ void Pokemon::UpdateState73(Vec3 *move) {
             break;
         case 1:
             if (mStateTimer == 0) {
-                SetState(2);
+                SetState(POKEMON_STATE_DECIDE);
             }
             break;
     }
@@ -454,7 +454,7 @@ void Pokemon::UpdateState74(Vec3 *move) {
                         if (GetPosition()->y > 0) {
                             mStep = 20;
                         } else {
-                            SetState(2);
+                            SetState(POKEMON_STATE_DECIDE);
                         }
                     }
                 }
@@ -477,7 +477,7 @@ void Pokemon::UpdateState74(Vec3 *move) {
             move->y = mVelocityY;
             if (move->y + GetPosition()->y < 0) {
                 move->y = -GetPosition()->y;
-                SetState(2);
+                SetState(POKEMON_STATE_DECIDE);
             }
             break;
     }
@@ -608,7 +608,7 @@ void Pokemon::UpdateChaseState(Vec3 *move) {
                 value = (mStateCounter >> 5) << 9;
                 value = value + (GetShapeExtent() + 0x2000);
                 if (distance < value) {
-                    SetState(8);
+                    SetState(POKEMON_STATE_RECORD_EFFECT);
                     break;
                 }
             }
@@ -619,7 +619,7 @@ void Pokemon::UpdateChaseState(Vec3 *move) {
                     }
                 }
                 if (mChaseEndsInEffect != 0) {
-                    SetState(8);
+                    SetState(POKEMON_STATE_RECORD_EFFECT);
                 } else if (mAnimData11 != 0) {
                     SetAnimation(11);
                     mStep = 100;
@@ -677,14 +677,14 @@ void Pokemon::UpdateRunToTargetState(Vec3 *move) {
                     reached = TRUE;
                 }
             } else {
-                SetState(2);
+                SetState(POKEMON_STATE_DECIDE);
             }
             moveResult = AdvanceMove(move, GetRunSpeed());
             if (mStateTimer == 0 || moveResult != 0 || reached != 0) {
                 if ((s32) mNoActionTimer < 600) {
                     mNoActionTimer = 600;
                 }
-                SetState(6);
+                SetState(POKEMON_STATE_UNREACTING_GROUND_REST);
             }
             break;
     }
@@ -837,7 +837,7 @@ void Pokemon::UpdateRunPastState(Vec3 *move) {
             if ((s32) mNoActionTimer < 0x78) {
                 mNoActionTimer = 0x78;
             }
-            SetState(2);
+            SetState(POKEMON_STATE_DECIDE);
             break;
     }
 }

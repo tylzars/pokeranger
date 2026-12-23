@@ -5,12 +5,12 @@ void Pokemon::SetState(s32 state) {
     mStep = 0;
     if (mKind == 2) {
         switch (state) {
-            case 88:
-            case 94:
-            case 95:
-            case 96:
-            case 97:
-            case 98:
+            case POKEMON_STATE_DROP_SHAKE:
+            case POKEMON_STATE_NEW_SPECIES:
+            case POKEMON_STATE_RANDOM_EFFECT:
+            case POKEMON_STATE_START_EFFECT_SERIES:
+            case POKEMON_STATE_SPAWN_FLANKS:
+            case POKEMON_STATE_AIMED_EFFECT:
                 mIgnoresHits = 1;
                 break;
             default:
@@ -18,10 +18,10 @@ void Pokemon::SetState(s32 state) {
                 break;
         }
         switch (state) {
-            case 57:
-            case 58:
+            case POKEMON_STATE_HOP_THEN_RUN:
+            case POKEMON_STATE_HOP_BACK:
             case 59:
-            case 68:
+            case POKEMON_STATE_KNOCKBACK:
                 mLineHitIgnored = 1;
                 break;
             default:

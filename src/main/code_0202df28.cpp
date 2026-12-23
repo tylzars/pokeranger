@@ -33,21 +33,21 @@ BOOL Pokemon::TryStartTalkOrScript(s32 playerIndex) {
             break;
         case 3:
             switch (mState) {
-                case 100:
-                case 109:
-                case 110:
-                case 111:
-                case 112:
-                case 113:
+                case POKEMON_STATE_FLY_AWAY:
+                case POKEMON_STATE_ASSIST_CENTER_EFFECT:
+                case POKEMON_STATE_LEAVE_CENTER_EFFECT:
+                case POKEMON_STATE_HEAL:
+                case POKEMON_STATE_HP_TO_LINE_TYPE:
+                case POKEMON_STATE_HOLD_OTHERS:
                     break;
-                case 101:
-                case 102:
-                case 103:
-                case 104:
-                case 105:
+                case POKEMON_STATE_MOVE_TO_POINT:
+                case POKEMON_STATE_CARRY_AWAY:
+                case POKEMON_STATE_DELIVER:
+                case POKEMON_STATE_CHASE_LINE_TAIL:
+                case POKEMON_STATE_CIRCLE_POINT:
                 case 106:
                 case 107:
-                case 108:
+                case POKEMON_STATE_ATTACK_ANIM_HOLD:
                 default:
                     if (gModeMgr->PickLineupPokemon(playerIndex, this) != 0) {
                         return TRUE;
@@ -135,7 +135,7 @@ void Pokemon::RunTowardHitSource(HitArea *area, Character *source) {
             mTarget.z = sourcePos->z;
             mTargetSet = 1;
             mRunning = 1;
-            SetState(3);
+            SetState(POKEMON_STATE_MOVE);
         }
     }
 }

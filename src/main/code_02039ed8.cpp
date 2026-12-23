@@ -11,5 +11,5 @@ u16 Pokemon::AdvanceFacingMove(Vec3 *move, int speed) {
     if (GetTargetDistance() < speed * 2) {
         return GetRestState();
     }
-    return 43;
+    return POKEMON_STATE_WARP;
 }

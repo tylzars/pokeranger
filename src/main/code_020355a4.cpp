@@ -37,13 +37,13 @@ void Pokemon::EndCapturedState() {
         int characterId = GetCharacterId();
         if (characterId == 231 || characterId == 233 || characterId == 235) {
             mAccessMap->RequestStopCapture();
-            SetState(115);
+            SetState(POKEMON_STATE_OUT_OF_PLAY);
         } else {
             mStateValue = 1;
-            SetState(94);
+            SetState(POKEMON_STATE_NEW_SPECIES);
         }
     } else if (TryStartActionState() == 0) {
-        SetState(2);
+        SetState(POKEMON_STATE_DECIDE);
     }
 }
 

@@ -41,11 +41,11 @@ void Pokemon::ApplyHit(u32 flags, HitArea *source) {
     switch (flags & 0x67ffff) {
         case 0x400: {
             s32 time14 = GetHitTime(14);
-            if (ignoreHits == 0 && time14 != 0 && state != 69) {
+            if (ignoreHits == 0 && time14 != 0 && state != POKEMON_STATE_PAUSED) {
                 StopEffects();
                 mStateValue = time14;
                 mHitKind = 0;
-                SetState(74);
+                SetState(POKEMON_STATE_HELD);
             }
             break;
         }
@@ -58,7 +58,8 @@ void Pokemon::ApplyHit(u32 flags, HitArea *source) {
             if (ignoreHits != 0 || time9 == 0) {
                 break;
             }
-            if (state == 57 || state == 58 || state == 69) {
+            if (state == POKEMON_STATE_HOP_THEN_RUN || state == POKEMON_STATE_HOP_BACK ||
+                state == POKEMON_STATE_PAUSED) {
                 if (source != NULL && IsHitEffectKept(source) == 0) {
                     RequestHitEffectFinish(source);
                 }
@@ -212,7 +213,7 @@ void Pokemon::ApplyHit(u32 flags, HitArea *source) {
                 }
                 break;
             }
-            if (state == 67 || state == 69) {
+            if (state == POKEMON_STATE_FLOAT || state == POKEMON_STATE_PAUSED) {
                 break;
             }
             mStateExtraValue = source->mEffect->mEffectScaleX;
@@ -221,7 +222,7 @@ void Pokemon::ApplyHit(u32 flags, HitArea *source) {
                 mStateValue = time10 + GetHitEffectBonus(source) / 10;
                 StopHitEffect(source);
                 mHitKind = 0;
-                SetState(67);
+                SetState(POKEMON_STATE_FLOAT);
             } else {
                 RequestHitEffectFinish(source);
             }
@@ -229,11 +230,11 @@ void Pokemon::ApplyHit(u32 flags, HitArea *source) {
         }
 
         case 0x200: {
-            if (state == 68) {
+            if (state == POKEMON_STATE_KNOCKBACK) {
                 break;
             }
             time4 = GetHitTime(4);
-            if (ignoreHits != 0 || time4 == 0 || state == 69 || source == NULL) {
+            if (ignoreHits != 0 || time4 == 0 || state == POKEMON_STATE_PAUSED || source == NULL) {
                 break;
             }
             StopEffects();
@@ -247,7 +248,7 @@ void Pokemon::ApplyHit(u32 flags, HitArea *source) {
             pushVelocity = *DivideVec(&scaledVelocity, 0x4000);
             CopyVec(&mHitVelocity, &pushVelocity);
             mHitKind = 0;
-            SetState(68);
+            SetState(POKEMON_STATE_KNOCKBACK);
             break;
         }
 
@@ -265,7 +266,7 @@ void Pokemon::ApplyHit(u32 flags, HitArea *source) {
             if (ignoreHits != 0 || time13 == 0) {
                 break;
             }
-            if (state == 69) {
+            if (state == POKEMON_STATE_PAUSED) {
                 mUnk_659 = 1;
                 break;
             }
@@ -282,7 +283,7 @@ void Pokemon::ApplyHit(u32 flags, HitArea *source) {
             lastVelocity = *velocityPointer;
             CopyVec(&mHitVelocity, &lastVelocity);
             mHitKind = 0;
-            SetState(69);
+            SetState(POKEMON_STATE_PAUSED);
             break;
         }
 
@@ -319,7 +320,7 @@ void Pokemon::ApplyHit(u32 flags, HitArea *source) {
             if (ignoreHits != 0 || time7 == 0) {
                 break;
             }
-            if (state == 62) {
+            if (state == POKEMON_STATE_ORBITING_EFFECT) {
                 if (source != NULL && IsHitEffectKept(source) == 0) {
                     RequestHitEffectFinish(source);
                 }
@@ -334,7 +335,7 @@ void Pokemon::ApplyHit(u32 flags, HitArea *source) {
                 RequestHitEffectFinish(source);
             }
             mHitKind = 0;
-            SetState(62);
+            SetState(POKEMON_STATE_ORBITING_EFFECT);
             break;
         }
 
@@ -369,7 +370,7 @@ void Pokemon::ApplyHit(u32 flags, HitArea *source) {
                 RequestHitEffectFinish(source);
             }
             mHitKind = 0;
-            SetState(71);
+            SetState(POKEMON_STATE_HIT_BOUNCE);
             break;
 
         default:
@@ -378,10 +379,10 @@ void Pokemon::ApplyHit(u32 flags, HitArea *source) {
                 if (source != NULL && IsHitEffectKept(source) == 0) {
                     StopHitEffect(source);
                 }
-            } else if (state != 69 && state != 90) {
+            } else if (state != POKEMON_STATE_PAUSED && state != POKEMON_STATE_HIT_SPIN) {
                 StopEffects();
                 mHitKind = 0;
-                SetState(90);
+                SetState(POKEMON_STATE_HIT_SPIN);
             }
             break;
     }

@@ -72,7 +72,7 @@ u16 Pokemon::AdvanceSlowingMove(Vec3 *move, int speed) {
         mMoveValues[0] = GetRunSpeed();
         mMoveValues[1] = mMoveValues[0] / 30;
         mTargetHeading = GetTargetHeading();
-        if (mState == 22) {
+        if (mState == POKEMON_STATE_CHASE) {
             SetAnimation(1);
         }
     } else {
@@ -113,7 +113,7 @@ u16 Pokemon::AdvanceSwerveMove(Vec3 *move, int speed) {
     mVelocityY = 0x200;
     if (DecrementRetargetTimer()) {
         mMoveStarting = nextState;
-        if (mState != 36 && GetAnimation() != 13) {
+        if (mState != POKEMON_STATE_RUN_AHEAD && GetAnimation() != 13) {
             if (mAnimData15 != 0) {
                 SetAnimation(15);
             } else {
@@ -124,7 +124,7 @@ u16 Pokemon::AdvanceSwerveMove(Vec3 *move, int speed) {
         mTargetHeading = GetTargetHeading();
         heading = mHeading;
         mHeading = WrapRadians(heading + MapRandomSigned(2) * 0x1922);
-        if (mState == 22) {
+        if (mState == POKEMON_STATE_CHASE) {
             mTargetHeight = 0;
         } else {
             mTargetHeight = GetRandomHeight();
@@ -144,7 +144,7 @@ u16 Pokemon::AdvanceSwerveMove(Vec3 *move, int speed) {
         move->y = -mVelocityY;
         if (move->y + GetPosition()->y <= 0) {
             move->y = -GetPosition()->y;
-            nextState = 4;
+            nextState = POKEMON_STATE_GROUND_REST;
         }
     } else if (GetPosition()->y < mTargetHeight) {
         move->y = mVelocityY;

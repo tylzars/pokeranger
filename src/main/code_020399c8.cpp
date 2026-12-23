@@ -26,7 +26,7 @@ u16 Pokemon::AdvanceGlideMove(Vec3 *move, s32 speed) {
         if (mMoveStarting) {
             mMoveEffectFrames = 0;
             mMoveStarting = FALSE;
-            if (mState == 22) {
+            if (mState == POKEMON_STATE_CHASE) {
                 mTargetHeight = 0;
             } else {
                 u32 roll = MapRandomBelow(100);
@@ -38,7 +38,7 @@ u16 Pokemon::AdvanceGlideMove(Vec3 *move, s32 speed) {
                     }
                 }
             }
-            if (mState == 11) {
+            if (mState == POKEMON_STATE_MOVE_ATTACK) {
                 SetState11Animation();
             } else if (GetAnimation() != 13) {
                 if (mAnimData15) {
@@ -53,7 +53,7 @@ u16 Pokemon::AdvanceGlideMove(Vec3 *move, s32 speed) {
         mRetargetTimer = 60;
     }
     if (IsAnimEnding(&mAnim, mData)) {
-        if (mState == 11) {
+        if (mState == POKEMON_STATE_MOVE_ATTACK) {
             SetState11Animation();
             mMoveEffectFrames = 0;
         } else if (GetAnimation() == 15) {
@@ -88,7 +88,7 @@ u16 Pokemon::AdvanceGlideMove(Vec3 *move, s32 speed) {
         if (move->y == 0 || (mTargetHeight - GetPosition()->y < 0
                                  ? -(mTargetHeight - GetPosition()->y)
                                  : mTargetHeight - GetPosition()->y) < (move->y < 0 ? -move->y : move->y) * 2) {
-            nextState = mTargetHeight > 0 ? 5 : 4;
+            nextState = mTargetHeight > 0 ? POKEMON_STATE_AIR_REST : POKEMON_STATE_GROUND_REST;
         }
     }
     if (nextState == 0) {

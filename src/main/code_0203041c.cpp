@@ -95,7 +95,7 @@ void Pokemon::UpdateState32(Vec3 *velocity) {
             if ((s32) mNoActionTimer < 240) {
                 mNoActionTimer = 240;
             }
-            SetState(2);
+            SetState(POKEMON_STATE_DECIDE);
             break;
     }
 }
@@ -103,7 +103,7 @@ void Pokemon::UpdateState32(Vec3 *velocity) {
 void Pokemon::UpdateGrowState(Vec3 *velocity) {
     u8 amount = mCaptureCount;
     if (amount == 0) {
-        SetState(2);
+        SetState(POKEMON_STATE_DECIDE);
         return;
     }
     Vec3 *size = &mScale;
@@ -113,7 +113,7 @@ void Pokemon::UpdateGrowState(Vec3 *velocity) {
     switch (mStep) {
         case 0:
             if (amount == 0) {
-                SetState(2);
+                SetState(POKEMON_STATE_DECIDE);
                 return;
             }
             mGrown = 1;
@@ -135,7 +135,7 @@ void Pokemon::UpdateGrowState(Vec3 *velocity) {
             if (x >= mStateValue) {
                 x = mStateValue;
                 y = mStateValue;
-                SetState(2);
+                SetState(POKEMON_STATE_DECIDE);
             }
             mScale.x = x;
             mScale.y = y;
@@ -172,7 +172,7 @@ int Pokemon::GetNextGrowSize(int size) {
 
 void Pokemon::UpdateShrinkBack() {
     if (mGrown) {
-        if (mState != 33) {
+        if (mState != POKEMON_STATE_GROW) {
             Vec3 *size = &mScale;
             s32 x = mScale.x;
             s32 y = size->y;
@@ -246,7 +246,7 @@ void Pokemon::UpdateState34(Vec3 *velocity) {
                     mNoActionTimer = 240;
                 }
                 mHitKind = 0;
-                SetState(2);
+                SetState(POKEMON_STATE_DECIDE);
             }
             break;
     }
@@ -265,7 +265,7 @@ void Pokemon::UpdateActionEffectState(Vec3 *velocity) {
     position.y = effectPosition->y;
     position.z = effectPosition->z;
     SpawnKindFlagEffect(&effect, this, effectId, &position, &direction, 0xffff);
-    SetState(2);
+    SetState(POKEMON_STATE_DECIDE);
 }
 
 void Pokemon::UpdateRunAheadState(Vec3 *velocity) {
@@ -300,7 +300,7 @@ void Pokemon::UpdateRunAheadState(Vec3 *velocity) {
                 if (mNoActionTimer < noActionTime) {
                     mNoActionTimer = noActionTime;
                 }
-                SetState(2);
+                SetState(POKEMON_STATE_DECIDE);
             }
             break;
         }
@@ -319,7 +319,7 @@ void Pokemon::UpdateState37(Vec3 *velocity) {
                 if ((s32) mNoActionTimer < 60) {
                     mNoActionTimer = 60;
                 }
-                SetState(2);
+                SetState(POKEMON_STATE_DECIDE);
             }
             break;
     }
@@ -341,7 +341,7 @@ void Pokemon::UpdateState39(Vec3 *velocity) {
         }
         case 1:
             if (IsAnimEnding(&mAnim, mData)) {
-                SetState(2);
+                SetState(POKEMON_STATE_DECIDE);
             }
             break;
     }
@@ -406,7 +406,7 @@ void Pokemon::UpdatePolygonEffectState(Vec3 *velocity) {
                     mNoActionTimer = noActionTime;
                 }
                 SetAnimation(0);
-                SetState(2);
+                SetState(POKEMON_STATE_DECIDE);
             }
             break;
         }
@@ -417,7 +417,7 @@ void Pokemon::UpdatePolygonEffectState(Vec3 *velocity) {
                     mNoActionTimer = noActionTime;
                 }
                 SetAnimation(0);
-                SetState(2);
+                SetState(POKEMON_STATE_DECIDE);
             }
             break;
     }
@@ -443,7 +443,7 @@ void Pokemon::UpdateState40(Vec3 *velocity) {
                     Pokemon *spawned = SpawnPokemonFromCharacter(this, 0, &homePosition, mSpawnHeading);
                     spawned->StartState18WithAngle(mSpawnHeading);
                 }
-                SetState(6);
+                SetState(POKEMON_STATE_UNREACTING_GROUND_REST);
             }
             break;
     }
@@ -468,7 +468,7 @@ void Pokemon::UpdateState41(Vec3 *velocity) {
                     SpawnYakumonoFromCharacter(this, yakumonoId, GetPosition());
                     RemoveFromPlay();
                 } else {
-                    SetState(6);
+                    SetState(POKEMON_STATE_UNREACTING_GROUND_REST);
                 }
             }
             break;
@@ -481,7 +481,7 @@ void Pokemon::UpdateState42(Vec3 *velocity) {
             mNoActionTimer = 240;
         }
         SetAnimation(0);
-        SetState(2);
+        SetState(POKEMON_STATE_DECIDE);
     }
 }
 
@@ -497,7 +497,7 @@ void Pokemon::UpdateFollowerTargetState(Vec3 *velocity) {
         if ((s32) mNoActionTimer < 240) {
             mNoActionTimer = 240;
         }
-        SetState(2);
+        SetState(POKEMON_STATE_DECIDE);
         return;
     }
     switch (mStep) {

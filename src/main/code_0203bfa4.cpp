@@ -148,10 +148,10 @@ void UpdateAfterState(Pokemon *pokemon) {
     pokemon->mSlowed = FALSE;
     pokemon->mUnk_659 = FALSE;
     switch (pokemon->mState) {
-        case 8:
-        case 9:
-        case 12:
-        case 13:
+        case POKEMON_STATE_RECORD_EFFECT:
+        case POKEMON_STATE_KEPT_RECORD_EFFECT:
+        case POKEMON_STATE_SMOKE_EFFECT:
+        case POKEMON_STATE_WEIGHTED_SMOKE_EFFECT:
             if ((s32) pokemon->mNoActionTimer < 60) {
                 pokemon->mNoActionTimer = 60;
             }
@@ -176,7 +176,7 @@ void UpdateAfterState(Pokemon *pokemon) {
         pokemon->SetBodyOffsetAndRadius(TRUE);
     }
     if ((pokemon->mCharacterFlags & 0x10) != 0) {
-        if (pokemon->mHiddenInObject != 0 && pokemon->mState != 31) {
+        if (pokemon->mHiddenInObject != 0 && pokemon->mState != POKEMON_STATE_FADE_OUT) {
             if (IsCharacterHandleValid(&pokemon->mOtherObject) == 0 ||
                 (pokemon->mOtherObject.GetCharacter()->mCharacterFlags & 0x10) == 0) {
                 pokemon->StartFadeOut();
@@ -201,7 +201,7 @@ void UpdateAfterState(Pokemon *pokemon) {
     u8 *flag = &pokemon->mUnk_65f;
     if (*flag != 0) {
         u16 state = pokemon->mState;
-        if (state != 87 && state != 88) {
+        if (state != POKEMON_STATE_SHAKE && state != POKEMON_STATE_DROP_SHAKE) {
             *flag = FALSE;
         }
     }
@@ -220,7 +220,7 @@ void UpdateSteeredState(Pokemon *pokemon, Vec3 *velocity) {
     s32 direction;
     if (gGameData->mTuningValues.mSteerPokemonByKeys == 0 && pokemon->mControl == 0 && pokemon->mScriptThread == 0 &&
         pokemon->mScriptControl == 0) {
-        pokemon->SetState(2);
+        pokemon->SetState(POKEMON_STATE_DECIDE);
         return;
     }
     if (pokemon->mControl != 0 || pokemon->mScriptThread != 0 || pokemon->mScriptControl != 0) {
@@ -249,7 +249,7 @@ void UpdateSteeredState(Pokemon *pokemon, Vec3 *velocity) {
     pressed &= 2;
     if (pressed != 0) {
         if (pokemon->mAttack1Desc != 0) {
-            pokemon->SetState(8);
+            pokemon->SetState(POKEMON_STATE_RECORD_EFFECT);
         }
     } else {
         facing = pokemon->mFacing;
@@ -386,7 +386,7 @@ void SetupInitialState(Pokemon *pokemon) {
                     *timerField = 0;
                     pokemon->mEffectSeriesInterval = *timerField;
                     SetPokemonSpecies(pokemon, 0x89);
-                    pokemon->SetState(0x60);
+                    pokemon->SetState(POKEMON_STATE_START_EFFECT_SERIES);
                 }
             }
             break;
@@ -394,10 +394,10 @@ void SetupInitialState(Pokemon *pokemon) {
             if (pokemon->mKind == 2) {
                 switch (pokemon->GetCharacterId()) {
                     case 0x8b:
-                        pokemon->SetState(0x61);
+                        pokemon->SetState(POKEMON_STATE_SPAWN_FLANKS);
                         break;
                     case 0x8c:
-                        pokemon->SetState(0x62);
+                        pokemon->SetState(POKEMON_STATE_AIMED_EFFECT);
                         break;
                 }
             }
@@ -406,7 +406,7 @@ void SetupInitialState(Pokemon *pokemon) {
             if (pokemon->mKind == 2) {
                 if (pokemon->GetCharacterId() == 0xe5) {
                     pokemon->mStateValue = 0;
-                    pokemon->SetState(0x5e);
+                    pokemon->SetState(POKEMON_STATE_NEW_SPECIES);
                 } else {
                     pokemon->mSpeciesTimer = 0x528;
                 }
@@ -437,11 +437,11 @@ void SetupInitialState(Pokemon *pokemon) {
         pokemon->mHitKind = 2;
     }
     pokemon->ApplyPokemonFlags(pokemon->mPokemonFlags);
-    if (pokemon->mState == 0) {
+    if (pokemon->mState == POKEMON_STATE_INITIAL) {
         if (pokemon->mKind == 2) {
             switch (pokemon->mRecord->mCaptureParams->mStartStateKind) {
                 case 1:
-                    pokemon->SetState(3);
+                    pokemon->SetState(POKEMON_STATE_MOVE);
                     return;
                 case 2:
                     pokemon->SetState((u16) pokemon->GetRestState());
@@ -452,11 +452,11 @@ void SetupInitialState(Pokemon *pokemon) {
                     }
                     return;
                 default:
-                    pokemon->SetState(2);
+                    pokemon->SetState(POKEMON_STATE_DECIDE);
                     return;
             }
         } else {
-            pokemon->SetState(2);
+            pokemon->SetState(POKEMON_STATE_DECIDE);
         }
     }
 }
@@ -469,7 +469,7 @@ void UpdateDecideState(Pokemon *pokemon) {
     if (pokemon->mKind == 2 && ShouldLeaveMap(pokemon) != 0) {
         pokemon->SetCollisionEnabled(FALSE);
         pokemon->ResetCaptureCount();
-        pokemon->SetState(0x5b);
+        pokemon->SetState(POKEMON_STATE_LEAVE);
         return;
     }
     if (TryStartSpeciesState(pokemon) != 0) {
@@ -477,8 +477,8 @@ void UpdateDecideState(Pokemon *pokemon) {
     }
     if (gGameData->mTuningValues.mSteerPokemonByKeys != 0 || pokemon->mControl != 0 || pokemon->mScriptThread != 0 ||
         pokemon->mScriptControl != 0) {
-        if (pokemon->mState != 1) {
-            pokemon->SetState(1);
+        if (pokemon->mState != POKEMON_STATE_STEERED) {
+            pokemon->SetState(POKEMON_STATE_STEERED);
         }
         return;
     }
@@ -492,7 +492,7 @@ void UpdateDecideState(Pokemon *pokemon) {
         return;
     }
     if ((conditions & 0x10) != 0) {
-        pokemon->SetState(0x20);
+        pokemon->SetState(POKEMON_STATE_BLOCK_CAPTURE);
         return;
     }
     if (pokemon->mKind == 3) {
@@ -505,7 +505,7 @@ void UpdateDecideState(Pokemon *pokemon) {
         if (ComputeLength2D(posForX->x - followX, posForZ->z - followZ) < 0x2000) {
             pokemon->SetState((u16) pokemon->GetRestState());
         } else {
-            pokemon->SetState(3);
+            pokemon->SetState(POKEMON_STATE_MOVE);
         }
     } else if (pokemon->mKind == 2) {
         pokemon->SetKind2IdleState();
@@ -525,13 +525,13 @@ BOOL TryStartSpeciesState(Pokemon *pokemon) {
                 return FALSE;
             case 7:
                 if (pokemon->mKind == 2) {
-                    pokemon->SetState(0x5f);
+                    pokemon->SetState(POKEMON_STATE_RANDOM_EFFECT);
                     return TRUE;
                 }
                 return FALSE;
             case 8:
                 SetPokemonSpecies(pokemon, 6);
-                pokemon->SetState(0x5f);
+                pokemon->SetState(POKEMON_STATE_RANDOM_EFFECT);
                 return TRUE;
             case 0xdb: {
                 if (pokemon->mFlying != 0) {
@@ -541,7 +541,7 @@ BOOL TryStartSpeciesState(Pokemon *pokemon) {
                     return FALSE;
                 }
                 pokemon->mFlying = TRUE;
-                pokemon->SetState(0x58);
+                pokemon->SetState(POKEMON_STATE_DROP_SHAKE);
                 return TRUE;
             }
             case 0xe5:
@@ -554,14 +554,14 @@ BOOL TryStartSpeciesState(Pokemon *pokemon) {
                         break;
                     }
                     pokemon->mStateValue = 0;
-                    pokemon->SetState(0x5e);
+                    pokemon->SetState(POKEMON_STATE_NEW_SPECIES);
                     return TRUE;
                 }
                 break;
             case 0xcf:
                 SetPokemonSpecies(pokemon, 0xce);
                 if (pokemon->mAccessMap->mWeather.mPulseKiriOn != 0) {
-                    pokemon->SetState(0x30);
+                    pokemon->SetState(POKEMON_STATE_PULSE_KIRI_OFF);
                     return TRUE;
                 }
                 return FALSE;
@@ -573,7 +573,7 @@ BOOL TryStartSpeciesState(Pokemon *pokemon) {
                     *timerField = 0;
                     pokemon->mEffectSeriesInterval = *timerField;
                     SetPokemonSpecies(pokemon, 0x89);
-                    pokemon->SetState(0x60);
+                    pokemon->SetState(POKEMON_STATE_START_EFFECT_SERIES);
                     return TRUE;
                 }
                 if (pokemon->mSpeciesTimer == 0) {
@@ -592,12 +592,12 @@ BOOL TryStartSpeciesState(Pokemon *pokemon) {
             case 0x8c:
             case 0x8d:
                 pokemon->StopRecordEffect();
-                pokemon->SetState(0x62);
+                pokemon->SetState(POKEMON_STATE_AIMED_EFFECT);
                 return TRUE;
         }
     }
     if (pokemon->IsInView() != 0 && pokemon->mMoveKind == 30) {
-        pokemon->SetState(0x2e);
+        pokemon->SetState(POKEMON_STATE_LEAP_OUT);
         return TRUE;
     }
     if (pokemon->mKind == 2) {

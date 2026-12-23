@@ -75,7 +75,7 @@ void Pokemon::UpdateRetreatState(Vec3 *move) {
                     }
                 }
                 if (i >= 4) {
-                    SetState(26);
+                    SetState(POKEMON_STATE_RUN_HALFWAY);
                     return;
                 }
             } else {
@@ -95,7 +95,7 @@ void Pokemon::UpdateRetreatState(Vec3 *move) {
                     mTarget.y = goal.y;
                     mTarget.z = goal.z;
                 } else {
-                    SetState(2);
+                    SetState(POKEMON_STATE_DECIDE);
                     return;
                 }
             }
@@ -157,7 +157,7 @@ void Pokemon::UpdateRetreatState(Vec3 *move) {
             }
             if (angle < 0x648) {
                 mSmoothTurnTimer = 60;
-                SetState(2);
+                SetState(POKEMON_STATE_DECIDE);
             }
             break;
         case 10:
@@ -178,7 +178,7 @@ void Pokemon::UpdateRetreatState(Vec3 *move) {
             if (IsAnimEnding(&mAnim, mData) != 0) {
                 heading = WrapRadians(mHeading + 0x3244);
                 mHeading = heading;
-                SetState(2);
+                SetState(POKEMON_STATE_DECIDE);
             }
             break;
     }

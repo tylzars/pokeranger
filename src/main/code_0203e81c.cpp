@@ -10,7 +10,7 @@
 
 void Pokemon::RemoveFromPlay() {
     mCharacterFlags &= ~0x10;
-    SetState(0x73);
+    SetState(POKEMON_STATE_OUT_OF_PLAY);
     mCharacterFlags |= 4;
 }
 
@@ -39,7 +39,7 @@ int Pokemon::PickOtherInSightState() {
     }
     if (best != NULL) {
         SetCharacterHandle(&mOtherObject, best);
-        return 55;
+        return POKEMON_STATE_TRANSFORM;
     }
     return 0;
 }

@@ -35,7 +35,7 @@ static inline void SightAddHeadingStep(Vec3 *move, int length, int angle) {
 BOOL Pokemon::TryReactToOtherInSight() {
     int state;
 
-    if (GetSightAction() == 62 && mState != 55) {
+    if (GetSightAction() == 62 && mState != POKEMON_STATE_TRANSFORM) {
         state = PickOtherInSightState();
         if (state != 0) {
             SetState(state);
@@ -48,31 +48,31 @@ BOOL Pokemon::TryReactToOtherInSight() {
 BOOL Pokemon::TryTimedReaction(Vec3 *targetPos) {
     switch (GetCaptureAction()) {
         case 51:
-            if (mState != 17) {
+            if (mState != POKEMON_STATE_JUMP) {
                 if (mCaptureFrames > GetCaptureActionTime()) {
                     mTarget.x = targetPos->x;
                     mTarget.y = targetPos->y;
                     mTarget.z = targetPos->z;
                     mCaptureFrames = 0;
-                    SetState(17);
+                    SetState(POKEMON_STATE_JUMP);
                     return TRUE;
                 }
             }
             break;
         case 65:
-            if (mState != 56) {
+            if (mState != POKEMON_STATE_OUT_AND_BACK) {
                 if (mCaptureFrames > GetCaptureActionTime()) {
                     mCaptureFrames = 0;
-                    SetState(56);
+                    SetState(POKEMON_STATE_OUT_AND_BACK);
                     return TRUE;
                 }
             }
             break;
         case 66:
-            if (mState != 49) {
+            if (mState != POKEMON_STATE_TURNING_EFFECT) {
                 if (mCaptureFrames > GetCaptureActionTime()) {
                     mCaptureFrames = 0;
-                    SetState(49);
+                    SetState(POKEMON_STATE_TURNING_EFFECT);
                     return TRUE;
                 }
             }
@@ -103,7 +103,7 @@ void Pokemon::StartOthersCaptureReaction() {
 
 BOOL Pokemon::TryCloseReaction(int distance) {
     if (GetSightAction() == 34 && distance < (mRecord->mBodyRadius << 9)) {
-        SetState(20);
+        SetState(POKEMON_STATE_PEEK_DELAY);
         return TRUE;
     }
     return FALSE;
@@ -114,25 +114,25 @@ BOOL Pokemon::TryUrgentTargetSightAction(Vec3 *targetPos) {
 
     switch (GetSightAction()) {
         case 44:
-            if (mState != 25) {
+            if (mState != POKEMON_STATE_RETREAT) {
                 mSpawnsEffect7a = TRUE;
-                SetState(25);
+                SetState(POKEMON_STATE_RETREAT);
                 return TRUE;
             }
             break;
         case 45:
-            if (mState != 25) {
+            if (mState != POKEMON_STATE_RETREAT) {
                 mSpawnsEffect7a = FALSE;
-                SetState(25);
+                SetState(POKEMON_STATE_RETREAT);
                 return TRUE;
             }
             break;
         case 51:
-            if (mState != 17) {
+            if (mState != POKEMON_STATE_JUMP) {
                 mTarget.x = targetPos->x;
                 mTarget.y = targetPos->y;
                 mTarget.z = targetPos->z;
-                SetState(17);
+                SetState(POKEMON_STATE_JUMP);
                 return TRUE;
             }
             break;
@@ -144,20 +144,20 @@ BOOL Pokemon::TryUrgentTargetSightAction(Vec3 *targetPos) {
             }
             break;
         case 55:
-            if (mState != 27) {
-                SetState(27);
+            if (mState != POKEMON_STATE_FADE_MOVE) {
+                SetState(POKEMON_STATE_FADE_MOVE);
                 return TRUE;
             }
             break;
         case 59:
-            if (mState != 54) {
-                SetState(54);
+            if (mState != POKEMON_STATE_HIDDEN_RUN) {
+                SetState(POKEMON_STATE_HIDDEN_RUN);
                 return TRUE;
             }
             break;
         case 60:
-            if (mState != 43) {
-                SetState(43);
+            if (mState != POKEMON_STATE_WARP) {
+                SetState(POKEMON_STATE_WARP);
                 return TRUE;
             }
             break;
@@ -185,49 +185,49 @@ BOOL Pokemon::TryTargetSightAction(int distance, Vec3 *targetPos, int angle) {
             }
             break;
         case 36:
-            if (mState != 12) {
+            if (mState != POKEMON_STATE_SMOKE_EFFECT) {
                 if (IsFullyInView(this) != 0) {
                     SetFacing(GetPokemonHeadingQuadrant(angle));
-                    SetState(12);
+                    SetState(POKEMON_STATE_SMOKE_EFFECT);
                     return TRUE;
                 }
             }
             break;
         case 54:
-            if (mState != 13) {
+            if (mState != POKEMON_STATE_WEIGHTED_SMOKE_EFFECT) {
                 if (IsFullyInView(this) != 0) {
                     SetFacing(GetPokemonHeadingQuadrant(angle));
-                    SetState(13);
+                    SetState(POKEMON_STATE_WEIGHTED_SMOKE_EFFECT);
                     return TRUE;
                 }
             }
             break;
         case 46:
-            if (mState != 22) {
+            if (mState != POKEMON_STATE_CHASE) {
                 mTarget.x = targetPos->x;
                 mTarget.y = targetPos->y;
                 mTarget.z = targetPos->z;
                 mChaseEndsInEffect = FALSE;
                 mStateValue = 0;
-                SetState(22);
+                SetState(POKEMON_STATE_CHASE);
                 return TRUE;
             }
             break;
         case 47:
-            if (mState != 22) {
+            if (mState != POKEMON_STATE_CHASE) {
                 if (mCanHide == 0 || mHidden == 0) {
                     mTarget.x = targetPos->x;
                     mTarget.y = targetPos->y;
                     mTarget.z = targetPos->z;
                     mChaseEndsInEffect = TRUE;
                     mStateValue = GetSightActionTime();
-                    SetState(22);
+                    SetState(POKEMON_STATE_CHASE);
                     return TRUE;
                 }
             }
             break;
         case 49:
-            if (mState != 24) {
+            if (mState != POKEMON_STATE_RUN_PAST) {
                 if (mCanHide == 0 || mHidden == 0) {
                     mAttackStrength = mRecord->mAttackParams->mAttackStrength;
                     mHeading = angle;
@@ -236,26 +236,26 @@ BOOL Pokemon::TryTargetSightAction(int distance, Vec3 *targetPos, int angle) {
                     mTarget.x = targetPos->x;
                     mTarget.y = targetPos->y;
                     mTarget.z = targetPos->z;
-                    SetState(24);
+                    SetState(POKEMON_STATE_RUN_PAST);
                     return TRUE;
                 }
             }
             break;
         case 41:
-            if (mState != 23) {
+            if (mState != POKEMON_STATE_RUN_TO_TARGET) {
                 mTarget.x = targetPos->x;
                 mTarget.y = targetPos->y;
                 mTarget.z = targetPos->z;
-                SetState(23);
+                SetState(POKEMON_STATE_RUN_TO_TARGET);
                 return TRUE;
             }
             break;
         case 35:
-            if (mState != 51) {
+            if (mState != POKEMON_STATE_LANDING) {
                 mTarget.x = targetPos->x;
                 mTarget.y = targetPos->y;
                 mTarget.z = targetPos->z;
-                SetState(51);
+                SetState(POKEMON_STATE_LANDING);
                 return TRUE;
             }
             break;
@@ -263,26 +263,26 @@ BOOL Pokemon::TryTargetSightAction(int distance, Vec3 *targetPos, int angle) {
             mSpawnsEffect7a = TRUE;
             mJumpStreamSoundEnabled = TRUE;
             mStateValue = GetSightActionTime();
-            SetState(84);
+            SetState(POKEMON_STATE_JUMP_THEN_RUN_OFF);
             return TRUE;
         case 43:
             mSpawnsEffect7a = FALSE;
             mJumpStreamSoundEnabled = TRUE;
             mStateValue = GetSightActionTime();
-            SetState(84);
+            SetState(POKEMON_STATE_JUMP_THEN_RUN_OFF);
             return TRUE;
         case 56:
             if (mHiddenInObject == 0) {
-                if (mState != 52) {
+                if (mState != POKEMON_STATE_SPAWN_PAIR) {
                     if (IsFullyInView(this) != 0) {
-                        SetState(52);
+                        SetState(POKEMON_STATE_SPAWN_PAIR);
                         return TRUE;
                     }
                 }
             }
             break;
         case 63:
-            if (mState != 14) {
+            if (mState != POKEMON_STATE_POLYGON_EFFECT) {
                 if (IsFullyInView(this) != 0) {
                     mHeading = angle;
                     SetFacing(GetPokemonHeadingQuadrant(angle));
@@ -298,15 +298,15 @@ BOOL Pokemon::TryTargetSightAction(int distance, Vec3 *targetPos, int angle) {
                     mTarget.x = point.x;
                     mTarget.y = point.y;
                     mTarget.z = point.z;
-                    SetState(14);
+                    SetState(POKEMON_STATE_POLYGON_EFFECT);
                     return TRUE;
                 }
             }
             break;
         case 57:
-            if (mState != 32) {
+            if (mState != POKEMON_STATE_BLOCK_CAPTURE) {
                 if (IsFullyInView(this) != 0) {
-                    SetState(32);
+                    SetState(POKEMON_STATE_BLOCK_CAPTURE);
                     return TRUE;
                 }
             }
@@ -407,56 +407,56 @@ BOOL Pokemon::TryUrgentSightAction() {
 
     switch (GetSightAction()) {
         case 44:
-            if (mState != 25) {
+            if (mState != POKEMON_STATE_RETREAT) {
                 mSpawnsEffect7a = TRUE;
-                SetState(25);
+                SetState(POKEMON_STATE_RETREAT);
                 return TRUE;
             }
             break;
         case 45:
-            if (mState != 25) {
+            if (mState != POKEMON_STATE_RETREAT) {
                 mSpawnsEffect7a = FALSE;
-                SetState(25);
+                SetState(POKEMON_STATE_RETREAT);
                 return TRUE;
             }
             break;
         case 33:
             if (GetPosition()->y == 0) {
-                if (mState != 25 && mState != 29) {
+                if (mState != POKEMON_STATE_RETREAT && mState != POKEMON_STATE_RETURN_HOME) {
                     if (mNoActionTimer == 0) {
-                        SetState(29);
+                        SetState(POKEMON_STATE_RETURN_HOME);
                     } else {
-                        SetState(25);
+                        SetState(POKEMON_STATE_RETREAT);
                     }
                     return TRUE;
                 }
             }
             break;
         case 51:
-            if (mState != 17) {
+            if (mState != POKEMON_STATE_JUMP) {
                 playerPos = GetPlayerPosition();
                 mTarget.x = playerPos->x;
                 mTarget.y = playerPos->y;
                 mTarget.z = playerPos->z;
-                SetState(17);
+                SetState(POKEMON_STATE_JUMP);
                 return TRUE;
             }
             break;
         case 55:
-            if (mState != 27) {
-                SetState(27);
+            if (mState != POKEMON_STATE_FADE_MOVE) {
+                SetState(POKEMON_STATE_FADE_MOVE);
                 return TRUE;
             }
             break;
         case 59:
-            if (mState != 54) {
-                SetState(54);
+            if (mState != POKEMON_STATE_HIDDEN_RUN) {
+                SetState(POKEMON_STATE_HIDDEN_RUN);
                 return TRUE;
             }
             break;
         case 60:
-            if (mState != 43) {
-                SetState(43);
+            if (mState != POKEMON_STATE_WARP) {
+                SetState(POKEMON_STATE_WARP);
                 return TRUE;
             }
             break;
@@ -465,8 +465,8 @@ BOOL Pokemon::TryUrgentSightAction() {
 }
 
 BOOL Pokemon::TryAnyRangeSightAction() {
-    if (GetSightAction() == 50 && mState != 28) {
-        SetState(28);
+    if (GetSightAction() == 50 && mState != POKEMON_STATE_REMOVE_FOLLOWER) {
+        SetState(POKEMON_STATE_REMOVE_FOLLOWER);
         return TRUE;
     }
     return FALSE;
@@ -475,60 +475,60 @@ BOOL Pokemon::TryAnyRangeSightAction() {
 BOOL Pokemon::TryNearSightAction() {
     switch (GetSightAction()) {
         case 46:
-            if (mState != 22) {
+            if (mState != POKEMON_STATE_CHASE) {
                 mChaseEndsInEffect = FALSE;
                 mStateValue = 0;
-                SetState(22);
+                SetState(POKEMON_STATE_CHASE);
                 return TRUE;
             }
             break;
         case 47:
-            if (mState != 22) {
+            if (mState != POKEMON_STATE_CHASE) {
                 mChaseEndsInEffect = TRUE;
                 mStateValue = 0;
-                SetState(22);
+                SetState(POKEMON_STATE_CHASE);
                 return TRUE;
             }
             break;
         case 41:
-            if (mState != 23) {
-                SetState(23);
+            if (mState != POKEMON_STATE_RUN_TO_TARGET) {
+                SetState(POKEMON_STATE_RUN_TO_TARGET);
                 return TRUE;
             }
             break;
         case 49:
-            if (mState != 24) {
-                SetState(24);
+            if (mState != POKEMON_STATE_RUN_PAST) {
+                SetState(POKEMON_STATE_RUN_PAST);
                 return TRUE;
             }
             break;
         case 32:
-            if (mState != 8) {
-                SetState(8);
+            if (mState != POKEMON_STATE_RECORD_EFFECT) {
+                SetState(POKEMON_STATE_RECORD_EFFECT);
                 return TRUE;
             }
             break;
         case 36:
-            if (mState != 12) {
-                SetState(12);
+            if (mState != POKEMON_STATE_SMOKE_EFFECT) {
+                SetState(POKEMON_STATE_SMOKE_EFFECT);
                 return TRUE;
             }
             break;
         case 35:
-            if (mState != 51) {
-                SetState(51);
+            if (mState != POKEMON_STATE_LANDING) {
+                SetState(POKEMON_STATE_LANDING);
                 return TRUE;
             }
             break;
         case 39:
-            if (mState != 76) {
-                SetState(76);
+            if (mState != POKEMON_STATE_LAUNCH_PLAYER) {
+                SetState(POKEMON_STATE_LAUNCH_PLAYER);
                 return TRUE;
             }
             break;
         case 38:
-            if (mState != 77) {
-                SetState(77);
+            if (mState != POKEMON_STATE_RUN_TO_PLAYER) {
+                SetState(POKEMON_STATE_RUN_TO_PLAYER);
                 return TRUE;
             }
             break;
@@ -554,7 +554,7 @@ BOOL Pokemon::TryHoldOrEnterRest() {
             if (GetFirstPartyStillFrames() > 300) {
                 break;
             }
-            if (mState == 0) {
+            if (mState == POKEMON_STATE_INITIAL) {
                 break;
             }
         case 4:
@@ -563,7 +563,7 @@ BOOL Pokemon::TryHoldOrEnterRest() {
             break;
         default:
             state = GetRestState();
-            if (state == 5 || GetPosition()->y == 0) {
+            if (state == POKEMON_STATE_AIR_REST || GetPosition()->y == 0) {
                 SetState((u16) state);
                 return TRUE;
             }

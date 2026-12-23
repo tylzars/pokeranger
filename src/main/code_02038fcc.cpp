@@ -27,14 +27,14 @@ u16 Pokemon::AdvanceSlopeMove(Vec3 *move, int speed) {
             }
             mTargetHeading = GetTargetHeading();
             switch (mState) {
-                case 83:
+                case POKEMON_STATE_RUN_TO_VIEW_EDGE:
                     mTargetHeight = GetRandomHeight();
                     break;
-                case 22:
+                case POKEMON_STATE_CHASE:
                     mTargetHeight = 0;
                     break;
-                case 102:
-                case 103:
+                case POKEMON_STATE_CARRY_AWAY:
+                case POKEMON_STATE_DELIVER:
                     break;
                 default:
                     roll = MapRandomBelow(100);
@@ -95,7 +95,7 @@ u16 Pokemon::AdvanceSlopeMove(Vec3 *move, int speed) {
         move->z = 0;
         move->x = move->z;
         if (move->y == 0 || ABS(mTargetHeight - GetPosition()->y) < ABS(move->y) * 2) {
-            nextState = mTargetHeight > 0 ? 5 : 4;
+            nextState = mTargetHeight > 0 ? POKEMON_STATE_AIR_REST : POKEMON_STATE_GROUND_REST;
         }
     }
     if (nextState == 0) {
@@ -165,7 +165,7 @@ s32 Pokemon::AdvanceRiseAndFallMove(Vec3 *move, int speed) {
         move->y = mTargetHeight - GetPosition()->y;
     }
     if (distance < speed * 2) {
-        nextState = 4;
+        nextState = POKEMON_STATE_GROUND_REST;
     }
     if (nextState == 0) {
         if (GetPosition()->y <= 0) {
@@ -191,10 +191,10 @@ s32 Pokemon::AdvanceHoverMove(Vec3 *move, int speed) {
         }
         mTargetHeading = GetTargetHeading();
         switch (mState) {
-            case 22:
-            case 51:
-            case 77:
-            case 78:
+            case POKEMON_STATE_CHASE:
+            case POKEMON_STATE_LANDING:
+            case POKEMON_STATE_RUN_TO_PLAYER:
+            case POKEMON_STATE_RISE_AWAY:
                 mNeedsHeightToArrive = TRUE;
                 mTargetHeight = 0;
                 break;
@@ -234,10 +234,10 @@ s32 Pokemon::AdvanceHoverMove(Vec3 *move, int speed) {
         move->x = move->z;
         if (mNeedsHeightToArrive != 0) {
             if (ABS(GetPosition()->y - mTargetHeight) < speed) {
-                nextState = 5;
+                nextState = POKEMON_STATE_AIR_REST;
             }
         } else {
-            nextState = 5;
+            nextState = POKEMON_STATE_AIR_REST;
         }
     }
     if (nextState == 0) {
@@ -261,7 +261,7 @@ s32 Pokemon::AdvanceBobMove(Vec3 *move, int speed) {
             mBobAngle = 0;
             mMoveValues[0] = 0;
         }
-        if (mState != 24 && GetAnimation() != 13) {
+        if (mState != POKEMON_STATE_RUN_PAST && GetAnimation() != 13) {
             if (mAnimData15 != 0) {
                 SetAnimation(15);
             } else {
@@ -270,7 +270,7 @@ s32 Pokemon::AdvanceBobMove(Vec3 *move, int speed) {
         }
         mTargetHeading = GetTargetHeading();
         value = distance / speed;
-        if (mState == 22) {
+        if (mState == POKEMON_STATE_CHASE) {
             mTargetHeight = 0;
         } else {
             mTargetHeight = GetRandomHeight();
@@ -326,9 +326,9 @@ s32 Pokemon::AdvanceBobMove(Vec3 *move, int speed) {
         if (mKind == 3) {
             nextState = 99;
         } else if (GetMaxRestTime() > 0) {
-            nextState = 5;
+            nextState = POKEMON_STATE_AIR_REST;
         } else {
-            nextState = 2;
+            nextState = POKEMON_STATE_DECIDE;
         }
     } else if (distance < speed * 60) {
         s32 turnStep = ComputeTurnStep(mHeading, mTargetHeading, 0x3243);

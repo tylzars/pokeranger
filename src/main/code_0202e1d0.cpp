@@ -97,7 +97,7 @@ void Pokemon::UpdateSpawnPairState(Vec3 *velocity) {
                 if (time < 480) {
                     mNoActionTimer = 480;
                 }
-                SetState(2);
+                SetState(POKEMON_STATE_DECIDE);
             }
             break;
     }
@@ -187,7 +187,7 @@ void Pokemon::UpdateCirclingState(Vec3 *velocity) {
                     mNoActionTimer = 240;
                 }
                 SetAnimation(0);
-                SetState(2);
+                SetState(POKEMON_STATE_DECIDE);
             }
             break;
     }
@@ -255,7 +255,7 @@ void Pokemon::UpdateTransformState(Vec3 *velocity) {
                         mNoActionTimer = 240;
                     }
                 }
-                SetState(2);
+                SetState(POKEMON_STATE_DECIDE);
             }
             break;
     }
@@ -302,7 +302,7 @@ void Pokemon::UpdateOutAndBackState(Vec3 *velocity) {
                 if (mStateTimer != 0) {
                     mStep = 1;
                 } else {
-                    SetState(2);
+                    SetState(POKEMON_STATE_DECIDE);
                 }
             }
             break;
@@ -345,7 +345,7 @@ void Pokemon::UpdateShakeState(Vec3 *velocity) {
                 if (time < 30) {
                     mNoActionTimer = 30;
                 }
-                SetState(2);
+                SetState(POKEMON_STATE_DECIDE);
                 return;
             }
             mHitsLineAnywhere = 1;
@@ -423,7 +423,7 @@ void Pokemon::UpdateDropShakeState(Vec3 *velocity) {
                 } else {
                     mSpeciesTimer = MapRandomBelow(300) + 1800;
                 }
-                SetState(2);
+                SetState(POKEMON_STATE_DECIDE);
             } else {
                 if ((mUpdateFrames & 31) == 0) {
                     StartMapShake(1);
@@ -462,7 +462,7 @@ void Pokemon::UpdatePulseKiriOnState(Vec3 *velocity) {
                 if (time < 720) {
                     mNoActionTimer = 720;
                 }
-                SetState(3);
+                SetState(POKEMON_STATE_MOVE);
             }
             break;
     }
@@ -516,7 +516,7 @@ void Pokemon::UpdatePulseKiriOffState(Vec3 *velocity) {
                         mNoActionTimer = 120;
                     }
                     SetAnimation(0);
-                    SetState(2);
+                    SetState(POKEMON_STATE_DECIDE);
                 }
             }
             break;
@@ -557,7 +557,7 @@ void Pokemon::UpdateTurningEffectState(Vec3 *velocity) {
                         mNoActionTimer = time;
                     }
                     SetAnimation(0);
-                    SetState(2);
+                    SetState(POKEMON_STATE_DECIDE);
                 }
             }
             break;
@@ -639,7 +639,7 @@ void Pokemon::UpdateNewSpeciesState(Vec3 *velocity) {
                 } else {
                     mSpeciesTimer = MapRandomBelow(120) + 1320;
                 }
-                SetState(2);
+                SetState(POKEMON_STATE_DECIDE);
             }
             break;
     }
@@ -729,7 +729,7 @@ void Pokemon::UpdateRandomEffectState(Vec3 *velocity) {
                 position = *GetPosition();
                 SpawnKindFlagEffect(&effect, this, choice, &position, 0, 0xffff);
                 SetAnimation(0);
-                SetState(2);
+                SetState(POKEMON_STATE_DECIDE);
             }
             break;
     }
@@ -747,7 +747,7 @@ void Pokemon::UpdateStartEffectSeriesState(Vec3 *velocity) {
                 mEffectSeriesInterval = 75;
                 mEffectSeriesTimer = 1;
                 SetAnimation(0);
-                SetState(2);
+                SetState(POKEMON_STATE_DECIDE);
             }
             break;
     }
@@ -800,7 +800,7 @@ void Pokemon::UpdateSpawnFlanksState(Vec3 *velocity) {
                         spawned->mCharacterFlags &= ~0x20000;
                     }
                 }
-                SetState(2);
+                SetState(POKEMON_STATE_DECIDE);
             }
             break;
     }
@@ -855,7 +855,7 @@ void Pokemon::UpdateAimedEffectState(Vec3 *velocity) {
                 } else {
                     mSpeciesTimer = 480;
                 }
-                SetState(2);
+                SetState(POKEMON_STATE_DECIDE);
             }
             break;
     }
@@ -869,11 +869,11 @@ BOOL Pokemon::TryTouch(s32 playerIndex, s32 mode) {
         return TRUE;
     }
     switch (mState) {
-        case 21:
-        case 79:
-        case 80:
-        case 81:
-        case 82:
+        case POKEMON_STATE_HIDDEN_WAIT:
+        case POKEMON_STATE_JUMP_SPIN:
+        case POKEMON_STATE_APPROACH:
+        case POKEMON_STATE_FORCED_LEAVE:
+        case POKEMON_STATE_HOP_THEN_REMOVE:
             return FALSE;
     }
     return TRUE;

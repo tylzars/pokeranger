@@ -23,7 +23,7 @@ BOOL Pokemon::StartApproach(Character *target, s32 slotIndex) {
     mApproachFinished = 0;
     mApproachActionRequested = 0;
     mApproachActionDone = 0;
-    SetState(0x50);
+    SetState(POKEMON_STATE_APPROACH);
     return TRUE;
 }
 
@@ -50,22 +50,22 @@ s32 Pokemon::IsActionPending() {
 }
 
 BOOL Pokemon::StartForcedLeave() {
-    if (mState != 0x51) {
+    if (mState != POKEMON_STATE_FORCED_LEAVE) {
         SetTouchable(0);
         SetCollisionEnabled(0);
         mForcedLeaveFinished = 0;
-        SetState(0x51);
+        SetState(POKEMON_STATE_FORCED_LEAVE);
     }
     StopEffects();
     return TRUE;
 }
 
 BOOL Pokemon::StartForcedLeaveWithEffect() {
-    if (mState != 0x51) {
+    if (mState != POKEMON_STATE_FORCED_LEAVE) {
         SetTouchable(0);
         SetCollisionEnabled(0);
         mForcedLeaveFinished = 0;
-        SetState(0x51);
+        SetState(POKEMON_STATE_FORCED_LEAVE);
         mStep = 1;
     }
     StopEffects();
@@ -73,12 +73,12 @@ BOOL Pokemon::StartForcedLeaveWithEffect() {
 }
 
 BOOL Pokemon::StartHopThenRemove() {
-    if (mState != 0x52) {
+    if (mState != POKEMON_STATE_HOP_THEN_REMOVE) {
         SetTouchable(0);
         SetCollisionEnabled(0);
         mForcedLeaveFinished = 0;
         mRemoveAfterLeave = 1;
-        SetState(0x52);
+        SetState(POKEMON_STATE_HOP_THEN_REMOVE);
     }
     StopEffects();
     return TRUE;
@@ -92,15 +92,15 @@ BOOL Pokemon::StartFlyAway() {
     if (mKind != 3) {
         return FALSE;
     }
-    if (mState == 100) {
+    if (mState == POKEMON_STATE_FLY_AWAY) {
         return FALSE;
     }
-    SetState(100);
+    SetState(POKEMON_STATE_FLY_AWAY);
     return TRUE;
 }
 
 BOOL Pokemon::IsOutOfPlay() {
-    if (mState == 0x73) {
+    if (mState == POKEMON_STATE_OUT_OF_PLAY) {
         return TRUE;
     }
     return FALSE;

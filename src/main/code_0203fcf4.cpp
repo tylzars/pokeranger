@@ -10,15 +10,15 @@ s32 Pokemon::GetRestState() {
         case 23:
         case 24:
         case 37:
-            return 5;
+            return POKEMON_STATE_AIR_REST;
         case 2:
         case 16:
         case 21:
         case 22:
             if (GetPosition()->y > 0) {
-                return 5;
+                return POKEMON_STATE_AIR_REST;
             }
             break;
     }
-    return 4;
+    return POKEMON_STATE_GROUND_REST;
 }

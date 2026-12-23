@@ -25,7 +25,7 @@ s32 Pokemon::AdvanceMove(Vec3 *move, s32 speed) {
     s32 nextState;
     BOOL movesWhileTurning = FALSE;
     s32 distance = GetTargetDistance();
-    if (mState == 11) {
+    if (mState == POKEMON_STATE_MOVE_ATTACK) {
         speed = GetRunSpeed();
     }
     s32 turnSpeed = GetTurnSpeed();
@@ -126,15 +126,15 @@ s32 Pokemon::AdvanceMove(Vec3 *move, s32 speed) {
     if (mTurnInPlaceTimer != 0) {
         mTurnInPlaceTimer = mTurnInPlaceTimer - 1;
     }
-    if (nextState != 0 && mState == 83 && distance < 0x1000) {
-        u16 restState = mTargetHeight > 0 ? 86 : 85;
+    if (nextState != 0 && mState == POKEMON_STATE_RUN_TO_VIEW_EDGE && distance < 0x1000) {
+        u16 restState = mTargetHeight > 0 ? POKEMON_STATE_VIEW_EDGE_AIR_REST : POKEMON_STATE_VIEW_EDGE_GROUND_REST;
         nextState = restState;
     } else if (nextState != 0 && mKind == 2 && GetNoInKind() == 203 && mNoActionTimer == 0 &&
                mSpeciesTimerExpired != 0 && mFlying != 0) {
         mFlying = FALSE;
-        nextState = 88;
+        nextState = POKEMON_STATE_DROP_SHAKE;
     }
-    if (mState == 11) {
+    if (mState == POKEMON_STATE_MOVE_ATTACK) {
         if (mMoveKind != 36 && GetAnimation() == 8) {
             move->z = 0;
             move->x = move->z;

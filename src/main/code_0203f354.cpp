@@ -12,14 +12,14 @@
 #pragma thumb on
 
 int Pokemon::TryPickRandomTarget() {
-    if (mState != 0x32) {
+    if (mState != POKEMON_STATE_RANDOM_TARGET_MOVE) {
         const Vec3 &targetPos = PickOffViewPoint(this);
         mTarget.x = targetPos.x;
         mTarget.y = targetPos.y;
         mTarget.z = targetPos.z;
         mTargetSet = TRUE;
         mRunning = TRUE;
-        return 0x32;
+        return POKEMON_STATE_RANDOM_TARGET_MOVE;
     }
     return 0;
 }
@@ -30,15 +30,15 @@ BOOL Pokemon::TryStartActionState() {
     u32 action = GetCaptureAction();
     switch (GetCharacterId()) {
         case 8:
-            if (mCaptureCount != 0 || mState == 0x5c) {
+            if (mCaptureCount != 0 || mState == POKEMON_STATE_CAPTURED) {
                 SetPokemonSpecies(this, 6);
-                state = 0x5f;
+                state = POKEMON_STATE_RANDOM_EFFECT;
             }
             break;
         case 0xdb:
             if (mFlying == 0) {
                 mFlying = 1;
-                state = 0x58;
+                state = POKEMON_STATE_DROP_SHAKE;
             }
             break;
         case 0x88:
@@ -46,10 +46,10 @@ BOOL Pokemon::TryStartActionState() {
             mSpeciesTimer = MapRandomBelow(0xb4) + 0xe10;
             mEffectSeriesInterval = (mEffectSeriesTimer = state);
             SetPokemonSpecies(this, 0x89);
-            state = 0x60;
+            state = POKEMON_STATE_START_EFFECT_SERIES;
             break;
         case 0x89:
-            if (mCaptureCount != 0 || mState == 0x5c) {
+            if (mCaptureCount != 0 || mState == POKEMON_STATE_CAPTURED) {
                 mSpeciesTimerExpired = 0;
                 mSpeciesTimer = MapRandomBelow(300) + 0x2d0;
                 mEffectSeriesInterval = (mEffectSeriesTimer = 0);
@@ -57,7 +57,7 @@ BOOL Pokemon::TryStartActionState() {
             }
             break;
         case 0xe4:
-            if (mState != 0x5c) {
+            if (mState != POKEMON_STATE_CAPTURED) {
                 return TRUE;
             }
             break;
@@ -78,46 +78,46 @@ BOOL Pokemon::TryStartActionState() {
                 break;
             case 0x24:
                 state = GetRecordEffectState();
-                if (state == 8) {
-                    state = 12;
+                if (state == POKEMON_STATE_RECORD_EFFECT) {
+                    state = POKEMON_STATE_SMOKE_EFFECT;
                 }
                 break;
             case 0x38:
-                if (mHiddenInObject == 0 && mState != 0x34) {
-                    state = 0x34;
+                if (mHiddenInObject == 0 && mState != POKEMON_STATE_SPAWN_PAIR) {
+                    state = POKEMON_STATE_SPAWN_PAIR;
                 }
                 break;
             case 0x2a:
                 mSpawnsEffect7a = 1;
                 mJumpStreamSoundEnabled = 0;
                 mStateValue = GetCaptureActionTime();
-                state = 0x54;
+                state = POKEMON_STATE_JUMP_THEN_RUN_OFF;
                 break;
             case 0x2b:
                 mSpawnsEffect7a = 0;
                 mJumpStreamSoundEnabled = 0;
                 mStateValue = GetCaptureActionTime();
-                state = 0x54;
+                state = POKEMON_STATE_JUMP_THEN_RUN_OFF;
                 break;
             case 0x39:
-                state = 0x20;
+                state = POKEMON_STATE_BLOCK_CAPTURE;
                 break;
             case 0x3a:
-                state = 0x57;
+                state = POKEMON_STATE_SHAKE;
                 break;
             case 0x3b:
-                state = 0x36;
+                state = POKEMON_STATE_HIDDEN_RUN;
                 break;
             case 0x3c:
-                state = 0x2b;
+                state = POKEMON_STATE_WARP;
                 break;
             case 0x3d:
-                if (mState != 0x25) {
-                    state = 0x25;
+                if (mState != POKEMON_STATE_STREAM_SOUND) {
+                    state = POKEMON_STATE_STREAM_SOUND;
                 }
                 break;
             case 0x3f:
-                if (mState != 0xe) {
+                if (mState != POKEMON_STATE_POLYGON_EFFECT) {
                     state = mHeading;
                     Vec3 *position = GetPosition();
                     s32 x = position->x;
@@ -143,7 +143,7 @@ BOOL Pokemon::TryStartActionState() {
                     mTarget.x = x;
                     mTarget.y = y;
                     mTarget.z = z;
-                    state = 0xe;
+                    state = POKEMON_STATE_POLYGON_EFFECT;
                 }
                 break;
         }
@@ -151,13 +151,13 @@ BOOL Pokemon::TryStartActionState() {
     if (state == 0 && GetCharacterId() == 0xce && mAccessMap->mWeather.mPulseKiriOn == 0) {
         SetPokemonSpecies(this, 0xcf);
         mSpeciesTimer = 0x30c;
-        state = 0x2f;
+        state = POKEMON_STATE_PULSE_KIRI_ON;
     }
     if (state != 0) {
         mLineHitReaction = 0;
         StopEffects();
         mAnim.mStepsPerCall = 1;
-        if (state != 0x32) {
+        if (state != POKEMON_STATE_RANDOM_TARGET_MOVE) {
             mTargetSet = FALSE;
         }
         SetState(state);

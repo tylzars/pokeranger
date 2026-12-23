@@ -158,7 +158,7 @@ void Pokemon::UpdateHealState(Vec3 *velocity) {
             break;
         case 16:
             if (mKind == 1) {
-                SetState(2);
+                SetState(POKEMON_STATE_DECIDE);
             } else {
                 mStep = 20;
             }
@@ -189,7 +189,7 @@ void Pokemon::UpdateHealState(Vec3 *velocity) {
                 if (gMapMgr->mCurrentMap != NULL && gMapMgr->mCurrentMap->mCaptureLine != NULL) {
                     SetLineType(gMapMgr->mCurrentMap->mCaptureLine, 0, 0, 0);
                 }
-                SetState(2);
+                SetState(POKEMON_STATE_DECIDE);
             }
             break;
     }
@@ -318,7 +318,7 @@ void Pokemon::UpdateHpToLineTypeState(Vec3 *velocity) {
                 if (gMapMgr->mCurrentMap != NULL) {
                     gMapMgr->mCurrentMap->StopHoldOthers();
                 }
-                SetState(2);
+                SetState(POKEMON_STATE_DECIDE);
             }
             break;
     }
@@ -443,7 +443,7 @@ void Pokemon::UpdateHoldOthersState(Vec3 *velocity) {
             if (gMapMgr->mCurrentMap != NULL && gMapMgr->mCurrentMap->mCaptureLine != NULL) {
                 SetLineType(gMapMgr->mCurrentMap->mCaptureLine, 0, 0, 0);
             }
-            SetState(2);
+            SetState(POKEMON_STATE_DECIDE);
             break;
         }
     }
@@ -452,7 +452,7 @@ void Pokemon::UpdateHoldOthersState(Vec3 *velocity) {
 void Pokemon::UpdateAnimThenRestState(Vec3 *velocity) {
     if (IsAnimEnding(&mAnim, mData) != 0) {
         SetAnimation(0);
-        SetState(2);
+        SetState(POKEMON_STATE_DECIDE);
     }
 }
 
@@ -479,7 +479,7 @@ void Pokemon::UpdateHopThenRunState(Vec3 *velocity) {
                 if (mStateCounter == 0) {
                     mHopHitIgnoreTimer = 60;
                     SetAnimation(0);
-                    SetState(2);
+                    SetState(POKEMON_STATE_DECIDE);
                 } else {
                     mStateTimer = 30;
                     ResetMoveState();
@@ -550,7 +550,7 @@ void Pokemon::UpdateHopBackState(Vec3 *velocity) {
             }
             mHopHitIgnoreTimer = 40;
             SetAnimation(0);
-            SetState(2);
+            SetState(POKEMON_STATE_DECIDE);
             break;
     }
     mToonShaded = (mUpdateFrames & 3) == 0 ? 1 : 0;
@@ -597,7 +597,7 @@ void Pokemon::UpdateState59(Vec3 *velocity) {
                 if (mStateCounter == 0) {
                     SetEffectca(0);
                     SetAnimation(0);
-                    SetState(2);
+                    SetState(POKEMON_STATE_DECIDE);
                 }
             }
             break;
@@ -632,7 +632,7 @@ void Pokemon::UpdateState60(Vec3 *velocity) {
                 if (mStateCounter == 0) {
                     SetEffecte0(0);
                     SetAnimation(0);
-                    SetState(2);
+                    SetState(POKEMON_STATE_DECIDE);
                 }
             }
             break;
@@ -676,7 +676,7 @@ void Pokemon::UpdateState61(Vec3 *velocity) {
                 if (mStateCounter == 0) {
                     SetEffectd7(0);
                     SetAnimation(0);
-                    SetState(2);
+                    SetState(POKEMON_STATE_DECIDE);
                 }
             }
             break;
@@ -709,7 +709,7 @@ void Pokemon::UpdateState63(Vec3 *velocity) {
                 mStateCounter--;
                 if (mStateCounter == 0) {
                     SetEffectc9(0);
-                    SetState(2);
+                    SetState(POKEMON_STATE_DECIDE);
                 }
             }
             break;
@@ -742,7 +742,7 @@ void Pokemon::UpdateOrbitingEffectState(Vec3 *velocity) {
             if (mStateTimer == 0) {
                 StopEffects();
                 mAnim.mFlags &= ~ANIM_FLAG_PAUSED;
-                SetState(2);
+                SetState(POKEMON_STATE_DECIDE);
             } else {
                 s32 angle = mStateExtraValue;
                 s32 sine;

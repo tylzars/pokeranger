@@ -55,7 +55,7 @@ void Pokemon::UpdateHiddenWaitState(Vec3 *velocity) {
                 mHeading = GetTargetHeading();
                 FaceHeading();
                 mFgmHandle[0].Play(46);
-                SetState(15);
+                SetState(POKEMON_STATE_FALL);
             } else if ((mPokemonFlags & 0x80) != 0) {
                 mVelocityY = 0;
                 Vec3 *playerPosition = GetPlayerPosition();
@@ -71,7 +71,7 @@ void Pokemon::UpdateHiddenWaitState(Vec3 *velocity) {
                 mAttackStrength = 0;
                 mHitKind = 2;
                 mFgmHandle[0].Play(46);
-                SetState(15);
+                SetState(POKEMON_STATE_FALL);
             } else {
                 s32 angle = WrapRadians(GetPlayerHeading() + 0x3244);
                 Vec3 targetPoint = *GetPosition();
@@ -84,7 +84,7 @@ void Pokemon::UpdateHiddenWaitState(Vec3 *velocity) {
                 if (noActionTimer < 240) {
                     mNoActionTimer = 240;
                 }
-                SetState(18);
+                SetState(POKEMON_STATE_JUMP_AHEAD);
             }
         } else {
             Vec3 targetPoint = *GetPosition();
@@ -99,7 +99,7 @@ void Pokemon::UpdateHiddenWaitState(Vec3 *velocity) {
             if (noActionTimer < 240) {
                 mNoActionTimer = 240;
             }
-            SetState(18);
+            SetState(POKEMON_STATE_JUMP_AHEAD);
         }
         mPokemonFlags = mPokemonFlags & ~0x20;
         if (GetPosition()->y == 0) {
@@ -111,7 +111,7 @@ void Pokemon::UpdateHiddenWaitState(Vec3 *velocity) {
 
 void Pokemon::UpdateApproachState(Vec3 *velocity) {
     if (IsCharacterHandleValid(&mApproachTarget) == 0 || mApproachCancelled != 0) {
-        SetState(2);
+        SetState(POKEMON_STATE_DECIDE);
         return;
     }
     switch (mStep) {
@@ -156,13 +156,13 @@ void Pokemon::UpdateApproachState(Vec3 *velocity) {
                 SetTouchable(0);
                 switch (GetWazaKind()) {
                     case 7:
-                        SetState(111);
+                        SetState(POKEMON_STATE_HEAL);
                         break;
                     case 14:
-                        SetState(14);
+                        SetState(POKEMON_STATE_POLYGON_EFFECT);
                         break;
                     default:
-                        SetState(8);
+                        SetState(POKEMON_STATE_RECORD_EFFECT);
                         break;
                 }
             }
@@ -541,7 +541,7 @@ void Pokemon::UpdateForcedLeaveState(Vec3 *velocity) {
         case 100:
             mForcedLeaveFinished = 1;
             mCharacterFlags = mCharacterFlags & ~0x10;
-            SetState(115);
+            SetState(POKEMON_STATE_OUT_OF_PLAY);
             if (mRemoveAfterLeave != 0) {
                 RemoveFromPlay();
             }
@@ -610,7 +610,7 @@ void Pokemon::UpdateSpinState(Vec3 *velocity) {
             if (mStateTimer == 0) {
                 if (mGrown == 0) {
                     mLineHitReaction = 0;
-                    SetState(2);
+                    SetState(POKEMON_STATE_DECIDE);
                 }
             }
             break;
@@ -719,7 +719,7 @@ void Pokemon::UpdateLeaveState(Vec3 *velocity) {
             mCharacterFlags = mCharacterFlags & ~0x10;
             mCanHide = 0;
             mPokemonFlags = mPokemonFlags & ~0x400;
-            SetState(115);
+            SetState(POKEMON_STATE_OUT_OF_PLAY);
             break;
     }
 }

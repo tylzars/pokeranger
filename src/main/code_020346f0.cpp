@@ -61,7 +61,7 @@ void Pokemon::UpdateFlyAwayState(Vec3 *velocity) {
             mShadow.mHidden = 1;
             SetCollisionEnabled(0);
             mCharacterFlags &= ~0x10;
-            SetState(115);
+            SetState(POKEMON_STATE_OUT_OF_PLAY);
             break;
         }
     }
@@ -107,7 +107,7 @@ void Pokemon::UpdateWarpState(Vec3 *velocity) {
         case 2:
             if (IsAnimEnding(&mAnim, mData)) {
                 SetAnimation(0);
-                SetState(4);
+                SetState(POKEMON_STATE_GROUND_REST);
             }
             break;
     }
@@ -160,7 +160,7 @@ void Pokemon::UpdateCarryAwayState(Vec3 *velocity) {
             if (AdvanceMove(velocity, 0x600) || !IsInView()) {
                 ((Pokemon *) mOtherObject.GetCharacter())->EndStateHold(this);
                 mCharacterFlags &= ~0x10;
-                SetState(115);
+                SetState(POKEMON_STATE_OUT_OF_PLAY);
             } else {
                 position.x = GetPosition()->x;
                 position.y = GetPosition()->y - 0x2000;
@@ -208,7 +208,7 @@ void Pokemon::UpdateDeliverState(Vec3 *velocity) {
             if (AdvanceMove(velocity, 0x600) || !IsInView()) {
                 ((Pokemon *) mOtherObject.GetCharacter())->EndStateHoldAndRemove(this);
                 mCharacterFlags &= ~0x10;
-                SetState(115);
+                SetState(POKEMON_STATE_OUT_OF_PLAY);
             }
             break;
     }
@@ -253,7 +253,7 @@ void Pokemon::UpdateChaseLineTailState(Vec3 *velocity) {
             AdvanceMove(velocity, GetRunSpeed());
             FaceHeading();
             if (mStateTimer == 0) {
-                SetState(2);
+                SetState(POKEMON_STATE_DECIDE);
             }
             break;
     }
@@ -282,7 +282,7 @@ void Pokemon::UpdateCirclePointState(Vec3 *velocity) {
             AdvanceMove(velocity, GetRunSpeed());
             FaceHeading();
             if (mStateTimer == 0) {
-                SetState(2);
+                SetState(POKEMON_STATE_DECIDE);
             }
             break;
         case 2:
@@ -343,7 +343,7 @@ void Pokemon::UpdateState106(Vec3 *velocity) {
                 mStateCounter = mStateCounter - 1;
                 if (mStateCounter <= 0) {
                     SetAnimation(0);
-                    SetState(2);
+                    SetState(POKEMON_STATE_DECIDE);
                 }
             }
             break;
@@ -364,7 +364,7 @@ void Pokemon::UpdateState107(Vec3 *velocity) {
                 mStateCounter = mStateCounter - 1;
                 if (mStateCounter <= 0) {
                     SetAnimation(0);
-                    SetState(2);
+                    SetState(POKEMON_STATE_DECIDE);
                 }
             }
             break;
@@ -482,7 +482,7 @@ void Pokemon::UpdateCenterEffectState(Vec3 *velocity) {
             velocity->y = velocity->y + 0x800;
             AddHeadingStep(velocity, speed, mHeading);
             if (HasRisenOutOfView(this)) {
-                if (mState == 109) {
+                if (mState == POKEMON_STATE_ASSIST_CENTER_EFFECT) {
                     gModeMgr->func_v79(0);
                     Map *map = gMapMgr->mCurrentMap;
                     if (map) {
@@ -491,7 +491,7 @@ void Pokemon::UpdateCenterEffectState(Vec3 *velocity) {
                         }
                     }
                 }
-                SetState(2);
+                SetState(POKEMON_STATE_DECIDE);
             }
             break;
     }

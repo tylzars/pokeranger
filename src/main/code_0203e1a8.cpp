@@ -25,185 +25,185 @@ void Pokemon::UpdateCurrentState() {
         if (UpdateBeforeState(this) == 0) {
             SetVec(&velocity, 0, 0, 0);
             switch (mState) {
-                case 0:
+                case POKEMON_STATE_INITIAL:
                     SetupInitialState(this);
                     break;
-                case 1:
+                case POKEMON_STATE_STEERED:
                     UpdateSteeredState(this, &velocity);
                     break;
-                case 2:
+                case POKEMON_STATE_DECIDE:
                     UpdateDecideState(this);
                     break;
-                case 3:
+                case POKEMON_STATE_MOVE:
                     if (!TryReact(0)) {
                         AdvanceMoveState(&velocity);
                     }
                     break;
-                case 4:
+                case POKEMON_STATE_GROUND_REST:
                     if (!TryReact(1)) {
                         UpdateGroundRestState(&velocity);
                     }
                     break;
-                case 5:
+                case POKEMON_STATE_AIR_REST:
                     if (!TryReact(1)) {
                         UpdateAirRestState(&velocity);
                     }
                     break;
-                case 7:
+                case POKEMON_STATE_UNREACTING_AIR_REST:
                     UpdateAirRestState(&velocity);
                     break;
-                case 6:
+                case POKEMON_STATE_UNREACTING_GROUND_REST:
                     UpdateGroundRestState(&velocity);
                     break;
-                case 8:
-                case 9:
+                case POKEMON_STATE_RECORD_EFFECT:
+                case POKEMON_STATE_KEPT_RECORD_EFFECT:
                     UpdateRecordEffectState(&velocity);
                     break;
-                case 10:
+                case POKEMON_STATE_TURN_TO_FOCUS:
                     UpdateTurnToFocusState(&velocity);
                     break;
-                case 11:
+                case POKEMON_STATE_MOVE_ATTACK:
                     AdvanceMoveState(&velocity);
                     break;
-                case 12:
-                case 13:
+                case POKEMON_STATE_SMOKE_EFFECT:
+                case POKEMON_STATE_WEIGHTED_SMOKE_EFFECT:
                     UpdateRecordEffectState(&velocity);
                     break;
-                case 15:
+                case POKEMON_STATE_FALL:
                     UpdateFallState(&velocity);
                     break;
                 case 16:
-                case 17:
-                case 18:
+                case POKEMON_STATE_JUMP:
+                case POKEMON_STATE_JUMP_AHEAD:
                     UpdateJumpState(&velocity);
                     break;
-                case 19:
+                case POKEMON_STATE_PEEK_OUT:
                     UpdatePeekOutState(&velocity);
                     break;
-                case 20:
+                case POKEMON_STATE_PEEK_DELAY:
                     UpdatePeekDelayState(&velocity);
                     break;
-                case 21:
+                case POKEMON_STATE_HIDDEN_WAIT:
                     UpdateHiddenWaitState(&velocity);
                     break;
-                case 22:
+                case POKEMON_STATE_CHASE:
                     UpdateChaseState(&velocity);
                     break;
-                case 23:
+                case POKEMON_STATE_RUN_TO_TARGET:
                     UpdateRunToTargetState(&velocity);
                     break;
-                case 24:
+                case POKEMON_STATE_RUN_PAST:
                     UpdateRunPastState(&velocity);
                     break;
-                case 25:
+                case POKEMON_STATE_RETREAT:
                     UpdateRetreatState(&velocity);
                     break;
-                case 26:
+                case POKEMON_STATE_RUN_HALFWAY:
                     UpdateRunHalfwayState(&velocity);
                     break;
-                case 27:
+                case POKEMON_STATE_FADE_MOVE:
                     UpdateFadeMoveState(&velocity);
                     break;
-                case 28:
+                case POKEMON_STATE_REMOVE_FOLLOWER:
                     if (!TryReact(1)) {
                         UpdateState28(&velocity);
                     }
                     break;
-                case 29:
+                case POKEMON_STATE_RETURN_HOME:
                     UpdateReturnHomeState(&velocity);
                     break;
-                case 30:
+                case POKEMON_STATE_FOLLOW_LEADER:
                     UpdateFollowLeaderState(&velocity);
                     break;
-                case 31:
+                case POKEMON_STATE_FADE_OUT:
                     UpdateFadeOutState(&velocity);
                     break;
-                case 32:
+                case POKEMON_STATE_BLOCK_CAPTURE:
                     UpdateState32(&velocity);
                     break;
-                case 33:
+                case POKEMON_STATE_GROW:
                     UpdateGrowState(&velocity);
                     break;
-                case 34:
+                case POKEMON_STATE_ATTACK:
                     UpdateState34(&velocity);
                     break;
-                case 35:
+                case POKEMON_STATE_ACTION_EFFECT:
                     UpdateActionEffectState(&velocity);
                     break;
-                case 36:
+                case POKEMON_STATE_RUN_AHEAD:
                     UpdateRunAheadState(&velocity);
                     break;
-                case 37:
+                case POKEMON_STATE_STREAM_SOUND:
                     UpdateState37(&velocity);
                     break;
-                case 38:
+                case POKEMON_STATE_REACTING_STREAM_SOUND:
                     if (!TryReact(1)) {
                         UpdateState37(&velocity);
                     }
                     break;
-                case 39:
+                case POKEMON_STATE_AHEAD_EFFECT:
                     UpdateState39(&velocity);
                     break;
-                case 14:
+                case POKEMON_STATE_POLYGON_EFFECT:
                     UpdatePolygonEffectState(&velocity);
                     break;
-                case 40:
+                case POKEMON_STATE_SPAWN:
                     UpdateState40(&velocity);
                     break;
-                case 41:
+                case POKEMON_STATE_BECOME_YAKUMONO:
                     UpdateState41(&velocity);
                     break;
                 case 42:
                     UpdateState42(&velocity);
                     break;
-                case 43:
+                case POKEMON_STATE_WARP:
                     UpdateWarpState(&velocity);
                     break;
-                case 44:
+                case POKEMON_STATE_SINK:
                     UpdateSinkState(&velocity);
                     break;
-                case 45:
+                case POKEMON_STATE_EMERGE:
                     UpdateEmergeState(&velocity);
                     break;
-                case 46:
+                case POKEMON_STATE_LEAP_OUT:
                     UpdateLeapOutState(&velocity);
                     break;
-                case 47:
+                case POKEMON_STATE_PULSE_KIRI_ON:
                     UpdatePulseKiriOnState(&velocity);
                     break;
-                case 48:
+                case POKEMON_STATE_PULSE_KIRI_OFF:
                     UpdatePulseKiriOffState(&velocity);
                     break;
-                case 49:
+                case POKEMON_STATE_TURNING_EFFECT:
                     UpdateTurningEffectState(&velocity);
                     break;
-                case 50:
+                case POKEMON_STATE_RANDOM_TARGET_MOVE:
                     if (!TryReact(0)) {
                         AdvanceMoveState(&velocity);
                     }
                     break;
-                case 51:
+                case POKEMON_STATE_LANDING:
                     UpdateLandingState(&velocity);
                     break;
-                case 52:
+                case POKEMON_STATE_SPAWN_PAIR:
                     UpdateSpawnPairState(&velocity);
                     break;
-                case 53:
+                case POKEMON_STATE_CIRCLING:
                     UpdateCirclingState(&velocity);
                     break;
-                case 54:
+                case POKEMON_STATE_HIDDEN_RUN:
                     UpdateHiddenRunState(&velocity);
                     break;
-                case 55:
+                case POKEMON_STATE_TRANSFORM:
                     UpdateTransformState(&velocity);
                     break;
-                case 56:
+                case POKEMON_STATE_OUT_AND_BACK:
                     UpdateOutAndBackState(&velocity);
                     break;
-                case 57:
+                case POKEMON_STATE_HOP_THEN_RUN:
                     UpdateHopThenRunState(&velocity);
                     break;
-                case 58:
+                case POKEMON_STATE_HOP_BACK:
                     UpdateHopBackState(&velocity);
                     break;
                 case 59:
@@ -215,7 +215,7 @@ void Pokemon::UpdateCurrentState() {
                 case 61:
                     UpdateState61(&velocity);
                     break;
-                case 62:
+                case POKEMON_STATE_ORBITING_EFFECT:
                     UpdateOrbitingEffectState(&velocity);
                     break;
                 case 63:
@@ -227,125 +227,125 @@ void Pokemon::UpdateCurrentState() {
                 case 65:
                     UpdateState65(&velocity);
                     break;
-                case 66:
+                case POKEMON_STATE_CONDITION_WAIT:
                     UpdateState66(&velocity);
                     break;
-                case 67:
+                case POKEMON_STATE_FLOAT:
                     UpdateFloatState(&velocity);
                     break;
-                case 68:
+                case POKEMON_STATE_KNOCKBACK:
                     UpdateKnockbackState(&velocity);
                     break;
-                case 69:
+                case POKEMON_STATE_PAUSED:
                     UpdateState69(&velocity);
                     break;
-                case 70:
+                case POKEMON_STATE_PUSH_SPIN:
                     UpdatePushSpinState(&velocity);
                     break;
-                case 71:
+                case POKEMON_STATE_HIT_BOUNCE:
                     UpdateState71(&velocity);
                     break;
                 case 72:
                     UpdateState72(&velocity);
                     break;
-                case 73:
+                case POKEMON_STATE_LOOK_AROUND:
                     UpdateState73(&velocity);
                     break;
-                case 74:
+                case POKEMON_STATE_HELD:
                     UpdateState74(&velocity);
                     break;
-                case 75:
+                case POKEMON_STATE_FOLLOWER_TARGET:
                     UpdateFollowerTargetState(&velocity);
                     break;
-                case 76:
+                case POKEMON_STATE_LAUNCH_PLAYER:
                     UpdateState76(&velocity);
                     break;
-                case 77:
+                case POKEMON_STATE_RUN_TO_PLAYER:
                     UpdateRunToPlayerState(&velocity);
                     break;
-                case 78:
+                case POKEMON_STATE_RISE_AWAY:
                     UpdateRiseAwayState(&velocity);
                     break;
-                case 79:
+                case POKEMON_STATE_JUMP_SPIN:
                     UpdateJumpSpinState(&velocity);
                     break;
-                case 80:
+                case POKEMON_STATE_APPROACH:
                     UpdateApproachState(&velocity);
                     break;
-                case 81:
+                case POKEMON_STATE_FORCED_LEAVE:
                     UpdateForcedLeaveState(&velocity);
                     break;
-                case 82:
+                case POKEMON_STATE_HOP_THEN_REMOVE:
                     UpdateHopState(&velocity);
                     break;
-                case 83:
+                case POKEMON_STATE_RUN_TO_VIEW_EDGE:
                     if (!TryReact(0)) {
                         AdvanceMoveState(&velocity);
                     }
                     break;
-                case 84:
+                case POKEMON_STATE_JUMP_THEN_RUN_OFF:
                     UpdateJumpThenRunOffState(&velocity);
                     break;
-                case 85:
+                case POKEMON_STATE_VIEW_EDGE_GROUND_REST:
                     if (!TryReact(0)) {
                         UpdateGroundRestState(&velocity);
                     }
                     break;
-                case 86:
+                case POKEMON_STATE_VIEW_EDGE_AIR_REST:
                     if (!TryReact(1)) {
                         UpdateAirRestState(&velocity);
                     }
                     break;
-                case 87:
+                case POKEMON_STATE_SHAKE:
                     UpdateShakeState(&velocity);
                     break;
-                case 88:
+                case POKEMON_STATE_DROP_SHAKE:
                     UpdateDropShakeState(&velocity);
                     break;
-                case 89:
-                case 90:
+                case POKEMON_STATE_SPIN:
+                case POKEMON_STATE_HIT_SPIN:
                     UpdateSpinState(&velocity);
                     break;
-                case 91:
+                case POKEMON_STATE_LEAVE:
                     UpdateLeaveState(&velocity);
                     break;
-                case 92:
+                case POKEMON_STATE_CAPTURED:
                     UpdateCapturedState(&velocity);
                     break;
-                case 93:
+                case POKEMON_STATE_SHRINK_RING:
                     UpdateShrinkRingState(&velocity);
                     break;
-                case 94:
+                case POKEMON_STATE_NEW_SPECIES:
                     UpdateNewSpeciesState(&velocity);
                     break;
-                case 95:
+                case POKEMON_STATE_RANDOM_EFFECT:
                     UpdateRandomEffectState(&velocity);
                     break;
-                case 96:
+                case POKEMON_STATE_START_EFFECT_SERIES:
                     UpdateStartEffectSeriesState(&velocity);
                     break;
-                case 97:
+                case POKEMON_STATE_SPAWN_FLANKS:
                     UpdateSpawnFlanksState(&velocity);
                     break;
-                case 98:
+                case POKEMON_STATE_AIMED_EFFECT:
                     UpdateAimedEffectState(&velocity);
                     break;
-                case 100:
+                case POKEMON_STATE_FLY_AWAY:
                     UpdateFlyAwayState(&velocity);
                     break;
-                case 101:
+                case POKEMON_STATE_MOVE_TO_POINT:
                     AdvanceMoveState(&velocity);
                     break;
-                case 102:
+                case POKEMON_STATE_CARRY_AWAY:
                     UpdateCarryAwayState(&velocity);
                     break;
-                case 103:
+                case POKEMON_STATE_DELIVER:
                     UpdateDeliverState(&velocity);
                     break;
-                case 104:
+                case POKEMON_STATE_CHASE_LINE_TAIL:
                     UpdateChaseLineTailState(&velocity);
                     break;
-                case 105:
+                case POKEMON_STATE_CIRCLE_POINT:
                     UpdateCirclePointState(&velocity);
                     break;
                 case 106:
@@ -354,27 +354,27 @@ void Pokemon::UpdateCurrentState() {
                 case 107:
                     UpdateState107(&velocity);
                     break;
-                case 108:
+                case POKEMON_STATE_ATTACK_ANIM_HOLD:
                     UpdateState108(&velocity);
                     break;
-                case 109:
-                case 110:
+                case POKEMON_STATE_ASSIST_CENTER_EFFECT:
+                case POKEMON_STATE_LEAVE_CENTER_EFFECT:
                     UpdateCenterEffectState(&velocity);
                     break;
-                case 111:
+                case POKEMON_STATE_HEAL:
                     UpdateHealState(&velocity);
                     break;
-                case 112:
+                case POKEMON_STATE_HP_TO_LINE_TYPE:
                     UpdateHpToLineTypeState(&velocity);
                     break;
-                case 113:
+                case POKEMON_STATE_HOLD_OTHERS:
                     UpdateHoldOthersState(&velocity);
                     break;
-                case 114:
+                case POKEMON_STATE_ANIM_THEN_REST:
                     UpdateAnimThenRestState(&velocity);
                     break;
                 case 99:
-                case 115:
+                case POKEMON_STATE_OUT_OF_PLAY:
                     break;
             }
             s32 z = velocity.z;

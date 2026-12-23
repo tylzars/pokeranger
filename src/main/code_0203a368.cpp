@@ -21,14 +21,14 @@ u16 Pokemon::AdvanceWalkMove(Vec3 *move, s32 speed) {
         }
         mMoveStarting = FALSE;
         switch (mState) {
-            case 11:
+            case POKEMON_STATE_MOVE_ATTACK:
                 SetState11Animation();
                 break;
-            case 22:
-            case 24:
-            case 25:
-            case 29:
-            case 56:
+            case POKEMON_STATE_CHASE:
+            case POKEMON_STATE_RUN_PAST:
+            case POKEMON_STATE_RETREAT:
+            case POKEMON_STATE_RETURN_HOME:
+            case POKEMON_STATE_OUT_AND_BACK:
                 break;
             default:
                 switch (mMoveKind) {
@@ -50,7 +50,7 @@ u16 Pokemon::AdvanceWalkMove(Vec3 *move, s32 speed) {
         mRetargetTimer = 60;
     }
     if (IsAnimEnding(&mAnim, mData)) {
-        if (mState == 11) {
+        if (mState == POKEMON_STATE_MOVE_ATTACK) {
             SetState11Animation();
             mMoveEffectFrames = 0;
         }

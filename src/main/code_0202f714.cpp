@@ -87,7 +87,7 @@ void Pokemon::UpdateJumpSpinState(Vec3 *velocity) {
                 SetFacing(facing);
             } else {
                 SetCharacterHandle(&mOtherObject, NULL);
-                SetState(2);
+                SetState(POKEMON_STATE_DECIDE);
             }
             break;
     }
@@ -119,7 +119,7 @@ void Pokemon::UpdateState76(Vec3 *velocity) {
                 if (timer < 240) {
                     mNoActionTimer = 240;
                 }
-                SetState(2);
+                SetState(POKEMON_STATE_DECIDE);
             }
             break;
         case 2:
@@ -152,7 +152,7 @@ void Pokemon::UpdateState76(Vec3 *velocity) {
                         if (timer < 240) {
                             mNoActionTimer = 240;
                         }
-                        SetState(6);
+                        SetState(POKEMON_STATE_UNREACTING_GROUND_REST);
                         break;
                 }
             }
@@ -182,7 +182,7 @@ void Pokemon::UpdateRunToPlayerState(Vec3 *velocity) {
             mTarget.z = playerPosition->z;
             AdvanceMove(velocity, GetRunSpeed());
             if (GetPlayerDistance() > GetFarDistance() || mStateTimer == 0) {
-                SetState(2);
+                SetState(POKEMON_STATE_DECIDE);
             }
             break;
     }
@@ -197,7 +197,7 @@ void Pokemon::UpdateRiseAwayState(Vec3 *velocity) {
     if (HasRisenOutOfView(this) != 0) {
         mHitKind = 0;
         mCharacterFlags &= ~0x10;
-        SetState(115);
+        SetState(POKEMON_STATE_OUT_OF_PLAY);
         if (IsCharacterHandleValid(&mOtherObject) != 0) {
             released = (Pokemon *) mOtherObject.GetCharacter();
             released->RequestSpawnMapChange(GetSpawnId());
@@ -251,7 +251,7 @@ void Pokemon::UpdatePeekOutState(Vec3 *velocity) {
                     mNoActionTimer = 180;
                 }
                 SetAnimation(0);
-                SetState(2);
+                SetState(POKEMON_STATE_DECIDE);
             }
             break;
     }
@@ -265,7 +265,7 @@ void Pokemon::UpdatePeekDelayState(Vec3 *velocity) {
             break;
         case 1:
             if (mStateTimer == 0) {
-                SetState(19);
+                SetState(POKEMON_STATE_PEEK_OUT);
             }
             break;
     }
@@ -286,7 +286,7 @@ void Pokemon::UpdateSinkState(Vec3 *velocity) {
                 SetPositionCoords(GetPosition()->x, 0, GetPosition()->z);
                 mHidden = 1;
                 mDrawFlags &= ~2;
-                SetState(3);
+                SetState(POKEMON_STATE_MOVE);
             } else {
                 mHidden = 0;
                 mClipHeight = -GetPosition()->y >> 9;
@@ -327,7 +327,7 @@ void Pokemon::UpdateEmergeState(Vec3 *velocity) {
                     velocity->y = -GetPosition()->y;
                     SetCollisionEnabled(1);
                     SpawnEffectPairBelow();
-                    SetState(3);
+                    SetState(POKEMON_STATE_MOVE);
                 }
             }
             break;
@@ -447,7 +447,7 @@ void Pokemon::UpdateLeapOutState(Vec3 *velocity) {
             if (timer < 240) {
                 mNoActionTimer = 240;
             }
-            SetState(2);
+            SetState(POKEMON_STATE_DECIDE);
             break;
     }
 }
@@ -487,7 +487,7 @@ void Pokemon::UpdateFadeMoveState(Vec3 *velocity) {
                     mNoActionTimer = 300;
                 }
                 SetCollisionEnabled(1);
-                SetState(2);
+                SetState(POKEMON_STATE_DECIDE);
             }
             break;
     }

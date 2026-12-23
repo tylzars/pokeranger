@@ -42,7 +42,7 @@ void Pokemon::UpdateRunHalfwayState(Vec3 *step) {
             break;
         case 2:
             if (AdvanceMove(step, GetRunSpeed()) != 0) {
-                SetState(2);
+                SetState(POKEMON_STATE_DECIDE);
             }
             break;
     }

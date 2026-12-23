@@ -7,9 +7,9 @@
 void Pokemon::StartHopHitState(s32 hitValue) {
     SpawnSizedEffectfb();
     if (hitValue > 10) {
-        SetState(57);
+        SetState(POKEMON_STATE_HOP_THEN_RUN);
     } else {
-        SetState(58);
+        SetState(POKEMON_STATE_HOP_BACK);
     }
 }
 

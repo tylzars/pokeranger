@@ -299,7 +299,7 @@ void Pokemon::UpdateClipAndShadow(int onClipTerrain) {
         mDrawFlags &= ~2;
         mDrawFlags &= ~1;
         u32 state = mState;
-        if (state == 43 || state == 52 || state == 54) {
+        if (state == POKEMON_STATE_WARP || state == POKEMON_STATE_SPAWN_PAIR || state == POKEMON_STATE_HIDDEN_RUN) {
             mShadow.mHidden = 1;
         } else {
             mShadow.mHidden = 0;

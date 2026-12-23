@@ -215,7 +215,7 @@ void PickMoveTarget(Pokemon *pokemon) {
     Vec3 aheadPos;
     Vec3 target;
     s32 useOffView;
-    if (pokemon->GetNoInKind() == 0xd4 && pokemon->mKind == 2 && pokemon->mState == 11) {
+    if (pokemon->GetNoInKind() == 0xd4 && pokemon->mKind == 2 && pokemon->mState == POKEMON_STATE_MOVE_ATTACK) {
         target = GetPointPastFocus(pokemon);
     } else {
         pokemon->GetMoveDistanceRange(&minDistance, &maxDistance);
@@ -408,7 +408,7 @@ BOOL ShouldLeaveMap(Pokemon *pokemon) {
 
 BOOL IsNotInHiddenWait(Pokemon *pokemon) {
     switch (pokemon->mState) {
-        case 21:
+        case POKEMON_STATE_HIDDEN_WAIT:
             return FALSE;
     }
     return TRUE;

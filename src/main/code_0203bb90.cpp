@@ -11,7 +11,7 @@
 u16 Pokemon::PickKind2IdleState() {
     u32 chance = GetIdleActionChance();
     u32 noActionTimer = mNoActionTimer;
-    if (mState == 0) {
+    if (mState == POKEMON_STATE_INITIAL) {
         chance = 100;
         noActionTimer = 0;
     } else if (mAccessMap->IsCaptureActive() == 0) {
@@ -48,100 +48,100 @@ u16 Pokemon::PickKind2IdleState() {
         }
         if (chance > MapRandomBelow(100)) {
             if (GetIdleAction() == 22) {
-                return 11;
+                return POKEMON_STATE_MOVE_ATTACK;
             }
             if (IsInView() != 0) {
                 switch (GetIdleAction()) {
                     case 1:
                         if (IsFullyInView(this) != 0) {
                             mRepeatsEffect = TRUE;
-                            return 8;
+                            return POKEMON_STATE_RECORD_EFFECT;
                         }
                         break;
                     case 2:
                         if (IsFullyInView(this) != 0 && IsHeadingOutOfView(this) == 0) {
                             mRepeatsEffect = TRUE;
-                            return 8;
+                            return POKEMON_STATE_RECORD_EFFECT;
                         }
                         break;
                     case 3:
                         if (IsFullyInView(this) != 0 && IsHeadingOutOfView(this) == 0) {
                             mRepeatsEffect = TRUE;
-                            return 8;
+                            return POKEMON_STATE_RECORD_EFFECT;
                         }
-                        return 10;
+                        return POKEMON_STATE_TURN_TO_FOCUS;
                     case 7:
                         if (IsFullyInView(this) != 0) {
-                            return 12;
+                            return POKEMON_STATE_SMOKE_EFFECT;
                         }
                         break;
                     case 23:
                         if (IsFullyInView(this) != 0) {
-                            return 13;
+                            return POKEMON_STATE_WEIGHTED_SMOKE_EFFECT;
                         }
                         break;
                     case 11:
                         if (IsFullyInView(this) != 0) {
-                            return 32;
+                            return POKEMON_STATE_BLOCK_CAPTURE;
                         }
                         break;
                     case 6:
-                        return 51;
+                        return POKEMON_STATE_LANDING;
                     case 15:
                         if (mHiddenInObject == 0 && IsFullyInView(this) != 0) {
-                            return 52;
+                            return POKEMON_STATE_SPAWN_PAIR;
                         }
                         break;
                     case 16:
                         if (IsFullyInView(this) != 0) {
-                            return 53;
+                            return POKEMON_STATE_CIRCLING;
                         }
                         break;
                     case 17:
                         if (IsFullyInView(this) != 0) {
-                            return 54;
+                            return POKEMON_STATE_HIDDEN_RUN;
                         }
                         break;
                     case 14:
                         return PickOtherAsTarget();
                     case 18:
                         if (IsFullyInView(this) != 0) {
-                            return 34;
+                            return POKEMON_STATE_ATTACK;
                         }
                         break;
                     case 12:
                         if (IsFullyInView(this) != 0) {
-                            return 37;
+                            return POKEMON_STATE_STREAM_SOUND;
                         }
                         break;
                     case 13:
                         if (IsFullyInView(this) != 0) {
-                            return 38;
+                            return POKEMON_STATE_REACTING_STREAM_SOUND;
                         }
                         break;
                     case 5:
                         if (IsFullyInView(this) != 0) {
-                            return 19;
+                            return POKEMON_STATE_PEEK_OUT;
                         }
                         break;
                     case 21:
                         if (IsFullyInView(this) != 0) {
-                            return 87;
+                            return POKEMON_STATE_SHAKE;
                         }
                         break;
                     case 9:
                         if (mActionEffectTimer == 0 && IsFullyInView(this) != 0) {
-                            return 35;
+                            return POKEMON_STATE_ACTION_EFFECT;
                         }
                         break;
                     case 20:
                         if (IsFullyInView(this) != 0) {
-                            return 39;
+                            return POKEMON_STATE_AHEAD_EFFECT;
                         }
                         break;
                     case 24:
                         if (IsFullyInView(this) != 0) {
-                            return 43;
+                            return POKEMON_STATE_WARP;
                         }
                         break;
                     case 25:
@@ -160,17 +160,17 @@ u16 Pokemon::PickKind2IdleState() {
                             mTarget.x = pointX;
                             mTarget.y = pointY;
                             mTarget.z = pointZ;
-                            return 14;
+                            return POKEMON_STATE_POLYGON_EFFECT;
                         }
                         break;
                     case 28:
                         if (IsFullyInView(this) != 0) {
-                            return 105;
+                            return POKEMON_STATE_CIRCLE_POINT;
                         }
                         break;
                     case 29:
                         if (mFlying == 0 && IsFullyInView(this) != 0) {
-                            return 88;
+                            return POKEMON_STATE_DROP_SHAKE;
                         }
                         break;
                 }

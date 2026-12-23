@@ -135,7 +135,8 @@ void Pokemon::UpdateRecordEffectState(Vec3 *move) {
                             } else {
                                 SetAnimation(0);
                             }
-                            if (mState != 9 && mState != 13) {
+                            if (mState != POKEMON_STATE_KEPT_RECORD_EFFECT &&
+                                mState != POKEMON_STATE_WEIGHTED_SMOKE_EFFECT) {
                                 StopRecordEffect();
                             }
                             if (mKind == 0) {
@@ -179,11 +180,11 @@ void Pokemon::UpdateRecordEffectState(Vec3 *move) {
                             value = MapRandomBelow(2) != 0 ? 0x1922 : -0x1922;
                             mHeading = WrapRadians(value + mHeading);
                             FaceHeading();
-                            SetState(8);
+                            SetState(POKEMON_STATE_RECORD_EFFECT);
                             break;
                         }
                     }
-                    SetState(2);
+                    SetState(POKEMON_STATE_DECIDE);
                 }
             } else if (mKind == 2 && GetAnimation() == 3 && mRecord->mAttackParams->mEffectId == 4) {
                 const Vec3 &backward = GetAngleVector(WrapRadians(mEffectHeading + 0x3244));

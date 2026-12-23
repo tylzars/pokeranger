@@ -24,13 +24,13 @@ void Pokemon::SetKind0IdleState() {
     if (mNoActionTimer == 0) {
         state = PickKind0IdleState();
         if (state == 0) {
-            state = 3;
+            state = POKEMON_STATE_MOVE;
         }
     } else {
-        state = 3;
+        state = POKEMON_STATE_MOVE;
     }
-    if ((mMoveKind == 32 || mMoveKind == 35) && state == 3) {
-        state = 4;
+    if ((mMoveKind == 32 || mMoveKind == 35) && state == POKEMON_STATE_MOVE) {
+        state = POKEMON_STATE_GROUND_REST;
     }
     SetState(state);
 }
@@ -56,11 +56,11 @@ int Pokemon::PickKind0IdleState() {
                 return PickOtherAsTarget();
             case 9:
                 if (mActionEffectTimer == 0) {
-                    return 35;
+                    return POKEMON_STATE_ACTION_EFFECT;
                 }
                 break;
             case 11:
-                return 32;
+                return POKEMON_STATE_BLOCK_CAPTURE;
             case 10: {
                 s32 distance = GetPlayerDistance();
                 if (distance < GetFarDistance()) {
@@ -68,18 +68,18 @@ int Pokemon::PickKind0IdleState() {
                         distance = GetHomeDistance();
                         if (distance > 0x2000) {
                             if (distance < GetFarDistance()) {
-                                return 40;
+                                return POKEMON_STATE_SPAWN;
                             }
                         }
                     }
                 }
             } break;
             case 18:
-                return 34;
+                return POKEMON_STATE_ATTACK;
             case 12:
-                return 37;
+                return POKEMON_STATE_STREAM_SOUND;
             case 13:
-                return 38;
+                return POKEMON_STATE_REACTING_STREAM_SOUND;
             case 4: {
                 s32 distance = GetHomeDistance();
                 if (distance > GetNearDistance()) {
@@ -89,28 +89,28 @@ int Pokemon::PickKind0IdleState() {
                     mTarget.z = home->z;
                     mTargetSet = TRUE;
                     mRunning = TRUE;
-                    return 3;
+                    return POKEMON_STATE_MOVE;
                 }
             } break;
             case 5:
-                return 19;
+                return POKEMON_STATE_PEEK_OUT;
             case 1:
-                return 8;
+                return POKEMON_STATE_RECORD_EFFECT;
             case 7:
-                return 12;
+                return POKEMON_STATE_SMOKE_EFFECT;
             case 6:
-                return 51;
+                return POKEMON_STATE_LANDING;
             case 15:
                 if (mHiddenInObject == 0) {
-                    return 52;
+                    return POKEMON_STATE_SPAWN_PAIR;
                 }
                 break;
             case 16:
-                return 53;
+                return POKEMON_STATE_CIRCLING;
             case 17:
-                return 54;
+                return POKEMON_STATE_HIDDEN_RUN;
             case 24:
-                return 43;
+                return POKEMON_STATE_WARP;
         }
     }
     targetChance = GetRandomTargetChance();
@@ -127,7 +127,7 @@ int Pokemon::PickKind0IdleState() {
     }
     if (mRecord->mYakumonoId != 0) {
         if (MapRandomBelow(100) < chance) {
-            return 41;
+            return POKEMON_STATE_BECOME_YAKUMONO;
         }
     }
     UpdateGroupLeadership();
@@ -168,9 +168,9 @@ BOOL Pokemon::TryKind1Follow(int turnToPlayer) {
     if (gGameData->mTuningValues.mSteerPokemonByKeys != 0 || mControl != 0 || mScriptThread != 0 ||
         mScriptControl != 0) {
         if (mFlying != 0 || GetPosition()->y <= 0) {
-            if (mState != 1) {
+            if (mState != POKEMON_STATE_STEERED) {
                 ResetActionFields();
-                SetState(1);
+                SetState(POKEMON_STATE_STEERED);
             }
             return TRUE;
         }
@@ -190,8 +190,8 @@ BOOL Pokemon::TryKind1Follow(int turnToPlayer) {
             mAnim.mStepsPerCall = 2;
             mRunning = TRUE;
         }
-        if (mState != 3) {
-            SetState(3);
+        if (mState != POKEMON_STATE_MOVE) {
+            SetState(POKEMON_STATE_MOVE);
             return TRUE;
         }
     } else {
@@ -263,7 +263,7 @@ BOOL Pokemon::TryGroupReaction() {
                 int group = GetNoInKind();
                 if (group == other->GetNoInKind()) {
                     groupCount++;
-                    if (other->mState != 0x34) {
+                    if (other->mState != POKEMON_STATE_SPAWN_PAIR) {
                         notState52Count++;
                         if (IsFullyInView(other) != 0) {
                             inViewCount++;
@@ -278,7 +278,7 @@ BOOL Pokemon::TryGroupReaction() {
                     other->mHiddenInObject != 0) {
                     int ownGroup = GetNoInKind();
                     if (ownGroup == other->GetNoInKind()) {
-                        if (other->mState != 0x34) {
+                        if (other->mState != POKEMON_STATE_SPAWN_PAIR) {
                             other->StartTurnToFocusState();
                         }
                     }
@@ -287,8 +287,8 @@ BOOL Pokemon::TryGroupReaction() {
             StartTurnToFocusState();
             return TRUE;
         }
-        if (groupCount == 0 && mState != 0x34) {
-            SetState(0x34);
+        if (groupCount == 0 && mState != POKEMON_STATE_SPAWN_PAIR) {
+            SetState(POKEMON_STATE_SPAWN_PAIR);
             return TRUE;
         }
     }

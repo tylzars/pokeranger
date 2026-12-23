@@ -78,7 +78,7 @@ void Pokemon::SpawnRecordEffect(EffectHandle *handle, int value, Vec3 *offset, V
             value = 0x18f;
         }
     }
-    if (mState == 13) {
+    if (mState == POKEMON_STATE_WEIGHTED_SMOKE_EFFECT) {
         int row = 0;
         int total = 0;
         int roll = MapRandomBelow(100);
@@ -109,8 +109,8 @@ void Pokemon::SpawnRecordEffect(EffectHandle *handle, int value, Vec3 *offset, V
         SpawnKindFlagEffect(&raisedHandle, this, 0x164, &raisedPos, &velocity, 0xffff);
     }
     switch (mState) {
-        case 12:
-        case 13: {
+        case POKEMON_STATE_SMOKE_EFFECT:
+        case POKEMON_STATE_WEIGHTED_SMOKE_EFFECT: {
             MapWeatherSet *receiver = &mAccessMap->mWeather;
             if (receiver != NULL) {
                 switch (value) {

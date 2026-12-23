@@ -31,24 +31,24 @@ int Pokemon::GetUnreactingRestState() {
         case 23:
         case 24:
         case 0x25:
-            return 7;
+            return POKEMON_STATE_UNREACTING_AIR_REST;
         case 2:
         case 16:
         case 21:
         case 22:
             if (GetPosition()->y > 0) {
-                return 7;
+                return POKEMON_STATE_UNREACTING_AIR_REST;
             }
             break;
     }
-    return 6;
+    return POKEMON_STATE_UNREACTING_GROUND_REST;
 }
 
 int Pokemon::GetRecordEffectState() {
-    if (mState == 8) {
+    if (mState == POKEMON_STATE_RECORD_EFFECT) {
         return 0;
     }
-    if (mState == 9) {
+    if (mState == POKEMON_STATE_KEPT_RECORD_EFFECT) {
         return 0;
     }
     switch (mMoveKind) {
@@ -61,7 +61,7 @@ int Pokemon::GetRecordEffectState() {
     if (GetNoInKind() == 0xcb && GetPosition()->y > 0) {
         return 0;
     }
-    return 8;
+    return POKEMON_STATE_RECORD_EFFECT;
 }
 
 void Pokemon::StartCapturedState() {
@@ -70,7 +70,7 @@ void Pokemon::StartCapturedState() {
     StopRecordEffect();
     StopEffects();
     StopFollowEffectsByOwner(&mAccessMap->mEffectMgr, this);
-    SetState(0x5c);
+    SetState(POKEMON_STATE_CAPTURED);
 }
 
 void Pokemon::StartSpinState() {
@@ -78,7 +78,7 @@ void Pokemon::StartSpinState() {
     mAnim.mStepsPerCall = 1;
     if (TryStartActionState() == 0) {
         StopEffects();
-        SetState(0x59);
+        SetState(POKEMON_STATE_SPIN);
     }
 }
 
@@ -143,16 +143,16 @@ int Pokemon::StartRunToViewEdge() {
     if ((s32) mNoActionTimer < 60) {
         mNoActionTimer = 60;
     }
-    SetState(0x53);
+    SetState(POKEMON_STATE_RUN_TO_VIEW_EDGE);
     return 1;
 }
 
 int Pokemon::PickFollowerTargetState() {
-    if (mState != 0x4b) {
+    if (mState != POKEMON_STATE_FOLLOWER_TARGET) {
         Pokemon *follower = FindNearestFollower();
         if (follower != NULL) {
             SetCharacterHandle(&mOtherObject, follower);
-            return 0x4b;
+            return POKEMON_STATE_FOLLOWER_TARGET;
         }
     }
     return 0;
@@ -202,7 +202,7 @@ void Pokemon::HideInObject(Pokemon *object) {
     } else {
         mCharacterFlags &= 0xfffdffff;
     }
-    SetState(0x34);
+    SetState(POKEMON_STATE_SPAWN_PAIR);
     mStep = 10;
 }
 

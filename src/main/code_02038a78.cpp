@@ -10,7 +10,7 @@ u16 Pokemon::AdvancePlainMove(Vec3 *move, int speed) {
     int distance = GetTargetDistance();
     if (DecrementRetargetTimer()) {
         mMoveStarting = FALSE;
-        if (mState == 25) {
+        if (mState == POKEMON_STATE_RETREAT) {
             mSteersToTarget = FALSE;
         } else {
             SetAnimation(1);

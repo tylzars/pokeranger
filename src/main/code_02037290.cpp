@@ -46,7 +46,7 @@ void Pokemon::UpdateTurnToFocusState(Vec3 *velocity) {
                 difference = -difference;
             }
             if (difference < 0x648) {
-                SetState(8);
+                SetState(POKEMON_STATE_RECORD_EFFECT);
                 break;
             }
             heading = mHeading;
@@ -57,7 +57,7 @@ void Pokemon::UpdateTurnToFocusState(Vec3 *velocity) {
             if (IsAnimEnding(&mAnim, mData)) {
                 mHeading = mTurnHeading;
                 FaceHeading();
-                SetState(8);
+                SetState(POKEMON_STATE_RECORD_EFFECT);
             }
             break;
     }
@@ -93,9 +93,9 @@ void Pokemon::UpdateFallState(Vec3 *velocity) {
                     mTarget.y = playerPosition->y;
                     mTarget.z = playerPosition->z;
                     mTargetSet = 1;
-                    SetState(3);
+                    SetState(POKEMON_STATE_MOVE);
                 } else {
-                    SetState(2);
+                    SetState(POKEMON_STATE_DECIDE);
                 }
             }
             break;
@@ -111,7 +111,7 @@ void Pokemon::UpdateJumpState(Vec3 *velocity) {
             PlaySpeciesStreamSound();
             mHeading = GetTargetHeading();
             FaceHeading();
-            if (mState == 16 || mState == 18) {
+            if (mState == 16 || mState == POKEMON_STATE_JUMP_AHEAD) {
                 if (mState == 16) {
                     mVelocityY = 0;
                 } else {
@@ -134,11 +134,11 @@ void Pokemon::UpdateJumpState(Vec3 *velocity) {
                 velocity->y = -GetPosition()->y;
                 SetCollisionEnabled(1);
                 mUsesFlyingCollision = 0;
-                if (mState == 18) {
+                if (mState == POKEMON_STATE_JUMP_AHEAD) {
                     mTurnHeading = GetPlayerHeading();
                     mStep = 2;
                 } else {
-                    SetState(2);
+                    SetState(POKEMON_STATE_DECIDE);
                 }
             }
             break;
@@ -150,7 +150,7 @@ void Pokemon::UpdateJumpState(Vec3 *velocity) {
                 difference = -difference;
             }
             if (difference < 0x648) {
-                SetState(2);
+                SetState(POKEMON_STATE_DECIDE);
             }
             break;
     }

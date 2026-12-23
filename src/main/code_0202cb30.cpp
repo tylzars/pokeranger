@@ -194,7 +194,7 @@ Pokemon::Pokemon(PokemonSpawnParams *spawn, Map *map)
     self->mOtherObject.mCharacter = NULL;
     self->mPolygonEffect.mEffect = 0;
     self->mPolygonEffect.mId = 0;
-    self->mState = 0;
+    self->mState = POKEMON_STATE_INITIAL;
     self->mStep = 0;
     self->mStateTimer = 0;
     self->mStateCounter = 0;

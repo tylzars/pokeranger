@@ -89,7 +89,7 @@ void Pokemon::UpdateReturnHomeState(Vec3 *velocity) {
                 ResetMoveState();
                 mStep = 1;
             } else {
-                SetState(25);
+                SetState(POKEMON_STATE_RETREAT);
             }
             break;
         case 1:
@@ -131,7 +131,7 @@ void Pokemon::UpdateReturnHomeState(Vec3 *velocity) {
             }
             if (result < 0x648) {
                 mSmoothTurnTimer = 60;
-                SetState(2);
+                SetState(POKEMON_STATE_DECIDE);
             }
             break;
         case 10:
@@ -191,7 +191,7 @@ void Pokemon::UpdateFollowLeaderState(Vec3 *velocity) {
                 }
             } else {
                 SetCharacterHandle(&mOtherObject, NULL);
-                SetState(3);
+                SetState(POKEMON_STATE_MOVE);
             }
             break;
         case 2:
@@ -209,13 +209,13 @@ void Pokemon::UpdateFollowLeaderState(Vec3 *velocity) {
                     mStep = 1;
                     if (GetIdleAction() == 9 && mActionEffectTimer == 0) {
                         if (((Pokemon *) mOtherObject.GetCharacter())->mActionEffectTimer != 0) {
-                            SetState(35);
+                            SetState(POKEMON_STATE_ACTION_EFFECT);
                         }
                     }
                 }
             } else {
                 SetCharacterHandle(&mOtherObject, NULL);
-                SetState(4);
+                SetState(POKEMON_STATE_GROUND_REST);
             }
             break;
     }
@@ -308,7 +308,7 @@ void Pokemon::UpdateState28(Vec3 *velocity) {
                     }
                 }
             } else {
-                SetState(2);
+                SetState(POKEMON_STATE_DECIDE);
             }
             break;
         case 2:
