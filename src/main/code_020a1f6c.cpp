@@ -375,8 +375,8 @@ s32 ScriptThread::func_020a23ac(s32) {
         w.z = w.z + 0x6000;
         v.y = 0;
         w.y = 0;
-        func_02002bcc(data_020f1884, q, &v);
-        func_02002bcc(data_020f1884, r, &w);
+        SetWalkControl(data_020f1884, q, &v);
+        SetWalkControl(data_020f1884, r, &w);
         q->mUnk_418 = q->mUnk_418 | 2;
         r->mUnk_418 = r->mUnk_418 | 2;
     }
@@ -405,7 +405,7 @@ s32 ScriptThread::func_020a2268(s32) {
         Vec3 v = *o->vfunc_130();
         v.z = v.z + 0x6000;
         v.y = 0;
-        func_02002bcc(data_020f1884, q, &v);
+        SetWalkControl(data_020f1884, q, &v);
         q->mUnk_418 = q->mUnk_418 | 2;
     }
     return 3;
@@ -447,7 +447,7 @@ s32 ScriptThread::func_020a2084(s32) {
         Vec3 v = *o->vfunc_130();
         v.x = v.x - 0x6000;
         v.y = 0;
-        func_02002bcc(data_020f1884, q, &v);
+        SetWalkControl(data_020f1884, q, &v);
         q->mUnk_418 = q->mUnk_418 | 2;
     }
     return 3;

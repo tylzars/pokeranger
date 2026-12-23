@@ -15,15 +15,15 @@ void RemoveMemberCharacter(Party *party, Unk02003260A *character);
 void RemoveMemberAt(Party *party, u32 index);
 s32 AddPlayerCharacter(Party *party, Unk02003260A *character, s32 index);
 s32 InsertPokemonMember(Party *party, PokemonMemberRecord *source, u16 tag, s32 index);
-s32 func_020176e4(Party *party);
-void func_02017708(Party *party, Unk02003260A *character, s32 enabled);
-void func_0201772c(Party *a, s32 b, s32 c);
-s32 func_02017794(Party *party, Unk02003260A *character);
-s32 func_020177fc(Party *party, u32 index);
+s32 CountRemovableMembers(Party *party);
+void SetCharacterRemovable(Party *party, Unk02003260A *character, s32 enabled);
+void SetMemberRemovable(Party *party, s32 index, s32 removable);
+s32 IsRemovableCharacter(Party *party, Unk02003260A *character);
+s32 IsRemovableMember(Party *party, u32 index);
 s32 func_020178b8(Unk02003260A *a);
-s32 func_020178c4(Party *party);
+s32 CountPokemonTowardLimit(Party *party);
 s32 CountPokemonMembers(Party *party);
-s32 func_02017984(Party *party);
+s32 GetPokemonMemberLimit(Party *party);
 
 struct Unk020f398cC;
 
@@ -183,7 +183,7 @@ struct Party {
 };
 
 s32 func_02017a30(Party *party, u32 index);
-s32 IsPartnerMember(Party *party, u32 index);
+BOOL IsPartnerMember(Party *party, u32 index);
 
 void UpdateFollowSpacing(Party *party);
 void UpdateTrailTargets(Party *party);
@@ -224,22 +224,22 @@ UnkStruct_02007bc4 *SpawnMemberCharacter(PartyMember *member, Unk02040018E *map)
 #include "main/code_02003260.h"
 
 struct Unk02017fd0 {
-    /* 0x00 */ u32 mUnk_00;
-    /* 0x04 */ Unk02003260G mUnk_04;
+    /* 0x00 */ u32 mKind;
+    /* 0x04 */ Unk02003260G mCharacter;
     /* 0x0c */ u16 mUnk_0c;
     /* 0x0e */ u16 mUnk_0e;
     /* 0x10 */ u32 mUnk_10;
-    /* 0x14 */ u32 mUnk_14;
+    /* 0x14 */ u32 mTrailPoint;
     /* 0x18 */ u8 pad_18[4];
-    /* 0x1c */ u8 mUnk_1c;
+    /* 0x1c */ u8 mHasTrailPosition;
     /* 0x1d */ u8 pad_1d[3];
-    /* 0x20 */ u32 mUnk_20;
-    /* 0x24 */ u32 mUnk_24;
-    /* 0x28 */ u32 mUnk_28;
-    /* 0x2c */ u32 mUnk_2c;
+    /* 0x20 */ u32 mTrailHeadDistance;
+    /* 0x24 */ u32 mTrailPosX;
+    /* 0x28 */ u32 mTrailPosY;
+    /* 0x2c */ u32 mTrailPosZ;
     /* 0x30 */ u8 mUnk_30;
-    /* 0x31 */ u8 mUnk_31;
-    /* 0x32 */ u8 mUnk_32;
+    /* 0x31 */ u8 mRecalled;
+    /* 0x32 */ u8 mSnapToHead;
 };
 
 void ResetPartyMember(Unk02017fd0 *member);

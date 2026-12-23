@@ -16,101 +16,101 @@ inline MapFgmHandle::MapFgmHandle() {
     mUnk_1c = 0x7f;
 }
 
-void func_02002d98(CharacterMgr *a, u32 b) {
-    Unk02003260A *q = a->mUnk_08;
+void SetAllWaitControls(CharacterMgr *mgr, u32 flags) {
+    Unk02003260A *characters = mgr->mUnk_08;
     u32 i = 0;
-    s32 c = b & 1;
-    s32 d = b & 2;
-    Unk02003260A *p;
-    for (; i < a->mUnk_04; i++) {
-        p = &q[i];
-        if (p->mUnk_04 != 0) {
-            if (c != 0) {
-                if (p->vfunc_08() == 4) {
+    s32 skipKind4 = flags & 1;
+    s32 skipControlled = flags & 2;
+    Unk02003260A *character;
+    for (; i < mgr->mUnk_04; i++) {
+        character = &characters[i];
+        if (character->mUnk_04 != 0) {
+            if (skipKind4 != 0) {
+                if (character->vfunc_08() == 4) {
                     continue;
                 }
             }
-            if (d != 0) {
-                if (p->mUnk_464 != 0) {
+            if (skipControlled != 0) {
+                if (character->mUnk_464 != NULL) {
                     continue;
                 }
             }
-            func_02002e00(a, p);
+            func_02002e00(mgr, character);
         }
     }
 }
 
-void func_02002d48(CharacterMgr *a, Unk02003260A *b, s32 c, s32 d) {
-    if (b != 0) {
-        func_02002e6c(a, b);
-        b->mUnk_464 = new (data_020f1884) ControlTurn(c, d);
+void SetTurnControl(CharacterMgr *mgr, Unk02003260A *character, s32 heading, s32 turnPerFrame) {
+    if (character != NULL) {
+        func_02002e6c(mgr, character);
+        character->mUnk_464 = new (data_020f1884) ControlTurn(heading, turnPerFrame);
     }
 }
 
-void func_02002cd8(CharacterMgr *a, Unk02003260A *b, Unk02003260A *c, s32 d) {
-    if (b != 0) {
-        func_02002e6c(a, b);
-        b->mUnk_464 = new (data_020f1884) ControlTurnChar(c, d, 0);
+void SetKeepTurnedControl(CharacterMgr *mgr, Unk02003260A *character, Unk02003260A *target, s32 turnPerFrame) {
+    if (character != NULL) {
+        func_02002e6c(mgr, character);
+        character->mUnk_464 = new (data_020f1884) ControlTurnChar(target, turnPerFrame, 0);
     }
 }
 
-void func_02002c68(CharacterMgr *a, Unk02003260A *b, Unk02003260A *c, s32 d) {
-    if (b != 0) {
-        func_02002e6c(a, b);
-        b->mUnk_464 = new (data_020f1884) ControlTurnChar(c, d, 1);
+void SetTurnToCharacterControl(CharacterMgr *mgr, Unk02003260A *character, Unk02003260A *target, s32 turnPerFrame) {
+    if (character != NULL) {
+        func_02002e6c(mgr, character);
+        character->mUnk_464 = new (data_020f1884) ControlTurnChar(target, turnPerFrame, 1);
     }
 }
 
 inline ControlWalk::ControlWalk(Unk020067acB *a, s32 b) : ControlMove(a, b) {}
 
-void func_02002bcc(CharacterMgr *a, Unk02003260A *b, Vec3 *c) {
-    ControlMove *p;
-    if (b != 0) {
-        func_02002e6c(a, b);
-        p = new (data_020f1884) ControlWalk(c, 0x100);
-        b->mUnk_464 = p;
+void SetWalkControl(CharacterMgr *mgr, Unk02003260A *character, Vec3 *goal) {
+    ControlMove *control;
+    if (character != NULL) {
+        func_02002e6c(mgr, character);
+        control = new (data_020f1884) ControlWalk(goal, CONTROL_WALK_ARRIVE_DISTANCE);
+        character->mUnk_464 = control;
     }
 }
 
-void func_02002b94(CharacterMgr *a, Unk02003260A *b, s32 c, s32 d) {
-    Control *p;
-    if (b != 0) {
-        func_02002e6c(a, b);
-        p = new (data_020f1884) ControlWalkPoints(c, d, 0x100);
-        b->mUnk_464 = p;
+void SetWalkPointsControl(CharacterMgr *mgr, Unk02003260A *character, s32 firstPoint, s32 endPoint) {
+    Control *control;
+    if (character != NULL) {
+        func_02002e6c(mgr, character);
+        control = new (data_020f1884) ControlWalkPoints(firstPoint, endPoint, CONTROL_WALK_ARRIVE_DISTANCE);
+        character->mUnk_464 = control;
     }
 }
 
-void func_02002af4(CharacterMgr *a, Unk02003260A *b, Vec3 *c) {
-    ControlRun *p;
-    if (b != 0) {
-        func_02002e6c(a, b);
-        p = new (data_020f1884) ControlRun(c, 0x200, 0);
-        b->mUnk_464 = p;
+void SetRunControl(CharacterMgr *mgr, Unk02003260A *character, Vec3 *goal) {
+    ControlRun *control;
+    if (character != NULL) {
+        func_02002e6c(mgr, character);
+        control = new (data_020f1884) ControlRun(goal, CONTROL_RUN_ARRIVE_DISTANCE, 0);
+        character->mUnk_464 = control;
     }
 }
 
-void func_02002a50(CharacterMgr *a, Unk02003260A *b, Vec3 *c, s32 d) {
-    ControlRun *p;
-    if (b != 0) {
-        func_02002e6c(a, b);
-        p = new (data_020f1884) ControlRun(c, 0x200, d);
-        b->mUnk_464 = p;
+void SetRunSpeedControl(CharacterMgr *mgr, Unk02003260A *character, Vec3 *goal, s32 runSpeed) {
+    ControlRun *control;
+    if (character != NULL) {
+        func_02002e6c(mgr, character);
+        control = new (data_020f1884) ControlRun(goal, CONTROL_RUN_ARRIVE_DISTANCE, runSpeed);
+        character->mUnk_464 = control;
     }
 }
 
-void func_02002a0c(CharacterMgr *a, Unk02003260A *b, s32 c, s32 d) {
-    Control *p;
-    if (b != 0) {
-        func_02002e6c(a, b);
-        p = new (data_020f1884) ControlRunPoints(c, d, 0x1000, 0x200);
-        b->mUnk_464 = p;
+void SetRunPointsControl(CharacterMgr *mgr, Unk02003260A *character, s32 firstPoint, s32 endPoint) {
+    Control *control;
+    if (character != NULL) {
+        func_02002e6c(mgr, character);
+        control = new (data_020f1884) ControlRunPoints(firstPoint, endPoint, 0x1000, CONTROL_RUN_ARRIVE_DISTANCE);
+        character->mUnk_464 = control;
     }
 }
 
-void func_020029a8(CharacterMgr *a, Unk02003260A *b, s32 c, s32 d, s32 e) {
-    if (b != 0) {
-        func_02002e6c(a, b);
-        b->mUnk_464 = new (data_020f1884) ControlRunCurve(c, d, e);
+void SetRunCurveControl(CharacterMgr *mgr, Unk02003260A *character, s32 heading, s32 endHeading, s32 curveDelay) {
+    if (character != NULL) {
+        func_02002e6c(mgr, character);
+        character->mUnk_464 = new (data_020f1884) ControlRunCurve(heading, endHeading, curveDelay);
     }
 }

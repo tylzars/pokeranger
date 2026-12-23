@@ -1299,18 +1299,18 @@ void SetLocalRecordIndex(GameData *game) {
 }
 
 void ResetPartyMember(Unk02017fd0 *member) {
-    member->mUnk_00 = 0;
-    SetCharacterHandle(&member->mUnk_04, 0);
+    member->mKind = 0;
+    SetCharacterHandle(&member->mCharacter, NULL);
     member->mUnk_0c = 0;
     member->mUnk_0e = 0;
     member->mUnk_10 = 0;
-    member->mUnk_14 = 0;
-    member->mUnk_1c = 0;
-    member->mUnk_20 = 0;
-    member->mUnk_24 = member->mUnk_28 = member->mUnk_2c = 0;
-    member->mUnk_30 = 1;
-    member->mUnk_32 = 0;
-    member->mUnk_31 = 0;
+    member->mTrailPoint = 0;
+    member->mHasTrailPosition = FALSE;
+    member->mTrailHeadDistance = 0;
+    member->mTrailPosX = member->mTrailPosY = member->mTrailPosZ = 0;
+    member->mUnk_30 = TRUE;
+    member->mSnapToHead = FALSE;
+    member->mRecalled = FALSE;
 }
 
 UnkStruct_02007bc4 *SpawnMemberCharacter(PartyMember *member, Unk02040018E *map) {
@@ -1546,7 +1546,7 @@ UnkStruct_02007bc4 *GetPlayerCharacter(Party *party) {
     return NULL;
 }
 
-static inline UnkStruct_02007bc4 *func_02017b74_inline(Party *a, u32 b) {
+static inline UnkStruct_02007bc4 *GetMemberCharacterInline(Party *a, u32 b) {
     if (IsCharacterHandleValid((u8 *) &a->mMembers[b] + 4)) {
         return a->mMembers[b].mCharacter.mObject;
     }
@@ -1556,7 +1556,7 @@ static inline UnkStruct_02007bc4 *func_02017b74_inline(Party *a, u32 b) {
 s32 FindMemberIndex(Party *party, Unk02003260A *character) {
     u32 i;
     for (i = 0; i < party->mMemberCount; i++) {
-        if (func_02017b74_inline(party, i) == character) {
+        if (GetMemberCharacterInline(party, i) == character) {
             return i;
         }
     }
@@ -1571,13 +1571,13 @@ void ClampStillFrames(Party *party) {
 
 void Party::AssignMemberIndices() {
     u32 i;
-    s32 changed = 0;
+    BOOL changed = FALSE;
     for (i = 0; i < mMemberCount; i++) {
         UnkStruct_02007bc4 *o = GetMemberCharacter(this, i);
-        if (o != 0) {
+        if (o != NULL) {
             if (i != o->vfunc_18c()) {
                 o->vfunc_190(i);
-                changed = 1;
+                changed = TRUE;
             }
         }
     }
@@ -1586,12 +1586,12 @@ void Party::AssignMemberIndices() {
     }
 }
 
-s32 IsPartnerMember(Party *party, u32 index) {
+BOOL IsPartnerMember(Party *party, u32 index) {
     if (index < party->mMemberCount) {
-        s32 isMatch = 0;
+        BOOL isMatch = FALSE;
         if (party->mMembers[index].mKind == PARTY_MEMBER_POKEMON) {
             if (party->mMembers[index].mCharacterId == 0xff00) {
-                isMatch = 1;
+                isMatch = TRUE;
             }
         }
         return isMatch;
@@ -1601,10 +1601,10 @@ s32 IsPartnerMember(Party *party, u32 index) {
 
 s32 func_02017a30(Party *party, u32 index) {
     if (index < party->mMemberCount) {
-        s32 isMatch = 0;
+        BOOL isMatch = FALSE;
         if (party->mMembers[index].mKind == PARTY_MEMBER_POKEMON) {
             if (party->mMembers[index].mCharacterId == 0xff02) {
-                isMatch = 1;
+                isMatch = TRUE;
             }
         }
         return isMatch;
@@ -1632,7 +1632,7 @@ s32 func_020179d8(Party *party) {
     return -1;
 }
 
-s32 func_02017984(Party *party) {
+s32 GetPokemonMemberLimit(Party *party) {
     GameData *game = gGameData;
     s32 limit = (game->mPlayerRecords + game->mUnk_56e6[party->mPlayerIndex])->mUnk_9ee;
     if (FindPartnerIndex(party) != -1) {
@@ -1655,20 +1655,20 @@ s32 CountPokemonMembers(Party *party) {
     return count;
 }
 
-s32 func_020178c4(Party *party) {
+s32 CountPokemonTowardLimit(Party *party) {
     s32 count = 0;
     u32 i;
     for (i = 0; i < party->mMemberCount; i++) {
         if (party->mMembers[i].mKind == PARTY_MEMBER_POKEMON) {
             u16 tag;
             if (IsCharacterHandleValid((u8 *) &party->mMembers[i] + 4)) {
-                tag = func_02017b74_inline(party, i)->mUnk_478;
+                tag = GetMemberCharacterInline(party, i)->mUnk_478;
             } else {
                 tag = party->mMembers[i].mCharacterId;
             }
             if (tag != 0xff00) {
                 if (IsCharacterHandleValid((u8 *) &party->mMembers[i] + 4)) {
-                    tag = func_02017b74_inline(party, i)->mUnk_478;
+                    tag = GetMemberCharacterInline(party, i)->mUnk_478;
                 } else {
                     tag = party->mMembers[i].mCharacterId;
                 }
@@ -1687,7 +1687,7 @@ s32 func_020178b8(Unk02003260A *a) {
 
 enum Unk020177fcA { Unk020177fcA_0, Unk020177fcA_1 };
 
-static inline Unk020177fcA func_020177fc_inline(Party *a, u32 b, u32 c) {
+static inline Unk020177fcA IsPokemonMemberWithId(Party *a, u32 b, u32 c) {
     Unk020177fcA r = Unk020177fcA_0;
     if (a->mMembers[b].mKind == PARTY_MEMBER_POKEMON && a->mMembers[b].mCharacterId == c) {
         r = Unk020177fcA_1;
@@ -1695,37 +1695,37 @@ static inline Unk020177fcA func_020177fc_inline(Party *a, u32 b, u32 c) {
     return r;
 }
 
-s32 func_020177fc(Party *party, u32 index) {
+s32 IsRemovableMember(Party *party, u32 index) {
     PartyMember *member = &party->mMembers[index];
     s32 kind = member->mKind;
     if (kind == PARTY_MEMBER_POKEMON) {
-        s32 isPartner;
-        s32 isCandidate;
+        BOOL isPartner;
+        BOOL isCandidate;
         UnkStruct_02007bc4 *character;
-        PokemonDataTable *p;
+        PokemonDataTable *pokemonDataTable;
         MemberRecord saved;
-        isPartner = func_020177fc_inline(party, index, 0xff00);
+        isPartner = IsPokemonMemberWithId(party, index, 0xff00);
         if (isPartner) {
-            isCandidate = 0;
+            isCandidate = FALSE;
         } else if (kind == PARTY_MEMBER_POKEMON && party->mMembers[index].mCharacterId == 0xff02) {
-            isCandidate = 0;
+            isCandidate = FALSE;
         } else if (kind == PARTY_MEMBER_POKEMON && party->mMembers[index].mData.mNotRemovable == 0) {
-            isCandidate = 1;
+            isCandidate = TRUE;
         } else {
-            isCandidate = 0;
+            isCandidate = FALSE;
         }
         if (!isCandidate) {
             return FALSE;
         }
         character = GetMemberCharacter(party, index);
         if (character) {
-            p = gPokemonDataTable;
-            if (IsAllowedSpecies(p, character->vfunc_10())) {
+            pokemonDataTable = gPokemonDataTable;
+            if (IsAllowedSpecies(pokemonDataTable, character->vfunc_10())) {
                 return TRUE;
             }
         } else {
             saved = member->mData.mRecord;
-            if (gPokemonDataTable != 0) {
+            if (gPokemonDataTable != NULL) {
                 if (IsAllowedSpecies(gPokemonDataTable, saved.mPokemon.mSpecies)) {
                     return TRUE;
                 }
@@ -1735,60 +1735,60 @@ s32 func_020177fc(Party *party, u32 index) {
     return FALSE;
 }
 
-s32 func_02017794(Party *party, Unk02003260A *character) {
+s32 IsRemovableCharacter(Party *party, Unk02003260A *character) {
     s32 i = FindMemberIndex(party, character);
     if (i != -1) {
-        return func_020177fc(party, i);
+        return IsRemovableMember(party, i);
     }
     if (character->vfunc_08() == 4) {
-        PokemonDataTable *p;
+        PokemonDataTable *pokemonDataTable;
         if (character->mUnk_418 & 0x01000000) {
             return FALSE;
         }
-        p = gPokemonDataTable;
-        if (p != 0) {
-            IsAllowedSpecies(p, character->vfunc_10());
+        pokemonDataTable = gPokemonDataTable;
+        if (pokemonDataTable != NULL) {
+            IsAllowedSpecies(pokemonDataTable, character->vfunc_10());
             return TRUE;
         }
     }
     return TRUE;
 }
 
-void func_0201772c(Party *a, s32 b, s32 c) {
-    if (a->mMembers[b].mKind == PARTY_MEMBER_POKEMON) {
-        s32 f;
-        UnkStruct_02007bc4 *o;
-        UnkStruct_02007bc4 **p;
-        if (c == 0) {
-            f = 1;
+void SetMemberRemovable(Party *party, s32 index, s32 removable) {
+    if (party->mMembers[index].mKind == PARTY_MEMBER_POKEMON) {
+        BOOL isExcluded;
+        UnkStruct_02007bc4 *character;
+        UnkStruct_02007bc4 **handle;
+        if (removable == 0) {
+            isExcluded = TRUE;
         } else {
-            f = 0;
+            isExcluded = FALSE;
         }
-        a->mMembers[b].mData.mNotRemovable = f;
-        p = &a->mMembers[b].mCharacter.mObject;
-        o = IsCharacterHandleValid(p) ? *p : 0;
-        if (o != 0) {
-            if (f) {
-                o->mUnk_418 |= 0x01000000;
+        party->mMembers[index].mData.mNotRemovable = isExcluded;
+        handle = &party->mMembers[index].mCharacter.mObject;
+        character = IsCharacterHandleValid(handle) ? *handle : NULL;
+        if (character != NULL) {
+            if (isExcluded) {
+                character->mUnk_418 |= 0x01000000;
             } else {
-                o->mUnk_418 &= 0xfeffffff;
+                character->mUnk_418 &= 0xfeffffff;
             }
         }
     }
 }
 
-void func_02017708(Party *party, Unk02003260A *character, s32 enabled) {
+void SetCharacterRemovable(Party *party, Unk02003260A *character, s32 enabled) {
     s32 index = FindMemberIndex(party, character);
     if (index != -1) {
-        func_0201772c(party, index, enabled);
+        SetMemberRemovable(party, index, enabled);
     }
 }
 
-s32 func_020176e4(Party *party) {
+s32 CountRemovableMembers(Party *party) {
     s32 count = 0;
     u32 i;
     for (i = 0; i < party->mMemberCount; i++) {
-        if (func_020177fc(party, i)) {
+        if (IsRemovableMember(party, i)) {
             count++;
         }
     }
@@ -1855,8 +1855,8 @@ s32 InsertPokemonMember(Party *party, PokemonMemberRecord *source, u16 tag, s32 
     party->mMembers[index].mData.mRecord.mPokemon.mPlayerIndex = source->mPlayerIndex;
     party->mMembers[index].mData.mRecord.mPokemon.mUnk_2a = source->mUnk_2a;
     party->mMembers[index].mData.mRecord.mPokemon.mUnk_2c = source->mUnk_2c;
-    party->mMembers[index].mData.mRidden = 0;
-    party->mMembers[index].mData.mNotRemovable = 0;
+    party->mMembers[index].mData.mRidden = FALSE;
+    party->mMembers[index].mData.mNotRemovable = FALSE;
     party->mMembers[index].mCharacterId = tag;
     party->mMemberCount++;
     party->AssignMemberIndices();
@@ -1869,10 +1869,10 @@ s32 AddPlayerCharacter(Party *party, Unk02003260A *character, s32 index) {
     s32 i;
     s32 x;
     s32 typeId;
-    MapSpawnMgr *r;
+    MapSpawnMgr *spawnMgr;
     s32 kind = character->vfunc_08();
     if (kind != 1 && kind == 2) {
-        r = character->mUnk_2f8->mUnk_19e4;
+        spawnMgr = character->mUnk_2f8->mUnk_19e4;
         entry.mPlayerKind = 2;
         entry.mRideKind = 0;
         __clear(zeroes, 12);
@@ -1890,7 +1890,7 @@ s32 AddPlayerCharacter(Party *party, Unk02003260A *character, s32 index) {
             x = character->mUnk_55c;
         }
         entry.mIds.mUnk_00s[1] = x;
-        entry.mIds.mSpawnId = func_02058cf0(r, character);
+        entry.mIds.mSpawnId = func_02058cf0(spawnMgr, character);
         entry.mPosition.mVec.x = 0;
         entry.mPosition.mVec.y = 0;
         entry.mPosition.mVec.z = 0;
@@ -1916,7 +1916,7 @@ void RemoveMemberAt(Party *party, u32 index) {
 void RemoveMemberCharacter(Party *party, Unk02003260A *character) {
     u32 i;
     for (i = 0; i < party->mMemberCount; i++) {
-        if (func_02017b74_inline(party, i) == character) {
+        if (GetMemberCharacterInline(party, i) == character) {
             RemoveMemberAt(party, i);
             if (character->vfunc_08() == 2) {
                 character->vfunc_38(-1);
@@ -1934,11 +1934,11 @@ void MoveMemberToIndex(Party *party, Unk02003260A *character, s32 targetIndex) {
         return;
     }
     for (i = 0; i < party->mMemberCount; i++) {
-        if (func_02017b74_inline(party, i) == character) {
+        if (GetMemberCharacterInline(party, i) == character) {
             s32 current;
-            swapped.mCharacter.mObject = 0;
-            swapped.mTrailTarget.mPoint = 0;
-            swapped.mTrailTarget.mHasPosition = 0;
+            swapped.mCharacter.mObject = NULL;
+            swapped.mTrailTarget.mPoint = NULL;
+            swapped.mTrailTarget.mHasPosition = FALSE;
             swapped.mTrailTarget.mHeadDistance = 0;
             swapped.mTrailTarget.mPosition.x = swapped.mTrailTarget.mPosition.y = swapped.mTrailTarget.mPosition.z = 0;
             ResetPartyMember((Unk02017fd0 *) &swapped);
@@ -2876,7 +2876,7 @@ void StartFollowerRunsToPosition(Party *party, s32 paceByDistance) {
                     } else {
                         t = GetVecLengthXZ(&w) / 30;
                     }
-                    func_02002a50(data_020f1884, o, &target, t);
+                    SetRunSpeedControl(data_020f1884, o, &target, t);
                 }
             }
         }
@@ -2885,7 +2885,7 @@ void StartFollowerRunsToPosition(Party *party, s32 paceByDistance) {
             if (party->mMembers[i].mRecalled == 0) {
                 UnkStruct_02007bc4 *o = GetMemberCharacter(party, i);
                 if (o != 0) {
-                    func_02002af4(data_020f1884, o, &target);
+                    SetRunControl(data_020f1884, o, &target);
                 }
             }
         }

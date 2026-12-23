@@ -6,6 +6,9 @@
 #include "main/code_02002708.h"
 #include "main/code_02007818.h"
 
+// How close to its point a walking or running control has to get
+#define CONTROL_WALK_ARRIVE_DISTANCE 0x100
+#define CONTROL_RUN_ARRIVE_DISTANCE 0x200
 struct Unk02003260A;
 struct Unk020067acC;
 class Character;

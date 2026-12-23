@@ -20,119 +20,121 @@
 
 #pragma thumb on
 
-s32 ScriptThread::func_0209f880(s32) {
-    s32 y;
-    PokemonMemberRecord s;
-    Vec3 v1;
-    Vec3 v2;
-    Vec3 v3;
-    Vec3 v4;
-    Vec3 v5;
-    s32 x = mUnk_34[mStackTop--];
-    y = mUnk_34[mStackTop--];
-    Unk02003260A *o = func_02003758(data_020f1884, y);
-    if (o == 0) {
+s32 ScriptThread::ScriptProcessTargetCharacter(s32) {
+    s32 operand;
+    PokemonMemberRecord spawnData;
+    Vec3 fromPosition;
+    Vec3 toPosition;
+    Vec3 position;
+    Vec3 pointCopy;
+    Vec3 pointPosition;
+    s32 subCommand = mUnk_34[mStackTop--];
+    operand = mUnk_34[mStackTop--];
+    Unk02003260A *character = func_02003758(data_020f1884, operand);
+    if (character == NULL) {
         mUnk_34[++mStackTop] = 0;
         return 3;
     }
-    switch (x) {
+    switch (subCommand) {
         case 1:
             if (mUnk_34[mStackTop--] != 0) {
-                o->mUnk_418 |= 0x00080000;
+                character->mUnk_418 |= 0x00080000;
             } else {
-                o->mUnk_418 &= 0xfff7ffff;
+                character->mUnk_418 &= 0xfff7ffff;
             }
             mUnk_34[++mStackTop] = 0;
             break;
         case 2:
-            mUnk_34[++mStackTop] = (o->mUnk_418 & 0x00080000) == 0 ? 1 : 0;
+            mUnk_34[++mStackTop] = (character->mUnk_418 & 0x00080000) == 0 ? 1 : 0;
             break;
         case 3:
-            if (o != 0) {
+            if (character != NULL) {
                 mUnk_34[++mStackTop] = 1;
                 break;
             }
             mUnk_34[++mStackTop] = 0;
             break;
         case 4:
-            GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->vfunc_bc(1);
+            GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->vfunc_bc(TRUE);
             mUnk_34[++mStackTop] = 0;
             break;
         case 5:
-            GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->vfunc_bc(0);
+            GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->vfunc_bc(FALSE);
             mUnk_34[++mStackTop] = 0;
             break;
         case 6:
-            o->vfunc_bc(1);
+            character->vfunc_bc(TRUE);
             mUnk_34[++mStackTop] = 0;
             break;
         case 7:
-            o->vfunc_bc(0);
+            character->vfunc_bc(FALSE);
             mUnk_34[++mStackTop] = 0;
             break;
         case 8:
-            func_02003d4c(o, 0);
+            func_02003d4c(character, FALSE);
             mUnk_34[++mStackTop] = 0;
             break;
         case 9:
-            func_02003d4c(o, 1);
+            func_02003d4c(character, TRUE);
             mUnk_34[++mStackTop] = 0;
             break;
         case 10:
-            o->mUnk_418 |= 0x00800000;
+            character->mUnk_418 |= 0x00800000;
             mUnk_34[++mStackTop] = 0;
             break;
         case 11:
-            if (o->vfunc_08() == 3) {
-                UnkStruct_02007bc4 *p = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
-                s.mSpecies = o->vfunc_10();
-                s.mPokemonFlags = 0;
-                s.mPosition.mVec = *o->vfunc_130();
-                s.mSpawnMapId = o->vfunc_2c();
-                s.mSpawnId = o->vfunc_28();
-                s.mUnk_2c = 0;
-                s.mKind = 1;
-                s.mPlayerIndex = mPartyIndex;
-                s.mUnk_2a = 0;
-                s32 w = o->mUnk_478;
-                if (o != 0) {
-                    o->vfunc_04();
+            if (character->vfunc_08() == 3) {
+                UnkStruct_02007bc4 *leader = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
+                spawnData.mSpecies = character->vfunc_10();
+                spawnData.mPokemonFlags = 0;
+                spawnData.mPosition.mVec = *character->vfunc_130();
+                spawnData.mSpawnMapId = character->vfunc_2c();
+                spawnData.mSpawnId = character->vfunc_28();
+                spawnData.mUnk_2c = 0;
+                spawnData.mKind = 1;
+                spawnData.mPlayerIndex = mPartyIndex;
+                spawnData.mUnk_2a = 0;
+                s32 characterId = character->mUnk_478;
+                if (character != NULL) {
+                    character->vfunc_04();
                 }
-                o = SpawnPartyCharacter(&gGameData->mParties[mPartyIndex],
-                                        InsertPokemonMember(&gGameData->mParties[mPartyIndex], &s, w, -1), p->mUnk_2f8);
-                func_02002e00(data_020f1884, o);
-                mUnk_34[++mStackTop] = func_02003810(data_020f1884, o);
+                character = SpawnPartyCharacter(
+                    &gGameData->mParties[mPartyIndex],
+                    InsertPokemonMember(&gGameData->mParties[mPartyIndex], &spawnData, characterId, -1),
+                    leader->mUnk_2f8);
+                func_02002e00(data_020f1884, character);
+                mUnk_34[++mStackTop] = func_02003810(data_020f1884, character);
                 break;
             }
-            AddPlayerCharacter(&gGameData->mParties[mPartyIndex], o, -1);
-            mUnk_34[++mStackTop] = func_02003810(data_020f1884, o);
+            AddPlayerCharacter(&gGameData->mParties[mPartyIndex], character, -1);
+            mUnk_34[++mStackTop] = func_02003810(data_020f1884, character);
             break;
         case 12:
-            mUnk_34[++mStackTop] = o->vfunc_24();
+            mUnk_34[++mStackTop] = character->vfunc_24();
             break;
         case 13:
-            o->mUnk_418 |= 0x00010000;
+            character->mUnk_418 |= 0x00010000;
             mUnk_34[++mStackTop] = 0;
             break;
         case 14:
-            o->mUnk_418 &= 0xfffeffff;
+            character->mUnk_418 &= 0xfffeffff;
             mUnk_34[++mStackTop] = 0;
             break;
         case 15:
-            func_02017708(&gGameData->mParties[mPartyIndex], o, 1);
+            SetCharacterRemovable(&gGameData->mParties[mPartyIndex], character, TRUE);
             mUnk_34[++mStackTop] = 0;
             break;
         case 16:
-            func_02017708(&gGameData->mParties[mPartyIndex], o, 0);
+            SetCharacterRemovable(&gGameData->mParties[mPartyIndex], character, FALSE);
             mUnk_34[++mStackTop] = 0;
             break;
         case 17: {
-            Unk02003260A *q = func_02003758(data_020f1884, mUnk_34[mStackTop--]);
-            if (o != 0 && q != 0) {
-                v1 = *o->vfunc_130();
-                v2 = *q->vfunc_130();
-                s32 d = VEC_Distance(&v1, &v2) >> 9;
-                mUnk_34[++mStackTop] = d;
+            Unk02003260A *other = func_02003758(data_020f1884, mUnk_34[mStackTop--]);
+            if (character != NULL && other != NULL) {
+                fromPosition = *character->vfunc_130();
+                toPosition = *other->vfunc_130();
+                s32 distance = VEC_Distance(&fromPosition, &toPosition) >> 9;
+                mUnk_34[++mStackTop] = distance;
                 break;
             }
             mUnk_34[++mStackTop] = 0;
@@ -140,113 +142,113 @@ s32 ScriptThread::func_0209f880(s32) {
         }
         case 18:
             if (mUnk_34[mStackTop--] != 0) {
-                o->mUnk_418 &= 0xffdfffff;
+                character->mUnk_418 &= 0xffdfffff;
             } else {
-                o->mUnk_418 |= 0x00200000;
+                character->mUnk_418 |= 0x00200000;
             }
             mUnk_34[++mStackTop] = 0;
             break;
         case 19:
-            mUnk_34[++mStackTop] = func_02003e48(o);
+            mUnk_34[++mStackTop] = func_02003e48(character);
             break;
         case 20:
             if (mUnk_34[mStackTop--] != 0) {
-                o->mUnk_418 |= 0x00400000;
+                character->mUnk_418 |= 0x00400000;
             } else {
-                o->mUnk_418 &= 0xffbfffff;
+                character->mUnk_418 &= 0xffbfffff;
             }
             mUnk_34[++mStackTop] = 0;
             break;
         case 21:
-            mUnk_34[++mStackTop] = (o->mUnk_418 & 0x00400000) != 0 ? 1 : 0;
+            mUnk_34[++mStackTop] = (character->mUnk_418 & 0x00400000) != 0 ? 1 : 0;
             break;
         case 22:
-            func_02091a84((Yakumono *) o, 0, -1);
-            func_02002e6c(data_020f1884, o);
+            func_02091a84((Yakumono *) character, 0, -1);
+            func_02002e6c(data_020f1884, character);
             mUnk_34[++mStackTop] = 0;
             break;
         case 28:
-            func_02091a84((Yakumono *) o, mUnk_34[mStackTop--], -1);
-            func_02002e6c(data_020f1884, o);
+            func_02091a84((Yakumono *) character, mUnk_34[mStackTop--], -1);
+            func_02002e6c(data_020f1884, character);
             mUnk_34[++mStackTop] = 0;
             break;
         case 23:
-            v3 = *o->vfunc_130();
-            v3.y = mUnk_34[mStackTop--] << 9;
-            o->vfunc_128(&v3);
+            position = *character->vfunc_130();
+            position.y = mUnk_34[mStackTop--] << 9;
+            character->vfunc_128(&position);
             mUnk_34[++mStackTop] = 0;
             break;
         case 24:
-            func_02002e6c(data_020f1884, o);
-            if (o->vfunc_d4() != 0) {
-                o->vfunc_d0();
+            func_02002e6c(data_020f1884, character);
+            if (character->vfunc_d4() != 0) {
+                character->vfunc_d0();
             }
-            o->vfunc_70();
+            character->vfunc_70();
             mUnk_34[++mStackTop] = 0;
             break;
         case 25:
-            func_02002e6c(data_020f1884, o);
-            if (o->vfunc_d4() != 0) {
-                o->vfunc_d0();
+            func_02002e6c(data_020f1884, character);
+            if (character->vfunc_d4() != 0) {
+                character->vfunc_d0();
             }
-            o->vfunc_74();
+            character->vfunc_74();
             mUnk_34[++mStackTop] = 0;
             break;
         case 26:
-            if (o->vfunc_78() == 0) {
+            if (character->vfunc_78() == 0) {
                 return 1;
             }
             mUnk_34[++mStackTop] = 1;
             break;
         case 27: {
-            s32 n = 0;
+            s32 removedCount = 0;
             s32 i = gGameData->mParties[mPartyIndex].mMemberCount - 1;
             for (; i > 0; i--) {
-                UnkStruct_02007bc4 *p = GetMemberCharacter(&gGameData->mParties[mPartyIndex], i);
-                if (p != 0 && p->vfunc_08() == 4) {
-                    s32 v6 = p->vfunc_10();
-                    if (v6 != 0xbf && v6 != 0xc1 && v6 == y) {
-                        RemoveMemberCharacter(&gGameData->mParties[mPartyIndex], p);
-                        n++;
-                        if (p != 0) {
-                            p->vfunc_04();
+                UnkStruct_02007bc4 *member = GetMemberCharacter(&gGameData->mParties[mPartyIndex], i);
+                if (member != NULL && member->vfunc_08() == 4) {
+                    s32 species = member->vfunc_10();
+                    if (species != 0xbf && species != 0xc1 && species == operand) {
+                        RemoveMemberCharacter(&gGameData->mParties[mPartyIndex], member);
+                        removedCount++;
+                        if (member != NULL) {
+                            member->vfunc_04();
                         }
                     }
                 }
             }
-            mUnk_34[++mStackTop] = n;
+            mUnk_34[++mStackTop] = removedCount;
             break;
         }
         case 29:
-            if (o->vfunc_e8() == 1) {
+            if (character->vfunc_e8() == 1) {
                 return 1;
             }
             mUnk_34[++mStackTop] = 0;
             break;
         case 30:
-            func_020914e4((Yakumono *) o, mUnk_34[mStackTop--]);
+            func_020914e4((Yakumono *) character, mUnk_34[mStackTop--]);
             mUnk_34[++mStackTop] = 0;
             break;
         case 31:
-            if (func_0209149c((Yakumono *) o) == 1) {
+            if (func_0209149c((Yakumono *) character) == 1) {
                 return 1;
             }
             mUnk_34[++mStackTop] = 0;
             break;
         case 32:
-            v5 = GetMapPointPosition(data_020f475c, mUnk_34[mStackTop--]);
-            v4 = v5;
-            CopyVec(&v3, &v4);
-            func_02002a50(data_020f1884, o, &v3, mUnk_34[mStackTop--] << 16);
-            o->mUnk_418 |= 2;
+            pointPosition = GetMapPointPosition(data_020f475c, mUnk_34[mStackTop--]);
+            pointCopy = pointPosition;
+            CopyVec(&position, &pointCopy);
+            SetRunSpeedControl(data_020f1884, character, &position, mUnk_34[mStackTop--] << 16);
+            character->mUnk_418 |= 2;
             mUnk_34[++mStackTop] = 0;
             break;
         case 33:
-            data_020f18c8->vfunc_102(mUnk_34[mStackTop--] != 0 ? 1 : 0);
+            data_020f18c8->vfunc_102(mUnk_34[mStackTop--] != 0 ? TRUE : FALSE);
             mUnk_34[++mStackTop] = 0;
             break;
         case 34:
-            o->mUnk_4f4 = mUnk_34[mStackTop--] != 0 ? 1 : 0;
+            character->mUnk_4f4 = mUnk_34[mStackTop--] != 0 ? TRUE : FALSE;
             mUnk_34[++mStackTop] = 0;
             break;
     }

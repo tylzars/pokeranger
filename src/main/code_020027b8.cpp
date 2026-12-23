@@ -26,7 +26,8 @@ inline void *ScriptControlRandomWalk::operator new(unsigned long a) {
     return func_02003878(data_020f1884);
 }
 
-inline ScriptControlRandomWalk::ScriptControlRandomWalk(Unk020067acB *a) : ControlWalk(a, 0x100) {
+inline ScriptControlRandomWalk::ScriptControlRandomWalk(Unk020067acB *a)
+    : ControlWalk(a, CONTROL_WALK_ARRIVE_DISTANCE) {
     *((u8 *) this + 0x5c) = 1;
     mUnk_50 = 1;
 }

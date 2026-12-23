@@ -64,7 +64,7 @@ s32 ScriptThread::func_020a3fec(s32) {
         Vec3 w = *o->vfunc_130();
         w.x = w.x + (s32) (((s64) v.x * 0x2000 + 0x800) >> 12);
         w.z = w.z + (s32) (((s64) v.z * 0x2000 + 0x800) >> 12);
-        func_02002bcc(data_020f1884, o, &w);
+        SetWalkControl(data_020f1884, o, &w);
         o->mUnk_418 = o->mUnk_418 | 2;
     }
     return 3;
@@ -90,7 +90,7 @@ s32 ScriptThread::func_020a3ed0(s32) {
         Vec3 w = *o->vfunc_130();
         w.x = w.x + (s32) (((s64) v.x * 0x2000 + 0x800) >> 12);
         w.z = w.z + (s32) (((s64) v.z * 0x2000 + 0x800) >> 12);
-        func_02002bcc(data_020f1884, o, &w);
+        SetWalkControl(data_020f1884, o, &w);
         o->mUnk_418 = o->mUnk_418 | 2;
     }
     return 3;

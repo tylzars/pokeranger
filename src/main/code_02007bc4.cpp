@@ -75,7 +75,7 @@ s32 UnkStruct_02007bc4::func_02008618(Unk02003260A *param_1) {
     if (k != 3) {
         Vec3 t = *vfunc_130();
         t.z -= 0x200;
-        func_02002af4(data_020f1884, param_1, &t);
+        SetRunControl(data_020f1884, param_1, &t);
         param_1->mUnk_2fc.mDisabled = 1;
         param_1->mUnk_2bf &= ~0x20;
     }

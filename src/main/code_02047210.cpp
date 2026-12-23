@@ -1488,7 +1488,7 @@ void func_0204f5b4(Map *a) {
 s32 func_0204f568(s32 a) {
     GameData *g = gGameData;
     u16 t = g->mPlayerRecords[g->mUnk_56e6[a]].mUnk_9ee;
-    return func_020178c4(&g->mParties[a]) - t;
+    return CountPokemonTowardLimit(&g->mParties[a]) - t;
 }
 
 MapSnatch::MapSnatch(Unk0204efa8A *a)
@@ -3148,7 +3148,7 @@ s32 MapSnatch::vfunc_2() {
                 s32 i = mUnk_1cb8 - 1;
                 while (n > 0) {
                     if (mUnk_1cbc[i].mUnk_00 != 0) {
-                        if (func_020177fc(&gGameData->mParties[mUnk_1af0], mUnk_1cbc[i].mUnk_10) != 0) {
+                        if (IsRemovableMember(&gGameData->mParties[mUnk_1af0], mUnk_1cbc[i].mUnk_10) != 0) {
                             n = n - 1;
                             mUnk_1cbc[i].mUnk_00->mUnk_418 |= 0x200;
                         }
@@ -3315,7 +3315,7 @@ s32 MapSnatch::vfunc_2() {
                     }
                 }
                 func_0204eb6c(this);
-                if (func_020176e4(&gGameData->mParties[mUnk_1af0]) == 0) {
+                if (CountRemovableMembers(&gGameData->mParties[mUnk_1af0]) == 0) {
                     mUnk_1aec = 29;
                 } else if (mUnk_1afb != 0 && func_0204f568(mUnk_1af0) < 1) {
                     mUnk_1aec = 29;
@@ -3751,7 +3751,7 @@ s32 MapSnatch::vfunc_21(UnkStruct_020346f0 *a) {
             if (j != -1) {
                 k = mUnk_1cb0;
                 mUnk_1cb0 = j;
-                if (func_020177fc(&gGameData->mParties[mUnk_1af0], j) == 0) {
+                if (IsRemovableMember(&gGameData->mParties[mUnk_1af0], j) == 0) {
                     a->mUnk_418 &= ~0x200;
                     mUnk_1af8 = 200;
                     mUnk_1af4 = a->vfunc_12();

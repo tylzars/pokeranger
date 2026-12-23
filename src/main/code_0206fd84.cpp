@@ -2285,7 +2285,7 @@ s32 func_0208cc4c(void *p, s32 q) {
 }
 
 s32 func_0208cc18(void *a, s32 b, u16 *c) {
-    return func_020901d4(b, c, func_020178c4(gGameData->mParties), 2, 0, 0);
+    return func_020901d4(b, c, CountPokemonTowardLimit(gGameData->mParties), 2, 0, 0);
 }
 
 s32 func_0208cbb8() {
@@ -2326,7 +2326,7 @@ s32 func_0208cb44() {
     if (GetPlayerCharacter(gGameData->mParties) == 0) {
         return 0;
     }
-    r = func_02017984(gGameData->mParties);
+    r = GetPokemonMemberLimit(gGameData->mParties);
     if (func_020179d8(gGameData->mParties) != -1) {
         r--;
     }
