@@ -75,7 +75,7 @@ void InfoHpGaugePointObj::UpdateObj() {
                         SetObjAnim(this, mRestAnimId);
                     }
                 }
-                __clear(matrix, 16);
+                __clear(matrix, sizeof(matrix));
                 matrix[0] = mScale;
                 matrix[3] = mScale;
                 FreeObjMatrix(this);

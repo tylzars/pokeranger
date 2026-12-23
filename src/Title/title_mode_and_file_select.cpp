@@ -320,7 +320,7 @@ MenuFileSelect::MenuFileSelect(const MenuParams &params, s32 isFirstMenu)
     saveData = GetSaveData(gGameData);
     mRankIconCount = saveData->mRank;
     mPlaySeconds = *(u64 *) &saveData->mPlayStats.mStatValues / 60;
-    MI_CpuFill8(&mPlayerName, 0, 0x38);
+    MI_CpuFill8(&mPlayerName, 0, sizeof(mPlayerName));
     // The name is padded with spaces.
     for (i = 0; i < 27; i++) {
         if (i < 16) {

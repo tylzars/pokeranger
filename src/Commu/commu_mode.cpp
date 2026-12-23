@@ -2199,7 +2199,7 @@ void ModeCommu::LoadSubBg0And1(s32 index) {
     InitFile(&file);
     if (gSubBgFileNames[index].mSubBg0Name != NULL) {
         z = 0;
-        MIi_CpuClear16(z, mSubBg0ScreenMap, 0x1000);
+        MIi_CpuClear16(z, mSubBg0ScreenMap, sizeof(mSubBg0ScreenMap));
         OpenCompressibleFile(&file, gSubBgFileNames[index].mSubBg0Name);
         ReadFileData(&file, mSubBg0File, 0);
         DC_FlushRange(mSubBg0File, GetFileDataSize(&file));
@@ -2212,7 +2212,7 @@ void ModeCommu::LoadSubBg0And1(s32 index) {
     }
     if (gSubBgFileNames[index].mSubBg1Name != NULL) {
         y = 0;
-        MIi_CpuClear16(y, mSubBg1ScreenMap, 0x1000);
+        MIi_CpuClear16(y, mSubBg1ScreenMap, sizeof(mSubBg1ScreenMap));
         OpenCompressibleFile(&file, gSubBgFileNames[index].mSubBg1Name);
         ReadFileData(&file, mSubBg1File, 0);
         DC_FlushRange(mSubBg1File, GetFileDataSize(&file));
@@ -4736,7 +4736,7 @@ FactoryBase *ModeCommu::UpdatePeerListState(s32 touchX, s32 touchY) {
                     mListNames = (u16 **) AllocBlock(mListCount * 4);
                 }
                 if (mPeerIds == NULL) {
-                    mPeerIds = (u32 *) AllocBlock(mListCount * 4);
+                    mPeerIds = (u32 *) AllocBlock(mListCount * sizeof(u32));
                 }
                 // Show each peer by its ID written as text.
                 for (i = 0; i < mListCount; i++) {
@@ -6002,7 +6002,7 @@ void ModeCommu::SetupWireless() {
     s32 j;
     PlayerRecord *playerRecord = &gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]];
     u16 *name = playerRecord->mName;
-    __clear(idText, 20);
+    __clear(idText, sizeof(idText));
     SplitIntoFourDigitGroups(gGameData->mRandomPlayerId, &highGroup, &lowGroup);
     for (i = 3; i >= 0; i--) {
         idText[i] = highGroup % 10 + 48;

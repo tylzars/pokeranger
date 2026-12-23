@@ -31,8 +31,8 @@ BOOL SetAnim(AnimPlayer *anim, ObjDescEntry *table, s32 animIndex) {
     }
     anim->mAnimIndex = animIndex;
     if (anim->mCommandPos >= 0) {
-        __clear(velocity, 8);
-        __clear(accel, 8);
+        __clear(velocity, sizeof(velocity));
+        __clear(accel, sizeof(accel));
         timer = anim->mFrameTimer;
         ExecAnimCommands(anim, table, velocity, accel);
         anim->mFrameTimer = timer;

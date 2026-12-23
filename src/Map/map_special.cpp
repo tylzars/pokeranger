@@ -178,7 +178,7 @@ MapSpecialFgmPoint::MapSpecialFgmPoint(Map *map, MapFgmPointParams *params, s32 
     mPointCount = count;
     mVolumeScale = MAP_FGM_VOLUME_SCALE_FULL;
     mFgmHandles = new MapFgmHandle[mPointCount];
-    mPoints = (MapFgmPoint *) AllocBlock(mPointCount * 0x30);
+    mPoints = (MapFgmPoint *) AllocBlock(mPointCount * sizeof(MapFgmPoint));
     for (i = 0; i < mPointCount; i++) {
         MapFgmPointParams *param;
         mFgmHandles[i].SetVolume(0);
@@ -854,7 +854,7 @@ MapSpecialForestSunlight::MapSpecialForestSunlight(Map *map) : MapSpecial(map) {
         mSpotCount++;
     }
     Vec3 origin = mMap->mOrigin;
-    mSpots = (SunlightSpot *) AllocBlock(mSpotCount * 20);
+    mSpots = (SunlightSpot *) AllocBlock(mSpotCount * sizeof(SunlightSpot));
     for (value = 0; value < mSpotCount; value++) {
         mSpots[value].mX = origin.x + (cells[value].mX << 9);
         mSpots[value].mY = 0;
@@ -1359,7 +1359,7 @@ MapSpecialSeaTide::MapSpecialSeaTide(Map *map) : MapSpecial(map) {
     }
     mTidePointCount = rows;
     if (mTidePointCount > 0) {
-        mTidePoints = (SeaTidePoint *) AllocBlock(mTidePointCount * 12);
+        mTidePoints = (SeaTidePoint *) AllocBlock(mTidePointCount * sizeof(SeaTidePoint));
         k = 0;
         for (j = ENUM_INT_ZERO; (u32) j < 1; j = (EnumInt) (j + 1)) {
             const SeaTidePointRow *source = &gSeaTidePointTable[j];

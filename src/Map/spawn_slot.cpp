@@ -608,7 +608,7 @@ Character *UpdatePlayerSpawnSlot(MapSpawnSlot *slot, Map *map, s32 slotId) {
             }
             params.mPlayerKind = PLAYER_CHARACTER_NPC;
             params.mRideKind = PLAYER_RIDE_KIND_NONE;
-            __clear(zeroes, 12);
+            __clear(zeroes, sizeof(zeroes));
             params.mStatusValues.mValues[0] = zeroes[0];
             params.mStatusValues.mValues[1] = zeroes[1];
             params.mStatusValues.mValues[2] = zeroes[2];

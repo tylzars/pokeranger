@@ -173,14 +173,14 @@ CaptureLine::CaptureLine()
     UploadVramPalette(&mTextures[18], gLineLoopPalette, 0x20);
     mTouchY = 0;
     mTouchX = mTouchY;
-    memset(mPoints, 0, 0xc00);
-    memset(mLoopPoints, 0, 0x3c00);
-    memset(mLoops, 0, 100);
-    memset(mLoopedCharacters, 0, 0x78);
-    memset(mRepeatLoopCharacters, 0, 0x78);
-    memset(mParticles, 0, 0x800);
-    memset(&pad_e2c4, 0, 0xec);
-    memset(mKooriPoints, 0, 0xc8);
+    memset(mPoints, 0, sizeof(mPoints));
+    memset(mLoopPoints, 0, sizeof(mLoopPoints));
+    memset(mLoops, 0, sizeof(mLoops));
+    memset(mLoopedCharacters, 0, sizeof(mLoopedCharacters));
+    memset(mRepeatLoopCharacters, 0, sizeof(mRepeatLoopCharacters));
+    memset(mParticles, 0, sizeof(mParticles));
+    memset(&pad_e2c4, 0, sizeof(pad_e2c4));
+    memset(mKooriPoints, 0, sizeof(mKooriPoints));
     for (i = 0; i < 5; i++) {
         mLoops[i].mPointCount = -1;
     }

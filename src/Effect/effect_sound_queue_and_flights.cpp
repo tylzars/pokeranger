@@ -26,7 +26,7 @@ void UpdateFlyingEffects(FlyingEffectSet *flyingEffects) {
 
 EffectSoundQueue::EffectSoundQueue() {
     gEffectSoundQueue = mRequests;
-    MI_CpuFill8(this, 0, 12);
+    MI_CpuFill8(this, 0, sizeof(*this));
 }
 
 EffectSoundQueue::~EffectSoundQueue() {

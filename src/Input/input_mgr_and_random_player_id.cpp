@@ -120,7 +120,7 @@ InputMgr::~InputMgr() {
 void SetDemoPenEnabled(InputMgr *input, BOOL enabled) {
     u16 empty[3];
     input->mUseDemoPen = enabled;
-    __clear(empty, 6);
+    __clear(empty, sizeof(empty));
     input->mDemoPenInput[0] = empty[0];
     input->mDemoPenInput[1] = empty[1];
     input->mDemoPenInput[2] = empty[2];
@@ -161,7 +161,7 @@ void UpdateDemoPen(InputMgr *input) {
 void UpdateInputStates(InputMgr *input, u32 updateMask, u16 *firstInput, u16 *secondInput) {
     if (updateMask & 1) {
         u16 filtered[3];
-        __clear(filtered, 6);
+        __clear(filtered, sizeof(filtered));
         filtered[2] |= secondInput[2] & ~KEY_TOUCH;
         if ((secondInput[2] & KEY_TOUCH) != 0) {
             filtered[0] = secondInput[0];

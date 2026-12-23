@@ -452,7 +452,7 @@ Map::Map(MapLoadParams *loadParams, SaveData *reloadState, s32 effectCount, s32 
         }
         if (mapEventCount > 0) {
             s32 eventIndex = 0;
-            AreaTrigger *mapEvents = (AreaTrigger *) AllocBlock(mapEventCount * 0x58);
+            AreaTrigger *mapEvents = (AreaTrigger *) AllocBlock(mapEventCount * sizeof(AreaTrigger));
             for (s32 j = 0; j < indexOrCount; j++) {
                 AreaTrigger *sourceEvent = &allEvents[j];
                 if (sourceEvent->mMapId == mMapId) {
@@ -475,7 +475,7 @@ Map::Map(MapLoadParams *loadParams, SaveData *reloadState, s32 effectCount, s32 
         }
         if (mapMessageCount > 0) {
             s32 messageIndex = 0;
-            YakumonoMessage *mapMessages = (YakumonoMessage *) AllocBlock(mapMessageCount * 0x3c);
+            YakumonoMessage *mapMessages = (YakumonoMessage *) AllocBlock(mapMessageCount * sizeof(YakumonoMessage));
             for (s32 j = 0; j < indexOrCount; j++) {
                 YakumonoMessage *sourceMessage = &allMessages[j];
                 if (sourceMessage->mMapId == mMapId) {

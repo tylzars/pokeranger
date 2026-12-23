@@ -284,7 +284,7 @@ void WarningTitleIntro::Draw(s32 frame) {
     for (; star <= work; star++) {
         random.mSeed = star * 130 + 0x10e1;
         random.mValue = star * 130 + 0x10e1;
-        __clear(&position, 12);
+        __clear(&position, sizeof(position));
         value = NextRandomBelow(&random, 0x10000);
         axis.x = WarningTitleCos(value);
         axis.y = WarningTitleSin(value);

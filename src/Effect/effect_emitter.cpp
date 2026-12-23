@@ -308,7 +308,7 @@ EffectEmitter *SpawnEffect(EffectMgr *manager, u32 effectId, Character *owner, V
         emitter->mLifeFrameCount = lifeFrames;
         emitter->mEndKind = endKind;
         rawDirection = direction;
-        __clear(&zeroVec, 12);
+        __clear(&zeroVec, sizeof(zeroVec));
         if (pos == NULL) {
             pos = &zeroVec;
         }

@@ -843,7 +843,7 @@ MenuNameselectInput::MenuNameselectInput(const MenuParams &params)
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1d00;
     gCallQueue->QueueCallOneArg(QUEUED_CALL_SET_MAIN_BG2_PRIORITY, 0);
     vu16 fillValue = 0;
-    MIi_CpuClear16(fillValue, mName, 32);
+    MIi_CpuClear16(fillValue, mName, sizeof(mName));
     LoadBgs(0);
     MessageWindowParams windowParams;
     windowParams.mBgNumber = 2;

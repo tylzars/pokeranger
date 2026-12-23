@@ -162,7 +162,7 @@ s32 AddHitArea(HitAreaList *list, Character *owner, Vec3 *position, Vec3 *veloci
             area->mPos.z = position->z;
         } else {
             Vec3 zero;
-            __clear(&zero, 12);
+            __clear(&zero, sizeof(zero));
             area->mPos.x = zero.x;
             area->mPos.y = zero.y;
             area->mPos.z = zero.z;
@@ -173,7 +173,7 @@ s32 AddHitArea(HitAreaList *list, Character *owner, Vec3 *position, Vec3 *veloci
             area->mVelocity.z = velocity->z;
         } else {
             Vec3 zero;
-            __clear(&zero, 12);
+            __clear(&zero, sizeof(zero));
             area->mVelocity.x = zero.x;
             area->mVelocity.y = zero.y;
             area->mVelocity.z = zero.z;

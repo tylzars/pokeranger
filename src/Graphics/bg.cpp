@@ -107,8 +107,8 @@ void QueueBgScreenRect(Bg *background, u32 bgNumber, s32 tileX, s32 tileY, u16 *
     }
     // Split the rectangle into the parts falling in each 32-tile screen block, and the parts off the map.
     k = 0;
-    __clear(rowSpans, 16);
-    __clear(colSpans, 16);
+    __clear(rowSpans, sizeof(rowSpans));
+    __clear(colSpans, sizeof(colSpans));
     if (tileX < 0) {
         colSpans[0] = -tileX;
         if ((width - colSpans[0]) <= 32) {
@@ -193,7 +193,7 @@ void QueueBgScreenRect(Bg *background, u32 bgNumber, s32 tileX, s32 tileY, u16 *
         }
         // Rows above the map are consumed but not uploaded.
         if (i >= rowSpans[0]) {
-            __clear(byteCounts, 8);
+            __clear(byteCounts, sizeof(byteCounts));
             if (colSpans[1] != 0) {
                 byteCounts[0] = colSpans[1] * 2;
                 QueueBgScreenMap(background, bgNumber, rowMap + colSpans[0], screenOffset, byteCounts[0]);

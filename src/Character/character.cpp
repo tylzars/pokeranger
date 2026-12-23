@@ -1178,7 +1178,7 @@ CharacterMgr::CharacterMgr(u32 characterCount)
     Map *map;
 
     gCharacterMgr = this;
-    mCharacters = (Player *) AllocBlock(mCharacterCount * 0x920);
+    mCharacters = (Player *) AllocBlock(mCharacterCount * sizeof(Player));
     characters = mCharacters;
     map = NULL;
     class CharacterClear : public Character {
@@ -1195,7 +1195,7 @@ CharacterMgr::CharacterMgr(u32 characterCount)
     mCharacterHandles = new ClearedCharacterHandle[mCharacterCount];
     mIdCacheHandles = new ClearedCharacterHandle[8];
     mIdCacheIndex = 0;
-    mControls = (ControlSlot *) AllocBlock(mCharacterCount * 0x74);
+    mControls = (ControlSlot *) AllocBlock(mCharacterCount * sizeof(ControlSlot));
     ControlSlot *controls = mControls;
     class ControlClear : public Control {
     public:
@@ -1432,7 +1432,7 @@ s32 SpawnNpc(CharacterMgr *mgr, u32 characterId, Vec3 *position) {
         if (characterId != 0) {
             params.mPlayerKind = PLAYER_CHARACTER_NPC;
             params.mRideKind = PLAYER_RIDE_KIND_NONE;
-            __clear(zeroes, 12);
+            __clear(zeroes, sizeof(zeroes));
             params.mStatusValues.mValues[0] = zeroes[0];
             params.mStatusValues.mValues[1] = zeroes[1];
             params.mStatusValues.mValues[2] = zeroes[2];

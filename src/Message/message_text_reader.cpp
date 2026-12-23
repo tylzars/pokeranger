@@ -222,7 +222,7 @@ u8 *ReadBufferedMessageText(MessageTextReader *reader, s32 textId, s32 fileId) {
             }
         }
     }
-    __clear(path, 0x40);
+    __clear(path, sizeof(path));
     if (fileId >= 1 && fileId <= 20) {
         sprintf(path, "mission/message_mission%03d.dat", fileId);
     } else if (fileId >= 0x385 && fileId < 0x3d3) {

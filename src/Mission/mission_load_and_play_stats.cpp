@@ -365,25 +365,25 @@ s32 ConvertLineLength(s64 value) {
 }
 
 void ClearStoredPlayStats(StoredPlayStats *stored) {
-    MI_CpuFill8(stored, 0, 0x4fc);
+    MI_CpuFill8(stored, 0, sizeof(*stored));
     stored->mIsWritten = 0;
 }
 
 void SavePlayStats(PlayStats *stats, SaveData *save) {
     RefreshAllTotalStats(stats);
     save->mPlayStats.mIsWritten = 1;
-    MI_CpuCopy8(stats, &save->mPlayStats.mStatValues, 0xac);
-    MI_CpuCopy8(stats->mAssistStats, &save->mPlayStats.mAssistStats, 0x4c);
-    MI_CpuCopy8(stats->mZukanStats, &save->mPlayStats.mZukanStats, 0x358);
-    MI_CpuCopy8(stats->mMapStats, &save->mPlayStats.mMapStats, 0x74);
-    MI_CpuCopy8(stats->mUnk_4c4, &save->mPlayStats.mUnk_4c8, 0x31);
+    MI_CpuCopy8(stats, &save->mPlayStats.mStatValues, sizeof(save->mPlayStats.mStatValues));
+    MI_CpuCopy8(stats->mAssistStats, &save->mPlayStats.mAssistStats, sizeof(save->mPlayStats.mAssistStats));
+    MI_CpuCopy8(stats->mZukanStats, &save->mPlayStats.mZukanStats, sizeof(save->mPlayStats.mZukanStats));
+    MI_CpuCopy8(stats->mMapStats, &save->mPlayStats.mMapStats, sizeof(save->mPlayStats.mMapStats));
+    MI_CpuCopy8(stats->mUnk_4c4, &save->mPlayStats.mUnk_4c8, sizeof(save->mPlayStats.mUnk_4c8));
 }
 
 void LoadPlayStats(PlayStats *stats, SaveData *save) {
-    MI_CpuCopy8(&save->mPlayStats.mStatValues, stats, 0xac);
-    MI_CpuCopy8(&save->mPlayStats.mAssistStats, stats->mAssistStats, 0x4c);
-    MI_CpuCopy8(&save->mPlayStats.mZukanStats, stats->mZukanStats, 0x358);
-    MI_CpuCopy8(&save->mPlayStats.mMapStats, stats->mMapStats, 0x74);
-    MI_CpuCopy8(&save->mPlayStats.mUnk_4c8, stats->mUnk_4c4, 0x31);
+    MI_CpuCopy8(&save->mPlayStats.mStatValues, stats, sizeof(save->mPlayStats.mStatValues));
+    MI_CpuCopy8(&save->mPlayStats.mAssistStats, stats->mAssistStats, sizeof(save->mPlayStats.mAssistStats));
+    MI_CpuCopy8(&save->mPlayStats.mZukanStats, stats->mZukanStats, sizeof(save->mPlayStats.mZukanStats));
+    MI_CpuCopy8(&save->mPlayStats.mMapStats, stats->mMapStats, sizeof(save->mPlayStats.mMapStats));
+    MI_CpuCopy8(&save->mPlayStats.mUnk_4c8, stats->mUnk_4c4, sizeof(save->mPlayStats.mUnk_4c8));
     RefreshAllTotalStats(stats);
 }

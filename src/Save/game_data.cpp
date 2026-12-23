@@ -123,7 +123,7 @@ void InitSaveData(SaveData *save) {
     s32 i;
     s32 j;
     s32 k;
-    MI_CpuFill8(save, 0, 0x30d4);
+    MI_CpuFill8(save, 0, sizeof(*save));
     save->mUnk_0001 = 0;
     save->mUnk_0003 = 0;
     save->mName.mChars[0] = 0;
@@ -187,7 +187,7 @@ void GameData::SetupNewGame() {
 // Loading a save leaves a one-player game; the saved mission is taken only when one was written.
 void ApplySaveData(GameData *game, SaveData *save) {
     LoadPlayStats(gPlayStats, save);
-    MI_CpuCopy8(save, &game->mSaveData, 0x30d4);
+    MI_CpuCopy8(save, &game->mSaveData, sizeof(game->mSaveData));
     game->mLocalPlayerIndex = 0;
     SetLocalRecordIndex(game);
     game->mPlayerInputIndices[0] = 0;
@@ -1043,7 +1043,7 @@ void SetupStartMembers(Party *party, BOOL withPartner) {
     party->mMembers[0].mKind = PARTY_MEMBER_PLAYER;
     party->mMembers[0].mData.mRecord.mPlayer.mPlayerKind = PLAYER_CHARACTER_PLAYER;
     party->mMembers[0].mData.mRecord.mPlayer.mRideKind = PLAYER_RIDE_KIND_NONE;
-    __clear(zeroes, 12);
+    __clear(zeroes, sizeof(zeroes));
     party->mMembers[0].mData.mRecord.mPlayer.mStatusValues.mValues[0] = zeroes[0];
     party->mMembers[0].mData.mRecord.mPlayer.mStatusValues.mValues[1] = zeroes[1];
     party->mMembers[0].mData.mRecord.mPlayer.mStatusValues.mValues[2] = zeroes[2];
@@ -1821,7 +1821,7 @@ s32 AddPlayerCharacter(Party *party, Character *character, s32 index) {
         spawnMgr = character->mAccessMap->mSpawnMgr;
         entry.mPlayerKind = PLAYER_CHARACTER_NPC;
         entry.mRideKind = PLAYER_RIDE_KIND_NONE;
-        __clear(zeroes, 12);
+        __clear(zeroes, sizeof(zeroes));
         entry.mStatusValues.mValues[0] = zeroes[0];
         entry.mStatusValues.mValues[1] = zeroes[1];
         entry.mStatusValues.mValues[2] = zeroes[2];
@@ -2915,7 +2915,7 @@ void ModeMgr::FillSaveData(SaveData *save) {
 }
 
 void BuildSaveData(GameData *game, SaveData *save) {
-    MI_CpuFill8(save, 0, 0x30d4);
+    MI_CpuFill8(save, 0, sizeof(*save));
     InitSaveData(save);
     gModeMgr->FillSaveData(save);
     SaveParty(game->mParties, save);
@@ -3044,7 +3044,7 @@ void GameData::ClearDeliveryMission(s32 missionId) {
     if (isDelivery != 0) {
         s32 slot = missionId - DELIVERY_MISSION_FIRST_ID;
         if (slot < 7) {
-            MI_CpuFill8(&mDeliveryMissions.mEntries[slot], 0, 0x56c);
+            MI_CpuFill8(&mDeliveryMissions.mEntries[slot], 0, sizeof(mDeliveryMissions.mEntries[slot]));
         }
     }
 }
@@ -3339,7 +3339,7 @@ void GameData::SetupForMission(s32 missionId) {
     save->mParty.mMembers[0].mUnk_3c = 0;
     save->mParty.mMembers[0].mKind = PLAYER_CHARACTER_PLAYER;
     save->mParty.mMembers[0].mRideKind = 0;
-    __clear(blank.mStatusValues, 12);
+    __clear(blank.mStatusValues, sizeof(blank.mStatusValues));
     save->mParty.mMembers[0].mStatusValues.mValues[0] = blank.mStatusValues[0];
     save->mParty.mMembers[0].mStatusValues.mValues[1] = blank.mStatusValues[1];
     save->mParty.mMembers[0].mStatusValues.mValues[2] = blank.mStatusValues[2];

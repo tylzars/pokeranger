@@ -1238,7 +1238,7 @@ s32 ScriptThread::ScriptWalkTowardHeading(s32) {
     if (character != NULL) {
         s32 angle = GetEighthTurnHeading(eighth);
         Vec3 offset;
-        __clear(&offset, 12);
+        __clear(&offset, sizeof(offset));
         s32 sine;
         sine = LookupSin(angle);
         offset.x = -sine;
@@ -1277,7 +1277,7 @@ s32 ScriptThread::ScriptWalkCharacterBack(s32) {
     if (character != NULL) {
         s32 heading = character->GetHeading() + RADIANS_HALF_TURN;
         Vec3 direction;
-        __clear(&direction, 12);
+        __clear(&direction, sizeof(direction));
         s32 sine;
         sine = LookupSin(heading);
         direction.x = -sine;
@@ -1297,7 +1297,7 @@ s32 ScriptThread::ScriptWalkCharacterAhead(s32) {
     if (character != NULL) {
         s32 heading = character->GetHeading();
         Vec3 direction;
-        __clear(&direction, 12);
+        __clear(&direction, sizeof(direction));
         s32 sine;
         sine = LookupSin(heading);
         direction.x = -sine;
@@ -1707,7 +1707,7 @@ s32 ScriptThread::ScriptWalkPlayerInDirection(s32) {
     if (player != NULL) {
         s32 heading = GetEighthTurnHeading(direction);
         Vec3 forward;
-        __clear(&forward, 12);
+        __clear(&forward, sizeof(forward));
         s32 sine;
         sine = LookupSin(heading);
         forward.x = -sine;
@@ -1726,7 +1726,7 @@ s32 ScriptThread::ScriptWalkPlayerBack(s32) {
     if (player != NULL) {
         s32 heading = player->GetHeading() + RADIANS_HALF_TURN;
         Vec3 backward;
-        __clear(&backward, 12);
+        __clear(&backward, sizeof(backward));
         s32 sine;
         sine = LookupSin(heading);
         backward.x = -sine;
@@ -4476,7 +4476,7 @@ s32 ScriptThread::ScriptExecPlayer(BOOL isWaiting) {
             position = GetMapPointPosition(gScriptMgr, mStack[mStackTop--]);
             spawn.mPlayerKind = PLAYER_CHARACTER_NPC;
             spawn.mRideKind = PLAYER_RIDE_KIND_DODORIO;
-            __clear(zeroes, 12);
+            __clear(zeroes, sizeof(zeroes));
             spawn.mStatusValues.mValues[0] = zeroes[0];
             spawn.mStatusValues.mValues[1] = zeroes[1];
             spawn.mStatusValues.mValues[2] = zeroes[2];
