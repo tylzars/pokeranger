@@ -25,23 +25,18 @@ BOOL IsMainScreenBg(u32 bgIndex) {
     }
 }
 
-#pragma thumb off
-#pragma thumb on
-
-#pragma thumb on
-
 RegionBlock *AllocBgCharsBlock(u32 bgIndex, u32 size) {
     switch (bgIndex) {
         case 0:
         case 1:
         case 2:
         case 3:
-            return func_0201c9b8(gRegionAllocator, bgIndex, size, 0x20);
+            return AllocInMainRegion(gRegionAllocator, bgIndex, size, 0x20);
         case 4:
         case 5:
         case 6:
         case 7:
-            return func_0201c9a8(gRegionAllocator, bgIndex - 4, size, 0x20);
+            return AllocInSubRegion(gRegionAllocator, bgIndex - 4, size, 0x20);
         case 8:
         case 9:
         default:
@@ -49,30 +44,22 @@ RegionBlock *AllocBgCharsBlock(u32 bgIndex, u32 size) {
     }
 }
 
-#pragma thumb off
-#pragma thumb on
-
-#pragma thumb on
-
 void FreeBgCharsBlock(u32 bgIndex, HeapBlock **block) {
     switch (bgIndex) {
         case 0:
         case 1:
         case 2:
         case 3:
-            func_0201c970(gRegionAllocator, block);
+            FreeMainRegionBlock(gRegionAllocator, block);
             break;
         case 4:
         case 5:
         case 6:
         case 7:
-            func_0201c968(gRegionAllocator, block);
+            FreeSubRegionBlock(gRegionAllocator, block);
             break;
         case 8:
         case 9:
             break;
     }
 }
-
-#pragma thumb off
-#pragma thumb on

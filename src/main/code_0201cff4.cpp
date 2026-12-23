@@ -14,37 +14,37 @@ void ConstructBlockSlot(u32 *slot) {
 
 RangeAllocator::RangeAllocator() {
     s32 i;
-    HeapBlock *p;
+    HeapBlock *node;
     mFirstRange.mStart = 0;
     mFirstRange.mEnd = 0;
     mFirstRange.mHead = NULL;
     mFirstRange.mTail = 0;
-    mSecondRange.mStart = 0;
+    mSecondRange.mStart = NULL;
     mSecondRange.mEnd = 0;
     mSecondRange.mHead = NULL;
     mSecondRange.mTail = 0;
     mFreeNodes.mStart = 0;
-    mFreeNodes.mEnd = 0;
+    mFreeNodes.mEnd = NULL;
     mFreeNodes.mHead = NULL;
     mFreeNodes.mTail = 0;
-    __cxa_vec_ctor((u8 *) mBlocks, 32, 4, (void (*)(void *)) ConstructBlockSlot,
+    __cxa_vec_ctor((u8 *) mBlocks, RANGE_BLOCK_COUNT, 4, (void (*)(void *)) ConstructBlockSlot,
                    (void (*)(void *)) NopBlockSlotDestructor);
     gRangeAllocator = this;
     if (mFreeNodes.mHead != NULL) {
         NopBlockHeap(&mFreeNodes);
     }
     mFreeNodes.mStart = 0;
-    mFreeNodes.mEnd = 32;
-    p = mNodes;
-    for (i = 0; i < 32; i++) {
-        AllocHeapBlockFromStart(&mFreeNodes, p, 1, 1);
-        p++;
+    mFreeNodes.mEnd = RANGE_BLOCK_COUNT;
+    node = mNodes;
+    for (i = 0; i < RANGE_BLOCK_COUNT; i++) {
+        AllocHeapBlockFromStart(&mFreeNodes, node, 1, 1);
+        node++;
     }
 }
 
 RangeAllocator::~RangeAllocator() {
     gRangeAllocator = NULL;
-    __cxa_vec_cleanup((u8 *) mBlocks, 32, 4, (void (*)(void *)) NopBlockSlotDestructor);
+    __cxa_vec_cleanup((u8 *) mBlocks, RANGE_BLOCK_COUNT, 4, (void (*)(void *)) NopBlockSlotDestructor);
 }
 
 void NopBlockSlotDestructor() {}
@@ -54,10 +54,10 @@ void ResetRanges(RangeAllocator *allocator) {
         NopBlockHeap(&allocator->mFirstRange);
     }
     allocator->mFirstRange.mStart = 0;
-    allocator->mFirstRange.mEnd = 0x200;
+    allocator->mFirstRange.mEnd = RANGE_SIZE;
     if (allocator->mSecondRange.mHead != NULL) {
         NopBlockHeap(&allocator->mSecondRange);
     }
     allocator->mSecondRange.mStart = 0;
-    allocator->mSecondRange.mEnd = 0x200;
+    allocator->mSecondRange.mEnd = RANGE_SIZE;
 }

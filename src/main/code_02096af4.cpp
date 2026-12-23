@@ -62,9 +62,9 @@ MsgWindow::MsgWindow()
 MsgWindow::~MsgWindow() {
     if (mCharsBlock != NULL) {
         if (mBgNumber < 4) {
-            func_0201c970(gRegionAllocator, &mCharsBlock->mNode);
+            FreeMainRegionBlock(gRegionAllocator, &mCharsBlock->mNode);
         } else {
-            func_0201c968(gRegionAllocator, &mCharsBlock->mNode);
+            FreeSubRegionBlock(gRegionAllocator, &mCharsBlock->mNode);
         }
     }
 }
@@ -138,9 +138,9 @@ void CloseMsgWindow(MsgWindow *win) {
     ClearMsgWindowScreenMap(win);
     if (win->mCharsBlock != NULL) {
         if (win->mBgNumber < 4) {
-            func_0201c970(gRegionAllocator, &win->mCharsBlock->mNode);
+            FreeMainRegionBlock(gRegionAllocator, &win->mCharsBlock->mNode);
         } else {
-            func_0201c968(gRegionAllocator, &win->mCharsBlock->mNode);
+            FreeSubRegionBlock(gRegionAllocator, &win->mCharsBlock->mNode);
         }
         win->mCharsBlock = NULL;
     }
@@ -489,9 +489,9 @@ void QueueBg0CharsUpload(s32 source, s32 offset, s32 size) {
 void ReleaseMsgWindowVram(MsgWindowMgr *mgr) {
     if (mgr->mCharsBlock != NULL) {
         if (mgr->mBgNumber < 4) {
-            func_0201c970(gRegionAllocator, mgr->mCharsBlock);
+            FreeMainRegionBlock(gRegionAllocator, mgr->mCharsBlock);
         } else {
-            func_0201c968(gRegionAllocator, mgr->mCharsBlock);
+            FreeSubRegionBlock(gRegionAllocator, mgr->mCharsBlock);
         }
         mgr->mCharsBlock = NULL;
     }

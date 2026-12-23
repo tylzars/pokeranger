@@ -35,7 +35,7 @@ RegionBlock *AllocInRegion(RegionAllocator *allocator, s32 region, u32 size, u32
         return NULL;
     }
     record = NULL;
-    for (i = 0; i < 128; i++) {
+    for (i = 0; i < REGION_BLOCK_COUNT; i++) {
         if (allocator->mBlocks[i].mNode == NULL) {
             record = &allocator->mBlocks[i];
             break;

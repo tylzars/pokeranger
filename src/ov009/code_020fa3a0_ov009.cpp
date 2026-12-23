@@ -32,18 +32,18 @@
 inline SaveDialog::~SaveDialog() {}
 
 inline s32 Error::func_v2() {
-    mUnk_04++;
-    if (mUnk_04 > 180) {
-        return 1;
+    mShownFrames++;
+    if (mShownFrames > ERROR_FRAME_COUNT) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 inline s32 RengerNet::func_v2() {
-    if ((mUnk_08.mUnk_00->mUnk_00->mUnk_4d & 2) > 0) {
-        return 1;
+    if ((mMessage.mMessage->mWindow->mUnk_4d & 2) > 0) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 ModeSaveCompleteInit::ModeSaveCompleteInit() {
@@ -63,14 +63,14 @@ ModeSaveCompleteInit::ModeSaveCompleteInit() {
 ModeSaveComplete::ModeSaveComplete() : mUnk_34(0), mUnk_38(0) {
     GameData *d;
     GameData *e;
-    func_02098fac(&mUnk_78);
+    func_02098fac(&mWindowMgr);
     mUnk_e4 = 0;
-    mUnk_3c = (GameData *) ::operator new(0x56e0);
-    d = mUnk_3c;
+    mSaveBuffer = (GameData *) ::operator new((sizeof(GameDataCopy) + sizeof(SaveDataCopy)));
+    d = mSaveBuffer;
     e = gGameData;
-    *(Unk020fb044B *) d = *(Unk020fb044B *) e;
-    *(Unk020fb044C *) &d->mUnk_260c = *(Unk020fb044C *) &e->mUnk_260c;
-    DC_FlushRange(&mUnk_3c, 0x56e0);
+    *(GameDataCopy *) d = *(GameDataCopy *) e;
+    *(SaveDataCopy *) &d->mUnk_260c = *(SaveDataCopy *) &e->mUnk_260c;
+    DC_FlushRange(&mSaveBuffer, (sizeof(GameDataCopy) + sizeof(SaveDataCopy)));
     FadeInMainScreen(this, 1);
     FadeInSubScreen(this, 1);
     SetRegionRanges(gRegionAllocator, 0x4000, 0x8000, 0xc000, 0x10000, 0, 0, 0, 0);
@@ -78,205 +78,206 @@ ModeSaveComplete::ModeSaveComplete() : mUnk_34(0), mUnk_38(0) {
 }
 
 ModeSaveComplete::~ModeSaveComplete() {
-    SetIntrHandler(1, 0);
-    ::operator delete(mUnk_3c);
-    func_02098f18(&mUnk_78);
+    SetIntrHandler(1, NULL);
+    ::operator delete(mSaveBuffer);
+    func_02098f18(&mWindowMgr);
 }
 
-s32 UnkStruct_020fae84::func_ov009_020fae84() {
-    u32 c;
-    u8 r;
-    func_0208ea0c(&mUnk_04);
-    c = GetPressedKeys(&gInputMgr->mUnk_1c);
-    if (func_0208e8bc(&mUnk_04) != 0 && (c & 0x4003) != 0) {
-        r = func_0208ea70(&mUnk_04, gInputMgr->mUnk_1c.mTouchX, gInputMgr->mUnk_1c.mTouchY);
-        if ((r == 14 && (c & 0x4000) != 0) || (c & 1) != 0) {
-            mUnk_00 = 1;
-            mUnk_74.Play(36);
-            func_0208e938(&mUnk_04, 14, 6, 6, 2, 10, 5);
-        } else if ((r == 15 && (c & 0x4000) != 0) || (c & 2) != 0) {
-            mUnk_00 = 0;
-            mUnk_74.Play(37);
-            func_0208e938(&mUnk_04, 15, 6, 6, 2, 10, 5);
+s32 ConfirmPrompt::UpdateConfirmPrompt() {
+    u32 pressed;
+    u8 icon;
+    func_0208ea0c(&mPromptButtons);
+    pressed = GetPressedKeys(&gInputMgr->mUnk_1c);
+    if (func_0208e8bc(&mPromptButtons) != 0 && (pressed & 0x4003) != 0) {
+        icon = func_0208ea70(&mPromptButtons, gInputMgr->mUnk_1c.mTouchX, gInputMgr->mUnk_1c.mTouchY);
+        if ((icon == 14 && (pressed & 0x4000) != 0) || (pressed & 1) != 0) {
+            mConfirmed = TRUE;
+            mFgmHandle.Play(36);
+            func_0208e938(&mPromptButtons, 14, 6, 6, 2, 10, 5);
+        } else if ((icon == 15 && (pressed & 0x4000) != 0) || (pressed & 2) != 0) {
+            mConfirmed = FALSE;
+            mFgmHandle.Play(37);
+            func_0208e938(&mPromptButtons, 15, 6, 6, 2, 10, 5);
         }
     }
-    if (func_0208e8e8(&mUnk_04) == 0) {
-        return 1;
+    if (func_0208e8e8(&mPromptButtons) == 0) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 s32 SaveDialog::func_v2() {
-    s32 r = mUnk_0c.func_ov009_020fae84();
-    if (mUnk_04 == 60) {
+    s32 answered = mUnk_0c.UpdateConfirmPrompt();
+    if (mAnsweredFrames == 60) {
         reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x100;
     }
-    if (mUnk_04 == 0) {
-        if (r != 0) {
-            mUnk_04++;
-            if (mUnk_08.mUnk_00 != 0) {
-                delete mUnk_08.mUnk_00;
-                mUnk_08.mUnk_00 = 0;
+    if (mAnsweredFrames == 0) {
+        if (answered != FALSE) {
+            mAnsweredFrames++;
+            if (mMessage.mMessage != NULL) {
+                delete mMessage.mMessage;
+                mMessage.mMessage = NULL;
             }
         }
     } else {
-        mUnk_04++;
-        if (mUnk_04 > 10) {
-            return 1;
+        mAnsweredFrames++;
+        if (mAnsweredFrames > SAVE_DIALOG_CLOSE_FRAME_COUNT) {
+            return TRUE;
         }
-        return 0;
+        return FALSE;
     }
-    return 0;
+    return FALSE;
 }
 
 s32 Saving::func_v2() {
-    if (mUnk_08 == 30) {
-        DC_FlushRange(mUnk_10, 0x260c);
-        if (WriteSaveFile(gSaveFileMgr, mUnk_10, 0x260c, 0, 0) == 0) {
-            s32 r;
-            DC_FlushRange(&mUnk_10->mUnk_260c, 0x30d4);
-            r = WriteSaveFile(gSaveFileMgr, &mUnk_10->mUnk_260c, 0x30d4, 1, 0);
-            if (r != 0 && r != 6) {
-                mUnk_04 = 1;
+    if (mSaveFrames == SAVING_WRITE_FRAME) {
+        DC_FlushRange(mSaveBuffer, sizeof(GameDataCopy));
+        if (WriteSaveFile(gSaveFileMgr, mSaveBuffer, sizeof(GameDataCopy), 0, FALSE) == 0) {
+            s32 result;
+            DC_FlushRange(&mSaveBuffer->mUnk_260c, sizeof(SaveDataCopy));
+            result = WriteSaveFile(gSaveFileMgr, &mSaveBuffer->mUnk_260c, sizeof(SaveDataCopy), 1, FALSE);
+            if (result != 0 && result != 6) {
+                mFailed = TRUE;
             }
         } else {
-            mUnk_04 = 1;
+            mFailed = TRUE;
         }
-    } else if (mUnk_08 > 30) {
-        if (mUnk_04 == 0) {
-            if (mUnk_05 == 0) {
-                u32 r = AdvanceSaveRequests(gSaveFileMgr);
-                if (r != 6) {
-                    if (r != 0) {
-                        mUnk_04 = 1;
-                        return 1;
+    } else if (mSaveFrames > SAVING_WRITE_FRAME) {
+        if (mFailed == FALSE) {
+            if (mSaveRequestsDone == FALSE) {
+                u32 requestResult = AdvanceSaveRequests(gSaveFileMgr);
+                if (requestResult != 6) {
+                    if (requestResult != 0) {
+                        mFailed = TRUE;
+                        return TRUE;
                     }
-                    mUnk_05 = 1;
+                    mSaveRequestsDone = TRUE;
                 }
             }
         } else {
-            return 1;
+            return TRUE;
         }
-        if (mUnk_08 == 0x15e) {
+        if (mSaveFrames == 0x15e) {
             gModeMgr->vfunc_85(0);
         }
     }
-    mUnk_08++;
-    if (mUnk_08 > 0x294) {
-        return 1;
+    mSaveFrames++;
+    if (mSaveFrames > SAVING_FRAME_COUNT) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_ov009_020facec() {
+// Whether the save starts by asking with a dialog.
+s32 ShouldShowSaveDialog() {
     if (gGameData->mSaveDataLoaded == 0) {
-        return 0;
+        return FALSE;
     }
     if (GetStat(gPlayStats, 0x11000013) <= 1) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-SaveDialog::SaveDialog(s32 a) : mUnk_04(0), mUnk_08(a) {}
+SaveDialog::SaveDialog(s32 textId) : mAnsweredFrames(0), mMessage(textId) {}
 
 inline s32 State::func_v2() {
-    return 1;
+    return TRUE;
 }
 
-static inline void func_ov009_020fa558_inline(Unk020fa3a0 *t, s32 a) {
-    t->mUnk_00 = 0;
+static inline void ShowSaveMessage(SaveMessage *message, s32 textId) {
+    message->mWindow = NULL;
     {
-        Unk020fa3a0D h(ShowMessageWithArgs(1, a, 0, 0, 0, 0));
-        t->func_reset(h.func_release());
+        SaveMessageWindowPointer window(ShowMessageWithArgs(1, textId, 0, 0, 0, 0));
+        message->func_reset(window.func_release());
     }
-    func_02099b40(t->mUnk_00, 1);
+    func_02099b40(message->mWindow, 1);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1300;
-    t->mUnk_00->mUnk_4d = t->mUnk_00->mUnk_4d & ~8;
+    message->mWindow->mUnk_4d = message->mWindow->mUnk_4d & ~8;
 }
 
-inline Saving::Saving(GameData *a) : mUnk_04(0), mUnk_05(0), mUnk_08(0) {
-    Unk020fa3a0 *t = &mUnk_0c;
-    func_ov009_020fa558_inline(t, 0x012e0003);
-    mUnk_10 = a;
+inline Saving::Saving(GameData *saveBuffer) : mFailed(FALSE), mSaveRequestsDone(FALSE), mSaveFrames(0) {
+    SaveMessage *message = &mMessage;
+    ShowSaveMessage(message, 0x012e0003);
+    mSaveBuffer = saveBuffer;
     gModeMgr->vfunc_84(0x0031104f, 0);
 }
 
-inline Error::Error(s32 a) : mUnk_04(0) {
-    Unk020fa3a0 *t = &mUnk_08;
-    func_ov009_020fa558_inline(t, a);
+inline Error::Error(s32 textId) : mShownFrames(0) {
+    SaveMessage *message = &mMessage;
+    ShowSaveMessage(message, textId);
 }
 
-inline RengerNet::RengerNet() : mUnk_04(0), mUnk_08(0x012e008c) {}
+inline RengerNet::RengerNet() : mUnk_04(0), mMessage(0x012e008c) {}
 
-inline SaveDialog2::SaveDialog2(s32 a) : SaveDialog(a) {}
+inline SaveDialog2::SaveDialog2(s32 textId) : SaveDialog(textId) {}
 
-inline SaveDialog1::SaveDialog1(s32 a) : SaveDialog(a) {}
+inline SaveDialog1::SaveDialog1(s32 textId) : SaveDialog(textId) {}
 
-inline SaveDialog0::SaveDialog0(s32 a) : SaveDialog(a) {}
+inline SaveDialog0::SaveDialog0(s32 textId) : SaveDialog(textId) {}
 
 FactoryBase *ModeSaveComplete::UpdateMode() {
     func_02098b48(data_020f4754);
-    if (mUnk_e4B == 0) {
-        if (IsRengerNetUnlocked(gGameData) == 0) {
+    if (mUnk_e4B == NULL) {
+        if (IsRengerNetUnlocked(gGameData) == FALSE) {
             mUnk_e4B = new RengerNet();
             UnlockDeliveryMission(gGameData, 0x103a);
-            SetRengerNetUnlocked(gGameData, 1);
-            GameData *s = gGameData;
-            GameData *d = mUnk_3c;
-            *(Unk020fb044B *) d = *(Unk020fb044B *) s;
-            *(Unk020fb044C *) &d->mUnk_260c = *(Unk020fb044C *) &s->mUnk_260c;
-        } else if (func_ov009_020facec() != 0) {
+            SetRengerNetUnlocked(gGameData, TRUE);
+            GameData *game = gGameData;
+            GameData *buffer = mSaveBuffer;
+            *(GameDataCopy *) buffer = *(GameDataCopy *) game;
+            *(SaveDataCopy *) &buffer->mUnk_260c = *(SaveDataCopy *) &game->mUnk_260c;
+        } else if (ShouldShowSaveDialog() != FALSE) {
             mUnk_e4B = new SaveDialog0(0x012e001d);
         } else {
-            mUnk_e4B = new Saving(mUnk_3c);
+            mUnk_e4B = new Saving(mSaveBuffer);
         }
     }
-    if (mUnk_e4B->func_v2() != 0) {
-        if (dynamic_cast<RengerNet *>(mUnk_e4B) != 0) {
+    if (mUnk_e4B->func_v2() != FALSE) {
+        if (dynamic_cast<RengerNet *>(mUnk_e4B) != NULL) {
             delete mUnk_e4B;
-            if (func_ov009_020facec() != 0) {
+            if (ShouldShowSaveDialog() != FALSE) {
                 mUnk_e4B = new SaveDialog0(0x012e001d);
             } else {
-                mUnk_e4B = new Saving(mUnk_3c);
+                mUnk_e4B = new Saving(mSaveBuffer);
             }
-        } else if (dynamic_cast<SaveDialog0 *>(mUnk_e4B) != 0) {
-            u8 b = dynamic_cast<SaveDialog0 *>(mUnk_e4B)->mUnk_0c.mUnk_00;
+        } else if (dynamic_cast<SaveDialog0 *>(mUnk_e4B) != NULL) {
+            u8 confirmed = dynamic_cast<SaveDialog0 *>(mUnk_e4B)->mUnk_0c.mConfirmed;
             delete mUnk_e4B;
-            if (b != 0) {
+            if (confirmed != FALSE) {
                 mUnk_e4B = new SaveDialog1(0x012e008e);
             } else {
                 mUnk_e4B = new SaveDialog2(0x012e008f);
             }
-        } else if (dynamic_cast<SaveDialog1 *>(mUnk_e4B) != 0) {
-            u8 b = dynamic_cast<SaveDialog1 *>(mUnk_e4B)->mUnk_0c.mUnk_00;
+        } else if (dynamic_cast<SaveDialog1 *>(mUnk_e4B) != NULL) {
+            u8 confirmed = dynamic_cast<SaveDialog1 *>(mUnk_e4B)->mUnk_0c.mConfirmed;
             delete mUnk_e4B;
-            if (b != 0) {
-                mUnk_e4B = new Saving(mUnk_3c);
+            if (confirmed != FALSE) {
+                mUnk_e4B = new Saving(mSaveBuffer);
             } else {
                 mUnk_e4B = new SaveDialog2(0x012e008f);
             }
-        } else if (dynamic_cast<SaveDialog2 *>(mUnk_e4B) != 0) {
-            u8 b = dynamic_cast<SaveDialog2 *>(mUnk_e4B)->mUnk_0c.mUnk_00;
+        } else if (dynamic_cast<SaveDialog2 *>(mUnk_e4B) != NULL) {
+            u8 confirmed = dynamic_cast<SaveDialog2 *>(mUnk_e4B)->mUnk_0c.mConfirmed;
             delete mUnk_e4B;
-            if (b != 0) {
+            if (confirmed != FALSE) {
                 return gFactoryModeTitle;
             }
             mUnk_e4B = new SaveDialog0(0x012e001d);
-        } else if (dynamic_cast<Saving *>(mUnk_e4B) != 0) {
-            u8 b = dynamic_cast<Saving *>(mUnk_e4B)->mUnk_04;
+        } else if (dynamic_cast<Saving *>(mUnk_e4B) != NULL) {
+            u8 failed = dynamic_cast<Saving *>(mUnk_e4B)->mFailed;
             delete mUnk_e4B;
-            if (b != 0) {
+            if (failed != FALSE) {
                 mUnk_e4B = new Error(0x012e0069);
             } else {
                 return gFactoryModeTitle;
             }
-        } else if (dynamic_cast<Error *>(mUnk_e4B) != 0) {
+        } else if (dynamic_cast<Error *>(mUnk_e4B) != NULL) {
             delete mUnk_e4B;
             return gFactoryModeTitle;
         }
     }
-    return 0;
+    return NULL;
 }
 
 void ModeSaveComplete::DrawMode() {

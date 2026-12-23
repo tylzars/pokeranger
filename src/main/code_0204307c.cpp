@@ -135,7 +135,7 @@ int ComputeLength2D(int sideX, int sideZ) {
 
 // True when x and z lie in the 0x100 by 0xc0 box at the view origin, widened by margin.
 BOOL IsPointNearView(Vec3 *point, s32 margin) {
-    const Vec3 &viewOrigin = func_02024a4c_inline();
+    const Vec3 &viewOrigin = GetGhostViewOrigin();
     s32 x = viewOrigin.x;
     s32 z = viewOrigin.z;
     if (point->x > x - margin && point->x < x + margin + 0x100 && point->z > z - margin &&

@@ -3,6 +3,8 @@
 #include "types.h"
 #include "main/code_020b51f8.h"
 
+#define RANGE_BLOCK_COUNT 32
+#define RANGE_SIZE 0x200
 struct RangeAllocator {
     RangeAllocator();
     ~RangeAllocator();
@@ -10,8 +12,8 @@ struct RangeAllocator {
     /* 0x000 */ BlockHeap mFirstRange;
     /* 0x010 */ BlockHeap mSecondRange;
     /* 0x020 */ BlockHeap mFreeNodes;
-    /* 0x030 */ HeapBlock mNodes[32];
-    /* 0x2b0 */ HeapBlock *mBlocks[32];
+    /* 0x030 */ HeapBlock mNodes[RANGE_BLOCK_COUNT];
+    /* 0x2b0 */ HeapBlock *mBlocks[RANGE_BLOCK_COUNT];
 };
 
 void FreeRangeBlock(RangeAllocator *allocator, HeapBlock **block);

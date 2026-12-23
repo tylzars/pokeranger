@@ -3,6 +3,10 @@
 #include "types.h"
 #include "main/code_020b51f8.h"
 
+// Regions 0 to 3 serve the main screen, 4 to 7 the sub screen.
+#define REGION_COUNT 8
+#define SUB_REGION_FIRST 4
+#define REGION_BLOCK_COUNT 128
 struct RegionBlock {
     /* 0x00 */ HeapBlock *mNode;
     /* 0x04 */ u32 mOffset;
@@ -12,13 +16,13 @@ struct RegionAllocator {
     RegionAllocator();
     ~RegionAllocator();
 
-    /* 0x000 */ u32 mRegionStarts[8];
-    /* 0x020 */ signed char mRegionRanges[8];
-    /* 0x028 */ u8 mRegionFromStart[8];
-    /* 0x030 */ BlockHeap mRanges[8];
-    /* 0x0b0 */ HeapBlock mNodes[128];
+    /* 0x000 */ u32 mRegionStarts[REGION_COUNT];
+    /* 0x020 */ signed char mRegionRanges[REGION_COUNT];
+    /* 0x028 */ u8 mRegionFromStart[REGION_COUNT];
+    /* 0x030 */ BlockHeap mRanges[REGION_COUNT];
+    /* 0x0b0 */ HeapBlock mNodes[REGION_BLOCK_COUNT];
     /* 0xab0 */ BlockHeap mFreeNodes;
-    /* 0xac0 */ RegionBlock mBlocks[128];
+    /* 0xac0 */ RegionBlock mBlocks[REGION_BLOCK_COUNT];
 };
 
 RegionBlock *AllocInRegion(RegionAllocator *allocator, s32 region, u32 size, u32 alignment);

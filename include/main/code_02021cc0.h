@@ -297,35 +297,36 @@ void func_02023590(CaptureLine *a);
 void func_020232e0(CaptureLine *a, s32 b, s32 c, s32 d);
 void func_02023168(CaptureLine *a);
 
-void func_02023760(CaptureLine *a);
-void func_02023c5c(CaptureLine *a, s32 b, s32 c);
-void func_02023d78(CaptureLine *a);
-void func_02023fc8(CaptureLine *a);
-void func_02024114(CaptureLine *a);
-void func_0202421c(CaptureLine *a);
-void func_02024244(CaptureLine *a);
-void func_02024278(CaptureLine *a);
-void func_020242a0(CaptureLine *a);
-void func_02024550(CaptureLine *a);
-void func_02024698(CaptureLine *a);
-void func_020247a8(CaptureLine *a);
-void func_020248b8(CaptureLine *a, AgedEffect *b, s32 c);
-void func_020248fc(Unk0206a318C *a, CaptureLine *b, s32 c, Vec3 *d, AgedEffect *e, s32 f, Vec3 *g, u16 h);
+void UpdateLineTypeEffects(CaptureLine *line);
+void SpawnKooriPoints(CaptureLine *line, s32 startX, s32 startY);
+void UpdateKooriPoints(CaptureLine *line);
+void UpdateKooriLine(CaptureLine *line);
+void UpdateHonooLine(CaptureLine *line);
+void UpdateDenkiLine(CaptureLine *line);
+void UpdateDragonLine(CaptureLine *line);
+void UpdateKakutouLine(CaptureLine *line);
+void UpdateHikouLine(CaptureLine *line);
+void UpdateDokuLine(CaptureLine *line);
+void UpdateJimenLine(CaptureLine *line);
+void UpdateKusaLine(CaptureLine *line);
+void IncrementAgedEffectFrames(CaptureLine *line, AgedEffect *effects, s32 count);
+void SpawnAgedEffect(Unk0206a318C *handle, CaptureLine *line, s32 effectId, Vec3 *pos, AgedEffect *effects, s32 count,
+                     Vec3 *direction, u16 targetMask);
 
 struct Unk02024a4c {
     /* 0x00 */ u8 pad_00[0xc];
-    /* 0x0c */ Vec3 mUnk_0c;
+    /* 0x0c */ Vec3 mVelocity;
 };
 
-void func_02025a54(CaptureLine *a);
-void func_02025858(CaptureLine *a);
-void func_020257e8(Unk02024a4c *a, Unk020655e0 *b);
-void func_020254e8(CaptureLine *a);
-void func_020253a4(CaptureLine *a, Vec3 *b, Vec3 *c);
-void func_02025140(CaptureLine *a);
-void func_02024edc(CaptureLine *a);
-void func_02024d84(CaptureLine *a, Vec3 *b);
-void func_02024a4c(CaptureLine *a);
+void ReadLineTouchInput(CaptureLine *line);
+void UpdateLineLoops(CaptureLine *line);
+void BounceMizuEffect(Unk02024a4c *area, Unk020655e0 *other);
+void UpdateMizuLine(CaptureLine *line);
+void SpawnMizuBurst(CaptureLine *line, Vec3 *pos, Vec3 *velocity);
+void UpdateIwaLine(CaptureLine *line);
+void UpdateMusiLine(CaptureLine *line);
+void SpawnGhostEffect(CaptureLine *line, Vec3 *pos);
+void UpdateGhostLine(CaptureLine *line);
 
 void SpawnBrokenLineParticles(CaptureLine *line);
 void SpawnLineHitParticles(CaptureLine *line);

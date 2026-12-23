@@ -20,7 +20,7 @@ HeapBlock **AllocInRange(RangeAllocator *allocator, u32 size, s32 useFirst) {
     }
     if (block != NULL) {
         slot = allocator->mBlocks;
-        for (i = 0; i < 32; i++) {
+        for (i = 0; i < RANGE_BLOCK_COUNT; i++) {
             if (*slot == NULL) {
                 *slot = block;
                 return slot;

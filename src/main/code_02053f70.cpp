@@ -263,7 +263,7 @@ MapBg::~MapBg() {
         FreeBlock(mTintedPalette);
     }
     if (mCharsBlock != 0) {
-        func_0201c970(gRegionAllocator, &mCharsBlock->mNode);
+        FreeMainRegionBlock(gRegionAllocator, &mCharsBlock->mNode);
         mCharsBlock = 0;
     }
     LineScrollMgr *lineScrollMgr = gLineScrollMgr;
@@ -285,7 +285,7 @@ BOOL QueuePlainMapBgChars(MapBg *mapBg) {
         size = limit;
     }
     if (mapBg->mCharsBlock == 0) {
-        mapBg->mCharsBlock = func_0201c9b8(gRegionAllocator, mapBg->mBgNumber, limit, 64);
+        mapBg->mCharsBlock = AllocInMainRegion(gRegionAllocator, mapBg->mBgNumber, limit, 64);
     }
     if (mapBg->mCharsBlock != 0) {
         if (mapBg->mBgNumber == 2) {
@@ -325,7 +325,7 @@ BOOL QueueCellMapBgChars(MapBg *mapBg, s32 uploadAll) {
         slotCount = limit / cellBytes;
     }
     if (mapBg->mCharsBlock == 0) {
-        mapBg->mCharsBlock = func_0201c9b8(gRegionAllocator, bgNumber, limit, 64);
+        mapBg->mCharsBlock = AllocInMainRegion(gRegionAllocator, bgNumber, limit, 64);
     }
     if (mapBg->mCharsBlock == 0) {
         return FALSE;
@@ -765,7 +765,7 @@ void MapBg::vfunc_2() {
 
 void MapBg::ReleaseBg() {
     mFullUploadPending = TRUE;
-    func_0201c970(gRegionAllocator, &mCharsBlock->mNode);
+    FreeMainRegionBlock(gRegionAllocator, &mCharsBlock->mNode);
     mCharsBlock = 0;
     LineScrollMgr *lineScrollMgr = gLineScrollMgr;
     StopLineScrollWaves(lineScrollMgr, GetBgBit(mBgNumber));

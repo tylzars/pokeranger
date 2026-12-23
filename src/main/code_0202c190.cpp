@@ -29,7 +29,7 @@ Bg::~Bg() {
         FreeRangeBlock(gRangeAllocator, mPaletteBlock);
     }
     if (mCharsBlock != NULL) {
-        func_0201c970(gRegionAllocator, &mCharsBlock->mNode);
+        FreeMainRegionBlock(gRegionAllocator, &mCharsBlock->mNode);
     }
     if (mNext != NULL) {
         mNext->mPrev = mPrev;

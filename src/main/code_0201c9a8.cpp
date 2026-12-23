@@ -2,10 +2,10 @@
 
 #pragma thumb on
 
-RegionBlock *func_0201c9b8(RegionAllocator *a, s32 b, u32 c, u32 d) {
-    return AllocInRegion(a, b, c, d);
+RegionBlock *AllocInMainRegion(RegionAllocator *allocator, s32 region, u32 size, u32 alignment) {
+    return AllocInRegion(allocator, region, size, alignment);
 }
 
-RegionBlock *func_0201c9a8(RegionAllocator *a, s32 b, u32 c, u32 d) {
-    return AllocInRegion(a, b + 4, c, d);
+RegionBlock *AllocInSubRegion(RegionAllocator *allocator, s32 region, u32 size, u32 alignment) {
+    return AllocInRegion(allocator, region + SUB_REGION_FIRST, size, alignment);
 }

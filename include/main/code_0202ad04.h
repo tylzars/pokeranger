@@ -5,13 +5,8 @@
 struct Bg;
 
 struct BgCntBits {
-    /* 00 */ u16 mUnk_00_0 : 14;
+    /* 00 */ u16 : 14;
     /* 00 */ u16 mScreenSize : 2;
-};
-
-struct Unk0202ad04D {
-    /* 00 */ s16 mUnk_00_0 : 14;
-    /* 00 */ s16 mUnk_00_14 : 2;
 };
 
 union BgCntWord {
@@ -41,7 +36,7 @@ public:
 
 struct DispCntBits {
     /* 00 */ u32 mBgMode : 3;
-    /* 00 */ u32 mUnk_00_3 : 29;
+    /* 00 */ u32 : 29;
 };
 
 union DispCntWord {

@@ -3,6 +3,8 @@
 #include "types.h"
 #include "main/code_0201c9c4.h"
 
-void SetRegionRangesEx(RegionAllocator *allocator, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g, u32 h, u32 i, u32 j, u32 k,
-                       u32 l, u32 m, u32 n, u32 o, u32 p, u32 q);
-void SetRegionRanges(RegionAllocator *a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g, u32 h, u32 i);
+void SetRegionRangesEx(RegionAllocator *allocator, u32 start0, u32 end0, u32 start1, u32 end1, u32 start2, u32 end2,
+                       u32 start3, u32 end3, u32 start4, u32 end4, u32 start5, u32 end5, u32 start6, u32 end6,
+                       u32 start7, u32 end7);
+void SetRegionRanges(RegionAllocator *allocator, u32 start0, u32 end0, u32 start1, u32 end1, u32 start2, u32 end2,
+                     u32 start3, u32 end3);

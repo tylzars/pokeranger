@@ -11,6 +11,11 @@
 #include "main/code_0201f150.h"
 
 struct GameData;
+// Frames of the save states.
+#define ERROR_FRAME_COUNT 180
+#define SAVE_DIALOG_CLOSE_FRAME_COUNT 10
+#define SAVING_WRITE_FRAME 30
+#define SAVING_FRAME_COUNT 0x294
 class State;
 
 class ModeSaveCompleteInit : public Mode {
@@ -30,94 +35,94 @@ public:
 
     /* 34 */ s32 mUnk_34;
     /* 38 */ s32 mUnk_38;
-    /* 3c */ GameData *mUnk_3c;
+    /* 3c */ GameData *mSaveBuffer;
     /* 40 */ u8 pad_40[0x4];
-    /* 44 */ Unk020f4fd0 mUnk_44;
-    /* 48 */ MessageTextMgr mUnk_48;
-    /* 78 */ Unk020f4754 mUnk_78;
+    /* 44 */ Unk020f4fd0 mFont;
+    /* 48 */ MessageTextMgr mMessages;
+    /* 78 */ Unk020f4754 mWindowMgr;
     union {
         /* e4 */ s32 mUnk_e4;
         /* e4 */ State *mUnk_e4B;
     };
 };
 
-struct Unk020fa3a0E {
-    MessageWindow *mUnk_00;
+struct SaveMessageWindowCarrier {
+    MessageWindow *mWindow;
 };
 
-struct Unk020fa3a0 {
+struct SaveMessage {
     static void *operator new(unsigned long a) {
         return ::operator new(a);
     }
     static void operator delete(void *a) {
         ::operator delete(a);
     }
-    Unk020fa3a0() {}
-    Unk020fa3a0(s32 a);
-    void func_reset(Unk020fa3a0E a) {
-        MessageWindow *b = a.mUnk_00;
-        MessageWindow *o = mUnk_00;
-        if (o != a.mUnk_00) {
-            if (o != 0) {
-                o->~MessageWindow();
-                ::operator delete(o);
+    SaveMessage() {}
+    SaveMessage(s32 a);
+    void func_reset(SaveMessageWindowCarrier ref) {
+        MessageWindow *window = ref.mWindow;
+        MessageWindow *held = mWindow;
+        if (held != ref.mWindow) {
+            if (held != NULL) {
+                held->~MessageWindow();
+                ::operator delete(held);
             }
-            mUnk_00 = b;
+            mWindow = window;
         }
     }
-    ~Unk020fa3a0() {
-        func_02098ab4(data_020f4754, mUnk_00);
-        MessageWindow *p = mUnk_00;
-        if (p != 0) {
-            p->~MessageWindow();
-            ::operator delete(p);
+    ~SaveMessage() {
+        func_02098ab4(data_020f4754, mWindow);
+        MessageWindow *window = mWindow;
+        if (window != NULL) {
+            window->~MessageWindow();
+            ::operator delete(window);
         }
     }
 
-    /* 00 */ MessageWindow *mUnk_00;
+    /* 00 */ MessageWindow *mWindow;
 };
 
-struct Unk020fa3a0D {
-    Unk020fa3a0D(MessageWindow *a) : mUnk_00(a) {}
-    ~Unk020fa3a0D() {
-        MessageWindow *p = mUnk_00;
-        if (p != 0) {
-            p->~MessageWindow();
-            ::operator delete(p);
+struct SaveMessageWindowPointer {
+    SaveMessageWindowPointer(MessageWindow *window) : mWindow(window) {}
+    ~SaveMessageWindowPointer() {
+        MessageWindow *window = mWindow;
+        if (window != NULL) {
+            window->~MessageWindow();
+            ::operator delete(window);
         }
     }
-    Unk020fa3a0E func_release() {
-        MessageWindow *p = mUnk_00;
-        mUnk_00 = 0;
-        Unk020fa3a0E r;
-        r.mUnk_00 = p;
-        return r;
+    SaveMessageWindowCarrier func_release() {
+        MessageWindow *window = mWindow;
+        mWindow = NULL;
+        SaveMessageWindowCarrier ref;
+        ref.mWindow = window;
+        return ref;
     }
 
-    /* 00 */ MessageWindow *mUnk_00;
+    /* 00 */ MessageWindow *mWindow;
 };
 
-inline Unk020fa3a0::Unk020fa3a0(s32 a) {
-    mUnk_00 = 0;
+inline SaveMessage::SaveMessage(s32 textId) {
+    mWindow = NULL;
     {
-        Unk020fa3a0D t(ShowMessageWithArgs(1, a, 0, 0, 0, 0));
-        func_reset(t.func_release());
+        SaveMessageWindowPointer window(ShowMessageWithArgs(1, textId, 0, 0, 0, 0));
+        func_reset(window.func_release());
     }
-    func_02099b40(mUnk_00, 1);
+    func_02099b40(mWindow, 1);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1300;
-    mUnk_00->mUnk_4d = mUnk_00->mUnk_4d & ~8;
+    mWindow->mUnk_4d = mWindow->mUnk_4d & ~8;
 }
 
-struct Unk020fa3a0B {
-    Unk020fa3a0B(s32 a) {
-        Unk020fa3a0 *h = new Unk020fa3a0(a);
-        mUnk_00 = h;
+struct SaveMessagePointer {
+    SaveMessagePointer(s32 textId) {
+        SaveMessage *message = new SaveMessage(textId);
+        mMessage = message;
     }
-    ~Unk020fa3a0B() {
-        delete mUnk_00;
+    ~SaveMessagePointer() {
+        delete mMessage;
     }
 
-    /* 00 */ Unk020fa3a0 *mUnk_00;
+    /* 00 */ SaveMessage *mMessage;
 };
 
 class State {
@@ -132,51 +137,51 @@ public:
     virtual s32 func_v2();
 };
 
-class UnkStruct_020fae84 {
+class ConfirmPrompt {
 public:
-    UnkStruct_020fae84() : mUnk_00(0), mUnk_04(0, 9) {
-        func_0208ee58(&mUnk_04, 15, 128, 96, 30, 0);
+    ConfirmPrompt() : mConfirmed(0), mPromptButtons(0, 9) {
+        func_0208ee58(&mPromptButtons, 15, 128, 96, 30, 0);
     }
-    ~UnkStruct_020fae84() {}
-    s32 func_ov009_020fae84();
+    ~ConfirmPrompt() {}
+    s32 UpdateConfirmPrompt();
 
-    /* 00 */ u8 mUnk_00;
-    /* 04 */ UnkStruct_0208eebc mUnk_04;
-    /* 74 */ HSN::FgmHandle mUnk_74;
+    /* 00 */ u8 mConfirmed;
+    /* 04 */ UnkStruct_0208eebc mPromptButtons;
+    /* 74 */ HSN::FgmHandle mFgmHandle;
 };
 
 class SaveDialog : public State {
 public:
-    SaveDialog(s32 a);
+    SaveDialog(s32 textId);
     virtual ~SaveDialog();
     virtual s32 func_v2();
 
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ Unk020fa3a0B mUnk_08;
-    /* 0c */ UnkStruct_020fae84 mUnk_0c;
+    /* 04 */ u32 mAnsweredFrames;
+    /* 08 */ SaveMessagePointer mMessage;
+    /* 0c */ ConfirmPrompt mUnk_0c;
 };
 
 class Saving : public State {
 public:
-    Saving(GameData *a);
+    Saving(GameData *saveBuffer);
     virtual ~Saving();
     virtual s32 func_v2();
 
-    /* 04 */ u8 mUnk_04;
-    /* 05 */ u8 mUnk_05;
+    /* 04 */ u8 mFailed;
+    /* 05 */ u8 mSaveRequestsDone;
     /* 06 */ u8 pad_06[0x2];
-    /* 08 */ u32 mUnk_08;
-    /* 0c */ Unk020fa3a0 mUnk_0c;
-    /* 10 */ GameData *mUnk_10;
+    /* 08 */ u32 mSaveFrames;
+    /* 0c */ SaveMessage mMessage;
+    /* 10 */ GameData *mSaveBuffer;
 };
 
-s32 func_ov009_020facec();
+s32 ShouldShowSaveDialog();
 
-struct Unk020fb044B {
+struct GameDataCopy {
     /* 00 */ u32 pad_00[0x983];
 };
 
-struct Unk020fb044C {
+struct SaveDataCopy {
     /* 00 */ u32 pad_00[0xc35];
 };
 
@@ -189,29 +194,29 @@ public:
         /* 04 */ u8 pad_04[0x4];
         /* 04 */ u32 mUnk_04;
     };
-    /* 08 */ Unk020fa3a0B mUnk_08;
+    /* 08 */ SaveMessagePointer mMessage;
 };
 
 class SaveDialog0 : public SaveDialog {
 public:
-    SaveDialog0(s32 a);
+    SaveDialog0(s32 textId);
 };
 
 class SaveDialog1 : public SaveDialog {
 public:
-    SaveDialog1(s32 a);
+    SaveDialog1(s32 textId);
 };
 
 class SaveDialog2 : public SaveDialog {
 public:
-    SaveDialog2(s32 a);
+    SaveDialog2(s32 textId);
 };
 
 class Error : public State {
 public:
-    Error(s32 a);
+    Error(s32 textId);
     virtual s32 func_v2();
 
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ Unk020fa3a0 mUnk_08;
+    /* 04 */ u32 mShownFrames;
+    /* 08 */ SaveMessage mMessage;
 };

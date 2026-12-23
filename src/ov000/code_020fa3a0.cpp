@@ -423,7 +423,7 @@ MenuFileSelect::~MenuFileSelect() {
         FreeBlock(mMessageArgText);
     }
     if (mCharsBlock != NULL) {
-        func_0201c970(gRegionAllocator, mCharsBlock);
+        FreeMainRegionBlock(gRegionAllocator, mCharsBlock);
         mCharsBlock = NULL;
     }
     if (mPaletteBlock != NULL) {

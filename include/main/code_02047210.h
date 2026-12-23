@@ -1050,7 +1050,7 @@ public:
     /* 0x73cc */ Unk02003260R *mUnk_73cc;
 };
 
-static inline Vec3 func_02024a4c_inline() {
+static inline Vec3 GetGhostViewOrigin() {
     if (gMapMgr->mUnk_6f2c) {
         return gMapMgr->mUnk_6f2c->mUnk_19ec;
     }

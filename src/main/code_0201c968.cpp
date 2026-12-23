@@ -1,10 +1,10 @@
 #include "main/code_0201c968.h"
 #include "main/code_0201c978.h"
 
-void func_0201c970(RegionAllocator *a, HeapBlock **b) {
-    FreeRegionBlock(a, b);
+void FreeMainRegionBlock(RegionAllocator *allocator, HeapBlock **block) {
+    FreeRegionBlock(allocator, block);
 }
 
-void func_0201c968(RegionAllocator *a, HeapBlock **b) {
-    FreeRegionBlock(a, b);
+void FreeSubRegionBlock(RegionAllocator *allocator, HeapBlock **block) {
+    FreeRegionBlock(allocator, block);
 }
