@@ -84,7 +84,7 @@ Vec3 InitYakumonoAbility(Yakumono *yakumono, Pokemon *pokemon) {
     s32 i;
     yakumono->mUnk_69c = pokemon->GetCharacterId();
     for (i = 0; i < 8; i++) {
-        yakumono->mAbilityObjDescs[i] = pokemon->func_02005400(gCharacterObjDescNames[i]);
+        yakumono->mAbilityObjDescs[i] = pokemon->FindPokemonDataFileRefEntry(gCharacterObjDescNames[i]);
     }
     yakumono->mSecondBillboard = CreateBillboard(gBillboardPool, yakumono->mAbilityObjDescs[0]);
     SetBillboardColor(*yakumono->mSecondBillboard, 0x7fff);

@@ -199,11 +199,11 @@ void Player::SetRideHeading(s32 heading) {
     }
 }
 
-s32 func_02014038(Player *a) {
+BOOL IsMenuOpenAllowed(Player *character) {
     MapParams *record;
     s32 isBlocked;
-    if (a->mUnk_00 != NULL) {
-        record = a->mUnk_00->mParams;
+    if (character->mUnk_00 != NULL) {
+        record = character->mUnk_00->mParams;
         if (record != NULL) {
             isBlocked = record->mPlayerActionsDisabled != 0;
         } else {
@@ -214,15 +214,15 @@ s32 func_02014038(Player *a) {
         }
     }
     enum Unk02014038A { Unk02014038A_0 };
-    Unk02014038A state = (Unk02014038A) a->mState;
+    Unk02014038A state = (Unk02014038A) character->mState;
     return gPlayerStateFlags[state].mFlags[0];
 }
 
-s32 func_02013fdc(Player *a) {
+BOOL IsTouchAllowed(Player *character) {
     MapParams *record;
     s32 isBlocked;
-    if (a->mUnk_00 != NULL) {
-        record = a->mUnk_00->mParams;
+    if (character->mUnk_00 != NULL) {
+        record = character->mUnk_00->mParams;
         if (record != NULL) {
             isBlocked = record->mPlayerActionsDisabled != 0;
         } else {
@@ -233,11 +233,11 @@ s32 func_02013fdc(Player *a) {
         }
     }
     enum Unk02013fdcA { Unk02013fdcA_0 };
-    Unk02013fdcA state = (Unk02013fdcA) a->mState;
+    Unk02013fdcA state = (Unk02013fdcA) character->mState;
     return gPlayerStateFlags[state].mFlags[1];
 }
 
-s32 func_02013f80(Player *character) {
+BOOL IsMemberRecallAllowed(Player *character) {
     MapParams *record;
     if (character->mUnk_00 != NULL) {
         record = character->mUnk_00->mParams;
@@ -250,7 +250,8 @@ s32 func_02013f80(Player *character) {
     return gPlayerStateFlags[state].mFlags[15];
 }
 
-BOOL func_02013f6c(Player *character) {
+// Using a recall ladder calls the members back.
+BOOL IsOnRecallLadder(Player *character) {
     return (character->mCollisionBits & 0x80) != 0;
 }
 
@@ -397,7 +398,7 @@ static inline s32 func_02012ef4_inline(Map *map) {
 Player::Player(PlayerMemberRecord *spawn, Map *map)
     : Character(map), mListHead(NULL), mNextCharacter(NULL), mPrevCharacter(NULL), mShadow(0), mStateFgmId(0),
       mTerrainEnabled(1), mHitAreaEnabled(0), mCollisionBits(0), mUpdateFrames(0), mUnk_60c(0), mSpawnedOnLadder(0),
-      mUpdateHeld(0), mUpdateHoldTimer(0), mHit(0), mUnk_613(0), mToonShaded(0), mInvincible(0),
+      mUpdateHeld(0), mUpdateHoldTimer(0), mHit(0), mPushedByCharacter(0), mToonShaded(0), mInvincible(0),
       mInvincibleTimerPaused(0), mHitDisabled(0), mInvincibleTimer(0), mNoHitTimer(0), mMotion(0), mUnk_680(0),
       mUnk_684(0), mUnk_688(0) {
     Player *a = this;
@@ -636,14 +637,14 @@ Player::Player(PlayerMemberRecord *spawn, Map *map)
             SetCondition8EffectHold(a, 1);
         }
         if (a->mUnk_5f4.mUnk_02 != 0) {
-            a->func_02004fdc(1);
+            a->SetConditionFlag20(1);
         }
         if (a->mUnk_5f4.mUnk_04 != 0) {
-            a->func_02004fb0(1);
+            a->SetConditionFlag80(1);
         }
         if (a->mUnk_5f4.mCondition4Timer != 0) {
             SetCondition4Effect(a, 1);
-            a->func_02010b58();
+            a->SetRandomInputRotation();
         }
         if ((a->mUnk_5f4.mStatusFlags & 1) > 0) {
             a->StartHover(0);
@@ -687,22 +688,22 @@ void KeepPlayerHeldInput(Player *character) {
 }
 
 s32 Player::GetPlayerKind() {
-    s32 b;
-    NpcParams *c;
+    s32 entryIndex;
+    NpcParams *entry;
     if (mKind == 1) {
         return gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[mPartyIndex]].mPlayerKind;
     } else if (mKind == 2) {
-        b = GetCharacterId();
-        if (b < 0) {
+        entryIndex = GetCharacterId();
+        if (entryIndex < 0) {
             return 2;
         }
         if (gMissionData->mLoadedData != NULL) {
-            c = &gMissionData->mLoadedData->mNpcParams[b];
+            entry = &gMissionData->mLoadedData->mNpcParams[entryIndex];
         } else {
-            c = NULL;
+            entry = NULL;
         }
-        if (c != NULL) {
-            return c->mPlayerKind;
+        if (entry != NULL) {
+            return entry->mPlayerKind;
         }
         return 2;
     }
@@ -897,30 +898,31 @@ void Player::SetAnimUpdatesEnabled(s32 enabled) {
         mCharacterFlags = mCharacterFlags & ~0x800;
     }
     if (enabled != 0) {
-        SetCharacterHeading(this, mUnk_6b4);
+        SetCharacterHeading(this, mSavedHeading);
         if (mRideKind != 0 && mRideAnimator.mBillboard != 0) {
-            SetRideHeading(mUnk_6b4);
+            SetRideHeading(mSavedHeading);
         }
     } else {
-        mUnk_6b4 = GetHeading();
+        mSavedHeading = GetHeading();
     }
 }
 
-void Player::func_02012574() {
-    Vec3 v = *vfunc_08();
+// Stores the distance up the screen to the first collision cell, plus a margin, as the rise offset.
+void Player::SetupRiseOffset() {
+    Vec3 probe = *vfunc_08();
     s32 i;
     for (i = 0; i < 96; i++) {
-        Vec3 *p = vfunc_08();
-        v.x = p->x;
-        v.y = p->y;
-        v.z = p->z;
-        v.z = v.z - (i << 9);
-        if (GetProbeNonFlowCollisionBitsAt(*this, &v, 6) != 0) {
+        Vec3 *position = vfunc_08();
+        probe.x = position->x;
+        probe.y = position->y;
+        probe.z = position->z;
+        probe.z = probe.z - (i << 9);
+        if (GetProbeNonFlowCollisionBitsAt(*this, &probe, 6) != 0) {
             break;
         }
     }
-    v.z = v.z - 0x800;
-    mRiseOffset = vfunc_08()->z - v.z;
+    probe.z = probe.z - 0x800;
+    mRiseOffset = vfunc_08()->z - probe.z;
 }
 
 BOOL Player::SetupFallPastCells() {
@@ -1277,13 +1279,14 @@ BOOL Player::FindFreeSpotBelow(Vec3 *spot) {
     return TRUE;
 }
 
-s32 Player::func_020117f4() {
+// Faces down the screen and stops the move input from turning the player, for a ladder.
+s32 Player::FaceDownAndDisableTurn() {
     SetHeading(0x3244);
     SetCharacterTurnEnabled(this, 0);
     return TRUE;
 }
 
-s32 Player::func_020117bc() {
+s32 Player::FaceDownAndEnableTurn() {
     SetHeading(0x3244);
     SetCharacterTurnEnabled(this, 1);
     mState63VelocityZ = 0;
@@ -1490,7 +1493,7 @@ BOOL Player::TryUseLadder() {
         }
         if (IsOffLadder(this) == 0) {
             if (mSpawnedOnLadder != 0) {
-                func_020117f4();
+                FaceDownAndDisableTurn();
                 EnterLadderState();
                 return TRUE;
             }
@@ -1520,10 +1523,10 @@ BOOL Player::TryUseLadder() {
                 return TRUE;
             }
             if (v.z > 0) {
-                func_020117f4();
+                FaceDownAndDisableTurn();
                 EnterLadderDownState();
             } else {
-                func_020117f4();
+                FaceDownAndDisableTurn();
                 EnterLadderState();
                 s32 r = GetProbeTerrainAt(*this, vfunc_08());
                 mFgmHandles[0].Play(GetLadderStepFgm(r));
@@ -1536,7 +1539,7 @@ BOOL Player::TryUseLadder() {
 
 BOOL Player::TryEnterState63() {
     if (mUnk_00 != NULL && mUnk_00->mMapId == 61 && mTerrainEnabled != 0 &&
-        (mState == 1 || ((u32) (mState - 3) <= 3)) && func_020117bc() != 0) {
+        (mState == 1 || ((u32) (mState - 3) <= 3)) && FaceDownAndEnableTurn() != 0) {
         EnterState63();
         return TRUE;
     }
@@ -1582,17 +1585,18 @@ void Player::SetStatusValues(StatusValues status) {
     }
 }
 
-void Player::func_02010ba4() {
-    u16 b = RandomBelow(&gMapMgr->mRandom, 360) + 600;
-    if (mUnk_5f4.mCondition4Timer < b) {
-        mUnk_5f4.mCondition4Timer = b;
+void Player::StartCondition4Timer() {
+    u16 frames = RandomBelow(&gMapMgr->mRandom, 360) + 600;
+    if (mUnk_5f4.mCondition4Timer < frames) {
+        mUnk_5f4.mCondition4Timer = frames;
     }
-    func_02010b58();
+    SetRandomInputRotation();
 }
 
-void Player::func_02010b58() {
+// Picks a quarter, half or three quarter turn for the move input, and when to pick again.
+void Player::SetRandomInputRotation() {
     mInputRotationTimer = RandomBelow(&gMapMgr->mRandom, 360) + 120;
-    mUnk_6e6 = RandomBelow(&gMapMgr->mRandom, 3);
+    mInputRotation = RandomBelow(&gMapMgr->mRandom, 3);
 }
 
 void Player::StartSlowTimer() {
@@ -1621,7 +1625,7 @@ void Player::ApplyHitArea(HitArea *area) {
         knockedBack = 1;
     }
     if (typeBits & 0x400000) {
-        func_02010ba4();
+        StartCondition4Timer();
         SetCondition4Effect(this, 1);
         statused = 1;
     }
@@ -1692,35 +1696,35 @@ void Player::ApplyHitArea(HitArea *area) {
 void Player::func_020024b0(HitArea *a, Character *b) {}
 
 Vec3 Player::func_02002434() {
-    Vec3 v;
-    Vec3 w;
-    SetVec(&v, mCharacterData->mEffectOffsetX << 9, mCharacterData->mEffectOffsetY << 9, 0);
-    w.x = mDrawOffsetX;
-    w.y = mDrawOffsetY;
-    w.z = mDrawOffsetZ;
-    AddToVec(&v, w);
-    return v;
+    Vec3 offset;
+    Vec3 drawOffset;
+    SetVec(&offset, mCharacterData->mEffectOffsetX << 9, mCharacterData->mEffectOffsetY << 9, 0);
+    drawOffset.x = mDrawOffsetX;
+    drawOffset.y = mDrawOffsetY;
+    drawOffset.z = mDrawOffsetZ;
+    AddToVec(&offset, drawOffset);
+    return offset;
 }
 
 void Player::StartCaptureReaction() {
     mNoHitTimer = 60;
 }
 
-void Player::StopCaptureReaction(s32 damageKind) {
+void Player::StopCaptureReaction(s32 captureResult) {
     KeepPlayerHeldInput(this);
-    if (damageKind == 3 || damageKind == 4 || damageKind == 1) {
-        s32 c = mPlayerParams->mState48InvincibleFrameCount;
-        mInvincibleTimer = c;
-        if (c > 0) {
+    if (captureResult == 3 || captureResult == 4 || captureResult == 1) {
+        s32 frames = mPlayerParams->mState48InvincibleFrameCount;
+        mInvincibleTimer = frames;
+        if (frames > 0) {
             mInvincible = 1;
         } else {
             mInvincible = 0;
         }
         KeepPlayerHeldInput(this);
-    } else if (damageKind == 2) {
-        s32 c = mPlayerParams->mState49InvincibleFrameCount;
-        mInvincibleTimer = c;
-        if (c > 0) {
+    } else if (captureResult == 2) {
+        s32 frames = mPlayerParams->mState49InvincibleFrameCount;
+        mInvincibleTimer = frames;
+        if (frames > 0) {
             mInvincible = 1;
         } else {
             mInvincible = 0;
@@ -1734,30 +1738,30 @@ BOOL Player::TryTouch(s32 b, s32 c) {
     return TRUE;
 }
 
-BOOL Player::TryStartTalkOrScript(s32 b) {
-    MapSpawnMgr *d;
-    s32 e;
-    s32 f;
+BOOL Player::TryStartTalkOrScript(s32 playerIndex) {
+    MapSpawnMgr *spawnMgr;
+    s32 scriptId;
+    s32 talkId;
     if (mKind == 2) {
         if (IsCharacterOnScreen(this) == 0) {
             return FALSE;
         }
     }
-    if ((this)->Character::TryStartTalkOrScript(b) != 0) {
+    if ((this)->Character::TryStartTalkOrScript(playerIndex) != 0) {
         return TRUE;
     }
     if (mKind != 1 && mKind == 2) {
         if (mSpawnId != -1) {
-            d = mUnk_00->mSpawnMgr;
-            if (d != NULL) {
-                e = GetSpawnTalkScriptId(d, mSpawnId);
-                f = GetSpawnTalkMessageId(d, mSpawnId);
-                if (e != 0) {
-                    gModeMgr->func_v112(b, e, this, 0);
+            spawnMgr = mUnk_00->mSpawnMgr;
+            if (spawnMgr != NULL) {
+                scriptId = GetSpawnTalkScriptId(spawnMgr, mSpawnId);
+                talkId = GetSpawnTalkMessageId(spawnMgr, mSpawnId);
+                if (scriptId != 0) {
+                    gModeMgr->func_v112(playerIndex, scriptId, this, 0);
                     return TRUE;
                 }
-                if (f != 0) {
-                    gModeMgr->StartTalk(b, f, this);
+                if (talkId != 0) {
+                    gModeMgr->StartTalk(playerIndex, talkId, this);
                     return TRUE;
                 }
             }

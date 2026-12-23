@@ -242,7 +242,7 @@ void SteerToFollowPosition(PlayerPad *control, Player *follower, s32 partyIndex,
     }
 }
 
-BOOL PlayerPad::func_v5() {
+BOOL PlayerPad::IsDone() {
     return FALSE;
 }
 

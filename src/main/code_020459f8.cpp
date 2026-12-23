@@ -16,7 +16,7 @@ s32 TPTargetMgr::OnTouchPressed(s32 a, Unk020346f0D *b, TPTarget *c) {
 
 void TPTargetMgr::SetDragHidden(s32 a, u8 b) {}
 
-void TPTargetMgr::NopAfterPlayerTouch(s32 a) {}
+void TPTargetMgr::NopAfterPlayerTouch(s32 playerIndex) {}
 
 void TPTargetMgr::DrawDrag(s32 a) {}
 
@@ -30,7 +30,7 @@ void TPTargetMgr::FinishDrag(s32 a) {}
 
 void TPTargetMgr::StopDrag(s32 a) {}
 
-void TPTargetMgr::SetHoldAfterDrag(s32 a, u8 b) {}
+void TPTargetMgr::SetHoldAfterDrag(s32 playerIndex, u8 holdAfterDrag) {}
 
 void TPTargetMgr::StartDrag(s32 a) {}
 

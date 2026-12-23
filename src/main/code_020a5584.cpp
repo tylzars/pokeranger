@@ -304,7 +304,7 @@ void ScriptControlRandomWalk::func_v2(Character *ownerAddress) {
     }
     if (mPickTimer != 0) {
         mPickTimer--;
-        func_v5();
+        IsDone();
     } else {
         s32 range;
         u32 span;
@@ -332,14 +332,14 @@ void ScriptControlRandomWalk::func_v2(Character *ownerAddress) {
     ControlWalk::func_v2(ownerAddress);
 }
 
-void ScriptControlRandomWalk::func_v8(Unk020067acC *state) {
+void ScriptControlRandomWalk::SaveState(Unk020067acC *state) {
     state->mHomePending = mHomePending;
     state->mHomeX = mHomeX;
     state->mHomeY = mHomeY;
     state->mHomeZ = mHomeZ;
 }
 
-void ScriptControlRandomWalk::func_v9(Unk020067acC *state) {
+void ScriptControlRandomWalk::RestoreState(Unk020067acC *state) {
     mHomePending = state->mHomePending;
     if (mHomePending == 0) {
         mHomeX = state->mHomeX;

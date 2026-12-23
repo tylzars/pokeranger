@@ -177,7 +177,7 @@ void Player::UpdateStatusTimers() {
         } else if (mInputRotationTimer != 0) {
             mInputRotationTimer = mInputRotationTimer - 1;
         } else {
-            func_02010b58();
+            SetRandomInputRotation();
         }
     }
     if (mUnk_5f4.mSlowTimer != 0) {

@@ -541,7 +541,8 @@ void Pokemon::RequestLineHitReaction() {
     mLineHitReaction = 1;
 }
 
-BOOL Pokemon::func_02043e38() {
+// The capture number is shown only with no orbit effects and while not hidden in an object.
+BOOL Pokemon::ShouldShowCaptureNumber() {
     if (mOrbitEffectCount != 0) {
         return FALSE;
     }

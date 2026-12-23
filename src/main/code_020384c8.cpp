@@ -239,7 +239,7 @@ void Pokemon::AdvanceMoveState(Vec3 *move) {
     }
     if (mSpawnsEffect7a != 0) {
         if ((mUpdateFrames & 0x1f) == 0) {
-            func_020425e0();
+            SpawnEffect7a();
         }
     }
     if (mFlying == 0) {

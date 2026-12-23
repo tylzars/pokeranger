@@ -9,13 +9,13 @@
 
 #pragma thumb on
 
-BOOL Control::func_v5() {
+BOOL Control::IsDone() {
     return TRUE;
 }
 
 s32 Character::IsControlDone() {
     if (mControl != NULL) {
-        return mControl->func_v5();
+        return mControl->IsDone();
     }
     return 1;
 }

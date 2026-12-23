@@ -49,61 +49,61 @@
 
 #pragma thumb off
 
-template <class T> void HSN::ObjLink<T>::func_v9(ObjLink *b) {
+template <class T> void HSN::ObjLink<T>::AddToListBefore(ObjLink *b) {
     if (gFirstPokemonLink == 0) {
         return;
     }
     if (gFirstPokemonLink == this) {
         gFirstPokemonLink = b;
     } else {
-        mUnk_04->mUnk_08 = b;
-        b->mUnk_04 = mUnk_04;
+        mPrevLink->mNextLink = b;
+        b->mPrevLink = mPrevLink;
     }
-    b->mUnk_08 = this;
-    mUnk_04 = b;
+    b->mNextLink = this;
+    mPrevLink = b;
     gPokemonLinkCount++;
 }
 
-template <class T> void HSN::ObjLink<T>::func_v8() {
+template <class T> void HSN::ObjLink<T>::RemoveFromList() {
     ObjLink *p;
-    if (mUnk_04 == NULL) {
-        p = mUnk_08;
+    if (mPrevLink == NULL) {
+        p = mNextLink;
         gFirstPokemonLink = p;
         if (p != NULL) {
-            p->mUnk_04 = NULL;
+            p->mPrevLink = NULL;
         }
     } else {
-        mUnk_04->mUnk_08 = mUnk_08;
+        mPrevLink->mNextLink = mNextLink;
     }
-    if (mUnk_08 == NULL) {
-        p = mUnk_04;
+    if (mNextLink == NULL) {
+        p = mPrevLink;
         gLastPokemonLink = p;
         if (p != NULL) {
-            p->mUnk_08 = NULL;
+            p->mNextLink = NULL;
         }
     } else {
-        mUnk_08->mUnk_04 = mUnk_04;
+        mNextLink->mPrevLink = mPrevLink;
     }
-    mUnk_04 = mUnk_08 = NULL;
+    mPrevLink = mNextLink = NULL;
     gPokemonLinkCount--;
 }
 
-template <class T> void HSN::ObjLink<T>::func_v7() {
+template <class T> void HSN::ObjLink<T>::AddToListEnd() {
     if (gFirstPokemonLink == 0) {
         gFirstPokemonLink = this;
         gLastPokemonLink = this;
     } else {
-        mUnk_04 = gLastPokemonLink;
-        gLastPokemonLink->mUnk_08 = this;
+        mPrevLink = gLastPokemonLink;
+        gLastPokemonLink->mNextLink = this;
         gLastPokemonLink = this;
     }
     gPokemonLinkCount++;
 }
 
-template <class T> void HSN::ObjLink<T>::func_v6() {
+template <class T> void HSN::ObjLink<T>::AddToListStart() {
     if (gFirstPokemonLink != 0) {
-        mUnk_08 = gFirstPokemonLink;
-        gFirstPokemonLink->mUnk_04 = this;
+        mNextLink = gFirstPokemonLink;
+        gFirstPokemonLink->mPrevLink = this;
         gFirstPokemonLink = this;
     } else {
         gFirstPokemonLink = this;
@@ -113,22 +113,22 @@ template <class T> void HSN::ObjLink<T>::func_v6() {
 }
 
 template <class T> T *HSN::ObjLink<T>::func_v4() {
-    return static_cast<T *>(mUnk_08);
+    return static_cast<T *>(mNextLink);
 }
 
 template <class T> T *HSN::ObjLink<T>::func_v3() {
-    return static_cast<T *>(mUnk_04);
+    return static_cast<T *>(mPrevLink);
 }
 
 template <class T> s32 HSN::ObjLink<T>::func_v2() {
-    if (mUnk_04 != NULL || mUnk_08 != NULL || gFirstPokemonLink == this) {
+    if (mPrevLink != NULL || mNextLink != NULL || gFirstPokemonLink == this) {
         return TRUE;
     }
     return FALSE;
 }
 
 template <class T> inline HSN::ObjLink<T>::~ObjLink() {
-    func_v8();
+    RemoveFromList();
 }
 
 s32 gPokemonLinkCount;
@@ -216,7 +216,7 @@ Pokemon::Pokemon(PokemonSpawnParams *spawn, Map *map)
     self->mHiddenInObject = 0;
     self->mTransformed = 0;
     self->mShrinkRingVisible = 0;
-    self->mUnk_635 = 0;
+    self->mCaptured = 0;
     self->mCaptureStarted = 0;
     self->mCaptureRingVisible = 0;
     self->mCaptureSucceeded = 0;

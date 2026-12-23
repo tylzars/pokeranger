@@ -72,7 +72,7 @@ PlayerTouchState::PlayerTouchState() : mUnk_14(0), mUnk_15(0), mUnk_16(0) {
     mCamera.mBottom = w.y;
     mCamera.mFovSinOrLeft = w.z;
     mCamera.mFovCosOrRight = w.wComponent;
-    mUnk_78.mCharacter = 0;
+    mPressedHandle.mCharacter = 0;
 }
 
 TPTargetMgr::~TPTargetMgr() {
@@ -250,21 +250,21 @@ BOOL GetScreenPointAhead(s32 partyIndex, Unk020346f0D *outPoint, s32 distance) {
     return TRUE;
 }
 
-BOOL func_020465b4(TPTargetMgr *mgr, s32 player) {
+BOOL IsPlayerMenuOpenAllowed(TPTargetMgr *mgr, s32 player) {
     GameData *gameData = gGameData;
     Player *character;
     s32 i;
     i = func_020468f0_inline(gameData, player);
     character = GetPlayerCharacter(&gameData->mParties[i]);
     if (character != NULL) {
-        if (func_02014038(character) != 0) {
+        if (IsMenuOpenAllowed(character) != 0) {
             return TRUE;
         }
     }
     return FALSE;
 }
 
-BOOL func_02046518(TPTargetMgr *mgr, s32 player) {
+BOOL IsPlayerTouchAllowed(TPTargetMgr *mgr, s32 player) {
     GameData *gameData;
     Player *character;
     s32 i;
@@ -275,7 +275,7 @@ BOOL func_02046518(TPTargetMgr *mgr, s32 player) {
     i = func_020468f0_inline(gameData, player);
     character = GetPlayerCharacter(&gameData->mParties[i]);
     if (character != NULL) {
-        if (func_02013fdc(character) != 0) {
+        if (IsTouchAllowed(character) != 0) {
             return TRUE;
         }
     }
@@ -307,9 +307,9 @@ int DispatchTouch(TPTargetMgr *mgr, s32 player, Unk020346f0D *point, u32 pressed
         handled = (result & 2) != 0;
         if ((result & 1) != 0 && IsDragEnabled(mgr, player) != 0) {
             Vec3 pressPos;
-            mgr->mPlayerStates[player].mUnk_74 = pressedHit;
+            mgr->mPlayerStates[player].mPressedObject = pressedHit;
             if (pressedHit != NULL) {
-                SetCharacterHandle(&mgr->mPlayerStates[player].mUnk_78, pressedHit->func_v3());
+                SetCharacterHandle(&mgr->mPlayerStates[player].mPressedHandle, pressedHit->func_v3());
                 objectPoint.mX = pressedHit->mScreenX;
                 objectPoint.mY = pressedHit->mScreenY;
                 pointCopy = objectPoint;
@@ -331,14 +331,14 @@ int DispatchTouch(TPTargetMgr *mgr, s32 player, Unk020346f0D *point, u32 pressed
         mgr->SetDragEndPoint(player, &dragPos);
         accepted = mgr->OnTouchDown(player, downHit);
         if (IsDragEnabled(mgr, player) != 0) {
-            if (accepted != 0 && downHit != mgr->mPlayerStates[player].mUnk_74) {
+            if (accepted != 0 && downHit != mgr->mPlayerStates[player].mPressedObject) {
                 u8 *startedFlag = &mgr->mPlayerStates[player].mDragStarted;
                 if (*startedFlag == 0) {
                     mgr->StartDrag(player);
                     *startedFlag = TRUE;
                 }
             }
-            CharacterHandle *handle = &mgr->mPlayerStates[player].mUnk_78;
+            CharacterHandle *handle = &mgr->mPlayerStates[player].mPressedHandle;
             if (IsCharacterHandleValid(handle) != 0) {
                 Character *pressedObject = IsCharacterHandleValid(handle) != 0 ? handle->mCharacter : NULL;
                 Vec3 objectPos;
@@ -368,7 +368,7 @@ int DispatchTouch(TPTargetMgr *mgr, s32 player, Unk020346f0D *point, u32 pressed
                 mgr->StopDrag(player);
             }
         }
-        SetCharacterHandle(&mgr->mPlayerStates[player].mUnk_78, 0);
+        SetCharacterHandle(&mgr->mPlayerStates[player].mPressedHandle, 0);
     }
     return handled;
 }
@@ -394,22 +394,22 @@ void TPTargetMgr::UpdatePlayerTouch(s32 player) {
         down = GetHeldKeys(&gInputMgr->mPlayerTouchInputs[(gGameData->mPlayerRecordIndices + 1)[i]]) & 0x4000;
         Unk020346f0D touchPos = gInputMgr->mPlayerTouchInputs[(gGameData->mPlayerRecordIndices + 1)[i]].mTouchPos;
         Unk020346f0D aheadPos;
-        u32 blocked = func_02046518(this, player) == 0;
+        u32 blocked = IsPlayerTouchAllowed(this, player) == 0;
         s32 recordOffset = player * 0x8c;
         if (mPlayerStates[player].mTouchBlockLatch == 0) {
             if (blocked) {
                 mPlayerStates[player].mTouchBlockLatch = TRUE;
-                mPlayerStates[player].mUnk_88 = down;
+                mPlayerStates[player].mBlockedHeldKeys = down;
             }
-        } else if (mPlayerStates[player].mUnk_88 != 0) {
-            mPlayerStates[player].mUnk_88 = 0;
+        } else if (mPlayerStates[player].mBlockedHeldKeys != 0) {
+            mPlayerStates[player].mBlockedHeldKeys = 0;
         } else if (pressed == 0 && down == 0 && released == 0) {
             mPlayerStates[player].mTouchBlockLatch = FALSE;
         }
         if (mPlayerStates[player].mTouchBlockLatch != 0) {
             pressed = 0;
             down = pressed;
-            released = mPlayerStates[player].mUnk_88;
+            released = mPlayerStates[player].mBlockedHeldKeys;
         } else if (blocked) {
             pressed = 0;
             released = pressed;
@@ -427,15 +427,15 @@ void TPTargetMgr::UpdatePlayerTouch(s32 player) {
                     released |= 0x4000;
                 }
             }
-            touchPos.mX = mPlayerStates[player].mUnk_80;
-            touchPos.mY = mPlayerStates[player].mUnk_84;
+            touchPos.mX = mPlayerStates[player].mKeyTouchX;
+            touchPos.mY = mPlayerStates[player].mKeyTouchY;
             DispatchTouch(this, player, &touchPos, pressed, down, released, FALSE, FALSE);
         } else if (IsPriorityAllowed(*this, player, 4)) {
             if ((pressed | released | down) & 0x4000) {
                 DispatchTouch(this, player, &touchPos, pressed, down, released, FALSE, FALSE);
             } else if (IsBit3KeyPressed(&gInputMgr->mPlayerTouchInputs[(gGameData->mPlayerRecordIndices + 1)[i]])) {
                 if (IsItemObtained(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[i], 12)) {
-                    if (func_020465b4(this, i)) {
+                    if (IsPlayerMenuOpenAllowed(this, i)) {
                         DispatchTouch(this, player, &touchPos, pressed | 0x4000, down, released, TRUE, FALSE);
                     }
                 }
@@ -449,8 +449,8 @@ void TPTargetMgr::UpdatePlayerTouch(s32 player) {
                             pressed |= 0x4000;
                             if (DispatchTouch(this, player, &aheadPos, pressed, down, released, FALSE, TRUE)) {
                                 mPlayerStates[player].mKeyTouchLatch = TRUE;
-                                mPlayerStates[player].mUnk_80 = aheadPos.mX;
-                                mPlayerStates[player].mUnk_84 = aheadPos.mY;
+                                mPlayerStates[player].mKeyTouchX = aheadPos.mX;
+                                mPlayerStates[player].mKeyTouchY = aheadPos.mY;
                                 break;
                             }
                         }

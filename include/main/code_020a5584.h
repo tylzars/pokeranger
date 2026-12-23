@@ -48,8 +48,8 @@ public:
     virtual ~ScriptControlRandomWalk() {}
     virtual void func_v2(Character *a);
     virtual s32 GetScriptControlId();
-    virtual void func_v8(Unk020067acC *a);
-    virtual void func_v9(Unk020067acC *a);
+    virtual void SaveState(Unk020067acC *a);
+    virtual void RestoreState(Unk020067acC *a);
 
     /* 5c */ u8 mHomePending;
     /* 5d */ u8 pad_5d[0x3];

@@ -141,7 +141,7 @@ Character *Player::PlaceRidePokemon() {
 
 enum Unk02008364A { Unk02008364A_0, Unk02008364A_1 };
 
-static inline Unk02008364A func_02008364_inline(Party *party, s32 index) {
+static inline Unk02008364A IsMemberRidden(Party *party, s32 index) {
     Unk02008364A found = Unk02008364A_0;
     if (party->mMembers[index].mKind == 1 && party->mMembers[index].mData.mRidden != 0) {
         found = Unk02008364A_1;
@@ -157,7 +157,7 @@ BOOL Player::StopRide(Vec3 *goal, s32 isAnimated, s32 param_3) {
         s32 count = p->mMemberCount;
         s32 i;
         for (i = 0; i < count; i++) {
-            if (func_02008364_inline(&gGameData->mParties[mPartyIndex], i)) {
+            if (IsMemberRidden(&gGameData->mParties[mPartyIndex], i)) {
                 SetCharacterHandle(&mRideHandle, GetMemberCharacter(p, i));
                 break;
             }
@@ -239,11 +239,11 @@ void Player::StartPendingLadderClimb() {
     enum Unk02008194A { Unk02008194A_0 };
     Unk02008194A state = (Unk02008194A) mState;
     if (state == 30) {
-        func_020117f4();
+        FaceDownAndDisableTurn();
         EnterLadderState();
         mFgmHandles[0].Play(GetLadderStepFgm(GetProbeTerrainAt(*this, vfunc_08())));
     } else if (state == 31) {
-        func_020117f4();
+        FaceDownAndDisableTurn();
         EnterLadderDownState();
     }
 }
@@ -292,14 +292,14 @@ void Player::func_v2(CollCommon *other) {
             return;
         }
         if (type == 2) {
-            if (other->vfunc_3() != 0) {
+            if (other->CanCollideWithPlayer() != 0) {
                 return;
             }
         }
         if (type != 32) {
             return;
         }
-        if (other->vfunc_3() == 0) {
+        if (other->CanCollideWithPlayer() == 0) {
             return;
         }
         if (self->mUnk_00 == NULL) {
@@ -428,7 +428,7 @@ void Player::func_v2(CollCommon *other) {
         if (type != 32) {
             return;
         }
-        if (other->vfunc_3() == 0) {
+        if (other->CanCollideWithPlayer() == 0) {
             return;
         }
         u8 hitKind = other->mHitKind;

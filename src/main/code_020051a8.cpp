@@ -12,7 +12,8 @@ s32 GetCharacterMoveY(Character *character) {
     return character->mMoveInputY;
 }
 
-s32 Character::func_020051a8() {
+// Short input vectors are doubled first to keep the angle precise.
+s32 Character::GetMoveInputHeading() {
     s32 moveX = mMoveInputX;
     s32 moveY = mMoveInputY;
     s32 i;

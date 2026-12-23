@@ -34,7 +34,7 @@ void Pokemon::UpdateHiddenWaitState(Vec3 *velocity) {
     s32 c = 0;
     if (mNoActionTimer == 0 && GetPlayerDistance() < GetNearDistance()) {
         c = 1;
-    } else if (func_020043d8() != 0) {
+    } else if (IsInView() != 0) {
         if (mUnk_00->mRevealsHiddenPokemon != 0) {
             c = 1;
         }

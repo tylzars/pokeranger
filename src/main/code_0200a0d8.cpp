@@ -177,7 +177,7 @@ void Player::func_020023b8() {
     if (mRideKind == 4) {
         s32 moveHeading;
         if (TryGetCameraMoveHeading(&moveHeading) == 0) {
-            moveHeading = func_020051a8();
+            moveHeading = GetMoveInputHeading();
         }
         TurnCharacterTowardHeading(this, moveHeading);
     }
@@ -191,7 +191,7 @@ void Player::func_020023b8() {
     }
     if ((mCharacterFlags & 0x800) == 0 && inputLength > PLAYER_INPUT_MIN_LENGTH) {
         mTurnPerFrame = 0x6488;
-        TurnCharacterTowardHeading(this, func_020051a8());
+        TurnCharacterTowardHeading(this, GetMoveInputHeading());
         mTurnPerFrame = mBaseTurnPerFrame;
     }
     playRate = 0x1000;
@@ -268,7 +268,7 @@ void Player::func_020023b8() {
                 EnterRestState();
             } else {
                 value = GetHeading();
-                if (value == func_020051a8()) {
+                if (value == GetMoveInputHeading()) {
                     EnterWalkState();
                 }
             }
@@ -769,9 +769,9 @@ void Player::func_020023b8() {
             mVerticalVelocity = 0;
             ClearVelocity();
             if (mStateFrames < 30) {
-                func_02004204(TRUE);
+                SetHiddenByState(TRUE);
             } else {
-                func_02004204(FALSE);
+                SetHiddenByState(FALSE);
                 mRiseOffset -= 0x155;
                 if (mRiseOffset < 0) {
                     mRiseOffset = 0;
@@ -795,7 +795,7 @@ void Player::func_020023b8() {
                 if (value > 0) {
                     mAlpha = value;
                 } else {
-                    func_02004204(TRUE);
+                    SetHiddenByState(TRUE);
                 }
             }
             break;
@@ -804,9 +804,9 @@ void Player::func_020023b8() {
             mVerticalVelocity = 0;
             ClearVelocity();
             if (mStateFrames < 30) {
-                func_02004204(TRUE);
+                SetHiddenByState(TRUE);
             } else {
-                func_02004204(FALSE);
+                SetHiddenByState(FALSE);
                 if (mStateFrames >= 50 && mStateFrames <= 70) {
                     mColorBlend = ((0x1000 - (((mStateFrames - 50) << 12) / 20)) * 30) >> 12;
                 }
@@ -814,9 +814,9 @@ void Player::func_020023b8() {
                     value = ((((mStateFrames - 30) << 12) / 20) * 30) >> 12;
                     if (value > 0) {
                         mAlpha = value;
-                        func_02004204(FALSE);
+                        SetHiddenByState(FALSE);
                     } else {
-                        func_02004204(TRUE);
+                        SetHiddenByState(TRUE);
                     }
                 }
             }
@@ -899,7 +899,7 @@ void Player::func_020023b8() {
                 }
             }
             if (mStateFrames == mHideOrStartDelay + 56) {
-                func_02004204(TRUE);
+                SetHiddenByState(TRUE);
             }
             mDrawOffsetZ = -mRiseOffset;
             value = mTargetX - vfunc_08()->x;
@@ -920,9 +920,9 @@ void Player::func_020023b8() {
                 mStateFrames = 0;
             }
             if (mStateFrames < 81) {
-                func_02004204(TRUE);
+                SetHiddenByState(TRUE);
             } else {
-                func_02004204(FALSE);
+                SetHiddenByState(FALSE);
                 mRiseOffset -= 0x155;
                 if (mRiseOffset < 0) {
                     mRiseOffset = 0;
@@ -979,7 +979,7 @@ void Player::func_020023b8() {
             mVerticalVelocity = 0;
             ClearVelocity();
             if (mStateFrames == 30) {
-                func_02004204(TRUE);
+                SetHiddenByState(TRUE);
             }
             break;
         case 37:

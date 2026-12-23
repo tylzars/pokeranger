@@ -143,7 +143,7 @@ void Yakumono::func_020023b8() {
             Pokemon *newPokemon = 0;
             int pokemonId = 0;
             if (mPlayerIndex != -1) {
-                func_02093704(this, mPlayerIndex);
+                RecordPlayerYakumonoReaction(this, mPlayerIndex);
             }
             if (mReaction->mAfterKind == YAKUMONO_AFTER_REMOVE) {
                 if (!IsSelfSpawning(this)) {
@@ -181,7 +181,7 @@ void Yakumono::func_020023b8() {
                     TryStartYakumonoCommands(newYakumono, 1, mCommandRunner.mCarriedCommands);
                 }
                 mCommandRunner.mCarriedCommands = 0;
-                func_02093704(newYakumono, mPlayerIndex);
+                RecordPlayerYakumonoReaction(newYakumono, mPlayerIndex);
             }
             s16 spawnId;
             MapSpawnMgr *spawnManager = MapAccess::mUnk_00->mSpawnMgr;

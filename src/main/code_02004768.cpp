@@ -196,7 +196,7 @@ void UpdateCharacterVelocity(Character *character) {
     }
     if (character->mMoveInputX != 0 || character->mMoveInputY != 0) {
         if ((character->mCharacterFlags & 0x1000) != 0) {
-            TurnCharacterTowardHeading(character, character->func_020051a8());
+            TurnCharacterTowardHeading(character, character->GetMoveInputHeading());
         }
         speed = MUL_FIXED12_ROUNDED(character->mCharacterSpeed, character->mSpeedScale);
         heading = character->mCharacterHeading;

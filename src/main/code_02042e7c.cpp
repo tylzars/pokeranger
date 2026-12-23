@@ -107,7 +107,7 @@ BOOL Pokemon::IsOutOfPlay() {
 }
 
 void Pokemon::PlaySpeciesStreamSound() {
-    if (func_020043d8()) {
+    if (IsInView()) {
         PlaySharedStream(&mStreamSoundOwner, GetCharacterId(), 0);
     }
 }

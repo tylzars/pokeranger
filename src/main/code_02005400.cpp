@@ -2,7 +2,7 @@
 
 #pragma thumb on
 
-ObjDescEntry *Pokemon::func_02005400(const char *name) {
+ObjDescEntry *Pokemon::FindPokemonDataFileRefEntry(const char *name) {
     CachedDataFileRef *file = (CachedDataFileRef *) &mUnk_45c;
     if (file->mFile != NULL) {
         return (ObjDescEntry *) FindDataFileRefEntry(file, name);

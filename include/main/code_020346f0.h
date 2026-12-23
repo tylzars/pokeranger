@@ -168,8 +168,8 @@ public:
     virtual void SetHeading(s32 a);
     virtual s32 GetHeading();
     virtual void func_0200465c();
-    virtual s32 vfunc_3();
-    virtual s32 vfunc_7();
+    virtual s32 CanCollideWithPlayer();
+    virtual s32 GetShapeScale();
     virtual void UpdateTouchArea();
 
     /* 48c */ PokemonList *mList;
@@ -242,7 +242,7 @@ public:
     /* 632 */ u8 mHiddenInObject;
     /* 633 */ u8 mTransformed;
     /* 634 */ u8 mShrinkRingVisible;
-    /* 635 */ u8 mUnk_635;
+    /* 635 */ u8 mCaptured;
     /* 636 */ u8 mCaptureStarted;
     /* 637 */ u8 mCaptureRingVisible;
     /* 638 */ u8 mCaptureSucceeded;
@@ -521,7 +521,7 @@ public:
     void SpawnEffect9b();
     void SpawnFootstepEffect();
     void SpawnSlowedEffect();
-    void func_02042654();
+    void SpawnEffect78();
     void SpawnEffect79();
     void SpawnEffect77();
     void SpawnNoticeEffect();
@@ -561,7 +561,7 @@ public:
     void PrepareState21();
     int GetNearDistance();
     void GetStoredOrPlayerDirection(Vec3 *b, s32 *c);
-    ObjDescEntry *func_02005400(const char *b);
+    ObjDescEntry *FindPokemonDataFileRefEntry(const char *b);
     void UpdateAimedEffectState(Vec3 *b);
     void UpdateSpawnFlanksState(Vec3 *b);
     void UpdateStartEffectSeriesState(Vec3 *b);
@@ -658,7 +658,7 @@ public:
     void SpawnEffectPairBelow();
     void SpawnSizedEffectfb();
     void SpawnTimeLimitEffect();
-    void func_020425e0();
+    void SpawnEffect7a();
     void func_020426a4();
     void SpawnRateEffect(s32 b);
     void StopRecordEffect();
@@ -726,7 +726,7 @@ public:
     BOOL func_02043cf8();
     int GetSightAngle();
     int GetFarDistance();
-    BOOL func_02043e38();
+    BOOL ShouldShowCaptureNumber();
     void RequestLineHitReaction();
     BOOL IsCaptureRollWon();
     void SpawnCaptureFullEffect();
@@ -749,7 +749,7 @@ public:
     void GetMemberFollowPosition(s32 b, s32 c, Vec3 *d);
 };
 
-template <> void HSN::ObjLink<Pokemon>::func_v5();
+template <> void HSN::ObjLink<Pokemon>::AddToList();
 
 inline PokemonList::~PokemonList() {
     while (mFirst != 0) {
@@ -773,20 +773,20 @@ public:
 
 extern s16 gSinCosTable[];
 
-static inline int func_02035760_inline2(Pokemon *a, const Vec3 &b) {
-    Vec3 g;
-    g.x = b.x;
-    g.y = b.y;
-    g.z = b.z;
-    return a->GetPointHeading(&g);
+static inline int GetPokemonPointHeading(Pokemon *pokemon, const Vec3 &point) {
+    Vec3 copy;
+    copy.x = point.x;
+    copy.y = point.y;
+    copy.z = point.z;
+    return pokemon->GetPointHeading(&copy);
 }
 
-static inline int func_02035760_inline(Pokemon *a, const Vec3 &b) {
-    Vec3 g;
-    g.x = b.x;
-    g.y = b.y;
-    g.z = b.z;
-    return a->GetPointDistance(&g);
+static inline int GetPokemonPointDistance(Pokemon *pokemon, const Vec3 &point) {
+    Vec3 copy;
+    copy.x = point.x;
+    copy.y = point.y;
+    copy.z = point.z;
+    return pokemon->GetPointDistance(&copy);
 }
 
 Vec3 GetViewSidePoint(Pokemon *character, int farSide);

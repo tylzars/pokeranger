@@ -268,34 +268,34 @@ void StartYakumonoSpawnAction(Yakumono *yakumono) {
     }
 }
 
-Vec3 Yakumono::GetCellRectCorner(s32 a) {
-    Vec3 v;
-    YakumonoListEntry *p;
-    v.z = 0;
-    v.y = 0;
-    v.x = 0;
-    p = mListEntry;
-    if (p != 0 && p->mCellRectKind != 0) {
-        switch (a) {
+Vec3 Yakumono::GetCellRectCorner(s32 corner) {
+    Vec3 offset;
+    YakumonoListEntry *entry;
+    offset.z = 0;
+    offset.y = 0;
+    offset.x = 0;
+    entry = mListEntry;
+    if (entry != 0 && entry->mCellRectKind != 0) {
+        switch (corner) {
             case 0:
-                v.x = p->mCellRectMinX << 9;
-                v.z = -(p->mCellRectMaxZ << 9);
+                offset.x = entry->mCellRectMinX << 9;
+                offset.z = -(entry->mCellRectMaxZ << 9);
                 break;
             case 1:
-                v.x = p->mCellRectMinX << 9;
-                v.z = -(p->mCellRectMinZ << 9);
+                offset.x = entry->mCellRectMinX << 9;
+                offset.z = -(entry->mCellRectMinZ << 9);
                 break;
             case 2:
-                v.x = p->mCellRectMaxX << 9;
-                v.z = -(p->mCellRectMinZ << 9);
+                offset.x = entry->mCellRectMaxX << 9;
+                offset.z = -(entry->mCellRectMinZ << 9);
                 break;
             case 3:
-                v.x = p->mCellRectMaxX << 9;
-                v.z = -(p->mCellRectMaxZ << 9);
+                offset.x = entry->mCellRectMaxX << 9;
+                offset.z = -(entry->mCellRectMaxZ << 9);
                 break;
         }
     }
-    return v;
+    return offset;
 }
 
 // Starts the action of the first filled slot when a party is near enough
@@ -408,7 +408,7 @@ void DrawYakumonoExtras(Yakumono *yakumono) {
     }
 }
 
-void func_02093704(Yakumono *yakumono, s32 partyIndex) {
+void RecordPlayerYakumonoReaction(Yakumono *yakumono, s32 partyIndex) {
     PlayerRecord *player;
     if (partyIndex == -1) {
         return;

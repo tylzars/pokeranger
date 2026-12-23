@@ -25,7 +25,7 @@ void AddCharacterLoop(CaptureLine *line, s32 isDrawnLoop, Pokemon *character, s3
     } else {
         line->mNumberMgr.mMarkedColor = 0x25f;
     }
-    if (character->func_02043e38() != 0) {
+    if (character->ShouldShowCaptureNumber() != 0) {
         if (line->mType == 1 && character->GetCapturePercent() < 100) {
             line->mNumberMgr.mColor = 0x51df;
         } else {

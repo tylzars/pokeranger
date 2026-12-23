@@ -50,7 +50,7 @@ u16 Pokemon::PickKind2IdleState() {
             if (GetIdleAction() == 22) {
                 return 11;
             }
-            if (func_020043d8() != 0) {
+            if (IsInView() != 0) {
                 switch (GetIdleAction()) {
                     case 1:
                         if (IsFullyInView(this) != 0) {

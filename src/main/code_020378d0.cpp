@@ -163,7 +163,7 @@ void Pokemon::UpdateRecordEffectState(Vec3 *move) {
                         value = GetWazaKind();
                         secondValue = GetWazaLevel();
                         thirdValue = GetCharacterPartyIndex();
-                        func_02007748(&mApproachTarget, value, secondValue, thirdValue);
+                        TryStartCharacterReaction(&mApproachTarget, value, secondValue, thirdValue);
                     }
                     value = GetNoActionTime();
                     if (mNoActionTimer < value) {

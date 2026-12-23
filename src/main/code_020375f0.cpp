@@ -147,7 +147,7 @@ void Pokemon::SpawnRecordEffect(Unk0206a318C *handle, int value, Vec3 *offset, V
             Pokemon *other = mList->mFirst;
             while (other != NULL) {
                 if (other != this && (other->mCharacterFlags & 16) && other->mKind == 0) {
-                    if (other->func_020043d8() != 0) {
+                    if (other->IsInView() != 0) {
                         other->ApplyHit(hitFlags, 0);
                     }
                 }

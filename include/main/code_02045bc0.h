@@ -72,11 +72,11 @@ public:
     /* 18 */ HSN::CameraStd mCamera;
     /* 5c */ Vec3 mUnk_5c;
     /* 68 */ Vec3 mUnk_68;
-    /* 74 */ TPTarget *mUnk_74;
-    /* 78 */ CharacterHandle mUnk_78;
-    /* 80 */ s32 mUnk_80;
-    /* 84 */ s32 mUnk_84;
-    /* 88 */ u32 mUnk_88;
+    /* 74 */ TPTarget *mPressedObject;
+    /* 78 */ CharacterHandle mPressedHandle;
+    /* 80 */ s32 mKeyTouchX;
+    /* 84 */ s32 mKeyTouchY;
+    /* 88 */ u32 mBlockedHeldKeys;
 };
 
 class TPTargetMgr {
@@ -105,8 +105,8 @@ public:
 
 int DispatchTouch(TPTargetMgr *mgr, s32 player, Unk020346f0D *point, u32 pressed, u32 down, u32 released,
                   u8 ignorePoint, u8 aheadSearch);
-BOOL func_02046518(TPTargetMgr *mgr, s32 player);
-BOOL func_020465b4(TPTargetMgr *mgr, s32 player);
+BOOL IsPlayerTouchAllowed(TPTargetMgr *mgr, s32 player);
+BOOL IsPlayerMenuOpenAllowed(TPTargetMgr *mgr, s32 player);
 BOOL GetScreenPointAhead(s32 partyIndex, Unk020346f0D *outPoint, s32 distance);
 TPTarget *FindTouchedObject(TPTargetMgr *mgr, Unk020346f0D *point, s32 mode, s32 player, u8 ignorePoint,
                             u8 aheadSearch);

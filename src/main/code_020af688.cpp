@@ -55,8 +55,8 @@
 
 static const ObjDescName gItemObjDescNames[2] = {{0, "standObjDesc"}, {1, "openObjDesc"}};
 
-static inline BOOL func_020b0838_inline(CompressibleFile *f) {
-    return (f->mStat & 0x10) != 0 ? TRUE : FALSE;
+static inline BOOL IsLocalFileOpen(CompressibleFile *file) {
+    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 
 enum Unk020b0364A { Unk020b0364A_0 };
@@ -114,7 +114,7 @@ Item::Item(MapObjectSpawnParams *spawn, Map *map, Character *collector) : Charac
     if (OpenCompressibleFile(&file, path) == 0) {
         path = "item/test.dat";
     }
-    if (func_020b0838_inline(&file) != 0) {
+    if (IsLocalFileOpen(&file) != 0) {
         FS_CloseFile(&file);
     }
     if (path != NULL &&
@@ -425,12 +425,12 @@ BOOL Item::TryTouch(s32 a, s32 b) {
     return TRUE;
 }
 
-BOOL Item::TryStartTalkOrScript(s32 a) {
-    if (Character::TryStartTalkOrScript(a) != 0) {
+BOOL Item::TryStartTalkOrScript(s32 playerIndex) {
+    if (Character::TryStartTalkOrScript(playerIndex) != 0) {
         return TRUE;
     }
     if (mParam->mTalkMessageId != 0 && IsCharacterOnScreen(this) != 0 && gMissionState != 0) {
-        gModeMgr->StartTalk(a, mParam->mTalkMessageId, this);
+        gModeMgr->StartTalk(playerIndex, mParam->mTalkMessageId, this);
         return TRUE;
     }
     return FALSE;
@@ -516,7 +516,7 @@ void UpdateAllItems(MapItemList *list) {
     }
 }
 
-void func_020afacc(MapItemList *list) {
+void AnimateAllItems(MapItemList *list) {
     Item *item;
     UpdateItemFlash(list);
     for (item = list->mHead; item != NULL; item = item->mNext) {

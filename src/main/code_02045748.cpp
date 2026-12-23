@@ -64,7 +64,7 @@ SegmentChain::SegmentChain(Pokemon *character, s32 kind)
     mFlags |= 0x10;
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 4; j++) {
-            mAnimations[i][j] = character->func_02005400(BuildSegmentDescName(i, j));
+            mAnimations[i][j] = character->FindPokemonDataFileRefEntry(BuildSegmentDescName(i, j));
         }
     }
     SetVec(&scale, 0x10000, 0x10000, 0x1000);

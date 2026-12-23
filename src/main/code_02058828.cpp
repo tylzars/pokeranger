@@ -239,7 +239,7 @@ BOOL TrySaveCharacter(MapSpawnMgr *mgr, SaveData *saved, u32 entryIndex, MapSpaw
         saved->mMapState.mUnk_0018[entryIndex].mScriptId = GetCharacterControlScriptId(character);
         saved->mMapState.mUnk_0018[entryIndex].mTalkMessageId = character->mTalkMessageId;
         if (character->mScriptControl != NULL) {
-            character->mScriptControl->func_v8(&saved->mMapState.mUnk_0018[entryIndex].mScriptControlState);
+            character->mScriptControl->SaveState(&saved->mMapState.mUnk_0018[entryIndex].mScriptControlState);
         }
         return TRUE;
     }
@@ -385,7 +385,7 @@ void RestoreCharacter(SaveData *saved, u32 entryIndex, Character *character) {
     character->mTalkScriptId = saved->mMapState.mUnk_0018[entryIndex].mTalkScriptId;
     if (saved->mMapState.mUnk_0018[entryIndex].mScriptId != 0) {
         SetCharacterScript(gCharacterMgr, character, saved->mMapState.mUnk_0018[entryIndex].mScriptId);
-        character->mScriptControl->func_v9(&saved->mMapState.mUnk_0018[entryIndex].mScriptControlState);
+        character->mScriptControl->RestoreState(&saved->mMapState.mUnk_0018[entryIndex].mScriptControlState);
     }
     character->mTalkMessageId = saved->mMapState.mUnk_0018[entryIndex].mTalkMessageId;
 }

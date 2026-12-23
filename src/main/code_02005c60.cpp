@@ -15,9 +15,9 @@ inline Control::~Control() {
     mInUse = 0;
 }
 
-void Control::func_v9(Unk020067acC *a) {}
+void Control::RestoreState(Unk020067acC *state) {}
 
-void Control::func_v8(Unk020067acC *a) {}
+void Control::SaveState(Unk020067acC *state) {}
 
 s32 UnkStruct_02003c88::func_v4() {
     return 0;

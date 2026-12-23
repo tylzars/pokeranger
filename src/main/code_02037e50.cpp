@@ -183,7 +183,7 @@ BOOL Pokemon::ShouldEndRest() {
             return TRUE;
         }
     } else if (mKind == 2) {
-        if (func_020043d8() == 0) {
+        if (IsInView() == 0) {
             return TRUE;
         }
     }

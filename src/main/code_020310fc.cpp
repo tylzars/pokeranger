@@ -159,7 +159,7 @@ void Pokemon::UpdateReturnHomeState(Vec3 *velocity) {
     }
     value = mStep;
     if (value < 10 && (mUpdateFrames & 31) == 0) {
-        func_020425e0();
+        SpawnEffect7a();
     }
 }
 

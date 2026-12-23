@@ -54,7 +54,7 @@ void StartEffectOrbit(Unk020af558A *orbit, Character *character, u32 count);
 void UpdateEffectOrbit(Unk020af558A *orbit);
 void UpdateItemFlash(MapItemList *list);
 void DrawAllItems(MapItemList *list);
-void func_020afacc(MapItemList *list);
+void AnimateAllItems(MapItemList *list);
 void UpdateAllItems(MapItemList *list);
 void PickUpItem(Item *item, Player *player);
 void GiveItemToPlayer(Item *item, Player *player);

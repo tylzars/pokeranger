@@ -37,7 +37,7 @@ void RefreshCollisionShape(CollCommon &object) {
         object.mShape.mExtent = value;
         changed = TRUE;
     }
-    value = object.vfunc_7();
+    value = object.GetShapeScale();
     if (value != object.mShape.mScale) {
         changed = TRUE;
         object.mShape.mScale = value;

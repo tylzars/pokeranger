@@ -153,7 +153,7 @@ void Player::UpdateAnim() {
     if (mUpdateHeld != 0) {
         return;
     }
-    if (mKind == 2 && mState == 1 && func_020043d8() == 0) {
+    if (mKind == 2 && mState == 1 && IsInView() == 0) {
         return;
     }
     AdvanceBillboardAnimator(&mAnimator);
@@ -238,7 +238,7 @@ void UpdateCharacterAfterMove(Player *character) {
             }
         }
     } else if (character->mKind == 2) {
-        if (actor->GetMemberIndex() == 255 || character->mControl != NULL || character->func_020043d8() != 0) {
+        if (actor->GetMemberIndex() == 255 || character->mControl != NULL || character->IsInView() != 0) {
             character->mUnk_55e = MEMBER_RECALL_DELAY_FRAMES;
             return;
         }
@@ -256,7 +256,7 @@ void UpdateCharacterAfterMove(Player *character) {
         if (player == NULL) {
             return;
         }
-        if (func_02013f80(player) == 0) {
+        if (IsMemberRecallAllowed(player) == 0) {
             return;
         }
         s32 recalledIndex = actor->GetMemberIndex();
@@ -494,7 +494,7 @@ void Player::func_0200465c() {
     Vec3 resultPos;
     Vec3 pushedPos;
     Vec3 recentPos;
-    mUnk_613 = PushPlayerOutOfCharacters(this, &nextPos, &wantedPos);
+    mPushedByCharacter = PushPlayerOutOfCharacters(this, &nextPos, &wantedPos);
     flag = FALSE;
     if (mKind == 2) {
         skipsCollision = TRUE;
@@ -556,7 +556,7 @@ void Player::func_0200465c() {
         }
     }
     flag = PushPlayerOutOfCharacters(this, &oldPos, &pushedPos);
-    if (mHit != 0 && (mUnk_613 != 0 || flag != 0)) {
+    if (mHit != 0 && (mPushedByCharacter != 0 || flag != 0)) {
         if (oldPos.x == nextPos.x && oldPos.z == nextPos.z && PopRecentPosition(this, &recentPos) != 0) {
             resultPos.x = recentPos.x;
             resultPos.y = wantedPos.y;

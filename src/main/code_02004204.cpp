@@ -5,7 +5,7 @@
 
 #pragma thumb on
 
-void Player::func_02004204(s32 hidden) {
+void Player::SetHiddenByState(s32 hidden) {
     if (hidden != 0) {
         mCharacterFlags |= 0x2000;
     } else {

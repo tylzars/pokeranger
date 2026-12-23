@@ -201,8 +201,8 @@ BOOL Yakumono::TryTouch(s32 a, s32 b) {
     return TRUE;
 }
 
-BOOL Yakumono::TryStartTalkOrScript(s32 a) {
-    return Character::TryStartTalkOrScript(a);
+BOOL Yakumono::TryStartTalkOrScript(s32 playerIndex) {
+    return Character::TryStartTalkOrScript(playerIndex);
 }
 
 void Yakumono::UpdateTouchArea() {

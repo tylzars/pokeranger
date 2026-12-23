@@ -95,8 +95,8 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
             } else {
                 int h = (gGameData->mUnk_7450.mSpeedRate * 500) >> 12;
                 Vec3 k = GetFocusPosition(this);
-                c = func_02035760_inline2(this, k);
-                if (func_02035760_inline(this, k) > 0x2000) {
+                c = GetPokemonPointHeading(this, k);
+                if (GetPokemonPointDistance(this, k) > 0x2000) {
                     AddHeadingStep(velocity, 1000, c);
                 }
                 if (vfunc_08()->y > 0x2000) {
@@ -161,7 +161,7 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
                 mHidden = 0;
                 mStep = 30;
             } else if (GetNoInKind() != 82) {
-                if (func_020043d8() != 0) {
+                if (IsInView() != 0) {
                     mHidden = 0;
                 } else {
                     mHidden = 1;
@@ -234,7 +234,7 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
                 SetMapWeatherPulseKiri(p, 0, 30);
             }
             SpawnCaptureFullEffect();
-            mUnk_635 = 1;
+            mCaptured = 1;
             mStateTimer = 30;
             mStep = 51;
             break;
@@ -277,12 +277,12 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
                 k4.y = k4.y + mVelocityY;
                 SetPosition(&k4);
                 if (GetNoInKind() != 82) {
-                    mHidden = func_020043d8() == 0 ? 1 : 0;
+                    mHidden = IsInView() == 0 ? 1 : 0;
                 }
             }
             break;
         case 53: {
-            if (func_020043d8() == 0) {
+            if (IsInView() == 0) {
                 mStep = 60;
                 break;
             }

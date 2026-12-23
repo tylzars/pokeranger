@@ -57,16 +57,16 @@ struct PlayerStateFlags {
 
 extern const PlayerStateFlags gPlayerStateFlags[];
 
-BOOL func_02013f6c(Player *character);
-s32 func_02013fdc(Player *a);
-s32 func_02014038(Player *a);
+BOOL IsOnRecallLadder(Player *character);
+BOOL IsTouchAllowed(Player *character);
+BOOL IsMenuOpenAllowed(Player *character);
 
 #include "main/code_020027b8.h"
 
 BOOL ShouldSkipUpdate(Player *character);
 void KeepPlayerHeldInput(Player *character);
 void IgnorePlayerHeldInput(Player *character);
-s32 func_02013f80(Player *character);
+BOOL IsMemberRecallAllowed(Player *character);
 
 #include "main/code_02003260.h"
 

@@ -71,7 +71,7 @@ void CheckYakumonoHits(Yakumono *yakumono) {
 }
 
 void Yakumono::UpdateAnim() {
-    if (mListEntry != NULL && mListEntry->mUnk_14 != 0 && mState == YAKUMONO_STATE_REST && func_020043d8() == FALSE) {
+    if (mListEntry != NULL && mListEntry->mUnk_14 != 0 && mState == YAKUMONO_STATE_REST && IsInView() == FALSE) {
         return;
     }
     if (mObjDescs[mAnimation] == NULL) {
@@ -161,7 +161,7 @@ static inline u16 AddColors(s32 color, s32 color2) {
 void Yakumono::DrawCharacter() {
     s32 alpha;
     u32 i;
-    if (func_020043d8() == FALSE) {
+    if (IsInView() == FALSE) {
         SetBillboardPosition(*this, *vfunc_08());
         return;
     }
@@ -337,7 +337,7 @@ void Yakumono::Draw() {
 void DrawYakumonoShadow(Yakumono *yakumono) {
     s32 alpha;
     s32 shadowAlpha;
-    if (yakumono->func_020043d8() != FALSE) {
+    if (yakumono->IsInView() != FALSE) {
         if ((yakumono->mCharacterFlags & 0xe000) == 0) {
             Vec3 ground = *yakumono->vfunc_08();
             ground.y = 0;

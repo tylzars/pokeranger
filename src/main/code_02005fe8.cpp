@@ -44,7 +44,7 @@ static inline s32 WrapHeading(s32 heading) {
     return heading;
 }
 
-inline void func_v2_inline(Vec3 *vec, Character *character) {
+inline void SubtractCharacterPosition(Vec3 *vec, Character *character) {
     Vec3 position;
     position = *character->vfunc_08();
     SubtractFromVec(vec, position);
@@ -264,7 +264,7 @@ void ControlMove::func_v2(Character *owner) {
     toTarget.x = mTargetPosition.x;
     toTarget.y = mTargetPosition.y;
     toTarget.z = mTargetPosition.z;
-    func_v2_inline(&toTarget, owner);
+    SubtractCharacterPosition(&toTarget, owner);
     toTarget.y = 0;
     distance = GetVecLengthXZ(&toTarget);
     if (mDistanceCount < 2) {
@@ -420,7 +420,7 @@ void ControlRunCurve::func_v2(Character *owner) {
     mMoveY = MUL_FIXED12_ROUNDED(mMoveY, 0xcc33);
 }
 
-BOOL ControlTurn::func_v5() {
+BOOL ControlTurn::IsDone() {
     return mDone;
 }
 
@@ -432,7 +432,7 @@ s32 ControlTurn::func_v3() {
     return mMoveX;
 }
 
-BOOL ControlMove::func_v5() {
+BOOL ControlMove::IsDone() {
     return mDone;
 }
 

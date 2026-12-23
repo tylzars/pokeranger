@@ -70,13 +70,13 @@ void Player::UpdateMoveInput() {
                 y = mPlayerPad.func_v4();
             }
             if (mUnk_5f4.mCondition4Timer != 0) {
-                if (mUnk_6e6 == 0) {
+                if (mInputRotation == 0) {
                     x = mPlayerPad.func_v4();
                     y = -mPlayerPad.func_v3();
-                } else if (mUnk_6e6 == 1) {
+                } else if (mInputRotation == 1) {
                     x = -mPlayerPad.func_v3();
                     y = -mPlayerPad.func_v4();
-                } else if (mUnk_6e6 == 2) {
+                } else if (mInputRotation == 2) {
                     x = -mPlayerPad.func_v4();
                     y = mPlayerPad.func_v3();
                 }

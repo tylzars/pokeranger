@@ -116,11 +116,11 @@ static inline int IsInitSelfSpawning(const Yakumono *yakumono) {
 
 enum Unk02094888A { Unk02094888A_0 };
 
-static inline YakumonoListEntry *func_02094888_inline2(YakumonoCsv *csv, Unk02094888A index) {
+static inline YakumonoListEntry *GetYakumonoListEntry(YakumonoCsv *csv, Unk02094888A index) {
     return csv->mYakumonoList[index].mEntry;
 }
 
-static inline YakumonoRow *func_02094888_inline3(YakumonoCsv *csv, Unk02094888A index) {
+static inline YakumonoRow *GetYakumonoRow(YakumonoCsv *csv, Unk02094888A index) {
     return &csv->mYakumono[index];
 }
 
@@ -157,7 +157,7 @@ Yakumono::Yakumono(MapObjectSpawnParams *b, Map *c)
             mObjectData->mUnk_04 = 0;
         }
     }
-    mListEntry = func_02094888_inline2(gYakumonoCsv, (Unk02094888A) mYakumonoId);
+    mListEntry = GetYakumonoListEntry(gYakumonoCsv, (Unk02094888A) mYakumonoId);
     if (mListEntry != 0 && mListEntry->mYakumonoIndex != 0) {
         mYakumonoData = &gYakumonoCsv->mYakumono[mListEntry->mYakumonoIndex];
     } else {
@@ -178,7 +178,7 @@ Yakumono::Yakumono(MapObjectSpawnParams *b, Map *c)
     if (i2 == 0) {
         d = 0;
     } else {
-        YakumonoDrawDesc *j = func_02094888_inline3(gYakumonoCsv, (Unk02094888A) i2->mYakumonoIndex)->mDrawDesc;
+        YakumonoDrawDesc *j = GetYakumonoRow(gYakumonoCsv, (Unk02094888A) i2->mYakumonoIndex)->mDrawDesc;
         d = j != 0 ? j->mFileName : 0;
         if (d == 0) {
             j = i2->mDrawDesc;
@@ -355,15 +355,15 @@ Yakumono::~Yakumono() {
     ResetYakumonoCommands(&mCommandRunner);
 }
 
-BOOL Yakumono::IsPointInView(Vec3 *a, s32 b) {
+BOOL Yakumono::IsPointInView(Vec3 *position, s32 b) {
     if (MapAccess::mUnk_00 != 0) {
         if (mDrawDesc != 0) {
-            Vec3 v = *a;
+            Vec3 v = *position;
             v.x += mDrawDesc->mViewOffsetX << 9;
             v.z -= mDrawDesc->mViewOffsetZ << 9;
             return IsBoxInMapView(MapAccess::mUnk_00, &v, mDrawDesc->mViewExtentX, mDrawDesc->mViewExtentY);
         }
-        return Character::IsPointInView(a, 0x9470);
+        return Character::IsPointInView(position, 0x9470);
     }
     return TRUE;
 }

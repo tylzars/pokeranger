@@ -36,7 +36,7 @@ void Pokemon::UpdateFlyAwayState(Vec3 *velocity) {
             if (HasRisenOutOfView(this)) {
                 mStep = 10;
             } else {
-                mHidden = func_020043d8() == 0 ? 1 : 0;
+                mHidden = IsInView() == 0 ? 1 : 0;
             }
             break;
         case 2:
@@ -119,7 +119,7 @@ void Pokemon::UpdateCarryAwayState(Vec3 *velocity) {
     switch (mStep) {
         case 0:
             SetAnimation(13);
-            if (func_020043d8()) {
+            if (IsInView()) {
                 velocity->y = velocity->y + 0x600;
             } else {
                 Vec3 *r = GetPlayerPosition();
@@ -157,7 +157,7 @@ void Pokemon::UpdateCarryAwayState(Vec3 *velocity) {
             }
             break;
         case 2:
-            if (AdvanceMove(velocity, 0x600) || !func_020043d8()) {
+            if (AdvanceMove(velocity, 0x600) || !IsInView()) {
                 (IsCharacterHandleValid(&mOtherObject) ? mOtherObject : 0)->EndStateHold(this);
                 mCharacterFlags &= ~0x10;
                 SetState(115);
@@ -205,7 +205,7 @@ void Pokemon::UpdateDeliverState(Vec3 *velocity) {
             }
             break;
         case 2:
-            if (AdvanceMove(velocity, 0x600) || !func_020043d8()) {
+            if (AdvanceMove(velocity, 0x600) || !IsInView()) {
                 (IsCharacterHandleValid(&mOtherObject) ? mOtherObject : 0)->EndStateHoldAndRemove(this);
                 mCharacterFlags &= ~0x10;
                 SetState(115);

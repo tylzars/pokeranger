@@ -36,7 +36,7 @@ BOOL TryStartNearbyYakumonoAction(Yakumono *yakumono);
 void AdvanceYakumonoExtraSpawn(Yakumono *yakumono);
 void AdvanceYakumonoExtras(Yakumono *yakumono);
 void DrawYakumonoExtras(Yakumono *yakumono);
-void func_02093704(Yakumono *yakumono, s32 partyIndex);
+void RecordPlayerYakumonoReaction(Yakumono *yakumono, s32 partyIndex);
 void func_020936cc(Yakumono *yakumono, s32 number);
 void func_02093698(Yakumono *yakumono, s32 fadeFrames);
 void SetYakumonoVolumeByDistance(Yakumono *yakumono);

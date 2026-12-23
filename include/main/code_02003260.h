@@ -251,9 +251,9 @@ public:
     BOOL IsStateHoldOver();
     s32 HoldInState12();
     void CollideWithHitAreas();
-    void func_02004204(s32 b);
-    void func_02004fb0(s32 b);
-    void func_02004fdc(s32 b);
+    void SetHiddenByState(s32 b);
+    void SetConditionFlag80(s32 b);
+    void SetConditionFlag20(s32 b);
     void UpdateNpcCollision();
     void UpdateSounds();
     void UpdateStatusTimers();
@@ -336,8 +336,8 @@ public:
     void NopPlayerUpdate();
     s32 GetPartyIndex();
     void StartSlowTimer();
-    void func_02010b58();
-    void func_02010ba4();
+    void SetRandomInputRotation();
+    void StartCondition4Timer();
     void SetStatusValues(StatusValues b);
     s32 IsFreeAtOffset(Vec3 *b, s32 c, s32 d);
     BOOL TryEnterState63();
@@ -346,8 +346,8 @@ public:
     BOOL TryStartFall();
     BOOL TryJumpDown();
     BOOL TryStartJump();
-    s32 func_020117bc();
-    s32 func_020117f4();
+    s32 FaceDownAndEnableTurn();
+    s32 FaceDownAndDisableTurn();
     BOOL FindFreeSpotBelow(Vec3 *b);
     BOOL SetupFall();
     BOOL UpdateJump();
@@ -356,7 +356,7 @@ public:
     BOOL SetupJump(s32 b, s32 c, s32 d);
     BOOL StartFallPastCells();
     BOOL SetupFallPastCells();
-    void func_02012574();
+    void SetupRiseOffset();
     void UpdateOccasionalMotion();
     void ResetOccasionalMotionTimer(s32 b);
     void SetMotion(s32 b);
@@ -411,7 +411,7 @@ public:
     /* 60f */ u8 mUnk_60f;
     /* 610 */ u16 mUpdateHoldTimer;
     /* 612 */ u8 mHit;
-    /* 613 */ u8 mUnk_613;
+    /* 613 */ u8 mPushedByCharacter;
     /* 614 */ u8 mToonShaded;
     /* 615 */ u8 mInvincible;
     /* 616 */ u8 mInvincibleTimerPaused;
@@ -448,11 +448,11 @@ public:
     /* 688 */ u16 mUnk_688;
     /* 68a */ u8 mUnk_68a[0x2];
     /* 68c */ BillboardAnimator mAnimator;
-    /* 6b4 */ s32 mUnk_6b4;
+    /* 6b4 */ s32 mSavedHeading;
     /* 6b8 */ BillboardAnimator mRideAnimator;
     /* 6e0 */ Billboard *mExtraBillboard;
     /* 6e4 */ u16 mInputRotationTimer;
-    /* 6e6 */ u16 mUnk_6e6;
+    /* 6e6 */ u16 mInputRotation;
     /* 6e8 */ s32 mUnk_6e8;
     /* 6ec */ s32 mUnk_6ec;
     /* 6f0 */ s32 mTargetX;

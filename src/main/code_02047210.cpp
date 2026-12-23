@@ -746,7 +746,7 @@ void Map::Animate() {
     AnimateMapCharacters(&mCharacterList);
     AnimatePokemonList(&mPokemonList);
     AnimateAllYakumono(&mYakumonoList);
-    func_020afacc(&mItemList);
+    AnimateAllItems(&mItemList);
     AdvanceAllEffectsAtPlayRate(&mEffectMgr);
     AnimateMapWeather(&mWeather);
     if (mArrows != 0) {

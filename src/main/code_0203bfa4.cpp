@@ -550,7 +550,7 @@ BOOL TryStartSpeciesState(Pokemon *pokemon) {
             case 0xe8:
             case 0xea:
                 if (pokemon->mKind == 2) {
-                    if (pokemon->func_020043d8() == 0) {
+                    if (pokemon->IsInView() == 0) {
                         pokemon->mSpeciesTimer = 30;
                         break;
                     }
@@ -597,7 +597,7 @@ BOOL TryStartSpeciesState(Pokemon *pokemon) {
                 return TRUE;
         }
     }
-    if (pokemon->func_020043d8() != 0 && pokemon->mMoveKind == 30) {
+    if (pokemon->IsInView() != 0 && pokemon->mMoveKind == 30) {
         pokemon->SetState(0x2e);
         return TRUE;
     }

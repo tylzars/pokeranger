@@ -29,7 +29,7 @@ s32 Pokemon::AdvanceMove(Vec3 *move, s32 speed) {
         speed = GetRunSpeed();
     }
     s32 turnSpeed = GetTurnSpeed();
-    if (func_020043d8() == 0 && mMoveKind == 36) {
+    if (IsInView() == 0 && mMoveKind == 36) {
         turnSpeed = turnSpeed << 2;
         speed = speed << 2;
     }

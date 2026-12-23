@@ -83,7 +83,7 @@ public:
     virtual s32 GetLineTypeValue();
     virtual s32 GetLineTypeExtraValue();
     virtual s32 IsCaptured();
-    BOOL func_020043d8();
+    BOOL IsInView();
     virtual BOOL IsPointInView(Vec3 *a, s32 b);
     virtual void func_02002350(Vec3 *a, s32 *b);
     virtual Vec3 GetReactionPoint(s32 a);
@@ -152,7 +152,7 @@ public:
     virtual BOOL IsBusy();
     void ClearPaletteAnim();
     void SetDamageFlash(s32 b);
-    s32 func_020051a8();
+    s32 GetMoveInputHeading();
 
     /* 370 */ Vec3 mCollisionPush;
     /* 37c */ Character *mMgrNext;

@@ -28,16 +28,16 @@ static inline u32 GetPokemonDataFileBytes(CompressibleFile *file, s32 count) {
     return GetFileDataSize(file) * count;
 }
 
-s32 Pokemon::vfunc_3() {
+s32 Pokemon::CanCollideWithPlayer() {
     return 1;
 }
 
-s32 Pokemon::vfunc_7() {
+s32 Pokemon::GetShapeScale() {
     return 0x1000;
 }
 
-template <> void HSN::ObjLink<Pokemon>::func_v5() {
-    func_v7();
+template <> void HSN::ObjLink<Pokemon>::AddToList() {
+    AddToListEnd();
 }
 
 s32 Pokemon::GetLineTypeExtraValue() {

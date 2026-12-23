@@ -6,7 +6,7 @@
 
 #pragma thumb on
 
-void Pokemon::func_02042654() {
+void Pokemon::SpawnEffect78() {
     Unk0206a318C effect;
     Vec3 offset;
     Vec3 position;
@@ -15,7 +15,7 @@ void Pokemon::func_02042654() {
     SpawnPlainEffect(&effect, this, 0x78, &position, 0, &offset, 0xffff);
 }
 
-void Pokemon::func_020425e0() {
+void Pokemon::SpawnEffect7a() {
     Unk0206a318C effect;
     Vec3 offset;
     Vec3 position;

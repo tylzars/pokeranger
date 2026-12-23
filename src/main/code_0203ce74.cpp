@@ -279,7 +279,7 @@ void UpdateFollowPoint(Pokemon *object) {
 
 int TryWarpOffView(Pokemon *object) {
     s32 range;
-    if (object->func_020043d8() == 0) {
+    if (object->IsInView() == 0) {
         int player = object->GetCharacterPartyIndex();
         s32 member = object->GetMemberIndex();
         if (gGameData->mParties[player].CanMemberSkipAhead(member) != 0) {

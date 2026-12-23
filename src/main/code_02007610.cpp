@@ -3,15 +3,15 @@
 
 #pragma thumb on
 
-s32 func_020077b8(CharacterHandle *handle) {
+s32 GetCharacterWazaKind(CharacterHandle *handle) {
     return handle->mCharacter->GetWazaKind();
 }
 
-s32 func_020077a8(CharacterHandle *handle) {
+s32 GetCharacterWazaLevel(CharacterHandle *handle) {
     return handle->mCharacter->GetWazaLevel();
 }
 
-void func_02007794(CharacterHandle *handle) {
+void GetCharacterLineType(CharacterHandle *handle) {
     handle->mCharacter->GetLineType();
 }
 
@@ -31,15 +31,15 @@ void StartCharacterApproachAction(CharacterHandle *handle) {
     handle->mCharacter->func_02002314();
 }
 
-void func_02007748(CharacterHandle *handle, s32 b, s32 c, s32 d) {
-    handle->mCharacter->TryStartReaction(b, c, d);
+void TryStartCharacterReaction(CharacterHandle *handle, s32 listId, s32 amount, s32 playerIndex) {
+    handle->mCharacter->TryStartReaction(listId, amount, playerIndex);
 }
 
 BOOL HasCharacterFinishedApproachAction(CharacterHandle *handle) {
     return handle->mCharacter->func_0200231c();
 }
 
-s32 func_02007728(CharacterHandle *handle) {
+s32 IsCharacterStillBusy(CharacterHandle *handle) {
     return handle->mCharacter->func_02002320();
 }
 
@@ -88,9 +88,9 @@ void SetCharacterOrangeOutline(CharacterHandle *handle, s32 enable) {
     }
 }
 
-void func_02007634(CharacterHandle *handle, s32 b) {
+void SetCharacterPolygonId(CharacterHandle *handle, s32 polygonId) {
     if (IsCharacterHandleValid(handle) != 0) {
-        handle->mCharacter->mPolygonId = b;
+        handle->mCharacter->mPolygonId = polygonId;
     }
 }
 

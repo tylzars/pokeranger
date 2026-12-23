@@ -590,7 +590,7 @@ void Pokemon::UpdateState59(Vec3 *velocity) {
                 mHeading = GetFacingHeading(newFacing);
             }
             if ((mUpdateFrames & 0x1f) == 0) {
-                func_020425e0();
+                SpawnEffect7a();
             }
             if (mStateCounter != 0) {
                 mStateCounter--;
@@ -625,7 +625,7 @@ void Pokemon::UpdateState60(Vec3 *velocity) {
                 mHeading = GetFacingHeading(newFacing);
             }
             if ((mUpdateFrames & 0x1f) == 0) {
-                func_020425e0();
+                SpawnEffect7a();
             }
             if (mStateCounter != 0) {
                 mStateCounter--;
@@ -669,7 +669,7 @@ void Pokemon::UpdateState61(Vec3 *velocity) {
                 mHeading = GetFacingHeading(newFacing);
             }
             if ((mUpdateFrames & 0x1f) == 0) {
-                func_020425e0();
+                SpawnEffect7a();
             }
             if (mStateCounter != 0) {
                 mStateCounter--;
@@ -703,7 +703,7 @@ void Pokemon::UpdateState63(Vec3 *velocity) {
                 mHeading = GetFacingHeading(newFacing);
             }
             if ((mUpdateFrames & 0x1f) == 0) {
-                func_020425e0();
+                SpawnEffect7a();
             }
             if (mStateCounter != 0) {
                 mStateCounter--;

@@ -70,7 +70,7 @@ void Pokemon::UpdateState64(Vec3 *move) {
                 mHeading = GetFacingHeading(facing);
             }
             if ((mUpdateFrames & 0x1f) == 0) {
-                func_020425e0();
+                SpawnEffect7a();
             }
             if (mStateCounter != 0) {
                 mStateCounter--;
@@ -451,7 +451,7 @@ void Pokemon::UpdateState74(Vec3 *move) {
                 mHeading = GetFacingHeading(value);
             }
             if ((mUpdateFrames & 0x1f) == 0) {
-                func_020425e0();
+                SpawnEffect7a();
             }
             if ((s32) mStep >= 10) {
                 if (mStateCounter != 0) {
@@ -645,7 +645,7 @@ void Pokemon::UpdateChaseState(Vec3 *move) {
     if ((s32) mStep < 100) {
         if (mMoveKind == 3 || mMoveKind == 38) {
             if ((mUpdateFrames & 0x1f) == 0) {
-                func_02042654();
+                SpawnEffect78();
             }
         }
     }

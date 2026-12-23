@@ -102,8 +102,8 @@ void Player::EnterState55() {
     mHitAreaEnabled = FALSE;
     SetCharacterTurnEnabled(this, FALSE);
     mTerrainEnabled = TRUE;
-    func_02004204(TRUE);
-    func_02012574();
+    SetHiddenByState(TRUE);
+    SetupRiseOffset();
 }
 
 void Player::EnterState56() {
@@ -276,7 +276,7 @@ void Player::EnterState37(Vec3 *goal) {
     ResetStateFields();
     mHitAreaEnabled = FALSE;
     mTerrainEnabled = FALSE;
-    func_02004204(FALSE);
+    SetHiddenByState(FALSE);
     offset = *goal;
     position = *vfunc_08();
     SubtractFromVec(&offset, position);

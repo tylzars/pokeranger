@@ -191,6 +191,6 @@ void Pokemon::UpdateRetreatState(Vec3 *move) {
             break;
     }
     if (mSpawnsEffect7a != 0 && (mUpdateFrames & 0x1f) == 0 && mHidden == 0) {
-        func_020425e0();
+        SpawnEffect7a();
     }
 }

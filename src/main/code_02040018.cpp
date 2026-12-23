@@ -24,7 +24,7 @@ Vec3 GetPointPastFocus(Pokemon *a) {
     s32 d = a->mRecord->mSize;
     d = d + d;
     Vec3 p = GetFocusPosition(a);
-    s32 s = func_02035760_inline2(a, p);
+    s32 s = GetPokemonPointHeading(a, p);
     d = 0x80 - d;
     s32 c;
     if (s >= 0) {
@@ -249,7 +249,7 @@ void PickMoveTarget(Pokemon *a) {
         } else {
             for (i = 0; i < 8; i++) {
                 v = PickWanderPoint(a);
-                s32 t = func_02035760_inline(a, v);
+                s32 t = GetPokemonPointDistance(a, v);
                 if (t >= v6 && t <= v7) {
                     if (a->mFlying != 0) {
                         break;

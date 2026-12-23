@@ -134,21 +134,21 @@ public:
     static void operator delete(void *a) {
         ::operator delete(a);
     }
-    ObjLink() : mUnk_04(0), mUnk_08(0) {
-        func_v5();
+    ObjLink() : mPrevLink(0), mNextLink(0) {
+        AddToList();
     }
     virtual ~ObjLink();
     virtual s32 func_v2();
     virtual T *func_v3();
     virtual T *func_v4();
-    virtual void func_v5();
-    virtual void func_v6();
-    virtual void func_v7();
-    virtual void func_v8();
-    virtual void func_v9(ObjLink *a);
+    virtual void AddToList();
+    virtual void AddToListStart();
+    virtual void AddToListEnd();
+    virtual void RemoveFromList();
+    virtual void AddToListBefore(ObjLink *a);
 
-    /* 04 */ ObjLink *mUnk_04;
-    /* 08 */ ObjLink *mUnk_08;
+    /* 04 */ ObjLink *mPrevLink;
+    /* 08 */ ObjLink *mNextLink;
 };
 
 template <class T> class MainLoop : public Singleton<MainLoop<T> > {
