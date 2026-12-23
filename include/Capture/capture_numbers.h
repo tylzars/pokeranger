@@ -6,7 +6,7 @@
 #include "Pokemon/pokemon.h"
 #include "Graphics/zsort_and_polygon_attr.h"
 #include "Sprite/anim_player.h"
-#include "Pokemon/pokemon_capture_and_state_sets.h"
+#include "Pokemon/hop_hit_start.h"
 #include "Graphics/vblank_interrupt.h"
 
 class TimeBonusMgr;

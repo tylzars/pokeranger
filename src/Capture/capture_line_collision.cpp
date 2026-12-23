@@ -1,7 +1,7 @@
 #include "Capture/capture_line_collision.h"
 #include "Collision/hit_area.h"
 #include "Math/vector_arithmetic.h"
-#include "Pokemon/move_target_view_and_spawn.h"
+#include "Effect/plain_effect_spawn.h"
 #include "Collision/hit_area_class.h"
 #include "Player/player.h"
 #include "Effect/effect_handle.h"

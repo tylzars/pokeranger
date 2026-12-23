@@ -5,8 +5,8 @@
 #include "Player/player_states_and_movement.h"
 #include "Pokemon/pokemon.h"
 #include "Pokemon/pokemon_state_choice_and_reactions.h"
-#include "Pokemon/pre_state_update.h"
-#include "Pokemon/pokemon_movement.h"
+#include "Pokemon/pre_state_update_part.h"
+#include "Pokemon/pokemon_movement_part.h"
 
 #pragma thumb on
 // Runs a Pokemon's current state once a frame, then the effects that go with its movement.

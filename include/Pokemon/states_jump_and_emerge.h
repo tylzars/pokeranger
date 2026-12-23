@@ -1,4 +1,4 @@
 #pragma once
 
 #include "types.h"
-#include "Pokemon/states_spawn_shake_and_effects.h"
+#include "Pokemon/pokemon_hit_and_talk.h"

@@ -1,24 +1,150 @@
 #include "Pokemon/follow_hide_and_rest.h"
-#include "Pokemon/pokemon_data.h"
+#include "Pokemon/growth_position_vanish_and_hop.h"
 #include "Pokemon/pokemon.h"
+#include "Pokemon/hit_rate.h"
+#include "Sound/sound_mgr.h"
+#include "Pokemon/waza_icon_count.h"
 #include "Character/character_mgr.h"
 #include "Character/character_handle.h"
-#include "Pokemon/move_target_view_and_spawn.h"
-#include "Pokemon/record_effect_stop.h"
-#include "Pokemon/random_height.h"
-#include "Pokemon/collision_size_and_idle.h"
+#include "Effect/plain_effect_spawn.h"
+#include "Pokemon/ground_and_fade_effects.h"
+#include "Pokemon/jump_velocity.h"
 #include "Math/map_random.h"
-#include "Pokemon/pokemon_capture_and_state_sets.h"
+#include "Pokemon/hop_hit_start.h"
 #include "Pokemon/pokemon_hit.h"
 #include "Pokemon/random_target_and_action.h"
-#include "Pokemon/state_set.h"
 #include "Map/map_origin_get.h"
 #include "Effect/effect_mgr_by_serial_and_owner.h"
 #include "Save/game_data.h"
 #include "Yakumono/yakumono.h"
 #include "Map/map.h"
 
-#pragma thumb on
+// Resets the per-action flags and values to their starting values.
+void Pokemon::ResetActionFields() {
+    mAnim.mStepsPerCall = 1;
+    SetTouchable(TRUE);
+    mRunning = FALSE;
+    mFootstepsEnabled = 0;
+    mVelocityY = 0;
+    mFallAccel = mBaseFallAccel;
+    mSpawnsEffect7a = 0;
+    mLineHitIgnored = 0;
+    mIgnoresHits = 0;
+    mSightedLineEnd = 0;
+    mStopFollowingRequested = 0;
+    mRepeatsEffect = 0;
+    mHoldRest = FALSE;
+    mRepeatRemaining = mRecord->mAttackParams->mRepeatCount;
+    if (mKind == POKEMON_KIND_FIELD) {
+        mHitKind = HIT_KIND_CAPTURE;
+        return;
+    }
+    if (mKind == POKEMON_KIND_CAPTURE) {
+        if (mMoveKind == POKEMON_MOVE_KIND_HARMFUL_BODY) {
+            mAttackStrength = mRecord->mAttackParams->mAttackStrength;
+            mHitKind = HIT_KIND_KNOCKBACK;
+        } else {
+            mHitKind = HIT_KIND_NONE;
+        }
+        mAfterimageSpacing = mRecord->mDrawParams->mAfterimageSpacing;
+        mCapturable = 1;
+        return;
+    }
+    if (mKind == POKEMON_KIND_FOLLOWER) {
+        mClaimed = 0;
+        if (mApproachActionRequested != 0) {
+            mApproachActionRequested = 0;
+            mApproachActionDone = 1;
+        }
+    }
+}
+
+void Pokemon::ClearCaptureBlockedFlag() {
+    mPokemonFlags &= ~POKEMON_FLAG_CAPTURE_BLOCKED;
+}
+
+void Pokemon::PlayFgmByKind() {
+    switch (mRecord->mCaptureParams->mFgmKind) {
+        case FLYING_SOUND_NORMAL:
+            mFgmHandle[0].Play(SE_FLYINGBALL);
+            break;
+        case FLYING_SOUND_HEAVY:
+            mFgmHandle[0].Play(SE_FLYINGBALL_HEAVY);
+            break;
+        case FLYING_SOUND_LIGHT:
+            mFgmHandle[0].Play(SE_FLYINGBALL_LIGHT);
+            break;
+    }
+}
+
+BOOL Pokemon::IsDeoxysOtherThanN() {
+    switch (GetCharacterId()) {
+        case SPECIES_DEOXYS_A_TO_N:
+        case SPECIES_DEOXYS_A_OUT_OF_PLAY:
+        case SPECIES_DEOXYS_D_TO_N:
+        case SPECIES_DEOXYS_D_OUT_OF_PLAY:
+        case SPECIES_DEOXYS_S_TO_N:
+        case SPECIES_DEOXYS_S_OUT_OF_PLAY:
+            return TRUE;
+    }
+    return FALSE;
+}
+
+// For kind 2, also sets whether hits and line hits are ignored in the new state.
+void Pokemon::SetState(s32 state) {
+    mState = state;
+    mStep = 0;
+    if (mKind == POKEMON_KIND_CAPTURE) {
+        switch (state) {
+            case POKEMON_STATE_DROP_SHAKE:
+            case POKEMON_STATE_NEW_SPECIES:
+            case POKEMON_STATE_RANDOM_EFFECT:
+            case POKEMON_STATE_START_EFFECT_SERIES:
+            case POKEMON_STATE_SPAWN_FLANKS:
+            case POKEMON_STATE_AIMED_EFFECT:
+                mIgnoresHits = 1;
+                break;
+            default:
+                mIgnoresHits = 0;
+                break;
+        }
+        switch (state) {
+            case POKEMON_STATE_HOP_THEN_RUN:
+            case POKEMON_STATE_HOP_BACK:
+            case 59:
+            case POKEMON_STATE_KNOCKBACK:
+                mLineHitIgnored = 1;
+                break;
+            default:
+                mLineHitIgnored = 0;
+                break;
+        }
+    }
+}
+
+// Some move kinds always rest in the air, some only while above the ground, all others on the ground.
+s32 Pokemon::GetRestState() {
+    switch (mMoveKind) {
+        case 15:
+        case 17:
+        case POKEMON_MOVE_KIND_WEAVE_FLY:
+        case 19:
+        case POKEMON_MOVE_KIND_HOVER:
+        case POKEMON_MOVE_KIND_ZIGZAG_FLY:
+        case POKEMON_MOVE_KIND_GLIDE_RANDOM_HEIGHT:
+        case POKEMON_MOVE_KIND_RANDOM_BOB:
+            return POKEMON_STATE_AIR_REST;
+        case POKEMON_MOVE_KIND_STEADY_HEIGHT:
+        case POKEMON_MOVE_KIND_RISE_AND_FALL:
+        case POKEMON_MOVE_KIND_GLIDE:
+        case POKEMON_MOVE_KIND_SLOPE:
+            if (GetPosition()->y > 0) {
+                return POKEMON_STATE_AIR_REST;
+            }
+            break;
+    }
+    return POKEMON_STATE_GROUND_REST;
+}
 
 // Some move kinds always rest in the air, some only while above the ground, all others on the ground.
 s32 Pokemon::GetUnreactingRestState() {

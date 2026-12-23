@@ -28,7 +28,7 @@ BOOL AddPokemonEntryOrReset(ScriptMgr *mgr, s32 characterId);
 BOOL AddSpeciesEntry(ScriptMgr *mgr, s32 species);
 void RequestListedCapture(ScriptMgr *mgr, s32 partyIndex, s32 captureMapId, s32 captureSeqId);
 
-#include "Pokemon/move_target_view_and_spawn.h"
+#include "Effect/plain_effect_spawn.h"
 
 void ReloadSoundForBaseSeq(s32 partyIndex, s32 seqId, s32 fadeFrames);
 

@@ -13,7 +13,7 @@
 #include "Graphics/zsort_and_polygon_attr.h"
 #include "Sprite/billboard_animator.h"
 #include "File/data_file_cache.h"
-#include "Pokemon/move_target_view_and_spawn.h"
+#include "Effect/plain_effect_spawn.h"
 #include "fixed_vector_operations.h"
 #include "fixed_arctangent.h"
 #include "Math/vector_resize.h"

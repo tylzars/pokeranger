@@ -5,7 +5,7 @@
 #include "types.h"
 #include "Camera/shake_pattern_start.h"
 #include "Character/character.h"
-#include "Pokemon/move_target_view_and_spawn.h"
+#include "Effect/plain_effect_spawn.h"
 #include "Effect/effect_control.h"
 #include "Effect/effect_id_kind.h"
 #include "Effect/effect_emitter.h"

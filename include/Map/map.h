@@ -786,7 +786,7 @@ void SetMapCollEntryEnabled(Map *map, s32 entryIndex, BOOL enabled);
 Vec3 GetMapCollEntryCenter(Map *map, s32 entryIndex);
 void SetMapFgmPointVolumeScale(Map *map, s32 volume);
 
-#include "Pokemon/move_target_view_and_spawn.h"
+#include "Effect/plain_effect_spawn.h"
 
 struct MapFgmSequenceParams {
     /* 00 */ u16 mId;

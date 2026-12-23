@@ -1,31 +1,110 @@
-#include "Pokemon/move_target_view_and_spawn.h"
-#include "fixed_arctangent.h"
+#include "Pokemon/move_target_and_line_search.h"
+#include "Player/player_position.h"
+#include "Effect/plain_effect_spawn.h"
+#include "Map/map_origin_get.h"
 #include "Pokemon/hit_rate.h"
+#include "Character/character.h"
+#include "types.h"
+#include "Pokemon/pokemon.h"
+#include "Math/map_random.h"
+#include "fixed_arctangent.h"
 #include "Sprite/billboard.h"
 #include "Yakumono/yakumono.h"
 #include "Pokemon/rest_time_and_home_extent.h"
-#include "Pokemon/focus_position.h"
-#include "Pokemon/time_limit_seconds.h"
-#include "Pokemon/pokemon.h"
-#include "Pokemon/pokemon_data.h"
+#include "Pokemon/jump_velocity.h"
+#include "Pokemon/waza_icon_count.h"
 #include "Map/map_spawn_mgr_and_fgm_handles.h"
 #include "Map/map.h"
 #include "Map/spawn_slot.h"
 #include "Player/player_states_and_movement.h"
-#include "Pokemon/pokemon_capture_and_state_sets.h"
+#include "Pokemon/hop_hit_start.h"
 #include "Map/map_screen_position.h"
-#include "Map/map_origin_get.h"
 #include "Mode/mode_mgr_classes.h"
-#include "types.h"
 #include "Graphics/screen_point.h"
 #include "Character/character_mgr.h"
 #include "Capture/line_end_map_positions.h"
 #include "Math/wrap_radians.h"
 #include "Math/sin_cos.h"
 
-static inline s32 GetFocusHeading(Pokemon *pokemon);
+Vec3 GetFocusPosition(Pokemon *object) {
+    Vec3 position;
+    if (object->mKind == POKEMON_KIND_FIELD) {
+        position = *GetPlayerPosition();
+    } else {
+        position = GetMapOrigin(&object->mAccessMap);
+        position.x = position.x + 0x10000;
+        position.z = position.z + 0xc000;
+    }
+    return position;
+}
 
-#pragma thumb on
+s32 Pokemon::GetPointQuadrant(Vec3 *point) {
+    if (GetPosition()->x < point->x) {
+        if (GetPosition()->z < point->z) {
+            return 1;
+        }
+        return 0;
+    }
+    if (GetPosition()->z < point->z) {
+        return 2;
+    }
+    return 3;
+}
+
+// Picks a point just outside the view around the focus position.
+Vec3 PickOffViewPoint(Pokemon *actor) {
+    Vec3 point = GetFocusPosition(actor);
+    point.z -= actor->GetPosition()->y;
+    s32 quadrant;
+    if (actor->IsInView() != FALSE) {
+        quadrant = MapRandomBelow(4);
+    } else {
+        quadrant = (actor->GetPointQuadrant(&point) + 2) & 3;
+    }
+    s32 margin = actor->mRecord->mSize;
+    margin = margin + margin;
+    switch (quadrant) {
+        case 0:
+            if ((MapRandomBelow(2) & 1) != 0) {
+                point.x += -(margin + 0x80) << 9;
+                point.z += (margin + MapRandomBelow(0x60)) << 9;
+            } else {
+                point.x += -(MapRandomBelow(0x80) + margin) << 9;
+                point.z += (margin + 0x60) << 9;
+            }
+            break;
+        case 1:
+            if ((MapRandomBelow(2) & 1) != 0) {
+                point.x += -(margin + 0x80) << 9;
+                point.z += -(margin + MapRandomBelow(0x60)) << 9;
+            } else {
+                point.x += -(MapRandomBelow(0x80) + margin) << 9;
+                point.z += -(margin + 0x60) << 9;
+            }
+            break;
+        case 2:
+            if ((MapRandomBelow(2) & 1) != 0) {
+                point.x += (margin + 0x80) << 9;
+                point.z += -(margin + MapRandomBelow(0x60)) << 9;
+            } else {
+                point.x += (MapRandomBelow(0x80) + margin) << 9;
+                point.z += -(margin + 0x60) << 9;
+            }
+            break;
+        default:
+            if ((MapRandomBelow(2) & 1) != 0) {
+                point.x += (margin + 0x80) << 9;
+                point.z += (margin + MapRandomBelow(0x60)) << 9;
+            } else {
+                point.x += (MapRandomBelow(0x80) + margin) << 9;
+                point.z += (margin + 0x60) << 9;
+            }
+            break;
+    }
+    return point;
+}
+
+static inline s32 GetFocusHeading(Pokemon *pokemon);
 
 Vec3 GetPointPastFocus(Pokemon *pokemon) {
     s32 distance = pokemon->mRecord->mSize;
@@ -286,5 +365,3 @@ void PickMoveTarget(Pokemon *pokemon) {
     pokemon->mTarget.y = target.y;
     pokemon->mTarget.z = target.z;
 }
-
-#pragma thumb off

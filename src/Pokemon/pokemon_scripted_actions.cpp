@@ -1,10 +1,10 @@
 #include "Pokemon/pokemon_scripted_actions.h"
 #include "Character/character_handle.h"
 #include "Message/message_window.h"
-#include "Pokemon/pokemon_touchable.h"
+#include "Pokemon/growth_position_vanish_and_hop.h"
 #include "Pokemon/pokemon_hit.h"
-#include "Pokemon/state_set.h"
-#include "Pokemon/collision_size_and_idle.h"
+#include "Pokemon/follow_hide_and_rest.h"
+#include "Pokemon/jump_velocity.h"
 #include "Trial/trial.h"
 
 #pragma thumb on

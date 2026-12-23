@@ -24,7 +24,7 @@
 #include "Sprite/anim_player.h"
 #include "fixed_divide_and_square_root.h"
 #include "fixed_vector_operations.h"
-#include "Pokemon/pokemon_capture_and_state_sets.h"
+#include "Pokemon/hop_hit_start.h"
 #include "Collision/hit_area_class.h"
 
 // Animation names by body part; sebire is the fourth, which alternates with body in the Haganeil chain.

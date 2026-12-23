@@ -14,7 +14,7 @@
 #include "Character/character_mgr.h"
 #include "types.h"
 #include "Character/character.h"
-#include "Pokemon/move_target_view_and_spawn.h"
+#include "Effect/plain_effect_spawn.h"
 #include "Map/map.h"
 #include "Map/spawn_slot.h"
 #include "Player/player_states_and_movement.h"

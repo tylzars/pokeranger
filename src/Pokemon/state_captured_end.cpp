@@ -1,13 +1,12 @@
 #include "Pokemon/state_captured_end.h"
-#include "Pokemon/move_target_view_and_spawn.h"
+#include "Effect/plain_effect_spawn.h"
 #include "Pokemon/hit_rate.h"
 #include "Math/map_random.h"
-#include "Pokemon/anim_set.h"
-#include "Pokemon/pokemon_capture_and_state_sets.h"
-#include "Pokemon/action_fields_reset.h"
-#include "Pokemon/state_set.h"
+#include "Pokemon/pokemon_turn.h"
+#include "Pokemon/hop_hit_start.h"
+#include "Pokemon/follow_hide_and_rest.h"
 #include "Pokemon/state_captured.h"
-#include "Pokemon/collision_size_and_idle.h"
+#include "Pokemon/jump_velocity.h"
 #include "Map/map.h"
 
 #pragma thumb on

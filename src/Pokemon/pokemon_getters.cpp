@@ -1,4 +1,4 @@
-#include "Pokemon/pokemon_data.h"
+#include "Pokemon/waza_icon_count.h"
 #include "Memory/new_and_delete.h"
 #include "File/compressible_file.h"
 #include "File/data_file_entry_get.h"
@@ -11,7 +11,6 @@
 #include "Pokemon/hit_rate.h"
 #include "Save/game_data.h"
 #include "Yakumono/yakumono.h"
-#include "Pokemon/waza_icon_count.h"
 
 #pragma thumb on
 

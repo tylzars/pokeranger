@@ -10,7 +10,7 @@
 #include "Math/random.h"
 #include "Character/character_mgr.h"
 #include "Graphics/color_fade_class.h"
-#include "Pokemon/move_target_view_and_spawn.h"
+#include "Effect/plain_effect_spawn.h"
 #include "Map/map.h"
 #include "Player/player_states_and_movement.h"
 

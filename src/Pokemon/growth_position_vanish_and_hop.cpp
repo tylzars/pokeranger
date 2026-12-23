@@ -1,8 +1,144 @@
 #include "Pokemon/growth_position_vanish_and_hop.h"
+#include "Pokemon/hop_hit_start.h"
+#include "Player/player_position.h"
+#include "Pokemon/rest_time_and_home_extent.h"
+#include "Math/vector_arithmetic.h"
 #include "Pokemon/hit_rate.h"
+#include "Pokemon/pokemon_turn.h"
+#include "Pokemon/ground_and_fade_effects.h"
 #include "Collision/map_collision.h"
 
-#pragma thumb on
+s32 Pokemon::GetPlayerDistance() {
+    Vec3 *position = GetPosition();
+    Vec3 *player = GetPlayerPosition();
+    Vec3 *positionAgain = GetPosition();
+    Vec3 *playerAgain = GetPlayerPosition();
+    return ComputeLength2D(position->x - player->x, positionAgain->z - playerAgain->z);
+}
+
+s32 Pokemon::GetTargetDistance() {
+    Vec3 *positionForX = GetPosition();
+    Vec3 *positionForZ = GetPosition();
+    return ComputeLength2D(positionForX->x - mTarget.x, positionForZ->z - mTarget.z);
+}
+
+s32 Pokemon::GetPointDistance(Vec3 *point) {
+    Vec3 *forX = GetPosition();
+    Vec3 *forZ = GetPosition();
+    return ComputeLength2D(forX->x - point->x, forZ->z - point->z);
+}
+
+s32 Pokemon::GetHomeDistance() {
+    Vec3 *forX = GetPosition();
+    Vec3 *forZ = GetPosition();
+    return ComputeLength2D(forX->x - mHomePosition.x, forZ->z - mHomePosition.z);
+}
+
+BOOL Pokemon::IsInHomeArea(Vec3 *point) {
+    Vec3 home = mHomePosition;
+    s32 extent = GetHomeAreaExtent();
+    if (point->x < home.x - extent || point->x > home.x + extent || point->z < home.z - extent ||
+        point->z > home.z + extent) {
+        return FALSE;
+    }
+    return TRUE;
+}
+
+// Facings 2 and 3 mirror the points of facings 1 and 0 in x.
+Vec3 Pokemon::GetFacingPointOffset(u32 facing) {
+    Vec3 offset;
+    PokemonAttackParams *record;
+    switch (facing) {
+        case POKEMON_FACING_DOWN_LEFT:
+        case POKEMON_FACING_UP_LEFT:
+            offset.x = mRecord->mAttackParams->mFacingPointOffsets[facing].mX << 9;
+            offset.y = mRecord->mAttackParams->mFacingPointOffsets[facing].mY << 9;
+            offset.z = mRecord->mAttackParams->mFacingPointOffsets[facing].mZ << 9;
+            break;
+        case POKEMON_FACING_UP_RIGHT:
+            record = mRecord->mAttackParams;
+            offset.x = -record->mFacingPointOffsets[1].mX << 9;
+            offset.y = record->mFacingPointOffsets[1].mY << 9;
+            offset.z = record->mFacingPointOffsets[1].mZ << 9;
+            break;
+        case POKEMON_FACING_DOWN_RIGHT:
+            record = mRecord->mAttackParams;
+            offset.x = -record->mFacingPointOffsets[0].mX << 9;
+            offset.y = record->mFacingPointOffsets[0].mY << 9;
+            offset.z = record->mFacingPointOffsets[0].mZ << 9;
+            break;
+    }
+    return offset;
+}
+
+Vec3 Pokemon::GetFacingPointPosition(s32 facing) {
+    Vec3 position;
+    Vec3 offset;
+    Vec3 offsetCopy;
+
+    position = *GetPosition();
+    offset = GetFacingPointOffset(facing);
+    offsetCopy = offset;
+    AddToVec(&position, offsetCopy);
+    return position;
+}
+
+void Pokemon::SetTouchable(BOOL enabled) {
+    s32 kind = mKind;
+    if (kind == POKEMON_KIND_FIELD || kind == POKEMON_KIND_FOLLOWER || kind == POKEMON_KIND_ASSIST) {
+        if (enabled != 0) {
+            mTouchFlags |= TOUCH_TARGET_FLAG_TOUCHABLE;
+        } else {
+            mTouchFlags &= ~TOUCH_TARGET_FLAG_TOUCHABLE;
+        }
+    } else {
+        mTouchFlags &= ~TOUCH_TARGET_FLAG_TOUCHABLE;
+    }
+}
+
+// Sets the body offset and radius for the facing and scale, or a zero offset when off.
+void Pokemon::SetBodyOffsetAndRadius(BOOL enable) {
+    Vec3 offset;
+    Vec3 zero;
+    s32 yShift;
+    s32 x;
+    s32 y;
+    s32 z;
+    s32 scale;
+    if (enable != 0) {
+        PokemonRecord *record = mRecord;
+        x = record->mBodyOffsetX;
+        y = record->mBodyOffsetY;
+        z = record->mBodyOffsetZ;
+        if (GetFacing() >= POKEMON_FACING_UP_RIGHT) {
+            x = -x;
+        }
+        x = (x + (mAnim.mOffsetX >> 8)) << 9;
+        yShift = mAnim.mOffsetY >> 8;
+        yShift = -yShift;
+        y = (y + yShift) << 9;
+        z = z << 9;
+        if (mGrown != 0) {
+            scale = mScale.x / 16;
+            mBodyRadius = ((scale * mRecord->mBodyRadius) >> 12) << 9;
+            x = (x * scale) >> 12;
+            y = (y * scale) >> 12;
+            z = (z * scale) >> 12;
+        } else {
+            mBodyRadius = mRecord->mBodyRadius << 9;
+        }
+        SetVec(&offset, x, y, z);
+        mBodyOffsetX = offset.x;
+        mBodyOffsetY = offset.y;
+        mBodyOffsetZ = offset.z;
+    } else {
+        SetVec(&zero, 0, 0, 0);
+        mBodyOffsetX = zero.x;
+        mBodyOffsetY = zero.y;
+        mBodyOffsetZ = zero.z;
+        mBodyRadius = GetSizeClassExtent();
+    }
+}
 
 // Undoes the growth and restores the starting radius.
 void Pokemon::ResetGrowth() {

@@ -6,7 +6,7 @@
 #include "Graphics/screen_point.h"
 #include "Character/character.h"
 #include "Math/sin_cos.h"
-#include "Pokemon/move_target_view_and_spawn.h"
+#include "Effect/plain_effect_spawn.h"
 #include "Player/player_data.h"
 #include "Save/save_file_mgr_and_key_masks.h"
 #include "Math/vector_arithmetic.h"

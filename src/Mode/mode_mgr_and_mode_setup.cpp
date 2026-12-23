@@ -41,7 +41,7 @@
 #include "Yakumono/yakumono.h"
 #include "Script/script_threads.h"
 #include "Mission/mission_load_and_play_stats.h"
-#include "Pokemon/pokemon_data.h"
+#include "Pokemon/waza_icon_count.h"
 #include "Menu/menu_screens.h"
 #include "Item/item_table.h"
 #include "Mode/sound_mgr_and_game.h"

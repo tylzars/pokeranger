@@ -203,7 +203,7 @@ s32 FindMemberIndex(Party *party, Character *character);
 Player *GetPlayerCharacter(Party *party);
 Player *GetMemberCharacter(Party *party, u32 index);
 
-#include "Pokemon/move_target_view_and_spawn.h"
+#include "Effect/plain_effect_spawn.h"
 
 void ReleasePartyCharacter(Party *party, u32 index);
 Character *SpawnPartyCharacter(Party *party, s32 index, Map *map);

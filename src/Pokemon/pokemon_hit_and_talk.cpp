@@ -1,23 +1,109 @@
 #include "Pokemon/pokemon_hit_and_talk.h"
-#include "Pokemon/pokemon_hit.h"
-#include "Pokemon/state_set.h"
-#include "Pokemon/overhead_effect.h"
-#include "Collision/hit_area.h"
-#include "Math/vector_arithmetic.h"
-#include "Map/map.h"
+#include "Pokemon/waza_icon_count.h"
+#include "Pokemon/pokemon.h"
+#include "Effect/plain_effect_spawn.h"
+#include "Pokemon/move_target_and_line_search.h"
+#include "Pokemon/growth_position_vanish_and_hop.h"
+#include "Pokemon/rest_time_and_home_extent.h"
+#include "Pokemon/pokemon_turn.h"
+#include "Pokemon/ground_and_fade_effects.h"
+#include "Pokemon/jump_velocity.h"
+#include "Pokemon/states_grow_and_attack.h"
+#include "Pokemon/follow_hide_and_rest.h"
+#include "Pokemon/pokemon_movement_part.h"
+#include "Pokemon/record_effect_spawn.h"
+#include "Pokemon/state_record_effect.h"
+#include "Pokemon/hop_hit_start.h"
+#include "Math/wrap_radians.h"
+#include "Math/map_random.h"
+#include "Map/map_origin_get.h"
+#include "Map/map_screen_position.h"
+#include "Weather/pulse_kiri_switch.h"
+#include "Effect/effect_mgr_by_serial_and_owner.h"
+#include "Sound/stream_and_waza_sound.h"
+#include "Sprite/anim_player.h"
 #include "Character/character.h"
+#include "Pokemon/pokemon_scripted_actions.h"
+#include "Message/text_printer.h"
+#include "Map/map.h"
+#include "Math/vector_arithmetic.h"
+#include "Input/tp_target_mgr.h"
+#include "Sound/sound_mgr.h"
+#include "Pokemon/pokemon_hit.h"
+#include "Collision/hit_area.h"
 #include "Player/player_states_and_movement.h"
-#include "Pokemon/pokemon_data.h"
 #include "Collision/coll_common.h"
 #include "Graphics/line_scroll_and_shape_overlap.h"
 #include "Math/arc_cosine.h"
-#include "Pokemon/pokemon.h"
 #include "types.h"
 #include "Collision/hit_area_class.h"
-#include "Pokemon/states_spawn_shake_and_effects.h"
 #include "Mode/mode_mgr_classes.h"
 
-#pragma thumb on
+BOOL Pokemon::TryTouch(s32 playerIndex, s32 mode) {
+    if (mKind == POKEMON_KIND_CAPTURE) {
+        return FALSE;
+    }
+    if (Character::TryTouch(playerIndex, mode) != FALSE) {
+        return TRUE;
+    }
+    switch (mState) {
+        case POKEMON_STATE_HIDDEN_WAIT:
+        case POKEMON_STATE_JUMP_SPIN:
+        case POKEMON_STATE_APPROACH:
+        case POKEMON_STATE_FORCED_LEAVE:
+        case POKEMON_STATE_HOP_THEN_REMOVE:
+            return FALSE;
+    }
+    return TRUE;
+}
+
+// Places the touch circle on the screen where the Pokemon is drawn.
+void Pokemon::UpdateTouchArea() {
+    s32 x;
+    Vec3 touchPoint;
+    Vec3 position;
+    s32 y;
+    s32 z;
+    s32 extent;
+    if (MapAccess::mAccessMap == NULL) {
+        return;
+    }
+    // A hidden one that can hide itself has a plain circle at its own position, sized by its size class.
+    if (mCanHide != 0 && mHidden != 0) {
+        x = 0;
+        y = 0;
+        z = 0;
+        if (IsLargeSize() != FALSE) {
+            extent = 24;
+        } else if (IsSmallSize() != FALSE) {
+            extent = 10;
+        } else {
+            extent = 16;
+        }
+        TPTarget::mTouchShape = TOUCH_SHAPE_ROUND;
+        TPTarget::mTouchExtent = extent;
+    } else {
+        s32 offsetX = mRecord->mTouchOffsetX;
+        s32 offsetY = mRecord->mTouchOffsetY;
+        s32 offsetZ = mRecord->mTouchOffsetZ;
+        z = offsetZ;
+        if (GetFacing() >= POKEMON_FACING_UP_RIGHT) {
+            offsetX = -offsetX;
+        }
+        x = offsetX + (Billboard::mAnim.mOffsetX >> 8) << 9;
+        y = offsetY - (Billboard::mAnim.mOffsetY >> 8) << 9;
+        z <<= 9;
+        extent = mRecord->mSize;
+        TPTarget::mTouchShape = TOUCH_SHAPE_ROUND;
+        TPTarget::mTouchExtent = extent;
+    }
+    SetVec(&touchPoint, x, y, z);
+    AddCopyToVec(&touchPoint, *GetPosition());
+    ScreenPoint screenPosition = GetMapScreenPosition(&this->MapAccess::mAccessMap, &touchPoint);
+    TPTarget::mScreenX = screenPosition.mX;
+    TPTarget::mScreenY = screenPosition.mY;
+    TPTarget::mTouchDepth = touchPoint.z;
+}
 
 BOOL Pokemon::TryStartTalkOrScript(s32 playerIndex) {
     if (Character::TryStartTalkOrScript(playerIndex) != FALSE) {

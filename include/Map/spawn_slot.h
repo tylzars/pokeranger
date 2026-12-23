@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "Character/character_mgr.h"
-#include "Pokemon/move_target_view_and_spawn.h"
+#include "Effect/plain_effect_spawn.h"
 #include "Mission/mission_condition.h"
 #include "Map/map_special.h"
 #include "Player/player_data.h"

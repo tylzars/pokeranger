@@ -1,12 +1,10 @@
 #include "Pokemon/random_target_and_action.h"
 #include "Pokemon/follow_hide_and_rest.h"
 #include "Pokemon/pokemon.h"
-#include "Pokemon/move_target_view_and_spawn.h"
-#include "Pokemon/collision_size_and_idle.h"
+#include "Effect/plain_effect_spawn.h"
+#include "Pokemon/jump_velocity.h"
 #include "Math/map_random.h"
 #include "Pokemon/pokemon_hit.h"
-#include "Pokemon/state_set.h"
-#include "Pokemon/rest_state_get.h"
 #include "Map/map.h"
 
 #pragma thumb on

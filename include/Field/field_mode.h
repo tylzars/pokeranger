@@ -474,7 +474,7 @@ Vec3 RoundDownVec(Vec3 *pos);
 #include "Sound/stream_and_waza_sound.h"
 #include "Character/character.h"
 #include "Pokemon/pokemon.h"
-#include "Pokemon/move_target_view_and_spawn.h"
+#include "Effect/plain_effect_spawn.h"
 
 Vec3 FindFreePosBeside(Map *map, Vec3 *from, Vec3 *center);
 void FinishFieldYakumonoAbility(Yakumono *yakumono, Character *character);
