@@ -261,13 +261,13 @@ void UnkStruct_02007bc4::func_02013edc() {
 void UnkStruct_02007bc4::func_02013eb4() {
     s32 b = mUnk_550->mUnk_0f[1] << 9;
     mUnk_2fc.mUnk_04 = b;
-    mUnk_2fc.mUnk_08 = func_02058668(&mUnk_2fc, b);
+    mUnk_2fc.mRadius = AdjustProbeRadius(&mUnk_2fc, b);
 }
 
 void UnkStruct_02007bc4::func_02013948() {
     s32 b = mUnk_750;
     s32 c;
-    mUnk_2fc.mUnk_0c.mUnk_00 = 6;
+    mUnk_2fc.mCollisionMask.mCollision = 6;
     if (b == 1) {
         mUnk_630 = (mUnk_62c->mUnk_14 * 0x6488 / 0x168) / 0x3c;
         mUnk_634 = (mUnk_62c->mUnk_16 << 9) / 0x3c;
@@ -277,10 +277,10 @@ void UnkStruct_02007bc4::func_02013948() {
         mUnk_644 = (mUnk_62c->mUnk_1e << 9) / 0xe10;
         mUnk_648 = (mUnk_62c->mUnk_20 << 9) / 0xe10;
         mUnk_64c = (mUnk_62c->mUnk_22 << 9) / 0x3c;
-        mUnk_2fc.mUnk_0c.mUnk_04 = 4;
+        mUnk_2fc.mCollisionMask.mTerrain = 4;
         c = mUnk_62c->mUnk_24 << 9;
         mUnk_2fc.mUnk_04 = c;
-        mUnk_2fc.mUnk_08 = func_02058668(&mUnk_2fc, c);
+        mUnk_2fc.mRadius = AdjustProbeRadius(&mUnk_2fc, c);
         mUnk_3e8 = mUnk_62c->mUnk_26 << 9;
     } else if (b == 2) {
         mUnk_630 = (mUnk_62c->mUnk_28 * 0x6488 / 0x168) / 0x3c;
@@ -291,10 +291,10 @@ void UnkStruct_02007bc4::func_02013948() {
         mUnk_644 = (mUnk_62c->mUnk_32 << 9) / 0xe10;
         mUnk_648 = (mUnk_62c->mUnk_34 << 9) / 0xe10;
         mUnk_64c = (mUnk_62c->mUnk_36 << 9) / 0x3c;
-        mUnk_2fc.mUnk_0c.mUnk_04 = 4;
+        mUnk_2fc.mCollisionMask.mTerrain = 4;
         c = mUnk_62c->mUnk_38 << 9;
         mUnk_2fc.mUnk_04 = c;
-        mUnk_2fc.mUnk_08 = func_02058668(&mUnk_2fc, c);
+        mUnk_2fc.mRadius = AdjustProbeRadius(&mUnk_2fc, c);
         mUnk_3e8 = mUnk_62c->mUnk_3a << 9;
     } else if (b == 3) {
         mUnk_630 = (mUnk_62c->mUnk_3c * 0x6488 / 0x168) / 0x3c;
@@ -305,10 +305,10 @@ void UnkStruct_02007bc4::func_02013948() {
         mUnk_644 = (mUnk_62c->mUnk_46 << 9) / 0xe10;
         mUnk_648 = (mUnk_62c->mUnk_48 << 9) / 0xe10;
         mUnk_64c = (mUnk_62c->mUnk_4a << 9) / 0x3c;
-        mUnk_2fc.mUnk_0c.mUnk_04 = -21;
+        mUnk_2fc.mCollisionMask.mTerrain = -21;
         c = mUnk_62c->mUnk_4c << 9;
         mUnk_2fc.mUnk_04 = c;
-        mUnk_2fc.mUnk_08 = func_02058668(&mUnk_2fc, c);
+        mUnk_2fc.mRadius = AdjustProbeRadius(&mUnk_2fc, c);
         mUnk_3e8 = mUnk_62c->mUnk_4e << 9;
     } else if (b == 4) {
         mUnk_630 = 0xd6;
@@ -319,10 +319,10 @@ void UnkStruct_02007bc4::func_02013948() {
         mUnk_644 = (mUnk_62c->mUnk_5a << 9) / 0xe10;
         mUnk_648 = (mUnk_62c->mUnk_5c << 9) / 0xe10;
         mUnk_64c = (mUnk_62c->mUnk_5e << 9) / 0x3c;
-        mUnk_2fc.mUnk_0c.mUnk_04 = 4;
+        mUnk_2fc.mCollisionMask.mTerrain = 4;
         c = mUnk_62c->mUnk_60 << 9;
         mUnk_2fc.mUnk_04 = c;
-        mUnk_2fc.mUnk_08 = func_02058668(&mUnk_2fc, c);
+        mUnk_2fc.mRadius = AdjustProbeRadius(&mUnk_2fc, c);
         mUnk_3e8 = mUnk_62c->mUnk_62 << 9;
     } else {
         mUnk_630 = (mUnk_62c->mUnk_00 * 0x6488 / 0x168) / 0x3c;
@@ -333,7 +333,7 @@ void UnkStruct_02007bc4::func_02013948() {
         mUnk_644 = (mUnk_62c->mUnk_0a << 9) / 0xe10;
         mUnk_648 = (mUnk_62c->mUnk_0c << 9) / 0xe10;
         mUnk_64c = (mUnk_62c->mUnk_0e << 9) / 0x3c;
-        mUnk_2fc.mUnk_0c.mUnk_04 = 4;
+        mUnk_2fc.mCollisionMask.mTerrain = 4;
         func_02013eb4();
         func_02013edc();
     }
@@ -508,12 +508,12 @@ Player::Player(Unk02003260D *b, Unk02003260C *c)
                     s32 k = b->mUnk_2c - 0x1000;
                     s32 n = 0;
                     Unk020f18b4B *t = data_020f18b4->mUnk_134;
-                    Unk02059db8B *q = (t != 0) ? t->mUnk_1c : 0;
+                    CharacterSpawn *q = (t != 0) ? t->mUnk_1c : 0;
                     if (q != 0) {
-                        if (q->mUnk_0c != 0 && q->mUnk_0e != 0) {
-                            n = q[k].mUnk_28;
+                        if (q->mX != 0 && q->mZ != 0) {
+                            n = q[k].mScriptId;
                         } else {
-                            n = ((Unk02059db8H *) q)[k].mUnk_1c;
+                            n = ((PlayerSpawn *) q)[k].mScriptId;
                         }
                     }
                     if (n != 0) {
@@ -628,7 +628,7 @@ Player::Player(Unk02003260D *b, Unk02003260C *c)
         a->mUnk_66c = 0;
         a->mUnk_668 = 0;
         if (a->mUnk_48c == 2) {
-            a->mUnk_2fc.mUnk_0c.mUnk_00 |= 0x40;
+            a->mUnk_2fc.mCollisionMask.mCollision |= 0x40;
         }
         func_02090a4c((Unk02090a0c *) &a->mUnk_4d4, a->mUnk_550->mUnk_07 << 9);
         a->func_02013948();
@@ -652,7 +652,7 @@ Player::Player(Unk02003260D *b, Unk02003260C *c)
         if (a->mUnk_48c == 2) {
             a->mUnk_418 |= 0x80000;
         }
-        a->mUnk_60d = (func_02058524(&a->mUnk_2fc, a->vfunc_130()) & 0x90) ? 1 : 0;
+        a->mUnk_60d = (GetProbeNonFlowCollisionAt(&a->mUnk_2fc, a->vfunc_130()) & 0x90) ? 1 : 0;
         a->vfunc_114();
     }
 }
@@ -669,7 +669,7 @@ Player::~Player() {
         (&a->mUnk_508)[i].vfunc_4(0);
     }
     if (a->mUnk_760 != 0) {
-        func_02064440(a->mUnk_760);
+        ReleaseDataFileRef(a->mUnk_760);
         a->mUnk_760 = 0;
     }
     if (a->mUnk_6e0 != 0) {
@@ -912,7 +912,7 @@ void UnkStruct_02007bc4::func_02012574() {
         v.y = p->y;
         v.z = p->z;
         v.z = v.z - (i << 9);
-        if (func_02058510(&mUnk_2fc, &v, 6) != 0) {
+        if (GetProbeNonFlowCollisionBitsAt(&mUnk_2fc, &v, 6) != 0) {
             break;
         }
     }
@@ -938,7 +938,7 @@ s32 UnkStruct_02007bc4::func_0201233c() {
     r.y = q.y;
     r.z = q.z + 0x1000;
     for (i = 0; i < 72; i++) {
-        if (func_02058510(&mUnk_2fc, &r, 246) == 0) {
+        if (GetProbeNonFlowCollisionBitsAt(&mUnk_2fc, &r, 246) == 0) {
             break;
         }
         func_020b144c(&q, &r);
@@ -952,10 +952,10 @@ s32 UnkStruct_02007bc4::func_0201233c() {
     }
     s = mUnk_2fc;
     s.mUnk_04 = s.mUnk_04 + 0x400;
-    s.mUnk_08 = func_02058668(&s, s.mUnk_04);
-    s.mUnk_0c.mUnk_00 = 246;
+    s.mRadius = AdjustProbeRadius(&s, s.mUnk_04);
+    s.mCollisionMask.mCollision = 246;
     for (j = 0; j < 20; j++) {
-        if (func_020587c8(&s, &q) != 0) {
+        if (IsProbeAreaFree(&s, &q) != 0) {
             break;
         }
         q.z = q.z + 0x200;
@@ -998,15 +998,15 @@ s32 UnkStruct_02007bc4::func_020120f8(s32 b, s32 c, s32 d) {
     s32 i;
     for (i = 0; i < 24; i++) {
         func_020b144c(&v2, &v1);
-        if (func_020587c8(&mUnk_2fc, &v2) != 0) {
+        if (IsProbeAreaFree(&mUnk_2fc, &v2) != 0) {
             break;
         }
         v2.z += mUnk_62c->mUnk_68[mUnk_704].mUnk_06 << 12;
-        if (func_020587c8(&mUnk_2fc, &v2) != 0) {
+        if (IsProbeAreaFree(&mUnk_2fc, &v2) != 0) {
             break;
         }
         v2.z += mUnk_62c->mUnk_68[mUnk_704].mUnk_06 << 13;
-        if (func_020587c8(&mUnk_2fc, &v2) != 0) {
+        if (IsProbeAreaFree(&mUnk_2fc, &v2) != 0) {
             break;
         }
         func_020b1434(&v1, &v0);
@@ -1037,7 +1037,7 @@ s32 UnkStruct_02007bc4::func_02011fb8() {
     s32 i;
     for (i = 0; i < 72; i++) {
         func_020b144c(&v3, &v2);
-        if (func_020587c8(&mUnk_2fc, &v3) != 0) {
+        if (IsProbeAreaFree(&mUnk_2fc, &v3) != 0) {
             break;
         }
         func_020b1434(&v2, &v0);
@@ -1155,7 +1155,7 @@ s32 UnkStruct_02007bc4::func_0201194c() {
     s32 i;
     for (i = 1; i < 8; i++) {
         v1.x -= 0x600;
-        if (func_02058510(&mUnk_2fc, &v1, 64) == 0) {
+        if (GetProbeNonFlowCollisionBitsAt(&mUnk_2fc, &v1, 64) == 0) {
             v1.x += 0x600;
             break;
         }
@@ -1166,7 +1166,7 @@ s32 UnkStruct_02007bc4::func_0201194c() {
     v2.z = v0.z;
     for (i = 1; i < 8; i++) {
         v2.x += 0x600;
-        if (func_02058510(&mUnk_2fc, &v2, 64) == 0) {
+        if (GetProbeNonFlowCollisionBitsAt(&mUnk_2fc, &v2, 64) == 0) {
             v2.x -= 0x600;
             break;
         }
@@ -1179,7 +1179,7 @@ s32 UnkStruct_02007bc4::func_0201194c() {
     s32 f = 1;
     for (i = 1; i < 3; i++) {
         v3.z += 0x1000;
-        if (func_02058510(&mUnk_2fc, &v3, 64) == 0) {
+        if (GetProbeNonFlowCollisionBitsAt(&mUnk_2fc, &v3, 64) == 0) {
             f = 0;
             break;
         }
@@ -1205,8 +1205,9 @@ s32 UnkStruct_02007bc4::func_0201194c() {
             v7.y = v5.y;
             v7.z = v5.z;
             v7.x -= 0x1000;
-            if (func_02058510(&mUnk_2fc, &v5, 64) == 0 || func_02058510(&mUnk_2fc, &v6, 64) == 0 ||
-                func_02058510(&mUnk_2fc, &v7, 64) == 0) {
+            if (GetProbeNonFlowCollisionBitsAt(&mUnk_2fc, &v5, 64) == 0 ||
+                GetProbeNonFlowCollisionBitsAt(&mUnk_2fc, &v6, 64) == 0 ||
+                GetProbeNonFlowCollisionBitsAt(&mUnk_2fc, &v7, 64) == 0) {
                 v5.z -= 0x1000;
             }
         }
@@ -1238,7 +1239,7 @@ s32 UnkStruct_02007bc4::func_0201194c() {
 
 s32 UnkStruct_02007bc4::func_02011824(Vec3 *b) {
     s32 i;
-    s32 c = mUnk_2fc.mUnk_0c.mUnk_00 | 0x10000010;
+    s32 c = mUnk_2fc.mCollisionMask.mCollision | 0x10000010;
     Vec3 v0;
     func_020b1468(&v0, 0, 0, 0x400);
     Vec3 *p = vfunc_130();
@@ -1252,7 +1253,7 @@ s32 UnkStruct_02007bc4::func_02011824(Vec3 *b) {
     v2.z = v1.z;
     v2.z = v1.z + 0x1000;
     for (i = 0; i < 72; i++) {
-        if (func_02058510(&mUnk_2fc, &v2, c) == 0) {
+        if (GetProbeNonFlowCollisionBitsAt(&mUnk_2fc, &v2, c) == 0) {
             break;
         }
         func_020b144c(&v1, &v2);
@@ -1262,7 +1263,7 @@ s32 UnkStruct_02007bc4::func_02011824(Vec3 *b) {
         return 0;
     }
     while (v1.z < v2.z) {
-        if (func_02058510(&mUnk_2fc, &v1, c) == 0) {
+        if (GetProbeNonFlowCollisionBitsAt(&mUnk_2fc, &v1, c) == 0) {
             break;
         }
         v1.z += 0x80;
@@ -1429,8 +1430,8 @@ s32 UnkStruct_02007bc4::func_02011080() {
 s32 UnkStruct_02007bc4::func_02011018() {
     Vec3 v = *vfunc_130();
     v.z -= 0x4000;
-    if ((func_02058524(&mUnk_2fc, &v) & 0x90) == 0) {
-        if (func_020587c8(&mUnk_2fc, &v) != 0) {
+    if ((GetProbeNonFlowCollisionAt(&mUnk_2fc, &v) & 0x90) == 0) {
+        if (IsProbeAreaFree(&mUnk_2fc, &v) != 0) {
             return 1;
         }
     }
@@ -1515,7 +1516,7 @@ s32 UnkStruct_02007bc4::func_02010d84() {
             } else {
                 func_020117f4();
                 func_0200ff9c();
-                s32 r = func_020583fc(&mUnk_2fc, vfunc_130());
+                s32 r = GetProbeTerrainAt(&mUnk_2fc, vfunc_130());
                 mUnk_508.vfunc_2(func_02010fdc(r));
             }
             return 1;
@@ -1538,7 +1539,7 @@ s32 UnkStruct_02007bc4::func_02010cdc(Vec3 *b, s32 c, s32 d) {
     v.x = b->x + (c << 9);
     v.y = b->y;
     v.z = b->z + (d << 9);
-    return func_020587c8(&mUnk_2fc, &v);
+    return IsProbeAreaFree(&mUnk_2fc, &v);
 }
 
 s32 func_02010c5c(UnkStruct_02007bc4 *a, Vec3 *b, Vec3 *c) {
@@ -1725,7 +1726,7 @@ s32 Player::func_v70(s32 b, s32 c) {
 }
 
 s32 UnkStruct_02007bc4::func_020105f4(s32 b) {
-    Unk02059db8E *d;
+    MapSpawnMgr *d;
     s32 e;
     s32 f;
     if (mUnk_48c == 2) {
@@ -1796,7 +1797,7 @@ void func_020104e4(Unk02003260I *a) {
 void UnkStruct_02007bc4::func_0201044c() {
     if (mUnk_750 != 0) {
         if (mUnk_760 != 0) {
-            func_02064440(mUnk_760);
+            ReleaseDataFileRef(mUnk_760);
             mUnk_760 = 0;
         }
         if (mUnk_6e0 != 0) {
@@ -1826,7 +1827,7 @@ void UnkStruct_02007bc4::func_020102f4(s32 b, s32 c) {
                 const Unk0200f410 *e = &data_020dc748[b];
                 const void *d = e->mUnk_04;
                 if (mUnk_760 == 0) {
-                    mUnk_760 = new (&mUnk_764) Unk0206450cB;
+                    mUnk_760 = new (&mUnk_764) CachedDataFileRef;
                 }
                 func_02005420(mUnk_760, mUnk_6e0, d, data_020dc784, 31, mUnk_76c, 1);
                 func_020b1468(&v, 0x10000, 0x10000, 0x1000);

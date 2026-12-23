@@ -637,7 +637,7 @@ ModeNameselect::~ModeNameselect() {
     if (mUnk_190 != 0) {
         delete mUnk_190;
     }
-    func_020644b8(func_02064494());
+    RemoveUnusedDataFiles(GetDataFileCache());
 }
 
 FactoryBase *ModeNameselect::func_v118() {

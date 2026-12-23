@@ -102,7 +102,7 @@ class UnkStruct_02053f40;
 struct CaptureLine;
 struct Unk02014c24;
 struct Unk02056854B;
-struct Unk02059db8E;
+struct MapSpawnMgr;
 struct Unk0205e7f4;
 
 struct Unk020519ccV {
@@ -263,9 +263,9 @@ public:
 class MapData {
 public:
     MapData(s32 a);
-    inline void func_020569d0_inline3(const u8 *q, const u8 *w, const u8 *r);
+    inline void LocateGraphicsBlocks(const u8 *q, const u8 *w, const u8 *r);
     virtual ~MapData();
-    Unk020519ccM *func_020568dc(s32 a);
+    Unk020519ccM *GetMapCollEntry(s32 a);
 
     /* 0004 */ s32 mUnk_04;
     /* 0008 */ s32 mUnk_0008;
@@ -535,7 +535,7 @@ public:
     /* 19b0 */ Unk020519ccH mUnk_19b0;
     /* 19dc */ MapBg *mUnk_19dc;
     /* 19e0 */ MapBg *mUnk_19e0;
-    /* 19e4 */ Unk02059db8E *mUnk_19e4;
+    /* 19e4 */ MapSpawnMgr *mUnk_19e4;
     /* 19e8 */ CaptureLine *mUnk_19e8;
     /* 19ec */ Vec3 mUnk_19ec;
     /* 19f8 */ Vec3 mUnk_19f8;
@@ -1023,7 +1023,7 @@ struct Unk0204fc00B {
     /* 04 */ Unk0204fc00B *mUnk_04;
     /* 08 */ u16 mUnk_08;
     /* 0a */ u16 mUnk_0a;
-    /* 0c */ Unk02058450D *mUnk_0c;
+    /* 0c */ MapCellAttr *mUnk_0c;
     /* 10 */ u16 mUnk_10;
     /* 12 */ u8 pad_12[2];
 };

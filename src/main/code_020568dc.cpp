@@ -31,91 +31,92 @@ static inline Unk02003260X *GetTerrainRecord(s32 terrainIndex) {
     return NULL;
 }
 
-inline void MapData::func_020569d0_inline3(const u8 *q, const u8 *w, const u8 *r) {
-    const u8 *x;
+inline void MapData::LocateGraphicsBlocks(const u8 *charFile, const u8 *screenFile, const u8 *paletteFile) {
+    const u8 *chunk;
     s32 k;
-    s32 d;
-    s32 s8;
-    s32 s1;
-    s32 s10;
-    s32 s14;
-    s32 s18;
-    s32 s1c;
-    s32 s20;
-    if (q != NULL && func_020d57d8(q, "NCCG", 4) == 0) {
-        d = ((q[15] << 8) + q[14]);
-        x = q + ((q[13] << 8) + q[12]);
-        for (k = 0; k < d; k++) {
-            if (func_020d57d8(x, "CHAR", 4) == 0) {
-                u32 b0 = (x[8] + ((x[9] << 8) + ((x[11] << 24) + (x[10] << 16))));
-                u32 b1 = (x[12] + ((x[13] << 8) + ((x[15] << 24) + (x[14] << 16))));
-                s8 = (s32) (x + 20);
-                if ((x[16] + ((x[17] << 8) + ((x[19] << 24) + (x[18] << 16)))) == 0) {
-                    s1 = (b0 * b1) << 5;
+    s32 chunkCount;
+    s32 charData;
+    s32 charSize;
+    s32 paletteData;
+    s32 paletteSize;
+    s32 screenWidth;
+    s32 screenHeight;
+    s32 screenData;
+    if (charFile != NULL && func_020d57d8(charFile, "NCCG", 4) == 0) {
+        chunkCount = ((charFile[15] << 8) + charFile[14]);
+        chunk = charFile + ((charFile[13] << 8) + charFile[12]);
+        for (k = 0; k < chunkCount; k++) {
+            if (func_020d57d8(chunk, "CHAR", 4) == 0) {
+                u32 widthTiles = (chunk[8] + ((chunk[9] << 8) + ((chunk[11] << 24) + (chunk[10] << 16))));
+                u32 heightTiles = (chunk[12] + ((chunk[13] << 8) + ((chunk[15] << 24) + (chunk[14] << 16))));
+                charData = (s32) (chunk + 20);
+                if ((chunk[16] + ((chunk[17] << 8) + ((chunk[19] << 24) + (chunk[18] << 16)))) == 0) {
+                    charSize = (widthTiles * heightTiles) << 5;
                 } else {
-                    s1 = (b0 * b1) << 6;
+                    charSize = (widthTiles * heightTiles) << 6;
                 }
                 break;
-            } else if (func_020d57d8(x, "ATTR", 4) == 0) {
-                x += (x[4] + ((x[5] << 8) + ((x[7] << 24) + (x[6] << 16))));
-            } else if (func_020d57d8(x, "LINK", 4) == 0) {
-                x += (x[4] + ((x[5] << 8) + ((x[7] << 24) + (x[6] << 16))));
-            } else if (func_020d57d8(x, "CMNT", 4) == 0) {
-                x += (x[4] + ((x[5] << 8) + ((x[7] << 24) + (x[6] << 16))));
-            } else if (func_020d57d8(x, "EXTR", 4) == 0) {
-                x += (x[4] + ((x[5] << 8) + ((x[7] << 24) + (x[6] << 16))));
+            } else if (func_020d57d8(chunk, "ATTR", 4) == 0) {
+                chunk += (chunk[4] + ((chunk[5] << 8) + ((chunk[7] << 24) + (chunk[6] << 16))));
+            } else if (func_020d57d8(chunk, "LINK", 4) == 0) {
+                chunk += (chunk[4] + ((chunk[5] << 8) + ((chunk[7] << 24) + (chunk[6] << 16))));
+            } else if (func_020d57d8(chunk, "CMNT", 4) == 0) {
+                chunk += (chunk[4] + ((chunk[5] << 8) + ((chunk[7] << 24) + (chunk[6] << 16))));
+            } else if (func_020d57d8(chunk, "EXTR", 4) == 0) {
+                chunk += (chunk[4] + ((chunk[5] << 8) + ((chunk[7] << 24) + (chunk[6] << 16))));
             }
         }
     }
-    if (r != NULL && func_020d57d8(r, "NCCL", 4) == 0) {
-        d = ((r[15] << 8) + r[14]);
-        x = r + ((r[13] << 8) + r[12]);
-        for (k = 0; k < d; k++) {
-            if (func_020d57d8(x, "PALT", 4) == 0) {
-                u32 b1 = (x[12] + ((x[13] << 8) + ((x[15] << 24) + (x[14] << 16))));
-                s10 = (s32) (x + 16);
-                if ((x[8] + ((x[9] << 8) + ((x[11] << 24) + (x[10] << 16)))) == 0x100 && b1 == 16) {
-                    s14 = 0x2000;
+    if (paletteFile != NULL && func_020d57d8(paletteFile, "NCCL", 4) == 0) {
+        chunkCount = ((paletteFile[15] << 8) + paletteFile[14]);
+        chunk = paletteFile + ((paletteFile[13] << 8) + paletteFile[12]);
+        for (k = 0; k < chunkCount; k++) {
+            if (func_020d57d8(chunk, "PALT", 4) == 0) {
+                u32 paletteCount = (chunk[12] + ((chunk[13] << 8) + ((chunk[15] << 24) + (chunk[14] << 16))));
+                paletteData = (s32) (chunk + 16);
+                if ((chunk[8] + ((chunk[9] << 8) + ((chunk[11] << 24) + (chunk[10] << 16)))) == 0x100 &&
+                    paletteCount == 16) {
+                    paletteSize = 0x2000;
                 } else {
-                    s14 = 0x200;
+                    paletteSize = 0x200;
                 }
                 break;
-            } else if (func_020d57d8(x, "CMNT", 4) == 0) {
-                x += (x[4] + ((x[5] << 8) + ((x[7] << 24) + (x[6] << 16))));
-            } else if (func_020d57d8(x, "EXTR", 4) == 0) {
-                x += (x[4] + ((x[5] << 8) + ((x[7] << 24) + (x[6] << 16))));
+            } else if (func_020d57d8(chunk, "CMNT", 4) == 0) {
+                chunk += (chunk[4] + ((chunk[5] << 8) + ((chunk[7] << 24) + (chunk[6] << 16))));
+            } else if (func_020d57d8(chunk, "EXTR", 4) == 0) {
+                chunk += (chunk[4] + ((chunk[5] << 8) + ((chunk[7] << 24) + (chunk[6] << 16))));
             }
         }
     }
-    if (w != NULL && func_020d57d8(w, "NCSC", 4) == 0) {
-        d = ((w[15] << 8) + w[14]);
-        x = w + ((w[13] << 8) + w[12]);
-        for (k = 0; k < d; k++) {
-            if (func_020d57d8(x, "SCRN", 4) == 0) {
-                s18 = (x[8] + ((x[9] << 8) + ((x[11] << 24) + (x[10] << 16))));
-                s1c = (x[12] + ((x[13] << 8) + ((x[15] << 24) + (x[14] << 16))));
-                s20 = (s32) (x + 24);
+    if (screenFile != NULL && func_020d57d8(screenFile, "NCSC", 4) == 0) {
+        chunkCount = ((screenFile[15] << 8) + screenFile[14]);
+        chunk = screenFile + ((screenFile[13] << 8) + screenFile[12]);
+        for (k = 0; k < chunkCount; k++) {
+            if (func_020d57d8(chunk, "SCRN", 4) == 0) {
+                screenWidth = (chunk[8] + ((chunk[9] << 8) + ((chunk[11] << 24) + (chunk[10] << 16))));
+                screenHeight = (chunk[12] + ((chunk[13] << 8) + ((chunk[15] << 24) + (chunk[14] << 16))));
+                screenData = (s32) (chunk + 24);
                 break;
-            } else if (func_020d57d8(x, "CLRF", 4) == 0) {
-                x += (x[4] + ((x[5] << 8) + ((x[7] << 24) + (x[6] << 16))));
-            } else if (func_020d57d8(x, "CLRC", 4) == 0) {
-                x += (x[4] + ((x[5] << 8) + ((x[7] << 24) + (x[6] << 16))));
-            } else if (func_020d57d8(x, "LINK", 4) == 0) {
-                x += (x[4] + ((x[5] << 8) + ((x[7] << 24) + (x[6] << 16))));
-            } else if (func_020d57d8(x, "CMNT", 4) == 0) {
-                x += (x[4] + ((x[5] << 8) + ((x[7] << 24) + (x[6] << 16))));
-            } else if (func_020d57d8(x, "EXTR", 4) == 0) {
-                x += (x[4] + ((x[5] << 8) + ((x[7] << 24) + (x[6] << 16))));
+            } else if (func_020d57d8(chunk, "CLRF", 4) == 0) {
+                chunk += (chunk[4] + ((chunk[5] << 8) + ((chunk[7] << 24) + (chunk[6] << 16))));
+            } else if (func_020d57d8(chunk, "CLRC", 4) == 0) {
+                chunk += (chunk[4] + ((chunk[5] << 8) + ((chunk[7] << 24) + (chunk[6] << 16))));
+            } else if (func_020d57d8(chunk, "LINK", 4) == 0) {
+                chunk += (chunk[4] + ((chunk[5] << 8) + ((chunk[7] << 24) + (chunk[6] << 16))));
+            } else if (func_020d57d8(chunk, "CMNT", 4) == 0) {
+                chunk += (chunk[4] + ((chunk[5] << 8) + ((chunk[7] << 24) + (chunk[6] << 16))));
+            } else if (func_020d57d8(chunk, "EXTR", 4) == 0) {
+                chunk += (chunk[4] + ((chunk[5] << 8) + ((chunk[7] << 24) + (chunk[6] << 16))));
             }
         }
     }
-    mUnk_0318[0].mUnk_04 = s8;
-    mUnk_0318[0].mUnk_08 = s10;
-    mUnk_0318[0].mUnk_00 = s20;
-    mUnk_0318[0].mUnk_10 = s1;
-    mUnk_0318[0].mUnk_14 = s14;
-    mUnk_0318[0].mUnk_0c = s18;
-    mUnk_0318[0].mUnk_0e = s1c;
+    mUnk_0318[0].mUnk_04 = charData;
+    mUnk_0318[0].mUnk_08 = paletteData;
+    mUnk_0318[0].mUnk_00 = screenData;
+    mUnk_0318[0].mUnk_10 = charSize;
+    mUnk_0318[0].mUnk_14 = paletteSize;
+    mUnk_0318[0].mUnk_0c = screenWidth;
+    mUnk_0318[0].mUnk_0e = screenHeight;
     mUnk_0348 = 0;
     mUnk_034a = 0;
     mUnk_034c = 0;
@@ -244,7 +245,7 @@ MapData::MapData(s32 mapId) {
         charFile = func_020b4fb0(mUnk_0314, "char");
         screenFile = func_020b4fb0(mUnk_0314, "scrn");
         paletteFile = func_020b4fb0(mUnk_0314, "pltt");
-        func_020569d0_inline3(charFile, screenFile, paletteFile);
+        LocateGraphicsBlocks(charFile, screenFile, paletteFile);
     }
     Unk020519ccM *entry;
     Unk020519ccS *header = mUnk_0350;
@@ -275,9 +276,9 @@ MapData::~MapData() {
     func_020b20b0(mUnk_0310);
 }
 
-Unk020519ccM *MapData::func_020568dc(s32 a) {
-    if (mUnk_0350 != NULL && a > 0) {
-        return mUnk_0350->mUnk_10 + a;
+Unk020519ccM *MapData::GetMapCollEntry(s32 entryIndex) {
+    if (mUnk_0350 != NULL && entryIndex > 0) {
+        return mUnk_0350->mUnk_10 + entryIndex;
     }
     return NULL;
 }

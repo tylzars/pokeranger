@@ -77,7 +77,7 @@ s32 UnkStruct_02007bc4::func_02008618(Unk02003260A *param_1) {
         Vec3 t = *vfunc_130();
         t.z -= 0x200;
         func_02002af4(data_020f1884, param_1, &t);
-        param_1->mUnk_2fc.mUnk_00 = 1;
+        param_1->mUnk_2fc.mDisabled = 1;
         param_1->mUnk_2bf &= ~0x20;
     }
     mUnk_65c = 0;
@@ -241,7 +241,7 @@ void UnkStruct_02007bc4::func_02008194() {
     if (v == 30) {
         func_020117f4();
         func_0200ff9c();
-        mUnk_508.vfunc_2(func_02010fdc(func_020583fc(&mUnk_2fc, vfunc_130())));
+        mUnk_508.vfunc_2(func_02010fdc(GetProbeTerrainAt(&mUnk_2fc, vfunc_130())));
     } else if (v == 31) {
         func_020117f4();
         func_0200fda4();

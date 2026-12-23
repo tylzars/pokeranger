@@ -293,7 +293,7 @@ struct Yakumono : public Character {
     /* 5d2 */ u8 pad_5d2[0x2];
     /* 5d4 */ Unk02092d04M mUnk_5d4[4];
     /* 644 */ Unk0204fc00B *mUnk_644;
-    /* 648 */ Unk02058450D mUnk_648;
+    /* 648 */ MapCellAttr mUnk_648;
     /* 650 */ Unk02007048B *mUnk_650[19];
     /* 69c */ s32 mUnk_69c;
     /* 6a0 */ Unk02007048B *mUnk_6a0[19];

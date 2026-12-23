@@ -4,11 +4,11 @@
 
 #pragma thumb on
 
-u8 *func_02064420(Unk02064420 *a, const char *b) {
-    Unk02064694 *p = a->mUnk_00;
-    func_02064494();
-    if (p != NULL) {
-        return FindDataEntryByName(p, b);
+u8 *FindDataFileRefEntry(Unk02064420 *ref, const char *name) {
+    Unk02064694 *file = ref->mFile;
+    GetDataFileCache();
+    if (file != NULL) {
+        return FindDataEntryByName(file, name);
     }
     return NULL;
 }

@@ -127,7 +127,7 @@ public:
     void func_ov000_020fc26c(s32 a, s32 b);
     void func_ov000_020fc298(s32 a, s32 b);
 
-    /* 034 */ UnkStruct_02064648 mUnk_34;
+    /* 034 */ DataFileCache mUnk_34;
     /* 03c */ BgMgr mUnk_3c;
     /* 08c */ Unk020f4fd0 mUnk_8c;
     /* 090 */ UnkStruct_02097f74 mUnk_90;

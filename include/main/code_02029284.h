@@ -3,7 +3,7 @@
 #include "types.h"
 #include "main/code_020295fc.h"
 
-struct Unk0206450cB;
+struct CachedDataFileRef;
 class ObjMgrBase;
 
 typedef struct Unk020f1984B {
@@ -32,5 +32,5 @@ public:
     u8 *func_02029380(u8 *a);
     void func_02029390(const char *a);
 
-    /* 4c */ Unk0206450cB *mDataFile;
+    /* 4c */ CachedDataFileRef *mDataFile;
 };

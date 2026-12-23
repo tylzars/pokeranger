@@ -66,7 +66,7 @@ public:
     void func_ov014_020fc294();
     void func_ov014_020fc398();
 
-    /* 0034 */ UnkStruct_02064648 mUnk_34;
+    /* 0034 */ DataFileCache mUnk_34;
     /* 003c */ BgMgr mUnk_3c;
     /* 008c */ UnkStruct_020b7ac8 mUnk_8c;
     /* 009c */ u32 mUnk_9c;

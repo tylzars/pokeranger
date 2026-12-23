@@ -16,7 +16,7 @@
 UnkStruct_02007bc4 *func_02017ea0(Unk02017a30B *a, Unk02040018E *b) {
     UnkStruct_02007bc4 *o = 0;
     if (a->mUnk_00 == 2) {
-        Unk02059db8E *p;
+        MapSpawnMgr *p;
         o = (UnkStruct_02007bc4 *) new (func_020038b0(data_020f1884))
             Player((Unk02003260D *) &a->mUnk_34.mUnk_00, (Unk02003260C *) b);
         if (a->mUnk_34.mUnk_00.mUnk_00B.mUnk_04 == 2 && a->mUnk_34.mUnk_00.mUnk_00B.mUnk_28.mUnk_04 != -1) {
@@ -32,7 +32,7 @@ UnkStruct_02007bc4 *func_02017ea0(Unk02017a30B *a, Unk02040018E *b) {
             }
         }
     } else if (a->mUnk_00 == 1) {
-        Unk02059db8E *p;
+        MapSpawnMgr *p;
         o = (UnkStruct_02007bc4 *) new (func_020038b0(data_020f1884)) Pokemon((Unk02040018S *) &a->mUnk_34.mUnk_00, b);
         if (a->mUnk_34.mUnk_00.mUnk_00.mUnk_24 == b->mUnk_08 && a->mUnk_34.mUnk_00.mUnk_00.mUnk_26 != -1) {
             p = b->mUnk_19e4;

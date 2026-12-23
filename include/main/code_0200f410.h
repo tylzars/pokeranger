@@ -9,7 +9,7 @@ struct Unk02003260C;
 struct Unk02003260D;
 struct Unk0201a654B;
 struct Unk0201a654C;
-struct Unk02059db8B;
+struct CharacterSpawn;
 struct Unk020f1898;
 struct Unk0201b854D;
 struct Unk020f18b4C;
@@ -29,7 +29,7 @@ typedef struct Unk020f18b4B {
     /* 0c */ u8 pad_0c[0x8];
     /* 14 */ Unk020f18b4C *mUnk_14;
     /* 18 */ Unk0201b854D *mEventList;
-    /* 1c */ Unk02059db8B *mUnk_1c;
+    /* 1c */ CharacterSpawn *mUnk_1c;
     /* 20 */ Unk02003260M *mUnk_20;
     /* 24 */ u8 mUnk_24[0x4];
     /* 28 */ u16 mEventCount;

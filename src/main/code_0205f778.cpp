@@ -101,8 +101,8 @@ void *FindOrAddWipeFileBuffer(Unk020519ccC *set, const char *name, u32 size) {
     heap = data_020f1864->mUnk_00;
     swap.mHeap = heap;
     swap.mFirstByte = 4;
-    swap.mOldFirstByte = func_020621c0(&heap->mUnk_20, &swap.mFirstByte);
-    swap.mOldSecondByte = func_020621cc(&heap->mUnk_22, &swap.mSecondByte);
+    swap.mOldFirstByte = ExchangeFirstByte(&heap->mUnk_20, &swap.mFirstByte);
+    swap.mOldSecondByte = ExchangeSecondByte(&heap->mUnk_22, &swap.mSecondByte);
     set->mUnk_0004[slot].mUnk_00 = name;
     set->mUnk_0004[slot].mUnk_08 = 20;
     set->mUnk_0004[slot].mUnk_04 = func_020b20e8(size);

@@ -150,7 +150,7 @@ void UnkStruct_02007bc4::func_0200a0d8() {
     mUnk_374 = mUnk_378;
     mUnk_370 = mUnk_374;
     vfunc_138();
-    mUnk_604 = func_02058524(&mUnk_2fc, vfunc_130());
+    mUnk_604 = GetProbeNonFlowCollisionAt(&mUnk_2fc, vfunc_130());
     func_02004768(this);
     s32 i = func_02005208(this);
     func_020b1468(&a, i, 0, -func_020051fc(this));
@@ -198,7 +198,7 @@ void UnkStruct_02007bc4::func_0200a0d8() {
         }
     }
     mUnk_60d = 0;
-    s32 d = func_020583fc(&mUnk_2fc, vfunc_130());
+    s32 d = GetProbeTerrainAt(&mUnk_2fc, vfunc_130());
     s32 h = func_020567ac(&mUnk_2f8, d);
     g = func_020567a0(&mUnk_2f8, d);
     s32 m = mUnk_5f0;
@@ -395,7 +395,7 @@ void UnkStruct_02007bc4::func_0200a0d8() {
                 mUnk_388 = mUnk_738.y;
                 mUnk_38c = mUnk_738.z;
                 func_0200ff9c();
-                mUnk_508.vfunc_2(func_02010fdc(func_020583fc(&mUnk_2fc, vfunc_130())));
+                mUnk_508.vfunc_2(func_02010fdc(GetProbeTerrainAt(&mUnk_2fc, vfunc_130())));
             }
             break;
         case 30:
@@ -561,7 +561,7 @@ void UnkStruct_02007bc4::func_0200a0d8() {
             }
             func_02005530(this, 1);
             if (mUnk_760 != 0) {
-                func_02064440(mUnk_760);
+                ReleaseDataFileRef(mUnk_760);
                 mUnk_760 = 0;
             }
             if (mUnk_6e0 != 0) {

@@ -617,7 +617,7 @@ s32 Unk0209b244B::func_0209bc7c(s32) {
                 o->mUnk_418 |= 0x80000;
                 o->mUnk_478 = v2;
                 if (v1.mUnk_26 != -1) {
-                    Unk02059db8E *q = p->mUnk_2f8->mUnk_19e4;
+                    MapSpawnMgr *q = p->mUnk_2f8->mUnk_19e4;
                     if (q != 0) {
                         func_02058c0c(q, o, o->vfunc_28());
                     }

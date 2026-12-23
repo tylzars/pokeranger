@@ -131,7 +131,7 @@ void UnkStruct_020346f0::SpawnTerrainEffect() {
     Unk0206a318C secondHandle;
     Unk0206a318C thirdHandle;
     func_020b1468(&position, forX->x, 0, forZ->z + 0x200);
-    u32 terrain = func_020583fc(&mUnk_2fc, vfunc_76());
+    u32 terrain = GetProbeTerrainAt(&mUnk_2fc, vfunc_76());
     switch (terrain) {
         case 8:
         case 0x10:

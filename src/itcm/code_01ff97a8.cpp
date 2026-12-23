@@ -115,7 +115,7 @@ extern "C" void func_01ff97a8(UnkStruct_02007bc4 *a) {
         p->mUnk_84 |= 0x100;
     }
     q = *a->vfunc_130();
-    if ((func_02058524(&a->mUnk_2fc, a->vfunc_130()) & 8) != 0) {
+    if ((GetProbeNonFlowCollisionAt(&a->mUnk_2fc, a->vfunc_130()) & 8) != 0) {
         if ((q.z / 0x1000 & 1) > 0) {
             q.y += 0x400;
         }
@@ -128,15 +128,15 @@ extern "C" void func_01ff97a8(UnkStruct_02007bc4 *a) {
     if (a->mUnk_750 == 3) {
         e = f;
     }
-    i = func_02058154(&a->mUnk_2fc, &q);
-    j = func_02058084(&a->mUnk_2fc, &q);
+    i = GetRampedTerrainHeight(&a->mUnk_2fc, &q);
+    j = GetProbeTerrainDepth(&a->mUnk_2fc, &q);
     k = q.y >> 9;
     l = i - k;
     if (l > 0) {
         a->mUnk_8c |= 2;
         a->mUnk_8a = l;
         a->mUnk_507 = 1;
-        if (func_020580d0(&a->mUnk_2fc, &q) != 0) {
+        if (IsAtFullTerrainHeight(&a->mUnk_2fc, &q) != 0) {
             f = 1;
         }
     } else if (e != 0 && (m = j - k) > 0) {

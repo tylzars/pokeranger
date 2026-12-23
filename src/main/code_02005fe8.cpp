@@ -235,7 +235,7 @@ ControlMove::~ControlMove() {
     if (mUnk_52 == 0x5b && mUnk_51 == 0) {
         Unk02003260A *p = IsCharacterHandleValid(&mUnk_48) ? mUnk_48.mUnk_00 : 0;
         if (p != 0) {
-            p->mUnk_2fc.mUnk_00 = 0;
+            p->mUnk_2fc.mDisabled = 0;
         }
     }
 }
@@ -306,9 +306,9 @@ void ControlMove::func_v2(Unk02003260A *a) {
         if (mUnk_52 < 0x5a) {
             mUnk_52++;
         } else if (mUnk_52 == 0x5a) {
-            mUnk_51 = p->mUnk_2fc.mUnk_00;
+            mUnk_51 = p->mUnk_2fc.mDisabled;
             if (mUnk_51 == 0) {
-                p->mUnk_2fc.mUnk_00 = 1;
+                p->mUnk_2fc.mDisabled = 1;
             }
             mUnk_52 = 0x5b;
         }

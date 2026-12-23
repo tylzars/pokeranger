@@ -335,7 +335,7 @@ ModeDistselect::~ModeDistselect() {
     if (func_02098a3c(data_020f4754, mUnk_329c) != 0) {
         delete mUnk_329c;
     }
-    func_020644b8(func_02064494());
+    RemoveUnusedDataFiles(GetDataFileCache());
     func_020b1074(1, 0);
 }
 

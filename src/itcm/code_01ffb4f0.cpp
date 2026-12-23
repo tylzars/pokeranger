@@ -32,7 +32,7 @@ extern "C" Unk01ffc46cA func_01ffc46c(MapColl *probe) {
     Vec3 normal;
     s32 length;
     s32 scale;
-    VEC_Subtract(&probe->mUnk_18, &probe->mUnk_24, &normal);
+    VEC_Subtract(&probe->mHitPos, &probe->mContactPos, &normal);
     length = VEC_Mag(&normal);
     if (length == 0) {
         normal.x = normal.y = normal.z = 0;
@@ -86,10 +86,10 @@ static inline Vec3 GetProbeMapOrigin(Unk02003260C *map) {
 extern "C" s32 IsProbeFreeAt(MapColl *probe, Vec3 *position, s32 radius) {
     s32 localPos[2];
     s32 cell[2];
-    Unk02003260C *map = probe->mUnk_44;
+    Unk02003260C *map = probe->mMap;
     if (map == NULL) {
-        probe->mUnk_44 = FindProbeMapContaining(data_020f44bc, position);
-        map = probe->mUnk_44;
+        probe->mMap = FindProbeMapContaining(data_020f44bc, position);
+        map = probe->mMap;
     }
     if (map == NULL) {
         return FALSE;
@@ -114,28 +114,28 @@ extern "C" s32 IsProbeFreeAt(MapColl *probe, Vec3 *position, s32 radius) {
     cell[0] = localPos[0] >> 12;
     cell[1] = localPos[1] >> 12;
     s32 outside = FALSE;
-    Unk02058450M *header = map->mUnk_354;
+    MapCollHeader *header = map->mUnk_354;
     if (header != NULL) {
         if (cell[0] < 0) {
             cell[0] = 0;
             outside = TRUE;
-        } else if (cell[0] > header->mUnk_04 - 1) {
-            cell[0] = header->mUnk_04 - 1;
+        } else if (cell[0] > header->mWidth - 1) {
+            cell[0] = header->mWidth - 1;
             outside = TRUE;
         }
         if (cell[1] < 0) {
             cell[1] = 0;
             outside = TRUE;
-        } else if (cell[1] > header->mUnk_08 - 1) {
-            cell[1] = header->mUnk_08 - 1;
+        } else if (cell[1] > header->mHeight - 1) {
+            cell[1] = header->mHeight - 1;
             outside = TRUE;
         }
     }
     if (outside != 0) {
         return FALSE;
     }
-    Unk02058450D attr = GetMaskedCellAttr(probe, cell[0], cell[1]);
-    if (attr.mUnk_00 != 0 || attr.mUnk_04 != 0) {
+    MapCellAttr attr = GetMaskedCellAttr(probe, cell[0], cell[1]);
+    if (attr.mCollision != 0 || attr.mTerrain != 0) {
         return FALSE;
     }
     if (radius > 0) {
@@ -163,7 +163,7 @@ extern "C" s32 func_01ffbe68(MapColl *probe, Vec3 *start, Vec3 *target, Vec3 *re
     wanted = *target;
     height = wanted.y;
     hit = FALSE;
-    if (func_020587ec(probe) != 0) {
+    if (SetProbeCurrentMap(probe) != 0) {
         sidestepped = hit;
         reverse = -0x1000;
         tries = sidestepped;
@@ -177,16 +177,16 @@ extern "C" s32 func_01ffbe68(MapColl *probe, Vec3 *start, Vec3 *target, Vec3 *re
             }
             if (sidestepped != 0) {
                 Vec3 hitCopy;
-                Vec3 hitPos = probe->mUnk_18;
+                Vec3 hitPos = probe->mHitPos;
                 hitCopy = hitPos;
                 func_020b144c(&wanted, &hitCopy);
                 break;
             }
-            Vec3 nextFrom = probe->mUnk_18;
+            Vec3 nextFrom = probe->mHitPos;
             from = nextFrom;
             Unk01ffc46cA hitNormal = func_01ffc46c(probe);
             normal = hitNormal;
-            Vec3 slidePos = probe->mUnk_30;
+            Vec3 slidePos = probe->mReflectPos;
             slide = slidePos;
             Vec3 fromCopy;
             fromCopy = from;
@@ -206,7 +206,7 @@ extern "C" s32 func_01ffbe68(MapColl *probe, Vec3 *start, Vec3 *target, Vec3 *re
             crossLength = VEC_Mag(&cross);
             if (crossLength == 0) {
                 func_020b13b4(&slide, reverse);
-                if (func_0205777c(probe, &from, &slide, &slide) != 0) {
+                if (FindSidestepDirection(probe, &from, &slide, &slide) != 0) {
                     Vec3 sidePos;
                     Vec3 sideBase;
                     Vec3 sideStep;
@@ -244,7 +244,7 @@ extern "C" s32 func_01ffbe68(MapColl *probe, Vec3 *start, Vec3 *target, Vec3 *re
             }
             tries++;
         }
-        func_020587e8(probe);
+        NopMapCollProbe(probe);
     }
     wanted.y = height;
     *result = wanted;
@@ -267,7 +267,7 @@ extern "C" s32 func_01ffbab0(MapColl *probe, Vec3 *start, Vec3 *target, Vec3 *re
     wanted = *target;
     height = wanted.y;
     hit = FALSE;
-    if (func_020587ec(probe) != 0) {
+    if (SetProbeCurrentMap(probe) != 0) {
         slid = FALSE;
         tries = 0;
         while (func_01ffc51c(probe, &from, &wanted) != 0) {
@@ -280,16 +280,16 @@ extern "C" s32 func_01ffbab0(MapColl *probe, Vec3 *start, Vec3 *target, Vec3 *re
             }
             if (slid != 0) {
                 Vec3 hitCopy;
-                Vec3 hitPos = probe->mUnk_18;
+                Vec3 hitPos = probe->mHitPos;
                 hitCopy = hitPos;
                 func_020b144c(&wanted, &hitCopy);
                 break;
             }
-            Vec3 nextFrom = probe->mUnk_18;
+            Vec3 nextFrom = probe->mHitPos;
             from = nextFrom;
             Unk01ffc46cA hitNormal = func_01ffc46c(probe);
             normal = hitNormal;
-            Vec3 slidePos = probe->mUnk_30;
+            Vec3 slidePos = probe->mReflectPos;
             slide = slidePos;
             Vec3 fromCopy;
             fromCopy = from;
@@ -339,7 +339,7 @@ extern "C" s32 func_01ffbab0(MapColl *probe, Vec3 *start, Vec3 *target, Vec3 *re
             slid = TRUE;
             tries++;
         }
-        func_020587e8(probe);
+        NopMapCollProbe(probe);
     }
     wanted.y = height;
     *result = wanted;

@@ -25,7 +25,7 @@
 
 s32 func_02091160(Yakumono *a) {
     Unk02003260C *r;
-    Unk02058450D t;
+    MapCellAttr t;
     MapMgr *g;
     Unk0204fc00B *p;
     Vec3 *v;
@@ -48,9 +48,9 @@ s32 func_02091160(Yakumono *a) {
         }
     found:
         for (p = a->mUnk_644; p != 0; p = p->mUnk_04) {
-            t.mUnk_00 = p->mUnk_08;
-            t.mUnk_04 = p->mUnk_0a;
-            func_02058244(&a->MapColl::mUnk_00, r, &t, p);
+            t.mCollision = p->mUnk_08;
+            t.mTerrain = p->mUnk_0a;
+            RestoreMapCell(&a->MapColl::mDisabled, r, &t, p);
         }
         func_0204fbb4((Map *) a->MapAccess::mUnk_00, (Unk020519ccI *) a->mUnk_644);
         a->mUnk_644 = 0;

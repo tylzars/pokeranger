@@ -283,7 +283,7 @@ ModeDictionary::~ModeDictionary() {
     if (mUnk_9c28 != 0) {
         func_020b20b0(mUnk_9c28);
     }
-    func_020644b8(func_02064494());
+    RemoveUnusedDataFiles(GetDataFileCache());
     func_020b1074(1, 0);
 }
 

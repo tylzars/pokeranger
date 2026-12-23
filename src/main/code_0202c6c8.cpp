@@ -25,9 +25,9 @@ void Pokemon::func_0200465c() {
         return;
     }
     if (pokemon->mUnk_623 != 0 || pokemon->mUnk_624 != 0) {
-        pokemon->mUnk_2fc.mUnk_0c.mUnk_00 = 0x20000002;
+        pokemon->mUnk_2fc.mCollisionMask.mCollision = 0x20000002;
     } else {
-        pokemon->mUnk_2fc.mUnk_0c.mUnk_00 = 0x20000096;
+        pokemon->mUnk_2fc.mCollisionMask.mCollision = 0x20000096;
     }
     pos = pokemon->vfunc_76();
     pokemon->mUnk_390 = pos->x;

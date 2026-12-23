@@ -59,7 +59,7 @@ void UnkStruct_020346f0::func_0203e0cc(Vec3 *b) {
 void UnkStruct_020346f0::func_0203dde4(Vec3 *b) {
     s32 c = 0;
     s32 d = 0;
-    s32 e = func_020583fc(&mUnk_2fc, vfunc_76());
+    s32 e = GetProbeTerrainAt(&mUnk_2fc, vfunc_76());
     switch (e) {
         case 0x100:
             if (vfunc_76()->y == 0) {
@@ -294,7 +294,7 @@ void UnkStruct_020346f0::func_0203d8fc(int b) {
         if (c != 0) {
             mUnk_8c |= 1;
         } else if (mUnk_4b8->mUnk_13 == 1) {
-            s32 d = func_02058154(&mUnk_2fc, vfunc_76());
+            s32 d = GetRampedTerrainHeight(&mUnk_2fc, vfunc_76());
             s32 e = d - (vfunc_76()->y >> 9);
             if (e > 0) {
                 mUnk_8a = e;

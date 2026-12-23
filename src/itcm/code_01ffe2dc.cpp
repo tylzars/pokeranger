@@ -26,9 +26,9 @@ extern "C" s32 GetWallOverlapSides(MapColl *probe, s32 *pos, s32 *bounds, s32 *c
         for (col = bounds[0]; col <= bounds[2]; col++) {
             s32 lowZ = row << 18;
             s32 highZ = (row + 1) << 18;
-            Unk02058450D attr = GetMaskedCellAttr(probe, col, row);
-            s32 bits = attr.mUnk_00;
-            s32 terrain = attr.mUnk_04;
+            MapCellAttr attr = GetMaskedCellAttr(probe, col, row);
+            s32 bits = attr.mCollision;
+            s32 terrain = attr.mTerrain;
             if (bits == 0 && terrain == 0) {
                 continue;
             }

@@ -2094,7 +2094,7 @@ ModeCommu::~ModeCommu() {
     reg_GX_DISPCNT = reg_GX_DISPCNT & 0xffff1fff;
     reg_G2_BLDCNT = 0;
     reg_G2S_DB_BLDCNT = 0;
-    func_020644b8(func_02064494());
+    RemoveUnusedDataFiles(GetDataFileCache());
     func_020b1074(1, 0);
     data_020f18c8->mUnk_14605 = 1;
     data_020f18c8->mUnk_14604 = 1;

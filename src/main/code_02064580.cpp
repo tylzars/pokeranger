@@ -7,32 +7,32 @@
 
 #pragma thumb on
 
-Unk0206450c *FindOrLoadDataFile(UnkStruct_02064648 *cache, const char *path) {
-    Unk0206450c *node;
-    for (node = cache->mUnk_00; node != NULL; node = node->mUnk_04) {
-        if (node->mUnk_48 != NULL && func_020d580c(node->mUnk_48, path) == 0) {
-            node->mUnk_50 = node->mUnk_50 + 1;
+CachedDataFile *FindOrLoadDataFile(DataFileCache *cache, const char *path) {
+    CachedDataFile *node;
+    for (node = cache->mHead; node != NULL; node = node->mNext) {
+        if (node->mPath != NULL && func_020d580c(node->mPath, path) == 0) {
+            node->mRefCount = node->mRefCount + 1;
             return node;
         }
     }
-    node = (Unk0206450c *) ::operator new(0x54);
+    node = (CachedDataFile *) ::operator new(0x54);
     if (node != NULL) {
         node = InitLoadedDataFile(node, path);
     }
-    if ((cache->mUnk_04 & DATA_FILE_DELETE_ON_RELEASE) != 0) {
-        node->mUnk_52 = node->mUnk_52 | DATA_FILE_DELETE_ON_RELEASE;
+    if ((cache->mFlags & DATA_FILE_DELETE_ON_RELEASE) != 0) {
+        node->mFlags = node->mFlags | DATA_FILE_DELETE_ON_RELEASE;
     }
     AddCachedDataFile(cache, node);
     return node;
 }
 
-Unk0206450c *CreateEmptyDataFile(UnkStruct_02064648 *cache, u32 size, s32 flags) {
-    Unk0206450c *node = (Unk0206450c *) ::operator new(0x54);
+CachedDataFile *CreateEmptyDataFile(DataFileCache *cache, u32 size, s32 flags) {
+    CachedDataFile *node = (CachedDataFile *) ::operator new(0x54);
     if (node != NULL) {
         node = InitEmptyDataFile(node, size, flags);
     }
-    if ((cache->mUnk_04 & DATA_FILE_DELETE_ON_RELEASE) != 0) {
-        node->mUnk_52 = node->mUnk_52 | DATA_FILE_DELETE_ON_RELEASE;
+    if ((cache->mFlags & DATA_FILE_DELETE_ON_RELEASE) != 0) {
+        node->mFlags = node->mFlags | DATA_FILE_DELETE_ON_RELEASE;
     }
     AddCachedDataFile(cache, node);
     return node;

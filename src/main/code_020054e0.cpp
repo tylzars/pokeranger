@@ -59,16 +59,16 @@ void func_02005530(Unk02003260A *a, s32 b) {
     }
 }
 
-s32 func_020054e0(Unk0206450cB *a, const void *b, const Unk020054e0B *c, s32 d, Unk02007048B **e) {
+s32 func_020054e0(CachedDataFileRef *a, const void *b, const Unk020054e0B *c, s32 d, Unk02007048B **e) {
     s32 i;
     if (a != 0) {
-        func_02064440(a);
+        ReleaseDataFileRef(a);
         if (a != 0) {
-            a = func_02064478(a, b);
+            a = LoadDataFileRef(a, b);
         }
         if (a != 0) {
             for (i = 0; i < d; i++) {
-                e[i] = (Unk02007048B *) func_02064420((Unk02064420 *) a, c[i].mUnk_04);
+                e[i] = (Unk02007048B *) FindDataFileRefEntry((Unk02064420 *) a, c[i].mUnk_04);
             }
             return 1;
         }

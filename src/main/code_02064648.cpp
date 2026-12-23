@@ -5,22 +5,22 @@
 
 #pragma thumb on
 
-UnkStruct_02064648 *gDataFileCache;
+DataFileCache *gDataFileCache;
 
-u8 *func_02064688(Unk02064694 *file, u32 index) {
-    return func_020b4f84(&file->mUnk_08, index);
+u8 *GetDataEntryByIndex(Unk02064694 *file, u32 index) {
+    return func_020b4f84(&file->mFile, index);
 }
 
-UnkStruct_02064648::UnkStruct_02064648() {
-    mUnk_00 = NULL;
-    mUnk_04 = 0;
+DataFileCache::DataFileCache() {
+    mHead = NULL;
+    mFlags = 0;
     gDataFileCache = this;
 }
 
-UnkStruct_02064648::~UnkStruct_02064648() {
-    Unk0206450c *p = mUnk_00;
+DataFileCache::~DataFileCache() {
+    CachedDataFile *p = mHead;
     while (p != NULL) {
-        Unk0206450c *q = p->mUnk_04;
+        CachedDataFile *q = p->mNext;
         if (p != NULL) {
             DestroyDataFile((Unk020646a0 *) p);
             ::operator delete(p);

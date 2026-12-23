@@ -197,7 +197,7 @@ ModeTitle::~ModeTitle() {
         delete mUnk_194;
         mUnk_194 = 0;
     }
-    func_020644b8(func_02064494());
+    RemoveUnusedDataFiles(GetDataFileCache());
 }
 
 FactoryBase *ModeTitle::func_v118() {

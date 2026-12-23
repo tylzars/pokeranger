@@ -19,8 +19,8 @@ public:
         UnkStruct_020b2690 *p = data_020f1864->mUnk_00;
         mUnk_00 = p;
         b.mUnk_00 = 4;
-        mUnk_04 = func_020621c0(&p->mUnk_20, &b.mUnk_00);
-        mUnk_05 = func_020621cc(&p->mUnk_22, &a.mUnk_00);
+        mUnk_04 = ExchangeFirstByte(&p->mUnk_20, &b.mUnk_00);
+        mUnk_05 = ExchangeSecondByte(&p->mUnk_22, &a.mUnk_00);
     }
     ~UnkStruct_020ad118() {
         mUnk_00->mUnk_22 = mUnk_05;

@@ -3,10 +3,10 @@
 
 #pragma thumb on
 
-Unk0206450cB *func_02064440(Unk0206450cB *a) {
-    Unk0206450c *b = a->mUnk_00;
-    if (b != NULL) {
-        ReleaseCachedDataFile(func_02064494(), b);
+CachedDataFileRef *ReleaseDataFileRef(CachedDataFileRef *ref) {
+    CachedDataFile *node = ref->mFile;
+    if (node != NULL) {
+        ReleaseCachedDataFile(GetDataFileCache(), node);
     }
-    return a;
+    return ref;
 }

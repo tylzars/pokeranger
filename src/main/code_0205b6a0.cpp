@@ -1130,7 +1130,7 @@ void MapSpecialEnemybaseSensor::func_v3(Unk0205dbd4A *a) {
 }
 
 UnkStruct_020346f0 *MapSpecialEnemybaseSensor::func_0205c7c8(UnkStruct_020346f0 *a, s32 b) {
-    Unk02059db8E *k = mUnk_08->mUnk_19e4;
+    MapSpawnMgr *k = mUnk_08->mUnk_19e4;
     u16 v1 = a->mUnk_478;
     Unk02040018R s;
     Vec3 *p;
@@ -1160,7 +1160,7 @@ void MapSpecialEnemybaseSensor::func_0205c70c(s32 a, s32 b) {
     s32 u;
     UnkStruct_020346f0 **v2;
     UnkStruct_020346f0 *v3;
-    Unk02059db8E *k;
+    MapSpawnMgr *k;
     UnkStruct_020346f0 *r6;
     UnkStruct_020346f0 *r4;
     k = mUnk_08->mUnk_19e4;
@@ -1204,7 +1204,7 @@ void MapSpecialEnemybaseSensor::func_v4() {
     s32 f1;
     u16 id;
     UnkStruct_020346f0 *r6;
-    Unk02059db8E *k;
+    MapSpawnMgr *k;
     MapSpecial::func_v4();
     r6 = 0;
     k = mUnk_08->mUnk_19e4;
@@ -1470,7 +1470,7 @@ UnkStruct_020346f0 *func_0205bfa4(Unk02040018E *a, Vec3 *b) {
     } else {
         r->vfunc_74(*b);
     }
-    r->mUnk_2fc.mUnk_00 = 1;
+    r->mUnk_2fc.mDisabled = 1;
     r->mUnk_418 |= 0x80000;
     r->mUnk_470 = 0x12e0025;
     func_02002770(data_020f1884, (Unk02003260A *) r, 0x8001);
@@ -1495,7 +1495,7 @@ UnkStruct_020346f0 *func_0205bea8(Unk02040018E *a, Vec3 *b) {
     s.mUnk_10 = 0;
     s.mUnk_12 = -1;
     o = (UnkStruct_020346f0 *) new (func_020038b0(data_020f1884)) Yakumono(&s, a);
-    o->mUnk_2fc.mUnk_00 = 1;
+    o->mUnk_2fc.mDisabled = 1;
     o->mUnk_418 |= 0x80000;
     o->mUnk_418 |= 0x200000;
     o->mUnk_470 = 0x12e002b;

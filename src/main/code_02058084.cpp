@@ -10,8 +10,8 @@
 #pragma thumb off
 
 static inline s32 func_02058108_inline(MapColl *probe, u32 terrain) {
-    if (probe->mUnk_44 != NULL) {
-        return func_0205017c(probe->mUnk_44, terrain);
+    if (probe->mMap != NULL) {
+        return func_0205017c(probe->mMap, terrain);
     }
     if (data_020f44bc->mUnk_6f2c == NULL) {
         return 0;
@@ -19,63 +19,63 @@ static inline s32 func_02058108_inline(MapColl *probe, u32 terrain) {
     return func_0205017c(data_020f44bc->mUnk_6f2c, terrain);
 }
 
-s32 func_020583fc(MapColl *a, Vec3 *b) {
-    if (a->mUnk_44 != NULL) {
-        Unk02058450D d;
-        Unk02058450D v;
-        func_02057ffc(&v, a->mUnk_44, b);
-        d = v;
-        return GetCellTerrain(a, &d);
+s32 GetProbeTerrainAt(MapColl *probe, Vec3 *pos) {
+    if (probe->mMap != NULL) {
+        MapCellAttr cell;
+        MapCellAttr result;
+        func_02057ffc(&result, probe->mMap, pos);
+        cell = result;
+        return GetCellTerrain(probe, &cell);
     }
-    return func_02057c68(b);
+    return GetMapTerrainAt(pos);
 }
 
-s32 func_020583e8(MapColl *a, Vec3 *b, s32 c) {
-    return c & func_020583fc(a, b);
+s32 GetProbeTerrainBitsAt(MapColl *probe, Vec3 *pos, s32 mask) {
+    return mask & GetProbeTerrainAt(probe, pos);
 }
 
-static inline Unk02058450D func_02058360_inline(Unk02003260C *map, Vec3 *pos) {
-    Unk02058450D cell;
+static inline MapCellAttr func_02058360_inline(Unk02003260C *map, Vec3 *pos) {
+    MapCellAttr cell;
     func_02057ffc(&cell, map, pos);
     return cell;
 }
 
-s32 func_02058360(MapColl *a, Vec3 *b) {
-    if (a->mUnk_44 != NULL) {
-        Unk02058450D d = func_02058360_inline(a->mUnk_44, b);
-        Unk02058450M *m;
-        m = a->mUnk_44->mUnk_354;
-        if (m != NULL) {
-            u16 *w = m->mUnk_00 + m->mUnk_04 * d.mUnk_04;
-            return (w[d.mUnk_00] & 0x8000) > 0;
+s32 IsProbeCellOverridden(MapColl *probe, Vec3 *pos) {
+    if (probe->mMap != NULL) {
+        MapCellAttr cell = func_02058360_inline(probe->mMap, pos);
+        MapCollHeader *header;
+        header = probe->mMap->mUnk_354;
+        if (header != NULL) {
+            u16 *row = header->mCells + header->mWidth * cell.mTerrain;
+            return (row[cell.mCollision] & 0x8000) > 0;
         }
         return FALSE;
     }
-    return IsMapCellOverridden(b);
+    return IsMapCellOverridden(pos);
 }
 
-s32 func_02058338(Vec3 *a) {
-    u16 *r = FindBaseMapCell(a);
-    if (r != NULL) {
-        return (*r & 0x7f00) >> 8;
+s32 GetMapCollEntryIndexAt(Vec3 *pos) {
+    u16 *cellPtr = FindBaseMapCell(pos);
+    if (cellPtr != NULL) {
+        return (*cellPtr & 0x7f00) >> 8;
     }
     return 0;
 }
 
 enum Unk02058298A { Unk02058298A_0 };
 
-void func_02058298(void *probe, Unk02003260C *map, Unk02058450D *cell, Unk0204fc00B *override) {
-    Unk02058450M *header = map->mUnk_354;
+void OverrideMapCell(void *probe, Unk02003260C *map, MapCellAttr *cell, Unk0204fc00B *override) {
+    MapCollHeader *header = map->mUnk_354;
     u16 *cellPtr;
     u16 *savedPtr;
     Unk02058298A row;
     if (header == NULL) {
         return;
     }
-    row = (Unk02058298A) cell->mUnk_04;
+    row = (Unk02058298A) cell->mTerrain;
     {
-        Unk02058298A column = (Unk02058298A) cell->mUnk_00;
-        cellPtr = header->mUnk_00 + header->mUnk_04 * (s32) row + (s32) column;
+        Unk02058298A column = (Unk02058298A) cell->mCollision;
+        cellPtr = header->mCells + header->mWidth * (s32) row + (s32) column;
     }
     if (header != NULL) {
         u16 value = *cellPtr;
@@ -90,13 +90,13 @@ void func_02058298(void *probe, Unk02003260C *map, Unk02058450D *cell, Unk0204fc
     *cellPtr = (u16) (override - map->mUnk_1ae8) | 0x8000;
 }
 
-s32 func_02058244(void *probe, Unk02003260C *map, Unk02058450D *cell, Unk0204fc00B *override) {
-    Unk02058450M *header = map->mUnk_354;
+s32 RestoreMapCell(void *probe, Unk02003260C *map, MapCellAttr *cell, Unk0204fc00B *override) {
+    MapCollHeader *header = map->mUnk_354;
     if (header != NULL) {
         if ((((const Unk0204fc00B *) override)->mUnk_10 & 0x8000) <= 0) {
-            Unk02058298A rowStart = (Unk02058298A) (header->mUnk_04 * cell->mUnk_04);
-            Unk02058298A cells = (Unk02058298A) (u32) header->mUnk_00;
-            u32 address = cell->mUnk_00 * 2;
+            Unk02058298A rowStart = (Unk02058298A) (header->mWidth * cell->mTerrain);
+            Unk02058298A cells = (Unk02058298A) (u32) header->mCells;
+            u32 address = cell->mCollision * 2;
             address += (u32) ((u16 *) (u32) cells + (s32) rowStart);
             *(u16 *) address = override->mUnk_10;
             return TRUE;
@@ -105,14 +105,14 @@ s32 func_02058244(void *probe, Unk02003260C *map, Unk02058450D *cell, Unk0204fc0
     return FALSE;
 }
 
-s32 func_02058154(MapColl *probe, Vec3 *pos) {
+s32 GetRampedTerrainHeight(MapColl *probe, Vec3 *pos) {
     s32 maxHeight;
     s32 height = 0;
-    u32 terrain = func_020583fc(probe, pos);
+    u32 terrain = GetProbeTerrainAt(probe, pos);
     s32 i;
     s32 steps;
-    if (probe->mUnk_44 != NULL) {
-        maxHeight = func_0205017c(probe->mUnk_44, terrain);
+    if (probe->mMap != NULL) {
+        maxHeight = func_0205017c(probe->mMap, terrain);
     } else if (data_020f44bc->mUnk_6f2c == NULL) {
         maxHeight = 0;
     } else {
@@ -122,7 +122,7 @@ s32 func_02058154(MapColl *probe, Vec3 *pos) {
     i = 0;
     steps = maxHeight / 8 + 1;
     while (i < steps) {
-        if ((terrain & func_020583fc(probe, &point)) == 0) {
+        if ((terrain & GetProbeTerrainAt(probe, &point)) == 0) {
             break;
         }
         height += 8;
@@ -140,22 +140,22 @@ s32 func_02058154(MapColl *probe, Vec3 *pos) {
 }
 
 s32 GetProbeTerrainHeight(MapColl *probe, Vec3 *pos) {
-    u32 terrain = func_020583fc(probe, pos);
+    u32 terrain = GetProbeTerrainAt(probe, pos);
     return func_02058108_inline(probe, terrain);
 }
 
-s32 func_020580d0(MapColl *probe, Vec3 *pos) {
+s32 IsAtFullTerrainHeight(MapColl *probe, Vec3 *pos) {
     s32 height = GetProbeTerrainHeight(probe, pos);
     if (height == 0) {
         return FALSE;
     }
-    return height == func_02058154(probe, pos);
+    return height == GetRampedTerrainHeight(probe, pos);
 }
 
-s32 func_02058084(MapColl *probe, Vec3 *pos) {
-    u32 terrain = func_020583fc(probe, pos);
-    if (probe->mUnk_44 != NULL) {
-        return func_02050110(probe->mUnk_44, terrain);
+s32 GetProbeTerrainDepth(MapColl *probe, Vec3 *pos) {
+    u32 terrain = GetProbeTerrainAt(probe, pos);
+    if (probe->mMap != NULL) {
+        return func_02050110(probe->mMap, terrain);
     }
     if (data_020f44bc->mUnk_6f2c == NULL) {
         return 0;

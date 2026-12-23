@@ -147,7 +147,7 @@ public:
     virtual void func_v119();
     void func_ov005_020fbdbc(s32 a);
 
-    /* 034 */ UnkStruct_02064648 mUnk_34;
+    /* 034 */ DataFileCache mUnk_34;
     /* 03c */ BgMgr mUnk_3c;
     /* 08c */ Unk020f4fd0 mUnk_8c;
     /* 090 */ Unk02097f4cB mUnk_90;

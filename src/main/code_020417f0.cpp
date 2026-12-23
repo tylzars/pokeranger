@@ -6,7 +6,7 @@
 #pragma thumb on
 
 void UnkStruct_020346f0::func_020417f0() {
-    u32 r = func_020583fc(&mUnk_2fc, vfunc_76());
+    u32 r = GetProbeTerrainAt(&mUnk_2fc, vfunc_76());
     switch (r) {
         case 2:
         case 0x80:

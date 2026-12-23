@@ -483,7 +483,7 @@ public:
     void func_ov013_02102e28(const char *b);
     void func_ov013_02102fd0(u32 b);
 
-    /* 0034 */ UnkStruct_02064648 mUnk_0034;
+    /* 0034 */ DataFileCache mUnk_0034;
     /* 003c */ BgMgr mUnk_003c;
     /* 008c */ UnkStruct_020b7ac8 mUnk_008c;
     /* 009c */ UnkStruct_020b7ac8 mUnk_009c;

@@ -56,7 +56,7 @@ public:
     /* 078 */ UnkStruct_020fae20 mUnk_078;
     /* 08c */ UnkStruct_020faf74 mUnk_08c;
     /* 0a0 */ UnkStruct_020fae20 mUnk_0a0;
-    /* 0b4 */ UnkStruct_02064648 mUnk_0b4;
+    /* 0b4 */ DataFileCache mUnk_0b4;
     /* 0bc */ ObjBase mUnk_0bc;
     /* 10c */ ObjBase mUnk_10c;
     /* 15c */ u32 mUnk_15c;

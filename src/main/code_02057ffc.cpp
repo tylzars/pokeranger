@@ -3,7 +3,7 @@
 
 #pragma thumb off
 
-void func_02057ffc(Unk02058450D *a, Unk02003260C *b, Vec3 *c) {
+void func_02057ffc(MapCellAttr *a, Unk02003260C *b, Vec3 *c) {
     struct W {
         s32 g;
         s32 h;
@@ -22,6 +22,6 @@ void func_02057ffc(Unk02058450D *a, Unk02003260C *b, Vec3 *c) {
     s32 h = d.z >> 12;
     w.g = g;
     w.h = h;
-    a->mUnk_00 = g;
-    a->mUnk_04 = h;
+    a->mCollision = g;
+    a->mTerrain = h;
 }

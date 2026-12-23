@@ -34,16 +34,16 @@ public:
 };
 
 inline MapColl::MapColl(s32 a) {
-    mUnk_00 = 0;
-    mUnk_44 = 0;
+    mDisabled = 0;
+    mMap = 0;
     mUnk_04 = a;
-    mUnk_08 = func_02058668(this, a);
-    mUnk_0c.mUnk_00 = 6;
-    mUnk_0c.mUnk_04 = 0;
-    mUnk_14 = 0;
-    mUnk_15 = 0;
-    mUnk_3c.mUnk_00 = 0;
-    mUnk_3c.mUnk_04 = 0;
+    mRadius = AdjustProbeRadius(this, a);
+    mCollisionMask.mCollision = 6;
+    mCollisionMask.mTerrain = 0;
+    mHit = 0;
+    mStuck = 0;
+    mHitCollision.mCollision = 0;
+    mHitCollision.mTerrain = 0;
 }
 
 class Character : public CharacterHandleKey,

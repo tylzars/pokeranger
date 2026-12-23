@@ -11,8 +11,8 @@
 #pragma thumb off
 
 static inline s32 func_02057214_inline(MapColl *probe, Vec3 *pos) {
-    s32 collision = func_02058540(probe, pos, 0x80000033);
-    if ((collision & 0x80000000) == 0) {
+    s32 collision = GetProbeCollisionBitsAt(probe, pos, (MAP_ATTR_FLOW | MAP_ATTR_FLOW_KIND | MAP_ATTR_FLOW_DIR));
+    if ((collision & MAP_ATTR_FLOW) == 0) {
         collision = 0;
     }
     return collision;
@@ -29,8 +29,8 @@ static inline Unk02003260C *func_02057b8c_inline(Vec3 *pos) {
     return NULL;
 }
 
-static inline Unk02058450D func_02057b8c_inline3(Unk02003260C *map, Vec3 *pos) {
-    Unk02058450D cell;
+static inline MapCellAttr func_02057b8c_inline3(Unk02003260C *map, Vec3 *pos) {
+    MapCellAttr cell;
     func_02057ffc(&cell, map, pos);
     return cell;
 }
@@ -38,13 +38,13 @@ static inline Unk02058450D func_02057b8c_inline3(Unk02003260C *map, Vec3 *pos) {
 u16 *FindBaseMapCell(Vec3 *pos) {
     Unk02003260C *map = func_02057b8c_inline(pos);
     if (map != NULL) {
-        Unk02058450D cell = func_02057b8c_inline3(map, pos);
-        Unk02058450M *header;
+        MapCellAttr cell = func_02057b8c_inline3(map, pos);
+        MapCollHeader *header;
         header = map->mUnk_354;
         if (header != NULL) {
-            u16 *row = header->mUnk_00 + header->mUnk_04 * cell.mUnk_04;
-            u16 value = row[cell.mUnk_00];
-            u16 *cellPtr = row + cell.mUnk_00;
+            u16 *row = header->mCells + header->mWidth * cell.mTerrain;
+            u16 value = row[cell.mCollision];
+            u16 *cellPtr = row + cell.mCollision;
             if ((value & 0x8000) > 0) {
                 cellPtr = &map->mUnk_1ae8[value & 0x7fff].mUnk_10;
             }
@@ -55,19 +55,19 @@ u16 *FindBaseMapCell(Vec3 *pos) {
     return NULL;
 }
 
-static inline Unk02058450D *func_02057c68_inline(Unk02003260C *map, Vec3 *pos) {
-    Unk02058450D cell = func_02057b8c_inline3(map, pos);
-    Unk02058450M *header;
-    Unk02058450D *attr;
+static inline MapCellAttr *func_02057c68_inline(Unk02003260C *map, Vec3 *pos) {
+    MapCellAttr cell = func_02057b8c_inline3(map, pos);
+    MapCollHeader *header;
+    MapCellAttr *attr;
     header = map->mUnk_354;
-    if (header != NULL && cell.mUnk_00 >= 0 && (u32) cell.mUnk_00 < header->mUnk_04 && cell.mUnk_04 >= 0 &&
-        (u32) cell.mUnk_04 < header->mUnk_08) {
-        u16 *row = header->mUnk_00 + header->mUnk_04 * cell.mUnk_04;
-        u16 value = row[cell.mUnk_00];
+    if (header != NULL && cell.mCollision >= 0 && (u32) cell.mCollision < header->mWidth && cell.mTerrain >= 0 &&
+        (u32) cell.mTerrain < header->mHeight) {
+        u16 *row = header->mCells + header->mWidth * cell.mTerrain;
+        u16 value = row[cell.mCollision];
         if ((value & 0x8000) > 0) {
             attr = map->mUnk_1ae8[value & 0x7fff].mUnk_0c;
         } else {
-            attr = &header->mUnk_0c[value & 0xff];
+            attr = &header->mAttrs[value & 0xff];
         }
     } else {
         attr = &map->mUnk_0c;
@@ -77,14 +77,14 @@ static inline Unk02058450D *func_02057c68_inline(Unk02003260C *map, Vec3 *pos) {
 
 s32 GetMapCollisionAt(Vec3 *pos) {
     Unk02003260C *map = func_02057b8c_inline(pos);
-    Unk02058450D *attr;
+    MapCellAttr *attr;
     if (map != NULL) {
         attr = func_02057c68_inline(map, pos);
     } else {
         attr = NULL;
     }
     if (attr != NULL) {
-        return attr->mUnk_00;
+        return attr->mCollision;
     }
     return 0;
 }
@@ -116,29 +116,29 @@ s32 GetMapNonFlowCollisionAt(Vec3 *pos) {
     return collision;
 }
 
-s32 func_02057d9c(Vec3 *pos, s32 mask) {
+s32 GetMapNonFlowCollisionBitsAt(Vec3 *pos, s32 mask) {
     return mask & GetMapNonFlowCollisionAt(pos);
 }
 
-s32 func_02057c68(Vec3 *a) {
-    Unk02003260C *p = func_02057b8c_inline(a);
-    Unk02058450D *d;
-    if (p != NULL) {
-        d = func_02057c68_inline(p, a);
+s32 GetMapTerrainAt(Vec3 *pos) {
+    Unk02003260C *map = func_02057b8c_inline(pos);
+    MapCellAttr *attr;
+    if (map != NULL) {
+        attr = func_02057c68_inline(map, pos);
     } else {
-        d = NULL;
+        attr = NULL;
     }
-    if (d != NULL) {
-        return d->mUnk_04;
+    if (attr != NULL) {
+        return attr->mTerrain;
     }
     return 0;
 }
 
-static inline s32 func_02057b8c_inline2(Unk02003260C *map, Unk02058450D *cell) {
-    Unk02058450M *header = map->mUnk_354;
+static inline s32 func_02057b8c_inline2(Unk02003260C *map, MapCellAttr *cell) {
+    MapCollHeader *header = map->mUnk_354;
     if (header != NULL) {
-        u16 *row = header->mUnk_00 + header->mUnk_04 * cell->mUnk_04;
-        return (row[cell->mUnk_00] & 0x8000) > 0;
+        u16 *row = header->mCells + header->mWidth * cell->mTerrain;
+        return (row[cell->mCollision] & 0x8000) > 0;
     }
     return 0;
 }
@@ -146,7 +146,7 @@ static inline s32 func_02057b8c_inline2(Unk02003260C *map, Unk02058450D *cell) {
 s32 IsMapCellOverridden(Vec3 *pos) {
     Unk02003260C *map = func_02057b8c_inline(pos);
     if (map != NULL) {
-        Unk02058450D cell = func_02057b8c_inline3(map, pos);
+        MapCellAttr cell = func_02057b8c_inline3(map, pos);
         return func_02057b8c_inline2(map, &cell);
     }
     return FALSE;
@@ -157,169 +157,169 @@ s32 IsAreaFreeAtCellOffset(MapColl *probe, Vec3 *pos, s32 cellsX, s32 cellsZ) {
     target.x = pos->x + (cellsX << 12);
     target.y = pos->y;
     target.z = pos->z + (cellsZ << 12);
-    return func_020587c8(probe, &target);
+    return IsProbeAreaFree(probe, &target);
 }
 
-s32 func_0205777c(MapColl *a, Vec3 *b, Vec3 *c, Vec3 *d) {
-    s32 x;
-    s32 z;
-    Vec3 v;
-    if (c->x > 0x800) {
-        if (IsAreaFreeAtCellOffset(a, b, 1, 1) != 0) {
-            x = 1;
-            z = 1;
+s32 FindSidestepDirection(MapColl *probe, Vec3 *pos, Vec3 *move, Vec3 *direction) {
+    s32 stepX;
+    s32 stepZ;
+    Vec3 dir;
+    if (move->x > 0x800) {
+        if (IsAreaFreeAtCellOffset(probe, pos, 1, 1) != 0) {
+            stepX = 1;
+            stepZ = 1;
             goto found;
         }
-        if (IsAreaFreeAtCellOffset(a, b, 1, -1) != 0) {
-            x = 1;
-            z = -1;
+        if (IsAreaFreeAtCellOffset(probe, pos, 1, -1) != 0) {
+            stepX = 1;
+            stepZ = -1;
             goto found;
         }
-        if (IsAreaFreeAtCellOffset(a, b, 1, 2) != 0) {
-            x = 1;
-            z = 1;
+        if (IsAreaFreeAtCellOffset(probe, pos, 1, 2) != 0) {
+            stepX = 1;
+            stepZ = 1;
             goto found;
         }
-        if (IsAreaFreeAtCellOffset(a, b, 1, -2) != 0) {
-            x = 1;
-            z = -1;
+        if (IsAreaFreeAtCellOffset(probe, pos, 1, -2) != 0) {
+            stepX = 1;
+            stepZ = -1;
             goto found;
         }
-        if (IsAreaFreeAtCellOffset(a, b, 1, 3) != 0) {
-            x = 1;
-            z = 1;
+        if (IsAreaFreeAtCellOffset(probe, pos, 1, 3) != 0) {
+            stepX = 1;
+            stepZ = 1;
             goto found;
         }
-        if (IsAreaFreeAtCellOffset(a, b, 1, -3) != 0) {
-            x = 1;
-            z = -1;
+        if (IsAreaFreeAtCellOffset(probe, pos, 1, -3) != 0) {
+            stepX = 1;
+            stepZ = -1;
             goto found;
         }
-    } else if (c->x < -0x800) {
-        if (IsAreaFreeAtCellOffset(a, b, -1, 1) != 0) {
-            x = -1;
-            z = 1;
+    } else if (move->x < -0x800) {
+        if (IsAreaFreeAtCellOffset(probe, pos, -1, 1) != 0) {
+            stepX = -1;
+            stepZ = 1;
             goto found;
         }
-        if (IsAreaFreeAtCellOffset(a, b, -1, -1) != 0) {
-            x = -1;
-            z = -1;
+        if (IsAreaFreeAtCellOffset(probe, pos, -1, -1) != 0) {
+            stepX = -1;
+            stepZ = -1;
             goto found;
         }
-        if (IsAreaFreeAtCellOffset(a, b, -1, 2) != 0) {
-            x = -1;
-            z = 1;
+        if (IsAreaFreeAtCellOffset(probe, pos, -1, 2) != 0) {
+            stepX = -1;
+            stepZ = 1;
             goto found;
         }
-        if (IsAreaFreeAtCellOffset(a, b, -1, -2) != 0) {
-            x = -1;
-            z = -1;
+        if (IsAreaFreeAtCellOffset(probe, pos, -1, -2) != 0) {
+            stepX = -1;
+            stepZ = -1;
             goto found;
         }
-        if (IsAreaFreeAtCellOffset(a, b, -1, 3) != 0) {
-            x = -1;
-            z = 1;
+        if (IsAreaFreeAtCellOffset(probe, pos, -1, 3) != 0) {
+            stepX = -1;
+            stepZ = 1;
             goto found;
         }
-        if (IsAreaFreeAtCellOffset(a, b, -1, -3) != 0) {
-            x = -1;
-            z = -1;
+        if (IsAreaFreeAtCellOffset(probe, pos, -1, -3) != 0) {
+            stepX = -1;
+            stepZ = -1;
             goto found;
         }
-    } else if (c->z > 0x800) {
-        if (IsAreaFreeAtCellOffset(a, b, 1, 1) != 0) {
-            x = 1;
-            z = 1;
+    } else if (move->z > 0x800) {
+        if (IsAreaFreeAtCellOffset(probe, pos, 1, 1) != 0) {
+            stepX = 1;
+            stepZ = 1;
             goto found;
         }
-        if (IsAreaFreeAtCellOffset(a, b, -1, 1) != 0) {
-            x = -1;
-            z = 1;
+        if (IsAreaFreeAtCellOffset(probe, pos, -1, 1) != 0) {
+            stepX = -1;
+            stepZ = 1;
             goto found;
         }
-        if (IsAreaFreeAtCellOffset(a, b, 2, 1) != 0) {
-            x = 1;
-            z = 1;
+        if (IsAreaFreeAtCellOffset(probe, pos, 2, 1) != 0) {
+            stepX = 1;
+            stepZ = 1;
             goto found;
         }
-        if (IsAreaFreeAtCellOffset(a, b, -2, 1) != 0) {
-            x = -1;
-            z = 1;
+        if (IsAreaFreeAtCellOffset(probe, pos, -2, 1) != 0) {
+            stepX = -1;
+            stepZ = 1;
             goto found;
         }
-        if (IsAreaFreeAtCellOffset(a, b, 3, 1) != 0) {
-            x = 1;
-            z = 1;
+        if (IsAreaFreeAtCellOffset(probe, pos, 3, 1) != 0) {
+            stepX = 1;
+            stepZ = 1;
             goto found;
         }
-        if (IsAreaFreeAtCellOffset(a, b, -3, 1) != 0) {
-            x = -1;
-            z = 1;
+        if (IsAreaFreeAtCellOffset(probe, pos, -3, 1) != 0) {
+            stepX = -1;
+            stepZ = 1;
             goto found;
         }
-    } else if (c->z < -0x800) {
-        if (IsAreaFreeAtCellOffset(a, b, 1, -1) != 0) {
-            x = 1;
-            z = -1;
+    } else if (move->z < -0x800) {
+        if (IsAreaFreeAtCellOffset(probe, pos, 1, -1) != 0) {
+            stepX = 1;
+            stepZ = -1;
             goto found;
         }
-        if (IsAreaFreeAtCellOffset(a, b, -1, -1) != 0) {
-            x = -1;
-            z = -1;
+        if (IsAreaFreeAtCellOffset(probe, pos, -1, -1) != 0) {
+            stepX = -1;
+            stepZ = -1;
             goto found;
         }
-        if (IsAreaFreeAtCellOffset(a, b, 2, -1) != 0) {
-            x = 1;
-            z = -1;
+        if (IsAreaFreeAtCellOffset(probe, pos, 2, -1) != 0) {
+            stepX = 1;
+            stepZ = -1;
             goto found;
         }
-        if (IsAreaFreeAtCellOffset(a, b, -2, -1) != 0) {
-            x = -1;
-            z = -1;
+        if (IsAreaFreeAtCellOffset(probe, pos, -2, -1) != 0) {
+            stepX = -1;
+            stepZ = -1;
             goto found;
         }
-        if (IsAreaFreeAtCellOffset(a, b, 3, -1) != 0) {
-            x = 1;
-            z = -1;
+        if (IsAreaFreeAtCellOffset(probe, pos, 3, -1) != 0) {
+            stepX = 1;
+            stepZ = -1;
             goto found;
         }
-        if (IsAreaFreeAtCellOffset(a, b, -3, -1) != 0) {
-            x = -1;
-            z = -1;
+        if (IsAreaFreeAtCellOffset(probe, pos, -3, -1) != 0) {
+            stepX = -1;
+            stepZ = -1;
             goto found;
         }
     }
     return FALSE;
 found:
-    func_020b1468(&v, x << 12, 0, z << 12);
-    func_020b132c(&v);
-    *d = v;
+    func_020b1468(&dir, stepX << 12, 0, stepZ << 12);
+    func_020b132c(&dir);
+    *direction = dir;
     return TRUE;
 }
 
-s32 func_02057738(MapColl *a, Vec3 *b, Vec3 *c, Vec3 *d) {
-    if (func_020587ec(a) != 0) {
-        func_020587e8(a);
+s32 MoveWithoutCollision(MapColl *probe, Vec3 *pos, Vec3 *target, Vec3 *result) {
+    if (SetProbeCurrentMap(probe) != 0) {
+        NopMapCollProbe(probe);
     }
-    *d = *c;
+    *result = *target;
     return FALSE;
 }
 
-s32 func_0205768c(MapColl *a, Vec3 *b, Vec3 *c, Vec3 *d) {
-    Vec3 v = *c;
-    s32 y = v.y;
-    BOOL r = FALSE;
-    if (func_020587ec(a) != 0) {
-        if (func_01ffc51c(a, b, &v) != 0) {
-            Vec3 t = a->mUnk_18;
-            v = t;
-            r = TRUE;
+s32 MoveAndStopAtHit(MapColl *probe, Vec3 *pos, Vec3 *target, Vec3 *result) {
+    Vec3 moved = *target;
+    s32 height = moved.y;
+    BOOL blocked = FALSE;
+    if (SetProbeCurrentMap(probe) != 0) {
+        if (func_01ffc51c(probe, pos, &moved) != 0) {
+            Vec3 hitPos = probe->mHitPos;
+            moved = hitPos;
+            blocked = TRUE;
         }
-        func_020587e8(a);
+        NopMapCollProbe(probe);
     }
-    v.y = y;
-    *d = v;
-    return r;
+    moved.y = height;
+    *result = moved;
+    return blocked;
 }
 
 s32 GetBaseFlowMode(Unk02058450E *mapSpecial) {
@@ -353,8 +353,8 @@ Unk02053e88A GetFlowPushAt(MapColl *probe, Vec3 *pos, s32 applyAll) {
     Vec3 center;
     Vec3 basePush;
     func_020b1468(&push, 0, 0, 0);
-    if (probe->mUnk_44 != NULL) {
-        Unk02003260Y *mapSpecial = probe->mUnk_44->mUnk_1ae0;
+    if (probe->mMap != NULL) {
+        Unk02003260Y *mapSpecial = probe->mMap->mUnk_1ae0;
         s32 mode;
         s32 attr;
         s32 kind;
@@ -366,7 +366,7 @@ Unk02053e88A GetFlowPushAt(MapColl *probe, Vec3 *pos, s32 applyAll) {
             mode = mapSpecial->vfunc_3c();
         }
         if (applyAll != 0 || (mode == 1 && applyAll == 0) || mode == 3) {
-            mapSpecial = probe->mUnk_44->mUnk_1ae0;
+            mapSpecial = probe->mMap->mUnk_1ae0;
             basePush = func_02057314_inline(mapSpecial, pos);
             func_020b1434(&push, &basePush);
         }
@@ -376,7 +376,7 @@ Unk02053e88A GetFlowPushAt(MapColl *probe, Vec3 *pos, s32 applyAll) {
         attr = func_02057214_inline(probe, pos);
         kind = attr & 3;
         direction = attr & 0x30;
-        mapSpecial = probe->mUnk_44->mUnk_1ae0;
+        mapSpecial = probe->mMap->mUnk_1ae0;
         if (mapSpecial == NULL) {
             mode = 0;
         } else {
@@ -386,7 +386,7 @@ Unk02053e88A GetFlowPushAt(MapColl *probe, Vec3 *pos, s32 applyAll) {
         } else {
             goto end;
         }
-        mapSpecial = probe->mUnk_44->mUnk_1ae0;
+        mapSpecial = probe->mMap->mUnk_1ae0;
         if (mapSpecial == NULL) {
             value = 0;
         } else {
@@ -407,7 +407,7 @@ Unk02053e88A GetFlowPushAt(MapColl *probe, Vec3 *pos, s32 applyAll) {
         } else if (direction == FLOW_DIR_POS_X) {
             cellPush.x = value;
         }
-        mapSpecial = probe->mUnk_44->mUnk_1ae0;
+        mapSpecial = probe->mMap->mUnk_1ae0;
         if (mapSpecial == NULL) {
             value = 0;
         } else {
@@ -445,7 +445,7 @@ s32 IsFlowLockedAt(MapColl *probe, Vec3 *pos) {
     Unk02003260C *map;
     if ((func_02057214_inline(probe, pos) & 0x80000000) != 0) {
         kind = func_02057214_inline(probe, pos) & 3;
-        map = probe->mUnk_44;
+        map = probe->mMap;
         if (map != NULL) {
             map = func_02057b8c_inline(pos);
         }

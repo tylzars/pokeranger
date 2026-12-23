@@ -82,7 +82,7 @@ void BuildMapArrows(Unk0205e7f4 *arrows) {
     zero = 0;
     disabled = 0;
     for (; i < arrows->mArrowCount; i++, source++, arrow++) {
-        Unk020519ccM *record = arrows->mMap->func_020568dc(source->mMapCollEntryIndex);
+        Unk020519ccM *record = arrows->mMap->GetMapCollEntry(source->mMapCollEntryIndex);
         arrow->mMinX = origin.x + (record->mUnk_14 << 12);
         arrow->mMinZ = originZ + (record->mUnk_16 << 12);
         arrow->mMaxX = origin.x + ((record->mUnk_18 + 1) << 12);

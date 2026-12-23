@@ -177,7 +177,7 @@ void func_0201417c(PlayerPad *a, UnkStruct_02007bc4 *b, s32 c, s32 d) {
         e = 0;
     }
     data_020f18ac->mUnk_60dc[c].func_0201625c(f, &a->mUnk_30);
-    if (e != 0 || func_020587d8(&b->mUnk_2fc, &a->mUnk_30) == 0) {
+    if (e != 0 || IsProbePointFree(&b->mUnk_2fc, &a->mUnk_30) == 0) {
         data_020f18ac->mUnk_60dc[b->vfunc_34()].func_0201625c(f, &a->mUnk_30);
     }
     a->mUnk_3c = h;

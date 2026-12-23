@@ -181,8 +181,8 @@ Yakumono::Yakumono(Unk02040018R *b, Unk02040018E *c)
         }
     }
     if (d != 0) {
-        if (func_020054e0((Unk0206450cB *) &mUnk_45c, d, data_020de4b0, 19, func_020023fc()) == 0) {
-            func_020054e0((Unk0206450cB *) &mUnk_45c, "kanban.dat", data_020de4b0, 19, func_020023fc());
+        if (func_020054e0((CachedDataFileRef *) &mUnk_45c, d, data_020de4b0, 19, func_020023fc()) == 0) {
+            func_020054e0((CachedDataFileRef *) &mUnk_45c, "kanban.dat", data_020de4b0, 19, func_020023fc());
         }
         Unk02007048B **q = func_020023fc();
         func_02005450(this, q, 19, 1);

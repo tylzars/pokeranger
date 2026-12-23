@@ -30,5 +30,5 @@ Character::~Character() {
     func_02002708(data_020f1884, (Unk02003260A *) this);
     func_020039e0(data_020f1884, (Unk02003260A *) this);
     func_02003a20(data_020f1884, (Unk02003260A *) this);
-    func_02064440((Unk0206450cB *) &mUnk_45c);
+    ReleaseDataFileRef((CachedDataFileRef *) &mUnk_45c);
 }

@@ -2,8 +2,8 @@
 
 #include "types.h"
 
-class UnkStruct_02064648;
+class DataFileCache;
 
-UnkStruct_02064648 *func_02064494();
+DataFileCache *GetDataFileCache();
 
-extern UnkStruct_02064648 *gDataFileCache;
+extern DataFileCache *gDataFileCache;

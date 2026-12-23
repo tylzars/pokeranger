@@ -16,7 +16,7 @@ void UnkStruct_020346f0::ResetGrowth() {
 }
 
 int UnkStruct_020346f0::IsBlockedPosition(Vec3 *position) {
-    s32 flags = func_02058524(&mUnk_2fc, position);
+    s32 flags = GetProbeNonFlowCollisionAt(&mUnk_2fc, position);
     s32 mask = 6;
     if (mKind == 0 || mKind == 2) {
         mask |= 0x20000000;
@@ -28,7 +28,7 @@ int UnkStruct_020346f0::IsBlockedPosition(Vec3 *position) {
 }
 
 int UnkStruct_020346f0::IsNoRestPosition(Vec3 *position) {
-    if ((func_02058524(&mUnk_2fc, position) & 0x10000000) != 0) {
+    if ((GetProbeNonFlowCollisionAt(&mUnk_2fc, position) & 0x10000000) != 0) {
         return TRUE;
     }
     return FALSE;

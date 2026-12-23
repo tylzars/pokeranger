@@ -60,7 +60,7 @@ void UnkStruct_02007bc4::func_0200e0d8() {
 }
 
 void func_0200ded8(Unk02040018E *a, Vec3 *b, s32 c) {
-    Unk0200db4cA u = func_0204fcc8(a, func_02057c68(b));
+    Unk0200db4cA u = func_0204fcc8(a, GetMapTerrainAt(b));
     if (u.mUnk_00 != 0 || u.mUnk_02 != 0) {
         Vec3 p = *b;
         Vec3 q;

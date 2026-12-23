@@ -7,7 +7,7 @@ struct Unk020655e0B;
 
 void func_02066cec(Unk020655e0B *a);
 
-struct Unk0206450cB;
+struct CachedDataFileRef;
 struct Unk020f46b0;
 
 s32 func_02066774();
@@ -27,7 +27,7 @@ public:
     EffectBase(char *b);
     virtual ~EffectBase();
 
-    /* 2b0 */ Unk0206450cB *mUnk_2b0;
+    /* 2b0 */ CachedDataFileRef *mUnk_2b0;
     /* 2b4 */ s8 mUnk_2b4;
     /* 2b5 */ u8 mUnk_2b5;
 };

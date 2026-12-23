@@ -70,7 +70,7 @@ public:
     virtual void func_v119();
     s32 func_020fa3e8(s32 b, s32 c);
 
-    /* 0034 */ UnkStruct_02064648 mUnk_0034;
+    /* 0034 */ DataFileCache mUnk_0034;
     /* 003c */ UnkStruct_020b4d5cB mUnk_003c;
     /* 0080 */ Unk02007340B mUnk_0080;
     /* 009c */ UnkStruct_020b7ac8 mUnk_009c;

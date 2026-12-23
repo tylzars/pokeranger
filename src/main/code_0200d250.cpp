@@ -89,7 +89,7 @@ void UnkStruct_02007bc4::UpdateSounds() {
     if (mUnk_600 == 0) {
         return;
     }
-    s32 ground = func_020583fc(&mUnk_2fc, vfunc_130());
+    s32 ground = GetProbeTerrainAt(&mUnk_2fc, vfunc_130());
     if (mUnk_750 == 0 || mUnk_6b8.mBillboard == 0) {
         s32 soundId;
         s32 playStep;

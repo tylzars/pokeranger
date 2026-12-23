@@ -142,7 +142,7 @@ void func_0200cd7c(UnkStruct_02007bc4 *a) {
                 a->mUnk_566 = a->mUnk_566 - 1;
             }
             if (a->mUnk_566 == 0) {
-                if (func_020587c8(&a->mUnk_2fc, a->vfunc_130()) != 0) {
+                if (IsProbeAreaFree(&a->mUnk_2fc, a->vfunc_130()) != 0) {
                     a->mUnk_564 = 0;
                     a->mUnk_565 = 0;
                     a->mUnk_566 = 0;

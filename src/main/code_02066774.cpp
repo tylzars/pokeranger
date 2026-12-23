@@ -39,9 +39,9 @@ EffectBase::EffectBase(char *b) {
 
 EffectBase::EffectBase(const void *b, s32 c) {
     func_020669a4(this);
-    Unk0206450cB *n = (Unk0206450cB *) ::operator new(4);
+    CachedDataFileRef *n = (CachedDataFileRef *) ::operator new(4);
     if (n != 0) {
-        n = func_0206445c(n, b, c);
+        n = CreateEmptyDataFileRef(n, b, c);
     }
     mUnk_2b0 = n;
 }
@@ -51,45 +51,45 @@ EffectBase::EffectBase() {
 }
 
 EffectBase::~EffectBase() {
-    Unk0206450cB *p = mUnk_2b0;
+    CachedDataFileRef *p = mUnk_2b0;
     if (p != 0) {
         if (p != 0) {
-            func_02064440(p);
+            ReleaseDataFileRef(p);
             ::operator delete(p);
         }
     }
 }
 
 void func_02066aa8(EffectBase *a, char *b) {
-    Unk0206450cB *p = a->mUnk_2b0;
+    CachedDataFileRef *p = a->mUnk_2b0;
     if (p != 0) {
-        Unk0206450c *q = p->mUnk_00;
-        func_02064494();
-        s32 f = q != 0 && (q->mUnk_52 & 1) != 0;
+        CachedDataFile *q = p->mFile;
+        GetDataFileCache();
+        s32 f = q != 0 && (q->mFlags & 1) != 0;
         if (f != 0) {
-            Unk0206450c *r = a->mUnk_2b0->mUnk_00;
-            func_02064494();
+            CachedDataFile *r = a->mUnk_2b0->mFile;
+            GetDataFileCache();
             if (r == 0) {
                 return;
             }
-            func_020646b4(r, b);
+            ReloadDataFile(r, b);
             return;
         }
-        Unk0206450cB *t = a->mUnk_2b0;
+        CachedDataFileRef *t = a->mUnk_2b0;
         if (t != 0) {
-            func_02064440(t);
+            ReleaseDataFileRef(t);
             ::operator delete(t);
         }
     }
-    Unk0206450cB *n = (Unk0206450cB *) ::operator new(4);
+    CachedDataFileRef *n = (CachedDataFileRef *) ::operator new(4);
     if (n != 0) {
-        n = func_02064478(n, b);
+        n = LoadDataFileRef(n, b);
     }
     a->mUnk_2b0 = n;
 }
 
 Unk02007048B *func_02066a98(EffectBase *a, char *b) {
-    return (Unk02007048B *) func_02064420((Unk02064420 *) a->mUnk_2b0, b);
+    return (Unk02007048B *) FindDataFileRefEntry((Unk02064420 *) a->mUnk_2b0, b);
 }
 
 Unk02007048B *func_02066a88(EffectBase *a, s32 b) {

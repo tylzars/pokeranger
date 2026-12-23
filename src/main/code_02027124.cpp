@@ -60,8 +60,8 @@ static inline void func_02027860_inline(Anchor *m) {
     char s[32];
     Unk02027124B *p;
     sprintf(s, data_020e6414, data_020e3ec4[0]);
-    p = (Unk02027124B *) m->mUnk_2b0->mUnk_00;
-    func_02064494();
+    p = (Unk02027124B *) m->mUnk_2b0->mFile;
+    GetDataFileCache();
     if (p) {
         p->mUnk_52 |= 1;
     }
@@ -81,8 +81,8 @@ inline Anchor::Anchor() : EffectBase((const void *) 0x898, 0) {
     func_020669d8(this, 0x15);
     func_020669d0(this, 0x1e);
     func_02027860_inline(this);
-    p = (Unk02027124B *) mUnk_2b0->mUnk_00;
-    func_02064494();
+    p = (Unk02027124B *) mUnk_2b0->mFile;
+    GetDataFileCache();
     if (p) {
         p->mUnk_52 &= ~1;
     }
@@ -337,14 +337,14 @@ void func_020273bc(CaptureLine *a, s32 b, s32 c, s32 d) {
             break;
     }
     sprintf(v1, data_020e6414, data_020e3ec4[a->mUnk_e1f8]);
-    p = (Unk02027124B *) a->mUnk_55cc.mUnk_2b0->mUnk_00;
-    func_02064494();
+    p = (Unk02027124B *) a->mUnk_55cc.mUnk_2b0->mFile;
+    GetDataFileCache();
     if (p) {
         p->mUnk_52 |= 1;
     }
     func_02066aa8(&a->mUnk_55cc, v1);
-    p = (Unk02027124B *) a->mUnk_55cc.mUnk_2b0->mUnk_00;
-    func_02064494();
+    p = (Unk02027124B *) a->mUnk_55cc.mUnk_2b0->mFile;
+    GetDataFileCache();
     if (p) {
         p->mUnk_52 &= ~1;
     }

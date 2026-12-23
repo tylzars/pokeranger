@@ -392,7 +392,7 @@ Map::Map(Unk0204efa8A *a, Unk020519ccB *b, s32 c, s32 d, s32 e)
             mUnk_1a34[1] = 0;
         }
         for (k = 0; k < g; k++) {
-            Unk020519ccM *m = func_020568dc(k);
+            Unk020519ccM *m = GetMapCollEntry(k);
             if (m != 0) {
                 if (m->mUnk_08 == 100) {
                     mUnk_1a34[k] = 0;
@@ -446,12 +446,12 @@ Map::Map(Unk0204efa8A *a, Unk020519ccB *b, s32 c, s32 d, s32 e)
             x = func_020b4fb0(mUnk_0314, "common");
         }
     }
-    if (func_02057210(a->mUnk_00) != 0) {
-        x = func_02057210(a->mUnk_00);
+    if (NopGetSpawnSection(a->mUnk_00) != 0) {
+        x = NopGetSpawnSection(a->mUnk_00);
     }
-    Unk02059db8E *y = (Unk02059db8E *) ::operator new(0x27c);
+    MapSpawnMgr *y = (MapSpawnMgr *) ::operator new(0x27c);
     if (y != 0) {
-        y = func_02059a24(y, this, (Unk02059db8J *) x, b);
+        y = func_02059a24(y, this, (MapObjectSpawnList *) x, b);
     }
     mUnk_19e4 = y;
     mUnk_1ae0 = func_0205e488((Unk02040018E *) this, b);
@@ -552,7 +552,7 @@ Map::~Map() {
     if (mUnk_19e0 != 0) {
         delete mUnk_19e0;
     }
-    Unk02059db8E *p = mUnk_19e4;
+    MapSpawnMgr *p = mUnk_19e4;
     if (p != 0) {
         if (p != 0) {
             func_020599e4(p);
@@ -1017,7 +1017,7 @@ void func_020503b4(Map *a, s32 b) {
 }
 
 Vec3 func_0205032c(Unk02040018E *a, s32 b) {
-    Unk020519ccM *m = ((MapData *) ((u8 *) a + 4))->func_020568dc(b);
+    Unk020519ccM *m = ((MapData *) ((u8 *) a + 4))->GetMapCollEntry(b);
     Vec3 v = a->mUnk_19ec;
     v.x = v.x + (((m->mUnk_14 + m->mUnk_18 + 1) << 12) >> 1);
     v.z = v.z + (((m->mUnk_16 + m->mUnk_1a + 1) << 12) >> 1);
@@ -4672,7 +4672,7 @@ Unk0204efa8A func_020479ac(s16 a, Map *b, Vec3 *c) {
     Unk0204efa8A r;
     r.mUnk_00 = 2;
     if (c != 0) {
-        r.mUnk_00 = func_0204fd08(b, func_02057c68(c));
+        r.mUnk_00 = func_0204fd08(b, GetMapTerrainAt(c));
     }
     s32 t = 1;
     s32 u = 0;

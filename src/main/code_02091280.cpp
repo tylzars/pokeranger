@@ -476,8 +476,8 @@ s32 func_02091280(Yakumono *a) {
             s32 z1;
             s32 j;
             s32 k;
-            a->mUnk_648.mUnk_00 = a->mUnk_494->mUnk_24;
-            a->mUnk_648.mUnk_04 = a->mUnk_494->mUnk_28;
+            a->mUnk_648.mCollision = a->mUnk_494->mUnk_24;
+            a->mUnk_648.mTerrain = a->mUnk_494->mUnk_28;
             x0 = (w.x + (a->mUnk_494->mUnk_2e << 9)) / 0x1000;
             x1 = (w.x + (a->mUnk_494->mUnk_30 << 9)) / 0x1000;
             z0 = (w.z - (a->mUnk_494->mUnk_32 << 9)) / 0x1000;
@@ -495,11 +495,11 @@ s32 func_02091280(Yakumono *a) {
         }
         {
             Unk0204fc00B *n;
-            Unk02058450D s;
+            MapCellAttr s;
             for (n = a->mUnk_644; n != 0; n = n->mUnk_04) {
-                s.mUnk_00 = n->mUnk_08;
-                s.mUnk_04 = n->mUnk_0a;
-                func_02058298(&a->MapColl::mUnk_00, r6, &s, n);
+                s.mCollision = n->mUnk_08;
+                s.mTerrain = n->mUnk_0a;
+                OverrideMapCell(&a->MapColl::mDisabled, r6, &s, n);
             }
         }
         return 1;

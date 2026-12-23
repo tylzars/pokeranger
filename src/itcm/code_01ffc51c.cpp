@@ -34,31 +34,31 @@
 #pragma thumb off
 
 static inline void ClampCellToMap(MapColl *probe, s32 *x, s32 *z) {
-    Unk02058450M *header = probe->mUnk_44->mUnk_354;
+    MapCollHeader *header = probe->mMap->mUnk_354;
     if (header != NULL) {
         if (*x < 0) {
             *x = 0;
-        } else if (*x > header->mUnk_04 - 1) {
-            *x = header->mUnk_04 - 1;
+        } else if (*x > header->mWidth - 1) {
+            *x = header->mWidth - 1;
         }
         if (*z < 0) {
             *z = 0;
-        } else if (*z > header->mUnk_08 - 1) {
-            *z = header->mUnk_08 - 1;
+        } else if (*z > header->mHeight - 1) {
+            *z = header->mHeight - 1;
         }
     }
 }
 
-static inline Unk02058450D *GetProbeCellAttr(MapColl *probe, s32 x, s32 z) {
-    Unk02003260C *map = probe->mUnk_44;
-    Unk02058450M *header = map->mUnk_354;
-    if (header != NULL && x >= 0 && x < header->mUnk_04 && z >= 0 && z < header->mUnk_08) {
-        u16 *cells = header->mUnk_00 + header->mUnk_04 * z;
+static inline MapCellAttr *GetProbeCellAttr(MapColl *probe, s32 x, s32 z) {
+    Unk02003260C *map = probe->mMap;
+    MapCollHeader *header = map->mUnk_354;
+    if (header != NULL && x >= 0 && x < header->mWidth && z >= 0 && z < header->mHeight) {
+        u16 *cells = header->mCells + header->mWidth * z;
         u16 cell = cells[x];
         if ((cell & 0x8000) > 0) {
             return map->mUnk_1ae8[cell & 0x7fff].mUnk_0c;
         }
-        return &header->mUnk_0c[cell & 0xff];
+        return &header->mAttrs[cell & 0xff];
     }
     return &map->mUnk_0c;
 }
@@ -123,8 +123,8 @@ static inline VecXz ScaleVecXz(const VecXz &vec, s32 factor) {
     return scaled;
 }
 
-static inline s32 GetCollisionBits(const Unk02058450D &attr) {
-    return attr.mUnk_00;
+static inline s32 GetCollisionBits(const MapCellAttr &attr) {
+    return attr.mCollision;
 }
 
 static inline void SetCellBounds(s32 *bounds, s32 minX, s32 minZ, s32 maxX, s32 maxZ) {
@@ -166,22 +166,22 @@ extern "C" s32 func_01ffc51c(MapColl *probe, Vec3 *start, Vec3 *target) {
     s32 moveOctant, chordOffset;
     s32 crossX, crossZ;
     s32 slideX, slideZ, gapZ, normalX, normalZ, alongX, alongZ, alongLength, pushLength;
-    Unk02058450D *hitAttr;
+    MapCellAttr *hitAttr;
 
     delta.x = start->x;
     delta.y = start->y;
     delta.z = start->z;
     SubtractCopyFromVec(&delta, target);
     func_020b126c(&delta);
-    probe->mUnk_14 = FALSE;
-    probe->mUnk_15 = FALSE;
-    probe->mUnk_3c.mUnk_00 = 0;
-    probe->mUnk_3c.mUnk_04 = 0;
-    if (probe->mUnk_00 != 0) {
+    probe->mHit = FALSE;
+    probe->mStuck = FALSE;
+    probe->mHitCollision.mCollision = 0;
+    probe->mHitCollision.mTerrain = 0;
+    if (probe->mDisabled != 0) {
         return FALSE;
     }
-    radius = probe->mUnk_08;
-    Vec3 origin = probe->mUnk_44->mUnk_19ec;
+    radius = probe->mRadius;
+    Vec3 origin = probe->mMap->mUnk_19ec;
     s32 bounds[4];
     startLocal.mX = start->x - origin.x;
     startLocal.mZ = start->z - origin.z;
@@ -193,7 +193,7 @@ extern "C" s32 func_01ffc51c(MapColl *probe, Vec3 *start, Vec3 *target) {
     s32 minZ = startLocal.mZ;
     s32 maxX = startLocal.mX;
     s32 maxZ = startLocal.mZ;
-    s32 margin = probe->mUnk_08 + 0x800;
+    s32 margin = probe->mRadius + 0x800;
     SetCellFromPos(startCell, startLocal);
     minX -= margin;
     minZ -= margin;
@@ -204,14 +204,14 @@ extern "C" s32 func_01ffc51c(MapColl *probe, Vec3 *start, Vec3 *target) {
     ClampCellToMap(probe, &bounds[2], &bounds[3]);
     pushSides = GetProbePushSides(probe, &startLocal.mX, bounds, startCell);
     if (pushSides == WALL_SIDES_STUCK) {
-        probe->mUnk_24 = probe->mUnk_30 = probe->mUnk_18 = *start;
-        probe->mUnk_14 = TRUE;
-        probe->mUnk_15 = TRUE;
+        probe->mContactPos = probe->mReflectPos = probe->mHitPos = *start;
+        probe->mHit = TRUE;
+        probe->mStuck = TRUE;
         return TRUE;
     }
     if (pushSides != 0) {
         move = GetPushDirection(pushSides);
-        endLocal = AddVecXz(startLocal, ScaleVecXz(move, probe->mUnk_08));
+        endLocal = AddVecXz(startLocal, ScaleVecXz(move, probe->mRadius));
     }
     if (move.mX == 0) {
         if (move.mZ < 0) {
@@ -244,7 +244,7 @@ extern "C" s32 func_01ffc51c(MapColl *probe, Vec3 *start, Vec3 *target) {
     s32 highX, highZ, sweepMargin, probeRadius, lowX, lowZ;
     highZ = startLocal.mZ;
     highX = startLocal.mX;
-    probeRadius = probe->mUnk_08;
+    probeRadius = probe->mRadius;
     if (highX < endLocal.mX) {
         lowX = highX;
         highX = endLocal.mX;
@@ -293,9 +293,9 @@ extern "C" s32 func_01ffc51c(MapColl *probe, Vec3 *start, Vec3 *target) {
             cellMinZ = j << 18;
             cellMaxZ = (j + 1) << 18;
             for (; i <= bounds[2]; i++) {
-                Unk02058450D cellAttr = GetMaskedCellAttr(probe, i, j);
+                MapCellAttr cellAttr = GetMaskedCellAttr(probe, i, j);
                 s32 time;
-                if (cellAttr.mUnk_00 == 0 && cellAttr.mUnk_04 == 0) {
+                if (cellAttr.mCollision == 0 && cellAttr.mTerrain == 0) {
                     continue;
                 }
                 cellMinX = i << 18;
@@ -666,13 +666,13 @@ extern "C" s32 func_01ffc51c(MapColl *probe, Vec3 *start, Vec3 *target) {
         stopPos.x = origin.x + ((endLocal.mX << 6) >> 6);
         stopPos.y = target->y;
         stopPos.z = origin.z + ((endLocal.mZ << 6) >> 6);
-        probe->mUnk_24 = probe->mUnk_18 = probe->mUnk_30 = stopPos;
+        probe->mContactPos = probe->mHitPos = probe->mReflectPos = stopPos;
         hitCol = stopPos.x >> 12;
         hitRow = stopPos.z >> 12;
         hitAttr = GetProbeCellAttr(probe, hitCol, hitRow);
-        probe->mUnk_3c.mUnk_00 = hitAttr->mUnk_00;
-        probe->mUnk_3c.mUnk_04 = hitAttr->mUnk_04;
-        probe->mUnk_14 = TRUE;
+        probe->mHitCollision.mCollision = hitAttr->mCollision;
+        probe->mHitCollision.mTerrain = hitAttr->mTerrain;
+        probe->mHit = TRUE;
     } else {
         if ((moveOctant == MOVE_DIR_NEG_X && bestKind == WALL_HIT_EDGE_MAX_X) ||
             (moveOctant == MOVE_DIR_POS_X && bestKind == WALL_HIT_EDGE_MIN_X)) {
@@ -761,19 +761,19 @@ extern "C" s32 func_01ffc51c(MapColl *probe, Vec3 *start, Vec3 *target) {
                 slideZ = hitZ + restZ + ((s32) (((s64) normalZ * pushLength + 0x800) >> 12) >> 6);
             }
         }
-        probe->mUnk_24.x = origin.x + (contactX >> 6);
-        probe->mUnk_24.y = start->y;
-        probe->mUnk_24.z = origin.z + (contactZ >> 6);
-        probe->mUnk_18.x = origin.x + (hitX >> 6);
-        probe->mUnk_18.y = start->y;
-        probe->mUnk_18.z = origin.z + (hitZ >> 6);
-        probe->mUnk_30.x = origin.x + (slideX >> 6);
-        probe->mUnk_30.y = start->y;
-        probe->mUnk_30.z = origin.z + (slideZ >> 6);
+        probe->mContactPos.x = origin.x + (contactX >> 6);
+        probe->mContactPos.y = start->y;
+        probe->mContactPos.z = origin.z + (contactZ >> 6);
+        probe->mHitPos.x = origin.x + (hitX >> 6);
+        probe->mHitPos.y = start->y;
+        probe->mHitPos.z = origin.z + (hitZ >> 6);
+        probe->mReflectPos.x = origin.x + (slideX >> 6);
+        probe->mReflectPos.y = start->y;
+        probe->mReflectPos.z = origin.z + (slideZ >> 6);
         hitAttr = GetProbeCellAttr(probe, hitCol, hitRow);
-        probe->mUnk_3c.mUnk_00 = hitAttr->mUnk_00;
-        probe->mUnk_3c.mUnk_04 = hitAttr->mUnk_04;
-        probe->mUnk_14 = TRUE;
+        probe->mHitCollision.mCollision = hitAttr->mCollision;
+        probe->mHitCollision.mTerrain = hitAttr->mTerrain;
+        probe->mHit = TRUE;
     }
     return TRUE;
 }

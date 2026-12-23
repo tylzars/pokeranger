@@ -182,7 +182,7 @@ void Yakumono::func_020023b8() {
                 func_02093704(r8, mUnk_51a);
             }
             s16 r6;
-            Unk02059db8E *r5 = MapAccess::mUnk_00->mUnk_19e4;
+            MapSpawnMgr *r5 = MapAccess::mUnk_00->mUnk_19e4;
             if (mUnk_51c->mUnk_18 != 0) {
                 int i;
                 if (mUnk_50c == 2) {

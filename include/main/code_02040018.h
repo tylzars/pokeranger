@@ -34,7 +34,7 @@ struct CharacterMgr;
 
 extern CharacterMgr *data_020f1884;
 
-struct Unk02059db8E;
+struct MapSpawnMgr;
 
 class Unk02040018E {
 public:
@@ -149,7 +149,7 @@ public:
     /* 19cc */ u8 pad_19cc[0x10];
     /* 19dc */ MapBg *mUnk_19dc;
     /* 19e0 */ MapBg *mUnk_19e0;
-    /* 19e4 */ Unk02059db8E *mUnk_19e4;
+    /* 19e4 */ MapSpawnMgr *mUnk_19e4;
     /* 19e8 */ u8 pad_19e8[4];
     /* 19ec */ Vec3 mUnk_19ec;
     /* 19f8 */ Vec3 mUnk_19f8;

@@ -23,7 +23,7 @@ void UnkStruct_02007bc4::EnterState25(Vec3 *goal) {
     func_0201014c();
     mUnk_601 = FALSE;
     mUnk_600 = TRUE;
-    if (func_020583e8(&mUnk_2fc, vfunc_130(), 4) != 0) {
+    if (GetProbeTerrainBitsAt(&mUnk_2fc, vfunc_130(), 4) != 0) {
         start = *vfunc_130();
     } else {
         start = *vfunc_130();

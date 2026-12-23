@@ -1060,7 +1060,7 @@ public:
     s32 func_ov002_021098f0(s32 b, Unk02108820B *c);
     s32 func_ov002_02109f14(s32 b, Unk020346f0D *c, Unk02108820B *d);
 
-    /* 00c8 */ UnkStruct_02064648 mUnk_00c8;
+    /* 00c8 */ DataFileCache mUnk_00c8;
     /* 00d0 */ Unk0201c78c *mUnk_00d0;
     /* 00d4 */ Unk0210b9d8G mUnk_00d4;
     /* 00e4 */ Unk0210b9d8H mUnk_00e4;

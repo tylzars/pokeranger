@@ -528,7 +528,7 @@ public:
     /* 41c */ u8 mUnk_41c[3];
     /* 41f */ u8 mUnk_41f;
     /* 420 */ u8 mUnk_420[0x3c];
-    /* 45c */ Unk0206450cB mUnk_45c;
+    /* 45c */ CachedDataFileRef mUnk_45c;
     /* 460 */ u8 mUnk_460[0x4];
     /* 464 */ s32 mUnk_464;
     /* 468 */ s32 mUnk_468;

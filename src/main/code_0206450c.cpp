@@ -2,24 +2,24 @@
 
 #pragma thumb on
 
-void ReleaseCachedDataFile(UnkStruct_02064648 *cache, Unk0206450c *node) {
-    Unk0206450c *entry;
+void ReleaseCachedDataFile(DataFileCache *cache, CachedDataFile *node) {
+    CachedDataFile *entry;
     u32 deleteBit = DATA_FILE_DELETE_ON_RELEASE;
-    for (entry = cache->mUnk_00; entry != NULL; entry = entry->mUnk_04) {
+    for (entry = cache->mHead; entry != NULL; entry = entry->mNext) {
         if (entry == node) {
-            u16 count = entry->mUnk_50 - 1;
-            entry->mUnk_50 = count;
-            if (entry->mUnk_50 == 0) {
-                u16 flags = entry->mUnk_52;
+            u16 count = entry->mRefCount - 1;
+            entry->mRefCount = count;
+            if (entry->mRefCount == 0) {
+                u16 flags = entry->mFlags;
                 if ((flags & deleteBit) != 0) {
                     if ((flags & DATA_FILE_KEEP_BITS) == 0) {
-                        if (entry->mUnk_00 != NULL) {
-                            entry->mUnk_00->mUnk_04 = entry->mUnk_04;
+                        if (entry->mPrev != NULL) {
+                            entry->mPrev->mNext = entry->mNext;
                         } else {
-                            cache->mUnk_00 = entry->mUnk_04;
+                            cache->mHead = entry->mNext;
                         }
-                        if (entry->mUnk_04 != NULL) {
-                            entry->mUnk_04->mUnk_00 = entry->mUnk_00;
+                        if (entry->mNext != NULL) {
+                            entry->mNext->mPrev = entry->mPrev;
                         }
                         if (entry != NULL) {
                             DestroyDataFile((Unk020646a0 *) entry);

@@ -108,10 +108,10 @@ static inline s32 func_02063c70_inline(FSFile *f) {
 }
 
 u8 *func_02064400(Unk02064420 *a, u32 b) {
-    Unk02064694 *p = a->mUnk_00;
-    func_02064494();
+    Unk02064694 *p = a->mFile;
+    GetDataFileCache();
     if (p != 0) {
-        return func_02064688(p, b);
+        return GetDataEntryByIndex(p, b);
     }
     return 0;
 }

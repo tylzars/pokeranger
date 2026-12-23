@@ -175,7 +175,7 @@ Vec3 func_0201bac8(Unk02040018E *map) {
     v2 = areaSize.z;
     v1 = areaOrigin.z;
     result.z = v1 + (v2 >> 1) + o2;
-    if (func_02057d9c(&result, -7) == 0) {
+    if (GetMapNonFlowCollisionBitsAt(&result, -7) == 0) {
         return result;
     }
     i = areaSize.x / 3;
@@ -190,7 +190,7 @@ Vec3 func_0201bac8(Unk02040018E *map) {
             w1.x = v6;
             w1.y = 0;
             w1.z = v1 + j + o2;
-            if (func_02057d9c(&w1, m1) == 0) {
+            if (GetMapNonFlowCollisionBitsAt(&w1, m1) == 0) {
                 return w1;
             }
         }
@@ -205,7 +205,7 @@ Vec3 func_0201bac8(Unk02040018E *map) {
             w2.x = v3;
             w2.y = v8;
             w2.z = v1 + j + o2;
-            if (func_02057d9c(&w2, m2) == 0) {
+            if (GetMapNonFlowCollisionBitsAt(&w2, m2) == 0) {
                 return w2;
             }
         }

@@ -82,8 +82,8 @@ void func_01ff9620(Unk02003260A *character) {
 enum ProbeFlag { PROBE_FLAG_OFF, PROBE_FLAG_ON };
 
 static inline s32 GetCharacterFlowCollisionBitsAt(MapColl *probe, Vec3 *point) {
-    s32 bits = func_02058540(probe, point, 0x80000033);
-    if ((bits & 0x80000000) == 0) {
+    s32 bits = GetProbeCollisionBitsAt(probe, point, (MAP_ATTR_FLOW | MAP_ATTR_FLOW_KIND | MAP_ATTR_FLOW_DIR));
+    if ((bits & MAP_ATTR_FLOW) == 0) {
         bits = 0;
     }
     return bits;
@@ -149,7 +149,7 @@ Vec3 func_01ff91f0(Unk02003260A *character) {
         flowLocked = PROBE_FLAG_OFF;
         onFlow = PROBE_FLAG_OFF;
         if (pushLength > 0) {
-            if (GetCharacterFlowCollisionBitsAt(&character->mUnk_2fc, &position) & 0x80000000) {
+            if (GetCharacterFlowCollisionBitsAt(&character->mUnk_2fc, &position) & MAP_ATTR_FLOW) {
                 onFlow = PROBE_FLAG_ON;
             }
         }

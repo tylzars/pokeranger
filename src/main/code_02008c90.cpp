@@ -317,7 +317,7 @@ s32 func_02009620(UnkStruct_02007bc4 *a, Vec3 b, Vec3 c, Vec3 *d) {
     f = c;
     r = f.y;
     g = 0;
-    if (func_020587ec(&a->mUnk_2fc) != 0) {
+    if (SetProbeCurrentMap(&a->mUnk_2fc) != 0) {
         h = g;
         while (func_01ffc51c(&a->mUnk_2fc, &e, &f) != 0) {
             g = 1;
@@ -327,11 +327,11 @@ s32 func_02009620(UnkStruct_02007bc4 *a, Vec3 b, Vec3 c, Vec3 *d) {
                 func_020b144c(&f, &p1);
                 break;
             }
-            Vec3 p2 = a->mUnk_2fc.mUnk_18;
+            Vec3 p2 = a->mUnk_2fc.mHitPos;
             e = p2;
             Unk01ffc46cA p3 = func_01ffc46c(&a->mUnk_2fc);
             l = p3;
-            Vec3 p4 = a->mUnk_2fc.mUnk_30;
+            Vec3 p4 = a->mUnk_2fc.mReflectPos;
             m = p4;
             Vec3 p5;
             p5 = e;
@@ -366,7 +366,7 @@ s32 func_02009620(UnkStruct_02007bc4 *a, Vec3 b, Vec3 c, Vec3 *d) {
                 }
             } else {
                 if (j == 0) {
-                    if (func_0205777c(&a->mUnk_2fc, &e, &m, &m) != 0) {
+                    if (FindSidestepDirection(&a->mUnk_2fc, &e, &m, &m) != 0) {
                         Vec3 p10;
                         Vec3 p11;
                         Vec3 p12;
@@ -404,7 +404,7 @@ s32 func_02009620(UnkStruct_02007bc4 *a, Vec3 b, Vec3 c, Vec3 *d) {
             }
             h++;
         }
-        func_020587e8(&a->mUnk_2fc);
+        NopMapCollProbe(&a->mUnk_2fc);
     }
     f.y = r;
     *d = f;
@@ -526,24 +526,24 @@ void UnkStruct_02007bc4::func_020090d8() {
         }
     }
     if (h != 0) {
-        func_02057738(&mUnk_2fc, &b, &d, &e);
+        MoveWithoutCollision(&mUnk_2fc, &b, &d, &e);
     } else {
         i = mUnk_5f0;
         if (i == 1 || i == 3 || i == 4 || i == 5 || i == 6 || i == 7 || i == 8 || i == 0x34 || i == 0x35 || i == 0x36 ||
             i == 0x37 || (u32) (i - 19) <= 2) {
-            j = func_02058540(&mUnk_2fc, &b, 0x80000033);
-            j = (j & 0x80000000) != 0 ? j : 0;
-            if ((j & 0x80000000) != 0) {
+            j = GetProbeCollisionBitsAt(&mUnk_2fc, &b, (MAP_ATTR_FLOW | MAP_ATTR_FLOW_KIND | MAP_ATTR_FLOW_DIR));
+            j = (j & MAP_ATTR_FLOW) != 0 ? j : 0;
+            if ((j & MAP_ATTR_FLOW) != 0) {
                 mUnk_612 = func_01ffbab0(&mUnk_2fc, &b, &d, &e);
             } else {
                 mUnk_612 = func_01ffbe68(&mUnk_2fc, &b, &d, &e);
             }
         } else if (i == 46 || i == 23 || (u32) (i - 48) <= 2) {
-            mUnk_612 = func_0205768c(&mUnk_2fc, &b, &d, &e);
+            mUnk_612 = MoveAndStopAtHit(&mUnk_2fc, &b, &d, &e);
         } else if (i == 63) {
             mUnk_612 = func_02009620(this, b, d, &e);
         } else {
-            func_02057738(&mUnk_2fc, &b, &d, &e);
+            MoveWithoutCollision(&mUnk_2fc, &b, &d, &e);
         }
     }
     h = func_020094ec(this, &b, &f);
@@ -610,10 +610,10 @@ s32 func_02008c90(UnkStruct_02007bc4 *a, Vec3 *b, Vec3 *c) {
         return 0;
     }
     if (d != 0) {
-        if (func_02058360(&a->mUnk_2fc, b) == 0) {
-            h = func_02058338(b);
+        if (IsProbeCellOverridden(&a->mUnk_2fc, b) == 0) {
+            h = GetMapCollEntryIndexAt(b);
             if (h != 0) {
-                m = ((MapData *) ((u8 *) d + 4))->func_020568dc(h);
+                m = ((MapData *) ((u8 *) d + 4))->GetMapCollEntry(h);
                 if (m->mUnk_08 != 0x69 && m->mUnk_0b != 0x69) {
                     i = func_020051fc(a);
                     j = func_02005208(a);
@@ -628,10 +628,10 @@ s32 func_02008c90(UnkStruct_02007bc4 *a, Vec3 *b, Vec3 *c) {
                 }
             }
         }
-        if (func_02058360(&a->mUnk_2fc, c) == 0) {
-            h = func_02058338(c);
+        if (IsProbeCellOverridden(&a->mUnk_2fc, c) == 0) {
+            h = GetMapCollEntryIndexAt(c);
             if (h != 0) {
-                m = ((MapData *) ((u8 *) d + 4))->func_020568dc(h);
+                m = ((MapData *) ((u8 *) d + 4))->GetMapCollEntry(h);
                 if (m->mUnk_08 == 0x69 || m->mUnk_0b == 0x69) {
                     if (func_0201c21c(data_020f18b8, 0x100000) > 0) {
                         if (e != 0) {

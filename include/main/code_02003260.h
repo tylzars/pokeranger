@@ -23,12 +23,12 @@ struct Unk020dc6ac {
 
 class Unk02040018E;
 class UnkStruct_02007bc4;
-struct Unk02059db8E;
+struct MapSpawnMgr;
 struct Billboard;
 struct Unk02007048B;
 struct Unk020f18b4B;
 class Control;
-struct Unk0206450cB;
+struct CachedDataFileRef;
 struct Unk0209b244B;
 struct Unk0201c78c;
 
@@ -434,9 +434,9 @@ struct Unk02003260C {
     virtual void vfunc_14c();
     /* 0x04 */ u8 pad_04[0x4];
     /* 0x08 */ s32 mUnk_08;
-    /* 0x0c */ Unk02058450D mUnk_0c;
+    /* 0x0c */ MapCellAttr mUnk_0c;
     /* 0x14 */ u8 pad_14[0x340];
-    /* 0x354 */ Unk02058450M *mUnk_354;
+    /* 0x354 */ MapCollHeader *mUnk_354;
     /* 0x358 */ u8 pad_358[0x5c];
     /* 0x3b4 */ u8 mUnk_3b4;
     /* 0x3b5 */ u8 mUnk_3b5;
@@ -446,7 +446,7 @@ struct Unk02003260C {
     /* 0x19a0 */ Unk02003260A *mUnk_19a0;
     /* 0x19a4 */ Unk02003260A *mUnk_19a4;
     /* 0x19a8 */ u8 pad_19a8[0x3c];
-    /* 0x19e4 */ Unk02059db8E *mUnk_19e4;
+    /* 0x19e4 */ MapSpawnMgr *mUnk_19e4;
     /* 0x19e8 */ u8 pad_19e8[0x4];
     /* 0x19ec */ Vec3 mUnk_19ec;
     /* 0x19f8 */ Vec3 mUnk_19f8;
@@ -660,7 +660,7 @@ struct Unk02003260A {
     /* 0x44b */ u8 mUnk_44b;
     /* 0x44c */ Unk0206a318C mUnk_44c;
     /* 0x454 */ Unk0206a318C mUnk_454;
-    /* 0x45c */ Unk0206450cB mUnk_45c;
+    /* 0x45c */ CachedDataFileRef mUnk_45c;
     /* 0x460 */ u8 mUnk_460[0x4];
     /* 0x464 */ Control *mUnk_464;
     /* 0x468 */ Control *mUnk_468;
@@ -814,7 +814,7 @@ struct Unk02003260A {
     /* 0x754 */ Unk02003260G mUnk_754;
     /* 0x75c */ u8 mUnk_75c;
     /* 0x75d */ u8 mUnk_75d[0x3];
-    /* 0x760 */ Unk0206450cB *mUnk_760;
+    /* 0x760 */ CachedDataFileRef *mUnk_760;
     /* 0x764 */ u8 mUnk_764[0x8];
     /* 0x76c */ Unk02007048B *mUnk_76c[31];
     /* 0x7e8 */ Unk0206a318C mUnk_7e8;

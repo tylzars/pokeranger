@@ -13,9 +13,9 @@
 
 #pragma thumb off
 
-static inline BOOL CanReuseDataFile(Unk0206450c *file) {
+static inline BOOL CanReuseDataFile(CachedDataFile *file) {
     if (file != NULL) {
-        if ((file->mUnk_52 & 1) != 0) {
+        if ((file->mFlags & 1) != 0) {
             return TRUE;
         }
     }
@@ -29,52 +29,52 @@ Unk020f1984B *func_020295e4(Obj *obj) {
 ObjBase::ObjBase(u16 flags, const void *path) : Obj(flags) {
     mDataFile = NULL;
     if (path != NULL) {
-        Unk0206450cB *file = (Unk0206450cB *) ::operator new(4);
+        CachedDataFileRef *file = (CachedDataFileRef *) ::operator new(4);
         if (file != NULL) {
-            file = func_0206445c(file, path, 1);
+            file = CreateEmptyDataFileRef(file, path, 1);
         }
         mDataFile = file;
     }
 }
 
 ObjBase::~ObjBase() {
-    Unk0206450cB *p = mDataFile;
+    CachedDataFileRef *p = mDataFile;
     if (p != NULL) {
         if (p != NULL) {
-            func_02064440(p);
+            ReleaseDataFileRef(p);
             ::operator delete(p);
         }
     }
 }
 
 void ObjBase::func_02029390(const char *path) {
-    Unk0206450cB *file = mDataFile;
+    CachedDataFileRef *file = mDataFile;
     if (file != NULL) {
-        Unk0206450c *opened = file->mUnk_00;
-        func_02064494();
+        CachedDataFile *opened = file->mFile;
+        GetDataFileCache();
         if (CanReuseDataFile(opened)) {
-            Unk0206450c *current = mDataFile->mUnk_00;
-            func_02064494();
+            CachedDataFile *current = mDataFile->mFile;
+            GetDataFileCache();
             if (current != NULL) {
-                func_020646b4(current, path);
+                ReloadDataFile(current, path);
             }
             return;
         }
-        Unk0206450cB *stale = mDataFile;
+        CachedDataFileRef *stale = mDataFile;
         if (stale != NULL) {
-            func_02064440(stale);
+            ReleaseDataFileRef(stale);
             ::operator delete(stale);
         }
     }
-    Unk0206450cB *created = (Unk0206450cB *) ::operator new(4);
+    CachedDataFileRef *created = (CachedDataFileRef *) ::operator new(4);
     if (created != NULL) {
-        created = func_02064478(created, path);
+        created = LoadDataFileRef(created, path);
     }
     mDataFile = created;
 }
 
 u8 *ObjBase::func_02029380(u8 *name) {
-    return func_02064420((Unk02064420 *) mDataFile, (const char *) name);
+    return FindDataFileRefEntry((Unk02064420 *) mDataFile, (const char *) name);
 }
 
 void func_02029354(ObjMgrBase *mgr) {

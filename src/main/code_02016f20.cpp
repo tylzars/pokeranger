@@ -263,7 +263,7 @@ s32 AddPlayerCharacter(Unk02017a30 *party, Unk02003260A *character, s32 index) {
     s32 i;
     s32 x;
     s32 typeId;
-    Unk02059db8E *r;
+    MapSpawnMgr *r;
     s32 kind = character->vfunc_08();
     if (kind != 1 && kind == 2) {
         r = character->mUnk_2f8->mUnk_19e4;
