@@ -4,8 +4,8 @@
 | Path | Contents |
 | --- | --- |
 | `config/usa/` | `dsd` configuration per module: symbols, relocations and file boundaries (`delinks.txt`) |
-| `src/main/` | Game code from the main ARM9 binary |
-| `src/ovNNN/` | Game code from overlay `NNN` |
+| `src/<Area>/` | Game code, one folder per subject (`Player`, `Map`, `Effect`), main and overlays alike |
+| `src/main/` | Startup code and BIOS calls in assembly |
 | `include/` | Shared headers (`types.h`, `registers.h`) and the game headers, mirroring `src/` |
 | `libs/<name>/` | Library code, each with `src/` and `include/` (an SDK has one folder per module) |
 | `tools/` | Build scripts and analysis tools; `tools/project.py` has the game's settings |
@@ -22,6 +22,7 @@
 - Placeholders until a name is known: `func_<addr>`, `data_<addr>`, `Unk<addr>` and `UnkStruct_<addr>` types,
   `mUnk_<offset>` members.
 - Members start with m and a capital letter.
+- Files are named in snake_case for what they hold; a file's module is the `delinks.txt` that lists it.
 
 ## Adding A Translation Unit
 - Write the functions in one new file, in descending address order (the compiler emits the last definition first).

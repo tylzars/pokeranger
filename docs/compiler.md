@@ -2,21 +2,23 @@
 
 ## Result
 - Game code (main and overlays): CodeWarrior for DS 1.2 sp3, `-O4,s`; Thumb (`-thumb` for `src/`), some ARM.
-- Library code (`libs/`): CodeWarrior for DS 1.2 base, `-O4,p`, ARM.
+- Library code (`libs/`): CodeWarrior for DS 1.2 base, `-O4,p`, ARM; the C library in `libs/msl/` is 1.2 sp3.
 - Common flags: `tools/project.py` CC_FLAGS. Flags not listed under Evidence are unverified.
 
 ## Evidence
 - Family: 1129 Thumb functions (837 in main, 292 in overlays) push an odd number of registers and then pad the frame
   with `sub sp, #4`; no function pads by pushing r3. That frame padding is 1.2 codegen; 2.0 pushes r3 instead.
-- Game code, 7 Thumb functions in main and overlay 2 (func_0201df3c, func_0201dae4, GetSegmentPosition, SetCharacterOrangeOutline,
-  func_020af304, func_ov002_021078a8, func_ov002_0210762c), one file, `-inline on,noauto` unless stated:
+- Game code, 7 Thumb functions in main and overlay 2 (ModeMgr::PickLineupPokemon, ModeMgr::RequestMenuOpen,
+  GetSegmentPosition, SetCharacterOrangeOutline, the TableStorage<Com> destructor, ModeField::RequestMapChangeByEntry,
+  ModeField::AddMessagePair), one file, `-inline on,noauto` unless stated:
   - `-O4,s`, `-O3,s`, `-O2`, and `-O4,s -inline auto`: 1.2 sp3 and sp4 7/7; 1.2 base, b56, sp2, sp2p3 0/7; every 2.0
     and DSi build 0/7.
   - `-O4,p`: 1.2 sp3 and sp4 2/7; every other build 0/7.
 - ARM game code, 6 functions in main and overlay 8 (StaffrollGlyph::StaffrollGlyph, QueueStaffrollBack,
-  SetObjReverseParts, GetMapTerrainCaptureMapId, func_0201f700, func_0202dc30), `-inline on,noauto`:
+  SetObjReverseParts, GetMapTerrainCaptureMapId, CreateMode of the check system mode's Factory,
+  ObjLink<Pokemon>::IsLinked), `-inline on,noauto`:
   - `-O4,s` and `-O2`: 1.2 sp3 and sp4 6/6; 1.2 base, sp2, sp2p3 3/6; 1.2 b56 2/6; every 2.0 and DSi build 1/6.
-  - `-O4,p`: 1.2 sp3 and sp4 5/6 (func_0201f700 differs).
+  - `-O4,p`: 1.2 sp3 and sp4 5/6 (CreateMode differs).
   - An ARM game file is built without `-thumb` (an empty `PATH_ADD_FLAGS` entry, or `#pragma thumb off`).
 - Library code, 6 ARM functions in main from the GX and FX modules (G3X_SetClearColor, G2S_GetBG2CharPtr,
   FX_GetDivResult, VEC_CrossProduct, GX_VBlankIntr, G3X_GetMtxStackLevelPV):
@@ -26,7 +28,8 @@
 - Library code in `libs/` (219 functions in 18 modules of main and ITCM, from OS, FX, GX, file system, sound,
   wireless and others) builds to its bytes and links with 1.2 base `-O4,p`.
 - `-str reuse` for all code: 156 strings that one game file uses several times are in the ROM once; the 4 that one file
-  has twice (code_02027860, code_020568dc) belong to inline functions, which give the same data with either setting.
+  has twice (`capture_line.cpp`, `map_data.cpp`) belong to inline functions, which give the same data with
+  either setting.
   Library code: code_020d5fb0 in `libs/msl/` only builds to its bytes with it, and no other library file changes.
 - Game code is C++: Thumb static initializers in main construct global objects and register their destructors.
 
