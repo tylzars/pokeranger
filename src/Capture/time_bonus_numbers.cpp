@@ -19,7 +19,7 @@ void BillboardRef::FreeRefBillboard() {
 
 void BillboardRef::DrawRefBillboard() {
     if (mBillboard != NULL) {
-        reg_G3_POLYGON_ATTR = 0x151e00c0;
+        reg_G3_POLYGON_ATTR = POLYGON_ATTRIBUTES(21, 30, 3);
         mBillboard->Draw();
     }
 }

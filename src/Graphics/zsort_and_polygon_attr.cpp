@@ -97,7 +97,8 @@ void ClearPolygonAttr(PolygonAttr *attr) {
 
 static inline void WritePolygonAttrRegister(u32 light, u32 polygonMode, u32 cullMode, u32 polygonId, u32 alpha,
                                             u32 miscFlags) {
-    reg_G3_POLYGON_ATTR = (polygonMode << 4) | light | (cullMode << 6) | miscFlags | (polygonId << 24) | (alpha << 16);
+    reg_G3_POLYGON_ATTR = POLYGON_MODE(polygonMode) | light | POLYGON_FACES(cullMode) | miscFlags |
+                          POLYGON_ID(polygonId) | POLYGON_ALPHA(alpha);
 }
 
 void WritePolygonAttr(PolygonAttr *current, PolygonAttr *attr, u32 polygonId) {

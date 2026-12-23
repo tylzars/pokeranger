@@ -2,6 +2,8 @@
 #pragma once
 
 #include "types.h"
+#include "geometry_register_fields.h"
+#include "model_and_render_constants.h"
 
 #define reg_GX_DISPCNT (*(vu32 *) 0x04000000)
 #define reg_GX_DISPSTAT (*(vu16 *) 0x04000004)

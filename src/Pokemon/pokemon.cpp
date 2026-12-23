@@ -603,9 +603,9 @@ void DrawPokemonTrailImage(Pokemon *pokemon, s32 framesAgo, s32 alpha) {
     if (pokemon->mToonShaded != 0) {
         reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcffd) | 2;
         G3X_SetToonTable(GetToonTable());
-        reg_G3_POLYGON_ATTR = (alpha << 16) | 0x100000e0;
+        reg_G3_POLYGON_ATTR = POLYGON_ALPHA(alpha) | (POLYGON_ID(16) | POLYGON_FACES(3) | POLYGON_MODE(2));
     } else {
-        reg_G3_POLYGON_ATTR = (alpha << 16) | 0x100000c0;
+        reg_G3_POLYGON_ATTR = POLYGON_ALPHA(alpha) | (POLYGON_ID(16) | POLYGON_FACES(3));
     }
     historyIndex = pokemon->mHistoryIndex - framesAgo;
     while (historyIndex < 0) {

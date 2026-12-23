@@ -601,7 +601,7 @@ void DrawLineParticles(LineParticle *particles, s32 count, s32 frame) {
     angleIndex = (frame << 13 & 0xffff) >> 4 << 1;
     secondAngleIndex = ((frame << 13) + 0x5555 & 0xffff) >> 4 << 1;
     thirdAngleIndex = ((frame << 13) + 0xaaaa & 0xffff) >> 4 << 1;
-    reg_G3_TEXIMAGE_PARAM = 0x20000000;
+    reg_G3_TEXIMAGE_PARAM = TEXTURE_BIT29;
     k = gSinCosTable[angleIndex + 1];
     firstSin = gSinCosTable[angleIndex];
     secondCos = gSinCosTable[secondAngleIndex + 1];
@@ -626,11 +626,11 @@ void DrawLineParticles(LineParticle *particles, s32 count, s32 frame) {
             case LINE_PARTICLE_HIT:
             case LINE_PARTICLE_HIT_WEAK:
             case LINE_PARTICLE_HIT_STRONG:
-                reg_G3_POLYGON_ATTR = 0x031e00c0;
+                reg_G3_POLYGON_ATTR = POLYGON_ATTRIBUTES(3, 30, 3);
                 reg_G3_COLOR = color;
                 reg_G3_BEGIN_VTXS = 0;
                 reg_G3_VTX_16 = PACK_HALFWORDS(posX, (s16) (posY - size));
-                reg_G3_VTX_16 = 0xfc00;
+                reg_G3_VTX_16 = PACK_LOW_HALFWORD_S16(-0x400);
                 reg_G3_VTX_XY = PACK_HALFWORDS_S16(posX - size, posY + size);
                 reg_G3_VTX_XY = PACK_HALFWORDS_S16(posX + size, posY + size);
                 reg_G3_END_VTXS = 0;
@@ -641,11 +641,11 @@ void DrawLineParticles(LineParticle *particles, s32 count, s32 frame) {
             case LINE_PARTICLE_TIMED:
             case LINE_PARTICLE_TURN_BACK:
             case LINE_PARTICLE_RETURN:
-                reg_G3_POLYGON_ATTR = 0x031e00c0;
+                reg_G3_POLYGON_ATTR = POLYGON_ATTRIBUTES(3, 30, 3);
                 reg_G3_COLOR = color;
                 reg_G3_BEGIN_VTXS = 0;
                 reg_G3_VTX_16 = PACK_HALFWORDS_S16(posX + (s16) (firstSin * size >> 12), posY + (s16) (k * size >> 12));
-                reg_G3_VTX_16 = 0xfc00;
+                reg_G3_VTX_16 = PACK_LOW_HALFWORD_S16(-0x400);
                 reg_G3_VTX_XY =
                     PACK_HALFWORDS_S16(posX + (s16) (secondSin * size >> 12), posY + (s16) (secondCos * size >> 12));
                 reg_G3_VTX_XY =
@@ -655,7 +655,7 @@ void DrawLineParticles(LineParticle *particles, s32 count, s32 frame) {
             case LINE_PARTICLE_SPIN_YELLOW:
             case LINE_PARTICLE_SPIN_CYAN:
                 angleIndex = (particle->mAngle & 0xffff) >> 4 << 1;
-                reg_G3_POLYGON_ATTR = 0x031700c0;
+                reg_G3_POLYGON_ATTR = POLYGON_ATTRIBUTES(3, 23, 3);
                 reg_G3_COLOR = color;
                 reg_G3_MTX_PUSH = 0;
                 reg_G3_MTX_TRANS = posX;
@@ -669,7 +669,7 @@ void DrawLineParticles(LineParticle *particles, s32 count, s32 frame) {
                 reg_G3_VTX_16 = PACK_HIGH_HALFWORD_S16(-size);
                 reg_G3_VTX_16 = 0;
                 reg_G3_VTX_XY = PACK_HALFWORDS((s16) -size, size);
-                reg_G3_COLOR = 0x7fff;
+                reg_G3_COLOR = COLOR15_WHITE;
                 reg_G3_VTX_XY = PACK_HALFWORDS(size, size);
                 reg_G3_END_VTXS = 0;
                 reg_G3_MTX_POP = 1;
@@ -2392,18 +2392,18 @@ void DrawScreenFlash(CaptureLine *line) {
     if (line->mFlashTimer != 0) {
         line->mFlashTimer = line->mFlashTimer - 1;
         if ((line->mFlashTimer & 3) != 0) {
-            reg_G3_COLOR = 0x7fff;
+            reg_G3_COLOR = COLOR15_WHITE;
         } else {
             reg_G3_COLOR = 31;
         }
-        reg_G3_TEXIMAGE_PARAM = 0x20000000;
-        reg_G3_POLYGON_ATTR = 0x1f00c0;
+        reg_G3_TEXIMAGE_PARAM = TEXTURE_BIT29;
+        reg_G3_POLYGON_ATTR = POLYGON_ATTRIBUTES(0, 31, 3);
         reg_G3_BEGIN_VTXS = 1;
-        reg_G3_VTX_16 = 0xf000f000;
-        reg_G3_VTX_16 = 0x9000;
-        reg_G3_VTX_XY = 0xf0001000;
-        reg_G3_VTX_XY = 0x10001000;
-        reg_G3_VTX_XY = 0x1000f000;
+        reg_G3_VTX_16 = PACK_HALFWORDS(-0x1000, -0x1000);
+        reg_G3_VTX_16 = PACK_LOW_HALFWORD_S16(-0x7000);
+        reg_G3_VTX_XY = PACK_HALFWORDS(0x1000, -0x1000);
+        reg_G3_VTX_XY = PACK_HALFWORDS(0x1000, 0x1000);
+        reg_G3_VTX_XY = PACK_HALFWORDS(-0x1000, 0x1000);
         reg_G3_END_VTXS = 0;
     } else {
         gModeMgr->SetMainVisiblePlanes(line->mSavedVisiblePlanes);
@@ -2415,18 +2415,20 @@ void CaptureLine::Draw() {
     if (mCamera.SetupView() == FALSE) {
         return;
     }
-    reg_G3_DIF_AMB = 0x7fffffff;
-    reg_G3_SPE_EMI = 0x7fff;
+    reg_G3_DIF_AMB = PACK_HALFWORDS(0x8000 | COLOR15_WHITE, COLOR15_WHITE);
+    reg_G3_SPE_EMI = PACK_HALFWORDS(COLOR15_WHITE, 0);
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 8;
     DrawCaptureNumbers(&mNumberMgr);
     s32 anchorAlpha = GetEffectBaseAlpha(&mAnchor);
     if (anchorAlpha != 0) {
-        reg_G3_POLYGON_ATTR = (GetEffectBasePolygonId(&mAnchor) << 24) | 0xc0 | ((anchorAlpha & 0xff) << 16);
+        reg_G3_POLYGON_ATTR =
+            POLYGON_ID(GetEffectBasePolygonId(&mAnchor)) | POLYGON_FACES(3) | POLYGON_ALPHA(anchorAlpha & 0xff);
         mAnchor.Draw();
     }
     s32 flashAlpha = GetEffectBaseAlpha(&mLineFlash);
     if (flashAlpha != 0) {
-        reg_G3_POLYGON_ATTR = (GetEffectBasePolygonId(&mLineFlash) << 24) | 0xc0 | ((flashAlpha & 0xff) << 16);
+        reg_G3_POLYGON_ATTR =
+            POLYGON_ID(GetEffectBasePolygonId(&mLineFlash)) | POLYGON_FACES(3) | POLYGON_ALPHA(flashAlpha & 0xff);
         mLineFlash.Draw();
     }
     DrawFlashAndLine(this);
@@ -2458,14 +2460,15 @@ void SetupLineDraw(CaptureLine *line) {
         reg_G3X_DISP3DCNT = reg_G3X_DISP3DCNT & 0xcfef;
     }
     reg_G3_LIGHT_VECTOR = 0x7fc00;
-    reg_G3_COLOR = 0x7fff;
-    reg_G3_POLYGON_ATTR = 0x1f00c0;
+    reg_G3_COLOR = COLOR15_WHITE;
+    reg_G3_POLYGON_ATTR = POLYGON_ATTRIBUTES(0, 31, 3);
     type = line->mType;
     if (line->mTypeDescs[type] == 0) {
         type = LINE_TYPE_NORMAL;
     }
     texture = &line->mTextures[type];
-    reg_G3_TEXIMAGE_PARAM = 0x4c920000 | (GetVramTextureOffset(texture) >> 3);
+    reg_G3_TEXIMAGE_PARAM =
+        (TEXCOORD_SOURCE_MODEL | TEXTURE_SHAPE(3, 1, 1) | TEXTURE_WRAP(2, 0)) | (GetVramTextureOffset(texture) >> 3);
     reg_G3_TEXPLTT_BASE = GetVramPaletteOffset(texture) >> 4;
 }
 
@@ -2509,7 +2512,7 @@ void DrawLineStrip(CaptureLine *line, LinePoint *points, s32 segmentCount, s16 d
         s32 rightY;
         s32 textureCoord;
         s32 startCoord;
-        reg_G3_POLYGON_ATTR = 0x1f00c0 | (polygonId << 24);
+        reg_G3_POLYGON_ATTR = (POLYGON_ALPHA(31) | POLYGON_FACES(3)) | POLYGON_ID(polygonId);
         if (texturePosition > 0x20000) {
             texturePosition -= 0x20000;
         }

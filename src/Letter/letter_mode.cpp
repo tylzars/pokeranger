@@ -256,7 +256,7 @@ void ModeLetter::DrawMode() {
     {
         if (mLetterFrames >= LETTER_PICTURE_FRAME) {
             if (mLetterFrames < LETTER_DIM_FRAME) {
-                reg_G3_COLOR = 0x7fff;
+                reg_G3_COLOR = COLOR15_WHITE;
             } else if (mLetterFrames < LETTER_SCROLL_FRAME) {
                 s32 dimFrames = mLetterFrames - LETTER_DIM_FRAME;
                 s32 redGreen = 31 - dimFrames * 11 / 60;
@@ -266,19 +266,19 @@ void ModeLetter::DrawMode() {
                 reg_G3_COLOR = 0x2a94;
             }
             G3X_InitMtxStack();
-            reg_G3_TEXIMAGE_PARAM = 0x4e4f0000;
+            reg_G3_TEXIMAGE_PARAM = TEXCOORD_SOURCE_MODEL | TEXTURE_SHAPE(3, 4, 4) | TEXTURE_WRAP(3, 3);
             reg_G3_TEXPLTT_BASE = 0;
-            reg_G3_POLYGON_ATTR = 0x1f00c0;
+            reg_G3_POLYGON_ATTR = POLYGON_ATTRIBUTES(0, 31, 3);
             reg_G3_BEGIN_VTXS = 1;
             reg_G3_TEXCOORD = 0;
-            reg_G3_VTX_16 = 0x0955f800;
+            reg_G3_VTX_16 = PACK_HALFWORDS(-0x800, 0x955);
             reg_G3_VTX_16 = 0;
-            reg_G3_TEXCOORD = 0x800;
-            reg_G3_VTX_XY = 0x09550800;
-            reg_G3_TEXCOORD = 0x07000800;
-            reg_G3_VTX_XY = 0xf6ab0800;
-            reg_G3_TEXCOORD = 0x07000000;
-            reg_G3_VTX_XY = 0xf6abf800;
+            reg_G3_TEXCOORD = PACK_HALFWORDS(128 << 4, 0);
+            reg_G3_VTX_XY = PACK_HALFWORDS(0x800, 0x955);
+            reg_G3_TEXCOORD = PACK_HALFWORDS(128 << 4, 112 << 4);
+            reg_G3_VTX_XY = PACK_HALFWORDS(0x800, -0x955);
+            reg_G3_TEXCOORD = PACK_HALFWORDS(0, 112 << 4);
+            reg_G3_VTX_XY = PACK_HALFWORDS(-0x800, -0x955);
             reg_G3_END_VTXS = 0;
         }
         u32 frames = mLetterFrames;

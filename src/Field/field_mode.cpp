@@ -412,7 +412,7 @@ ModeFieldInit::ModeFieldInit() {
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcffd) | 2;
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcfff) | 0x10;
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
-    reg_G3_VIEWPORT = 0xbfff0000;
+    reg_G3_VIEWPORT = VIEWPORT_WHOLE_SCREEN;
     gCallQueue->QueueCallOneArg(QUEUED_CALL_SET_MAIN_BG0_PRIORITY, 2);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 1, 8, 16, 16);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 1, 12, 16, 16);
@@ -10704,7 +10704,7 @@ void EncountWipe::Draw() {
         AdvanceBillboardAnim(mMirroredBgBillboard);
     }
     mCamera.SetupView();
-    reg_G3_POLYGON_ATTR = 0x031e00c0;
+    reg_G3_POLYGON_ATTR = POLYGON_ATTRIBUTES(3, 30, 3);
     if (mCharBillboard != NULL) {
         mCharBillboard->Draw();
     }

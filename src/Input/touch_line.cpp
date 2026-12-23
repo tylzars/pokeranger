@@ -76,8 +76,8 @@ void TouchLine::Draw() {
     endDrawPos.x = end.x - 0x1000;
     endDrawPos.y = ((end.y - 0xc00) << 8) / 0x100;
     endDrawPos.z = 0;
-    reg_G3_TEXIMAGE_PARAM = 0x20000000;
-    reg_G3_POLYGON_ATTR = 0x001e00c0;
+    reg_G3_TEXIMAGE_PARAM = TEXTURE_BIT29;
+    reg_G3_POLYGON_ATTR = POLYGON_ATTRIBUTES(0, 30, 3);
     deltaX = dotX - endDrawPos.x;
     deltaY = startY - endDrawPos.y;
     lengthSquaredOrDirX = MUL_FIXED12_ROUNDED(deltaX, deltaX) + MUL_FIXED12_ROUNDED(deltaY, deltaY);

@@ -99,7 +99,7 @@ TravelTitleLoadedBillboard::TravelTitleLoadedBillboard(TravelTitleTexFormat form
 
 static inline void SetTravelTitleTexParam(TravelTitleTexFormat format, u32 texOffset, u32 sizeS, u32 sizeT, u32 field29,
                                           u32 lowWrapBits, u32 highWrapBits) {
-    reg_G3_TEXIMAGE_PARAM = (texOffset >> 3) | (format << 26) | 0x40000000 | (sizeS << 20) | (sizeT << 23) |
+    reg_G3_TEXIMAGE_PARAM = (texOffset >> 3) | (format << 26) | TEXCOORD_SOURCE_MODEL | (sizeS << 20) | (sizeT << 23) |
                             (lowWrapBits << 16) | (highWrapBits << 18) | (field29 << 29);
 }
 
@@ -184,7 +184,7 @@ ModeTravel::ModeTravel()
     SetObjParked(&mSparkObj, TRUE);
     reg_G3_SWAP_BUFFERS = 2;
     G3X_SetClearColor(0, 31, 0x7fff, 63, 0);
-    reg_G3_VIEWPORT = 0xbfff0000;
+    reg_G3_VIEWPORT = VIEWPORT_WHOLE_SCREEN;
 }
 
 ModeTravel::~ModeTravel() {
@@ -233,9 +233,9 @@ void ModeTravel::DrawMode() {
     if (mElapsedFrames != 0) {
         G3X_InitMtxStack();
         reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcfff) | 8;
-        reg_G3_COLOR = 0x7fff;
+        reg_G3_COLOR = COLOR15_WHITE;
         mPokemonA.SetTexture(0, 3, 3);
-        reg_G3_POLYGON_ATTR = 0x1f00d0;
+        reg_G3_POLYGON_ATTR = POLYGON_ATTRIBUTES(0, 31, 3) | POLYGON_MODE(1);
         reg_G3_BEGIN_VTXS = 1;
         mPokemonA.Draw(0x80000, 0x60000, 0);
         reg_G3_END_VTXS = 0;
@@ -304,8 +304,8 @@ void ModeTravel::DrawMode() {
                 alpha = 30;
             }
             if (alpha != 0) {
-                u32 alphaBits = alpha << 16;
-                u32 polygonAttr = alphaBits | 0x210000c0;
+                u32 alphaBits = POLYGON_ALPHA(alpha);
+                u32 polygonAttr = alphaBits | (POLYGON_ID(33) | POLYGON_FACES(3));
                 reg_G3_POLYGON_ATTR = polygonAttr;
                 mRangerLogo.SetTexture(1, 3, 3);
                 reg_G3_BEGIN_VTXS = 1;
@@ -317,7 +317,7 @@ void ModeTravel::DrawMode() {
                 mRangerLogoBack.Draw(0x89000, 0x42000, -9);
                 reg_G3_END_VTXS = 0;
                 mShine.SetTexture(0, 1, 1);
-                reg_G3_POLYGON_ATTR = alphaBits | 0x40c0;
+                reg_G3_POLYGON_ATTR = alphaBits | (POLYGON_BIT14 | POLYGON_FACES(3));
                 // The shine sweeps from side to side, in one step out of every sixteen.
                 if (((logoFrames - 80) / 40) % 16 == 0) {
                     reg_G3_BEGIN_VTXS = 1;
@@ -325,13 +325,13 @@ void ModeTravel::DrawMode() {
                     shineX = ((logoFrames % 40) * 9000) / 40 - 4500;
                     reg_G3_TEXCOORD = 0;
                     reg_G3_VTX_16 = PACK_LOW_HALFWORD_S16(shineX - 0x52c);
-                    reg_G3_VTX_16 = 0xfff6;
-                    reg_G3_TEXCOORD = 0x200;
+                    reg_G3_VTX_16 = PACK_LOW_HALFWORD_S16(-0xa);
+                    reg_G3_TEXCOORD = PACK_HALFWORDS(32 << 4, 0);
                     reg_G3_VTX_XY = PACK_LOW_HALFWORD_S16(shineX + 0x2d4);
-                    reg_G3_TEXCOORD = 0x00800200;
-                    reg_G3_VTX_XY = PACK_LOW_HALFWORD_S16(shineX + 0x52c) | 0x3e800000;
-                    reg_G3_TEXCOORD = 0x800000;
-                    reg_G3_VTX_XY = PACK_LOW_HALFWORD_S16(shineX - 0x2d4) | 0x3e800000;
+                    reg_G3_TEXCOORD = PACK_HALFWORDS(32 << 4, 8 << 4);
+                    reg_G3_VTX_XY = PACK_LOW_HALFWORD_S16(shineX + 0x52c) | PACK_HIGH_HALFWORD_S16(0x3e80);
+                    reg_G3_TEXCOORD = PACK_HALFWORDS(0, 8 << 4);
+                    reg_G3_VTX_XY = PACK_LOW_HALFWORD_S16(shineX - 0x2d4) | PACK_HIGH_HALFWORD_S16(0x3e80);
                     reg_G3_END_VTXS = 0;
                 }
             }

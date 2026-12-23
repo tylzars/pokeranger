@@ -56,7 +56,7 @@ ModeDictionaryInit::ModeDictionaryInit() {
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcffd) | 2;
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcfff) | 0x10;
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
-    reg_G3_VIEWPORT = 0xbfff0000;
+    reg_G3_VIEWPORT = VIEWPORT_WHOLE_SCREEN;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 3;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 8;
     reg_G2_BG1OFS = 0;

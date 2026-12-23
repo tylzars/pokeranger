@@ -229,7 +229,7 @@ void DrawSegmentChain(SegmentChain *chain) {
     u32 hidden;
     s32 enabled = (chain->mFlags & SEGMENT_CHAIN_ENABLED) != 0;
     if (enabled) {
-        reg_G3_POLYGON_ATTR = 0x101e00c0;
+        reg_G3_POLYGON_ATTR = POLYGON_ATTRIBUTES(16, 30, 3);
         reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcfff) | 8;
         Vec3 lastPosition = *chain->mOwner->GetPosition();
         color = GetBillboardColor(*chain->mOwner);

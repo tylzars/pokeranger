@@ -256,9 +256,9 @@ void CommuCharCtrl::CommuChar::Update() {
 }
 
 void CommuCharCtrl::CommuChar::DrawWithMaterial() {
-    reg_G3_DIF_AMB = 0x7fffffff;
-    reg_G3_SPE_EMI = 0x7fff;
-    reg_G3_POLYGON_ATTR = 0x151e00c0;
+    reg_G3_DIF_AMB = PACK_HALFWORDS(0x8000 | COLOR15_WHITE, COLOR15_WHITE);
+    reg_G3_SPE_EMI = PACK_HALFWORDS(COLOR15_WHITE, 0);
+    reg_G3_POLYGON_ATTR = POLYGON_ATTRIBUTES(21, 30, 3);
     DrawOrAddZSort(*this, -GetPosition()->y, 3);
 }
 
@@ -746,9 +746,9 @@ void CommuMachineCtrl::CommuMachine::Update() {
 }
 
 void CommuMachineCtrl::CommuMachine::DrawWithMaterial() {
-    reg_G3_DIF_AMB = 0x7fffffff;
-    reg_G3_SPE_EMI = 0x7fff;
-    reg_G3_POLYGON_ATTR = 0x151e00c0;
+    reg_G3_DIF_AMB = PACK_HALFWORDS(0x8000 | COLOR15_WHITE, COLOR15_WHITE);
+    reg_G3_SPE_EMI = PACK_HALFWORDS(COLOR15_WHITE, 0);
+    reg_G3_POLYGON_ATTR = POLYGON_ATTRIBUTES(21, 30, 3);
     Draw();
 }
 
@@ -1600,7 +1600,7 @@ ModeCommuInit::ModeCommuInit() {
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcffd) | 2;
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcfff) | 0x10;
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
-    reg_G3_VIEWPORT = 0xbfff0000;
+    reg_G3_VIEWPORT = VIEWPORT_WHOLE_SCREEN;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 2;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x8008;
     reg_G2_BG1OFS = 0;

@@ -27,8 +27,9 @@ extern "C" void DrawPokemonDisc(Pokemon *pokemon) {
         reg_G3_MTX_TRANS = position->x;
         reg_G3_MTX_TRANS = discY;
         reg_G3_MTX_TRANS = posZ;
-        reg_G3_TEXIMAGE_PARAM = 0x20000000;
-        reg_G3_POLYGON_ATTR = 0x120000c0 | ((gDiscAlphaCycle[pokemon->mUpdateFrames & 15] * 2 + 4) << 16);
+        reg_G3_TEXIMAGE_PARAM = TEXTURE_BIT29;
+        reg_G3_POLYGON_ATTR =
+            (POLYGON_ID(18) | POLYGON_FACES(3)) | POLYGON_ALPHA(gDiscAlphaCycle[pokemon->mUpdateFrames & 15] * 2 + 4);
         radius = (pokemon->mRecord->mDrawParams->mRingRadius << 9) * pokemon->mRingScale >> 12;
         angle = 0;
         if (pokemon->IsCaptured() != FALSE) {
@@ -42,7 +43,7 @@ extern "C" void DrawPokemonDisc(Pokemon *pokemon) {
         negRadius = -radius;
         // Each slice is a triangle shading from a white center to the rim color.
         for (segment = 0; segment < 32; segment++) {
-            reg_G3_COLOR = 0x7fff;
+            reg_G3_COLOR = COLOR15_WHITE;
             tableIndex = ((angle & 0xffff) >> 4) * 2;
             reg_G3_VTX_16 = 0;
             reg_G3_VTX_16 = 0;

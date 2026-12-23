@@ -34,7 +34,7 @@ extern "C" void DrawShadowQuad(Shadow *shadow) {
     }
     // Alpha and texture are only written again when they differ from the last shadow's.
     if (gLastShadowAlpha != alpha) {
-        reg_G3_POLYGON_ATTR = 0x130000c0 | (alpha << 16);
+        reg_G3_POLYGON_ATTR = (POLYGON_ID(19) | POLYGON_FACES(3)) | POLYGON_ALPHA(alpha);
         gLastShadowAlpha = shadow->mAlpha;
     }
     if (gLastShadowTexture != shadow->mTextureAddress) {

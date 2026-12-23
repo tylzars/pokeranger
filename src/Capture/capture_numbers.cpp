@@ -12,7 +12,7 @@ inline Billboard::Billboard() {
 }
 
 void DrawNumberBillboard(Billboard *billboard) {
-    reg_G3_POLYGON_ATTR = 0x151e00c0;
+    reg_G3_POLYGON_ATTR = POLYGON_ATTRIBUTES(21, 30, 3);
     billboard->Draw();
 }
 
@@ -448,7 +448,7 @@ void AdvanceCaptureNumberColor(CaptureNumberMgr *mgr, CaptureNumber *number) {
     flashTimer = number->mFlashTimer;
     if (flashTimer != 0) {
         if (flashTimer < 5) {
-            color = 0x7fff;
+            color = COLOR15_WHITE;
         }
         number->mFlashTimer = flashTimer - 1;
     }

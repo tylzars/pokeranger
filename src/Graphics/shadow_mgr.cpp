@@ -111,8 +111,8 @@ void LoadShadowTextures(ShadowMgr *mgr) {
 }
 
 void SetupShadowDraw(ShadowMgr *mgr) {
-    reg_G3_DIF_AMB = 0x7fffffff;
-    reg_G3_SPE_EMI = 0x7fff;
+    reg_G3_DIF_AMB = PACK_HALFWORDS(0x8000 | COLOR15_WHITE, COLOR15_WHITE);
+    reg_G3_SPE_EMI = PACK_HALFWORDS(COLOR15_WHITE, 0);
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 8;
     gLastShadowAlpha = 0xffff;
     gLastShadowTexture = 0xffff;

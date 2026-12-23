@@ -696,7 +696,7 @@ void Map::DrawWhiteDimPolygon() {
         }
     }
     if (alpha > 0) {
-        reg_G3_VIEWPORT = 0xbfff0000;
+        reg_G3_VIEWPORT = VIEWPORT_WHOLE_SCREEN;
         reg_G3_MTX_MODE = 0;
         reg_G3_MTX_IDENTITY = 0;
         reg_G3_MTX_STORE = 0;
@@ -704,14 +704,14 @@ void Map::DrawWhiteDimPolygon() {
         reg_G3_MTX_MODE = 2;
         reg_G3_MTX_IDENTITY = 0;
         reg_G3_COLOR = color;
-        reg_G3_POLYGON_ATTR = 0x010000c0 | (alpha << 16);
-        reg_G3_TEXIMAGE_PARAM = 0x20000000;
+        reg_G3_POLYGON_ATTR = (POLYGON_ID(1) | POLYGON_FACES(3)) | POLYGON_ALPHA(alpha);
+        reg_G3_TEXIMAGE_PARAM = TEXTURE_BIT29;
         reg_G3_BEGIN_VTXS = 1;
-        reg_G3_VTX_16 = 0x1000f000;
+        reg_G3_VTX_16 = PACK_HALFWORDS(-0x1000, 0x1000);
         reg_G3_VTX_16 = 0;
-        reg_G3_VTX_XY = 0x10001000;
-        reg_G3_VTX_XY = 0xf0001000;
-        reg_G3_VTX_XY = 0xf000f000;
+        reg_G3_VTX_XY = PACK_HALFWORDS(0x1000, 0x1000);
+        reg_G3_VTX_XY = PACK_HALFWORDS(0x1000, -0x1000);
+        reg_G3_VTX_XY = PACK_HALFWORDS(-0x1000, -0x1000);
         reg_G3_END_VTXS = 0;
     }
 }
@@ -720,9 +720,9 @@ void Map::DrawWhiteDimPolygon() {
 BOOL Map::DrawCoverPolygon() {
     s32 alpha = mColorFades[4].mAlpha;
     if (alpha > 0) {
-        u32 polygonAttr = 0x160000c0 | (alpha << 16);
+        u32 polygonAttr = (POLYGON_ID(22) | POLYGON_FACES(3)) | POLYGON_ALPHA(alpha);
         u16 color = mColorFades[4].mColor;
-        reg_G3_VIEWPORT = 0xbfff0000;
+        reg_G3_VIEWPORT = VIEWPORT_WHOLE_SCREEN;
         reg_G3_MTX_MODE = 0;
         reg_G3_MTX_IDENTITY = 0;
         reg_G3_MTX_STORE = 0;
@@ -731,13 +731,13 @@ BOOL Map::DrawCoverPolygon() {
         reg_G3_MTX_IDENTITY = 0;
         reg_G3_COLOR = color;
         reg_G3_POLYGON_ATTR = polygonAttr;
-        reg_G3_TEXIMAGE_PARAM = 0x20000000;
+        reg_G3_TEXIMAGE_PARAM = TEXTURE_BIT29;
         reg_G3_BEGIN_VTXS = 1;
-        reg_G3_VTX_16 = 0x1000f000;
-        reg_G3_VTX_16 = 0xf00a;
-        reg_G3_VTX_XY = 0x10001000;
-        reg_G3_VTX_XY = 0xf0001000;
-        reg_G3_VTX_XY = 0xf000f000;
+        reg_G3_VTX_16 = PACK_HALFWORDS(-0x1000, 0x1000);
+        reg_G3_VTX_16 = PACK_LOW_HALFWORD_S16(-0xff6);
+        reg_G3_VTX_XY = PACK_HALFWORDS(0x1000, 0x1000);
+        reg_G3_VTX_XY = PACK_HALFWORDS(0x1000, -0x1000);
+        reg_G3_VTX_XY = PACK_HALFWORDS(-0x1000, -0x1000);
         reg_G3_END_VTXS = 0;
         return TRUE;
     }
@@ -1218,7 +1218,7 @@ void SetMapDarkTint(Map *map, BOOL enabled, s32 frames, s32 color) {
         if (enabled != 0) {
             color = 0x2d08;
         } else {
-            color = 0x7fff;
+            color = COLOR15_WHITE;
         }
     }
     StartColorFade(&map->mColorFades[0], color, 31, frames);
@@ -1236,7 +1236,7 @@ void SetMapGrayTint(Map *map, BOOL enabled, s32 frames, s32 color) {
         if (enabled != 0) {
             color = 0x5210;
         } else {
-            color = 0x7fff;
+            color = COLOR15_WHITE;
         }
     }
     StartColorFade(&map->mColorFades[1], color, 31, frames);
@@ -4164,7 +4164,7 @@ void UpdateDamageFlash(MapSnatch *mapSnatch) {
     }
     if (mapSnatch->mDamageEffectLevel != 0) {
         if (mapSnatch->mDamageFlashFrames < 4) {
-            reg_G3_VIEWPORT = 0xbfff0000;
+            reg_G3_VIEWPORT = VIEWPORT_WHOLE_SCREEN;
             reg_G3_MTX_MODE = 0;
             reg_G3_MTX_IDENTITY = 0;
             reg_G3_MTX_STORE = 0;
@@ -4172,14 +4172,14 @@ void UpdateDamageFlash(MapSnatch *mapSnatch) {
             reg_G3_MTX_MODE = 2;
             reg_G3_MTX_IDENTITY = 0;
             reg_G3_COLOR = 0x318c;
-            reg_G3_TEXIMAGE_PARAM = 0x20000000;
-            reg_G3_POLYGON_ATTR = 0x001f00c0;
+            reg_G3_TEXIMAGE_PARAM = TEXTURE_BIT29;
+            reg_G3_POLYGON_ATTR = POLYGON_ATTRIBUTES(0, 31, 3);
             reg_G3_BEGIN_VTXS = 1;
-            reg_G3_VTX_16 = 0xf000f000;
+            reg_G3_VTX_16 = PACK_HALFWORDS(-0x1000, -0x1000);
             reg_G3_VTX_16 = 0;
-            reg_G3_VTX_XY = 0xf0001000;
-            reg_G3_VTX_XY = 0x10001000;
-            reg_G3_VTX_XY = 0x1000f000;
+            reg_G3_VTX_XY = PACK_HALFWORDS(0x1000, -0x1000);
+            reg_G3_VTX_XY = PACK_HALFWORDS(0x1000, 0x1000);
+            reg_G3_VTX_XY = PACK_HALFWORDS(-0x1000, 0x1000);
             reg_G3_END_VTXS = 0;
             gModeMgr->SetMainVisiblePlanes(1);
         }

@@ -142,13 +142,13 @@ void DrawStaffrollEndPicture(u32 entryIndex) {
     G3X_InitMtxStack();
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcfff) | 8;
     reg_G3_COLOR = 0;
-    reg_G3_POLYGON_ATTR = 0x001f00c0;
-    reg_G3_TEXIMAGE_PARAM = 0x01d00000;
+    reg_G3_POLYGON_ATTR = POLYGON_ATTRIBUTES(0, 31, 3);
+    reg_G3_TEXIMAGE_PARAM = TEXTURE_SHAPE(0, 5, 3);
     DrawStaffrollQuad(0, 0, -1, 0x100, 0xc0);
-    reg_G3_COLOR = 0x7fff;
-    reg_G3_TEXIMAGE_PARAM = 0x51d02000;
+    reg_G3_COLOR = COLOR15_WHITE;
+    reg_G3_TEXIMAGE_PARAM = TEXCOORD_SOURCE_MODEL | TEXTURE_SHAPE(4, 5, 3) | (0x10000 >> 3);
     reg_G3_TEXPLTT_BASE = 0x100;
-    reg_G3_POLYGON_ATTR = 0x001f00c0;
+    reg_G3_POLYGON_ATTR = POLYGON_ATTRIBUTES(0, 31, 3);
     DrawStaffrollQuad(0, 0, -1, 0xa0, 0x38);
 }
 
@@ -156,10 +156,10 @@ void DrawStaffrollKoma(s32 x, s32 y, s32 alpha, u32 frame) {
     u32 texOffset;
     if (alpha != 0) {
         texOffset = (((frame >> 2) & 3) << 9) + 0x14000;
-        reg_G3_TEXIMAGE_PARAM = (texOffset >> 3) | 0x6d200000;
+        reg_G3_TEXIMAGE_PARAM = (texOffset >> 3) | (TEXCOORD_SOURCE_MODEL | TEXTURE_BIT29 | TEXTURE_SHAPE(3, 2, 2));
         reg_G3_TEXPLTT_BASE = 0x120;
-        reg_G3_POLYGON_ATTR = (alpha << 16) | 0x010000c0;
-        reg_G3_COLOR = 0x7fff;
+        reg_G3_POLYGON_ATTR = POLYGON_ALPHA(alpha) | (POLYGON_ID(1) | POLYGON_FACES(3));
+        reg_G3_COLOR = COLOR15_WHITE;
         DrawStaffrollQuad(x - 80, y + 20, -2, 32, 32);
     }
 }
@@ -875,7 +875,7 @@ ModeStaffroll::ModeStaffroll() : mStaffrollFrames(0), mStaffrollEnd(0) {
     G2x_SetBlendBrightnessExt_(&reg_G2_BLDCNT, 1, 2, 25, 10, 0);
     reg_G3_SWAP_BUFFERS = 2;
     G3X_SetClearColor(0, 0, 0x7fff, 0, 0);
-    reg_G3_VIEWPORT = 0xbfff0000;
+    reg_G3_VIEWPORT = VIEWPORT_WHOLE_SCREEN;
     {
         StaffrollEnd *end = new StaffrollEnd;
         if (end != NULL) {
@@ -980,31 +980,31 @@ void ModeStaffroll::DrawMode() {
         G3X_InitMtxStack();
         reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcfff) | 8;
         reg_G3_COLOR = 0;
-        reg_G3_TEXIMAGE_PARAM = 0x7ad00000;
+        reg_G3_TEXIMAGE_PARAM = TEXCOORD_SOURCE_MODEL | TEXTURE_BIT29 | TEXTURE_SHAPE(6, 5, 5);
         reg_G3_TEXPLTT_BASE = 0;
-        reg_G3_POLYGON_ATTR = 0x001f00c0;
+        reg_G3_POLYGON_ATTR = POLYGON_ATTRIBUTES(0, 31, 3);
         reg_G3_BEGIN_VTXS = 1;
         reg_G3_TEXCOORD = 0;
-        reg_G3_VTX_16 = 0x1000f000;
+        reg_G3_VTX_16 = PACK_HALFWORDS(-0x1000, 0x1000);
         reg_G3_VTX_16 = 0;
-        reg_G3_TEXCOORD = 0x1000;
-        reg_G3_VTX_XY = 0x10001000;
-        reg_G3_TEXCOORD = 0x0c001000;
-        reg_G3_VTX_XY = 0xf0001000;
-        reg_G3_TEXCOORD = 0x0c000000;
-        reg_G3_VTX_XY = 0xf000f000;
+        reg_G3_TEXCOORD = PACK_HALFWORDS(256 << 4, 0);
+        reg_G3_VTX_XY = PACK_HALFWORDS(0x1000, 0x1000);
+        reg_G3_TEXCOORD = PACK_HALFWORDS(256 << 4, 192 << 4);
+        reg_G3_VTX_XY = PACK_HALFWORDS(0x1000, -0x1000);
+        reg_G3_TEXCOORD = PACK_HALFWORDS(0, 192 << 4);
+        reg_G3_VTX_XY = PACK_HALFWORDS(-0x1000, -0x1000);
         reg_G3_END_VTXS = 0;
         // A black quad over the picture fades it in and out at the ends of its turn.
         alpha = (mStaffrollFrames - STAFFROLL_BACK_FRAME) % STAFFROLL_BACK_FRAME_COUNT;
         alpha = alpha > 0x1bd ? ((alpha - 0x1bd) * 31) / 30 : (alpha >= 30 ? 0 : 31 - (alpha * 31) / 30);
-        reg_G3_TEXIMAGE_PARAM = 0x20000000;
-        reg_G3_POLYGON_ATTR = 0x010000c0 | (alpha << 16);
+        reg_G3_TEXIMAGE_PARAM = TEXTURE_BIT29;
+        reg_G3_POLYGON_ATTR = (POLYGON_ID(1) | POLYGON_FACES(3)) | POLYGON_ALPHA(alpha);
         reg_G3_BEGIN_VTXS = 1;
-        reg_G3_VTX_16 = 0x1000f000;
+        reg_G3_VTX_16 = PACK_HALFWORDS(-0x1000, 0x1000);
         reg_G3_VTX_16 = 0;
-        reg_G3_VTX_XY = 0x10001000;
-        reg_G3_VTX_XY = 0xf0001000;
-        reg_G3_VTX_XY = 0xf000f000;
+        reg_G3_VTX_XY = PACK_HALFWORDS(0x1000, 0x1000);
+        reg_G3_VTX_XY = PACK_HALFWORDS(0x1000, -0x1000);
+        reg_G3_VTX_XY = PACK_HALFWORDS(-0x1000, -0x1000);
         reg_G3_END_VTXS = 0;
     }
     if (mStaffrollFrames >= STAFFROLL_BACK_FRAME && mStaffrollFrames < STAFFROLL_END_FRAME) {

@@ -263,14 +263,14 @@ FactoryBase *ModeSaveComplete::UpdateMode() {
 }
 
 void ModeSaveComplete::DrawMode() {
-    reg_G3_POLYGON_ATTR = 0x1f00c0;
+    reg_G3_POLYGON_ATTR = POLYGON_ATTRIBUTES(0, 31, 3);
     reg_G3_COLOR = 0;
     reg_G3_BEGIN_VTXS = 1;
-    reg_G3_VTX_16 = 0xf000f000;
+    reg_G3_VTX_16 = PACK_HALFWORDS(-0x1000, -0x1000);
     reg_G3_VTX_16 = 0;
-    reg_G3_VTX_XY = 0xf0001000;
-    reg_G3_VTX_XY = 0x10001000;
-    reg_G3_VTX_XY = 0x1000f000;
+    reg_G3_VTX_XY = PACK_HALFWORDS(0x1000, -0x1000);
+    reg_G3_VTX_XY = PACK_HALFWORDS(0x1000, 0x1000);
+    reg_G3_VTX_XY = PACK_HALFWORDS(-0x1000, 0x1000);
     reg_G3_END_VTXS = 0;
 }
 

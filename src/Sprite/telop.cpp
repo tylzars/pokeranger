@@ -179,7 +179,7 @@ void Telop::Draw() {
         s32 alpha = mAlpha >> 12;
         if (alpha != 0) {
             mCamera.SetupView();
-            reg_G3_POLYGON_ATTR = (alpha << 16) | 0x030000c0;
+            reg_G3_POLYGON_ATTR = POLYGON_ALPHA(alpha) | (POLYGON_ID(3) | POLYGON_FACES(3));
             reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcfff) | 8;
             mBillboard.Draw();
             if (mSecondBillboardVisible != 0) {

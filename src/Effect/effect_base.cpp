@@ -72,13 +72,13 @@ void AdvanceEffectBase(EffectBase *effect) {
 }
 
 static inline void SetEffectPolygonAttr(EnumInt polygonId, EnumInt alpha) {
-    reg_G3_POLYGON_ATTR = (polygonId << 24) | 0xc0 | (alpha << 16);
+    reg_G3_POLYGON_ATTR = POLYGON_ID(polygonId) | POLYGON_FACES(3) | POLYGON_ALPHA(alpha);
 }
 
 void DrawEffectBase(EffectBase *effect) {
     if (effect->mAlpha != 0) {
-        reg_G3_DIF_AMB = 0x7fffffff;
-        reg_G3_SPE_EMI = 0x7fff;
+        reg_G3_DIF_AMB = PACK_HALFWORDS(0x8000 | COLOR15_WHITE, COLOR15_WHITE);
+        reg_G3_SPE_EMI = PACK_HALFWORDS(COLOR15_WHITE, 0);
         SetEffectPolygonAttr((EnumInt) effect->mPolygonId, (EnumInt) effect->mAlpha);
         reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 8;
         effect->Draw();

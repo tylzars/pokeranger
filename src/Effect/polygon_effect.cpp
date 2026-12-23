@@ -300,16 +300,16 @@ void UpdatePolygonEffect(PolygonEffect *effect) {
 
 void DrawWhiteQuadEffect(void) {
     reg_G3_TEXIMAGE_PARAM = 0;
-    reg_G3_DIF_AMB = 0x7fffffff;
-    reg_G3_SPE_EMI = 0x7fff7fff;
-    reg_G3_POLYGON_ATTR = 0x141e00c0;
-    reg_G3_COLOR = 0x7fff;
+    reg_G3_DIF_AMB = PACK_HALFWORDS(0x8000 | COLOR15_WHITE, COLOR15_WHITE);
+    reg_G3_SPE_EMI = PACK_HALFWORDS(COLOR15_WHITE, COLOR15_WHITE);
+    reg_G3_POLYGON_ATTR = POLYGON_ATTRIBUTES(20, 30, 3);
+    reg_G3_COLOR = COLOR15_WHITE;
     reg_G3_BEGIN_VTXS = 1;
     reg_G3_VTX_16 = 0;
     reg_G3_VTX_16 = 0;
-    reg_G3_VTX_XY = 0x7d000000;
-    reg_G3_VTX_XY = 0x7d007d00;
-    reg_G3_VTX_XY = 0x7d00;
+    reg_G3_VTX_XY = PACK_HALFWORDS(0, 0x7d00);
+    reg_G3_VTX_XY = PACK_HALFWORDS(0x7d00, 0x7d00);
+    reg_G3_VTX_XY = PACK_HALFWORDS(0x7d00, 0);
     reg_G3_END_VTXS = 0;
 }
 
@@ -332,9 +332,9 @@ void DrawCurveBeamEffect(PolygonEffect *effect) {
     s32 vtxZ;
 
     FindOrLoadEffectTexture(gPolygonEffectMgr, 0, &texAddress, &plttAddress);
-    reg_G3_TEXIMAGE_PARAM = 0x0c0f0000 | (texAddress >> 3);
+    reg_G3_TEXIMAGE_PARAM = (TEXTURE_SHAPE(3, 0, 0) | TEXTURE_WRAP(3, 3)) | (texAddress >> 3);
     reg_G3_TEXPLTT_BASE = plttAddress >> 4;
-    reg_G3_POLYGON_ATTR = 0x141e00d0;
+    reg_G3_POLYGON_ATTR = POLYGON_ATTRIBUTES(20, 30, 3) | POLYGON_MODE(1);
     params = &effect->mCurveBeamParams;
     deltaY = params->mEnd.y;
     deltaZ = params->mEnd.z - params->mStart.z;
@@ -381,7 +381,7 @@ void DrawCurveBeamEffect(PolygonEffect *effect) {
         vtxX = (u16) (point.x - side.x << 14 >> 16);
         reg_G3_VTX_16 = vtxX;
         reg_G3_VTX_16 = (u16) vtxZ;
-        reg_G3_TEXCOORD = 0x00800100;
+        reg_G3_TEXCOORD = PACK_HALFWORDS(16 << 4, 8 << 4);
         vtxZ = point.z + side.z << 14 >> 16;
         vtxX = point.x + side.x << 14 >> 16;
         reg_G3_VTX_16 = (u16) vtxX;
@@ -416,7 +416,7 @@ void DrawParticleEffect(PolygonEffect *effect) {
     u32 blue;
 
     reg_G3_TEXIMAGE_PARAM = 0;
-    reg_G3_POLYGON_ATTR = 0x141e00d0;
+    reg_G3_POLYGON_ATTR = POLYGON_ATTRIBUTES(20, 30, 3) | POLYGON_MODE(1);
     params = &effect->mParticleParams;
     cosTilt2 = COS_OF_ANGLE(params->mSecondTiltAngle);
     sinTilt1 = SIN_OF_ANGLE(params->mFirstTiltAngle);
@@ -581,8 +581,8 @@ void DrawJaggedBeamEffect(PolygonEffect *effect) {
     }
     FindOrLoadEffectTexture(effects, textureIndex, &texAddress, &plttAddress);
 
-    reg_G3_TEXIMAGE_PARAM =
-        (texAddress >> 3) | 0xc000000 | (lowField << 20) | (midField << 23) | 0xb0000 | (highField << 29);
+    reg_G3_TEXIMAGE_PARAM = (texAddress >> 3) | TEXTURE_SHAPE(3, 0, 0) | (lowField << 20) | (midField << 23) |
+                            TEXTURE_WRAP(3, 2) | (highField << 29);
     if (params->mFlashing == 0) {
         reg_G3_TEXPLTT_BASE = plttAddress >> 4;
     } else if (params->mTextureKind == 1) {
@@ -590,9 +590,9 @@ void DrawJaggedBeamEffect(PolygonEffect *effect) {
     } else {
         reg_G3_TEXPLTT_BASE = GetFlashPlttAddress(effects, 0) >> 4;
     }
-    reg_G3_DIF_AMB = 0x7fffffff;
-    reg_G3_SPE_EMI = 0x7fff;
-    reg_G3_POLYGON_ATTR = 0x140000c0 | (params->mAlpha << 16);
+    reg_G3_DIF_AMB = PACK_HALFWORDS(0x8000 | COLOR15_WHITE, COLOR15_WHITE);
+    reg_G3_SPE_EMI = PACK_HALFWORDS(COLOR15_WHITE, 0);
+    reg_G3_POLYGON_ATTR = (POLYGON_ID(20) | POLYGON_FACES(3)) | POLYGON_ALPHA(params->mAlpha);
 
     s32 texS;
     s16 width;

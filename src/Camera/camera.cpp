@@ -18,7 +18,7 @@ BOOL HSN::Camera::SetupView() {
     Vec3 eye = {0, 0, 0};
     Vec3 target = gCameraDefaultTarget;
     Vec3 upVector = gCameraDefaultUp;
-    reg_G3_VIEWPORT = 0xbfff0000;
+    reg_G3_VIEWPORT = VIEWPORT_WHOLE_SCREEN;
     reg_G3_MTX_MODE = 0;
     LoadOrWriteMatrix44(0xddb, 0xddb, 1, 0x1000, 0x190000, 0x1000, 1, 0);
     G3i_LookAt_(&eye, &upVector, &target, 1, NULL);
@@ -41,7 +41,7 @@ HSN::CameraStd::CameraStd() {
 }
 
 BOOL HSN::CameraStd::SetupView() {
-    reg_G3_VIEWPORT = 0xbfff0000;
+    reg_G3_VIEWPORT = VIEWPORT_WHOLE_SCREEN;
     switch (mProjectionMode) {
         case CAMERA_PROJECTION_PERSPECTIVE:
             LoadOrWriteMatrix44(mFovSinOrLeft, mFovCosOrRight, mAspectOrTop, mNear, mFar, 0x1000, 1, 0);

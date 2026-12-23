@@ -219,7 +219,7 @@ void TitleBillboard::DrawScaled(s32 x, s32 y, s32 z, s32 scale) {
 
 static inline void SetTitleTexParam(TitleTexFormat format, s32 sizeS, s32 sizeT, u32 texOffset, u32 params) {
     reg_G3_TEXIMAGE_PARAM =
-        ((sizeT << 23) | ((sizeS << 20) | ((texOffset >> 3) | (format << 26) | 0x40000000))) | params;
+        ((sizeT << 23) | ((sizeS << 20) | ((texOffset >> 3) | (format << 26) | TEXCOORD_SOURCE_MODEL))) | params;
 }
 
 static inline void SetTitleBillboardTexture(TitleBillboard *billboard, u32 params) {
@@ -290,8 +290,8 @@ void TitleIntro::Draw(s32 frame) {
     Vec3 position;
     G3X_InitMtxStack();
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcfff) | 8;
-    SetTitleBillboardTexture(&mStarC, 0x200f0000);
-    reg_G3_POLYGON_ATTR = 0x021f00c0;
+    SetTitleBillboardTexture(&mStarC, TEXTURE_BIT29 | TEXTURE_WRAP(3, 3));
+    reg_G3_POLYGON_ATTR = POLYGON_ATTRIBUTES(2, 31, 3);
     burstClock = (frame + 300) * (frame + 300) * (frame + 300) / 0x493e0;
     first = (burstClock - 250) / 50;
     star = Max(first, gFirstStarMin);
@@ -323,7 +323,7 @@ void TitleIntro::Draw(s32 frame) {
         DrawStar(kind, position.x, position.y, position.z / 32, value);
     }
     G3X_InitMtxStack();
-    reg_G3_POLYGON_ATTR = 0x031f00c0;
+    reg_G3_POLYGON_ATTR = POLYGON_ATTRIBUTES(3, 31, 3);
     scale = (u32) (frame << 12) / TITLE_INTRO_FRAMES;
     scale = FIXED12_UNIT - scale;
     work = FX_Sqrt(FX_Sqrt(FX_Sqrt(FX_Sqrt(scale))));
@@ -331,7 +331,7 @@ void TitleIntro::Draw(s32 frame) {
     if (scale > 0) {
         scale = InvertFixed(scale);
     }
-    SetTitleBillboardTexture(&mPokemonD, 0x200f0000);
+    SetTitleBillboardTexture(&mPokemonD, TEXTURE_BIT29 | TEXTURE_WRAP(3, 3));
     scale = Min(gIntroScaleMax, scale);
     zoom = scale - FIXED12_UNIT;
     reg_G3_MTX_SCALE = zoom / 4;
@@ -376,23 +376,23 @@ void Back::Draw(s32 frame) {
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcfff) | 8;
     reg_G3_COLOR = COLOR15_WHITE;
     DrawScenery(frame);
-    SetTitleBillboardTexture(&mCopyright, 0x200f0000);
-    reg_G3_POLYGON_ATTR = 0x001f00c0;
+    SetTitleBillboardTexture(&mCopyright, TEXTURE_BIT29 | TEXTURE_WRAP(3, 3));
+    reg_G3_POLYGON_ATTR = POLYGON_ATTRIBUTES(0, 31, 3);
     reg_G3_BEGIN_VTXS = 1;
     mCopyright.Draw(TITLE_CENTER_X, 0xb0000, -10);
     reg_G3_END_VTXS = 0;
-    reg_G3_POLYGON_ATTR = 0x211f00c0;
-    SetTitleBillboardTexture(&mRangerLogoBack, 0x200f0000);
+    reg_G3_POLYGON_ATTR = POLYGON_ATTRIBUTES(33, 31, 3);
+    SetTitleBillboardTexture(&mRangerLogoBack, TEXTURE_BIT29 | TEXTURE_WRAP(3, 3));
     reg_G3_BEGIN_VTXS = 1;
     mRangerLogoBack.Draw(0x89000, 0x42000, -9);
     reg_G3_END_VTXS = 0;
-    reg_G3_POLYGON_ATTR = 0x211f00c0;
-    SetTitleBillboardTexture(&mRangerLogo, 0x200f0000);
+    reg_G3_POLYGON_ATTR = POLYGON_ATTRIBUTES(33, 31, 3);
+    SetTitleBillboardTexture(&mRangerLogo, TEXTURE_BIT29 | TEXTURE_WRAP(3, 3));
     reg_G3_BEGIN_VTXS = 1;
     mRangerLogo.Draw(0x92000, 0x44000, -10);
     reg_G3_END_VTXS = 0;
-    SetTitleBillboardTexture(&mShine, 0x00050000);
-    reg_G3_POLYGON_ATTR = 0x211f40c0;
+    SetTitleBillboardTexture(&mShine, TEXTURE_WRAP(1, 1));
+    reg_G3_POLYGON_ATTR = POLYGON_ATTRIBUTES(33, 31, 3) | POLYGON_BIT14;
     u32 shineFrames = frame - 0x1c2;
     if (((shineFrames / 40) & 15) == 0) {
         reg_G3_BEGIN_VTXS = 1;
@@ -400,13 +400,13 @@ void Back::Draw(s32 frame) {
         s32 offsetX = travel / 40 - 0x1194;
         reg_G3_TEXCOORD = 0;
         reg_G3_VTX_16 = PACK_LOW_HALFWORD_S16(offsetX - 0x52c);
-        reg_G3_VTX_16 = 0xfff6;
-        reg_G3_TEXCOORD = 0x200;
+        reg_G3_VTX_16 = PACK_LOW_HALFWORD_S16(-0xa);
+        reg_G3_TEXCOORD = PACK_HALFWORDS(32 << 4, 0);
         reg_G3_VTX_XY = PACK_LOW_HALFWORD_S16(offsetX + 0x2d4);
-        reg_G3_TEXCOORD = 0x800200;
-        reg_G3_VTX_XY = PACK_LOW_HALFWORD_S16(offsetX + 0x52c) | 0x3e800000;
-        reg_G3_TEXCOORD = 0x800000;
-        reg_G3_VTX_XY = PACK_LOW_HALFWORD_S16(offsetX - 0x2d4) | 0x3e800000;
+        reg_G3_TEXCOORD = PACK_HALFWORDS(32 << 4, 8 << 4);
+        reg_G3_VTX_XY = PACK_LOW_HALFWORD_S16(offsetX + 0x52c) | PACK_HIGH_HALFWORD_S16(0x3e80);
+        reg_G3_TEXCOORD = PACK_HALFWORDS(0, 8 << 4);
+        reg_G3_VTX_XY = PACK_LOW_HALFWORD_S16(offsetX - 0x2d4) | PACK_HIGH_HALFWORD_S16(0x3e80);
         reg_G3_END_VTXS = 0;
     }
 }
@@ -421,8 +421,8 @@ void Land::DrawScenery(u32 frame) {
     s32 cosX;
     s32 sinY;
     s32 cosScale;
-    SetTitleBillboardTexture(&mPokemonA, 0x000f0000);
-    reg_G3_POLYGON_ATTR = 0x001f00d0;
+    SetTitleBillboardTexture(&mPokemonA, TEXTURE_WRAP(3, 3));
+    reg_G3_POLYGON_ATTR = POLYGON_ATTRIBUTES(0, 31, 3) | POLYGON_MODE(1);
     reg_G3_BEGIN_VTXS = 1;
     mPokemonA.Draw(TITLE_CENTER_X, TITLE_CENTER_Y, 0);
     reg_G3_END_VTXS = 0;
@@ -454,8 +454,8 @@ void Land::DrawScenery(u32 frame) {
 
 // Draws a billboard at a pixel position with the given alpha, 0x1000 being opaque.
 void Land::DrawTitleBillboardAlpha(TitleBillboard *billboard, s32 x, s32 y, s16 alpha) {
-    SetTitleBillboardTexture(billboard, 0x000f0000);
-    reg_G3_POLYGON_ATTR = (((alpha * 31) / FIXED12_UNIT) << 16) | 0x010000c0;
+    SetTitleBillboardTexture(billboard, TEXTURE_WRAP(3, 3));
+    reg_G3_POLYGON_ATTR = POLYGON_ALPHA((alpha * 31) / FIXED12_UNIT) | (POLYGON_ID(1) | POLYGON_FACES(3));
     reg_G3_BEGIN_VTXS = 1;
     billboard->Draw(x << 12, y << 12, -1);
     reg_G3_END_VTXS = 0;
@@ -466,20 +466,20 @@ void Land::DrawCloud(s32 kind, s16 offsetX, s16 phase) {
     s32 perspective;
     switch (kind) {
         case 0: {
-            SetTitleBillboardTexture(&mCloudA, 0x200f0000);
+            SetTitleBillboardTexture(&mCloudA, TEXTURE_BIT29 | TEXTURE_WRAP(3, 3));
             break;
         }
         case 1: {
-            SetTitleBillboardTexture(&mCloudB, 0x200f0000);
+            SetTitleBillboardTexture(&mCloudB, TEXTURE_BIT29 | TEXTURE_WRAP(3, 3));
             break;
         }
         case 2: {
-            SetTitleBillboardTexture(&mCloudC, 0x200f0000);
+            SetTitleBillboardTexture(&mCloudC, TEXTURE_BIT29 | TEXTURE_WRAP(3, 3));
             break;
         }
     }
     perspective = InvertFixed(phase * 8 + FIXED12_UNIT);
-    reg_G3_POLYGON_ATTR = 0x011f00c0;
+    reg_G3_POLYGON_ATTR = POLYGON_ATTRIBUTES(1, 31, 3);
     reg_G3_BEGIN_VTXS = 1;
     s32 baseX = (offsetX << 8) / 2;
     s64 scaledX = (s64) baseX * perspective;
@@ -491,8 +491,8 @@ void Land::DrawCloud(s32 kind, s16 offsetX, s16 phase) {
 // One frame of onidrill1, moved, scaled and turned.
 void Land::DrawOnidrill(s32 frame, s32 x, s32 y, s32 z, s32 scale, s32 angle) {
     G3X_InitMtxStack();
-    reg_G3_POLYGON_ATTR = 0x011e00d0;
-    SetTitleBillboardTexture(&mOnidrill1, 0x200c0000);
+    reg_G3_POLYGON_ATTR = POLYGON_ATTRIBUTES(1, 30, 3) | POLYGON_MODE(1);
+    SetTitleBillboardTexture(&mOnidrill1, TEXTURE_BIT29 | TEXTURE_WRAP(0, 3));
     reg_G3_MTX_MODE = 2;
     reg_G3_MTX_TRANS = x;
     reg_G3_MTX_TRANS = y;
@@ -539,8 +539,8 @@ void Sea::DrawScenery(u32 frame) {
     s32 column;
     u32 swimmer;
     u32 phase;
-    SetTitleBillboardTexture(&mPokemonB, 0xf0000);
-    reg_G3_POLYGON_ATTR = 0x021f00d0;
+    SetTitleBillboardTexture(&mPokemonB, TEXTURE_WRAP(3, 3));
+    reg_G3_POLYGON_ATTR = POLYGON_ATTRIBUTES(2, 31, 3) | POLYGON_MODE(1);
     topZ = 0;
     bottomZ = 0;
     startColumn = 0;
@@ -562,8 +562,9 @@ void Sea::DrawScenery(u32 frame) {
         } while (column < 17);
         reg_G3_END_VTXS = bottomZ;
     }
-    SetTitleBillboardTexture(&mLight, 0x200f0000);
-    reg_G3_POLYGON_ATTR = ((TitleCos(frame * 0xfa0) + FIXED12_UNIT) / 2 * 12 / FIXED12_UNIT + 19 << 16) | 0x010000c0;
+    SetTitleBillboardTexture(&mLight, TEXTURE_BIT29 | TEXTURE_WRAP(3, 3));
+    reg_G3_POLYGON_ATTR = POLYGON_ALPHA((TitleCos(frame * 0xfa0) + FIXED12_UNIT) / 2 * 12 / FIXED12_UNIT + 19) |
+                          (POLYGON_ID(1) | POLYGON_FACES(3));
     reg_G3_BEGIN_VTXS = 1;
     mLight.Draw(0x5e000, 0x55000, -1);
     reg_G3_END_VTXS = 0;
@@ -580,7 +581,7 @@ void Sea::DrawScenery(u32 frame) {
         DrawMantainOrLovecass(1, randomB + offsetX * 2, offsetY + randomA, -1, FIXED12_UNIT, ANGLE_MINUS_QUARTER_TURN);
     }
     bubblePhase = frame * 8;
-    reg_G3_POLYGON_ATTR = 0x021f00c0;
+    reg_G3_POLYGON_ATTR = POLYGON_ATTRIBUTES(2, 31, 3);
     for (bubble = 0; bubble < 32; bubble++) {
         phase = (bubblePhase + RandomBelow(&random, 0x8000)) & 0xfff;
         randomA = NextRandomBelow(&random, 0x1f4000);
@@ -627,7 +628,7 @@ void Sea::DrawMantainOrLovecass(s32 kind, s32 x, s32 y, s32 depth, s32 scale, s3
         return;
     }
     G3X_InitMtxStack();
-    reg_G3_POLYGON_ATTR = 0x021f00c0;
+    reg_G3_POLYGON_ATTR = POLYGON_ATTRIBUTES(2, 31, 3);
     if (kind == 0) {
         SetTitleTexParamWrap(mMantain.mFormat, GetHighestBit(mMantain.mWidth - 1) - 2,
                              GetHighestBit(mMantain.mHeight - 1) - 2, mMantain.mTexOffset, 0xc);
@@ -695,7 +696,8 @@ void ComputeMankyHop(s32 startX, s32 startY, s32 endX, s32 endY, u32 time, s32 *
 #pragma thumb on
 
 static inline void SetForestTexParam(TitleTexFormat format, s32 sizeS, s32 sizeT, u32 texOffset, u32 params) {
-    reg_G3_TEXIMAGE_PARAM = (sizeT << 23) | ((sizeS << 20) | ((texOffset >> 3) | (format << 26) | 0x40000000)) | params;
+    reg_G3_TEXIMAGE_PARAM =
+        (sizeT << 23) | ((sizeS << 20) | ((texOffset >> 3) | (format << 26) | TEXCOORD_SOURCE_MODEL)) | params;
 }
 
 static inline s32 GetForestSway(s32 angle, s32 swingAngle, s32 divisor) {
@@ -711,19 +713,19 @@ static inline s32 GetForestSway(s32 angle, s32 swingAngle, s32 divisor) {
 // Draws a frame of the forest title scene: backdrop, flyer, trees, leaf, sunlight and Manky.
 void Forest::DrawScenery(u32 frame) {
     SetForestTexParam(mPokemonC.mFormat, GetHighestBit(mPokemonC.mWidth - 1) - 2,
-                      GetHighestBit(mPokemonC.mHeight - 1) - 2, mPokemonC.mTexOffset, 0x000f0000);
+                      GetHighestBit(mPokemonC.mHeight - 1) - 2, mPokemonC.mTexOffset, TEXTURE_WRAP(3, 3));
     if (mPokemonC.mPlttOffset != -1) {
         reg_G3_TEXPLTT_BASE = mPokemonC.mPlttOffset >> (4 - (mPokemonC.mFormat == 2));
     }
-    reg_G3_POLYGON_ATTR = 0x001f00d0;
+    reg_G3_POLYGON_ATTR = POLYGON_ATTRIBUTES(0, 31, 3) | POLYGON_MODE(1);
     reg_G3_BEGIN_VTXS = 1;
     mPokemonC.Draw(TITLE_CENTER_X, TITLE_CENTER_Y, 0);
     reg_G3_END_VTXS = 0;
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcfff) | 8;
-    reg_G3_POLYGON_ATTR = 0x001f00c0;
+    reg_G3_POLYGON_ATTR = POLYGON_ATTRIBUTES(0, 31, 3);
     // The flyer moves round a loop and tilts as it goes.
     s32 scaledFrame = frame * 0x50;
-    reg_G3_POLYGON_ATTR = 0x041f00c0;
+    reg_G3_POLYGON_ATTR = POLYGON_ATTRIBUTES(4, 31, 3);
     reg_G3_MTX_MODE = 2;
     s32 sway = -TitleCos(scaledFrame) / 3 + 1000;
     reg_G3_MTX_TRANS = TitleSin(scaledFrame) / 6;
@@ -971,12 +973,13 @@ void Forest::DrawScenery(u32 frame) {
         reg_G3_TEXPLTT_BASE = mSunLight.mPlttOffset >> (4 - (mSunLight.mFormat == 2));
     }
     // The sunlight's opacity pulses.
-    reg_G3_POLYGON_ATTR = (((TitleCos(frame * 0x1f40) + FIXED12_UNIT) / 2 * 7) / FIXED12_UNIT + 24) << 16 | 0xc0;
+    reg_G3_POLYGON_ATTR =
+        POLYGON_ALPHA(((TitleCos(frame * 0x1f40) + FIXED12_UNIT) / 2 * 7) / FIXED12_UNIT + 24) | POLYGON_FACES(3);
     reg_G3_BEGIN_VTXS = 1;
     reg_G3_COLOR = COLOR15_WHITE;
     mSunLight.Draw(0x8c000, 0x6e000, -5);
     reg_G3_END_VTXS = 0;
-    reg_G3_POLYGON_ATTR = 0x011f00c0;
+    reg_G3_POLYGON_ATTR = POLYGON_ATTRIBUTES(1, 31, 3);
     // Three Manky hop in front, each at a different point of its hop.
     s32 hopX;
     s32 hopY;
@@ -1050,7 +1053,7 @@ TitleAnim::TitleAnim()
     reg_G2_BLDCNT = 0;
     reg_G3_SWAP_BUFFERS = 2;
     G3X_SetClearColor(0, 31, COLOR15_WHITE, 63, 0);
-    reg_G3_VIEWPORT = 0xbfff0000;
+    reg_G3_VIEWPORT = VIEWPORT_WHOLE_SCREEN;
     mIntro = new TitleIntro;
     mScenery = (Back *) AllocBlock(sizeof(Forest));
     new (mScenery) Land;
@@ -1169,18 +1172,18 @@ void TitleAnim::Update() {
 // Covers the screen with a black or white quad of the given strength.
 void DrawTitleFade(BOOL isBlack, s16 strength) {
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcfff) | 8;
-    reg_G3_TEXIMAGE_PARAM = 0x20000000;
+    reg_G3_TEXIMAGE_PARAM = TEXTURE_BIT29;
     s32 alpha = MUL_FIXED12_ROUNDED(strength, 31);
     s16 clamped = Min(gFadeAlphaMax, alpha);
     if (clamped != 0) {
-        reg_G3_POLYGON_ATTR = (clamped << 16) | 0x0a0000c0;
+        reg_G3_POLYGON_ATTR = POLYGON_ALPHA(clamped) | (POLYGON_ID(10) | POLYGON_FACES(3));
         reg_G3_BEGIN_VTXS = 1;
         reg_G3_COLOR = isBlack ? 0 : COLOR15_WHITE;
-        reg_G3_VTX_16 = 0xf000f000;
-        reg_G3_VTX_16 = 0xffec;
-        reg_G3_VTX_XY = 0xf0001000;
-        reg_G3_VTX_XY = 0x10001000;
-        reg_G3_VTX_XY = 0x1000f000;
+        reg_G3_VTX_16 = PACK_HALFWORDS(-0x1000, -0x1000);
+        reg_G3_VTX_16 = PACK_LOW_HALFWORD_S16(-0x14);
+        reg_G3_VTX_XY = PACK_HALFWORDS(0x1000, -0x1000);
+        reg_G3_VTX_XY = PACK_HALFWORDS(0x1000, 0x1000);
+        reg_G3_VTX_XY = PACK_HALFWORDS(-0x1000, 0x1000);
         reg_G3_END_VTXS = 0;
     }
 }

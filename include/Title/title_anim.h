@@ -65,8 +65,9 @@ struct TitleIntro {
 #include "Character/character_mgr.h"
 
 static inline void SetTitleTexParamWrap(TitleTexFormat format, s32 sizeS, s32 sizeT, u32 texOffset, u32 wrapBits) {
-    reg_G3_TEXIMAGE_PARAM = ((sizeT << 23) | ((sizeS << 20) | ((texOffset >> 3) | (format << 26) | 0x40000000))) |
-                            (wrapBits << 16) | 0x20000000;
+    reg_G3_TEXIMAGE_PARAM =
+        ((sizeT << 23) | ((sizeS << 20) | ((texOffset >> 3) | (format << 26) | TEXCOORD_SOURCE_MODEL))) |
+        (wrapBits << 16) | TEXTURE_BIT29;
 }
 
 // Scenery base: logo, copyright and shine over the layers of DrawScenery.

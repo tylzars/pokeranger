@@ -41,7 +41,7 @@ struct WarningTitleBillboard {
 };
 
 static inline u32 MakeWarningTitleTexParam(WarningTitleTexFormat format, s32 y, s32 x, u32 texOffset, u32 k) {
-    return ((x << 23) | ((y << 20) | ((texOffset >> 3) | (format << 26) | 0x40000000))) | k;
+    return ((x << 23) | ((y << 20) | ((texOffset >> 3) | (format << 26) | TEXCOORD_SOURCE_MODEL))) | k;
 }
 
 class WarningTitleIntro {

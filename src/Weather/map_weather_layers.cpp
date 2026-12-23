@@ -207,15 +207,15 @@ void DrawMapWeatherKomorebi(MapWeatherKomorebi *layer) {
             layer->mBeamStates[i].mAlpha = alpha * beam->mAlpha;
         }
     }
-    reg_G3_VIEWPORT = 0xbfff0000;
+    reg_G3_VIEWPORT = VIEWPORT_WHOLE_SCREEN;
     reg_G3_MTX_MODE = 0;
     G3i_OrthoW_(0xc00, -0xc00, -0x1000, 0x1000, 0x1000, -0x1000, 0x1000, 1, 0);
     reg_G3_MTX_STORE = 0;
     texels = GetVramTextureOffset(&layer->mKomorebiDat);
     palette = GetVramPaletteOffset(&layer->mKomorebiDat);
-    reg_G3_TEXIMAGE_PARAM = (texels >> 3) | 0x45210000;
+    reg_G3_TEXIMAGE_PARAM = (texels >> 3) | (TEXCOORD_SOURCE_MODEL | TEXTURE_SHAPE(1, 2, 2) | TEXTURE_WRAP(1, 0));
     reg_G3_TEXPLTT_BASE = palette >> 4;
-    reg_G3_COLOR = 0x7fff;
+    reg_G3_COLOR = COLOR15_WHITE;
     reg_G3_MTX_PUSH = 0;
     reg_G3_MTX_MODE = 2;
     reg_G3_MTX_IDENTITY = 0;
@@ -224,7 +224,7 @@ void DrawMapWeatherKomorebi(MapWeatherKomorebi *layer) {
     for (i = 0; i < KOMOREBI_BEAM_COUNT; i++) {
         alpha = layer->mBeamStates[i].mAlpha >> 12;
         if (alpha > 0) {
-            reg_G3_POLYGON_ATTR = (alpha << 16) | 0x010000c0;
+            reg_G3_POLYGON_ATTR = POLYGON_ALPHA(alpha) | (POLYGON_ID(1) | POLYGON_FACES(3));
             reg_G3_BEGIN_VTXS = 1;
             beam = &gKomorebiBeams[i];
             x = (offsetX + beam->mX) << 21 >> 16;
@@ -233,18 +233,18 @@ void DrawMapWeatherKomorebi(MapWeatherKomorebi *layer) {
             z = x + (width << 5);
             jitter = layer->mBeamStates[i].mTexOffsetX << 12;
             texLeft = (u16) (jitter << 8 >> 16);
-            reg_G3_TEXCOORD = texLeft | 0x02000000;
+            reg_G3_TEXCOORD = texLeft | PACK_HIGH_HALFWORD_S16(32 << 4);
             topBits = (u16) y << 16;
             reg_G3_VTX_16 = (u16) x | topBits;
             reg_G3_VTX_16 = 0;
-            texLeft |= 0xfe000000;
+            texLeft |= PACK_HIGH_HALFWORD_S16(-(32 << 4));
             reg_G3_TEXCOORD = texLeft;
             bottomBits = PACK_HIGH_HALFWORD_S16(y + 0x2000);
             reg_G3_VTX_XY = PACK_LOW_HALFWORD_S16(x + 0x1ac0) | bottomBits;
             texRight = (u16) (jitter + (width << 13) << 8 >> 16);
-            reg_G3_TEXCOORD = texRight | 0xfe000000;
+            reg_G3_TEXCOORD = texRight | PACK_HIGH_HALFWORD_S16(-(32 << 4));
             reg_G3_VTX_XY = PACK_LOW_HALFWORD_S16(z + 0x1ac0) | bottomBits;
-            reg_G3_TEXCOORD = texRight | 0x02000000;
+            reg_G3_TEXCOORD = texRight | PACK_HIGH_HALFWORD_S16(32 << 4);
             reg_G3_VTX_XY = (u16) z | topBits;
             reg_G3_END_VTXS = 0;
         }
@@ -332,7 +332,7 @@ void DrawMapWeatherKiri(MapWeatherKiri *kiri) {
     Vec3 focus = GetCameraLookAt(camera);
     Vec3 view = GetCameraLookAtInMap(camera, kiri->mMap);
     level = kiri->mLevel;
-    reg_G3_VIEWPORT = 0xbfff0000;
+    reg_G3_VIEWPORT = VIEWPORT_WHOLE_SCREEN;
     reg_G3_COLOR = kiri->mColor;
     reg_G3_MTX_MODE = 0;
     G3i_OrthoW_(0xc00, -0xc00, -0x1000, 0x1000, 0x1000, -0x1000, 0x1000, 1, 0);
@@ -356,8 +356,8 @@ void DrawMapWeatherKiri(MapWeatherKiri *kiri) {
     if (alpha > 0) {
         texels = GetVramTextureOffset(&kiri->mKiri3Dat);
         palette = GetVramPaletteOffset(&kiri->mKiri3Dat);
-        reg_G3_POLYGON_ATTR = (alpha << 16) | 0x020000c0;
-        reg_G3_TEXIMAGE_PARAM = (texels >> 3) | 0x5a430000;
+        reg_G3_POLYGON_ATTR = POLYGON_ALPHA(alpha) | (POLYGON_ID(2) | POLYGON_FACES(3));
+        reg_G3_TEXIMAGE_PARAM = (texels >> 3) | (TEXCOORD_SOURCE_MODEL | TEXTURE_SHAPE(6, 4, 4) | TEXTURE_WRAP(3, 0));
         reg_G3_TEXPLTT_BASE = palette >> 4;
         x = ((view.x >> 9) % 128 << 12) + kiri->mTexOffsetX;
         y = ((view.z >> 9) % 128 << 12) + kiri->mTexOffsetY;
@@ -365,16 +365,16 @@ void DrawMapWeatherKiri(MapWeatherKiri *kiri) {
         rowBits = (u16) (y << 8 >> 16) << 16;
         texLeft = x << 8 >> 16;
         reg_G3_TEXCOORD = texLeft | rowBits;
-        reg_G3_VTX_16 = 0x1000f000;
+        reg_G3_VTX_16 = PACK_HALFWORDS(-0x1000, 0x1000);
         reg_G3_VTX_16 = 0;
         texRight = (x + 0x100000) << 8 >> 16;
         reg_G3_TEXCOORD = texRight | rowBits;
-        reg_G3_VTX_XY = 0x10001000;
+        reg_G3_VTX_XY = PACK_HALFWORDS(0x1000, 0x1000);
         bits = (u16) ((y + 0x100000) << 8 >> 16) << 16;
         reg_G3_TEXCOORD = texRight | bits;
-        reg_G3_VTX_XY = 0xf0001000;
+        reg_G3_VTX_XY = PACK_HALFWORDS(0x1000, -0x1000);
         reg_G3_TEXCOORD = texLeft | bits;
-        reg_G3_VTX_XY = 0xf000f000;
+        reg_G3_VTX_XY = PACK_HALFWORDS(-0x1000, -0x1000);
         reg_G3_END_VTXS = 0;
     }
     alpha = kiri->mKiriZentaiAlpha;
@@ -395,56 +395,56 @@ void DrawMapWeatherKiri(MapWeatherKiri *kiri) {
         if (alpha > 0) {
             texels = GetVramTextureOffset(&kiri->mKiriZentaiDat);
             palette = GetVramPaletteOffset(&kiri->mKiriZentaiDat);
-            reg_G3_POLYGON_ATTR = (alpha << 16) | 0x010000c0;
-            reg_G3_TEXIMAGE_PARAM = (texels >> 3) | 0x5a400000;
+            reg_G3_POLYGON_ATTR = POLYGON_ALPHA(alpha) | (POLYGON_ID(1) | POLYGON_FACES(3));
+            reg_G3_TEXIMAGE_PARAM = (texels >> 3) | (TEXCOORD_SOURCE_MODEL | TEXTURE_SHAPE(6, 4, 4));
             reg_G3_TEXPLTT_BASE = palette >> 4;
             quadX = -((view.x - focus.x) >> 9) << 5;
             quadZ = ((view.z - focus.z) >> 9) << 5;
             reg_G3_BEGIN_VTXS = 1;
-            reg_G3_TEXCOORD = 0xf800f800;
+            reg_G3_TEXCOORD = PACK_HALFWORDS(-(128 << 4), -(128 << 4));
             rowBits = PACK_HIGH_HALFWORD_S16(quadZ + 0x2000);
             leftX = PACK_LOW_HALFWORD_S16(quadX - 0x2000);
             reg_G3_VTX_16 = leftX | rowBits;
             reg_G3_VTX_16 = 0;
-            reg_G3_TEXCOORD = 0xf8000800;
+            reg_G3_TEXCOORD = PACK_HALFWORDS(128 << 4, -(128 << 4));
             bits = PACK_LOW_HALFWORD_S16(quadX);
             midCorner = bits | rowBits;
             reg_G3_VTX_XY = midCorner;
-            reg_G3_TEXCOORD = 0x08000800;
+            reg_G3_TEXCOORD = PACK_HALFWORDS(128 << 4, 128 << 4);
             midRow = PACK_HIGH_HALFWORD_S16(quadZ);
             reg_G3_VTX_XY = bits | midRow;
-            reg_G3_TEXCOORD = 0x0800f800;
+            reg_G3_TEXCOORD = PACK_HALFWORDS(-(128 << 4), 128 << 4);
             leftCorner = leftX | midRow;
             reg_G3_VTX_XY = leftCorner;
-            reg_G3_TEXCOORD = 0xf8000800;
+            reg_G3_TEXCOORD = PACK_HALFWORDS(128 << 4, -(128 << 4));
             reg_G3_VTX_16 = midCorner;
             reg_G3_VTX_16 = 0;
-            reg_G3_TEXCOORD = 0xf800f800;
+            reg_G3_TEXCOORD = PACK_HALFWORDS(-(128 << 4), -(128 << 4));
             rightX = PACK_LOW_HALFWORD_S16(quadX + 0x2000);
             reg_G3_VTX_XY = rightX | rowBits;
-            reg_G3_TEXCOORD = 0x0800f800;
+            reg_G3_TEXCOORD = PACK_HALFWORDS(-(128 << 4), 128 << 4);
             rightCorner = rightX | midRow;
             reg_G3_VTX_XY = rightCorner;
-            reg_G3_TEXCOORD = 0x08000800;
+            reg_G3_TEXCOORD = PACK_HALFWORDS(128 << 4, 128 << 4);
             reg_G3_VTX_XY = bits | midRow;
-            reg_G3_TEXCOORD = 0x0800f800;
+            reg_G3_TEXCOORD = PACK_HALFWORDS(-(128 << 4), 128 << 4);
             reg_G3_VTX_16 = leftCorner;
             reg_G3_VTX_16 = 0;
-            reg_G3_TEXCOORD = 0x08000800;
+            reg_G3_TEXCOORD = PACK_HALFWORDS(128 << 4, 128 << 4);
             reg_G3_VTX_XY = bits | midRow;
-            reg_G3_TEXCOORD = 0xf8000800;
+            reg_G3_TEXCOORD = PACK_HALFWORDS(128 << 4, -(128 << 4));
             farRow = PACK_HIGH_HALFWORD_S16(quadZ - 0x2000);
             reg_G3_VTX_XY = bits | farRow;
-            reg_G3_TEXCOORD = 0xf800f800;
+            reg_G3_TEXCOORD = PACK_HALFWORDS(-(128 << 4), -(128 << 4));
             reg_G3_VTX_XY = leftX | farRow;
-            reg_G3_TEXCOORD = 0x08000800;
+            reg_G3_TEXCOORD = PACK_HALFWORDS(128 << 4, 128 << 4);
             reg_G3_VTX_16 = bits | midRow;
             reg_G3_VTX_16 = 0;
-            reg_G3_TEXCOORD = 0x0800f800;
+            reg_G3_TEXCOORD = PACK_HALFWORDS(-(128 << 4), 128 << 4);
             reg_G3_VTX_XY = rightCorner;
-            reg_G3_TEXCOORD = 0xf800f800;
+            reg_G3_TEXCOORD = PACK_HALFWORDS(-(128 << 4), -(128 << 4));
             reg_G3_VTX_XY = rightX | farRow;
-            reg_G3_TEXCOORD = 0xf8000800;
+            reg_G3_TEXCOORD = PACK_HALFWORDS(128 << 4, -(128 << 4));
             reg_G3_VTX_XY = bits | farRow;
             reg_G3_END_VTXS = 0;
         }
@@ -549,7 +549,7 @@ void DrawKiriQuad(Map *map, TextureVram *texture, u32 color, s32 level, s32 maxA
         camera = gMapMgr->mMainCamera;
         if (camera != NULL) {
             Vec3 view = GetCameraLookAtInMap(camera, map);
-            reg_G3_VIEWPORT = 0xbfff0000;
+            reg_G3_VIEWPORT = VIEWPORT_WHOLE_SCREEN;
             reg_G3_COLOR = color;
             reg_G3_MTX_MODE = 0;
             G3i_OrthoW_(0xc00, -0xc00, -0x1000, 0x1000, 0, -0x1000, 0x1000, 1, 0);
@@ -571,8 +571,9 @@ void DrawKiriQuad(Map *map, TextureVram *texture, u32 color, s32 level, s32 maxA
             if (alpha > 0) {
                 texels = GetVramTextureOffset(texture);
                 palette = GetVramPaletteOffset(texture);
-                reg_G3_POLYGON_ATTR = (alpha << 16) | 0x010000c0;
-                reg_G3_TEXIMAGE_PARAM = (texels >> 3) | 0x5a430000;
+                reg_G3_POLYGON_ATTR = POLYGON_ALPHA(alpha) | (POLYGON_ID(1) | POLYGON_FACES(3));
+                reg_G3_TEXIMAGE_PARAM =
+                    (texels >> 3) | (TEXCOORD_SOURCE_MODEL | TEXTURE_SHAPE(6, 4, 4) | TEXTURE_WRAP(3, 0));
                 reg_G3_TEXPLTT_BASE = palette >> 4;
                 // The scroll follows the camera, so the fog stays put on the map.
                 x = ((view.x >> 9) % 128 << 12) + offsetX;
@@ -581,16 +582,16 @@ void DrawKiriQuad(Map *map, TextureVram *texture, u32 color, s32 level, s32 maxA
                 topBits = (u16) (y << 8 >> 16) << 16;
                 texLeft = x << 8 >> 16;
                 reg_G3_TEXCOORD = texLeft | topBits;
-                reg_G3_VTX_16 = 0x1000f000;
+                reg_G3_VTX_16 = PACK_HALFWORDS(-0x1000, 0x1000);
                 reg_G3_VTX_16 = 0;
                 texRight = (x + 0x100000) << 8 >> 16;
                 reg_G3_TEXCOORD = texRight | topBits;
-                reg_G3_VTX_XY = 0x10001000;
+                reg_G3_VTX_XY = PACK_HALFWORDS(0x1000, 0x1000);
                 bottomBits = (u16) ((y + 0x100000) << 8 >> 16) << 16;
                 reg_G3_TEXCOORD = texRight | bottomBits;
-                reg_G3_VTX_XY = 0xf0001000;
+                reg_G3_VTX_XY = PACK_HALFWORDS(0x1000, -0x1000);
                 reg_G3_TEXCOORD = texLeft | bottomBits;
-                reg_G3_VTX_XY = 0xf000f000;
+                reg_G3_VTX_XY = PACK_HALFWORDS(-0x1000, -0x1000);
                 reg_G3_END_VTXS = 0;
             }
         }
@@ -768,15 +769,15 @@ void DrawMapWeatherPulseKiri(MapWeatherPulseKiri *kiri) {
             }
         }
         if (tintAlpha > 0) {
-            reg_G3_COLOR = 0x7fff;
-            reg_G3_POLYGON_ATTR = (tintAlpha << 16) | 0x020000c0;
-            reg_G3_TEXIMAGE_PARAM = 0x20000000;
+            reg_G3_COLOR = COLOR15_WHITE;
+            reg_G3_POLYGON_ATTR = POLYGON_ALPHA(tintAlpha) | (POLYGON_ID(2) | POLYGON_FACES(3));
+            reg_G3_TEXIMAGE_PARAM = TEXTURE_BIT29;
             reg_G3_BEGIN_VTXS = 1;
-            reg_G3_VTX_16 = 0x1000f000;
+            reg_G3_VTX_16 = PACK_HALFWORDS(-0x1000, 0x1000);
             reg_G3_VTX_16 = 0;
-            reg_G3_VTX_XY = 0x10001000;
-            reg_G3_VTX_XY = 0xf0001000;
-            reg_G3_VTX_XY = 0xf000f000;
+            reg_G3_VTX_XY = PACK_HALFWORDS(0x1000, 0x1000);
+            reg_G3_VTX_XY = PACK_HALFWORDS(0x1000, -0x1000);
+            reg_G3_VTX_XY = PACK_HALFWORDS(-0x1000, -0x1000);
             reg_G3_END_VTXS = 0;
         }
     }
@@ -791,7 +792,7 @@ MapWeatherSmoke::MapWeatherSmoke(Map *map) : mMap(map) {
     mPulseAngle = 0;
     mPulsePauseTimer = 0;
     mLoaded = FALSE;
-    mColor = 0x7fff;
+    mColor = COLOR15_WHITE;
     mScrollXPerFrame = WIPE_SCROLL_PER_FRAME;
     mScrollYPerFrame = WIPE_SCROLL_PER_FRAME;
     mPulseKiriAlphaMin = 30;
@@ -953,14 +954,14 @@ void MapWeatherSmoke::Draw() {
         }
         if (tintAlpha > 0) {
             reg_G3_COLOR = mColor;
-            reg_G3_POLYGON_ATTR = (tintAlpha << 16) | 0x020000c0;
-            reg_G3_TEXIMAGE_PARAM = 0x20000000;
+            reg_G3_POLYGON_ATTR = POLYGON_ALPHA(tintAlpha) | (POLYGON_ID(2) | POLYGON_FACES(3));
+            reg_G3_TEXIMAGE_PARAM = TEXTURE_BIT29;
             reg_G3_BEGIN_VTXS = 1;
-            reg_G3_VTX_16 = 0x1000f000;
+            reg_G3_VTX_16 = PACK_HALFWORDS(-0x1000, 0x1000);
             reg_G3_VTX_16 = 0;
-            reg_G3_VTX_XY = 0x10001000;
-            reg_G3_VTX_XY = 0xf0001000;
-            reg_G3_VTX_XY = 0xf000f000;
+            reg_G3_VTX_XY = PACK_HALFWORDS(0x1000, 0x1000);
+            reg_G3_VTX_XY = PACK_HALFWORDS(0x1000, -0x1000);
+            reg_G3_VTX_XY = PACK_HALFWORDS(-0x1000, -0x1000);
             reg_G3_END_VTXS = 0;
         }
     }
@@ -1170,8 +1171,8 @@ void DrawMapWeatherKaze(MapWeatherKaze *kaze) {
         return;
     }
     view = GetCameraLookAtInMap(camera, kaze->mMap);
-    reg_G3_VIEWPORT = 0xbfff0000;
-    reg_G3_COLOR = 0x7fff;
+    reg_G3_VIEWPORT = VIEWPORT_WHOLE_SCREEN;
+    reg_G3_COLOR = COLOR15_WHITE;
     reg_G3_MTX_MODE = 0;
     G3i_OrthoW_(0xc00, -0xc00, -0x1000, 0x1000, 0, -0x1000, 0x1000, 1, 0);
     reg_G3_MTX_STORE = 0;
@@ -1192,24 +1193,24 @@ void DrawMapWeatherKaze(MapWeatherKaze *kaze) {
         }
     }
     if (streakAlpha > 0) {
-        reg_G3_POLYGON_ATTR = (streakAlpha << 16) | 0x01000080;
+        reg_G3_POLYGON_ATTR = POLYGON_ALPHA(streakAlpha) | (POLYGON_ID(1) | POLYGON_FACES(2));
         texels = GetVramTextureOffset(&kaze->mKaze4Dat);
-        reg_G3_TEXIMAGE_PARAM = (texels >> 3) | 0x59330000;
+        reg_G3_TEXIMAGE_PARAM = (texels >> 3) | (TEXCOORD_SOURCE_MODEL | TEXTURE_SHAPE(6, 3, 2) | TEXTURE_WRAP(3, 0));
         palette = GetVramPaletteOffset(&kaze->mKaze4Dat);
         reg_G3_TEXPLTT_BASE = palette >> 4;
         reg_G3_BEGIN_VTXS = 1;
         for (i = 0; i < KAZE_STREAK_COUNT; i++) {
             left = kaze->mStreaks[i].mX - 0x3c00 + ((kaze->mStreaks[i].mTravel >> 12) << 8);
             top = kaze->mStreaks[i].mY;
-            reg_G3_TEXCOORD = 0x01000000;
+            reg_G3_TEXCOORD = PACK_HALFWORDS(0, 16 << 4);
             topBits = (u16) top << 16;
             leftBits = left;
             reg_G3_VTX_16 = leftBits | topBits;
             reg_G3_VTX_16 = 0;
-            reg_G3_TEXCOORD = 0x01000400;
+            reg_G3_TEXCOORD = PACK_HALFWORDS(64 << 4, 16 << 4);
             rightBits = PACK_LOW_HALFWORD_S16(left + 0x800);
             reg_G3_VTX_XY = rightBits | topBits;
-            reg_G3_TEXCOORD = 0x400;
+            reg_G3_TEXCOORD = PACK_HALFWORDS(64 << 4, 0);
             bottomBits = PACK_HIGH_HALFWORD_S16(top + 0x200);
             reg_G3_VTX_XY = rightBits | bottomBits;
             reg_G3_TEXCOORD = 0;
@@ -1233,24 +1234,24 @@ void DrawMapWeatherKaze(MapWeatherKaze *kaze) {
         return;
     }
     view2 = GetCameraLookAtInMap(camera, kaze->mMap);
-    reg_G3_POLYGON_ATTR = (alpha << 16) | 0x02000080;
+    reg_G3_POLYGON_ATTR = POLYGON_ALPHA(alpha) | (POLYGON_ID(2) | POLYGON_FACES(2));
     texels = GetVramTextureOffset(&kaze->mKazeBgDat);
-    reg_G3_TEXIMAGE_PARAM = (texels >> 3) | 0x5a430000;
+    reg_G3_TEXIMAGE_PARAM = (texels >> 3) | (TEXCOORD_SOURCE_MODEL | TEXTURE_SHAPE(6, 4, 4) | TEXTURE_WRAP(3, 0));
     palette = GetVramPaletteOffset(&kaze->mKazeBgDat);
     reg_G3_TEXPLTT_BASE = palette >> 4;
     scroll = WIPE_SCROLL_WRAP - kaze->mBackScrollX;
     reg_G3_BEGIN_VTXS = 1;
     texLeft = scroll << 8 >> 16;
     reg_G3_TEXCOORD = texLeft;
-    reg_G3_VTX_16 = 0x1800e000;
+    reg_G3_VTX_16 = PACK_HALFWORDS(-0x2000, 0x1800);
     reg_G3_VTX_16 = 0;
-    reg_G3_TEXCOORD = texLeft | 0x18000000;
-    reg_G3_VTX_XY = 0xe800e000;
+    reg_G3_TEXCOORD = texLeft | PACK_HIGH_HALFWORD_S16(384 << 4);
+    reg_G3_VTX_XY = PACK_HALFWORDS(-0x2000, -0x1800);
     texRight = (scroll + 0x200000) << 8 >> 16;
-    reg_G3_TEXCOORD = texRight | 0x18000000;
-    reg_G3_VTX_XY = 0xe8002000;
+    reg_G3_TEXCOORD = texRight | PACK_HIGH_HALFWORD_S16(384 << 4);
+    reg_G3_VTX_XY = PACK_HALFWORDS(0x2000, -0x1800);
     reg_G3_TEXCOORD = texRight;
-    reg_G3_VTX_XY = 0x18002000;
+    reg_G3_VTX_XY = PACK_HALFWORDS(0x2000, 0x1800);
     reg_G3_END_VTXS = 0;
 }
 
@@ -1354,8 +1355,8 @@ void DrawMapWeatherSandstorm(MapWeatherSandstorm *sandstorm) {
         return;
     }
     view = GetCameraLookAtInMap(camera, sandstorm->mMap);
-    reg_G3_VIEWPORT = 0xbfff0000;
-    reg_G3_COLOR = 0x7fff;
+    reg_G3_VIEWPORT = VIEWPORT_WHOLE_SCREEN;
+    reg_G3_COLOR = COLOR15_WHITE;
     reg_G3_MTX_MODE = 0;
     G3i_OrthoW_(0xc00, -0xc00, -0x1000, 0x1000, 0, -0x1000, 0x1000, 1, 0);
     reg_G3_MTX_STORE = 0;
@@ -1379,24 +1380,24 @@ void DrawMapWeatherSandstorm(MapWeatherSandstorm *sandstorm) {
         return;
     }
     view2 = GetCameraLookAtInMap(camera, sandstorm->mMap);
-    reg_G3_POLYGON_ATTR = (alpha << 16) | 0x02000080;
+    reg_G3_POLYGON_ATTR = POLYGON_ALPHA(alpha) | (POLYGON_ID(2) | POLYGON_FACES(2));
     texels = GetVramTextureOffset(&sandstorm->mSandstormDat);
-    reg_G3_TEXIMAGE_PARAM = (texels >> 3) | 0x5a430000;
+    reg_G3_TEXIMAGE_PARAM = (texels >> 3) | (TEXCOORD_SOURCE_MODEL | TEXTURE_SHAPE(6, 4, 4) | TEXTURE_WRAP(3, 0));
     palette = GetVramPaletteOffset(&sandstorm->mSandstormDat);
     reg_G3_TEXPLTT_BASE = palette >> 4;
     scroll = WIPE_SCROLL_WRAP - sandstorm->mScroll;
     reg_G3_BEGIN_VTXS = 1;
     texLeft = scroll << 8 >> 16;
     reg_G3_TEXCOORD = texLeft;
-    reg_G3_VTX_16 = 0x1800e000;
+    reg_G3_VTX_16 = PACK_HALFWORDS(-0x2000, 0x1800);
     reg_G3_VTX_16 = 0;
-    reg_G3_TEXCOORD = texLeft | 0x18000000;
-    reg_G3_VTX_XY = 0xe800e000;
+    reg_G3_TEXCOORD = texLeft | PACK_HIGH_HALFWORD_S16(384 << 4);
+    reg_G3_VTX_XY = PACK_HALFWORDS(-0x2000, -0x1800);
     texRight = (scroll + 0x200000) << 8 >> 16;
-    reg_G3_TEXCOORD = texRight | 0x18000000;
-    reg_G3_VTX_XY = 0xe8002000;
+    reg_G3_TEXCOORD = texRight | PACK_HIGH_HALFWORD_S16(384 << 4);
+    reg_G3_VTX_XY = PACK_HALFWORDS(0x2000, -0x1800);
     reg_G3_TEXCOORD = texRight;
-    reg_G3_VTX_XY = 0x18002000;
+    reg_G3_VTX_XY = PACK_HALFWORDS(0x2000, 0x1800);
     reg_G3_END_VTXS = 0;
 }
 
@@ -1427,7 +1428,7 @@ void UpdateMapWeatherWCircle(MapWeatherWCircle *circle) {
 void NopMapWeatherWCircle(MapWeatherWCircle *circle) {}
 
 void SetupWCircleDraw(MapWeatherWCircle *circle, s32 color) {
-    reg_G3_VIEWPORT = 0xbfff0000;
+    reg_G3_VIEWPORT = VIEWPORT_WHOLE_SCREEN;
     reg_G3_COLOR = color;
     reg_G3_MTX_MODE = 0;
     G3i_OrthoW_(0xc00, -0xc00, -0x1000, 0x1000, 0, -0x1000, 0x1000, 1, 0);
@@ -1466,8 +1467,8 @@ void DrawMapWeatherWCircle(MapWeatherWCircle *circle) {
         SetupWCircleDraw(circle, 0x7fff);
         texels = GetVramTextureOffset(&circle->mWCircleDat);
         palette = GetVramPaletteOffset(&circle->mWCircleDat);
-        reg_G3_POLYGON_ATTR = 0x021f0080;
-        reg_G3_TEXIMAGE_PARAM = (texels >> 3) | 0x59200000;
+        reg_G3_POLYGON_ATTR = POLYGON_ATTRIBUTES(2, 31, 2);
+        reg_G3_TEXIMAGE_PARAM = (texels >> 3) | (TEXCOORD_SOURCE_MODEL | TEXTURE_SHAPE(6, 2, 2));
         reg_G3_TEXPLTT_BASE = palette >> 4;
         CircleCenter center = circle->mCenter;
         x = (center.x - 0x80) << 13 >> 8;
@@ -1512,10 +1513,10 @@ void DrawMapWeatherWCircle(MapWeatherWCircle *circle) {
     // After the circle, a full-screen plane carries the white and black fades.
     if (frame < WCIRCLE_WHITE_FADE_FRAME) {
         level = 31;
-        color = 0x7fff;
+        color = COLOR15_WHITE;
     } else if (frame < WCIRCLE_WHITE_END_FRAME) {
         level = (0x1000 - ((s32) ((frame - WCIRCLE_WHITE_FADE_FRAME) << 12) / 30)) * 31 >> 12;
-        color = 0x7fff;
+        color = COLOR15_WHITE;
     } else if (frame < WCIRCLE_BLACK_PEAK_FRAME) {
         level = (s32) ((frame - WCIRCLE_WHITE_END_FRAME) << 12) / 10 * 8 >> 12;
         color = 0;
@@ -1529,14 +1530,14 @@ void DrawMapWeatherWCircle(MapWeatherWCircle *circle) {
     }
     if (level > 0) {
         SetupWCircleDraw(circle, color);
-        reg_G3_POLYGON_ATTR = (level << 16) | 0x020000c0;
-        reg_G3_TEXIMAGE_PARAM = 0x20000000;
+        reg_G3_POLYGON_ATTR = POLYGON_ALPHA(level) | (POLYGON_ID(2) | POLYGON_FACES(3));
+        reg_G3_TEXIMAGE_PARAM = TEXTURE_BIT29;
         reg_G3_BEGIN_VTXS = 1;
-        reg_G3_VTX_16 = 0x1000f000;
+        reg_G3_VTX_16 = PACK_HALFWORDS(-0x1000, 0x1000);
         reg_G3_VTX_16 = 0;
-        reg_G3_VTX_XY = 0x10001000;
-        reg_G3_VTX_XY = 0xf0001000;
-        reg_G3_VTX_XY = 0xf000f000;
+        reg_G3_VTX_XY = PACK_HALFWORDS(0x1000, 0x1000);
+        reg_G3_VTX_XY = PACK_HALFWORDS(0x1000, -0x1000);
+        reg_G3_VTX_XY = PACK_HALFWORDS(-0x1000, -0x1000);
         reg_G3_END_VTXS = 0;
     }
 }
@@ -1619,7 +1620,7 @@ void DrawMapWeatherKiriZentai(MapWeatherKiriZentai *kiri) {
     }
     Vec3 focus = GetCameraLookAt(camera);
     Vec3 view = GetCameraLookAtInMap(camera, kiri->mMap);
-    reg_G3_VIEWPORT = 0xbfff0000;
+    reg_G3_VIEWPORT = VIEWPORT_WHOLE_SCREEN;
     reg_G3_COLOR = 0;
     reg_G3_MTX_MODE = 0;
     G3i_OrthoW_(0xc00, -0xc00, -0x1000, 0x1000, 0x1000, -0x1000, 0x1000, 1, 0);
@@ -1629,8 +1630,8 @@ void DrawMapWeatherKiriZentai(MapWeatherKiriZentai *kiri) {
     reg_G3_MTX_IDENTITY = 0;
     texels = GetVramTextureOffset(&kiri->mKiriZentaiDat);
     palette = GetVramPaletteOffset(&kiri->mKiriZentaiDat);
-    reg_G3_POLYGON_ATTR = 0x011e00c0;
-    reg_G3_TEXIMAGE_PARAM = (texels >> 3) | 0x5a400000;
+    reg_G3_POLYGON_ATTR = POLYGON_ATTRIBUTES(1, 30, 3);
+    reg_G3_TEXIMAGE_PARAM = (texels >> 3) | (TEXCOORD_SOURCE_MODEL | TEXTURE_SHAPE(6, 4, 4));
     reg_G3_TEXPLTT_BASE = palette >> 4;
     cornerTex = kiri->mCornerTexOffset + 0x80000;
     x = -((view.x - focus.x) >> 9) << 5;
@@ -1743,8 +1744,8 @@ void DrawMapWeatherNoise(MapWeatherNoise *layer) {
             LoadWipeTexture(&layer->mMap->mWeather, &layer->mNoiseDat, "wipe/noise.dat", 6);
             layer->mLoaded = TRUE;
         }
-        reg_G3_VIEWPORT = 0xbfff0000;
-        reg_G3_COLOR = 0x7fff;
+        reg_G3_VIEWPORT = VIEWPORT_WHOLE_SCREEN;
+        reg_G3_COLOR = COLOR15_WHITE;
         reg_G3_MTX_MODE = 0;
         G3i_OrthoW_(0xc00, -0xc00, -0x1000, 0x1000, 0x1000, -0x1000, 0x1000, 1, 0);
         reg_G3_MTX_STORE = 0;
@@ -1753,8 +1754,8 @@ void DrawMapWeatherNoise(MapWeatherNoise *layer) {
         reg_G3_MTX_IDENTITY = 0;
         texels = GetVramTextureOffset(&layer->mNoiseDat);
         palette = GetVramPaletteOffset(&layer->mNoiseDat);
-        reg_G3_POLYGON_ATTR = 0x011e00c0;
-        reg_G3_TEXIMAGE_PARAM = (texels >> 3) | 0x59230000;
+        reg_G3_POLYGON_ATTR = POLYGON_ATTRIBUTES(1, 30, 3);
+        reg_G3_TEXIMAGE_PARAM = (texels >> 3) | (TEXCOORD_SOURCE_MODEL | TEXTURE_SHAPE(6, 2, 2) | TEXTURE_WRAP(3, 0));
         reg_G3_TEXPLTT_BASE = palette >> 4;
         reg_G3_BEGIN_VTXS = 1;
         x = layer->mTexOffsetX;
@@ -1762,16 +1763,16 @@ void DrawMapWeatherNoise(MapWeatherNoise *layer) {
         topBits = (u16) (y << 20 >> 16) << 16;
         texLeft = x << 20 >> 16;
         reg_G3_TEXCOORD = texLeft | topBits;
-        reg_G3_VTX_16 = 0x1000f000;
+        reg_G3_VTX_16 = PACK_HALFWORDS(-0x1000, 0x1000);
         reg_G3_VTX_16 = 0;
         texRight = (x + 0x100) << 20 >> 16;
         reg_G3_TEXCOORD = texRight | topBits;
-        reg_G3_VTX_XY = 0x10001000;
+        reg_G3_VTX_XY = PACK_HALFWORDS(0x1000, 0x1000);
         bottomBits = (u16) ((y + 0x100) << 20 >> 16) << 16;
         reg_G3_TEXCOORD = texRight | bottomBits;
-        reg_G3_VTX_XY = 0xf0001000;
+        reg_G3_VTX_XY = PACK_HALFWORDS(0x1000, -0x1000);
         reg_G3_TEXCOORD = texLeft | bottomBits;
-        reg_G3_VTX_XY = 0xf000f000;
+        reg_G3_VTX_XY = PACK_HALFWORDS(-0x1000, -0x1000);
         reg_G3_END_VTXS = 0;
     }
 }

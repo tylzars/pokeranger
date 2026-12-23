@@ -383,15 +383,17 @@ void Billboard::Draw() {
             }
             part = &parts[j];
             reg_G3_TEXIMAGE_PARAM =
-                (texParamBit << 29) | (((texAddress + texOffset) >> 3) | 0x4c000000 | (part->mSizeShiftS << 20) |
-                                       (part->mSizeShiftT << 23) | 0xf0000);
+                (texParamBit << 29) |
+                (((texAddress + texOffset) >> 3) | (TEXCOORD_SOURCE_MODEL | TEXTURE_SHAPE(3, 0, 0)) |
+                 (part->mSizeShiftS << 20) | (part->mSizeShiftT << 23) | TEXTURE_WRAP(3, 3));
             texOffset += mTexturePieces[part->mTileIndex].mSize;
         } else {
             part = &parts[j];
             texOffset = mTexturePieces[part->mTileIndex].mOffset;
             reg_G3_TEXIMAGE_PARAM =
-                (texParamBit << 29) | (((texAddress + texOffset) >> 3) | 0x4c000000 | (part->mSizeShiftS << 20) |
-                                       (part->mSizeShiftT << 23) | 0xf0000);
+                (texParamBit << 29) |
+                (((texAddress + texOffset) >> 3) | (TEXCOORD_SOURCE_MODEL | TEXTURE_SHAPE(3, 0, 0)) |
+                 (part->mSizeShiftS << 20) | (part->mSizeShiftT << 23) | TEXTURE_WRAP(3, 3));
         }
         // Each quad takes its size from the part's shape and its own place; flip bits mirror the texture.
         reg_G3_TEXPLTT_BASE = (paletteAddress + part->mPaletteByteOffset + (mPaletteRow << 5)) >> 4;

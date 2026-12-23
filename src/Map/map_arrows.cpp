@@ -235,10 +235,10 @@ void DrawMapArrows(MapArrows *arrows) {
     if (texture == 0) {
         return;
     }
-    reg_G3_COLOR = 0x7fff;
-    reg_G3_DIF_AMB = 0x7fffffff;
-    reg_G3_SPE_EMI = 0x7fff7fff;
-    reg_G3_TEXIMAGE_PARAM = (texture >> 3) | 0x69200000;
+    reg_G3_COLOR = COLOR15_WHITE;
+    reg_G3_DIF_AMB = PACK_HALFWORDS(0x8000 | COLOR15_WHITE, COLOR15_WHITE);
+    reg_G3_SPE_EMI = PACK_HALFWORDS(COLOR15_WHITE, COLOR15_WHITE);
+    reg_G3_TEXIMAGE_PARAM = (texture >> 3) | (TEXCOORD_SOURCE_MODEL | TEXTURE_BIT29 | TEXTURE_SHAPE(2, 2, 2));
     reg_G3_TEXPLTT_BASE = palette >> 3;
     for (i = 0; i < arrows->mArrowCount; i++) {
         MapArrow *arrow = &arrows->mArrows[i];
@@ -252,7 +252,7 @@ void DrawMapArrows(MapArrows *arrows) {
         if (alpha <= 0) {
             continue;
         }
-        reg_G3_POLYGON_ATTR = 0x150000c0 | (alpha << 16);
+        reg_G3_POLYGON_ATTR = (POLYGON_ID(21) | POLYGON_FACES(3)) | POLYGON_ALPHA(alpha);
         // The direction decides how the picture is turned and which way it slides.
         if (arrow->mDirection == MAP_ARROW_NEG_Z) {
             leftS = zeroMinusZ;
@@ -292,16 +292,16 @@ void DrawMapArrows(MapArrows *arrows) {
         reg_G3_BEGIN_VTXS = 1;
         topBits = (u16) (topT << 8 >> 16) << 16;
         reg_G3_TEXCOORD = (u16) (leftS << 8 >> 16) | topBits;
-        reg_G3_VTX_16 = 0x2000e000;
+        reg_G3_VTX_16 = PACK_HALFWORDS(-0x2000, 0x2000);
         reg_G3_VTX_16 = k;
         bottomBits = (u16) (bottomT << 8 >> 16) << 16;
         reg_G3_TEXCOORD = (u16) (leftS << 8 >> 16) | bottomBits;
-        reg_G3_VTX_XY = 0xe000e000;
+        reg_G3_VTX_XY = PACK_HALFWORDS(-0x2000, -0x2000);
         rightBits = rightS << 8 >> 16;
         reg_G3_TEXCOORD = rightBits | bottomBits;
-        reg_G3_VTX_XY = 0xe0002000;
+        reg_G3_VTX_XY = PACK_HALFWORDS(0x2000, -0x2000);
         reg_G3_TEXCOORD = rightBits | topBits;
-        reg_G3_VTX_XY = 0x20002000;
+        reg_G3_VTX_XY = PACK_HALFWORDS(0x2000, 0x2000);
         reg_G3_END_VTXS = k;
         reg_G3_MTX_POP = 1;
     }
