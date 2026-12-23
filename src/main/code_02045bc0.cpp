@@ -67,11 +67,11 @@ PlayerTouchState::PlayerTouchState() : mUnk_14(0), mUnk_15(0), mUnk_16(0) {
     Vec3 *t = &mUnk_68;
     mUnk_5c = *t;
     Vec4 w = data_020dd95c;
-    mUnk_18.mProjectionMode = CAMERA_PROJECTION_ORTHO;
-    mUnk_18.mAspectOrTop = w.x;
-    mUnk_18.mBottom = w.y;
-    mUnk_18.mFovSinOrLeft = w.z;
-    mUnk_18.mFovCosOrRight = w.wComponent;
+    mCamera.mProjectionMode = CAMERA_PROJECTION_ORTHO;
+    mCamera.mAspectOrTop = w.x;
+    mCamera.mBottom = w.y;
+    mCamera.mFovSinOrLeft = w.z;
+    mCamera.mFovCosOrRight = w.wComponent;
     mUnk_78.mCharacter = 0;
 }
 
@@ -111,15 +111,15 @@ found:
                     continue;
                 }
                 if (object->mTouchShape == 0) {
-                    if ((object->mScreenX - point->mUnk_00) * (object->mScreenX - point->mUnk_00) +
-                            (object->mScreenY - point->mUnk_04) * (object->mScreenY - point->mUnk_04) >
+                    if ((object->mScreenX - point->mX) * (object->mScreenX - point->mX) +
+                            (object->mScreenY - point->mY) * (object->mScreenY - point->mY) >
                         object->mUnk_24_w * object->mUnk_24_w) {
                         continue;
                     }
                     goto add;
                 } else if (object->mTouchShape == 1) {
-                    s32 offsetX = object->mScreenX - point->mUnk_00;
-                    s32 offsetY = object->mScreenY - point->mUnk_04;
+                    s32 offsetX = object->mScreenX - point->mX;
+                    s32 offsetY = object->mScreenY - point->mY;
                     if (offsetX < 0) {
                         offsetX = -offsetX;
                     }
@@ -134,7 +134,7 @@ found:
                     }
                     goto add;
                 } else if (object->mTouchShape == 2) {
-                    if (object->func_v4(point->mUnk_00, point->mUnk_04)) {
+                    if (object->func_v4(point->mX, point->mY)) {
                         goto add;
                     }
                 }
@@ -185,8 +185,8 @@ enum Unk02046638A { Unk02046638A_0, Unk02046638A_1, Unk02046638A_2 };
 
 static inline Unk020346f0D MakeScreenPoint(s32 x, Unk02046638A y) {
     Unk020346f0D point;
-    point.mUnk_00 = x;
-    point.mUnk_04 = y;
+    point.mX = x;
+    point.mY = y;
     return point;
 }
 
@@ -244,7 +244,7 @@ BOOL GetScreenPointAhead(s32 partyIndex, Unk020346f0D *outPoint, s32 distance) {
                         (Unk02046638A) ((aheadPos.z - map->mLookAtInMap.z - map->mOrigin.z >> 9) -
                                         (aheadPos.y - map->mLookAtInMap.y - map->mOrigin.y >> 9) + 96));
     *outPoint = screenPoint;
-    outPoint->mUnk_04 -= 12;
+    outPoint->mY -= 12;
     return TRUE;
 }
 
@@ -320,13 +320,13 @@ int DispatchTouch(TPTargetMgr *mgr, s32 player, Unk020346f0D *point, u32 pressed
             mgr->mPlayerStates[player].mUnk_74 = pressedHit;
             if (pressedHit != NULL) {
                 SetCharacterHandle(&mgr->mPlayerStates[player].mUnk_78, (Unk02003260A *) pressedHit->func_v3());
-                objectPoint.mUnk_00 = pressedHit->mScreenX;
-                objectPoint.mUnk_04 = pressedHit->mScreenY;
+                objectPoint.mX = pressedHit->mScreenX;
+                objectPoint.mY = pressedHit->mScreenY;
                 pointCopy = objectPoint;
-                point->mUnk_00 = pointCopy.mUnk_00;
-                point->mUnk_04 = pointCopy.mUnk_04;
+                point->mX = pointCopy.mX;
+                point->mY = pointCopy.mY;
             }
-            SetVec(&pressPos, point->mUnk_00 << 12, point->mUnk_04 << 12, 0);
+            SetVec(&pressPos, point->mX << 12, point->mY << 12, 0);
             mgr->SetDragLocked(player, FALSE);
             mgr->SetDragStartPoint(player, &pressPos);
             mgr->SetDragEndPoint(player, &pressPos);
@@ -337,7 +337,7 @@ int DispatchTouch(TPTargetMgr *mgr, s32 player, Unk020346f0D *point, u32 pressed
         s32 accepted;
         Vec3 dragPos;
         handled = downHit != 0;
-        SetVec(&dragPos, point->mUnk_00 << 12, point->mUnk_04 << 12, 0);
+        SetVec(&dragPos, point->mX << 12, point->mY << 12, 0);
         mgr->SetDragEndPoint(player, &dragPos);
         accepted = mgr->OnTouchDown(player, downHit);
         if (IsDragEnabled(mgr, player) != 0) {
@@ -352,10 +352,10 @@ int DispatchTouch(TPTargetMgr *mgr, s32 player, Unk020346f0D *point, u32 pressed
             if (IsCharacterHandleValid(handle) != 0) {
                 Unk02003260A *pressedObject = IsCharacterHandleValid(handle) != 0 ? handle->mCharacter : NULL;
                 Vec3 objectPos;
-                originPoint.mUnk_00 = pressedObject->mUnk_35c;
-                originPoint.mUnk_04 = pressedObject->mUnk_360;
+                originPoint.mX = pressedObject->mUnk_35c;
+                originPoint.mY = pressedObject->mUnk_360;
                 originCopy = originPoint;
-                SetVec(&objectPos, originCopy.mUnk_00 << 12, originCopy.mUnk_04 << 12, 0);
+                SetVec(&objectPos, originCopy.mX << 12, originCopy.mY << 12, 0);
                 mgr->SetDragStartPoint(player, &objectPos);
             }
         }
@@ -433,8 +433,8 @@ found:
                     released |= 0x4000;
                 }
             }
-            touchPos.mUnk_00 = mPlayerStates[player].mUnk_80;
-            touchPos.mUnk_04 = mPlayerStates[player].mUnk_84;
+            touchPos.mX = mPlayerStates[player].mUnk_80;
+            touchPos.mY = mPlayerStates[player].mUnk_84;
             DispatchTouch(this, player, &touchPos, pressed, down, released, FALSE, FALSE);
         } else if (IsPriorityAllowed(*this, player, 4)) {
             if ((pressed | released | down) & 0x4000) {
@@ -455,8 +455,8 @@ found:
                             pressed |= 0x4000;
                             if (DispatchTouch(this, player, &aheadPos, pressed, down, released, FALSE, TRUE)) {
                                 mPlayerStates[player].mKeyTouchLatch = TRUE;
-                                mPlayerStates[player].mUnk_80 = aheadPos.mUnk_00;
-                                mPlayerStates[player].mUnk_84 = aheadPos.mUnk_04;
+                                mPlayerStates[player].mUnk_80 = aheadPos.mX;
+                                mPlayerStates[player].mUnk_84 = aheadPos.mY;
                                 break;
                             }
                         }

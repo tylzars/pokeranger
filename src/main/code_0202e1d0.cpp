@@ -131,7 +131,7 @@ void Pokemon::UpdateCirclingState(Vec3 *velocity) {
         case 1:
             if (IsAnimEnding(&mAnim, mData) != 0) {
                 SetAnimation(3);
-                mAttackStrength = mRecord->mUnk_28->mUnk_07;
+                mAttackStrength = mRecord->mAttackParams->mAttackStrength;
                 mHitKind = 2;
                 facingOffset = GetFacingPointOffset(GetFacing());
                 offsetPtr = &facingOffset;
@@ -316,7 +316,7 @@ void Pokemon::UpdateShakeState(Vec3 *velocity) {
     switch (mStep) {
         case 0:
             func_020426a4();
-            mAttackStrength = mRecord->mUnk_28->mUnk_07;
+            mAttackStrength = mRecord->mAttackParams->mAttackStrength;
             if (mAnimData10 != 0) {
                 SetAnimation(10);
                 mStep = 1;
@@ -365,7 +365,7 @@ void Pokemon::UpdateDropShakeState(Vec3 *velocity) {
     u16 *q;
     switch (mStep) {
         case 0:
-            mAttackStrength = mRecord->mUnk_28->mUnk_07;
+            mAttackStrength = mRecord->mAttackParams->mAttackStrength;
             if (vfunc_08()->y > 0) {
                 SetAnimation(13);
                 mAnim.mStepsPerCall = 2;
@@ -674,7 +674,7 @@ void Pokemon::UpdateRandomEffectState(Vec3 *velocity) {
             PlaySpeciesStreamSound();
             func_020426a4();
             SetAnimation(3);
-            mStateTimer = mRecord->mUnk_28->mEffectDelayFrameCount;
+            mStateTimer = mRecord->mAttackParams->mEffectDelayFrameCount;
             mStep = 3;
             break;
         case 3:
@@ -904,9 +904,9 @@ void Pokemon::UpdateTouchArea() {
         TPTarget::mTouchShape = 0;
         *(s32 *) &this->TPTarget::mTouchExtentX = t;
     } else {
-        s32 p = mRecord->mUnk_09;
-        s32 q = mRecord->mUnk_0a;
-        s32 k = mRecord->mUnk_0b;
+        s32 p = mRecord->mTouchOffsetX;
+        s32 q = mRecord->mTouchOffsetY;
+        s32 k = mRecord->mTouchOffsetZ;
         z = k;
         if ((u32) GetFacing() >= 2) {
             p = -p;
@@ -922,8 +922,8 @@ void Pokemon::UpdateTouchArea() {
     w = *vfunc_08();
     AddToVec(&v, &w);
     Unk02040018F r = GetMapScreenPosition(&this->MapAccess::mUnk_00, &v);
-    TPTarget::mScreenX = r.mUnk_00;
-    TPTarget::mScreenY = r.mUnk_04;
+    TPTarget::mScreenX = r.mX;
+    TPTarget::mScreenY = r.mY;
     TPTarget::mTouchDepth = v.z;
 }
 

@@ -224,7 +224,7 @@ Map *CreateMissionMap(MissionState *state) {
         params.mMapMissionId = number;
         params.mUsesCommonEntry = 0;
     }
-    map = LoadFieldMap(gMapMgr, (Unk0204efa8A *) &params, 0);
+    map = LoadFieldMap(gMapMgr, (MapCreateParams *) &params, 0);
     zero.x = 0;
     zero.y = 0;
     zero.z = 0;

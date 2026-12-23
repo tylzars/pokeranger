@@ -1109,7 +1109,7 @@ s32 ScriptThread::ScriptCountCapturedPokemon(s32) {
     s32 count = 0;
     s32 i;
     for (i = 0; i < entries->mResultPokemonCount; i++) {
-        if (entries->mResults[i].mUnk_04 != 0) {
+        if (entries->mResults[i].mCaptured != 0) {
             count++;
         }
     }
@@ -1123,7 +1123,7 @@ s32 ScriptThread::ScriptCountCapturedPokemonOfId(s32) {
     s32 count = 0;
     s32 i;
     for (i = 0; i < entries->mResultPokemonCount; i++) {
-        if (entries->mResults[i].mUnk_04 != 0 && entryId == entries->mResults[i].mUnk_00) {
+        if (entries->mResults[i].mCaptured != 0 && entryId == entries->mResults[i].mPokemonId) {
             count++;
         }
     }
@@ -3449,7 +3449,7 @@ s32 ScriptThread::ScriptGetCaptureResult(s32) {
             s32 i = 0;
             s32 n = record->mResultPokemonCount;
             for (; i < n; i++) {
-                if (x == record->mResults[i].mUnk_00) {
+                if (x == record->mResults[i].mPokemonId) {
                     result++;
                 }
             }
@@ -3460,7 +3460,7 @@ s32 ScriptThread::ScriptGetCaptureResult(s32) {
             s32 i = 0;
             n = record->mResultPokemonCount;
             for (; i < n; i++) {
-                if (record->mResults[i].mUnk_04 != 0) {
+                if (record->mResults[i].mCaptured != 0) {
                     result++;
                 }
             }
@@ -3472,8 +3472,8 @@ s32 ScriptThread::ScriptGetCaptureResult(s32) {
             s32 i = 0;
             n = record->mResultPokemonCount;
             for (; i < n; i++) {
-                if (record->mResults[i].mUnk_04 != 0) {
-                    if (x == record->mResults[i].mUnk_00) {
+                if (record->mResults[i].mCaptured != 0) {
+                    if (x == record->mResults[i].mPokemonId) {
                         result++;
                     }
                 }
@@ -5106,18 +5106,18 @@ s32 GetEightWayHeading(s32 direction) {
 }
 
 s32 ScriptThread::ScriptProcessCharacter(s32) {
-    Unk02040018S request;
+    PokemonSpawnParams request;
     s32 command = mStack[mStackTop--];
     if (command == 5) {
         UnkStruct_02007bc4 *leader = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
-        request.mUnk_00 = mStack[mStackTop--];
-        request.mUnk_08 = 0;
-        request.mUnk_0c = *leader->vfunc_130();
-        request.mUnk_24 = 0;
-        request.mUnk_26 = -1;
+        request.mSpecies = mStack[mStackTop--];
+        request.mPokemonFlags = 0;
+        request.mPosition = *leader->vfunc_130();
+        request.mSpawnMapId = 0;
+        request.mSpawnId = -1;
         request.mUnk_2c = 0;
-        request.mUnk_04 = 1;
-        request.mUnk_28 = mPartyIndex;
+        request.mKind = 1;
+        request.mPartyIndex = mPartyIndex;
         request.mUnk_2a = 0;
         Unk02003260A *character =
             (Unk02003260A *) new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&request, leader->mMap);
@@ -5162,14 +5162,14 @@ s32 ScriptThread::ScriptProcessCharacter(s32) {
                 break;
             case 6: {
                 UnkStruct_02007bc4 *leader = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
-                request.mUnk_00 = character->GetCharacterId();
-                request.mUnk_08 = 0;
-                request.mUnk_0c = *character->vfunc_130();
-                request.mUnk_24 = character->vfunc_2c();
-                request.mUnk_26 = character->GetSpawnId();
+                request.mSpecies = character->GetCharacterId();
+                request.mPokemonFlags = 0;
+                request.mPosition = *character->vfunc_130();
+                request.mSpawnMapId = character->vfunc_2c();
+                request.mSpawnId = character->GetSpawnId();
                 request.mUnk_2c = 0;
-                request.mUnk_04 = 1;
-                request.mUnk_28 = mPartyIndex;
+                request.mKind = 1;
+                request.mPartyIndex = mPartyIndex;
                 request.mUnk_2a = 0;
                 u16 oldValue = character->mUnk_478;
                 if (character != NULL) {
@@ -5180,7 +5180,7 @@ s32 ScriptThread::ScriptProcessCharacter(s32) {
                 mStack[++mStackTop] = FindOrAddCharacterHandle(gCharacterMgr, character);
                 character->mCharacterFlags |= 0x80000;
                 character->mUnk_478 = oldValue;
-                if (request.mUnk_26 != -1) {
+                if (request.mSpawnId != -1) {
                     MapSpawnMgr *spawner = leader->mMap->mSpawnMgr;
                     if (spawner != NULL) {
                         SetSpawnSlotCharacter(spawner, character, character->GetSpawnId());

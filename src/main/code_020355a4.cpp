@@ -49,7 +49,7 @@ void Pokemon::EndCapturedState() {
 
 void Pokemon::SetRecordAnim() {
     int b = 0;
-    switch (mRecord->mUnk_30->mUnk_25) {
+    switch (mRecord->mCaptureParams->mRecordAnimKind) {
         case 1:
             b = 1;
             break;
@@ -74,7 +74,7 @@ void Pokemon::UpdateWobble() {
     s32 g;
     if (mStateExtraValue == 0) {
         mStateValue = mStateValue + 1;
-        s32 b = mRecord->mUnk_24->mUnk_0a;
+        s32 b = mRecord->mDrawParams->mWobbleAngle;
         s32 c = (s16) mAngle;
         s32 d = ((mStateValue >> 2 & 1) != 0) ? (1) : (-1);
         g = b * d;

@@ -7,16 +7,16 @@ int Pokemon::GetRandomHeight() {
     u32 kind = mKind;
     u32 base;
     u32 range;
-    Unk02042c50B *record;
+    PokemonCaptureParams *record;
 
     if (kind == 0) {
-        base = mRecord->mUnk_2c->mHeightBase;
-        range = mRecord->mUnk_2c->mHeightRange;
+        base = mRecord->mFieldParams->mHeightBase;
+        range = mRecord->mFieldParams->mHeightRange;
     } else if (kind == 1) {
-        base = mRecord->mUnk_34->mHeightBase;
-        range = mRecord->mUnk_34->mHeightRange;
+        base = mRecord->mFollowerParams->mHeightBase;
+        range = mRecord->mFollowerParams->mHeightRange;
     } else if (kind - 2 <= 1) {
-        record = mRecord->mUnk_30;
+        record = mRecord->mCaptureParams;
         base = record->mHeightBase;
         range = record->mHeightRange;
     }

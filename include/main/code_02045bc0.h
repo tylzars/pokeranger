@@ -69,7 +69,7 @@ public:
     /* 15 */ u8 mUnk_15;
     /* 16 */ u8 mUnk_16;
     /* 17 */ u8 pad_17;
-    /* 18 */ HSN::CameraStd mUnk_18;
+    /* 18 */ HSN::CameraStd mCamera;
     /* 5c */ Vec3 mUnk_5c;
     /* 68 */ Vec3 mUnk_68;
     /* 74 */ TPTarget *mUnk_74;

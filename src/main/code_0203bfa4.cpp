@@ -434,13 +434,13 @@ void SetupInitialState(Pokemon *pokemon) {
         }
     }
     if (pokemon->mKind == 2 && pokemon->mMoveKind == 34) {
-        pokemon->mAttackStrength = pokemon->mRecord->mUnk_28->mUnk_07;
+        pokemon->mAttackStrength = pokemon->mRecord->mAttackParams->mAttackStrength;
         pokemon->mHitKind = 2;
     }
     pokemon->ApplyPokemonFlags(pokemon->mPokemonFlags);
     if (pokemon->mState == 0) {
         if (pokemon->mKind == 2) {
-            switch (pokemon->mRecord->mUnk_30->mUnk_26) {
+            switch (pokemon->mRecord->mCaptureParams->mStartStateKind) {
                 case 1:
                     pokemon->SetState(3);
                     return;

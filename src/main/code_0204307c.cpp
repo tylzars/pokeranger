@@ -242,13 +242,13 @@ void Pokemon::SetCaptureCount(s32 loopCount, s32 loopCharacterCount) {
                     break;
             }
     }
-    Unk0203f27cB *record = mRecord;
+    PokemonRecord *record = mRecord;
     s32 baseExperience = record->mBaseExperience;
     if (loopCount > 0) {
         if (previousCount < loopCount) {
-            s32 surplusExperience = record->mUnk_1c;
+            s32 surplusExperience = record->mSurplusExperience;
             if (surplusExperience > 0) {
-                s32 experienceCurve = record->mUnk_1e;
+                s32 experienceCurve = record->mSurplusExperienceRow;
                 s32 extraLoops = loopCount - GetRecordCaptureCountNeeded();
                 if (extraLoops > 0) {
                     s32 percent;
@@ -430,7 +430,7 @@ int Pokemon::GetCapturePercent() {
 }
 
 s32 Pokemon::GetRecordCaptureCountNeeded() {
-    return mRecord->mUnk_1f;
+    return mRecord->mCaptureCountNeeded;
 }
 
 void Pokemon::SpawnCaptureFullEffect() {
@@ -575,7 +575,7 @@ void Pokemon::GetStoredOrPlayerDirection(Vec3 *direction, s32 *scale) {
 
 int Pokemon::GetNearDistance() {
     if (mKind == 0) {
-        return mRecord->mUnk_2c->mUnk_18 << 9;
+        return mRecord->mFieldParams->mNearDistance << 9;
     }
     return 0;
 }
@@ -583,21 +583,21 @@ int Pokemon::GetNearDistance() {
 int Pokemon::GetFarDistance() {
     s32 kind = mKind;
     if (kind == 0) {
-        return mRecord->mUnk_2c->mUnk_19 << 9;
+        return mRecord->mFieldParams->mFarDistance << 9;
     } else if (kind == 1) {
-        return mRecord->mUnk_34->mUnk_0e << 9;
+        return mRecord->mFollowerParams->mFarDistance << 9;
     } else if (kind == 2) {
-        return mRecord->mUnk_30->mUnk_1e << 9;
+        return mRecord->mCaptureParams->mFarDistance << 9;
     }
     return 0;
 }
 
 int Pokemon::GetSightAngle() {
     if (mKind == 0) {
-        return mRecord->mUnk_2c->mSightDegrees * 0x47;
+        return mRecord->mFieldParams->mSightDegrees * 0x47;
     }
     if (mKind == 2) {
-        return mRecord->mUnk_30->mSightDegrees * 0x47;
+        return mRecord->mCaptureParams->mSightDegrees * 0x47;
     }
     return 0;
 }
@@ -1089,7 +1089,7 @@ s32 Pokemon::GetPercentAgainstKind(s32 kind) {
     s32 result = 0;
     s32 percent = 100;
     s32 remappedKind = RemapKind(kind);
-    Unk02043270A column = (Unk02043270A) mRecord->mUnk_02;
+    Unk02043270A column = (Unk02043270A) mRecord->mTypeIndex;
     Unk02043270A rowOffset = (Unk02043270A) (kind * 20);
     kind = rowOffset;
     u8 *table = gPokemonDataTable->mTypeLines;
@@ -1155,7 +1155,7 @@ void Pokemon::ApplyCondition8() {
     SetAnimation(0);
     mPokemonFlags |= 8;
     SetCondition8Effect((Unk02003260A *) this, 1);
-    frames = (mRecord->mUnk_38->mUnk_00 * 240) / 100;
+    frames = (mRecord->mHitRates->mHitType2Rate * 240) / 100;
     if (mConditionTimer < frames) {
         mConditionTimer = frames;
     }
@@ -1167,7 +1167,7 @@ void Pokemon::ApplyCondition4() {
     SetAnimation(0);
     mPokemonFlags |= 4;
     SetCondition4Effect((Unk02003260A *) this, 1);
-    frames = (mRecord->mUnk_38->mUnk_09 * 300) / 100;
+    frames = (mRecord->mHitRates->mCondition4TimeRate * 300) / 100;
     if (mConditionTimer < frames) {
         mConditionTimer = frames;
     }
@@ -1178,7 +1178,7 @@ void Pokemon::ApplyCondition2() {
     s32 frames;
     SetAnimation(0);
     mPokemonFlags |= 2;
-    frames = (mRecord->mUnk_38->mUnk_08 * 180) / 100;
+    frames = (mRecord->mHitRates->mCondition2TimeRate * 180) / 100;
     if (mConditionTimer < frames) {
         mConditionTimer = frames;
     }

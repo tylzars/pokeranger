@@ -233,7 +233,7 @@ int Pokemon::TryTargetSightAction(int distance, Vec3 *targetPos, int angle) {
         case 49:
             if (mState != 24) {
                 if (mCanHide == 0 || mHidden == 0) {
-                    mAttackStrength = mRecord->mUnk_28->mUnk_07;
+                    mAttackStrength = mRecord->mAttackParams->mAttackStrength;
                     mHeading = angle;
                     SetFacing(GetPokemonHeadingQuadrant(angle));
                     func_020426a4();

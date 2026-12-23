@@ -17,7 +17,7 @@ s32 GetMapFgmVolume(MapFgmHandle *handle);
 void RefreshMapFgmVolume(MapFgmHandle *handle);
 
 struct Unk02003260A;
-struct Unk02040018R;
+struct MapObjectSpawnParams;
 struct ObjDescEntry;
 class Map;
 struct Unk020519ccB;
@@ -60,7 +60,7 @@ void RefreshMissionProgress(MapSpawnMgr *mgr);
 
 class Item : public Character {
 public:
-    Item(Unk02040018R *b, Map *c, Unk02003260A *d);
+    Item(MapObjectSpawnParams *b, Map *c, Unk02003260A *d);
     virtual ~Item();
     virtual s32 GetCharacterKind();
     virtual s32 GetCharacterId();

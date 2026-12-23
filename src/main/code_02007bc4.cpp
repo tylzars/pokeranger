@@ -115,23 +115,23 @@ Unk02003260A *UnkStruct_02007bc4::PlaceRidePokemon() {
         pokemon->vfunc_d0();
         pokemon->vfunc_128(vfunc_130());
     } else {
-        Unk02040018S spawn;
+        PokemonSpawnParams spawn;
         switch (mRideKind) {
             case 1:
-                spawn.mUnk_00 = 56;
+                spawn.mSpecies = 56;
                 break;
             case 2:
-                spawn.mUnk_00 = 57;
+                spawn.mSpecies = 57;
                 break;
         }
-        spawn.mUnk_04 = 0;
-        spawn.mUnk_08 = 0;
-        spawn.mUnk_0c = *vfunc_130();
-        spawn.mUnk_0c.z += 0x200;
-        spawn.mUnk_18 = 0;
-        spawn.mUnk_24 = 0;
-        spawn.mUnk_26 = -1;
-        spawn.mUnk_28 = 0;
+        spawn.mKind = 0;
+        spawn.mPokemonFlags = 0;
+        spawn.mPosition = *vfunc_130();
+        spawn.mPosition.z += 0x200;
+        spawn.mHeading = 0;
+        spawn.mSpawnMapId = 0;
+        spawn.mSpawnId = -1;
+        spawn.mPartyIndex = 0;
         spawn.mUnk_2c = 0;
         pokemon = (Unk02003260A *) new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&spawn, mMap);
         SetWaitControl(gCharacterMgr, pokemon);

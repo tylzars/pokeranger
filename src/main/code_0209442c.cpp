@@ -124,14 +124,14 @@ static inline YakumonoRow *func_02094888_inline3(YakumonoCsv *csv, Unk02094888A 
     return &csv->mYakumono[index];
 }
 
-Yakumono::Yakumono(Unk02040018R *b, Map *c)
+Yakumono::Yakumono(MapObjectSpawnParams *b, Map *c)
     : Character(c), mListHead(0), mPrev(0), mNext(0), mShadow(0), mHitEnabled(0), mTriggeredByPlayer(0),
       mSpawnsChosen(0), mAutoReactTimerDisabled(0), mSegmentChain(0), mActionId(0), mUnk_504(0), mHitTypeBits(0),
       mState(YAKUMONO_STATE_REST), mAutoReactTimer(0), mReaction(0), mShakeX(0), mShakeZ(0), mSecondBillboard(0),
       mScatterFrames(0), mCellOverrides(0), mUnk_69c(0) {
-    mYakumonoId = b->mUnk_00;
-    mSpawnMapId = b->mUnk_10;
-    mSpawnId = b->mUnk_12;
+    mYakumonoId = b->mObjectId;
+    mSpawnMapId = b->mSpawnMapId;
+    mSpawnId = b->mSpawnId;
     for (int i = 0; i < 3; i++) {
         mScatterBillboards[i] = 0;
     }
@@ -219,7 +219,7 @@ Yakumono::Yakumono(Unk02040018R *b, Map *c)
     mScale.x = v.x;
     mScale.y = v.y;
     Billboard::mScale.z = v.z;
-    Vec3 w = b->mUnk_04;
+    Vec3 w = b->mPosition;
     SetPosition(&w);
     mUnk_390.x = w.x;
     mUnk_390.y = w.y;

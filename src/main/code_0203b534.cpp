@@ -125,7 +125,7 @@ int Pokemon::PickKind0IdleState() {
             }
         }
     }
-    if (mRecord->mUnk_14 != 0) {
+    if (mRecord->mYakumonoId != 0) {
         if (MapRandomBelow(100) < chance) {
             return 41;
         }

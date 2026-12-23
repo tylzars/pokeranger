@@ -35,39 +35,39 @@ extern CharacterMgr *gCharacterMgr;
 struct MapSpawnMgr;
 
 struct Unk02040480A {
-    /* 00 */ s32 mUnk_00[3];
+    /* 00 */ s32 mWords[3];
 };
 
 struct Unk02040018G {
     /* 00 */ u8 mUnk_00[0x478];
-    /* 478 */ u16 mUnk_478;
+    /* 478 */ u16 mSpawnCharacterId;
 };
 
 struct Unk02040018F {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
+    /* 00 */ s32 mX;
+    /* 04 */ s32 mY;
 };
 
-struct Unk02040018S {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ Vec3 mUnk_0c;
-    /* 18 */ s32 mUnk_18;
+struct PokemonSpawnParams {
+    /* 00 */ s32 mSpecies;
+    /* 04 */ s32 mKind;
+    /* 08 */ s32 mPokemonFlags;
+    /* 0c */ Vec3 mPosition;
+    /* 18 */ s32 mHeading;
     /* 1c */ s32 mUnk_1c;
     /* 20 */ s32 mUnk_20;
-    /* 24 */ s16 mUnk_24;
-    /* 26 */ s16 mUnk_26;
-    /* 28 */ s16 mUnk_28;
+    /* 24 */ s16 mSpawnMapId;
+    /* 26 */ s16 mSpawnId;
+    /* 28 */ s16 mPartyIndex;
     /* 2a */ u8 mUnk_2a;
     /* 2c */ void *mUnk_2c;
 };
 
-struct Unk02040018R {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ Vec3 mUnk_04;
-    /* 10 */ s16 mUnk_10;
-    /* 12 */ s16 mUnk_12;
+struct MapObjectSpawnParams {
+    /* 00 */ s32 mObjectId;
+    /* 04 */ Vec3 mPosition;
+    /* 10 */ s16 mSpawnMapId;
+    /* 12 */ s16 mSpawnId;
 };
 
 u16 GetCharacterEffectFlags(Pokemon *a);

@@ -3,8 +3,8 @@
 #include "types.h"
 #include "main/code_020346f0.h"
 
-struct Unk0203f27cB;
-struct Unk02040018S;
+struct PokemonRecord;
+struct PokemonSpawnParams;
 struct PokemonDataTable;
 struct Unk020f398cC;
 

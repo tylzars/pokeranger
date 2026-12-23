@@ -74,7 +74,7 @@ void Pokemon::StartCapturedState() {
 }
 
 void Pokemon::StartSpinState() {
-    mAfterimageSpacing = mRecord->mUnk_24->mUnk_09;
+    mAfterimageSpacing = mRecord->mDrawParams->mAfterimageSpacing;
     mAnim.mStepsPerCall = 1;
     if (TryStartActionState() == 0) {
         StopEffects();

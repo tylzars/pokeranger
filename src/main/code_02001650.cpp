@@ -51,8 +51,8 @@ void UpdateInputState(Unk02001af4 *state, u16 *input) {
     if (state->mDisabled == 0) {
         state->mTouchX = input[0];
         state->mTouchY = input[1];
-        state->mTouchPos.mUnk_00 = state->mTouchX;
-        state->mTouchPos.mUnk_04 = state->mTouchY;
+        state->mTouchPos.mX = state->mTouchX;
+        state->mTouchPos.mY = state->mTouchY;
         u16 keys = input[2];
         if (state->mKeysDisabled != 0) {
             keys = 0;
@@ -75,7 +75,7 @@ void UpdateInputState(Unk02001af4 *state, u16 *input) {
         state->mHeldKeys = keys;
     } else {
         state->mTouchX = state->mTouchY = 0;
-        state->mTouchPos.mUnk_00 = state->mTouchPos.mUnk_04 = 0;
+        state->mTouchPos.mX = state->mTouchPos.mY = 0;
         state->mReleasedKeys = state->mRepeatKeys = 0;
         state->mPressedKeys = state->mReleasedKeys;
         state->mHeldKeys = state->mPressedKeys;

@@ -208,9 +208,9 @@ void Yakumono::UpdateTouchArea() {
     Unk02040018F *screenView;
     if (MapAccess::mUnk_00 != NULL) {
         Unk02040018F screen = GetMapScreenPosition(&this->MapAccess::mUnk_00, vfunc_08());
-        s32 x = screen.mUnk_00;
+        s32 x = screen.mX;
         screenView = (Unk02040018F *) (&screen);
-        s32 y = screenView->mUnk_04;
+        s32 y = screenView->mY;
         s32 offsetX = mDrawDesc->mTouchOffsetX;
         s32 offsetY = mDrawDesc->mTouchOffsetY;
         TPTarget::mScreenX = x + offsetX;

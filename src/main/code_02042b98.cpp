@@ -2,7 +2,7 @@
 
 u8 Pokemon::GetTimeLimitSeconds() {
     if (mKind == 2) {
-        return mRecord->mUnk_30->mTimeLimit;
+        return mRecord->mCaptureParams->mTimeLimit;
     }
     return 0;
 }

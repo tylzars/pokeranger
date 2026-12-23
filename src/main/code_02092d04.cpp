@@ -160,22 +160,22 @@ void Yakumono::func_020023b8() {
                     }
                 }
             } else if (mReaction->mAfterKind == YAKUMONO_AFTER_REPLACE) {
-                Unk02040018R s;
+                MapObjectSpawnParams s;
                 if (mObjectData != 0) {
                     mObjectData->mUnk_04 = 6;
                     mObjectData->mYakumonoId = mReaction->mReplacementYakumonoId;
                 }
                 mCharacterFlags = mCharacterFlags | 4;
-                s.mUnk_00 = mReaction->mReplacementYakumonoId;
+                s.mObjectId = mReaction->mReplacementYakumonoId;
                 Vec3 *v = vfunc_08();
-                s.mUnk_04.x = v->x;
-                s.mUnk_04.y = v->y;
-                s.mUnk_04.z = v->z;
-                s.mUnk_04.x = s.mUnk_04.x + (mCommandRunner.mOffsetX << 9);
-                s.mUnk_04.y = s.mUnk_04.y + (mCommandRunner.mOffsetY << 9);
-                s.mUnk_04.z = s.mUnk_04.z + (mCommandRunner.mOffsetZ << 9);
-                s.mUnk_10 = mSpawnMapId;
-                s.mUnk_12 = mSpawnId;
+                s.mPosition.x = v->x;
+                s.mPosition.y = v->y;
+                s.mPosition.z = v->z;
+                s.mPosition.x = s.mPosition.x + (mCommandRunner.mOffsetX << 9);
+                s.mPosition.y = s.mPosition.y + (mCommandRunner.mOffsetY << 9);
+                s.mPosition.z = s.mPosition.z + (mCommandRunner.mOffsetZ << 9);
+                s.mSpawnMapId = mSpawnMapId;
+                s.mSpawnId = mSpawnId;
                 newYakumono = ::new (TakeFreeCharacter(gCharacterMgr)) Yakumono(&s, MapAccess::mUnk_00);
                 if (mCommandRunner.mCarriedCommands != 0) {
                     TryStartYakumonoCommands(newYakumono, 1, mCommandRunner.mCarriedCommands);
@@ -219,15 +219,15 @@ void Yakumono::func_020023b8() {
                     w.x = w.x + (mReaction->mSpawnOffsetX << 9);
                     w.y = w.y + (mReaction->mSpawnOffsetY << 9);
                     w.z = w.z + (mReaction->mSpawnOffsetZ << 9);
-                    Unk02040018S v3;
-                    v3.mUnk_00 = pokemonId;
-                    v3.mUnk_04 = 0;
-                    v3.mUnk_08 = 0;
-                    v3.mUnk_0c = w;
-                    v3.mUnk_18 = 0x3244;
-                    v3.mUnk_24 = mSpawnMapId;
-                    v3.mUnk_26 = spawnId;
-                    v3.mUnk_28 = 1;
+                    PokemonSpawnParams v3;
+                    v3.mSpecies = pokemonId;
+                    v3.mKind = 0;
+                    v3.mPokemonFlags = 0;
+                    v3.mPosition = w;
+                    v3.mHeading = 0x3244;
+                    v3.mSpawnMapId = mSpawnMapId;
+                    v3.mSpawnId = spawnId;
+                    v3.mPartyIndex = 1;
                     v3.mUnk_2c = 0;
                     v3.mUnk_2a = 0;
                     newPokemon =
@@ -270,7 +270,7 @@ void Yakumono::func_020023b8() {
                                 SetSpawnSlotCharacter(spawnManager, (Unk02003260A *) spawned, r2);
                             }
                             if (mSpawnCharacterId != 0) {
-                                spawned->mUnk_478 = mSpawnCharacterId;
+                                spawned->mSpawnCharacterId = mSpawnCharacterId;
                             }
                         } else {
                             int r2 = -1;

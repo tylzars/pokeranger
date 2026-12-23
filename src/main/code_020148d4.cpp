@@ -1341,7 +1341,7 @@ UnkStruct_02007bc4 *SpawnMemberCharacter(PartyMember *member, Map *map) {
     } else if (member->mKind == 1) {
         MapSpawnMgr *spawns;
         character = (UnkStruct_02007bc4 *) new (TakeFreeCharacter(gCharacterMgr))
-            Pokemon((Unk02040018S *) &member->mData.mRecord, map);
+            Pokemon((PokemonSpawnParams *) &member->mData.mRecord, map);
         if (member->mData.mRecord.mPokemon.mSpawnMapId == map->mMapId &&
             member->mData.mRecord.mPokemon.mSpawnId != -1) {
             spawns = map->mSpawnMgr;

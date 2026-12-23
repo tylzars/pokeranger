@@ -59,14 +59,14 @@ extern "C" void DrawPokemonDisc(Pokemon *pokemon) {
         position = pokemon->vfunc_08();
         posZ = position->z;
         posY = position->y;
-        offsetY = pokemon->mRecord->mUnk_24->mUnk_07;
+        offsetY = pokemon->mRecord->mDrawParams->mRingHeight;
         discY = posY + (offsetY << 9);
         reg_G3_MTX_TRANS = position->x;
         reg_G3_MTX_TRANS = discY;
         reg_G3_MTX_TRANS = posZ;
         reg_G3_TEXIMAGE_PARAM = 0x20000000;
         reg_G3_POLYGON_ATTR = 0x120000c0 | ((gDiscAlphaCycle[pokemon->mUpdateFrames & 15] * 2 + 4) << 16);
-        radius = (pokemon->mRecord->mUnk_24->mUnk_06 << 9) * pokemon->mRingScale >> 12;
+        radius = (pokemon->mRecord->mDrawParams->mRingRadius << 9) * pokemon->mRingScale >> 12;
         angle = 0;
         if (pokemon->IsCaptured() != 0) {
             color = 0x421f;
@@ -104,8 +104,8 @@ extern "C" void DrawPokemonShadow(Pokemon *pokemon) {
 
     if ((pokemon->mCharacterFlags & 0x10) != 0 && pokemon->mHiddenInObject == 0) {
         *(Unk01ffb1d4A *) &position = *(Unk01ffb1d4A *) pokemon->vfunc_08();
-        offsetX = pokemon->mRecord->mUnk_24->mUnk_04;
-        offsetZ = pokemon->mRecord->mUnk_24->mUnk_05;
+        offsetX = pokemon->mRecord->mDrawParams->mShadowOffsetX;
+        offsetZ = pokemon->mRecord->mDrawParams->mShadowOffsetZ;
         if ((u32) pokemon->GetFacing() >= 2) {
             offsetX = -offsetX;
         }

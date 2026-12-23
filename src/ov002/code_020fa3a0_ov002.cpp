@@ -1137,9 +1137,9 @@ BOOL IsTouchPathBlocked(s32 playerIndex, Unk020346f0D *touchPos, Unk02003260A *c
             if (character != 0) {
                 v = *character->vfunc_130();
             } else {
-                t.x = map->mOrigin.x + (map->mLookAtInMap.x + ((touchPos->mUnk_00 - 0x80) << 9));
+                t.x = map->mOrigin.x + (map->mLookAtInMap.x + ((touchPos->mX - 0x80) << 9));
                 t.y = 0;
-                t.z = map->mOrigin.y + (map->mLookAtInMap.z + ((touchPos->mUnk_04 - 0x60) << 9));
+                t.z = map->mOrigin.y + (map->mLookAtInMap.z + ((touchPos->mY - 0x60) << 9));
                 v1 = *(Unk020ffd24A *) &t;
                 v.x = v1.mUnk_00[0];
                 v.y = v1.mUnk_00[1];
@@ -1261,9 +1261,9 @@ static inline s32 IsYakumonoWazaKind(s32 wazaKind) {
 
 static inline Vec3 GetMapTouchPosition(Map *map, Unk020346f0D *touchPos) {
     Vec3 mapPos;
-    mapPos.x = map->mOrigin.x + (map->mLookAtInMap.x + ((touchPos->mUnk_00 - 128) << 9));
+    mapPos.x = map->mOrigin.x + (map->mLookAtInMap.x + ((touchPos->mX - 128) << 9));
     mapPos.y = 0;
-    mapPos.z = map->mOrigin.y + (map->mLookAtInMap.z + ((touchPos->mUnk_04 - 96) << 9));
+    mapPos.z = map->mOrigin.y + (map->mLookAtInMap.z + ((touchPos->mY - 96) << 9));
     return mapPos;
 }
 
@@ -2029,10 +2029,10 @@ s32 ModeField::OnTouchPressed(s32 inputIndex, Unk020346f0D *c, TPTarget *touched
     GameData *gameData;
     FieldPlayer *player;
     s32 playerCount;
-    if (func_020708cc(mMenuMgr, c->mUnk_00, c->mUnk_04) != 0) {
+    if (func_020708cc(mMenuMgr, c->mX, c->mY) != 0) {
         return 0;
     }
-    if (IsPointOnHpGaugeDisk(&mMenuMgr->mUnk_0b4, c->mUnk_00, c->mUnk_04) != 0) {
+    if (IsPointOnHpGaugeDisk(&mMenuMgr->mUnk_0b4, c->mX, c->mY) != 0) {
         return 0;
     }
     result = 0;
@@ -3704,7 +3704,7 @@ void LoadPlayerMap(FieldPlayer *fieldPlayer, Unk020519ccB *saveData) {
         mapParams.mIsCompe = 0;
         mapParams.mUnk_0e = 0;
         mapParams.mUsesCommonEntry = 0;
-        fieldPlayer->mMap = LoadFieldMap(gMapMgr, (Unk0204efa8A *) &mapParams, saveData);
+        fieldPlayer->mMap = LoadFieldMap(gMapMgr, (MapCreateParams *) &mapParams, saveData);
     } else {
         fieldPlayer->mUnk_1cC = (MapSnatch *) CreateMissionMap(gMissionState);
         AddStatEntry(gPlayStats, 0x41000000, fieldPlayer->mUnk_1cC->mParams->mStatIndex, 1);
@@ -4021,7 +4021,7 @@ Unk020519ccK *Map::GetCharacterList() {
 }
 
 Pokemon *Unk020519ccK::GetFirstCharacter() {
-    return mUnk_00;
+    return mFirst;
 }
 
 void SetMapTint0Disabled(Unk02003260A *character, s32 enabled) {
@@ -5393,7 +5393,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             if (a->mNextMapId != 0) {
                 v4.mUnk_00 = RemapMapId(a->mNextMapId);
                 if (a->mMap == 0) {
-                    a->mMap = LoadFieldMap(gMapMgr, (Unk0204efa8A *) &v4, 0);
+                    a->mMap = LoadFieldMap(gMapMgr, (MapCreateParams *) &v4, 0);
                 }
                 if (a->mCarriedPokemonId != 0) {
                     a->mNextRecordIndex = a->mMap->LookupMapRecordIndex();
@@ -5404,7 +5404,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             } else if (a->mNextRecordIndex != -1) {
                 v4.mUnk_00 = RemapMapId(a->mUnk_9cB);
                 if (a->mMap == 0) {
-                    a->mMap = LoadFieldMap(gMapMgr, (Unk0204efa8A *) &v4, 0);
+                    a->mMap = LoadFieldMap(gMapMgr, (MapCreateParams *) &v4, 0);
                 }
                 record = a->mMap->GetMapRecord(a->mNextRecordIndex);
             }
@@ -5839,7 +5839,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 s32 h;
                 s32 k;
                 Vec3 v;
-                Unk02040018R v4;
+                MapObjectSpawnParams v4;
                 UnkStruct_02007bc4 *p;
                 if (j != 0x424) {
                     a->mStep = j + 1;
@@ -5881,12 +5881,12 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 } else {
                     v = *GetCharacterHandlePosition(&a->mUnk_5f8B);
                 }
-                v4.mUnk_00 = 0;
-                v4.mUnk_04.x = v.x;
-                v4.mUnk_04.y = v.y;
-                v4.mUnk_04.z = v.z;
-                v4.mUnk_10 = 0;
-                v4.mUnk_12 = -1;
+                v4.mObjectId = 0;
+                v4.mPosition.x = v.x;
+                v4.mPosition.y = v.y;
+                v4.mPosition.z = v.z;
+                v4.mSpawnMapId = 0;
+                v4.mSpawnId = -1;
                 {
                     HSN::FgmHandle *w =
                         (HSN::FgmHandle *) new (TakeFreeCharacter(gCharacterMgr)) Yakumono(&v4, a->mMap);
@@ -6962,15 +6962,15 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                     a->mPrevHeading = p->vfunc_138();
                     SetTurnControl(gCharacterMgr, p, 0x3244, 0x3244);
                     Vec3 v = *p->vfunc_130();
-                    Unk02040018R k;
+                    MapObjectSpawnParams k;
                     v.y += 0x3000;
                     v.z += 0x200;
-                    k.mUnk_00 = a->mItemKind;
-                    k.mUnk_04.x = v.x;
-                    k.mUnk_04.y = v.y;
-                    k.mUnk_04.z = v.z;
-                    k.mUnk_10 = 0;
-                    k.mUnk_12 = 0;
+                    k.mObjectId = a->mItemKind;
+                    k.mPosition.x = v.x;
+                    k.mPosition.y = v.y;
+                    k.mPosition.z = v.z;
+                    k.mSpawnMapId = 0;
+                    k.mSpawnId = 0;
                     a->mItem = new (TakeFreeCharacter(gCharacterMgr)) Item(&k, p->mMap, p);
                 }
                 a->mStep = 1;
@@ -8130,24 +8130,24 @@ static inline void CopyOffsetVec(Vec3 *vec, const Vec3 *src) {
 Map *FieldPlayer::CreateCaptureMap() {
     Vec3 *k = &mCaptureOwner.mPosX;
     SetMenuStatus(&gGameData->mParties[mPlayerIndex]);
-    Unk0204efa8A mapParams = MakeCaptureMapParams(mPlayerIndex, mUnk_1cC, k);
-    mapParams.mUnk_20 = IsCompeRunning();
-    mapParams.mUnk_1c = mCaptureOwner.mTimeLimit;
-    mapParams.mUnk_18 = mCaptureOwner.mClearMessageId;
+    MapCreateParams mapParams = MakeCaptureMapParams(mPlayerIndex, mUnk_1cC, k);
+    mapParams.mUsesSmallEffectStore = IsCompeRunning();
+    mapParams.mTime = mCaptureOwner.mTimeLimit;
+    mapParams.mClearMessageId = mCaptureOwner.mClearMessageId;
     if (mCaptureOwner.mCaptureMapId != 0) {
-        mapParams.mUnk_00 = mCaptureOwner.mCaptureMapId;
+        mapParams.mMapId = mCaptureOwner.mCaptureMapId;
     }
     if (mCaptureOwner.mIcon18Forbidden != 0) {
-        mapParams.mUnk_25 = 0;
+        mapParams.mIcon18Allowed = 0;
     }
     if (mCaptureOwner.mSkipsJoinParty != 0) {
-        mapParams.mUnk_29 = 0;
+        mapParams.mAddsTargetsToLineup = 0;
     }
     if (mCaptureOwner.mExperienceDisabled != 0) {
-        mapParams.mUnk_2a = 0;
+        mapParams.mExperienceEnabled = 0;
     }
     SetStat(gPlayStats, 0x11200001, mCaptureOwner.mPokemonCount);
-    mapParams.mUnk_30 = 0;
+    mapParams.mSecondSpawnCount = 0;
     if (mCaptureOwner.mNoPartners == 0) {
         Party *party = &gGameData->mParties[mPlayerIndex];
         s32 memberCount = party->mMemberCount;
@@ -8155,34 +8155,36 @@ Map *FieldPlayer::CreateCaptureMap() {
             UnkStruct_02007bc4 *memberCharacter = GetMemberCharacter(party, i);
             if (memberCharacter != 0 && memberCharacter->GetCharacterKind() == 4) {
                 if (IsPartnerMember(&gGameData->mParties[mPlayerIndex], i) != 0) {
-                    mapParams.mUnk_134[mapParams.mUnk_30].mUnk_00 = ((Unk02012ef4B *) memberCharacter)->vfunc_14();
-                    mapParams.mUnk_134[mapParams.mUnk_30].mUnk_04 = 1;
-                    mapParams.mUnk_134[mapParams.mUnk_30].mUnk_06 = i;
-                    mapParams.mUnk_30++;
+                    mapParams.mSecondSpawns[mapParams.mSecondSpawnCount].mUnk_00 =
+                        ((Unk02012ef4B *) memberCharacter)->vfunc_14();
+                    mapParams.mSecondSpawns[mapParams.mSecondSpawnCount].mUnk_04 = 1;
+                    mapParams.mSecondSpawns[mapParams.mSecondSpawnCount].mUnk_06 = i;
+                    mapParams.mSecondSpawnCount++;
                 } else if (memberCharacter->vfunc_84() != 0 && memberCharacter->vfunc_84() != 17 &&
                            memberCharacter->vfunc_84() != 18 && IsAllowedCharacter(memberCharacter) != 0) {
-                    mapParams.mUnk_134[mapParams.mUnk_30].mUnk_00 = ((Unk02012ef4B *) memberCharacter)->vfunc_14();
-                    mapParams.mUnk_134[mapParams.mUnk_30].mUnk_04 = 0;
-                    mapParams.mUnk_134[mapParams.mUnk_30].mUnk_06 = i;
-                    mapParams.mUnk_30++;
+                    mapParams.mSecondSpawns[mapParams.mSecondSpawnCount].mUnk_00 =
+                        ((Unk02012ef4B *) memberCharacter)->vfunc_14();
+                    mapParams.mSecondSpawns[mapParams.mSecondSpawnCount].mUnk_04 = 0;
+                    mapParams.mSecondSpawns[mapParams.mSecondSpawnCount].mUnk_06 = i;
+                    mapParams.mSecondSpawnCount++;
                 }
             }
         }
     }
     if (mCaptureOwner.mPokemonCount == 0) {
-        mapParams.mUnk_2e = 1;
-        mapParams.mUnk_34[0].mUnk_00 = gGameData->mUnk_7450.mDefaultSpecies;
-        mapParams.mUnk_34[0].mUnk_04 = 0;
-        mapParams.mUnk_34[0].mUnk_08 = 0;
-        mapParams.mUnk_34[0].mUnk_0c = 0;
-        mapParams.mUnk_34[0].mUnk_10 = 0;
-        mapParams.mUnk_34[0].mUnk_14 = 0x3244;
-        mapParams.mUnk_34[0].mUnk_18 = 0;
-        mapParams.mUnk_34[0].mUnk_1c = 0;
+        mapParams.mSpawnCount = 1;
+        mapParams.mSpawns[0].mUnk_00 = gGameData->mUnk_7450.mDefaultSpecies;
+        mapParams.mSpawns[0].mUnk_04 = 0;
+        mapParams.mSpawns[0].mUnk_08 = 0;
+        mapParams.mSpawns[0].mUnk_0c = 0;
+        mapParams.mSpawns[0].mUnk_10 = 0;
+        mapParams.mSpawns[0].mUnk_14 = 0x3244;
+        mapParams.mSpawns[0].mUnk_18 = 0;
+        mapParams.mSpawns[0].mUnk_1c = 0;
     } else {
         s32 unplacedCount = 0;
-        mapParams.mUnk_2e = mCaptureOwner.mPokemonCount;
-        for (s32 i = 0; i < mapParams.mUnk_2e; i++) {
+        mapParams.mSpawnCount = mCaptureOwner.mPokemonCount;
+        for (s32 i = 0; i < mapParams.mSpawnCount; i++) {
             FieldPlayer *shiftedThis = (FieldPlayer *) ((u8 *) this + i * sizeof(CaptureRequestEntry));
             Pokemon *character = IsCharacterHandleValid(&mCaptureOwner.mPokemon.mEntries[i].mHandle) != 0
                                      ? (Pokemon *) shiftedThis->mCaptureOwner.mPokemon.mEntries[0].mHandle.mCharacter
@@ -8190,14 +8192,14 @@ Map *FieldPlayer::CreateCaptureMap() {
             Vec3 offset;
             offset.x = offset.y = offset.z = 0;
             if (character != 0) {
-                mapParams.mUnk_34[i].mUnk_00 = character->GetSpeciesId();
-                mapParams.mUnk_34[i].mUnk_04 = character->mPokemonFlags;
+                mapParams.mSpawns[i].mUnk_00 = character->GetSpeciesId();
+                mapParams.mSpawns[i].mUnk_04 = character->mPokemonFlags;
                 character->func_02002410();
                 CopyOffsetVec(&offset, character->vfunc_08());
                 SubtractVec(&offset, k);
             } else {
-                mapParams.mUnk_34[i].mUnk_00 = shiftedThis->mCaptureOwner.mPokemon.mEntries[0].mSpecies;
-                mapParams.mUnk_34[i].mUnk_04 = 0;
+                mapParams.mSpawns[i].mUnk_00 = shiftedThis->mCaptureOwner.mPokemon.mEntries[0].mSpecies;
+                mapParams.mSpawns[i].mUnk_04 = 0;
                 if (unplacedCount == 0) {
                     offset.x = offset.y = offset.z = 0;
                 } else {
@@ -8207,12 +8209,12 @@ Map *FieldPlayer::CreateCaptureMap() {
                 }
                 unplacedCount++;
             }
-            mapParams.mUnk_34[i].mUnk_08 = offset.x;
-            mapParams.mUnk_34[i].mUnk_0c = offset.y;
-            mapParams.mUnk_34[i].mUnk_10 = offset.z;
-            mapParams.mUnk_34[i].mUnk_14 = mCaptureOwner.mPokemon.mEntries[i].mHeading;
-            mapParams.mUnk_34[i].mUnk_18 = 0;
-            mapParams.mUnk_34[i].mUnk_1c = mCaptureOwner.mPokemon.mEntries[i].mNotRemovable;
+            mapParams.mSpawns[i].mUnk_08 = offset.x;
+            mapParams.mSpawns[i].mUnk_0c = offset.y;
+            mapParams.mSpawns[i].mUnk_10 = offset.z;
+            mapParams.mSpawns[i].mUnk_14 = mCaptureOwner.mPokemon.mEntries[i].mHeading;
+            mapParams.mSpawns[i].mUnk_18 = 0;
+            mapParams.mSpawns[i].mUnk_1c = mCaptureOwner.mPokemon.mEntries[i].mNotRemovable;
         }
     }
     return LoadCaptureMap(gMapMgr, &mapParams);
@@ -8676,17 +8678,17 @@ s32 FieldPlayer::SpawnCarriedPokemon(MapRecord *recordIndex, MapSnatch *mapSnatc
         if (startPos.z >= mapMax.z) {
             startPos.z = mapMax.z - 0x200;
         }
-        Unk02040018S pokemonParams;
-        pokemonParams.mUnk_00 = (s32) mUnk_a4B;
-        pokemonParams.mUnk_04 = 0;
-        pokemonParams.mUnk_08 = 0;
-        pokemonParams.mUnk_0c.x = startPos.x;
-        pokemonParams.mUnk_0c.y = startPos.y;
-        pokemonParams.mUnk_0c.z = startPos.z;
-        pokemonParams.mUnk_18 = 0x3244;
-        pokemonParams.mUnk_24 = 0;
-        pokemonParams.mUnk_26 = ~0;
-        pokemonParams.mUnk_28 = 1;
+        PokemonSpawnParams pokemonParams;
+        pokemonParams.mSpecies = (s32) mUnk_a4B;
+        pokemonParams.mKind = 0;
+        pokemonParams.mPokemonFlags = 0;
+        pokemonParams.mPosition.x = startPos.x;
+        pokemonParams.mPosition.y = startPos.y;
+        pokemonParams.mPosition.z = startPos.z;
+        pokemonParams.mHeading = 0x3244;
+        pokemonParams.mSpawnMapId = 0;
+        pokemonParams.mSpawnId = ~0;
+        pokemonParams.mPartyIndex = 1;
         pokemonParams.mUnk_2c = 0;
         pokemonParams.mUnk_2a = 0;
         Unk02003260A *pokemon = (Unk02003260A *) new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&pokemonParams, mMap);
@@ -9968,7 +9970,7 @@ void FieldPlayer::SetOtherCharactersHidden(s32 set, Unk02003260A *keptObject, Un
     Unk02003260A *character;
     if (set != 0) {
         gShadowMgr->mHidden = 1;
-        for (object = (Unk02003260A *) mMap->mCharacterList.mUnk_00; object != 0; object = object->mNextCharacter) {
+        for (object = (Unk02003260A *) mMap->mCharacterList.mFirst; object != 0; object = object->mNextCharacter) {
             if (includesAllKinds != 0 || object->GetCharacterKind() == 2) {
                 SetCharacterHidden((Character *) object, 1);
             }
@@ -9991,7 +9993,7 @@ void FieldPlayer::SetOtherCharactersHidden(s32 set, Unk02003260A *keptObject, Un
         }
     } else {
         gShadowMgr->mHidden = 0;
-        for (object = (Unk02003260A *) mMap->mCharacterList.mUnk_00; object != 0; object = object->mNextCharacter) {
+        for (object = (Unk02003260A *) mMap->mCharacterList.mFirst; object != 0; object = object->mNextCharacter) {
             SetCharacterHidden((Character *) object, 0);
         }
         for (character = (Unk02003260A *) mMap->GetPokemonList()->mFirst; character != 0;
@@ -10608,10 +10610,10 @@ void FieldPlayer::CreatePartyMap() {
     gWazaVolumeFollowsFade = 0;
     func_020707c8(mModeField->mMenuMgr);
     Vec3 pos = gGameData->mParties[mPlayerIndex].mPosition;
-    Unk0204efa8A mapParams = MakeCaptureMapParams(mPlayerIndex, mMap, &pos);
-    mapParams.mUnk_25 = 0;
-    mapParams.mUnk_26 = 0;
-    mapParams.mUnk_2c = 1;
+    MapCreateParams mapParams = MakeCaptureMapParams(mPlayerIndex, mMap, &pos);
+    mapParams.mIcon18Allowed = 0;
+    mapParams.mIcon19Allowed = 0;
+    mapParams.mIsReleaseMap = 1;
     party = &gGameData->mParties[mPlayerIndex];
     memberCount = party->mMemberCount;
     for (i = 0; i < memberCount; i++) {
@@ -10620,10 +10622,11 @@ void FieldPlayer::CreatePartyMap() {
             if (memberCharacter->GetCharacterKind() == 4) {
                 if (IsPartnerMember(&gGameData->mParties[mPlayerIndex], i) == 0) {
                     if (IsExtraPokemonMember(&gGameData->mParties[mPlayerIndex], i) == 0) {
-                        mapParams.mUnk_134[mapParams.mUnk_30].mUnk_00 = ((Unk02012ef4B *) memberCharacter)->vfunc_14();
-                        mapParams.mUnk_134[mapParams.mUnk_30].mUnk_04 = 0;
-                        mapParams.mUnk_134[mapParams.mUnk_30].mUnk_06 = i;
-                        mapParams.mUnk_30++;
+                        mapParams.mSecondSpawns[mapParams.mSecondSpawnCount].mUnk_00 =
+                            ((Unk02012ef4B *) memberCharacter)->vfunc_14();
+                        mapParams.mSecondSpawns[mapParams.mSecondSpawnCount].mUnk_04 = 0;
+                        mapParams.mSecondSpawns[mapParams.mSecondSpawnCount].mUnk_06 = i;
+                        mapParams.mSecondSpawnCount++;
                     }
                 }
             }

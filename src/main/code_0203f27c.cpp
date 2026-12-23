@@ -8,49 +8,49 @@ u32 Pokemon::GetHitRate(u32 hitType) {
             rate = 100;
             break;
         case 2:
-            rate = mRecord->mUnk_38->mUnk_00;
+            rate = mRecord->mHitRates->mHitType2Rate;
             break;
         case 4:
-            rate = mRecord->mUnk_38->mUnk_01;
+            rate = mRecord->mHitRates->mHitType4Rate;
             break;
         case 7:
-            rate = mRecord->mUnk_38->mUnk_02;
+            rate = mRecord->mHitRates->mHitType7Rate;
             break;
         case 9:
-            rate = mRecord->mUnk_38->mUnk_03;
+            rate = mRecord->mHitRates->mHitType9Rate;
             break;
         case 10:
-            rate = mRecord->mUnk_38->mUnk_04;
+            rate = mRecord->mHitRates->mHitType10Rate;
             break;
         case 12:
-            rate = mRecord->mUnk_38->mUnk_06;
+            rate = mRecord->mHitRates->mHitType12Rate;
             break;
         case 13:
-            rate = mRecord->mUnk_38->mUnk_07;
+            rate = mRecord->mHitRates->mHitType13Rate;
             break;
         case 5:
-            rate = mRecord->mUnk_38->mUnk_0b;
+            rate = mRecord->mHitRates->mHitType5Rate;
             break;
         case 3:
-            rate = mRecord->mUnk_38->mUnk_0c;
+            rate = mRecord->mHitRates->mHitType3Rate;
             break;
         case 6:
-            rate = mRecord->mUnk_38->mUnk_0d;
+            rate = mRecord->mHitRates->mHitType6Rate;
             break;
         case 14:
-            rate = mRecord->mUnk_38->mUnk_0f;
+            rate = mRecord->mHitRates->mHitType14Rate;
             break;
         case 1:
-            rate = mRecord->mUnk_38->mUnk_0e;
+            rate = mRecord->mHitRates->mHitType1Rate;
             break;
         case 11:
-            rate = mRecord->mUnk_38->mUnk_05;
+            rate = mRecord->mHitRates->mHitType11Rate;
             break;
         case 17:
-            rate = mRecord->mUnk_38->mUnk_10;
+            rate = mRecord->mHitRates->mHitType17Rate;
             break;
         case 18:
-            rate = mRecord->mUnk_38->mUnk_11;
+            rate = mRecord->mHitRates->mHitType18Rate;
             break;
     }
     return rate;

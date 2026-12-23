@@ -52,8 +52,8 @@ void SetCharacterHidden(Character *character, s32 hidden) {
 
 static inline Unk02040018F GetTPTargetScreenPosition(Character *character) {
     Unk02040018F position;
-    position.mUnk_00 = character->TPTarget::mScreenX;
-    position.mUnk_04 = character->TPTarget::mScreenY;
+    position.mX = character->TPTarget::mScreenX;
+    position.mY = character->TPTarget::mScreenY;
     return position;
 }
 
@@ -74,17 +74,17 @@ BOOL IsCharacterOnScreen(Character *character) {
     }
     if (character->TPTarget::mTouchShape == 0) {
         extent = *(s32 *) &character->TPTarget::mTouchExtentX;
-        top = position.mUnk_04 - extent;
-        bottom = position.mUnk_04 + extent;
-        left = position.mUnk_00 - extent;
-        right = position.mUnk_00 + extent;
+        top = position.mY - extent;
+        bottom = position.mY + extent;
+        left = position.mX - extent;
+        right = position.mX + extent;
     } else if (character->TPTarget::mTouchShape == 1) {
         extent = character->TPTarget::mTouchExtentY;
-        top = position.mUnk_04 - extent;
-        bottom = position.mUnk_04 + extent;
+        top = position.mY - extent;
+        bottom = position.mY + extent;
         extent = character->TPTarget::mTouchExtentX;
-        left = position.mUnk_00 - extent;
-        right = position.mUnk_00 + extent;
+        left = position.mX - extent;
+        right = position.mX + extent;
     } else {
         return FALSE;
     }

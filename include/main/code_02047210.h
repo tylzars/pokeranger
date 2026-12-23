@@ -90,7 +90,7 @@ public:
 #include "main/code_020b7ac8.h"
 #include "main/code_020346f0.h"
 
-struct Unk0204efa8A;
+struct MapCreateParams;
 class EffectControl;
 struct Unk0206e77c;
 class MapBg;
@@ -437,7 +437,7 @@ public:
     virtual s32 CountPendingScores();
     virtual s32 CountTargets();
     virtual s32 IsCaptureActive();
-    virtual void AddCaptureSpawns(Unk0204efa8A *a);
+    virtual void AddCaptureSpawns(MapCreateParams *a);
     virtual void StartSlowMotion();
     virtual void SetMapIcon18Allowed(s32 a);
     virtual void SetLineLengthLimit(s32 a);
@@ -482,7 +482,7 @@ public:
     static void *operator new(unsigned long a) {
         return ::operator new(a);
     }
-    Map(Unk0204efa8A *a, Unk020519ccB *b, s32 c, s32 d, s32 e);
+    Map(MapCreateParams *a, Unk020519ccB *b, s32 c, s32 d, s32 e);
     Vec3 FindRecordPosBelow(Vec3 *b);
     void SetSecondMapBgScroll(s32 a, s32 b);
     void SetFirstMapBgScroll(s32 a, s32 b);
@@ -600,7 +600,7 @@ public:
     static void *operator new(unsigned long a) {
         return ::operator new(a);
     }
-    MapSnatch(Unk0204efa8A *a);
+    MapSnatch(MapCreateParams *a);
     virtual ~MapSnatch();
     virtual s32 UpdateEffectsAndState();
     virtual s32 UpdateAll();
@@ -636,7 +636,7 @@ public:
     virtual s32 CountPendingScores();
     virtual s32 CountTargets();
     virtual s32 IsCaptureActive();
-    virtual void AddCaptureSpawns(Unk0204efa8A *a);
+    virtual void AddCaptureSpawns(MapCreateParams *a);
     virtual void StartSlowMotion();
     virtual void SetMapIcon18Allowed(s32 a);
     virtual void SetLineLengthLimit(s32 a);
@@ -881,49 +881,49 @@ struct Unk0204efa8E {
     /* 11 */ u8 pad_11[0x3];
 };
 
-struct Unk0204efa8A {
-    /* 000 */ s32 mUnk_00;
-    /* 004 */ s16 mUnk_04;
+struct MapCreateParams {
+    /* 000 */ s32 mMapId;
+    /* 004 */ s16 mMapMissionId;
     /* 006 */ u8 pad_006[0x2];
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ u8 mUnk_0c;
-    /* 00d */ u8 mUnk_0d;
+    /* 008 */ s32 mUpdateMode;
+    /* 00c */ u8 mReusesLoadedMap;
+    /* 00d */ u8 mIsFreeMode;
     /* 00e */ u8 mUnk_0e;
-    /* 00f */ u8 mUnk_0f;
-    /* 010 */ u8 mUnk_10;
+    /* 00f */ u8 mIsCompe;
+    /* 010 */ u8 mUsesCommonEntry;
     /* 011 */ u8 pad_011[0x3];
-    /* 014 */ u16 mUnk_14;
+    /* 014 */ u16 mPlayerIndex;
     /* 016 */ u8 pad_016[0x2];
-    /* 018 */ s32 mUnk_18;
-    /* 01c */ s32 mUnk_1c;
-    /* 020 */ u8 mUnk_20;
-    /* 021 */ u8 mUnk_21;
-    /* 022 */ u8 mUnk_22;
-    /* 023 */ u8 mUnk_23;
-    /* 024 */ u8 mUnk_24;
-    /* 025 */ u8 mUnk_25;
-    /* 026 */ u8 mUnk_26;
-    /* 027 */ u8 mUnk_27;
-    /* 028 */ u8 mUnk_28;
-    /* 029 */ u8 mUnk_29;
-    /* 02a */ u8 mUnk_2a;
-    /* 02b */ u8 mUnk_2b;
-    /* 02c */ u8 mUnk_2c;
-    /* 02d */ u8 mUnk_2d;
-    /* 02e */ u16 mUnk_2e;
-    /* 030 */ u16 mUnk_30;
+    /* 018 */ s32 mClearMessageId;
+    /* 01c */ s32 mTime;
+    /* 020 */ u8 mUsesSmallEffectStore;
+    /* 021 */ u8 mTimeCountsUp;
+    /* 022 */ u8 mTimePenaltyEnabled;
+    /* 023 */ u8 mScoringEnabled;
+    /* 024 */ u8 mNeedsAllAtOnce;
+    /* 025 */ u8 mIcon18Allowed;
+    /* 026 */ u8 mIcon19Allowed;
+    /* 027 */ u8 mStartsGrayTinted;
+    /* 028 */ u8 mStartsDarkTinted;
+    /* 029 */ u8 mAddsTargetsToLineup;
+    /* 02a */ u8 mExperienceEnabled;
+    /* 02b */ u8 mEndCheckDisabled;
+    /* 02c */ u8 mIsReleaseMap;
+    /* 02d */ u8 mCountsLoopStat;
+    /* 02e */ u16 mSpawnCount;
+    /* 030 */ u16 mSecondSpawnCount;
     /* 032 */ u8 pad_032[0x2];
-    /* 034 */ Unk0204efa8D mUnk_34[8];
-    /* 134 */ Unk0204efa8C mUnk_134[32];
+    /* 034 */ Unk0204efa8D mSpawns[8];
+    /* 134 */ Unk0204efa8C mSecondSpawns[32];
 };
 
-Unk0204efa8A MakeCaptureMapParams(s16 a, Map *map, Vec3 *pos);
+MapCreateParams MakeCaptureMapParams(s16 a, Map *map, Vec3 *pos);
 void ForceMapSpawns(MapMgr *mapMgr);
 s32 AreMapsInSameGroup(MapMgr *mapMgr, s32 b, s32 c);
 struct SaveData;
 void SaveMapRandomValue(MapMgr *mapMgr, SaveData *saveData);
-Map *LoadFieldMap(MapMgr *mapMgr, Unk0204efa8A *params, Unk020519ccB *reloadState);
-Map *LoadCaptureMap(MapMgr *mapMgr, Unk0204efa8A *params);
+Map *LoadFieldMap(MapMgr *mapMgr, MapCreateParams *params, Unk020519ccB *reloadState);
+Map *LoadCaptureMap(MapMgr *mapMgr, MapCreateParams *params);
 void ReleaseLoadedMap(MapMgr *mapMgr, Map *map);
 s32 GetMapSoundSeqId(MapMgr *mapMgr, s32 missionId, Map *map);
 

@@ -398,7 +398,7 @@ Unk02003260A *SpawnGeneListPokemon(MapSpawnSlot *slot, MapSpawnMgr *manager, Map
 
 Unk02003260A *SpawnYakumono(MapSpawnSlot *slot, s32 yakumonoId, s32 x, s32 z, Map *map, s32 slotId,
                             MapSpawnMgr *manager) {
-    Unk02040018R params;
+    MapObjectSpawnParams params;
     Unk02003260A *object;
     YakumonoObjectData *record;
     if (yakumonoId != 0) {
@@ -411,13 +411,13 @@ Unk02003260A *SpawnYakumono(MapSpawnSlot *slot, s32 yakumonoId, s32 x, s32 z, Ma
                 EnableObjectSpawnSlot(manager, record->mSpawnSlotId);
             }
         }
-        params.mUnk_00 = yakumonoId;
+        params.mObjectId = yakumonoId;
         Vec3 position = GetSpawnPosition(map, x, z);
-        params.mUnk_04.x = position.x;
-        params.mUnk_04.y = position.y;
-        params.mUnk_04.z = position.z;
-        params.mUnk_10 = map->mMapId;
-        params.mUnk_12 = slotId;
+        params.mPosition.x = position.x;
+        params.mPosition.y = position.y;
+        params.mPosition.z = position.z;
+        params.mSpawnMapId = map->mMapId;
+        params.mSpawnId = slotId;
         object = (Unk02003260A *) new (TakeFreeCharacter(gCharacterMgr)) Yakumono(&params, map);
         SetCharacterHandle(&slot->mCharacter, object);
         return object;
@@ -427,22 +427,22 @@ Unk02003260A *SpawnYakumono(MapSpawnSlot *slot, s32 yakumonoId, s32 x, s32 z, Ma
 
 Unk02003260A *SpawnPokemon(MapSpawnSlot *slot, s32 pokemonId, s32 x, s32 z, s32 degrees, Map *map, s32 slotId, s32 mode,
                            s32 direction) {
-    Unk02040018S params;
+    PokemonSpawnParams params;
     Unk02003260A *character;
     s32 index;
-    params.mUnk_00 = pokemonId;
-    params.mUnk_04 = 0;
-    params.mUnk_08 = 0;
+    params.mSpecies = pokemonId;
+    params.mKind = 0;
+    params.mPokemonFlags = 0;
     Vec3 position = GetSpawnPosition(map, x, z);
-    params.mUnk_0c.x = position.x;
-    params.mUnk_0c.y = position.y;
-    params.mUnk_0c.z = position.z;
-    params.mUnk_18 = GetAngleFromDegrees(degrees);
+    params.mPosition.x = position.x;
+    params.mPosition.y = position.y;
+    params.mPosition.z = position.z;
+    params.mHeading = GetAngleFromDegrees(degrees);
     params.mUnk_1c = 0;
     params.mUnk_20 = 1;
-    params.mUnk_24 = map->mMapId;
-    params.mUnk_26 = slotId;
-    params.mUnk_28 = 1;
+    params.mSpawnMapId = map->mMapId;
+    params.mSpawnId = slotId;
+    params.mPartyIndex = 1;
     params.mUnk_2c = 0;
     params.mUnk_2a = 0;
     character = (Unk02003260A *) new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&params, map);
@@ -462,22 +462,22 @@ Unk02003260A *SpawnPokemon(MapSpawnSlot *slot, s32 pokemonId, s32 x, s32 z, s32 
 Unk02003260A *SpawnRaisedPokemon(MapSpawnSlot *slot, s32 pokemonId, s32 x, s32 z, Map *map, s32 slotId, s32 mode,
                                  s32 height) {
     Vec3 position = GetSpawnPosition(map, x, z);
-    Unk02040018S params;
+    PokemonSpawnParams params;
     Unk02003260A *character;
     s32 index;
     position.y += height << 9;
-    params.mUnk_00 = pokemonId;
-    params.mUnk_04 = 0;
-    params.mUnk_08 = 0;
-    params.mUnk_0c.x = position.x;
-    params.mUnk_0c.y = position.y;
-    params.mUnk_0c.z = position.z;
-    params.mUnk_18 = 0x3244;
+    params.mSpecies = pokemonId;
+    params.mKind = 0;
+    params.mPokemonFlags = 0;
+    params.mPosition.x = position.x;
+    params.mPosition.y = position.y;
+    params.mPosition.z = position.z;
+    params.mHeading = 0x3244;
     params.mUnk_1c = 0;
     params.mUnk_20 = 1;
-    params.mUnk_24 = map->mMapId;
-    params.mUnk_26 = slotId;
-    params.mUnk_28 = 1;
+    params.mSpawnMapId = map->mMapId;
+    params.mSpawnId = slotId;
+    params.mPartyIndex = 1;
     params.mUnk_2c = 0;
     params.mUnk_2a = 0;
     character = (Unk02003260A *) new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&params, map);
@@ -496,22 +496,22 @@ Unk02003260A *SpawnRaisedPokemon(MapSpawnSlot *slot, s32 pokemonId, s32 x, s32 z
 
 Unk02003260A *SpawnState18Pokemon(MapSpawnSlot *slot, s32 pokemonId, s32 x, s32 z, Map *map, s32 slotId,
                                   s32 direction) {
-    Unk02040018S params;
+    PokemonSpawnParams params;
     Unk02003260A *character;
     s32 index;
-    params.mUnk_00 = pokemonId;
-    params.mUnk_04 = 0;
-    params.mUnk_08 = 0;
+    params.mSpecies = pokemonId;
+    params.mKind = 0;
+    params.mPokemonFlags = 0;
     Vec3 position = GetSpawnPosition(map, x, z);
-    params.mUnk_0c.x = position.x;
-    params.mUnk_0c.y = position.y;
-    params.mUnk_0c.z = position.z;
-    params.mUnk_18 = 0x3244;
+    params.mPosition.x = position.x;
+    params.mPosition.y = position.y;
+    params.mPosition.z = position.z;
+    params.mHeading = 0x3244;
     params.mUnk_1c = 0;
     params.mUnk_20 = 1;
-    params.mUnk_24 = map->mMapId;
-    params.mUnk_26 = slotId;
-    params.mUnk_28 = 1;
+    params.mSpawnMapId = map->mMapId;
+    params.mSpawnId = slotId;
+    params.mPartyIndex = 1;
     params.mUnk_2c = 0;
     params.mUnk_2a = 0;
     character = (Unk02003260A *) new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&params, map);
@@ -525,19 +525,19 @@ Unk02003260A *SpawnState18Pokemon(MapSpawnSlot *slot, s32 pokemonId, s32 x, s32 
 }
 
 Unk02003260A *SpawnItem(MapSpawnSlot *slot, s32 itemId, s32 x, s32 z, Map *map, s32 slotId) {
-    Unk02040018R params;
+    MapObjectSpawnParams params;
     Unk02003260A *item;
     if (IsItemUnobtained(&gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[gGameData->mLocalPlayerIndex]],
                          itemId) == 0) {
         return NULL;
     }
-    params.mUnk_00 = itemId;
+    params.mObjectId = itemId;
     Vec3 position = GetSpawnPosition(map, x, z);
-    params.mUnk_04.x = position.x;
-    params.mUnk_04.y = position.y;
-    params.mUnk_04.z = position.z;
-    params.mUnk_10 = map->mMapId;
-    params.mUnk_12 = slotId;
+    params.mPosition.x = position.x;
+    params.mPosition.y = position.y;
+    params.mPosition.z = position.z;
+    params.mSpawnMapId = map->mMapId;
+    params.mSpawnId = slotId;
     item = (Unk02003260A *) new (TakeFreeCharacter(gCharacterMgr)) Item(&params, map, NULL);
     SetCharacterHandle(&slot->mCharacter, item);
     return item;

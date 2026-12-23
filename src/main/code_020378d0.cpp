@@ -40,13 +40,13 @@ void Pokemon::UpdateRecordEffectState(Vec3 *move) {
                 case 209:
                     mIgnoresHits = TRUE;
             }
-            if (mRepeatsEffect == 0 || mRepeatRemaining == mRecord->mUnk_28->mRepeatCount) {
+            if (mRepeatsEffect == 0 || mRepeatRemaining == mRecord->mAttackParams->mRepeatCount) {
                 func_020426a4();
             }
             StopRecordEffect();
-            mStateCounter = mRecord->mUnk_28->mEffectCountBase;
-            if (mRecord->mUnk_28->mEffectCountRange != 0) {
-                mStateCounter = mStateCounter + (s16) MapRandomBelow(mRecord->mUnk_28->mEffectCountRange + 1);
+            mStateCounter = mRecord->mAttackParams->mEffectCountBase;
+            if (mRecord->mAttackParams->mEffectCountRange != 0) {
+                mStateCounter = mStateCounter + (s16) MapRandomBelow(mRecord->mAttackParams->mEffectCountRange + 1);
             }
             if (GetAnimation() == 1 && mMoveKind == 9 && mHidesWhileMoving != 0) {
                 secondValue = 1;
@@ -64,11 +64,11 @@ void Pokemon::UpdateRecordEffectState(Vec3 *move) {
                 break;
             }
             SetAnimation(3);
-            mStateTimer = mRecord->mUnk_28->mEffectDelayFrameCount;
-            if (mRecord->mUnk_28->mSoundMode >= 1) {
+            mStateTimer = mRecord->mAttackParams->mEffectDelayFrameCount;
+            if (mRecord->mAttackParams->mSoundMode >= 1) {
                 PlaySpeciesStreamSound();
             }
-            if (mKind == 0 && mRecord->mUnk_2c->mUnk_1f != 0) {
+            if (mKind == 0 && mRecord->mFieldParams->mAttackClearsHitKind != 0) {
                 mHitKind = 0;
             }
             mStep = 10;
@@ -90,11 +90,11 @@ void Pokemon::UpdateRecordEffectState(Vec3 *move) {
                     break;
             }
             if (GetAnimation() == 3) {
-                mStateTimer = mRecord->mUnk_28->mEffectDelayFrameCount;
-                if (mRecord->mUnk_28->mSoundMode >= 1) {
+                mStateTimer = mRecord->mAttackParams->mEffectDelayFrameCount;
+                if (mRecord->mAttackParams->mSoundMode >= 1) {
                     PlaySpeciesStreamSound();
                 }
-                if (mKind == 0 && mRecord->mUnk_2c->mUnk_1f != 0) {
+                if (mKind == 0 && mRecord->mFieldParams->mAttackClearsHitKind != 0) {
                     mHitKind = 0;
                 }
                 mStep = 10;
@@ -120,8 +120,8 @@ void Pokemon::UpdateRecordEffectState(Vec3 *move) {
                         }
                     }
                 }
-                if (mRecord->mUnk_28->mShakeLevel != 0) {
-                    StartMapShake(mRecord->mUnk_28->mShakeLevel);
+                if (mRecord->mAttackParams->mShakeLevel != 0) {
+                    StartMapShake(mRecord->mAttackParams->mShakeLevel);
                 }
                 mStep = 11;
             }
@@ -143,13 +143,13 @@ void Pokemon::UpdateRecordEffectState(Vec3 *move) {
                                 mHitKind = 1;
                             }
                         } else {
-                            mStateTimer = mRecord->mUnk_28->mEffectDelayFrameCount;
-                            if (mRecord->mUnk_28->mSoundMode == 2) {
+                            mStateTimer = mRecord->mAttackParams->mEffectDelayFrameCount;
+                            if (mRecord->mAttackParams->mSoundMode == 2) {
                                 PlaySpeciesStreamSound();
                             }
                             mStep = 10;
                         }
-                        if (mRecord->mUnk_28->mEffectId == 1) {
+                        if (mRecord->mAttackParams->mEffectId == 1) {
                             StopRecordEffect();
                         }
                         break;
@@ -186,7 +186,7 @@ void Pokemon::UpdateRecordEffectState(Vec3 *move) {
                     }
                     SetState(2);
                 }
-            } else if (mKind == 2 && GetAnimation() == 3 && mRecord->mUnk_28->mEffectId == 4) {
+            } else if (mKind == 2 && GetAnimation() == 3 && mRecord->mAttackParams->mEffectId == 4) {
                 const Vec3 &backward = GetAngleVector(WrapRadians(mEffectHeading + 0x3244));
                 Vec3 push;
                 Vec3 scaled;

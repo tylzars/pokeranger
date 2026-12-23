@@ -5,34 +5,34 @@
 
 u32 Pokemon::GetSightAction() {
     if (mKind == 0) {
-        return mRecord->mUnk_2c->mSightAction;
+        return mRecord->mFieldParams->mSightAction;
     }
     if (mKind == 2) {
-        return mRecord->mUnk_30->mSightAction;
+        return mRecord->mCaptureParams->mSightAction;
     }
     return 0;
 }
 
 int Pokemon::GetSightActionTime() {
     if (mKind == 0) {
-        return mRecord->mUnk_2c->mSightActionTime;
+        return mRecord->mFieldParams->mSightActionTime;
     }
     if (mKind == 2) {
-        return mRecord->mUnk_30->mSightActionTime;
+        return mRecord->mCaptureParams->mSightActionTime;
     }
     return 0;
 }
 
 int Pokemon::GetCaptureAction() {
     if (mKind == 2) {
-        return mRecord->mUnk_30->mUnk_08;
+        return mRecord->mCaptureParams->mCaptureAction;
     }
     return 0;
 }
 
 u32 Pokemon::GetCaptureActionTime() {
     if (mKind == 2) {
-        return mRecord->mUnk_30->mUnk_0a;
+        return mRecord->mCaptureParams->mCaptureActionTime;
     }
     return 0;
 }

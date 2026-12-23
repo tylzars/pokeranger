@@ -115,7 +115,7 @@ void UnkStruct_02007bc4::NopPlayerRide() {}
 // TRUE near the screen edge or outside it, else whether the last move hit a wall.
 BOOL UnkStruct_02007bc4::IsAtScreenEdgeOrHit() {
     Unk02040018F screenPos = GetMapScreenPosition(&mMap, vfunc_130());
-    if (screenPos.mUnk_00 < 8 || screenPos.mUnk_04 < 8 || screenPos.mUnk_00 > 248 || screenPos.mUnk_04 > 184) {
+    if (screenPos.mX < 8 || screenPos.mY < 8 || screenPos.mX > 248 || screenPos.mY > 184) {
         return TRUE;
     }
     return mHit;

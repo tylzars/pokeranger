@@ -6,12 +6,12 @@
 
 s32 Pokemon::GetRandomRestTime() {
     if (mKind == 0) {
-        return mRecord->mUnk_2c->mRestTimeBase + MapRandomBelow(mRecord->mUnk_2c->mRestTimeRange);
+        return mRecord->mFieldParams->mRestTimeBase + MapRandomBelow(mRecord->mFieldParams->mRestTimeRange);
     }
     if (mKind == 1) {
-        return mRecord->mUnk_34->mRestTimeBase + MapRandomBelow(mRecord->mUnk_34->mRestTimeRange);
+        return mRecord->mFollowerParams->mRestTimeBase + MapRandomBelow(mRecord->mFollowerParams->mRestTimeRange);
     }
     if (mKind == 2) {
-        return mRecord->mUnk_30->mRestTimeBase + MapRandomBelow(mRecord->mUnk_30->mRestTimeRange);
+        return mRecord->mCaptureParams->mRestTimeBase + MapRandomBelow(mRecord->mCaptureParams->mRestTimeRange);
     }
 }

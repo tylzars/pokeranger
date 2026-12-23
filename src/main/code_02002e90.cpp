@@ -86,7 +86,7 @@ static inline Map *FindPokemonSpawnMap(Vec3 *point) {
 
 s32 SpawnPokemonAtPoint(CharacterMgr *mgr, u32 characterId, Vec3 *point) {
     Map *map;
-    Unk02040018S init;
+    PokemonSpawnParams init;
     u16 tag;
     Unk02003260A *pokemon;
 
@@ -98,16 +98,16 @@ s32 SpawnPokemonAtPoint(CharacterMgr *mgr, u32 characterId, Vec3 *point) {
             characterId = FindMapSpawnTypeId(map, characterId);
         }
         if (characterId != 0) {
-            init.mUnk_00 = characterId;
-            init.mUnk_04 = 0;
-            init.mUnk_08 = 0;
-            init.mUnk_0c = *point;
-            init.mUnk_18 = 0;
+            init.mSpecies = characterId;
+            init.mKind = 0;
+            init.mPokemonFlags = 0;
+            init.mPosition = *point;
+            init.mHeading = 0;
             init.mUnk_1c = 0;
             init.mUnk_20 = 1;
-            init.mUnk_24 = 0;
-            init.mUnk_26 = -1;
-            init.mUnk_28 = 1;
+            init.mSpawnMapId = 0;
+            init.mSpawnId = -1;
+            init.mPartyIndex = 1;
             init.mUnk_2c = 0;
             init.mUnk_2a = 0;
             pokemon = (Unk02003260A *) new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&init, map);
@@ -137,7 +137,7 @@ static inline Map *FindYakumonoSpawnMap(Vec3 *point) {
 
 s32 SpawnYakumonoAtPoint(CharacterMgr *mgr, u32 characterId, Vec3 *point) {
     Map *map;
-    Unk02040018R init;
+    MapObjectSpawnParams init;
     u16 tag;
     Unk02003260A *unused;
     Unk02003260A *yakumono;
@@ -150,12 +150,12 @@ s32 SpawnYakumonoAtPoint(CharacterMgr *mgr, u32 characterId, Vec3 *point) {
             characterId = FindMapSpawnTypeId(map, characterId);
         }
         if (characterId != 0) {
-            init.mUnk_00 = characterId;
-            init.mUnk_04.x = point->x;
-            init.mUnk_04.y = point->y;
-            init.mUnk_04.z = point->z;
-            init.mUnk_10 = 0;
-            init.mUnk_12 = -1;
+            init.mObjectId = characterId;
+            init.mPosition.x = point->x;
+            init.mPosition.y = point->y;
+            init.mPosition.z = point->z;
+            init.mSpawnMapId = 0;
+            init.mSpawnId = -1;
             yakumono = (Unk02003260A *) new (TakeFreeCharacter(gCharacterMgr)) Yakumono(&init, map);
             if (tag != 0) {
                 yakumono->mUnk_478 = tag;
@@ -193,7 +193,7 @@ static inline Map *FindItemSpawnMap(Vec3 *point) {
 
 s32 SpawnItemAtPoint(CharacterMgr *mgr, u32 characterId, Vec3 *point) {
     Map *map;
-    Unk02040018R init;
+    MapObjectSpawnParams init;
     u16 tag;
     Unk02003260A *item;
 
@@ -205,12 +205,12 @@ s32 SpawnItemAtPoint(CharacterMgr *mgr, u32 characterId, Vec3 *point) {
             characterId = FindMapSpawnTypeId(map, characterId);
         }
         if (characterId != 0) {
-            init.mUnk_00 = characterId;
-            init.mUnk_04.x = point->x;
-            init.mUnk_04.y = point->y;
-            init.mUnk_04.z = point->z;
-            init.mUnk_10 = 0;
-            init.mUnk_12 = -1;
+            init.mObjectId = characterId;
+            init.mPosition.x = point->x;
+            init.mPosition.y = point->y;
+            init.mPosition.z = point->z;
+            init.mSpawnMapId = 0;
+            init.mSpawnId = -1;
             item = (Unk02003260A *) new (TakeFreeCharacter(gCharacterMgr)) Item(&init, map, NULL);
             if (tag != 0) {
                 item->mUnk_478 = tag;

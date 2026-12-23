@@ -12,7 +12,7 @@ void DrawPokemonTrailImage(Pokemon *pokemon, s32 framesAgo, s32 alpha);
 
 struct Unk02003260A;
 class Map;
-struct Unk02040018S;
+struct PokemonSpawnParams;
 
 extern HSN::ObjLink<Pokemon> *gFirstPokemonLink;
 extern HSN::ObjLink<Pokemon> *gLastPokemonLink;

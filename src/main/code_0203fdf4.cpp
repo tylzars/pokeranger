@@ -5,7 +5,7 @@
 #pragma thumb on
 
 void Pokemon::PlayFgmByKind() {
-    switch (mRecord->mUnk_30->mFgmKind) {
+    switch (mRecord->mCaptureParams->mFgmKind) {
         case 0:
             mFgmHandle[0].Play(19);
             break;

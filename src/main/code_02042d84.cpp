@@ -30,9 +30,9 @@ int Pokemon::IsLargeSize() {
 u8 Pokemon::GetIdleAction() {
     s32 kind = mKind;
     if (kind == 0) {
-        return mRecord->mUnk_2c->mIdleAction;
+        return mRecord->mFieldParams->mIdleAction;
     } else if (kind == 2) {
-        return mRecord->mUnk_30->mIdleAction;
+        return mRecord->mCaptureParams->mIdleAction;
     }
     return 0;
 }
@@ -40,9 +40,9 @@ u8 Pokemon::GetIdleAction() {
 u8 Pokemon::GetIdleActionChance() {
     s32 kind = mKind;
     if (kind == 0) {
-        return mRecord->mUnk_2c->mIdleActionChance;
+        return mRecord->mFieldParams->mIdleActionChance;
     } else if (kind == 2) {
-        return mRecord->mUnk_30->mIdleActionChance;
+        return mRecord->mCaptureParams->mIdleActionChance;
     }
     return 0;
 }
@@ -50,9 +50,9 @@ u8 Pokemon::GetIdleActionChance() {
 s16 Pokemon::GetIdleActionValue() {
     s32 kind = mKind;
     if (kind == 0) {
-        return mRecord->mUnk_2c->mIdleActionValue;
+        return mRecord->mFieldParams->mIdleActionValue;
     } else if (kind == 2) {
-        return mRecord->mUnk_30->mIdleActionValue;
+        return mRecord->mCaptureParams->mIdleActionValue;
     }
     return 0;
 }

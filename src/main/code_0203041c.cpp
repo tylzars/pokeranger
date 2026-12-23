@@ -233,7 +233,7 @@ void Pokemon::UpdateState34(Vec3 *velocity) {
                 mAttackDirection.z = playerDirection.z;
                 mAttackStrength = 0x1000;
             } else if (mKind == 2) {
-                mAttackStrength = mRecord->mUnk_28->mUnk_07;
+                mAttackStrength = mRecord->mAttackParams->mAttackStrength;
             }
             mHitKind = 2;
             mStep = 1;
@@ -462,7 +462,7 @@ void Pokemon::UpdateState41(Vec3 *velocity) {
             break;
         case 1:
             if (IsAnimEnding(&mAnim, mData)) {
-                u16 yakumonoId = mRecord->mUnk_14;
+                u16 yakumonoId = mRecord->mYakumonoId;
                 if (yakumonoId != 0) {
                     SpawnYakumonoFromCharacter(this, yakumonoId, vfunc_08());
                     RemoveFromPlay();

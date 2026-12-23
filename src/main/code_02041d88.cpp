@@ -49,7 +49,7 @@ void Pokemon::SpawnFacingRecordEffect() {
         Vec3 position;
         Unk0206a318C handle;
         position = GetFacingPointPosition(GetFacing());
-        SpawnPlainEffect(&handle, this, mRecord->mUnk_28->mEffectId, &position, NULL, NULL, 0xffff);
+        SpawnPlainEffect(&handle, this, mRecord->mAttackParams->mEffectId, &position, NULL, NULL, 0xffff);
     }
 }
 

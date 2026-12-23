@@ -11,7 +11,7 @@ s32 Pokemon::GetHitTime(u32 hitType) {
         return 0;
     }
     enum Unk0203f224A { Unk0203f224A_0 };
-    Unk0203f224A k = (Unk0203f224A) mRecord->mUnk_02;
+    Unk0203f224A k = (Unk0203f224A) mRecord->mTypeIndex;
     base = (gPokemonDataTable->mTypeLines + k)[hitType * 20];
     if (base == 0) {
         return 0;

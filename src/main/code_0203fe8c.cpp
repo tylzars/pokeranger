@@ -16,19 +16,19 @@ void Pokemon::ResetActionFields() {
     mStopFollowingRequested = 0;
     mRepeatsEffect = 0;
     mHoldRest = FALSE;
-    mRepeatRemaining = mRecord->mUnk_28->mRepeatCount;
+    mRepeatRemaining = mRecord->mAttackParams->mRepeatCount;
     if (mKind == 0) {
         mHitKind = 1;
         return;
     }
     if (mKind == 2) {
         if (mMoveKind == 0x22) {
-            mAttackStrength = mRecord->mUnk_28->mUnk_07;
+            mAttackStrength = mRecord->mAttackParams->mAttackStrength;
             mHitKind = 2;
         } else {
             mHitKind = 0;
         }
-        mAfterimageSpacing = mRecord->mUnk_24->mUnk_09;
+        mAfterimageSpacing = mRecord->mDrawParams->mAfterimageSpacing;
         mCapturable = 1;
         return;
     }

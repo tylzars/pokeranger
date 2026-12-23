@@ -59,7 +59,7 @@ static inline s32 func_020b0838_inline(CompressibleFile *f) {
 }
 
 enum Unk020b0364A { Unk020b0364A_0 };
-Item::Item(Unk02040018R *spawn, Map *map, Unk02003260A *collector) : Character(map) {
+Item::Item(MapObjectSpawnParams *spawn, Map *map, Unk02003260A *collector) : Character(map) {
     MapItemList *list;
     ItemTable *table;
     ItemParam *entry;
@@ -73,10 +73,10 @@ Item::Item(Unk02040018R *spawn, Map *map, Unk02003260A *collector) : Character(m
     mList = NULL;
     mNext = NULL;
     mPrev = NULL;
-    mItemId = spawn->mUnk_00;
+    mItemId = spawn->mObjectId;
     mState = 0;
-    mMapId = spawn->mUnk_10;
-    mSpawnId = spawn->mUnk_12;
+    mMapId = spawn->mSpawnMapId;
+    mSpawnId = spawn->mSpawnId;
     mStateFrames = 0;
     mFlashes = 1;
     mMadeForCollector = 0;
@@ -138,10 +138,10 @@ Item::Item(Unk02040018R *spawn, Map *map, Unk02003260A *collector) : Character(m
     mScale.x = scale.x;
     mScale.y = scale.y;
     mScale.z = scale.z;
-    SetPosition(&spawn->mUnk_04);
-    mUnk_390.x = spawn->mUnk_04.x;
-    mUnk_390.y = spawn->mUnk_04.y;
-    mUnk_390.z = spawn->mUnk_04.z;
+    SetPosition(&spawn->mPosition);
+    mUnk_390.x = spawn->mPosition.x;
+    mUnk_390.y = spawn->mPosition.y;
+    mUnk_390.z = spawn->mPosition.z;
     mFacingMode = 0;
     SetCharacterObjDesc(this, 0);
     mCharacterFlags |= 0x10;
@@ -441,8 +441,8 @@ s32 Item::TryStartTalkOrScript(s32 a) {
 void Item::UpdateTouchArea() {
     if (MapAccess::mUnk_00 != 0) {
         Unk02040018F t = GetMapScreenPosition(&this->MapAccess::mUnk_00, vfunc_08());
-        TPTarget::mScreenX = t.mUnk_00;
-        TPTarget::mScreenY = t.mUnk_04;
+        TPTarget::mScreenX = t.mX;
+        TPTarget::mScreenY = t.mY;
         TPTarget::mTouchDepth = vfunc_08()->z;
     }
 }

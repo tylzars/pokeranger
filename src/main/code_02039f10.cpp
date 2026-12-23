@@ -46,7 +46,7 @@ u16 Pokemon::AdvanceJumpMove(Vec3 *move, int speed) {
         }
         if (move->y + vfunc_08()->y < 0) {
             move->y = -vfunc_08()->y;
-            mRetargetTimer = mRecord->mUnk_16;
+            mRetargetTimer = mRecord->mLandingRetargetTime;
             if (mRetargetTimer > 1) {
                 SetAnimation(0);
             } else {

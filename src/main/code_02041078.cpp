@@ -2,25 +2,25 @@
 
 Vec3 Pokemon::GetFacingPointOffset(u32 facing) {
     Vec3 offset;
-    Unk0203f27cE *record;
+    PokemonAttackParams *record;
     switch (facing) {
         case 0:
         case 1:
-            offset.x = mRecord->mUnk_28->mUnk_0c[facing].mUnk_00 << 9;
-            offset.y = mRecord->mUnk_28->mUnk_0c[facing].mUnk_01 << 9;
-            offset.z = mRecord->mUnk_28->mUnk_0c[facing].mUnk_02 << 9;
+            offset.x = mRecord->mAttackParams->mFacingPointOffsets[facing].mX << 9;
+            offset.y = mRecord->mAttackParams->mFacingPointOffsets[facing].mY << 9;
+            offset.z = mRecord->mAttackParams->mFacingPointOffsets[facing].mZ << 9;
             break;
         case 2:
-            record = mRecord->mUnk_28;
-            offset.x = -record->mUnk_0c[1].mUnk_00 << 9;
-            offset.y = record->mUnk_0c[1].mUnk_01 << 9;
-            offset.z = record->mUnk_0c[1].mUnk_02 << 9;
+            record = mRecord->mAttackParams;
+            offset.x = -record->mFacingPointOffsets[1].mX << 9;
+            offset.y = record->mFacingPointOffsets[1].mY << 9;
+            offset.z = record->mFacingPointOffsets[1].mZ << 9;
             break;
         case 3:
-            record = mRecord->mUnk_28;
-            offset.x = -record->mUnk_0c[0].mUnk_00 << 9;
-            offset.y = record->mUnk_0c[0].mUnk_01 << 9;
-            offset.z = record->mUnk_0c[0].mUnk_02 << 9;
+            record = mRecord->mAttackParams;
+            offset.x = -record->mFacingPointOffsets[0].mX << 9;
+            offset.y = record->mFacingPointOffsets[0].mY << 9;
+            offset.z = record->mFacingPointOffsets[0].mZ << 9;
             break;
     }
     return offset;

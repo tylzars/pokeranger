@@ -29,9 +29,9 @@
 #include "main/code_0202cb30.h"
 
 struct SaveData;
-struct Unk02040018S;
+struct PokemonSpawnParams;
 struct CaptureLine;
-struct Unk0203f27cB;
+struct PokemonRecord;
 
 class CaptureRequest;
 class Pokemon;
@@ -39,8 +39,8 @@ struct Yakumono;
 struct SegmentChain;
 
 struct Unk020346f0D {
-    /* 0x00 */ s32 mUnk_00;
-    /* 0x04 */ s32 mUnk_04;
+    /* 0x00 */ s32 mX;
+    /* 0x04 */ s32 mY;
 };
 
 struct Unk020346f0E {
@@ -88,8 +88,8 @@ struct Unk020346f0G {
 };
 
 struct Unk020346f0I {
-    /* 0x00 */ s32 mUnk_00;
-    /* 0x04 */ u8 mUnk_04;
+    /* 0x00 */ s32 mPokemonId;
+    /* 0x04 */ u8 mCaptured;
     /* 0x05 */ u8 pad_05[0xb];
 };
 
@@ -236,7 +236,7 @@ public:
 class Pokemon : public Character, public HSN::ObjLink<Pokemon> {
 public:
     static void operator delete(void *a) {}
-    Pokemon(Unk02040018S *b, Map *c);
+    Pokemon(PokemonSpawnParams *b, Map *c);
     virtual ~Pokemon();
     virtual void func_v2(CollCommon *a);
     virtual s32 GetCharacterKind();
@@ -309,7 +309,7 @@ public:
     /* 4b0 */ u8 mPartyIndex;
     /* 4b1 */ u8 mUnk_4b1[0x3];
     /* 4b4 */ s32 mStaggerNumber;
-    /* 4b8 */ struct Unk0203f27cB *mRecord;
+    /* 4b8 */ struct PokemonRecord *mRecord;
     /* 4bc */ s32 mStandDesc;
     /* 4c0 */ u8 mWalkRunDescs[0x8];
     /* 4c8 */ s32 mAttack1Desc;
@@ -881,16 +881,16 @@ template <> void HSN::ObjLink<Pokemon>::func_v5();
 
 class Unk020519ccK {
 public:
-    Unk020519ccK(Pokemon *a) : mUnk_00(a) {}
+    Unk020519ccK(Pokemon *a) : mFirst(a) {}
     ~Unk020519ccK() {
-        while (mUnk_00 != 0) {
-            delete mUnk_00;
+        while (mFirst != 0) {
+            delete mFirst;
         }
     }
 
     Pokemon *GetFirstCharacter();
 
-    /* 00 */ Pokemon *mUnk_00;
+    /* 00 */ Pokemon *mFirst;
 };
 
 extern UnkStruct_020f18c8 *gModeMgr;

@@ -15,10 +15,10 @@ void Pokemon::SetBodyOffsetAndRadius(s32 enable) {
     s32 z;
     s32 scale;
     if (enable != 0) {
-        Unk0203f27cB *record = mRecord;
-        x = record->mUnk_05;
-        y = record->mUnk_06;
-        z = record->mUnk_07;
+        PokemonRecord *record = mRecord;
+        x = record->mBodyOffsetX;
+        y = record->mBodyOffsetY;
+        z = record->mBodyOffsetZ;
         if ((u32) GetFacing() >= 2) {
             x = -x;
         }

@@ -294,7 +294,7 @@ void Pokemon::UpdateClipAndShadow(int onClipTerrain) {
     if (hidden != 0 || onClipTerrain != 0) {
         if (hidden != 0) {
             mDrawFlags |= 1;
-        } else if (mRecord->mUnk_13 == 1) {
+        } else if (mRecord->mClipsAtTerrainHeight == 1) {
             s32 terrainHeight = GetRampedTerrainHeight(&(MapColl &) *this, vfunc_08());
             s32 clipHeight = terrainHeight - (vfunc_08()->y >> 9);
             if (clipHeight > 0) {

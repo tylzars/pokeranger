@@ -12,7 +12,7 @@ struct Unk02003260A;
 class Map;
 struct ObjDescEntry;
 struct ObjDescName;
-struct Unk02040018R;
+struct MapObjectSpawnParams;
 class MapItemList;
 struct ItemTable;
 class UnkStruct_02007bc4;

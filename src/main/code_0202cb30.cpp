@@ -165,7 +165,7 @@ inline Shadow::Shadow(s32 a) {
     InitShadow(this, a);
 }
 
-Pokemon::Pokemon(Unk02040018S *spawn, Map *map)
+Pokemon::Pokemon(PokemonSpawnParams *spawn, Map *map)
     : Character(map), mList(0), mNext(0), mPrev(0), mSegmentChain(0), mPokemonFlags(0), mPartyIndex(0),
       mStaggerNumber(0), mShadow(0) {
     Pokemon *self = this;
@@ -341,8 +341,8 @@ Pokemon::Pokemon(Unk02040018S *spawn, Map *map)
         list->mFirst = self;
         self->mList = list;
     }
-    self->mKind = spawn->mUnk_04;
-    species = spawn->mUnk_00;
+    self->mKind = spawn->mKind;
+    species = spawn->mSpecies;
     if (self->mKind == 2) {
         switch (species) {
             case 0x57:
@@ -357,7 +357,7 @@ Pokemon::Pokemon(Unk02040018S *spawn, Map *map)
     if (self->mList != NULL) {
         self->mStaggerNumber = AllocStaggerNumber(self->mList);
     }
-    Vec3 position = spawn->mUnk_0c;
+    Vec3 position = spawn->mPosition;
     if (self->mFlying == 0) {
         if (self->mKind == 2) {
             if (gModeMgr->vfunc_65(0) == 0) {
@@ -367,12 +367,12 @@ Pokemon::Pokemon(Unk02040018S *spawn, Map *map)
     }
     self->SetPosition(&position);
     SetBillboardPosition(&(Billboard &) *self, &position);
-    self->mSpawnHeading = spawn->mUnk_18;
+    self->mSpawnHeading = spawn->mHeading;
     self->mHomePosition.x = position.x;
     self->mHomePosition.y = position.y;
     self->mHomePosition.z = position.z;
-    self->mSpawnId = spawn->mUnk_26;
-    self->mSpawnMapId = spawn->mUnk_24;
+    self->mSpawnId = spawn->mSpawnId;
+    self->mSpawnMapId = spawn->mSpawnMapId;
     Vec3 scale;
     SetVec(&scale, 0x10000, 0x10000, 0x1000);
     self->mScale.x = scale.x;
@@ -414,7 +414,7 @@ Pokemon::Pokemon(Unk02040018S *spawn, Map *map)
     self->mVelocityMax = 0x7fffffff;
     self->mVelocityMin = 204;
     self->mTurnPerFrame = 0x860;
-    self->SetHeading(spawn->mUnk_18);
+    self->SetHeading(spawn->mHeading);
     SetCharacterObjDesc(self, 0);
     SetTouchListed(&(TPTarget &) *self, 1);
     self->mTouchPriority = 4;
@@ -433,7 +433,7 @@ Pokemon::Pokemon(Unk02040018S *spawn, Map *map)
             break;
     }
     if (self->mKind != 1) {
-        self->mPokemonFlags = spawn->mUnk_08;
+        self->mPokemonFlags = spawn->mPokemonFlags;
     }
     for (i = 0; i < 2; i++) {
         self->mMoveValues[i] = 0;
@@ -457,7 +457,7 @@ Pokemon::Pokemon(Unk02040018S *spawn, Map *map)
         self->mFollowPoint = self->mCollisionPush = self->mAttackDirection = *cleared;
     }
     if (self->GetMemberIndex() != 255) {
-        self->mPartyIndex = spawn->mUnk_28;
+        self->mPartyIndex = spawn->mPartyIndex;
     }
     switch (self->GetCharacterId()) {
         case 0x88:
@@ -512,18 +512,18 @@ void SetPokemonSpecies(Pokemon *pokemon, s32 species) {
     Billboard *billboard = pokemon;
     LoadBillboardObjDescs((CachedDataFileRef *) &pokemon->mUnk_45c, billboard, filePath, gPokemonObjDescNames, 16,
                           animSlots, 1);
-    pokemon->mRecord = (Unk0203f27cB *) gPokemonDataTable->mEntries[pokemon->GetCharacterId()].mRecord;
-    SetShadowSize(&pokemon->mShadow, (pokemon->mRecord->mUnk_24->mUnk_02 << 9) / 2);
+    pokemon->mRecord = (PokemonRecord *) gPokemonDataTable->mEntries[pokemon->GetCharacterId()].mRecord;
+    SetShadowSize(&pokemon->mShadow, (pokemon->mRecord->mDrawParams->mShadowSize << 9) / 2);
     pokemon->mBodyRadius = pokemon->mRecord->mBodyRadius << 9;
-    pokemon->mBaseFallAccel = ComputeFallAccel(pokemon, pokemon->mRecord->mUnk_0e);
-    pokemon->mCaptureCountNeeded = pokemon->mRecord->mUnk_1f;
+    pokemon->mBaseFallAccel = ComputeFallAccel(pokemon, pokemon->mRecord->mFallAccelFactor);
+    pokemon->mCaptureCountNeeded = pokemon->mRecord->mCaptureCountNeeded;
     if (pokemon->mKind == 2) {
-        pokemon->mAfterimageSpacing = pokemon->mRecord->mUnk_24->mUnk_09;
+        pokemon->mAfterimageSpacing = pokemon->mRecord->mDrawParams->mAfterimageSpacing;
     }
     u8 size = pokemon->mRecord->mSize;
     pokemon->mTouchShape = 0;
     pokemon->mUnk_24_w = size;
-    pokemon->mMoveKind = pokemon->mRecord->mUnk_01;
+    pokemon->mMoveKind = pokemon->mRecord->mMoveKind;
     pokemon->mFlying = pokemon->mHidesWhileMoving = pokemon->mCanHide = 0;
     pokemon->mHidden = 0;
     switch (pokemon->mMoveKind) {

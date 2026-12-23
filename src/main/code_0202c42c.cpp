@@ -41,19 +41,19 @@ template <> void HSN::ObjLink<Pokemon>::func_v5() {
 }
 
 s32 Pokemon::GetLineTypeExtraValue() {
-    return mRecord->mUnk_30->mUnk_0e;
+    return mRecord->mCaptureParams->mLineTypeExtraValue;
 }
 
 s32 Pokemon::GetLineTypeValue() {
-    return mRecord->mUnk_30->mUnk_0d;
+    return mRecord->mCaptureParams->mLineTypeValue;
 }
 
 s32 Pokemon::GetWazaLevel() {
-    return mRecord->mUnk_2c->mUnk_09;
+    return mRecord->mFieldParams->mWazaLevel;
 }
 
 u32 Pokemon::GetWazaKind() {
-    return mRecord->mUnk_2c->mUnk_08;
+    return mRecord->mFieldParams->mWazaKind;
 }
 
 void Pokemon::SetHeading(s32 heading) {
@@ -83,14 +83,14 @@ s32 Pokemon::GetCharacterPartyIndex() {
 
 s32 Pokemon::GetSpeciesNo() {
     if (mRecord != NULL) {
-        return mRecord->mUnk_22;
+        return mRecord->mSpeciesNo;
     }
     return 1;
 }
 
 s32 Pokemon::GetNoInKind() {
     if (mRecord != NULL) {
-        return mRecord->mUnk_22;
+        return mRecord->mSpeciesNo;
     }
     return 0;
 }

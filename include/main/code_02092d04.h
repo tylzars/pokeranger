@@ -22,7 +22,7 @@ struct EffectEmitter;
 struct YakumonoRow;
 
 struct Yakumono;
-struct Unk02040018R;
+struct MapObjectSpawnParams;
 
 struct YakumonoDrawDesc {
     /* 00 */ void *mFileName;
@@ -192,7 +192,7 @@ struct YakumonoCommandRunner {
 #define YAKUMONO_AFTER_REPLACE 2
 // A map object that Pokemon moves can act on; its data comes from the yakumonolist and yakumono tables.
 struct Yakumono : public Character {
-    Yakumono(Unk02040018R *b, Map *c);
+    Yakumono(MapObjectSpawnParams *b, Map *c);
     virtual ~Yakumono();
     virtual s32 GetCharacterKind();
     virtual s32 GetShownKind();

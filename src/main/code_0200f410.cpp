@@ -1766,11 +1766,11 @@ void Player::UpdateTouchArea() {
     UnkStruct_02007bc4 *a = (UnkStruct_02007bc4 *) this;
     if (a->mMap != NULL) {
         Unk02040018F q = GetMapScreenPosition(&a->mMap, a->vfunc_130());
-        s32 x = q.mUnk_00;
-        s32 y = q.mUnk_04;
+        s32 x = q.mX;
+        s32 y = q.mY;
         if (a->mKind == 1) {
             a->mUnk_35c = x;
-            a->mUnk_360 = *(s32 *) &q.mUnk_04 - 20;
+            a->mUnk_360 = *(s32 *) &q.mY - 20;
         } else {
             s32 t = a->mUnk_550->mTouchOffsetY;
             a->mUnk_35c = x;

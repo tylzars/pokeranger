@@ -81,7 +81,7 @@ int FindLineEndInSight(Pokemon *character, Vec3 *outPosition, s32 *outHeading, s
         }
     }
     if (m == 0) {
-        m = character->mRecord->mUnk_30->mUnk_27;
+        m = character->mRecord->mCaptureParams->mPreferredLineEnd;
     }
     switch (m) {
         case 1:
@@ -167,7 +167,7 @@ Vec3 PickWanderPoint(Pokemon *character) {
         s32 q;
         s32 u;
         s32 v;
-        switch (character->mRecord->mUnk_30->mUnk_0f) {
+        switch (character->mRecord->mCaptureParams->mWanderAreaKind) {
             case 1:
                 p = 0x40;
                 q = 0x4a;
@@ -231,7 +231,7 @@ void PickMoveTarget(Pokemon *a) {
             if (r != 0) {
                 if (MapRandomBelow(100) < r) {
                     if (a->mKind == 2 && IsFullyInView(a) == 0) {
-                        v4 = a->mRecord->mUnk_30->mRandomTargetChance[1];
+                        v4 = a->mRecord->mCaptureParams->mRandomTargetChance[1];
                         if (v4 != 0) {
                             if (MapRandomBelow(100) < v4) {
                                 f = 1;
@@ -296,30 +296,30 @@ Vec3 GetViewSidePoint(Pokemon *character, int farSide) {
     Unk02040018F screenPos = GetMapScreenPosition(&character->mUnk_00, &position);
     s32 screenX;
     if (farSide != 0) {
-        if (screenPos.mUnk_00 > 0x80) {
+        if (screenPos.mX > 0x80) {
             screenX = 0x20;
         } else {
             screenX = 0xe0;
         }
     } else {
-        if (screenPos.mUnk_00 < 0x80) {
+        if (screenPos.mX < 0x80) {
             screenX = 0x20;
         } else {
             screenX = 0xe0;
         }
     }
-    position.x = position.x + ((screenX - screenPos.mUnk_00) << 9);
-    if (screenPos.mUnk_04 < 0x20) {
-        position.z = position.z + ((0x20 - screenPos.mUnk_04) << 9);
-    } else if (screenPos.mUnk_04 > 0xa0) {
-        position.z = position.z + ((0xa0 - screenPos.mUnk_04) << 9);
+    position.x = position.x + ((screenX - screenPos.mX) << 9);
+    if (screenPos.mY < 0x20) {
+        position.z = position.z + ((0x20 - screenPos.mY) << 9);
+    } else if (screenPos.mY > 0xa0) {
+        position.z = position.z + ((0xa0 - screenPos.mY) << 9);
     }
     return position;
 }
 
 int IsNearViewSide(Pokemon *character) {
     Unk02040018F screenPos = GetMapScreenPosition(&character->mUnk_00, character->vfunc_08());
-    if (screenPos.mUnk_00 < 0x40 || screenPos.mUnk_00 > 0xc0) {
+    if (screenPos.mX < 0x40 || screenPos.mX > 0xc0) {
         return 1;
     }
     return 0;
@@ -333,7 +333,7 @@ int HasRisenOutOfView(Pokemon *character) {
         margin = margin + (margin >> 1);
     }
     Unk02040018F screenPos = GetMapScreenPosition(&character->mUnk_00, character->vfunc_08());
-    if (screenPos.mUnk_04 << 9 < -margin) {
+    if (screenPos.mY << 9 < -margin) {
         if (character->vfunc_08()->y > 0xc000) {
             return 1;
         }
@@ -444,34 +444,34 @@ int IsSpecies231Or233Or235Captured(Pokemon *a) {
 }
 
 Pokemon *SpawnPokemonFromCharacter(Pokemon *character, int species, Vec3 *position, int heading) {
-    Unk02040018S params;
-    params.mUnk_00 = species;
-    params.mUnk_04 = character->mKind;
-    params.mUnk_08 = 0;
-    params.mUnk_0c.x = position->x;
-    params.mUnk_0c.y = position->y;
-    params.mUnk_0c.z = position->z;
-    params.mUnk_18 = heading;
-    params.mUnk_24 = 0;
-    params.mUnk_26 = -1;
-    params.mUnk_28 = 1;
+    PokemonSpawnParams params;
+    params.mSpecies = species;
+    params.mKind = character->mKind;
+    params.mPokemonFlags = 0;
+    params.mPosition.x = position->x;
+    params.mPosition.y = position->y;
+    params.mPosition.z = position->z;
+    params.mHeading = heading;
+    params.mSpawnMapId = 0;
+    params.mSpawnId = -1;
+    params.mPartyIndex = 1;
     params.mUnk_2a = 0;
     params.mUnk_2c = character;
     return (Pokemon *) new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&params, character->mUnk_00);
 }
 
 Unk02040018G *SpawnYakumonoFromCharacter(Pokemon *character, int yakumonoId, Vec3 *position) {
-    Unk02040018R params;
-    params.mUnk_00 = yakumonoId;
-    params.mUnk_04.x = position->x;
-    params.mUnk_04.y = position->y;
-    params.mUnk_04.z = position->z;
-    params.mUnk_10 = character->GetSpawnMapId();
-    params.mUnk_12 = character->GetSpawnId();
+    MapObjectSpawnParams params;
+    params.mObjectId = yakumonoId;
+    params.mPosition.x = position->x;
+    params.mPosition.y = position->y;
+    params.mPosition.z = position->z;
+    params.mSpawnMapId = character->GetSpawnMapId();
+    params.mSpawnId = character->GetSpawnId();
     Unk02040018G *yakumono =
         (Unk02040018G *) new (TakeFreeCharacter(gCharacterMgr)) Yakumono(&params, character->mUnk_00);
     SetSpawnSlotCharacter(character->mUnk_00->mSpawnMgr, (Unk02003260A *) yakumono, character->mSpawnId);
-    yakumono->mUnk_478 = character->mSpawnCharacterId;
+    yakumono->mSpawnCharacterId = character->mSpawnCharacterId;
     return yakumono;
 }
 

@@ -47,7 +47,7 @@ struct SegmentChain {
     /* 008 */ Billboard *mBillboards[10];
     /* 030 */ ObjDescEntry *mAnimations[2][4];
     /* 050 */ u16 mDistanceMoved;
-    /* 052 */ u16 mUnk_52;
+    /* 052 */ u16 mOwnerAnimStepCount;
     /* 054 */ Vec3 mLastOwnerPos;
     /* 060 */ s32 mHeadDistance;
     /* 064 */ u8 mTrailHead;
