@@ -1,5 +1,7 @@
 #include "ov007/code_020fa3a0_ov007.h"
-#include "main/code_01ff8000.h"
+#include "types.h"
+#include "itcm/code_01ff8000.h"
+#include "itcm/code_01ff8a34.h"
 #include "main/code_02066774.h"
 #include "main/code_02066e28.h"
 #include "main/code_02007010.h"

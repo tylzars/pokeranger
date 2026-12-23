@@ -1,5 +1,10 @@
 #include "main/code_020459f0.h"
-#include "main/code_02045748.h"
+#include "types.h"
+#include "main/code_02007048.h"
+#include "main/code_020079b0.h"
+#include "main/code_020346f0.h"
+#include "main/code_02044af8.h"
+#include "main/code_02044bd4.h"
 
 static const SegmentDef gHaganeilSegmentDefs[8] = {
     {0, {0}, 0x1b28, 0x10000}, {3, {0}, 0x1f40, 0xee48}, {0, {0}, 0x1f40, 0xdac0}, {3, {0}, 0x1f40, 0xc000},

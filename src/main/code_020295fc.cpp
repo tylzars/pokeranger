@@ -28,7 +28,9 @@
 #include "code_020c4fd4.h"
 #include "main/code_020b6508.h"
 #include "main/code_020296f4.h"
-#include "main/code_01ff8000.h"
+#include "types.h"
+#include "itcm/code_01ff8000.h"
+#include "itcm/code_01ff8a34.h"
 #include "itcm/code_01ffa148.h"
 #include "main/code_0202ac08.h"
 

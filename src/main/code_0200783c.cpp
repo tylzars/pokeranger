@@ -4,7 +4,9 @@
 #include "main/code_02007960.h"
 #include "main/code_02007048.h"
 #include "main/code_020021e8.h"
-#include "main/code_01ff8000.h"
+#include "types.h"
+#include "itcm/code_01ff8000.h"
+#include "itcm/code_01ff8a34.h"
 #include "main/code_020346f0.h"
 
 void ResetBillboardAnimator(BillboardAnimator *anim) {

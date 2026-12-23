@@ -1,7 +1,10 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_020a2fb4.h"
+#include "main/code_02003260.h"
+#include "main/code_02003260G.h"
+#include "main/code_0209b0fc.h"
+#include "main/sin_cos.h"
 #include "main/code_0209af3c.h"
 #include "main/code_02092d04.h"
 #include "main/code_02098a3c.h"
