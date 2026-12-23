@@ -143,14 +143,13 @@ MapBg::MapBg(MapBgParams *params) {
             mapBytes = mapCols * mapRows * 2;
             mScreenMapCopy = (s16 *) AllocBlock(mapBytes * 2);
             if (mapCols == mParams.mMapWidth) {
-                MI_CpuCopy8((u8 *) mParams.mScreenMap +
-                                (mAnimBounds.mMapRect[0] + mAnimBounds.mMapRect[1] * mParams.mMapWidth) * 2,
+                MI_CpuCopy8(mParams.mScreenMap +
+                                (mAnimBounds.mMapRect[0] + mAnimBounds.mMapRect[1] * mParams.mMapWidth),
                             mScreenMapCopy, mapBytes);
             } else {
                 for (value = 0; value < mapRows; value++) {
-                    MI_CpuCopy8((u8 *) mParams.mScreenMap +
-                                    (mAnimBounds.mMapRect[0] + mParams.mMapWidth * (mAnimBounds.mMapRect[1] + value)) *
-                                        2,
+                    MI_CpuCopy8(mParams.mScreenMap +
+                                    (mAnimBounds.mMapRect[0] + mParams.mMapWidth * (mAnimBounds.mMapRect[1] + value)),
                                 mScreenMapCopy + value * mapCols, mapCols * 2);
                 }
             }
@@ -165,7 +164,7 @@ MapBg::MapBg(MapBgParams *params) {
         } else {
             mCurrentChars = (void *) mParams.mChars;
             mCurrentPalette = mParams.mPalette;
-            mCurrentScreenMap = (s16 *) mParams.mScreenMap;
+            mCurrentScreenMap = mParams.mScreenMap;
         }
     } else {
         value = mParams.mCellTiles * 8;

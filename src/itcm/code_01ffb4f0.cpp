@@ -61,7 +61,7 @@ struct BgAnimBoundsData {
 
 struct BgAnimSlotSetup {
     /* 00 */ const void *mSourcePalette;
-    /* 04 */ u32 mSourceScreenMap;
+    /* 04 */ const s16 *mSourceScreenMap;
     /* 08 */ u32 mSourceChars;
     union {
         /* 0c */ BgAnimBounds mBounds;
@@ -365,11 +365,11 @@ extern "C" void AdvanceMapBgAnims(MapBg *mapBg) {
                 setup.mDest.mTileBytes = mapBg->mParams.mTileBytes;
             } else {
                 setup.mSourcePalette = mapBg->mPaletteCopy;
-                setup.mSourceScreenMap = (u32) mapBg->mScreenMapCopy;
+                setup.mSourceScreenMap = mapBg->mScreenMapCopy;
                 setup.mSourceChars = (u32) mapBg->mCharsCopy;
                 setup.mBounds = mapBg->mAnimBounds;
                 setup.mDest.mPalette = (void *) mapBg->mParams.mPalette;
-                setup.mDest.mScreenMap = (void *) mapBg->mParams.mScreenMap;
+                setup.mDest.mScreenMap = mapBg->mParams.mScreenMap;
                 setup.mDest.mChars = (void *) mapBg->mParams.mChars;
                 setup.mDest.mMapWidth = mapBg->mParams.mMapWidth;
                 setup.mDest.mTileBytes = mapBg->mParams.mTileBytes;

@@ -31,8 +31,7 @@ void DrawMessageGlyph(MessageBitmap *bitmap, s32 code) {
         x = x | secondBits;
         if (x != 0) {
             s32 y = bitmap->mPenY + j;
-            dest = (u32 *) (bitmap->mPixels + (bitmap->mTileWidth * (y >> 3) << 5) + ((bitmap->mPenX & ~7) << 2) +
-                            ((y & 7) << 2));
+            dest = bitmap->mPixels + (bitmap->mTileWidth * (y >> 3) << 3) + (bitmap->mPenX & ~7) + (y & 7);
             if ((x & 0x00ff0000) != 0) {
                 u32 textMask = SpreadByteBits(textBits >> 16);
                 u32 secondMask = SpreadByteBits(secondBits >> 16);
@@ -74,10 +73,10 @@ void ScrollMessageRows(MessageBitmap *bitmap, s32 destY, s32 srcY, s32 rows, s32
     u32 *dest;
     s32 line;
     for (line = 0; line < rows; line++) {
-        u8 *base = bitmap->mPixels + (bitmap->mTileWidth * (line + srcY >> 3) << 5);
-        source = (u32 *) (base + ((line + srcY & 7) << 2));
-        base = bitmap->mPixels + (bitmap->mTileWidth * (line + destY >> 3) << 5);
-        dest = (u32 *) (base + ((line + destY & 7) << 2));
+        u32 *base = bitmap->mPixels + (bitmap->mTileWidth * (line + srcY >> 3) << 3);
+        source = base + (line + srcY & 7);
+        base = bitmap->mPixels + (bitmap->mTileWidth * (line + destY >> 3) << 3);
+        dest = base + (line + destY & 7);
         for (j = 0; j < bitmap->mTileWidth; j++) {
             *dest = *source;
             source += 8;
@@ -89,8 +88,8 @@ void ScrollMessageRows(MessageBitmap *bitmap, s32 destY, s32 srcY, s32 rows, s32
     color = color | color << 4;
     u32 fill = color << 24 | (color << 16 | (color | color << 8));
     for (i = 0; i < clearRows; i++) {
-        u8 *clearBase = bitmap->mPixels + (bitmap->mTileWidth * (i + rows >> 3) << 5);
-        dest = (u32 *) (clearBase + ((i + rows & 7) << 2));
+        u32 *clearBase = bitmap->mPixels + (bitmap->mTileWidth * (i + rows >> 3) << 3);
+        dest = clearBase + (i + rows & 7);
         for (j = 0; j < bitmap->mTileWidth; j++) {
             *dest = fill;
             dest += 8;

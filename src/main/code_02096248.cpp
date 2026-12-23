@@ -232,8 +232,7 @@ void DrawTextGlyph(TextPrinter *printer, s32 code) {
     s32 shift = (printer->mPenX & 7) * 4;
     s32 backShift = 32 - shift;
     row = printer->mPenY & 7;
-    u32 *dest = (u32 *) ((u8 *) printer->mPixels +
-                         (((printer->mPenX >> 3) + (printer->mPenY >> 3) * printer->mTileWidth) << 5) + row * 4);
+    u32 *dest = printer->mPixels + (((printer->mPenX >> 3) + (printer->mPenY >> 3) * printer->mTileWidth) << 3) + row;
     rowSkip = (printer->mTileWidth - 1) << 3;
     rows = printer->mGlyphHeight;
     s32 height = printer->mHeight;

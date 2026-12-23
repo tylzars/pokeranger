@@ -38,12 +38,12 @@ void SetMessageProportional(MessageBitmap *bitmap, s32 proportional) {
     }
 }
 
-void InitMessageBitmap(MessageBitmap *bitmap, s32 tileWidth, s32 tileHeight, u8 *pixels) {
+void InitMessageBitmap(MessageBitmap *bitmap, s32 tileWidth, s32 tileHeight, u32 *pixels) {
     bitmap->mFlags = MESSAGE_BITMAP_PROPORTIONAL;
     bitmap->mTileWidth = tileWidth;
     bitmap->mTileHeight = tileHeight;
     if (pixels == NULL) {
-        bitmap->mPixels = (u8 *) new PixelByte[bitmap->GetPixelsSize()];
+        bitmap->mPixels = (u32 *) new PixelByte[bitmap->GetPixelsSize()];
         bitmap->mFlags |= MESSAGE_BITMAP_OWNS_PIXELS;
     } else {
         bitmap->mPixels = pixels;

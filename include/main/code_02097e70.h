@@ -17,7 +17,7 @@ struct PixelByte {
     /* 00 */ u8 mValue;
 };
 
-void InitMessageBitmap(MessageBitmap *bitmap, s32 tileWidth, s32 tileHeight, u8 *pixels);
+void InitMessageBitmap(MessageBitmap *bitmap, s32 tileWidth, s32 tileHeight, u32 *pixels);
 void SetMessageProportional(MessageBitmap *bitmap, s32 proportional);
 
 struct FontData;
@@ -35,7 +35,7 @@ public:
     /* 08 */ u8 mTileWidth;
     /* 09 */ u8 mTileHeight;
     /* 0a */ u8 pad_0a[0x2];
-    /* 0c */ u8 *mPixels;
+    /* 0c */ u32 *mPixels;
     /* 10 */ u8 mTextColor;
     /* 11 */ u8 mBackColor;
     /* 12 */ u8 mSecondColor;
