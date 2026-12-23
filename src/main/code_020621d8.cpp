@@ -210,13 +210,13 @@ void LoadHpGaugeFiles(InfoHpGauge *gauge) {
     ReadFileData(&file, gauge->mBaseFile, 0);
     DC_FlushRange(gauge->mBaseFile, GetFileDataSize(&file));
     LoadDataFileData(&dataFile, gauge->mBaseFile, GetFileDataSize(&file));
-    gauge->mBaseDesc = (s32) GetDataFileEntry(&dataFile, 0);
+    gauge->mBaseDesc = GetDataFileEntry(&dataFile, 0);
     OpenCompressibleFile(&file, "menu/disk.dat");
     gauge->mDiskFile = AllocBlock(((GetFileDataSize(&file) >> 2) + 1) << 2);
     ReadFileData(&file, gauge->mDiskFile, 0);
     DC_FlushRange(gauge->mDiskFile, GetFileDataSize(&file));
     LoadDataFileData(&dataFile, gauge->mDiskFile, GetFileDataSize(&file));
-    gauge->mDiskDesc = (s32) GetDataFileEntry(&dataFile, 0);
+    gauge->mDiskDesc = GetDataFileEntry(&dataFile, 0);
     OpenCompressibleFile(&file, "menu/point.dat");
     gauge->mPointFile = AllocBlock(((GetFileDataSize(&file) >> 2) + 1) << 2);
     ReadFileData(&file, gauge->mPointFile, 0);
@@ -417,7 +417,7 @@ void SetupHpGaugeObjs(InfoHpGauge *gauge) {
     }
     if (gauge->mPointObjs[0] == NULL) {
         gauge->mPointObjs[0] = new InfoHpGaugePointObj(0);
-        SetObjDesc(gauge->mPointObjs[0], (s32) gauge->mPointDesc, 3, TRUE);
+        SetObjDesc(gauge->mPointObjs[0], (u8 *) gauge->mPointDesc, 3, TRUE);
         SetObjPosition(gauge->mPointObjs[0], 50, 10);
         func_02029ee4(gauge->mPointObjs[0], 1);
         for (i = 1; i < HP_GAUGE_POINT_COUNT; i++) {
@@ -431,7 +431,7 @@ void SetupHpGaugeObjs(InfoHpGauge *gauge) {
     }
     if (gauge->mPartnerGaugeObjs[0] == NULL) {
         gauge->mPartnerGaugeObjs[0] = new InfoHpGaugeObj(0x800);
-        SetObjDesc(gauge->mPartnerGaugeObjs[0], (s32) gauge->mBoostDesc, 4, TRUE);
+        SetObjDesc(gauge->mPartnerGaugeObjs[0], (u8 *) gauge->mBoostDesc, 4, TRUE);
         SetObjPosition(gauge->mPartnerGaugeObjs[0], 57, 28);
         func_02029ee4(gauge->mPartnerGaugeObjs[0], 1);
         SetObjParked(gauge->mPartnerGaugeObjs[0], TRUE);

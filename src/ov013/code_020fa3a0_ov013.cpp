@@ -1378,7 +1378,7 @@ void CommuScrollBarCtrl::func_v0() {
     if (mUnk_20[0] == 0) {
         p = new CommuArrowObj(0);
         mUnk_20[0] = p;
-        SetObjDesc(mUnk_20[0], (s32) r, 2, 1);
+        SetObjDesc(mUnk_20[0], r, 2, 1);
         SetObjPosition(mUnk_20[0], 240, 50);
         func_0208db1c(mUnk_20[0], 1);
         SetTouchObjArea(mUnk_20[0], TOUCH_AREA_AT_OBJ, -12, -8, 6, 8);
@@ -1696,7 +1696,7 @@ void CommuSetString::CommuCursor::func_ov013_02104918(u8 a, s32 b, s32 c, s32 d,
 }
 
 CommuSetString::CommuCursorSub::CommuCursorSub(u8 *a) : Obj(32) {
-    SetObjDesc(this, (s32) a, 0, 1);
+    SetObjDesc(this, a, 0, 1);
     SetObjAnim(this, 0);
     SetObjParked(this, 1);
 }
@@ -2407,7 +2407,7 @@ void ModeCommu::func_ov013_02102570() {
     CursorObjBase *p;
     Obj *q;
     CommuAntennaObj *r;
-    s32 t;
+    u8 *t;
     s32 i;
     ClearDataFile(&u);
     InitFile(&f);
@@ -2416,19 +2416,19 @@ void ModeCommu::func_ov013_02102570() {
     ReadFileData(&f, mUnk_b5b8, 0);
     DC_FlushRange(mUnk_b5b8, GetFileDataSize(&f));
     LoadDataFileData(&u, mUnk_b5b8, GetFileDataSize(&f));
-    mUnk_b630 = (s32) GetDataFileEntry(&u, 0);
+    mUnk_b630 = GetDataFileEntry(&u, 0);
     OpenCompressibleFile(&f, "mainmenu/icon_rnet_base2.dat");
     mUnk_b5bc = AllocBlock(func_ov013_02102570_inline(&f, 1));
     ReadFileData(&f, mUnk_b5bc, 0);
     DC_FlushRange(mUnk_b5bc, GetFileDataSize(&f));
     LoadDataFileData(&u, mUnk_b5bc, GetFileDataSize(&f));
-    mUnk_b634 = (s32) GetDataFileEntry(&u, 0);
+    mUnk_b634 = GetDataFileEntry(&u, 0);
     OpenCompressibleFile(&f, "mainmenu/icon_rnet_base3.dat");
     mUnk_b5b4 = AllocBlock(func_ov013_02102570_inline(&f, 1));
     ReadFileData(&f, mUnk_b5b4, 0);
     DC_FlushRange(mUnk_b5b4, 4);
     LoadDataFileData(&u, mUnk_b5b4, GetFileDataSize(&f));
-    t = (s32) GetDataFileEntry(&u, 0);
+    t = GetDataFileEntry(&u, 0);
     p = &(new Unk0208e19c(0x800))->mUnk_00;
     mUnk_b600 = p;
     func_0208e074(mUnk_b600, t, 0, 2, 2, 1, 1);
@@ -2450,7 +2450,7 @@ void ModeCommu::func_ov013_02102570() {
     ReadFileData(&f, mUnk_b5cc, 0);
     DC_FlushRange(mUnk_b5cc, GetFileDataSize(&f));
     LoadDataFileData(&u, mUnk_b5cc, GetFileDataSize(&f));
-    t = (s32) GetDataFileEntry(&u, 0);
+    t = GetDataFileEntry(&u, 0);
     mUnk_b620 = new Obj(0);
     SetObjDesc(mUnk_b620, t, 1, 1);
     SetObjAnim(mUnk_b620, 0);
@@ -2461,7 +2461,7 @@ void ModeCommu::func_ov013_02102570() {
     ReadFileData(&f, mUnk_b5c8, 0);
     DC_FlushRange(mUnk_b5c8, GetFileDataSize(&f));
     LoadDataFileData(&u, mUnk_b5c8, GetFileDataSize(&f));
-    t = (s32) GetDataFileEntry(&u, 0);
+    t = GetDataFileEntry(&u, 0);
     r = new CommuAntennaObj(32);
     mUnk_b618 = r;
     SetObjDesc(mUnk_b618, t, 1, 1);
@@ -2580,7 +2580,7 @@ void ModeCommu::func_ov013_02101ff8(u32 b, s32 c, s32 d, u32 e) {
         ReadFileData(&f, mUnk_b5c0, 0);
         DC_FlushRange(mUnk_b5c0, GetFileDataSize(&f));
         LoadDataFileData(&u, mUnk_b5c0, GetFileDataSize(&f));
-        mUnk_b638 = (s32) GetDataFileEntry(&u, 0);
+        mUnk_b638 = GetDataFileEntry(&u, 0);
         if (func_ov013_02100398_inline2(&f) != 0) {
             FS_CloseFile(&f);
         }
@@ -2612,7 +2612,7 @@ void ModeCommu::func_ov013_02101e78() {
         ReadFileData(&f, mUnk_b5c4, 0);
         DC_FlushRange(mUnk_b5c4, GetFileDataSize(&f));
         LoadDataFileData(&u, mUnk_b5c4, GetFileDataSize(&f));
-        mUnk_b63c = (s32) GetDataFileEntry(&u, 0);
+        mUnk_b63c = GetDataFileEntry(&u, 0);
         if (func_ov013_02100398_inline2(&f) != 0) {
             FS_CloseFile(&f);
         }
@@ -2649,7 +2649,7 @@ void ModeCommu::func_ov013_02101d70() {
         ReadFileData(&f, mUnk_b5d0, 0);
         DC_FlushRange(mUnk_b5d0, GetFileDataSize(&f));
         LoadDataFileData(&u, mUnk_b5d0, GetFileDataSize(&f));
-        mUnk_b640 = (s32) GetDataFileEntry(&u, 0);
+        mUnk_b640 = GetDataFileEntry(&u, 0);
         if (func_ov013_02100398_inline2(&f) != 0) {
             FS_CloseFile(&f);
         }
@@ -2678,7 +2678,7 @@ void ModeCommu::func_ov013_02101c6c() {
         ReadFileData(&f, mUnk_b5d4, 0);
         DC_FlushRange(mUnk_b5d4, GetFileDataSize(&f));
         LoadDataFileData(&u, mUnk_b5d4, GetFileDataSize(&f));
-        mUnk_b644 = (s32) GetDataFileEntry(&u, 0);
+        mUnk_b644 = GetDataFileEntry(&u, 0);
         if (func_ov013_02100398_inline2(&f) != 0) {
             FS_CloseFile(&f);
         }

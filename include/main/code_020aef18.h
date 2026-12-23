@@ -49,7 +49,7 @@ public:
     DemoPen();
     virtual ~DemoPen();
 
-    /* 50 */ void *mStandDesc;
+    /* 50 */ u8 *mStandDesc;
 };
 
 void InitDemoPenPoint(Vec3 *point);

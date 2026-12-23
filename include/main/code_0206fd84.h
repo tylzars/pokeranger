@@ -336,7 +336,7 @@ public:
     virtual s32 func_v5(u32 a, u32 b);
 
     /* 1c */ void *mUnk_1c;
-    /* 20 */ void *mUnk_20;
+    /* 20 */ u8 *mUnk_20;
     /* 24 */ ArrowObj *mUnk_24[3];
     /* 30 */ s16 mUnk_30;
 };
@@ -432,10 +432,10 @@ public:
     /* 754c */ void *mUnk_754c;
     /* 7550 */ void *mUnk_7550;
     /* 7554 */ void *mUnk_7554;
-    /* 7558 */ s32 mUnk_7558;
-    /* 755c */ s32 mUnk_755c;
-    /* 7560 */ void *mUnk_7560;
-    /* 7564 */ s32 mUnk_7564;
+    /* 7558 */ u8 *mUnk_7558;
+    /* 755c */ u8 *mUnk_755c;
+    /* 7560 */ u8 *mUnk_7560;
+    /* 7564 */ u8 *mUnk_7564;
     /* 7568 */ s32 mUnk_7568;
     /* 756c */ s32 mUnk_756c;
     /* 7570 */ CursorObjBase *mUnk_7570[6];
@@ -481,7 +481,7 @@ public:
     virtual s32 func_v5(u32 a, u32 b);
 
     /* 1c */ void *mUnk_1c;
-    /* 20 */ void *mUnk_20;
+    /* 20 */ u8 *mUnk_20;
     /* 24 */ ArrowObj *mUnk_24[3];
     /* 30 */ s16 mUnk_30;
 };
@@ -584,7 +584,7 @@ public:
     /* 1354 */ UnkStruct_0208eebc mUnk_1354;
     /* 13c4 */ UnkStruct_0208eebc mUnk_13c4;
     /* 1434 */ s32 mUnk_1434;
-    /* 1438 */ u32 mUnk_1438;
+    /* 1438 */ u8 *mUnk_1438;
     /* 143c */ void *mUnk_143c;
     /* 1440 */ Obj *mUnk_1440;
     /* 1444 */ Obj *mUnk_1444[5];
@@ -1301,7 +1301,7 @@ public:
     virtual void DrawObj();
 
     /* 4c */ void *mUnk_4c;
-    /* 50 */ s32 mUnk_50;
+    /* 50 */ u8 *mUnk_50;
     /* 54 */ u8 mUnk_54;
     /* 58 */ s32 mUnk_58;
 };
@@ -1817,8 +1817,8 @@ void func_0208df3c(CursorObjBase *a, u8 b);
 void func_0208df44(CursorObjBase *a, s32 b, s32 c, signed char d, signed char e, u8 f);
 void func_0208df64(CursorObjBase *a, s32 b, s32 c, s32 d);
 void func_0208e020(CursorObjBase *a, s32 b);
-void func_0208e040(CursorObjBase *a, s32 b, s32 c, s32 d, s32 e, u8 f, u8 g);
-void func_0208e074(CursorObjBase *a, s32 b, s32 c, s32 d, s32 e, u8 f, u8 g);
+void func_0208e040(CursorObjBase *a, u8 *b, s32 c, s32 d, s32 e, u8 f, u8 g);
+void func_0208e074(CursorObjBase *a, u8 *b, s32 c, s32 d, s32 e, u8 f, u8 g);
 void func_0208e114(CursorObjBase *a, u32 b, s32 c);
 
 void func_0208e140(CursorObjBase *p, s32 q, s32 r);
@@ -1828,7 +1828,7 @@ class UnkStruct_0208e818;
 void func_0208e160(CursorObjBase *a, s32 b);
 CursorObjBase *func_0208e19c(CursorObjBase *a);
 void func_0208e1d4(ZukanIcon *a, s32 b, s32 c, s32 d, signed char e);
-void func_0208e2a8(ZukanIcon *a, s32 b, s32 c);
+void func_0208e2a8(ZukanIcon *a, u8 *b, s32 c);
 void func_0208e2c4(ZukanIcon *a, u8 b);
 void func_0208e2fc(ZukanIcon *a, s32 b, s32 c);
 void func_0208e334(ZukanIcon *a, s32 b);

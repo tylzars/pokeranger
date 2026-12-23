@@ -117,7 +117,7 @@ void QueueBgScreenRect(Bg *background, u32 bgNumber, s32 tileX, s32 tileY, u16 *
         rowCount = rowSpans[0] + rowSpans[1] + rowSpans[2];
     }
     for (i = 0; i < rowCount; i++) {
-        screenOffset = GetBgScreenOffset((u32) background, bgNumber, tileX + colSpans[0], tileY + i);
+        screenOffset = GetBgScreenOffset(background, bgNumber, tileX + colSpans[0], tileY + i);
         if (bgWidth == 64) {
             rowMap = (u16 *) GetBgWideScreenRow((Unk0202b990 *) background, i);
         } else {
@@ -138,9 +138,9 @@ void QueueBgScreenRect(Bg *background, u32 bgNumber, s32 tileX, s32 tileY, u16 *
                         z[1] = colSpans[2] * 2;
                         QueueBgScreenMap(
                             background, bgNumber, rowMap + (colSpans[0] + colSpans[1]),
-                            AddScreenOffset(GetBgScreenOffset((u32) background, bgNumber,
-                                                              tileX + colSpans[0] + colSpans[1], tileY + i),
-                                            blockOffset),
+                            AddScreenOffset(
+                                GetBgScreenOffset(background, bgNumber, tileX + colSpans[0] + colSpans[1], tileY + i),
+                                blockOffset),
                             z[1]);
                     }
                 }

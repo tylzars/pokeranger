@@ -164,7 +164,7 @@ MessageWindowObject::MessageWindowObject(s32 b, s32 c, s32 d, u8 *e) : Obj(0) {
             mUnk_5c = GetDataFileEntry(&g, 0);
             func_0209a830(this, c, d);
             SetObjParked(this, 0);
-            SetObjDesc(this, (s32) mUnk_5c, mUnk_58, 1);
+            SetObjDesc(this, mUnk_5c, mUnk_58, 1);
             break;
         case 2:
             mUnk_58 = 1;
@@ -176,11 +176,11 @@ MessageWindowObject::MessageWindowObject(s32 b, s32 c, s32 d, u8 *e) : Obj(0) {
             mUnk_5c = GetDataFileEntry(&g, 0);
             func_0209a830(this, c - 10, d - 11);
             SetObjParked(this, 0);
-            SetObjDesc(this, (s32) mUnk_5c, mUnk_58, 1);
+            SetObjDesc(this, mUnk_5c, mUnk_58, 1);
             break;
         default:
             mUnk_58 = 4;
-            SetObjDesc(this, (s32) e, mUnk_58, 1);
+            SetObjDesc(this, e, mUnk_58, 1);
             mUnk_5c = e;
             SetObjAnim(this, b - 3);
             func_0209a830(this, c - 10, d - 11);

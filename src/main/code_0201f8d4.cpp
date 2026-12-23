@@ -55,7 +55,7 @@ s32 IsSubScreenFadedIn(void *fade) {
 }
 
 // A duration of -1 takes the default of the screen's current fade mode. State 1 fades the screen in, 2 fades it out.
-void StartScreenFade(s32 fade, s32 screen, s32 state, s32 frames, s32 delay) {
+void StartScreenFade(void *fade, s32 screen, s32 state, s32 frames, s32 delay) {
     if (frames == -1) {
         frames = data_020dd300[data_020f194c[screen].mUnk_00];
     }
@@ -65,7 +65,7 @@ void StartScreenFade(s32 fade, s32 screen, s32 state, s32 frames, s32 delay) {
     data_020f194c[screen].mUnk_12 = frames;
     data_020f194c[screen].mUnk_14 += delay;
     if (frames == 0 && delay == 0) {
-        ((void (*)(s32)) func_0202004c)(fade);
+        ((void (*)(void *)) func_0202004c)(fade);
     }
 }
 
@@ -94,7 +94,7 @@ void FadeInMainScreenEx(void *fade, s32 frames, s32 delay) {
             SetScreenFadeMode(fade, 0, 2);
             break;
     }
-    StartScreenFade((s32) fade, 0, 1, frames, delay);
+    StartScreenFade(fade, 0, 1, frames, delay);
     if (GetVramTextureOffset(&data_020f191c) != 0) {
         ReleaseTextureVram(&data_020f191c);
     }
@@ -121,7 +121,7 @@ void FadeInSubScreen(void *fade, s32 frames) {
             StartSubScreenFadeToWhite(fade, frames);
             break;
     }
-    StartScreenFade((s32) fade, 1, 1, frames, 0);
+    StartScreenFade(fade, 1, 1, frames, 0);
 }
 
 int IsMainScreenFadeDone(void *fade) {
@@ -147,39 +147,39 @@ s32 GetMainScreenFadeRemaining(void *fade) {
 
 void StartMainFadeToBlack(void *fade, s32 frames) {
     SetScreenFadeMode(fade, 0, 1);
-    StartScreenFade((s32) fade, 0, 2, frames, 0);
+    StartScreenFade(fade, 0, 2, frames, 0);
 }
 
 void StartSubFadeToBlack(void *fade, s32 frames) {
     SetScreenFadeMode(fade, 1, 1);
-    StartScreenFade((s32) fade, 1, 2, frames, 0);
+    StartScreenFade(fade, 1, 2, frames, 0);
 }
 
 void StartMainScreenFadeToWhite(void *mgr, s32 frames) {
     SetScreenFadeMode(mgr, 0, 2);
-    StartScreenFade((s32) mgr, 0, 2, frames, 0);
+    StartScreenFade(mgr, 0, 2, frames, 0);
 }
 
 void StartSubScreenFadeToWhite(void *mgr, s32 frames) {
     SetScreenFadeMode(mgr, 1, 2);
-    StartScreenFade((s32) mgr, 1, 2, frames, 0);
+    StartScreenFade(mgr, 1, 2, frames, 0);
 }
 
 void func_0202017c(void *a, s32 b, s32 c) {
     SetScreenFadeMode(a, 0, 3);
-    StartScreenFade((s32) a, 0, 2, c, 0);
+    StartScreenFade(a, 0, 2, c, 0);
     data_020f1900 = b;
 }
 
 void func_02020150(void *a, s32 b, s32 c) {
     SetScreenFadeMode(a, 0, 3);
-    StartScreenFade((s32) a, 0, 1, c, 0);
+    StartScreenFade(a, 0, 1, c, 0);
     data_020f1900 = b;
 }
 
 void func_02020130(void *a, s32 b) {
     SetScreenFadeMode(a, 0, 4);
-    StartScreenFade((s32) a, 0, 2, 90, 0);
+    StartScreenFade(a, 0, 2, 90, 0);
 }
 
 void func_02020114(void *a, s32 b) {

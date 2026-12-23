@@ -40,7 +40,7 @@ s32 UnkStruct_02007bc4::func_02008744(Vec3 *param_1) {
     s32 m = VEC_Mag(&a);
     s32 q = (mUnk_62c->mUnk_be << 9) / 3600;
     s64 r = (s64) (m << 1) * q;
-    mUnk_664 = FX_Sqrt((s32) (r + 0x800 >> 12));
+    mUnk_664 = FX_Sqrt(r + 0x800 >> 12);
     mUnk_724 = param_1->x;
     mUnk_728 = param_1->y;
     mUnk_72c = param_1->z;

@@ -551,12 +551,12 @@ public:
     /* b624 */ Obj *mUnk_b624;
     /* b628 */ Obj *mUnk_b628;
     /* b62c */ SubTextureObj *mUnk_b62c;
-    /* b630 */ s32 mUnk_b630;
-    /* b634 */ s32 mUnk_b634;
-    /* b638 */ s32 mUnk_b638;
-    /* b63c */ s32 mUnk_b63c;
-    /* b640 */ s32 mUnk_b640;
-    /* b644 */ s32 mUnk_b644;
+    /* b630 */ u8 *mUnk_b630;
+    /* b634 */ u8 *mUnk_b634;
+    /* b638 */ u8 *mUnk_b638;
+    /* b63c */ u8 *mUnk_b63c;
+    /* b640 */ u8 *mUnk_b640;
+    /* b644 */ u8 *mUnk_b644;
     /* b648 */ CommuScrollBarCtrl mUnk_b648;
     /* b678 */ UnkStruct_02106a30 mUnk_b678;
     /* b688 */ UnkStruct_02105e88 mUnk_b688;

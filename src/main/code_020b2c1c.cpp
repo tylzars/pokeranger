@@ -726,10 +726,10 @@ u8 ReadCardBackup(CardBackup *backup, s32 offset, void *dest, s32 size, ...) {
     switch (backup->mType) {
         case 0x901:
         case 0xd01:
-            done = func_020cfc70((u32) offset, (u32) dest, size, 0, 0, 0, 6, 1, 0);
+            done = func_020cfc70(offset, (u32) dest, size, 0, 0, 0, 6, 1, 0);
             break;
         case 0x1202:
-            done = func_020cfc70((u32) offset, (u32) dest, size, 0, 0, 0, 6, 1, 0);
+            done = func_020cfc70(offset, (u32) dest, size, 0, 0, 0, 6, 1, 0);
             break;
         default:
             done = 0;

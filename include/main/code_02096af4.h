@@ -119,7 +119,7 @@ public:
     KeyWaitObj();
     virtual ~KeyWaitObj() {}
 
-    /* 50 */ s32 mStandDesc;
+    /* 50 */ u8 *mStandDesc;
 };
 
 void SetKeyWaitObjParked(KeyWaitObj *obj, s32 parked);
@@ -158,7 +158,7 @@ public:
     virtual void vfunc_08();
     virtual void DrawObj();
 
-    /* 50 */ s32 mStandDesc;
+    /* 50 */ u8 *mStandDesc;
     /* 54 */ u8 mIsBusy;
     /* 55 */ u8 pad_55[0x3];
     /* 58 */ Vec3 mPos;

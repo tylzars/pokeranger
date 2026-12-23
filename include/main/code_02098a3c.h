@@ -103,7 +103,7 @@ public:
     /* 58 */ u8 mUnk_58;
     /* 59 */ u8 mUnk_59;
     /* 5a */ u8 pad_5a[0x2];
-    /* 5c */ void *mUnk_5c;
+    /* 5c */ u8 *mUnk_5c;
 };
 
 MessageWindowObject *func_0209a818(MessageWindowObject *a, s32 b);

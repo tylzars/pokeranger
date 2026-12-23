@@ -415,7 +415,7 @@ void UnkStruct_0208fbf8::func_0208f8c8(s32 a, signed char b, s32 c, u8 d, u8 e) 
     DC_FlushRange(&mUnk_0004, GetFileDataSize(&f));
     LoadDataFileData(&g, &mUnk_0004, GetFileDataSize(&f));
     mUnk_0000 = (Unk0208fbf8B *) FindDataFileEntry(&g, "standObjDesc");
-    SetObjDesc(&mUnk_0c24, (s32) mUnk_0000, 1, 0);
+    SetObjDesc(&mUnk_0c24, (u8 *) mUnk_0000, 1, 0);
     if ((mUnk_0cc4 & 0x20) != 0) {
         QueueSubObjChars(&mUnk_0c24, mUnk_0000->mUnk_08->mUnk_00, mUnk_0000->mUnk_08->mUnk_04);
     } else {
@@ -1180,7 +1180,7 @@ void func_0208e818(UnkStruct_0208e818 *a, const char *b) {
     ReadFileData(&d, a, 0);
     DC_FlushRange(a, GetFileDataSize(&d));
     LoadDataFileData(&c, a, GetFileDataSize(&d));
-    SetObjDesc(&a->mUnk_0e00, (s32) FindDataFileEntry(&c, "standObjDesc"), 1, 1);
+    SetObjDesc(&a->mUnk_0e00, FindDataFileEntry(&c, "standObjDesc"), 1, 1);
     SetObjAnim(&a->mUnk_0e00, 0);
     FreeObjMatrix(&a->mUnk_0e00);
     RewindObjAnim(&a->mUnk_0e00);
@@ -1420,7 +1420,7 @@ void func_0208e2c4(ZukanIcon *a, u8 b) {
     }
 }
 
-void func_0208e2a8(ZukanIcon *a, s32 b, s32 c) {
+void func_0208e2a8(ZukanIcon *a, u8 *b, s32 c) {
     SetObjDesc(&a->mUnk_04, b, c, 1);
     func_0208e238(a);
     func_0208e2c4(a, 1);
@@ -1511,7 +1511,7 @@ void func_0208e114(CursorObjBase *a, u32 b, s32 c) {
     }
 }
 
-void func_0208e074(CursorObjBase *a, s32 b, s32 c, s32 d, s32 e, u8 f, u8 g) {
+void func_0208e074(CursorObjBase *a, u8 *b, s32 c, s32 d, s32 e, u8 f, u8 g) {
     s32 i;
     func_0208e040(a, b, c, d, e, f, g);
     for (i = 0; i < 16; i++) {
@@ -1527,7 +1527,7 @@ void func_0208e074(CursorObjBase *a, s32 b, s32 c, s32 d, s32 e, u8 f, u8 g) {
     }
 }
 
-void func_0208e040(CursorObjBase *a, s32 b, s32 c, s32 d, s32 e, u8 f, u8 g) {
+void func_0208e040(CursorObjBase *a, u8 *b, s32 c, s32 d, s32 e, u8 f, u8 g) {
     SetObjDesc(a, b, e, f);
     SetObjReverseParts(a, 1);
     if (g != 0) {
@@ -1592,7 +1592,7 @@ void func_0208dea0(SubTextureObj *a, const char *b, const char *c, s32 d) {
         ReadFileData(&f, a->mUnk_4c, 0);
         DC_FlushRange(a->mUnk_4c, GetFileDataSize(&f));
         LoadDataFileData(&e, a->mUnk_4c, GetFileDataSize(&f));
-        a->mUnk_50 = (s32) FindDataFileEntry(&e, c);
+        a->mUnk_50 = FindDataFileEntry(&e, c);
     }
     SetObjDesc(a, a->mUnk_50, d, 1);
     if (func_0208de18_inline(&f)) {
@@ -1610,7 +1610,7 @@ void func_0208de18(SubTextureObj *a, const char *b, s32 c) {
         ReadFileData(&e, a->mUnk_4c, 0);
         DC_FlushRange(a->mUnk_4c, GetFileDataSize(&e));
         LoadDataFileData(&d, a->mUnk_4c, GetFileDataSize(&e));
-        a->mUnk_50 = (s32) GetDataFileEntry(&d, 0);
+        a->mUnk_50 = GetDataFileEntry(&d, 0);
     }
     SetObjDesc(a, a->mUnk_50, c, 1);
     if (func_0208de18_inline(&e)) {
@@ -1850,7 +1850,7 @@ void ScrollBarCtrl::func_v0() {
     if (mUnk_24[0] == 0) {
         p = new ScrollBarBase::ArrowObj(0);
         mUnk_24[0] = p;
-        SetObjDesc(mUnk_24[0], (s32) mUnk_20, 3, 1);
+        SetObjDesc(mUnk_24[0], mUnk_20, 3, 1);
         func_0208db1c(mUnk_24[0], 4);
         SetObjPosition(mUnk_24[0], mUnk_30, 73);
         SetTouchObjArea(mUnk_24[0], TOUCH_AREA_AT_OBJ, -12, -8, 12, 8);
@@ -2008,7 +2008,7 @@ void DictionaryScrollBarCtrl::func_v0() {
     if (mUnk_24[0] == 0) {
         p = new ScrollBarBase::ArrowObj(0);
         mUnk_24[0] = p;
-        SetObjDesc(mUnk_24[0], (s32) mUnk_20, 2, 1);
+        SetObjDesc(mUnk_24[0], mUnk_20, 2, 1);
         func_0208db1c(mUnk_24[0], 0);
         SetObjPosition(mUnk_24[0], mUnk_30, 65);
         SetTouchObjArea(mUnk_24[0], TOUCH_AREA_AT_OBJ, -12, -8, 12, 8);
@@ -2201,7 +2201,7 @@ void func_0208cd80(MenuCompeTimer *a, s32 b) {
     v[0] = ExchangeWord(&gHeapMgr->mCurrentHeap, &v[1]);
     if (a->mUnk_44[0] == 0) {
         a->mUnk_44[0] = new Obj(0);
-        SetObjDesc(a->mUnk_44[0], (s32) a->mUnk_40, 1, 1);
+        SetObjDesc(a->mUnk_44[0], a->mUnk_40, 1, 1);
         func_02029ee4(a->mUnk_44[0], 2);
         SetObjParked(a->mUnk_44[0], 0);
         for (i = 1; i < 7; i++) {
@@ -2879,7 +2879,7 @@ void func_0208b800(MenuMiniMapBase *a) {
     LoadDataFileData(&g, a->mUnk_5858, GetFileDataSize(&f));
     p = GetDataFileEntry(&g, 0);
     a->mUnk_5860[0] = new Obj(32);
-    SetObjDesc(a->mUnk_5860[0], (s32) p, 4, 1);
+    SetObjDesc(a->mUnk_5860[0], p, 4, 1);
     SetObjParked(a->mUnk_5860[0], 1);
     for (i = 1; i < 21; i++) {
         a->mUnk_5860[i] = new Obj(*a->mUnk_5860[0]);
@@ -2910,7 +2910,7 @@ void func_0208b708(MenuMiniMapBase *a) {
     LoadDataFileData(&g, a->mUnk_585c, GetFileDataSize(&f));
     p = GetDataFileEntry(&g, 0);
     a->mUnk_58b4[0] = new Obj(32);
-    SetObjDesc(a->mUnk_58b4[0], (s32) p, 2, 1);
+    SetObjDesc(a->mUnk_58b4[0], p, 2, 1);
     SetObjPosition(a->mUnk_58b4[0], 62, 88);
     SetObjAnim(a->mUnk_58b4[0], 5);
     for (i = 1; i < 30; i++) {
@@ -3313,7 +3313,7 @@ void MenuMiniMapNormal::func_0208abc8(s32 a) {
         LoadDataFileData(&g, mUnk_59b4, GetFileDataSize(&f));
         p = FindDataFileEntry(&g, "standObjDesc");
         mUnk_59b8 = new Obj(0x1020);
-        SetObjDesc(mUnk_59b8, (s32) p, 1, 1);
+        SetObjDesc(mUnk_59b8, p, 1, 1);
         SetObjAnim(mUnk_59b8, 0);
         func_02029ee4(mUnk_59b8, 1);
         SetObjParked(mUnk_59b8, 0);
@@ -3710,7 +3710,7 @@ void func_02089abc(MenuPlayerSub *a) {
     LoadDataFileData(&g, a->mUnk_3680, GetFileDataSize(&f));
     p = FindDataFileEntry(&g, "standObjDesc");
     a->mUnk_368c[0] = new Obj(32);
-    SetObjDesc(a->mUnk_368c[0], (s32) p, 1, 1);
+    SetObjDesc(a->mUnk_368c[0], p, 1, 1);
     SetObjAnim(a->mUnk_368c[0], 0);
     func_02029ee4(a->mUnk_368c[0], 1);
     SetObjParked(a->mUnk_368c[0], 1);
@@ -3740,7 +3740,7 @@ void func_02089abc(MenuPlayerSub *a) {
     LoadDataFileData(&g, a->mUnk_3684, GetFileDataSize(&f));
     p = FindDataFileEntry(&g, "standObjDesc");
     a->mUnk_36b4 = new Obj(32);
-    SetObjDesc(a->mUnk_36b4, (s32) p, 1, 1);
+    SetObjDesc(a->mUnk_36b4, p, 1, 1);
     func_02029ee4(a->mUnk_36b4, 0);
     SetObjParked(a->mUnk_36b4, 0);
     if (gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mPlayerKind == 0) {
@@ -3760,7 +3760,7 @@ void func_02089abc(MenuPlayerSub *a) {
     LoadDataFileData(&g, a->mUnk_3688, GetFileDataSize(&f));
     p = FindDataFileEntry(&g, "standObjDesc");
     a->mUnk_36b8 = new Obj(32);
-    SetObjDesc(a->mUnk_36b8, (s32) p, 2, 1);
+    SetObjDesc(a->mUnk_36b8, p, 2, 1);
     func_02029ee4(a->mUnk_36b8, 1);
     SetObjPosition(a->mUnk_36b8, 234, 46);
     SetObjReverseParts(a->mUnk_36b8, 1);
@@ -4392,7 +4392,7 @@ MenuNoteBase::MenuNoteBase(const Unk020737c8D &a) : MenuBase(a), mUnk_0404(), mU
     LoadDataFileData(&c, mUnk_1c84, GetFileDataSize(&d));
     q = GetDataFileEntry(&c, 0);
     mUnk_1c88[0] = new Obj(0x820);
-    SetObjDesc(mUnk_1c88[0], (s32) q, 5, 1);
+    SetObjDesc(mUnk_1c88[0], q, 5, 1);
     SetObjPosition(mUnk_1c88[0], data_020e95ac[0].mUnk_00, data_020e95ac[0].mUnk_02);
     SetObjAnim(mUnk_1c88[0], 0);
     func_02029ee4(mUnk_1c88[0], 1);
@@ -6012,7 +6012,7 @@ void MenuSetUpBase::func_020845f4() {
         p = &(new Unk0208e19c(mUnk_705a | 0x800))->mUnk_00;
         q = &mUnk_7044[0];
         *q = p;
-        func_0208e074(*q, (s32) r, 2, 2, 4, 1, 0);
+        func_0208e074(*q, r, 2, 2, 4, 1, 0);
         func_0208e020(*q, 0);
         func_0208e160(*q, 3);
         func_0208e140(*q, 102, 56);
@@ -6937,7 +6937,7 @@ void MenuPokemon::func_v32() {
 void MenuPokemon::func_v31() {
     DataFile u;
     CompressibleFile f;
-    s32 t;
+    u8 *t;
     u8 i;
     s32 j;
     s32 r;
@@ -6951,7 +6951,7 @@ void MenuPokemon::func_v31() {
         ReadFileData(&f, mUnk_5fc4, 0);
         DC_FlushRange(mUnk_5fc4, GetFileDataSize(&f));
         LoadDataFileData(&u, mUnk_5fc4, GetFileDataSize(&f));
-        t = (s32) GetDataFileEntry(&u, 0);
+        t = GetDataFileEntry(&u, 0);
         mUnk_5fdc[0] = new Obj(32);
         SetObjDesc(mUnk_5fdc[0], t, 4, 1);
         for (i = 1; i < 3; i++) {
@@ -7084,7 +7084,7 @@ enum Unk02081964A { Unk02081964A_0 };
 void func_02081e50(MenuPokemon *a) {
     DataFile u;
     CompressibleFile f;
-    s32 t;
+    u8 *t;
     s32 m = 1;
     u8 i;
     ClearDataFile(&u);
@@ -7095,7 +7095,7 @@ void func_02081e50(MenuPokemon *a) {
         ReadFileData(&f, a->mUnk_5fc0, 0);
         DC_FlushRange(a->mUnk_5fc0, GetFileDataSize(&f));
         LoadDataFileData(&u, a->mUnk_5fc0, GetFileDataSize(&f));
-        t = (s32) GetDataFileEntry(&u, 0);
+        t = GetDataFileEntry(&u, 0);
         a->mUnk_5fc8[0] = new Obj(0);
         SetObjDesc(a->mUnk_5fc8[0], t, 2, 1);
         SetObjParked(a->mUnk_5fc8[0], 0);
@@ -7566,7 +7566,7 @@ void MenuPokemonTap::func_v31() {
         LoadDataFileData(&u, mUnk_5fc4, GetFileDataSize(&f));
         q = GetDataFileEntry(&u, 0);
         mUnk_5fcc[0] = new Obj(32);
-        SetObjDesc(mUnk_5fcc[0], (s32) q, 4, 1);
+        SetObjDesc(mUnk_5fcc[0], q, 4, 1);
         for (j = 1; j < 3; j++) {
             mUnk_5fcc[j] = new Obj(*mUnk_5fcc[0]);
         }
@@ -7599,7 +7599,7 @@ void MenuPokemonTap::func_v31() {
         LoadDataFileData(&u, mUnk_5fc0, GetFileDataSize(&f));
         q = GetDataFileEntry(&u, 0);
         mUnk_5fc8 = new Obj(32);
-        SetObjDesc(mUnk_5fc8, (s32) q, 1, 1);
+        SetObjDesc(mUnk_5fc8, q, 1, 1);
         RewindObjAnim(mUnk_5fc8);
         func_02029ee4(mUnk_5fc8, 1);
         SetObjPosition(mUnk_5fc8, 0, 210);
@@ -7959,7 +7959,7 @@ void MenuPokemonNewEntry::func_v31() {
         LoadDataFileData(&u, mUnk_5fc0, GetFileDataSize(&f));
         q = GetDataFileEntry(&u, 0);
         mUnk_5fc4[0] = new Obj(32);
-        SetObjDesc(mUnk_5fc4[0], (s32) q, 4, 1);
+        SetObjDesc(mUnk_5fc4[0], q, 4, 1);
         for (j = 1; j < 3; j++) {
             mUnk_5fc4[j] = new Obj(*mUnk_5fc4[0]);
         }
@@ -8278,7 +8278,7 @@ void MenuYakumono::func_v31() {
         LoadDataFileData(&u, mUnk_5fc0, GetFileDataSize(&f));
         q = GetDataFileEntry(&u, 0);
         mUnk_5fc4[0] = new (::operator new(0x4c)) Obj(32);
-        SetObjDesc(mUnk_5fc4[0], (s32) q, 4, 1);
+        SetObjDesc(mUnk_5fc4[0], q, 4, 1);
         RewindObjAnim(mUnk_5fc4[0]);
         for (i = 1; i < 12; i++) {
             mUnk_5fc4[i] = new (::operator new(0x4c)) Obj(*mUnk_5fc4[0]);
@@ -8387,7 +8387,7 @@ MenuFile::MenuFile(const Unk020737c8D &a)
     LoadDataFileData(&u, mUnk_7078, GetFileDataSize(&f));
     q = GetDataFileEntry(&u, 0);
     mUnk_7144[0] = new (::operator new(0x4c)) Obj(32);
-    SetObjDesc(mUnk_7144[0], (s32) q, 4, 1);
+    SetObjDesc(mUnk_7144[0], q, 4, 1);
     SetObjParked(mUnk_7144[0], 1);
     for (i = 1; i < 3; i++) {
         mUnk_7144[i] = new (::operator new(0x4c)) Obj(*mUnk_7144[0]);
@@ -8406,7 +8406,7 @@ MenuFile::MenuFile(const Unk020737c8D &a)
     func_0207dae0();
     ((ModeMgr *) data_020f18c8)->func_0201e7f8(0, 0);
     AddStat(gPlayStats, 0x1100000f, 1);
-    StopLineScrollsOfKind((s32) gLineScrollMgr, 16, 2);
+    StopLineScrollsOfKind(gLineScrollMgr, 16, 2);
     SetupLineScrollSplit(gLineScrollMgr, 16, 18, 3, 127);
     if (func_0207e270_inline2(&f) != 0) {
         FS_CloseFile(&f);
@@ -8502,7 +8502,7 @@ MenuFile::~MenuFile() {
     QueueCallTwoArgs(gCallQueue, 128, 0, 0);
     QueueCallTwoArgs(gCallQueue, 129, 0, 0);
     ((ModeMgr *) data_020f18c8)->func_0201e7f8(0, 1);
-    StopLineScrollsOfKind((s32) gLineScrollMgr, 16, 2);
+    StopLineScrollsOfKind(gLineScrollMgr, 16, 2);
     SetupLineScrollSplit(gLineScrollMgr, 16, 8, 7, 127);
 }
 
@@ -8692,7 +8692,7 @@ void MenuFile::func_0207dae0() {
     DataFile u;
     CompressibleFile f;
     BgDesc *b;
-    s32 t;
+    u8 *t;
     s32 i;
     ZukanIcon *q;
     CursorObjBase *a;
@@ -8717,7 +8717,7 @@ void MenuFile::func_0207dae0() {
     ReadFileData(&f, mUnk_706c, 0);
     DC_FlushRange(mUnk_706c, GetFileDataSize(&f));
     LoadDataFileData(&u, mUnk_706c, GetFileDataSize(&f));
-    t = (s32) GetDataFileEntry(&u, 0);
+    t = GetDataFileEntry(&u, 0);
     mUnk_70c8[0] = new Obj(0x2800);
     SetObjDesc(mUnk_70c8[0], t, 1, 1);
     SetObjPosition(mUnk_70c8[0], 0, 200);
@@ -8727,7 +8727,7 @@ void MenuFile::func_0207dae0() {
     ReadFileData(&f, mUnk_7070, 0);
     DC_FlushRange(mUnk_7070, GetFileDataSize(&f));
     LoadDataFileData(&u, mUnk_7070, GetFileDataSize(&f));
-    t = (s32) GetDataFileEntry(&u, 0);
+    t = GetDataFileEntry(&u, 0);
     mUnk_7100[0] = new Obj(0x2800);
     SetObjDesc(mUnk_7100[0], t, 4, 1);
     SetObjPosition(mUnk_7100[0], 0, 200);
@@ -8738,7 +8738,7 @@ void MenuFile::func_0207dae0() {
     ReadFileData(&f, mUnk_7068, 0);
     DC_FlushRange(mUnk_7068, GetFileDataSize(&f));
     LoadDataFileData(&u, mUnk_7068, GetFileDataSize(&f));
-    t = (s32) GetDataFileEntry(&u, 0);
+    t = GetDataFileEntry(&u, 0);
     q = new ZukanIcon();
     mUnk_7088[0] = q;
     func_0208e2a8(mUnk_7088[0], t, 7);
@@ -8765,7 +8765,7 @@ void MenuFile::func_0207dae0() {
     ReadFileData(&f, mUnk_7074, 0);
     DC_FlushRange(mUnk_7074, GetFileDataSize(&f));
     LoadDataFileData(&u, mUnk_7074, GetFileDataSize(&f));
-    t = (s32) GetDataFileEntry(&u, 0);
+    t = GetDataFileEntry(&u, 0);
     mUnk_7128[0] = new Obj(0);
     SetObjDesc(mUnk_7128[0], t, 1, 1);
     SetObjParked(mUnk_7128[0], 1);
@@ -8777,7 +8777,7 @@ void MenuFile::func_0207dae0() {
     ReadFileData(&f, mUnk_7064, 0);
     DC_FlushRange(mUnk_7064, GetFileDataSize(&f));
     LoadDataFileData(&u, mUnk_7064, GetFileDataSize(&f));
-    t = (s32) GetDataFileEntry(&u, 0);
+    t = GetDataFileEntry(&u, 0);
     a = (CursorObjBase *) new Unk0208e19c(0x800);
     mUnk_707c[0] = a;
     func_0208e040(mUnk_707c[0], t, 0, -2, 2, 1, 1);
@@ -11812,7 +11812,7 @@ void CaptureWinObj::func_020786c4(s32 a, s32 b) {
 void CaptureWinObj::func_020785fc(const char *a) {
     DataFile c;
     CompressibleFile d;
-    s32 e;
+    u8 *e;
     ClearDataFile(&c);
     InitFile(&d);
     if (mUnk_08 == 0) {
@@ -11821,7 +11821,7 @@ void CaptureWinObj::func_020785fc(const char *a) {
         ReadFileData(&d, mUnk_08, 0);
         DC_FlushRange(mUnk_08, GetFileDataSize(&d));
         LoadDataFileData(&c, mUnk_08, GetFileDataSize(&d));
-        e = (s32) GetDataFileEntry(&c, 0);
+        e = GetDataFileEntry(&c, 0);
         mUnk_04 = new Obj(0x1020);
         SetObjDesc(mUnk_04, e, 2, 1);
         func_02029ee4(mUnk_04, 0);
@@ -11925,7 +11925,7 @@ CaptureTimeWinObj::~CaptureTimeWinObj() {
 void CaptureTimeWinObj::func_020782a0() {
     DataFile c;
     CompressibleFile d;
-    s32 e;
+    u8 *e;
     func_020785fc("menu/menu_capwin3.dat");
     if (mUnk_1c == 0) {
         ClearDataFile(&c);
@@ -11935,7 +11935,7 @@ void CaptureTimeWinObj::func_020782a0() {
         ReadFileData(&d, mUnk_1c, 0);
         DC_FlushRange(mUnk_1c, GetFileDataSize(&d));
         LoadDataFileData(&c, mUnk_1c, GetFileDataSize(&d));
-        e = (s32) GetDataFileEntry(&c, 0);
+        e = GetDataFileEntry(&c, 0);
         mUnk_20[0] = new Obj(0x20);
         SetObjDesc(mUnk_20[0], e, 1, 1);
         func_02029ee4(mUnk_20[0], 0);
@@ -12028,7 +12028,7 @@ CaptureExpWinObj::~CaptureExpWinObj() {
 void CaptureExpWinObj::func_02077f80() {
     DataFile c;
     CompressibleFile d;
-    s32 e;
+    u8 *e;
     func_020785fc("menu/menu_capwin2.dat");
     ClearDataFile(&c);
     InitFile(&d);
@@ -12038,7 +12038,7 @@ void CaptureExpWinObj::func_02077f80() {
         ReadFileData(&d, mUnk_1c, 0);
         DC_FlushRange(mUnk_1c, GetFileDataSize(&d));
         LoadDataFileData(&c, mUnk_1c, GetFileDataSize(&d));
-        e = (s32) GetDataFileEntry(&c, 0);
+        e = GetDataFileEntry(&c, 0);
         mUnk_20 = new Obj(0x60);
         SetObjDesc(mUnk_20, e, 3, 1);
         func_02029ee4(mUnk_20, 0);
@@ -12182,7 +12182,7 @@ MenuCapture::MenuCapture(const Unk020737c8D &a)
         func_020765e0(this, 0);
         func_02076508(this, 0);
     }
-    StopLineScrollsOfKind((s32) gLineScrollMgr, 16, 2);
+    StopLineScrollsOfKind(gLineScrollMgr, 16, 2);
     if (func_02077398_inline2(&d)) {
         FS_CloseFile(&d);
     }
@@ -13172,7 +13172,7 @@ void func_020759fc(MenuContest *a) {
         ReadFileData(&f, a->mUnk_143c, 0);
         DC_FlushRange(a->mUnk_143c, GetFileDataSize(&f));
         LoadDataFileData(&u, a->mUnk_143c, GetFileDataSize(&f));
-        a->mUnk_1438 = (u32) FindDataFileEntry(&u, "standObjDesc");
+        a->mUnk_1438 = FindDataFileEntry(&u, "standObjDesc");
         if (func_020756c4_inline(&f) != 0) {
             FS_CloseFile(&f);
         }
@@ -13715,7 +13715,7 @@ void func_020746f8(MenuClearChecker *a) {
         t = GetDataFileEntry(&u, 0);
         p = (CursorObjBase *) new Unk0208e19c(0x800);
         a->mUnk_a2c8 = p;
-        func_0208e074(a->mUnk_a2c8, (s32) t, 0, 1, 2, 1, 1);
+        func_0208e074(a->mUnk_a2c8, t, 0, 1, 2, 1, 1);
         func_0208e140(a->mUnk_a2c8, 204, 24);
         func_0208e160(a->mUnk_a2c8, 0);
         SetTouchObjArea(a->mUnk_a2c8, TOUCH_AREA_AT_OBJ, -32, -12, 32, 8);
@@ -13730,7 +13730,7 @@ void func_020746f8(MenuClearChecker *a) {
         t = GetDataFileEntry(&u, 0);
         p = (CursorObjBase *) new Unk0208e19c(0x800);
         a->mUnk_a2cc[0] = p;
-        func_0208e074(a->mUnk_a2cc[0], (s32) t, 0, 0, 2, 1, 0);
+        func_0208e074(a->mUnk_a2cc[0], t, 0, 0, 2, 1, 0);
         func_0208e140(a->mUnk_a2cc[0], 112, 64);
         func_0208e160(a->mUnk_a2cc[0], 0);
         func_0208e114(a->mUnk_a2cc[0], 1, 1);
@@ -14216,7 +14216,7 @@ void func_02072f14(MenuDictionary *a) {
         ReadFileData(&f, a->mUnk_7540, 0);
         DC_FlushRange(a->mUnk_7540, GetFileDataSize(&f));
         LoadDataFileData(&u, a->mUnk_7540, GetFileDataSize(&f));
-        a->mUnk_7558 = (s32) FindDataFileEntry(&u, "standObjDesc");
+        a->mUnk_7558 = FindDataFileEntry(&u, "standObjDesc");
     }
     if (a->mUnk_7544 == 0) {
         OpenCompressibleFile(&f, "mainmenu/icon_rangerdict4.dat");
@@ -14224,7 +14224,7 @@ void func_02072f14(MenuDictionary *a) {
         ReadFileData(&f, a->mUnk_7544, 0);
         DC_FlushRange(a->mUnk_7544, GetFileDataSize(&f));
         LoadDataFileData(&u, a->mUnk_7544, GetFileDataSize(&f));
-        a->mUnk_755c = (s32) FindDataFileEntry(&u, "standObjDesc");
+        a->mUnk_755c = FindDataFileEntry(&u, "standObjDesc");
     }
     if (a->mUnk_7548 == 0) {
         OpenCompressibleFile(&f, "mainmenu/icon_rangerdict2.dat");
@@ -14237,7 +14237,7 @@ void func_02072f14(MenuDictionary *a) {
     if (a->mUnk_75a0 == 0) {
         p = (CursorObjBase *) new Unk0208e19c(0x800);
         a->mUnk_75a0 = p;
-        func_0208e074(a->mUnk_75a0, (s32) a->mUnk_7560, 0, 2, 2, 1, 1);
+        func_0208e074(a->mUnk_75a0, a->mUnk_7560, 0, 2, 2, 1, 1);
         func_0208e140(a->mUnk_75a0, 0xd7, 0x14);
         func_0208e160(a->mUnk_75a0, 0);
         func_0208e114(a->mUnk_75a0, 0, 1);
@@ -14251,7 +14251,7 @@ void func_02072f14(MenuDictionary *a) {
         ReadFileData(&f, a->mUnk_754c, 0);
         DC_FlushRange(a->mUnk_754c, GetFileDataSize(&f));
         LoadDataFileData(&u, a->mUnk_754c, GetFileDataSize(&f));
-        a->mUnk_7564 = (s32) FindDataFileEntry(&u, "standObjDesc");
+        a->mUnk_7564 = FindDataFileEntry(&u, "standObjDesc");
     }
     a->mUnk_75b4.func_v0();
     if (func_02072d54_inline(&f) != 0) {

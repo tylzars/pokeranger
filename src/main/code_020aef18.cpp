@@ -225,7 +225,7 @@ DemoPen::DemoPen() : ObjBase(0, 0) {
     Vec3 v;
     LoadDataFile(gDemoPenDatName);
     mStandDesc = FindDesc(gDemoPenStandDescName);
-    SetObjDesc(this, (s32) mStandDesc, 0, 1);
+    SetObjDesc(this, mStandDesc, 0, 1);
     SetVec(&v, 64, 64, 0x800);
     SetObjPositionVec(this, &v);
 }

@@ -22,8 +22,7 @@ void SetLineEdgePoints(CaptureLine *captureLine, Unk02022808B *points, s32 index
         pointY = points[index].mUnk_02_s << 12;
         normalX = pointY - (points[index - 1].mUnk_02_s << 12);
         normalY = -(pointX - (points[index - 1].mUnk_00_s << 12));
-        scale =
-            DivideEdgeWidth(FX_Sqrt((s32) ((s64) normalX * normalX + (s64) normalY * normalY >> 12)), halfWidth << 12);
+        scale = DivideEdgeWidth(FX_Sqrt((s64) normalX * normalX + (s64) normalY * normalY >> 12), halfWidth << 12);
         edgeX = normalX * scale >> 12;
         edgeY = normalY * scale >> 12;
         points[index].mUnk_04.mUnk_00 = edgeX + (points[index].mUnk_00_s << 12);
@@ -39,8 +38,7 @@ void SetLineEdgePoints(CaptureLine *captureLine, Unk02022808B *points, s32 index
             before = &points[index - 2];
             normalY = -(pointX - (before->mUnk_00_s << 12));
             normalX = pointY - (before->mUnk_02_s << 12);
-            scale =
-                FX_DivS32(halfWidth << 12, FX_Sqrt((s32) ((s64) normalX * normalX + (s64) normalY * normalY >> 12)));
+            scale = FX_DivS32(halfWidth << 12, FX_Sqrt((s64) normalX * normalX + (s64) normalY * normalY >> 12));
             edgeX = normalX * scale >> 12;
             edgeY = normalY * scale >> 12;
             points[index - 1].mUnk_04.mUnk_00 = edgeX + (points[index - 1].mUnk_00_s << 12);

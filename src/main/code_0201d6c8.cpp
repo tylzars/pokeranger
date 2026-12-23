@@ -289,15 +289,15 @@ enum Unk0201ef40D { Unk0201ef40D_0 };
 void func_0201ef40(ModeBank &a) {
     QueueCallOneArg(gCallQueue, 13, 0x1ff);
     Unk0201ef40A f = (Unk0201ef40A) (s32) func_0201f008;
-    QueueCallThreeArgs(gCallQueue, 149, (s32) f, 0x6800000, 0xa4000);
+    QueueCallThreeArgs(gCallQueue, 149, f, 0x6800000, 0xa4000);
     QueueCall(gCallQueue, 38);
     Unk0201ef40D k = (Unk0201ef40D) 0x400;
     Unk0201ef40C c = (Unk0201ef40C) 0xc0;
     Unk0201ef40B g = (Unk0201ef40B) (s32) func_0201efe8;
-    QueueCallFourArgs(gCallQueue, 150, (s32) g, 0x7000000, (s32) c, (s32) k);
-    QueueCallThreeArgs(gCallQueue, 149, (s32) f, 0x5000000, (s32) k);
-    QueueCallFourArgs(gCallQueue, 150, (s32) g, 0x7000400, (s32) c, (s32) k);
-    QueueCallThreeArgs(gCallQueue, 149, (s32) f, 0x5000400, (s32) k);
+    QueueCallFourArgs(gCallQueue, 150, g, 0x7000000, c, k);
+    QueueCallThreeArgs(gCallQueue, 149, f, 0x5000000, k);
+    QueueCallFourArgs(gCallQueue, 150, g, 0x7000400, c, k);
+    QueueCallThreeArgs(gCallQueue, 149, f, 0x5000400, k);
 }
 
 void func_0201eec4(ModeBank *a) {

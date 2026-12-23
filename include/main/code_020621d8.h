@@ -88,8 +88,8 @@ struct InfoHpGauge {
 
     /* 000 */ HSN::HeapExpBuf mHeap;
 
-    /* 038 */ s32 mBaseDesc;
-    /* 03c */ s32 mDiskDesc;
+    /* 038 */ u8 *mBaseDesc;
+    /* 03c */ u8 *mDiskDesc;
     /* 040 */ Unk02063534B *mPointDesc;
     /* 044 */ Unk02063534B *mBoostDesc;
     /* 048 */ void *mBaseFile;

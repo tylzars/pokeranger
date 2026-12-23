@@ -84,7 +84,7 @@ extern u8 data_020f1908;
 extern s32 data_020f190c;
 extern s32 data_020f1910;
 
-void StartScreenFade(s32 fade, s32 screen, s32 state, s32 frames, s32 delay);
+void StartScreenFade(void *fade, s32 screen, s32 state, s32 frames, s32 delay);
 
 void StartMainScreenFadeToWhite(void *mgr, s32 frames);
 

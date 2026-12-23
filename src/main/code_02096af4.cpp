@@ -38,7 +38,7 @@ static inline s32 func_02097160_inline(CompressibleFile *compressibleFile) {
 
 KeyWaitObj::KeyWaitObj() : ObjBase(0, 0) {
     LoadDataFile("obj_next_msg.dat");
-    mStandDesc = (s32) FindDesc("standObjDesc");
+    mStandDesc = FindDesc("standObjDesc");
     SetKeyWaitObjParked(this, TRUE);
     Vec3 v;
     SetVec(&v, 0x100, 0x100, 0x800);
@@ -597,7 +597,7 @@ ObjOpenWin::ObjOpenWin() : ObjBase(0, 0) {
     mVelocity.x = mVelocity.y;
     mTimer = 0;
     LoadDataFile("window/msg_anime.dat");
-    mStandDesc = (s32) FindDesc("standObjDesc");
+    mStandDesc = FindDesc("standObjDesc");
 }
 
 ObjOpenWin::~ObjOpenWin() {

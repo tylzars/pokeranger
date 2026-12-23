@@ -203,10 +203,10 @@ ModeTravel::ModeTravel()
     } else {
         mPlayerObj.LoadDataFile("/travel/heroine.dat");
     }
-    SetObjDesc(&mPlayerObj, (s32) mPlayerObj.FindDesc("standObjDesc"), 8, TRUE);
+    SetObjDesc(&mPlayerObj, mPlayerObj.FindDesc("standObjDesc"), 8, TRUE);
     SetObjParked(&mPlayerObj, TRUE);
     mSparkObj.LoadDataFile("/travel/spark.dat");
-    SetObjDesc(&mSparkObj, (s32) mSparkObj.FindDesc("standObjDesc"), 2, TRUE);
+    SetObjDesc(&mSparkObj, mSparkObj.FindDesc("standObjDesc"), 2, TRUE);
     SetObjParked(&mSparkObj, TRUE);
     reg_G3_SWAP_BUFFERS = 2;
     G3X_SetClearColor(0, 31, 0x7fff, 63, 0);

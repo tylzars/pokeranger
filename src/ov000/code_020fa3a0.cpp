@@ -339,7 +339,7 @@ MenuFileSelect::MenuFileSelect(const Unk020737c8D &a, s32 b)
     z = 0;
     MIi_CpuClear16(z, mBlankPalette, 32);
     mPaletteBlock = AllocInRange(gRangeAllocator, 32, 0);
-    QueueCallThreeArgs(gCallQueue, 103, (s32) mBlankPalette, (s32) (*mPaletteBlock)->mStart, 32);
+    QueueCallThreeArgs(gCallQueue, 103, (s32) mBlankPalette, (*mPaletteBlock)->mStart, 32);
     for (i = 0; i < 10; i++) {
         mRankIcons[i] = NULL;
     }
@@ -1138,7 +1138,7 @@ void MenuFileSelect::LoadIcons() {
                 LoadDataFileData(&data, mRankIconFile, GetFileDataSize(&file));
                 desc = FindDataFileEntry(&data, standName = "standObjDesc");
                 mRankIcons[0] = new Obj(32);
-                SetObjDesc(mRankIcons[0], (s32) desc, 0, 1);
+                SetObjDesc(mRankIcons[0], desc, 0, 1);
                 SetObjAnim(mRankIcons[0], 0);
                 func_02029ee4(mRankIcons[0], 2);
                 SetObjPosition(mRankIcons[0], 0x44, 0x2e);
@@ -1160,7 +1160,7 @@ void MenuFileSelect::LoadIcons() {
             LoadDataFileData(&data, mWirelessIconFile, GetFileDataSize(&file));
             desc = GetDataFileEntry(&data, 0);
             mWirelessIcon = new Obj(32);
-            SetObjDesc(mWirelessIcon, (s32) desc, 1, 1);
+            SetObjDesc(mWirelessIcon, desc, 1, 1);
             SetObjAnim(mWirelessIcon, 0);
             func_02029ee4(mWirelessIcon, 2);
             if (mMenuKind == FILE_MENU_KIND_NEW_COMMU) {
@@ -1182,7 +1182,7 @@ void MenuFileSelect::LoadIcons() {
                     LoadDataFileData(&data, mRnetIconFile, GetFileDataSize(&file));
                     desc = GetDataFileEntry(&data, 0);
                     mRnetIcon = new Obj(32);
-                    SetObjDesc(mRnetIcon, (s32) desc, 2, 1);
+                    SetObjDesc(mRnetIcon, desc, 2, 1);
                     SetObjAnim(mRnetIcon, 2);
                     func_02029ee4(mRnetIcon, 2);
                     if (mMenuKind == FILE_MENU_KIND_NEW_COMMU) {
@@ -1204,7 +1204,7 @@ void MenuFileSelect::LoadIcons() {
         LoadDataFileData(&data, mSaveIconFile, GetFileDataSize(&file));
         desc = FindDataFileEntry(&data, standName);
         mSaveIcon = new Obj(32);
-        SetObjDesc(mSaveIcon, (s32) desc, 0, 1);
+        SetObjDesc(mSaveIcon, desc, 0, 1);
         SetObjAnim(mSaveIcon, 0);
         func_02029ee4(mSaveIcon, 1);
         SetObjParked(mSaveIcon, TRUE);
@@ -1218,7 +1218,7 @@ void MenuFileSelect::LoadIcons() {
         LoadDataFileData(&data, mSaveSelectIconFile, GetFileDataSize(&file));
         desc = FindDataFileEntry(&data, standName);
         mSaveSelectIcon = new Obj(32);
-        SetObjDesc(mSaveSelectIcon, (s32) desc, 0, 1);
+        SetObjDesc(mSaveSelectIcon, desc, 0, 1);
         SetObjAnim(mSaveSelectIcon, 0);
         func_02029ee4(mSaveSelectIcon, 1);
         SetObjParked(mSaveSelectIcon, TRUE);

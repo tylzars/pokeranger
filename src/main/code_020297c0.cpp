@@ -7,7 +7,7 @@
 
 #pragma thumb off
 
-void SetMainObjDesc(Obj *obj, s32 desc, u32 paletteCount, s32 upload) {
+void SetMainObjDesc(Obj *obj, u8 *desc, u32 paletteCount, s32 upload) {
     obj->mFlags |= OBJ_FLAG_CHARS_DIRTY;
     obj->mDesc = (Unk020295fcE *) desc;
     if (obj->mCharsVram != NULL) {
@@ -53,7 +53,7 @@ void SetMainObjDesc(Obj *obj, s32 desc, u32 paletteCount, s32 upload) {
     }
 }
 
-void SetSubObjDesc(Obj *obj, s32 desc, u32 paletteCount, s32 upload) {
+void SetSubObjDesc(Obj *obj, u8 *desc, u32 paletteCount, s32 upload) {
     obj->mFlags |= OBJ_FLAG_CHARS_DIRTY;
     obj->mDesc = (Unk020295fcE *) desc;
     if (obj->mCharsVram != NULL) {

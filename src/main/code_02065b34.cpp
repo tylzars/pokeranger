@@ -18,7 +18,7 @@ void StopLineScrollWaves(LineScrollMgr *mgr, u32 layerMask) {
     }
 }
 
-void StopLineScrollsOfKind(s32 mgr, u32 layerMask, s32 type) {
+void StopLineScrollsOfKind(LineScrollMgr *mgr, u32 layerMask, s32 type) {
     u32 layer = 0;
     s32 state = 0;
     for (; layer < 8; layer++, layerMask >>= 1) {

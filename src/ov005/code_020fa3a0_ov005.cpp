@@ -552,6 +552,7 @@ ModeNameselect::ModeNameselect()
     DataFile u;
     CompressibleFile f;
     BgDesc *x;
+    u8 *y;
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffffe0ff) | 0x1a00;
     Unk020aef18E l(&mUnk_158);
     ClearDataFile(&u);
@@ -585,9 +586,9 @@ ModeNameselect::ModeNameselect()
     ReadFileData(&f, mUnk_11ec, 0);
     DC_FlushRange(mUnk_11ec, GetFileDataSize(&f));
     LoadDataFileData(&u, mUnk_11ec, GetFileDataSize(&f));
-    x = (BgDesc *) FindDataFileEntry(&u, "standObjDesc");
+    y = FindDataFileEntry(&u, "standObjDesc");
     mUnk_11f0 = new Obj(32);
-    SetObjDesc(mUnk_11f0, (s32) x, 2, 1);
+    SetObjDesc(mUnk_11f0, y, 2, 1);
     SetObjAnim(mUnk_11f0, 0);
     func_02029ee4(mUnk_11f0, 1);
     SetObjPosition(mUnk_11f0, 204, 115);
@@ -597,9 +598,9 @@ ModeNameselect::ModeNameselect()
     ReadFileData(&f, mUnk_11f4, 0);
     DC_FlushRange(mUnk_11f4, GetFileDataSize(&f));
     LoadDataFileData(&u, mUnk_11f4, GetFileDataSize(&f));
-    x = (BgDesc *) FindDataFileEntry(&u, "standObjDesc");
+    y = FindDataFileEntry(&u, "standObjDesc");
     mUnk_11f8 = new Obj(32);
-    SetObjDesc(mUnk_11f8, (s32) x, 1, 1);
+    SetObjDesc(mUnk_11f8, y, 1, 1);
     SetObjAnim(mUnk_11f8, 0);
     func_02029ee4(mUnk_11f8, 0);
     SetObjPosition(mUnk_11f8, 223, 18);
@@ -1298,7 +1299,7 @@ s32 MenuNameselectConfirm::func_ov005_020fa66c(s32 a, s32 b) {
 MenuNameselectFinish::MenuNameselectFinish(const Unk020737c8D &a) : MenuNameselectBase(a) {
     DataFile u;
     CompressibleFile f;
-    s32 x;
+    u8 *x;
     mUnk_1658 = 120;
     mUnk_165c = 0;
     mUnk_1660 = 0;
@@ -1309,7 +1310,7 @@ MenuNameselectFinish::MenuNameselectFinish(const Unk020737c8D &a) : MenuNamesele
     ReadFileData(&f, mUnk_1640, 0);
     DC_FlushRange(mUnk_1640, GetFileDataSize(&f));
     LoadDataFileData(&u, mUnk_1640, GetFileDataSize(&f));
-    x = (s32) FindDataFileEntry(&u, "standObjDesc");
+    x = FindDataFileEntry(&u, "standObjDesc");
     mUnk_1644 = new Obj(64);
     SetObjDesc(mUnk_1644, x, 1, 1);
     SetObjAnim(mUnk_1644, 0);

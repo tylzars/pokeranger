@@ -469,7 +469,7 @@ void ModeDictionary::LoadListObjs() {
     if (mRowButtons[0] == NULL) {
         button = &(new Unk0208e19c(0x800))->mUnk_00;
         mRowButtons[0] = button;
-        func_0208e074(mRowButtons[0], (s32) mRowButtonDesc, 0, 0, 2, 1, 0);
+        func_0208e074(mRowButtons[0], mRowButtonDesc, 0, 0, 2, 1, 0);
         func_0208e140(mRowButtons[0], buttonX, 49);
         func_0208e160(mRowButtons[0], 0);
         func_0208e114(mRowButtons[0], 3, 1);
@@ -497,7 +497,7 @@ void ModeDictionary::LoadListObjs() {
     }
     if (mUnreadMarks[0] == NULL) {
         mUnreadMarks[0] = new Obj(0);
-        SetObjDesc(mUnreadMarks[0], (s32) mUnreadMarkDesc, 1, 1);
+        SetObjDesc(mUnreadMarks[0], mUnreadMarkDesc, 1, 1);
         SetObjPosition(mUnreadMarks[0], markX, 49);
         SetObjAnim(mUnreadMarks[0], 0);
         func_02029ee4(mUnreadMarks[0], 2);
@@ -520,7 +520,7 @@ void ModeDictionary::LoadListObjs() {
     if (mBackButton == NULL) {
         button = &(new Unk0208e19c(0x800))->mUnk_00;
         mBackButton = button;
-        func_0208e074(mBackButton, (s32) mBackButtonDesc, 0, 2, 2, 1, 1);
+        func_0208e074(mBackButton, mBackButtonDesc, 0, 2, 2, 1, 1);
         func_0208e140(mBackButton, 215, 20);
         func_0208e160(mBackButton, 0);
         func_0208e114(mBackButton, 0, 1);
@@ -549,7 +549,7 @@ void ModeDictionary::LoadZitenObjs() {
     }
     if (mZitenFrameObj == NULL) {
         mZitenFrameObj = new Obj(32);
-        SetObjDesc(mZitenFrameObj, (s32) mZitenFrameDesc, 1, 1);
+        SetObjDesc(mZitenFrameObj, mZitenFrameDesc, 1, 1);
         SetObjPosition(mZitenFrameObj, 0x80, 0x60);
         SetObjAnim(mZitenFrameObj, 0);
         func_02029ee4(mZitenFrameObj, 0);
@@ -565,7 +565,7 @@ void ModeDictionary::LoadZitenObjs() {
     }
     if (mZitenICNObj == NULL) {
         mZitenICNObj = new Obj(96);
-        SetObjDesc(mZitenICNObj, (s32) mZitenICNDesc, 1, 1);
+        SetObjDesc(mZitenICNObj, mZitenICNDesc, 1, 1);
         SetObjPosition(mZitenICNObj, 0x80, 0x60);
         SetObjAnim(mZitenICNObj, 0);
         func_02029ee4(mZitenICNObj, 0);
