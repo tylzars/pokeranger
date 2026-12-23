@@ -1020,7 +1020,7 @@ public:
     /* 00f4 */ u8 pad_00f4[0x7f0];
     /* 08e4 */ Unk0210b9d8F mUnk_08e4;
     /* 0910 */ MapMgr mUnk_0910;
-    /* 7ce0 */ UnkStruct_02096d18 mUnk_7ce0;
+    /* 7ce0 */ MsgWindowMgr mUnk_7ce0;
     /* b2c4 */ ModeMessageArgs mUnk_b2c4;
     /* b2f0 */ MessageTextMgr mUnk_b2f0;
     /* b320 */ Unk020f4754B mUnk_b320;

@@ -66,51 +66,83 @@
 #include "code_020c4954.h"
 #include "code_020cbe2c.h"
 #include "file_archive_access_7.h"
+#define FILE_SELECT_STATE_LOAD_WAIT 1
+#define FILE_SELECT_STATE_ERROR_FADE 2
+#define FILE_SELECT_STATE_ERROR_SHOW 3
+#define FILE_SELECT_STATE_ERROR_WAIT 4
+#define FILE_SELECT_STATE_ENTER 5
+#define FILE_SELECT_STATE_TITLE 6
+#define FILE_SELECT_STATE_MENU_OPEN 7
+#define FILE_SELECT_STATE_MENU 8
+#define FILE_SELECT_STATE_MENU_CLOSE 9
+#define FILE_SELECT_STATE_LEAVE 10
+#define FILE_SELECT_STATE_RESUME_FADE 11
+#define FILE_SELECT_STATE_RESUME_ASK 12
+#define FILE_SELECT_STATE_RESUME_ASK_WAIT 13
+#define FILE_SELECT_STATE_RESUME_ANSWER 14
+#define FILE_SELECT_STATE_RESUME_YES_FADE 15
+#define FILE_SELECT_STATE_RESUME_LOAD 16
+#define FILE_SELECT_STATE_DISCARD_ASK 17
+#define FILE_SELECT_STATE_DISCARD_ASK_WAIT 18
+#define FILE_SELECT_STATE_DISCARD_ANSWER 19
+#define FILE_SELECT_STATE_DISCARD 20
+#define FILE_SELECT_STATE_NEW_GAME_FADE 21
+#define FILE_SELECT_STATE_NEW_GAME_FADE_IN 22
+#define FILE_SELECT_STATE_NEW_GAME_WARNING 23
+// menu kinds: with or without a saved game, with or without the communication item
+#define FILE_MENU_KIND_NEW_COMMU 0
+#define FILE_MENU_KIND_SAVE_COMMU 1
+#define FILE_MENU_KIND_NEW 2
+#define FILE_MENU_KIND_SAVE 3
+// choice ids of the file menu items
+#define FILE_CHOICE_CONTINUE 1
+#define FILE_CHOICE_NEW_GAME 2
+#define FILE_CHOICE_SET_UP 3
+#define FILE_CHOICE_COMMU 4
 
-static const Unk0209a610B data_ov000_02100fb8 = {3, 5, 15};
-static const Unk0209a610B data_ov000_02100fac = {1, 5, 15};
-static UnkStruct_020e89dc data_ov000_021010f4[1] = {{0, "font10x11.dat", "ptbl10x11.dat", 0x0a, 0x0e}};
-static Unk020fa3a0C data_ov000_02101154[4] = {
-    {0, 4, 2, 0, 0, 0},
-    {0, 4, 4, 3, 0x28, 0x38},
-    {0, 4, 3, 2, 0, 0},
+static const Unk0209a610B gFileMenuHighlightColors = {3, 5, 15};
+static const Unk0209a610B gFileMenuTextColors = {1, 5, 15};
+static UnkStruct_020e89dc gTitleFontTable[1] = {{0, "font10x11.dat", "ptbl10x11.dat", 0x0a, 0x0e}};
+static FileMenuItem gFileMenuNewCommu[4] = {
+    {0, 4, FILE_CHOICE_NEW_GAME, 0, 0, 0},
+    {0, 4, FILE_CHOICE_COMMU, 3, 0x28, 0x38},
+    {0, 4, FILE_CHOICE_SET_UP, 2, 0, 0},
     {0, 0, 0, 0, 0, 0},
 };
-static Unk020fa3a0C data_ov000_02101184[4] = {
-    {0, 8, 1, 1, 0, 0x40},
-    {0, 4, 2, 0, 0, 0},
-    {0, 4, 4, 3, 0x68, 0x78},
-    {0, 4, 3, 2, 0, 0},
+static FileMenuItem gFileMenuSaveCommu[4] = {
+    {0, 8, FILE_CHOICE_CONTINUE, 1, 0, 0x40},
+    {0, 4, FILE_CHOICE_NEW_GAME, 0, 0, 0},
+    {0, 4, FILE_CHOICE_COMMU, 3, 0x68, 0x78},
+    {0, 4, FILE_CHOICE_SET_UP, 2, 0, 0},
 };
-static Unk020fa3a0C data_ov000_021011b4[4] = {
-    {0, 4, 2, 0, 0, 0},
-    {0, 4, 3, 2, 0, 0},
+static FileMenuItem gFileMenuNew[4] = {
+    {0, 4, FILE_CHOICE_NEW_GAME, 0, 0, 0},
+    {0, 4, FILE_CHOICE_SET_UP, 2, 0, 0},
     {0, 0, 0, 0, 0, 0},
     {0, 0, 0, 0, 0, 0},
 };
-static Unk020fa3a0C data_ov000_021011e4[4] = {
-    {0, 8, 1, 1, 0, 0x40},
-    {0, 4, 2, 0, 0, 0},
-    {0, 4, 3, 2, 0, 0},
+static FileMenuItem gFileMenuSave[4] = {
+    {0, 8, FILE_CHOICE_CONTINUE, 1, 0, 0x40},
+    {0, 4, FILE_CHOICE_NEW_GAME, 0, 0, 0},
+    {0, 4, FILE_CHOICE_SET_UP, 2, 0, 0},
     {0, 0, 0, 0, 0, 0},
 };
-static Unk020fa3a0C *data_ov000_02101104[4] = {data_ov000_02101154, data_ov000_02101184, data_ov000_021011b4,
-                                               data_ov000_021011e4};
-static s32 data_ov000_02101128[5] = {0xd40080, 0xd40088, 0xd40082, 0xd40083, 0xd40084};
-static ModeTitle *data_ov000_02101ec0;
+static FileMenuItem *gFileMenuTables[4] = {gFileMenuNewCommu, gFileMenuSaveCommu, gFileMenuNew, gFileMenuSave};
+static s32 gFileMenuTextIds[5] = {0xd40080, 0xd40088, 0xd40082, 0xd40083, 0xd40084};
+static ModeTitle *gModeTitle;
 
-s32 ModeTitleMsgWindow::func_ov000_020fc9e4(s32 a, s32 b) {
-    if (mUnk_109 == 0) {
-        u8 c = mUnk_52;
-        u8 d = mUnk_51;
-        if (a > d * 8 && a < (d + mUnk_55) * 8 && b > c * 8 && b < (c + mUnk_56) * 8) {
-            return 1;
+BOOL ModeTitleMsgWindow::ContainsPoint(s32 x, s32 y) {
+    if (mTouchDisabled == 0) {
+        u8 row = mUnk_52;
+        u8 col = mUnk_51;
+        if (x > col * 8 && x < (col + mUnk_55) * 8 && y > row * 8 && y < (row + mUnk_56) * 8) {
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-void func_ov000_020fc9cc() {
+void ModeTitleVBlank() {
     *(u32 *) ((u8 *) &data_027c0000 + 0x3ff8) |= 1;
 }
 
@@ -145,13 +177,13 @@ ModeTitleInit::ModeTitleInit() {
     SetRegionRangesEx(gRegionAllocator, 0, 0, 0, 0, 0, 0, 0, 0, 0x4000, 0x8000, 0x8000, 0x10000, 0x10000, 0x1c000,
                       0x1c000, 0x20000);
     ResetRanges(gRangeAllocator);
-    SetIntrHandler(1, func_ov000_020fc9cc);
+    SetIntrHandler(1, ModeTitleVBlank);
 }
 
 inline BgMgrBase::~BgMgrBase() {}
 
 inline BgMgr::~BgMgr() {
-    gBgMgr = 0;
+    gBgMgr = NULL;
 }
 
 inline HSN::HeapExpBuf::HeapExpBuf(u32 a)
@@ -171,60 +203,60 @@ inline HSN::ObjLinkM<HSN::HeapBase>::~ObjLinkM() {
 
 inline HSN::ObjLinkM<HSN::HeapBase>::Mgr::~Mgr() {}
 
-ModeTitle::ModeTitle() : mUnk_15c(0x20000), mUnk_194(0), mUnk_198(-1), mUnk_19c(0) {
-    func_ov000_020fc298(30, 1);
+ModeTitle::ModeTitle() : mUnk_15c(0x20000), mMenu(0), mTargetVolume(-1), mVolumeFadeTimer(0) {
+    SetMenu(30, TRUE);
     data_020f18c8->mUnk_08.func_0201e754();
     data_020f18c8->mUnk_08.func_0201e590(3);
     data_020f18c8->mUnk_08.func_0201e590(2);
     data_020f18c8->mUnk_08.func_0201e584(6);
     data_020f18c8->mUnk_08.func_0201e54c(4);
     FadeInMainScreen(this, 60);
-    data_ov000_02101ec0 = this;
+    gModeTitle = this;
 }
 
 ModeTitle::~ModeTitle() {
-    SetIntrHandler(1, 0);
+    SetIntrHandler(1, NULL);
     reg_GX_POWCNT = reg_GX_POWCNT & 0xffff7fff;
     reg_G2S_DB_BLDCNT = 0;
     data_020f18c8->mUnk_08.func_0201e754();
     data_020f18c8->mUnk_08.func_0201e590(3);
     data_020f18c8->mUnk_08.func_0201e590(2);
     data_020f18c8->mUnk_08.func_0201e584(6);
-    if (mUnk_194 != 0) {
-        delete mUnk_194;
-        mUnk_194 = 0;
+    if (mMenu != NULL) {
+        delete mMenu;
+        mMenu = NULL;
     }
     RemoveUnusedDataFiles(GetDataFileCache());
 }
 
 FactoryBase *ModeTitle::func_v118() {
-    s32 r;
-    s32 t;
+    s32 nextMenu;
+    s32 menu;
     mAnimation.Update();
-    func_02098b48(&mUnk_c0);
+    func_02098b48(&mWindowMgr);
     {
-        Unk020aef18E l(&mUnk_15c);
-        r = mUnk_194->func_v2();
+        Unk020aef18E heapScope(&mUnk_15c);
+        nextMenu = mMenu->func_v2();
     }
-    t = mUnk_194->func_v6();
-    if (r != t) {
-        if (r == 26) {
-            switch (mUnk_194->func_v7()) {
+    menu = mMenu->func_v6();
+    if (nextMenu != menu) {
+        if (nextMenu == 26) {
+            switch (mMenu->func_v7()) {
                 case 0:
-                case 3:
+                case FILE_CHOICE_SET_UP:
                     break;
-                case 1:
+                case FILE_CHOICE_CONTINUE:
                     return data_020f18f8;
-                case 2:
+                case FILE_CHOICE_NEW_GAME:
                     return data_020f18ec;
-                case 4:
+                case FILE_CHOICE_COMMU:
                     return data_020f18d0;
             }
         } else {
-            func_ov000_020fc298(r, 0);
+            SetMenu(nextMenu, FALSE);
         }
     }
-    func_ov000_020fc20c();
+    UpdateVolumeFade();
     return 0;
 }
 
@@ -232,124 +264,125 @@ void ModeTitle::func_v119() {
     mAnimation.Draw();
 }
 
-void ModeTitle::func_ov000_020fc298(s32 a, s32 b) {
-    Unk020737c8D u;
-    func_0208ccec(&u);
-    if (mUnk_194 != 0) {
-        mUnk_194->func_v8(&u);
-        delete mUnk_194;
+void ModeTitle::SetMenu(s32 menu, s32 isFirstMenu) {
+    Unk020737c8D carried;
+    func_0208ccec(&carried);
+    if (mMenu != NULL) {
+        mMenu->func_v8(&carried);
+        delete mMenu;
     }
     {
-        Unk020aef18E l(&mUnk_15c);
-        switch (a) {
+        Unk020aef18E heapScope(&mUnk_15c);
+        switch (menu) {
             case 21:
-                mUnk_194 = new MenuSetUpSub(u);
+                mMenu = new MenuSetUpSub(carried);
                 break;
             case 30:
-                mUnk_194 = (MenuBase *) new MenuFileSelect(u, b);
+                mMenu = (MenuBase *) new MenuFileSelect(carried, isFirstMenu);
                 break;
         }
     }
 }
 
-void ModeTitle::func_ov000_020fc26c(s32 a, s32 b) {
-    if (b != 0) {
-        mUnk_198 = a;
-        mUnk_19c = b;
+void ModeTitle::FadeVolume(s32 volume, s32 frames) {
+    if (frames != 0) {
+        mTargetVolume = volume;
+        mVolumeFadeTimer = frames;
     } else {
-        mAnimation.StoreStreamVolume(a);
+        mAnimation.StoreStreamVolume(volume);
     }
 }
 
-void ModeTitle::func_ov000_020fc20c() {
-    s32 a;
-    s32 b;
-    s32 c;
-    if (mUnk_19c != 0) {
-        a = mAnimation.GetStreamVolume();
-        b = mUnk_198;
-        c = (b - a) / mUnk_19c;
-        if (b > a) {
-            a += c;
-            if (b <= a) {
-                a = b;
+void ModeTitle::UpdateVolumeFade() {
+    s32 volume;
+    s32 target;
+    s32 step;
+    if (mVolumeFadeTimer != 0) {
+        volume = mAnimation.GetStreamVolume();
+        target = mTargetVolume;
+        step = (target - volume) / mVolumeFadeTimer;
+        if (target > volume) {
+            volume += step;
+            if (target <= volume) {
+                volume = target;
             }
-        } else if (b < a) {
-            a += c;
-            if (b >= a) {
-                a = b;
+        } else if (target < volume) {
+            volume += step;
+            if (target >= volume) {
+                volume = target;
             }
         }
-        mUnk_19c--;
-        mAnimation.StoreStreamVolume(a);
+        mVolumeFadeTimer--;
+        mAnimation.StoreStreamVolume(volume);
     }
 }
 
 MenuFileSelect::MenuFileSelect(const Unk020737c8D &a, s32 b)
-    : MenuBase(a), mUnk_17e8(0), mUnk_17ec(0), mUnk_17f0(0), mUnk_1818(0), mUnk_1844(0), mUnk_1848(0), mUnk_185c(0),
-      mUnk_1860(32, 2), mUnk_6fb0(7), mUnk_6fb4(0), mUnk_6fb8(0), mUnk_6fbc(0), mUnk_6fc0(0), mUnk_6fc4(0),
-      mUnk_6fc8(0), mUnk_6ff4(0), mUnk_6ff8(0), mUnk_6ffc(0), mUnk_7000(0), mUnk_7004(0), mUnk_7006(1200), mUnk_7008(0),
-      mUnk_7009(60), mUnk_700a(2), mUnk_700b(0), mUnk_700c(5), mUnk_7050(1) {
+    : MenuBase(a), mSaveFrontFile(0), mSaveBgFile(0), mSaveFrontBg(0), mSaveBg(0), mCharsBlock(0), mPaletteBlock(0),
+      mMessageWindow(0), mPromptButtons(32, 2), mSaveResult(7), mMessageArgText(0), mRankIconFile(0), mSaveIconFile(0),
+      mSaveSelectIconFile(0), mWirelessIconFile(0), mRnetIconFile(0), mSaveIcon(0), mSaveSelectIcon(0),
+      mWirelessIcon(0), mRnetIcon(0), mInputDelayTimer(0), mReturnTimer(1200), mUnk_7008(0), mBlinkTimer(60),
+      mMenuKind(FILE_MENU_KIND_NEW), mChoice(0), mState(FILE_SELECT_STATE_ENTER), mShowsTitleFirst(1) {
     vu16 z;
     SaveData *g;
     s32 i;
     Unk0209a3a8 t;
-    Unk020fa3a0C *p;
-    Unk020fa3a0C *row;
+    FileMenuItem *p;
+    FileMenuItem *row;
     ModeTitleMsgWindow *o;
     ModeTitleMsgWindow *x;
     u8 c1 = 0;
     ModeTitleMsgWindow *c2 = 0;
     s32 c3 = 0;
     s32 c4 = 0;
-    mUnk_1840 = AllocBlock(32);
+    mBlankPalette = AllocBlock(32);
     z = 0;
-    MIi_CpuClear16(z, mUnk_1840, 32);
-    mUnk_1848 = AllocInRange(gRangeAllocator, 32, 0);
-    QueueCallThreeArgs(gCallQueue, 103, (s32) mUnk_1840, (s32) (*mUnk_1848)->mStart, 32);
+    MIi_CpuClear16(z, mBlankPalette, 32);
+    mPaletteBlock = AllocInRange(gRangeAllocator, 32, 0);
+    QueueCallThreeArgs(gCallQueue, 103, (s32) mBlankPalette, (s32) (*mPaletteBlock)->mStart, 32);
     for (i = 0; i < 10; i++) {
-        mUnk_6fcc[i] = 0;
+        mRankIcons[i] = NULL;
     }
     g = GetSaveData(gGameData);
-    mUnk_700d = g->mRank;
-    mUnk_7010 = *(u64 *) &g->mPlayStats.mUnk_004 / 60;
-    MI_CpuFill8(&mUnk_7018, 0, 0x38);
+    mRankIconCount = g->mRank;
+    mPlaySeconds = *(u64 *) &g->mPlayStats.mUnk_004 / 60;
+    MI_CpuFill8(&mPlayerName, 0, 0x38);
     for (i = 0; i < 27; i++) {
         if (i < 16) {
             u16 c = g->mName.mChars[i];
             if (c == 0 && i < 27) {
-                mUnk_7018[i] = 32;
+                mPlayerName[i] = 32;
             } else {
-                mUnk_7018[i] = c;
+                mPlayerName[i] = c;
             }
         } else {
-            mUnk_7018[i] = 32;
+            mPlayerName[i] = 32;
         }
     }
     if (IsRengerNetUnlocked(gGameData) == 0) {
         if (g->mPlayStats.mIsWritten != 0) {
-            mUnk_700a = 3;
+            mMenuKind = FILE_MENU_KIND_SAVE;
         } else {
-            mUnk_700a = 2;
+            mMenuKind = FILE_MENU_KIND_NEW;
         }
     } else {
         if (g->mPlayStats.mIsWritten != 0) {
-            mUnk_700a = 1;
+            mMenuKind = FILE_MENU_KIND_SAVE_COMMU;
         } else {
-            mUnk_700a = 0;
+            mMenuKind = FILE_MENU_KIND_NEW_COMMU;
         }
     }
     if (b != 0) {
-        mUnk_6fb0 = ReadSaveFile(gSaveFileMgr, OFFSET_PTR(void, this, 0x3edc), 0x30d4, 2);
-        switch (mUnk_6fb0) {
+        mSaveResult = ReadSaveFile(gSaveFileMgr, OFFSET_PTR(void, this, 0x3edc), 0x30d4, 2);
+        switch (mSaveResult) {
             case 0:
             case 6:
-                mUnk_700c = 1;
+                mState = FILE_SELECT_STATE_LOAD_WAIT;
                 break;
             case 3:
             case 4:
             case 5:
-                mUnk_700c = 2;
+                mState = FILE_SELECT_STATE_ERROR_FADE;
                 break;
         }
     }
@@ -358,118 +391,118 @@ MenuFileSelect::MenuFileSelect(const Unk020737c8D &a, s32 b)
     t.mUnk_08 = 1;
     t.mUnk_0c = 30;
     t.mUnk_10 = 3;
-    Unk0209a610B t1 = data_ov000_02100fac;
+    Unk0209a610B t1 = gFileMenuTextColors;
     t.mUnk_14 = t1;
-    Unk0209a610B t2 = data_ov000_02100fb8;
+    Unk0209a610B t2 = gFileMenuHighlightColors;
     t.mUnk_20 = t2;
     t.mUnk_2c = 0;
     t.mUnk_30 = gGameData->mMessageWindowStyle;
-    p = data_ov000_02101104[mUnk_700a];
+    p = gFileMenuTables[mMenuKind];
     for (i = 0; i < 4; i++) {
         row = &p[i];
-        if (row->mUnk_01 != 0) {
-            t.mUnk_08 += row->mUnk_00;
-            t.mUnk_10 = row->mUnk_01 - 2;
-            o = new ModeTitleMsgWindow(&t, row->mUnk_02, c1);
-            mUnk_184c[i] = o;
-            func_02099c90(mUnk_184c[i], c3, c3);
-            x = mUnk_184c[i];
+        if (row->mHeight != 0) {
+            t.mUnk_08 += row->mMarginTop;
+            t.mUnk_10 = row->mHeight - 2;
+            o = new ModeTitleMsgWindow(&t, row->mChoice, c1);
+            mItemWindows[i] = o;
+            func_02099c90(mItemWindows[i], c3, c3);
+            x = mItemWindows[i];
             x->mUnk_57 = 3;
             x->mUnk_58 = c4;
-            mUnk_184c[i]->mUnk_8e = c4;
-            x = mUnk_184c[i];
+            mItemWindows[i]->mUnk_8e = c4;
+            x = mItemWindows[i];
             x->mUnk_f4 = c4;
             x->mUnk_f6 = c4;
-            func_ov000_020fac28(i, c4);
-            t.mUnk_08 += row->mUnk_01;
+            SetupItemWindow(i, c4);
+            t.mUnk_08 += row->mHeight;
         } else {
-            mUnk_184c[i] = c2;
+            mItemWindows[i] = c2;
         }
     }
-    func_ov000_020faa54();
-    func_ov000_020fa5ac();
+    LoadMenuSaveBg();
+    LoadIcons();
     if (b == 0) {
-        mUnk_7050 = 0;
+        mShowsTitleFirst = FALSE;
     }
 }
 
 MenuFileSelect::~MenuFileSelect() {
     s32 i;
-    if (func_02098a3c(data_020f4754, mUnk_185c) != 0) {
-        delete mUnk_185c;
+    if (func_02098a3c(data_020f4754, mMessageWindow) != 0) {
+        delete mMessageWindow;
     }
-    if (mUnk_6fb4 != 0) {
-        FreeBlock(mUnk_6fb4);
+    if (mMessageArgText != NULL) {
+        FreeBlock(mMessageArgText);
     }
-    if (mUnk_1844 != 0) {
-        func_0201c970(gRegionAllocator, mUnk_1844);
-        mUnk_1844 = 0;
+    if (mCharsBlock != NULL) {
+        func_0201c970(gRegionAllocator, mCharsBlock);
+        mCharsBlock = NULL;
     }
-    if (mUnk_1848 != 0) {
-        FreeRangeBlock(gRangeAllocator, mUnk_1848);
-        mUnk_1848 = 0;
+    if (mPaletteBlock != NULL) {
+        FreeRangeBlock(gRangeAllocator, mPaletteBlock);
+        mPaletteBlock = NULL;
     }
     for (i = 0; i < 4; i++) {
-        if (func_02098a3c(data_020f4754, mUnk_184c[i]) != 0) {
-            delete mUnk_184c[i];
-            mUnk_184c[i] = 0;
+        if (func_02098a3c(data_020f4754, mItemWindows[i]) != 0) {
+            delete mItemWindows[i];
+            mItemWindows[i] = NULL;
         }
     }
     for (i = 0; i < 10; i++) {
-        if (mUnk_6fcc[i] != 0) {
-            delete mUnk_6fcc[i];
-            mUnk_6fcc[i] = 0;
+        if (mRankIcons[i] != NULL) {
+            delete mRankIcons[i];
+            mRankIcons[i] = NULL;
         }
     }
-    if (mUnk_6ff4 != 0) {
-        delete mUnk_6ff4;
+    if (mSaveIcon != NULL) {
+        delete mSaveIcon;
     }
-    if (mUnk_6ff8 != 0) {
-        delete mUnk_6ff8;
+    if (mSaveSelectIcon != NULL) {
+        delete mSaveSelectIcon;
     }
-    if (mUnk_6ffc != 0) {
-        delete mUnk_6ffc;
+    if (mWirelessIcon != NULL) {
+        delete mWirelessIcon;
     }
-    if (mUnk_7000 != 0) {
-        delete mUnk_7000;
+    if (mRnetIcon != NULL) {
+        delete mRnetIcon;
     }
-    if (mUnk_6fb8 != 0) {
-        FreeBlock(mUnk_6fb8);
+    if (mRankIconFile != NULL) {
+        FreeBlock(mRankIconFile);
     }
-    if (mUnk_6fbc != 0) {
-        FreeBlock(mUnk_6fbc);
+    if (mSaveIconFile != NULL) {
+        FreeBlock(mSaveIconFile);
     }
-    if (mUnk_6fc0 != 0) {
-        FreeBlock(mUnk_6fc0);
+    if (mSaveSelectIconFile != NULL) {
+        FreeBlock(mSaveSelectIconFile);
     }
-    if (mUnk_6fc4 != 0) {
-        FreeBlock(mUnk_6fc4);
+    if (mWirelessIconFile != NULL) {
+        FreeBlock(mWirelessIconFile);
     }
-    if (mUnk_6fc8 != 0) {
-        FreeBlock(mUnk_6fc8);
+    if (mRnetIconFile != NULL) {
+        FreeBlock(mRnetIconFile);
     }
-    if (mUnk_17e8 != 0) {
-        FreeBlock(mUnk_17e8);
+    if (mSaveFrontFile != NULL) {
+        FreeBlock(mSaveFrontFile);
     }
-    if (mUnk_17ec != 0) {
-        FreeBlock(mUnk_17ec);
+    if (mSaveBgFile != NULL) {
+        FreeBlock(mSaveBgFile);
     }
-    if (mUnk_1840 != 0) {
-        FreeBlock(mUnk_1840);
+    if (mBlankPalette != NULL) {
+        FreeBlock(mBlankPalette);
     }
     reg_G2S_DB_BLDCNT = 0;
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & 0xffff1fff;
 }
 
 s32 MenuFileSelect::func_v2() {
-    u32 r5 = GetPressedKeys(&gInputMgr->mUnk_1c);
-    u16 r7 = gInputMgr->mUnk_1c.mTouchX;
-    u16 r8 = gInputMgr->mUnk_1c.mTouchY;
-    func_0208ea0c(&mUnk_1860);
-    switch (mUnk_700c) {
-        case 1:
-            mUnk_6fb0 = AdvanceSaveRequests(gSaveFileMgr);
-            switch (mUnk_6fb0) {
+    u32 pressed = GetPressedKeys(&gInputMgr->mUnk_1c);
+    u16 touchX = gInputMgr->mUnk_1c.mTouchX;
+    u16 touchY = gInputMgr->mUnk_1c.mTouchY;
+    func_0208ea0c(&mPromptButtons);
+    switch (mState) {
+        case FILE_SELECT_STATE_LOAD_WAIT:
+            mSaveResult = AdvanceSaveRequests(gSaveFileMgr);
+            switch (mSaveResult) {
                 case 0: {
                     u16 *p;
                     if (mUnk_3ee0 != 0) {
@@ -477,58 +510,58 @@ s32 MenuFileSelect::func_v2() {
                     } else {
                         p = GetKindText(gMessageTextMgr, 5, mUnk_3ee4);
                     }
-                    if (mUnk_6fb4 == 0) {
-                        mUnk_6fb4 = (u16 *) AllocBlock(0x50);
+                    if (mMessageArgText == NULL) {
+                        mMessageArgText = (u16 *) AllocBlock(0x50);
                     }
-                    MIi_CpuCopy16(p, mUnk_6fb4, 0x28);
-                    gMessageTextMgr->mText1 = mUnk_6fb4;
-                    mUnk_700c = 5;
+                    MIi_CpuCopy16(p, mMessageArgText, 0x28);
+                    gMessageTextMgr->mText1 = mMessageArgText;
+                    mState = FILE_SELECT_STATE_ENTER;
                     break;
                 }
                 case 3:
                 case 4:
                 case 5:
-                    mUnk_700c = 2;
+                    mState = FILE_SELECT_STATE_ERROR_FADE;
                     break;
             }
             break;
-        case 2:
+        case FILE_SELECT_STATE_ERROR_FADE:
             if (IsSubScreenFadeDone(this) == 0) {
                 break;
             }
-            data_ov000_02101ec0->func_ov000_020fc26c(0, 0x2d);
-            func_ov000_020fab38(0);
+            gModeTitle->FadeVolume(0, 0x2d);
+            LoadMenuSaveFrontBg(0);
             func_020200cc(this, 17);
-            func_ov000_020fa3cc(1);
-            func_ov000_020fa3b4(1);
-            mUnk_7004 = 30;
+            SetSaveIconParked(TRUE);
+            SetSaveSelectIconParked(TRUE);
+            mInputDelayTimer = 30;
             reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
-            mUnk_700c = 3;
+            mState = FILE_SELECT_STATE_ERROR_SHOW;
             FadeInMainScreen(this, 30);
             FadeInSubScreen(this, 30);
             break;
-        case 3:
+        case FILE_SELECT_STATE_ERROR_SHOW:
             if (IsMainScreenFadeDone(this) == 0) {
                 break;
             }
             if (IsSubScreenFadeDone(this) == 0) {
                 break;
             }
-            if (mUnk_6fb0 == 4) {
-                mUnk_185c = ShowMessageWithArgs(6, 0x012e0066, 0, 0, 0, 0);
+            if (mSaveResult == 4) {
+                mMessageWindow = ShowMessageWithArgs(6, 0x012e0066, 0, 0, 0, 0);
             } else {
-                mUnk_185c = ShowMessageWithArgs(6, 0x012e006e, 0, 0, 0, 0);
+                mMessageWindow = ShowMessageWithArgs(6, 0x012e006e, 0, 0, 0, 0);
             }
-            func_02099b40(mUnk_185c, 4);
-            mUnk_7004 = 30;
-            mUnk_700c = 4;
+            func_02099b40(mMessageWindow, 4);
+            mInputDelayTimer = 30;
+            mState = FILE_SELECT_STATE_ERROR_WAIT;
             break;
-        case 4: {
-            if (mUnk_7004 != 0) {
-                mUnk_7004--;
+        case FILE_SELECT_STATE_ERROR_WAIT: {
+            if (mInputDelayTimer != 0) {
+                mInputDelayTimer--;
                 break;
             }
-            if (mUnk_6fb0 == 4) {
+            if (mSaveResult == 4) {
                 data_020f18c8->mUnk_14604 = 0;
                 break;
             }
@@ -536,127 +569,127 @@ s32 MenuFileSelect::func_v2() {
                 break;
             }
             CloseMessageWindow(6);
-            if (func_02098a3c(data_020f4754, mUnk_185c) != 0) {
-                MessageWindow *p = mUnk_185c;
-                if (p != 0) {
+            if (func_02098a3c(data_020f4754, mMessageWindow) != 0) {
+                MessageWindow *p = mMessageWindow;
+                if (p != NULL) {
                     p->MessageWindow::~MessageWindow();
                     ::operator delete(p);
                 }
             }
             StartSubFadeToBlack(this, 30);
             EraseHazelSaveFile(gSaveFileMgr);
-            mUnk_6fb0 = 7;
-            mUnk_700c = 7;
-            data_ov000_02101ec0->func_ov000_020fc26c(TITLE_STREAM_VOLUME_MAX, 0);
-            data_ov000_02101ec0->mAnimation.RequestStream();
+            mSaveResult = 7;
+            mState = FILE_SELECT_STATE_MENU_OPEN;
+            gModeTitle->FadeVolume(TITLE_STREAM_VOLUME_MAX, 0);
+            gModeTitle->mAnimation.RequestStream();
             break;
         }
-        case 5:
-            if (mUnk_7050 != 0) {
+        case FILE_SELECT_STATE_ENTER:
+            if (mShowsTitleFirst != 0) {
                 if (IsSubScreenFadeDone(this) != 0) {
-                    func_ov000_020fab38(0);
-                    func_ov000_020fa3cc(0);
-                    func_ov000_020fa3b4(0);
-                    mUnk_700c = 6;
+                    LoadMenuSaveFrontBg(0);
+                    SetSaveIconParked(FALSE);
+                    SetSaveSelectIconParked(FALSE);
+                    mState = FILE_SELECT_STATE_TITLE;
                     FadeInSubScreen(this, 30);
                 }
             } else {
-                func_ov000_020fab38(1);
-                func_ov000_020fa448();
-                func_ov000_020fa414(0);
-                func_ov000_020fa3e4(0);
+                LoadMenuSaveFrontBg(1);
+                PrintMenuHeader();
+                SetRankIconsParked(FALSE);
+                SetCommuIconsParked(FALSE);
                 FadeInSubScreen(this, 30);
-                mUnk_700c = 8;
+                mState = FILE_SELECT_STATE_MENU;
             }
             func_020200cc(this, 30);
             break;
-        case 6:
-            if (mUnk_7009 != 0) {
-                mUnk_7009--;
-                if (mUnk_7009 == 0) {
-                    if (mUnk_6ff4 != 0) {
-                        if (IsObjParked(mUnk_6ff4) == 1) {
-                            func_ov000_020fa3cc(0);
-                            mUnk_7009 = 60;
+        case FILE_SELECT_STATE_TITLE:
+            if (mBlinkTimer != 0) {
+                mBlinkTimer--;
+                if (mBlinkTimer == 0) {
+                    if (mSaveIcon != NULL) {
+                        if (IsObjParked(mSaveIcon) == TRUE) {
+                            SetSaveIconParked(FALSE);
+                            mBlinkTimer = 60;
                         } else {
-                            func_ov000_020fa3cc(1);
-                            mUnk_7009 = 30;
+                            SetSaveIconParked(TRUE);
+                            mBlinkTimer = 30;
                         }
                     }
                 }
             }
-            if (mUnk_7004 != 0) {
-                mUnk_7004--;
+            if (mInputDelayTimer != 0) {
+                mInputDelayTimer--;
                 break;
             }
-            r5 &= 0x4001;
-            if (r5 == 0) {
+            pressed &= 0x4001;
+            if (pressed == 0) {
                 break;
             }
-            if (mUnk_6fb0 == 0) {
-                mUnk_700c = 11;
+            if (mSaveResult == 0) {
+                mState = FILE_SELECT_STATE_RESUME_FADE;
                 mUnk_0004.func_v2(33);
                 StartMainFadeToBlack(this, 30);
                 StartSubFadeToBlack(this, 30);
-                data_ov000_02101ec0->func_ov000_020fc26c(0, 0x2d);
+                gModeTitle->FadeVolume(0, 0x2d);
             } else {
-                mUnk_700c = 7;
+                mState = FILE_SELECT_STATE_MENU_OPEN;
                 mUnk_0004.func_v2(33);
                 StartMainFadeToBlack(this, 30);
                 StartSubFadeToBlack(this, 30);
             }
             break;
-        case 7:
+        case FILE_SELECT_STATE_MENU_OPEN:
             if (IsMainScreenFadeDone(this) == 0) {
                 break;
             }
             if (IsSubScreenFadeDone(this) == 0) {
                 break;
             }
-            func_ov000_020fab38(1);
-            func_ov000_020fa448();
-            func_ov000_020fa3cc(1);
-            func_ov000_020fa3b4(1);
-            func_ov000_020fa414(0);
-            func_ov000_020fa3e4(0);
-            mUnk_7004 = 30;
+            LoadMenuSaveFrontBg(1);
+            PrintMenuHeader();
+            SetSaveIconParked(TRUE);
+            SetSaveSelectIconParked(TRUE);
+            SetRankIconsParked(FALSE);
+            SetCommuIconsParked(FALSE);
+            mInputDelayTimer = 30;
             reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
-            mUnk_700c = 8;
+            mState = FILE_SELECT_STATE_MENU;
             FadeInMainScreen(this, 30);
             FadeInSubScreen(this, 30);
-            mUnk_7006 = 0x4b0;
+            mReturnTimer = 0x4b0;
             func_020200cc(this, 30);
             break;
-        case 8: {
+        case FILE_SELECT_STATE_MENU: {
             if (IsMainScreenFadeDone(this) == 0) {
                 break;
             }
             if (IsSubScreenFadeDone(this) == 0) {
                 break;
             }
-            if (mUnk_7004 != 0) {
-                mUnk_7004--;
+            if (mInputDelayTimer != 0) {
+                mInputDelayTimer--;
                 break;
             }
-            mUnk_7006--;
-            if (mUnk_7006 == 0) {
-                mUnk_700c = 9;
+            mReturnTimer--;
+            if (mReturnTimer == 0) {
+                mState = FILE_SELECT_STATE_MENU_CLOSE;
                 StartMainFadeToBlack(this, 30);
                 StartSubFadeToBlack(this, 30);
             }
-            r5 &= 0x4000;
-            if ((u16) r5 == 0) {
+            pressed &= 0x4000;
+            if ((u16) pressed == 0) {
                 break;
             }
             s32 i;
             for (i = 0; i < 4; i++) {
-                if (mUnk_184c[i] != 0 && mUnk_184c[i]->func_ov000_020fc9e4(r7, r8) != 0) {
-                    mUnk_700b = mUnk_184c[i]->mUnk_108;
-                    func_ov000_020fac28(i, 1);
-                    Unk020fa3a0C *row = &data_ov000_02101104[mUnk_700a][i];
-                    u32 a = row->mUnk_04;
-                    if (a != 0 || row->mUnk_08 != 0) {
-                        u32 b = row->mUnk_08;
+                if (mItemWindows[i] != 0 && mItemWindows[i]->ContainsPoint(touchX, touchY) != 0) {
+                    mChoice = mItemWindows[i]->mChoice;
+                    SetupItemWindow(i, TRUE);
+                    FileMenuItem *row = &gFileMenuTables[mMenuKind][i];
+                    u32 a = row->mDimTop;
+                    if (a != 0 || row->mDimBottom != 0) {
+                        u32 b = row->mDimBottom;
                         reg_G2S_DB_WIN0H = 255;
                         reg_G2S_DB_WIN0V = ((a << 8) & 0xff00) | (b & 255);
                         u32 w = (reg_G2S_DB_WININ & ~0x3f) | 0x1f;
@@ -667,58 +700,58 @@ s32 MenuFileSelect::func_v2() {
                     }
                 }
             }
-            if (mUnk_700b == 0) {
+            if (mChoice == 0) {
                 break;
             }
-            mUnk_700c = 10;
+            mState = FILE_SELECT_STATE_LEAVE;
             mUnk_0004.func_v2(33);
-            switch (mUnk_700b) {
-                case 2:
-                    if (mUnk_700a == 1 || mUnk_700a == 3) {
+            switch (mChoice) {
+                case FILE_CHOICE_NEW_GAME:
+                    if (mMenuKind == FILE_MENU_KIND_SAVE_COMMU || mMenuKind == FILE_MENU_KIND_SAVE) {
                         func_0208cca4(this, 0, 1, 30, 0);
-                        mUnk_700c = 21;
+                        mState = FILE_SELECT_STATE_NEW_GAME_FADE;
                         break;
                     }
-                case 1:
-                case 4:
-                    data_ov000_02101ec0->mAnimation.FadeOutStream(TITLE_STREAM_FADE_FRAMES);
+                case FILE_CHOICE_CONTINUE:
+                case FILE_CHOICE_COMMU:
+                    gModeTitle->mAnimation.FadeOutStream(TITLE_STREAM_FADE_FRAMES);
                     StartMainFadeToBlack(this, 60);
                     StartSubFadeToBlack(this, 60);
                     break;
-                case 3:
+                case FILE_CHOICE_SET_UP:
                     func_0208cca4(this, 0, 1, 30, 0);
                     break;
             }
             break;
         }
-        case 9:
+        case FILE_SELECT_STATE_MENU_CLOSE:
             if (IsMainScreenFadeDone(this) == 0) {
                 break;
             }
             if (IsSubScreenFadeDone(this) == 0) {
                 break;
             }
-            func_ov000_020fab38(0);
-            func_ov000_020fa3cc(0);
-            func_ov000_020fa3b4(0);
-            func_ov000_020fa414(1);
-            func_ov000_020fa3e4(1);
+            LoadMenuSaveFrontBg(0);
+            SetSaveIconParked(FALSE);
+            SetSaveSelectIconParked(FALSE);
+            SetRankIconsParked(TRUE);
+            SetCommuIconsParked(TRUE);
             reg_GX_POWCNT = reg_GX_POWCNT & 0xffff7fff;
-            mUnk_700c = 6;
+            mState = FILE_SELECT_STATE_TITLE;
             FadeInMainScreen(this, 30);
             FadeInSubScreen(this, 30);
-            mUnk_7009 = 60;
-            mUnk_7004 = 30;
+            mBlinkTimer = 60;
+            mInputDelayTimer = 30;
             break;
-        case 10:
+        case FILE_SELECT_STATE_LEAVE:
             if (IsSubScreenFadeDone(this) == 0) {
                 break;
             }
-            if (mUnk_700b == 3) {
+            if (mChoice == FILE_CHOICE_SET_UP) {
                 return 21;
             }
             return 26;
-        case 11:
+        case FILE_SELECT_STATE_RESUME_FADE:
             if (IsMainScreenFadeDone(this) == 0) {
                 break;
             }
@@ -726,46 +759,46 @@ s32 MenuFileSelect::func_v2() {
                 break;
             }
             func_020200cc(this, 19);
-            func_ov000_020fa3cc(1);
-            func_ov000_020fa3b4(1);
-            mUnk_7004 = 30;
+            SetSaveIconParked(TRUE);
+            SetSaveSelectIconParked(TRUE);
+            mInputDelayTimer = 30;
             reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
-            mUnk_700c = 12;
+            mState = FILE_SELECT_STATE_RESUME_ASK;
             FadeInMainScreen(this, 30);
             FadeInSubScreen(this, 30);
             break;
-        case 12:
+        case FILE_SELECT_STATE_RESUME_ASK:
             if (IsMainScreenFadeDone(this) == 0) {
                 break;
             }
             if (IsSubScreenFadeDone(this) == 0) {
                 break;
             }
-            if (func_0208e8e8(&mUnk_1860) != 0) {
+            if (func_0208e8e8(&mPromptButtons) != 0) {
                 break;
             }
-            mUnk_185c = ShowMessageWithArgs(6, 0x012e002f, 0, 0, 0, 0);
-            func_02099b40(mUnk_185c, 4);
-            mUnk_700c = 13;
+            mMessageWindow = ShowMessageWithArgs(6, 0x012e002f, 0, 0, 0, 0);
+            func_02099b40(mMessageWindow, 4);
+            mState = FILE_SELECT_STATE_RESUME_ASK_WAIT;
             break;
-        case 13:
+        case FILE_SELECT_STATE_RESUME_ASK_WAIT:
             if (IsMessageWindowBusy(6) == 0) {
                 break;
             }
-            func_0208ee58(&mUnk_1860, 15, 128, 96, 30, 0);
-            mUnk_700c = 14;
+            func_0208ee58(&mPromptButtons, 15, 128, 96, 30, 0);
+            mState = FILE_SELECT_STATE_RESUME_ANSWER;
             break;
-        case 14: {
-            s32 t = func_v9(r7, r8);
+        case FILE_SELECT_STATE_RESUME_ANSWER: {
+            s32 t = func_v9(touchX, touchY);
             switch (t) {
                 case 14:
                     mUnk_0004.func_v2(36);
-                    func_0208e938(&mUnk_1860, (s8) (u8) t, 6, 6, 2, 10, 5);
-                    mUnk_700c = 15;
+                    func_0208e938(&mPromptButtons, (s8) (u8) t, 6, 6, 2, 10, 5);
+                    mState = FILE_SELECT_STATE_RESUME_YES_FADE;
                     CloseMessageWindow(6);
-                    if (func_02098a3c(data_020f4754, mUnk_185c) != 0) {
-                        MessageWindow *p = mUnk_185c;
-                        if (p != 0) {
+                    if (func_02098a3c(data_020f4754, mMessageWindow) != 0) {
+                        MessageWindow *p = mMessageWindow;
+                        if (p != NULL) {
                             p->MessageWindow::~MessageWindow();
                             ::operator delete(p);
                         }
@@ -773,12 +806,12 @@ s32 MenuFileSelect::func_v2() {
                     break;
                 case 15:
                     mUnk_0004.func_v2(37);
-                    func_0208e938(&mUnk_1860, (s8) (u8) t, 6, 6, 2, 10, 5);
-                    mUnk_700c = 17;
+                    func_0208e938(&mPromptButtons, (s8) (u8) t, 6, 6, 2, 10, 5);
+                    mState = FILE_SELECT_STATE_DISCARD_ASK;
                     CloseMessageWindow(6);
-                    if (func_02098a3c(data_020f4754, mUnk_185c) != 0) {
-                        MessageWindow *p = mUnk_185c;
-                        if (p != 0) {
+                    if (func_02098a3c(data_020f4754, mMessageWindow) != 0) {
+                        MessageWindow *p = mMessageWindow;
+                        if (p != NULL) {
                             p->MessageWindow::~MessageWindow();
                             ::operator delete(p);
                         }
@@ -786,16 +819,16 @@ s32 MenuFileSelect::func_v2() {
             }
             break;
         }
-        case 15:
-            if (func_0208e8e8(&mUnk_1860) != 0) {
+        case FILE_SELECT_STATE_RESUME_YES_FADE:
+            if (func_0208e8e8(&mPromptButtons) != 0) {
                 break;
             }
-            data_ov000_02101ec0->mAnimation.FadeOutStream(TITLE_STREAM_FADE_FRAMES);
+            gModeTitle->mAnimation.FadeOutStream(TITLE_STREAM_FADE_FRAMES);
             StartMainFadeToBlack(this, 60);
             StartSubFadeToBlack(this, 60);
-            mUnk_700c = 16;
+            mState = FILE_SELECT_STATE_RESUME_LOAD;
             break;
-        case 16:
+        case FILE_SELECT_STATE_RESUME_LOAD:
             if (IsMainScreenFadeDone(this) == 0) {
                 break;
             }
@@ -804,35 +837,35 @@ s32 MenuFileSelect::func_v2() {
             }
             ApplySaveData(gGameData, OFFSET_PTR(SaveData, this, 0x3edc));
             EraseHazelSaveFile(gSaveFileMgr);
-            mUnk_700b = 1;
-            mUnk_700c = 10;
+            mChoice = FILE_CHOICE_CONTINUE;
+            mState = FILE_SELECT_STATE_LEAVE;
             break;
-        case 17:
-            if (func_0208e8e8(&mUnk_1860) != 0) {
+        case FILE_SELECT_STATE_DISCARD_ASK:
+            if (func_0208e8e8(&mPromptButtons) != 0) {
                 break;
             }
-            mUnk_185c = ShowMessageWithArgs(6, 0x012e0031, 0, 0, 0, 0);
-            func_02099b40(mUnk_185c, 4);
-            mUnk_700c = 18;
+            mMessageWindow = ShowMessageWithArgs(6, 0x012e0031, 0, 0, 0, 0);
+            func_02099b40(mMessageWindow, 4);
+            mState = FILE_SELECT_STATE_DISCARD_ASK_WAIT;
             break;
-        case 18:
+        case FILE_SELECT_STATE_DISCARD_ASK_WAIT:
             if (IsMessageWindowBusy(6) == 0) {
                 break;
             }
-            func_0208ee58(&mUnk_1860, 15, 128, 96, 30, 0);
-            mUnk_700c = 19;
+            func_0208ee58(&mPromptButtons, 15, 128, 96, 30, 0);
+            mState = FILE_SELECT_STATE_DISCARD_ANSWER;
             break;
-        case 19: {
-            s32 t = func_v9(r7, r8);
+        case FILE_SELECT_STATE_DISCARD_ANSWER: {
+            s32 t = func_v9(touchX, touchY);
             switch (t) {
                 case 14:
                     mUnk_0004.func_v2(36);
-                    func_0208e938(&mUnk_1860, (s8) (u8) t, 6, 6, 2, 10, 5);
-                    mUnk_700c = 20;
+                    func_0208e938(&mPromptButtons, (s8) (u8) t, 6, 6, 2, 10, 5);
+                    mState = FILE_SELECT_STATE_DISCARD;
                     CloseMessageWindow(6);
-                    if (func_02098a3c(data_020f4754, mUnk_185c) != 0) {
-                        MessageWindow *p = mUnk_185c;
-                        if (p != 0) {
+                    if (func_02098a3c(data_020f4754, mMessageWindow) != 0) {
+                        MessageWindow *p = mMessageWindow;
+                        if (p != NULL) {
                             p->MessageWindow::~MessageWindow();
                             ::operator delete(p);
                         }
@@ -840,12 +873,12 @@ s32 MenuFileSelect::func_v2() {
                     break;
                 case 15:
                     mUnk_0004.func_v2(37);
-                    func_0208e938(&mUnk_1860, (s8) (u8) t, 6, 6, 2, 10, 5);
-                    mUnk_700c = 12;
+                    func_0208e938(&mPromptButtons, (s8) (u8) t, 6, 6, 2, 10, 5);
+                    mState = FILE_SELECT_STATE_RESUME_ASK;
                     CloseMessageWindow(6);
-                    if (func_02098a3c(data_020f4754, mUnk_185c) != 0) {
-                        MessageWindow *p = mUnk_185c;
-                        if (p != 0) {
+                    if (func_02098a3c(data_020f4754, mMessageWindow) != 0) {
+                        MessageWindow *p = mMessageWindow;
+                        if (p != NULL) {
                             p->MessageWindow::~MessageWindow();
                             ::operator delete(p);
                         }
@@ -853,50 +886,50 @@ s32 MenuFileSelect::func_v2() {
             }
             break;
         }
-        case 20:
-            if (func_0208e8e8(&mUnk_1860) != 0) {
+        case FILE_SELECT_STATE_DISCARD:
+            if (func_0208e8e8(&mPromptButtons) != 0) {
                 break;
             }
-            mUnk_700c = 7;
+            mState = FILE_SELECT_STATE_MENU_OPEN;
             StartSubFadeToBlack(this, 30);
             EraseHazelSaveFile(gSaveFileMgr);
-            mUnk_6fb0 = 7;
-            data_ov000_02101ec0->func_ov000_020fc26c(TITLE_STREAM_VOLUME_MAX, 0);
-            data_ov000_02101ec0->mAnimation.RequestStream();
+            mSaveResult = 7;
+            gModeTitle->FadeVolume(TITLE_STREAM_VOLUME_MAX, 0);
+            gModeTitle->mAnimation.RequestStream();
             break;
-        case 21:
+        case FILE_SELECT_STATE_NEW_GAME_FADE:
             if (IsMainScreenFadeDone(this) == 0) {
                 break;
             }
             if (IsSubScreenFadeDone(this) == 0) {
                 break;
             }
-            mUnk_700c = 22;
+            mState = FILE_SELECT_STATE_NEW_GAME_FADE_IN;
             FadeInMainScreen(this, 30);
             FadeInSubScreen(this, 30);
             func_020200cc(this, 1);
             if (IsRengerNetUnlocked(gGameData) != 0) {
-                mUnk_185c = ShowMessageWithArgs(6, 0x00d4008d, 0, 0, 0, 0);
+                mMessageWindow = ShowMessageWithArgs(6, 0x00d4008d, 0, 0, 0, 0);
             } else {
-                mUnk_185c = ShowMessageWithArgs(6, 0x00d4008b, 0, 0, 0, 0);
+                mMessageWindow = ShowMessageWithArgs(6, 0x00d4008b, 0, 0, 0, 0);
             }
-            func_02099b40(mUnk_185c, 4);
+            func_02099b40(mMessageWindow, 4);
             break;
-        case 22:
+        case FILE_SELECT_STATE_NEW_GAME_FADE_IN:
             if (IsMainScreenFadeDone(this) != 0 && IsSubScreenFadeDone(this) != 0) {
-                mUnk_700c = 23;
+                mState = FILE_SELECT_STATE_NEW_GAME_WARNING;
             }
-        case 23:
+        case FILE_SELECT_STATE_NEW_GAME_WARNING:
             if (IsMessageWindowBusy(6) != 0) {
                 break;
             }
-            r5 &= 0x4000;
-            if ((u16) r5 == 0) {
+            pressed &= 0x4000;
+            if ((u16) pressed == 0) {
                 break;
             }
-            mUnk_700c = 10;
-            mUnk_700b = 2;
-            data_ov000_02101ec0->mAnimation.FadeOutStream(TITLE_STREAM_FADE_FRAMES);
+            mState = FILE_SELECT_STATE_LEAVE;
+            mChoice = FILE_CHOICE_NEW_GAME;
+            gModeTitle->mAnimation.FadeOutStream(TITLE_STREAM_FADE_FRAMES);
             StartMainFadeToBlack(this, 60);
             StartSubFadeToBlack(this, 60);
             break;
@@ -904,58 +937,58 @@ s32 MenuFileSelect::func_v2() {
     return 30;
 }
 
-static inline s32 func_020fa5ac_inline(CompressibleFile *f) {
-    return (f->mStat & 0x10) != 0 ? 1 : 0;
+static inline s32 func_020fa5ac_inline(CompressibleFile *file) {
+    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 
-static inline u32 func_020fa5ac_inline2(CompressibleFile *f, s32 n) {
-    return (((GetFileDataSize(f) >> 2) + 1) << 2) * n;
+static inline u32 func_020fa5ac_inline2(CompressibleFile *file, s32 count) {
+    return (((GetFileDataSize(file) >> 2) + 1) << 2) * count;
 }
 
 static inline Unk020f4fd0 *func_020fa448_inline() {
-    CompressibleFile f;
-    u32 n;
-    const char *s;
-    const char *u;
-    Unk020f4fd0 *g;
-    UnkStruct_020e89dc *e;
-    UnkStruct_020e89dc *h;
+    CompressibleFile file;
+    u32 size;
+    const char *widthFileName;
+    const char *glyphFileName;
+    Unk020f4fd0 *holder;
+    UnkStruct_020e89dc *row;
+    UnkStruct_020e89dc *candidate;
     s32 i;
-    FontData *r;
-    g = data_020f4fd0;
-    if (g->mUnk_00 == 0) {
-        e = data_ov000_021010f4;
+    FontData *font;
+    holder = data_020f4fd0;
+    if (holder->mUnk_00 == 0) {
+        row = gTitleFontTable;
         for (i = 0; i < 1; i++) {
-            h = &data_ov000_021010f4[i];
-            if (h->mUnk_00 == 0) {
-                e = h;
+            candidate = &gTitleFontTable[i];
+            if (candidate->mUnk_00 == 0) {
+                row = candidate;
                 break;
             }
         }
-        r = (FontData *) ::operator new(12);
-        if (r != 0) {
-            u8 b = e->mUnk_0d;
-            s = e->mUnk_08;
-            u = e->mUnk_04;
-            r->mCellWidth = e->mUnk_0c;
-            r->mGlyphHeight = b;
-            InitAndOpenFile(&f, u);
-            n = GetFileDataSize(&f);
-            r->mGlyphs = (u8 *) AllocBlock(n);
-            ReadFileData(&f, r->mGlyphs, 0);
-            DC_FlushRange(r->mGlyphs, n);
-            OpenCompressibleFile(&f, s);
-            n = GetFileDataSize(&f);
-            r->mWidths = (u8 *) AllocBlock(n);
-            ReadFileData(&f, r->mWidths, 0);
-            DC_FlushRange(r->mWidths, n);
-            if (func_020fa5ac_inline(&f) != 0) {
-                FS_CloseFile(&f);
+        font = (FontData *) ::operator new(12);
+        if (font != NULL) {
+            u8 b = row->mUnk_0d;
+            widthFileName = row->mUnk_08;
+            glyphFileName = row->mUnk_04;
+            font->mCellWidth = row->mUnk_0c;
+            font->mGlyphHeight = b;
+            InitAndOpenFile(&file, glyphFileName);
+            size = GetFileDataSize(&file);
+            font->mGlyphs = (u8 *) AllocBlock(size);
+            ReadFileData(&file, font->mGlyphs, 0);
+            DC_FlushRange(font->mGlyphs, size);
+            OpenCompressibleFile(&file, widthFileName);
+            size = GetFileDataSize(&file);
+            font->mWidths = (u8 *) AllocBlock(size);
+            ReadFileData(&file, font->mWidths, 0);
+            DC_FlushRange(font->mWidths, size);
+            if (func_020fa5ac_inline(&file) != 0) {
+                FS_CloseFile(&file);
             }
         }
-        g->mUnk_00 = r;
+        holder->mUnk_00 = font;
     }
-    return g;
+    return holder;
 }
 
 s32 MenuFileSelect::func_v5() {
@@ -966,15 +999,15 @@ void MenuFileSelect::func_v4() {
     StartSubFadeToBlack(this, 10);
 }
 
-s32 MenuFileSelect::func_v9(s32 a, s32 b) {
-    if (func_0208e8bc(&mUnk_1860)) {
+s32 MenuFileSelect::func_v9(s32 x, s32 y) {
+    if (func_0208e8bc(&mPromptButtons)) {
         if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) {
-            s32 r = func_0208ea70(&mUnk_1860, a, b);
-            if (r != 0) {
+            s32 r = func_0208ea70(&mPromptButtons, x, y);
+            if (r != NULL) {
                 return r;
             }
         }
-        if (gMenuKeysEnabled == 1 && mUnk_1860.mUnk_6c == 0) {
+        if (gMenuKeysEnabled == 1 && mPromptButtons.mUnk_6c == 0) {
             if (GetPressedKeys(&gInputMgr->mUnk_1c) & 1) {
                 return 14;
             }
@@ -986,265 +1019,266 @@ s32 MenuFileSelect::func_v9(s32 a, s32 b) {
     return -1;
 }
 
-void MenuFileSelect::func_ov000_020fac28(s32 a, s32 b) {
-    Unk020fa3a0C *p = data_ov000_02101104[mUnk_700a];
-    u16 c;
-    u16 d;
-    u16 e;
-    ModeTitleMsgWindow **q;
-    ModeTitleMsgWindow *r;
-    s8 *t;
-    s8 *u;
-    s32 n;
-    MessageArgs *f;
-    if (mUnk_7010 >= 0x57e40) {
-        d = 99;
-        e = 59;
+void MenuFileSelect::SetupItemWindow(s32 item, s32 isPicked) {
+    FileMenuItem *items = gFileMenuTables[mMenuKind];
+    u16 totalMinutes;
+    u16 hours;
+    u16 minutes;
+    ModeTitleMsgWindow **slot;
+    ModeTitleMsgWindow *window;
+    s8 *textIndex;
+    s8 *textIndexCopy;
+    s32 offset;
+    MessageArgs *args;
+    if (mPlaySeconds >= 0x57e40) {
+        hours = 99;
+        minutes = 59;
     } else {
-        c = mUnk_7010 / 60;
-        d = c / 60;
-        e = c % 60;
+        totalMinutes = mPlaySeconds / 60;
+        hours = totalMinutes / 60;
+        minutes = totalMinutes % 60;
     }
-    q = (ModeTitleMsgWindow **) ((u8 *) mUnk_184c + a * 4);
-    r = *q;
-    if (r != 0) {
-        n = a * 12;
-        t = &p->mUnk_03 + n;
-        u = t;
-        if (*t == 1) {
-            r->mUnk_1c.mText1 = mUnk_7018;
-            (*q)->mUnk_1c.mNumber1 = d;
-            (*q)->mUnk_1c.mNumber2 = e;
-            f = &(*q)->mUnk_1c;
-            f->mNoZeroPad = 0;
-            f->mDigitCount = 2;
-            ModeTitleMsgWindow *m = *q;
-            m->mUnk_57 = 1;
-            m->mUnk_58 = 1;
+    slot = (ModeTitleMsgWindow **) ((u8 *) mItemWindows + item * 4);
+    window = *slot;
+    if (window != NULL) {
+        offset = item * 12;
+        textIndex = &items->mTextIndex + offset;
+        textIndexCopy = textIndex;
+        if (*textIndex == 1) {
+            window->mUnk_1c.mText1 = mPlayerName;
+            (*slot)->mUnk_1c.mNumber1 = hours;
+            (*slot)->mUnk_1c.mNumber2 = minutes;
+            args = &(*slot)->mUnk_1c;
+            args->mNoZeroPad = 0;
+            args->mDigitCount = 2;
+            ModeTitleMsgWindow *nameWindow = *slot;
+            nameWindow->mUnk_57 = 1;
+            nameWindow->mUnk_58 = 1;
         } else {
-            r->mUnk_57 = 1;
-            r->mUnk_58 = 0;
+            window->mUnk_57 = 1;
+            window->mUnk_58 = 0;
         }
-        func_02099c90(mUnk_184c[a], 5, 0);
-        mUnk_184c[a]->Reset();
-        func_02099e20(mUnk_184c[a], data_ov000_02101128[u[0]]);
-        func_02098a58(data_020f4754, mUnk_184c[a]->mUnk_4e);
-        if (b != 0) {
-            func_0209a054(*q, 0);
+        func_02099c90(mItemWindows[item], 5, 0);
+        mItemWindows[item]->Reset();
+        func_02099e20(mItemWindows[item], gFileMenuTextIds[textIndexCopy[0]]);
+        func_02098a58(data_020f4754, mItemWindows[item]->mUnk_4e);
+        if (isPicked != 0) {
+            func_0209a054(*slot, 0);
         }
     }
 }
 
-void MenuFileSelect::func_ov000_020fab38(s32 a) {
-    DataFile u;
-    CompressibleFile f;
-    BgDesc *p;
-    ClearDataFile(&u);
-    InitFile(&f);
-    if (mUnk_17e8 == 0) {
-        mUnk_17e8 = AllocBlock(0x1400);
+void MenuFileSelect::LoadMenuSaveFrontBg(s32 useSave2) {
+    DataFile data;
+    CompressibleFile file;
+    BgDesc *desc;
+    ClearDataFile(&data);
+    InitFile(&file);
+    if (mSaveFrontFile == NULL) {
+        mSaveFrontFile = AllocBlock(0x1400);
     }
-    if (a == 0) {
-        OpenCompressibleFile(&f, "mainmenu/menu_saveblack.dat");
+    if (useSave2 == 0) {
+        OpenCompressibleFile(&file, "mainmenu/menu_saveblack.dat");
     } else {
-        OpenCompressibleFile(&f, "mainmenu/menu_save2.dat");
+        OpenCompressibleFile(&file, "mainmenu/menu_save2.dat");
     }
-    ReadFileData(&f, mUnk_17e8, 0);
-    DC_FlushRange(mUnk_17e8, GetFileDataSize(&f));
-    LoadDataFileData(&u, mUnk_17e8, GetFileDataSize(&f));
-    p = (BgDesc *) GetDataFileEntry(&u, 0);
-    p->mChars->mSize = 0x60;
-    SetBgScreenEntryCount(&mUnk_17f0, 0x400);
-    SetBgScreenMap(&mUnk_17f0, mUnk_07e8);
-    InitBg(&mUnk_17f0, 5, 0x8000, 0x60, 0x400);
-    SetupBg(&mUnk_17f0, p, 5, 0, 0);
-    if (func_020fa5ac_inline(&f) != 0) {
-        FS_CloseFile(&f);
-    }
-}
-
-void MenuFileSelect::func_ov000_020faa54() {
-    DataFile u;
-    CompressibleFile f;
-    BgDesc *p;
-    ClearDataFile(&u);
-    InitFile(&f);
-    OpenCompressibleFile(&f, "mainmenu/menu_save.dat");
-    if (mUnk_17ec == 0) {
-        mUnk_17ec = AllocBlock(func_020fa5ac_inline2(&f, 1));
-    }
-    ReadFileData(&f, mUnk_17ec, 0);
-    DC_FlushRange(mUnk_17ec, GetFileDataSize(&f));
-    LoadDataFileData(&u, mUnk_17ec, GetFileDataSize(&f));
-    p = (BgDesc *) FindDataFileEntry(&u, "menu_saveDesc");
-    SetBgScreenEntryCount(&mUnk_1818, 0x400);
-    SetBgScreenMap(&mUnk_1818, mUnk_0fe8);
-    InitBg(&mUnk_1818, 7, 0x1000, 0x20, 0x400);
-    SetupBg(&mUnk_1818, p, 7, 0, 0);
-    if (func_020fa5ac_inline(&f) != 0) {
-        FS_CloseFile(&f);
+    ReadFileData(&file, mSaveFrontFile, 0);
+    DC_FlushRange(mSaveFrontFile, GetFileDataSize(&file));
+    LoadDataFileData(&data, mSaveFrontFile, GetFileDataSize(&file));
+    desc = (BgDesc *) GetDataFileEntry(&data, 0);
+    desc->mChars->mSize = 0x60;
+    SetBgScreenEntryCount(&mSaveFrontBg, 0x400);
+    SetBgScreenMap(&mSaveFrontBg, mSaveFrontScreenMap);
+    InitBg(&mSaveFrontBg, 5, 0x8000, 0x60, 0x400);
+    SetupBg(&mSaveFrontBg, desc, 5, 0, 0);
+    if (func_020fa5ac_inline(&file) != 0) {
+        FS_CloseFile(&file);
     }
 }
 
-void MenuFileSelect::func_ov000_020fa5ac() {
-    DataFile u;
-    CompressibleFile f;
+void MenuFileSelect::LoadMenuSaveBg() {
+    DataFile data;
+    CompressibleFile file;
+    BgDesc *desc;
+    ClearDataFile(&data);
+    InitFile(&file);
+    OpenCompressibleFile(&file, "mainmenu/menu_save.dat");
+    if (mSaveBgFile == NULL) {
+        mSaveBgFile = AllocBlock(func_020fa5ac_inline2(&file, 1));
+    }
+    ReadFileData(&file, mSaveBgFile, 0);
+    DC_FlushRange(mSaveBgFile, GetFileDataSize(&file));
+    LoadDataFileData(&data, mSaveBgFile, GetFileDataSize(&file));
+    desc = (BgDesc *) FindDataFileEntry(&data, "menu_saveDesc");
+    SetBgScreenEntryCount(&mSaveBg, 0x400);
+    SetBgScreenMap(&mSaveBg, mSaveScreenMap);
+    InitBg(&mSaveBg, 7, 0x1000, 0x20, 0x400);
+    SetupBg(&mSaveBg, desc, 7, 0, 0);
+    if (func_020fa5ac_inline(&file) != 0) {
+        FS_CloseFile(&file);
+    }
+}
+
+void MenuFileSelect::LoadIcons() {
+    DataFile data;
+    CompressibleFile file;
     s32 i;
-    s32 k;
-    u8 *p;
-    const char *v1;
-    ClearDataFile(&u);
-    InitFile(&f);
-    if (mUnk_700a == 3 || mUnk_700a == 1) {
-        if (mUnk_700d != 0) {
-            if (mUnk_6fb8 == 0) {
-                OpenCompressibleFile(&f, "menu/icon_rangerrank.dat");
-                mUnk_6fb8 = AllocBlock(func_020fa5ac_inline2(&f, 1));
-                ReadFileData(&f, mUnk_6fb8, 0);
-                DC_FlushRange(mUnk_6fb8, GetFileDataSize(&f));
-                LoadDataFileData(&u, mUnk_6fb8, GetFileDataSize(&f));
-                p = FindDataFileEntry(&u, v1 = "standObjDesc");
-                mUnk_6fcc[0] = new Obj(32);
-                SetObjDesc(mUnk_6fcc[0], (s32) p, 0, 1);
-                SetObjAnim(mUnk_6fcc[0], 0);
-                func_02029ee4(mUnk_6fcc[0], 2);
-                SetObjPosition(mUnk_6fcc[0], 0x44, 0x2e);
-                SetObjParked(mUnk_6fcc[0], 1);
-                for (i = 1; i < mUnk_700d; i++) {
-                    mUnk_6fcc[i] = new Obj(*mUnk_6fcc[0]);
-                    SetObjAnim(mUnk_6fcc[i], i);
-                    SetObjPosition(mUnk_6fcc[i], i * 18 + 0x44, 0x2e);
+    s32 missionId;
+    u8 *desc;
+    const char *standName;
+    ClearDataFile(&data);
+    InitFile(&file);
+    if (mMenuKind == FILE_MENU_KIND_SAVE || mMenuKind == FILE_MENU_KIND_SAVE_COMMU) {
+        if (mRankIconCount != 0) {
+            if (mRankIconFile == NULL) {
+                OpenCompressibleFile(&file, "menu/icon_rangerrank.dat");
+                mRankIconFile = AllocBlock(func_020fa5ac_inline2(&file, 1));
+                ReadFileData(&file, mRankIconFile, 0);
+                DC_FlushRange(mRankIconFile, GetFileDataSize(&file));
+                LoadDataFileData(&data, mRankIconFile, GetFileDataSize(&file));
+                desc = FindDataFileEntry(&data, standName = "standObjDesc");
+                mRankIcons[0] = new Obj(32);
+                SetObjDesc(mRankIcons[0], (s32) desc, 0, 1);
+                SetObjAnim(mRankIcons[0], 0);
+                func_02029ee4(mRankIcons[0], 2);
+                SetObjPosition(mRankIcons[0], 0x44, 0x2e);
+                SetObjParked(mRankIcons[0], TRUE);
+                for (i = 1; i < mRankIconCount; i++) {
+                    mRankIcons[i] = new Obj(*mRankIcons[0]);
+                    SetObjAnim(mRankIcons[i], i);
+                    SetObjPosition(mRankIcons[i], i * 18 + 0x44, 0x2e);
                 }
             }
         }
     }
-    if (mUnk_700a <= 1) {
-        if (mUnk_6fc4 == 0) {
-            OpenCompressibleFile(&f, "mainmenu/wireless_on.dat");
-            mUnk_6fc4 = AllocBlock(func_020fa5ac_inline2(&f, 1));
-            ReadFileData(&f, mUnk_6fc4, 0);
-            DC_FlushRange(mUnk_6fc4, GetFileDataSize(&f));
-            LoadDataFileData(&u, mUnk_6fc4, GetFileDataSize(&f));
-            p = GetDataFileEntry(&u, 0);
-            mUnk_6ffc = new Obj(32);
-            SetObjDesc(mUnk_6ffc, (s32) p, 1, 1);
-            SetObjAnim(mUnk_6ffc, 0);
-            func_02029ee4(mUnk_6ffc, 2);
-            if (mUnk_700a == 0) {
-                SetObjPosition(mUnk_6ffc, 0xe0, 0x30);
-            } else if (mUnk_700a == 1) {
-                SetObjPosition(mUnk_6ffc, 0xe0, 0x70);
+    if (mMenuKind <= FILE_MENU_KIND_SAVE_COMMU) {
+        if (mWirelessIconFile == NULL) {
+            OpenCompressibleFile(&file, "mainmenu/wireless_on.dat");
+            mWirelessIconFile = AllocBlock(func_020fa5ac_inline2(&file, 1));
+            ReadFileData(&file, mWirelessIconFile, 0);
+            DC_FlushRange(mWirelessIconFile, GetFileDataSize(&file));
+            LoadDataFileData(&data, mWirelessIconFile, GetFileDataSize(&file));
+            desc = GetDataFileEntry(&data, 0);
+            mWirelessIcon = new Obj(32);
+            SetObjDesc(mWirelessIcon, (s32) desc, 1, 1);
+            SetObjAnim(mWirelessIcon, 0);
+            func_02029ee4(mWirelessIcon, 2);
+            if (mMenuKind == FILE_MENU_KIND_NEW_COMMU) {
+                SetObjPosition(mWirelessIcon, 0xe0, 0x30);
+            } else if (mMenuKind == FILE_MENU_KIND_SAVE_COMMU) {
+                SetObjPosition(mWirelessIcon, 0xe0, 0x70);
             }
-            SetObjParked(mUnk_6ffc, 1);
+            SetObjParked(mWirelessIcon, TRUE);
         }
         for (i = 0; i < 7; i++) {
-            k = i + DELIVERY_MISSION_FIRST_ID;
-            if (IsDeliveryMissionUnlocked(gGameData, k) != 0 && IsDeliveryMissionNew(gGameData, k) != 0) {
-                if (mUnk_6fc8 == 0) {
-                    OpenCompressibleFile(&f, "mainmenu/icon_rnet_obj.dat");
-                    mUnk_6fc8 = AllocBlock(func_020fa5ac_inline2(&f, 1));
-                    ReadFileData(&f, mUnk_6fc8, 0);
-                    DC_FlushRange(mUnk_6fc8, GetFileDataSize(&f));
-                    LoadDataFileData(&u, mUnk_6fc8, GetFileDataSize(&f));
-                    p = GetDataFileEntry(&u, 0);
-                    mUnk_7000 = new Obj(32);
-                    SetObjDesc(mUnk_7000, (s32) p, 2, 1);
-                    SetObjAnim(mUnk_7000, 2);
-                    func_02029ee4(mUnk_7000, 2);
-                    if (mUnk_700a == 0) {
-                        SetObjPosition(mUnk_7000, 0xc0, 0x30);
-                    } else if (mUnk_700a == 1) {
-                        SetObjPosition(mUnk_7000, 0xc0, 0x70);
+            missionId = i + DELIVERY_MISSION_FIRST_ID;
+            if (IsDeliveryMissionUnlocked(gGameData, missionId) != 0 &&
+                IsDeliveryMissionNew(gGameData, missionId) != 0) {
+                if (mRnetIconFile == NULL) {
+                    OpenCompressibleFile(&file, "mainmenu/icon_rnet_obj.dat");
+                    mRnetIconFile = AllocBlock(func_020fa5ac_inline2(&file, 1));
+                    ReadFileData(&file, mRnetIconFile, 0);
+                    DC_FlushRange(mRnetIconFile, GetFileDataSize(&file));
+                    LoadDataFileData(&data, mRnetIconFile, GetFileDataSize(&file));
+                    desc = GetDataFileEntry(&data, 0);
+                    mRnetIcon = new Obj(32);
+                    SetObjDesc(mRnetIcon, (s32) desc, 2, 1);
+                    SetObjAnim(mRnetIcon, 2);
+                    func_02029ee4(mRnetIcon, 2);
+                    if (mMenuKind == FILE_MENU_KIND_NEW_COMMU) {
+                        SetObjPosition(mRnetIcon, 0xc0, 0x30);
+                    } else if (mMenuKind == FILE_MENU_KIND_SAVE_COMMU) {
+                        SetObjPosition(mRnetIcon, 0xc0, 0x70);
                     }
-                    SetObjParked(mUnk_7000, 1);
+                    SetObjParked(mRnetIcon, TRUE);
                 }
                 break;
             }
         }
     }
-    if (mUnk_6fbc == 0) {
-        OpenCompressibleFile(&f, "mainmenu/icon_save.dat");
-        mUnk_6fbc = AllocBlock(func_020fa5ac_inline2(&f, 1));
-        ReadFileData(&f, mUnk_6fbc, 0);
-        DC_FlushRange(mUnk_6fbc, GetFileDataSize(&f));
-        LoadDataFileData(&u, mUnk_6fbc, GetFileDataSize(&f));
-        p = FindDataFileEntry(&u, v1);
-        mUnk_6ff4 = new Obj(32);
-        SetObjDesc(mUnk_6ff4, (s32) p, 0, 1);
-        SetObjAnim(mUnk_6ff4, 0);
-        func_02029ee4(mUnk_6ff4, 1);
-        SetObjParked(mUnk_6ff4, 1);
-        SetObjPosition(mUnk_6ff4, 0x80, 0x57);
+    if (mSaveIconFile == NULL) {
+        OpenCompressibleFile(&file, "mainmenu/icon_save.dat");
+        mSaveIconFile = AllocBlock(func_020fa5ac_inline2(&file, 1));
+        ReadFileData(&file, mSaveIconFile, 0);
+        DC_FlushRange(mSaveIconFile, GetFileDataSize(&file));
+        LoadDataFileData(&data, mSaveIconFile, GetFileDataSize(&file));
+        desc = FindDataFileEntry(&data, standName);
+        mSaveIcon = new Obj(32);
+        SetObjDesc(mSaveIcon, (s32) desc, 0, 1);
+        SetObjAnim(mSaveIcon, 0);
+        func_02029ee4(mSaveIcon, 1);
+        SetObjParked(mSaveIcon, TRUE);
+        SetObjPosition(mSaveIcon, 0x80, 0x57);
     }
-    if (mUnk_6fc0 == 0) {
-        OpenCompressibleFile(&f, "mainmenu/icon_save_select.dat");
-        mUnk_6fc0 = AllocBlock(func_020fa5ac_inline2(&f, 1));
-        ReadFileData(&f, mUnk_6fc0, 0);
-        DC_FlushRange(mUnk_6fc0, GetFileDataSize(&f));
-        LoadDataFileData(&u, mUnk_6fc0, GetFileDataSize(&f));
-        p = FindDataFileEntry(&u, v1);
-        mUnk_6ff8 = new Obj(32);
-        SetObjDesc(mUnk_6ff8, (s32) p, 0, 1);
-        SetObjAnim(mUnk_6ff8, 0);
-        func_02029ee4(mUnk_6ff8, 1);
-        SetObjParked(mUnk_6ff8, 1);
-        SetObjPosition(mUnk_6ff8, 0x80, 0x90);
-        RewindObjAnim(mUnk_6ff8);
+    if (mSaveSelectIconFile == NULL) {
+        OpenCompressibleFile(&file, "mainmenu/icon_save_select.dat");
+        mSaveSelectIconFile = AllocBlock(func_020fa5ac_inline2(&file, 1));
+        ReadFileData(&file, mSaveSelectIconFile, 0);
+        DC_FlushRange(mSaveSelectIconFile, GetFileDataSize(&file));
+        LoadDataFileData(&data, mSaveSelectIconFile, GetFileDataSize(&file));
+        desc = FindDataFileEntry(&data, standName);
+        mSaveSelectIcon = new Obj(32);
+        SetObjDesc(mSaveSelectIcon, (s32) desc, 0, 1);
+        SetObjAnim(mSaveSelectIcon, 0);
+        func_02029ee4(mSaveSelectIcon, 1);
+        SetObjParked(mSaveSelectIcon, TRUE);
+        SetObjPosition(mSaveSelectIcon, 0x80, 0x90);
+        RewindObjAnim(mSaveSelectIcon);
     }
-    if (func_020fa5ac_inline(&f) != 0) {
-        FS_CloseFile(&f);
+    if (func_020fa5ac_inline(&file) != 0) {
+        FS_CloseFile(&file);
     }
 }
 
-void MenuFileSelect::func_ov000_020fa448() {
-    Unk020f4fd0 *g;
-    u32 *q;
-    SetTextBuffer(&mUnk_07c4, 20, 3, &mUnk_0044);
-    g = func_020fa448_inline();
-    SetTextFont(&mUnk_07c4, g->mUnk_00);
-    SetTextColors(&mUnk_07c4, 1, 2, 3);
-    mUnk_07c4.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
-    SetTextStart(&mUnk_07c4, 0, 3);
-    SetTextSpacing(&mUnk_07c4, 0, 3);
-    ClearTextBuffer(&mUnk_07c4);
-    PrintTextCentered(&mUnk_07c4, GetKindText(gMessageTextMgr, 22, 0xd40084));
-    DC_FlushRange(mUnk_07c4.mPixels, mUnk_07c4.mPixelsSize);
-    q = mUnk_07c4.mPixels;
-    LoadBG1CharSub(q, GetBlockOffset(GetBgCharsBlock(&mUnk_17f0)) + 0x60, mUnk_07c4.mPixelsSize);
+void MenuFileSelect::PrintMenuHeader() {
+    Unk020f4fd0 *fontHolder;
+    u32 *pixels;
+    SetTextBuffer(&mTextPrinter, 20, 3, &mTextPixels);
+    fontHolder = func_020fa448_inline();
+    SetTextFont(&mTextPrinter, fontHolder->mUnk_00);
+    SetTextColors(&mTextPrinter, 1, 2, 3);
+    mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
+    SetTextStart(&mTextPrinter, 0, 3);
+    SetTextSpacing(&mTextPrinter, 0, 3);
+    ClearTextBuffer(&mTextPrinter);
+    PrintTextCentered(&mTextPrinter, GetKindText(gMessageTextMgr, 22, 0xd40084));
+    DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
+    pixels = mTextPrinter.mPixels;
+    LoadBG1CharSub(pixels, GetBlockOffset(GetBgCharsBlock(&mSaveFrontBg)) + 0x60, mTextPrinter.mPixelsSize);
 }
 
-void MenuFileSelect::func_ov000_020fa414(s32 b) {
+void MenuFileSelect::SetRankIconsParked(s32 parked) {
     s32 i;
-    for (i = 0; i < mUnk_700d; i++) {
-        if (mUnk_6fcc[i] != 0) {
-            SetObjParked(mUnk_6fcc[i], b);
+    for (i = 0; i < mRankIconCount; i++) {
+        if (mRankIcons[i] != NULL) {
+            SetObjParked(mRankIcons[i], parked);
         }
     }
 }
 
-void MenuFileSelect::func_ov000_020fa3e4(s32 b) {
-    if (mUnk_6ffc != 0) {
-        SetObjParked(mUnk_6ffc, b);
+void MenuFileSelect::SetCommuIconsParked(s32 parked) {
+    if (mWirelessIcon != NULL) {
+        SetObjParked(mWirelessIcon, parked);
     }
-    if (mUnk_7000 != 0) {
-        SetObjParked(mUnk_7000, b);
-    }
-}
-
-void MenuFileSelect::func_ov000_020fa3cc(s32 b) {
-    if (mUnk_6ff4 != 0) {
-        SetObjParked(mUnk_6ff4, b);
+    if (mRnetIcon != NULL) {
+        SetObjParked(mRnetIcon, parked);
     }
 }
 
-void MenuFileSelect::func_ov000_020fa3b4(s32 b) {
-    if (mUnk_6ff8 != 0) {
-        SetObjParked(mUnk_6ff8, b);
+void MenuFileSelect::SetSaveIconParked(s32 parked) {
+    if (mSaveIcon != NULL) {
+        SetObjParked(mSaveIcon, parked);
+    }
+}
+
+void MenuFileSelect::SetSaveSelectIconParked(s32 parked) {
+    if (mSaveSelectIcon != NULL) {
+        SetObjParked(mSaveSelectIcon, parked);
     }
 }
 
 s32 MenuFileSelect::func_v7() {
-    return mUnk_700b;
+    return mChoice;
 }
 
 s32 MenuFileSelect::func_v6() {

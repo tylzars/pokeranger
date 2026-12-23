@@ -319,7 +319,7 @@ ModeField::ModeField()
     SetMenuStatus(&gGameData->mParties[0]);
     mUnk_bf98 = 0;
     mUnk_bf94 = 0;
-    func_020972dc(&mUnk_7ce0);
+    LoadDefaultMsgWindowKind(&mUnk_7ce0);
     mUnk_bfa4[0] = 0;
     StopStream(gStreamSound, 0);
     data_020f1908 = 1;
@@ -992,9 +992,9 @@ FactoryBase *ModeField::func_v118() {
         }
     }
     if (mUnk_bf90 == 3 || mUnk_bf90 == 5) {
-        func_02096e40(&mUnk_7ce0);
+        UpdateMsgWindows(&mUnk_7ce0);
         func_02098b48(&mUnk_b320);
-        func_02096e24(&mUnk_7ce0);
+        UploadMsgWindows(&mUnk_7ce0);
     }
     UpdatePartyAndPlayFrames(gGameData->mParties);
     return 0;

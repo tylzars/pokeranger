@@ -42,7 +42,7 @@
 static u16 gLetterPalette[] = {0, 0x7fff, 0x318c, 0x7fff};
 static char gLetterPtblDatName[] = "ptbl10x11.dat";
 static char gLetterFontDatName[] = "font10x11.dat";
-static Unk020ebd00 gLetterFontTable[] = {{0, gLetterFontDatName, gLetterPtblDatName, 10, 14}};
+static FontTableRow gLetterFontTable[] = {{0, gLetterFontDatName, gLetterPtblDatName, 10, 14}};
 static ModeLetter *gModeLetter;
 static s32 gLetterScrollY;
 
@@ -119,11 +119,11 @@ ModeLetter::ModeLetter() {
     TextPrinter printer;
     SetTextSpacing(&printer, 0, 0);
     if (font.mUnk_00 == NULL) {
-        Unk020ebd00 *fontEntry = gLetterFontTable;
+        FontTableRow *fontEntry = gLetterFontTable;
         FontData *fontData;
         for (i = 0; i < 1; i++) {
-            Unk020ebd00 *candidate = &gLetterFontTable[i];
-            if (0 == candidate->mUnk_00) {
+            FontTableRow *candidate = &gLetterFontTable[i];
+            if (0 == candidate->mId) {
                 fontEntry = candidate;
                 break;
             }
@@ -132,10 +132,10 @@ ModeLetter::ModeLetter() {
         if (fontData != NULL) {
             CompressibleFile file;
             u32 size;
-            u8 height = fontEntry->mUnk_0d;
-            const char *tableName = fontEntry->mUnk_08;
-            const char *fontName = fontEntry->mUnk_04;
-            fontData->mCellWidth = fontEntry->mUnk_0c;
+            u8 height = fontEntry->mGlyphHeight;
+            const char *tableName = fontEntry->mWidthFileName;
+            const char *fontName = fontEntry->mGlyphFileName;
+            fontData->mCellWidth = fontEntry->mCellWidth;
             fontData->mGlyphHeight = height;
             InitAndOpenFile(&file, fontName);
             size = GetFileDataSize(&file);

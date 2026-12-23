@@ -26,330 +26,331 @@
 #include "main/code_02029e68.h"
 #include "main/code_0201cff4.h"
 
-UnkStruct_02096d18 *data_020f4744;
+MsgWindowMgr *gMsgWindowMgr;
 
-static Unk020ebd00 data_020ebd00[] = {
+static FontTableRow gFontTable[] = {
     {0, "font10x11.dat", "ptbl10x11.dat", 10, 14},
 };
 
 static inline s32 func_02097160_inline(CompressibleFile *compressibleFile) {
-    return (compressibleFile->mStat & 0x10) != 0 ? 1 : 0;
+    return (compressibleFile->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 
 KeyWaitObj::KeyWaitObj() : ObjBase(0, 0) {
     LoadDataFile("obj_next_msg.dat");
-    mUnk_50 = (s32) FindDesc("standObjDesc");
-    func_02097aa8(this, 1);
+    mStandDesc = (s32) FindDesc("standObjDesc");
+    SetKeyWaitObjParked(this, TRUE);
     Vec3 v;
     SetVec(&v, 0x100, 0x100, 0x800);
     SetObjPositionVec(this, &v);
 }
 
-void func_02097aa8(KeyWaitObj *a, s32 b) {
-    SetObjParked(a, b);
-    if (b == 0) {
-        SetObjDesc(a, a->mUnk_50, 1, 1);
+void SetKeyWaitObjParked(KeyWaitObj *obj, s32 parked) {
+    SetObjParked(obj, parked);
+    if (parked == FALSE) {
+        SetObjDesc(obj, obj->mStandDesc, 1, 1);
     } else {
-        FreeObjCharsVram(a);
-        FreeObjPaletteVram(a);
+        FreeObjCharsVram(obj);
+        FreeObjPaletteVram(obj);
     }
 }
 
 MsgWindow::MsgWindow()
-    : mUnk_004(0), mUnk_008(0), mUnk_00c(0), mUnk_624(0), mUnk_628(), mUnk_64c(0), mUnk_64d(0), mUnk_a50(-1),
-      mUnk_a56(0), mUnk_a58(0), mUnk_a5e(0), mUnk_a60(0) {}
+    : mPrev(0), mNext(0), mIsLinked(0), mCharsBlock(0), mTextPrinter(), mScreenMapPending(0), mCharsPending(0),
+      mTextIndex(-1), mNewlineDelay(0), mCharDelay(0), mKeyWaitPending(0), mKeyDownFrames(0) {}
 
 MsgWindow::~MsgWindow() {
-    if (mUnk_624 != 0) {
-        if (mUnk_010 < 4) {
-            func_0201c970(gRegionAllocator, &mUnk_624->mNode);
+    if (mCharsBlock != NULL) {
+        if (mBgNumber < 4) {
+            func_0201c970(gRegionAllocator, &mCharsBlock->mNode);
         } else {
-            func_0201c968(gRegionAllocator, &mUnk_624->mNode);
+            func_0201c968(gRegionAllocator, &mCharsBlock->mNode);
         }
     }
 }
 
-void func_020978d4(MsgWindow *a) {
-    if (a->mUnk_a50 != -1) {
-        Unk02001af4 *p = &gInputMgr->mUnk_1c;
-        if ((GetHeldKeys(p) & GetTouchOrKeyMask(p)) != 0) {
-            if (a->mUnk_a60 < 10) {
-                a->mUnk_a60 = a->mUnk_a60 + 1;
+void UpdateMsgWindow(MsgWindow *win) {
+    if (win->mTextIndex != -1) {
+        Unk02001af4 *keys = &gInputMgr->mUnk_1c;
+        if ((GetHeldKeys(keys) & GetTouchOrKeyMask(keys)) != 0) {
+            if (win->mKeyDownFrames < MSG_SKIP_KEY_DOWN_FRAMES) {
+                win->mKeyDownFrames = win->mKeyDownFrames + 1;
             } else {
-                a->mUnk_a54 = 0;
+                win->mPrintTimer = 0;
             }
         } else {
-            a->mUnk_a60 = 0;
+            win->mKeyDownFrames = 0;
         }
-        if (a->mUnk_a54 != 0) {
-            a->mUnk_a54 = a->mUnk_a54 - 1;
+        if (win->mPrintTimer != 0) {
+            win->mPrintTimer = win->mPrintTimer - 1;
             return;
         }
-        if (a->mUnk_628.mScrollRemaining != 0) {
-            ScrollRemainingTextRows(&a->mUnk_628);
-            a->mUnk_64d = 1;
+        if (win->mTextPrinter.mScrollRemaining != 0) {
+            ScrollRemainingTextRows(&win->mTextPrinter);
+            win->mCharsPending = TRUE;
             return;
         }
-        if (a->mUnk_a5e != 0) {
-            func_02096d84(data_020f4744, a);
+        if (win->mKeyWaitPending != 0) {
+            UpdateMsgWindowKeyWait(gMsgWindowMgr, win);
             return;
         }
-        while (a->mUnk_a54 == 0 && a->mUnk_a50 != -1 && func_02097738(a) == 0 && a->mUnk_a5e == 0) {
-            func_0209762c(a);
+        while (win->mPrintTimer == 0 && win->mTextIndex != -1 && IsMsgWindowScrolling(win) == FALSE &&
+               win->mKeyWaitPending == 0) {
+            ProcessMsgWindowCode(win);
         }
     } else {
-        a->mUnk_a60 = 0;
+        win->mKeyDownFrames = 0;
     }
 }
 
-void func_02097838(MsgWindow *msgWindow) {
-    if (msgWindow->mUnk_64d != 0) {
-        DC_FlushRange(msgWindow->mUnk_628.mPixels, msgWindow->mUnk_628.mPixelsSize);
-        u32 *p = msgWindow->mUnk_628.mPixels;
-        msgWindow->mUnk_a68(p, func_02097604(msgWindow), msgWindow->mUnk_628.mPixelsSize);
-        msgWindow->mUnk_64d = 0;
+void UploadMsgWindow(MsgWindow *msgWindow) {
+    if (msgWindow->mCharsPending != 0) {
+        DC_FlushRange(msgWindow->mTextPrinter.mPixels, msgWindow->mTextPrinter.mPixelsSize);
+        u32 *p = msgWindow->mTextPrinter.mPixels;
+        msgWindow->mUploadCharsFunc(p, GetMsgWindowCharsOffset(msgWindow), msgWindow->mTextPrinter.mPixelsSize);
+        msgWindow->mCharsPending = FALSE;
     }
-    if (msgWindow->mUnk_64c != 0) {
+    if (msgWindow->mScreenMapPending != 0) {
         s32 i;
-        DC_FlushRange(msgWindow->mUnk_024, func_02097614(msgWindow));
-        for (i = 0; i < msgWindow->mUnk_014; i++) {
-            msgWindow->mUnk_a64(&msgWindow->mUnk_024[msgWindow->mUnk_013 * i], i * 64 + func_02097620(msgWindow),
-                                msgWindow->mUnk_013 * 2);
+        DC_FlushRange(msgWindow->mScreenMap, GetMsgWindowScreenMapSize(msgWindow));
+        for (i = 0; i < msgWindow->mHeight; i++) {
+            msgWindow->mUploadScreenMapFunc(&msgWindow->mScreenMap[msgWindow->mWidth * i],
+                                            i * 64 + GetMsgWindowScreenOffset(msgWindow), msgWindow->mWidth * 2);
         }
-        msgWindow->mUnk_64c = 0;
+        msgWindow->mScreenMapPending = FALSE;
     }
 }
 
-void func_0209782c(MsgWindow *a, u8 b, u8 c) {
-    a->mUnk_011 = b;
-    a->mUnk_012 = c;
-    func_02097808(a);
+void OpenMsgWindow(MsgWindow *win, u8 col, u8 row) {
+    win->mCol = col;
+    win->mRow = row;
+    RefreshMsgWindow(win);
 }
 
-void func_02097808(MsgWindow *a) {
-    func_02097778(a);
-    a->func_v2();
-    func_02097598(a);
-    a->mUnk_64c = 1;
+void RefreshMsgWindow(MsgWindow *win) {
+    ClearMsgWindowText(win);
+    win->BuildBorder();
+    FillMsgWindowTextCells(win);
+    win->mScreenMapPending = TRUE;
 }
 
-void func_020977d0(MsgWindow *a) {
-    func_020977b0(a);
-    if (a->mUnk_624 != 0) {
-        if (a->mUnk_010 < 4) {
-            func_0201c970(gRegionAllocator, &a->mUnk_624->mNode);
+void CloseMsgWindow(MsgWindow *win) {
+    ClearMsgWindowScreenMap(win);
+    if (win->mCharsBlock != NULL) {
+        if (win->mBgNumber < 4) {
+            func_0201c970(gRegionAllocator, &win->mCharsBlock->mNode);
         } else {
-            func_0201c968(gRegionAllocator, &a->mUnk_624->mNode);
+            func_0201c968(gRegionAllocator, &win->mCharsBlock->mNode);
         }
-        a->mUnk_624 = 0;
+        win->mCharsBlock = NULL;
     }
 }
 
-void func_020977b0(MsgWindow *a) {
-    MI_CpuFill8(a->mUnk_024, 0, func_02097614(a));
-    a->mUnk_64c = 1;
+void ClearMsgWindowScreenMap(MsgWindow *win) {
+    MI_CpuFill8(win->mScreenMap, 0, GetMsgWindowScreenMapSize(win));
+    win->mScreenMapPending = TRUE;
 }
 
-void func_02097794(MsgWindow *a, s32 b) {
-    PrintChar(&a->mUnk_628, b);
-    a->mUnk_64d = 1;
+void PrintMsgWindowChar(MsgWindow *win, s32 code) {
+    PrintChar(&win->mTextPrinter, code);
+    win->mCharsPending = TRUE;
 }
 
-void func_02097778(MsgWindow *a) {
-    ClearTextBuffer(&a->mUnk_628);
-    a->mUnk_64d = 1;
+void ClearMsgWindowText(MsgWindow *win) {
+    ClearTextBuffer(&win->mTextPrinter);
+    win->mCharsPending = TRUE;
 }
 
-void func_02097768(MsgWindow *a) {
-    PrintTextNewline(&a->mUnk_628);
+void PrintMsgWindowNewline(MsgWindow *win) {
+    PrintTextNewline(&win->mTextPrinter);
 }
 
-void func_0209774c(MsgWindow *a) {
-    ScrollRemainingTextRows(&a->mUnk_628);
-    a->mUnk_64d = 1;
+void ScrollMsgWindowText(MsgWindow *win) {
+    ScrollRemainingTextRows(&win->mTextPrinter);
+    win->mCharsPending = TRUE;
 }
 
-s32 func_02097738(MsgWindow *a) {
-    if (a->mUnk_628.mScrollRemaining != 0) {
-        return 1;
+BOOL IsMsgWindowScrolling(MsgWindow *win) {
+    if (win->mTextPrinter.mScrollRemaining != 0) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_02097724(MsgWindow *a) {
-    return a->mUnk_a50 != -1;
+BOOL IsMsgWindowPrinting(MsgWindow *win) {
+    return win->mTextIndex != -1;
 }
 
-void func_02097718(MsgWindow *a) {
-    a->mUnk_a5e = 0;
+void ClearMsgWindowKeyWait(MsgWindow *win) {
+    win->mKeyWaitPending = FALSE;
 }
 
-void func_02097708(MsgWindow *a, u8 b, u8 c, u8 d) {
-    SetTextColors(&a->mUnk_628, b, c, d);
+void SetMsgWindowTextColors(MsgWindow *win, u8 textColor, u8 secondColor, u8 backColor) {
+    SetTextColors(&win->mTextPrinter, textColor, secondColor, backColor);
 }
 
-u32 func_020976f4(MsgWindow *a) {
-    s32 t = (a->mUnk_011 + a->mUnk_017) * 8;
-    return t + a->mUnk_628.mPenX;
+u32 GetMsgWindowPenX(MsgWindow *win) {
+    s32 originX = (win->mCol + win->mTextCol) * 8;
+    return originX + win->mTextPrinter.mPenX;
 }
 
-u32 func_020976e0(MsgWindow *a) {
-    s32 t = (a->mUnk_012 + a->mUnk_018) * 8;
-    return t + a->mUnk_628.mPenY;
+u32 GetMsgWindowPenY(MsgWindow *win) {
+    s32 originY = (win->mRow + win->mTextRow) * 8;
+    return originY + win->mTextPrinter.mPenY;
 }
 
-void func_0209762c(MsgWindow *a) {
-    u16 v = a->mUnk_64e[a->mUnk_a50];
-    switch (v) {
+void ProcessMsgWindowCode(MsgWindow *win) {
+    u16 code = win->mText[win->mTextIndex];
+    switch (code) {
         case 0:
-            a->mUnk_a50 = -1;
+            win->mTextIndex = -1;
             return;
-        case 10:
-            func_02097768(a);
-            a->mUnk_a54 = a->mUnk_a56;
-            a->mUnk_a50 = a->mUnk_a50 + 1;
+        case '\n':
+            PrintMsgWindowNewline(win);
+            win->mPrintTimer = win->mNewlineDelay;
+            win->mTextIndex = win->mTextIndex + 1;
             return;
-        case 12:
-            func_02097778(a);
-            a->mUnk_a50 = a->mUnk_a50 + 1;
+        case MSG_CODE_CLEAR:
+            ClearMsgWindowText(win);
+            win->mTextIndex = win->mTextIndex + 1;
             return;
-        case 13:
-            a->mUnk_a5e = 1;
-            a->mUnk_a50 = a->mUnk_a50 + 1;
+        case MSG_CODE_KEY_WAIT:
+            win->mKeyWaitPending = TRUE;
+            win->mTextIndex = win->mTextIndex + 1;
             return;
     }
-    PrintChar(&a->mUnk_628, v);
-    a->mUnk_64d = 1;
-    a->mUnk_a54 = a->mUnk_a58;
-    a->mUnk_a50 = a->mUnk_a50 + 1;
+    PrintChar(&win->mTextPrinter, code);
+    win->mCharsPending = TRUE;
+    win->mPrintTimer = win->mCharDelay;
+    win->mTextIndex = win->mTextIndex + 1;
 }
 
-u32 func_02097620(MsgWindow *a) {
-    return (a->mUnk_011 + (a->mUnk_012 << 5)) * 2;
+u32 GetMsgWindowScreenOffset(MsgWindow *win) {
+    return (win->mCol + (win->mRow << 5)) * 2;
 }
 
-u32 func_02097614(MsgWindow *a) {
-    return a->mUnk_014 * a->mUnk_013 * 2;
+u32 GetMsgWindowScreenMapSize(MsgWindow *win) {
+    return win->mHeight * win->mWidth * 2;
 }
 
-u32 func_02097604(MsgWindow *a) {
-    return GetBlockOffset(a->mUnk_624);
+u32 GetMsgWindowCharsOffset(MsgWindow *win) {
+    return GetBlockOffset(win->mCharsBlock);
 }
 
-u32 func_020975ec(MsgWindow *a) {
-    return (GetBlockOffset(a->mUnk_624) << 11) >> 16;
+u32 GetMsgWindowFirstTile(MsgWindow *win) {
+    return (GetBlockOffset(win->mCharsBlock) << 11) >> 16;
 }
 
-void func_02097598(MsgWindow *a) {
-    u16 v = (a->mUnk_a5a << 12) + func_020975ec(a);
+void FillMsgWindowTextCells(MsgWindow *win) {
+    u16 entry = (win->mPaletteIndex << 12) + GetMsgWindowFirstTile(win);
     s32 i;
     s32 j;
-    for (i = 0; i < a->mUnk_016; i++) {
-        for (j = 0; j < a->mUnk_015; j++) {
-            a->mUnk_024[a->mUnk_017 + (j + a->mUnk_013 * (i + a->mUnk_018))] = v;
-            v = v + 1;
+    for (i = 0; i < win->mTextHeight; i++) {
+        for (j = 0; j < win->mTextWidth; j++) {
+            win->mScreenMap[win->mTextCol + (j + win->mWidth * (i + win->mTextRow))] = entry;
+            entry = entry + 1;
         }
     }
 }
 
-void MsgWindow::func_v2() {
-    if (mUnk_020 != 0) {
-        u16 e = mUnk_a5c + (mUnk_a5a << 12);
-        s32 w = mUnk_013 - 1;
-        s32 h = (mUnk_014 - 1) * mUnk_013;
-        mUnk_024[0] = e;
-        mUnk_024[w] = e + 2;
-        mUnk_024[h] = e + 6;
-        mUnk_024[h + w] = e + 8;
-        u16 f = e + 7;
+void MsgWindow::BuildBorder() {
+    if (mHasBorder != 0) {
+        u16 base = mBorderTile + (mPaletteIndex << 12);
+        s32 right = mWidth - 1;
+        s32 bottom = (mHeight - 1) * mWidth;
+        mScreenMap[0] = base;
+        mScreenMap[right] = base + 2;
+        mScreenMap[bottom] = base + 6;
+        mScreenMap[bottom + right] = base + 8;
+        u16 bottomEntry = base + 7;
         s32 i;
-        for (i = 1; i < w; i++) {
-            mUnk_024[i] = e + 1;
-            mUnk_024[h + i] = f;
+        for (i = 1; i < right; i++) {
+            mScreenMap[i] = base + 1;
+            mScreenMap[bottom + i] = bottomEntry;
         }
         s32 j = 1;
-        s32 g = e + 3;
-        s32 k = e + 5;
-        for (; j < mUnk_014 - 1; j++) {
-            mUnk_024[j * mUnk_013] = (u16) g;
-            mUnk_024[w + j * mUnk_013] = (u16) k;
+        s32 leftEntry = base + 3;
+        s32 rightEntry = base + 5;
+        for (; j < mHeight - 1; j++) {
+            mScreenMap[j * mWidth] = (u16) leftEntry;
+            mScreenMap[right + j * mWidth] = (u16) rightEntry;
         }
     }
 }
 
-FontData *func_02097440(FontData **a, s32 b) {
-    if (a[b] == 0) {
-        CompressibleFile f;
-        Unk020ebd00 *e = data_020ebd00;
+FontData *FindOrLoadFont(FontData **fonts, s32 slot) {
+    if (fonts[slot] == NULL) {
+        CompressibleFile file;
+        FontTableRow *row = gFontTable;
         s32 i;
-        FontData *r;
+        FontData *font;
         for (i = 0; i < 1; i++) {
-            Unk020ebd00 *h = &data_020ebd00[i];
-            if (b == h->mUnk_00) {
-                e = h;
+            FontTableRow *candidate = &gFontTable[i];
+            if (slot == candidate->mId) {
+                row = candidate;
                 break;
             }
         }
-        r = new FontData;
-        if (r != 0) {
-            u8 d = e->mUnk_0d;
-            const char *s = e->mUnk_08;
-            const char *u = e->mUnk_04;
-            u32 n;
-            r->mCellWidth = e->mUnk_0c;
-            r->mGlyphHeight = d;
-            InitAndOpenFile(&f, u);
-            n = GetFileDataSize(&f);
-            r->mGlyphs = (u8 *) AllocBlock(n);
-            ReadFileData(&f, r->mGlyphs, 0);
-            DC_FlushRange(r->mGlyphs, n);
-            OpenCompressibleFile(&f, s);
-            n = GetFileDataSize(&f);
-            r->mWidths = (u8 *) AllocBlock(n);
-            ReadFileData(&f, r->mWidths, 0);
-            DC_FlushRange(r->mWidths, n);
-            if (func_02097160_inline(&f) != 0) {
-                FS_CloseFile(&f);
+        font = new FontData;
+        if (font != NULL) {
+            u8 glyphHeight = row->mGlyphHeight;
+            const char *widthFileName = row->mWidthFileName;
+            const char *glyphFileName = row->mGlyphFileName;
+            u32 size;
+            font->mCellWidth = row->mCellWidth;
+            font->mGlyphHeight = glyphHeight;
+            InitAndOpenFile(&file, glyphFileName);
+            size = GetFileDataSize(&file);
+            font->mGlyphs = (u8 *) AllocBlock(size);
+            ReadFileData(&file, font->mGlyphs, 0);
+            DC_FlushRange(font->mGlyphs, size);
+            OpenCompressibleFile(&file, widthFileName);
+            size = GetFileDataSize(&file);
+            font->mWidths = (u8 *) AllocBlock(size);
+            ReadFileData(&file, font->mWidths, 0);
+            DC_FlushRange(font->mWidths, size);
+            if (func_02097160_inline(&file) != 0) {
+                FS_CloseFile(&file);
             }
         }
-        a[b] = r;
+        fonts[slot] = font;
     }
-    return a[b];
+    return fonts[slot];
 }
 
-UnkStruct_02096d18::UnkStruct_02096d18()
-    : mUnk_000(0x400), mUnk_524(), mUnk_528(0), mUnk_52c(), mUnk_f98(0), mUnk_10bc(0), mUnk_1108(0), mUnk_1110(0),
-      mUnk_1114(0), mUnk_1118(), mUnk_35e0(0) {
-    data_020f4744 = this;
-    mUnk_35e0 = new KeyWaitObj;
-    func_02096d18(this);
+MsgWindowMgr::MsgWindowMgr()
+    : mUnk_000(0x400), mFont(), mClosesWindowOnKey(0), mWindow(), mWindowKind(0), mCharsBlock(0), mPaletteBlock(0),
+      mWindowHead(0), mCloseDelayTimer(0), mScript(), mKeyWaitObj(0) {
+    gMsgWindowMgr = this;
+    mKeyWaitObj = new KeyWaitObj;
+    HideKeyWaitObj(this);
 }
 
-UnkStruct_02096d18::~UnkStruct_02096d18() {
-    while (mUnk_1110 != 0) {
-        func_02096dbc(this, mUnk_1110);
+MsgWindowMgr::~MsgWindowMgr() {
+    while (mWindowHead != NULL) {
+        RemoveMsgWindow(this, mWindowHead);
     }
-    func_02096ec8(this);
-    if (mUnk_35e0 != 0) {
-        delete mUnk_35e0;
+    ReleaseMsgWindowVram(this);
+    if (mKeyWaitObj != NULL) {
+        delete mKeyWaitObj;
     }
-    data_020f4744 = 0;
+    gMsgWindowMgr = NULL;
 }
 
-void func_020972dc(UnkStruct_02096d18 *a) {
-    func_02097160(a, 1);
+void LoadDefaultMsgWindowKind(MsgWindowMgr *mgr) {
+    LoadMsgWindowKind(mgr, 1);
 }
 
-void func_02097160(UnkStruct_02096d18 *a, s32 b) {
-    CompressibleFile f1;
-    CompressibleFile f2;
-    CompressibleFile f3;
-    if (b != 0 && b != a->mUnk_f98) {
-        a->mUnk_f98 = b;
-        if (b >= 16) {
-            b = 1;
+void LoadMsgWindowKind(MsgWindowMgr *mgr, s32 kind) {
+    CompressibleFile charsFile;
+    CompressibleFile palFile;
+    CompressibleFile palBFile;
+    if (kind != 0 && kind != mgr->mWindowKind) {
+        mgr->mWindowKind = kind;
+        if (kind >= MSG_WINDOW_KIND_COUNT) {
+            kind = 1;
         }
-        const char *p[16] = {
+        const char *charsNames[MSG_WINDOW_KIND_COUNT] = {
             "",
             "window/msgwin0_cg.dat",
             "window/msgwin0_cg.dat",
@@ -367,12 +368,12 @@ void func_02097160(UnkStruct_02096d18 *a, s32 b) {
             "window/msgwin9_cg.dat",
             "window/msgwin10_cg.dat",
         };
-        InitAndOpenFile(&f1, p[b]);
-        ReadFileData(&f1, a->mUnk_f9c, 0x120);
-        if (func_02097160_inline(&f1) != 0) {
-            FS_CloseFile(&f1);
+        InitAndOpenFile(&charsFile, charsNames[kind]);
+        ReadFileData(&charsFile, mgr->mBorderChars, 0x120);
+        if (func_02097160_inline(&charsFile) != 0) {
+            FS_CloseFile(&charsFile);
         }
-        const char *q[16] = {
+        const char *palNames[MSG_WINDOW_KIND_COUNT] = {
             "",
             "window/msgwin0_cl.dat",
             "window/msgwin0_cl.dat",
@@ -390,18 +391,18 @@ void func_02097160(UnkStruct_02096d18 *a, s32 b) {
             "window/msgwin9_cl.dat",
             "window/msgwin10_cl.dat",
         };
-        s32 r[16] = {
+        s32 palRows[MSG_WINDOW_KIND_COUNT] = {
             0, 0, 1, 2, 3, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         };
-        InitAndOpenFile(&f2, q[b]);
-        SeekFileFromStart(&f2, r[b] << 5);
-        ReadFileData(&f2, a->mUnk_10c8, 0x20);
-        OpenCompressibleFile(&f2, "window/msgmoji_cl.dat");
-        ReadFileData(&f2, a->mUnk_10c8, 0);
-        if (func_02097160_inline(&f2) != 0) {
-            FS_CloseFile(&f2);
+        InitAndOpenFile(&palFile, palNames[kind]);
+        SeekFileFromStart(&palFile, palRows[kind] << 5);
+        ReadFileData(&palFile, mgr->mPalette, 0x20);
+        OpenCompressibleFile(&palFile, "window/msgmoji_cl.dat");
+        ReadFileData(&palFile, mgr->mPalette, 0);
+        if (func_02097160_inline(&palFile) != 0) {
+            FS_CloseFile(&palFile);
         }
-        const char *s[16] = {
+        const char *palBNames[MSG_WINDOW_KIND_COUNT] = {
             "",
             "window/msgwin0_b_cl.dat",
             "window/msgwin0_b_cl.dat",
@@ -419,16 +420,16 @@ void func_02097160(UnkStruct_02096d18 *a, s32 b) {
             "window/msgwin9_b_cl.dat",
             "window/msgwin10_b_cl.dat",
         };
-        s32 t[16] = {
+        s32 palBRows[MSG_WINDOW_KIND_COUNT] = {
             0, 0, 1, 2, 3, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         };
-        InitAndOpenFile(&f3, s[b]);
-        SeekFileFromStart(&f3, t[b] << 5);
-        ReadFileData(&f3, a->mUnk_10e8, 0x20);
-        OpenCompressibleFile(&f3, "window/msgmoji_b_cl.dat");
-        ReadFileData(&f3, a->mUnk_10e8, 0);
-        if (func_02097160_inline(&f3) != 0) {
-            FS_CloseFile(&f3);
+        InitAndOpenFile(&palBFile, palBNames[kind]);
+        SeekFileFromStart(&palBFile, palBRows[kind] << 5);
+        ReadFileData(&palBFile, mgr->mPaletteB, 0x20);
+        OpenCompressibleFile(&palBFile, "window/msgmoji_b_cl.dat");
+        ReadFileData(&palBFile, mgr->mPaletteB, 0);
+        if (func_02097160_inline(&palBFile) != 0) {
+            FS_CloseFile(&palBFile);
         }
     }
 }
@@ -485,177 +486,177 @@ void QueueBg0CharsUpload(s32 source, s32 offset, s32 size) {
 
 #pragma thumb on
 
-void func_02096ec8(UnkStruct_02096d18 *a) {
-    if (a->mUnk_10bc != 0) {
-        if (a->mUnk_10c4 < 4) {
-            func_0201c970(gRegionAllocator, a->mUnk_10bc);
+void ReleaseMsgWindowVram(MsgWindowMgr *mgr) {
+    if (mgr->mCharsBlock != NULL) {
+        if (mgr->mBgNumber < 4) {
+            func_0201c970(gRegionAllocator, mgr->mCharsBlock);
         } else {
-            func_0201c968(gRegionAllocator, a->mUnk_10bc);
+            func_0201c968(gRegionAllocator, mgr->mCharsBlock);
         }
-        a->mUnk_10bc = 0;
+        mgr->mCharsBlock = NULL;
     }
-    if (a->mUnk_1108 != 0) {
-        FreeRangeBlock(gRangeAllocator, a->mUnk_1108);
-        a->mUnk_1108 = 0;
+    if (mgr->mPaletteBlock != NULL) {
+        FreeRangeBlock(gRangeAllocator, mgr->mPaletteBlock);
+        mgr->mPaletteBlock = NULL;
     }
 }
 
-void func_02096e40(UnkStruct_02096d18 *a) {
-    MsgWindow *p;
-    for (p = a->mUnk_1110; p != 0; p = p->mUnk_008) {
-        func_020978d4(p);
+void UpdateMsgWindows(MsgWindowMgr *mgr) {
+    MsgWindow *win;
+    for (win = mgr->mWindowHead; win != NULL; win = win->mNext) {
+        UpdateMsgWindow(win);
     }
-    UpdateMessageScript(&a->mUnk_1118);
-    if (a->mUnk_1114 > 0) {
-        if (func_02097724(&a->mUnk_52c) == 0) {
-            a->mUnk_1114 = a->mUnk_1114 - 1;
+    UpdateMessageScript(&mgr->mScript);
+    if (mgr->mCloseDelayTimer > 0) {
+        if (IsMsgWindowPrinting(&mgr->mWindow) == FALSE) {
+            mgr->mCloseDelayTimer = mgr->mCloseDelayTimer - 1;
         }
         return;
     }
-    if (a->mUnk_528 != 0) {
-        Unk02001af4 *q = &gInputMgr->mUnk_1c;
-        if ((GetHeldKeys(q) & GetTouchOrKeyMask(q)) != 0) {
-            func_020977d0(&a->mUnk_52c);
-            a->mUnk_528 = 0;
+    if (mgr->mClosesWindowOnKey != 0) {
+        Unk02001af4 *keys = &gInputMgr->mUnk_1c;
+        if ((GetHeldKeys(keys) & GetTouchOrKeyMask(keys)) != 0) {
+            CloseMsgWindow(&mgr->mWindow);
+            mgr->mClosesWindowOnKey = FALSE;
         }
     }
 }
 
-void func_02096e24(UnkStruct_02096d18 *a) {
-    MsgWindow *p;
-    for (p = a->mUnk_1110; p != 0; p = p->mUnk_008) {
-        func_02097838(p);
+void UploadMsgWindows(MsgWindowMgr *mgr) {
+    MsgWindow *win;
+    for (win = mgr->mWindowHead; win != NULL; win = win->mNext) {
+        UploadMsgWindow(win);
     }
 }
 
-void func_02096df4(UnkStruct_02096d18 *a, MsgWindow *b) {
-    MsgWindow *p = a->mUnk_1110;
-    if (p == 0) {
-        a->mUnk_1110 = b;
-        b->mUnk_008 = 0;
-        b->mUnk_004 = b->mUnk_008;
+void AddMsgWindow(MsgWindowMgr *mgr, MsgWindow *win) {
+    MsgWindow *last = mgr->mWindowHead;
+    if (last == NULL) {
+        mgr->mWindowHead = win;
+        win->mNext = NULL;
+        win->mPrev = win->mNext;
     } else {
-        while (p->mUnk_008 != 0) {
-            p = p->mUnk_008;
+        while (last->mNext != NULL) {
+            last = last->mNext;
         }
-        b->mUnk_004 = p;
-        p->mUnk_008 = b;
-        b->mUnk_008 = 0;
+        win->mPrev = last;
+        last->mNext = win;
+        win->mNext = NULL;
     }
-    b->mUnk_00c = 1;
+    win->mIsLinked = TRUE;
 }
 
-void func_02096dbc(UnkStruct_02096d18 *a, MsgWindow *b) {
-    if (b->mUnk_00c != 0) {
-        if (b->mUnk_008 != 0) {
-            b->mUnk_008->mUnk_004 = b->mUnk_004;
+void RemoveMsgWindow(MsgWindowMgr *mgr, MsgWindow *win) {
+    if (win->mIsLinked != 0) {
+        if (win->mNext != NULL) {
+            win->mNext->mPrev = win->mPrev;
         }
-        if (b->mUnk_004 != 0) {
-            b->mUnk_004->mUnk_008 = b->mUnk_008;
+        if (win->mPrev != NULL) {
+            win->mPrev->mNext = win->mNext;
         }
-        if (b == a->mUnk_1110) {
-            a->mUnk_1110 = b->mUnk_008;
+        if (win == mgr->mWindowHead) {
+            mgr->mWindowHead = win->mNext;
         }
-        b->mUnk_008 = 0;
-        b->mUnk_004 = b->mUnk_008;
-        b->mUnk_00c = 0;
-    }
-}
-
-void func_02096d84(UnkStruct_02096d18 *a, MsgWindow *b) {
-    Unk02001af4 *p = &gInputMgr->mUnk_1c;
-    if ((GetPressedKeys(p) & GetTouchOrKeyMask(p)) != 0) {
-        func_02097718(b);
-        func_02096d18(a);
+        win->mNext = NULL;
+        win->mPrev = win->mNext;
+        win->mIsLinked = FALSE;
     }
 }
 
-void func_02096d34(UnkStruct_02096d18 *a, s32 b, s32 c) {
-    Vec3 v;
-    if (a->mUnk_35e0 == 0) {
-        a->mUnk_35e0 = new KeyWaitObj;
+void UpdateMsgWindowKeyWait(MsgWindowMgr *mgr, MsgWindow *win) {
+    Unk02001af4 *keys = &gInputMgr->mUnk_1c;
+    if ((GetPressedKeys(keys) & GetTouchOrKeyMask(keys)) != 0) {
+        ClearMsgWindowKeyWait(win);
+        HideKeyWaitObj(mgr);
     }
-    SetVec(&v, b, c, 0x800);
-    SetObjPositionVec(a->mUnk_35e0, &v);
-    func_02097aa8(a->mUnk_35e0, 0);
 }
 
-void func_02096d18(UnkStruct_02096d18 *a) {
-    if (a->mUnk_35e0 != 0) {
-        func_02097aa8(a->mUnk_35e0, 1);
+void ShowKeyWaitObj(MsgWindowMgr *mgr, s32 x, s32 y) {
+    Vec3 pos;
+    if (mgr->mKeyWaitObj == NULL) {
+        mgr->mKeyWaitObj = new KeyWaitObj;
+    }
+    SetVec(&pos, x, y, 0x800);
+    SetObjPositionVec(mgr->mKeyWaitObj, &pos);
+    SetKeyWaitObjParked(mgr->mKeyWaitObj, FALSE);
+}
+
+void HideKeyWaitObj(MsgWindowMgr *mgr) {
+    if (mgr->mKeyWaitObj != NULL) {
+        SetKeyWaitObjParked(mgr->mKeyWaitObj, TRUE);
     }
 }
 
 ObjOpenWin::ObjOpenWin() : ObjBase(0, 0) {
-    mUnk_54 = 0;
-    mUnk_58.z = 0;
-    mUnk_58.y = mUnk_58.z;
-    mUnk_58.x = mUnk_58.y;
-    mUnk_64.z = 0;
-    mUnk_64.y = mUnk_64.z;
-    mUnk_64.x = mUnk_64.y;
-    mUnk_84 = 0;
+    mIsBusy = FALSE;
+    mPos.z = 0;
+    mPos.y = mPos.z;
+    mPos.x = mPos.y;
+    mVelocity.z = 0;
+    mVelocity.y = mVelocity.z;
+    mVelocity.x = mVelocity.y;
+    mTimer = 0;
     LoadDataFile("window/msg_anime.dat");
-    mUnk_50 = (s32) FindDesc("standObjDesc");
+    mStandDesc = (s32) FindDesc("standObjDesc");
 }
 
 ObjOpenWin::~ObjOpenWin() {
-    if (mUnk_54 != 0) {
-        func_02096ba8(this);
+    if (mIsBusy != 0) {
+        FreeObjOpenWinVram(this);
     }
 }
 
-void func_02096c60(ObjOpenWin *a) {
-    SetObjParked(a, 1);
-    func_02096ba8(a);
+void CloseObjOpenWin(ObjOpenWin *openWin) {
+    SetObjParked(openWin, TRUE);
+    FreeObjOpenWinVram(openWin);
 }
 
-u8 func_02096c58(ObjOpenWin *a) {
-    return a->mUnk_54;
+u8 IsObjOpenWinBusy(ObjOpenWin *openWin) {
+    return openWin->mIsBusy;
 }
 
 void ObjOpenWin::vfunc_08() {
-    if (mUnk_54 != 0) {
-        mUnk_84 = mUnk_84 - 1;
-        if (mUnk_84 > 10) {
-            AddToVec(&mUnk_58, &mUnk_64);
-            SetObjPositionVec(this, &mUnk_58);
-            mUnk_70 = mUnk_80;
+    if (mIsBusy != 0) {
+        mTimer = mTimer - 1;
+        if (mTimer > 10) {
+            AddToVec(&mPos, &mVelocity);
+            SetObjPositionVec(this, &mPos);
+            mUnk_70 = mScale;
             mUnk_74 = 0;
             mUnk_78 = 0;
-            mUnk_7c = mUnk_80;
-            if (mUnk_80 > 0x1000) {
-                mUnk_80 = mUnk_80 - 0x400;
+            mUnk_7c = mScale;
+            if (mScale > 0x1000) {
+                mScale = mScale - 0x400;
             } else {
-                mUnk_80 = 0x1000;
+                mScale = 0x1000;
             }
-        } else if (mUnk_84 <= 0) {
-            mUnk_54 = 0;
+        } else if (mTimer <= 0) {
+            mIsBusy = FALSE;
             SetObjAnimPaused(this, 1);
         }
     }
 }
 
 void ObjOpenWin::DrawObj() {
-    if (IsObjParked(this) == 0) {
+    if (IsObjParked(this) == FALSE) {
         Obj::DrawObj();
     }
 }
 
-void func_02096ba8(ObjOpenWin *a) {
-    FreeObjCharsVram(a);
-    FreeObjPaletteVram(a);
+void FreeObjOpenWinVram(ObjOpenWin *openWin) {
+    FreeObjCharsVram(openWin);
+    FreeObjPaletteVram(openWin);
 }
 
-UnkStruct_02096674::UnkStruct_02096674()
-    : mUnk_2404(-1), mUnk_2408(0), mUnk_240c(0), mUnk_2420(0xff), mUnk_2424(0), mUnk_2428(0), mUnk_2429(0), mUnk_2430(),
-      mUnk_2440() {
-    mUnk_0000 = new MsgWindow;
+MessageScript::MessageScript()
+    : mCodeIndex(-1), mState(0), mPrintTimer(0), mUnk_2420(0xff), mKeyDownFrames(0), mSkipsDelays(0), mIsHighlighted(0),
+      mUnk_2430(), mOpenWin() {
+    mWindow = new MsgWindow;
 }
 
-UnkStruct_02096674::~UnkStruct_02096674() {
-    if (mUnk_0000 != 0) {
-        func_02096dbc(data_020f4744, mUnk_0000);
-        delete mUnk_0000;
+MessageScript::~MessageScript() {
+    if (mWindow != NULL) {
+        RemoveMsgWindow(gMsgWindowMgr, mWindow);
+        delete mWindow;
     }
 }

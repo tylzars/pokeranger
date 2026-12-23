@@ -1,15 +1,15 @@
 _ZN14MenuFileSelect7func_v3Ev kind:function(thumb,size=0x2) addr:0x020fa3a0
 _ZN14MenuFileSelect7func_v6Ev kind:function(thumb,size=0x4) addr:0x020fa3a4
 _ZN14MenuFileSelect7func_v7Ev kind:function(thumb,size=0xc) addr:0x020fa3a8
-_ZN14MenuFileSelect19func_ov000_020fa3b4Ei kind:function(thumb,size=0x18) addr:0x020fa3b4
-_ZN14MenuFileSelect19func_ov000_020fa3ccEi kind:function(thumb,size=0x18) addr:0x020fa3cc
-_ZN14MenuFileSelect19func_ov000_020fa3e4Ei kind:function(thumb,size=0x30) addr:0x020fa3e4
-_ZN14MenuFileSelect19func_ov000_020fa414Ei kind:function(thumb,size=0x34) addr:0x020fa414
-_ZN14MenuFileSelect19func_ov000_020fa448Ev kind:function(thumb,size=0x164) addr:0x020fa448
-_ZN14MenuFileSelect19func_ov000_020fa5acEv kind:function(thumb,size=0x4a8) addr:0x020fa5ac
-_ZN14MenuFileSelect19func_ov000_020faa54Ev kind:function(thumb,size=0xe4) addr:0x020faa54
-_ZN14MenuFileSelect19func_ov000_020fab38Ei kind:function(thumb,size=0xf0) addr:0x020fab38
-_ZN14MenuFileSelect19func_ov000_020fac28Eii kind:function(thumb,size=0x12c) addr:0x020fac28
+_ZN14MenuFileSelect23SetSaveSelectIconParkedEi kind:function(thumb,size=0x18) addr:0x020fa3b4
+_ZN14MenuFileSelect17SetSaveIconParkedEi kind:function(thumb,size=0x18) addr:0x020fa3cc
+_ZN14MenuFileSelect19SetCommuIconsParkedEi kind:function(thumb,size=0x30) addr:0x020fa3e4
+_ZN14MenuFileSelect18SetRankIconsParkedEi kind:function(thumb,size=0x34) addr:0x020fa414
+_ZN14MenuFileSelect15PrintMenuHeaderEv kind:function(thumb,size=0x164) addr:0x020fa448
+_ZN14MenuFileSelect9LoadIconsEv kind:function(thumb,size=0x4a8) addr:0x020fa5ac
+_ZN14MenuFileSelect14LoadMenuSaveBgEv kind:function(thumb,size=0xe4) addr:0x020faa54
+_ZN14MenuFileSelect19LoadMenuSaveFrontBgEi kind:function(thumb,size=0xf0) addr:0x020fab38
+_ZN14MenuFileSelect15SetupItemWindowEii kind:function(thumb,size=0x12c) addr:0x020fac28
 _ZN14MenuFileSelect7func_v9Eii kind:function(thumb,size=0x8c) addr:0x020fad54
 _ZN14MenuFileSelect7func_v4Ev kind:function(thumb,size=0xc) addr:0x020fade0
 _ZN14MenuFileSelect7func_v5Ev kind:function(thumb,size=0x8) addr:0x020fadec
@@ -19,17 +19,17 @@ _ZN18ModeTitleMsgWindowD0Ev kind:function(thumb,size=0x1c) addr:0x020fb98c weak
 _ZN14MenuFileSelectD0Ev kind:function(thumb,size=0x228) addr:0x020fb9a8
 _ZN14MenuFileSelectD1Ev kind:function(thumb,size=0x220) addr:0x020fbbd0
 _ZN14MenuFileSelectC1ERK12Unk020737c8Di kind:function(thumb,size=0x41c) addr:0x020fbdf0
-_ZN9ModeTitle19func_ov000_020fc20cEv kind:function(thumb,size=0x60) addr:0x020fc20c
-_ZN9ModeTitle19func_ov000_020fc26cEii kind:function(thumb,size=0x2c) addr:0x020fc26c
-_ZN9ModeTitle19func_ov000_020fc298Eii kind:function(thumb,size=0x9c) addr:0x020fc298
+_ZN9ModeTitle16UpdateVolumeFadeEv kind:function(thumb,size=0x60) addr:0x020fc20c
+_ZN9ModeTitle10FadeVolumeEii kind:function(thumb,size=0x2c) addr:0x020fc26c
+_ZN9ModeTitle7SetMenuEii kind:function(thumb,size=0x9c) addr:0x020fc298
 _ZN9ModeTitle9func_v119Ev kind:function(thumb,size=0x10) addr:0x020fc334
 _ZN9ModeTitle9func_v118Ev kind:function(thumb,size=0xbc) addr:0x020fc344
 _ZN9ModeTitleD0Ev kind:function(thumb,size=0x160) addr:0x020fc400
 _ZN9ModeTitleD1Ev kind:function(thumb,size=0x15c) addr:0x020fc560
 _ZN9ModeTitleC1Ev kind:function(thumb,size=0x13c) addr:0x020fc6bc
 _ZN13ModeTitleInitC2Ev kind:function(thumb,size=0x1d4) addr:0x020fc7f8
-_Z19func_ov000_020fc9ccv kind:function(thumb,size=0x18) addr:0x020fc9cc
-_ZN18ModeTitleMsgWindow19func_ov000_020fc9e4Eii kind:function(thumb,size=0x4c) addr:0x020fc9e4
+_Z15ModeTitleVBlankv kind:function(thumb,size=0x18) addr:0x020fc9cc
+_ZN18ModeTitleMsgWindow13ContainsPointEii kind:function(thumb,size=0x4c) addr:0x020fc9e4
 _ZN13ModeTitleInitD1Ev kind:function(thumb,size=0x14) addr:0x020fca30 weak
 _ZN13ModeTitleInitD0Ev kind:function(thumb,size=0x1c) addr:0x020fca44 weak
 _ZN18ModeTitleMsgWindowD1Ev kind:function(thumb,size=0x14) addr:0x020fca60 weak
@@ -67,8 +67,8 @@ _ZN14TitleBillboard6UploadEiPviiS0_i kind:function(thumb,size=0xb0) addr:0x02100
 _Z8TitleSini kind:function(thumb,size=0x18) addr:0x02100f6c
 _Z8TitleCosi kind:function(thumb,size=0x1c) addr:0x02100f84
 _Z13GetHighestBitj kind:function(arm,size=0xc) addr:0x02100fa0 local
-data_ov000_02100fac kind:data(any) addr:0x02100fac local
-data_ov000_02100fb8 kind:data(any) addr:0x02100fb8 local
+gFileMenuTextColors kind:data(any) addr:0x02100fac local
+gFileMenuHighlightColors kind:data(any) addr:0x02100fb8 local
 gShinePalette kind:data(any) addr:0x02100fc4 local
 @5352 kind:data(any) addr:0x02100fc8 local
 @5375 kind:data(any) addr:0x02100fe8 local
@@ -79,15 +79,15 @@ _ZTI9ModeTitle kind:data(any) addr:0x021010b8 weak
 @5936 kind:data(any) addr:0x021010c4 local
 @5937 kind:data(any) addr:0x021010d4 local
 _ZTS13ModeTitleInit kind:data(any) addr:0x021010e4 weak
-data_ov000_021010f4 kind:data(any) addr:0x021010f4 local
-data_ov000_02101104 kind:data(any) addr:0x02101104 local
+gTitleFontTable kind:data(any) addr:0x021010f4 local
+gFileMenuTables kind:data(any) addr:0x02101104 local
 _ZTS14MenuFileSelect kind:data(any) addr:0x02101114 weak
-data_ov000_02101128 kind:data(any) addr:0x02101128 local
+gFileMenuTextIds kind:data(any) addr:0x02101128 local
 _ZTI14MenuFileSelect kind:data(any) addr:0x0210113c weak
-data_ov000_02101154 kind:data(any) addr:0x02101154 local
-data_ov000_02101184 kind:data(any) addr:0x02101184 local
-data_ov000_021011b4 kind:data(any) addr:0x021011b4 local
-data_ov000_021011e4 kind:data(any) addr:0x021011e4 local
+gFileMenuNewCommu kind:data(any) addr:0x02101154 local
+gFileMenuSaveCommu kind:data(any) addr:0x02101184 local
+gFileMenuNew kind:data(any) addr:0x021011b4 local
+gFileMenuSave kind:data(any) addr:0x021011e4 local
 _ZTV14MenuFileSelect kind:data(any) addr:0x02101214
 data_ov000_0210121c kind:data(any) addr:0x0210121c
 _ZTV9ModeTitle kind:data(any) addr:0x02101284
@@ -202,5 +202,5 @@ _ZZN10TitleIntroC1EvEs_2 kind:data(any) addr:0x02101e54 weak
 _ZZN10TitleIntroC1EvEs_1 kind:data(any) addr:0x02101e68 weak
 _ZZN10TitleIntroC1EvEs_0 kind:data(any) addr:0x02101e7c weak
 _ZZN10TitleIntroC1EvEs kind:data(any) addr:0x02101e94 weak
-data_ov000_02101ec0 kind:bss addr:0x02101ec0 local
+gModeTitle kind:bss addr:0x02101ec0 local
 gTitleIntro kind:bss addr:0x02101ec4 local

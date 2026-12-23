@@ -2,13 +2,13 @@
 
 #include "types.h"
 
-struct Unk020fa3a0C {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 mUnk_02;
-    /* 03 */ s8 mUnk_03;
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ u32 mUnk_08;
+struct FileMenuItem {
+    /* 00 */ u8 mMarginTop;
+    /* 01 */ u8 mHeight;
+    /* 02 */ u8 mChoice;
+    /* 03 */ s8 mTextIndex;
+    /* 04 */ u32 mDimTop;
+    /* 08 */ u32 mDimBottom;
 };
 
 #include "main/code_0202c330.h"
@@ -19,14 +19,14 @@ struct Unk020fa3a0C {
 class ModeTitleMsgWindow : public MessageWindow {
 public:
     ModeTitleMsgWindow(Unk0209a3a8 *a, u8 b, u8 c) : MessageWindow(a) {
-        mUnk_108 = b;
-        mUnk_109 = c;
+        mChoice = b;
+        mTouchDisabled = c;
     }
     virtual ~ModeTitleMsgWindow() {}
-    s32 func_ov000_020fc9e4(s32 a, s32 b);
+    BOOL ContainsPoint(s32 a, s32 b);
 
-    /* 108 */ u8 mUnk_108;
-    /* 109 */ u8 mUnk_109;
+    /* 108 */ u8 mChoice;
+    /* 109 */ u8 mTouchDisabled;
 };
 
 class MenuFileSelect : private MenuBase {
@@ -41,60 +41,60 @@ public:
     virtual s32 func_v7();
     virtual s32 func_v9(s32 a, s32 b);
 
-    void func_ov000_020fa3b4(s32 b);
-    void func_ov000_020fa3cc(s32 b);
-    void func_ov000_020fa3e4(s32 b);
-    void func_ov000_020fa414(s32 b);
-    void func_ov000_020fa448();
-    void func_ov000_020fa5ac();
-    void func_ov000_020faa54();
-    void func_ov000_020fab38(s32 a);
-    void func_ov000_020fac28(s32 a, s32 b);
+    void SetSaveSelectIconParked(s32 b);
+    void SetSaveIconParked(s32 b);
+    void SetCommuIconsParked(s32 b);
+    void SetRankIconsParked(s32 b);
+    void PrintMenuHeader();
+    void LoadIcons();
+    void LoadMenuSaveBg();
+    void LoadMenuSaveFrontBg(s32 a);
+    void SetupItemWindow(s32 a, s32 b);
 
     /* 0042 */ u8 pad_0042[0x2];
-    /* 0044 */ u32 mUnk_0044;
+    /* 0044 */ u32 mTextPixels;
     /* 0048 */ u8 pad_0048[0x77c];
-    /* 07c4 */ TextPrinter mUnk_07c4;
-    /* 07e8 */ u8 mUnk_07e8[0x800];
-    /* 0fe8 */ u8 mUnk_0fe8[0x800];
-    /* 17e8 */ void *mUnk_17e8;
-    /* 17ec */ void *mUnk_17ec;
-    /* 17f0 */ Bg mUnk_17f0;
-    /* 1818 */ Bg mUnk_1818;
-    /* 1840 */ void *mUnk_1840;
-    /* 1844 */ HeapBlock **mUnk_1844;
-    /* 1848 */ HeapBlock **mUnk_1848;
-    /* 184c */ ModeTitleMsgWindow *mUnk_184c[4];
-    /* 185c */ MessageWindow *mUnk_185c;
-    /* 1860 */ UnkStruct_0208eebc mUnk_1860;
+    /* 07c4 */ TextPrinter mTextPrinter;
+    /* 07e8 */ u8 mSaveFrontScreenMap[0x800];
+    /* 0fe8 */ u8 mSaveScreenMap[0x800];
+    /* 17e8 */ void *mSaveFrontFile;
+    /* 17ec */ void *mSaveBgFile;
+    /* 17f0 */ Bg mSaveFrontBg;
+    /* 1818 */ Bg mSaveBg;
+    /* 1840 */ void *mBlankPalette;
+    /* 1844 */ HeapBlock **mCharsBlock;
+    /* 1848 */ HeapBlock **mPaletteBlock;
+    /* 184c */ ModeTitleMsgWindow *mItemWindows[4];
+    /* 185c */ MessageWindow *mMessageWindow;
+    /* 1860 */ UnkStruct_0208eebc mPromptButtons;
     /* 18d0 */ u8 pad_18d0[0x2610];
     /* 3ee0 */ u32 mUnk_3ee0;
     /* 3ee4 */ u32 mUnk_3ee4;
     /* 3ee8 */ u8 pad_3ee8[0x30c8];
-    /* 6fb0 */ s32 mUnk_6fb0;
-    /* 6fb4 */ u16 *mUnk_6fb4;
-    /* 6fb8 */ void *mUnk_6fb8;
-    /* 6fbc */ void *mUnk_6fbc;
-    /* 6fc0 */ void *mUnk_6fc0;
-    /* 6fc4 */ void *mUnk_6fc4;
-    /* 6fc8 */ void *mUnk_6fc8;
-    /* 6fcc */ Obj *mUnk_6fcc[10];
-    /* 6ff4 */ Obj *mUnk_6ff4;
-    /* 6ff8 */ Obj *mUnk_6ff8;
-    /* 6ffc */ Obj *mUnk_6ffc;
-    /* 7000 */ Obj *mUnk_7000;
-    /* 7004 */ u16 mUnk_7004;
-    /* 7006 */ u16 mUnk_7006;
+    /* 6fb0 */ s32 mSaveResult;
+    /* 6fb4 */ u16 *mMessageArgText;
+    /* 6fb8 */ void *mRankIconFile;
+    /* 6fbc */ void *mSaveIconFile;
+    /* 6fc0 */ void *mSaveSelectIconFile;
+    /* 6fc4 */ void *mWirelessIconFile;
+    /* 6fc8 */ void *mRnetIconFile;
+    /* 6fcc */ Obj *mRankIcons[10];
+    /* 6ff4 */ Obj *mSaveIcon;
+    /* 6ff8 */ Obj *mSaveSelectIcon;
+    /* 6ffc */ Obj *mWirelessIcon;
+    /* 7000 */ Obj *mRnetIcon;
+    /* 7004 */ u16 mInputDelayTimer;
+    /* 7006 */ u16 mReturnTimer;
     /* 7008 */ u8 mUnk_7008;
-    /* 7009 */ u8 mUnk_7009;
-    /* 700a */ u8 mUnk_700a;
-    /* 700b */ u8 mUnk_700b;
-    /* 700c */ u8 mUnk_700c;
-    /* 700d */ u8 mUnk_700d;
+    /* 7009 */ u8 mBlinkTimer;
+    /* 700a */ u8 mMenuKind;
+    /* 700b */ u8 mChoice;
+    /* 700c */ u8 mState;
+    /* 700d */ u8 mRankIconCount;
     /* 700e */ u8 pad_700e[0x2];
-    /* 7010 */ u64 mUnk_7010;
-    /* 7018 */ u16 mUnk_7018[28];
-    /* 7050 */ u8 mUnk_7050;
+    /* 7010 */ u64 mPlaySeconds;
+    /* 7018 */ u16 mPlayerName[28];
+    /* 7050 */ u8 mShowsTitleFirst;
 };
 
 #include "main/code_020b2624.h"
@@ -107,7 +107,7 @@ public:
 #include "ov000/code_020fca74.h"
 #include "main/code_02003260.h"
 
-void func_ov000_020fc9cc();
+void ModeTitleVBlank();
 
 class ModeTitleInit : public Mode {
 public:
@@ -123,18 +123,18 @@ public:
     virtual ~ModeTitle();
     virtual FactoryBase *func_v118();
     virtual void func_v119();
-    void func_ov000_020fc20c();
-    void func_ov000_020fc26c(s32 a, s32 b);
-    void func_ov000_020fc298(s32 a, s32 b);
+    void UpdateVolumeFade();
+    void FadeVolume(s32 a, s32 b);
+    void SetMenu(s32 a, s32 b);
 
-    /* 034 */ DataFileCache mUnk_34;
-    /* 03c */ BgMgr mUnk_3c;
-    /* 08c */ Unk020f4fd0 mUnk_8c;
-    /* 090 */ MessageTextMgr mUnk_90;
-    /* 0c0 */ Unk020f4754B mUnk_c0;
+    /* 034 */ DataFileCache mDataFileCache;
+    /* 03c */ BgMgr mBgMgr;
+    /* 08c */ Unk020f4fd0 mFont;
+    /* 090 */ MessageTextMgr mMessages;
+    /* 0c0 */ Unk020f4754B mWindowMgr;
     /* 12c */ TitleAnimation mAnimation;
     /* 15c */ HSN::HeapExpBuf mUnk_15c;
-    /* 194 */ MenuBase *mUnk_194;
-    /* 198 */ s32 mUnk_198;
-    /* 19c */ s32 mUnk_19c;
+    /* 194 */ MenuBase *mMenu;
+    /* 198 */ s32 mTargetVolume;
+    /* 19c */ s32 mVolumeFadeTimer;
 };

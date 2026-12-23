@@ -78,7 +78,7 @@ public:
     /* 221c */ u32 mRowTextPixels[0x170];
     /* 27dc */ u8 pad_27dc[0x1cc0];
     /* 449c */ TextPrinter mTextPrinter;
-    /* 44c0 */ UnkStruct_02096d18 mUnk_44c0;
+    /* 44c0 */ MsgWindowMgr mUnk_44c0;
     /* 7aa4 */ MessageTextMgr mMessages;
     /* 7ad4 */ u8 mRangerDict1ScreenMap[0x800];
     /* 82d4 */ u8 mPageScreenMap[0x800];
