@@ -17,19 +17,19 @@ CachedDataFile *InitLoadedDataFile(CachedDataFile *node, const char *path) {
     FSFile file;
     node->mPrev = NULL;
     node->mNext = NULL;
-    func_020b5124(&node->mFile);
+    ClearDataFile(&node->mFile);
     node->mData = NULL;
     node->mPath = path;
     node->mSize = 0;
     node->mRefCount = 1;
     node->mFlags = 0;
     InitFile(&file);
-    if (func_020b45b8(&file, path) != 0) {
-        node->mData = func_020b20e8(((func_020b4554(&file) >> 2) + 1) << 2);
-        node->mSize = ((func_020b4554(&file) >> 2) + 1) << 2;
-        func_020b44a0(&file, node->mData, 0);
-        DC_FlushRange(node->mData, func_020b4554(&file));
-        func_020b5148(&node->mFile, node->mData, func_020b4554(&file));
+    if (OpenCompressibleFile(&file, path) != 0) {
+        node->mData = func_020b20e8(((GetFileDataSize(&file) >> 2) + 1) << 2);
+        node->mSize = ((GetFileDataSize(&file) >> 2) + 1) << 2;
+        ReadFileData(&file, node->mData, 0);
+        DC_FlushRange(node->mData, GetFileDataSize(&file));
+        LoadDataFileData(&node->mFile, node->mData, GetFileDataSize(&file));
     }
     if (IsCachedFileOpen(&file)) {
         FS_CloseFile(&file);
@@ -41,7 +41,7 @@ CachedDataFile *InitEmptyDataFile(CachedDataFile *node, u32 size, s32 flags) {
     u32 words;
     node->mPrev = NULL;
     node->mNext = NULL;
-    func_020b5124(&node->mFile);
+    ClearDataFile(&node->mFile);
     node->mData = NULL;
     node->mPath = NULL;
     node->mSize = 0;
@@ -57,10 +57,10 @@ void ReloadDataFile(CachedDataFile *node, const char *path) {
     FSFile file;
     if (node->mData != NULL) {
         InitFile(&file);
-        if (func_020b45b8(&file, path) != 0) {
-            func_020b44a0(&file, node->mData, 0);
-            DC_FlushRange(node->mData, func_020b4554(&file));
-            func_020b5148(&node->mFile, node->mData, func_020b4554(&file));
+        if (OpenCompressibleFile(&file, path) != 0) {
+            ReadFileData(&file, node->mData, 0);
+            DC_FlushRange(node->mData, GetFileDataSize(&file));
+            LoadDataFileData(&node->mFile, node->mData, GetFileDataSize(&file));
             node->mPath = path;
             if (IsCachedFileOpen(&file)) {
                 FS_CloseFile(&file);

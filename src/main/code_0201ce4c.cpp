@@ -11,7 +11,7 @@
 
 Unk0201c9c4::Unk0201c9c4() {
     s32 i;
-    Unk020b5214B *p;
+    HeapBlock *p;
     __cxa_vec_ctor((u8 *) mRanges, 8, 16, (void (*)(void *)) ConstructRange, (void (*)(void *)) NopRangeDestructor);
     mFreeNodes.mStart = 0;
     mFreeNodes.mEnd = 0;

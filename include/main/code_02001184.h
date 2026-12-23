@@ -6,7 +6,7 @@
 #include "main/code_0201dba4.h"
 #include "main/code_020b1064.h"
 
-class Unk020b5504;
+class TextureVramMgr;
 
 typedef struct Unk020f500c {
     /* 00 */ u8 pad_00[0x8c];
@@ -37,7 +37,7 @@ extern "C" void StopDmaSendPxiThenWaitForReset(u32 a);
 extern "C" void VBlankIntrWait();
 void func_020011fc();
 
-extern Unk020b5504 *data_020f5004;
+extern TextureVramMgr *gTextureVramMgr;
 extern Unk020f500c *data_020f500c;
 
 class Unk02000b88C {

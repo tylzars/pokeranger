@@ -128,7 +128,7 @@ MapData::MapData(s32 mapId) {
     const u8 *charFile;
     const u8 *paletteFile;
     const u8 *screenFile;
-    Unk020b4f84 *dataFile;
+    DataFile *dataFile;
     Unk02003260P *mapRecord;
     Unk02003260U *overrides;
     s32 i;
@@ -153,16 +153,16 @@ MapData::MapData(s32 mapId) {
         mUnk_0318[i].mUnk_08 = 0;
     }
     InitFile(&mapFile);
-    func_020b45b8(&mapFile, mapRecord->mUnk_00);
-    mUnk_0310 = func_020b20e8((func_020b4554(&mapFile) + 4) >> 2 << 2);
-    func_020b44a0(&mapFile, mUnk_0310, 0);
-    DC_FlushRange(mUnk_0310, func_020b4554(&mapFile));
-    dataFile = (Unk020b4f84 *) ::operator new(0x3c);
+    OpenCompressibleFile(&mapFile, mapRecord->mUnk_00);
+    mUnk_0310 = func_020b20e8((GetFileDataSize(&mapFile) + 4) >> 2 << 2);
+    ReadFileData(&mapFile, mUnk_0310, 0);
+    DC_FlushRange(mUnk_0310, GetFileDataSize(&mapFile));
+    dataFile = (DataFile *) ::operator new(0x3c);
     if (dataFile != NULL) {
-        fileSize = func_020b4554(&mapFile);
+        fileSize = GetFileDataSize(&mapFile);
         void *dataBuffer = mUnk_0310;
-        func_020b5124(dataFile);
-        func_020b5148(dataFile, dataBuffer, fileSize);
+        ClearDataFile(dataFile);
+        LoadDataFileData(dataFile, dataBuffer, fileSize);
     }
     mUnk_0314 = dataFile;
     for (i = 0; i < 32; i++) {
@@ -192,15 +192,15 @@ MapData::MapData(s32 mapId) {
             }
         }
     }
-    mUnk_035c = (s32) func_020b4fb0(mUnk_0314, "anim_table");
-    mUnk_0354 = func_020b4fb0(mUnk_0314, "arrow_mapcoll");
+    mUnk_035c = (s32) FindDataFileEntry(mUnk_0314, "anim_table");
+    mUnk_0354 = FindDataFileEntry(mUnk_0314, "arrow_mapcoll");
     if (mUnk_0354 != NULL) {
-        mUnk_0358 = *(s32 *) func_020b4fb0(mUnk_0314, "arrow_mapcoll_max");
+        mUnk_0358 = *(s32 *) FindDataFileEntry(mUnk_0314, "arrow_mapcoll_max");
     } else {
         mUnk_0358 = 0;
     }
     if (mapRecord->mUnk_0e == 1) {
-        MapBmpData *bmpData = (MapBmpData *) func_020b4fb0(mUnk_0314, "bmpdata");
+        MapBmpData *bmpData = (MapBmpData *) FindDataFileEntry(mUnk_0314, "bmpdata");
         mUnk_0318[0].mUnk_10 = 0;
         mUnk_0318[0].mUnk_14 = bmpData->mColorCount << 1;
         blockPixelsOrRows = bmpData->mBlockTiles << 3;
@@ -215,24 +215,24 @@ MapData::MapData(s32 mapId) {
         mUnk_0348 = k;
         mUnk_034a = blockPixelsOrRows;
         mUnk_034c = bmpData->mBlockTiles;
-        mUnk_0350 = (Unk020519ccS *) func_020b4fb0(mUnk_0314, "header_mapcoll");
+        mUnk_0350 = (Unk020519ccS *) FindDataFileEntry(mUnk_0314, "header_mapcoll");
     } else if (mapRecord->mUnk_0c == 1) {
-        s32 *sizes = (s32 *) func_020b4fb0(mUnk_0314, "binsize");
+        s32 *sizes = (s32 *) FindDataFileEntry(mUnk_0314, "binsize");
         mUnk_0318[0].mUnk_10 = sizes[0];
         mUnk_0318[0].mUnk_14 = sizes[1];
-        mUnk_0318[0].mUnk_04 = (s32) func_020b4fb0(mUnk_0314, "map_cgx");
-        mUnk_0318[0].mUnk_08 = (s32) func_020b4fb0(mUnk_0314, "map_pal");
-        u16 *screenHeader = (u16 *) func_020b4fb0(mUnk_0314, "map_scr");
+        mUnk_0318[0].mUnk_04 = (s32) FindDataFileEntry(mUnk_0314, "map_cgx");
+        mUnk_0318[0].mUnk_08 = (s32) FindDataFileEntry(mUnk_0314, "map_pal");
+        u16 *screenHeader = (u16 *) FindDataFileEntry(mUnk_0314, "map_scr");
         mUnk_0318[0].mUnk_0c = screenHeader[0];
         mUnk_0318[0].mUnk_0e = screenHeader[1];
         mUnk_0318[0].mUnk_00 = (s32) (screenHeader + 2);
-        sizes = (s32 *) func_020b4fb0(mUnk_0314, "binsize2");
+        sizes = (s32 *) FindDataFileEntry(mUnk_0314, "binsize2");
         if (sizes != NULL) {
             mUnk_0318[1].mUnk_10 = sizes[0];
             mUnk_0318[1].mUnk_14 = sizes[1];
-            mUnk_0318[1].mUnk_04 = (s32) func_020b4fb0(mUnk_0314, "map2_cgx");
-            mUnk_0318[1].mUnk_08 = (s32) func_020b4fb0(mUnk_0314, "map2_pal");
-            screenHeader = (u16 *) func_020b4fb0(mUnk_0314, "map2_scr");
+            mUnk_0318[1].mUnk_04 = (s32) FindDataFileEntry(mUnk_0314, "map2_cgx");
+            mUnk_0318[1].mUnk_08 = (s32) FindDataFileEntry(mUnk_0314, "map2_pal");
+            screenHeader = (u16 *) FindDataFileEntry(mUnk_0314, "map2_scr");
             mUnk_0318[1].mUnk_0c = screenHeader[0];
             mUnk_0318[1].mUnk_0e = screenHeader[1];
             mUnk_0318[1].mUnk_00 = (s32) (screenHeader + 2);
@@ -240,11 +240,11 @@ MapData::MapData(s32 mapId) {
         mUnk_0348 = 0;
         mUnk_034a = 0;
         mUnk_034c = 0;
-        mUnk_0350 = (Unk020519ccS *) func_020b4fb0(mUnk_0314, "header_mapcoll");
+        mUnk_0350 = (Unk020519ccS *) FindDataFileEntry(mUnk_0314, "header_mapcoll");
     } else {
-        charFile = func_020b4fb0(mUnk_0314, "char");
-        screenFile = func_020b4fb0(mUnk_0314, "scrn");
-        paletteFile = func_020b4fb0(mUnk_0314, "pltt");
+        charFile = FindDataFileEntry(mUnk_0314, "char");
+        screenFile = FindDataFileEntry(mUnk_0314, "scrn");
+        paletteFile = FindDataFileEntry(mUnk_0314, "pltt");
         LocateGraphicsBlocks(charFile, screenFile, paletteFile);
     }
     Unk020519ccM *entry;

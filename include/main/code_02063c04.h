@@ -6,7 +6,7 @@
 #include "main/code_020b7ac8.h"
 
 struct Unk02064420;
-struct Unk020b4f84;
+struct DataFile;
 
 struct Unk02063c04B {
     /* 00 */ const char *mUnk_00;
@@ -35,7 +35,7 @@ public:
     void func_02064184();
     void func_020641a4();
 
-    /* 000 */ Unk020b4f84 *mUnk_000;
+    /* 000 */ DataFile *mUnk_000;
     /* 004 */ void *mUnk_004;
     /* 008 */ u32 mUnk_008;
     /* 00c */ Billboard mUnk_00c;

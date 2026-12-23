@@ -4,9 +4,9 @@
 #pragma thumb on
 #pragma optimization_level 0
 
-FSFile *func_020b46d8(FSFile *file, const char *path, ...) {
+FSFile *InitAndOpenFile(FSFile *file, const char *path, ...) {
     InitFile(file);
-    if (func_020b45b8(file, path) == 0) {
+    if (OpenCompressibleFile(file, path) == 0) {
         file;
     }
     return file;

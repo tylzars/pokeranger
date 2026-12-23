@@ -12,7 +12,7 @@ void ConstructBlockSlot(u32 *slot) {
 
 Unk0201cf54::Unk0201cf54() {
     s32 i;
-    Unk020b5214B *p;
+    HeapBlock *p;
     mFirstRange.mStart = 0;
     mFirstRange.mEnd = 0;
     mFirstRange.mHead = NULL;

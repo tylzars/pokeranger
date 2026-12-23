@@ -54,7 +54,7 @@ Unk0201c9c4B *AllocBgCharsBlock(u32 bgIndex, u32 size) {
 
 #pragma thumb on
 
-void FreeBgCharsBlock(u32 bgIndex, Unk020b5214B **block) {
+void FreeBgCharsBlock(u32 bgIndex, HeapBlock **block) {
     switch (bgIndex) {
         case 0:
         case 1:

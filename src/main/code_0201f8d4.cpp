@@ -101,7 +101,7 @@ void func_0202004c() {
 }
 
 inline Unk020b63a0C::Unk020b63a0C() {
-    func_020b6494(this);
+    ConstructTextureVram(this);
 }
 
 s32 data_020f1910;
@@ -248,7 +248,7 @@ void func_0201fb7c(void *a, s32 b) {
     if (b == 0) {
         t = *(s32 *) ((u8 *) &data_020f1958 + b * 24);
         if (t > 0 && t < 0x1000) {
-            if (func_020b63b8(&data_020f191c) == 0) {
+            if (GetVramTextureOffset(&data_020f191c) == 0) {
                 func_020b5fcc(&data_020f191c, 6, data_020dd354, 0x400, 0, 0);
                 func_020b5f7c(&data_020f191c, data_020dd2ec, 4);
             }
@@ -262,8 +262,8 @@ void func_0201fb7c(void *a, s32 b) {
             reg_G3_MTX_PUSH = 0;
             reg_G3_MTX_MODE = 2;
             reg_G3_MTX_IDENTITY = 0;
-            q = func_020b63b8(&data_020f191c);
-            r = func_020b63a0(&data_020f191c);
+            q = GetVramTextureOffset(&data_020f191c);
+            r = GetVramPaletteOffset(&data_020f191c);
             reg_G3_POLYGON_ATTR = 0x161f0080;
             reg_G3_TEXIMAGE_PARAM = (q >> 3) | 0x59200000;
             reg_G3_TEXPLTT_BASE = r >> 4;
@@ -338,8 +338,8 @@ void func_0201fb7c(void *a, s32 b) {
             reg_G3_VTX_XY = d | f;
             reg_G3_END_VTXS = 0;
         } else {
-            if (func_020b63b8(&data_020f191c) != 0) {
-                func_020b6468(&data_020f191c);
+            if (GetVramTextureOffset(&data_020f191c) != 0) {
+                ReleaseTextureVram(&data_020f191c);
             }
         }
         if (t < 0xe00) {
@@ -371,7 +371,7 @@ void func_0201f934(void *a, s32 b) {
             func_0201ff40(a, b, (t * -0x440) >> 12);
         } else if (t < 75) {
             u = ((t - 60) << 12) / 15;
-            if (func_020b63b8(&data_020f1934) == 0) {
+            if (GetVramTextureOffset(&data_020f1934) == 0) {
                 func_020b5fcc(&data_020f1934, 6, data_020dd314, 0x40, 0, 0);
                 func_020b5f7c(&data_020f1934, data_020dd2f0, 0x10);
             }
@@ -385,8 +385,8 @@ void func_0201f934(void *a, s32 b) {
             reg_G3_MTX_PUSH = 0;
             reg_G3_MTX_MODE = 2;
             reg_G3_MTX_IDENTITY = 0;
-            q = func_020b63b8(&data_020f1934);
-            r = func_020b63a0(&data_020f1934);
+            q = GetVramTextureOffset(&data_020f1934);
+            r = GetVramPaletteOffset(&data_020f1934);
             reg_G3_POLYGON_ATTR = 0x161f0080;
             reg_G3_TEXIMAGE_PARAM = (q >> 3) | 0x58000000;
             reg_G3_TEXPLTT_BASE = r >> 4;
@@ -439,8 +439,8 @@ void func_0201f934(void *a, s32 b) {
             func_0201ff40(a, b, 0);
         } else {
             func_0201ff40(a, b, 16);
-            if (func_020b63b8(&data_020f1934) != 0) {
-                func_020b6468(&data_020f1934);
+            if (GetVramTextureOffset(&data_020f1934) != 0) {
+                ReleaseTextureVram(&data_020f1934);
             }
         }
     }

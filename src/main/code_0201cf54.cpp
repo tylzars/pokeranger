@@ -3,10 +3,10 @@
 
 #pragma thumb on
 
-Unk020b5214B **func_0201cf80(Unk0201cf54 *allocator, u32 size, s32 useFirst) {
-    Unk020b5214B *node = allocator->mFreeNodes.mHead;
-    Unk020b5214B *block;
-    Unk020b5214B **slot;
+HeapBlock **func_0201cf80(Unk0201cf54 *allocator, u32 size, s32 useFirst) {
+    HeapBlock *node = allocator->mFreeNodes.mHead;
+    HeapBlock *block;
+    HeapBlock **slot;
     s32 i;
 
     if (node == NULL) {
@@ -32,7 +32,7 @@ Unk020b5214B **func_0201cf80(Unk0201cf54 *allocator, u32 size, s32 useFirst) {
     return NULL;
 }
 
-void func_0201cf54(Unk0201cf54 *allocator, Unk020b5214B **block) {
+void func_0201cf54(Unk0201cf54 *allocator, HeapBlock **block) {
     if (block != NULL) {
         if (*block != NULL) {
             RemoveHeapBlock(*block);

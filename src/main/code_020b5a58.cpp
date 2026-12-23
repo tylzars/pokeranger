@@ -9,14 +9,14 @@
 
 #pragma thumb off
 
-Unk020b5504 *data_020f5004;
+TextureVramMgr *gTextureVramMgr;
 
-void ConstructVramRef(Unk020b5504B *ref) {
+void ConstructVramRef(VramRef *ref) {
     InitVramRef(ref, NULL);
 }
 
-Unk020b5504B *DestructVramRef(Unk020b5504B *ref) {
-    Unk020b5214B *block = ref->mUnk_04;
+VramRef *DestructVramRef(VramRef *ref) {
+    HeapBlock *block = ref->mBlock;
     if (block != NULL) {
         RemoveHeapBlock(block);
         ::operator delete(block);
@@ -24,49 +24,48 @@ Unk020b5504B *DestructVramRef(Unk020b5504B *ref) {
     return ref;
 }
 
-Unk020b5504::Unk020b5504() {
-    Unk020b5504B *q;
-    Unk020b5214B *p;
+TextureVramMgr::TextureVramMgr() {
+    VramRef *q;
+    HeapBlock *p;
     s32 i;
-    mUnk_0000 = 0;
-    mUnk_0004 = 0;
-    mUnk_0008 = NULL;
-    mUnk_000c = NULL;
-    mUnk_0010 = NULL;
-    mUnk_2814.mStart = 0;
-    mUnk_2814.mEnd = 0;
-    mUnk_2814.mHead = NULL;
-    mUnk_2814.mTail = NULL;
-    mUnk_2824.mStart = 0;
-    mUnk_2824.mEnd = 0;
-    mUnk_2824.mHead = NULL;
-    mUnk_2824.mTail = NULL;
-    mUnk_2834.mStart = 0;
-    mUnk_2834.mEnd = 0;
-    mUnk_2834.mHead = NULL;
-    mUnk_2834.mTail = NULL;
-    data_020f5004 = this;
-    if (mUnk_2814.mHead != NULL) {
-        NopBlockHeap(&mUnk_2814);
+    mTextureRefs = 0;
+    mPaletteRefs = 0;
+    mFreeRefs = NULL;
+    mReleasedRefs = NULL;
+    mFreePendingRefs = NULL;
+    mFreeNodeHeap.mStart = 0;
+    mFreeNodeHeap.mEnd = 0;
+    mFreeNodeHeap.mHead = NULL;
+    mFreeNodeHeap.mTail = NULL;
+    mTextureHeap.mStart = 0;
+    mTextureHeap.mEnd = 0;
+    mTextureHeap.mHead = NULL;
+    mTextureHeap.mTail = NULL;
+    mPaletteHeap.mStart = 0;
+    mPaletteHeap.mEnd = 0;
+    mPaletteHeap.mHead = NULL;
+    mPaletteHeap.mTail = NULL;
+    gTextureVramMgr = this;
+    if (mFreeNodeHeap.mHead != NULL) {
+        NopBlockHeap(&mFreeNodeHeap);
     }
-    mUnk_2814.mStart = 0;
-    mUnk_2814.mEnd = TEXTURE_VRAM_REF_COUNT;
-    p = (Unk020b5214B *) ((u8 *) this + 0x14);
+    mFreeNodeHeap.mStart = 0;
+    mFreeNodeHeap.mEnd = TEXTURE_VRAM_REF_COUNT;
+    p = (HeapBlock *) ((u8 *) this + 0x14);
     for (i = 0; i < TEXTURE_VRAM_REF_COUNT; i++) {
-        AllocHeapBlockFromStart(&mUnk_2814, p, 1, 1);
+        AllocHeapBlockFromStart(&mFreeNodeHeap, p, 1, 1);
         p++;
     }
-    q = (Unk020b5504B *) ConstructArrayInBuffer((u8 *) AllocFromIndexedHeap(0x2808, 0), TEXTURE_VRAM_REF_COUNT, 0x14, 8,
-                                                (void (*)(void *)) ConstructVramRef,
-                                                (void (*)(void *)) DestructVramRef);
+    q = (VramRef *) ConstructArrayInBuffer((u8 *) AllocFromIndexedHeap(0x2808, 0), TEXTURE_VRAM_REF_COUNT, 0x14, 8,
+                                           (void (*)(void *)) ConstructVramRef, (void (*)(void *)) DestructVramRef);
     for (i = 0; i < TEXTURE_VRAM_REF_COUNT; i++) {
-        q->mUnk_0c = mUnk_0008;
-        if (q->mUnk_0c != NULL) {
-            q->mUnk_0c->mUnk_08 = q;
+        q->mNext = mFreeRefs;
+        if (q->mNext != NULL) {
+            q->mNext->mPrev = q;
         }
-        q->mUnk_08 = NULL;
-        mUnk_0008 = q;
+        q->mPrev = NULL;
+        mFreeRefs = q;
         q++;
     }
-    func_020b5600(this, 0x40000, 0x10000);
+    ResetVramHeaps(this, 0x40000, 0x10000);
 }

@@ -35,7 +35,7 @@ Unk0206f0a8 *gEffectColorAnimPool;
 #define EFFECT_ANIM_COLOR_FADING 0x20
 #define EFFECT_ANIM_LEVEL_FADING 0x40
 static inline u32 GetEffectAnimFileBytes(FSFile *file, s32 count) {
-    return func_020b4554(file) * count;
+    return GetFileDataSize(file) * count;
 }
 
 static inline s32 IsEffectAnimFileOpen(FSFile *file) {
@@ -203,20 +203,20 @@ s32 AdvanceEffectColorAnim(EffectColorAnim *anim) {
 
 Unk02048accJ::Unk02048accJ() {
     FSFile file;
-    Unk020b4f84 *table;
+    DataFile *table;
     mUsedList.mHead = NULL;
     mFreeList.mHead = NULL;
     mScriptFile = NULL;
     gEffectColorAnimPool = this;
-    func_020b46d8(&file, "ef/effect_anim_csv.dat");
+    InitAndOpenFile(&file, "ef/effect_anim_csv.dat");
     mScriptFile = func_020b20e8(GetEffectAnimFileBytes(&file, 1));
-    func_020b44a0(&file, mScriptFile, 0);
-    table = (Unk020b4f84 *) ::operator new(60);
+    ReadFileData(&file, mScriptFile, 0);
+    table = (DataFile *) ::operator new(60);
     if (table != NULL) {
-        u32 fileSize = func_020b4554(&file);
+        u32 fileSize = GetFileDataSize(&file);
         void *data = mScriptFile;
-        func_020b5124(table);
-        func_020b5148(table, data, fileSize);
+        ClearDataFile(table);
+        LoadDataFileData(table, data, fileSize);
     }
     mScriptTable = table;
     mAnims =
@@ -238,7 +238,7 @@ Unk02048accJ::~Unk02048accJ() {
 EffectColorAnim *StartEffectColorAnim(Unk0206f0a8 *pool, s32 scriptId) {
     EffectColorAnim *anim = pool->mFreeList.mHead;
     if (anim != NULL) {
-        anim->mScript = func_020b4f84(pool->mScriptTable, scriptId);
+        anim->mScript = GetDataFileEntry(pool->mScriptTable, scriptId);
         ResetEffectColorAnim(anim);
         RemoveEffectColorAnim(anim, &pool->mFreeList);
         PushEffectColorAnim(anim, &pool->mUsedList);

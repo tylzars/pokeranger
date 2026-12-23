@@ -12,7 +12,7 @@
 #define BG_FLAG_NO_PALETTE_ALLOC 0x800
 // BG numbers from this one on are on the sub screen
 #define BG_SUB_BASE 4
-struct Unk020b5214B;
+struct HeapBlock;
 struct Unk0201c9c4B;
 struct BgDesc;
 
@@ -24,7 +24,7 @@ struct Bg {
 
     /* 0x04 */ BgDesc *mDesc;
     /* 0x08 */ Unk0201c9c4B *mCharsBlock;
-    /* 0x0c */ Unk020b5214B **mPaletteBlock;
+    /* 0x0c */ HeapBlock **mPaletteBlock;
     /* 0x10 */ void *mScreenMap;
     /* 0x14 */ u16 mFlags;
     /* 0x16 */ u16 mBgNumber;

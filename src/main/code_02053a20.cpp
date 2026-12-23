@@ -110,7 +110,7 @@ void UnkStruct_02053f40::func_02053d2c(Map *a) {
     Vec3 q = w;
     q.y += 0x100000;
     q.z += 0x100000;
-    func_020b49e0(&mUnk_00, &q);
+    SetCameraPosition(&mUnk_00, &q);
     func_02053d2c_inline(&mUnk_00.mUnk_10, &w);
 }
 

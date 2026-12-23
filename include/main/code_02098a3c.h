@@ -21,7 +21,7 @@ MessageWindow *func_02098a8c(Unk020f4754 *a, u8 b);
 void func_02098ab4(Unk020f4754 *a, MessageWindow *b);
 
 struct Unk0209a610B;
-struct Unk020b5214B;
+struct HeapBlock;
 
 typedef void (*Unk020eda40)(s32 a, s32 b, s32 c);
 
@@ -35,7 +35,7 @@ struct Unk020eda80 {
 u32 func_02098ad4(Unk020f4754 *a, u32 b, s32 c);
 void func_02098b48(Unk020f4754 *a);
 void func_02098d1c(Unk020f4754 *a, s32 b, u32 c);
-Unk020b5214B **func_02098d78(Unk020f4754 *a, u32 b);
+HeapBlock **func_02098d78(Unk020f4754 *a, u32 b);
 void *func_02098da8(Unk020f4754 *a, s32 b);
 void func_02098e70(Unk020f4754 *a, MessageWindow *b, s32 c);
 Unk020f4754 *func_02098f18(Unk020f4754 *a);
@@ -174,7 +174,7 @@ public:
     /* 78 */ void *mUnk_78;
     /* 7c */ void *mUnk_7c;
     /* 80 */ Unk0201c9c4B *mUnk_80;
-    /* 84 */ Unk020b5214B **mUnk_84;
+    /* 84 */ HeapBlock **mUnk_84;
     /* 88 */ u16 *mUnk_88;
     /* 8c */ u16 mUnk_8c;
     /* 8e */ u16 mUnk_8e;

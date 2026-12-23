@@ -62,8 +62,8 @@ public:
     /* 17f0 */ Bg mUnk_17f0;
     /* 1818 */ Bg mUnk_1818;
     /* 1840 */ void *mUnk_1840;
-    /* 1844 */ Unk020b5214B **mUnk_1844;
-    /* 1848 */ Unk020b5214B **mUnk_1848;
+    /* 1844 */ HeapBlock **mUnk_1844;
+    /* 1848 */ HeapBlock **mUnk_1848;
     /* 184c */ ModeTitleMsgWindow *mUnk_184c[4];
     /* 185c */ MessageWindow *mUnk_185c;
     /* 1860 */ UnkStruct_0208eebc mUnk_1860;

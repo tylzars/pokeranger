@@ -3,7 +3,7 @@
 
 #pragma thumb on
 
-void FreeRegionBlock(Unk0201c9c4 *allocator, Unk020b5214B **block) {
+void FreeRegionBlock(Unk0201c9c4 *allocator, HeapBlock **block) {
     if (block != NULL) {
         if (*block != NULL) {
             RemoveHeapBlock(*block);

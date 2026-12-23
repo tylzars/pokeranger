@@ -8,7 +8,7 @@
 DataFileCache *gDataFileCache;
 
 u8 *GetDataEntryByIndex(Unk02064694 *file, u32 index) {
-    return func_020b4f84(&file->mFile, index);
+    return GetDataFileEntry(&file->mFile, index);
 }
 
 DataFileCache::DataFileCache() {

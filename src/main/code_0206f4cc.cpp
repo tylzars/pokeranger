@@ -13,7 +13,7 @@ EffectSequence *StartEffectSequence(Unk0206f4cc *pool, u32 scriptId, u8 hitMask,
     i = 0;
     while (i < EFFECT_SEQUENCE_COUNT) {
         if (sequences[i].mScript == NULL) {
-            script = func_020b4f84(pool->mScriptTable, scriptId);
+            script = GetDataFileEntry(pool->mScriptTable, scriptId);
             sequence = &sequences[i];
             sequence->mHitTargetMask = hitMask;
             sequence->mHitStrength = hitStrength;

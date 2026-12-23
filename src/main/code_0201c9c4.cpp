@@ -5,8 +5,8 @@
 #pragma thumb on
 
 Unk0201c9c4B *AllocInRegion(Unk0201c9c4 *allocator, s32 region, u32 size, u32 alignment) {
-    Unk020b5214B *node = allocator->mFreeNodes.mHead;
-    Unk020b5214B *block;
+    HeapBlock *node = allocator->mFreeNodes.mHead;
+    HeapBlock *block;
     u32 start;
     u32 position;
     Unk0201c9c4B *record;
@@ -26,7 +26,7 @@ Unk0201c9c4B *AllocInRegion(Unk0201c9c4 *allocator, s32 region, u32 size, u32 al
         return NULL;
     }
     start = allocator->mRegionStarts[region];
-    position = block->mUnk_00;
+    position = block->mStart;
     if (position < start) {
         if (block != NULL) {
             RemoveHeapBlock(block);

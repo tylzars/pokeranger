@@ -121,30 +121,30 @@ ModeWarning::ModeWarning() {
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x100;
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffffe0ff) | 0x100;
     VBlankIntrWait();
-    func_020b46d8(&f1, "/title/warning_c.dat");
+    InitAndOpenFile(&f1, "/title/warning_c.dat");
     {
-        Unk020af304<u8> g1((func_020b4554(&f1) + 15) & ~15);
-        func_020b44a0(&f1, g1.mUnk_00, 0);
+        Unk020af304<u8> g1((GetFileDataSize(&f1) + 15) & ~15);
+        ReadFileData(&f1, g1.mUnk_00, 0);
         DC_FlushRange(g1.mUnk_00, g1.mUnk_04);
         LoadBG0CharSub(g1.mUnk_00, 0, g1.mUnk_04);
     }
     if ((f1.mStat & 0x10) != 0 ? 1 : 0) {
         FS_CloseFile(&f1);
     }
-    func_020b46d8(&f2, "/title/warning_p.dat");
+    InitAndOpenFile(&f2, "/title/warning_p.dat");
     {
-        Unk020af304<u8> g2((func_020b4554(&f2) + 15) & ~15);
-        func_020b44a0(&f2, g2.mUnk_00, 0);
+        Unk020af304<u8> g2((GetFileDataSize(&f2) + 15) & ~15);
+        ReadFileData(&f2, g2.mUnk_00, 0);
         DC_FlushRange(g2.mUnk_00, g2.mUnk_04);
         GXS_LoadBGPltt(g2.mUnk_00, 0, g2.mUnk_04);
     }
     if ((f2.mStat & 0x10) != 0 ? 1 : 0) {
         FS_CloseFile(&f2);
     }
-    func_020b46d8(&f3, "/title/warning_s.dat");
+    InitAndOpenFile(&f3, "/title/warning_s.dat");
     {
-        Unk020af304<u8> g3((func_020b4554(&f3) + 15) & ~15);
-        func_020b44a0(&f3, g3.mUnk_00, 0);
+        Unk020af304<u8> g3((GetFileDataSize(&f3) + 15) & ~15);
+        ReadFileData(&f3, g3.mUnk_00, 0);
         DC_FlushRange(g3.mUnk_00, g3.mUnk_04);
         LoadBG0ScrSub(g3.mUnk_00, 0, g3.mUnk_04);
     }

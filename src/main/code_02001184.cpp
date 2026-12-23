@@ -38,8 +38,8 @@ void func_020011fc() {
         system = ::new ((void *) ::operator new(0x146ec)) Unk020011fc();
         while (1) {
             G3X_Reset();
-            if (data_020f5004 != NULL) {
-                FreeDelayedVramRefs(data_020f5004);
+            if (gTextureVramMgr != NULL) {
+                FreeDelayedVramRefs(gTextureVramMgr);
             }
             if (func_020014c0(system) != 0) {
                 break;

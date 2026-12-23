@@ -13,7 +13,7 @@ struct Unk02007048D {
 };
 
 struct Unk02007048C {
-    /* 0x00 */ Unk020b60f8B *mUnk_00;
+    /* 0x00 */ TexturePiece *mUnk_00;
     /* 0x04 */ u16 mUnk_04;
 };
 
@@ -32,8 +32,8 @@ struct Billboard : public ZSort {
     virtual void vfunc_0c();
 
     /* 0x030 */ Unk02007048B *mUnk_30;
-    /* 0x034 */ Unk020b60f8B *mUnk_34;
-    /* 0x038 */ Unk020b60f8B *mUnk_38;
+    /* 0x034 */ TexturePiece *mUnk_34;
+    /* 0x038 */ TexturePiece *mUnk_38;
     /* 0x03c */ Unk020b60f8 mUnk_3c;
     /* 0x048 */ s32 mUnk_48;
     /* 0x04c */ Vec3 mUnk_4c;

@@ -9,4 +9,4 @@ struct CompressibleFile {
     /* 0x44 */ u32 mIsCompressed : 1;
 };
 
-u32 func_020b45b8(FSFile *file, const char *path, ...);
+u32 OpenCompressibleFile(FSFile *file, const char *path, ...);

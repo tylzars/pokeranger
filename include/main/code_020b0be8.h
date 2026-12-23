@@ -7,9 +7,9 @@
 
 struct Unk02000b88B;
 struct Unk020b6714;
-class Unk020b5504;
-class Unk020b4734;
-class Unk020b4780;
+class TextureVramMgr;
+class FileSystem;
+class Microphone;
 
 extern "C" {
 u32 OS_GetLockID();
@@ -45,12 +45,12 @@ public:
     virtual void func_02000fe0();
     void func_020b0c68();
 
-    /* 38 */ Unk020b5504 *mUnk_38;
+    /* 38 */ TextureVramMgr *mUnk_38;
     /* 3c */ ControllerStd *mUnk_3c;
-    /* 40 */ Unk020b4734 *mUnk_40;
+    /* 40 */ FileSystem *mUnk_40;
     /* 44 */ Unk020b6714 *mUnk_44;
     /* 48 */ u8 pad_48[0x4];
-    /* 4c */ Unk020b4780 *mUnk_4c;
+    /* 4c */ Microphone *mUnk_4c;
 };
 
 } // namespace HSN

@@ -162,18 +162,18 @@ Unk02101820B *Unk02101820B::func_ov000_02100d68(s32 format, const char *texPath,
     VBlankIntrWait();
     s32 halfBits[8] = {0, 4, 1, 2, 4, 0, 4, 8};
     texSize = (u32) (halfBits[format] * (height * (2 << GetHighestBit(width - 1)))) >> 2;
-    func_020b46d8(&texFile, texPath);
-    texels = func_020b20e8(((func_020b4554(&texFile) >> 2) + 1) << 2);
-    func_020b44a0(&texFile, texels, 0);
-    DC_FlushRange(texels, func_020b4554(&texFile));
+    InitAndOpenFile(&texFile, texPath);
+    texels = func_020b20e8(((GetFileDataSize(&texFile) >> 2) + 1) << 2);
+    ReadFileData(&texFile, texels, 0);
+    DC_FlushRange(texels, GetFileDataSize(&texFile));
     GX_BeginLoadTex();
     GX_LoadTex(texels, gTitleIntro->mUnk_00, texSize);
     GX_EndLoadTex();
     if (plttPath != NULL) {
-        func_020b46d8(&plttFile, plttPath);
-        palette = func_020b20e8(((func_020b4554(&plttFile) >> 2) + 1) << 2);
-        func_020b44a0(&plttFile, palette, 0);
-        DC_FlushRange(palette, func_020b4554(&plttFile));
+        InitAndOpenFile(&plttFile, plttPath);
+        palette = func_020b20e8(((GetFileDataSize(&plttFile) >> 2) + 1) << 2);
+        ReadFileData(&plttFile, palette, 0);
+        DC_FlushRange(palette, GetFileDataSize(&plttFile));
         GX_BeginLoadTexPltt();
         LoadTexPltt(palette, gTitleIntro->mUnk_04, plttSize);
         EndLoadTexPltt();

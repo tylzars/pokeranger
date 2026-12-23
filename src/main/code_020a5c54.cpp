@@ -98,15 +98,15 @@ static inline s32 func_020a5ec8_inline(FSFile *f) {
 }
 
 static inline u32 func_020a5ec8_inline2(FSFile *f, s32 n) {
-    return func_020b4554(f) * n;
+    return GetFileDataSize(f) * n;
 }
 
 WazaSound *InitWazaSound(WazaSound *waza) {
     FSFile file;
     InitFile(&file);
-    func_020b45b8(&file, "snd_waza.sad");
+    OpenCompressibleFile(&file, "snd_waza.sad");
     waza->mBankNos = (u8 *) func_020b20e8(func_020a5ec8_inline2(&file, 1));
-    func_020b44a0(&file, waza->mBankNos, 0);
+    ReadFileData(&file, waza->mBankNos, 0);
     waza->mVolume = 0x7f;
     waza->mUseFullVolume = FALSE;
     gWazaSound = waza;

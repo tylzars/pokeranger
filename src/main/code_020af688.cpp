@@ -113,7 +113,7 @@ Item::Item(Unk02040018R *b, Unk02003260C *c, Unk02003260A *d) : Character((Unk02
         s = 0;
     }
     InitFile(&f);
-    if (func_020b45b8(&f, s) == 0) {
+    if (OpenCompressibleFile(&f, s) == 0) {
         s = "item/test.dat";
     }
     if (func_020b0838_inline(&f) != 0) {

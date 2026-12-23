@@ -238,12 +238,12 @@ static inline s32 func_0201b944_inline(FSFile *f) {
 }
 
 static inline u32 func_0201b944_inline2(FSFile *f, s32 n) {
-    return func_020b4554(f) * n;
+    return GetFileDataSize(f) * n;
 }
 
 Unk0201b174 *func_0201b944(Unk0201b174 *missionData) {
     FSFile f;
-    Unk020b4f84 g;
+    DataFile g;
     u32 size;
     u8 *bytes;
     u32 *maximum;
@@ -262,16 +262,16 @@ Unk0201b174 *func_0201b944(Unk0201b174 *missionData) {
     missionData->mUnk_160 = 0;
     data_020f18b4 = (Unk020f18b4 *) missionData;
     InitFile(&f);
-    if (func_020b45b8(&f, "scenario/scenario_csv.dat") != 0) {
+    if (OpenCompressibleFile(&f, "scenario/scenario_csv.dat") != 0) {
         missionData->mScenarioFile = (u8 *) func_020b20e8(func_0201b944_inline2(&f, 1));
-        func_020b44a0(&f, missionData->mScenarioFile, 0);
-        DC_FlushRange(missionData->mScenarioFile, func_020b4554(&f));
-        size = func_020b4554(&f);
+        ReadFileData(&f, missionData->mScenarioFile, 0);
+        DC_FlushRange(missionData->mScenarioFile, GetFileDataSize(&f));
+        size = GetFileDataSize(&f);
         bytes = missionData->mScenarioFile;
-        func_020b5124(&g);
-        func_020b5148(&g, bytes, size);
-        missionData->mScenarioList = func_020b4fb0(&g, "scenariolist");
-        maximum = (u32 *) func_020b4fb0(&g, "max");
+        ClearDataFile(&g);
+        LoadDataFileData(&g, bytes, size);
+        missionData->mScenarioList = FindDataFileEntry(&g, "scenariolist");
+        maximum = (u32 *) FindDataFileEntry(&g, "max");
         if (maximum != 0) {
             missionData->mMissionMax = *maximum - 0x1000;
         }

@@ -81,15 +81,15 @@ static inline Unk020f4fd0 *func_ov008_020fb0c0_inline2() {
             u = e->mUnk_04;
             r->mCellWidth = e->mUnk_0c;
             r->mGlyphHeight = b;
-            func_020b46d8(&f, u);
-            n = func_020b4554(&f);
+            InitAndOpenFile(&f, u);
+            n = GetFileDataSize(&f);
             r->mGlyphs = (u8 *) func_020b20e8(n);
-            func_020b44a0(&f, r->mGlyphs, 0);
+            ReadFileData(&f, r->mGlyphs, 0);
             DC_FlushRange(r->mGlyphs, n);
-            func_020b45b8(&f, s);
-            n = func_020b4554(&f);
+            OpenCompressibleFile(&f, s);
+            n = GetFileDataSize(&f);
             r->mWidths = (u8 *) func_020b20e8(n);
-            func_020b44a0(&f, r->mWidths, 0);
+            ReadFileData(&f, r->mWidths, 0);
             DC_FlushRange(r->mWidths, n);
             if (func_ov008_020fb0c0_inline(&f) != 0) {
                 FS_CloseFile(&f);
@@ -101,11 +101,11 @@ static inline Unk020f4fd0 *func_ov008_020fb0c0_inline2() {
 }
 
 static inline u32 func_ov008_020fb0c0_inline3(FSFile *f, s32 n) {
-    return func_020b4554(f) * n;
+    return GetFileDataSize(f) * n;
 }
 
 static inline u32 func_ov008_020fb0c0_inline4(FSFile *f, s32 n) {
-    return func_ov008_020fc4fc(func_020b4554(f)) * n;
+    return func_ov008_020fc4fc(GetFileDataSize(f)) * n;
 }
 
 static inline void func_ov008_020fb0c0_inline5(void **a, Unk020fb0c0A b) {
@@ -179,7 +179,7 @@ ModeStaffroll::ModeStaffroll() {
     r7 = (u32 *) func_020b20e8(0x9880);
     Unk020f4fd0 g;
     TextPrinter font;
-    Unk020b4f84 u;
+    DataFile u;
     u32 buf[32];
     FSFile f1;
     FSFile f2;
@@ -244,20 +244,20 @@ ModeStaffroll::ModeStaffroll() {
         o[3].mUnk_06 = a1;
     }
     VBlankIntrWait();
-    func_020b46d8(&f1, "/staffroll/staffroll_frame_t");
+    InitAndOpenFile(&f1, "/staffroll/staffroll_frame_t");
     r7 = (u32 *) func_020b20e8(func_ov008_020fb0c0_inline3(&f1, 1));
-    func_020b44a0(&f1, r7, 0);
-    DC_FlushRange(r7, func_020b4554(&f1));
+    ReadFileData(&f1, r7, 0);
+    DC_FlushRange(r7, GetFileDataSize(&f1));
     GX_BeginLoadTex();
-    GX_LoadTex(r7, 0, func_020b4554(&f1));
+    GX_LoadTex(r7, 0, GetFileDataSize(&f1));
     GX_EndLoadTex();
     func_020b20b0(r7);
-    func_020b46d8(&f2, "/staffroll/staffroll_frame_p");
+    InitAndOpenFile(&f2, "/staffroll/staffroll_frame_p");
     r7 = (u32 *) func_020b20e8(func_ov008_020fb0c0_inline4(&f2, 1));
-    func_020b44a0(&f2, r7, 0);
-    DC_FlushRange(r7, func_020b4554(&f2));
+    ReadFileData(&f2, r7, 0);
+    DC_FlushRange(r7, GetFileDataSize(&f2));
     GX_BeginLoadTexPltt();
-    LoadTexPltt(r7, 0, func_ov008_020fc4fc(func_020b4554(&f2)));
+    LoadTexPltt(r7, 0, func_ov008_020fc4fc(GetFileDataSize(&f2)));
     EndLoadTexPltt();
     func_020b20b0(r7);
     if (func_ov008_020fb0c0_inline(&f2) != 0) {
@@ -266,14 +266,14 @@ ModeStaffroll::ModeStaffroll() {
     if (func_ov008_020fb0c0_inline(&f1) != 0) {
         FS_CloseFile(&f1);
     }
-    func_020b46d8(&f3, "/staffroll/staffroll_name");
+    InitAndOpenFile(&f3, "/staffroll/staffroll_name");
     b3 = func_020b20e8(func_ov008_020fb0c0_inline3(&f3, 1));
-    func_020b44a0(&f3, b3, 0);
-    n = func_020b4554(&f3);
-    func_020b5124(&u);
-    func_020b5148(&u, b3, n);
-    t1 = (u16 **) func_020b4fb0(&u, "table_post");
-    t2 = (u16 **) func_020b4fb0(&u, "table_name");
+    ReadFileData(&f3, b3, 0);
+    n = GetFileDataSize(&f3);
+    ClearDataFile(&u);
+    LoadDataFileData(&u, b3, n);
+    t1 = (u16 **) FindDataFileEntry(&u, "table_post");
+    t2 = (u16 **) FindDataFileEntry(&u, "table_name");
     cnt = 0;
     i = 0;
     while (t1[i] != 0 && *t1[i] != 0) {

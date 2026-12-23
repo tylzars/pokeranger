@@ -14,7 +14,7 @@
 EffectCsvTables *gEffectCsvTables;
 
 static inline void *func_02069824_inline(FSFile *f, s32 n) {
-    return func_020b20e8(func_020b4554(f) * n);
+    return func_020b20e8(GetFileDataSize(f) * n);
 }
 
 static inline BOOL func_02069824_inline2(FSFile *f) {
@@ -28,13 +28,13 @@ EffectCsvTables *LoadEffectCsvTables(EffectCsvTables *tables) {
     gEffectCsvTables = tables;
     InitFile(&csvFile);
     InitFile(&reqFile);
-    func_020b45b8(&csvFile, "ef/effect_csv.dat");
-    func_020b45b8(&reqFile, "ef/effect_req_csv.dat");
+    OpenCompressibleFile(&csvFile, "ef/effect_csv.dat");
+    OpenCompressibleFile(&reqFile, "ef/effect_req_csv.dat");
     tables->mEffectReqCsv = (EffectReqCsvRow *) func_02069824_inline(&reqFile, 1);
-    func_020b44a0(&reqFile, tables->mEffectReqCsv, 0);
+    ReadFileData(&reqFile, tables->mEffectReqCsv, 0);
     DC_FlushRange(tables->mEffectReqCsv, 4);
     tables->mEffectCsv = (EffectCsvRow *) func_02069824_inline(&csvFile, 1);
-    func_020b44a0(&csvFile, tables->mEffectCsv, 0);
+    ReadFileData(&csvFile, tables->mEffectCsv, 0);
     DC_FlushRange(tables->mEffectCsv, 4);
     if (func_02069824_inline2(&reqFile)) {
         FS_CloseFile(&reqFile);

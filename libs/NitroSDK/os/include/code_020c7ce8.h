@@ -20,19 +20,19 @@ typedef struct UnkExContext {
     /* 7c */ u32 mUnk_7c;
 } UnkExContext;
 
-struct Unk020b4998;
+struct ExceptionContext;
 #ifdef __cplusplus
 extern "C" {
 #endif
 
 void InitException(void);
-void SetUserExceptionHandler(void (*a)(struct Unk020b4998 *), s32 b);
+void SetUserExceptionHandler(void (*a)(struct ExceptionContext *), s32 b);
 
 #ifdef __cplusplus
 }
 #endif
 
-extern void (*gUserExceptionHandler)(struct Unk020b4998 *a);
+extern void (*gUserExceptionHandler)(struct ExceptionContext *a);
 extern s32 OSi_UserExceptionHandlerArg;
 extern struct Unk020f6c14 *gDebugExceptionVector;
 extern UnkExContext OSi_ExContext;

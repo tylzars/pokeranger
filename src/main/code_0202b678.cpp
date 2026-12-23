@@ -2,6 +2,6 @@
 
 #pragma thumb off
 
-Unk020b5214B **GetBgPaletteBlock(Bg *background) {
+HeapBlock **GetBgPaletteBlock(Bg *background) {
     return background->mPaletteBlock;
 }

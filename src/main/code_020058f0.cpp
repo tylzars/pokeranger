@@ -18,7 +18,7 @@ static u32 data_020e4210 = 1;
 #pragma thumb on
 
 inline Billboard::Billboard() {
-    func_020b6494(&mUnk_3c);
+    ConstructTextureVram(&mUnk_3c);
     InitPaletteBlend(&mUnk_8c);
     func_02002274(&mUnk_2a0);
     InitBillboard(this);

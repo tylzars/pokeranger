@@ -29,10 +29,10 @@ void FadeInMainScreenEx(void *fade, s32 frames, s32 delay) {
             break;
     }
     func_02020388((s32) fade, 0, 1, frames, delay);
-    if (func_020b63b8(&data_020f191c) != 0) {
-        func_020b6468(&data_020f191c);
+    if (GetVramTextureOffset(&data_020f191c) != 0) {
+        ReleaseTextureVram(&data_020f191c);
     }
-    if (func_020b63b8(&data_020f1934) != 0) {
-        func_020b6468(&data_020f1934);
+    if (GetVramTextureOffset(&data_020f1934) != 0) {
+        ReleaseTextureVram(&data_020f1934);
     }
 }

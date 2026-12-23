@@ -306,7 +306,7 @@ ModeFieldInit::ModeFieldInit() {
     func_020b6714(data_020f5008, 0x57, 1);
     func_020b6618(data_020f5008, 0x52, 2, 0, 5, 8);
     func_020b6714(data_020f5008, 0x58, 2);
-    func_020b5600(data_020f5004, 0x40000, 0x4000);
+    ResetVramHeaps(gTextureVramMgr, 0x40000, 0x4000);
     func_0201ca90(data_020f18bc, 0, 0, 0x8000, 0x10000, 0x10000, 0x20000, 0x20000, 0x40000, 0, 0x8000, 0, 0x8000, 0,
                   0x8000, 0, 0x8000);
     func_0201cff4(data_020f18c0);
@@ -357,7 +357,7 @@ ModeField::~ModeField() {
     func_0201b8c0((Unk0201b174 *) data_020f18b4);
     func_ov002_0210b530();
     RemoveUnusedDataFiles(GetDataFileCache());
-    func_020b55d0(data_020f5004);
+    FreeAllReleasedVramRefs(gTextureVramMgr);
     func_020b1074(1, 0);
     data_020f1908 = 0;
     data_020f1904 = 0;
@@ -764,7 +764,7 @@ FactoryBase *ModeField::func_v118() {
         func_0201b8c0((Unk0201b174 *) data_020f18b4);
         func_ov002_0210b530();
         RemoveUnusedDataFiles(GetDataFileCache());
-        func_020b55d0(data_020f5004);
+        FreeAllReleasedVramRefs(gTextureVramMgr);
         func_ov002_0210b2c0();
         r6 = 0;
         if (r4->mUnk_150c.mUnk_00 != 0) {
@@ -904,7 +904,7 @@ FactoryBase *ModeField::func_v118() {
             func_ov002_0210b530();
             func_02019cf8(data_020f18ac);
             mUnk_b9a8 = func_0201cf80(data_020f18c0, 2, 1);
-            func_020b6674(data_020f5008, 54, (s32) data_ov002_0210c4e0, (**mUnk_b9a8).mUnk_00, 2);
+            func_020b6674(data_020f5008, 54, (s32) data_ov002_0210c4e0, (**mUnk_b9a8).mStart, 2);
             func_020202dc(this, 1);
             if (mUnk_b9b4 == 3) {
                 ShowMessageWithArgs(3, 0x012e0065, 0, 0, 0, 0);
@@ -3662,7 +3662,7 @@ void Unk020fb90c::func_ov002_02106564() {
     func_020476d4(data_020f44bc, mUnk_1c);
     mUnk_1cC = 0;
     RemoveUnusedDataFiles(GetDataFileCache());
-    func_020b55d0(data_020f5004);
+    FreeAllReleasedVramRefs(gTextureVramMgr);
     if (mUnk_1cc == 0) {
         mUnk_1d0 = 0;
         mUnk_1cc = 0;
@@ -5283,7 +5283,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 }
                 StopStream(gStreamSound, 0);
                 RemoveUnusedDataFiles(GetDataFileCache());
-                func_020b55d0(data_020f5004);
+                FreeAllReleasedVramRefs(gTextureVramMgr);
                 if (a->mUnk_1cc == 0) {
                     a->mUnk_1d0 = 0;
                     a->mUnk_1cc = 0;
@@ -10554,8 +10554,8 @@ s32 Unk020fb90c::func_ov002_020fb128() {
 UnkStruct_020fae10::UnkStruct_020fae10(Unk020fae10B *a)
     : Unk020fae10B(*a), mUnk_24(NULL), mUnk_28(NULL), mUnk_2c(NULL), mUnk_30(NULL), mUnk_34(NULL), mUnk_38(NULL) {
     Unk020fae10F t;
-    Unk020b4f84 h;
-    Unk020b4f84 k;
+    DataFile h;
+    DataFile k;
     Vec3 v1;
     Vec3 v2;
     Vec3 v4;
@@ -10582,7 +10582,7 @@ UnkStruct_020fae10::UnkStruct_020fae10(Unk020fae10B *a)
     mUnk_3c.mUnk_38 = 0;
     mUnk_3c.mUnk_3c = 0x2000;
     func_020b1468(&v1, 0, 0, 256);
-    func_020b49e0(&mUnk_3c, &v1);
+    SetCameraPosition(&mUnk_3c, &v1);
     func_020b1468(&v2, 0, 0, -255);
     v3.x = v2.x;
     v3.y = v2.y;
@@ -10594,16 +10594,16 @@ UnkStruct_020fae10::UnkStruct_020fae10(Unk020fae10B *a)
     v5.z = v4.z;
     func_020b144c(&mUnk_3c.mUnk_1c, &v5);
     InitFile(&f);
-    func_020b45b8(&f, (const char *) r4);
-    n = func_020b4554(&f);
+    OpenCompressibleFile(&f, (const char *) r4);
+    n = GetFileDataSize(&f);
     mUnk_34 = (u8 *) func_020b20e8(n);
-    func_020b44a0(&f, mUnk_34, 0);
+    ReadFileData(&f, mUnk_34, 0);
     DC_FlushRange(mUnk_34, n);
     r4 = mUnk_34;
-    func_020b5124(&h);
-    func_020b5148(&h, r4, n);
-    r6 = func_020b4fb0(&h, "enc_charObjDesc");
-    r4 = func_020b4fb0(&h, "enc_bgObjDesc");
+    ClearDataFile(&h);
+    LoadDataFileData(&h, r4, n);
+    r6 = FindDataFileEntry(&h, "enc_charObjDesc");
+    r4 = FindDataFileEntry(&h, "enc_bgObjDesc");
     mUnk_28 = CreateBillboard(data_020f1888, (Unk02007048B *) r4);
     mUnk_28->mUnk_84 |= 1;
     mUnk_28->mUnk_2a0.mUnk_0f |= 1;
@@ -10626,15 +10626,15 @@ UnkStruct_020fae10::UnkStruct_020fae10(Unk020fae10B *a)
         FS_CloseFile(&f);
     }
     InitFile(&g);
-    func_020b45b8(&g, r7);
-    n = func_020b4554(&g);
+    OpenCompressibleFile(&g, r7);
+    n = GetFileDataSize(&g);
     mUnk_38 = (u8 *) func_020b20e8(n);
-    func_020b44a0(&g, mUnk_38, 0);
+    ReadFileData(&g, mUnk_38, 0);
     DC_FlushRange(mUnk_38, n);
     r4 = mUnk_38;
-    func_020b5124(&k);
-    func_020b5148(&k, r4, n);
-    mUnk_30 = CreateBillboard(data_020f1888, (Unk02007048B *) func_020b4fb0(&k, data_ov002_0210c550));
+    ClearDataFile(&k);
+    LoadDataFileData(&k, r4, n);
+    mUnk_30 = CreateBillboard(data_020f1888, (Unk02007048B *) FindDataFileEntry(&k, data_ov002_0210c550));
     mUnk_30->mUnk_84 |= 1;
     mUnk_30->mUnk_2a0.mUnk_0f |= 1;
     mUnk_30->mUnk_4c.x = 0x1800;

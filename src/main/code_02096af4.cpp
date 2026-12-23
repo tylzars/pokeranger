@@ -297,15 +297,15 @@ FontData *func_02097440(FontData **a, s32 b) {
             u32 n;
             r->mCellWidth = e->mUnk_0c;
             r->mGlyphHeight = d;
-            func_020b46d8(&f, u);
-            n = func_020b4554(&f);
+            InitAndOpenFile(&f, u);
+            n = GetFileDataSize(&f);
             r->mGlyphs = (u8 *) func_020b20e8(n);
-            func_020b44a0(&f, r->mGlyphs, 0);
+            ReadFileData(&f, r->mGlyphs, 0);
             DC_FlushRange(r->mGlyphs, n);
-            func_020b45b8(&f, s);
-            n = func_020b4554(&f);
+            OpenCompressibleFile(&f, s);
+            n = GetFileDataSize(&f);
             r->mWidths = (u8 *) func_020b20e8(n);
-            func_020b44a0(&f, r->mWidths, 0);
+            ReadFileData(&f, r->mWidths, 0);
             DC_FlushRange(r->mWidths, n);
             if (func_02097160_inline(&f) != 0) {
                 FS_CloseFile(&f);
@@ -366,8 +366,8 @@ void func_02097160(UnkStruct_02096d18 *a, s32 b) {
             "window/msgwin9_cg.dat",
             "window/msgwin10_cg.dat",
         };
-        func_020b46d8(&f1, p[b]);
-        func_020b44a0(&f1, a->mUnk_f9c, 0x120);
+        InitAndOpenFile(&f1, p[b]);
+        ReadFileData(&f1, a->mUnk_f9c, 0x120);
         if (func_02097160_inline(&f1) != 0) {
             FS_CloseFile(&f1);
         }
@@ -392,11 +392,11 @@ void func_02097160(UnkStruct_02096d18 *a, s32 b) {
         s32 r[16] = {
             0, 0, 1, 2, 3, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         };
-        func_020b46d8(&f2, q[b]);
-        func_020b447c(&f2, r[b] << 5);
-        func_020b44a0(&f2, a->mUnk_10c8, 0x20);
-        func_020b45b8(&f2, "window/msgmoji_cl.dat");
-        func_020b44a0(&f2, a->mUnk_10c8, 0);
+        InitAndOpenFile(&f2, q[b]);
+        SeekFileFromStart(&f2, r[b] << 5);
+        ReadFileData(&f2, a->mUnk_10c8, 0x20);
+        OpenCompressibleFile(&f2, "window/msgmoji_cl.dat");
+        ReadFileData(&f2, a->mUnk_10c8, 0);
         if (func_02097160_inline(&f2) != 0) {
             FS_CloseFile(&f2);
         }
@@ -421,11 +421,11 @@ void func_02097160(UnkStruct_02096d18 *a, s32 b) {
         s32 t[16] = {
             0, 0, 1, 2, 3, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         };
-        func_020b46d8(&f3, s[b]);
-        func_020b447c(&f3, t[b] << 5);
-        func_020b44a0(&f3, a->mUnk_10e8, 0x20);
-        func_020b45b8(&f3, "window/msgmoji_b_cl.dat");
-        func_020b44a0(&f3, a->mUnk_10e8, 0);
+        InitAndOpenFile(&f3, s[b]);
+        SeekFileFromStart(&f3, t[b] << 5);
+        ReadFileData(&f3, a->mUnk_10e8, 0x20);
+        OpenCompressibleFile(&f3, "window/msgmoji_b_cl.dat");
+        ReadFileData(&f3, a->mUnk_10e8, 0);
         if (func_02097160_inline(&f3) != 0) {
             FS_CloseFile(&f3);
         }

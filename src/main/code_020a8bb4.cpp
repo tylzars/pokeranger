@@ -37,7 +37,7 @@ Unk020f4fbc *gTrialData;
 static char data_020ef204[] = "demo/arrow.dat";
 
 static inline u32 func_020a92d8_inline(FSFile *f, s32 n) {
-    return func_020b4554(f) * n;
+    return GetFileDataSize(f) * n;
 }
 
 static inline s32 func_020a92d8_inline2(FSFile *f) {
@@ -54,7 +54,7 @@ inline DemoArrow::DemoArrow(char *a) : EffectBase(a) {
 }
 
 Unk020f4fbc *func_020a92d8(Unk020f4fbc *a) {
-    Unk020b4f84 c;
+    DataFile c;
     FSFile f;
     u8 *r;
     s32 i;
@@ -62,18 +62,18 @@ Unk020f4fbc *func_020a92d8(Unk020f4fbc *a) {
     s32 k;
     u8 *m;
     gTrialData = a;
-    func_020b46d8(&f, "trial/trial_csv.dat");
+    InitAndOpenFile(&f, "trial/trial_csv.dat");
     a->mUnk_08 = func_020b20e8(func_020a92d8_inline(&f, 1));
-    func_020b44a0(&f, a->mUnk_08, 0);
-    DC_FlushRange(a->mUnk_08, func_020b4554(&f));
-    k = func_020b4554(&f);
+    ReadFileData(&f, a->mUnk_08, 0);
+    DC_FlushRange(a->mUnk_08, GetFileDataSize(&f));
+    k = GetFileDataSize(&f);
     m = (u8 *) a->mUnk_08;
-    func_020b5124(&c);
-    func_020b5148(&c, m, k);
-    a->mUnk_0c = (Unk020f4fbcB *) func_020b4fb0(&c, "table");
-    r = func_020b4fb0(&c, "group");
-    a->mUnk_00 = *(s32 *) func_020b4fb0(&c, "trial_max");
-    a->mUnk_04 = *(s32 *) func_020b4fb0(&c, "trial_group_max");
+    ClearDataFile(&c);
+    LoadDataFileData(&c, m, k);
+    a->mUnk_0c = (Unk020f4fbcB *) FindDataFileEntry(&c, "table");
+    r = FindDataFileEntry(&c, "group");
+    a->mUnk_00 = *(s32 *) FindDataFileEntry(&c, "trial_max");
+    a->mUnk_04 = *(s32 *) FindDataFileEntry(&c, "trial_group_max");
     a->mUnk_10 = (Unk020f4fbcE *) func_020b20e8(a->mUnk_00 << 3);
     for (i = 0; i < a->mUnk_00; i++) {
         TrialCommand *q;

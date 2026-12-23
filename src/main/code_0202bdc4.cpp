@@ -124,7 +124,7 @@ void QueueBgScreenRect(Bg *background, u32 bgNumber, s32 tileX, s32 tileY, u16 *
             rowMap = (u16 *) GetBgScreenRow((Unk0202b990 *) background, i);
         }
         for (j = 0; j < width; j++) {
-            paletteOffset = (*background->mPaletteBlock)->mUnk_00;
+            paletteOffset = (*background->mPaletteBlock)->mStart;
             rowMap[j] = MakeScreenEntry(entries[k], paletteOffset >> 5, func_0201cf50(background->mCharsBlock) >> 5);
             k++;
         }

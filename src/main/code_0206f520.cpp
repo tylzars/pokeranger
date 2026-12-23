@@ -15,7 +15,7 @@
 Unk0206f4cc *gEffectSequencePool;
 
 static inline u32 GetEffectSeqFileBytes(FSFile *file, s32 count) {
-    return func_020b4554(file) * count;
+    return GetFileDataSize(file) * count;
 }
 
 static inline s32 IsEffectSeqFileOpen(FSFile *file) {
@@ -24,18 +24,18 @@ static inline s32 IsEffectSeqFileOpen(FSFile *file) {
 
 Unk02048accF::Unk02048accF() {
     FSFile file;
-    Unk020b4f84 *table;
+    DataFile *table;
     mScriptFile = NULL;
     gEffectSequencePool = this;
-    func_020b46d8(&file, "ef/effect_sequence_csv.dat");
+    InitAndOpenFile(&file, "ef/effect_sequence_csv.dat");
     mScriptFile = func_020b20e8(GetEffectSeqFileBytes(&file, 1));
-    func_020b44a0(&file, mScriptFile, 0);
-    table = (Unk020b4f84 *) ::operator new(60);
+    ReadFileData(&file, mScriptFile, 0);
+    table = (DataFile *) ::operator new(60);
     if (table != NULL) {
-        u32 fileSize = func_020b4554(&file);
+        u32 fileSize = GetFileDataSize(&file);
         void *data = mScriptFile;
-        func_020b5124(table);
-        func_020b5148(table, data, fileSize);
+        ClearDataFile(table);
+        LoadDataFileData(table, data, fileSize);
     }
     mScriptTable = table;
     if (IsEffectSeqFileOpen(&file)) {

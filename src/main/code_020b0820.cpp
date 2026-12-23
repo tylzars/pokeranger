@@ -16,28 +16,28 @@ static inline s32 func_020b0838_inline(FSFile *f) {
 }
 
 static inline u32 func_020b0838_inline2(FSFile *f, s32 n) {
-    return func_020b4554(f) * n;
+    return GetFileDataSize(f) * n;
 }
 
 Unk020f4fc8 *func_020b0838(Unk020f4fc8 *a) {
-    Unk020b4f84 u;
+    DataFile u;
     FSFile f;
     s32 i;
     s32 n;
     u8 *p;
     a->mUnk_10 = 0;
     data_020f4fc8 = a;
-    func_020b46d8(&f, "item/item_csv.dat");
+    InitAndOpenFile(&f, "item/item_csv.dat");
     a->mUnk_08 = func_020b20e8(func_020b0838_inline2(&f, 1));
-    func_020b44a0(&f, a->mUnk_08, 0);
-    DC_FlushRange(a->mUnk_08, func_020b4554(&f));
-    n = func_020b4554(&f);
+    ReadFileData(&f, a->mUnk_08, 0);
+    DC_FlushRange(a->mUnk_08, GetFileDataSize(&f));
+    n = GetFileDataSize(&f);
     p = (u8 *) a->mUnk_08;
-    func_020b5124(&u);
-    func_020b5148(&u, p, n);
-    a->mUnk_0c = (Unk020f4fc8C *) func_020b4fb0(&u, "itemflag");
-    a->mUnk_10 = (Unk020f4fc8B *) func_020b4fb0(&u, "param");
-    a->mUnk_00 = *(s32 *) func_020b4fb0(&u, "max");
+    ClearDataFile(&u);
+    LoadDataFileData(&u, p, n);
+    a->mUnk_0c = (Unk020f4fc8C *) FindDataFileEntry(&u, "itemflag");
+    a->mUnk_10 = (Unk020f4fc8B *) FindDataFileEntry(&u, "param");
+    a->mUnk_00 = *(s32 *) FindDataFileEntry(&u, "max");
     a->mUnk_04 = 0;
     for (i = 1; i < a->mUnk_00; i++) {
         if (a->mUnk_10[i].mUnk_13 != 0) {

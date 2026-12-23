@@ -8,18 +8,18 @@
 #pragma thumb off
 #pragma optimize_for_size off
 
-void func_020b60f8(Unk020b6494 *handle, Unk020b5504B *ref, s32 format, const void *texels, u32 size,
-                   Unk020b60f8B *pieces, s32 indexSize) {
-    u32 address = ref->mUnk_04->mUnk_00;
-    if (!(handle->mUnk_00 & 0x10)) {
+void UploadOrQueueTexture(TextureVram *handle, VramRef *ref, s32 format, const void *texels, u32 size,
+                          TexturePiece *pieces, s32 indexSize) {
+    u32 address = ref->mBlock->mStart;
+    if (!(handle->mFlags & 0x10)) {
         func_020b6750(data_020f5008, 0x84);
         if (format == TEXTURE_FORMAT_TWO_PART) {
             func_020b6674(data_020f5008, 0x85, (s32) texels, address, size);
             func_020b6674(data_020f5008, 0x85, (s32) pieces, (address >> 1) + 0x20000, indexSize);
         } else if (pieces != NULL) {
             do {
-                func_020b6674(data_020f5008, 0x85, (s32) pieces->mUnk_00, address + pieces->mUnk_06, pieces->mUnk_04);
-                if (pieces->mUnk_04 + pieces->mUnk_06 >= size) {
+                func_020b6674(data_020f5008, 0x85, (s32) pieces->mData, address + pieces->mOffset, pieces->mSize);
+                if (pieces->mSize + pieces->mOffset >= size) {
                     break;
                 }
                 pieces++;
@@ -36,8 +36,8 @@ void func_020b60f8(Unk020b6494 *handle, Unk020b5504B *ref, s32 format, const voi
             GX_LoadTex(pieces, (address >> 1) + 0x20000, indexSize);
         } else if (pieces != NULL) {
             do {
-                GX_LoadTex(pieces->mUnk_00, address + pieces->mUnk_06, pieces->mUnk_04);
-                if (pieces->mUnk_04 + pieces->mUnk_06 >= size) {
+                GX_LoadTex(pieces->mData, address + pieces->mOffset, pieces->mSize);
+                if (pieces->mSize + pieces->mOffset >= size) {
                     break;
                 }
                 pieces++;
@@ -46,6 +46,6 @@ void func_020b60f8(Unk020b6494 *handle, Unk020b5504B *ref, s32 format, const voi
             GX_LoadTex(texels, address, size);
         }
         GX_EndLoadTex();
-        handle->mUnk_00 |= 4;
+        handle->mFlags |= 4;
     }
 }

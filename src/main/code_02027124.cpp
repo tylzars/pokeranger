@@ -77,7 +77,7 @@ static inline void func_02027860_inline2(Vec3 *a, Vec3 *b) {
 inline Anchor::Anchor() : EffectBase((const void *) 0x898, 0) {
     Vec3 v0;
     Unk02027124B *p;
-    func_020b62ac(GetBillboardTexture(this), 0x2800, 0x200);
+    AllocTextureVram(GetBillboardTexture(this), 0x2800, 0x200);
     func_020669d8(this, 0x15);
     func_020669d0(this, 0x1e);
     func_02027860_inline(this);
@@ -94,7 +94,7 @@ inline Anchor::Anchor() : EffectBase((const void *) 0x898, 0) {
 
 inline LineFlash::LineFlash() : EffectBase("flash.dat") {
     Vec3 v1;
-    GetBillboardTexture(this)->mUnk_00 |= 0x20;
+    GetBillboardTexture(this)->mFlags |= 0x20;
     func_020669d8(this, 0x15);
     func_020669d0(this, 0x1e);
     mUnk_2b8 = func_02066a98(this, "standObjDesc");
@@ -112,7 +112,7 @@ CaptureLine::CaptureLine()
       mUnk_dd50(-100, -100, 0), mUnk_dd5c(0) {
     Vec3 v2;
     Vec3 v3;
-    Unk020b4f84 u;
+    DataFile u;
     FSFile f;
     s32 i;
     mUnk_e1c8 = 0;
@@ -141,24 +141,24 @@ CaptureLine::CaptureLine()
     mUnk_0004.mUnk_38 = data_020dd754[2];
     mUnk_0004.mUnk_3c = data_020dd754[3];
     func_020b1468(&v2, 0, 0, 0x1000);
-    func_020b49e0(&mUnk_0004, &v2);
+    SetCameraPosition(&mUnk_0004, &v2);
     func_020b1468(&v3, 0, 0, 0);
     func_02027860_inline2(&mUnk_0004.mUnk_10, &v3);
-    func_020b46d8(&f, "line.dat");
-    mUnk_48 = func_020b20e8(((func_020b4554(&f) >> 2) + 1) << 2);
-    func_020b44a0(&f, mUnk_48, 0);
-    DC_FlushRange(mUnk_48, func_020b4554(&f));
-    func_020b5124(&u);
-    func_020b5148(&u, mUnk_48, func_020b4554(&f));
+    InitAndOpenFile(&f, "line.dat");
+    mUnk_48 = func_020b20e8(((GetFileDataSize(&f) >> 2) + 1) << 2);
+    ReadFileData(&f, mUnk_48, 0);
+    DC_FlushRange(mUnk_48, GetFileDataSize(&f));
+    ClearDataFile(&u);
+    LoadDataFileData(&u, mUnk_48, GetFileDataSize(&f));
     for (i = 0; i < 18; i++) {
-        mUnk_004c[i] = data_020e62dc[i] ? (u32) func_020b4fb0(&u, data_020e62dc[i]) : 0;
+        mUnk_004c[i] = data_020e62dc[i] ? (u32) FindDataFileEntry(&u, data_020e62dc[i]) : 0;
     }
     for (i = 0; i < 18; i++) {
         if (mUnk_004c[i]) {
             func_020b5f7c(&mUnk_0094[i], ((Unk02007048B *) mUnk_004c[i])->mUnk_0c->mUnk_00,
                           ((Unk02007048B *) mUnk_004c[i])->mUnk_0c->mUnk_04);
-            func_020b5fcc(&mUnk_0094[i], 3, ((Unk02007048B *) mUnk_004c[i])->mUnk_08->mUnk_00->mUnk_00,
-                          ((Unk02007048B *) mUnk_004c[i])->mUnk_08->mUnk_00->mUnk_04, 0, 0);
+            func_020b5fcc(&mUnk_0094[i], 3, ((Unk02007048B *) mUnk_004c[i])->mUnk_08->mUnk_00->mData,
+                          ((Unk02007048B *) mUnk_004c[i])->mUnk_08->mUnk_00->mSize, 0, 0);
         }
     }
     func_020b5f7c(&mUnk_0094[18], data_020dd764, 0x20);
@@ -205,8 +205,8 @@ CaptureLine::~CaptureLine() {
 }
 
 inline Billboard::~Billboard() {
-    func_020b6480(&mUnk_8c);
-    func_020b6480(&mUnk_3c);
+    DestructTextureVram(&mUnk_8c);
+    DestructTextureVram(&mUnk_3c);
 }
 inline CaptureEffect::~CaptureEffect() {}
 

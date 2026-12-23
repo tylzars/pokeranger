@@ -8,7 +8,7 @@ struct Unk0206f0a8 {
     /* 00 */ EffectColorAnim *mAnims;
     /* 04 */ EffectColorAnimList mUsedList;
     /* 08 */ EffectColorAnimList mFreeList;
-    /* 0c */ Unk020b4f84 *mScriptTable;
+    /* 0c */ DataFile *mScriptTable;
     /* 10 */ void *mScriptFile;
 };
 

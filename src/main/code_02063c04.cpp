@@ -92,15 +92,15 @@ inline HSN::HeapExpBase::~HeapExpBase() {}
 inline HSN::HeapExp::~HeapExp() {}
 
 inline Billboard::Billboard() {
-    func_020b6494(&mUnk_3c);
+    ConstructTextureVram(&mUnk_3c);
     InitPaletteBlend(&mUnk_8c);
     func_02002274(&mUnk_2a0);
     InitBillboard(this);
 }
 
 inline Billboard::~Billboard() {
-    func_020b6480(&mUnk_8c);
-    func_020b6480(&mUnk_3c);
+    DestructTextureVram(&mUnk_8c);
+    DestructTextureVram(&mUnk_3c);
 }
 
 static inline s32 func_02063c70_inline(FSFile *f) {
@@ -136,7 +136,7 @@ UnkStruct_02063c04::UnkStruct_02063c04(s32 a)
     mUnk_56c.mUnk_34 = l.y;
     mUnk_56c.mUnk_38 = l.z;
     mUnk_56c.mUnk_3c = l.wComponent;
-    func_020b49e0(&mUnk_56c, &t1);
+    SetCameraPosition(&mUnk_56c, &t1);
     u.x = t2.x;
     u.y = t2.y;
     u.z = t2.z;
@@ -145,8 +145,8 @@ UnkStruct_02063c04::UnkStruct_02063c04(s32 a)
     SetBillboardPosition(&mUnk_00c, &t3);
     func_020b1468(&t4, 0, 0, 0x800);
     SetBillboardPosition(&mUnk_2bc, &t4);
-    GetBillboardTexture(&mUnk_00c)->mUnk_00 |= 0x20;
-    GetBillboardTexture(&mUnk_2bc)->mUnk_00 |= 0x20;
+    GetBillboardTexture(&mUnk_00c)->mFlags |= 0x20;
+    GetBillboardTexture(&mUnk_2bc)->mFlags |= TEXTURE_VRAM_LARGE_PALETTE;
     func_02063c64(a);
 }
 
@@ -168,8 +168,8 @@ void UnkStruct_02063c04::func_020641a4() {
 }
 
 void UnkStruct_02063c04::func_02064184() {
-    func_020b6468(GetBillboardTexture(&mUnk_00c));
-    func_020b6468(GetBillboardTexture(&mUnk_2bc));
+    ReleaseTextureVram(GetBillboardTexture(&mUnk_00c));
+    ReleaseTextureVram(GetBillboardTexture(&mUnk_2bc));
 }
 
 s32 UnkStruct_02063c04::func_02064164() {
@@ -265,21 +265,21 @@ void UnkStruct_02063c04::func_02063c70(s32 a, s32 b) {
     } else if (a < 39) {
         if (mUnk_5d4 == 0 || func_020d580c(data_020dde0c[mUnk_5d4].mUnk_00, data_020dde0c[a].mUnk_00) != 0) {
             func_020641a4();
-            func_020b46d8(&f, data_020dde0c[a].mUnk_00);
-            mUnk_008 = func_020b4554(&f);
+            InitAndOpenFile(&f, data_020dde0c[a].mUnk_00);
+            mUnk_008 = GetFileDataSize(&f);
             {
                 UnkStruct_020ad118 g;
                 mUnk_004 = func_020b20e8(mUnk_008);
-                func_020b44a0(&f, mUnk_004, 0);
+                ReadFileData(&f, mUnk_004, 0);
                 DC_FlushRange(mUnk_004, mUnk_008);
-                Unk020b4f84 *p = (Unk020b4f84 *) ::operator new(0x3c);
+                DataFile *p = (DataFile *) ::operator new(0x3c);
                 if (p != 0) {
                     void *q;
                     u32 n;
                     n = mUnk_008;
                     q = mUnk_004;
-                    func_020b5124(p);
-                    func_020b5148(p, q, n);
+                    ClearDataFile(p);
+                    LoadDataFileData(p, q, n);
                 }
                 mUnk_000 = p;
             }
@@ -290,7 +290,7 @@ void UnkStruct_02063c04::func_02063c70(s32 a, s32 b) {
         }
         func_020d59ac(s, data_020dde0c[a].mUnk_04);
         func_020d5918(s, "ObjDesc");
-        v = (Unk02007048B *) func_020b4fb0(mUnk_000, s);
+        v = (Unk02007048B *) FindDataFileEntry(mUnk_000, s);
         SetBillboardDataAndRestart(&mUnk_00c, v);
         func_020b1468(&t, 0, data_020dde0c[a].mUnk_15 << 9, 0x800);
         mUnk_5c0.x = t.x;

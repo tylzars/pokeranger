@@ -4,222 +4,222 @@
 
 #pragma thumb off
 
-Unk020b5504B *func_020b5958(Unk020b5504 *manager, u32 size) {
-    Unk020b5214B *node = manager->mUnk_2814.mHead;
-    Unk020b5214B *block;
-    Unk020b5504B *ref;
+VramRef *AllocTextureRefFromStart(TextureVramMgr *manager, u32 size) {
+    HeapBlock *node = manager->mFreeNodeHeap.mHead;
+    HeapBlock *block;
+    VramRef *ref;
 
     if (node == NULL) {
         return NULL;
     }
     RemoveHeapBlock(node);
-    block = AllocHeapBlockFromStart(&manager->mUnk_2824, node, size, 16);
+    block = AllocHeapBlockFromStart(&manager->mTextureHeap, node, size, 16);
     if (block == NULL) {
-        AllocHeapBlockFromStart(&manager->mUnk_2814, node, 1, 1);
+        AllocHeapBlockFromStart(&manager->mFreeNodeHeap, node, 1, 1);
         return NULL;
     }
-    ref = manager->mUnk_0008;
-    manager->mUnk_0008 = ref->mUnk_0c;
-    if (manager->mUnk_0008 != NULL) {
-        manager->mUnk_0008->mUnk_08 = NULL;
+    ref = manager->mFreeRefs;
+    manager->mFreeRefs = ref->mNext;
+    if (manager->mFreeRefs != NULL) {
+        manager->mFreeRefs->mPrev = NULL;
     }
     InitVramRef(ref, block);
-    ref->mUnk_0c = manager->mUnk_0000;
-    if (manager->mUnk_0000 != NULL) {
-        manager->mUnk_0000->mUnk_08 = ref;
+    ref->mNext = manager->mTextureRefs;
+    if (manager->mTextureRefs != NULL) {
+        manager->mTextureRefs->mPrev = ref;
     }
-    ref->mUnk_08 = NULL;
-    manager->mUnk_0000 = ref;
+    ref->mPrev = NULL;
+    manager->mTextureRefs = ref;
     return ref;
 }
 
-Unk020b5504B *func_020b589c(Unk020b5504 *manager, u32 size) {
-    Unk020b5214B *node = manager->mUnk_2814.mHead;
-    Unk020b5214B *block;
-    Unk020b5504B *ref;
+VramRef *AllocTextureRefFromEnd(TextureVramMgr *manager, u32 size) {
+    HeapBlock *node = manager->mFreeNodeHeap.mHead;
+    HeapBlock *block;
+    VramRef *ref;
 
     if (node == NULL) {
         return NULL;
     }
     RemoveHeapBlock(node);
-    block = AllocHeapBlockFromEnd(&manager->mUnk_2824, node, size, 16);
+    block = AllocHeapBlockFromEnd(&manager->mTextureHeap, node, size, 16);
     if (block == NULL) {
-        AllocHeapBlockFromStart(&manager->mUnk_2814, node, 1, 1);
+        AllocHeapBlockFromStart(&manager->mFreeNodeHeap, node, 1, 1);
         return NULL;
     }
-    ref = manager->mUnk_0008;
-    manager->mUnk_0008 = ref->mUnk_0c;
-    if (manager->mUnk_0008 != NULL) {
-        manager->mUnk_0008->mUnk_08 = NULL;
+    ref = manager->mFreeRefs;
+    manager->mFreeRefs = ref->mNext;
+    if (manager->mFreeRefs != NULL) {
+        manager->mFreeRefs->mPrev = NULL;
     }
     InitVramRef(ref, block);
-    ref->mUnk_0c = manager->mUnk_0000;
-    if (manager->mUnk_0000 != NULL) {
-        manager->mUnk_0000->mUnk_08 = ref;
+    ref->mNext = manager->mTextureRefs;
+    if (manager->mTextureRefs != NULL) {
+        manager->mTextureRefs->mPrev = ref;
     }
-    ref->mUnk_08 = NULL;
-    manager->mUnk_0000 = ref;
-    return ref;
-}
-#pragma thumb on
-
-#pragma thumb off
-
-void ReleaseTextureRef(Unk020b5504 *manager, Unk020b5504B *ref) {
-    Unk020b5504B *neighbor = ref->mUnk_0c;
-    if (neighbor != NULL) {
-        neighbor->mUnk_08 = ref->mUnk_08;
-    }
-    neighbor = ref->mUnk_08;
-    if (neighbor != NULL) {
-        neighbor->mUnk_0c = ref->mUnk_0c;
-    }
-    if (manager->mUnk_0000 == ref) {
-        manager->mUnk_0000 = ref->mUnk_0c;
-    }
-    ref->mUnk_0c = manager->mUnk_000c;
-    if (ref->mUnk_0c != NULL) {
-        ref->mUnk_0c->mUnk_08 = ref;
-    }
-    ref->mUnk_08 = NULL;
-    manager->mUnk_000c = ref;
-}
-#pragma thumb on
-
-#pragma thumb off
-
-Unk020b5504B *func_020b578c(Unk020b5504 *manager, u32 size) {
-    Unk020b5214B *node = manager->mUnk_2814.mHead;
-    Unk020b5214B *block;
-    Unk020b5504B *ref;
-
-    if (node == NULL) {
-        return NULL;
-    }
-    RemoveHeapBlock(node);
-    block = AllocHeapBlockFromStart(&manager->mUnk_2834, node, size, 16);
-    if (block == NULL) {
-        AllocHeapBlockFromStart(&manager->mUnk_2814, node, 1, 1);
-        return NULL;
-    }
-    ref = manager->mUnk_0008;
-    manager->mUnk_0008 = ref->mUnk_0c;
-    if (manager->mUnk_0008 != NULL) {
-        manager->mUnk_0008->mUnk_08 = NULL;
-    }
-    InitVramRef(ref, block);
-    ref->mUnk_0c = manager->mUnk_0004;
-    if (manager->mUnk_0004 != NULL) {
-        manager->mUnk_0004->mUnk_08 = ref;
-    }
-    ref->mUnk_08 = NULL;
-    manager->mUnk_0004 = ref;
-    return ref;
-}
-
-Unk020b5504B *func_020b56d0(Unk020b5504 *manager, u32 size) {
-    Unk020b5214B *node = manager->mUnk_2814.mHead;
-    Unk020b5214B *block;
-    Unk020b5504B *ref;
-
-    if (node == NULL) {
-        return NULL;
-    }
-    RemoveHeapBlock(node);
-    block = AllocHeapBlockFromEnd(&manager->mUnk_2834, node, size, 16);
-    if (block == NULL) {
-        AllocHeapBlockFromStart(&manager->mUnk_2814, node, 1, 1);
-        return NULL;
-    }
-    ref = manager->mUnk_0008;
-    manager->mUnk_0008 = ref->mUnk_0c;
-    if (manager->mUnk_0008 != NULL) {
-        manager->mUnk_0008->mUnk_08 = NULL;
-    }
-    InitVramRef(ref, block);
-    ref->mUnk_0c = manager->mUnk_0004;
-    if (manager->mUnk_0004 != NULL) {
-        manager->mUnk_0004->mUnk_08 = ref;
-    }
-    ref->mUnk_08 = NULL;
-    manager->mUnk_0004 = ref;
+    ref->mPrev = NULL;
+    manager->mTextureRefs = ref;
     return ref;
 }
 #pragma thumb on
 
 #pragma thumb off
 
-void ReleasePaletteRef(Unk020b5504 *manager, Unk020b5504B *ref) {
-    Unk020b5504B *neighbor = ref->mUnk_0c;
+void ReleaseTextureRef(TextureVramMgr *manager, VramRef *ref) {
+    VramRef *neighbor = ref->mNext;
     if (neighbor != NULL) {
-        neighbor->mUnk_08 = ref->mUnk_08;
+        neighbor->mPrev = ref->mPrev;
     }
-    neighbor = ref->mUnk_08;
+    neighbor = ref->mPrev;
     if (neighbor != NULL) {
-        neighbor->mUnk_0c = ref->mUnk_0c;
+        neighbor->mNext = ref->mNext;
     }
-    if (manager->mUnk_0004 == ref) {
-        manager->mUnk_0004 = ref->mUnk_0c;
+    if (manager->mTextureRefs == ref) {
+        manager->mTextureRefs = ref->mNext;
     }
-    ref->mUnk_0c = manager->mUnk_000c;
-    if (ref->mUnk_0c != NULL) {
-        ref->mUnk_0c->mUnk_08 = ref;
+    ref->mNext = manager->mReleasedRefs;
+    if (ref->mNext != NULL) {
+        ref->mNext->mPrev = ref;
     }
-    ref->mUnk_08 = NULL;
-    manager->mUnk_000c = ref;
+    ref->mPrev = NULL;
+    manager->mReleasedRefs = ref;
 }
 #pragma thumb on
 
 #pragma thumb off
 
-void func_020b5600(Unk020b5504 *manager, u32 textureSize, u32 paletteSize) {
-    func_020b55d0(manager);
-    if (manager->mUnk_2824.mHead != NULL) {
-        NopBlockHeap(&manager->mUnk_2824);
+VramRef *AllocPaletteRefFromStart(TextureVramMgr *manager, u32 size) {
+    HeapBlock *node = manager->mFreeNodeHeap.mHead;
+    HeapBlock *block;
+    VramRef *ref;
+
+    if (node == NULL) {
+        return NULL;
     }
-    manager->mUnk_2824.mStart = 16;
-    manager->mUnk_2824.mEnd = textureSize;
-    if (manager->mUnk_2834.mHead != NULL) {
-        NopBlockHeap(&manager->mUnk_2834);
+    RemoveHeapBlock(node);
+    block = AllocHeapBlockFromStart(&manager->mPaletteHeap, node, size, 16);
+    if (block == NULL) {
+        AllocHeapBlockFromStart(&manager->mFreeNodeHeap, node, 1, 1);
+        return NULL;
     }
-    manager->mUnk_2834.mStart = 16;
-    manager->mUnk_2834.mEnd = paletteSize;
+    ref = manager->mFreeRefs;
+    manager->mFreeRefs = ref->mNext;
+    if (manager->mFreeRefs != NULL) {
+        manager->mFreeRefs->mPrev = NULL;
+    }
+    InitVramRef(ref, block);
+    ref->mNext = manager->mPaletteRefs;
+    if (manager->mPaletteRefs != NULL) {
+        manager->mPaletteRefs->mPrev = ref;
+    }
+    ref->mPrev = NULL;
+    manager->mPaletteRefs = ref;
+    return ref;
+}
+
+VramRef *AllocPaletteRefFromEnd(TextureVramMgr *manager, u32 size) {
+    HeapBlock *node = manager->mFreeNodeHeap.mHead;
+    HeapBlock *block;
+    VramRef *ref;
+
+    if (node == NULL) {
+        return NULL;
+    }
+    RemoveHeapBlock(node);
+    block = AllocHeapBlockFromEnd(&manager->mPaletteHeap, node, size, 16);
+    if (block == NULL) {
+        AllocHeapBlockFromStart(&manager->mFreeNodeHeap, node, 1, 1);
+        return NULL;
+    }
+    ref = manager->mFreeRefs;
+    manager->mFreeRefs = ref->mNext;
+    if (manager->mFreeRefs != NULL) {
+        manager->mFreeRefs->mPrev = NULL;
+    }
+    InitVramRef(ref, block);
+    ref->mNext = manager->mPaletteRefs;
+    if (manager->mPaletteRefs != NULL) {
+        manager->mPaletteRefs->mPrev = ref;
+    }
+    ref->mPrev = NULL;
+    manager->mPaletteRefs = ref;
+    return ref;
+}
+#pragma thumb on
+
+#pragma thumb off
+
+void ReleasePaletteRef(TextureVramMgr *manager, VramRef *ref) {
+    VramRef *neighbor = ref->mNext;
+    if (neighbor != NULL) {
+        neighbor->mPrev = ref->mPrev;
+    }
+    neighbor = ref->mPrev;
+    if (neighbor != NULL) {
+        neighbor->mNext = ref->mNext;
+    }
+    if (manager->mPaletteRefs == ref) {
+        manager->mPaletteRefs = ref->mNext;
+    }
+    ref->mNext = manager->mReleasedRefs;
+    if (ref->mNext != NULL) {
+        ref->mNext->mPrev = ref;
+    }
+    ref->mPrev = NULL;
+    manager->mReleasedRefs = ref;
+}
+#pragma thumb on
+
+#pragma thumb off
+
+void ResetVramHeaps(TextureVramMgr *manager, u32 textureSize, u32 paletteSize) {
+    FreeAllReleasedVramRefs(manager);
+    if (manager->mTextureHeap.mHead != NULL) {
+        NopBlockHeap(&manager->mTextureHeap);
+    }
+    manager->mTextureHeap.mStart = 16;
+    manager->mTextureHeap.mEnd = textureSize;
+    if (manager->mPaletteHeap.mHead != NULL) {
+        NopBlockHeap(&manager->mPaletteHeap);
+    }
+    manager->mPaletteHeap.mStart = 16;
+    manager->mPaletteHeap.mEnd = paletteSize;
     NopVramManagerHeaps(manager);
 }
 
-void func_020b55d0(Unk020b5504 *manager) {
-    while (manager->mUnk_000c != NULL || manager->mUnk_0010 != NULL) {
+void FreeAllReleasedVramRefs(TextureVramMgr *manager) {
+    while (manager->mReleasedRefs != NULL || manager->mFreePendingRefs != NULL) {
         FreeDelayedVramRefs(manager);
     }
 }
 
-void FreeDelayedVramRefs(Unk020b5504 *manager) {
-    Unk020b5504B *ref;
-    Unk020b5504B *nextRef;
-    ref = manager->mUnk_0010;
+void FreeDelayedVramRefs(TextureVramMgr *manager) {
+    VramRef *ref;
+    VramRef *nextRef;
+    ref = manager->mFreePendingRefs;
     if (ref != NULL) {
         do {
-            nextRef = ref->mUnk_0c;
-            if (ref->mUnk_04 != NULL) {
-                RemoveHeapBlock(ref->mUnk_04);
-                AllocHeapBlockFromStart(&manager->mUnk_2814, ref->mUnk_04, 1, 1);
+            nextRef = ref->mNext;
+            if (ref->mBlock != NULL) {
+                RemoveHeapBlock(ref->mBlock);
+                AllocHeapBlockFromStart(&manager->mFreeNodeHeap, ref->mBlock, 1, 1);
             }
             InitVramRef(ref, NULL);
-            ref->mUnk_0c = manager->mUnk_0008;
-            if (manager->mUnk_0008 != NULL) {
-                manager->mUnk_0008->mUnk_08 = ref;
+            ref->mNext = manager->mFreeRefs;
+            if (manager->mFreeRefs != NULL) {
+                manager->mFreeRefs->mPrev = ref;
             }
-            ref->mUnk_08 = NULL;
-            manager->mUnk_0008 = ref;
+            ref->mPrev = NULL;
+            manager->mFreeRefs = ref;
             ref = nextRef;
         } while (nextRef != NULL);
     }
-    manager->mUnk_0010 = manager->mUnk_000c;
-    manager->mUnk_000c = NULL;
+    manager->mFreePendingRefs = manager->mReleasedRefs;
+    manager->mReleasedRefs = NULL;
 }
 
-void NopVramManagerHeaps(Unk020b5504 *manager) {
-    NopBlockHeap(&manager->mUnk_2824);
-    NopBlockHeap(&manager->mUnk_2834);
+void NopVramManagerHeaps(TextureVramMgr *manager) {
+    NopBlockHeap(&manager->mTextureHeap);
+    NopBlockHeap(&manager->mPaletteHeap);
 }
 #pragma thumb on

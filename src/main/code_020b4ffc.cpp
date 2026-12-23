@@ -3,18 +3,18 @@
 #pragma thumb on
 
 #pragma optimization_level 0
-void func_020b5124(Unk020b4f84 *dataFile) {
-    dataFile->mUnk_20 = NULL;
-    dataFile->mUnk_24 = NULL;
-    dataFile->mUnk_28 = NULL;
+void ClearDataFile(DataFile *dataFile) {
+    dataFile->mHeader = NULL;
+    dataFile->mData = NULL;
+    dataFile->mNames = NULL;
     dataFile->mUnk_2c = 0;
-    dataFile->mUnk_30 = NULL;
-    dataFile->mUnk_34 = NULL;
-    dataFile->mUnk_38 = NULL;
+    dataFile->mRelocOffsets = NULL;
+    dataFile->mEntries = NULL;
+    dataFile->mClearedChains = NULL;
 }
 
 // Turns stored offsets into pointers and zeroes every link of the listed chains.
-void RelocateDataFile(Unk020b4f84 *dataFile) {
+void RelocateDataFile(DataFile *dataFile) {
     u32 index;
     u32 slot;
     u32 word;
@@ -30,24 +30,24 @@ void RelocateDataFile(Unk020b4f84 *dataFile) {
     s32 linkByte;
     u8 *link;
     s32 zeroByte;
-    for (index = 0; index < dataFile->mUnk_08; index++) {
-        slot = (u32) (dataFile->mUnk_24 + dataFile->mUnk_30[index]);
+    for (index = 0; index < dataFile->mRelocCount; index++) {
+        slot = (u32) (dataFile->mData + dataFile->mRelocOffsets[index]);
         if ((slot & 3) != 0) {
             source = (u8 *) slot;
             dest = (u8 *) &word;
             for (byteIndex = 0; byteIndex < 4; byteIndex++) {
                 dest[byteIndex] = source[byteIndex];
             }
-            word = word + (u32) dataFile->mUnk_24;
+            word = word + (u32) dataFile->mData;
             for (storeIndex = 0; storeIndex < 4; storeIndex++) {
                 source[storeIndex] = dest[storeIndex];
             }
         } else {
-            *(u32 *) slot += (u32) dataFile->mUnk_24;
+            *(u32 *) slot += (u32) dataFile->mData;
         }
     }
-    for (chain = 0; chain < dataFile->mUnk_10; chain++) {
-        link = dataFile->mUnk_24 + dataFile->mUnk_38[chain].mOffset;
+    for (chain = 0; chain < dataFile->mClearedChainCount; chain++) {
+        link = dataFile->mData + dataFile->mClearedChains[chain].mOffset;
         while (1) {
             if (((u32) link & 3) != 0) {
                 linkSource = link;
@@ -62,14 +62,14 @@ void RelocateDataFile(Unk020b4f84 *dataFile) {
                 if (next == (u32) -1) {
                     break;
                 }
-                link = dataFile->mUnk_24 + next;
+                link = dataFile->mData + next;
             } else {
                 next = *(u32 *) link;
                 *(u32 *) link = 0;
                 if (next == (u32) -1) {
                     break;
                 }
-                link = dataFile->mUnk_24 + next;
+                link = dataFile->mData + next;
             }
         }
     }

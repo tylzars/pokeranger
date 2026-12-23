@@ -4,7 +4,7 @@
 #pragma thumb off
 
 Unk02007558 *InitPaletteBlend(Unk02007558 *handle) {
-    func_020b6494(handle);
+    ConstructTextureVram(handle);
     ResetPaletteBlend(handle);
     return handle;
 }

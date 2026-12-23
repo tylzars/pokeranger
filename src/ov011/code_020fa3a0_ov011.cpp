@@ -96,20 +96,20 @@ UnkStruct_020fae20::UnkStruct_020fae20(s32 a, const char *b, s32 c, s32 d, const
     VBlankIntrWait();
     u32 t[8] = {0, 4, 1, 2, 4, 0, 4, 8};
     n = (t[a] * (d * (2 << GetHighestBit(c - 1)))) >> 2;
-    func_020b46d8(&g, (const char *) b);
-    p = func_020b20e8(((func_020b4554(&g) >> 2) + 1) << 2);
-    func_020b44a0(&g, p, 0);
-    DC_FlushRange(p, func_020b4554(&g));
+    InitAndOpenFile(&g, (const char *) b);
+    p = func_020b20e8(((GetFileDataSize(&g) >> 2) + 1) << 2);
+    ReadFileData(&g, p, 0);
+    DC_FlushRange(p, GetFileDataSize(&g));
     GX_BeginLoadTex();
     GX_LoadTex(p, data_ov011_020fb6e0->mUnk_00, n);
     GX_EndLoadTex();
     ::operator delete(p);
     if (e != 0) {
         FSFile h;
-        func_020b46d8(&h, (const char *) e);
-        p = func_020b20e8(((func_020b4554(&h) >> 2) + 1) << 2);
-        func_020b44a0(&h, p, 0);
-        DC_FlushRange(p, func_020b4554(&h));
+        InitAndOpenFile(&h, (const char *) e);
+        p = func_020b20e8(((GetFileDataSize(&h) >> 2) + 1) << 2);
+        ReadFileData(&h, p, 0);
+        DC_FlushRange(p, GetFileDataSize(&h));
         GX_BeginLoadTexPltt();
         LoadTexPltt(p, data_ov011_020fb6e0->mUnk_04, f);
         EndLoadTexPltt();

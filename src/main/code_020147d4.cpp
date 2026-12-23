@@ -50,7 +50,7 @@
 #pragma thumb on
 
 static inline u32 func_020147d4_inline(FSFile *f, s32 n) {
-    return func_020b4554(f) * n;
+    return GetFileDataSize(f) * n;
 }
 
 static inline s32 func_020147d4_inline2(FSFile *f) {
@@ -314,7 +314,7 @@ s32 func_020155c8(Unk020f18ac *a, Unk020155c8 *b) {
     u8 *p = (u8 *) b + b->mUnk_10;
     u32 n = b->mUnk_14;
     TextFile *q = (TextFile *) ((u8 *) b + b->mUnk_18);
-    Unk020b4f84 d;
+    DataFile d;
     Unk020f18acC *v1;
     Unk020f18acC *e;
     char v2[12];
@@ -323,9 +323,9 @@ s32 func_020155c8(Unk020f18ac *a, Unk020155c8 *b) {
     s32 k;
     u32 i;
     s32 f;
-    func_020b5124(&d);
-    func_020b5148(&d, p, n);
-    v1 = (Unk020f18acC *) func_020b4fb0(&d, data_020e5210);
+    ClearDataFile(&d);
+    LoadDataFileData(&d, p, n);
+    v1 = (Unk020f18acC *) FindDataFileEntry(&d, data_020e5210);
     func_020d59ac(v2, func_020d579c((char *) v1, 0x30));
     k = 0;
     for (i = 0; i < 10; i++) {
@@ -845,7 +845,7 @@ Unk02017a30 *func_02014b78(Unk02017a30 *a) {
 
 Unk020f18ac *Unk020f18ac::func_02014974() {
     FSFile f;
-    Unk020b4f84 d;
+    DataFile d;
     Unk020194b0 *p;
     Unk02017a30 *q;
     s32 i;
@@ -889,18 +889,18 @@ Unk020f18ac *Unk020f18ac::func_02014974() {
     data_020f18ac = this;
     mUnk_7440 = 0;
     mUnk_56e1 = 2;
-    func_020b46d8(&f, data_020e51c4);
+    InitAndOpenFile(&f, data_020e51c4);
     mUnk_742c = func_020b20e8(func_020147d4_inline(&f, 1));
-    func_020b44a0(&f, mUnk_742c, 0);
-    DC_FlushRange(mUnk_742c, func_020b4554(&f));
-    s = func_020b4554(&f);
+    ReadFileData(&f, mUnk_742c, 0);
+    DC_FlushRange(mUnk_742c, GetFileDataSize(&f));
+    s = GetFileDataSize(&f);
     t = mUnk_742c;
-    func_020b5124(&d);
-    func_020b5148(&d, t, s);
-    mUnk_7430 = func_020b4fb0(&d, data_020e51dc);
-    mUnk_7434 = *(u16 *) func_020b4fb0(&d, data_020e51e8);
-    mUnk_7438 = (Unk020f18acB *) func_020b4fb0(&d, data_020e51f4);
-    mUnk_743c = *(u16 *) func_020b4fb0(&d, data_020e5200);
+    ClearDataFile(&d);
+    LoadDataFileData(&d, t, s);
+    mUnk_7430 = FindDataFileEntry(&d, data_020e51dc);
+    mUnk_7434 = *(u16 *) FindDataFileEntry(&d, data_020e51e8);
+    mUnk_7438 = (Unk020f18acB *) FindDataFileEntry(&d, data_020e51f4);
+    mUnk_743c = *(u16 *) FindDataFileEntry(&d, data_020e5200);
     if (func_020147d4_inline2(&f)) {
         FS_CloseFile(&f);
     }
@@ -940,35 +940,35 @@ s32 Unk020f18ac::func_020148d4() {
 
 Unk020f1898 *func_020147d4(Unk020f1898 *a) {
     FSFile f;
-    Unk020b4f84 d;
+    DataFile d;
     FSFile h;
-    Unk020b4f84 g;
+    DataFile g;
     data_020f1898 = a;
-    func_020b46d8(&f, data_020e5098);
+    InitAndOpenFile(&f, data_020e5098);
     a->mUnk_00 = func_020b20e8(func_020147d4_inline(&f, 1));
-    func_020b44a0(&f, a->mUnk_00, 0);
-    DC_FlushRange(a->mUnk_00, func_020b4554(&f));
+    ReadFileData(&f, a->mUnk_00, 0);
+    DC_FlushRange(a->mUnk_00, GetFileDataSize(&f));
     {
-        u32 s = func_020b4554(&f);
+        u32 s = GetFileDataSize(&f);
         void *p = a->mUnk_00;
-        func_020b5124(&d);
-        func_020b5148(&d, p, s);
+        ClearDataFile(&d);
+        LoadDataFileData(&d, p, s);
     }
-    a->mUnk_08 = func_020b4fb0(&d, data_020e50ac);
+    a->mUnk_08 = FindDataFileEntry(&d, data_020e50ac);
     if (func_020147d4_inline2(&f)) {
         FS_CloseFile(&f);
     }
-    func_020b46d8(&h, data_020e50b8);
+    InitAndOpenFile(&h, data_020e50b8);
     a->mUnk_04 = func_020b20e8(func_020147d4_inline(&h, 1));
-    func_020b44a0(&h, a->mUnk_04, 0);
-    DC_FlushRange(a->mUnk_04, func_020b4554(&h));
+    ReadFileData(&h, a->mUnk_04, 0);
+    DC_FlushRange(a->mUnk_04, GetFileDataSize(&h));
     {
-        u32 s = func_020b4554(&h);
+        u32 s = GetFileDataSize(&h);
         void *p = a->mUnk_04;
-        func_020b5124(&g);
-        func_020b5148(&g, p, s);
+        ClearDataFile(&g);
+        LoadDataFileData(&g, p, s);
     }
-    a->mUnk_0c = (Unk02003260L *) func_020b4fb0(&g, data_020e50cc);
+    a->mUnk_0c = (Unk02003260L *) FindDataFileEntry(&g, data_020e50cc);
     if (func_020147d4_inline2(&h)) {
         FS_CloseFile(&h);
     }

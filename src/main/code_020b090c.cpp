@@ -195,9 +195,9 @@ u8 *func_020b090c(UnkStruct_020b0a74 *a, s32 b, s32 c) {
     a->mUnk_040[0] = a->mUnk_040[1];
     InitFile(&f);
     h.mUnk_000 = 0;
-    if (func_020b45b8(&f, d) != 0) {
-        func_020b44a0(&f, &h.mUnk_000, 4);
-        func_020b44a0(&f, h.mUnk_004, h.mUnk_000);
+    if (OpenCompressibleFile(&f, d) != 0) {
+        ReadFileData(&f, &h.mUnk_000, 4);
+        ReadFileData(&f, h.mUnk_004, h.mUnk_000);
         s = 1;
     } else {
         s = 0;
@@ -206,8 +206,8 @@ u8 *func_020b090c(UnkStruct_020b0a74 *a, s32 b, s32 c) {
         e = a->mUnk_040;
         b &= 0xffff;
         j = (h.mUnk_004[b + 1] - h.mUnk_004[b]) << 2;
-        func_020b447c(&f, h.mUnk_000 + (h.mUnk_004[b] << 2) + 4);
-        func_020b44a0(&f, e, j);
+        SeekFileFromStart(&f, h.mUnk_000 + (h.mUnk_004[b] << 2) + 4);
+        ReadFileData(&f, e, j);
     }
     e = a->mUnk_040;
     h.mUnk_000 = 0;

@@ -218,7 +218,7 @@ class TouchShadowObj;
 #include "main/code_02097f4c.h"
 #include "main/code_02098a3c.h"
 
-struct Unk020b5214B;
+struct HeapBlock;
 class MessageWindow;
 
 typedef struct Unk020f4754 : MessageArgs {
@@ -226,10 +226,10 @@ typedef struct Unk020f4754 : MessageArgs {
     /* 30 */ u16 mUnk_30;
     /* 32 */ u8 pad_32[0x2];
     /* 34 */ MessageWindow *mUnk_34[8];
-    /* 54 */ Unk020b5214B **mUnk_54;
-    /* 58 */ Unk020b5214B **mUnk_58;
-    /* 5c */ Unk020b5214B **mUnk_5c;
-    /* 60 */ Unk020b5214B **mUnk_60;
+    /* 54 */ HeapBlock **mUnk_54;
+    /* 58 */ HeapBlock **mUnk_58;
+    /* 5c */ HeapBlock **mUnk_5c;
+    /* 60 */ HeapBlock **mUnk_60;
     /* 64 */ void *mUnk_64;
     /* 68 */ void *mUnk_68;
 } Unk020f4754;

@@ -26,7 +26,7 @@
 #pragma thumb on
 
 inline Billboard::Billboard() {
-    func_020b6494(&mUnk_3c);
+    ConstructTextureVram(&mUnk_3c);
     InitPaletteBlend(&mUnk_8c);
     func_02002274(&mUnk_2a0);
     InitBillboard(this);
@@ -57,18 +57,18 @@ void func_02028d54(Billboard *a) {
 
 void func_02028cd4(const char *a, void **b, Unk02007048B **c) {
     FSFile f;
-    Unk020b4f84 d;
+    DataFile d;
     u32 s;
     u8 *p;
-    func_020b46d8(&f, a);
-    *b = func_020b20e8(((func_020b4554(&f) >> 2) + 1) << 2);
-    func_020b44a0(&f, *b, 0);
-    DC_FlushRange(*b, func_020b4554(&f));
-    s = func_020b4554(&f);
+    InitAndOpenFile(&f, a);
+    *b = func_020b20e8(((GetFileDataSize(&f) >> 2) + 1) << 2);
+    ReadFileData(&f, *b, 0);
+    DC_FlushRange(*b, GetFileDataSize(&f));
+    s = GetFileDataSize(&f);
     p = (u8 *) *b;
-    func_020b5124(&d);
-    func_020b5148(&d, p, s);
-    *c = (Unk02007048B *) func_020b4f84(&d, 0);
+    ClearDataFile(&d);
+    LoadDataFileData(&d, p, s);
+    *c = (Unk02007048B *) GetDataFileEntry(&d, 0);
     if (func_02028cd4_inline(&f)) {
         FS_CloseFile(&f);
     }

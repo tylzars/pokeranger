@@ -11,7 +11,7 @@ void SetBillboardData(Billboard *billboard, Unk02007048B *data) {
     billboard->mUnk_84 &= ~0x80;
     if ((billboard->mUnk_84 & 0x10) == 0) {
         Unk02007048C *texture = billboard->mUnk_30->mUnk_08;
-        func_020b5fcc(&billboard->mUnk_3c, 3, billboard->mUnk_34->mUnk_00, texture->mUnk_04, texture->mUnk_00, 0);
+        func_020b5fcc(&billboard->mUnk_3c, 3, billboard->mUnk_34->mData, texture->mUnk_04, texture->mUnk_00, 0);
     }
     func_020b5f7c(&billboard->mUnk_3c, billboard->mUnk_30->mUnk_0c->mUnk_00, billboard->mUnk_30->mUnk_0c->mUnk_04);
 }

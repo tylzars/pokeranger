@@ -137,7 +137,7 @@ void UpdateWipeFileBuffers(MapWeatherSet *set) {
 
 void LoadWipeTexture(MapWeatherSet *set, Unk020b63a0 *texture, const char *path, s32 format) {
     FSFile file;
-    Unk020b4f84 archive;
+    DataFile archive;
     void *data;
     u8 *texels;
     u32 texelSize;
@@ -147,25 +147,25 @@ void LoadWipeTexture(MapWeatherSet *set, Unk020b63a0 *texture, const char *path,
     u8 *w;
 
     InitFile(&file);
-    func_020b45b8(&file, path);
-    fileSize = func_020b4554(&file);
+    OpenCompressibleFile(&file, path);
+    fileSize = GetFileDataSize(&file);
     data = FindOrAddWipeFileBuffer(set, path, fileSize);
-    func_020b44a0(&file, data, 0);
+    ReadFileData(&file, data, 0);
     DC_FlushRange(data, fileSize);
-    fileSize = func_020b4554(&file);
-    func_020b5124(&archive);
-    func_020b5148(&archive, data, fileSize);
-    texels = func_020b4fb0(&archive, "texel");
-    paletteData = func_020b4fb0(&archive, "palette");
-    texelSize = *(u32 *) func_020b4fb0(&archive, "texsize");
-    paletteSize = *(u32 *) func_020b4fb0(&archive, "pltsize");
+    fileSize = GetFileDataSize(&file);
+    ClearDataFile(&archive);
+    LoadDataFileData(&archive, data, fileSize);
+    texels = FindDataFileEntry(&archive, "texel");
+    paletteData = FindDataFileEntry(&archive, "palette");
+    texelSize = *(u32 *) FindDataFileEntry(&archive, "texsize");
+    paletteSize = *(u32 *) FindDataFileEntry(&archive, "pltsize");
     if ((texelSize & 3) != 0) {
         texelSize += 4 - (texelSize & 3);
     }
     if ((paletteSize & 3) != 0) {
         paletteSize += 4 - (paletteSize & 3);
     }
-    func_020b62ac(texture, texelSize, paletteSize);
+    AllocTextureVram(texture, texelSize, paletteSize);
     func_020b5fcc(texture, format, texels, texelSize, 0, 0);
     func_020b5f7c(texture, paletteData, paletteSize);
     if (IsWipeFileOpen(&file) != 0) {
@@ -177,7 +177,7 @@ MapWeatherKomorebi *InitMapWeatherKomorebi(MapWeatherKomorebi *komorebi, Map *ma
     s32 i;
 
     komorebi->mMap = map;
-    func_020b6494(&komorebi->mKomorebiDat);
+    ConstructTextureVram(&komorebi->mKomorebiDat);
     komorebi->mRandom.mUnk_00 = 7;
     komorebi->mRandom.mUnk_04 = 7;
     komorebi->mLoaded = 0;
@@ -197,7 +197,7 @@ MapWeatherKomorebi *ReleaseMapWeatherKomorebi(MapWeatherKomorebi *komorebi) {
     if (komorebi->mBeamStates != 0) {
         func_020b20b0(komorebi->mBeamStates);
     }
-    func_020b6480(&komorebi->mKomorebiDat);
+    DestructTextureVram(&komorebi->mKomorebiDat);
     return komorebi;
 }
 
@@ -259,8 +259,8 @@ void DrawMapWeatherKomorebi(MapWeatherKomorebi *layer) {
     reg_G3_MTX_MODE = 0;
     G3i_OrthoW_(0xc00, -0xc00, -0x1000, 0x1000, 0x1000, -0x1000, 0x1000, 1, 0);
     reg_G3_MTX_STORE = 0;
-    texels = func_020b63b8(&layer->mKomorebiDat);
-    palette = func_020b63a0(&layer->mKomorebiDat);
+    texels = GetVramTextureOffset(&layer->mKomorebiDat);
+    palette = GetVramPaletteOffset(&layer->mKomorebiDat);
     reg_G3_TEXIMAGE_PARAM = (texels >> 3) | 0x45210000;
     reg_G3_TEXPLTT_BASE = palette >> 4;
     reg_G3_COLOR = 0x7fff;
@@ -302,8 +302,8 @@ void DrawMapWeatherKomorebi(MapWeatherKomorebi *layer) {
 
 MapWeatherKiri *InitMapWeatherKiri(MapWeatherKiri *kiri, Map *map, s32 color, s32 kiriAlpha, s32 zentaiAlpha) {
     kiri->mMap = map;
-    func_020b6494(&kiri->mKiri3Dat);
-    func_020b6494(&kiri->mKiriZentaiDat);
+    ConstructTextureVram(&kiri->mKiri3Dat);
+    ConstructTextureVram(&kiri->mKiriZentaiDat);
     kiri->mVisible = 0;
     kiri->mLevel = 0;
     kiri->mTexOffsetX = 0;
@@ -326,8 +326,8 @@ MapWeatherKiri *InitMapWeatherKiri(MapWeatherKiri *kiri, Map *map, s32 color, s3
 MapWeatherKiriWhite *InitMapWeatherKiriWhite(MapWeatherKiriWhite *kiri, Map *map, s32 color, s32 kiriAlpha,
                                              s32 zentaiAlpha) {
     kiri->mMap = map;
-    func_020b6494(&kiri->mKiri3Dat);
-    func_020b6494(&kiri->mKiriZentaiDat);
+    ConstructTextureVram(&kiri->mKiri3Dat);
+    ConstructTextureVram(&kiri->mKiriZentaiDat);
     kiri->mVisible = 0;
     kiri->mLevel = 0;
     kiri->mTexOffsetX = 0;
@@ -348,14 +348,14 @@ MapWeatherKiriWhite *InitMapWeatherKiriWhite(MapWeatherKiriWhite *kiri, Map *map
 }
 
 MapWeatherKiriWhite *ReleaseMapWeatherKiriWhite(MapWeatherKiriWhite *kiri) {
-    func_020b6480(&kiri->mKiriZentaiDat);
-    func_020b6480(&kiri->mKiri3Dat);
+    DestructTextureVram(&kiri->mKiriZentaiDat);
+    DestructTextureVram(&kiri->mKiri3Dat);
     return kiri;
 }
 
 MapWeatherKiri *ReleaseMapWeatherKiri(MapWeatherKiri *kiri) {
-    func_020b6480(&kiri->mKiriZentaiDat);
-    func_020b6480(&kiri->mKiri3Dat);
+    DestructTextureVram(&kiri->mKiriZentaiDat);
+    DestructTextureVram(&kiri->mKiri3Dat);
     return kiri;
 }
 
@@ -440,8 +440,8 @@ void DrawMapWeatherKiri(MapWeatherKiri *kiri) {
         }
     }
     if (alpha > 0) {
-        texels = func_020b63b8(&kiri->mKiri3Dat);
-        palette = func_020b63a0(&kiri->mKiri3Dat);
+        texels = GetVramTextureOffset(&kiri->mKiri3Dat);
+        palette = GetVramPaletteOffset(&kiri->mKiri3Dat);
         reg_G3_POLYGON_ATTR = (alpha << 16) | 0x020000c0;
         reg_G3_TEXIMAGE_PARAM = (texels >> 3) | 0x5a430000;
         reg_G3_TEXPLTT_BASE = palette >> 4;
@@ -479,8 +479,8 @@ void DrawMapWeatherKiri(MapWeatherKiri *kiri) {
             }
         }
         if (alpha > 0) {
-            texels = func_020b63b8(&kiri->mKiriZentaiDat);
-            palette = func_020b63a0(&kiri->mKiriZentaiDat);
+            texels = GetVramTextureOffset(&kiri->mKiriZentaiDat);
+            palette = GetVramPaletteOffset(&kiri->mKiriZentaiDat);
             reg_G3_POLYGON_ATTR = (alpha << 16) | 0x010000c0;
             reg_G3_TEXIMAGE_PARAM = (texels >> 3) | 0x5a400000;
             reg_G3_TEXPLTT_BASE = palette >> 4;
@@ -544,7 +544,7 @@ MapWeatherKiri *InitMapWeatherKiriBlack(MapWeatherKiri *kiri, Map *map) {
 
 MapWeatherKiri3 *InitMapWeatherKiri3(MapWeatherKiri3 *kiri, Map *map) {
     kiri->mMap = map;
-    func_020b6494(&kiri->mKiri3Dat);
+    ConstructTextureVram(&kiri->mKiri3Dat);
     kiri->mFadeLevel = 0;
     kiri->mFadeTargetLevel = 0;
     kiri->mTexOffsetX = 0;
@@ -554,7 +554,7 @@ MapWeatherKiri3 *InitMapWeatherKiri3(MapWeatherKiri3 *kiri, Map *map) {
 }
 
 MapWeatherKiri3 *ReleaseMapWeatherKiri3(MapWeatherKiri3 *kiri) {
-    func_020b6480(&kiri->mKiri3Dat);
+    DestructTextureVram(&kiri->mKiri3Dat);
     return kiri;
 }
 
@@ -662,8 +662,8 @@ void DrawKiriQuad(Map *map, Unk020b63a0 *texture, u32 color, s32 level, s32 maxA
                 }
             }
             if (k > 0) {
-                texels = func_020b63b8(texture);
-                palette = func_020b63a0(texture);
+                texels = GetVramTextureOffset(texture);
+                palette = GetVramPaletteOffset(texture);
                 reg_G3_POLYGON_ATTR = (k << 16) | 0x010000c0;
                 reg_G3_TEXIMAGE_PARAM = (texels >> 3) | 0x5a430000;
                 reg_G3_TEXPLTT_BASE = palette >> 4;
@@ -697,7 +697,7 @@ void DrawMapWeatherKiri3(MapWeatherKiri3 *kiri) {
 
 MapWeatherPulseKiri *InitMapWeatherPulseKiri(MapWeatherPulseKiri *kiri, Map *map) {
     kiri->mMap = map;
-    func_020b6494(&kiri->mKiri3Dat);
+    ConstructTextureVram(&kiri->mKiri3Dat);
     kiri->mFadeLevel = 0;
     kiri->mFadeTargetLevel = 0;
     kiri->mTexOffsetX = 0;
@@ -710,7 +710,7 @@ MapWeatherPulseKiri *InitMapWeatherPulseKiri(MapWeatherPulseKiri *kiri, Map *map
 }
 
 MapWeatherPulseKiri *ReleaseMapWeatherPulseKiri(MapWeatherPulseKiri *kiri) {
-    func_020b6480(&kiri->mKiri3Dat);
+    DestructTextureVram(&kiri->mKiri3Dat);
     return kiri;
 }
 
@@ -890,7 +890,7 @@ void DrawMapWeatherPulseKiri(MapWeatherPulseKiri *kiri) {
 }
 
 MapWeatherSmoke::MapWeatherSmoke(Map *a) {
-    func_020b6494(&mKiri3Dat);
+    ConstructTextureVram(&mKiri3Dat);
     mMap = a;
     mFadeLevel = 0;
     mFadeTargetLevel = 0;
@@ -914,7 +914,7 @@ MapWeatherSmoke::MapWeatherSmoke(Map *a) {
 }
 
 MapWeatherSmoke::~MapWeatherSmoke() {
-    func_020b6480(&mKiri3Dat);
+    DestructTextureVram(&mKiri3Dat);
 }
 
 void MapWeatherSmoke::StartFadeIn(s32 frames) {
@@ -1140,8 +1140,8 @@ MapWeatherKaze *InitMapWeatherKaze(MapWeatherKaze *kaze, Map *map) {
     kaze->mMap = map;
     kaze->mRandom.mUnk_00 = 7;
     kaze->mRandom.mUnk_04 = 7;
-    func_020b6494(&kaze->mKaze4Dat);
-    func_020b6494(&kaze->mKazeBgDat);
+    ConstructTextureVram(&kaze->mKaze4Dat);
+    ConstructTextureVram(&kaze->mKazeBgDat);
     kaze->mState = MAP_WEATHER_FADE_OFF;
     kaze->mBackScroll = 0;
     kaze->mFadeFrames = 0;
@@ -1170,8 +1170,8 @@ MapWeatherKaze *InitMapWeatherKaze(MapWeatherKaze *kaze, Map *map) {
 }
 
 MapWeatherKaze *ReleaseMapWeatherKaze(MapWeatherKaze *kaze) {
-    func_020b6480(&kaze->mKazeBgDat);
-    func_020b6480(&kaze->mKaze4Dat);
+    DestructTextureVram(&kaze->mKazeBgDat);
+    DestructTextureVram(&kaze->mKaze4Dat);
     return kaze;
 }
 
@@ -1322,9 +1322,9 @@ void DrawMapWeatherKaze(MapWeatherKaze *kaze) {
     }
     if (streakAlpha > 0) {
         reg_G3_POLYGON_ATTR = (streakAlpha << 16) | 0x01000080;
-        texels = func_020b63b8(&kaze->mKaze4Dat);
+        texels = GetVramTextureOffset(&kaze->mKaze4Dat);
         reg_G3_TEXIMAGE_PARAM = (texels >> 3) | 0x59330000;
-        palette = func_020b63a0(&kaze->mKaze4Dat);
+        palette = GetVramPaletteOffset(&kaze->mKaze4Dat);
         reg_G3_TEXPLTT_BASE = palette >> 4;
         reg_G3_BEGIN_VTXS = 1;
         for (i = 0; i < 10; i++) {
@@ -1363,9 +1363,9 @@ void DrawMapWeatherKaze(MapWeatherKaze *kaze) {
     }
     view2 = func_02053dd0(camera, (Unk02003260C *) kaze->mMap);
     reg_G3_POLYGON_ATTR = (alpha << 16) | 0x02000080;
-    texels = func_020b63b8(&kaze->mKazeBgDat);
+    texels = GetVramTextureOffset(&kaze->mKazeBgDat);
     reg_G3_TEXIMAGE_PARAM = (texels >> 3) | 0x5a430000;
-    palette = func_020b63a0(&kaze->mKazeBgDat);
+    palette = GetVramPaletteOffset(&kaze->mKazeBgDat);
     reg_G3_TEXPLTT_BASE = palette >> 4;
     scroll = 0x80000 - kaze->mBackScroll;
     reg_G3_BEGIN_VTXS = 1;
@@ -1387,7 +1387,7 @@ MapWeatherSandstorm *InitMapWeatherSandstorm(MapWeatherSandstorm *sandstorm, Map
     sandstorm->mMap = map;
     sandstorm->mRandom.mUnk_00 = 7;
     sandstorm->mRandom.mUnk_04 = 7;
-    func_020b6494(&sandstorm->mSandstormDat);
+    ConstructTextureVram(&sandstorm->mSandstormDat);
     sandstorm->mState = MAP_WEATHER_FADE_OFF;
     sandstorm->mScroll = 0;
     sandstorm->mFadeFrames = 0;
@@ -1402,7 +1402,7 @@ MapWeatherSandstorm *InitMapWeatherSandstorm(MapWeatherSandstorm *sandstorm, Map
 }
 
 MapWeatherSandstorm *ReleaseMapWeatherSandstorm(MapWeatherSandstorm *sandstorm) {
-    func_020b6480(&sandstorm->mSandstormDat);
+    DestructTextureVram(&sandstorm->mSandstormDat);
     return sandstorm;
 }
 
@@ -1514,9 +1514,9 @@ void DrawMapWeatherSandstorm(MapWeatherSandstorm *sandstorm) {
     }
     view2 = func_02053dd0(camera, (Unk02003260C *) sandstorm->mMap);
     reg_G3_POLYGON_ATTR = (alpha << 16) | 0x02000080;
-    texels = func_020b63b8(&sandstorm->mSandstormDat);
+    texels = GetVramTextureOffset(&sandstorm->mSandstormDat);
     reg_G3_TEXIMAGE_PARAM = (texels >> 3) | 0x5a430000;
-    palette = func_020b63a0(&sandstorm->mSandstormDat);
+    palette = GetVramPaletteOffset(&sandstorm->mSandstormDat);
     reg_G3_TEXPLTT_BASE = palette >> 4;
     scroll = 0x80000 - sandstorm->mScroll;
     reg_G3_BEGIN_VTXS = 1;
@@ -1536,7 +1536,7 @@ void DrawMapWeatherSandstorm(MapWeatherSandstorm *sandstorm) {
 
 MapWeatherWCircle *InitMapWeatherWCircle(MapWeatherWCircle *circle, Map *map) {
     circle->mMap = map;
-    func_020b6494(&circle->mWCircleDat);
+    ConstructTextureVram(&circle->mWCircleDat);
     circle->mRunning = 0;
     circle->mFadeToBlack = 0;
     circle->mLoaded = 0;
@@ -1546,7 +1546,7 @@ MapWeatherWCircle *InitMapWeatherWCircle(MapWeatherWCircle *circle, Map *map) {
 }
 
 MapWeatherWCircle *ReleaseMapWeatherWCircle(MapWeatherWCircle *circle) {
-    func_020b6480(&circle->mWCircleDat);
+    DestructTextureVram(&circle->mWCircleDat);
     return circle;
 }
 
@@ -1589,7 +1589,7 @@ void DrawMapWeatherWCircle(MapWeatherWCircle *circle) {
     if (circle->mRunning == 0) {
         if (circle->mLoaded != 0) {
             circle->mLoaded = 0;
-            func_020b6468(&circle->mWCircleDat);
+            ReleaseTextureVram(&circle->mWCircleDat);
         }
         return;
     }
@@ -1601,8 +1601,8 @@ void DrawMapWeatherWCircle(MapWeatherWCircle *circle) {
         }
         level = 0x1000 - circle->mFrames * 0x88;
         SetupWCircleDraw(circle, 0x7fff);
-        texels = func_020b63b8(&circle->mWCircleDat);
-        palette = func_020b63a0(&circle->mWCircleDat);
+        texels = GetVramTextureOffset(&circle->mWCircleDat);
+        palette = GetVramPaletteOffset(&circle->mWCircleDat);
         reg_G3_POLYGON_ATTR = 0x021f0080;
         reg_G3_TEXIMAGE_PARAM = (texels >> 3) | 0x59200000;
         reg_G3_TEXPLTT_BASE = palette >> 4;
@@ -1693,7 +1693,7 @@ s32 IsMapWeatherWCircleWhite(MapWeatherWCircle *circle) {
 
 MapWeatherKiriZentai *InitMapWeatherKiriZentai(MapWeatherKiriZentai *kiri, Map *map) {
     kiri->mMap = map;
-    func_020b6494(&kiri->mKiriZentaiDat);
+    ConstructTextureVram(&kiri->mKiriZentaiDat);
     kiri->mVisible = 0;
     kiri->mLoaded = 0;
     kiri->mCornerTexOffset = 0x40000;
@@ -1702,7 +1702,7 @@ MapWeatherKiriZentai *InitMapWeatherKiriZentai(MapWeatherKiriZentai *kiri, Map *
 }
 
 MapWeatherKiriZentai *ReleaseMapWeatherKiriZentai(MapWeatherKiriZentai *kiri) {
-    func_020b6480(&kiri->mKiriZentaiDat);
+    DestructTextureVram(&kiri->mKiriZentaiDat);
     return kiri;
 }
 
@@ -1767,8 +1767,8 @@ void DrawMapWeatherKiriZentai(MapWeatherKiriZentai *kiri) {
     reg_G3_MTX_PUSH = 0;
     reg_G3_MTX_MODE = 2;
     reg_G3_MTX_IDENTITY = 0;
-    texels = func_020b63b8(&kiri->mKiriZentaiDat);
-    palette = func_020b63a0(&kiri->mKiriZentaiDat);
+    texels = GetVramTextureOffset(&kiri->mKiriZentaiDat);
+    palette = GetVramPaletteOffset(&kiri->mKiriZentaiDat);
     reg_G3_POLYGON_ATTR = 0x011e00c0;
     reg_G3_TEXIMAGE_PARAM = (texels >> 3) | 0x5a400000;
     reg_G3_TEXPLTT_BASE = palette >> 4;
@@ -1848,7 +1848,7 @@ void StartMapWeatherKiriZentaiZoom(MapWeatherKiriZentai *kiri) {
 
 MapWeatherNoise *InitMapWeatherNoise(MapWeatherNoise *noise, Map *map) {
     noise->mMap = map;
-    func_020b6494(&noise->mNoiseDat);
+    ConstructTextureVram(&noise->mNoiseDat);
     noise->mRandom.mUnk_00 = 7;
     noise->mRandom.mUnk_04 = 7;
     noise->mVisible = 0;
@@ -1860,7 +1860,7 @@ MapWeatherNoise *InitMapWeatherNoise(MapWeatherNoise *noise, Map *map) {
 }
 
 MapWeatherNoise *ReleaseMapWeatherNoise(MapWeatherNoise *noise) {
-    func_020b6480(&noise->mNoiseDat);
+    DestructTextureVram(&noise->mNoiseDat);
     return noise;
 }
 
@@ -1909,8 +1909,8 @@ void DrawMapWeatherNoise(MapWeatherNoise *layer) {
         reg_G3_MTX_PUSH = 0;
         reg_G3_MTX_MODE = 2;
         reg_G3_MTX_IDENTITY = 0;
-        texels = func_020b63b8(&layer->mNoiseDat);
-        palette = func_020b63a0(&layer->mNoiseDat);
+        texels = GetVramTextureOffset(&layer->mNoiseDat);
+        palette = GetVramPaletteOffset(&layer->mNoiseDat);
         reg_G3_POLYGON_ATTR = 0x011e00c0;
         reg_G3_TEXIMAGE_PARAM = (texels >> 3) | 0x59230000;
         reg_G3_TEXPLTT_BASE = palette >> 4;

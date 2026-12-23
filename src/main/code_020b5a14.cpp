@@ -4,9 +4,9 @@
 
 #pragma thumb off
 
-Unk020b5504::~Unk020b5504() {
-    while (mUnk_000c != NULL || mUnk_0010 != NULL) {
+TextureVramMgr::~TextureVramMgr() {
+    while (mReleasedRefs != NULL || mFreePendingRefs != NULL) {
         FreeDelayedVramRefs(this);
     }
-    data_020f5004 = NULL;
+    gTextureVramMgr = NULL;
 }

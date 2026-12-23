@@ -1097,7 +1097,7 @@ public:
     /* b9a4 */ u16 mUnk_b9a4;
     /* b9a6 */ u8 mUnk_b9a6;
     /* b9a7 */ u8 mUnk_b9a7;
-    /* b9a8 */ Unk020b5214B **mUnk_b9a8;
+    /* b9a8 */ HeapBlock **mUnk_b9a8;
     /* b9ac */ void *mUnk_b9ac;
     /* b9b0 */ Unk02014c24 *mUnk_b9b0;
     /* b9b4 */ s32 mUnk_b9b4;

@@ -31,7 +31,8 @@ Unk02090a0c *InitDefaultShadow(Unk02090a0c *shadow) {
 }
 
 Unk02048accB::Unk02048accB() {
-    __cxa_vec_ctor((u8 *) mUnk_04, 4, 12, (void (*)(void *)) func_020b6494, (void (*)(void *)) func_020b6480);
+    __cxa_vec_ctor((u8 *) mUnk_04, 4, 12, (void (*)(void *)) ConstructTextureVram,
+                   (void (*)(void *)) DestructTextureVram);
     data_020f4730 = this;
     mUnk_00 = 0;
     LoadShadowTextures(this);
@@ -46,7 +47,7 @@ Unk02048accB::~Unk02048accB() {
     func_020b20b0(mUnk_84[1]);
     func_020b20b0(mUnk_84[0]);
     data_020f4730 = NULL;
-    __cxa_vec_cleanup((u8 *) mUnk_04, 4, 12, (void (*)(void *)) func_020b6480);
+    __cxa_vec_cleanup((u8 *) mUnk_04, 4, 12, (void (*)(void *)) DestructTextureVram);
 }
 
 void func_020908d0(Unk020f4730 *mgr) {
@@ -64,7 +65,7 @@ void SetupShadowTexture(Unk020f4730 *mgr, ShadowFile *file, s32 sizeClass) {
     Unk020b63a0 *texture;
     header = file->mHeader->mRef->mHeader;
     texture = &mgr->mUnk_04[sizeClass];
-    func_020b5fcc(texture, 3, file->mImage->mData->mUnk_00, file->mImage->mByteCount, file->mImage->mData, 0);
+    func_020b5fcc(texture, 3, file->mImage->mData->mData, file->mImage->mByteCount, file->mImage->mData, 0);
     func_020b5f7c(texture, file->mPalette->mData, file->mPalette->mByteCount);
     mgr->mUnk_34[sizeClass].mUnk_00 = header->mOffsetX;
     mgr->mUnk_34[sizeClass].mUnk_01 = header->mOffsetY;
@@ -91,38 +92,38 @@ static inline s32 IsShadowFileOpen(FSFile *file) {
 }
 
 void LoadShadowTextures(Unk020f4730 *mgr) {
-    Unk020b4f84 table;
+    DataFile table;
     FSFile file;
     void *data;
-    func_020b5124(&table);
-    func_020b46d8(&file, "shadow_ss.dat");
-    mgr->mUnk_84[0] = func_020b20e8(((func_020b4554(&file) >> 2) + 1) << 2);
+    ClearDataFile(&table);
+    InitAndOpenFile(&file, "shadow_ss.dat");
+    mgr->mUnk_84[0] = func_020b20e8(((GetFileDataSize(&file) >> 2) + 1) << 2);
     data = mgr->mUnk_84[0];
-    func_020b44a0(&file, data, 0);
-    DC_FlushRange(data, func_020b4554(&file));
-    func_020b5148(&table, data, func_020b4554(&file));
-    SetupShadowTexture(mgr, (ShadowFile *) func_020b4f84(&table, 0), SHADOW_SIZE_SS);
-    func_020b45b8(&file, "shadow_s.dat");
-    mgr->mUnk_84[1] = func_020b20e8(((func_020b4554(&file) >> 2) + 1) << 2);
+    ReadFileData(&file, data, 0);
+    DC_FlushRange(data, GetFileDataSize(&file));
+    LoadDataFileData(&table, data, GetFileDataSize(&file));
+    SetupShadowTexture(mgr, (ShadowFile *) GetDataFileEntry(&table, 0), SHADOW_SIZE_SS);
+    OpenCompressibleFile(&file, "shadow_s.dat");
+    mgr->mUnk_84[1] = func_020b20e8(((GetFileDataSize(&file) >> 2) + 1) << 2);
     data = mgr->mUnk_84[1];
-    func_020b44a0(&file, data, 0);
-    DC_FlushRange(data, func_020b4554(&file));
-    func_020b5148(&table, data, func_020b4554(&file));
-    SetupShadowTexture(mgr, (ShadowFile *) func_020b4f84(&table, 0), SHADOW_SIZE_S);
-    func_020b45b8(&file, "shadow_m.dat");
-    mgr->mUnk_84[2] = func_020b20e8(((func_020b4554(&file) >> 2) + 1) << 2);
+    ReadFileData(&file, data, 0);
+    DC_FlushRange(data, GetFileDataSize(&file));
+    LoadDataFileData(&table, data, GetFileDataSize(&file));
+    SetupShadowTexture(mgr, (ShadowFile *) GetDataFileEntry(&table, 0), SHADOW_SIZE_S);
+    OpenCompressibleFile(&file, "shadow_m.dat");
+    mgr->mUnk_84[2] = func_020b20e8(((GetFileDataSize(&file) >> 2) + 1) << 2);
     data = mgr->mUnk_84[2];
-    func_020b44a0(&file, data, 0);
-    DC_FlushRange(data, func_020b4554(&file));
-    func_020b5148(&table, data, func_020b4554(&file));
-    SetupShadowTexture(mgr, (ShadowFile *) func_020b4f84(&table, 0), SHADOW_SIZE_M);
-    func_020b45b8(&file, "shadow_l.dat");
-    mgr->mUnk_84[3] = func_020b20e8(((func_020b4554(&file) >> 2) + 1) << 2);
+    ReadFileData(&file, data, 0);
+    DC_FlushRange(data, GetFileDataSize(&file));
+    LoadDataFileData(&table, data, GetFileDataSize(&file));
+    SetupShadowTexture(mgr, (ShadowFile *) GetDataFileEntry(&table, 0), SHADOW_SIZE_M);
+    OpenCompressibleFile(&file, "shadow_l.dat");
+    mgr->mUnk_84[3] = func_020b20e8(((GetFileDataSize(&file) >> 2) + 1) << 2);
     data = mgr->mUnk_84[3];
-    func_020b44a0(&file, data, 0);
-    DC_FlushRange(data, func_020b4554(&file));
-    func_020b5148(&table, data, func_020b4554(&file));
-    SetupShadowTexture(mgr, (ShadowFile *) func_020b4f84(&table, 0), SHADOW_SIZE_L);
+    ReadFileData(&file, data, 0);
+    DC_FlushRange(data, GetFileDataSize(&file));
+    LoadDataFileData(&table, data, GetFileDataSize(&file));
+    SetupShadowTexture(mgr, (ShadowFile *) GetDataFileEntry(&table, 0), SHADOW_SIZE_L);
     if (IsShadowFileOpen(&file) != 0) {
         FS_CloseFile(&file);
     }

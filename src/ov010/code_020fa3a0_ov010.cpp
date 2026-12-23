@@ -103,10 +103,10 @@ ModeCopyright::ModeCopyright() {
         for (kind = firstKind; kind < 3; kind++) {
             TitleSuffixes suffixes = gTitleSuffixes;
             sprintf(path, "/title/%s_%s.dat", stems.mUnk_00[i], GetTitleSuffix(suffixes, kind));
-            func_020b46d8(&file, (const char *) path);
-            size = ((func_020b4554(&file) >> 2) + 1) << 2;
+            InitAndOpenFile(&file, (const char *) path);
+            size = ((GetFileDataSize(&file) >> 2) + 1) << 2;
             data = func_020b20e8(size);
-            func_020b44a0(&file, data, readOffset);
+            ReadFileData(&file, data, readOffset);
             DC_FlushRange(data, size);
             switch (kind) {
                 case 0:

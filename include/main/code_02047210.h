@@ -272,7 +272,7 @@ public:
     /* 000c */ s32 mUnk_000c;
     /* 0010 */ Unk02003260V mUnk_0010[32];
     /* 0310 */ void *mUnk_0310;
-    /* 0314 */ Unk020b4f84 *mUnk_0314;
+    /* 0314 */ DataFile *mUnk_0314;
     /* 0318 */ Unk020569d0A mUnk_0318[2];
     /* 0348 */ u16 mUnk_0348;
     /* 034a */ u16 mUnk_034a;

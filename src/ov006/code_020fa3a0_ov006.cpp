@@ -139,15 +139,15 @@ ModeLetter::ModeLetter() {
             const char *fontName = fontEntry->mUnk_04;
             fontData->mCellWidth = fontEntry->mUnk_0c;
             fontData->mGlyphHeight = height;
-            func_020b46d8(&file, fontName);
-            size = func_020b4554(&file);
+            InitAndOpenFile(&file, fontName);
+            size = GetFileDataSize(&file);
             fontData->mGlyphs = (u8 *) func_020b20e8(size);
-            func_020b44a0(&file, fontData->mGlyphs, 0);
+            ReadFileData(&file, fontData->mGlyphs, 0);
             DC_FlushRange(fontData->mGlyphs, size);
-            func_020b45b8(&file, tableName);
-            size = func_020b4554(&file);
+            OpenCompressibleFile(&file, tableName);
+            size = GetFileDataSize(&file);
             fontData->mWidths = (u8 *) func_020b20e8(size);
-            func_020b44a0(&file, fontData->mWidths, 0);
+            ReadFileData(&file, fontData->mWidths, 0);
             DC_FlushRange(fontData->mWidths, size);
             if (IsLetterFileOpen(&file) != 0) {
                 FS_CloseFile(&file);
@@ -196,20 +196,20 @@ ModeLetter::ModeLetter() {
         introText++;
         i++;
     }
-    func_020b46d8(&textureFile, "/letter/letter_t.dat");
-    u8 *data = (u8 *) func_020b20e8(((func_020b4554(&textureFile) >> 2) + 1) << 2);
-    func_020b44a0(&textureFile, data, 0);
-    DC_FlushRange(data, func_020b4554(&textureFile));
+    InitAndOpenFile(&textureFile, "/letter/letter_t.dat");
+    u8 *data = (u8 *) func_020b20e8(((GetFileDataSize(&textureFile) >> 2) + 1) << 2);
+    ReadFileData(&textureFile, data, 0);
+    DC_FlushRange(data, GetFileDataSize(&textureFile));
     GX_BeginLoadTex();
-    GX_LoadTex(data, 0, func_020b4554(&textureFile));
+    GX_LoadTex(data, 0, GetFileDataSize(&textureFile));
     GX_EndLoadTex();
     ::operator delete(data);
-    func_020b46d8(&paletteFile, "/letter/letter_p.dat");
-    data = (u8 *) func_020b20e8(((func_020b4554(&paletteFile) >> 2) + 1) << 2);
-    func_020b44a0(&paletteFile, data, 0);
-    DC_FlushRange(data, func_020b4554(&paletteFile));
+    InitAndOpenFile(&paletteFile, "/letter/letter_p.dat");
+    data = (u8 *) func_020b20e8(((GetFileDataSize(&paletteFile) >> 2) + 1) << 2);
+    ReadFileData(&paletteFile, data, 0);
+    DC_FlushRange(data, GetFileDataSize(&paletteFile));
     GX_BeginLoadTexPltt();
-    LoadTexPltt(data, 0, func_020b4554(&paletteFile));
+    LoadTexPltt(data, 0, GetFileDataSize(&paletteFile));
     EndLoadTexPltt();
     ::operator delete(data);
     if (IsLetterFileOpen(&paletteFile) != 0) {

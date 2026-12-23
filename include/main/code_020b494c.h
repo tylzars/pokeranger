@@ -3,7 +3,7 @@
 #include "types.h"
 #include "main/code_02053f40.h"
 
-struct Unk020b4998 {
+struct ExceptionContext {
     /* 00 */ u8 pad_00[0x80];
     /* 80 */ s32 mUnk_80;
 };
@@ -19,11 +19,11 @@ void IC_InvalidateAll(void);
 void DC_WaitWriteBufferEmpty(void);
 }
 
-void func_020b494c(void *handler);
-void *func_020b4974(void *handler);
-void func_020b4988(s32 handler);
-void OnUserException(Unk020b4998 *context);
-void func_020b49e0(HSN::CameraStd *camera, Vec3 *position);
+void InstallExceptionHandler(void *handler);
+void *ClearExceptionHandlerPointer(void *handler);
+void SetExceptionHandlerPointer(s32 handler);
+void OnUserException(ExceptionContext *context);
+void SetCameraPosition(HSN::CameraStd *camera, Vec3 *position);
 void LoadOrthoProjection(HSN::CameraStd *camera, s32 top, s32 bottom, s32 left, s32 right, s32 near, s32 far,
                          Matrix4x4 *outMatrix);
 

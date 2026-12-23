@@ -144,7 +144,7 @@ inline Unk020f4fd0::~Unk020f4fd0() {
 #include "main/code_020b090c.h"
 #include "main/code_020b7ac8.h"
 
-struct Unk020b5214B;
+struct HeapBlock;
 
 class ObjOpenWin : public ObjBase {
 public:
@@ -207,12 +207,12 @@ public:
     /* 52c */ MsgWindow mUnk_52c;
     /* f98 */ s32 mUnk_f98;
     /* f9c */ u8 mUnk_f9c[0x120];
-    /* 10bc */ Unk020b5214B **mUnk_10bc;
+    /* 10bc */ HeapBlock **mUnk_10bc;
     /* 10c0 */ u8 pad_10c0[0x4];
     /* 10c4 */ s32 mUnk_10c4;
     /* 10c8 */ u8 mUnk_10c8[0x20];
     /* 10e8 */ u8 mUnk_10e8[0x20];
-    /* 1108 */ Unk020b5214B **mUnk_1108;
+    /* 1108 */ HeapBlock **mUnk_1108;
     /* 110c */ u8 pad_110c[0x4];
     /* 1110 */ MsgWindow *mUnk_1110;
     /* 1114 */ s32 mUnk_1114;

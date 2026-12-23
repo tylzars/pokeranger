@@ -75,7 +75,7 @@ static inline s32 func_ov014_020fc080_inline(FSFile *f) {
 }
 
 static inline u32 func_ov014_020fc080_inline2(FSFile *f, s32 n) {
-    return (((func_020b4554(f) >> 2) + 1) << 2) * n;
+    return (((GetFileDataSize(f) >> 2) + 1) << 2) * n;
 }
 
 static inline s32 func_ov014_020fbf08_inline(FSFile *f) {
@@ -87,7 +87,7 @@ static inline s32 func_ov014_020fb038_inline2(FSFile *f) {
 }
 
 static inline u32 func_ov014_020fb964_inline(FSFile *f, s32 n) {
-    return (((func_020b4554(f) >> 2) + 1) << 2) * n;
+    return (((GetFileDataSize(f) >> 2) + 1) << 2) * n;
 }
 
 static inline Unk020f4fd0 *func_ov014_020fb038_inline() {
@@ -117,15 +117,15 @@ static inline Unk020f4fd0 *func_ov014_020fb038_inline() {
             u = e->mUnk_04;
             r->mCellWidth = e->mUnk_0c;
             r->mGlyphHeight = b;
-            func_020b46d8(&f, u);
-            n = func_020b4554(&f);
+            InitAndOpenFile(&f, u);
+            n = GetFileDataSize(&f);
             r->mGlyphs = (u8 *) func_020b20e8(n);
-            func_020b44a0(&f, r->mGlyphs, 0);
+            ReadFileData(&f, r->mGlyphs, 0);
             DC_FlushRange(r->mGlyphs, n);
-            func_020b45b8(&f, s);
-            n = func_020b4554(&f);
+            OpenCompressibleFile(&f, s);
+            n = GetFileDataSize(&f);
             r->mWidths = (u8 *) func_020b20e8(n);
-            func_020b44a0(&f, r->mWidths, 0);
+            ReadFileData(&f, r->mWidths, 0);
             DC_FlushRange(r->mWidths, n);
             if (func_ov014_020fb038_inline2(&f) != 0) {
                 FS_CloseFile(&f);
@@ -175,7 +175,7 @@ ModeDictionaryInit::ModeDictionaryInit() {
     reg_G2S_DB_BG3OFS = 0;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 3;
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | 0x10;
-    func_020b5600(data_020f5004, 0x20000, 0x10000);
+    ResetVramHeaps(gTextureVramMgr, 0x20000, 0x10000);
     func_0201ca90(data_020f18bc, 0x4000, 0x8000, 0x8000, 0xc000, 0xc000, 0x14000, 0x14000, 0x1c000, 0x4000, 0x8000,
                   0x8000, 0xc000, 0xc000, 0x10000, 0x10000, 0x18000);
     func_0201cff4(data_020f18c0);
@@ -307,19 +307,19 @@ FactoryBase *ModeDictionary::func_v118() {
 void ModeDictionary::func_v119() {}
 
 void ModeDictionary::func_ov014_020fc398() {
-    Unk020b4f84 u;
+    DataFile u;
     FSFile f;
     if (mUnk_9c2c == 0) {
-        func_020b5124(&u);
+        ClearDataFile(&u);
         InitFile(&f);
-        func_020b45b8(&f, "mainmenu/dictionary_csv.dat");
+        OpenCompressibleFile(&f, "mainmenu/dictionary_csv.dat");
         if (mUnk_9c28 == 0) {
             mUnk_9c28 = func_020b20e8(func_ov014_020fc080_inline2(&f, 1));
         }
-        func_020b44a0(&f, mUnk_9c28, 0);
-        DC_FlushRange(mUnk_9c28, func_020b4554(&f));
-        func_020b5148(&u, mUnk_9c28, func_020b4554(&f));
-        mUnk_9c2c = (Unk020fc498B *) func_020b4fb0(&u, "dictionary_param");
+        ReadFileData(&f, mUnk_9c28, 0);
+        DC_FlushRange(mUnk_9c28, GetFileDataSize(&f));
+        LoadDataFileData(&u, mUnk_9c28, GetFileDataSize(&f));
+        mUnk_9c2c = (Unk020fc498B *) FindDataFileEntry(&u, "dictionary_param");
         if (func_ov014_020fc080_inline(&f) != 0) {
             FS_CloseFile(&f);
         }
@@ -327,17 +327,17 @@ void ModeDictionary::func_ov014_020fc398() {
 }
 
 void ModeDictionary::func_ov014_020fc294() {
-    Unk020b4f84 u;
+    DataFile u;
     FSFile f;
     BgDesc *p;
-    func_020b5124(&u);
+    ClearDataFile(&u);
     InitFile(&f);
-    func_020b45b8(&f, "mainmenu/ziten_TX.dat");
+    OpenCompressibleFile(&f, "mainmenu/ziten_TX.dat");
     mUnk_9ae0 = func_020b20e8(func_ov014_020fc080_inline2(&f, 1));
-    func_020b44a0(&f, mUnk_9ae0, 0);
-    DC_FlushRange(mUnk_9ae0, func_020b4554(&f));
-    func_020b5148(&u, mUnk_9ae0, func_020b4554(&f));
-    p = (BgDesc *) func_020b4fb0(&u, "ziten_TXDesc");
+    ReadFileData(&f, mUnk_9ae0, 0);
+    DC_FlushRange(mUnk_9ae0, GetFileDataSize(&f));
+    LoadDataFileData(&u, mUnk_9ae0, GetFileDataSize(&f));
+    p = (BgDesc *) FindDataFileEntry(&u, "ziten_TXDesc");
     p->mChars->mSize = 0x40;
     SetBgScreenEntryCount(&mUnk_9b38, 0x400);
     SetBgScreenMap(&mUnk_9b38, &mUnk_8ad4);
@@ -351,18 +351,18 @@ void ModeDictionary::func_ov014_020fc294() {
 }
 
 void ModeDictionary::func_ov014_020fc080() {
-    Unk020b4f84 u;
+    DataFile u;
     FSFile f;
     BgDesc *p;
-    func_020b5124(&u);
+    ClearDataFile(&u);
     InitFile(&f);
     if (mUnk_9ad4 == 0) {
-        func_020b45b8(&f, "mainmenu/menu_rangerdict1.dat");
+        OpenCompressibleFile(&f, "mainmenu/menu_rangerdict1.dat");
         mUnk_9ad4 = func_020b20e8(func_ov014_020fc080_inline2(&f, 1));
-        func_020b44a0(&f, mUnk_9ad4, 0);
-        DC_FlushRange(mUnk_9ad4, func_020b4554(&f));
-        func_020b5148(&u, mUnk_9ad4, func_020b4554(&f));
-        p = (BgDesc *) func_020b4fb0(&u, "menu_rangerdict1Desc");
+        ReadFileData(&f, mUnk_9ad4, 0);
+        DC_FlushRange(mUnk_9ad4, GetFileDataSize(&f));
+        LoadDataFileData(&u, mUnk_9ad4, GetFileDataSize(&f));
+        p = (BgDesc *) FindDataFileEntry(&u, "menu_rangerdict1Desc");
         p->mChars->mSize = 0x4c0;
         SetBgScreenEntryCount(&mUnk_9ae8, 0x400);
         SetBgScreenMap(&mUnk_9ae8, &mUnk_7ad4);
@@ -371,20 +371,20 @@ void ModeDictionary::func_ov014_020fc080() {
         func_ov014_020fb7fc();
     }
     if (mUnk_9ad8 == 0) {
-        func_020b45b8(&f, "mainmenu/menu_rangerdict2.dat");
+        OpenCompressibleFile(&f, "mainmenu/menu_rangerdict2.dat");
         mUnk_9ad8 = func_020b20e8(func_ov014_020fc080_inline2(&f, 1));
-        func_020b44a0(&f, mUnk_9ad8, 0);
-        DC_FlushRange(mUnk_9ad8, func_020b4554(&f));
-        func_020b5148(&u, mUnk_9ad8, func_020b4554(&f));
-        mUnk_9b88 = (BgDesc *) func_020b4fb0(&u, "menu_rangerdict2Desc");
+        ReadFileData(&f, mUnk_9ad8, 0);
+        DC_FlushRange(mUnk_9ad8, GetFileDataSize(&f));
+        LoadDataFileData(&u, mUnk_9ad8, GetFileDataSize(&f));
+        mUnk_9b88 = (BgDesc *) FindDataFileEntry(&u, "menu_rangerdict2Desc");
     }
     if (mUnk_9adc == 0) {
-        func_020b45b8(&f, "mainmenu/menu_rangerdict3.dat");
+        OpenCompressibleFile(&f, "mainmenu/menu_rangerdict3.dat");
         mUnk_9adc = func_020b20e8(func_ov014_020fc080_inline2(&f, 1));
-        func_020b44a0(&f, mUnk_9adc, 0);
-        DC_FlushRange(mUnk_9adc, func_020b4554(&f));
-        func_020b5148(&u, mUnk_9adc, func_020b4554(&f));
-        mUnk_9b8c = (BgDesc *) func_020b4fb0(&u, "menu_rangerdict3Desc");
+        ReadFileData(&f, mUnk_9adc, 0);
+        DC_FlushRange(mUnk_9adc, GetFileDataSize(&f));
+        LoadDataFileData(&u, mUnk_9adc, GetFileDataSize(&f));
+        mUnk_9b8c = (BgDesc *) FindDataFileEntry(&u, "menu_rangerdict3Desc");
         mUnk_9b8c->mChars->mSize = 0;
     }
     SetBgScreenEntryCount(&mUnk_9b10, 0x400);
@@ -411,19 +411,19 @@ void ModeDictionary::func_ov014_020fbfe0() {
 }
 
 void ModeDictionary::func_ov014_020fbf08(u32 a) {
-    Unk020b4f84 u;
+    DataFile u;
     FSFile f;
     BgDesc *p;
-    func_020b5124(&u);
+    ClearDataFile(&u);
     InitFile(&f);
     if (mUnk_9ae4 == 0) {
         mUnk_9ae4 = func_020b20e8(0x4000);
     }
-    func_020b45b8(&f, data_ov014_020fce8c[a]);
-    func_020b44a0(&f, mUnk_9ae4, 0);
-    DC_FlushRange(mUnk_9ae4, func_020b4554(&f));
-    func_020b5148(&u, mUnk_9ae4, func_020b4554(&f));
-    p = (BgDesc *) func_020b4f84(&u, 0);
+    OpenCompressibleFile(&f, data_ov014_020fce8c[a]);
+    ReadFileData(&f, mUnk_9ae4, 0);
+    DC_FlushRange(mUnk_9ae4, GetFileDataSize(&f));
+    LoadDataFileData(&u, mUnk_9ae4, GetFileDataSize(&f));
+    p = (BgDesc *) GetDataFileEntry(&u, 0);
     SetBgScreenEntryCount(&mUnk_9b60, 0x400);
     SetBgScreenMap(&mUnk_9b60, &mUnk_92d4);
     InitBg(&mUnk_9b60, 6, 0x4000, 0x20, 0x400);
@@ -435,14 +435,14 @@ void ModeDictionary::func_ov014_020fbf08(u32 a) {
 
 void ModeDictionary::func_ov014_020fbb28() {
     const char *v1;
-    Unk020b4f84 u;
+    DataFile u;
     FSFile f;
     s32 i;
     s32 a;
     s32 b;
     CursorObjBase *p;
     Obj *q;
-    func_020b5124(&u);
+    ClearDataFile(&u);
     InitFile(&f);
     if (data_020f18ac->mUnk_0001 == 0) {
         a = 142;
@@ -452,12 +452,12 @@ void ModeDictionary::func_ov014_020fbb28() {
         b = 22;
     }
     if (mUnk_9b90 == 0) {
-        func_020b45b8(&f, "mainmenu/icon_rangerdict1.dat");
+        OpenCompressibleFile(&f, "mainmenu/icon_rangerdict1.dat");
         mUnk_9b90 = func_020b20e8(func_ov014_020fb964_inline(&f, 1));
-        func_020b44a0(&f, mUnk_9b90, 0);
-        DC_FlushRange(mUnk_9b90, func_020b4554(&f));
-        func_020b5148(&u, mUnk_9b90, func_020b4554(&f));
-        mUnk_9ba4 = func_020b4fb0(&u, v1 = "standObjDesc");
+        ReadFileData(&f, mUnk_9b90, 0);
+        DC_FlushRange(mUnk_9b90, GetFileDataSize(&f));
+        LoadDataFileData(&u, mUnk_9b90, GetFileDataSize(&f));
+        mUnk_9ba4 = FindDataFileEntry(&u, v1 = "standObjDesc");
     }
     if (mUnk_9bb8[0] == 0) {
         p = &(new Unk0208e19c(0x800))->mUnk_00;
@@ -481,12 +481,12 @@ void ModeDictionary::func_ov014_020fbb28() {
         }
     }
     if (mUnk_9b94 == 0) {
-        func_020b45b8(&f, "mainmenu/icon_rangerdict4.dat");
+        OpenCompressibleFile(&f, "mainmenu/icon_rangerdict4.dat");
         mUnk_9b94 = func_020b20e8(func_ov014_020fb964_inline(&f, 1));
-        func_020b44a0(&f, mUnk_9b94, 0);
-        DC_FlushRange(mUnk_9b94, func_020b4554(&f));
-        func_020b5148(&u, mUnk_9b94, func_020b4554(&f));
-        mUnk_9ba8 = func_020b4fb0(&u, v1);
+        ReadFileData(&f, mUnk_9b94, 0);
+        DC_FlushRange(mUnk_9b94, GetFileDataSize(&f));
+        LoadDataFileData(&u, mUnk_9b94, GetFileDataSize(&f));
+        mUnk_9ba8 = FindDataFileEntry(&u, v1);
     }
     if (mUnk_9bd0[0] == 0) {
         mUnk_9bd0[0] = new Obj(0);
@@ -503,12 +503,12 @@ void ModeDictionary::func_ov014_020fbb28() {
         }
     }
     if (mUnk_9b98 == 0) {
-        func_020b45b8(&f, "mainmenu/icon_rangerdict2.dat");
+        OpenCompressibleFile(&f, "mainmenu/icon_rangerdict2.dat");
         mUnk_9b98 = func_020b20e8(func_ov014_020fb964_inline(&f, 1));
-        func_020b44a0(&f, mUnk_9b98, 0);
-        DC_FlushRange(mUnk_9b98, func_020b4554(&f));
-        func_020b5148(&u, mUnk_9b98, func_020b4554(&f));
-        mUnk_9bac = func_020b4fb0(&u, v1);
+        ReadFileData(&f, mUnk_9b98, 0);
+        DC_FlushRange(mUnk_9b98, GetFileDataSize(&f));
+        LoadDataFileData(&u, mUnk_9b98, GetFileDataSize(&f));
+        mUnk_9bac = FindDataFileEntry(&u, v1);
     }
     if (mUnk_9be8 == 0) {
         p = &(new Unk0208e19c(0x800))->mUnk_00;
@@ -528,17 +528,17 @@ void ModeDictionary::func_ov014_020fbb28() {
 }
 
 void ModeDictionary::func_ov014_020fb964() {
-    Unk020b4f84 u;
+    DataFile u;
     FSFile f;
-    func_020b5124(&u);
+    ClearDataFile(&u);
     InitFile(&f);
     if (mUnk_9b9c == 0) {
-        func_020b45b8(&f, "mainmenu/ziten_ICN_frame.dat");
+        OpenCompressibleFile(&f, "mainmenu/ziten_ICN_frame.dat");
         mUnk_9b9c = func_020b20e8(func_ov014_020fb964_inline(&f, 1));
-        func_020b44a0(&f, mUnk_9b9c, 0);
-        DC_FlushRange(mUnk_9b9c, func_020b4554(&f));
-        func_020b5148(&u, mUnk_9b9c, func_020b4554(&f));
-        mUnk_9bb0 = func_020b4f84(&u, 0);
+        ReadFileData(&f, mUnk_9b9c, 0);
+        DC_FlushRange(mUnk_9b9c, GetFileDataSize(&f));
+        LoadDataFileData(&u, mUnk_9b9c, GetFileDataSize(&f));
+        mUnk_9bb0 = GetDataFileEntry(&u, 0);
     }
     if (mUnk_9bec == 0) {
         mUnk_9bec = new Obj(32);
@@ -549,12 +549,12 @@ void ModeDictionary::func_ov014_020fb964() {
         func_02029f5c(mUnk_9bec, 1);
     }
     if (mUnk_9ba0 == 0) {
-        func_020b45b8(&f, "mainmenu/ziten_ICN.dat");
+        OpenCompressibleFile(&f, "mainmenu/ziten_ICN.dat");
         mUnk_9ba0 = func_020b20e8(func_ov014_020fb964_inline(&f, 1));
-        func_020b44a0(&f, mUnk_9ba0, 0);
-        DC_FlushRange(mUnk_9ba0, func_020b4554(&f));
-        func_020b5148(&u, mUnk_9ba0, func_020b4554(&f));
-        mUnk_9bb4 = func_020b4fb0(&u, "type1ObjDesc");
+        ReadFileData(&f, mUnk_9ba0, 0);
+        DC_FlushRange(mUnk_9ba0, GetFileDataSize(&f));
+        LoadDataFileData(&u, mUnk_9ba0, GetFileDataSize(&f));
+        mUnk_9bb4 = FindDataFileEntry(&u, "type1ObjDesc");
     }
     if (mUnk_9bf0 == 0) {
         mUnk_9bf0 = new Obj(96);
@@ -637,15 +637,15 @@ void ModeDictionary::func_ov014_020fb494(u16 *a) {
                     u = e->mUnk_04;
                     r->mCellWidth = e->mUnk_0c;
                     r->mGlyphHeight = d;
-                    func_020b46d8(&f, u);
-                    n1 = func_020b4554(&f);
+                    InitAndOpenFile(&f, u);
+                    n1 = GetFileDataSize(&f);
                     r->mGlyphs = (u8 *) func_020b20e8(n1);
-                    func_020b44a0(&f, r->mGlyphs, 0);
+                    ReadFileData(&f, r->mGlyphs, 0);
                     DC_FlushRange(r->mGlyphs, n1);
-                    func_020b45b8(&f, s);
-                    n1 = func_020b4554(&f);
+                    OpenCompressibleFile(&f, s);
+                    n1 = GetFileDataSize(&f);
                     r->mWidths = (u8 *) func_020b20e8(n1);
-                    func_020b44a0(&f, r->mWidths, 0);
+                    ReadFileData(&f, r->mWidths, 0);
                     DC_FlushRange(r->mWidths, n1);
                     if (((f.mStat & 0x10) != 0 ? 1 : 0) != 0) {
                         FS_CloseFile(&f);
@@ -694,15 +694,15 @@ void ModeDictionary::func_ov014_020fb494(u16 *a) {
                 u2 = e2->mUnk_04;
                 r2->mCellWidth = e2->mUnk_0c;
                 r2->mGlyphHeight = d2;
-                func_020b46d8(&f2, u2);
-                n2 = func_020b4554(&f2);
+                InitAndOpenFile(&f2, u2);
+                n2 = GetFileDataSize(&f2);
                 r2->mGlyphs = (u8 *) func_020b20e8(n2);
-                func_020b44a0(&f2, r2->mGlyphs, 0);
+                ReadFileData(&f2, r2->mGlyphs, 0);
                 DC_FlushRange(r2->mGlyphs, n2);
-                func_020b45b8(&f2, s2);
-                n2 = func_020b4554(&f2);
+                OpenCompressibleFile(&f2, s2);
+                n2 = GetFileDataSize(&f2);
                 r2->mWidths = (u8 *) func_020b20e8(n2);
-                func_020b44a0(&f2, r2->mWidths, 0);
+                ReadFileData(&f2, r2->mWidths, 0);
                 DC_FlushRange(r2->mWidths, n2);
                 if (((f2.mStat & 0x10) != 0 ? 1 : 0) != 0) {
                     FS_CloseFile(&f2);
@@ -757,7 +757,7 @@ void ModeDictionary::func_ov014_020fb1d8() {
     PrintText(&mUnk_449c, GetKindText(gMessageTextMgr, 18, 0xd80002));
     DC_FlushRange(mUnk_449c.mPixels, mUnk_449c.mPixelsSize);
     func_020b6618(data_020f5008, 150, (s32) GX_LoadOBJ, (s32) mUnk_449c.mPixels,
-                  mUnk_9be8->mUnk_20->mBlock->mUnk_00 + 0x400, mUnk_449c.mPixelsSize);
+                  mUnk_9be8->mUnk_20->mBlock->mStart + 0x400, mUnk_449c.mPixelsSize);
 }
 
 void ModeDictionary::func_ov014_020fb038(s32 a, u16 *b) {
@@ -779,9 +779,9 @@ void ModeDictionary::func_ov014_020fb038(s32 a, u16 *b) {
     DC_FlushRange(mUnk_449c.mPixels, mUnk_449c.mPixelsSize);
     if (a != 0) {
         t = (a * 46 + 88) * 32;
-        x = t + mUnk_9bb8[0]->mUnk_20->mBlock->mUnk_00;
+        x = t + mUnk_9bb8[0]->mUnk_20->mBlock->mStart;
     } else {
-        x = mUnk_9bb8[0]->mUnk_20->mBlock->mUnk_00 + 0x580;
+        x = mUnk_9bb8[0]->mUnk_20->mBlock->mStart + 0x580;
     }
     func_020b6618(data_020f5008, 150, (s32) GX_LoadOBJ, (s32) mUnk_449c.mPixels, x, mUnk_449c.mPixelsSize);
 }

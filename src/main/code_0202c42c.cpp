@@ -23,7 +23,7 @@ static inline s32 func_0202c47c_inline(FSFile *f) {
 }
 
 static inline u32 func_0202c47c_inline2(FSFile *f, s32 n) {
-    return func_020b4554(f) * n;
+    return GetFileDataSize(f) * n;
 }
 
 s32 Pokemon::vfunc_3() {
@@ -105,24 +105,24 @@ s32 Pokemon::func_02002290() {
 
 Unk020f398c *func_0202c47c(Unk020f398c *a) {
     FSFile f;
-    Unk020b4f84 u;
+    DataFile u;
     u32 s;
     void *t;
     data_020f398c = a;
-    func_020b46d8(&f, "pokemon/pokemon_csv");
+    InitAndOpenFile(&f, "pokemon/pokemon_csv");
     a->mUnk_04 = func_020b20e8(func_0202c47c_inline2(&f, 1));
-    func_020b44a0(&f, a->mUnk_04, 0);
-    s = func_020b4554(&f);
+    ReadFileData(&f, a->mUnk_04, 0);
+    s = GetFileDataSize(&f);
     t = a->mUnk_04;
-    func_020b5124(&u);
-    func_020b5148(&u, t, s);
-    a->mUnk_00 = (Unk020f398cB *) func_020b4fb0(&u, "pokemon");
-    func_020b45b8(&f, "pokemon/typeline_csv.dat");
+    ClearDataFile(&u);
+    LoadDataFileData(&u, t, s);
+    a->mUnk_00 = (Unk020f398cB *) FindDataFileEntry(&u, "pokemon");
+    OpenCompressibleFile(&f, "pokemon/typeline_csv.dat");
     a->mUnk_08 = (u8 *) func_020b20e8(func_0202c47c_inline2(&f, 1));
-    func_020b44a0(&f, a->mUnk_08, 0);
-    func_020b45b8(&f, "pokemon/experience_csv.dat");
+    ReadFileData(&f, a->mUnk_08, 0);
+    OpenCompressibleFile(&f, "pokemon/experience_csv.dat");
     a->mUnk_0c = func_020b20e8(func_0202c47c_inline2(&f, 1));
-    func_020b44a0(&f, a->mUnk_0c, 0);
+    ReadFileData(&f, a->mUnk_0c, 0);
     if (func_0202c47c_inline(&f)) {
         FS_CloseFile(&f);
     }

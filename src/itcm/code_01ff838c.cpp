@@ -47,13 +47,13 @@ extern "C" void func_01ff838c(Billboard *billboard) {
         func_01ff8b04(billboard);
     }
     UpdateBillboardPalette(billboard);
-    texAddress = func_020b63b8((Unk020b63a0 *) &billboard->mUnk_3c);
+    texAddress = GetVramTextureOffset((Unk020b63a0 *) &billboard->mUnk_3c);
     paletteAddress = billboard->mUnk_48;
     if (paletteAddress == 0) {
-        paletteAddress = func_020b63a0((Unk020b63a0 *) &billboard->mUnk_8c);
+        paletteAddress = GetVramPaletteOffset((Unk020b63a0 *) &billboard->mUnk_8c);
     }
     if (paletteAddress == 0) {
-        paletteAddress = func_020b63a0((Unk020b63a0 *) &billboard->mUnk_3c);
+        paletteAddress = GetVramPaletteOffset((Unk020b63a0 *) &billboard->mUnk_3c);
     }
     if (texAddress == 0 || paletteAddress == 0) {
         return;
@@ -61,13 +61,13 @@ extern "C" void func_01ff838c(Billboard *billboard) {
     Vec3 position = billboard->mUnk_4c;
     texParamBit = (billboard->mUnk_84 & 0x20) ? TEX_PARAM_BIT_CLEAR : TEX_PARAM_BIT_SET;
     reg_G3_COLOR = billboard->mUnk_88;
-    parts = (Unk020295fcJ *) billboard->mUnk_38[billboard->mUnk_2a0.mUnk_00].mUnk_00;
-    partCount = billboard->mUnk_38[billboard->mUnk_2a0.mUnk_00].mUnk_04;
+    parts = (Unk020295fcJ *) billboard->mUnk_38[billboard->mUnk_2a0.mUnk_00].mData;
+    partCount = billboard->mUnk_38[billboard->mUnk_2a0.mUnk_00].mSize;
     if ((billboard->mUnk_84 & 4) != 0) {
         reverseOffset = 0;
         for (i = 0; i < partCount - 1; i++) {
             if (GetBillboardStreamBit(billboard) != 0) {
-                reverseOffset += billboard->mUnk_34[parts[i].mUnk_00].mUnk_04;
+                reverseOffset += billboard->mUnk_34[parts[i].mUnk_00].mSize;
             }
         }
     }
@@ -79,16 +79,16 @@ extern "C" void func_01ff838c(Billboard *billboard) {
             if ((billboard->mUnk_84 & 4) != 0) {
                 texOffset = reverseOffset;
                 if (j > 0) {
-                    reverseOffset -= billboard->mUnk_34[parts[j - 1].mUnk_00].mUnk_04;
+                    reverseOffset -= billboard->mUnk_34[parts[j - 1].mUnk_00].mSize;
                 }
             }
             part = &parts[j];
             reg_G3_TEXIMAGE_PARAM = (texParamBit << 29) | (((u32) (texAddress + texOffset) >> 3) | 0x4c000000 |
                                                            (part->mUnk_02 << 20) | (part->mUnk_03 << 23) | 0xf0000);
-            texOffset += billboard->mUnk_34[part->mUnk_00].mUnk_04;
+            texOffset += billboard->mUnk_34[part->mUnk_00].mSize;
         } else {
             part = &parts[j];
-            texOffset = billboard->mUnk_34[part->mUnk_00].mUnk_06;
+            texOffset = billboard->mUnk_34[part->mUnk_00].mOffset;
             reg_G3_TEXIMAGE_PARAM = (texParamBit << 29) | (((u32) (texAddress + texOffset) >> 3) | 0x4c000000 |
                                                            (part->mUnk_02 << 20) | (part->mUnk_03 << 23) | 0xf0000);
         }

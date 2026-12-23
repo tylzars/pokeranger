@@ -55,10 +55,10 @@ void func_020025a0(CharacterMgr *a) {
         c = a->mUnk_30[i].mColor;
         func_01ff90a0(&a->mUnk_30[i]);
         d = a->mUnk_30[i].mColor;
-        if (func_020b63a0(&a->mUnk_94[i]) == 0) {
-            func_020b62ac(&a->mUnk_94[i], 0, 128);
+        if (GetVramPaletteOffset(&a->mUnk_94[i]) == 0) {
+            AllocTextureVram(&a->mUnk_94[i], 0, 128);
         }
-        if (func_020b63a0(&a->mUnk_94[i]) != 0 && c != d) {
+        if (GetVramPaletteOffset(&a->mUnk_94[i]) != 0 && c != d) {
             q = a->mUnk_d0[i];
             for (j = 0; j < 64; j++) {
                 *q++ = d;

@@ -5,45 +5,45 @@
 #include "main/code_020b20b0.h"
 
 // Counted reference to one VRAM block; mSource lets equal loads share it.
-struct Unk020b5504B {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ Unk020b5214B *mUnk_04;
-    /* 08 */ Unk020b5504B *mUnk_08;
-    /* 0c */ Unk020b5504B *mUnk_0c;
-    /* 10 */ const void *mUnk_10;
+struct VramRef {
+    /* 00 */ u32 mRefCount;
+    /* 04 */ HeapBlock *mBlock;
+    /* 08 */ VramRef *mPrev;
+    /* 0c */ VramRef *mNext;
+    /* 10 */ const void *mSource;
 };
 
 // Texture and palette VRAM; a released block is freed by the second update after its release.
-class Unk020b5504 {
+class TextureVramMgr {
 public:
-    Unk020b5504();
-    ~Unk020b5504();
+    TextureVramMgr();
+    ~TextureVramMgr();
     static void operator delete(void *a) {
         ::operator delete(a);
     }
 
-    /* 0000 */ Unk020b5504B *mUnk_0000;
-    /* 0004 */ Unk020b5504B *mUnk_0004;
-    /* 0008 */ Unk020b5504B *mUnk_0008;
-    /* 000c */ Unk020b5504B *mUnk_000c;
-    /* 0010 */ Unk020b5504B *mUnk_0010;
+    /* 0000 */ VramRef *mTextureRefs;
+    /* 0004 */ VramRef *mPaletteRefs;
+    /* 0008 */ VramRef *mFreeRefs;
+    /* 000c */ VramRef *mReleasedRefs;
+    /* 0010 */ VramRef *mFreePendingRefs;
     /* 0014 */ u8 pad_0014[0x2800];
-    /* 2814 */ BlockHeap mUnk_2814;
-    /* 2824 */ BlockHeap mUnk_2824;
-    /* 2834 */ BlockHeap mUnk_2834;
+    /* 2814 */ BlockHeap mFreeNodeHeap;
+    /* 2824 */ BlockHeap mTextureHeap;
+    /* 2834 */ BlockHeap mPaletteHeap;
 };
 
-void NopVramManagerHeaps(Unk020b5504 *manager);
-void FreeDelayedVramRefs(Unk020b5504 *manager);
-void func_020b55d0(Unk020b5504 *manager);
-void func_020b5600(Unk020b5504 *manager, u32 textureSize, u32 paletteSize);
+void NopVramManagerHeaps(TextureVramMgr *manager);
+void FreeDelayedVramRefs(TextureVramMgr *manager);
+void FreeAllReleasedVramRefs(TextureVramMgr *manager);
+void ResetVramHeaps(TextureVramMgr *manager, u32 textureSize, u32 paletteSize);
 
-void ReleasePaletteRef(Unk020b5504 *manager, Unk020b5504B *ref);
+void ReleasePaletteRef(TextureVramMgr *manager, VramRef *ref);
 
-Unk020b5504B *func_020b56d0(Unk020b5504 *manager, u32 size);
-Unk020b5504B *func_020b578c(Unk020b5504 *manager, u32 size);
+VramRef *AllocPaletteRefFromEnd(TextureVramMgr *manager, u32 size);
+VramRef *AllocPaletteRefFromStart(TextureVramMgr *manager, u32 size);
 
-void ReleaseTextureRef(Unk020b5504 *manager, Unk020b5504B *ref);
+void ReleaseTextureRef(TextureVramMgr *manager, VramRef *ref);
 
-Unk020b5504B *func_020b589c(Unk020b5504 *manager, u32 size);
-Unk020b5504B *func_020b5958(Unk020b5504 *manager, u32 size);
+VramRef *AllocTextureRefFromEnd(TextureVramMgr *manager, u32 size);
+VramRef *AllocTextureRefFromStart(TextureVramMgr *manager, u32 size);

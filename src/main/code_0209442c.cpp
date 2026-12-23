@@ -166,7 +166,7 @@ Yakumono::Yakumono(Unk02040018R *b, Unk02040018E *c)
         mUnk_498 = 0;
     }
     if (mUnk_498 != 0 && mUnk_498->mUnk_1e != 0) {
-        GetBillboardTexture(&(Billboard &) *this)->mUnk_00 |= 0x20;
+        GetBillboardTexture(&(Billboard &) *this)->mFlags |= 0x20;
     }
     Unk02092d04I *i2 = gYakumonoCsv->mYakumonoList[mUnk_48c].mUnk_00;
     const void *d;

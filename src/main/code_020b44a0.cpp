@@ -12,7 +12,7 @@ static inline s32 IsSizedFileOpen(FSFile *file) {
     return (file->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-u32 func_020b4554(FSFile *file) {
+u32 GetFileDataSize(FSFile *file) {
     u32 size;
     if (IsSizedFileOpen(file) != 0) {
         if (((CompressibleFile *) file)->mIsCompressed == 0) {
@@ -29,7 +29,7 @@ u32 func_020b4554(FSFile *file) {
     return size;
 }
 
-BOOL func_020b44a0(FSFile *file, void *buffer, s32 maxSize, ...) {
+BOOL ReadFileData(FSFile *file, void *buffer, s32 maxSize, ...) {
     s32 size;
     u8 *chunk;
     s32 type;

@@ -2,7 +2,7 @@
 #include "code_020c6014.h"
 #include "code_020c6950.h"
 
-void (*gUserExceptionHandler)(struct Unk020b4998 *a);
+void (*gUserExceptionHandler)(struct ExceptionContext *a);
 struct Unk020f6c14 *gDebugExceptionVector;
 s32 OSi_UserExceptionHandlerArg;
 UnkExContext OSi_ExContext;
@@ -31,7 +31,7 @@ void InitException(void) {
     gUserExceptionHandler = 0;
 }
 
-void SetUserExceptionHandler(void (*a)(struct Unk020b4998 *), s32 b) {
+void SetUserExceptionHandler(void (*a)(struct ExceptionContext *), s32 b) {
     gUserExceptionHandler = a;
     OSi_UserExceptionHandlerArg = b;
 }

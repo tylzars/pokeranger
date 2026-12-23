@@ -7,5 +7,5 @@ void ResetPaletteBlend(void *self) {
     blend->mUnk_0e = 0;
     blend->mUnk_10 = 0;
     blend->mUnk_0c = 0;
-    func_020b6468(blend);
+    ReleaseTextureVram(blend);
 }

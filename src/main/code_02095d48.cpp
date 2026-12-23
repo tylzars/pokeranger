@@ -63,7 +63,7 @@ ObjPlttVramMgrBase::ObjPlttVramMgrBase() {
     }
     mNodeHeap.mStart = 0;
     mNodeHeap.mEnd = 128;
-    Unk020b5214B *q = mNodes;
+    HeapBlock *q = mNodes;
     for (s32 i = 0; i < 128; i++, q++) {
         AllocHeapBlockFromStart(&mNodeHeap, q, 1, 1);
     }
@@ -115,8 +115,8 @@ PaletteVramRef *FindFreePaletteVramRef(Unk02095ff4 *mgr) {
 PaletteVramRef *AllocPaletteVram(ObjPlttVramMgrBase *mgr, signed char *data, s32 colorCount, u32 size) {
     PaletteVramEntry *entry;
     s32 isExt = 0;
-    Unk020b5214B *node;
-    Unk020b5214B *block;
+    HeapBlock *node;
+    HeapBlock *block;
     signed char *other;
     signed char *wanted;
     u32 i;

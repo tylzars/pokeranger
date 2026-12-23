@@ -292,53 +292,53 @@ Map::Map(Unk0204efa8A *a, Unk020519ccB *b, s32 c, s32 d, s32 e)
         }
     }
     if (h == 0 && i == 0) {
-        u8 *x = func_020b4fb0(mUnk_0314, "BgAnimDefault");
+        u8 *x = FindDataFileEntry(mUnk_0314, "BgAnimDefault");
         if (x == 0) {
-            x = func_020b4fb0(mUnk_0314, "DEFAULT");
+            x = FindDataFileEntry(mUnk_0314, "DEFAULT");
         }
         if (x != 0) {
             func_02054070(mUnk_19dc, (Unk02096248F *) x);
         }
-        x = func_020b4fb0(mUnk_0314, "BgAnimDefault2");
+        x = FindDataFileEntry(mUnk_0314, "BgAnimDefault2");
         if (x == 0) {
-            x = func_020b4fb0(mUnk_0314, "DEFAULT2");
+            x = FindDataFileEntry(mUnk_0314, "DEFAULT2");
         }
         if (x != 0) {
             func_02054070(mUnk_19dc, (Unk02096248F *) x);
         }
-        x = func_020b4fb0(mUnk_0314, "DEFAULT3");
+        x = FindDataFileEntry(mUnk_0314, "DEFAULT3");
         if (x != 0) {
             func_02054070(mUnk_19dc, (Unk02096248F *) x);
         }
-        x = func_020b4fb0(mUnk_0314, "DEFAULT4");
+        x = FindDataFileEntry(mUnk_0314, "DEFAULT4");
         if (x != 0) {
             func_02054070(mUnk_19dc, (Unk02096248F *) x);
         }
-        x = func_020b4fb0(mUnk_0314, "DEFAULT5");
+        x = FindDataFileEntry(mUnk_0314, "DEFAULT5");
         if (x != 0) {
             func_02054070(mUnk_19dc, (Unk02096248F *) x);
         }
-        x = func_020b4fb0(mUnk_0314, "DEFAULT6");
+        x = FindDataFileEntry(mUnk_0314, "DEFAULT6");
         if (x != 0) {
             func_02054070(mUnk_19dc, (Unk02096248F *) x);
         }
-        x = func_020b4fb0(mUnk_0314, "DEFAULT7");
+        x = FindDataFileEntry(mUnk_0314, "DEFAULT7");
         if (x != 0) {
             func_02054070(mUnk_19dc, (Unk02096248F *) x);
         }
-        x = func_020b4fb0(mUnk_0314, "DEFAULT8");
+        x = FindDataFileEntry(mUnk_0314, "DEFAULT8");
         if (x != 0) {
             func_02054070(mUnk_19dc, (Unk02096248F *) x);
         }
-        x = func_020b4fb0(mUnk_0314, "DEFAULT9");
+        x = FindDataFileEntry(mUnk_0314, "DEFAULT9");
         if (x != 0) {
             func_02054070(mUnk_19dc, (Unk02096248F *) x);
         }
-        x = func_020b4fb0(mUnk_0314, "DEFAULT10");
+        x = FindDataFileEntry(mUnk_0314, "DEFAULT10");
         if (x != 0) {
             func_02054070(mUnk_19dc, (Unk02096248F *) x);
         }
-        x = func_020b4fb0(mUnk_0314, "DEFAULT11");
+        x = FindDataFileEntry(mUnk_0314, "DEFAULT11");
         if (x != 0) {
             func_02054070(mUnk_19dc, (Unk02096248F *) x);
         }
@@ -413,11 +413,11 @@ Map::Map(Unk0204efa8A *a, Unk020519ccB *b, s32 c, s32 d, s32 e)
     u8 *x = 0;
     if (a->mUnk_0e != 0) {
         if (a->mUnk_0d != 0) {
-            x = func_020b4fb0(mUnk_0314, "freemode");
+            x = FindDataFileEntry(mUnk_0314, "freemode");
         } else if (a->mUnk_10 != 0) {
-            x = func_020b4fb0(mUnk_0314, "common");
+            x = FindDataFileEntry(mUnk_0314, "common");
         } else if (a->mUnk_04 != -1) {
-            Unk020519ccN *t = (Unk020519ccN *) func_020b4fb0(mUnk_0314, "mission");
+            Unk020519ccN *t = (Unk020519ccN *) FindDataFileEntry(mUnk_0314, "mission");
             if (t != 0) {
                 for (; t->mUnk_00 != -1; t++) {
                     if (t->mUnk_00 == a->mUnk_04) {
@@ -430,9 +430,9 @@ Map::Map(Unk0204efa8A *a, Unk020519ccB *b, s32 c, s32 d, s32 e)
     } else {
         s32 w = a->mUnk_04;
         if (w == 0) {
-            x = func_020b4fb0(mUnk_0314, "freemode");
+            x = FindDataFileEntry(mUnk_0314, "freemode");
         } else if (w != -1) {
-            Unk020519ccN *t = (Unk020519ccN *) func_020b4fb0(mUnk_0314, "mission");
+            Unk020519ccN *t = (Unk020519ccN *) FindDataFileEntry(mUnk_0314, "mission");
             if (t != 0) {
                 for (; t->mUnk_00 != -1; t++) {
                     if (t->mUnk_00 == w) {
@@ -443,7 +443,7 @@ Map::Map(Unk0204efa8A *a, Unk020519ccB *b, s32 c, s32 d, s32 e)
             }
         }
         if (x == 0) {
-            x = func_020b4fb0(mUnk_0314, "common");
+            x = FindDataFileEntry(mUnk_0314, "common");
         }
     }
     if (NopGetSpawnSection(a->mUnk_00) != 0) {
@@ -4154,7 +4154,7 @@ s32 MapSnatch::vfunc_81(UnkStruct_020346f0 *a) {
 inline MapBase::~MapBase() {}
 
 static inline u32 func_020486f4_inline(FSFile *f, s32 n) {
-    return func_020b4554(f) * n;
+    return GetFileDataSize(f) * n;
 }
 
 static inline s32 func_020486f4_inline2(FSFile *f) {
@@ -4329,7 +4329,7 @@ MapMgr::MapMgr() : mUnk_56b8(0x5c) {
 }
 
 Billboard::Billboard() {
-    func_020b6494(&mUnk_3c);
+    ConstructTextureVram(&mUnk_3c);
     InitPaletteBlend(&mUnk_8c);
     func_02002274(&mUnk_2a0);
     InitBillboard(this);
@@ -4337,20 +4337,20 @@ Billboard::Billboard() {
 
 void MapMgr::func_020486f4() {
     FSFile f;
-    Unk020b4f84 d;
-    func_020b46d8(&f, "map/map_csv");
+    DataFile d;
+    InitAndOpenFile(&f, "map/map_csv");
     mUnk_6f34 = func_020b20e8(func_020486f4_inline(&f, 1));
-    func_020b44a0(&f, mUnk_6f34, 0);
-    DC_FlushRange(mUnk_6f34, func_020b4554(&f));
+    ReadFileData(&f, mUnk_6f34, 0);
+    DC_FlushRange(mUnk_6f34, GetFileDataSize(&f));
     {
-        u32 s = func_020b4554(&f);
+        u32 s = GetFileDataSize(&f);
         void *t = mUnk_6f34;
-        func_020b5124(&d);
-        func_020b5148(&d, t, s);
+        ClearDataFile(&d);
+        LoadDataFileData(&d, t, s);
     }
-    mUnk_6f38 = (Unk02003260P *) func_020b4fb0(&d, "mapparam");
-    Unk02003260X *q = (Unk02003260X *) func_020b4fb0(&d, "attrparam");
-    Unk02003260X *e = (Unk02003260X *) func_020b4fb0(&d, "attrparamend");
+    mUnk_6f38 = (Unk02003260P *) FindDataFileEntry(&d, "mapparam");
+    Unk02003260X *q = (Unk02003260X *) FindDataFileEntry(&d, "attrparam");
+    Unk02003260X *e = (Unk02003260X *) FindDataFileEntry(&d, "attrparamend");
     s32 n = e - q;
     Unk02003260X *m = q;
     s32 i;
@@ -4372,8 +4372,8 @@ void MapMgr::func_020486f4() {
             }
         }
     }
-    u8 *a = func_020b4fb0(&d, "mapeventlist");
-    u8 *b = func_020b4fb0(&d, "mapeventlistend");
+    u8 *a = FindDataFileEntry(&d, "mapeventlist");
+    u8 *b = FindDataFileEntry(&d, "mapeventlistend");
     if (a != 0 && b != 0) {
         mUnk_73c4 = (Unk02003260Q *) a;
         mUnk_73c0 = (b - a) / 0x58;
@@ -4381,8 +4381,8 @@ void MapMgr::func_020486f4() {
         mUnk_73c4 = 0;
         mUnk_73c0 = 0;
     }
-    a = func_020b4fb0(&d, "yakumsg");
-    b = func_020b4fb0(&d, "yakumsgend");
+    a = FindDataFileEntry(&d, "yakumsg");
+    b = FindDataFileEntry(&d, "yakumsgend");
     if (a != 0 && b != 0) {
         mUnk_73cc = (Unk02003260R *) a;
         mUnk_73c8 = (b - a) / 0x3c;
@@ -4390,7 +4390,7 @@ void MapMgr::func_020486f4() {
         mUnk_73cc = 0;
         mUnk_73c8 = 0;
     }
-    mUnk_73bc = (Unk02048accN *) func_020b4fb0(&d, "mapenv");
+    mUnk_73bc = (Unk02048accN *) FindDataFileEntry(&d, "mapenv");
     if (func_020486f4_inline2(&f)) {
         FS_CloseFile(&f);
     }

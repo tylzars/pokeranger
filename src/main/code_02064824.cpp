@@ -29,7 +29,7 @@ void ResetEffectFileCache(EffectFileCache *cache) {
 
 Unk02007048B *FindOrLoadEffectFile(EffectFileCache *cache, const char *name) {
     FSFile file;
-    Unk020b4f84 archive;
+    DataFile archive;
     EffectFileEntry *entry = FindEffectFile(cache, name);
     EffectFileEntry *last;
     u32 size;
@@ -46,15 +46,15 @@ Unk02007048B *FindOrLoadEffectFile(EffectFileCache *cache, const char *name) {
             last->mNext = entry;
         }
         func_020d5948((u8 *) entry, (const u8 *) name, EFFECT_FILE_NAME_LENGTH);
-        func_020b46d8(&file, name);
-        size = ((func_020b4554(&file) >> 2) + 1) << 2;
+        InitAndOpenFile(&file, name);
+        size = ((GetFileDataSize(&file) >> 2) + 1) << 2;
         fileData = (u8 *) TakeEffectFileBytes(cache, size);
-        if (fileData != NULL && func_020b44a0(&file, fileData, 0) != 0) {
-            DC_FlushRange(fileData, func_020b4554(&file));
-            size = func_020b4554(&file);
-            func_020b5124(&archive);
-            func_020b5148(&archive, fileData, size);
-            entry->mData = (Unk02007048B *) func_020b4f84(&archive, 0);
+        if (fileData != NULL && ReadFileData(&file, fileData, 0) != 0) {
+            DC_FlushRange(fileData, GetFileDataSize(&file));
+            size = GetFileDataSize(&file);
+            ClearDataFile(&archive);
+            LoadDataFileData(&archive, fileData, size);
+            entry->mData = (Unk02007048B *) GetDataFileEntry(&archive, 0);
             data = entry->mData;
             if (func_020648bc_inline(&file)) {
                 FS_CloseFile(&file);

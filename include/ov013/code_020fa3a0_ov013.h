@@ -209,7 +209,7 @@ struct Unk021075d0 {
 #include "sound_archive_load.h"
 
 static inline u32 func_ov013_02101c6c_inline(FSFile *f, s32 n) {
-    return (((func_020b4554(f) >> 2) + 1) << 2) * n;
+    return (((GetFileDataSize(f) >> 2) + 1) << 2) * n;
 }
 
 struct Unk021074ac {

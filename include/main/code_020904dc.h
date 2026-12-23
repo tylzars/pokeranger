@@ -3,7 +3,7 @@
 #include "types.h"
 
 struct Unk02090a0c;
-struct Unk020b60f8B;
+struct TexturePiece;
 struct Unk020f4730;
 
 #define SHADOW_COUNT 12
@@ -27,7 +27,7 @@ struct ShadowHeaderLink {
 };
 
 struct ShadowImage {
-    /* 0x00 */ Unk020b60f8B *mData;
+    /* 0x00 */ TexturePiece *mData;
     /* 0x04 */ u16 mByteCount;
 };
 

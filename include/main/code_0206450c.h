@@ -11,7 +11,7 @@
 struct CachedDataFile {
     /* 0x00 */ CachedDataFile *mPrev;
     /* 0x04 */ CachedDataFile *mNext;
-    /* 0x08 */ Unk020b4f84 mFile;
+    /* 0x08 */ DataFile mFile;
     /* 0x44 */ void *mData;
     /* 0x48 */ const char *mPath;
     /* 0x4c */ u32 mSize;

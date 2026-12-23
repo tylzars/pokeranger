@@ -136,7 +136,7 @@ void func_020b0dc0() {
 
 HSN::Initialize::Initialize(Unk02000b88B *a) {
     data_020f1870 = mUnk_04;
-    func_020b4988((s32) &mUnk_1c);
+    SetExceptionHandlerPointer((s32) &mUnk_1c);
     data_020f186c = &mUnk_20;
     func_020b2e34(&mUnk_24);
     func_020b0d20();
@@ -152,7 +152,7 @@ void HSN::Initialize::func_020b0d20() {
     func_020b0e14();
     func_020b0dc0();
     func_020b10c0(&mUnk_20);
-    func_020b494c(&mUnk_1c);
+    InstallExceptionHandler(&mUnk_1c);
     u32 l = OS_GetLockID();
     mUnk_34 = l;
     func_020b2e10(&mUnk_24);
@@ -165,7 +165,7 @@ static inline s32 func_020b0ce0_inline(const Unk02000b88B *a) {
 HSN::InitializeStd::InitializeStd(Unk02000b88B *a) : Initialize(a) {
     func_020b0c68();
     if (a->mUnk_0c != 0) {
-        func_020b46fc((Unk020b46fc *) mUnk_40);
+        LoadFileSystemTable((FileSystemTable *) mUnk_40);
     }
     if (a->mUnk_08 != -1) {
         SetDefaultFsDma(func_020b0ce0_inline(a));
@@ -174,9 +174,9 @@ HSN::InitializeStd::InitializeStd(Unk02000b88B *a) : Initialize(a) {
 
 void HSN::InitializeStd::func_020b0c68() {
     mUnk_3c = new (0) HSN::ControllerStd();
-    mUnk_40 = new (0) Unk020b4734(-1);
+    mUnk_40 = new (0) FileSystem(-1);
     mUnk_44 = new (0) Unk020b6714();
-    mUnk_4c = new (0) Unk020b4780();
+    mUnk_4c = new (0) Microphone();
     mUnk_38 = 0;
     func_02000fe0();
 }
@@ -185,12 +185,12 @@ void HSN::InitializeStd::func_02000fe0() {
     if (mUnk_38 != 0) {
         delete mUnk_38;
     }
-    mUnk_38 = new (1) Unk020b5504();
+    mUnk_38 = new (1) TextureVramMgr();
 }
 
 inline HSN::Initialize::~Initialize() {
     data_020f186c = 0;
-    func_020b4974(&mUnk_1c);
+    ClearExceptionHandlerPointer(&mUnk_1c);
     data_020f1870 = 0;
     data_020f1868 = 0;
 }

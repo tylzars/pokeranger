@@ -96,7 +96,7 @@ static void func_0200103c_inline(HSN::ObjLinkM<HSN::HeapBase> *a) {
 
 HSN::Initialize::~Initialize() {
     data_020f186c = 0;
-    func_020b4974(&mUnk_1c);
+    ClearExceptionHandlerPointer(&mUnk_1c);
     data_020f1870 = 0;
     data_020f1868 = 0;
 }

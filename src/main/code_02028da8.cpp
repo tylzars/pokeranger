@@ -209,19 +209,19 @@ void UnkStruct_02028ee4::func_02028ee4() {
 }
 
 UnkStruct_02028da8::UnkStruct_02028da8() {
-    Unk020b4f84 u;
+    DataFile u;
     FSFile f;
     mUnk_c8 = 0;
     InitFile(&f);
-    if (func_020b45b8(&f, "timebonus.dat")) {
-        mUnk_c0 = func_020b20e8(((func_020b4554(&f) >> 2) + 1) << 2);
-        func_020b44a0(&f, mUnk_c0, 0);
-        DC_FlushRange(mUnk_c0, func_020b4554(&f));
-        u32 n = func_020b4554(&f);
+    if (OpenCompressibleFile(&f, "timebonus.dat")) {
+        mUnk_c0 = func_020b20e8(((GetFileDataSize(&f) >> 2) + 1) << 2);
+        ReadFileData(&f, mUnk_c0, 0);
+        DC_FlushRange(mUnk_c0, GetFileDataSize(&f));
+        u32 n = GetFileDataSize(&f);
         void *q = mUnk_c0;
-        func_020b5124(&u);
-        func_020b5148(&u, q, n);
-        mUnk_c4 = (Unk02007048B *) func_020b4f84(&u, 0);
+        ClearDataFile(&u);
+        LoadDataFileData(&u, q, n);
+        mUnk_c4 = (Unk02007048B *) GetDataFileEntry(&u, 0);
     }
     if (func_02028e28_inline(&f)) {
         FS_CloseFile(&f);

@@ -7,7 +7,7 @@
 #pragma thumb off
 
 inline Billboard::Billboard(Unk02007048B *data) {
-    func_020b6494(&mUnk_3c);
+    ConstructTextureVram(&mUnk_3c);
     InitPaletteBlend(&mUnk_8c);
     func_02002274(&mUnk_2a0);
     InitBillboard(this);

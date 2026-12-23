@@ -138,7 +138,8 @@ CharacterMgr::CharacterMgr(u32 b) {
     mUnk_24 = 0;
     mUnk_28 = -1;
     __cxa_vec_ctor((u8 *) mUnk_30, 5, 20, (void (*)(void *)) ConstructColorFade, func_02003a78);
-    __cxa_vec_ctor((u8 *) mUnk_94, 5, 12, (void (*)(void *)) func_020b6494, (void (*)(void *)) func_020b6480);
+    __cxa_vec_ctor((u8 *) mUnk_94, 5, 12, (void (*)(void *)) ConstructTextureVram,
+                   (void (*)(void *)) DestructTextureVram);
     data_020f1884 = this;
     mUnk_08 = (Unk02003260A *) func_020b20e8(mUnk_04 * 0x920);
     q = mUnk_08;
@@ -173,7 +174,7 @@ CharacterMgr::~CharacterMgr() {
     func_020b20b0(mUnk_14);
     func_020b20b0(mUnk_10);
     func_020b20b0(mUnk_0c);
-    __cxa_vec_cleanup((u8 *) mUnk_94, 5, 12, (void (*)(void *)) func_020b6480);
+    __cxa_vec_cleanup((u8 *) mUnk_94, 5, 12, (void (*)(void *)) DestructTextureVram);
     __cxa_vec_cleanup((u8 *) mUnk_30, 5, 20, func_02003a78);
 }
 

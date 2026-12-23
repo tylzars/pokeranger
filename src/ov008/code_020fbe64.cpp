@@ -72,24 +72,24 @@ void *func_ov008_020fcb78(void *a) {
     u8 *r;
     u32 n;
     u32 k = 1;
-    func_020b46d8(&f1, "/staffroll/staffroll_end_t");
-    p = (u8 *) func_020b20e8(func_020b4554(&f1) * k);
-    func_020b44a0(&f1, p, 0);
-    func_020b46d8(&f2, "/staffroll/staffroll_end_p");
-    q = (u16 *) func_020b20e8(((func_020b4554(&f2) >> 1) + 1) << 1);
-    func_020b44a0(&f2, q, 0);
-    for (i = 0; i < func_020b4554(&f1); i++) {
+    InitAndOpenFile(&f1, "/staffroll/staffroll_end_t");
+    p = (u8 *) func_020b20e8(GetFileDataSize(&f1) * k);
+    ReadFileData(&f1, p, 0);
+    InitAndOpenFile(&f2, "/staffroll/staffroll_end_p");
+    q = (u16 *) func_020b20e8(((GetFileDataSize(&f2) >> 1) + 1) << 1);
+    ReadFileData(&f2, q, 0);
+    for (i = 0; i < GetFileDataSize(&f1); i++) {
         r = p + i;
         n = p[i];
-        if (n < func_020b4554(&f2)) {
+        if (n < GetFileDataSize(&f2)) {
             s32 v = q[*r];
             *r = ((v & 0x3c0) >> 2) | ((v & 0x1e) >> 1);
         }
     }
     func_020b20b0(q);
-    DC_FlushRange(p, func_020b4554(&f1));
+    DC_FlushRange(p, GetFileDataSize(&f1));
     GX_BeginLoadTex();
-    GX_LoadTex(p, 0x10000, func_020b4554(&f1));
+    GX_LoadTex(p, 0x10000, GetFileDataSize(&f1));
     GX_EndLoadTex();
     func_020b20b0(p);
     if (func_ov008_020fcb78_inline(&f2) != 0) {
@@ -98,20 +98,20 @@ void *func_ov008_020fcb78(void *a) {
     if (func_ov008_020fcb78_inline(&f1) != 0) {
         FS_CloseFile(&f1);
     }
-    func_020b46d8(&f3, "/staffroll/staffroll_koma_t");
-    p = (u8 *) func_020b20e8(func_020b4554(&f3) * k);
-    func_020b44a0(&f3, p, 0);
-    DC_FlushRange(p, func_020b4554(&f3));
+    InitAndOpenFile(&f3, "/staffroll/staffroll_koma_t");
+    p = (u8 *) func_020b20e8(GetFileDataSize(&f3) * k);
+    ReadFileData(&f3, p, 0);
+    DC_FlushRange(p, GetFileDataSize(&f3));
     GX_BeginLoadTex();
-    GX_LoadTex(p, 0x14000, func_020b4554(&f3));
+    GX_LoadTex(p, 0x14000, GetFileDataSize(&f3));
     GX_EndLoadTex();
     func_020b20b0(p);
-    func_020b46d8(&f4, "/staffroll/staffroll_koma_p");
-    q = (u16 *) func_020b20e8(((func_020b4554(&f4) >> 1) + 1) << 1);
-    func_020b44a0(&f4, q, 0);
-    DC_FlushRange(q, func_020b4554(&f4));
+    InitAndOpenFile(&f4, "/staffroll/staffroll_koma_p");
+    q = (u16 *) func_020b20e8(((GetFileDataSize(&f4) >> 1) + 1) << 1);
+    ReadFileData(&f4, q, 0);
+    DC_FlushRange(q, GetFileDataSize(&f4));
     GX_BeginLoadTexPltt();
-    LoadTexPltt(q, 0x1200, ((func_020b4554(&f4) >> 1) + 1) << 1);
+    LoadTexPltt(q, 0x1200, ((GetFileDataSize(&f4) >> 1) + 1) << 1);
     EndLoadTexPltt();
     func_020b20b0(q);
     if (func_ov008_020fcb78_inline(&f4) != 0) {
@@ -516,8 +516,8 @@ Unk020fc4f4B *func_ov008_020fbf0c(Unk020fc4f4B *a, u32 b) {
     q->mUnk_04 = 0;
     q->mUnk_08 = 0;
     sprintf((char *) v1, "/staffroll/staffroll_back%02d_c", b);
-    func_020b46d8(&f1, v1);
-    r6 = func_ov008_020fc4fc(func_020b4554(&f1));
+    InitAndOpenFile(&f1, v1);
+    r6 = func_ov008_020fc4fc(GetFileDataSize(&f1));
     m[3] = *(Unk020fc4f4G *) __clear(&m[0], 1);
     r7 = a->mUnk_00.mUnk_04;
     if (r6 > r7) {
@@ -526,11 +526,11 @@ Unk020fc4f4B *func_ov008_020fbf0c(Unk020fc4f4B *a, u32 b) {
         __clear(&m[6], 1);
         a->mUnk_00.mUnk_04 = a->mUnk_00.mUnk_04 - (r7 - r6);
     }
-    func_020b44a0(&f1, a->mUnk_00.mUnk_00, 0);
+    ReadFileData(&f1, a->mUnk_00.mUnk_00, 0);
     DC_FlushRange(a->mUnk_00.mUnk_00, a->mUnk_00.mUnk_04);
     sprintf((char *) v1, "/staffroll/staffroll_back%02d_p", b);
-    func_020b46d8(&f2, v1);
-    r6 = func_ov008_020fc4fc(func_020b4554(&f2));
+    InitAndOpenFile(&f2, v1);
+    r6 = func_ov008_020fc4fc(GetFileDataSize(&f2));
     m[4] = *(Unk020fc4f4G *) __clear(&m[1], 1);
     r7 = a->mUnk_18.mUnk_04;
     if (r6 > r7) {
@@ -539,11 +539,11 @@ Unk020fc4f4B *func_ov008_020fbf0c(Unk020fc4f4B *a, u32 b) {
         __clear(&m[7], 1);
         a->mUnk_18.mUnk_04 = a->mUnk_18.mUnk_04 - (r7 - r6);
     }
-    func_020b44a0(&f2, a->mUnk_18.mUnk_00, 0);
+    ReadFileData(&f2, a->mUnk_18.mUnk_00, 0);
     DC_FlushRange(a->mUnk_18.mUnk_00, a->mUnk_18.mUnk_04);
     sprintf((char *) v1, "/staffroll/staffroll_back%02d_s", b);
-    func_020b46d8(&f3, v1);
-    b = func_ov008_020fc4fc(func_020b4554(&f3));
+    InitAndOpenFile(&f3, v1);
+    b = func_ov008_020fc4fc(GetFileDataSize(&f3));
     m[5] = *(Unk020fc4f4G *) __clear(&m[2], 1);
     r6 = a->mUnk_0c.mUnk_04;
     if (b > r6) {
@@ -552,7 +552,7 @@ Unk020fc4f4B *func_ov008_020fbf0c(Unk020fc4f4B *a, u32 b) {
         __clear(&m[8], 1);
         a->mUnk_0c.mUnk_04 = a->mUnk_0c.mUnk_04 - (r6 - b);
     }
-    func_020b44a0(&f3, a->mUnk_0c.mUnk_00, 0);
+    ReadFileData(&f3, a->mUnk_0c.mUnk_00, 0);
     DC_FlushRange(a->mUnk_0c.mUnk_00, a->mUnk_0c.mUnk_04);
     if (func_ov008_020fbf0c_inline(&f3) != 0) {
         FS_CloseFile(&f3);

@@ -165,10 +165,10 @@ extern "C" void func_01ffaf24(Obj *a, s32 b) {
                     DC_FlushRange(buf, n);
                     if ((a->mUnk_28 & 0x20) != 0) {
                         func_020b6618(data_020f5008, 150, (s32) GXS_LoadOBJ, (s32) buf,
-                                      off + a->mUnk_20->mBlock->mUnk_00, n);
+                                      off + a->mUnk_20->mBlock->mStart, n);
                     } else {
-                        func_020b6618(data_020f5008, 150, (s32) GX_LoadOBJ, (s32) buf,
-                                      off + a->mUnk_20->mBlock->mUnk_00, n);
+                        func_020b6618(data_020f5008, 150, (s32) GX_LoadOBJ, (s32) buf, off + a->mUnk_20->mBlock->mStart,
+                                      n);
                     }
                     off += n;
                     n = 0;
@@ -185,9 +185,9 @@ extern "C" void func_01ffaf24(Obj *a, s32 b) {
     n <<= 2;
     DC_FlushRange(buf, n);
     if ((a->mUnk_28 & 0x20) != 0) {
-        func_020b6618(data_020f5008, 150, (s32) GXS_LoadOBJ, (s32) buf, off + a->mUnk_20->mBlock->mUnk_00, n);
+        func_020b6618(data_020f5008, 150, (s32) GXS_LoadOBJ, (s32) buf, off + a->mUnk_20->mBlock->mStart, n);
     } else {
-        func_020b6618(data_020f5008, 150, (s32) GX_LoadOBJ, (s32) buf, off + a->mUnk_20->mBlock->mUnk_00, n);
+        func_020b6618(data_020f5008, 150, (s32) GX_LoadOBJ, (s32) buf, off + a->mUnk_20->mBlock->mStart, n);
     }
 }
 
@@ -259,7 +259,7 @@ extern "C" void func_01ffabfc(Obj *a) {
         if (a->mUnk_24 == 0) {
             g = 0;
         } else {
-            g = (u32) a->mUnk_24->mEntry->mBlock->mUnk_00 / (a->mUnk_24->mEntry->mColorCount << 1);
+            g = (u32) a->mUnk_24->mEntry->mBlock->mStart / (a->mUnk_24->mEntry->mColorCount << 1);
         }
         o = func_020295e4(a);
         if ((a->mUnk_28 & 0x400) != 0) {
@@ -304,7 +304,7 @@ extern "C" void func_01ffabfc(Obj *a) {
             k -= x * y;
         }
         t = a->mUnk_2d + (g + ((u32) e->mUnk_04 >> 5));
-        u = k + ((u32) a->mUnk_20->mBlock->mUnk_00 >> 5);
+        u = k + ((u32) a->mUnk_20->mBlock->mStart >> 5);
         w = func_02029c5c(e->mUnk_02, e->mUnk_03);
         s32 n = e->mUnk_0a + a->mUnk_08;
         s32 p = e->mUnk_08 + a->mUnk_04;
@@ -348,14 +348,14 @@ extern "C" void func_01ffa804(Obj *a) {
     }
     e = (*((Unk020295fcN *) a->mUnk_1c)->mUnk_04)[k].mUnk_00;
     if (a->mUnk_20 != 0) {
-        w = a->mUnk_20->mBlock->mUnk_00;
+        w = a->mUnk_20->mBlock->mStart;
     } else {
         w = 0;
     }
     if (a->mUnk_24 == 0) {
         g = 0;
     } else {
-        g = (u32) a->mUnk_24->mEntry->mBlock->mUnk_00 / (a->mUnk_24->mEntry->mColorCount << 1);
+        g = (u32) a->mUnk_24->mEntry->mBlock->mStart / (a->mUnk_24->mEntry->mColorCount << 1);
     }
     if ((q1 & 0x400) != 0) {
         e = (Unk020295fcP *) ((u16 *) e + (n1 - 1) * 3);

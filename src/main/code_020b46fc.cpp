@@ -14,9 +14,9 @@
 #pragma thumb on
 #pragma optimization_level 0
 
-Unk020b4780 *data_020f4ff0;
+Microphone *gMicrophone;
 s32 gCompressionHeader;
-Unk020b4734 *gFileSystem;
+FileSystem *gFileSystem;
 s32 gMicBufferFullCount;
 
 void OnMicBufferFull(s32 result, s8 *buffer, ...) {
@@ -34,52 +34,52 @@ void OnMicBufferFull(s32 result, s8 *buffer, ...) {
     }
 }
 
-Unk020b4780::Unk020b4780() {
+Microphone::Microphone() {
     u32 b;
-    mUnk_1c = 0;
-    mUnk_20 = MIC_STATE_OFF;
-    mUnk_24 = 0;
-    data_020f4ff0 = this;
-    mUnk_28 = (u32) func_020b0e98(data_020f1870, 0, 0x102);
-    b = 0x40 - (mUnk_28 & 0x3f);
-    mUnk_2c = mUnk_28 + b;
-    mUnk_00 = 2;
-    mUnk_04 = mUnk_2c;
-    mUnk_08 = MIC_BUFFER_SIZE;
+    mSamplingDisabled = 0;
+    mState = MIC_STATE_OFF;
+    mSkipRemaining = 0;
+    gMicrophone = this;
+    mBufferBlock = (u32) func_020b0e98(data_020f1870, 0, 0x102);
+    b = 0x40 - (mBufferBlock & 0x3f);
+    mAlignedBuffer = mBufferBlock + b;
+    mSamplingType = 2;
+    mSamplingBuffer = mAlignedBuffer;
+    mSamplingBufferSize = MIC_BUFFER_SIZE;
     mUnk_0c = 0x105d;
     mUnk_10 = 1;
-    mUnk_14 = OnMicBufferFull;
-    mUnk_18 = mUnk_2c;
+    mSamplingCallback = OnMicBufferFull;
+    mSamplingCallbackArg = mAlignedBuffer;
     MIC_Init();
-    func_020b4828(this, FALSE);
+    SetMicrophoneEnabled(this, FALSE);
 }
 
-void func_020b4828(Unk020b4780 *mic, u8 enable, ...) {
+void SetMicrophoneEnabled(Microphone *mic, u8 enable, ...) {
     u32 status;
     u32 result;
     result = GetAmplifier(&status);
     if (enable != 0) {
         if (status == 0) {
             result = PM_SetAmp(1);
-            mic->mUnk_30 = OS_GetTick();
-            mic->mUnk_20 = MIC_STATE_WARMING;
+            mic->mAmpOnTick = OS_GetTick();
+            mic->mState = MIC_STATE_WARMING;
         }
     } else if (status == 1) {
         result = PM_SetAmp(0);
-        mic->mUnk_20 = MIC_STATE_OFF;
+        mic->mState = MIC_STATE_OFF;
     }
 }
 
-u32 func_020b47e0(Unk020b4780 *mic) {
+u32 SampleMicrophone(Microphone *mic) {
     u32 result;
     s32 sample;
     if (PollMicReady(mic) == 0) {
         return 0;
     }
-    if (mic->mUnk_1c == 0) {
-        result = ReadMicSample(mic->mUnk_00, &sample);
-        if (mic->mUnk_24 != 0) {
-            mic->mUnk_24 -= 1;
+    if (mic->mSamplingDisabled == 0) {
+        result = ReadMicSample(mic->mSamplingType, &sample);
+        if (mic->mSkipRemaining != 0) {
+            mic->mSkipRemaining -= 1;
             return 0;
         }
     } else {
@@ -91,16 +91,16 @@ u32 func_020b47e0(Unk020b4780 *mic) {
     return sample;
 }
 
-BOOL PollMicReady(Unk020b4780 *mic) {
+BOOL PollMicReady(Microphone *mic) {
     u32 elapsedMs;
-    switch (mic->mUnk_20) {
+    switch (mic->mState) {
         case MIC_STATE_OFF:
             return FALSE;
         case MIC_STATE_WARMING:
-            elapsedMs = _ll_udiv(_ll_mul(OS_GetTick() - mic->mUnk_30, 64), 0x82ea);
+            elapsedMs = _ll_udiv(_ll_mul(OS_GetTick() - mic->mAmpOnTick, 64), 0x82ea);
             if (elapsedMs > 0x12c) {
-                mic->mUnk_20 = MIC_STATE_READY;
-                mic->mUnk_24 = 2;
+                mic->mState = MIC_STATE_READY;
+                mic->mSkipRemaining = 2;
                 return TRUE;
             }
             return FALSE;
@@ -115,7 +115,7 @@ u32 FileSystemAllocFromIndexedHeap(u32 size, u32 heapIndex) {
     return (u32) func_020b0e98(data_020f1870, heapIndex, size);
 }
 
-Unk020b4734::Unk020b4734(u32 b, ...) {
+FileSystem::FileSystem(u32 b, ...) {
     mUnk_00 = 0;
     gFileSystem = this;
     if (IsAvailable() == 0) {
@@ -123,11 +123,11 @@ Unk020b4734::Unk020b4734(u32 b, ...) {
     }
 }
 
-u32 func_020b46fc(Unk020b46fc *table) {
+u32 LoadFileSystemTable(FileSystemTable *table) {
     u32 size;
     size = FS_TryLoadTable(0, 0);
-    table->mUnk_00 = FileSystemAllocFromIndexedHeap(_u32_div_f(size, 4) << 2, 0);
-    if (FS_TryLoadTable(table->mUnk_00, size) <= size) {
+    table->mBuffer = FileSystemAllocFromIndexedHeap(_u32_div_f(size, 4) << 2, 0);
+    if (FS_TryLoadTable(table->mBuffer, size) <= size) {
         return TRUE;
     }
     return FALSE;

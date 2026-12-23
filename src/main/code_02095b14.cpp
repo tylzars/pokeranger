@@ -32,7 +32,7 @@ ObjCharsVramMgr *InitObjCharsVramMgr(ObjCharsVramMgr *mgr, u32 vramSize) {
     mgr->mNodeHeap.mTail = NULL;
     InitBlockHeap(&mgr->mVramHeap, vramSize);
     InitBlockHeap(&mgr->mNodeHeap, 512);
-    Unk020b5214B *node = mgr->mNodes;
+    HeapBlock *node = mgr->mNodes;
     for (s32 i = 0; i < 512; i++, node++) {
         AllocHeapBlockFromStart(&mgr->mNodeHeap, node, 1, 1);
     }
@@ -50,8 +50,8 @@ ObjCharsVramMgr *InitObjCharsVramMgr(ObjCharsVramMgr *mgr, u32 vramSize) {
 #pragma thumb off
 
 CharsVramRef *AllocCharsVram(ObjCharsVramMgr *mgr, u32 size, u32 alignment) {
-    Unk020b5214B *node = mgr->mNodeHeap.mHead;
-    Unk020b5214B *block;
+    HeapBlock *node = mgr->mNodeHeap.mHead;
+    HeapBlock *block;
     CharsVramRef *ref;
     s32 i;
 
@@ -76,7 +76,7 @@ CharsVramRef *AllocCharsVram(ObjCharsVramMgr *mgr, u32 size, u32 alignment) {
     return NULL;
 }
 
-void FreeCharsVramBlock(ObjCharsVramMgr *mgr, Unk020b5214B **block) {
+void FreeCharsVramBlock(ObjCharsVramMgr *mgr, HeapBlock **block) {
     if (block != NULL) {
         if (*block != NULL) {
             RemoveHeapBlock(*block);

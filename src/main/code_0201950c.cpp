@@ -54,7 +54,7 @@ static inline s32 func_02019ff8_inline(FSFile *f) {
 }
 
 static inline u32 func_02019ff8_inline2(FSFile *f, s32 n) {
-    return func_020b4554(f) * n;
+    return GetFileDataSize(f) * n;
 }
 
 void func_0201a08c(Unk0201a5c8 *stats) {
@@ -68,10 +68,10 @@ void func_02019ff8() {
     for (i = 0; i < 8; i++) {
         FSFile f;
         InitFile(&f);
-        if (func_020b45b8(&f, paths.mUnk_00[i])) {
+        if (OpenCompressibleFile(&f, paths.mUnk_00[i])) {
             u8 *data = (u8 *) func_020b20e8(func_02019ff8_inline2(&f, 1));
-            func_020b44a0(&f, data, 0);
-            DC_FlushRange(data, func_020b4554(&f));
+            ReadFileData(&f, data, 0);
+            DC_FlushRange(data, GetFileDataSize(&f));
             func_020155c8(data_020f18ac, (Unk020155c8 *) data);
             func_020b20b0(data);
         }

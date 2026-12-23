@@ -3,4 +3,4 @@
 #include "types.h"
 #include "main/code_020b4f84.h"
 
-void func_020b5148(Unk020b4f84 *dataFile, const void *data, u32 size);
+void LoadDataFileData(DataFile *dataFile, const void *data, u32 size);

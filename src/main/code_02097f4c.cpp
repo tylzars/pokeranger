@@ -660,9 +660,9 @@ u32 ReadMessageText(MessageArgs *args, u32 textId, u16 *dest) {
         InitFile(&file);
         const char *path = GetTextFilePath(textId);
         buffer.mUnk_00 = 0;
-        if (func_020b45b8(&file, path) != 0) {
-            func_020b44a0(&file, &buffer.mUnk_00, 4);
-            func_020b44a0(&file, buffer.mUnk_04, buffer.mUnk_00);
+        if (OpenCompressibleFile(&file, path) != 0) {
+            ReadFileData(&file, &buffer.mUnk_00, 4);
+            ReadFileData(&file, buffer.mUnk_04, buffer.mUnk_00);
             opened = 1;
         } else {
             opened = 0;
@@ -671,8 +671,8 @@ u32 ReadMessageText(MessageArgs *args, u32 textId, u16 *dest) {
             u32 index = textId & 0xffff;
             u32 offset = buffer.mUnk_04[index];
             size = (buffer.mUnk_04[index + 1] - offset) << 2;
-            func_020b447c(&file, buffer.mUnk_00 + (offset << 2) + 4);
-            func_020b44a0(&file, dest, size);
+            SeekFileFromStart(&file, buffer.mUnk_00 + (offset << 2) + 4);
+            ReadFileData(&file, dest, size);
         }
         buffer.mUnk_00 = 0;
         if (IsTextFileOpen(&file) != 0) {

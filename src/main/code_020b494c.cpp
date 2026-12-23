@@ -12,7 +12,7 @@ static const Vec3 gCameraDefaultTarget = {0, 0, 0x1000};
 static const Vec3 gCameraDefaultUp = {0, 0x1000, 0};
 static s32 gExceptionHandler;
 static s32 data_020f4ffc;
-static void (*gExceptionCallback)(Unk020b4998 *a);
+static void (*gExceptionCallback)(ExceptionContext *a);
 
 void HSN::Camera::func_v1() {
     reg_G3_MTX_POP = 1;
@@ -133,13 +133,13 @@ void LoadOrthoProjection(HSN::CameraStd *camera, s32 top, s32 bottom, s32 left, 
     }
 }
 
-void func_020b49e0(HSN::CameraStd *camera, Vec3 *position) {
+void SetCameraPosition(HSN::CameraStd *camera, Vec3 *position) {
     Vec3 copy;
     copy = *position;
     func_020b144c(&camera->mUnk_04, &copy);
 }
 
-void OnUserException(Unk020b4998 *context) {
+void OnUserException(ExceptionContext *context) {
     if (data_020f4ffc != 0) {
         context->mUnk_80 = data_020f4ffc;
     } else {
@@ -150,16 +150,16 @@ void OnUserException(Unk020b4998 *context) {
     }
 }
 
-void func_020b4988(s32 handler) {
+void SetExceptionHandlerPointer(s32 handler) {
     gExceptionHandler = handler;
 }
 
-void *func_020b4974(void *handler) {
+void *ClearExceptionHandlerPointer(void *handler) {
     gExceptionHandler = 0;
     return handler;
 }
 
-void func_020b494c(void *handler) {
+void InstallExceptionHandler(void *handler) {
     SetUserExceptionHandler(OnUserException, 0);
     DC_FlushAll();
     DC_WaitWriteBufferEmpty();

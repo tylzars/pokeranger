@@ -4,14 +4,14 @@
 #pragma thumb on
 #pragma optimization_level 0
 
-u8 *func_020b4fb0(Unk020b4f84 *dataFile, const char *name, ...) {
+u8 *FindDataFileEntry(DataFile *dataFile, const char *name, ...) {
     u32 index;
-    if (dataFile->mUnk_20 == NULL) {
+    if (dataFile->mHeader == NULL) {
         return NULL;
     }
-    for (index = 0; index < dataFile->mUnk_0c; index++) {
-        if (func_020d580c((const char *) dataFile->mUnk_28 + dataFile->mUnk_34[index].mNameOffset, name) == 0) {
-            return dataFile->mUnk_24 + dataFile->mUnk_34[index].mOffset;
+    for (index = 0; index < dataFile->mEntryCount; index++) {
+        if (func_020d580c((const char *) dataFile->mNames + dataFile->mEntries[index].mNameOffset, name) == 0) {
+            return dataFile->mData + dataFile->mEntries[index].mOffset;
         }
     }
     return NULL;

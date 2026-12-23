@@ -3,12 +3,12 @@
 #pragma thumb on
 
 #pragma optimization_level 0
-u8 *func_020b4f84(Unk020b4f84 *dataFile, u32 index) {
-    if (dataFile->mUnk_20 == NULL) {
+u8 *GetDataFileEntry(DataFile *dataFile, u32 index) {
+    if (dataFile->mHeader == NULL) {
         return NULL;
     }
-    if (index < dataFile->mUnk_0c) {
-        return dataFile->mUnk_24 + dataFile->mUnk_34[index].mOffset;
+    if (index < dataFile->mEntryCount) {
+        return dataFile->mData + dataFile->mEntries[index].mOffset;
     }
     return NULL;
 }

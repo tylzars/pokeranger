@@ -859,10 +859,10 @@ static inline s32 func_0209b45c_inline(FSFile *f) {
 
 ScriptMgr *func_0209b45c(ScriptMgr *a, s32 b, s32 c) {
     FSFile f;
-    Unk020b4f84 g;
-    Unk020b4f84 h;
-    Unk020b4f84 k;
-    Unk020b4f84 l;
+    DataFile g;
+    DataFile h;
+    DataFile k;
+    DataFile l;
     const char *r4;
     const char *r6;
     s32 v;
@@ -906,26 +906,26 @@ ScriptMgr *func_0209b45c(ScriptMgr *a, s32 b, s32 c) {
                 r6 = OFFSET_PTR(const char, data_020f18b4, 0x1e4);
             }
             InitFile(&f);
-            if (func_020b45b8(&f, r4)) {
-                a->mScriptData = func_020b20e8((func_020b4554(&f) + 4) >> 2 << 2);
-                func_020b44a0(&f, a->mScriptData, 0);
-                DC_FlushRange(a->mScriptData, func_020b4554(&f));
-                n = func_020b4554(&f);
+            if (OpenCompressibleFile(&f, r4)) {
+                a->mScriptData = func_020b20e8((GetFileDataSize(&f) + 4) >> 2 << 2);
+                ReadFileData(&f, a->mScriptData, 0);
+                DC_FlushRange(a->mScriptData, GetFileDataSize(&f));
+                n = GetFileDataSize(&f);
                 q = a->mScriptData;
-                func_020b5124(&g);
-                func_020b5148(&g, q, n);
-                a->mScripts = (ScriptRecord **) func_020b4fb0(&g, "table");
+                ClearDataFile(&g);
+                LoadDataFileData(&g, q, n);
+                a->mScripts = (ScriptRecord **) FindDataFileEntry(&g, "table");
                 a->mScriptCount = *(s32 *) a->mScripts;
             }
-            if (func_020b45b8(&f, r6)) {
-                a->mParamData = func_020b20e8((func_020b4554(&f) + 4) >> 2 << 2);
-                func_020b44a0(&f, a->mParamData, 0);
-                DC_FlushRange(a->mParamData, func_020b4554(&f));
-                n = func_020b4554(&f);
+            if (OpenCompressibleFile(&f, r6)) {
+                a->mParamData = func_020b20e8((GetFileDataSize(&f) + 4) >> 2 << 2);
+                ReadFileData(&f, a->mParamData, 0);
+                DC_FlushRange(a->mParamData, GetFileDataSize(&f));
+                n = GetFileDataSize(&f);
                 q = a->mParamData;
-                func_020b5124(&h);
-                func_020b5148(&h, q, n);
-                a->mParams = (s32 *) func_020b4fb0(&h, "paramlist");
+                ClearDataFile(&h);
+                LoadDataFileData(&h, q, n);
+                a->mParams = (s32 *) FindDataFileEntry(&h, "paramlist");
             }
             if (func_0209b45c_inline(&f) != 0) {
                 FS_CloseFile(&f);
@@ -933,15 +933,15 @@ ScriptMgr *func_0209b45c(ScriptMgr *a, s32 b, s32 c) {
         } else {
             const void *data = data_020f18b4->mUnk_14c;
             u32 size = data_020f18b4->mUnk_158;
-            func_020b5124(&k);
-            func_020b5148(&k, data, size);
-            a->mScripts = (ScriptRecord **) func_020b4fb0(&k, "table");
+            ClearDataFile(&k);
+            LoadDataFileData(&k, data, size);
+            a->mScripts = (ScriptRecord **) FindDataFileEntry(&k, "table");
             a->mScriptCount = *(s32 *) a->mScripts;
             data = data_020f18b4->mUnk_150;
             size = data_020f18b4->mUnk_15c;
-            func_020b5124(&l);
-            func_020b5148(&l, data, size);
-            a->mParams = (s32 *) func_020b4fb0(&l, "paramlist");
+            ClearDataFile(&l);
+            LoadDataFileData(&l, data, size);
+            a->mParams = (s32 *) FindDataFileEntry(&l, "paramlist");
         }
     }
     a->mFirst = 0;

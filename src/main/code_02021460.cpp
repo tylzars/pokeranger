@@ -40,8 +40,8 @@ void func_02021b80(CaptureLine *a) {
         i = 0;
     }
     p = &a->mUnk_0094[i];
-    reg_G3_TEXIMAGE_PARAM = 0x4c920000 | (func_020b63b8(p) >> 3);
-    reg_G3_TEXPLTT_BASE = func_020b63a0(p) >> 4;
+    reg_G3_TEXIMAGE_PARAM = 0x4c920000 | (GetVramTextureOffset(p) >> 3);
+    reg_G3_TEXPLTT_BASE = GetVramPaletteOffset(p) >> 4;
 }
 
 void func_02021b64(CaptureLine *a, Unk02022808B *b, s32 c, s16 d, u8 e) {
@@ -137,7 +137,7 @@ void func_0202173c(CaptureLine *a) {
     s32 z = 0;
     s32 y = 0;
     func_02021b80(a);
-    reg_G3_TEXPLTT_BASE = func_020b63a0(&a->mUnk_0094[18]) >> 4;
+    reg_G3_TEXPLTT_BASE = GetVramPaletteOffset(&a->mUnk_0094[18]) >> 4;
     for (i = 0; i < a->mUnk_4c7c; i++) {
         u8 *r = (u8 *) a + i * 20;
         n = *(s32 *) (r + 0x4c14);

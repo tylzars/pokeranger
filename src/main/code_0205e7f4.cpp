@@ -44,7 +44,7 @@ MapArrows *InitMapArrows(MapArrows *arrows, Map *map) {
     arrows->mHidden = 0;
     arrows->mScrollFrames = 0;
     arrows->mScrollOffset = 0;
-    func_020b6494(&arrows->mTexture);
+    ConstructTextureVram(&arrows->mTexture);
     arrows->mArrows = 0;
     arrows->mArrowCount = arrows->mMap->mUnk_0358;
     BuildMapArrows(arrows);
@@ -52,11 +52,11 @@ MapArrows *InitMapArrows(MapArrows *arrows, Map *map) {
 }
 
 MapArrows *ReleaseMapArrows(MapArrows *arrows) {
-    func_020b6468(&arrows->mTexture);
+    ReleaseTextureVram(&arrows->mTexture);
     if (arrows->mArrows != 0) {
         func_020b20b0(arrows->mArrows);
     }
-    func_020b6480(&arrows->mTexture);
+    DestructTextureVram(&arrows->mTexture);
     return arrows;
 }
 
@@ -215,12 +215,12 @@ void AnimateMapArrows(MapArrows *arrows) {
         }
     }
     if (arrows->mAnyShown != 0) {
-        if (func_020b63b8(&arrows->mTexture) == 0) {
+        if (GetVramTextureOffset(&arrows->mTexture) == 0) {
             func_020b5fcc(&arrows->mTexture, 2, gMapArrowTexels, 0x100, 0, 0);
             func_020b5f7c(&arrows->mTexture, gMapArrowPalette, 8);
         }
     } else {
-        func_020b6468(&arrows->mTexture);
+        ReleaseTextureVram(&arrows->mTexture);
     }
 }
 
@@ -250,8 +250,8 @@ void DrawMapArrows(MapArrows *arrows) {
     if (arrows->mAnyShown == 0) {
         return;
     }
-    texture = func_020b63b8(&arrows->mTexture);
-    palette = func_020b63a0(&arrows->mTexture);
+    texture = GetVramTextureOffset(&arrows->mTexture);
+    palette = GetVramPaletteOffset(&arrows->mTexture);
     if (texture == 0) {
         return;
     }

@@ -19,14 +19,14 @@ static inline s32 func_0201b174_inline(FSFile *f) {
 }
 
 static inline u32 func_0201b174_inline2(FSFile *f, s32 n) {
-    return func_020b4554(f) * n;
+    return GetFileDataSize(f) * n;
 }
 
 s32 func_0201b174(Unk0201b174 *missionData) {
     FSFile file;
     FSFile deliveryFile;
     char name[48];
-    Unk020b4f84 g;
+    DataFile g;
     s32 loaded = 0;
     s32 f0;
     s32 result;
@@ -51,11 +51,11 @@ s32 func_0201b174(Unk0201b174 *missionData) {
 
     if (missionData->mUnk_000 < 0x1039 || missionData->mUnk_000 > 0x103f) {
         InitFile(&file);
-        if (func_020b45b8(&file, missionData->mUnk_164)) {
+        if (OpenCompressibleFile(&file, missionData->mUnk_164)) {
             loaded = 1;
-            size = func_020b4554(&file);
+            size = GetFileDataSize(&file);
             missionData->mMissionFile = (u8 *) func_020b20e8(size);
-            func_020b44a0(&file, missionData->mMissionFile, 0);
+            ReadFileData(&file, missionData->mMissionFile, 0);
             DC_FlushRange(missionData->mMissionFile, size);
             bytes = missionData->mMissionFile;
             missionData->mUnk_14c = NULL;
@@ -72,10 +72,10 @@ s32 func_0201b174(Unk0201b174 *missionData) {
         }
     } else {
         InitFile(&deliveryFile);
-        if (func_020b45b8(&deliveryFile, missionData->mUnk_164)) {
+        if (OpenCompressibleFile(&deliveryFile, missionData->mUnk_164)) {
             missionData->mMissionFile = (u8 *) func_020b20e8(func_0201b174_inline2(&deliveryFile, 1));
-            if (func_020b44a0(&deliveryFile, missionData->mMissionFile, 0)) {
-                DC_FlushRange(missionData->mMissionFile, func_020b4554(&deliveryFile));
+            if (ReadFileData(&deliveryFile, missionData->mMissionFile, 0)) {
+                DC_FlushRange(missionData->mMissionFile, GetFileDataSize(&deliveryFile));
                 loaded = 1;
                 result = loaded;
             } else {
@@ -129,15 +129,15 @@ s32 func_0201b174(Unk0201b174 *missionData) {
         }
     }
     if (loaded != 0) {
-        func_020b5124(&g);
-        func_020b5148(&g, bytes, size);
-        missionData->mMissionInfo = func_020b4fb0(&g, "missioninfo");
-        missionData->mPointList = func_020b4fb0(&g, "pointlist");
-        missionData->mEventList = func_020b4fb0(&g, "eventlist");
-        q = func_020b4fb0(&g, "eventlistend");
+        ClearDataFile(&g);
+        LoadDataFileData(&g, bytes, size);
+        missionData->mMissionInfo = FindDataFileEntry(&g, "missioninfo");
+        missionData->mPointList = FindDataFileEntry(&g, "pointlist");
+        missionData->mEventList = FindDataFileEntry(&g, "eventlist");
+        q = FindDataFileEntry(&g, "eventlistend");
         missionData->mEventCount = q != 0 ? (q - missionData->mEventList) / 0x58 : 0;
-        missionData->mNpcList = func_020b4fb0(&g, "npclist");
-        q = func_020b4fb0(&g, "npclistend");
+        missionData->mNpcList = FindDataFileEntry(&g, "npclist");
+        q = FindDataFileEntry(&g, "npclistend");
         missionData->mNpcCount = q != 0 ? (q - missionData->mNpcList) / 0x5c : 0;
         c = missionData->mNpcCount;
         if (c != 0) {
@@ -287,18 +287,18 @@ s32 func_0201b174(Unk0201b174 *missionData) {
                 missionData->mNpcCount = m3;
             }
         }
-        missionData->mNpcParams = func_020b4fb0(&g, "npcparam");
-        missionData->mMissionTricks = func_020b4fb0(&g, "missiontrick");
-        q = func_020b4fb0(&g, "missiontrickend");
+        missionData->mNpcParams = FindDataFileEntry(&g, "npcparam");
+        missionData->mMissionTricks = FindDataFileEntry(&g, "missiontrick");
+        q = FindDataFileEntry(&g, "missiontrickend");
         missionData->mMissionTrickCount = q != 0 ? (q - missionData->mMissionTricks) / 0x30 : 0;
-        missionData->mMissionScores = func_020b4fb0(&g, "missionscore");
-        q = func_020b4fb0(&g, "missionscoreend");
+        missionData->mMissionScores = FindDataFileEntry(&g, "missionscore");
+        q = FindDataFileEntry(&g, "missionscoreend");
         missionData->mMissionScoreCount = q != 0 ? (q - missionData->mMissionScores) / 0x10 : 0;
-        missionData->mMapEvents = func_020b4fb0(&g, "mapevent");
-        q = func_020b4fb0(&g, "mapeventend");
+        missionData->mMapEvents = FindDataFileEntry(&g, "mapevent");
+        q = FindDataFileEntry(&g, "mapeventend");
         missionData->mMapEventCount = q != 0 ? (q - missionData->mMapEvents) / 0x3c : 0;
-        missionData->mYakuMessages = func_020b4fb0(&g, "yakumsg");
-        q = func_020b4fb0(&g, "yakumsgend");
+        missionData->mYakuMessages = FindDataFileEntry(&g, "yakumsg");
+        q = FindDataFileEntry(&g, "yakumsgend");
         missionData->mYakuMessageCount = q != 0 ? (q - missionData->mYakuMessages) / 0x40 : 0;
         missionData->mUnk_134 = &missionData->mMissionInfo;
     }

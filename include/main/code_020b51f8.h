@@ -4,29 +4,29 @@
 
 struct BlockHeap;
 
-struct Unk020b5214B {
-    Unk020b5214B() {}
+struct HeapBlock {
+    HeapBlock() {}
     static void *operator new(unsigned long a, void *b) {
         return b;
     }
-    /* 0x00 */ u32 mUnk_00;
-    /* 0x04 */ u32 mUnk_04;
-    /* 0x08 */ Unk020b5214B *mUnk_08;
-    /* 0x0c */ Unk020b5214B *mUnk_0c;
-    /* 0x10 */ BlockHeap *mUnk_10;
+    /* 0x00 */ u32 mStart;
+    /* 0x04 */ u32 mSize;
+    /* 0x08 */ HeapBlock *mPrev;
+    /* 0x0c */ HeapBlock *mNext;
+    /* 0x10 */ BlockHeap *mHeap;
 };
 
 // First-fit allocator over an address range.
 struct BlockHeap {
     /* 0x00 */ u32 mStart;
     /* 0x04 */ u32 mEnd;
-    /* 0x08 */ Unk020b5214B *mHead;
-    /* 0x0c */ Unk020b5214B *mTail;
+    /* 0x08 */ HeapBlock *mHead;
+    /* 0x0c */ HeapBlock *mTail;
 };
 
-Unk020b5214B *AllocHeapBlockFromEnd(BlockHeap *heap, Unk020b5214B *node, u32 size, u32 alignment);
-Unk020b5214B *AllocHeapBlockFromStart(BlockHeap *heap, Unk020b5214B *node, u32 size, u32 alignment);
+HeapBlock *AllocHeapBlockFromEnd(BlockHeap *heap, HeapBlock *node, u32 size, u32 alignment);
+HeapBlock *AllocHeapBlockFromStart(BlockHeap *heap, HeapBlock *node, u32 size, u32 alignment);
 
-Unk020b5214B *RemoveHeapBlock(Unk020b5214B *block);
+HeapBlock *RemoveHeapBlock(HeapBlock *block);
 
 void NopBlockHeap(BlockHeap *heap);

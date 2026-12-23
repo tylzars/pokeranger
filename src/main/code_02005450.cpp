@@ -22,7 +22,7 @@ void func_02005450(Billboard *a, Unk02007048B **b, s32 c, s32 d) {
                 }
             }
         }
-        func_020b62ac(GetBillboardTexture((Billboard *) a), e, f);
+        AllocTextureVram(GetBillboardTexture((Billboard *) a), e, f);
         a->mUnk_84 |= 0x10;
     } else {
         for (g = 0; g < c; g++) {
@@ -38,6 +38,6 @@ void func_02005450(Billboard *a, Unk02007048B **b, s32 c, s32 d) {
                 }
             }
         }
-        func_020b62ac(GetBillboardTexture((Billboard *) a), e, f);
+        AllocTextureVram(GetBillboardTexture((Billboard *) a), e, f);
     }
 }

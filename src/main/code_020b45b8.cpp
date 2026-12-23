@@ -19,7 +19,7 @@ static inline void *AllocPathBuffer(u32 count, u32 unit) {
     return func_020b20e8(count * unit);
 }
 
-u32 func_020b45b8(FSFile *file, const char *path, ...) {
+u32 OpenCompressibleFile(FSFile *file, const char *path, ...) {
     u8 *fullPath;
     char *extension;
     u32 isOpened;

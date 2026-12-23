@@ -6,7 +6,7 @@
 struct Unk02095d48;
 
 typedef struct PaletteVramEntry {
-    /* 00 */ Unk020b5214B *mBlock;
+    /* 00 */ HeapBlock *mBlock;
     /* 04 */ u8 mIsExtended;
 // 256 is stored as 0
     /* 05 */ u8 mColorCount;
@@ -79,7 +79,7 @@ public:
     /* 000c */ BlockHeap mVramHeap;
     /* 001c */ BlockHeap mExtVramHeap;
     /* 002c */ BlockHeap mNodeHeap;
-    /* 003c */ Unk020b5214B mNodes[128];
+    /* 003c */ HeapBlock mNodes[128];
     /* 0a3c */ Unk02096064B mEntries[128];
     /* 1a3c */ Unk02096064C mRefs[128];
 };

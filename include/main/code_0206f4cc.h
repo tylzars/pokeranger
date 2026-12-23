@@ -9,7 +9,7 @@ struct Unk02003260A;
 #define EFFECT_SEQUENCE_COUNT 4
 struct Unk0206f4cc {
     /* 0x000 */ EffectSequence mSequences[4];
-    /* 0x0e0 */ Unk020b4f84 *mScriptTable;
+    /* 0x0e0 */ DataFile *mScriptTable;
     /* 0x0e4 */ void *mScriptFile;
 };
 

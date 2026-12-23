@@ -113,12 +113,12 @@ Unk020f4fb0 *func_020a5b44(Unk020f4fb0 *a) {
         a->mUnk_00[i] = 0;
         a->mUnk_1e[i] = 0;
     }
-    func_020b4828(data_020f4ff0, 1);
+    SetMicrophoneEnabled(gMicrophone, 1);
     return a;
 }
 
 Unk020f4fb0 *func_020a5b24(Unk020f4fb0 *a) {
-    func_020b4828(data_020f4ff0, 0);
+    SetMicrophoneEnabled(gMicrophone, 0);
     data_020f4fb0 = 0;
     return a;
 }
@@ -127,11 +127,11 @@ void func_020a5a50(Unk020f4fb0 *a) {
     u32 x;
     if (((OSSystemWork *) 0x027ffc00)->mVblankCount - a->mUnk_3c > 600) {
         if (a->mUnk_4d == 0) {
-            func_020b4828(data_020f4ff0, 0);
+            SetMicrophoneEnabled(gMicrophone, 0);
             a->mUnk_4d = 1;
         }
     } else if (a->mUnk_4d == 1) {
-        func_020b4828(data_020f4ff0, 1);
+        SetMicrophoneEnabled(gMicrophone, 1);
         a->mUnk_4d = 0;
     }
     if (a->mUnk_4d != 0) {
@@ -143,7 +143,7 @@ void func_020a5a50(Unk020f4fb0 *a) {
         u8 t;
         s32 d;
         s32 v;
-        x = func_020b47e0(data_020f4ff0);
+        x = SampleMicrophone(gMicrophone);
         y = func_020a59ac(a, a->mUnk_00, -1);
         if (y > 2) {
             k = 1;

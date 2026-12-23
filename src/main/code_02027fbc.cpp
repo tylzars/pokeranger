@@ -6,8 +6,8 @@
 #pragma thumb off
 
 inline Billboard::~Billboard() {
-    func_020b6480(&mUnk_8c);
-    func_020b6480(&mUnk_3c);
+    DestructTextureVram(&mUnk_8c);
+    DestructTextureVram(&mUnk_3c);
 }
 
 Billboard *func_02027fbc(Billboard *a) {

@@ -56,9 +56,9 @@ void func_02090a4c(Unk02090a0c *shadow, s32 size) {
     }
     SetShadowScale(shadow, size);
     Unk02090a4cA sizeClass = (Unk02090a4cA) shadow->mSizeClass;
-    shadow->mTextureAddress = func_020b63b8(&data_020f4730->mUnk_04[sizeClass]);
+    shadow->mTextureAddress = GetVramTextureOffset(&data_020f4730->mUnk_04[sizeClass]);
     sizeClass = (Unk02090a4cA) shadow->mSizeClass;
-    shadow->mPaletteAddress = func_020b63a0(&data_020f4730->mUnk_04[sizeClass]);
+    shadow->mPaletteAddress = GetVramPaletteOffset(&data_020f4730->mUnk_04[sizeClass]);
     sizeClass = (Unk02090a4cA) shadow->mSizeClass;
     s32 x = data_020f4730->mUnk_34[sizeClass].mUnk_00 << 5;
     shadow->mOffsetX = ((s64) x * shadow->mScaleX + 0x800) >> 12;

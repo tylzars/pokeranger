@@ -4,5 +4,5 @@
 #include "main/code_020dabc8.h"
 #include "main/code_020b5504.h"
 
-Unk020b5504B *DestructVramRef(Unk020b5504B *ref);
-void ConstructVramRef(Unk020b5504B *ref);
+VramRef *DestructVramRef(VramRef *ref);
+void ConstructVramRef(VramRef *ref);

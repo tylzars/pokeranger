@@ -2,34 +2,40 @@
 
 #include "types.h"
 
-struct Unk020b5214B;
-struct Unk020b5504B;
+#define TEXTURE_VRAM_FROM_START 1
+#define TEXTURE_VRAM_RESERVED 2
+#define TEXTURE_VRAM_PALETTE_UPLOADED 8
+#define TEXTURE_VRAM_UPLOAD_NOW 0x10
+#define TEXTURE_VRAM_LARGE_PALETTE 0x20
+#define TEXTURE_VRAM_TEXTURE_UPLOADED 4
+struct HeapBlock;
+struct VramRef;
 
 // Texture and palette VRAM held by one user.
-struct Unk020b6494 {
-    /* 0x00 */ u32 mUnk_00;
-    /* 0x04 */ Unk020b5504B *mUnk_04;
-    /* 0x08 */ Unk020b5504B *mUnk_08;
+struct TextureVram {
+    /* 0x00 */ u32 mFlags;
+    /* 0x04 */ VramRef *mTexture;
+    /* 0x08 */ VramRef *mPalette;
 };
 
-void func_020b6494(Unk020b6494 *handle);
-Unk020b6494 *func_020b6480(Unk020b6494 *handle);
-u32 RemoveVramRefUse(Unk020b5504B *ref);
-u32 func_020b64cc(Unk020b5504B *ref);
-void InitVramRef(Unk020b5504B *ref, Unk020b5214B *block);
+void ConstructTextureVram(TextureVram *handle);
+TextureVram *DestructTextureVram(TextureVram *handle);
+u32 RemoveVramRefUse(VramRef *ref);
+u32 AddVramRefUse(VramRef *ref);
+void InitVramRef(VramRef *ref, HeapBlock *block);
 
-u32 func_020b62ac(Unk020b6494 *handle, u32 textureSize, u32 paletteSize);
+u32 AllocTextureVram(TextureVram *handle, u32 textureSize, u32 paletteSize);
 
-struct Unk020b63a0 : Unk020b6494 {};
+struct Unk020b63a0 : TextureVram {};
 
 struct Unk020b63a0C : Unk020b63a0 {
     Unk020b63a0C();
     ~Unk020b63a0C();
 };
 
-u32 func_020b63a0(Unk020b63a0 *handle);
-u32 func_020b63b8(Unk020b63a0 *handle);
+u32 GetVramPaletteOffset(Unk020b63a0 *handle);
+u32 GetVramTextureOffset(Unk020b63a0 *handle);
 
-void func_020b63d0(Unk020b6494 *handle);
+void ReleaseVramPalette(TextureVram *handle);
 
-void func_020b641c(Unk020b6494 *handle);
+void ReleaseVramTexture(TextureVram *handle);

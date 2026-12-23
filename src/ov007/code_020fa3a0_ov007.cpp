@@ -271,7 +271,7 @@ ModeDistselectInit::ModeDistselectInit() {
     reg_G2_BG3OFS = 0;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 3;
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | 0x10;
-    func_020b5600(data_020f5004, 0x20000, 0x10000);
+    ResetVramHeaps(gTextureVramMgr, 0x20000, 0x10000);
     SetRegionRanges(data_020f18bc, 0, 0, 0x4000, 0x8000, 0x8000, 0xc000, 0xc000, 0x10000);
     func_0201cff4(data_020f18c0);
     func_020b1074(1, func_ov007_020fafb4);
@@ -282,14 +282,14 @@ static inline s32 func_ov007_020fab94_inline(FSFile *f) {
 }
 
 static inline u32 func_ov007_020fab94_inline2(FSFile *f, s32 n) {
-    return (((func_020b4554(f) >> 2) + 1) << 2) * n;
+    return (((GetFileDataSize(f) >> 2) + 1) << 2) * n;
 }
 
 ModeDistselect::ModeDistselect()
     : mUnk_90d4(0), mUnk_93c4(1), mUnk_96b4(0, 2), mUnk_329c(0), mUnk_3aa0(0), mUnk_3aa4(0) {
     Vec3 v;
     Vec3 w;
-    Unk020b4f84 u;
+    DataFile u;
     Vec3 x;
     FSFile f;
     BgDesc *q;
@@ -302,20 +302,20 @@ ModeDistselect::ModeDistselect()
     mUnk_003c.mUnk_38 = data_ov007_020fb4d8.z;
     mUnk_003c.mUnk_3c = data_ov007_020fb4d8.wComponent;
     func_020b1468(&v, 0, 0, 0x1000);
-    func_020b49e0(&mUnk_003c, &v);
+    SetCameraPosition(&mUnk_003c, &v);
     func_020b1468(&w, 0, 0, 0);
     x.x = w.x;
     x.y = w.y;
     x.z = w.z;
     func_020b144c(&mUnk_003c.mUnk_10, &x);
-    func_020b5124(&u);
+    ClearDataFile(&u);
     InitFile(&f);
-    func_020b45b8(&f, "mainmenu/charmake_back.dat");
+    OpenCompressibleFile(&f, "mainmenu/charmake_back.dat");
     mUnk_3aa0 = func_020b20e8(func_ov007_020fab94_inline2(&f, 1));
-    func_020b44a0(&f, mUnk_3aa0, 0);
-    DC_FlushRange(mUnk_3aa0, func_020b4554(&f));
-    func_020b5148(&u, mUnk_3aa0, func_020b4554(&f));
-    q = (BgDesc *) func_020b4fb0(&u, "charmake_backDesc");
+    ReadFileData(&f, mUnk_3aa0, 0);
+    DC_FlushRange(mUnk_3aa0, GetFileDataSize(&f));
+    LoadDataFileData(&u, mUnk_3aa0, GetFileDataSize(&f));
+    q = (BgDesc *) FindDataFileEntry(&u, "charmake_backDesc");
     SetBgScreenEntryCount(&mUnk_3aa4, 0x400);
     SetBgScreenMap(&mUnk_3aa4, &mUnk_32a0);
     InitBg(&mUnk_3aa4, 3, 0x4000, 0xa0, 0x400);

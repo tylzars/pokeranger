@@ -405,22 +405,22 @@ static inline BOOL IsSaveBlackFileOpen(FSFile *file) {
 }
 
 static inline u32 GetSaveBlackBufferSize(FSFile *file, s32 count) {
-    return (((func_020b4554(file) >> 2) + 1) << 2) * count;
+    return (((GetFileDataSize(file) >> 2) + 1) << 2) * count;
 }
 
 void ModeCheckSystem::LoadSaveBlackBg() {
-    Unk020b4f84 pack;
+    DataFile pack;
     FSFile file;
-    func_020b5124(&pack);
+    ClearDataFile(&pack);
     InitFile(&file);
-    func_020b45b8(&file, "mainmenu/menu_saveblack.dat");
+    OpenCompressibleFile(&file, "mainmenu/menu_saveblack.dat");
     if (mSaveBlackFile == NULL) {
         mSaveBlackFile = func_020b20e8(GetSaveBlackBufferSize(&file, 1));
     }
-    func_020b44a0(&file, mSaveBlackFile, 0);
-    DC_FlushRange(mSaveBlackFile, func_020b4554(&file));
-    func_020b5148(&pack, mSaveBlackFile, func_020b4554(&file));
-    BgDesc *bgDesc = (BgDesc *) func_020b4f84(&pack, 0);
+    ReadFileData(&file, mSaveBlackFile, 0);
+    DC_FlushRange(mSaveBlackFile, GetFileDataSize(&file));
+    LoadDataFileData(&pack, mSaveBlackFile, GetFileDataSize(&file));
+    BgDesc *bgDesc = (BgDesc *) GetDataFileEntry(&pack, 0);
     SetBgScreenEntryCount(&mSaveBlackBg, 0x400);
     SetBgScreenMap(&mSaveBlackBg, mScreenMap);
     InitBg(&mSaveBlackBg, 3, 0x4000, 64, 0x400);

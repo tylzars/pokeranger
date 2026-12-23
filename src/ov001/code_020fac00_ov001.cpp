@@ -122,18 +122,18 @@ Unk020fb59cC *Unk020fb59cC::func_ov001_020fe8b8(s32 b, const char *c, s32 d, s32
     VBlankIntrWait();
     s32 t[8] = {0, 4, 1, 2, 4, 0, 4, 8};
     n = (u32) (t[b] * (e * (2 << GetHighestBit(d - 1)))) >> 2;
-    func_020b46d8(&f1, c);
-    p = func_020b20e8(((func_020b4554(&f1) >> 2) + 1) << 2);
-    func_020b44a0(&f1, p, 0);
-    DC_FlushRange(p, func_020b4554(&f1));
+    InitAndOpenFile(&f1, c);
+    p = func_020b20e8(((GetFileDataSize(&f1) >> 2) + 1) << 2);
+    ReadFileData(&f1, p, 0);
+    DC_FlushRange(p, GetFileDataSize(&f1));
     GX_BeginLoadTex();
     GX_LoadTex(p, data_ov001_020ff620->mUnk_00, n);
     GX_EndLoadTex();
     if (f != 0) {
-        func_020b46d8(&f2, f);
-        q = func_020b20e8(((func_020b4554(&f2) >> 2) + 1) << 2);
-        func_020b44a0(&f2, q, 0);
-        DC_FlushRange(q, func_020b4554(&f2));
+        InitAndOpenFile(&f2, f);
+        q = func_020b20e8(((GetFileDataSize(&f2) >> 2) + 1) << 2);
+        ReadFileData(&f2, q, 0);
+        DC_FlushRange(q, GetFileDataSize(&f2));
         GX_BeginLoadTexPltt();
         LoadTexPltt(q, data_ov001_020ff620->mUnk_04, g);
         EndLoadTexPltt();
