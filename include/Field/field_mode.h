@@ -762,7 +762,6 @@ public:
     /* 00d0 */ MissionState *mMissionState;
     /* 00d4 */ PlayerData mPlayerData;
     /* 00e4 */ MapObjectRecordView mMapObjectRecords;
-    /* 00f4 */ u8 pad_00f4[0x7f0];
     /* 08e4 */ EffectCsvTables mEffectCsvTables;
     /* 0910 */ MapMgr mMapMgr;
     /* 7ce0 */ MsgWindowMgr mMsgWindowMgr;

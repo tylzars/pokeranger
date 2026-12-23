@@ -5388,8 +5388,8 @@ Character *Player::PlaceRidePokemon() {
         }
         spawn.mKind = POKEMON_KIND_FIELD;
         spawn.mPokemonFlags = 0;
-        spawn.mPosition = *GetPosition();
-        spawn.mPosition.z += 0x200;
+        spawn.mPosition.mVec = *GetPosition();
+        spawn.mPosition.mVec.z += 0x200;
         spawn.mHeading = 0;
         spawn.mSpawnMapId = 0;
         spawn.mSpawnId = -1;

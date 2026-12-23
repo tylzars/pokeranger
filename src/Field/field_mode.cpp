@@ -648,7 +648,7 @@ void ModeField::FillSaveData(SaveData *saveData) {
     if (mMissionState != 0) {
         SaveMissionState(mMissionState, saveData);
     }
-    CopyOutMapObjectRecords(&mMapObjectRecords, saveData);
+    CopyOutMapObjectRecords(mMapObjectRecords.mRecords, saveData);
     SaveMapRandomValue(&mMapMgr, saveData);
 }
 
@@ -1050,7 +1050,7 @@ FactoryBase *ModeField::UpdateMode() {
             }
             fieldMissionState = new MissionState(&request, saveData);
             mMissionState = fieldMissionState;
-            CopyInMapObjectRecords(&mMapObjectRecords, saveData);
+            CopyInMapObjectRecords(mMapObjectRecords.mRecords, saveData);
             ApplyPlayerSaveData(saveData);
             if (saveData->mSoundSeqs.mIsWritten != 0) {
                 Player *player = GetPlayerCharacter(&gGameData->mParties[gGameData->mLocalPlayerIndex]);
@@ -7984,7 +7984,7 @@ void FieldPlayer::ApplyCaptureResult() {
     u16 insertTag;
     u8 isNotRemovable;
     MapCaptureRecord *capturedEntries;
-    PokemonMemberRecord newMember;
+    PokemonSpawnParams newMember;
     CharacterHandle doomed[24];
     Character *usedCharacters[24];
     CharacterHandle *clearSlot;
@@ -8065,7 +8065,7 @@ void FieldPlayer::ApplyCaptureResult() {
                                 newMember.mSpawnId = -1;
                                 insertTag = 0;
                             }
-                            newMember.mPlayerIndex = mPlayerIndex;
+                            newMember.mPartyIndex = mPlayerIndex;
                             newMember.mSourcePokemon = 0;
                             newMember.mUnk_2a = 0;
                             MakeRoomInParty(mCaptureOwner.mPartyIndex);
@@ -8724,9 +8724,9 @@ BOOL FieldPlayer::SpawnCarriedPokemon(MapRecord *recordIndex, MapSnatch *mapSnat
         pokemonParams.mSpecies = mCarriedPokemonId;
         pokemonParams.mKind = POKEMON_KIND_FIELD;
         pokemonParams.mPokemonFlags = 0;
-        pokemonParams.mPosition.x = startPos.x;
-        pokemonParams.mPosition.y = startPos.y;
-        pokemonParams.mPosition.z = startPos.z;
+        pokemonParams.mPosition.mVec.x = startPos.x;
+        pokemonParams.mPosition.mVec.y = startPos.y;
+        pokemonParams.mPosition.mVec.z = startPos.z;
         pokemonParams.mHeading = RADIANS_HALF_TURN;
         pokemonParams.mSpawnMapId = 0;
         pokemonParams.mSpawnId = ~0;

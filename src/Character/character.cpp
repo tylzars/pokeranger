@@ -1739,7 +1739,7 @@ s32 SpawnPokemonAtPoint(CharacterMgr *mgr, u32 characterId, Vec3 *point) {
             init.mSpecies = characterId;
             init.mKind = POKEMON_KIND_FIELD;
             init.mPokemonFlags = 0;
-            init.mPosition = *point;
+            init.mPosition.mVec = *point;
             init.mHeading = 0;
             init.mUnk_1c = 0;
             init.mUnk_20 = 1;

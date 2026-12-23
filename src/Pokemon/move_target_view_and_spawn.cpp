@@ -438,9 +438,9 @@ Pokemon *SpawnPokemonFromCharacter(Pokemon *character, s32 species, Vec3 *positi
     params.mSpecies = species;
     params.mKind = character->mKind;
     params.mPokemonFlags = 0;
-    params.mPosition.x = position->x;
-    params.mPosition.y = position->y;
-    params.mPosition.z = position->z;
+    params.mPosition.mVec.x = position->x;
+    params.mPosition.mVec.y = position->y;
+    params.mPosition.mVec.z = position->z;
     params.mHeading = heading;
     params.mSpawnMapId = 0;
     params.mSpawnId = -1;

@@ -3,10 +3,10 @@
 #include "types.h"
 #include "Character/script_control_and_microphone.h"
 #include "Map/stored_map_special.h"
+#include "Pokemon/pokemon_spawn_params.h"
 
 class Pokemon;
 class Character;
-struct PokemonMemberRecord;
 struct PlayerMemberRecord;
 struct Party;
 struct PokemonDataEntry;
@@ -17,7 +17,7 @@ void MoveMemberToIndex(Party *party, Character *character, s32 targetIndex);
 void RemoveMemberCharacter(Party *party, Character *character);
 void RemoveMemberAt(Party *party, u32 index);
 s32 AddPlayerCharacter(Party *party, Character *character, s32 index);
-s32 InsertPokemonMember(Party *party, PokemonMemberRecord *source, u16 tag, s32 index);
+s32 InsertPokemonMember(Party *party, PokemonSpawnParams *source, u16 tag, s32 index);
 s32 CountRemovableMembers(Party *party);
 void SetCharacterRemovable(Party *party, Character *character, BOOL enabled);
 void SetMemberRemovable(Party *party, s32 index, BOOL removable);
@@ -92,26 +92,6 @@ struct TrailPoint {
     /* 0x21 */ u8 pad_21[0x3];
 };
 
-struct MemberPosition {
-    /* 0x00 */ Vec3 mVec;
-};
-
-struct PokemonMemberRecord {
-    /* 0x00 */ s32 mSpecies;
-    /* 0x04 */ s32 mKind;
-    /* 0x08 */ s32 mPokemonFlags;
-    /* 0x0c */ MemberPosition mPosition;
-    /* 0x18 */ s32 mHeading;
-    /* 0x1c */ s32 mUnk_1c;
-    /* 0x20 */ s32 mUnk_20;
-    /* 0x24 */ s16 mSpawnMapId;
-    /* 0x26 */ s16 mSpawnId;
-    /* 0x28 */ s16 mPlayerIndex;
-    /* 0x2a */ u8 mUnk_2a;
-    /* 0x2b */ u8 pad_2b;
-    /* 0x2c */ Pokemon *mSourcePokemon;
-};
-
 struct PlayerMemberIds {
     union {
         /* 0x00 */ s32 mPlayerType;
@@ -135,7 +115,7 @@ struct PlayerMemberRecord {
 };
 
 union MemberRecord {
-    /* 0x00 */ PokemonMemberRecord mPokemon;
+    /* 0x00 */ PokemonSpawnParams mPokemon;
     /* 0x00 */ PlayerMemberRecord mPlayer;
 };
 

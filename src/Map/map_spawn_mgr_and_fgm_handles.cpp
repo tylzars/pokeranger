@@ -437,7 +437,7 @@ Character *CreateSavedCharacter(MapSpawnMgr *mgr, SaveData *saved, u32 entryInde
         params.mSpecies = saved->mMapState.mCharacters[entryIndex].mCharacterId;
         params.mKind = POKEMON_KIND_FIELD;
         params.mPokemonFlags = 0;
-        params.mPosition = saved->mMapState.mCharacters[entryIndex].mPosition;
+        params.mPosition.mVec = saved->mMapState.mCharacters[entryIndex].mPosition;
         params.mHeading = saved->mMapState.mCharacters[entryIndex].mHeading;
         params.mUnk_1c = 0;
         params.mUnk_20 = 1;
@@ -452,7 +452,7 @@ Character *CreateSavedCharacter(MapSpawnMgr *mgr, SaveData *saved, u32 entryInde
         params.mSpecies = saved->mMapState.mCharacters[entryIndex].mCharacterId;
         params.mKind = POKEMON_KIND_FOLLOWER;
         params.mPokemonFlags = 0;
-        params.mPosition = saved->mMapState.mCharacters[entryIndex].mPosition;
+        params.mPosition.mVec = saved->mMapState.mCharacters[entryIndex].mPosition;
         params.mHeading = saved->mMapState.mCharacters[entryIndex].mHeading;
         params.mUnk_1c = 0;
         params.mUnk_20 = 1;

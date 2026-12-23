@@ -25,12 +25,7 @@ struct MapObjectRecordView {
     MapObjectRecordView();
     ~MapObjectRecordView();
 
-    /* 00 */ s16 mMapId;
-    /* 02 */ s16 mIndex;
-    /* 04 */ s32 mYakumonoId;
-    /* 08 */ s32 mYakumonoStatus;
-    /* 0c */ s16 mSpawnId;
-    /* 0e */ u8 pad_0e[2];
+    /* 000 */ MapObjectRecord mRecords[128];
 };
 
 struct CopiedMapObjectRecord {
@@ -42,9 +37,9 @@ struct CopiedMapObjectRecord {
     /* 0e */ u8 pad_0e[2];
 };
 
-void CopyInMapObjectRecords(MapObjectRecordView *records, SaveData *copy);
-void ResetMapObjectRecords(MapObjectRecordView *record);
-void CopyOutMapObjectRecords(MapObjectRecordView *records, SaveData *copy);
+void CopyInMapObjectRecords(MapObjectRecord *records, SaveData *copy);
+void ResetMapObjectRecords(MapObjectRecord *record);
+void CopyOutMapObjectRecords(MapObjectRecord *records, SaveData *copy);
 void RemoveMapObjectData(MapObjectRecord *record, YakumonoObjectData *data);
 YakumonoObjectData *FindOrAddMapObjectData(MapObjectRecord *record, s32 mapId, s32 index);
 

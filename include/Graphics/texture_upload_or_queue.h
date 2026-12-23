@@ -5,7 +5,7 @@
 #define TEXTURE_FORMAT_TWO_PART 5
 
 struct TexturePiece {
-    /* 00 */ const void *mData;
+    /* 00 */ const u32 *mData;
     /* 04 */ u16 mSize;
     /* 06 */ u16 mOffset;
 };

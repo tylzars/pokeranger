@@ -32,14 +32,6 @@ struct ObjStreamFrame {
     /* 06 */ u8 pad_06[0x2];
 };
 
-struct ObjStreamTiles {
-    /* 00 */ u32 *mWords;
-    /* 04 */ s32 mUnk_04;
-};
-
-struct ObjDescStreamView {
-    /* 00 */ u8 pad_00[4];
-    /* 04 */ ObjStreamFrame **mFrameTable;
 // on the parked list, not updated or drawn
 #define OBJ_FLAG_PARKED 1
 // the animation does not step
@@ -64,8 +56,6 @@ struct ObjDescStreamView {
 #define OBJ_FLAG_ANIM_ONCE 0x1000
 // parking and unparking change only the parked flag
 #define OBJ_FLAG_STAY_LINKED 0x2000
-    /* 08 */ ObjStreamTiles **mTiles;
-};
 
 struct ObjPartAttr {
     /* 00 */ u16 mAttr0;

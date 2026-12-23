@@ -19,10 +19,7 @@ struct AreaTrigger {
     /* 0x04 */ u16 mMapId;
     /* 0x06 */ u16 mKind;
     /* 0x08 */ s32 mCorners[8];
-    /* 0x28 */ Condition mFirstCondition;
-    /* 0x34 */ Condition mSecondCondition;
-    /* 0x40 */ Condition mThirdCondition;
-    /* 0x4c */ Condition mFourthCondition;
+    /* 0x28 */ Condition mConditions[4];
 };
 
 struct MapRecord;

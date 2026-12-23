@@ -1090,7 +1090,7 @@ void SetupStartMembers(Party *party, BOOL withPartner) {
         party->mMembers[1].mData.mRecord.mPokemon.mUnk_20 = 0;
         party->mMembers[1].mData.mRecord.mPokemon.mSpawnMapId = -1;
         party->mMembers[1].mData.mRecord.mPokemon.mSpawnId = -1;
-        party->mMembers[1].mData.mRecord.mPokemon.mPlayerIndex = party->mPlayerIndex;
+        party->mMembers[1].mData.mRecord.mPokemon.mPartyIndex = party->mPlayerIndex;
         party->mMembers[1].mData.mRecord.mPokemon.mSourcePokemon = 0;
         party->mMembers[1].mData.mRidden = 0;
         party->mMembers[1].mSpawnCharacterId = SPAWN_CHARACTER_ID_PARTNER;
@@ -1136,7 +1136,7 @@ void SaveParty(Party *party, SaveData *save) {
             save->mParty.mMembers[i].mSpawnIds.mSpawnMapId = party->mMembers[i].mData.mRecord.mPokemon.mSpawnMapId;
             save->mParty.mMembers[i].mSpawnIds.mSpawnId = party->mMembers[i].mData.mRecord.mPokemon.mSpawnId;
             save->mParty.mMembers[i].mPokemonPlayerIndex.mPlayerIndex =
-                party->mMembers[i].mData.mRecord.mPokemon.mPlayerIndex;
+                party->mMembers[i].mData.mRecord.mPokemon.mPartyIndex;
             save->mParty.mMembers[i].mPokemonPlayerIndex.mUnk_02 = party->mMembers[i].mData.mRecord.mPokemon.mUnk_2a;
             save->mParty.mMembers[i].mSourcePokemon = party->mMembers[i].mData.mRecord.mPokemon.mSourcePokemon;
             save->mParty.mMembers[i].mRidden = party->mMembers[i].mData.mRidden;
@@ -1185,7 +1185,7 @@ void CopyPartyFromSaveData(Party *party, SaveData *save) {
             party->mMembers[i].mData.mRecord.mPokemon.mUnk_20 = save->mParty.mMembers[i].mUnk_24;
             party->mMembers[i].mData.mRecord.mPokemon.mSpawnMapId = save->mParty.mMembers[i].mSpawnIds.mSpawnMapId;
             party->mMembers[i].mData.mRecord.mPokemon.mSpawnId = save->mParty.mMembers[i].mSpawnIds.mSpawnId;
-            party->mMembers[i].mData.mRecord.mPokemon.mPlayerIndex =
+            party->mMembers[i].mData.mRecord.mPokemon.mPartyIndex =
                 save->mParty.mMembers[i].mPokemonPlayerIndex.mPlayerIndex;
             party->mMembers[i].mData.mRecord.mPokemon.mUnk_2a = save->mParty.mMembers[i].mPokemonPlayerIndex.mUnk_02;
             party->mMembers[i].mData.mRecord.mPokemon.mSourcePokemon = save->mParty.mMembers[i].mSourcePokemon;
@@ -1328,7 +1328,7 @@ Character *SpawnMemberCharacter(PartyMember *member, Map *map) {
         }
     } else if (member->mKind == 1) {
         MapSpawnMgr *spawns;
-        character = new (TakeFreeCharacter(gCharacterMgr)) Pokemon((PokemonSpawnParams *) &member->mData.mRecord, map);
+        character = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&member->mData.mRecord.mPokemon, map);
         if (member->mData.mRecord.mPokemon.mSpawnMapId == map->mMapId &&
             member->mData.mRecord.mPokemon.mSpawnId != -1) {
             spawns = map->mSpawnMgr;
@@ -1788,7 +1788,7 @@ s32 Party::InsertPlayerMember(PlayerMemberRecord *source, u16 tag, s32 index) {
     return index;
 }
 
-s32 InsertPokemonMember(Party *party, PokemonMemberRecord *source, u16 tag, s32 index) {
+s32 InsertPokemonMember(Party *party, PokemonSpawnParams *source, u16 tag, s32 index) {
     s32 i;
     if (index == -1) {
         index = party->mMemberCount;
@@ -1810,7 +1810,7 @@ s32 InsertPokemonMember(Party *party, PokemonMemberRecord *source, u16 tag, s32 
     party->mMembers[index].mData.mRecord.mPokemon.mUnk_20 = source->mUnk_20;
     party->mMembers[index].mData.mRecord.mPokemon.mSpawnMapId = source->mSpawnMapId;
     party->mMembers[index].mData.mRecord.mPokemon.mSpawnId = source->mSpawnId;
-    party->mMembers[index].mData.mRecord.mPokemon.mPlayerIndex = source->mPlayerIndex;
+    party->mMembers[index].mData.mRecord.mPokemon.mPartyIndex = source->mPartyIndex;
     party->mMembers[index].mData.mRecord.mPokemon.mUnk_2a = source->mUnk_2a;
     party->mMembers[index].mData.mRecord.mPokemon.mSourcePokemon = source->mSourcePokemon;
     party->mMembers[index].mData.mRidden = FALSE;

@@ -1464,9 +1464,9 @@ Pokemon *SpawnOrMoveLaplace(Map *map, Vec3 *position) {
         spawn.mSpecies = SPECIES_LAPLACE;
         spawn.mKind = POKEMON_KIND_FIELD;
         spawn.mPokemonFlags = 0;
-        spawn.mPosition.x = position->x;
-        spawn.mPosition.y = position->y;
-        spawn.mPosition.z = position->z;
+        spawn.mPosition.mVec.x = position->x;
+        spawn.mPosition.mVec.y = position->y;
+        spawn.mPosition.mVec.z = position->z;
         spawn.mHeading = RADIANS_HALF_TURN;
         spawn.mUnk_1c = 0;
         spawn.mUnk_20 = 1;

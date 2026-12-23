@@ -456,26 +456,20 @@ Map::Map(MapLoadParams *loadParams, SaveData *reloadState, s32 effectCount, s32 
     indexOrCount = gMapMgr->mEventCount;
     if (indexOrCount > 0) {
         s32 mapEventCount = 0;
-        MapEvent *allEvents = gMapMgr->mEvents;
+        AreaTrigger *allEvents = gMapMgr->mEvents;
         for (s32 j = 0; j < indexOrCount; j++) {
-            MapEvent *event = &allEvents[j];
+            AreaTrigger *event = &allEvents[j];
             if (event->mMapId == mMapId) {
                 mapEventCount++;
             }
         }
         if (mapEventCount > 0) {
             s32 eventIndex = 0;
-            MapEvent *mapEvents = (MapEvent *) AllocBlock(mapEventCount * 0x58);
+            AreaTrigger *mapEvents = (AreaTrigger *) AllocBlock(mapEventCount * 0x58);
             for (s32 j = 0; j < indexOrCount; j++) {
-                MapEvent *sourceEvent = &allEvents[j];
+                AreaTrigger *sourceEvent = &allEvents[j];
                 if (sourceEvent->mMapId == mMapId) {
-                    MapEvent *destEvent = &mapEvents[eventIndex];
-                    destEvent->mEventId = sourceEvent->mEventId;
-                    destEvent->mMapId = sourceEvent->mMapId;
-                    destEvent->mKind = sourceEvent->mKind;
-                    destEvent->mCorners = sourceEvent->mCorners;
-                    eventIndex++;
-                    destEvent->mConditions = sourceEvent->mConditions;
+                    mapEvents[eventIndex++] = *sourceEvent;
                 }
             }
             mEvents = mapEvents;
@@ -1541,9 +1535,9 @@ MapSnatch::MapSnatch(MapCreateParams *params)
                 spawnParams.mSpecies = params->mSpawns[spawnIndex].mSpecies;
                 spawnParams.mKind = POKEMON_KIND_CAPTURE;
                 spawnParams.mPokemonFlags = params->mSpawns[spawnIndex].mPokemonFlags;
-                spawnParams.mPosition.x = spawnOrigin.x + params->mSpawns[spawnIndex].mPosX;
-                spawnParams.mPosition.y = spawnOrigin.y + params->mSpawns[spawnIndex].mPosY;
-                spawnParams.mPosition.z = spawnOrigin.z + params->mSpawns[spawnIndex].mPosZ;
+                spawnParams.mPosition.mVec.x = spawnOrigin.x + params->mSpawns[spawnIndex].mPosX;
+                spawnParams.mPosition.mVec.y = spawnOrigin.y + params->mSpawns[spawnIndex].mPosY;
+                spawnParams.mPosition.mVec.z = spawnOrigin.z + params->mSpawns[spawnIndex].mPosZ;
                 spawnParams.mHeading = params->mSpawns[spawnIndex].mHeading;
                 spawnParams.mSpawnMapId = 0;
                 spawnParams.mSpawnId = -1;
@@ -1710,7 +1704,7 @@ Pokemon *CreateLineupPokemon(MapSnatch *mapSnatch, s32 species, Vec3 *position, 
     params.mSpecies = species;
     params.mKind = POKEMON_KIND_ASSIST;
     params.mPokemonFlags = 0;
-    params.mPosition = *position;
+    params.mPosition.mVec = *position;
     params.mHeading = RADIANS_HALF_TURN;
     params.mSpawnMapId = 0;
     params.mSpawnId = -1;
@@ -2087,9 +2081,9 @@ void StartPartnerAssist(MapSnatch *mapSnatch) {
     params.mSpecies = mapSnatch->mLineup[mapSnatch->mPickedIndex].mSpecies;
     params.mKind = POKEMON_KIND_ASSIST;
     params.mPokemonFlags = 0;
-    params.mPosition.x = position.x;
-    params.mPosition.y = position.y;
-    params.mPosition.z = position.z;
+    params.mPosition.mVec.x = position.x;
+    params.mPosition.mVec.y = position.y;
+    params.mPosition.mVec.z = position.z;
     params.mHeading = RADIANS_HALF_TURN;
     params.mSpawnMapId = 0;
     params.mSpawnId = -1;
@@ -2115,9 +2109,9 @@ void StartHealAssist(MapSnatch *mapSnatch) {
     params.mSpecies = mapSnatch->mLineup[mapSnatch->mPickedIndex].mSpecies;
     params.mKind = POKEMON_KIND_ASSIST;
     params.mPokemonFlags = 0;
-    params.mPosition.x = position.x;
-    params.mPosition.y = position.y;
-    params.mPosition.z = position.z;
+    params.mPosition.mVec.x = position.x;
+    params.mPosition.mVec.y = position.y;
+    params.mPosition.mVec.z = position.z;
     params.mHeading = RADIANS_HALF_TURN;
     params.mSpawnMapId = 0;
     params.mSpawnId = -1;
@@ -2142,9 +2136,9 @@ void StartHpToLineTypeAssist(MapSnatch *mapSnatch) {
     params.mSpecies = mapSnatch->mLineup[mapSnatch->mPickedIndex].mSpecies;
     params.mKind = POKEMON_KIND_ASSIST;
     params.mPokemonFlags = 0;
-    params.mPosition.x = position.x;
-    params.mPosition.y = position.y;
-    params.mPosition.z = position.z;
+    params.mPosition.mVec.x = position.x;
+    params.mPosition.mVec.y = position.y;
+    params.mPosition.mVec.z = position.z;
     params.mHeading = RADIANS_HALF_TURN;
     params.mSpawnMapId = 0;
     params.mSpawnId = -1;
@@ -2190,9 +2184,9 @@ void StartHoldOthersAssist(MapSnatch *mapSnatch) {
     params.mSpecies = mapSnatch->mLineup[mapSnatch->mPickedIndex].mSpecies;
     params.mKind = POKEMON_KIND_ASSIST;
     params.mPokemonFlags = 0;
-    params.mPosition.x = position.x;
-    params.mPosition.y = position.y;
-    params.mPosition.z = position.z;
+    params.mPosition.mVec.x = position.x;
+    params.mPosition.mVec.y = position.y;
+    params.mPosition.mVec.z = position.z;
     params.mHeading = RADIANS_HALF_TURN;
     params.mSpawnMapId = 0;
     params.mSpawnId = -1;
@@ -3878,10 +3872,10 @@ void MapSnatch::AddCaptureSpawns(MapCreateParams *params) {
             spawnParams.mSpecies = params->mSpawns[spawnIndex].mSpecies;
             spawnParams.mKind = POKEMON_KIND_CAPTURE;
             spawnParams.mPokemonFlags = params->mSpawns[spawnIndex].mPokemonFlags;
-            spawnParams.mPosition.x = homeLookAt.x + params->mSpawns[spawnIndex].mPosX;
+            spawnParams.mPosition.mVec.x = homeLookAt.x + params->mSpawns[spawnIndex].mPosX;
             // They start high above the map.
-            spawnParams.mPosition.y = 0x19000;
-            spawnParams.mPosition.z = homeLookAt.z + params->mSpawns[spawnIndex].mPosZ;
+            spawnParams.mPosition.mVec.y = 0x19000;
+            spawnParams.mPosition.mVec.z = homeLookAt.z + params->mSpawns[spawnIndex].mPosZ;
             spawnParams.mHeading = RADIANS_HALF_TURN;
             spawnParams.mSpawnMapId = 0;
             spawnParams.mSpawnId = -1;
@@ -4377,7 +4371,7 @@ void MapMgr::LoadMapCsv() {
     u8 *sectionStart = FindDataFileEntry(&dataFile, "mapeventlist");
     u8 *sectionEnd = FindDataFileEntry(&dataFile, "mapeventlistend");
     if (sectionStart != NULL && sectionEnd != NULL) {
-        mEvents = (MapEvent *) sectionStart;
+        mEvents = (AreaTrigger *) sectionStart;
         mEventCount = (sectionEnd - sectionStart) / 0x58;
     } else {
         mEvents = NULL;

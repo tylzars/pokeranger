@@ -48,6 +48,7 @@ BOOL IsCaptureInLevelUp(MapSnatch *mapSnatch);
 BOOL RecordFreshCaptures(MapSnatch *mapSnatch);
 
 #include "Character/character_mgr.h"
+struct AreaTrigger;
 #include "Camera/shake_pattern_start.h"
 #include "Character/script_control_create.h"
 #include "Collision/hit_area_find.h"
@@ -478,7 +479,7 @@ public:
     /* 1a64 */ s32 mUpdateMode;
     /* 1a68 */ MapParams *mParams;
     /* 1a6c */ s32 mEventCount;
-    /* 1a70 */ MapEvent *mEvents;
+    /* 1a70 */ AreaTrigger *mEvents;
     /* 1a74 */ s32 mYakumonoMessageCount;
     /* 1a78 */ YakumonoMessage *mYakumonoMessages;
     /* 1a7c */ ColorFade mColorFades[5];
@@ -996,7 +997,7 @@ public:
     /* 0x6f3c */ MapTerrainRecord mAttrParams[32];
     /* 0x73bc */ MapEnvEntry *mMapEnvs;
     /* 0x73c0 */ s32 mEventCount;
-    /* 0x73c4 */ MapEvent *mEvents;
+    /* 0x73c4 */ AreaTrigger *mEvents;
     /* 0x73c8 */ s32 mYakumonoMessageCount;
     /* 0x73cc */ YakumonoMessage *mYakumonoMessages;
 };

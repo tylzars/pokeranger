@@ -119,9 +119,9 @@ extern "C" void DrawPokemonShadow(Pokemon *pokemon) {
 
 // Gathers one frame's tiles in the staging buffer and queues their copy into OBJ video memory.
 extern "C" void QueueObjFrameChars(Obj *obj, s32 frameIndex) {
-    ObjDescStreamView *desc;
+    ObjDescEntry *desc;
     ObjStreamFrame *frame;
-    ObjStreamTiles *tiles;
+    TexturePiece *tiles;
     u32 *pending;
     s32 size, vramOffset, part, partCount;
     ObjStreamPart *framePart;
@@ -129,12 +129,12 @@ extern "C" void QueueObjFrameChars(Obj *obj, s32 frameIndex) {
     u32 *staging;
     s32 rowStart, word;
 
-    desc = (ObjDescStreamView *) obj->mDesc;
+    desc = obj->mDesc;
     pending = NULL;
     size = 0;
     vramOffset = 0;
-    frame = *desc->mFrameTable + frameIndex;
-    tiles = *desc->mTiles;
+    frame = desc->mCells->mFrames + frameIndex;
+    tiles = desc->mTextures->mPieces;
     partCount = frame->mCount;
     for (part = 0; part < partCount; part++) {
         framePart = &frame->mParts[part];
@@ -179,7 +179,7 @@ extern "C" void QueueObjFrameChars(Obj *obj, s32 frameIndex) {
                 }
                 for (word = 0; word < 8; word++) {
                     size++;
-                    staging[word] = tiles[framePart->mTileIndex].mWords[tileWord];
+                    staging[word] = tiles[framePart->mTileIndex].mData[tileWord];
                     tileWord += width;
                 }
             }

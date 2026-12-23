@@ -11,23 +11,23 @@ MapObjectRecord *gMapObjectRecords;
 #pragma thumb on
 
 void InitMapObjectRecord(void *mem) {
-    MapObjectRecordView *record = (MapObjectRecordView *) mem;
+    MapObjectRecord *record = (MapObjectRecord *) mem;
     record->mMapId = 0;
     record->mIndex = -1;
-    record->mYakumonoId = 0;
-    record->mYakumonoStatus = 0;
-    record->mSpawnId = -1;
+    record->mData.mYakumonoId = 0;
+    record->mData.mYakumonoStatus = 0;
+    record->mData.mSpawnSlotId = -1;
 }
 
 MapObjectRecordView *InitMapObjectRecords(MapObjectRecordView *table) {
-    __cxa_vec_ctor(table, 128, 16, InitMapObjectRecord, NopMapObjectRecord);
-    gMapObjectRecords = (MapObjectRecord *) table;
+    __cxa_vec_ctor(table->mRecords, 128, 16, InitMapObjectRecord, NopMapObjectRecord);
+    gMapObjectRecords = table->mRecords;
     return table;
 }
 
 MapObjectRecordView *ReleaseMapObjectRecords(MapObjectRecordView *table) {
     gMapObjectRecords = NULL;
-    __cxa_vec_cleanup(table, 128, 16, NopMapObjectRecord);
+    __cxa_vec_cleanup(table->mRecords, 128, 16, NopMapObjectRecord);
     return table;
 }
 
@@ -83,19 +83,19 @@ void RemoveMapObjectData(MapObjectRecord *record, YakumonoObjectData *data) {
     }
 }
 
-void CopyOutMapObjectRecords(MapObjectRecordView *records, SaveData *copy) {
+void CopyOutMapObjectRecords(MapObjectRecord *records, SaveData *copy) {
     copy->mMapObjectRecords.mHasRecords = TRUE;
     for (s32 i = 0; i < 128; i++) {
-        copy->mMapObjectRecords.mRecords[i].mYakumonoStatus = records->mYakumonoStatus;
-        copy->mMapObjectRecords.mRecords[i].mYakumonoId = records->mYakumonoId;
-        copy->mMapObjectRecords.mRecords[i].mSpawnId = records->mSpawnId;
+        copy->mMapObjectRecords.mRecords[i].mYakumonoStatus = records->mData.mYakumonoStatus;
+        copy->mMapObjectRecords.mRecords[i].mYakumonoId = records->mData.mYakumonoId;
+        copy->mMapObjectRecords.mRecords[i].mSpawnId = records->mData.mSpawnSlotId;
         copy->mMapObjectRecords.mRecords[i].mMapId = records->mMapId;
         copy->mMapObjectRecords.mRecords[i].mIndex = records->mIndex;
         records++;
     }
 }
 
-void ResetMapObjectRecords(MapObjectRecordView *record) {
+void ResetMapObjectRecords(MapObjectRecord *record) {
     for (s32 i = 0; i < 128; i++) {
         record->mMapId = 0;
         record->mIndex = -1;
@@ -103,15 +103,15 @@ void ResetMapObjectRecords(MapObjectRecordView *record) {
     }
 }
 
-void CopyInMapObjectRecords(MapObjectRecordView *records, SaveData *copy) {
+void CopyInMapObjectRecords(MapObjectRecord *records, SaveData *copy) {
     if (copy->mMapObjectRecords.mHasRecords != 0) {
         for (s32 i = 0; i < 128; i++) {
             s16 spawnIndex = copy->mMapObjectRecords.mRecords[i].mSpawnId;
             s32 status = copy->mMapObjectRecords.mRecords[i].mYakumonoStatus;
             s32 yakumonoId = copy->mMapObjectRecords.mRecords[i].mYakumonoId;
-            records->mYakumonoId = yakumonoId;
-            records->mYakumonoStatus = status;
-            records->mSpawnId = spawnIndex;
+            records->mData.mYakumonoId = yakumonoId;
+            records->mData.mYakumonoStatus = status;
+            records->mData.mSpawnSlotId = spawnIndex;
             records->mMapId = copy->mMapObjectRecords.mRecords[i].mMapId;
             records->mIndex = copy->mMapObjectRecords.mRecords[i].mIndex;
             records++;

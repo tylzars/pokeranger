@@ -651,20 +651,8 @@ struct MapParams {
     /* 0x3c */ MapFlowKindParams mFlowKinds[4];
 };
 
-struct EightWords {
-    /* 0x00 */ s32 mWords[8];
-};
-
 struct TwelveWords {
     /* 0x00 */ s32 mWords[12];
-};
-
-struct MapEvent {
-    /* 0x00 */ s32 mEventId;
-    /* 0x04 */ u16 mMapId;
-    /* 0x06 */ u16 mKind;
-    /* 0x08 */ EightWords mCorners;
-    /* 0x28 */ TwelveWords mConditions;
 };
 
 struct YakumonoMessage {

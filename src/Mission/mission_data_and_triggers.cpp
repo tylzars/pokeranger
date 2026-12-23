@@ -118,10 +118,10 @@ BOOL IsPointInTrigger(MissionState *missionState, AreaTrigger *trigger, Vec3 *or
 MissionData *gMissionData;
 
 BOOL MissionState::AreTriggerConditionsMet(AreaTrigger *trigger) {
-    if (CheckCondition(this, &trigger->mFirstCondition) &&
-        CheckCondition(this, &trigger->mSecondCondition) &&
-        CheckCondition(this, &trigger->mThirdCondition) &&
-        CheckCondition(this, &trigger->mFourthCondition)) {
+    if (CheckCondition(this, &trigger->mConditions[0]) &&
+        CheckCondition(this, &trigger->mConditions[1]) &&
+        CheckCondition(this, &trigger->mConditions[2]) &&
+        CheckCondition(this, &trigger->mConditions[3])) {
         return TRUE;
     }
     return FALSE;
@@ -215,7 +215,7 @@ BOOL CheckTouchTriggers(MissionState *missionState, s32 playerIndex, Map *map, V
     }
     count = map->mEventCount;
     if (count > 0) {
-        trigger = (AreaTrigger *) map->mEvents;
+        trigger = map->mEvents;
         for (i = 0; i < count; i++, trigger++) {
             if (missionState->AreTriggerConditionsMet(trigger) && trigger->mKind == AREA_TRIGGER_TOUCH &&
                 trigger->mEventId != 0 && IsPointInTrigger(missionState, trigger, &mapOrigin, position) != FALSE) {

@@ -362,7 +362,7 @@ Pokemon::Pokemon(PokemonSpawnParams *spawn, Map *map)
     if (self->mList != NULL) {
         self->mStaggerNumber = AllocStaggerNumber(self->mList);
     }
-    Vec3 position = spawn->mPosition;
+    Vec3 position = spawn->mPosition.mVec;
     if (self->mFlying == 0) {
         if (self->mKind == POKEMON_KIND_CAPTURE) {
             if (gModeMgr->IsTrialRequested(0) == FALSE) {

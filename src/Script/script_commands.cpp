@@ -2628,7 +2628,7 @@ s32 ScriptThread::ScriptGetCharacterKind(s32) {
 }
 
 s32 ScriptThread::ScriptSpawnPokemonMember(s32) {
-    PokemonMemberRecord spawnData;
+    PokemonSpawnParams spawnData;
     s32 species = mStack[mStackTop--];
     Character *player = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
     spawnData.mSpecies = species;
@@ -2638,7 +2638,7 @@ s32 ScriptThread::ScriptSpawnPokemonMember(s32) {
     spawnData.mSpawnId = -1;
     spawnData.mSourcePokemon = 0;
     spawnData.mKind = 1;
-    spawnData.mPlayerIndex = mPartyIndex;
+    spawnData.mPartyIndex = mPartyIndex;
     spawnData.mUnk_2a = 0;
     Character *pokemon = SpawnPartyCharacter(&gGameData->mParties[mPartyIndex],
                                              InsertPokemonMember(&gGameData->mParties[mPartyIndex], &spawnData, 0, -1),
@@ -3085,7 +3085,7 @@ s32 ScriptThread::ScriptGetCoordinate(s32) {
 // Script commands on a character given by handle: flags, party, movement and reactions.
 s32 ScriptThread::ScriptProcessTargetCharacter(s32) {
     s32 operand;
-    PokemonMemberRecord spawnData;
+    PokemonSpawnParams spawnData;
     Vec3 fromPosition;
     Vec3 toPosition;
     Vec3 position;
@@ -3158,7 +3158,7 @@ s32 ScriptThread::ScriptProcessTargetCharacter(s32) {
                 spawnData.mSpawnId = character->GetSpawnId();
                 spawnData.mSourcePokemon = 0;
                 spawnData.mKind = 1;
-                spawnData.mPlayerIndex = mPartyIndex;
+                spawnData.mPartyIndex = mPartyIndex;
                 spawnData.mUnk_2a = 0;
                 s32 spawnCharacterId = character->mSpawnCharacterId;
                 delete character;
@@ -5137,7 +5137,7 @@ s32 ScriptThread::ScriptProcessCharacter(s32) {
         Player *leader = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
         request.mSpecies = mStack[mStackTop--];
         request.mPokemonFlags = 0;
-        request.mPosition = *leader->GetPosition();
+        request.mPosition.mVec = *leader->GetPosition();
         request.mSpawnMapId = 0;
         request.mSpawnId = -1;
         request.mSourcePokemon = NULL;
@@ -5190,7 +5190,7 @@ s32 ScriptThread::ScriptProcessCharacter(s32) {
                 Player *leader = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
                 request.mSpecies = character->GetCharacterId();
                 request.mPokemonFlags = 0;
-                request.mPosition = *character->GetPosition();
+                request.mPosition.mVec = *character->GetPosition();
                 request.mSpawnMapId = character->GetSpawnMapId();
                 request.mSpawnId = character->GetSpawnId();
                 request.mSourcePokemon = NULL;

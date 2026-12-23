@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "Pokemon/pokemon_spawn_params.h"
 #include "Math/map_random_below.h"
 #include "Weather/smoke_starts.h"
 #include "Weather/map_weather_and_scroll_paths.h"
@@ -37,21 +38,6 @@ struct CharacterMgr;
 extern CharacterMgr *gCharacterMgr;
 
 struct MapSpawnMgr;
-
-struct PokemonSpawnParams {
-    /* 00 */ s32 mSpecies;
-    /* 04 */ s32 mKind;
-    /* 08 */ s32 mPokemonFlags;
-    /* 0c */ Vec3 mPosition;
-    /* 18 */ s32 mHeading;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s16 mSpawnMapId;
-    /* 26 */ s16 mSpawnId;
-    /* 28 */ s16 mPartyIndex;
-    /* 2a */ u8 mUnk_2a;
-    /* 2c */ Pokemon *mSourcePokemon;
-};
 
 struct MapObjectSpawnParams {
     /* 00 */ s32 mObjectId;
