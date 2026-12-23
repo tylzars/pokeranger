@@ -663,7 +663,7 @@ struct MapTerrainOverride {
 };
 
 struct MapTerrainRecord {
-    /* 0x00 */ s32 mTerrainBit;
+    /* 0x00 */ u32 mTerrainBit;
     /* 0x04 */ s16 mHeight;
     /* 0x06 */ u16 mSpeedScale;
     /* 0x08 */ u16 mAccelScale;
@@ -777,7 +777,7 @@ s32 FindNearbyYakumono(CharacterMgr *mgr, u32 characterId, Vec3 *center, s32 rad
 s32 FindYakumono(CharacterMgr *mgr, u32 characterId);
 s32 FindKind2Character(CharacterMgr *mgr, u32 characterId);
 s32 SpawnKind2Character(CharacterMgr *mgr, u32 characterId, Vec3 *position);
-Character *FindCharacter(CharacterMgr *mgr, s32 characterId);
+Character *FindCharacter(CharacterMgr *mgr, u32 characterId);
 s32 FindOrAddCharacterHandle(CharacterMgr *mgr, Character *character);
 Unk02003260B *FindFreeControl(CharacterMgr *mgr);
 inline void *operator new(unsigned long a, CharacterMgr *b) {

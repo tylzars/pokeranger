@@ -1553,7 +1553,7 @@ MapSnatch::MapSnatch(MapCreateParams *a)
         w.x = 0;
         mLineupCount = a->mSecondSpawnCount;
         for (f = 0; f < mLineupCount; f++) {
-            mLineup[f].mPokemon = (Pokemon *) CreateLineupPokemon(this, a->mSecondSpawns[f].mSpecies, &w, 0);
+            mLineup[f].mPokemon = CreateLineupPokemon(this, a->mSecondSpawns[f].mSpecies, &w, 0);
             mLineup[f].mPosition.x = w.x;
             mLineup[f].mPosition.y = w.y;
             mLineup[f].mPosition.z = w.z;
@@ -1690,7 +1690,7 @@ PokemonList *MapSnatch::GetPokemonList() {
     return &mPokemonList;
 }
 
-Character *CreateLineupPokemon(MapSnatch *mapSnatch, s32 b, Vec3 *c, Character *d) {
+Pokemon *CreateLineupPokemon(MapSnatch *mapSnatch, s32 b, Vec3 *c, Pokemon *d) {
     PokemonSpawnParams s;
     s.mSpecies = b;
     s.mKind = 3;
@@ -2054,7 +2054,7 @@ void RecreatePartnerLineupPokemon(MapSnatch *mapSnatch) {
             if (mapSnatch->mLineup[i].mPokemon != NULL) {
                 mapSnatch->mLineup[i].mPokemon->mCharacterFlags |= 4;
             }
-            e->mPokemon = (Pokemon *) CreateLineupPokemon(mapSnatch, mapSnatch->mLineup[i].mSpecies,
+            e->mPokemon = CreateLineupPokemon(mapSnatch, mapSnatch->mLineup[i].mSpecies,
                                                           &mapSnatch->mLineup[i].mPosition, 0);
             return;
         }
@@ -2064,7 +2064,7 @@ void RecreatePartnerLineupPokemon(MapSnatch *mapSnatch) {
 void StartPartnerAssist(MapSnatch *mapSnatch) {
     PokemonSpawnParams s;
     Vec3 v = mapSnatch->mOrigin;
-    Character *p;
+    Pokemon *p;
     v.x -= 0x2000;
     v.z += 0xc000;
     s.mSpecies = mapSnatch->mLineup[mapSnatch->mPickedIndex].mSpecies;
@@ -2080,7 +2080,7 @@ void StartPartnerAssist(MapSnatch *mapSnatch) {
     s.mUnk_2c = 0;
     s.mUnk_2a = 0;
     p = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&s, mapSnatch);
-    mapSnatch->mAssistPokemon = (Pokemon *) p;
+    mapSnatch->mAssistPokemon = p;
     mapSnatch->mAssistPokemon->SetState109WithValue(data_020f4724->mUnk_0b4.mPartnerGauge);
     func_0207082c(data_020f4724, 0);
     func_02070820(data_020f4724, 0);
@@ -2092,7 +2092,7 @@ void StartPartnerAssist(MapSnatch *mapSnatch) {
 void StartHealAssist(MapSnatch *mapSnatch) {
     PokemonSpawnParams s;
     Vec3 v = mapSnatch->mOrigin;
-    Character *p;
+    Pokemon *p;
     v.x -= 0x2000;
     v.z += 0xc000;
     s.mSpecies = mapSnatch->mLineup[mapSnatch->mPickedIndex].mSpecies;
@@ -2108,7 +2108,7 @@ void StartHealAssist(MapSnatch *mapSnatch) {
     s.mUnk_2c = 0;
     s.mUnk_2a = 0;
     p = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&s, mapSnatch);
-    mapSnatch->mAssistPokemon = (Pokemon *) p;
+    mapSnatch->mAssistPokemon = p;
     mapSnatch->mAssistPokemon->SetState111();
     func_020707e8(data_020f4724);
     mapSnatch->SetMapIcon19Locked(1);
@@ -2119,7 +2119,7 @@ void StartHealAssist(MapSnatch *mapSnatch) {
 void StartHpToLineTypeAssist(MapSnatch *mapSnatch) {
     PokemonSpawnParams s;
     Vec3 v = mapSnatch->mOrigin;
-    Character *p;
+    Pokemon *p;
     v.x -= 0x2000;
     v.z += 0xc000;
     s.mSpecies = mapSnatch->mLineup[mapSnatch->mPickedIndex].mSpecies;
@@ -2135,7 +2135,7 @@ void StartHpToLineTypeAssist(MapSnatch *mapSnatch) {
     s.mUnk_2c = 0;
     s.mUnk_2a = 0;
     p = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&s, mapSnatch);
-    mapSnatch->mAssistPokemon = (Pokemon *) p;
+    mapSnatch->mAssistPokemon = p;
     mapSnatch->mAssistPokemon->SetState112();
     mapSnatch->mOldHp = data_020f4724->mUnk_204;
     mapSnatch->mHpCost = mapSnatch->mAssistPokemon->GetLineTypeHpCost();
@@ -2167,7 +2167,7 @@ void RefreshPartnerHighlight(MapSnatch *mapSnatch) {
 void StartHoldOthersAssist(MapSnatch *mapSnatch) {
     PokemonSpawnParams s;
     Vec3 v = mapSnatch->mOrigin;
-    Character *p;
+    Pokemon *p;
     v.x -= 0x2000;
     v.z += 0xc000;
     s.mSpecies = mapSnatch->mLineup[mapSnatch->mPickedIndex].mSpecies;
@@ -2183,7 +2183,7 @@ void StartHoldOthersAssist(MapSnatch *mapSnatch) {
     s.mUnk_2c = 0;
     s.mUnk_2a = 0;
     p = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&s, mapSnatch);
-    mapSnatch->mAssistPokemon = (Pokemon *) p;
+    mapSnatch->mAssistPokemon = p;
     mapSnatch->mAssistPokemon->SetState113();
     mapSnatch->SetMapIcon19Locked(1);
     mapSnatch->SetMapIcon18Locked(1);
@@ -3659,7 +3659,7 @@ s32 MapSnatch::PickPokemon(Pokemon *pokemon) {
             }
             return 0;
         }
-        if ((u32) (mState - 4) <= 1) {
+        if (mState == 4 || mState == 5) {
             for (i = 0; i < mLineupCount; i++) {
                 if (mLineup[i].mPokemon == pokemon) {
                     if (mPickedIndex == i) {
@@ -3825,7 +3825,7 @@ void MapSnatch::AddCaptureSpawns(MapCreateParams *params) {
         Vec3 v = mHomeLookAt;
         for (e = 0; e < params->mSpawnCount; e++) {
             PokemonSpawnParams s;
-            Character *p;
+            Pokemon *p;
             s.mSpecies = params->mSpawns[e].mSpecies;
             s.mKind = 2;
             s.mPokemonFlags = params->mSpawns[e].mPokemonFlags;
@@ -3839,7 +3839,7 @@ void MapSnatch::AddCaptureSpawns(MapCreateParams *params) {
             s.mUnk_2c = 0;
             s.mUnk_2a = 0;
             p = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&s, this);
-            ((Pokemon *) p)->SetState15();
+            p->SetState15();
             for (j = 0; j < 8; j++) {
                 if (IsCharacterHandleValid(&mTargets[j]) == 0) {
                     SetCharacterHandle(&mTargets[j].mCharacter, p);
@@ -3858,7 +3858,7 @@ void MapSnatch::AddCaptureSpawns(MapCreateParams *params) {
             if (n < 32) {
                 Vec3 w;
                 SetVec(&w, 0, 0, 0);
-                mLineup[n].mPokemon = (Pokemon *) CreateLineupPokemon(this, params->mSecondSpawns[k].mSpecies, &w, 0);
+                mLineup[n].mPokemon = CreateLineupPokemon(this, params->mSecondSpawns[k].mSpecies, &w, 0);
                 mLineup[n].mSpecies = params->mSecondSpawns[k].mSpecies;
                 mLineup[n].mMemberIndex = -1;
                 mLineup[n].mIsPartner = 0;
@@ -4183,7 +4183,7 @@ void UpdateDamageMosaic(MapSnatch *mapSnatch) {
     if (mapSnatch->mDamageMosaicTimer != 0) {
         mapSnatch->mDamageMosaicTimer--;
     }
-    mapSnatch->mDamageMosaicSize = (u32) mapSnatch->mDamageMosaicTimer >> 2;
+    mapSnatch->mDamageMosaicSize = mapSnatch->mDamageMosaicTimer >> 2;
 }
 
 void UpdateDamageFlash(MapSnatch *mapSnatch) {
@@ -4230,7 +4230,7 @@ void MapSnatch::SetPickMessageHidden(s32 hidden) {
         CloseCaptureMessage(this);
         return;
     }
-    if ((u32) (mState - 4) <= 1) {
+    if (mState == 4 || mState == 5) {
         ShowPickMessage(this, 0);
     }
 }
@@ -4317,13 +4317,13 @@ void MapMgr::LoadMapCsv() {
     s32 i;
     s32 k;
     for (k = 0; k < n; k++) {
-        if ((u32) attrRows[k].mTerrainBit <= 1) {
+        if (attrRows[k].mTerrainBit <= 1) {
             m = &attrRows[k];
             break;
         }
     }
     for (i = 0; i < 32; i++) {
-        s32 b = 1 << i;
+        u32 b = 1 << i;
         s32 j;
         mAttrParams[i] = *m;
         for (j = 0; j < n; j++) {

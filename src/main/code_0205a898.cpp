@@ -160,24 +160,23 @@ MapSpawnSlot *InitObjectSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, MapO
     } else if (spawn->mKind == SPAWN_KIND_POKEMON) {
         option = spawn->mOption;
         if (option != NULL) {
-            character = NULL;
+            Pokemon *pokemon = NULL;
             if (option->mStartMode != 0) {
-                character = SpawnPokemon(slot, spawn->mId, spawn->mX, spawn->mZ, 0, map, slotId, option->mStartMode,
-                                         option->mDirection);
+                pokemon = SpawnPokemon(slot, spawn->mId, spawn->mX, spawn->mZ, 0, map, slotId, option->mStartMode,
+                                       option->mDirection);
             } else if (option->mStartsInState21 != 0) {
-                character = SpawnPokemon(slot, spawn->mId, spawn->mX, spawn->mZ, 0, map, slotId, 2, option->mDirection);
+                pokemon = SpawnPokemon(slot, spawn->mId, spawn->mX, spawn->mZ, 0, map, slotId, 2, option->mDirection);
             } else if (option->mRaisedMode != 0) {
-                character = SpawnRaisedPokemon(slot, spawn->mId, spawn->mX, spawn->mZ, map, slotId, option->mRaisedMode,
-                                               option->mHeight);
+                pokemon = SpawnRaisedPokemon(slot, spawn->mId, spawn->mX, spawn->mZ, map, slotId, option->mRaisedMode,
+                                             option->mHeight);
             } else if (option->mStartsInState18 != 0) {
-                character =
-                    SpawnState18Pokemon(slot, spawn->mId, spawn->mX, spawn->mZ, map, slotId, option->mDirection);
+                pokemon = SpawnState18Pokemon(slot, spawn->mId, spawn->mX, spawn->mZ, map, slotId, option->mDirection);
             }
-            if (character != NULL) {
+            if (pokemon != NULL) {
                 if (option->mHomeAreaMode == 2) {
-                    ((Pokemon *) character)->SetIgnoresHomeArea(0);
+                    pokemon->SetIgnoresHomeArea(0);
                 } else if (option->mHomeAreaMode == 1) {
-                    ((Pokemon *) character)->SetIgnoresHomeArea(1);
+                    pokemon->SetIgnoresHomeArea(1);
                 }
             }
         } else {
@@ -276,25 +275,27 @@ MapSpawnSlot *InitCharacterSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, C
         }
         if (allMet != 0) {
             if (spawn->mPokemonId != 0) {
-                character = SpawnPokemon(slot, spawn->mPokemonId, spawn->mX, spawn->mZ, spawn->mHeadingDegrees, map,
-                                         slotId, (spawn->mFlags & 1) != 0 ? 1 : 0, 0);
-                if (character != NULL) {
+                Pokemon *pokemon =
+                    SpawnPokemon(slot, spawn->mPokemonId, spawn->mX, spawn->mZ, spawn->mHeadingDegrees, map, slotId,
+                                 (spawn->mFlags & 1) != 0 ? 1 : 0, 0);
+                character = pokemon;
+                if (pokemon != NULL) {
                     if ((spawn->mFlags & 2) != 0) {
-                        character->mCharacterFlags |= 0x80000;
+                        pokemon->mCharacterFlags |= 0x80000;
                     }
                     if ((spawn->mFlags & 8) != 0) {
-                        character->mCharacterFlags |= 0x1000000;
+                        pokemon->mCharacterFlags |= 0x1000000;
                     }
                     if ((spawn->mFlags & 4) != 0) {
-                        character->mDisabled = 1;
+                        pokemon->mDisabled = 1;
                     }
                     if ((spawn->mFlags & 0x100) != 0) {
-                        character->mCharacterFlags |= 0x200000;
+                        pokemon->mCharacterFlags |= 0x200000;
                     }
                     if ((spawn->mFlags & SPAWN_FLAG_KEEPS_HOME_AREA) != 0) {
-                        ((Pokemon *) character)->SetIgnoresHomeArea(0);
+                        pokemon->SetIgnoresHomeArea(0);
                     } else if ((spawn->mFlags & SPAWN_FLAG_IGNORES_HOME_AREA) != 0) {
-                        ((Pokemon *) character)->SetIgnoresHomeArea(1);
+                        pokemon->SetIgnoresHomeArea(1);
                     }
                 }
             } else if (spawn->mYakumonoId != 0) {
@@ -643,7 +644,8 @@ Character *UpdatePlayerSpawnSlot(MapSpawnSlot *slot, Map *map, s32 slotId) {
             if ((firstMetOrFlags & 0x80) != 0) {
                 params.mRideKind = 2;
             }
-            character = new (TakeFreeCharacter(gCharacterMgr)) Player(&params, map);
+            Player *player = new (TakeFreeCharacter(gCharacterMgr)) Player(&params, map);
+            character = player;
             if (slot->mCharacterSpawn != NULL && slot->mCharacterSpawn->mCharacterId != 0) {
                 character->mSpawnCharacterId = slot->mCharacterSpawn->mCharacterId;
             }
@@ -666,7 +668,7 @@ Character *UpdatePlayerSpawnSlot(MapSpawnSlot *slot, Map *map, s32 slotId) {
                 character->mCharacterFlags |= 0x200000;
             }
             if ((firstMetOrFlags & 0x40) != 0) {
-                ((Player *) character)->StartHover(0);
+                player->StartHover(0);
             }
             slot->mCharacterId = character->mSpawnCharacterId;
             slot->mScriptId = value;

@@ -671,7 +671,7 @@ public:
     /* 1bac */ s32 mDamageEffectLevel;
     /* 1bb0 */ u32 mDamageFlashFrames;
     /* 1bb4 */ s32 mDamageEffectTimer;
-    /* 1bb8 */ s32 mDamageMosaicTimer;
+    /* 1bb8 */ u32 mDamageMosaicTimer;
     /* 1bbc */ s32 mSavedVisiblePlanes;
     /* 1bc0 */ s32 mMosaicSize;
     /* 1bc4 */ s32 mDamageMosaicSize;
@@ -756,7 +756,7 @@ void ArrangeLineup(MapSnatch *mapSnatch);
 
 #include "main/code_02021cc0.h"
 
-Character *CreateLineupPokemon(MapSnatch *mapSnatch, s32 b, Vec3 *c, Character *d);
+Pokemon *CreateLineupPokemon(MapSnatch *mapSnatch, s32 b, Vec3 *c, Pokemon *d);
 CaptureLine *CreateMapCaptureLine(MapSnatch *mapSnatch);
 void ClearLineupPick(MapSnatch *mapSnatch);
 void RequestCaptureSizedInstantMessage(MapSnatch *mapSnatch, s32 messageId, s32 messageArg);
