@@ -4,19 +4,19 @@
 #include "code_020cbe2c.h"
 #include "file_archive_access_7.h"
 
-u32 LoadOverlayImage(FSOverlayInfo *a) {
+u32 LoadOverlayImage(FSOverlayInfo *info) {
     FSFileID fileId;
     u32 file[17];
     s32 binarySize;
 
     InitFile((FSFile *) file);
-    FS_GetOverlayFileID(&fileId, a);
+    FS_GetOverlayFileID(&fileId, info);
     if (OpenFileFast((FSFile *) file, fileId) == 0) {
         return 0;
     }
-    binarySize = FSi_GetOverlayBinarySize(a);
-    FS_ClearOverlayImage(a);
-    if (binarySize != ReadFile((FSFile *) file, a->mRamAddress, binarySize)) {
+    binarySize = FSi_GetOverlayBinarySize(info);
+    FS_ClearOverlayImage(info);
+    if (binarySize != ReadFile((FSFile *) file, info->mRamAddress, binarySize)) {
         FS_CloseFile((FSFile *) file);
         return 0;
     }

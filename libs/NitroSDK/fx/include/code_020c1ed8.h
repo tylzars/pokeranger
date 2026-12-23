@@ -7,7 +7,7 @@ extern "C" {
 #endif
 
 void NopFixedPoint(void);
-u32 SetGxDmaChannel(u32 a);
+u32 SetGxDmaChannel(u32 dmaNo);
 
 #ifdef __cplusplus
 }

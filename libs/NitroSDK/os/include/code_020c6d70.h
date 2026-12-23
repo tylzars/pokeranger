@@ -7,10 +7,10 @@
 extern "C" {
 #endif
 
-s32 TryLockMutex(OSMutex *a);
-void UnlockAllMutex(OSThread *a);
-void UnlockMutex(OSMutex *a);
-void LockMutex(OSMutex *a);
+s32 TryLockMutex(OSMutex *mutex);
+void UnlockAllMutex(OSThread *thread);
+void UnlockMutex(OSMutex *mutex);
+void LockMutex(OSMutex *mutex);
 
 #ifdef __cplusplus
 }

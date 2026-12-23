@@ -17,11 +17,11 @@ typedef struct CTRDGLockByProc {
 extern "C" {
 #endif
 
-void CTRDGi_SendtoPxi(u32 a);
+void CTRDGi_SendtoPxi(u32 data);
 void CTRDGi_UnlockByProcessor(u16 lockID, CTRDGLockByProc *info);
 void CTRDGi_LockByProcessor(u16 lockID, CTRDGLockByProc *info);
-void CTRDGi_RestoreAccessCycle(CTRDGLockByProc *a);
-void CTRDGi_ChangeLatestAccessCycle(CTRDGLockByProc *a);
+void CTRDGi_RestoreAccessCycle(CTRDGLockByProc *savedCycle);
+void CTRDGi_ChangeLatestAccessCycle(CTRDGLockByProc *savedCycle);
 s32 CTRDG_IsExisting(void);
 
 #ifdef __cplusplus

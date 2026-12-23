@@ -51,7 +51,7 @@ extern "C" {
 
 void BeginLoadBGExtPltt(void);
 void EndLoadOBJExtPltt(void);
-void LoadOBJExtPltt(const void *a, u32 b, u32 c);
+void LoadOBJExtPltt(const void *src, u32 offset, u32 size);
 
 #ifdef __cplusplus
 }

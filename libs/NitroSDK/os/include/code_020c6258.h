@@ -45,8 +45,8 @@ void OS_WakeupThreadDirect(OSThread *thread);
 extern "C" {
 #endif
 
-void WakeupThread(u16 *a);
-void SleepThread(u16 *a);
+void WakeupThread(u16 *queue);
+void SleepThread(u16 *queue);
 void ExitCurrentThread(void);
 void ExitThread(void);
 void InitThread(void);

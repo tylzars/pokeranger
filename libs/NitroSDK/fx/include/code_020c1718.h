@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-s32 InvertFixed(s32 a);
+s32 InvertFixed(s32 denom);
 
 #ifdef __cplusplus
 }

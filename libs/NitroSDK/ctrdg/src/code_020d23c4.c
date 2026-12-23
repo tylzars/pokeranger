@@ -42,16 +42,16 @@ s32 CTRDG_IsExisting(void) {
     return result;
 }
 
-void CTRDGi_ChangeLatestAccessCycle(CTRDGLockByProc *a) {
-    a->mUnk_00 = (reg_MI_EXMEMCNT & 12) >> 2;
-    a->mUnk_04 = (reg_MI_EXMEMCNT & 16) >> 4;
+void CTRDGi_ChangeLatestAccessCycle(CTRDGLockByProc *savedCycle) {
+    savedCycle->mUnk_00 = (reg_MI_EXMEMCNT & 12) >> 2;
+    savedCycle->mUnk_04 = (reg_MI_EXMEMCNT & 16) >> 4;
     reg_MI_EXMEMCNT = (reg_MI_EXMEMCNT & ~12) | 12;
     reg_MI_EXMEMCNT = reg_MI_EXMEMCNT & ~16;
 }
 
-void CTRDGi_RestoreAccessCycle(CTRDGLockByProc *a) {
-    reg_MI_EXMEMCNT = (a->mUnk_00 << 2) | (reg_MI_EXMEMCNT & ~12);
-    reg_MI_EXMEMCNT = (a->mUnk_04 << 4) | (reg_MI_EXMEMCNT & ~16);
+void CTRDGi_RestoreAccessCycle(CTRDGLockByProc *savedCycle) {
+    reg_MI_EXMEMCNT = (savedCycle->mUnk_00 << 2) | (reg_MI_EXMEMCNT & ~12);
+    reg_MI_EXMEMCNT = (savedCycle->mUnk_04 << 4) | (reg_MI_EXMEMCNT & ~16);
 }
 
 void CTRDGi_LockByProcessor(u16 lockID, CTRDGLockByProc *info) {
@@ -76,8 +76,8 @@ void CTRDGi_UnlockByProcessor(u16 lockID, CTRDGLockByProc *info) {
     OS_RestoreInterrupts(info->mUnk_04);
 }
 
-void CTRDGi_SendtoPxi(u32 a) {
-    while (PXI_SendWordByFifo(13, a, 0) != 0) {
+void CTRDGi_SendtoPxi(u32 data) {
+    while (PXI_SendWordByFifo(13, data, 0) != 0) {
         WaitByLoop(1);
     }
 }

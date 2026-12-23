@@ -7,10 +7,10 @@
 extern "C" {
 #endif
 
-s32 AccessCartridge(u32 a, u32 b, void *c, u32 d);
-s32 ReadCartridge32(u32 a, void *b);
-s32 CopyCartridge(u32 a, void *b, void *c, u32 d, u32 e);
-s32 CopyCartridge16(u32 a, void *b, u32 c);
+s32 AccessCartridge(u32 address, u32 value, void *dst, u32 mode);
+s32 ReadCartridge32(u32 address, void *dst);
+s32 CopyCartridge(u32 dmaNo, void *src, void *dst, u32 size, u32 mode);
+s32 CopyCartridge16(u32 src, void *dst, u32 size);
 
 #ifdef __cplusplus
 }

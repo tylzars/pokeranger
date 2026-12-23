@@ -30,7 +30,7 @@ void InitException(void) {
     gUserExceptionHandler = 0;
 }
 
-void SetUserExceptionHandler(void (*a)(struct ExceptionContext *), s32 b) {
-    gUserExceptionHandler = a;
-    OSi_UserExceptionHandlerArg = b;
+void SetUserExceptionHandler(void (*handler)(struct ExceptionContext *), s32 arg) {
+    gUserExceptionHandler = handler;
+    OSi_UserExceptionHandlerArg = arg;
 }

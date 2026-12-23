@@ -3,7 +3,8 @@
 #include "code_020c1734.h"
 #include "fixed_vector_math_4.h"
 
-void LoadOrWriteMatrix44(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, MtxFx44 *h) {
+void LoadOrWriteMatrix44(s32 fovSine, s32 fovCosine, s32 aspect, s32 nearPlane, s32 farPlane, s32 scaleW, s32 draw,
+                         MtxFx44 *mtx) {
     vu32 *loadReg;
     s64 twiceNearFar;
     s64 inverseDepth;
@@ -11,34 +12,34 @@ void LoadOrWriteMatrix44(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, MtxFx4
     s32 k;
     s32 j;
     s32 i;
-    i = DivideFixed(b, a);
-    if (f != 0x1000) {
-        i = i * f / 0x1000;
+    i = DivideFixed(fovCosine, fovSine);
+    if (scaleW != 0x1000) {
+        i = i * scaleW / 0x1000;
     }
     reg_CP_DIV_NUMER = (u64) ((u32) i) << 32;
-    reg_CP_DIV_DENOM = (u32) c;
-    if (g != 0) {
+    reg_CP_DIV_DENOM = (u32) aspect;
+    if (draw != 0) {
         reg_G3_MTX_MODE = 0;
         loadReg = &reg_G3_MTX_LOAD_4x4;
     }
-    if (h != 0) {
-        h->mRows[0].y = 0;
-        h->mRows[0].z = 0;
-        h->mRows[0].wComponent = 0;
-        h->mRows[1].x = 0;
-        h->mRows[1].z = 0;
-        h->mRows[1].wComponent = 0;
-        h->mRows[2].x = 0;
-        h->mRows[2].y = 0;
-        h->mRows[2].wComponent = -f;
-        h->mRows[3].x = 0;
-        h->mRows[3].y = 0;
-        h->mRows[3].wComponent = 0;
+    if (mtx != 0) {
+        mtx->mRows[0].y = 0;
+        mtx->mRows[0].z = 0;
+        mtx->mRows[0].wComponent = 0;
+        mtx->mRows[1].x = 0;
+        mtx->mRows[1].z = 0;
+        mtx->mRows[1].wComponent = 0;
+        mtx->mRows[2].x = 0;
+        mtx->mRows[2].y = 0;
+        mtx->mRows[2].wComponent = -scaleW;
+        mtx->mRows[3].x = 0;
+        mtx->mRows[3].y = 0;
+        mtx->mRows[3].wComponent = 0;
     }
     j = FX_GetDivResult();
     reg_CP_DIV_NUMER = 0x100000000000ULL;
-    reg_CP_DIV_DENOM = (u32) (d - e);
-    if (g != 0) {
+    reg_CP_DIV_DENOM = (u32) (nearPlane - farPlane);
+    if (draw != 0) {
         *loadReg = j;
         *loadReg = 0;
         *loadReg = 0;
@@ -50,28 +51,28 @@ void LoadOrWriteMatrix44(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, MtxFx4
         *loadReg = 0;
         *loadReg = 0;
     }
-    if (h != 0) {
-        h->mRows[0].x = j;
-        h->mRows[1].y = i;
+    if (mtx != 0) {
+        mtx->mRows[0].x = j;
+        mtx->mRows[1].y = i;
     }
     inverseDepth = FX_GetDivResultFx64c();
-    if (f != 0x1000) {
-        inverseDepth = inverseDepth * f / 0x1000;
+    if (scaleW != 0x1000) {
+        inverseDepth = inverseDepth * scaleW / 0x1000;
     }
-    twiceNearFar = (s64) (d << 1) * e + 0x800 >> 12;
-    k = inverseDepth * (e + d) + 0x80000000 >> 32;
+    twiceNearFar = (s64) (nearPlane << 1) * farPlane + 0x800 >> 12;
+    k = inverseDepth * (farPlane + nearPlane) + 0x80000000 >> 32;
     translateZ = inverseDepth * (s32) twiceNearFar + 0x80000000 >> 32;
-    if (g != 0) {
+    if (draw != 0) {
         *loadReg = k;
-        *loadReg = -f;
+        *loadReg = -scaleW;
         *loadReg = 0;
         *loadReg = 0;
         *loadReg = translateZ;
         *loadReg = 0;
     }
-    if (h != 0) {
-        h->mRows[2].z = k;
-        h->mRows[3].z = translateZ;
+    if (mtx != 0) {
+        mtx->mRows[2].z = k;
+        mtx->mRows[3].z = translateZ;
     }
 }
 

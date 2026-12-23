@@ -19,7 +19,7 @@ struct InitializeParams {
     /* 0c */ u8 mLoadsFileTable;
 };
 
-extern "C" s32 GetAllocSize(s32 a, u32 *b);
+extern "C" s32 GetAllocSize(s32 arenaId, u32 *ptr);
 
 void main();
 

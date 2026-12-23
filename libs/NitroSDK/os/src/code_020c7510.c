@@ -1,7 +1,7 @@
 #include "code_020c7510.h"
 #include "callees_020ca000.h"
 
-s32 GetAllocSize(s32 a, u32 *b) {
+s32 GetAllocSize(s32 arenaId, u32 *ptr) {
     OS_RestoreInterrupts(OS_DisableInterrupts());
-    return b[-6] - 32;
+    return ptr[-6] - 32;
 }

@@ -3,8 +3,8 @@
 
 void WaitRtcRequestDone(void);
 
-s32 GetDate(void *a) {
-    rtcWork.mCommonResult = RTC_GetDateAsync(a, RtcGetResultCallback, 0);
+s32 GetDate(void *date) {
+    rtcWork.mCommonResult = RTC_GetDateAsync(date, RtcGetResultCallback, 0);
     if (rtcWork.mCommonResult == 0) {
         WaitRtcRequestDone();
     }

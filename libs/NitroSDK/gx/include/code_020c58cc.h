@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-void LoadTexToBank(s32 a, const void *b, u32 c, u32 d);
+void LoadTexToBank(s32 bankMask, const void *src, u32 offset, u32 size);
 
 #ifdef __cplusplus
 }

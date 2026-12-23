@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-void QueueChannelPan(u32 a, u32 b);
+void QueueChannelPan(u32 channelMask, u32 pan);
 
 #ifdef __cplusplus
 }

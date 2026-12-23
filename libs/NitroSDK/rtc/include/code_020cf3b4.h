@@ -9,7 +9,7 @@
 extern "C" {
 #endif
 
-s32 GetDate(void *a);
+s32 GetDate(void *date);
 
 #ifdef __cplusplus
 }

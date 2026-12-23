@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-s32 GetAllocSize(s32 a, u32 *b);
+s32 GetAllocSize(s32 arenaId, u32 *ptr);
 
 #ifdef __cplusplus
 }

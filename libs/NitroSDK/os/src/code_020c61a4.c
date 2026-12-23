@@ -3,12 +3,12 @@
 #include "code_020c677c.h"
 #include "callees_020ca000.h"
 
-s32 SetThreadPriority(OSThread *a, u32 b) {
+s32 SetThreadPriority(OSThread *thread, u32 priority) {
     OSThread *entry = gThreadSystem.mList;
     OSThread *prev = 0;
     u32 enabled = OS_DisableInterrupts();
 
-    while (entry != 0 && entry != a) {
+    while (entry != 0 && entry != thread) {
         prev = entry;
         entry = entry->mNext;
     }
@@ -16,14 +16,14 @@ s32 SetThreadPriority(OSThread *a, u32 b) {
         OS_RestoreInterrupts(enabled);
         return 0;
     }
-    if (entry->mPriority != b) {
+    if (entry->mPriority != priority) {
         if (prev == 0) {
-            gThreadSystem.mList = a->mNext;
+            gThreadSystem.mList = thread->mNext;
         } else {
-            prev->mNext = a->mNext;
+            prev->mNext = thread->mNext;
         }
-        a->mPriority = b;
-        InsertThreadToList(a);
+        thread->mPriority = priority;
+        InsertThreadToList(thread);
         RescheduleThread();
     }
     OS_RestoreInterrupts(enabled);

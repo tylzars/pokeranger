@@ -4,37 +4,37 @@
 #include "code_020c1f28.h"
 #include "cpu_copy_fill.h"
 
-void LoadTexToBank(s32 a, const void *b, u32 c, u32 d) {
-    u32 firstBlock = gTextureBlockTable[a].mFirstBlock << 12;
-    u32 secondBlock = gTextureBlockTable[a].mSecondBlock << 12;
-    u32 firstSize = gTextureBlockTable[a].mFirstSize << 12;
+void LoadTexToBank(s32 bankMask, const void *src, u32 offset, u32 size) {
+    u32 firstBlock = gTextureBlockTable[bankMask].mFirstBlock << 12;
+    u32 secondBlock = gTextureBlockTable[bankMask].mSecondBlock << 12;
+    u32 firstSize = gTextureBlockTable[bankMask].mFirstSize << 12;
     u32 dest;
     u32 headSize;
 
     if (secondBlock == 0) {
-        dest = firstBlock + c;
-    } else if (c + d < firstSize) {
-        dest = firstBlock + c;
-    } else if (c >= firstSize) {
-        dest = secondBlock + c - firstSize;
+        dest = firstBlock + offset;
+    } else if (offset + size < firstSize) {
+        dest = firstBlock + offset;
+    } else if (offset >= firstSize) {
+        dest = secondBlock + offset - firstSize;
     } else {
-        headSize = firstSize - c;
-        dest = firstBlock + c;
+        headSize = firstSize - offset;
+        dest = firstBlock + offset;
         if (GXi_DmaId != -1 && headSize > 0x30) {
-            MI_DmaCopy32(GXi_DmaId, b, (void *) dest, headSize);
+            MI_DmaCopy32(GXi_DmaId, src, (void *) dest, headSize);
         } else {
-            MIi_CpuCopy32(b, (void *) dest, headSize);
+            MIi_CpuCopy32(src, (void *) dest, headSize);
         }
         if (GXi_DmaId != -1) {
-            MI_DmaCopy32Async(GXi_DmaId, b + headSize, (void *) secondBlock, d - headSize, 0, 0);
+            MI_DmaCopy32Async(GXi_DmaId, src + headSize, (void *) secondBlock, size - headSize, 0, 0);
         } else {
-            MIi_CpuCopy32(b + headSize, (void *) secondBlock, d - headSize);
+            MIi_CpuCopy32(src + headSize, (void *) secondBlock, size - headSize);
         }
         return;
     }
     if (GXi_DmaId != -1) {
-        MI_DmaCopy32Async(GXi_DmaId, b, (void *) dest, d, 0, 0);
+        MI_DmaCopy32Async(GXi_DmaId, src, (void *) dest, size, 0, 0);
     } else {
-        MIi_CpuCopy32(b, (void *) dest, d);
+        MIi_CpuCopy32(src, (void *) dest, size);
     }
 }

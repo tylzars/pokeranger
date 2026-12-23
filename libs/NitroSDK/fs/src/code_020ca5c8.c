@@ -3,14 +3,14 @@
 #include "archive_load_and_table_reading.h"
 #include "callees_020ca000.h"
 
-void CopyArchiveTableBytes(SyncReadParam *a, void *b, u32 c) {
+void CopyArchiveTableBytes(SyncReadParam *ctx, void *dst, u32 len) {
     FSArchive *arc;
     s32 result;
     u32 enabled;
 
-    arc = a->mArc;
+    arc = ctx->mArc;
     arc->mFlag |= 0x200;
-    result = arc->mTable(arc, b, a->mPos, c);
+    result = arc->mTable(arc, dst, ctx->mPos, len);
     switch (result) {
         case 0:
         case 1:
@@ -26,45 +26,45 @@ void CopyArchiveTableBytes(SyncReadParam *a, void *b, u32 c) {
             OS_RestoreInterrupts(enabled);
             break;
     }
-    a->mPos += c;
+    ctx->mPos += len;
 }
 
-s32 SetFileDirectoryByNumber(FSFile *a, u32 b) {
-    a->mStat |= 4;
-    a->mArg.h.mArc = a->mArc;
-    a->mArg.h.mPos = 0;
-    a->mArg.h.mIndex = 0;
-    a->mArg.h.mOwnId = b;
-    return TranslateCommand(a, 2);
+s32 SetFileDirectoryByNumber(FSFile *file, u32 dirId) {
+    file->mStat |= 4;
+    file->mArg.h.mArc = file->mArc;
+    file->mArg.h.mPos = 0;
+    file->mArg.h.mIndex = 0;
+    file->mArg.h.mOwnId = dirId;
+    return TranslateCommand(file, 2);
 }
 
-s32 ReadAtFilePosition(FSFile *a) {
+s32 ReadAtFilePosition(FSFile *file) {
     FSArchive *arc;
     u32 position;
     u32 len;
     u32 dst;
-    position = a->mPosition;
-    len = a->mArg.w.mUnk_08;
-    arc = a->mArc;
-    dst = a->mArg.w.mUnk_00;
-    a->mPosition = position + len;
+    position = file->mPosition;
+    len = file->mArg.w.mUnk_08;
+    arc = file->mArc;
+    dst = file->mArg.w.mUnk_00;
+    file->mPosition = position + len;
     return arc->mRead(arc, (void *) dst, position, len);
 }
 
-s32 WriteAtFilePosition(FSFile *a) {
+s32 WriteAtFilePosition(FSFile *file) {
     FSArchive *arc;
     u32 position;
     u32 len;
     u32 src;
-    position = a->mPosition;
-    len = a->mArg.w.mUnk_08;
-    arc = a->mArc;
-    src = a->mArg.w.mUnk_00;
-    a->mPosition = position + len;
+    position = file->mPosition;
+    len = file->mArg.w.mUnk_08;
+    arc = file->mArc;
+    src = file->mArg.w.mUnk_00;
+    file->mPosition = position + len;
     return arc->mWrite(arc, (const void *) src, position, len);
 }
 
-s32 SetFileDirectory(FSFile *a) {
+s32 SetFileDirectory(FSFile *file) {
     FSArchive *arc;
     FileCommandData *arg;
     struct {
@@ -74,36 +74,36 @@ s32 SetFileDirectory(FSFile *a) {
     } dirInfo;
     SyncReadParam readParam;
 
-    arc = a->mArc;
-    arg = &a->mArg;
+    arc = file->mArc;
+    arg = &file->mArg;
     readParam.mArc = arc;
     readParam.mPos = arc->mFnt + arg->h.mOwnId * 8;
     CopyArchiveTableBytes(&readParam, &dirInfo, 8);
-    a->mProp = *arg;
+    file->mProp = *arg;
     if (arg->h.mIndex == 0 && arg->h.mPos == 0) {
-        a->mProp.h.mIndex = dirInfo.mUnk_04;
-        a->mProp.h.mPos = arc->mFnt + dirInfo.mUnk_00;
+        file->mProp.h.mIndex = dirInfo.mUnk_04;
+        file->mProp.h.mPos = arc->mFnt + dirInfo.mUnk_00;
     }
-    a->mPosition = dirInfo.mUnk_06 & 0xfff;
+    file->mPosition = dirInfo.mUnk_06 & 0xfff;
     return 0;
 }
 
-s32 ReadNextDirectoryItem(FSFile *a) {
+s32 ReadNextDirectoryItem(FSFile *file) {
     struct FSDirEntry *entry;
     u8 lengthByte;
     u16 dirId;
     SyncReadParam readParam;
 
-    entry = a->mArg.e.mEntry;
-    readParam.mArc = a->mArc;
-    readParam.mPos = a->mProp.h.mPos;
+    entry = file->mArg.e.mEntry;
+    readParam.mArc = file->mArc;
+    readParam.mPos = file->mProp.h.mPos;
     CopyArchiveTableBytes(&readParam, &lengthByte, 1);
     entry->mUnk_10 = lengthByte & 0x7f;
     entry->mUnk_0c = (lengthByte >> 7) & 1;
     if (entry->mUnk_10 == 0) {
         return 1;
     }
-    if (a->mArg.w.mUnk_04 != 0) {
+    if (file->mArg.w.mUnk_04 != 0) {
         readParam.mPos += entry->mUnk_10;
     } else {
         CopyArchiveTableBytes(&readParam, entry->mUnk_14, entry->mUnk_10);
@@ -111,20 +111,20 @@ s32 ReadNextDirectoryItem(FSFile *a) {
     }
     if (entry->mUnk_0c != 0) {
         CopyArchiveTableBytes(&readParam, &dirId, 2);
-        entry->mUnk_00.h.mArc = a->mArc;
+        entry->mUnk_00.h.mArc = file->mArc;
         entry->mUnk_00.h.mOwnId = dirId & 0xfff;
         entry->mUnk_00.h.mIndex = 0;
         entry->mUnk_00.h.mPos = 0;
     } else {
-        entry->mUnk_00.d.mId.mArc = a->mArc;
-        entry->mUnk_00.d.mId.mFileId = a->mProp.h.mIndex;
-        a->mProp.h.mIndex = a->mProp.h.mIndex + 1;
+        entry->mUnk_00.d.mId.mArc = file->mArc;
+        entry->mUnk_00.d.mId.mFileId = file->mProp.h.mIndex;
+        file->mProp.h.mIndex = file->mProp.h.mIndex + 1;
     }
-    a->mProp.h.mPos = readParam.mPos;
+    file->mProp.h.mPos = readParam.mPos;
     return 0;
 }
 
-s32 FindEntryByPath(FSFile *a) {
+s32 FindEntryByPath(FSFile *file) {
     struct FSDirEntry entry;
     u32 findDirectory;
     u32 k;
@@ -133,9 +133,9 @@ s32 FindEntryByPath(FSFile *a) {
     s32 nameLen;
     u8 firstChar;
 
-    findDirectory = a->mFindDirectory;
-    path = a->mPath;
-    TranslateCommand(a, 2);
+    findDirectory = file->mFindDirectory;
+    path = file->mPath;
+    TranslateCommand(file, 2);
     firstChar = *path;
     if (firstChar != 0) {
         k = 2;
@@ -154,8 +154,8 @@ s32 FindEntryByPath(FSFile *a) {
                     goto next;
                 }
                 if ((nameLen == 2) & (path[1] == 0x2e)) {
-                    if (a->mProp.h.mOwnId != 0) {
-                        SetFileDirectoryByNumber(a, a->mPosition);
+                    if (file->mProp.h.mOwnId != 0) {
+                        SetFileDirectoryByNumber(file, file->mPosition);
                     }
                     path += 2;
                     goto next;
@@ -164,23 +164,23 @@ s32 FindEntryByPath(FSFile *a) {
             if (nameLen > 0x7f) {
                 return 1;
             }
-            a->mArg.e.mEntry = &entry;
-            a->mArg.e.mSkipString = 0;
+            file->mArg.e.mEntry = &entry;
+            file->mArg.e.mSkipString = 0;
             do {
-                if (TranslateCommand(a, 3) != 0) {
+                if (TranslateCommand(file, 3) != 0) {
                     return 1;
                 }
             } while (value != entry.mUnk_0c || nameLen != entry.mUnk_10 ||
                      FSi_StrNICmp(path, entry.mUnk_14, nameLen) != 0);
             if (value != 0) {
-                a->mArg = entry.mUnk_00;
+                file->mArg = entry.mUnk_00;
                 path += nameLen;
-                TranslateCommand(a, k);
+                TranslateCommand(file, k);
             } else {
                 if (findDirectory != 0) {
                     return 1;
                 }
-                a->mResult->d.mId = entry.mUnk_00.d.mId;
+                file->mResult->d.mId = entry.mUnk_00.d.mId;
                 return 0;
             }
         next:
@@ -191,11 +191,11 @@ s32 FindEntryByPath(FSFile *a) {
     if (findDirectory == 0) {
         return 1;
     }
-    *a->mResult = a->mProp;
+    *file->mResult = file->mProp;
     return 0;
 }
 
-s32 BuildFullPath(FSFile *a) {
+s32 BuildFullPath(FSFile *file) {
     struct FSDirEntry entry;
     FSFile dirFile;
     FSArchive *arc;
@@ -209,15 +209,15 @@ s32 BuildFullPath(FSFile *a) {
     u8 *buf;
     u32 pos;
 
-    arc = a->mArc;
-    arg = &a->mArg;
+    arc = file->mArc;
+    arg = &file->mArg;
     InitFile((FSFile *) &dirFile);
-    dirFile.mArc = a->mArc;
-    if (((a->mStat & 0x20) ? 1 : 0) != 0) {
-        dirId = a->mProp.h.mOwnId;
+    dirFile.mArc = file->mArc;
+    if (((file->mStat & 0x20) ? 1 : 0) != 0) {
+        dirId = file->mProp.h.mOwnId;
         fileIdOrLen = 0x10000;
     } else {
-        fileIdOrLen = a->mProp.w.mUnk_00;
+        fileIdOrLen = file->mProp.w.mUnk_00;
         if (arg->b.mTotalLen != 0) {
             dirId = arg->b.mDirId;
         } else {

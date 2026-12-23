@@ -5,25 +5,25 @@
 #include "file_archive_access_7.h"
 #include "code_020caef8.h"
 
-u32 FindPath(FSFile *a, const u8 *b, void *c, void *d) {
+u32 FindPath(FSFile *file, const u8 *path, void *result, void *dir) {
     FileCommandData startDir;
     FSArchive *arc;
     s32 nameLen;
 
-    if (b[0] == '/' || b[0] == '\\') {
+    if (path[0] == '/' || path[0] == '\\') {
         startDir.h.mArc = gCurrentDirectory.h.mArc;
         startDir.h.mOwnId = 0;
         startDir.h.mPos = 0;
         startDir.h.mIndex = 0;
-        b++;
+        path++;
     } else {
         startDir = gCurrentDirectory;
         for (nameLen = 0; nameLen <= 3; nameLen++) {
-            if (b[nameLen] == 0 || b[nameLen] == '/' || b[nameLen] == '\\') {
+            if (path[nameLen] == 0 || path[nameLen] == '/' || path[nameLen] == '\\') {
                 break;
             }
-            if (b[nameLen] == ':') {
-                arc = FS_FindArchive(b, nameLen);
+            if (path[nameLen] == ':') {
+                arc = FS_FindArchive(path, nameLen);
                 if (arc == 0) {
                     return 0;
                 }
@@ -34,84 +34,84 @@ u32 FindPath(FSFile *a, const u8 *b, void *c, void *d) {
                 startDir.h.mPos = 0;
                 startDir.h.mIndex = 0;
                 startDir.h.mOwnId = 0;
-                b += nameLen + 1;
-                if (b[0] == '/' || b[0] == '\\') {
-                    b++;
+                path += nameLen + 1;
+                if (path[0] == '/' || path[0] == '\\') {
+                    path++;
                 }
                 break;
             }
         }
     }
-    a->mArc = startDir.h.mArc;
-    a->mPath = b;
-    a->mArg = startDir;
-    if (d != 0) {
-        a->mFindDirectory = 1;
-        a->mResult = d;
+    file->mArc = startDir.h.mArc;
+    file->mPath = path;
+    file->mArg = startDir;
+    if (dir != 0) {
+        file->mFindDirectory = 1;
+        file->mResult = dir;
     } else {
-        a->mFindDirectory = 0;
-        a->mResult = c;
+        file->mFindDirectory = 0;
+        file->mResult = result;
     }
-    return SendArchiveCommand(a, 4);
+    return SendArchiveCommand(file, 4);
 }
 
-s32 ReadFileCore(FSFile *a, void *b, s32 c, u32 d) {
-    s32 requestedLen = c;
-    u32 startPos = a->mPosition;
-    u32 endPos = a->mProp.p.mUnk_08;
-    a->mArg.w.mUnk_00 = (u32) b;
-    if (c > (s32) (endPos - startPos)) {
-        c = endPos - startPos;
+s32 ReadFileCore(FSFile *file, void *dst, s32 len, u32 isAsync) {
+    s32 requestedLen = len;
+    u32 startPos = file->mPosition;
+    u32 endPos = file->mProp.p.mUnk_08;
+    file->mArg.w.mUnk_00 = (u32) dst;
+    if (len > (s32) (endPos - startPos)) {
+        len = endPos - startPos;
     }
-    if (c < 0) {
-        c = 0;
+    if (len < 0) {
+        len = 0;
     }
-    a->mArg.w.mUnk_04 = requestedLen;
-    a->mArg.w.mUnk_08 = c;
-    if (d == 0) {
-        a->mStat |= 4;
+    file->mArg.w.mUnk_04 = requestedLen;
+    file->mArg.w.mUnk_08 = len;
+    if (isAsync == 0) {
+        file->mStat |= 4;
     }
-    SendArchiveCommand(a, 0);
-    if (d == 0) {
-        if (FS_WaitAsync(a) != 0) {
-            c = a->mPosition - startPos;
+    SendArchiveCommand(file, 0);
+    if (isAsync == 0) {
+        if (FS_WaitAsync(file) != 0) {
+            len = file->mPosition - startPos;
         } else {
-            c = -1;
+            len = -1;
         }
     }
-    return c;
+    return len;
 }
 
-u32 ConvertPathToFileID(FSFileID *a, const u8 *b) {
+u32 ConvertPathToFileID(FSFileID *fileId, const u8 *path) {
     u32 file[17];
 
     InitFile((FSFile *) file);
-    return FindPath((FSFile *) file, b, a, 0) != 0;
+    return FindPath((FSFile *) file, path, fileId, 0) != 0;
 }
 
-u32 OpenFileDirect(FSFile *a, FSArchive *b, u32 c, u32 d, u32 e) {
-    a->mArc = b;
-    a->mArg.w.mUnk_08 = e;
-    a->mArg.w.mUnk_00 = c;
-    a->mArg.w.mUnk_04 = d;
-    if (SendArchiveCommand(a, 7) == 0) {
+u32 OpenFileDirect(FSFile *file, FSArchive *arc, u32 start, u32 end, u32 fileId) {
+    file->mArc = arc;
+    file->mArg.w.mUnk_08 = fileId;
+    file->mArg.w.mUnk_00 = start;
+    file->mArg.w.mUnk_04 = end;
+    if (SendArchiveCommand(file, 7) == 0) {
         return 0;
     }
-    a->mStat |= 0x10;
-    a->mStat &= ~0x20;
+    file->mStat |= 0x10;
+    file->mStat &= ~0x20;
     return 1;
 }
 
-u32 OpenFileFast(FSFile *a, FSFileID b) {
-    if (b.mArc == 0) {
+u32 OpenFileFast(FSFile *file, FSFileID fileId) {
+    if (fileId.mArc == 0) {
         return 0;
     }
-    a->mArc = b.mArc;
-    a->mArg.d.mId = b;
-    if (SendArchiveCommand(a, 6) == 0) {
+    file->mArc = fileId.mArc;
+    file->mArg.d.mId = fileId;
+    if (SendArchiveCommand(file, 6) == 0) {
         return 0;
     }
-    a->mStat |= 0x10;
-    a->mStat &= ~0x20;
+    file->mStat |= 0x10;
+    file->mStat &= ~0x20;
     return 1;
 }

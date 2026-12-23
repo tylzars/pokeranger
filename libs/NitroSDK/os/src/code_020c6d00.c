@@ -1,43 +1,43 @@
 #include "code_020c6d00.h"
 
-void EnqueueTail(OSThread *a, OSMutex *b) {
-    OSMutex *tail = a->mMutexQueue.mTail;
+void EnqueueTail(OSThread *thread, OSMutex *mutex) {
+    OSMutex *tail = thread->mMutexQueue.mTail;
 
     if (tail == 0) {
-        a->mMutexQueue.mHead = b;
+        thread->mMutexQueue.mHead = mutex;
     } else {
-        tail->mPrev = b;
+        tail->mPrev = mutex;
     }
-    b->mNext = tail;
-    b->mPrev = 0;
-    a->mMutexQueue.mTail = b;
+    mutex->mNext = tail;
+    mutex->mPrev = 0;
+    thread->mMutexQueue.mTail = mutex;
 }
 
-void DequeueItem(OSThread *a, OSMutex *b) {
-    OSMutex *prev = b->mPrev;
-    OSMutex *next = b->mNext;
+void DequeueItem(OSThread *thread, OSMutex *mutex) {
+    OSMutex *prev = mutex->mPrev;
+    OSMutex *next = mutex->mNext;
 
     if (prev == 0) {
-        a->mMutexQueue.mTail = next;
+        thread->mMutexQueue.mTail = next;
     } else {
         prev->mNext = next;
     }
     if (next == 0) {
-        a->mMutexQueue.mHead = prev;
+        thread->mMutexQueue.mHead = prev;
     } else {
         next->mPrev = prev;
     }
 }
 
-OSMutex *PopThreadMutex(OSThread *a) {
-    OSMutex *head = a->mMutexQueue.mHead;
+OSMutex *PopThreadMutex(OSThread *thread) {
+    OSMutex *head = thread->mMutexQueue.mHead;
     OSMutex *prev = head->mPrev;
 
     if (prev == 0) {
-        a->mMutexQueue.mTail = 0;
+        thread->mMutexQueue.mTail = 0;
     } else {
         prev->mNext = 0;
     }
-    a->mMutexQueue.mHead = prev;
+    thread->mMutexQueue.mHead = prev;
     return head;
 }

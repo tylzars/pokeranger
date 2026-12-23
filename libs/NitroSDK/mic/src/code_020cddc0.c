@@ -5,14 +5,14 @@
 
 void WaitMicRequestDone(void);
 
-s32 StartMicSample(s32 a, void *b, void (*c)(u32, u32), u32 d) {
+s32 StartMicSample(s32 samplingType, void *dstBuf, void (*callback)(u32, u32), u32 callbackArg) {
     u32 typeCode;
     u32 enabled;
 
-    if (a >= 6) {
+    if (samplingType >= 6) {
         return 2;
     }
-    switch (a) {
+    switch (samplingType) {
         case 0:
             typeCode = 0;
             break;
@@ -35,17 +35,17 @@ s32 StartMicSample(s32 a, void *b, void (*c)(u32, u32), u32 d) {
     }
     micWork.mLock = 1;
     OS_RestoreInterrupts(enabled);
-    micWork.mCallback = c;
-    micWork.mCallbackArg = d;
-    micWork.mDstBuf = b;
+    micWork.mCallback = callback;
+    micWork.mCallbackArg = callbackArg;
+    micWork.mDstBuf = dstBuf;
     if (SendMicCommand(typeCode) != 0) {
         return 0;
     }
     return 3;
 }
 
-s32 ReadMicSample(s32 a, void *b) {
-    micWork.mCommonResult = StartMicSample(a, b, MicGetResultCallback, 0);
+s32 ReadMicSample(s32 samplingType, void *dstBuf) {
+    micWork.mCommonResult = StartMicSample(samplingType, dstBuf, MicGetResultCallback, 0);
     if (micWork.mCommonResult == 0) {
         WaitMicRequestDone();
     }

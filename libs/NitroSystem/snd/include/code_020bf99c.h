@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-u32 ReadFileStrm(NNSSndStrmPlayer *a, void *b, u32 c, u32 d);
+u32 ReadFileStrm(NNSSndStrmPlayer *player, void *dest, u32 size, u32 position);
 
 #ifdef __cplusplus
 }

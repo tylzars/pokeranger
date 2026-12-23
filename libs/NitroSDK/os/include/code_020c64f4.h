@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-void CreateThread(OSThread *a, void (*b)(void *), void *c, void *top, u32 e, u32 f);
+void CreateThread(OSThread *thread, void (*proc)(void *), void *arg, void *stackTop, u32 stackSize, u32 priority);
 
 #ifdef __cplusplus
 }

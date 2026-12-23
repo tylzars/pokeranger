@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-u32 GetAmplifier(u32 *a);
+u32 GetAmplifier(u32 *status);
 
 #ifdef __cplusplus
 }

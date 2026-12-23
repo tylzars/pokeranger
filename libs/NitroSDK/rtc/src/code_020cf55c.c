@@ -6,8 +6,8 @@ void CARD_LockBackup(u16 lockId) {
     LockResource(lockId, 2);
 }
 
-void UnlockBackup(u32 a) {
-    UnlockResource(a, 2);
+void UnlockBackup(u32 lockId) {
+    UnlockResource(lockId, 2);
 }
 
 BOOL SendReadDateTimeCommand(void) {

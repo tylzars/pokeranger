@@ -3,7 +3,7 @@
 #include "code_020c1f28.h"
 #include "callees_020ca000.h"
 
-u32 SetGxDmaChannel(u32 a) {
+u32 SetGxDmaChannel(u32 dmaNo) {
     u32 prevDmaNo = GXi_DmaId;
     u32 enabled;
 
@@ -11,7 +11,7 @@ u32 SetGxDmaChannel(u32 a) {
         MI_WaitDma(prevDmaNo);
     }
     enabled = OS_DisableInterrupts();
-    GXi_DmaId = a;
+    GXi_DmaId = dmaNo;
     OS_RestoreInterrupts(enabled);
     return prevDmaNo;
 }

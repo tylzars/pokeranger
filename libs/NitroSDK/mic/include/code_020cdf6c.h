@@ -7,10 +7,10 @@
 extern "C" {
 #endif
 
-void DeletePostSleepCallback(PMSleepCallbackInfo *a);
-void DeletePreSleepCallback(PMSleepCallbackInfo *a);
-void AppendPostSleepCallback(PMSleepCallbackInfo *a);
-void PrependPreSleepCallback(PMSleepCallbackInfo *a);
+void DeletePostSleepCallback(PMSleepCallbackInfo *info);
+void DeletePreSleepCallback(PMSleepCallbackInfo *info);
+void AppendPostSleepCallback(PMSleepCallbackInfo *info);
+void PrependPreSleepCallback(PMSleepCallbackInfo *info);
 
 #ifdef __cplusplus
 }

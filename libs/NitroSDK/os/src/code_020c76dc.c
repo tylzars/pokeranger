@@ -1,42 +1,42 @@
 #include "code_020c76dc.h"
 #include "callees_020ca000.h"
 
-Cell *DLInsert(Cell *a, Cell *b) {
+Cell *DLInsert(Cell *list, Cell *cell) {
     Cell *prev = 0;
-    Cell *next = a;
+    Cell *next = list;
 
     while (next != 0) {
-        if (b <= next) {
+        if (cell <= next) {
             break;
         }
         prev = next;
         next = next->next;
     }
-    b->next = next;
-    b->prev = prev;
+    cell->next = next;
+    cell->prev = prev;
     if (next != 0) {
-        next->prev = b;
-        if ((u8 *) b + b->size == (u8 *) next) {
-            b->size = b->size + next->size;
+        next->prev = cell;
+        if ((u8 *) cell + cell->size == (u8 *) next) {
+            cell->size = cell->size + next->size;
             next = next->next;
-            b->next = next;
+            cell->next = next;
             if (next != 0) {
-                next->prev = b;
+                next->prev = cell;
             }
         }
     }
     if (prev != 0) {
-        prev->next = b;
-        if ((u8 *) prev + prev->size == (u8 *) b) {
-            prev->size = prev->size + b->size;
+        prev->next = cell;
+        if ((u8 *) prev + prev->size == (u8 *) cell) {
+            prev->size = prev->size + cell->size;
             prev->next = next;
             if (next != 0) {
                 next->prev = prev;
             }
         }
-        return a;
+        return list;
     }
-    return b;
+    return cell;
 }
 
 static inline u32 DisableHeapInterrupts(void) {

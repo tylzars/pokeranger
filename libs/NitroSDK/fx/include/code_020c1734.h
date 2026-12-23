@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-s32 DivideFixed(s32 a, s32 b);
+s32 DivideFixed(s32 numer, s32 denom);
 
 #ifdef __cplusplus
 }

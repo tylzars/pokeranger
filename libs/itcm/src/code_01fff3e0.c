@@ -101,27 +101,27 @@ void ReadHeaderAndTwoRegionsFromCard(void) {
     ReadCardBlocksToBuffer(secondSrc, (u8 *) secondDst, secondSize);
 }
 
-void ReadCardBlocksToBuffer(u32 a, u8 *b, s32 c) {
+void ReadCardBlocksToBuffer(u32 src, u8 *dst, s32 size) {
     u32 cardControl;
     s32 offset;
     u32 cardStatus;
     u32 word;
 
     cardControl = (*(u32 *) 0x027ffe60 & ~0x07000000) | 0xa1000000;
-    offset = -(a & 0x1ff);
+    offset = -(src & 0x1ff);
     while (reg_MI_MCCNT1 & 0x80000000) {
     }
     reg_MI_MCCNT0_B1 = 0x80;
-    a += offset;
-    if (offset >= c) {
+    src += offset;
+    if (offset >= size) {
         return;
     }
     do {
         reg_MI_MCCMD0_B0 = 0xb7;
-        reg_MI_MCCMD0_B1 = a >> 24;
-        reg_MI_MCCMD0_B2 = a >> 16;
-        reg_MI_MCCMD0_B3 = a >> 8;
-        reg_MI_MCCMD1_B0 = a;
+        reg_MI_MCCMD0_B1 = src >> 24;
+        reg_MI_MCCMD0_B2 = src >> 16;
+        reg_MI_MCCMD0_B3 = src >> 8;
+        reg_MI_MCCMD1_B0 = src;
         reg_MI_MCCMD1_B1 = 0;
         reg_MI_MCCMD1_B2 = 0;
         reg_MI_MCCMD1_B3 = 0;
@@ -130,12 +130,12 @@ void ReadCardBlocksToBuffer(u32 a, u8 *b, s32 c) {
             cardStatus = reg_MI_MCCNT1;
             if (cardStatus & 0x800000) {
                 word = reg_MI_MCD1;
-                if (offset >= 0 && offset < c) {
-                    *(u32 *) (b + offset) = word;
+                if (offset >= 0 && offset < size) {
+                    *(u32 *) (dst + offset) = word;
                 }
                 offset += 4;
             }
         } while (cardStatus & 0x80000000);
-        a += 0x200;
-    } while (offset < c);
+        src += 0x200;
+    } while (offset < size);
 }

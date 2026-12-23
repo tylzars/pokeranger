@@ -7,14 +7,15 @@
 void (*gSignatureFree)(void *);
 void *(*gSignatureAlloc)(u32);
 
-s32 ComputeModPowFromBytes(u8 *a, s32 b, u8 *c, s32 d, const u8 *e, s32 f, u32 g) {
+s32 ComputeModPowFromBytes(u8 *out, s32 outSize, u8 *input, s32 inputSize, const u8 *modulus, s32 modulusSize,
+                           u32 exponent) {
     BigNumber base;
     BigNumber i;
     BigNumber j;
     BigNumber k;
     BigNumberPool *pool;
     s32 length;
-    if (a == 0 || c == 0 || e == 0) {
+    if (out == 0 || input == 0 || modulus == 0) {
         return -3;
     }
     pool = BigNumberPoolCreate();
@@ -22,20 +23,20 @@ s32 ComputeModPowFromBytes(u8 *a, s32 b, u8 *c, s32 d, const u8 *e, s32 f, u32 g
     BigNumberInit(&i);
     BigNumberInit(&j);
     BigNumberInit(&k);
-    if (BigNumberFromBytes(c, d, &base) == 0) {
+    if (BigNumberFromBytes(input, inputSize, &base) == 0) {
         return -2;
     }
-    if (BigNumberSetWord(&j, g) == 0) {
+    if (BigNumberSetWord(&j, exponent) == 0) {
         return -2;
     }
-    if (BigNumberFromBytes(e, f, &k) == 0) {
+    if (BigNumberFromBytes(modulus, modulusSize, &k) == 0) {
         return -2;
     }
     BigNumberModPow(&i, &base, &j, &k, pool);
-    if ((BigNumberBitLength(&i) + 7) / 8 > b) {
+    if ((BigNumberBitLength(&i) + 7) / 8 > outSize) {
         return -1;
     }
-    length = BigNumberToBytes(&i, a);
+    length = BigNumberToBytes(&i, out);
     BigNumberFree(&base);
     BigNumberFree(&i);
     BigNumberFree(&j);
@@ -46,21 +47,21 @@ s32 ComputeModPowFromBytes(u8 *a, s32 b, u8 *c, s32 d, const u8 *e, s32 f, u32 g
     return length;
 }
 
-s32 ReadTagAndLength(u8 **a, u32 *b, s32 c, u32 *d) {
-    u8 *pos = *a;
+s32 ReadTagAndLength(u8 **cursor, u32 *remaining, s32 tag, u32 *length) {
+    u8 *pos = *cursor;
     u32 newRemaining = 0;
     u32 contentLen = 0;
     u8 tagByte = *pos++;
     u32 i;
     u8 j;
-    i = *b;
-    if (tagByte != c) {
+    i = *remaining;
+    if (tagByte != tag) {
         return 0;
     }
     if (i < 1) {
         return 0;
     }
-    i = *b - 1;
+    i = *remaining - 1;
     j = *pos;
     if ((j & 0x80) != 0) {
         j = j & 0x7f;
@@ -68,7 +69,7 @@ s32 ReadTagAndLength(u8 **a, u32 *b, s32 c, u32 *d) {
             return 0;
         }
         newRemaining = i - j;
-        if (d != 0) {
+        if (length != 0) {
             pos++;
             do {
                 contentLen = (contentLen << 7) + (*pos & 0x7f);
@@ -85,26 +86,26 @@ s32 ReadTagAndLength(u8 **a, u32 *b, s32 c, u32 *d) {
         }
         newRemaining = i - 1;
     }
-    *a = pos;
-    *b = newRemaining;
-    if (d != 0) {
-        *d = contentLen;
+    *cursor = pos;
+    *remaining = newRemaining;
+    if (length != 0) {
+        *length = contentLen;
     }
     return 1;
 }
 
-s32 FindSignaturePayload(u8 *a, u32 b, u8 **c, u32 *d) {
+s32 FindSignaturePayload(u8 *block, u32 blockSize, u8 **payload, u32 *payloadSize) {
     u8 *end;
     u8 *cursor;
     s32 padIndex;
-    if (b < 10) {
+    if (blockSize < 10) {
         return 0;
     }
-    end = a + b;
-    if (*a != 1) {
+    end = block + blockSize;
+    if (*block != 1) {
         return 0;
     }
-    cursor = a + 1;
+    cursor = block + 1;
     for (padIndex = 0; padIndex < 8; padIndex++) {
         if (*cursor++ != 0xff) {
             return 0;
@@ -124,54 +125,54 @@ s32 FindSignaturePayload(u8 *a, u32 b, u8 **c, u32 *d) {
     if (*cursor != 0) {
         return 0;
     }
-    *d = end - (cursor + 1);
-    *c = cursor + 1;
+    *payloadSize = end - (cursor + 1);
+    *payload = cursor + 1;
     return 1;
 }
 
-s32 FindSignatureDigest(u8 *a, u32 b, u8 **c, u32 *d, u8 **e, u32 *f) {
+s32 FindSignatureDigest(u8 *data, u32 size, u8 **objectId, u32 *objectIdSize, u8 **digest, u32 *digestSize) {
     u32 contentLen;
-    if (ReadTagAndLength(&a, &b, 0x30, 0) == 0) {
+    if (ReadTagAndLength(&data, &size, 0x30, 0) == 0) {
         return 0;
     }
-    if (ReadTagAndLength(&a, &b, 0x30, 0) == 0) {
+    if (ReadTagAndLength(&data, &size, 0x30, 0) == 0) {
         return 0;
     }
-    if (ReadTagAndLength(&a, &b, 6, &contentLen) == 0) {
+    if (ReadTagAndLength(&data, &size, 6, &contentLen) == 0) {
         return 0;
     }
-    if (c != 0) {
-        *c = a;
+    if (objectId != 0) {
+        *objectId = data;
     }
-    if (d != 0) {
-        *d = contentLen;
+    if (objectIdSize != 0) {
+        *objectIdSize = contentLen;
     }
-    a += contentLen;
-    if (b < contentLen) {
+    data += contentLen;
+    if (size < contentLen) {
         return 0;
     }
-    b = b - contentLen;
-    if (ReadTagAndLength(&a, &b, 5, &contentLen) == 0) {
+    size = size - contentLen;
+    if (ReadTagAndLength(&data, &size, 5, &contentLen) == 0) {
         return 0;
     }
-    a += contentLen;
-    if (b < contentLen) {
+    data += contentLen;
+    if (size < contentLen) {
         return 0;
     }
-    b = b - contentLen;
-    if (ReadTagAndLength(&a, &b, 4, &contentLen) == 0) {
+    size = size - contentLen;
+    if (ReadTagAndLength(&data, &size, 4, &contentLen) == 0) {
         return 0;
     }
-    if (e != 0) {
-        *e = a;
+    if (digest != 0) {
+        *digest = data;
     }
-    if (f != 0) {
-        *f = contentLen;
+    if (digestSize != 0) {
+        *digestSize = contentLen;
     }
     return 1;
 }
 
-s32 DoesSignatureMatchDigest(u8 *a, u8 *b, const u8 *c) {
+s32 DoesSignatureMatchDigest(u8 *expected, u8 *signature, const u8 *key) {
     u8 decrypted[256];
     u8 *payload;
     u32 payloadSize = 0;
@@ -179,8 +180,8 @@ s32 DoesSignatureMatchDigest(u8 *a, u8 *b, const u8 *c) {
     u32 digestSize = 0;
     s32 i;
     u8 *k;
-    if (FindSignaturePayload(decrypted, ComputeModPowFromBytes(decrypted, 0x100, b, 0x80, c, 0x80, 0x10001), &payload,
-                             &payloadSize) == 0) {
+    if (FindSignaturePayload(decrypted, ComputeModPowFromBytes(decrypted, 0x100, signature, 0x80, key, 0x80, 0x10001),
+                             &payload, &payloadSize) == 0) {
         return 0;
     }
     if (FindSignatureDigest(payload, payloadSize, 0, 0, &digest, &digestSize) == 0) {
@@ -191,10 +192,10 @@ s32 DoesSignatureMatchDigest(u8 *a, u8 *b, const u8 *c) {
     }
     k = digest;
     for (i = 0; i < 20; i++) {
-        if (*k != *a) {
+        if (*k != *expected) {
             return 0;
         }
-        a++;
+        expected++;
         k++;
     }
     return 1;
@@ -206,19 +207,19 @@ s32 DoesSignatureMatchData(u8 *data, s32 size, u8 *signature, const u8 *key) {
     return DoesSignatureMatchDigest(digest, signature, key);
 }
 
-void *AllocSignatureMemory(u32 a) {
+void *AllocSignatureMemory(u32 size) {
     if (gSignatureAlloc != 0) {
-        return gSignatureAlloc(a);
+        return gSignatureAlloc(size);
     }
-    return OS_AllocFromHeap(ARENA_SLOT_MAIN_RAM, -1, a);
+    return OS_AllocFromHeap(ARENA_SLOT_MAIN_RAM, -1, size);
 }
 
-void FreeSignatureMemory(void *a) {
+void FreeSignatureMemory(void *block) {
     if (gSignatureFree != 0) {
-        gSignatureFree(a);
+        gSignatureFree(block);
         return;
     }
-    OS_FreeToHeap(ARENA_SLOT_MAIN_RAM, -1, a);
+    OS_FreeToHeap(ARENA_SLOT_MAIN_RAM, -1, block);
 }
 
 void SetSignatureWorkAllocator(void *(*alloc)(u32), void (*free)(void *)) {

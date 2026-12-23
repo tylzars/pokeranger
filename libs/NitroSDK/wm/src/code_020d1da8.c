@@ -5,7 +5,7 @@
 
 void DC_StoreRange(const void *startAddr, u32 nBytes);
 
-s32 MeasureChannel(WirelessMessageCallback a, u16 b, u16 c, u16 d, u16 e) {
+s32 MeasureChannel(WirelessMessageCallback callback, u16 b, u16 c, u16 channel, u16 e) {
     WMArm9Buf *work;
     u16 *request;
     s32 result;
@@ -15,12 +15,12 @@ s32 MeasureChannel(WirelessMessageCallback a, u16 b, u16 c, u16 d, u16 e) {
     if (result != 0) {
         return result;
     }
-    WMi_SetCallbackTable(30, (void (*)(void *)) a);
+    WMi_SetCallbackTable(30, (void (*)(void *)) callback);
     request = (u16 *) work->mRequestArea;
     request[0] = 30;
     request[1] = b;
     request[2] = c;
-    request[3] = d;
+    request[3] = channel;
     request[4] = e;
     result = SendWirelessCommand(30, 0);
     if (result == 0) {
@@ -29,7 +29,8 @@ s32 MeasureChannel(WirelessMessageCallback a, u16 b, u16 c, u16 d, u16 e) {
     return result;
 }
 
-s32 StartMPEx(WirelessMessageCallback a, void *b, s32 c, void *d, u16 e, u16 f, u16 g, u32 h, u32 i, u32 j, u32 k) {
+s32 StartMPEx(WirelessMessageCallback callback, void *recvBuffer, s32 recvSize, void *sendBuffer, u16 sendSize,
+              u16 csOff, u16 g, u32 h, u32 i, u32 j, u32 k) {
     WMArm9Buf *work;
     s32 result;
 
@@ -49,27 +50,28 @@ s32 StartMPEx(WirelessMessageCallback a, void *b, s32 c, void *d, u16 e, u16 f, 
     if (work->mStatusArea->mMpFlag == 1) {
         return 3;
     }
-    if (c < GetMPReceiveBufferSize()) {
+    if (recvSize < GetMPReceiveBufferSize()) {
         return 6;
     }
-    if (c & 0x3f) {
+    if (recvSize & 0x3f) {
         return 6;
     }
-    if (e < GetMPSendBufferSize()) {
+    if (sendSize < GetMPSendBufferSize()) {
         return 6;
     }
-    if ((e & 0x1f) != 0) {
+    if ((sendSize & 0x1f) != 0) {
         return 6;
     }
-    WMi_SetCallbackTable(14, (void (*)(void *)) a);
-    result = SendWirelessCommand(14, 10, b, (u32) c >> 1, d, (u16) e, f, g, h, i, j, k);
+    WMi_SetCallbackTable(14, (void (*)(void *)) callback);
+    result =
+        SendWirelessCommand(14, 10, recvBuffer, (u32) recvSize >> 1, sendBuffer, (u16) sendSize, csOff, g, h, i, j, k);
     if (result == 0) {
         return 2;
     }
     return result;
 }
 
-s32 SetMPDataToPortEx(WirelessMessageCallback a, void *b, void *c, u16 d, u16 e, u16 f, u16 g) {
+s32 SetMPDataToPortEx(WirelessMessageCallback callback, void *b, void *data, u16 size, u16 aidBits, u16 port, u16 g) {
     WMArm9Buf *work;
     s32 result;
     s32 v7;
@@ -93,24 +95,24 @@ s32 SetMPDataToPortEx(WirelessMessageCallback a, void *b, void *c, u16 d, u16 e,
         v5 = status->mUnk_17e;
         DC_InvalidateRange(&status->mMpReadyBitmap, 2);
     }
-    if (c == 0) {
+    if (data == 0) {
         return 6;
     }
     if (v5 == 0) {
         return 7;
     }
     DC_InvalidateRange(&status->mUnk_50, 2);
-    if ((u32) c == status->mUnk_50) {
+    if ((u32) data == status->mUnk_50) {
         return 6;
     }
-    if (d + (v7 != 0 ? 4 : 2) > v6) {
+    if (size + (v7 != 0 ? 4 : 2) > v6) {
         return 6;
     }
-    if (d == 0) {
+    if (size == 0) {
         return 6;
     }
-    DC_StoreRange(c, d);
-    result = SendWirelessCommand(15, 7, c, d, e, f, g, a, b);
+    DC_StoreRange(data, size);
+    result = SendWirelessCommand(15, 7, data, size, aidBits, port, g, callback, b);
     if (result == 0) {
         return 2;
     }

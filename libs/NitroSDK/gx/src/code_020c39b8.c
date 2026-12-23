@@ -1,12 +1,12 @@
 #include "code_020c39b8.h"
 #include "code_020c833c.h"
 
-void G3_RotZ(s32 a, s32 b) {
-    reg_G3_MTX_MULT_3x3 = b;
-    reg_G3_MTX_MULT_3x3 = a;
+void G3_RotZ(s32 sine, s32 cosine) {
+    reg_G3_MTX_MULT_3x3 = cosine;
+    reg_G3_MTX_MULT_3x3 = sine;
     reg_G3_MTX_MULT_3x3 = 0;
-    reg_G3_MTX_MULT_3x3 = -a;
-    reg_G3_MTX_MULT_3x3 = b;
+    reg_G3_MTX_MULT_3x3 = -sine;
+    reg_G3_MTX_MULT_3x3 = cosine;
     reg_G3_MTX_MULT_3x3 = 0;
     reg_G3_MTX_MULT_3x3 = 0;
     reg_G3_MTX_MULT_3x3 = 0;

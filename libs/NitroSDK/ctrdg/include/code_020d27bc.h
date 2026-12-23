@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-void PulledOutCallback(u32 a, u32 b);
+void PulledOutCallback(u32 tag, u32 data);
 
 #ifdef __cplusplus
 }

@@ -26,7 +26,7 @@ extern OSHeapInfo *gHeapInfos[9];
 extern "C" {
 #endif
 
-s32 CheckHeap(s32 a, s32 b);
+s32 CheckHeap(s32 arenaId, s32 heap);
 
 #ifdef __cplusplus
 }

@@ -24,7 +24,7 @@ extern "C" {
 #endif
 
 void InitException(void);
-void SetUserExceptionHandler(void (*a)(struct ExceptionContext *), s32 b);
+void SetUserExceptionHandler(void (*handler)(struct ExceptionContext *), s32 arg);
 
 #ifdef __cplusplus
 }

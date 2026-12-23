@@ -12,27 +12,27 @@
 
 #pragma thumb off
 
-s32 FormatPutFwrite(void *a, u8 *b, s32 c) {
-    s32 result = (s32) a;
-    if (c != (u32) fwrite(b, 1, c, a)) {
+s32 FormatPutFwrite(void *file, u8 *source, s32 count) {
+    s32 result = (s32) file;
+    if (count != (u32) fwrite(source, 1, count, file)) {
         result = 0;
     }
     return result;
 }
 
-s32 FormatPutBuffer(void *a, u8 *b, s32 c) {
-    FormatPutTarget *putTarget = a;
+s32 FormatPutBuffer(void *target, u8 *source, s32 count) {
+    FormatPutTarget *putTarget = target;
     u32 writtenCount = putTarget->mWrittenCount;
-    u32 copyCount = c;
+    u32 copyCount = count;
     if (writtenCount + copyCount > putTarget->mSize) {
         copyCount = putTarget->mSize - writtenCount;
     }
-    memcpy(putTarget->mBuffer + writtenCount, b, copyCount);
+    memcpy(putTarget->mBuffer + writtenCount, source, copyCount);
     putTarget->mWrittenCount = putTarget->mWrittenCount + copyCount;
     return 1;
 }
 
-int printf(u8 *a, ...) {
+int printf(u8 *format, ...) {
     int result;
     if (fwide(&gStdioFiles[1], -1) >= 0) {
         return -1;
@@ -47,7 +47,7 @@ int printf(u8 *a, ...) {
         gLockOwnerThreadIds[3] = gThreadSystem.mUnk_04B->mId;
         gLockHoldCounts[3] = 1;
     }
-    result = FormatToWriter(FormatPutFwrite, &gStdioFiles[1], a, (u8 *) (((int) &a & ~3) + 4));
+    result = FormatToWriter(FormatPutFwrite, &gStdioFiles[1], format, (u8 *) (((int) &format & ~3) + 4));
     gLockHoldCounts[3] = gLockHoldCounts[3] - 1;
     if (gLockHoldCounts[3] == 0) {
         UnlockMutex(&gLockMutexes[3].mMutex);
@@ -55,18 +55,18 @@ int printf(u8 *a, ...) {
     return result;
 }
 
-int vsnprintf(char *a, u32 b, const char *c, u8 *d) {
+int vsnprintf(char *buffer, u32 size, const char *format, u8 *args) {
     FormatPutTarget target;
     int length;
-    target.mBuffer = a;
-    target.mSize = b;
+    target.mBuffer = buffer;
+    target.mSize = size;
     target.mWrittenCount = 0;
-    length = FormatToWriter(FormatPutBuffer, &target, (u8 *) c, d);
-    if (a != 0) {
-        if ((u32) length < b) {
-            a[length] = 0;
-        } else if (b != 0) {
-            (a + b)[-1] = 0;
+    length = FormatToWriter(FormatPutBuffer, &target, (u8 *) format, args);
+    if (buffer != 0) {
+        if ((u32) length < size) {
+            buffer[length] = 0;
+        } else if (size != 0) {
+            (buffer + size)[-1] = 0;
         }
     }
     return length;

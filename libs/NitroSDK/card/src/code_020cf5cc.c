@@ -3,8 +3,8 @@
 #include "callees_020ca000.h"
 #include "code_020c6258.h"
 
-void EnableCard(u32 a) {
-    gCardEnabled = a;
+void EnableCard(u32 enabled) {
+    gCardEnabled = enabled;
 }
 
 u32 WaitCardAsync(void) {

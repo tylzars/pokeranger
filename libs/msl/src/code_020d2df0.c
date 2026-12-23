@@ -220,4 +220,4 @@ u32 FwriteBody(const u8 *source, u32 size, u32 count, FILE *file) {
     return written / size;
 }
 
-void ConvertNewlinesNop(u8 *a, u32 *b) {}
+void ConvertNewlinesNop(u8 *buffer, u32 *remaining) {}

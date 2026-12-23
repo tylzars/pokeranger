@@ -1,10 +1,10 @@
 #include "code_020c2078.h"
 
-u32 GX_HBlankIntr(s32 a) {
+u32 GX_HBlankIntr(s32 enable) {
     u32 prevEnable;
 
     prevEnable = reg_GX_DISPSTAT & 0x10;
-    if (a != 0) {
+    if (enable != 0) {
         reg_GX_DISPSTAT |= 0x10;
     } else {
         reg_GX_DISPSTAT &= ~0x10;

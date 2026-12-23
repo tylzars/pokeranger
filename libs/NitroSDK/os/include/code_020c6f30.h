@@ -9,7 +9,7 @@ typedef struct OSMutex OSMutex;
 extern "C" {
 #endif
 
-void InitMutex(OSMutex *a);
+void InitMutex(OSMutex *mutex);
 
 #ifdef __cplusplus
 }

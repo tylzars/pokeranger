@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-void OnRomReadDone(void *a);
+void OnRomReadDone(void *arc);
 
 #ifdef __cplusplus
 }

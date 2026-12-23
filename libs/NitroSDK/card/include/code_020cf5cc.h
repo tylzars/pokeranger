@@ -14,7 +14,7 @@ extern "C" {
 CARDResult CARD_GetResultCode(void);
 u32 IsCardInitialized(void);
 u32 WaitCardAsync(void);
-void EnableCard(u32 a);
+void EnableCard(u32 enabled);
 
 #ifdef __cplusplus
 }

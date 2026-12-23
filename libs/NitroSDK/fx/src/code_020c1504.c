@@ -10,12 +10,12 @@ s32 FX_Sqrt(s32 value) {
     return 0;
 }
 
-s32 ComputeInverseSqrt(s32 a) {
+s32 ComputeInverseSqrt(s32 value) {
     s64 inverse;
 
-    if (a > 0) {
-        FX_InvAsync(a);
-        FX_SqrtAsync(a);
+    if (value > 0) {
+        FX_InvAsync(value);
+        FX_SqrtAsync(value);
         inverse = FX_GetDivResultFx64c();
         while (reg_CP_SQRTCNT & REG_CP_SQRTCNT_BUSY_MASK) {
         }
@@ -45,10 +45,10 @@ void FX_InvAsync(s32 denom) {
     reg_CP_DIV_DENOM = (u32) denom;
 }
 
-void FX_SqrtAsync(s32 a) {
-    if (a > 0) {
+void FX_SqrtAsync(s32 value) {
+    if (value > 0) {
         reg_CP_SQRTCNT = 1;
-        reg_CP_SQRT_PARAM = (u64) a << 32;
+        reg_CP_SQRT_PARAM = (u64) value << 32;
     } else {
         reg_CP_SQRTCNT = 1;
         reg_CP_SQRT_PARAM = 0;

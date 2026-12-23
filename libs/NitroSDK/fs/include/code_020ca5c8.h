@@ -25,7 +25,7 @@ s32 ReadNextDirectoryItem(FSFile *file);
 s32 SetFileDirectory(FSFile *file);
 s32 WriteAtFilePosition(FSFile *file);
 s32 ReadAtFilePosition(FSFile *file);
-s32 SetFileDirectoryByNumber(FSFile *file, u32 index);
+s32 SetFileDirectoryByNumber(FSFile *file, u32 dirId);
 void CopyArchiveTableBytes(SyncReadParam *ctx, void *dst, u32 len);
 
 #ifdef __cplusplus

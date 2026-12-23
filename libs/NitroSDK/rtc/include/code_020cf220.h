@@ -9,9 +9,9 @@
 extern "C" {
 #endif
 
-s32 GetDateAndTime(void *a, void *b);
-s32 GetDateAndTimeAsync(void *a, void *b, RTCCallback c, void *d);
-s32 GetTime(void *a);
+s32 GetDateAndTime(void *date, void *time);
+s32 GetDateAndTimeAsync(void *date, void *time, RTCCallback callback, void *callbackArg);
+s32 GetTime(void *time);
 
 #ifdef __cplusplus
 }

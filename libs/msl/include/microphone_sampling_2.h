@@ -18,7 +18,7 @@ typedef struct MICWork {
 extern "C" {
 #endif
 
-void MicGetResultCallback(u32 a, u32 b);
+void MicGetResultCallback(u32 result, u32 arg);
 
 #ifdef __cplusplus
 }

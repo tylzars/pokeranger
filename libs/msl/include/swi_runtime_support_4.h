@@ -68,7 +68,7 @@ typedef struct UnwindWalk {
 extern "C" {
 #endif
 
-u8 GetCurrentCode(UnwindWalk *a);
+u8 GetCurrentCode(UnwindWalk *walk);
 
 #ifdef __cplusplus
 }

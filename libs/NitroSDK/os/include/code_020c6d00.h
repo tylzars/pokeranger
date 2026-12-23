@@ -10,9 +10,9 @@ typedef struct OSThread OSThread;
 extern "C" {
 #endif
 
-OSMutex *PopThreadMutex(OSThread *a);
-void DequeueItem(OSThread *a, OSMutex *b);
-void EnqueueTail(OSThread *a, OSMutex *b);
+OSMutex *PopThreadMutex(OSThread *thread);
+void DequeueItem(OSThread *thread, OSMutex *mutex);
+void EnqueueTail(OSThread *thread, OSMutex *mutex);
 
 #ifdef __cplusplus
 }

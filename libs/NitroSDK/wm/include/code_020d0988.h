@@ -218,7 +218,7 @@ s32 WMi_CheckInitialized(void);
 extern "C" {
 #endif
 
-void ReceiveWirelessFifo(u32 a, WirelessMessage *b, s32 c);
+void ReceiveWirelessFifo(u32 tag, WirelessMessage *message, s32 error);
 
 #ifdef __cplusplus
 }
@@ -257,7 +257,7 @@ s32 WM_Finish(void);
 extern "C" {
 #endif
 
-s32 InitWirelessCore(WMArm9Buf *a, u16 b, u32 c);
+s32 InitWirelessCore(WMArm9Buf *wmSysBuf, u16 dmaNo, u32 size);
 
 #ifdef __cplusplus
 }

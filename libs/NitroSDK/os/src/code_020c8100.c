@@ -38,12 +38,12 @@ void OSi_CommonCallback(u32 tag, u32 data) {
     OS_Terminate();
 }
 
-void SendPxiWordUntilResultZero(u32 a) {
-    while (PXI_SendWordByFifo(12, a << 8, 0) != 0) {
+void SendPxiWordUntilResultZero(u32 command) {
+    while (PXI_SendWordByFifo(12, command << 8, 0) != 0) {
     }
 }
 
-void StopDmaSendPxiThenWaitForReset(u32 a) {
+void StopDmaSendPxiThenWaitForReset(u32 resetParameter) {
     if (SYSTEM_WORK_PTR->mWmBootBuf.mBootType == 2) {
         OS_Terminate();
     }
@@ -54,7 +54,7 @@ void StopDmaSendPxiThenWaitForReset(u32 a) {
     MI_StopDma(3);
     OS_SetIrqMask(0x40000);
     OS_ResetRequestIrqMask(-1);
-    SYSTEM_WORK_PTR->mUnk_020 = a;
+    SYSTEM_WORK_PTR->mUnk_020 = resetParameter;
     SendPxiWordUntilResultZero(16);
     WaitForResetThenReadCardAndBoot();
 }

@@ -7,9 +7,9 @@
 extern "C" {
 #endif
 
-s32 TryLockCartridge(u16 a);
-s32 UnlockCartridge(u16 a);
-s32 LockCartridge(u16 a);
+s32 TryLockCartridge(u16 lockId);
+s32 UnlockCartridge(u16 lockId);
+s32 LockCartridge(u16 lockId);
 
 #ifdef __cplusplus
 }

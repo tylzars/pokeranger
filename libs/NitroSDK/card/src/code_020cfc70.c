@@ -41,8 +41,8 @@ void *GetCardReadFunc(void) {
     return (void *) ReadCard;
 }
 
-void RunCardBackupRequest(void *v) {
-    CARDiCommon *common = v;
+void RunCardBackupRequest(void *arg) {
+    CARDiCommon *common = arg;
     u32 reqType;
     u32 reqMode;
     u32 reqRetry;

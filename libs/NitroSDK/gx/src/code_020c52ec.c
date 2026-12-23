@@ -84,13 +84,13 @@ void GX_EndLoadTex(void) {
     gTextureLoadBankMask = 0;
 }
 
-void LoadTexPlttToBank(s32 a, const void *b, u32 c, u32 d) {
-    u32 base = gTexturePaletteBaseTable[a >> 4] << 12;
+void LoadTexPlttToBank(s32 bankMask, const void *src, u32 offset, u32 size) {
+    u32 base = gTexturePaletteBaseTable[bankMask >> 4] << 12;
 
     if (GXi_DmaId != -1) {
-        MI_DmaCopy32Async(GXi_DmaId, b, (void *) (base + c), d, 0, 0);
+        MI_DmaCopy32Async(GXi_DmaId, src, (void *) (base + offset), size, 0, 0);
     } else {
-        MIi_CpuCopy32(b, (void *) (base + c), d);
+        MIi_CpuCopy32(src, (void *) (base + offset), size);
     }
 }
 

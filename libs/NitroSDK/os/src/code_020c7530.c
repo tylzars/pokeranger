@@ -3,11 +3,11 @@
 
 OSHeapInfo *gHeapInfos[9];
 
-static inline Cell *GetFreeBlocks(HeapDesc *e) {
-    return e->mFree;
+static inline Cell *GetFreeBlocks(HeapDesc *heapDesc) {
+    return heapDesc->mFree;
 }
 
-s32 CheckHeap(s32 a, s32 b) {
+s32 CheckHeap(s32 arenaId, s32 heap) {
     s32 total = 0;
     s32 x = 0;
     s32 result = -1;
@@ -20,17 +20,17 @@ s32 CheckHeap(s32 a, s32 b) {
     s32 size;
 
     enabled = OS_DisableInterrupts();
-    heapInfo = gHeapInfos[a];
+    heapInfo = gHeapInfos[arenaId];
     if (heapInfo->mHeapArray == 0) {
         goto done;
     }
-    if (b < 0) {
+    if (heap < 0) {
         goto done;
     }
-    if (b >= heapInfo->mNumHeaps) {
+    if (heap >= heapInfo->mNumHeaps) {
         goto done;
     }
-    heapDesc = &heapInfo->mHeapArray[b];
+    heapDesc = &heapInfo->mHeapArray[heap];
     size = heapDesc->mSize;
     if (size < 0) {
         goto done;

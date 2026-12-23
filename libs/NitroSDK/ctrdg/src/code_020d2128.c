@@ -7,11 +7,11 @@
 
 s32 OS_UnLockCartridge(u16 a);
 
-s32 CopyCartridge16(u32 a, void *b, u32 c) {
-    return CopyCartridge(0, (void *) a, b, c, 0x11);
+s32 CopyCartridge16(u32 src, void *dst, u32 size) {
+    return CopyCartridge(0, (void *) src, dst, size, 0x11);
 }
 
-s32 CopyCartridge(u32 a, void *b, void *c, u32 d, u32 e) {
+s32 CopyCartridge(u32 dmaNo, void *src, void *dst, u32 size, u32 mode) {
     u8 *srcByte;
     u8 *dstByte;
     u32 i;
@@ -20,27 +20,27 @@ s32 CopyCartridge(u32 a, void *b, void *c, u32 d, u32 e) {
         return 0;
     }
     LockCartridge(CTRDGi_Work[1]);
-    if ((e & 1) == 0) {
-        MI_StopDma(a);
-        DC_FlushRange(c, d);
+    if ((mode & 1) == 0) {
+        MI_StopDma(dmaNo);
+        DC_FlushRange(dst, size);
     }
-    switch (e) {
+    switch (mode) {
         case 0x10:
-            MI_DmaCopy16(a, b, c, d);
+            MI_DmaCopy16(dmaNo, src, dst, size);
             break;
         case 0x20:
-            MI_DmaCopy32(a, b, c, d);
+            MI_DmaCopy32(dmaNo, src, dst, size);
             break;
         case 0x11:
-            MIi_CpuCopy16(b, c, d);
+            MIi_CpuCopy16(src, dst, size);
             break;
         case 0x21:
-            MIi_CpuCopy32(b, c, d);
+            MIi_CpuCopy32(src, dst, size);
             break;
         case 1:
-            srcByte = (u8 *) b;
-            dstByte = (u8 *) c;
-            for (i = 0; i < d; i++) {
+            srcByte = (u8 *) src;
+            dstByte = (u8 *) dst;
+            for (i = 0; i < size; i++) {
                 *dstByte++ = *srcByte++;
             }
             break;
@@ -49,39 +49,39 @@ s32 CopyCartridge(u32 a, void *b, void *c, u32 d, u32 e) {
     return CTRDG_IsExisting() != 0;
 }
 
-s32 ReadCartridge32(u32 a, void *b) {
-    return AccessCartridge(a, 0, b, 0x41);
+s32 ReadCartridge32(u32 address, void *dst) {
+    return AccessCartridge(address, 0, dst, 0x41);
 }
 
-s32 AccessCartridge(u32 a, u32 b, void *c, u32 d) {
+s32 AccessCartridge(u32 address, u32 value, void *dst, u32 mode) {
     if (CTRDG_IsExisting() == 0) {
         return 0;
     }
     LockCartridge(CTRDGi_Work[1]);
-    switch (d) {
+    switch (mode) {
         case 0x11:
-            if (c != 0) {
-                *(u8 *) c = *(u8 *) a;
+            if (dst != 0) {
+                *(u8 *) dst = *(u8 *) address;
             }
             break;
         case 0x21:
-            if (c != 0) {
-                *(u16 *) c = *(u16 *) a;
+            if (dst != 0) {
+                *(u16 *) dst = *(u16 *) address;
             }
             break;
         case 0x41:
-            if (c != 0) {
-                *(u32 *) c = *(u32 *) a;
+            if (dst != 0) {
+                *(u32 *) dst = *(u32 *) address;
             }
             break;
         case 0x10:
-            *(u8 *) a = b;
+            *(u8 *) address = value;
             break;
         case 0x20:
-            *(u16 *) a = b;
+            *(u16 *) address = value;
             break;
         case 0x40:
-            *(u32 *) a = b;
+            *(u32 *) address = value;
             break;
     }
     OS_UnLockCartridge(CTRDGi_Work[1]);

@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-s32 SendMicCommand(u32 a);
+s32 SendMicCommand(u32 samplingType);
 
 #ifdef __cplusplus
 }

@@ -7,8 +7,8 @@
 extern "C" {
 #endif
 
-void RemoveThreadFromList(OSThread *a);
-void InsertThreadToList(OSThread *a);
+void RemoveThreadFromList(OSThread *thread);
+void InsertThreadToList(OSThread *thread);
 s32 FindFreeThreadId(void);
 
 #ifdef __cplusplus

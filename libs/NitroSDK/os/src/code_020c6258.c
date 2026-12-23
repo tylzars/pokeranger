@@ -67,10 +67,10 @@ void InitThread(void) {
     gIdleThread.mState = 1;
 }
 
-void CreateThread(OSThread *a, void (*b)(void *), void *c, void *dv, u32 e, u32 f) {
+void CreateThread(OSThread *thread, void (*proc)(void *), void *arg, void *stackTop, u32 stackSize, u32 priority) {
     u32 enabled = OS_DisableInterrupts();
     s32 i = FindFreeThreadId();
-    u8 *top = (u8 *) dv;
+    u8 *top = (u8 *) stackTop;
     u8 *stackBottom;
     volatile u32 z;
 
@@ -78,27 +78,27 @@ void CreateThread(OSThread *a, void (*b)(void *), void *c, void *dv, u32 e, u32 
         OS_RestoreInterrupts(enabled);
         return;
     }
-    a->mPriority = f;
-    a->mId = i;
-    a->mState = 0;
-    a->mProfiler = 0;
-    gThreadSystem.mThreadTable[i] = a;
-    InsertThreadToList(a);
-    a->mStackTop = top;
-    stackBottom = top - e;
-    a->mStackBottom = stackBottom;
-    a->mStackWarningOffset = 0;
-    *(u32 *) (a->mStackTop - 4) = 0xfddb597d;
-    *(u32 *) a->mStackBottom = 0x7bf9dd5b;
-    a->mExitQueue = 0;
-    ThreadInitContext(a, b, top - 4);
-    a->mR0 = (u32) c;
-    a->mLr = ExitThread;
+    thread->mPriority = priority;
+    thread->mId = i;
+    thread->mState = 0;
+    thread->mProfiler = 0;
+    gThreadSystem.mThreadTable[i] = thread;
+    InsertThreadToList(thread);
+    thread->mStackTop = top;
+    stackBottom = top - stackSize;
+    thread->mStackBottom = stackBottom;
+    thread->mStackWarningOffset = 0;
+    *(u32 *) (thread->mStackTop - 4) = 0xfddb597d;
+    *(u32 *) thread->mStackBottom = 0x7bf9dd5b;
+    thread->mExitQueue = 0;
+    ThreadInitContext(thread, proc, top - 4);
+    thread->mR0 = (u32) arg;
+    thread->mLr = ExitThread;
     z = 0;
-    FillWords(z, stackBottom + 4, e - 8);
-    a->mQueue = 0;
-    a->mMutexQueue.mHead = 0;
-    a->mMutexQueue.mTail = 0;
+    FillWords(z, stackBottom + 4, stackSize - 8);
+    thread->mQueue = 0;
+    thread->mMutexQueue.mHead = 0;
+    thread->mMutexQueue.mTail = 0;
     OS_RestoreInterrupts(enabled);
 }
 
@@ -119,21 +119,21 @@ void ExitCurrentThread(void) {
     OS_Terminate();
 }
 
-void SleepThread(u16 *a) {
+void SleepThread(u16 *queue) {
     u32 enabled = OS_DisableInterrupts();
     OSThread *thread = gCurrentThreadRef->mThread;
 
-    if (a != 0) {
-        *a |= (u16) (1 << thread->mId);
+    if (queue != 0) {
+        *queue |= (u16) (1 << thread->mId);
     }
     thread->mState = 0;
     RescheduleThread();
     OS_RestoreInterrupts(enabled);
 }
 
-void WakeupThread(u16 *a) {
+void WakeupThread(u16 *queue) {
     u32 enabled = OS_DisableInterrupts();
-    u32 waiting = *a;
+    u32 waiting = *queue;
 
     if (waiting != 0) {
         OSThread *thread = gThreadSystem.mList;
@@ -144,7 +144,7 @@ void WakeupThread(u16 *a) {
             }
             thread = thread->mNext;
         }
-        *a = 0;
+        *queue = 0;
         RescheduleThread();
     }
     OS_RestoreInterrupts(enabled);

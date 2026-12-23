@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-u32 SetBackLight(u32 a, u32 b);
+u32 SetBackLight(u32 target, u32 powerSwitch);
 
 #ifdef __cplusplus
 }

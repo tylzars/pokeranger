@@ -10,14 +10,15 @@ extern void *(*gSignatureAlloc)(u32);
 extern void (*gSignatureFree)(void *);
 
 void SetSignatureWorkAllocator(void *(*alloc)(u32), void (*free)(void *));
-void FreeSignatureMemory(void *a);
-void *AllocSignatureMemory(u32 a);
+void FreeSignatureMemory(void *block);
+void *AllocSignatureMemory(u32 size);
 s32 DoesSignatureMatchData(u8 *data, s32 size, u8 *signature, const u8 *key);
-s32 DoesSignatureMatchDigest(u8 *a, u8 *b, const u8 *c);
-s32 FindSignatureDigest(u8 *a, u32 b, u8 **c, u32 *d, u8 **e, u32 *f);
-s32 FindSignaturePayload(u8 *a, u32 b, u8 **c, u32 *d);
-s32 ReadTagAndLength(u8 **a, u32 *b, s32 c, u32 *d);
-s32 ComputeModPowFromBytes(u8 *a, s32 b, u8 *c, s32 d, const u8 *e, s32 f, u32 g);
+s32 DoesSignatureMatchDigest(u8 *expected, u8 *signature, const u8 *key);
+s32 FindSignatureDigest(u8 *data, u32 size, u8 **objectId, u32 *objectIdSize, u8 **digest, u32 *digestSize);
+s32 FindSignaturePayload(u8 *block, u32 blockSize, u8 **payload, u32 *payloadSize);
+s32 ReadTagAndLength(u8 **cursor, u32 *remaining, s32 tag, u32 *length);
+s32 ComputeModPowFromBytes(u8 *out, s32 outSize, u8 *input, s32 inputSize, const u8 *modulus, s32 modulusSize,
+                           u32 exponent);
 
 #ifdef __cplusplus
 }

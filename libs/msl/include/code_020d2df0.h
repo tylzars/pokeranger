@@ -45,7 +45,7 @@ extern FILE gStdioFiles[3];
 extern "C" {
 #endif
 
-void ConvertNewlinesNop(u8 *a, u32 *b);
+void ConvertNewlinesNop(u8 *buffer, u32 *remaining);
 u32 FwriteBody(const u8 *source, u32 size, u32 count, FILE *file);
 u32 fwrite(const u8 *source, u32 size, u32 count, FILE *file);
 s32 fflush(FILE *file);

@@ -7,9 +7,9 @@
 extern "C" {
 #endif
 
-s32 OpenFileFastCommand(FSFile *a);
-s32 OpenFileDirectCommand(FSFile *a);
-s32 CloseFileCommand(FSFile *a);
+s32 OpenFileFastCommand(FSFile *file);
+s32 OpenFileDirectCommand(FSFile *file);
+s32 CloseFileCommand(FSFile *file);
 
 #ifdef __cplusplus
 }

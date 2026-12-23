@@ -7,8 +7,8 @@
 extern "C" {
 #endif
 
-s32 ReadMicSample(s32 a, void *b);
-s32 StartMicSample(s32 a, void *b, void (*c)(u32, u32), u32 d);
+s32 ReadMicSample(s32 samplingType, void *dstBuf);
+s32 StartMicSample(s32 samplingType, void *dstBuf, void (*callback)(u32, u32), u32 callbackArg);
 
 #ifdef __cplusplus
 }

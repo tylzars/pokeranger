@@ -8,9 +8,10 @@
 extern "C" {
 #endif
 
-s32 SetMPDataToPortEx(WirelessMessageCallback a, void *b, void *c, u16 d, u16 e, u16 f, u16 g);
-s32 StartMPEx(WirelessMessageCallback a, void *b, s32 c, void *d, u16 e, u16 f, u16 g, u32 h, u32 i, u32 j, u32 k);
-s32 MeasureChannel(WirelessMessageCallback a, u16 b, u16 c, u16 d, u16 e);
+s32 SetMPDataToPortEx(WirelessMessageCallback callback, void *b, void *data, u16 size, u16 aidBits, u16 port, u16 g);
+s32 StartMPEx(WirelessMessageCallback callback, void *recvBuffer, s32 recvSize, void *sendBuffer, u16 sendSize,
+              u16 csOff, u16 g, u32 h, u32 i, u32 j, u32 k);
+s32 MeasureChannel(WirelessMessageCallback callback, u16 b, u16 c, u16 channel, u16 e);
 
 #ifdef __cplusplus
 }

@@ -134,7 +134,7 @@ void abort(void) {
     exit(1);
 }
 
-void exit(s32 a) {
+void exit(s32 status) {
     if (gAborted == 0) {
         RunGlobalDestructors();
         if (gExitCallback != 0) {
@@ -142,10 +142,10 @@ void exit(s32 a) {
             gExitCallback = 0;
         }
     }
-    ExitTail(a);
+    ExitTail(status);
 }
 
-void ExitTail(s32 a) {
+void ExitTail(s32 status) {
     if (TryLockMutex(&gLockMutexes[0].mMutex) == 0) {
         gLockOwnerThreadIds[0] = gThreadSystem.mUnk_04B->mId;
         gLockHoldCounts[0] = 1;

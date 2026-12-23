@@ -1,3 +1,3 @@
 #include "code_020bf934.h"
 
-void NopStopMemoryStrm(NNSSndStrmPlayer *a) {}
+void NopStopMemoryStrm(NNSSndStrmPlayer *player) {}

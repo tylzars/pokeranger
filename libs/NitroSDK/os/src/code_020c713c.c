@@ -6,8 +6,8 @@ extern char data_027c0000[];
 extern char SDK_SYS_STACKSIZE[];
 extern char SDK_IRQ_STACKSIZE[];
 
-void *GetInitArenaHi(s32 a) {
-    switch (a) {
+void *GetInitArenaHi(s32 arenaId) {
+    switch (arenaId) {
         case 0:
             return (void *) 0x023e0000;
         case 2:
@@ -42,8 +42,8 @@ void *GetInitArenaHi(s32 a) {
     return 0;
 }
 
-void *GetInitArenaLo(u32 a) {
-    switch (a) {
+void *GetInitArenaLo(u32 arenaId) {
+    switch (arenaId) {
         case 0:
             return (void *) 0x0210cac0;
         case 2:

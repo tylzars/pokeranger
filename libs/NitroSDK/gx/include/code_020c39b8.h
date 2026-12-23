@@ -56,7 +56,7 @@ void G3X_SetToonTable(const u16 *toonTable);
 void G3X_ResetMtxStack(void);
 void G3X_InitMtxStack(void);
 void G3X_Reset(void);
-void G3_RotZ(s32 a, s32 b);
+void G3_RotZ(s32 sine, s32 cosine);
 
 #ifdef __cplusplus
 }

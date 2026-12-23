@@ -6,15 +6,15 @@
 
 void WaitRtcRequestDone(void);
 
-s32 GetTime(void *a) {
-    rtcWork.mCommonResult = RTC_GetTimeAsync(a, RtcGetResultCallback, 0);
+s32 GetTime(void *time) {
+    rtcWork.mCommonResult = RTC_GetTimeAsync(time, RtcGetResultCallback, 0);
     if (rtcWork.mCommonResult == 0) {
         WaitRtcRequestDone();
     }
     return rtcWork.mCommonResult;
 }
 
-s32 GetDateAndTimeAsync(void *a, void *b, RTCCallback c, void *d) {
+s32 GetDateAndTimeAsync(void *date, void *time, RTCCallback callback, void *callbackArg) {
     u32 enabled;
 
     enabled = OS_DisableInterrupts();
@@ -26,18 +26,18 @@ s32 GetDateAndTimeAsync(void *a, void *b, RTCCallback c, void *d) {
     OS_RestoreInterrupts(enabled);
     rtcWork.mSequence = 2;
     rtcWork.mIndex = 0;
-    rtcWork.mBuffer[0] = a;
-    rtcWork.mBuffer[1] = b;
-    rtcWork.mCallback = c;
-    rtcWork.mCallbackArg = d;
+    rtcWork.mBuffer[0] = date;
+    rtcWork.mBuffer[1] = time;
+    rtcWork.mCallback = callback;
+    rtcWork.mCallbackArg = callbackArg;
     if (SendReadDateTimeCommand() != 0) {
         return RTC_RESULT_SUCCESS;
     }
     return RTC_RESULT_SEND_ERROR;
 }
 
-s32 GetDateAndTime(void *a, void *b) {
-    rtcWork.mCommonResult = GetDateAndTimeAsync(a, b, RtcGetResultCallback, 0);
+s32 GetDateAndTime(void *date, void *time) {
+    rtcWork.mCommonResult = GetDateAndTimeAsync(date, time, RtcGetResultCallback, 0);
     if (rtcWork.mCommonResult == 0) {
         WaitRtcRequestDone();
     }

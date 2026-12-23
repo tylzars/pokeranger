@@ -38,7 +38,7 @@ struct Game {
     /* 146e8 */ u32 mSwapBuffersBit1;
 };
 
-extern "C" void StopDmaSendPxiThenWaitForReset(u32 a);
+extern "C" void StopDmaSendPxiThenWaitForReset(u32 resetParameter);
 extern "C" void VBlankIntrWait();
 
 extern TextureVramMgr *gTextureVramMgr;

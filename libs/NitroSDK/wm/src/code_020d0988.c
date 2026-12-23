@@ -76,7 +76,7 @@ s32 WM_Init(void *wmSysBuf, u16 dmaNo) {
 
 void DC_StoreRange(const void *startAddr, u32 nBytes);
 
-s32 InitWirelessCore(WMArm9Buf *a, u16 b, u32 c) {
+s32 InitWirelessCore(WMArm9Buf *wmSysBuf, u16 dmaNo, u32 size) {
     s32 port;
     s32 slot;
     u8 *buffer;
@@ -85,15 +85,15 @@ s32 InitWirelessCore(WMArm9Buf *a, u16 b, u32 c) {
         return 3;
     }
     wmInitialized = 1;
-    if (a == 0) {
+    if (wmSysBuf == 0) {
         wmInitialized = 0;
         return 6;
     }
-    if (b > 3) {
+    if (dmaNo > 3) {
         wmInitialized = 0;
         return 6;
     }
-    if (((u32) a & 0x1f) != 0) {
+    if (((u32) wmSysBuf & 0x1f) != 0) {
         wmInitialized = 0;
         return 6;
     }
@@ -102,15 +102,15 @@ s32 InitWirelessCore(WMArm9Buf *a, u16 b, u32 c) {
         wmInitialized = 0;
         return 4;
     }
-    DC_InvalidateRange(a, c);
-    MI_DmaFill32(b, a, 0, c);
-    wm9buf = a;
-    a->mWM7 = (u8 *) a + 0x200;
+    DC_InvalidateRange(wmSysBuf, size);
+    MI_DmaFill32(dmaNo, wmSysBuf, 0, size);
+    wm9buf = wmSysBuf;
+    wmSysBuf->mWM7 = (u8 *) wmSysBuf + 0x200;
     wm9buf->mStatusArea = (WMStatus *) ((u8 *) wm9buf->mWM7 + 0x300);
     wm9buf->mRequestArea = (u8 *) wm9buf->mStatusArea + 0x800;
     wm9buf->mMessageArea = (WirelessMessage *) ((u8 *) wm9buf->mRequestArea + 0x100);
     WmClearFifoRecvFlag();
-    wm9buf->mDmaNo = b;
+    wm9buf->mDmaNo = dmaNo;
     for (port = 0; port < 16; port++) {
         SetPortCallback(port, 0, 0);
     }
@@ -122,7 +122,7 @@ s32 InitWirelessCore(WMArm9Buf *a, u16 b, u32 c) {
         SendMessage(&gWirelessRequestQueue, buffer, 1);
         buffer += 0x100;
     }
-    PXI_SetFifoRecvCallback(10, (void (*)(u32 a, u32 b)) ReceiveWirelessFifo);
+    PXI_SetFifoRecvCallback(10, (void (*)(u32 wmSysBuf, u32 dmaNo)) ReceiveWirelessFifo);
     return 0;
 }
 
@@ -244,8 +244,8 @@ done:
 void DC_StoreRange(const void *startAddr, u32 nBytes);
 void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
 
-void ReceiveWirelessFifo(u32 a, WirelessMessage *b, s32 c) {
-    void (*callback)(void *a);
+void ReceiveWirelessFifo(u32 tag, WirelessMessage *message, s32 error) {
+    void (*callback)(void *tag);
     u32 state;
     u32 aid;
     u32 i;
@@ -254,72 +254,72 @@ void ReceiveWirelessFifo(u32 a, WirelessMessage *b, s32 c) {
     vu16 j;
     u16 k;
 
-    if (c != 0) {
+    if (error != 0) {
         return;
     }
     DC_InvalidateRange(wm9buf->mMessageArea, 0x100);
     if (wm9buf->mScanOnlyFlag == 0) {
         DC_InvalidateRange(wm9buf->mStatusArea, 0x800);
     }
-    if (b != wm9buf->mMessageArea) {
-        DC_InvalidateRange(b, 0x100);
+    if (message != wm9buf->mMessageArea) {
+        DC_InvalidateRange(message, 0x100);
     }
-    if (b->mCommand >= 0x29) {
-        if (b->mCommand == 0x80) {
-            if (b->mResultCode == 0x13) {
+    if (message->mCommand >= 0x29) {
+        if (message->mCommand == 0x80) {
+            if (message->mResultCode == 0x13) {
                 OS_Terminate();
             }
             if (wm9buf->mIndicationCallback != 0) {
-                wm9buf->mIndicationCallback(b);
+                wm9buf->mIndicationCallback(message);
             }
-        } else if (b->mCommand == 0x82) {
-            if (wm9buf->mPortCallbacks[b->mPort] != 0) {
-                b->mArg = wm9buf->mPortCallbackArgs[b->mPort];
-                DC_InvalidateRange(b->mRecvBuf, wm9buf->mStatusArea->mUnk_46);
-                wm9buf->mPortCallbacks[b->mPort](b);
+        } else if (message->mCommand == 0x82) {
+            if (wm9buf->mPortCallbacks[message->mPort] != 0) {
+                message->mArg = wm9buf->mPortCallbackArgs[message->mPort];
+                DC_InvalidateRange(message->mRecvBuf, wm9buf->mStatusArea->mUnk_46);
+                wm9buf->mPortCallbacks[message->mPort](message);
             }
-        } else if (b->mCommand == 0x81) {
-            b->mCommand = 0xf;
-            if (b->mArg != 0) {
-                ((void (*)(void *)) b->mArg)(b);
+        } else if (message->mCommand == 0x81) {
+            message->mCommand = 0xf;
+            if (message->mArg != 0) {
+                ((void (*)(void *)) message->mArg)(message);
             }
         }
     } else {
-        if (b->mCommand == 0xe) {
-            if ((u16) (b->mState + 0xfff5) <= 1) {
-                if (b->mResultCode == 0) {
-                    DC_InvalidateRange(b->mRecvBuf, wm9buf->mStatusArea->mUnk_46);
+        if (message->mCommand == 0xe) {
+            if ((u16) (message->mState + 0xfff5) <= 1) {
+                if (message->mResultCode == 0) {
+                    DC_InvalidateRange(message->mRecvBuf, wm9buf->mStatusArea->mUnk_46);
                 }
             }
         }
-        if (b->mCommand == 2 && b->mResultCode == 0) {
-            callback = wm9buf->mCommandCallbacks[b->mCommand];
+        if (message->mCommand == 2 && message->mResultCode == 0) {
+            callback = wm9buf->mCommandCallbacks[message->mCommand];
             WM_Finish();
             if (callback == 0) {
                 return;
             }
-            callback(b);
+            callback(message);
             return;
         }
-        if (wm9buf->mCommandCallbacks[b->mCommand] != 0) {
-            wm9buf->mCommandCallbacks[b->mCommand](b);
+        if (wm9buf->mCommandCallbacks[message->mCommand] != 0) {
+            wm9buf->mCommandCallbacks[message->mCommand](message);
             if (wmInitialized == 0) {
                 return;
             }
         }
-        if (b->mCommand == 8 || b->mCommand == 12) {
-            if (b->mCommand == 8) {
-                peerBytes = (u8 *) b + 10;
-                ssid = (u8 *) b + 20;
-                state = b->mReplyState;
-                aid = b->mLength;
+        if (message->mCommand == 8 || message->mCommand == 12) {
+            if (message->mCommand == 8) {
+                peerBytes = (u8 *) message + 10;
+                ssid = (u8 *) message + 20;
+                state = message->mReplyState;
+                aid = message->mLength;
                 i = 0;
-            } else if (b->mCommand == 12) {
+            } else if (message->mCommand == 12) {
                 aid = 0;
-                state = b->mReplyState;
-                i = b->mLength;
+                state = message->mReplyState;
+                i = message->mLength;
                 ssid = (u8 *) aid;
-                peerBytes = (u8 *) b + 10;
+                peerBytes = (u8 *) message + 10;
             }
             if (state == 7 || state == 9) {
                 gWirelessPortEvent.mCommand = 0x82;
@@ -350,9 +350,9 @@ void ReceiveWirelessFifo(u32 a, WirelessMessage *b, s32 c) {
     }
     DC_InvalidateRange(wm9buf->mMessageArea, 0x100);
     WmClearFifoRecvFlag();
-    if (b == wm9buf->mMessageArea) {
+    if (message == wm9buf->mMessageArea) {
         return;
     }
-    b->mCommand |= 0x8000;
-    DC_StoreRange(b, 0x100);
+    message->mCommand |= 0x8000;
+    DC_StoreRange(message, 0x100);
 }

@@ -19,7 +19,7 @@ struct InputMgr;
 #define KEY_X 0x400
 #define KEY_Y 0x800
 #define KEY_TOUCH 0x4000
-extern "C" s32 GetTime(void *a);
+extern "C" s32 GetTime(void *time);
 u32 ComputeRandomFromMacAndTime();
 void SplitIntoFourDigitGroups(u32 value, u32 *low, u32 *high);
 u32 GetLastFourMacBytes(u8 *mac);

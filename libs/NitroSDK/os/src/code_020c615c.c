@@ -5,13 +5,13 @@
 
 void OS_Halt(void);
 
-SwitchThreadCallback SetSwitchThreadCallback(SwitchThreadCallback a) {
+SwitchThreadCallback SetSwitchThreadCallback(SwitchThreadCallback callback) {
     u32 enabled;
     SwitchThreadCallback prevCallback;
 
     enabled = OS_DisableInterrupts();
     prevCallback = gThreadSystem.mSwitchCallback;
-    gThreadSystem.mSwitchCallback = a;
+    gThreadSystem.mSwitchCallback = callback;
     OS_RestoreInterrupts(enabled);
     return prevCallback;
 }

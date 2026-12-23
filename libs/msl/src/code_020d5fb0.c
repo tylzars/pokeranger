@@ -24,10 +24,10 @@ u32 CountLowZeroBits(u32 x, ...) {
     return 32;
 }
 
-s32 DigitsRoundCompare(DecimalDigits *out, s32 n) {
+s32 DigitsRoundCompare(DecimalDigits *out, s32 digitCount) {
     u8 *digit;
     u8 *end;
-    digit = out->mDigits + n;
+    digit = out->mDigits + digitCount;
     if (*digit > 5) {
         return 1;
     }
@@ -42,16 +42,16 @@ s32 DigitsRoundCompare(DecimalDigits *out, s32 n) {
         }
         digit++;
     }
-    return (out->mDigits[n - 1] & 1) ? 1 : -1;
+    return (out->mDigits[digitCount - 1] & 1) ? 1 : -1;
 }
 
-void DigitsIncrement(DecimalDigits *out, s32 n) {
+void DigitsIncrement(DecimalDigits *out, s32 digitCount) {
     u8 *first;
     u8 *digit;
     u8 z;
 
     first = out->mDigits;
-    digit = first + n - 1;
+    digit = first + digitCount - 1;
     z = 0;
     for (;;) {
         if (*digit < 9) {
@@ -67,24 +67,24 @@ void DigitsIncrement(DecimalDigits *out, s32 n) {
     }
 }
 
-void DigitsRoundTo(DecimalDigits *out, s32 n) {
+void DigitsRoundTo(DecimalDigits *out, s32 digitCount) {
     s32 comparison;
 
-    if (n <= 0) {
+    if (digitCount <= 0) {
         return;
     }
-    if (n >= out->mDigitCount) {
+    if (digitCount >= out->mDigitCount) {
         return;
     }
-    comparison = DigitsRoundCompare(out, n);
-    out->mDigitCount = n;
+    comparison = DigitsRoundCompare(out, digitCount);
+    out->mDigitCount = digitCount;
     if (comparison < 0) {
         return;
     }
-    DigitsIncrement(out, n);
+    DigitsIncrement(out, digitCount);
 }
 
-void DigitsFromU64(DecimalDigits *out, u64 v) {
+void DigitsFromU64(DecimalDigits *out, u64 value) {
     u8 *first;
     u8 *last;
     u8 digit;
@@ -92,11 +92,11 @@ void DigitsFromU64(DecimalDigits *out, u64 v) {
 
     out->mSign[0] = 0;
     out->mDigitCount = 0;
-    while (v != 0) {
+    while (value != 0) {
         index = out->mDigitCount;
         out->mDigitCount++;
-        out->mDigits[index] = v % 10;
-        v /= 10;
+        out->mDigits[index] = value % 10;
+        value /= 10;
     }
     first = out->mDigits;
     last = first + out->mDigitCount - 1;
@@ -110,7 +110,7 @@ void DigitsFromU64(DecimalDigits *out, u64 v) {
     out->mExponent = out->mDigitCount - 1;
 }
 
-void DigitsMultiply(DecimalDigits *out, DecimalDigits *a, DecimalDigits *b) {
+void DigitsMultiply(DecimalDigits *out, DecimalDigits *firstFactor, DecimalDigits *secondFactor) {
     u8 buf[0x44];
     u32 acc;
     s32 column;
@@ -123,21 +123,21 @@ void DigitsMultiply(DecimalDigits *out, DecimalDigits *a, DecimalDigits *b) {
     u8 *pa;
     u8 *pb;
     acc = 0;
-    column = a->mDigitCount + b->mDigitCount - 1;
+    column = firstFactor->mDigitCount + secondFactor->mDigitCount - 1;
     digit = buf + column + 1;
     end = digit;
     out->mSign[0] = 0;
     for (; column > 0; column--) {
-        lo = b->mDigitCount - 1;
+        lo = secondFactor->mDigitCount - 1;
         k = column - lo - 1;
         if (k < 0) {
             k = 0;
             lo = column - 1;
         }
-        pa = a->mDigits + k;
-        pb = b->mDigits + lo;
+        pa = firstFactor->mDigits + k;
+        pb = secondFactor->mDigits + lo;
         termCount = lo + 1;
-        i = a->mDigitCount - k;
+        i = firstFactor->mDigitCount - k;
         if (termCount > i) {
             termCount = i;
         }
@@ -148,7 +148,7 @@ void DigitsMultiply(DecimalDigits *out, DecimalDigits *a, DecimalDigits *b) {
         *--digit = acc % 10;
         acc /= 10;
     }
-    out->mExponent = a->mExponent + b->mExponent;
+    out->mExponent = firstFactor->mExponent + secondFactor->mExponent;
     if (acc != 0) {
         *--digit = acc;
         out->mExponent++;
@@ -184,13 +184,13 @@ up:
     DigitsIncrement(out, out->mDigitCount);
 }
 
-void DigitsFromString(DecimalDigits *out, const char *str, s16 e) {
+void DigitsFromString(DecimalDigits *out, const char *str, s16 exponent) {
     const u8 *source = (const u8 *) str;
     s32 count;
     const u8 *next;
     u32 roundChar;
     u32 restChar;
-    out->mExponent = e;
+    out->mExponent = exponent;
     out->mSign[0] = 0;
     count = 0;
     while (count < 32 && *source != 0) {
@@ -226,11 +226,11 @@ up:
     DigitsIncrement(out, out->mDigitCount);
 }
 
-void DigitsPowerOfTwo(DecimalDigits *out, s32 e) {
+void DigitsPowerOfTwo(DecimalDigits *out, s32 exponent) {
     DecimalDigits factor;
     DecimalDigits copy;
 
-    switch (e) {
+    switch (exponent) {
         case -64:
             DigitsFromString(out, "542101086242752217003726400434970855712890625", -20);
             return;
@@ -295,11 +295,11 @@ void DigitsPowerOfTwo(DecimalDigits *out, s32 e) {
             DigitsFromString(out, "256", 2);
             return;
     }
-    DigitsPowerOfTwo(&factor, (e + (s32) ((u32) (e & 0x80000000) >> 31)) >> 1);
+    DigitsPowerOfTwo(&factor, (exponent + (s32) ((u32) (exponent & 0x80000000) >> 31)) >> 1);
     DigitsMultiply(out, &factor, &factor);
-    if (e & 1) {
+    if (exponent & 1) {
         copy = *out;
-        if (e > 0) {
+        if (exponent > 0) {
             DigitsFromString(&factor, "2", 0);
         } else {
             DigitsFromString(&factor, "5", -1);
@@ -308,8 +308,8 @@ void DigitsPowerOfTwo(DecimalDigits *out, s32 e) {
     }
 }
 
-static inline int CountLowZeroMantissaBits(double v) {
-    u32 *words = (u32 *) &v;
+static inline int CountLowZeroMantissaBits(double value) {
+    u32 *words = (u32 *) &value;
 
     if (words[0] != 0) {
         return CountLowZeroBits(words[0]);

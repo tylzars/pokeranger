@@ -10,8 +10,8 @@ extern "C" {
 
 extern vu16 OSi_IsResetOccurred;
 
-void StopDmaSendPxiThenWaitForReset(u32 a);
-void SendPxiWordUntilResultZero(u32 a);
+void StopDmaSendPxiThenWaitForReset(u32 resetParameter);
+void SendPxiWordUntilResultZero(u32 command);
 void OSi_CommonCallback(u32 tag, u32 data);
 void OS_InitReset(void);
 void OS_GetMacAddress(void *macAddress);

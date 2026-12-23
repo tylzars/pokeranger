@@ -51,7 +51,7 @@ void GX_BeginLoadTexPltt(void);
 extern "C" {
 #endif
 
-void LoadTexPlttToBank(s32 a, const void *b, u32 c, u32 d);
+void LoadTexPlttToBank(s32 bankMask, const void *src, u32 offset, u32 size);
 
 #ifdef __cplusplus
 }

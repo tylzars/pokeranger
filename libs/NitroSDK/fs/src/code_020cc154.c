@@ -1,5 +1,5 @@
 #include "code_020cc154.h"
 
-s32 WriteDummyCallback(FSArchive *a, const void *b, u32 c, u32 d) {
+s32 WriteDummyCallback(FSArchive *arc, const void *src, u32 dst, u32 len) {
     return 1;
 }

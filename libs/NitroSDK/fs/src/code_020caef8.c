@@ -16,7 +16,7 @@
 FSArchive *arc_list;
 FileCommandData gCurrentDirectory;
 
-u32 RegisterArchiveName(FSArchive *a, const u8 *b, s32 c) {
+u32 RegisterArchiveName(FSArchive *arc, const u8 *name, s32 nameLen) {
     u32 result;
     u32 enabled;
     FSArchive *tail;
@@ -25,12 +25,12 @@ u32 RegisterArchiveName(FSArchive *a, const u8 *b, s32 c) {
 
     result = 0;
     enabled = OS_DisableInterrupts();
-    if (FS_FindArchive(b, c) == 0) {
+    if (FS_FindArchive(name, nameLen) == 0) {
         tail = arc_list;
         if (tail == 0) {
-            arc_list = a;
+            arc_list = arc;
             currentDirectory = &gCurrentDirectory;
-            currentDirectory->h.mArc = a;
+            currentDirectory->h.mArc = arc;
             currentDirectory->h.mPos = result;
             currentDirectory->h.mIndex = result;
             currentDirectory->h.mOwnId = result;
@@ -42,98 +42,99 @@ u32 RegisterArchiveName(FSArchive *a, const u8 *b, s32 c) {
                     next = next->mNext;
                 } while (next != 0);
             }
-            tail->mNext = a;
-            a->mPrev = tail;
+            tail->mNext = arc;
+            arc->mPrev = tail;
         }
-        a->mName = FSi_GetPackedName(b, c);
-        a->mFlag |= 1;
+        arc->mName = FSi_GetPackedName(name, nameLen);
+        arc->mFlag |= 1;
         result = 1;
     }
     OS_RestoreInterrupts(enabled);
     return result;
 }
 
-u32 LoadArchive(FSArchive *a, u8 *b, u32 c, u32 d, u32 e, u32 g, FS_ARCHIVE_READ_FUNC h, FS_ARCHIVE_WRITE_FUNC i) {
-    a->mBase = b;
-    a->mFatSize = d;
-    a->mFatBak = c;
-    a->mFat = a->mFatBak;
-    a->mFntSize = g;
-    a->mFntBak = e;
-    a->mFnt = a->mFntBak;
-    h = h ? h : ReadMemCallback;
+u32 LoadArchive(FSArchive *arc, u8 *base, u32 fat, u32 fatSize, u32 fnt, u32 fntSize, FS_ARCHIVE_READ_FUNC read,
+                FS_ARCHIVE_WRITE_FUNC i) {
+    arc->mBase = base;
+    arc->mFatSize = fatSize;
+    arc->mFatBak = fat;
+    arc->mFat = arc->mFatBak;
+    arc->mFntSize = fntSize;
+    arc->mFntBak = fnt;
+    arc->mFnt = arc->mFntBak;
+    read = read ? read : ReadMemCallback;
     i = i ? i : WriteMemCallback;
-    a->mRead = h;
-    a->mWrite = i;
-    a->mTable = a->mRead;
-    a->mLoadMem = 0;
-    a->mFlag |= 2;
+    arc->mRead = read;
+    arc->mWrite = i;
+    arc->mTable = arc->mRead;
+    arc->mLoadMem = 0;
+    arc->mFlag |= 2;
     return 1;
 }
 
-u32 LoadArchiveTables(FSArchive *a, u32 b, u32 c) {
+u32 LoadArchiveTables(FSArchive *arc, u32 mem, u32 size) {
     FSFile file;
     u32 totalSize;
     u32 alignedSize;
-    totalSize = (u32) (a->mFatSize + a->mFntSize + 0x20);
+    totalSize = (u32) (arc->mFatSize + arc->mFntSize + 0x20);
     alignedSize = (totalSize + 0x1f) & ~0x1f;
     totalSize = alignedSize;
-    if (totalSize <= c) {
-        u8 *cursor = (u8 *) ((b + 0x1f) & ~0x1f);
+    if (totalSize <= size) {
+        u8 *cursor = (u8 *) ((mem + 0x1f) & ~0x1f);
         InitFile(&file);
-        if (OpenFileDirect(&file, a, a->mFat, a->mFat + a->mFatSize, -1) != 0) {
-            if (ReadFile(&file, cursor, a->mFatSize) < 0) {
-                MI_CpuFill8(cursor, 0, a->mFatSize);
+        if (OpenFileDirect(&file, arc, arc->mFat, arc->mFat + arc->mFatSize, -1) != 0) {
+            if (ReadFile(&file, cursor, arc->mFatSize) < 0) {
+                MI_CpuFill8(cursor, 0, arc->mFatSize);
             }
             FS_CloseFile(&file);
         }
-        a->mFat = (u32) cursor;
-        cursor += a->mFatSize;
-        if (OpenFileDirect(&file, a, a->mFnt, a->mFnt + a->mFntSize, -1) != 0) {
-            if (ReadFile(&file, cursor, a->mFntSize) < 0) {
-                MI_CpuFill8(cursor, 0, a->mFntSize);
+        arc->mFat = (u32) cursor;
+        cursor += arc->mFatSize;
+        if (OpenFileDirect(&file, arc, arc->mFnt, arc->mFnt + arc->mFntSize, -1) != 0) {
+            if (ReadFile(&file, cursor, arc->mFntSize) < 0) {
+                MI_CpuFill8(cursor, 0, arc->mFntSize);
             }
             FS_CloseFile(&file);
         }
-        a->mFnt = (u32) cursor;
-        a->mLoadMem = b;
-        a->mTable = FSi_ReadMemoryCore;
-        a->mFlag |= 4;
+        arc->mFnt = (u32) cursor;
+        arc->mLoadMem = mem;
+        arc->mTable = FSi_ReadMemoryCore;
+        arc->mFlag |= 4;
     }
     return totalSize;
 }
 
-u32 SuspendArchive(FSArchive *a) {
+u32 SuspendArchive(FSArchive *arc) {
     u32 enabled;
     u32 wasRunning;
 
     enabled = OS_DisableInterrupts();
-    wasRunning = ((a->mFlag & 8) ? 1 : 0) == 0;
+    wasRunning = ((arc->mFlag & 8) ? 1 : 0) == 0;
     if (wasRunning != 0) {
-        if (a->mFlag & 0x10) {
-            a->mFlag |= 0x40;
+        if (arc->mFlag & 0x10) {
+            arc->mFlag |= 0x40;
             do {
-                SleepThread(&a->mStatQ);
-            } while (a->mFlag & 0x40);
+                SleepThread(&arc->mStatQ);
+            } while (arc->mFlag & 0x40);
         } else {
-            a->mFlag |= 8;
+            arc->mFlag |= 8;
         }
     }
     OS_RestoreInterrupts(enabled);
     return wasRunning;
 }
 
-u32 ResumeArchive(FSArchive *a) {
+u32 ResumeArchive(FSArchive *arc) {
     FSFile *nextFile;
     u32 enabled;
     u32 wasRunning;
 
     nextFile = 0;
     enabled = OS_DisableInterrupts();
-    wasRunning = ((a->mFlag & 8) ? 1 : 0) == 0;
+    wasRunning = ((arc->mFlag & 8) ? 1 : 0) == 0;
     if (wasRunning == 0) {
-        a->mFlag &= ~8;
-        nextFile = NextCommand(a);
+        arc->mFlag &= ~8;
+        nextFile = NextCommand(arc);
     }
     OS_RestoreInterrupts(enabled);
     if (nextFile != 0) {
@@ -142,35 +143,35 @@ u32 ResumeArchive(FSArchive *a) {
     return wasRunning;
 }
 
-void SetArchiveProc(FSArchive *a, FS_ARCHIVE_PROC_FUNC b, u32 c) {
-    if (c == 0) {
-        b = 0;
-    } else if (b == 0) {
-        c = 0;
+void SetArchiveProc(FSArchive *arc, FS_ARCHIVE_PROC_FUNC proc, u32 flags) {
+    if (flags == 0) {
+        proc = 0;
+    } else if (proc == 0) {
+        flags = 0;
     }
-    a->mProc = b;
-    a->mProcFlag = c;
+    arc->mProc = proc;
+    arc->mProcFlag = flags;
 }
 
-void NotifyArchiveAsyncEnd(FSArchive *a, s32 b) {
+void NotifyArchiveAsyncEnd(FSArchive *arc, s32 result) {
     FSFile *file;
     u32 enabled;
 
-    if (a->mFlag & 0x100) {
-        file = a->mList.mNext;
-        a->mFlag &= ~0x100;
-        FSi_ReleaseCommand(file, b);
-        file = NextCommand(a);
+    if (arc->mFlag & 0x100) {
+        file = arc->mList.mNext;
+        arc->mFlag &= ~0x100;
+        FSi_ReleaseCommand(file, result);
+        file = NextCommand(arc);
         if (file == 0) {
             return;
         }
         FSi_ExecuteAsyncCommand(file);
         return;
     }
-    file = a->mList.mNext;
+    file = arc->mList.mNext;
     enabled = OS_DisableInterrupts();
-    file->mError = b;
-    a->mFlag &= ~0x200;
-    WakeupThread(&a->mSyncQ);
+    file->mError = result;
+    arc->mFlag &= ~0x200;
+    WakeupThread(&arc->mSyncQ);
     OS_RestoreInterrupts(enabled);
 }

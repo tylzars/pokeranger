@@ -9,7 +9,7 @@ extern "C" {
 #endif
 
 void OSi_IdleThreadProc(void *arg);
-SwitchThreadCallback SetSwitchThreadCallback(SwitchThreadCallback a);
+SwitchThreadCallback SetSwitchThreadCallback(SwitchThreadCallback callback);
 
 #ifdef __cplusplus
 }

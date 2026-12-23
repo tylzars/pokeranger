@@ -17,10 +17,10 @@ typedef struct OSMessageQueue {
 extern "C" {
 #endif
 
-void InitMessageQueue(OSMessageQueue *a, OSMessage *b, s32 c);
-s32 SendMessage(OSMessageQueue *a, OSMessage b, s32 c);
-s32 ReceiveMessage(OSMessageQueue *a, OSMessage *b, s32 c);
-s32 JamMessage(OSMessageQueue *a, OSMessage b, s32 c);
+void InitMessageQueue(OSMessageQueue *queue, OSMessage *buffer, s32 capacity);
+s32 SendMessage(OSMessageQueue *queue, OSMessage message, s32 flags);
+s32 ReceiveMessage(OSMessageQueue *queue, OSMessage *message, s32 flags);
+s32 JamMessage(OSMessageQueue *queue, OSMessage message, s32 flags);
 u32 IsRunOnEmulator(void);
 
 #ifdef __cplusplus

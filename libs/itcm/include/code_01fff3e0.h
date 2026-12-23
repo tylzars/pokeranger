@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-void ReadCardBlocksToBuffer(u32 a, u8 *b, s32 c);
+void ReadCardBlocksToBuffer(u32 src, u8 *dst, s32 size);
 void ReadHeaderAndTwoRegionsFromCard(void);
 void WaitForResetThenReadCardAndBoot(void);
 void StartDmaTransferAndChannel0DummyWithoutIrqDisable(u32 channelIndex, u32 source, u32 destination, u32 control);

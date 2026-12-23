@@ -6,8 +6,8 @@
 extern "C" {
 #endif
 
-void MultRotationY(s32 a, s32 b);
-void MultRotationX(s32 a, s32 b);
+void MultRotationY(s32 sine, s32 cosine);
+void MultRotationX(s32 sine, s32 cosine);
 
 #ifdef __cplusplus
 }

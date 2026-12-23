@@ -6,22 +6,22 @@
 extern "C" {
 #endif
 
-void LoadBG3CharSub(const void *a, u32 b, u32 c);
-void LoadBG3Char(const void *a, u32 b, u32 c);
-void LoadBG2CharSub(const void *a, u32 b, u32 c);
-void LoadBG2Char(const void *a, u32 b, u32 c);
-void LoadBG1CharSub(const void *a, u32 b, u32 c);
-void LoadBG1Char(const void *a, u32 b, u32 c);
-void LoadBG0CharSub(const void *a, u32 b, u32 c);
-void LoadBG0Char(const void *a, u32 b, u32 c);
-void LoadBG3ScrSub(const void *a, u32 b, u32 c);
-void LoadBG3Scr(const void *a, u32 b, u32 c);
-void LoadBG2ScrSub(const void *a, u32 b, u32 c);
-void LoadBG2Scr(const void *a, u32 b, u32 c);
-void LoadBG1ScrSub(const void *a, u32 b, u32 c);
-void LoadBG1Scr(const void *a, u32 b, u32 c);
-void LoadBG0ScrSub(const void *a, u32 b, u32 c);
-void LoadBG0Scr(const void *a, u32 b, u32 c);
+void LoadBG3CharSub(const void *src, u32 offset, u32 size);
+void LoadBG3Char(const void *src, u32 offset, u32 size);
+void LoadBG2CharSub(const void *src, u32 offset, u32 size);
+void LoadBG2Char(const void *src, u32 offset, u32 size);
+void LoadBG1CharSub(const void *src, u32 offset, u32 size);
+void LoadBG1Char(const void *src, u32 offset, u32 size);
+void LoadBG0CharSub(const void *src, u32 offset, u32 size);
+void LoadBG0Char(const void *src, u32 offset, u32 size);
+void LoadBG3ScrSub(const void *src, u32 offset, u32 size);
+void LoadBG3Scr(const void *src, u32 offset, u32 size);
+void LoadBG2ScrSub(const void *src, u32 offset, u32 size);
+void LoadBG2Scr(const void *src, u32 offset, u32 size);
+void LoadBG1ScrSub(const void *src, u32 offset, u32 size);
+void LoadBG1Scr(const void *src, u32 offset, u32 size);
+void LoadBG0ScrSub(const void *src, u32 offset, u32 size);
+void LoadBG0Scr(const void *src, u32 offset, u32 size);
 
 #ifdef __cplusplus
 }

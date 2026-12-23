@@ -4,7 +4,7 @@
 #include "callees_020ca000.h"
 #include "cpu_copy_fill_2.h"
 
-u32 SendArchiveCommand(FSFile *f, u32 b) {
+u32 SendArchiveCommand(FSFile *file, u32 command) {
     FSArchive *arc;
     u32 commandBit;
     u32 enabled;
@@ -13,23 +13,23 @@ u32 SendArchiveCommand(FSFile *f, u32 b) {
     FSFile *next;
     u32 isSuspended;
 
-    arc = f->mArc;
-    f->mCommand = b;
-    f->mError = 2;
-    commandBit = 1 << b;
-    f->mStat |= 1;
+    arc = file->mArc;
+    file->mCommand = command;
+    file->mError = 2;
+    commandBit = 1 << command;
+    file->mStat |= 1;
     enabled = OS_DisableInterrupts();
     if (arc->mFlag & 0x80) {
-        FSi_ReleaseCommand(f, 3);
+        FSi_ReleaseCommand(file, 3);
         OS_RestoreInterrupts(enabled);
         return 0;
     }
     if (commandBit & 0x1fc) {
-        f->mStat |= 4;
+        file->mStat |= 4;
     }
     tail = (FSFile *) &arc->mList;
-    prev = f->mLink.mPrev;
-    next = f->mLink.mNext;
+    prev = file->mLink.mPrev;
+    next = file->mLink.mNext;
     if (prev != 0) {
         prev->mLink.mNext = next;
     }
@@ -39,9 +39,9 @@ u32 SendArchiveCommand(FSFile *f, u32 b) {
     while (tail->mLink.mNext != 0) {
         tail = tail->mLink.mNext;
     }
-    tail->mLink.mNext = f;
-    f->mLink.mPrev = tail;
-    f->mLink.mNext = 0;
+    tail->mLink.mNext = file;
+    file->mLink.mPrev = tail;
+    file->mLink.mNext = 0;
     isSuspended = 0;
     if (arc->mFlag & 8) {
         isSuspended = 1;
@@ -50,31 +50,31 @@ u32 SendArchiveCommand(FSFile *f, u32 b) {
         arc->mFlag |= 0x10;
         OS_RestoreInterrupts(enabled);
         if (arc->mProcFlag & 0x200) {
-            arc->mProc(f, 9);
+            arc->mProc(file, 9);
         }
         enabled = OS_DisableInterrupts();
-        f->mStat |= 0x40;
-        if (((f->mStat & 4) ? 1 : 0) == 0) {
+        file->mStat |= 0x40;
+        if (((file->mStat & 4) ? 1 : 0) == 0) {
             OS_RestoreInterrupts(enabled);
-            FSi_ExecuteAsyncCommand(f);
+            FSi_ExecuteAsyncCommand(file);
             return 1;
         }
         OS_RestoreInterrupts(enabled);
     } else {
-        if (((f->mStat & 4) ? 1 : 0) == 0) {
+        if (((file->mStat & 4) ? 1 : 0) == 0) {
             OS_RestoreInterrupts(enabled);
             return 1;
         }
         do {
-            SleepThread((u16 *) &f->mQueue);
-        } while ((f->mStat & 0x40) == 0);
+            SleepThread((u16 *) &file->mQueue);
+        } while ((file->mStat & 0x40) == 0);
         OS_RestoreInterrupts(enabled);
     }
-    return FSi_ExecuteSyncCommand(f);
+    return FSi_ExecuteSyncCommand(file);
 }
 
-void InitArchive(FSArchive *a) {
-    MI_CpuFill8(a, 0, 0x50);
-    a->mSyncQ = 0;
-    a->mStatQ = 0;
+void InitArchive(FSArchive *arc) {
+    MI_CpuFill8(arc, 0, 0x50);
+    arc->mSyncQ = 0;
+    arc->mStatQ = 0;
 }

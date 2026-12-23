@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-u32 WriteRegister(u16 a, u16 b);
+u32 WriteRegister(u16 registerAddr, u16 data);
 
 #ifdef __cplusplus
 }

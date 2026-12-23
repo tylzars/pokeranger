@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-s32 TranslateCommand(FSFile *a, u32 b);
+s32 TranslateCommand(FSFile *file, u32 command);
 
 #ifdef __cplusplus
 }
