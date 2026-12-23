@@ -6249,7 +6249,7 @@ __sinit_code_0206bfb4.cpp kind:function(arm,size=0x14) addr:0x020db794 local
 __sinit_code_0209b2f0.cpp kind:function(thumb,size=0xedc) addr:0x020db7a8 local
 _ZZ20func_020dc684_inlineiE20gFlashPaletteNumbers kind:data(any) addr:0x020dc684 weak
 @4429 kind:data(any) addr:0x020dc698 local
-data_020dc6ac kind:data(any) addr:0x020dc6ac
+gOutlinePulseColors kind:data(any) addr:0x020dc6ac
 gToonTable kind:data(any) addr:0x020dc6d4
 @5778 kind:data(any) addr:0x020dc714 local
 gPlayerIdCharacters kind:data(any) addr:0x020dc730 local
@@ -6286,9 +6286,9 @@ gEffectWeights kind:data(any) addr:0x020dd88c local
 gMoveDirectionByKeys kind:data(any) addr:0x020dd8ac local
 gKind119ChainData kind:data(any) addr:0x020dd8ec local
 gKind119SegmentDefs kind:data(any) addr:0x020dd8fc local
-data_020dd95c kind:data(any) addr:0x020dd95c local
+gTouchStateOrthoBounds kind:data(any) addr:0x020dd95c local
 gAheadDistances kind:data(any) addr:0x020dd96c local
-data_020dd980 kind:data(any) addr:0x020dd980 local
+gTouchLineOrthoBounds kind:data(any) addr:0x020dd980 local
 gDamageEffectParams kind:data(any) addr:0x020dd990 local
 gMapFgmSequences kind:data(any) addr:0x020dd9cc local
 gEmptyBgAnimBounds kind:data(any) addr:0x020ddaf4
@@ -6313,7 +6313,7 @@ gShakePattern3Steps kind:data(any) addr:0x020de324 local
 gShakePattern4Steps kind:data(any) addr:0x020de3b8 local
 @5506 kind:data(any) addr:0x020de458 local
 gBeamJitterByVariant kind:data(any) addr:0x020de478 local
-data_020de488 kind:data(any) addr:0x020de488 local
+gEmptyWazaKinds kind:data(any) addr:0x020de488 local
 @16514 kind:data(any) addr:0x020de48c local
 gShadowSizeDivisors kind:data(any) addr:0x020de4a0 local
 gYakumonoObjDescNames kind:data(any) addr:0x020de4b0 local
@@ -7183,57 +7183,57 @@ _ZTV13EffectControl kind:data(any) addr:0x020e848c
 data_020e8494 kind:data(any) addr:0x020e8494
 @3750 kind:data(any) addr:0x020e84a4 local
 @4715 kind:data(any) addr:0x020e84bc local
-data_020e84d8 kind:data(any) addr:0x020e84d8 local
-data_020e84dc kind:data(any) addr:0x020e84dc local
-data_020e84e0 kind:data(any) addr:0x020e84e0 local
-data_020e84e4 kind:data(any) addr:0x020e84e4 local
-data_020e84e8 kind:data(any) addr:0x020e84e8 local
-data_020e84ec kind:data(any) addr:0x020e84ec local
-data_020e84f0 kind:data(any) addr:0x020e84f0 local
-data_020e84f4 kind:data(any) addr:0x020e84f4 local
-data_020e84f8 kind:data(any) addr:0x020e84f8 local
-data_020e84fc kind:data(any) addr:0x020e84fc local
-data_020e8500 kind:data(any) addr:0x020e8500 local
-data_020e8504 kind:data(any) addr:0x020e8504 local
-data_020e8508 kind:data(any) addr:0x020e8508 local
-data_020e850c kind:data(any) addr:0x020e850c local
-data_020e8510 kind:data(any) addr:0x020e8510 local
-data_020e8514 kind:data(any) addr:0x020e8514 local
-data_020e8518 kind:data(any) addr:0x020e8518 local
-data_020e851c kind:data(any) addr:0x020e851c local
-data_020e8520 kind:data(any) addr:0x020e8520 local
-data_020e8524 kind:data(any) addr:0x020e8524 local
-data_020e8528 kind:data(any) addr:0x020e8528 local
-data_020e852c kind:data(any) addr:0x020e852c local
-data_020e8530 kind:data(any) addr:0x020e8530 local
-data_020e8534 kind:data(any) addr:0x020e8534 local
-data_020e8538 kind:data(any) addr:0x020e8538 local
-data_020e853c kind:data(any) addr:0x020e853c local
-data_020e8540 kind:data(any) addr:0x020e8540 local
-data_020e8544 kind:data(any) addr:0x020e8544 local
+gMenuIconSet9Kinds kind:data(any) addr:0x020e84d8 local
+gMenuIconSet18Kinds kind:data(any) addr:0x020e84dc local
+gMenuIconSet20Kinds kind:data(any) addr:0x020e84e0 local
+gMenuIconSet12Kinds kind:data(any) addr:0x020e84e4 local
+gMenuIconSet19Kinds kind:data(any) addr:0x020e84e8 local
+gMenuIconSet29Kinds kind:data(any) addr:0x020e84ec local
+gMenuIconSet13Kinds kind:data(any) addr:0x020e84f0 local
+gMenuIconSet12Positions kind:data(any) addr:0x020e84f4 local
+gMenuIconSet21Kinds kind:data(any) addr:0x020e84f8 local
+gMenuIconSet25Kinds kind:data(any) addr:0x020e84fc local
+gMenuIconSet27Kinds kind:data(any) addr:0x020e8500 local
+gMenuIconSet13Positions kind:data(any) addr:0x020e8504 local
+gMenuIconSet10Kinds kind:data(any) addr:0x020e8508 local
+gMenuIconSet20Positions kind:data(any) addr:0x020e850c local
+gMenuIconSet30Kinds kind:data(any) addr:0x020e8510 local
+gMenuIconSet19Positions kind:data(any) addr:0x020e8514 local
+gMenuIconSet15Kinds kind:data(any) addr:0x020e8518 local
+gMenuIconSet9Positions kind:data(any) addr:0x020e851c local
+gMenuIconSet24Kinds kind:data(any) addr:0x020e8520 local
+gMenuIconSet16Kinds kind:data(any) addr:0x020e8524 local
+gMenuIconSet31Kinds kind:data(any) addr:0x020e8528 local
+gMenuIconSet17Kinds kind:data(any) addr:0x020e852c local
+gFilePage0ButtonPositions kind:data(any) addr:0x020e8530 local
+gMenuIconSet15Positions kind:data(any) addr:0x020e8534 local
+gMenuIconSet28Positions kind:data(any) addr:0x020e8538 local
+gFilePage0ButtonTextIds kind:data(any) addr:0x020e853c local
+gMenuIconSet32Kinds kind:data(any) addr:0x020e8540 local
+gMenuIconSet10Positions kind:data(any) addr:0x020e8544 local
 data_020e8548 kind:data(any) addr:0x020e8548 local
-data_020e854c kind:data(any) addr:0x020e854c local
-data_020e8550 kind:data(any) addr:0x020e8550 local
-data_020e8558 kind:data(any) addr:0x020e8558 local
-data_020e8560 kind:data(any) addr:0x020e8560 local
-data_020e8568 kind:data(any) addr:0x020e8568 local
-data_020e8570 kind:data(any) addr:0x020e8570 local
-data_020e8578 kind:data(any) addr:0x020e8578 local
-data_020e8580 kind:data(any) addr:0x020e8580 local
-data_020e8588 kind:data(any) addr:0x020e8588 local
+gMenuIconSet26Positions kind:data(any) addr:0x020e854c local
+gMenuIconSet31Positions kind:data(any) addr:0x020e8550 local
+gMenuIconSet16Positions kind:data(any) addr:0x020e8558 local
+gMenuIconSet1Kinds kind:data(any) addr:0x020e8560 local
+gMenuIconSet3Kinds kind:data(any) addr:0x020e8568 local
+gMenuIconSet5Kinds kind:data(any) addr:0x020e8570 local
+gMenuIconSet2Kinds kind:data(any) addr:0x020e8578 local
+gColorPaletteFileNames kind:data(any) addr:0x020e8580 local
+gMenuIconSet6Kinds kind:data(any) addr:0x020e8588 local
 _ZTI13CaptureWinObj kind:data(any) addr:0x020e8590 weak
 _ZTI9ZukanIcon kind:data(any) addr:0x020e8598 weak
-data_020e85a0 kind:data(any) addr:0x020e85a0 local
-data_020e85a8 kind:data(any) addr:0x020e85a8 local
+gMenuIconSet4Kinds kind:data(any) addr:0x020e85a0 local
+gMenuIconSet7Kinds kind:data(any) addr:0x020e85a8 local
 _ZTI13ScrollBarBase kind:data(any) addr:0x020e85b0 weak
 _ZTI14MenuCompeTimer kind:data(any) addr:0x020e85b8 weak
-data_020e85c0 kind:data(any) addr:0x020e85c0 local
-data_020e85c8 kind:data(any) addr:0x020e85c8 local
+gTownMenuIconPairs kind:data(any) addr:0x020e85c0 local
+gMenuIconSet32Positions kind:data(any) addr:0x020e85c8 local
 _ZTS7MenuMgr kind:data(any) addr:0x020e85d0 weak
-data_020e85dc kind:data(any) addr:0x020e85dc local
+gMenuIconSet8Kinds kind:data(any) addr:0x020e85dc local
 _ZTS8MenuFile kind:data(any) addr:0x020e85e8 weak
 _ZTS8TouchObj kind:data(any) addr:0x020e85f4 weak
-data_020e8600 kind:data(any) addr:0x020e8600 local
+gFilePageIconAnims kind:data(any) addr:0x020e8600 local
 _ZTS8MenuNote kind:data(any) addr:0x020e860c weak
 _ZTS8MenuBase kind:data(any) addr:0x020e8618 weak
 _ZTS9MenuSetUp kind:data(any) addr:0x020e8624 weak
@@ -7241,7 +7241,7 @@ _ZTS9ZukanIcon kind:data(any) addr:0x020e8630 weak
 _ZTI8TouchObj kind:data(any) addr:0x020e863c weak
 _ZTI8MenuNote kind:data(any) addr:0x020e8648 weak
 _ZTI17CaptureNameWinObj kind:data(any) addr:0x020e8654 weak
-data_020e8660 kind:data(any) addr:0x020e8660 local
+gMenuIconSet1Positions kind:data(any) addr:0x020e8660 local
 _ZTI12MenuNoteBase kind:data(any) addr:0x020e866c weak
 _ZTI8MenuBase kind:data(any) addr:0x020e8678 weak
 _ZTI23DictionaryScrollBarCtrl kind:data(any) addr:0x020e8684 weak
@@ -7266,11 +7266,11 @@ _ZTI13CursorObjBase kind:data(any) addr:0x020e875c weak
 _ZTI17MenuMiniMapNormal kind:data(any) addr:0x020e8768 weak
 _ZTI21MenuRangerTestRanking kind:data(any) addr:0x020e8774 weak
 _ZTI12MenuYakumono kind:data(any) addr:0x020e8780 weak
-data_020e878c kind:data(any) addr:0x020e878c local
+gFilePage11ButtonPositions kind:data(any) addr:0x020e878c local
 _ZTI15MenuRankingBase kind:data(any) addr:0x020e8798 weak
 _ZTIN13ScrollBarBase8ArrowObjE kind:data(any) addr:0x020e87a4 weak
 _ZTI15MenuMiniMapBase kind:data(any) addr:0x020e87b0 weak
-data_020e87bc kind:data(any) addr:0x020e87bc local
+gFilePage15ButtonPositions kind:data(any) addr:0x020e87bc local
 _ZTI14MenuRangerTest kind:data(any) addr:0x020e87c8 weak
 _ZTI16MenuMiniMapFirst kind:data(any) addr:0x020e87d4 weak
 _ZTI16MenuCaptureCompe kind:data(any) addr:0x020e87e0 weak
@@ -7280,7 +7280,7 @@ _ZTI17CaptureTimeWinObj kind:data(any) addr:0x020e8804 weak
 _ZTI11MenuContest kind:data(any) addr:0x020e8810 weak
 _ZTS10MenuPlayer kind:data(any) addr:0x020e881c weak
 _ZTS11MenuPokemon kind:data(any) addr:0x020e882c weak
-data_020e883c kind:data(any) addr:0x020e883c local
+gMenuIconSet2Positions kind:data(any) addr:0x020e883c local
 _ZTS11MenuMission kind:data(any) addr:0x020e884c weak
 @3553 kind:data(any) addr:0x020e885c local
 _ZTS11MenuContest kind:data(any) addr:0x020e886c weak
@@ -7292,19 +7292,19 @@ _ZTS12MenuYakumono kind:data(any) addr:0x020e88bc weak
 _ZTS12MenuSetUpSub kind:data(any) addr:0x020e88cc weak
 _ZTV9ZukanIcon kind:data(any) addr:0x020e88dc
 data_020e88e4 kind:data(any) addr:0x020e88e4
-data_020e88ec kind:data(any) addr:0x020e88ec local
+gMenuIconSet4Positions kind:data(any) addr:0x020e88ec local
 _ZTS13CaptureWinObj kind:data(any) addr:0x020e88fc weak
 _ZTS13ScrollBarCtrl kind:data(any) addr:0x020e890c weak
 _ZTS13MenuPlayerSub kind:data(any) addr:0x020e891c weak
 _ZTS13ScrollBarBase kind:data(any) addr:0x020e892c weak
 _ZTS13CursorObjBase kind:data(any) addr:0x020e893c weak
 _ZTS13MenuSetUpBase kind:data(any) addr:0x020e894c weak
-data_020e895c kind:data(any) addr:0x020e895c local
-data_020e896c kind:data(any) addr:0x020e896c local
-data_020e897c kind:data(any) addr:0x020e897c local
-data_020e898c kind:data(any) addr:0x020e898c local
-data_020e899c kind:data(any) addr:0x020e899c local
-data_020e89ac kind:data(any) addr:0x020e89ac local
+gFilePage4ButtonTextIds kind:data(any) addr:0x020e895c local
+gFilePage9ButtonTextIds kind:data(any) addr:0x020e896c local
+gFilePage10ButtonTextIds kind:data(any) addr:0x020e897c local
+gFilePage12ButtonTextIds kind:data(any) addr:0x020e898c local
+gFilePage4ButtonPositions kind:data(any) addr:0x020e899c local
+gFilePage16ButtonTextIds kind:data(any) addr:0x020e89ac local
 _ZTS13SubTextureObj kind:data(any) addr:0x020e89bc weak
 _ZTV7MenuMgr kind:data(any) addr:0x020e89cc
 data_020e89d4 kind:data(any) addr:0x020e89d4
@@ -7314,7 +7314,7 @@ _ZTS14MenuCompeTimer kind:data(any) addr:0x020e8a00 weak
 _ZTS14MenuRangerTest kind:data(any) addr:0x020e8a14 weak
 @7251 kind:data(any) addr:0x020e8a28 local
 _ZTS14MenuDictionary kind:data(any) addr:0x020e8a3c weak
-data_020e8a50 kind:data(any) addr:0x020e8a50 local
+gMenuIconSet8Positions kind:data(any) addr:0x020e8a50 local
 @7249 kind:data(any) addr:0x020e8a64 local
 _ZTS15MenuPokemonBase kind:data(any) addr:0x020e8a78 weak
 @7255 kind:data(any) addr:0x020e8a8c local
@@ -7333,12 +7333,12 @@ _ZTS16MenuClearChecker kind:data(any) addr:0x020e8b68 weak
 @7270 kind:data(any) addr:0x020e8b90 local
 _ZTS17CaptureTimeWinObj kind:data(any) addr:0x020e8ba4 weak
 _ZTS17CaptureNameWinObj kind:data(any) addr:0x020e8bb8 weak
-data_020e8bcc kind:data(any) addr:0x020e8bcc local
+gFilePage1ButtonTextIds kind:data(any) addr:0x020e8bcc local
 _ZTS17MenuMiniMapNormal kind:data(any) addr:0x020e8be0 weak
-data_020e8bf4 kind:data(any) addr:0x020e8bf4 local
+gFilePage2ButtonTextIds kind:data(any) addr:0x020e8bf4 local
 @7247 kind:data(any) addr:0x020e8c08 local
-data_020e8c1c kind:data(any) addr:0x020e8c1c local
-data_020e8c30 kind:data(any) addr:0x020e8c30 local
+gFilePage1ButtonPositions kind:data(any) addr:0x020e8c1c local
+gFilePage2ButtonPositions kind:data(any) addr:0x020e8c30 local
 @7242 kind:data(any) addr:0x020e8c44 local
 @7248 kind:data(any) addr:0x020e8c58 local
 _ZTV14MenuCompeTimer kind:data(any) addr:0x020e8c6c
@@ -7361,9 +7361,9 @@ _ZTS19MenuPokemonNewEntry kind:data(any) addr:0x020e8d58 weak
 @7266 kind:data(any) addr:0x020e8de8 local
 _ZTS20MenuMissionQuestBase kind:data(any) addr:0x020e8e00 weak
 @7271 kind:data(any) addr:0x020e8e18 local
-data_020e8e30 kind:data(any) addr:0x020e8e30 local
+gFilePage8ButtonTextIds kind:data(any) addr:0x020e8e30 local
 _ZTS21MenuRangerTestRanking kind:data(any) addr:0x020e8e48 weak
-data_020e8e60 kind:data(any) addr:0x020e8e60 local
+gFilePage8ButtonPositions kind:data(any) addr:0x020e8e60 local
 @7262 kind:data(any) addr:0x020e8e78 local
 @7261 kind:data(any) addr:0x020e8e94 local
 @7252 kind:data(any) addr:0x020e8eb0 local
@@ -7414,19 +7414,19 @@ _ZTI9MenuSetUp kind:data(any) addr:0x020e92b4 weak
 _ZTI14MenuDictionary kind:data(any) addr:0x020e92d4 weak
 _ZTI16MenuClearChecker kind:data(any) addr:0x020e92f4 weak
 @7287 kind:data(any) addr:0x020e9314 local
-data_020e9338 kind:data(any) addr:0x020e9338 local
-data_020e935c kind:data(any) addr:0x020e935c local
-data_020e9380 kind:data(any) addr:0x020e9380 local
-data_020e93a4 kind:data(any) addr:0x020e93a4 local
-data_020e93cc kind:data(any) addr:0x020e93cc local
-data_020e93f4 kind:data(any) addr:0x020e93f4 local
-data_020e941c kind:data(any) addr:0x020e941c local
-data_020e9448 kind:data(any) addr:0x020e9448 local
-data_020e9474 kind:data(any) addr:0x020e9474 local
-data_020e94a0 kind:data(any) addr:0x020e94a0 local
-data_020e94d0 kind:data(any) addr:0x020e94d0 local
-data_020e9514 kind:data(any) addr:0x020e9514 local
-data_020e9560 kind:data(any) addr:0x020e9560 local
+gListFilterTextIds kind:data(any) addr:0x020e9338 local
+gFilePage6ButtonTextIds kind:data(any) addr:0x020e935c local
+gFilePage6ButtonPositions kind:data(any) addr:0x020e9380 local
+gCaptureColors kind:data(any) addr:0x020e93a4 local
+gFilePage5ButtonTextIds kind:data(any) addr:0x020e93cc local
+gFilePage5ButtonPositions kind:data(any) addr:0x020e93f4 local
+gFilePage3ButtonTextIds kind:data(any) addr:0x020e941c local
+gFilePage7ButtonTextIds kind:data(any) addr:0x020e9448 local
+gFilePage3ButtonPositions kind:data(any) addr:0x020e9474 local
+gFilePage14ButtonPositions kind:data(any) addr:0x020e94a0 local
+gTypeNameTextIds kind:data(any) addr:0x020e94d0 local
+gCapture3PaletteFileNames kind:data(any) addr:0x020e9514 local
+gLineTypeTextIds kind:data(any) addr:0x020e9560 local
 gMapIconPositions kind:data(any) addr:0x020e95ac local
 _ZTV11MenuCapture kind:data(any) addr:0x020e9600
 data_020e9608 kind:data(any) addr:0x020e9608
@@ -7494,8 +7494,8 @@ data_020ea4a4 kind:data(any) addr:0x020ea4a4
 _ZTV9MenuSetUp kind:data(any) addr:0x020ea530
 data_020ea538 kind:data(any) addr:0x020ea538
 data_020ea5b4 kind:data(any) addr:0x020ea5b4
-data_020ea5c4 kind:data(any) addr:0x020ea5c4 local
-data_020ea6d4 kind:data(any) addr:0x020ea6d4 local
+gFilePageLayouts kind:data(any) addr:0x020ea5c4 local
+gClearCheckerRows kind:data(any) addr:0x020ea6d4 local
 data_020ea804 kind:data(any) addr:0x020ea804 local
 data_020ea990 kind:data(any) addr:0x020ea990 local
 @19116 kind:data(any) addr:0x020ead08 local
@@ -8609,7 +8609,7 @@ gArenaHeaps kind:bss addr:0x020f1870
 gController kind:bss addr:0x020f1874
 gInputMgr kind:bss addr:0x020f1878
 gSaveFileMgr kind:bss addr:0x020f187c
-data_020f1880 kind:bss addr:0x020f1880
+gConditionTintPhase kind:bss addr:0x020f1880
 gCharacterMgr kind:bss addr:0x020f1884
 gBillboardPool kind:bss addr:0x020f1888
 gZSortMaxX kind:bss addr:0x020f188c
@@ -8643,7 +8643,7 @@ gFactoryModeField kind:bss addr:0x020f18f8
 gFactoryModeTitle kind:bss addr:0x020f18fc
 gIrisPlayerIndex kind:bss addr:0x020f1900
 gWazaVolumeFollowsFade kind:bss addr:0x020f1904
-data_020f1908 kind:bss addr:0x020f1908
+gStreamSoundVolumeFollowsFade kind:bss addr:0x020f1908
 gMainVisiblePlanes kind:bss addr:0x020f190c
 gSubVisiblePlanes kind:bss addr:0x020f1910
 gScreenBrightness kind:bss addr:0x020f1914 local

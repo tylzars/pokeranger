@@ -404,14 +404,14 @@
 // FieldPlayer.mSaveKind: end play after the save
 #define FIELD_SAVE_END 1
 static const u8 gBlackColor[4] = {0, 0, 0, 0};
-static s32 data_ov002_0210c528 = 10;
-static s32 data_ov002_0210c520 = 3;
-static s32 data_ov002_0210c524 = 5;
+static s32 gMenuPauseDelayFrameCount = 10;
+static s32 gPokemonChangePauseFrameCount = 3;
+static s32 gMenuPauseFrameCount = 5;
 static char gStandObjDescName[] = "standObjDesc";
 static const EncountWipeNames gEncountWipeNames = {{"wipe/encount.dat", "wipe/encount2.dat", "wipe/encount3.dat"}};
 static u16 gFieldSaveFrames;
 static s32 gHelpMessageIndex;
-static s32 data_ov002_0210caa8;
+static s32 gPokemonChangePauseDelayFrameCount;
 
 BOOL ModeField::RequestMenu(s32 request, s32 arg, s32 arg2, s32 flag) {
     mMenuRequest = request;
@@ -488,8 +488,8 @@ void ModeField::UpdateMenuRequest() {
             if (p != 0) {
                 p->RequestMenuPokemonChange(x, y);
             }
-            s32 g = data_ov002_0210c520;
-            s32 h = data_ov002_0210caa8;
+            s32 g = gPokemonChangePauseFrameCount;
+            s32 h = gPokemonChangePauseDelayFrameCount;
             ModeMgr *d = gModeMgr;
             if (h == 0) {
                 d->mPauseDelayTimer = 0;
@@ -504,8 +504,8 @@ void ModeField::UpdateMenuRequest() {
     mMenuRequest = 0;
     mMenuRequestTimer = 20;
     if (r != 0) {
-        s32 g = data_ov002_0210c524;
-        s32 h = data_ov002_0210c528;
+        s32 g = gMenuPauseFrameCount;
+        s32 h = gMenuPauseDelayFrameCount;
         ModeMgr *d = gModeMgr;
         if (h == 0) {
             d->mPauseDelayTimer = 0;
@@ -589,7 +589,7 @@ ModeField::ModeField()
     LoadDefaultMsgWindowKind(&mMsgWindowMgr);
     mPlayers[0] = 0;
     StopStream(gStreamSound, 0);
-    data_020f1908 = 1;
+    gStreamSoundVolumeFollowsFade = 1;
     gWazaVolumeFollowsFade = 1;
     mState = MODE_FIELD_STATE_LOAD;
 }
@@ -609,7 +609,7 @@ ModeField::~ModeField() {
     RemoveUnusedDataFiles(GetDataFileCache());
     FreeAllReleasedVramRefs(gTextureVramMgr);
     SetIntrHandler(1, 0);
-    data_020f1908 = 0;
+    gStreamSoundVolumeFollowsFade = 0;
     gWazaVolumeFollowsFade = 0;
 }
 
@@ -7599,7 +7599,7 @@ s32 UpdateFieldPlayer(FieldPlayer *a) {
                 break;
             }
             GetModeMgr();
-            data_020f1908 = 1;
+            gStreamSoundVolumeFollowsFade = 1;
             gWazaVolumeFollowsFade = 1;
             ReleaseLoadedMap(gMapMgr, a->mPartyMap);
             a->mPartyMap = NULL;
@@ -10777,7 +10777,7 @@ void FieldPlayer::CreatePartyMap() {
     map->mFgmFadeState = 2;
     map->mFgmFadeTimer = 0;
     StopStream(gStreamSound, 0);
-    data_020f1908 = 1;
+    gStreamSoundVolumeFollowsFade = 1;
     gWazaVolumeFollowsFade = 0;
     func_020707c8(mModeField->mMenuMgr);
     Vec3 pos = gGameData->mParties[mPlayerIndex].mPosition;

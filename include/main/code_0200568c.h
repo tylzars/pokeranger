@@ -5,7 +5,7 @@
 
 class Character;
 
-Character *func_0200568c(Character *a);
+Character *DestructCharacter(Character *a);
 
 extern u8 data_020e434c[];
 extern u8 data_020e44f0[];

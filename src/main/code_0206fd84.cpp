@@ -436,56 +436,57 @@ static UnkStruct_020ea990 data_020ea990[37] = {
     {"mainmenu/icon_rnet8.dat", -24, -20, 24, 20, 2, 1, 0, 0},
     {"mainmenu/icon_rnet8.dat", -24, -20, 24, 20, 2, 1, 0, 0},
 };
-static u8 data_020e88ec[16] = {0x4e, 0x89, 0x38, 0x5c, 0x4e, 0x2f, 0x80, 0x1c,
-                               0xb2, 0x2f, 0xc8, 0x5c, 0xb2, 0x89, 0x80, 0x9c};
-static u8 data_020e8560[6] = {4, 1, 0x14, 8, 2, 6};
-static u8 data_020e8524[3] = {0x16, 0x13, 0x18};
-static u8 data_020e8538[4] = {0x38, 0x54, 0xc8, 0x54};
-static u8 data_020e854c[4] = {0x5a, 0x6e, 0xa4, 0x6e};
-static u8 data_020e8600[10] = {0, 0, 1, 2, 3, 4, 5, 6, 9, 0x10};
-static u8 data_020e8558[6] = {0x10, 0xae, 0xee, 0xae, 0xee, 0x10};
-static u8 data_020e8520[2] = {0x1a, 6};
-static u8 data_020e883c[14] = {0x49, 0x84, 0x3a, 0x4f, 0x5f, 0x23, 0xa1, 0x23, 0xc6, 0x4f, 0xb7, 0x84, 0x80, 0x9c};
-static u32 data_020e8e30[6] = {0xd4002f, 0xd40031, 0xd4005f, 0xd40037, 0xd40062, 0xd40065};
-static u8 data_020e8588[8] = {4, 1, 7, 9, 0x14, 8, 2, 6};
-static u8 data_020e8578[7] = {4, 1, 7, 0x14, 8, 2, 6};
-static MenuFileButtonPosition data_020e878c[3] = {{0xb0, 0x85}, {0xb0, 0x19}, {0xb0, 0x34}};
-static u8 data_020e852c[3] = {0x16, 0x17, 0x18};
-static u8 data_020e8660[12] = {0x42, 0x7c, 0x42, 0x3c, 0x80, 0x1c, 0xbe, 0x3c, 0xbe, 0x7c, 0x80, 0x9c};
-static u8 data_020e850c[2] = {0x10, 0xae};
-static u8 data_020e85c8[8] = {0x80, 0x1c, 0x38, 0x5c, 0xc8, 0x5c, 0x80, 0x9c};
-static u8 data_020e8518[2] = {0xe, 0xf};
-static u8 data_020e8500[2] = {0x23, 0x24};
-static u8 data_020e84f4[2] = {0xee, 0x10};
-static u8 data_020e84e0[1] = {0x16};
-static u8 data_020e8550[6] = {0x38, 0x3c, 0xc8, 0x3c, 0x80, 0x9c};
+static u8 gMenuIconSet4Positions[16] = {0x4e, 0x89, 0x38, 0x5c, 0x4e, 0x2f, 0x80, 0x1c,
+                                        0xb2, 0x2f, 0xc8, 0x5c, 0xb2, 0x89, 0x80, 0x9c};
+static u8 gMenuIconSet1Kinds[6] = {4, 1, 0x14, 8, 2, 6};
+static u8 gMenuIconSet16Kinds[3] = {0x16, 0x13, 0x18};
+static u8 gMenuIconSet28Positions[4] = {0x38, 0x54, 0xc8, 0x54};
+static u8 gMenuIconSet26Positions[4] = {0x5a, 0x6e, 0xa4, 0x6e};
+static u8 gFilePageIconAnims[10] = {0, 0, 1, 2, 3, 4, 5, 6, 9, 0x10};
+static u8 gMenuIconSet16Positions[6] = {0x10, 0xae, 0xee, 0xae, 0xee, 0x10};
+static u8 gMenuIconSet24Kinds[2] = {0x1a, 6};
+static u8 gMenuIconSet2Positions[14] = {0x49, 0x84, 0x3a, 0x4f, 0x5f, 0x23, 0xa1,
+                                        0x23, 0xc6, 0x4f, 0xb7, 0x84, 0x80, 0x9c};
+static u32 gFilePage8ButtonTextIds[6] = {0xd4002f, 0xd40031, 0xd4005f, 0xd40037, 0xd40062, 0xd40065};
+static u8 gMenuIconSet6Kinds[8] = {4, 1, 7, 9, 0x14, 8, 2, 6};
+static u8 gMenuIconSet2Kinds[7] = {4, 1, 7, 0x14, 8, 2, 6};
+static MenuFileButtonPosition gFilePage11ButtonPositions[3] = {{0xb0, 0x85}, {0xb0, 0x19}, {0xb0, 0x34}};
+static u8 gMenuIconSet17Kinds[3] = {0x16, 0x17, 0x18};
+static u8 gMenuIconSet1Positions[12] = {0x42, 0x7c, 0x42, 0x3c, 0x80, 0x1c, 0xbe, 0x3c, 0xbe, 0x7c, 0x80, 0x9c};
+static u8 gMenuIconSet20Positions[2] = {0x10, 0xae};
+static u8 gMenuIconSet32Positions[8] = {0x80, 0x1c, 0x38, 0x5c, 0xc8, 0x5c, 0x80, 0x9c};
+static u8 gMenuIconSet15Kinds[2] = {0xe, 0xf};
+static u8 gMenuIconSet27Kinds[2] = {0x23, 0x24};
+static u8 gMenuIconSet12Positions[2] = {0xee, 0x10};
+static u8 gMenuIconSet20Kinds[1] = {0x16};
+static u8 gMenuIconSet31Positions[6] = {0x38, 0x3c, 0xc8, 0x3c, 0x80, 0x9c};
 static WazaKindAnim gWazaKindAnims[18] = {
     {2, 0},  {3, 1},   {4, 2},   {5, 3},   {6, 4},   {7, 5},   {10, 6},  {9, 7},   {13, 8},
     {14, 9}, {28, 10}, {28, 11}, {17, 12}, {48, 13}, {18, 14}, {24, 15}, {23, 16}, {30, 17},
 };
-static u8 data_020e8544[4] = {0x80, 0x1c, 0x80, 0x9c};
-static u32 data_020e853c[1] = {0xd40030};
-static u8 data_020e8514[2] = {0xee, 0xae};
-static u8 data_020e8528[3] = {0x1c, 0x1d, 0x20};
-static u8 data_020e8a50[18] = {0x52, 0x8d, 0x3a, 0x67, 0x42, 0x3c, 0x67, 0x20, 0x99,
-                               0x20, 0xbe, 0x3c, 0xc6, 0x67, 0xae, 0x8d, 0x80, 0x9c};
-static u8 data_020e8508[2] = {0x21, 6};
-static u32 data_020e8bcc[5] = {0xd40068, 0xd40030, 0xd40031, 0xd40036, 0xd40032};
+static u8 gMenuIconSet10Positions[4] = {0x80, 0x1c, 0x80, 0x9c};
+static u32 gFilePage0ButtonTextIds[1] = {0xd40030};
+static u8 gMenuIconSet19Positions[2] = {0xee, 0xae};
+static u8 gMenuIconSet31Kinds[3] = {0x1c, 0x1d, 0x20};
+static u8 gMenuIconSet8Positions[18] = {0x52, 0x8d, 0x3a, 0x67, 0x42, 0x3c, 0x67, 0x20, 0x99,
+                                        0x20, 0xbe, 0x3c, 0xc6, 0x67, 0xae, 0x8d, 0x80, 0x9c};
+static u8 gMenuIconSet10Kinds[2] = {0x21, 6};
+static u32 gFilePage1ButtonTextIds[5] = {0xd40068, 0xd40030, 0xd40031, 0xd40036, 0xd40032};
 static const u8 data_0206fd84_a[11] = {0};
-static u8 data_020e84f0[1] = {0xd};
-static u8 data_020e85dc[9] = {4, 1, 7, 9, 0x14, 8, 2, 5, 6};
-static u8 data_020e8570[7] = {4, 1, 9, 0x14, 8, 2, 6};
-static const char *data_020e8580[2] = {"menubg/menu_capcolPalt.dat", "menubg/menu_capcol_bPalt.dat"};
-static const MenuYakumonoWazaKinds data_020de488 = {{0x32, 0x32, 0x32, 0x32}};
-static u8 data_020e8540[4] = {0x1c, 0x1d, 0x1e, 0x20};
-static u8 data_020e85a0[8] = {4, 1, 7, 0x14, 8, 2, 5, 6};
-static u8 data_020e8510[2] = {0x1c, 0x20};
-static MenuCaptureColor data_020e93a4[20] = {{0, -1}, {1, 8},  {0, 2}, {1, 4},  {0, 4},  {1, 2},  {1, 6},
-                                             {0, 8},  {0, -1}, {0, 0}, {0, 6},  {1, 10}, {0, 10}, {0, 12},
-                                             {0, 14}, {0, -1}, {1, 0}, {0, -1}, {0, -1}, {0, 0}};
-static u8 data_020e84dc[1] = {0x22};
-static u8 data_020e84e4[1] = {0x18};
-static ClearCheckerRow data_020ea6d4[19] = {
+static u8 gMenuIconSet13Kinds[1] = {0xd};
+static u8 gMenuIconSet8Kinds[9] = {4, 1, 7, 9, 0x14, 8, 2, 5, 6};
+static u8 gMenuIconSet5Kinds[7] = {4, 1, 9, 0x14, 8, 2, 6};
+static const char *gColorPaletteFileNames[2] = {"menubg/menu_capcolPalt.dat", "menubg/menu_capcol_bPalt.dat"};
+static const MenuYakumonoWazaKinds gEmptyWazaKinds = {{0x32, 0x32, 0x32, 0x32}};
+static u8 gMenuIconSet32Kinds[4] = {0x1c, 0x1d, 0x1e, 0x20};
+static u8 gMenuIconSet4Kinds[8] = {4, 1, 7, 0x14, 8, 2, 5, 6};
+static u8 gMenuIconSet30Kinds[2] = {0x1c, 0x20};
+static MenuCaptureColor gCaptureColors[20] = {{0, -1}, {1, 8},  {0, 2}, {1, 4},  {0, 4},  {1, 2},  {1, 6},
+                                              {0, 8},  {0, -1}, {0, 0}, {0, 6},  {1, 10}, {0, 10}, {0, 12},
+                                              {0, 14}, {0, -1}, {1, 0}, {0, -1}, {0, -1}, {0, 0}};
+static u8 gMenuIconSet18Kinds[1] = {0x22};
+static u8 gMenuIconSet12Kinds[1] = {0x18};
+static ClearCheckerRow gClearCheckerRows[19] = {
     {0x12f0001, 0x12f0016, 0x3b9ac9ff, 0},       {0x12f0002, 0x12f0017, 0x1869f, 0x1100000b},
     {0x12f0003, 0x12f0017, 0x1869f, 0x1100000e}, {0x12f0004, 0x12f0017, 0x1869f, 0x11000000},
     {0x12f0006, 0x12f0018, 0x1869f, 0x11000002}, {0x12f0007, 0x12f0017, 0x1869f, 0x11000004},
@@ -497,9 +498,9 @@ static ClearCheckerRow data_020ea6d4[19] = {
     {0x12f0013, 0x12f0018, 0x270f, 0x11200019},  {0x12f0014, 0x12f001a, 0x98967f, 0x11200014},
     {0x12f0015, 0x12f0018, 0x270f, 0x11200015},
 };
-static u8 data_020e85c0[8] = {0x1b, 0x1c, 3, 0x1d, 0x16, 0x1e, 0x10, 0x1f};
-static u8 data_020e8504[2] = {0x80, 0x18};
-static const char *data_020e9514[19] = {
+static u8 gTownMenuIconPairs[8] = {0x1b, 0x1c, 3, 0x1d, 0x16, 0x1e, 0x10, 0x1f};
+static u8 gMenuIconSet13Positions[2] = {0x80, 0x18};
+static const char *gCapture3PaletteFileNames[19] = {
     "menubg/menu_capture3_nPalt.dat",  "menubg/menu_capture3_fPalt.dat",  "menubg/menu_capture3_pPalt.dat",
     "menubg/menu_capture3_gPalt.dat",  "menubg/menu_capture3_fyPalt.dat", "menubg/menu_capture3_inPalt.dat",
     "menubg/menu_capture3_rPalt.dat",  "menubg/menu_capture3_ghPalt.dat", "menubg/menu_capture3_nPalt.dat",
@@ -508,8 +509,8 @@ static const char *data_020e9514[19] = {
     "menubg/menu_capture3_nPalt.dat",  "menubg/menu_capture3_evPalt.dat", "menubg/menu_capture3_nPalt.dat",
     "menubg/menu_capture3_nPalt.dat",
 };
-static u8 data_020e851c[2] = {0x80, 0x9c};
-static u8 data_020e84f8[2] = {0xd, 6};
+static u8 gMenuIconSet9Positions[2] = {0x80, 0x9c};
+static u8 gMenuIconSet21Kinds[2] = {0xd, 6};
 MenuMgr *data_020f4724;
 static MapIconPosition gMapIconPositions[21] = {
     {0x28, 0x7b}, {0x2c, 0x67}, {0x15, 0x5c}, {0x3d, 0x7f}, {0x5e, 0x5c}, {0x8c, 0x5c}, {0xac, 0x64},
@@ -517,106 +518,117 @@ static MapIconPosition gMapIconPositions[21] = {
     {0x64, 0x84}, {0x64, 0x6c}, {0x64, 0x4c}, {0x68, 0x3c}, {0x6d, 0x27}, {0x62, 0x17}, {0x78, 0x17},
 };
 static u16 data_020e8548[2] = {0x20, 0};
-static MenuFileButtonPosition data_020e94a0[12] = {{8, 0x85},    {8, 0x19},    {0x60, 0x19}, {0x60, 0x34},
-                                                   {0x60, 0x4f}, {0x60, 0x6a}, {0x60, 0x85}, {0xb0, 0x19},
-                                                   {0xb0, 0x34}, {0xb0, 0x4f}, {0xb0, 0x6a}, {0xb0, 0x85}};
-static u8 data_020e84fc[2] = {0x1b, 6};
-static u32 data_020e9560[19] = {0xd40056, 0xd40045, 0xd40046, 0xd40047, 0xd40048, 0xd40049, 0xd4004a,
-                                0xd4004b, 0xd4004c, 0xd4004d, 0xd4004e, 0xd4004f, 0xd40050, 0xd40051,
-                                0xd40052, 0xd40053, 0xd40054, 0xd40055, 0xd40055};
+static MenuFileButtonPosition gFilePage14ButtonPositions[12] = {{8, 0x85},    {8, 0x19},    {0x60, 0x19}, {0x60, 0x34},
+                                                                {0x60, 0x4f}, {0x60, 0x6a}, {0x60, 0x85}, {0xb0, 0x19},
+                                                                {0xb0, 0x34}, {0xb0, 0x4f}, {0xb0, 0x6a}, {0xb0, 0x85}};
+static u8 gMenuIconSet25Kinds[2] = {0x1b, 6};
+static u32 gLineTypeTextIds[19] = {0xd40056, 0xd40045, 0xd40046, 0xd40047, 0xd40048, 0xd40049, 0xd4004a,
+                                   0xd4004b, 0xd4004c, 0xd4004d, 0xd4004e, 0xd4004f, 0xd40050, 0xd40051,
+                                   0xd40052, 0xd40053, 0xd40054, 0xd40055, 0xd40055};
 static SetUpLabel gSetUpLabels[10] = {
     {0xd40007, 9, 2, 1, 6, 0}, {0xd4000b, 9, 2, 1, 6, 0}, {0xd4000e, 9, 2, 1, 6, 0}, {0xd40008, 4, 2, 1, 4, 0},
     {0xd40009, 4, 2, 1, 4, 0}, {0xd4000a, 4, 2, 1, 4, 0}, {0xd4000c, 7, 2, 1, 4, 0}, {0xd4000d, 7, 2, 1, 4, 0},
     {0xd4000f, 7, 2, 1, 4, 0}, {0xd40010, 7, 2, 1, 4, 0},
 };
-static u32 data_020e941c[11] = {0xd4002f, 0xd40033, 0xd40039, 0xd4003a, 0xd4003b, 0xd4003c,
-                                0xd4003d, 0xd4003e, 0xd4003f, 0xd40040, 0xd40041};
-static u32 data_020e895c[4] = {0xd4002f, 0xd40035, 0xd40042, 0xd40043};
-static u32 data_020e8bf4[5] = {0xd4002f, 0xd40030, 0xd40033, 0xd40035, 0xd40038};
+static u32 gFilePage3ButtonTextIds[11] = {0xd4002f, 0xd40033, 0xd40039, 0xd4003a, 0xd4003b, 0xd4003c,
+                                          0xd4003d, 0xd4003e, 0xd4003f, 0xd40040, 0xd40041};
+static u32 gFilePage4ButtonTextIds[4] = {0xd4002f, 0xd40035, 0xd40042, 0xd40043};
+static u32 gFilePage2ButtonTextIds[5] = {0xd4002f, 0xd40030, 0xd40033, 0xd40035, 0xd40038};
 static const u8 data_0206fd84_b[40] = {0};
-static u32 data_020e9448[11] = {0xd4002f, 0xd40038, 0xd40001, 0xd40001, 0xd40001, 0xd40001,
-                                0xd40001, 0xd40001, 0xd40001, 0xd40001, 0xd40001};
-static u32 data_020e9338[9] = {0xd40039, 0xd4003a, 0xd4003b, 0xd4003c, 0xd4003d,
-                               0xd4003e, 0xd4003f, 0xd40040, 0xd40041};
-static u8 data_020e8534[4] = {0x38, 0x5c, 0xc8, 0x5c};
-static u32 data_020e896c[4] = {0xd4002f, 0xd40062, 0xd40063, 0xd40064};
-static u8 data_020e85a8[8] = {4, 1, 9, 0x14, 8, 2, 5, 6};
-static u32 data_020e935c[9] = {0xd4002f, 0xd40043, 0xd40049, 0xd40047, 0xd4004a,
-                               0xd40048, 0xd40054, 0xd4004b, 0xd40051};
-static MenuFileButtonPosition data_020e8c1c[5] = {{0xb0, 0x85}, {0xb0, 0x19}, {0xb0, 0x34}, {0xb0, 0x4f}, {0xb0, 0x6a}};
-static u32 data_020e93cc[10] = {0xd4002f, 0xd40042, 0xd4004d, 0xd4004f, 0xd4004e,
-                                0xd40050, 0xd40045, 0xd40046, 0xd40052, 0xd40055};
-static MenuFileButtonPosition data_020e8c30[5] = {{8, 0x85}, {8, 0x19}, {0x60, 0x19}, {0x60, 0x34}, {0x60, 0x4f}};
-static u32 data_020e94d0[17] = {0xd40044, 0xd40045, 0xd40046, 0xd40047, 0xd40048, 0xd40049,
-                                0xd4004a, 0xd4004b, 0xd4004c, 0xd4004d, 0xd4004e, 0xd4004f,
-                                0xd40050, 0xd40051, 0xd40052, 0xd40053, 0xd40054};
-static u8 data_020e84e8[1] = {0x12};
-static MenuFileButtonPosition data_020e9380[9] = {{8, 0x85},    {8, 0x19},    {0x60, 0x19}, {0x60, 0x34}, {0x60, 0x4f},
-                                                  {0x60, 0x6a}, {0xb0, 0x19}, {0xb0, 0x34}, {0xb0, 0x4f}};
-static u32 data_020e897c[4] = {0xd4002f, 0xd40065, 0xd40066, 0xd40067};
-static MenuFileButtonPosition data_020e8e60[6] = {{8, 0x85},    {8, 0x19},    {0x60, 0x19},
-                                                  {0x60, 0x34}, {0x60, 0x4f}, {0x60, 0x6a}};
-static MenuFileButtonPosition data_020e93f4[10] = {{8, 0x85},    {8, 0x19},    {0x60, 0x19}, {0x60, 0x34},
-                                                   {0x60, 0x4f}, {0x60, 0x6a}, {0xb0, 0x19}, {0xb0, 0x34},
-                                                   {0xb0, 0x4f}, {0xb0, 0x6a}};
-static MenuFileButtonPosition data_020e9474[11] = {{8, 0x85},    {8, 0x19},    {0x60, 0x19}, {0x60, 0x34},
-                                                   {0x60, 0x4f}, {0x60, 0x6a}, {0x60, 0x85}, {0xb0, 0x19},
-                                                   {0xb0, 0x34}, {0xb0, 0x4f}, {0xb0, 0x6a}};
-static u32 data_020e898c[4] = {0xd4002f, 0xd40030, 0xd40033, 0xd40038};
-static MenuFileButtonPosition data_020e899c[4] = {{8, 0x85}, {8, 0x19}, {0x60, 0x19}, {0x60, 0x34}};
-static u8 data_020e8568[7] = {4, 1, 0x14, 8, 2, 5, 6};
+static u32 gFilePage7ButtonTextIds[11] = {0xd4002f, 0xd40038, 0xd40001, 0xd40001, 0xd40001, 0xd40001,
+                                          0xd40001, 0xd40001, 0xd40001, 0xd40001, 0xd40001};
+static u32 gListFilterTextIds[9] = {0xd40039, 0xd4003a, 0xd4003b, 0xd4003c, 0xd4003d,
+                                    0xd4003e, 0xd4003f, 0xd40040, 0xd40041};
+static u8 gMenuIconSet15Positions[4] = {0x38, 0x5c, 0xc8, 0x5c};
+static u32 gFilePage9ButtonTextIds[4] = {0xd4002f, 0xd40062, 0xd40063, 0xd40064};
+static u8 gMenuIconSet7Kinds[8] = {4, 1, 9, 0x14, 8, 2, 5, 6};
+static u32 gFilePage6ButtonTextIds[9] = {0xd4002f, 0xd40043, 0xd40049, 0xd40047, 0xd4004a,
+                                         0xd40048, 0xd40054, 0xd4004b, 0xd40051};
+static MenuFileButtonPosition gFilePage1ButtonPositions[5] = {
+    {0xb0, 0x85}, {0xb0, 0x19}, {0xb0, 0x34}, {0xb0, 0x4f}, {0xb0, 0x6a}};
+static u32 gFilePage5ButtonTextIds[10] = {0xd4002f, 0xd40042, 0xd4004d, 0xd4004f, 0xd4004e,
+                                          0xd40050, 0xd40045, 0xd40046, 0xd40052, 0xd40055};
+static MenuFileButtonPosition gFilePage2ButtonPositions[5] = {
+    {8, 0x85}, {8, 0x19}, {0x60, 0x19}, {0x60, 0x34}, {0x60, 0x4f}};
+static u32 gTypeNameTextIds[17] = {0xd40044, 0xd40045, 0xd40046, 0xd40047, 0xd40048, 0xd40049,
+                                   0xd4004a, 0xd4004b, 0xd4004c, 0xd4004d, 0xd4004e, 0xd4004f,
+                                   0xd40050, 0xd40051, 0xd40052, 0xd40053, 0xd40054};
+static u8 gMenuIconSet19Kinds[1] = {0x12};
+static MenuFileButtonPosition gFilePage6ButtonPositions[9] = {{8, 0x85},    {8, 0x19},    {0x60, 0x19},
+                                                              {0x60, 0x34}, {0x60, 0x4f}, {0x60, 0x6a},
+                                                              {0xb0, 0x19}, {0xb0, 0x34}, {0xb0, 0x4f}};
+static u32 gFilePage10ButtonTextIds[4] = {0xd4002f, 0xd40065, 0xd40066, 0xd40067};
+static MenuFileButtonPosition gFilePage8ButtonPositions[6] = {{8, 0x85},    {8, 0x19},    {0x60, 0x19},
+                                                              {0x60, 0x34}, {0x60, 0x4f}, {0x60, 0x6a}};
+static MenuFileButtonPosition gFilePage5ButtonPositions[10] = {{8, 0x85},    {8, 0x19},    {0x60, 0x19}, {0x60, 0x34},
+                                                               {0x60, 0x4f}, {0x60, 0x6a}, {0xb0, 0x19}, {0xb0, 0x34},
+                                                               {0xb0, 0x4f}, {0xb0, 0x6a}};
+static MenuFileButtonPosition gFilePage3ButtonPositions[11] = {{8, 0x85},    {8, 0x19},    {0x60, 0x19}, {0x60, 0x34},
+                                                               {0x60, 0x4f}, {0x60, 0x6a}, {0x60, 0x85}, {0xb0, 0x19},
+                                                               {0xb0, 0x34}, {0xb0, 0x4f}, {0xb0, 0x6a}};
+static u32 gFilePage12ButtonTextIds[4] = {0xd4002f, 0xd40030, 0xd40033, 0xd40038};
+static MenuFileButtonPosition gFilePage4ButtonPositions[4] = {{8, 0x85}, {8, 0x19}, {0x60, 0x19}, {0x60, 0x34}};
+static u8 gMenuIconSet3Kinds[7] = {4, 1, 0x14, 8, 2, 5, 6};
 static u8 gMapStatIconIndices[29] = {0,    4,    0xf,  6, 6,    6,   0,    0xd, 0x13, 7,   1,   2, 3, 9, 0xc,
                                      0x12, 0x11, 0x11, 5, 0x10, 0xa, 0x14, 0xb, 0xb,  0xe, 0xd, 8, 0, 0};
-static u32 data_020e89ac[4] = {0xd4002f, 0xd4005f, 0xd40060, 0xd40061};
-static MenuFileButtonPosition data_020e8530[1] = {{0xb0, 0x85}};
-static MenuFileButtonPosition data_020e87bc[3] = {{8, 0x85}, {8, 0x19}, {0x60, 0x19}};
-static MenuFilePageLayout data_020ea5c4[17] = {
-    {0, 1, {0, 0, 0}, data_020e8530, data_020e853c},   {1, 5, {0, 0, 0}, data_020e8c1c, data_020e8bcc},
-    {2, 5, {0, 0, 0}, data_020e8c30, data_020e8bf4},   {3, 11, {0, 0, 0}, data_020e9474, data_020e941c},
-    {4, 4, {0, 0, 0}, data_020e899c, data_020e895c},   {5, 10, {0, 0, 0}, data_020e93f4, data_020e93cc},
-    {6, 9, {0, 0, 0}, data_020e9380, data_020e935c},   {7, 11, {0, 0, 0}, data_020e9474, data_020e9448},
-    {8, 6, {0, 0, 0}, data_020e8e60, data_020e8e30},   {9, 4, {0, 0, 0}, data_020e899c, data_020e896c},
-    {10, 4, {0, 0, 0}, data_020e899c, data_020e897c},  {11, 3, {0, 0, 0}, data_020e878c, data_020e8bcc},
-    {12, 4, {0, 0, 0}, data_020e8c30, data_020e898c},  {13, 11, {0, 0, 0}, data_020e9474, data_020e941c},
-    {14, 11, {0, 0, 0}, data_020e94a0, data_020e9448}, {15, 3, {0, 0, 0}, data_020e87bc, data_020e8e30},
-    {16, 3, {0, 0, 0}, data_020e87bc, data_020e89ac},
+static u32 gFilePage16ButtonTextIds[4] = {0xd4002f, 0xd4005f, 0xd40060, 0xd40061};
+static MenuFileButtonPosition gFilePage0ButtonPositions[1] = {{0xb0, 0x85}};
+static MenuFileButtonPosition gFilePage15ButtonPositions[3] = {{8, 0x85}, {8, 0x19}, {0x60, 0x19}};
+static MenuFilePageLayout gFilePageLayouts[17] = {
+    {0, 1, {0, 0, 0}, gFilePage0ButtonPositions, gFilePage0ButtonTextIds},
+    {1, 5, {0, 0, 0}, gFilePage1ButtonPositions, gFilePage1ButtonTextIds},
+    {2, 5, {0, 0, 0}, gFilePage2ButtonPositions, gFilePage2ButtonTextIds},
+    {3, 11, {0, 0, 0}, gFilePage3ButtonPositions, gFilePage3ButtonTextIds},
+    {4, 4, {0, 0, 0}, gFilePage4ButtonPositions, gFilePage4ButtonTextIds},
+    {5, 10, {0, 0, 0}, gFilePage5ButtonPositions, gFilePage5ButtonTextIds},
+    {6, 9, {0, 0, 0}, gFilePage6ButtonPositions, gFilePage6ButtonTextIds},
+    {7, 11, {0, 0, 0}, gFilePage3ButtonPositions, gFilePage7ButtonTextIds},
+    {8, 6, {0, 0, 0}, gFilePage8ButtonPositions, gFilePage8ButtonTextIds},
+    {9, 4, {0, 0, 0}, gFilePage4ButtonPositions, gFilePage9ButtonTextIds},
+    {10, 4, {0, 0, 0}, gFilePage4ButtonPositions, gFilePage10ButtonTextIds},
+    {11, 3, {0, 0, 0}, gFilePage11ButtonPositions, gFilePage1ButtonTextIds},
+    {12, 4, {0, 0, 0}, gFilePage2ButtonPositions, gFilePage12ButtonTextIds},
+    {13, 11, {0, 0, 0}, gFilePage3ButtonPositions, gFilePage3ButtonTextIds},
+    {14, 11, {0, 0, 0}, gFilePage14ButtonPositions, gFilePage7ButtonTextIds},
+    {15, 3, {0, 0, 0}, gFilePage15ButtonPositions, gFilePage8ButtonTextIds},
+    {16, 3, {0, 0, 0}, gFilePage15ButtonPositions, gFilePage16ButtonTextIds},
 };
-static u8 data_020e84d8[1] = {6};
-static u8 data_020e84ec[1] = {0x20};
+static u8 gMenuIconSet9Kinds[1] = {6};
+static u8 gMenuIconSet29Kinds[1] = {0x20};
 static Unk0208eb20B data_020ea804[33] = {
     {0, 0, 0, 1},
-    {data_020e8660, data_020e8560, 6, 1},
-    {data_020e883c, data_020e8578, 7, 1},
-    {data_020e883c, data_020e8568, 7, 1},
-    {data_020e88ec, data_020e85a0, 8, 1},
-    {data_020e883c, data_020e8570, 7, 1},
-    {data_020e88ec, data_020e8588, 8, 1},
-    {data_020e88ec, data_020e85a8, 8, 1},
-    {data_020e8a50, data_020e85dc, 9, 1},
-    {data_020e851c, data_020e84d8, 1, 1},
-    {data_020e8544, data_020e8508, 2, 1},
+    {gMenuIconSet1Positions, gMenuIconSet1Kinds, 6, 1},
+    {gMenuIconSet2Positions, gMenuIconSet2Kinds, 7, 1},
+    {gMenuIconSet2Positions, gMenuIconSet3Kinds, 7, 1},
+    {gMenuIconSet4Positions, gMenuIconSet4Kinds, 8, 1},
+    {gMenuIconSet2Positions, gMenuIconSet5Kinds, 7, 1},
+    {gMenuIconSet4Positions, gMenuIconSet6Kinds, 8, 1},
+    {gMenuIconSet4Positions, gMenuIconSet7Kinds, 8, 1},
+    {gMenuIconSet8Positions, gMenuIconSet8Kinds, 9, 1},
+    {gMenuIconSet9Positions, gMenuIconSet9Kinds, 1, 1},
+    {gMenuIconSet10Positions, gMenuIconSet10Kinds, 2, 1},
     {0, 0, 0, 1},
-    {data_020e84f4, data_020e84e4, 1, 1},
-    {data_020e8504, data_020e84f0, 1, 1},
+    {gMenuIconSet12Positions, gMenuIconSet12Kinds, 1, 1},
+    {gMenuIconSet13Positions, gMenuIconSet13Kinds, 1, 1},
     {0, 0, 0, 1},
-    {data_020e8534, data_020e8518, 2, 1},
-    {data_020e8558, data_020e8524, 3, 2},
-    {data_020e8558, data_020e852c, 3, 2},
-    {data_020e8504, data_020e84dc, 1, 2},
-    {data_020e8514, data_020e84e8, 1, 2},
-    {data_020e850c, data_020e84e0, 1, 2},
-    {data_020e8544, data_020e84f8, 2, 1},
+    {gMenuIconSet15Positions, gMenuIconSet15Kinds, 2, 1},
+    {gMenuIconSet16Positions, gMenuIconSet16Kinds, 3, 2},
+    {gMenuIconSet16Positions, gMenuIconSet17Kinds, 3, 2},
+    {gMenuIconSet13Positions, gMenuIconSet18Kinds, 1, 2},
+    {gMenuIconSet19Positions, gMenuIconSet19Kinds, 1, 2},
+    {gMenuIconSet20Positions, gMenuIconSet20Kinds, 1, 2},
+    {gMenuIconSet10Positions, gMenuIconSet21Kinds, 2, 1},
     {0, 0, 0, 1},
     {0, 0, 0, 1},
-    {data_020e8544, data_020e8520, 2, 1},
-    {data_020e8544, data_020e84fc, 2, 1},
-    {data_020e854c, data_020e8518, 2, 0},
-    {data_020e854c, data_020e8500, 2, 0},
-    {data_020e8538, data_020e8518, 2, 0},
-    {data_020e851c, data_020e84ec, 1, 1},
-    {data_020e8544, data_020e8510, 2, 1},
-    {data_020e8550, data_020e8528, 3, 1},
-    {data_020e85c8, data_020e8540, 4, 1},
+    {gMenuIconSet10Positions, gMenuIconSet24Kinds, 2, 1},
+    {gMenuIconSet10Positions, gMenuIconSet25Kinds, 2, 1},
+    {gMenuIconSet26Positions, gMenuIconSet15Kinds, 2, 0},
+    {gMenuIconSet26Positions, gMenuIconSet27Kinds, 2, 0},
+    {gMenuIconSet28Positions, gMenuIconSet15Kinds, 2, 0},
+    {gMenuIconSet9Positions, gMenuIconSet29Kinds, 1, 1},
+    {gMenuIconSet10Positions, gMenuIconSet30Kinds, 2, 1},
+    {gMenuIconSet31Positions, gMenuIconSet31Kinds, 3, 1},
+    {gMenuIconSet32Positions, gMenuIconSet32Kinds, 4, 1},
 };
 
 struct MiniMapIcon {
@@ -1245,8 +1257,8 @@ void func_0208eb20(UnkStruct_0208eebc *group, s32 townStatIndex) {
     u8 targetY;
     __clear(townKinds, 3);
     for (i = 0; i < 4; i++) {
-        if (townStatIndex != data_020e85c0[i * 2]) {
-            townKinds[townCount++] = *(data_020e85c0 + i * 2 + 1);
+        if (townStatIndex != gTownMenuIconPairs[i * 2]) {
+            townKinds[townCount++] = *(gTownMenuIconPairs + i * 2 + 1);
         }
     }
 
@@ -7064,7 +7076,8 @@ void MenuPokemon::PrintProfile() {
     if (IsZukanEntryCaptured(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mSpeciesNo) == 1 &&
         mUnk_0014.mDetailsHidden == 0) {
         Unk0208339cA k1 = (Unk0208339cA) mSpecies;
-        t = GetKindText(gMessageTextMgr, 22, data_020e94d0[gPokemonDataTable->mEntries[(s32) k1].mRecord->mTypeIndex]);
+        t = GetKindText(gMessageTextMgr, 22,
+                        gTypeNameTextIds[gPokemonDataTable->mEntries[(s32) k1].mRecord->mTypeIndex]);
         PrintText(&mTextPrinter, t);
     } else {
         t = GetKindText(gMessageTextMgr, 22, 0xd40070);
@@ -7098,8 +7111,8 @@ void MenuPokemon::PrintProfile() {
     if (IsZukanEntryCaptured(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mSpeciesNo) == 1 &&
         mUnk_0014.mDetailsHidden == 0) {
         Unk0208339cB k2 = (Unk0208339cB) mSpecies;
-        AppendMenuMessageAt(0, b,
-                            data_020e9560[gPokemonDataTable->mEntries[(s32) k2].mRecord->mCaptureParams->mLineType], 1);
+        AppendMenuMessageAt(
+            0, b, gLineTypeTextIds[gPokemonDataTable->mEntries[(s32) k2].mRecord->mCaptureParams->mLineType], 1);
         PrintText(&mTextPrinter, b);
     } else {
         t = GetKindText(gMessageTextMgr, 22, 0xd40070);
@@ -7726,8 +7739,8 @@ void MenuPokemonTap::PrintProfile() {
     if (IsZukanEntryCaptured(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mSpeciesNo) == 1 &&
         mUnk_0014.mDetailsHidden == 0) {
         k = (Unk02081964B) mSpecies;
-        PrintText(&mTextPrinter,
-                  GetKindText(gMessageTextMgr, 22, data_020e94d0[gPokemonDataTable->mEntries[k].mRecord->mTypeIndex]));
+        PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 22,
+                                             gTypeNameTextIds[gPokemonDataTable->mEntries[k].mRecord->mTypeIndex]));
     } else {
         PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 22, 0xd40070));
     }
@@ -7758,7 +7771,8 @@ void MenuPokemonTap::PrintProfile() {
     if (IsZukanEntryCaptured(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mSpeciesNo) == 1 &&
         mUnk_0014.mDetailsHidden == 0) {
         k = (Unk02081964B) mSpecies;
-        AppendMenuMessageAt(0, r, data_020e9560[gPokemonDataTable->mEntries[k].mRecord->mCaptureParams->mLineType], 1);
+        AppendMenuMessageAt(0, r, gLineTypeTextIds[gPokemonDataTable->mEntries[k].mRecord->mCaptureParams->mLineType],
+                            1);
         PrintText(&mTextPrinter, r);
     } else {
         PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 22, 0xd40070));
@@ -8137,7 +8151,7 @@ void MenuPokemonNewEntry::PrintProfile() {
     mTextPrinter.mPenX = 75;
     Unk0207f60cA l = (Unk0207f60cA) mUnk_0014.mSpecies;
     PrintText(&mTextPrinter,
-              GetKindText(gMessageTextMgr, 22, data_020e94d0[gPokemonDataTable->mEntries[l].mRecord->mTypeIndex]));
+              GetKindText(gMessageTextMgr, 22, gTypeNameTextIds[gPokemonDataTable->mEntries[l].mRecord->mTypeIndex]));
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     QueueCallThreeArgs(gCallQueue, 112, (s32) mTextPrinter.mPixels, 0x13a0, mTextPrinter.mPixelsSize);
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
@@ -8156,7 +8170,7 @@ void MenuPokemonNewEntry::PrintProfile() {
     ClearTextBuffer(&mTextPrinter);
     PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 22, 0xd40076));
     Unk0207f60cA n = (Unk0207f60cA) mUnk_0014.mSpecies;
-    AppendMenuMessageAt(0, r, data_020e9560[gPokemonDataTable->mEntries[n].mRecord->mCaptureParams->mLineType], 1);
+    AppendMenuMessageAt(0, r, gLineTypeTextIds[gPokemonDataTable->mEntries[n].mRecord->mCaptureParams->mLineType], 1);
     mTextPrinter.mPenX = 75;
     PrintText(&mTextPrinter, r);
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
@@ -8534,7 +8548,7 @@ void MenuYakumono::SetupWazaIcons() {
     u8 y;
     ClearDataFile(&u);
     InitFile(&f);
-    v = data_020de488;
+    v = gEmptyWazaKinds;
     __clear(w, 4);
     i = 0;
     for (; i < 4; i++) {
@@ -8834,7 +8848,7 @@ s32 MenuFile::IsMenuCloseDone() {
 }
 
 s32 MenuFile::GetMenuPick(s32 a, s32 b) {
-    MenuFilePageLayout *p = &data_020ea5c4[mPage];
+    MenuFilePageLayout *p = &gFilePageLayouts[mPage];
     s32 i;
     if (p != 0) {
         for (i = 0; i < p->mButtonCount; i++) {
@@ -9144,7 +9158,7 @@ void MenuFile::StartPageSlideIn() {
     s32 e;
     s32 f;
     if (IsMainScreenFadeDone(this) != 0 && IsSubScreenFadeDone(this) != 0) {
-        p = &data_020ea5c4[mNextPage];
+        p = &gFilePageLayouts[mNextPage];
         if (p != 0) {
             d = 0;
             c = 0;
@@ -9192,7 +9206,7 @@ void MenuFile::StartPageSlideIn() {
 void MenuFile::WaitPageSlideIn() {
     MenuFilePageLayout *p;
     s32 i;
-    p = &data_020ea5c4[mNextPage];
+    p = &gFilePageLayouts[mNextPage];
     if (p != 0) {
         for (i = 0; i < p->mButtonCount; i++) {
             if (mPageButtons[i]->mUnk_04.mUnk_7c == 0 && mPageButtons[i]->mUnk_04.mUnk_7b == 0 &&
@@ -9983,7 +9997,7 @@ void MenuFile::GatherPageButtons() {
     s16 b;
     s16 x;
     s16 y;
-    e = &data_020ea5c4[mPage];
+    e = &gFilePageLayouts[mPage];
     if (e != 0) {
         a = GetObjX(&mPageButtons[1]->mUnk_04);
         b = GetObjY(&mPageButtons[1]->mUnk_04);
@@ -10014,7 +10028,7 @@ void MenuFile::GatherPageButtons() {
 void MenuFile::SetupNextPage() {
     MenuFilePageLayout *e;
     s32 i;
-    e = &data_020ea5c4[mNextPage];
+    e = &gFilePageLayouts[mNextPage];
     if (e != 0) {
         for (i = 0; i < 16; i++) {
             SetZukanIconPriority(mPageButtons[i], 1);
@@ -10069,7 +10083,7 @@ void MenuFile::SetupNextPage() {
 void MenuFile::WaitNextPageSlide() {
     MenuFilePageLayout *e;
     s32 i;
-    e = &data_020ea5c4[mNextPage];
+    e = &gFilePageLayouts[mNextPage];
     if (e != 0) {
         for (i = 0; i < e->mButtonCount; i++) {
             if (mPageButtons[i]->mUnk_04.mUnk_7c == 0 && mPageButtons[i]->mUnk_04.mUnk_7b == 0 &&
@@ -10113,7 +10127,7 @@ void MenuFile::StartPageButtonsReturn() {
     s32 i;
     u8 d;
     s32 y;
-    e = &data_020ea5c4[mPage];
+    e = &gFilePageLayouts[mPage];
     if (e != 0) {
         for (i = 0; i < e->mButtonCount; i++) {
             if (i < 1) {
@@ -10147,7 +10161,7 @@ void MenuFile::StartPageButtonsReturn() {
 void MenuFile::WaitPageButtonsReturn() {
     MenuFilePageLayout *e;
     s32 i;
-    e = &data_020ea5c4[mPage];
+    e = &gFilePageLayouts[mPage];
     if (e != 0) {
         for (i = 0; i < e->mButtonCount; i++) {
             if (mPageButtons[i]->mUnk_04.mUnk_7c == 0 && mPageButtons[i]->mUnk_04.mUnk_7b == 0 &&
@@ -10184,9 +10198,9 @@ void MenuFile::SlidePageButtonsSideways() {
     s32 t;
     s16 x;
     s16 y;
-    n = data_020ea5c4[mPage].mButtonCount;
+    n = gFilePageLayouts[mPage].mButtonCount;
     if (mPage == 1 || mPage == 11) {
-        l = data_020ea5c4[mNextPage].mButtonPositions[1].mX;
+        l = gFilePageLayouts[mNextPage].mButtonPositions[1].mX;
         for (i = 0; i < n; i++) {
             if (mPageButtons[i]->mUnk_04.mUnk_7c == 0 && mPageButtons[i]->mUnk_04.mUnk_7b == 0) {
                 t = GetObjX(&mPageButtons[i]->mUnk_04);
@@ -10226,7 +10240,7 @@ void MenuFile::SlidePageButtonsSideways() {
 void MenuFile::StartPageSlideOut() {
     MenuFilePageLayout *e;
     s32 i;
-    e = &data_020ea5c4[mPage];
+    e = &gFilePageLayouts[mPage];
     if (e != 0) {
         for (i = 0; i < e->mButtonCount; i++) {
             if (i < 0) {
@@ -10249,7 +10263,7 @@ static inline void SetFileShadowOffset(TouchShadowObj *shadow, s16 offset) {
 
 void MenuFile::WaitPageSlideOut() {
     MenuFilePageLayout *e;
-    e = &data_020ea5c4[mPage];
+    e = &gFilePageLayouts[mPage];
     if (e != 0) {
         if (mPageButtons[1]->mUnk_04.mUnk_7c == 0 && mPageButtons[1]->mUnk_04.mUnk_7b == 0 &&
             mPageButtons[0]->mUnk_04.mUnk_7c == 0 && mPageButtons[0]->mUnk_04.mUnk_7b == 0) {
@@ -10265,7 +10279,7 @@ void MenuFile::WaitPageSlideOut() {
 void MenuFile::PrintPageLabels(s32 page) {
     MenuFilePageLayout *e;
     s32 i;
-    e = &data_020ea5c4[page];
+    e = &gFilePageLayouts[page];
     if (e != 0) {
         for (i = 0; i < e->mButtonCount; i++) {
             PrintPageLabel(page, i);
@@ -10294,7 +10308,7 @@ void MenuFile::PrintPageLabel(s32 page, s32 button) {
                 i = button + 9;
             }
         }
-        e = &data_020ea5c4[page];
+        e = &gFilePageLayouts[page];
         if (i < 11) {
             SetTextBuffer(&mTextPrinter, 8, 2, mLabelTextPixels);
         } else {
@@ -10353,13 +10367,13 @@ void MenuFile::AttachPageIcons(s32 a) {
     switch (a) {
         case 7:
             for (i = 1; i < 10; i++) {
-                SetObjAnim(mPageIconObjs[i], data_020e8600[i]);
+                SetObjAnim(mPageIconObjs[i], gFilePageIconAnims[i]);
                 func_0208e448(&mPageButtons[i + 1]->mUnk_04, mPageIconObjs[i], 24, 8);
             }
             break;
         case 14:
             for (i = 1; i < 10; i++) {
-                SetObjAnim(mPageIconObjs[i], data_020e8600[i]);
+                SetObjAnim(mPageIconObjs[i], gFilePageIconAnims[i]);
                 func_0208e448(&mPageButtons[i + 1]->mUnk_04, mPageIconObjs[i], 24, 8);
             }
             break;
@@ -10519,14 +10533,14 @@ void MenuFile::PrintFileTitle() {
         case 2:
         case 13:
             AppendMenuMessageAt(AppendMenuMessageAt(AppendMenuMessageAt(0, r, 0xd40033, 0), r, 0xd40071, 0), r,
-                                data_020e9338[mListFilter - 1], 1);
+                                gListFilterTextIds[mListFilter - 1], 1);
             break;
         case 3:
             AppendMenuMessageAt(AppendMenuMessageAt(AppendMenuMessageAt(0, r, 0xd40034, 0), r, 0xd40071, 0), r,
-                                data_020e94d0[mListFilter - 10], 1);
+                                gTypeNameTextIds[mListFilter - 10], 1);
             break;
         case 6:
-            AppendMenuMessageAt(0, r, data_020e9560[mListFilter - 10], 1);
+            AppendMenuMessageAt(0, r, gLineTypeTextIds[mListFilter - 10], 1);
             break;
         case 7:
         case 15:
@@ -11589,13 +11603,13 @@ void MenuFile::PrintFilePokemonDetail(s32 a) {
             u8 q = v.mSecondTypeIndex;
             u8 o = v.mTypeIndex;
             if (o == q) {
-                AppendMenuMessageAt(0, r, data_020e94d0[o], 1);
+                AppendMenuMessageAt(0, r, gTypeNameTextIds[o], 1);
                 PrintText(&mTextPrinter, r);
             } else {
                 mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
-                x = AppendMenuMessageAt(0, r, data_020e94d0[o], 0);
+                x = AppendMenuMessageAt(0, r, gTypeNameTextIds[o], 0);
                 x = AppendMenuMessageAt(x, r, 0xd40072, 0);
-                AppendMenuMessageAt(x, r, data_020e94d0[q], 1);
+                AppendMenuMessageAt(x, r, gTypeNameTextIds[q], 1);
                 PrintText(&mTextPrinter, r);
                 mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
             }
@@ -11629,7 +11643,7 @@ void MenuFile::PrintFilePokemonDetail(s32 a) {
             PrintText(&mTextPrinter, p);
         } else {
             p = GetKindText(gMessageTextMgr, 22,
-                            data_020e94d0[gPokemonDataTable->mEntries[v.mSpecies].mRecord->mTypeIndex]);
+                            gTypeNameTextIds[gPokemonDataTable->mEntries[v.mSpecies].mRecord->mTypeIndex]);
             PrintText(&mTextPrinter, p);
         }
         DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
@@ -11657,7 +11671,7 @@ void MenuFile::PrintFilePokemonDetail(s32 a) {
             AppendMenuMessageAt(0, r, 0xd40070, 1);
         } else if (v.mSpecies != 0) {
             AppendMenuMessageAt(
-                0, r, data_020e9560[gPokemonDataTable->mEntries[v.mSpecies].mRecord->mCaptureParams->mLineType], 1);
+                0, r, gLineTypeTextIds[gPokemonDataTable->mEntries[v.mSpecies].mRecord->mCaptureParams->mLineType], 1);
         } else {
             AppendTextAt(0, r, data_020e8548, 1);
         }
@@ -12467,7 +12481,7 @@ MenuCapture::MenuCapture(const Unk020737c8D &a)
     SetBgScreenMap(&mCapture2Bg, &mCapture2ScreenMap);
     InitBg(&mCapture2Bg, 6, 0x1c00, 0x40, 0x400);
     SetupBg(&mCapture2Bg, mCapture2BgDesc, 6, 0, 0);
-    OpenCompressibleFile(&d, data_020e8580[0]);
+    OpenCompressibleFile(&d, gColorPaletteFileNames[0]);
     mColorPaletteFile = AllocBlock(GetCaptureWinBufferSize(&d, 1));
     if (a.mCaptureSpeciesNo != 0) {
         ShowCapturePokemon(this, a.mCaptureCharacterId, a.mCaptureSpeciesNo, 0);
@@ -13084,7 +13098,7 @@ void LoadCaptureBgPalette(MenuCapture *owner, s32 lineType) {
     CompressibleFile file;
     ClearDataFile(&data);
     InitFile(&file);
-    OpenCompressibleFile(&file, data_020e9514[lineType]);
+    OpenCompressibleFile(&file, gCapture3PaletteFileNames[lineType]);
     if (menu->mCapture3PaletteFile == 0) {
         menu->mCapture3PaletteFile = AllocBlock(GetCaptureBufferSize(&file, 1));
     }
@@ -13101,16 +13115,16 @@ void LoadCaptureColorPalette(MenuCapture *owner, s32 lineType) {
     MenuCapture *menu = owner;
     DataFile data;
     CompressibleFile file;
-    if (data_020e93a4[lineType].mPaletteIndex != -1) {
+    if (gCaptureColors[lineType].mPaletteIndex != -1) {
         ClearDataFile(&data);
         InitFile(&file);
-        OpenCompressibleFile(&file, data_020e8580[data_020e93a4[lineType].mFileIndex]);
+        OpenCompressibleFile(&file, gColorPaletteFileNames[gCaptureColors[lineType].mFileIndex]);
         ReadFileData(&file, menu->mColorPaletteFile, 0);
         DC_FlushRange(menu->mColorPaletteFile, GetFileDataSize(&file));
         LoadDataFileData(&data, menu->mColorPaletteFile, GetFileDataSize(&file));
         menu->mColorPalettes = (u8 **) GetDataFileEntry(&data, 0);
         QueueBgPaletteWrapper(&menu->mCapture2Bg, 6,
-                              *menu->mColorPalettes + (data_020e93a4[lineType].mPaletteIndex << 5), 64);
+                              *menu->mColorPalettes + (gCaptureColors[lineType].mPaletteIndex << 5), 64);
         if (IsCaptureFileOpen(&file)) {
             FS_CloseFile(&file);
         }
@@ -14125,7 +14139,7 @@ void PrintClearCheckerValue(MenuClearChecker *menu, int row, signed char lineInd
         }
     }
     value = 0;
-    statId = data_020ea6d4[lineIndex].mStatId;
+    statId = gClearCheckerRows[lineIndex].mStatId;
     if (statId != 0) {
         u32 statGroup = statId & 0x0f000000;
         switch (statGroup) {
@@ -14162,7 +14176,7 @@ void PrintClearCheckerValue(MenuClearChecker *menu, int row, signed char lineInd
                 break;
         }
     }
-    valueMax = data_020ea6d4[lineIndex].mValueMax;
+    valueMax = gClearCheckerRows[lineIndex].mValueMax;
     if (value > valueMax) {
         value = valueMax;
     }
@@ -14175,7 +14189,7 @@ void PrintClearCheckerValue(MenuClearChecker *menu, int row, signed char lineInd
     menu->mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextStart(&menu->mTextPrinter, 0, 0);
     ClearTextBuffer(&menu->mTextPrinter);
-    PrintTextCentered(&menu->mTextPrinter, GetKindText(gMessageTextMgr, 19, data_020ea6d4[lineIndex].mTitleTextId));
+    PrintTextCentered(&menu->mTextPrinter, GetKindText(gMessageTextMgr, 19, gClearCheckerRows[lineIndex].mTitleTextId));
     DC_FlushRange(menu->mTextPrinter.mPixels, menu->mTextPrinter.mPixelsSize);
     QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) menu->mTextPrinter.mPixels,
                       titleOffset + menu->mRowObjs[0]->mCursorObj.mCharsVram->mBlock->mStart,
@@ -14189,7 +14203,8 @@ void PrintClearCheckerValue(MenuClearChecker *menu, int row, signed char lineInd
     menu->mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextStart(&menu->mTextPrinter, 0, 0);
     ClearTextBuffer(&menu->mTextPrinter);
-    PrintTextRightAligned(&menu->mTextPrinter, GetKindText(gMessageTextMgr, 19, data_020ea6d4[lineIndex].mValueTextId));
+    PrintTextRightAligned(&menu->mTextPrinter,
+                          GetKindText(gMessageTextMgr, 19, gClearCheckerRows[lineIndex].mValueTextId));
     DC_FlushRange(menu->mTextPrinter.mPixels, menu->mTextPrinter.mPixelsSize);
     QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) menu->mTextPrinter.mPixels,
                       valueOffset + menu->mRowObjs[0]->mCursorObj.mCharsVram->mBlock->mStart,

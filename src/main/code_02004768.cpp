@@ -78,7 +78,7 @@ void UpdateCharacterTintAndEffects(Character *character) {
     if ((flags & 8) != 0) {
         character->mConditionFrames++;
         character->mTintColor = 0x5014;
-        frame = data_020f1880;
+        frame = gConditionTintPhase;
         if (frame > 30) {
             elapsed = frame - 30;
             if (elapsed <= 60) {

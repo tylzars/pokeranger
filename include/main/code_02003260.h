@@ -620,7 +620,7 @@ struct YakumonoMessage {
 class MapMgr;
 
 extern CharacterMgr *gCharacterMgr;
-extern u16 data_020f1880;
+extern u16 gConditionTintPhase;
 extern MapMgr *gMapMgr;
 extern MissionState *gMissionState;
 extern u8 data_020e4554[];
@@ -629,7 +629,7 @@ extern u8 data_020e4768[];
 extern u8 data_020e4780[];
 extern u8 data_020e47a8[];
 extern u8 data_020e48a8[];
-extern const OutlineColorPulse data_020dc6ac[5];
+extern const OutlineColorPulse gOutlinePulseColors[5];
 
 s32 FindNearbyYakumono(CharacterMgr *mgr, u32 characterId, Vec3 *center, s32 radius);
 s32 FindYakumono(CharacterMgr *mgr, u32 characterId);

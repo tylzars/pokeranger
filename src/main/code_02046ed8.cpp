@@ -11,7 +11,7 @@
 
 #pragma thumb on
 
-static const Vec4 data_020dd980 = {-0xc00, 0xc00, 0x1000, -0x1000};
+static const Vec4 gTouchLineOrthoBounds = {-0xc00, 0xc00, 0x1000, -0x1000};
 
 TouchLine::TouchLine() : mHidden(0), mDragging(0), mHoldAfterDrag(0), mDragLocked(0), mHoldTimer(16), mDotPhase(0) {
     LoadEffectBaseFile(&mTopBillboard, "fieldline/top.dat");
@@ -30,7 +30,7 @@ TouchLine::TouchLine() : mHidden(0), mDragging(0), mHoldAfterDrag(0), mDragLocke
     mEndPos = zero;
     Vec3 *end = &mEndPos;
     mStartPos = *end;
-    Vec4 values = data_020dd980;
+    Vec4 values = gTouchLineOrthoBounds;
     mCamera.mProjectionMode = 2;
     mCamera.mAspectOrTop = values.x;
     mCamera.mBottom = values.y;

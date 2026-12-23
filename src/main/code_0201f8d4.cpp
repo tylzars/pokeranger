@@ -251,7 +251,7 @@ s32 gMainVisiblePlanes;
 u8 gIrisPlayerIndex;
 static s16 gMapVolumeLimit = 0x7f;
 const s32 gFadeModeFrameCounts[5] = {1, 60, 60, 30, 30};
-u8 data_020f1908;
+u8 gStreamSoundVolumeFollowsFade;
 u8 gWazaVolumeFollowsFade;
 static s16 gVolumeLimit = 0x7f;
 static const u32 gFadeWipeTexels[16] = {
@@ -315,7 +315,7 @@ void ApplyFadeVolume(void *fade) {
             SetWazaVolume(gWazaSound, volume);
         }
     }
-    if (data_020f1908 != 0) {
+    if (gStreamSoundVolumeFollowsFade != 0) {
         if (volume != gStreamSound->mVolume) {
             SetStreamVolume(gStreamSound, volume);
         }

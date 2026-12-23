@@ -390,9 +390,9 @@ _ZThn52_N9ModeFieldD1Ev kind:function(thumb,size=0x1c) addr:0x0210c4c4 weak
 gBlackColor kind:data(any) addr:0x0210c4e0 local
 gEncountWipeNames kind:data(any) addr:0x0210c4e4 local
 @14794 kind:data(any) addr:0x0210c4f0 local
-data_ov002_0210c520 kind:data(any) addr:0x0210c520 local
-data_ov002_0210c524 kind:data(any) addr:0x0210c524 local
-data_ov002_0210c528 kind:data(any) addr:0x0210c528 local
+gPokemonChangePauseFrameCount kind:data(any) addr:0x0210c520 local
+gMenuPauseFrameCount kind:data(any) addr:0x0210c524 local
+gMenuPauseDelayFrameCount kind:data(any) addr:0x0210c528 local
 _ZTS9ModeField kind:data(any) addr:0x0210c52c weak
 _ZTIN9ModeField15TPTargetHpgaugeE kind:data(any) addr:0x0210c538 weak
 _ZTI13ModeFieldInit kind:data(any) addr:0x0210c544 weak
@@ -418,4 +418,4 @@ data_ov002_0210c8b4 kind:data(any) addr:0x0210c8b4
 _ZZN11FieldPlayer19ClearNextRecordNameEvEs kind:data(any) addr:0x0210ca94 weak
 gFieldSaveFrames kind:bss addr:0x0210caa0 local
 gHelpMessageIndex kind:bss addr:0x0210caa4 local
-data_ov002_0210caa8 kind:bss addr:0x0210caa8 local
+gPokemonChangePauseDelayFrameCount kind:bss addr:0x0210caa8 local

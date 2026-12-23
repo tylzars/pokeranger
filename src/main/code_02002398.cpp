@@ -44,12 +44,12 @@ void UpdateOutlinePalettes(CharacterMgr *mgr) {
     mgr->mOutlineOffset = 0x600;
     for (i = 0; i < 5; i++) {
         if (mgr->mOutlineFades[i].mFadeTimer == 0) {
-            if (data_020dc6ac[i].mFirstColor == mgr->mOutlineFades[i].mEndColor) {
-                StartColorFade(&mgr->mOutlineFades[i], data_020dc6ac[i].mSecondColor, 30,
-                               data_020dc6ac[i].mFadeFrameCount);
+            if (gOutlinePulseColors[i].mFirstColor == mgr->mOutlineFades[i].mEndColor) {
+                StartColorFade(&mgr->mOutlineFades[i], gOutlinePulseColors[i].mSecondColor, 30,
+                               gOutlinePulseColors[i].mFadeFrameCount);
             } else {
-                StartColorFade(&mgr->mOutlineFades[i], data_020dc6ac[i].mFirstColor, 30,
-                               data_020dc6ac[i].mFadeFrameCount);
+                StartColorFade(&mgr->mOutlineFades[i], gOutlinePulseColors[i].mFirstColor, 30,
+                               gOutlinePulseColors[i].mFadeFrameCount);
             }
         }
     }

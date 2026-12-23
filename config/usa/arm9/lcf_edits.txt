@@ -893,7 +893,7 @@ alias StopEffectByIdOwner _Z19StopEffectByIdOwnerP9EffectMgrsP9Character 0
 alias StopAllEffectsByOwner _Z21StopAllEffectsByOwnerP9EffectMgrP9Character 0
 alias AddLineLoopAtCrossing _Z21AddLineLoopAtCrossingP11CaptureLine 0
 alias func_0202d20c _ZN7PokemonC1EP18PokemonSpawnParamsP3Map 0
-alias func_0200568c _ZN9CharacterD2Ev 0
+alias DestructCharacter _ZN9CharacterD2Ev 0
 alias SetFacing _ZN7Pokemon9SetFacingEi 0
 alias SetAnimation _ZN7Pokemon12SetAnimationEi 0
 alias SetEffectca _ZN7Pokemon11SetEffectcaEi 0
@@ -5604,7 +5604,7 @@ alias UpdateFieldPlayer _Z17UpdateFieldPlayerP11FieldPlayer 0
 alias _Z13func_020d35acPKcz func_020d35ac 0
 alias FormatToWriter _Z14FormatToWriterPFiPvPhiES_S0_S0_ 0
 alias ExitBySwi _Z9ExitBySwiv 0
-alias _Z13func_0200568cP9Character _ZN9CharacterD2Ev 0
+alias _Z17DestructCharacterP9Character _ZN9CharacterD2Ev 0
 alias _Z13func_020058f0P9Characteri _ZN9CharacterC2EP3Map 0
 alias _ZN4Item12GetSpeciesNoEii _ZN9Character12GetSpeciesNoEv 0
 alias func_020b0264 _ZN4ItemD0Ev 0

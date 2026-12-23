@@ -17,10 +17,10 @@
 #include "main/code_02007818.h"
 #include "main/code_020346f0.h"
 
-u16 data_020f1880;
+u16 gConditionTintPhase;
 CharacterMgr *gCharacterMgr;
 
-const OutlineColorPulse data_020dc6ac[5] = {
+const OutlineColorPulse gOutlinePulseColors[5] = {
     {0x7fff, 0x001f, 60}, {0x7fff, 0x7fe0, 60}, {0x7fff, 0x027f, 30}, {0x7fff, 0x03e0, 60}, {0x280a, 0x7fff, 30},
 };
 
@@ -109,7 +109,7 @@ Character *DeleteCharacterClear(Character *character) {
     *(const void **) &(Billboard &) *character = data_020e4768;
     *(const void **) &(CollCommon &) *character = data_020e4780;
     *(const void **) &(TPTarget &) *character = data_020e47a8;
-    func_0200568c(character);
+    DestructCharacter(character);
     return character;
 }
 
@@ -157,7 +157,7 @@ CharacterMgr::CharacterMgr(u32 b) : mCharacterCount(b), mUsedHead(0), mFreeHead(
         }
     }
     for (k = 0; k < 5; k++) {
-        SetColorFadeValue(&mOutlineFades[k], data_020dc6ac[k].mFirstColor, 31);
+        SetColorFadeValue(&mOutlineFades[k], gOutlinePulseColors[k].mFirstColor, 31);
     }
 }
 
@@ -233,9 +233,9 @@ void UpdateCharacters(CharacterMgr *mgr, MapCamera *views, s32 viewCount) {
     s32 i;
     BOOL near;
 
-    data_020f1880++;
-    if (data_020f1880 > 0x9b) {
-        data_020f1880 = 0;
+    gConditionTintPhase++;
+    if (gConditionTintPhase > 0x9b) {
+        gConditionTintPhase = 0;
     }
     UpdateOutlinePalettes(mgr);
     updated = mgr->mUsedHead;

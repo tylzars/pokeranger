@@ -72,7 +72,7 @@ Character *DestructCharacterClear(Character *character) {
     *(const void **) &(Billboard &) *character = data_020e4768;
     *(const void **) &(CollCommon &) *character = data_020e4780;
     *(const void **) &(TPTarget &) *character = data_020e47a8;
-    func_0200568c(character);
+    DestructCharacter(character);
     return character;
 }
 

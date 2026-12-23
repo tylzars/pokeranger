@@ -39,7 +39,7 @@ void SetTouchListed(TPTarget &object, int listed) {
     }
 }
 
-static const Vec4 data_020dd95c = {-0x1000, 0x1000, 0x1000, -0x1000};
+static const Vec4 gTouchStateOrthoBounds = {-0x1000, 0x1000, 0x1000, -0x1000};
 
 static const s32 gAheadDistances[5] = {0x2000, 0x3000, 0x4000, 0x5000, 0x6000};
 
@@ -66,7 +66,7 @@ PlayerTouchState::PlayerTouchState() : mUnk_14(0), mUnk_15(0), mUnk_16(0) {
     mUnk_68 = v;
     Vec3 *t = &mUnk_68;
     mUnk_5c = *t;
-    Vec4 w = data_020dd95c;
+    Vec4 w = gTouchStateOrthoBounds;
     mCamera.mProjectionMode = CAMERA_PROJECTION_ORTHO;
     mCamera.mAspectOrTop = w.x;
     mCamera.mBottom = w.y;

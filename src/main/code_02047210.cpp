@@ -2498,7 +2498,7 @@ void UpdateWhiteFlash(MapSnatch *mapSnatch) {
     if (mapSnatch->mFlashState == 1) {
         StopStream(gStreamSound, 0);
         StopAllWazaSounds(gWazaSound, 0);
-        data_020f1908 = 1;
+        gStreamSoundVolumeFollowsFade = 1;
         gWazaVolumeFollowsFade = 0;
         PlayWazaSound(gWazaSound, 0x204b);
         StartMainScreenFadeToWhite(gModeMgr, 10);
@@ -2513,7 +2513,7 @@ void UpdateWhiteFlash(MapSnatch *mapSnatch) {
         }
     } else if (mapSnatch->mFlashState == 3) {
         if (IsMainScreenFadeDone(gModeMgr) != 0) {
-            data_020f1908 = 1;
+            gStreamSoundVolumeFollowsFade = 1;
             gWazaVolumeFollowsFade = 1;
             mapSnatch->mFlashState = 0;
         }
@@ -2622,7 +2622,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
             a = 0;
             mIsPlayingState = 0;
             if (IsMainScreenFadeDone(gModeMgr) != 0) {
-                data_020f1908 = 1;
+                gStreamSoundVolumeFollowsFade = 1;
                 gWazaVolumeFollowsFade = 1;
                 FadeInMainScreen(gModeMgr, 10);
                 StartMosaicDecrease(this);
@@ -2698,7 +2698,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
             mIsPlayingState = 0;
             if (IsMainScreenFadeDone(gModeMgr) != 0) {
                 StopStream(gStreamSound, 0);
-                data_020f1908 = 1;
+                gStreamSoundVolumeFollowsFade = 1;
                 gWazaVolumeFollowsFade = 0;
                 mCameraOffsetZ = 0x60000;
                 SetMapIcon19Locked(1);

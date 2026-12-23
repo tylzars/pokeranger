@@ -95,7 +95,7 @@ extern ScreenFade gScreenFades[2];
 extern StreamSound *gStreamSound;
 extern u8 gIrisPlayerIndex;
 extern u8 gWazaVolumeFollowsFade;
-extern u8 data_020f1908;
+extern u8 gStreamSoundVolumeFollowsFade;
 extern s32 gMainVisiblePlanes;
 extern s32 gSubVisiblePlanes;
 
