@@ -1424,8 +1424,7 @@ public:
     virtual s32 UpdateScreen() = 0;
 
     /* 4516 */ u8 pad_4516[0x2];
-    /* 4518 */ u8 mLabelPixels[0x140];
-    /* 4658 */ u8 pad_4658[0x1180];
+    /* 4518 */ u32 mLabelPixels[0x4b0];
     /* 57d8 */ u8 mSampleScreenMap[0x800];
     /* 5fd8 */ u8 mScreenMap[0x1000];
     /* 6fd8 */ void *mSampleBgFile;
@@ -2417,4 +2416,4 @@ s32 AppendTwoSpacePaddedNumberAt(s32 pos, u16 *dest, s32 value, s32 digitCount, 
 s32 AppendNumberAt(s32 pos, u16 *dest, s32 value, s32 digitCount, u8 keepsZeros, u8 addsTerminator);
 s32 AppendMenuMessageAt(s32 pos, u16 *dest, u32 messageId, BOOL addsTerminator);
 s32 AppendTextAt(s32 pos, u16 *dest, u16 *text, BOOL addsTerminator);
-s16 ComputeNextTowardTarget(s32 current, s32 target, s32 framesRemaining);
+s16 ComputeNextTowardTarget(s16 current, s32 target, s32 framesRemaining);

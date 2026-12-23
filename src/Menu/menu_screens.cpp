@@ -112,11 +112,12 @@
 #include "Graphics/line_scroll_layer_state.h"
 
 // One step of a straight move that reaches the target in framesRemaining steps.
-s16 ComputeNextTowardTarget(s32 current, s32 target, s32 framesRemaining) {
+s16 ComputeNextTowardTarget(s16 current, s32 target, s32 framesRemaining) {
+    s32 result = current;
     if (framesRemaining != 0) {
-        current += FX_DivS32(target - current, framesRemaining);
+        result += FX_DivS32(target - current, framesRemaining);
     }
-    return current;
+    return result;
 }
 
 // Copies text into dest from pos, stopping before APPEND_TEXT_LIMIT; returns the end position.
@@ -920,8 +921,8 @@ BOOL UpdateMenuIcon(MenuIcon *icon) {
         // Opening: moves out to the icon's place; only after that can it be picked.
         case MENU_ICON_STATE_OPENING:
             if (&gMenuIconSetTable[icon->mSetIndex] != 0) {
-                scaleOrX = ComputeNextTowardTarget((s16) GetObjX(&icon->mObj), icon->mTargetX, icon->mMoveTimer);
-                y = ComputeNextTowardTarget((s16) GetObjY(&icon->mObj), icon->mTargetY, icon->mMoveTimer);
+                scaleOrX = ComputeNextTowardTarget(GetObjX(&icon->mObj), icon->mTargetX, icon->mMoveTimer);
+                y = ComputeNextTowardTarget(GetObjY(&icon->mObj), icon->mTargetY, icon->mMoveTimer);
                 SetMenuIconPosition(icon, scaleOrX, y);
                 if (icon->mMoveTimer == 0) {
                     if (icon->mLoaded == 1) {
@@ -939,8 +940,8 @@ BOOL UpdateMenuIcon(MenuIcon *icon) {
             break;
         // Flies up off the screen toward the top left after a delay and is released.
         case MENU_ICON_STATE_FLY_UP:
-            scaleOrX = ComputeNextTowardTarget((s16) GetObjX(&icon->mObj), 24, icon->mMoveTimer);
-            y = ComputeNextTowardTarget((s16) GetObjY(&icon->mObj), -205, icon->mMoveTimer);
+            scaleOrX = ComputeNextTowardTarget(GetObjX(&icon->mObj), 24, icon->mMoveTimer);
+            y = ComputeNextTowardTarget(GetObjY(&icon->mObj), -205, icon->mMoveTimer);
             if (icon->mMoveTimer == 0) {
                 SetMenuIconPosition(icon, scaleOrX, y);
                 if (icon->mLoaded == 1) {
@@ -967,8 +968,8 @@ BOOL UpdateMenuIcon(MenuIcon *icon) {
         // Goes back to where it came from after a delay, shrinking as it goes, and is hidden.
         case MENU_ICON_STATE_RETURN:
             if (&gMenuIconSetTable[icon->mSetIndex] != 0) {
-                scaleOrX = ComputeNextTowardTarget((s16) GetObjX(&icon->mObj), icon->mOriginX, icon->mMoveTimer);
-                y = ComputeNextTowardTarget((s16) GetObjY(&icon->mObj), icon->mOriginY, icon->mMoveTimer);
+                scaleOrX = ComputeNextTowardTarget(GetObjX(&icon->mObj), icon->mOriginX, icon->mMoveTimer);
+                y = ComputeNextTowardTarget(GetObjY(&icon->mObj), icon->mOriginY, icon->mMoveTimer);
                 if (icon->mMoveTimer == 0) {
                     SetMenuIconPosition(icon, scaleOrX, y);
                     if (icon->mLoaded == 1) {
@@ -996,8 +997,8 @@ BOOL UpdateMenuIcon(MenuIcon *icon) {
         // Goes back the same way without shrinking.
         case MENU_ICON_STATE_RETURN_UNSCALED:
             if (&gMenuIconSetTable[icon->mSetIndex] != 0) {
-                scaleOrX = ComputeNextTowardTarget((s16) GetObjX(&icon->mObj), icon->mOriginX, icon->mMoveTimer);
-                y = ComputeNextTowardTarget((s16) GetObjY(&icon->mObj), icon->mOriginY, icon->mMoveTimer);
+                scaleOrX = ComputeNextTowardTarget(GetObjX(&icon->mObj), icon->mOriginX, icon->mMoveTimer);
+                y = ComputeNextTowardTarget(GetObjY(&icon->mObj), icon->mOriginY, icon->mMoveTimer);
                 if (icon->mMoveTimer == 0) {
                     SetMenuIconPosition(icon, scaleOrX, y);
                     if (icon->mLoaded == 1) {
@@ -1022,8 +1023,8 @@ BOOL UpdateMenuIcon(MenuIcon *icon) {
         // Goes back shrinking as well, but then releases the icon.
         case MENU_ICON_STATE_RETURN_RELEASE:
             if (&gMenuIconSetTable[icon->mSetIndex] != 0) {
-                scaleOrX = ComputeNextTowardTarget((s16) GetObjX(&icon->mObj), icon->mOriginX, icon->mMoveTimer);
-                y = ComputeNextTowardTarget((s16) GetObjY(&icon->mObj), icon->mOriginY, icon->mMoveTimer);
+                scaleOrX = ComputeNextTowardTarget(GetObjX(&icon->mObj), icon->mOriginX, icon->mMoveTimer);
+                y = ComputeNextTowardTarget(GetObjY(&icon->mObj), icon->mOriginY, icon->mMoveTimer);
                 if (icon->mMoveTimer == 0) {
                     SetMenuIconPosition(icon, scaleOrX, y);
                     if (icon->mLoaded == 1) {
@@ -1523,8 +1524,8 @@ void UpdateMenuTitleIcon(MenuTitleIcon *icon) {
                 icon->mState = MENU_TITLE_ICON_STATE_IN;
                 return;
             }
-            x = ComputeNextTowardTarget((s16) GetObjX(&icon->mObj), icon->mTargetX, *OFFSET_PTR(u16, icon, 0xe50));
-            y = ComputeNextTowardTarget((s16) GetObjY(&icon->mObj), icon->mTargetY, *OFFSET_PTR(u16, icon, 0xe50));
+            x = ComputeNextTowardTarget(GetObjX(&icon->mObj), icon->mTargetX, *OFFSET_PTR(u16, icon, 0xe50));
+            y = ComputeNextTowardTarget(GetObjY(&icon->mObj), icon->mTargetY, *OFFSET_PTR(u16, icon, 0xe50));
             SetObjPosition(&icon->mObj, x, y);
             if (y < 192) {
                 SetObjParked(&icon->mObj, FALSE);
@@ -1537,8 +1538,8 @@ void UpdateMenuTitleIcon(MenuTitleIcon *icon) {
                 icon->mState = MENU_TITLE_ICON_STATE_OUT;
                 return;
             }
-            x = ComputeNextTowardTarget((s16) GetObjX(&icon->mObj), 24, *OFFSET_PTR(u16, icon, 0xe50));
-            y = ComputeNextTowardTarget((s16) GetObjY(&icon->mObj), -32, icon->mMoveTimer);
+            x = ComputeNextTowardTarget(GetObjX(&icon->mObj), 24, *OFFSET_PTR(u16, icon, 0xe50));
+            y = ComputeNextTowardTarget(GetObjY(&icon->mObj), -32, icon->mMoveTimer);
             SetObjPosition(&icon->mObj, x, y);
             icon->mMoveTimer = icon->mMoveTimer - 1;
             break;
@@ -2655,7 +2656,6 @@ s32 MenuBase::GetMenuLimitExceptPartner() {
 void ChangeSelectedMember(MenuBase *menu, s32 moveKind) {
     s32 memberCount = gGameData->mParties[0].mMemberCount;
     s32 i;
-    u16 prevIndex;
     Party *party;
     switch (moveKind) {
         case 0:
@@ -2664,8 +2664,7 @@ void ChangeSelectedMember(MenuBase *menu, s32 moveKind) {
                 if (gGameData->mParties[0].mMembers[menu->mMemberIndex].mKind == 1) {
                     return;
                 }
-                prevIndex = *(const u16 *) &menu->mMemberIndex;
-                menu->mMemberIndex = prevIndex + 1;
+                menu->mMemberIndex += 1;
                 if (menu->mMemberIndex > memberCount) {
                     menu->mMemberIndex = 0;
                 }
@@ -2692,9 +2691,9 @@ void ChangeSelectedMember(MenuBase *menu, s32 moveKind) {
             break;
 
         case 2:
-            switch (*(const u16 *) &menu->mMemberIndex) {
+            switch (menu->mMemberIndex) {
                 default:
-                    menu->mMemberIndex = menu->mMemberIndex - 1;
+                    menu->mMemberIndex -= 1;
                     break;
 
                 case 0:
@@ -3035,7 +3034,6 @@ void UpdateMiniMap(MenuMiniMapBase *menu) {
     Vec3 *pos;
     Map *map;
     s32 animId;
-    Obj **objSlot;
     s32 iconKind;
     Pokemon *pokemon;
     Yakumono *yakumono;
@@ -3127,8 +3125,8 @@ void UpdateMiniMap(MenuMiniMapBase *menu) {
             if (x > minX && x < maxX && y > minY && y < maxY) {
                 playerMapX = (u32) playerPos.x << 7 >> 16;
                 playerMapZ = (u32) playerPos.z << 7 >> 16;
-                objSlot = (Obj **) ((u8 *) menu + objIndex * 4 + 0x58b4);
-                SetObjPosition(*objSlot, (s16) ((x - playerMapX >> 2) + 62), (s16) ((y - playerMapZ >> 2) + 88));
+                SetObjPosition(menu->mMapIconObjs[objIndex], (s16) ((x - playerMapX >> 2) + 62),
+                               (s16) ((y - playerMapZ >> 2) + 88));
                 animId = 0;
                 switch (entries[i].mKind) {
                     case 2:
@@ -3151,9 +3149,9 @@ void UpdateMiniMap(MenuMiniMapBase *menu) {
                         break;
                 }
 
-                if (animId != GetObjAnim(*objSlot)) {
-                    ResetObjAnim(*objSlot);
-                    SetObjAnim(*objSlot, animId);
+                if (animId != GetObjAnim(menu->mMapIconObjs[objIndex])) {
+                    ResetObjAnim(menu->mMapIconObjs[objIndex]);
+                    SetObjAnim(menu->mMapIconObjs[objIndex], animId);
                 }
                 objIndex++;
             }
@@ -3497,8 +3495,7 @@ s32 MenuMiniMapNormal::PrintList(BOOL forced) {
     }
     for (i = 0; i < mShownPokemonLimit; i++) {
         pixelsOffset = pixelsTile << 5;
-        pixelsOffset &= ~3;
-        SetTextBuffer(&mTextPrinter, 15, 2, (u32 *) ((u8 *) this + 0x1544 + pixelsOffset));
+        SetTextBuffer(&mTextPrinter, 15, 2, mTextPixels + 0x540 + pixelsOffset / 4);
         holder = gFontHolder;
         if (holder->mFont == 0) {
             fontRow = gMenuFontTable;
@@ -3815,8 +3812,7 @@ s32 MenuMiniMapCapture::PrintList(BOOL forced) {
         gMenuMgr->mCapturedChanged = i;
         for (i = 0; i < 7; i++) {
             pixelsOffset = pixelsTile << 5;
-            pixelsOffset &= ~3;
-            SetTextBuffer(&mTextPrinter, 15, 2, (u32 *) ((u8 *) this + 0x1544 + pixelsOffset));
+            SetTextBuffer(&mTextPrinter, 15, 2, mTextPixels + 0x540 + pixelsOffset / 4);
             holder = LoadFont(0);
             SetTextFont(&mTextPrinter, holder->mFont);
             mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
@@ -3964,7 +3960,7 @@ void CreatePlayerSubObjs(MenuPlayerSub *owner) {
     CompressibleFile file;
     u8 *desc;
     s32 i;
-    u16 rank;
+    s32 rank;
 
     ClearDataFile(&data);
     InitFile(&file);
@@ -3989,8 +3985,7 @@ void CreatePlayerSubObjs(MenuPlayerSub *owner) {
             SetObjPosition(owner->mRankIconObjs[i], i * 25 + 15, 180);
         }
     }
-    EnumInt storedRank = (EnumInt) gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mRank;
-    rank = storedRank;
+    rank = gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mRank;
     for (i = 0; i < rank; i++) {
         SetObjParked(owner->mRankIconObjs[i], FALSE);
     }
@@ -6031,11 +6026,10 @@ void MenuSetUpBase::PrintButtonLabels() {
     for (i = 0; i < 10; i++) {
         SetUpLabel *label = &gSetUpLabels[i];
         u32 pixelOffset = bufferTile << 5;
-        pixelOffset &= ~3;
         FontHolder *holder;
         s32 dest;
         s32 tileCount;
-        SetTextBuffer(&mTextPrinter, label->mWidth, label->mHeight, (u32 *) (mLabelPixels + pixelOffset));
+        SetTextBuffer(&mTextPrinter, label->mWidth, label->mHeight, mLabelPixels + pixelOffset / 4);
         holder = LoadSetUpLabelFont(firstRow, glyphMaxSize, widthMaxSize);
         SetTextFont(&mTextPrinter, holder->mFont);
         mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
