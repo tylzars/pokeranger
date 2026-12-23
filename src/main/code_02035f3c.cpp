@@ -25,6 +25,7 @@
 #include "main/code_02001afc.h"
 #include "main/code_02042d84.h"
 #include "main/code_02047210.h"
+#include "main/code_020b7ce0.h"
 
 #pragma thumb on
 
@@ -54,7 +55,7 @@ void Pokemon::UpdateHiddenWaitState(Vec3 *velocity) {
                 mTarget.z = playerPosition->z;
                 mHeading = GetTargetHeading();
                 FaceHeading();
-                mFgmHandle[0].Play(46);
+                mFgmHandle[0].Play(SE_FALL);
                 SetState(POKEMON_STATE_FALL);
             } else if ((mPokemonFlags & POKEMON_FLAG_REVEAL_FALL_ATTACK) != 0) {
                 mVelocityY = 0;
@@ -70,7 +71,7 @@ void Pokemon::UpdateHiddenWaitState(Vec3 *velocity) {
                 mAttackDirection.z = zeroVec.z;
                 mAttackStrength = 0;
                 mHitKind = 2;
-                mFgmHandle[0].Play(46);
+                mFgmHandle[0].Play(SE_FALL);
                 SetState(POKEMON_STATE_FALL);
             } else {
                 s32 angle = WrapRadians(GetPlayerHeading() + 0x3244);
@@ -648,18 +649,18 @@ void Pokemon::UpdateLeaveState(Vec3 *velocity) {
             SetMoveAnimation();
             switch (mMoveKind) {
                 case 9:
-                    mFgmHandle[0].Play(59);
+                    mFgmHandle[0].Play(SE_RUNAWAY);
                     SpawnEffect9b();
                     SetAnimation(6);
                     mStep = 20;
                     break;
                 case 18:
-                    mFgmHandle[0].Play(59);
+                    mFgmHandle[0].Play(SE_RUNAWAY);
                     mActionEffectTimer = 1;
                     mStep = 30;
                     break;
                 case 10:
-                    mFgmHandle[0].Play(59);
+                    mFgmHandle[0].Play(SE_RUNAWAY);
                     SetAnimation(5);
                     mStep = 20;
                     break;
@@ -673,7 +674,7 @@ void Pokemon::UpdateLeaveState(Vec3 *velocity) {
                     mHeading = GetTargetHeading();
                     FaceHeading();
                     if (DoesVanish() != FALSE) {
-                        mFgmHandle[0].Play(59);
+                        mFgmHandle[0].Play(SE_RUNAWAY);
                         if (mHidden == 0) {
                             SpawnEffectPairBelow();
                         }
@@ -705,7 +706,7 @@ void Pokemon::UpdateLeaveState(Vec3 *velocity) {
         case 11:
             hasArrived = AdvanceMove(velocity, speed);
             if (IsNearViewSide(this) != FALSE) {
-                mFgmHandle[0].Play(59);
+                mFgmHandle[0].Play(SE_RUNAWAY);
                 mAfterimageSpacing = 4;
                 mStep = 12;
             } else if (hasArrived != 0) {

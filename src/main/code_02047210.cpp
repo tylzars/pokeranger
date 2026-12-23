@@ -85,6 +85,7 @@
 #include "main/code_020b62ac.h"
 #include "main/code_020b46d8.h"
 #include "main/code_020b5148.h"
+#include "main/code_020b7ce0.h"
 #include "main/code_020daa10.h"
 #include "main/code_020dab14.h"
 #include "main/code_0201f150.h"
@@ -2703,7 +2704,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
                 StartMosaicIncrease(this);
                 mFgmFadeState = MAP_FGM_FADE_STATE_OUT;
                 mFgmFadeTimer = 10;
-                mLineupFgm.Play(29);
+                mLineupFgm.Play(SE_OPEN_A);
                 RefreshPartnerHighlight(this);
                 mState = MAP_SNATCH_STATE_LINEUP_OPEN;
             } else if (RecordFreshCaptures(this) != 0) {
@@ -2752,7 +2753,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
                 StartMosaicIncrease(this);
                 mFgmFadeState = MAP_FGM_FADE_STATE_IN;
                 mFgmFadeTimer = 10;
-                mLineupFgm.Play(31);
+                mLineupFgm.Play(SE_OPEN_B);
                 if (mPickedIndex != -1) {
                     if (mLineup[mPickedIndex].mPokemon != 0) {
                         mLineup[mPickedIndex].mPokemon->mCharacterFlags &= ~CHARACTER_FLAG_PURPLE_OUTLINE;
@@ -2977,7 +2978,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
                 SetMapIcon19Locked(1);
                 SetMapIcon18Locked(1);
                 if (GetCaptureCount() > 0) {
-                    gModeMgr->StartSoundSeqById(0x91001, 0);
+                    gModeMgr->StartSoundSeqById(SOUND_SEQ_ID(GROUP_CAPTURE_BGM, SEQ_FANFARE01), 0);
                     mStep = 1;
                 } else {
                     mStep = 0;
@@ -3006,7 +3007,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
                 }
             } else {
                 if (gModeMgr->IsModeSoundSeqPlaying() == FALSE) {
-                    gModeMgr->StartSoundSeqById(0x2c102c, 600);
+                    gModeMgr->StartSoundSeqById(SOUND_SEQ_ID(GROUP_CAP_BRIDGE, SEQ_CAP_BRIDGE), 600);
                 }
                 if (IsCaptureMessageBusy(this) == FALSE) {
                     CloseCaptureMessage(this);
@@ -3054,12 +3055,12 @@ s32 MapSnatch::UpdateEffectsAndState() {
                 hpGainOrMemberIndex = newLevelRow->mHpMax - oldLevelRow->mHpMax;
                 k = newLevelRow->mUnk_08 - oldLevelRow->mUnk_08;
                 mSavedSoundSeqId = gModeMgr->GetSoundSeqId();
-                gModeMgr->StartSoundSeqById(0x38103d, 0);
+                gModeMgr->StartSoundSeqById(SOUND_SEQ_ID(GROUP_POWERUP_FANFARE, SEQ_POWERUP_FANFARE), 0);
                 RequestCaptureMessage(this, 0x12e000b, 0, hpGainOrMemberIndex, k);
                 mStep = 1;
             } else {
                 if (gModeMgr->IsModeSoundSeqPlaying() == FALSE) {
-                    gModeMgr->StartSoundSeqById(0x2c102c, 600);
+                    gModeMgr->StartSoundSeqById(SOUND_SEQ_ID(GROUP_CAP_BRIDGE, SEQ_CAP_BRIDGE), 600);
                 }
                 if (IsCaptureMessageBusy(this) == FALSE) {
                     CloseCaptureMessage(this);
@@ -3071,7 +3072,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
         case MAP_SNATCH_STATE_LEVEL_UP_HEAL:
             mIsPlayingState = 0;
             if (gModeMgr->IsModeSoundSeqPlaying() == FALSE) {
-                gModeMgr->StartSoundSeqById(0x2c102c, 600);
+                gModeMgr->StartSoundSeqById(SOUND_SEQ_ID(GROUP_CAP_BRIDGE, SEQ_CAP_BRIDGE), 600);
             }
             if (mStep == 0) {
                 // Show the gauge at its new size, then refill it.

@@ -2,6 +2,114 @@
 
 #include "types.h"
 
+// Sound groups
+#define GROUP_BGMOFF 1
+#define GROUP_SYSTEM 2
+#define GROUP_COMMON 3
+#define GROUP_TITLE 4
+#define GROUP_FIELD_BGM 5
+#define GROUP_FIELD_FGM 6
+#define GROUP_CAPTURE_BGM 9
+#define GROUP_CAPTURE_FGM 10
+#define GROUP_RANGER_TEST 14
+#define GROUP_HARBOR 32
+#define GROUP_CHARACTER 40
+#define GROUP_TITLE_ARRANGE10 41
+#define GROUP_CAP_BRIDGE 44
+#define GROUP_MISSION_START 47
+#define GROUP_MISSION_CLEAR 48
+#define GROUP_JINGLE 49
+#define GROUP_INTRODUCTION 51
+#define GROUP_LEVELUP_FANFARE 52
+#define GROUP_POWERUP_FANFARE 56
+#define GROUP_STAFFROLL 68
+#define GROUP_COMMU 70
+
+// Music
+#define SEQ_BGMOFF 0
+#define SEQ_FANFARE01 1
+#define SEQ_CAPTURE01 3
+#define SEQ_ENCOUNT02 9
+#define SEQ_RANGER_TEST 13
+#define SEQ_CHARACTER 36
+#define SEQ_CAP_BRIDGE 44
+#define SEQ_MISSION_START 47
+#define SEQ_MISSION_CLEAR 48
+#define SEQ_INTRODUCTION 50
+#define SEQ_LEVELUP_FANFARE 51
+#define SEQ_POWERUP_FANFARE 61
+#define SEQ_STAFFROLL 73
+#define SEQ_SAVE_BRIDGE 79
+
+// Sound effects
+#define SE_LINE_WRITE 1
+#define SE_LINE_STOP 3
+#define SE_LINE_SUCCESS 5
+#define SE_DAMAGE01 6
+#define SE_CANCEL01 9
+#define SE_PLAYER_FOOT 11
+#define SE_TIMEUP 13
+#define SE_POKE_FOOT02 17
+#define SE_RESULT_STAR 18
+#define SE_FLYINGBALL 19
+#define SE_FLYINGBALL_HEAVY 20
+#define SE_FLYINGBALL_LIGHT 21
+#define SE_COUNTDOWN_B 22
+#define SE_OPEN_A 29
+#define SE_CLOSE_A 30
+#define SE_OPEN_B 31
+#define SE_CLOSE_B 32
+#define SE_ENTER_A 33
+#define SE_ENTER_B 34
+#define SE_ENTER_D 35
+#define SE_TAP_A 36
+#define SE_TAPCANCEL 37
+#define SE_PEN_TEST_B 45
+#define SE_FALL 46
+#define SE_JUMP 47
+#define SE_CAP_SUCCESS 54
+#define SE_HEAL02 56
+#define SE_HEAL03 57
+#define SE_ICON_HEAL 58
+#define SE_RUNAWAY 59
+#define SE_CAP_MISS 60
+#define SE_DAMAGE05 61
+#define SE_DAMAGE06 62
+#define SE_HAKU02 63
+#define SE_GLASS04 64
+#define SE_EAT03 65
+#define SE_SUBMARINE 71
+#define SE_SONAR 72
+#define SE_FLAP 78
+#define SE_OP_EFFECT 79
+#define SE_TITLE_SE01 80
+#define SE_DOHDOH_STEP 81
+#define SE_ROCK_PEN02 84
+#define SE_LINECUT02 88
+#define SE_ALEART01 89
+#define SE_ALEART02 90
+#define SE_POKE_DIVE 93
+#define SE_POKE_BUSH 94
+#define SE_DAMAGE_HIGH 96
+#define SE_SKATE 97
+#define SE_EVILL_PEN02 98
+#define SE_SLIPTURN 99
+#define SE_STAMP 107
+#define SE_TITLE_STAR 108
+#define SE_GRAP_PEN02 109
+#define SE_CON_SEARCH 133
+#define SE_CON_FIND 134
+#define SE_CON_DOWNLOAD 135
+#define SE_CON_COMPLETE 136
+#define SE_CAP_POKE_FOOT02 147
+
+// Streams
+#define STRM_TITLE 226
+#define STRM_TITLE10 227
+
+// A piece of music with its group, as the mode functions take it.
+#define SOUND_SEQ_ID(group, seq) (((group) << 16) | 0x1000 | (seq))
+
 struct SoundMgr;
 
 void StopAllSoundSeqs(SoundMgr *sound, ...);

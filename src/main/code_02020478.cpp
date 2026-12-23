@@ -4,15 +4,16 @@
 #include "main/code_020b7ac8.h"
 #include "main/code_020147d4.h"
 #include "main/code_020148d4.h"
+#include "main/code_020b7ce0.h"
 
 #pragma thumb off
 
 void StartLinePressOrEmptyLoopFgm(CaptureLine *line) {
-    line->mFgmHandles[1].Play(0x2d);
+    line->mFgmHandles[1].Play(SE_PEN_TEST_B);
 }
 
 void StartLineReleaseFgm(CaptureLine *line) {
-    line->mFgmHandles[1].Play(3);
+    line->mFgmHandles[1].Play(SE_LINE_STOP);
 }
 
 // Runs while a line is drawn: keeps the drawing sound going, panned to the pen and pitched by its speed.
@@ -24,21 +25,21 @@ void UpdateLineDrawFgm(CaptureLine *line, s32 penX, s32 penY) {
         case 16:
             if (line->mFgmHandles[0].IsNotPlayingNumber(0x62) != FALSE) {
                 line->mFgmHandles[0].Stop(10);
-                line->mFgmHandles[0].Play(0x62);
+                line->mFgmHandles[0].Play(SE_EVILL_PEN02);
             }
             break;
 
         case 1:
             if (line->mFgmHandles[0].IsNotPlayingNumber(0x6d) != FALSE) {
                 line->mFgmHandles[0].Stop(10);
-                line->mFgmHandles[0].Play(0x6d);
+                line->mFgmHandles[0].Play(SE_GRAP_PEN02);
             }
             break;
 
         default:
             if (line->mFgmHandles[0].IsNotPlayingNumber(1) != FALSE) {
                 line->mFgmHandles[0].Stop(10);
-                line->mFgmHandles[0].Play(1);
+                line->mFgmHandles[0].Play(SE_LINE_WRITE);
             }
             break;
     }
@@ -90,15 +91,15 @@ void StartLineBreakFgm(CaptureLine *line) {
     if (line->mHitStrength > 0) {
         if (gMenuMgr->mHp > 0) {
             if (line->mHitStrength <= 6) {
-                line->mFgmHandles[3].Play(0x3d);
+                line->mFgmHandles[3].Play(SE_DAMAGE05);
             } else {
-                line->mFgmHandles[3].Play(0x60);
+                line->mFgmHandles[3].Play(SE_DAMAGE_HIGH);
             }
         } else {
             HSN::FgmHandle handle;
-            handle.HSN::FgmHandle::Play(0x3e);
+            handle.HSN::FgmHandle::Play(SE_DAMAGE06);
         }
     } else {
-        line->mFgmHandles[1].Play(0x58);
+        line->mFgmHandles[1].Play(SE_LINECUT02);
     }
 }

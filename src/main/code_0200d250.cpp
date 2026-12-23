@@ -3,6 +3,7 @@
 #include "fixed_vector_math_4.h"
 #include "main/code_02002e6c.h"
 #include "main/code_020567c4.h"
+#include "main/code_020b7ce0.h"
 #include "main/sin_cos.h"
 
 #pragma thumb off
@@ -130,8 +131,8 @@ void Player::UpdateSounds() {
     if (mState == PLAYER_STATE_AUTO_RUN) {
         if (stateFgmHandle->IsNotPlayingNumber(97) != FALSE) {
             stateFgmHandle->Stop(0);
-            stateFgmHandle->Play(97);
-            mStateFgmId = 97;
+            stateFgmHandle->Play(SE_SKATE);
+            mStateFgmId = SE_SKATE;
         }
     } else if ((u32) (mState - PLAYER_STATE_TURN) <= 3) {
         // While moving on some terrain, a sound plays only when the movement is against the facing direction.
@@ -147,8 +148,8 @@ void Player::UpdateSounds() {
                 if (VEC_DotProduct(&facing, &move) < 0) {
                     if (stateFgmHandle->IsNotPlayingNumber(99) != FALSE) {
                         stateFgmHandle->Stop(0);
-                        stateFgmHandle->Play(99);
-                        mStateFgmId = 99;
+                        stateFgmHandle->Play(SE_SLIPTURN);
+                        mStateFgmId = SE_SLIPTURN;
                     }
                 } else if (stateFgmHandle->IsPlaying() != FALSE) {
                     stateFgmHandle->Stop(0);
@@ -164,7 +165,7 @@ void Player::UpdateSounds() {
     if (mRideKind == 4) {
         MapFgmHandle *loopSound = &mFgmHandles[1];
         if (mStateFgmId == 0) {
-            mStateFgmId = 71;
+            mStateFgmId = SE_SUBMARINE;
             loopSound->Play(mStateFgmId);
             mRideFgmFrames = 0;
         } else if (loopSound->IsPlayingNumber(mStateFgmId) == FALSE) {
@@ -172,7 +173,7 @@ void Player::UpdateSounds() {
             mRideFgmFrames = 0;
         }
         if (mRideFgmFrames++ == 300) {
-            mFgmHandles[0].Play(72);
+            mFgmHandles[0].Play(SE_SONAR);
             mRideFgmFrames = 0;
         }
     }

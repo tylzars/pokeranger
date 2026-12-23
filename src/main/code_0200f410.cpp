@@ -22,6 +22,7 @@
 #include "main/code_02045a44.h"
 #include "main/code_02045bc0.h"
 #include "main/code_02090a0c.h"
+#include "main/code_020b7ce0.h"
 #include "main/code_020dab14.h"
 #include "main/code_020b126c.h"
 #include "types.h"
@@ -1754,15 +1755,15 @@ s32 Player::GetPartyIndex() {
 void Player::NopPlayerUpdate() {}
 
 void StartJumpFgm(MapFgmHandle *handles) {
-    handles->Play(47);
+    handles->Play(SE_JUMP);
 }
 
 void StartFallFgm(MapFgmHandle *handles) {
-    (handles + 1)->Play(46);
+    (handles + 1)->Play(SE_FALL);
 }
 
 void StartLandingFgm(MapFgmHandle *handles) {
-    handles->Play(11);
+    handles->Play(SE_PLAYER_FOOT);
     (handles + 1)->Stop(0);
 }
 

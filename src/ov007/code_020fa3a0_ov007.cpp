@@ -49,6 +49,7 @@
 #include "main/code_0201ce4c.h"
 #include "main/code_02001184.h"
 #include "main/code_02001650.h"
+#include "main/code_020b7ce0.h"
 // The moves of a Distselect icon: back to its side, fading in there, fading out, or to the middle
 #define DISTSELECT_MOVE_BACK 1
 #define DISTSELECT_MOVE_FADE_IN 2
@@ -363,14 +364,14 @@ FactoryBase *ModeDistselect::UpdateMode() {
                                     mMessageWindow = ShowMessageWithArgs(6, 0xce0004, 0, 0, 0, 0);
                                     mHeroIcon.StartMove(DISTSELECT_MOVE_TO_CENTER);
                                     mHeroineIcon.StartMove(DISTSELECT_MOVE_FADE_OUT);
-                                    mFgmHandle.Play(0x22);
+                                    mFgmHandle.Play(SE_ENTER_B);
                                 } else if (x >= 136 && x < 204) {
                                     mState = DISTSELECT_STATE_MOVE_WAIT;
                                     mSaveData.mPlayerKind = 1;
                                     mMessageWindow = ShowMessageWithArgs(6, 0xce0005, 0, 0, 0, 0);
                                     mHeroIcon.StartMove(DISTSELECT_MOVE_FADE_OUT);
                                     mHeroineIcon.StartMove(DISTSELECT_MOVE_TO_CENTER);
-                                    mFgmHandle.Play(0x22);
+                                    mFgmHandle.Play(SE_ENTER_B);
                                 }
                             }
                         }
@@ -391,13 +392,13 @@ FactoryBase *ModeDistselect::UpdateMode() {
                 s32 choice = GetPromptButton(gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
                 switch (choice) {
                     case 14:
-                        mFgmHandle.Play(0x22);
+                        mFgmHandle.Play(SE_ENTER_B);
                         mState = DISTSELECT_STATE_CONFIRM;
                         CloseMenuIcons(&mPromptButtons, (s8) (u8) choice, MENU_ICON_STATE_RETURN_RELEASE,
                                        MENU_ICON_STATE_RETURN_RELEASE, 2, 10, 5);
                         break;
                     case 15:
-                        mFgmHandle.Play(0x20);
+                        mFgmHandle.Play(SE_CLOSE_B);
                         mState = DISTSELECT_STATE_CANCEL;
                         CloseMenuIcons(&mPromptButtons, (s8) (u8) choice, MENU_ICON_STATE_RETURN_RELEASE,
                                        MENU_ICON_STATE_RETURN_RELEASE, 2, 10, 5);

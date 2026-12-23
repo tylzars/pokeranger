@@ -35,6 +35,7 @@
 #include "main/code_020148d4.h"
 #include "main/code_020147d4.h"
 #include "main/code_0201dba4.h"
+#include "main/code_020b7ce0.h"
 
 #pragma thumb on
 
@@ -251,7 +252,7 @@ void StartTrialSuccess(Trial *trial) {
             trial->mEndEffect = 5;
         } else {
             trial->mEndEffect = 12;
-            gModeMgr->StartSoundSeqById(0x91001, 0);
+            gModeMgr->StartSoundSeqById(SOUND_SEQ_ID(GROUP_CAPTURE_BGM, SEQ_FANFARE01), 0);
         }
     } else {
         trial->mEndEffectTimer = 30;
@@ -563,7 +564,7 @@ void UpdateHpRecovery(Trial *trial) {
                 changed = TRUE;
             } else {
                 IncrementMenuHpGaugeHp(gMenuMgr);
-                trial->mSound.Play(0x3a);
+                trial->mSound.Play(SE_ICON_HEAL);
                 trial->mPendingHp--;
                 trial->mHpTimer = 10;
                 changed = TRUE;

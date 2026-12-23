@@ -29,6 +29,7 @@
 #include "main/code_020b20b0.h"
 #include "main/code_020b20e8.h"
 #include "main/code_02001650.h"
+#include "main/code_020b7ce0.h"
 
 inline SaveDialog::~SaveDialog() {}
 
@@ -91,12 +92,12 @@ BOOL ConfirmPrompt::UpdateConfirmPrompt() {
         icon = GetTouchedMenuIcon(&mPromptButtons, gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
         if ((icon == 14 && (pressed & KEY_TOUCH) != 0) || (pressed & KEY_A) != 0) {
             mConfirmed = TRUE;
-            mFgmHandle.Play(36);
+            mFgmHandle.Play(SE_TAP_A);
             CloseMenuIcons(&mPromptButtons, 14, MENU_ICON_STATE_RETURN_RELEASE, MENU_ICON_STATE_RETURN_RELEASE, 2, 10,
                            5);
         } else if ((icon == 15 && (pressed & KEY_TOUCH) != 0) || (pressed & KEY_B) != 0) {
             mConfirmed = FALSE;
-            mFgmHandle.Play(37);
+            mFgmHandle.Play(SE_TAPCANCEL);
             CloseMenuIcons(&mPromptButtons, 15, MENU_ICON_STATE_RETURN_RELEASE, MENU_ICON_STATE_RETURN_RELEASE, 2, 10,
                            5);
         }
@@ -201,7 +202,7 @@ inline Saving::Saving(GameData *saveBuffer) : mFailed(FALSE), mSaveRequestsDone(
     SaveMessage *message = &mMessage;
     ShowSaveMessage(message, 0x012e0003);
     mSaveBuffer = saveBuffer;
-    gModeMgr->StartSoundSeqById(0x0031104f, 0);
+    gModeMgr->StartSoundSeqById(SOUND_SEQ_ID(GROUP_JINGLE, SEQ_SAVE_BRIDGE), 0);
 }
 
 inline Error::Error(s32 textId) : mShownFrames(0) {

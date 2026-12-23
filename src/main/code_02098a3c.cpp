@@ -7,6 +7,7 @@
 #include "main/code_0202a088.h"
 #include "main/code_020346f0.h"
 #include "main/code_020b6508.h"
+#include "main/code_020b7ce0.h"
 #include "main/code_020dc684.h"
 #include "main/code_020b4f84.h"
 #include "main/code_020b5148.h"
@@ -297,9 +298,9 @@ void MessageWindow::InitWindow(MessageWindowParams *params) {
     mStyle = params->mStyle;
     mUseFirstPalette = TRUE;
     mBlinkEnabled = FALSE;
-    mFgmHandle.Play(31);
-    mKeyWaitFgmNumber = 0x22;
-    mEndFgmNumber = 0x20;
+    mFgmHandle.Play(SE_OPEN_B);
+    mKeyWaitFgmNumber = SE_ENTER_B;
+    mEndFgmNumber = SE_CLOSE_B;
 }
 
 void MessageWindow::ResetFlagsAndArgs() {

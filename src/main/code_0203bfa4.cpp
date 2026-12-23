@@ -40,6 +40,7 @@
 #include "main/code_02001afc.h"
 #include "main/code_02047210.h"
 #include "main/code_02001650.h"
+#include "main/code_020b7ce0.h"
 
 #pragma thumb on
 
@@ -127,12 +128,12 @@ BOOL UpdateFootstepShake(Pokemon *pokemon) {
                         volume = 127;
                     }
                     if (volume > 24) {
-                        pokemon->mFgmHandle[0].Play(17);
+                        pokemon->mFgmHandle[0].Play(SE_POKE_FOOT02);
                         pokemon->mFgmHandle[0].SetVolume(volume);
                     }
                 }
             } else {
-                pokemon->mFgmHandle[0].Play(147);
+                pokemon->mFgmHandle[0].Play(SE_CAP_POKE_FOOT02);
             }
             StartMapShake(1);
         }

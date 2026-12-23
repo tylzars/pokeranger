@@ -12,6 +12,7 @@
 #include "main/code_0209b2f0.h"
 #include "main/code_020b2bd4.h"
 #include "main/code_020b2bfc.h"
+#include "main/code_020b7ce0.h"
 #include "main/code_020d93b4.h"
 #include "code_020d2d1c.h"
 #include "code_020c39b8.h"
@@ -1120,7 +1121,7 @@ void WarningTitleAnim::Update() {
     s32 starTime;
     s32 lastStarTime;
     if (mStreamRequested != 0) {
-        PlaySharedStream(&mStreamSoundOwner, 0xe2, 1);
+        PlaySharedStream(&mStreamSoundOwner, STRM_TITLE, 1);
         mStreamRequested = FALSE;
     }
     reg_GX_POWCNT;
@@ -1138,7 +1139,7 @@ void WarningTitleAnim::Update() {
             lastStarTime = lastStarTime * lastStarTime * lastStarTime / 0x493e0 / 50;
             if (starTime != lastStarTime) {
                 mFgmHandle.SetVolume(0x7f);
-                mFgmHandle.Play(0x50);
+                mFgmHandle.Play(SE_TITLE_SE01);
             }
         }
         if (lastFrames % 0xc6c < 0x12c && mElapsedFrames % 0xc6c >= 0x12c) {

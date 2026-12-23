@@ -30,6 +30,7 @@
 #include "code_020d2b04.h"
 #include "code_020d339c.h"
 #include "code_020d3544.h"
+#include "main/code_020b7ce0.h"
 #include "main/code_020d93b4.h"
 #include "main/code_020af21c.h"
 #include "main/code_020a5584.h"
@@ -204,10 +205,10 @@ ModeWarning::ModeWarning() {
         FS_CloseFile(&screenFile);
     }
     gModeMgr->ResetSoundGroups();
-    gModeMgr->LoadKind0SoundGroup(3);
-    gModeMgr->LoadKind0SoundGroup(2);
-    gModeMgr->LoadKind1SoundGroup(6);
-    gModeMgr->LoadKind3SoundGroup(4);
+    gModeMgr->LoadKind0SoundGroup(GROUP_COMMON);
+    gModeMgr->LoadKind0SoundGroup(GROUP_SYSTEM);
+    gModeMgr->LoadKind1SoundGroup(GROUP_FIELD_FGM);
+    gModeMgr->LoadKind3SoundGroup(GROUP_TITLE);
     {
         WarningTitleAnimPointer titleAnim(new WarningTitleAnim);
         SetWarningTitleAnim(this, titleAnim.Detach());

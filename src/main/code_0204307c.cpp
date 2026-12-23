@@ -45,6 +45,7 @@
 #include "main/code_0202c42c.h"
 #include "main/code_020935ec.h"
 #include "main/code_02047210.h"
+#include "main/code_020b7ce0.h"
 
 s32 gFacingHeadings[4] = {9651, 3217, -3217, -9651};
 
@@ -774,7 +775,7 @@ BOOL Pokemon::TryStartPlayerLaunch(Character *target) {
         } else {
             SetAnimation(5);
         }
-        mFgmHandle[0].Play(0x41);
+        mFgmHandle[0].Play(SE_EAT03);
         mStep = 2;
         return TRUE;
     }

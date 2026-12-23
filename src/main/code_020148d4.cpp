@@ -24,6 +24,7 @@
 #include "main/code_0201a444.h"
 #include "main/code_0201c21c.h"
 #include "main/code_02003260.h"
+#include "main/code_020b7ce0.h"
 #include "main/code_020d93b4.h"
 #include "main/code_0201a104.h"
 #include "main/code_0201b854.h"
@@ -1225,10 +1226,10 @@ void SetupStartAtMission1010(GameData *game) {
     SetupStartMembers(&game->mParties[game->mLocalPlayerIndex], FALSE);
     gMissionData->mRequestedId = 0x1010;
     gModeMgr->ResetSoundGroups();
-    gModeMgr->LoadKind0SoundGroup(3);
-    gModeMgr->LoadKind0SoundGroup(2);
-    gModeMgr->LoadKind1SoundGroup(6);
-    gModeMgr->LoadKind2SoundGroup(32);
+    gModeMgr->LoadKind0SoundGroup(GROUP_COMMON);
+    gModeMgr->LoadKind0SoundGroup(GROUP_SYSTEM);
+    gModeMgr->LoadKind1SoundGroup(GROUP_FIELD_FGM);
+    gModeMgr->LoadKind2SoundGroup(GROUP_HARBOR);
     nextMission.mMapId = 0;
     nextMission.mUnk_0d = 0;
     nextMission.mIsFreeMode = 0;

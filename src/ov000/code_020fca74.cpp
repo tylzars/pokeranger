@@ -12,6 +12,7 @@
 #include "main/code_0209b0fc.h"
 #include "main/code_0209b2f0.h"
 #include "main/code_020b2bd4.h"
+#include "main/code_020b7ce0.h"
 #include "main/code_020d93b4.h"
 #include "code_020c1718.h"
 #include "code_020c1750.h"
@@ -1092,7 +1093,7 @@ void TitleAnimation::Update() {
     s32 lastStarTime;
 
     if (mStreamRequested != 0) {
-        PlaySharedStream(&mStream, 226, 1);
+        PlaySharedStream(&mStream, STRM_TITLE, 1);
         mStreamRequested = FALSE;
     }
     if (((reg_GX_POWCNT & 0x8000) >> 15) == 0) {
@@ -1131,7 +1132,7 @@ void TitleAnimation::Update() {
             lastStarTime = lastFrames % TITLE_CYCLE_FRAMES + 300;
             if (starTime * starTime * starTime / 300000 / 50 !=
                 lastStarTime * lastStarTime * lastStarTime / 300000 / 50) {
-                mSoundPlayer.Play(80);
+                mSoundPlayer.Play(SE_TITLE_SE01);
             }
         }
         if (lastFrames % TITLE_CYCLE_FRAMES < TITLE_INTRO_FRAMES &&

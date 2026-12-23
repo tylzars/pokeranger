@@ -20,6 +20,7 @@
 #include "main/code_020148d4.h"
 #include "main/code_02001afc.h"
 #include "main/code_02047210.h"
+#include "main/code_020b7ce0.h"
 
 #pragma thumb on
 
@@ -38,7 +39,7 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
                 break;
             }
             velocity->y = velocity->y + (-(mAnim.mOffsetY >> 8) << 9);
-            mFgmHandle[0].Play(5);
+            mFgmHandle[0].Play(SE_LINE_SUCCESS);
             if (mGrown != 0) {
                 ResetGrowth();
             }
@@ -157,7 +158,7 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
             if (liftPosition.y <= 0) {
                 liftPosition.y = 0;
                 mVelocityY = 0x1000;
-                mFgmHandle[0].Play(60);
+                mFgmHandle[0].Play(SE_CAP_MISS);
                 mHidden = 0;
                 mStep = 30;
             } else if (GetNoInKind() != 82) {
@@ -214,7 +215,7 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
                 }
             }
             mCaptureRingVisible = 0;
-            mFgmHandle[0].Play(6);
+            mFgmHandle[0].Play(SE_DAMAGE01);
             mStep = 40;
             if (IsSpecies230To235() != FALSE && GetCapturePercent() >= 100) {
                 mStep = 36;
@@ -308,7 +309,7 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
             mDrawFlags |= BILLBOARD_FLAG_HIDDEN;
             mShadow.mHidden = 1;
             mCharacterFlags &= ~CHARACTER_FLAG_IN_PLAY;
-            mFgmHandle[0].Play(54);
+            mFgmHandle[0].Play(SE_CAP_SUCCESS);
             SetState(POKEMON_STATE_OUT_OF_PLAY);
             break;
     }

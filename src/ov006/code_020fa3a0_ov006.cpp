@@ -4,6 +4,7 @@
 #include "main/code_02001af4.h"
 #include "main/code_020148d4.h"
 #include "main/code_02001184.h"
+#include "main/code_020b7ce0.h"
 #include "main/code_020e89dc.h"
 #include "main/code_020af688.h"
 #include "main/code_020b090c.h"
@@ -226,7 +227,7 @@ FactoryBase *ModeLetter::UpdateMode() {
         return gFactoryModeDistselect;
     }
     if (mLetterFrames >= LETTER_PICTURE_FRAME && oldFrames < LETTER_PICTURE_FRAME) {
-        StartSoundSeqById(0x331032, 0x28);
+        StartSoundSeqById(SOUND_SEQ_ID(GROUP_INTRODUCTION, SEQ_INTRODUCTION), 0x28);
         u16 *pixel = (u16 *) G2_GetBG1CharPtr();
         for (u32 i = 0; i < 0x3000; i++) {
             *pixel++ = 0;

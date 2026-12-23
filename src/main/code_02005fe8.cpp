@@ -1,3 +1,4 @@
+#include "main/code_020b7ce0.h"
 #include "main/code_020dc684.h"
 #include "main/code_02005fe8.h"
 #include "main/code_02047210.h"
@@ -236,7 +237,7 @@ void ControlMove::PlayMoveFgm(Character *character) {
         s32 prevCommandPos = mPrevCommandPos;
         s32 commandPos = character->mAnim.mCommandPos;
         if ((prevCommandPos != commandPos && commandPos == 1) || (prevCommandPos != commandPos && commandPos == 5)) {
-            mFgmHandle.Play(0x51);
+            mFgmHandle.Play(SE_DOHDOH_STEP);
         }
         mPrevCommandPos = commandPos;
     } else {

@@ -1,4 +1,5 @@
 #include "ov000/code_020fa3a0.h"
+#include "main/code_020b7ce0.h"
 #include "main/code_020dc684.h"
 #include "main/code_020b1064.h"
 #include "main/code_02006e80.h"
@@ -194,10 +195,10 @@ inline HSN::HeapExpBuf::~HeapExpBuf() {}
 ModeTitle::ModeTitle() : mHeap(0x20000), mMenu(0), mTargetVolume(-1), mVolumeFadeTimer(0) {
     SetMenu(30, TRUE);
     gModeMgr->ResetSoundGroups();
-    gModeMgr->LoadKind0SoundGroup(3);
-    gModeMgr->LoadKind0SoundGroup(2);
-    gModeMgr->LoadKind1SoundGroup(6);
-    gModeMgr->LoadKind3SoundGroup(4);
+    gModeMgr->LoadKind0SoundGroup(GROUP_COMMON);
+    gModeMgr->LoadKind0SoundGroup(GROUP_SYSTEM);
+    gModeMgr->LoadKind1SoundGroup(GROUP_FIELD_FGM);
+    gModeMgr->LoadKind3SoundGroup(GROUP_TITLE);
     FadeInMainScreen(this, 60);
     gModeTitle = this;
 }
@@ -207,9 +208,9 @@ ModeTitle::~ModeTitle() {
     reg_GX_POWCNT = reg_GX_POWCNT & 0xffff7fff;
     reg_G2S_DB_BLDCNT = 0;
     gModeMgr->ResetSoundGroups();
-    gModeMgr->LoadKind0SoundGroup(3);
-    gModeMgr->LoadKind0SoundGroup(2);
-    gModeMgr->LoadKind1SoundGroup(6);
+    gModeMgr->LoadKind0SoundGroup(GROUP_COMMON);
+    gModeMgr->LoadKind0SoundGroup(GROUP_SYSTEM);
+    gModeMgr->LoadKind1SoundGroup(GROUP_FIELD_FGM);
     if (mMenu != NULL) {
         delete mMenu;
         mMenu = NULL;
@@ -627,13 +628,13 @@ s32 MenuFileSelect::UpdateMenu() {
             // Suspend data loaded correctly: offer to resume before the menu.
             if (mSaveResult == 0) {
                 mState = FILE_SELECT_STATE_RESUME_FADE;
-                mMenuFgm.Play(33);
+                mMenuFgm.Play(SE_ENTER_A);
                 StartMainFadeToBlack(this, 30);
                 StartSubFadeToBlack(this, 30);
                 gModeTitle->FadeVolume(0, 0x2d);
             } else {
                 mState = FILE_SELECT_STATE_MENU_OPEN;
-                mMenuFgm.Play(33);
+                mMenuFgm.Play(SE_ENTER_A);
                 StartMainFadeToBlack(this, 30);
                 StartSubFadeToBlack(this, 30);
             }
@@ -705,7 +706,7 @@ s32 MenuFileSelect::UpdateMenu() {
                 break;
             }
             mState = FILE_SELECT_STATE_LEAVE;
-            mMenuFgm.Play(33);
+            mMenuFgm.Play(SE_ENTER_A);
             switch (mChoice) {
                 case FILE_CHOICE_NEW_GAME:
                     // With a save already there, a new game shows a warning first.
@@ -795,7 +796,7 @@ s32 MenuFileSelect::UpdateMenu() {
             s32 menuPick = GetMenuPick(touchX, touchY);
             switch (menuPick) {
                 case 14:
-                    mMenuFgm.Play(36);
+                    mMenuFgm.Play(SE_TAP_A);
                     CloseMenuIcons(&mPromptButtons, (s8) (u8) menuPick, MENU_ICON_STATE_RETURN_RELEASE,
                                    MENU_ICON_STATE_RETURN_RELEASE, 2, 10, 5);
                     mState = FILE_SELECT_STATE_RESUME_YES_FADE;
@@ -809,7 +810,7 @@ s32 MenuFileSelect::UpdateMenu() {
                     }
                     break;
                 case 15:
-                    mMenuFgm.Play(37);
+                    mMenuFgm.Play(SE_TAPCANCEL);
                     CloseMenuIcons(&mPromptButtons, (s8) (u8) menuPick, MENU_ICON_STATE_RETURN_RELEASE,
                                    MENU_ICON_STATE_RETURN_RELEASE, 2, 10, 5);
                     mState = FILE_SELECT_STATE_DISCARD_ASK;
@@ -866,7 +867,7 @@ s32 MenuFileSelect::UpdateMenu() {
             s32 menuPick = GetMenuPick(touchX, touchY);
             switch (menuPick) {
                 case 14:
-                    mMenuFgm.Play(36);
+                    mMenuFgm.Play(SE_TAP_A);
                     CloseMenuIcons(&mPromptButtons, (s8) (u8) menuPick, MENU_ICON_STATE_RETURN_RELEASE,
                                    MENU_ICON_STATE_RETURN_RELEASE, 2, 10, 5);
                     mState = FILE_SELECT_STATE_DISCARD;
@@ -880,7 +881,7 @@ s32 MenuFileSelect::UpdateMenu() {
                     }
                     break;
                 case 15:
-                    mMenuFgm.Play(37);
+                    mMenuFgm.Play(SE_TAPCANCEL);
                     CloseMenuIcons(&mPromptButtons, (s8) (u8) menuPick, MENU_ICON_STATE_RETURN_RELEASE,
                                    MENU_ICON_STATE_RETURN_RELEASE, 2, 10, 5);
                     mState = FILE_SELECT_STATE_RESUME_ASK;

@@ -596,9 +596,9 @@ void ModeSoundLoad::StartSoundSeqWithGroup(s32 groupNo, s32 seqNo, s32 fadeFrame
     seqNo &= 0xffff0fff;
     if (StartSoundSeq(gSound, seqNo, fadeFrames) == FALSE) {
         gModeMgr->ResetSoundGroups();
-        gModeMgr->LoadKind0SoundGroup(3);
-        gModeMgr->LoadKind0SoundGroup(2);
-        gModeMgr->LoadKind1SoundGroup(6);
+        gModeMgr->LoadKind0SoundGroup(GROUP_COMMON);
+        gModeMgr->LoadKind0SoundGroup(GROUP_SYSTEM);
+        gModeMgr->LoadKind1SoundGroup(GROUP_FIELD_FGM);
         LoadKind3SoundGroup(groupNo);
         StartSoundSeq(gSound, seqNo, fadeFrames);
     }

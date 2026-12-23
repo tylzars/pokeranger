@@ -93,6 +93,7 @@ static u32 gNameselectLineTextIds[] = {0xce0006, 0xce0007, 0xce0008, 0xce0009, 0
 static CharVariantRange gFirstVariantRanges[] = {
     {139, 162, 2}, {164, 169, 2}, {175, 189, 3}, {235, 258, 2}, {260, 265, 2}, {271, 285, 3},
 };
+#include "main/code_020b7ce0.h"
 #include "main/code_020e89dc.h"
 #include "main/code_02001650.h"
 static u32 gNameselectKeyTextIds[] = {0xce0010};
@@ -191,7 +192,7 @@ void UpdateNameselectPlayerS(NameselectPlayerS *player) {
     if (player->mFgmTimer != 0) {
         player->mFgmTimer--;
         if (player->mFgmTimer == 0) {
-            player->mFgm.Play(18);
+            player->mFgm.Play(SE_RESULT_STAR);
         }
     }
     if (player->mEffect != NULL) {
@@ -346,7 +347,7 @@ BOOL UpdateNameselectSetString(NameselectSetString *keys, u16 *text) {
                     } else {
                         keys->mTextChanged = TRUE;
                     }
-                    keys->mFgm.Play(34);
+                    keys->mFgm.Play(SE_ENTER_B);
                     return TRUE;
                 }
                 // Delete: remove the last character, also when the name is full.
@@ -362,7 +363,7 @@ BOOL UpdateNameselectSetString(NameselectSetString *keys, u16 *text) {
                         }
                         text[keys->mPos] = 0;
                     }
-                    keys->mFgm.Play(32);
+                    keys->mFgm.Play(SE_CLOSE_B);
                     return FALSE;
                 }
             }
@@ -373,7 +374,7 @@ BOOL UpdateNameselectSetString(NameselectSetString *keys, u16 *text) {
                     if (keys->mPos < keys->mMaxLength - 1) {
                         keys->mPos = keys->mPos + 1;
                     }
-                    keys->mFgm.Play(34);
+                    keys->mFgm.Play(SE_ENTER_B);
                     keys->mTextChanged = TRUE;
                     return FALSE;
                 }
@@ -435,7 +436,7 @@ BOOL UpdateNameselectSetString(NameselectSetString *keys, u16 *text) {
                     keys->mPos = keys->mPos + 1;
                 }
             }
-            keys->mFgm.Play(34);
+            keys->mFgm.Play(SE_ENTER_B);
             keys->mTextChanged = TRUE;
         }
     }
@@ -835,7 +836,7 @@ s32 MenuNameselectFirst::UpdateNameselectMenu() {
             mTimer--;
         } else if ((GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0 ||
                    (GetPressedKeys(&gInputMgr->mInput) & KEY_A) != 0) {
-            mMenuFgm.Play(33);
+            mMenuFgm.Play(SE_ENTER_A);
             StartMenuClose();
         }
     } else if (IsMenuCloseDone() != FALSE) {
@@ -1153,14 +1154,14 @@ s32 MenuNameselectConfirm::UpdateMenu() {
             s32 button = GetPromptButton(gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
             switch (button) {
                 case 14:
-                    mMenuFgm.Play(33);
+                    mMenuFgm.Play(SE_ENTER_A);
                     mState = NAMESELECT_CONFIRM_STATE_CHOSEN;
                     CloseMenuIcons(&mPromptButtons, (u8) button, MENU_ICON_STATE_RETURN_RELEASE,
                                    MENU_ICON_STATE_RETURN_RELEASE, 2, 10, 5);
                     mNextMenuId = 34;
                     break;
                 case 15:
-                    mMenuFgm.Play(32);
+                    mMenuFgm.Play(SE_CLOSE_B);
                     mState = NAMESELECT_CONFIRM_STATE_CHOSEN;
                     CloseMenuIcons(&mPromptButtons, (u8) button, MENU_ICON_STATE_RETURN_RELEASE,
                                    MENU_ICON_STATE_RETURN_RELEASE, 2, 10, 5);
@@ -1309,7 +1310,7 @@ s32 MenuNameselectFinish::UpdateNameselectMenu() {
                     mState = NAMESELECT_FINISH_STATE_SHOW;
                     mTimer = 120;
                     SetObjParked(mIconObj, FALSE);
-                    mFgm.Play(107);
+                    mFgm.Play(SE_STAMP);
                 }
                 break;
             case NAMESELECT_FINISH_STATE_SHOW:

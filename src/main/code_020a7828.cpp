@@ -14,6 +14,7 @@
 #include "main/code_020148d4.h"
 #include "main/code_0201dba4.h"
 #include "main/code_02001afc.h"
+#include "main/code_020b7ce0.h"
 
 #pragma thumb on
 
@@ -103,7 +104,7 @@ void SetupTrialMap(Trial *trial) {
                 if (command->mVariant == 77) {
                     trial->mSoundSeqId = command->mArg2;
                 } else if (command->mVariant == 78) {
-                    trial->mSoundSeqId = 0x11000;
+                    trial->mSoundSeqId = SOUND_SEQ_ID(GROUP_BGMOFF, SEQ_BGMOFF);
                 }
                 command++;
                 break;

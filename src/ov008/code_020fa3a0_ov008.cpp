@@ -973,7 +973,7 @@ FactoryBase *ModeStaffroll::UpdateMode() {
     mStaffrollFrames = prevFrames + 1;
     frames = mStaffrollFrames;
     if (prevFrames < 120 && frames >= 120) {
-        StartSoundSeqById(0x441049, 0);
+        StartSoundSeqById(SOUND_SEQ_ID(GROUP_STAFFROLL, SEQ_STAFFROLL), 0);
     }
     if (mStaffrollFrames >= STAFFROLL_SCROLL_FRAME && mStaffrollFrames < STAFFROLL_END_FRAME) {
         input = &gInputMgr->mInput;

@@ -24,6 +24,7 @@
 #include "main/code_0209abc0.h"
 #include "main/code_020a604c.h"
 #include "main/code_0203f27c.h"
+#include "main/code_020b7ce0.h"
 
 #pragma thumb on
 
@@ -36,15 +37,15 @@ void StartTrial(Trial *trial) {
         command++;
     }
     if (command->mVariant == 1) {
-        if (gModeMgr->IsSoundGroupLoadedBelowKind3(6) == FALSE) {
+        if (gModeMgr->IsSoundGroupLoadedBelowKind3(GROUP_FIELD_FGM) == FALSE) {
             gModeMgr->UnloadSoundGroupsFromKind1();
-            gModeMgr->LoadKind1SoundGroup(6);
+            gModeMgr->LoadKind1SoundGroup(GROUP_FIELD_FGM);
         }
         SkipTrialMapSetup(trial);
     } else if (command->mVariant == 2) {
-        if (gModeMgr->IsSoundGroupLoadedBelowKind3(10) == FALSE) {
+        if (gModeMgr->IsSoundGroupLoadedBelowKind3(GROUP_CAPTURE_FGM) == FALSE) {
             gModeMgr->UnloadSoundGroupsFromKind1();
-            gModeMgr->LoadKind1SoundGroup(10);
+            gModeMgr->LoadKind1SoundGroup(GROUP_CAPTURE_FGM);
         }
         SetupTrialMap(trial);
     }

@@ -18,6 +18,7 @@
 #include "main/code_0204487c.h"
 #include "main/code_020020d4.h"
 #include "main/code_02042e7c.h"
+#include "main/code_020b7ce0.h"
 
 #pragma thumb on
 
@@ -78,9 +79,9 @@ void Pokemon::UpdateFallState(Vec3 *velocity) {
                 mUsesFlyingCollision = 0;
                 flags = mPokemonFlags;
                 if (flags & POKEMON_FLAG_REVEAL_FALL_ATTACK) {
-                    mFgmHandle[0].Play(0x54);
+                    mFgmHandle[0].Play(SE_ROCK_PEN02);
                 } else if (flags & POKEMON_FLAG_REVEAL_FALL) {
-                    mFgmHandle[0].Play(0x40);
+                    mFgmHandle[0].Play(SE_GLASS04);
                 }
                 mStateTimer = 10;
                 mStep = 1;

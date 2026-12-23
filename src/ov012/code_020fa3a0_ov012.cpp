@@ -44,6 +44,7 @@
 #include "main/code_0202b688.h"
 #include "main/code_0202b6cc.h"
 #include "main/code_0202b708.h"
+#include "main/code_020b7ce0.h"
 #include "code_020cbe2c.h"
 #include "file_archive_access_7.h"
 
@@ -118,8 +119,8 @@ ModeCheckSystem::ModeCheckSystem() : mMessageWindow(0), mSaveBlackFile(0), mSave
     mBeaconDownloadWork = new PixelByte[GetBeaconDownloadWorkSize()];
     mUnk_6040 = AllocBlock(0xf000);
     gModeMgr->ResetSoundGroups();
-    gModeMgr->LoadKind1SoundGroup(3);
-    gModeMgr->LoadKind1SoundGroup(2);
+    gModeMgr->LoadKind1SoundGroup(GROUP_COMMON);
+    gModeMgr->LoadKind1SoundGroup(GROUP_SYSTEM);
     gModeCheckSystem = this;
 }
 

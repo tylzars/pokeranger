@@ -2,6 +2,7 @@
 #include "main/code_02000dd8.h"
 #include "main/code_020621d8.h"
 #include "main/code_02029640.h"
+#include "main/code_020b7ce0.h"
 #include "main/code_020d93b4.h"
 #include "main/code_0206fd84.h"
 #include "main/code_02001afc.h"
@@ -595,10 +596,10 @@ void UpdateHpGauge(InfoHpGauge *gauge) {
                     if (gauge->mLevel < prevLevel) {
                         if (gauge->mLevel == HP_LEVEL_LOW) {
                             gauge->mLevelFgmTimer = 45;
-                            gauge->mLevelFgmId = 89;
+                            gauge->mLevelFgmId = SE_ALEART01;
                         } else if (gauge->mLevel == HP_LEVEL_LOWEST) {
                             gauge->mLevelFgmTimer = 45;
-                            gauge->mLevelFgmId = 90;
+                            gauge->mLevelFgmId = SE_ALEART02;
                         }
                     }
                 }

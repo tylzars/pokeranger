@@ -179,9 +179,9 @@ ModeTravelInit::ModeTravelInit() {
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | 0x10;
     SetIntrHandler(1, ModeTravelVBlank);
     gModeMgr->ResetSoundGroups();
-    gModeMgr->LoadKind0SoundGroup(3);
-    gModeMgr->LoadKind0SoundGroup(2);
-    gModeMgr->LoadKind1SoundGroup(6);
+    gModeMgr->LoadKind0SoundGroup(GROUP_COMMON);
+    gModeMgr->LoadKind0SoundGroup(GROUP_SYSTEM);
+    gModeMgr->LoadKind1SoundGroup(GROUP_FIELD_FGM);
 }
 
 void ModeTravelVBlank() {
@@ -229,16 +229,16 @@ FactoryBase *ModeTravel::UpdateMode() {
         StartMainScreenFadeToWhite(this, TRAVEL_FADE_FRAMES);
     }
     if (mElapsedFrames == TRAVEL_SPARK_FRAME) {
-        gModeMgr->LoadKind3SoundGroup(41);
-        mFgmHandle.Play(108);
+        gModeMgr->LoadKind3SoundGroup(GROUP_TITLE_ARRANGE10);
+        mFgmHandle.Play(SE_TITLE_STAR);
     }
     if (mElapsedFrames > TRAVEL_PLAYER_FRAME && mElapsedFrames < TRAVEL_SPARK_RETURN_FRAME) {
         if (mElapsedFrames % 49 == 20) {
-            mFgmHandle.Play(78);
+            mFgmHandle.Play(SE_FLAP);
         }
     }
     if (mElapsedFrames == TRAVEL_SPARK_RETURN_FRAME) {
-        mFgmHandle.Play(79);
+        mFgmHandle.Play(SE_OP_EFFECT);
     }
     mElapsedFrames++;
     if (mElapsedFrames >= TRAVEL_END_FRAME) {
@@ -317,7 +317,7 @@ void ModeTravel::DrawMode() {
             s32 logoFrames = frame - TRAVEL_LOGO_FRAME;
             s32 alpha;
             if (logoFrames == 60) {
-                PlaySharedStream(&mStreamSoundOwner, 0xe3, TRUE);
+                PlaySharedStream(&mStreamSoundOwner, STRM_TITLE10, TRUE);
             }
             // The logo fades in, holds and fades out.
             if (logoFrames <= 120) {

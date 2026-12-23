@@ -1,5 +1,6 @@
 #include "ov014/code_020fa3a0_ov014.h"
 #include "main/code_02006e80.h"
+#include "main/code_020b7ce0.h"
 #include "main/code_020e89dc.h"
 #include "main/code_0201f034.h"
 #include "main/code_0201dba4.h"
@@ -127,9 +128,9 @@ ModeDictionaryInit::ModeDictionaryInit() {
                       0x8000, 0x8000, 0xc000, 0xc000, 0x10000, 0x10000, 0x18000);
     ResetRanges(gRangeAllocator);
     gModeMgr->ResetSoundGroups();
-    gModeMgr->LoadKind1SoundGroup(3);
-    gModeMgr->LoadKind1SoundGroup(2);
-    StartSoundSeqById(0x281024, 30);
+    gModeMgr->LoadKind1SoundGroup(GROUP_COMMON);
+    gModeMgr->LoadKind1SoundGroup(GROUP_SYSTEM);
+    StartSoundSeqById(SOUND_SEQ_ID(GROUP_CHARACTER, SEQ_CHARACTER), 30);
     SetIntrHandler(1, ModeDictionaryVBlank);
 }
 
@@ -847,7 +848,7 @@ FactoryBase *ModeDictionary::UpdateList(s32 touchX, s32 touchY) {
                     }
                     mScrolling = TRUE;
                     if (mScrollBar.mKnobGrabbed != 0) {
-                        mSoundPlayer.Play(37);
+                        mSoundPlayer.Play(SE_TAPCANCEL);
                     }
                 } else {
                     mTappedRow = GetTappedRow(touchX, touchY);
@@ -857,12 +858,12 @@ FactoryBase *ModeDictionary::UpdateList(s32 touchX, s32 touchY) {
                 PressCursorObj(&mRowButtons[(mScroll + mTappedRow) % DICTIONARY_ROW_COUNT]->mCursorObj, 0, 0, 1, 0, 0);
                 mEntryIndex = mEntryIds[mScroll + mTappedRow];
                 SetDictionaryEntryRead(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mEntryIndex);
-                mSoundPlayer.Play(29);
+                mSoundPlayer.Play(SE_OPEN_A);
                 mStep = DICTIONARY_STEP_PICKED;
             } else {
                 if (IsBackPressed(touchX, touchY) != FALSE) {
                     PressCursorObj(&mBackButton->mCursorObj, 0, 2, 1, 0, 0);
-                    mSoundPlayer.Play(32);
+                    mSoundPlayer.Play(SE_CLOSE_B);
                     mStep = DICTIONARY_STEP_LEAVE;
                 }
             }
@@ -933,7 +934,7 @@ FactoryBase *ModeDictionary::UpdateDetailState1() {
         case DICTIONARY_STEP_INPUT:
             if (IsBackPressed(touchX, touchY) != FALSE) {
                 PressCursorObj(&mBackButton->mCursorObj, 0, 2, 1, 0, 0);
-                mSoundPlayer.Play(37);
+                mSoundPlayer.Play(SE_TAPCANCEL);
                 mStep = DICTIONARY_STEP_LEAVE;
             }
             break;
@@ -978,7 +979,7 @@ FactoryBase *ModeDictionary::UpdateDetailState2() {
         case DICTIONARY_STEP_INPUT:
             if (IsBackPressed(touchX, touchY) != FALSE) {
                 PressCursorObj(&mBackButton->mCursorObj, 0, 2, 1, 0, 0);
-                mSoundPlayer.Play(37);
+                mSoundPlayer.Play(SE_TAPCANCEL);
                 mStep = DICTIONARY_STEP_LEAVE;
             }
             break;
@@ -1025,7 +1026,7 @@ FactoryBase *ModeDictionary::UpdateDetailState3() {
         case DICTIONARY_STEP_INPUT:
             if (IsBackPressed(touchX, touchY) != FALSE) {
                 PressCursorObj(&mBackButton->mCursorObj, 0, 2, 1, 0, 0);
-                mSoundPlayer.Play(37);
+                mSoundPlayer.Play(SE_TAPCANCEL);
                 mStep = DICTIONARY_STEP_LEAVE;
             }
             break;

@@ -4,6 +4,7 @@
 #include "main/code_02001afc.h"
 #include "main/code_0206fd84.h"
 #include "main/code_020a5c54.h"
+#include "main/code_020b7ce0.h"
 
 #pragma thumb on
 
@@ -79,13 +80,13 @@ void UpdateMessageScript(MessageScript *runner) {
         case MSG_STATE_OPEN:
             AddMsgWindow(gMsgWindowMgr, runner->mWindow);
             OpenMsgWindow(runner->mWindow, runner->mWindowCol, runner->mWindowRow);
-            runner->mFgmHandle.Play(31);
+            runner->mFgmHandle.Play(SE_OPEN_B);
             runner->mState = MSG_STATE_PRINT;
             break;
         case MSG_STATE_KEY_WAIT:
             if (isPressed != 0) {
                 HideKeyWaitObj(gMsgWindowMgr);
-                runner->mFgmHandle.Play(34);
+                runner->mFgmHandle.Play(SE_ENTER_B);
                 StopWazaSound(gWazaSound, 0);
                 runner->mKeyDownFrames = 0;
                 runner->mSkipsDelays = 0;
@@ -109,7 +110,7 @@ void UpdateMessageScript(MessageScript *runner) {
             break;
         case MSG_STATE_REMOVE:
             RemoveMsgWindow(gMsgWindowMgr, runner->mWindow);
-            runner->mFgmHandle.Play(32);
+            runner->mFgmHandle.Play(SE_CLOSE_B);
             runner->mState = MSG_STATE_IDLE;
             break;
         case MSG_STATE_PRINT:

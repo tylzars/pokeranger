@@ -1,3 +1,4 @@
+#include "main/code_020b7ce0.h"
 #include "main/code_020dc684.h"
 #include "main/code_0209b2f0.h"
 #include "main/code_020a5584.h"
@@ -4581,9 +4582,9 @@ s32 ScriptThread::ScriptExecPlayer(s32 isWaiting) {
 
 void ReloadSoundForBaseSeq(s32 partyIndex, s32 seqId, s32 fadeFrames) {
     gModeMgr->ResetSoundGroups();
-    gModeMgr->LoadKind0SoundGroup(3);
-    gModeMgr->LoadKind0SoundGroup(2);
-    gModeMgr->LoadKind1SoundGroup(6);
+    gModeMgr->LoadKind0SoundGroup(GROUP_COMMON);
+    gModeMgr->LoadKind0SoundGroup(GROUP_SYSTEM);
+    gModeMgr->LoadKind1SoundGroup(GROUP_FIELD_FGM);
     LoadMapSoundGroup(GetMemberCharacter(&gGameData->mParties[partyIndex], 0)->mAccessMap);
     gModeMgr->SetBaseSoundSeq(seqId, fadeFrames);
 }
@@ -5351,7 +5352,7 @@ void RequestListedCapture(ScriptMgr *mgr, s32 partyIndex, s32 captureMapId, s32 
         request.mCaptureMapId = captureMapId;
     }
     if (captureSeqId == -1) {
-        captureSeqId = 0x91003;
+        captureSeqId = SOUND_SEQ_ID(GROUP_CAPTURE_BGM, SEQ_CAPTURE01);
     }
     request.mCaptureSeqId = captureSeqId;
     if ((mgr->mCaptureFlags & 1) != 0) {

@@ -39,6 +39,7 @@
 #include "main/code_020148d4.h"
 #include "main/code_0200568c.h"
 #include "main/code_0201dba4.h"
+#include "main/code_020b7ce0.h"
 
 #pragma thumb on
 // Restores HP one point at a time.
@@ -120,7 +121,7 @@ void Pokemon::UpdateHealState(Vec3 *velocity) {
             if (mStateTimer == 0) {
                 if (mStateCounter > 0 && gMenuMgr->mHp < gMenuMgr->mHpGauge.mHpMax) {
                     IncrementMenuHpGaugeHp(gMenuMgr);
-                    mFgmHandle[0].Play(0x3a);
+                    mFgmHandle[0].Play(SE_ICON_HEAL);
                     mStateCounter--;
                 } else {
                     mStateCounter = 0;

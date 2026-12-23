@@ -47,6 +47,7 @@
 #include "main/code_02044b28.h"
 #include "main/code_02007818.h"
 #include "main/code_020a604c.h"
+#include "main/code_020b7ce0.h"
 
 #pragma thumb on
 
@@ -143,7 +144,7 @@ void Pokemon::UpdateLaunchPlayerState(Vec3 *velocity) {
                             ((Pokemon *) mOtherObject.GetCharacter())->StartLaunchToward(&position);
                         }
                         SetCharacterHandle(&mOtherObject, NULL);
-                        mFgmHandle[0].Play(63);
+                        mFgmHandle[0].Play(SE_HAKU02);
                         if (mAnimData11 != 0) {
                             SetAnimation(11);
                             break;

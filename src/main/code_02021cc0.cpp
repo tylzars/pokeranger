@@ -6,6 +6,7 @@
 #include "main/code_020027b8.h"
 #include "main/code_0206facc.h"
 #include "main/code_0206fd84.h"
+#include "main/code_020b7ce0.h"
 #include "main/code_020daa10.h"
 #include "main/code_020dab14.h"
 #include "main/code_020b46d8.h"
@@ -854,7 +855,7 @@ void AdvanceCaptureLineType(CaptureLine *captureLine) {
     if (captureLine->mTypeTimer != 0) {
         return;
     }
-    captureLine->mFgmHandles[1].Play(13);
+    captureLine->mFgmHandles[1].Play(SE_TIMEUP);
     if (captureLine->mQueuedTypeCount > 0) {
         SetLineType(captureLine, captureLine->mQueuedTypes[0].mType, captureLine->mQueuedTypes[0].mDuration, 0);
         captureLine->mQueuedTypeCount--;
@@ -1921,10 +1922,10 @@ void UpdateLineTypeTimerFgm(CaptureLine *line) {
         case 60:
         case 120:
         case 180:
-            line->mFgmHandles[1].Play(22);
+            line->mFgmHandles[1].Play(SE_COUNTDOWN_B);
             break;
         case 0:
-            line->mFgmHandles[1].Play(13);
+            line->mFgmHandles[1].Play(SE_TIMEUP);
             break;
     }
 }

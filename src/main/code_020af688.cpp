@@ -10,6 +10,7 @@
 #include "main/code_020b447c.h"
 #include "main/code_020b45b8.h"
 #include "main/code_020b46fc.h"
+#include "main/code_020b7ce0.h"
 #include "main/code_020d93b4.h"
 #include "main/code_020d59ac.h"
 #include "code_020d3510.h"
@@ -441,7 +442,7 @@ void GiveItemToPlayer(Item *item, Player *player) {
         healAmount = item->mParam->mHealAmount;
         GetPlayerCharacter(&gGameData->mParties[playerIndex])->GetPosition();
         HSN::FgmHandle handle;
-        handle.HSN::FgmHandle::Play(0x38);
+        handle.HSN::FgmHandle::Play(SE_HEAL02);
         healedRecord = &gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[playerIndex]];
         SetHp(healedRecord, healedRecord->mHp + healAmount);
         SetMenuHpGaugeHp(gMenuMgr, gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[playerIndex]].mHp);
@@ -612,7 +613,7 @@ void UpdateEffectOrbit(EffectOrbit *orbit) {
                 rotation = ((u32) remaining << 27) >> 16;
                 orbit->mSpiralEndFrame = orbit->mOrbitFrames + 1;
                 if (frame == 29) {
-                    orbit->mFgm.Play(0x12);
+                    orbit->mFgm.Play(SE_RESULT_STAR);
                 }
             } else {
                 spiralEnd = orbit->mSpiralEndFrame;
