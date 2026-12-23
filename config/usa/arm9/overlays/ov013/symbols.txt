@@ -2,113 +2,113 @@ _ZN15CommuAntennaObjD1Ev kind:function(thumb,size=0x14) addr:0x020fa3a0 weak
 _ZN15CommuAntennaObjD0Ev kind:function(thumb,size=0x1c) addr:0x020fa3b4 weak
 _ZN18CommuScrollBarCtrl13CommuArrowObjD1Ev kind:function(thumb,size=0x24) addr:0x020fa3d0 weak
 _ZN18CommuScrollBarCtrl13CommuArrowObjD0Ev kind:function(thumb,size=0x2c) addr:0x020fa3f4 weak
-_ZN9ModeCommu19func_ov013_020fa420Eii kind:function(thumb,size=0x20) addr:0x020fa420
-_ZN9ModeCommu19func_ov013_020fa440Ev kind:function(thumb,size=0xc0) addr:0x020fa440
-_ZN9ModeCommu19func_ov013_020fa500EP19DeliveryMissionFile kind:function(thumb,size=0x5c) addr:0x020fa500
-_ZN9ModeCommu19func_ov013_020fa55cEPh kind:function(thumb,size=0x3a) addr:0x020fa55c
-_ZN9ModeCommu19func_ov013_020fa598Ei kind:function(thumb,size=0x38) addr:0x020fa598
-_ZN9ModeCommu19func_ov013_020fa5d0Eiii kind:function(thumb,size=0x4a) addr:0x020fa5d0
-_ZN9ModeCommu19func_ov013_020fa61cEv kind:function(thumb,size=0xe8) addr:0x020fa61c
-_ZN9ModeCommu19func_ov013_020fa704Ei kind:function(thumb,size=0x54) addr:0x020fa704
-_ZN9ModeCommu19func_ov013_020fa758Ev kind:function(thumb,size=0x30) addr:0x020fa758
-_ZN9ModeCommu19func_ov013_020fa788Ei kind:function(thumb,size=0xc0) addr:0x020fa788
-_ZN9ModeCommu19func_ov013_020fa848EiiPPt kind:function(thumb,size=0x364) addr:0x020fa848
-_ZN9ModeCommu19func_ov013_020fabacEjPPt kind:function(thumb,size=0xe0) addr:0x020fabac
-_ZN9ModeCommu19func_ov013_020fac8cEv kind:function(thumb,size=0x158) addr:0x020fac8c
-_ZN9ModeCommu19func_ov013_020fade4Eiiiii kind:function(thumb,size=0xc8) addr:0x020fade4
-_ZN9ModeCommu19func_ov013_020faeacEv kind:function(thumb,size=0x40) addr:0x020faeac
-_ZN9ModeCommu19func_ov013_020faeecEv kind:function(thumb,size=0x68) addr:0x020faeec
-_ZN9ModeCommu19func_ov013_020faf54Ev kind:function(thumb,size=0x44) addr:0x020faf54
-_ZN9ModeCommu19func_ov013_020faf98Eh kind:function(thumb,size=0x1c) addr:0x020faf98
-_ZN9ModeCommu19func_ov013_020fafb4Eh kind:function(thumb,size=0x3c) addr:0x020fafb4
-_ZN9ModeCommu19func_ov013_020faff0Eii kind:function(thumb,size=0x2bc) addr:0x020faff0
-_ZN9ModeCommu19func_ov013_020fb2acEii kind:function(thumb,size=0x1e4) addr:0x020fb2ac
-_ZN9ModeCommu19func_ov013_020fb490Eii kind:function(thumb,size=0x3b0) addr:0x020fb490
-_ZN9ModeCommu19func_ov013_020fb840Eii kind:function(thumb,size=0x67c) addr:0x020fb840
-_ZN9ModeCommu19func_ov013_020fbebcEii kind:function(thumb,size=0x648) addr:0x020fbebc
-_ZN9ModeCommu19func_ov013_020fc504Eii kind:function(thumb,size=0x60c) addr:0x020fc504
-_ZN9ModeCommu19func_ov013_020fcb10Eii kind:function(thumb,size=0x654) addr:0x020fcb10
-_ZN9ModeCommu19func_ov013_020fd164Eii kind:function(thumb,size=0x278) addr:0x020fd164
-_ZN9ModeCommu19func_ov013_020fd3dcEii kind:function(thumb,size=0xe8) addr:0x020fd3dc
-_ZN9ModeCommu19func_ov013_020fd4c4Eii kind:function(thumb,size=0x158) addr:0x020fd4c4
-_ZN9ModeCommu19func_ov013_020fd61cEii kind:function(thumb,size=0x194) addr:0x020fd61c
-_ZN9ModeCommu19func_ov013_020fd7b0Eii kind:function(thumb,size=0x360) addr:0x020fd7b0
-_ZN9ModeCommu19func_ov013_020fdb10Eii kind:function(thumb,size=0x1dc) addr:0x020fdb10
-_ZN9ModeCommu19func_ov013_020fdcecEii kind:function(thumb,size=0x46c) addr:0x020fdcec
-_ZN9ModeCommu19func_ov013_020fe158Eii kind:function(thumb,size=0x304) addr:0x020fe158
-_ZN9ModeCommu19func_ov013_020fe45cEii kind:function(thumb,size=0x388) addr:0x020fe45c
-_ZN9ModeCommu19func_ov013_020fe7e4Eii kind:function(thumb,size=0x2d4) addr:0x020fe7e4
-_ZN9ModeCommu19func_ov013_020feab8Eii kind:function(thumb,size=0x654) addr:0x020feab8
-_ZN9ModeCommu19func_ov013_020ff10cEii kind:function(thumb,size=0x73c) addr:0x020ff10c
-_ZN9ModeCommu19func_ov013_020ff848Ev kind:function(thumb,size=0x54) addr:0x020ff848
-_ZN9ModeCommu19func_ov013_020ff89cEv kind:function(thumb,size=0xa4) addr:0x020ff89c
-_ZN9ModeCommu19func_ov013_020ff940Ev kind:function(thumb,size=0xa4) addr:0x020ff940
-_ZN9ModeCommu19func_ov013_020ff9e4Eii kind:function(thumb,size=0x54) addr:0x020ff9e4
-_ZN9ModeCommu19func_ov013_020ffa38Eii kind:function(thumb,size=0x60) addr:0x020ffa38
-_ZN9ModeCommu19func_ov013_020ffa98Eii kind:function(thumb,size=0x54) addr:0x020ffa98
-_ZN9ModeCommu19func_ov013_020ffaecEv kind:function(thumb,size=0x154) addr:0x020ffaec
-_ZN9ModeCommu19func_ov013_020ffc40Ei kind:function(thumb,size=0x2d8) addr:0x020ffc40
-_ZN9ModeCommu19func_ov013_020fff18Eii kind:function(thumb,size=0x1dc) addr:0x020fff18
-_ZN9ModeCommu19func_ov013_021000f4Ei kind:function(thumb,size=0x2a4) addr:0x021000f4
-_ZN9ModeCommu19func_ov013_02100398EPt kind:function(thumb,size=0x158) addr:0x02100398
-_ZN9ModeCommu19func_ov013_021004f0EPt kind:function(thumb,size=0x158) addr:0x021004f0
-_ZN9ModeCommu19func_ov013_02100648Ei kind:function(thumb,size=0x210) addr:0x02100648
-_ZN9ModeCommu19func_ov013_02100858EPt kind:function(thumb,size=0x154) addr:0x02100858
-_ZN9ModeCommu19func_ov013_021009acEPt kind:function(thumb,size=0x154) addr:0x021009ac
-_ZN9ModeCommu19func_ov013_02100b00EPt kind:function(thumb,size=0x1c0) addr:0x02100b00
-_ZN9ModeCommu19func_ov013_02100cc0Ev kind:function(thumb,size=0x2d4) addr:0x02100cc0
-_ZN9ModeCommu19func_ov013_02100f94Ev kind:function(thumb,size=0x2cc) addr:0x02100f94
-_ZN9ModeCommu19func_ov013_02101260Ev kind:function(thumb,size=0x170) addr:0x02101260
-_ZN9ModeCommu19func_ov013_021013d0Ej kind:function(thumb,size=0x16c) addr:0x021013d0
-_ZN9ModeCommu19func_ov013_0210153cEjPt kind:function(thumb,size=0x178) addr:0x0210153c
-_ZN9ModeCommu19func_ov013_021016b4EjPti kind:function(thumb,size=0x1c4) addr:0x021016b4
-_ZN9ModeCommu19func_ov013_02101878Ej kind:function(thumb,size=0x16c) addr:0x02101878
-_ZN9ModeCommu19func_ov013_021019e4Ev kind:function(thumb,size=0x38) addr:0x021019e4
-_ZN9ModeCommu19func_ov013_02101a1cEv kind:function(thumb,size=0x38) addr:0x02101a1c
-_ZN9ModeCommu19func_ov013_02101a54Ev kind:function(thumb,size=0x44) addr:0x02101a54
-_ZN9ModeCommu19func_ov013_02101a98Ev kind:function(thumb,size=0x44) addr:0x02101a98
-_ZN9ModeCommu19func_ov013_02101adcEv kind:function(thumb,size=0x3c) addr:0x02101adc
-_ZN9ModeCommu19func_ov013_02101b18Ev kind:function(thumb,size=0x3c) addr:0x02101b18
-_ZN9ModeCommu19func_ov013_02101b54Ev kind:function(thumb,size=0x40) addr:0x02101b54
-_ZN9ModeCommu19func_ov013_02101b94Ev kind:function(thumb,size=0x34) addr:0x02101b94
-_ZN9ModeCommu19func_ov013_02101bc8Ev kind:function(thumb,size=0x3c) addr:0x02101bc8
-_ZN9ModeCommu19func_ov013_02101c04Ev kind:function(thumb,size=0x34) addr:0x02101c04
-_ZN9ModeCommu19func_ov013_02101c38Eii kind:function(thumb,size=0x34) addr:0x02101c38
-_ZN9ModeCommu19func_ov013_02101c6cEv kind:function(thumb,size=0x104) addr:0x02101c6c
-_ZN9ModeCommu19func_ov013_02101d70Ev kind:function(thumb,size=0x108) addr:0x02101d70
-_ZN9ModeCommu19func_ov013_02101e78Ev kind:function(thumb,size=0x180) addr:0x02101e78
-_ZN9ModeCommu19func_ov013_02101ff8Ejiij kind:function(thumb,size=0x154) addr:0x02101ff8
-_ZN9ModeCommu19func_ov013_0210214cEv kind:function(thumb,size=0x12c) addr:0x0210214c
-_ZN9ModeCommu19func_ov013_02102278Ev kind:function(thumb,size=0x164) addr:0x02102278
-_ZN9ModeCommu19func_ov013_021023dcEv kind:function(thumb,size=0x194) addr:0x021023dc
-_ZN9ModeCommu19func_ov013_02102570Ev kind:function(thumb,size=0x3f4) addr:0x02102570
-_ZN9ModeCommu19func_ov013_02102964Ei kind:function(thumb,size=0x6c) addr:0x02102964
-_ZN9ModeCommu19func_ov013_021029d0Ev kind:function(thumb,size=0x128) addr:0x021029d0
-_ZN9ModeCommu19func_ov013_02102af8Ev kind:function(thumb,size=0x18c) addr:0x02102af8
-_ZN9ModeCommu19func_ov013_02102c84Ei kind:function(thumb,size=0x1a4) addr:0x02102c84
-_ZN9ModeCommu19func_ov013_02102e28EPKc kind:function(thumb,size=0xc0) addr:0x02102e28
-_ZN9ModeCommu19func_ov013_02102ee8EPKcsi kind:function(thumb,size=0xe8) addr:0x02102ee8
-_ZN9ModeCommu19func_ov013_02102fd0Ej kind:function(thumb,size=0x12c) addr:0x02102fd0
+_ZN9ModeCommu10RequestSeqEii kind:function(thumb,size=0x20) addr:0x020fa420
+_ZN9ModeCommu13SetupWirelessEv kind:function(thumb,size=0xc0) addr:0x020fa440
+_ZN9ModeCommu16CopyDeliveryTextEP19DeliveryMissionFile kind:function(thumb,size=0x5c) addr:0x020fa500
+_ZN9ModeCommu18ParseDeliveryIndexEPh kind:function(thumb,size=0x3a) addr:0x020fa55c
+_ZN9ModeCommu10IsLeapYearEi kind:function(thumb,size=0x38) addr:0x020fa598
+_ZN9ModeCommu17CountDaysInMonthsEiii kind:function(thumb,size=0x4a) addr:0x020fa5d0
+_ZN9ModeCommu24CountDaysSinceStoredDateEv kind:function(thumb,size=0xe8) addr:0x020fa61c
+_ZN9ModeCommu15SetBeaconStatusEi kind:function(thumb,size=0x54) addr:0x020fa704
+_ZN9ModeCommu17PlaceCharacterObjEv kind:function(thumb,size=0x30) addr:0x020fa758
+_ZN9ModeCommu16ShowCharacterObjEi kind:function(thumb,size=0xc0) addr:0x020fa788
+_ZN9ModeCommu10UpdateListEiiPPt kind:function(thumb,size=0x364) addr:0x020fa848
+_ZN9ModeCommu9SetupListEjPPt kind:function(thumb,size=0xe0) addr:0x020fabac
+_ZN9ModeCommu12UpdatePromptEv kind:function(thumb,size=0x158) addr:0x020fac8c
+_ZN9ModeCommu14ShowTextWindowEiiiii kind:function(thumb,size=0xc8) addr:0x020fade4
+_ZN9ModeCommu14HideTextWindowEv kind:function(thumb,size=0x40) addr:0x020faeac
+_ZN9ModeCommu15ReturnToTopMenuEv kind:function(thumb,size=0x68) addr:0x020faeec
+_ZN9ModeCommu17SetSaveErrorStateEv kind:function(thumb,size=0x44) addr:0x020faf54
+_ZN9ModeCommu13SetErrorStateEh kind:function(thumb,size=0x1c) addr:0x020faf98
+_ZN9ModeCommu8SetStateEh kind:function(thumb,size=0x3c) addr:0x020fafb4
+_ZN9ModeCommu23UpdatePasswordSaveStateEii kind:function(thumb,size=0x2bc) addr:0x020faff0
+_ZN9ModeCommu25UpdatePasswordAcceptStateEii kind:function(thumb,size=0x1e4) addr:0x020fb2ac
+_ZN9ModeCommu24UpdatePasswordEntryStateEii kind:function(thumb,size=0x3b0) addr:0x020fb490
+_ZN9ModeCommu19UpdatePeerSendStateEii kind:function(thumb,size=0x67c) addr:0x020fb840
+_ZN9ModeCommu22UpdatePeerConfirmStateEii kind:function(thumb,size=0x648) addr:0x020fbebc
+_ZN9ModeCommu19UpdatePeerListStateEii kind:function(thumb,size=0x60c) addr:0x020fc504
+_ZN9ModeCommu21UpdatePeerSearchStateEii kind:function(thumb,size=0x654) addr:0x020fcb10
+_ZN9ModeCommu20UpdateEggReportStateEii kind:function(thumb,size=0x278) addr:0x020fd164
+_ZN9ModeCommu20UpdateSaveErrorStateEii kind:function(thumb,size=0xe8) addr:0x020fd3dc
+_ZN9ModeCommu16UpdateErrorStateEii kind:function(thumb,size=0x158) addr:0x020fd4c4
+_ZN9ModeCommu19UpdateWeakLinkStateEii kind:function(thumb,size=0x194) addr:0x020fd61c
+_ZN9ModeCommu23UpdateDeliverySaveStateEii kind:function(thumb,size=0x360) addr:0x020fd7b0
+_ZN9ModeCommu25UpdateCartridgeGaugeStateEii kind:function(thumb,size=0x1dc) addr:0x020fdb10
+_ZN9ModeCommu24UpdateCartridgeReadStateEii kind:function(thumb,size=0x46c) addr:0x020fdcec
+_ZN9ModeCommu19UpdateDownloadStateEii kind:function(thumb,size=0x304) addr:0x020fe158
+_ZN9ModeCommu21UpdateBeaconInfoStateEii kind:function(thumb,size=0x388) addr:0x020fe45c
+_ZN9ModeCommu23UpdateBeaconSearchStateEii kind:function(thumb,size=0x2d4) addr:0x020fe7e4
+_ZN9ModeCommu23UpdateDeliveryListStateEii kind:function(thumb,size=0x654) addr:0x020feab8
+_ZN9ModeCommu18UpdateTopMenuStateEii kind:function(thumb,size=0x73c) addr:0x020ff10c
+_ZN9ModeCommu14UpdateSubBlendEv kind:function(thumb,size=0x54) addr:0x020ff848
+_ZN9ModeCommu15UpdateSubScrollEv kind:function(thumb,size=0xa4) addr:0x020ff89c
+_ZN9ModeCommu16UpdateMainScrollEv kind:function(thumb,size=0xa4) addr:0x020ff940
+_ZN9ModeCommu13IsBackPressedEii kind:function(thumb,size=0x54) addr:0x020ff9e4
+_ZN9ModeCommu20GetTouchedListButtonEii kind:function(thumb,size=0x60) addr:0x020ffa38
+_ZN9ModeCommu20GetTouchedMenuButtonEii kind:function(thumb,size=0x54) addr:0x020ffa98
+_ZN9ModeCommu18PrintPasswordTitleEv kind:function(thumb,size=0x154) addr:0x020ffaec
+_ZN9ModeCommu17PrintPeerSendTextEi kind:function(thumb,size=0x2d8) addr:0x020ffc40
+_ZN9ModeCommu17PrintTitleAndBodyEii kind:function(thumb,size=0x1dc) addr:0x020fff18
+_ZN9ModeCommu19PrintDeliveryDetailEi kind:function(thumb,size=0x2a4) addr:0x021000f4
+_ZN9ModeCommu14PrintGuideTextEPt kind:function(thumb,size=0x158) addr:0x02100398
+_ZN9ModeCommu14PrintTitleTextEPt kind:function(thumb,size=0x158) addr:0x021004f0
+_ZN9ModeCommu17PrintPeerInfoTextEi kind:function(thumb,size=0x210) addr:0x02100648
+_ZN9ModeCommu15PrintStatusTextEPt kind:function(thumb,size=0x154) addr:0x02100858
+_ZN9ModeCommu16PrintMessageTextEPt kind:function(thumb,size=0x154) addr:0x021009ac
+_ZN9ModeCommu17PrintPasswordTextEPt kind:function(thumb,size=0x1c0) addr:0x02100b00
+_ZN9ModeCommu14PrintYesNoTextEv kind:function(thumb,size=0x2d4) addr:0x02100cc0
+_ZN9ModeCommu17PrintDayCountTextEv kind:function(thumb,size=0x2cc) addr:0x02100f94
+_ZN9ModeCommu20PrintStartButtonTextEv kind:function(thumb,size=0x170) addr:0x02101260
+_ZN9ModeCommu22PrintConfirmButtonTextEj kind:function(thumb,size=0x16c) addr:0x021013d0
+_ZN9ModeCommu19PrintListButtonTextEjPt kind:function(thumb,size=0x178) addr:0x0210153c
+_ZN9ModeCommu19PrintMenuButtonTextEjPti kind:function(thumb,size=0x1c4) addr:0x021016b4
+_ZN9ModeCommu19PrintBackButtonTextEj kind:function(thumb,size=0x16c) addr:0x02101878
+_ZN9ModeCommu17ReleaseRnet9UpObjEv kind:function(thumb,size=0x38) addr:0x021019e4
+_ZN9ModeCommu18ReleaseDayCountObjEv kind:function(thumb,size=0x38) addr:0x02101a1c
+_ZN9ModeCommu18ReleaseStartButtonEv kind:function(thumb,size=0x44) addr:0x02101a54
+_ZN9ModeCommu20ReleaseConfirmButtonEv kind:function(thumb,size=0x44) addr:0x02101a98
+_ZN9ModeCommu18ReleaseListButtonsEv kind:function(thumb,size=0x3c) addr:0x02101adc
+_ZN9ModeCommu18ReleaseMenuButtonsEv kind:function(thumb,size=0x3c) addr:0x02101b18
+_ZN9ModeCommu16PlaceAntennaIconEv kind:function(thumb,size=0x40) addr:0x02101b54
+_ZN9ModeCommu15PlaceRnet9UpObjEv kind:function(thumb,size=0x34) addr:0x02101b94
+_ZN9ModeCommu16PlaceDayCountObjEv kind:function(thumb,size=0x3c) addr:0x02101bc8
+_ZN9ModeCommu16PlaceStartButtonEv kind:function(thumb,size=0x34) addr:0x02101c04
+_ZN9ModeCommu18PlaceConfirmButtonEii kind:function(thumb,size=0x34) addr:0x02101c38
+_ZN9ModeCommu14InitRnet9UpObjEv kind:function(thumb,size=0x104) addr:0x02101c6c
+_ZN9ModeCommu15InitDayCountObjEv kind:function(thumb,size=0x108) addr:0x02101d70
+_ZN9ModeCommu15InitStartButtonEv kind:function(thumb,size=0x180) addr:0x02101e78
+_ZN9ModeCommu17InitConfirmButtonEjiij kind:function(thumb,size=0x154) addr:0x02101ff8
+_ZN9ModeCommu15InitListButtonsEv kind:function(thumb,size=0x12c) addr:0x0210214c
+_ZN9ModeCommu18InitEggMenuButtonsEv kind:function(thumb,size=0x164) addr:0x02102278
+_ZN9ModeCommu15InitMenuButtonsEv kind:function(thumb,size=0x194) addr:0x021023dc
+_ZN9ModeCommu9InitIconsEv kind:function(thumb,size=0x3f4) addr:0x02102570
+_ZN9ModeCommu18QueueSubBgPalettesEi kind:function(thumb,size=0x6c) addr:0x02102964
+_ZN9ModeCommu17LoadSubBgPalettesEv kind:function(thumb,size=0x128) addr:0x021029d0
+_ZN9ModeCommu14LoadSubBg2And3Ev kind:function(thumb,size=0x18c) addr:0x02102af8
+_ZN9ModeCommu14LoadSubBg0And1Ei kind:function(thumb,size=0x1a4) addr:0x02102c84
+_ZN9ModeCommu11LoadMainBg3EPKc kind:function(thumb,size=0xc0) addr:0x02102e28
+_ZN9ModeCommu11LoadMainBg1EPKcsi kind:function(thumb,size=0xe8) addr:0x02102ee8
+_ZN9ModeCommu11LoadMainBg2Ej kind:function(thumb,size=0x12c) addr:0x02102fd0
 _ZN9ModeCommu8DrawModeEv kind:function(thumb,size=0x80) addr:0x021030fc
 _ZN9ModeCommu10UpdateModeEv kind:function(thumb,size=0x258) addr:0x0210317c
 _ZN9ModeCommuD0Ev kind:function(thumb,size=0x494) addr:0x021033d4
 _ZN9ModeCommuD1Ev kind:function(thumb,size=0x490) addr:0x02103868
 _ZN9ModeCommuC1Ev kind:function(thumb,size=0x890) addr:0x02103cf8
 _ZN13ModeCommuInitC2Ev kind:function(thumb,size=0x2f0) addr:0x02104588
-_Z19func_ov013_02104878v kind:function(thumb,size=0x18) addr:0x02104878
-_Z19func_ov013_02104890P3Objaii kind:function(thumb,size=0x20) addr:0x02104890
+_Z15ModeCommuVBlankv kind:function(thumb,size=0x18) addr:0x02104878
+_Z9ShowObjAtP3Objaii kind:function(thumb,size=0x20) addr:0x02104890
 _ZN14CommuSetString14CommuCursorSubD0Ev kind:function(thumb,size=0x1c) addr:0x021048b0
 _ZN14CommuSetString14CommuCursorSubD1Ev kind:function(thumb,size=0x14) addr:0x021048cc
 _ZN14CommuSetString14CommuCursorSubC1EPh kind:function(thumb,size=0x38) addr:0x021048e0
-_ZN14CommuSetString11CommuCursor19func_ov013_02104918Ehiiia kind:function(thumb,size=0x98) addr:0x02104918
-_ZN14CommuSetString11CommuCursor19func_ov013_021049b0Ev kind:function(thumb,size=0x3c) addr:0x021049b0
-_ZN14CommuSetString11CommuCursor19func_ov013_021049ecEi kind:function(thumb,size=0x80) addr:0x021049ec
+_ZN14CommuSetString11CommuCursor5PlaceEhiiia kind:function(thumb,size=0x98) addr:0x02104918
+_ZN14CommuSetString11CommuCursor13DrawWithAlphaEv kind:function(thumb,size=0x3c) addr:0x021049b0
+_ZN14CommuSetString11CommuCursor6UpdateEi kind:function(thumb,size=0x80) addr:0x021049ec
 _ZN14CommuSetString11CommuCursorD0Ev kind:function(thumb,size=0x34) addr:0x02104a6c
 _ZN14CommuSetString11CommuCursorD1Ev kind:function(thumb,size=0x30) addr:0x02104aa0
 _ZN14CommuSetString11CommuCursorC1EP12ObjDescEntry kind:function(thumb,size=0x94) addr:0x02104ad0
-_ZN18UnkStruct_021048b019func_ov013_02104b64Ev kind:function(thumb,size=0xc) addr:0x02104b64
-_ZN18UnkStruct_021048b019func_ov013_02104b70EPtii kind:function(thumb,size=0x288) addr:0x02104b70
-_ZN18UnkStruct_021048b019func_ov013_02104df8Ev kind:function(thumb,size=0x14) addr:0x02104df8
+_ZN18UnkStruct_021048b04DrawEv kind:function(thumb,size=0xc) addr:0x02104b64
+_ZN18UnkStruct_021048b06UpdateEPtii kind:function(thumb,size=0x288) addr:0x02104b70
+_ZN18UnkStruct_021048b05ResetEv kind:function(thumb,size=0x14) addr:0x02104df8
 _ZN18UnkStruct_021048b0D1Ev kind:function(thumb,size=0x62) addr:0x02104e0c
 _ZN18UnkStruct_021048b0C1Eh kind:function(thumb,size=0x158) addr:0x02104e70
 _ZN18CommuScrollBarCtrl7func_v5Ejj kind:function(thumb,size=0x80) addr:0x02104fc8
@@ -119,70 +119,70 @@ _ZN18CommuScrollBarCtrl7func_v0Ev kind:function(thumb,size=0x20c) addr:0x021051a
 _ZN18CommuScrollBarCtrl7func_v2Eii kind:function(thumb,size=0x68) addr:0x021053b8
 _ZN18CommuScrollBarCtrlD1Ev kind:function(thumb,size=0x48) addr:0x02105420
 _ZN18CommuScrollBarCtrlC1Ei kind:function(thumb,size=0x48) addr:0x02105468
-_ZN18CommuScrollBarCtrl13CommuArrowObj19func_ov013_021054b0Ev kind:function(thumb,size=0x10) addr:0x021054b0
+_ZN18CommuScrollBarCtrl13CommuArrowObj11ShowBrieflyEv kind:function(thumb,size=0x10) addr:0x021054b0
 _ZN18CommuScrollBarCtrl13CommuArrowObj9UpdateObjEv kind:function(thumb,size=0x22) addr:0x021054c0
-_ZN18UnkStruct_0210578419func_ov013_021054e4Ei kind:function(thumb,size=0x1c) addr:0x021054e4
-_ZN18UnkStruct_0210578419func_ov013_02105500Eii kind:function(thumb,size=0xfc) addr:0x02105500
-_ZN18UnkStruct_0210578419func_ov013_021055fcEi kind:function(thumb,size=0x1a) addr:0x021055fc
-_ZN18UnkStruct_0210578419func_ov013_02105618Ei kind:function(thumb,size=0x4c) addr:0x02105618
-_ZN18UnkStruct_0210578419func_ov013_02105664Ev kind:function(thumb,size=0x1c) addr:0x02105664
-_ZN18UnkStruct_0210578419func_ov013_02105680Ev kind:function(thumb,size=0x8c) addr:0x02105680
+_ZN18UnkStruct_0210578413SetAllScriptsEi kind:function(thumb,size=0x1c) addr:0x021054e4
+_ZN18UnkStruct_021057848SetStateEii kind:function(thumb,size=0xfc) addr:0x02105500
+_ZN18UnkStruct_0210578412SetAllStatesEi kind:function(thumb,size=0x1a) addr:0x021055fc
+_ZN18UnkStruct_0210578413ResetPositionEi kind:function(thumb,size=0x4c) addr:0x02105618
+_ZN18UnkStruct_021057844DrawEv kind:function(thumb,size=0x1c) addr:0x02105664
+_ZN18UnkStruct_021057846UpdateEv kind:function(thumb,size=0x8c) addr:0x02105680
 _ZN12CommuEggCtrl8CommuEggD0Ev kind:function(thumb,size=0x40) addr:0x0210570c weak
 _ZN18UnkStruct_02105784D1Ev kind:function(thumb,size=0x36) addr:0x0210574c
 _ZN18UnkStruct_02105784C1Ev kind:function(thumb,size=0xd4) addr:0x02105784
-_ZN12CommuEggCtrl8CommuEgg19func_ov013_02105858Ev kind:function(thumb,size=0x170) addr:0x02105858
-_ZN12CommuEggCtrl8CommuEgg19func_ov013_021059c8Ei kind:function(thumb,size=0x34) addr:0x021059c8
-_ZN12CommuEggCtrl8CommuEgg19func_ov013_021059fcEii kind:function(thumb,size=0x28) addr:0x021059fc
-_ZN12CommuEggCtrl8CommuEgg19func_ov013_02105a24Eiii kind:function(thumb,size=0x44) addr:0x02105a24
-_ZN12CommuEggCtrl8CommuEgg19func_ov013_02105a68Eii kind:function(thumb,size=0x20) addr:0x02105a68
-_ZN12CommuEggCtrl8CommuEgg19func_ov013_02105a88Ei kind:function(thumb,size=0x24) addr:0x02105a88
-_ZN12CommuEggCtrl8CommuEgg19func_ov013_02105aacEP12ObjDescEntry kind:function(thumb,size=0x30) addr:0x02105aac
-_ZN12CommuEggCtrl8CommuEgg19func_ov013_02105adcEv kind:function(thumb,size=0x40) addr:0x02105adc
-_ZN12CommuEggCtrl8CommuEgg19func_ov013_02105b1cEv kind:function(thumb,size=0x164) addr:0x02105b1c
+_ZN12CommuEggCtrl8CommuEgg10ExecScriptEv kind:function(thumb,size=0x170) addr:0x02105858
+_ZN12CommuEggCtrl8CommuEgg9SetScriptEi kind:function(thumb,size=0x34) addr:0x021059c8
+_ZN12CommuEggCtrl8CommuEgg10StartAngleEii kind:function(thumb,size=0x28) addr:0x021059fc
+_ZN12CommuEggCtrl8CommuEgg10StartScaleEiii kind:function(thumb,size=0x44) addr:0x02105a24
+_ZN12CommuEggCtrl8CommuEgg10StartAlphaEii kind:function(thumb,size=0x20) addr:0x02105a68
+_ZN12CommuEggCtrl8CommuEgg9StartMoveEi kind:function(thumb,size=0x24) addr:0x02105a88
+_ZN12CommuEggCtrl8CommuEgg7SetDescEP12ObjDescEntry kind:function(thumb,size=0x30) addr:0x02105aac
+_ZN12CommuEggCtrl8CommuEgg13DrawWithAlphaEv kind:function(thumb,size=0x40) addr:0x02105adc
+_ZN12CommuEggCtrl8CommuEgg6UpdateEv kind:function(thumb,size=0x164) addr:0x02105b1c
 _ZN12CommuEggCtrl8CommuEggC1Eh kind:function(thumb,size=0x108) addr:0x02105c80
-_ZN16CommuMachineCtrl12CommuMachine19func_ov013_02105d88Eii kind:function(thumb,size=0x5c) addr:0x02105d88
-_ZN18UnkStruct_02105e8819func_ov013_02105de4Ei kind:function(thumb,size=0x24) addr:0x02105de4
-_ZN18UnkStruct_02105e8819func_ov013_02105e08Ei kind:function(thumb,size=0x50) addr:0x02105e08
-_ZN18UnkStruct_02105e8819func_ov013_02105e58Ev kind:function(thumb,size=0x18) addr:0x02105e58
-_ZN18UnkStruct_02105e8819func_ov013_02105e70Ev kind:function(thumb,size=0x18) addr:0x02105e70
+_ZN16CommuMachineCtrl12CommuMachine15SetDescAndLevelEii kind:function(thumb,size=0x5c) addr:0x02105d88
+_ZN18UnkStruct_02105e8814SetMachineDescEi kind:function(thumb,size=0x24) addr:0x02105de4
+_ZN18UnkStruct_02105e885LowerEi kind:function(thumb,size=0x50) addr:0x02105e08
+_ZN18UnkStruct_02105e884DrawEv kind:function(thumb,size=0x18) addr:0x02105e58
+_ZN18UnkStruct_02105e886UpdateEv kind:function(thumb,size=0x18) addr:0x02105e70
 _ZN18UnkStruct_02105e88C1Ev kind:function(thumb,size=0x6c) addr:0x02105e88
-_ZN16CommuMachineCtrl12CommuMachine19func_ov013_02105ef4Ei kind:function(thumb,size=0x14) addr:0x02105ef4
-_ZN16CommuMachineCtrl12CommuMachine19func_ov013_02105f08Ea kind:function(thumb,size=0x2c) addr:0x02105f08
-_ZN16CommuMachineCtrl12CommuMachine19func_ov013_02105f34Ev kind:function(thumb,size=0x38) addr:0x02105f34
-_ZN16CommuMachineCtrl12CommuMachine19func_ov013_02105f6cEv kind:function(thumb,size=0xa0) addr:0x02105f6c
+_ZN16CommuMachineCtrl12CommuMachine9StartMoveEi kind:function(thumb,size=0x14) addr:0x02105ef4
+_ZN16CommuMachineCtrl12CommuMachine7SetDescEa kind:function(thumb,size=0x2c) addr:0x02105f08
+_ZN16CommuMachineCtrl12CommuMachine16DrawWithMaterialEv kind:function(thumb,size=0x38) addr:0x02105f34
+_ZN16CommuMachineCtrl12CommuMachine6UpdateEv kind:function(thumb,size=0xa0) addr:0x02105f6c
 _ZN16CommuMachineCtrl12CommuMachineD0Ev kind:function(thumb,size=0x44) addr:0x0210600c
 _ZN16CommuMachineCtrl12CommuMachineD1Ev kind:function(thumb,size=0x40) addr:0x02106050
 _ZN16CommuMachineCtrl12CommuMachineC1Ei kind:function(thumb,size=0x198) addr:0x02106090
-_ZN18UnkStruct_02106a3019func_ov013_02106228Eiiiiiiii kind:function(thumb,size=0x118) addr:0x02106228
-_ZN18UnkStruct_02106a3019func_ov013_02106340Eii kind:function(thumb,size=0x500) addr:0x02106340
-_ZN18UnkStruct_02106a3019func_ov013_02106840Ei kind:function(thumb,size=0x1a) addr:0x02106840
-_ZN18UnkStruct_02106a3019func_ov013_0210685cEv kind:function(thumb,size=0x1c) addr:0x0210685c
-_ZN18UnkStruct_02106a3019func_ov013_02106878Eii kind:function(thumb,size=0x188) addr:0x02106878
+_ZN18UnkStruct_02106a3012DoPathsCrossEiiiiiiii kind:function(thumb,size=0x118) addr:0x02106228
+_ZN18UnkStruct_02106a308SetStateEii kind:function(thumb,size=0x500) addr:0x02106340
+_ZN18UnkStruct_02106a3012SetAllStatesEi kind:function(thumb,size=0x1a) addr:0x02106840
+_ZN18UnkStruct_02106a304DrawEv kind:function(thumb,size=0x1c) addr:0x0210685c
+_ZN18UnkStruct_02106a306UpdateEii kind:function(thumb,size=0x188) addr:0x02106878
 _ZN18UnkStruct_02106a30D1Ev kind:function(thumb,size=0x2e) addr:0x02106a00
 _ZN18UnkStruct_02106a30C1Ev kind:function(thumb,size=0x54) addr:0x02106a30
-_ZN13CommuCharCtrl9CommuChar19func_ov013_02106a84Eii kind:function(thumb,size=0x7c) addr:0x02106a84
-_ZN13CommuCharCtrl9CommuChar19func_ov013_02106b00Ei kind:function(thumb,size=0x24) addr:0x02106b00
-_ZN13CommuCharCtrl9CommuChar19func_ov013_02106b24Eiii kind:function(thumb,size=0x9c) addr:0x02106b24
-_ZN13CommuCharCtrl9CommuChar19func_ov013_02106bc0Ea kind:function(thumb,size=0x28) addr:0x02106bc0
-_ZN13CommuCharCtrl9CommuChar19func_ov013_02106be8Ev kind:function(thumb,size=0x44) addr:0x02106be8
-_ZN13CommuCharCtrl9CommuChar19func_ov013_02106c2cEv kind:function(thumb,size=0xc4) addr:0x02106c2c
+_ZN13CommuCharCtrl9CommuChar8IsTappedEii kind:function(thumb,size=0x7c) addr:0x02106a84
+_ZN13CommuCharCtrl9CommuChar11SetMirroredEi kind:function(thumb,size=0x24) addr:0x02106b00
+_ZN13CommuCharCtrl9CommuChar9StartMoveEiii kind:function(thumb,size=0x9c) addr:0x02106b24
+_ZN13CommuCharCtrl9CommuChar7SetDescEa kind:function(thumb,size=0x28) addr:0x02106bc0
+_ZN13CommuCharCtrl9CommuChar16DrawWithMaterialEv kind:function(thumb,size=0x44) addr:0x02106be8
+_ZN13CommuCharCtrl9CommuChar6UpdateEv kind:function(thumb,size=0xc4) addr:0x02106c2c
 _ZN13CommuCharCtrl9CommuCharD0Ev kind:function(thumb,size=0x44) addr:0x02106cf0
 _ZN13CommuCharCtrl9CommuCharD1Ev kind:function(thumb,size=0x40) addr:0x02106d34
 _ZN13CommuCharCtrl9CommuCharC1Ei kind:function(thumb,size=0x144) addr:0x02106d74
-_ZN15CommuAntennaObj19func_ov013_02106eb8Eh kind:function(thumb,size=0x1a) addr:0x02106eb8
+_ZN15CommuAntennaObj10SetVisibleEh kind:function(thumb,size=0x1a) addr:0x02106eb8
 _ZN15CommuAntennaObj9UpdateObjEv kind:function(thumb,size=0x4c) addr:0x02106ed4
-_Z19func_ov013_02106f20j kind:function(thumb,size=0x14) addr:0x02106f20
+_Z18ReceiveBeaconEventj kind:function(thumb,size=0x14) addr:0x02106f20
 _ZN13ModeCommuInitD1Ev kind:function(thumb,size=0x14) addr:0x02106f34 weak
 _ZN13ModeCommuInitD0Ev kind:function(thumb,size=0x1c) addr:0x02106f48 weak
 _ZN12CommuEggCtrl8CommuEggD1Ev kind:function(thumb,size=0x3c) addr:0x02106f64 weak
 _Z19DoesTextMatchDigestPtj kind:function(thumb,size=0x8c) addr:0x02106fa0
-data_ov013_0210702c kind:data(any) addr:0x0210702c local
+gWirelessGameParameter kind:data(any) addr:0x0210702c local
 @8889 kind:data(any) addr:0x02107038 local
 @8893 kind:data(any) addr:0x02107048 local
-data_ov013_02107060 kind:data(any) addr:0x02107060 local
-data_ov013_02107064 kind:data(any) addr:0x02107064 local
-data_ov013_0210706c kind:data(any) addr:0x0210706c local
-data_ov013_02107074 kind:data(any) addr:0x02107074 local
+gBlankText kind:data(any) addr:0x02107060 local
+gEggDescNames kind:data(any) addr:0x02107064 local
+gHyoujiDescNames kind:data(any) addr:0x0210706c local
+gMachineDescNames kind:data(any) addr:0x02107074 local
 _ZTS9ModeCommu kind:data(any) addr:0x0210707c weak
 @7556 kind:data(any) addr:0x02107088 local
 _ZTIN18CommuScrollBarCtrl13CommuArrowObjE kind:data(any) addr:0x02107094 weak
@@ -196,40 +196,40 @@ _ZTI9ModeCommu kind:data(any) addr:0x021070e8 weak
 _ZTI13ModeCommuInit kind:data(any) addr:0x021070f4 weak
 _ZTI18CommuScrollBarCtrl kind:data(any) addr:0x02107100 weak
 @7559 kind:data(any) addr:0x0210710c local
-data_ov013_0210711c kind:data(any) addr:0x0210711c local
-data_ov013_0210712c kind:data(any) addr:0x0210712c local
+gCommuStandObjDescName kind:data(any) addr:0x0210711c local
+gYattaObjDescName kind:data(any) addr:0x0210712c local
 @7553 kind:data(any) addr:0x0210713c local
 @7554 kind:data(any) addr:0x0210714c local
 @7560 kind:data(any) addr:0x0210715c local
-data_ov013_0210716c kind:data(any) addr:0x0210716c local
-data_ov013_0210717c kind:data(any) addr:0x0210717c local
-data_ov013_0210718c kind:data(any) addr:0x0210718c local
+gSeikouObjDescName kind:data(any) addr:0x0210716c local
+gActionObjDescName kind:data(any) addr:0x0210717c local
+gCommuFontTable kind:data(any) addr:0x0210718c local
 _ZTS13ModeCommuInit kind:data(any) addr:0x0210719c weak
 @7557 kind:data(any) addr:0x021071ac local
-data_ov013_021071bc kind:data(any) addr:0x021071bc local
-data_ov013_021071cc kind:data(any) addr:0x021071cc local
+gBiribiriObjDescName kind:data(any) addr:0x021071bc local
+gErrorTextIds kind:data(any) addr:0x021071cc local
 @7558 kind:data(any) addr:0x021071dc local
 _ZTS15CommuAntennaObj kind:data(any) addr:0x021071f0 weak
-data_ov013_02107204 kind:data(any) addr:0x02107204 local
+gKyorokyoroObjDescName kind:data(any) addr:0x02107204 local
 _ZTS18CommuScrollBarCtrl kind:data(any) addr:0x02107218 weak
 @7552 kind:data(any) addr:0x02107230 local
 _ZTVN16CommuMachineCtrl12CommuMachineE kind:data(any) addr:0x02107248
 data_ov013_02107250 kind:data(any) addr:0x02107250
-data_ov013_02107260 kind:data(any) addr:0x02107260 local
+gEggScripts kind:data(any) addr:0x02107260 local
 _ZTVN13CommuCharCtrl9CommuCharE kind:data(any) addr:0x02107278
 data_ov013_02107280 kind:data(any) addr:0x02107280
 _ZTVN14CommuSetString11CommuCursorE kind:data(any) addr:0x02107290
 data_ov013_02107298 kind:data(any) addr:0x02107298
-data_ov013_021072a8 kind:data(any) addr:0x021072a8 local
+gMenuRnet1DatName kind:data(any) addr:0x021072a8 local
 @7549 kind:data(any) addr:0x021072c0 local
 _ZTSN13CommuCharCtrl9CommuCharE kind:data(any) addr:0x021072dc weak
 _ZTV15CommuAntennaObj kind:data(any) addr:0x021072f8
 data_ov013_02107300 kind:data(any) addr:0x02107300
 _ZTVN14CommuSetString14CommuCursorSubE kind:data(any) addr:0x02107314
 data_ov013_0210731c kind:data(any) addr:0x0210731c
-data_ov013_02107330 kind:data(any) addr:0x02107330 local
-data_ov013_0210734c kind:data(any) addr:0x0210734c local
-data_ov013_02107368 kind:data(any) addr:0x02107368 local
+gMenuHaishinBDatName kind:data(any) addr:0x02107330 local
+gMenuRnet5Up1DatName kind:data(any) addr:0x0210734c local
+gMenuRnet5Up2DatName kind:data(any) addr:0x02107368 local
 @7550 kind:data(any) addr:0x02107384 local
 @7551 kind:data(any) addr:0x021073a0 local
 _ZTVN18CommuScrollBarCtrl13CommuArrowObjE kind:data(any) addr:0x021073bc
@@ -239,19 +239,19 @@ _ZTV18CommuScrollBarCtrl kind:data(any) addr:0x021073f8
 data_ov013_02107400 kind:data(any) addr:0x02107400
 _ZTSN16CommuMachineCtrl12CommuMachineE kind:data(any) addr:0x02107418 weak
 _ZTSN14CommuSetString14CommuCursorSubE kind:data(any) addr:0x0210743c weak
-data_ov013_02107460 kind:data(any) addr:0x02107460 local
+gCharDescNames kind:data(any) addr:0x02107460 local
 _ZTSN18CommuScrollBarCtrl13CommuArrowObjE kind:data(any) addr:0x02107484 weak
-data_ov013_021074ac kind:data(any) addr:0x021074ac local
-data_ov013_021074dc kind:data(any) addr:0x021074dc local
-data_ov013_02107510 kind:data(any) addr:0x02107510 local
-data_ov013_02107570 kind:data(any) addr:0x02107570 local
-data_ov013_021075d0 kind:data(any) addr:0x021075d0 local
-data_ov013_02107640 kind:data(any) addr:0x02107640 local
-data_ov013_02107778 kind:data(any) addr:0x02107778 local
-data_ov013_021078d4 kind:data(any) addr:0x021078d4 local
+gSubBgFileNames kind:data(any) addr:0x021074ac local
+gRecoverEggText kind:data(any) addr:0x021074dc local
+gEggScript3 kind:data(any) addr:0x02107510 local
+gEggScript4 kind:data(any) addr:0x02107570 local
+gTitleBodyIds kind:data(any) addr:0x021075d0 local
+gEggScript5 kind:data(any) addr:0x02107640 local
+gEggScript0 kind:data(any) addr:0x02107778 local
+gEggScript1 kind:data(any) addr:0x021078d4 local
 _ZTV9ModeCommu kind:data(any) addr:0x02107a30
 data_ov013_02107a38 kind:data(any) addr:0x02107a38
-data_ov013_02107c18 kind:data(any) addr:0x02107c18 local
+gEggScript2 kind:data(any) addr:0x02107c18 local
 @11656 kind:data(any) addr:0x02107ea0 local
 @12141 kind:data(any) addr:0x02107eb0 local
 @12304 kind:data(any) addr:0x02107ec8 local
@@ -288,5 +288,5 @@ data_ov013_02108388 kind:data(any) addr:0x02108388
 _ZTSN12CommuEggCtrl8CommuEggE kind:data(any) addr:0x02108398 weak
 _ZTIN12CommuEggCtrl8CommuEggE kind:data(any) addr:0x021083b4 weak
 gTextDigests kind:data(any) addr:0x021083c0 local
-data_ov013_021083e0 kind:bss addr:0x021083e0 local
-data_ov013_021083e4 kind:bss addr:0x021083e4 local
+gModeCommu kind:bss addr:0x021083e0 local
+gCommuEffects kind:bss addr:0x021083e4 local

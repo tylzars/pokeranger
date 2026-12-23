@@ -50,9 +50,9 @@ public:
     }
     CommuCursor(ObjDescEntry *a);
     virtual ~CommuCursor();
-    void func_ov013_02104918(u8 a, s32 b, s32 c, s32 d, s8 e);
-    void func_ov013_021049b0();
-    void func_ov013_021049ec(s32 a);
+    void Place(u8 a, s32 b, s32 c, s32 d, s8 e);
+    void DrawWithAlpha();
+    void Update(s32 a);
 
     /* 2b0 */ s16 mUnk_2b0;
     /* 2b2 */ s16 mUnk_2b2;
@@ -65,21 +65,22 @@ public:
 // Which link level the antenna shows.
 #define COMMU_ANTENNA_BEACON 0
 #define COMMU_ANTENNA_PEER 1
+// sprite showing the wireless link level
 class CommuAntennaObj : public Obj {
 public:
     static void operator delete(void *a) {
         ::operator delete(a);
     }
     CommuAntennaObj(u16 a) : Obj(a) {
-        mUnk_4c = COMMU_ANTENNA_BEACON;
-        mUnk_4d = 0;
+        mKind = COMMU_ANTENNA_BEACON;
+        mVisible = 0;
     }
     virtual ~CommuAntennaObj() {}
-    void func_ov013_02106eb8(u8 a);
+    void SetVisible(u8 a);
     virtual void UpdateObj();
 
-    /* 4c */ u8 mUnk_4c;
-    /* 4d */ u8 mUnk_4d;
+    /* 4c */ u8 mKind;
+    /* 4d */ u8 mVisible;
 };
 
 inline BgMgrBase::~BgMgrBase() {}
@@ -87,20 +88,41 @@ inline BgMgrBase::~BgMgrBase() {}
 inline BgMgr::~BgMgr() {
     gBgMgr = 0;
 }
+#define CHAR_STATE_STOP 0
+#define CHAR_STATE_ENTER 1
+#define CHAR_STATE_WANDER 2
+#define CHAR_STATE_HURIMUKI 3
+#define CHAR_STATE_KYOROKYORO 4
+#define CHAR_STATE_MITSUKETA 5
+#define CHAR_STATE_JUNBI 6
+#define CHAR_STATE_BIRIBIRI 7
+#define CHAR_STATE_YATTA 8
+#define CHAR_STATE_ZANNEN 9
+#define CHAR_STATE_LEAVE 10
+#define CHAR_DESC_WALK 0
+#define CHAR_DESC_RUN 1
+#define CHAR_DESC_HURIMUKI 2
+#define CHAR_DESC_KYOROKYORO 3
+#define CHAR_DESC_MITSUKETA 4
+#define CHAR_DESC_JUNBI 5
+#define CHAR_DESC_BIRIBIRI 6
+#define CHAR_DESC_YATTA 7
+#define CHAR_DESC_ZANNEN 8
 
+// a character of the delivery screen: it walks in, wanders and reacts
 class CommuCharCtrl::CommuChar : public Billboard {
 public:
     CommuChar(s32 a);
     virtual ~CommuChar();
-    void func_ov013_02106b00(s32 a);
-    void func_ov013_02106bc0(s8 a);
+    void SetMirrored(s32 a);
+    void SetDesc(s8 a);
     static void *operator new(unsigned long a) {
         return ::operator new(a);
     }
-    void func_ov013_02106be8();
-    void func_ov013_02106c2c();
-    BOOL func_ov013_02106a84(s32 a, s32 b);
-    void func_ov013_02106b24(s32 b, s32 c, s32 d);
+    void DrawWithMaterial();
+    void Update();
+    BOOL IsTapped(s32 a, s32 b);
+    void StartMove(s32 b, s32 c, s32 d);
 
     /* 2b0 */ void *mUnk_2b0;
     /* 2b4 */ ObjDescEntry *mUnk_2b4[9];
@@ -113,15 +135,16 @@ public:
     /* 2ea */ u8 mUnk_2ea;
 };
 
+// one of the two machine sprites
 class CommuMachineCtrl::CommuMachine : public Billboard {
 public:
     CommuMachine(s32 a);
     virtual ~CommuMachine();
-    void func_ov013_02105d88(s32 a, s32 b);
-    void func_ov013_02105ef4(s32 a);
-    void func_ov013_02105f08(s8 a);
-    void func_ov013_02105f34();
-    void func_ov013_02105f6c();
+    void SetDescAndLevel(s32 a, s32 b);
+    void StartMove(s32 a);
+    void SetDesc(s8 a);
+    void DrawWithMaterial();
+    void Update();
 
     /* 2b0 */ void *mUnk_2b0;
     /* 2b4 */ ObjDescEntry *mUnk_2b4[2];
@@ -146,7 +169,7 @@ public:
         }
         virtual ~CommuArrowObj() {}
         virtual void UpdateObj();
-        void func_ov013_021054b0();
+        void ShowBriefly();
 
         /* 70 */ s32 mUnk_70;
     };
@@ -160,8 +183,8 @@ public:
     virtual s32 func_v4(s32 a, s32 b);
     virtual s32 func_v5(u32 a, u32 b);
 
-    /* 1c */ void *mUnk_1c;
-    /* 20 */ CommuArrowObj *mUnk_20[4];
+    /* 1c */ void *mFile;
+    /* 20 */ CommuArrowObj *mArrowObjs[4];
 };
 
 #include "ov015/code_02108400.h"
@@ -181,11 +204,11 @@ struct Unk0210922c {
 
 #include "main/code_0201f150.h"
 
-void func_ov013_02106f20(u32 a);
+void ReceiveBeaconEvent(u32 event);
 
-struct Unk021075d0 {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ u32 mUnk_04;
+struct TitleBodyIds {
+    /* 00 */ u32 mTitleId;
+    /* 04 */ u32 mBodyId;
 };
 
 #include "main/code_02096248.h"
@@ -201,37 +224,38 @@ static inline u32 GetCommuObjBufferSize(CompressibleFile *file, s32 count) {
     return (((GetFileDataSize(file) >> 2) + 1) << 2) * count;
 }
 
-struct Unk021074ac {
-    /* 00 */ const char *mUnk_00;
-    /* 04 */ const char *mUnk_04;
+struct SubBgFileNames {
+    /* 00 */ const char *mSubBg0Name;
+    /* 04 */ const char *mSubBg1Name;
 };
 
 class EffectMgr;
 
-void func_ov013_02104878();
-void func_ov013_02104890(Obj *a, s8 b, s32 c, s32 d);
+void ModeCommuVBlank();
+void ShowObjAt(Obj *obj, s8 number, s32 x, s32 y);
 
 #include "main/code_020b7ac8.h"
 
+// the keyboard that types a password
 class UnkStruct_021048b0 {
 public:
     UnkStruct_021048b0(u8 a);
     ~UnkStruct_021048b0();
-    void func_ov013_02104b64();
-    BOOL func_ov013_02104b70(u16 *a, s32 b, s32 c);
-    void func_ov013_02104df8();
+    void Draw();
+    BOOL Update(u16 *a, s32 b, s32 c);
+    void Reset();
 
     /* 00 */ HSN::FgmHandle mUnk_00;
-    /* 10 */ CommuSetString::CommuCursor *mUnk_10;
-    /* 14 */ CommuSetString::CommuCursorSub *mUnk_14;
-    /* 18 */ CommuSetString::CommuCursorSub *mUnk_18;
-    /* 1c */ CommuSetString::CommuCursorSub *mUnk_1c;
-    /* 20 */ void *mUnk_20;
-    /* 24 */ void *mUnk_24;
-    /* 28 */ s8 mUnk_28;
-    /* 29 */ s8 mUnk_29;
-    /* 2a */ u8 mUnk_2a;
-    /* 2b */ u8 mUnk_2b;
+    /* 10 */ CommuSetString::CommuCursor *mKeyCursor;
+    /* 14 */ CommuSetString::CommuCursorSub *mPosCursor;
+    /* 18 */ CommuSetString::CommuCursorSub *mPosObj;
+    /* 1c */ CommuSetString::CommuCursorSub *mTextObj;
+    /* 20 */ void *mCursorFile;
+    /* 24 */ void *mPasswordCursorFile;
+    /* 28 */ s8 mMaxLength;
+    /* 29 */ s8 mPos;
+    /* 2a */ u8 mEnabled;
+    /* 2b */ u8 mTextChanged;
     /* 2c */ s8 mUnk_2c;
 };
 
@@ -239,45 +263,46 @@ class UnkStruct_02105784 {
 public:
     UnkStruct_02105784();
     ~UnkStruct_02105784();
-    void func_ov013_02105618(s32 a);
-    void func_ov013_021054e4(s32 a);
-    void func_ov013_02105500(s32 a, s32 b);
-    void func_ov013_02105664();
-    void func_ov013_02105680();
-    void func_ov013_021055fc(s32 b);
+    void ResetPosition(s32 a);
+    void SetAllScripts(s32 a);
+    void SetState(s32 a, s32 b);
+    void Draw();
+    void Update();
+    void SetAllStates(s32 b);
 
-    /* 00 */ void *mUnk_00;
-    /* 04 */ ObjDescEntry *mUnk_04[2];
-    /* 0c */ CommuEggCtrl::CommuEgg *mUnk_0c[2];
-    /* 14 */ u8 mUnk_14[2];
-    /* 16 */ u8 mUnk_16[2];
+    /* 00 */ void *mFile;
+    /* 04 */ ObjDescEntry *mDescs[2];
+    /* 0c */ CommuEggCtrl::CommuEgg *mEggs[2];
+    /* 14 */ u8 mStates[2];
+    /* 16 */ u8 mPrevStates[2];
 };
 
-struct Unk0210570cB {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
+struct EggCommand {
+    /* 00 */ u16 mCommand;
+    /* 02 */ u16 mFrameCount;
+    /* 04 */ s32 mFirstArg;
+    /* 08 */ s32 mSecondArg;
 };
 
+// an egg that runs a table of scale, fade, turn, effect and sound commands
 class CommuEggCtrl::CommuEgg : public Billboard {
 public:
     CommuEgg(u8 a);
     virtual ~CommuEgg() {}
-    void func_ov013_02105858();
-    void func_ov013_021059c8(s32 a);
-    void func_ov013_02105a88(s32 a);
-    void func_ov013_02105aac(ObjDescEntry *a);
-    void func_ov013_02105b1c();
+    void ExecScript();
+    void SetScript(s32 a);
+    void StartMove(s32 a);
+    void SetDesc(ObjDescEntry *a);
+    void Update();
     static void *operator new(unsigned long a) {
         return ::operator new(a);
     }
-    void func_ov013_021059fc(s32 a, s32 b);
-    void func_ov013_02105a24(s32 a, s32 b, s32 c);
-    void func_ov013_02105a68(s32 a, s32 b);
-    void func_ov013_02105adc();
+    void StartAngle(s32 a, s32 b);
+    void StartScale(s32 a, s32 b, s32 c);
+    void StartAlpha(s32 a, s32 b);
+    void DrawWithAlpha();
 
-    /* 2b0 */ Unk0210570cB *mUnk_2b0;
+    /* 2b0 */ EggCommand *mUnk_2b0;
     /* 2b4 */ EffectEmitter *mUnk_2b4;
     /* 2b8 */ s32 mUnk_2b8;
     /* 2bc */ HSN::FgmHandle mUnk_2bc;
@@ -300,16 +325,17 @@ public:
     /* 305 */ u8 mUnk_305;
 };
 
+// one machine and its display board (hyouji)
 class UnkStruct_02105e88 {
 public:
     UnkStruct_02105e88();
-    void func_ov013_02105de4(s32 a);
-    void func_ov013_02105e08(s32 a);
-    void func_ov013_02105e58();
-    void func_ov013_02105e70();
+    void SetMachineDesc(s32 a);
+    void Lower(s32 a);
+    void Draw();
+    void Update();
 
-    /* 000 */ CommuMachineCtrl::CommuMachine mUnk_00;
-    /* 2c8 */ CommuMachineCtrl::CommuMachine mUnk_2c8;
+    /* 000 */ CommuMachineCtrl::CommuMachine mHyouji;
+    /* 2c8 */ CommuMachineCtrl::CommuMachine mMachine;
 };
 
 struct RandomState;
@@ -318,18 +344,48 @@ class UnkStruct_02106a30 {
 public:
     UnkStruct_02106a30();
     ~UnkStruct_02106a30();
-    void func_ov013_02106840(s32 a);
-    BOOL func_ov013_02106228(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h);
-    void func_ov013_02106340(s32 a, s32 b);
-    void func_ov013_0210685c();
-    void func_ov013_02106878(s32 a, s32 b);
+    void SetAllStates(s32 a);
+    BOOL DoPathsCross(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h);
+    void SetState(s32 a, s32 b);
+    void Draw();
+    void Update(s32 a, s32 b);
 
-    /* 00 */ RandomState *mUnk_00;
-    /* 04 */ CommuCharCtrl::CommuChar *mUnk_04[2];
-    /* 0c */ u8 mUnk_0c[2];
-    /* 0e */ u8 mUnk_0e[2];
+    /* 00 */ RandomState *mRandom;
+    /* 04 */ CommuCharCtrl::CommuChar *mCommuChars[2];
+    /* 0c */ u8 mStates[2];
+    /* 0e */ u8 mPrevStates[2];
 };
 
+#define COMMU_STATE_TOP_MENU 0
+#define COMMU_STATE_DELIVERY_LIST 1
+#define COMMU_STATE_BEACON_SEARCH 2
+#define COMMU_STATE_BEACON_INFO 3
+#define COMMU_STATE_DOWNLOAD 4
+#define COMMU_STATE_CARTRIDGE_READ 5
+#define COMMU_STATE_CARTRIDGE_GAUGE 6
+#define COMMU_STATE_DELIVERY_SAVE 7
+#define COMMU_STATE_WEAK_LINK 8
+#define COMMU_STATE_ERROR 9
+#define COMMU_STATE_SAVE_ERROR 10
+#define COMMU_STATE_EGG_REPORT 11
+#define COMMU_STATE_PEER_SEARCH 12
+#define COMMU_STATE_PEER_LIST 13
+#define COMMU_STATE_PEER_CONFIRM 14
+#define COMMU_STATE_PEER_SEND 15
+#define COMMU_STATE_PASSWORD_ENTRY 16
+#define COMMU_STATE_PASSWORD_ACCEPT 17
+#define COMMU_STATE_PASSWORD_SAVE 18
+#define BEACON_STATUS_SEARCHING 1
+#define BEACON_STATUS_FOUND 2
+#define BEACON_STATUS_RECEIVED 3
+#define BEACON_STATUS_DONE 4
+#define BEACON_STATUS_FAILED 5
+#define BEACON_STATUS_ENDED 6
+#define SCROLL_STATE_OUT 1
+#define SCROLL_STATE_IN 2
+#define PROMPT_ANSWER_NONE -1
+#define PROMPT_ANSWER_YES 0
+#define PROMPT_ANSWER_NO 1
 class ModeCommuInit : public Mode {
 public:
     ModeCommuInit();
@@ -355,6 +411,8 @@ class UnkStruct_0208e818;
 
 class CommuAntennaObj;
 
+// the wireless menu: gets deliveries by wireless or from the cartridge, trades player IDs for the egg and takes a
+// password
 class ModeCommu : public ModeCommuInit {
 public:
     static void *operator new(unsigned long a) {
@@ -364,224 +422,227 @@ public:
     virtual ~ModeCommu();
     virtual FactoryBase *UpdateMode();
     virtual void DrawMode();
-    void func_ov013_020fa420(s32 a, s32 b);
-    void func_ov013_020fa500(DeliveryMissionFile *a);
-    s32 func_ov013_020fa55c(u8 *a);
-    BOOL func_ov013_020fa598(s32 a);
-    s32 func_ov013_020fa5d0(s32 a, s32 b, s32 c);
-    void func_ov013_020fa704(s32 a);
-    void func_ov013_020fa758();
-    BOOL func_ov013_020fac8c();
-    void func_ov013_020fade4(s32 a, s32 b, s32 c, s32 d, s32 e);
-    void func_ov013_020faeac();
-    void func_ov013_020faf54();
-    void func_ov013_020faf98(u8 a);
-    void func_ov013_020fafb4(u8 a);
-    BOOL func_ov013_020ff9e4(s32 a, s32 b);
-    void func_ov013_02100398(u16 *a);
-    void func_ov013_021009ac(u16 *a);
-    void func_ov013_02100f94();
-    void func_ov013_02101260();
-    void func_ov013_021013d0(u32 a);
-    void func_ov013_0210153c(u32 a, u16 *b);
-    void func_ov013_021016b4(u32 a, u16 *b, s32 c);
-    void func_ov013_02101878(u32 a);
-    void func_ov013_021019e4();
-    void func_ov013_02101a1c();
-    void func_ov013_02101a54();
-    void func_ov013_02101a98();
-    void func_ov013_02101adc();
-    void func_ov013_02101b18();
-    void func_ov013_0210214c();
-    void func_ov013_02102c84(s32 a);
-    void func_ov013_02102ee8(const char *a, s16 b, s32 c);
-    void func_ov013_020fa440();
-    s32 func_ov013_020fa61c();
-    void func_ov013_020fa788(s32 b);
-    void func_ov013_020fa848(s32 b, s32 c, u16 **d);
-    void func_ov013_020fabac(u32 b, u16 **c);
-    void func_ov013_020faeec();
-    FactoryBase *func_ov013_020faff0(s32 b, s32 c);
-    FactoryBase *func_ov013_020fb2ac(s32 b, s32 c);
-    FactoryBase *func_ov013_020fb490(s32 b, s32 c);
-    FactoryBase *func_ov013_020fb840(s32 b, s32 c);
-    FactoryBase *func_ov013_020fbebc(s32 b, s32 c);
-    FactoryBase *func_ov013_020fc504(s32 b, s32 c);
-    FactoryBase *func_ov013_020fcb10(s32 b, s32 c);
-    FactoryBase *func_ov013_020fd164(s32 b, s32 c);
-    FactoryBase *func_ov013_020fd3dc(s32 b, s32 c);
-    FactoryBase *func_ov013_020fd4c4(s32 b, s32 c);
-    FactoryBase *func_ov013_020fd61c(s32 b, s32 c);
-    FactoryBase *func_ov013_020fd7b0(s32 b, s32 c);
-    FactoryBase *func_ov013_020fdb10(s32 b, s32 c);
-    FactoryBase *func_ov013_020fdcec(s32 b, s32 c);
-    FactoryBase *func_ov013_020fe158(s32 b, s32 c);
-    FactoryBase *func_ov013_020fe45c(s32 b, s32 c);
-    FactoryBase *func_ov013_020fe7e4(s32 b, s32 c);
-    FactoryBase *func_ov013_020feab8(s32 b, s32 c);
-    FactoryBase *func_ov013_020ff10c(s32 b, s32 c);
-    void func_ov013_020ff848();
-    void func_ov013_020ff89c();
-    void func_ov013_020ff940();
-    s32 func_ov013_020ffa38(s32 b, s32 c);
-    s32 func_ov013_020ffa98(s32 b, s32 c);
-    void func_ov013_020ffaec();
-    void func_ov013_020ffc40(s32 b);
-    void func_ov013_020fff18(s32 b, s32 c);
-    void func_ov013_021000f4(s32 b);
-    void func_ov013_021004f0(u16 *b);
-    void func_ov013_02100648(s32 b);
-    void func_ov013_02100858(u16 *b);
-    void func_ov013_02100b00(u16 *b);
-    void func_ov013_02100cc0();
-    void func_ov013_02101b54();
-    void func_ov013_02101b94();
-    void func_ov013_02101bc8();
-    void func_ov013_02101c04();
-    void func_ov013_02101c38(s32 b, s32 c);
-    void func_ov013_02101c6c();
-    void func_ov013_02101d70();
-    void func_ov013_02101e78();
-    void func_ov013_02101ff8(u32 b, s32 c, s32 d, u32 e);
-    void func_ov013_02102278();
-    void func_ov013_021023dc();
-    void func_ov013_02102570();
-    void func_ov013_02102964(s32 b);
-    void func_ov013_021029d0();
-    void func_ov013_02102af8();
-    void func_ov013_02102e28(const char *b);
-    void func_ov013_02102fd0(u32 b);
+    void RequestSeq(s32 a, s32 b);
+    void CopyDeliveryText(DeliveryMissionFile *a);
+    s32 ParseDeliveryIndex(u8 *a);
+    BOOL IsLeapYear(s32 a);
+    s32 CountDaysInMonths(s32 a, s32 b, s32 c);
+    void SetBeaconStatus(s32 a);
+    void PlaceCharacterObj();
+    BOOL UpdatePrompt();
+    void ShowTextWindow(s32 a, s32 b, s32 c, s32 d, s32 e);
+    void HideTextWindow();
+    void SetSaveErrorState();
+    void SetErrorState(u8 a);
+    void SetState(u8 a);
+    BOOL IsBackPressed(s32 a, s32 b);
+    void PrintGuideText(u16 *a);
+    void PrintMessageText(u16 *a);
+    void PrintDayCountText();
+    void PrintStartButtonText();
+    void PrintConfirmButtonText(u32 a);
+    void PrintListButtonText(u32 a, u16 *b);
+    void PrintMenuButtonText(u32 a, u16 *b, s32 c);
+    void PrintBackButtonText(u32 a);
+    void ReleaseRnet9UpObj();
+    void ReleaseDayCountObj();
+    void ReleaseStartButton();
+    void ReleaseConfirmButton();
+    void ReleaseListButtons();
+    void ReleaseMenuButtons();
+    void InitListButtons();
+    void LoadSubBg0And1(s32 a);
+    void LoadMainBg1(const char *a, s16 b, s32 c);
+    void SetupWireless();
+    s32 CountDaysSinceStoredDate();
+    void ShowCharacterObj(s32 b);
+    void UpdateList(s32 b, s32 c, u16 **d);
+    void SetupList(u32 b, u16 **c);
+    void ReturnToTopMenu();
+    FactoryBase *UpdatePasswordSaveState(s32 b, s32 c);
+    FactoryBase *UpdatePasswordAcceptState(s32 b, s32 c);
+    FactoryBase *UpdatePasswordEntryState(s32 b, s32 c);
+    FactoryBase *UpdatePeerSendState(s32 b, s32 c);
+    FactoryBase *UpdatePeerConfirmState(s32 b, s32 c);
+    FactoryBase *UpdatePeerListState(s32 b, s32 c);
+    FactoryBase *UpdatePeerSearchState(s32 b, s32 c);
+    FactoryBase *UpdateEggReportState(s32 b, s32 c);
+    FactoryBase *UpdateSaveErrorState(s32 b, s32 c);
+    FactoryBase *UpdateErrorState(s32 b, s32 c);
+    FactoryBase *UpdateWeakLinkState(s32 b, s32 c);
+    FactoryBase *UpdateDeliverySaveState(s32 b, s32 c);
+    FactoryBase *UpdateCartridgeGaugeState(s32 b, s32 c);
+    FactoryBase *UpdateCartridgeReadState(s32 b, s32 c);
+    FactoryBase *UpdateDownloadState(s32 b, s32 c);
+    FactoryBase *UpdateBeaconInfoState(s32 b, s32 c);
+    FactoryBase *UpdateBeaconSearchState(s32 b, s32 c);
+    FactoryBase *UpdateDeliveryListState(s32 b, s32 c);
+    FactoryBase *UpdateTopMenuState(s32 b, s32 c);
+    void UpdateSubBlend();
+    void UpdateSubScroll();
+    void UpdateMainScroll();
+    s32 GetTouchedListButton(s32 b, s32 c);
+    s32 GetTouchedMenuButton(s32 b, s32 c);
+    void PrintPasswordTitle();
+    void PrintPeerSendText(s32 b);
+    void PrintTitleAndBody(s32 b, s32 c);
+    void PrintDeliveryDetail(s32 b);
+    void PrintTitleText(u16 *b);
+    void PrintPeerInfoText(s32 b);
+    void PrintStatusText(u16 *b);
+    void PrintPasswordText(u16 *b);
+    void PrintYesNoText();
+    void PlaceAntennaIcon();
+    void PlaceRnet9UpObj();
+    void PlaceDayCountObj();
+    void PlaceStartButton();
+    void PlaceConfirmButton(s32 b, s32 c);
+    void InitRnet9UpObj();
+    void InitDayCountObj();
+    void InitStartButton();
+    void InitConfirmButton(u32 b, s32 c, s32 d, u32 e);
+    void InitEggMenuButtons();
+    void InitMenuButtons();
+    void InitIcons();
+    void QueueSubBgPalettes(s32 b);
+    void LoadSubBgPalettes();
+    void LoadSubBg2And3();
+    void LoadMainBg3(const char *b);
+    void LoadMainBg2(u32 b);
 
-    /* 0034 */ DataFileCache mUnk_0034;
-    /* 003c */ BgMgr mUnk_003c;
+    /* 0034 */ DataFileCache mDataFileCache;
+    /* 003c */ BgMgr mBgMgr;
     /* 008c */ HSN::FgmHandle mUnk_008c;
     /* 009c */ HSN::FgmHandle mUnk_009c;
-    /* 00ac */ ZSortCamera mUnk_00ac;
-    /* 010c */ ZSortCamera mUnk_010c;
-    /* 016c */ EffectCsvTables mUnk_016c;
+    /* 00ac */ ZSortCamera mBillboardCamera;
+    /* 010c */ ZSortCamera mEffectCamera;
+    /* 016c */ EffectCsvTables mEffectCsvTables;
     /* 0198 */ EffectColorAnimMgr mUnk_0198;
-    /* 01ac */ EffectSequenceMgr mUnk_01ac;
+    /* 01ac */ EffectSequenceMgr mEffectSequenceMgr;
     /* 0294 */ EffectSoundQueue mUnk_0294;
     /* 02a0 */ PolygonEffectMgr mUnk_02a0;
-    /* 1228 */ PlayerData mUnk_1228;
+    /* 1228 */ PlayerData mPlayerData;
     /* 1238 */ u32 mUnk_1238[0x13e0];
-    /* 61b8 */ TextPrinter mUnk_61b8;
+    /* 61b8 */ TextPrinter mTextPrinter;
     /* 61dc */ FontHolder mUnk_61dc;
-    /* 61e0 */ MessageTextMgr mUnk_61e0;
+    /* 61e0 */ MessageTextMgr mMessages;
     /* 6210 */ MessageWindowMgr mUnk_6210;
-    /* 627c */ MessageWindow *mUnk_627c;
-    /* 6280 */ u16 mUnk_6280[5][12];
+    /* 627c */ MessageWindow *mMessageWindow;
+    /* 6280 */ u16 mPeerIdTexts[5][12];
     /* 62f8 */ u8 pad_62f8[0x108];
-    /* 6400 */ u8 mUnk_6400[0x1000];
-    /* 7400 */ u8 mUnk_7400[0x800];
-    /* 7c00 */ u8 mUnk_7c00[0x400];
+    /* 6400 */ u8 mMainBg1ScreenMap[0x1000];
+    /* 7400 */ u8 mMainBg2ScreenMap[0x800];
+    /* 7c00 */ u8 mMainBg3ScreenMap[0x400];
     /* 8000 */ u8 pad_8000[0x400];
-    /* 8400 */ u8 mUnk_8400[0x1000];
-    /* 9400 */ u8 mUnk_9400[0x1000];
-    /* a400 */ u8 mUnk_a400[0x800];
-    /* ac00 */ u8 mUnk_ac00[0x800];
-    /* b400 */ void *mUnk_b400;
-    /* b404 */ void *mUnk_b404;
-    /* b408 */ void *mUnk_b408;
-    /* b40c */ void *mUnk_b40c;
-    /* b410 */ void *mUnk_b410;
-    /* b414 */ void *mUnk_b414;
-    /* b418 */ void *mUnk_b418;
-    /* b41c */ Bg mUnk_b41c;
-    /* b444 */ Bg mUnk_b444;
-    /* b46c */ Bg mUnk_b46c;
-    /* b494 */ Bg mUnk_b494;
-    /* b4bc */ Bg mUnk_b4bc;
-    /* b4e4 */ Bg mUnk_b4e4;
-    /* b50c */ Bg mUnk_b50c;
-    /* b534 */ BgDesc *mUnk_b534;
-    /* b538 */ void *mUnk_b538;
-    /* b53c */ void *mUnk_b53c;
-    /* b540 */ UnkStruct_0208eebc mUnk_b540;
-    /* b5b0 */ UnkStruct_0208e818 *mUnk_b5b0;
-    /* b5b4 */ void *mUnk_b5b4;
-    /* b5b8 */ void *mUnk_b5b8;
-    /* b5bc */ void *mUnk_b5bc;
-    /* b5c0 */ void *mUnk_b5c0;
-    /* b5c4 */ void *mUnk_b5c4;
-    /* b5c8 */ void *mUnk_b5c8;
-    /* b5cc */ void *mUnk_b5cc;
-    /* b5d0 */ void *mUnk_b5d0;
-    /* b5d4 */ void *mUnk_b5d4;
-    /* b5d8 */ CursorObjBase *mUnk_b5d8[3];
-    /* b5e4 */ CursorObjBase *mUnk_b5e4[5];
-    /* b5f8 */ CursorObjBase *mUnk_b5f8;
-    /* b5fc */ CursorObjBase *mUnk_b5fc;
-    /* b600 */ CursorObjBase *mUnk_b600;
-    /* b604 */ Obj *mUnk_b604[5];
-    /* b618 */ CommuAntennaObj *mUnk_b618;
-    /* b61c */ CommuAntennaObj *mUnk_b61c;
-    /* b620 */ Obj *mUnk_b620;
-    /* b624 */ Obj *mUnk_b624;
-    /* b628 */ Obj *mUnk_b628;
-    /* b62c */ SubTextureObj *mUnk_b62c;
-    /* b630 */ u8 *mUnk_b630;
-    /* b634 */ u8 *mUnk_b634;
-    /* b638 */ u8 *mUnk_b638;
-    /* b63c */ u8 *mUnk_b63c;
-    /* b640 */ u8 *mUnk_b640;
-    /* b644 */ u8 *mUnk_b644;
-    /* b648 */ CommuScrollBarCtrl mUnk_b648;
-    /* b678 */ UnkStruct_02106a30 mUnk_b678;
-    /* b688 */ UnkStruct_02105e88 mUnk_b688;
-    /* bc18 */ UnkStruct_02105784 mUnk_bc18;
-    /* bc30 */ RandomState *mUnk_bc30;
-    /* bc34 */ UnkStruct_021048b0 *mUnk_bc34;
-    /* bc38 */ u16 *mUnk_bc38;
-    /* bc3c */ s32 mUnk_bc3c;
-    /* bc40 */ s32 mUnk_bc40;
-    /* bc44 */ void *mUnk_bc44;
-    /* bc48 */ u8 *mUnk_bc48;
-    /* bc4c */ u32 mUnk_bc4c;
-    /* bc50 */ u8 mUnk_bc50;
+    /* 8400 */ u8 mSubBg0ScreenMap[0x1000];
+    /* 9400 */ u8 mSubBg1ScreenMap[0x1000];
+    /* a400 */ u8 mSubBg2ScreenMap[0x800];
+    /* ac00 */ u8 mSubBg3ScreenMap[0x800];
+    /* b400 */ void *mMainBg1File;
+    /* b404 */ void *mMainBg2File;
+    /* b408 */ void *mMainBg3File;
+    /* b40c */ void *mSubBg0File;
+    /* b410 */ void *mSubBg1File;
+    /* b414 */ void *mSubBg2File;
+    /* b418 */ void *mSubBg3File;
+    /* b41c */ Bg mMainBg1;
+    /* b444 */ Bg mMainBg2;
+    /* b46c */ Bg mMainBg3;
+    /* b494 */ Bg mSubBg0;
+    /* b4bc */ Bg mSubBg1;
+    /* b4e4 */ Bg mSubBg2;
+    /* b50c */ Bg mSubBg3;
+    /* b534 */ BgDesc *mMainBg2Desc;
+    /* b538 */ void *mSubBg0Palettes;
+    /* b53c */ void *mSubBg1Palettes;
+    /* b540 */ UnkStruct_0208eebc mPromptButtons;
+    /* b5b0 */ UnkStruct_0208e818 *mHaishinIcon;
+    /* b5b4 */ void *mRnetBase3File;
+    /* b5b8 */ void *mRnetBase1File;
+    /* b5bc */ void *mRnetBase2File;
+    /* b5c0 */ void *mRnetBase4File;
+    /* b5c4 */ void *mRnet6File;
+    /* b5c8 */ void *mWirelessStrengthFile;
+    /* b5cc */ void *mWirelessOnFile;
+    /* b5d0 */ void *mRnet5File;
+    /* b5d4 */ void *mRnet9UpFile;
+    /* b5d8 */ CursorObjBase *mMenuButtons[3];
+    /* b5e4 */ CursorObjBase *mListButtons[5];
+    /* b5f8 */ CursorObjBase *mConfirmButton;
+    /* b5fc */ CursorObjBase *mStartButton;
+    /* b600 */ CursorObjBase *mBackButton;
+    /* b604 */ Obj *mNewMarks[5];
+    /* b618 */ CommuAntennaObj *mAntennaIcon;
+    /* b61c */ CommuAntennaObj *mWeakLinkIcon;
+    /* b620 */ Obj *mWirelessOnIcon;
+    /* b624 */ Obj *mDayCountObj;
+    /* b628 */ Obj *mRnet9UpObj;
+    /* b62c */ SubTextureObj *mCharacterObj;
+    /* b630 */ u8 *mRnetBase1Desc;
+    /* b634 */ u8 *mRnetBase2Desc;
+    /* b638 */ u8 *mRnetBase4Desc;
+    /* b63c */ u8 *mRnet6Desc;
+    /* b640 */ u8 *mRnet5Desc;
+    /* b644 */ u8 *mRnet9UpDesc;
+    /* b648 */ CommuScrollBarCtrl mScrollBar;
+    /* b678 */ UnkStruct_02106a30 mCommuChars;
+    /* b688 */ UnkStruct_02105e88 mMachines;
+    /* bc18 */ UnkStruct_02105784 mEggs;
+    /* bc30 */ RandomState *mRandom;
+    /* bc34 */ UnkStruct_021048b0 *mPasswordKeys;
+    /* bc38 */ u16 *mPassword;
+    /* bc3c */ s32 mBeaconStatus;
+    /* bc40 */ s32 mDownloadTimer;
+    /* bc44 */ void *mBeaconWork;
+    /* bc48 */ u8 *mDataBuffer;
+    /* bc4c */ u32 mDataSize;
+    /* bc50 */ u8 mCartridgeReadOk;
     /* bc51 */ u8 pad_bc51[0x3];
-    /* bc54 */ void *mUnk_bc54;
-    /* bc58 */ Unk020fa440B *mUnk_bc58;
-    /* bc5c */ Unk020fa440B *mUnk_bc5c;
-    /* bc60 */ s32 mUnk_bc60;
-    /* bc64 */ u8 mUnk_bc64;
+    /* bc54 */ void *mWirelessWork;
+    /* bc58 */ Unk020fa440B *mReceiveBuffer;
+    /* bc5c */ Unk020fa440B *mSendBuffer;
+// ready peers when more than one, else 0; on the peer list, the picked row
+    /* bc60 */ s32 mPeerCount;
+    /* bc64 */ u8 mWirelessRunning;
     /* bc65 */ u8 pad_bc65;
-    /* bc66 */ u16 mUnk_bc66[101];
-    /* bd30 */ u16 **mUnk_bd30;
-    /* bd34 */ s32 mUnk_bd34[8];
-    /* bd54 */ u8 mUnk_bd54;
+    /* bc66 */ u16 mDeliveryText[101];
+    /* bd30 */ u16 **mListNames;
+    /* bd34 */ s32 mDeliveryIndices[8];
+    /* bd54 */ u8 mHasCartridgeDelivery;
     /* bd55 */ u8 pad_bd55[0x3];
-    /* bd58 */ u32 *mUnk_bd58;
-    /* bd5c */ s32 mUnk_bd5c;
-    /* bd60 */ u16 mUnk_bd60;
-    /* bd62 */ u16 mUnk_bd62;
-    /* bd64 */ s16 mUnk_bd64;
-    /* bd66 */ s16 mUnk_bd66;
-    /* bd68 */ u8 mUnk_bd68;
-    /* bd69 */ u8 mUnk_bd69;
-    /* bd6a */ s8 mUnk_bd6a;
-    /* bd6b */ s8 mUnk_bd6b;
+    /* bd58 */ u32 *mPeerIds;
+    /* bd5c */ s32 mEntryIndex;
+// counts down, except in the password accept state, which counts it up
+    /* bd60 */ u16 mTimer;
+    /* bd62 */ u16 mWeakLinkTimer;
+    /* bd64 */ s16 mMainScrollY;
+    /* bd66 */ s16 mSubScrollX;
+    /* bd68 */ u8 mMainScrollState;
+    /* bd69 */ u8 mSubScrollState;
+    /* bd6a */ s8 mSubBlend;
+    /* bd6b */ s8 mSubBlendEnd;
     /* bd6c */ u8 mUnk_bd6c;
-    /* bd6d */ u8 mUnk_bd6d;
-    /* bd6e */ u8 mUnk_bd6e;
-    /* bd6f */ u8 mUnk_bd6f;
-    /* bd70 */ s32 mUnk_bd70;
-    /* bd74 */ s8 mUnk_bd74;
+    /* bd6d */ u8 mPrevState;
+    /* bd6e */ u8 mStep;
+    /* bd6f */ u8 mPeerStep;
+    /* bd70 */ s32 mGaugeLevel;
+    /* bd74 */ s8 mErrorIndex;
     /* bd75 */ u8 pad_bd75[0x3];
-    /* bd78 */ u32 mUnk_bd78;
-    /* bd7c */ u8 mUnk_bd7c;
-    /* bd7d */ u8 mUnk_bd7d;
+    /* bd78 */ u32 mListCount;
+    /* bd7c */ u8 mScroll;
+    /* bd7d */ u8 mListMoving;
     /* bd7e */ u8 pad_bd7e[0x2];
-    /* bd80 */ s32 mUnk_bd80;
-    /* bd84 */ s32 mUnk_bd84;
-    /* bd88 */ s32 mUnk_bd88;
-    /* bd8c */ s32 mUnk_bd8c;
-    /* bd90 */ s32 mUnk_bd90;
-    /* bd94 */ u8 mUnk_bd94;
+    /* bd80 */ s32 mAnswer;
+    /* bd84 */ s32 mSeqId;
+    /* bd88 */ s32 mNextSeqId;
+    /* bd8c */ s32 mSeqFadeFrameCount;
+    /* bd90 */ s32 mDayCount;
+    /* bd94 */ u8 mEggKind;
     /* bd95 */ u8 pad_bd95[0x3];
-    /* bd98 */ GameData *mUnk_bd98;
-    /* bd9c */ s32 mUnk_bd9c;
-    /* bda0 */ u8 mUnk_bda0;
-    /* bda1 */ u8 mUnk_bda1;
-    /* bda2 */ u8 mUnk_bda2;
+    /* bd98 */ GameData *mSaveCopy;
+    /* bd9c */ s32 mSaveEntryIndex;
+// never set, so the save wait does not run
+    /* bda0 */ u8 mSaveRunning;
+    /* bda1 */ u8 mHasAnyDelivery;
+    /* bda2 */ u8 mPasswordUnlocked;
 };

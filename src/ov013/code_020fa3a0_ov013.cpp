@@ -100,35 +100,38 @@
 #include "main/code_020d59ac.h"
 #include "main/code_020d93b4.h"
 
-static EffectMgr *data_ov013_021083e4;
+static EffectMgr *gCommuEffects;
 
-static char data_ov013_02107330[] = "mainmenu/menu_haishin_b.dat";
+static char gMenuHaishinBDatName[] = "mainmenu/menu_haishin_b.dat";
 
-static char data_ov013_0210716c[] = "seikouObjDesc";
+static char gSeikouObjDescName[] = "seikouObjDesc";
 
-static Unk0210570cB data_ov013_02107510[8] = {
+static EggCommand gEggScript3[8] = {
     {1, 0, 4096, 4096}, {2, 0, 30, 0},    {3, 0, 0, 0},    {2, 0x32, 30, 21},
     {0, 0x32, 0, 0},    {2, 0x32, 30, 0}, {0, 0x32, 0, 0}, {6, 0, 0, 0},
 };
 
-static u16 data_ov013_021074dc[] = L"Recover the Precious Egg!";
+// haishin is a delivery sent out to players
+static u16 gRecoverEggText[] = L"Recover the Precious Egg!";
 
-static Unk0210570cB data_ov013_02107570[8] = {
+static EggCommand gEggScript4[8] = {
     {1, 0, 4096, 4096}, {2, 0, 30, 0},    {3, 0, 0, 0},    {2, 0x1e, 30, 30},
     {0, 0x1e, 0, 0},    {2, 0x1e, 30, 0}, {0, 0x1e, 0, 0}, {7, 0, 2, 0},
 };
 
-static char data_ov013_0210712c[] = "yattaObjDesc";
+static char gYattaObjDescName[] = "yattaObjDesc";
 
-static char data_ov013_0210734c[] = "mainmenu/menu_rnet5_up1.dat";
+static char gMenuRnet5Up1DatName[] = "mainmenu/menu_rnet5_up1.dat";
 
-static char data_ov013_02107368[] = "mainmenu/menu_rnet5_up2.dat";
+static char gMenuRnet5Up2DatName[] = "mainmenu/menu_rnet5_up2.dat";
 
-static char data_ov013_0210717c[] = "actionObjDesc";
+// kyorokyoro is looking around restlessly; yatta is a cheer of success
+static char gActionObjDescName[] = "actionObjDesc";
 
-static char data_ov013_0210711c[] = "standObjDesc";
+// seikou is success and biribiri is an electric shock
+static char gCommuStandObjDescName[] = "standObjDesc";
 
-static Unk0210570cB data_ov013_021078d4[29] = {
+static EggCommand gEggScript1[29] = {
     {1, 0, 4096, 4096}, {2, 0, 30, 0}, {3, 0, 0, 0},       {0, 0x12c, 0, 0}, {1, 4, 4288, 3840}, {0, 4, 0, 0},
     {1, 4, 4096, 4096}, {0, 4, 0, 0},  {1, 4, 3840, 4288}, {0, 4, 0, 0},     {1, 4, 4096, 4096}, {0, 4, 0, 0},
     {1, 4, 4224, 3904}, {0, 4, 0, 0},  {1, 4, 4096, 4096}, {0, 4, 0, 0},     {1, 4, 3904, 4224}, {0, 4, 0, 0},
@@ -136,7 +139,7 @@ static Unk0210570cB data_ov013_021078d4[29] = {
     {1, 4, 3968, 4160}, {0, 4, 0, 0},  {1, 4, 4096, 4096}, {0, 4, 0, 0},     {6, 0, 0, 0},
 };
 
-static Unk0210570cB data_ov013_02107c18[54] = {
+static EggCommand gEggScript2[54] = {
     {1, 0, 4096, 4096}, {2, 0, 30, 0},      {3, 0, 0, 0},       {0, 0x12c, 0, 0},   {1, 4, 4288, 3840},
     {0, 4, 0, 0},       {1, 4, 4096, 4096}, {0, 4, 0, 0},       {1, 4, 3840, 4288}, {0, 4, 0, 0},
     {1, 4, 4096, 4096}, {0, 4, 0, 0},       {1, 4, 4224, 3904}, {0, 4, 0, 0},       {1, 4, 4096, 4096},
@@ -150,41 +153,41 @@ static Unk0210570cB data_ov013_02107c18[54] = {
     {0, 4, 0, 0},       {1, 4, 4096, 4096}, {0, 4, 0, 0},       {6, 0, 0, 0},
 };
 
-static char data_ov013_021071bc[] = "biribiriObjDesc";
+static char gBiribiriObjDescName[] = "biribiriObjDesc";
 
-static u32 data_ov013_021071cc[] = {0x00d50011, 0x00d50012, 0x00d50013, 0x00d50014};
+static u32 gErrorTextIds[] = {0x00d50011, 0x00d50012, 0x00d50013, 0x00d50014};
 
-static ModeCommu *data_ov013_021083e0;
+static ModeCommu *gModeCommu;
 
-static char data_ov013_021072a8[] = "mainmenu/menu_rnet1.dat";
+static char gMenuRnet1DatName[] = "mainmenu/menu_rnet1.dat";
 
-static char *data_ov013_0210706c[] = {data_ov013_0210711c, data_ov013_0210716c};
+static char *gHyoujiDescNames[] = {gCommuStandObjDescName, gSeikouObjDescName};
 
-static const Unk0210922c data_ov013_0210702c = {{0x16, 1, 0, 0x15}, 0, 0};
+static const Unk0210922c gWirelessGameParameter = {{0x16, 1, 0, 0x15}, 0, 0};
 
-static Unk021075d0 data_ov013_021075d0[] = {
+static TitleBodyIds gTitleBodyIds[] = {
     {0x00d5001c, 0x00d5001d}, {0x00d5001c, 0x00d5001e}, {0x00d5001c, 0x00d5001f}, {0x00d5001c, 0x00d50020},
     {0x00d5001c, 0x00d50021}, {0x00d5001c, 0x00d50022}, {0x00d5001c, 0x00d50023}, {0x00d5001c, 0x00d50024},
     {0x00d5001c, 0x00d50025}, {0x00d50029, 0x00d5002a}, {0x00d5002d, 0x00d5002e}, {0x00d5002d, 0x00d50031},
     {0x00d50035, 0x00d50036}, {0x00d5002d, 0x00d50039},
 };
 
-static char data_ov013_02107204[] = "kyorokyoroObjDesc";
+static char gKyorokyoroObjDescName[] = "kyorokyoroObjDesc";
 
-static char *data_ov013_02107074[] = {data_ov013_0210711c, data_ov013_021071bc};
+static char *gMachineDescNames[] = {gCommuStandObjDescName, gBiribiriObjDescName};
 
-static Unk021074ac data_ov013_021074ac[] = {
+static SubBgFileNames gSubBgFileNames[] = {
     {0, 0},
-    {"mainmenu/menu_haishin.dat", data_ov013_02107330},
-    {data_ov013_021072a8, 0},
-    {data_ov013_0210734c, data_ov013_02107368},
+    {"mainmenu/menu_haishin.dat", gMenuHaishinBDatName},
+    {gMenuRnet1DatName, 0},
+    {gMenuRnet5Up1DatName, gMenuRnet5Up2DatName},
     {"mainmenu/menu_rnet9_up1.dat", "mainmenu/menu_rnet9_up2.dat"},
-    {data_ov013_0210734c, "mainmenu/password2.dat"},
+    {gMenuRnet5Up1DatName, "mainmenu/password2.dat"},
 };
 
-static u16 data_ov013_02107060[] = L" ";
+static u16 gBlankText[] = L" ";
 
-static Unk0210570cB data_ov013_02107640[26] = {
+static EggCommand gEggScript5[26] = {
     {1, 0, 4096, 4096}, {2, 0, 30, 0},      {3, 0, 0, 0}, {3, 0, 910, 0},  {0, 1, 0, 0},   {3, 0, 1820, 0},
     {0, 1, 0, 0},       {3, 0, 3641, 0},    {0, 1, 0, 0}, {3, 0, 6372, 0}, {0, 1, 0, 0},   {3, 0, 10012, 0},
     {0, 1, 0, 0},       {3, 0, 64625, 0},   {0, 1, 0, 0}, {3, 0, 910, 0},  {0, 1, 0, 0},   {3, 0, 0, 0},
@@ -192,7 +195,7 @@ static Unk0210570cB data_ov013_02107640[26] = {
     {0, 0xc, 0, 0},     {8, 0, 0, 0},
 };
 
-static Unk0210570cB data_ov013_02107778[29] = {
+static EggCommand gEggScript0[29] = {
     {1, 0, 4096, 4096}, {2, 0, 30, 0}, {3, 0, 0, 0},       {0, 0x258, 0, 0}, {1, 4, 4160, 4064}, {0, 4, 0, 0},
     {1, 4, 4096, 4096}, {0, 4, 0, 0},  {1, 4, 4064, 4160}, {0, 4, 0, 0},     {1, 4, 4096, 4096}, {0, 4, 0, 0},
     {1, 4, 4160, 4064}, {0, 4, 0, 0},  {1, 4, 4096, 4096}, {0, 4, 0, 0},     {1, 4, 4064, 4160}, {0, 4, 0, 0},
@@ -200,19 +203,19 @@ static Unk0210570cB data_ov013_02107778[29] = {
     {1, 4, 4080, 4128}, {0, 4, 0, 0},  {1, 4, 4096, 4096}, {0, 4, 0, 0},     {6, 0, 0, 0},
 };
 
-static FontTableRow data_ov013_0210718c[] = {{0, "font10x11.dat", "ptbl10x11.dat", 0x0a, 0x0e}};
+static FontTableRow gCommuFontTable[] = {{0, "font10x11.dat", "ptbl10x11.dat", 0x0a, 0x0e}};
 
-static Unk0210570cB *data_ov013_02107260[] = {
-    data_ov013_02107778, data_ov013_021078d4, data_ov013_02107c18,
-    data_ov013_02107510, data_ov013_02107570, data_ov013_02107640,
+static EggCommand *gEggScripts[] = {
+    gEggScript0, gEggScript1, gEggScript2, gEggScript3, gEggScript4, gEggScript5,
 };
 
-static char *data_ov013_02107460[] = {
-    "walkObjDesc",  "runObjDesc",        "hurimukiObjDesc",   data_ov013_02107204, "mitsuketaObjDesc",
-    "junbiObjDesc", data_ov013_021071bc, data_ov013_0210712c, "zannenObjDesc",
+// hurimuki is turning round, mitsuketa found it, junbi getting ready and zannen too bad
+static char *gCharDescNames[] = {
+    "walkObjDesc",  "runObjDesc",         "hurimukiObjDesc", gKyorokyoroObjDescName, "mitsuketaObjDesc",
+    "junbiObjDesc", gBiribiriObjDescName, gYattaObjDescName, "zannenObjDesc",
 };
 
-static char *data_ov013_02107064[] = {data_ov013_0210711c, data_ov013_0210717c};
+static char *gEggDescNames[] = {gCommuStandObjDescName, gActionObjDescName};
 
 inline Billboard::Billboard() {
     ConstructTextureVram(&mTexture);
@@ -226,33 +229,33 @@ inline Billboard::~Billboard() {
     DestructTextureVram(&mTexture);
 }
 
-void func_ov013_02106f20(u32 a) {
-    data_ov013_021083e0->func_ov013_020fa704(a);
+void ReceiveBeaconEvent(u32 event) {
+    gModeCommu->SetBeaconStatus(event);
 }
 
 void CommuAntennaObj::UpdateObj() {
-    s32 a = -1;
-    if (mUnk_4d != 0) {
-        switch (mUnk_4c) {
+    s32 level = -1;
+    if (mVisible != 0) {
+        switch (mKind) {
             case COMMU_ANTENNA_BEACON:
-                a = GetBeaconLinkLevel();
+                level = GetBeaconLinkLevel();
                 break;
             case COMMU_ANTENNA_PEER:
                 if (HasConnectedPeer() != 0) {
-                    a = GetLinkLevelUnlessFinished();
+                    level = GetLinkLevelUnlessFinished();
                 }
                 break;
         }
     }
-    if (a < 0) {
-        a = 0;
+    if (level < 0) {
+        level = 0;
     }
-    SetObjAnim(this, a);
+    SetObjAnim(this, level);
 }
 
-void CommuAntennaObj::func_ov013_02106eb8(u8 a) {
-    mUnk_4d = a;
-    if (a == 0) {
+void CommuAntennaObj::SetVisible(u8 visible) {
+    mVisible = visible;
+    if (visible == 0) {
         SetObjPosition(this, 0, 0xe0);
     }
 }
@@ -273,9 +276,9 @@ static inline FontHolder *LoadCommuFont() {
     FontData *font;
     holder = gFontHolder;
     if (holder->mFont == NULL) {
-        row = data_ov013_0210718c;
+        row = gCommuFontTable;
         for (i = 0; i < 1; i++) {
-            candidate = &data_ov013_0210718c[i];
+            candidate = &gCommuFontTable[i];
             if (candidate->mId == 0) {
                 row = candidate;
                 break;
@@ -334,10 +337,10 @@ CommuCharCtrl::CommuChar::CommuChar(s32 a) {
     DC_FlushRange(mUnk_2b0, GetFileDataSize(&f));
     LoadDataFileData(&u, mUnk_2b0, GetFileDataSize(&f));
     for (i = 0; i < 9; i++) {
-        mUnk_2b4[i] = (ObjDescEntry *) FindDataFileEntry(&u, data_ov013_02107460[i]);
+        mUnk_2b4[i] = (ObjDescEntry *) FindDataFileEntry(&u, gCharDescNames[i]);
     }
     GetBillboardTexture(*this)->mFlags |= 0x20;
-    func_ov013_02106bc0(mUnk_2e8);
+    SetDesc(mUnk_2e8);
     if (IsCommuFileOpen(&f) != 0) {
         FS_CloseFile(&f);
     }
@@ -349,7 +352,7 @@ CommuCharCtrl::CommuChar::~CommuChar() {
     }
 }
 
-void CommuCharCtrl::CommuChar::func_ov013_02106c2c() {
+void CommuCharCtrl::CommuChar::Update() {
     if (mUnk_2e9 != 0) {
         Vec3 v = *GetPosition();
         if (v.x > mUnk_2d8) {
@@ -382,45 +385,45 @@ void CommuCharCtrl::CommuChar::func_ov013_02106c2c() {
     AdvanceBillboardAnim(this);
 }
 
-void CommuCharCtrl::CommuChar::func_ov013_02106be8() {
+void CommuCharCtrl::CommuChar::DrawWithMaterial() {
     reg_G3_DIF_AMB = 0x7fffffff;
     reg_G3_SPE_EMI = 0x7fff;
     reg_G3_POLYGON_ATTR = 0x151e00c0;
     DrawOrAddZSort(*this, -GetPosition()->y, 3);
 }
 
-void CommuCharCtrl::CommuChar::func_ov013_02106bc0(s8 a) {
-    mUnk_2e8 = a;
+void CommuCharCtrl::CommuChar::SetDesc(s8 descIndex) {
+    mUnk_2e8 = descIndex;
     ResetBillboardAnim(this);
     SetBillboardDataAndRestart(*this, mUnk_2b4[mUnk_2e8]);
 }
 
-void CommuCharCtrl::CommuChar::func_ov013_02106b24(s32 b, s32 c, s32 d) {
+void CommuCharCtrl::CommuChar::StartMove(s32 endX, s32 endY, s32 speed) {
     Vec3 v = *GetPosition();
-    if (v.x >= b) {
-        func_ov013_02106b00(0);
+    if (v.x >= endX) {
+        SetMirrored(0);
     } else {
-        func_ov013_02106b00(1);
+        SetMirrored(1);
     }
-    s32 e = v.x - b;
-    if (e < 0) {
-        e = -e;
+    s32 distance = v.x - endX;
+    if (distance < 0) {
+        distance = -distance;
     }
-    v.x = e;
-    e = v.y - c;
-    if (e < 0) {
-        e = -e;
+    v.x = distance;
+    distance = v.y - endY;
+    if (distance < 0) {
+        distance = -distance;
     }
-    v.y = e;
+    v.y = distance;
     mUnk_2e9 = 1;
-    mUnk_2d8 = b;
-    mUnk_2dc = c;
-    mUnk_2e0 = d * v.x / (v.x + v.y) + 1;
-    mUnk_2e4 = d * v.y / (v.x + v.y) + 1;
+    mUnk_2d8 = endX;
+    mUnk_2dc = endY;
+    mUnk_2e0 = speed * v.x / (v.x + v.y) + 1;
+    mUnk_2e4 = speed * v.y / (v.x + v.y) + 1;
 }
 
-void CommuCharCtrl::CommuChar::func_ov013_02106b00(s32 a) {
-    if (a != 0) {
+void CommuCharCtrl::CommuChar::SetMirrored(s32 mirrored) {
+    if (mirrored != 0) {
         mScale.x = -0x1000;
         mScale.y = 0x1000;
         mScale.z = 0x1000;
@@ -431,13 +434,13 @@ void CommuCharCtrl::CommuChar::func_ov013_02106b00(s32 a) {
     }
 }
 
-BOOL CommuCharCtrl::CommuChar::func_ov013_02106a84(s32 a, s32 b) {
+BOOL CommuCharCtrl::CommuChar::IsTapped(s32 touchX, s32 touchY) {
     if (mUnk_2ea == 1) {
         if ((GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) {
             Vec3 v = *GetPosition();
             v.x = (v.x >> 5) + 128;
             v.y = 96 - (v.y >> 5);
-            if (a >= v.x - 16 && a <= v.x + 16 && b >= v.y - 48 && b <= v.y) {
+            if (touchX >= v.x - 16 && touchX <= v.x + 16 && touchY >= v.y - 48 && touchY <= v.y) {
                 return TRUE;
             }
         }
@@ -448,102 +451,103 @@ BOOL CommuCharCtrl::CommuChar::func_ov013_02106a84(s32 a, s32 b) {
 UnkStruct_02106a30::UnkStruct_02106a30() {
     s32 i;
     s32 t = OS_GetTickLo();
-    mUnk_00 = new RandomState(t | 1);
+    mRandom = new RandomState(t | 1);
     for (i = 0; i < 2; i++) {
-        mUnk_04[i] = new CommuCharCtrl::CommuChar(i);
-        mUnk_0c[i] = 0;
-        mUnk_0e[i] = 0;
+        mCommuChars[i] = new CommuCharCtrl::CommuChar(i);
+        mStates[i] = 0;
+        mPrevStates[i] = 0;
     }
 }
 
 UnkStruct_02106a30::~UnkStruct_02106a30() {
     s32 i;
     for (i = 0; i < 2; i++) {
-        if (mUnk_04[i] != 0) {
-            delete mUnk_04[i];
+        if (mCommuChars[i] != 0) {
+            delete mCommuChars[i];
         }
     }
-    delete mUnk_00;
+    delete mRandom;
 }
 
-void UnkStruct_02106a30::func_ov013_02106878(s32 a, s32 b) {
+void UnkStruct_02106a30::Update(s32 touchX, s32 touchY) {
     s32 i;
-    s32 c = 0;
+    s32 stopState = 0;
     CommuCharCtrl::CommuChar *p;
     for (i = 0; i < 2; i++) {
-        switch (mUnk_0c[i]) {
-            case 2:
-                if (mUnk_04[i]->func_ov013_02106a84(a, b) != 0) {
-                    func_ov013_02106340(3, i);
+        switch (mStates[i]) {
+            case CHAR_STATE_WANDER:
+                if (mCommuChars[i]->IsTapped(touchX, touchY) != 0) {
+                    SetState(CHAR_STATE_HURIMUKI, i);
                     break;
                 }
-            case 1:
-                if (mUnk_04[i]->mUnk_2e9 == 0) {
-                    if ((s8) mUnk_04[i]->mUnk_2e8 != 3 || IsAnimEnding(&mUnk_04[i]->mAnim, mUnk_04[i]->mData) != 0) {
-                        func_ov013_02106340(2, i);
+            case CHAR_STATE_ENTER:
+                if (mCommuChars[i]->mUnk_2e9 == 0) {
+                    if ((s8) mCommuChars[i]->mUnk_2e8 != CHAR_DESC_KYOROKYORO ||
+                        IsAnimEnding(&mCommuChars[i]->mAnim, mCommuChars[i]->mData) != 0) {
+                        SetState(CHAR_STATE_WANDER, i);
                     }
                 }
                 break;
-            case 3:
-                if (IsAnimEnding(&mUnk_04[i]->mAnim, mUnk_04[i]->mData) != 0) {
-                    func_ov013_02106340(mUnk_0e[i], i);
+            case CHAR_STATE_HURIMUKI:
+                if (IsAnimEnding(&mCommuChars[i]->mAnim, mCommuChars[i]->mData) != 0) {
+                    SetState(mPrevStates[i], i);
                 }
                 break;
-            case 4:
-                if (mUnk_04[i]->func_ov013_02106a84(a, b) != 0) {
-                    func_ov013_02106340(3, i);
+            case CHAR_STATE_KYOROKYORO:
+                if (mCommuChars[i]->IsTapped(touchX, touchY) != 0) {
+                    SetState(CHAR_STATE_HURIMUKI, i);
                     break;
                 }
-                p = mUnk_04[i];
+                p = mCommuChars[i];
                 if (p->mUnk_2e9 == 0) {
-                    if ((s8) p->mUnk_2e8 == 3) {
+                    if ((s8) p->mUnk_2e8 == CHAR_DESC_KYOROKYORO) {
                         if (IsAnimEnding(&p->mAnim, p->mData) == 0) {
                             break;
                         }
                     }
-                    func_ov013_02106340(4, i);
+                    SetState(CHAR_STATE_KYOROKYORO, i);
                 }
                 break;
-            case 5:
-                if (IsAnimEnding(&mUnk_04[i]->mAnim, mUnk_04[i]->mData) != 0) {
-                    func_ov013_02106340(6, i);
+            case CHAR_STATE_MITSUKETA:
+                if (IsAnimEnding(&mCommuChars[i]->mAnim, mCommuChars[i]->mData) != 0) {
+                    SetState(CHAR_STATE_JUNBI, i);
                 }
                 break;
-            case 6:
-                if (mUnk_04[i]->mUnk_2e9 == 0) {
-                    if ((s8) mUnk_04[i]->mUnk_2e8 != 5) {
-                        func_ov013_02106340(6, i);
+            case CHAR_STATE_JUNBI:
+                if (mCommuChars[i]->mUnk_2e9 == 0) {
+                    if ((s8) mCommuChars[i]->mUnk_2e8 != CHAR_DESC_JUNBI) {
+                        SetState(CHAR_STATE_JUNBI, i);
                     }
                 }
                 break;
-            case 7:
-                if (mUnk_04[i]->mUnk_2e9 == 0) {
-                    if ((s8) mUnk_04[i]->mUnk_2e8 != 6) {
-                        func_ov013_02106340(7, i);
+            case CHAR_STATE_BIRIBIRI:
+                if (mCommuChars[i]->mUnk_2e9 == 0) {
+                    if ((s8) mCommuChars[i]->mUnk_2e8 != CHAR_DESC_BIRIBIRI) {
+                        SetState(CHAR_STATE_BIRIBIRI, i);
                     }
                 }
                 break;
-            case 10:
-                if (mUnk_04[i]->mUnk_2e9 == 0) {
-                    func_ov013_02106340(c, i);
+            case CHAR_STATE_LEAVE:
+                if (mCommuChars[i]->mUnk_2e9 == 0) {
+                    SetState(stopState, i);
                 }
                 break;
         }
-        mUnk_04[i]->func_ov013_02106c2c();
+        mCommuChars[i]->Update();
     }
 }
 
-void UnkStruct_02106a30::func_ov013_0210685c() {
+void UnkStruct_02106a30::Draw() {
     s32 i;
     for (i = 0; i < 2; i++) {
-        mUnk_04[i]->func_ov013_02106be8();
+        mCommuChars[i]->DrawWithMaterial();
     }
 }
 
-void UnkStruct_02106a30::func_ov013_02106840(s32 a) {
+void UnkStruct_02106a30::SetAllStates(s32 state) {
     s32 i;
     for (i = 0; i < 2; i++) {
-        func_ov013_02106340(a, i);
+        SetState(state, i);
     }
 }
 
@@ -555,182 +559,184 @@ static inline void CopyCommuCharPosition(Vec3 *dest, Vec3 *source) {
     CopyVec(dest, &copy);
 }
 
-void UnkStruct_02106a30::func_ov013_02106340(s32 a, s32 b) {
-    s32 e;
-    s32 f;
-    s32 g;
-    s32 j;
-    s32 k;
-    Vec3 v;
-    Vec3 w;
-    s32 h;
+void UnkStruct_02106a30::SetState(s32 state, s32 index) {
+    s32 endY;
+    s32 otherEndX;
+    s32 otherEndY;
+    s32 lookOtherEndX;
+    s32 lookOtherEndY;
+    Vec3 pos;
+    Vec3 otherPos;
+    s32 endX;
     s32 i;
-    v.x = v.y = v.z = 0;
-    w.x = w.y = w.z = 0;
-    mUnk_0e[b] = mUnk_0c[b];
-    mUnk_0c[b] = a;
-    switch (mUnk_0c[b]) {
-        case 0:
-            mUnk_04[b]->mUnk_2e9 = 0;
+    pos.x = pos.y = pos.z = 0;
+    otherPos.x = otherPos.y = otherPos.z = 0;
+    mPrevStates[index] = mStates[index];
+    mStates[index] = state;
+    switch (mStates[index]) {
+        case CHAR_STATE_STOP:
+            mCommuChars[index]->mUnk_2e9 = 0;
             break;
-        case 1:
-            if (b == 0) {
-                v.x = -0x1000;
-                v.y = -0x400;
-                v.z = 0x400;
-                SetBillboardPosition(*mUnk_04[b], v);
-                mUnk_04[b]->func_ov013_02106b24(-0x700, -0x400, 32);
+        case CHAR_STATE_ENTER:
+            if (index == 0) {
+                pos.x = -0x1000;
+                pos.y = -0x400;
+                pos.z = 0x400;
+                SetBillboardPosition(*mCommuChars[index], pos);
+                mCommuChars[index]->StartMove(-0x700, -0x400, 32);
             } else {
-                v.x = 0x1000;
-                v.y = -0x400;
-                v.z = 0x400;
-                SetBillboardPosition(*mUnk_04[b], v);
-                mUnk_04[b]->func_ov013_02106b24(0x700, -0x400, 32);
+                pos.x = 0x1000;
+                pos.y = -0x400;
+                pos.z = 0x400;
+                SetBillboardPosition(*mCommuChars[index], pos);
+                mCommuChars[index]->StartMove(0x700, -0x400, 32);
             }
-            mUnk_04[b]->func_ov013_02106bc0(1);
-            mUnk_04[b]->mUnk_2ea = 1;
+            mCommuChars[index]->SetDesc(CHAR_DESC_RUN);
+            mCommuChars[index]->mUnk_2ea = 1;
             break;
-        case 2:
-            CopyCommuCharPosition(&v, mUnk_04[b]->GetPosition());
-            if (b == 0) {
-                f = mUnk_04[1]->mUnk_2d8;
-                g = mUnk_04[1]->mUnk_2dc;
-                CopyCommuCharPosition(&w, mUnk_04[1]->GetPosition());
+        case CHAR_STATE_WANDER:
+            CopyCommuCharPosition(&pos, mCommuChars[index]->GetPosition());
+            if (index == 0) {
+                otherEndX = mCommuChars[1]->mUnk_2d8;
+                otherEndY = mCommuChars[1]->mUnk_2dc;
+                CopyCommuCharPosition(&otherPos, mCommuChars[1]->GetPosition());
             } else {
-                f = mUnk_04[0]->mUnk_2d8;
-                g = mUnk_04[0]->mUnk_2dc;
-                CopyCommuCharPosition(&w, mUnk_04[0]->GetPosition());
+                otherEndX = mCommuChars[0]->mUnk_2d8;
+                otherEndY = mCommuChars[0]->mUnk_2dc;
+                CopyCommuCharPosition(&otherPos, mCommuChars[0]->GetPosition());
             }
             for (i = 0; i < 10; i++) {
-                h = (RandomBelow(mUnk_00, 5) * 44 - 96) << 5;
-                e = (RandomBelow(mUnk_00, 4) * 24 - 44) << 5;
-                if (func_ov013_02106228(v.x, v.y, h, e, w.x, v.y, f, g) == 0) {
+                endX = (RandomBelow(mRandom, 5) * 44 - 96) << 5;
+                endY = (RandomBelow(mRandom, 4) * 24 - 44) << 5;
+                if (DoPathsCross(pos.x, pos.y, endX, endY, otherPos.x, pos.y, otherEndX, otherEndY) == 0) {
                     break;
                 }
             }
-            if (i == 10 || v.x == h) {
-                mUnk_04[b]->mUnk_2e9 = 0;
-                mUnk_04[b]->func_ov013_02106bc0(3);
+            if (i == 10 || pos.x == endX) {
+                mCommuChars[index]->mUnk_2e9 = 0;
+                mCommuChars[index]->SetDesc(CHAR_DESC_KYOROKYORO);
             } else {
-                s32 d = v.x - h;
-                if (d < 0) {
-                    d = -d;
+                s32 distance = pos.x - endX;
+                if (distance < 0) {
+                    distance = -distance;
                 }
-                if (d > 0x800) {
-                    mUnk_04[b]->func_ov013_02106b24(h, e, 32);
-                    mUnk_04[b]->func_ov013_02106bc0(1);
+                if (distance > 0x800) {
+                    mCommuChars[index]->StartMove(endX, endY, 32);
+                    mCommuChars[index]->SetDesc(CHAR_DESC_RUN);
                 } else {
-                    mUnk_04[b]->func_ov013_02106b24(h, e, 8);
-                    mUnk_04[b]->func_ov013_02106bc0(0);
+                    mCommuChars[index]->StartMove(endX, endY, 8);
+                    mCommuChars[index]->SetDesc(CHAR_DESC_WALK);
                 }
             }
             break;
-        case 3:
-            mUnk_04[b]->func_ov013_02106bc0(2);
-            mUnk_04[b]->mUnk_2e9 = 0;
+        case CHAR_STATE_HURIMUKI:
+            mCommuChars[index]->SetDesc(CHAR_DESC_HURIMUKI);
+            mCommuChars[index]->mUnk_2e9 = 0;
             break;
-        case 4:
-            if ((s8) mUnk_04[b]->mUnk_2e8 != 3) {
-                mUnk_04[b]->mUnk_2e9 = 0;
-                mUnk_04[b]->func_ov013_02106bc0(3);
+        case CHAR_STATE_KYOROKYORO:
+            if ((s8) mCommuChars[index]->mUnk_2e8 != CHAR_DESC_KYOROKYORO) {
+                mCommuChars[index]->mUnk_2e9 = 0;
+                mCommuChars[index]->SetDesc(CHAR_DESC_KYOROKYORO);
             } else {
-                CopyCommuCharPosition(&v, mUnk_04[b]->GetPosition());
-                if (b == 0) {
-                    j = mUnk_04[1]->mUnk_2d8;
-                    k = mUnk_04[1]->mUnk_2dc;
-                    CopyCommuCharPosition(&w, mUnk_04[1]->GetPosition());
+                CopyCommuCharPosition(&pos, mCommuChars[index]->GetPosition());
+                if (index == 0) {
+                    lookOtherEndX = mCommuChars[1]->mUnk_2d8;
+                    lookOtherEndY = mCommuChars[1]->mUnk_2dc;
+                    CopyCommuCharPosition(&otherPos, mCommuChars[1]->GetPosition());
                 } else {
-                    j = mUnk_04[0]->mUnk_2d8;
-                    k = mUnk_04[0]->mUnk_2dc;
-                    CopyCommuCharPosition(&w, mUnk_04[0]->GetPosition());
+                    lookOtherEndX = mCommuChars[0]->mUnk_2d8;
+                    lookOtherEndY = mCommuChars[0]->mUnk_2dc;
+                    CopyCommuCharPosition(&otherPos, mCommuChars[0]->GetPosition());
                 }
                 for (i = 0; i < 10; i++) {
-                    h = (RandomBelow(mUnk_00, 5) * 44 - 96) << 5;
-                    e = (RandomBelow(mUnk_00, 4) * 24 - 44) << 5;
-                    if (func_ov013_02106228(v.x, v.y, h, e, w.x, v.y, j, k) == 0) {
+                    endX = (RandomBelow(mRandom, 5) * 44 - 96) << 5;
+                    endY = (RandomBelow(mRandom, 4) * 24 - 44) << 5;
+                    if (DoPathsCross(pos.x, pos.y, endX, endY, otherPos.x, pos.y, lookOtherEndX, lookOtherEndY) == 0) {
                         break;
                     }
                 }
-                if (i == 10 || v.x == h) {
-                    mUnk_04[b]->mUnk_2e9 = 0;
-                    mUnk_04[b]->func_ov013_02106bc0(3);
+                if (i == 10 || pos.x == endX) {
+                    mCommuChars[index]->mUnk_2e9 = 0;
+                    mCommuChars[index]->SetDesc(CHAR_DESC_KYOROKYORO);
                 } else {
-                    mUnk_04[b]->func_ov013_02106b24(h, e, 32);
-                    mUnk_04[b]->func_ov013_02106bc0(1);
+                    mCommuChars[index]->StartMove(endX, endY, 32);
+                    mCommuChars[index]->SetDesc(CHAR_DESC_RUN);
                 }
             }
             break;
-        case 5:
-            mUnk_04[b]->mUnk_2e9 = 0;
-            mUnk_04[b]->func_ov013_02106bc0(4);
+        case CHAR_STATE_MITSUKETA:
+            mCommuChars[index]->mUnk_2e9 = 0;
+            mCommuChars[index]->SetDesc(CHAR_DESC_MITSUKETA);
             break;
-        case 6:
-            CopyCommuCharPosition(&v, mUnk_04[b]->GetPosition());
-            if (b == 0) {
-                if (v.x != -0x700) {
-                    mUnk_04[b]->func_ov013_02106b24(-0x700, -0x400, 64);
-                    mUnk_04[b]->func_ov013_02106bc0(1);
+        case CHAR_STATE_JUNBI:
+            CopyCommuCharPosition(&pos, mCommuChars[index]->GetPosition());
+            if (index == 0) {
+                if (pos.x != -0x700) {
+                    mCommuChars[index]->StartMove(-0x700, -0x400, 64);
+                    mCommuChars[index]->SetDesc(CHAR_DESC_RUN);
                     break;
                 }
             } else {
-                if (v.x != 0x700) {
-                    mUnk_04[b]->func_ov013_02106b24(0x700, -0x400, 32);
-                    mUnk_04[b]->func_ov013_02106bc0(1);
+                if (pos.x != 0x700) {
+                    mCommuChars[index]->StartMove(0x700, -0x400, 32);
+                    mCommuChars[index]->SetDesc(CHAR_DESC_RUN);
                     break;
                 }
             }
-            mUnk_04[b]->func_ov013_02106b00(0);
-            mUnk_04[b]->mUnk_2e9 = 0;
-            mUnk_04[b]->func_ov013_02106bc0(5);
+            mCommuChars[index]->SetMirrored(0);
+            mCommuChars[index]->mUnk_2e9 = 0;
+            mCommuChars[index]->SetDesc(CHAR_DESC_JUNBI);
             break;
-        case 7:
-            CopyCommuCharPosition(&v, mUnk_04[b]->GetPosition());
-            if (b == 0) {
-                if (v.x != -0x700) {
-                    mUnk_04[b]->func_ov013_02106b24(-0x700, -0x400, 32);
-                    mUnk_04[b]->func_ov013_02106bc0(1);
+        case CHAR_STATE_BIRIBIRI:
+            CopyCommuCharPosition(&pos, mCommuChars[index]->GetPosition());
+            if (index == 0) {
+                if (pos.x != -0x700) {
+                    mCommuChars[index]->StartMove(-0x700, -0x400, 32);
+                    mCommuChars[index]->SetDesc(CHAR_DESC_RUN);
                     break;
                 }
             } else {
-                if (v.x != 0x700) {
-                    mUnk_04[b]->func_ov013_02106b24(0x700, -0x400, 32);
-                    mUnk_04[b]->func_ov013_02106bc0(1);
+                if (pos.x != 0x700) {
+                    mCommuChars[index]->StartMove(0x700, -0x400, 32);
+                    mCommuChars[index]->SetDesc(CHAR_DESC_RUN);
                     break;
                 }
             }
-            mUnk_04[b]->func_ov013_02106b00(0);
-            mUnk_04[b]->mUnk_2e9 = 0;
-            mUnk_04[b]->func_ov013_02106bc0(6);
+            mCommuChars[index]->SetMirrored(0);
+            mCommuChars[index]->mUnk_2e9 = 0;
+            mCommuChars[index]->SetDesc(CHAR_DESC_BIRIBIRI);
             break;
-        case 8:
-            mUnk_04[b]->func_ov013_02106b00(0);
-            mUnk_04[b]->mUnk_2e9 = 0;
-            mUnk_04[b]->func_ov013_02106bc0(7);
+        case CHAR_STATE_YATTA:
+            mCommuChars[index]->SetMirrored(0);
+            mCommuChars[index]->mUnk_2e9 = 0;
+            mCommuChars[index]->SetDesc(CHAR_DESC_YATTA);
             break;
-        case 9:
-            mUnk_04[b]->func_ov013_02106b00(0);
-            mUnk_04[b]->mUnk_2e9 = 0;
-            mUnk_04[b]->func_ov013_02106bc0(8);
+        case CHAR_STATE_ZANNEN:
+            mCommuChars[index]->SetMirrored(0);
+            mCommuChars[index]->mUnk_2e9 = 0;
+            mCommuChars[index]->SetDesc(CHAR_DESC_ZANNEN);
             break;
-        case 10:
-            CopyCommuCharPosition(&v, mUnk_04[b]->GetPosition());
-            if (v.x < 0) {
-                h = -0x1000;
+        case CHAR_STATE_LEAVE:
+            CopyCommuCharPosition(&pos, mCommuChars[index]->GetPosition());
+            if (pos.x < 0) {
+                endX = -0x1000;
             } else {
-                h = 0x1000;
+                endX = 0x1000;
             }
-            if (v.y < 0) {
-                e = -0xc00;
+            if (pos.y < 0) {
+                endY = -0xc00;
             } else {
-                e = 0xc00;
+                endY = 0xc00;
             }
-            mUnk_04[b]->func_ov013_02106b24(h, e, 128);
-            mUnk_04[b]->func_ov013_02106bc0(1);
+            mCommuChars[index]->StartMove(endX, endY, 128);
+            mCommuChars[index]->SetDesc(CHAR_DESC_RUN);
             break;
     }
 }
 
-BOOL UnkStruct_02106a30::func_ov013_02106228(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h) {
+// true when the walking paths look crossed or both end at the same x or y
+BOOL UnkStruct_02106a30::DoPathsCross(s32 fromX, s32 fromY, s32 toX, s32 toY, s32 otherFromX, s32 otherFromY,
+                                      s32 otherToX, s32 otherToY) {
     s32 i;
     s32 j;
     s32 k;
@@ -738,55 +744,55 @@ BOOL UnkStruct_02106a30::func_ov013_02106228(s32 a, s32 b, s32 c, s32 d, s32 e, 
     s32 m;
     s32 r;
     u32 s;
-    if (c == g || d == h) {
+    if (toX == otherToX || toY == otherToY) {
         return TRUE;
     }
-    if (a >= c) {
-        if (a < e && a < g || c > e && c > g) {
+    if (fromX >= toX) {
+        if (fromX < otherFromX && fromX < otherToX || toX > otherFromX && toX > otherToX) {
             return FALSE;
         }
     } else {
-        if (c < e && c < g || a > e && a > g) {
+        if (toX < otherFromX && toX < otherToX || fromX > otherFromX && fromX > otherToX) {
             return FALSE;
         }
     }
-    if (b >= d) {
-        if (b < f && b < h || d > f && d > h) {
+    if (fromY >= toY) {
+        if (fromY < otherFromY && fromY < otherToY || toY > otherFromY && toY > otherToY) {
             return FALSE;
         }
     } else {
-        if (d < f && d < h || b > f && b > h) {
+        if (toY < otherFromY && toY < otherToY || fromY > otherFromY && fromY > otherToY) {
             return FALSE;
         }
     }
-    i = b - d;
-    j = a - c;
+    i = fromY - toY;
+    j = fromX - toX;
     k = j;
-    k *= h - b;
+    k *= otherToY - fromY;
     l = i;
-    l *= a - g;
+    l *= fromX - otherToX;
     if (k + l < 0) {
         m = 1;
     } else {
         m = 0;
     }
-    j *= f - b;
-    i *= a - e;
+    j *= otherFromY - fromY;
+    i *= fromX - otherFromX;
     r = j + i;
     if (r * m != 0) {
         return TRUE;
     }
     {
-        s32 n = f - h;
-        s32 o = e - g;
-        s32 p = o * (d - f) + n * (e - c);
+        s32 n = otherFromY - otherToY;
+        s32 o = otherFromX - otherToX;
+        s32 p = o * (toY - otherFromY) + n * (otherFromX - toX);
         s32 q;
         if (p < 0) {
             q = 1;
         } else {
             q = 0;
         }
-        s = o * (b - f) + n * (e - a);
+        s = o * (fromY - otherFromY) + n * (otherFromX - fromX);
         if (s * q != 0) {
             return TRUE;
         }
@@ -816,7 +822,7 @@ CommuMachineCtrl::CommuMachine::CommuMachine(s32 a) {
         DC_FlushRange(mUnk_2b0, GetFileDataSize(&f));
         LoadDataFileData(&u, mUnk_2b0, GetFileDataSize(&f));
         for (i = 0; i < 2; i++) {
-            mUnk_2b4[i] = (ObjDescEntry *) FindDataFileEntry(&u, data_ov013_02107074[i]);
+            mUnk_2b4[i] = (ObjDescEntry *) FindDataFileEntry(&u, gMachineDescNames[i]);
         }
     } else {
         OpenCompressibleFile(&f, "mainmenu/DLmachine_hyouji.dat");
@@ -825,11 +831,11 @@ CommuMachineCtrl::CommuMachine::CommuMachine(s32 a) {
         DC_FlushRange(mUnk_2b0, GetFileDataSize(&f));
         LoadDataFileData(&u, mUnk_2b0, GetFileDataSize(&f));
         for (i = 0; i < 2; i++) {
-            mUnk_2b4[i] = (ObjDescEntry *) FindDataFileEntry(&u, data_ov013_0210706c[i]);
+            mUnk_2b4[i] = (ObjDescEntry *) FindDataFileEntry(&u, gHyoujiDescNames[i]);
         }
     }
     GetBillboardTexture(*this)->mFlags |= 0x20;
-    func_ov013_02105f08(mUnk_2c4);
+    SetDesc(mUnk_2c4);
     if (IsCommuFileOpen(&f) != 0) {
         FS_CloseFile(&f);
     }
@@ -841,7 +847,7 @@ CommuMachineCtrl::CommuMachine::~CommuMachine() {
     }
 }
 
-void CommuMachineCtrl::CommuMachine::func_ov013_02105f6c() {
+void CommuMachineCtrl::CommuMachine::Update() {
     if (mUnk_2c5 != 0) {
         Vec3 v = *GetPosition();
         if (v.y != mUnk_2bc) {
@@ -870,25 +876,25 @@ void CommuMachineCtrl::CommuMachine::func_ov013_02105f6c() {
     AdvanceBillboardAnim(this);
 }
 
-void CommuMachineCtrl::CommuMachine::func_ov013_02105f34() {
+void CommuMachineCtrl::CommuMachine::DrawWithMaterial() {
     reg_G3_DIF_AMB = 0x7fffffff;
     reg_G3_SPE_EMI = 0x7fff;
     reg_G3_POLYGON_ATTR = 0x151e00c0;
     Draw();
 }
 
-void CommuMachineCtrl::CommuMachine::func_ov013_02105f08(s8 a) {
-    mUnk_2c4 = a;
+void CommuMachineCtrl::CommuMachine::SetDesc(s8 descIndex) {
+    mUnk_2c4 = descIndex;
     ResetBillboardAnim(this);
-    SetBillboardDataAndRestart(*this, mUnk_2b4[a]);
+    SetBillboardDataAndRestart(*this, mUnk_2b4[descIndex]);
 }
 
-void CommuMachineCtrl::CommuMachine::func_ov013_02105ef4(s32 a) {
-    mUnk_2bc = a;
+void CommuMachineCtrl::CommuMachine::StartMove(s32 endY) {
+    mUnk_2bc = endY;
     mUnk_2c5 = 1;
 }
 
-UnkStruct_02105e88::UnkStruct_02105e88() : mUnk_00(1), mUnk_2c8(0) {
+UnkStruct_02105e88::UnkStruct_02105e88() : mHyouji(1), mMachine(0) {
     Vec3 v;
     v.z = 0;
     v.y = 0;
@@ -896,26 +902,26 @@ UnkStruct_02105e88::UnkStruct_02105e88() : mUnk_00(1), mUnk_2c8(0) {
     v.x = 0;
     v.y = 0xc00;
     v.z = 0x400;
-    SetBillboardPosition(mUnk_00, v);
-    mUnk_00.mAnim.mFlags |= ANIM_FLAG_PAUSED;
-    SetBillboardPosition(mUnk_2c8, v);
-    mUnk_2c8.mAnim.mFlags |= ANIM_FLAG_PAUSED;
+    SetBillboardPosition(mHyouji, v);
+    mHyouji.mAnim.mFlags |= ANIM_FLAG_PAUSED;
+    SetBillboardPosition(mMachine, v);
+    mMachine.mAnim.mFlags |= ANIM_FLAG_PAUSED;
 }
 
-void UnkStruct_02105e88::func_ov013_02105e70() {
-    mUnk_00.func_ov013_02105f6c();
-    mUnk_2c8.func_ov013_02105f6c();
+void UnkStruct_02105e88::Update() {
+    mHyouji.Update();
+    mMachine.Update();
 }
 
-void UnkStruct_02105e88::func_ov013_02105e58() {
-    mUnk_00.func_ov013_02105f34();
-    mUnk_2c8.func_ov013_02105f34();
+void UnkStruct_02105e88::Draw() {
+    mHyouji.DrawWithMaterial();
+    mMachine.DrawWithMaterial();
 }
 
-void UnkStruct_02105e88::func_ov013_02105e08(s32 a) {
-    if (a == 0) {
-        mUnk_00.func_ov013_02105ef4(0xfffffc00);
-        mUnk_2c8.func_ov013_02105ef4(0xfffffc00);
+void UnkStruct_02105e88::Lower(s32 atOnce) {
+    if (atOnce == 0) {
+        mHyouji.StartMove(0xfffffc00);
+        mMachine.StartMove(0xfffffc00);
     } else {
         Vec3 v;
         v.z = 0;
@@ -924,27 +930,27 @@ void UnkStruct_02105e88::func_ov013_02105e08(s32 a) {
         v.x = 0;
         v.y = 0xfffffc00;
         v.z = 0x400;
-        SetBillboardPosition(mUnk_00, v);
-        SetBillboardPosition(mUnk_2c8, v);
+        SetBillboardPosition(mHyouji, v);
+        SetBillboardPosition(mMachine, v);
     }
 }
 
-void UnkStruct_02105e88::func_ov013_02105de4(s32 a) {
-    mUnk_2c8.mAnim.mFlags &= ~ANIM_FLAG_PAUSED;
-    mUnk_2c8.func_ov013_02105f08(a);
+void UnkStruct_02105e88::SetMachineDesc(s32 descIndex) {
+    mMachine.mAnim.mFlags &= ~ANIM_FLAG_PAUSED;
+    mMachine.SetDesc(descIndex);
 }
 
-void CommuMachineCtrl::CommuMachine::func_ov013_02105d88(s32 a, s32 b) {
+void CommuMachineCtrl::CommuMachine::SetDescAndLevel(s32 descIndex, s32 level) {
     mAnim.mFlags &= ~ANIM_FLAG_PAUSED;
-    if (a == 1) {
+    if (descIndex == 1) {
         SetAnim(&mAnim, mData, 0);
-        func_ov013_02105f08(a);
+        SetDesc(descIndex);
         return;
     }
-    if (a != mUnk_2c4) {
-        func_ov013_02105f08(a);
+    if (descIndex != mUnk_2c4) {
+        SetDesc(descIndex);
     }
-    SetAnim(&mAnim, mData, b);
+    SetAnim(&mAnim, mData, level);
 }
 
 CommuEggCtrl::CommuEgg::CommuEgg(u8 a) : mUnk_2b0(0), mUnk_2b4(0), mUnk_2b8(0) {
@@ -968,8 +974,8 @@ CommuEggCtrl::CommuEgg::CommuEgg(u8 a) : mUnk_2b0(0), mUnk_2b4(0), mUnk_2b8(0) {
     GetBillboardTexture(*this)->mFlags |= 0x20;
 }
 
-void CommuEggCtrl::CommuEgg::func_ov013_02105b1c() {
-    func_ov013_02105858();
+void CommuEggCtrl::CommuEgg::Update() {
+    ExecScript();
     AdvanceBillboardAnim(this);
     if (mUnk_305 != 0) {
         Vec3 v = *GetPosition();
@@ -991,13 +997,13 @@ void CommuEggCtrl::CommuEgg::func_ov013_02105b1c() {
         SetBillboardPosition(*this, v);
     }
     if (mUnk_2e4 != 0) {
-        s32 q = (mUnk_2e0 - mUnk_2d8) / mUnk_2e4;
+        s32 scaleStepY = (mUnk_2e0 - mUnk_2d8) / mUnk_2e4;
         mUnk_2d4 += (mUnk_2dc - mUnk_2d4) / mUnk_2e4;
-        mUnk_2d8 += q;
+        mUnk_2d8 += scaleStepY;
         mUnk_2e4--;
-        s32 t = mUnk_2d8;
+        s32 scaleY = mUnk_2d8;
         mScale.x = mUnk_2d4;
-        mScale.y = t;
+        mScale.y = scaleY;
         mScale.z = 0x1000;
     }
     if (mUnk_2f0 != 0) {
@@ -1011,63 +1017,63 @@ void CommuEggCtrl::CommuEgg::func_ov013_02105b1c() {
     }
 }
 
-void CommuEggCtrl::CommuEgg::func_ov013_02105adc() {
-    s32 a = mUnk_2e8 >> 12;
-    if (a != 0) {
-        SetZSortPolygonAttr(*this, 0, 0, 3, 21, a, 0);
+void CommuEggCtrl::CommuEgg::DrawWithAlpha() {
+    s32 alpha = mUnk_2e8 >> 12;
+    if (alpha != 0) {
+        SetZSortPolygonAttr(*this, 0, 0, 3, 21, alpha, 0);
         DrawOrAddZSort(*this, GetPosition()->z, 3);
     }
 }
 
-void CommuEggCtrl::CommuEgg::func_ov013_02105aac(ObjDescEntry *a) {
+void CommuEggCtrl::CommuEgg::SetDesc(ObjDescEntry *desc) {
     ResetBillboardAnim(this);
-    SetBillboardDataAndRestart(*this, a);
+    SetBillboardDataAndRestart(*this, desc);
     SetAnim(&mAnim, mData, mUnk_304);
 }
 
-void CommuEggCtrl::CommuEgg::func_ov013_02105a88(s32 a) {
-    mUnk_2cc = a;
+void CommuEggCtrl::CommuEgg::StartMove(s32 endY) {
+    mUnk_2cc = endY;
     mUnk_2d0 = 0x140;
     mUnk_305 = 1;
 }
 
-void CommuEggCtrl::CommuEgg::func_ov013_02105a68(s32 a, s32 b) {
-    s32 c = a << 12;
-    mUnk_2ec = c;
-    mUnk_2f0 = b;
-    if (b == 0) {
-        mUnk_2e8 = c;
+void CommuEggCtrl::CommuEgg::StartAlpha(s32 alpha, s32 frames) {
+    s32 alphaFx = alpha << 12;
+    mUnk_2ec = alphaFx;
+    mUnk_2f0 = frames;
+    if (frames == 0) {
+        mUnk_2e8 = alphaFx;
     }
 }
 
-void CommuEggCtrl::CommuEgg::func_ov013_02105a24(s32 a, s32 b, s32 c) {
-    mUnk_2dc = a;
-    mUnk_2e0 = b;
-    mUnk_2e4 = c;
-    if (c == 0) {
-        mUnk_2d4 = a;
-        mUnk_2d8 = b;
-        s32 d = mUnk_2d8;
+void CommuEggCtrl::CommuEgg::StartScale(s32 scaleX, s32 scaleY, s32 frames) {
+    mUnk_2dc = scaleX;
+    mUnk_2e0 = scaleY;
+    mUnk_2e4 = frames;
+    if (frames == 0) {
+        mUnk_2d4 = scaleX;
+        mUnk_2d8 = scaleY;
+        s32 appliedY = mUnk_2d8;
         mScale.x = mUnk_2d4;
-        mScale.y = d;
+        mScale.y = appliedY;
         mScale.z = 0x1000;
     }
 }
 
-void CommuEggCtrl::CommuEgg::func_ov013_021059fc(s32 a, s32 b) {
-    mUnk_2f8 = a;
-    mUnk_2fc = b;
-    if (b == 0) {
-        mUnk_2f4 = a;
+void CommuEggCtrl::CommuEgg::StartAngle(s32 angle, s32 frames) {
+    mUnk_2f8 = angle;
+    mUnk_2fc = frames;
+    if (frames == 0) {
+        mUnk_2f4 = angle;
         mAngle = mUnk_2f4;
     }
 }
 
-void CommuEggCtrl::CommuEgg::func_ov013_021059c8(s32 a) {
-    if (a == -1) {
+void CommuEggCtrl::CommuEgg::SetScript(s32 scriptIndex) {
+    if (scriptIndex == -1) {
         mUnk_2b0 = 0;
     } else {
-        mUnk_2b0 = data_ov013_02107260[a];
+        mUnk_2b0 = gEggScripts[scriptIndex];
     }
     mUnk_300 = 0;
     mUnk_302 = 0;
@@ -1081,8 +1087,8 @@ static inline BOOL IsCommuEggFileOpen(CompressibleFile *file) {
     return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 
-void CommuEggCtrl::CommuEgg::func_ov013_02105858() {
-    Unk0206a318C t;
+void CommuEggCtrl::CommuEgg::ExecScript() {
+    Unk0206a318C effect;
     if (mUnk_2b0 == 0) {
         return;
     }
@@ -1091,40 +1097,41 @@ void CommuEggCtrl::CommuEgg::func_ov013_02105858() {
     }
     if (mUnk_302 == 0) {
         while (mUnk_302 == 0) {
-            s32 i = mUnk_300;
-            Unk0210570cB *r = &mUnk_2b0[i];
-            switch (mUnk_2b0[i].mUnk_00) {
+            s32 pos = mUnk_300;
+            EggCommand *command = &mUnk_2b0[pos];
+            switch (mUnk_2b0[pos].mCommand) {
                 case 0:
                     mUnk_300++;
-                    mUnk_302 = mUnk_2b0[(u32) i].mUnk_02;
+                    mUnk_302 = mUnk_2b0[(u32) pos].mFrameCount;
                     break;
                 case 1:
-                    func_ov013_02105a24(r->mUnk_04, r->mUnk_08, r->mUnk_02);
+                    StartScale(command->mFirstArg, command->mSecondArg, command->mFrameCount);
                     mUnk_300++;
                     break;
                 case 2:
                     if (mUnk_304 == 0) {
-                        func_ov013_02105a68(r->mUnk_04, r->mUnk_02);
+                        StartAlpha(command->mFirstArg, command->mFrameCount);
                     } else if (mUnk_304 == 1) {
-                        func_ov013_02105a68(r->mUnk_08, r->mUnk_02);
+                        StartAlpha(command->mSecondArg, command->mFrameCount);
                     }
                     mUnk_300++;
                     break;
                 case 3:
-                    func_ov013_021059fc(r->mUnk_04, r->mUnk_02);
+                    StartAngle(command->mFirstArg, command->mFrameCount);
                     mUnk_300++;
                     break;
                 case 4:
-                    if (mUnk_304 == r->mUnk_04) {
-                        SetEffectHandle(&t, SpawnEffect(data_ov013_021083e4, r->mUnk_08, 0, 0, 0, 0, 0xffff, 0, 0, 6));
-                        mUnk_2b4 = t.mUnk_00;
-                        mUnk_2b8 = t.mUnk_04;
+                    if (mUnk_304 == command->mFirstArg) {
+                        SetEffectHandle(&effect,
+                                        SpawnEffect(gCommuEffects, command->mSecondArg, 0, 0, 0, 0, 0xffff, 0, 0, 6));
+                        mUnk_2b4 = effect.mUnk_00;
+                        mUnk_2b8 = effect.mUnk_04;
                     }
                     mUnk_300++;
                     break;
                 case 5:
-                    if (mUnk_304 == r->mUnk_04) {
-                        mUnk_2bc.Play(r->mUnk_08);
+                    if (mUnk_304 == command->mFirstArg) {
+                        mUnk_2bc.Play(command->mSecondArg);
                     }
                     mUnk_300++;
                     break;
@@ -1132,7 +1139,7 @@ void CommuEggCtrl::CommuEgg::func_ov013_02105858() {
                     mUnk_300 = 0;
                     break;
                 case 7:
-                    func_ov013_021059c8(r->mUnk_04);
+                    SetScript(command->mFirstArg);
                     break;
                 case 8:
                     mUnk_2b0 = 0;
@@ -1148,83 +1155,83 @@ UnkStruct_02105784::UnkStruct_02105784() {
     CompressibleFile f;
     u8 i;
     s32 j;
-    mUnk_00 = 0;
+    mFile = 0;
     ClearDataFile(&u);
     InitFile(&f);
     OpenCompressibleFile(&f, "mainmenu/tamago.dat");
-    mUnk_00 = AllocBlock(GetCommuEggBufferSize(&f, 1));
-    ReadFileData(&f, mUnk_00, 0);
-    DC_FlushRange(mUnk_00, GetFileDataSize(&f));
-    LoadDataFileData(&u, mUnk_00, GetFileDataSize(&f));
+    mFile = AllocBlock(GetCommuEggBufferSize(&f, 1));
+    ReadFileData(&f, mFile, 0);
+    DC_FlushRange(mFile, GetFileDataSize(&f));
+    LoadDataFileData(&u, mFile, GetFileDataSize(&f));
     for (j = 0; j < 2; j++) {
-        mUnk_04[j] = (ObjDescEntry *) FindDataFileEntry(&u, data_ov013_02107064[j]);
+        mDescs[j] = (ObjDescEntry *) FindDataFileEntry(&u, gEggDescNames[j]);
     }
     if (IsCommuEggFileOpen(&f) != 0) {
         FS_CloseFile(&f);
     }
     for (i = 0; i < 2; i++) {
-        mUnk_0c[i] = new CommuEggCtrl::CommuEgg(i);
-        mUnk_14[i] = 0;
-        mUnk_16[i] = 0;
-        func_ov013_02105618(i);
+        mEggs[i] = new CommuEggCtrl::CommuEgg(i);
+        mStates[i] = 0;
+        mPrevStates[i] = 0;
+        ResetPosition(i);
     }
 }
 
 UnkStruct_02105784::~UnkStruct_02105784() {
     u8 i;
     for (i = 0; i < 2; i++) {
-        if (mUnk_0c[i] != 0) {
-            delete mUnk_0c[i];
+        if (mEggs[i] != 0) {
+            delete mEggs[i];
         }
     }
-    if (mUnk_00 != 0) {
-        FreeBlock(mUnk_00);
+    if (mFile != 0) {
+        FreeBlock(mFile);
     }
 }
 
-void UnkStruct_02105784::func_ov013_02105680() {
+void UnkStruct_02105784::Update() {
     s32 i;
-    s32 a = 0;
-    s32 b = 0;
-    s32 c = -1;
+    s32 resetState = 0;
+    s32 stopState = 0;
+    s32 noScript = -1;
     for (i = 0; i < 2; i++) {
-        mUnk_0c[i]->func_ov013_02105b1c();
-        switch (mUnk_14[i]) {
+        mEggs[i]->Update();
+        switch (mStates[i]) {
             case 1:
-                if (mUnk_0c[i]->mUnk_305 == 0) {
-                    func_ov013_02105500(9, i);
+                if (mEggs[i]->mUnk_305 == 0) {
+                    SetState(9, i);
                 }
                 break;
             case 7: {
-                CommuEggCtrl::CommuEgg *q = mUnk_0c[i];
-                if (IsAnimEnding(&q->mAnim, q->mData) != 0) {
-                    func_ov013_02105500(a, i);
+                CommuEggCtrl::CommuEgg *egg = mEggs[i];
+                if (IsAnimEnding(&egg->mAnim, egg->mData) != 0) {
+                    SetState(resetState, i);
                 }
                 break;
             }
             case 8:
-                if (mUnk_0c[i]->mUnk_305 == 0) {
-                    func_ov013_02105500(b, i);
-                    func_ov013_021054e4(c);
+                if (mEggs[i]->mUnk_305 == 0) {
+                    SetState(stopState, i);
+                    SetAllScripts(noScript);
                 }
                 break;
         }
     }
 }
 
-void UnkStruct_02105784::func_ov013_02105664() {
+void UnkStruct_02105784::Draw() {
     s32 i;
     for (i = 0; i < 2; i++) {
-        mUnk_0c[i]->func_ov013_02105adc();
+        mEggs[i]->DrawWithAlpha();
     }
 }
 
-void UnkStruct_02105784::func_ov013_02105618(s32 a) {
+void UnkStruct_02105784::ResetPosition(s32 index) {
     Vec3 v;
     v.z = 0;
     v.y = 0;
     v.x = 0;
-    if (a == 0) {
+    if (index == 0) {
         v.x = -128;
         v.y = 0x1200;
         v.z = 0x200;
@@ -1233,64 +1240,64 @@ void UnkStruct_02105784::func_ov013_02105618(s32 a) {
         v.y = 0x1200;
         v.z = 0x400;
     }
-    SetBillboardPosition(*mUnk_0c[a], v);
+    SetBillboardPosition(*mEggs[index], v);
 }
 
-void UnkStruct_02105784::func_ov013_021055fc(s32 b) {
+void UnkStruct_02105784::SetAllStates(s32 state) {
     s32 i;
     for (i = 0; i < 2; i++) {
-        func_ov013_02105500(b, i);
+        SetState(state, i);
     }
 }
 
-void UnkStruct_02105784::func_ov013_02105500(s32 a, s32 b) {
-    mUnk_16[b] = mUnk_14[b];
-    mUnk_14[b] = a;
-    switch (mUnk_14[b]) {
+void UnkStruct_02105784::SetState(s32 state, s32 index) {
+    mPrevStates[index] = mStates[index];
+    mStates[index] = state;
+    switch (mStates[index]) {
         case 0:
-            func_ov013_02105618(b);
-            mUnk_0c[b]->func_ov013_02105aac(mUnk_04[0]);
-            mUnk_0c[b]->mUnk_305 = 0;
+            ResetPosition(index);
+            mEggs[index]->SetDesc(mDescs[0]);
+            mEggs[index]->mUnk_305 = 0;
             break;
         case 1:
-            func_ov013_02105618(b);
-            mUnk_0c[b]->func_ov013_02105a88(0x200);
-            mUnk_0c[b]->func_ov013_02105aac(mUnk_04[0]);
-            mUnk_0c[b]->func_ov013_021059c8(0);
+            ResetPosition(index);
+            mEggs[index]->StartMove(0x200);
+            mEggs[index]->SetDesc(mDescs[0]);
+            mEggs[index]->SetScript(0);
             break;
         case 2:
-            mUnk_0c[b]->func_ov013_021059c8(0);
+            mEggs[index]->SetScript(0);
             break;
         case 3:
-            mUnk_0c[b]->func_ov013_021059c8(1);
+            mEggs[index]->SetScript(1);
             break;
         case 4:
-            mUnk_0c[b]->func_ov013_021059c8(2);
+            mEggs[index]->SetScript(2);
             break;
         case 5:
-            mUnk_0c[b]->func_ov013_021059c8(3);
+            mEggs[index]->SetScript(3);
             break;
         case 6:
-            mUnk_0c[b]->func_ov013_021059c8(4);
+            mEggs[index]->SetScript(4);
             break;
         case 7:
-            if (b == 0) {
-                mUnk_0c[b]->func_ov013_02105aac(mUnk_04[1]);
+            if (index == 0) {
+                mEggs[index]->SetDesc(mDescs[1]);
             }
-            mUnk_0c[b]->func_ov013_021059c8(5);
+            mEggs[index]->SetScript(5);
             break;
         case 8:
-            mUnk_0c[b]->func_ov013_02105a88(-0xe00);
+            mEggs[index]->StartMove(-0xe00);
             break;
         case 9:
             break;
     }
 }
 
-void UnkStruct_02105784::func_ov013_021054e4(s32 a) {
+void UnkStruct_02105784::SetAllScripts(s32 scriptIndex) {
     s32 i;
     for (i = 0; i < 2; i++) {
-        mUnk_0c[i]->func_ov013_021059c8(a);
+        mEggs[i]->SetScript(scriptIndex);
     }
 }
 
@@ -1304,28 +1311,28 @@ void CommuScrollBarCtrl::CommuArrowObj::UpdateObj() {
     }
 }
 
-void CommuScrollBarCtrl::CommuArrowObj::func_ov013_021054b0() {
+void CommuScrollBarCtrl::CommuArrowObj::ShowBriefly() {
     mUnk_70 = 10;
     SetTouchObjParked(this, FALSE);
 }
 
 CommuScrollBarCtrl::CommuScrollBarCtrl(s32 a) : ScrollBarBase(a) {
     s32 i;
-    mUnk_1c = 0;
+    mFile = 0;
     for (i = 0; i < 4; i++) {
-        mUnk_20[i] = 0;
+        mArrowObjs[i] = 0;
     }
 }
 
 CommuScrollBarCtrl::~CommuScrollBarCtrl() {
     s32 i;
     for (i = 3; i >= 0; i--) {
-        if (mUnk_20[i] != 0) {
-            delete mUnk_20[i];
+        if (mArrowObjs[i] != 0) {
+            delete mArrowObjs[i];
         }
     }
-    if (mUnk_1c != 0) {
-        FreeBlock(mUnk_1c);
+    if (mFile != 0) {
+        FreeBlock(mFile);
     }
 }
 
@@ -1343,101 +1350,101 @@ void CommuScrollBarCtrl::func_v2(s32 a, s32 b) {
             mUnk_15 = func_0208db44(this, b, 42, 115);
             if (mUnk_14 != 0) {
                 if ((u32) b < 50) {
-                    SetObjPosition(mUnk_20[0], 240, 50);
+                    SetObjPosition(mArrowObjs[0], 240, 50);
                 } else if ((u32) b > 123) {
-                    SetObjPosition(mUnk_20[0], 240, 123);
+                    SetObjPosition(mArrowObjs[0], 240, 123);
                 } else {
-                    SetObjPosition(mUnk_20[0], 240, b);
+                    SetObjPosition(mArrowObjs[0], 240, b);
                 }
             }
             break;
         case 1:
-            mUnk_20[1]->func_ov013_021054b0();
+            mArrowObjs[1]->ShowBriefly();
             break;
         case 2:
-            mUnk_20[2]->func_ov013_021054b0();
+            mArrowObjs[2]->ShowBriefly();
             break;
     }
 }
 
 void CommuScrollBarCtrl::func_v0() {
-    DataFile c;
-    CompressibleFile d;
-    CommuScrollBarCtrl::CommuArrowObj *p;
-    u8 *r;
-    ClearDataFile(&c);
-    InitFile(&d);
-    OpenCompressibleFile(&d, "mainmenu/icon_rnet_obj.dat");
-    if (mUnk_1c == 0) {
-        mUnk_1c = AllocBlock(GetCommuInputBufferSize(&d, 1));
+    DataFile data;
+    CompressibleFile file;
+    CommuScrollBarCtrl::CommuArrowObj *arrow;
+    u8 *desc;
+    ClearDataFile(&data);
+    InitFile(&file);
+    OpenCompressibleFile(&file, "mainmenu/icon_rnet_obj.dat");
+    if (mFile == 0) {
+        mFile = AllocBlock(GetCommuInputBufferSize(&file, 1));
     }
-    ReadFileData(&d, mUnk_1c, 0);
-    DC_FlushRange(mUnk_1c, GetFileDataSize(&d));
-    LoadDataFileData(&c, mUnk_1c, GetFileDataSize(&d));
-    r = GetDataFileEntry(&c, 0);
-    if (mUnk_20[0] == 0) {
-        p = new CommuArrowObj(0);
-        mUnk_20[0] = p;
-        SetObjDesc(mUnk_20[0], r, 2, 1);
-        SetObjPosition(mUnk_20[0], 240, 50);
-        SetScrollArrowRestAnim(mUnk_20[0], 1);
-        SetTouchObjArea(mUnk_20[0], TOUCH_AREA_AT_OBJ, -12, -8, 6, 8);
-        mUnk_20[0]->mTouchEnabled = 1;
-        SetTouchObjParked(mUnk_20[0], TRUE);
-        SetObjPriority(mUnk_20[0], 2);
+    ReadFileData(&file, mFile, 0);
+    DC_FlushRange(mFile, GetFileDataSize(&file));
+    LoadDataFileData(&data, mFile, GetFileDataSize(&file));
+    desc = GetDataFileEntry(&data, 0);
+    if (mArrowObjs[0] == 0) {
+        arrow = new CommuArrowObj(0);
+        mArrowObjs[0] = arrow;
+        SetObjDesc(mArrowObjs[0], desc, 2, 1);
+        SetObjPosition(mArrowObjs[0], 240, 50);
+        SetScrollArrowRestAnim(mArrowObjs[0], 1);
+        SetTouchObjArea(mArrowObjs[0], TOUCH_AREA_AT_OBJ, -12, -8, 6, 8);
+        mArrowObjs[0]->mTouchEnabled = 1;
+        SetTouchObjParked(mArrowObjs[0], TRUE);
+        SetObjPriority(mArrowObjs[0], 2);
     }
-    if (mUnk_20[1] == 0) {
-        p = new CommuArrowObj(*mUnk_20[0]);
-        mUnk_20[1] = p;
-        SetScrollArrowRestAnim(mUnk_20[1], 3);
-        SetObjPosition(mUnk_20[1], 240, 36);
-        SetTouchObjArea(mUnk_20[1], TOUCH_AREA_AT_OBJ, -12, -8, 6, 8);
+    if (mArrowObjs[1] == 0) {
+        arrow = new CommuArrowObj(*mArrowObjs[0]);
+        mArrowObjs[1] = arrow;
+        SetScrollArrowRestAnim(mArrowObjs[1], 3);
+        SetObjPosition(mArrowObjs[1], 240, 36);
+        SetTouchObjArea(mArrowObjs[1], TOUCH_AREA_AT_OBJ, -12, -8, 6, 8);
     }
-    if (mUnk_20[2] == 0) {
-        p = new CommuArrowObj(*mUnk_20[0]);
-        mUnk_20[2] = p;
-        SetScrollArrowRestAnim(mUnk_20[2], 4);
-        SetObjPosition(mUnk_20[2], 240, 138);
-        SetTouchObjArea(mUnk_20[2], TOUCH_AREA_AT_OBJ, -12, -8, 6, 8);
+    if (mArrowObjs[2] == 0) {
+        arrow = new CommuArrowObj(*mArrowObjs[0]);
+        mArrowObjs[2] = arrow;
+        SetScrollArrowRestAnim(mArrowObjs[2], 4);
+        SetObjPosition(mArrowObjs[2], 240, 138);
+        SetTouchObjArea(mArrowObjs[2], TOUCH_AREA_AT_OBJ, -12, -8, 6, 8);
     }
-    if (mUnk_20[3] == 0) {
-        p = new CommuArrowObj(*mUnk_20[0]);
-        mUnk_20[3] = p;
-        SetScrollArrowRestAnim(mUnk_20[3], 0);
-        SetObjPosition(mUnk_20[3], 231, 29);
-        SetTouchObjArea(mUnk_20[3], TOUCH_AREA_ON_SCREEN, 227, 42, 243, 131);
-        SetObjPriority(mUnk_20[3], 3);
+    if (mArrowObjs[3] == 0) {
+        arrow = new CommuArrowObj(*mArrowObjs[0]);
+        mArrowObjs[3] = arrow;
+        SetScrollArrowRestAnim(mArrowObjs[3], 0);
+        SetObjPosition(mArrowObjs[3], 231, 29);
+        SetTouchObjArea(mArrowObjs[3], TOUCH_AREA_ON_SCREEN, 227, 42, 243, 131);
+        SetObjPriority(mArrowObjs[3], 3);
     }
-    if (IsCommuScrollBarFileOpen(&d) != 0) {
-        FS_CloseFile(&d);
+    if (IsCommuScrollBarFileOpen(&file) != 0) {
+        FS_CloseFile(&file);
     }
 }
 
 void CommuScrollBarCtrl::func_v1(s32 a) {
-    SetTouchObjParked(mUnk_20[0], a);
+    SetTouchObjParked(mArrowObjs[0], a);
     if (a == 1) {
-        SetTouchObjParked(mUnk_20[1], a);
-        SetTouchObjParked(mUnk_20[2], a);
+        SetTouchObjParked(mArrowObjs[1], a);
+        SetTouchObjParked(mArrowObjs[2], a);
     }
-    SetTouchObjParked(mUnk_20[3], a);
+    SetTouchObjParked(mArrowObjs[3], a);
     mUnk_19 = a == 0 ? TRUE : FALSE;
 }
 
 void CommuScrollBarCtrl::func_v3() {
-    SetObjPosition(mUnk_20[0], 240, mUnk_15 * 73 / mUnk_14 + 50);
+    SetObjPosition(mArrowObjs[0], 240, mUnk_15 * 73 / mUnk_14 + 50);
 }
 
 s32 CommuScrollBarCtrl::func_v4(s32 a, s32 b) {
     s32 i;
     if ((GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) {
-        if (IsPointInTouchArea(mUnk_20[0], a, b) != 0) {
+        if (IsPointInTouchArea(mArrowObjs[0], a, b) != 0) {
             return 0;
         }
     }
     if ((mUnk_1a == 0 && (GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) ||
         (mUnk_1a != 0 && (GetRepeatKeys(&gInputMgr->mInput) & 0x4000) != 0)) {
         for (i = 1; i < 3; i++) {
-            if (IsPointInTouchArea(mUnk_20[i], a, b) != 0) {
+            if (IsPointInTouchArea(mArrowObjs[i], a, b) != 0) {
                 mUnk_1a = 1;
                 return i;
             }
@@ -1465,7 +1472,7 @@ s32 CommuScrollBarCtrl::func_v4(s32 a, s32 b) {
 s32 CommuScrollBarCtrl::func_v5(u32 a, u32 b) {
     if ((mUnk_1b == 0 && (GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) ||
         (mUnk_1b != 0 && (GetRepeatKeys(&gInputMgr->mInput) & 0x4000) != 0)) {
-        if (IsPointInTouchArea(mUnk_20[3], a, b) != 0) {
+        if (IsPointInTouchArea(mArrowObjs[3], a, b) != 0) {
             mUnk_1b = 1;
             return func_0208db44(this, b, 42, 115);
         }
@@ -1481,63 +1488,63 @@ UnkStruct_021048b0::UnkStruct_021048b0(u8 a) {
     DataFile u;
     CompressibleFile f;
     u8 *q;
-    mUnk_10 = 0;
-    mUnk_14 = 0;
-    mUnk_18 = 0;
-    mUnk_1c = 0;
-    mUnk_20 = 0;
-    mUnk_24 = 0;
-    mUnk_28 = a;
+    mKeyCursor = 0;
+    mPosCursor = 0;
+    mPosObj = 0;
+    mTextObj = 0;
+    mCursorFile = 0;
+    mPasswordCursorFile = 0;
+    mMaxLength = a;
     ClearDataFile(&u);
     InitFile(&f);
     OpenCompressibleFile(&f, "mainmenu/charmake_cursor.dat");
-    mUnk_20 = AllocBlock(GetCommuInputBufferSize(&f, 1));
-    ReadFileData(&f, mUnk_20, 0);
-    DC_FlushRange(mUnk_20, GetFileDataSize(&f));
-    LoadDataFileData(&u, mUnk_20, GetFileDataSize(&f));
-    q = FindDataFileEntry(&u, data_ov013_0210711c);
-    mUnk_10 = new CommuSetString::CommuCursor((ObjDescEntry *) q);
+    mCursorFile = AllocBlock(GetCommuInputBufferSize(&f, 1));
+    ReadFileData(&f, mCursorFile, 0);
+    DC_FlushRange(mCursorFile, GetFileDataSize(&f));
+    LoadDataFileData(&u, mCursorFile, GetFileDataSize(&f));
+    q = FindDataFileEntry(&u, gCommuStandObjDescName);
+    mKeyCursor = new CommuSetString::CommuCursor((ObjDescEntry *) q);
     OpenCompressibleFile(&f, "mainmenu/password_cursor.dat");
-    mUnk_24 = AllocBlock(GetCommuInputBufferSize(&f, 1));
-    ReadFileData(&f, mUnk_24, 0);
-    DC_FlushRange(mUnk_24, GetFileDataSize(&f));
-    LoadDataFileData(&u, mUnk_24, GetFileDataSize(&f));
-    q = FindDataFileEntry(&u, data_ov013_0210711c);
-    mUnk_14 = new CommuSetString::CommuCursorSub(q);
-    mUnk_18 = new CommuSetString::CommuCursorSub(q);
-    SetObjPriority(mUnk_18, 1);
-    mUnk_1c = new CommuSetString::CommuCursorSub(q);
-    func_ov013_02104df8();
-    mUnk_2a = 0;
+    mPasswordCursorFile = AllocBlock(GetCommuInputBufferSize(&f, 1));
+    ReadFileData(&f, mPasswordCursorFile, 0);
+    DC_FlushRange(mPasswordCursorFile, GetFileDataSize(&f));
+    LoadDataFileData(&u, mPasswordCursorFile, GetFileDataSize(&f));
+    q = FindDataFileEntry(&u, gCommuStandObjDescName);
+    mPosCursor = new CommuSetString::CommuCursorSub(q);
+    mPosObj = new CommuSetString::CommuCursorSub(q);
+    SetObjPriority(mPosObj, 1);
+    mTextObj = new CommuSetString::CommuCursorSub(q);
+    Reset();
+    mEnabled = 0;
     if (IsCommuScrollBarFileOpen(&f) != 0) {
         FS_CloseFile(&f);
     }
 }
 
 UnkStruct_021048b0::~UnkStruct_021048b0() {
-    if (mUnk_10 != 0) {
-        delete mUnk_10;
+    if (mKeyCursor != 0) {
+        delete mKeyCursor;
     }
-    if (mUnk_14 != 0) {
-        delete mUnk_14;
+    if (mPosCursor != 0) {
+        delete mPosCursor;
     }
-    if (mUnk_18 != 0) {
-        delete mUnk_18;
+    if (mPosObj != 0) {
+        delete mPosObj;
     }
-    if (mUnk_1c != 0) {
-        delete mUnk_1c;
+    if (mTextObj != 0) {
+        delete mTextObj;
     }
-    if (mUnk_20 != 0) {
-        FreeBlock(mUnk_20);
+    if (mCursorFile != 0) {
+        FreeBlock(mCursorFile);
     }
-    if (mUnk_24 != 0) {
-        FreeBlock(mUnk_24);
+    if (mPasswordCursorFile != 0) {
+        FreeBlock(mPasswordCursorFile);
     }
 }
 
-void UnkStruct_021048b0::func_ov013_02104df8() {
-    mUnk_29 = 0;
-    mUnk_2b = 0;
+void UnkStruct_021048b0::Reset() {
+    mPos = 0;
+    mTextChanged = 0;
     mUnk_2c = 0;
 }
 
@@ -1545,98 +1552,98 @@ static inline EffectMgr *ConstructCommuEffects(void *memory) {
     return new (memory) EffectMgr(0x2e, 14, 0x19000, 0);
 }
 
-BOOL UnkStruct_021048b0::func_ov013_02104b70(u16 *a, s32 b, s32 c) {
-    InputMgr *s;
+BOOL UnkStruct_021048b0::Update(u16 *text, s32 scrollY, s32 scrollX) {
+    InputMgr *input;
     s32 x;
     s32 y;
     s32 i;
-    mUnk_10->func_ov013_021049ec(b);
-    mUnk_2b = 0;
+    mKeyCursor->Update(scrollY);
+    mTextChanged = 0;
     mUnk_2c = 0;
-    i = mUnk_29;
-    if (i == mUnk_28 - 1 && a[i] != 0) {
-        func_ov013_02104890(mUnk_18, 12, 128 - c, 82);
+    i = mPos;
+    if (i == mMaxLength - 1 && text[i] != 0) {
+        ShowObjAt(mPosObj, 12, 128 - scrollX, 82);
     } else {
-        func_ov013_02104890(mUnk_18, i, 128 - c, 82);
+        ShowObjAt(mPosObj, i, 128 - scrollX, 82);
     }
-    i = mUnk_29;
+    i = mPos;
     if (i < 4) {
-        func_ov013_02104890(mUnk_14, 13, i * 11 + 57 - c, 66);
+        ShowObjAt(mPosCursor, 13, i * 11 + 57 - scrollX, 66);
     } else if (i < 8) {
-        func_ov013_02104890(mUnk_14, 13, i * 11 + 66 - c, 66);
+        ShowObjAt(mPosCursor, 13, i * 11 + 66 - scrollX, 66);
     } else {
-        func_ov013_02104890(mUnk_14, 13, i * 11 + 75 - c, 66);
+        ShowObjAt(mPosCursor, 13, i * 11 + 75 - scrollX, 66);
     }
-    func_ov013_02104890(mUnk_1c, 15, 136 - c, 81);
-    if (mUnk_2a == 0) {
+    ShowObjAt(mTextObj, 15, 136 - scrollX, 81);
+    if (mEnabled == 0) {
         return FALSE;
     }
     if ((GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) {
-        s = gInputMgr;
-        x = (u32) (s->mInput.mTouchX - 12) / 13;
-        y = (u32) (s->mInput.mTouchY - 47) / 15;
+        input = gInputMgr;
+        x = (u32) (input->mInput.mTouchX - 12) / 13;
+        y = (u32) (input->mInput.mTouchY - 47) / 15;
         if (x >= 0 && x < 18 && y >= 0 && y < 5) {
             if (x >= 14 && x <= 17) {
                 if (y == 4) {
-                    mUnk_10->func_ov013_02104918(9, 195, 158 - (y + 1) * 15, 0x400, 15);
-                    i = mUnk_29;
+                    mKeyCursor->Place(9, 195, 158 - (y + 1) * 15, 0x400, 15);
+                    i = mPos;
                     if (i != 0) {
                         s32 k = i;
                         while (k >= 0) {
-                            if (a[k] != 0 && a[k] != 32) {
+                            if (text[k] != 0 && text[k] != 32) {
                                 break;
                             }
                             k--;
                         }
                         if (k < 0) {
                             for (; i >= 0; i--) {
-                                a[i] = 0;
+                                text[i] = 0;
                             }
-                            mUnk_29 = 0;
-                            mUnk_2b = 1;
+                            mPos = 0;
+                            mTextChanged = 1;
                         }
                     } else {
-                        mUnk_2b = 1;
+                        mTextChanged = 1;
                     }
                     mUnk_00.Play(34);
                     return TRUE;
                 } else if (y == 3) {
-                    mUnk_10->func_ov013_02104918(9, 195, 158 - (y + 1) * 15, 0x400, 15);
-                    mUnk_2b = 1;
-                    i = mUnk_29;
-                    if (i == mUnk_28 - 1 && a[i] != 0) {
-                        a[i] = 0;
+                    mKeyCursor->Place(9, 195, 158 - (y + 1) * 15, 0x400, 15);
+                    mTextChanged = 1;
+                    i = mPos;
+                    if (i == mMaxLength - 1 && text[i] != 0) {
+                        text[i] = 0;
                     } else {
                         if (i != 0) {
-                            mUnk_29--;
+                            mPos--;
                         }
-                        a[mUnk_29] = 0;
+                        text[mPos] = 0;
                     }
                     mUnk_00.Play(32);
                     return FALSE;
                 }
             }
             {
-                u32 v;
-                u16 *p = GetKindText(gMessageTextMgr, 17, 0xd50051) + (x + y * 18);
-                v = *p;
-                mUnk_10->func_ov013_02104918(8, x * 13 + 14, 157 - (y + 1) * 15, 0x400, 15);
-                if (v != 0x144 && v != 0x145) {
-                    a[mUnk_29] = *p;
-                    if (mUnk_29 < mUnk_28 - 1) {
-                        mUnk_29 = mUnk_29 + 1;
+                u32 letter;
+                u16 *keys = GetKindText(gMessageTextMgr, 17, 0xd50051) + (x + y * 18);
+                letter = *keys;
+                mKeyCursor->Place(8, x * 13 + 14, 157 - (y + 1) * 15, 0x400, 15);
+                if (letter != 0x144 && letter != 0x145) {
+                    text[mPos] = *keys;
+                    if (mPos < mMaxLength - 1) {
+                        mPos = mPos + 1;
                     }
                 }
                 mUnk_00.Play(34);
-                mUnk_2b = 1;
+                mTextChanged = 1;
             }
         }
     }
     return FALSE;
 }
 
-void UnkStruct_021048b0::func_ov013_02104b64() {
-    mUnk_10->func_ov013_021049b0();
+void UnkStruct_021048b0::Draw() {
+    mKeyCursor->DrawWithAlpha();
 }
 
 CommuSetString::CommuCursor::CommuCursor(ObjDescEntry *a) {
@@ -1652,8 +1659,8 @@ CommuSetString::CommuCursor::CommuCursor(ObjDescEntry *a) {
 
 CommuSetString::CommuCursor::~CommuCursor() {}
 
-void CommuSetString::CommuCursor::func_ov013_021049ec(s32 a) {
-    s16 b;
+void CommuSetString::CommuCursor::Update(s32 scrollY) {
+    s16 y;
     Vec3 v;
     if (mUnk_2b7 > 0) {
         mUnk_2b7 = mUnk_2b7 - 1;
@@ -1661,30 +1668,30 @@ void CommuSetString::CommuCursor::func_ov013_021049ec(s32 a) {
             mDrawFlags |= 1;
         }
     }
-    b = mUnk_2b2 + a;
-    if (b > 0x200) {
-        b -= 0x200;
-    } else if (b < 0) {
-        b += 0x200;
+    y = mUnk_2b2 + scrollY;
+    if (y > 0x200) {
+        y -= 0x200;
+    } else if (y < 0) {
+        y += 0x200;
     }
-    SetVec(&v, (mUnk_2b0 - 128) << 5, (b - 96) << 5, mUnk_2b4);
+    SetVec(&v, (mUnk_2b0 - 128) << 5, (y - 96) << 5, mUnk_2b4);
     SetBillboardPosition(*this, v);
 }
 
-void CommuSetString::CommuCursor::func_ov013_021049b0() {
+void CommuSetString::CommuCursor::DrawWithAlpha() {
     if (mUnk_2b8 != 0) {
         SetZSortPolygonAttr(*this, 0, 0, 3, 21, mUnk_2b8, 0);
         DrawOrAddZSort(*this, GetPosition()->z, 3);
     }
 }
 
-void CommuSetString::CommuCursor::func_ov013_02104918(u8 a, s32 b, s32 c, s32 d, s8 e) {
+void CommuSetString::CommuCursor::Place(u8 animId, s32 x, s32 y, s32 z, s8 frames) {
     Vec3 v;
-    mUnk_2b0 = b;
-    mUnk_2b2 = c;
-    mUnk_2b4 = d;
-    mUnk_2b6 = a;
-    mUnk_2b7 = e;
+    mUnk_2b0 = x;
+    mUnk_2b2 = y;
+    mUnk_2b4 = z;
+    mUnk_2b6 = animId;
+    mUnk_2b7 = frames;
     SetAnim(&mAnim, mData, mUnk_2b6);
     if (mUnk_2b7 == 0) {
         mDrawFlags |= 1;
@@ -1703,13 +1710,13 @@ CommuSetString::CommuCursorSub::CommuCursorSub(u8 *a) : Obj(32) {
 
 CommuSetString::CommuCursorSub::~CommuCursorSub() {}
 
-void func_ov013_02104890(Obj *a, s8 b, s32 c, s32 d) {
-    SetObjAnim(a, b);
-    SetObjParked(a, 0);
-    SetObjPosition(a, c, d);
+void ShowObjAt(Obj *obj, s8 number, s32 x, s32 y) {
+    SetObjAnim(obj, number);
+    SetObjParked(obj, 0);
+    SetObjPosition(obj, x, y);
 }
 
-void func_ov013_02104878() {
+void ModeCommuVBlank() {
     ((u32 *) data_027c0000 + 0xc00)[0x3fe] |= 1;
 }
 
@@ -1764,9 +1771,9 @@ ModeCommuInit::ModeCommuInit() {
     gModeMgr->LoadKind1SoundGroup(3);
     gModeMgr->LoadKind1SoundGroup(2);
     gModeMgr->LoadKind1SoundGroup(0x46);
-    SetIntrHandler(1, func_ov013_02104878);
+    SetIntrHandler(1, ModeCommuVBlank);
     p = ConstructCommuEffects(::operator new(0x2c));
-    data_ov013_021083e4 = p;
+    gCommuEffects = p;
     FindOrLoadEffectFile(p->mFileCache.mCache, "ef/koori_pika_m.dat");
 }
 
@@ -1783,86 +1790,88 @@ static inline u32 GetCommuBeaconWorkSize(s32 count) {
 }
 
 ModeCommu::ModeCommu()
-    : mUnk_627c(0), mUnk_b400(0), mUnk_b404(0), mUnk_b408(0), mUnk_b40c(0), mUnk_b410(0), mUnk_b414(0), mUnk_b418(0),
-      mUnk_b41c(0), mUnk_b444(0), mUnk_b46c(0), mUnk_b494(0), mUnk_b4bc(0), mUnk_b4e4(0), mUnk_b50c(0), mUnk_b534(0),
-      mUnk_b538(0), mUnk_b53c(0), mUnk_b540(0, 2), mUnk_b5b0(0), mUnk_b5b4(0), mUnk_b5b8(0), mUnk_b5bc(0), mUnk_b5c0(0),
-      mUnk_b5c4(0), mUnk_b5c8(0), mUnk_b5cc(0), mUnk_b5d0(0), mUnk_b5d4(0), mUnk_b5f8(0), mUnk_b5fc(0), mUnk_b600(0),
-      mUnk_b618(0), mUnk_b61c(0), mUnk_b620(0), mUnk_b624(0), mUnk_b628(0), mUnk_b62c(0), mUnk_b630(0), mUnk_b634(0),
-      mUnk_b638(0), mUnk_b63c(0), mUnk_b640(0), mUnk_b644(0), mUnk_b648(4) {
+    : mMessageWindow(0), mMainBg1File(0), mMainBg2File(0), mMainBg3File(0), mSubBg0File(0), mSubBg1File(0),
+      mSubBg2File(0), mSubBg3File(0), mMainBg1(0), mMainBg2(0), mMainBg3(0), mSubBg0(0), mSubBg1(0), mSubBg2(0),
+      mSubBg3(0), mMainBg2Desc(0), mSubBg0Palettes(0), mSubBg1Palettes(0), mPromptButtons(0, 2), mHaishinIcon(0),
+      mRnetBase3File(0), mRnetBase1File(0), mRnetBase2File(0), mRnetBase4File(0), mRnet6File(0),
+      mWirelessStrengthFile(0), mWirelessOnFile(0), mRnet5File(0), mRnet9UpFile(0), mConfirmButton(0), mStartButton(0),
+      mBackButton(0), mAntennaIcon(0), mWeakLinkIcon(0), mWirelessOnIcon(0), mDayCountObj(0), mRnet9UpObj(0),
+      mCharacterObj(0), mRnetBase1Desc(0), mRnetBase2Desc(0), mRnetBase4Desc(0), mRnet6Desc(0), mRnet5Desc(0),
+      mRnet9UpDesc(0), mScrollBar(4) {
     u8 m[6];
     u32 s;
     s32 i;
-    mUnk_bc30 = 0;
-    mUnk_bc34 = 0;
-    mUnk_bc38 = 0;
-    mUnk_bc3c = 0;
-    mUnk_bc40 = 0;
-    mUnk_bc44 = 0;
-    mUnk_bc48 = 0;
-    mUnk_bc4c = 0;
-    mUnk_bc50 = 0;
-    mUnk_bc54 = 0;
-    mUnk_bc58 = 0;
-    mUnk_bc5c = 0;
-    mUnk_bc60 = 0;
-    mUnk_bc64 = 0;
-    mUnk_bd30 = 0;
-    mUnk_bd54 = 0;
-    mUnk_bd58 = 0;
-    mUnk_bd5c = -1;
-    mUnk_bd60 = 0;
-    mUnk_bd62 = 0;
-    mUnk_bd64 = 0;
-    mUnk_bd66 = 0;
-    mUnk_bd68 = 0;
-    mUnk_bd69 = 0;
-    mUnk_bd6a = -1;
-    mUnk_bd6b = 0;
-    mUnk_bd6c = 0;
-    mUnk_bd6d = 0;
-    mUnk_bd6e = 0;
-    mUnk_bd6f = 0;
-    mUnk_bd70 = 0;
-    mUnk_bd74 = -1;
-    mUnk_bd78 = 0;
-    mUnk_bd7c = 0;
-    mUnk_bd7d = 0;
-    mUnk_bd80 = -1;
-    mUnk_bd84 = 0xffff0000;
-    mUnk_bd88 = 0xffff0000;
-    mUnk_bd8c = 0;
-    mUnk_bd90 = 0;
-    mUnk_bd94 = 0;
-    mUnk_bd98 = 0;
-    mUnk_bd9c = 0;
-    mUnk_bda0 = 0;
-    mUnk_bda1 = 0;
-    mUnk_bda2 = IsPasswordUnlocked(gGameData);
+    mRandom = 0;
+    mPasswordKeys = 0;
+    mPassword = 0;
+    mBeaconStatus = 0;
+    mDownloadTimer = 0;
+    mBeaconWork = 0;
+    mDataBuffer = 0;
+    mDataSize = 0;
+    mCartridgeReadOk = 0;
+    mWirelessWork = 0;
+    mReceiveBuffer = 0;
+    mSendBuffer = 0;
+    mPeerCount = 0;
+    mWirelessRunning = 0;
+    mListNames = 0;
+    mHasCartridgeDelivery = 0;
+    mPeerIds = 0;
+    mEntryIndex = -1;
+    mTimer = 0;
+    mWeakLinkTimer = 0;
+    mMainScrollY = 0;
+    mSubScrollX = 0;
+    mMainScrollState = 0;
+    mSubScrollState = 0;
+    mSubBlend = -1;
+    mSubBlendEnd = 0;
+    mUnk_bd6c = COMMU_STATE_TOP_MENU;
+    mPrevState = COMMU_STATE_TOP_MENU;
+    mStep = 0;
+    mPeerStep = 0;
+    mGaugeLevel = 0;
+    mErrorIndex = -1;
+    mListCount = 0;
+    mScroll = 0;
+    mListMoving = 0;
+    mAnswer = PROMPT_ANSWER_NONE;
+    mSeqId = 0xffff0000;
+    mNextSeqId = 0xffff0000;
+    mSeqFadeFrameCount = 0;
+    mDayCount = 0;
+    mEggKind = 0;
+    mSaveCopy = 0;
+    mSaveEntryIndex = 0;
+    mSaveRunning = 0;
+    mHasAnyDelivery = 0;
+    mPasswordUnlocked = IsPasswordUnlocked(gGameData);
     s = OS_GetTickLo();
     OS_GetMacAddress(m);
     s *= m[3] * (m[2] * (m[0] * m[1]));
-    mUnk_bc30 = new RandomState(s | 1);
+    mRandom = new RandomState(s | 1);
     for (i = 0; i < reg_GX_VCOUNT; i++) {
-        NextRandom(mUnk_bc30);
+        NextRandom(mRandom);
     }
     Vec4 t = {0xc00, -0xc00, -0x1000, 0x1000};
-    mUnk_00ac.mProjectionMode = CAMERA_PROJECTION_ORTHO;
-    mUnk_00ac.mAspectOrTop = t.x;
-    mUnk_00ac.mBottom = t.y;
-    mUnk_00ac.mFovSinOrLeft = t.z;
-    mUnk_00ac.mFovCosOrRight = t.wComponent;
+    mBillboardCamera.mProjectionMode = CAMERA_PROJECTION_ORTHO;
+    mBillboardCamera.mAspectOrTop = t.x;
+    mBillboardCamera.mBottom = t.y;
+    mBillboardCamera.mFovSinOrLeft = t.z;
+    mBillboardCamera.mFovCosOrRight = t.wComponent;
     Vec3 v;
     SetVec(&v, 0, 0, 0x1000);
-    SetCameraPosition(&mUnk_00ac, &v);
+    SetCameraPosition(&mBillboardCamera, &v);
     Vec3 w;
     SetVec(&w, 0, 0, 0);
-    SetCommuCameraLookAt(&mUnk_00ac.mLookAt, &w);
+    SetCommuCameraLookAt(&mBillboardCamera.mLookAt, &w);
     Vec4 u = {0x10f81, 0, 0, 0x20000};
-    mUnk_010c.mProjectionMode = CAMERA_PROJECTION_ORTHO;
-    mUnk_010c.mAspectOrTop = u.x;
-    mUnk_010c.mBottom = u.y;
-    mUnk_010c.mFovSinOrLeft = u.z;
-    mUnk_010c.mFovCosOrRight = u.wComponent;
+    mEffectCamera.mProjectionMode = CAMERA_PROJECTION_ORTHO;
+    mEffectCamera.mAspectOrTop = u.x;
+    mEffectCamera.mBottom = u.y;
+    mEffectCamera.mFovSinOrLeft = u.z;
+    mEffectCamera.mFovCosOrRight = u.wComponent;
     Vec3 y;
     y.x = 0xffff0000;
     y.y = 0;
@@ -1870,97 +1879,97 @@ ModeCommu::ModeCommu()
     Vec3 z = y;
     z.y += 0x40000;
     z.z += 0x40000;
-    SetCameraPosition(&mUnk_010c, &z);
-    SetCommuCameraLookAt(&mUnk_010c.mLookAt, &y);
+    SetCameraPosition(&mEffectCamera, &z);
+    SetCommuCameraLookAt(&mEffectCamera.mLookAt, &y);
     for (i = 0; i < 3; i++) {
-        mUnk_b5d8[i] = 0;
+        mMenuButtons[i] = 0;
     }
     for (i = 0; i < 5; i++) {
-        mUnk_b5e4[i] = 0;
-        mUnk_b604[i] = 0;
+        mListButtons[i] = 0;
+        mNewMarks[i] = 0;
     }
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1d00;
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffffe0ff) | 0x1c00;
-    if (mUnk_b400 == 0) {
-        mUnk_b400 = AllocBlock(0x3000);
+    if (mMainBg1File == 0) {
+        mMainBg1File = AllocBlock(0x3000);
     }
-    if (mUnk_b408 == 0) {
-        mUnk_b408 = AllocBlock(0x4000);
+    if (mMainBg3File == 0) {
+        mMainBg3File = AllocBlock(0x4000);
     }
-    if (mUnk_b40c == 0) {
-        mUnk_b40c = AllocBlock(0x4800);
+    if (mSubBg0File == 0) {
+        mSubBg0File = AllocBlock(0x4800);
     }
-    if (mUnk_b410 == 0) {
-        mUnk_b410 = AllocBlock(0x3c00);
+    if (mSubBg1File == 0) {
+        mSubBg1File = AllocBlock(0x3c00);
     }
-    func_ov013_02102fd0(0x00d50004);
-    func_ov013_02102e28("mainmenu/menu_rnet4.dat");
-    func_ov013_021029d0();
-    func_ov013_02102af8();
-    func_ov013_02102570();
-    mUnk_bd64 = 0x100;
-    reg_G2_BG1OFS = (mUnk_bd64 << 16) & 0x01ff0000;
-    mUnk_bd66 = 0x100;
-    reg_G2S_DB_BG0OFS = mUnk_bd66 & 0x1ff;
-    reg_G2S_DB_BG1OFS = mUnk_bd66 & 0x1ff;
-    mUnk_bc4c = GetCartridgeDataSize();
-    if (mUnk_bc4c != 0) {
-        mUnk_bc48 = (u8 *) AllocBlock(mUnk_bc4c);
-        mUnk_bd6c = 5;
-        mUnk_bd6d = 5;
+    LoadMainBg2(0x00d50004);
+    LoadMainBg3("mainmenu/menu_rnet4.dat");
+    LoadSubBgPalettes();
+    LoadSubBg2And3();
+    InitIcons();
+    mMainScrollY = 0x100;
+    reg_G2_BG1OFS = (mMainScrollY << 16) & 0x01ff0000;
+    mSubScrollX = 0x100;
+    reg_G2S_DB_BG0OFS = mSubScrollX & 0x1ff;
+    reg_G2S_DB_BG1OFS = mSubScrollX & 0x1ff;
+    mDataSize = GetCartridgeDataSize();
+    if (mDataSize != 0) {
+        mDataBuffer = (u8 *) AllocBlock(mDataSize);
+        mUnk_bd6c = COMMU_STATE_CARTRIDGE_READ;
+        mPrevState = COMMU_STATE_CARTRIDGE_READ;
     } else {
-        mUnk_bc54 = AllocBlock(GetWirelessWorkSize());
-        mUnk_bc58 = new Unk020fa440B;
-        mUnk_bc5c = new Unk020fa440B;
-        mUnk_bc44 = AllocBlock(GetCommuBeaconWorkSize(1));
-        mUnk_bc48 = (u8 *) AllocBlock(0xf000);
+        mWirelessWork = AllocBlock(GetWirelessWorkSize());
+        mReceiveBuffer = new Unk020fa440B;
+        mSendBuffer = new Unk020fa440B;
+        mBeaconWork = AllocBlock(GetCommuBeaconWorkSize(1));
+        mDataBuffer = (u8 *) AllocBlock(0xf000);
         if (IsStampDated(gGameData) != 0) {
-            mUnk_bd90 = func_ov013_020fa61c();
-            if (mUnk_bd90 < 22) {
-                if (RandomBelow(mUnk_bc30, 2) != 0) {
-                    mUnk_bd94 = 0;
+            mDayCount = CountDaysSinceStoredDate();
+            if (mDayCount < 22) {
+                if (RandomBelow(mRandom, 2) != 0) {
+                    mEggKind = 0;
                 } else {
-                    mUnk_bd94 = 1;
+                    mEggKind = 1;
                 }
-            } else if (RandomBelow(mUnk_bc30, 16) == 0) {
-                mUnk_bd94 = 8;
-            } else if (mUnk_bd90 < 43) {
-                if (RandomBelow(mUnk_bc30, 2) != 0) {
-                    mUnk_bd94 = 2;
+            } else if (RandomBelow(mRandom, 16) == 0) {
+                mEggKind = 8;
+            } else if (mDayCount < 43) {
+                if (RandomBelow(mRandom, 2) != 0) {
+                    mEggKind = 2;
                 } else {
-                    mUnk_bd94 = 3;
+                    mEggKind = 3;
                 }
-            } else if (mUnk_bd90 < 64) {
-                if (RandomBelow(mUnk_bc30, 2) != 0) {
-                    mUnk_bd94 = 3;
+            } else if (mDayCount < 64) {
+                if (RandomBelow(mRandom, 2) != 0) {
+                    mEggKind = 3;
                 } else {
-                    mUnk_bd94 = 4;
+                    mEggKind = 4;
                 }
-            } else if (mUnk_bd90 < 83) {
-                if (RandomBelow(mUnk_bc30, 2) != 0) {
-                    mUnk_bd94 = 4;
+            } else if (mDayCount < 83) {
+                if (RandomBelow(mRandom, 2) != 0) {
+                    mEggKind = 4;
                 } else {
-                    mUnk_bd94 = 5;
+                    mEggKind = 5;
                 }
             } else {
-                if (RandomBelow(mUnk_bc30, 2) != 0) {
-                    mUnk_bd94 = 6;
+                if (RandomBelow(mRandom, 2) != 0) {
+                    mEggKind = 6;
                 } else {
-                    mUnk_bd94 = 7;
+                    mEggKind = 7;
                 }
             }
         }
         for (i = 0; i < DELIVERY_MISSION_COUNT; i++) {
             if (IsDeliveryMissionUnlocked(gGameData, i + DELIVERY_MISSION_FIRST_ID) != 0) {
-                mUnk_bda1 = 1;
+                mHasAnyDelivery = 1;
                 break;
             }
         }
     }
-    func_ov013_020fa420(0x001d101a, 0);
+    RequestSeq(0x001d101a, 0);
     FadeInMainScreen(this, 0x3c);
     FadeInSubScreen(this, 0x3c);
-    data_ov013_021083e0 = this;
+    gModeCommu = this;
 }
 
 static inline u32 GetCommuMainBgBufferSize(CompressibleFile *file, s32 count) {
@@ -1972,120 +1981,120 @@ ModeCommu::~ModeCommu() {
     Obj *q;
     EffectMgr *r;
     s32 i;
-    if (IsMessageWindowAdded(gMessageWindowMgr, mUnk_627c) != 0) {
-        delete mUnk_627c;
+    if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != 0) {
+        delete mMessageWindow;
     }
-    func_ov013_02101b18();
-    func_ov013_02101adc();
-    func_ov013_02101a98();
-    func_ov013_02101a54();
-    func_ov013_02101a1c();
-    func_ov013_021019e4();
-    if (mUnk_bd98 != 0) {
-        ::operator delete(mUnk_bd98);
+    ReleaseMenuButtons();
+    ReleaseListButtons();
+    ReleaseConfirmButton();
+    ReleaseStartButton();
+    ReleaseDayCountObj();
+    ReleaseRnet9UpObj();
+    if (mSaveCopy != 0) {
+        ::operator delete(mSaveCopy);
     }
-    if (mUnk_bc48 != 0) {
-        FreeBlock(mUnk_bc48);
+    if (mDataBuffer != 0) {
+        FreeBlock(mDataBuffer);
     }
-    if (mUnk_bc44 != 0) {
-        FreeBlock(mUnk_bc44);
+    if (mBeaconWork != 0) {
+        FreeBlock(mBeaconWork);
     }
-    if (mUnk_bc54 != 0) {
-        FreeBlock(mUnk_bc54);
+    if (mWirelessWork != 0) {
+        FreeBlock(mWirelessWork);
     }
-    if (mUnk_bc58 != 0) {
-        ::operator delete(mUnk_bc58);
+    if (mReceiveBuffer != 0) {
+        ::operator delete(mReceiveBuffer);
     }
-    if (mUnk_bc5c != 0) {
-        ::operator delete(mUnk_bc5c);
+    if (mSendBuffer != 0) {
+        ::operator delete(mSendBuffer);
     }
-    if (mUnk_bd30 != 0) {
-        FreeBlock(mUnk_bd30);
+    if (mListNames != 0) {
+        FreeBlock(mListNames);
     }
-    if (mUnk_bd58 != 0) {
-        FreeBlock(mUnk_bd58);
+    if (mPeerIds != 0) {
+        FreeBlock(mPeerIds);
     }
-    p = mUnk_b600;
+    p = mBackButton;
     if (p != 0) {
         if (p != 0) {
             func_0208e19c(p);
             ::operator delete(p);
         }
     }
-    q = mUnk_b61c;
+    q = mWeakLinkIcon;
     if (q != 0) {
         delete q;
     }
-    q = mUnk_b618;
+    q = mAntennaIcon;
     if (q != 0) {
         delete q;
     }
-    q = mUnk_b620;
+    q = mWirelessOnIcon;
     if (q != 0) {
         delete q;
     }
-    q = mUnk_b62c;
+    q = mCharacterObj;
     if (q != 0) {
         delete q;
     }
     for (i = 0; i < 5; i++) {
-        q = mUnk_b604[i];
+        q = mNewMarks[i];
         if (q != 0) {
             delete q;
         }
     }
-    if (mUnk_b5b0 != 0) {
-        delete mUnk_b5b0;
+    if (mHaishinIcon != 0) {
+        delete mHaishinIcon;
     }
-    if (mUnk_b538 != 0) {
-        FreeBlock(mUnk_b538);
+    if (mSubBg0Palettes != 0) {
+        FreeBlock(mSubBg0Palettes);
     }
-    if (mUnk_b53c != 0) {
-        FreeBlock(mUnk_b53c);
+    if (mSubBg1Palettes != 0) {
+        FreeBlock(mSubBg1Palettes);
     }
-    if (mUnk_b5cc != 0) {
-        FreeBlock(mUnk_b5cc);
+    if (mWirelessOnFile != 0) {
+        FreeBlock(mWirelessOnFile);
     }
-    if (mUnk_b5c8 != 0) {
-        FreeBlock(mUnk_b5c8);
+    if (mWirelessStrengthFile != 0) {
+        FreeBlock(mWirelessStrengthFile);
     }
-    if (mUnk_b5bc != 0) {
-        FreeBlock(mUnk_b5bc);
+    if (mRnetBase2File != 0) {
+        FreeBlock(mRnetBase2File);
     }
-    if (mUnk_b5b8 != 0) {
-        FreeBlock(mUnk_b5b8);
+    if (mRnetBase1File != 0) {
+        FreeBlock(mRnetBase1File);
     }
-    if (mUnk_b5b4 != 0) {
-        FreeBlock(mUnk_b5b4);
+    if (mRnetBase3File != 0) {
+        FreeBlock(mRnetBase3File);
     }
-    if (mUnk_b400 != 0) {
-        FreeBlock(mUnk_b400);
+    if (mMainBg1File != 0) {
+        FreeBlock(mMainBg1File);
     }
-    if (mUnk_b404 != 0) {
-        FreeBlock(mUnk_b404);
+    if (mMainBg2File != 0) {
+        FreeBlock(mMainBg2File);
     }
-    if (mUnk_b408 != 0) {
-        FreeBlock(mUnk_b408);
+    if (mMainBg3File != 0) {
+        FreeBlock(mMainBg3File);
     }
-    if (mUnk_b40c != 0) {
-        FreeBlock(mUnk_b40c);
+    if (mSubBg0File != 0) {
+        FreeBlock(mSubBg0File);
     }
-    if (mUnk_b410 != 0) {
-        FreeBlock(mUnk_b410);
+    if (mSubBg1File != 0) {
+        FreeBlock(mSubBg1File);
     }
-    if (mUnk_b414 != 0) {
-        FreeBlock(mUnk_b414);
+    if (mSubBg2File != 0) {
+        FreeBlock(mSubBg2File);
     }
-    if (mUnk_b418 != 0) {
-        FreeBlock(mUnk_b418);
+    if (mSubBg3File != 0) {
+        FreeBlock(mSubBg3File);
     }
-    if (mUnk_bc30 != 0) {
-        delete mUnk_bc30;
+    if (mRandom != 0) {
+        delete mRandom;
     }
-    r = data_ov013_021083e4;
+    r = gCommuEffects;
     if (r != 0) {
         delete r;
-        data_ov013_021083e4 = 0;
+        gCommuEffects = 0;
     }
     reg_GX_DISPCNT = reg_GX_DISPCNT & 0xffff1fff;
     reg_G2_BLDCNT = 0;
@@ -2101,221 +2110,221 @@ ModeCommu::~ModeCommu() {
 
 FactoryBase *ModeCommu::UpdateMode() {
     FactoryBase *r = 0;
-    u16 c;
-    u16 b;
-    UpdateEffectMgr(data_ov013_021083e4);
-    AdvanceAllEffectsAtPlayRate(data_ov013_021083e4);
-    c = gInputMgr->mInput.mTouchY;
-    b = gInputMgr->mInput.mTouchX;
-    mUnk_b678.func_ov013_02106878(b, c);
-    mUnk_b688.func_ov013_02105e70();
-    func_0208ea0c(&mUnk_b540);
-    func_ov013_020ff940();
-    func_ov013_020ff89c();
-    func_ov013_020ff848();
-    if (mUnk_bc64 != 0) {
+    u16 touchY;
+    u16 touchX;
+    UpdateEffectMgr(gCommuEffects);
+    AdvanceAllEffectsAtPlayRate(gCommuEffects);
+    touchY = gInputMgr->mInput.mTouchY;
+    touchX = gInputMgr->mInput.mTouchX;
+    mCommuChars.Update(touchX, touchY);
+    mMachines.Update();
+    func_0208ea0c(&mPromptButtons);
+    UpdateMainScroll();
+    UpdateSubScroll();
+    UpdateSubBlend();
+    if (mWirelessRunning != 0) {
         UpdateWireless();
         if (IsWirelessFinished() != 0) {
-            mUnk_bc64 = 0;
-            mUnk_b618->func_ov013_02106eb8(0);
+            mWirelessRunning = 0;
+            mAntennaIcon->SetVisible(0);
         }
     }
-    if (mUnk_bd88 != 0xffff0000) {
-        if (mUnk_bd84 != 0xffff0000) {
-            StopCurrentSoundSeq(mUnk_bd8c);
-            mUnk_bd84 = 0xffff0000;
+    if (mNextSeqId != 0xffff0000) {
+        if (mSeqId != 0xffff0000) {
+            StopCurrentSoundSeq(mSeqFadeFrameCount);
+            mSeqId = 0xffff0000;
         } else if (gModeMgr->IsModeSoundSeqPlaying() == 0) {
-            StartSoundSeqById(mUnk_bd88, 0);
-            mUnk_bd84 = mUnk_bd88;
-            mUnk_bd88 = 0xffff0000;
+            StartSoundSeqById(mNextSeqId, 0);
+            mSeqId = mNextSeqId;
+            mNextSeqId = 0xffff0000;
         }
     }
     switch (mUnk_bd6c) {
-        case 0:
-            r = func_ov013_020ff10c(b, c);
+        case COMMU_STATE_TOP_MENU:
+            r = UpdateTopMenuState(touchX, touchY);
             break;
-        case 1:
-            r = func_ov013_020feab8(b, c);
+        case COMMU_STATE_DELIVERY_LIST:
+            r = UpdateDeliveryListState(touchX, touchY);
             break;
-        case 2:
-            r = func_ov013_020fe7e4(b, c);
+        case COMMU_STATE_BEACON_SEARCH:
+            r = UpdateBeaconSearchState(touchX, touchY);
             break;
-        case 3:
-            r = func_ov013_020fe45c(b, c);
+        case COMMU_STATE_BEACON_INFO:
+            r = UpdateBeaconInfoState(touchX, touchY);
             break;
-        case 4:
-            r = func_ov013_020fe158(b, c);
+        case COMMU_STATE_DOWNLOAD:
+            r = UpdateDownloadState(touchX, touchY);
             break;
-        case 5:
-            r = func_ov013_020fdcec(b, c);
+        case COMMU_STATE_CARTRIDGE_READ:
+            r = UpdateCartridgeReadState(touchX, touchY);
             break;
-        case 6:
-            r = func_ov013_020fdb10(b, c);
+        case COMMU_STATE_CARTRIDGE_GAUGE:
+            r = UpdateCartridgeGaugeState(touchX, touchY);
             break;
-        case 7:
-            r = func_ov013_020fd7b0(b, c);
+        case COMMU_STATE_DELIVERY_SAVE:
+            r = UpdateDeliverySaveState(touchX, touchY);
             break;
-        case 8:
-            r = func_ov013_020fd61c(b, c);
+        case COMMU_STATE_WEAK_LINK:
+            r = UpdateWeakLinkState(touchX, touchY);
             break;
-        case 9:
-            r = func_ov013_020fd4c4(b, c);
+        case COMMU_STATE_ERROR:
+            r = UpdateErrorState(touchX, touchY);
             break;
-        case 10:
-            r = func_ov013_020fd3dc(b, c);
+        case COMMU_STATE_SAVE_ERROR:
+            r = UpdateSaveErrorState(touchX, touchY);
             break;
-        case 11:
-            r = func_ov013_020fd164(b, c);
+        case COMMU_STATE_EGG_REPORT:
+            r = UpdateEggReportState(touchX, touchY);
             break;
-        case 12:
-            r = func_ov013_020fcb10(b, c);
+        case COMMU_STATE_PEER_SEARCH:
+            r = UpdatePeerSearchState(touchX, touchY);
             break;
-        case 13:
-            r = func_ov013_020fc504(b, c);
+        case COMMU_STATE_PEER_LIST:
+            r = UpdatePeerListState(touchX, touchY);
             break;
-        case 14:
-            r = func_ov013_020fbebc(b, c);
+        case COMMU_STATE_PEER_CONFIRM:
+            r = UpdatePeerConfirmState(touchX, touchY);
             break;
-        case 15:
-            r = func_ov013_020fb840(b, c);
+        case COMMU_STATE_PEER_SEND:
+            r = UpdatePeerSendState(touchX, touchY);
             break;
-        case 16:
-            r = func_ov013_020fb490(b, c);
+        case COMMU_STATE_PASSWORD_ENTRY:
+            r = UpdatePasswordEntryState(touchX, touchY);
             break;
-        case 17:
-            r = func_ov013_020fb2ac(b, c);
+        case COMMU_STATE_PASSWORD_ACCEPT:
+            r = UpdatePasswordAcceptState(touchX, touchY);
             break;
-        case 18:
-            r = func_ov013_020faff0(b, c);
+        case COMMU_STATE_PASSWORD_SAVE:
+            r = UpdatePasswordSaveState(touchX, touchY);
             break;
     }
-    mUnk_bc18.func_ov013_02105680();
+    mEggs.Update();
     return r;
 }
 
 void ModeCommu::DrawMode() {
-    if (mUnk_00ac.SetupView() != 0) {
-        if (mUnk_bc34 != 0) {
-            mUnk_bc34->func_ov013_02104b64();
+    if (mBillboardCamera.SetupView() != 0) {
+        if (mPasswordKeys != 0) {
+            mPasswordKeys->Draw();
         }
-        mUnk_b678.func_ov013_0210685c();
-        mUnk_b688.func_ov013_02105e58();
-        mUnk_bc18.func_ov013_02105664();
-        mUnk_00ac.ReleaseView();
+        mCommuChars.Draw();
+        mMachines.Draw();
+        mEggs.Draw();
+        mBillboardCamera.ReleaseView();
     }
-    if (mUnk_010c.SetupView() != 0) {
-        DrawAllEffects(data_ov013_021083e4, 0x7fff);
-        mUnk_010c.ReleaseView();
-    }
-}
-
-void ModeCommu::func_ov013_02102fd0(u32 b) {
-    DataFile u;
-    CompressibleFile f;
-    ClearDataFile(&u);
-    InitFile(&f);
-    OpenCompressibleFile(&f, "mainmenu/menu_rnet2.dat");
-    if (mUnk_b404 == 0) {
-        mUnk_b404 = AllocBlock(GetCommuMainBgBufferSize(&f, 1));
-    }
-    ReadFileData(&f, mUnk_b404, 0);
-    DC_FlushRange(mUnk_b404, GetFileDataSize(&f));
-    LoadDataFileData(&u, mUnk_b404, GetFileDataSize(&f));
-    mUnk_b534 = (BgDesc *) FindDataFileEntry(&u, "menu_rnet2Desc");
-    mUnk_b534->mChars->mSize = 0x600;
-    SetBgScreenEntryCount(&mUnk_b444, 0x400);
-    SetBgScreenMap(&mUnk_b444, mUnk_7400);
-    InitBg(&mUnk_b444, 2, 0x4000, 0x40, 0x400);
-    SetupBg(&mUnk_b444, mUnk_b534, 2, 0, 0);
-    func_ov013_021004f0(GetKindText(gMessageTextMgr, 17, 0x00d50000));
-    func_ov013_02100398(GetKindText(gMessageTextMgr, 17, b));
-    if (IsCommuFileOpen(&f) != 0) {
-        FS_CloseFile(&f);
+    if (mEffectCamera.SetupView() != 0) {
+        DrawAllEffects(gCommuEffects, 0x7fff);
+        mEffectCamera.ReleaseView();
     }
 }
 
-void ModeCommu::func_ov013_02102ee8(const char *a, s16 b, s32 c) {
-    DataFile u;
-    CompressibleFile f;
-    BgDesc *p;
-    ClearDataFile(&u);
-    InitFile(&f);
-    OpenCompressibleFile(&f, a);
-    ReadFileData(&f, mUnk_b400, 0);
-    DC_FlushRange(mUnk_b400, GetFileDataSize(&f));
-    LoadDataFileData(&u, mUnk_b400, GetFileDataSize(&f));
-    p = (BgDesc *) GetDataFileEntry(&u, 0);
-    if (c != 0) {
-        p->mChars->mSize = c << 5;
+void ModeCommu::LoadMainBg2(u32 guideTextId) {
+    DataFile data;
+    CompressibleFile file;
+    ClearDataFile(&data);
+    InitFile(&file);
+    OpenCompressibleFile(&file, "mainmenu/menu_rnet2.dat");
+    if (mMainBg2File == 0) {
+        mMainBg2File = AllocBlock(GetCommuMainBgBufferSize(&file, 1));
     }
-    SetBgScreenEntryCount(&mUnk_b41c, 0x800);
-    SetBgScreenMap(&mUnk_b41c, mUnk_6400);
-    InitBg(&mUnk_b41c, 1, 0x4000, 0x40, 0x800);
-    SetupBg(&mUnk_b41c, p, 1, 0, 0);
-    mUnk_bd64 = b;
-    reg_G2_BG1OFS = (mUnk_bd64 << 16) & 0x1ff0000;
-    if (IsCommuFileOpen(&f) != 0) {
-        FS_CloseFile(&f);
-    }
-}
-
-void ModeCommu::func_ov013_02102e28(const char *b) {
-    DataFile u;
-    CompressibleFile f;
-    BgDesc *p;
-    ClearDataFile(&u);
-    InitFile(&f);
-    OpenCompressibleFile(&f, b);
-    ReadFileData(&f, mUnk_b408, 0);
-    DC_FlushRange(mUnk_b408, GetFileDataSize(&f));
-    LoadDataFileData(&u, mUnk_b408, GetFileDataSize(&f));
-    p = (BgDesc *) GetDataFileEntry(&u, 0);
-    SetBgScreenEntryCount(&mUnk_b46c, 0x400);
-    SetBgScreenMap(&mUnk_b46c, mUnk_7c00);
-    InitBg(&mUnk_b46c, 3, 0x4000, 0x20, 0x400);
-    SetupBg(&mUnk_b46c, p, 3, 0, 0);
-    if (IsCommuFileOpen(&f) != 0) {
-        FS_CloseFile(&f);
+    ReadFileData(&file, mMainBg2File, 0);
+    DC_FlushRange(mMainBg2File, GetFileDataSize(&file));
+    LoadDataFileData(&data, mMainBg2File, GetFileDataSize(&file));
+    mMainBg2Desc = (BgDesc *) FindDataFileEntry(&data, "menu_rnet2Desc");
+    mMainBg2Desc->mChars->mSize = 0x600;
+    SetBgScreenEntryCount(&mMainBg2, 0x400);
+    SetBgScreenMap(&mMainBg2, mMainBg2ScreenMap);
+    InitBg(&mMainBg2, 2, 0x4000, 0x40, 0x400);
+    SetupBg(&mMainBg2, mMainBg2Desc, 2, 0, 0);
+    PrintTitleText(GetKindText(gMessageTextMgr, 17, 0x00d50000));
+    PrintGuideText(GetKindText(gMessageTextMgr, 17, guideTextId));
+    if (IsCommuFileOpen(&file) != 0) {
+        FS_CloseFile(&file);
     }
 }
 
-void ModeCommu::func_ov013_02102c84(s32 a) {
-    DataFile u;
-    CompressibleFile f;
-    BgDesc *p;
+void ModeCommu::LoadMainBg1(const char *path, s16 scrollY, s32 charCount) {
+    DataFile data;
+    CompressibleFile file;
+    BgDesc *desc;
+    ClearDataFile(&data);
+    InitFile(&file);
+    OpenCompressibleFile(&file, path);
+    ReadFileData(&file, mMainBg1File, 0);
+    DC_FlushRange(mMainBg1File, GetFileDataSize(&file));
+    LoadDataFileData(&data, mMainBg1File, GetFileDataSize(&file));
+    desc = (BgDesc *) GetDataFileEntry(&data, 0);
+    if (charCount != 0) {
+        desc->mChars->mSize = charCount << 5;
+    }
+    SetBgScreenEntryCount(&mMainBg1, 0x800);
+    SetBgScreenMap(&mMainBg1, mMainBg1ScreenMap);
+    InitBg(&mMainBg1, 1, 0x4000, 0x40, 0x800);
+    SetupBg(&mMainBg1, desc, 1, 0, 0);
+    mMainScrollY = scrollY;
+    reg_G2_BG1OFS = (mMainScrollY << 16) & 0x1ff0000;
+    if (IsCommuFileOpen(&file) != 0) {
+        FS_CloseFile(&file);
+    }
+}
+
+void ModeCommu::LoadMainBg3(const char *path) {
+    DataFile data;
+    CompressibleFile file;
+    BgDesc *desc;
+    ClearDataFile(&data);
+    InitFile(&file);
+    OpenCompressibleFile(&file, path);
+    ReadFileData(&file, mMainBg3File, 0);
+    DC_FlushRange(mMainBg3File, GetFileDataSize(&file));
+    LoadDataFileData(&data, mMainBg3File, GetFileDataSize(&file));
+    desc = (BgDesc *) GetDataFileEntry(&data, 0);
+    SetBgScreenEntryCount(&mMainBg3, 0x400);
+    SetBgScreenMap(&mMainBg3, mMainBg3ScreenMap);
+    InitBg(&mMainBg3, 3, 0x4000, 0x20, 0x400);
+    SetupBg(&mMainBg3, desc, 3, 0, 0);
+    if (IsCommuFileOpen(&file) != 0) {
+        FS_CloseFile(&file);
+    }
+}
+
+void ModeCommu::LoadSubBg0And1(s32 index) {
+    DataFile data;
+    CompressibleFile file;
+    BgDesc *desc;
     vu16 z;
     vu16 y;
-    ClearDataFile(&u);
-    InitFile(&f);
-    if (data_ov013_021074ac[a].mUnk_00 != 0) {
+    ClearDataFile(&data);
+    InitFile(&file);
+    if (gSubBgFileNames[index].mSubBg0Name != 0) {
         z = 0;
-        MIi_CpuClear16(z, mUnk_8400, 0x1000);
-        OpenCompressibleFile(&f, data_ov013_021074ac[a].mUnk_00);
-        ReadFileData(&f, mUnk_b40c, 0);
-        DC_FlushRange(mUnk_b40c, GetFileDataSize(&f));
-        LoadDataFileData(&u, mUnk_b40c, GetFileDataSize(&f));
-        p = (BgDesc *) GetDataFileEntry(&u, 0);
-        SetBgScreenEntryCount(&mUnk_b494, 0x800);
-        SetBgScreenMap(&mUnk_b494, mUnk_8400);
-        InitBg(&mUnk_b494, 4, 0x4000, 0x60, 0x800);
-        SetupBg(&mUnk_b494, p, 4, 0, 0);
+        MIi_CpuClear16(z, mSubBg0ScreenMap, 0x1000);
+        OpenCompressibleFile(&file, gSubBgFileNames[index].mSubBg0Name);
+        ReadFileData(&file, mSubBg0File, 0);
+        DC_FlushRange(mSubBg0File, GetFileDataSize(&file));
+        LoadDataFileData(&data, mSubBg0File, GetFileDataSize(&file));
+        desc = (BgDesc *) GetDataFileEntry(&data, 0);
+        SetBgScreenEntryCount(&mSubBg0, 0x800);
+        SetBgScreenMap(&mSubBg0, mSubBg0ScreenMap);
+        InitBg(&mSubBg0, 4, 0x4000, 0x60, 0x800);
+        SetupBg(&mSubBg0, desc, 4, 0, 0);
     }
-    if (data_ov013_021074ac[a].mUnk_04 != 0) {
+    if (gSubBgFileNames[index].mSubBg1Name != 0) {
         y = 0;
-        MIi_CpuClear16(y, mUnk_9400, 0x1000);
-        OpenCompressibleFile(&f, data_ov013_021074ac[a].mUnk_04);
-        ReadFileData(&f, mUnk_b410, 0);
-        DC_FlushRange(mUnk_b410, GetFileDataSize(&f));
-        LoadDataFileData(&u, mUnk_b410, GetFileDataSize(&f));
-        p = (BgDesc *) GetDataFileEntry(&u, 0);
-        SetBgScreenEntryCount(&mUnk_b4bc, 0x800);
-        SetBgScreenMap(&mUnk_b4bc, mUnk_9400);
-        InitBg(&mUnk_b4bc, 5, 0x4000, 0xa0, 0x800);
-        SetupBg(&mUnk_b4bc, p, 5, 0, 0);
+        MIi_CpuClear16(y, mSubBg1ScreenMap, 0x1000);
+        OpenCompressibleFile(&file, gSubBgFileNames[index].mSubBg1Name);
+        ReadFileData(&file, mSubBg1File, 0);
+        DC_FlushRange(mSubBg1File, GetFileDataSize(&file));
+        LoadDataFileData(&data, mSubBg1File, GetFileDataSize(&file));
+        desc = (BgDesc *) GetDataFileEntry(&data, 0);
+        SetBgScreenEntryCount(&mSubBg1, 0x800);
+        SetBgScreenMap(&mSubBg1, mSubBg1ScreenMap);
+        InitBg(&mSubBg1, 5, 0x4000, 0xa0, 0x800);
+        SetupBg(&mSubBg1, desc, 5, 0, 0);
     }
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffffe0ff) | 0x1f00;
-    if (IsCommuFileOpen(&f) != 0) {
-        FS_CloseFile(&f);
+    if (IsCommuFileOpen(&file) != 0) {
+        FS_CloseFile(&file);
     }
 }
 
@@ -2323,85 +2332,86 @@ static inline u32 GetCommuFileBufferSize(CompressibleFile *file, s32 count) {
     return (((GetFileDataSize(file) >> 2) + 1) << 2) * count;
 }
 
-void ModeCommu::func_ov013_02102af8() {
+void ModeCommu::LoadSubBg2And3() {
     DataFile u;
     CompressibleFile f;
     BgDesc *p;
     ClearDataFile(&u);
     InitFile(&f);
     OpenCompressibleFile(&f, "mainmenu/menu_rnet4.dat");
-    if (mUnk_b414 == 0) {
-        mUnk_b414 = AllocBlock(GetCommuFileBufferSize(&f, 1));
+    if (mSubBg2File == 0) {
+        mSubBg2File = AllocBlock(GetCommuFileBufferSize(&f, 1));
     }
-    ReadFileData(&f, mUnk_b414, 0);
-    DC_FlushRange(mUnk_b414, GetFileDataSize(&f));
-    LoadDataFileData(&u, mUnk_b414, GetFileDataSize(&f));
+    ReadFileData(&f, mSubBg2File, 0);
+    DC_FlushRange(mSubBg2File, GetFileDataSize(&f));
+    LoadDataFileData(&u, mSubBg2File, GetFileDataSize(&f));
     p = (BgDesc *) GetDataFileEntry(&u, 0);
-    SetBgScreenEntryCount(&mUnk_b4e4, 0x400);
-    SetBgScreenMap(&mUnk_b4e4, mUnk_a400);
-    InitBg(&mUnk_b4e4, 6, 0x4000, 0x20, 0x400);
-    SetupBg(&mUnk_b4e4, p, 6, 0, 0);
+    SetBgScreenEntryCount(&mSubBg2, 0x400);
+    SetBgScreenMap(&mSubBg2, mSubBg2ScreenMap);
+    InitBg(&mSubBg2, 6, 0x4000, 0x20, 0x400);
+    SetupBg(&mSubBg2, p, 6, 0, 0);
     OpenCompressibleFile(&f, "mainmenu/menu_rnet_up.dat");
-    if (mUnk_b418 == 0) {
-        mUnk_b418 = AllocBlock(GetCommuFileBufferSize(&f, 1));
+    if (mSubBg3File == 0) {
+        mSubBg3File = AllocBlock(GetCommuFileBufferSize(&f, 1));
     }
-    ReadFileData(&f, mUnk_b418, 0);
-    DC_FlushRange(mUnk_b418, GetFileDataSize(&f));
-    LoadDataFileData(&u, mUnk_b418, GetFileDataSize(&f));
+    ReadFileData(&f, mSubBg3File, 0);
+    DC_FlushRange(mSubBg3File, GetFileDataSize(&f));
+    LoadDataFileData(&u, mSubBg3File, GetFileDataSize(&f));
     p = (BgDesc *) GetDataFileEntry(&u, 0);
-    SetBgScreenEntryCount(&mUnk_b50c, 0x400);
-    SetBgScreenMap(&mUnk_b50c, mUnk_ac00);
-    InitBg(&mUnk_b50c, 7, 0x4400, 0x80, 0x400);
-    SetupBg(&mUnk_b50c, p, 7, 0, 0);
+    SetBgScreenEntryCount(&mSubBg3, 0x400);
+    SetBgScreenMap(&mSubBg3, mSubBg3ScreenMap);
+    InitBg(&mSubBg3, 7, 0x4400, 0x80, 0x400);
+    SetupBg(&mSubBg3, p, 7, 0, 0);
     if (IsCommuFileOpen(&f) != 0) {
         FS_CloseFile(&f);
     }
 }
 
-void ModeCommu::func_ov013_021029d0() {
-    DataFile u;
-    CompressibleFile f;
-    void *p;
-    BgDesc *b;
-    BgData *c;
-    ClearDataFile(&u);
-    InitFile(&f);
-    if (mUnk_b538 == 0) {
-        mUnk_b538 = AllocBlock(0xc0);
+void ModeCommu::LoadSubBgPalettes() {
+    DataFile data;
+    CompressibleFile file;
+    void *buffer;
+    BgDesc *desc;
+    BgData *palette;
+    ClearDataFile(&data);
+    InitFile(&file);
+    if (mSubBg0Palettes == 0) {
+        mSubBg0Palettes = AllocBlock(0xc0);
     }
-    if (mUnk_b53c == 0) {
-        mUnk_b53c = AllocBlock(0xc0);
+    if (mSubBg1Palettes == 0) {
+        mSubBg1Palettes = AllocBlock(0xc0);
     }
-    OpenCompressibleFile(&f, data_ov013_0210734c);
-    p = AllocBlock(GetCommuFileBufferSize(&f, 1));
-    ReadFileData(&f, p, 0);
-    DC_FlushRange(p, GetFileDataSize(&f));
-    LoadDataFileData(&u, p, GetFileDataSize(&f));
-    b = (BgDesc *) GetDataFileEntry(&u, 0);
-    c = b->mPalette;
-    MIi_CpuCopy16(c->mData, mUnk_b538, c->mSize);
-    FreeBlock(p);
-    OpenCompressibleFile(&f, data_ov013_02107368);
-    p = AllocBlock(GetCommuFileBufferSize(&f, 1));
-    ReadFileData(&f, p, 0);
-    DC_FlushRange(p, GetFileDataSize(&f));
-    LoadDataFileData(&u, p, GetFileDataSize(&f));
-    b = (BgDesc *) GetDataFileEntry(&u, 0);
-    c = b->mPalette;
-    MIi_CpuCopy16(c->mData, mUnk_b53c, c->mSize);
-    FreeBlock(p);
-    if (IsCommuFileOpen(&f) != 0) {
-        FS_CloseFile(&f);
+    OpenCompressibleFile(&file, gMenuRnet5Up1DatName);
+    buffer = AllocBlock(GetCommuFileBufferSize(&file, 1));
+    ReadFileData(&file, buffer, 0);
+    DC_FlushRange(buffer, GetFileDataSize(&file));
+    LoadDataFileData(&data, buffer, GetFileDataSize(&file));
+    desc = (BgDesc *) GetDataFileEntry(&data, 0);
+    palette = desc->mPalette;
+    MIi_CpuCopy16(palette->mData, mSubBg0Palettes, palette->mSize);
+    FreeBlock(buffer);
+    OpenCompressibleFile(&file, gMenuRnet5Up2DatName);
+    buffer = AllocBlock(GetCommuFileBufferSize(&file, 1));
+    ReadFileData(&file, buffer, 0);
+    DC_FlushRange(buffer, GetFileDataSize(&file));
+    LoadDataFileData(&data, buffer, GetFileDataSize(&file));
+    desc = (BgDesc *) GetDataFileEntry(&data, 0);
+    palette = desc->mPalette;
+    MIi_CpuCopy16(palette->mData, mSubBg1Palettes, palette->mSize);
+    FreeBlock(buffer);
+    if (IsCommuFileOpen(&file) != 0) {
+        FS_CloseFile(&file);
     }
 }
 
-void ModeCommu::func_ov013_02102964(s32 b) {
-    QueueCallThreeArgs(gCallQueue, 0x67, (s32) mUnk_b538 + (b << 5), (*GetBgPaletteBlock(&mUnk_b494))->mStart, 0x20);
-    QueueCallThreeArgs(gCallQueue, 0x67, (s32) mUnk_b53c + ((b + 2) << 5),
-                       (*GetBgPaletteBlock(&mUnk_b4bc))->mStart + 0x40, 0x20);
+void ModeCommu::QueueSubBgPalettes(s32 row) {
+    QueueCallThreeArgs(gCallQueue, 0x67, (s32) mSubBg0Palettes + (row << 5), (*GetBgPaletteBlock(&mSubBg0))->mStart,
+                       0x20);
+    QueueCallThreeArgs(gCallQueue, 0x67, (s32) mSubBg1Palettes + ((row + 2) << 5),
+                       (*GetBgPaletteBlock(&mSubBg1))->mStart + 0x40, 0x20);
 }
 
-void ModeCommu::func_ov013_02102570() {
+void ModeCommu::InitIcons() {
     DataFile u;
     CompressibleFile f;
     CursorObjBase *p;
@@ -2412,307 +2422,307 @@ void ModeCommu::func_ov013_02102570() {
     ClearDataFile(&u);
     InitFile(&f);
     OpenCompressibleFile(&f, "mainmenu/icon_rnet_base1.dat");
-    mUnk_b5b8 = AllocBlock(GetCommuFileBufferSize(&f, 1));
-    ReadFileData(&f, mUnk_b5b8, 0);
-    DC_FlushRange(mUnk_b5b8, GetFileDataSize(&f));
-    LoadDataFileData(&u, mUnk_b5b8, GetFileDataSize(&f));
-    mUnk_b630 = GetDataFileEntry(&u, 0);
+    mRnetBase1File = AllocBlock(GetCommuFileBufferSize(&f, 1));
+    ReadFileData(&f, mRnetBase1File, 0);
+    DC_FlushRange(mRnetBase1File, GetFileDataSize(&f));
+    LoadDataFileData(&u, mRnetBase1File, GetFileDataSize(&f));
+    mRnetBase1Desc = GetDataFileEntry(&u, 0);
     OpenCompressibleFile(&f, "mainmenu/icon_rnet_base2.dat");
-    mUnk_b5bc = AllocBlock(GetCommuFileBufferSize(&f, 1));
-    ReadFileData(&f, mUnk_b5bc, 0);
-    DC_FlushRange(mUnk_b5bc, GetFileDataSize(&f));
-    LoadDataFileData(&u, mUnk_b5bc, GetFileDataSize(&f));
-    mUnk_b634 = GetDataFileEntry(&u, 0);
+    mRnetBase2File = AllocBlock(GetCommuFileBufferSize(&f, 1));
+    ReadFileData(&f, mRnetBase2File, 0);
+    DC_FlushRange(mRnetBase2File, GetFileDataSize(&f));
+    LoadDataFileData(&u, mRnetBase2File, GetFileDataSize(&f));
+    mRnetBase2Desc = GetDataFileEntry(&u, 0);
     OpenCompressibleFile(&f, "mainmenu/icon_rnet_base3.dat");
-    mUnk_b5b4 = AllocBlock(GetCommuFileBufferSize(&f, 1));
-    ReadFileData(&f, mUnk_b5b4, 0);
-    DC_FlushRange(mUnk_b5b4, 4);
-    LoadDataFileData(&u, mUnk_b5b4, GetFileDataSize(&f));
+    mRnetBase3File = AllocBlock(GetCommuFileBufferSize(&f, 1));
+    ReadFileData(&f, mRnetBase3File, 0);
+    DC_FlushRange(mRnetBase3File, 4);
+    LoadDataFileData(&u, mRnetBase3File, GetFileDataSize(&f));
     t = GetDataFileEntry(&u, 0);
     p = &(new WhitePaletteCursorObj(0x800))->mCursorObj;
-    mUnk_b600 = p;
-    func_0208e074(mUnk_b600, t, 0, 2, 2, 1, 1);
-    func_0208e140(mUnk_b600, 210, 13);
-    SetTouchObjArea(mUnk_b600, TOUCH_AREA_AT_OBJ, -40, -10, 40, 10);
-    mUnk_b600->mTouchEnabled = 1;
-    SetCursorObjPriority(mUnk_b600, 0, 0);
-    func_ov013_02101878(0x00d50015);
-    mUnk_b648.func_v0();
+    mBackButton = p;
+    func_0208e074(mBackButton, t, 0, 2, 2, 1, 1);
+    func_0208e140(mBackButton, 210, 13);
+    SetTouchObjArea(mBackButton, TOUCH_AREA_AT_OBJ, -40, -10, 40, 10);
+    mBackButton->mTouchEnabled = 1;
+    SetCursorObjPriority(mBackButton, 0, 0);
+    PrintBackButtonText(0x00d50015);
+    mScrollBar.func_v0();
     for (i = 0; i < 5; i++) {
-        q = new Obj(*mUnk_b648.mUnk_20[0]);
-        mUnk_b604[i] = q;
-        SetObjAnim(mUnk_b604[i], 2);
-        SetObjPriority(mUnk_b604[i], 2);
-        SetObjParked(mUnk_b604[i], 1);
+        q = new Obj(*mScrollBar.mArrowObjs[0]);
+        mNewMarks[i] = q;
+        SetObjAnim(mNewMarks[i], 2);
+        SetObjPriority(mNewMarks[i], 2);
+        SetObjParked(mNewMarks[i], 1);
     }
     OpenCompressibleFile(&f, "mainmenu/wireless_on.dat");
-    mUnk_b5cc = AllocBlock(GetCommuFileBufferSize(&f, 1));
-    ReadFileData(&f, mUnk_b5cc, 0);
-    DC_FlushRange(mUnk_b5cc, GetFileDataSize(&f));
-    LoadDataFileData(&u, mUnk_b5cc, GetFileDataSize(&f));
+    mWirelessOnFile = AllocBlock(GetCommuFileBufferSize(&f, 1));
+    ReadFileData(&f, mWirelessOnFile, 0);
+    DC_FlushRange(mWirelessOnFile, GetFileDataSize(&f));
+    LoadDataFileData(&u, mWirelessOnFile, GetFileDataSize(&f));
     t = GetDataFileEntry(&u, 0);
-    mUnk_b620 = new Obj(0);
-    SetObjDesc(mUnk_b620, t, 1, 1);
-    SetObjAnim(mUnk_b620, 0);
-    SetObjPriority(mUnk_b620, 2);
-    SetObjParked(mUnk_b620, 1);
+    mWirelessOnIcon = new Obj(0);
+    SetObjDesc(mWirelessOnIcon, t, 1, 1);
+    SetObjAnim(mWirelessOnIcon, 0);
+    SetObjPriority(mWirelessOnIcon, 2);
+    SetObjParked(mWirelessOnIcon, 1);
     OpenCompressibleFile(&f, "mainmenu/wireless_strength.dat");
-    mUnk_b5c8 = AllocBlock(GetCommuFileBufferSize(&f, 1));
-    ReadFileData(&f, mUnk_b5c8, 0);
-    DC_FlushRange(mUnk_b5c8, GetFileDataSize(&f));
-    LoadDataFileData(&u, mUnk_b5c8, GetFileDataSize(&f));
+    mWirelessStrengthFile = AllocBlock(GetCommuFileBufferSize(&f, 1));
+    ReadFileData(&f, mWirelessStrengthFile, 0);
+    DC_FlushRange(mWirelessStrengthFile, GetFileDataSize(&f));
+    LoadDataFileData(&u, mWirelessStrengthFile, GetFileDataSize(&f));
     t = GetDataFileEntry(&u, 0);
     r = new CommuAntennaObj(32);
-    mUnk_b618 = r;
-    SetObjDesc(mUnk_b618, t, 1, 1);
-    SetObjAnim(mUnk_b618, 0);
-    SetObjPriority(mUnk_b618, 0);
-    SetObjPosition(mUnk_b618, 0, 0xe0);
+    mAntennaIcon = r;
+    SetObjDesc(mAntennaIcon, t, 1, 1);
+    SetObjAnim(mAntennaIcon, 0);
+    SetObjPriority(mAntennaIcon, 0);
+    SetObjPosition(mAntennaIcon, 0, 0xe0);
     r = new CommuAntennaObj(0);
-    mUnk_b61c = r;
-    SetObjDesc(mUnk_b61c, t, 1, 1);
-    SetObjAnim(mUnk_b61c, 0);
-    SetObjPriority(mUnk_b61c, 0);
-    SetObjPosition(mUnk_b61c, 0, 0xe0);
-    mUnk_b678.func_ov013_02106840(1);
+    mWeakLinkIcon = r;
+    SetObjDesc(mWeakLinkIcon, t, 1, 1);
+    SetObjAnim(mWeakLinkIcon, 0);
+    SetObjPriority(mWeakLinkIcon, 0);
+    SetObjPosition(mWeakLinkIcon, 0, 0xe0);
+    mCommuChars.SetAllStates(CHAR_STATE_ENTER);
     if (IsCommuFileOpen(&f) != 0) {
         FS_CloseFile(&f);
     }
 }
 
-void ModeCommu::func_ov013_021023dc() {
+void ModeCommu::InitMenuButtons() {
     CursorObjBase *p;
-    if (mUnk_b5d8[0] == 0) {
+    if (mMenuButtons[0] == 0) {
         p = &(new WhitePaletteCursorObj(0x800))->mCursorObj;
-        mUnk_b5d8[0] = p;
-        func_0208e074(mUnk_b5d8[0], mUnk_b630, 0, 0, 3, 1, 0);
-        func_0208e140(mUnk_b5d8[0], 0xd2, 13);
-        SetCursorObjAnim(mUnk_b5d8[0], 0);
-        SetCursorObjPriority(mUnk_b5d8[0], 2, 1);
-        SetTouchObjArea(mUnk_b5d8[0], TOUCH_AREA_AT_OBJ, -112, -16, 112, 16);
-        mUnk_b5d8[0]->mTouchEnabled = 1;
-        func_0208e020(mUnk_b5d8[0], 1);
-        func_ov013_021016b4(0, GetKindText(gMessageTextMgr, 17, 0x00d50002), 0);
+        mMenuButtons[0] = p;
+        func_0208e074(mMenuButtons[0], mRnetBase1Desc, 0, 0, 3, 1, 0);
+        func_0208e140(mMenuButtons[0], 0xd2, 13);
+        SetCursorObjAnim(mMenuButtons[0], 0);
+        SetCursorObjPriority(mMenuButtons[0], 2, 1);
+        SetTouchObjArea(mMenuButtons[0], TOUCH_AREA_AT_OBJ, -112, -16, 112, 16);
+        mMenuButtons[0]->mTouchEnabled = 1;
+        func_0208e020(mMenuButtons[0], 1);
+        PrintMenuButtonText(0, GetKindText(gMessageTextMgr, 17, 0x00d50002), 0);
     }
-    if (mUnk_bda2 != 0 && IsStampUndated(gGameData) != 0 && IsStampStateSet(gGameData) == 0) {
-        if (mUnk_b5d8[1] == 0) {
-            p = &(new WhitePaletteCursorObj(*mUnk_b5d8[0]))->mCursorObj;
-            mUnk_b5d8[1] = p;
-            func_0208e140(mUnk_b5d8[1], 0, 0xe0);
-            SetCursorObjAnim(mUnk_b5d8[1], 1);
-            SetCursorObjPriority(mUnk_b5d8[1], 2, 1);
-            SetTouchObjArea(mUnk_b5d8[1], TOUCH_AREA_AT_OBJ, -112, -16, 112, 16);
-            mUnk_b5d8[1]->mTouchEnabled = 1;
-            func_0208e020(mUnk_b5d8[1], 1);
-            func_ov013_021016b4(1, GetKindText(gMessageTextMgr, 17, 0x00d5004d), 0);
+    if (mPasswordUnlocked != 0 && IsStampUndated(gGameData) != 0 && IsStampStateSet(gGameData) == 0) {
+        if (mMenuButtons[1] == 0) {
+            p = &(new WhitePaletteCursorObj(*mMenuButtons[0]))->mCursorObj;
+            mMenuButtons[1] = p;
+            func_0208e140(mMenuButtons[1], 0, 0xe0);
+            SetCursorObjAnim(mMenuButtons[1], 1);
+            SetCursorObjPriority(mMenuButtons[1], 2, 1);
+            SetTouchObjArea(mMenuButtons[1], TOUCH_AREA_AT_OBJ, -112, -16, 112, 16);
+            mMenuButtons[1]->mTouchEnabled = 1;
+            func_0208e020(mMenuButtons[1], 1);
+            PrintMenuButtonText(1, GetKindText(gMessageTextMgr, 17, 0x00d5004d), 0);
         }
     } else {
-        mUnk_b5d8[1] = 0;
+        mMenuButtons[1] = 0;
     }
-    mUnk_b5d8[2] = 0;
+    mMenuButtons[2] = 0;
 }
 
-void ModeCommu::func_ov013_02102278() {
+void ModeCommu::InitEggMenuButtons() {
     CursorObjBase *p;
-    if (mUnk_b5d8[0] == 0) {
+    if (mMenuButtons[0] == 0) {
         p = &(new WhitePaletteCursorObj(0x800))->mCursorObj;
-        mUnk_b5d8[0] = p;
-        func_0208e074(mUnk_b5d8[0], mUnk_b630, 0, 0, 3, 1, 0);
-        func_0208e140(mUnk_b5d8[0], 0xd2, 13);
-        SetCursorObjAnim(mUnk_b5d8[0], 0);
-        SetCursorObjPriority(mUnk_b5d8[0], 2, 1);
-        SetTouchObjArea(mUnk_b5d8[0], TOUCH_AREA_AT_OBJ, -112, -16, 112, 16);
-        mUnk_b5d8[0]->mTouchEnabled = 1;
-        func_0208e020(mUnk_b5d8[0], 1);
-        func_ov013_021016b4(0, GetKindText(gMessageTextMgr, 17, 0x00d50002), 0);
+        mMenuButtons[0] = p;
+        func_0208e074(mMenuButtons[0], mRnetBase1Desc, 0, 0, 3, 1, 0);
+        func_0208e140(mMenuButtons[0], 0xd2, 13);
+        SetCursorObjAnim(mMenuButtons[0], 0);
+        SetCursorObjPriority(mMenuButtons[0], 2, 1);
+        SetTouchObjArea(mMenuButtons[0], TOUCH_AREA_AT_OBJ, -112, -16, 112, 16);
+        mMenuButtons[0]->mTouchEnabled = 1;
+        func_0208e020(mMenuButtons[0], 1);
+        PrintMenuButtonText(0, GetKindText(gMessageTextMgr, 17, 0x00d50002), 0);
     }
-    if (mUnk_b5d8[1] == 0) {
-        p = &(new WhitePaletteCursorObj(*mUnk_b5d8[0]))->mCursorObj;
-        mUnk_b5d8[1] = p;
-        func_0208e140(mUnk_b5d8[1], 0, 0xe0);
-        SetCursorObjAnim(mUnk_b5d8[1], 1);
-        SetCursorObjPriority(mUnk_b5d8[1], 2, 1);
-        SetTouchObjArea(mUnk_b5d8[1], TOUCH_AREA_AT_OBJ, -112, -16, 112, 16);
-        mUnk_b5d8[1]->mTouchEnabled = 1;
-        func_0208e020(mUnk_b5d8[1], 1);
-        func_ov013_021016b4(1, GetKindText(gMessageTextMgr, 17, 0x00d5001b), 0);
+    if (mMenuButtons[1] == 0) {
+        p = &(new WhitePaletteCursorObj(*mMenuButtons[0]))->mCursorObj;
+        mMenuButtons[1] = p;
+        func_0208e140(mMenuButtons[1], 0, 0xe0);
+        SetCursorObjAnim(mMenuButtons[1], 1);
+        SetCursorObjPriority(mMenuButtons[1], 2, 1);
+        SetTouchObjArea(mMenuButtons[1], TOUCH_AREA_AT_OBJ, -112, -16, 112, 16);
+        mMenuButtons[1]->mTouchEnabled = 1;
+        func_0208e020(mMenuButtons[1], 1);
+        PrintMenuButtonText(1, GetKindText(gMessageTextMgr, 17, 0x00d5001b), 0);
     }
-    mUnk_b5d8[2] = 0;
+    mMenuButtons[2] = 0;
 }
 
-void ModeCommu::func_ov013_0210214c() {
+void ModeCommu::InitListButtons() {
     s32 i;
     CursorObjBase *p;
-    if (mUnk_b5e4[0] == 0) {
+    if (mListButtons[0] == 0) {
         p = &(new WhitePaletteCursorObj(0x800))->mCursorObj;
-        mUnk_b5e4[0] = p;
-        func_0208e074(mUnk_b5e4[0], mUnk_b634, 0, 0, 3, 1, 0);
-        func_0208e140(mUnk_b5e4[0], 0xd2, 13);
-        SetCursorObjAnim(mUnk_b5e4[0], 0);
-        SetCursorObjPriority(mUnk_b5e4[0], 2, 1);
-        SetTouchObjArea(mUnk_b5e4[0], TOUCH_AREA_AT_OBJ, -104, -10, 104, 10);
-        mUnk_b5e4[0]->mTouchEnabled = 1;
-        func_0208e020(mUnk_b5e4[0], 1);
+        mListButtons[0] = p;
+        func_0208e074(mListButtons[0], mRnetBase2Desc, 0, 0, 3, 1, 0);
+        func_0208e140(mListButtons[0], 0xd2, 13);
+        SetCursorObjAnim(mListButtons[0], 0);
+        SetCursorObjPriority(mListButtons[0], 2, 1);
+        SetTouchObjArea(mListButtons[0], TOUCH_AREA_AT_OBJ, -104, -10, 104, 10);
+        mListButtons[0]->mTouchEnabled = 1;
+        func_0208e020(mListButtons[0], 1);
     }
     for (i = 1; i < 5; i++) {
-        if (mUnk_b5e4[i] == 0) {
-            p = &(new WhitePaletteCursorObj(*mUnk_b5e4[0]))->mCursorObj;
-            mUnk_b5e4[i] = p;
-            func_0208e140(mUnk_b5e4[i], 0, 0xe0);
-            SetCursorObjAnim(mUnk_b5e4[i], i);
-            SetCursorObjPriority(mUnk_b5e4[i], 2, 1);
-            SetTouchObjArea(mUnk_b5e4[i], TOUCH_AREA_AT_OBJ, -104, -10, 104, 10);
-            mUnk_b5e4[i]->mTouchEnabled = 1;
-            func_0208e020(mUnk_b5e4[i], 1);
+        if (mListButtons[i] == 0) {
+            p = &(new WhitePaletteCursorObj(*mListButtons[0]))->mCursorObj;
+            mListButtons[i] = p;
+            func_0208e140(mListButtons[i], 0, 0xe0);
+            SetCursorObjAnim(mListButtons[i], i);
+            SetCursorObjPriority(mListButtons[i], 2, 1);
+            SetTouchObjArea(mListButtons[i], TOUCH_AREA_AT_OBJ, -104, -10, 104, 10);
+            mListButtons[i]->mTouchEnabled = 1;
+            func_0208e020(mListButtons[i], 1);
         }
     }
 }
 
-void ModeCommu::func_ov013_02101ff8(u32 b, s32 c, s32 d, u32 e) {
+void ModeCommu::InitConfirmButton(u32 textId, s32 x, s32 y, u32 priority) {
     DataFile u;
     CompressibleFile f;
     CursorObjBase *p;
-    if (mUnk_b5c0 == 0) {
+    if (mRnetBase4File == 0) {
         ClearDataFile(&u);
         InitFile(&f);
         OpenCompressibleFile(&f, "mainmenu/icon_rnet_base4.dat");
-        mUnk_b5c0 = AllocBlock(GetCommuObjBufferSize(&f, 1));
-        ReadFileData(&f, mUnk_b5c0, 0);
-        DC_FlushRange(mUnk_b5c0, GetFileDataSize(&f));
-        LoadDataFileData(&u, mUnk_b5c0, GetFileDataSize(&f));
-        mUnk_b638 = GetDataFileEntry(&u, 0);
+        mRnetBase4File = AllocBlock(GetCommuObjBufferSize(&f, 1));
+        ReadFileData(&f, mRnetBase4File, 0);
+        DC_FlushRange(mRnetBase4File, GetFileDataSize(&f));
+        LoadDataFileData(&u, mRnetBase4File, GetFileDataSize(&f));
+        mRnetBase4Desc = GetDataFileEntry(&u, 0);
         if (IsCommuFileOpen(&f) != 0) {
             FS_CloseFile(&f);
         }
     }
-    if (mUnk_b5f8 == 0) {
+    if (mConfirmButton == 0) {
         p = &(new WhitePaletteCursorObj(0x800))->mCursorObj;
-        mUnk_b5f8 = p;
-        func_0208e074(mUnk_b5f8, mUnk_b638, 0, 2, 2, 1, 1);
-        func_0208df64(mUnk_b5f8, 2, 2, -1);
-        func_0208e140(mUnk_b5f8, c, d);
-        SetCursorObjAnim(mUnk_b5f8, 0);
-        SetCursorObjPriority(mUnk_b5f8, e, 0);
-        SetTouchObjArea(mUnk_b5f8, TOUCH_AREA_AT_OBJ, -40, -10, 40, 10);
-        mUnk_b5f8->mTouchEnabled = 1;
-        func_0208e020(mUnk_b5f8, 0);
+        mConfirmButton = p;
+        func_0208e074(mConfirmButton, mRnetBase4Desc, 0, 2, 2, 1, 1);
+        func_0208df64(mConfirmButton, 2, 2, -1);
+        func_0208e140(mConfirmButton, x, y);
+        SetCursorObjAnim(mConfirmButton, 0);
+        SetCursorObjPriority(mConfirmButton, priority, 0);
+        SetTouchObjArea(mConfirmButton, TOUCH_AREA_AT_OBJ, -40, -10, 40, 10);
+        mConfirmButton->mTouchEnabled = 1;
+        func_0208e020(mConfirmButton, 0);
     }
-    func_ov013_021013d0(b);
+    PrintConfirmButtonText(textId);
 }
 
-void ModeCommu::func_ov013_02101e78() {
+void ModeCommu::InitStartButton() {
     DataFile u;
     CompressibleFile f;
     CursorObjBase *p;
-    if (mUnk_b5c4 == 0) {
+    if (mRnet6File == 0) {
         ClearDataFile(&u);
         InitFile(&f);
         OpenCompressibleFile(&f, "mainmenu/icon_rnet6.dat");
-        mUnk_b5c4 = AllocBlock(GetCommuObjBufferSize(&f, 1));
-        ReadFileData(&f, mUnk_b5c4, 0);
-        DC_FlushRange(mUnk_b5c4, GetFileDataSize(&f));
-        LoadDataFileData(&u, mUnk_b5c4, GetFileDataSize(&f));
-        mUnk_b63c = GetDataFileEntry(&u, 0);
+        mRnet6File = AllocBlock(GetCommuObjBufferSize(&f, 1));
+        ReadFileData(&f, mRnet6File, 0);
+        DC_FlushRange(mRnet6File, GetFileDataSize(&f));
+        LoadDataFileData(&u, mRnet6File, GetFileDataSize(&f));
+        mRnet6Desc = GetDataFileEntry(&u, 0);
         if (IsCommuFileOpen(&f) != 0) {
             FS_CloseFile(&f);
         }
     }
-    if (mUnk_b5fc == 0) {
+    if (mStartButton == 0) {
         p = &(new WhitePaletteCursorObj(0x800))->mCursorObj;
-        mUnk_b5fc = p;
-        func_0208e074(mUnk_b5fc, mUnk_b63c, 0, 2, 2, 1, 1);
-        func_0208df64(mUnk_b5fc, 2, 2, -1);
-        func_0208e140(mUnk_b5fc, 0x80, 0x58 - mUnk_bd64);
-        SetCursorObjAnim(mUnk_b5fc, 0);
-        SetCursorObjPriority(mUnk_b5fc, 1, 0);
-        SetTouchObjArea(mUnk_b5fc, TOUCH_AREA_AT_OBJ, -48, -24, 48, 24);
-        mUnk_b5fc->mTouchEnabled = 1;
-        func_0208e020(mUnk_b5fc, 0);
+        mStartButton = p;
+        func_0208e074(mStartButton, mRnet6Desc, 0, 2, 2, 1, 1);
+        func_0208df64(mStartButton, 2, 2, -1);
+        func_0208e140(mStartButton, 0x80, 0x58 - mMainScrollY);
+        SetCursorObjAnim(mStartButton, 0);
+        SetCursorObjPriority(mStartButton, 1, 0);
+        SetTouchObjArea(mStartButton, TOUCH_AREA_AT_OBJ, -48, -24, 48, 24);
+        mStartButton->mTouchEnabled = 1;
+        func_0208e020(mStartButton, 0);
     }
-    func_ov013_02101260();
-    if (mUnk_b620 != 0) {
-        SetObjParked(mUnk_b620, 0);
-        SetObjPriority(mUnk_b620, 1);
-        func_0208e448(mUnk_b5fc, mUnk_b620, 31, 7);
+    PrintStartButtonText();
+    if (mWirelessOnIcon != 0) {
+        SetObjParked(mWirelessOnIcon, 0);
+        SetObjPriority(mWirelessOnIcon, 1);
+        func_0208e448(mStartButton, mWirelessOnIcon, 31, 7);
     }
 }
 
-void ModeCommu::func_ov013_02101d70() {
+void ModeCommu::InitDayCountObj() {
     DataFile u;
     CompressibleFile f;
     Obj *p;
-    if (mUnk_b5d0 == 0) {
+    if (mRnet5File == 0) {
         ClearDataFile(&u);
         InitFile(&f);
         OpenCompressibleFile(&f, "mainmenu/icon_rnet5.dat");
-        mUnk_b5d0 = AllocBlock(GetCommuObjBufferSize(&f, 1));
-        ReadFileData(&f, mUnk_b5d0, 0);
-        DC_FlushRange(mUnk_b5d0, GetFileDataSize(&f));
-        LoadDataFileData(&u, mUnk_b5d0, GetFileDataSize(&f));
-        mUnk_b640 = GetDataFileEntry(&u, 0);
+        mRnet5File = AllocBlock(GetCommuObjBufferSize(&f, 1));
+        ReadFileData(&f, mRnet5File, 0);
+        DC_FlushRange(mRnet5File, GetFileDataSize(&f));
+        LoadDataFileData(&u, mRnet5File, GetFileDataSize(&f));
+        mRnet5Desc = GetDataFileEntry(&u, 0);
         if (IsCommuFileOpen(&f) != 0) {
             FS_CloseFile(&f);
         }
     }
-    if (mUnk_b624 == 0) {
+    if (mDayCountObj == 0) {
         p = new Obj(0);
-        mUnk_b624 = p;
-        SetObjDesc(mUnk_b624, mUnk_b640, 0, 1);
-        SetObjPosition(mUnk_b624, 0xa1, 0x84 - mUnk_bd64);
-        SetObjAnim(mUnk_b624, 0);
-        SetObjPriority(mUnk_b624, 1);
-        SetObjParked(mUnk_b624, 0);
+        mDayCountObj = p;
+        SetObjDesc(mDayCountObj, mRnet5Desc, 0, 1);
+        SetObjPosition(mDayCountObj, 0xa1, 0x84 - mMainScrollY);
+        SetObjAnim(mDayCountObj, 0);
+        SetObjPriority(mDayCountObj, 1);
+        SetObjParked(mDayCountObj, 0);
     }
-    func_ov013_02100f94();
+    PrintDayCountText();
 }
 
-void ModeCommu::func_ov013_02101c6c() {
+void ModeCommu::InitRnet9UpObj() {
     DataFile u;
     CompressibleFile f;
     Obj *p;
-    if (mUnk_b5d4 == 0) {
+    if (mRnet9UpFile == 0) {
         ClearDataFile(&u);
         InitFile(&f);
         OpenCompressibleFile(&f, "mainmenu/icon_rnet9_up.dat");
-        mUnk_b5d4 = AllocBlock(GetCommuObjBufferSize(&f, 1));
-        ReadFileData(&f, mUnk_b5d4, 0);
-        DC_FlushRange(mUnk_b5d4, GetFileDataSize(&f));
-        LoadDataFileData(&u, mUnk_b5d4, GetFileDataSize(&f));
-        mUnk_b644 = GetDataFileEntry(&u, 0);
+        mRnet9UpFile = AllocBlock(GetCommuObjBufferSize(&f, 1));
+        ReadFileData(&f, mRnet9UpFile, 0);
+        DC_FlushRange(mRnet9UpFile, GetFileDataSize(&f));
+        LoadDataFileData(&u, mRnet9UpFile, GetFileDataSize(&f));
+        mRnet9UpDesc = GetDataFileEntry(&u, 0);
         if (IsCommuFileOpen(&f) != 0) {
             FS_CloseFile(&f);
         }
     }
-    if (mUnk_b628 == 0) {
+    if (mRnet9UpObj == 0) {
         p = new Obj(32);
-        mUnk_b628 = p;
-        SetObjDesc(mUnk_b628, mUnk_b644, 0, 1);
-        SetObjPosition(mUnk_b628, 0x80 - mUnk_bd66, 0x7c);
-        SetObjAnim(mUnk_b628, 0);
-        SetObjPriority(mUnk_b628, 0);
-        SetObjParked(mUnk_b628, 0);
+        mRnet9UpObj = p;
+        SetObjDesc(mRnet9UpObj, mRnet9UpDesc, 0, 1);
+        SetObjPosition(mRnet9UpObj, 0x80 - mSubScrollX, 0x7c);
+        SetObjAnim(mRnet9UpObj, 0);
+        SetObjPriority(mRnet9UpObj, 0);
+        SetObjParked(mRnet9UpObj, 0);
     }
 }
 
-void ModeCommu::func_ov013_02101c38(s32 b, s32 c) {
-    CursorObjBase *p = mUnk_b5f8;
+void ModeCommu::PlaceConfirmButton(s32 x, s32 y) {
+    CursorObjBase *p = mConfirmButton;
     if (p != 0) {
-        c = c - mUnk_bd64;
-        if (c < 0) {
-            c += 0x200;
+        y = y - mMainScrollY;
+        if (y < 0) {
+            y += 0x200;
         }
-        if (c > 0xc0) {
-            c = 0xc0;
+        if (y > 0xc0) {
+            y = 0xc0;
         }
-        func_0208e140(p, b, c);
+        func_0208e140(p, x, y);
     }
 }
 
-void ModeCommu::func_ov013_02101c04() {
-    CursorObjBase *p = mUnk_b5fc;
+void ModeCommu::PlaceStartButton() {
+    CursorObjBase *p = mStartButton;
     s32 c;
     if (p != 0) {
-        c = 0x58 - mUnk_bd64;
+        c = 0x58 - mMainScrollY;
         if (c < 0) {
             c += 0x200;
         }
@@ -2720,11 +2730,11 @@ void ModeCommu::func_ov013_02101c04() {
     }
 }
 
-void ModeCommu::func_ov013_02101bc8() {
-    Obj *p = mUnk_b624;
+void ModeCommu::PlaceDayCountObj() {
+    Obj *p = mDayCountObj;
     s32 c;
     if (p != 0) {
-        c = 0x84 - mUnk_bd64;
+        c = 0x84 - mMainScrollY;
         if (c < 0) {
             c += 0x200;
         }
@@ -2735,11 +2745,11 @@ void ModeCommu::func_ov013_02101bc8() {
     }
 }
 
-void ModeCommu::func_ov013_02101b94() {
-    Obj *p = mUnk_b628;
+void ModeCommu::PlaceRnet9UpObj() {
+    Obj *p = mRnet9UpObj;
     s32 c;
     if (p != 0) {
-        c = 0x80 - mUnk_bd66;
+        c = 0x80 - mSubScrollX;
         if (c < 0) {
             c += 0x200;
         }
@@ -2747,11 +2757,11 @@ void ModeCommu::func_ov013_02101b94() {
     }
 }
 
-void ModeCommu::func_ov013_02101b54() {
-    CommuAntennaObj *p = mUnk_b618;
+void ModeCommu::PlaceAntennaIcon() {
+    CommuAntennaObj *p = mAntennaIcon;
     s32 c;
-    if (p != 0 && p->mUnk_4d != 0) {
-        c = 0xe4 - mUnk_bd66;
+    if (p != 0 && p->mVisible != 0) {
+        c = 0xe4 - mSubScrollX;
         if (c < 0) {
             c += 0x200;
         }
@@ -2759,468 +2769,471 @@ void ModeCommu::func_ov013_02101b54() {
     }
 }
 
-void ModeCommu::func_ov013_02101b18() {
+void ModeCommu::ReleaseMenuButtons() {
     s32 i;
     CursorObjBase *p;
     for (i = 0; i < 3; i++) {
-        p = mUnk_b5d8[i];
+        p = mMenuButtons[i];
         if (p != 0) {
             if (p != 0) {
                 func_0208e19c(p);
                 ::operator delete(p);
             }
-            mUnk_b5d8[i] = 0;
+            mMenuButtons[i] = 0;
         }
     }
 }
 
-void ModeCommu::func_ov013_02101adc() {
+void ModeCommu::ReleaseListButtons() {
     s32 i;
     CursorObjBase *p;
     for (i = 0; i < 5; i++) {
-        p = mUnk_b5e4[i];
+        p = mListButtons[i];
         if (p != 0) {
             if (p != 0) {
                 func_0208e19c(p);
                 ::operator delete(p);
             }
-            mUnk_b5e4[i] = 0;
+            mListButtons[i] = 0;
         }
     }
 }
 
-void ModeCommu::func_ov013_02101a98() {
-    CursorObjBase *p = mUnk_b5f8;
+void ModeCommu::ReleaseConfirmButton() {
+    CursorObjBase *p = mConfirmButton;
     if (p != 0) {
         if (p != 0) {
             func_0208e19c(p);
             ::operator delete(p);
         }
-        mUnk_b5f8 = 0;
+        mConfirmButton = 0;
     }
-    if (mUnk_b5c0 != 0) {
-        FreeBlock(mUnk_b5c0);
-        mUnk_b5c0 = 0;
+    if (mRnetBase4File != 0) {
+        FreeBlock(mRnetBase4File);
+        mRnetBase4File = 0;
     }
 }
 
-void ModeCommu::func_ov013_02101a54() {
-    CursorObjBase *p = mUnk_b5fc;
+void ModeCommu::ReleaseStartButton() {
+    CursorObjBase *p = mStartButton;
     if (p != 0) {
         if (p != 0) {
             func_0208e19c(p);
             ::operator delete(p);
         }
-        mUnk_b5fc = 0;
+        mStartButton = 0;
     }
-    if (mUnk_b5c4 != 0) {
-        FreeBlock(mUnk_b5c4);
-        mUnk_b5c4 = 0;
-    }
-}
-
-void ModeCommu::func_ov013_02101a1c() {
-    if (mUnk_b624 != 0) {
-        delete mUnk_b624;
-        mUnk_b624 = 0;
-    }
-    if (mUnk_b5d0 != 0) {
-        FreeBlock(mUnk_b5d0);
-        mUnk_b5d0 = 0;
+    if (mRnet6File != 0) {
+        FreeBlock(mRnet6File);
+        mRnet6File = 0;
     }
 }
 
-void ModeCommu::func_ov013_021019e4() {
-    if (mUnk_b628 != 0) {
-        delete mUnk_b628;
-        mUnk_b628 = 0;
+void ModeCommu::ReleaseDayCountObj() {
+    if (mDayCountObj != 0) {
+        delete mDayCountObj;
+        mDayCountObj = 0;
     }
-    if (mUnk_b5d4 != 0) {
-        FreeBlock(mUnk_b5d4);
-        mUnk_b5d4 = 0;
+    if (mRnet5File != 0) {
+        FreeBlock(mRnet5File);
+        mRnet5File = 0;
     }
 }
 
-void ModeCommu::func_ov013_02101878(u32 a) {
-    SetTextBuffer(&mUnk_61b8, 8, 2, mUnk_1238 + 0xd00);
-    SetTextFont(&mUnk_61b8, LoadCommuFont()->mFont);
-    SetTextColors(&mUnk_61b8, 1, 2, 0);
-    mUnk_61b8.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
-    SetTextStart(&mUnk_61b8, 0, 0);
-    ClearTextBuffer(&mUnk_61b8);
-    PrintTextCentered(&mUnk_61b8, GetKindText(gMessageTextMgr, 17, a));
-    DC_FlushRange(mUnk_61b8.mPixels, mUnk_61b8.mPixelsSize);
-    QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) mUnk_61b8.mPixels,
-                      mUnk_b600->mCharsVram->mBlock->mStart + 0x3c0, mUnk_61b8.mPixelsSize);
+void ModeCommu::ReleaseRnet9UpObj() {
+    if (mRnet9UpObj != 0) {
+        delete mRnet9UpObj;
+        mRnet9UpObj = 0;
+    }
+    if (mRnet9UpFile != 0) {
+        FreeBlock(mRnet9UpFile);
+        mRnet9UpFile = 0;
+    }
 }
 
-void ModeCommu::func_ov013_021016b4(u32 a, u16 *b, s32 c) {
-    if (c != 0 && a != 0) {
-        SetTextBuffer(&mUnk_61b8, 25, 2, mUnk_1238 + 0x10c0 + (a - 1) * 400);
+void ModeCommu::PrintBackButtonText(u32 textId) {
+    SetTextBuffer(&mTextPrinter, 8, 2, mUnk_1238 + 0xd00);
+    SetTextFont(&mTextPrinter, LoadCommuFont()->mFont);
+    SetTextColors(&mTextPrinter, 1, 2, 0);
+    mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
+    SetTextStart(&mTextPrinter, 0, 0);
+    ClearTextBuffer(&mTextPrinter);
+    PrintTextCentered(&mTextPrinter, GetKindText(gMessageTextMgr, 17, textId));
+    DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
+    QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) mTextPrinter.mPixels,
+                      mBackButton->mCharsVram->mBlock->mStart + 0x3c0, mTextPrinter.mPixelsSize);
+}
+
+void ModeCommu::PrintMenuButtonText(u32 index, u16 *text, s32 oneLine) {
+    if (oneLine != 0 && index != 0) {
+        SetTextBuffer(&mTextPrinter, 25, 2, mUnk_1238 + 0x10c0 + (index - 1) * 400);
     } else {
-        SetTextBuffer(&mUnk_61b8, 25, 4, mUnk_1238 + 0xda0 + a * 800);
+        SetTextBuffer(&mTextPrinter, 25, 4, mUnk_1238 + 0xda0 + index * 800);
     }
-    SetTextFont(&mUnk_61b8, LoadCommuFont()->mFont);
-    SetTextColors(&mUnk_61b8, 2, 3, 1);
-    mUnk_61b8.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
-    SetTextStart(&mUnk_61b8, 0, 0);
-    ClearTextBuffer(&mUnk_61b8);
-    PrintText(&mUnk_61b8, b);
-    DC_FlushRange(mUnk_61b8.mPixels, mUnk_61b8.mPixelsSize);
-    QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) mUnk_61b8.mPixels,
-                      a != 2 ? a * 0xe60 + mUnk_b5d8[a]->mCharsVram->mBlock->mStart
-                             : mUnk_b5d8[a]->mCharsVram->mBlock->mStart + 0x14a0,
-                      mUnk_61b8.mPixelsSize);
+    SetTextFont(&mTextPrinter, LoadCommuFont()->mFont);
+    SetTextColors(&mTextPrinter, 2, 3, 1);
+    mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
+    SetTextStart(&mTextPrinter, 0, 0);
+    ClearTextBuffer(&mTextPrinter);
+    PrintText(&mTextPrinter, text);
+    DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
+    QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) mTextPrinter.mPixels,
+                      index != 2 ? index * 0xe60 + mMenuButtons[index]->mCharsVram->mBlock->mStart
+                                 : mMenuButtons[index]->mCharsVram->mBlock->mStart + 0x14a0,
+                      mTextPrinter.mPixelsSize);
 }
 
-void ModeCommu::func_ov013_0210153c(u32 a, u16 *b) {
-    SetTextBuffer(&mUnk_61b8, 19, 2, mUnk_1238 + 0xda0 + a * 0x130);
-    SetTextFont(&mUnk_61b8, LoadCommuFont()->mFont);
-    SetTextColors(&mUnk_61b8, 2, 4, 1);
-    mUnk_61b8.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
-    SetTextStart(&mUnk_61b8, 0, 0);
-    ClearTextBuffer(&mUnk_61b8);
-    PrintText(&mUnk_61b8, b);
-    DC_FlushRange(mUnk_61b8.mPixels, mUnk_61b8.mPixelsSize);
-    QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) mUnk_61b8.mPixels,
-                      ((a * 0x26 + 0x40) << 5) + mUnk_b5e4[a]->mCharsVram->mBlock->mStart, mUnk_61b8.mPixelsSize);
+void ModeCommu::PrintListButtonText(u32 index, u16 *text) {
+    SetTextBuffer(&mTextPrinter, 19, 2, mUnk_1238 + 0xda0 + index * 0x130);
+    SetTextFont(&mTextPrinter, LoadCommuFont()->mFont);
+    SetTextColors(&mTextPrinter, 2, 4, 1);
+    mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
+    SetTextStart(&mTextPrinter, 0, 0);
+    ClearTextBuffer(&mTextPrinter);
+    PrintText(&mTextPrinter, text);
+    DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
+    QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) mTextPrinter.mPixels,
+                      ((index * 0x26 + 0x40) << 5) + mListButtons[index]->mCharsVram->mBlock->mStart,
+                      mTextPrinter.mPixelsSize);
 }
 
-void ModeCommu::func_ov013_021013d0(u32 a) {
-    SetTextBuffer(&mUnk_61b8, 10, 2, mUnk_1238 + 0xda0);
-    SetTextFont(&mUnk_61b8, LoadCommuFont()->mFont);
-    SetTextColors(&mUnk_61b8, 2, 3, 0);
-    mUnk_61b8.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
-    SetTextStart(&mUnk_61b8, 0, 0);
-    ClearTextBuffer(&mUnk_61b8);
-    PrintTextCentered(&mUnk_61b8, GetKindText(gMessageTextMgr, 17, a));
-    DC_FlushRange(mUnk_61b8.mPixels, mUnk_61b8.mPixelsSize);
-    QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) mUnk_61b8.mPixels,
-                      mUnk_b5f8->mCharsVram->mBlock->mStart + 0x600, mUnk_61b8.mPixelsSize);
+void ModeCommu::PrintConfirmButtonText(u32 textId) {
+    SetTextBuffer(&mTextPrinter, 10, 2, mUnk_1238 + 0xda0);
+    SetTextFont(&mTextPrinter, LoadCommuFont()->mFont);
+    SetTextColors(&mTextPrinter, 2, 3, 0);
+    mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
+    SetTextStart(&mTextPrinter, 0, 0);
+    ClearTextBuffer(&mTextPrinter);
+    PrintTextCentered(&mTextPrinter, GetKindText(gMessageTextMgr, 17, textId));
+    DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
+    QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) mTextPrinter.mPixels,
+                      mConfirmButton->mCharsVram->mBlock->mStart + 0x600, mTextPrinter.mPixelsSize);
 }
 
-void ModeCommu::func_ov013_02101260() {
-    SetTextBuffer(&mUnk_61b8, 8, 4, mUnk_1238 + 0xda0);
-    SetTextFont(&mUnk_61b8, LoadCommuFont()->mFont);
-    SetTextColors(&mUnk_61b8, 2, 3, 0);
-    mUnk_61b8.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
-    SetTextStart(&mUnk_61b8, 0, 0);
-    ClearTextBuffer(&mUnk_61b8);
-    PrintText(&mUnk_61b8, GetKindText(gMessageTextMgr, 17, 0x00d5002b));
-    DC_FlushRange(mUnk_61b8.mPixels, mUnk_61b8.mPixelsSize);
-    QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) mUnk_61b8.mPixels,
-                      mUnk_b5fc->mCharsVram->mBlock->mStart + 0x900, mUnk_61b8.mPixelsSize);
+void ModeCommu::PrintStartButtonText() {
+    SetTextBuffer(&mTextPrinter, 8, 4, mUnk_1238 + 0xda0);
+    SetTextFont(&mTextPrinter, LoadCommuFont()->mFont);
+    SetTextColors(&mTextPrinter, 2, 3, 0);
+    mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
+    SetTextStart(&mTextPrinter, 0, 0);
+    ClearTextBuffer(&mTextPrinter);
+    PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 17, 0x00d5002b));
+    DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
+    QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) mTextPrinter.mPixels,
+                      mStartButton->mCharsVram->mBlock->mStart + 0x900, mTextPrinter.mPixelsSize);
 }
 
-void ModeCommu::func_ov013_02100f94() {
-    SetTextBuffer(&mUnk_61b8, 14, 2, mUnk_1238 + 0xda0);
-    SetTextFont(&mUnk_61b8, LoadCommuFont()->mFont);
-    SetTextColors(&mUnk_61b8, 1, 2, 0);
-    mUnk_61b8.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
-    SetTextStart(&mUnk_61b8, 0, 0);
-    ClearTextBuffer(&mUnk_61b8);
-    PrintTextCentered(&mUnk_61b8, GetKindText(gMessageTextMgr, 17, 0x00d50026));
-    DC_FlushRange(mUnk_61b8.mPixels, mUnk_61b8.mPixelsSize);
-    QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) mUnk_61b8.mPixels, mUnk_b624->mCharsVram->mBlock->mStart,
-                      mUnk_61b8.mPixelsSize);
-    gMessageTextMgr->mNumber1 = mUnk_bd90;
-    SetTextBuffer(&mUnk_61b8, 7, 2, mUnk_1238 + 0xe80);
-    SetTextFont(&mUnk_61b8, LoadCommuFont()->mFont);
-    if (mUnk_bd90 < 100) {
-        SetTextColors(&mUnk_61b8, 11, 14, 0);
+void ModeCommu::PrintDayCountText() {
+    SetTextBuffer(&mTextPrinter, 14, 2, mUnk_1238 + 0xda0);
+    SetTextFont(&mTextPrinter, LoadCommuFont()->mFont);
+    SetTextColors(&mTextPrinter, 1, 2, 0);
+    mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
+    SetTextStart(&mTextPrinter, 0, 0);
+    ClearTextBuffer(&mTextPrinter);
+    PrintTextCentered(&mTextPrinter, GetKindText(gMessageTextMgr, 17, 0x00d50026));
+    DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
+    QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) mTextPrinter.mPixels,
+                      mDayCountObj->mCharsVram->mBlock->mStart, mTextPrinter.mPixelsSize);
+    gMessageTextMgr->mNumber1 = mDayCount;
+    SetTextBuffer(&mTextPrinter, 7, 2, mUnk_1238 + 0xe80);
+    SetTextFont(&mTextPrinter, LoadCommuFont()->mFont);
+    if (mDayCount < 100) {
+        SetTextColors(&mTextPrinter, 11, 14, 0);
     } else {
-        SetTextColors(&mUnk_61b8, 12, 13, 0);
+        SetTextColors(&mTextPrinter, 12, 13, 0);
     }
-    mUnk_61b8.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
-    SetTextStart(&mUnk_61b8, 0, 0);
-    ClearTextBuffer(&mUnk_61b8);
-    PrintTextCentered(&mUnk_61b8, GetKindText(gMessageTextMgr, 17, 0x00d50027));
-    DC_FlushRange(mUnk_61b8.mPixels, mUnk_61b8.mPixelsSize);
-    QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) mUnk_61b8.mPixels,
-                      mUnk_b624->mCharsVram->mBlock->mStart + 0x380, mUnk_61b8.mPixelsSize);
+    mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
+    SetTextStart(&mTextPrinter, 0, 0);
+    ClearTextBuffer(&mTextPrinter);
+    PrintTextCentered(&mTextPrinter, GetKindText(gMessageTextMgr, 17, 0x00d50027));
+    DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
+    QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) mTextPrinter.mPixels,
+                      mDayCountObj->mCharsVram->mBlock->mStart + 0x380, mTextPrinter.mPixelsSize);
 }
 
-void ModeCommu::func_ov013_02100cc0() {
-    SetTextBuffer(&mUnk_61b8, 5, 2, mUnk_1238 + 0xda0);
-    SetTextFont(&mUnk_61b8, LoadCommuFont()->mFont);
-    SetTextColors(&mUnk_61b8, 2, 3, 0);
-    mUnk_61b8.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
-    SetTextStart(&mUnk_61b8, 0, 0);
-    ClearTextBuffer(&mUnk_61b8);
-    PrintTextCentered(&mUnk_61b8, GetKindText(gMessageTextMgr, 17, 0x00d50045));
-    DC_FlushRange(mUnk_61b8.mPixels, mUnk_61b8.mPixelsSize);
-    QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) mUnk_61b8.mPixels,
-                      mUnk_b540.mUnk_48[func_0208eac8(&mUnk_b540, 0x23)]->mUnk_0c24.mCharsVram->mBlock->mStart + 0x380,
-                      mUnk_61b8.mPixelsSize);
-    SetTextBuffer(&mUnk_61b8, 5, 2, mUnk_1238 + 0xdf0);
-    SetTextFont(&mUnk_61b8, LoadCommuFont()->mFont);
-    SetTextColors(&mUnk_61b8, 2, 3, 0);
-    mUnk_61b8.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
-    SetTextStart(&mUnk_61b8, 0, 0);
-    ClearTextBuffer(&mUnk_61b8);
-    PrintTextCentered(&mUnk_61b8, GetKindText(gMessageTextMgr, 17, 0x00d50046));
-    DC_FlushRange(mUnk_61b8.mPixels, mUnk_61b8.mPixelsSize);
-    QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) mUnk_61b8.mPixels,
-                      mUnk_b540.mUnk_48[func_0208eac8(&mUnk_b540, 0x24)]->mUnk_0c24.mCharsVram->mBlock->mStart + 0x380,
-                      mUnk_61b8.mPixelsSize);
+void ModeCommu::PrintYesNoText() {
+    SetTextBuffer(&mTextPrinter, 5, 2, mUnk_1238 + 0xda0);
+    SetTextFont(&mTextPrinter, LoadCommuFont()->mFont);
+    SetTextColors(&mTextPrinter, 2, 3, 0);
+    mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
+    SetTextStart(&mTextPrinter, 0, 0);
+    ClearTextBuffer(&mTextPrinter);
+    PrintTextCentered(&mTextPrinter, GetKindText(gMessageTextMgr, 17, 0x00d50045));
+    DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
+    QueueCallFourArgs(
+        gCallQueue, 150, (s32) GX_LoadOBJ, (s32) mTextPrinter.mPixels,
+        mPromptButtons.mUnk_48[func_0208eac8(&mPromptButtons, 0x23)]->mUnk_0c24.mCharsVram->mBlock->mStart + 0x380,
+        mTextPrinter.mPixelsSize);
+    SetTextBuffer(&mTextPrinter, 5, 2, mUnk_1238 + 0xdf0);
+    SetTextFont(&mTextPrinter, LoadCommuFont()->mFont);
+    SetTextColors(&mTextPrinter, 2, 3, 0);
+    mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
+    SetTextStart(&mTextPrinter, 0, 0);
+    ClearTextBuffer(&mTextPrinter);
+    PrintTextCentered(&mTextPrinter, GetKindText(gMessageTextMgr, 17, 0x00d50046));
+    DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
+    QueueCallFourArgs(
+        gCallQueue, 150, (s32) GX_LoadOBJ, (s32) mTextPrinter.mPixels,
+        mPromptButtons.mUnk_48[func_0208eac8(&mPromptButtons, 0x24)]->mUnk_0c24.mCharsVram->mBlock->mStart + 0x380,
+        mTextPrinter.mPixelsSize);
 }
 
-void ModeCommu::func_ov013_02100b00(u16 *b) {
+void ModeCommu::PrintPasswordText(u16 *text) {
     vu16 z;
-    u16 d[2];
+    u16 letter[2];
     s32 i;
-    if (mUnk_bc34 != 0) {
-        SetTextBuffer(&mUnk_61b8, 20, 2, mUnk_1238 + 0xda0);
-        SetTextFont(&mUnk_61b8, LoadCommuFont()->mFont);
-        SetTextColors(&mUnk_61b8, 5, 6, 0);
-        mUnk_61b8.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
-        SetTextStart(&mUnk_61b8, 3, 0);
-        ClearTextBuffer(&mUnk_61b8);
+    if (mPasswordKeys != 0) {
+        SetTextBuffer(&mTextPrinter, 20, 2, mUnk_1238 + 0xda0);
+        SetTextFont(&mTextPrinter, LoadCommuFont()->mFont);
+        SetTextColors(&mTextPrinter, 5, 6, 0);
+        mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
+        SetTextStart(&mTextPrinter, 3, 0);
+        ClearTextBuffer(&mTextPrinter);
         z = 0;
-        MIi_CpuClear16(z, d, 4);
+        MIi_CpuClear16(z, letter, 4);
         for (i = 0; i < 12; i++) {
-            d[0] = b[i];
+            letter[0] = text[i];
             if (i < 4) {
-                mUnk_61b8.mPenX = i * 11 + 3;
+                mTextPrinter.mPenX = i * 11 + 3;
             } else if (i < 8) {
-                mUnk_61b8.mPenX = i * 11 + 12;
+                mTextPrinter.mPenX = i * 11 + 12;
             } else {
-                mUnk_61b8.mPenX = i * 11 + 21;
+                mTextPrinter.mPenX = i * 11 + 21;
             }
-            PrintText(&mUnk_61b8, &d[0]);
+            PrintText(&mTextPrinter, &letter[0]);
         }
-        DC_FlushRange(mUnk_61b8.mPixels, mUnk_61b8.mPixelsSize);
-        QueueCallFourArgs(gCallQueue, 150, (s32) GXS_LoadOBJ, (s32) mUnk_61b8.mPixels,
-                          mUnk_bc34->mUnk_1c->mCharsVram->mBlock->mStart + 0x900, mUnk_61b8.mPixelsSize);
+        DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
+        QueueCallFourArgs(gCallQueue, 150, (s32) GXS_LoadOBJ, (s32) mTextPrinter.mPixels,
+                          mPasswordKeys->mTextObj->mCharsVram->mBlock->mStart + 0x900, mTextPrinter.mPixelsSize);
     }
 }
 
-void ModeCommu::func_ov013_021009ac(u16 *a) {
-    u32 *q;
-    SetTextBuffer(&mUnk_61b8, 24, 8, mUnk_1238);
-    SetTextFont(&mUnk_61b8, LoadCommuFont()->mFont);
-    SetTextColors(&mUnk_61b8, 1, 2, 3);
-    mUnk_61b8.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
-    SetTextStart(&mUnk_61b8, 2, 0);
-    SetTextSpacing(&mUnk_61b8, 0, 0);
-    ClearTextBuffer(&mUnk_61b8);
-    PrintText(&mUnk_61b8, a);
-    DC_FlushRange(mUnk_61b8.mPixels, mUnk_61b8.mPixelsSize);
-    q = mUnk_61b8.mPixels;
-    LoadBG1Char(q, GetBlockOffset(GetBgCharsBlock(&mUnk_b41c)) + 0xe0, mUnk_61b8.mPixelsSize);
+void ModeCommu::PrintMessageText(u16 *text) {
+    u32 *pixels;
+    SetTextBuffer(&mTextPrinter, 24, 8, mUnk_1238);
+    SetTextFont(&mTextPrinter, LoadCommuFont()->mFont);
+    SetTextColors(&mTextPrinter, 1, 2, 3);
+    mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
+    SetTextStart(&mTextPrinter, 2, 0);
+    SetTextSpacing(&mTextPrinter, 0, 0);
+    ClearTextBuffer(&mTextPrinter);
+    PrintText(&mTextPrinter, text);
+    DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
+    pixels = mTextPrinter.mPixels;
+    LoadBG1Char(pixels, GetBlockOffset(GetBgCharsBlock(&mMainBg1)) + 0xe0, mTextPrinter.mPixelsSize);
 }
 
-void ModeCommu::func_ov013_02100858(u16 *b) {
-    u32 *q;
-    SetTextBuffer(&mUnk_61b8, 22, 10, mUnk_1238);
-    SetTextFont(&mUnk_61b8, LoadCommuFont()->mFont);
-    SetTextColors(&mUnk_61b8, 1, 2, 3);
-    mUnk_61b8.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
-    SetTextStart(&mUnk_61b8, 2, 4);
-    SetTextSpacing(&mUnk_61b8, 0, 0);
-    ClearTextBuffer(&mUnk_61b8);
-    PrintText(&mUnk_61b8, b);
-    DC_FlushRange(mUnk_61b8.mPixels, mUnk_61b8.mPixelsSize);
-    q = mUnk_61b8.mPixels;
-    LoadBG1Char(q, GetBlockOffset(GetBgCharsBlock(&mUnk_b41c)) + 0xc0, mUnk_61b8.mPixelsSize);
+void ModeCommu::PrintStatusText(u16 *text) {
+    u32 *pixels;
+    SetTextBuffer(&mTextPrinter, 22, 10, mUnk_1238);
+    SetTextFont(&mTextPrinter, LoadCommuFont()->mFont);
+    SetTextColors(&mTextPrinter, 1, 2, 3);
+    mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
+    SetTextStart(&mTextPrinter, 2, 4);
+    SetTextSpacing(&mTextPrinter, 0, 0);
+    ClearTextBuffer(&mTextPrinter);
+    PrintText(&mTextPrinter, text);
+    DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
+    pixels = mTextPrinter.mPixels;
+    LoadBG1Char(pixels, GetBlockOffset(GetBgCharsBlock(&mMainBg1)) + 0xc0, mTextPrinter.mPixelsSize);
 }
 
-void ModeCommu::func_ov013_02100648(s32 b) {
-    u32 *q;
-    SetTextBuffer(&mUnk_61b8, 28, 6, mUnk_1238);
-    SetTextFont(&mUnk_61b8, LoadCommuFont()->mFont);
-    SetTextColors(&mUnk_61b8, 5, 6, 1);
-    mUnk_61b8.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
-    SetTextStart(&mUnk_61b8, 8, 0);
-    SetTextSpacing(&mUnk_61b8, 0, 0);
-    ClearTextBuffer(&mUnk_61b8);
-    gMessageTextMgr->mText1 = mUnk_bc58->mUnk_18;
-    gMessageTextMgr->mText2 = BuildPeerIdText(GetReadyPeerId(b));
-    PrintText(&mUnk_61b8, GetKindText(gMessageTextMgr, 0x11, 0xd5003a));
-    DC_FlushRange(mUnk_61b8.mPixels, mUnk_61b8.mPixelsSize);
-    q = mUnk_61b8.mPixels;
-    LoadBG1Char(q, GetBlockOffset(GetBgCharsBlock(&mUnk_b41c)) + 0x40, mUnk_61b8.mPixelsSize);
-    SetTextBuffer(&mUnk_61b8, 24, 2, mUnk_1238);
-    SetTextStart(&mUnk_61b8, 0, 0);
-    SetTextSpacing(&mUnk_61b8, 0, 0);
-    SetTextColors(&mUnk_61b8, 1, 2, 3);
-    ClearTextBuffer(&mUnk_61b8);
-    PrintTextCentered(&mUnk_61b8, GetKindText(gMessageTextMgr, 0x11, 0xd5003d));
-    DC_FlushRange(mUnk_61b8.mPixels, mUnk_61b8.mPixelsSize);
-    q = mUnk_61b8.mPixels;
-    LoadBG1Char(q, GetBlockOffset(GetBgCharsBlock(&mUnk_b41c)) + 0x15e0, mUnk_61b8.mPixelsSize);
+void ModeCommu::PrintPeerInfoText(s32 peer) {
+    u32 *pixels;
+    SetTextBuffer(&mTextPrinter, 28, 6, mUnk_1238);
+    SetTextFont(&mTextPrinter, LoadCommuFont()->mFont);
+    SetTextColors(&mTextPrinter, 5, 6, 1);
+    mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
+    SetTextStart(&mTextPrinter, 8, 0);
+    SetTextSpacing(&mTextPrinter, 0, 0);
+    ClearTextBuffer(&mTextPrinter);
+    gMessageTextMgr->mText1 = mReceiveBuffer->mUnk_18;
+    gMessageTextMgr->mText2 = BuildPeerIdText(GetReadyPeerId(peer));
+    PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 0x11, 0xd5003a));
+    DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
+    pixels = mTextPrinter.mPixels;
+    LoadBG1Char(pixels, GetBlockOffset(GetBgCharsBlock(&mMainBg1)) + 0x40, mTextPrinter.mPixelsSize);
+    SetTextBuffer(&mTextPrinter, 24, 2, mUnk_1238);
+    SetTextStart(&mTextPrinter, 0, 0);
+    SetTextSpacing(&mTextPrinter, 0, 0);
+    SetTextColors(&mTextPrinter, 1, 2, 3);
+    ClearTextBuffer(&mTextPrinter);
+    PrintTextCentered(&mTextPrinter, GetKindText(gMessageTextMgr, 0x11, 0xd5003d));
+    DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
+    pixels = mTextPrinter.mPixels;
+    LoadBG1Char(pixels, GetBlockOffset(GetBgCharsBlock(&mMainBg1)) + 0x15e0, mTextPrinter.mPixelsSize);
 }
 
-void ModeCommu::func_ov013_021004f0(u16 *b) {
-    u32 *q;
-    SetTextBuffer(&mUnk_61b8, 12, 2, mUnk_1238);
-    SetTextFont(&mUnk_61b8, LoadCommuFont()->mFont);
-    SetTextColors(&mUnk_61b8, 2, 14, 10);
-    mUnk_61b8.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
-    SetTextStart(&mUnk_61b8, 2, 0);
-    SetTextSpacing(&mUnk_61b8, 0, 0);
-    ClearTextBuffer(&mUnk_61b8);
-    PrintTextCentered(&mUnk_61b8, b);
-    DC_FlushRange(mUnk_61b8.mPixels, mUnk_61b8.mPixelsSize);
-    q = mUnk_61b8.mPixels;
-    LoadBG2Char(q, GetBlockOffset(GetBgCharsBlock(&mUnk_b444)) + 0x600, mUnk_61b8.mPixelsSize);
+void ModeCommu::PrintTitleText(u16 *text) {
+    u32 *pixels;
+    SetTextBuffer(&mTextPrinter, 12, 2, mUnk_1238);
+    SetTextFont(&mTextPrinter, LoadCommuFont()->mFont);
+    SetTextColors(&mTextPrinter, 2, 14, 10);
+    mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
+    SetTextStart(&mTextPrinter, 2, 0);
+    SetTextSpacing(&mTextPrinter, 0, 0);
+    ClearTextBuffer(&mTextPrinter);
+    PrintTextCentered(&mTextPrinter, text);
+    DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
+    pixels = mTextPrinter.mPixels;
+    LoadBG2Char(pixels, GetBlockOffset(GetBgCharsBlock(&mMainBg2)) + 0x600, mTextPrinter.mPixelsSize);
 }
 
-void ModeCommu::func_ov013_02100398(u16 *a) {
-    u32 *q;
-    SetTextBuffer(&mUnk_61b8, 25, 4, mUnk_1238);
-    SetTextFont(&mUnk_61b8, LoadCommuFont()->mFont);
-    SetTextColors(&mUnk_61b8, 2, 3, 1);
-    mUnk_61b8.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
-    SetTextStart(&mUnk_61b8, 2, 0);
-    SetTextSpacing(&mUnk_61b8, 0, 0);
-    ClearTextBuffer(&mUnk_61b8);
-    PrintText(&mUnk_61b8, a);
-    DC_FlushRange(mUnk_61b8.mPixels, mUnk_61b8.mPixelsSize);
-    q = mUnk_61b8.mPixels;
-    LoadBG2Char(q, GetBlockOffset(GetBgCharsBlock(&mUnk_b444)) + 0x900, mUnk_61b8.mPixelsSize);
+void ModeCommu::PrintGuideText(u16 *text) {
+    u32 *pixels;
+    SetTextBuffer(&mTextPrinter, 25, 4, mUnk_1238);
+    SetTextFont(&mTextPrinter, LoadCommuFont()->mFont);
+    SetTextColors(&mTextPrinter, 2, 3, 1);
+    mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
+    SetTextStart(&mTextPrinter, 2, 0);
+    SetTextSpacing(&mTextPrinter, 0, 0);
+    ClearTextBuffer(&mTextPrinter);
+    PrintText(&mTextPrinter, text);
+    DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
+    pixels = mTextPrinter.mPixels;
+    LoadBG2Char(pixels, GetBlockOffset(GetBgCharsBlock(&mMainBg2)) + 0x900, mTextPrinter.mPixelsSize);
 }
 
-void ModeCommu::func_ov013_021000f4(s32 b) {
-    s32 n;
-    if (b >= 0 && b < DELIVERY_MISSION_COUNT) {
-        n = b + DELIVERY_MISSION_FIRST_ID;
-        SetTextBuffer(&mUnk_61b8, 23, 2, mUnk_1238);
-        SetTextFont(&mUnk_61b8, LoadCommuFont()->mFont);
-        SetTextColors(&mUnk_61b8, 2, 3, 0);
-        mUnk_61b8.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
-        SetTextStart(&mUnk_61b8, 0, 0);
-        SetTextSpacing(&mUnk_61b8, 0, 2);
-        ClearTextBuffer(&mUnk_61b8);
-        PrintText(&mUnk_61b8, GetDeliveryMissionTitle(gGameData, n));
-        DC_FlushRange(mUnk_61b8.mPixels, mUnk_61b8.mPixelsSize);
-        LoadBG0CharSub(mUnk_61b8.mPixels, 32, mUnk_61b8.mPixelsSize);
-        SetTextBuffer(&mUnk_61b8, 15, 2, mUnk_1238);
-        SetTextColors(&mUnk_61b8, 2, 4, 0);
-        ClearTextBuffer(&mUnk_61b8);
-        PrintText(&mUnk_61b8, GetKindText(gMessageTextMgr, 5, GetDeliveryMissionPlaceId(gGameData, n)));
-        DC_FlushRange(mUnk_61b8.mPixels, mUnk_61b8.mPixelsSize);
-        LoadBG0CharSub(mUnk_61b8.mPixels, 0x5e0, mUnk_61b8.mPixelsSize);
-        SetTextBuffer(&mUnk_61b8, 15, 2, mUnk_1238);
-        SetTextColors(&mUnk_61b8, 2, 4, 0);
-        ClearTextBuffer(&mUnk_61b8);
-        PrintText(&mUnk_61b8, GetKindText(gMessageTextMgr, 0x11, 0xd50003));
-        mUnk_61b8.mPenX = 40;
-        PrintText(&mUnk_61b8, GetDeliveryMissionClient(gGameData, n));
-        DC_FlushRange(mUnk_61b8.mPixels, mUnk_61b8.mPixelsSize);
-        LoadBG0CharSub(mUnk_61b8.mPixels, 0x9a0, mUnk_61b8.mPixelsSize);
-        SetTextBuffer(&mUnk_61b8, 26, 10, mUnk_1238);
-        SetTextColors(&mUnk_61b8, 1, 5, 0);
-        ClearTextBuffer(&mUnk_61b8);
-        PrintText(&mUnk_61b8, GetDeliveryMissionText(gGameData, n));
-        DC_FlushRange(mUnk_61b8.mPixels, mUnk_61b8.mPixelsSize);
-        LoadBG0CharSub(mUnk_61b8.mPixels, 0xd60, mUnk_61b8.mPixelsSize);
+void ModeCommu::PrintDeliveryDetail(s32 deliveryIndex) {
+    s32 deliveryId;
+    if (deliveryIndex >= 0 && deliveryIndex < DELIVERY_MISSION_COUNT) {
+        deliveryId = deliveryIndex + DELIVERY_MISSION_FIRST_ID;
+        SetTextBuffer(&mTextPrinter, 23, 2, mUnk_1238);
+        SetTextFont(&mTextPrinter, LoadCommuFont()->mFont);
+        SetTextColors(&mTextPrinter, 2, 3, 0);
+        mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
+        SetTextStart(&mTextPrinter, 0, 0);
+        SetTextSpacing(&mTextPrinter, 0, 2);
+        ClearTextBuffer(&mTextPrinter);
+        PrintText(&mTextPrinter, GetDeliveryMissionTitle(gGameData, deliveryId));
+        DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
+        LoadBG0CharSub(mTextPrinter.mPixels, 32, mTextPrinter.mPixelsSize);
+        SetTextBuffer(&mTextPrinter, 15, 2, mUnk_1238);
+        SetTextColors(&mTextPrinter, 2, 4, 0);
+        ClearTextBuffer(&mTextPrinter);
+        PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 5, GetDeliveryMissionPlaceId(gGameData, deliveryId)));
+        DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
+        LoadBG0CharSub(mTextPrinter.mPixels, 0x5e0, mTextPrinter.mPixelsSize);
+        SetTextBuffer(&mTextPrinter, 15, 2, mUnk_1238);
+        SetTextColors(&mTextPrinter, 2, 4, 0);
+        ClearTextBuffer(&mTextPrinter);
+        PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 0x11, 0xd50003));
+        mTextPrinter.mPenX = 40;
+        PrintText(&mTextPrinter, GetDeliveryMissionClient(gGameData, deliveryId));
+        DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
+        LoadBG0CharSub(mTextPrinter.mPixels, 0x9a0, mTextPrinter.mPixelsSize);
+        SetTextBuffer(&mTextPrinter, 26, 10, mUnk_1238);
+        SetTextColors(&mTextPrinter, 1, 5, 0);
+        ClearTextBuffer(&mTextPrinter);
+        PrintText(&mTextPrinter, GetDeliveryMissionText(gGameData, deliveryId));
+        DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
+        LoadBG0CharSub(mTextPrinter.mPixels, 0xd60, mTextPrinter.mPixelsSize);
     }
 }
 
-void ModeCommu::func_ov013_020fff18(s32 b, s32 c) {
-    SetTextBuffer(&mUnk_61b8, 26, 3, mUnk_1238);
-    SetTextFont(&mUnk_61b8, LoadCommuFont()->mFont);
-    SetTextColors(&mUnk_61b8, 1, 2, 0);
-    mUnk_61b8.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
-    SetTextStart(&mUnk_61b8, 0, 4);
-    SetTextSpacing(&mUnk_61b8, 0, 0);
-    ClearTextBuffer(&mUnk_61b8);
-    PrintTextCentered(&mUnk_61b8, GetKindText(gMessageTextMgr, 0x11, data_ov013_021075d0[b].mUnk_00));
-    DC_FlushRange(mUnk_61b8.mPixels, mUnk_61b8.mPixelsSize);
-    LoadBG0CharSub(mUnk_61b8.mPixels, 32, mUnk_61b8.mPixelsSize);
-    gMessageTextMgr->mNumber1 = c;
-    SetTextBuffer(&mUnk_61b8, 26, 16, mUnk_1238);
-    SetTextColors(&mUnk_61b8, 3, 4, 0);
-    SetTextStart(&mUnk_61b8, 0, 0);
-    SetTextSpacing(&mUnk_61b8, 0, 0);
-    ClearTextBuffer(&mUnk_61b8);
-    PrintText(&mUnk_61b8, GetKindText(gMessageTextMgr, 0x11, data_ov013_021075d0[b].mUnk_04));
-    DC_FlushRange(mUnk_61b8.mPixels, mUnk_61b8.mPixelsSize);
-    LoadBG0CharSub(mUnk_61b8.mPixels, 0x9e0, mUnk_61b8.mPixelsSize);
+void ModeCommu::PrintTitleAndBody(s32 pairIndex, s32 number) {
+    SetTextBuffer(&mTextPrinter, 26, 3, mUnk_1238);
+    SetTextFont(&mTextPrinter, LoadCommuFont()->mFont);
+    SetTextColors(&mTextPrinter, 1, 2, 0);
+    mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
+    SetTextStart(&mTextPrinter, 0, 4);
+    SetTextSpacing(&mTextPrinter, 0, 0);
+    ClearTextBuffer(&mTextPrinter);
+    PrintTextCentered(&mTextPrinter, GetKindText(gMessageTextMgr, 0x11, gTitleBodyIds[pairIndex].mTitleId));
+    DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
+    LoadBG0CharSub(mTextPrinter.mPixels, 32, mTextPrinter.mPixelsSize);
+    gMessageTextMgr->mNumber1 = number;
+    SetTextBuffer(&mTextPrinter, 26, 16, mUnk_1238);
+    SetTextColors(&mTextPrinter, 3, 4, 0);
+    SetTextStart(&mTextPrinter, 0, 0);
+    SetTextSpacing(&mTextPrinter, 0, 0);
+    ClearTextBuffer(&mTextPrinter);
+    PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 0x11, gTitleBodyIds[pairIndex].mBodyId));
+    DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
+    LoadBG0CharSub(mTextPrinter.mPixels, 0x9e0, mTextPrinter.mPixelsSize);
 }
 
-void ModeCommu::func_ov013_020ffc40(s32 b) {
-    SetTextBuffer(&mUnk_61b8, 26, 3, mUnk_1238);
-    SetTextFont(&mUnk_61b8, LoadCommuFont()->mFont);
-    SetTextColors(&mUnk_61b8, 1, 2, 0);
-    mUnk_61b8.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
-    SetTextStart(&mUnk_61b8, 0, 4);
-    SetTextSpacing(&mUnk_61b8, 0, 0);
-    ClearTextBuffer(&mUnk_61b8);
-    PrintTextCentered(&mUnk_61b8, GetKindText(gMessageTextMgr, 0x11, 0xd5003f));
-    DC_FlushRange(mUnk_61b8.mPixels, mUnk_61b8.mPixelsSize);
-    LoadBG0CharSub(mUnk_61b8.mPixels, 32, mUnk_61b8.mPixelsSize);
-    SetTextBuffer(&mUnk_61b8, 28, 6, mUnk_1238);
-    SetTextStart(&mUnk_61b8, 0, 0);
-    SetTextSpacing(&mUnk_61b8, 0, 0);
-    SetTextColors(&mUnk_61b8, 3, 4, 0);
-    ClearTextBuffer(&mUnk_61b8);
-    gMessageTextMgr->mText1 = mUnk_bc58->mUnk_18;
-    gMessageTextMgr->mText2 = BuildPeerIdText(GetReadyPeerId(b));
-    PrintText(&mUnk_61b8, GetKindText(gMessageTextMgr, 0x11, 0xd50040));
-    mUnk_61b8.mPenX = 100;
-    PrintText(&mUnk_61b8, mUnk_bc58->mUnk_18);
-    PrintTextNewline(&mUnk_61b8);
-    PrintText(&mUnk_61b8, GetKindText(gMessageTextMgr, 0x11, 0xd5004c));
-    mUnk_61b8.mPenX = 100;
-    PrintText(&mUnk_61b8, BuildPeerIdText(GetReadyPeerId(b)));
-    DC_FlushRange(mUnk_61b8.mPixels, mUnk_61b8.mPixelsSize);
-    LoadBG0CharSub(mUnk_61b8.mPixels, 0x9e0, mUnk_61b8.mPixelsSize);
-    SetTextBuffer(&mUnk_61b8, 28, 4, mUnk_1238);
-    SetTextStart(&mUnk_61b8, 0, 0);
-    SetTextSpacing(&mUnk_61b8, 0, 0);
-    ClearTextBuffer(&mUnk_61b8);
-    PrintText(&mUnk_61b8, GetKindText(gMessageTextMgr, 0x11, 0xd50041));
-    mUnk_61b8.mPenX = 100;
+void ModeCommu::PrintPeerSendText(s32 peer) {
+    SetTextBuffer(&mTextPrinter, 26, 3, mUnk_1238);
+    SetTextFont(&mTextPrinter, LoadCommuFont()->mFont);
+    SetTextColors(&mTextPrinter, 1, 2, 0);
+    mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
+    SetTextStart(&mTextPrinter, 0, 4);
+    SetTextSpacing(&mTextPrinter, 0, 0);
+    ClearTextBuffer(&mTextPrinter);
+    PrintTextCentered(&mTextPrinter, GetKindText(gMessageTextMgr, 0x11, 0xd5003f));
+    DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
+    LoadBG0CharSub(mTextPrinter.mPixels, 32, mTextPrinter.mPixelsSize);
+    SetTextBuffer(&mTextPrinter, 28, 6, mUnk_1238);
+    SetTextStart(&mTextPrinter, 0, 0);
+    SetTextSpacing(&mTextPrinter, 0, 0);
+    SetTextColors(&mTextPrinter, 3, 4, 0);
+    ClearTextBuffer(&mTextPrinter);
+    gMessageTextMgr->mText1 = mReceiveBuffer->mUnk_18;
+    gMessageTextMgr->mText2 = BuildPeerIdText(GetReadyPeerId(peer));
+    PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 0x11, 0xd50040));
+    mTextPrinter.mPenX = 100;
+    PrintText(&mTextPrinter, mReceiveBuffer->mUnk_18);
+    PrintTextNewline(&mTextPrinter);
+    PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 0x11, 0xd5004c));
+    mTextPrinter.mPenX = 100;
+    PrintText(&mTextPrinter, BuildPeerIdText(GetReadyPeerId(peer)));
+    DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
+    LoadBG0CharSub(mTextPrinter.mPixels, 0x9e0, mTextPrinter.mPixelsSize);
+    SetTextBuffer(&mTextPrinter, 28, 4, mUnk_1238);
+    SetTextStart(&mTextPrinter, 0, 0);
+    SetTextSpacing(&mTextPrinter, 0, 0);
+    ClearTextBuffer(&mTextPrinter);
+    PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 0x11, 0xd50041));
+    mTextPrinter.mPenX = 100;
     PlayerRecord *g = &gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]];
-    PrintText(&mUnk_61b8, g->mName);
-    DC_FlushRange(mUnk_61b8.mPixels, mUnk_61b8.mPixelsSize);
-    LoadBG0CharSub(mUnk_61b8.mPixels, 0x1ee0, mUnk_61b8.mPixelsSize);
+    PrintText(&mTextPrinter, g->mName);
+    DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
+    LoadBG0CharSub(mTextPrinter.mPixels, 0x1ee0, mTextPrinter.mPixelsSize);
 }
 
-void ModeCommu::func_ov013_020ffaec() {
-    SetTextBuffer(&mUnk_61b8, 26, 3, mUnk_1238);
-    SetTextFont(&mUnk_61b8, LoadCommuFont()->mFont);
-    SetTextColors(&mUnk_61b8, 1, 2, 0);
-    mUnk_61b8.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
-    SetTextStart(&mUnk_61b8, 0, 4);
-    SetTextSpacing(&mUnk_61b8, 0, 0);
-    ClearTextBuffer(&mUnk_61b8);
-    PrintTextCentered(&mUnk_61b8, GetKindText(gMessageTextMgr, 0x11, 0xd5004e));
-    DC_FlushRange(mUnk_61b8.mPixels, mUnk_61b8.mPixelsSize);
-    LoadBG0CharSub(mUnk_61b8.mPixels, 32, mUnk_61b8.mPixelsSize);
+void ModeCommu::PrintPasswordTitle() {
+    SetTextBuffer(&mTextPrinter, 26, 3, mUnk_1238);
+    SetTextFont(&mTextPrinter, LoadCommuFont()->mFont);
+    SetTextColors(&mTextPrinter, 1, 2, 0);
+    mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
+    SetTextStart(&mTextPrinter, 0, 4);
+    SetTextSpacing(&mTextPrinter, 0, 0);
+    ClearTextBuffer(&mTextPrinter);
+    PrintTextCentered(&mTextPrinter, GetKindText(gMessageTextMgr, 0x11, 0xd5004e));
+    DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
+    LoadBG0CharSub(mTextPrinter.mPixels, 32, mTextPrinter.mPixelsSize);
 }
 
-s32 ModeCommu::func_ov013_020ffa98(s32 b, s32 c) {
-    s32 r = -1;
+s32 ModeCommu::GetTouchedMenuButton(s32 touchX, s32 touchY) {
+    s32 button = -1;
     s32 i;
     if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
         for (i = 0; i < 3; i++) {
-            if (mUnk_b5d8[i] != 0 && IsPointInTouchArea(mUnk_b5d8[i], b, c)) {
-                r = i;
+            if (mMenuButtons[i] != 0 && IsPointInTouchArea(mMenuButtons[i], touchX, touchY)) {
+                button = i;
             }
         }
     }
-    return r;
+    return button;
 }
 
-s32 ModeCommu::func_ov013_020ffa38(s32 b, s32 c) {
-    s32 r = -1;
+s32 ModeCommu::GetTouchedListButton(s32 touchX, s32 touchY) {
+    s32 row = -1;
     s32 i;
     for (i = 0; i < 4; i++) {
         if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
-            if (IsPointInTouchArea(mUnk_b5e4[(mUnk_bd7c + i) % 5], b, c)) {
-                r = i;
+            if (IsPointInTouchArea(mListButtons[(mScroll + i) % 5], touchX, touchY)) {
+                row = i;
             }
         }
     }
-    return r;
+    return row;
 }
 
-BOOL ModeCommu::func_ov013_020ff9e4(s32 a, s32 b) {
+BOOL ModeCommu::IsBackPressed(s32 touchX, s32 touchY) {
     if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
-        if (IsPointInTouchArea(mUnk_b600, a, b)) {
+        if (IsPointInTouchArea(mBackButton, touchX, touchY)) {
             return TRUE;
         }
     }
@@ -3230,111 +3243,112 @@ BOOL ModeCommu::func_ov013_020ff9e4(s32 a, s32 b) {
     return FALSE;
 }
 
-void ModeCommu::func_ov013_020ff940() {
-    switch (mUnk_bd68) {
-        case 1:
-            mUnk_bd64 -= 10;
-            if (mUnk_bd64 < 0) {
-                mUnk_bd64 += 0x200;
+void ModeCommu::UpdateMainScroll() {
+    switch (mMainScrollState) {
+        case SCROLL_STATE_OUT:
+            mMainScrollY -= 10;
+            if (mMainScrollY < 0) {
+                mMainScrollY += 0x200;
             }
-            if (mUnk_bd64 <= 0x100) {
-                mUnk_bd64 = 0x100;
-                mUnk_bd68 = 0;
+            if (mMainScrollY <= 0x100) {
+                mMainScrollY = 0x100;
+                mMainScrollState = 0;
             }
-            mUnk_bd64 &= 0x1ff;
-            QueueCallTwoArgs(gCallQueue, 0x60, 0, mUnk_bd64);
+            mMainScrollY &= 0x1ff;
+            QueueCallTwoArgs(gCallQueue, 0x60, 0, mMainScrollY);
             break;
-        case 2:
-            mUnk_bd64 -= 10;
-            if (mUnk_bd64 <= 0) {
-                mUnk_bd64 = 0;
-                mUnk_bd68 = 0;
+        case SCROLL_STATE_IN:
+            mMainScrollY -= 10;
+            if (mMainScrollY <= 0) {
+                mMainScrollY = 0;
+                mMainScrollState = 0;
             }
-            mUnk_bd64 &= 0x1ff;
-            QueueCallTwoArgs(gCallQueue, 0x60, 0, mUnk_bd64);
+            mMainScrollY &= 0x1ff;
+            QueueCallTwoArgs(gCallQueue, 0x60, 0, mMainScrollY);
             break;
     }
 }
 
-void ModeCommu::func_ov013_020ff89c() {
-    switch (mUnk_bd69) {
-        case 1:
-            mUnk_bd66 = (mUnk_bd66 - 32) & 0x1ff;
-            QueueCallTwoArgs(gCallQueue, 0x7f, mUnk_bd66, 0);
-            QueueCallTwoArgs(gCallQueue, 0x80, mUnk_bd66, 0);
-            if (mUnk_bd66 == 0x100) {
-                mUnk_bd69 = 0;
+void ModeCommu::UpdateSubScroll() {
+    switch (mSubScrollState) {
+        case SCROLL_STATE_OUT:
+            mSubScrollX = (mSubScrollX - 32) & 0x1ff;
+            QueueCallTwoArgs(gCallQueue, 0x7f, mSubScrollX, 0);
+            QueueCallTwoArgs(gCallQueue, 0x80, mSubScrollX, 0);
+            if (mSubScrollX == 0x100) {
+                mSubScrollState = 0;
             }
             break;
-        case 2:
-            mUnk_bd66 = (mUnk_bd66 - 32) & 0x1ff;
-            QueueCallTwoArgs(gCallQueue, 0x7f, mUnk_bd66, 0);
-            QueueCallTwoArgs(gCallQueue, 0x80, mUnk_bd66, 0);
-            if (mUnk_bd66 == 0) {
-                mUnk_bd69 = 0;
+        case SCROLL_STATE_IN:
+            mSubScrollX = (mSubScrollX - 32) & 0x1ff;
+            QueueCallTwoArgs(gCallQueue, 0x7f, mSubScrollX, 0);
+            QueueCallTwoArgs(gCallQueue, 0x80, mSubScrollX, 0);
+            if (mSubScrollX == 0) {
+                mSubScrollState = 0;
             }
             break;
     }
-    func_ov013_020fa758();
+    PlaceCharacterObj();
 }
 
-void ModeCommu::func_ov013_020ff848() {
-    s32 b = mUnk_bd6b;
-    s32 c = mUnk_bd6a;
-    if (c > b) {
-        mUnk_bd6a = c - 1;
-        G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 4, 8, mUnk_bd6a, 16 - mUnk_bd6a);
-    } else if (c < b) {
-        mUnk_bd6a = c + 1;
-        G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 4, 8, mUnk_bd6a, 16 - mUnk_bd6a);
+// steps the sub screen blend weight toward its end value
+void ModeCommu::UpdateSubBlend() {
+    s32 end = mSubBlendEnd;
+    s32 blend = mSubBlend;
+    if (blend > end) {
+        mSubBlend = blend - 1;
+        G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 4, 8, mSubBlend, 16 - mSubBlend);
+    } else if (blend < end) {
+        mSubBlend = blend + 1;
+        G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 4, 8, mSubBlend, 16 - mSubBlend);
     }
 }
 
-FactoryBase *ModeCommu::func_ov013_020ff10c(s32 b, s32 c) {
+FactoryBase *ModeCommu::UpdateTopMenuState(s32 touchX, s32 touchY) {
     s32 i;
-    switch (mUnk_bd6e) {
+    switch (mStep) {
         case 0:
             if (IsMainScreenFadeDone(this)) {
                 if (IsSubScreenFadeDone(this)) {
                     gModeMgr->mSleepEnabled = 0;
                     gModeMgr->mResetEnabled = 0;
                     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0, 16, 16);
-                    mUnk_bd6b = 0;
-                    if (mUnk_bd90 != 0) {
+                    mSubBlendEnd = 0;
+                    if (mDayCount != 0) {
                         s32 z = 0;
                         s32 y = 0;
-                        func_ov013_02102278();
+                        InitEggMenuButtons();
                         for (i = 0; i < 2; i++) {
                             s32 k = i * 56;
-                            func_0208e140(mUnk_b5d8[i], 0x80, (s16) (k - 52));
-                            func_0208e468(mUnk_b5d8[i], 0x80, k + 60, z, 8);
-                            func_0208e020(mUnk_b5d8[i], y);
+                            func_0208e140(mMenuButtons[i], 0x80, (s16) (k - 52));
+                            func_0208e468(mMenuButtons[i], 0x80, k + 60, z, 8);
+                            func_0208e020(mMenuButtons[i], y);
                         }
                     } else {
                         s32 z = 0;
                         s32 y = 0;
-                        func_ov013_021023dc();
+                        InitMenuButtons();
                         for (i = 0; i < 2; i++) {
-                            if (mUnk_b5d8[i] != 0) {
+                            if (mMenuButtons[i] != 0) {
                                 s32 k = i * 56;
-                                func_0208e140(mUnk_b5d8[i], 0x80, (s16) (k - 52));
-                                func_0208e468(mUnk_b5d8[i], 0x80, k + 60, z, 8);
-                                func_0208e020(mUnk_b5d8[i], y);
+                                func_0208e140(mMenuButtons[i], 0x80, (s16) (k - 52));
+                                func_0208e468(mMenuButtons[i], 0x80, k + 60, z, 8);
+                                func_0208e020(mMenuButtons[i], y);
                             }
                         }
                     }
-                    if (mUnk_bda1 == 0) {
-                        func_0208df34(mUnk_b5d8[0], 1);
+                    if (mHasAnyDelivery == 0) {
+                        func_0208df34(mMenuButtons[0], 1);
                     }
-                    func_ov013_02101878(0x00d50015);
-                    func_ov013_02100398(GetKindText(gMessageTextMgr, 17, 0x00d50004));
-                    mUnk_bd6e = 1;
+                    PrintBackButtonText(0x00d50015);
+                    PrintGuideText(GetKindText(gMessageTextMgr, 17, 0x00d50004));
+                    mStep = 1;
                 }
             }
             break;
         case 1:
             for (i = 0; i < 3; i++) {
-                CursorObjBase *p = mUnk_b5d8[i];
+                CursorObjBase *p = mMenuButtons[i];
                 if (p != 0) {
                     if (p->mUnk_7c != 0 || p->mUnk_7b != 0) {
                         break;
@@ -3342,79 +3356,79 @@ FactoryBase *ModeCommu::func_ov013_020ff10c(s32 b, s32 c) {
                 }
             }
             if (i == 3) {
-                mUnk_bd6e = 4;
-                mUnk_bd60 = 0;
+                mStep = 4;
+                mTimer = 0;
             }
             break;
         case 4:
-            if (mUnk_bd60 != 0) {
-                mUnk_bd60 -= 1;
+            if (mTimer != 0) {
+                mTimer -= 1;
             }
-            if (mUnk_bda2 == 0) {
+            if (mPasswordUnlocked == 0) {
                 if (IsStampUndated(gGameData)) {
                     if (IsStampStateSet(gGameData) == 0) {
                         if ((GetHeldKeys(&gInputMgr->mInput) & 0x520) == 0x520) {
                             SetPasswordUnlocked(gGameData, 1);
-                            mUnk_bda2 = 1;
+                            mPasswordUnlocked = 1;
                             mUnk_009c.Play(0x86);
-                            func_ov013_02100398(GetKindText(gMessageTextMgr, 17, 0x00d50028));
-                            func_ov013_02102ee8(data_ov013_021072a8, 0, 7);
-                            func_ov013_021009ac(GetKindText(gMessageTextMgr, 17, 0x00d50053));
+                            PrintGuideText(GetKindText(gMessageTextMgr, 17, 0x00d50028));
+                            LoadMainBg1(gMenuRnet1DatName, 0, 7);
+                            PrintMessageText(GetKindText(gMessageTextMgr, 17, 0x00d50053));
                             reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1f00;
-                            mUnk_bd6e = 5;
+                            mStep = 5;
                         }
                     }
                 }
             }
-            mUnk_bd5c = func_ov013_020ffa98(b, c);
-            if (mUnk_bd5c != -1) {
-                if (mUnk_bd5c == 0 && mUnk_bda1 == 0) {
-                    if (mUnk_bd60 == 0) {
-                        func_ov013_02100398(GetKindText(gMessageTextMgr, 17, 0x00d50047));
+            mEntryIndex = GetTouchedMenuButton(touchX, touchY);
+            if (mEntryIndex != -1) {
+                if (mEntryIndex == 0 && mHasAnyDelivery == 0) {
+                    if (mTimer == 0) {
+                        PrintGuideText(GetKindText(gMessageTextMgr, 17, 0x00d50047));
                         mUnk_008c.Play(0x20);
-                        mUnk_bd60 = 90;
+                        mTimer = 90;
                     }
                 } else {
-                    func_0208df44(mUnk_b5d8[mUnk_bd5c], 0, 2, 2, 0, 0);
-                    mUnk_bd6e = 8;
+                    func_0208df44(mMenuButtons[mEntryIndex], 0, 2, 2, 0, 0);
+                    mStep = 8;
                     mUnk_008c.Play(29);
-                    if (mUnk_bd5c == 1) {
-                        mUnk_b678.func_ov013_02106840(10);
-                        mUnk_bd6b = 16;
-                    } else if (mUnk_bd5c == 2) {
-                        mUnk_b678.func_ov013_02106840(10);
-                        mUnk_bd6b = 16;
+                    if (mEntryIndex == 1) {
+                        mCommuChars.SetAllStates(CHAR_STATE_LEAVE);
+                        mSubBlendEnd = 16;
+                    } else if (mEntryIndex == 2) {
+                        mCommuChars.SetAllStates(CHAR_STATE_LEAVE);
+                        mSubBlendEnd = 16;
                     }
                 }
-            } else if (func_ov013_020ff9e4(b, c)) {
-                func_0208df44(mUnk_b600, 0, 2, 1, 0, 0);
-                mUnk_bd6e = 10;
+            } else if (IsBackPressed(touchX, touchY)) {
+                func_0208df44(mBackButton, 0, 2, 1, 0, 0);
+                mStep = 10;
                 mUnk_008c.Play(0x20);
             }
             break;
         case 8:
-            if (mUnk_b5d8[mUnk_bd5c]->mPressTimer == 0) {
+            if (mMenuButtons[mEntryIndex]->mPressTimer == 0) {
                 s32 z = 0;
-                if (mUnk_bd90 != 0) {
+                if (mDayCount != 0) {
                     for (i = 0; i < 2; i++) {
-                        if (mUnk_b5d8[i] != 0) {
-                            func_0208e468(mUnk_b5d8[i], 0x80, i * 56 + 172, z, 8);
+                        if (mMenuButtons[i] != 0) {
+                            func_0208e468(mMenuButtons[i], 0x80, i * 56 + 172, z, 8);
                         }
                     }
                 } else {
                     for (i = 0; i < 2; i++) {
-                        if (mUnk_b5d8[i] != 0) {
-                            func_0208e468(mUnk_b5d8[i], 0x80, i * 56 + 172, z, 8);
+                        if (mMenuButtons[i] != 0) {
+                            func_0208e468(mMenuButtons[i], 0x80, i * 56 + 172, z, 8);
                         }
                     }
                 }
-                mUnk_bd6e = 9;
+                mStep = 9;
             }
             break;
         case 9: {
             s32 t = 1;
             for (i = 0; i < 3; i++) {
-                CursorObjBase *p = mUnk_b5d8[i];
+                CursorObjBase *p = mMenuButtons[i];
                 if (p != 0) {
                     if (p->mUnk_7c != 0 || p->mUnk_7b != 0) {
                         break;
@@ -3423,23 +3437,23 @@ FactoryBase *ModeCommu::func_ov013_020ff10c(s32 b, s32 c) {
                 }
             }
             if (i == 3) {
-                func_ov013_02101b18();
-                if (mUnk_bd90 != 0) {
-                    switch (mUnk_bd5c) {
+                ReleaseMenuButtons();
+                if (mDayCount != 0) {
+                    switch (mEntryIndex) {
                         case 0:
-                            func_ov013_020fafb4(1);
+                            SetState(COMMU_STATE_DELIVERY_LIST);
                             break;
                         case 1:
-                            func_ov013_020fafb4(11);
+                            SetState(COMMU_STATE_EGG_REPORT);
                             break;
                     }
                 } else {
-                    switch (mUnk_bd5c) {
+                    switch (mEntryIndex) {
                         case 0:
-                            func_ov013_020fafb4(1);
+                            SetState(COMMU_STATE_DELIVERY_LIST);
                             break;
                         case 1:
-                            func_ov013_020fafb4(16);
+                            SetState(COMMU_STATE_PASSWORD_ENTRY);
                             break;
                     }
                 }
@@ -3447,11 +3461,11 @@ FactoryBase *ModeCommu::func_ov013_020ff10c(s32 b, s32 c) {
             break;
         }
         case 10:
-            if (mUnk_b600->mPressTimer == 0) {
+            if (mBackButton->mPressTimer == 0) {
                 StartMainFadeToBlack(this, 60);
                 StartSubFadeToBlack(this, 60);
                 StopCurrentSoundSeq(60);
-                mUnk_bd6e = 11;
+                mStep = 11;
             }
             break;
         case 11:
@@ -3463,37 +3477,37 @@ FactoryBase *ModeCommu::func_ov013_020ff10c(s32 b, s32 c) {
             break;
         case 5:
             if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
-                mUnk_bd6e = 12;
+                mStep = 12;
             }
             break;
         case 12:
             gMessageWindowMgr->mUploadNonBlankOnly = 0x20;
-            mUnk_627c = SetupMessageWindow(7);
-            SetupMessageWindowBg(mUnk_627c, 2);
-            StartMessageTextById(mUnk_627c, 0x012e0016);
-            mUnk_bd6e = 13;
-            mUnk_bd9c = 0;
-            mUnk_bda0 = 0;
+            mMessageWindow = SetupMessageWindow(7);
+            SetupMessageWindowBg(mMessageWindow, 2);
+            StartMessageTextById(mMessageWindow, 0x012e0016);
+            mStep = 13;
+            mSaveEntryIndex = 0;
+            mSaveRunning = 0;
             break;
         case 13: {
             s32 s;
-            if (mUnk_bda0 != 0) {
+            if (mSaveRunning != 0) {
                 s = AdvanceSaveRequests(gSaveFileMgr);
                 if (s == 0) {
-                    mUnk_bda0 = 0;
+                    mSaveRunning = 0;
                 }
             }
-            if (mUnk_bda0 == 0) {
-                mUnk_bd98 = (GameData *) ::operator new(0x260c);
-                BuildCommonData(gGameData, mUnk_bd98);
-                s = WriteSaveFile(gSaveFileMgr, mUnk_bd98, 0x260c, 0, 0);
-                mUnk_bd6e = 14;
+            if (mSaveRunning == 0) {
+                mSaveCopy = (GameData *) ::operator new(0x260c);
+                BuildCommonData(gGameData, mSaveCopy);
+                s = WriteSaveFile(gSaveFileMgr, mSaveCopy, 0x260c, 0, 0);
+                mStep = 14;
             }
             switch (s) {
                 case 3:
                 case 4:
                 case 5:
-                    func_ov013_020faf54();
+                    SetSaveErrorState();
                     break;
             }
             break;
@@ -3501,43 +3515,43 @@ FactoryBase *ModeCommu::func_ov013_020ff10c(s32 b, s32 c) {
         case 14:
             switch (AdvanceSaveRequests(gSaveFileMgr)) {
                 case 0:
-                    mUnk_627c->mWindowFlags |= MESSAGE_WINDOW_CLOSE;
-                    if (IsMessageWindowAdded(gMessageWindowMgr, mUnk_627c)) {
-                        delete mUnk_627c;
+                    mMessageWindow->mWindowFlags |= MESSAGE_WINDOW_CLOSE;
+                    if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow)) {
+                        delete mMessageWindow;
                     }
-                    if (mUnk_bd98 != 0) {
-                        ::operator delete(mUnk_bd98);
-                        mUnk_bd98 = 0;
+                    if (mSaveCopy != 0) {
+                        ::operator delete(mSaveCopy);
+                        mSaveCopy = 0;
                     }
-                    mUnk_bd6e = 15;
+                    mStep = 15;
                     break;
                 case 3:
                 case 4:
                 case 5:
-                    func_ov013_020faf54();
+                    SetSaveErrorState();
                     break;
             }
             break;
         case 15:
-            func_ov013_02102fd0(0x00d50054);
-            mUnk_bd6e = 16;
+            LoadMainBg2(0x00d50054);
+            mStep = 16;
             break;
         case 16:
             if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
                 mUnk_008c.Play(0x20);
                 reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1d00;
                 for (i = 0; i < 2; i++) {
-                    if (mUnk_b5d8[i] != 0) {
-                        func_0208e468(mUnk_b5d8[i], 0x80, i * 56 + 172, 0, 8);
+                    if (mMenuButtons[i] != 0) {
+                        func_0208e468(mMenuButtons[i], 0x80, i * 56 + 172, 0, 8);
                     }
                 }
-                mUnk_bd6e = 17;
+                mStep = 17;
             }
             break;
         case 17: {
             s32 t = 1;
             for (i = 0; i < 3; i++) {
-                CursorObjBase *p = mUnk_b5d8[i];
+                CursorObjBase *p = mMenuButtons[i];
                 if (p != 0) {
                     if (p->mUnk_7c != 0 || p->mUnk_7b != 0) {
                         break;
@@ -3546,8 +3560,8 @@ FactoryBase *ModeCommu::func_ov013_020ff10c(s32 b, s32 c) {
                 }
             }
             if (i == 3) {
-                func_ov013_02101b18();
-                func_ov013_020fafb4(0);
+                ReleaseMenuButtons();
+                SetState(COMMU_STATE_TOP_MENU);
             }
             break;
         }
@@ -3556,183 +3570,183 @@ FactoryBase *ModeCommu::func_ov013_020ff10c(s32 b, s32 c) {
     return 0;
 }
 
-FactoryBase *ModeCommu::func_ov013_020feab8(s32 b, s32 c) {
-    s32 d = 1;
-    if (mUnk_b5b0 != 0) {
-        func_0208e6f4(mUnk_b5b0);
+FactoryBase *ModeCommu::UpdateDeliveryListState(s32 touchX, s32 touchY) {
+    s32 rowsStill = 1;
+    if (mHaishinIcon != 0) {
+        func_0208e6f4(mHaishinIcon);
     }
-    switch (mUnk_bd6e) {
+    switch (mStep) {
         case 0: {
             s32 i;
             s32 e = 0;
             s32 f = -0x56;
             s32 g = 0;
-            if (mUnk_b5b0 == 0) {
-                mUnk_b5b0 = new UnkStruct_0208e818;
-                func_0208e818(mUnk_b5b0, "mainmenu/icon_haishin.dat");
-                SetObjPosition(&mUnk_b5b0->mUnk_0e00, 24, -0x20);
-                SetObjParked(&mUnk_b5b0->mUnk_0e00, 0);
-                func_0208e6e0(mUnk_b5b0, 22, 21);
+            if (mHaishinIcon == 0) {
+                mHaishinIcon = new UnkStruct_0208e818;
+                func_0208e818(mHaishinIcon, "mainmenu/icon_haishin.dat");
+                SetObjPosition(&mHaishinIcon->mUnk_0e00, 24, -0x20);
+                SetObjParked(&mHaishinIcon->mUnk_0e00, 0);
+                func_0208e6e0(mHaishinIcon, 22, 21);
             }
-            func_ov013_02102c84(1);
-            func_ov013_02100398(GetKindText(gMessageTextMgr, 17, 0x00d50005));
-            if (mUnk_bd30 == 0) {
-                mUnk_bd30 = (u16 **) AllocBlock(0x1c);
+            LoadSubBg0And1(1);
+            PrintGuideText(GetKindText(gMessageTextMgr, 17, 0x00d50005));
+            if (mListNames == 0) {
+                mListNames = (u16 **) AllocBlock(0x1c);
             }
-            mUnk_bd78 = 0;
+            mListCount = 0;
             for (i = 0; i < DELIVERY_MISSION_COUNT; i++) {
                 s32 h = i + DELIVERY_MISSION_FIRST_ID;
                 if (IsDeliveryMissionUnlocked(gGameData, h)) {
-                    mUnk_bd30[mUnk_bd78] = GetDeliveryMissionTitle(gGameData, h);
-                    mUnk_bd34[mUnk_bd78] = i;
-                    mUnk_bd78 += 1;
+                    mListNames[mListCount] = GetDeliveryMissionTitle(gGameData, h);
+                    mDeliveryIndices[mListCount] = i;
+                    mListCount += 1;
                 }
             }
-            func_ov013_020fabac(mUnk_bd78, mUnk_bd30);
+            SetupList(mListCount, mListNames);
             for (i = 0; i < 5; i++) {
-                if (IsDeliveryMissionNew(gGameData, mUnk_bd34[i] + DELIVERY_MISSION_FIRST_ID)) {
-                    SetObjParked(mUnk_b604[i], e);
+                if (IsDeliveryMissionNew(gGameData, mDeliveryIndices[i] + DELIVERY_MISSION_FIRST_ID)) {
+                    SetObjParked(mNewMarks[i], e);
                 } else {
-                    SetObjParked(mUnk_b604[i], 1);
+                    SetObjParked(mNewMarks[i], 1);
                 }
-                func_0208e448(mUnk_b5e4[i], mUnk_b604[i], f, g);
+                func_0208e448(mListButtons[i], mNewMarks[i], f, g);
                 if (!GetStatMatchedVariable(&gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]])) {
-                    func_0208df34(mUnk_b5e4[i], 1);
+                    func_0208df34(mListButtons[i], 1);
                 }
             }
-            mUnk_bd6e = 1;
+            mStep = 1;
             break;
         }
         case 1: {
             s32 i;
             for (i = 0; i < 4; i++) {
-                CursorObjBase *p = mUnk_b5e4[i];
+                CursorObjBase *p = mListButtons[i];
                 if (p->mUnk_7c != 0 || p->mUnk_7b != 0) {
-                    d = 0;
+                    rowsStill = 0;
                 }
             }
-            if (d == 1) {
-                mUnk_bd6e = 4;
+            if (rowsStill == 1) {
+                mStep = 4;
             }
             break;
         }
         case 3: {
             UnkStruct_0208e818 *p;
-            if (func_0208e8e8(&mUnk_b540) == 0) {
-                func_ov013_020faeac();
-                mUnk_bd6e = 4;
-                mUnk_bd60 = 0;
-                mUnk_b5b0->mUnk_0e4c = 4;
-                p = mUnk_b5b0;
+            if (func_0208e8e8(&mPromptButtons) == 0) {
+                HideTextWindow();
+                mStep = 4;
+                mTimer = 0;
+                mHaishinIcon->mUnk_0e4c = 4;
+                p = mHaishinIcon;
                 p->mUnk_0e50 = 8;
                 p->mUnk_0e52 = 0;
-                mUnk_bd69 = 1;
+                mSubScrollState = SCROLL_STATE_OUT;
             }
             break;
         }
         case 4:
-            if (mUnk_bd60 != 0) {
-                mUnk_bd60 -= 1;
+            if (mTimer != 0) {
+                mTimer -= 1;
             }
-            func_ov013_020fa848(b, c, mUnk_bd30);
-            if (mUnk_bd5c != -1) {
+            UpdateList(touchX, touchY, mListNames);
+            if (mEntryIndex != -1) {
                 if (GetStatMatchedVariable(&gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]])) {
                     UnkStruct_0208e818 *p;
-                    s32 r = (mUnk_bd7c + mUnk_bd5c) % 5;
-                    func_0208df44(mUnk_b5e4[r], 0, 2, 2, 0, 0);
+                    s32 r = (mScroll + mEntryIndex) % 5;
+                    func_0208df44(mListButtons[r], 0, 2, 2, 0, 0);
                     mUnk_008c.Play(0x23);
-                    func_ov013_021000f4(mUnk_bd34[mUnk_bd7c + mUnk_bd5c]);
-                    func_ov013_020fa788(mUnk_bd34[mUnk_bd7c + mUnk_bd5c]);
-                    mUnk_b5b0->mUnk_0e4c = 3;
-                    p = mUnk_b5b0;
+                    PrintDeliveryDetail(mDeliveryIndices[mScroll + mEntryIndex]);
+                    ShowCharacterObj(mDeliveryIndices[mScroll + mEntryIndex]);
+                    mHaishinIcon->mUnk_0e4c = 3;
+                    p = mHaishinIcon;
                     p->mUnk_0e50 = 8;
                     p->mUnk_0e52 = 0;
-                    mUnk_bd69 = 2;
-                    mUnk_bd6e = 8;
-                } else if (mUnk_bd60 == 0) {
-                    func_ov013_02100398(GetKindText(gMessageTextMgr, 17, 0x00d50048));
+                    mSubScrollState = SCROLL_STATE_IN;
+                    mStep = 8;
+                } else if (mTimer == 0) {
+                    PrintGuideText(GetKindText(gMessageTextMgr, 17, 0x00d50048));
                     mUnk_008c.Play(0x20);
-                    mUnk_bd60 = 90;
+                    mTimer = 90;
                 }
-            } else if (func_ov013_020ff9e4(b, c)) {
-                func_0208df44(mUnk_b600, 0, 2, 1, 0, 0);
-                mUnk_bd6e = 10;
+            } else if (IsBackPressed(touchX, touchY)) {
+                func_0208df44(mBackButton, 0, 2, 1, 0, 0);
+                mStep = 10;
                 mUnk_008c.Play(0x20);
             }
             break;
         case 8: {
-            s32 r = (mUnk_bd7c + mUnk_bd5c) % 5;
-            if (mUnk_b5e4[r]->mPressTimer == 0) {
-                func_ov013_02102ee8(data_ov013_021072a8, 0, 7);
-                func_ov013_021009ac(GetKindText(gMessageTextMgr, 17, 0x00d5000c));
-                func_ov013_020fade4(1, 24, 49, 232, 134);
-                mUnk_bd6e = 9;
+            s32 r = (mScroll + mEntryIndex) % 5;
+            if (mListButtons[r]->mPressTimer == 0) {
+                LoadMainBg1(gMenuRnet1DatName, 0, 7);
+                PrintMessageText(GetKindText(gMessageTextMgr, 17, 0x00d5000c));
+                ShowTextWindow(1, 24, 49, 232, 134);
+                mStep = 9;
             }
             break;
         }
         case 9:
-            if (func_ov013_020fac8c()) {
-                if (mUnk_bd80 == 0) {
+            if (UpdatePrompt()) {
+                if (mAnswer == PROMPT_ANSWER_YES) {
                     StartMainFadeToBlack(this, 60);
                     StartSubFadeToBlack(this, 60);
                     StopCurrentSoundSeq(60);
-                    mUnk_bd6e = 21;
+                    mStep = 21;
                 } else {
-                    mUnk_bd6e = 3;
+                    mStep = 3;
                 }
             }
             break;
         case 10:
-            if (mUnk_b600->mPressTimer == 0) {
+            if (mBackButton->mPressTimer == 0) {
                 s32 i;
                 s32 h = 4;
                 s32 z = 0;
-                if (mUnk_bd78 < 5) {
-                    h = mUnk_bd78;
+                if (mListCount < 5) {
+                    h = mListCount;
                 }
                 for (i = 0; i < h; i++) {
-                    s32 v = GetObjX(mUnk_b5e4[i]);
-                    func_0208e468(mUnk_b5e4[(mUnk_bd7c + i) % 5], v, i * 28 + 156, z, 8);
+                    s32 v = GetObjX(mListButtons[i]);
+                    func_0208e468(mListButtons[(mScroll + i) % 5], v, i * 28 + 156, z, 8);
                 }
-                func_0208e020(mUnk_b5e4[(mUnk_bd7c + 4) % 5], 1);
-                mUnk_b648.func_v1(1);
-                mUnk_bd6e = 11;
+                func_0208e020(mListButtons[(mScroll + 4) % 5], 1);
+                mScrollBar.func_v1(1);
+                mStep = 11;
             }
             break;
         case 11: {
             s32 i = 0;
-            s32 h = mUnk_bd7c;
+            s32 h = mScroll;
             s32 z = 0;
             for (; i < 4; i++) {
-                CursorObjBase *p = mUnk_b5e4[(h + i) % 5];
+                CursorObjBase *p = mListButtons[(h + i) % 5];
                 if (p->mUnk_7c != 0 || p->mUnk_7b != 0) {
-                    d = z;
+                    rowsStill = z;
                 }
             }
-            if (d == 1) {
+            if (rowsStill == 1) {
                 for (i = 0; i < 5; i++) {
-                    func_0208e448(mUnk_b5e4[i], 0, 0, 0);
-                    func_0208e020(mUnk_b5e4[i], 1);
-                    SetObjParked(mUnk_b604[i], 1);
+                    func_0208e448(mListButtons[i], 0, 0, 0);
+                    func_0208e020(mListButtons[i], 1);
+                    SetObjParked(mNewMarks[i], 1);
                 }
-                func_ov013_02101adc();
-                func_ov013_020fa788(-1);
-                if (mUnk_bd30 != 0) {
-                    FreeBlock(mUnk_bd30);
-                    mUnk_bd30 = 0;
+                ReleaseListButtons();
+                ShowCharacterObj(-1);
+                if (mListNames != 0) {
+                    FreeBlock(mListNames);
+                    mListNames = 0;
                 }
-                if (mUnk_b5b0 != 0) {
-                    delete mUnk_b5b0;
-                    mUnk_b5b0 = 0;
+                if (mHaishinIcon != 0) {
+                    delete mHaishinIcon;
+                    mHaishinIcon = 0;
                 }
-                func_ov013_020fafb4(0);
+                SetState(COMMU_STATE_TOP_MENU);
             }
             break;
         }
         case 21:
             if (IsMainScreenFadeDone(this)) {
                 if (IsSubScreenFadeDone(this)) {
-                    SetupGameForMission(gModeMgr, mUnk_bd34[mUnk_bd7c + mUnk_bd5c] + DELIVERY_MISSION_FIRST_ID);
+                    SetupGameForMission(gModeMgr, mDeliveryIndices[mScroll + mEntryIndex] + DELIVERY_MISSION_FIRST_ID);
                     return gFactoryModeField;
                 }
             }
@@ -3741,79 +3755,80 @@ FactoryBase *ModeCommu::func_ov013_020feab8(s32 b, s32 c) {
     return 0;
 }
 
-FactoryBase *ModeCommu::func_ov013_020fe7e4(s32 b, s32 c) {
-    switch (mUnk_bd6e) {
+FactoryBase *ModeCommu::UpdateBeaconSearchState(s32 touchX, s32 touchY) {
+    switch (mStep) {
         case 0:
-            mUnk_bd6e = 1;
+            mStep = 1;
             break;
         case 1:
-            if (StartBeaconDownload(mUnk_bc48, func_ov013_02106f20, (u32) mUnk_bc44) == 0) {
-                func_ov013_020faf98(0);
+            if (StartBeaconDownload(mDataBuffer, ReceiveBeaconEvent, (u32) mBeaconWork) == 0) {
+                SetErrorState(0);
                 StopBeaconDownload();
             } else {
                 mUnk_009c.Play(0x85);
-                func_ov013_02100398(GetKindText(gMessageTextMgr, 0x11, 0xd50006));
-                func_ov013_02101878(0xd50016);
-                SetObjPosition(mUnk_b618, 0xf0, 0xb4);
-                mUnk_b618->mUnk_4c = COMMU_ANTENNA_BEACON;
-                mUnk_b618->func_ov013_02106eb8(1);
-                mUnk_b678.func_ov013_02106840(4);
-                mUnk_bd6e = 4;
+                PrintGuideText(GetKindText(gMessageTextMgr, 0x11, 0xd50006));
+                PrintBackButtonText(0xd50016);
+                SetObjPosition(mAntennaIcon, 0xf0, 0xb4);
+                mAntennaIcon->mKind = COMMU_ANTENNA_BEACON;
+                mAntennaIcon->SetVisible(1);
+                mCommuChars.SetAllStates(CHAR_STATE_KYOROKYORO);
+                mStep = 4;
             }
             break;
         case 3:
-            if (func_0208e8e8(&mUnk_b540) == 0) {
-                func_ov013_020faeac();
-                mUnk_bd6e = 4;
+            if (func_0208e8e8(&mPromptButtons) == 0) {
+                HideTextWindow();
+                mStep = 4;
             }
             break;
         case 4:
-            if (func_ov013_020ff9e4(b, c)) {
-                func_0208df44(mUnk_b600, 0, 2, 1, 0, 0);
-                mUnk_bd6e = 10;
+            if (IsBackPressed(touchX, touchY)) {
+                func_0208df44(mBackButton, 0, 2, 1, 0, 0);
+                mStep = 10;
                 mUnk_008c.Play(0x20);
-            } else if (mUnk_bd60 == 0) {
-                if (mUnk_bc3c == 2 || mUnk_bc3c == 4) {
+            } else if (mTimer == 0) {
+                if (mBeaconStatus == BEACON_STATUS_FOUND || mBeaconStatus == BEACON_STATUS_DONE) {
                     if (GetBeaconInfoChunk()) {
-                        func_ov013_02100398(GetKindText(gMessageTextMgr, 0x11, 0xd50007));
-                        mUnk_b678.func_ov013_02106840(5);
-                        mUnk_b688.func_ov013_02105e08(0);
-                        mUnk_bd60 = 60;
+                        PrintGuideText(GetKindText(gMessageTextMgr, 0x11, 0xd50007));
+                        mCommuChars.SetAllStates(CHAR_STATE_MITSUKETA);
+                        mMachines.Lower(0);
+                        mTimer = 60;
                         mUnk_009c.Play(0x86);
                     }
-                } else if (mUnk_bc3c == 5) {
-                    func_ov013_020faf98(0);
-                    mUnk_b618->func_ov013_02106eb8(0);
+                } else if (mBeaconStatus == BEACON_STATUS_FAILED) {
+                    SetErrorState(0);
+                    mAntennaIcon->SetVisible(0);
                     mUnk_009c.Stop(0);
                     StopBeaconDownload();
                 }
-            } else if ((s8) mUnk_b678.mUnk_04[0]->mUnk_2e8 == 5 && (s8) mUnk_b678.mUnk_04[1]->mUnk_2e8 == 5) {
-                mUnk_bd60--;
-                if (mUnk_bd60 == 0) {
-                    func_ov013_020fafb4(3);
+            } else if ((s8) mCommuChars.mCommuChars[0]->mUnk_2e8 == CHAR_DESC_JUNBI &&
+                       (s8) mCommuChars.mCommuChars[1]->mUnk_2e8 == CHAR_DESC_JUNBI) {
+                mTimer--;
+                if (mTimer == 0) {
+                    SetState(COMMU_STATE_BEACON_INFO);
                 }
             }
             break;
         case 10:
-            if (mUnk_b600->mPressTimer == 0) {
-                func_ov013_02102ee8(data_ov013_021072a8, 0, 7);
-                func_ov013_021009ac(GetKindText(gMessageTextMgr, 0x11, 0xd5000e));
-                func_ov013_020fade4(1, 24, 49, 232, 134);
-                mUnk_bd6e = 11;
+            if (mBackButton->mPressTimer == 0) {
+                LoadMainBg1(gMenuRnet1DatName, 0, 7);
+                PrintMessageText(GetKindText(gMessageTextMgr, 0x11, 0xd5000e));
+                ShowTextWindow(1, 24, 49, 232, 134);
+                mStep = 11;
             }
             break;
         case 11:
-            if (func_ov013_020fac8c()) {
-                if (mUnk_bd80 == 0) {
+            if (UpdatePrompt()) {
+                if (mAnswer == PROMPT_ANSWER_YES) {
                     StartMainFadeToBlack(this, 60);
                     StartSubFadeToBlack(this, 60);
                     StopCurrentSoundSeq(60);
                     mUnk_009c.Stop(0);
-                    mUnk_bd6e = 21;
-                    mUnk_b618->func_ov013_02106eb8(0);
+                    mStep = 21;
+                    mAntennaIcon->SetVisible(0);
                     StopBeaconDownload();
                 } else {
-                    mUnk_bd6e = 3;
+                    mStep = 3;
                 }
             }
             break;
@@ -3828,98 +3843,99 @@ FactoryBase *ModeCommu::func_ov013_020fe7e4(s32 b, s32 c) {
     return 0;
 }
 
-FactoryBase *ModeCommu::func_ov013_020fe45c(s32 b, s32 c) {
-    Unk02108400C *p = GetBeaconInfoChunk();
-    switch (mUnk_bd6e) {
+FactoryBase *ModeCommu::UpdateBeaconInfoState(s32 touchX, s32 touchY) {
+    Unk02108400C *info = GetBeaconInfoChunk();
+    switch (mStep) {
         case 0:
-            mUnk_bd6e = 4;
-            func_ov013_02102ee8(data_ov013_021072a8, 0, 7);
-            func_ov013_021009ac(p->mUnk_2c);
-            func_ov013_02100398(GetKindText(gMessageTextMgr, 17, 0x00d50008));
+            mStep = 4;
+            LoadMainBg1(gMenuRnet1DatName, 0, 7);
+            PrintMessageText(info->mUnk_2c);
+            PrintGuideText(GetKindText(gMessageTextMgr, 17, 0x00d50008));
             reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1f00;
-            func_ov013_02101ff8(0x00d50018, 0x80, 0x68, 0);
+            InitConfirmButton(0x00d50018, 0x80, 0x68, 0);
             break;
         case 3:
-            if (func_0208e8e8(&mUnk_b540) == 0) {
-                func_ov013_02102ee8(data_ov013_021072a8, 0, 7);
-                if (p != 0) {
-                    func_ov013_021009ac(p->mUnk_2c);
+            if (func_0208e8e8(&mPromptButtons) == 0) {
+                LoadMainBg1(gMenuRnet1DatName, 0, 7);
+                if (info != 0) {
+                    PrintMessageText(info->mUnk_2c);
                 }
-                func_0208e020(mUnk_b5f8, 0);
+                func_0208e020(mConfirmButton, 0);
                 reg_GX_DISPCNT = reg_GX_DISPCNT & 0xffff1fff;
                 G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 0x1f, 0);
-                mUnk_bd6e = 4;
+                mStep = 4;
             }
             break;
         case 4:
-            if (func_ov013_020ff9e4(b, c)) {
-                func_0208df44(mUnk_b600, 0, 2, 1, 0, 0);
-                mUnk_bd6e = 10;
+            if (IsBackPressed(touchX, touchY)) {
+                func_0208df44(mBackButton, 0, 2, 1, 0, 0);
+                mStep = 10;
                 mUnk_008c.Play(0x20);
             } else if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
-                if (IsPointInTouchArea(mUnk_b5f8, b, c)) {
-                    func_0208df44(mUnk_b5f8, 0, 2, 1, 0, 0);
+                if (IsPointInTouchArea(mConfirmButton, touchX, touchY)) {
+                    func_0208df44(mConfirmButton, 0, 2, 1, 0, 0);
                     mUnk_008c.Play(29);
-                    mUnk_bd6e = 5;
+                    mStep = 5;
                 }
             }
             break;
         case 5:
-            if (mUnk_b5f8->mPressTimer == 0) {
-                func_0208e020(mUnk_b5f8, 1);
-                if (IsDeliveryMissionUnlocked(gGameData, func_ov013_020fa55c(p->mUnk_04) + DELIVERY_MISSION_FIRST_ID)) {
-                    func_ov013_02102ee8(data_ov013_021072a8, 0, 7);
-                    func_ov013_021009ac(GetKindText(gMessageTextMgr, 17, 0x00d50013));
-                    func_ov013_020fade4(1, 24, 49, 232, 134);
-                    mUnk_bd6e = 6;
+            if (mConfirmButton->mPressTimer == 0) {
+                func_0208e020(mConfirmButton, 1);
+                if (IsDeliveryMissionUnlocked(gGameData,
+                                              ParseDeliveryIndex(info->mUnk_04) + DELIVERY_MISSION_FIRST_ID)) {
+                    LoadMainBg1(gMenuRnet1DatName, 0, 7);
+                    PrintMessageText(GetKindText(gMessageTextMgr, 17, 0x00d50013));
+                    ShowTextWindow(1, 24, 49, 232, 134);
+                    mStep = 6;
                 } else {
-                    mUnk_bd6e = 9;
+                    mStep = 9;
                 }
             }
             break;
         case 6:
-            if (func_ov013_020fac8c()) {
-                if (mUnk_bd80 == 1) {
+            if (UpdatePrompt()) {
+                if (mAnswer == PROMPT_ANSWER_NO) {
                     StartMainFadeToBlack(this, 60);
                     StartSubFadeToBlack(this, 60);
                     StopCurrentSoundSeq(60);
-                    mUnk_bd6e = 21;
-                    mUnk_b618->func_ov013_02106eb8(0);
+                    mStep = 21;
+                    mAntennaIcon->SetVisible(0);
                     StopBeaconDownload();
                 } else {
-                    mUnk_bd6e = 9;
+                    mStep = 9;
                 }
             }
             break;
         case 9:
-            if (func_0208e8e8(&mUnk_b540) == 0) {
-                func_ov013_020faeac();
-                mUnk_bd6e = 9;
+            if (func_0208e8e8(&mPromptButtons) == 0) {
+                HideTextWindow();
+                mStep = 9;
                 reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1d00;
-                func_0208e020(mUnk_b5f8, 1);
-                func_ov013_020fafb4(4);
+                func_0208e020(mConfirmButton, 1);
+                SetState(COMMU_STATE_DOWNLOAD);
             }
             break;
         case 10:
-            if (mUnk_b600->mPressTimer == 0) {
-                func_ov013_02102ee8(data_ov013_021072a8, 0, 7);
-                func_ov013_021009ac(GetKindText(gMessageTextMgr, 17, 0x00d5000e));
-                func_ov013_020fade4(1, 24, 49, 232, 134);
-                func_0208e020(mUnk_b5f8, 1);
-                mUnk_bd6e = 11;
+            if (mBackButton->mPressTimer == 0) {
+                LoadMainBg1(gMenuRnet1DatName, 0, 7);
+                PrintMessageText(GetKindText(gMessageTextMgr, 17, 0x00d5000e));
+                ShowTextWindow(1, 24, 49, 232, 134);
+                func_0208e020(mConfirmButton, 1);
+                mStep = 11;
             }
             break;
         case 11:
-            if (func_ov013_020fac8c()) {
-                if (mUnk_bd80 == 0) {
+            if (UpdatePrompt()) {
+                if (mAnswer == PROMPT_ANSWER_YES) {
                     StartMainFadeToBlack(this, 60);
                     StartSubFadeToBlack(this, 60);
                     StopCurrentSoundSeq(60);
-                    mUnk_bd6e = 21;
-                    mUnk_b618->func_ov013_02106eb8(0);
+                    mStep = 21;
+                    mAntennaIcon->SetVisible(0);
                     StopBeaconDownload();
                 } else {
-                    mUnk_bd6e = 3;
+                    mStep = 3;
                 }
             }
             break;
@@ -3934,85 +3950,85 @@ FactoryBase *ModeCommu::func_ov013_020fe45c(s32 b, s32 c) {
     return 0;
 }
 
-FactoryBase *ModeCommu::func_ov013_020fe158(s32 b, s32 c) {
-    if (mUnk_bc40 != 0) {
-        mUnk_bc40 -= 1;
+FactoryBase *ModeCommu::UpdateDownloadState(s32 touchX, s32 touchY) {
+    if (mDownloadTimer != 0) {
+        mDownloadTimer -= 1;
     }
-    switch (mUnk_bd6e) {
+    switch (mStep) {
         case 0:
-            mUnk_bc40 = 0x1c20;
-            mUnk_bd6e = 4;
-            func_ov013_02100398(GetKindText(gMessageTextMgr, 17, 0x00d50009));
-            mUnk_b688.func_ov013_02105de4(1);
-            mUnk_b678.func_ov013_02106840(7);
-            mUnk_bd70 = 0;
-            mUnk_bd60 = 15;
+            mDownloadTimer = 0x1c20;
+            mStep = 4;
+            PrintGuideText(GetKindText(gMessageTextMgr, 17, 0x00d50009));
+            mMachines.SetMachineDesc(1);
+            mCommuChars.SetAllStates(CHAR_STATE_BIRIBIRI);
+            mGaugeLevel = 0;
+            mTimer = 15;
             mUnk_009c.Play(0x87);
             break;
         case 3:
-            if (func_0208e8e8(&mUnk_b540) == 0) {
-                func_ov013_020faeac();
-                mUnk_bd6e = 4;
+            if (func_0208e8e8(&mPromptButtons) == 0) {
+                HideTextWindow();
+                mStep = 4;
             }
             break;
         case 4:
-            if (func_ov013_020ff9e4(b, c)) {
-                func_0208df44(mUnk_b600, 0, 2, 1, 0, 0);
-                mUnk_bd6e = 10;
+            if (IsBackPressed(touchX, touchY)) {
+                func_0208df44(mBackButton, 0, 2, 1, 0, 0);
+                mStep = 10;
                 mUnk_008c.Play(0x20);
             } else {
-                s32 n = GetReceivedChunkCount() * 7 / GetDownloadChunkCount();
-                if (mUnk_bd60 != 0) {
-                    mUnk_bd60 -= 1;
-                } else if (mUnk_bd70 < n) {
-                    mUnk_bd70 += 1;
-                    mUnk_bd60 = 15;
-                    mUnk_b688.mUnk_00.func_ov013_02105d88(0, mUnk_bd70);
+                s32 level = GetReceivedChunkCount() * 7 / GetDownloadChunkCount();
+                if (mTimer != 0) {
+                    mTimer -= 1;
+                } else if (mGaugeLevel < level) {
+                    mGaugeLevel += 1;
+                    mTimer = 15;
+                    mMachines.mHyouji.SetDescAndLevel(0, mGaugeLevel);
                 }
-                if (mUnk_bd70 == 7 && mUnk_bc3c == 4) {
+                if (mGaugeLevel == 7 && mBeaconStatus == BEACON_STATUS_DONE) {
                     SignedArchive s;
-                    mUnk_bc4c = GetDownloadSize();
-                    mUnk_b618->func_ov013_02106eb8(0);
-                    SetSignedArchive(&s, mUnk_bc48, mUnk_bc4c);
+                    mDataSize = GetDownloadSize();
+                    mAntennaIcon->SetVisible(0);
+                    SetSignedArchive(&s, mDataBuffer, mDataSize);
                     if (VerifySignedArchive(&s) && IsDownloadChecksumOk()) {
-                        func_ov013_020fa500((DeliveryMissionFile *) GetArchiveEntryData(&s, 0));
+                        CopyDeliveryText((DeliveryMissionFile *) GetArchiveEntryData(&s, 0));
                         StopBeaconDownload();
-                        func_ov013_020fafb4(7);
+                        SetState(COMMU_STATE_DELIVERY_SAVE);
                     } else {
                         mUnk_009c.Stop(0);
                         StopBeaconDownload();
-                        func_ov013_020faf98(1);
+                        SetErrorState(1);
                     }
-                } else if (mUnk_bc3c == 5 || mUnk_bc40 == 0) {
-                    func_ov013_020faf98(0);
-                    mUnk_b618->func_ov013_02106eb8(0);
+                } else if (mBeaconStatus == BEACON_STATUS_FAILED || mDownloadTimer == 0) {
+                    SetErrorState(0);
+                    mAntennaIcon->SetVisible(0);
                     mUnk_009c.Stop(0);
                     StopBeaconDownload();
-                } else if (n < 7 && GetBeaconLinkLevel() <= 1) {
-                    func_ov013_020fafb4(8);
+                } else if (level < 7 && GetBeaconLinkLevel() <= 1) {
+                    SetState(COMMU_STATE_WEAK_LINK);
                 }
             }
             break;
         case 10:
-            if (mUnk_b600->mPressTimer == 0) {
-                func_ov013_02102ee8(data_ov013_021072a8, 0, 7);
-                func_ov013_021009ac(GetKindText(gMessageTextMgr, 17, 0x00d5000e));
-                func_ov013_020fade4(1, 24, 49, 232, 134);
-                mUnk_bd6e = 11;
+            if (mBackButton->mPressTimer == 0) {
+                LoadMainBg1(gMenuRnet1DatName, 0, 7);
+                PrintMessageText(GetKindText(gMessageTextMgr, 17, 0x00d5000e));
+                ShowTextWindow(1, 24, 49, 232, 134);
+                mStep = 11;
             }
             break;
         case 11:
-            if (func_ov013_020fac8c()) {
-                if (mUnk_bd80 == 0) {
+            if (UpdatePrompt()) {
+                if (mAnswer == PROMPT_ANSWER_YES) {
                     StartMainFadeToBlack(this, 60);
                     StartSubFadeToBlack(this, 60);
                     mUnk_009c.Stop(0);
                     StopCurrentSoundSeq(60);
-                    mUnk_bd6e = 21;
-                    mUnk_b618->func_ov013_02106eb8(0);
+                    mStep = 21;
+                    mAntennaIcon->SetVisible(0);
                     StopBeaconDownload();
                 } else {
-                    mUnk_bd6e = 3;
+                    mStep = 3;
                 }
             }
             break;
@@ -4027,17 +4043,17 @@ FactoryBase *ModeCommu::func_ov013_020fe158(s32 b, s32 c) {
     return 0;
 }
 
-FactoryBase *ModeCommu::func_ov013_020fdcec(s32 b, s32 c) {
-    switch (mUnk_bd6e) {
+FactoryBase *ModeCommu::UpdateCartridgeReadState(s32 touchX, s32 touchY) {
+    switch (mStep) {
         case 0: {
             SignedArchive s;
             DataFile t;
-            mUnk_bc50 = ReadCartridgeData(mUnk_bc48, 0);
-            if (mUnk_bc50 == 0) {
-                func_ov013_020faf98(0);
+            mCartridgeReadOk = ReadCartridgeData(mDataBuffer, 0);
+            if (mCartridgeReadOk == 0) {
+                SetErrorState(0);
                 break;
             }
-            SetSignedArchive(&s, mUnk_bc48, mUnk_bc4c);
+            SetSignedArchive(&s, mDataBuffer, mDataSize);
             if (VerifySignedArchive(&s)) {
                 ArchiveEntry *p = (ArchiveEntry *) GetArchiveEntryData(&s, 0);
                 u8 *q = GetArchiveEntryData(&s, 0) + p->mDataFileOffset;
@@ -4046,27 +4062,27 @@ FactoryBase *ModeCommu::func_ov013_020fdcec(s32 b, s32 c) {
                 s32 i;
                 ClearDataFile(&t);
                 LoadDataFileData(&t, q, r);
-                mUnk_bd54 = IsDeliveryMissionUnlocked(
-                    gGameData, func_ov013_020fa55c(FindDataFileEntry(&t, "scenariolist")) + DELIVERY_MISSION_FIRST_ID);
+                mHasCartridgeDelivery = IsDeliveryMissionUnlocked(
+                    gGameData, ParseDeliveryIndex(FindDataFileEntry(&t, "scenariolist")) + DELIVERY_MISSION_FIRST_ID);
                 u = GetArchiveText(&s);
                 for (i = 0;; i++) {
-                    mUnk_bc66[i] = u[i];
-                    if (mUnk_bc66[i] == 0) {
+                    mDeliveryText[i] = u[i];
+                    if (mDeliveryText[i] == 0) {
                         break;
                     }
                 }
             } else {
-                func_ov013_020faf98(0);
+                SetErrorState(0);
                 break;
             }
-            mUnk_b678.func_ov013_02106840(5);
-            mUnk_b688.func_ov013_02105e08(0);
-            func_ov013_02102ee8(data_ov013_021072a8, 0, 7);
-            func_ov013_021009ac(mUnk_bc66);
-            func_ov013_02100398(GetKindText(gMessageTextMgr, 17, 0x00d50008));
+            mCommuChars.SetAllStates(CHAR_STATE_MITSUKETA);
+            mMachines.Lower(0);
+            LoadMainBg1(gMenuRnet1DatName, 0, 7);
+            PrintMessageText(mDeliveryText);
+            PrintGuideText(GetKindText(gMessageTextMgr, 17, 0x00d50008));
             reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1f00;
-            func_ov013_02101ff8(0x00d50018, 0x80, 0x68, 0);
-            mUnk_bd6e = 1;
+            InitConfirmButton(0x00d50018, 0x80, 0x68, 0);
+            mStep = 1;
             break;
         }
         case 1:
@@ -4074,88 +4090,88 @@ FactoryBase *ModeCommu::func_ov013_020fdcec(s32 b, s32 c) {
                 if (IsSubScreenFadeDone(this)) {
                     gModeMgr->mSleepEnabled = 0;
                     gModeMgr->mResetEnabled = 0;
-                    mUnk_bd6e = 4;
+                    mStep = 4;
                 }
             }
             break;
         case 3:
-            if (func_0208e8e8(&mUnk_b540) == 0) {
-                func_ov013_02102ee8(data_ov013_021072a8, 0, 7);
-                func_ov013_021009ac(mUnk_bc66);
-                func_0208e020(mUnk_b5f8, 0);
+            if (func_0208e8e8(&mPromptButtons) == 0) {
+                LoadMainBg1(gMenuRnet1DatName, 0, 7);
+                PrintMessageText(mDeliveryText);
+                func_0208e020(mConfirmButton, 0);
                 reg_GX_DISPCNT = reg_GX_DISPCNT & 0xffff1fff;
                 G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 0x1f, 0);
-                mUnk_bd6e = 4;
+                mStep = 4;
             }
             break;
         case 4:
-            if (func_ov013_020ff9e4(b, c)) {
-                func_0208df44(mUnk_b600, 0, 2, 1, 0, 0);
-                mUnk_bd6e = 10;
+            if (IsBackPressed(touchX, touchY)) {
+                func_0208df44(mBackButton, 0, 2, 1, 0, 0);
+                mStep = 10;
                 mUnk_008c.Play(0x20);
             } else if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
-                if (IsPointInTouchArea(mUnk_b5f8, b, c)) {
-                    func_0208df44(mUnk_b5f8, 0, 2, 1, 0, 0);
+                if (IsPointInTouchArea(mConfirmButton, touchX, touchY)) {
+                    func_0208df44(mConfirmButton, 0, 2, 1, 0, 0);
                     mUnk_008c.Play(29);
-                    mUnk_bd6e = 5;
+                    mStep = 5;
                 }
             }
             break;
         case 5:
-            if (mUnk_b5f8->mPressTimer == 0) {
-                func_0208e020(mUnk_b5f8, 1);
-                if (mUnk_bd54 != 0) {
-                    func_ov013_021009ac(GetKindText(gMessageTextMgr, 17, 0x00d50013));
-                    func_ov013_020fade4(1, 24, 49, 232, 134);
-                    mUnk_bd6e = 6;
+            if (mConfirmButton->mPressTimer == 0) {
+                func_0208e020(mConfirmButton, 1);
+                if (mHasCartridgeDelivery != 0) {
+                    PrintMessageText(GetKindText(gMessageTextMgr, 17, 0x00d50013));
+                    ShowTextWindow(1, 24, 49, 232, 134);
+                    mStep = 6;
                 } else {
-                    mUnk_bd6e = 9;
+                    mStep = 9;
                 }
             }
             break;
         case 6:
-            if (func_ov013_020fac8c()) {
-                if (mUnk_bd80 == 1) {
+            if (UpdatePrompt()) {
+                if (mAnswer == PROMPT_ANSWER_NO) {
                     StartMainFadeToBlack(this, 60);
                     StartSubFadeToBlack(this, 60);
                     StopCurrentSoundSeq(60);
-                    mUnk_bd6e = 21;
+                    mStep = 21;
                 } else {
-                    mUnk_bd6e = 9;
+                    mStep = 9;
                 }
             }
             break;
         case 9:
-            if (func_0208e8e8(&mUnk_b540) == 0) {
-                func_ov013_020faeac();
-                mUnk_bd6e = 9;
+            if (func_0208e8e8(&mPromptButtons) == 0) {
+                HideTextWindow();
+                mStep = 9;
                 reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1d00;
-                func_0208e020(mUnk_b5f8, 1);
-                if (ReadCartridgeData(mUnk_bc48, 0)) {
-                    func_ov013_020fafb4(6);
+                func_0208e020(mConfirmButton, 1);
+                if (ReadCartridgeData(mDataBuffer, 0)) {
+                    SetState(COMMU_STATE_CARTRIDGE_GAUGE);
                 } else {
-                    func_ov013_020faf98(0);
+                    SetErrorState(0);
                 }
             }
             break;
         case 10:
-            if (mUnk_b600->mPressTimer == 0) {
-                func_ov013_02102ee8(data_ov013_021072a8, 0, 7);
-                func_ov013_021009ac(GetKindText(gMessageTextMgr, 17, 0x00d5000e));
-                func_ov013_020fade4(1, 24, 49, 232, 134);
-                func_0208e020(mUnk_b5f8, 1);
-                mUnk_bd6e = 11;
+            if (mBackButton->mPressTimer == 0) {
+                LoadMainBg1(gMenuRnet1DatName, 0, 7);
+                PrintMessageText(GetKindText(gMessageTextMgr, 17, 0x00d5000e));
+                ShowTextWindow(1, 24, 49, 232, 134);
+                func_0208e020(mConfirmButton, 1);
+                mStep = 11;
             }
             break;
         case 11:
-            if (func_ov013_020fac8c()) {
-                if (mUnk_bd80 == 0) {
+            if (UpdatePrompt()) {
+                if (mAnswer == PROMPT_ANSWER_YES) {
                     StartMainFadeToBlack(this, 60);
                     StartSubFadeToBlack(this, 60);
                     StopCurrentSoundSeq(60);
-                    mUnk_bd6e = 21;
+                    mStep = 21;
                 } else {
-                    mUnk_bd6e = 3;
+                    mStep = 3;
                 }
             }
             break;
@@ -4170,57 +4186,57 @@ FactoryBase *ModeCommu::func_ov013_020fdcec(s32 b, s32 c) {
     return 0;
 }
 
-FactoryBase *ModeCommu::func_ov013_020fdb10(s32 b, s32 c) {
-    switch (mUnk_bd6e) {
+FactoryBase *ModeCommu::UpdateCartridgeGaugeState(s32 touchX, s32 touchY) {
+    switch (mStep) {
         case 0:
-            mUnk_bd6e = 4;
-            func_ov013_02100398(GetKindText(gMessageTextMgr, 17, 0x00d50009));
-            mUnk_b688.func_ov013_02105de4(1);
-            mUnk_b678.func_ov013_02106840(7);
-            mUnk_bd70 = 0;
-            mUnk_bd60 = 15;
+            mStep = 4;
+            PrintGuideText(GetKindText(gMessageTextMgr, 17, 0x00d50009));
+            mMachines.SetMachineDesc(1);
+            mCommuChars.SetAllStates(CHAR_STATE_BIRIBIRI);
+            mGaugeLevel = 0;
+            mTimer = 15;
             mUnk_009c.Play(0x87);
             break;
         case 3:
-            if (func_0208e8e8(&mUnk_b540) == 0) {
-                func_ov013_020faeac();
-                mUnk_bd6e = 4;
+            if (func_0208e8e8(&mPromptButtons) == 0) {
+                HideTextWindow();
+                mStep = 4;
             }
             break;
         case 4:
-            if (func_ov013_020ff9e4(b, c) == 0) {
-                if (mUnk_bd60 != 0) {
-                    mUnk_bd60 -= 1;
-                    if (mUnk_bd60 == 0) {
-                        mUnk_bd60 = 15;
-                        mUnk_bd70 += 1;
-                        mUnk_b688.mUnk_00.func_ov013_02105d88(0, mUnk_bd70);
+            if (IsBackPressed(touchX, touchY) == 0) {
+                if (mTimer != 0) {
+                    mTimer -= 1;
+                    if (mTimer == 0) {
+                        mTimer = 15;
+                        mGaugeLevel += 1;
+                        mMachines.mHyouji.SetDescAndLevel(0, mGaugeLevel);
                     }
                 }
-                if (mUnk_bc50 == 0) {
-                    func_ov013_020faf98(0);
-                } else if (mUnk_bd70 == 7) {
-                    func_ov013_020fafb4(7);
+                if (mCartridgeReadOk == 0) {
+                    SetErrorState(0);
+                } else if (mGaugeLevel == 7) {
+                    SetState(COMMU_STATE_DELIVERY_SAVE);
                 }
             }
             break;
         case 10:
-            if (mUnk_b600->mPressTimer == 0) {
-                func_ov013_02102ee8(data_ov013_021072a8, 0, 7);
-                func_ov013_021009ac(GetKindText(gMessageTextMgr, 17, 0x00d5000e));
-                func_ov013_020fade4(1, 24, 49, 232, 134);
-                mUnk_bd6e = 11;
+            if (mBackButton->mPressTimer == 0) {
+                LoadMainBg1(gMenuRnet1DatName, 0, 7);
+                PrintMessageText(GetKindText(gMessageTextMgr, 17, 0x00d5000e));
+                ShowTextWindow(1, 24, 49, 232, 134);
+                mStep = 11;
             }
             break;
         case 11:
-            if (func_ov013_020fac8c()) {
-                if (mUnk_bd80 == 0) {
+            if (UpdatePrompt()) {
+                if (mAnswer == PROMPT_ANSWER_YES) {
                     StartMainFadeToBlack(this, 60);
                     StartSubFadeToBlack(this, 60);
                     StopCurrentSoundSeq(60);
-                    mUnk_bd6e = 21;
+                    mStep = 21;
                 } else {
-                    mUnk_bd6e = 3;
+                    mStep = 3;
                 }
             }
             break;
@@ -4243,68 +4259,69 @@ static inline void SetDeliverySaveWindow0Planes(s32 planes, BOOL useEffect) {
     reg_G2_WININ = value;
 }
 
-FactoryBase *ModeCommu::func_ov013_020fd7b0(s32 b, s32 c) {
-    switch (mUnk_bd6e) {
+FactoryBase *ModeCommu::UpdateDeliverySaveState(s32 b, s32 c) {
+    switch (mStep) {
         case 0:
             mUnk_008c.Play(0x88);
-            mUnk_b678.func_ov013_02106840(8);
-            mUnk_b688.func_ov013_02105de4(0);
-            mUnk_b688.mUnk_00.func_ov013_02105d88(1, 0);
-            func_ov013_02101878(0x00d50017);
-            func_ov013_02100398(GetKindText(gMessageTextMgr, 17, 0x00d5000b));
+            mCommuChars.SetAllStates(CHAR_STATE_YATTA);
+            mMachines.SetMachineDesc(0);
+            mMachines.mHyouji.SetDescAndLevel(1, 0);
+            PrintBackButtonText(0x00d50017);
+            PrintGuideText(GetKindText(gMessageTextMgr, 17, 0x00d5000b));
             reg_G2_WIN0H = 0xff;
             reg_G2_WIN0V = 0x20;
             SetDeliverySaveWindow0Planes(0x1f, TRUE);
             reg_G2_WINOUT = (reg_G2_WINOUT & ~0x3f) | 0x1f;
             reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffff1fff) | 0x2000;
             G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 0x10, -8);
-            mUnk_bd60 = 120;
-            mUnk_bd6e = 12;
+            mTimer = 120;
+            mStep = 12;
             break;
         case 12:
-            if (mUnk_bd60 != 0) {
-                mUnk_bd60 -= 1;
+            if (mTimer != 0) {
+                mTimer -= 1;
             } else {
                 gMessageWindowMgr->mUploadNonBlankOnly = 0x20;
-                mUnk_627c = SetupMessageWindow(7);
-                SetupMessageWindowBg(mUnk_627c, 2);
-                StartMessageTextById(mUnk_627c, 0x012e0016);
-                mUnk_bd6e = 13;
-                mUnk_bd9c = 0;
-                mUnk_bda0 = 0;
+                mMessageWindow = SetupMessageWindow(7);
+                SetupMessageWindowBg(mMessageWindow, 2);
+                StartMessageTextById(mMessageWindow, 0x012e0016);
+                mStep = 13;
+                mSaveEntryIndex = 0;
+                mSaveRunning = 0;
             }
             break;
         case 13: {
             s32 s;
-            if (mUnk_bda0 != 0) {
+            if (mSaveRunning != 0) {
                 s = AdvanceSaveRequests(gSaveFileMgr);
                 if (s == 0) {
-                    mUnk_bda0 = 0;
+                    mSaveRunning = 0;
                 }
             }
-            if (mUnk_bda0 == 0) {
+            if (mSaveRunning == 0) {
                 SignedArchive t;
-                SetSignedArchive(&t, mUnk_bc48, mUnk_bc4c);
-                if (mUnk_bd9c != CountArchiveEntries(&t)) {
+                SetSignedArchive(&t, mDataBuffer, mDataSize);
+                if (mSaveEntryIndex != CountArchiveEntries(&t)) {
                     GameData *g = gGameData;
                     SaveFileMgr *h;
-                    RegisterDeliveryMission(g, (DeliveryMissionFile *) GetArchiveEntryData(&t, mUnk_bd9c));
+                    RegisterDeliveryMission(g, (DeliveryMissionFile *) GetArchiveEntryData(&t, mSaveEntryIndex));
                     h = gSaveFileMgr;
-                    s = WriteSaveFileByName(h, GetArchiveEntryData(&t, mUnk_bd9c), GetArchiveEntrySize(&t, mUnk_bd9c),
-                                            GetArchiveEntryName(&t, mUnk_bd9c));
-                    mUnk_bd9c += 1;
+                    s = WriteSaveFileByName(h, GetArchiveEntryData(&t, mSaveEntryIndex),
+                                            GetArchiveEntrySize(&t, mSaveEntryIndex),
+                                            GetArchiveEntryName(&t, mSaveEntryIndex));
+                    mSaveEntryIndex += 1;
                 } else {
-                    mUnk_bd98 = (GameData *) ::operator new(0x260c);
-                    BuildCommonData(gGameData, mUnk_bd98);
-                    s = WriteSaveFile(gSaveFileMgr, mUnk_bd98, 0x260c, 0, 0);
-                    mUnk_bd6e = 14;
+                    mSaveCopy = (GameData *) ::operator new(0x260c);
+                    BuildCommonData(gGameData, mSaveCopy);
+                    s = WriteSaveFile(gSaveFileMgr, mSaveCopy, 0x260c, 0, 0);
+                    mStep = 14;
                 }
             }
             switch (s) {
                 case 3:
                 case 4:
                 case 5:
-                    func_ov013_020faf54();
+                    SetSaveErrorState();
                     break;
             }
             break;
@@ -4312,33 +4329,33 @@ FactoryBase *ModeCommu::func_ov013_020fd7b0(s32 b, s32 c) {
         case 14:
             switch (AdvanceSaveRequests(gSaveFileMgr)) {
                 case 0:
-                    mUnk_627c->mWindowFlags |= MESSAGE_WINDOW_CLOSE;
-                    if (IsMessageWindowAdded(gMessageWindowMgr, mUnk_627c)) {
-                        delete mUnk_627c;
+                    mMessageWindow->mWindowFlags |= MESSAGE_WINDOW_CLOSE;
+                    if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow)) {
+                        delete mMessageWindow;
                     }
-                    if (mUnk_bd98 != 0) {
-                        ::operator delete(mUnk_bd98);
-                        mUnk_bd98 = 0;
+                    if (mSaveCopy != 0) {
+                        ::operator delete(mSaveCopy);
+                        mSaveCopy = 0;
                     }
-                    func_ov013_02102ee8(data_ov013_021072a8, 0, 7);
-                    gMessageTextMgr->mText1 = mUnk_bc66;
-                    func_ov013_021009ac(GetKindText(gMessageTextMgr, 17, 0x00d5000d));
-                    func_ov013_020fade4(0, 24, 49, 232, 134);
-                    mUnk_bd6e = 10;
+                    LoadMainBg1(gMenuRnet1DatName, 0, 7);
+                    gMessageTextMgr->mText1 = mDeliveryText;
+                    PrintMessageText(GetKindText(gMessageTextMgr, 17, 0x00d5000d));
+                    ShowTextWindow(0, 24, 49, 232, 134);
+                    mStep = 10;
                     break;
                 case 3:
                 case 4:
                 case 5:
-                    func_ov013_020faf54();
+                    SetSaveErrorState();
                     break;
             }
             break;
         case 10:
             gMessageWindowMgr->mUploadNonBlankOnly = 0x20;
-            mUnk_627c = SetupMessageWindow(7);
-            SetupMessageWindowBg(mUnk_627c, 2);
-            StartMessageTextById(mUnk_627c, 0x012e001e);
-            mUnk_bd6e = 21;
+            mMessageWindow = SetupMessageWindow(7);
+            SetupMessageWindowBg(mMessageWindow, 2);
+            StartMessageTextById(mMessageWindow, 0x012e001e);
+            mStep = 21;
             break;
         case 21:
             break;
@@ -4347,81 +4364,81 @@ FactoryBase *ModeCommu::func_ov013_020fd7b0(s32 b, s32 c) {
     return 0;
 }
 
-FactoryBase *ModeCommu::func_ov013_020fd61c(s32 b, s32 c) {
-    switch (mUnk_bd6e) {
+FactoryBase *ModeCommu::UpdateWeakLinkState(s32 b, s32 c) {
+    switch (mStep) {
         case 0:
-            mUnk_bd62 = 0x1c20;
-            mUnk_bd6e = 4;
-            func_ov013_02102ee8(data_ov013_021072a8, 0, 7);
-            func_ov013_021009ac(GetKindText(gMessageTextMgr, 17, 0x00d5000f));
-            func_ov013_020fade4(0, 24, 49, 232, 134);
-            SetObjPosition(mUnk_b61c, 200, 104);
-            mUnk_b61c->func_ov013_02106eb8(1);
+            mWeakLinkTimer = 0x1c20;
+            mStep = 4;
+            LoadMainBg1(gMenuRnet1DatName, 0, 7);
+            PrintMessageText(GetKindText(gMessageTextMgr, 17, 0x00d5000f));
+            ShowTextWindow(0, 24, 49, 232, 134);
+            SetObjPosition(mWeakLinkIcon, 200, 104);
+            mWeakLinkIcon->SetVisible(1);
             break;
         case 4:
             if (GetReceivedChunkCount() * 7 / GetDownloadChunkCount() == 7 || GetBeaconLinkLevel() > 1) {
-                func_ov013_021009ac(GetKindText(gMessageTextMgr, 17, 0x00d50010));
-                mUnk_bd60 = 60;
-                mUnk_bd6e = 10;
+                PrintMessageText(GetKindText(gMessageTextMgr, 17, 0x00d50010));
+                mTimer = 60;
+                mStep = 10;
             } else {
-                mUnk_bd62 -= 1;
-                if (mUnk_bd62 == 0) {
-                    mUnk_b61c->func_ov013_02106eb8(0);
-                    func_ov013_020faeac();
-                    mUnk_b618->func_ov013_02106eb8(0);
+                mWeakLinkTimer -= 1;
+                if (mWeakLinkTimer == 0) {
+                    mWeakLinkIcon->SetVisible(0);
+                    HideTextWindow();
+                    mAntennaIcon->SetVisible(0);
                     mUnk_009c.Stop(0);
                     StopBeaconDownload();
-                    func_ov013_020faf98(0);
+                    SetErrorState(0);
                 }
             }
             break;
         case 10:
-            if (mUnk_bd60 != 0) {
-                mUnk_bd60 -= 1;
+            if (mTimer != 0) {
+                mTimer -= 1;
             } else if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
-                mUnk_bd6e = 11;
+                mStep = 11;
             }
             break;
         case 11:
-            mUnk_b61c->func_ov013_02106eb8(0);
-            func_ov013_020faeac();
-            func_ov013_020fafb4(mUnk_bd6d);
-            mUnk_bd6e = 4;
+            mWeakLinkIcon->SetVisible(0);
+            HideTextWindow();
+            SetState(mPrevState);
+            mStep = 4;
             break;
     }
     return 0;
 }
 
-FactoryBase *ModeCommu::func_ov013_020fd4c4(s32 b, s32 c) {
-    switch (mUnk_bd6e) {
+FactoryBase *ModeCommu::UpdateErrorState(s32 b, s32 c) {
+    switch (mStep) {
         case 0:
-            mUnk_bd6e = 4;
-            mUnk_b688.func_ov013_02105de4(0);
-            mUnk_b678.func_ov013_02106840(9);
-            func_ov013_02100398(GetKindText(gMessageTextMgr, 17, data_ov013_021071cc[mUnk_bd74]));
-            func_ov013_02101878(0x00d50016);
-            mUnk_bd60 = 60;
+            mStep = 4;
+            mMachines.SetMachineDesc(0);
+            mCommuChars.SetAllStates(CHAR_STATE_ZANNEN);
+            PrintGuideText(GetKindText(gMessageTextMgr, 17, gErrorTextIds[mErrorIndex]));
+            PrintBackButtonText(0x00d50016);
+            mTimer = 60;
             break;
         case 4:
-            if (mUnk_bd60 != 0) {
-                mUnk_bd60 -= 1;
+            if (mTimer != 0) {
+                mTimer -= 1;
                 break;
             }
-            if (func_ov013_020ff9e4(b, c)) {
-                func_0208df44(mUnk_b600, 0, 2, 1, 0, 0);
+            if (IsBackPressed(b, c)) {
+                func_0208df44(mBackButton, 0, 2, 1, 0, 0);
                 mUnk_008c.Play(0x20);
-                mUnk_bd6e = 10;
+                mStep = 10;
             } else if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
                 mUnk_008c.Play(0x20);
-                mUnk_bd6e = 10;
+                mStep = 10;
             }
             break;
         case 10:
-            if (mUnk_b600->mPressTimer == 0) {
+            if (mBackButton->mPressTimer == 0) {
                 StartMainFadeToBlack(this, 60);
                 StartSubFadeToBlack(this, 60);
                 StopCurrentSoundSeq(60);
-                mUnk_bd6e = 21;
+                mStep = 21;
             }
             break;
         case 21:
@@ -4435,19 +4452,19 @@ FactoryBase *ModeCommu::func_ov013_020fd4c4(s32 b, s32 c) {
     return 0;
 }
 
-FactoryBase *ModeCommu::func_ov013_020fd3dc(s32 b, s32 c) {
-    switch (mUnk_bd6e) {
+FactoryBase *ModeCommu::UpdateSaveErrorState(s32 b, s32 c) {
+    switch (mStep) {
         case 0:
             if (IsMainScreenFadeDone(this)) {
                 if (IsSubScreenFadeDone(this)) {
-                    if (IsMessageWindowAdded(gMessageWindowMgr, mUnk_627c)) {
-                        delete mUnk_627c;
-                        mUnk_627c = 0;
+                    if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow)) {
+                        delete mMessageWindow;
+                        mMessageWindow = 0;
                     }
                     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x0a00;
-                    func_ov013_02102ee8("mainmenu/menu_saveblack.dat", 0, 0);
-                    func_ov013_02102e28("mainmenu/menu_saveblack.dat");
-                    mUnk_bd6e = 1;
+                    LoadMainBg1("mainmenu/menu_saveblack.dat", 0, 0);
+                    LoadMainBg3("mainmenu/menu_saveblack.dat");
+                    mStep = 1;
                     FadeInMainScreen(this, 1);
                 }
             }
@@ -4455,10 +4472,10 @@ FactoryBase *ModeCommu::func_ov013_020fd3dc(s32 b, s32 c) {
         case 1:
             if (IsMainScreenFadeDone(this)) {
                 gMessageWindowMgr->mUploadNonBlankOnly = 0x20;
-                mUnk_627c = SetupMessageWindow(6);
-                SetupMessageWindowBg(mUnk_627c, 1);
-                StartMessageTextById(mUnk_627c, 0x012e0069);
-                mUnk_bd6e = 4;
+                mMessageWindow = SetupMessageWindow(6);
+                SetupMessageWindowBg(mMessageWindow, 1);
+                StartMessageTextById(mMessageWindow, 0x012e0069);
+                mStep = 4;
             }
             break;
         case 4:
@@ -4468,261 +4485,261 @@ FactoryBase *ModeCommu::func_ov013_020fd3dc(s32 b, s32 c) {
     return 0;
 }
 
-FactoryBase *ModeCommu::func_ov013_020fd164(s32 b, s32 c) {
-    func_ov013_02101bc8();
-    switch (mUnk_bd6e) {
+FactoryBase *ModeCommu::UpdateEggReportState(s32 b, s32 c) {
+    PlaceDayCountObj();
+    switch (mStep) {
         case 0:
-            func_ov013_020fa420(0x00461028, 20);
+            RequestSeq(0x00461028, 20);
             G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 1, 30, 16, 16);
-            mUnk_bc18.func_ov013_021055fc(1);
-            func_ov013_02102ee8("mainmenu/menu_rnet5.dat", 128, 0);
-            mUnk_bd68 = 2;
+            mEggs.SetAllStates(1);
+            LoadMainBg1("mainmenu/menu_rnet5.dat", 128, 0);
+            mMainScrollState = SCROLL_STATE_IN;
             reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1f00;
             reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
             reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 2;
-            func_ov013_02101d70();
-            func_ov013_02102c84(3);
-            mUnk_bd69 = 2;
-            mUnk_bd60 = 30;
-            mUnk_bd6e = 1;
+            InitDayCountObj();
+            LoadSubBg0And1(3);
+            mSubScrollState = SCROLL_STATE_IN;
+            mTimer = 30;
+            mStep = 1;
             break;
         case 1:
-            func_ov013_02100398(GetKindText(gMessageTextMgr, 17, 0x00d50028));
-            func_ov013_020fff18(mUnk_bd94, 0);
-            mUnk_bd6e = 2;
+            PrintGuideText(GetKindText(gMessageTextMgr, 17, 0x00d50028));
+            PrintTitleAndBody(mEggKind, 0);
+            mStep = 2;
             break;
         case 2:
-            if (mUnk_bd68 == 0) {
-                if (--mUnk_bd60 == 0) {
-                    mUnk_bd6e = 4;
-                    switch (mUnk_bd94) {
+            if (mMainScrollState == 0) {
+                if (--mTimer == 0) {
+                    mStep = 4;
+                    switch (mEggKind) {
                         case 0:
                         case 1:
-                            mUnk_bc18.func_ov013_021055fc(2);
+                            mEggs.SetAllStates(2);
                             break;
                         case 2:
                         case 3:
-                            mUnk_bc18.func_ov013_021055fc(3);
+                            mEggs.SetAllStates(3);
                             break;
                         case 4:
                         case 5:
-                            mUnk_bc18.func_ov013_021055fc(4);
+                            mEggs.SetAllStates(4);
                             break;
                         case 6:
                         case 7:
-                            mUnk_bc18.func_ov013_021055fc(5);
+                            mEggs.SetAllStates(5);
                             break;
                         case 8:
-                            mUnk_bc18.func_ov013_021055fc(6);
+                            mEggs.SetAllStates(6);
                             break;
                     }
                 }
             }
             break;
         case 4:
-            if (func_ov013_020ff9e4(b, c)) {
-                func_0208df44(mUnk_b600, 0, 2, 1, 0, 0);
-                mUnk_bc18.func_ov013_021055fc(8);
-                mUnk_bd68 = 1;
-                mUnk_bd69 = 1;
-                mUnk_bd6e = 11;
+            if (IsBackPressed(b, c)) {
+                func_0208df44(mBackButton, 0, 2, 1, 0, 0);
+                mEggs.SetAllStates(8);
+                mMainScrollState = SCROLL_STATE_OUT;
+                mSubScrollState = SCROLL_STATE_OUT;
+                mStep = 11;
                 mUnk_008c.Play(0x20);
             } else if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
-                mUnk_bc18.func_ov013_021055fc(8);
-                mUnk_bd68 = 1;
-                mUnk_bd69 = 1;
-                mUnk_bd6e = 9;
+                mEggs.SetAllStates(8);
+                mMainScrollState = SCROLL_STATE_OUT;
+                mSubScrollState = SCROLL_STATE_OUT;
+                mStep = 9;
                 mUnk_008c.Play(0x1d);
             }
             break;
         case 9:
-            if (mUnk_bd68 == 0 && mUnk_bd69 == 0) {
-                func_ov013_02101a1c();
-                func_ov013_020fafb4(12);
+            if (mMainScrollState == 0 && mSubScrollState == 0) {
+                ReleaseDayCountObj();
+                SetState(COMMU_STATE_PEER_SEARCH);
             }
             break;
         case 11:
-            if (mUnk_b600->mPressTimer == 0 && mUnk_bd69 == 0) {
-                func_ov013_02101a1c();
-                func_ov013_020faeec();
+            if (mBackButton->mPressTimer == 0 && mSubScrollState == 0) {
+                ReleaseDayCountObj();
+                ReturnToTopMenu();
             }
             break;
     }
     return 0;
 }
 
-FactoryBase *ModeCommu::func_ov013_020fcb10(s32 b, s32 c) {
-    func_ov013_02101c04();
-    func_ov013_02101b54();
-    switch (mUnk_bd6e) {
+FactoryBase *ModeCommu::UpdatePeerSearchState(s32 b, s32 c) {
+    PlaceStartButton();
+    PlaceAntennaIcon();
+    switch (mStep) {
         case 0:
-            func_ov013_02102ee8("mainmenu/menu_rnet6.dat", 0x80, 0);
-            mUnk_bd68 = 2;
-            func_ov013_02101878(0x00d50016);
-            mUnk_bd69 = 2;
-            func_ov013_02102964(1);
-            func_ov013_020fff18(9, 0);
-            if (mUnk_bd6d == 14) {
-                func_ov013_02100398(GetKindText(gMessageTextMgr, 17, 0x00d50030));
-                mUnk_bd6e = 1;
+            LoadMainBg1("mainmenu/menu_rnet6.dat", 0x80, 0);
+            mMainScrollState = SCROLL_STATE_IN;
+            PrintBackButtonText(0x00d50016);
+            mSubScrollState = SCROLL_STATE_IN;
+            QueueSubBgPalettes(1);
+            PrintTitleAndBody(9, 0);
+            if (mPrevState == COMMU_STATE_PEER_CONFIRM) {
+                PrintGuideText(GetKindText(gMessageTextMgr, 17, 0x00d50030));
+                mStep = 1;
             } else {
-                func_ov013_02100398(GetKindText(gMessageTextMgr, 17, 0x00d5002c));
-                func_ov013_02101e78();
-                mUnk_bd60 = 30;
-                mUnk_bd6e = 4;
+                PrintGuideText(GetKindText(gMessageTextMgr, 17, 0x00d5002c));
+                InitStartButton();
+                mTimer = 30;
+                mStep = 4;
             }
             break;
         case 1:
-            if (mUnk_bc64 == 0) {
-                mUnk_bd60 = 10;
-                mUnk_bd6e = 6;
+            if (mWirelessRunning == 0) {
+                mTimer = 10;
+                mStep = 6;
             }
             break;
         case 4:
-            if (mUnk_bd68 == 0) {
-                if (mUnk_bd60 != 0) {
-                    mUnk_bd60 -= 1;
+            if (mMainScrollState == 0) {
+                if (mTimer != 0) {
+                    mTimer -= 1;
                     break;
                 }
-                if (func_ov013_020ff9e4(b, c)) {
-                    func_0208df44(mUnk_b600, 0, 2, 1, 0, 0);
-                    mUnk_bd68 = 1;
-                    mUnk_bd69 = 1;
-                    mUnk_bd6e = 10;
+                if (IsBackPressed(b, c)) {
+                    func_0208df44(mBackButton, 0, 2, 1, 0, 0);
+                    mMainScrollState = SCROLL_STATE_OUT;
+                    mSubScrollState = SCROLL_STATE_OUT;
+                    mStep = 10;
                     mUnk_008c.Play(0x20);
                 } else if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
-                    if (IsPointInTouchArea(mUnk_b5fc, b, c)) {
-                        func_0208df44(mUnk_b5fc, 0, 2, 1, 0, 0);
-                        mUnk_bd69 = 1;
-                        mUnk_bd6e = 5;
+                    if (IsPointInTouchArea(mStartButton, b, c)) {
+                        func_0208df44(mStartButton, 0, 2, 1, 0, 0);
+                        mSubScrollState = SCROLL_STATE_OUT;
+                        mStep = 5;
                         mUnk_008c.Play(29);
                     }
                 }
             }
             break;
         case 5:
-            if (mUnk_b5fc->mPressTimer == 0) {
-                if (mUnk_bd69 == 0) {
-                    func_ov013_02101a54();
-                    SetObjParked(mUnk_b620, 1);
-                    mUnk_bd60 = 10;
-                    mUnk_bd6e = 6;
+            if (mStartButton->mPressTimer == 0) {
+                if (mSubScrollState == 0) {
+                    ReleaseStartButton();
+                    SetObjParked(mWirelessOnIcon, 1);
+                    mTimer = 10;
+                    mStep = 6;
                 }
             }
             break;
         case 6:
-            mUnk_bd60 -= 1;
-            if (mUnk_bd60 == 0) {
-                func_ov013_02100398(GetKindText(gMessageTextMgr, 17, 0x00d50030));
-                func_ov013_02100858(GetKindText(gMessageTextMgr, 17, 0x00d5002f));
-                func_ov013_02102964(2);
-                func_ov013_020fff18(10, 0);
-                mUnk_bd69 = 2;
-                mUnk_bd6e = 7;
+            mTimer -= 1;
+            if (mTimer == 0) {
+                PrintGuideText(GetKindText(gMessageTextMgr, 17, 0x00d50030));
+                PrintStatusText(GetKindText(gMessageTextMgr, 17, 0x00d5002f));
+                QueueSubBgPalettes(2);
+                PrintTitleAndBody(10, 0);
+                mSubScrollState = SCROLL_STATE_IN;
+                mStep = 7;
                 mUnk_009c.Play(0x85);
-                mUnk_bd60 = 0xe10;
-                mUnk_bd6f = 1;
-                func_ov013_020fa440();
+                mTimer = 0xe10;
+                mPeerStep = 1;
+                SetupWireless();
                 StartWirelessParent();
-                SetObjPosition(mUnk_b618, 0, 0xe0);
-                mUnk_b618->mUnk_4c = COMMU_ANTENNA_PEER;
-                mUnk_b618->func_ov013_02106eb8(1);
-                mUnk_bc64 = 1;
+                SetObjPosition(mAntennaIcon, 0, 0xe0);
+                mAntennaIcon->mKind = COMMU_ANTENNA_PEER;
+                mAntennaIcon->SetVisible(1);
+                mWirelessRunning = 1;
             }
             break;
         case 7:
-            if (func_ov013_020ff9e4(b, c)) {
-                if (mUnk_bd69 == 0) {
-                    func_0208df44(mUnk_b600, 0, 2, 1, 0, 0);
-                    mUnk_bd68 = 1;
-                    mUnk_bd69 = 1;
-                    mUnk_bd6e = 10;
+            if (IsBackPressed(b, c)) {
+                if (mSubScrollState == 0) {
+                    func_0208df44(mBackButton, 0, 2, 1, 0, 0);
+                    mMainScrollState = SCROLL_STATE_OUT;
+                    mSubScrollState = SCROLL_STATE_OUT;
+                    mStep = 10;
                     mUnk_008c.Play(0x20);
-                    if (mUnk_bc64 != 0) {
+                    if (mWirelessRunning != 0) {
                         RequestWirelessEnd();
                     }
                 }
             } else {
-                switch (mUnk_bd6f) {
+                switch (mPeerStep) {
                     case 1:
                         if (CountPeers()) {
-                            mUnk_bd6f = 2;
+                            mPeerStep = 2;
                             StartReadyReceive();
-                            func_ov013_02100858(GetKindText(gMessageTextMgr, 17, 0x00d50032));
-                            func_ov013_020fff18(11, 0);
+                            PrintStatusText(GetKindText(gMessageTextMgr, 17, 0x00d50032));
+                            PrintTitleAndBody(11, 0);
                             mUnk_008c.Play(0x86);
-                            mUnk_bd60 = 0x1c20;
-                            mUnk_bd6f = 4;
+                            mTimer = 0x1c20;
+                            mPeerStep = 4;
                         } else {
-                            mUnk_bd60 -= 1;
-                            if (mUnk_bd60 == 0) {
-                                func_ov013_02100398(GetKindText(gMessageTextMgr, 17, 0x00d50028));
-                                func_ov013_02100858(GetKindText(gMessageTextMgr, 17, 0x00d50033));
-                                mUnk_bd6f = 6;
-                                mUnk_bd60 = 60;
+                            mTimer -= 1;
+                            if (mTimer == 0) {
+                                PrintGuideText(GetKindText(gMessageTextMgr, 17, 0x00d50028));
+                                PrintStatusText(GetKindText(gMessageTextMgr, 17, 0x00d50033));
+                                mPeerStep = 6;
+                                mTimer = 60;
                                 mUnk_009c.Stop(0);
-                                if (mUnk_bc64 != 0) {
+                                if (mWirelessRunning != 0) {
                                     RequestWirelessEnd();
                                 }
                             }
                         }
                         break;
                     case 4:
-                        mUnk_bd60 -= 1;
-                        if (mUnk_bd60 == 0 || HasConnectedPeer() == 0) {
-                            func_ov013_02100398(GetKindText(gMessageTextMgr, 17, 0x00d50028));
-                            func_ov013_02100858(GetKindText(gMessageTextMgr, 17, 0x00d50034));
-                            mUnk_bd6f = 7;
-                            mUnk_bd60 = 60;
+                        mTimer -= 1;
+                        if (mTimer == 0 || HasConnectedPeer() == 0) {
+                            PrintGuideText(GetKindText(gMessageTextMgr, 17, 0x00d50028));
+                            PrintStatusText(GetKindText(gMessageTextMgr, 17, 0x00d50034));
+                            mPeerStep = 7;
+                            mTimer = 60;
                             mUnk_009c.Stop(0);
-                            if (mUnk_bc64 != 0) {
+                            if (mWirelessRunning != 0) {
                                 RequestWirelessEnd();
                             }
                         } else if (CountReadyPeers()) {
                             mUnk_008c.Play(0x39);
-                            func_ov013_02100858(GetKindText(gMessageTextMgr, 17, 0x00d5004b));
-                            mUnk_bd60 = 30;
-                            mUnk_bd6f = 5;
+                            PrintStatusText(GetKindText(gMessageTextMgr, 17, 0x00d5004b));
+                            mTimer = 30;
+                            mPeerStep = 5;
                         }
                         break;
                     case 5:
                         if (HasReadyPeer()) {
-                            if (mUnk_bd60 != 0) {
-                                mUnk_bd60 -= 1;
+                            if (mTimer != 0) {
+                                mTimer -= 1;
                             } else if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
                                 s32 r;
                                 mUnk_008c.Play(29);
                                 r = CountReadyPeers();
                                 if (r == 1) {
-                                    mUnk_bc60 = 0;
+                                    mPeerCount = 0;
                                     DisconnectOtherPeers(GetReadyPeerId(0));
-                                    mUnk_bd6e = 8;
+                                    mStep = 8;
                                 } else {
-                                    mUnk_bc60 = r;
-                                    mUnk_bd6e = 9;
+                                    mPeerCount = r;
+                                    mStep = 9;
                                 }
-                                mUnk_bd68 = 1;
-                                mUnk_bd69 = 1;
+                                mMainScrollState = SCROLL_STATE_OUT;
+                                mSubScrollState = SCROLL_STATE_OUT;
                             }
                         } else {
-                            func_ov013_02100398(GetKindText(gMessageTextMgr, 17, 0x00d50028));
-                            func_ov013_02100858(GetKindText(gMessageTextMgr, 17, 0x00d50034));
-                            mUnk_bd6f = 7;
-                            mUnk_bd60 = 60;
+                            PrintGuideText(GetKindText(gMessageTextMgr, 17, 0x00d50028));
+                            PrintStatusText(GetKindText(gMessageTextMgr, 17, 0x00d50034));
+                            mPeerStep = 7;
+                            mTimer = 60;
                             mUnk_009c.Stop(0);
-                            if (mUnk_bc64 != 0) {
+                            if (mWirelessRunning != 0) {
                                 RequestWirelessEnd();
                             }
                         }
                         break;
                     case 6:
                     case 7:
-                        if (mUnk_bd60 != 0) {
-                            mUnk_bd60 -= 1;
+                        if (mTimer != 0) {
+                            mTimer -= 1;
                         } else if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
-                            mUnk_bd68 = 1;
-                            mUnk_bd69 = 1;
-                            mUnk_bd6e = 10;
+                            mMainScrollState = SCROLL_STATE_OUT;
+                            mSubScrollState = SCROLL_STATE_OUT;
+                            mStep = 10;
                             mUnk_008c.Play(0x20);
                         }
                         break;
@@ -4731,32 +4748,32 @@ FactoryBase *ModeCommu::func_ov013_020fcb10(s32 b, s32 c) {
             break;
         case 8: {
             vu16 d = 0;
-            MIi_CpuClear16(d, mUnk_bc58, 4);
-            StartTransferReceive(mUnk_bc58);
-            mUnk_bd6e = 9;
+            MIi_CpuClear16(d, mReceiveBuffer, 4);
+            StartTransferReceive(mReceiveBuffer);
+            mStep = 9;
             break;
         }
         case 9:
-            if (mUnk_bd68 == 0) {
-                if (mUnk_bd69 == 0) {
-                    if (mUnk_bc60 != 0) {
-                        func_ov013_020fafb4(13);
+            if (mMainScrollState == 0) {
+                if (mSubScrollState == 0) {
+                    if (mPeerCount != 0) {
+                        SetState(COMMU_STATE_PEER_LIST);
                     } else {
-                        func_ov013_020fafb4(14);
+                        SetState(COMMU_STATE_PEER_CONFIRM);
                     }
                 }
             }
             break;
         case 10:
             mUnk_009c.Stop(0);
-            mUnk_bd6e = 11;
+            mStep = 11;
             break;
         case 11:
-            if (mUnk_b600->mPressTimer == 0) {
-                if (mUnk_bd69 == 0) {
-                    func_ov013_02101a54();
-                    SetObjParked(mUnk_b620, 1);
-                    func_ov013_020faeec();
+            if (mBackButton->mPressTimer == 0) {
+                if (mSubScrollState == 0) {
+                    ReleaseStartButton();
+                    SetObjParked(mWirelessOnIcon, 1);
+                    ReturnToTopMenu();
                 }
             }
             break;
@@ -4764,7 +4781,7 @@ FactoryBase *ModeCommu::func_ov013_020fcb10(s32 b, s32 c) {
     return 0;
 }
 
-FactoryBase *ModeCommu::func_ov013_020fc504(s32 b, s32 c) {
+FactoryBase *ModeCommu::UpdatePeerListState(s32 b, s32 c) {
     s32 f = 1;
     s32 i;
     s32 j;
@@ -4774,137 +4791,137 @@ FactoryBase *ModeCommu::func_ov013_020fc504(s32 b, s32 c) {
     u8 z2;
     u16 *e;
     CursorObjBase *o;
-    func_ov013_02101b54();
-    switch (mUnk_bd6e) {
+    PlaceAntennaIcon();
+    switch (mStep) {
         case 0:
-            mUnk_bd78 = CountReadyPeers();
-            if (mUnk_bd78 != 0) {
-                func_ov013_021004f0(GetKindText(gMessageTextMgr, 0x11, 0xd50037));
-                func_ov013_02100398(GetKindText(gMessageTextMgr, 0x11, 0xd50038));
-                func_ov013_02102964(2);
-                func_ov013_020fff18(12, mUnk_bd78);
-                mUnk_bd69 = 2;
-                if (mUnk_bd30 == 0) {
-                    mUnk_bd30 = (u16 **) AllocBlock(mUnk_bd78 * 4);
+            mListCount = CountReadyPeers();
+            if (mListCount != 0) {
+                PrintTitleText(GetKindText(gMessageTextMgr, 0x11, 0xd50037));
+                PrintGuideText(GetKindText(gMessageTextMgr, 0x11, 0xd50038));
+                QueueSubBgPalettes(2);
+                PrintTitleAndBody(12, mListCount);
+                mSubScrollState = SCROLL_STATE_IN;
+                if (mListNames == 0) {
+                    mListNames = (u16 **) AllocBlock(mListCount * 4);
                 }
-                if (mUnk_bd58 == 0) {
-                    mUnk_bd58 = (u32 *) AllocBlock(mUnk_bd78 * 4);
+                if (mPeerIds == 0) {
+                    mPeerIds = (u32 *) AllocBlock(mListCount * 4);
                 }
-                for (i = 0; i < mUnk_bd78; i++) {
-                    mUnk_bd58[i] = GetReadyPeerId(i);
-                    e = BuildPeerIdText(mUnk_bd58[i]);
+                for (i = 0; i < mListCount; i++) {
+                    mPeerIds[i] = GetReadyPeerId(i);
+                    e = BuildPeerIdText(mPeerIds[i]);
                     for (j = 0;; j++) {
-                        mUnk_6280[i][j] = e[j];
-                        if (mUnk_6280[i][j] == 0) {
+                        mPeerIdTexts[i][j] = e[j];
+                        if (mPeerIdTexts[i][j] == 0) {
                             break;
                         }
                     }
-                    mUnk_bd30[i] = mUnk_6280[i];
+                    mListNames[i] = mPeerIdTexts[i];
                 }
-                func_ov013_020fabac(mUnk_bd78, mUnk_bd30);
-                mUnk_bd60 = 30;
-                mUnk_bd6e = 1;
+                SetupList(mListCount, mListNames);
+                mTimer = 30;
+                mStep = 1;
             } else {
-                if (mUnk_bc64 != 0) {
+                if (mWirelessRunning != 0) {
                     RequestWirelessEnd();
                 }
-                func_ov013_02102ee8("mainmenu/menu_rnet6.dat", 0x80, 0);
-                mUnk_bd68 = 2;
-                mUnk_bd60 = 30;
-                mUnk_bd6e = 18;
+                LoadMainBg1("mainmenu/menu_rnet6.dat", 0x80, 0);
+                mMainScrollState = SCROLL_STATE_IN;
+                mTimer = 30;
+                mStep = 18;
             }
             break;
         case 1:
-            if (--mUnk_bd60 == 0) {
-                mUnk_bd6e = 4;
+            if (--mTimer == 0) {
+                mStep = 4;
             }
             break;
         case 4:
-            func_ov013_020fa848(b, c, mUnk_bd30);
-            if (mUnk_bd5c != -1) {
-                mUnk_bc60 = mUnk_bd7c + mUnk_bd5c;
-                DisconnectOtherPeers(mUnk_bd58[mUnk_bc60]);
-                func_0208df44(mUnk_b5e4[(mUnk_bd7c + mUnk_bd5c) % 5], 0, 2, 2, 0, 0);
-                mUnk_bd6e = 5;
+            UpdateList(b, c, mListNames);
+            if (mEntryIndex != -1) {
+                mPeerCount = mScroll + mEntryIndex;
+                DisconnectOtherPeers(mPeerIds[mPeerCount]);
+                func_0208df44(mListButtons[(mScroll + mEntryIndex) % 5], 0, 2, 2, 0, 0);
+                mStep = 5;
                 mUnk_008c.Play(0x23);
-            } else if (func_ov013_020ff9e4(b, c)) {
-                func_0208df44(mUnk_b600, 0, 2, f, 0, 0);
-                mUnk_bd69 = f;
-                mUnk_bd6e = 10;
+            } else if (IsBackPressed(b, c)) {
+                func_0208df44(mBackButton, 0, 2, f, 0, 0);
+                mSubScrollState = f;
+                mStep = 10;
                 mUnk_008c.Play(0x20);
             }
             break;
         case 5:
             z = 0;
-            MIi_CpuClear16(z, mUnk_bc58, 4);
-            StartTransferReceive(mUnk_bc58);
-            mUnk_bd6e = 8;
+            MIi_CpuClear16(z, mReceiveBuffer, 4);
+            StartTransferReceive(mReceiveBuffer);
+            mStep = 8;
             break;
         case 8:
-            if (mUnk_b5e4[(mUnk_bd7c + mUnk_bd5c) % 5]->mPressTimer == 0) {
+            if (mListButtons[(mScroll + mEntryIndex) % 5]->mPressTimer == 0) {
                 n = 4;
-                if (mUnk_bd78 < 5) {
-                    n = mUnk_bd78;
+                if (mListCount < 5) {
+                    n = mListCount;
                 }
                 z2 = 0;
                 for (i = 0; i < n; i++) {
-                    j = GetObjX(mUnk_b5e4[i]);
-                    func_0208e468(mUnk_b5e4[(mUnk_bd7c + i) % 5], j, i * 28 + 156, z2, 8);
+                    j = GetObjX(mListButtons[i]);
+                    func_0208e468(mListButtons[(mScroll + i) % 5], j, i * 28 + 156, z2, 8);
                 }
-                func_0208e020(mUnk_b5e4[(mUnk_bd7c + 4) % 5], 1);
-                mUnk_b648.func_v1(1);
-                mUnk_bd6e = 9;
+                func_0208e020(mListButtons[(mScroll + 4) % 5], 1);
+                mScrollBar.func_v1(1);
+                mStep = 9;
             }
             break;
         case 9:
             i = 0;
-            k = mUnk_bd7c;
+            k = mScroll;
             for (; i < 4; i++) {
-                o = mUnk_b5e4[(k + i) % 5];
+                o = mListButtons[(k + i) % 5];
                 if (o->mUnk_7c != 0 || o->mUnk_7b != 0) {
                     f = 0;
                 }
             }
             if (f == 1) {
-                if (mUnk_bd69 == 0) {
-                    func_ov013_02101adc();
-                    if (mUnk_bd30 != 0) {
-                        FreeBlock(mUnk_bd30);
-                        mUnk_bd30 = 0;
+                if (mSubScrollState == 0) {
+                    ReleaseListButtons();
+                    if (mListNames != 0) {
+                        FreeBlock(mListNames);
+                        mListNames = 0;
                     }
-                    if (mUnk_bd58 != 0) {
-                        FreeBlock(mUnk_bd58);
-                        mUnk_bd58 = 0;
+                    if (mPeerIds != 0) {
+                        FreeBlock(mPeerIds);
+                        mPeerIds = 0;
                     }
-                    func_ov013_021004f0(GetKindText(gMessageTextMgr, 0x11, 0xd50000));
-                    func_ov013_020fafb4(14);
+                    PrintTitleText(GetKindText(gMessageTextMgr, 0x11, 0xd50000));
+                    SetState(COMMU_STATE_PEER_CONFIRM);
                 }
             }
             break;
         case 10:
-            if (mUnk_b600->mPressTimer == 0) {
-                if (mUnk_bc64 != 0) {
+            if (mBackButton->mPressTimer == 0) {
+                if (mWirelessRunning != 0) {
                     RequestWirelessEnd();
                 }
                 n = 4;
-                if (mUnk_bd78 < 5) {
-                    n = mUnk_bd78;
+                if (mListCount < 5) {
+                    n = mListCount;
                 }
                 z2 = 0;
                 for (i = 0; i < n; i++) {
-                    j = GetObjX(mUnk_b5e4[i]);
-                    func_0208e468(mUnk_b5e4[(mUnk_bd7c + i) % 5], j, i * 28 + 156, z2, 8);
+                    j = GetObjX(mListButtons[i]);
+                    func_0208e468(mListButtons[(mScroll + i) % 5], j, i * 28 + 156, z2, 8);
                 }
-                func_0208e020(mUnk_b5e4[(mUnk_bd7c + 4) % 5], 1);
-                mUnk_b648.func_v1(1);
-                mUnk_bd6e = 11;
+                func_0208e020(mListButtons[(mScroll + 4) % 5], 1);
+                mScrollBar.func_v1(1);
+                mStep = 11;
             }
             break;
         case 11:
             k = 0;
             for (i = 0; i < 4; i++) {
-                if (mUnk_b5e4 != 0) {
-                    o = mUnk_b5e4[(mUnk_bd7c + i) % 5];
+                if (mListButtons != 0) {
+                    o = mListButtons[(mScroll + i) % 5];
                     if (o != 0) {
                         if (o->mUnk_7c != 0 || o->mUnk_7b != 0) {
                             f = k;
@@ -4915,44 +4932,44 @@ FactoryBase *ModeCommu::func_ov013_020fc504(s32 b, s32 c) {
                 }
             }
             if (f == 1) {
-                if (mUnk_bd69 == 0) {
-                    func_ov013_02101adc();
-                    if (mUnk_bd30 != 0) {
-                        FreeBlock(mUnk_bd30);
-                        mUnk_bd30 = 0;
+                if (mSubScrollState == 0) {
+                    ReleaseListButtons();
+                    if (mListNames != 0) {
+                        FreeBlock(mListNames);
+                        mListNames = 0;
                     }
-                    if (mUnk_bd58 != 0) {
-                        FreeBlock(mUnk_bd58);
-                        mUnk_bd58 = 0;
+                    if (mPeerIds != 0) {
+                        FreeBlock(mPeerIds);
+                        mPeerIds = 0;
                     }
-                    func_ov013_021004f0(GetKindText(gMessageTextMgr, 0x11, 0xd50000));
-                    func_ov013_020faeec();
+                    PrintTitleText(GetKindText(gMessageTextMgr, 0x11, 0xd50000));
+                    ReturnToTopMenu();
                 }
             }
             break;
         case 18:
-            func_ov013_02100858(GetKindText(gMessageTextMgr, 0x11, 0xd5004a));
-            mUnk_bd6e = 20;
+            PrintStatusText(GetKindText(gMessageTextMgr, 0x11, 0xd5004a));
+            mStep = 20;
             break;
         case 20:
-            if (mUnk_bd68 == 0) {
-                if (mUnk_bd60 != 0) {
-                    mUnk_bd60--;
-                } else if (func_ov013_020ff9e4(b, c)) {
-                    func_0208df44(mUnk_b600, 0, 2, f, 0, 0);
+            if (mMainScrollState == 0) {
+                if (mTimer != 0) {
+                    mTimer--;
+                } else if (IsBackPressed(b, c)) {
+                    func_0208df44(mBackButton, 0, 2, f, 0, 0);
                     mUnk_008c.Play(0x20);
-                    mUnk_bd68 = f;
-                    if (mUnk_bd66 != 0x100) {
-                        mUnk_bd69 = f;
+                    mMainScrollState = f;
+                    if (mSubScrollX != 0x100) {
+                        mSubScrollState = f;
                     }
-                    mUnk_bd6e = 11;
+                    mStep = 11;
                 } else if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
                     mUnk_008c.Play(0x20);
-                    mUnk_bd68 = f;
-                    if (mUnk_bd66 != 0x100) {
-                        mUnk_bd69 = f;
+                    mMainScrollState = f;
+                    if (mSubScrollX != 0x100) {
+                        mSubScrollState = f;
                     }
-                    mUnk_bd6e = 11;
+                    mStep = 11;
                 }
             }
             break;
@@ -4976,196 +4993,196 @@ static inline void SetPeerConfirmOutsidePlanes(s32 planes, BOOL useEffect) {
     reg_G2_WINOUT = value;
 }
 
-FactoryBase *ModeCommu::func_ov013_020fbebc(s32 b, s32 c) {
-    s32 r;
-    func_ov013_02101c38(0x80, 0x6e);
-    func_ov013_02101b54();
-    switch (mUnk_bd6e) {
+FactoryBase *ModeCommu::UpdatePeerConfirmState(s32 touchX, s32 touchY) {
+    s32 windowTop;
+    PlaceConfirmButton(0x80, 0x6e);
+    PlaceAntennaIcon();
+    switch (mStep) {
         case 0:
             if (HasReadyPeer()) {
                 if (IsTransferReceiveDone()) {
-                    func_ov013_02102ee8("mainmenu/menu_rnet7.dat", 0x80, 0);
-                    mUnk_bd68 = 2;
-                    func_ov013_02100398(GetKindText(gMessageTextMgr, 0x11, 0xd5003c));
-                    func_ov013_02102964(2);
-                    func_ov013_020fff18(13, 0);
-                    mUnk_bd69 = 2;
+                    LoadMainBg1("mainmenu/menu_rnet7.dat", 0x80, 0);
+                    mMainScrollState = SCROLL_STATE_IN;
+                    PrintGuideText(GetKindText(gMessageTextMgr, 0x11, 0xd5003c));
+                    QueueSubBgPalettes(2);
+                    PrintTitleAndBody(13, 0);
+                    mSubScrollState = SCROLL_STATE_IN;
                     reg_G2_WIN1H = 0x10f0;
                     reg_G2_WIN1V = 0x50c0;
                     SetPeerConfirmWindow1Planes(0x1d, TRUE);
                     SetPeerConfirmOutsidePlanes(0x1f, TRUE);
                     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffff1fff) | 0x4000;
-                    func_ov013_02101ff8(0xd5003b, 0x80, 0x6e - mUnk_bd64, 3);
-                    mUnk_bd60 = 30;
-                    mUnk_bd6e = 1;
+                    InitConfirmButton(0xd5003b, 0x80, 0x6e - mMainScrollY, 3);
+                    mTimer = 30;
+                    mStep = 1;
                 }
             } else {
-                mUnk_bd6e = 18;
+                mStep = 18;
             }
             break;
         case 1:
-            if (mUnk_bd60 == 30) {
-                func_ov013_02100648(0);
+            if (mTimer == 30) {
+                PrintPeerInfoText(0);
             }
-            r = 0x50 - mUnk_bd64;
-            if (r < 0) {
-                r = 0;
+            windowTop = 0x50 - mMainScrollY;
+            if (windowTop < 0) {
+                windowTop = 0;
             }
             reg_G2_WIN1H = 0x10f0;
-            reg_G2_WIN1V = ((r << 8) & 0xff00) | 0xc0;
-            if (--mUnk_bd60 == 0) {
-                mUnk_bd6e = 4;
+            reg_G2_WIN1V = ((windowTop << 8) & 0xff00) | 0xc0;
+            if (--mTimer == 0) {
+                mStep = 4;
             }
             break;
         case 4:
             if (HasReadyPeer() == 0) {
-                mUnk_bd68 = 1;
-                mUnk_bd6e = 18;
-            } else if (func_ov013_020ff9e4(b, c)) {
-                func_0208df44(mUnk_b600, 0, 2, 1, 0, 0);
-                mUnk_bd6e = 10;
+                mMainScrollState = SCROLL_STATE_OUT;
+                mStep = 18;
+            } else if (IsBackPressed(touchX, touchY)) {
+                func_0208df44(mBackButton, 0, 2, 1, 0, 0);
+                mStep = 10;
                 mUnk_008c.Play(0x20);
             } else if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
-                if (IsPointInTouchArea(mUnk_b5f8, b, c)) {
-                    func_0208df44(mUnk_b5f8, 0, 2, 1, 0, 0);
-                    mUnk_bd6e = 5;
+                if (IsPointInTouchArea(mConfirmButton, touchX, touchY)) {
+                    func_0208df44(mConfirmButton, 0, 2, 1, 0, 0);
+                    mStep = 5;
                     mUnk_008c.Play(0x1d);
                 }
             }
             break;
         case 5:
-            if (mUnk_b5f8->mPressTimer == 0) {
-                mUnk_bd6e = 8;
-                func_ov013_02100398(GetKindText(gMessageTextMgr, 0x11, 0xd5003e));
+            if (mConfirmButton->mPressTimer == 0) {
+                mStep = 8;
+                PrintGuideText(GetKindText(gMessageTextMgr, 0x11, 0xd5003e));
                 reg_G2_WIN0H = 0x18e8;
                 reg_G2_WIN0V = 0x548f;
                 reg_G2_WININ = (reg_G2_WININ & ~0x3f) | 0x12;
                 SetPeerConfirmOutsidePlanes(0x1f, TRUE);
                 reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffff1fff) | 0x2000;
                 G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 0x1f, -8);
-                func_0208ee58(&mUnk_b540, 0x1b, 0x80, 0x7d, 30, 0);
-                if (mUnk_b540.mUnk_48[0] != 0) {
-                    func_0208f600(mUnk_b540.mUnk_48[0], 90, 0x7d);
+                func_0208ee58(&mPromptButtons, 0x1b, 0x80, 0x7d, 30, 0);
+                if (mPromptButtons.mUnk_48[0] != 0) {
+                    func_0208f600(mPromptButtons.mUnk_48[0], 90, 0x7d);
                 }
-                if (mUnk_b540.mUnk_48[1] != 0) {
-                    func_0208f600(mUnk_b540.mUnk_48[1], 160, 0x7d);
+                if (mPromptButtons.mUnk_48[1] != 0) {
+                    func_0208f600(mPromptButtons.mUnk_48[1], 160, 0x7d);
                 }
-                func_ov013_02100cc0();
-                mUnk_bd80 = -1;
+                PrintYesNoText();
+                mAnswer = PROMPT_ANSWER_NONE;
             }
             break;
         case 18:
-            r = 0x50 - mUnk_bd64;
-            if (r < 0) {
-                r += 0x200;
+            windowTop = 0x50 - mMainScrollY;
+            if (windowTop < 0) {
+                windowTop += 0x200;
             }
-            if (r > 192) {
-                r = 192;
+            if (windowTop > 192) {
+                windowTop = 192;
             }
             reg_G2_WIN1H = 0x10f0;
-            reg_G2_WIN1V = ((r << 8) & 0xff00) | 0xc0;
-            if (mUnk_bd68 == 0) {
+            reg_G2_WIN1V = ((windowTop << 8) & 0xff00) | 0xc0;
+            if (mMainScrollState == 0) {
                 reg_GX_DISPCNT = reg_GX_DISPCNT & 0xffff1fff;
-                func_ov013_02101a98();
-                func_ov013_02102ee8("mainmenu/menu_rnet6.dat", 0x80, 0);
-                mUnk_bd68 = 2;
-                mUnk_bd60 = 30;
-                if (mUnk_bc64 != 0) {
+                ReleaseConfirmButton();
+                LoadMainBg1("mainmenu/menu_rnet6.dat", 0x80, 0);
+                mMainScrollState = SCROLL_STATE_IN;
+                mTimer = 30;
+                if (mWirelessRunning != 0) {
                     RequestWirelessEnd();
                 }
-                mUnk_bd6e = 19;
+                mStep = 19;
             }
             break;
         case 19:
-            func_ov013_02100858(GetKindText(gMessageTextMgr, 0x11, 0xd5004a));
-            mUnk_bd6e = 20;
+            PrintStatusText(GetKindText(gMessageTextMgr, 0x11, 0xd5004a));
+            mStep = 20;
             break;
         case 20:
-            if (mUnk_bd68 == 0) {
-                if (mUnk_bd60 != 0) {
-                    mUnk_bd60--;
-                } else if (func_ov013_020ff9e4(b, c)) {
-                    func_0208df44(mUnk_b600, 0, 2, 1, 0, 0);
+            if (mMainScrollState == 0) {
+                if (mTimer != 0) {
+                    mTimer--;
+                } else if (IsBackPressed(touchX, touchY)) {
+                    func_0208df44(mBackButton, 0, 2, 1, 0, 0);
                     mUnk_008c.Play(0x20);
-                    mUnk_bd68 = 1;
-                    if (mUnk_bd66 != 0x100) {
-                        mUnk_bd69 = 1;
+                    mMainScrollState = SCROLL_STATE_OUT;
+                    if (mSubScrollX != 0x100) {
+                        mSubScrollState = SCROLL_STATE_OUT;
                     }
-                    mUnk_bd6e = 21;
+                    mStep = 21;
                 } else if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
                     mUnk_008c.Play(0x20);
-                    mUnk_bd68 = 1;
-                    if (mUnk_bd66 != 0x100) {
-                        mUnk_bd69 = 1;
+                    mMainScrollState = SCROLL_STATE_OUT;
+                    if (mSubScrollX != 0x100) {
+                        mSubScrollState = SCROLL_STATE_OUT;
                     }
-                    mUnk_bd6e = 21;
+                    mStep = 21;
                 }
             }
             break;
         case 8:
-            if (mUnk_bd80 == -1) {
+            if (mAnswer == PROMPT_ANSWER_NONE) {
                 if (HasReadyPeer() == 0) {
                     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffff1fff) | 0x4000;
                     G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 0x1f, 0);
-                    func_0208e938(&mUnk_b540, 0, 6, 6, 2, 10, 5);
-                    mUnk_bd68 = 1;
-                    mUnk_bd6e = 18;
+                    func_0208e938(&mPromptButtons, 0, 6, 6, 2, 10, 5);
+                    mMainScrollState = SCROLL_STATE_OUT;
+                    mStep = 18;
                 } else {
-                    func_ov013_020fac8c();
+                    UpdatePrompt();
                 }
-            } else if (func_0208e8e8(&mUnk_b540) == 0) {
+            } else if (func_0208e8e8(&mPromptButtons) == 0) {
                 reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffff1fff) | 0x4000;
                 G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 0x1f, 0);
-                if (mUnk_bd80 == 0) {
-                    mUnk_bd6e = 9;
-                    mUnk_bd68 = 1;
-                    mUnk_bd69 = 1;
+                if (mAnswer == PROMPT_ANSWER_YES) {
+                    mStep = 9;
+                    mMainScrollState = SCROLL_STATE_OUT;
+                    mSubScrollState = SCROLL_STATE_OUT;
                 } else {
-                    mUnk_bd6e = 10;
+                    mStep = 10;
                 }
             }
             break;
         case 9:
-            r = 0x50 - mUnk_bd64;
-            if (r < 0) {
-                r += 0x200;
+            windowTop = 0x50 - mMainScrollY;
+            if (windowTop < 0) {
+                windowTop += 0x200;
             }
-            if (r > 192) {
-                r = 192;
+            if (windowTop > 192) {
+                windowTop = 192;
             }
             reg_G2_WIN1H = 0x10f0;
-            reg_G2_WIN1V = ((r << 8) & 0xff00) | 0xc0;
-            if (mUnk_bd68 == 0 && mUnk_bd69 == 0) {
+            reg_G2_WIN1V = ((windowTop << 8) & 0xff00) | 0xc0;
+            if (mMainScrollState == 0 && mSubScrollState == 0) {
                 reg_GX_DISPCNT = reg_GX_DISPCNT & 0xffff1fff;
-                func_ov013_02101a98();
-                func_ov013_020fafb4(15);
+                ReleaseConfirmButton();
+                SetState(COMMU_STATE_PEER_SEND);
             }
             break;
         case 10:
-            if (mUnk_b600->mPressTimer == 0 && func_0208e8e8(&mUnk_b540) == 0) {
-                if (mUnk_bc64 != 0) {
+            if (mBackButton->mPressTimer == 0 && func_0208e8e8(&mPromptButtons) == 0) {
+                if (mWirelessRunning != 0) {
                     RequestWirelessEnd();
                 }
-                mUnk_bd68 = 1;
-                mUnk_bd69 = 1;
-                mUnk_bd6e = 11;
+                mMainScrollState = SCROLL_STATE_OUT;
+                mSubScrollState = SCROLL_STATE_OUT;
+                mStep = 11;
             }
             break;
         case 11:
         case 21:
-            r = 0x50 - mUnk_bd64;
-            if (r < 0) {
-                r += 0x200;
+            windowTop = 0x50 - mMainScrollY;
+            if (windowTop < 0) {
+                windowTop += 0x200;
             }
-            if (r > 192) {
-                r = 192;
+            if (windowTop > 192) {
+                windowTop = 192;
             }
             reg_G2_WIN1H = 0x10f0;
-            reg_G2_WIN1V = ((r << 8) & 0xff00) | 0xc0;
-            if (mUnk_bd68 == 0 && mUnk_bd69 == 0) {
+            reg_G2_WIN1V = ((windowTop << 8) & 0xff00) | 0xc0;
+            if (mMainScrollState == 0 && mSubScrollState == 0) {
                 reg_GX_DISPCNT = reg_GX_DISPCNT & 0xffff1fff;
-                func_ov013_02101a98();
-                func_ov013_020faeec();
+                ReleaseConfirmButton();
+                ReturnToTopMenu();
             }
             break;
     }
@@ -5180,224 +5197,224 @@ static inline void SetPeerSendWindow0Planes(s32 planes, BOOL useEffect) {
     reg_G2_WININ = value;
 }
 
-FactoryBase *ModeCommu::func_ov013_020fb840(s32 b, s32 c) {
-    vu16 z;
+FactoryBase *ModeCommu::UpdatePeerSendState(s32 touchX, s32 touchY) {
+    vu16 zero;
     s32 i;
-    u16 *p;
-    PlayerRecord *g;
-    GameData *q;
-    u32 n;
-    func_ov013_02101bc8();
-    func_ov013_02101b94();
-    func_ov013_02101b54();
-    switch (mUnk_bd6e) {
+    u16 *name;
+    PlayerRecord *record;
+    GameData *savedData;
+    u32 idNumber;
+    PlaceDayCountObj();
+    PlaceRnet9UpObj();
+    PlaceAntennaIcon();
+    switch (mStep) {
         case 0:
-            mUnk_bc18.func_ov013_021055fc(1);
-            func_ov013_02102ee8("mainmenu/menu_rnet5.dat", 0x80, 0);
-            mUnk_bd68 = 2;
-            func_ov013_02100398(GetKindText(gMessageTextMgr, 0x11, 0xd50042));
-            func_ov013_02102c84(4);
-            func_ov013_020ffc40(0);
-            mUnk_bd69 = 2;
-            func_ov013_02101c6c();
-            func_ov013_02101d70();
+            mEggs.SetAllStates(1);
+            LoadMainBg1("mainmenu/menu_rnet5.dat", 0x80, 0);
+            mMainScrollState = SCROLL_STATE_IN;
+            PrintGuideText(GetKindText(gMessageTextMgr, 0x11, 0xd50042));
+            LoadSubBg0And1(4);
+            PrintPeerSendText(0);
+            mSubScrollState = SCROLL_STATE_IN;
+            InitRnet9UpObj();
+            InitDayCountObj();
             reg_G2_WIN0H = 0xff;
             reg_G2_WIN0V = 0x20;
             SetPeerSendWindow0Planes(0x1f, TRUE);
             reg_G2_WINOUT = (reg_G2_WINOUT & ~0x3f) | 0x1f;
             reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffff1fff) | 0x2000;
             G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 0x10, -8);
-            mUnk_bd60 = 30;
-            mUnk_bd6e = 1;
+            mTimer = 30;
+            mStep = 1;
             break;
         case 1:
-            if (mUnk_bd68 == 0) {
-                if (--mUnk_bd60 == 0) {
+            if (mMainScrollState == 0) {
+                if (--mTimer == 0) {
                     mUnk_009c.Play(0x85);
-                    z = 0;
-                    MIi_CpuClear16(z, mUnk_bc5c, 4);
-                    n = gGameData->mRandomPlayerId;
-                    g = &gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]];
-                    p = g->mName;
-                    for (i = 0; p[i] != 0; i++) {
-                        mUnk_bc5c->mUnk_00[i] = p[i];
+                    zero = 0;
+                    MIi_CpuClear16(zero, mSendBuffer, 4);
+                    idNumber = gGameData->mRandomPlayerId;
+                    record = &gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]];
+                    name = record->mName;
+                    for (i = 0; name[i] != 0; i++) {
+                        mSendBuffer->mUnk_00[i] = name[i];
                     }
                     for (i = 0; i < 8; i++) {
-                        mUnk_bc5c->mUnk_18[7 - i] = n % 10 + 48;
-                        n = n / 10;
+                        mSendBuffer->mUnk_18[7 - i] = idNumber % 10 + 48;
+                        idNumber = idNumber / 10;
                     }
-                    StartTransferSend(mUnk_bc5c, 4, 1);
-                    mUnk_bd60 = 0xe10;
-                    mUnk_bd6e = 4;
+                    StartTransferSend(mSendBuffer, 4, 1);
+                    mTimer = 0xe10;
+                    mStep = 4;
                 }
             }
             break;
         case 4:
             if (IsTransferSendDone()) {
                 mUnk_009c.Stop(0);
-                mUnk_bc18.func_ov013_021055fc(7);
-                func_ov013_02101878(0xd50015);
+                mEggs.SetAllStates(7);
+                PrintBackButtonText(0xd50015);
                 SetStampSent(gGameData);
-                mUnk_bd6e = 12;
+                mStep = 12;
             } else {
-                if (--mUnk_bd60 == 0 || !HasReadyPeer()) {
-                    if (mUnk_bc64 != 0) {
+                if (--mTimer == 0 || !HasReadyPeer()) {
+                    if (mWirelessRunning != 0) {
                         RequestWirelessEnd();
                     }
                     mUnk_009c.Stop(0);
-                    mUnk_bd6e = 18;
-                    mUnk_bd68 = 1;
-                    mUnk_bc18.func_ov013_021055fc(8);
+                    mStep = 18;
+                    mMainScrollState = SCROLL_STATE_OUT;
+                    mEggs.SetAllStates(8);
                 }
             }
             break;
         case 12:
-            mUnk_bd98 = (GameData *) ::operator new(0x260c);
-            BuildCommonData(gGameData, mUnk_bd98);
-            i = WriteSaveFile(gSaveFileMgr, mUnk_bd98, 0x260c, 0, 1);
+            mSaveCopy = (GameData *) ::operator new(0x260c);
+            BuildCommonData(gGameData, mSaveCopy);
+            i = WriteSaveFile(gSaveFileMgr, mSaveCopy, 0x260c, 0, 1);
             switch (i) {
                 case 3:
                 case 4:
                 case 5:
-                    if (mUnk_bc64 != 0) {
+                    if (mWirelessRunning != 0) {
                         RequestWirelessEnd();
                     }
-                    func_ov013_020faf54();
+                    SetSaveErrorState();
                     break;
                 default:
-                    mUnk_bd6e = 14;
+                    mStep = 14;
                     break;
             }
             break;
         case 14:
             switch (AdvanceSaveRequests(gSaveFileMgr)) {
                 case 0:
-                    StartTransferSend(mUnk_bc5c, 4, 2);
-                    mUnk_bd6e = 15;
-                    mUnk_bd60 = 0xe10;
+                    StartTransferSend(mSendBuffer, 4, 2);
+                    mStep = 15;
+                    mTimer = 0xe10;
                     break;
                 case 3:
                 case 4:
                 case 5:
-                    if (mUnk_bc64 != 0) {
+                    if (mWirelessRunning != 0) {
                         RequestWirelessEnd();
                     }
-                    func_ov013_020faf54();
+                    SetSaveErrorState();
                     break;
             }
             break;
         case 15:
             if (IsTransferSendDone()) {
-                if (mUnk_bc64 != 0) {
+                if (mWirelessRunning != 0) {
                     RequestWirelessEnd();
                 }
-                i = WriteSaveFileTail(gSaveFileMgr, mUnk_bd98, 0);
+                i = WriteSaveFileTail(gSaveFileMgr, mSaveCopy, 0);
                 switch (i) {
                     case 3:
                     case 4:
                     case 5:
                         mUnk_009c.Stop(0);
-                        func_ov013_020faf54();
+                        SetSaveErrorState();
                         break;
                     default:
-                        if (mUnk_bd98 != 0) {
-                            ::operator delete(mUnk_bd98);
-                            mUnk_bd98 = 0;
+                        if (mSaveCopy != 0) {
+                            ::operator delete(mSaveCopy);
+                            mSaveCopy = 0;
                         }
-                        mUnk_bd60 = 30;
-                        mUnk_bd6e = 10;
+                        mTimer = 30;
+                        mStep = 10;
                         break;
                 }
             } else {
-                if (--mUnk_bd60 == 0) {
+                if (--mTimer == 0) {
                     mUnk_009c.Stop(0);
-                    if (mUnk_bc64 != 0) {
+                    if (mWirelessRunning != 0) {
                         RequestWirelessEnd();
                     }
-                    q = (GameData *) ::operator new(0x56e0);
-                    if (ReadSaveFile(gSaveFileMgr, q, 0x260c, 0) == 0) {
-                        SetCommonData(gGameData, q);
+                    savedData = (GameData *) ::operator new(0x56e0);
+                    if (ReadSaveFile(gSaveFileMgr, savedData, 0x260c, 0) == 0) {
+                        SetCommonData(gGameData, savedData);
                     }
-                    ::operator delete(q);
-                    mUnk_bd6e = 18;
-                    mUnk_bd68 = 1;
+                    ::operator delete(savedData);
+                    mStep = 18;
+                    mMainScrollState = SCROLL_STATE_OUT;
                 }
             }
             break;
         case 18:
-            if (mUnk_bd68 == 0) {
-                func_ov013_02101a1c();
-                func_ov013_02102ee8("mainmenu/menu_rnet6.dat", 0x80, 0);
-                mUnk_bd68 = 2;
-                mUnk_bd60 = 30;
-                mUnk_bd6e = 19;
+            if (mMainScrollState == 0) {
+                ReleaseDayCountObj();
+                LoadMainBg1("mainmenu/menu_rnet6.dat", 0x80, 0);
+                mMainScrollState = SCROLL_STATE_IN;
+                mTimer = 30;
+                mStep = 19;
             }
             break;
         case 19:
-            func_ov013_02100858(GetKindText(gMessageTextMgr, 0x11, 0xd50049));
-            func_ov013_02100398(data_ov013_02107060);
-            mUnk_bd6e = 20;
+            PrintStatusText(GetKindText(gMessageTextMgr, 0x11, 0xd50049));
+            PrintGuideText(gBlankText);
+            mStep = 20;
             break;
         case 20:
-            if (mUnk_bd68 == 0) {
-                if (mUnk_bd60 != 0) {
-                    if (--mUnk_bd60 == 0) {
+            if (mMainScrollState == 0) {
+                if (mTimer != 0) {
+                    if (--mTimer == 0) {
                         reg_GX_DISPCNT = reg_GX_DISPCNT & 0xffff1fff;
                         G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 0x10, 0);
                     }
                 } else {
-                    if (func_ov013_020ff9e4(b, c)) {
+                    if (IsBackPressed(touchX, touchY)) {
                         mUnk_008c.Play(0x20);
-                        func_0208df44(mUnk_b600, 0, 2, 1, 0, 0);
-                        mUnk_bd68 = 1;
-                        mUnk_bd69 = 1;
-                        mUnk_bd6e = 11;
+                        func_0208df44(mBackButton, 0, 2, 1, 0, 0);
+                        mMainScrollState = SCROLL_STATE_OUT;
+                        mSubScrollState = SCROLL_STATE_OUT;
+                        mStep = 11;
                     } else if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
                         mUnk_008c.Play(0x20);
-                        mUnk_bd68 = 1;
-                        mUnk_bd69 = 1;
-                        mUnk_bd6e = 11;
+                        mMainScrollState = SCROLL_STATE_OUT;
+                        mSubScrollState = SCROLL_STATE_OUT;
+                        mStep = 11;
                     }
                 }
             }
             break;
         case 10:
-            if (mUnk_bd68 == 0) {
-                if (mUnk_bd60 != 0) {
-                    if (mUnk_bd60 == 30) {
-                        func_ov013_02100398(GetKindText(gMessageTextMgr, 0x11, 0xd50043));
+            if (mMainScrollState == 0) {
+                if (mTimer != 0) {
+                    if (mTimer == 30) {
+                        PrintGuideText(GetKindText(gMessageTextMgr, 0x11, 0xd50043));
                     }
-                    if (--mUnk_bd60 != 0) {
+                    if (--mTimer != 0) {
                         reg_GX_DISPCNT = reg_GX_DISPCNT & 0xffff1fff;
                         G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 0x10, 0);
                     }
                 } else {
-                    if (func_ov013_020ff9e4(b, c)) {
+                    if (IsBackPressed(touchX, touchY)) {
                         mUnk_008c.Play(0x20);
-                        func_0208df44(mUnk_b600, 0, 2, 1, 0, 0);
+                        func_0208df44(mBackButton, 0, 2, 1, 0, 0);
                         StartMainFadeToBlack(this, 60);
                         StartSubFadeToBlack(this, 60);
                         StopCurrentSoundSeq(60);
-                        mUnk_bd6e = 21;
+                        mStep = 21;
                     } else if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
                         mUnk_008c.Play(0x20);
                         StartMainFadeToBlack(this, 60);
                         StartSubFadeToBlack(this, 60);
                         StopCurrentSoundSeq(60);
-                        mUnk_bd6e = 21;
+                        mStep = 21;
                     }
                 }
             }
             break;
         case 11:
-            if (mUnk_b600->mPressTimer == 0 && mUnk_bd68 == 0 && mUnk_bd69 == 0) {
-                func_ov013_02101a1c();
-                func_ov013_021019e4();
-                func_ov013_020faeec();
+            if (mBackButton->mPressTimer == 0 && mMainScrollState == 0 && mSubScrollState == 0) {
+                ReleaseDayCountObj();
+                ReleaseRnet9UpObj();
+                ReturnToTopMenu();
             }
             break;
         case 21:
-            if (mUnk_b600->mPressTimer == 0) {
+            if (mBackButton->mPressTimer == 0) {
                 if (IsMainScreenFadeDone(this)) {
                     if (IsSubScreenFadeDone(this)) {
                         return gFactoryModeTitle;
@@ -5409,109 +5426,109 @@ FactoryBase *ModeCommu::func_ov013_020fb840(s32 b, s32 c) {
     return 0;
 }
 
-FactoryBase *ModeCommu::func_ov013_020fb490(s32 b, s32 c) {
-    BOOL e = FALSE;
+FactoryBase *ModeCommu::UpdatePasswordEntryState(s32 touchX, s32 touchY) {
+    BOOL done = FALSE;
     vu16 z;
     vu16 y;
-    if (mUnk_bc34 != 0) {
-        e = mUnk_bc34->func_ov013_02104b70(mUnk_bc38, mUnk_bd64, mUnk_bd66);
+    if (mPasswordKeys != 0) {
+        done = mPasswordKeys->Update(mPassword, mMainScrollY, mSubScrollX);
     }
-    switch (mUnk_bd6e) {
+    switch (mStep) {
         case 0:
             reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
             reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 2;
             G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 1, 0x3f, 16, 16);
-            func_ov013_02102ee8("mainmenu/password.dat", 128, 0);
-            mUnk_bd68 = 2;
+            LoadMainBg1("mainmenu/password.dat", 128, 0);
+            mMainScrollState = SCROLL_STATE_IN;
             reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1f00;
-            func_ov013_02102c84(5);
-            mUnk_bd69 = 2;
-            mUnk_bd60 = 30;
-            mUnk_bd6e = 1;
-            mUnk_bc34 = new UnkStruct_021048b0(12);
-            mUnk_bc38 = (u16 *) AllocBlock(26);
+            LoadSubBg0And1(5);
+            mSubScrollState = SCROLL_STATE_IN;
+            mTimer = 30;
+            mStep = 1;
+            mPasswordKeys = new UnkStruct_021048b0(12);
+            mPassword = (u16 *) AllocBlock(26);
             z = 0;
-            MIi_CpuClear16(z, mUnk_bc38, 26);
-            func_ov013_02100b00(mUnk_bc38);
+            MIi_CpuClear16(z, mPassword, 26);
+            PrintPasswordText(mPassword);
             break;
         case 1:
-            func_ov013_02100398(GetKindText(gMessageTextMgr, 17, 0x00d5004f));
-            func_ov013_020ffaec();
-            mUnk_bd6e = 2;
+            PrintGuideText(GetKindText(gMessageTextMgr, 17, 0x00d5004f));
+            PrintPasswordTitle();
+            mStep = 2;
             break;
         case 2:
-            if (mUnk_bd68 == 0) {
-                if (--mUnk_bd60 == 0) {
-                    mUnk_bd6e = 4;
-                    mUnk_bc34->mUnk_2a = 1;
+            if (mMainScrollState == 0) {
+                if (--mTimer == 0) {
+                    mStep = 4;
+                    mPasswordKeys->mEnabled = 1;
                 }
             }
             break;
         case 4:
-            if (func_ov013_020ff9e4(b, c)) {
-                mUnk_bc34->mUnk_2a = 0;
-                func_0208df44(mUnk_b600, 0, 2, 1, 0, 0);
-                mUnk_bd68 = 1;
-                mUnk_bd69 = 1;
-                mUnk_bd6e = 11;
+            if (IsBackPressed(touchX, touchY)) {
+                mPasswordKeys->mEnabled = 0;
+                func_0208df44(mBackButton, 0, 2, 1, 0, 0);
+                mMainScrollState = SCROLL_STATE_OUT;
+                mSubScrollState = SCROLL_STATE_OUT;
+                mStep = 11;
                 mUnk_008c.Play(0x20);
             } else {
-                if (e != 0) {
-                    mUnk_bc34->mUnk_2a = 0;
-                    if (DoesTextMatchDigest(mUnk_bc38, 12)) {
-                        func_ov013_02100398(GetKindText(gMessageTextMgr, 17, 0x00d50050));
-                        mUnk_bd6e = 6;
-                        mUnk_bd60 = 10;
+                if (done != 0) {
+                    mPasswordKeys->mEnabled = 0;
+                    if (DoesTextMatchDigest(mPassword, 12)) {
+                        PrintGuideText(GetKindText(gMessageTextMgr, 17, 0x00d50050));
+                        mStep = 6;
+                        mTimer = 10;
                     } else {
-                        func_ov013_02100398(GetKindText(gMessageTextMgr, 17, 0x00d50052));
-                        mUnk_bd6e = 5;
+                        PrintGuideText(GetKindText(gMessageTextMgr, 17, 0x00d50052));
+                        mStep = 5;
                     }
                 }
-                if (mUnk_bc34->mUnk_2b != 0) {
-                    func_ov013_02100b00(mUnk_bc38);
+                if (mPasswordKeys->mTextChanged != 0) {
+                    PrintPasswordText(mPassword);
                 }
             }
             break;
         case 5:
-            if (func_ov013_020ff9e4(b, c)) {
-                mUnk_bc34->mUnk_2a = 0;
-                func_0208df44(mUnk_b600, 0, 2, 1, 0, 0);
-                mUnk_bd68 = 1;
-                mUnk_bd69 = 1;
-                mUnk_bd6e = 11;
+            if (IsBackPressed(touchX, touchY)) {
+                mPasswordKeys->mEnabled = 0;
+                func_0208df44(mBackButton, 0, 2, 1, 0, 0);
+                mMainScrollState = SCROLL_STATE_OUT;
+                mSubScrollState = SCROLL_STATE_OUT;
+                mStep = 11;
                 mUnk_008c.Play(0x20);
             } else if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
                 y = 0;
-                MIi_CpuClear16(y, mUnk_bc38, 26);
-                mUnk_bc34->func_ov013_02104df8();
-                mUnk_bc34->mUnk_2a = 1;
-                func_ov013_02100b00(mUnk_bc38);
-                func_ov013_02100398(GetKindText(gMessageTextMgr, 17, 0x00d5004f));
-                mUnk_bd6e = 4;
+                MIi_CpuClear16(y, mPassword, 26);
+                mPasswordKeys->Reset();
+                mPasswordKeys->mEnabled = 1;
+                PrintPasswordText(mPassword);
+                PrintGuideText(GetKindText(gMessageTextMgr, 17, 0x00d5004f));
+                mStep = 4;
             }
             break;
         case 6:
-            if (--mUnk_bd60 == 0) {
-                mUnk_bd68 = 1;
-                mUnk_bd6e = 9;
+            if (--mTimer == 0) {
+                mMainScrollState = SCROLL_STATE_OUT;
+                mStep = 9;
             }
             break;
         case 9:
-            if (mUnk_bd68 == 0 && mUnk_bd69 == 0) {
+            if (mMainScrollState == 0 && mSubScrollState == 0) {
                 reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 2;
                 reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 1;
-                func_ov013_020fafb4(17);
+                SetState(COMMU_STATE_PASSWORD_ACCEPT);
             }
             break;
         case 11:
-            if (mUnk_b600->mPressTimer == 0 && mUnk_bd69 == 0) {
-                delete mUnk_bc34;
-                mUnk_bc34 = 0;
-                FreeBlock(mUnk_bc38);
-                mUnk_b678.func_ov013_02106840(1);
+            if (mBackButton->mPressTimer == 0 && mSubScrollState == 0) {
+                delete mPasswordKeys;
+                mPasswordKeys = 0;
+                FreeBlock(mPassword);
+                mCommuChars.SetAllStates(CHAR_STATE_ENTER);
                 reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 2;
                 reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 1;
-                func_ov013_020fafb4(0);
+                SetState(COMMU_STATE_TOP_MENU);
             }
             break;
     }
@@ -5526,11 +5543,11 @@ static inline void SetPasswordAcceptWindow0Planes(s32 planes, BOOL useEffect) {
     reg_G2_WININ = value;
 }
 
-FactoryBase *ModeCommu::func_ov013_020fb2ac(s32 b, s32 c) {
-    if (mUnk_bc34 != 0) {
-        mUnk_bc34->func_ov013_02104b70(mUnk_bc38, mUnk_bd64, mUnk_bd66);
+FactoryBase *ModeCommu::UpdatePasswordAcceptState(s32 b, s32 c) {
+    if (mPasswordKeys != 0) {
+        mPasswordKeys->Update(mPassword, mMainScrollY, mSubScrollX);
     }
-    switch (mUnk_bd6e) {
+    switch (mStep) {
         case 0:
             reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1f00;
             G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0, 16, 16);
@@ -5540,122 +5557,122 @@ FactoryBase *ModeCommu::func_ov013_020fb2ac(s32 b, s32 c) {
             reg_G2_WINOUT = (reg_G2_WINOUT & ~0x3f) | 0x1f;
             reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffff1fff) | 0x2000;
             G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 0x10, -8);
-            mUnk_b688.func_ov013_02105e08(0);
-            mUnk_b678.func_ov013_02106840(7);
-            mUnk_bd60 = 30;
-            mUnk_bd6e = 1;
+            mMachines.Lower(0);
+            mCommuChars.SetAllStates(CHAR_STATE_BIRIBIRI);
+            mTimer = 30;
+            mStep = 1;
             break;
         case 1:
-            if (mUnk_b678.mUnk_04[0]->mUnk_2e9 == 0 && mUnk_b678.mUnk_04[1]->mUnk_2e9 == 0) {
-                if (--mUnk_bd60 == 0) {
-                    mUnk_b688.func_ov013_02105de4(1);
-                    func_ov013_02100398(GetKindText(gMessageTextMgr, 17, 0x00d50009));
+            if (mCommuChars.mCommuChars[0]->mUnk_2e9 == 0 && mCommuChars.mCommuChars[1]->mUnk_2e9 == 0) {
+                if (--mTimer == 0) {
+                    mMachines.SetMachineDesc(1);
+                    PrintGuideText(GetKindText(gMessageTextMgr, 17, 0x00d50009));
                     mUnk_009c.Play(0x87);
-                    mUnk_bd60 = 0;
-                    mUnk_bd6e = 4;
+                    mTimer = 0;
+                    mStep = 4;
                 }
             }
             break;
         case 4:
-            if (++mUnk_bd60 >= 15) {
-                if (++mUnk_bd70 == 8) {
-                    mUnk_bd6e = 9;
+            if (++mTimer >= 15) {
+                if (++mGaugeLevel == 8) {
+                    mStep = 9;
                 } else {
-                    mUnk_bd60 = 0;
-                    mUnk_b688.mUnk_00.func_ov013_02105d88(0, mUnk_bd70);
+                    mTimer = 0;
+                    mMachines.mHyouji.SetDescAndLevel(0, mGaugeLevel);
                 }
             }
             break;
         case 9:
-            if (mUnk_bd68 == 0 && mUnk_bd69 == 0) {
-                func_ov013_020fafb4(18);
+            if (mMainScrollState == 0 && mSubScrollState == 0) {
+                SetState(COMMU_STATE_PASSWORD_SAVE);
             }
             break;
     }
     return 0;
 }
 
-FactoryBase *ModeCommu::func_ov013_020faff0(s32 b, s32 c) {
+FactoryBase *ModeCommu::UpdatePasswordSaveState(s32 b, s32 c) {
     s32 s;
-    if (mUnk_bc34 != 0) {
-        mUnk_bc34->func_ov013_02104b70(mUnk_bc38, mUnk_bd64, mUnk_bd66);
+    if (mPasswordKeys != 0) {
+        mPasswordKeys->Update(mPassword, mMainScrollY, mSubScrollX);
     }
-    switch (mUnk_bd6e) {
+    switch (mStep) {
         case 0:
             mUnk_009c.Stop(0);
             mUnk_008c.Play(0x88);
-            mUnk_b678.func_ov013_02106840(8);
-            mUnk_b688.func_ov013_02105de4(0);
-            mUnk_b688.mUnk_00.func_ov013_02105d88(1, 0);
-            func_ov013_02100398(GetKindText(gMessageTextMgr, 17, 0x00d5000b));
+            mCommuChars.SetAllStates(CHAR_STATE_YATTA);
+            mMachines.SetMachineDesc(0);
+            mMachines.mHyouji.SetDescAndLevel(1, 0);
+            PrintGuideText(GetKindText(gMessageTextMgr, 17, 0x00d5000b));
             SetStampStateByPassword(gGameData);
-            mUnk_bd60 = 120;
-            mUnk_bd6e = 12;
+            mTimer = 120;
+            mStep = 12;
             break;
         case 12:
-            if (mUnk_bd60 != 0) {
-                mUnk_bd60--;
+            if (mTimer != 0) {
+                mTimer--;
             } else {
                 gMessageWindowMgr->mUploadNonBlankOnly = 0x20;
-                mUnk_627c = SetupMessageWindow(7);
-                SetupMessageWindowBg(mUnk_627c, 2);
-                StartMessageTextById(mUnk_627c, 0x012e0016);
-                mUnk_bd6e = 13;
-                mUnk_bd9c = 0;
-                mUnk_bda0 = 0;
+                mMessageWindow = SetupMessageWindow(7);
+                SetupMessageWindowBg(mMessageWindow, 2);
+                StartMessageTextById(mMessageWindow, 0x012e0016);
+                mStep = 13;
+                mSaveEntryIndex = 0;
+                mSaveRunning = 0;
             }
             break;
         case 13:
-            if (mUnk_bda0 != 0) {
+            if (mSaveRunning != 0) {
                 s = AdvanceSaveRequests(gSaveFileMgr);
                 if (s == 0) {
-                    mUnk_bda0 = 0;
+                    mSaveRunning = 0;
                 }
             }
-            if (mUnk_bda0 == 0) {
-                mUnk_bd98 = (GameData *) ::operator new(0x260c);
-                BuildCommonData(gGameData, mUnk_bd98);
-                s = WriteSaveFile(gSaveFileMgr, mUnk_bd98, 0x260c, 0, 0);
-                mUnk_bd6e = 14;
+            if (mSaveRunning == 0) {
+                mSaveCopy = (GameData *) ::operator new(0x260c);
+                BuildCommonData(gGameData, mSaveCopy);
+                s = WriteSaveFile(gSaveFileMgr, mSaveCopy, 0x260c, 0, 0);
+                mStep = 14;
             }
             switch (s) {
                 case 3:
                 case 4:
                 case 5:
-                    func_ov013_020faf54();
+                    SetSaveErrorState();
                     break;
             }
             break;
         case 14:
             switch (AdvanceSaveRequests(gSaveFileMgr)) {
                 case 0:
-                    mUnk_627c->mWindowFlags |= MESSAGE_WINDOW_CLOSE;
-                    if (IsMessageWindowAdded(gMessageWindowMgr, mUnk_627c)) {
-                        delete mUnk_627c;
+                    mMessageWindow->mWindowFlags |= MESSAGE_WINDOW_CLOSE;
+                    if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow)) {
+                        delete mMessageWindow;
                     }
-                    if (mUnk_bd98 != 0) {
-                        ::operator delete(mUnk_bd98);
-                        mUnk_bd98 = 0;
+                    if (mSaveCopy != 0) {
+                        ::operator delete(mSaveCopy);
+                        mSaveCopy = 0;
                     }
-                    func_ov013_02102ee8(data_ov013_021072a8, 0, 7);
-                    gMessageTextMgr->mText1 = data_ov013_021074dc;
-                    func_ov013_021009ac(GetKindText(gMessageTextMgr, 17, 0x00d5000d));
-                    func_ov013_020fade4(0, 24, 49, 232, 134);
-                    mUnk_bd6e = 10;
+                    LoadMainBg1(gMenuRnet1DatName, 0, 7);
+                    gMessageTextMgr->mText1 = gRecoverEggText;
+                    PrintMessageText(GetKindText(gMessageTextMgr, 17, 0x00d5000d));
+                    ShowTextWindow(0, 24, 49, 232, 134);
+                    mStep = 10;
                     break;
                 case 3:
                 case 4:
                 case 5:
-                    func_ov013_020faf54();
+                    SetSaveErrorState();
                     break;
             }
             break;
         case 10:
             gMessageWindowMgr->mUploadNonBlankOnly = 0x20;
-            mUnk_627c = SetupMessageWindow(7);
-            SetupMessageWindowBg(mUnk_627c, 2);
-            StartMessageTextById(mUnk_627c, 0x012e001e);
-            mUnk_bd6e = 21;
+            mMessageWindow = SetupMessageWindow(7);
+            SetupMessageWindowBg(mMessageWindow, 2);
+            StartMessageTextById(mMessageWindow, 0x012e001e);
+            mStep = 21;
             break;
         case 21:
             break;
@@ -5664,49 +5681,49 @@ FactoryBase *ModeCommu::func_ov013_020faff0(s32 b, s32 c) {
     return 0;
 }
 
-void ModeCommu::func_ov013_020fafb4(u8 a) {
-    mUnk_bd6d = mUnk_bd6c;
-    mUnk_bd6c = a;
-    mUnk_bd6e = 0;
-    mUnk_bd5c = -1;
-    mUnk_bd60 = 0;
-    mUnk_bd62 = 0;
+void ModeCommu::SetState(u8 state) {
+    mPrevState = mUnk_bd6c;
+    mUnk_bd6c = state;
+    mStep = 0;
+    mEntryIndex = -1;
+    mTimer = 0;
+    mWeakLinkTimer = 0;
 }
 
-void ModeCommu::func_ov013_020faf98(u8 a) {
-    func_ov013_020fafb4(9);
-    mUnk_bd74 = a;
+void ModeCommu::SetErrorState(u8 errorIndex) {
+    SetState(COMMU_STATE_ERROR);
+    mErrorIndex = errorIndex;
 }
 
-void ModeCommu::func_ov013_020faf54() {
-    if (mUnk_bd98 != 0) {
-        ::operator delete(mUnk_bd98);
-        mUnk_bd98 = 0;
+void ModeCommu::SetSaveErrorState() {
+    if (mSaveCopy != 0) {
+        ::operator delete(mSaveCopy);
+        mSaveCopy = 0;
     }
     StartMainFadeToBlack(this, 60);
     StartSubFadeToBlack(this, 60);
     StopCurrentSoundSeq(60);
-    func_ov013_020fafb4(10);
+    SetState(COMMU_STATE_SAVE_ERROR);
 }
 
-void ModeCommu::func_ov013_020faeec() {
+void ModeCommu::ReturnToTopMenu() {
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1d00;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 2;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 1;
-    func_ov013_020fafb4(0);
-    func_ov013_020fa420(0x001d101a, 20);
-    mUnk_b678.func_ov013_02106840(1);
+    SetState(COMMU_STATE_TOP_MENU);
+    RequestSeq(0x001d101a, 20);
+    mCommuChars.SetAllStates(CHAR_STATE_ENTER);
 }
 
-void ModeCommu::func_ov013_020faeac() {
+void ModeCommu::HideTextWindow() {
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffff1fff);
     G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 31, 0);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1d00;
 }
 
-void ModeCommu::func_ov013_020fade4(s32 a, s32 b, s32 c, s32 d, s32 e) {
-    reg_G2_WIN0H = ((b << 8) & 0xff00) | (d & 0xff);
-    reg_G2_WIN0V = ((c << 8) & 0xff00) | (e & 0xff);
+void ModeCommu::ShowTextWindow(s32 showButtons, s32 left, s32 top, s32 right, s32 bottom) {
+    reg_G2_WIN0H = ((left << 8) & 0xff00) | (right & 0xff);
+    reg_G2_WIN0V = ((top << 8) & 0xff00) | (bottom & 0xff);
     reg_G2_WININ = (reg_G2_WININ & ~0x3f) | 0x12;
     u32 t = (reg_G2_WINOUT & ~0x3f) | 0x1d;
     t |= 0x20;
@@ -5714,27 +5731,27 @@ void ModeCommu::func_ov013_020fade4(s32 a, s32 b, s32 c, s32 d, s32 e) {
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffff1fff) | 0x2000;
     G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 31, -8);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1f00;
-    if (a != 0) {
-        func_0208ee58(&mUnk_b540, 26, 128, 104, 30, 0);
-        mUnk_bd80 = -1;
+    if (showButtons != 0) {
+        func_0208ee58(&mPromptButtons, 26, 128, 104, 30, 0);
+        mAnswer = PROMPT_ANSWER_NONE;
     }
 }
 
-BOOL ModeCommu::func_ov013_020fac8c() {
+BOOL ModeCommu::UpdatePrompt() {
     s32 r;
-    if (func_0208e8bc(&mUnk_b540) && (mUnk_bd80 == -1)) {
+    if (func_0208e8bc(&mPromptButtons) && (mAnswer == PROMPT_ANSWER_NONE)) {
         r = -1;
         if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
-            r = func_0208ea70(&mUnk_b540, gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
-        } else if (gMenuKeysEnabled == 1 && mUnk_b540.mUnk_6c == 0) {
+            r = func_0208ea70(&mPromptButtons, gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
+        } else if (gMenuKeysEnabled == 1 && mPromptButtons.mUnk_6c == 0) {
             if (GetPressedKeys(&gInputMgr->mInput) & 1) {
-                if (func_0208eac8(&mUnk_b540, 14) != -1) {
+                if (func_0208eac8(&mPromptButtons, 14) != -1) {
                     r = 14;
                 } else {
                     r = 35;
                 }
             } else if (GetPressedKeys(&gInputMgr->mInput) & 2) {
-                if (func_0208eac8(&mUnk_b540, 15) != -1) {
+                if (func_0208eac8(&mPromptButtons, 15) != -1) {
                     r = 15;
                 } else {
                     r = 36;
@@ -5745,182 +5762,184 @@ BOOL ModeCommu::func_ov013_020fac8c() {
             case 14:
             case 35:
                 mUnk_008c.Play(33);
-                func_0208e938(&mUnk_b540, (u8) r, 6, 6, 2, 10, 5);
-                mUnk_bd80 = 0;
+                func_0208e938(&mPromptButtons, (u8) r, 6, 6, 2, 10, 5);
+                mAnswer = PROMPT_ANSWER_YES;
                 return TRUE;
             case 15:
             case 36:
                 mUnk_008c.Play(32);
-                func_0208e938(&mUnk_b540, (u8) r, 6, 6, 2, 10, 5);
-                mUnk_bd80 = 1;
+                func_0208e938(&mPromptButtons, (u8) r, 6, 6, 2, 10, 5);
+                mAnswer = PROMPT_ANSWER_NO;
                 return TRUE;
         }
     }
     return FALSE;
 }
 
-void ModeCommu::func_ov013_020fabac(u32 b, u16 **c) {
+void ModeCommu::SetupList(u32 count, u16 **names) {
     s32 i;
-    s32 n = 4;
+    s32 shown = 4;
     s32 z;
     s32 y;
-    func_ov013_0210214c();
-    if (b < 5) {
-        n = b;
-        func_0208dc04(&mUnk_b648, 0, 0);
-        mUnk_b648.func_v1(1);
+    InitListButtons();
+    if (count < 5) {
+        shown = count;
+        func_0208dc04(&mScrollBar, 0, 0);
+        mScrollBar.func_v1(1);
     } else {
-        func_0208dc04(&mUnk_b648, b - 4, 0);
+        func_0208dc04(&mScrollBar, count - 4, 0);
     }
     z = 0;
     y = 0;
-    for (i = 0; i < n; i++) {
-        func_ov013_0210153c(i, c[i]);
-        func_0208e140(mUnk_b5e4[i], 116, (s16) (i * 28 - 68));
-        func_0208e468(mUnk_b5e4[i], 116, i * 28 + 44, z, 8);
-        func_0208e020(mUnk_b5e4[i], y);
+    for (i = 0; i < shown; i++) {
+        PrintListButtonText(i, names[i]);
+        func_0208e140(mListButtons[i], 116, (s16) (i * 28 - 68));
+        func_0208e468(mListButtons[i], 116, i * 28 + 44, z, 8);
+        func_0208e020(mListButtons[i], y);
     }
     for (; i < 5; i++) {
-        func_0208e140(mUnk_b5e4[i], 116, -68);
-        func_0208e020(mUnk_b5e4[i], 0);
+        func_0208e140(mListButtons[i], 116, -68);
+        func_0208e020(mListButtons[i], 0);
     }
-    mUnk_bd7c = 0;
-    mUnk_bd7d = 0;
+    mScroll = 0;
+    mListMoving = 0;
 }
 
-void ModeCommu::func_ov013_020fa848(s32 b, s32 c, u16 **d) {
-    s32 e = 1;
+void ModeCommu::UpdateList(s32 touchX, s32 touchY, u16 **names) {
+    s32 pos = 1;
     s32 i;
-    s32 f;
+    s32 oldScroll;
     s32 g;
-    s32 h;
+    s32 edgeRow;
     s32 z;
     s32 y;
-    func_0208dc20(&mUnk_b648, b, c);
-    if (mUnk_bd7d == 1) {
+    func_0208dc20(&mScrollBar, touchX, touchY);
+    if (mListMoving == 1) {
         for (i = 0; i < 5; i++) {
-            if (mUnk_b5e4[i]->mUnk_7c != 0 || mUnk_b5e4[i]->mUnk_7b != 0) {
-                e = 0;
+            if (mListButtons[i]->mUnk_7c != 0 || mListButtons[i]->mUnk_7b != 0) {
+                pos = 0;
             }
         }
-        if (e == 1) {
-            mUnk_bd7d = 0;
+        if (pos == 1) {
+            mListMoving = 0;
         }
     }
-    if (mUnk_bd7d != 0) {
+    if (mListMoving != 0) {
         return;
     }
-    e = (u8) mUnk_b648.mUnk_15;
-    f = mUnk_bd7c;
-    if (e != f) {
-        h = (f + 4) % 5;
-        if (f < (u32) e) {
-            if (e - f > 1) {
-                mUnk_bd7c = e - 1;
+    pos = (u8) mScrollBar.mUnk_15;
+    oldScroll = mScroll;
+    if (pos != oldScroll) {
+        edgeRow = (oldScroll + 4) % 5;
+        if (oldScroll < (u32) pos) {
+            if (pos - oldScroll > 1) {
+                mScroll = pos - 1;
                 z = 0;
                 y = 0;
                 for (i = 0; i < 5; i++) {
-                    func_ov013_0210153c((mUnk_bd7c + i) % 5, d[mUnk_bd7c + i]);
-                    func_0208e020(mUnk_b5e4[(mUnk_bd7c + i) % 5], z);
-                    g = GetObjX(mUnk_b5e4[0]);
-                    func_0208e140(mUnk_b5e4[(mUnk_bd7c + i) % 5], g, i * 28 + 44);
-                    g = GetObjX(mUnk_b5e4[i]);
-                    func_0208e468(mUnk_b5e4[(mUnk_bd7c + i) % 5], g, (i - 1) * 28 + 44, y, 8);
+                    PrintListButtonText((mScroll + i) % 5, names[mScroll + i]);
+                    func_0208e020(mListButtons[(mScroll + i) % 5], z);
+                    g = GetObjX(mListButtons[0]);
+                    func_0208e140(mListButtons[(mScroll + i) % 5], g, i * 28 + 44);
+                    g = GetObjX(mListButtons[i]);
+                    func_0208e468(mListButtons[(mScroll + i) % 5], g, (i - 1) * 28 + 44, y, 8);
                 }
             } else {
-                g = GetObjX(mUnk_b5e4[0]);
-                func_0208e140(mUnk_b5e4[h], (s16) g, 156);
-                func_ov013_0210153c(h, d[mUnk_bd7c + 4]);
+                g = GetObjX(mListButtons[0]);
+                func_0208e140(mListButtons[edgeRow], (s16) g, 156);
+                PrintListButtonText(edgeRow, names[mScroll + 4]);
                 z = 0;
                 y = 0;
                 for (i = 0; i < 5; i++) {
-                    g = GetObjX(mUnk_b5e4[i]);
-                    func_0208e468(mUnk_b5e4[(mUnk_bd7c + i) % 5], g, (i - 1) * 28 + 44, z, 8);
-                    func_0208e020(mUnk_b5e4[(mUnk_bd7c + i) % 5], y);
+                    g = GetObjX(mListButtons[i]);
+                    func_0208e468(mListButtons[(mScroll + i) % 5], g, (i - 1) * 28 + 44, z, 8);
+                    func_0208e020(mListButtons[(mScroll + i) % 5], y);
                 }
             }
-            mUnk_bd7c++;
+            mScroll++;
         } else {
-            if (f - e > 1) {
-                mUnk_bd7c = e;
+            if (oldScroll - pos > 1) {
+                mScroll = pos;
                 z = 0;
                 y = 0;
                 for (i = 0; i < 5; i++) {
-                    func_ov013_0210153c((mUnk_bd7c + i) % 5, d[mUnk_bd7c + i]);
-                    func_0208e020(mUnk_b5e4[(mUnk_bd7c + i) % 5], z);
-                    g = GetObjX(mUnk_b5e4[0]);
-                    func_0208e140(mUnk_b5e4[(mUnk_bd7c + i) % 5], g, (i - 1) * 28 + 44);
-                    g = GetObjX(mUnk_b5e4[i]);
-                    func_0208e468(mUnk_b5e4[(mUnk_bd7c + i) % 5], g, i * 28 + 44, y, 8);
+                    PrintListButtonText((mScroll + i) % 5, names[mScroll + i]);
+                    func_0208e020(mListButtons[(mScroll + i) % 5], z);
+                    g = GetObjX(mListButtons[0]);
+                    func_0208e140(mListButtons[(mScroll + i) % 5], g, (i - 1) * 28 + 44);
+                    g = GetObjX(mListButtons[i]);
+                    func_0208e468(mListButtons[(mScroll + i) % 5], g, i * 28 + 44, y, 8);
                 }
             } else {
-                g = GetObjX(mUnk_b5e4[0]);
-                func_0208e140(mUnk_b5e4[h], (s16) g, 16);
-                func_ov013_0210153c(h, d[mUnk_bd7c - 1]);
+                g = GetObjX(mListButtons[0]);
+                func_0208e140(mListButtons[edgeRow], (s16) g, 16);
+                PrintListButtonText(edgeRow, names[mScroll - 1]);
                 z = 0;
                 y = 0;
                 for (i = 0; i < 5; i++) {
-                    g = GetObjX(mUnk_b5e4[i]);
-                    func_0208e468(mUnk_b5e4[(mUnk_bd7c + i) % 5], g, ((i + 1) % 5) * 28 + 44, z, 8);
-                    func_0208e020(mUnk_b5e4[(mUnk_bd7c + i) % 5], y);
+                    g = GetObjX(mListButtons[i]);
+                    func_0208e468(mListButtons[(mScroll + i) % 5], g, ((i + 1) % 5) * 28 + 44, z, 8);
+                    func_0208e020(mListButtons[(mScroll + i) % 5], y);
                 }
-                mUnk_bd7c--;
+                mScroll--;
             }
         }
-        mUnk_bd7d = 1;
-        if (mUnk_b648.mUnk_18 != 0) {
+        mListMoving = 1;
+        if (mScrollBar.mUnk_18 != 0) {
             mUnk_008c.Play(0x25);
         }
     } else {
-        mUnk_bd5c = func_ov013_020ffa38(b, c);
+        mEntryIndex = GetTouchedListButton(touchX, touchY);
     }
 }
 
-void ModeCommu::func_ov013_020fa788(s32 b) {
-    if (mUnk_b62c == 0) {
-        mUnk_b62c = new SubTextureObj();
+void ModeCommu::ShowCharacterObj(s32 deliveryIndex) {
+    if (mCharacterObj == 0) {
+        mCharacterObj = new SubTextureObj();
     }
-    if (mUnk_b62c->mUnk_54 != 0) {
-        func_0208ddd4(mUnk_b62c);
+    if (mCharacterObj->mUnk_54 != 0) {
+        func_0208ddd4(mCharacterObj);
     }
-    if (b < 0 || b >= 7) {
-        SetObjParked(mUnk_b62c, 1);
+    if (deliveryIndex < 0 || deliveryIndex >= 7) {
+        SetObjParked(mCharacterObj, 1);
         return;
     }
-    func_0208dea0(mUnk_b62c,
-                  gPlayerData->mCharacterTable[gGameData->mDeliveryMissions.mEntries[b].mClientCharacterIndex].mPath,
-                  data_ov013_0210711c, 1);
-    RewindObjAnim(mUnk_b62c);
-    SetObjParked(mUnk_b62c, 0);
-    SetObjPriority(mUnk_b62c, 1);
+    func_0208dea0(
+        mCharacterObj,
+        gPlayerData->mCharacterTable[gGameData->mDeliveryMissions.mEntries[deliveryIndex].mClientCharacterIndex].mPath,
+        gCommuStandObjDescName, 1);
+    RewindObjAnim(mCharacterObj);
+    SetObjParked(mCharacterObj, 0);
+    SetObjPriority(mCharacterObj, 1);
 }
 
-void ModeCommu::func_ov013_020fa758() {
-    if (mUnk_b62c != 0) {
-        SetObjPosition(mUnk_b62c, (0xcb - mUnk_bd66) & 0x1ff, 0x4f);
+void ModeCommu::PlaceCharacterObj() {
+    if (mCharacterObj != 0) {
+        SetObjPosition(mCharacterObj, (0xcb - mSubScrollX) & 0x1ff, 0x4f);
     }
 }
 
-void ModeCommu::func_ov013_020fa704(s32 a) {
-    switch (a) {
+// stores the status of a beacon download event
+void ModeCommu::SetBeaconStatus(s32 event) {
+    switch (event) {
         case 0:
-            mUnk_bc3c = 1;
+            mBeaconStatus = BEACON_STATUS_SEARCHING;
             break;
         case 1:
-            mUnk_bc3c = 2;
+            mBeaconStatus = BEACON_STATUS_FOUND;
             break;
         case 2:
-            mUnk_bc3c = 3;
+            mBeaconStatus = BEACON_STATUS_RECEIVED;
             break;
         case 3:
-            if (mUnk_bc3c == 3) {
-                mUnk_bc3c = 4;
+            if (mBeaconStatus == BEACON_STATUS_RECEIVED) {
+                mBeaconStatus = BEACON_STATUS_DONE;
             } else {
-                mUnk_bc3c = 6;
+                mBeaconStatus = BEACON_STATUS_ENDED;
             }
             break;
         case 4:
-            mUnk_bc3c = 5;
+            mBeaconStatus = BEACON_STATUS_FAILED;
             break;
     }
 }
@@ -5931,62 +5950,63 @@ inline SubTextureObj::SubTextureObj() : Obj(0x60) {
     mUnk_4c = AllocBlock(0x6400);
 }
 
-s32 ModeCommu::func_ov013_020fa61c() {
+// today's day number counted from the stored date: 1 on that day or before it, at most 999
+s32 ModeCommu::CountDaysSinceStoredDate() {
     s32 r = 1;
-    u32 b;
-    s32 c;
-    u32 d;
-    s32 e;
-    u32 t[4];
-    s64 f;
-    s64 g;
-    GetStampDate(gGameData, &b, &c, &d, &e);
-    if (GetDate(t) == 0) {
-        f = d;
-        g = t[2];
-        if (b > t[0]) {
+    u32 year;
+    s32 month;
+    u32 day;
+    s32 weekday;
+    u32 today[4];
+    s64 days;
+    s64 todayDays;
+    GetStampDate(gGameData, &year, &month, &day, &weekday);
+    if (GetDate(today) == 0) {
+        days = day;
+        todayDays = today[2];
+        if (year > today[0]) {
             return 1;
         }
-        if (b != t[0]) {
-            u32 h = b + 3 >> 2;
-            u32 k = t[0] + 3 >> 2;
-            f += h * 366 + (b - h) * 365;
-            g += k * 366 + (t[0] - k) * 365;
+        if (year != today[0]) {
+            u32 h = year + 3 >> 2;
+            u32 k = today[0] + 3 >> 2;
+            days += h * 366 + (year - h) * 365;
+            todayDays += k * 366 + (today[0] - k) * 365;
         }
-        f += func_ov013_020fa5d0(b, 1, c);
-        g += func_ov013_020fa5d0(t[0], 1, t[1]);
-        g -= f;
-        if (g > 998) {
+        days += CountDaysInMonths(year, 1, month);
+        todayDays += CountDaysInMonths(today[0], 1, today[1]);
+        todayDays -= days;
+        if (todayDays > 998) {
             r = 999;
-        } else if (g > 0) {
-            r += g;
+        } else if (todayDays > 0) {
+            r += todayDays;
         }
     }
     return r;
 }
 
-s32 ModeCommu::func_ov013_020fa5d0(s32 a, s32 b, s32 c) {
-    s32 r = 0;
-    for (; b < c; b++) {
-        if (b == 2) {
-            if (func_ov013_020fa598(a)) {
-                r += 29;
+s32 ModeCommu::CountDaysInMonths(s32 year, s32 month, s32 endMonth) {
+    s32 days = 0;
+    for (; month < endMonth; month++) {
+        if (month == 2) {
+            if (IsLeapYear(year)) {
+                days += 29;
             } else {
-                r += 28;
+                days += 28;
             }
-        } else if (b == 4 || b == 6 || b == 9 || b == 11) {
-            r += 30;
+        } else if (month == 4 || month == 6 || month == 9 || month == 11) {
+            days += 30;
         } else {
-            r += 31;
+            days += 31;
         }
     }
-    return r;
+    return days;
 }
 
-BOOL ModeCommu::func_ov013_020fa598(s32 a) {
-    if ((a & 3) == 0) {
-        if (a % 100 == 0) {
-            if (a % 400 == 0) {
+BOOL ModeCommu::IsLeapYear(s32 year) {
+    if ((year & 3) == 0) {
+        if (year % 100 == 0) {
+            if (year % 400 == 0) {
                 return TRUE;
             }
             return FALSE;
@@ -5996,68 +6016,71 @@ BOOL ModeCommu::func_ov013_020fa598(s32 a) {
     return FALSE;
 }
 
-s32 ModeCommu::func_ov013_020fa55c(u8 *a) {
-    char b[16];
-    s32 r;
+// reads the digits from the first 0 in a string and gives the number less one
+s32 ModeCommu::ParseDeliveryIndex(u8 *text) {
+    char digits[16];
+    s32 number;
     u32 i;
-    func_020d59ac(b, func_020d579c((char *) a, 48));
-    i = r = 0;
+    func_020d59ac(digits, func_020d579c((char *) text, 48));
+    i = number = 0;
     for (; i < 10; i++) {
-        s32 c = b[i];
-        if (c < 48 || c > 57) {
+        s32 digit = digits[i];
+        if (digit < 48 || digit > 57) {
             break;
         }
-        r = r * 10 + (c - 48);
+        number = number * 10 + (digit - 48);
     }
-    return r - 1;
+    return number - 1;
 }
 
-void ModeCommu::func_ov013_020fa500(DeliveryMissionFile *a) {
-    DataFile b;
-    u8 *c = (u8 *) a + a->mDataOffset;
-    u32 d = a->mDataSize;
-    TextFile *e = (TextFile *) ((u8 *) a + a->mTextsOffset);
+void ModeCommu::CopyDeliveryText(DeliveryMissionFile *entry) {
+    DataFile data;
+    u8 *dataPtr = (u8 *) entry + entry->mDataOffset;
+    u32 dataSize = entry->mDataSize;
+    TextFile *textFile = (TextFile *) ((u8 *) entry + entry->mTextsOffset);
     s32 i;
-    u16 *h;
-    ClearDataFile(&b);
-    LoadDataFileData(&b, c, d);
-    h = GetTextFileEntry(gMessageTextMgr, e, ((DeliveryMission *) FindDataFileEntry(&b, "scenariolist"))->mTitleId);
+    u16 *text;
+    ClearDataFile(&data);
+    LoadDataFileData(&data, dataPtr, dataSize);
+    text = GetTextFileEntry(gMessageTextMgr, textFile,
+                            ((DeliveryMission *) FindDataFileEntry(&data, "scenariolist"))->mTitleId);
     for (i = 0;; i++) {
-        mUnk_bc66[i] = h[i];
-        if (mUnk_bc66[i] == 0) {
+        mDeliveryText[i] = text[i];
+        if (mDeliveryText[i] == 0) {
             break;
         }
     }
 }
 
-void ModeCommu::func_ov013_020fa440() {
-    u16 b[10];
-    u32 c;
-    u32 d;
+// builds the player's ID text and sets up wireless with it and the player's name
+void ModeCommu::SetupWireless() {
+    u16 idText[10];
+    u32 highGroup;
+    u32 lowGroup;
     s32 i;
     s32 j;
     PlayerRecord *g = &gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]];
-    u16 *p = g->mName;
-    __clear(b, 20);
-    SplitIntoFourDigitGroups(gGameData->mRandomPlayerId, &c, &d);
+    u16 *name = g->mName;
+    __clear(idText, 20);
+    SplitIntoFourDigitGroups(gGameData->mRandomPlayerId, &highGroup, &lowGroup);
     for (i = 3; i >= 0; i--) {
-        b[i] = c % 10 + 48;
-        c = c / 10;
+        idText[i] = highGroup % 10 + 48;
+        highGroup = highGroup / 10;
     }
-    b[4] = 44;
+    idText[4] = 44;
     for (j = 3; j >= 0; j--) {
-        b[j + 5] = d % 10 + 48;
-        d = d / 10;
+        idText[j + 5] = lowGroup % 10 + 48;
+        lowGroup = lowGroup / 10;
     }
-    Unk0210922c e = data_ov013_0210702c;
-    e.mUnk_04 = b;
-    e.mUnk_08 = p;
-    InitWireless(&e, (u32) mUnk_bc54);
+    Unk0210922c parameter = gWirelessGameParameter;
+    parameter.mUnk_04 = idText;
+    parameter.mUnk_08 = name;
+    InitWireless(&parameter, (u32) mWirelessWork);
 }
 
-void ModeCommu::func_ov013_020fa420(s32 a, s32 b) {
-    if (mUnk_bd84 != a) {
-        mUnk_bd88 = a;
-        mUnk_bd8c = b;
+void ModeCommu::RequestSeq(s32 seqId, s32 fadeFrames) {
+    if (mSeqId != seqId) {
+        mNextSeqId = seqId;
+        mSeqFadeFrameCount = fadeFrames;
     }
 }
