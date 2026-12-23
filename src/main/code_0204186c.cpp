@@ -18,7 +18,7 @@ void UnkStruct_020346f0::func_020418e0(int b) {
         v.z = v.z + 0x200;
         func_0203ff9c(&t, this, 201, &v, 0, &w, 0xffff);
     } else {
-        func_0206bd20((Unk020698d4 *) ((u8 *) mUnk_2f8 + 0x19b0), 201, (s32) this);
+        StopEffectByIdOwner((Unk020698d4 *) ((u8 *) mUnk_2f8 + 0x19b0), 201, (s32) this);
     }
 }
 
@@ -35,6 +35,6 @@ void UnkStruct_020346f0::func_0204186c(int b) {
         v.z = v.z + 0x200;
         func_0203ff9c(&t, this, 202, &v, 0, &w, 0xffff);
     } else {
-        func_0206bd20((Unk020698d4 *) ((u8 *) mUnk_2f8 + 0x19b0), 202, (s32) this);
+        StopEffectByIdOwner((Unk020698d4 *) ((u8 *) mUnk_2f8 + 0x19b0), 202, (s32) this);
     }
 }

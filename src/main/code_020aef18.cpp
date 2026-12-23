@@ -56,7 +56,7 @@ void func_020af5cc(Unk020af558A *a, Unk02003260A *b, u32 c) {
     j = 0;
     k = 0;
     for (; i < c; i++) {
-        f = func_0206a390(&func_0200780c(&a->mUnk_a0)->mUnk_19b0, 0x132, 0, 0, 0, 0, 0xffff, d, d, 6);
+        f = SpawnEffect(&func_0200780c(&a->mUnk_a0)->mUnk_19b0, 0x132, 0, 0, 0, 0, 0xffff, d, d, 6);
         func_0206f048(&e, f);
         g = &a->mUnk_00[i];
         g->mUnk_00 = e;

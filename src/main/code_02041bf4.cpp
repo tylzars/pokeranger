@@ -27,10 +27,10 @@ void UnkStruct_020346f0::func_02041bf4(int b) {
             func_0203ff9c(&t, this, 0x14f, &v, 0, &w, 0xffff);
         }
     } else if (IsLargeSize()) {
-        func_0206bd20(&mUnk_2f8->mUnk_19b0, 0x150, (s32) this);
+        StopEffectByIdOwner(&mUnk_2f8->mUnk_19b0, 0x150, (s32) this);
     } else if (IsSmallSize()) {
-        func_0206bd20(&mUnk_2f8->mUnk_19b0, 0x14e, (s32) this);
+        StopEffectByIdOwner(&mUnk_2f8->mUnk_19b0, 0x14e, (s32) this);
     } else {
-        func_0206bd20(&mUnk_2f8->mUnk_19b0, 0x14f, (s32) this);
+        StopEffectByIdOwner(&mUnk_2f8->mUnk_19b0, 0x14f, (s32) this);
     }
 }

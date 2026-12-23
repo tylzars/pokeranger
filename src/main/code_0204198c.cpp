@@ -18,6 +18,6 @@ void UnkStruct_020346f0::func_0204198c(int b) {
         v.z = v.z + 0x200;
         func_0203ff9c(&t, this, 338, &v, 0, &w, 0xffff);
     } else {
-        func_0206bd20((Unk020698d4 *) ((u8 *) mUnk_2f8 + 0x19b0), 338, (s32) this);
+        StopEffectByIdOwner((Unk020698d4 *) ((u8 *) mUnk_2f8 + 0x19b0), 338, (s32) this);
     }
 }

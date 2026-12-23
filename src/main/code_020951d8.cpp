@@ -59,8 +59,8 @@ void func_02095758(Unk02092d04B *a, Yakumono *b, u32 c) {
     u.x += a->mUnk_4e << 9;
     u.y += a->mUnk_50 << 9;
     if (b->UnkStruct_020e421c::mUnk_00 != 0) {
-        func_0206f048(&e, func_0206a390(&b->UnkStruct_020e421c::mUnk_00->mUnk_19b0, c, (UnkStruct_020346f0 *) b, &v, 0,
-                                        &u, 0xffff, 16, 0, 6));
+        func_0206f048(&e, SpawnEffect(&b->UnkStruct_020e421c::mUnk_00->mUnk_19b0, c, (UnkStruct_020346f0 *) b, &v, 0,
+                                      &u, 0xffff, 16, 0, 6));
         if (func_0206efd8(&e)) {
             a->mUnk_20 = a->mUnk_20 + 1;
             if (a->mUnk_20 == 3) {

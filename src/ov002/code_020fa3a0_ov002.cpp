@@ -4413,9 +4413,9 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                     if (p != 0) {
                         Vec3 v1 = *p->vfunc_130();
                         Vec3 v2 = p->vfunc_124();
-                        func_ov002_021001a4_inline18(func_0206a390(a->mUnk_1cB->func_ov002_021061c4(), 119,
-                                                                   (UnkStruct_020346f0 *) p, &v1, 0, &v2, 0xffff, 0, 0,
-                                                                   6));
+                        func_ov002_021001a4_inline18(SpawnEffect(a->mUnk_1cB->func_ov002_021061c4(), 119,
+                                                                 (UnkStruct_020346f0 *) p, &v1, 0, &v2, 0xffff, 0, 0,
+                                                                 6));
                     }
                     a->mUnk_04 = 49;
                     a->mUnk_11 = 0;
@@ -8730,7 +8730,7 @@ s32 Unk020fb90c::func_ov002_020fdeb4() {
         if (mUnk_08 == 60) {
             Vec3 t = *func_02017b34(&data_020f18ac->mUnk_60dc[mUnk_0c])->vfunc_130();
             Unk0206a318C w;
-            func_0206f048(&w, func_0206a390(&mUnk_1cC->mUnk_19b0, 0x10c, 0, &t, 0, 0, 0xffff, 0, 0, 6));
+            func_0206f048(&w, SpawnEffect(&mUnk_1cC->mUnk_19b0, 0x10c, 0, &t, 0, 0, 0xffff, 0, 0, 6));
         } else if (mUnk_08 == 90) {
             Unk020f18ac *d = data_020f18ac;
             Unk020194b0 *p = &d->mUnk_56ec[d->mUnk_56e6[mUnk_0c]];

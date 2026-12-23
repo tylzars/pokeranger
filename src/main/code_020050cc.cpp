@@ -21,7 +21,7 @@ void func_020050cc(Unk02003260A *a, int b) {
             d = *p;
             func_020b1434(&d, &c);
             func_0206f048(
-                &q, func_0206a390(&a->mUnk_2f8->mUnk_19b0, 0x7d, (UnkStruct_020346f0 *) a, &d, 0, 0, 0xffff, 0, 0, 6));
+                &q, SpawnEffect(&a->mUnk_2f8->mUnk_19b0, 0x7d, (UnkStruct_020346f0 *) a, &d, 0, 0, 0xffff, 0, 0, 6));
             a->mUnk_44c.mUnk_00 = q.mUnk_00;
             a->mUnk_44c.mUnk_04 = q.mUnk_04;
         }

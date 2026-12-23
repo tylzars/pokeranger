@@ -33,6 +33,6 @@ void UnkStruct_020346f0::func_02041f44(int b) {
             mUnk_55c = f;
         }
     } else if (func_0206efd8(&mUnk_55c) != 0) {
-        func_0206b4ac(&mUnk_2f8->mUnk_19b0, &mUnk_55c);
+        StopEffectBySerial(&mUnk_2f8->mUnk_19b0, &mUnk_55c);
     }
 }

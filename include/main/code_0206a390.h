@@ -10,5 +10,5 @@ struct Unk0206a390 {
     /* 0x1e */ u16 mFreeCount;
 };
 
-Unk0206a318B *func_0206a390(void *managerPtr, u32 effectId, UnkStruct_020346f0 *owner, Vec3 *pos, Vec3 *direction,
-                            Vec3 *offset, u16 duration, u16 targetMask, u16 strength, int endKind);
+Unk0206a318B *SpawnEffect(void *managerPtr, u32 effectId, UnkStruct_020346f0 *owner, Vec3 *pos, Vec3 *direction,
+                          Vec3 *offset, u16 duration, u16 targetMask, u16 strength, int endKind);

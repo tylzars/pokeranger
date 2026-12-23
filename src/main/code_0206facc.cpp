@@ -82,7 +82,7 @@ void UnkStruct_0206fb6c::func_0206fb6c(void *a, Vec3 *b, Vec3 *c) {
     mUnk_08 = (s32) (((s64) f * data_020df688[(e >> 4) * 2 + 1] + 0x800) >> 12);
     mUnk_10 = (s32) (((s64) f * data_020df688[(e >> 4) * 2] + 0x800) >> 12);
     mUnk_0c = 0;
-    func_0206f048(&d, func_0206a390(mUnk_20, 0x145, 0, 0, 0, 0, 0xffff, 0, 0, 6));
+    func_0206f048(&d, SpawnEffect(mUnk_20, 0x145, 0, 0, 0, 0, 0xffff, 0, 0, 6));
     mUnk_00.mUnk_00 = d.mUnk_00;
     mUnk_00.mUnk_04 = d.mUnk_04;
     if (func_0206efd8(&mUnk_00_b)) {

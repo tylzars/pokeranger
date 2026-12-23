@@ -27,7 +27,7 @@ void ClearEffectSteering(Unk020655e0B *effect) {
     effect->mUnk_324 = 0;
 }
 
-void func_0206e1d4(Unk020655e0B *effect, Vec3 *direction, s32 turns) {
+void SetEffectSteerDirection(Unk020655e0B *effect, Vec3 *direction, s32 turns) {
     effect->mUnk_339_6 = 1;
     effect->mUnk_318.x = direction->x;
     effect->mUnk_318.y = direction->y;

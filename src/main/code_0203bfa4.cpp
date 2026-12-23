@@ -515,7 +515,7 @@ int func_0203bfa4(UnkStruct_020346f0 *a) {
         a->mUnk_6f3 = 0;
         switch (a->vfunc_4()) {
             case 6:
-                func_0206bc64(&a->mUnk_2f8->mUnk_19b0, (s32) a);
+                RequestEffectFinishByOwner(&a->mUnk_2f8->mUnk_19b0, (s32) a);
                 func_0202cd68(a, 8);
                 a->mUnk_6f0 = func_02044ab4(60) + 0xe10;
                 return 0;

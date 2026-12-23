@@ -2,7 +2,8 @@
 
 #pragma thumb off
 
-void func_0206b41c(Unk020698d4 *manager, Unk0206a318C *handle, void (*callback)(Unk02024a4c *, Unk020655e0 *)) {
+void SetEffectHitCallbackBySerial(Unk020698d4 *manager, Unk0206a318C *handle,
+                                  void (*callback)(Unk02024a4c *, Unk020655e0 *)) {
     Unk020655e0B *effect;
     u32 i;
     for (effect = manager->mActiveList; effect != NULL; effect = effect->mUnk_360) {
@@ -38,7 +39,7 @@ void SetEffectViewCullBySerial(Unk020698d4 *manager, Unk0206a318C *handle, s32 c
     }
 }
 
-Unk020655e0B *func_0206b314(Unk020698d4 *manager, Unk0206a318C *handle) {
+Unk020655e0B *FindFirstEffectBySerial(Unk020698d4 *manager, Unk0206a318C *handle) {
     Unk020655e0B *effect;
     for (effect = manager->mActiveList; effect != NULL; effect = effect->mUnk_360) {
         if (handle->mUnk_04 == effect->mUnk_354) {

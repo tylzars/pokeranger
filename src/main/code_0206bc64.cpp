@@ -2,7 +2,7 @@
 
 #pragma thumb off
 
-void func_0206bc64(Unk020698d4 *manager, s32 owner) {
+void RequestEffectFinishByOwner(Unk020698d4 *manager, s32 owner) {
     Unk020655e0B *effect = manager->mActiveList;
     while (effect != NULL) {
         if (effect->mUnk_339_0 != 0) {

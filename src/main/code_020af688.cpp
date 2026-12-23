@@ -602,7 +602,7 @@ void func_020af688(Unk020af558A *a) {
     for (i = 0; i < a->mUnk_bc; i++) {
         e = &a->mUnk_00[i].mUnk_00_b;
         if (func_0206efd8(e) != 0 && c >= 0) {
-            f = func_0206b314(&func_0200780c(&a->mUnk_a0)->mUnk_19b0, e);
+            f = FindFirstEffectBySerial(&func_0200780c(&a->mUnk_a0)->mUnk_19b0, e);
             if (f == 0) {
                 continue;
             }

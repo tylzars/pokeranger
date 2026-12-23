@@ -37,11 +37,11 @@ void func_020248fc(Unk0206a318C *a, CaptureLine *b, s32 c, Vec3 *d, Unk02022808J
         }
     }
     if (i >= f && j >= 0) {
-        func_0206b4ac(&data_020f44bc->mUnk_6f2c->mUnk_19b0, &e[j].mUnk_04);
+        StopEffectBySerial(&data_020f44bc->mUnk_6f2c->mUnk_19b0, &e[j].mUnk_04);
         i = j;
     }
     if (i < f) {
-        func_0206f048(&q, func_0206a390(&data_020f44bc->mUnk_6f2c->mUnk_19b0, c, 0, d, g, 0, 0xffff, h, 0, 6));
+        func_0206f048(&q, SpawnEffect(&data_020f44bc->mUnk_6f2c->mUnk_19b0, c, 0, d, g, 0, 0xffff, h, 0, 6));
         a->mUnk_00 = q.mUnk_00;
         a->mUnk_04 = q.mUnk_04;
         e[i].mUnk_04.mUnk_00 = a->mUnk_00;
@@ -122,7 +122,7 @@ void func_02024550(CaptureLine *a) {
                 a->mUnk_dd50.y = y;
                 v = func_02027570(a);
                 w = v;
-                w.y += func_0206b98c(&data_020f44bc->mUnk_6f2c->mUnk_19b0, 0x151);
+                w.y += GetEffectBaseHitExtent(&data_020f44bc->mUnk_6f2c->mUnk_19b0, 0x151);
                 func_020248fc(&u, a, 0x151, &w, a->mUnk_e018, 8, 0, 4);
             }
         }
@@ -160,10 +160,10 @@ void func_020242a0(CaptureLine *a) {
                         m = 0x800;
                     }
                     func_020b12fc(&v, m);
-                    p = func_0206ba70(&data_020f44bc->mUnk_6f2c->mUnk_19b0, 0x84, 0);
+                    p = FindFirstEffectByIdOwner(&data_020f44bc->mUnk_6f2c->mUnk_19b0, 0x84, 0);
                     while (p != 0) {
-                        func_0206e1d4(p, &v, 0x1000U / (((u32) p->mUnk_334 + 1) << 4));
-                        p = func_0206b9d8(&data_020f44bc->mUnk_6f2c->mUnk_19b0, 0x84, 0);
+                        SetEffectSteerDirection(p, &v, 0x1000U / (((u32) p->mUnk_334 + 1) << 4));
+                        p = FindNextEffectByIdOwner(&data_020f44bc->mUnk_6f2c->mUnk_19b0, 0x84, 0);
                     }
                     for (i = 0; i < 6; i++) {
                         if (func_0206efd8(&a->mUnk_e138[i]) == 0) {
@@ -172,9 +172,9 @@ void func_020242a0(CaptureLine *a) {
                             Unk0206a318C u;
                             w = func_02027570(a);
                             z = w;
-                            z.y += func_0206b98c(&data_020f44bc->mUnk_6f2c->mUnk_19b0, 0x84);
-                            func_0206f048(&u, func_0206a390(&data_020f44bc->mUnk_6f2c->mUnk_19b0, 0x84, 0, &z, &v, 0,
-                                                            0xffff, 4, 0, 6));
+                            z.y += GetEffectBaseHitExtent(&data_020f44bc->mUnk_6f2c->mUnk_19b0, 0x84);
+                            func_0206f048(&u, SpawnEffect(&data_020f44bc->mUnk_6f2c->mUnk_19b0, 0x84, 0, &z, &v, 0,
+                                                          0xffff, 4, 0, 6));
                             a->mUnk_e138[i].mUnk_00 = u.mUnk_00;
                             a->mUnk_e138[i].mUnk_04 = u.mUnk_04;
                             break;
@@ -260,7 +260,7 @@ void func_02023fc8(CaptureLine *a) {
             v = func_02027570(a);
             w = v;
             func_0206f048(&u,
-                          func_0206a390(&data_020f44bc->mUnk_6f2c->mUnk_19b0, 0x15e, 0, &w, 0, 0, 0xffff, 0x44, 0, 6));
+                          SpawnEffect(&data_020f44bc->mUnk_6f2c->mUnk_19b0, 0x15e, 0, &w, 0, 0, 0xffff, 0x44, 0, 6));
         }
         func_02026444(a);
         func_02023590(a);
@@ -294,7 +294,7 @@ void func_02023d78(CaptureLine *a) {
                     func_020b1468(&w, x + ((a->mUnk_de78[i].mUnk_06 + 8) << 9), 0,
                                   z + ((a->mUnk_de78[i].mUnk_08 + 3) << 9));
                     func_0206f048(
-                        &u, func_0206a390(&data_020f44bc->mUnk_6f2c->mUnk_19b0, 0x8d, 0, &w, 0, 0, 0xffff, 4, 0, 6));
+                        &u, SpawnEffect(&data_020f44bc->mUnk_6f2c->mUnk_19b0, 0x8d, 0, &w, 0, 0, 0xffff, 4, 0, 6));
                     if (func_0206efd8(&u)) {
                         func_0206eb08(&u, func_0206ea58(&u) >> 1);
                     }
@@ -469,7 +469,7 @@ void func_02023760(CaptureLine *a) {
                         func_020273bc(a, q, a->mUnk_ddd8[i].mUnk_10, 0);
                         IsCharacterHandleValid(&a->mUnk_ddd8[i].mUnk_18);
                     }
-                    func_0206b4ac(&data_020f44bc->mUnk_6f2c->mUnk_19b0, &a->mUnk_ddd8[i].mUnk_20);
+                    StopEffectBySerial(&data_020f44bc->mUnk_6f2c->mUnk_19b0, &a->mUnk_ddd8[i].mUnk_20);
                     func_02023760_inline3(&a->mUnk_ddd8[i].mUnk_20, 0);
                 }
                 break;

@@ -36,7 +36,7 @@ void func_0203d5fc(UnkStruct_020346f0 *a) {
 
 void func_0203d5c4(UnkStruct_020346f0 *a) {
     if (a->GetIdleAction() == 9) {
-        func_0206bd20(&a->mUnk_2f8->mUnk_19b0, a->GetIdleActionValue(), (s32) a);
+        StopEffectByIdOwner(&a->mUnk_2f8->mUnk_19b0, a->GetIdleActionValue(), (s32) a);
     }
     a->mUnk_680 = 0;
 }

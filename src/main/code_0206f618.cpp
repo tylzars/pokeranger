@@ -73,11 +73,11 @@ void SpawnSequenceEffect(EffectSequence *sequence, Unk020519ccH *system) {
         position = &sequence->mPosition;
     }
     if ((sequence->mFlags & EFFECT_SEQ_HAS_VELOCITY) != 0) {
-        emitter = func_0206a390(system, sequence->mEffectId, (UnkStruct_020346f0 *) owner, position,
-                                &sequence->mVelocity, 0, 0xffff, sequence->mHitTargetMask, sequence->mHitStrength, 6);
+        emitter = SpawnEffect(system, sequence->mEffectId, (UnkStruct_020346f0 *) owner, position, &sequence->mVelocity,
+                              0, 0xffff, sequence->mHitTargetMask, sequence->mHitStrength, 6);
     } else {
-        emitter = func_0206a390(system, sequence->mEffectId, (UnkStruct_020346f0 *) owner, position, 0, 0, 0xffff,
-                                sequence->mHitTargetMask, sequence->mHitStrength, 6);
+        emitter = SpawnEffect(system, sequence->mEffectId, (UnkStruct_020346f0 *) owner, position, 0, 0, 0xffff,
+                              sequence->mHitTargetMask, sequence->mHitStrength, 6);
     }
     if (emitter != NULL) {
         emitter->mUnk_3e_7 = 1;

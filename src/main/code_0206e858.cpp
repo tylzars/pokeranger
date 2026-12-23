@@ -7,7 +7,7 @@ void func_0206e858(Unk0206a318C *handle) {
     Unk0206a318B *emitter = handle->mUnk_00;
     if (emitter != NULL) {
         if (emitter->mUnk_58_p != NULL) {
-            func_0206b4ac(emitter->mUnk_58_p, handle);
+            StopEffectBySerial(emitter->mUnk_58_p, handle);
         }
     }
 }

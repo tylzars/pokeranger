@@ -328,7 +328,7 @@ void UnkStruct_020346f0::func_0203d8fc(int b) {
             func_0206eb40(&mUnk_554, &g);
         }
     } else if (func_0206efd8(&mUnk_554) != 0) {
-        func_0206b4ac(&mUnk_2f8->mUnk_19b0, &mUnk_554);
+        StopEffectBySerial(&mUnk_2f8->mUnk_19b0, &mUnk_554);
         Unk0206a318B *g = 0;
         mUnk_554.mUnk_00 = g;
         if (g != 0) {

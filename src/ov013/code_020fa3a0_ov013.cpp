@@ -1120,7 +1120,7 @@ void CommuEggCtrl::CommuEgg::func_ov013_02105858() {
                     break;
                 case 4:
                     if (mUnk_304 == r->mUnk_04) {
-                        func_0206f048(&t, func_0206a390(data_ov013_021083e4, r->mUnk_08, 0, 0, 0, 0, 0xffff, 0, 0, 6));
+                        func_0206f048(&t, SpawnEffect(data_ov013_021083e4, r->mUnk_08, 0, 0, 0, 0, 0xffff, 0, 0, 6));
                         OFFSET_PTR(Unk0206a318C, this, 0x2b4)->mUnk_00 = t.mUnk_00;
                         OFFSET_PTR(Unk0206a318C, this, 0x2b4)->mUnk_04 = t.mUnk_04;
                     }

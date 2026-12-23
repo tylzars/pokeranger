@@ -7,7 +7,7 @@
 
 #pragma thumb off
 
-void func_0206bbec(Unk020698d4 *manager, s32 effectId, s32 owner) {
+void RequestEffectFinishByIdOwner(Unk020698d4 *manager, s32 effectId, s32 owner) {
     Unk020655e0B *effect = manager->mActiveList;
     while (effect != NULL) {
         if (effect->mUnk_339_0 != 0 && effect->mUnk_2b6 == effectId) {
@@ -47,7 +47,7 @@ void SetEffectAlphaMaxByIdOwner(Unk020698d4 *manager, s32 effectId, UnkStruct_02
     }
 }
 
-Unk020655e0B *func_0206ba70(Unk020698d4 *manager, s32 effectId, s32 owner) {
+Unk020655e0B *FindFirstEffectByIdOwner(Unk020698d4 *manager, s32 effectId, s32 owner) {
     Unk020655e0B *effect;
     for (effect = manager->mActiveList; effect != NULL; effect = effect->mUnk_360) {
         if (effect->mUnk_339_0 != 0 && effect->mUnk_2b6 == effectId) {
@@ -61,7 +61,7 @@ Unk020655e0B *func_0206ba70(Unk020698d4 *manager, s32 effectId, s32 owner) {
     return NULL;
 }
 
-Unk020655e0B *func_0206b9d8(Unk020698d4 *manager, s32 effectId, s32 owner) {
+Unk020655e0B *FindNextEffectByIdOwner(Unk020698d4 *manager, s32 effectId, s32 owner) {
     s32 matches = 0;
     Unk020655e0B *effect;
     for (effect = manager->mActiveList; effect != NULL; effect = effect->mUnk_360) {
@@ -79,7 +79,7 @@ Unk020655e0B *func_0206b9d8(Unk020698d4 *manager, s32 effectId, s32 owner) {
     return NULL;
 }
 
-s32 func_0206b98c(Unk020698d4 *manager, s32 effectId) {
+s32 GetEffectBaseHitExtent(Unk020698d4 *manager, s32 effectId) {
     EffectCsvRow *row = GetEffectCsvRow(gEffectCsvTables, effectId);
     return FX_DivS32((row->mHitExtentPercent * row->mUnk_8_7) << 12, 10000);
 }

@@ -822,7 +822,7 @@ void UnkStruct_020346f0::func_0202e338(Vec3 *b) {
                         t = 405;
                         break;
                 }
-                func_0206be10(&mUnk_2f8->mUnk_19b0, (s32) this);
+                StopAllEffectsByOwner(&mUnk_2f8->mUnk_19b0, (s32) this);
             } else {
                 switch (func_02044ab4(3)) {
                     case 0:

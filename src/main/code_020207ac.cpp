@@ -96,8 +96,8 @@ s32 func_020209b0(CaptureLine *a) {
                         w.x = s->x;
                         w.y = s->y;
                         w.z = s->z;
-                        func_0206f048(&m, func_0206a390(&data_020f44bc->mUnk_6f2c->mUnk_19b0, 0xbc, 0, &w, 0, 0, 0xffff,
-                                                        0, 0, 6));
+                        func_0206f048(
+                            &m, SpawnEffect(&data_020f44bc->mUnk_6f2c->mUnk_19b0, 0xbc, 0, &w, 0, 0, 0xffff, 0, 0, 6));
                     } else {
                         c->func_02043e5c();
                     }

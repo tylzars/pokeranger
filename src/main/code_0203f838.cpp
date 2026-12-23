@@ -68,7 +68,7 @@ void UnkStruct_020346f0::func_0203fbd8() {
     func_02042e3c(0);
     func_02042acc();
     func_0203e94c();
-    func_0206bcc0(&mUnk_2f8->mUnk_19b0, this);
+    StopFollowEffectsByOwner(&mUnk_2f8->mUnk_19b0, this);
     SetState(0x5c);
 }
 

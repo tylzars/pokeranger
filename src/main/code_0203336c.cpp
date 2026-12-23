@@ -137,7 +137,7 @@ void UnkStruct_020346f0::func_0203431c(Vec3 *b) {
         case 14:
             if (func_020020d4(&mUnk_2a8, mUnk_38) != 0) {
                 func_0203e94c();
-                func_0206be10((Unk020698d4 *) ((u8 *) mUnk_2f8 + 0x19b0), (s32) this);
+                StopAllEffectsByOwner((Unk020698d4 *) ((u8 *) mUnk_2f8 + 0x19b0), (s32) this);
                 if (mUnk_4e8 != 0) {
                     SetAnimation(11);
                     mStep = 15;
@@ -635,7 +635,7 @@ void UnkStruct_020346f0::func_02033690(Vec3 *b) {
         v.y = w->y;
         v.z = w->z;
         Unk0206a318C t;
-        func_0206f048(&t, func_0206a390(&data_020f44bc->mUnk_6f2c->mUnk_19b0, 0xa5, 0, &v, 0, 0, 0xffff, 0, 0, 6));
+        func_0206f048(&t, SpawnEffect(&data_020f44bc->mUnk_6f2c->mUnk_19b0, 0xa5, 0, &v, 0, 0, 0xffff, 0, 0, 6));
     }
 }
 

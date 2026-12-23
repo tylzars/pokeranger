@@ -85,7 +85,7 @@ void func_020676ec(Unk02067cf4 *a, Unk020f46b0 *b, Vec3 *c, Vec3 *d, UnkStruct_0
                 }
             }
         }
-        func_0206f048(&t, func_0206a390(&data_020f44bc->mUnk_6f2c->mUnk_19b0, 0x105, e, &p->mUnk_80, 0, 0, 0, g, 0, 1));
+        func_0206f048(&t, SpawnEffect(&data_020f44bc->mUnk_6f2c->mUnk_19b0, 0x105, e, &p->mUnk_80, 0, 0, 0, g, 0, 1));
         p->mUnk_130.mUnk_00 = t.mUnk_00;
         p->mUnk_130.mUnk_04 = t.mUnk_04;
         func_02068f28(p);

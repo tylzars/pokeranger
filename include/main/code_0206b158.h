@@ -9,7 +9,8 @@
 
 struct Unk02024a4c;
 
-void func_0206b41c(Unk020698d4 *manager, Unk0206a318C *handle, void (*callback)(Unk02024a4c *, Unk020655e0 *));
+void SetEffectHitCallbackBySerial(Unk020698d4 *manager, Unk0206a318C *handle,
+                                  void (*callback)(Unk02024a4c *, Unk020655e0 *));
 void SetEffectViewCullBySerial(Unk020698d4 *manager, Unk0206a318C *handle, s32 cull);
-Unk020655e0B *func_0206b314(Unk020698d4 *manager, Unk0206a318C *handle);
+Unk020655e0B *FindFirstEffectBySerial(Unk020698d4 *manager, Unk0206a318C *handle);
 void AddEffectHitArea(Unk0206a944 *manager, Unk0206a318B *emitter, Unk020655e0B *effect);

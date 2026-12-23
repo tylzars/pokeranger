@@ -23,7 +23,7 @@ void func_02023634(CaptureLine *a, Unk02003260A *b, s32 c, Vec3 *d, s32 e, s32 f
     s32 i;
     for (i = 0; i < 4; i++) {
         if (func_0206efd8(&a->mUnk_ddd8[i].mUnk_20) == 0) {
-            func_0206f048(&t, func_0206a390(&data_020f44bc->mUnk_6f2c->mUnk_19b0, c, 0, &v, 0, 0, 0xffff, 0, 0, 6));
+            func_0206f048(&t, SpawnEffect(&data_020f44bc->mUnk_6f2c->mUnk_19b0, c, 0, &v, 0, 0, 0xffff, 0, 0, 6));
             if (func_0206efd8(&t) != 0) {
                 a->mUnk_ddd8[i].mUnk_20.mUnk_00 = t.mUnk_00;
                 a->mUnk_ddd8[i].mUnk_20.mUnk_04 = t.mUnk_04;
@@ -72,24 +72,22 @@ void func_020232e0(CaptureLine *a, s32 b, s32 c, s32 d) {
     switch (a->mUnk_e1f8) {
         case 9:
             if (d > 0x100000) {
-                func_0206f048(
-                    &t1, func_0206a390(&data_020f44bc->mUnk_6f2c->mUnk_19b0, 0x160, 0, &v1, 0, 0, 0xffff, 4, 0, 6));
+                func_0206f048(&t1,
+                              SpawnEffect(&data_020f44bc->mUnk_6f2c->mUnk_19b0, 0x160, 0, &v1, 0, 0, 0xffff, 4, 0, 6));
             } else {
                 func_0206f048(&t2,
-                              func_0206a390(&data_020f44bc->mUnk_6f2c->mUnk_19b0, 0x89, 0, &v1, 0, 0, 0xffff, 4, 0, 6));
+                              SpawnEffect(&data_020f44bc->mUnk_6f2c->mUnk_19b0, 0x89, 0, &v1, 0, 0, 0xffff, 4, 0, 6));
             }
             break;
         case 11:
-            func_0206f048(&t3,
-                          func_0206a390(&data_020f44bc->mUnk_6f2c->mUnk_19b0, 0x8b, 0, &v1, 0, 0, 0xffff, 4, 0, 6));
+            func_0206f048(&t3, SpawnEffect(&data_020f44bc->mUnk_6f2c->mUnk_19b0, 0x8b, 0, &v1, 0, 0, 0xffff, 4, 0, 6));
             break;
         case 13:
-            func_0206bbec(&data_020f44bc->mUnk_6f2c->mUnk_19b0, 0x8d, 0);
+            RequestEffectFinishByIdOwner(&data_020f44bc->mUnk_6f2c->mUnk_19b0, 0x8d, 0);
             for (i = 0; i < 10; i++) {
                 a->mUnk_de78[i].mUnk_00 = 0;
             }
-            func_0206f048(&t4,
-                          func_0206a390(&data_020f44bc->mUnk_6f2c->mUnk_19b0, 0x8d, 0, &v1, 0, 0, 0xffff, 4, 0, 6));
+            func_0206f048(&t4, SpawnEffect(&data_020f44bc->mUnk_6f2c->mUnk_19b0, 0x8d, 0, &v1, 0, 0, 0xffff, 4, 0, 6));
             func_02023c5c(a, b, c);
             break;
         case 7:

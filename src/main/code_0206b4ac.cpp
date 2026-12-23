@@ -3,7 +3,7 @@
 
 #pragma thumb off
 
-void func_0206b4ac(Unk020698d4 *manager, Unk0206a318C *handle) {
+void StopEffectBySerial(Unk020698d4 *manager, Unk0206a318C *handle) {
     Unk020655e0B *effect;
     u32 i;
     for (effect = manager->mActiveList; effect != NULL; effect = effect->mUnk_360) {

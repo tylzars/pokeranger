@@ -10,8 +10,8 @@
 
 #pragma thumb off
 
-Unk0206a318B *func_0206a390(void *managerPtr, u32 effectId, UnkStruct_020346f0 *owner, Vec3 *pos, Vec3 *direction,
-                            Vec3 *offset, u16 duration, u16 targetMask, u16 strength, int endKind) {
+Unk0206a318B *SpawnEffect(void *managerPtr, u32 effectId, UnkStruct_020346f0 *owner, Vec3 *pos, Vec3 *direction,
+                          Vec3 *offset, u16 duration, u16 targetMask, u16 strength, int endKind) {
     Unk0206a390 *manager = (Unk0206a390 *) managerPtr;
     EffectReqCsvRow *request;
     Unk0206a318B *emitter;
@@ -102,8 +102,8 @@ Unk0206a318B *func_0206a390(void *managerPtr, u32 effectId, UnkStruct_020346f0 *
                                        targetMask, (EffectEmitterView *) emitter,
                                        (EffectReqCsvRowView *) request) != 0) {
                 if (request->mChildEffectId != 0) {
-                    func_0206f048(&childHandle, func_0206a390(managerPtr, request->mChildEffectId, owner, pos,
-                                                              rawDirection, NULL, 0xffff, 0, 0, 6));
+                    func_0206f048(&childHandle, SpawnEffect(managerPtr, request->mChildEffectId, owner, pos,
+                                                            rawDirection, NULL, 0xffff, 0, 0, 6));
                 }
                 return emitter;
             }
@@ -117,8 +117,8 @@ Unk0206a318B *func_0206a390(void *managerPtr, u32 effectId, UnkStruct_020346f0 *
         emitter->mUnk_3c = request->mUnk_2e;
         emitter->mUnk_3b = 0;
         if (request->mChildEffectId != 0) {
-            func_0206f048(&childHandle2, func_0206a390(managerPtr, request->mChildEffectId, owner, pos, rawDirection,
-                                                       NULL, 0xffff, 0, 0, 6));
+            func_0206f048(&childHandle2, SpawnEffect(managerPtr, request->mChildEffectId, owner, pos, rawDirection,
+                                                     NULL, 0xffff, 0, 0, 6));
         }
         emitter->mUnk_48 = 0;
         if (request->mUnk_3c != 0xffff) {

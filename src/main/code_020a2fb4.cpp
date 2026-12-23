@@ -43,15 +43,15 @@ s32 UnkStruct_020a2fb4::func_020a3b44(s32) {
                 if (b != -1) {
                     Vec3 w = func_0209b054(data_020f475c, b);
                     Unk0206a318C g1;
-                    func_0206f048(&g1, func_0206a390(f, e, (UnkStruct_020346f0 *) u, 0, 0, &w, (u16) a, 0, 0, 6));
+                    func_0206f048(&g1, SpawnEffect(f, e, (UnkStruct_020346f0 *) u, 0, 0, &w, (u16) a, 0, 0, 6));
                 } else {
                     Vec3 m = *u->vfunc_130();
                     Vec3 n = u->vfunc_124();
                     Unk0206a318C g2;
-                    func_0206f048(&g2, func_0206a390(f, e, (UnkStruct_020346f0 *) u, &m, 0, &n, (u16) a, 0, 0, 6));
+                    func_0206f048(&g2, SpawnEffect(f, e, (UnkStruct_020346f0 *) u, &m, 0, &n, (u16) a, 0, 0, 6));
                 }
             } else {
-                func_0206be10(f, (s32) u);
+                StopAllEffectsByOwner(f, (s32) u);
             }
         }
     }
