@@ -16,13 +16,6 @@ BOOL CanPickGeneListPokemon(GeneConditions *geneState, s32 index);
 void AdvanceGeneConditions(GeneConditions *geneState, Map *map);
 u32 GetGeneScore(GeneList *list, u32 geneId);
 u32 PickGeneListPokemon(GeneList *list, s32 row);
-s32 GetTerrainStepFgm(Map **map, u32 mask);
-Vec3 GetMapRecordOrCenter(Map **map, s32 unused);
-u32 GetMapTintColor3(Map **map);
-u32 GetMapTintColor0(Map **map);
-s32 GetTerrainDecelScale(Map **map, s32 terrain);
-s32 GetTerrainAccelScale(Map **map, s32 terrain);
-s32 GetTerrainSpeedScale(Map **map, s32 terrain);
 
 extern GeneList *gGeneList;
 

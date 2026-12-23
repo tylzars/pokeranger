@@ -1,6 +1,7 @@
 #include "Character/spawns_from_character.h"
 #include "Trial/trial.h"
 #include "Sound/sound_mgr.h"
+#include "Sound/stream_sound.h"
 
 #pragma thumb on
 

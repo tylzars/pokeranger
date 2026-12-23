@@ -3,6 +3,7 @@
 #include "Math/wrap_radians.h"
 #include "Yakumono/yakumono.h"
 #include "Sound/sound_mgr.h"
+#include "Map/map_access_queries.h"
 
 s32 gFacingHeadings[4] = {9651, RADIANS_EIGHTH_TURN, -RADIANS_EIGHTH_TURN, -9651};
 

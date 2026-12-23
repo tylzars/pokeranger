@@ -164,13 +164,6 @@ struct MapEventEntry {
     /* 0x30 */ Condition mFourthCondition;
 };
 
-void LoadPlayStats(PlayStats *stats, SaveData *save);
-void SavePlayStats(PlayStats *stats, SaveData *save);
-void ClearStoredPlayStats(StoredPlayStats *stored);
-s32 ConvertLineLength(s64 value);
-s32 ConvertRiddenDistance(s64 value);
-s32 ConvertWalkedDistance(s64 value);
-
 void CopyDeliveriesToScenarioList(MissionData *data);
 BOOL DoesMissionPathDiffer(MissionData *data, s32 playerIndex, s32 mapId, s32 newMapId);
 s32 GetMissionFilePaths(MissionData *data, s32 playerIndex, s32 mapId, char *path, char *scriptPath, char *paramPath);
@@ -182,3 +175,8 @@ BOOL FindMapExitScript(MissionData *data, s32 mapId, s32 exitIndex, u32 *scriptI
 BOOL FindMapArrivalScript(MissionData *data, s32 mapId, s32 arrivalIndex, u32 *scriptId);
 void LoadMapMission(MissionData *data, s32 playerIndex, s32 mapId);
 s32 LoadRequestedMission(MissionData *data);
+
+void DeleteDeliveryMission(MissionData *missionData);
+void UnloadMissionFile(MissionData *missionData);
+void CopyMissionVariablesFromSaveData(MissionData *missionData, SaveData *save);
+void ClearMissionVariables(MissionData *missionData);

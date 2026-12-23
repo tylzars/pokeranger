@@ -16,6 +16,4 @@ struct PaletteBlend {
     /* 0x14 */ u16 mColors[0x100];
 };
 
-void ReleaseTextureVram(TextureVram *handle);
-
 void ResetPaletteBlend(PaletteBlend *blend);

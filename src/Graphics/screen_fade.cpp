@@ -2,6 +2,7 @@
 #include "Map/map.h"
 #include "geometry_rotation_and_camera_matrices.h"
 #include "Save/game_data.h"
+#include "Sound/stream_sound.h"
 
 ModeFade::ModeFade() {}
 

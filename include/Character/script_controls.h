@@ -72,7 +72,5 @@ u8 GetMicrophoneHistoryValue(MicrophoneHistory *history, u8 *values, s32 offset)
 void RefreshMicrophoneStats(MicrophoneHistory *history);
 BOOL IsMicrophoneLoud(MicrophoneHistory *history, u32 strength);
 void UpdateMicrophoneHistory(MicrophoneHistory *history);
-void PlayMessageSound(u32 taggedId);
-void SetWazaVolume(WazaSound *waza, s32 volume);
 
 extern MicrophoneHistory *gMicrophoneHistory;

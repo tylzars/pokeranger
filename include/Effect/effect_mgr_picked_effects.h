@@ -58,3 +58,10 @@ void StopAllEffectsByOwner(EffectMgr *manager, Character *owner);
 
 void RemoveEffectEmittersByOwner(EffectMgr *manager, Character *owner);
 void StopEffectFamilyByOwner(EffectMgr *manager, u16 effectId, Character *owner);
+
+void RequestEffectFinishByIdOwner(EffectMgr *manager, s32 effectId, Character *owner);
+void SetEffectAlphaMaxByIdOwner(EffectMgr *manager, s32 effectId, Character *owner, s32 alpha);
+EffectControl *FindFirstEffectByIdOwner(EffectMgr *manager, s32 effectId, Character *owner);
+EffectControl *FindNextEffectByIdOwner(EffectMgr *manager, s32 effectId, Character *owner);
+s32 GetEffectBaseHitExtent(EffectMgr *manager, s32 effectId);
+void StopEffectBySerial(EffectMgr *manager, EffectHandle *handle);

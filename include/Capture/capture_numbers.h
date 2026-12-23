@@ -84,5 +84,3 @@ s32 GetNumberOffsetY(CaptureNumberMgr *mgr);
 s32 LookupOkScale(u32 timer);
 void LoadNumberData(const char *path, void **outFile, ObjDescEntry **outData);
 void DrawNumberBillboard(Billboard *billboard);
-void DrawTimeBonuses(TimeBonusMgr *views);
-void AdvanceTimeBonuses(TimeBonusMgr *views);

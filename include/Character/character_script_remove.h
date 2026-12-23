@@ -36,6 +36,4 @@ struct ScriptMgr;
 
 class Control;
 
-void RemoveCharacterScript(CharacterMgr *manager, Character *character);
-
 extern ScriptMgr *gScriptMgr;

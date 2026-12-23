@@ -42,3 +42,6 @@ public:
     /* 04 */ s32 mArrivedCount;
     /* 08 */ FlyingEffect mEffects[8];
 };
+
+void UpdateFlyingEffects(FlyingEffectSet *flyingEffects);
+BOOL TryTakeArrivedEffect(FlyingEffectSet *flyingEffects);

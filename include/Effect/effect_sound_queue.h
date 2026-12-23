@@ -20,9 +20,6 @@ s32 PlayEffectSound(EffectSoundRequest *queue, s32 soundId);
 
 void AdvanceEffectSoundQueue(EffectSoundRequest *queue);
 
-void UpdateFlyingEffects(FlyingEffectSet *flyingEffects);
-BOOL TryTakeArrivedEffect(FlyingEffectSet *flyingEffects);
-
 struct EffectSoundQueue {
     EffectSoundQueue();
     ~EffectSoundQueue();

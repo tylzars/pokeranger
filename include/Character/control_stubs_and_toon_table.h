@@ -7,8 +7,6 @@ class Character;
 
 extern const u16 gToonTable[32];
 
-const u16 *GetToonTable();
-
 class ControlWait : public Control {
 public:
     virtual void UpdateControl(Character *owner) {}

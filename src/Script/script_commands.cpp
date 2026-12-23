@@ -15,6 +15,7 @@
 #include "terminate_by_endless_halt.h"
 #include "Input/input_mgr.h"
 #include "File/data_file_load.h"
+#include "Sound/stream_sound.h"
 // ScriptMgr::mCaptureFlags
 #define CAPTURE_FLAG_ICON18_FORBIDDEN 1
 #define CAPTURE_FLAG_NO_PARTNERS 2

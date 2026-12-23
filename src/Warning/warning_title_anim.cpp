@@ -10,6 +10,7 @@
 #include "Trial/trial.h"
 #include "highest_bit.h"
 #include "Math/min_max.h"
+#include "Sound/stream_sound.h"
 
 #pragma thumb on
 

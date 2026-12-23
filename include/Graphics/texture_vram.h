@@ -33,3 +33,5 @@ u32 GetVramTextureOffset(TextureVram *handle);
 void ReleaseVramPalette(TextureVram *handle);
 
 void ReleaseVramTexture(TextureVram *handle);
+
+void ReleaseTextureVram(TextureVram *handle);

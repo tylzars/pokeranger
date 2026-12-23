@@ -11,3 +11,6 @@ BOOL UpdateBeforeState(Pokemon *object);
 BOOL IsActionEffectActive(Pokemon *object);
 void StopActionEffect(Pokemon *object);
 void DecrementActionEffectTimer(Pokemon *object);
+
+BOOL UpdateFootstepShake(Pokemon *pokemon);
+void UpdateToonBlinkAndResetScale(Pokemon *pokemon);

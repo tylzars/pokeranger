@@ -53,3 +53,13 @@ void AddStat(PlayStats *stats, u32 statId, u32 value);
 void SetStatEntry(PlayStats *stats, u32 statId, u32 entry, u32 value);
 
 void SetStat(PlayStats *stats, u32 statId, u32 value);
+
+struct SaveData;
+struct StoredPlayStats;
+
+void LoadPlayStats(PlayStats *stats, SaveData *save);
+void SavePlayStats(PlayStats *stats, SaveData *save);
+void ClearStoredPlayStats(StoredPlayStats *stored);
+s32 ConvertLineLength(s64 value);
+s32 ConvertRiddenDistance(s64 value);
+s32 ConvertWalkedDistance(s64 value);

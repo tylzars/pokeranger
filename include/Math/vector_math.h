@@ -52,3 +52,5 @@ Vec3 *NormalizeVecXZ(Vec3 *vec);
 Vec3 *NormalizeVecXY(Vec3 *vec);
 
 Vec3 *ResizeVec(Vec3 *vec, s32 length);
+
+BOOL IsZeroVec(Vec3 *vec);

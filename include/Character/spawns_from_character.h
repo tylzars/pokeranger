@@ -48,14 +48,10 @@ BOOL ShouldLeaveMap(Pokemon *pokemon);
 BOOL IsFlyingOrGrounded(Pokemon *pokemon);
 BOOL IsFullyInView(Pokemon *character);
 BOOL IsHeadingOutOfView(Pokemon *character);
-BOOL FindLineEndInSight(Pokemon *character, Vec3 *outPosition, s32 *outHeading, s32 *outDistance);
-Vec3 GetPointPastFocus(Pokemon *pokemon);
 
 Vec3 GetViewSidePoint(Pokemon *character, BOOL farSide);
-Vec3 PickWanderPoint(Pokemon *character);
 BOOL HasRisenOutOfView(Pokemon *character);
 BOOL IsNearViewSide(Pokemon *character);
-void PickMoveTarget(Pokemon *pokemon);
 
 void SpawnKindFlagOffsetEffect(EffectHandle *handle, Pokemon *owner, u32 effectId, Vec3 *position, Vec3 *direction,
                                Vec3 *offset, u16 duration);

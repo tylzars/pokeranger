@@ -60,3 +60,5 @@ void CopyScrollPathPoints(ScrollPathPointsHolder *points, s32 first, ScrollPathP
 void RebaseScrollPaths(ScrollPathSet *paths, Map *map);
 void RebaseScrollPathNode(ScrollPathNode *node, s32 oldX, s32 oldY, s32 newX, s32 newY);
 void RebaseScrollPathPoints(ScrollPathPoint *points, s32 oldX, s32 oldY, s32 newX, s32 newY);
+
+ScrollPathSet *GetScrollPathSet();

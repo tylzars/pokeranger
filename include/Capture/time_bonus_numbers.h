@@ -61,3 +61,6 @@ public:
     /* c4 */ ObjDescEntry *mDesc;
     /* c8 */ s32 mNextIndex;
 };
+
+void DrawTimeBonuses(TimeBonusMgr *views);
+void AdvanceTimeBonuses(TimeBonusMgr *views);

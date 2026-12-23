@@ -22,10 +22,6 @@ struct AreaTrigger {
     /* 0x28 */ Condition mConditions[4];
 };
 
-void DeleteDeliveryMission(MissionData *missionData);
-void UnloadMissionFile(MissionData *missionData);
-void CopyMissionVariablesFromSaveData(MissionData *missionData, SaveData *save);
-void ClearMissionVariables(MissionData *missionData);
 Vec3 FindStartPosition(Map *map);
 BOOL CheckTouchTriggers(MissionState *missionState, s32 playerIndex, Map *map, Vec3 *position);
 BOOL CheckMoveTriggers(MissionState *missionState, s32 playerIndex, Map *map, Vec3 *oldPos, Vec3 *newPos, BOOL fire);

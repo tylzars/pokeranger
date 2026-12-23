@@ -50,9 +50,5 @@ typedef struct StreamSound {
     /* 14 */ s32 mVolume;
 } StreamSound;
 
-void SetStreamVolume(StreamSound *stream, s32 volume);
-void StopStream(StreamSound *stream, s32 fadeFrames);
-BOOL IsStreamPlaying(StreamSound *stream);
-void PlayStream(StreamSound *stream, s32 number, BOOL isStreamNo);
-
-BOOL IsSpeciesTableLoaded();
+void PlayMessageSound(u32 taggedId);
+void SetWazaVolume(WazaSound *waza, s32 volume);

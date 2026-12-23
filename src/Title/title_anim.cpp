@@ -10,6 +10,7 @@
 #include "Trial/trial.h"
 #include "highest_bit.h"
 #include "Math/min_max.h"
+#include "Sound/stream_sound.h"
 
 // Two white colours and the 16x8 alpha ramp of the shine.
 static const u16 gShinePalette[2] = {COLOR15_WHITE, COLOR15_WHITE};

@@ -5,6 +5,7 @@
 #include "texture_and_clear_image_loading.h"
 #include "highest_bit.h"
 #include "Capture/flash_palette_numbers.h"
+#include "Sound/stream_sound.h"
 
 static const u16 gTravelShinePalette[2] = {0x7fff, 0x7fff};
 static const u8 gTravelShineTexels[128] = {

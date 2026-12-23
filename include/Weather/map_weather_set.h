@@ -129,7 +129,6 @@ struct MapWeatherSandstorm {
     /* 30 */ TextureVram mSandstormDat;
 };
 
-ScrollPathSet *GetScrollPathSet();
 void DrawMapWeather(MapWeatherSet *set);
 void AnimateMapWeather(MapWeatherSet *set);
 void UpdateMapWeather(MapWeatherSet *set);

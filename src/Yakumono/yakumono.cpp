@@ -15,6 +15,7 @@
 #include "Mode/capture_request.h"
 #include "Graphics/shape_hit_tests.h"
 #include "Mode/mode_mgr.h"
+#include "Sound/stream_sound.h"
 
 static char gYakumonoStandObjDescName[] = "standObjDesc";
 static char gYakumonoShakeObjDescName[] = "shakeObjDesc";

@@ -424,25 +424,9 @@ extern CharacterMgr *gCharacterMgr;
 extern u16 gConditionTintPhase;
 extern const OutlineColorPulse gOutlinePulseColors[5];
 
-s32 FindNearbyYakumono(CharacterMgr *mgr, u32 characterId, Vec3 *center, s32 radius);
-s32 FindYakumono(CharacterMgr *mgr, u32 characterId);
-s32 FindNpc(CharacterMgr *mgr, u32 characterId);
-s32 SpawnNpc(CharacterMgr *mgr, u32 characterId, Vec3 *position);
-Character *FindCharacter(CharacterMgr *mgr, u32 characterId);
-s32 FindOrAddCharacterHandle(CharacterMgr *mgr, Character *character);
-Control *FindFreeControl(CharacterMgr *mgr);
 inline void *operator new(unsigned long a, CharacterMgr *b) {
     return FindFreeControl(b);
 }
-Character *TakeFreeCharacter(CharacterMgr *mgr);
-void UpdateCharacters(CharacterMgr *mgr, MapCamera *views, s32 viewCount);
-void UnlinkCharacter(CharacterMgr *mgr, Character *character);
-void AddFreeCharacter(CharacterMgr *mgr, Character *character);
-void AddActiveCharacter(CharacterMgr *mgr, Character *character);
-s32 GetCharacterControlScriptId(Character *character);
-s32 SetCharacterAnim(Character *character, u32 facing, s32 force);
-void SetCharacterAnimPaused(Character *character, s32 paused);
-BOOL IsCharacterShownOnMap(Character *character);
 
 // callees without a header yet
 #define CHARACTER_SCRIPT_FIRST_BUILTIN 0x8000
@@ -453,28 +437,9 @@ BOOL IsCharacterShownOnMap(Character *character);
 
 struct CharacterMgr;
 
-void SetCharacterScript(CharacterMgr *manager, Character *character, s32 scriptId);
-
-void RemoveActionControl(CharacterMgr *mgr, Character *character);
-
-void RemoveAllActionControls(CharacterMgr *manager);
-
-Control *CreateScriptControl(CharacterMgr *characterMgr, s32 scriptId);
-void SetWaitControl(CharacterMgr *mgr, Character *character);
-
 class Character;
 // SetAllWaitControls flag: leaves characters of kind 4 alone.
 #define WAIT_CONTROLS_SKIP_FOLLOWERS 1
 // SetAllWaitControls flag: leaves characters that have a control alone.
 #define WAIT_CONTROLS_SKIP_CONTROLLED 2
 
-void SetRunCurveControl(CharacterMgr *mgr, Character *character, s32 heading, s32 endHeading, s32 curveDelay);
-void SetRunPointsControl(CharacterMgr *mgr, Character *character, s32 firstPoint, s32 endPoint);
-void SetRunSpeedControl(CharacterMgr *mgr, Character *character, Vec3 *goal, s32 runSpeed);
-void SetRunControl(CharacterMgr *mgr, Character *character, Vec3 *goal);
-void SetWalkPointsControl(CharacterMgr *mgr, Character *character, s32 firstPoint, s32 endPoint);
-void SetWalkControl(CharacterMgr *mgr, Character *character, Vec3 *goal);
-void SetTurnToCharacterControl(CharacterMgr *mgr, Character *character, Character *target, s32 turnPerFrame);
-void SetKeepTurnedControl(CharacterMgr *mgr, Character *character, Character *target, s32 turnPerFrame);
-void SetTurnControl(CharacterMgr *mgr, Character *character, s32 heading, s32 turnPerFrame);
-void SetAllWaitControls(CharacterMgr *mgr, u32 flags);

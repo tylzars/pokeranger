@@ -6,6 +6,7 @@
 #include "Pokemon/pokemon_data_table.h"
 #include "Sound/sound_handle.h"
 #include "sound_archive_stream_player.h"
+#include "Sound/stream_sound.h"
 
 void PlaySharedStream(void *owner, s32 number, BOOL isStreamNo) {
     PlayStream(gStreamSound, number, isStreamNo);

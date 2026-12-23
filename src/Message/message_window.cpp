@@ -13,6 +13,7 @@
 #include "Input/input_mgr.h"
 #include "Script/script_commands.h"
 #include "Trial/trial.h"
+#include "Sound/stream_sound.h"
 
 #pragma thumb on
 

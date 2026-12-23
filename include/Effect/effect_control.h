@@ -176,3 +176,14 @@ extern EffectSoundRequest *gEffectSoundQueue;
 void StopActiveEffect(EffectControl *effect);
 
 void MarkEffectFinished(EffectControl *effect);
+
+s32 GetLayerSortDepth(s32 layer);
+void DrawEffect(EffectControl *effect, s32 tint);
+void AdvanceEffectAtPlayRate(EffectControl *effect);
+void InitEffectArc(EffectControl *effect);
+void InitEffectArcToGround(EffectControl *effect);
+void InitEffectOutAndBack(EffectControl *effect);
+void InitEffectSlowing(EffectControl *effect);
+void InitEffectMotion(EffectControl *effect);
+void SetEffectAnimByHeading(EffectControl *effect, s32 heading);
+void SetEffectAnimByOwnerAnim(EffectControl *effect, s32 ownerAnimIndex, s32 directionMode);

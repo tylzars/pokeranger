@@ -16,6 +16,7 @@
 #include "File/data_file_load.h"
 #include "Sound/sound_mgr.h"
 #include "Mission/mission_state.h"
+#include "Sound/stream_sound.h"
 
 inline SeededRandomState::SeededRandomState() {
     u32 seed = OS_GetTick() | 1;

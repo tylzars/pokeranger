@@ -63,3 +63,13 @@ extern LineScrollLayer gLineScrollLayers[];
 s32 GetLineScrollLayerType(s32 layer);
 void SetLineScrollLayerState(s32 layer, s32 state);
 s32 GetLineScrollLayerState(s32 layer);
+
+s32 GetMainBgMode();
+void GetSubBg3Offset(u32 *outX, u32 *outY);
+void GetSubBg2Offset(u32 *outX, u32 *outY);
+void GetSubBg1Offset(u32 *outX, u32 *outY);
+void GetSubBg0Offset(u32 *outX, u32 *outY);
+void GetMainBg3Offset(u32 *outX, u32 *outY);
+void GetMainBg2Offset(u32 *outX, u32 *outY);
+void GetMainBg1Offset(u32 *outX, u32 *outY);
+void GetMainBg0Offset(u32 *outX, u32 *outY);

@@ -16,6 +16,7 @@
 #include "Memory/heap_setting_exchange.h"
 #include "Sprite/billboard_draw.h"
 #include "File/data_file_load.h"
+#include "Sound/stream_sound.h"
 
 // ModeField.mState: build the field from the save data or a new mission
 #define MODE_FIELD_STATE_LOAD 1

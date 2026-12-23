@@ -13,6 +13,5 @@ void InitVBlankIntr(s32 *unused);
 void RunVBlankIntr();
 void NopAfterVBlankIntr();
 void NopAfterVBlankWait();
-void GetDivideResults(u32 *quotient, u32 *remainder);
 
 extern void (*gVBlankCallback)();

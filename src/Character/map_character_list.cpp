@@ -1,4 +1,5 @@
 #include "Character/map_character_list.h"
+#include "Player/player_draw.h"
 
 #pragma thumb off
 

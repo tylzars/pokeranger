@@ -3,6 +3,7 @@
 #include "Math/wrap_radians.h"
 #include "Collision/map_collision.h"
 #include "Map/map.h"
+#include "Effect/effect_mgr_picked_effects.h"
 
 void Pokemon::SpawnOrbitEffects() {
     for (s32 slot = 0; slot < mOrbitEffectCount; slot++) {

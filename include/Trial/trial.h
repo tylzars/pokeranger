@@ -31,10 +31,6 @@ struct Trial;
 #define QUIT_PROMPT_ASKED 2
 class Pokemon;
 
-void InitStreamSound(StreamSound *stream);
-void StopSharedStream(void *owner, s32 fadeFrames);
-BOOL IsSharedStreamPlaying(void *owner);
-void PlaySharedStream(void *owner, s32 number, BOOL isStreamNo);
 Map *GetTrialMap(Trial *trial);
 void UpdateHpRecovery(Trial *trial);
 void AddRemovedRecord(Trial *trial, Pokemon *character, u8 flag);
