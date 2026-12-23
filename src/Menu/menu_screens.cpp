@@ -388,7 +388,7 @@ static u8 gMenuIconSet8Positions[18] = {0x52, 0x8d, 0x3a, 0x67, 0x42, 0x3c, 0x67
 static u8 gMenuIconSet10Kinds[2] = {MENU_ICON_KIND_RETIRE, MENU_ICON_KIND_RETURN};
 static u32 gFilePage1ButtonTextIds[5] = {TEXT_ID_MENU_EXIT, TEXT_ID_MENU_SEARCH, TEXT_ID_MENU_REORDER,
                                          TEXT_ID_MENU_RESET, TEXT_ID_MENU_SWITCH};
-static const u8 data_0206fd84_a[11] = {0};
+static const u8 gUnreadElevenZeros[11] = {0};
 static u8 gMenuIconSet13Kinds[1] = {MENU_ICON_KIND_BYE};
 static u8 gMenuIconSet8Kinds[9] = {MENU_ICON_KIND_CONFIG,  MENU_ICON_KIND_MEMO, MENU_ICON_KIND_MISSION,
                                    MENU_ICON_KIND_PRIZE,   MENU_ICON_KIND_POKE, MENU_ICON_KIND_JITEN,
@@ -502,7 +502,7 @@ static u32 gFilePage4ButtonTextIds[4] = {TEXT_ID_MENU_BACK_FILE_PAGE, TEXT_ID_ME
                                          TEXT_ID_MENU_LINE_TYPES_FIRST, TEXT_ID_MENU_LINE_TYPES_SECOND};
 static u32 gFilePage2ButtonTextIds[5] = {TEXT_ID_MENU_BACK_FILE_PAGE, TEXT_ID_MENU_SEARCH, TEXT_ID_MENU_NAME_SEARCH,
                                          TEXT_ID_MENU_LINE_TYPE, TEXT_ID_MENU_WAZA};
-static const u8 data_0206fd84_b[40] = {0};
+static const u8 gUnreadFortyZeros[40] = {0};
 static u32 gFilePage7ButtonTextIds[11] = {TEXT_ID_MENU_BACK_FILE_PAGE, TEXT_ID_MENU_WAZA,  TEXT_ID_MENU_BLANK,
                                           TEXT_ID_MENU_BLANK,          TEXT_ID_MENU_BLANK, TEXT_ID_MENU_BLANK,
                                           TEXT_ID_MENU_BLANK,          TEXT_ID_MENU_BLANK, TEXT_ID_MENU_BLANK,

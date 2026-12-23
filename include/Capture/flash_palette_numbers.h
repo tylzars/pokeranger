@@ -10,4 +10,4 @@ inline s32 LookupFlashPaletteNumber(s32 flashIndex) {
     return gFlashPaletteNumbers[flashIndex];
 }
 
-static const s32 data_02000b88_c[3] = {0};
+static const s32 gUnreadThreeZeros[3] = {0};
