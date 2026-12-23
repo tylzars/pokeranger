@@ -156,14 +156,14 @@ void TravelTitleBillboard::Draw(s32 x, s32 y, s32 z) {
     s32 halfWidth = (u32) (mWidth << 12) >> 8;
     s32 halfHeight = (u32) (mHeight << 12) / 192;
     reg_G3_TEXCOORD = 0;
-    reg_G3_VTX_16 = (u16) (s16) (centerX - halfWidth) | ((u16) (s16) (centerY + halfHeight) << 16);
+    reg_G3_VTX_16 = PACK_HALFWORDS_S16(centerX - halfWidth, centerY + halfHeight);
     reg_G3_VTX_16 = (u16) (s16) z;
     reg_G3_TEXCOORD = (u16) (s16) (mWidth << 4);
-    reg_G3_VTX_XY = (u16) (s16) (centerX + halfWidth) | ((u16) (s16) (centerY + halfHeight) << 16);
-    reg_G3_TEXCOORD = (u16) (s16) (mWidth << 4) | ((u16) (s16) (mHeight << 4) << 16);
-    reg_G3_VTX_XY = (u16) (s16) (centerX + halfWidth) | ((u16) (s16) (centerY - halfHeight) << 16);
+    reg_G3_VTX_XY = PACK_HALFWORDS_S16(centerX + halfWidth, centerY + halfHeight);
+    reg_G3_TEXCOORD = PACK_HALFWORDS_S16(mWidth << 4, mHeight << 4);
+    reg_G3_VTX_XY = PACK_HALFWORDS_S16(centerX + halfWidth, centerY - halfHeight);
     reg_G3_TEXCOORD = (u16) (s16) (mHeight << 4) << 16;
-    reg_G3_VTX_XY = (u16) (s16) (centerX - halfWidth) | ((u16) (s16) (centerY - halfHeight) << 16);
+    reg_G3_VTX_XY = PACK_HALFWORDS_S16(centerX - halfWidth, centerY - halfHeight);
 }
 
 ModeTravelInit::ModeTravelInit() {

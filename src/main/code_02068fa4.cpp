@@ -110,7 +110,7 @@ void UpdateCurveBeamEffect(PolygonEffect *effect) {
     matrix.mElements[2] = 0;
     matrix.mElements[1] = 0;
     matrix.mElements[5] = 0x1000;
-    ComputeCurveBeamPoint(_u32_div_f(effect->mUnk_3c_b.mElapsedFrames << 12, 69), 0x1000, &point);
+    ComputeCurveBeamPoint((effect->mUnk_3c_b.mElapsedFrames << 12) / 69, 0x1000, &point);
     MTX_MultVec33(&point, &matrix, &point);
     VEC_Add(&point, &params->mStart, &point);
     SetEffectPos(&effect->mEffectHandle, &point);

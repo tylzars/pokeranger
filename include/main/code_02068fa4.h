@@ -8,7 +8,6 @@
 
 extern s16 gSinCosTable[];
 
-extern "C" s32 _u32_div_f(s32 a, s32 b);
 void ComputeCurveBeamPoint(s32 progress, s32 fraction, Vec3 *point);
 void UpdateJaggedBeamEffect(PolygonEffect *effect);
 void TurnJaggedBeam(PolygonEffect *effect);

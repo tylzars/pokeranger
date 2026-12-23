@@ -97,7 +97,7 @@ BOOL PollMicReady(Microphone *mic) {
         case MIC_STATE_OFF:
             return FALSE;
         case MIC_STATE_WARMING:
-            elapsedMs = _ll_udiv(_ll_mul(OS_GetTick() - mic->mAmpOnTick, 64), 0x82ea);
+            elapsedMs = ((OS_GetTick() - mic->mAmpOnTick) * 64) / 0x82ea;
             if (elapsedMs > 0x12c) {
                 mic->mState = MIC_STATE_READY;
                 mic->mSkipRemaining = 2;
@@ -126,7 +126,7 @@ FileSystem::FileSystem(u32 b, ...) {
 u32 LoadFileSystemTable(FileSystem *table) {
     u32 size;
     size = FS_TryLoadTable(0, 0);
-    table->mBuffer = FileSystemAllocFromIndexedHeap(_u32_div_f(size, 4) << 2, 0);
+    table->mBuffer = FileSystemAllocFromIndexedHeap((size / 4) << 2, 0);
     if (FS_TryLoadTable(table->mBuffer, size) <= size) {
         return TRUE;
     }

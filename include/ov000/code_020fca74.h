@@ -140,7 +140,6 @@ void DrawTitleBillboardPart(TitleBillboard *sprite, s32 left, s32 top, s32 right
 void DrawTitleBillboardAlpha(void *owner, TitleBillboard *sprite, s32 x, s32 y, s16 alpha);
 void SetWaveTexCoord(s32 frame, s16 column, s16 row);
 
-extern "C" s32 _s32_div_f(s32 a, s32 b);
 s16 TitleCos(s32 angle);
 s16 TitleSin(s32 angle);
 

@@ -119,11 +119,11 @@ void DrawCurveBeamEffect(PolygonEffect *effect) {
     reg_G3_MTX_SCALE = 0x4000;
     reg_G3_MTX_SCALE = 0x4000;
     reg_G3_MTX_SCALE = 0x4000;
-    ComputeCurveBeamPoint(_u32_div_f(params->mElapsedFrames << 12, 69), zero, &point);
+    ComputeCurveBeamPoint((params->mElapsedFrames << 12) / 69, zero, &point);
     MTX_MultVec33(&point, &matrix, &point);
     reg_G3_BEGIN_VTXS = 3;
     for (segment = 1; segment <= 16; segment++) {
-        ComputeCurveBeamPoint(_u32_div_f(params->mElapsedFrames << 12, 69), segment << 12 >> 4, &nextPoint);
+        ComputeCurveBeamPoint((params->mElapsedFrames << 12) / 69, segment << 12 >> 4, &nextPoint);
         MTX_MultVec33(&nextPoint, &matrix, &nextPoint);
         side.x = point.z - nextPoint.z;
         side.z = nextPoint.x - point.x;

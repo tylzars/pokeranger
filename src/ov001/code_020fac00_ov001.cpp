@@ -174,30 +174,30 @@ void WarningTitleBillboard::Draw(s32 x, s32 y, s32 z) {
     s32 halfWidth = (u32) (mWidth << 12) >> 8;
     s32 halfHeight = (u32) (mHeight << 12) / 192;
     reg_G3_TEXCOORD = 0;
-    reg_G3_VTX_16 = (u16) (s16) (centerX - halfWidth) | ((u16) (s16) (centerY + halfHeight) << 16);
+    reg_G3_VTX_16 = PACK_HALFWORDS_S16(centerX - halfWidth, centerY + halfHeight);
     reg_G3_VTX_16 = (u16) (s16) z;
     reg_G3_TEXCOORD = (u16) (s16) (mWidth << 4);
-    reg_G3_VTX_XY = (u16) (s16) (centerX + halfWidth) | ((u16) (s16) (centerY + halfHeight) << 16);
-    reg_G3_TEXCOORD = (u16) (s16) (mWidth << 4) | ((u16) (s16) (mHeight << 4) << 16);
-    reg_G3_VTX_XY = (u16) (s16) (centerX + halfWidth) | ((u16) (s16) (centerY - halfHeight) << 16);
+    reg_G3_VTX_XY = PACK_HALFWORDS_S16(centerX + halfWidth, centerY + halfHeight);
+    reg_G3_TEXCOORD = PACK_HALFWORDS_S16(mWidth << 4, mHeight << 4);
+    reg_G3_VTX_XY = PACK_HALFWORDS_S16(centerX + halfWidth, centerY - halfHeight);
     reg_G3_TEXCOORD = (u16) (s16) (mHeight << 4) << 16;
-    reg_G3_VTX_XY = (u16) (s16) (centerX - halfWidth) | ((u16) (s16) (centerY - halfHeight) << 16);
+    reg_G3_VTX_XY = PACK_HALFWORDS_S16(centerX - halfWidth, centerY - halfHeight);
 }
 
 void WarningTitleBillboard::DrawScaled(s32 x, s32 y, s32 z, s32 scale) {
     s32 centerX = (x - 0x80000) / 128;
     s32 centerY = -(y - 0x60000) / 96;
-    s32 halfWidth = (_ll_mul((s32) ((u32) (mWidth << 12) >> 8), scale) + 0x800) >> 12;
-    s32 halfHeight = (_ll_mul((s32) ((u32) (mHeight << 12) / 192), scale) + 0x800) >> 12;
+    s32 halfWidth = MUL_FIXED12_ROUNDED((s32) ((u32) (mWidth << 12) >> 8), scale);
+    s32 halfHeight = MUL_FIXED12_ROUNDED((s32) ((u32) (mHeight << 12) / 192), scale);
     reg_G3_TEXCOORD = 0;
-    reg_G3_VTX_16 = (u16) (s16) (centerX - halfWidth) | ((u16) (s16) (centerY + halfHeight) << 16);
+    reg_G3_VTX_16 = PACK_HALFWORDS_S16(centerX - halfWidth, centerY + halfHeight);
     reg_G3_VTX_16 = (u16) (s16) z;
     reg_G3_TEXCOORD = (u16) (s16) (mWidth << 4);
-    reg_G3_VTX_XY = (u16) (s16) (centerX + halfWidth) | ((u16) (s16) (centerY + halfHeight) << 16);
-    reg_G3_TEXCOORD = (u16) (s16) (mWidth << 4) | ((u16) (s16) (mHeight << 4) << 16);
-    reg_G3_VTX_XY = (u16) (s16) (centerX + halfWidth) | ((u16) (s16) (centerY - halfHeight) << 16);
+    reg_G3_VTX_XY = PACK_HALFWORDS_S16(centerX + halfWidth, centerY + halfHeight);
+    reg_G3_TEXCOORD = PACK_HALFWORDS_S16(mWidth << 4, mHeight << 4);
+    reg_G3_VTX_XY = PACK_HALFWORDS_S16(centerX + halfWidth, centerY - halfHeight);
     reg_G3_TEXCOORD = (u16) (s16) (mHeight << 4) << 16;
-    reg_G3_VTX_XY = (u16) (s16) (centerX - halfWidth) | ((u16) (s16) (centerY - halfHeight) << 16);
+    reg_G3_VTX_XY = PACK_HALFWORDS_S16(centerX - halfWidth, centerY - halfHeight);
 }
 
 static inline const s32 &WarningTitleMin(const s32 &first, const s32 &second) {
@@ -374,7 +374,7 @@ void WarningTitleIntro::DrawStar(s32 kind, s32 x, s32 y, s32 depth, s32 scale) {
     s32 perspective = InvertFixed(depth * 4 + FIXED12_UNIT);
     reg_G3_BEGIN_VTXS = 1;
     reg_G3_COLOR = color;
-    mStarC.DrawScaled(x + 0x80000, y + 0x60000, -1, (_ll_mul(perspective, scale) + 0x800) >> 12);
+    mStarC.DrawScaled(x + 0x80000, y + 0x60000, -1, MUL_FIXED12_ROUNDED(perspective, scale));
     reg_G3_END_VTXS = 0;
 }
 
@@ -461,7 +461,7 @@ void Land2::DrawScenery(u32 frame) {
     cosX = WarningTitleCos(angle);
     sinY = WarningTitleSin(angle);
     cosScale = WarningTitleCos(angle);
-    DrawOnidrill(onidrillFrame, (_ll_mul(cosX, 0x1770) + 0x800) >> 12, sinY - 0xfa0, -2, (FIXED12_UNIT - cosScale) / 2,
+    DrawOnidrill(onidrillFrame, MUL_FIXED12_ROUNDED(cosX, 0x1770), sinY - 0xfa0, -2, (FIXED12_UNIT - cosScale) / 2,
                  ANGLE_QUARTER_TURN);
 }
 
@@ -492,8 +492,8 @@ void Land2::DrawCloud(s32 kind, s16 offsetX, s16 phase) {
     perspective = InvertFixed(phase * 8 + FIXED12_UNIT);
     reg_G3_POLYGON_ATTR = 0x011f00c0;
     reg_G3_BEGIN_VTXS = 1;
-    mCloudA.DrawScaled(((_ll_mul((offsetX << 8) / 2, perspective) + 0x800) >> 12) + 0x80000,
-                       perspective * 150 + 0x32000, -perspective / 1000 - 1, perspective * 2);
+    mCloudA.DrawScaled((MUL_FIXED12_ROUNDED((offsetX << 8) / 2, perspective)) + 0x80000, perspective * 150 + 0x32000,
+                       -perspective / 1000 - 1, perspective * 2);
     reg_G3_END_VTXS = 0;
 }
 
@@ -1201,7 +1201,7 @@ void DrawWarningTitleFade(s32 isBlack, s16 strength) {
     s32 *limit;
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcfff) | 8;
     reg_G3_TEXIMAGE_PARAM = 0x20000000;
-    alpha = (s32) ((_ll_mul(strength, 31) + 0x800) >> 12);
+    alpha = MUL_FIXED12_ROUNDED(strength, 31);
     limit = &gWarningFadeAlphaMax;
     if (*limit >= alpha) {
         limit = &alpha;

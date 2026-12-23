@@ -204,46 +204,36 @@ static s32 gFadeAlphaMax = 0x1f;
 
 // Draws the whole texture centred on screen position (x, y), given in fx32 pixels.
 void TitleBillboard::Draw(s32 x, s32 y, s32 z) {
-    s32 centerX = _s32_div_f(x - TITLE_CENTER_X, 0x80);
-    s32 centerY = _s32_div_f(-(y - TITLE_CENTER_Y), 0x60);
-    u32 halfWidth = (u32) (mWidth << 12) >> 8;
-    s32 halfHeight = _u32_div_f(mHeight << 12, 0xc0);
+    s32 centerX = (x - TITLE_CENTER_X) / 128;
+    s32 centerY = -(y - TITLE_CENTER_Y) / 96;
+    s32 halfWidth = (u32) (mWidth << 12) >> 8;
+    s32 halfHeight = (u32) (mHeight << 12) / 192;
     reg_G3_TEXCOORD = 0;
-    u32 topBits = (u16) (s16) (centerY + halfHeight) << 16;
-    u32 left = (u16) (s16) (centerX - halfWidth);
-    reg_G3_VTX_16 = left | topBits;
+    reg_G3_VTX_16 = PACK_HALFWORDS_S16(centerX - halfWidth, centerY + halfHeight);
     reg_G3_VTX_16 = (u16) (s16) z;
     reg_G3_TEXCOORD = (u16) (s16) (mWidth << 4);
-    u32 right = (u16) (s16) (centerX + halfWidth);
-    reg_G3_VTX_XY = right | topBits;
-    reg_G3_TEXCOORD = (u16) (s16) (mWidth << 4) | (u16) (s16) (mHeight << 4) << 16;
-    u32 bottomBits = (u16) (s16) (centerY - halfHeight) << 16;
-    reg_G3_VTX_XY = right | bottomBits;
+    reg_G3_VTX_XY = PACK_HALFWORDS_S16(centerX + halfWidth, centerY + halfHeight);
+    reg_G3_TEXCOORD = PACK_HALFWORDS_S16(mWidth << 4, mHeight << 4);
+    reg_G3_VTX_XY = PACK_HALFWORDS_S16(centerX + halfWidth, centerY - halfHeight);
     reg_G3_TEXCOORD = (u16) (s16) (mHeight << 4) << 16;
-    reg_G3_VTX_XY = left | bottomBits;
+    reg_G3_VTX_XY = PACK_HALFWORDS_S16(centerX - halfWidth, centerY - halfHeight);
 }
 
 // As Draw, with the size multiplied by scale.
 void TitleBillboard::DrawScaled(s32 x, s32 y, s32 z, s32 scale) {
-    s32 centerX = _s32_div_f(x - TITLE_CENTER_X, 0x80);
-    s32 centerY = _s32_div_f(-(y - TITLE_CENTER_Y), 0x60);
-    s64 wideScale = scale;
-    s32 halfWidth = MUL_FIXED12_ROUNDED((s32) ((u32) (mWidth << 12) >> 8), wideScale);
-    s64 baseHeight = _u32_div_f(mHeight << 12, 0xc0);
-    s32 halfHeight = (s32) ((baseHeight * wideScale + 0x800) >> 12);
+    s32 centerX = (x - TITLE_CENTER_X) / 128;
+    s32 centerY = -(y - TITLE_CENTER_Y) / 96;
+    s32 halfWidth = MUL_FIXED12_ROUNDED((s32) ((u32) (mWidth << 12) >> 8), scale);
+    s32 halfHeight = MUL_FIXED12_ROUNDED((s32) ((u32) (mHeight << 12) / 192), scale);
     reg_G3_TEXCOORD = 0;
-    u32 topBits = (u16) (s16) (centerY + halfHeight) << 16;
-    u32 left = (u16) (s16) (centerX - halfWidth);
-    reg_G3_VTX_16 = left | topBits;
+    reg_G3_VTX_16 = PACK_HALFWORDS_S16(centerX - halfWidth, centerY + halfHeight);
     reg_G3_VTX_16 = (u16) (s16) z;
     reg_G3_TEXCOORD = (u16) (s16) (mWidth << 4);
-    u32 right = (u16) (s16) (centerX + halfWidth);
-    reg_G3_VTX_XY = right | topBits;
-    reg_G3_TEXCOORD = (u16) (s16) (mWidth << 4) | (u16) (s16) (mHeight << 4) << 16;
-    u32 bottomBits = (u16) (s16) (centerY - halfHeight) << 16;
-    reg_G3_VTX_XY = right | bottomBits;
+    reg_G3_VTX_XY = PACK_HALFWORDS_S16(centerX + halfWidth, centerY + halfHeight);
+    reg_G3_TEXCOORD = PACK_HALFWORDS_S16(mWidth << 4, mHeight << 4);
+    reg_G3_VTX_XY = PACK_HALFWORDS_S16(centerX + halfWidth, centerY - halfHeight);
     reg_G3_TEXCOORD = (u16) (s16) (mHeight << 4) << 16;
-    reg_G3_VTX_XY = left | bottomBits;
+    reg_G3_VTX_XY = PACK_HALFWORDS_S16(centerX - halfWidth, centerY - halfHeight);
 }
 
 #pragma thumb on
@@ -276,14 +266,14 @@ void DrawTitleBillboardPart(TitleBillboard *sprite, s32 left, s32 top, s32 right
     s32 halfWidth = Abs(((right - left) << 12) / 0x100);
     s32 halfHeight = Abs((((s32) bottom - top) << 12) / 0xc0);
     reg_G3_TEXCOORD = (u16) (left << 20 >> 16) | (u16) (top << 20 >> 16) << 16;
-    reg_G3_VTX_16 = (u16) (s16) (x - halfWidth) | (u16) (s16) (y + halfHeight) << 16;
+    reg_G3_VTX_16 = PACK_HALFWORDS_S16(x - halfWidth, y + halfHeight);
     reg_G3_VTX_16 = (u16) (s16) z;
     reg_G3_TEXCOORD = (u16) (right << 20 >> 16) | (u16) (top << 20 >> 16) << 16;
-    reg_G3_VTX_XY = (u16) (s16) (x + halfWidth) | (u16) (s16) (y + halfHeight) << 16;
+    reg_G3_VTX_XY = PACK_HALFWORDS_S16(x + halfWidth, y + halfHeight);
     reg_G3_TEXCOORD = (u16) (right << 20 >> 16) | (u16) (bottom << 20 >> 16) << 16;
-    reg_G3_VTX_XY = (u16) (s16) (x + halfWidth) | (u16) (s16) (y - halfHeight) << 16;
+    reg_G3_VTX_XY = PACK_HALFWORDS_S16(x + halfWidth, y - halfHeight);
     reg_G3_TEXCOORD = (u16) (left << 20 >> 16) | (u16) (bottom << 20 >> 16) << 16;
-    reg_G3_VTX_XY = (u16) (s16) (x - halfWidth) | (u16) (s16) (y - halfHeight) << 16;
+    reg_G3_VTX_XY = PACK_HALFWORDS_S16(x - halfWidth, y - halfHeight);
 }
 
 // As DrawTitleSpritePart, with the size multiplied by scale.
@@ -441,11 +431,11 @@ void Back::Draw(s32 frame) {
     reg_G3_END_VTXS = 0;
     SetTitleSpriteTexture(&mShine, 0x00050000);
     reg_G3_POLYGON_ATTR = 0x211f40c0;
-    s32 shineFrames = frame - 0x1c2;
-    if ((_u32_div_f(shineFrames, 40) & 15) == 0) {
+    u32 shineFrames = frame - 0x1c2;
+    if (((shineFrames / 40) & 15) == 0) {
         reg_G3_BEGIN_VTXS = 1;
-        s32 travel = (u32) shineFrames % 40 * 0x2328;
-        s32 offsetX = _u32_div_f(travel, 40) - 0x1194;
+        u32 travel = shineFrames % 40 * 0x2328;
+        s32 offsetX = travel / 40 - 0x1194;
         reg_G3_TEXCOORD = 0;
         reg_G3_VTX_16 = (u16) (s16) (offsetX - 0x52c);
         reg_G3_VTX_16 = 0xfff6;
@@ -495,14 +485,14 @@ void Land::DrawScenery(u32 frame) {
     cosX = TitleCos(angle);
     sinY = TitleSin(angle);
     cosScale = TitleCos(angle);
-    DrawOnidrill(onidrillFrame, (_ll_mul(cosX, 0x1770) + 0x800) >> 12, sinY - 0xfa0, -2, (FIXED12_UNIT - cosScale) / 2,
+    DrawOnidrill(onidrillFrame, MUL_FIXED12_ROUNDED(cosX, 0x1770), sinY - 0xfa0, -2, (FIXED12_UNIT - cosScale) / 2,
                  ANGLE_QUARTER_TURN);
 }
 
 // Draws a sprite at a pixel position with the given alpha, 0x1000 being opaque.
 void DrawTitleBillboardAlpha(void *owner, TitleBillboard *sprite, s32 x, s32 y, s16 alpha) {
     SetTitleSpriteTexture(sprite, 0x000f0000);
-    reg_G3_POLYGON_ATTR = (_s32_div_f(alpha * 31, FIXED12_UNIT) << 16) | 0x010000c0;
+    reg_G3_POLYGON_ATTR = (((alpha * 31) / FIXED12_UNIT) << 16) | 0x010000c0;
     reg_G3_BEGIN_VTXS = 1;
     sprite->Draw(x << 12, y << 12, -1);
     reg_G3_END_VTXS = 0;
@@ -554,9 +544,9 @@ void Land::DrawOnidrill(s32 frame, s32 x, s32 y, s32 z, s32 scale, s32 angle) {
 void SetWaveTexCoord(s32 frame, s16 column, s16 row) {
     s32 angle = frame * 200 + (column + row) * 0x960;
     s32 amplitude = row + 5;
-    s32 texT = (row << 16) + _s32_div_f((amplitude * TitleSin(angle)) << 12, 0x2800);
+    s32 texT = (row << 16) + ((amplitude * TitleSin(angle)) << 12) / 0x2800;
     s32 clampedT = TitleMin(gWaveTexTMax, texT);
-    s32 texS = (column << 16) + _s32_div_f((amplitude * TitleCos(angle)) << 12, 0x2800);
+    s32 texS = (column << 16) + ((amplitude * TitleCos(angle)) << 12) / 0x2800;
     reg_G3_TEXCOORD = (u16) (texS << 8 >> 16) | (u16) (clampedT << 8 >> 16) << 16;
 }
 

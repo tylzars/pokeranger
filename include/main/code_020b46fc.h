@@ -38,9 +38,7 @@ extern Microphone *gMicrophone;
 extern s32 gMicBufferFullCount;
 
 extern "C" {
-s32 _u32_div_f(s32 a, s32 b);
 void DC_FlushRange(const void *a, u32 b);
-s32 _ll_udiv(u64 a, u64 b);
 u64 _ll_mul(u64 a, u64 b);
 }
 
