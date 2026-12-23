@@ -1,6 +1,7 @@
+#include "main/code_02005fe8.h"
+#include "main/code_02006d48.h"
 #include "main/code_020b7ce0.h"
 #include "main/code_020dc684.h"
-#include "main/code_02005fe8.h"
 #include "main/code_02047210.h"
 #include "code_020c1734.h"
 #include "main/code_02006e80.h"
@@ -25,7 +26,9 @@
 #include "main/code_020346f0.h"
 #include "main/code_020b1218.h"
 
-#pragma thumb on
+void Character::ClearPaletteAnim() {
+    mPaletteAnim = NULL;
+}
 
 static inline s32 WrapHeading(s32 heading) {
     if (heading > 0x3244) {

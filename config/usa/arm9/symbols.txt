@@ -6251,7 +6251,7 @@ _ZZ24LookupFlashPaletteNumberiE20gFlashPaletteNumbers kind:data(any) addr:0x020d
 @5063 kind:data(any) addr:0x020dc698 local
 gOutlinePulseColors kind:data(any) addr:0x020dc6ac
 gToonTable kind:data(any) addr:0x020dc6d4
-@6492 kind:data(any) addr:0x020dc714 local
+@6496 kind:data(any) addr:0x020dc714 local
 gPlayerIdCharacters kind:data(any) addr:0x020dc730 local
 gRideData kind:data(any) addr:0x020dc748 local
 gPlayerObjDescNames kind:data(any) addr:0x020dc784 local
