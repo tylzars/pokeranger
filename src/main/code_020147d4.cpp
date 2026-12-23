@@ -570,7 +570,7 @@ void func_020152f4(Unk020f18ac *a, s32 b) {
     }
 }
 
-void func_020152dc(Unk020f18ac *a, s32 *b, s32 *c, s32 *d, s32 *e) {
+void func_020152dc(Unk020f18ac *a, u32 *b, s32 *c, u32 *d, s32 *e) {
     *b = a->mUnk_000c;
     *c = a->mUnk_000d;
     *d = a->mUnk_000e;

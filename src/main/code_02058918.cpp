@@ -68,7 +68,7 @@ Unk02059db8E *func_02059a24(Unk02059db8E *a, Map *b, Unk02059db8J *c, Unk020519c
                 if (y < 0) {
                     y = 0;
                 }
-                x = *(u16 *) (e->mUnk_144 + y * 100 + 42);
+                x = e->mUnk_144[y].mUnk_2a;
             }
             if (x == 100) {
                 for (i = 0; i < c->mUnk_04 - 46; i++) {
@@ -83,9 +83,9 @@ Unk02059db8E *func_02059a24(Unk02059db8E *a, Map *b, Unk02059db8J *c, Unk020519c
         a->mUnk_00 = data_020f44bc->mUnk_04.mUnk_04;
     }
     {
-        Unk020f44d0 *g = data_020f44d0;
-        g->mUnk_04 = a->mUnk_00;
-        g->mUnk_00 = g->mUnk_04;
+        Unk02048accD *g = data_020f44d0;
+        g->mUnk_00.mUnk_04 = a->mUnk_00;
+        g->mUnk_00.mUnk_00 = g->mUnk_00.mUnk_04;
     }
     if (a->mUnk_260 != 0) {
         a->mUnk_254 = (Unk02059db8 *) __cxa_vec_new(a->mUnk_260, 36, 8, (void (*)(void *)) func_0205b5e4,

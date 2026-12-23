@@ -133,7 +133,7 @@ static inline void func_ov008_020fb0c0_inline7(Unk02096248 *a, u32 b) {
 
 ModeStaffroll::ModeStaffroll() {
     Unk020fc4f4G m[3];
-    u8 *r7;
+    u32 *r7;
     void *b3;
     u16 **t1;
     u16 **t2;
@@ -176,7 +176,7 @@ ModeStaffroll::ModeStaffroll() {
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 1;
     reg_GX_DISPCNT = reg_GX_DISPCNT & ~0xe000;
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0xe000;
-    r7 = (u8 *) func_020b20e8(0x9880);
+    r7 = (u32 *) func_020b20e8(0x9880);
     Unk020f4fd0 g;
     Unk02096248 font;
     Unk020b4f84 u;
@@ -187,7 +187,7 @@ ModeStaffroll::ModeStaffroll() {
     Unk020f4fd0 *gp = func_ov008_020fb0c0_inline2();
     func_02096468(&font, gp->mUnk_00);
     for (i = 0; i < 0x131; i++) {
-        func_02096610(&font, 1, 2, (u32 *) r7 + i * 32);
+        func_02096610(&font, 1, 2, r7 + i * 32);
         func_02096524(&font);
         func_020965f0(&font, 1, 1);
         func_ov008_020fb0c0_inline7(&font, i + 32);
@@ -232,20 +232,20 @@ ModeStaffroll::ModeStaffroll() {
         s32 a1 = v2 >> 4;
         s32 a2 = -v1 >> 4;
         s32 a3 = v1 >> 4;
-        s16 *o = (s16 *) (mUnk_54 + i);
-        o[3] = a1;
-        o[7] = a2;
-        o[11] = a3;
-        o[15] = a1;
-        o = (s16 *) (mUnk_58 + i);
-        o[3] = a1;
-        o[7] = a2;
-        o[11] = a3;
-        o[15] = a1;
+        Unk020fa8b0A *o = mUnk_54 + i;
+        o[0].mUnk_06 = a1;
+        o[1].mUnk_06 = a2;
+        o[2].mUnk_06 = a3;
+        o[3].mUnk_06 = a1;
+        o = mUnk_58 + i;
+        o[0].mUnk_06 = a1;
+        o[1].mUnk_06 = a2;
+        o[2].mUnk_06 = a3;
+        o[3].mUnk_06 = a1;
     }
     VBlankIntrWait();
     func_020b46d8(&f1, "/staffroll/staffroll_frame_t");
-    r7 = (u8 *) func_020b20e8(func_ov008_020fb0c0_inline3(&f1, 1));
+    r7 = (u32 *) func_020b20e8(func_ov008_020fb0c0_inline3(&f1, 1));
     func_020b44a0(&f1, r7, 0);
     DC_FlushRange(r7, func_020b4554(&f1));
     GX_BeginLoadTex();
@@ -253,7 +253,7 @@ ModeStaffroll::ModeStaffroll() {
     GX_EndLoadTex();
     func_020b20b0(r7);
     func_020b46d8(&f2, "/staffroll/staffroll_frame_p");
-    r7 = (u8 *) func_020b20e8(func_ov008_020fb0c0_inline4(&f2, 1));
+    r7 = (u32 *) func_020b20e8(func_ov008_020fb0c0_inline4(&f2, 1));
     func_020b44a0(&f2, r7, 0);
     DC_FlushRange(r7, func_020b4554(&f2));
     GX_BeginLoadTexPltt();

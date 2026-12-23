@@ -204,9 +204,9 @@ FactoryBase *ModeTitle::func_v118() {
     s32 r;
     s32 t;
     mUnk_12c.func_ov000_020fcc28();
-    func_02098b48(OFFSET_PTR(Unk020f4754, this, 0xc0));
+    func_02098b48(&mUnk_c0);
     {
-        Unk020aef18E l(OFFSET_PTR(void, this, 0x15c));
+        Unk020aef18E l(&mUnk_15c);
         r = mUnk_194->func_v2();
     }
     t = mUnk_194->func_v6();
@@ -219,9 +219,9 @@ FactoryBase *ModeTitle::func_v118() {
                 case 1:
                     return data_020f18f8;
                 case 2:
-                    return (FactoryBase *) data_020f18ec;
+                    return data_020f18ec;
                 case 4:
-                    return (FactoryBase *) data_020f18d0;
+                    return data_020f18d0;
             }
         } else {
             func_ov000_020fc298(r, 0);
@@ -243,7 +243,7 @@ void ModeTitle::func_ov000_020fc298(s32 a, s32 b) {
         delete mUnk_194;
     }
     {
-        Unk020aef18E l(OFFSET_PTR(void, this, 0x15c));
+        Unk020aef18E l(&mUnk_15c);
         switch (a) {
             case 21:
                 mUnk_194 = new MenuSetUpSub(u);

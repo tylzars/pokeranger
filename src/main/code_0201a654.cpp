@@ -29,7 +29,7 @@ static char data_020e5224[] = "mission/";
 s32 func_0201b088(Unk0201b174 *a) {
     Unk020f18b4 *g;
     s32 c;
-    u8 *p;
+    Unk0201a654A *p;
 
     func_0201b8c0(a);
     a->mUnk_000 = a->mUnk_002;
@@ -41,22 +41,22 @@ s32 func_0201b088(Unk0201b174 *a) {
                 if (c < 0) {
                     c = 0;
                 }
-                p = g->mUnk_144 + c * 100;
+                p = g->mUnk_144 + c;
                 func_020d59ac(a->mUnk_164, data_020e5224);
-                func_020d5918(a->mUnk_164, (const char *) p + 0x2c);
+                func_020d5918(a->mUnk_164, p->mUnk_2c);
                 func_020d59ac(a->mUnk_1a4, "mission/script_");
-                func_020d5918(a->mUnk_1a4, (const char *) p + 0x2c);
+                func_020d5918(a->mUnk_1a4, p->mUnk_2c);
                 func_020d59ac(a->mUnk_1e4, "mission/param_");
-                func_020d5918(a->mUnk_1e4, (const char *) p + 0x2c);
+                func_020d5918(a->mUnk_1e4, p->mUnk_2c);
             } else {
                 g = data_020f18b4;
                 c = a->mUnk_000 - 0x1000;
                 if (c < 0) {
                     c = 0;
                 }
-                p = g->mUnk_144 + c * 100;
+                p = g->mUnk_144 + c;
                 func_020d59ac(a->mUnk_164, data_020e5224);
-                func_020d5918(a->mUnk_164, (const char *) p + 0x2c);
+                func_020d5918(a->mUnk_164, p->mUnk_2c);
             }
         }
         return func_0201b174(a);
@@ -364,7 +364,7 @@ void func_0201a7d8(Unk020f18b4 *a) {
     Unk020f18acC *p = data_020f18ac->mUnk_0018.mUnk_00;
     s32 i;
     for (i = 0; i < 7; i++) {
-        *(Unk0201a654A *) (a->mUnk_144 + (i + 57) * 100) = *(Unk0201a654A *) &p[i];
+        a->mUnk_144[i + 57] = *(Unk0201a654A *) &p[i];
     }
 }
 

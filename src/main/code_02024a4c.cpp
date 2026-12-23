@@ -353,17 +353,6 @@ static inline s32 func_02024a4c_inline2(const Vec3 *w, const Vec3 *t) {
     s32 z = w->z - t->z;
     return FX_Sqrt(MUL_FIXED12_NO_ROUND(x, x) + MUL_FIXED12_NO_ROUND(z, z));
 }
-static inline void func_02024a4c_inline(Vec3 *g) {
-    if (data_020f44bc->mUnk_6f2c) {
-        *(Unk02040480A *) g = *(Unk02040480A *) &data_020f44bc->mUnk_6f2c->mUnk_19ec;
-    } else {
-        Vec3 z;
-        z.z = 0;
-        z.y = 0;
-        z.x = 0;
-        *(Unk02040480A *) g = *(Unk02040480A *) &z;
-    }
-}
 void func_02024a4c(CaptureLine *a) {
     s32 i;
     s32 s;
@@ -383,7 +372,7 @@ void func_02024a4c(CaptureLine *a) {
                 } else {
                     if (func_02024a4c_inline2(&a->mUnk_dd60[i].mUnk_08, &t) < 0x800) {
                         Vec3 g;
-                        func_02024a4c_inline(&g);
+                        g = func_02024a4c_inline();
                         s32 x = func_020b2bd4(&data_020f44bc->mUnk_04, 256);
                         m = func_020b2bd4(&data_020f44bc->mUnk_04, 192);
                         func_020b1468(&o, g.x + ((x + 8) << 9), 0, g.z + ((m + 3) << 9));

@@ -43,13 +43,13 @@ Unk0201c78c *func_0201c78c(Unk0201c78c *a, Unk0201c78c *b, Unk02014c24 *c) {
     if (b->mUnk_00 >= 0x1000) {
         Unk020f18b4 *d = data_020f18b4;
         s32 t = b->mUnk_00 - 0x1000;
-        u8 *e;
+        Unk0201a654A *e;
         if (t < 0) {
             t = 0;
         }
-        e = d->mUnk_144 + t * 100;
-        a->mUnk_04 = *(u16 *) (e + 0x4c);
-        a->mUnk_0c = e[0x20] == 0 && e[0x21] == 0;
+        e = d->mUnk_144 + t;
+        a->mUnk_04 = e->mUnk_4c;
+        a->mUnk_0c = e->mUnk_20 == 0 && e->mUnk_21 == 0;
     }
     a->mUnk_10 = (s32) data_020f18b4->mUnk_134;
     if (a->mUnk_10 != 0) {
@@ -217,7 +217,7 @@ Unk02040018E *func_0201c46c(Unk0201c46c *a) {
             if (y < 0) {
                 y = 0;
             }
-            y = *(u16 *) (data_020f18b4->mUnk_144 + y * 100 + 0x2a);
+            y = data_020f18b4->mUnk_144[y].mUnk_2a;
         }
         l.mUnk_04 = y;
         l.mUnk_10 = 0;

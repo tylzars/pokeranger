@@ -14,6 +14,7 @@ struct Unk020fa8b0A {
     void func_ov008_020fa8b0(s16 b, s16 c, u32 d, u32 e, u32 f, u32 g, u32 h, u32 i, u32 j, u32 k, u32 l);
     /* 00 */ u32 mUnk_00;
     /* 04 */ u16 mUnk_04;
+    /* 06 */ s16 mUnk_06;
 };
 
 struct Unk020fa8b0B {

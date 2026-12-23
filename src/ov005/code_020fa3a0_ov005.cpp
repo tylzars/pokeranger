@@ -1192,13 +1192,13 @@ s32 MenuNameselectConfirm::func_v2() {
                 case 14:
                     mUnk_0004.func_v2(33);
                     mUnk_1178 = 3;
-                    func_0208e938(&mUnk_10a0, (signed char) (u8) r, 6, 6, 2, 10, 5);
+                    func_0208e938(&mUnk_10a0, (u8) r, 6, 6, 2, 10, 5);
                     mUnk_1174 = 34;
                     break;
                 case 15:
                     mUnk_0004.func_v2(32);
                     mUnk_1178 = 3;
-                    func_0208e938(&mUnk_10a0, (signed char) (u8) r, 6, 6, 2, 10, 5);
+                    func_0208e938(&mUnk_10a0, (u8) r, 6, 6, 2, 10, 5);
                     mUnk_1174 = 32;
                     break;
             }

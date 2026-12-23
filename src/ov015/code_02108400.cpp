@@ -46,10 +46,10 @@ MacHead GetMacHead(void *address) {
 
 BOOL ResetIfEndRequested() {
     if (GetRequestedState() == WIRELESS_STATE_FINISHED) {
-        u8 *control = GetWirelessControl();
-        if (*(u32 *) (control + 0x1c) == 0) {
+        WirelessControl *control = GetWirelessControl();
+        if (control->mIsEndResetSent == 0) {
             ResetWireless();
-            *(u32 *) (control + 0x1c) = 1;
+            control->mIsEndResetSent = 1;
         }
         return TRUE;
     }
@@ -746,7 +746,7 @@ BOOL StopParentScan() {
 }
 
 BOOL ConnectToParent() {
-    u8 *ssid = GetConnectSsid();
+    u32 *ssid = GetConnectSsid();
     ScannedBeacon *beacon = GetBeaconBuffer();
     s32 result = StartConnectEx(ReceiveConnectReply, beacon, ssid, 1, 0);
     if (result != 2) {
@@ -869,7 +869,7 @@ enum BeaconTagWord {};
 u16 func_ov015_0210922c(Unk0210922c *gameParameter, u32 workMemory) {
     u8 ownMac[8];
     GetParentParameter();
-    WirelessControl *control = (WirelessControl *) GetWirelessControl();
+    WirelessControl *control = GetWirelessControl();
     u32 remainder = workMemory & 31;
     if (remainder != 0) {
         workMemory += 32 - remainder;
@@ -1138,7 +1138,7 @@ void func_ov015_02108ec0(u32 peerId) {
 }
 
 s32 func_ov015_02108ea4() {
-    if (*(u32 *) (GetWirelessControl() + 32) != 0) {
+    if (GetWirelessControl()->mIsFinished != 0) {
         return 0;
     }
     return GetLinkLevel();
@@ -1290,16 +1290,16 @@ void func_ov015_02108c9c() {
         case WIRELESS_STATE_PARENT_OPEN:
         case WIRELESS_STATE_CHILD_JOINED:
             if (GetConnectedFlag() == 0) {
-                u8 *control = GetWirelessControl();
+                WirelessControl *control = GetWirelessControl();
                 ResetWireless();
-                *(u32 *) (control + 28) = 1;
+                control->mIsEndResetSent = 1;
             }
             break;
     }
 }
 
 u32 func_ov015_02108c8c() {
-    return *(u32 *) (GetWirelessControl() + 32);
+    return GetWirelessControl()->mIsFinished;
 }
 
 void SetBeaconState(u32 state) {

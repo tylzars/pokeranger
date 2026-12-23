@@ -3690,7 +3690,7 @@ FactoryBase *ModeCommu::func_ov013_020feab8(s32 b, s32 c) {
                 s32 i;
                 s32 h = 4;
                 s32 z = 0;
-                if ((u32) mUnk_bd78 < 5) {
+                if (mUnk_bd78 < 5) {
                     h = mUnk_bd78;
                 }
                 for (i = 0; i < h; i++) {
@@ -3750,7 +3750,7 @@ FactoryBase *ModeCommu::func_ov013_020fe7e4(s32 b, s32 c) {
             mUnk_bd6e = 1;
             break;
         case 1:
-            if (func_ov015_021086a8((u8 *) mUnk_bc48, func_ov013_02106f20, (u32) mUnk_bc44) == 0) {
+            if (func_ov015_021086a8(mUnk_bc48, func_ov013_02106f20, (u32) mUnk_bc44) == 0) {
                 func_ov013_020faf98(0);
                 func_ov015_02108784();
             } else {
@@ -5748,13 +5748,13 @@ s32 ModeCommu::func_ov013_020fac8c() {
             case 14:
             case 35:
                 mUnk_008c.func_v2(33);
-                func_0208e938(&mUnk_b540, (s8) (u8) r, 6, 6, 2, 10, 5);
+                func_0208e938(&mUnk_b540, (u8) r, 6, 6, 2, 10, 5);
                 mUnk_bd80 = 0;
                 return 1;
             case 15:
             case 36:
                 mUnk_008c.func_v2(32);
-                func_0208e938(&mUnk_b540, (s8) (u8) r, 6, 6, 2, 10, 5);
+                func_0208e938(&mUnk_b540, (u8) r, 6, 6, 2, 10, 5);
                 mUnk_bd80 = 1;
                 return 1;
         }
@@ -5780,7 +5780,7 @@ void ModeCommu::func_ov013_020fabac(s32 b, u16 **c) {
     for (i = 0; i < n; i++) {
         func_ov013_0210153c(i, c[i]);
         func_0208e140(mUnk_b5e4[i], 116, (s16) (i * 28 - 68));
-        func_0208e468(mUnk_b5e4[i], 116, (s16) (i * 28 + 44), z, 8);
+        func_0208e468(mUnk_b5e4[i], 116, i * 28 + 44, z, 8);
         func_0208e020(mUnk_b5e4[i], y);
     }
     for (; i < 5; i++) {
@@ -5817,7 +5817,7 @@ void ModeCommu::func_ov013_020fa848(s32 b, s32 c, u16 **d) {
     f = mUnk_bd7c;
     if (e != f) {
         h = (f + 4) % 5;
-        if ((u32) f < (u32) e) {
+        if (f < (u32) e) {
             if (e - f > 1) {
                 mUnk_bd7c = e - 1;
                 z = 0;
@@ -5944,7 +5944,7 @@ s32 ModeCommu::func_ov013_020fa61c() {
     u32 t[4];
     s64 f;
     s64 g;
-    func_020152dc(data_020f18ac, (s32 *) &b, &c, (s32 *) &d, &e);
+    func_020152dc(data_020f18ac, &b, &c, &d, &e);
     if (GetDate(t) == 0) {
         f = d;
         g = t[2];

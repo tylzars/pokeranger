@@ -174,7 +174,7 @@ u8 *func_020b090c(UnkStruct_020b0a74 *a, s32 b, s32 c) {
                 if (g < 0) {
                     g = 0;
                 }
-                c = *(u16 *) (q->mUnk_144 + g * 100 + 0x2a);
+                c = q->mUnk_144[g].mUnk_2a;
             }
         }
     }

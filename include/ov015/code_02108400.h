@@ -286,6 +286,10 @@ struct WirelessControl {
     /* 0x48 */ u16 mFirstWords[12];
     /* 0x60 */ u16 mSecondWords[12];
     /* 0x78 */ u32 mSsid[2];
+    /* 0x80 */ u8 pad_80[0x10];
+    /* 0x90 */ u8 mUnk_90[0x1c4];
+    /* 0x254 */ WirelessTransfer mUnk_254;
+    /* 0x274 */ u8 pad_274[0x10];
 };
 
 // Data that a parent spreads over its beacons, gathered chunk by chunk.

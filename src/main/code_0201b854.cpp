@@ -105,11 +105,10 @@ s32 func_0201bc7c(Unk02003260A *a, s32 playerIndex, Unk02040018E *map, Vec3 *pos
     s32 i;
     s32 count;
     Vec3 *k;
-    Vec3 g;
     Unk0201b854D *trigger;
 
     mapId = map->mUnk_08;
-    *(Unk02040480A *) &g = *(Unk02040480A *) &map->mUnk_19ec;
+    Vec3 g = map->mUnk_19ec;
     k = &g;
     if (a->mUnk_10 != 0 && a->mUnk_10->mEventCount != 0) {
         trigger = a->mUnk_10->mEventList;

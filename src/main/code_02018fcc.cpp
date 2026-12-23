@@ -107,8 +107,8 @@ s32 func_02018fcc(Unk020194b0 *a) {
                 if (k < 0) {
                     k = 0;
                 }
-                u8 *t = data_020f18b4->mUnk_144 + k * 100;
-                u8 *u = t + 0x20;
+                Unk0201a654A *t = data_020f18b4->mUnk_144 + k;
+                u8 *u = &t->mUnk_20;
                 g = *u != 0 ? 1 : 0;
             }
             if (g != 0) {

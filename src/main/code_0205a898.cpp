@@ -339,7 +339,7 @@ Vec3 func_0205b12c(s32 a) {
 
 void func_0205b10c(Unk02059db8 *a, Unk02059db8E *b, Unk02059db8D *c, Map *d, s32 e) {
     b->mUnk_08.mUnk_08[c->mUnk_0c].mUnk_04 = 1;
-    a->mUnk_12 = func_02056650((Unk02048accD *) data_020f44d0, c->mUnk_0c);
+    a->mUnk_12 = func_02056650(data_020f44d0, c->mUnk_0c);
 }
 
 Unk02003260A *func_0205afc8(Unk02059db8 *a, Unk02059db8E *b, Unk02059db8D *c, Unk02040018E *d, s32 e) {
@@ -356,7 +356,7 @@ Unk02003260A *func_0205afc8(Unk02059db8 *a, Unk02059db8E *b, Unk02059db8D *c, Un
         if (f != 0) {
             if (a->mUnk_0c != 0) {
                 if (func_020561bc(&b->mUnk_08, n) != 0) {
-                    a->mUnk_12 = func_02056650((Unk02048accD *) data_020f44d0, c->mUnk_0c);
+                    a->mUnk_12 = func_02056650(data_020f44d0, c->mUnk_0c);
                     if (a->mUnk_12 == 0) {
                         return 0;
                     }

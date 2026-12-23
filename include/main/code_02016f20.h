@@ -25,7 +25,10 @@ s32 func_020178c4(Unk02017a30 *party);
 s32 func_0201795c(Unk02017a30 *party);
 s32 func_02017984(Unk02017a30 *party);
 
+struct Unk020f398cC;
+
 typedef struct Unk020f398c {
+    Unk020f398cC *func_ov002_0210612c(s32 b);
     /* 00 */ Unk020f398cB *mUnk_00;
     /* 04 */ void *mUnk_04;
     /* 08 */ u8 *mUnk_08;

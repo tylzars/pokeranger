@@ -691,7 +691,7 @@ MapSpecialDragonFire::MapSpecialDragonFire(Unk02040018E *a, const Unk0205d34cA *
         if (t < 0) {
             t = 0;
         }
-        v = *(u16 *) (q->mUnk_144 + t * 100 + 0x2a);
+        v = q->mUnk_144[t].mUnk_2a;
     }
     if (v < 1) {
         func_v6(0);

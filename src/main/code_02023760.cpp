@@ -272,18 +272,9 @@ void func_02023d78(CaptureLine *a) {
     s32 i;
     for (i = 0; i < 10; i++) {
         Vec3 w;
-        Vec3 v;
         s32 x;
         s32 z;
-        if (data_020f44bc->mUnk_6f2c) {
-            *(Unk02040480A *) &v = *(Unk02040480A *) &data_020f44bc->mUnk_6f2c->mUnk_19ec;
-        } else {
-            Vec3 t;
-            t.z = 0;
-            t.y = 0;
-            t.x = 0;
-            *(Unk02040480A *) &v = *(Unk02040480A *) &t;
-        }
+        const Vec3 &v = func_02024a4c_inline();
         x = v.x;
         z = v.z;
         if (a->mUnk_de78[i].mUnk_00 != 0) {
@@ -397,8 +388,6 @@ void func_02023760(CaptureLine *a) {
     s32 i;
     for (i = 0; i < 4; i++) {
         Vec3 *v1;
-        Vec3 v2;
-        Vec3 v3;
         s32 r8;
         s32 r7;
         s32 r6;
@@ -410,7 +399,8 @@ void func_02023760(CaptureLine *a) {
         if (v1 == 0) {
             continue;
         }
-        *(Unk02040480A *) &v2 = *(Unk02040480A *) v1;
+        Vec3 v2 = *v1;
+        Vec3 v3;
         Unk02023760A k = func_02023760_inline2(data_020f44bc->mUnk_6f2c, &v2);
         r8 = a->mUnk_ddd8[i].mUnk_00;
         r7 = a->mUnk_ddd8[i].mUnk_04;

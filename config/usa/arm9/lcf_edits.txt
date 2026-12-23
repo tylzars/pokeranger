@@ -1776,7 +1776,7 @@ alias func_02015280 _Z13func_02015280P11Unk020f18ac 0
 alias func_02015294 _Z13func_02015294P11Unk020f18ac 0
 alias func_0201529c _Z13func_0201529cP11Unk020f18ac 0
 alias func_020152d4 _Z13func_020152d4P11Unk020f18ac 0
-alias func_020152dc _Z13func_020152dcP11Unk020f18acPiS1_S1_S1_ 0
+alias func_020152dc _Z13func_020152dcP11Unk020f18acPjPiS1_S2_ 0
 alias func_020152f4 _Z13func_020152f4P11Unk020f18aci 0
 alias func_0201530c _Z13func_0201530cP11Unk020f18ac 0
 alias func_02015320 _Z13func_02015320P11Unk020f18aci 0

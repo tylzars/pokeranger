@@ -67,16 +67,7 @@ void func_020232e0(CaptureLine *a, s32 b, s32 c, s32 d) {
     Unk0206a318C t3;
     Unk0206a318C t4;
     s32 i;
-    UnkStruct_020f44bc_2 *p = data_020f44bc->mUnk_6f2c;
-    if (p != 0) {
-        *(Unk02040480A *) &v = *(Unk02040480A *) &p->mUnk_19ec;
-    } else {
-        Vec3 z;
-        z.z = 0;
-        z.y = 0;
-        z.x = 0;
-        *(Unk02040480A *) &v = *(Unk02040480A *) &z;
-    }
+    v = func_02024a4c_inline();
     func_020b1468(&v1, v.x + ((b + 8) << 9), 0, v.z + ((c + 3) << 9));
     switch (a->mUnk_e1f8) {
         case 9:

@@ -19,10 +19,11 @@
 #include "main/code_020027b8.h"
 #include "main/code_02007bc4.h"
 #include "main/code_020b44a0.h"
+#include "main/code_0205b6a0.h"
 
 #pragma thumb on
 
-Unk020f44d0 *data_020f44d0;
+Unk02048accD *data_020f44d0;
 
 s32 func_020567b8(Unk02040018E **a, s32 b) {
     return func_0205008c(*a, b);
@@ -70,7 +71,7 @@ Unk02048accD::Unk02048accD() {
     mUnk_00.mUnk_00 = 7;
     mUnk_00.mUnk_04 = 7;
     mUnk_08 = 0;
-    data_020f44d0 = (Unk020f44d0 *) this;
+    data_020f44d0 = this;
     func_020b46d8(&f, "map/gene_csv");
     mUnk_08 = (u8 *) func_020b20e8(func_020b4554(&f) * (this != 0 ? 1 : 1));
     func_020b44a0(&f, mUnk_08, 0);
@@ -176,7 +177,7 @@ void func_020561ec(Unk02059db8I *geneState, Map *map) {
         Unk02059db8K *e = &geneState->mUnk_08[i];
         if (e->mUnk_04 != 0 && e->mUnk_00 == 0 && e->mUnk_03 == 0) {
             s32 k = 1;
-            row = &((Unk02048accK *) data_020f44d0->mUnk_0c)[i];
+            row = &data_020f44d0->mUnk_0c[i];
             if (row->mUnk_0a != 0 && e->mUnk_05 == 0) {
                 k = 0;
             }
@@ -198,18 +199,18 @@ void func_020561ec(Unk02059db8I *geneState, Map *map) {
                 }
             }
             if (row->mUnk_0b == 1) {
-                Unk0205611cA *o = (Unk0205611cA *) map->mUnk_1ae0;
-                if ((o != NULL ? o->vfunc_25() : 0) == 0) {
+                MapSpecial *o = map->mUnk_1ae0;
+                if ((o != NULL ? o->func_v25() : 0) == 0) {
                     k = 0;
                 }
             } else if (row->mUnk_0b == 2) {
-                Unk0205611cA *o = (Unk0205611cA *) map->mUnk_1ae0;
-                if ((o != NULL ? o->vfunc_24() : 0) == 0) {
+                MapSpecial *o = map->mUnk_1ae0;
+                if ((o != NULL ? o->func_v24() : 0) == 0) {
                     k = 0;
                 }
             } else if (row->mUnk_0b == 3) {
-                Unk0205611cA *o = (Unk0205611cA *) map->mUnk_1ae0;
-                if ((o != NULL ? o->vfunc_23() : 0) == 0) {
+                MapSpecial *o = map->mUnk_1ae0;
+                if ((o != NULL ? o->func_v23() : 0) == 0) {
                     k = 0;
                 }
             }
@@ -245,10 +246,10 @@ void func_020561ec(Unk02059db8I *geneState, Map *map) {
         for (slot = 0; slot < 36; slot++) {
             Unk02059db8K *e = &geneState->mUnk_08[slot];
             if (e->mUnk_01 != 0) {
-                row = &((Unk02048accK *) data_020f44d0->mUnk_0c)[slot];
+                row = &data_020f44d0->mUnk_0c[slot];
                 if (row->mUnk_22 != 0) {
                     for (s32 m = 0; m < 36; m++) {
-                        s32 t = ((Unk02048accK *) data_020f44d0->mUnk_0c)[m].mUnk_00;
+                        s32 t = data_020f44d0->mUnk_0c[m].mUnk_00;
                         if (t == row->mUnk_22) {
                             geneState->mUnk_08[m].mUnk_02 = 1;
                             anyBlocked = 1;
@@ -261,7 +262,7 @@ void func_020561ec(Unk02059db8I *geneState, Map *map) {
                 }
                 if (row->mUnk_26 != 0) {
                     for (s32 m = 0; m < 36; m++) {
-                        s32 t = ((Unk02048accK *) data_020f44d0->mUnk_0c)[m].mUnk_00;
+                        s32 t = data_020f44d0->mUnk_0c[m].mUnk_00;
                         if (t == row->mUnk_26) {
                             geneState->mUnk_08[m].mUnk_03 = 1;
                             anyBlocked = 1;
@@ -284,11 +285,11 @@ void func_020561ec(Unk02059db8I *geneState, Map *map) {
             Unk02059db8K *e = &geneState->mUnk_08[j];
             if (e->mUnk_00 != 0) {
                 if (e->mUnk_02 != 0 || e->mUnk_03 != 0) {
-                    row = &((Unk02048accK *) data_020f44d0->mUnk_0c)[j];
+                    row = &data_020f44d0->mUnk_0c[j];
                     if (row->mUnk_2a != 0) {
                         if (row->mUnk_22 != 0) {
                             for (s32 m = 0; m < 36; m++) {
-                                s32 t = ((Unk02048accK *) data_020f44d0->mUnk_0c)[m].mUnk_00;
+                                s32 t = data_020f44d0->mUnk_0c[m].mUnk_00;
                                 if (t == row->mUnk_22) {
                                     geneState->mUnk_08[m].mUnk_02 = 0;
                                 }
@@ -301,7 +302,7 @@ void func_020561ec(Unk02059db8I *geneState, Map *map) {
                     if (row->mUnk_2b != 0) {
                         if (row->mUnk_26 != 0) {
                             for (s32 m = 0; m < 36; m++) {
-                                s32 t = ((Unk02048accK *) data_020f44d0->mUnk_0c)[m].mUnk_00;
+                                s32 t = data_020f44d0->mUnk_0c[m].mUnk_00;
                                 if (t == row->mUnk_26) {
                                     geneState->mUnk_08[m].mUnk_03 = 0;
                                 }
@@ -333,7 +334,7 @@ void func_020561ec(Unk02059db8I *geneState, Map *map) {
 
 BOOL func_020561bc(Unk02059db8I *geneState, s32 index) {
     if (geneState->mUnk_08[index].mUnk_00 != 0 && geneState->mUnk_08[index].mUnk_02 == 0) {
-        if (((Unk02048accK *) data_020f44d0->mUnk_0c)[index].mUnk_08 != 0) {
+        if (data_020f44d0->mUnk_0c[index].mUnk_08 != 0) {
             return TRUE;
         }
     }
@@ -342,12 +343,12 @@ BOOL func_020561bc(Unk02059db8I *geneState, s32 index) {
 
 void func_0205611c(Unk02059db8I *geneState, Unk02003260A *object, s32 row) {
     s32 kind = object->vfunc_10();
-    u32 geneId = ((Unk02048accK *) data_020f44d0->mUnk_0c)[row].mUnk_00;
+    u32 geneId = data_020f44d0->mUnk_0c[row].mUnk_00;
     s32 i;
     for (i = 0; i < 36; i++) {
         Unk02059db8K *entry = &geneState->mUnk_08[i];
         if (entry->mUnk_04 != 0) {
-            Unk02048accK *entryRow = &((Unk02048accK *) data_020f44d0->mUnk_0c)[i];
+            Unk02048accK *entryRow = &data_020f44d0->mUnk_0c[i];
             if (entryRow->mUnk_1e == 1) {
                 u16 wanted = entryRow->mUnk_14;
                 if ((wanted != 0 && wanted == geneId) || entryRow->mUnk_16 == kind || entryRow->mUnk_18 == kind ||

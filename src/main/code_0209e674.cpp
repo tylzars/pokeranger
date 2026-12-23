@@ -103,7 +103,7 @@ s32 UnkStruct_020a2fb4::func_0209e674(s32 b) {
                 if (t < 0) {
                     t = 0;
                 }
-                v = *(u16 *) (data_020f18b4->mUnk_144 + t * 100 + 0x2a);
+                v = data_020f18b4->mUnk_144[t].mUnk_2a;
             }
             mUnk_34[++mUnk_28] = v;
             break;

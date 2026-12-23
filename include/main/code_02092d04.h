@@ -175,13 +175,17 @@ struct Unk02092d04B {
     /* 96 */ u8 pad_96[2];
 };
 
-struct Unk02092d04F {
+struct Unk020fb90cH {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ u8 mUnk_08;
     /* 09 */ u8 mUnk_09;
     /* 0a */ u8 pad_0a[0x2];
     /* 0c */ Unk02003260G mUnk_0c;
+};
+
+struct Unk020fb90cI {
+    /* 00 */ Unk020fb90cH mUnk_00[8];
 };
 
 struct Unk02092d04E {
@@ -211,7 +215,7 @@ struct Unk02092d04E {
     /* 2d */ u8 mUnk_2d;
     /* 2e */ u8 mUnk_2e;
     /* 2f */ u8 mUnk_2f;
-    /* 30 */ Unk02092d04F mUnk_30[8];
+    /* 30 */ Unk020fb90cI mUnk_30;
 };
 
 // A map object that Pokemon moves can act on; its data comes from the yakumonolist and yakumono tables.

@@ -3,7 +3,7 @@
 #include "cpu_copy_fill_2.h"
 
 static u16 gPeerIdText[10];
-static u8 gWirelessControlMemory[0x284];
+static WirelessControl gWirelessControlMemory;
 
 static ParentParameter gParentParameter
     __attribute__((aligned(32))) = {0, 0, {0, 0}, WIRELESS_GGID, 0, 1, 9, 0, 0, 0, 200, {0}, 0, 0x40, 0x40};
@@ -14,84 +14,84 @@ ParentParameter *GetParentParameter() {
     return &gParentParameter;
 }
 
-u8 *GetWirelessControl() {
-    return gWirelessControlMemory;
+WirelessControl *GetWirelessControl() {
+    return &gWirelessControlMemory;
 }
 
 u8 GetWirelessState() {
-    return *GetWirelessControl();
+    return GetWirelessControl()->mState;
 }
 
 void SetWirelessState(u8 state) {
-    *GetWirelessControl() = state;
+    GetWirelessControl()->mState = state;
 }
 
 u8 GetRequestedState() {
-    return *(GetWirelessControl() + 1);
+    return GetWirelessControl()->mRequestedState;
 }
 
 void SetRequestedState(u8 state) {
-    *(GetWirelessControl() + 1) = state;
+    GetWirelessControl()->mRequestedState = state;
 }
 
 u8 GetWirelessRole() {
-    return *(GetWirelessControl() + 2);
+    return GetWirelessControl()->mRole;
 }
 
 void SetWirelessRole(u8 role) {
-    *(GetWirelessControl() + 2) = role;
+    GetWirelessControl()->mRole = role;
 }
 
 u32 GetDataPort() {
-    return *(GetWirelessControl() + 3);
+    return GetWirelessControl()->mDataPort;
 }
 
 WirelessScanParameter *GetScanParameter() {
-    return *(WirelessScanParameter **) (GetWirelessControl() + 0x24);
+    return (WirelessScanParameter *) GetWirelessControl()->mScanParameter;
 }
 
 u32 GetSendBufferSize() {
-    return *(u32 *) (GetWirelessControl() + 0x2c);
+    return GetWirelessControl()->mSendBufferSize;
 }
 
 u32 GetRecvBufferSize() {
-    return *(u32 *) (GetWirelessControl() + 0x30);
+    return GetWirelessControl()->mRecvBufferSize;
 }
 
 void *GetSendBuffer() {
-    return *(void **) (GetWirelessControl() + 0x38);
+    return (void *) GetWirelessControl()->mSendBuffer;
 }
 
 void *GetRecvBuffer() {
-    return *(void **) (GetWirelessControl() + 0x3c);
+    return (void *) GetWirelessControl()->mRecvBuffer;
 }
 
 ScannedBeacon *GetBeaconBuffer() {
-    return *(ScannedBeacon **) (GetWirelessControl() + 0x28);
+    return (ScannedBeacon *) GetWirelessControl()->mBeaconBuffer;
 }
 
 void SetOwnAid(u16 aid) {
-    *(u16 *) (GetWirelessControl() + 0xc) = aid;
+    GetWirelessControl()->mOwnAid = aid;
 }
 
 u32 GetConnectedFlag() {
-    return *(u32 *) (GetWirelessControl() + 0x14);
+    return GetWirelessControl()->mIsConnected;
 }
 
 void SetConnectedFlag(u32 connected) {
-    *(u32 *) (GetWirelessControl() + 0x14) = connected;
+    GetWirelessControl()->mIsConnected = connected;
 }
 
 void SetDisconnectedFlag(u32 disconnected) {
-    *(u32 *) (GetWirelessControl() + 0x18) = disconnected;
+    GetWirelessControl()->mWasDisconnected = disconnected;
 }
 
 void SetWirelessFinished(u32 finished) {
-    *(u32 *) (GetWirelessControl() + 0x20) = finished;
+    GetWirelessControl()->mIsFinished = finished;
 }
 
 u8 *GetRoleTableArea() {
-    return GetWirelessControl() + 0x90;
+    return GetWirelessControl()->mUnk_90;
 }
 
 ParentTable *GetParentTable() {
@@ -107,7 +107,7 @@ void ClearChildTable() {
 }
 
 WirelessTransfer *GetTransfer() {
-    return (WirelessTransfer *) (GetWirelessControl() + 0x254);
+    return &GetWirelessControl()->mUnk_254;
 }
 
 void ClearTransferMode() {
@@ -115,24 +115,19 @@ void ClearTransferMode() {
 }
 
 u32 GetWirelessGgid() {
-    return *(u32 *) (GetWirelessControl() + 4);
+    return GetWirelessControl()->mGgid;
 }
 
-struct WirelessTagView {
-    u32 mProtocolId : 8;
-    u32 mVersion : 4;
-};
-
 u8 GetLinkTagProtocolId() {
-    return *(GetWirelessControl() + 0x40);
+    return GetWirelessControl()->mBeaconTags[0].mProtocolId;
 }
 
 u32 GetLinkTagVersion() {
-    return ((WirelessTagView *) (GetWirelessControl() + 0x40))->mVersion;
+    return GetWirelessControl()->mBeaconTags[0].mVersion;
 }
 
 u16 GetGameTagMatchId() {
-    return *(u16 *) (GetWirelessControl() + 0x46);
+    return GetWirelessControl()->mBeaconTags[1].mSeedOrMatchId;
 }
 
 u32 GetBeaconGameInfoSize() {
@@ -140,11 +135,11 @@ u32 GetBeaconGameInfoSize() {
 }
 
 Unk0210a210B *GetBeaconTags() {
-    return (Unk0210a210B *) (GetWirelessControl() + 0x40);
+    return GetWirelessControl()->mBeaconTags;
 }
 
-u8 *GetConnectSsid() {
-    return GetWirelessControl() + 0x78;
+u32 *GetConnectSsid() {
+    return GetWirelessControl()->mSsid;
 }
 
 u32 ReadMacTail(void *address) {

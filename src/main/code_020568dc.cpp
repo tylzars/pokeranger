@@ -109,13 +109,13 @@ inline void MapData::func_020569d0_inline3(const u8 *q, const u8 *w, const u8 *r
             }
         }
     }
-    mUnk_031c = s8;
-    mUnk_0320 = s10;
-    mUnk_0318 = s20;
-    mUnk_0328 = s1;
-    mUnk_032c = s14;
-    mUnk_0324 = s18;
-    mUnk_0326 = s1c;
+    mUnk_0318[0].mUnk_04 = s8;
+    mUnk_0318[0].mUnk_08 = s10;
+    mUnk_0318[0].mUnk_00 = s20;
+    mUnk_0318[0].mUnk_10 = s1;
+    mUnk_0318[0].mUnk_14 = s14;
+    mUnk_0318[0].mUnk_0c = s18;
+    mUnk_0318[0].mUnk_0e = s1c;
     mUnk_0348 = 0;
     mUnk_034a = 0;
     mUnk_034c = 0;
@@ -147,9 +147,9 @@ MapData::MapData(s32 mapId) {
     }
     mapRecord = &data_020f44bc->mUnk_6f38[mUnk_04];
     for (i = 0; i < 2; i++) {
-        *(s32 *) ((u8 *) this + i * 24 + 0x318) = 0;
-        *(s32 *) ((u8 *) this + i * 24 + 0x31c) = 0;
-        *(s32 *) ((u8 *) this + i * 24 + 0x320) = 0;
+        mUnk_0318[i].mUnk_00 = 0;
+        mUnk_0318[i].mUnk_04 = 0;
+        mUnk_0318[i].mUnk_08 = 0;
     }
     InitFile(&mapFile);
     func_020b45b8(&mapFile, mapRecord->mUnk_00);
@@ -200,40 +200,41 @@ MapData::MapData(s32 mapId) {
     }
     if (mapRecord->mUnk_0e == 1) {
         MapBmpData *bmpData = (MapBmpData *) func_020b4fb0(mUnk_0314, "bmpdata");
-        mUnk_0328 = 0;
-        mUnk_032c = bmpData->mColorCount << 1;
+        mUnk_0318[0].mUnk_10 = 0;
+        mUnk_0318[0].mUnk_14 = bmpData->mColorCount << 1;
         blockPixelsOrRows = bmpData->mBlockTiles << 3;
         k = (bmpData->mWidth + 1) / blockPixelsOrRows;
         blockPixelsOrRows = (bmpData->mHeight + 1) / blockPixelsOrRows;
-        mUnk_031c = bmpData->mChars;
-        mUnk_0320 = bmpData->mPalette;
-        mUnk_0324 = (u32) bmpData->mWidth >> 3;
-        mUnk_0326 = (u32) bmpData->mHeight >> 3;
-        mUnk_0318 = (s32) func_020b20e8(bmpData->mBlockTiles * (bmpData->mBlockTiles * (k * blockPixelsOrRows)) * 2);
+        mUnk_0318[0].mUnk_04 = bmpData->mChars;
+        mUnk_0318[0].mUnk_08 = bmpData->mPalette;
+        mUnk_0318[0].mUnk_0c = (u32) bmpData->mWidth >> 3;
+        mUnk_0318[0].mUnk_0e = (u32) bmpData->mHeight >> 3;
+        mUnk_0318[0].mUnk_00 =
+            (s32) func_020b20e8(bmpData->mBlockTiles * (bmpData->mBlockTiles * (k * blockPixelsOrRows)) * 2);
         mUnk_0348 = k;
         mUnk_034a = blockPixelsOrRows;
         mUnk_034c = bmpData->mBlockTiles;
         mUnk_0350 = (Unk020519ccS *) func_020b4fb0(mUnk_0314, "header_mapcoll");
     } else if (mapRecord->mUnk_0c == 1) {
         s32 *sizes = (s32 *) func_020b4fb0(mUnk_0314, "binsize");
-        mUnk_0328 = sizes[0];
-        mUnk_032c = sizes[1];
-        mUnk_031c = (s32) func_020b4fb0(mUnk_0314, "map_cgx");
-        mUnk_0320 = (s32) func_020b4fb0(mUnk_0314, "map_pal");
+        mUnk_0318[0].mUnk_10 = sizes[0];
+        mUnk_0318[0].mUnk_14 = sizes[1];
+        mUnk_0318[0].mUnk_04 = (s32) func_020b4fb0(mUnk_0314, "map_cgx");
+        mUnk_0318[0].mUnk_08 = (s32) func_020b4fb0(mUnk_0314, "map_pal");
         u16 *screenHeader = (u16 *) func_020b4fb0(mUnk_0314, "map_scr");
-        mUnk_0324 = screenHeader[0];
-        mUnk_0326 = screenHeader[1];
-        mUnk_0318 = (s32) (screenHeader + 2);
+        mUnk_0318[0].mUnk_0c = screenHeader[0];
+        mUnk_0318[0].mUnk_0e = screenHeader[1];
+        mUnk_0318[0].mUnk_00 = (s32) (screenHeader + 2);
         sizes = (s32 *) func_020b4fb0(mUnk_0314, "binsize2");
         if (sizes != NULL) {
-            mUnk_0340 = sizes[0];
-            mUnk_0344 = sizes[1];
-            mUnk_0334 = (s32) func_020b4fb0(mUnk_0314, "map2_cgx");
-            mUnk_0338 = (s32) func_020b4fb0(mUnk_0314, "map2_pal");
+            mUnk_0318[1].mUnk_10 = sizes[0];
+            mUnk_0318[1].mUnk_14 = sizes[1];
+            mUnk_0318[1].mUnk_04 = (s32) func_020b4fb0(mUnk_0314, "map2_cgx");
+            mUnk_0318[1].mUnk_08 = (s32) func_020b4fb0(mUnk_0314, "map2_pal");
             screenHeader = (u16 *) func_020b4fb0(mUnk_0314, "map2_scr");
-            mUnk_033c = screenHeader[0];
-            mUnk_033e = screenHeader[1];
-            mUnk_0330 = (s32) (screenHeader + 2);
+            mUnk_0318[1].mUnk_0c = screenHeader[0];
+            mUnk_0318[1].mUnk_0e = screenHeader[1];
+            mUnk_0318[1].mUnk_00 = (s32) (screenHeader + 2);
         }
         mUnk_0348 = 0;
         mUnk_034a = 0;
@@ -245,7 +246,7 @@ MapData::MapData(s32 mapId) {
         paletteFile = func_020b4fb0(mUnk_0314, "pltt");
         func_020569d0_inline3(charFile, screenFile, paletteFile);
     }
-    Unk020519ccT *entry;
+    Unk020519ccM *entry;
     Unk020519ccS *header = mUnk_0350;
     if (header == NULL || header->mUnk_10 == NULL) {
         mUnk_0360 = 0;
@@ -266,7 +267,7 @@ MapData::MapData(s32 mapId) {
 
 MapData::~MapData() {
     if (mUnk_034c != 0) {
-        func_020b20b0((void *) mUnk_0318);
+        func_020b20b0((void *) mUnk_0318[0].mUnk_00);
     }
     if (mUnk_0314 != NULL) {
         ::operator delete(mUnk_0314);
@@ -276,7 +277,7 @@ MapData::~MapData() {
 
 Unk020519ccM *MapData::func_020568dc(s32 a) {
     if (mUnk_0350 != NULL && a > 0) {
-        return (Unk020519ccM *) (mUnk_0350->mUnk_10 + a);
+        return mUnk_0350->mUnk_10 + a;
     }
     return NULL;
 }

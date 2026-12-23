@@ -347,7 +347,7 @@ s32 func_02015280(Unk020f18ac *a);
 void func_02015294(Unk020f18ac *a);
 void func_0201529c(Unk020f18ac *a);
 void func_020152d4(Unk020f18ac *a);
-void func_020152dc(Unk020f18ac *a, s32 *b, s32 *c, s32 *d, s32 *e);
+void func_020152dc(Unk020f18ac *a, u32 *b, s32 *c, u32 *d, s32 *e);
 void func_020152f4(Unk020f18ac *a, s32 b);
 s32 func_0201530c(Unk020f18ac *a);
 void func_02015320(Unk020f18ac *a, s32 b);

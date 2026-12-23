@@ -20,7 +20,7 @@ struct Unk0201a654A {
     /* 0x24 */ u32 mUnk_24;
     /* 0x28 */ u16 mUnk_28;
     /* 0x2a */ u16 mUnk_2a;
-    /* 0x2c */ u8 mUnk_2c[32];
+    /* 0x2c */ char mUnk_2c[32];
     /* 0x4c */ u16 mUnk_4c;
     /* 0x4e */ u16 mUnk_4e;
     /* 0x50 */ u32 mUnk_50;
@@ -78,7 +78,7 @@ typedef struct Unk020f18b4 {
     /* 104 */ u8 pad_104[0x30];
     /* 134 */ Unk020f18b4B *mUnk_134;
     /* 138 */ u8 pad_138[0xc];
-    /* 144 */ u8 *mUnk_144;
+    /* 144 */ Unk0201a654A *mUnk_144;
     /* 148 */ u8 pad_148[0x4];
     /* 14c */ void *mUnk_14c;
     /* 150 */ void *mUnk_150;

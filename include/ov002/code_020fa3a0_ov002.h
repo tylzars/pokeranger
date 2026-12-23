@@ -252,19 +252,6 @@ struct Unk020fb90cK {
     /* 02 */ u16 mUnk_02;
 };
 
-struct Unk020fb90cH {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 mUnk_08;
-    /* 09 */ u8 mUnk_09;
-    /* 0a */ u8 pad_0a[0x2];
-    /* 0c */ Unk02003260G mUnk_0c;
-};
-
-struct Unk020fb90cI {
-    /* 00 */ Unk020fb90cH mUnk_00[8];
-};
-
 struct Unk020fb90cL {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
@@ -542,7 +529,7 @@ struct Unk020fb90c {
     /* 219 */ u8 mUnk_219;
     /* 21a */ u8 mUnk_21a;
     /* 21b */ u8 mUnk_21b;
-    /* 21c */ Unk020fb90cH mUnk_21c[8];
+    /* 21c */ Unk020fb90cI mUnk_21c;
     union {
         /* 2bc */ u8 mUnk_2bc;
         /* 2bc */ s32 mUnk_2bcB;
@@ -828,30 +815,10 @@ struct Unk020f4fbc;
 struct UnkStruct_020f1878;
 class UnkStruct_020f18c8;
 
-struct Unk02105fa8C {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
-struct Unk02105fa8D {
-    /* 00 */ u8 pad_00[0x20];
-    /* 20 */ u8 mUnk_20;
-    /* 21 */ u8 mUnk_21;
-    /* 22 */ u16 mUnk_22;
-    /* 24 */ u8 pad_24[0x6];
-    /* 2a */ u16 mUnk_2a;
-    /* 2c */ u8 pad_2c[0x38];
-};
-
-struct Unk02105fa8B {
-    s32 func_ov002_0210612c(s32 b);
-    /* 00 */ Unk02105fa8C *mUnk_00;
-};
-
 Unk020f4fb4 *func_ov002_02105fa8();
 UnkStruct_020f18c8 *func_ov002_02105fb4();
 void func_ov002_02105ff8(Unk02003260A *a, s32 b);
-void func_ov002_02106038(Unk02003260A *a, u8 b);
+void func_ov002_02106038(Unk02003260C *a, u8 b);
 MenuMgr *func_ov002_02106044();
 MapMgr *func_ov002_02106050();
 Unk020f18b4 *func_ov002_02106114();

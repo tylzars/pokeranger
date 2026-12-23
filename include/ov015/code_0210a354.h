@@ -5,7 +5,7 @@
 
 u16 *func_ov015_0210a354(u32 peerId);
 void SplitPeerId(u32 peerId, u32 *lowPart, u32 *highPart);
-u8 *GetConnectSsid();
+u32 *GetConnectSsid();
 u32 ReadMacTail(void *address);
 s16 ReadMacHead(void *address);
 
@@ -66,7 +66,8 @@ void SetWirelessState(u8 state);
 u8 GetWirelessState();
 
 struct WirelessPacket;
+struct WirelessControl;
 
-u8 *GetWirelessControl();
+WirelessControl *GetWirelessControl();
 ParentParameter *GetParentParameter();
 void NopWirelessPacket(WirelessPacket *packet);

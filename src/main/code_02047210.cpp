@@ -242,14 +242,14 @@ Map::Map(Unk0204efa8A *a, Unk020519ccB *b, s32 c, s32 d, s32 e)
     s.mUnk_01 = 0;
     s.mUnk_02 = 3;
     s.mUnk_04 = 2;
-    s.mUnk_08 = mUnk_031c;
-    s.mUnk_0c = mUnk_0328;
+    s.mUnk_08 = mUnk_0318[0].mUnk_04;
+    s.mUnk_0c = mUnk_0318[0].mUnk_10;
     s.mUnk_10 = 0x40;
-    s.mUnk_14 = mUnk_0320;
-    s.mUnk_18 = mUnk_032c;
-    s.mUnk_1c = mUnk_0318;
-    s.mUnk_20 = mUnk_0324;
-    s.mUnk_22 = mUnk_0326;
+    s.mUnk_14 = mUnk_0318[0].mUnk_08;
+    s.mUnk_18 = mUnk_0318[0].mUnk_14;
+    s.mUnk_1c = mUnk_0318[0].mUnk_00;
+    s.mUnk_20 = mUnk_0318[0].mUnk_0c;
+    s.mUnk_22 = mUnk_0318[0].mUnk_0e;
     s.mUnk_24 = mUnk_0348;
     s.mUnk_26 = mUnk_034a;
     s.mUnk_28 = mUnk_034c;
@@ -257,7 +257,7 @@ Map::Map(Unk0204efa8A *a, Unk020519ccB *b, s32 c, s32 d, s32 e)
     s32 v = data_020f18ac->mUnk_56e2;
     s.mUnk_00 = v > 1 && a->mUnk_0c == 0;
     mUnk_19dc = new MapBg(&s);
-    if (mUnk_1a68->mUnk_17 != 0 && mUnk_0334 != 0) {
+    if (mUnk_1a68->mUnk_17 != 0 && mUnk_0318[1].mUnk_04 != 0) {
         s.mUnk_01 = 0;
         s.mUnk_02 = 2;
         if (mUnk_1a68->mUnk_17 == 1) {
@@ -265,14 +265,14 @@ Map::Map(Unk0204efa8A *a, Unk020519ccB *b, s32 c, s32 d, s32 e)
         } else {
             s.mUnk_04 = 3;
         }
-        s.mUnk_08 = mUnk_0334;
-        s.mUnk_0c = mUnk_0340;
+        s.mUnk_08 = mUnk_0318[1].mUnk_04;
+        s.mUnk_0c = mUnk_0318[1].mUnk_10;
         s.mUnk_10 = 0x40;
-        s.mUnk_14 = mUnk_0338;
-        s.mUnk_18 = mUnk_0344;
-        s.mUnk_1c = mUnk_0330;
-        s.mUnk_20 = mUnk_033c;
-        s.mUnk_22 = mUnk_033e;
+        s.mUnk_14 = mUnk_0318[1].mUnk_08;
+        s.mUnk_18 = mUnk_0318[1].mUnk_14;
+        s.mUnk_1c = mUnk_0318[1].mUnk_00;
+        s.mUnk_20 = mUnk_0318[1].mUnk_0c;
+        s.mUnk_22 = mUnk_0318[1].mUnk_0e;
     } else {
         s.mUnk_01 = 1;
         s.mUnk_02 = 2;
@@ -612,9 +612,9 @@ void Map::func_02051260(Unk020519ccB *a) {
 }
 
 void Map::vfunc_8() {
-    mUnk_19f8.x = mUnk_0324 << 12;
+    mUnk_19f8.x = mUnk_0318[0].mUnk_0c << 12;
     mUnk_19f8.y = 0;
-    mUnk_19f8.z = mUnk_0326 << 12;
+    mUnk_19f8.z = mUnk_0318[0].mUnk_0e << 12;
     mUnk_19ec = data_020f44bc->func_02047d24(&mUnk_19f8);
 }
 
@@ -866,8 +866,8 @@ void Map::func_0205088c(s32 a, s32 b) {
         func_020542f8(p, a, b);
         return;
     }
-    s32 x = ((c * 8 - 256) << 12) / (mUnk_0324 * 8 - 256);
-    s32 y = ((d * 8 - 192) << 12) / (mUnk_0326 * 8 - 192);
+    s32 x = ((c * 8 - 256) << 12) / (mUnk_0318[0].mUnk_0c * 8 - 256);
+    s32 y = ((d * 8 - 192) << 12) / (mUnk_0318[0].mUnk_0e * 8 - 192);
     func_020542f8(p, (((a - 128) * x) >> 12) + 128, (((b - 96) * y) >> 12) + 96);
 }
 
@@ -1757,7 +1757,7 @@ Unk02003260A *func_0204e954(MapSnatch *a, s32 b, Vec3 *c, Unk02003260A *d) {
 }
 
 void MapSnatch::vfunc_8() {
-    mUnk_19f8.x = mUnk_0324 << 12;
+    mUnk_19f8.x = mUnk_0318[0].mUnk_0c << 12;
     mUnk_19f8.y = 0;
     mUnk_19f8.z = 0x78000;
     mUnk_19ec = data_020f44bc->func_02047d24(&mUnk_19f8);
