@@ -251,7 +251,7 @@ public:
     virtual void vfunc_47();
     virtual void vfunc_48();
     virtual void vfunc_49(s32 a);
-    virtual Unk02092d04E vfunc_50(Vec3 *a, void *b);
+    virtual Unk02092d04E vfunc_50(const Vec3 *a, void *b);
     virtual void vfunc_51(s16 a, Vec3 *b, Unk02003260A *c);
     virtual void vfunc_52(s16 a, Vec3 *b, Unk02003260A *c);
     virtual void vfunc_53(Unk02092d04E *a);

@@ -35,7 +35,7 @@ BOOL AreTriggerConditionsMet(void *a, Unk0201b854D *trigger) {
     return FALSE;
 }
 
-s32 func_0201bd74(Unk02003260A *a, s32 playerIndex, Unk02040018E *map, Vec3 *oldPos, Vec3 *newPos, s32 fire) {
+s32 func_0201bd74(Unk0201c78c *a, s32 playerIndex, Unk02040018E *map, Vec3 *oldPos, Vec3 *newPos, s32 fire) {
     s32 mapId;
     s32 i;
     Vec3 *origin;
@@ -45,7 +45,7 @@ s32 func_0201bd74(Unk02003260A *a, s32 playerIndex, Unk02040018E *map, Vec3 *old
     Unk0201b854D *trigger;
 
     if (a->mUnk_2c > 0) {
-        g = *(Vec3 *) &a->mUnk_34;
+        g = a->mUnk_34;
         h = *newPos;
         func_020b141c(&g, &h);
         if (a->mUnk_30 == 0) {
@@ -100,7 +100,7 @@ s32 func_0201bd74(Unk02003260A *a, s32 playerIndex, Unk02040018E *map, Vec3 *old
     return FALSE;
 }
 
-s32 func_0201bc7c(Unk02003260A *a, s32 playerIndex, Unk02040018E *map, Vec3 *position) {
+s32 func_0201bc7c(Unk0201c78c *a, s32 playerIndex, Unk02040018E *map, Vec3 *position) {
     s32 mapId;
     s32 i;
     s32 count;

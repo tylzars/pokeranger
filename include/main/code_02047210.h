@@ -3,7 +3,7 @@
 #include "main/code_020a5584.h"
 #include "types.h"
 
-Vec3 func_02047acc(int a, u32 b);
+Vec3 func_02047acc(MapMgr *a, u32 b);
 
 typedef struct Unk020f18b4C {
     /* 00 */ s32 mUnk_00;

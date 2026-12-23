@@ -26,10 +26,11 @@ class UnkStruct_02007bc4;
 struct Unk02059db8E;
 struct Billboard;
 struct Unk02007048B;
-struct Unk0201b854E;
+struct Unk020f18b4B;
 class Control;
 struct Unk0206450cB;
 struct Unk0209b244B;
+struct Unk0201c78c;
 
 class Unk02003260I {
 public:
@@ -165,6 +166,16 @@ public:
     virtual void vfunc_115(s32 a);
 };
 
+struct Unk020117bcA {
+    /* 0x00 */ u16 mUnk_00;
+    /* 0x02 */ u16 mUnk_02;
+    /* 0x04 */ u8 pad_04[0x2];
+    /* 0x06 */ u8 mUnk_06;
+    /* 0x07 */ u8 mUnk_07;
+    /* 0x08 */ u16 mUnk_08;
+    /* 0x0a */ u16 mUnk_0a;
+};
+
 struct Unk02003260L {
     /* 0x00 */ u16 mUnk_00;
     /* 0x02 */ u16 mUnk_02;
@@ -216,14 +227,8 @@ struct Unk02003260L {
     /* 0x60 */ u16 mUnk_60;
     /* 0x62 */ u16 mUnk_62;
     /* 0x64 */ u16 mUnk_64;
-    /* 0x66 */ u8 mUnk_66[0xa];
-    /* 0x70 */ u16 mUnk_70;
-    /* 0x72 */ u8 mUnk_72[0x2];
-    /* 0x74 */ u16 mUnk_74;
-    /* 0x76 */ u16 mUnk_76;
-    /* 0x78 */ u8 mUnk_78[0x4];
-    /* 0x7c */ u16 mUnk_7c;
-    /* 0x7e */ u16 mUnk_7e;
+    /* 0x66 */ u8 mUnk_66[0x2];
+    /* 0x68 */ Unk020117bcA mUnk_68[2];
     /* 0x80 */ u8 mUnk_80[0x4];
     /* 0x84 */ u16 mUnk_84;
     /* 0x86 */ u16 mUnk_86;
@@ -553,7 +558,7 @@ struct Unk02003260A {
     /* 0x004 */ u32 mUnk_04;
     /* 0x008 */ u32 mUnk_08;
     /* 0x00c */ u8 mUnk_0c[0x4];
-    /* 0x010 */ Unk0201b854E *mUnk_10;
+    /* 0x010 */ Unk020f18b4B *mUnk_10;
     /* 0x014 */ u8 mUnk_14[0x10];
     /* 0x024 */ s32 mUnk_24;
     /* 0x028 */ u8 mUnk_28[0x4];
@@ -973,7 +978,7 @@ struct Unk02003260D {
 extern CharacterMgr *data_020f1884;
 extern u16 data_020f1880;
 extern MapMgr *data_020f44bc;
-extern Unk02003260A *data_020f18b8;
+extern Unk0201c78c *data_020f18b8;
 extern u8 data_020e4554[];
 extern u8 data_020e45c4[];
 extern u8 data_020e4768[];
@@ -987,7 +992,7 @@ s32 func_0200345c(CharacterMgr *a, u32 b);
 s32 func_02003568(CharacterMgr *a, u32 b);
 s32 func_02003674(CharacterMgr *a, u32 b, Vec3 *c);
 Unk02003260A *func_02003758(CharacterMgr *a, s32 b);
-s32 func_02003810(CharacterMgr *a, s32 b);
+s32 func_02003810(CharacterMgr *a, Unk02003260A *b);
 Unk02003260B *func_02003878(CharacterMgr *a);
 inline void *operator new(unsigned long a, CharacterMgr *b) {
     return func_02003878(b);

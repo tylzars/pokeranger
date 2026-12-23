@@ -1,3 +1,4 @@
+#include "main/code_0201c424.h"
 #include "main/code_0209dfa0.h"
 #include "main/code_02018fcc.h"
 #include "main/code_0209cfd4.h"
@@ -13,12 +14,12 @@
 
 #pragma thumb on
 
-s32 UnkStruct_020a2fb4::func_0209dfa0(s32 b) {
+s32 Unk0209b244B::func_0209dfa0(s32 b) {
     switch (mUnk_34[mUnk_28--]) {
         case 0: {
             s32 x = mUnk_34[mUnk_28--];
             s32 y = mUnk_34[mUnk_28--];
-            Unk0209cfd4B *d = (Unk0209cfd4B *) data_020f18b8;
+            Unk0201c78c *d = data_020f18b8;
             d->mUnk_18 = x;
             d->mUnk_1c = y;
             mUnk_34[++mUnk_28] = 0;
@@ -26,7 +27,7 @@ s32 UnkStruct_020a2fb4::func_0209dfa0(s32 b) {
         }
         case 1: {
             s32 x = mUnk_34[mUnk_28--];
-            ((Unk0209cfd4B *) data_020f18b8)->mUnk_20 = x;
+            data_020f18b8->mUnk_20 = x;
             mUnk_34[++mUnk_28] = 0;
             break;
         }
@@ -182,7 +183,7 @@ s32 UnkStruct_020a2fb4::func_0209dfa0(s32 b) {
         case 21: {
             s32 x = mUnk_34[mUnk_28--];
             s32 j = mUnk_28--;
-            Unk0209cfd4B *d = (Unk0209cfd4B *) data_020f18b8;
+            Unk0201c78c *d = data_020f18b8;
             d->mUnk_24 = mUnk_34[j];
             d->mUnk_28 = x;
             mUnk_34[++mUnk_28] = 0;

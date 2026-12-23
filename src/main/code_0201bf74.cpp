@@ -1,11 +1,10 @@
 #include "main/code_0201bf74.h"
 #include "main/code_020b132c.h"
 #include "fixed_vector_math_4.h"
-#include "main/code_02003260.h"
 
 #pragma thumb on
 
-s32 IsPointInTrigger(Unk02003260A *p0, Unk0201b854D *trigger, Vec3 *origin, Vec3 *point) {
+s32 IsPointInTrigger(Unk0201c78c *p0, Unk0201b854D *trigger, Vec3 *origin, Vec3 *point) {
     Vec3 a;
     Vec3 b;
     Vec3 c;

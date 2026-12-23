@@ -106,13 +106,13 @@ struct Unk02092d04N {
 };
 
 struct Unk02092d04M {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u8 mUnk_0a;
-    /* 0b */ u8 mUnk_0b;
-    /* 0c */ u8 pad_0c[0x10];
+    /* 00 */ s32 mUnk_00[4];
+    /* 10 */ u16 mUnk_10;
+    /* 12 */ u16 mUnk_12;
+    /* 14 */ s32 mUnk_14;
+    /* 18 */ u16 mUnk_18;
+    /* 1a */ u8 mUnk_1a;
+    /* 1b */ u8 mUnk_1b;
 };
 
 struct Unk02092d04R {
@@ -290,9 +290,8 @@ struct Yakumono : public Character {
     /* 5c0 */ Billboard *mUnk_5c0;
     /* 5c4 */ Billboard *mUnk_5c4[3];
     /* 5d0 */ u16 mUnk_5d0;
-    /* 5d2 */ u8 pad_5d2[0x12];
-    /* 5e4 */ Unk02092d04M mUnk_5e4[3];
-    /* 638 */ u8 pad_638[0xc];
+    /* 5d2 */ u8 pad_5d2[0x2];
+    /* 5d4 */ Unk02092d04M mUnk_5d4[4];
     /* 644 */ Unk0204fc00B *mUnk_644;
     /* 648 */ Unk02058450D mUnk_648;
     /* 650 */ Unk02007048B *mUnk_650[19];

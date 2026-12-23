@@ -83,8 +83,8 @@ typedef struct Unk020f18b4 {
     /* 14c */ void *mUnk_14c;
     /* 150 */ void *mUnk_150;
     /* 154 */ void *mUnk_154;
-    /* 158 */ void *mUnk_158;
-    /* 15c */ void *mUnk_15c;
+    /* 158 */ u32 mUnk_158;
+    /* 15c */ u32 mUnk_15c;
 } Unk020f18b4;
 
 void func_0201a7d8(Unk020f18b4 *a);

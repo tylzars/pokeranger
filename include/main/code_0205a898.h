@@ -20,7 +20,7 @@ Unk02003260A *func_0205ae30(Unk02059db8 *a, s32 b, s32 c, s32 d, s32 e, Unk02040
 Unk02003260A *func_0205af0c(Unk02059db8 *a, s32 b, s32 c, s32 d, Unk02040018E *e, s32 f, Unk02059db8E *g);
 Unk02003260A *func_0205afc8(Unk02059db8 *a, Unk02059db8E *b, Unk02059db8D *c, Unk02040018E *d, s32 e);
 void func_0205b10c(Unk02059db8 *a, Unk02059db8E *b, Unk02059db8D *c, Map *d, s32 e);
-void *func_0205b154(void *a);
+void *func_0205b154(Unk02059db8 *a);
 Unk02059db8 *func_0205b184(Unk02059db8 *a, Unk02059db8E *b, Unk02059db8B *c, Map *d, s32 e);
 Unk02059db8 *func_0205b38c(Unk02059db8 *a, Unk02059db8E *b, Unk02059db8H *c, Map *d, s32 e);
 Unk02059db8 *func_0205b3ec(Unk02059db8 *a, Unk02059db8E *b, Unk02059db8D *c, Map *d, s32 e);

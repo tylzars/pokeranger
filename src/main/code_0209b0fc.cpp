@@ -69,10 +69,10 @@ s32 func_0209b1dc(Unk0209b1a4 *mgr, s32 index) {
 
 #pragma thumb on
 
-u32 *GetScriptCode(Unk0209b1a4 *mgr, s32 scriptId) {
-    u32 *code = NULL;
+u8 *GetScriptCode(Unk0209b1a4 *mgr, s32 scriptId) {
+    u8 *code = NULL;
     if (mgr->mUnk_1c != NULL) {
-        code = &mgr->mUnk_1c[scriptId + 1]->mUnk_04;
+        code = mgr->mUnk_1c[scriptId + 1]->mUnk_04;
     }
     return code;
 }

@@ -20,7 +20,7 @@ void func_02004388(Character *a) {
 void Character::vfunc_0c() {
     u16 h;
     Vec3 *p;
-    func_01ff838c((Billboard *) ((u8 *) this + 8));
+    func_01ff838c(&(Billboard &) *this);
     if ((mUnk_418 & 0x3e0) != 0) {
         s32 r = func_0200446c(this);
         if (r != 0) {
@@ -29,32 +29,32 @@ void Character::vfunc_0c() {
             Vec3 v = *p;
             Vec3 w = v;
             h = GetBillboardColor(&(Billboard &) *this);
-            SetBillboardColor((u8 *) this + 8, 0x7fff);
+            SetBillboardColor(&(Billboard &) *this, 0x7fff);
             mUnk_408 = data_020f1884->mUnk_2c;
             w.x = w.x + mUnk_408;
-            SetBillboardPosition((u8 *) this + 8, &w);
-            func_01ff838c((Billboard *) ((u8 *) this + 8));
+            SetBillboardPosition(&(Billboard &) *this, &w);
+            func_01ff838c(&(Billboard &) *this);
             w.x = v.x;
             w.y = v.y;
             w.z = v.z;
             w.y = w.y + mUnk_408;
-            SetBillboardPosition((u8 *) this + 8, &w);
-            func_01ff838c((Billboard *) ((u8 *) this + 8));
+            SetBillboardPosition(&(Billboard &) *this, &w);
+            func_01ff838c(&(Billboard &) *this);
             w.x = v.x;
             w.y = v.y;
             w.z = v.z;
             w.x = w.x - mUnk_408;
-            SetBillboardPosition((u8 *) this + 8, &w);
-            func_01ff838c((Billboard *) ((u8 *) this + 8));
+            SetBillboardPosition(&(Billboard &) *this, &w);
+            func_01ff838c(&(Billboard &) *this);
             w.x = v.x;
             w.y = v.y;
             w.z = v.z;
             w.y = w.y - mUnk_408;
-            SetBillboardPosition((u8 *) this + 8, &w);
-            func_01ff838c((Billboard *) ((u8 *) this + 8));
-            SetBillboardColor((u8 *) this + 8, h);
+            SetBillboardPosition(&(Billboard &) *this, &w);
+            func_01ff838c(&(Billboard &) *this);
+            SetBillboardColor(&(Billboard &) *this, h);
             mUnk_48 = 0;
-            SetBillboardPosition((u8 *) this + 8, &v);
+            SetBillboardPosition(&(Billboard &) *this, &v);
         }
     }
 }

@@ -23,6 +23,6 @@ void func_0209b788(Unk0209b244B *a, Unk02003260A *b);
 void func_0209b7a0(Unk0209b244B *a);
 
 s32 func_0209c084(s32 a);
-s32 func_0209ba74(UnkStruct_020a2fb4 *a, s32 b);
-s32 func_0209ba30(UnkStruct_020a2fb4 *a, s32 b);
-void func_0209b7a8(UnkStruct_020a2fb4 *a, s32 b, s32 c, s32 d);
+s32 func_0209ba74(Unk0209b1a4 *a, s32 b);
+s32 func_0209ba30(Unk0209b1a4 *a, s32 b);
+void func_0209b7a8(Unk0209b1a4 *a, s32 b, s32 c, s32 d);

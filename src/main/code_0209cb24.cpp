@@ -28,7 +28,7 @@ void func_0209cf58(s32 a, s32 b, s32 c) {
     data_020f18c8->vfunc_83(b, c);
 }
 
-s32 UnkStruct_020a2fb4::func_0209ced4(s32) {
+s32 Unk0209b244B::func_0209ced4(s32) {
     s32 r0 = mUnk_34[mUnk_28--];
     s32 r2 = mUnk_34[mUnk_28--];
     s32 r6 = mUnk_34[mUnk_28--];
@@ -43,7 +43,7 @@ s32 UnkStruct_020a2fb4::func_0209ced4(s32) {
     return 3;
 }
 
-s32 UnkStruct_020a2fb4::func_0209cb24(s32) {
+s32 Unk0209b244B::func_0209cb24(s32) {
     s32 r5 = mUnk_34[mUnk_28--];
     s32 v = data_020f18c8->vfunc_87();
     switch (r5) {
@@ -70,13 +70,13 @@ s32 UnkStruct_020a2fb4::func_0209cb24(s32) {
         }
         case 3: {
             s32 x = mUnk_34[mUnk_28--];
-            mUnk_170.vfunc_2(x);
+            mUnk_170.func_v2(x);
             mUnk_34[++mUnk_28] = 0;
             break;
         }
         case 4: {
             s32 x = mUnk_34[mUnk_28--];
-            mUnk_170.vfunc_4(x);
+            mUnk_170.func_v4(x);
             mUnk_34[++mUnk_28] = 0;
             break;
         }

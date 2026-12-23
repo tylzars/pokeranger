@@ -1,3 +1,4 @@
+#include "main/code_02095d48.h"
 #include "itcm/code_01ffa148.h"
 #include "registers.h"
 #include "main/code_020415d8.h"
@@ -258,7 +259,7 @@ extern "C" void func_01ffabfc(Obj *a) {
         if (a->mUnk_24 == 0) {
             g = 0;
         } else {
-            g = (u32) a->mUnk_24->mUnk_04->mUnk_00->mUnk_00 / (a->mUnk_24->mUnk_04->mUnk_05 << 1);
+            g = (u32) a->mUnk_24->mUnk_04->mBlock->mUnk_00 / (a->mUnk_24->mUnk_04->mColorCount << 1);
         }
         o = func_020295e4(a);
         if ((a->mUnk_28 & 0x400) != 0) {
@@ -354,7 +355,7 @@ extern "C" void func_01ffa804(Obj *a) {
     if (a->mUnk_24 == 0) {
         g = 0;
     } else {
-        g = (u32) a->mUnk_24->mUnk_04->mUnk_00->mUnk_00 / (a->mUnk_24->mUnk_04->mUnk_05 << 1);
+        g = (u32) a->mUnk_24->mUnk_04->mBlock->mUnk_00 / (a->mUnk_24->mUnk_04->mColorCount << 1);
     }
     if ((q1 & 0x400) != 0) {
         e = (Unk020295fcP *) ((u16 *) e + (n1 - 1) * 3);

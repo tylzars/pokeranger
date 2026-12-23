@@ -4,17 +4,17 @@
 #include "main/code_020027b8.h"
 #include "main/code_02005fe8.h"
 
-struct UnkStruct_020a2fb4;
+struct Unk0209b244B;
 
-typedef void (UnkStruct_020a2fb4::*Unk020a410cC)();
-typedef s32 (UnkStruct_020a2fb4::*Unk020a410cB)(s32 a);
+typedef void (Unk0209b244B::*Unk020a410cC)();
+typedef s32 (Unk0209b244B::*Unk020a410cB)(s32 a);
 
-s32 func_020a4e54(UnkStruct_020a2fb4 *a, s32 b);
-u32 func_020a50f8(UnkStruct_020a2fb4 *a);
-u32 func_020a5128(UnkStruct_020a2fb4 *a);
-u32 func_020a5140(UnkStruct_020a2fb4 *a);
-void func_020a5288(UnkStruct_020a2fb4 *a);
-void func_020a52fc(UnkStruct_020a2fb4 *a);
+s32 func_020a4e54(Unk0209b244B *a, s32 b);
+u32 func_020a50f8(Unk0209b244B *a);
+u32 func_020a5128(Unk0209b244B *a);
+u32 func_020a5140(Unk0209b244B *a);
+void func_020a5288(Unk0209b244B *a);
+void func_020a52fc(Unk0209b244B *a);
 s32 func_020a5304(s32 a);
 void func_020a5320(s32 a, s32 b);
 s32 func_020a53b0(s32 a);

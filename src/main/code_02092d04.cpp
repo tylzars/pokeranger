@@ -196,8 +196,8 @@ void Yakumono::func_020023b8() {
                 } else {
                     i = 0;
                 }
-                if (mUnk_5e4[i].mUnk_00 != 0) {
-                    r7 = mUnk_5e4[i].mUnk_00;
+                if (mUnk_5d4[i].mUnk_10 != 0) {
+                    r7 = mUnk_5d4[i].mUnk_10;
                 }
                 r6 = mUnk_516;
                 if ((mUnk_418 & 4) == 0) {
@@ -230,10 +230,10 @@ void Yakumono::func_020023b8() {
                     v1 = (Unk02003260A *) new (func_020038b0(data_020f1884)) Pokemon(&v3, MapAccess::mUnk_00);
                     if (func_02092d04_inline(this)) {
                         ((UnkStruct_020346f0 *) v1)->func_02043b2c();
-                    } else if (mUnk_5e4[i].mUnk_0a == 1) {
-                        ((UnkStruct_020346f0 *) v1)->func_0204371c(func_0205b688(mUnk_5e4[i].mUnk_08));
-                    } else if (mUnk_5e4[i].mUnk_0a == 2) {
-                        ((UnkStruct_020346f0 *) v1)->func_020436d4(func_0205b688(mUnk_5e4[i].mUnk_08));
+                    } else if (mUnk_5d4[i].mUnk_1a == 1) {
+                        ((UnkStruct_020346f0 *) v1)->func_0204371c(func_0205b688(mUnk_5d4[i].mUnk_18));
+                    } else if (mUnk_5d4[i].mUnk_1a == 2) {
+                        ((UnkStruct_020346f0 *) v1)->func_020436d4(func_0205b688(mUnk_5d4[i].mUnk_18));
                     }
                     if (func_02002318() != 0) {
                         if (mUnk_51c->mUnk_1f != 0) {

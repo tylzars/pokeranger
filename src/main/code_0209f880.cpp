@@ -22,7 +22,7 @@
 
 #pragma thumb on
 
-s32 UnkStruct_020a2fb4::func_0209f880(s32) {
+s32 Unk0209b244B::func_0209f880(s32) {
     s32 y;
     Unk02017450A s;
     Vec3 v1;
@@ -103,11 +103,11 @@ s32 UnkStruct_020a2fb4::func_0209f880(s32) {
                 o = func_02017bac(&data_020f18ac->mUnk_60dc[mUnk_160],
                                   func_02017450(&data_020f18ac->mUnk_60dc[mUnk_160], &s, w, -1), p->mUnk_2f8);
                 func_02002e00(data_020f1884, o);
-                mUnk_34[++mUnk_28] = func_02003810(data_020f1884, (s32) o);
+                mUnk_34[++mUnk_28] = func_02003810(data_020f1884, o);
                 break;
             }
             AddPlayerCharacter(&data_020f18ac->mUnk_60dc[mUnk_160], o, -1);
-            mUnk_34[++mUnk_28] = func_02003810(data_020f1884, (s32) o);
+            mUnk_34[++mUnk_28] = func_02003810(data_020f1884, o);
             break;
         case 12:
             mUnk_34[++mUnk_28] = o->vfunc_24();

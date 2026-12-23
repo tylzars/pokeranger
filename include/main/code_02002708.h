@@ -23,10 +23,10 @@ public:
     /* 04 */ u8 mUnk_04;
 };
 
-struct Unk020f475c;
+struct Unk0209b1a4;
 
 class Control;
 
 void func_02002708(void *a, Unk02003260A *b);
 
-extern Unk020f475c *data_020f475c;
+extern Unk0209b1a4 *data_020f475c;

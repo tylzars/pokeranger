@@ -55,7 +55,7 @@ struct Unk020eef24 {
     /* 04 */ const char *mUnk_04;
 };
 
-Unk020f475c *data_020f475c;
+Unk0209b1a4 *data_020f475c;
 
 static char data_020ee45c[] = "mission/param_arena.dat";
 static char data_020ee474[] = "mission/param_quest.dat";
@@ -167,7 +167,7 @@ static Unk020eef24 data_020eef24[45] = {
     {data_020ee80c, data_020ee64c}, {data_020ee828, data_020ee668}, {data_020ee4a8, data_020ee474},
 };
 
-s32 UnkStruct_020a2fb4::func_0209c824(s32 b) {
+s32 Unk0209b244B::func_0209c824(s32 b) {
     switch (mUnk_34[mUnk_28--]) {
         case 0: {
             s32 x = mUnk_34[mUnk_28--];
@@ -273,7 +273,7 @@ s32 UnkStruct_020a2fb4::func_0209c824(s32 b) {
     return 3;
 }
 
-s32 UnkStruct_020a2fb4::func_0209c508(s32) {
+s32 Unk0209b244B::func_0209c508(s32) {
     switch (mUnk_34[mUnk_28--]) {
         case 0:
             mUnk_34[++mUnk_28] = func_020190bc(data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[mUnk_160]);
@@ -362,14 +362,14 @@ s32 UnkStruct_020a2fb4::func_0209c508(s32) {
     return 3;
 }
 
-s32 UnkStruct_020a2fb4::func_0209c4d4(s32) {
+s32 Unk0209b244B::func_0209c4d4(s32) {
     s32 x = mUnk_34[mUnk_28--];
     s32 y = mUnk_34[mUnk_28--];
     data_020f18c8->vfunc_2(y, x);
     return 3;
 }
 
-s32 UnkStruct_020a2fb4::func_0209c498(s32) {
+s32 Unk0209b244B::func_0209c498(s32) {
     s32 x = mUnk_34[mUnk_28--];
     mUnk_28--;
     mUnk_28--;
@@ -377,7 +377,7 @@ s32 UnkStruct_020a2fb4::func_0209c498(s32) {
     return 3;
 }
 
-s32 UnkStruct_020a2fb4::func_0209c41c(s32) {
+s32 Unk0209b244B::func_0209c41c(s32) {
     s32 r5 = mUnk_34[mUnk_28--];
     s32 r6 = mUnk_34[mUnk_28--];
     s32 r7 = mUnk_34[mUnk_28--];
@@ -391,7 +391,7 @@ s32 UnkStruct_020a2fb4::func_0209c41c(s32) {
     return 3;
 }
 
-s32 UnkStruct_020a2fb4::func_0209c18c(s32) {
+s32 Unk0209b244B::func_0209c18c(s32) {
     Unk02040018E *r6 = func_02017b74(&data_020f18ac->mUnk_60dc[mUnk_160], 0)->mUnk_2f8;
     s32 k = mUnk_34[mUnk_28--];
     s32 n = 0;
@@ -502,7 +502,7 @@ s32 UnkStruct_020a2fb4::func_0209c18c(s32) {
     return 3;
 }
 
-s32 UnkStruct_020a2fb4::func_0209c094(s32) {
+s32 Unk0209b244B::func_0209c094(s32) {
     s32 k = mUnk_34[mUnk_28--];
     s32 n = 0;
     s32 i;
@@ -542,7 +542,7 @@ s32 func_0209c084(s32 a) {
     return data_020eef04[a & 7];
 }
 
-s32 UnkStruct_020a2fb4::func_0209bc7c(s32) {
+s32 Unk0209b244B::func_0209bc7c(s32) {
     Unk02040018S v1;
     s32 x = mUnk_34[mUnk_28--];
     if (x == 5) {
@@ -558,7 +558,7 @@ s32 UnkStruct_020a2fb4::func_0209bc7c(s32) {
         v1.mUnk_2a = 0;
         Unk02003260A *o = (Unk02003260A *) new (func_020038b0(data_020f1884)) Pokemon(&v1, p->mUnk_2f8);
         func_02002e00(data_020f1884, o);
-        mUnk_34[++mUnk_28] = func_02003810(data_020f1884, (s32) o);
+        mUnk_34[++mUnk_28] = func_02003810(data_020f1884, o);
         o->mUnk_418 |= 0x80000;
         o->mUnk_478 = 0;
         return 3;
@@ -613,7 +613,7 @@ s32 UnkStruct_020a2fb4::func_0209bc7c(s32) {
                 }
                 o = (Unk02003260A *) new (func_020038b0(data_020f1884)) Pokemon(&v1, p->mUnk_2f8);
                 func_02002e00(data_020f1884, o);
-                mUnk_34[++mUnk_28] = func_02003810(data_020f1884, (s32) o);
+                mUnk_34[++mUnk_28] = func_02003810(data_020f1884, o);
                 o->mUnk_418 |= 0x80000;
                 o->mUnk_478 = v2;
                 if (v1.mUnk_26 != -1) {
@@ -656,7 +656,7 @@ s32 UnkStruct_020a2fb4::func_0209bc7c(s32) {
     return 3;
 }
 
-s32 UnkStruct_020a2fb4::func_0209bb10(s32) {
+s32 Unk0209b244B::func_0209bb10(s32) {
     Vec3 v;
     Vec3 u;
     Vec3 w;
@@ -691,7 +691,7 @@ s32 UnkStruct_020a2fb4::func_0209bb10(s32) {
     return 3;
 }
 
-s32 func_0209ba74(UnkStruct_020a2fb4 *a, s32 b) {
+s32 func_0209ba74(Unk0209b1a4 *a, s32 b) {
     s32 i;
     if (b != -1) {
         if (func_02003758(data_020f1884, b) != 0) {
@@ -721,7 +721,7 @@ s32 func_0209ba74(UnkStruct_020a2fb4 *a, s32 b) {
     return 0;
 }
 
-s32 func_0209ba30(UnkStruct_020a2fb4 *a, s32 b) {
+s32 func_0209ba30(Unk0209b1a4 *a, s32 b) {
     s32 i;
     if (b <= 0 || b >= 236) {
         return 0;
@@ -735,7 +735,7 @@ s32 func_0209ba30(UnkStruct_020a2fb4 *a, s32 b) {
     return 0;
 }
 
-void func_0209b7a8(UnkStruct_020a2fb4 *a, s32 b, s32 c, s32 d) {
+void func_0209b7a8(Unk0209b1a4 *a, s32 b, s32 c, s32 d) {
     s32 n = 0;
     s32 i;
     for (i = 0; i < 8; i++) {
@@ -827,12 +827,12 @@ inline MapFgmHandle::~MapFgmHandle() {
 }
 
 void func_0209b7a0(Unk0209b244B *a) {
-    func_020a52fc((UnkStruct_020a2fb4 *) a);
+    func_020a52fc(a);
 }
 
 void func_0209b788(Unk0209b244B *a, Unk02003260A *b) {
     SetCharacterHandle(&a->mUnk_154, b);
-    func_020a52fc((UnkStruct_020a2fb4 *) a);
+    func_020a52fc(a);
 }
 
 s32 func_0209b770(Unk0209b244B *a) {
@@ -878,8 +878,8 @@ Unk0209b1a4 *func_0209b45c(Unk0209b1a4 *a, s32 b, s32 c) {
     a->mUnk_24 = 0;
     a->mUnk_28 = 0;
     a->mUnk_2c = 0;
-    data_020f475c = (Unk020f475c *) a;
-    func_0209af58((Unk020f475c *) a);
+    data_020f475c = a;
+    func_0209af58(a);
     v = c;
     if (c > 0) {
         if (c < 0x1039 || c > 0x103f) {
@@ -931,16 +931,16 @@ Unk0209b1a4 *func_0209b45c(Unk0209b1a4 *a, s32 b, s32 c) {
                 FS_CloseFile(&f);
             }
         } else {
-            r4 = (const char *) data_020f18b4->mUnk_14c;
-            r6 = (const char *) data_020f18b4->mUnk_158;
+            const void *data = data_020f18b4->mUnk_14c;
+            u32 size = data_020f18b4->mUnk_158;
             func_020b5124(&k);
-            func_020b5148(&k, r4, (u32) r6);
+            func_020b5148(&k, data, size);
             a->mUnk_1c = (Unk0209b1a4B **) func_020b4fb0(&k, "table");
             a->mUnk_28 = *(s32 *) a->mUnk_1c;
-            r4 = (const char *) data_020f18b4->mUnk_150;
-            r6 = (const char *) data_020f18b4->mUnk_15c;
+            data = data_020f18b4->mUnk_150;
+            size = data_020f18b4->mUnk_15c;
             func_020b5124(&l);
-            func_020b5148(&l, r4, (u32) r6);
+            func_020b5148(&l, data, size);
             a->mUnk_24 = (s32 *) func_020b4fb0(&l, "paramlist");
         }
     }

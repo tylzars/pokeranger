@@ -194,7 +194,7 @@ MapBg::MapBg(Unk02096248C *b) {
             s32 n;
             m = 31;
             q = (u16 *) (mUnk_10.mUnk_14 + 2);
-            n = (u32) mUnk_10.mUnk_18 >> 1;
+            n = mUnk_10.mUnk_18 >> 1;
             s32 x = 31;
             s32 y = 31;
             s32 z = 31;
@@ -769,7 +769,7 @@ void func_020542f8(MapBg *a, s32 b, s32 c) {
 }
 
 void func_020541e0(MapBg *a) {
-    s32 n = (u32) a->mUnk_10.mUnk_18 >> 1;
+    s32 n = a->mUnk_10.mUnk_18 >> 1;
     u16 *s = (u16 *) a->mUnk_88;
     u16 *d = (u16 *) a->mUnk_dc;
     s32 i;

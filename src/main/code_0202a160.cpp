@@ -17,13 +17,13 @@ Obj::~Obj() {
         }
         if (func_0202a360(this) == 0) {
             if (mUnk_24 != 0) {
-                func_020961bc((Unk020961bc *) mUnk_24);
+                func_020961bc(mUnk_24);
             }
         }
     } else {
         if (mUnk_24 != 0) {
             if (mUnk_24 != 0) {
-                func_020961bc((Unk020961bc *) mUnk_24);
+                func_020961bc(mUnk_24);
             }
         }
         if (mUnk_20 != 0) {

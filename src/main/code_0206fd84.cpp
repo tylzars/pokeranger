@@ -1,3 +1,4 @@
+#include "main/code_0201c424.h"
 #include "main/code_0206fd84.h"
 #include "main/code_02029ee4.h"
 #include "main/code_02029d60.h"
@@ -472,7 +473,7 @@ void UnkStruct_0208fbf8::func_0208f8c8(s32 a, signed char b, s32 c, u8 d, u8 e) 
             func_02029eb4(mUnk_0c94);
             func_02029ee4(mUnk_0c94, k);
             if (data_020ea990[a].mUnk_14 == 0) {
-                mUnk_0c94->mUnk_2d = b - mUnk_0c94->mUnk_24->mUnk_04->mUnk_00->mUnk_00_5;
+                mUnk_0c94->mUnk_2d = b - (signed char) (mUnk_0c94->mUnk_24->mUnk_04->mBlock->mUnk_00 >> 5);
             }
         }
         mUnk_0cc1 = 1;
@@ -553,7 +554,8 @@ void func_0208f724(UnkStruct_0208fbf8 *p, s32 q) {
 }
 
 void func_0208f6ec(UnkStruct_0208fbf8 *a, s32 b, signed char c, s32 d, signed char e) {
-    func_0208fcd0(&a->mUnk_0c24, b, b, d, e, (signed char) (c - a->mUnk_0c24.mUnk_24->mUnk_04->mUnk_00->mUnk_00_5));
+    func_0208fcd0(&a->mUnk_0c24, b, b, d, e,
+                  (signed char) (c - (signed char) (a->mUnk_0c24.mUnk_24->mUnk_04->mBlock->mUnk_00 >> 5)));
 }
 
 void func_0208f674(UnkStruct_0208fbf8 *a, u8 b) {
@@ -1532,10 +1534,10 @@ void func_0208e074(CursorObjBase *a, s32 b, s32 c, s32 d, s32 e, u8 f, u8 g) {
     DC_FlushRange(OFFSET_PTR(u16, a, 0x84), 32);
     if ((a->mUnk_1c != 0 && (a->mUnk_28 & 0x20) != 0 ? 1 : 0) == 0) {
         func_020b6674(data_020f5008, 0x37, (s32) OFFSET_PTR(u16, a, 0x84),
-                      ((e - 1) << 5) + a->mUnk_24->mUnk_04->mUnk_00->mUnk_00, 32);
+                      ((e - 1) << 5) + a->mUnk_24->mUnk_04->mBlock->mUnk_00, 32);
     } else {
         func_020b6674(data_020f5008, 0x68, (s32) OFFSET_PTR(u16, a, 0x84),
-                      ((e - 1) << 5) + a->mUnk_24->mUnk_04->mUnk_00->mUnk_00, 32);
+                      ((e - 1) << 5) + a->mUnk_24->mUnk_04->mBlock->mUnk_00, 32);
     }
 }
 
@@ -5161,7 +5163,7 @@ s32 MenuMission::func_v26() {
                     }
                 }
                 func_0208ee58(&mUnk_4798, 10, mUnk_0014.mUnk_04, mUnk_0014.mUnk_06, 0, 0);
-                if (mUnk_54d0 == 0x1000 || *OFFSET_PTR(s32, data_020f18b8, 0x24) <= 0) {
+                if (mUnk_54d0 == 0x1000 || data_020f18b8->mUnk_24 <= 0) {
                     q = &mUnk_4798.mUnk_48[func_0208eac8(&mUnk_4798, 33)];
                     if (*q != 0) {
                         func_0208f674(*q, 0);
@@ -15564,7 +15566,7 @@ void func_02070808(MenuMgr *a, s32 b) {
 
 void func_020707e8(MenuMgr *a) {
     func_02062ea0(&a->mUnk_0b4);
-    func_02062718((Unk02062244 *) &a->mUnk_0b4, 0);
+    func_02062718(&a->mUnk_0b4, 0);
     func_02063384(&a->mUnk_0b4);
 }
 
@@ -15577,7 +15579,7 @@ static inline s32 func_02070318_inline2(FSFile *f) {
 }
 
 void func_020707c8(MenuMgr *a) {
-    func_02062718(OFFSET_PTR(Unk02062244, a, 0xb4), 1);
+    func_02062718(OFFSET_PTR(Unk02063384, a, 0xb4), 1);
     func_02063260(&a->mUnk_0b4);
     func_02062d9c(&a->mUnk_0b4);
 }

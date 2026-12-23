@@ -37,7 +37,7 @@ Unk020f4734 *func_02090c44(Unk020f4734 *tables) {
         tables->mUnk_00 = kindMax->mOffset;
     }
     tables->mUnk_04 = (Unk020f4734B *) func_020b4fb0(&dataFile, "yakumono");
-    tables->mUnk_08 = func_020b4fb0(&dataFile, "yakumonolist");
+    tables->mUnk_08 = (Unk02092d04N *) func_020b4fb0(&dataFile, "yakumonolist");
     tables->mUnk_0c = (YakumonoAnim *) func_020b4fb0(&dataFile, "animlist");
     if (IsYakumonoFileOpen(&file) != 0) {
         FS_CloseFile(&file);

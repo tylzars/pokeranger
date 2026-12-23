@@ -321,8 +321,7 @@ Unk02059db8 *func_0205b184(Unk02059db8 *a, Unk02059db8E *b, Unk02059db8B *c, Map
     return a;
 }
 
-void *func_0205b154(void *a) {
-    Unk02059db8 *t = (Unk02059db8 *) a;
+void *func_0205b154(Unk02059db8 *t) {
     Unk02003260A *o;
     if (IsCharacterHandleValid(&t->mUnk_1c) != 0) {
         o = IsCharacterHandleValid(&t->mUnk_1c) != 0 ? t->mUnk_1c.mUnk_00 : 0;
@@ -330,7 +329,7 @@ void *func_0205b154(void *a) {
             o->vfunc_04();
         }
     }
-    return a;
+    return t;
 }
 
 Vec3 func_0205b12c(s32 a) {
@@ -668,7 +667,7 @@ Unk02003260A *func_0205a898(Unk02059db8 *a, Unk02040018E *b, s32 c) {
             a->mUnk_16 = o->mUnk_478;
             a->mUnk_18 = f;
             SetCharacterHandle(&a->mUnk_1c, o);
-            func_02003810(data_020f1884, (s32) o);
+            func_02003810(data_020f1884, o);
             return o;
         }
     } else if (v == 0) {

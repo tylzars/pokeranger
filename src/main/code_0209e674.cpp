@@ -35,7 +35,7 @@
 
 #pragma thumb on
 
-s32 UnkStruct_020a2fb4::func_0209e674(s32 b) {
+s32 Unk0209b244B::func_0209e674(s32 b) {
     switch (mUnk_34[mUnk_28--]) {
         case 0: {
             s32 v = data_020f18ac->mUnk_60dc[mUnk_160].mUnk_20;
@@ -50,7 +50,7 @@ s32 UnkStruct_020a2fb4::func_0209e674(s32 b) {
                 mUnk_34[++mUnk_28] = -1;
                 break;
             }
-            mUnk_34[++mUnk_28] = func_02003810(data_020f1884, (s32) func_02017b74(p, x));
+            mUnk_34[++mUnk_28] = func_02003810(data_020f1884, func_02017b74(p, x));
             break;
         }
         case 1: {
@@ -132,11 +132,11 @@ s32 UnkStruct_020a2fb4::func_0209e674(s32 b) {
             mUnk_34[++mUnk_28] = 0;
             break;
         case 12:
-            if (data_020f475c->mUnk_02c == 0) {
-                data_020f475c->mUnk_02c = func_020b2bd4(&data_020f44bc->mUnk_04, 0x00010000);
+            if (data_020f475c->mUnk_2c == 0) {
+                data_020f475c->mUnk_2c = func_020b2bd4(&data_020f44bc->mUnk_04, 0x00010000);
             }
             {
-                s32 v = data_020f475c->mUnk_02c;
+                s32 v = data_020f475c->mUnk_2c;
                 mUnk_34[++mUnk_28] = v;
             }
             break;

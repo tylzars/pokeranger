@@ -11,6 +11,7 @@ struct Unk0201a654B;
 struct Unk0201a654C;
 struct Unk02059db8B;
 struct Unk020f1898;
+struct Unk0201b854D;
 struct Unk020f18b4C;
 struct Unk020f18b4E;
 
@@ -27,10 +28,11 @@ typedef struct Unk020f18b4B {
     /* 08 */ Unk0201a654B *mUnk_08;
     /* 0c */ u8 pad_0c[0x8];
     /* 14 */ Unk020f18b4C *mUnk_14;
-    /* 18 */ u8 mUnk_18[0x4];
+    /* 18 */ Unk0201b854D *mEventList;
     /* 1c */ Unk02059db8B *mUnk_1c;
     /* 20 */ Unk02003260M *mUnk_20;
-    /* 24 */ u8 mUnk_24[0x6];
+    /* 24 */ u8 mUnk_24[0x4];
+    /* 28 */ u16 mEventCount;
     /* 2a */ u16 mUnk_2a;
     /* 2c */ u16 mUnk_2c;
     /* 2e */ u16 mUnk_2e;
@@ -198,12 +200,3 @@ s32 func_02011004(Unk02003260A *a);
 
 #include "main/code_020b126c.h"
 #include "code_020c1734.h"
-
-struct Unk020117bcA {
-    /* 0x00 */ u16 mUnk_00;
-    /* 0x02 */ u16 mUnk_02;
-    /* 0x04 */ u8 pad_04[0x2];
-    /* 0x06 */ u8 mUnk_06;
-    /* 0x07 */ u8 mUnk_07;
-    /* 0x08 */ u8 pad_08[0x4];
-};

@@ -276,7 +276,7 @@ MessageWindow::~MessageWindow() {
 }
 void MessageWindow::func_0209a3a8(Unk0209a3a8 *b) {
     FSFile f;
-    Unk02003260A *c;
+    Unk0201c78c *c;
     s32 i;
     Unk020f4fd0 *g;
     s32 h;

@@ -113,7 +113,7 @@ static inline int func_02094888_inline(const Yakumono *a) {
 enum Unk02094888A { Unk02094888A_0 };
 
 static inline Unk02092d04I *func_02094888_inline2(Unk020f4734 *a, Unk02094888A b) {
-    return ((Unk02092d04N *) a->mUnk_08)[b].mUnk_00;
+    return a->mUnk_08[b].mUnk_00;
 }
 
 static inline Unk020f4734B *func_02094888_inline3(Unk020f4734 *a, Unk02094888A b) {
@@ -166,9 +166,9 @@ Yakumono::Yakumono(Unk02040018R *b, Unk02040018E *c)
         mUnk_498 = 0;
     }
     if (mUnk_498 != 0 && mUnk_498->mUnk_1e != 0) {
-        GetBillboardTexture((Billboard *) ((u8 *) this + 8))->mUnk_00 |= 0x20;
+        GetBillboardTexture(&(Billboard &) *this)->mUnk_00 |= 0x20;
     }
-    Unk02092d04I *i2 = ((Unk02092d04N *) data_020f4734->mUnk_08)[mUnk_48c].mUnk_00;
+    Unk02092d04I *i2 = data_020f4734->mUnk_08[mUnk_48c].mUnk_00;
     const void *d;
     if (i2 == 0) {
         d = 0;
@@ -191,7 +191,7 @@ Yakumono::Yakumono(Unk02040018R *b, Unk02040018E *c)
             mUnk_650[i] = 0;
         }
     }
-    SetBillboardColor(((u8 *) this + 8), 0x7fff);
+    SetBillboardColor(&(Billboard &) *this, 0x7fff);
     if (mUnk_498 != 0) {
         if (mUnk_498->mUnk_0c != 31) {
             mUnk_41f = mUnk_498->mUnk_0c;
@@ -263,7 +263,7 @@ Yakumono::Yakumono(Unk02040018R *b, Unk02040018E *c)
     } else if (mUnk_494 != 0) {
         func_02091574(this, mUnk_494->mUnk_0e);
     }
-    ((TPTargetCharacter *) ((u8 *) this + 0x344))->func_v2((s32) this);
+    ((TPTargetCharacter &) *this).func_v2((s32) this);
     TPTarget::mUnk_14 = 4;
     if (mUnk_498 != 0) {
         switch (mUnk_498->mUnk_13) {
@@ -295,7 +295,7 @@ Yakumono::Yakumono(Unk02040018R *b, Unk02040018E *c)
         func_02046d9c((Unk02045a44B *) ((u8 *) this + 0x344), 0);
         TPTarget::mUnk_0c = TPTarget::mUnk_0c & ~2;
     }
-    func_0209215c((Unk0209215c *) this);
+    func_0209215c(this);
     if (mUnk_498 != 0 && mUnk_498->mUnk_0e == 1) {
         func_02090a4c(&mUnk_49c, (s32) (((s64) ((mUnk_498->mUnk_0f << 9) / 2) * k + 0x800) >> 12));
         mUnk_49c.mUnk_33 = 0;

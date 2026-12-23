@@ -19,7 +19,7 @@
 
 #pragma thumb on
 
-s32 UnkStruct_020a2fb4::func_0209d900(s32) {
+s32 Unk0209b244B::func_0209d900(s32) {
     s32 v = mUnk_34[mUnk_28--];
     Unk02040018E *r = func_02017b74(&data_020f18ac->mUnk_60dc[mUnk_160], 0)->mUnk_2f8;
     switch (v) {

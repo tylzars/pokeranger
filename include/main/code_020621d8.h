@@ -29,7 +29,7 @@ void func_02063924(InfoHpGaugePointObj *a, int b, int c);
 void func_020639a0(InfoHpGaugePointObj *a, int b, int c);
 
 struct Unk02063534C {
-    /* 00 */ u8 pad_00[4];
+    /* 00 */ s32 mUnk_00;
     /* 04 */ u16 mUnk_04;
 };
 
@@ -40,61 +40,20 @@ struct Unk02063534B {
 
 void func_02063534(Unk02063384 *a);
 
-struct Unk02062244C {
-    /* 0x00 */ s32 mUnk_00;
-};
-
-struct Unk02062244B {
-    /* 0x00 */ u8 pad_00[0xc];
-    /* 0x0c */ Unk02062244C *mUnk_0c;
-};
-
-struct Unk02062244 {
-    /* 0x00 */ u8 pad_00[0x40];
-    /* 0x40 */ Unk02062244B *mUnk_40;
-    /* 0x44 */ Unk02062244B *mUnk_44;
-    /* 0x48 */ u8 pad_48[0x10];
-    /* 0x58 */ Obj *mUnk_58;
-    /* 0x5c */ Obj *mUnk_5c;
-    /* 0x60 */ Obj *mUnk_60;
-    /* 0x64 */ Obj *mUnk_64;
-    /* 0x68 */ Obj *mUnk_68;
-    /* 0x6c */ Obj *mUnk_6c;
-    /* 0x70 */ Obj *mUnk_70;
-    /* 0x74 */ InfoHpGaugePointObj *mUnk_74[15];
-    /* 0xb0 */ Obj *mUnk_b0[15];
-    /* 0xec */ Obj *mUnk_ec[5];
-    /* 0x100 */ u16 mUnk_100;
-    /* 0x102 */ u8 pad_102[0x2];
-    /* 0x104 */ s16 mUnk_104;
-    /* 0x106 */ s16 mUnk_106;
-    /* 0x108 */ u8 mUnk_108;
-    /* 0x109 */ u8 pad_109[0x1];
-    /* 0x10a */ signed char mUnk_10a;
-    /* 0x10b */ u8 pad_10b[0x1];
-    /* 0x10c */ signed char mUnk_10c;
-    /* 0x10d */ u8 pad_10d[0x3];
-    /* 0x110 */ s16 mUnk_110;
-    /* 0x112 */ u8 pad_112[0x39];
-    /* 0x14b */ u8 mUnk_14b;
-    /* 0x14c */ u8 pad_14c[0x3];
-    /* 0x14f */ u8 mUnk_14f;
-};
-
-void func_02062244(Unk02062244 *a);
+void func_02062244(Unk02063384 *a);
 
 #include "main/code_020b6508.h"
 
 extern Unk020b6714 *data_020f5008;
 
-void func_02062280(Unk02062244 *a, u16 b);
+void func_02062280(Unk02063384 *a, u16 b);
 
-u8 func_0206239c(Unk02062244 *a, u16 b);
+u8 func_0206239c(Unk02063384 *a, u16 b);
 
-void func_020623e4(Unk02062244 *a, s32 b, s32 c);
-void func_020625b0(Unk02062244 *a, u32 b, u32 c, s32 d);
+void func_020623e4(Unk02063384 *a, s32 b, s32 c);
+void func_020625b0(Unk02063384 *a, u32 b, u32 c, s32 d);
 
-void func_02062718(Unk02062244 *a, s32 b);
+void func_02062718(Unk02063384 *a, s32 b);
 
 #include "main/code_020b2624.h"
 #include "main/code_020aee8c.h"
@@ -110,8 +69,8 @@ struct Unk02063384 {
 
     /* 038 */ s32 mUnk_038;
     /* 03c */ s32 mUnk_03c;
-    /* 040 */ s32 mUnk_040;
-    /* 044 */ s32 mUnk_044;
+    /* 040 */ Unk02063534B *mUnk_040;
+    /* 044 */ Unk02063534B *mUnk_044;
     /* 048 */ void *mUnk_048;
     /* 04c */ void *mUnk_04c;
     /* 050 */ void *mUnk_050;

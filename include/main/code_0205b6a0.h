@@ -45,7 +45,7 @@ public:
     virtual void func_v7(s32 a);
     virtual void func_v8(s32 a);
     virtual s32 func_v9(UnkStruct_02053f40 *a, s32 b);
-    virtual Vec3 func_v10(Vec3 *a);
+    virtual Vec3 func_v10(const Vec3 *a);
     virtual void func_v11(Vec3 *a);
     virtual void func_v12(s32 a);
     virtual Vec3 *func_v13();
@@ -211,7 +211,7 @@ public:
     virtual void func_v3(Unk0205dbd4A *a);
     virtual void func_v4();
     virtual void func_v5();
-    virtual Vec3 func_v10(Vec3 *a);
+    virtual Vec3 func_v10(const Vec3 *a);
     void func_0205d9c4();
 
     /* 80 */ s32 mUnk_80;

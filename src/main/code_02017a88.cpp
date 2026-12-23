@@ -19,6 +19,6 @@ void Unk02017a30::AssignMemberIndices() {
         }
     }
     if (changed != 0) {
-        ClampStillFrames((Unk02017adc *) this);
+        ClampStillFrames(this);
     }
 }

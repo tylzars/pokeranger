@@ -53,8 +53,8 @@ Unk02092d04L *func_0209202c(Yakumono *a, s32 b, s32 c) {
                 for (k = 0; k < 4; k++) {
                     if (b == v3->mUnk_04[k].mUnk_00) {
                         if (v3->mUnk_00 != 0) {
-                            ((Unk0209215c *) a)->mUnk_5d4[i].mUnk_00[k] += c;
-                            if (((Unk0209215c *) a)->mUnk_5d4[i].mUnk_00[k] >= v3->mUnk_04[k].mUnk_01) {
+                            a->mUnk_5d4[i].mUnk_00[k] += c;
+                            if (a->mUnk_5d4[i].mUnk_00[k] >= v3->mUnk_04[k].mUnk_01) {
                                 if (v2 < v3->mUnk_04[k].mUnk_01) {
                                     v2 = v3->mUnk_04[k].mUnk_01;
                                     v1 = e;
@@ -92,7 +92,7 @@ s32 Yakumono::func_02002328(s32 a, s32 b, s32 c) {
     p = func_0209202c(this, a, b);
     if (p != 0) {
         data_020f18c8->vfunc_67(c);
-        func_0209215c((Unk0209215c *) this);
+        func_0209215c(this);
         func_02091abc(this, p, c);
         mUnk_4f2 = 1;
     } else {

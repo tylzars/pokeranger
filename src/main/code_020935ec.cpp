@@ -198,12 +198,12 @@ void func_02093ec8(Yakumono *a) {
         r9 = func_02095104(s, a->mUnk_516);
     }
     for (i = 0; i < 4; i++) {
-        a->mUnk_5e4[i].mUnk_00 = 0;
-        a->mUnk_5e4[i].mUnk_02 = 0;
-        a->mUnk_5e4[i].mUnk_04 = 0;
-        a->mUnk_5e4[i].mUnk_08 = 0;
-        a->mUnk_5e4[i].mUnk_0b = 0;
-        a->mUnk_5e4[i].mUnk_0a = 0;
+        a->mUnk_5d4[i].mUnk_10 = 0;
+        a->mUnk_5d4[i].mUnk_12 = 0;
+        a->mUnk_5d4[i].mUnk_14 = 0;
+        a->mUnk_5d4[i].mUnk_18 = 0;
+        a->mUnk_5d4[i].mUnk_1b = 0;
+        a->mUnk_5d4[i].mUnk_1a = 0;
         if (a->mUnk_494 != 0) {
             Unk02092d04L *l = &a->mUnk_494->mUnk_38[i];
             if (l->mUnk_18 != 0) {
@@ -216,12 +216,12 @@ void func_02093ec8(Yakumono *a) {
                             if (n > e->mUnk_04) {
                                 n -= e->mUnk_04;
                             } else {
-                                a->mUnk_5e4[i].mUnk_00 = e->mUnk_00;
-                                a->mUnk_5e4[i].mUnk_02 = e->mUnk_02;
-                                a->mUnk_5e4[i].mUnk_04 = c->mUnk_08 << 9;
-                                a->mUnk_5e4[i].mUnk_08 = e->mUnk_06;
-                                a->mUnk_5e4[i].mUnk_0b = e->mUnk_09;
-                                a->mUnk_5e4[i].mUnk_0a = e->mUnk_08;
+                                a->mUnk_5d4[i].mUnk_10 = e->mUnk_00;
+                                a->mUnk_5d4[i].mUnk_12 = e->mUnk_02;
+                                a->mUnk_5d4[i].mUnk_14 = c->mUnk_08 << 9;
+                                a->mUnk_5d4[i].mUnk_18 = e->mUnk_06;
+                                a->mUnk_5d4[i].mUnk_1b = e->mUnk_09;
+                                a->mUnk_5d4[i].mUnk_1a = e->mUnk_08;
                                 break;
                             }
                         }
@@ -229,11 +229,11 @@ void func_02093ec8(Yakumono *a) {
                 } else {
                     s32 t = l->mUnk_24;
                     if (t != 0) {
-                        a->mUnk_5e4[i].mUnk_00 = t;
+                        a->mUnk_5d4[i].mUnk_10 = t;
                     }
                 }
-                if (a->mUnk_5e4[i].mUnk_00 != 0) {
-                    Unk020f398cC *f = data_020f398c->mUnk_00[a->mUnk_5e4[i].mUnk_00].mUnk_00;
+                if (a->mUnk_5d4[i].mUnk_10 != 0) {
+                    Unk020f398cC *f = data_020f398c->mUnk_00[a->mUnk_5d4[i].mUnk_10].mUnk_00;
                     if (a->MapAccess::mUnk_00 != 0) {
                         u16 x = f->mUnk_22;
                         u8 *g = a->MapAccess::mUnk_00->mUnk_1a38;
@@ -302,7 +302,7 @@ s32 func_02093c1c(Yakumono *a) {
     s32 i;
     s32 j;
     for (i = 0; i < 4; i++) {
-        if (a->mUnk_5e4[i].mUnk_04 > 0 && a->mUnk_5e4[i].mUnk_00 != 0) {
+        if (a->mUnk_5d4[i].mUnk_14 > 0 && a->mUnk_5d4[i].mUnk_10 != 0) {
             s32 n = data_020f18ac->mUnk_56e2;
             for (j = 0; j < n; j++) {
                 Vec3 u;
@@ -318,9 +318,9 @@ s32 func_02093c1c(Yakumono *a) {
                 v.y = c->y;
                 v.z = c->z;
                 func_020b141c(&u, &v);
-                if (VEC_Mag(&u) < a->mUnk_5e4[i].mUnk_04) {
+                if (VEC_Mag(&u) < a->mUnk_5d4[i].mUnk_14) {
                     Unk02092d04L *l = &a->mUnk_494->mUnk_38[i];
-                    func_0209215c((Unk0209215c *) a);
+                    func_0209215c(a);
                     func_02091abc(a, l, j);
                     a->mUnk_4f2 = 1;
                     return 1;

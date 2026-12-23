@@ -20,7 +20,7 @@ void func_02002708(void *a, Unk02003260A *b) {
     if (c != 0) {
         if (d != 0) {
             if (data_020f475c != 0) {
-                func_0209b284((Unk0209b1a4 *) data_020f475c, d);
+                func_0209b284(data_020f475c, d);
             }
             b->mUnk_474 = 0;
         }

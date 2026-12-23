@@ -1,3 +1,4 @@
+#include "main/code_0201c424.h"
 #include "main/code_0209cfd4.h"
 #include "main/code_0200f410.h"
 #include "main/code_02006e80.h"
@@ -23,7 +24,7 @@
 
 #pragma thumb on
 
-s32 UnkStruct_020a2fb4::func_0209cfd4(s32 b) {
+s32 Unk0209b244B::func_0209cfd4(s32 b) {
     Vec3 v;
     Unk0209cfd4C d;
     Unk02003260E e;
@@ -43,7 +44,7 @@ s32 UnkStruct_020a2fb4::func_0209cfd4(s32 b) {
             UnkStruct_02007bc4 *q = func_02017b74(&data_020f18ac->mUnk_60dc[mUnk_160], 0);
             v = func_0209b054(data_020f475c, x);
             q->vfunc_128(&v);
-            mUnk_34[++mUnk_28] = func_02003810(data_020f1884, (s32) q);
+            mUnk_34[++mUnk_28] = func_02003810(data_020f1884, q);
             break;
         }
         case 2: {
@@ -58,7 +59,7 @@ s32 UnkStruct_020a2fb4::func_0209cfd4(s32 b) {
             }
             v = func_0209b054(data_020f475c, x);
             o->vfunc_128(&v);
-            mUnk_34[++mUnk_28] = func_02003810(data_020f1884, (s32) o);
+            mUnk_34[++mUnk_28] = func_02003810(data_020f1884, o);
             break;
         }
         case 3: {
@@ -120,7 +121,7 @@ s32 UnkStruct_020a2fb4::func_0209cfd4(s32 b) {
             s32 x = mUnk_34[mUnk_28--];
             v = *func_02017b74(&data_020f18ac->mUnk_60dc[mUnk_160], 0)->vfunc_130();
             s32 y = mUnk_34[mUnk_28--];
-            Unk0209cfd4B *s = (Unk0209cfd4B *) data_020f18b8;
+            Unk0201c78c *s = data_020f18b8;
             s->mUnk_2c = x;
             s->mUnk_34.x = v.x;
             s->mUnk_34.y = v.y;
@@ -130,7 +131,7 @@ s32 UnkStruct_020a2fb4::func_0209cfd4(s32 b) {
             break;
         }
         case 12:
-            ((Unk0209cfd4B *) data_020f18b8)->mUnk_2c = 0;
+            data_020f18b8->mUnk_2c = 0;
             mUnk_34[++mUnk_28] = 0;
             break;
         case 13: {
@@ -161,7 +162,7 @@ s32 UnkStruct_020a2fb4::func_0209cfd4(s32 b) {
             d.mUnk_24 = 0;
             Unk02003260A *o = (Unk02003260A *) new (func_020038b0(data_020f1884)) Player(
                 (Unk02003260D *) &d, (Unk02003260C *) func_02017b74(&data_020f18ac->mUnk_60dc[mUnk_160], 0)->mUnk_2f8);
-            mUnk_34[++mUnk_28] = func_02003810(data_020f1884, (s32) o);
+            mUnk_34[++mUnk_28] = func_02003810(data_020f1884, o);
             break;
         }
         case 16: {

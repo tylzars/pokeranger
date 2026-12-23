@@ -29,7 +29,7 @@ Unk0201c78c *func_0201c78c(Unk0201c78c *a, Unk0201c78c *b, Unk02014c24 *c) {
     a->mUnk_20 = 0;
     a->mUnk_24 = 0;
     a->mUnk_28 = 0;
-    data_020f18b8 = (Unk02003260A *) a;
+    data_020f18b8 = a;
     a->mUnk_10 = 0;
     a->mUnk_08 = 0;
     a->mUnk_18 = 0x29;
@@ -52,7 +52,7 @@ Unk0201c78c *func_0201c78c(Unk0201c78c *a, Unk0201c78c *b, Unk02014c24 *c) {
         a->mUnk_04 = e->mUnk_4c;
         a->mUnk_0c = e->mUnk_20 == 0 && e->mUnk_21 == 0;
     }
-    a->mUnk_10 = (s32) data_020f18b4->mUnk_134;
+    a->mUnk_10 = data_020f18b4->mUnk_134;
     if (a->mUnk_10 != 0) {
         Unk0209b1a4 *t = (Unk0209b1a4 *) ::operator new(0x46c);
         if (t != 0) {
@@ -176,7 +176,7 @@ void ModeMgr::func_v111(s32 b, s32 c, Unk02003260A *d) {
     }
 }
 
-Unk02040018E *func_0201c46c(Unk0201c46c *a) {
+Unk02040018E *func_0201c46c(Unk0201c78c *a) {
     Unk02017a30 *g;
     Vec3 z;
     Unk0201c46cA l;

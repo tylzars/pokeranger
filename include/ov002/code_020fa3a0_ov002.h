@@ -10,6 +10,7 @@ class ModeField;
 struct Unk02003260A;
 struct Unk020fb90c;
 struct Unk02056854B;
+struct Unk0201c78c;
 class UnkStruct_02007bc4;
 class UnkStruct_020346f0;
 
@@ -779,7 +780,7 @@ void func_ov002_02106038(Unk02003260C *a, u8 b);
 MenuMgr *func_ov002_02106044();
 MapMgr *func_ov002_02106050();
 Unk020f18b4 *func_ov002_02106114();
-Unk02003260A *func_ov002_02106120();
+Unk0201c78c *func_ov002_02106120();
 Unk0201a5c8 *func_ov002_0210614c();
 Unk020f4fbc *func_ov002_02106158();
 void func_ov002_021061d0(Unk02003260A *a, u8 b);

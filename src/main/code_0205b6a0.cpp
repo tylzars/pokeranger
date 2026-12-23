@@ -1,3 +1,4 @@
+#include "main/code_0201c424.h"
 #include "main/code_0205b6a0.h"
 #include "main/code_0205a898.h"
 #include "main/code_02003260.h"
@@ -475,7 +476,7 @@ MapSpecialDragonWind::~MapSpecialDragonWind() {}
 
 void MapSpecialDragonWind::func_v2(Unk0205dbd4A *a) {
     MapSpecial::func_v2(a);
-    ((u16 *) a)[0x28] = mUnk_80;
+    a->mUnk_50 = mUnk_80;
     ((u16 *) a)[0x29] = mUnk_84;
     ((u16 *) a)[0x2c] = mUnk_86;
     a->mUnk_54[0].mUnk_00 = mUnk_88;
@@ -615,7 +616,7 @@ void MapSpecialDragonWind::func_v5() {
             s32 m;
             s32 l;
             s32 k;
-            const Vec3 &r = func_v10((Vec3 *) &(const Vec3 &) func_02053e88(g));
+            const Vec3 &r = func_v10(&func_02053e88(g));
             t.x = r.x;
             t.y = r.y;
             t.z = r.z;
@@ -633,7 +634,7 @@ void MapSpecialDragonWind::func_v5() {
     }
 }
 
-Vec3 MapSpecialDragonWind::func_v10(Vec3 *a) {
+Vec3 MapSpecialDragonWind::func_v10(const Vec3 *a) {
     Vec3 v = mUnk_08->mUnk_19ec;
     Vec3 s;
     Vec3 w;
@@ -1339,7 +1340,7 @@ Vec3 MapSpecialSeaTide::func_v22(Vec3 *a) {
 }
 
 MapSpecialSeaTide::MapSpecialSeaTide(Unk02040018E *a) {
-    s32 f = data_020f18b8->mUnk_0c[0];
+    s32 f = data_020f18b8->mUnk_0c;
     s32 n = 0;
     enum Unk0205c24cA { Unk0205c24cA_0 } i;
     enum Unk0205c24cA j;
@@ -1394,7 +1395,8 @@ void MapSpecialSeaTide::func_v4() {
         s32 n = data_020f18ac->mUnk_56e2;
         i = 0;
         for (; i < n; i++) {
-            s32 k = func_0205c3f4((Vec3 *) ((u8 *) (data_020f18ac->mUnk_60dc + i) + 4));
+            Unk02017a30 *party = &data_020f18ac->mUnk_60dc[i];
+            s32 k = func_0205c3f4(&party->mUnk_04);
             if (k != -1) {
                 enum Unk0205c1fcA { Unk0205c1fcA_0 };
                 Unk0205c1fcA t = (Unk0205c1fcA) mUnk_08->mUnk_08;
@@ -1554,13 +1556,13 @@ void MapSpecialHarbor::func_v4() {
 MapSpecialSouth::MapSpecialSouth(Unk02040018E *a) : MapSpecialZero1(a), MapSpecialLaplace(a, 1) {}
 
 MapSpecialScroll::MapSpecialScroll(Unk02040018E *a, s32 b, s32 c) : MapSpecial(a) {
-    Unk02096248B *p;
+    Unk0205ed84 *p;
     mUnk_80 = 0;
-    p = (Unk02096248B *) ::operator new(0x44);
+    p = (Unk0205ed84 *) ::operator new(0x44);
     if (p != 0) {
-        p = (Unk02096248B *) func_0205efb0((Unk0205ed84 *) p, (Map *) a);
+        p = func_0205efb0(p, (Map *) a);
     }
-    mUnk_98 = (Unk0205ed84 *) p;
+    mUnk_98 = p;
     func_0205bafc(b);
     func_0205ba44();
     mUnk_84 = c;
@@ -1575,21 +1577,21 @@ MapSpecialScroll::~MapSpecialScroll() {
 void MapSpecialScroll::func_v2(Unk0205dbd4A *a) {
     MapSpecial::func_v2(a);
     *((u8 *) a + 0x50) = mUnk_80;
-    *(s32 *) ((u8 *) a + 0x54) = mUnk_84;
-    *(s32 *) ((u8 *) a + 0x58) = mUnk_88;
-    *(s32 *) ((u8 *) a + 0x5c) = mUnk_8c;
-    *(s32 *) ((u8 *) a + 0x60) = mUnk_90;
-    *(s32 *) ((u8 *) a + 0x64) = mUnk_94;
+    a->mUnk_54[0].mUnk_00 = mUnk_84;
+    a->mUnk_54[0].mUnk_04 = mUnk_88;
+    a->mUnk_54[1].mUnk_00 = mUnk_8c;
+    a->mUnk_54[1].mUnk_04 = mUnk_90;
+    a->mUnk_54[2].mUnk_00 = mUnk_94;
 }
 
 void MapSpecialScroll::func_v3(Unk0205dbd4A *a) {
     MapSpecial::func_v3(a);
     mUnk_80 = *((u8 *) a + 0x50);
-    mUnk_84 = *(s32 *) ((u8 *) a + 0x54);
-    mUnk_88 = *(s32 *) ((u8 *) a + 0x58);
-    mUnk_8c = *(s32 *) ((u8 *) a + 0x5c);
-    mUnk_90 = *(s32 *) ((u8 *) a + 0x60);
-    mUnk_94 = *(s32 *) ((u8 *) a + 0x64);
+    mUnk_84 = a->mUnk_54[0].mUnk_00;
+    mUnk_88 = a->mUnk_54[0].mUnk_04;
+    mUnk_8c = a->mUnk_54[1].mUnk_00;
+    mUnk_90 = a->mUnk_54[1].mUnk_04;
+    mUnk_94 = a->mUnk_54[2].mUnk_00;
 }
 
 s32 MapSpecialScroll::func_v9(UnkStruct_02053f40 *a, s32 b) {
@@ -1693,13 +1695,13 @@ MapSpecialSubmarine::MapSpecialSubmarine(Unk02040018E *a, s32 b, s32 c, u8 d) : 
 void MapSpecialSubmarine::func_v2(Unk0205dbd4A *a) {
     MapSpecialScroll::func_v2(a);
     *((u8 *) a + 0x50) = mUnk_9c;
-    *(s32 *) ((u8 *) a + 0x54) = mUnk_a0;
+    a->mUnk_54[0].mUnk_00 = mUnk_a0;
 }
 
 void MapSpecialSubmarine::func_v3(Unk0205dbd4A *a) {
     MapSpecialScroll::func_v3(a);
     mUnk_9c = *((u8 *) a + 0x50);
-    mUnk_a0 = *(s32 *) ((u8 *) a + 0x54);
+    mUnk_a0 = a->mUnk_54[0].mUnk_00;
     u8 c = mUnk_9c;
     Unk0205f738 *t = &mUnk_08->mUnk_374;
     t->mUnk_48 = c;

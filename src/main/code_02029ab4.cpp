@@ -1,3 +1,4 @@
+#include "main/code_02095d48.h"
 #include "main/code_02029ab4.h"
 #include "main/code_0206fd84.h"
 #include "code_020c5034.h"
@@ -23,13 +24,13 @@ void func_02029b74(Obj *obj, void *data, u32 size) {
 void func_02029b14(Obj *obj, void *data, u32 size) {
     if (obj->mUnk_24 != NULL) {
         DC_FlushRange(data, size);
-        func_020b6674(data_020f5008, 0x37, (s32) data, obj->mUnk_24->mUnk_04->mUnk_00->mUnk_00, size);
+        func_020b6674(data_020f5008, 0x37, (s32) data, obj->mUnk_24->mUnk_04->mBlock->mUnk_00, size);
     }
 }
 
 void func_02029ab4(Obj *obj, void *data, u32 size) {
     if (obj->mUnk_24 != NULL) {
         DC_FlushRange(data, size);
-        func_020b6674(data_020f5008, 0x68, (s32) data, obj->mUnk_24->mUnk_04->mUnk_00->mUnk_00, size);
+        func_020b6674(data_020f5008, 0x68, (s32) data, obj->mUnk_24->mUnk_04->mBlock->mUnk_00, size);
     }
 }

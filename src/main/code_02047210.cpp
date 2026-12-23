@@ -4636,7 +4636,7 @@ void func_02047be0(void *a, s32 b) {
     }
 }
 
-Vec3 func_02047acc(int a, u32 b) {
+Vec3 func_02047acc(MapMgr *a, u32 b) {
     Vec3 v;
     func_020b1468(&v, 0, 0, 0);
     Unk020f18b4B *p = data_020f18b4->mUnk_134;
@@ -4728,7 +4728,7 @@ void func_02047960(MapMgr *a) {
 }
 
 s32 func_0204790c(MapMgr *a, s32 b, s32 c) {
-    if ((u32) (*(s32 *) data_020f18b8 - 0x101f) <= 7) {
+    if ((u32) (data_020f18b8->mUnk_00 - 0x101f) <= 7) {
         return 1;
     }
     return a->mUnk_6f38[b].mUnk_1e == a->mUnk_6f38[c].mUnk_1e;

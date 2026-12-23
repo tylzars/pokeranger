@@ -2,9 +2,9 @@
 
 #include "types.h"
 
-struct Unk020f475c;
+struct Unk0209b1a4;
 
-Vec3 func_0209b054(Unk020f475c *mgr, s32 pointId);
+Vec3 func_0209b054(Unk0209b1a4 *mgr, s32 pointId);
 
 typedef struct Unk0209b054B {
     /* 00 */ u16 mUnk_00;

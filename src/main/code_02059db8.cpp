@@ -153,7 +153,7 @@ void func_02059db8(Unk02059db8 *slot, Unk02059db8E *manager, Unk02040018E *map, 
         }
         slot->mUnk_16 = object->mUnk_478;
         slot->mUnk_18 = scriptId;
-        func_02003810(data_020f1884, (s32) object);
+        func_02003810(data_020f1884, object);
     } else if (fourthMet == 0) {
         if (func_020077fc(&slot->mUnk_1c) == 4) {
             return;

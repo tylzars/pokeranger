@@ -9,7 +9,7 @@
 enum Unk0209b054C { Unk0209b054C_0 };
 #define MAP_POINT_ID_BASE 0x1000
 
-Vec3 func_0209b054(Unk020f475c *mgr, s32 pointId) {
+Vec3 func_0209b054(Unk0209b1a4 *mgr, s32 pointId) {
     Vec3 pos;
     Unk02003260C *map;
     MapMgr *mapMgr;
@@ -18,12 +18,12 @@ Vec3 func_0209b054(Unk020f475c *mgr, s32 pointId) {
     s32 i;
     s32 index;
     if (pointId < MAP_POINT_ID_BASE) {
-        return func_02047acc((int) data_020f44bc, pointId);
+        return func_02047acc(data_020f44bc, pointId);
     }
     index = pointId - MAP_POINT_ID_BASE;
     func_020b1468(&pos, 0, 0, 0);
     mapMgr = data_020f44bc;
-    point = &mgr->mUnk_030[index];
+    point = &mgr->mUnk_30[index];
     mapId = (Unk0209b054C) point->mUnk_00;
     for (i = 0; i < 4; i++) {
         map = mapMgr->mUnk_6f1c[i];
@@ -40,8 +40,8 @@ found:
         origin.y = mapPos.y;
         origin.z = mapPos.z;
         func_020b144c(&pos, &origin);
-        pos.x += mgr->mUnk_030[index].mUnk_02 << 9;
-        pos.z += mgr->mUnk_030[index].mUnk_04 << 9;
+        pos.x += mgr->mUnk_30[index].mUnk_02 << 9;
+        pos.z += mgr->mUnk_30[index].mUnk_04 << 9;
     }
     return pos;
 }
