@@ -120,7 +120,7 @@ void BuildMapArrows(MapArrows *arrows) {
     }
 }
 
-static inline s32 func_0205eab0_inline(MapArrow *arrow, s32 heading, s32 angleZero, s32 turnedAway, s32 noAngle) {
+static inline s32 IsHeadingAlongArrow(MapArrow *arrow, s32 heading, s32 angleZero, s32 turnedAway, s32 noAngle) {
     s32 delta;
     s32 angle;
     switch (arrow->mDirection) {
@@ -178,7 +178,7 @@ void UpdateMapArrowFacing(MapArrows *arrows) {
         if (arrow->mMinX <= actorPos.x && arrow->mMaxX >= actorPos.x && arrow->mMinZ <= (actorZ = actorPos.z) &&
             arrow->mMaxZ >= actorZ) {
             heading = actor->GetHeading();
-            facing = func_0205eab0_inline(arrow, heading, angleZero, turnedAway, noAngle);
+            facing = IsHeadingAlongArrow(arrow, heading, angleZero, turnedAway, noAngle);
             if (facing != 0) {
                 arrow->mFacing = TRUE;
                 continue;

@@ -67,9 +67,9 @@ Character::Character(Map *b) : CollCommon(0, this), MapAccess(b), MapColl(0x1000
     ConstructColorFadeEx(&mConditionFade, 0, 0);
     ConstructColorFadeEx(&mDamageFlashFade, 0, 0);
     mEffectsHidden = 0;
-    mCondition8Effect.mUnk_00 = 0;
+    mCondition8Effect.mEmitter = 0;
     mCondition8Effect.mUnk_04 = 0;
-    mCondition4Effect.mUnk_00 = 0;
+    mCondition4Effect.mEmitter = 0;
     mCondition4Effect.mUnk_04 = 0;
     mDataFileRef = 0;
     mControl = 0;

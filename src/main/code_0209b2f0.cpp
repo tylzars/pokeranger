@@ -5113,7 +5113,7 @@ s32 ScriptThread::ScriptProcessCharacter(s32) {
         request.mPosition = *leader->GetPosition();
         request.mSpawnMapId = 0;
         request.mSpawnId = -1;
-        request.mUnk_2c = 0;
+        request.mSourcePokemon = 0;
         request.mKind = 1;
         request.mPartyIndex = mPartyIndex;
         request.mUnk_2a = 0;
@@ -5164,7 +5164,7 @@ s32 ScriptThread::ScriptProcessCharacter(s32) {
                 request.mPosition = *character->GetPosition();
                 request.mSpawnMapId = character->GetSpawnMapId();
                 request.mSpawnId = character->GetSpawnId();
-                request.mUnk_2c = 0;
+                request.mSourcePokemon = 0;
                 request.mKind = 1;
                 request.mPartyIndex = mPartyIndex;
                 request.mUnk_2a = 0;

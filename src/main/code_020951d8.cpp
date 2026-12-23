@@ -72,7 +72,7 @@ void SpawnYakumonoEffect(YakumonoCommandRunner *commands, Yakumono *yakumono, u3
                 StopEffect(&commands->mEffects[commands->mEffectIndex]);
             }
             YakumonoEffect *slot = &commands->mEffects[commands->mEffectIndex];
-            slot->mUnk_00 = handle.mUnk_00;
+            slot->mEmitter = handle.mEmitter;
             slot->mUnk_04 = handle.mUnk_04;
             commands->mEffects[commands->mEffectIndex].mEffectId = effectId;
         }

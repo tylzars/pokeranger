@@ -25,14 +25,14 @@
 
 InfoHpGaugePointObj::InfoHpGaugePointObj(u16 a) : InfoHpGaugeObj(a) {
     mScale = 0x1000;
-    mUnk_50 = 0;
+    mRestAnimId = 0;
     mState = HP_POINT_EMPTY;
     mTimer = 0;
 }
 
 InfoHpGaugePointObj::InfoHpGaugePointObj(InfoHpGaugePointObj &a) : InfoHpGaugeObj(a) {
     mScale = a.mScale;
-    mUnk_50 = a.mUnk_50;
+    mRestAnimId = a.mRestAnimId;
     mState = a.mState;
     mTimer = a.mTimer;
 }
@@ -42,7 +42,7 @@ void InfoHpGaugePointObj::UpdateObj() {
     switch (mState) {
         case HP_POINT_EMPTY:
         case HP_POINT_FULL:
-            SetObjAnim(this, mUnk_50);
+            SetObjAnim(this, mRestAnimId);
             break;
         case HP_POINT_EMPTYING:
         case HP_POINT_FILLING:
@@ -56,10 +56,10 @@ void InfoHpGaugePointObj::UpdateObj() {
                     mTimer = 60;
                 } else if (mState == HP_POINT_FILLING) {
                     mState = HP_POINT_FULL;
-                    SetObjAnim(this, mUnk_50);
+                    SetObjAnim(this, mRestAnimId);
                 } else {
                     mState = HP_POINT_EMPTY;
-                    SetObjAnim(this, mUnk_50);
+                    SetObjAnim(this, mRestAnimId);
                 }
             } else {
                 if (mTimer >= 10) {
@@ -76,7 +76,7 @@ void InfoHpGaugePointObj::UpdateObj() {
                     if (mState == HP_POINT_DROP_EMPTYING) {
                         SetObjAnim(this, 4);
                     } else {
-                        SetObjAnim(this, mUnk_50);
+                        SetObjAnim(this, mRestAnimId);
                     }
                 }
                 __clear(matrix, 16);
@@ -90,7 +90,7 @@ void InfoHpGaugePointObj::UpdateObj() {
             mTimer = mTimer - 1;
             if (mTimer == 0) {
                 mState = HP_POINT_EMPTY;
-                SetObjAnim(this, mUnk_50);
+                SetObjAnim(this, mRestAnimId);
             }
             break;
     }
@@ -123,14 +123,14 @@ void EmptyHpPoint(InfoHpGaugePointObj *point, int dropping, int gradual) {
             SetObjAnim(point, 4);
         }
     }
-    point->mUnk_50 = 1;
+    point->mRestAnimId = 1;
 }
 
-void FillHpPoint(InfoHpGaugePointObj *point, int b, int gradual) {
+void FillHpPoint(InfoHpGaugePointObj *point, int restAnimId, int gradual) {
     u8 state = point->mState;
     if (state == HP_POINT_EMPTYING || state == HP_POINT_DROP_EMPTYING) {
         if (GetObjAnim(point) != 2) {
-            SetObjAnim(point, b);
+            SetObjAnim(point, restAnimId);
         }
         point->mState = HP_POINT_FILLING;
     } else if (state == HP_POINT_EMPTY || state == HP_POINT_DROP_EMPTIED) {
@@ -144,7 +144,7 @@ void FillHpPoint(InfoHpGaugePointObj *point, int b, int gradual) {
             SetObjPriority(point, 0);
         }
     }
-    point->mUnk_50 = b;
+    point->mRestAnimId = restAnimId;
 }
 
 static inline BOOL IsHpGaugeFileOpen(CompressibleFile *file) {
@@ -353,7 +353,7 @@ void ClearHpGaugeShakeOffset(InfoHpGauge *gauge) {
 static s8 gHpGaugeColorFrames[8][4] = {{8, 14, 22, 28}, {10, 18, 28, 36}, {8, 18, 38, 48}, {8, 18, 38, 48},
                                        {8, 18, 38, 48}, {8, 18, 38, 48},  {8, 18, 38, 48}, {8, 18, 38, 48}};
 
-static signed char data_020e7d3c[15] = {1, 1, 1, 1, 2, 2, 2, 3, 3, 3, 3, 3, 4, 4, 4};
+static signed char gHpGaugePointBaseAnims[15] = {1, 1, 1, 1, 2, 2, 2, 3, 3, 3, 3, 3, 4, 4, 4};
 
 void SetupHpGaugeObjs(InfoHpGauge *gauge) {
     Unk02062ea0A previousHeap;
@@ -365,12 +365,12 @@ void SetupHpGaugeObjs(InfoHpGauge *gauge) {
         gauge->mPointBaseObjs[0] = new InfoHpGaugeObj(0);
         SetObjDesc(gauge->mPointBaseObjs[0], gauge->mBaseDesc, 1, TRUE);
         SetObjPosition(gauge->mPointBaseObjs[0], 50, 10);
-        SetObjAnim(gauge->mPointBaseObjs[0], data_020e7d3c[0]);
+        SetObjAnim(gauge->mPointBaseObjs[0], gHpGaugePointBaseAnims[0]);
         SetObjPriority(gauge->mPointBaseObjs[0], 1);
         for (i = 1; i < HP_GAUGE_POINT_COUNT; i++) {
             gauge->mPointBaseObjs[i] = new InfoHpGaugeObj(*gauge->mPointBaseObjs[0]);
             SetObjPosition(gauge->mPointBaseObjs[i], i * 12 + 50, 10);
-            SetObjAnim(gauge->mPointBaseObjs[i], data_020e7d3c[i]);
+            SetObjAnim(gauge->mPointBaseObjs[i], gHpGaugePointBaseAnims[i]);
             SetObjPriority(gauge->mPointBaseObjs[i], 1);
         }
         if (gauge->mBaseObj == NULL) {
@@ -960,7 +960,7 @@ u8 GetHpGaugeLevel(InfoHpGauge *view, u16 index) {
     return HP_LEVEL_LOWEST;
 }
 
-static signed char data_020e7d60[20] = {0, 4, 8, 12, 0, 4, 8, 12, 1, 5, 9, 13, 2, 6, 10, 14, 3, 7, 11, 15};
+static signed char gPartnerGaugeSegmentAnims[20] = {0, 4, 8, 12, 0, 4, 8, 12, 1, 5, 9, 13, 2, 6, 10, 14, 3, 7, 11, 15};
 
 void RefreshHpGaugePartner(InfoHpGauge *view, u16 filledCount) {
     u32 filledSize;
@@ -985,15 +985,15 @@ void RefreshHpGaugePartner(InfoHpGauge *view, u16 filledCount) {
         row = i * 4;
         SetObjParked(view->mPartnerGaugeObjs[i], FALSE);
         if ((view->mPartnerGaugeFlashMask & (1 << i)) != 0) {
-            SetObjAnim(view->mPartnerGaugeObjs[i], (data_020e7d60 + row)[3]);
+            SetObjAnim(view->mPartnerGaugeObjs[i], (gPartnerGaugeSegmentAnims + row)[3]);
         } else if (i < filledCount) {
-            SetObjAnim(view->mPartnerGaugeObjs[i], (data_020e7d60 + row)[1]);
+            SetObjAnim(view->mPartnerGaugeObjs[i], (gPartnerGaugeSegmentAnims + row)[1]);
         } else if (i == filledCount) {
             QueueCallThreeArgs(gCallQueue, 55, filledSource, destPalette, filledSize);
             QueueCallThreeArgs(gCallQueue, 55, restSource, restDest, restSize);
-            SetObjAnim(view->mPartnerGaugeObjs[i], data_020e7d60[row]);
+            SetObjAnim(view->mPartnerGaugeObjs[i], gPartnerGaugeSegmentAnims[row]);
         } else {
-            SetObjAnim(view->mPartnerGaugeObjs[i], (data_020e7d60 + row)[2]);
+            SetObjAnim(view->mPartnerGaugeObjs[i], (gPartnerGaugeSegmentAnims + row)[2]);
         }
     }
     for (; i >= 0; i--) {

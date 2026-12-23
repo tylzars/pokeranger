@@ -86,7 +86,7 @@ struct Unk02022808F {
 
 struct Unk02022808P : Unk0206a318C {
     Unk02022808P() {
-        mUnk_00 = 0;
+        mEmitter = 0;
         mUnk_04 = 0;
     }
 };
@@ -94,7 +94,7 @@ struct Unk02022808P : Unk0206a318C {
 struct LineTypeEffect {
     LineTypeEffect() {
         mUnk_18.mCharacter = 0;
-        mEffect.mUnk_00 = 0;
+        mEffect.mEmitter = 0;
         mEffect.mUnk_04 = 0;
     }
     /* 0x00 */ s32 mState;
@@ -133,7 +133,7 @@ struct LineParticle {
 
 struct AgedEffect {
     AgedEffect() {
-        mEffect.mUnk_00 = 0;
+        mEffect.mEmitter = 0;
         mEffect.mUnk_04 = 0;
     }
     /* 0x00 */ s32 mFrames;
@@ -143,7 +143,7 @@ struct AgedEffect {
 struct GhostEffect {
     GhostEffect() {
         mWanderPos.x = mWanderPos.y = mWanderPos.z = 0;
-        mEffect.mUnk_00 = 0;
+        mEffect.mEmitter = 0;
         mEffect.mUnk_04 = 0;
     }
     /* 0x00 */ s32 mUnk_00;

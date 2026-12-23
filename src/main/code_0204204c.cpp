@@ -36,57 +36,57 @@ EffectHandleResult Pokemon::SpawnSizedEffectPart(int part) {
     position.x = source->x;
     position.y = source->y;
     position.z = source->z;
-    result.mUnk_00 = 0;
+    result.mEmitter = 0;
     result.mUnk_04 = 0;
     if (IsLargeSize() != 0) {
         if (part == 0) {
             Unk0206a318C handle;
             SpawnPlainEffect(&handle, this, 0xf7, &position, NULL, &offset, 0xffff);
-            result.mUnk_00 = handle.mUnk_00;
+            result.mEmitter = handle.mEmitter;
             result.mUnk_04 = handle.mUnk_04;
         } else if (part == 1) {
             Unk0206a318C handle;
             SpawnPlainEffect(&handle, this, 0xf8, &position, NULL, &offset, 0xffff);
-            result.mUnk_00 = handle.mUnk_00;
+            result.mEmitter = handle.mEmitter;
             result.mUnk_04 = handle.mUnk_04;
         } else {
             Unk0206a318C handle;
             SpawnPlainEffect(&handle, this, 0xf9, &position, NULL, &offset, 0xffff);
-            result.mUnk_00 = handle.mUnk_00;
+            result.mEmitter = handle.mEmitter;
             result.mUnk_04 = handle.mUnk_04;
         }
     } else if (IsSmallSize() != 0) {
         if (part == 0) {
             Unk0206a318C handle;
             SpawnPlainEffect(&handle, this, 0xf1, &position, NULL, &offset, 0xffff);
-            result.mUnk_00 = handle.mUnk_00;
+            result.mEmitter = handle.mEmitter;
             result.mUnk_04 = handle.mUnk_04;
         } else if (part == 1) {
             Unk0206a318C handle;
             SpawnPlainEffect(&handle, this, 0xf2, &position, NULL, &offset, 0xffff);
-            result.mUnk_00 = handle.mUnk_00;
+            result.mEmitter = handle.mEmitter;
             result.mUnk_04 = handle.mUnk_04;
         } else {
             Unk0206a318C handle;
             SpawnPlainEffect(&handle, this, 0xf3, &position, NULL, &offset, 0xffff);
-            result.mUnk_00 = handle.mUnk_00;
+            result.mEmitter = handle.mEmitter;
             result.mUnk_04 = handle.mUnk_04;
         }
     } else {
         if (part == 0) {
             Unk0206a318C handle;
             SpawnPlainEffect(&handle, this, 0xf4, &position, NULL, &offset, 0xffff);
-            result.mUnk_00 = handle.mUnk_00;
+            result.mEmitter = handle.mEmitter;
             result.mUnk_04 = handle.mUnk_04;
         } else if (part == 1) {
             Unk0206a318C handle;
             SpawnPlainEffect(&handle, this, 0xf5, &position, NULL, &offset, 0xffff);
-            result.mUnk_00 = handle.mUnk_00;
+            result.mEmitter = handle.mEmitter;
             result.mUnk_04 = handle.mUnk_04;
         } else {
             Unk0206a318C handle;
             SpawnPlainEffect(&handle, this, 0xf6, &position, NULL, &offset, 0xffff);
-            result.mUnk_00 = handle.mUnk_00;
+            result.mEmitter = handle.mEmitter;
             result.mUnk_04 = handle.mUnk_04;
         }
     }

@@ -15,7 +15,7 @@ PolygonEffectMgr *gPolygonEffectMgr;
 BOOL IsCurveBeamComplete(PolygonEffectRef *ref) {
     PolygonEffect *effect = FindPolygonEffectById(gPolygonEffectMgr->mEffects, ref->mId);
     if (effect != NULL && effect->mKind == POLYGON_EFFECT_CURVE_BEAM &&
-        effect->mUnk_3c_b.mElapsedFrames >= CURVE_BEAM_FRAME_COUNT) {
+        effect->mCurveBeamParams.mElapsedFrames >= CURVE_BEAM_FRAME_COUNT) {
         return TRUE;
     }
     return FALSE;
@@ -29,16 +29,16 @@ void SetCurveBeamStart(PolygonEffectRef *ref, Vec3 *start) {
     if (effect->mKind != POLYGON_EFFECT_CURVE_BEAM) {
         return;
     }
-    effect->mUnk_3c_b.mStart.x = start->x;
-    effect->mUnk_3c_b.mStart.y = start->y;
-    effect->mUnk_3c_b.mStart.z = start->z;
+    effect->mCurveBeamParams.mStart.x = start->x;
+    effect->mCurveBeamParams.mStart.y = start->y;
+    effect->mCurveBeamParams.mStart.z = start->z;
 }
 
 PolygonEffect::PolygonEffect() {
     mId = 0;
     mPresent = FALSE;
     mKind = POLYGON_EFFECT_NONE;
-    mEffectHandle.mUnk_00 = NULL;
+    mEffectHandle.mEmitter = NULL;
     mEffectHandle.mUnk_04 = 0;
     mCharacter.mCharacter = NULL;
 }

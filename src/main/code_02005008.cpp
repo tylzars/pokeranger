@@ -22,7 +22,7 @@ void SetCondition8Effect(Character *character, int enabled) {
             AddToVec(&position, offset);
             SetEffectHandle(&effectHandle, SpawnEffect(&character->mAccessMap->mEffectMgr, 0x7d, character, &position,
                                                        0, 0, 0xffff, 0, 0, 6));
-            character->mCondition8Effect.mUnk_00 = effectHandle.mUnk_00;
+            character->mCondition8Effect.mEmitter = effectHandle.mEmitter;
             character->mCondition8Effect.mUnk_04 = effectHandle.mUnk_04;
         }
     } else {

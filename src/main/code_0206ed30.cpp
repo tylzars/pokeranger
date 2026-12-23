@@ -8,7 +8,7 @@ void SetEmitterScale(Unk0206a318C *handle, Vec3 *scale) {
     BOOL isUsed;
     isSame = FALSE;
     isUsed = FALSE;
-    emitter = handle->mUnk_00;
+    emitter = handle->mEmitter;
     if (emitter && emitter->mEffectId != 0) {
         isUsed = TRUE;
     }
@@ -33,7 +33,7 @@ void SetEmitterAlphaMax(Unk0206a318C *handle, s32 alpha) {
     BOOL isUsed;
     isSame = FALSE;
     isUsed = FALSE;
-    emitter = handle->mUnk_00;
+    emitter = handle->mEmitter;
     if (emitter && emitter->mEffectId != 0) {
         isUsed = TRUE;
     }

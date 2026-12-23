@@ -228,7 +228,7 @@ void Yakumono::func_020023b8() {
                     v3.mSpawnMapId = mSpawnMapId;
                     v3.mSpawnId = spawnId;
                     v3.mPartyIndex = 1;
-                    v3.mUnk_2c = 0;
+                    v3.mSourcePokemon = 0;
                     v3.mUnk_2a = 0;
                     newPokemon = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&v3, MapAccess::mAccessMap);
                     if (IsSelfSpawning(this)) {

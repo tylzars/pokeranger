@@ -7066,9 +7066,9 @@ gKomorebiBeams kind:data(any) addr:0x020e7c0c local
 @7413 kind:data(any) addr:0x020e7d1c local
 _ZTI14InfoHpGaugeObj kind:data(any) addr:0x020e7d24 weak
 _ZTI19InfoHpGaugePointObj kind:data(any) addr:0x020e7d30 weak
-data_020e7d3c kind:data(any) addr:0x020e7d3c local
+gHpGaugePointBaseAnims kind:data(any) addr:0x020e7d3c local
 _ZTS14InfoHpGaugeObj kind:data(any) addr:0x020e7d4c weak
-data_020e7d60 kind:data(any) addr:0x020e7d60 local
+gPartnerGaugeSegmentAnims kind:data(any) addr:0x020e7d60 local
 _ZTS19InfoHpGaugePointObj kind:data(any) addr:0x020e7d74 weak
 _ZTV19InfoHpGaugePointObj kind:data(any) addr:0x020e7d8c
 data_020e7d94 kind:data(any) addr:0x020e7d94

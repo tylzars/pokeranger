@@ -4,7 +4,7 @@
 #pragma thumb off
 
 void StopEffect(Unk0206a318C *handle) {
-    EffectEmitter *emitter = handle->mUnk_00;
+    EffectEmitter *emitter = handle->mEmitter;
     if (emitter != NULL) {
         if (emitter->mManager != NULL) {
             StopEffectBySerial(emitter->mManager, handle);

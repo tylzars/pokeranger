@@ -1124,7 +1124,7 @@ void CommuEggCtrl::CommuEgg::ExecScript() {
                     if (mUnk_304 == command->mFirstArg) {
                         SetEffectHandle(&effect,
                                         SpawnEffect(gCommuEffects, command->mSecondArg, 0, 0, 0, 0, 0xffff, 0, 0, 6));
-                        mUnk_2b4 = effect.mUnk_00;
+                        mUnk_2b4 = effect.mEmitter;
                         mUnk_2b8 = effect.mUnk_04;
                     }
                     mUnk_300++;

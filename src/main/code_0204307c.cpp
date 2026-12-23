@@ -293,7 +293,7 @@ void Pokemon::SetCaptureCount(s32 loopCount, s32 loopCharacterCount) {
             Unk0206a318C newEffect;
             StopEffect(&mOrbitEffects[offset]);
             EffectEmitter *cleared = 0;
-            mOrbitEffects[offset].mUnk_00 = cleared;
+            mOrbitEffects[offset].mEmitter = cleared;
             if (cleared != 0) {
                 mOrbitEffects[offset].mUnk_04 = cleared->mSerial;
             } else {

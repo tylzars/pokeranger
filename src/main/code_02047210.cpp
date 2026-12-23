@@ -1532,7 +1532,7 @@ MapSnatch::MapSnatch(MapCreateParams *a)
                 s.mSpawnMapId = 0;
                 s.mSpawnId = -1;
                 s.mPartyIndex = mPlayerIndex;
-                s.mUnk_2c = 0;
+                s.mSourcePokemon = 0;
                 s.mUnk_2a = 0;
                 p = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&s, this);
                 UpdateCharacterTintAndEffects(p);
@@ -1702,7 +1702,7 @@ Pokemon *CreateLineupPokemon(MapSnatch *mapSnatch, s32 species, Vec3 *position, 
     params.mSpawnMapId = 0;
     params.mSpawnId = -1;
     params.mPartyIndex = mapSnatch->mPlayerIndex;
-    params.mUnk_2c = 0;
+    params.mSourcePokemon = 0;
     params.mUnk_2a = 0;
     mapSnatch->mSpawningLineup = 1;
     if (pokemon != 0) {
@@ -2081,7 +2081,7 @@ void StartPartnerAssist(MapSnatch *mapSnatch) {
     params.mSpawnMapId = 0;
     params.mSpawnId = -1;
     params.mPartyIndex = mapSnatch->mPlayerIndex;
-    params.mUnk_2c = 0;
+    params.mSourcePokemon = 0;
     params.mUnk_2a = 0;
     pokemon = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&params, mapSnatch);
     mapSnatch->mAssistPokemon = pokemon;
@@ -2109,7 +2109,7 @@ void StartHealAssist(MapSnatch *mapSnatch) {
     params.mSpawnMapId = 0;
     params.mSpawnId = -1;
     params.mPartyIndex = mapSnatch->mPlayerIndex;
-    params.mUnk_2c = 0;
+    params.mSourcePokemon = 0;
     params.mUnk_2a = 0;
     pokemon = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&params, mapSnatch);
     mapSnatch->mAssistPokemon = pokemon;
@@ -2136,7 +2136,7 @@ void StartHpToLineTypeAssist(MapSnatch *mapSnatch) {
     params.mSpawnMapId = 0;
     params.mSpawnId = -1;
     params.mPartyIndex = mapSnatch->mPlayerIndex;
-    params.mUnk_2c = 0;
+    params.mSourcePokemon = 0;
     params.mUnk_2a = 0;
     pokemon = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&params, mapSnatch);
     mapSnatch->mAssistPokemon = pokemon;
@@ -2184,7 +2184,7 @@ void StartHoldOthersAssist(MapSnatch *mapSnatch) {
     params.mSpawnMapId = 0;
     params.mSpawnId = -1;
     params.mPartyIndex = mapSnatch->mPlayerIndex;
-    params.mUnk_2c = 0;
+    params.mSourcePokemon = 0;
     params.mUnk_2a = 0;
     pokemon = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&params, mapSnatch);
     mapSnatch->mAssistPokemon = pokemon;
@@ -3830,7 +3830,7 @@ void MapSnatch::AddCaptureSpawns(MapCreateParams *params) {
             s.mSpawnMapId = 0;
             s.mSpawnId = -1;
             s.mPartyIndex = mPlayerIndex;
-            s.mUnk_2c = 0;
+            s.mSourcePokemon = 0;
             s.mUnk_2a = 0;
             p = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&s, this);
             p->SetState15();

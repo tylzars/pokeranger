@@ -37,41 +37,42 @@ void SpawnCurveBeamEffect(PolygonEffectRef *ref, PolygonEffectMgr *mgr, Vec3 *st
         effect->mDepthLayer = 1;
         effect->mLifeTimer = lifetime;
         emitter = NULL;
-        effect->mEffectHandle.mUnk_00 = emitter;
+        effect->mEffectHandle.mEmitter = emitter;
         if (emitter != NULL) {
             effect->mEffectHandle.mUnk_04 = emitter->mSerial;
         } else {
             effect->mEffectHandle.mUnk_04 = 0;
         }
         SetCharacterHandle(&effect->mCharacter, NULL);
-        effect->mUnk_3c_b.mStart.x = start->x;
-        effect->mUnk_3c_b.mStart.y = start->y;
-        effect->mUnk_3c_b.mStart.z = start->z;
-        effect->mUnk_3c_b.mEnd.x = end->x;
-        effect->mUnk_3c_b.mEnd.y = end->y;
-        effect->mUnk_3c_b.mEnd.z = end->z;
-        effect->mUnk_3c_b.mUnk_20.x = start->x + ((end->x - start->x) >> 1);
-        effect->mUnk_3c_b.mUnk_20.y = start->y + ((end->y - start->y) >> 1);
-        effect->mUnk_3c_b.mUnk_20.z = start->z + ((end->z - start->z) >> 1);
-        effect->mUnk_3c_b.mElapsedFrames = 0;
-        effect->mUnk_3c_b.mSortPosition.x = start->x;
-        effect->mUnk_3c_b.mSortPosition.y = start->y;
-        effect->mUnk_3c_b.mSortPosition.z = start->z;
-        effect->mUnk_3c_b.mUnk_50.x = effect->mUnk_3c_b.mSortPosition.x;
-        effect->mUnk_3c_b.mUnk_50.y = effect->mUnk_3c_b.mSortPosition.y;
-        effect->mUnk_3c_b.mUnk_50.z = effect->mUnk_3c_b.mSortPosition.z;
-        effect->mUnk_3c_b.mAttachedEffectPosition.x = effect->mUnk_3c_b.mSortPosition.x;
-        effect->mUnk_3c_b.mAttachedEffectPosition.y = effect->mUnk_3c_b.mSortPosition.y;
-        effect->mUnk_3c_b.mAttachedEffectPosition.z = effect->mUnk_3c_b.mSortPosition.z;
+        effect->mCurveBeamParams.mStart.x = start->x;
+        effect->mCurveBeamParams.mStart.y = start->y;
+        effect->mCurveBeamParams.mStart.z = start->z;
+        effect->mCurveBeamParams.mEnd.x = end->x;
+        effect->mCurveBeamParams.mEnd.y = end->y;
+        effect->mCurveBeamParams.mEnd.z = end->z;
+        effect->mCurveBeamParams.mMidpoint.x = start->x + ((end->x - start->x) >> 1);
+        effect->mCurveBeamParams.mMidpoint.y = start->y + ((end->y - start->y) >> 1);
+        effect->mCurveBeamParams.mMidpoint.z = start->z + ((end->z - start->z) >> 1);
+        effect->mCurveBeamParams.mElapsedFrames = 0;
+        effect->mCurveBeamParams.mSortPosition.x = start->x;
+        effect->mCurveBeamParams.mSortPosition.y = start->y;
+        effect->mCurveBeamParams.mSortPosition.z = start->z;
+        effect->mCurveBeamParams.mUnk_50.x = effect->mCurveBeamParams.mSortPosition.x;
+        effect->mCurveBeamParams.mUnk_50.y = effect->mCurveBeamParams.mSortPosition.y;
+        effect->mCurveBeamParams.mUnk_50.z = effect->mCurveBeamParams.mSortPosition.z;
+        effect->mCurveBeamParams.mAttachedEffectPosition.x = effect->mCurveBeamParams.mSortPosition.x;
+        effect->mCurveBeamParams.mAttachedEffectPosition.y = effect->mCurveBeamParams.mSortPosition.y;
+        effect->mCurveBeamParams.mAttachedEffectPosition.z = effect->mCurveBeamParams.mSortPosition.z;
         VEC_Subtract(start, end, &direction);
         VEC_Normalize(&direction, &direction);
-        effect->mUnk_3c_b.mUnk_08 = direction.x << 1;
-        effect->mUnk_3c_b.mUnk_0c = 0;
-        effect->mUnk_3c_b.mUnk_10 = MUL_FIXED12_ROUNDED(direction.z << 1, direction.x < 0 ? -direction.x : direction.x);
+        effect->mCurveBeamParams.mUnk_08 = direction.x << 1;
+        effect->mCurveBeamParams.mUnk_0c = 0;
+        effect->mCurveBeamParams.mUnk_10 =
+            MUL_FIXED12_ROUNDED(direction.z << 1, direction.x < 0 ? -direction.x : direction.x);
         sixth = direction.x / 6;
-        effect->mUnk_3c_b.mUnk_04 = sixth < 0 ? -sixth : sixth;
-        words = &effect->mUnk_3c_b;
-        effect->mUnk_3c_b.mUseHitAreas = hitMask;
+        effect->mCurveBeamParams.mUnk_04 = sixth < 0 ? -sixth : sixth;
+        words = &effect->mCurveBeamParams;
+        effect->mCurveBeamParams.mUseHitAreas = hitMask;
         if (hitMask != 0 && gMapMgr->mCurrentMap != NULL) {
             for (index = 0; index < POLYGON_EFFECT_HIT_AREA_COUNT; index++) {
                 areas = &gMapMgr->mCurrentMap->mHitAreas.mActiveList;
@@ -86,9 +87,9 @@ void SpawnCurveBeamEffect(PolygonEffectRef *ref, PolygonEffectMgr *mgr, Vec3 *st
             }
         }
         SetEffectHandle(&handle, SpawnEffect(&gMapMgr->mCurrentMap->mEffectMgr, 0x105, owner,
-                                             &effect->mUnk_3c_b.mAttachedEffectPosition, 0, 0, 0, hitMask, 0,
+                                             &effect->mCurveBeamParams.mAttachedEffectPosition, 0, 0, 0, hitMask, 0,
                                              EFFECT_END_ANIM_LOOPS));
-        effect->mEffectHandle.mUnk_00 = handle.mUnk_00;
+        effect->mEffectHandle.mEmitter = handle.mEmitter;
         effect->mEffectHandle.mUnk_04 = handle.mUnk_04;
         UpdatePolygonEffect(effect);
     }

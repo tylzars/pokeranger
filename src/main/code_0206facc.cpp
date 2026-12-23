@@ -16,7 +16,7 @@
 #pragma thumb on
 
 FlyingEffect::FlyingEffect() {
-    mEffect.mUnk_00 = NULL;
+    mEffect.mEmitter = NULL;
     mEffect.mUnk_04 = 0;
     mFlying = FALSE;
 }
@@ -86,7 +86,7 @@ void FlyingEffect::StartFlight(void *mgr, Vec3 *startPos, Vec3 *targetPos) {
     mArcZ = MUL_FIXED12_ROUNDED(arcExtent, gSinCosTable[(angle >> 4) * 2]);
     mArcY = 0;
     SetEffectHandle(&effect, SpawnEffect(mEffectMgr, 0x145, NULL, NULL, NULL, NULL, 0xffff, 0, 0, 6));
-    mEffect.mUnk_00 = effect.mUnk_00;
+    mEffect.mEmitter = effect.mEmitter;
     mEffect.mUnk_04 = effect.mUnk_04;
     if (IsEffectAlive(&mEffect)) {
         SetEffectPos(&mEffect, &mStartPos);
@@ -100,14 +100,14 @@ void FlyingEffect::StopFlightEffect() {
     }
 }
 
-FlyingEffectSet::FlyingEffectSet() : mUnk_00(0), mArrivedCount(0) {}
+FlyingEffectSet::FlyingEffectSet() : mNextEffectIndex(0), mArrivedCount(0) {}
 
 FlyingEffectSet::~FlyingEffectSet() {}
 
 void FlyingEffectSet::StartNextEffect(Vec3 *startPos, Vec3 *targetPos) {
-    mEffects[mUnk_00].StartFlight(&gMapMgr->mCurrentMap->mEffectMgr, startPos, targetPos);
-    mUnk_00 = mUnk_00 + 1;
-    if (mUnk_00 >= 8) {
-        mUnk_00 = 0;
+    mEffects[mNextEffectIndex].StartFlight(&gMapMgr->mCurrentMap->mEffectMgr, startPos, targetPos);
+    mNextEffectIndex = mNextEffectIndex + 1;
+    if (mNextEffectIndex >= 8) {
+        mNextEffectIndex = 0;
     }
 }

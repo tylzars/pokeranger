@@ -439,7 +439,7 @@ Pokemon *SpawnPokemon(MapSpawnSlot *slot, s32 pokemonId, s32 x, s32 z, s32 degre
     params.mSpawnMapId = map->mMapId;
     params.mSpawnId = slotId;
     params.mPartyIndex = 1;
-    params.mUnk_2c = 0;
+    params.mSourcePokemon = 0;
     params.mUnk_2a = 0;
     character = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&params, map);
     if (mode == 1) {
@@ -474,7 +474,7 @@ Pokemon *SpawnRaisedPokemon(MapSpawnSlot *slot, s32 pokemonId, s32 x, s32 z, Map
     params.mSpawnMapId = map->mMapId;
     params.mSpawnId = slotId;
     params.mPartyIndex = 1;
-    params.mUnk_2c = 0;
+    params.mSourcePokemon = 0;
     params.mUnk_2a = 0;
     character = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&params, map);
     if (mode == 1) {
@@ -507,7 +507,7 @@ Pokemon *SpawnState18Pokemon(MapSpawnSlot *slot, s32 pokemonId, s32 x, s32 z, Ma
     params.mSpawnMapId = map->mMapId;
     params.mSpawnId = slotId;
     params.mPartyIndex = 1;
-    params.mUnk_2c = 0;
+    params.mSourcePokemon = 0;
     params.mUnk_2a = 0;
     character = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&params, map);
     character->StartState18WithAngle(GetDirectionAngle(direction));

@@ -7,7 +7,7 @@ void SetEmitterUniformScale(Unk0206a318C *handle, s32 scale) {
     EffectEmitter *emitter;
     BOOL isSame = FALSE;
     BOOL isUsed = FALSE;
-    emitter = handle->mUnk_00;
+    emitter = handle->mEmitter;
     if (emitter != NULL && emitter->mEffectId != 0) {
         isUsed = TRUE;
     }

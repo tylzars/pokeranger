@@ -10,9 +10,6 @@
 
 class Character;
 
-typedef struct Unk020698d4_R : public PolygonEffectRef {
-    /* 08 */ Vec3 mUnk_08;
-} Unk020698d4_R;
 
 BOOL StopLowPriorityEffect(EffectMgr *manager, u32 priority);
 void StopOwnerEffectsByIds(EffectMgr *manager, s32 id0, s32 id1, s32 id2, s32 id3, s32 id4, Character *owner);

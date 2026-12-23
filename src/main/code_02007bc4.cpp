@@ -132,7 +132,7 @@ Character *Player::PlaceRidePokemon() {
         spawn.mSpawnMapId = 0;
         spawn.mSpawnId = -1;
         spawn.mPartyIndex = 0;
-        spawn.mUnk_2c = 0;
+        spawn.mSourcePokemon = 0;
         pokemon = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&spawn, mAccessMap);
         SetWaitControl(gCharacterMgr, pokemon);
     }

@@ -48,7 +48,7 @@ struct CurveBeamParams {
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
     /* 14 */ Vec3 mStart;
-    /* 20 */ Vec3 mUnk_20;
+    /* 20 */ Vec3 mMidpoint;
     /* 2c */ Vec3 mEnd;
     /* 38 */ Vec3 mSortPosition;
     /* 44 */ Vec3 mAttachedEffectPosition;
@@ -92,8 +92,8 @@ struct PolygonEffect : public ZSort {
     /* 03a */ u8 pad_03a[2];
     union {
         /* 03c */ JaggedBeamParams mParams;
-        /* 03c */ CurveBeamParams mUnk_3c_b;
-        /* 03c */ ParticleEffectParams mUnk_3c_c;
+        /* 03c */ CurveBeamParams mCurveBeamParams;
+        /* 03c */ ParticleEffectParams mParticleParams;
         /* 03c */ u16 mRepeatFrames;
     };
     /* 130 */ Unk0206a318C mEffectHandle;

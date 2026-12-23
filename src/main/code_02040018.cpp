@@ -457,7 +457,7 @@ Pokemon *SpawnPokemonFromCharacter(Pokemon *character, int species, Vec3 *positi
     params.mSpawnId = -1;
     params.mPartyIndex = 1;
     params.mUnk_2a = 0;
-    params.mUnk_2c = character;
+    params.mSourcePokemon = character;
     return new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&params, character->mAccessMap);
 }
 

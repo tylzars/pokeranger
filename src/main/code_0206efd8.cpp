@@ -6,7 +6,7 @@
 BOOL IsEffectAlive(Unk0206a318C *handle) {
     BOOL isSame = FALSE;
     BOOL isUsed = FALSE;
-    EffectEmitter *emitter = handle->mUnk_00;
+    EffectEmitter *emitter = handle->mEmitter;
     if (emitter && emitter->mEffectId != 0) {
         isUsed = TRUE;
     }

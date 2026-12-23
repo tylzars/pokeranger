@@ -119,7 +119,7 @@ void UpdateCharacterTintAndEffects(Character *character) {
         AddToVec(&pos, offset);
         SetEffectHandle(&handle, SpawnEffect(&character->mAccessMap->mEffectMgr, 0x7d, character, &pos, NULL, NULL,
                                              0xffff, 0, 0, 6));
-        character->mCondition8Effect.mUnk_00 = handle.mUnk_00;
+        character->mCondition8Effect.mEmitter = handle.mEmitter;
         character->mCondition8Effect.mUnk_04 = handle.mUnk_04;
     }
     flags = character->mConditionFlags;
@@ -138,7 +138,7 @@ void UpdateCharacterTintAndEffects(Character *character) {
                 emitPos = *character->GetPosition();
                 SetEffectHandle(&handle2, SpawnEffect(&character->mAccessMap->mEffectMgr, 0x7e, character, &emitPos,
                                                       NULL, &emitOffset, 0xffff, 0, 0, 6));
-                character->mCondition4Effect.mUnk_00 = handle2.mUnk_00;
+                character->mCondition4Effect.mEmitter = handle2.mEmitter;
                 character->mCondition4Effect.mUnk_04 = handle2.mUnk_04;
             }
         } else {

@@ -6,7 +6,7 @@
 
 void SetEffectUniformScale(Unk0206a318C *handle, s32 scale) {
     SetEmitterUniformScale(handle, scale);
-    if (handle->mUnk_00 != NULL) {
-        SetEffectUniformScaleBySerial(handle->mUnk_00->mManager, handle, scale);
+    if (handle->mEmitter != NULL) {
+        SetEffectUniformScaleBySerial(handle->mEmitter->mManager, handle, scale);
     }
 }

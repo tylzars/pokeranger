@@ -20,12 +20,12 @@ struct InfoHpGaugePointObj : public InfoHpGaugeObj {
     virtual ~InfoHpGaugePointObj() {}
     virtual void UpdateObj();
     /* 4c */ s32 mScale;
-    /* 50 */ u8 mUnk_50;
+    /* 50 */ u8 mRestAnimId;
     /* 51 */ u8 mState;
     /* 52 */ u8 mTimer;
 };
 
-void FillHpPoint(InfoHpGaugePointObj *point, int b, int gradual);
+void FillHpPoint(InfoHpGaugePointObj *point, int restAnimId, int gradual);
 void EmptyHpPoint(InfoHpGaugePointObj *point, int dropping, int gradual);
 
 #define HP_GAUGE_HP_MAX 90

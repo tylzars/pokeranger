@@ -8863,7 +8863,7 @@ BOOL FieldPlayer::SpawnCarriedPokemon(MapRecord *recordIndex, MapSnatch *mapSnat
         pokemonParams.mSpawnMapId = 0;
         pokemonParams.mSpawnId = ~0;
         pokemonParams.mPartyIndex = 1;
-        pokemonParams.mUnk_2c = NULL;
+        pokemonParams.mSourcePokemon = NULL;
         pokemonParams.mUnk_2a = 0;
         Character *pokemon = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&pokemonParams, mMap);
         pokemon->mCharacterFlags |= 0x80000;

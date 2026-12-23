@@ -1470,7 +1470,7 @@ Pokemon *SpawnOrMoveLaplace(Map *map, Vec3 *position) {
         spawn.mSpawnMapId = map->mMapId;
         spawn.mSpawnId = -1;
         spawn.mPartyIndex = 1;
-        spawn.mUnk_2c = 0;
+        spawn.mSourcePokemon = 0;
         spawn.mUnk_2a = 0;
         laplace = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&spawn, map);
     } else {

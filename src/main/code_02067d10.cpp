@@ -23,12 +23,12 @@ void RemovePolygonEffect(PolygonEffect *effect) {
             }
         }
     } else {
-        if (effect->mUnk_3c_b.mUseHitAreas != 0) {
+        if (effect->mCurveBeamParams.mUseHitAreas != 0) {
             if (gMapMgr->mCurrentMap != NULL) {
                 for (i = 0; i < POLYGON_EFFECT_HIT_AREA_COUNT; i++) {
-                    if (effect->mUnk_3c_b.mHitAreaIds[i] != 0) {
+                    if (effect->mCurveBeamParams.mHitAreaIds[i] != 0) {
                         RequestHitAreaRemovalBySerial(&gMapMgr->mCurrentMap->mHitAreas.mActiveList,
-                                                      effect->mUnk_3c_b.mHitAreaIds[i]);
+                                                      effect->mCurveBeamParams.mHitAreaIds[i]);
                     }
                 }
             }

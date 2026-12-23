@@ -9,8 +9,8 @@
 // A handle outlives its emitter slot: the effects it made are still found by serial.
 void SetEffectScale(Unk0206a318C *handle, Vec3 *scale) {
     SetEmitterScale(handle, scale);
-    if (handle->mUnk_00 != NULL) {
-        SetEffectScaleBySerial(handle->mUnk_00->mManager, handle, scale);
+    if (handle->mEmitter != NULL) {
+        SetEffectScaleBySerial(handle->mEmitter->mManager, handle, scale);
     }
 }
 
@@ -21,7 +21,7 @@ s32 GetEffectScaleX(Unk0206a318C *handle) {
     EffectEmitter *liveEmitter;
     isSame = FALSE;
     isUsed = FALSE;
-    emitter = handle->mUnk_00;
+    emitter = handle->mEmitter;
     if (emitter && emitter->mEffectId != 0) {
         isUsed = TRUE;
     }
@@ -51,7 +51,7 @@ s32 GetEffectScaleY(Unk0206a318C *handle) {
     EffectEmitter *liveEmitter;
     isSame = FALSE;
     isUsed = FALSE;
-    emitter = handle->mUnk_00;
+    emitter = handle->mEmitter;
     if (emitter && emitter->mEffectId != 0) {
         isUsed = TRUE;
     }
@@ -81,7 +81,7 @@ s32 GetEffectScaleZ(Unk0206a318C *handle) {
     EffectEmitter *liveEmitter;
     isSame = FALSE;
     isUsed = FALSE;
-    emitter = handle->mUnk_00;
+    emitter = handle->mEmitter;
     if (emitter && emitter->mEffectId != 0) {
         isUsed = TRUE;
     }
@@ -106,25 +106,25 @@ s32 GetEffectScaleZ(Unk0206a318C *handle) {
 
 void SetEffectAlphaMax(Unk0206a318C *handle, s32 alpha) {
     SetEmitterAlphaMax(handle, alpha);
-    if (handle->mUnk_00 != NULL && handle->mUnk_00->mManager != NULL) {
-        SetEffectAlphaMaxBySerial(handle->mUnk_00->mManager, handle, alpha);
+    if (handle->mEmitter != NULL && handle->mEmitter->mManager != NULL) {
+        SetEffectAlphaMaxBySerial(handle->mEmitter->mManager, handle, alpha);
     }
 }
 
 void SetEffectHidden(Unk0206a318C *handle, BOOL hidden) {
-    if (handle->mUnk_00 != NULL && handle->mUnk_00->mManager != NULL) {
-        SetEffectHiddenBySerial(handle->mUnk_00->mManager, handle, hidden);
+    if (handle->mEmitter != NULL && handle->mEmitter->mManager != NULL) {
+        SetEffectHiddenBySerial(handle->mEmitter->mManager, handle, hidden);
     }
 }
 
 void SetEffectViewCull(Unk0206a318C *handle, BOOL canCull) {
-    if (handle->mUnk_00 != NULL && handle->mUnk_00->mManager != NULL) {
-        SetEffectViewCullBySerial(handle->mUnk_00->mManager, handle, canCull);
+    if (handle->mEmitter != NULL && handle->mEmitter->mManager != NULL) {
+        SetEffectViewCullBySerial(handle->mEmitter->mManager, handle, canCull);
     }
 }
 
 void RequestEffectFinish(Unk0206a318C *handle) {
-    if (handle->mUnk_00 != NULL && handle->mUnk_00->mManager != NULL) {
-        RequestEffectFinishBySerial(handle->mUnk_00->mManager, handle);
+    if (handle->mEmitter != NULL && handle->mEmitter->mManager != NULL) {
+        RequestEffectFinishBySerial(handle->mEmitter->mManager, handle);
     }
 }

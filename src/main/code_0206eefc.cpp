@@ -9,7 +9,7 @@ void SetEmitterPos(Unk0206a318C *handle, Vec3 *position) {
     BOOL isUsed;
     isSame = FALSE;
     isUsed = FALSE;
-    emitter = handle->mUnk_00;
+    emitter = handle->mEmitter;
     if (emitter && emitter->mEffectId != 0) {
         isUsed = TRUE;
     }

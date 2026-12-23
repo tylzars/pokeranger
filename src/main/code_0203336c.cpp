@@ -108,7 +108,7 @@ void Pokemon::UpdateHealState(Vec3 *velocity) {
             effectPosition.y = position->y;
             effectPosition.z = position->z;
             SpawnPlainEffect(&effectHandle, this, 0x1a2, &effectPosition, NULL, NULL, 0xffff);
-            mStateEffect.mUnk_00 = effectHandle.mUnk_00;
+            mStateEffect.mEmitter = effectHandle.mEmitter;
             mStateEffect.mUnk_04 = effectHandle.mUnk_04;
             mStateCounter = GetLineTypeValue();
             mStateValue = 0;
@@ -732,7 +732,7 @@ void Pokemon::UpdateOrbitingEffectState(Vec3 *velocity) {
             StopEffects();
             Unk0206a318C effectHandle;
             SpawnPlainEffect(&effectHandle, this, 0x172, &effectPosition, NULL, NULL, 0xffff);
-            mStateEffect.mUnk_00 = effectHandle.mUnk_00;
+            mStateEffect.mEmitter = effectHandle.mEmitter;
             mStateEffect.mUnk_04 = effectHandle.mUnk_04;
             mStateExtraValue = GetFacingHeading(mFacing);
             mStep = 1;

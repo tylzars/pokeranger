@@ -56,7 +56,7 @@ typedef struct Unk0206a318 {
 } Unk0206a318;
 
 typedef struct Unk0206a318C {
-    /* 00 */ EffectEmitter *mUnk_00;
+    /* 00 */ EffectEmitter *mEmitter;
     /* 04 */ s32 mUnk_04;
 } Unk0206a318C;
 

@@ -79,7 +79,7 @@ TPTargetMgr::~TPTargetMgr() {
     gTPTargetList = NULL;
 }
 
-static inline s32 func_020468f0_inline(GameData *gameData, s32 player) {
+static inline s32 FindInputPartyIndex(GameData *gameData, s32 player) {
     s32 i;
     for (i = 0; i < gameData->mPlayerCount; i++) {
         if (player == gameData->mPlayerInputIndices[i]) {
@@ -101,7 +101,7 @@ TPTarget *FindTouchedObject(TPTargetMgr *mgr, Unk020346f0D *point, s32 mode, s32
     s32 best;
     s32 priority;
     s32 bestPriority;
-    i = func_020468f0_inline(gGameData, player);
+    i = FindInputPartyIndex(gGameData, player);
     for (object = mgr->mHead, count = 0; object != NULL; object = object->mNextTPTarget) {
         if ((object->mTouchFlags & 2) > 0) {
             if (IsPriorityAllowed(*mgr, player, object->mTouchPriority)) {
@@ -254,7 +254,7 @@ BOOL IsPlayerMenuOpenAllowed(TPTargetMgr *mgr, s32 player) {
     GameData *gameData = gGameData;
     Player *character;
     s32 i;
-    i = func_020468f0_inline(gameData, player);
+    i = FindInputPartyIndex(gameData, player);
     character = GetPlayerCharacter(&gameData->mParties[i]);
     if (character != NULL) {
         if (IsMenuOpenAllowed(character) != 0) {
@@ -272,7 +272,7 @@ BOOL IsPlayerTouchAllowed(TPTargetMgr *mgr, s32 player) {
         return FALSE;
     }
     gameData = gGameData;
-    i = func_020468f0_inline(gameData, player);
+    i = FindInputPartyIndex(gameData, player);
     character = GetPlayerCharacter(&gameData->mParties[i]);
     if (character != NULL) {
         if (IsTouchAllowed(character) != 0) {
@@ -372,7 +372,7 @@ int DispatchTouch(TPTargetMgr *mgr, s32 player, Unk020346f0D *point, u32 pressed
     }
     return handled;
 }
-static inline s32 func_02045bc0_inline(s32 player) {
+static inline s32 FindTouchPartyIndex(s32 player) {
     s32 i;
     for (i = 0; i < (*(GameData **) &gGameData)->mPlayerCount; i++) {
         if (player == ((*(GameData **) &gGameData)->mPlayerRecordIndices + 1)[i]) {
@@ -387,7 +387,7 @@ void TPTargetMgr::UpdatePlayerTouch(s32 player) {
     u32 released;
     u32 down;
     s32 i;
-    i = func_02045bc0_inline(player);
+    i = FindTouchPartyIndex(player);
     if (i < 1) {
         pressed = GetPressedKeys(&gInputMgr->mPlayerTouchInputs[(gGameData->mPlayerRecordIndices + 1)[i]]) & 0x4000;
         released = GetReleasedKeys(&gInputMgr->mPlayerTouchInputs[(gGameData->mPlayerRecordIndices + 1)[i]]) & 0x4000;

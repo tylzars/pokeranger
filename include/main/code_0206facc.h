@@ -38,7 +38,7 @@ public:
     ~FlyingEffectSet();
     void StartNextEffect(Vec3 *startPos, Vec3 *targetPos);
 
-    /* 00 */ s32 mUnk_00;
+    /* 00 */ s32 mNextEffectIndex;
     /* 04 */ s32 mArrivedCount;
     /* 08 */ FlyingEffect mEffects[8];
 };

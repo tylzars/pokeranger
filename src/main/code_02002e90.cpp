@@ -108,7 +108,7 @@ s32 SpawnPokemonAtPoint(CharacterMgr *mgr, u32 characterId, Vec3 *point) {
             init.mSpawnMapId = 0;
             init.mSpawnId = -1;
             init.mPartyIndex = 1;
-            init.mUnk_2c = 0;
+            init.mSourcePokemon = 0;
             init.mUnk_2a = 0;
             pokemon = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&init, map);
             if (tag != 0) {

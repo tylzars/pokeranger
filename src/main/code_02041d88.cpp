@@ -40,7 +40,7 @@ void Pokemon::SpawnEffectBelow(Unk0206a318C *outHandle) {
     SetVec(&position, forX->x, 0, forZ->z);
     SetVec(&direction, 0, 0, 1);
     SpawnPlainEffect(&handle, this, 0xc3, &position, NULL, &direction, 0xffff);
-    outHandle->mUnk_00 = handle.mUnk_00;
+    outHandle->mEmitter = handle.mEmitter;
     outHandle->mUnk_04 = handle.mUnk_04;
 }
 

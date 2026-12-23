@@ -81,4 +81,3 @@ void SetMapBgLayout(MapBg *mapBg, s32 bgNumber, s32 vramMapWidth, s32 vramMapHei
 
 extern "C" void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
 
-extern u8 data_020e6fe4[];

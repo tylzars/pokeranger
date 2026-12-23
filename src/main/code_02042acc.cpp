@@ -16,7 +16,7 @@ void Pokemon::StopRecordEffect() {
         }
     }
     EffectEmitter *p = NULL;
-    mRecordEffect.mUnk_00 = p;
+    mRecordEffect.mEmitter = p;
     if (p != NULL) {
         mRecordEffect.mUnk_04 = p->mSerial;
     } else {

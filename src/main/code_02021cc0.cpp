@@ -1091,7 +1091,7 @@ void SpawnBrokenLineParticles(CaptureLine *line) {
 }
 
 static inline void SetLineEffectHandle(Unk0206a318C *handle, EffectEmitter *emitter) {
-    handle->mUnk_00 = emitter;
+    handle->mEmitter = emitter;
     if (emitter != NULL) {
         handle->mUnk_04 = emitter->mSerial;
     } else {
@@ -1212,7 +1212,7 @@ void UpdateMizuLine(CaptureLine *line) {
             effectPos.y += GetEffectBaseHitExtent(&gMapMgr->mCurrentMap->mEffectMgr, 0x156);
             SetEffectHandle(&spawned, SpawnEffect(&gMapMgr->mCurrentMap->mEffectMgr, 0x156, NULL, &effectPos, NULL,
                                                   NULL, 0xffff, 0x44, 0, 6));
-            line->mMizuEffect.mUnk_00 = spawned.mUnk_00;
+            line->mMizuEffect.mEmitter = spawned.mEmitter;
             line->mMizuEffect.mUnk_04 = spawned.mUnk_04;
             if (IsEffectAlive(&line->mMizuEffect)) {
                 SetEffectHitCallbackBySerial(&gMapMgr->mCurrentMap->mEffectMgr, &line->mMizuEffect, BounceMizuEffect);
@@ -1311,7 +1311,7 @@ void UpdateIwaLine(CaptureLine *line) {
                         spawnPos.y += GetEffectBaseHitExtent(&gMapMgr->mCurrentMap->mEffectMgr, 0x86);
                         SetEffectHandle(&spawned, SpawnEffect(&gMapMgr->mCurrentMap->mEffectMgr, 0x86, NULL, &spawnPos,
                                                               &line->mIwaVelocity, NULL, 0xffff, 4, 0, 6));
-                        line->mIwaEffects[i].mUnk_00 = spawned.mUnk_00;
+                        line->mIwaEffects[i].mEmitter = spawned.mEmitter;
                         line->mIwaEffects[i].mUnk_04 = spawned.mUnk_04;
                         break;
                     }
@@ -1373,7 +1373,7 @@ void UpdateMusiLine(CaptureLine *line) {
                         spawnPos.y += GetEffectBaseHitExtent(&gMapMgr->mCurrentMap->mEffectMgr, 0x85);
                         SetEffectHandle(&spawned, SpawnEffect(&gMapMgr->mCurrentMap->mEffectMgr, 0x85, NULL, &spawnPos,
                                                               &line->mMusiVelocity, NULL, 0xffff, 4, 0, 6));
-                        line->mMusiEffects[i].mUnk_00 = spawned.mUnk_00;
+                        line->mMusiEffects[i].mEmitter = spawned.mEmitter;
                         line->mMusiEffects[i].mUnk_04 = spawned.mUnk_04;
                         break;
                     }
@@ -1400,7 +1400,7 @@ void SpawnGhostEffect(CaptureLine *line, Vec3 *pos) {
             spawnPos.y += GetEffectBaseHitExtent(&gMapMgr->mCurrentMap->mEffectMgr, 0x87);
             SetEffectHandle(&spawned, SpawnEffect(&gMapMgr->mCurrentMap->mEffectMgr, 0x87, NULL, &spawnPos, NULL, NULL,
                                                   0xffff, 4, 0, 6));
-            line->mGhostEffects[i].mEffect.mUnk_00 = spawned.mUnk_00;
+            line->mGhostEffects[i].mEffect.mEmitter = spawned.mEmitter;
             line->mGhostEffects[i].mEffect.mUnk_04 = spawned.mUnk_04;
             if (IsEffectAlive(&line->mGhostEffects[i].mEffect)) {
                 CopyVec(&line->mGhostEffects[i].mWanderPos, &spawnPos);
@@ -1498,9 +1498,9 @@ void SpawnAgedEffect(Unk0206a318C *handle, CaptureLine *line, s32 effectId, Vec3
     if (i < count) {
         SetEffectHandle(&spawned, SpawnEffect(&gMapMgr->mCurrentMap->mEffectMgr, effectId, NULL, pos, direction, NULL,
                                               0xffff, targetMask, 0, 6));
-        handle->mUnk_00 = spawned.mUnk_00;
+        handle->mEmitter = spawned.mEmitter;
         handle->mUnk_04 = spawned.mUnk_04;
-        effects[i].mEffect.mUnk_00 = handle->mUnk_00;
+        effects[i].mEffect.mEmitter = handle->mEmitter;
         effects[i].mEffect.mUnk_04 = handle->mUnk_04;
         effects[i].mFrames = 0;
     }
@@ -1635,7 +1635,7 @@ void UpdateHikouLine(CaptureLine *line) {
                             spawnPos.y += GetEffectBaseHitExtent(&gMapMgr->mCurrentMap->mEffectMgr, 0x84);
                             SetEffectHandle(&spawned, SpawnEffect(&gMapMgr->mCurrentMap->mEffectMgr, 0x84, NULL,
                                                                   &spawnPos, &direction, NULL, 0xffff, 4, 0, 6));
-                            line->mHikouEffects[i].mUnk_00 = spawned.mUnk_00;
+                            line->mHikouEffects[i].mEmitter = spawned.mEmitter;
                             line->mHikouEffects[i].mUnk_04 = spawned.mUnk_04;
                             break;
                         }
@@ -1842,7 +1842,7 @@ static inline EffectScreenPoint MapVecToScreenPointOrZeroX(Map *map, Vec3 *pos) 
 }
 
 static inline void SetTypeEffectHandle(Unk0206a318C *handle, EffectEmitter *emitter) {
-    handle->mUnk_00 = emitter;
+    handle->mEmitter = emitter;
     if (emitter != NULL) {
         handle->mUnk_04 = emitter->mSerial;
     } else {
@@ -1963,7 +1963,7 @@ void SpawnLineTypeEffect(CaptureLine *line, Character *character, s32 effectId, 
             SetEffectHandle(&effect, SpawnEffect(&gMapMgr->mCurrentMap->mEffectMgr, effectId, NULL, &spawnPos, NULL,
                                                  NULL, 0xffff, 0, 0, 6));
             if (IsEffectAlive(&effect) != 0) {
-                line->mTypeEffects[i].mEffect.mUnk_00 = effect.mUnk_00;
+                line->mTypeEffects[i].mEffect.mEmitter = effect.mEmitter;
                 line->mTypeEffects[i].mEffect.mUnk_04 = effect.mUnk_04;
                 line->mTypeEffects[i].mState = 0;
                 line->mTypeEffects[i].mType = lineType;

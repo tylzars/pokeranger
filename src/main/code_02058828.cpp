@@ -433,7 +433,7 @@ Character *CreateSavedCharacter(MapSpawnMgr *mgr, SaveData *saved, u32 entryInde
         params.mSpawnMapId = mapId;
         params.mSpawnId = spawnId;
         params.mPartyIndex = 1;
-        params.mUnk_2c = 0;
+        params.mSourcePokemon = 0;
         params.mUnk_2a = 0;
         character = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&params, map);
     } else if (saved->mMapState.mUnk_0018[entryIndex].mKind == 4) {
@@ -448,7 +448,7 @@ Character *CreateSavedCharacter(MapSpawnMgr *mgr, SaveData *saved, u32 entryInde
         params.mSpawnMapId = 0;
         params.mSpawnId = -1;
         params.mPartyIndex = 0;
-        params.mUnk_2c = 0;
+        params.mSourcePokemon = 0;
         params.mUnk_2a = 0;
         character = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&params, map);
     } else if (saved->mMapState.mUnk_0018[entryIndex].mKind == 5) {

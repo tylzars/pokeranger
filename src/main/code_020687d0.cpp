@@ -91,7 +91,7 @@ void DrawCurveBeamEffect(PolygonEffect *effect) {
     reg_G3_TEXIMAGE_PARAM = 0x0c0f0000 | (texAddress >> 3);
     reg_G3_TEXPLTT_BASE = plttAddress >> 4;
     reg_G3_POLYGON_ATTR = 0x141e00d0;
-    params = &effect->mUnk_3c_b;
+    params = &effect->mCurveBeamParams;
     deltaY = params->mEnd.y;
     deltaZ = params->mEnd.z - params->mStart.z;
     deltaY -= params->mStart.y;
@@ -171,7 +171,7 @@ void DrawParticleEffect(PolygonEffect *effect) {
 
     reg_G3_TEXIMAGE_PARAM = 0;
     reg_G3_POLYGON_ATTR = 0x141e00d0;
-    params = &effect->mUnk_3c_c;
+    params = &effect->mParticleParams;
     cosTilt2 = gSinCosTable[(params->mSecondTiltAngle >> 4) * 2 + 1];
     sinTilt1 = gSinCosTable[(params->mFirstTiltAngle >> 4) * 2];
     cosSpin = gSinCosTable[(params->mSpinAngle >> 4) * 2 + 1];

@@ -9,7 +9,7 @@ BOOL IsEffectTimerZero(Unk0206a318C *handle) {
     EffectEmitter *emitter;
     isSame = FALSE;
     isUsed = FALSE;
-    emitter = handle->mUnk_00;
+    emitter = handle->mEmitter;
     if (emitter && emitter->mEffectId != 0) {
         isUsed = TRUE;
     }

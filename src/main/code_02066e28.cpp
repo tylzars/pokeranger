@@ -59,7 +59,7 @@ static const char *gEffectPaletteNames[EFFECT_TEXTURE_COUNT] = {
 };
 
 static inline void SetPolygonEffectEmitterHandle(Unk0206a318C *handle, EffectEmitter *emitter) {
-    handle->mUnk_00 = emitter;
+    handle->mEmitter = emitter;
     if (emitter != NULL) {
         handle->mUnk_04 = emitter->mSerial;
     } else {
@@ -108,48 +108,48 @@ void SpawnParticleEffect(PolygonEffectRef *ref, PolygonEffectMgr *mgr, Character
         SetPolygonEffectEmitterHandle(&effect->mEffectHandle, NULL);
         SetCharacterHandle(&effect->mCharacter, NULL);
         for (index = 0; index < EFFECT_PARTICLE_COUNT; index++) {
-            effect->mUnk_3c_c.mParticles[index].mOffsetX = RandomSigned(random, 64) << 6;
-            effect->mUnk_3c_c.mParticles[index].mOffsetY = (RandomSigned(random, 64) << 4) + 3584;
-            effect->mUnk_3c_c.mParticles[index].mVelocityX = RandomSigned(random, 16);
-            effect->mUnk_3c_c.mParticles[index].mVelocityY = RandomSigned(random, 24) + 16;
-            effect->mUnk_3c_c.mParticles[index].mScale = RandomBelow(random, 0x1000) + 2048;
+            effect->mParticleParams.mParticles[index].mOffsetX = RandomSigned(random, 64) << 6;
+            effect->mParticleParams.mParticles[index].mOffsetY = (RandomSigned(random, 64) << 4) + 3584;
+            effect->mParticleParams.mParticles[index].mVelocityX = RandomSigned(random, 16);
+            effect->mParticleParams.mParticles[index].mVelocityY = RandomSigned(random, 24) + 16;
+            effect->mParticleParams.mParticles[index].mScale = RandomBelow(random, 0x1000) + 2048;
             switch (RandomBelow(random, 6)) {
                 case 0:
-                    effect->mUnk_3c_c.mParticles[index].mColor = 31;
+                    effect->mParticleParams.mParticles[index].mColor = 31;
                     break;
 
                 case 1:
-                    effect->mUnk_3c_c.mParticles[index].mColor = 992;
+                    effect->mParticleParams.mParticles[index].mColor = 992;
                     break;
 
                 case 2:
-                    effect->mUnk_3c_c.mParticles[index].mColor = 31744;
+                    effect->mParticleParams.mParticles[index].mColor = 31744;
                     break;
 
                 case 3:
-                    effect->mUnk_3c_c.mParticles[index].mColor = 0x3ff;
+                    effect->mParticleParams.mParticles[index].mColor = 0x3ff;
                     break;
 
                 case 4:
-                    effect->mUnk_3c_c.mParticles[index].mColor = 0x7fe0;
+                    effect->mParticleParams.mParticles[index].mColor = 0x7fe0;
                     break;
 
                 case 5:
-                    effect->mUnk_3c_c.mParticles[index].mColor = 0x7c1f;
+                    effect->mParticleParams.mParticles[index].mColor = 0x7c1f;
                     break;
 
                 default:
-                    effect->mUnk_3c_c.mParticles[index].mColor = 0x7fff;
+                    effect->mParticleParams.mParticles[index].mColor = 0x7fff;
                     break;
             }
 
-            effect->mUnk_3c_c.mParticles[index].mShape = 0;
+            effect->mParticleParams.mParticles[index].mShape = 0;
         }
 
-        effect->mUnk_3c_c.mSpinAngle = NextRandom(random);
-        effect->mUnk_3c_c.mFirstTiltAngle = NextRandom(random);
-        effect->mUnk_3c_c.mSwayAngle = NextRandom(random);
-        effect->mUnk_3c_c.mSecondTiltAngle = NextRandom(random);
+        effect->mParticleParams.mSpinAngle = NextRandom(random);
+        effect->mParticleParams.mFirstTiltAngle = NextRandom(random);
+        effect->mParticleParams.mSwayAngle = NextRandom(random);
+        effect->mParticleParams.mSecondTiltAngle = NextRandom(random);
         SetCharacterHandle(&effect->mCharacter, character);
     }
     SetPolygonEffectRef(ref, effect);
@@ -210,7 +210,7 @@ void SpawnJaggedBeamEffect(PolygonEffectRef *ref, PolygonEffectMgr *mgr, Vec3 *p
 Vec3 *PolygonEffect::GetPosition() {
     switch (mKind) {
         case POLYGON_EFFECT_CURVE_BEAM:
-            return &mUnk_3c_b.mSortPosition;
+            return &mCurveBeamParams.mSortPosition;
         case POLYGON_EFFECT_JAGGED_BEAM:
             return &mParams.mStart;
         default:

@@ -206,7 +206,7 @@ void AdvanceGeneConditions(GeneConditions *geneState, Map *map) {
                     met = 0;
                 }
             }
-            if (row->mUnk_0c != 0 && map->mIsCompe == 0) {
+            if (row->mRequiresCompe != 0 && map->mIsCompe == 0) {
                 met = 0;
             }
             if (row->mRequiredIndex != 0 && geneState->mEntries[row->mRequiredIndex].mInEffect == 0) {

@@ -87,11 +87,11 @@ void UpdateCurveBeamEffect(PolygonEffect *effect) {
     s32 negatedY;
     s32 i;
 
-    u32 frames = effect->mUnk_3c_b.mElapsedFrames;
+    u32 frames = effect->mCurveBeamParams.mElapsedFrames;
     if (frames < CURVE_BEAM_FRAME_COUNT) {
-        effect->mUnk_3c_b.mElapsedFrames = frames + 1;
+        effect->mCurveBeamParams.mElapsedFrames = frames + 1;
     }
-    params = &effect->mUnk_3c_b;
+    params = &effect->mCurveBeamParams;
     y = params->mEnd.y - params->mStart.y;
     z = params->mEnd.z - params->mStart.z;
     negatedY = -y;
@@ -110,20 +110,21 @@ void UpdateCurveBeamEffect(PolygonEffect *effect) {
     matrix.mElements[2] = 0;
     matrix.mElements[1] = 0;
     matrix.mElements[5] = 0x1000;
-    ComputeCurveBeamPoint((effect->mUnk_3c_b.mElapsedFrames << 12) / 69, 0x1000, &point);
+    ComputeCurveBeamPoint((effect->mCurveBeamParams.mElapsedFrames << 12) / 69, 0x1000, &point);
     MTX_MultVec33(&point, &matrix, &point);
     VEC_Add(&point, &params->mStart, &point);
     SetEffectPos(&effect->mEffectHandle, &point);
-    hitParams = &effect->mUnk_3c_b;
+    hitParams = &effect->mCurveBeamParams;
     if (hitParams->mUseHitAreas != 0 && gMapMgr->mCurrentMap != NULL) {
         for (i = 0; i < POLYGON_EFFECT_HIT_AREA_COUNT; i++) {
             HitArea *area = FindHitArea(&gMapMgr->mCurrentMap->mHitAreas.mActiveList, hitParams->mHitAreaIds[i]);
             if (area != NULL) {
                 area->mFlags |= 1;
                 VEC_Subtract(&point, &params->mStart, &areaPosition);
-                VEC_MultAdd((((i << 12) / POLYGON_EFFECT_HIT_AREA_COUNT) + (effect->mUnk_3c_b.mElapsedFrames << 8)) &
-                                0xfff,
-                            &areaPosition, &params->mStart, &areaPosition);
+                VEC_MultAdd(
+                    (((i << 12) / POLYGON_EFFECT_HIT_AREA_COUNT) + (effect->mCurveBeamParams.mElapsedFrames << 8)) &
+                        0xfff,
+                    &areaPosition, &params->mStart, &areaPosition);
                 area->mPos.x = areaPosition.x;
                 area->mPos.y = areaPosition.y;
                 area->mPos.z = areaPosition.z;
@@ -133,7 +134,7 @@ void UpdateCurveBeamEffect(PolygonEffect *effect) {
 }
 
 void UpdateParticleEffect(PolygonEffect *effect) {
-    ParticleEffectParams *params = &effect->mUnk_3c_c;
+    ParticleEffectParams *params = &effect->mParticleParams;
     s32 i;
     RandomState *random = &gMapMgr->mRandom;
     s32 sway;

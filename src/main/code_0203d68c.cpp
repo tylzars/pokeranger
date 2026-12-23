@@ -36,7 +36,7 @@ void Pokemon::SpawnOrbitEffects() {
         if (IsEffectAlive(&mOrbitEffects[slot]) == 0) {
             Unk0206a318C effect;
             SpawnKindFlagEffect(&effect, this, 0x127, &position, 0, 0xffff);
-            mOrbitEffects[slot].mUnk_00 = effect.mUnk_00;
+            mOrbitEffects[slot].mEmitter = effect.mEmitter;
             mOrbitEffects[slot].mUnk_04 = effect.mUnk_04;
         }
     }
@@ -331,7 +331,7 @@ void Pokemon::UpdateClipAndShadow(int onClipTerrain) {
     } else if (IsEffectAlive(&mClipEffect) != 0) {
         StopEffectBySerial(&mAccessMap->mEffectMgr, &mClipEffect);
         EffectEmitter *cleared = NULL;
-        mClipEffect.mUnk_00 = cleared;
+        mClipEffect.mEmitter = cleared;
         if (cleared != 0) {
             mClipEffect.mUnk_04 = cleared->mSerial;
         } else {
