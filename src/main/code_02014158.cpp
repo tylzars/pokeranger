@@ -106,7 +106,7 @@ void PlayerPad::UpdateControl(Character *owner) {
             screenPosPtr = (ScreenPoint *) (&screenPos);
             screenY = screenY + 0x60;
             screenPosPtr->mY = screenY;
-            ((ScreenPoint *) (&screenPosCopy))->mX = screenX;
+            screenPosCopy.mX = screenX;
             ((ScreenPoint *) (&screenPosCopy))->mY = screenY;
             touchY = gInputMgr->mInput.mTouchY;
             direction.x = gInputMgr->mInput.mTouchX - screenX << 12;

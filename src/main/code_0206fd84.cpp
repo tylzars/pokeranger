@@ -2072,7 +2072,7 @@ u8 ComputeScrollFromTouch(ScrollBarBase *scrollBar, u32 touchY, s32 top, s32 bot
     }
     scrollMax = scrollBar->mScrollMax;
     if (scrollMax != 0) {
-        scroll = (float) scrollMax * ((float) (touchY - top) / (float) (bottom - top));
+        scroll = scrollMax * ((touchY - top) / (float) (bottom - top));
         if (scrollMax >= scroll) {
             return scroll;
         }

@@ -167,8 +167,8 @@ u8 *FormatLongLong(s64 value, u8 *bufferEnd, FmtSpec spec) {
             break;
     }
     do {
-        digit = (u64) value % base;
-        value = (u64) value / base;
+        digit = value % base;
+        value = value / base;
         if (digit < 10) {
             digit += '0';
         } else if (conversion == 'x') {

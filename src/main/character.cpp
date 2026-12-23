@@ -1727,7 +1727,7 @@ s32 SpawnPokemonAtPoint(CharacterMgr *mgr, u32 characterId, Vec3 *point) {
     if (map != NULL) {
         tag = 0;
         if (characterId >= 0x4000) {
-            tag = (u16) characterId;
+            tag = characterId;
             characterId = FindMapSpawnTypeId(map, characterId);
         }
         if (characterId != 0) {
@@ -1764,7 +1764,7 @@ s32 SpawnYakumonoAtPoint(CharacterMgr *mgr, u32 characterId, Vec3 *point) {
     if (map != NULL) {
         tag = 0;
         if (characterId >= 0x4000) {
-            tag = (u16) characterId;
+            tag = characterId;
             characterId = FindMapSpawnTypeId(map, characterId);
         }
         if (characterId != 0) {
@@ -1804,7 +1804,7 @@ s32 SpawnItemAtPoint(CharacterMgr *mgr, u32 characterId, Vec3 *point) {
     if (map != NULL) {
         tag = 0;
         if (characterId >= 0x4000) {
-            tag = (u16) characterId;
+            tag = characterId;
             characterId = FindMapSpawnTypeId(map, characterId);
         }
         if (characterId != 0) {

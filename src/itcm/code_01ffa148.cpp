@@ -398,7 +398,7 @@ extern "C" void DrawObjAttrParts(Obj *obj) {
             centerX = centerX + (gObjWidths[shape][size] >> 1);
             centerY = centerY + (gObjHeights[shape][size] >> 1);
             if (centerX != 0) {
-                adjustX = (float) (centerX * (elementX - 0x1000)) / (float) elementX;
+                adjustX = (centerX * (elementX - 0x1000)) / (float) elementX;
                 if (adjustX >= zeroX) {
                     x = 1.0f + adjustX;
                 } else {
@@ -406,7 +406,7 @@ extern "C" void DrawObjAttrParts(Obj *obj) {
                 }
             }
             if (centerY != 0) {
-                adjustY = (float) (centerY * (elementY - 0x1000)) / (float) elementY;
+                adjustY = (centerY * (elementY - 0x1000)) / (float) elementY;
                 if (adjustY >= zeroY) {
                     y = 1.0f + adjustY;
                 } else {
