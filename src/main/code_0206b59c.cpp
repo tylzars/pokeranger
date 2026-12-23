@@ -70,7 +70,7 @@ void SetEffectHiddenBySerial(EffectMgr *manager, EffectHandle *handle, BOOL hidd
         }
     }
     for (i = 0; i < manager->mEmitterCount; i++) {
-        Unk0206e77c *emitter = &manager->mEmitters[i];
+        EffectEmitter *emitter = &manager->mEmitters[i];
         if (emitter->mEffectId != 0) {
             if (handle->mSerial == emitter->mSerial) {
                 emitter->mHidden = TRUE;

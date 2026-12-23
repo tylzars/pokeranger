@@ -30,7 +30,7 @@ void SetEffectAlphaMaxByIdOwner(EffectMgr *manager, s32 effectId, Character *own
         ownerWord = &manager->mEmitters[i].mOwner;
         ownerRef = ownerWord->GetCharacter();
         if (ownerRef == owner) {
-            Unk0206e77c *emitter = &manager->mEmitters[i];
+            EffectEmitter *emitter = &manager->mEmitters[i];
             if (effectId == emitter->mEffectId) {
                 emitter->mAlphaMax = alpha;
             }

@@ -7,10 +7,15 @@ struct HitArea;
 class EffectMgr;
 
 // One spawned effect id: the slot its effect objects are made from
-typedef struct EffectEmitter {
+struct EffectEmitter {
+    EffectEmitter();
+
     /* 00 */ u16 mEffectId;
     /* 02 */ u16 mAliveFrames;
-    /* 04 */ Vec3 mPos;
+    union {
+        /* 04 */ Vec3 mPos;
+        /* 04 */ struct EffectSequence *mSequence;
+    };
     union {
         /* 10 */ Vec3 mOffset;
         /* 10 */ s32 mPolygonEffectId;
@@ -46,21 +51,14 @@ typedef struct EffectEmitter {
     /* 50 */ CharacterHandle mOwner;
     /* 58 */ class EffectMgr *mManager;
     /* 5c */ void (*mHitCallback)(struct HitArea *, struct HitArea *);
-} EffectEmitter;
-
-typedef struct Unk0206a318 {
-    /* 00 */ u8 pad_00[4];
-    /* 04 */ EffectEmitter *mEmitters;
-    /* 08 */ u8 pad_08[0x12];
-    /* 1a */ u16 mEmitterCount;
-} Unk0206a318;
+};
 
 typedef struct EffectHandle {
     /* 00 */ EffectEmitter *mEmitter;
     /* 04 */ s32 mSerial;
 } EffectHandle;
 
-EffectEmitter *AllocEffectEmitter(Unk0206a318 *manager);
+EffectEmitter *AllocEffectEmitter(EffectMgr *manager);
 void SetEmitterUniformScale(EffectHandle *handle, s32 scale);
 void SetEffectHandle(EffectHandle *handle, EffectEmitter *emitter);
 

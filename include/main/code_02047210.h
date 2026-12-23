@@ -66,7 +66,7 @@ int RecordFreshCaptures(MapSnatch *mapSnatch);
 struct MapLoadParams;
 struct MapCreateParams;
 class EffectControl;
-struct Unk0206e77c;
+struct EffectEmitter;
 class MapBg;
 class MapSpecial;
 

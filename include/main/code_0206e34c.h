@@ -90,7 +90,7 @@ public:
     /* 358 */ EffectColorAnim *mColorAnim;
     /* 35c */ EffectControl *mPrevEffect;
     /* 360 */ EffectControl *mNextEffect;
-    /* 364 */ Unk0206a944 *mMgr;
+    /* 364 */ EffectMgr *mMgr;
 };
 
 void RemoveEffectFromList(EffectControl *effect, EffectControl **head);

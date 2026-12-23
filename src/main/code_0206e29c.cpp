@@ -1,4 +1,5 @@
 #include "main/code_0206a944.h"
+#include "main/code_02047210.h"
 #include "main/code_0206e29c.h"
 #include "main/code_0206e32c.h"
 #include "main/code_0206f9cc.h"
@@ -21,7 +22,7 @@ void StopActiveEffect(EffectControl *effect) {
     }
     if (effect->mTargetMask != 0) {
         if (effect->mMgr->mHitAreas != NULL) {
-            RequestHitAreaRemovalBySerial(effect->mMgr->mHitAreas, effect->mHitAreaSerial);
+            RequestHitAreaRemovalBySerial(&effect->mMgr->mHitAreas->mActiveList, effect->mHitAreaSerial);
         }
     }
 }

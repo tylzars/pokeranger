@@ -4,11 +4,11 @@
 #include "main/code_0206a944.h"
 #include "main/code_0206a318.h"
 
-void EmitEffects(Unk0206a944 *manager, EffectEmitter *emitter);
-void EmitFallingEffects(Unk0206a944 *manager, EffectEmitter *emitter);
-void EmitEffectsJittered(Unk0206a944 *manager, EffectEmitter *emitter);
-void EmitEffectsUpward(Unk0206a944 *manager, EffectEmitter *emitter);
-void EmitEffectsAllAround(Unk0206a944 *manager, EffectEmitter *emitter);
-void EmitEffectRing(Unk0206a944 *manager, EffectEmitter *emitter);
-void EmitEffectFan(Unk0206a944 *manager, EffectEmitter *emitter, s32 angle);
-void AdvanceEffectEmitters(void *mgrPtr);
+void EmitEffects(EffectMgr *manager, EffectEmitter *emitter);
+void EmitFallingEffects(EffectMgr *manager, EffectEmitter *emitter);
+void EmitEffectsJittered(EffectMgr *manager, EffectEmitter *emitter);
+void EmitEffectsUpward(EffectMgr *manager, EffectEmitter *emitter);
+void EmitEffectsAllAround(EffectMgr *manager, EffectEmitter *emitter);
+void EmitEffectRing(EffectMgr *manager, EffectEmitter *emitter);
+void EmitEffectFan(EffectMgr *manager, EffectEmitter *emitter, s32 angle);
+void AdvanceEffectEmitters(EffectMgr *mgr);

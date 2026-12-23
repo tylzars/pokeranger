@@ -20,8 +20,7 @@
 #pragma thumb off
 
 // Runs every live effect emitter for a frame and frees those that are done.
-void AdvanceEffectEmitters(void *mgrPtr) {
-    Unk0206a944 *mgr = (Unk0206a944 *) mgrPtr;
+void AdvanceEffectEmitters(EffectMgr *mgr) {
     s32 i;
     s32 noScript = 0;
     s32 zeroMissing = 0;
@@ -41,10 +40,10 @@ void AdvanceEffectEmitters(void *mgrPtr) {
         emitter->mAliveFrames++;
         if (IsSequenceEffectId(emitter->mEffectId)) {
             // A sequence emitter keeps a pointer to its sequence in X and ends with its script.
-            if (emitter->mPos.x != 0) {
-                hasScript = *(s32 *) emitter->mPos.x != 0 ? 1 : noScript;
+            if (emitter->mSequence != NULL) {
+                hasScript = emitter->mSequence->mScript != NULL ? 1 : noScript;
                 if (hasScript == 0) {
-                    emitter->mPos.x = zeroFinished;
+                    emitter->mSequence = (EffectSequence *) zeroFinished;
                     emitter->mEffectId = zeroFinished;
                 }
             } else {
@@ -84,7 +83,7 @@ void AdvanceEffectEmitters(void *mgrPtr) {
 }
 
 // Three objects: one straight ahead and one turned to each side
-void EmitEffectFan(Unk0206a944 *manager, EffectEmitter *emitter, s32 angle) {
+void EmitEffectFan(EffectMgr *manager, EffectEmitter *emitter, s32 angle) {
     Vec3 velocity;
     EffectControl *effect;
 
@@ -111,7 +110,7 @@ void EmitEffectFan(Unk0206a944 *manager, EffectEmitter *emitter, s32 angle) {
     }
 }
 
-void EmitEffectRing(Unk0206a944 *manager, EffectEmitter *emitter) {
+void EmitEffectRing(EffectMgr *manager, EffectEmitter *emitter) {
     s32 angleStep = FX_DivS32(0x6488, emitter->mEmitCount);
     s32 angle = 0;
     s32 i = angle;
@@ -136,7 +135,7 @@ void EmitEffectRing(Unk0206a944 *manager, EffectEmitter *emitter) {
     }
 }
 
-void EmitEffectsAllAround(Unk0206a944 *manager, EffectEmitter *emitter) {
+void EmitEffectsAllAround(EffectMgr *manager, EffectEmitter *emitter) {
     s32 i;
     Vec3 velocity;
     EffectControl *effect;
@@ -155,7 +154,7 @@ void EmitEffectsAllAround(Unk0206a944 *manager, EffectEmitter *emitter) {
     }
 }
 
-void EmitEffectsUpward(Unk0206a944 *manager, EffectEmitter *emitter) {
+void EmitEffectsUpward(EffectMgr *manager, EffectEmitter *emitter) {
     s32 speed = VEC_Mag(&emitter->mVelocity);
     s32 i = 0;
     s32 zero = i;
@@ -176,7 +175,7 @@ void EmitEffectsUpward(Unk0206a944 *manager, EffectEmitter *emitter) {
     }
 }
 
-void EmitEffectsJittered(Unk0206a944 *manager, EffectEmitter *emitter) {
+void EmitEffectsJittered(EffectMgr *manager, EffectEmitter *emitter) {
     s32 i;
     Vec3 velocity;
     EffectControl *effect;
@@ -195,7 +194,7 @@ void EmitEffectsJittered(Unk0206a944 *manager, EffectEmitter *emitter) {
     }
 }
 
-void EmitFallingEffects(Unk0206a944 *manager, EffectEmitter *emitter) {
+void EmitFallingEffects(EffectMgr *manager, EffectEmitter *emitter) {
     u32 i;
     s32 zero = 0;
     s32 velocityY = emitter->mVelocity.x;
@@ -225,7 +224,7 @@ void EmitFallingEffects(Unk0206a944 *manager, EffectEmitter *emitter) {
     }
 }
 
-void EmitEffects(Unk0206a944 *manager, EffectEmitter *emitter) {
+void EmitEffects(EffectMgr *manager, EffectEmitter *emitter) {
     switch (emitter->mEmitPattern) {
         case EFFECT_EMIT_NONE:
             break;

@@ -4,7 +4,7 @@
 
 class EffectMgr;
 class EffectControl;
-struct Unk0206e77c;
+struct EffectEmitter;
 
 s32 GetLayerSortDepth(s32 layer);
 void DrawEffect(EffectControl *effect, s32 tint);

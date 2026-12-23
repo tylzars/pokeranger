@@ -14,7 +14,7 @@ public:
     FlyingEffect();
     ~FlyingEffect();
     void StopFlightEffect();
-    void StartFlight(void *mgr, Vec3 *startPos, Vec3 *targetPos);
+    void StartFlight(EffectMgr *mgr, Vec3 *startPos, Vec3 *targetPos);
     BOOL UpdateFlight();
 
     /* 00 */ EffectHandle mEffect;
@@ -24,7 +24,7 @@ public:
     /* 14 */ s32 mFlightFrames;
     /* 18 */ s32 mProgress;
     /* 1c */ u8 pad_1c[0x4];
-    /* 20 */ void *mEffectMgr;
+    /* 20 */ EffectMgr *mEffectMgr;
     /* 24 */ Vec3 mStartPos;
     /* 30 */ Vec3 mTargetPos;
     /* 3c */ u8 mFlying;

@@ -25,7 +25,7 @@
 #define EFFECT_FINISH_REQUESTED 2
 class EffectMgr;
 
-struct Unk0206a944;
+class EffectMgr;
 
 class EffectControl;
 

@@ -333,7 +333,7 @@ void SetEffectAnimByOwnerAnim(EffectControl *effect, s32 ownerAnimIndex, s32 dir
     }
 }
 
-Unk0206e77c::Unk0206e77c() {
+EffectEmitter::EffectEmitter() {
     mOwner.mCharacter = 0;
 }
 
@@ -345,7 +345,7 @@ EffectMgr::EffectMgr(s32 effectCount, s32 emitterCount, s32 fileCacheSize, HitAr
     for (i = 0; i < mEffectCount; i++) {
         new EffectControl(this);
     }
-    mEmitters = new Unk0206e77c[mEmitterCount];
+    mEmitters = new EffectEmitter[mEmitterCount];
     for (j = 0; j < mEmitterCount; j++) {
         mEmitters[j].mEffectId = 0;
     }

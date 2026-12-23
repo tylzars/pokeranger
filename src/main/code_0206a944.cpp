@@ -22,7 +22,7 @@
 #pragma thumb off
 
 // Makes a live effect from an emitter and the effect tables; NULL if none is free or the file fails.
-EffectControl *SpawnEmitterEffect(Unk0206a944 *manager, EffectEmitter *emitter) {
+EffectControl *SpawnEmitterEffect(EffectMgr *manager, EffectEmitter *emitter) {
     EffectReqCsvRow *request;
     ObjDescEntry *data;
     EffectCsvRow *row;
@@ -33,7 +33,8 @@ EffectControl *SpawnEmitterEffect(Unk0206a944 *manager, EffectEmitter *emitter) 
     effect = manager->mFreeList;
     if (effect != NULL) {
         request = GetEffectReqCsvRow(gEffectCsvTables, emitter->mEffectId);
-        data = FindOrLoadEffectFile(manager->mFileCache, BuildEffectReqFilePath(gEffectCsvTables, request)->mText);
+        data =
+            FindOrLoadEffectFile(manager->mFileCache.mCache, BuildEffectReqFilePath(gEffectCsvTables, request)->mText);
         if (data != NULL) {
             row = GetEffectCsvRow(gEffectCsvTables, emitter->mEffectId);
             StartDivide(row->mHitExtentPercent << 12, 100);

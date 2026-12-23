@@ -11,7 +11,7 @@ void StopEffectFamilyByOwner(EffectMgr *manager, u16 effectId, Character *owner)
                           request->mChildEffectId, owner);
     for (i = 0; i < manager->mEmitterCount; i++) {
         u16 emitterEffectId = manager->mEmitters[i].mEffectId;
-        Unk0206e77c *emitter = &manager->mEmitters[i];
+        EffectEmitter *emitter = &manager->mEmitters[i];
         if (effectId == emitterEffectId || request->mTrailEffectId == emitterEffectId ||
             request->mEndEffectId == emitterEffectId || request->mEndHitEffectId == emitterEffectId ||
             request->mChildEffectId == emitterEffectId) {

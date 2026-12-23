@@ -82,7 +82,7 @@ HitArea *GetEffectHitArea(EffectControl *effect) {
     if (effect->mMgr->mHitAreas == NULL) {
         return NULL;
     }
-    return FindHitArea(effect->mMgr->mHitAreas, effect->mHitAreaSerial);
+    return FindHitArea(&effect->mMgr->mHitAreas->mActiveList, effect->mHitAreaSerial);
 }
 
 void AddEffectToList(EffectControl *effect, EffectControl **head) {

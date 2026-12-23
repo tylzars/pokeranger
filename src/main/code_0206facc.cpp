@@ -64,7 +64,7 @@ BOOL FlyingEffect::UpdateFlight() {
     return FALSE;
 }
 
-void FlyingEffect::StartFlight(void *mgr, Vec3 *startPos, Vec3 *targetPos) {
+void FlyingEffect::StartFlight(EffectMgr *mgr, Vec3 *startPos, Vec3 *targetPos) {
     EffectHandle effect;
     u16 angle;
     s32 arcExtent;

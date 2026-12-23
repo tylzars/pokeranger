@@ -10,9 +10,8 @@
 
 #pragma thumb off
 
-EffectEmitter *SpawnEffect(void *managerPtr, u32 effectId, Character *owner, Vec3 *pos, Vec3 *direction, Vec3 *offset,
+EffectEmitter *SpawnEffect(EffectMgr *manager, u32 effectId, Character *owner, Vec3 *pos, Vec3 *direction, Vec3 *offset,
                            u16 duration, u16 targetMask, u16 strength, int endKind) {
-    EffectMgr *manager = (EffectMgr *) managerPtr;
     EffectReqCsvRow *request;
     EffectEmitter *emitter;
     u8 isSequence;
@@ -46,12 +45,11 @@ EffectEmitter *SpawnEffect(void *managerPtr, u32 effectId, Character *owner, Vec
         }
         isSequence = FALSE;
     }
-    emitter = AllocEffectEmitter((Unk0206a318 *) managerPtr);
+    emitter = AllocEffectEmitter(manager);
     if (emitter != NULL) {
         InitEffectEmitter(manager, effectId, owner, targetMask, strength, emitter, request);
         if (isSequence != 0) {
-            if (StartEffectSequenceById(managerPtr, effectId, owner, targetMask, (SequenceEmitterView *) emitter) !=
-                FALSE) {
+            if (StartEffectSequenceById(manager, effectId, owner, targetMask, emitter) != FALSE) {
                 return emitter;
             }
             emitter->mEffectId = 0;
@@ -100,7 +98,7 @@ EffectEmitter *SpawnEffect(void *managerPtr, u32 effectId, Character *owner, Vec
             if (CreateJaggedBeamEffect(manager, effectId, owner, pos, direction, emitFrames, targetMask, emitter,
                                        request) != FALSE) {
                 if (request->mChildEffectId != 0) {
-                    SetEffectHandle(&childHandle, SpawnEffect(managerPtr, request->mChildEffectId, owner, pos,
+                    SetEffectHandle(&childHandle, SpawnEffect(manager, request->mChildEffectId, owner, pos,
                                                               rawDirection, NULL, 0xffff, 0, 0, 6));
                 }
                 return emitter;
@@ -115,8 +113,8 @@ EffectEmitter *SpawnEffect(void *managerPtr, u32 effectId, Character *owner, Vec
         emitter->mInterval = request->mInterval;
         emitter->mIntervalTimer = 0;
         if (request->mChildEffectId != 0) {
-            SetEffectHandle(&childHandle2, SpawnEffect(managerPtr, request->mChildEffectId, owner, pos, rawDirection,
-                                                       NULL, 0xffff, 0, 0, 6));
+            SetEffectHandle(&childHandle2, SpawnEffect(manager, request->mChildEffectId, owner, pos, rawDirection, NULL,
+                                                       0xffff, 0, 0, 6));
         }
         emitter->mPlayingSoundId = 0;
         if (request->mStartSoundId != 0xffff) {

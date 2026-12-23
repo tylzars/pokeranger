@@ -1,10 +1,11 @@
 #include "main/code_0206a318.h"
+#include "main/code_0206e77c.h"
 
 #pragma thumb off
 
 static s32 gNextEffectSerial = 1;
 
-EffectEmitter *AllocEffectEmitter(Unk0206a318 *manager) {
+EffectEmitter *AllocEffectEmitter(EffectMgr *manager) {
     u32 i;
     u32 count = manager->mEmitterCount;
     for (i = 0; i < count; i++) {

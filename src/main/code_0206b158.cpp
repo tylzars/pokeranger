@@ -1,4 +1,6 @@
 #include "main/code_0206b158.h"
+#include "main/code_0206e77c.h"
+#include "main/code_02047210.h"
 #include "main/code_0206e34c.h"
 
 #pragma thumb off
@@ -12,7 +14,7 @@ void SetEffectHitCallbackBySerial(EffectMgr *manager, EffectHandle *handle, void
         }
     }
     for (i = 0; i < manager->mEmitterCount; i++) {
-        Unk0206e77c *emitter = &manager->mEmitters[i];
+        EffectEmitter *emitter = &manager->mEmitters[i];
         if (emitter->mEffectId != 0) {
             if (handle->mSerial == emitter->mSerial) {
                 emitter->mHitCallback = callback;
@@ -30,7 +32,7 @@ void SetEffectViewCullBySerial(EffectMgr *manager, EffectHandle *handle, s32 cul
         }
     }
     for (i = 0; i < manager->mEmitterCount; i++) {
-        Unk0206e77c *emitter = &manager->mEmitters[i];
+        EffectEmitter *emitter = &manager->mEmitters[i];
         if (emitter->mEffectId != 0) {
             if (handle->mSerial == emitter->mSerial) {
                 emitter->mCullDisabled = cull == 0 ? 1 : 0;
@@ -51,7 +53,7 @@ EffectControl *FindFirstEffectBySerial(EffectMgr *manager, EffectHandle *handle)
 }
 
 // Gives a new effect a hit area in the name of the emitter's owner, if the emitter can hit anything.
-void AddEffectHitArea(Unk0206a944 *manager, EffectEmitter *emitter, EffectControl *effect) {
+void AddEffectHitArea(EffectMgr *manager, EffectEmitter *emitter, EffectControl *effect) {
     HitArea *area;
     effect->mTargetMask = emitter->mTargetMask;
     if (emitter->mTargetMask != 0 && manager->mHitAreas != NULL) {
@@ -59,9 +61,9 @@ void AddEffectHitArea(Unk0206a944 *manager, EffectEmitter *emitter, EffectContro
         s32 extent;
         s32 holeExtent;
         s32 size;
-        effect->mHitAreaSerial =
-            AddHitArea(manager->mHitAreas, character, &emitter->mPos, 0, 0x1000, 0x1000, emitter->mStrength);
-        area = FindHitArea(manager->mHitAreas, effect->mHitAreaSerial);
+        effect->mHitAreaSerial = AddHitArea(&manager->mHitAreas->mActiveList, character, &emitter->mPos, 0, 0x1000,
+                                            0x1000, emitter->mStrength);
+        area = FindHitArea(&manager->mHitAreas->mActiveList, effect->mHitAreaSerial);
         if (area != NULL) {
             area->mKindBits = effect->mHitKindBits;
             area->mTargetMask = emitter->mTargetMask;

@@ -3,12 +3,12 @@
 
 #pragma thumb off
 
-BOOL StartEffectSequenceById(void *manager, u32 effectId, Character *owner, u8 hitTargets,
-                             SequenceEmitterView *emitter) {
+BOOL StartEffectSequenceById(EffectMgr *manager, u32 effectId, Character *owner, u8 hitTargets,
+                             EffectEmitter *emitter) {
     EffectSequence *sequence =
         StartEffectSequence(gEffectSequencePool, effectId - 0x18d, hitTargets, emitter->mStrength, owner);
     if (sequence != NULL) {
-        emitter->mFlags |= 0x80;
+        emitter->mCullDisabled = 1;
         emitter->mSequence = sequence;
         return TRUE;
     }

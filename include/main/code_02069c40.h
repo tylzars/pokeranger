@@ -1,19 +1,10 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_0206e77c.h"
 #include "main/code_02003260.h"
 #include "main/code_0206f4cc.h"
 
-struct SequenceEmitterView {
-    /* 0x00 */ u8 pad_00[4];
-    /* 0x04 */ EffectSequence *mSequence;
-    /* 0x08 */ u8 pad_08[0x32];
-    /* 0x3a */ u8 mStrength;
-    /* 0x3b */ u8 pad_3b[3];
-    /* 0x3e */ u8 mFlags;
-};
-
 extern EffectSequencePool *gEffectSequencePool;
 
-BOOL StartEffectSequenceById(void *manager, u32 effectId, Character *owner, u8 hitTargets,
-                             SequenceEmitterView *emitter);
+BOOL StartEffectSequenceById(EffectMgr *manager, u32 effectId, Character *owner, u8 hitTargets, EffectEmitter *emitter);
