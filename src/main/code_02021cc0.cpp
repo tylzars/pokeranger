@@ -80,7 +80,7 @@
 inline void Anchor::LoadNormalAnchor(s32 type) {
     char path[32];
     CachedDataFile *file;
-    sprintf(path, "anchor/anchor_%s.dat", func_020e3ec4_inline(type));
+    sprintf(path, "anchor/anchor_%s.dat", GetAnchorStem(type));
     file = mDataFileRef->mFile;
     GetDataFileCache();
     if (file) {
@@ -1880,7 +1880,7 @@ void UpdateLineTypeEffects(CaptureLine *line) {
                     s32 type = line->mTypeEffects[i].mType;
                     if (type != 0) {
                         SetLineType(line, type, line->mTypeEffects[i].mDuration, 0);
-                        IsCharacterHandleValid(&line->mTypeEffects[i].mUnk_18);
+                        IsCharacterHandleValid(&line->mTypeEffects[i].mCharacterHandle);
                     }
                     StopEffectBySerial(&gMapMgr->mCurrentMap->mEffectMgr, &line->mTypeEffects[i].mEffect);
                     SetTypeEffectHandle(&line->mTypeEffects[i].mEffect, NULL);
@@ -1913,7 +1913,7 @@ void SpawnLineTypeEffect(CaptureLine *line, Character *character, s32 effectId, 
                 line->mTypeEffects[i].mState = LINE_TYPE_EFFECT_STATE_LAUNCH;
                 line->mTypeEffects[i].mType = lineType;
                 line->mTypeEffects[i].mDuration = duration;
-                SetCharacterHandle(&line->mTypeEffects[i].mUnk_18, character);
+                SetCharacterHandle(&line->mTypeEffects[i].mCharacterHandle, character);
                 SetEffectViewCull(&effect, FALSE);
             }
             break;

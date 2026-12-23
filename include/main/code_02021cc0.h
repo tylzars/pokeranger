@@ -100,7 +100,7 @@ struct ClearedEffectHandle : EffectHandle {
 #define LINE_TYPE_EFFECT_STATE_STRETCH 3
 struct LineTypeEffect {
     LineTypeEffect() {
-        mUnk_18.mCharacter = 0;
+        mCharacterHandle.mCharacter = 0;
         mEffect.mEmitter = 0;
         mEffect.mUnk_04 = 0;
     }
@@ -110,7 +110,7 @@ struct LineTypeEffect {
     /* 0x0c */ s32 mType;
     /* 0x10 */ s32 mDuration;
     /* 0x14 */ s32 mTimer;
-    /* 0x18 */ CharacterHandle mUnk_18;
+    /* 0x18 */ CharacterHandle mCharacterHandle;
     /* 0x20 */ EffectHandle mEffect;
 };
 

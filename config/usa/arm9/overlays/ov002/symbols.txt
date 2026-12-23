@@ -389,7 +389,7 @@ _ZThn52_N9ModeField9StartDragEi kind:function(thumb,size=0x1c) addr:0x0210c4a8 w
 _ZThn52_N9ModeFieldD1Ev kind:function(thumb,size=0x1c) addr:0x0210c4c4 weak
 gBlackColor kind:data(any) addr:0x0210c4e0 local
 gEncountWipeNames kind:data(any) addr:0x0210c4e4 local
-@14626 kind:data(any) addr:0x0210c4f0 local
+@14623 kind:data(any) addr:0x0210c4f0 local
 gPokemonChangePauseFrameCount kind:data(any) addr:0x0210c520 local
 gMenuPauseFrameCount kind:data(any) addr:0x0210c524 local
 gMenuPauseDelayFrameCount kind:data(any) addr:0x0210c528 local
@@ -408,11 +408,11 @@ data_ov002_0210c5f4 kind:data(any) addr:0x0210c5f4
 _ZTV9ModeField kind:data(any) addr:0x0210c610
 data_ov002_0210c618 kind:data(any) addr:0x0210c618
 data_ov002_0210c834 kind:data(any) addr:0x0210c834
-@16321 kind:data(any) addr:0x0210c870 local
-@16322 kind:data(any) addr:0x0210c884 local
-@16323 kind:data(any) addr:0x0210c894 local
-@23392 kind:data(any) addr:0x0210c8a4 local
-@23393 kind:data(any) addr:0x0210c8a8 local
+@16318 kind:data(any) addr:0x0210c870 local
+@16319 kind:data(any) addr:0x0210c884 local
+@16320 kind:data(any) addr:0x0210c894 local
+@23389 kind:data(any) addr:0x0210c8a4 local
+@23390 kind:data(any) addr:0x0210c8a8 local
 _ZTV13ModeFieldInit kind:data(any) addr:0x0210c8ac weak
 data_ov002_0210c8b4 kind:data(any) addr:0x0210c8b4
 _ZZN11FieldPlayer19ClearNextRecordNameEvEs kind:data(any) addr:0x0210ca94 weak
