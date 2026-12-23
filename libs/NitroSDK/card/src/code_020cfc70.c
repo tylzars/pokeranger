@@ -18,15 +18,15 @@ s32 gCardRomBase __attribute__((aligned(32)));
 RomStat gCardRomStat __attribute__((aligned(32)));
 
 void InitCardAccess(void) {
-    CARDiCommon *p = &gAccessState;
-    if (p->mFlag != 0) {
+    CARDiCommon *common = &gAccessState;
+    if (common->mFlag != 0) {
         return;
     }
-    p->mFlag = 1;
-    p->mSrc = p->mDst = (u8 *) (p->mLen = 0);
-    p->mDma = -1;
-    p->mCallback = 0;
-    p->mCallbackArg = 0;
+    common->mFlag = 1;
+    common->mSrc = common->mDst = (u8 *) (common->mLen = 0);
+    common->mDma = -1;
+    common->mCallback = 0;
+    common->mCallbackArg = 0;
     gCardRomBase = 0;
     InitCommon();
     gCardRomStat.mReadFunc = (s32) GetCardReadFunc();
@@ -42,69 +42,69 @@ void *GetCardReadFunc(void) {
 }
 
 void RunCardBackupRequest(void *v) {
-    CARDiCommon *a = v;
-    u32 b;
-    u32 c;
-    u32 d;
-    u32 e;
+    CARDiCommon *common = v;
+    u32 reqType;
+    u32 reqMode;
+    u32 reqRetry;
+    u32 maxLength;
     u32 i;
-    u8 *f;
-    u32 g;
-    u32 h;
-    void (*j)(void *);
-    void *k;
-    u32 l;
+    u8 *pageBuf;
+    u32 secondReqType;
+    u32 secondReqRetry;
+    void (*callback)(void *);
+    void *callbackArg;
+    u32 enabled;
 
-    b = a->mReqType;
-    c = a->mReqMode;
-    d = a->mReqRetry;
+    reqType = common->mReqType;
+    reqMode = common->mReqMode;
+    reqRetry = common->mReqRetry;
     KeepStringReferenced(BuildInfo.mBackup);
-    f = (u8 *) a + 0x100;
-    e = 0x100;
-    g = 9;
-    h = 1;
+    pageBuf = (u8 *) common + 0x100;
+    maxLength = 0x100;
+    secondReqType = 9;
+    secondReqRetry = 1;
     do {
-        i = a->mLen;
+        i = common->mLen;
         if (i > 0x100) {
-            i = e;
+            i = maxLength;
         }
-        a->mCmd->mLength = i;
-        if (c == 0) {
-            DC_InvalidateRange(a->mBackupCachePageBuf, i);
-            a->mCmd->mUnk_0c = (u8 *) a->mSrc;
-            a->mCmd->mUnk_10 = f;
+        common->mCmd->mLength = i;
+        if (reqMode == 0) {
+            DC_InvalidateRange(common->mBackupCachePageBuf, i);
+            common->mCmd->mUnk_0c = (u8 *) common->mSrc;
+            common->mCmd->mUnk_10 = pageBuf;
         } else {
-            MI_CpuCopy8((void *) a->mSrc, (u8 *) a + 0x100, i);
-            DC_FlushRange(a->mBackupCachePageBuf, i);
+            MI_CpuCopy8((void *) common->mSrc, (u8 *) common + 0x100, i);
+            DC_FlushRange(common->mBackupCachePageBuf, i);
             DC_WaitWriteBufferEmpty();
-            a->mCmd->mUnk_0c = f;
-            a->mCmd->mUnk_10 = (u8 *) a->mDst;
+            common->mCmd->mUnk_0c = pageBuf;
+            common->mCmd->mUnk_10 = (u8 *) common->mDst;
         }
-        if (RequestCardCommand(a, b, d) == 0) {
+        if (RequestCardCommand(common, reqType, reqRetry) == 0) {
             break;
         }
-        if (c == 2) {
-            if (RequestCardCommand(a, g, h) == 0) {
+        if (reqMode == 2) {
+            if (RequestCardCommand(common, secondReqType, secondReqRetry) == 0) {
                 break;
             }
-        } else if (c == 0) {
-            MI_CpuCopy8(a->mBackupCachePageBuf, (void *) a->mDst, i);
+        } else if (reqMode == 0) {
+            MI_CpuCopy8(common->mBackupCachePageBuf, (void *) common->mDst, i);
         }
-        a->mSrc += (s32) i;
-        a->mDst += i;
-        a->mLen -= i;
-    } while (a->mLen != 0);
-    j = a->mCallback;
-    k = a->mCallbackArg;
-    l = OS_DisableInterrupts();
-    a->mFlag &= ~0xc;
-    WakeupThread(&a->mBusyQ);
-    if ((a->mFlag & 0x10) != 0) {
-        OS_WakeupThreadDirect(&a->mThread);
+        common->mSrc += (s32) i;
+        common->mDst += i;
+        common->mLen -= i;
+    } while (common->mLen != 0);
+    callback = common->mCallback;
+    callbackArg = common->mCallbackArg;
+    enabled = OS_DisableInterrupts();
+    common->mFlag &= ~0xc;
+    WakeupThread(&common->mBusyQ);
+    if ((common->mFlag & 0x10) != 0) {
+        OS_WakeupThreadDirect(&common->mThread);
     }
-    OS_RestoreInterrupts(l);
-    if (j != 0) {
-        j(k);
+    OS_RestoreInterrupts(enabled);
+    if (callback != 0) {
+        callback(callbackArg);
     }
 }
 

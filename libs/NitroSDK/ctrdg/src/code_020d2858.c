@@ -35,14 +35,14 @@ void InitCartridge(void) {
 }
 
 void InitModuleInfo(void) {
-    CTRDGLockByProc a;
-    CTRDGLockByProc b;
+    CTRDGLockByProc lock;
+    CTRDGLockByProc savedCycle;
     u32 irq;
     s32 x;
     u16 ime;
     s32 i;
-    CTRDGModuleInfo *m;
-    CartridgeHeaderBuffer *d;
+    CTRDGModuleInfo *moduleInfo;
+    CartridgeHeaderBuffer *headerBuffer;
 
     if (gCartridgeInfoLoaded != 0) {
         return;
@@ -54,23 +54,23 @@ void InitModuleInfo(void) {
     irq = OS_SetIrqMask(0x40000);
     ime = reg_OS_IME;
     reg_OS_IME = 1;
-    CTRDGi_LockByProcessor(CTRDGi_Work[1], &a);
+    CTRDGi_LockByProcessor(CTRDGi_Work[1], &lock);
     x = (reg_MI_EXMEMCNT & 0x8000) >> 15;
-    CTRDGi_ChangeLatestAccessCycle(&b);
+    CTRDGi_ChangeLatestAccessCycle(&savedCycle);
     reg_MI_EXMEMCNT = reg_MI_EXMEMCNT & ~0x8000;
     DC_InvalidateRange((u8 *) &gCartridgeHeaderBuffer + 0x80, 0x40);
     MI_DmaCopy16(1, (void *) 0x08000080, (u8 *) &gCartridgeHeaderBuffer + 0x80, 0x40);
     reg_MI_EXMEMCNT = (reg_MI_EXMEMCNT & ~0x8000) | (x << 15);
-    CTRDGi_RestoreAccessCycle(&b);
-    CTRDGi_UnlockByProcessor(CTRDGi_Work[1], &a);
-    d = &gCartridgeHeaderBuffer;
-    m = &((OSSystemWork *) 0x027ffc00)->mCartridgeModuleInfo;
-    m->mIdHalfword = d->mIdHalfword;
+    CTRDGi_RestoreAccessCycle(&savedCycle);
+    CTRDGi_UnlockByProcessor(CTRDGi_Work[1], &lock);
+    headerBuffer = &gCartridgeHeaderBuffer;
+    moduleInfo = &((OSSystemWork *) 0x027ffc00)->mCartridgeModuleInfo;
+    moduleInfo->mIdHalfword = headerBuffer->mIdHalfword;
     for (i = 0; i < 3; i++) {
-        m->mExLsiId[i] = d->mExLsiId[i];
+        moduleInfo->mExLsiId[i] = headerBuffer->mExLsiId[i];
     }
-    m->mMakerCode = d->mMakerCode;
-    m->mIdWord = d->mIdWord;
+    moduleInfo->mMakerCode = headerBuffer->mMakerCode;
+    moduleInfo->mIdWord = headerBuffer->mIdWord;
     MIi_CpuCopy32((void *) 0xffff0020, gCartridgeHeaderBuffer.mUnk_04, 0x9c);
     DC_FlushAll();
     CTRDGi_SendtoPxi((((u32) &gCartridgeHeaderBuffer - 0x02000000) >> 5 << 6) | 1);

@@ -51,12 +51,12 @@ template <class T> T ComputeLinearBlend(T startValue, T endValue, s32 ratio) {
 class DemoPen : public ObjBase {
 public:
     DemoPen() : ObjBase(0, 0) {
-        Vec3 v;
+        Vec3 position;
         LoadDataFile("demo/pen.dat");
         mStandDesc = FindDesc("standObjDesc");
         SetObjDesc(this, mStandDesc, 0, 1);
-        SetVec(&v, 64, 64, 0x800);
-        SetObjPositionVec(this, &v);
+        SetVec(&position, 64, 64, 0x800);
+        SetObjPositionVec(this, &position);
     }
     void AddHayateDemo(PtrTable *list);
     void AddHeroineDemo(PtrTable *list);

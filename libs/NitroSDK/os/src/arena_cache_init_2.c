@@ -11,19 +11,19 @@ void OS_SetArenaLo(OSArenaId id, void *newLo) {
 }
 
 void *OS_AllocFromArenaLo(OSArenaId id, u32 size, u32 align) {
-    u32 d = (u32) OS_GetArenaLo(id);
-    u32 e;
-    u32 f;
+    u32 arenaLo = (u32) OS_GetArenaLo(id);
+    u32 block;
+    u32 newArenaLo;
 
-    if (d == 0) {
+    if (arenaLo == 0) {
         return 0;
     }
-    e = ~(align - 1) & (d + align - 1);
-    f = e + size;
-    f = ~(align - 1) & (f + align - 1);
-    if (f > (u32) OS_GetArenaHi(id)) {
+    block = ~(align - 1) & (arenaLo + align - 1);
+    newArenaLo = block + size;
+    newArenaLo = ~(align - 1) & (newArenaLo + align - 1);
+    if (newArenaLo > (u32) OS_GetArenaHi(id)) {
         return 0;
     }
-    OS_SetArenaLo(id, (void *) f);
-    return (void *) e;
+    OS_SetArenaLo(id, (void *) newArenaLo);
+    return (void *) block;
 }

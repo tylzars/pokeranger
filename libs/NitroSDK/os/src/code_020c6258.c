@@ -24,9 +24,9 @@ extern char SDK_IRQ_STACKSIZE[];
 
 void InitThread(void) {
     s32 i;
-    u8 *a;
-    s32 c;
-    u8 *b;
+    u8 *stackBottom;
+    s32 stackSize;
+    u8 *stackTop;
 
     if (gThreadSystemInitialized != 0) {
         return;
@@ -44,17 +44,17 @@ void InitThread(void) {
     gThreadSystem.mThreadTable[0] = &gMainThread;
     gThreadSystem.mList = &gMainThread;
     gThreadSystem.mCurrent = &gMainThread;
-    c = (s32) SDK_SYS_STACKSIZE;
-    if (c <= 0) {
-        a = (u8 *) (0x027c0060 - c);
+    stackSize = (s32) SDK_SYS_STACKSIZE;
+    if (stackSize <= 0) {
+        stackBottom = (u8 *) (0x027c0060 - stackSize);
     } else {
-        a = (u8 *) ((u32) data_027c0000 + 0x3f80 - (u32) SDK_IRQ_STACKSIZE - c);
+        stackBottom = (u8 *) ((u32) data_027c0000 + 0x3f80 - (u32) SDK_IRQ_STACKSIZE - stackSize);
     }
-    b = (u8 *) ((u32) data_027c0000 + 0x3f80 - (u32) SDK_IRQ_STACKSIZE);
-    gMainThread.mStackTop = b;
-    gMainThread.mStackBottom = a;
+    stackTop = (u8 *) ((u32) data_027c0000 + 0x3f80 - (u32) SDK_IRQ_STACKSIZE);
+    gMainThread.mStackTop = stackTop;
+    gMainThread.mStackBottom = stackBottom;
     gMainThread.mStackWarningOffset = 0;
-    *(u32 *) (b - 4) = 0xfddb597d;
+    *(u32 *) (stackTop - 4) = 0xfddb597d;
     *(u32 *) gMainThread.mStackBottom = 0x7bf9dd5b;
     gMainThread.mExitQueue = 0;
     gThreadSystem.mUnk_02 = 16;
@@ -68,14 +68,14 @@ void InitThread(void) {
 }
 
 void CreateThread(OSThread *a, void (*b)(void *), void *c, void *dv, u32 e, u32 f) {
-    u32 s = OS_DisableInterrupts();
+    u32 enabled = OS_DisableInterrupts();
     s32 i = FindFreeThreadId();
-    u8 *d = (u8 *) dv;
-    u8 *p;
+    u8 *top = (u8 *) dv;
+    u8 *stackBottom;
     volatile u32 z;
 
     if (i < 0) {
-        OS_RestoreInterrupts(s);
+        OS_RestoreInterrupts(enabled);
         return;
     }
     a->mPriority = f;
@@ -84,22 +84,22 @@ void CreateThread(OSThread *a, void (*b)(void *), void *c, void *dv, u32 e, u32 
     a->mProfiler = 0;
     gThreadSystem.mThreadTable[i] = a;
     InsertThreadToList(a);
-    a->mStackTop = d;
-    p = d - e;
-    a->mStackBottom = p;
+    a->mStackTop = top;
+    stackBottom = top - e;
+    a->mStackBottom = stackBottom;
     a->mStackWarningOffset = 0;
     *(u32 *) (a->mStackTop - 4) = 0xfddb597d;
     *(u32 *) a->mStackBottom = 0x7bf9dd5b;
     a->mExitQueue = 0;
-    ThreadInitContext(a, b, d - 4);
+    ThreadInitContext(a, b, top - 4);
     a->mR0 = (u32) c;
     a->mLr = ExitThread;
     z = 0;
-    FillWords(z, p + 4, e - 8);
+    FillWords(z, stackBottom + 4, e - 8);
     a->mQueue = 0;
     a->mMutexQueue.mHead = 0;
     a->mMutexQueue.mTail = 0;
-    OS_RestoreInterrupts(s);
+    OS_RestoreInterrupts(enabled);
 }
 
 void ExitThread(void) {
@@ -108,62 +108,62 @@ void ExitThread(void) {
 }
 
 void ExitCurrentThread(void) {
-    OSThread *t = gCurrentThreadRef->mThread;
+    OSThread *thread = gCurrentThreadRef->mThread;
 
-    UnlockAllMutex(t);
-    RemoveThreadFromList(t);
-    gThreadSystem.mThreadTable[t->mId] = 0;
-    t->mState = 2;
-    WakeupThread(&t->mExitQueue);
+    UnlockAllMutex(thread);
+    RemoveThreadFromList(thread);
+    gThreadSystem.mThreadTable[thread->mId] = 0;
+    thread->mState = 2;
+    WakeupThread(&thread->mExitQueue);
     RescheduleThread();
     OS_Terminate();
 }
 
 void SleepThread(u16 *a) {
-    u32 s = OS_DisableInterrupts();
-    OSThread *t = gCurrentThreadRef->mThread;
+    u32 enabled = OS_DisableInterrupts();
+    OSThread *thread = gCurrentThreadRef->mThread;
 
     if (a != 0) {
-        *a |= (u16) (1 << t->mId);
+        *a |= (u16) (1 << thread->mId);
     }
-    t->mState = 0;
+    thread->mState = 0;
     RescheduleThread();
-    OS_RestoreInterrupts(s);
+    OS_RestoreInterrupts(enabled);
 }
 
 void WakeupThread(u16 *a) {
-    u32 s = OS_DisableInterrupts();
-    u32 m = *a;
+    u32 enabled = OS_DisableInterrupts();
+    u32 waiting = *a;
 
-    if (m != 0) {
-        OSThread *p = gThreadSystem.mList;
+    if (waiting != 0) {
+        OSThread *thread = gThreadSystem.mList;
 
-        while (p != 0) {
-            if (m & (1 << p->mId)) {
-                p->mState = 1;
+        while (thread != 0) {
+            if (waiting & (1 << thread->mId)) {
+                thread->mState = 1;
             }
-            p = p->mNext;
+            thread = thread->mNext;
         }
         *a = 0;
         RescheduleThread();
     }
-    OS_RestoreInterrupts(s);
+    OS_RestoreInterrupts(enabled);
 }
 
 void OS_WakeupThreadDirect(OSThread *thread) {
-    u32 b = OS_DisableInterrupts();
+    u32 enabled = OS_DisableInterrupts();
 
     thread->mState = 1;
     RescheduleThread();
-    OS_RestoreInterrupts(b);
+    OS_RestoreInterrupts(enabled);
 }
 
 OSThread *SelectThread(void) {
-    OSThread *t;
+    OSThread *thread;
 
-    for (t = gThreadSystem.mList; t != 0 && t->mState != 1; t = t->mNext) {
+    for (thread = gThreadSystem.mList; thread != 0 && thread->mState != 1; thread = thread->mNext) {
     }
-    return t;
+    return thread;
 }
 
 u32 OS_GetProcMode(void);
@@ -171,36 +171,36 @@ u32 OS_SaveContext(OSThread *thread);
 void OS_LoadContext(OSThread *thread);
 
 void RescheduleThread(void) {
-    OSThread *a;
-    OSThread *b;
-    ThreadSystem *p = &gThreadSystem;
+    OSThread *currentThread;
+    OSThread *nextThread;
+    ThreadSystem *threadSystem = &gThreadSystem;
 
     if (gRescheduleDisabled != 0) {
         return;
     }
-    if (p->mUnk_04 != 0 || OS_GetProcMode() == 0x12) {
-        p->mIsNeedRescheduling = 1;
+    if (threadSystem->mUnk_04 != 0 || OS_GetProcMode() == 0x12) {
+        threadSystem->mIsNeedRescheduling = 1;
         return;
     }
-    a = gCurrentThreadRef->mThread;
-    b = SelectThread();
-    if (a == b) {
+    currentThread = gCurrentThreadRef->mThread;
+    nextThread = SelectThread();
+    if (currentThread == nextThread) {
         return;
     }
-    if (b == 0) {
+    if (nextThread == 0) {
         return;
     }
-    if (a->mState != 2) {
-        if (OS_SaveContext(a) != 0) {
+    if (currentThread->mState != 2) {
+        if (OS_SaveContext(currentThread) != 0) {
             return;
         }
     }
     if (gThreadSwitchCallback != 0) {
-        gThreadSwitchCallback(a, b);
+        gThreadSwitchCallback(currentThread, nextThread);
     }
-    if (p->mSwitchCallback != 0) {
-        p->mSwitchCallback(a, b);
+    if (threadSystem->mSwitchCallback != 0) {
+        threadSystem->mSwitchCallback(currentThread, nextThread);
     }
-    gThreadSystem.mCurrent = b;
-    OS_LoadContext(b);
+    gThreadSystem.mCurrent = nextThread;
+    OS_LoadContext(nextThread);
 }

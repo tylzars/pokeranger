@@ -55,11 +55,11 @@ struct LetterBuffer {
         ::operator delete(mData);
     }
     LetterBufferRef Detach() {
-        u8 *p = mData;
+        u8 *data = mData;
         mData = NULL;
-        LetterBufferRef r;
-        r.mData = p;
-        return r;
+        LetterBufferRef ref;
+        ref.mData = data;
+        return ref;
     }
 
     u8 *mData;

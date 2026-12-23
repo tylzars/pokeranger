@@ -4,25 +4,25 @@
 #include "callees_020ca000.h"
 
 s32 CountFreeCommand(void) {
-    u32 s = OS_DisableInterrupts();
-    s32 n = 0;
-    SNDCommand *p;
+    u32 enabled = OS_DisableInterrupts();
+    s32 count = 0;
+    SNDCommand *command;
 
-    for (p = sFreeList; p != 0; p = p->mNext) {
-        n++;
+    for (command = sFreeList; command != 0; command = command->mNext) {
+        count++;
     }
-    OS_RestoreInterrupts(s);
-    return n;
+    OS_RestoreInterrupts(enabled);
+    return count;
 }
 
 s32 CountReservedCommand(void) {
-    u32 s = OS_DisableInterrupts();
-    s32 n = 0;
-    SNDCommand *p;
+    u32 enabled = OS_DisableInterrupts();
+    s32 count = 0;
+    SNDCommand *command;
 
-    for (p = sReserveList; p != 0; p = p->mNext) {
-        n++;
+    for (command = sReserveList; command != 0; command = command->mNext) {
+        count++;
     }
-    OS_RestoreInterrupts(s);
-    return n;
+    OS_RestoreInterrupts(enabled);
+    return count;
 }

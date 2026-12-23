@@ -25,111 +25,112 @@ static const u8 *fsi_digest_key_ptr = gOverlayDigestKey;
 static u32 fsi_digest_key_len = sizeof(gOverlayDigestKey);
 
 u32 FSi_CompareDigest(const OverlayDigest *expected, const u8 *data, u32 size) {
-    u8 d[0x14];
-    u8 e[0x40];
-    u32 f;
-    u32 *g;
-    MI_CpuFill8(d, 0, sizeof(d));
-    MI_CpuCopy8(fsi_digest_key_ptr, e, fsi_digest_key_len);
-    DGT_Hash2CalcHmac(d, data, size, e, fsi_digest_key_len);
-    f = 0;
-    g = (u32 *) d;
+    u8 digest[0x14];
+    u8 key[0x40];
+    u32 offset;
+    u32 *digestWord;
+    MI_CpuFill8(digest, 0, sizeof(digest));
+    MI_CpuCopy8(fsi_digest_key_ptr, key, fsi_digest_key_len);
+    DGT_Hash2CalcHmac(digest, data, size, key, fsi_digest_key_len);
+    offset = 0;
+    digestWord = (u32 *) digest;
     do {
-        if (*g != *((u32 *) ((u8 *) expected + f))) {
+        if (*digestWord != *((u32 *) ((u8 *) expected + offset))) {
             break;
         }
-        f = (u32) (f + 4);
-        g++;
-    } while (f < 0x14);
-    return f == 0x14;
+        offset = (u32) (offset + 4);
+        digestWord++;
+    } while (offset < 0x14);
+    return offset == 0x14;
 }
 
 void FS_StartOverlay(FSOverlayInfo *info) {
-    s32 b;
-    u32 c;
-    void (**d)(void);
-    void (**e)(void);
+    s32 binarySize;
+    u32 isValid;
+    void (**initFunc)(void);
+    void (**initEnd)(void);
 
-    b = FSi_GetOverlayBinarySize(info);
+    binarySize = FSi_GetOverlayBinarySize(info);
     if (((OSSystemWork *) 0x027ffc00)->mWmBootBuf.mBootType == 2) {
-        c = 0;
+        isValid = 0;
         if (info->mCompressedSizeAndFlags.bytes[3] & 2) {
             if (info->mId < (&SDK_OVERLAY_DIGEST_END - gOverlayDigests)) {
-                c = FSi_CompareDigest(&gOverlayDigests[info->mId], info->mRamAddress, b);
+                isValid = FSi_CompareDigest(&gOverlayDigests[info->mId], info->mRamAddress, binarySize);
             }
         }
-        if (c == 0) {
-            MI_CpuFill8(info->mRamAddress, 0, b);
+        if (isValid == 0) {
+            MI_CpuFill8(info->mRamAddress, 0, binarySize);
             OS_Terminate();
             return;
         }
     }
     if (info->mCompressedSizeAndFlags.bytes[3] & 1) {
-        MIi_UncompressBackward(info->mRamAddress + b);
+        MIi_UncompressBackward(info->mRamAddress + binarySize);
     }
     DC_FlushRange(info->mRamAddress, info->mRamSize);
-    d = info->mSinitInit;
-    e = info->mSinitInitEnd;
-    for (; d < e; d++) {
-        if (*d != 0) {
-            (*d)();
+    initFunc = info->mSinitInit;
+    initEnd = info->mSinitInitEnd;
+    for (; initFunc < initEnd; initFunc++) {
+        if (*initFunc != 0) {
+            (*initFunc)();
         }
     }
 }
 
 void FS_EndOverlay(FSOverlayInfo *info) {
-    DestructorEntry *d;
-    DestructorEntry *g;
-    DestructorEntry *h;
-    DestructorEntry *e;
-    DestructorEntry *f;
-    DestructorEntry *c;
+    DestructorEntry *prev;
+    DestructorEntry *removedHead;
+    DestructorEntry *removedTail;
+    DestructorEntry *chainHead;
+    DestructorEntry *entry;
+    DestructorEntry *next;
     u32 i;
     u32 j;
     OSIntrMode k;
-    u32 b;
+    u32 destructorAddr;
     while (1) {
         i = (u32) info->mRamAddress;
         j = i + (info->mRamSize + info->mBssSize);
-        g = 0;
-        h = 0;
+        removedHead = 0;
+        removedTail = 0;
         k = OS_DisableInterrupts();
-        e = gGlobalDestructorChain;
-        d = 0;
-        for (f = e; f != 0; f = c) {
-            c = f->mNext;
-            b = (u32) f->mDestructor;
-            if (f->mObject == 0 && b >= i && (u32) f->mDestructor < j || f->mObject >= i && f->mObject < j) {
-                if (h != 0) {
-                    h->mNext = f;
+        chainHead = gGlobalDestructorChain;
+        prev = 0;
+        for (entry = chainHead; entry != 0; entry = next) {
+            next = entry->mNext;
+            destructorAddr = (u32) entry->mDestructor;
+            if (entry->mObject == 0 && destructorAddr >= i && (u32) entry->mDestructor < j ||
+                entry->mObject >= i && entry->mObject < j) {
+                if (removedTail != 0) {
+                    removedTail->mNext = entry;
                 } else {
-                    g = f;
+                    removedHead = entry;
                 }
-                if (e == f) {
-                    gGlobalDestructorChain = c;
-                    e = c;
+                if (chainHead == entry) {
+                    gGlobalDestructorChain = next;
+                    chainHead = next;
                 }
-                f->mNext = 0;
-                h = f;
-                if (d != 0) {
-                    d->mNext = c;
+                entry->mNext = 0;
+                removedTail = entry;
+                if (prev != 0) {
+                    prev->mNext = next;
                 }
             } else {
-                d = f;
+                prev = entry;
             }
         }
 
         OS_RestoreInterrupts(k);
-        if (g == 0) {
+        if (removedHead == 0) {
             return;
         }
         do {
-            f = g->mNext;
-            if (g->mDestructor != 0) {
-                g->mDestructor(g->mObject);
+            entry = removedHead->mNext;
+            if (removedHead->mDestructor != 0) {
+                removedHead->mDestructor(removedHead->mObject);
             }
-            g = f;
-        } while (f != 0);
+            removedHead = entry;
+        } while (entry != 0);
     }
 }
 

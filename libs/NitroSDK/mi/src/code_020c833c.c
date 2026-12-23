@@ -33,51 +33,51 @@ void MIi_CpuClear16(u16 data, void *destp, s32 size) {
 }
 
 void MI_DmaFill32(u32 dmaNo, void *dest, u32 data, u32 size) {
-    vu32 *p;
-    u32 s;
+    vu32 *dmaCnt;
+    u32 enabled;
 
     if (size == 0) {
         return;
     }
-    p = &reg_MI_DMA0SAD + (dmaNo * 3 + 2);
-    while (*p & 0x80000000) {
+    dmaCnt = &reg_MI_DMA0SAD + (dmaNo * 3 + 2);
+    while (*dmaCnt & 0x80000000) {
     }
-    s = OS_DisableInterrupts();
+    enabled = OS_DisableInterrupts();
     *(&reg_MI_DMA0_CLR_DATA + dmaNo) = data;
     StartDmaTransferAndChannel0DummyWithoutIrqDisable(dmaNo, 0x040000e0 + dmaNo * 4, (u32) dest,
                                                       (size >> 2) | 0x85000000);
-    OS_RestoreInterrupts(s);
-    while (*p & 0x80000000) {
+    OS_RestoreInterrupts(enabled);
+    while (*dmaCnt & 0x80000000) {
     }
 }
 
 void MI_DmaCopy32(u32 dmaNo, const void *src, void *dest, u32 size) {
-    vu32 *p;
+    vu32 *dmaCnt;
 
     MIi_CheckDma0SourceAddress(dmaNo, src, size, 0);
     if (size == 0) {
         return;
     }
-    p = &reg_MI_DMA0SAD + (dmaNo * 3 + 2);
-    while (*p & 0x80000000) {
+    dmaCnt = &reg_MI_DMA0SAD + (dmaNo * 3 + 2);
+    while (*dmaCnt & 0x80000000) {
     }
     StartDmaTransferAndChannel0Dummy(dmaNo, (u32) src, (u32) dest, (size >> 2) | 0x84000000);
-    while (*p & 0x80000000) {
+    while (*dmaCnt & 0x80000000) {
     }
 }
 
 void MI_DmaCopy16(u32 dmaNo, const void *src, void *dest, u32 size) {
-    vu32 *p;
+    vu32 *dmaCnt;
 
     if (size == 0) {
         return;
     }
     MIi_CheckDma0SourceAddress(dmaNo, src, size, 0);
-    p = &reg_MI_DMA0SAD + (dmaNo * 3 + 2);
-    while (*p & 0x80000000) {
+    dmaCnt = &reg_MI_DMA0SAD + (dmaNo * 3 + 2);
+    while (*dmaCnt & 0x80000000) {
     }
     StartDmaTransferAndChannel0Dummy(dmaNo, (u32) src, (u32) dest, (size >> 1) | 0x80000000);
-    while (*p & 0x80000000) {
+    while (*dmaCnt & 0x80000000) {
     }
 }
 

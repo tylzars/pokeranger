@@ -7,73 +7,73 @@
 #include "callees_020ca000.h"
 
 void LockMutex(OSMutex *a) {
-    u32 s = OS_DisableInterrupts();
-    OSThread *c = gThreadSystem.mCurrent;
+    u32 enabled = OS_DisableInterrupts();
+    OSThread *currentThread = gThreadSystem.mCurrent;
     OSMutex *z = 0;
 
     while (1) {
         if (a->mHolder == 0) {
-            a->mHolder = c;
+            a->mHolder = currentThread;
             a->mLockCount = a->mLockCount + 1;
-            EnqueueTail(c, a);
+            EnqueueTail(currentThread, a);
             break;
         }
-        if (a->mHolder == c) {
+        if (a->mHolder == currentThread) {
             a->mLockCount = a->mLockCount + 1;
             break;
         }
-        c->mQueue = &a->mQueue;
+        currentThread->mQueue = &a->mQueue;
         SleepThread(&a->mQueue);
-        c->mQueue = 0;
+        currentThread->mQueue = 0;
     }
-    OS_RestoreInterrupts(s);
+    OS_RestoreInterrupts(enabled);
 }
 
 void UnlockMutex(OSMutex *a) {
-    u32 s = OS_DisableInterrupts();
-    OSThread *c = gThreadSystem.mCurrent;
+    u32 enabled = OS_DisableInterrupts();
+    OSThread *currentThread = gThreadSystem.mCurrent;
 
-    if (a->mHolder == c) {
+    if (a->mHolder == currentThread) {
         a->mLockCount = a->mLockCount - 1;
         if (a->mLockCount == 0) {
-            DequeueItem(c, a);
+            DequeueItem(currentThread, a);
             a->mHolder = 0;
             WakeupThread(&a->mQueue);
         }
     }
-    OS_RestoreInterrupts(s);
+    OS_RestoreInterrupts(enabled);
 }
 
 void UnlockAllMutex(OSThread *a) {
-    OSMutex *m;
+    OSMutex *mutex;
 
     if (a->mMutexQueue.mHead == 0) {
         return;
     }
     do {
-        m = PopThreadMutex(a);
-        m->mLockCount = 0;
-        m->mHolder = 0;
-        WakeupThread(&m->mQueue);
+        mutex = PopThreadMutex(a);
+        mutex->mLockCount = 0;
+        mutex->mHolder = 0;
+        WakeupThread(&mutex->mQueue);
     } while (a->mMutexQueue.mHead != 0);
 }
 
 s32 TryLockMutex(OSMutex *a) {
-    u32 s = OS_DisableInterrupts();
-    OSThread *c = gThreadSystem.mCurrent;
-    s32 r;
+    u32 enabled = OS_DisableInterrupts();
+    OSThread *currentThread = gThreadSystem.mCurrent;
+    s32 locked;
 
     if (a->mHolder == 0) {
-        a->mHolder = c;
+        a->mHolder = currentThread;
         a->mLockCount = a->mLockCount + 1;
-        EnqueueTail(c, a);
-        r = 1;
-    } else if (a->mHolder == c) {
+        EnqueueTail(currentThread, a);
+        locked = 1;
+    } else if (a->mHolder == currentThread) {
         a->mLockCount = a->mLockCount + 1;
-        r = 1;
+        locked = 1;
     } else {
-        r = 0;
+        locked = 0;
     }
-    OS_RestoreInterrupts(s);
-    return r;
+    OS_RestoreInterrupts(enabled);
+    return locked;
 }

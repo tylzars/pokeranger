@@ -10,52 +10,52 @@ s32 IsAgbCartridgeExisting(void) {
 }
 
 BOOL CTRDGi_IsAgbCartridgeAtInit(void) {
-    CTRDGModuleInfo *m;
+    CTRDGModuleInfo *moduleInfo;
 
-    m = &((OSSystemWork *) 0x027ffc00)->mCartridgeModuleInfo;
-    return m->mIsAgbCartridge;
+    moduleInfo = &((OSSystemWork *) 0x027ffc00)->mCartridgeModuleInfo;
+    return moduleInfo->mIsAgbCartridge;
 }
 
 u32 GetAgbIdWord(void) {
-    u32 r;
+    u32 idWord;
 
-    r = 0;
+    idWord = 0;
     if (CTRDG_IsExisting() != 0) {
-        r = ReadAgbIdWord();
+        idWord = ReadAgbIdWord();
     }
-    return r;
+    return idWord;
 }
 
 u32 ReadAgbIdWord(void) {
-    u32 r;
-    CTRDGModuleInfo *m;
+    u32 idWord;
+    CTRDGModuleInfo *moduleInfo;
 
-    r = 0;
-    m = &((OSSystemWork *) 0x027ffc00)->mCartridgeModuleInfo;
+    idWord = 0;
+    moduleInfo = &((OSSystemWork *) 0x027ffc00)->mCartridgeModuleInfo;
     if (CTRDGi_IsAgbCartridgeAtInit() != 0) {
-        r = m->mIdWord;
+        idWord = moduleInfo->mIdWord;
     }
-    return r;
+    return idWord;
 }
 
 u16 GetAgbMakerCode(void) {
-    u16 r;
+    u16 makerCode;
 
-    r = 0;
+    makerCode = 0;
     if (CTRDG_IsExisting() != 0) {
-        r = ReadAgbMakerCode();
+        makerCode = ReadAgbMakerCode();
     }
-    return r;
+    return makerCode;
 }
 
 u16 ReadAgbMakerCode(void) {
-    u16 r;
-    CTRDGModuleInfo *m;
+    u16 makerCode;
+    CTRDGModuleInfo *moduleInfo;
 
-    r = 0;
-    m = &((OSSystemWork *) 0x027ffc00)->mCartridgeModuleInfo;
+    makerCode = 0;
+    moduleInfo = &((OSSystemWork *) 0x027ffc00)->mCartridgeModuleInfo;
     if (CTRDGi_IsAgbCartridgeAtInit() != 0) {
-        r = m->mMakerCode;
+        makerCode = moduleInfo->mMakerCode;
     }
-    return r;
+    return makerCode;
 }

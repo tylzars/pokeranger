@@ -282,10 +282,10 @@ void GX_VRAMCNT_SetLCDC_(u32 lcdc) {
 }
 
 void GX_SetBankForBG(s32 bg) {
-    u16 b = gVramBankMasks.mBg;
-    u16 c = gVramBankMasks.mLcdc;
+    u16 prevBg = gVramBankMasks.mBg;
+    u16 prevLcdc = gVramBankMasks.mLcdc;
 
-    gVramBankMasks.mLcdc = ~bg & (c | b);
+    gVramBankMasks.mLcdc = ~bg & (prevLcdc | prevBg);
     gVramBankMasks.mBg = bg;
     switch (bg) {
     case 8:

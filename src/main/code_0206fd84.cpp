@@ -731,7 +731,7 @@ void MenuIcon::LoadIcon(s32 kind, signed char paletteRow, BOOL hasShadow, u8 ena
         mDimPalette[i] = (((color & 0x7c00) >> 11) << 10) | (((color & 0x1f) >> 1) | (((color & 0x3e0) >> 6) << 5));
     }
     {
-        HeapReuseFreedScope v;
+        HeapReuseFreedScope reuseScope;
         // The table says whether this kind has an animated second object; if not, that object is paused and hidden.
         mCopyVisible = gMenuIconDataTable[kind].mCopyVisible;
         if (mCopyObj == NULL) {
@@ -2725,22 +2725,22 @@ MenuMiniMapFirst::~MenuMiniMapFirst() {
 }
 
 s32 MenuMiniMapFirst::UpdateMenu() {
-    s32 r;
+    s32 menuPick;
     UpdateMenuIcons(&mMenuIcons);
     if (mCloseRequested == 0) {
-        r = GetMiniMapFirstIconInput(this, gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
-        switch (r) {
+        menuPick = GetMiniMapFirstIconInput(this, gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
+        switch (menuPick) {
             case MENU_ICON_KIND_YES:
                 mChoice = 0;
                 mMenuFgm.Play(SE_TAP_A);
-                CloseMenuIcons(&mMenuIcons, (u8) r, MENU_ICON_STATE_RETURN_RELEASE, MENU_ICON_STATE_RETURN_RELEASE, 2,
-                               10, 5);
+                CloseMenuIcons(&mMenuIcons, (u8) menuPick, MENU_ICON_STATE_RETURN_RELEASE,
+                               MENU_ICON_STATE_RETURN_RELEASE, 2, 10, 5);
                 break;
             case MENU_ICON_KIND_NO:
                 mChoice = 1;
                 mMenuFgm.Play(SE_TAPCANCEL);
-                CloseMenuIcons(&mMenuIcons, (u8) r, MENU_ICON_STATE_RETURN_RELEASE, MENU_ICON_STATE_RETURN_RELEASE, 2,
-                               10, 5);
+                CloseMenuIcons(&mMenuIcons, (u8) menuPick, MENU_ICON_STATE_RETURN_RELEASE,
+                               MENU_ICON_STATE_RETURN_RELEASE, 2, 10, 5);
                 break;
         }
     }
@@ -5680,7 +5680,7 @@ MenuRankingBase::~MenuRankingBase() {
 }
 
 s32 MenuRankingBase::UpdateMenu() {
-    s32 r;
+    s32 menuPick;
     if (mFirstDrawPending != 0) {
         NopRankingFirstUpdate();
         mFirstDrawPending = 0;
@@ -5689,19 +5689,19 @@ s32 MenuRankingBase::UpdateMenu() {
     UpdateMenuIcons(&mMenuIcons);
     if (mTouchDisabled == 0) {
         if (IsSubScreenFadeDone() != FALSE) {
-            r = GetRankingIconInput(gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
-            switch (r) {
+            menuPick = GetRankingIconInput(gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
+            switch (menuPick) {
                 case MENU_ICON_KIND_YES:
                     mChoice = 0;
                     mMenuFgm.Play(SE_TAP_A);
-                    CloseMenuIcons(&mMenuIcons, (u8) r, MENU_ICON_STATE_RETURN_RELEASE, MENU_ICON_STATE_RETURN_RELEASE,
-                                   2, 10, 5);
+                    CloseMenuIcons(&mMenuIcons, (u8) menuPick, MENU_ICON_STATE_RETURN_RELEASE,
+                                   MENU_ICON_STATE_RETURN_RELEASE, 2, 10, 5);
                     break;
                 case MENU_ICON_KIND_NO:
                     mChoice = 1;
                     mMenuFgm.Play(SE_TAPCANCEL);
-                    CloseMenuIcons(&mMenuIcons, (u8) r, MENU_ICON_STATE_RETURN_RELEASE, MENU_ICON_STATE_RETURN_RELEASE,
-                                   2, 10, 5);
+                    CloseMenuIcons(&mMenuIcons, (u8) menuPick, MENU_ICON_STATE_RETURN_RELEASE,
+                                   MENU_ICON_STATE_RETURN_RELEASE, 2, 10, 5);
                     break;
             }
         }

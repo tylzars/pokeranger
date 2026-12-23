@@ -28,48 +28,48 @@ const TextureBlockLayout gTextureBlockTable[16] = {
 };
 
 void GX_BeginLoadTex(void) {
-    s32 r = GX_ResetBankForTex();
+    s32 bankMask = GX_ResetBankForTex();
 
-    gTextureLoadBankMask = r;
-    sTexLCDCBlk1 = gTextureBlockTable[r].mFirstBlock << 12;
-    sTex = gTextureBlockTable[r].mSecondBlock << 12;
-    sTexLCDCBlk2 = gTextureBlockTable[r].mFirstSize << 12;
+    gTextureLoadBankMask = bankMask;
+    sTexLCDCBlk1 = gTextureBlockTable[bankMask].mFirstBlock << 12;
+    sTex = gTextureBlockTable[bankMask].mSecondBlock << 12;
+    sTexLCDCBlk2 = gTextureBlockTable[bankMask].mFirstSize << 12;
 }
 
 void GX_LoadTex(const void *src, u32 offset, u32 size) {
-    u32 e;
-    u32 f;
-    u8 *d = (u8 *) sTex;
+    u32 firstSize;
+    u32 dest;
+    u8 *secondBlock = (u8 *) sTex;
 
-    if (d == 0) {
-        f = sTexLCDCBlk1 + offset;
+    if (secondBlock == 0) {
+        dest = sTexLCDCBlk1 + offset;
     } else {
-        e = sTexLCDCBlk2;
-        if (offset + size < e) {
-            f = sTexLCDCBlk1 + offset;
-        } else if (offset >= e) {
-            f = (u32) d + offset - e;
+        firstSize = sTexLCDCBlk2;
+        if (offset + size < firstSize) {
+            dest = sTexLCDCBlk1 + offset;
+        } else if (offset >= firstSize) {
+            dest = (u32) secondBlock + offset - firstSize;
         } else {
-            u32 n = e - offset;
+            u32 headSize = firstSize - offset;
 
-            f = sTexLCDCBlk1 + offset;
-            if (GXi_DmaId != -1 && n > 0x30) {
-                MI_DmaCopy32(GXi_DmaId, src, (void *) f, n);
+            dest = sTexLCDCBlk1 + offset;
+            if (GXi_DmaId != -1 && headSize > 0x30) {
+                MI_DmaCopy32(GXi_DmaId, src, (void *) dest, headSize);
             } else {
-                MIi_CpuCopy32(src, (void *) f, n);
+                MIi_CpuCopy32(src, (void *) dest, headSize);
             }
             if (GXi_DmaId != -1) {
-                MI_DmaCopy32Async(GXi_DmaId, src + n, d, size - n, 0, 0);
+                MI_DmaCopy32Async(GXi_DmaId, src + headSize, secondBlock, size - headSize, 0, 0);
             } else {
-                MIi_CpuCopy32(src + n, d, size - n);
+                MIi_CpuCopy32(src + headSize, secondBlock, size - headSize);
             }
             return;
         }
     }
     if (GXi_DmaId != -1) {
-        MI_DmaCopy32Async(GXi_DmaId, src, (void *) f, size, 0, 0);
+        MI_DmaCopy32Async(GXi_DmaId, src, (void *) dest, size, 0, 0);
     } else {
-        MIi_CpuCopy32(src, (void *) f, size);
+        MIi_CpuCopy32(src, (void *) dest, size);
     }
 }
 
@@ -85,30 +85,30 @@ void GX_EndLoadTex(void) {
 }
 
 void LoadTexPlttToBank(s32 a, const void *b, u32 c, u32 d) {
-    u32 e = gTexturePaletteBaseTable[a >> 4] << 12;
+    u32 base = gTexturePaletteBaseTable[a >> 4] << 12;
 
     if (GXi_DmaId != -1) {
-        MI_DmaCopy32Async(GXi_DmaId, b, (void *) (e + c), d, 0, 0);
+        MI_DmaCopy32Async(GXi_DmaId, b, (void *) (base + c), d, 0, 0);
     } else {
-        MIi_CpuCopy32(b, (void *) (e + c), d);
+        MIi_CpuCopy32(b, (void *) (base + c), d);
     }
 }
 
 void GX_BeginLoadTexPltt(void) {
-    s32 r = GX_ResetBankForTexPltt();
+    s32 bankMask = GX_ResetBankForTexPltt();
 
-    gTexturePaletteLoadBankMask = r;
-    sTexPltt = gTexturePaletteBaseTable[r >> 4] << 12;
+    gTexturePaletteLoadBankMask = bankMask;
+    sTexPltt = gTexturePaletteBaseTable[bankMask >> 4] << 12;
 }
 
 void LoadTexPltt(const void *src, u32 offset, u32 size) {
-    u32 d = sTexPltt + offset;
+    u32 dest = sTexPltt + offset;
 
     if (GXi_DmaId != -1) {
-        MI_DmaCopy32Async(GXi_DmaId, src, (void *) d, size, 0, 0);
+        MI_DmaCopy32Async(GXi_DmaId, src, (void *) dest, size, 0, 0);
         return;
     }
-    MIi_CpuCopy32(src, (void *) d, size);
+    MIi_CpuCopy32(src, (void *) dest, size);
 }
 
 void EndLoadTexPltt(void) {

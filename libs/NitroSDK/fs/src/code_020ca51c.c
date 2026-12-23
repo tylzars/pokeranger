@@ -3,21 +3,21 @@
 #include "code_020ca5c8.h"
 
 s32 OpenFileFastCommand(FSFile *a) {
-    u32 b[2];
-    SyncReadParam c;
-    FSArchive *d = a->mArc;
-    u32 e = a->mArg.w.mUnk_04;
-    u32 f = e << 3;
+    u32 fatEntry[2];
+    SyncReadParam readParam;
+    FSArchive *arc = a->mArc;
+    u32 fileId = a->mArg.w.mUnk_04;
+    u32 entryOffset = fileId << 3;
 
-    if (f >= d->mFatSize) {
+    if (entryOffset >= arc->mFatSize) {
         return 1;
     }
-    c.mArc = d;
-    c.mPos = d->mFat + f;
-    CopyArchiveTableBytes(&c, b, 8);
-    a->mArg.w.mUnk_00 = b[0];
-    a->mArg.w.mUnk_04 = b[1];
-    a->mArg.w.mUnk_08 = e;
+    readParam.mArc = arc;
+    readParam.mPos = arc->mFat + entryOffset;
+    CopyArchiveTableBytes(&readParam, fatEntry, 8);
+    a->mArg.w.mUnk_00 = fatEntry[0];
+    a->mArg.w.mUnk_04 = fatEntry[1];
+    a->mArg.w.mUnk_08 = fileId;
     return TranslateCommand(a, 7);
 }
 

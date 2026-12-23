@@ -10,50 +10,50 @@ static s32 (*const gFileCommandHandlers[9])(FSFile *) = {ReadAtFilePosition,    
                                                          OpenFileFastCommand, OpenFileDirectCommand, CloseFileCommand};
 
 s32 TranslateCommand(FSFile *a, u32 b) {
-    s32 r;
-    FSArchive *c = a->mArc;
-    u32 m = 1 << b;
-    u32 s;
+    s32 result;
+    FSArchive *arc = a->mArc;
+    u32 commandBit = 1 << b;
+    u32 enabled;
 
     if (((a->mStat & FILE_STATUS_BIT_SYNC) ? 1 : 0) != 0) {
-        c->mFlag |= 0x200;
+        arc->mFlag |= 0x200;
     } else {
-        c->mFlag |= 0x100;
+        arc->mFlag |= 0x100;
     }
-    if ((c->mProcFlag & m) != 0) {
-        r = c->mProc(a, b);
-        switch (r) {
+    if ((arc->mProcFlag & commandBit) != 0) {
+        result = arc->mProc(a, b);
+        switch (result) {
             case 0:
             case 1:
             case 4:
-                a->mError = r;
+                a->mError = result;
                 break;
             case 8:
-                c->mProcFlag &= ~m;
-                r = 7;
+                arc->mProcFlag &= ~commandBit;
+                result = 7;
                 break;
         }
     } else {
-        r = 7;
+        result = 7;
     }
-    if (r == 7) {
-        r = gFileCommandHandlers[b](a);
+    if (result == 7) {
+        result = gFileCommandHandlers[b](a);
     }
-    if (r == 6) {
+    if (result == 6) {
         if (((a->mStat & FILE_STATUS_BIT_SYNC) ? 1 : 0) != 0) {
-            s = OS_DisableInterrupts();
-            while ((c->mFlag & 0x200) != 0) {
-                SleepThread(&c->mSyncQ);
+            enabled = OS_DisableInterrupts();
+            while ((arc->mFlag & 0x200) != 0) {
+                SleepThread(&arc->mSyncQ);
             }
-            r = a->mError;
-            OS_RestoreInterrupts(s);
+            result = a->mError;
+            OS_RestoreInterrupts(enabled);
         }
     } else if (((a->mStat & FILE_STATUS_BIT_SYNC) ? 1 : 0) != 0) {
-        c->mFlag &= ~0x200;
-        a->mError = r;
+        arc->mFlag &= ~0x200;
+        a->mError = result;
     } else {
-        c->mFlag &= ~0x100;
-        FSi_ReleaseCommand(a, r);
+        arc->mFlag &= ~0x100;
+        FSi_ReleaseCommand(a, result);
     }
-    return r;
+    return result;
 }

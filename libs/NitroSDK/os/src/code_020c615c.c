@@ -6,14 +6,14 @@
 void OS_Halt(void);
 
 SwitchThreadCallback SetSwitchThreadCallback(SwitchThreadCallback a) {
-    u32 e;
-    SwitchThreadCallback b;
+    u32 enabled;
+    SwitchThreadCallback prevCallback;
 
-    e = OS_DisableInterrupts();
-    b = gThreadSystem.mSwitchCallback;
+    enabled = OS_DisableInterrupts();
+    prevCallback = gThreadSystem.mSwitchCallback;
     gThreadSystem.mSwitchCallback = a;
-    OS_RestoreInterrupts(e);
-    return b;
+    OS_RestoreInterrupts(enabled);
+    return prevCallback;
 }
 
 void OSi_IdleThreadProc(void *arg) {

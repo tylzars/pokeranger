@@ -110,22 +110,22 @@ void RunGlobalDestructors(void);
 s32 raise(s32 a);
 
 s32 FflushAll(void) {
-    s32 r;
+    s32 result;
     s32 i;
-    FILE *p;
+    FILE *file;
 
-    r = 0;
+    result = 0;
     i = 1;
-    p = gStdioFiles;
+    file = gStdioFiles;
     do {
-        if (p->mKind != 0) {
-            if (fflush(p) != 0) {
-                r = -1;
+        if (file->mKind != 0) {
+            if (fflush(file) != 0) {
+                result = -1;
             }
         }
-        p = (i < 3) ? &gStdioFiles[i++] : 0;
-    } while (p != 0);
-    return r;
+        file = (i < 3) ? &gStdioFiles[i++] : 0;
+    } while (file != 0);
+    return result;
 }
 
 void abort(void) {

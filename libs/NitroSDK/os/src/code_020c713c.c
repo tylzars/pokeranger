@@ -18,21 +18,21 @@ void *GetInitArenaHi(s32 a) {
         case 3:
             return (void *) 0x2000000;
         case 4: {
-            u32 t = (u32) data_027c0000 + 0x3f80 - (u32) SDK_IRQ_STACKSIZE;
-            s32 c = (s32) SDK_SYS_STACKSIZE;
+            u32 stackTop = (u32) data_027c0000 + 0x3f80 - (u32) SDK_IRQ_STACKSIZE;
+            s32 stackSize = (s32) SDK_SYS_STACKSIZE;
 
-            if (c == 0) {
-                u32 b = (u32) data_027c0000;
+            if (stackSize == 0) {
+                u32 address = (u32) data_027c0000;
 
-                if (b < 0x027c0060) {
-                    b = 0x027c0060;
+                if (address < 0x027c0060) {
+                    address = 0x027c0060;
                 }
-                return (void *) b;
+                return (void *) address;
             }
-            if (c < 0) {
-                return (void *) ((u32) data_027c0000 - c);
+            if (stackSize < 0) {
+                return (void *) ((u32) data_027c0000 - stackSize);
             }
-            return (void *) (t - c);
+            return (void *) (stackTop - stackSize);
         }
         case 5:
             return (void *) 0x027ff680;

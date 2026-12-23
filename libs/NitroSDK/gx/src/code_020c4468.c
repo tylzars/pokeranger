@@ -16,10 +16,10 @@ static u32 gBgExtPaletteLoadBase;
 static u32 sBGExtPltt;
 
 void GX_BeginLoadBGExtPltt(void) {
-    s32 r = GX_ResetBankForBGExtPltt();
+    s32 bankMask = GX_ResetBankForBGExtPltt();
 
-    sBGExtPltt = r;
-    switch (r) {
+    sBGExtPltt = bankMask;
+    switch (bankMask) {
         case 0:
             break;
         case 16:
@@ -39,12 +39,12 @@ void GX_BeginLoadBGExtPltt(void) {
 }
 
 void GX_LoadBGExtPltt(const void *src, u32 offset, u32 size) {
-    u32 d = gBgExtPaletteLoadBase + offset - gBgExtPaletteLoadBaseOffset;
+    u32 dest = gBgExtPaletteLoadBase + offset - gBgExtPaletteLoadBaseOffset;
 
     if (GXi_DmaId != -1) {
-        MI_DmaCopy32Async(GXi_DmaId, src, (void *) d, size, 0, 0);
+        MI_DmaCopy32Async(GXi_DmaId, src, (void *) dest, size, 0, 0);
     } else {
-        MIi_CpuCopy32(src, (void *) d, size);
+        MIi_CpuCopy32(src, (void *) dest, size);
     }
 }
 
@@ -59,13 +59,13 @@ void GX_EndLoadBGExtPltt(void) {
 }
 
 void GX_BeginLoadOBJExtPltt(void) {
-    s32 r = GX_ResetBankForOBJExtPltt();
+    s32 bankMask = GX_ResetBankForOBJExtPltt();
 
-    sOBJExtPltt = r;
-    if (r == 0) {
+    sOBJExtPltt = bankMask;
+    if (bankMask == 0) {
         return;
     }
-    switch (r) {
+    switch (bankMask) {
         case 32:
             gObjExtPaletteLoadBase = 0x06890000;
             break;
@@ -76,12 +76,12 @@ void GX_BeginLoadOBJExtPltt(void) {
 }
 
 void LoadOBJExtPltt(const void *a, u32 b, u32 c) {
-    u32 d = gObjExtPaletteLoadBase + b;
+    u32 dest = gObjExtPaletteLoadBase + b;
 
     if (GXi_DmaId != -1) {
-        MI_DmaCopy32Async(GXi_DmaId, a, (void *) d, c, 0, 0);
+        MI_DmaCopy32Async(GXi_DmaId, a, (void *) dest, c, 0, 0);
     } else {
-        MIi_CpuCopy32(a, (void *) d, c);
+        MIi_CpuCopy32(a, (void *) dest, c);
     }
 }
 

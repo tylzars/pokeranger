@@ -12,8 +12,8 @@ s32 CopyCartridge16(u32 a, void *b, u32 c) {
 }
 
 s32 CopyCartridge(u32 a, void *b, void *c, u32 d, u32 e) {
-    u8 *s;
-    u8 *t;
+    u8 *srcByte;
+    u8 *dstByte;
     u32 i;
 
     if (CTRDG_IsExisting() == 0) {
@@ -38,10 +38,10 @@ s32 CopyCartridge(u32 a, void *b, void *c, u32 d, u32 e) {
             MIi_CpuCopy32(b, c, d);
             break;
         case 1:
-            s = (u8 *) b;
-            t = (u8 *) c;
+            srcByte = (u8 *) b;
+            dstByte = (u8 *) c;
             for (i = 0; i < d; i++) {
-                *t++ = *s++;
+                *dstByte++ = *srcByte++;
             }
             break;
     }

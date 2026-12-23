@@ -49,20 +49,20 @@ u32 LoadOverlayInfoCore(FSOverlayInfo *a, u32 b, u32 c, FSArchive *d, u32 e, u32
 u32 LoadOverlayInfo(FSOverlayInfo *a, u32 b, u32 c) {
     u32 file[17];
     FSFileID id;
-    OverlayTableImage *t;
-    const CARDRomRegion *p = &((OSSystemWork *) 0x027ffc00)->mRomHeader.mHead.mOverlayTable0;
-    const CARDRomRegion *q = &((OSSystemWork *) 0x027ffc00)->mRomHeader.mHead.mOverlayTable1;
+    OverlayTableImage *table;
+    const CARDRomRegion *ovt9Region = &((OSSystemWork *) 0x027ffc00)->mRomHeader.mHead.mOverlayTable0;
+    const CARDRomRegion *ovt7Region = &((OSSystemWork *) 0x027ffc00)->mRomHeader.mHead.mOverlayTable1;
 
     if (b == 0) {
-        t = &fsi_ovt9;
+        table = &fsi_ovt9;
     } else {
-        t = &fsi_ovt7;
+        table = &fsi_ovt7;
     }
-    if (t->mData != 0) {
-        if ((c << 5) >= t->mSize) {
+    if (table->mData != 0) {
+        if ((c << 5) >= table->mSize) {
             return 0;
         }
-        MI_CpuCopy8((u8 *) t->mData + (c << 5), a, 0x20);
+        MI_CpuCopy8((u8 *) table->mData + (c << 5), a, 0x20);
         a->mTarget = b;
         InitFile((FSFile *) file);
         FS_GetOverlayFileID(&id, a);
@@ -74,6 +74,7 @@ u32 LoadOverlayInfo(FSOverlayInfo *a, u32 b, u32 c) {
         FS_CloseFile((FSFile *) file);
         return 1;
     } else {
-        return LoadOverlayInfoCore(a, b, c, &fsi_arc_rom, (u32) p->mOffset, p->mLength, (u32) q->mOffset, q->mLength);
+        return LoadOverlayInfoCore(a, b, c, &fsi_arc_rom, (u32) ovt9Region->mOffset, ovt9Region->mLength,
+                                   (u32) ovt7Region->mOffset, ovt7Region->mLength);
     }
 }

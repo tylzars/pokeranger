@@ -4,16 +4,16 @@
 #include "callees_020ca000.h"
 
 u32 SetGxDmaChannel(u32 a) {
-    u32 b = GXi_DmaId;
-    u32 e;
+    u32 prevDmaNo = GXi_DmaId;
+    u32 enabled;
 
-    if (b != -1) {
-        MI_WaitDma(b);
+    if (prevDmaNo != -1) {
+        MI_WaitDma(prevDmaNo);
     }
-    e = OS_DisableInterrupts();
+    enabled = OS_DisableInterrupts();
     GXi_DmaId = a;
-    OS_RestoreInterrupts(e);
-    return b;
+    OS_RestoreInterrupts(enabled);
+    return prevDmaNo;
 }
 
 void NopFixedPoint(void) {}

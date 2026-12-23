@@ -29,45 +29,45 @@ u32 GetBackupPageSize(void *a) {
 }
 
 u32 IdentifyBackup(u32 a) {
-    CARDiCommon *p = &gAccessState;
-    u32 b;
-    u32 c;
-    void (*d)(void *);
-    void *e;
+    CARDiCommon *common = &gAccessState;
+    u32 enabled;
+    u32 unused;
+    void (*callback)(void *);
+    void *callbackArg;
 
     KeepStringReferenced(BuildInfo.mBackup);
     if (a == 0) {
         OS_Terminate();
     }
     CARD_CheckEnabled();
-    b = OS_DisableInterrupts();
-    while ((p->mFlag & 4) != 0) {
-        SleepThread(&p->mBusyQ);
+    enabled = OS_DisableInterrupts();
+    while ((common->mFlag & 4) != 0) {
+        SleepThread(&common->mBusyQ);
     }
-    p->mFlag |= 4;
-    p->mCallback = 0;
-    p->mCallbackArg = 0;
-    OS_RestoreInterrupts(b);
+    common->mFlag |= 4;
+    common->mCallback = 0;
+    common->mCallbackArg = 0;
+    OS_RestoreInterrupts(enabled);
     IdentifyBackupCore(a);
     gAccessState.mCurTh = gThreadSystem.mCurrent;
-    RequestCardCommand(p, 2, 1);
-    p->mCmd->mUnk_0c = 0;
-    p->mCmd->mUnk_10 = p->mBackupCachePageBuf;
-    p->mCmd->mLength = 1;
-    RequestCardCommand(p, 6, 1);
-    d = p->mCallback;
-    e = p->mCallbackArg;
-    b = OS_DisableInterrupts();
-    p->mFlag &= ~0xc;
-    WakeupThread(&p->mBusyQ);
-    if ((p->mFlag & 0x10) != 0) {
-        OS_WakeupThreadDirect(&p->mThread);
+    RequestCardCommand(common, 2, 1);
+    common->mCmd->mUnk_0c = 0;
+    common->mCmd->mUnk_10 = common->mBackupCachePageBuf;
+    common->mCmd->mLength = 1;
+    RequestCardCommand(common, 6, 1);
+    callback = common->mCallback;
+    callbackArg = common->mCallbackArg;
+    enabled = OS_DisableInterrupts();
+    common->mFlag &= ~0xc;
+    WakeupThread(&common->mBusyQ);
+    if ((common->mFlag & 0x10) != 0) {
+        OS_WakeupThreadDirect(&common->mThread);
     }
-    OS_RestoreInterrupts(b);
-    if (d != 0) {
-        d(e);
+    OS_RestoreInterrupts(enabled);
+    if (callback != 0) {
+        callback(callbackArg);
     }
-    return p->mCmd->mResult == 0 ? 1 : 0;
+    return common->mCmd->mResult == 0 ? 1 : 0;
 }
 
 void WaitBackupAsync(void) {
@@ -75,70 +75,70 @@ void WaitBackupAsync(void) {
 }
 
 void IdentifyBackupCore(s32 a) {
-    CardCommandArg *b;
-    u32 c;
+    CardCommandArg *command;
+    u32 totalSize;
 
-    b = gAccessState.mCmd;
-    MI_CpuFill8(&b->mTotalSize, 0, 0x28);
-    b->mType = a;
+    command = gAccessState.mCmd;
+    MI_CpuFill8(&command->mTotalSize, 0, 0x28);
+    command->mType = a;
     if (a != 0) {
-        c = 1 << ((a >> 8) & 0xff);
-        b->mTotalSize = c;
+        totalSize = 1 << ((a >> 8) & 0xff);
+        command->mTotalSize = totalSize;
         if ((a & 0xff) == 1) {
-            switch (c) {
+            switch (totalSize) {
                 case 0x200:
-                    b->mPageSize = 0x10;
-                    b->mAddrWidth = 1;
-                    b->mUnk_28 = 5;
+                    command->mPageSize = 0x10;
+                    command->mAddrWidth = 1;
+                    command->mUnk_28 = 5;
                     return;
                 case 0x2000:
-                    b->mPageSize = 0x20;
-                    b->mAddrWidth = 2;
-                    b->mUnk_28 = 5;
+                    command->mPageSize = 0x20;
+                    command->mAddrWidth = 2;
+                    command->mUnk_28 = 5;
                     return;
                 case 0x10000:
-                    b->mPageSize = 0x80;
-                    b->mAddrWidth = 2;
-                    b->mUnk_28 = 10;
+                    command->mPageSize = 0x80;
+                    command->mAddrWidth = 2;
+                    command->mUnk_28 = 10;
                     return;
                 default:
                     goto fail;
             }
         } else if ((a & 0xff) == 2) {
-            switch (c) {
+            switch (totalSize) {
                 case 0x40000:
-                    b->mUnk_2c = 25;
-                    b->mUnk_30 = 300;
-                    b->mUnk_3c = 300;
-                    b->mUnk_38 = 5000;
-                    b->mUnk_34 = 5000;
+                    command->mUnk_2c = 25;
+                    command->mUnk_30 = 300;
+                    command->mUnk_3c = 300;
+                    command->mUnk_38 = 5000;
+                    command->mUnk_34 = 5000;
                     break;
                 case 0x80000:
                 case 0x100000:
-                    b->mUnk_2c = 25;
-                    b->mUnk_30 = 0;
-                    b->mUnk_3c = 300;
-                    b->mUnk_38 = 5000;
+                    command->mUnk_2c = 25;
+                    command->mUnk_30 = 0;
+                    command->mUnk_3c = 300;
+                    command->mUnk_38 = 5000;
                     break;
                 default:
                     goto fail;
             }
-            b->mSectSize = 0x10000;
-            b->mPageSize = 0x100;
-            b->mAddrWidth = 3;
-            b->mUnk_28 = 5;
+            command->mSectSize = 0x10000;
+            command->mPageSize = 0x100;
+            command->mAddrWidth = 3;
+            command->mUnk_28 = 5;
             return;
         } else if ((a & 0xff) == 3) {
-            if (c == 0x2000 || c == 0x8000) {
-                b->mPageSize = c;
-                b->mAddrWidth = 2;
+            if (totalSize == 0x2000 || totalSize == 0x8000) {
+                command->mPageSize = totalSize;
+                command->mAddrWidth = 2;
                 return;
             }
         }
     fail:
-        b->mType = 0;
+        command->mType = 0;
 
-        b->mTotalSize = 0;
+        command->mTotalSize = 0;
         gAccessState.mCmd->mResult = 3;
         return;
     }
@@ -154,71 +154,71 @@ void StartCardTask(void (*a)(void *)) {
 }
 
 void LockResource(u32 a, u32 b) {
-    CARDiCommon *const p = &gAccessState;
-    u32 c;
+    CARDiCommon *const common = &gAccessState;
+    u32 enabled;
 
-    c = OS_DisableInterrupts();
-    if (p->mLockOwner == a) {
-        if (p->mLockTarget != b) {
+    enabled = OS_DisableInterrupts();
+    if (common->mLockOwner == a) {
+        if (common->mLockTarget != b) {
             OS_Terminate();
         }
     } else {
-        if (p->mLockOwner != -3) {
+        if (common->mLockOwner != -3) {
             do {
-                SleepThread(&p->mLockQueue);
-            } while (p->mLockOwner != -3);
+                SleepThread(&common->mLockQueue);
+            } while (common->mLockOwner != -3);
         }
-        p->mLockOwner = a;
-        p->mLockTarget = b;
+        common->mLockOwner = a;
+        common->mLockTarget = b;
     }
-    p->mLockRef++;
-    p->mCmd->mResult = 0;
-    OS_RestoreInterrupts(c);
+    common->mLockRef++;
+    common->mCmd->mResult = 0;
+    OS_RestoreInterrupts(enabled);
 }
 
 void UnlockResource(u32 a, u32 b) {
-    CARDiCommon *p = &gAccessState;
-    u32 c;
+    CARDiCommon *common = &gAccessState;
+    u32 enabled;
 
-    c = OS_DisableInterrupts();
-    if (p->mLockOwner != a || p->mLockRef == 0) {
+    enabled = OS_DisableInterrupts();
+    if (common->mLockOwner != a || common->mLockRef == 0) {
         OS_Terminate();
     } else {
-        if (p->mLockTarget != b) {
+        if (common->mLockTarget != b) {
             OS_Terminate();
         }
-        p->mLockRef--;
-        if (p->mLockRef == 0) {
-            p->mLockOwner = -3;
-            p->mLockTarget = 0;
-            WakeupThread(&p->mLockQueue);
+        common->mLockRef--;
+        if (common->mLockRef == 0) {
+            common->mLockOwner = -3;
+            common->mLockTarget = 0;
+            WakeupThread(&common->mLockQueue);
         }
     }
-    p->mCmd->mResult = 0;
-    OS_RestoreInterrupts(c);
+    common->mCmd->mResult = 0;
+    OS_RestoreInterrupts(enabled);
 }
 
 void InitCommon(void) {
-    CARDiCommon *p = &gAccessState;
-    volatile u32 a;
+    CARDiCommon *common = &gAccessState;
+    volatile u32 zero;
 
-    p->mLockOwner = -3;
-    p->mLockRef = 0;
-    a = 0;
-    p->mLockTarget = 0;
-    p->mCmd = &gCardCommandBlock;
-    MIi_CpuClearFast(a, &gCardCommandBlock, 0x40);
+    common->mLockOwner = -3;
+    common->mLockRef = 0;
+    zero = 0;
+    common->mLockTarget = 0;
+    common->mCmd = &gCardCommandBlock;
+    MIi_CpuClearFast(zero, &gCardCommandBlock, 0x40);
     DC_FlushRange(&gCardCommandBlock, 0x40);
     if (((OSSystemWork *) 0x027ffc00)->mWmBootBuf.mBootType != 2) {
         MI_CpuCopy8((void *) 0x027ffe00, (void *) 0x027ffa80, 0x160);
     }
-    p->mLockQueue = 0;
-    p->mBusyQ = 0;
-    p->mPriority = 4;
-    CreateThread(&p->mThread, (void (*)(void *)) TaskThread, 0, &gCardThreadStack[0x80], sizeof(gCardThreadStack),
-                 p->mPriority);
-    OS_WakeupThreadDirect(&p->mThread);
-    PXI_SetFifoRecvCallback(11, (void (*)(u32 a, u32 b)) OnFifoRecv);
+    common->mLockQueue = 0;
+    common->mBusyQ = 0;
+    common->mPriority = 4;
+    CreateThread(&common->mThread, (void (*)(void *)) TaskThread, 0, &gCardThreadStack[0x80], sizeof(gCardThreadStack),
+                 common->mPriority);
+    OS_WakeupThreadDirect(&common->mThread);
+    PXI_SetFifoRecvCallback(11, (void (*)(u32 zero, u32 b)) OnFifoRecv);
     if (((OSSystemWork *) 0x027ffc00)->mWmBootBuf.mBootType != 2) {
         EnableCard(1);
     }

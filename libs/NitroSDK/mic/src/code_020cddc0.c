@@ -6,39 +6,39 @@
 void WaitMicRequestDone(void);
 
 s32 StartMicSample(s32 a, void *b, void (*c)(u32, u32), u32 d) {
-    u32 e;
-    u32 f;
+    u32 typeCode;
+    u32 enabled;
 
     if (a >= 6) {
         return 2;
     }
     switch (a) {
         case 0:
-            e = 0;
+            typeCode = 0;
             break;
         case 1:
-            e = 1;
+            typeCode = 1;
             break;
         case 2:
-            e = 2;
+            typeCode = 2;
             break;
         case 3:
-            e = 3;
+            typeCode = 3;
             break;
         default:
             return 2;
     }
-    f = OS_DisableInterrupts();
+    enabled = OS_DisableInterrupts();
     if (micWork.mLock != 0) {
-        OS_RestoreInterrupts(f);
+        OS_RestoreInterrupts(enabled);
         return 1;
     }
     micWork.mLock = 1;
-    OS_RestoreInterrupts(f);
+    OS_RestoreInterrupts(enabled);
     micWork.mCallback = c;
     micWork.mCallbackArg = d;
     micWork.mDstBuf = b;
-    if (SendMicCommand(e) != 0) {
+    if (SendMicCommand(typeCode) != 0) {
         return 0;
     }
     return 3;

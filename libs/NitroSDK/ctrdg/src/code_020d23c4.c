@@ -9,38 +9,37 @@ void WaitByLoop(s32 a);
 s32 OS_UnLockCartridge(u16 a);
 
 s32 CTRDG_IsExisting(void) {
-    CTRDGLockByProc a;
-    CTRDGLockByProc b;
-    s32 r;
-    u8 *c;
-    CTRDGModuleInfo *m;
+    CTRDGLockByProc lock;
+    CTRDGLockByProc savedCycle;
+    s32 result;
+    u8 *cartridge;
+    CTRDGModuleInfo *moduleInfo;
 
-    r = 1;
-    m = &((OSSystemWork *) 0x027ffc00)->mCartridgeModuleInfo;
-    if (m->mIdHalfword == 0xffff) {
+    result = 1;
+    moduleInfo = &((OSSystemWork *) 0x027ffc00)->mCartridgeModuleInfo;
+    if (moduleInfo->mIdHalfword == 0xffff) {
         return 0;
     }
-    if (m->mDetectPullOut == 1) {
+    if (moduleInfo->mDetectPullOut == 1) {
         return 0;
     }
-    CTRDGi_LockByProcessor(CTRDGi_Work[1], &a);
-    CTRDGi_ChangeLatestAccessCycle(&b);
-    c = (u8 *) 0x08000000;
-    if (c[0xb2] == 0x96 && m->mIdHalfword != *(u16 *) (c + 0xbe)) {
+    CTRDGi_LockByProcessor(CTRDGi_Work[1], &lock);
+    CTRDGi_ChangeLatestAccessCycle(&savedCycle);
+    cartridge = (u8 *) 0x08000000;
+    if (cartridge[0xb2] == 0x96 && moduleInfo->mIdHalfword != *(u16 *) (cartridge + 0xbe)) {
         goto bad;
     }
-    if (c[0xb2] != 0x96 && m->mIdHalfword != *(u16 *) 0x0801fffe) {
+    if (cartridge[0xb2] != 0x96 && moduleInfo->mIdHalfword != *(u16 *) 0x0801fffe) {
         goto bad;
     }
-    if (m->mIdWord != *(u32 *) (c + 0xac)
-        && m->mIsAgbCartridge != 0) {
+    if (moduleInfo->mIdWord != *(u32 *) (cartridge + 0xac) && moduleInfo->mIsAgbCartridge != 0) {
     bad:
-        r = 0;
-        m->mDetectPullOut = 1;
+        result = 0;
+        moduleInfo->mDetectPullOut = 1;
     }
-    CTRDGi_RestoreAccessCycle(&b);
-    CTRDGi_UnlockByProcessor(CTRDGi_Work[1], &a);
-    return r;
+    CTRDGi_RestoreAccessCycle(&savedCycle);
+    CTRDGi_UnlockByProcessor(CTRDGi_Work[1], &lock);
+    return result;
 }
 
 void CTRDGi_ChangeLatestAccessCycle(CTRDGLockByProc *a) {

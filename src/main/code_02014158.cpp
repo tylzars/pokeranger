@@ -44,8 +44,8 @@ void PlayerPad::func_v2(Character *owner) {
     s32 held;
     s32 screenY;
     s32 screenX;
-    s32 f;
-    s32 g;
+    s32 unused1;
+    s32 unused2;
     s32 length;
     s32 i;
     InputState *keys;
@@ -101,11 +101,11 @@ void PlayerPad::func_v2(Character *owner) {
     if ((held & KEY_TOUCH) != 0) {
         map = character->mAccessMap;
         if (map != NULL) {
-            Vec3 *r = character->GetPosition();
-            screenY = r->z - map->mLookAtInMap.z - map->mOrigin.z >> 9;
-            screenX = r->y - map->mLookAtInMap.y - map->mOrigin.y >> 9;
+            Vec3 *position = character->GetPosition();
+            screenY = position->z - map->mLookAtInMap.z - map->mOrigin.z >> 9;
+            screenX = position->y - map->mLookAtInMap.y - map->mOrigin.y >> 9;
             screenY = screenY - screenX;
-            screenX = (r->x - map->mLookAtInMap.x - map->mOrigin.x >> 9) + 0x80;
+            screenX = (position->x - map->mLookAtInMap.x - map->mOrigin.x >> 9) + 0x80;
             screenPos.mX = screenX;
             screenPosPtr = (ScreenPoint *) (&screenPos);
             screenY = screenY + 0x60;

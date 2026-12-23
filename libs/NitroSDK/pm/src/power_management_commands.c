@@ -27,16 +27,16 @@ void PM_GoSleepMode(u32 trigger, u32 logic, u32 keyPattern) {
     u32 lcd;
     u32 top;
     u32 bottom;
-    u32 h = 0;
-    u32 d;
-    u32 e;
-    volatile u32 f;
-    u32 g;
+    u32 forceOff = 0;
+    u32 dispCnt;
+    u32 subDispCnt;
+    volatile u32 vblankCount;
+    u32 sleepParam;
     u16 ime;
 
     PMi_ExecuteList(PMi_PreSleepCallbackList);
     ime = reg_OS_IME;
-    reg_OS_IME = h;
+    reg_OS_IME = forceOff;
     irq = OS_DisableInterrupts();
     mask = OS_DisableIrqMask(0x3fffff);
     OS_SetIrqMask(0x40000);
@@ -53,48 +53,48 @@ void PM_GoSleepMode(u32 trigger, u32 logic, u32 keyPattern) {
             trigger &= ~0x10;
         }
     }
-    d = reg_GX_DISPCNT;
-    e = reg_GXS_DB_DISPCNT;
+    dispCnt = reg_GX_DISPCNT;
+    subDispCnt = reg_GXS_DB_DISPCNT;
     lcd = PM_GetLCDPower();
     PM_GetBackLight(&top, &bottom);
     SetBackLight(2, 0);
-    f = SYSTEM_WORK_PTR->mVblankCount;
-    while (f == ReadVblankCount()) {
+    vblankCount = SYSTEM_WORK_PTR->mVblankCount;
+    while (vblankCount == ReadVblankCount()) {
     }
-    f = SYSTEM_WORK_PTR->mVblankCount;
+    vblankCount = SYSTEM_WORK_PTR->mVblankCount;
     reg_GX_DISPCNT &= ~0x30000;
     reg_GXS_DB_DISPCNT &= ~0x10000;
-    while (f == ReadVblankCount()) {
+    while (vblankCount == ReadVblankCount()) {
     }
-    f = SYSTEM_WORK_PTR->mVblankCount;
-    while (f == ReadVblankCount()) {
+    vblankCount = SYSTEM_WORK_PTR->mVblankCount;
+    while (vblankCount == ReadVblankCount()) {
     }
-    g = (u16) (trigger | (top << 5) | (bottom << 6));
+    sleepParam = (u16) (trigger | (top << 5) | (bottom << 6));
     logic = logic | keyPattern;
-    while (PMi_SendSleepStart(g, logic) != 0) {
+    while (PMi_SendSleepStart(sleepParam, logic) != 0) {
     }
     OS_Halt();
     OS_SpinWait(0x332340);
     if (trigger & 8) {
         if (reg_OS_IF & 0x100000) {
-            h = 1;
+            forceOff = 1;
         }
     }
-    if (h == 0) {
+    if (forceOff == 0) {
         if (lcd == 1) {
             PMi_SetLCDPower(1, 1, 1, 0);
         } else {
             PMi_SetLED(1);
         }
-        reg_GX_DISPCNT = d;
-        reg_GXS_DB_DISPCNT = e;
+        reg_GX_DISPCNT = dispCnt;
+        reg_GXS_DB_DISPCNT = subDispCnt;
     }
     OS_DisableInterrupts();
     OS_SetIrqMask(mask);
     OS_RestoreInterrupts(irq);
     reg_OS_IME;
     reg_OS_IME = ime;
-    if (h != 0) {
+    if (forceOff != 0) {
         PM_ForceToPowerOff();
     }
     PMi_ExecuteList(PMi_PostSleepCallbackList);

@@ -1,43 +1,43 @@
 #include "code_020c6d00.h"
 
 void EnqueueTail(OSThread *a, OSMutex *b) {
-    OSMutex *t = a->mMutexQueue.mTail;
+    OSMutex *tail = a->mMutexQueue.mTail;
 
-    if (t == 0) {
+    if (tail == 0) {
         a->mMutexQueue.mHead = b;
     } else {
-        t->mPrev = b;
+        tail->mPrev = b;
     }
-    b->mNext = t;
+    b->mNext = tail;
     b->mPrev = 0;
     a->mMutexQueue.mTail = b;
 }
 
 void DequeueItem(OSThread *a, OSMutex *b) {
-    OSMutex *n = b->mPrev;
-    OSMutex *p = b->mNext;
+    OSMutex *prev = b->mPrev;
+    OSMutex *next = b->mNext;
 
-    if (n == 0) {
-        a->mMutexQueue.mTail = p;
+    if (prev == 0) {
+        a->mMutexQueue.mTail = next;
     } else {
-        n->mNext = p;
+        prev->mNext = next;
     }
-    if (p == 0) {
-        a->mMutexQueue.mHead = n;
+    if (next == 0) {
+        a->mMutexQueue.mHead = prev;
     } else {
-        p->mPrev = n;
+        next->mPrev = prev;
     }
 }
 
 OSMutex *PopThreadMutex(OSThread *a) {
-    OSMutex *h = a->mMutexQueue.mHead;
-    OSMutex *n = h->mPrev;
+    OSMutex *head = a->mMutexQueue.mHead;
+    OSMutex *prev = head->mPrev;
 
-    if (n == 0) {
+    if (prev == 0) {
         a->mMutexQueue.mTail = 0;
     } else {
-        n->mNext = 0;
+        prev->mNext = 0;
     }
-    a->mMutexQueue.mHead = n;
-    return h;
+    a->mMutexQueue.mHead = prev;
+    return head;
 }

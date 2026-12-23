@@ -3,13 +3,13 @@
 #include "code_020ceb20.h"
 
 u32 ReadRegister(u16 a, u16 *b) {
-    u32 c;
-    u32 d;
+    u32 result;
+    u32 sendResult;
 
-    d = PMi_ReadRegisterAsync(a, b, PMi_DummyCallback, &c);
-    if (d != 0) {
-        return d;
+    sendResult = PMi_ReadRegisterAsync(a, b, PMi_DummyCallback, &result);
+    if (sendResult != 0) {
+        return sendResult;
     }
     PMi_WaitBusy();
-    return c;
+    return result;
 }

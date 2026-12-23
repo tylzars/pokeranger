@@ -9,47 +9,47 @@ void IC_InvalidateAll(void);
 void InvalidateEntireDataCache(void);
 
 void StartDmaTransfer(u32 channelIndex, u8 *source, u32 destination, u32 control) {
-    u32 e;
+    u32 enabled;
 
-    e = OS_DisableInterrupts();
+    enabled = OS_DisableInterrupts();
     ((vu32 *) ((u8 *) &reg_MI_DMA0SAD + channelIndex * 12))[0] = (u32) source;
     ((vu32 *) ((u8 *) &reg_MI_DMA0SAD + channelIndex * 12))[1] = destination;
     ((vu32 *) ((u8 *) &reg_MI_DMA0SAD + channelIndex * 12))[2] = control;
-    OS_RestoreInterrupts(e);
+    OS_RestoreInterrupts(enabled);
 }
 
 void StartDmaTransferAndChannel0Dummy(u32 channelIndex, u32 source, u32 destination, u32 control) {
-    u32 e;
-    vu32 *f;
+    u32 enabled;
+    vu32 *channelRegs;
 
-    e = OS_DisableInterrupts();
-    f = (vu32 *) ((u8 *) &reg_MI_DMA0SAD + channelIndex * 12);
+    enabled = OS_DisableInterrupts();
+    channelRegs = (vu32 *) ((u8 *) &reg_MI_DMA0SAD + channelIndex * 12);
     ((vu32 *) ((u8 *) &reg_MI_DMA0SAD + channelIndex * 12))[0] = source;
-    f[1] = destination;
-    f[2] = control;
+    channelRegs[1] = destination;
+    channelRegs[2] = control;
     reg_MI_DMA0SAD;
     reg_MI_DMA0SAD;
     if (channelIndex == 0) {
-        f[0] = 0;
-        f[1] = 0;
-        f[2] = 0x81400001;
+        channelRegs[0] = 0;
+        channelRegs[1] = 0;
+        channelRegs[2] = 0x81400001;
     }
-    OS_RestoreInterrupts(e);
+    OS_RestoreInterrupts(enabled);
 }
 
 void StartDmaTransferAndChannel0DummyWithoutIrqDisable(u32 channelIndex, u32 source, u32 destination, u32 control) {
-    vu32 *f;
+    vu32 *channelRegs;
 
-    f = (vu32 *) ((u8 *) &reg_MI_DMA0SAD + channelIndex * 12);
+    channelRegs = (vu32 *) ((u8 *) &reg_MI_DMA0SAD + channelIndex * 12);
     ((vu32 *) ((u8 *) &reg_MI_DMA0SAD + channelIndex * 12))[0] = source;
-    f[1] = destination;
-    f[2] = control;
+    channelRegs[1] = destination;
+    channelRegs[2] = control;
     reg_MI_DMA0SAD;
     reg_MI_DMA0SAD;
     if (channelIndex == 0) {
-        f[0] = 0;
-        f[1] = 0;
-        f[2] = 0x81400001;
+        channelRegs[0] = 0;
+        channelRegs[1] = 0;
+        channelRegs[2] = 0x81400001;
     }
     reg_MI_DMA0SAD;
     reg_MI_DMA0SAD;
@@ -64,56 +64,56 @@ void WaitForResetThenReadCardAndBoot(void) {
 }
 
 void ReadHeaderAndTwoRegionsFromCard(void) {
-    u32 a;
-    u32 b;
-    u32 c;
-    u32 d;
-    u32 e;
-    u32 f;
-    u32 g;
-    u32 h;
+    u32 romBase;
+    u32 firstSrc;
+    u32 firstDst;
+    u32 firstSize;
+    u32 secondSrc;
+    u32 secondDst;
+    u32 secondSize;
+    u32 enabled;
     u32 i;
-    a = *((u32 *) 0x027ffc2c);
-    if (a >= 0x8000) {
-        ReadCardBlocksToBuffer(a, (u8 *) 0x027ffe00, 0x160);
+    romBase = *((u32 *) 0x027ffc2c);
+    if (romBase >= 0x8000) {
+        ReadCardBlocksToBuffer(romBase, (u8 *) 0x027ffe00, 0x160);
     }
-    b = *((u32 *) 0x027ffe20);
-    c = *((u32 *) 0x027ffe28);
-    d = *((u32 *) 0x027ffe2c);
-    e = *((u32 *) 0x027ffe30);
-    f = *((u32 *) 0x027ffe38);
-    g = *((u32 *) 0x027ffe3c);
-    h = OS_DisableInterrupts();
+    firstSrc = *((u32 *) 0x027ffe20);
+    firstDst = *((u32 *) 0x027ffe28);
+    firstSize = *((u32 *) 0x027ffe2c);
+    secondSrc = *((u32 *) 0x027ffe30);
+    secondDst = *((u32 *) 0x027ffe38);
+    secondSize = *((u32 *) 0x027ffe3c);
+    enabled = OS_DisableInterrupts();
     DC_StoreAll();
     InvalidateEntireDataCache();
-    OS_RestoreInterrupts(h);
+    OS_RestoreInterrupts(enabled);
     IC_InvalidateAll();
     DC_WaitWriteBufferEmpty();
-    b += a;
-    e += a;
-    if (b < 0x8000) {
-        i = 0x8000 - b;
-        c += i;
-        d -= i;
-        b = 0x8000;
+    firstSrc += romBase;
+    secondSrc += romBase;
+    if (firstSrc < 0x8000) {
+        i = 0x8000 - firstSrc;
+        firstDst += i;
+        firstSize -= i;
+        firstSrc = 0x8000;
     }
-    ReadCardBlocksToBuffer(b, (u8 *) c, d);
-    ReadCardBlocksToBuffer(e, (u8 *) f, g);
+    ReadCardBlocksToBuffer(firstSrc, (u8 *) firstDst, firstSize);
+    ReadCardBlocksToBuffer(secondSrc, (u8 *) secondDst, secondSize);
 }
 
 void ReadCardBlocksToBuffer(u32 a, u8 *b, s32 c) {
-    u32 d;
-    s32 e;
-    u32 f;
-    u32 g;
+    u32 cardControl;
+    s32 offset;
+    u32 cardStatus;
+    u32 word;
 
-    d = (*(u32 *) 0x027ffe60 & ~0x07000000) | 0xa1000000;
-    e = -(a & 0x1ff);
+    cardControl = (*(u32 *) 0x027ffe60 & ~0x07000000) | 0xa1000000;
+    offset = -(a & 0x1ff);
     while (reg_MI_MCCNT1 & 0x80000000) {
     }
     reg_MI_MCCNT0_B1 = 0x80;
-    a += e;
-    if (e >= c) {
+    a += offset;
+    if (offset >= c) {
         return;
     }
     do {
@@ -125,17 +125,17 @@ void ReadCardBlocksToBuffer(u32 a, u8 *b, s32 c) {
         reg_MI_MCCMD1_B1 = 0;
         reg_MI_MCCMD1_B2 = 0;
         reg_MI_MCCMD1_B3 = 0;
-        reg_MI_MCCNT1 = d;
+        reg_MI_MCCNT1 = cardControl;
         do {
-            f = reg_MI_MCCNT1;
-            if (f & 0x800000) {
-                g = reg_MI_MCD1;
-                if (e >= 0 && e < c) {
-                    *(u32 *) (b + e) = g;
+            cardStatus = reg_MI_MCCNT1;
+            if (cardStatus & 0x800000) {
+                word = reg_MI_MCD1;
+                if (offset >= 0 && offset < c) {
+                    *(u32 *) (b + offset) = word;
                 }
-                e += 4;
+                offset += 4;
             }
-        } while (f & 0x80000000);
+        } while (cardStatus & 0x80000000);
         a += 0x200;
-    } while (e < c);
+    } while (offset < c);
 }

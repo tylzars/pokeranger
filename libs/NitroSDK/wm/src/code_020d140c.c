@@ -3,24 +3,24 @@
 #include "code_020c6fb0.h"
 
 u16 GetLinkLevel(void) {
-    WMArm9Buf *a = GetSystemWork();
-    u16 b;
+    WMArm9Buf *work = GetSystemWork();
+    u16 state;
 
     if (WMi_CheckInitialized() != 0) {
         return 0;
     }
-    DC_InvalidateRange(a->mStatusArea, 2);
-    b = a->mStatusArea->mState;
-    switch (b) {
+    DC_InvalidateRange(work->mStatusArea, 2);
+    state = work->mStatusArea->mState;
+    switch (state) {
         case 9:
-            DC_InvalidateRange(&a->mStatusArea->mConnectedChildren, 2);
-            if (a->mStatusArea->mConnectedChildren == 0) {
+            DC_InvalidateRange(&work->mStatusArea->mConnectedChildren, 2);
+            if (work->mStatusArea->mConnectedChildren == 0) {
                 return 0;
             }
         case 10:
         case 11:
-            DC_InvalidateRange(&a->mStatusArea->mLinkLevel, 2);
-            return a->mStatusArea->mLinkLevel;
+            DC_InvalidateRange(&work->mStatusArea->mLinkLevel, 2);
+            return work->mStatusArea->mLinkLevel;
         default:
             return 0;
     }

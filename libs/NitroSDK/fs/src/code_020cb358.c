@@ -5,70 +5,70 @@
 #include "cpu_copy_fill_2.h"
 
 u32 SendArchiveCommand(FSFile *f, u32 b) {
-    FSArchive *a;
-    u32 c;
-    u32 e;
-    FSFile *t;
-    FSFile *p;
-    FSFile *n;
-    u32 r;
+    FSArchive *arc;
+    u32 commandBit;
+    u32 enabled;
+    FSFile *tail;
+    FSFile *prev;
+    FSFile *next;
+    u32 isSuspended;
 
-    a = f->mArc;
+    arc = f->mArc;
     f->mCommand = b;
     f->mError = 2;
-    c = 1 << b;
+    commandBit = 1 << b;
     f->mStat |= 1;
-    e = OS_DisableInterrupts();
-    if (a->mFlag & 0x80) {
+    enabled = OS_DisableInterrupts();
+    if (arc->mFlag & 0x80) {
         FSi_ReleaseCommand(f, 3);
-        OS_RestoreInterrupts(e);
+        OS_RestoreInterrupts(enabled);
         return 0;
     }
-    if (c & 0x1fc) {
+    if (commandBit & 0x1fc) {
         f->mStat |= 4;
     }
-    t = (FSFile *) &a->mList;
-    p = f->mLink.mPrev;
-    n = f->mLink.mNext;
-    if (p != 0) {
-        p->mLink.mNext = n;
+    tail = (FSFile *) &arc->mList;
+    prev = f->mLink.mPrev;
+    next = f->mLink.mNext;
+    if (prev != 0) {
+        prev->mLink.mNext = next;
     }
-    if (n != 0) {
-        n->mLink.mPrev = p;
+    if (next != 0) {
+        next->mLink.mPrev = prev;
     }
-    while (t->mLink.mNext != 0) {
-        t = t->mLink.mNext;
+    while (tail->mLink.mNext != 0) {
+        tail = tail->mLink.mNext;
     }
-    t->mLink.mNext = f;
-    f->mLink.mPrev = t;
+    tail->mLink.mNext = f;
+    f->mLink.mPrev = tail;
     f->mLink.mNext = 0;
-    r = 0;
-    if (a->mFlag & 8) {
-        r = 1;
+    isSuspended = 0;
+    if (arc->mFlag & 8) {
+        isSuspended = 1;
     }
-    if (r == 0 && (a->mFlag & 0x10) == 0) {
-        a->mFlag |= 0x10;
-        OS_RestoreInterrupts(e);
-        if (a->mProcFlag & 0x200) {
-            a->mProc(f, 9);
+    if (isSuspended == 0 && (arc->mFlag & 0x10) == 0) {
+        arc->mFlag |= 0x10;
+        OS_RestoreInterrupts(enabled);
+        if (arc->mProcFlag & 0x200) {
+            arc->mProc(f, 9);
         }
-        e = OS_DisableInterrupts();
+        enabled = OS_DisableInterrupts();
         f->mStat |= 0x40;
         if (((f->mStat & 4) ? 1 : 0) == 0) {
-            OS_RestoreInterrupts(e);
+            OS_RestoreInterrupts(enabled);
             FSi_ExecuteAsyncCommand(f);
             return 1;
         }
-        OS_RestoreInterrupts(e);
+        OS_RestoreInterrupts(enabled);
     } else {
         if (((f->mStat & 4) ? 1 : 0) == 0) {
-            OS_RestoreInterrupts(e);
+            OS_RestoreInterrupts(enabled);
             return 1;
         }
         do {
             SleepThread((u16 *) &f->mQueue);
         } while ((f->mStat & 0x40) == 0);
-        OS_RestoreInterrupts(e);
+        OS_RestoreInterrupts(enabled);
     }
     return FSi_ExecuteSyncCommand(f);
 }

@@ -6,35 +6,35 @@
 #include "code_020caef8.h"
 
 u32 FindPath(FSFile *a, const u8 *b, void *c, void *d) {
-    FileCommandData e;
-    FSArchive *g;
-    s32 h;
+    FileCommandData startDir;
+    FSArchive *arc;
+    s32 nameLen;
 
     if (b[0] == '/' || b[0] == '\\') {
-        e.h.mArc = gCurrentDirectory.h.mArc;
-        e.h.mOwnId = 0;
-        e.h.mPos = 0;
-        e.h.mIndex = 0;
+        startDir.h.mArc = gCurrentDirectory.h.mArc;
+        startDir.h.mOwnId = 0;
+        startDir.h.mPos = 0;
+        startDir.h.mIndex = 0;
         b++;
     } else {
-        e = gCurrentDirectory;
-        for (h = 0; h <= 3; h++) {
-            if (b[h] == 0 || b[h] == '/' || b[h] == '\\') {
+        startDir = gCurrentDirectory;
+        for (nameLen = 0; nameLen <= 3; nameLen++) {
+            if (b[nameLen] == 0 || b[nameLen] == '/' || b[nameLen] == '\\') {
                 break;
             }
-            if (b[h] == ':') {
-                g = FS_FindArchive(b, h);
-                if (g == 0) {
+            if (b[nameLen] == ':') {
+                arc = FS_FindArchive(b, nameLen);
+                if (arc == 0) {
                     return 0;
                 }
-                if (((g->mFlag & 2) ? 1 : 0) == 0) {
+                if (((arc->mFlag & 2) ? 1 : 0) == 0) {
                     return 0;
                 }
-                e.h.mArc = g;
-                e.h.mPos = 0;
-                e.h.mIndex = 0;
-                e.h.mOwnId = 0;
-                b += h + 1;
+                startDir.h.mArc = arc;
+                startDir.h.mPos = 0;
+                startDir.h.mIndex = 0;
+                startDir.h.mOwnId = 0;
+                b += nameLen + 1;
                 if (b[0] == '/' || b[0] == '\\') {
                     b++;
                 }
@@ -42,9 +42,9 @@ u32 FindPath(FSFile *a, const u8 *b, void *c, void *d) {
             }
         }
     }
-    a->mArc = e.h.mArc;
+    a->mArc = startDir.h.mArc;
     a->mPath = b;
-    a->mArg = e;
+    a->mArg = startDir;
     if (d != 0) {
         a->mFindDirectory = 1;
         a->mResult = d;
@@ -56,17 +56,17 @@ u32 FindPath(FSFile *a, const u8 *b, void *c, void *d) {
 }
 
 s32 ReadFileCore(FSFile *a, void *b, s32 c, u32 d) {
-    s32 g = c;
-    u32 e = a->mPosition;
-    u32 f = a->mProp.p.mUnk_08;
+    s32 requestedLen = c;
+    u32 startPos = a->mPosition;
+    u32 endPos = a->mProp.p.mUnk_08;
     a->mArg.w.mUnk_00 = (u32) b;
-    if (c > (s32) (f - e)) {
-        c = f - e;
+    if (c > (s32) (endPos - startPos)) {
+        c = endPos - startPos;
     }
     if (c < 0) {
         c = 0;
     }
-    a->mArg.w.mUnk_04 = g;
+    a->mArg.w.mUnk_04 = requestedLen;
     a->mArg.w.mUnk_08 = c;
     if (d == 0) {
         a->mStat |= 4;
@@ -74,7 +74,7 @@ s32 ReadFileCore(FSFile *a, void *b, s32 c, u32 d) {
     SendArchiveCommand(a, 0);
     if (d == 0) {
         if (FS_WaitAsync(a) != 0) {
-            c = a->mPosition - e;
+            c = a->mPosition - startPos;
         } else {
             c = -1;
         }
@@ -83,10 +83,10 @@ s32 ReadFileCore(FSFile *a, void *b, s32 c, u32 d) {
 }
 
 u32 ConvertPathToFileID(FSFileID *a, const u8 *b) {
-    u32 f[17];
+    u32 file[17];
 
-    InitFile((FSFile *) f);
-    return FindPath((FSFile *) f, b, a, 0) != 0;
+    InitFile((FSFile *) file);
+    return FindPath((FSFile *) file, b, a, 0) != 0;
 }
 
 u32 OpenFileDirect(FSFile *a, FSArchive *b, u32 c, u32 d, u32 e) {

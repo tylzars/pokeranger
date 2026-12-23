@@ -7,12 +7,12 @@ u32 GXi_DmaId = 3;
 u16 gVramLockId;
 
 void GX_DispOn(void) {
-    u16 a;
+    u16 dispMode;
     gDispOn = 1;
-    a = gSavedDispMode;
-    switch (a) {
+    dispMode = gSavedDispMode;
+    switch (dispMode) {
         default:
-            reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x30000 | a << 16;
+            reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x30000 | dispMode << 16;
             break;
 
         case 0:
@@ -22,16 +22,16 @@ void GX_DispOn(void) {
 }
 
 void GX_SetGraphicsMode(u32 dispMode, u32 bgMode, u32 bg0As) {
-    u16 f;
-    u32 r;
+    u16 dispOn;
+    u32 dispCnt;
 
-    f = gDispOn;
-    r = reg_GX_DISPCNT;
+    dispOn = gDispOn;
+    dispCnt = reg_GX_DISPCNT;
     gSavedDispMode = dispMode;
-    if (f == 0) {
+    if (dispOn == 0) {
         dispMode = 0;
     }
-    reg_GX_DISPCNT = (r & 0xfff0fff0) | (dispMode << 16) | bgMode | (bg0As << 3);
+    reg_GX_DISPCNT = (dispCnt & 0xfff0fff0) | (dispMode << 16) | bgMode | (bg0As << 3);
     if (gSavedDispMode == 0) {
         gDispOn = 0;
     }

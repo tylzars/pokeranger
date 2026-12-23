@@ -64,13 +64,13 @@ u32 TP_CalcCalibrateParam(TPCalibrateParam *calibrate, u16 rawX1, u16 rawY1, u16
 }
 
 void TP_GetCalibratedPoint(TPData *disp, TPData *raw) {
-    TouchCalibration *c;
+    TouchCalibration *calibration;
 
     if (gTouchPanelState.mCalibrationSet == 0) {
         *disp = *raw;
         return;
     }
-    c = &gTouchPanelState.mCalibration;
+    calibration = &gTouchPanelState.mCalibration;
     disp->mTouch = raw->mTouch;
     disp->mValidity = raw->mValidity;
     if (raw->mTouch == 0) {
@@ -78,13 +78,13 @@ void TP_GetCalibratedPoint(TPData *disp, TPData *raw) {
         disp->mY = 0;
         return;
     }
-    disp->mX = ((s64) ((u16) raw->mX << 2) - c->mX0) * c->mXDotSizeInverse >> 22;
+    disp->mX = ((s64) ((u16) raw->mX << 2) - calibration->mX0) * calibration->mXDotSizeInverse >> 22;
     if (disp->mX < 0) {
         disp->mX = 0;
     } else if (disp->mX > 255) {
         disp->mX = 255;
     }
-    disp->mY = ((s64) ((u16) raw->mY << 2) - c->mY0) * c->mYDotSizeInverse >> 22;
+    disp->mY = ((s64) ((u16) raw->mY << 2) - calibration->mY0) * calibration->mYDotSizeInverse >> 22;
     if (disp->mY < 0) {
         disp->mY = 0;
     } else if (disp->mY > 191) {

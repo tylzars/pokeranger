@@ -11,106 +11,106 @@ s32 CheckHeap(s32 a, s32 b) {
     s32 total = 0;
     s32 x = 0;
     s32 result = -1;
-    u32 s;
-    OSHeapInfo *h;
+    u32 enabled;
+    OSHeapInfo *heapInfo;
     Cell *k;
-    HeapDesc *e;
-    Cell *n;
-    Cell *m;
+    HeapDesc *heapDesc;
+    Cell *cell;
+    Cell *next;
     s32 size;
 
-    s = OS_DisableInterrupts();
-    h = gHeapInfos[a];
-    if (h->mHeapArray == 0) {
+    enabled = OS_DisableInterrupts();
+    heapInfo = gHeapInfos[a];
+    if (heapInfo->mHeapArray == 0) {
         goto done;
     }
     if (b < 0) {
         goto done;
     }
-    if (b >= h->mNumHeaps) {
+    if (b >= heapInfo->mNumHeaps) {
         goto done;
     }
-    e = &h->mHeapArray[b];
-    size = e->mSize;
+    heapDesc = &heapInfo->mHeapArray[b];
+    size = heapDesc->mSize;
     if (size < 0) {
         goto done;
     }
-    n = e->mAllocated;
-    if (n != 0 && n->prev != 0) {
+    cell = heapDesc->mAllocated;
+    if (cell != 0 && cell->prev != 0) {
         goto done;
     }
-    while (n != 0) {
-        if (h->mArenaStart > n) {
+    while (cell != 0) {
+        if (heapInfo->mArenaStart > cell) {
             goto done;
         }
-        if (n >= h->mArenaEnd) {
+        if (cell >= heapInfo->mArenaEnd) {
             goto done;
         }
-        if ((u32) n & 31) {
+        if ((u32) cell & 31) {
             goto done;
         }
-        m = n->next;
-        if (m != 0 && m->prev != n) {
+        next = cell->next;
+        if (next != 0 && next->prev != cell) {
             goto done;
         }
-        if ((u32) n->size < 0x40) {
+        if ((u32) cell->size < 0x40) {
             goto done;
         }
-        if (n->size & 31) {
+        if (cell->size & 31) {
             goto done;
         }
-        total += n->size;
+        total += cell->size;
         if (total <= 0) {
             goto done;
         }
         if (total > size) {
             goto done;
         }
-        n = m;
+        cell = next;
     }
-    n = GetFreeBlocks(e);
-    if (n != 0 && n->prev != 0) {
+    cell = GetFreeBlocks(heapDesc);
+    if (cell != 0 && cell->prev != 0) {
         goto done;
     }
-    if (n != 0) {
-        k = h->mArenaStart;
+    if (cell != 0) {
+        k = heapInfo->mArenaStart;
         do {
-            if (k > n) {
+            if (k > cell) {
                 goto done;
             }
-            if (n >= h->mArenaEnd) {
+            if (cell >= heapInfo->mArenaEnd) {
                 goto done;
             }
-            if ((u32) n & 31) {
+            if ((u32) cell & 31) {
                 goto done;
             }
-            if (n->next != 0 && n->next->prev != n) {
+            if (cell->next != 0 && cell->next->prev != cell) {
                 goto done;
             }
-            if ((u32) n->size < 0x40) {
+            if ((u32) cell->size < 0x40) {
                 goto done;
             }
-            if (n->size & 31) {
+            if (cell->size & 31) {
                 goto done;
             }
-            if (n->next != 0 && (u8 *) n + n->size >= (u8 *) n->next) {
+            if (cell->next != 0 && (u8 *) cell + cell->size >= (u8 *) cell->next) {
                 goto done;
             }
-            total += n->size;
-            x += n->size - 32;
+            total += cell->size;
+            x += cell->size - 32;
             if (total <= 0) {
                 goto done;
             }
             if (total > size) {
                 goto done;
             }
-            n = n->next;
-        } while (n != 0);
+            cell = cell->next;
+        } while (cell != 0);
     }
     if (total == size) {
         result = x;
     }
 done:
-    OS_RestoreInterrupts(s);
+    OS_RestoreInterrupts(enabled);
     return result;
 }

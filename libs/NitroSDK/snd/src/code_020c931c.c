@@ -260,25 +260,25 @@ void *SND_GetWaveDataAddress(SNDWaveArc *waveArc, u32 index) {
 }
 
 u16 SND_CalcChannelVolume(s32 dB) {
-    u32 b;
-    u32 h;
+    u32 volume;
+    u32 shift;
 
     if (dB < -723) {
         dB = -723;
     } else if (dB > 0) {
         dB = 0;
     }
-    b = VolumeTable[dB + 723];
+    volume = VolumeTable[dB + 723];
     if (dB < -240) {
-        h = 3;
+        shift = 3;
     } else if (dB < -120) {
-        h = 2;
+        shift = 2;
     } else if (dB < -60) {
-        h = 1;
+        shift = 1;
     } else {
-        h = 0;
+        shift = 0;
     }
-    return b | (h << 8);
+    return volume | (shift << 8);
 }
 
 u32 SND_GetPlayerStatus(void) {
@@ -360,7 +360,7 @@ void SNDi_CallAlarmHandler(int alarmNo) {
 }
 
 void SND_CommandInit(void) {
-    SNDCommand *c;
+    SNDCommand *command;
     s32 i;
 
     InitPXI();
@@ -379,57 +379,57 @@ void SND_CommandInit(void) {
     sFinishedTag = 0;
     SNDi_SharedWork = &sSharedWork;
     SNDi_InitSharedWork(&sSharedWork);
-    c = SND_AllocCommand(1);
-    if (c == 0) {
+    command = SND_AllocCommand(1);
+    if (command == 0) {
         return;
     }
-    c->mId = 29;
-    c->mArg[0] = (u32) SNDi_SharedWork;
-    SND_PushCommand(c);
+    command->mId = 29;
+    command->mArg[0] = (u32) SNDi_SharedWork;
+    SND_PushCommand(command);
     SND_FlushCommand(1);
 }
 
 SNDCommand *SND_RecvCommandReply(u32 flags) {
-    u32 s = OS_DisableInterrupts();
-    SNDCommand *n;
-    SNDCommand *l;
+    u32 enabled = OS_DisableInterrupts();
+    SNDCommand *head;
+    SNDCommand *tail;
     s32 i;
     if (flags & 1) {
         if (sFinishedTag == SNDi_GetFinishedCommandTag()) {
             do {
-                OS_RestoreInterrupts(s);
+                OS_RestoreInterrupts(enabled);
                 OS_SpinWait(100);
-                s = OS_DisableInterrupts();
+                enabled = OS_DisableInterrupts();
             } while (sFinishedTag == SNDi_GetFinishedCommandTag());
         }
     } else {
         if (sFinishedTag == SNDi_GetFinishedCommandTag()) {
-            OS_RestoreInterrupts(s);
+            OS_RestoreInterrupts(enabled);
             return 0;
         }
     }
     i = sWaitingCommandListQueue;
-    n = sWaitingCommandListQueueRead[i];
+    head = sWaitingCommandListQueueRead[i];
     sWaitingCommandListQueue = i + 1;
     if (i + 1 > 8) {
         sWaitingCommandListQueue = 0;
     }
-    l = n;
-    if (n->mNext != 0) {
+    tail = head;
+    if (head->mNext != 0) {
         do {
-            l = l->mNext;
-        } while (l->mNext != 0);
+            tail = tail->mNext;
+        } while (tail->mNext != 0);
     }
     if (sFreeListEnd != 0) {
-        sFreeListEnd->mNext = n;
+        sFreeListEnd->mNext = head;
     } else {
-        sFreeList = n;
+        sFreeList = head;
     }
-    sFreeListEnd = l;
+    sFreeListEnd = tail;
     sWaitingCommandListCount = sWaitingCommandListCount - 1;
     sFinishedTag = sFinishedTag + 1;
-    OS_RestoreInterrupts(s);
-    return n;
+    OS_RestoreInterrupts(enabled);
+    return head;
 }
 
 // Returns a record from the free list. When there is none and flags bit 0 is set, it flushes or collects replies until
@@ -466,7 +466,7 @@ SNDCommand *SND_AllocCommand(u32 flags) {
 }
 
 void SND_PushCommand(SNDCommand *command) {
-    u32 s = OS_DisableInterrupts();
+    u32 enabled = OS_DisableInterrupts();
 
     if (sReserveListEnd == 0) {
         sReserveListEnd = command;
@@ -476,18 +476,18 @@ void SND_PushCommand(SNDCommand *command) {
         sReserveListEnd = command;
     }
     command->mNext = 0;
-    OS_RestoreInterrupts(s);
+    OS_RestoreInterrupts(enabled);
 }
 
 u32 SND_FlushCommand(u32 flags) {
-    u32 s = OS_DisableInterrupts();
+    u32 enabled = OS_DisableInterrupts();
     if (sReserveList == 0) {
-        OS_RestoreInterrupts(s);
+        OS_RestoreInterrupts(enabled);
         return 1;
     }
     if (sWaitingCommandListCount >= 8) {
         if (!(flags & 1)) {
-            OS_RestoreInterrupts(s);
+            OS_RestoreInterrupts(enabled);
             return 0;
         }
         do {
@@ -497,14 +497,14 @@ u32 SND_FlushCommand(u32 flags) {
     DC_FlushRange(sCommandArray, 0x1800);
     if (PXI_SendWordByFifo(7, (u32) sReserveList, 0) < 0) {
         if (!(flags & 1)) {
-            OS_RestoreInterrupts(s);
+            OS_RestoreInterrupts(enabled);
             return 0;
         }
         if (PXI_SendWordByFifo(7, (u32) sReserveList, 0) < 0) {
             do {
-                OS_RestoreInterrupts(s);
+                OS_RestoreInterrupts(enabled);
                 OS_SpinWait(100);
-                s = OS_DisableInterrupts();
+                enabled = OS_DisableInterrupts();
             } while (PXI_SendWordByFifo(7, (u32) sReserveList, 0) < 0);
         }
     }
@@ -520,7 +520,7 @@ u32 SND_FlushCommand(u32 flags) {
     sReserveListEnd = 0;
     sWaitingCommandListCount++;
     sCurrentTag++;
-    OS_RestoreInterrupts(s);
+    OS_RestoreInterrupts(enabled);
     return 1;
 }
 
@@ -544,32 +544,32 @@ void SND_WaitForCommandProc(u32 tag) {
 }
 
 s32 SND_GetCurrentCommandTag(void) {
-    u32 r;
-    u32 s = OS_DisableInterrupts();
+    u32 tag;
+    u32 enabled = OS_DisableInterrupts();
 
     if (sReserveList == 0) {
-        r = sFinishedTag;
+        tag = sFinishedTag;
     } else {
-        r = sCurrentTag;
+        tag = sCurrentTag;
     }
-    OS_RestoreInterrupts(s);
-    return r;
+    OS_RestoreInterrupts(enabled);
+    return tag;
 }
 
 u32 SND_IsFinishedCommandTag(u32 tag) {
-    u32 r;
-    u32 s = OS_DisableInterrupts();
-    u32 t = sFinishedTag;
+    u32 isFinished;
+    u32 enabled = OS_DisableInterrupts();
+    u32 finishedTag = sFinishedTag;
 
-    if (tag > t) {
-        if ((tag - t) < 0x80000000) {
-            r = 0;
+    if (tag > finishedTag) {
+        if ((tag - finishedTag) < 0x80000000) {
+            isFinished = 0;
         } else {
-            r = 1;
+            isFinished = 1;
         }
     } else {
-        r = (t - tag) < 0x80000000;
+        isFinished = (finishedTag - tag) < 0x80000000;
     }
-    OS_RestoreInterrupts(s);
-    return r;
+    OS_RestoreInterrupts(enabled);
+    return isFinished;
 }

@@ -11,36 +11,36 @@ static const s16 FX_AtanIdxTable_[130] = {
     7589, 7635, 7679, 7724, 7768, 7812, 7856, 7899, 7942, 7984, 8026, 8068, 8110, 8151, 8192, 0};
 
 u16 FX_Atan2Idx(s32 y, s32 x) {
-    s32 c;
-    s32 d;
-    s32 e;
-    s32 f;
+    s32 numer;
+    s32 baseAngle;
+    s32 addsAtan;
+    s32 negY;
 
     if (y > 0) {
         if (x > 0) {
             if (x > y) {
-                c = y;
-                d = 0;
-                e = 1;
+                numer = y;
+                baseAngle = 0;
+                addsAtan = 1;
             } else if (x < y) {
-                c = x;
+                numer = x;
                 x = y;
-                d = 0x4000;
-                e = 0;
+                baseAngle = 0x4000;
+                addsAtan = 0;
             } else {
                 return 0x2000;
             }
         } else if (x < 0) {
             x = -x;
             if (x < y) {
-                c = x;
+                numer = x;
                 x = y;
-                d = 0x4000;
-                e = 1;
+                baseAngle = 0x4000;
+                addsAtan = 1;
             } else if (x > y) {
-                c = y;
-                d = 0x8000;
-                e = 0;
+                numer = y;
+                baseAngle = 0x8000;
+                addsAtan = 0;
             } else {
                 return 0x6000;
             }
@@ -48,31 +48,31 @@ u16 FX_Atan2Idx(s32 y, s32 x) {
             return 0x4000;
         }
     } else if (y < 0) {
-        f = -y;
+        negY = -y;
         if (x < 0) {
             x = -x;
-            if (x > f) {
-                d = -0x8000;
-                c = f;
-                e = 1;
-            } else if (x < f) {
-                c = x;
-                x = f;
-                d = -0x4000;
-                e = 0;
+            if (x > negY) {
+                baseAngle = -0x8000;
+                numer = negY;
+                addsAtan = 1;
+            } else if (x < negY) {
+                numer = x;
+                x = negY;
+                baseAngle = -0x4000;
+                addsAtan = 0;
             } else {
                 return 0xa000;
             }
         } else if (x > 0) {
-            if (x < f) {
-                c = x;
-                x = f;
-                d = -0x4000;
-                e = 1;
-            } else if (x > f) {
-                d = 0;
-                c = f;
-                e = 0;
+            if (x < negY) {
+                numer = x;
+                x = negY;
+                baseAngle = -0x4000;
+                addsAtan = 1;
+            } else if (x > negY) {
+                baseAngle = 0;
+                numer = negY;
+                addsAtan = 0;
             } else {
                 return 0xe000;
             }
@@ -88,8 +88,8 @@ u16 FX_Atan2Idx(s32 y, s32 x) {
     if (x == 0) {
         return 0;
     }
-    if (e != 0) {
-        return d + FX_AtanIdxTable_[DivideFixed(c, x) >> 5];
+    if (addsAtan != 0) {
+        return baseAngle + FX_AtanIdxTable_[DivideFixed(numer, x) >> 5];
     }
-    return d - FX_AtanIdxTable_[DivideFixed(c, x) >> 5];
+    return baseAngle - FX_AtanIdxTable_[DivideFixed(numer, x) >> 5];
 }

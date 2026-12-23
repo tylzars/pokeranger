@@ -8,7 +8,7 @@ extern "C" {
 
 void DoubleToDigits(DecimalDigits *out, double x);
 void DigitsPowerOfTwo(DecimalDigits *out, s32 e);
-void DigitsFromString(DecimalDigits *out, const char *s, s16 e);
+void DigitsFromString(DecimalDigits *out, const char *source, s16 e);
 void DigitsMultiply(DecimalDigits *out, DecimalDigits *a, DecimalDigits *b);
 void DigitsFromU64(DecimalDigits *out, u64 v);
 void DigitsRoundTo(DecimalDigits *out, s32 n);

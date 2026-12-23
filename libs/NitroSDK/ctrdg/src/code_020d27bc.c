@@ -3,14 +3,14 @@
 #include "code_020c80ec.h"
 
 void PulledOutCallback(u32 a, u32 b) {
-    s32 r;
+    s32 shouldTerminate;
 
     if ((b & 0x3f) == 17) {
-        r = 0;
+        shouldTerminate = 0;
         if (gCartridgePulledOutCallback != 0) {
-            r = gCartridgePulledOutCallback();
+            shouldTerminate = gCartridgePulledOutCallback();
         }
-        if (r != 0) {
+        if (shouldTerminate != 0) {
             CTRDG_TerminateForPulledOut();
         }
     } else {

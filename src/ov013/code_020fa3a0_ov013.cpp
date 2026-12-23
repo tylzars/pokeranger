@@ -789,29 +789,29 @@ CommuMachineCtrl::CommuMachine::~CommuMachine() {
 
 void CommuMachineCtrl::CommuMachine::Update() {
     if (mMoving != 0) {
-        Vec3 v = *GetPosition();
-        if (v.y != mEndY) {
+        Vec3 position = *GetPosition();
+        if (position.y != mEndY) {
             if (mYPerFrame != 0xc0) {
                 mYPerFrame += 16;
                 if (mYPerFrame > 0xc0) {
                     mYPerFrame = 0xc0;
                 }
             }
-            if (v.y > mEndY) {
-                v.y -= mYPerFrame;
-                if (v.y <= mEndY) {
-                    v.y = mEndY;
+            if (position.y > mEndY) {
+                position.y -= mYPerFrame;
+                if (position.y <= mEndY) {
+                    position.y = mEndY;
                     mMoving = 0;
                 }
-            } else if (v.y < mEndY) {
-                v.y += mYPerFrame;
-                if (v.y >= mEndY) {
-                    v.y = mEndY;
+            } else if (position.y < mEndY) {
+                position.y += mYPerFrame;
+                if (position.y >= mEndY) {
+                    position.y = mEndY;
                     mMoving = 0;
                 }
             }
         }
-        SetBillboardPosition(*this, v);
+        SetBillboardPosition(*this, position);
     }
     AdvanceBillboardAnim(this);
 }
@@ -919,23 +919,23 @@ void CommuEggCtrl::CommuEgg::Update() {
     ExecScript();
     AdvanceBillboardAnim(this);
     if (mMoving != 0) {
-        Vec3 v = *GetPosition();
-        if (v.y != mEndY) {
-            if (v.y > mEndY) {
-                v.y -= mYPerFrame;
-                if (v.y <= mEndY) {
-                    v.y = mEndY;
+        Vec3 position = *GetPosition();
+        if (position.y != mEndY) {
+            if (position.y > mEndY) {
+                position.y -= mYPerFrame;
+                if (position.y <= mEndY) {
+                    position.y = mEndY;
                     mMoving = 0;
                 }
-            } else if (v.y < mEndY) {
-                v.y += mYPerFrame;
-                if (v.y >= mEndY) {
-                    v.y = mEndY;
+            } else if (position.y < mEndY) {
+                position.y += mYPerFrame;
+                if (position.y >= mEndY) {
+                    position.y = mEndY;
                     mMoving = 0;
                 }
             }
         }
-        SetBillboardPosition(*this, v);
+        SetBillboardPosition(*this, position);
     }
     if (mScaleTimer != 0) {
         s32 scaleStepY = (mEndScaleY - mScaleY) / mScaleTimer;
@@ -1593,7 +1593,7 @@ CommuSetString::CommuCursor::~CommuCursor() {}
 
 void CommuSetString::CommuCursor::Update(s32 scrollY) {
     s16 y;
-    Vec3 v;
+    Vec3 position;
     if (mTimer > 0) {
         mTimer = mTimer - 1;
         if (mTimer == 0) {
@@ -1606,8 +1606,8 @@ void CommuSetString::CommuCursor::Update(s32 scrollY) {
     } else if (y < 0) {
         y += 0x200;
     }
-    SetVec(&v, (mX - 128) << 5, (y - 96) << 5, mZ);
-    SetBillboardPosition(*this, v);
+    SetVec(&position, (mX - 128) << 5, (y - 96) << 5, mZ);
+    SetBillboardPosition(*this, position);
 }
 
 void CommuSetString::CommuCursor::DrawWithAlpha() {

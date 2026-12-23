@@ -13,27 +13,27 @@
 #pragma thumb off
 
 s32 FormatPutFwrite(void *a, u8 *b, s32 c) {
-    s32 r = (s32) a;
+    s32 result = (s32) a;
     if (c != (u32) fwrite(b, 1, c, a)) {
-        r = 0;
+        result = 0;
     }
-    return r;
+    return result;
 }
 
 s32 FormatPutBuffer(void *a, u8 *b, s32 c) {
-    FormatPutTarget *s = a;
-    u32 p = s->mWrittenCount;
-    u32 n = c;
-    if (p + n > s->mSize) {
-        n = s->mSize - p;
+    FormatPutTarget *putTarget = a;
+    u32 writtenCount = putTarget->mWrittenCount;
+    u32 copyCount = c;
+    if (writtenCount + copyCount > putTarget->mSize) {
+        copyCount = putTarget->mSize - writtenCount;
     }
-    memcpy(s->mBuffer + p, b, n);
-    s->mWrittenCount = s->mWrittenCount + n;
+    memcpy(putTarget->mBuffer + writtenCount, b, copyCount);
+    putTarget->mWrittenCount = putTarget->mWrittenCount + copyCount;
     return 1;
 }
 
 int printf(u8 *a, ...) {
-    int r;
+    int result;
     if (fwide(&gStdioFiles[1], -1) >= 0) {
         return -1;
     }
@@ -47,27 +47,27 @@ int printf(u8 *a, ...) {
         gLockOwnerThreadIds[3] = gThreadSystem.mUnk_04B->mId;
         gLockHoldCounts[3] = 1;
     }
-    r = FormatToWriter(FormatPutFwrite, &gStdioFiles[1], a, (u8 *) (((int) &a & ~3) + 4));
+    result = FormatToWriter(FormatPutFwrite, &gStdioFiles[1], a, (u8 *) (((int) &a & ~3) + 4));
     gLockHoldCounts[3] = gLockHoldCounts[3] - 1;
     if (gLockHoldCounts[3] == 0) {
         UnlockMutex(&gLockMutexes[3].mMutex);
     }
-    return r;
+    return result;
 }
 
 int vsnprintf(char *a, u32 b, const char *c, u8 *d) {
-    FormatPutTarget s;
-    int r;
-    s.mBuffer = a;
-    s.mSize = b;
-    s.mWrittenCount = 0;
-    r = FormatToWriter(FormatPutBuffer, &s, (u8 *) c, d);
+    FormatPutTarget target;
+    int length;
+    target.mBuffer = a;
+    target.mSize = b;
+    target.mWrittenCount = 0;
+    length = FormatToWriter(FormatPutBuffer, &target, (u8 *) c, d);
     if (a != 0) {
-        if ((u32) r < b) {
-            a[r] = 0;
+        if ((u32) length < b) {
+            a[length] = 0;
         } else if (b != 0) {
             (a + b)[-1] = 0;
         }
     }
-    return r;
+    return length;
 }

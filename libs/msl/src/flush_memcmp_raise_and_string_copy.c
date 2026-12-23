@@ -1,11 +1,11 @@
 #include "flush_memcmp_raise_and_string_copy.h"
 
 s32 strlen(const u8 *string) {
-    s32 n;
+    s32 length;
 
-    n = -1;
+    length = -1;
     do {
-        n++;
+        length++;
     } while (*string++ != 0);
-    return n;
+    return length;
 }

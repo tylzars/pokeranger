@@ -4,20 +4,20 @@
 #include "arm_fifo_messaging.h"
 
 void TP_SetCalibrateParam(TPCalibrateParam *param) {
-    OSIntrMode b;
-    s32 c;
-    s32 d;
+    OSIntrMode enabled;
+    s32 xDotSize;
+    s32 yDotSize;
 
     if (param == 0) {
         gTouchPanelState.mCalibrationSet = 0;
         return;
     }
-    b = OS_DisableInterrupts();
-    c = param->mXDotSize;
-    if (c != 0) {
+    enabled = OS_DisableInterrupts();
+    xDotSize = param->mXDotSize;
+    if (xDotSize != 0) {
         reg_CP_DIVCNT = 0;
         reg_CP_DIV_NUMER_L = 0x10000000;
-        reg_CP_DIV_DENOM = (u32) c;
+        reg_CP_DIV_DENOM = (u32) xDotSize;
         gTouchPanelState.mCalibration.mX0 = param->mX0;
         gTouchPanelState.mCalibration.mXDotSize = param->mXDotSize;
         while (reg_CP_DIVCNT & REG_CP_DIVCNT_BUSY_MASK) {
@@ -28,11 +28,11 @@ void TP_SetCalibrateParam(TPCalibrateParam *param) {
         gTouchPanelState.mCalibration.mXDotSize = 0;
         gTouchPanelState.mCalibration.mXDotSizeInverse = 0;
     }
-    d = param->mYDotSize;
-    if (d != 0) {
+    yDotSize = param->mYDotSize;
+    if (yDotSize != 0) {
         reg_CP_DIVCNT = 0;
         reg_CP_DIV_NUMER_L = 0x10000000;
-        reg_CP_DIV_DENOM = (u32) d;
+        reg_CP_DIV_DENOM = (u32) yDotSize;
         gTouchPanelState.mCalibration.mY0 = param->mY0;
         gTouchPanelState.mCalibration.mYDotSize = param->mYDotSize;
         while (reg_CP_DIVCNT & REG_CP_DIVCNT_BUSY_MASK) {
@@ -43,34 +43,34 @@ void TP_SetCalibrateParam(TPCalibrateParam *param) {
         gTouchPanelState.mCalibration.mYDotSize = 0;
         gTouchPanelState.mCalibration.mYDotSizeInverse = 0;
     }
-    OS_RestoreInterrupts(b);
+    OS_RestoreInterrupts(enabled);
     gTouchPanelState.mCalibrationSet = 1;
 }
 
 void TP_RequestAutoSamplingStartAsync(u32 vcount, u16 frequence, TPData *samplingBufs, u32 bufSize) {
-    OSIntrMode e;
-    u32 f;
-    u32 g;
+    OSIntrMode enabled;
+    u32 isSent;
+    u32 index;
 
     gTouchPanelState.mSamplingBuffer = samplingBufs;
     gTouchPanelState.mSampleIndex = 0;
     gTouchPanelState.mFrequence = frequence;
     gTouchPanelState.mBufferSize = bufSize;
-    for (g = 0; g < bufSize; g++) {
-        gTouchPanelState.mSamplingBuffer[g].mTouch = 0;
+    for (index = 0; index < bufSize; index++) {
+        gTouchPanelState.mSamplingBuffer[index].mTouch = 0;
     }
-    e = OS_DisableInterrupts();
+    enabled = OS_DisableInterrupts();
     if (PXI_SendWordByFifo(6, (frequence & 0xff) | 0x02000100, 0) < 0) {
-        f = 0;
+        isSent = 0;
     } else {
         if (PXI_SendWordByFifo(6, vcount | 0x01010000, 0) < 0) {
-            f = 0;
+            isSent = 0;
         } else {
-            f = 1;
+            isSent = 1;
         }
     }
-    if ((u8) f == 0) {
-        OS_RestoreInterrupts(e);
+    if ((u8) isSent == 0) {
+        OS_RestoreInterrupts(enabled);
         gTouchPanelState.mErrorFlags |= 2;
         if (gTouchPanelState.mCallback != 0) {
             gTouchPanelState.mCallback(1, 4, 0);
@@ -78,6 +78,6 @@ void TP_RequestAutoSamplingStartAsync(u32 vcount, u16 frequence, TPData *samplin
     } else {
         gTouchPanelState.mBusyFlags |= 2;
         gTouchPanelState.mErrorFlags &= ~2;
-        OS_RestoreInterrupts(e);
+        OS_RestoreInterrupts(enabled);
     }
 }

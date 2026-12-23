@@ -11,15 +11,15 @@ s32 FX_Sqrt(s32 value) {
 }
 
 s32 ComputeInverseSqrt(s32 a) {
-    s64 b;
+    s64 inverse;
 
     if (a > 0) {
         FX_InvAsync(a);
         FX_SqrtAsync(a);
-        b = FX_GetDivResultFx64c();
+        inverse = FX_GetDivResultFx64c();
         while (reg_CP_SQRTCNT & REG_CP_SQRTCNT_BUSY_MASK) {
         }
-        return (s64) (b * (u64) reg_CP_SQRT_RESULT + 0x20000000000LL) >> 42;
+        return (s64) (inverse * (u64) reg_CP_SQRT_RESULT + 0x20000000000LL) >> 42;
     }
     return 0;
 }

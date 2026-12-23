@@ -7,7 +7,7 @@ static void (*gHash2BlockFunc)(DGTHash2Context *ctx, const void *block, u32 size
 
 void DGT_Hash2SetSource(DGTHash2Context *ctx, const u8 *input, u32 length) {
     u8 *buf;
-    u32 n;
+    u32 chunkLen;
     u32 total;
     u32 prev;
 
@@ -24,10 +24,10 @@ void DGT_Hash2SetSource(DGTHash2Context *ctx, const u8 *input, u32 length) {
     ctx->mBitCountLow = total;
     if (ctx->mBufferLen != 0) {
         if (ctx->mBufferLen + length >= 0x40) {
-            n = 0x40 - ctx->mBufferLen;
-            MI_CpuCopy8(input, buf + ctx->mBufferLen, n);
-            length -= n;
-            input += n;
+            chunkLen = 0x40 - ctx->mBufferLen;
+            MI_CpuCopy8(input, buf + ctx->mBufferLen, chunkLen);
+            length -= chunkLen;
+            input += chunkLen;
             gHash2BlockFunc(ctx, buf, 0x40);
             ctx->mBufferLen = 0;
         } else {
@@ -37,18 +37,18 @@ void DGT_Hash2SetSource(DGTHash2Context *ctx, const u8 *input, u32 length) {
         }
     }
     if (length >= 0x40) {
-        n = length & ~0x3f;
-        length -= n;
+        chunkLen = length & ~0x3f;
+        length -= chunkLen;
         if (((u32) input & 3) == 0) {
-            gHash2BlockFunc(ctx, input, n);
-            input += n;
+            gHash2BlockFunc(ctx, input, chunkLen);
+            input += chunkLen;
         } else {
             do {
                 MI_CpuCopy8(input, buf, 0x40);
                 input += 0x40;
                 gHash2BlockFunc(ctx, buf, 0x40);
-                n -= 0x40;
-            } while ((s32) n > 0);
+                chunkLen -= 0x40;
+            } while ((s32) chunkLen > 0);
         }
     }
     ctx->mBufferLen = length;
@@ -58,18 +58,18 @@ void DGT_Hash2SetSource(DGTHash2Context *ctx, const u8 *input, u32 length) {
 }
 
 void Hash2GetDigest(DGTHash2Context *ctx, u8 *digest, ...) {
-    u32 *w;
+    u32 *words;
     u8 *buf;
     u32 len;
     s32 i;
-    u32 v;
+    u32 value;
     volatile u32 zero;
 
     len = ctx->mBufferLen;
-    w = (u32 *) ctx->mMessageBlock;
+    words = (u32 *) ctx->mMessageBlock;
     i = (s32) len >> 2;
     if ((len & 3) == 0) {
-        w[i] = 0;
+        words[i] = 0;
     }
     buf = ctx->mMessageBlock;
     buf[len] = 0x80;
@@ -81,50 +81,50 @@ void Hash2GetDigest(DGTHash2Context *ctx, u8 *digest, ...) {
     i++;
     if (ctx->mBufferLen >= 0x38) {
         for (; i < 16; i++) {
-            w[i] = 0;
+            words[i] = 0;
         }
-        gHash2BlockFunc(ctx, w, 0x40);
+        gHash2BlockFunc(ctx, words, 0x40);
         i = 0;
     }
     for (; i < 14; i++) {
-        w[i] = 0;
+        words[i] = 0;
     }
-    v = ctx->mBitCountLow;
-    buf[0x3f] = v;
-    buf[0x3e] = v >> 8;
-    buf[0x3d] = v >> 16;
-    buf[0x3c] = v >> 24;
-    v = ctx->mBitCountHigh;
-    buf[0x3b] = v;
-    buf[0x3a] = v >> 8;
-    buf[0x39] = v >> 16;
-    buf[0x38] = v >> 24;
-    gHash2BlockFunc(ctx, w, 0x40);
-    v = ctx->mWords[0];
-    digest[0] = v >> 24;
-    digest[1] = v >> 16;
-    digest[2] = v >> 8;
-    digest[3] = v;
-    v = ctx->mWords[1];
-    digest[4] = v >> 24;
-    digest[5] = v >> 16;
-    digest[6] = v >> 8;
-    digest[7] = v;
-    v = ctx->mWords[2];
-    digest[8] = v >> 24;
-    digest[9] = v >> 16;
-    digest[10] = v >> 8;
-    digest[11] = v;
-    v = ctx->mWords[3];
-    digest[12] = v >> 24;
-    digest[13] = v >> 16;
-    digest[14] = v >> 8;
-    digest[15] = v;
-    v = ctx->mWords[4];
-    digest[16] = v >> 24;
-    digest[17] = v >> 16;
-    digest[18] = v >> 8;
-    digest[19] = v;
+    value = ctx->mBitCountLow;
+    buf[0x3f] = value;
+    buf[0x3e] = value >> 8;
+    buf[0x3d] = value >> 16;
+    buf[0x3c] = value >> 24;
+    value = ctx->mBitCountHigh;
+    buf[0x3b] = value;
+    buf[0x3a] = value >> 8;
+    buf[0x39] = value >> 16;
+    buf[0x38] = value >> 24;
+    gHash2BlockFunc(ctx, words, 0x40);
+    value = ctx->mWords[0];
+    digest[0] = value >> 24;
+    digest[1] = value >> 16;
+    digest[2] = value >> 8;
+    digest[3] = value;
+    value = ctx->mWords[1];
+    digest[4] = value >> 24;
+    digest[5] = value >> 16;
+    digest[6] = value >> 8;
+    digest[7] = value;
+    value = ctx->mWords[2];
+    digest[8] = value >> 24;
+    digest[9] = value >> 16;
+    digest[10] = value >> 8;
+    digest[11] = value;
+    value = ctx->mWords[3];
+    digest[12] = value >> 24;
+    digest[13] = value >> 16;
+    digest[14] = value >> 8;
+    digest[15] = value;
+    value = ctx->mWords[4];
+    digest[16] = value >> 24;
+    digest[17] = value >> 16;
+    digest[18] = value >> 8;
+    digest[19] = value;
     ctx->mBufferLen = 0;
     zero = 0;
     FillWords(zero, &ctx, 4);

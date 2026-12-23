@@ -2,15 +2,15 @@
 #include "code_020ce790.h"
 
 u32 GetAmplifier(u32 *a) {
-    u16 b;
-    u32 c;
+    u16 value;
+    u32 result;
 
-    c = ReadRegister(2, &b);
-    if (c != 0) {
-        return c;
+    result = ReadRegister(2, &value);
+    if (result != 0) {
+        return result;
     }
     if (a != 0) {
-        *a = b;
+        *a = value;
     }
-    return c;
+    return result;
 }

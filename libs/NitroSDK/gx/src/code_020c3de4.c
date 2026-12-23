@@ -4,10 +4,10 @@
 #include "fixed_vector_math_4.h"
 
 void LoadOrWriteMatrix44(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, MtxFx44 *h) {
-    vu32 *o;
-    s64 n;
-    s64 m;
-    s32 l;
+    vu32 *loadReg;
+    s64 twiceNearFar;
+    s64 inverseDepth;
+    s32 translateZ;
     s32 k;
     s32 j;
     s32 i;
@@ -19,7 +19,7 @@ void LoadOrWriteMatrix44(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, MtxFx4
     reg_CP_DIV_DENOM = (u32) c;
     if (g != 0) {
         reg_G3_MTX_MODE = 0;
-        o = &reg_G3_MTX_LOAD_4x4;
+        loadReg = &reg_G3_MTX_LOAD_4x4;
     }
     if (h != 0) {
         h->mRows[0].y = 0;
@@ -39,39 +39,39 @@ void LoadOrWriteMatrix44(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, MtxFx4
     reg_CP_DIV_NUMER = 0x100000000000ULL;
     reg_CP_DIV_DENOM = (u32) (d - e);
     if (g != 0) {
-        *o = j;
-        *o = 0;
-        *o = 0;
-        *o = 0;
-        *o = 0;
-        *o = i;
-        *o = 0;
-        *o = 0;
-        *o = 0;
-        *o = 0;
+        *loadReg = j;
+        *loadReg = 0;
+        *loadReg = 0;
+        *loadReg = 0;
+        *loadReg = 0;
+        *loadReg = i;
+        *loadReg = 0;
+        *loadReg = 0;
+        *loadReg = 0;
+        *loadReg = 0;
     }
     if (h != 0) {
         h->mRows[0].x = j;
         h->mRows[1].y = i;
     }
-    m = FX_GetDivResultFx64c();
+    inverseDepth = FX_GetDivResultFx64c();
     if (f != 0x1000) {
-        m = m * f / 0x1000;
+        inverseDepth = inverseDepth * f / 0x1000;
     }
-    n = (s64) (d << 1) * e + 0x800 >> 12;
-    k = m * (e + d) + 0x80000000 >> 32;
-    l = m * (s32) n + 0x80000000 >> 32;
+    twiceNearFar = (s64) (d << 1) * e + 0x800 >> 12;
+    k = inverseDepth * (e + d) + 0x80000000 >> 32;
+    translateZ = inverseDepth * (s32) twiceNearFar + 0x80000000 >> 32;
     if (g != 0) {
-        *o = k;
-        *o = -f;
-        *o = 0;
-        *o = 0;
-        *o = l;
-        *o = 0;
+        *loadReg = k;
+        *loadReg = -f;
+        *loadReg = 0;
+        *loadReg = 0;
+        *loadReg = translateZ;
+        *loadReg = 0;
     }
     if (h != 0) {
         h->mRows[2].z = k;
-        h->mRows[3].z = l;
+        h->mRows[3].z = translateZ;
     }
 }
 

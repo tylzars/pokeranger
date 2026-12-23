@@ -15,15 +15,15 @@ s32 GetTime(void *a) {
 }
 
 s32 GetDateAndTimeAsync(void *a, void *b, RTCCallback c, void *d) {
-    u32 e;
+    u32 enabled;
 
-    e = OS_DisableInterrupts();
+    enabled = OS_DisableInterrupts();
     if (rtcWork.mLock != 0) {
-        OS_RestoreInterrupts(e);
+        OS_RestoreInterrupts(enabled);
         return RTC_RESULT_BUSY;
     }
     rtcWork.mLock = 1;
-    OS_RestoreInterrupts(e);
+    OS_RestoreInterrupts(enabled);
     rtcWork.mSequence = 2;
     rtcWork.mIndex = 0;
     rtcWork.mBuffer[0] = a;

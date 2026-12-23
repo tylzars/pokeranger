@@ -135,11 +135,11 @@ struct WarningTitleAnimPointer {
         delete mAnim;
     }
     WarningTitleAnimRef Detach() {
-        WarningTitleAnim *p = mAnim;
+        WarningTitleAnim *anim = mAnim;
         mAnim = NULL;
-        WarningTitleAnimRef r;
-        r.mAnim = p;
-        return r;
+        WarningTitleAnimRef ref;
+        ref.mAnim = anim;
+        return ref;
     }
 
     WarningTitleAnim *mAnim;

@@ -4,28 +4,28 @@
 #include "callees_020ca000.h"
 
 s32 SetThreadPriority(OSThread *a, u32 b) {
-    OSThread *p = gThreadSystem.mList;
-    OSThread *q = 0;
-    u32 s = OS_DisableInterrupts();
+    OSThread *entry = gThreadSystem.mList;
+    OSThread *prev = 0;
+    u32 enabled = OS_DisableInterrupts();
 
-    while (p != 0 && p != a) {
-        q = p;
-        p = p->mNext;
+    while (entry != 0 && entry != a) {
+        prev = entry;
+        entry = entry->mNext;
     }
-    if (p == 0 || p == &gIdleThread) {
-        OS_RestoreInterrupts(s);
+    if (entry == 0 || entry == &gIdleThread) {
+        OS_RestoreInterrupts(enabled);
         return 0;
     }
-    if (p->mPriority != b) {
-        if (q == 0) {
+    if (entry->mPriority != b) {
+        if (prev == 0) {
             gThreadSystem.mList = a->mNext;
         } else {
-            q->mNext = a->mNext;
+            prev->mNext = a->mNext;
         }
         a->mPriority = b;
         InsertThreadToList(a);
         RescheduleThread();
     }
-    OS_RestoreInterrupts(s);
+    OS_RestoreInterrupts(enabled);
     return 1;
 }

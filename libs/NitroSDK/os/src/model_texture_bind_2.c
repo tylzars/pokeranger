@@ -15,24 +15,24 @@ void OSi_InitVramExclusive(void) {
 }
 
 void OSi_UnlockVram(u16 bank, u16 lockId) {
-    u32 m;
-    u32 s;
+    u32 banks;
+    u32 enabled;
     s32 i;
-    s = OS_DisableInterrupts();
-    m = bank & gVramLockedBanks & 0x1ff;
+    enabled = OS_DisableInterrupts();
+    banks = bank & gVramLockedBanks & 0x1ff;
     for (;;) {
-        u32 t;
-        i = 31 - OsCountZeroBits(m);
+        u32 keepMask;
+        i = 31 - OsCountZeroBits(banks);
         if (i < 0) {
             break;
         }
-        t = ~(1 << i);
-        m &= t;
+        keepMask = ~(1 << i);
+        banks &= keepMask;
         if (lockId == OSi_vramLockId[i]) {
             OSi_vramLockId[i] = 0;
-            gVramLockedBanks &= t;
+            gVramLockedBanks &= keepMask;
         }
     }
 
-    OS_RestoreInterrupts(s);
+    OS_RestoreInterrupts(enabled);
 }

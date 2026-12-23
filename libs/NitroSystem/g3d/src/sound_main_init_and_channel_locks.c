@@ -11,15 +11,15 @@ void NNS_SndUnlockCapture(u32 captures) {
 
 s32 NNS_SndAllocAlarm(void) {
     s32 i;
-    u32 m;
+    u32 alarmBit;
 
-    m = 1;
+    alarmBit = 1;
     for (i = 0; i < 8; i++) {
-        if (!(sAlarmLock & m)) {
-            sAlarmLock |= m;
+        if (!(sAlarmLock & alarmBit)) {
+            sAlarmLock |= alarmBit;
             return i;
         }
-        m <<= 1;
+        alarmBit <<= 1;
     }
     return -1;
 }

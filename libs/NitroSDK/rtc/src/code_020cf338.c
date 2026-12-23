@@ -6,14 +6,14 @@ u32 OS_RestoreInterrupts(u32 a);
 BOOL RTCi_ReadRawTimeAsync(void);
 
 s32 RTC_GetTimeAsync(void *time, RTCCallback callback, void *arg) {
-    u32 d = OS_DisableInterrupts();
+    u32 enabled = OS_DisableInterrupts();
 
     if (rtcWork.mLock != 0) {
-        OS_RestoreInterrupts(d);
+        OS_RestoreInterrupts(enabled);
         return 1;
     }
     rtcWork.mLock = 1;
-    OS_RestoreInterrupts(d);
+    OS_RestoreInterrupts(enabled);
     rtcWork.mSequence = 1;
     rtcWork.mIndex = 0;
     rtcWork.mBuffer[0] = time;

@@ -6,18 +6,18 @@ static u16 OSi_IrqCallbackInfoIndex[8] = {8, 9, 10, 11, 3, 4, 5, 6};
 OSIrqCallbackInfo OSi_IrqCallbackInfo[8];
 
 void OSi_IrqCallback(int index) {
-    void (*b)(u32);
-    u32 c;
-    u32 *d;
-    c = 1 << OSi_IrqCallbackInfoIndex[index];
-    b = OSi_IrqCallbackInfo[index].mFunc;
+    void (*callback)(u32);
+    u32 irqMask;
+    u32 *dtcmWords;
+    irqMask = 1 << OSi_IrqCallbackInfoIndex[index];
+    callback = OSi_IrqCallbackInfo[index].mFunc;
     OSi_IrqCallbackInfo[index].mFunc = 0;
-    if (b != 0) {
-        b(OSi_IrqCallbackInfo[index].mArg);
+    if (callback != 0) {
+        callback(OSi_IrqCallbackInfo[index].mArg);
     }
-    d = (u32 *) data_027c0000 + 0xc00;
-    d[0x3fe] |= c;
+    dtcmWords = (u32 *) data_027c0000 + 0xc00;
+    dtcmWords[0x3fe] |= irqMask;
     if (OSi_IrqCallbackInfo[index].mEnable == 0) {
-        OS_DisableIrqMask(c);
+        OS_DisableIrqMask(irqMask);
     }
 }

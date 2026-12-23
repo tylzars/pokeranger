@@ -6,25 +6,25 @@ u32 OS_DisableInterrupts_IrqAndFiq(void);
 s32 MI_SwapWord(u16 a, OSLockWord *b);
 
 s32 OSi_DoTryLockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void), s32 disableFiq) {
-    u32 e;
-    s32 r;
+    u32 enabled;
+    s32 prevValue;
 
     if (disableFiq != 0) {
-        e = OS_DisableInterrupts_IrqAndFiq();
+        enabled = OS_DisableInterrupts_IrqAndFiq();
     } else {
-        e = OS_DisableInterrupts();
+        enabled = OS_DisableInterrupts();
     }
-    r = MI_SwapWord(lockID, lockp);
-    if (r == 0) {
+    prevValue = MI_SwapWord(lockID, lockp);
+    if (prevValue == 0) {
         if (ctrlFuncp != 0) {
             ctrlFuncp();
         }
         lockp->mOwnerID = lockID;
     }
     if (disableFiq != 0) {
-        OS_RestoreInterrupts_IrqAndFiq(e);
+        OS_RestoreInterrupts_IrqAndFiq(enabled);
     } else {
-        OS_RestoreInterrupts(e);
+        OS_RestoreInterrupts(enabled);
     }
-    return r;
+    return prevValue;
 }

@@ -2593,7 +2593,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
     s32 otherMemberIndex;
     Pokemon *pokemon;
     Pokemon *pickedPokemon;
-    Pokemon *r;
+    Pokemon *unused;
     MenuBase *menu;
     LevelRow *newLevelRow;
     PlayerRecord *playerRecord;

@@ -49,18 +49,18 @@ u16 WM_GetDispersionScanPeriod(void) {
 }
 
 u16 WM_GetNextTgid(void) {
-    u32 b[3];
-    u32 c;
+    u32 time[3];
+    u32 tgid;
 
     if (tgid_bak == 0x10000) {
         RTC_Init();
-        if (GetTime(b) == 0) {
-            tgid_bak = (u16) (b[2] + (b[1] << 8));
+        if (GetTime(time) == 0) {
+            tgid_bak = (u16) (time[2] + (time[1] << 8));
         }
     }
-    c = (u16) (tgid_bak + 1);
-    tgid_bak = c;
-    return c;
+    tgid = (u16) (tgid_bak + 1);
+    tgid_bak = tgid;
+    return tgid;
 }
 
 // Sets up the system buffer for the DMA channel dmaNo and clears WMArm9Buf.mScanOnlyFlag.
@@ -77,9 +77,9 @@ s32 WM_Init(void *wmSysBuf, u16 dmaNo) {
 void DC_StoreRange(const void *startAddr, u32 nBytes);
 
 s32 InitWirelessCore(WMArm9Buf *a, u16 b, u32 c) {
-    s32 d;
-    s32 e;
-    u8 *f;
+    s32 port;
+    s32 slot;
+    u8 *buffer;
 
     if (wmInitialized != 0) {
         return 3;
@@ -111,16 +111,16 @@ s32 InitWirelessCore(WMArm9Buf *a, u16 b, u32 c) {
     wm9buf->mMessageArea = (WirelessMessage *) ((u8 *) wm9buf->mRequestArea + 0x100);
     WmClearFifoRecvFlag();
     wm9buf->mDmaNo = b;
-    for (d = 0; d < 16; d++) {
-        SetPortCallback(d, 0, 0);
+    for (port = 0; port < 16; port++) {
+        SetPortCallback(port, 0, 0);
     }
     InitMessageQueue(&gWirelessRequestQueue, gWirelessRequestSlots, 10);
-    f = gWirelessRequestBuffers[0];
-    for (e = 0; e < 10; e++) {
-        ((WirelessMessage *) f)->mCommand = 0x8000;
-        DC_StoreRange(f, 2);
-        SendMessage(&gWirelessRequestQueue, f, 1);
-        f += 0x100;
+    buffer = gWirelessRequestBuffers[0];
+    for (slot = 0; slot < 10; slot++) {
+        ((WirelessMessage *) buffer)->mCommand = 0x8000;
+        DC_StoreRange(buffer, 2);
+        SendMessage(&gWirelessRequestQueue, buffer, 1);
+        buffer += 0x100;
     }
     PXI_SetFifoRecvCallback(10, (void (*)(u32 a, u32 b)) ReceiveWirelessFifo);
     return 0;
@@ -130,14 +130,14 @@ s32 WMi_CheckInitialized(void);
 s32 WMi_CheckStateEx(s32 paramNum, ...);
 
 s32 WM_Finish(void) {
-    s32 r;
+    s32 result;
 
     if (WMi_CheckInitialized() != 0) {
         return 3;
     }
-    r = WMi_CheckStateEx(1, 0);
-    if (r != 0) {
-        return r;
+    result = WMi_CheckStateEx(1, 0);
+    if (result != 0) {
+        return result;
     }
     WmClearFifoRecvFlag();
     PXI_SetFifoRecvCallback(10, (void (*)(u32 a, u32 b)) NULL);
@@ -153,37 +153,37 @@ void WMi_SetCallbackTable(u32 id, void (*callback)(void *)) {
 void DC_StoreRange(const void *startAddr, u32 nBytes);
 
 s32 SendWirelessCommand(u32 id, u16 paramNum, ...) {
-    WirelessRequestBlock *e;
-    char *b;
-    s32 c;
-    s32 d;
+    WirelessRequestBlock *request;
+    char *args;
+    s32 sendResult;
+    s32 paramIndex;
 
-    if (ReceiveMessage(&gWirelessRequestQueue, (OSMessage *) &e, 0) == 0) {
+    if (ReceiveMessage(&gWirelessRequestQueue, (OSMessage *) &request, 0) == 0) {
         return 8;
     }
-    DC_InvalidateRange(e, 2);
-    if ((e->mId & 0x8000) == 0) {
-        JamMessage(&gWirelessRequestQueue, e, 1);
+    DC_InvalidateRange(request, 2);
+    if ((request->mId & 0x8000) == 0) {
+        JamMessage(&gWirelessRequestQueue, request, 1);
         return 8;
     }
     if (paramNum == 0) {
         DC_StoreRange(wm9buf->mRequestArea, 0x100);
-        DC_InvalidateRange(e, 0x100);
-        MI_DmaCopy32(wm9buf->mDmaNo, wm9buf->mRequestArea, e, 0x100);
+        DC_InvalidateRange(request, 0x100);
+        MI_DmaCopy32(wm9buf->mDmaNo, wm9buf->mRequestArea, request, 0x100);
     }
-    e->mId = id;
-    b = (char *) (((u32) (&paramNum) & ~3) + 4);
-    d = 0;
+    request->mId = id;
+    args = (char *) (((u32) (&paramNum) & ~3) + 4);
+    paramIndex = 0;
     if ((s32) paramNum > 0) {
         do {
-            e->mParams[d] = *((u32 *) ((b += 4) - 4));
-            d++;
-        } while (d < paramNum);
+            request->mParams[paramIndex] = *((u32 *) ((args += 4) - 4));
+            paramIndex++;
+        } while (paramIndex < paramNum);
     }
-    DC_StoreRange(e, 0x100);
-    c = PXI_SendWordByFifo(10, (u32) e, 0);
-    SendMessage(&gWirelessRequestQueue, e, 1);
-    if (c < 0) {
+    DC_StoreRange(request, 0x100);
+    sendResult = PXI_SendWordByFifo(10, (u32) request, 0);
+    SendMessage(&gWirelessRequestQueue, request, 1);
+    if (sendResult < 0) {
         return 8;
     }
     return 2;
@@ -216,41 +216,41 @@ s32 WMi_CheckIdle(void) {
 }
 
 s32 WMi_CheckStateEx(s32 paramNum, ...) {
-    char *b;
-    s32 c;
-    s32 d;
-    s32 e;
-    c = WMi_CheckInitialized();
-    if (c != 0) {
-        return c;
+    char *args;
+    s32 result;
+    s32 state;
+    s32 success;
+    result = WMi_CheckInitialized();
+    if (result != 0) {
+        return result;
     }
     DC_InvalidateRange(wm9buf->mStatusArea, 2);
-    d = *((u16 *) wm9buf->mStatusArea);
-    b = (char *) (((u32) (&paramNum) & ~3) + 4);
-    c = 3;
+    state = *((u16 *) wm9buf->mStatusArea);
+    args = (char *) (((u32) (&paramNum) & ~3) + 4);
+    result = 3;
     if (paramNum == 0) {
         goto done;
     }
-    e = 0;
+    success = 0;
     do {
-        if (*((s32 *) ((b += 4) - 4)) == d) {
-            c = e;
+        if (*((s32 *) ((args += 4) - 4)) == state) {
+            result = success;
         }
     } while (--paramNum != 0);
 done:
-    return c;
+    return result;
 }
 
 void DC_StoreRange(const void *startAddr, u32 nBytes);
 void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
 
 void ReceiveWirelessFifo(u32 a, WirelessMessage *b, s32 c) {
-    void (*d)(void *a);
-    u32 g;
-    u32 h;
+    void (*callback)(void *a);
+    u32 state;
+    u32 aid;
     u32 i;
-    u8 *e;
-    u8 *f;
+    u8 *peerBytes;
+    u8 *ssid;
     vu16 j;
     u16 k;
 
@@ -293,12 +293,12 @@ void ReceiveWirelessFifo(u32 a, WirelessMessage *b, s32 c) {
             }
         }
         if (b->mCommand == 2 && b->mResultCode == 0) {
-            d = wm9buf->mCommandCallbacks[b->mCommand];
+            callback = wm9buf->mCommandCallbacks[b->mCommand];
             WM_Finish();
-            if (d == 0) {
+            if (callback == 0) {
                 return;
             }
-            d(b);
+            callback(b);
             return;
         }
         if (wm9buf->mCommandCallbacks[b->mCommand] != 0) {
@@ -309,31 +309,31 @@ void ReceiveWirelessFifo(u32 a, WirelessMessage *b, s32 c) {
         }
         if (b->mCommand == 8 || b->mCommand == 12) {
             if (b->mCommand == 8) {
-                e = (u8 *) b + 10;
-                f = (u8 *) b + 20;
-                g = b->mReplyState;
-                h = b->mLength;
+                peerBytes = (u8 *) b + 10;
+                ssid = (u8 *) b + 20;
+                state = b->mReplyState;
+                aid = b->mLength;
                 i = 0;
             } else if (b->mCommand == 12) {
-                h = 0;
-                g = b->mReplyState;
+                aid = 0;
+                state = b->mReplyState;
                 i = b->mLength;
-                f = (u8 *) h;
-                e = (u8 *) b + 10;
+                ssid = (u8 *) aid;
+                peerBytes = (u8 *) b + 10;
             }
-            if (g == 7 || g == 9) {
+            if (state == 7 || state == 9) {
                 gWirelessPortEvent.mCommand = 0x82;
                 gWirelessPortEvent.mResultCode = 0;
-                gWirelessPortEvent.mState = g;
+                gWirelessPortEvent.mState = state;
                 gWirelessPortEvent.mRecvBuf = 0;
                 gWirelessPortEvent.mData = 0;
                 gWirelessPortEvent.mLength = 0;
-                gWirelessPortEvent.mAid = h;
+                gWirelessPortEvent.mAid = aid;
                 gWirelessPortEvent.mOwnIndex = i;
                 gWirelessPortEvent.mSeqNo = 0xffff;
-                MI_CpuCopy8(e, gWirelessPortEvent.mPeerBytes, 6);
-                if (f != 0) {
-                    MIi_CpuCopy16(f, gWirelessPortEvent.mSsid, 0x18);
+                MI_CpuCopy8(peerBytes, gWirelessPortEvent.mPeerBytes, 6);
+                if (ssid != 0) {
+                    MIi_CpuCopy16(ssid, gWirelessPortEvent.mSsid, 0x18);
                 } else {
                     j = 0;
                     MIi_CpuClear16(j, gWirelessPortEvent.mSsid, 0x18);

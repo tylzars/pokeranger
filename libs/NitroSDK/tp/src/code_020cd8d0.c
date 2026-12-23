@@ -9,23 +9,23 @@ static u16 gTouchPanelInitialized;
 TouchPanelSamplingState gTouchPanelState;
 
 void TPi_TpCallback(u32 tag, u32 data, u32 err) {
-    u32 f;
-    u32 g;
-    u16 h;
+    u32 command;
+    u32 result;
+    u16 halfData;
     SPITpData touchData;
     SPITpData bufferedData;
     TPData *i;
 
-    h = data;
-    f = (u32) ((h & 0x7f00) << 8) >> 16;
+    halfData = data;
+    command = (u32) ((halfData & 0x7f00) << 8) >> 16;
     if (err != 0) {
-        gTouchPanelState.mErrorFlags |= 1 << f;
+        gTouchPanelState.mErrorFlags |= 1 << command;
         if (gTouchPanelState.mCallback != 0) {
-            gTouchPanelState.mCallback(f, 4, 0);
+            gTouchPanelState.mCallback(command, 4, 0);
         }
         return;
     }
-    if (f == 0x10) {
+    if (command == 0x10) {
         gTouchPanelState.mSampleIndex++;
         if (gTouchPanelState.mSampleIndex >= gTouchPanelState.mBufferSize) {
             gTouchPanelState.mSampleIndex = 0;
@@ -38,50 +38,50 @@ void TPi_TpCallback(u32 tag, u32 data, u32 err) {
         i->mTouch = (u8) touchData.e.mTouch;
         i->mValidity = (u8) touchData.e.mValidity;
         if (gTouchPanelState.mCallback != 0) {
-            gTouchPanelState.mCallback(f, 0, (u8) gTouchPanelState.mSampleIndex);
+            gTouchPanelState.mCallback(command, 0, (u8) gTouchPanelState.mSampleIndex);
         }
         return;
     }
     if ((data & 0x1000000) == 0) {
         return;
     }
-    switch (h & 0xff) {
+    switch (halfData & 0xff) {
         case 0:
-            switch (f) {
-            case 0:
-                bufferedData.halfs[0] = *(u16 *) 0x027fffaa;
-                bufferedData.halfs[1] = *(u16 *) 0x027fffac;
-                gTouchPanelState.mUnk_32 = 0;
-                gTouchPanelState.mX = bufferedData.e.mX;
-                gTouchPanelState.mY = bufferedData.e.mY;
-                gTouchPanelState.mTouch = (u8) bufferedData.e.mTouch;
-                gTouchPanelState.mValidity = (u8) bufferedData.e.mValidity;
-                break;
-            case 1:
-                gTouchPanelState.mUnk_32 = 2;
-                break;
-            case 2:
-                gTouchPanelState.mUnk_32 = 0;
-                break;
+            switch (command) {
+                case 0:
+                    bufferedData.halfs[0] = *(u16 *) 0x027fffaa;
+                    bufferedData.halfs[1] = *(u16 *) 0x027fffac;
+                    gTouchPanelState.mUnk_32 = 0;
+                    gTouchPanelState.mX = bufferedData.e.mX;
+                    gTouchPanelState.mY = bufferedData.e.mY;
+                    gTouchPanelState.mTouch = (u8) bufferedData.e.mTouch;
+                    gTouchPanelState.mValidity = (u8) bufferedData.e.mValidity;
+                    break;
+                case 1:
+                    gTouchPanelState.mUnk_32 = 2;
+                    break;
+                case 2:
+                    gTouchPanelState.mUnk_32 = 0;
+                    break;
             }
-            gTouchPanelState.mBusyFlags &= ~(1 << f);
+            gTouchPanelState.mBusyFlags &= ~(1 << command);
             if (gTouchPanelState.mCallback != 0) {
-                gTouchPanelState.mCallback(f, 0, 0);
+                gTouchPanelState.mCallback(command, 0, 0);
             }
             break;
         case 4:
-            g = 3;
+            result = 3;
             goto L1;
         case 2:
-            g = 1;
+            result = 1;
             goto L1;
         case 3:
-            g = 2;
+            result = 2;
         L1:
-            gTouchPanelState.mErrorFlags |= 1 << f;
-            gTouchPanelState.mBusyFlags &= ~(1 << f);
+            gTouchPanelState.mErrorFlags |= 1 << command;
+            gTouchPanelState.mBusyFlags &= ~(1 << command);
             if (gTouchPanelState.mCallback != 0) {
-                gTouchPanelState.mCallback(f, (u8) g, 0);
+                gTouchPanelState.mCallback(command, (u8) result, 0);
             }
             break;
         default:

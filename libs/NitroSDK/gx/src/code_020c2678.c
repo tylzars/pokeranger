@@ -3,11 +3,11 @@
 #include "code_020c2b08.h"
 
 u32 resetBankForX_(u16 *group) {
-    u16 r;
+    u16 banks;
 
-    r = *group;
+    banks = *group;
     *group = 0;
-    gVramBankMasks.mLcdc |= r;
-    GX_VRAMCNT_SetLCDC_(r);
-    return r;
+    gVramBankMasks.mLcdc |= banks;
+    GX_VRAMCNT_SetLCDC_(banks);
+    return banks;
 }

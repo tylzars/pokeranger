@@ -3,13 +3,13 @@
 #include "code_020ceb20.h"
 
 u32 SetBackLight(u32 a, u32 b) {
-    u32 c;
-    u32 d;
+    u32 result;
+    u32 sendResult;
 
-    d = PM_SetBackLightAsync(a, b, PMi_DummyCallback, &c);
-    if (d != 0) {
-        return d;
+    sendResult = PM_SetBackLightAsync(a, b, PMi_DummyCallback, &result);
+    if (sendResult != 0) {
+        return sendResult;
     }
     PMi_WaitBusy();
-    return c;
+    return result;
 }

@@ -50,21 +50,21 @@ void RequestCommandProc(void) {
 }
 
 SNDCommand *AllocCommand(void) {
-    u32 s = OS_DisableInterrupts();
-    SNDCommand *c = sFreeList;
-    SNDCommand *n;
+    u32 enabled = OS_DisableInterrupts();
+    SNDCommand *command = sFreeList;
+    SNDCommand *next;
 
-    if (c == 0) {
-        OS_RestoreInterrupts(s);
+    if (command == 0) {
+        OS_RestoreInterrupts(enabled);
         return 0;
     }
-    n = c->mNext;
-    sFreeList = n;
-    if (n == 0) {
+    next = command->mNext;
+    sFreeList = next;
+    if (next == 0) {
         sFreeListEnd = 0;
     }
-    OS_RestoreInterrupts(s);
-    return c;
+    OS_RestoreInterrupts(enabled);
+    return command;
 }
 
 // Returns 1 unless the port at 0x04fff200 does not answer.

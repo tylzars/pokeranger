@@ -15,17 +15,17 @@ typedef struct DtcmTail {
 void OSi_ExceptionHandler(void);
 
 void InitException(void) {
-    u32 v = *HW_EXCP_VECTOR_MAIN;
-    DtcmTail *p = (DtcmTail *) 0x027c3000;
+    u32 vector = *HW_EXCP_VECTOR_MAIN;
+    DtcmTail *dtcmTail = (DtcmTail *) 0x027c3000;
 
-    if (v >= 0x2600000 && v < 0x2800000) {
-        gDebugExceptionVector = (void (*)(void)) v;
+    if (vector >= 0x2600000 && vector < 0x2800000) {
+        gDebugExceptionVector = (void (*)(void)) vector;
     } else {
         gDebugExceptionVector = 0;
     }
     if (gDebugExceptionVector == 0 || (OS_GetConsoleType() & 0x40000000) == 0) {
         *HW_EXCP_VECTOR_MAIN = (u32) OSi_ExceptionHandler;
-        p->mExceptionHandler = (u32) OSi_ExceptionHandler;
+        dtcmTail->mExceptionHandler = (u32) OSi_ExceptionHandler;
     }
     gUserExceptionHandler = 0;
 }

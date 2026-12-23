@@ -4,16 +4,16 @@
 #include "code_020cb898.h"
 
 FSArchive *FS_FindArchive(const u8 *name, s32 nameLen) {
-    OSIntrMode e;
-    u32 g;
-    FSArchive *f;
+    OSIntrMode enabled;
+    u32 packedName;
+    FSArchive *arc;
 
-    g = FSi_GetPackedName(name, nameLen);
-    e = OS_DisableInterrupts();
-    f = arc_list;
-    while (f != 0 && f->mName != g) {
-        f = f->mNext;
+    packedName = FSi_GetPackedName(name, nameLen);
+    enabled = OS_DisableInterrupts();
+    arc = arc_list;
+    while (arc != 0 && arc->mName != packedName) {
+        arc = arc->mNext;
     }
-    OS_RestoreInterrupts(e);
-    return f;
+    OS_RestoreInterrupts(enabled);
+    return arc;
 }

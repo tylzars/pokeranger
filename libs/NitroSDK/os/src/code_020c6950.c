@@ -8,21 +8,21 @@ static u32 OSi_ConsoleTypeCache = -1;
 s32 OS_GetLockID(void);
 
 u32 OS_GetConsoleType(void) {
-    u32 a;
-    u32 b;
+    u32 deviceType;
+    u32 consoleType;
 
     if (OSi_ConsoleTypeCache == -1) {
-        a = OSi_GetDeviceType();
+        deviceType = OSi_GetDeviceType();
         if (IsRunOnEmulator() != 0) {
-            b = a | 0x10000000;
+            consoleType = deviceType | 0x10000000;
         } else if (OSi_IsRunOnDebugger() != 0) {
-            b = a | 0x40000000;
-        } else if ((a & 0x1000000) != 0) {
-            b = a | 0x20000000;
+            consoleType = deviceType | 0x40000000;
+        } else if ((deviceType & 0x1000000) != 0) {
+            consoleType = deviceType | 0x20000000;
         } else {
-            b = a | 0x80000000;
+            consoleType = deviceType | 0x80000000;
         }
-        OSi_ConsoleTypeCache = b | ((OSSystemWork *) 0x027ffc00)->mMmemCheckerSub;
+        OSi_ConsoleTypeCache = consoleType | ((OSSystemWork *) 0x027ffc00)->mMmemCheckerSub;
     }
     return OSi_ConsoleTypeCache;
 }

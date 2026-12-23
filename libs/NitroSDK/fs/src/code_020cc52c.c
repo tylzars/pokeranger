@@ -5,21 +5,21 @@
 #include "file_archive_access_7.h"
 
 u32 LoadOverlayImage(FSOverlayInfo *a) {
-    FSFileID b;
-    u32 f[17];
-    s32 c;
+    FSFileID fileId;
+    u32 file[17];
+    s32 binarySize;
 
-    InitFile((FSFile *) f);
-    FS_GetOverlayFileID(&b, a);
-    if (OpenFileFast((FSFile *) f, b) == 0) {
+    InitFile((FSFile *) file);
+    FS_GetOverlayFileID(&fileId, a);
+    if (OpenFileFast((FSFile *) file, fileId) == 0) {
         return 0;
     }
-    c = FSi_GetOverlayBinarySize(a);
+    binarySize = FSi_GetOverlayBinarySize(a);
     FS_ClearOverlayImage(a);
-    if (c != ReadFile((FSFile *) f, a->mRamAddress, c)) {
-        FS_CloseFile((FSFile *) f);
+    if (binarySize != ReadFile((FSFile *) file, a->mRamAddress, binarySize)) {
+        FS_CloseFile((FSFile *) file);
         return 0;
     }
-    FS_CloseFile((FSFile *) f);
+    FS_CloseFile((FSFile *) file);
     return 1;
 }

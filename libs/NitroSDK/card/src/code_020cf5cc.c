@@ -8,15 +8,15 @@ void EnableCard(u32 a) {
 }
 
 u32 WaitCardAsync(void) {
-    CARDiCommon *const b = &gAccessState;
-    u32 a;
+    CARDiCommon *const common = &gAccessState;
+    u32 enabled;
 
-    a = OS_DisableInterrupts();
-    while ((b->mFlag & 4) != 0) {
-        SleepThread(&b->mBusyQ);
+    enabled = OS_DisableInterrupts();
+    while ((common->mFlag & 4) != 0) {
+        SleepThread(&common->mBusyQ);
     }
-    OS_RestoreInterrupts(a);
-    return b->mCmd->mResult == 0 ? 1 : 0;
+    OS_RestoreInterrupts(enabled);
+    return common->mCmd->mResult == 0 ? 1 : 0;
 }
 
 u32 IsCardInitialized(void) {

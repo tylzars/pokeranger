@@ -2,36 +2,36 @@
 #include "callees_020ca000.h"
 
 Cell *DLInsert(Cell *a, Cell *b) {
-    Cell *q = 0;
-    Cell *p = a;
+    Cell *prev = 0;
+    Cell *next = a;
 
-    while (p != 0) {
-        if (b <= p) {
+    while (next != 0) {
+        if (b <= next) {
             break;
         }
-        q = p;
-        p = p->next;
+        prev = next;
+        next = next->next;
     }
-    b->next = p;
-    b->prev = q;
-    if (p != 0) {
-        p->prev = b;
-        if ((u8 *) b + b->size == (u8 *) p) {
-            b->size = b->size + p->size;
-            p = p->next;
-            b->next = p;
-            if (p != 0) {
-                p->prev = b;
+    b->next = next;
+    b->prev = prev;
+    if (next != 0) {
+        next->prev = b;
+        if ((u8 *) b + b->size == (u8 *) next) {
+            b->size = b->size + next->size;
+            next = next->next;
+            b->next = next;
+            if (next != 0) {
+                next->prev = b;
             }
         }
     }
-    if (q != 0) {
-        q->next = b;
-        if ((u8 *) q + q->size == (u8 *) b) {
-            q->size = q->size + b->size;
-            q->next = p;
-            if (p != 0) {
-                p->prev = q;
+    if (prev != 0) {
+        prev->next = b;
+        if ((u8 *) prev + prev->size == (u8 *) b) {
+            prev->size = prev->size + b->size;
+            prev->next = next;
+            if (next != 0) {
+                next->prev = prev;
             }
         }
         return a;

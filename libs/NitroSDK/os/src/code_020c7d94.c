@@ -61,17 +61,17 @@ void OSi_CountUpTick(void) {
 }
 
 u64 OS_GetTick(void) {
-    volatile TickReading a;
-    u32 c;
+    volatile TickReading reading;
+    u32 enabled;
 
-    c = OS_DisableInterrupts();
-    a.mCounter = reg_OS_TM0CNT_L;
-    a.mOverflowCount = gTickCount & 0xffffffffffffULL;
-    if ((reg_OS_IF & 8) != 0 && (a.mCounter & 0x8000) == 0) {
-        a.mOverflowCount += 1;
+    enabled = OS_DisableInterrupts();
+    reading.mCounter = reg_OS_TM0CNT_L;
+    reading.mOverflowCount = gTickCount & 0xffffffffffffULL;
+    if ((reg_OS_IF & 8) != 0 && (reading.mCounter & 0x8000) == 0) {
+        reading.mOverflowCount += 1;
     }
-    OS_RestoreInterrupts(c);
-    return (a.mOverflowCount << 16) | a.mCounter;
+    OS_RestoreInterrupts(enabled);
+    return (reading.mOverflowCount << 16) | reading.mCounter;
 }
 
 u32 OS_GetTickLo(void) {

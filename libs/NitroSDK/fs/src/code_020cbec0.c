@@ -4,17 +4,17 @@
 #include "code_020cbf14.h"
 
 u32 SetDefaultFsDma(u32 a) {
-    u32 b;
-    u32 c;
-    u32 d;
+    u32 enabled;
+    u32 prevDmaNo;
+    u32 wasRunning;
 
-    b = OS_DisableInterrupts();
-    c = fsi_default_dma_no;
-    d = SuspendArchive(&fsi_arc_rom);
+    enabled = OS_DisableInterrupts();
+    prevDmaNo = fsi_default_dma_no;
+    wasRunning = SuspendArchive(&fsi_arc_rom);
     fsi_default_dma_no = a;
-    if (d != 0) {
+    if (wasRunning != 0) {
         ResumeArchive(&fsi_arc_rom);
     }
-    OS_RestoreInterrupts(b);
-    return c;
+    OS_RestoreInterrupts(enabled);
+    return prevDmaNo;
 }
