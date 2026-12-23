@@ -39,7 +39,7 @@ void Pokemon::AdvanceMoveState(Vec3 *move) {
             if (mState != 101) {
                 if (mKind == 1) {
                     if (gModeMgr->IsDraggingOrHelping()) {
-                        Map *view = mUnk_00;
+                        Map *view = mAccessMap;
                         if (IsBoxInMapView(view, GetPosition(), -32, -32)) {
                             SetState(4);
                             return;

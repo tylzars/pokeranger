@@ -473,7 +473,7 @@ void Pokemon::UpdateState74(Vec3 *move) {
                     move->y = move->y + 0x800;
                 }
             }
-            ScreenPoint screenPos = GetMapScreenPosition(&mUnk_00, GetPosition());
+            ScreenPoint screenPos = GetMapScreenPosition(&mAccessMap, GetPosition());
             if (screenPos.mX < 32 || screenPos.mX > 224 || screenPos.mY < 52 || screenPos.mY > 160) {
                 focusOut = GetFocusPosition(this);
                 focus = focusOut;

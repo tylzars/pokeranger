@@ -43,7 +43,7 @@ BOOL RestoreYakumonoCells(Yakumono *yakumono) {
         return FALSE;
     }
     if (yakumono->mListEntry != NULL && yakumono->mListEntry->mCellRectKind == 1 && yakumono->mCellOverrides != NULL) {
-        map = yakumono->MapAccess::mUnk_00;
+        map = yakumono->MapAccess::mAccessMap;
         if (map == NULL) {
             map = func_02091160_inline(yakumono);
         }
@@ -52,7 +52,7 @@ BOOL RestoreYakumonoCells(Yakumono *yakumono) {
             cell.mTerrain = cellOverride->mRow;
             RestoreMapCell(&yakumono->MapColl::mDisabled, map, &cell, cellOverride);
         }
-        FreeMapCellOverrides(yakumono->MapAccess::mUnk_00, yakumono->mCellOverrides);
+        FreeMapCellOverrides(yakumono->MapAccess::mAccessMap, yakumono->mCellOverrides);
         yakumono->mCellOverrides = NULL;
         return TRUE;
     }

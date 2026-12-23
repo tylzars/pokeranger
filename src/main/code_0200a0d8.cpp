@@ -203,8 +203,8 @@ void Player::func_020023b8() {
     }
     mSpawnedOnLadder = FALSE;
     s32 terrain = GetProbeTerrainAt(*this, GetPosition());
-    s32 accelScale = GetTerrainAccelScale(&mUnk_00, terrain);
-    decelOrSpeed = GetTerrainDecelScale(&mUnk_00, terrain);
+    s32 accelScale = GetTerrainAccelScale(&mAccessMap, terrain);
+    decelOrSpeed = GetTerrainDecelScale(&mAccessMap, terrain);
     s32 prevState = mState;
     switch (prevState) {
         case 0:
@@ -235,7 +235,7 @@ void Player::func_020023b8() {
             }
             if (mRideKind != 0) {
                 EnterState20();
-            } else if (mUnk_5f4.mSleepStatus != 0) {
+            } else if (mStatusValues.mSleepStatus != 0) {
                 EnterState26();
             } else if (inputLength > PLAYER_INPUT_MIN_LENGTH) {
                 EnterState3();
@@ -262,7 +262,7 @@ void Player::func_020023b8() {
             }
             if (mRideKind != 0) {
                 EnterState20();
-            } else if (mUnk_5f4.mSleepStatus != 0) {
+            } else if (mStatusValues.mSleepStatus != 0) {
                 EnterState26();
             } else if (inputLength <= PLAYER_INPUT_MIN_LENGTH) {
                 EnterRestState();
@@ -285,7 +285,7 @@ void Player::func_020023b8() {
             }
             if (mRideKind != 0) {
                 EnterState21();
-            } else if (inputLength <= PLAYER_INPUT_MIN_LENGTH || mUnk_5f4.mSleepStatus != 0) {
+            } else if (inputLength <= PLAYER_INPUT_MIN_LENGTH || mStatusValues.mSleepStatus != 0) {
                 EnterRestState();
             } else if (inputLength >= 0x1000 && decelOrSpeed == mWalkSpeedMax) {
                 EnterState5();
@@ -295,7 +295,7 @@ void Player::func_020023b8() {
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
             if ((mStateFrames & 15) == 0 && (mCharacterFlags & 0xe000) == 0) {
-                Map *map = mUnk_00;
+                Map *map = mAccessMap;
                 Vec3 *position = GetPosition();
                 SpawnStepEffects(map, position, GetHeading());
             }
@@ -303,7 +303,7 @@ void Player::func_020023b8() {
                 &mVelocity, ComputeSteeredVelocity(this, &direction, mRunAccel, mRunDecel, accelScale, decelOrSpeed));
             if (mRideKind != 0) {
                 EnterState21();
-            } else if (inputLength < 0x1000 || mUnk_5f4.mSleepStatus != 0) {
+            } else if (inputLength < 0x1000 || mStatusValues.mSleepStatus != 0) {
                 EnterState6();
             } else {
                 value = VEC_Mag(&mVelocity);
@@ -318,7 +318,7 @@ void Player::func_020023b8() {
         case 6:
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
-            if (inputLength < 0x1000 || mUnk_5f4.mSleepStatus != 0) {
+            if (inputLength < 0x1000 || mStatusValues.mSleepStatus != 0) {
                 value = VEC_Mag(&mVelocity);
                 if (value > 0) {
                     s32 decelAmount = (mRunDecel * decelOrSpeed) >> 12;
@@ -345,7 +345,7 @@ void Player::func_020023b8() {
         case 7:
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
-            if (mUnk_5f4.mSleepStatus != 0) {
+            if (mStatusValues.mSleepStatus != 0) {
                 break;
             }
             if (IsAtLadderTop() != 0) {
@@ -478,7 +478,7 @@ void Player::func_020023b8() {
             ClearVelocity();
             if (mStateFrames == 1 && (mCharacterFlags & 0xe000) == 0) {
                 StartLandingFgm(mFgmHandles);
-                Map *map = mUnk_00;
+                Map *map = mAccessMap;
                 NopSpawnLandingEffects(map, GetPosition());
             }
             if (mStateFrames >= mLandingFrameCount) {
@@ -598,12 +598,12 @@ void Player::func_020023b8() {
             if (mRideKind == 4) {
                 if (IsAtScreenEdgeOrHit() != 0) {
                     EnterState28();
-                    MapSpecial *special = mUnk_00->mSpecial;
+                    MapSpecial *special = mAccessMap->mSpecial;
                     if (special != NULL) {
                         special->SlowDownScroll(1);
                     }
                 } else {
-                    MapParams *link = mUnk_00->mParams;
+                    MapParams *link = mAccessMap->mParams;
                     BOOL linkActive;
                     if (link != NULL) {
                         linkActive = link->mUseRide4 != 0 ? TRUE : FALSE;
@@ -641,7 +641,7 @@ void Player::func_020023b8() {
             playRate = 0x1000;
             rideRate = 0x1000;
             if ((mStateFrames & 15) == 0 && (mCharacterFlags & 0xe000) == 0) {
-                Map *map = mUnk_00;
+                Map *map = mAccessMap;
                 Vec3 *position = GetPosition();
                 SpawnStepEffects(map, position, GetHeading());
             }
@@ -651,7 +651,7 @@ void Player::func_020023b8() {
                 if (IsAtScreenEdgeOrHit() != 0) {
                     EnterState28();
                 } else {
-                    MapParams *link = mUnk_00->mParams;
+                    MapParams *link = mAccessMap->mParams;
                     BOOL linkActive;
                     if (link != NULL) {
                         linkActive = link->mUseRide4 != 0 ? TRUE : FALSE;
@@ -718,7 +718,7 @@ void Player::func_020023b8() {
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
             ClearVelocity();
-            if (mUnk_5f4.mSleepStatus == 0) {
+            if (mStatusValues.mSleepStatus == 0) {
                 EnterRestState();
             }
             break;
@@ -757,7 +757,7 @@ void Player::func_020023b8() {
             value = GetHeading();
             CopyVec(&mVelocity, &PlayerVec3(GetStateHeadingVector(value)));
             ScaleVec(&mVelocity, 0x222);
-            if (mStateFrames > 60 || mUnk_5f4.mSleepStatus != 0) {
+            if (mStateFrames > 60 || mStatusValues.mSleepStatus != 0) {
                 SetCharacterTurnEnabled(this, TRUE);
                 ClearVelocity();
                 EnterState6();
@@ -871,7 +871,7 @@ void Player::func_020023b8() {
                 value = 0x6b3;
             }
             SetCharacterHeading(this, heading - value);
-            PlayerVec3 toTide(GetTidePointOrSame(mUnk_00, *GetPosition()));
+            PlayerVec3 toTide(GetTidePointOrSame(mAccessMap, *GetPosition()));
             SubtractPlayerVecValue(&toTide, *GetPosition());
             if (GetVecLengthXZ(&toTide) > 0) {
                 toTide.y = 0;
@@ -1092,7 +1092,7 @@ void Player::func_020023b8() {
             ClearVelocity();
             if (mStateFrames == 1 && (mCharacterFlags & 0xe000) == 0) {
                 StartLandingFgm(mFgmHandles);
-                Map *map = mUnk_00;
+                Map *map = mAccessMap;
                 NopSpawnLandingEffects(map, GetPosition());
             }
             if (mStateFrames >= mLandingFrameCount) {
@@ -1108,8 +1108,8 @@ void Player::func_020023b8() {
     mStateFrames = mStateFrames + 1;
     decelOrSpeed = VEC_Mag(&mVelocity);
     if (mTerrainEnabled != 0) {
-        value = GetTerrainSpeedScale(&mUnk_00, terrain);
-        if (mUnk_5f4.mSlowTimer != 0) {
+        value = GetTerrainSpeedScale(&mAccessMap, terrain);
+        if (mStatusValues.mSlowTimer != 0) {
             value = (value * 25) / 100;
         }
         if (value == 0x1000 && mMoveSpeedEasing == 0) {

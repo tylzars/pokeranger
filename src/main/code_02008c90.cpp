@@ -160,7 +160,7 @@ void Player::UpdateAnim() {
     if (mRideAnimator.mBillboard != NULL) {
         AdvanceBillboardAnimator(&mRideAnimator);
     }
-    mUnk_680 = mMotion;
+    mPrevMotion = mMotion;
 }
 
 // Step after movement: a player's position and distance go to the party and play stats; a follower is recalled when
@@ -184,9 +184,9 @@ void UpdateCharacterAfterMove(Player *character) {
             if (state == 41 || state == 43 || state == 45 || state == 47 || state == 46 || state == 37) {
                 position.z = position.z - position.y;
                 position.y = 0;
-                Vec3 origin = GetMapOrigin(&character->mUnk_00);
+                Vec3 origin = GetMapOrigin(&character->mAccessMap);
                 Vec3 mapEnd;
-                mapEnd = GetMapSize(&character->mUnk_00);
+                mapEnd = GetMapSize(&character->mAccessMap);
                 AddCharacterVecCopy(&mapEnd, origin);
                 if (position.z < origin.z + 0x800) {
                     position.z = origin.z + 0x800;
@@ -198,15 +198,15 @@ void UpdateCharacterAfterMove(Player *character) {
             } else {
                 CopyVec(&position, &character->mLadderEndPos);
             }
-            s32 length = VEC_Mag(&character->mUnk_744);
+            s32 length = VEC_Mag(&character->mLadderCameraOffset);
             if (length > 0) {
                 s32 newLength = length - 0x200;
                 if (newLength < 0) {
                     newLength = 0;
                 }
-                ResizeVec(&character->mUnk_744, newLength);
+                ResizeVec(&character->mLadderCameraOffset, newLength);
                 if (newLength > 0) {
-                    AddToVec(&position, character->mUnk_744);
+                    AddToVec(&position, character->mLadderCameraOffset);
                 }
             }
             SetFlooredPartyCameraGoal(character, position);
@@ -239,13 +239,13 @@ void UpdateCharacterAfterMove(Player *character) {
         }
     } else if (character->mKind == 2) {
         if (actor->GetMemberIndex() == 255 || character->mControl != NULL || character->IsInView() != 0) {
-            character->mUnk_55e = MEMBER_RECALL_DELAY_FRAMES;
+            character->mRecallTimer = MEMBER_RECALL_DELAY_FRAMES;
             return;
         }
-        if (character->mUnk_55e != 0) {
-            character->mUnk_55e = character->mUnk_55e - 1;
+        if (character->mRecallTimer != 0) {
+            character->mRecallTimer = character->mRecallTimer - 1;
         }
-        if (character->mUnk_55e != 0) {
+        if (character->mRecallTimer != 0) {
             return;
         }
         Unk02009b68E stateId = (Unk02009b68E) character->mState;
@@ -264,7 +264,7 @@ void UpdateCharacterAfterMove(Player *character) {
         s32 returnedIndex = actor->GetMemberIndex();
         ReturnRecalledMember(GetCharacterPartyMember(GetCharacterPlayerParty(character->mPartyIndex), returnedIndex),
                              player->GetPosition());
-        character->mUnk_55e = MEMBER_RECALL_DELAY_FRAMES;
+        character->mRecallTimer = MEMBER_RECALL_DELAY_FRAMES;
     }
 }
 
@@ -521,7 +521,7 @@ void Player::UpdateMovement() {
             check = FALSE;
             isMember = GetMemberIndex() != 255 ? TRUE : FALSE;
             if (isMember != 0) {
-                if (mUnk_564 != 0) {
+                if (mPassingWalls != 0) {
                     check = TRUE;
                 }
             }
@@ -606,7 +606,7 @@ BOOL TryPassTriggersAndMapEntries(Player *character, Vec3 *oldPos, Vec3 *newPos)
     MapCollEntry *entry;
     s32 heading;
     BOOL isEntryDirection;
-    map = character->mUnk_00;
+    map = character->mAccessMap;
     if (character->mKind != 1) {
         return TRUE;
     }

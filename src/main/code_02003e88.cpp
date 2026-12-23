@@ -73,7 +73,7 @@ BOOL Character::TryStartTalkOrScript(s32 playerIndex) {
             return TRUE;
         }
     }
-    map = MapAccess::mUnk_00;
+    map = MapAccess::mAccessMap;
     if (map != NULL) {
         spawns = map->mSpawnMgr;
         if (spawns != NULL) {

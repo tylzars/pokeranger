@@ -329,7 +329,7 @@ void Pokemon::UpdateClipAndShadow(int onClipTerrain) {
             SetEffectOffset(&mClipEffect, offset);
         }
     } else if (IsEffectAlive(&mClipEffect) != 0) {
-        StopEffectBySerial(&mUnk_00->mEffectMgr, &mClipEffect);
+        StopEffectBySerial(&mAccessMap->mEffectMgr, &mClipEffect);
         EffectEmitter *cleared = NULL;
         mClipEffect.mUnk_00 = cleared;
         if (cleared != 0) {

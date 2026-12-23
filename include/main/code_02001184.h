@@ -10,21 +10,21 @@
 
 class TextureVramMgr;
 
-typedef struct Unk020f500c {
-    /* 00 */ NNSSndArc mUnk_00;
-    /* 8c */ NNSSndHeap *mUnk_8c;
-    /* 90 */ s32 mUnk_90;
-    /* 94 */ NNSSndSeqPlayer *mUnk_94[2];
-    /* 9c */ void *mUnk_9c;
-    /* a0 */ u32 mUnk_a0;
-    /* a4 */ s32 mUnk_a4;
-} Unk020f500c;
+typedef struct SoundMgr {
+    /* 00 */ NNSSndArc mSoundArchive;
+    /* 8c */ NNSSndHeap *mSoundHeap;
+    /* 90 */ s32 mSeqHandleIndex;
+    /* 94 */ NNSSndSeqPlayer *mSeqHandles[2];
+    /* 9c */ void *mSoundHeapStart;
+    /* a0 */ u32 mSoundHeapSize;
+    /* a4 */ s32 mSeqVolume;
+} SoundMgr;
 
 struct Game {
     Game();
     ~Game();
 
-    /* 00000 */ Unk020f500c *mSound;
+    /* 00000 */ SoundMgr *mSound;
     /* 00004 */ HSN::Controller mUnk_04;
     /* 0000c */ InputMgr mInputMgr;
     /* 000cc */ ModeMgr mModeMgr;
@@ -39,6 +39,6 @@ extern "C" void StopDmaSendPxiThenWaitForReset(u32 a);
 extern "C" void VBlankIntrWait();
 
 extern TextureVramMgr *gTextureVramMgr;
-extern Unk020f500c *gSound;
+extern SoundMgr *gSound;
 
 extern HSN::MainLoop<Game> *gMainLoop;

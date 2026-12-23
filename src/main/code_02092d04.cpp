@@ -100,7 +100,7 @@ void Yakumono::func_020023b8() {
             if (IsSelfSpawning(this)) {
                 if (CanCountSelfSpawnTimer(this)) {
                     if (mAutoReactTimerDisabled == 0) {
-                        if (IsMapSpawnYakumono(MapAccess::mUnk_00, mSpawnId) == 0) {
+                        if (IsMapSpawnYakumono(MapAccess::mAccessMap, mSpawnId) == 0) {
                             if (mAutoReactTimer != 0) {
                                 mAutoReactTimer = mAutoReactTimer - 1;
                             } else {
@@ -176,7 +176,7 @@ void Yakumono::func_020023b8() {
                 s.mPosition.z = s.mPosition.z + (mCommandRunner.mOffsetZ << 9);
                 s.mSpawnMapId = mSpawnMapId;
                 s.mSpawnId = mSpawnId;
-                newYakumono = ::new (TakeFreeCharacter(gCharacterMgr)) Yakumono(&s, MapAccess::mUnk_00);
+                newYakumono = ::new (TakeFreeCharacter(gCharacterMgr)) Yakumono(&s, MapAccess::mAccessMap);
                 if (mCommandRunner.mCarriedCommands != 0) {
                     TryStartYakumonoCommands(newYakumono, 1, mCommandRunner.mCarriedCommands);
                 }
@@ -184,7 +184,7 @@ void Yakumono::func_020023b8() {
                 RecordPlayerYakumonoReaction(newYakumono, mPlayerIndex);
             }
             s16 spawnId;
-            MapSpawnMgr *spawnManager = MapAccess::mUnk_00->mSpawnMgr;
+            MapSpawnMgr *spawnManager = MapAccess::mAccessMap->mSpawnMgr;
             if (mReaction->mSpawnsPokemon != 0) {
                 int i;
                 if (mState == YAKUMONO_STATE_REACTION_0) {
@@ -230,7 +230,7 @@ void Yakumono::func_020023b8() {
                     v3.mPartyIndex = 1;
                     v3.mUnk_2c = 0;
                     v3.mUnk_2a = 0;
-                    newPokemon = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&v3, MapAccess::mUnk_00);
+                    newPokemon = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&v3, MapAccess::mAccessMap);
                     if (IsSelfSpawning(this)) {
                         newPokemon->SetState42();
                     } else if (mUnk_5d4[i].mUnk_1a == 1) {

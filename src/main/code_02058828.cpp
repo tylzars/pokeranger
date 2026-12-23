@@ -169,7 +169,7 @@ MapSpawnMgr::~MapSpawnMgr() {
 }
 
 static inline StatusValues GetStatusValues(Player *character) {
-    return character->mUnk_5f4;
+    return character->mStatusValues;
 }
 
 BOOL TrySaveCharacter(MapSpawnMgr *mgr, SaveData *saved, u32 entryIndex, MapSpawnSlot *slot, Character *character) {

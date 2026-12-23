@@ -50,7 +50,7 @@ void PlayStream(StreamSound *stream, s32 number, s32 isStreamNo) {
         if (isStreamNo == 0) {
             number = gPokemonDataTable->mEntries[number].mRecord->mSpeciesNo - 1;
         }
-        SetCurrentSoundArchiveWrapper(&gSound->mUnk_00);
+        SetCurrentSoundArchiveWrapper(&gSound->mSoundArchive);
         if (GetStrmInfo(number)->mPlayerNo == 2) {
             StartStrm(&stream->mStrmPlayer, -1, -1, number, 0);
         } else {
@@ -67,7 +67,7 @@ void PlayStream(StreamSound *stream, s32 number, s32 isStreamNo) {
 
 BOOL IsStreamPlaying(StreamSound *stream) {
     if (stream->mSetupStatus != -1) {
-        SetCurrentSoundArchiveWrapper(&gSound->mUnk_00);
+        SetCurrentSoundArchiveWrapper(&gSound->mSoundArchive);
         if (GetStrmPlayPositionMs(&stream->mStrmPlayer) != 0) {
             return TRUE;
         }
@@ -78,7 +78,7 @@ BOOL IsStreamPlaying(StreamSound *stream) {
 
 void StopStream(StreamSound *stream, s32 fadeFrames) {
     if (stream->mSetupStatus != -1) {
-        SetCurrentSoundArchiveWrapper(&gSound->mUnk_00);
+        SetCurrentSoundArchiveWrapper(&gSound->mSoundArchive);
         StopAllStrm(fadeFrames);
     }
 }

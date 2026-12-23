@@ -14,7 +14,7 @@ void SetCondition4Effect(Character *character, int enabled) {
     if (enabled) {
         if ((*(const u16 *) &character->mConditionFlags & 0x300) <= 0) {
             character->mConditionFlags |= 0x100;
-            character->mUnk_449 = 0;
+            character->mCondition4Frames = 0;
         }
     } else {
         SetCondition4EffectHold(character, 0);

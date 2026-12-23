@@ -98,7 +98,7 @@ void PlayerPad::func_v2(Character *a) {
         held = 0;
     }
     if ((held & 0x4000) != 0) {
-        map = p->mUnk_00;
+        map = p->mAccessMap;
         if (map != NULL) {
             Vec3 *r = p->GetPosition();
             screenY = r->z - map->mLookAtInMap.z - map->mOrigin.z >> 9;

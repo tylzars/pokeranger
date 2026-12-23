@@ -149,7 +149,7 @@ s32 FindYakuScriptId(MissionData *data, Character *character) {
             if (entry->mScriptId == 0) {
                 continue;
             }
-            mapId = character->mUnk_00 != 0 ? character->mUnk_00->mMapId : noMapId;
+            mapId = character->mAccessMap != 0 ? character->mAccessMap->mMapId : noMapId;
             if (entry->mMapId != 0 && entry->mMapId != mapId) {
                 continue;
             }
@@ -193,7 +193,7 @@ s32 FindYakuMessageId(MissionData *data, Character *character) {
             if (entry->mMessageId == 0) {
                 continue;
             }
-            mapId = character->MapAccess::mUnk_00 != 0 ? character->MapAccess::mUnk_00->mMapId : noMapId;
+            mapId = character->MapAccess::mAccessMap != 0 ? character->MapAccess::mAccessMap->mMapId : noMapId;
             if (entry->mMapId != 0 && entry->mMapId != mapId) {
                 continue;
             }
@@ -236,7 +236,7 @@ s32 FindYakuQueuedScriptId(MissionData *data, Character *character) {
             if (entry->mQueuedScriptId == 0) {
                 continue;
             }
-            mapId = character->MapAccess::mUnk_00 != 0 ? character->MapAccess::mUnk_00->mMapId : noMapId;
+            mapId = character->MapAccess::mAccessMap != 0 ? character->MapAccess::mAccessMap->mMapId : noMapId;
             if (entry->mMapId != 0 && entry->mMapId != mapId) {
                 continue;
             }
@@ -279,7 +279,7 @@ s32 FindYakuHelpDoneScriptId(MissionData *data, Yakumono *yakumono) {
             if (entry->mHelpDoneScriptId == 0) {
                 continue;
             }
-            mapId = yakumono->MapAccess::mUnk_00 != 0 ? yakumono->MapAccess::mUnk_00->mMapId : noMapId;
+            mapId = yakumono->MapAccess::mAccessMap != 0 ? yakumono->MapAccess::mAccessMap->mMapId : noMapId;
             if (entry->mMapId != 0 && entry->mMapId != mapId) {
                 continue;
             }

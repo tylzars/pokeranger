@@ -103,7 +103,7 @@ s32 GetCharacterOutlinePalette(Character *character) {
 }
 
 BOOL Character::IsPointInView(Vec3 *position, s32 radius) {
-    if (MapAccess::mUnk_00 != 0) {
+    if (MapAccess::mAccessMap != 0) {
         Vec3 center = *position;
         Vec3 maxCorner;
         Vec3 minCorner;
@@ -122,7 +122,7 @@ BOOL Character::IsPointInView(Vec3 *position, s32 radius) {
             minCorner.y = center.y;
             minCorner.z = center.z - 0x3000;
         }
-        if (IsSpanInMapView(MapAccess::mUnk_00, &maxCorner, &minCorner) == 0) {
+        if (IsSpanInMapView(MapAccess::mAccessMap, &maxCorner, &minCorner) == 0) {
             return FALSE;
         }
     }

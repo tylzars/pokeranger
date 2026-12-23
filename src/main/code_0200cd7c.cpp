@@ -69,7 +69,7 @@ void Player::UpdateMoveInput() {
                 x = mPlayerPad.func_v3();
                 y = mPlayerPad.func_v4();
             }
-            if (mUnk_5f4.mCondition4Timer != 0) {
+            if (mStatusValues.mCondition4Timer != 0) {
                 if (mInputRotation == 0) {
                     x = mPlayerPad.func_v4();
                     y = -mPlayerPad.func_v3();
@@ -116,7 +116,7 @@ void UpdateNpcWallPass(Player *npc) {
     Vec3 movement;
     Vec3 last;
     if (npc->GetMemberIndex() != 255 && npc->mKind == 2) {
-        if (npc->mUnk_564 == 0) {
+        if (npc->mPassingWalls == 0) {
             u8 blocked = npc->mHit;
             movement = *npc->GetPosition();
             Vec3 *lastPosition = &npc->mPrevPos;
@@ -126,31 +126,31 @@ void UpdateNpcWallPass(Player *npc) {
                 blocked = 0;
             }
             if (blocked != 0) {
-                if (npc->mUnk_566 != 0) {
-                    npc->mUnk_565 = npc->mUnk_565 + 1;
+                if (npc->mWallPassTimer != 0) {
+                    npc->mBlockedFrames = npc->mBlockedFrames + 1;
                 }
-                npc->mUnk_566 = 5;
-                if (npc->mUnk_565 > 60) {
-                    npc->mUnk_564 = TRUE;
-                    npc->mUnk_566 = 10;
+                npc->mWallPassTimer = 5;
+                if (npc->mBlockedFrames > 60) {
+                    npc->mPassingWalls = TRUE;
+                    npc->mWallPassTimer = 10;
                 }
-            } else if (npc->mUnk_566 != 0) {
-                npc->mUnk_566 = npc->mUnk_566 - 1;
-                if (npc->mUnk_566 == 0) {
-                    npc->mUnk_565 = 0;
+            } else if (npc->mWallPassTimer != 0) {
+                npc->mWallPassTimer = npc->mWallPassTimer - 1;
+                if (npc->mWallPassTimer == 0) {
+                    npc->mBlockedFrames = 0;
                 }
             }
         } else {
-            if (npc->mUnk_566 != 0) {
-                npc->mUnk_566 = npc->mUnk_566 - 1;
+            if (npc->mWallPassTimer != 0) {
+                npc->mWallPassTimer = npc->mWallPassTimer - 1;
             }
-            if (npc->mUnk_566 == 0) {
+            if (npc->mWallPassTimer == 0) {
                 if (IsProbeAreaFree(*npc, npc->GetPosition()) != 0) {
-                    npc->mUnk_564 = FALSE;
-                    npc->mUnk_565 = 0;
-                    npc->mUnk_566 = 0;
+                    npc->mPassingWalls = FALSE;
+                    npc->mBlockedFrames = 0;
+                    npc->mWallPassTimer = 0;
                 } else {
-                    npc->mUnk_566 = 10;
+                    npc->mWallPassTimer = 10;
                 }
             }
         }

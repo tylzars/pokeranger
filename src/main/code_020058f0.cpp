@@ -55,7 +55,7 @@ Character::Character(Map *b) : CollCommon(0, this), MapAccess(b), MapColl(0x1000
     mMoveInputY = 0;
     mFacingMode = 0;
     mOutlineOffset = 0x400;
-    mUnk_40c = 0;
+    mColorOffset = 0;
     mVertexColor = 0x7fff;
     mTintColor = 0x7fff;
     mTintAlpha = 0;
@@ -67,11 +67,11 @@ Character::Character(Map *b) : CollCommon(0, this), MapAccess(b), MapColl(0x1000
     ConstructColorFadeEx(&mConditionFade, 0, 0);
     ConstructColorFadeEx(&mDamageFlashFade, 0, 0);
     mEffectsHidden = 0;
-    mUnk_44c.mUnk_00 = 0;
-    mUnk_44c.mUnk_04 = 0;
-    mUnk_454.mUnk_00 = 0;
-    mUnk_454.mUnk_04 = 0;
-    mUnk_45c = 0;
+    mCondition8Effect.mUnk_00 = 0;
+    mCondition8Effect.mUnk_04 = 0;
+    mCondition4Effect.mUnk_00 = 0;
+    mCondition4Effect.mUnk_04 = 0;
+    mDataFileRef = 0;
     mControl = 0;
     mScriptControl = 0;
     mTalkScriptId = 0;

@@ -204,7 +204,7 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
             }
             break;
         case 35:
-            if (mUnk_00->IsCaptureActive() != 0) {
+            if (mAccessMap->IsCaptureActive() != 0) {
                 q = GetShapePosition();
                 Map *m = gMapMgr->mCurrentMap;
                 if (m != 0) {
@@ -229,7 +229,7 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
             EndCapturedState();
             break;
         case 50: {
-            MapWeatherLayers *p = &mUnk_00->mWeather;
+            MapWeatherLayers *p = &mAccessMap->mWeather;
             if (p->mPulseKiriOn != 0) {
                 SetMapWeatherPulseKiri(p, 0, 30);
             }

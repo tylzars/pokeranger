@@ -172,7 +172,7 @@ void Yakumono::DrawCharacter() {
             u16 vertexColor;
             u8 value;
             s16 clipHeight;
-            s32 baseColor = mUnk_40c;
+            s32 baseColor = mColorOffset;
             s32 tint = mCommandRunner.mAddColorFade.mColor;
             color = AddColors(baseColor, tint);
             Billboard::mPaletteBlend.mWhiteWeights = color;

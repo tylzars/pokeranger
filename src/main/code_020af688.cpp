@@ -118,7 +118,7 @@ Item::Item(MapObjectSpawnParams *spawn, Map *map, Character *collector) : Charac
         FS_CloseFile(&file);
     }
     if (path != NULL &&
-        LoadObjDescEntries((CachedDataFileRef *) &mUnk_45c, path, gItemObjDescNames, 2, GetObjDescs()) != 0) {
+        LoadObjDescEntries((CachedDataFileRef *) &mDataFileRef, path, gItemObjDescNames, 2, GetObjDescs()) != 0) {
         billboardFiles = GetObjDescs();
         AllocBillboardDescTexture(this, billboardFiles, 2, 1);
     } else {
@@ -232,8 +232,8 @@ void Item::func_020023b8() {
     Vec3 *position;
     s32 divisor;
     s32 touchable;
-    if (mMadeForCollector == 0 && MapAccess::mUnk_00 != 0) {
-        if (MapAccess::mUnk_00->mDarkTintActive != 0) {
+    if (mMadeForCollector == 0 && MapAccess::mAccessMap != 0) {
+        if (MapAccess::mAccessMap->mDarkTintActive != 0) {
             mFlags &= ~COLLISION_FLAG_ENABLED;
         } else {
             touchable = GetItemCollisionRadius(this) > 0 ? 1 : 0;
@@ -342,13 +342,13 @@ void Item::DrawCharacter() {
     if (mDesc == NULL) {
         return;
     }
-    mPaletteBlend.mWhiteWeights = mUnk_40c;
+    mPaletteBlend.mWhiteWeights = mColorOffset;
     mDrawFlags |= 0x100;
     SetBillboardColor(*this, mVertexColor);
     if (mParam != NULL && mParam->mUseTint == 1) {
         color = mTintColor;
         blend = mTintAlpha;
-        if (mFlashes != 0 && (MapAccess::mUnk_00 != 0 ? MapAccess::mUnk_00->mDarkTintActive : 0) == 0) {
+        if (mFlashes != 0 && (MapAccess::mAccessMap != 0 ? MapAccess::mAccessMap->mDarkTintActive : 0) == 0) {
             list = mList;
             listBlend = list->mFlashBlend;
             mixWeight = (listBlend << 14) / (listBlend + blend);
@@ -437,8 +437,8 @@ BOOL Item::TryStartTalkOrScript(s32 playerIndex) {
 }
 
 void Item::UpdateTouchArea() {
-    if (MapAccess::mUnk_00 != 0) {
-        ScreenPoint t = GetMapScreenPosition(&this->MapAccess::mUnk_00, GetPosition());
+    if (MapAccess::mAccessMap != 0) {
+        ScreenPoint t = GetMapScreenPosition(&this->MapAccess::mAccessMap, GetPosition());
         TPTarget::mScreenX = t.mX;
         TPTarget::mScreenY = t.mY;
         TPTarget::mTouchDepth = GetPosition()->z;

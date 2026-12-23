@@ -56,7 +56,7 @@ void Player::DrawCharacter() {
     if ((player->mCharacterFlags & 0xe000) != 0) {
         return;
     }
-    paletteWord = player->mUnk_40c;
+    paletteWord = player->mColorOffset;
     player->mPaletteBlend.mWhiteWeights = paletteWord;
     player->mDrawFlags |= 0x100;
     secondBillboard = player->mExtraBillboard;
@@ -162,14 +162,14 @@ void Player::DrawCharacter() {
         }
     }
     if (atFullHeight != 0) {
-        if (IsEffectAlive(&player->mUnk_7e8) == 0) {
+        if (IsEffectAlive(&player->mSurfaceEffect) == 0) {
             SpawnSurfaceEffect(&terrainEffect, player, i, player->mRideKind != 0);
-            player->mUnk_7e8.mUnk_00 = terrainEffect.mUnk_00;
-            player->mUnk_7e8.mUnk_04 = terrainEffect.mUnk_04;
+            player->mSurfaceEffect.mUnk_00 = terrainEffect.mUnk_00;
+            player->mSurfaceEffect.mUnk_04 = terrainEffect.mUnk_04;
         }
     } else {
-        if (IsEffectAlive(&player->mUnk_7e8) != 0) {
-            StopEffect(&player->mUnk_7e8);
+        if (IsEffectAlive(&player->mSurfaceEffect) != 0) {
+            StopEffect(&player->mSurfaceEffect);
         }
     }
     if (player->mRideKind != 0 && player->mRideAnimator.mBillboard != NULL) {

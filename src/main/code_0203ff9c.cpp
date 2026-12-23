@@ -6,6 +6,6 @@
 
 void SpawnPlainEffect(Unk0206a318C *handle, Character *owner, u32 effectId, Vec3 *position, Vec3 *direction,
                       Vec3 *offset, u16 duration) {
-    SetEffectHandle(handle, SpawnEffect(&owner->mUnk_00->mEffectMgr, effectId, owner, position, direction, offset,
+    SetEffectHandle(handle, SpawnEffect(&owner->mAccessMap->mEffectMgr, effectId, owner, position, direction, offset,
                                         duration, 0, 0, EFFECT_END_ANIM_LOOPS));
 }

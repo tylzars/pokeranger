@@ -764,7 +764,7 @@ BOOL Pokemon::StartRiseAwayState(Character *target) {
 BOOL Pokemon::SetState76Step2(Character *target) {
     if (mState == 0x4c && mStep == 1) {
         SetCharacterHandle((CharacterHandle *) &mOtherObject, target);
-        mTarget = GetMapRecordOrCenter(&mUnk_00, GetSpawnId());
+        mTarget = GetMapRecordOrCenter(&mAccessMap, GetSpawnId());
         mHitKind = 0;
         if (mAnimData10 != 0) {
             SetAnimation(10);

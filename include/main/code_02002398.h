@@ -184,7 +184,7 @@ public:
     /* 400 */ s32 mMoveInputY;
     /* 404 */ s32 mFacingMode;
     /* 408 */ s32 mOutlineOffset;
-    /* 40c */ u16 mUnk_40c;
+    /* 40c */ u16 mColorOffset;
     /* 40e */ u16 mVertexColor;
     /* 410 */ u16 mTintColor;
     /* 412 */ u8 mTintAlpha;
@@ -197,12 +197,12 @@ public:
     /* 420 */ ColorFade mConditionFade;
     /* 434 */ ColorFade mDamageFlashFade;
     /* 448 */ u8 mConditionFrames;
-    /* 449 */ u8 mUnk_449;
+    /* 449 */ u8 mCondition4Frames;
     /* 44a */ u8 mDamageFlashFrames;
     /* 44b */ u8 mEffectsHidden;
-    /* 44c */ Unk0206a318C mUnk_44c;
-    /* 454 */ Unk0206a318C mUnk_454;
-    /* 45c */ s32 mUnk_45c;
+    /* 44c */ Unk0206a318C mCondition8Effect;
+    /* 454 */ Unk0206a318C mCondition4Effect;
+    /* 45c */ s32 mDataFileRef;
     /* 460 */ u8 mUnk_460[0x4];
     /* 464 */ Control *mControl;
     /* 468 */ Control *mScriptControl;

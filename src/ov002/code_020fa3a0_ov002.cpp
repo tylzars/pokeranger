@@ -7151,7 +7151,7 @@ s32 UpdateFieldPlayer(FieldPlayer *a) {
                     k.mPosition.z = v.z;
                     k.mSpawnMapId = 0;
                     k.mSpawnId = 0;
-                    a->mItem = new (TakeFreeCharacter(gCharacterMgr)) Item(&k, p->mUnk_00, p);
+                    a->mItem = new (TakeFreeCharacter(gCharacterMgr)) Item(&k, p->mAccessMap, p);
                 }
                 a->mStep = 1;
                 break;
@@ -9037,7 +9037,7 @@ void MoveCharacterNear(void *unused, Character *character, Character *anchor) {
         sweepEnd = sweepStart;
         AddToVec(&sweepEnd, offset);
         probe = *character;
-        if (SetProbeMap(probe, character->mUnk_00) != 0) {
+        if (SetProbeMap(probe, character->mAccessMap) != 0) {
             for (i = 0; i < stepCount; i++) {
                 if (SweepProbeAgainstWalls(probe, &sweepStart, &sweepEnd) != 0) {
                     Vec3 hitPos = probe.mHitPos;
@@ -9559,7 +9559,7 @@ void FieldPlayer::UpdateHelpers() {
         Vec3 startPos = ((Pokemon *) x)->InitPokemonYakumonoAbility(mActionYakumono);
         character = GetPlayerCharacter(&gGameData->mParties[mPlayerIndex]);
         if (character != NULL) {
-            character->mUnk_60c = 1;
+            character->mFallDisabled = 1;
         }
         RunPlayerTo(mPlayerIndex, &startPos);
         mCamera->LookAtPoint(GetCharacterHandlePosition(&mActionObject), 20);
@@ -9577,7 +9577,7 @@ void FieldPlayer::UpdateHelpers() {
         StartCharacterApproachAction(&mSelectedMember);
         character = GetPlayerCharacter(&gGameData->mParties[mPlayerIndex]);
         if (character != NULL) {
-            character->mUnk_60c = 1;
+            character->mFallDisabled = 1;
         }
         SetPlayerProbeDisabled(mPlayerIndex, 1);
         RunPlayerTo(mPlayerIndex, GetCharacterHandlePosition(&mSelectedMember));
@@ -9627,7 +9627,7 @@ void FieldPlayer::UpdateHelpers() {
             }
             character = GetPlayerCharacter(&gGameData->mParties[mPlayerIndex]);
             if (character != NULL) {
-                character->mUnk_60c = 0;
+                character->mFallDisabled = 0;
             }
             ResetTrail(&gGameData->mParties[mPlayerIndex]);
             SetMapDim(mMap, 0, 0);
@@ -9667,7 +9667,7 @@ void FieldPlayer::UpdateHelpers() {
             }
             character = GetPlayerCharacter(&gGameData->mParties[mPlayerIndex]);
             if (character != NULL) {
-                character->mUnk_60c = 0;
+                character->mFallDisabled = 0;
             }
             ResetTrail(&gGameData->mParties[mPlayerIndex]);
             SetMapDim(mMap, 0, 0);

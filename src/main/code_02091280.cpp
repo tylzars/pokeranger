@@ -118,8 +118,8 @@ BOOL Yakumono::func_0200231c() {
 
 s32 Yakumono::GetReactionValue(s32 listId) {
     YakumonoReaction *reaction;
-    if (MapAccess::mUnk_00 != NULL) {
-        switch (GetSpawnReactionOverride(MapAccess::mUnk_00->mSpawnMgr, mSpawnId)) {
+    if (MapAccess::mAccessMap != NULL) {
+        switch (GetSpawnReactionOverride(MapAccess::mAccessMap->mSpawnMgr, mSpawnId)) {
             case 0:
                 return 4;
             case 1:
@@ -207,8 +207,8 @@ BOOL Yakumono::TryStartTalkOrScript(s32 playerIndex) {
 
 void Yakumono::UpdateTouchArea() {
     ScreenPoint *screenView;
-    if (MapAccess::mUnk_00 != NULL) {
-        ScreenPoint screen = GetMapScreenPosition(&this->MapAccess::mUnk_00, GetPosition());
+    if (MapAccess::mAccessMap != NULL) {
+        ScreenPoint screen = GetMapScreenPosition(&this->MapAccess::mAccessMap, GetPosition());
         s32 x = screen.mX;
         screenView = (ScreenPoint *) (&screen);
         s32 y = screenView->mY;
@@ -468,7 +468,7 @@ BOOL OverrideYakumonoCells(Yakumono *yakumono) {
         return FALSE;
     }
     if (yakumono->mListEntry != NULL && yakumono->mListEntry->mCellRectKind == 1) {
-        map = yakumono->MapAccess::mUnk_00;
+        map = yakumono->MapAccess::mAccessMap;
         if (map == NULL) {
             map = func_02091280_inline(yakumono);
         }
@@ -487,7 +487,7 @@ BOOL OverrideYakumonoCells(Yakumono *yakumono) {
             maxCellX = (center.x + (yakumono->mListEntry->mCellRectMaxX << 9)) / 0x1000;
             minCellZ = (center.z - (yakumono->mListEntry->mCellRectMinZ << 9)) / 0x1000;
             maxCellZ = (center.z - (yakumono->mListEntry->mCellRectMaxZ << 9)) / 0x1000;
-            yakumono->mCellOverrides = AllocMapCellOverrides(yakumono->MapAccess::mUnk_00,
+            yakumono->mCellOverrides = AllocMapCellOverrides(yakumono->MapAccess::mAccessMap,
                                                              (maxCellZ - minCellZ + 1) * (maxCellX - minCellX + 1));
             cellOverride = yakumono->mCellOverrides;
             for (cellZ = minCellZ; cellZ <= maxCellZ; cellZ++) {

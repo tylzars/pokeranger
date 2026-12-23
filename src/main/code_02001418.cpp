@@ -29,7 +29,7 @@ HSN::ControllerStd *gController;
 #pragma thumb on
 
 Game::~Game() {
-    Unk020f500c *b = mSound;
+    SoundMgr *b = mSound;
     if (b != NULL) {
         ReleaseSound(b);
         ::operator delete(b);

@@ -60,9 +60,9 @@ void SpawnYakumonoEffect(YakumonoCommandRunner *commands, Yakumono *yakumono, u3
     position.y += commands->mEffectOffsetY << 9;
     offset.x += commands->mEffectOffsetX << 9;
     offset.y += commands->mEffectOffsetY << 9;
-    if (yakumono->MapAccess::mUnk_00 != 0) {
-        SetEffectHandle(&handle, SpawnEffect(&yakumono->MapAccess::mUnk_00->mEffectMgr, effectId, yakumono, &position,
-                                             0, &offset, 0xffff, 16, 0, 6));
+    if (yakumono->MapAccess::mAccessMap != 0) {
+        SetEffectHandle(&handle, SpawnEffect(&yakumono->MapAccess::mAccessMap->mEffectMgr, effectId, yakumono,
+                                             &position, 0, &offset, 0xffff, 16, 0, 6));
         if (IsEffectAlive(&handle)) {
             commands->mEffectIndex = commands->mEffectIndex + 1;
             if (commands->mEffectIndex == 3) {

@@ -96,7 +96,7 @@ BOOL ModeMgr::RequestIndexedMapChange(s32 playerIndex, s32 mapIndex, s32 recordI
 }
 
 s32 Player::RequestSpawnMapChange(s32 spawnId) {
-    Map *map = mUnk_00;
+    Map *map = mAccessMap;
     s32 requested = 0;
     if (spawnId != -1) {
         MapChangeSpawnView *spawn = (MapChangeSpawnView *) GetObjectSpawn(map->mSpawnMgr, spawnId);

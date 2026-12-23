@@ -148,7 +148,7 @@ BOOL Pokemon::TryStartActionState() {
                 break;
         }
     }
-    if (state == 0 && GetCharacterId() == 0xce && mUnk_00->mWeather.mPulseKiriOn == 0) {
+    if (state == 0 && GetCharacterId() == 0xce && mAccessMap->mWeather.mPulseKiriOn == 0) {
         SetPokemonSpecies(this, 0xcf);
         mSpeciesTimer = 0x30c;
         state = 0x2f;

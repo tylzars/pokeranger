@@ -186,8 +186,9 @@ Yakumono::Yakumono(MapObjectSpawnParams *b, Map *c)
         }
     }
     if (d != 0) {
-        if (LoadObjDescEntries((CachedDataFileRef *) &mUnk_45c, d, gYakumonoObjDescNames, 19, GetObjDescs()) == 0) {
-            LoadObjDescEntries((CachedDataFileRef *) &mUnk_45c, "kanban.dat", gYakumonoObjDescNames, 19, GetObjDescs());
+        if (LoadObjDescEntries((CachedDataFileRef *) &mDataFileRef, d, gYakumonoObjDescNames, 19, GetObjDescs()) == 0) {
+            LoadObjDescEntries((CachedDataFileRef *) &mDataFileRef, "kanban.dat", gYakumonoObjDescNames, 19,
+                               GetObjDescs());
         }
         ObjDescEntry **q = GetObjDescs();
         AllocBillboardDescTexture(this, q, 19, 1);
@@ -356,12 +357,12 @@ Yakumono::~Yakumono() {
 }
 
 BOOL Yakumono::IsPointInView(Vec3 *position, s32 b) {
-    if (MapAccess::mUnk_00 != 0) {
+    if (MapAccess::mAccessMap != 0) {
         if (mDrawDesc != 0) {
             Vec3 v = *position;
             v.x += mDrawDesc->mViewOffsetX << 9;
             v.z -= mDrawDesc->mViewOffsetZ << 9;
-            return IsBoxInMapView(MapAccess::mUnk_00, &v, mDrawDesc->mViewExtentX, mDrawDesc->mViewExtentY);
+            return IsBoxInMapView(MapAccess::mAccessMap, &v, mDrawDesc->mViewExtentX, mDrawDesc->mViewExtentY);
         }
         return Character::IsPointInView(position, 0x9470);
     }

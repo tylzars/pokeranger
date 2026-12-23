@@ -113,17 +113,17 @@ Vec3 ComputeCharacterNextPos(Player *character) {
         ResizeVec(&velocity, speed);
     }
     if (character->mRideKind == 4) {
-        mapParam = (character->mUnk_00)->mParams;
+        mapParam = (character->mAccessMap)->mParams;
         mapParamFlag = mapParam != NULL ? mapParam->mUseRide4 != 0 : FALSE;
         if (mapParamFlag != 0) {
             camera = gModeMgr->GetCamera(character->mPartyIndex);
             if (character->mCameraLookAtSet == 0) {
-                Vec3Result firstViewPos = GetCameraLookAtInMap(camera, character->mUnk_00);
+                Vec3Result firstViewPos = GetCameraLookAtInMap(camera, character->mAccessMap);
                 character->mCameraLookAtX = firstViewPos.x;
                 character->mCameraLookAtY = firstViewPos.y;
                 character->mCameraLookAtZ = firstViewPos.z;
             }
-            Vec3Result viewPos = GetCameraLookAtInMap(camera, character->mUnk_00);
+            Vec3Result viewPos = GetCameraLookAtInMap(camera, character->mAccessMap);
             velocity.z = 0;
             velocity.y = 0;
             velocity.x = 0;
@@ -193,14 +193,14 @@ Vec3 ComputeCharacterNextPos(Player *character) {
     if (position.y < 0) {
         position.y = 0;
     }
-    if (character->mUnk_00 != NULL) {
-        const Vec3 &mapOrigin = GetMapOrigin(&character->mUnk_00);
+    if (character->mAccessMap != NULL) {
+        const Vec3 &mapOrigin = GetMapOrigin(&character->mAccessMap);
         pointX = mapOrigin.x;
         MapHeightValue originY = (MapHeightValue) mapOrigin.y;
         pointZ = mapOrigin.z;
         Vec3 corner;
         Vec3 mapSize;
-        mapSize = GetMapSize(&character->mUnk_00);
+        mapSize = GetMapSize(&character->mAccessMap);
         corner.x = pointX;
         corner.y = originY;
         corner.z = pointZ;

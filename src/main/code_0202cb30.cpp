@@ -512,7 +512,7 @@ void SetPokemonSpecies(Pokemon *pokemon, s32 species) {
     const char *filePath = gPokemonDataTable->mEntries[pokemon->GetCharacterId()].mDataFilePath;
     ObjDescEntry **animSlots = pokemon->GetObjDescs();
     Billboard *billboard = pokemon;
-    LoadBillboardObjDescs((CachedDataFileRef *) &pokemon->mUnk_45c, billboard, filePath, gPokemonObjDescNames, 16,
+    LoadBillboardObjDescs((CachedDataFileRef *) &pokemon->mDataFileRef, billboard, filePath, gPokemonObjDescNames, 16,
                           animSlots, 1);
     pokemon->mRecord = gPokemonDataTable->mEntries[pokemon->GetCharacterId()].mRecord;
     SetShadowSize(&pokemon->mShadow, (pokemon->mRecord->mDrawParams->mShadowSize << 9) / 2);
@@ -620,7 +620,7 @@ void DrawPokemon(Pokemon *pokemon) {
     scaledGreen = GetDivideQuotient();
     s32 scaledBlue = FX_DivS32(blue, 31);
     SetBillboardColor(*pokemon, (scaledBlue << 10) | (scaledRed | (scaledGreen << 5)));
-    pokemon->mPaletteBlend.mWhiteWeights = pokemon->mUnk_40c;
+    pokemon->mPaletteBlend.mWhiteWeights = pokemon->mColorOffset;
     pokemon->mDrawFlags |= 0x100;
     u8 tintAlpha = pokemon->mTintAlpha;
     pokemon->mPaletteBlend.mTintColor = pokemon->mTintColor;

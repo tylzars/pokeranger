@@ -3046,7 +3046,7 @@ void UpdateMiniMap(MenuMiniMapBase *menu) {
                    ((0x388c - GetPlayerCharacter(gGameData->mParties)->GetHeading()) / 0xc91 & 7) + 5);
         SetObjParked(menu->mMapIconObjs[0], IsCharacterShownOnMap(GetPlayerCharacter(gGameData->mParties)) == 0);
         entryCount = 0;
-        map = GetPlayerCharacter(gGameData->mParties)->mUnk_00;
+        map = GetPlayerCharacter(gGameData->mParties)->mAccessMap;
         collEntryCount = map->mCollEntryCount;
         for (i = 1; i < collEntryCount; i++) {
             if (IsMapCollEntryEnabled(map, i) != 0) {

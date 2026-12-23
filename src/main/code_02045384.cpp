@@ -42,7 +42,7 @@ void DrawSegmentChain(SegmentChain *chain) {
             lastPosition = position;
             SetBillboardColor(*chain->mSegments[i].mBillboard, color);
             Billboard *billboard = chain->mSegments[i].mBillboard;
-            billboard->mPaletteBlend.mWhiteWeights = chain->mOwner->mUnk_40c;
+            billboard->mPaletteBlend.mWhiteWeights = chain->mOwner->mColorOffset;
             billboard->mDrawFlags |= 0x100;
             u8 alpha = chain->mOwner->mTintAlpha;
             billboard = chain->mSegments[i].mBillboard;

@@ -87,7 +87,7 @@ void NopSpawnLandingEffects(Map *map, Vec3 *position) {}
 
 // Spawns the surface effect of the terrain under a character.
 void SpawnSurfaceEffect(Unk0206a318C *handle, Player *character, s32 height, s32 isRiding) {
-    Map *map = character->mUnk_00;
+    Map *map = character->mAccessMap;
     Vec3 offset;
     SetVec(&offset, 0, height << 9, 1);
     SetEffectHandle(handle, SpawnEffect(&map->mEffectMgr, GetMapSurfaceEffectId(map, isRiding), character, 0, 0,
@@ -98,7 +98,7 @@ void SpawnSurfaceEffect(Unk0206a318C *handle, Player *character, s32 height, s32
 BOOL Player::TryGetCameraMoveHeading(s32 *heading) {
     if (mCameraLookAtSet != 0) {
         Vec3 movement;
-        const Vec3 &lookAt = GetCameraLookAtInMap(gModeMgr->GetCamera(mPartyIndex), mUnk_00);
+        const Vec3 &lookAt = GetCameraLookAtInMap(gModeMgr->GetCamera(mPartyIndex), mAccessMap);
         movement = lookAt;
         SubtractStoredLookAt(&movement, this);
         if (GetVecLengthXZ(&movement) > 0) {
@@ -115,7 +115,7 @@ void Player::NopPlayerRide() {}
 
 // TRUE near the screen edge or outside it, else whether the last move hit a wall.
 BOOL Player::IsAtScreenEdgeOrHit() {
-    ScreenPoint screenPos = GetMapScreenPosition(&mUnk_00, GetPosition());
+    ScreenPoint screenPos = GetMapScreenPosition(&mAccessMap, GetPosition());
     if (screenPos.mX < 8 || screenPos.mY < 8 || screenPos.mX > 248 || screenPos.mY > 184) {
         return TRUE;
     }
@@ -138,7 +138,7 @@ void Player::ClearVelocity() {
 }
 
 s32 Player::GetStepFgm(s32 terrain) {
-    s32 fgm = GetTerrainStepFgm(&mUnk_00, terrain);
+    s32 fgm = GetTerrainStepFgm(&mAccessMap, terrain);
     switch (mRideKind) {
         case 1:
         case 2:
@@ -160,19 +160,19 @@ s32 Player::IsControlDone() {
 }
 
 void Player::StopCondition4Timer() {
-    mUnk_5f4.mCondition4Timer = 0;
+    mStatusValues.mCondition4Timer = 0;
     SetCondition4Effect(this, FALSE);
 }
 
 void Player::StopSlowTimer() {
-    mUnk_5f4.mSlowTimer = 0;
+    mStatusValues.mSlowTimer = 0;
     SetCondition8Effect(this, FALSE);
 }
 
 void Player::UpdateStatusTimers() {
-    if (mUnk_5f4.mCondition4Timer != 0) {
-        mUnk_5f4.mCondition4Timer = mUnk_5f4.mCondition4Timer - 1;
-        if (mUnk_5f4.mCondition4Timer == 0) {
+    if (mStatusValues.mCondition4Timer != 0) {
+        mStatusValues.mCondition4Timer = mStatusValues.mCondition4Timer - 1;
+        if (mStatusValues.mCondition4Timer == 0) {
             StopCondition4Timer();
         } else if (mInputRotationTimer != 0) {
             mInputRotationTimer = mInputRotationTimer - 1;
@@ -180,9 +180,9 @@ void Player::UpdateStatusTimers() {
             SetRandomInputRotation();
         }
     }
-    if (mUnk_5f4.mSlowTimer != 0) {
-        mUnk_5f4.mSlowTimer = mUnk_5f4.mSlowTimer - 1;
-        if (mUnk_5f4.mSlowTimer == 0) {
+    if (mStatusValues.mSlowTimer != 0) {
+        mStatusValues.mSlowTimer = mStatusValues.mSlowTimer - 1;
+        if (mStatusValues.mSlowTimer == 0) {
             StopSlowTimer();
         }
     }

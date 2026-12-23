@@ -34,6 +34,6 @@ void Pokemon::SetGroundEffect(int enable) {
             mGroundEffect = effect;
         }
     } else if (IsEffectAlive(&mGroundEffect) != 0) {
-        StopEffectBySerial(&mUnk_00->mEffectMgr, &mGroundEffect);
+        StopEffectBySerial(&mAccessMap->mEffectMgr, &mGroundEffect);
     }
 }

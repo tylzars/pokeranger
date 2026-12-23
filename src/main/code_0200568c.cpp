@@ -24,12 +24,12 @@ inline Billboard::~Billboard() {
 }
 
 Character::~Character() {
-    if (MapAccess::mUnk_00) {
-        StopAllEffectsByOwner(&(MapAccess::mUnk_00)->mEffectMgr, this);
+    if (MapAccess::mAccessMap) {
+        StopAllEffectsByOwner(&(MapAccess::mAccessMap)->mEffectMgr, this);
     }
     RemoveActionControl(gCharacterMgr, this);
     RemoveCharacterScript(gCharacterMgr, this);
     UnlinkCharacter(gCharacterMgr, this);
     AddFreeCharacter(gCharacterMgr, this);
-    ReleaseDataFileRef((CachedDataFileRef *) &mUnk_45c);
+    ReleaseDataFileRef((CachedDataFileRef *) &mDataFileRef);
 }

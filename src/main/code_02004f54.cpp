@@ -8,12 +8,12 @@ void SetCondition4EffectHold(Character *character, int enabled) {
     if (enabled) {
         if ((character->mConditionFlags & 0x200) == 0) {
             character->mConditionFlags |= 0x200;
-            character->mUnk_449 = 0;
+            character->mCondition4Frames = 0;
         }
     } else {
         character->mConditionFlags &= ~0x300;
-        if (IsEffectAlive(&character->mUnk_454) != 0) {
-            StopEffect(&character->mUnk_454);
+        if (IsEffectAlive(&character->mCondition4Effect) != 0) {
+            StopEffect(&character->mCondition4Effect);
         }
     }
 }

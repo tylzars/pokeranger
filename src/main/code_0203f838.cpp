@@ -69,7 +69,7 @@ void Pokemon::StartCapturedState() {
     SetCollisionEnabled(0);
     StopRecordEffect();
     StopEffects();
-    StopFollowEffectsByOwner(&mUnk_00->mEffectMgr, this);
+    StopFollowEffectsByOwner(&mAccessMap->mEffectMgr, this);
     SetState(0x5c);
 }
 
@@ -110,7 +110,7 @@ int Pokemon::StartRunToViewEdge() {
     } else {
         side = MapRandomBelow(4);
     }
-    Vec3 target = GetMapOrigin(&mUnk_00);
+    Vec3 target = GetMapOrigin(&mAccessMap);
     s32 margin = 16 - mStateValue;
     s32 width = 0x100 - margin;
     s32 height = 0xc0 - margin;

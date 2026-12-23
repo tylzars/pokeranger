@@ -133,7 +133,7 @@ Character *Player::PlaceRidePokemon() {
         spawn.mSpawnId = -1;
         spawn.mPartyIndex = 0;
         spawn.mUnk_2c = 0;
-        pokemon = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&spawn, mUnk_00);
+        pokemon = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&spawn, mAccessMap);
         SetWaitControl(gCharacterMgr, pokemon);
     }
     return pokemon;
@@ -150,7 +150,7 @@ static inline Unk02008364A IsMemberRidden(Party *party, s32 index) {
 }
 
 BOOL Player::StopRide(Vec3 *goal, s32 isAnimated, s32 param_3) {
-    mUnk_75c = param_3;
+    mRidePokemonLeaves = param_3;
     SetCharacterHandle(&mRideHandle, NULL);
     if (mKind == 1) {
         Party *p = &gGameData->mParties[mPartyIndex];
@@ -302,10 +302,10 @@ void Player::func_v2(CollCommon *other) {
         if (other->CanCollideWithPlayer() == 0) {
             return;
         }
-        if (self->mUnk_00 == NULL) {
+        if (self->mAccessMap == NULL) {
             return;
         }
-        MapParams *mapRecord = self->mUnk_00->mParams;
+        MapParams *mapRecord = self->mAccessMap->mParams;
         s32 isHitIgnored;
         if (mapRecord) {
             isHitIgnored = mapRecord->mPlayerActionsDisabled != 0;

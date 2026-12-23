@@ -140,7 +140,7 @@ void Pokemon::UpdateHealState(Vec3 *velocity) {
         case 14:
             if (IsAnimEnding(&mAnim, mData) != 0) {
                 StopEffects();
-                StopAllEffectsByOwner(&mUnk_00->mEffectMgr, this);
+                StopAllEffectsByOwner(&mAccessMap->mEffectMgr, this);
                 if (mAnimData11 != 0) {
                     SetAnimation(11);
                     mStep = 15;
@@ -379,7 +379,7 @@ void Pokemon::UpdateHoldOthersState(Vec3 *velocity) {
         case 11:
             if (IsAnimEnding(&mAnim, mData) != 0) {
                 SetAnimation(0);
-                mUnk_00->StartWhiteFlash();
+                mAccessMap->StartWhiteFlash();
                 mStep = 20;
             }
             break;

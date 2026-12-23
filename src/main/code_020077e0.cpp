@@ -3,7 +3,7 @@
 #pragma thumb on
 
 Map *GetCharacterHandleMap(CharacterHandle *handle) {
-    return handle->mCharacter->mUnk_00;
+    return handle->mCharacter->mAccessMap;
 }
 
 s32 GetCharacterHandleKind(CharacterHandle *handle) {

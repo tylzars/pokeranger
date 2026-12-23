@@ -520,7 +520,7 @@ BOOL TryStartSpeciesState(Pokemon *pokemon) {
         pokemon->mSpeciesTimerExpired = FALSE;
         switch (pokemon->GetCharacterId()) {
             case 6:
-                RequestEffectFinishByOwner(&pokemon->mUnk_00->mEffectMgr, pokemon);
+                RequestEffectFinishByOwner(&pokemon->mAccessMap->mEffectMgr, pokemon);
                 SetPokemonSpecies(pokemon, 8);
                 pokemon->mSpeciesTimer = MapRandomBelow(60) + 0xe10;
                 return FALSE;
@@ -561,7 +561,7 @@ BOOL TryStartSpeciesState(Pokemon *pokemon) {
                 break;
             case 0xcf:
                 SetPokemonSpecies(pokemon, 0xce);
-                if (pokemon->mUnk_00->mWeather.mPulseKiriOn != 0) {
+                if (pokemon->mAccessMap->mWeather.mPulseKiriOn != 0) {
                     pokemon->SetState(0x30);
                     return TRUE;
                 }
@@ -604,14 +604,14 @@ BOOL TryStartSpeciesState(Pokemon *pokemon) {
     if (pokemon->mKind == 2) {
         switch (pokemon->GetCharacterId()) {
             case 0xce: {
-                MapWeatherLayers *weather = &pokemon->mUnk_00->mWeather;
+                MapWeatherLayers *weather = &pokemon->mAccessMap->mWeather;
                 if (weather->mPulseKiriOn != 0) {
                     SetMapWeatherPulseKiri(weather, 0, 60);
                 }
                 return FALSE;
             }
             case 0xcf:
-                if (pokemon->mUnk_00->mWeather.mPulseKiriOn == 0) {
+                if (pokemon->mAccessMap->mWeather.mPulseKiriOn == 0) {
                     SetPokemonSpecies(pokemon, 0xce);
                 }
                 return FALSE;

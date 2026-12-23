@@ -207,7 +207,7 @@ BOOL GetScreenPointAhead(s32 partyIndex, Unk020346f0D *outPoint, s32 distance) {
     if (character->mControl != NULL) {
         return FALSE;
     }
-    map = character->mUnk_00;
+    map = character->mAccessMap;
     if (map == NULL) {
         return FALSE;
     }

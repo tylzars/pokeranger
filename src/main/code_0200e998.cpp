@@ -32,7 +32,7 @@ void Player::EnterState25(Vec3 *goal) {
         mPos.y = start.y;
         mPos.z = start.z;
     }
-    SpawnOrMoveLaplace(mUnk_00, &start);
+    SpawnOrMoveLaplace(mAccessMap, &start);
     SetupJumpTo(goal);
 }
 
@@ -327,7 +327,7 @@ void Player::EnterState29() {
     mTerrainEnabled = FALSE;
     mUnk_6ec = 0;
     mUnk_6e8 = 0x2000;
-    mUnk_5f4.mStatusFlags = mUnk_5f4.mStatusFlags | 1;
+    mStatusValues.mStatusFlags = mStatusValues.mStatusFlags | 1;
 }
 
 s32 Player::EnterState32() {

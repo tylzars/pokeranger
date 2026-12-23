@@ -1387,7 +1387,7 @@ void SaveMemberState(PartyMember *member) {
                 member->mData.mRecord.mUnk_00B.mPosition.mVec.z = position->z;
                 member->mData.mRecord.mUnk_00B.mHeading = character->GetHeading();
                 member->mData.mRecord.mUnk_00B.mRideKind = character->mRideKind;
-                copy = *(Unk020175a8B *) &character->mUnk_5f4;
+                copy = *(Unk020175a8B *) &character->mStatusValues;
                 member->mData.mRecord.mUnk_00B.mStatusValues.mValues[0] = copy.mValues[0];
                 member->mData.mRecord.mUnk_00B.mStatusValues.mValues[1] = copy.mValues[1];
                 member->mData.mRecord.mUnk_00B.mStatusValues.mValues[2] = copy.mValues[2];
@@ -1865,7 +1865,7 @@ s32 AddPlayerCharacter(Party *party, Character *character, s32 index) {
     s32 kind = character->GetCharacterKind();
     if (kind != 1 && kind == 2) {
         Player *player = (Player *) character;
-        spawnMgr = character->mUnk_00->mSpawnMgr;
+        spawnMgr = character->mAccessMap->mSpawnMgr;
         entry.mPlayerKind = 2;
         entry.mRideKind = 0;
         __clear(zeroes, 12);
@@ -1880,7 +1880,7 @@ s32 AddPlayerCharacter(Party *party, Character *character, s32 index) {
         typeId = character->GetCharacterId();
         x = -1;
         if (typeId == x && player->mKind == 2) {
-            x = player->mUnk_55c;
+            x = player->mCharacterIndex;
         }
         entry.mIds.mCharacterIndex = x;
         entry.mIds.mSpawnId = FindSpawnId(spawnMgr, character);
@@ -2747,7 +2747,7 @@ void UpdateFollowSpacing(Party *party) {
                                        ? party->mMembers[i].mCharacter.mObject
                                        : noCharacter;
             if (character) {
-                Map *map = character->mUnk_00;
+                Map *map = character->mAccessMap;
                 if (map) {
                     s32 radius = character->mViewExtent + 8;
                     s32 margin = -radius;

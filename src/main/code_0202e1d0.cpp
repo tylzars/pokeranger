@@ -453,7 +453,7 @@ void Pokemon::UpdatePulseKiriOnState(Vec3 *velocity) {
             break;
         case 1:
             if (IsAnimEnding(&mAnim, mData) != 0) {
-                weather = &mUnk_00->mWeather;
+                weather = &mAccessMap->mWeather;
                 if (weather->mPulseKiriOn == 0) {
                     SetMapWeatherPulseKiri(weather, 1, 60);
                 }
@@ -478,7 +478,7 @@ void Pokemon::UpdatePulseKiriOffState(Vec3 *velocity) {
     switch (mStep) {
         case 0:
             SetMoveAnimation();
-            origin = GetMapOrigin(&mUnk_00);
+            origin = GetMapOrigin(&mAccessMap);
             mTarget.x = origin.x + 0x10000;
             mTarget.y = origin.y;
             mTarget.z = origin.z + 0xe000;
@@ -487,7 +487,7 @@ void Pokemon::UpdatePulseKiriOffState(Vec3 *velocity) {
             break;
         case 1:
             if (AdvanceMove(velocity, GetWalkSpeed()) != 0) {
-                SetMapWeatherPulseKiri(&mUnk_00->mWeather, 0, 60);
+                SetMapWeatherPulseKiri(&mAccessMap->mWeather, 0, 60);
                 SetAnimation(3);
                 mStateTimer = 0;
                 mStateCounter = 2;
@@ -830,7 +830,7 @@ void Pokemon::UpdateAimedEffectState(Vec3 *velocity) {
                         effectId = 405;
                         break;
                 }
-                StopAllEffectsByOwner(&mUnk_00->mEffectMgr, this);
+                StopAllEffectsByOwner(&mAccessMap->mEffectMgr, this);
             } else {
                 switch (MapRandomBelow(3)) {
                     case 0:
@@ -887,7 +887,7 @@ void Pokemon::UpdateTouchArea() {
     s32 y;
     s32 z;
     s32 t;
-    if (MapAccess::mUnk_00 == NULL) {
+    if (MapAccess::mAccessMap == NULL) {
         return;
     }
     if (mCanHide != 0 && mHidden != 0) {
@@ -921,7 +921,7 @@ void Pokemon::UpdateTouchArea() {
     SetVec(&v, x, y, z);
     w = *GetPosition();
     AddToVec(&v, w);
-    ScreenPoint r = GetMapScreenPosition(&this->MapAccess::mUnk_00, &v);
+    ScreenPoint r = GetMapScreenPosition(&this->MapAccess::mAccessMap, &v);
     TPTarget::mScreenX = r.mX;
     TPTarget::mScreenY = r.mY;
     TPTarget::mTouchDepth = v.z;

@@ -434,13 +434,13 @@ void StartPartyMapColorFade(s32 party, s32 color, s32 frames) {
     Character *leader = GetMemberCharacter(&gGameData->mParties[party], 0);
     switch (color) {
         case 0:
-            SetMapGrayTint(leader->mUnk_00, 0, frames, 0);
+            SetMapGrayTint(leader->mAccessMap, 0, frames, 0);
             break;
         case 1:
-            SetMapGrayTint(leader->mUnk_00, 0, frames, 0xffff);
+            SetMapGrayTint(leader->mAccessMap, 0, frames, 0xffff);
             break;
         case 2:
-            SetMapGrayTint(leader->mUnk_00, 1, frames, 0xffff);
+            SetMapGrayTint(leader->mAccessMap, 1, frames, 0xffff);
             break;
     }
 }
@@ -1402,7 +1402,7 @@ s32 ScriptThread::ScriptIsCharacterOnScreen(s32) {
     s32 isOnScreen = 0;
     Character *character = FindCharacter(gCharacterMgr, characterId);
     if (character != 0 && (character->mCharacterFlags & 0xe000) == 0) {
-        Map *map = character->mUnk_00;
+        Map *map = character->mAccessMap;
         Vec3 *position = character->GetPosition();
         SetFlagIfOnScreen(MakeScreenPixel((Unk020a3c78B) (((position->z - map->mLookAtInMap.z - map->mOrigin.z) >> 9) -
                                                           ((position->y - map->mLookAtInMap.y - map->mOrigin.y) >> 9)),
@@ -1425,7 +1425,7 @@ s32 ScriptThread::ScriptSetCharacterEffect(s32) {
     s32 effectId = gScriptEffectIds[effectNumber];
     Character *character = FindCharacter(gCharacterMgr, characterIndex);
     if (character != NULL) {
-        Map *map = character->mUnk_00;
+        Map *map = character->mAccessMap;
         if (map != NULL) {
             EffectMgr *effects = &map->mEffectMgr;
             if (effectNumber != 0) {
@@ -1567,7 +1567,7 @@ s32 ScriptThread::ScriptPlaceCharacterAtRecord(s32) {
     s32 recordIndex = mStack[mStackTop--];
     Character *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
     if (character != NULL) {
-        Map *map = character->mUnk_00;
+        Map *map = character->mAccessMap;
         if (map != NULL) {
             MapRecord *record = map->GetMapRecord(recordIndex);
             Vec3 position = GetMapRecordPosition(map, record);
@@ -1968,7 +1968,7 @@ s32 ScriptThread::ScriptRequestMapChangeNoScript(s32) {
 s32 ScriptThread::ScriptStartShakePattern(s32) {
     s32 patternId = mStack[mStackTop--];
     Character *player = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
-    Map *map = player->mUnk_00;
+    Map *map = player->mAccessMap;
     if (map != NULL) {
         StartShakePattern(&map->mScreenShake, patternId);
     }
@@ -1977,7 +1977,7 @@ s32 ScriptThread::ScriptStartShakePattern(s32) {
 
 s32 ScriptThread::ScriptStopShakePattern(s32) {
     Character *player = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
-    Map *map = player->mUnk_00;
+    Map *map = player->mAccessMap;
     if (map != NULL) {
         StartShakePattern(&map->mScreenShake, 0);
     }
@@ -1987,7 +1987,7 @@ s32 ScriptThread::ScriptStopShakePattern(s32) {
 s32 ScriptThread::ScriptIsScreenShaking(s32) {
     s32 shaking = 0;
     Character *player = GetMemberCharacter(&gGameData->mParties[mPartyIndex], shaking);
-    Map *map = player->mUnk_00;
+    Map *map = player->mAccessMap;
     if (map != NULL) {
         ScreenShake *shake = &map->mScreenShake;
         if (shake->mRandomShakeEnabled != 0 || shake->mPatternId != 0) {
@@ -2402,7 +2402,7 @@ s32 ScriptThread::ScriptSetDirectionUnchecked(s32) {
 }
 
 s32 ScriptThread::ScriptStartShakePattern2(s32) {
-    Map *map = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_00;
+    Map *map = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mAccessMap;
     if (map != NULL) {
         StartShakePattern2(&map->mScreenShake);
     }
@@ -2410,7 +2410,7 @@ s32 ScriptThread::ScriptStartShakePattern2(s32) {
 }
 
 s32 ScriptThread::ScriptWaitScreenShake(s32) {
-    Map *map = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_00;
+    Map *map = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mAccessMap;
     if (map != NULL) {
         ScreenShake *shake = &map->mScreenShake;
         if (shake->mRandomShakeEnabled != 0 || shake->mPatternId != 0) {
@@ -2534,7 +2534,7 @@ s32 ScriptThread::ScriptRequestCapture(s32) {
         character = FindCharacter(gCharacterMgr, characterId);
     }
     if (character != NULL) {
-        Map *map = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_00;
+        Map *map = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mAccessMap;
         MapCamera *camera = gModeMgr->GetCamera(mPartyIndex);
         ModeMgr *modeMgr = gModeMgr;
         const Vec3 &lookAt = GetCameraLookAtInMap(camera, map);
@@ -2579,7 +2579,7 @@ s32 ScriptThread::ScriptRequestPairCapture(s32) {
         first = second;
         second = NULL;
     }
-    Map *map = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_00;
+    Map *map = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mAccessMap;
     MapCamera *camera = gModeMgr->GetCamera(mPartyIndex);
     ModeMgr *modeMgr = gModeMgr;
     const Vec3 &lookAt = GetCameraLookAtInMap(camera, map);
@@ -2621,7 +2621,7 @@ s32 ScriptThread::ScriptFindNearbyYakumono(s32) {
 
 s32 ScriptThread::ScriptGetPlayerMapId(s32) {
     Character *player = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
-    s32 mapId = player->mUnk_00->mMapId;
+    s32 mapId = player->mAccessMap->mMapId;
     mStack[++mStackTop] = mapId;
     return 3;
 }
@@ -2629,14 +2629,14 @@ s32 ScriptThread::ScriptGetPlayerMapId(s32) {
 s32 ScriptThread::ScriptShowMapWeatherKiri3(s32) {
     s32 frames = mStack[mStackTop--];
     Character *player = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
-    SetMapWeatherKiri3(&player->mUnk_00->mWeather, TRUE, frames);
+    SetMapWeatherKiri3(&player->mAccessMap->mWeather, TRUE, frames);
     return 3;
 }
 
 s32 ScriptThread::ScriptHideMapWeatherKiri3(s32) {
     s32 frames = mStack[mStackTop--];
     Character *player = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
-    SetMapWeatherKiri3(&player->mUnk_00->mWeather, FALSE, frames);
+    SetMapWeatherKiri3(&player->mAccessMap->mWeather, FALSE, frames);
     return 3;
 }
 
@@ -2668,9 +2668,9 @@ s32 ScriptThread::ScriptSpawnPokemonMember(s32) {
     spawnData.mKind = 1;
     spawnData.mPlayerIndex = mPartyIndex;
     spawnData.mUnk_2a = 0;
-    Character *pokemon =
-        SpawnPartyCharacter(&gGameData->mParties[mPartyIndex],
-                            InsertPokemonMember(&gGameData->mParties[mPartyIndex], &spawnData, 0, -1), player->mUnk_00);
+    Character *pokemon = SpawnPartyCharacter(&gGameData->mParties[mPartyIndex],
+                                             InsertPokemonMember(&gGameData->mParties[mPartyIndex], &spawnData, 0, -1),
+                                             player->mAccessMap);
     SetWaitControl(gCharacterMgr, pokemon);
     mStack[++mStackTop] = FindOrAddCharacterHandle(gCharacterMgr, pokemon);
     return 3;
@@ -2717,7 +2717,7 @@ s32 ScriptThread::ScriptSpawnEffect(s32) {
     s32 effectId = mStack[mStackTop--];
     Character *player = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
     if (player != NULL) {
-        Map *map = player->mUnk_00;
+        Map *map = player->mAccessMap;
         if (map != NULL) {
             Vec3 position = GetMapPointPosition(gScriptMgr, pointId);
             Unk0206a318C effect;
@@ -2734,7 +2734,7 @@ s32 ScriptThread::ScriptSpawnAnimLoopEffect(s32) {
     s32 effectId = mStack[mStackTop--];
     Character *player = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
     if (player != NULL) {
-        Map *map = player->mUnk_00;
+        Map *map = player->mAccessMap;
         if (map != NULL) {
             Vec3 position = GetMapPointPosition(gScriptMgr, pointId);
             Unk0206a318C effect;
@@ -2863,7 +2863,7 @@ s32 ScriptThread::ScriptPushMapPoint(s32) {
     s32 cellX = mStack[mStackTop--];
     mStack[++mStackTop] =
         PushMapPoint(gScriptMgr, cellX, cellY,
-                     GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_00->mMapId, mStack[74]);
+                     GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mAccessMap->mMapId, mStack[74]);
     return 3;
 }
 
@@ -2871,9 +2871,9 @@ s32 ScriptThread::ScriptPushOffsetMapPoint(s32) {
     s32 offsetY = mStack[mStackTop--];
     s32 offsetX = mStack[mStackTop--];
     Vec3 base = GetMapPointPosition(gScriptMgr, mStack[mStackTop--]);
-    mStack[++mStackTop] =
-        PushMapPointAtPosition(gScriptMgr, base, offsetX, offsetY,
-                               GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_00->mMapId, mStack[74]);
+    mStack[++mStackTop] = PushMapPointAtPosition(
+        gScriptMgr, base, offsetX, offsetY,
+        GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mAccessMap->mMapId, mStack[74]);
     return 3;
 }
 
@@ -2883,9 +2883,9 @@ s32 ScriptThread::ScriptPushCharacterOffsetPoint(s32) {
     Character *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
     if (character != NULL) {
         Vec3 position = *character->GetPosition();
-        if (character->mUnk_00 != NULL) {
-            mStack[++mStackTop] =
-                PushMapPointAtPosition(gScriptMgr, position, offsetX, offsetY, character->mUnk_00->mMapId, mStack[74]);
+        if (character->mAccessMap != NULL) {
+            mStack[++mStackTop] = PushMapPointAtPosition(gScriptMgr, position, offsetX, offsetY,
+                                                         character->mAccessMap->mMapId, mStack[74]);
         } else {
             mStack[++mStackTop] = 0;
         }
@@ -2897,14 +2897,14 @@ s32 ScriptThread::ScriptPushCharacterOffsetPoint(s32) {
 
 s32 ScriptThread::ScriptGetMapPointX(s32) {
     Vec3 point = GetMapPointPosition(gScriptMgr, mStack[mStackTop--]);
-    Vec3 origin = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_00->mOrigin;
+    Vec3 origin = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mAccessMap->mOrigin;
     mStack[++mStackTop] = (point.x - origin.x) >> 9;
     return 3;
 }
 
 s32 ScriptThread::ScriptGetMapPointY(s32) {
     Vec3 point = GetMapPointPosition(gScriptMgr, mStack[mStackTop--]);
-    Vec3 origin = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_00->mOrigin;
+    Vec3 origin = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mAccessMap->mOrigin;
     mStack[++mStackTop] = (point.y - origin.y) >> 9;
     return 3;
 }
@@ -3185,7 +3185,7 @@ s32 ScriptThread::ScriptProcessTargetCharacter(s32) {
                 character = SpawnPartyCharacter(
                     &gGameData->mParties[mPartyIndex],
                     InsertPokemonMember(&gGameData->mParties[mPartyIndex], &spawnData, characterId, -1),
-                    leader->mUnk_00);
+                    leader->mAccessMap);
                 SetWaitControl(gCharacterMgr, character);
                 mStack[++mStackTop] = FindOrAddCharacterHandle(gCharacterMgr, character);
                 break;
@@ -4121,7 +4121,7 @@ s32 ScriptThread::ScriptExecMission(s32 isResumed) {
 
 s32 ScriptThread::ScriptExecMap(s32) {
     s32 command = mStack[mStackTop--];
-    Map *map = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_00;
+    Map *map = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mAccessMap;
     switch (command) {
         case 0:
             StartMapAnimByIndex(map, mStack[mStackTop--]);
@@ -4485,7 +4485,7 @@ s32 ScriptThread::ScriptExecPlayer(s32 isWaiting) {
             spawn.mPosition.mVec = position;
             spawn.mHeading = 0;
             Character *character = new (TakeFreeCharacter(gCharacterMgr))
-                Player(&spawn, GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_00);
+                Player(&spawn, GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mAccessMap);
             mStack[++mStackTop] = FindOrAddCharacterHandle(gCharacterMgr, character);
             break;
         }
@@ -4580,7 +4580,7 @@ void ReloadSoundForBaseSeq(s32 partyIndex, s32 seqId, s32 fadeFrames) {
     gModeMgr->LoadKind0SoundGroup(3);
     gModeMgr->LoadKind0SoundGroup(2);
     gModeMgr->LoadKind1SoundGroup(6);
-    LoadMapSoundGroup(GetMemberCharacter(&gGameData->mParties[partyIndex], 0)->mUnk_00);
+    LoadMapSoundGroup(GetMemberCharacter(&gGameData->mParties[partyIndex], 0)->mAccessMap);
     gModeMgr->SetBaseSoundSeq(seqId, fadeFrames);
 }
 
@@ -4692,14 +4692,14 @@ s32 ScriptThread::ScriptExecSound(s32) {
             if (x < 0) {
                 x = 0;
             }
-            Map *map = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_00;
+            Map *map = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mAccessMap;
             SetMapFgmPointVolumeScale(map, x != 100 ? x * 40 : 0x1000);
             mStack[++mStackTop] = 0;
             break;
         }
         case 13: {
             s32 x = mStack[mStackTop--];
-            Map *map = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_00;
+            Map *map = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mAccessMap;
             if (map->mSpecial != NULL) {
                 map->mSpecial->AddScriptFgm(x);
             }
@@ -4708,7 +4708,7 @@ s32 ScriptThread::ScriptExecSound(s32) {
         }
         case 14: {
             s32 x = mStack[mStackTop--];
-            Map *map = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_00;
+            Map *map = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mAccessMap;
             s32 y = mStack[mStackTop--];
             if (map->mSpecial != NULL) {
                 map->mSpecial->StopScriptFgm(x, y);
@@ -4950,7 +4950,7 @@ s32 ScriptThread::ScriptStartMoveToMapPoint(s32) {
 }
 
 s32 ScriptThread::ScriptExecCompe(s32) {
-    Map *map = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_00;
+    Map *map = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mAccessMap;
     s32 command = mStack[mStackTop--];
     s32 count = 0;
     s32 i;
@@ -5117,7 +5117,7 @@ s32 ScriptThread::ScriptProcessCharacter(s32) {
         request.mKind = 1;
         request.mPartyIndex = mPartyIndex;
         request.mUnk_2a = 0;
-        Pokemon *character = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&request, leader->mUnk_00);
+        Pokemon *character = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&request, leader->mAccessMap);
         SetWaitControl(gCharacterMgr, character);
         mStack[++mStackTop] = FindOrAddCharacterHandle(gCharacterMgr, character);
         character->mCharacterFlags |= 0x80000;
@@ -5170,13 +5170,13 @@ s32 ScriptThread::ScriptProcessCharacter(s32) {
                 request.mUnk_2a = 0;
                 u16 oldValue = character->mSpawnCharacterId;
                 delete character;
-                character = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&request, leader->mUnk_00);
+                character = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&request, leader->mAccessMap);
                 SetWaitControl(gCharacterMgr, character);
                 mStack[++mStackTop] = FindOrAddCharacterHandle(gCharacterMgr, character);
                 character->mCharacterFlags |= 0x80000;
                 character->mSpawnCharacterId = oldValue;
                 if (request.mSpawnId != -1) {
-                    MapSpawnMgr *spawner = leader->mUnk_00->mSpawnMgr;
+                    MapSpawnMgr *spawner = leader->mAccessMap->mSpawnMgr;
                     if (spawner != NULL) {
                         SetSpawnSlotCharacter(spawner, character, character->GetSpawnId());
                     }
@@ -5222,7 +5222,7 @@ s32 ScriptThread::ScriptPushMidpoint(s32) {
     s32 mapId;
     s32 command;
     command = mStack[mStackTop--];
-    mapId = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_00->mMapId;
+    mapId = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mAccessMap->mMapId;
     switch (command) {
         case 0: {
             Vec3 *firstPosition = FindCharacter(gCharacterMgr, mStack[mStackTop--])->GetPosition();
@@ -5308,7 +5308,7 @@ void RequestListedCapture(ScriptMgr *mgr, s32 partyIndex, s32 captureMapId, s32 
     Player *leader = GetMemberCharacter(&gGameData->mParties[partyIndex], 0);
     MapCamera *camera = gModeMgr->GetCamera(partyIndex);
     ModeMgr *modeMgr = gModeMgr;
-    Vec3Result lookAt = GetCameraLookAtInMap(camera, leader->mUnk_00);
+    Vec3Result lookAt = GetCameraLookAtInMap(camera, leader->mAccessMap);
     CaptureRequest request = modeMgr->MakeCaptureRequest(&lookAt, 0);
     request.mPartyIndex = partyIndex;
     request.mPokemonCount = entryCount;

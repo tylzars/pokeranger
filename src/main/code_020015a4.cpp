@@ -15,7 +15,7 @@ Game::Game() : mUnk_04(), mInputMgr(), mModeMgr() {
     mResetCallback = NULL;
     u32 b = (u32) AllocBlock(0x6df60);
     b = b + (0x40 - (b & 0x3f));
-    Unk020f500c *c = (Unk020f500c *) ::operator new(0xa8);
+    SoundMgr *c = (SoundMgr *) ::operator new(0xa8);
     if (c != NULL) {
         c = InitSound(c, (void *) b, 0x6df40);
     }

@@ -36,7 +36,7 @@ void Pokemon::EndCapturedState() {
     if (IsSpecies230To235() != 0 && b >= 100) {
         int c = GetCharacterId();
         if (c == 231 || c == 233 || c == 235) {
-            mUnk_00->RequestStopCapture();
+            mAccessMap->RequestStopCapture();
             SetState(115);
         } else {
             mStateValue = 1;

@@ -12,46 +12,46 @@
 #include "code_020be1a8.h"
 #include "code_020bf404.h"
 
-Unk020f500c *gSound;
+SoundMgr *gSound;
 
 #pragma thumb on
 #pragma optimization_level 0
 
-Unk020f500c *InitSound(Unk020f500c *sound, void *heapStart, u32 heapSize, ...) {
-    sound->mUnk_90 = 0;
-    sound->mUnk_9c = heapStart;
-    sound->mUnk_a0 = heapSize;
-    sound->mUnk_a4 = 127;
+SoundMgr *InitSound(SoundMgr *sound, void *heapStart, u32 heapSize, ...) {
+    sound->mSeqHandleIndex = 0;
+    sound->mSoundHeapStart = heapStart;
+    sound->mSoundHeapSize = heapSize;
+    sound->mSeqVolume = 127;
     gSound = sound;
     NNS_SndInit();
-    sound->mUnk_8c = NNS_SndHeapCreate(heapStart, heapSize);
-    HandleInit(&sound->mUnk_94[0]);
-    HandleInit(&sound->mUnk_94[1]);
+    sound->mSoundHeap = NNS_SndHeapCreate(heapStart, heapSize);
+    HandleInit(&sound->mSeqHandles[0]);
+    HandleInit(&sound->mSeqHandles[1]);
     return sound;
 }
 
-Unk020f500c *ReleaseSound(Unk020f500c *sound) {
-    NNS_SndHeapClear(sound->mUnk_8c);
+SoundMgr *ReleaseSound(SoundMgr *sound) {
+    NNS_SndHeapClear(sound->mSoundHeap);
     gSound = NULL;
     return sound;
 }
 
-BOOL LoadSoundArchive(Unk020f500c *sound, const u8 *path, ...) {
+BOOL LoadSoundArchive(SoundMgr *sound, const u8 *path, ...) {
     BOOL isSetUp;
-    ArcInit(&sound->mUnk_00, path, sound->mUnk_8c, 0);
-    isSetUp = NNS_SndArcPlayerSetup(sound->mUnk_8c) != 0;
+    ArcInit(&sound->mSoundArchive, path, sound->mSoundHeap, 0);
+    isSetUp = NNS_SndArcPlayerSetup(sound->mSoundHeap) != 0;
     return isSetUp;
 }
 
-void ReloadSoundArchive(Unk020f500c *sound) {
-    NNS_SndHeapClear(sound->mUnk_8c);
-    ArcSetup(&sound->mUnk_00, sound->mUnk_8c, 0);
+void ReloadSoundArchive(SoundMgr *sound) {
+    NNS_SndHeapClear(sound->mSoundHeap);
+    ArcSetup(&sound->mSoundArchive, sound->mSoundHeap, 0);
 }
 
-BOOL LoadSoundGroup(Unk020f500c *sound, s32 groupNo, ...) {
+BOOL LoadSoundGroup(SoundMgr *sound, s32 groupNo, ...) {
     BOOL isLoaded;
-    SetCurrentSoundArchive(&sound->mUnk_00);
-    isLoaded = NNS_SndArcLoadGroup(groupNo, sound->mUnk_8c);
+    SetCurrentSoundArchive(&sound->mSoundArchive);
+    isLoaded = NNS_SndArcLoadGroup(groupNo, sound->mSoundHeap);
     if (isLoaded != 0) {
         0;
     } else {
@@ -60,17 +60,17 @@ BOOL LoadSoundGroup(Unk020f500c *sound, s32 groupNo, ...) {
     return isLoaded != 0;
 }
 
-s32 SaveSoundHeapState(Unk020f500c *sound) {
-    s32 level = NNS_SndHeapSaveState(sound->mUnk_8c);
+s32 SaveSoundHeapState(SoundMgr *sound) {
+    s32 level = NNS_SndHeapSaveState(sound->mSoundHeap);
     if (level == -1) {
         0;
     }
     return level;
 }
 
-void LoadSoundHeapState(Unk020f500c *sound, s32 level) {
+void LoadSoundHeapState(SoundMgr *sound, s32 level) {
     if (level > 0) {
-        NNS_SndHeapLoadState(sound->mUnk_8c, level);
+        NNS_SndHeapLoadState(sound->mSoundHeap, level);
     } else {
         ReloadSoundArchive(sound);
     }
@@ -80,11 +80,11 @@ void UpdateSound() {
     NNS_SndMain();
 }
 
-BOOL StartSoundSeq(Unk020f500c *sound, s32 seqNo, s32 fadeFrames, ...) {
+BOOL StartSoundSeq(SoundMgr *sound, s32 seqNo, s32 fadeFrames, ...) {
     BOOL isLoaded;
     BOOL isStarted;
-    SetCurrentSoundArchive(&sound->mUnk_00);
-    isLoaded = ArcLoadSeq(seqNo, sound->mUnk_8c);
+    SetCurrentSoundArchive(&sound->mSoundArchive);
+    isLoaded = ArcLoadSeq(seqNo, sound->mSoundHeap);
     if (isLoaded != 0) {
         0;
     } else {
@@ -93,27 +93,27 @@ BOOL StartSoundSeq(Unk020f500c *sound, s32 seqNo, s32 fadeFrames, ...) {
     if (isLoaded == 0) {
         return FALSE;
     }
-    isStarted = NNS_SndArcPlayerStartSeq(&sound->mUnk_94[sound->mUnk_90], seqNo) != 0;
+    isStarted = NNS_SndArcPlayerStartSeq(&sound->mSeqHandles[sound->mSeqHandleIndex], seqNo) != 0;
     if (isStarted != 0 && fadeFrames > 0) {
-        NNS_SndPlayerMoveVolume(&sound->mUnk_94[sound->mUnk_90], 0, 0);
-        NNS_SndPlayerMoveVolume(&sound->mUnk_94[sound->mUnk_90], sound->mUnk_a4, fadeFrames);
+        NNS_SndPlayerMoveVolume(&sound->mSeqHandles[sound->mSeqHandleIndex], 0, 0);
+        NNS_SndPlayerMoveVolume(&sound->mSeqHandles[sound->mSeqHandleIndex], sound->mSeqVolume, fadeFrames);
     } else {
-        NNS_SndPlayerMoveVolume(&sound->mUnk_94[sound->mUnk_90], sound->mUnk_a4, 0);
+        NNS_SndPlayerMoveVolume(&sound->mSeqHandles[sound->mSeqHandleIndex], sound->mSeqVolume, 0);
     }
     return isStarted;
 }
 
-u32 StopSoundSeq(Unk020f500c *sound, u32 fadeFrames, ...) {
-    SetCurrentSoundArchive(&sound->mUnk_00);
-    return NNS_SndPlayerStopSeq(&sound->mUnk_94[sound->mUnk_90], fadeFrames);
+u32 StopSoundSeq(SoundMgr *sound, u32 fadeFrames, ...) {
+    SetCurrentSoundArchive(&sound->mSoundArchive);
+    return NNS_SndPlayerStopSeq(&sound->mSeqHandles[sound->mSeqHandleIndex], fadeFrames);
 }
 
-BOOL IsSoundSeqPlaying(Unk020f500c *sound) {
-    SetCurrentSoundArchive(&sound->mUnk_00);
-    return IsSoundHandlePlaying(sound, &sound->mUnk_94[sound->mUnk_90]);
+BOOL IsSoundSeqPlaying(SoundMgr *sound) {
+    SetCurrentSoundArchive(&sound->mSoundArchive);
+    return IsSoundHandlePlaying(sound, &sound->mSeqHandles[sound->mSeqHandleIndex]);
 }
 
-void StopAllSoundSeqs(Unk020f500c *sound, ...) {
-    SetCurrentSoundArchive(&sound->mUnk_00);
+void StopAllSoundSeqs(SoundMgr *sound, ...) {
+    SetCurrentSoundArchive(&sound->mSoundArchive);
     NNS_SndPlayerStopSeqAll(*(u32 *) (&sound + 1));
 }

@@ -200,7 +200,7 @@ Vec3 PickWanderPoint(Pokemon *character) {
                 maxZ = 0xaa;
                 break;
         }
-        point = GetMapOrigin(&character->mUnk_00);
+        point = GetMapOrigin(&character->mAccessMap);
         point.x = point.x + ((minX + MapRandomBelow(maxX - minX)) << 9);
         point.z = point.z + ((minZ + MapRandomBelow(maxZ - minZ)) << 9);
     } else {
@@ -294,7 +294,7 @@ void PickMoveTarget(Pokemon *pokemon) {
 
 Vec3 GetViewSidePoint(Pokemon *character, int farSide) {
     Vec3 position = *character->GetPosition();
-    ScreenPoint screenPos = GetMapScreenPosition(&character->mUnk_00, &position);
+    ScreenPoint screenPos = GetMapScreenPosition(&character->mAccessMap, &position);
     s32 screenX;
     if (farSide != 0) {
         if (screenPos.mX > 0x80) {
@@ -319,7 +319,7 @@ Vec3 GetViewSidePoint(Pokemon *character, int farSide) {
 }
 
 BOOL IsNearViewSide(Pokemon *character) {
-    ScreenPoint screenPos = GetMapScreenPosition(&character->mUnk_00, character->GetPosition());
+    ScreenPoint screenPos = GetMapScreenPosition(&character->mAccessMap, character->GetPosition());
     if (screenPos.mX < 0x40 || screenPos.mX > 0xc0) {
         return TRUE;
     }
@@ -333,7 +333,7 @@ BOOL HasRisenOutOfView(Pokemon *character) {
     } else {
         margin = margin + (margin >> 1);
     }
-    ScreenPoint screenPos = GetMapScreenPosition(&character->mUnk_00, character->GetPosition());
+    ScreenPoint screenPos = GetMapScreenPosition(&character->mAccessMap, character->GetPosition());
     if (screenPos.mY << 9 < -margin) {
         if (character->GetPosition()->y > 0xc000) {
             return TRUE;
@@ -343,7 +343,7 @@ BOOL HasRisenOutOfView(Pokemon *character) {
 }
 
 BOOL IsHeadingOutOfView(Pokemon *character) {
-    Vec3 origin = GetMapOrigin(&character->mUnk_00);
+    Vec3 origin = GetMapOrigin(&character->mAccessMap);
     Vec3 position = *character->GetPosition();
     if (position.x > origin.x + 0x5000 && position.x < origin.x + 0x1b000 && position.z > origin.z + 0x5000 &&
         position.z < origin.z + 0x13000) {
@@ -360,7 +360,7 @@ BOOL IsHeadingOutOfView(Pokemon *character) {
 }
 
 BOOL IsFullyInView(Pokemon *character) {
-    Vec3 origin = GetMapOrigin(&character->mUnk_00);
+    Vec3 origin = GetMapOrigin(&character->mAccessMap);
     Vec3 position = *character->GetPosition();
     s32 radius = character->mRecord->mSize << 9;
     s32 margin = radius + (radius >> 1);
@@ -406,7 +406,7 @@ BOOL ShouldLeaveMap(Pokemon *pokemon) {
     if (gModeMgr->IsTrialRequested(0) != 0) {
         return FALSE;
     }
-    if (pokemon->mUnk_00->GetTimeRemaining() < 60) {
+    if (pokemon->mAccessMap->GetTimeRemaining() < 60) {
         return TRUE;
     }
     if (pokemon->mTimeLimitTimer == 0) {
@@ -458,7 +458,7 @@ Pokemon *SpawnPokemonFromCharacter(Pokemon *character, int species, Vec3 *positi
     params.mPartyIndex = 1;
     params.mUnk_2a = 0;
     params.mUnk_2c = character;
-    return new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&params, character->mUnk_00);
+    return new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&params, character->mAccessMap);
 }
 
 Yakumono *SpawnYakumonoFromCharacter(Pokemon *character, int yakumonoId, Vec3 *position) {
@@ -469,8 +469,8 @@ Yakumono *SpawnYakumonoFromCharacter(Pokemon *character, int yakumonoId, Vec3 *p
     params.mPosition.z = position->z;
     params.mSpawnMapId = character->GetSpawnMapId();
     params.mSpawnId = character->GetSpawnId();
-    Yakumono *yakumono = new (TakeFreeCharacter(gCharacterMgr)) Yakumono(&params, character->mUnk_00);
-    SetSpawnSlotCharacter(character->mUnk_00->mSpawnMgr, yakumono, character->mSpawnId);
+    Yakumono *yakumono = new (TakeFreeCharacter(gCharacterMgr)) Yakumono(&params, character->mAccessMap);
+    SetSpawnSlotCharacter(character->mAccessMap->mSpawnMgr, yakumono, character->mSpawnId);
     yakumono->mSpawnCharacterId = character->mSpawnCharacterId;
     return yakumono;
 }
@@ -498,7 +498,7 @@ void SpawnCharacterEffect(Unk0206a318C *handle, Pokemon *character, u32 effectId
     if (effectId - 0x19c <= 1) {
         u = 4;
     }
-    EffectEmitter *r = SpawnEffect(&character->mUnk_00->mEffectMgr, effectId, character, position, direction, offset,
+    EffectEmitter *r = SpawnEffect(&character->mAccessMap->mEffectMgr, effectId, character, position, direction, offset,
                                    duration, u, character->mEffectStrength, EFFECT_END_ANIM_LOOPS);
     SetEffectHandle(handle, r);
     SetEffectViewCull(handle, FALSE);

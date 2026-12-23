@@ -8,7 +8,7 @@ Vec3 GetFocusPosition(Pokemon *object) {
     if (object->mKind == 0) {
         position = *GetPlayerPosition();
     } else {
-        position = GetMapOrigin(&object->mUnk_00);
+        position = GetMapOrigin(&object->mAccessMap);
         position.x = position.x + 0x10000;
         position.z = position.z + 0xc000;
     }

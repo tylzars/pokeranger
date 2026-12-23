@@ -191,7 +191,7 @@ void InitYakumonoSpawns(Yakumono *yakumono) {
     s32 k;
     spawn = 0;
     if (yakumono->mSpawnId != -1) {
-        Map *map = yakumono->MapAccess::mUnk_00;
+        Map *map = yakumono->MapAccess::mAccessMap;
         if (map == 0) {
             map = FindYakumonoMap(yakumono);
         }
@@ -234,9 +234,9 @@ void InitYakumonoSpawns(Yakumono *yakumono) {
                 }
                 if (yakumono->mUnk_5d4[i].mUnk_10 != 0) {
                     PokemonRecord *record = gPokemonDataTable->mEntries[yakumono->mUnk_5d4[i].mUnk_10].mRecord;
-                    if (yakumono->MapAccess::mUnk_00 != 0) {
+                    if (yakumono->MapAccess::mAccessMap != 0) {
                         u16 speciesNo = record->mSpeciesNo;
-                        u8 *speciesCounts = yakumono->MapAccess::mUnk_00->mSpeciesCaptureCounts;
+                        u8 *speciesCounts = yakumono->MapAccess::mAccessMap->mSpeciesCaptureCounts;
                         if (speciesCounts != 0) {
                             speciesCounts[speciesNo] &= 1;
                         }
@@ -441,7 +441,7 @@ enum Unk020935ecA { Unk020935ecA_0 = 10000 };
 
 // Volume falls off with the screen distance from the centre
 void SetYakumonoVolumeByDistance(Yakumono *yakumono) {
-    ScreenPoint screenPoint = GetMapScreenPosition(&yakumono->MapAccess::mUnk_00, yakumono->GetPosition());
+    ScreenPoint screenPoint = GetMapScreenPosition(&yakumono->MapAccess::mAccessMap, yakumono->GetPosition());
     s32 x = screenPoint.mX - 128;
     s32 y;
     if (x < 0) {

@@ -61,14 +61,14 @@ void UpdateCharacterTintAndEffects(Character *character) {
     u8 alpha;
     u8 isHidden;
     UpdateCharacterInView(character);
-    character->mUnk_40c = 0;
+    character->mColorOffset = 0;
     character->mVertexColor = 0x7fff;
     if ((character->mCharacterFlags & 0x10000) == 0) {
-        color = GetMapTintColor0(&character->mUnk_00);
+        color = GetMapTintColor0(&character->mAccessMap);
         character->mVertexColor = MultiplyColors(character->mVertexColor, color);
     }
     if ((character->mCharacterFlags & 0x20000) == 0) {
-        color = GetMapTintColor3(&character->mUnk_00);
+        color = GetMapTintColor3(&character->mAccessMap);
         character->mVertexColor = MultiplyColors(character->mVertexColor, color);
     }
     character->mTintColor = 0;
@@ -117,32 +117,32 @@ void UpdateCharacterTintAndEffects(Character *character) {
         offset = character->func_02002434();
         pos = *character->GetPosition();
         AddToVec(&pos, offset);
-        SetEffectHandle(
-            &handle, SpawnEffect(&character->mUnk_00->mEffectMgr, 0x7d, character, &pos, NULL, NULL, 0xffff, 0, 0, 6));
-        character->mUnk_44c.mUnk_00 = handle.mUnk_00;
-        character->mUnk_44c.mUnk_04 = handle.mUnk_04;
+        SetEffectHandle(&handle, SpawnEffect(&character->mAccessMap->mEffectMgr, 0x7d, character, &pos, NULL, NULL,
+                                             0xffff, 0, 0, 6));
+        character->mCondition8Effect.mUnk_00 = handle.mUnk_00;
+        character->mCondition8Effect.mUnk_04 = handle.mUnk_04;
     }
     flags = character->mConditionFlags;
     if ((flags & 0x200) != 0) {
-        character->mUnk_449++;
+        character->mCondition4Frames++;
     } else if ((flags & 0x100) != 0) {
-        character->mUnk_449++;
-        if (character->mUnk_449 == 120) {
+        character->mCondition4Frames++;
+        if (character->mCondition4Frames == 120) {
             SetCondition4EffectHold(character, 1);
         }
     }
     if ((character->mConditionFlags & 0x300) > 0) {
-        if (IsEffectAlive(&character->mUnk_454) == 0) {
+        if (IsEffectAlive(&character->mCondition4Effect) == 0) {
             if (character->mEffectsHidden == 0) {
                 emitOffset = character->func_02002434();
                 emitPos = *character->GetPosition();
-                SetEffectHandle(&handle2, SpawnEffect(&character->mUnk_00->mEffectMgr, 0x7e, character, &emitPos, NULL,
-                                                      &emitOffset, 0xffff, 0, 0, 6));
-                character->mUnk_454.mUnk_00 = handle2.mUnk_00;
-                character->mUnk_454.mUnk_04 = handle2.mUnk_04;
+                SetEffectHandle(&handle2, SpawnEffect(&character->mAccessMap->mEffectMgr, 0x7e, character, &emitPos,
+                                                      NULL, &emitOffset, 0xffff, 0, 0, 6));
+                character->mCondition4Effect.mUnk_00 = handle2.mUnk_00;
+                character->mCondition4Effect.mUnk_04 = handle2.mUnk_04;
             }
         } else {
-            SetEffectOffset(&character->mUnk_454, character->func_02002434());
+            SetEffectOffset(&character->mCondition4Effect, character->func_02002434());
         }
     }
     if ((character->mConditionFlags & 0x1000) != 0) {
@@ -164,8 +164,8 @@ void UpdateCharacterTintAndEffects(Character *character) {
     if (character->mEffectsHidden != ((character->mCharacterFlags & 0xe000) != 0)) {
         character->mEffectsHidden = (character->mCharacterFlags & 0xe000) != 0;
         isHidden = character->mEffectsHidden;
-        SetEffectHidden(&character->mUnk_44c, isHidden);
-        SetEffectHidden(&character->mUnk_454, isHidden);
+        SetEffectHidden(&character->mCondition8Effect, isHidden);
+        SetEffectHidden(&character->mCondition4Effect, isHidden);
     }
 }
 
