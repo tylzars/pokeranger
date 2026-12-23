@@ -141,7 +141,7 @@ void Pokemon::UpdateLaunchPlayerState(Vec3 *velocity) {
                             position.x = targetPoint->x;
                             position.y = targetPoint->y;
                             position.z = targetPoint->z;
-                            ((Pokemon *) mOtherObject.GetCharacter())->StartLaunchToward(&position);
+                            mOtherObject.GetPokemon()->StartLaunchToward(&position);
                         }
                         SetCharacterHandle(&mOtherObject, NULL);
                         mFgmHandle[0].Play(SE_HAKU02);
@@ -192,7 +192,7 @@ void Pokemon::UpdateRunToPlayerState(Vec3 *velocity) {
 
 // Rises out of view, taking the target along.
 void Pokemon::UpdateRiseAwayState(Vec3 *velocity) {
-    Pokemon *target = (Pokemon *) mOtherObject.GetCharacter();
+    Pokemon *target = mOtherObject.GetPokemon();
     Pokemon *released;
     target->SetPosition(GetPosition());
     velocity->y += 0x400;
@@ -201,7 +201,7 @@ void Pokemon::UpdateRiseAwayState(Vec3 *velocity) {
         mCharacterFlags &= ~CHARACTER_FLAG_IN_PLAY;
         SetState(POKEMON_STATE_OUT_OF_PLAY);
         if (IsCharacterHandleValid(&mOtherObject) != FALSE) {
-            released = (Pokemon *) mOtherObject.GetCharacter();
+            released = mOtherObject.GetPokemon();
             released->RequestSpawnMapChange(GetSpawnId());
         }
         SetCharacterHandle(&mOtherObject, NULL);

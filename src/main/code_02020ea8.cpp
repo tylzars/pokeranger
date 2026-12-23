@@ -150,7 +150,7 @@ void UpdateRepeatLoops(CaptureLine *line) {
                 *timer = entry[0x4d38] - 1;
                 if (*timer == 0) {
                     Pokemon *character;
-                    character = (Pokemon *) handle->mCharacter.GetCharacter();
+                    character = handle->mCharacter.GetPokemon();
                     if ((character->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) != 0 &&
                         (character->mFlags & COLLISION_FLAG_ENABLED) != 0 && character->mCaptureStarted == 0 &&
                         character->IsCapturableNow() != FALSE) {

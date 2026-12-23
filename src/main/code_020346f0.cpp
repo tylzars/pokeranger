@@ -142,7 +142,7 @@ void Pokemon::UpdateCarryAwayState(Vec3 *velocity) {
             break;
         case 1:
             if (AdvanceMove(velocity, 0x600)) {
-                ((Pokemon *) mOtherObject.GetCharacter())->HoldInCatchState();
+                mOtherObject.GetPokemon()->HoldInCatchState();
                 Vec3 *playerPosition = GetPlayerPosition();
                 position.x = playerPosition->x;
                 position.y = playerPosition->y;
@@ -158,7 +158,7 @@ void Pokemon::UpdateCarryAwayState(Vec3 *velocity) {
             break;
         case 2:
             if (AdvanceMove(velocity, 0x600) || !IsInView()) {
-                ((Pokemon *) mOtherObject.GetCharacter())->EndStateHold(this);
+                mOtherObject.GetPokemon()->EndStateHold(this);
                 mCharacterFlags &= ~CHARACTER_FLAG_IN_PLAY;
                 SetState(POKEMON_STATE_OUT_OF_PLAY);
             } else {
@@ -185,7 +185,7 @@ void Pokemon::UpdateDeliverState(Vec3 *velocity) {
             break;
         case 1:
             if (AdvanceMove(velocity, 0x600)) {
-                ((Pokemon *) mOtherObject.GetCharacter())->StopAndEnterDropWaitState();
+                mOtherObject.GetPokemon()->StopAndEnterDropWaitState();
                 Vec3 *playerPosition = GetPlayerPosition();
                 position.x = playerPosition->x;
                 position.y = playerPosition->y;
@@ -206,7 +206,7 @@ void Pokemon::UpdateDeliverState(Vec3 *velocity) {
             break;
         case 2:
             if (AdvanceMove(velocity, 0x600) || !IsInView()) {
-                ((Pokemon *) mOtherObject.GetCharacter())->EndStateHoldAndRemove(this);
+                mOtherObject.GetPokemon()->EndStateHoldAndRemove(this);
                 mCharacterFlags &= ~CHARACTER_FLAG_IN_PLAY;
                 SetState(POKEMON_STATE_OUT_OF_PLAY);
             }

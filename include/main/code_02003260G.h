@@ -3,12 +3,16 @@
 #include "types.h"
 
 class Character;
+class Pokemon;
 
 BOOL IsCharacterHandleValid(void *self);
 
 struct CharacterHandle {
     Character *GetCharacter() {
         return IsCharacterHandleValid(this) ? mCharacter : NULL;
+    }
+    Pokemon *GetPokemon() {
+        return (Pokemon *) GetCharacter();
     }
 
     /* 0x0 */ Character *mCharacter;

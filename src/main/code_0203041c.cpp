@@ -493,7 +493,7 @@ void Pokemon::UpdateState42(Vec3 *velocity) {
 void Pokemon::UpdateFollowerTargetState(Vec3 *velocity) {
     if (mStopFollowingRequested) {
         if (IsCharacterHandleValid(&mOtherObject)) {
-            ((Pokemon *) mOtherObject.GetCharacter())->ClearFollowerTarget();
+            mOtherObject.GetPokemon()->ClearFollowerTarget();
         }
         SetCharacterHandle(&mOtherObject, 0);
     }
@@ -512,7 +512,7 @@ void Pokemon::UpdateFollowerTargetState(Vec3 *velocity) {
             mStep = 1;
             break;
         case 1: {
-            Pokemon *follower = (Pokemon *) mOtherObject.GetCharacter();
+            Pokemon *follower = mOtherObject.GetPokemon();
             if (follower->mClaimed) {
                 SetCharacterHandle(&mOtherObject, 0);
                 return;
@@ -522,7 +522,7 @@ void Pokemon::UpdateFollowerTargetState(Vec3 *velocity) {
             mTarget.y = followerPosition->y;
             mTarget.z = followerPosition->z;
             if (GetTargetDistance() < (mRecord->mBodyRadius << 9) + 0x1000) {
-                ((Pokemon *) mOtherObject.GetCharacter())->StartFollowerJumpSpin(this);
+                mOtherObject.GetPokemon()->StartFollowerJumpSpin(this);
                 SetAnimation(3);
                 PlaySpeciesStreamSound();
                 mStateTimer = 300;
@@ -547,11 +547,11 @@ void Pokemon::UpdateFollowerTargetState(Vec3 *velocity) {
                 mTarget.y = y;
                 mTarget.z = z + 0x1000;
                 if (AdvanceMove(velocity, GetRunSpeed())) {
-                    Pokemon *follower = (Pokemon *) mOtherObject.GetCharacter();
+                    Pokemon *follower = mOtherObject.GetPokemon();
                     ModeMgr *modeMgr = gModeMgr;
                     modeMgr->AddMessagePair(GetCharacterPartyIndex(), this, follower);
                     PlayWazaSound(gWazaSound, 0x2056);
-                    ((Pokemon *) mOtherObject.GetCharacter())->DismissFollower(0);
+                    mOtherObject.GetPokemon()->DismissFollower(0);
                     SetCharacterHandle(&mOtherObject, 0);
                     StartFadeOut();
                 }

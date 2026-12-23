@@ -179,7 +179,7 @@ void Pokemon::UpdateFollowLeaderState(Vec3 *velocity) {
         case 1:
             SetMoveAnimation();
             if (IsCharacterHandleValid(&mOtherObject) != FALSE &&
-                ((Pokemon *) mOtherObject.GetCharacter())->mLeadsGroup != 0) {
+                mOtherObject.GetPokemon()->mLeadsGroup != 0) {
                 if (mStateTimer == 0) {
                     mStateTimer = 120;
                     Vec3 point = *GetCharacterHandlePosition(&mOtherObject);
@@ -201,7 +201,7 @@ void Pokemon::UpdateFollowLeaderState(Vec3 *velocity) {
         case 2:
             SetAnimation(0);
             if (IsCharacterHandleValid(&mOtherObject) != FALSE &&
-                ((Pokemon *) mOtherObject.GetCharacter())->mLeadsGroup != 0) {
+                mOtherObject.GetPokemon()->mLeadsGroup != 0) {
                 Vec3 point2 = *GetCharacterHandlePosition(&mOtherObject);
                 position = GetPosition();
                 if (ComputeLength2D(position->x - point2.x, GetPosition()->z - point2.z) > spacing) {
@@ -212,7 +212,7 @@ void Pokemon::UpdateFollowLeaderState(Vec3 *velocity) {
                     mTarget.z = point2.z;
                     mStep = 1;
                     if (GetIdleAction() == 9 && mActionEffectTimer == 0) {
-                        if (((Pokemon *) mOtherObject.GetCharacter())->mActionEffectTimer != 0) {
+                        if (mOtherObject.GetPokemon()->mActionEffectTimer != 0) {
                             SetState(POKEMON_STATE_ACTION_EFFECT);
                         }
                     }

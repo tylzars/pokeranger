@@ -527,7 +527,7 @@ void RemoveAllLineCharacters(CaptureLine *line) {
         entry = &line->mLoopedCharacters[i];
         if (IsCharacterHandleValid(entry) != FALSE) {
             Pokemon *character;
-            character = (Pokemon *) entry->mCharacter.GetCharacter();
+            character = entry->mCharacter.GetPokemon();
             character->ResetCaptureCount();
             SetCharacterHandle(&entry->mCharacter, emptyLooped);
         }
@@ -912,7 +912,7 @@ void BreakCaptureLine(CaptureLine *line) {
         entry = &line->mLoopedCharacters[j];
         if (IsCharacterHandleValid(entry) != FALSE) {
             Pokemon *character;
-            character = (Pokemon *) entry->mCharacter.GetCharacter();
+            character = entry->mCharacter.GetPokemon();
             character->ReactToLineBreak();
             character->ResetCaptureCount();
             SetCharacterHandle(&entry->mCharacter, NULL);
@@ -2267,7 +2267,7 @@ void FinishLineCaptures(CaptureLine *line) {
     for (i = 0; i < 10; i++) {
         LineCharacter *entry = &line->mLoopedCharacters[i];
         if (IsCharacterHandleValid(entry) != FALSE) {
-            character = (Pokemon *) entry->mCharacter.GetCharacter();
+            character = entry->mCharacter.GetPokemon();
             if ((character->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) && (character->mFlags & COLLISION_FLAG_ENABLED) &&
                 character->mCaptureStarted == 0 && character->mCaptureOrder == 0 && character->mCaptureCount != 0 &&
                 character->IsIgnoringHits() == FALSE) {

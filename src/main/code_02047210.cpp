@@ -2029,9 +2029,7 @@ void MoveDoneTargetToLineup(MapSnatch *mapSnatch) {
     for (i = 0; i < 8; i++) {
         if (IsCharacterHandleValid(&mapSnatch->mTargets[i])) {
             if (mapSnatch->mTargets[i].mFinished == 0) {
-                Pokemon *pokemon = IsCharacterHandleValid(&mapSnatch->mTargets[i])
-                                       ? (Pokemon *) mapSnatch->mTargets[i].mCharacter.mCharacter
-                                       : 0;
+                Pokemon *pokemon = mapSnatch->mTargets[i].mCharacter.GetPokemon();
                 if (pokemon->IsCaptured() != FALSE) {
                     if ((pokemon->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) == 0) {
                         if (mapSnatch->mTargets[i].mStaysCounted == 0) {
@@ -2214,9 +2212,7 @@ void DismissUnlinedPokemon(MapSnatch *mapSnatch) {
     Pokemon *pokemon;
     for (i = 0; i < 8; i++) {
         if (IsCharacterHandleValid(&mapSnatch->mTargets[i])) {
-            pokemon = IsCharacterHandleValid(&mapSnatch->mTargets[i])
-                          ? (Pokemon *) mapSnatch->mTargets[i].mCharacter.mCharacter
-                          : 0;
+            pokemon = mapSnatch->mTargets[i].mCharacter.GetPokemon();
             if (pokemon != NULL) {
                 if ((pokemon->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) != 0) {
                     if (pokemon->mCaptureStarted == 0) {
@@ -2760,7 +2756,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
         // Wait until the sent-out Pokemon is gone, and a little longer, before fading back.
         case MAP_SNATCH_STATE_FLY_AWAY:
             mIsPlayingState = 0;
-            pokemon = (Pokemon *) mFlyingPokemon.GetCharacter();
+            pokemon = mFlyingPokemon.GetPokemon();
             if (pokemon == NULL || pokemon->IsOutOfPlay() != FALSE) {
                 mStep = mStep - 1;
                 if (mStep < 0) {
@@ -2924,7 +2920,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
             } else {
                 for (s32 i = 0; i < 8; i++) {
                     if (IsCharacterHandleValid(&mTargets[i]) != FALSE) {
-                        pokemon = (Pokemon *) mTargets[i].mCharacter.GetCharacter();
+                        pokemon = mTargets[i].mCharacter.GetPokemon();
                         if (pokemon != NULL) {
                             if ((pokemon->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) != 0) {
                                 if (pokemon->mCaptureStarted == 0) {
@@ -3343,7 +3339,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
     UpdateCaptureClock(this);
     for (s32 i = 0; i < 8; i++) {
         if (IsCharacterHandleValid(&mPendingScores[i]) != FALSE) {
-            Pokemon *scoredPokemon = (Pokemon *) mPendingScores[i].mCharacter.GetCharacter();
+            Pokemon *scoredPokemon = mPendingScores[i].mCharacter.GetPokemon();
             // A finished capture adds to the clock and score; extra loops add time, joint ones score.
             if (scoredPokemon->mCaptureFinished != 0) {
                 if (mScoringEnabled != 0) {
@@ -3935,7 +3931,7 @@ void MapSnatch::DeleteTargetsOfSpecies(s32 species) {
     Pokemon *pokemon;
     for (i = 0; i < 8; i++) {
         if (IsCharacterHandleValid(&mTargets[i])) {
-            pokemon = (Pokemon *) mTargets[i].mCharacter.GetCharacter();
+            pokemon = mTargets[i].mCharacter.GetPokemon();
             if (species == pokemon->GetSpeciesId()) {
                 if ((pokemon->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) != 0) {
                     if (pokemon->IsCaptured() == FALSE) {
@@ -3953,7 +3949,7 @@ void MapSnatch::DeleteAllTargets() {
     Pokemon *pokemon;
     for (i = 0; i < 8; i++) {
         if (IsCharacterHandleValid(&mTargets[i])) {
-            pokemon = (Pokemon *) mTargets[i].mCharacter.GetCharacter();
+            pokemon = mTargets[i].mCharacter.GetPokemon();
             delete pokemon;
             SetCharacterHandle(&mTargets[i].mCharacter, 0);
         }
@@ -4107,7 +4103,7 @@ s32 MapSnatch::RecordCapture(Pokemon *pokemon) {
     targetIndex = -1;
     for (i = 0; i < 8; i++) {
         if (IsCharacterHandleValid(&mTargets[i])) {
-            if (((Pokemon *) mTargets[i].mCharacter.GetCharacter()) == pokemon) {
+            if (mTargets[i].mCharacter.GetPokemon() == pokemon) {
                 targetIndex = i;
                 break;
             }
