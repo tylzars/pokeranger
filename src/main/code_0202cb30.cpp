@@ -152,7 +152,7 @@ static char gStandAbilityObjDescName[] = "stand_abilityObjDesc";
 static char gAbilityStandObjDescName[] = "ability_standObjDesc";
 static char gStandAttack1ObjDescName[] = "stand_attack1ObjDesc";
 static char gAttack1StandObjDescName[] = "attack1_standObjDesc";
-static const Unk020054e0B gPokemonObjDescNames[16] = {
+static const ObjDescName gPokemonObjDescNames[16] = {
     {0, gPokemonStandObjDescName}, {1, gWalkObjDescName},          {2, gRunObjDescName},
     {3, gAttack1ObjDescName},      {4, gAttack2ObjDescName},       {5, gAbilityObjDescName},
     {6, gStandWalkObjDescName},    {7, gWalkStandObjDescName},     {8, gStandAttack1ObjDescName},
@@ -389,7 +389,7 @@ Pokemon::Pokemon(Unk02040018S *spawn, Map *map)
         case 0:
             self->mKindBits = 32;
             self->mTargetMask = 0;
-            self->mUnk_06 = 1;
+            self->mHitKind = 1;
             break;
         case 2:
             self->mKindBits = 16;

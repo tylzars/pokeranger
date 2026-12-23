@@ -27,7 +27,7 @@ struct MapArrows;
 struct Unk02003260A;
 class MapBg;
 struct BgAnimCommand;
-struct Unk02003260R;
+struct YakumonoMessage;
 struct CharacterMgr;
 
 extern CharacterMgr *gCharacterMgr;

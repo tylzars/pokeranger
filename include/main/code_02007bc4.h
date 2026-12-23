@@ -31,11 +31,11 @@ public:
     virtual s32 vfunc_3();
     virtual Vec3 *vfunc_4();
 
-    /* 0x04 */ u8 mUnk_04;
-    /* 0x05 */ u8 mUnk_05;
-    /* 0x06 */ u8 mUnk_06;
+    /* 0x04 */ u8 mKindBits;
+    /* 0x05 */ u8 mTargetMask;
+    /* 0x06 */ u8 mHitKind;
     /* 0x07 */ u8 mUnk_07[0x2d];
-    /* 0x34 */ UnkStruct_02007bc4 *mUnk_34;
+    /* 0x34 */ UnkStruct_02007bc4 *mOwner;
 };
 
 class UnkStruct_02007bc4 : public Unk02003260A {
@@ -183,7 +183,7 @@ public:
     void StartSlowTimer();
     void func_02010b58();
     void func_02010ba4();
-    void SetStatusValues(Unk02003260E b);
+    void SetStatusValues(StatusValues b);
     s32 IsFreeAtOffset(Vec3 *b, s32 c, s32 d);
     BOOL TryEnterState63();
     BOOL TryUseLadder();

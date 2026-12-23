@@ -44,7 +44,7 @@ void Pokemon::ApplyHit(u32 flags, Unk020655e0 *source) {
             if (ignoreHits == 0 && time14 != 0 && state != 69) {
                 StopEffects();
                 mStateValue = time14;
-                mUnk_06 = 0;
+                mHitKind = 0;
                 SetState(74);
             }
             break;
@@ -72,7 +72,7 @@ void Pokemon::ApplyHit(u32 flags, Unk020655e0 *source) {
             if (source != NULL && IsHitEffectKept(source) == 0) {
                 RequestHitEffectFinish(source);
             }
-            mUnk_06 = 0;
+            mHitKind = 0;
             StartHopHitState(source->mUnk_46);
             break;
         }
@@ -106,7 +106,7 @@ void Pokemon::ApplyHit(u32 flags, Unk020655e0 *source) {
             if (source != NULL && IsHitEffectKept(source) == 0) {
                 RequestHitEffectFinish(source);
             }
-            mUnk_06 = 0;
+            mHitKind = 0;
             SetState(60);
             break;
         }
@@ -140,7 +140,7 @@ void Pokemon::ApplyHit(u32 flags, Unk020655e0 *source) {
             if (source != NULL && IsHitEffectKept(source) == 0) {
                 RequestHitEffectFinish(source);
             }
-            mUnk_06 = 0;
+            mHitKind = 0;
             SetState(61);
             break;
         }
@@ -167,7 +167,7 @@ void Pokemon::ApplyHit(u32 flags, Unk020655e0 *source) {
             if (source != NULL && IsHitEffectKept(source) == 0) {
                 RequestHitEffectFinish(source);
             }
-            mUnk_06 = 0;
+            mHitKind = 0;
             SetState(63);
             break;
         }
@@ -195,7 +195,7 @@ void Pokemon::ApplyHit(u32 flags, Unk020655e0 *source) {
                 velocityPointer = (Vec3 *) (&source->mUnk_0c);
                 areaVelocity = *velocityPointer;
                 CopyVec(&mHitVelocity, &areaVelocity);
-                mUnk_06 = 0;
+                mHitKind = 0;
                 SetState(59);
             }
             break;
@@ -220,7 +220,7 @@ void Pokemon::ApplyHit(u32 flags, Unk020655e0 *source) {
                 StopEffects();
                 mStateValue = time10 + GetHitEffectBonus(source) / 10;
                 StopHitEffect(source);
-                mUnk_06 = 0;
+                mHitKind = 0;
                 SetState(67);
             } else {
                 RequestHitEffectFinish(source);
@@ -246,7 +246,7 @@ void Pokemon::ApplyHit(u32 flags, Unk020655e0 *source) {
             scaledVelocity = velocityCopy;
             pushVelocity = *DivideVec(&scaledVelocity, 0x4000);
             CopyVec(&mHitVelocity, &pushVelocity);
-            mUnk_06 = 0;
+            mHitKind = 0;
             SetState(68);
             break;
         }
@@ -281,7 +281,7 @@ void Pokemon::ApplyHit(u32 flags, Unk020655e0 *source) {
             velocityPointer = &mCharacterVelocity;
             lastVelocity = *velocityPointer;
             CopyVec(&mHitVelocity, &lastVelocity);
-            mUnk_06 = 0;
+            mHitKind = 0;
             SetState(69);
             break;
         }
@@ -309,7 +309,7 @@ void Pokemon::ApplyHit(u32 flags, Unk020655e0 *source) {
             if (source != NULL && IsHitEffectKept(source) == 0) {
                 RequestHitEffectFinish(source);
             }
-            mUnk_06 = 0;
+            mHitKind = 0;
             SetState(64);
             break;
         }
@@ -333,7 +333,7 @@ void Pokemon::ApplyHit(u32 flags, Unk020655e0 *source) {
             if (source != NULL && IsHitEffectKept(source) == 0) {
                 RequestHitEffectFinish(source);
             }
-            mUnk_06 = 0;
+            mHitKind = 0;
             SetState(62);
             break;
         }
@@ -368,7 +368,7 @@ void Pokemon::ApplyHit(u32 flags, Unk020655e0 *source) {
             if (source != NULL && IsHitEffectKept(source) == 0) {
                 RequestHitEffectFinish(source);
             }
-            mUnk_06 = 0;
+            mHitKind = 0;
             SetState(71);
             break;
 
@@ -380,7 +380,7 @@ void Pokemon::ApplyHit(u32 flags, Unk020655e0 *source) {
                 }
             } else if (state != 69 && state != 90) {
                 StopEffects();
-                mUnk_06 = 0;
+                mHitKind = 0;
                 SetState(90);
             }
             break;

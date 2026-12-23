@@ -11,7 +11,7 @@
 struct Unk02003260A;
 class Map;
 struct ObjDescEntry;
-struct Unk020054e0B;
+struct ObjDescName;
 struct Unk02040018R;
 class MapItemList;
 struct ItemTable;

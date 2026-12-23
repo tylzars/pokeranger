@@ -15,8 +15,8 @@ struct BillboardPool {
     BillboardPool();
     ~BillboardPool();
 
-    /* 0x00 */ u32 mUnk_00[2];
-    /* 0x08 */ Billboard mUnk_08[32];
+    /* 0x00 */ u32 mUsedMask[2];
+    /* 0x08 */ Billboard mBillboards[32];
 };
 
 Billboard *AllocBillboard(BillboardPool *pool);

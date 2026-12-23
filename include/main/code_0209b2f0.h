@@ -81,7 +81,7 @@ struct Unk0209cfd4C {
     /* 02 */ u8 mUnk_02[2];
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
-    /* 0c */ Unk02003260E mUnk_0c;
+    /* 0c */ StatusValues mUnk_0c;
     /* 18 */ Vec3 mUnk_18;
     /* 24 */ s32 mUnk_24;
     /* 28 */ s16 mUnk_28;

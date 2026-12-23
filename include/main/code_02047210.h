@@ -27,7 +27,7 @@ class MapSnatch;
 inline BillboardPool::BillboardPool() {
     s32 i;
     for (i = 0; i < 2; i++) {
-        mUnk_00[i] = 0;
+        mUsedMask[i] = 0;
     }
     gBillboardPool = this;
 }
@@ -118,7 +118,7 @@ struct Unk020519ccV {
     /* 24 */ s32 mUnk_24;
     /* 28 */ s32 mUnk_28;
     /* 2c */ Unk020067acC mUnk_2c;
-    /* 3c */ Unk02003260E mUnk_3c;
+    /* 3c */ StatusValues mUnk_3c;
 };
 
 struct Unk0205dbd4B {
@@ -269,7 +269,7 @@ public:
 
     /* 0004 */ s32 mMapId;
     /* 0008 */ MapCellAttr mUnk_0008;
-    /* 0010 */ Unk02003260V mUnk_0010[32];
+    /* 0010 */ MapTerrainParams mUnk_0010[32];
     /* 0310 */ void *mUnk_0310;
     /* 0314 */ DataFile *mData;
     /* 0318 */ Unk020569d0A mUnk_0318[2];
@@ -553,7 +553,7 @@ public:
     /* 1a6c */ s32 mEventCount;
     /* 1a70 */ Unk02003260Q *mEvents;
     /* 1a74 */ s32 mYakumonoMessageCount;
-    /* 1a78 */ Unk02003260R *mYakumonoMessages;
+    /* 1a78 */ YakumonoMessage *mYakumonoMessages;
     /* 1a7c */ ColorFade mColorFades[5];
     /* 1ae0 */ MapSpecial *mSpecial;
     /* 1ae4 */ Unk0204fc00B *mFreeCellOverrides;
@@ -990,7 +990,7 @@ s32 GetMapSurfaceEffectId(Map *map, s32 isRiding);
 u16 GetMapTerrainStepFgm(Map *a, u32 b);
 TerrainStepEffects GetMapTerrainStepEffects(Map *map, s32 terrain);
 s32 GetMapTerrainCaptureMapId(Map *map, s32 terrain);
-Unk02003260V *FindMapTerrainParams(Map *a, u32 b);
+MapTerrainParams *FindMapTerrainParams(Map *a, u32 b);
 Vec3 ComputeMapRecordOrCenter(Map *map);
 
 #include "main/code_02058450.h"
@@ -1042,12 +1042,12 @@ public:
     /* 0x6f30 */ Map *mViewMap;
     /* 0x6f34 */ void *mMapCsv;
     /* 0x6f38 */ MapParams *mMapParams;
-    /* 0x6f3c */ Unk02003260X mAttrParams[32];
+    /* 0x6f3c */ MapTerrainRecord mAttrParams[32];
     /* 0x73bc */ Unk02048accN *mMapEnvs;
     /* 0x73c0 */ s32 mEventCount;
     /* 0x73c4 */ Unk02003260Q *mEvents;
     /* 0x73c8 */ s32 mYakumonoMessageCount;
-    /* 0x73cc */ Unk02003260R *mYakumonoMessages;
+    /* 0x73cc */ YakumonoMessage *mYakumonoMessages;
 };
 
 static inline Vec3 GetGhostViewOrigin() {

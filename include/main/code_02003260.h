@@ -18,10 +18,10 @@ struct ObjDescEntry;
 #include "main/code_0206a318.h"
 #include "main/code_0206450c.h"
 
-struct Unk020dc6ac {
-    /* 0x00 */ u16 mUnk_00;
-    /* 0x02 */ u16 mUnk_02;
-    /* 0x04 */ u32 mUnk_04;
+struct OutlineColorPulse {
+    /* 0x00 */ u16 mFirstColor;
+    /* 0x02 */ u16 mSecondColor;
+    /* 0x04 */ u32 mFadeFrameCount;
 };
 
 class Map;
@@ -162,7 +162,7 @@ struct PlayerJumpData {
     /* 0x06 */ u8 mShiftCellsZ;
     /* 0x07 */ u8 mDistanceCells;
     /* 0x08 */ u16 mUnk_08;
-    /* 0x0a */ u16 mUnk_0a;
+    /* 0x0a */ u16 mLandingFrameCount;
 };
 
 struct PlayerParams {
@@ -255,14 +255,14 @@ struct PlayerParams {
     /* 0xca */ u16 mOccasionalMotionDelayMax;
 };
 
-struct Unk02003260M {
+struct NpcParams {
     /* 0x00 */ u8 mUnk_00[0x4];
-    /* 0x04 */ u16 mUnk_04;
-    /* 0x06 */ u16 mUnk_06;
-    /* 0x08 */ s32 mUnk_08;
-    /* 0x0c */ u16 mUnk_0c;
+    /* 0x04 */ u16 mCharacterIndex;
+    /* 0x06 */ u16 mPaletteRow;
+    /* 0x08 */ s32 mPlayerKind;
+    /* 0x0c */ u16 mRandomWalkExtent;
     /* 0x0e */ u8 mUnk_0e[0x2];
-    /* 0x10 */ u16 mUnk_10;
+    /* 0x10 */ u16 mWalkSpeedMax;
     /* 0x12 */ u8 pad_12[0x6];
 };
 
@@ -298,8 +298,8 @@ struct Unk02012ef4B {
 class Pokemon;
 
 struct Unk0201233cB {
-    /* 0x00 */ s32 mUnk_00;
-    /* 0x04 */ s32 mUnk_04;
+    /* 0x00 */ s32 mX;
+    /* 0x04 */ s32 mY;
 };
 
 struct Unk02003260A {
@@ -536,7 +536,7 @@ struct Unk02003260A {
     /* 0x548 */ s32 mRideFgmFrames;
     /* 0x54c */ s32 mStateFgmId;
     /* 0x550 */ CharacterTableRow *mUnk_550;
-    /* 0x554 */ Unk02003260M *mPlayerIdOrData;
+    /* 0x554 */ NpcParams *mPlayerIdOrData;
     /* 0x558 */ s16 mPartyIndex;
     /* 0x55a */ s16 mCharacterId;
     /* 0x55c */ s16 mUnk_55c;
@@ -657,7 +657,7 @@ struct Unk02003260B {
     virtual void vfunc_10();
     virtual void vfunc_14();
     virtual s32 vfunc_18();
-    /* 0x04 */ u8 mUnk_04;
+    /* 0x04 */ u8 mInUse;
     /* 0x05 */ u8 mUnk_05[0x6f];
 };
 
@@ -683,37 +683,37 @@ struct CharacterMgr {
 
 class Map;
 
-struct Unk02003260W {
-    /* 0x00 */ u32 mUnk_00[4];
+struct FourWords {
+    /* 0x00 */ u32 mWords[4];
 };
 
-struct Unk02003260V {
-    /* 0x00 */ u16 mUnk_00;
-    /* 0x02 */ u16 mUnk_02;
-    /* 0x04 */ u16 mUnk_04;
-    /* 0x06 */ u16 mUnk_06;
-    /* 0x08 */ Unk02003260W mUnk_08;
+struct MapTerrainParams {
+    /* 0x00 */ u16 mCaptureMapId;
+    /* 0x02 */ u16 mFirstStepEffectId;
+    /* 0x04 */ u16 mSecondStepEffectId;
+    /* 0x06 */ u16 mStepFgmId;
+    /* 0x08 */ FourWords mSurfaceEffectIds;
 };
 
-struct Unk02003260U {
-    /* 0x00 */ u32 mUnk_00;
-    /* 0x04 */ Unk02003260V mUnk_04;
+struct MapTerrainOverride {
+    /* 0x00 */ u32 mTerrainBit;
+    /* 0x04 */ MapTerrainParams mParams;
 };
 
-struct Unk02003260X {
-    /* 0x00 */ s32 mUnk_00;
-    /* 0x04 */ s16 mUnk_04;
-    /* 0x06 */ u16 mUnk_06;
-    /* 0x08 */ u16 mUnk_08;
-    /* 0x0a */ u16 mUnk_0a;
-    /* 0x0c */ Unk02003260V mUnk_0c;
+struct MapTerrainRecord {
+    /* 0x00 */ s32 mTerrainBit;
+    /* 0x04 */ s16 mHeight;
+    /* 0x06 */ u16 mSpeedScale;
+    /* 0x08 */ u16 mAccelScale;
+    /* 0x0a */ u16 mDecelScale;
+    /* 0x0c */ MapTerrainParams mParams;
 };
 
-struct Unk02003260Z {
-    /* 0x00 */ s32 mUnk_00;
-    /* 0x04 */ u8 mUnk_04;
-    /* 0x05 */ u8 mUnk_05;
-    /* 0x06 */ u8 mUnk_06;
+struct MapFlowKindParams {
+    /* 0x00 */ s32 mSpeed;
+    /* 0x04 */ u8 mMode;
+    /* 0x05 */ u8 mLock;
+    /* 0x06 */ u8 mCentering;
     /* 0x07 */ u8 pad_07;
 };
 
@@ -739,50 +739,50 @@ struct MapParams {
     /* 0x1d */ u8 pad_1d;
     /* 0x1e */ u8 mMapGroup;
     /* 0x1f */ u8 pad_1f;
-    /* 0x20 */ struct Unk02003260U *mTerrainOverrides;
+    /* 0x20 */ struct MapTerrainOverride *mTerrainOverrides;
     /* 0x24 */ u8 pad_24[0x4];
     /* 0x28 */ s32 mSoundGroup;
     /* 0x2c */ s32 mSoundSeqId;
     /* 0x30 */ s32 mBaseFlowDegrees;
     /* 0x34 */ s32 mBaseFlowSpeed;
     /* 0x38 */ u8 pad_38[0x4];
-    /* 0x3c */ Unk02003260Z mFlowKinds[4];
+    /* 0x3c */ MapFlowKindParams mFlowKinds[4];
 };
 
-struct Unk02003260S {
-    /* 0x00 */ s32 mUnk_00[8];
+struct EightWords {
+    /* 0x00 */ s32 mWords[8];
 };
 
-struct Unk02003260T {
-    /* 0x00 */ s32 mUnk_00[12];
+struct TwelveWords {
+    /* 0x00 */ s32 mWords[12];
 };
 
 struct Unk02003260Q {
-    /* 0x00 */ s32 mUnk_00;
-    /* 0x04 */ u16 mUnk_04;
-    /* 0x06 */ u16 mUnk_06;
-    /* 0x08 */ Unk02003260S mUnk_08;
-    /* 0x28 */ Unk02003260T mUnk_28;
+    /* 0x00 */ s32 mEventId;
+    /* 0x04 */ u16 mMapId;
+    /* 0x06 */ u16 mKind;
+    /* 0x08 */ EightWords mCorners;
+    /* 0x28 */ TwelveWords mConditions;
 };
 
-struct Unk02003260R {
-    /* 0x00 */ s32 mUnk_00;
-    /* 0x04 */ u16 mUnk_04;
-    /* 0x06 */ u16 mUnk_06;
-    /* 0x08 */ u16 mUnk_08;
+struct YakumonoMessage {
+    /* 0x00 */ s32 mMessageId;
+    /* 0x04 */ u16 mMapId;
+    /* 0x06 */ u16 mYakumonoId;
+    /* 0x08 */ u16 mCharacterId;
     /* 0x0a */ u16 mUnk_0a;
-    /* 0x0c */ Unk02003260T mUnk_0c;
+    /* 0x0c */ TwelveWords mUnk_0c;
 };
 
 class MapMgr;
 
-struct Unk02003260E {
-    /* 0x00 */ u16 mUnk_00;
+struct StatusValues {
+    /* 0x00 */ u16 mSleepStatus;
     /* 0x02 */ u16 mUnk_02;
     /* 0x04 */ u16 mUnk_04;
-    /* 0x06 */ u16 mUnk_06;
-    /* 0x08 */ u16 mUnk_08;
-    /* 0x0a */ u16 mUnk_0a;
+    /* 0x06 */ u16 mCondition4Timer;
+    /* 0x08 */ u16 mSlowTimer;
+    /* 0x0a */ u16 mStatusFlags;
 };
 
 struct Unk02003260D {
@@ -790,13 +790,13 @@ struct Unk02003260D {
     /* 0x02 */ u8 mUnk_02[2];
     /* 0x04 */ s32 mPlayerKind;
     /* 0x08 */ s32 mRideKind;
-    /* 0x0c */ Unk02003260E mStatusValues;
+    /* 0x0c */ StatusValues mStatusValues;
     /* 0x18 */ Vec3 mPosition;
     /* 0x24 */ s32 mHeading;
     /* 0x28 */ s16 mPlayerIdOrDataIndex;
     /* 0x2a */ s16 mCharacterIndex;
     /* 0x2c */ s32 mSpawnId;
-    /* 0x30 */ Unk02003260E mClearedStatusValues;
+    /* 0x30 */ StatusValues mClearedStatusValues;
 };
 
 extern CharacterMgr *gCharacterMgr;
@@ -809,7 +809,7 @@ extern u8 data_020e4768[];
 extern u8 data_020e4780[];
 extern u8 data_020e47a8[];
 extern u8 data_020e48a8[];
-extern const Unk020dc6ac data_020dc6ac[5];
+extern const OutlineColorPulse data_020dc6ac[5];
 
 s32 FindNearbyYakumono(CharacterMgr *mgr, u32 characterId, Vec3 *center, s32 radius);
 s32 FindYakumono(CharacterMgr *mgr, u32 characterId);

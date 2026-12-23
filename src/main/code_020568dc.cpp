@@ -16,7 +16,7 @@ static inline s32 IsMapFileOpen(CompressibleFile *file) {
     return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 
-static inline Unk02003260X *GetTerrainRecord(s32 terrainIndex) {
+static inline MapTerrainRecord *GetTerrainRecord(s32 terrainIndex) {
     MapMgr *mapMgr = gMapMgr;
     u32 bits = 1 << terrainIndex;
     s32 i;
@@ -130,7 +130,7 @@ MapData::MapData(s32 mapId) {
     const u8 *screenFile;
     DataFile *dataFile;
     MapParams *mapRecord;
-    Unk02003260U *overrides;
+    MapTerrainOverride *overrides;
     s32 i;
     s32 k;
     s32 fileSize;
@@ -166,26 +166,26 @@ MapData::MapData(s32 mapId) {
     }
     mData = dataFile;
     for (i = 0; i < 32; i++) {
-        Unk02003260V *record = &GetTerrainRecord(i)->mUnk_0c;
-        mUnk_0010[i].mUnk_00 = record->mUnk_00;
-        mUnk_0010[i].mUnk_02 = record->mUnk_02;
-        mUnk_0010[i].mUnk_04 = record->mUnk_04;
-        mUnk_0010[i].mUnk_06 = record->mUnk_06;
-        mUnk_0010[i].mUnk_08 = record->mUnk_08;
+        MapTerrainParams *record = &GetTerrainRecord(i)->mParams;
+        mUnk_0010[i].mCaptureMapId = record->mCaptureMapId;
+        mUnk_0010[i].mFirstStepEffectId = record->mFirstStepEffectId;
+        mUnk_0010[i].mSecondStepEffectId = record->mSecondStepEffectId;
+        mUnk_0010[i].mStepFgmId = record->mStepFgmId;
+        mUnk_0010[i].mSurfaceEffectIds = record->mSurfaceEffectIds;
     }
     overrides = mapRecord->mTerrainOverrides;
     if (overrides != NULL) {
-        for (i = 0; overrides[i].mUnk_00 != 0; i++) {
-            u32 bits = overrides[i].mUnk_00;
+        for (i = 0; overrides[i].mTerrainBit != 0; i++) {
+            u32 bits = overrides[i].mTerrainBit;
             s32 j;
             for (j = 0; j < 32; j++) {
                 u32 bit = bits & 1;
                 if (bit != 0) {
-                    mUnk_0010[j].mUnk_00 = overrides[i].mUnk_04.mUnk_00;
-                    mUnk_0010[j].mUnk_02 = overrides[i].mUnk_04.mUnk_02;
-                    mUnk_0010[j].mUnk_04 = overrides[i].mUnk_04.mUnk_04;
-                    mUnk_0010[j].mUnk_06 = overrides[i].mUnk_04.mUnk_06;
-                    mUnk_0010[j].mUnk_08 = overrides[i].mUnk_04.mUnk_08;
+                    mUnk_0010[j].mCaptureMapId = overrides[i].mParams.mCaptureMapId;
+                    mUnk_0010[j].mFirstStepEffectId = overrides[i].mParams.mFirstStepEffectId;
+                    mUnk_0010[j].mSecondStepEffectId = overrides[i].mParams.mSecondStepEffectId;
+                    mUnk_0010[j].mStepFgmId = overrides[i].mParams.mStepFgmId;
+                    mUnk_0010[j].mSurfaceEffectIds = overrides[i].mParams.mSurfaceEffectIds;
                     break;
                 }
                 bits >>= 1;

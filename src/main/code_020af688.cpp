@@ -52,7 +52,7 @@
 
 #pragma thumb on
 
-static const Unk020054e0B gItemObjDescNames[2] = {{0, "standObjDesc"}, {1, "openObjDesc"}};
+static const ObjDescName gItemObjDescNames[2] = {{0, "standObjDesc"}, {1, "openObjDesc"}};
 
 static inline s32 func_020b0838_inline(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;

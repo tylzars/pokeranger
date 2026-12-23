@@ -71,7 +71,7 @@ void Pokemon::UpdateHiddenWaitState(Vec3 *velocity) {
                 mUnk_6a4.y = v.y;
                 mUnk_6a4.z = v.z;
                 mUnk_6a0 = 0;
-                mUnk_06 = 2;
+                mHitKind = 2;
                 mFgmHandle[0].Play(46);
                 SetState(15);
             } else {

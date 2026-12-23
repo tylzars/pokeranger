@@ -62,5 +62,5 @@ public:
     virtual s32 SetupView();
     virtual void ReleaseView();
 
-    /* 44 */ PolygonAttr mUnk_44;
+    /* 44 */ PolygonAttr mCurrentPolygonAttr;
 };

@@ -61,7 +61,7 @@ void SetCharacterTurnEnabled(Unk02003260A *character, s32 enabled) {
     }
 }
 
-BOOL LoadObjDescEntries(CachedDataFileRef *fileRef, const void *fileName, const Unk020054e0B *entryNames, s32 count,
+BOOL LoadObjDescEntries(CachedDataFileRef *fileRef, const void *fileName, const ObjDescName *entryNames, s32 count,
                         ObjDescEntry **entries) {
     s32 entryIndex;
     if (fileRef != NULL) {

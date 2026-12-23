@@ -275,7 +275,7 @@ enum Unk02007bc4A { Unk02007bc4A_0 };
 void Player::func_v2(CollCommon *other) {
     UnkStruct_02007bc4 *self = (UnkStruct_02007bc4 *) this;
     UnkStruct_B *hit = (UnkStruct_B *) other;
-    u8 type = hit->mUnk_04;
+    u8 type = hit->mKindBits;
     s32 a;
     Vec3 push;
     Vec3 midpoint;
@@ -316,8 +316,8 @@ void Player::func_v2(CollCommon *other) {
         if (isHitIgnored) {
             return;
         }
-        u8 hitKind = hit->mUnk_06;
-        UnkStruct_02007bc4 *source = hit->mUnk_34;
+        u8 hitKind = hit->mHitKind;
+        UnkStruct_02007bc4 *source = hit->mOwner;
         if (hitKind == 1) {
             Unk02007bc4A i = (Unk02007bc4A) self->mState;
             if (gPlayerStateFlags[i].mFlags[7] == 0) {
@@ -432,8 +432,8 @@ void Player::func_v2(CollCommon *other) {
         if (hit->vfunc_3() == 0) {
             return;
         }
-        u8 hitKind = hit->mUnk_06;
-        UnkStruct_02007bc4 *source = hit->mUnk_34;
+        u8 hitKind = hit->mHitKind;
+        UnkStruct_02007bc4 *source = hit->mOwner;
         if (hitKind != 1) {
             if (hitKind != 2) {
                 return;

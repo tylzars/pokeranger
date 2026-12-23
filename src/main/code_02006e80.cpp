@@ -21,18 +21,18 @@ Billboard *AllocBillboard(BillboardPool *pool) {
     u32 bits;
     Billboard *billboard;
     while (i < 2) {
-        if (pool->mUnk_00[i] != -1) {
+        if (pool->mUsedMask[i] != -1) {
             break;
         }
         i++;
     }
     slot = i * 32;
-    bits = pool->mUnk_00[i];
+    bits = pool->mUsedMask[i];
     while ((bits & 1) != 0) {
         bits >>= 1;
         slot++;
     }
-    pool->mUnk_00[slot >> 5] |= 1 << (slot % 32);
-    billboard = new (&pool->mUnk_08[slot]) Billboard;
+    pool->mUsedMask[slot >> 5] |= 1 << (slot % 32);
+    billboard = new (&pool->mBillboards[slot]) Billboard;
     return billboard;
 }

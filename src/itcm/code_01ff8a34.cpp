@@ -433,7 +433,7 @@ void ZSortCamera::ReleaseView() {
     s32 k;
 
     StartDivide(gZSortMinX + gZSortMaxX, 3);
-    ClearPolygonAttr(&mUnk_44);
+    ClearPolygonAttr(&mCurrentPolygonAttr);
     leftBound = GetDivideQuotient();
     rightBound = leftBound * 2;
     rightId = 23;
@@ -464,7 +464,7 @@ void ZSortCamera::ReleaseView() {
                 }
             }
         }
-        WritePolygonAttr(&mUnk_44, &entry->mAttr, polygonId);
+        WritePolygonAttr(&mCurrentPolygonAttr, &entry->mAttr, polygonId);
         entry->Draw();
         next = entry->mNext;
         entry->mNext = NULL;

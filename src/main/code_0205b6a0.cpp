@@ -324,15 +324,15 @@ MapSpecial::MapSpecial(Map *map)
     }
     if (record != NULL) {
         for (i = 0; i < 4; i++) {
-            if (record->mFlowKinds[i].mUnk_04 == 1) {
+            if (record->mFlowKinds[i].mMode == 1) {
                 mFlowKinds[i].mUnk_04 = 2;
-            } else if (record->mFlowKinds[i].mUnk_04 == 2) {
+            } else if (record->mFlowKinds[i].mMode == 2) {
                 mFlowKinds[i].mUnk_04 = 3;
             } else {
                 mFlowKinds[i].mUnk_04 = 1;
             }
-            mFlowKinds[i].mUnk_08 = record->mFlowKinds[i].mUnk_05 != 0;
-            mFlowKinds[i].mUnk_09 = record->mFlowKinds[i].mUnk_06 != 0;
+            mFlowKinds[i].mUnk_08 = record->mFlowKinds[i].mLock != 0;
+            mFlowKinds[i].mUnk_09 = record->mFlowKinds[i].mCentering != 0;
             ResetFlowKindSpeed(i);
         }
     } else {
@@ -386,7 +386,7 @@ void MapSpecial::ResetFlowKindSpeed(s32 kind) {
     Unk0205dbd4F mapId = (Unk0205dbd4F) mMap->mMapId;
     MapParams *record = &gMapMgr->mMapParams[mapId];
     if (record != NULL) {
-        SetFlowKindSpeed(kind, (record->mFlowKinds[kind].mUnk_00 << 9) / 60);
+        SetFlowKindSpeed(kind, (record->mFlowKinds[kind].mSpeed << 9) / 60);
     }
 }
 

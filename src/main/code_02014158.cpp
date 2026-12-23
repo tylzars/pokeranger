@@ -16,8 +16,8 @@ inline Control::~Control() {
 }
 
 Unk020147b4A *DestructPlayerData(Unk020147b4A *data) {
-    FreeBlock(data->mUnk_00);
-    FreeBlock(data->mUnk_04);
+    FreeBlock(data->mPlayerFile);
+    FreeBlock(data->mMyCharFile);
     gPlayerData = NULL;
     return data;
 }
@@ -28,7 +28,7 @@ BOOL IsFastWalkEnabled() {
 }
 
 static inline Unk02001af4 *GetPlayerKeyState(PlayerPad *pad) {
-    return &gInputMgr->mUnk_8c[0] + *(u16 *) ((u8 *) gGameData + pad->mUnk_10 * 2 + 0x56e8);
+    return &gInputMgr->mUnk_8c[0] + *(u16 *) ((u8 *) gGameData + pad->mPlayerIndex * 2 + 0x56e8);
 }
 
 // Turns the pad keys or the stylus position into this call's move.
@@ -78,21 +78,21 @@ void PlayerPad::func_v2(Unk02003260A *a) {
     k = (GetHeldKeys(keys) & GetRightKeyMask(keys)) != 0;
     held |= (k) ? (0x10) : (0);
     mSteeredByTouch = FALSE;
-    if (held != 0 && (mUnk_1a != 0 || (held & 0xf0) == 0)) {
+    if (held != 0 && (mIgnoresHeldDirections != 0 || (held & 0xf0) == 0)) {
         if (mPrevHeldKeys == 0 && (pressed & held) == 0) {
-            if (mUnk_1b != 0) {
-                mUnk_1b = FALSE;
-                mUnk_19 = FALSE;
+            if (mKeepHeldInput != 0) {
+                mKeepHeldInput = FALSE;
+                mHeldInputIgnored = FALSE;
             } else {
-                mUnk_19 = TRUE;
+                mHeldInputIgnored = TRUE;
             }
         }
     } else {
-        mUnk_1b = FALSE;
-        mUnk_19 = FALSE;
-        mUnk_1a = FALSE;
+        mKeepHeldInput = FALSE;
+        mHeldInputIgnored = FALSE;
+        mIgnoresHeldDirections = FALSE;
     }
-    if (mUnk_19 != 0) {
+    if (mHeldInputIgnored != 0) {
         held = 0;
     }
     if ((held & 0x4000) != 0) {
@@ -103,12 +103,12 @@ void PlayerPad::func_v2(Unk02003260A *a) {
             screenX = r->y - map->mLookAtInMap.y - map->mOrigin.y >> 9;
             screenY = screenY - screenX;
             screenX = (r->x - map->mLookAtInMap.x - map->mOrigin.x >> 9) + 0x80;
-            screenPos.mUnk_00 = screenX;
+            screenPos.mX = screenX;
             screenPosPtr = (Unk0201233cB *) (&screenPos);
             screenY = screenY + 0x60;
-            screenPosPtr->mUnk_04 = screenY;
-            ((Unk0201233cB *) (&screenPosCopy))->mUnk_00 = screenX;
-            ((Unk0201233cB *) (&screenPosCopy))->mUnk_04 = screenY;
+            screenPosPtr->mY = screenY;
+            ((Unk0201233cB *) (&screenPosCopy))->mX = screenX;
+            ((Unk0201233cB *) (&screenPosCopy))->mY = screenY;
             touchY = gInputMgr->mUnk_1c.mTouchY;
             direction.x = gInputMgr->mUnk_1c.mTouchX - screenX << 12;
             direction.y = -(touchY - screenY) << 12;
@@ -180,28 +180,29 @@ void SteerToFollowPosition(PlayerPad *control, UnkStruct_02007bc4 *follower, s32
     } else {
         needsFallback = FALSE;
     }
-    gGameData->mParties[partyIndex].GetFlyingTrailPosition(memberIndex, &control->mUnk_30);
-    if (needsFallback != 0 || IsProbePointFree(&follower->mProbe, &control->mUnk_30) == 0) {
-        gGameData->mParties[follower->GetCharacterPartyIndex()].GetFlyingTrailPosition(memberIndex, &control->mUnk_30);
+    gGameData->mParties[partyIndex].GetFlyingTrailPosition(memberIndex, &control->mFollowPoint);
+    if (needsFallback != 0 || IsProbePointFree(&follower->mProbe, &control->mFollowPoint) == 0) {
+        gGameData->mParties[follower->GetCharacterPartyIndex()].GetFlyingTrailPosition(memberIndex,
+                                                                                       &control->mFollowPoint);
     }
     control->mUnk_3c = spacing;
     control->mUnk_2c = FALSE;
     control->mUnk_2d = FALSE;
-    control->mUnk_30.y = 0;
-    toTarget.x = control->mUnk_30.x;
-    toTarget.y = control->mUnk_30.y;
-    toTarget.z = control->mUnk_30.z;
+    control->mFollowPoint.y = 0;
+    toTarget.x = control->mFollowPoint.x;
+    toTarget.y = control->mFollowPoint.y;
+    toTarget.z = control->mFollowPoint.z;
     followerPosCopy.x = followerPos.x;
     followerPosCopy.y = followerPos.y;
     followerPosCopy.z = followerPos.z;
     SubtractFromVec(&toTarget, &followerPosCopy);
     distance = VEC_Mag(&toTarget);
-    if (control->mUnk_29 != 0) {
+    if (control->mFollowMoving != 0) {
         if (distance < 0x800) {
-            control->mUnk_29 = FALSE;
+            control->mFollowMoving = FALSE;
         }
     } else if (distance > 0xc00) {
-        control->mUnk_29 = TRUE;
+        control->mFollowMoving = TRUE;
         control->mUnk_2b = TRUE;
     }
     heading = FX_Atan2(-toTarget.x, -toTarget.z);
@@ -211,7 +212,7 @@ void SteerToFollowPosition(PlayerPad *control, UnkStruct_02007bc4 *follower, s32
     } else if (turn < -0x3244) {
         turn = turn + 0x6488;
     }
-    if (control->mUnk_29 == 0) {
+    if (control->mFollowMoving == 0) {
         control->mMoveX = 0;
         control->mMoveY = 0;
     } else {

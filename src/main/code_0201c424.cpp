@@ -188,10 +188,10 @@ Map *CreateMissionMap(MissionState *state) {
     Unk020f18b4 *missionData = gMissionData;
     s32 hasInfo = 0;
     if (missionData->mLoadedData != NULL) {
-        hasInfo = missionData->mLoadedData->mUnk_00 != 0;
+        hasInfo = missionData->mLoadedData->mMissionInfo != 0;
     }
     if (hasInfo != 0) {
-        info = &missionData->mLoadedData->mUnk_00[entry];
+        info = &missionData->mLoadedData->mMissionInfo[entry];
     } else {
         info = NULL;
     }
@@ -263,8 +263,8 @@ s32 func_0201c43c(MissionState *a) {
     MissionInfo *t;
     s32 i = a->mMissionInfoIndex;
     Unk020f18b4B *u = gMissionData->mLoadedData;
-    if (u != 0 && u->mUnk_00 != 0) {
-        t = &u->mUnk_00[i];
+    if (u != 0 && u->mMissionInfo != 0) {
+        t = &u->mMissionInfo[i];
     } else {
         t = 0;
     }

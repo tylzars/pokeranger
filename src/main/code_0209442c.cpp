@@ -68,7 +68,7 @@ static char gYakumonoDislikeObjDescName[] = "dislikeObjDesc";
 static char gYakumonoAction2ObjDescName[] = "action2ObjDesc";
 static char gYakumonoAction3ObjDescName[] = "action3ObjDesc";
 static char gYakumonoAbilityObjDescName[] = "abilityObjDesc";
-static const Unk020054e0B gYakumonoObjDescNames[19] = {
+static const ObjDescName gYakumonoObjDescNames[19] = {
     {0, gYakumonoStandObjDescName},    {1, gYakumonoShakeObjDescName},    {2, gYakumonoCut1ObjDescName},
     {3, gYakumonoCut2ObjDescName},     {4, gYakumonoAliveObjDescName},    {5, gYakumonoPushObjDescName},
     {6, gYakumonoBreakObjDescName},    {7, gYakumonoActionObjDescName},   {8, gYakumonoActionObjDescName},

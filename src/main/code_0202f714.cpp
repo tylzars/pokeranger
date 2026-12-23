@@ -104,7 +104,7 @@ void Pokemon::UpdateState76(Vec3 *velocity) {
             PlaySpeciesStreamSound();
             mStateTimer = 180;
             ResetMoveState();
-            mUnk_06 = 4;
+            mHitKind = 4;
             mStep = 1;
             break;
         case 1:
@@ -173,7 +173,7 @@ void Pokemon::UpdateRunToPlayerState(Vec3 *velocity) {
             PlaySpeciesStreamSound();
             mStateTimer = 180;
             ResetMoveState();
-            mUnk_06 = 3;
+            mHitKind = 3;
             mStep = 1;
             break;
         case 1:
@@ -196,7 +196,7 @@ void Pokemon::UpdateRiseAwayState(Vec3 *velocity) {
     target->SetPosition(vfunc_08());
     velocity->y += 0x400;
     if (HasRisenOutOfView(this) != 0) {
-        mUnk_06 = 0;
+        mHitKind = 0;
         mCharacterFlags &= ~0x10;
         SetState(115);
         if (IsCharacterHandleValid(&mOtherObject) != 0) {

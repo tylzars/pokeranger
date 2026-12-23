@@ -91,9 +91,9 @@ BOOL func_0201af48(Unk020f18b4 *data, s32 b, s32 c, u32 *d) {
     MapEventEntry *entry;
     s32 i;
 
-    if (data->mLoadedData != 0 && data->mLoadedData->mUnk_2a != 0) {
-        entry = data->mLoadedData->mUnk_04;
-        for (i = 0; i < data->mLoadedData->mUnk_2a; i++, entry++) {
+    if (data->mLoadedData != 0 && data->mLoadedData->mMapEventCount != 0) {
+        entry = data->mLoadedData->mMapEvents;
+        for (i = 0; i < data->mLoadedData->mMapEventCount; i++, entry++) {
             if (entry->mUnk_00 == b && (entry->mUnk_04 == -2 || entry->mUnk_04 == c) &&
                 CheckCondition(gMissionState, &entry->mFirstCondition) &&
                 CheckCondition(gMissionState, &entry->mSecondCondition) &&
@@ -111,9 +111,9 @@ BOOL func_0201ae9c(Unk020f18b4 *data, s32 b, s32 c, u32 *d, u8 *e) {
     MapEventEntry *entry;
     s32 i;
 
-    if (data->mLoadedData != 0 && data->mLoadedData->mUnk_2a != 0) {
-        entry = data->mLoadedData->mUnk_04;
-        for (i = 0; i < data->mLoadedData->mUnk_2a; i++, entry++) {
+    if (data->mLoadedData != 0 && data->mLoadedData->mMapEventCount != 0) {
+        entry = data->mLoadedData->mMapEvents;
+        for (i = 0; i < data->mLoadedData->mMapEventCount; i++, entry++) {
             if (entry->mUnk_00 == b && (entry->mUnk_06 == -2 || entry->mUnk_06 == c) &&
                 CheckCondition(gMissionState, &entry->mFirstCondition) &&
                 CheckCondition(gMissionState, &entry->mSecondCondition) &&
@@ -140,9 +140,9 @@ s32 FindYakuScriptId(Unk020f18b4 *data, Unk02003260A *character) {
     s32 mapId;
     YakuMessageEntry *entry;
 
-    if (character != 0 && data->mLoadedData != 0 && data->mLoadedData->mUnk_2c != 0) {
-        entry = data->mLoadedData->mUnk_08;
-        for (i = 0; i < data->mLoadedData->mUnk_2c; i++, entry++) {
+    if (character != 0 && data->mLoadedData != 0 && data->mLoadedData->mYakuMessageCount != 0) {
+        entry = data->mLoadedData->mYakuMessages;
+        for (i = 0; i < data->mLoadedData->mYakuMessageCount; i++, entry++) {
             if (entry->mScriptId == 0) {
                 continue;
             }
@@ -197,9 +197,9 @@ s32 FindYakuMessageId(Unk020f18b4 *data, Character *character) {
     s32 mapId;
     YakuMessageEntry *entry;
 
-    if (character != 0 && data->mLoadedData != 0 && data->mLoadedData->mUnk_2c != 0) {
-        entry = data->mLoadedData->mUnk_08;
-        for (i = 0; i < data->mLoadedData->mUnk_2c; i++, entry++) {
+    if (character != 0 && data->mLoadedData != 0 && data->mLoadedData->mYakuMessageCount != 0) {
+        entry = data->mLoadedData->mYakuMessages;
+        for (i = 0; i < data->mLoadedData->mYakuMessageCount; i++, entry++) {
             if (entry->mMessageId == 0) {
                 continue;
             }
@@ -253,9 +253,9 @@ s32 FindYakuQueuedScriptId(Unk020f18b4 *data, Character *character) {
     s32 mapId;
     YakuMessageEntry *entry;
 
-    if (character != 0 && data->mLoadedData != 0 && data->mLoadedData->mUnk_2c != 0) {
-        entry = data->mLoadedData->mUnk_08;
-        for (i = 0; i < data->mLoadedData->mUnk_2c; i++, entry++) {
+    if (character != 0 && data->mLoadedData != 0 && data->mLoadedData->mYakuMessageCount != 0) {
+        entry = data->mLoadedData->mYakuMessages;
+        for (i = 0; i < data->mLoadedData->mYakuMessageCount; i++, entry++) {
             if (entry->mQueuedScriptId == 0) {
                 continue;
             }
@@ -309,9 +309,9 @@ s32 FindYakuHelpDoneScriptId(Unk020f18b4 *data, Yakumono *yakumono) {
     s32 mapId;
     YakuMessageEntry *entry;
 
-    if (yakumono != 0 && data->mLoadedData != 0 && data->mLoadedData->mUnk_2c != 0) {
-        entry = data->mLoadedData->mUnk_08;
-        for (i = 0; i < data->mLoadedData->mUnk_2c; i++, entry++) {
+    if (yakumono != 0 && data->mLoadedData != 0 && data->mLoadedData->mYakuMessageCount != 0) {
+        entry = data->mLoadedData->mYakuMessages;
+        for (i = 0; i < data->mLoadedData->mYakuMessageCount; i++, entry++) {
             if (entry->mHelpDoneScriptId == 0) {
                 continue;
             }

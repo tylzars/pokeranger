@@ -435,7 +435,7 @@ void SetupInitialState(Pokemon *pokemon) {
     }
     if (pokemon->mKind == 2 && pokemon->mMoveKind == 34) {
         pokemon->mUnk_6a0 = pokemon->mRecord->mUnk_28->mUnk_07;
-        pokemon->mUnk_06 = 2;
+        pokemon->mHitKind = 2;
     }
     pokemon->ApplyPokemonFlags(pokemon->mPokemonFlags);
     if (pokemon->mState == 0) {

@@ -101,11 +101,11 @@ MapSpawnMgr *ConstructMapSpawnMgr(MapSpawnMgr *mgr, Map *map, MapObjectSpawnList
     }
     {
         Unk020f18b4B *loadedData = gMissionData->mLoadedData;
-        mgr->mCharacterSpawns = loadedData != NULL ? loadedData->mUnk_1c : NULL;
+        mgr->mCharacterSpawns = loadedData != NULL ? loadedData->mNpcList : NULL;
     }
     {
         Unk020f18b4B *loadedData = gMissionData->mLoadedData;
-        mgr->mCharacterSpawnCount = loadedData != NULL ? loadedData->mUnk_2e : 0;
+        mgr->mCharacterSpawnCount = loadedData != NULL ? loadedData->mNpcCount : 0;
     }
     if (mgr->mCharacterSpawns != NULL && mgr->mCharacterSpawns->mX != 0 && mgr->mCharacterSpawns->mZ != 0) {
         usesPlayerSpawns = FALSE;
@@ -178,8 +178,8 @@ MapSpawnMgr *DestructMapSpawnMgr(MapSpawnMgr *mgr) {
     return mgr;
 }
 
-static inline Unk02003260E func_0205978c_inline(Unk02003260A *character) {
-    return *(Unk02003260E *) &character->mSleepStatus;
+static inline StatusValues func_0205978c_inline(Unk02003260A *character) {
+    return *(StatusValues *) &character->mSleepStatus;
 }
 
 s32 TrySaveCharacter(MapSpawnMgr *mgr, Unk020519ccB *saved, u32 entryIndex, MapSpawnSlot *slot,

@@ -2263,7 +2263,7 @@ void TrimLineToLimit(CaptureLine *line) {
         for (i = 1; i <= line->mHeadIndex; i++) {
             line->mPoints[i - 1].mX = line->mPoints[i].mX;
             line->mPoints[i - 1].mY = line->mPoints[i].mY;
-            *((Unk02003260W *) (&line->mPoints[i - 1].mEdge)) = *((Unk02003260W *) (&line->mPoints[i].mEdge));
+            *((FourWords *) (&line->mPoints[i - 1].mEdge)) = *((FourWords *) (&line->mPoints[i].mEdge));
             line->mPoints[i - 1].mLength = line->mPoints[i].mLength;
         }
 
@@ -2289,7 +2289,7 @@ void TrimLineToLimit(CaptureLine *line) {
             line->mPoints[j - 1].mY = line->mPoints[j + shift].mY;
             source = j;
             source += shift;
-            *((Unk02003260W *) (&line->mPoints[j - 1].mEdge)) = *((Unk02003260W *) (&line->mPoints[source].mEdge));
+            *((FourWords *) (&line->mPoints[j - 1].mEdge)) = *((FourWords *) (&line->mPoints[source].mEdge));
             line->mPoints[j - 1].mLength = line->mPoints[j + shift].mLength;
         }
 

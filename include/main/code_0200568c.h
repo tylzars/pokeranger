@@ -37,7 +37,7 @@ public:
 
     /* 04 */ u8 mKindBits;
     /* 05 */ u8 mTargetMask;
-    /* 06 */ u8 mUnk_06;
+    /* 06 */ u8 mHitKind;
     /* 07 */ u8 mFlags;
     /* 08 */ CollisionShape mShape;
     /* 34 */ s32 mOwner;

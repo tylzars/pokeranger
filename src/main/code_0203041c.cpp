@@ -235,7 +235,7 @@ void Pokemon::UpdateState34(Vec3 *velocity) {
             } else if (mKind == 2) {
                 mUnk_6a0 = mRecord->mUnk_28->mUnk_07;
             }
-            mUnk_06 = 2;
+            mHitKind = 2;
             mStep = 1;
             break;
         }
@@ -244,7 +244,7 @@ void Pokemon::UpdateState34(Vec3 *velocity) {
                 if ((s32) mNoActionTimer < 240) {
                     mNoActionTimer = 240;
                 }
-                mUnk_06 = 0;
+                mHitKind = 0;
                 SetState(2);
             }
             break;

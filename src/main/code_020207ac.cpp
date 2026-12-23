@@ -108,7 +108,7 @@ s32 CollideLineWithCharacters(CaptureLine *line) {
                             CopyVec(&line->mHitScreenPos, &charPos);
                             CopyPosition(&line->mHitMapPos, character->GetShapePosition());
                         }
-                        if (character->mUnk_06 == 2) {
+                        if (character->mHitKind == 2) {
                             strength = character->mUnk_6a0 / 10;
                             if (line->mHitStrength < strength) {
                                 CopyVec(&line->mHitScreenPos, &charPos);

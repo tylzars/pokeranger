@@ -19,7 +19,7 @@
 u16 data_020f1880;
 CharacterMgr *gCharacterMgr;
 
-const Unk020dc6ac data_020dc6ac[5] = {
+const OutlineColorPulse data_020dc6ac[5] = {
     {0x7fff, 0x001f, 60}, {0x7fff, 0x7fe0, 60}, {0x7fff, 0x027f, 30}, {0x7fff, 0x03e0, 60}, {0x280a, 0x7fff, 30},
 };
 
@@ -119,7 +119,7 @@ void ConstructCharacterHandle(u32 *handle) {
 void DeleteControlClear(Unk02003260B *control) {
     *(const void **) control = data_020e4554;
     *(const void **) control = data_020e48a8;
-    control->mUnk_04 = 0;
+    control->mInUse = 0;
 }
 
 CharacterMgr::CharacterMgr(u32 b) {
@@ -165,7 +165,7 @@ CharacterMgr::CharacterMgr(u32 b) {
         }
     }
     for (k = 0; k < 5; k++) {
-        SetColorFadeValue(&mOutlineFades[k], data_020dc6ac[k].mUnk_00, 31);
+        SetColorFadeValue(&mOutlineFades[k], data_020dc6ac[k].mFirstColor, 31);
     }
 }
 

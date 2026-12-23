@@ -18,15 +18,15 @@ void Pokemon::ResetActionFields() {
     mHoldRest = FALSE;
     mRepeatRemaining = mRecord->mUnk_28->mRepeatCount;
     if (mKind == 0) {
-        mUnk_06 = 1;
+        mHitKind = 1;
         return;
     }
     if (mKind == 2) {
         if (mMoveKind == 0x22) {
             mUnk_6a0 = mRecord->mUnk_28->mUnk_07;
-            mUnk_06 = 2;
+            mHitKind = 2;
         } else {
-            mUnk_06 = 0;
+            mHitKind = 0;
         }
         mAfterimageSpacing = mRecord->mUnk_24->mUnk_09;
         mCapturable = 1;

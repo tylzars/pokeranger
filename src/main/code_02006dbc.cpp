@@ -11,6 +11,6 @@ void FreeBillboard(BillboardPool *pool, Billboard *billboard) {
     }
     slot = ((s32) billboard - ((s32) pool + 8)) / 688;
     word = slot >> 5;
-    pool->mUnk_00[word] &= ~(1 << (slot % 32));
+    pool->mUsedMask[word] &= ~(1 << (slot % 32));
     billboard->~Billboard();
 }

@@ -4350,7 +4350,7 @@ s32 ScriptThread::ScriptExecMap(s32) {
 s32 ScriptThread::ScriptExecPlayer(s32 isWaiting) {
     Vec3 position;
     Unk0209cfd4C spawn;
-    Unk02003260E zeroBlock;
+    StatusValues zeroBlock;
     switch (mStack[mStackTop--]) {
         case 0: {
             Unk02003260A *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);

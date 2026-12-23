@@ -463,7 +463,7 @@ Map::Map(Unk0204efa8A *a, Unk020519ccB *b, s32 c, s32 d, s32 e)
         Unk02003260Q *k = gMapMgr->mEvents;
         for (s32 j = 0; j < g; j++) {
             Unk02003260Q *m = &k[j];
-            if (m->mUnk_04 == mMapId) {
+            if (m->mMapId == mMapId) {
                 f1++;
             }
         }
@@ -472,14 +472,14 @@ Map::Map(Unk0204efa8A *a, Unk020519ccB *b, s32 c, s32 d, s32 e)
             Unk02003260Q *l = (Unk02003260Q *) AllocBlock(f1 * 0x58);
             for (s32 j = 0; j < g; j++) {
                 Unk02003260Q *m = &k[j];
-                if (m->mUnk_04 == mMapId) {
+                if (m->mMapId == mMapId) {
                     Unk02003260Q *n = &l[q];
-                    n->mUnk_00 = m->mUnk_00;
-                    n->mUnk_04 = m->mUnk_04;
-                    n->mUnk_06 = m->mUnk_06;
-                    n->mUnk_08 = m->mUnk_08;
+                    n->mEventId = m->mEventId;
+                    n->mMapId = m->mMapId;
+                    n->mKind = m->mKind;
+                    n->mCorners = m->mCorners;
                     q++;
-                    n->mUnk_28 = m->mUnk_28;
+                    n->mConditions = m->mConditions;
                 }
             }
             mEvents = l;
@@ -488,25 +488,25 @@ Map::Map(Unk0204efa8A *a, Unk020519ccB *b, s32 c, s32 d, s32 e)
     }
     g = gMapMgr->mYakumonoMessageCount;
     if (g > 0) {
-        Unk02003260R *k = gMapMgr->mYakumonoMessages;
+        YakumonoMessage *k = gMapMgr->mYakumonoMessages;
         f = 0;
         for (s32 j = 0; j < g; j++) {
-            Unk02003260R *m = &k[j];
-            if (m->mUnk_04 == mMapId) {
+            YakumonoMessage *m = &k[j];
+            if (m->mMapId == mMapId) {
                 f++;
             }
         }
         if (f > 0) {
             s32 q = 0;
-            Unk02003260R *l = (Unk02003260R *) AllocBlock(f * 0x3c);
+            YakumonoMessage *l = (YakumonoMessage *) AllocBlock(f * 0x3c);
             for (s32 j = 0; j < g; j++) {
-                Unk02003260R *m = &k[j];
-                if (m->mUnk_04 == mMapId) {
-                    Unk02003260R *n = &l[q];
-                    n->mUnk_00 = m->mUnk_00;
-                    n->mUnk_04 = m->mUnk_04;
-                    n->mUnk_06 = m->mUnk_06;
-                    n->mUnk_08 = m->mUnk_08;
+                YakumonoMessage *m = &k[j];
+                if (m->mMapId == mMapId) {
+                    YakumonoMessage *n = &l[q];
+                    n->mMessageId = m->mMessageId;
+                    n->mMapId = m->mMapId;
+                    n->mYakumonoId = m->mYakumonoId;
+                    n->mCharacterId = m->mCharacterId;
                     n->mUnk_0a = m->mUnk_0a;
                     q++;
                     n->mUnk_0c = m->mUnk_0c;
@@ -1039,7 +1039,7 @@ Vec3 GetMapRecordPosition(Map *a, MapRecord *mapRecord) {
     return v;
 }
 
-static inline Unk02003260X *GetMapTerrainAttrParams(u32 b) {
+static inline MapTerrainRecord *GetMapTerrainAttrParams(u32 b) {
     MapMgr *g = gMapMgr;
     if (b != 0) {
         s32 i;
@@ -1069,9 +1069,9 @@ s32 GetMapRecordHeading(void *a, MapRecord *mapRecord) {
 }
 
 s32 GetMapTerrainHeight(void *a, u32 b) {
-    Unk02003260X *r = GetMapTerrainAttrParams(b);
+    MapTerrainRecord *r = GetMapTerrainAttrParams(b);
     if (r != 0) {
-        s32 v = r->mUnk_04;
+        s32 v = r->mHeight;
         if (v > 0) {
             return v;
         }
@@ -1080,9 +1080,9 @@ s32 GetMapTerrainHeight(void *a, u32 b) {
 }
 
 s32 GetMapTerrainDepth(void *a, u32 b) {
-    Unk02003260X *r = GetMapTerrainAttrParams(b);
+    MapTerrainRecord *r = GetMapTerrainAttrParams(b);
     if (r != 0) {
-        s32 v = r->mUnk_04;
+        s32 v = r->mHeight;
         if (v < 0) {
             return -v;
         }
@@ -1091,9 +1091,9 @@ s32 GetMapTerrainDepth(void *a, u32 b) {
 }
 
 s32 GetMapTerrainSpeedScale(void *a, u32 b) {
-    Unk02003260X *r = GetMapTerrainAttrParams(b);
+    MapTerrainRecord *r = GetMapTerrainAttrParams(b);
     if (r != 0) {
-        u16 v = r->mUnk_06;
+        u16 v = r->mSpeedScale;
         if (v != 1000) {
             return FX_DivS32(v << 12, 1000);
         }
@@ -1102,9 +1102,9 @@ s32 GetMapTerrainSpeedScale(void *a, u32 b) {
 }
 
 s32 GetMapTerrainAccelScale(void *a, u32 b) {
-    Unk02003260X *r = GetMapTerrainAttrParams(b);
+    MapTerrainRecord *r = GetMapTerrainAttrParams(b);
     if (r != 0) {
-        u16 v = r->mUnk_08;
+        u16 v = r->mAccelScale;
         if (v != 1000) {
             return FX_DivS32(v << 12, 1000);
         }
@@ -1113,9 +1113,9 @@ s32 GetMapTerrainAccelScale(void *a, u32 b) {
 }
 
 s32 GetMapTerrainDecelScale(void *a, u32 b) {
-    Unk02003260X *r = GetMapTerrainAttrParams(b);
+    MapTerrainRecord *r = GetMapTerrainAttrParams(b);
     if (r != 0) {
-        u16 v = r->mUnk_0a;
+        u16 v = r->mDecelScale;
         if (v != 1000) {
             return FX_DivS32(v << 12, 1000);
         }
@@ -1216,7 +1216,7 @@ Vec3 ComputeMapRecordOrCenter(Map *map) {
     return v;
 }
 
-Unk02003260V *FindMapTerrainParams(Map *a, u32 b) {
+MapTerrainParams *FindMapTerrainParams(Map *a, u32 b) {
     if (b != 0) {
         s32 i = 0;
         for (; i < 32; i++) {
@@ -1230,19 +1230,19 @@ Unk02003260V *FindMapTerrainParams(Map *a, u32 b) {
 }
 
 s32 GetMapTerrainCaptureMapId(Map *map, s32 terrain) {
-    Unk02003260V *r = FindMapTerrainParams(map, terrain);
+    MapTerrainParams *r = FindMapTerrainParams(map, terrain);
     if (r != 0) {
-        return r->mUnk_00;
+        return r->mCaptureMapId;
     }
     return 2;
 }
 
 TerrainStepEffects GetMapTerrainStepEffects(Map *map, s32 terrain) {
     TerrainStepEffects terrainStepEffects;
-    Unk02003260V *r = FindMapTerrainParams(map, terrain);
+    MapTerrainParams *r = FindMapTerrainParams(map, terrain);
     if (r != 0) {
-        terrainStepEffects.mFirstEffectId = r->mUnk_02;
-        terrainStepEffects.mSecondEffectId = r->mUnk_04;
+        terrainStepEffects.mFirstEffectId = r->mFirstStepEffectId;
+        terrainStepEffects.mSecondEffectId = r->mSecondStepEffectId;
     } else {
         terrainStepEffects.mSecondEffectId = 0;
         terrainStepEffects.mFirstEffectId = 0;
@@ -1251,23 +1251,23 @@ TerrainStepEffects GetMapTerrainStepEffects(Map *map, s32 terrain) {
 }
 
 u16 GetMapTerrainStepFgm(Map *a, u32 b) {
-    Unk02003260V *r = FindMapTerrainParams(a, b);
+    MapTerrainParams *r = FindMapTerrainParams(a, b);
     if (r != 0) {
-        return r->mUnk_06;
+        return r->mStepFgmId;
     }
     return 0;
 }
 
 s32 GetMapSurfaceEffectId(Map *map, s32 isRiding) {
-    Unk02003260V *r = FindMapTerrainParams(map, 0x100);
+    MapTerrainParams *r = FindMapTerrainParams(map, 0x100);
     if (isRiding == 0) {
         if (r != 0) {
-            return r->mUnk_08.mUnk_00[0];
+            return r->mSurfaceEffectIds.mWords[0];
         }
         return 0;
     }
     if (r != 0) {
-        return r->mUnk_08.mUnk_00[isRiding + 1];
+        return r->mSurfaceEffectIds.mWords[isRiding + 1];
     }
     return 0;
 }
@@ -1447,13 +1447,13 @@ s32 FindMapYakumonoMessage(Map *map, Unk02003260A *character) {
     if (map->mYakumonoMessageCount == 0) {
         return 0;
     }
-    Unk02003260R *p = map->mYakumonoMessages;
+    YakumonoMessage *p = map->mYakumonoMessages;
     s32 i = 0;
     while (i < map->mYakumonoMessageCount) {
-        if (p->mUnk_06 != 0 || p->mUnk_08 != 0) {
-            if (p->mUnk_06 == 0 || p->mUnk_06 == character->GetCharacterId()) {
-                if (p->mUnk_08 == 0 || p->mUnk_08 == character->mUnk_478) {
-                    return p->mUnk_00;
+        if (p->mYakumonoId != 0 || p->mCharacterId != 0) {
+            if (p->mYakumonoId == 0 || p->mYakumonoId == character->GetCharacterId()) {
+                if (p->mCharacterId == 0 || p->mCharacterId == character->mUnk_478) {
+                    return p->mMessageId;
                 }
             }
         }
@@ -4332,14 +4332,14 @@ void MapMgr::LoadMapCsv() {
         LoadDataFileData(&dataFile, t, fileDataSize);
     }
     mMapParams = (MapParams *) FindDataFileEntry(&dataFile, "mapparam");
-    Unk02003260X *attrRows = (Unk02003260X *) FindDataFileEntry(&dataFile, "attrparam");
-    Unk02003260X *attrRowsEnd = (Unk02003260X *) FindDataFileEntry(&dataFile, "attrparamend");
+    MapTerrainRecord *attrRows = (MapTerrainRecord *) FindDataFileEntry(&dataFile, "attrparam");
+    MapTerrainRecord *attrRowsEnd = (MapTerrainRecord *) FindDataFileEntry(&dataFile, "attrparamend");
     s32 n = attrRowsEnd - attrRows;
-    Unk02003260X *m = attrRows;
+    MapTerrainRecord *m = attrRows;
     s32 i;
     s32 k;
     for (k = 0; k < n; k++) {
-        if ((u32) attrRows[k].mUnk_00 <= 1) {
+        if ((u32) attrRows[k].mTerrainBit <= 1) {
             m = &attrRows[k];
             break;
         }
@@ -4349,7 +4349,7 @@ void MapMgr::LoadMapCsv() {
         s32 j;
         mAttrParams[i] = *m;
         for (j = 0; j < n; j++) {
-            if (b == attrRows[j].mUnk_00) {
+            if (b == attrRows[j].mTerrainBit) {
                 mAttrParams[i] = attrRows[j];
                 break;
             }
@@ -4367,7 +4367,7 @@ void MapMgr::LoadMapCsv() {
     sectionStart = FindDataFileEntry(&dataFile, "yakumsg");
     b = FindDataFileEntry(&dataFile, "yakumsgend");
     if (sectionStart != 0 && b != 0) {
-        mYakumonoMessages = (Unk02003260R *) sectionStart;
+        mYakumonoMessages = (YakumonoMessage *) sectionStart;
         mYakumonoMessageCount = (b - sectionStart) / 0x3c;
     } else {
         mYakumonoMessages = 0;
@@ -4621,7 +4621,7 @@ Vec3 GetMapMgrPointPosition(MapMgr *mapMgr, u32 pointId) {
     Vec3 v;
     SetVec(&v, 0, 0, 0);
     Unk020f18b4B *p = gMissionData->mLoadedData;
-    Unk020f18b4C *t = p ? p->mUnk_14 : 0;
+    Unk020f18b4C *t = p ? p->mPointList : 0;
     if (t) {
         Map *c;
         MapMgr *g = gMapMgr;

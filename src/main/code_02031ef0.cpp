@@ -824,7 +824,7 @@ void Pokemon::UpdateRunPastState(Vec3 *move) {
                 mTarget.z = goal.z;
             }
             ResetMoveState();
-            mUnk_06 = 2;
+            mHitKind = 2;
             mStep = 11;
             break;
         case 11:
@@ -838,9 +838,9 @@ void Pokemon::UpdateRunPastState(Vec3 *move) {
                 value += GetWalkSpeed();
                 if (GetAnimation() == 5 && mAnimData11 != 0) {
                     if (mKind == 0) {
-                        mUnk_06 = 1;
+                        mHitKind = 1;
                     } else {
-                        mUnk_06 = 0;
+                        mHitKind = 0;
                     }
                     SetAnimation(11);
                 }

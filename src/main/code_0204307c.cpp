@@ -734,7 +734,7 @@ void Pokemon::StartFadeOut() {
     }
     StopRecordEffect();
     StopEffects();
-    mUnk_06 = 0;
+    mHitKind = 0;
     SetCollisionEnabled(0);
     SetState(0x1f);
 }
@@ -754,7 +754,7 @@ void Pokemon::RequestOtherKind2Leave() {
 
 int Pokemon::StartRiseAwayState(Unk02003260A *target) {
     SetCharacterHandle((CharacterHandle *) &mOtherObject, target);
-    mUnk_06 = 0;
+    mHitKind = 0;
     SetAnimation(5);
     SetState(0x4e);
     return TRUE;
@@ -764,7 +764,7 @@ int Pokemon::SetState76Step2(Unk02003260A *target) {
     if (mState == 0x4c && mStep == 1) {
         SetCharacterHandle((CharacterHandle *) &mOtherObject, target);
         mTarget = GetMapRecordOrCenter(&mUnk_00, GetSpawnId());
-        mUnk_06 = 0;
+        mHitKind = 0;
         if (mAnimData10 != 0) {
             SetAnimation(10);
         } else {
@@ -808,7 +808,7 @@ void Pokemon::PrepareState21() {
     mHidden = 1;
     mDrawFlags |= 1;
     mShadow.mHidden = 1;
-    mUnk_06 = 0;
+    mHitKind = 0;
     mPokemonFlags |= 0x20;
 }
 
@@ -877,7 +877,7 @@ void Pokemon::EnterState115() {
     mDrawFlags |= 1;
     mShadow.mHidden = 1;
     mCharacterFlags &= ~0x10;
-    mUnk_06 = 0;
+    mHitKind = 0;
     SetTouchable(0);
     SetState(0x73);
 }

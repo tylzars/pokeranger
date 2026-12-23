@@ -69,7 +69,7 @@ void Pokemon::UpdateRecordEffectState(Vec3 *move) {
                 PlaySpeciesStreamSound();
             }
             if (mKind == 0 && mRecord->mUnk_2c->mUnk_1f != 0) {
-                mUnk_06 = 0;
+                mHitKind = 0;
             }
             mStep = 10;
             break;
@@ -95,7 +95,7 @@ void Pokemon::UpdateRecordEffectState(Vec3 *move) {
                     PlaySpeciesStreamSound();
                 }
                 if (mKind == 0 && mRecord->mUnk_2c->mUnk_1f != 0) {
-                    mUnk_06 = 0;
+                    mHitKind = 0;
                 }
                 mStep = 10;
             }
@@ -140,7 +140,7 @@ void Pokemon::UpdateRecordEffectState(Vec3 *move) {
                                 StopRecordEffect();
                             }
                             if (mKind == 0) {
-                                mUnk_06 = 1;
+                                mHitKind = 1;
                             }
                         } else {
                             mStateTimer = mRecord->mUnk_28->mEffectDelayFrameCount;

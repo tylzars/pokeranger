@@ -29,19 +29,19 @@ struct Unk02012ef4F : public Vec3 {
 extern PlayerData *gPlayerData;
 
 typedef struct Unk020f18b4B {
-    /* 00 */ MissionInfo *mUnk_00;
-    /* 04 */ MapEventEntry *mUnk_04;
-    /* 08 */ YakuMessageEntry *mUnk_08;
+    /* 00 */ MissionInfo *mMissionInfo;
+    /* 04 */ MapEventEntry *mMapEvents;
+    /* 08 */ YakuMessageEntry *mYakuMessages;
     /* 0c */ u8 pad_0c[0x8];
-    /* 14 */ Unk020f18b4C *mUnk_14;
+    /* 14 */ Unk020f18b4C *mPointList;
     /* 18 */ AreaTrigger *mEventList;
-    /* 1c */ CharacterSpawn *mUnk_1c;
-    /* 20 */ Unk02003260M *mUnk_20;
+    /* 1c */ CharacterSpawn *mNpcList;
+    /* 20 */ NpcParams *mNpcParams;
     /* 24 */ u8 mUnk_24[0x4];
     /* 28 */ u16 mEventCount;
-    /* 2a */ u16 mUnk_2a;
-    /* 2c */ u16 mUnk_2c;
-    /* 2e */ u16 mUnk_2e;
+    /* 2a */ u16 mMapEventCount;
+    /* 2c */ u16 mYakuMessageCount;
+    /* 2e */ u16 mNpcCount;
 } Unk020f18b4B;
 
 struct PlayerMotion {
@@ -78,17 +78,17 @@ struct Unk0201233cE {
 };
 
 BOOL ShouldSkipUpdate(UnkStruct_02007bc4 *character);
-void func_02012c44(UnkStruct_02007bc4 *character);
-void func_02012c50(UnkStruct_02007bc4 *character);
+void KeepPlayerHeldInput(UnkStruct_02007bc4 *character);
+void IgnorePlayerHeldInput(UnkStruct_02007bc4 *character);
 s32 func_02013f80(UnkStruct_02007bc4 *character);
 
 #include "main/code_02003260.h"
 
 struct Unk020140ac {
     /* 0x000 */ u8 pad_000[0x3cc];
-    /* 0x3cc */ s32 mUnk_3cc;
+    /* 0x3cc */ s32 mCharacterHeading;
     /* 0x3d0 */ u8 pad_3d0[0x48];
-    /* 0x418 */ u32 mUnk_418;
+    /* 0x418 */ u32 mCharacterFlags;
     /* 0x41c */ u8 pad_41c[0x278];
     /* 0x694 */ u8 mUnk_694;
     /* 0x695 */ u8 pad_695[0x13];
@@ -144,17 +144,17 @@ public:
 
     Player(Unk02003260D *b, Map *c);
 
-    /* 480 */ s32 mUnk_480;
+    /* 480 */ s32 mListHead;
     /* 484 */ s32 mNextCharacter;
-    /* 488 */ s32 mUnk_488;
+    /* 488 */ s32 mPrevCharacter;
     /* 48c */ s32 mKind;
-    /* 490 */ PlayerPad mUnk_490;
-    /* 4d4 */ Unk02012ef4E mUnk_4d4;
+    /* 490 */ PlayerPad mPlayerPad;
+    /* 4d4 */ Unk02012ef4E mShadow;
     /* 508 */ MapFgmHandle mFgmHandles[2];
     /* 548 */ s32 mUnk_548;
     /* 54c */ s32 mUnk_54c;
-    /* 550 */ CharacterTableRow *mUnk_550;
-    /* 554 */ Unk02003260M *mPlayerIdOrData;
+    /* 550 */ CharacterTableRow *mCharacterData;
+    /* 554 */ NpcParams *mPlayerIdOrData;
     /* 558 */ s16 mPartyIndex;
     /* 55a */ s16 mCharacterId;
     /* 55c */ s16 mUnk_55c;
@@ -212,7 +212,7 @@ public:
     /* 669 */ u8 mUnk_669[0x3];
     /* 66c */ s32 mUnk_66c;
     /* 670 */ s32 mDrawOffsetX;
-    /* 674 */ s32 mUnk_674;
+    /* 674 */ s32 mDrawOffsetY;
     /* 678 */ s32 mDrawOffsetZ;
     /* 67c */ s32 mUnk_67c;
     /* 680 */ u16 mUnk_680;

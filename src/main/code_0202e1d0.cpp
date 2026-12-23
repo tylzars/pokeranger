@@ -132,7 +132,7 @@ void Pokemon::UpdateCirclingState(Vec3 *velocity) {
             if (IsAnimEnding(&mAnim, mData) != 0) {
                 SetAnimation(3);
                 mUnk_6a0 = mRecord->mUnk_28->mUnk_07;
-                mUnk_06 = 2;
+                mHitKind = 2;
                 facingOffset = GetFacingPointOffset(GetFacing());
                 offsetPtr = &facingOffset;
                 value = offsetPtr->y;
@@ -174,7 +174,7 @@ void Pokemon::UpdateCirclingState(Vec3 *velocity) {
                 velocity->z + (-(speed * gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1]) >> 12);
             if (mStateTimer == 0) {
                 SetAnimation(9);
-                mUnk_06 = 0;
+                mHitKind = 0;
                 mStep = 3;
             }
             break;

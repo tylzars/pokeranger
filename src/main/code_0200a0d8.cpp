@@ -442,7 +442,7 @@ void UnkStruct_02007bc4::UpdateCurrentState() {
             mPosX = mLandingX;
             mPosY = mLandingY;
             mPosZ = mLandingZ;
-            EnterLandingState(mPlayerParams->mUnk_68[1].mUnk_0a);
+            EnterLandingState(mPlayerParams->mUnk_68[1].mLandingFrameCount);
             break;
         case 43:
         case 44:
@@ -468,7 +468,7 @@ void UnkStruct_02007bc4::UpdateCurrentState() {
             if (mState == 47 && mKind == 1) {
                 ReturnRecalledFollowers(&gGameData->mParties[mPartyIndex]);
             }
-            EnterLandingState(mPlayerParams->mUnk_68[1].mUnk_0a);
+            EnterLandingState(mPlayerParams->mUnk_68[1].mLandingFrameCount);
             break;
         case 40:
             mTerrainEnabled = TRUE;
@@ -1045,7 +1045,7 @@ void UnkStruct_02007bc4::UpdateCurrentState() {
                 } else {
                     mInvincible = FALSE;
                 }
-                EnterLandingState(mPlayerParams->mUnk_68[1].mUnk_0a);
+                EnterLandingState(mPlayerParams->mUnk_68[1].mLandingFrameCount);
             }
             break;
         case 12:
@@ -1082,7 +1082,7 @@ void UnkStruct_02007bc4::UpdateCurrentState() {
                 mPosY = ground.y;
                 mPosZ = ground.z;
             }
-            EnterState16(mPlayerParams->mUnk_68[1].mUnk_0a);
+            EnterState16(mPlayerParams->mUnk_68[1].mLandingFrameCount);
             break;
         case 16:
             mTerrainEnabled = TRUE;

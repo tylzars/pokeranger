@@ -85,7 +85,7 @@ static char gPlayerStandObjDescName[] = "standObjDesc";
 
 static char gPlayerPoseObjDescName[] = "poseObjDesc";
 
-static const Unk020054e0B gPlayerObjDescNames[31] = {
+static const ObjDescName gPlayerObjDescNames[31] = {
     {0, gPlayerStandObjDescName},
     {1, gPlayerStandObjDescName},
     {2, "stand2ObjDesc"},
@@ -361,7 +361,7 @@ void UnkStruct_02007bc4::SetupMoveParams() {
     }
     mTurnPerFrame = mBaseTurnPerFrame;
     if (mKind == 2 && vfunc_18c() != 0xff && mPlayerIdOrData != NULL) {
-        mWalkSpeedMax = (mPlayerIdOrData->mUnk_10 << 9) / 0x3c;
+        mWalkSpeedMax = (mPlayerIdOrData->mWalkSpeedMax << 9) / 0x3c;
         mRunSpeedMax = mWalkSpeedMax << 1;
     }
 }
@@ -386,10 +386,10 @@ inline Unk02012ef4E::Unk02012ef4E() {
 }
 
 Player::Player(Unk02003260D *spawn, Map *map)
-    : Character(map), mUnk_480(NULL), mNextCharacter(NULL), mUnk_488(NULL), mUnk_54c(0), mUnk_600(1), mUnk_601(0),
-      mUnk_604(0), mUnk_608(0), mUnk_60c(0), mUnk_60d(0), mUnk_60e(0), mUnk_610(0), mUnk_612(0), mUnk_613(0),
-      mUnk_614(0), mUnk_615(0), mUnk_616(0), mUnk_617(0), mUnk_618(0), mNoHitTimer(0), mUnk_67c(0), mUnk_680(0),
-      mUnk_684(0), mUnk_688(0) {
+    : Character(map), mListHead(NULL), mNextCharacter(NULL), mPrevCharacter(NULL), mUnk_54c(0), mUnk_600(1),
+      mUnk_601(0), mUnk_604(0), mUnk_608(0), mUnk_60c(0), mUnk_60d(0), mUnk_60e(0), mUnk_610(0), mUnk_612(0),
+      mUnk_613(0), mUnk_614(0), mUnk_615(0), mUnk_616(0), mUnk_617(0), mUnk_618(0), mNoHitTimer(0), mUnk_67c(0),
+      mUnk_680(0), mUnk_684(0), mUnk_688(0) {
     UnkStruct_02007bc4 *a = (UnkStruct_02007bc4 *) this;
     Vec3 v;
     s32 characterIndex;
@@ -434,19 +434,19 @@ Player::Player(Unk02003260D *spawn, Map *map)
     if (spawn != NULL) {
         a->mPlayerParams = gPlayerData->mPlayerParams;
         a->mKind = spawn->mPlayerKind;
-        a->mSleepStatus = spawn->mStatusValues.mUnk_00;
+        a->mSleepStatus = spawn->mStatusValues.mSleepStatus;
         a->mUnk_5f6 = spawn->mStatusValues.mUnk_02;
         a->mUnk_5f8 = spawn->mStatusValues.mUnk_04;
-        a->mCondition4Timer = spawn->mStatusValues.mUnk_06;
-        a->mSlowTimer = spawn->mStatusValues.mUnk_08;
-        a->mStatusFlags = spawn->mStatusValues.mUnk_0a;
+        a->mCondition4Timer = spawn->mStatusValues.mCondition4Timer;
+        a->mSlowTimer = spawn->mStatusValues.mSlowTimer;
+        a->mStatusFlags = spawn->mStatusValues.mStatusFlags;
         characterIndex = 0;
         rideKind = spawn->mRideKind;
         if (rideKind == 4) {
             rideKind = characterIndex;
         }
         if (a->mKind == 1) {
-            a->mPlayerIdOrData = *(Unk02003260M **) &spawn->mPlayerIdOrDataIndex;
+            a->mPlayerIdOrData = *(NpcParams **) &spawn->mPlayerIdOrDataIndex;
             h = 0;
             a->mPartyIndex = (signed char) spawn->mPlayerIndex;
             *(u8 *) &a->mCharacterId = 0;
@@ -487,11 +487,11 @@ Player::Player(Unk02003260D *spawn, Map *map)
                 a->mCharacterId = spawn->mPlayerIdOrDataIndex;
                 a->mUnk_55c = spawn->mCharacterIndex;
                 a->mPartyIndex = spawn->mPlayerIndex;
-                Unk02003260M *m = NULL;
+                NpcParams *m = NULL;
                 if (spawn->mPlayerIdOrDataIndex != -1) {
                     Unk020f18b4B *t = gMissionData->mLoadedData;
                     if (t != NULL) {
-                        m = &t->mUnk_20[spawn->mPlayerIdOrDataIndex];
+                        m = &t->mNpcParams[spawn->mPlayerIdOrDataIndex];
                     }
                 }
                 a->mPlayerIdOrData = m;
@@ -500,14 +500,14 @@ Player::Player(Unk02003260D *spawn, Map *map)
                 a->mUnk_565 = 0;
                 a->mUnk_566 = 0;
                 if (a->mPlayerIdOrData != NULL) {
-                    a->mUnk_8f = a->mPlayerIdOrData->mUnk_06;
+                    a->mUnk_8f = a->mPlayerIdOrData->mPaletteRow;
                 }
                 a->mSpawnId = spawn->mSpawnId;
                 if (spawn->mSpawnId >= 0x1000) {
                     s32 k = spawn->mSpawnId - 0x1000;
                     s32 n = 0;
                     Unk020f18b4B *t = gMissionData->mLoadedData;
-                    CharacterSpawn *q = (t != 0) ? t->mUnk_1c : NULL;
+                    CharacterSpawn *q = (t != 0) ? t->mNpcList : NULL;
                     if (q != NULL) {
                         if (q->mX != 0 && q->mZ != 0) {
                             n = q[k].mScriptId;
@@ -522,7 +522,7 @@ Player::Player(Unk02003260D *spawn, Map *map)
                 a->mWalkDecel = 0x58e;
                 a->mRunDecel = 0x58e;
                 if (a->mPlayerIdOrData != NULL) {
-                    characterIndex = a->mPlayerIdOrData->mUnk_04;
+                    characterIndex = a->mPlayerIdOrData->mCharacterIndex;
                 } else {
                     characterIndex = a->mUnk_55c;
                 }
@@ -676,19 +676,19 @@ Player::~Player() {
     }
 }
 
-void func_02012c50(UnkStruct_02007bc4 *character) {
+void IgnorePlayerHeldInput(UnkStruct_02007bc4 *character) {
     character->mUnk_4aa = 1;
     character->mUnk_4a9 = character->mUnk_4aa;
     character->mUnk_4a4 = 0;
 }
 
-void func_02012c44(UnkStruct_02007bc4 *character) {
+void KeepPlayerHeldInput(UnkStruct_02007bc4 *character) {
     character->mUnk_4ab = 1;
 }
 
 s32 Player::GetPlayerKind() {
     s32 b;
-    Unk02003260M *c;
+    NpcParams *c;
     if (mKind == 1) {
         return gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[mPartyIndex]].mPlayerKind;
     } else if (mKind == 2) {
@@ -697,12 +697,12 @@ s32 Player::GetPlayerKind() {
             return 2;
         }
         if (gMissionData->mLoadedData != NULL) {
-            c = &gMissionData->mLoadedData->mUnk_20[b];
+            c = &gMissionData->mLoadedData->mNpcParams[b];
         } else {
             c = NULL;
         }
         if (c != NULL) {
-            return c->mUnk_08;
+            return c->mPlayerKind;
         }
         return 2;
     }
@@ -1565,14 +1565,14 @@ s32 FindFreeSide(UnkStruct_02007bc4 *a, Vec3 *b, Vec3 *c) {
     return 0;
 }
 
-void UnkStruct_02007bc4::SetStatusValues(Unk02003260E status) {
+void UnkStruct_02007bc4::SetStatusValues(StatusValues status) {
     u16 prevFlags = mStatusFlags;
-    mSleepStatus = status.mUnk_00;
+    mSleepStatus = status.mSleepStatus;
     mUnk_5f6 = status.mUnk_02;
     mUnk_5f8 = status.mUnk_04;
-    mCondition4Timer = status.mUnk_06;
-    mSlowTimer = status.mUnk_08;
-    mStatusFlags = status.mUnk_0a;
+    mCondition4Timer = status.mCondition4Timer;
+    mSlowTimer = status.mSlowTimer;
+    mStatusFlags = status.mStatusFlags;
     if ((prevFlags & 1) == 0 && (mStatusFlags & 1) != 0) {
         StartHover(0);
     }
@@ -1690,9 +1690,9 @@ void Player::func_020024b0() {}
 Vec3 Player::func_02002434() {
     Vec3 v;
     Vec3 w;
-    SetVec(&v, mUnk_550->mEffectOffsetX << 9, mUnk_550->mEffectOffsetY << 9, 0);
+    SetVec(&v, mCharacterData->mEffectOffsetX << 9, mCharacterData->mEffectOffsetY << 9, 0);
     w.x = mDrawOffsetX;
-    w.y = mUnk_674;
+    w.y = mDrawOffsetY;
     w.z = mDrawOffsetZ;
     AddToVec(&v, &w);
     return v;
@@ -1703,7 +1703,7 @@ void Player::StartCaptureReaction() {
 }
 
 void UnkStruct_02007bc4::func_02010718(s32 damageKind) {
-    func_02012c44(this);
+    KeepPlayerHeldInput(this);
     if (damageKind == 3 || damageKind == 4 || damageKind == 1) {
         s32 c = mPlayerParams->mState48InvincibleFrameCount;
         mInvincibleTimer = c;
@@ -1712,7 +1712,7 @@ void UnkStruct_02007bc4::func_02010718(s32 damageKind) {
         } else {
             mInvincible = 0;
         }
-        func_02012c44(this);
+        KeepPlayerHeldInput(this);
     } else if (damageKind == 2) {
         s32 c = mPlayerParams->mState49InvincibleFrameCount;
         mInvincibleTimer = c;
@@ -1721,7 +1721,7 @@ void UnkStruct_02007bc4::func_02010718(s32 damageKind) {
         } else {
             mInvincible = 0;
         }
-        func_02012c44(this);
+        KeepPlayerHeldInput(this);
     }
 }
 

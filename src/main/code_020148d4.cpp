@@ -1110,12 +1110,12 @@ void SaveParty(Party *party, SaveData *save) {
     u32 i;
     save->mParty.mIsWritten = 1;
     save->mParty.mMemberCount = party->mMemberCount;
-    save->mParty.mUnk_004[0] = party->mPosition.x;
-    save->mParty.mUnk_004[1] = party->mPosition.y;
-    save->mParty.mUnk_004[2] = party->mPosition.z;
-    save->mParty.mUnk_004[3] = party->mCameraGoal.x;
-    save->mParty.mUnk_004[4] = party->mCameraGoal.y;
-    save->mParty.mUnk_004[5] = party->mCameraGoal.z;
+    save->mParty.mPositionAndCameraGoal[0] = party->mPosition.x;
+    save->mParty.mPositionAndCameraGoal[1] = party->mPosition.y;
+    save->mParty.mPositionAndCameraGoal[2] = party->mPosition.z;
+    save->mParty.mPositionAndCameraGoal[3] = party->mCameraGoal.x;
+    save->mParty.mPositionAndCameraGoal[4] = party->mCameraGoal.y;
+    save->mParty.mPositionAndCameraGoal[5] = party->mCameraGoal.z;
     for (i = 0; i < party->mMemberCount; i++) {
         SaveMemberState(&party->mMembers[i]);
         if (party->mMembers[i].mKind == PARTY_MEMBER_PLAYER) {
@@ -1165,12 +1165,12 @@ void CopyPartyFromSaveData(Party *party, SaveData *save) {
         return;
     }
     party->mMemberCount = save->mParty.mMemberCount;
-    party->mPosition.x = save->mParty.mUnk_004[0];
-    party->mPosition.y = save->mParty.mUnk_004[1];
-    party->mPosition.z = save->mParty.mUnk_004[2];
-    party->mCameraGoal.x = save->mParty.mUnk_004[3];
-    party->mCameraGoal.y = save->mParty.mUnk_004[4];
-    party->mCameraGoal.z = save->mParty.mUnk_004[5];
+    party->mPosition.x = save->mParty.mPositionAndCameraGoal[0];
+    party->mPosition.y = save->mParty.mPositionAndCameraGoal[1];
+    party->mPosition.z = save->mParty.mPositionAndCameraGoal[2];
+    party->mCameraGoal.x = save->mParty.mPositionAndCameraGoal[3];
+    party->mCameraGoal.y = save->mParty.mPositionAndCameraGoal[4];
+    party->mCameraGoal.z = save->mParty.mPositionAndCameraGoal[5];
     for (i = 0; i < party->mMemberCount; i++) {
         if (save->mParty.mUnk_rows[i].mIsPlayer != 0) {
             party->mMembers[i].mKind = PARTY_MEMBER_PLAYER;
@@ -3423,34 +3423,34 @@ void GameData::SetupForMission(s32 missionId) {
     __clear(&blank, 12);
     save->mParty.mIsWritten = 1;
     save->mParty.mMemberCount = 1;
-    save->mParty.mUnk_01c = 1;
-    save->mParty.mUnk_01d = 0;
-    save->mParty.mUnk_054 = 0;
-    save->mParty.mUnk_056 = 0;
+    save->mParty.mFirstIsPlayer = 1;
+    save->mParty.mFirstRecalled = 0;
+    save->mParty.mFirstTalkScriptId = 0;
+    save->mParty.mFirstCharacterId = 0;
     save->mParty.mUnk_058 = 0;
-    save->mParty.mUnk_024 = 1;
-    save->mParty.mUnk_028 = 0;
+    save->mParty.mFirstPlayerKind = 1;
+    save->mParty.mFirstRideKind = 0;
     __clear(blank.mUnk_0c, 12);
-    save->mParty.mUnk_02c = blank.mUnk_0c[0];
+    save->mParty.mFirstSleepStatus = blank.mUnk_0c[0];
     save->mParty.mUnk_02e = blank.mUnk_0c[1];
     save->mParty.mUnk_030 = blank.mUnk_0c[2];
-    save->mParty.mUnk_032 = blank.mUnk_0c[3];
-    save->mParty.mUnk_034 = blank.mUnk_0c[4];
-    save->mParty.mUnk_036 = blank.mUnk_0c[5];
-    save->mParty.mUnk_020 = 0;
-    save->mParty.mUnk_038 = blank.mUnk_00;
-    save->mParty.mUnk_03c = blank.mUnk_04;
-    save->mParty.mUnk_040 = blank.mUnk_08;
-    save->mParty.mUnk_044 = 0;
-    save->mParty.mUnk_048 = save->mPlayerKind == 0 ? 1 : 2;
+    save->mParty.mFirstCondition4Timer = blank.mUnk_0c[3];
+    save->mParty.mFirstSlowTimer = blank.mUnk_0c[4];
+    save->mParty.mFirstStatusFlags = blank.mUnk_0c[5];
+    save->mParty.mFirstPlayerIndex = 0;
+    save->mParty.mFirstPositionX = blank.mUnk_00;
+    save->mParty.mFirstPositionY = blank.mUnk_04;
+    save->mParty.mFirstPositionZ = blank.mUnk_08;
+    save->mParty.mFirstHeading = 0;
+    save->mParty.mFirstPlayerType = save->mPlayerKind == 0 ? 1 : 2;
     save->mParty.mMemberCount++;
-    save->mParty.mUnk_05c = 0;
-    save->mParty.mUnk_05d = 0;
-    save->mParty.mUnk_094 = 0;
-    save->mParty.mUnk_096 = 0xff00;
+    save->mParty.mSecondIsPlayer = 0;
+    save->mParty.mSecondRecalled = 0;
+    save->mParty.mSecondTalkScriptId = 0;
+    save->mParty.mSecondCharacterId = 0xff00;
     save->mParty.mUnk_098 = 0;
-    save->mParty.mUnk_090 = 0;
-    save->mParty.mUnk_091 = 0;
+    save->mParty.mSecondRidden = 0;
+    save->mParty.mSecondNotRemovable = 0;
     {
         s32 v = 0;
         if (save->mPlayerKind == 0) {
@@ -3458,19 +3458,19 @@ void GameData::SetupForMission(s32 missionId) {
         } else if (save->mPlayerKind == 1) {
             v = 0xbf;
         }
-        save->mParty.mUnk_060 = v;
+        save->mParty.mSecondSpecies = v;
     }
-    save->mParty.mUnk_064 = 1;
-    save->mParty.mUnk_068 = 0;
-    save->mParty.mUnk_06c = blank.mUnk_00;
-    save->mParty.mUnk_070 = blank.mUnk_04;
-    save->mParty.mUnk_074 = blank.mUnk_08;
-    save->mParty.mUnk_078 = 0;
+    save->mParty.mSecondKind = 1;
+    save->mParty.mSecondPokemonFlags = 0;
+    save->mParty.mSecondPositionX = blank.mUnk_00;
+    save->mParty.mSecondPositionY = blank.mUnk_04;
+    save->mParty.mSecondPositionZ = blank.mUnk_08;
+    save->mParty.mSecondHeading = 0;
     save->mParty.mUnk_07c = 0;
     save->mParty.mUnk_080 = 0;
-    save->mParty.mUnk_084 = -1;
-    save->mParty.mUnk_086 = -1;
-    save->mParty.mUnk_088 = 0;
+    save->mParty.mSecondSpawnMapId = -1;
+    save->mParty.mSecondSpawnId = -1;
+    save->mParty.mSecondPlayerIndex = 0;
     save->mParty.mUnk_08c = 0;
     save->mMissionState.mIsWritten = 1;
     save->mMissionState.mMissionId = missionId;

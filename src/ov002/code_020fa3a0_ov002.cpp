@@ -849,7 +849,7 @@ FactoryBase *ModeField::UpdateMode() {
             if (saveData->mSoundSeqs.mIsWritten != 0) {
                 UnkStruct_02007bc4 *q = GetPlayerCharacter(&gGameData->mParties[gGameData->mLocalPlayerIndex]);
                 if (q != 0) {
-                    func_02012c50(q);
+                    IgnorePlayerHeldInput(q);
                 }
             }
             SetMenuStatus(gGameData->mParties);
@@ -5482,7 +5482,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             }
             p = GetPlayerCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex));
             if (p != 0 && p->GetCharacterKind() == 1) {
-                func_02012c44(p);
+                KeepPlayerHeldInput(p);
             }
             a->mCaptureForced = 0;
             a->mCaptureRequested = a->mCaptureForced;

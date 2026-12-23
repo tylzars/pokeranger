@@ -315,13 +315,13 @@ void ScriptControlRandomWalk::func_v2(Unk02003260A *ownerAddress) {
         if (character->GetCharacterKind() == 2) {
             s32 i = character->GetCharacterId();
             Unk020f18b4B *table = gMissionData->mLoadedData;
-            Unk02003260M *record;
+            NpcParams *record;
             if (table != NULL) {
-                record = &table->mUnk_20[i];
+                record = &table->mNpcParams[i];
             } else {
                 record = NULL;
             }
-            range = record->mUnk_0c << 9;
+            range = record->mRandomWalkExtent << 9;
         }
         mTargetPosition.x = mHomeX;
         mTargetPosition.y = mHomeY;
