@@ -1091,10 +1091,10 @@ void UpdateLineLoops(CaptureLine *line) {
     for (i = 0; i < 5; i++) {
         if (line->mLoops[i].mPointCount > 0) {
             switch (line->mLoops[i].mState) {
-                case 0:
+                case LINE_LOOP_STATE_NEW:
                     line->mLoops[i].mState = line->mLoops[i].mState + 1;
                     break;
-                case 1:
+                case LINE_LOOP_STATE_GROW:
                     line->mLoops[i].mHalfWidth += 0x2000;
                     if (line->mLoops[i].mHalfWidth >= 0xc000) {
                         line->mLoops[i].mState++;
@@ -1103,7 +1103,7 @@ void UpdateLineLoops(CaptureLine *line) {
                                           line->mLoops[i].mHalfWidth);
                     line->mLoopPoints[i][line->mLoops[i].mPointCount] = line->mLoopPoints[i][0];
                     break;
-                case 2:
+                case LINE_LOOP_STATE_SHRINK:
                     line->mLoops[i].mHalfWidth -= 0x2000;
                     if (line->mLoops[i].mHalfWidth <= 0x4000) {
                         line->mLoops[i].mState++;
@@ -1112,7 +1112,7 @@ void UpdateLineLoops(CaptureLine *line) {
                                           line->mLoops[i].mHalfWidth);
                     line->mLoopPoints[i][line->mLoops[i].mPointCount] = line->mLoopPoints[i][0];
                     break;
-                case 3:
+                case LINE_LOOP_STATE_DIM:
                     line->mLoops[i].mBrightness -= 0x30000;
                     if (line->mLoops[i].mBrightness <= 0x100000) {
                         line->mLoops[i].mState++;
@@ -1828,13 +1828,13 @@ void UpdateLineTypeEffects(CaptureLine *line) {
         scale.y = GetEffectScaleY(&line->mTypeEffects[i].mEffect);
         scale.z = GetEffectScaleZ(&line->mTypeEffects[i].mEffect);
         switch (state) {
-            case 0: {
+            case LINE_TYPE_EFFECT_STATE_LAUNCH: {
                 s32 baseAngle = (screenPoint.mX < 0x80) ? -0x1922 : 0x1922;
                 angle = baseAngle + RandomSigned(&gMapMgr->mRandom, 0x648);
                 velocityY = 0x1000;
-                state = 1;
+                state = LINE_TYPE_EFFECT_STATE_FLY;
             }
-            case 1: {
+            case LINE_TYPE_EFFECT_STATE_FLY: {
                 s32 sine;
                 sine = LookupSin(angle);
                 s32 deltaX = -(sine << 9) >> 12;
@@ -1851,21 +1851,21 @@ void UpdateLineTypeEffects(CaptureLine *line) {
                     } else {
                         timer = 7;
                         velocityY = 0x1000;
-                        state = 2;
+                        state = LINE_TYPE_EFFECT_STATE_SQUASH;
                     }
                 }
                 break;
             }
-            case 2:
+            case LINE_TYPE_EFFECT_STATE_SQUASH:
                 timer--;
                 if (timer <= 0) {
-                    state = 3;
+                    state = LINE_TYPE_EFFECT_STATE_STRETCH;
                 } else {
                     scale.x = (scale.x * 0x69) / 100;
                     scale.y = (scale.y * 0x4b) / 100;
                 }
                 break;
-            case 3: {
+            case LINE_TYPE_EFFECT_STATE_STRETCH: {
                 s32 limit;
                 scale.x = (scale.x * 0x5f) / 100;
                 limit = (scale.z * 0x32) / 100;
@@ -1912,7 +1912,7 @@ void SpawnLineTypeEffect(CaptureLine *line, Character *character, s32 effectId, 
             if (IsEffectAlive(&effect) != 0) {
                 line->mTypeEffects[i].mEffect.mEmitter = effect.mEmitter;
                 line->mTypeEffects[i].mEffect.mUnk_04 = effect.mUnk_04;
-                line->mTypeEffects[i].mState = 0;
+                line->mTypeEffects[i].mState = LINE_TYPE_EFFECT_STATE_LAUNCH;
                 line->mTypeEffects[i].mType = lineType;
                 line->mTypeEffects[i].mDuration = duration;
                 SetCharacterHandle(&line->mTypeEffects[i].mUnk_18, character);
@@ -2093,7 +2093,7 @@ void AddLineLoopAtCrossing(CaptureLine *line) {
             if (DoesSegmentCross(startX, startY, endX, endY, x, y, prevX, prevY)) {
                 s32 k = line->mHeadIndex - i;
                 line->mLoops[line->mLoopIndex].mPointCount = k;
-                line->mLoops[line->mLoopIndex].mState = 0;
+                line->mLoops[line->mLoopIndex].mState = LINE_LOOP_STATE_NEW;
                 line->mLoops[line->mLoopIndex].mHalfWidth = 0x4000;
                 line->mLoops[line->mLoopIndex].mBrightness = 0x1f0000;
                 RefreshLineLoopDepths(line);

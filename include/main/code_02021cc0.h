@@ -72,6 +72,11 @@ struct LinePoint {
     /* 0x14 */ s32 mLength;
 };
 
+// LineLoop::mState
+#define LINE_LOOP_STATE_NEW 0
+#define LINE_LOOP_STATE_GROW 1
+#define LINE_LOOP_STATE_SHRINK 2
+#define LINE_LOOP_STATE_DIM 3
 struct LineLoop {
     /* 0x00 */ s32 mPointCount;
     /* 0x04 */ s32 mState;
@@ -88,6 +93,11 @@ struct ClearedEffectHandle : EffectHandle {
     }
 };
 
+// LineTypeEffect::mState
+#define LINE_TYPE_EFFECT_STATE_LAUNCH 0
+#define LINE_TYPE_EFFECT_STATE_FLY 1
+#define LINE_TYPE_EFFECT_STATE_SQUASH 2
+#define LINE_TYPE_EFFECT_STATE_STRETCH 3
 struct LineTypeEffect {
     LineTypeEffect() {
         mUnk_18.mCharacter = 0;

@@ -151,11 +151,11 @@ static inline BOOL IsMapSpeciesNoCaptured(u8 *captureCounts, s32 i) {
 Map::Map(MapLoadParams *loadParams, SaveData *reloadState, s32 effectCount, s32 emitterCount, s32 fileCacheSize)
     : MapData(loadParams->mMapId), mFgmList(0, 127), mWeather(this), mCharacterList(0), mPokemonList(0),
       mEffectMgr(effectCount, emitterCount, fileCacheSize, &mHitAreas), mMapBg(0), mSecondMapBg(0), mCaptureLine(0),
-      mFgmFadeState(0), mFgmFadeTimer(0), mFgmFadeDelayTimer(0), mFgmVolume(0x7f000), mDrawHidden(0),
-      mMosaicShakeActive(0), mRevealsHiddenPokemon(0), mIsCompe(loadParams->mIsCompe), mDarkTintRequested(0),
-      mDarkTintActive(0), mGrayTintOn(0), mDimRequested(0), mDimActive(0), mUpdateDisabled(0), mRefCount(1),
-      mMosaicShakeFrames(0), mFgmSequenceActive(0), mUpdateMode(loadParams->mUpdateMode), mEventCount(0), mEvents(0),
-      mYakumonoMessageCount(0), mYakumonoMessages(0) {
+      mFgmFadeState(MAP_FGM_FADE_STATE_NONE), mFgmFadeTimer(0), mFgmFadeDelayTimer(0), mFgmVolume(0x7f000),
+      mDrawHidden(0), mMosaicShakeActive(0), mRevealsHiddenPokemon(0), mIsCompe(loadParams->mIsCompe),
+      mDarkTintRequested(0), mDarkTintActive(0), mGrayTintOn(0), mDimRequested(0), mDimActive(0), mUpdateDisabled(0),
+      mRefCount(1), mMosaicShakeFrames(0), mFgmSequenceActive(0), mUpdateMode(loadParams->mUpdateMode), mEventCount(0),
+      mEvents(0), mYakumonoMessageCount(0), mYakumonoMessages(0) {
     s32 mapMessageCount;
     MapCellOverride *cellOverride;
     s32 indexOrCount;
@@ -512,7 +512,7 @@ Map::Map(MapLoadParams *loadParams, SaveData *reloadState, s32 effectCount, s32 
     }
     MapParams *mapParams = mParams;
     if (!IsMapParamsArrowsOff(mapParams) && !IsMapParamsFgmKept(mapParams)) {
-        mFgmFadeState = 2;
+        mFgmFadeState = MAP_FGM_FADE_STATE_OUT;
         mFgmFadeTimer = 0;
     }
     UnbindFgmList();
@@ -907,10 +907,10 @@ void Map::UnbindFgmList() {
 }
 
 void Map::UpdateFgmVolume() {
-    if (mFgmFadeState == 2) {
+    if (mFgmFadeState == MAP_FGM_FADE_STATE_OUT) {
         if (mFgmFadeTimer <= 0) {
             mFgmVolume = 0;
-            mFgmFadeState = 0;
+            mFgmFadeState = MAP_FGM_FADE_STATE_NONE;
         } else if (mFgmFadeDelayTimer > 0) {
             mFgmFadeDelayTimer = mFgmFadeDelayTimer - 1;
         } else {
@@ -920,10 +920,10 @@ void Map::UpdateFgmVolume() {
                 mFgmVolume = 0;
             }
         }
-    } else if (mFgmFadeState == 1) {
+    } else if (mFgmFadeState == MAP_FGM_FADE_STATE_IN) {
         if (mFgmFadeTimer <= 0) {
             mFgmVolume = 0x7f000;
-            mFgmFadeState = 0;
+            mFgmFadeState = MAP_FGM_FADE_STATE_NONE;
         } else if (mFgmFadeDelayTimer > 0) {
             mFgmFadeDelayTimer = mFgmFadeDelayTimer - 1;
         } else {
@@ -933,10 +933,10 @@ void Map::UpdateFgmVolume() {
                 mFgmVolume = 0x7f000;
             }
         }
-    } else if (mFgmFadeState == 3) {
+    } else if (mFgmFadeState == MAP_FGM_FADE_STATE_HALF) {
         if (mFgmFadeTimer <= 0) {
             mFgmVolume = 0x3f000;
-            mFgmFadeState = 0;
+            mFgmFadeState = MAP_FGM_FADE_STATE_NONE;
         } else if (mFgmFadeDelayTimer > 0) {
             mFgmFadeDelayTimer = mFgmFadeDelayTimer - 1;
         } else {
@@ -1455,18 +1455,18 @@ s32 GetPartyExcessCount(s32 playerIndex) {
 }
 
 MapSnatch::MapSnatch(MapCreateParams *params)
-    : Map(params, 0, 0x2e, 14, params->mUsesSmallEffectStore != 0 ? 0xfc00 : 0x1c800), mState(0), mLineStopFrames(0),
-      mRefusedTimer(0), mIsReleaseMap(params->mIsReleaseMap), mIcon13Shown(0), mSlowMotion(0), mCaptureLineEnabled(0),
-      mCaptureStopped(0), mTimeCountsUp(params->mTimeCountsUp), mTimerEnabled(0), mIsPlayingState(1),
-      mTimePenaltyEnabled(params->mTimePenaltyEnabled), mScoringEnabled(params->mScoringEnabled),
+    : Map(params, 0, 0x2e, 14, params->mUsesSmallEffectStore != 0 ? 0xfc00 : 0x1c800), mState(MAP_SNATCH_STATE_IDLE),
+      mLineStopFrames(0), mRefusedTimer(0), mIsReleaseMap(params->mIsReleaseMap), mIcon13Shown(0), mSlowMotion(0),
+      mCaptureLineEnabled(0), mCaptureStopped(0), mTimeCountsUp(params->mTimeCountsUp), mTimerEnabled(0),
+      mIsPlayingState(1), mTimePenaltyEnabled(params->mTimePenaltyEnabled), mScoringEnabled(params->mScoringEnabled),
       mLineupToggleRequested(0), mMenuBackPressed(0), mStopRequested(0), mIcon18Forbidden(params->mIcon18Allowed == 0),
       mIcon19Forbidden(params->mIcon19Allowed == 0), mExperienceDisabled(params->mExperienceEnabled == 0),
       mEndCheckDisabled(params->mEndCheckDisabled), mCountsLoopStat(params->mCountsLoopStat),
       mAddsTargetsToLineup(params->mAddsTargetsToLineup), mIcon19Unlocked(0), mIcon18Unlocked(0), mIcon12Unlocked(0),
       mIsLineDrawing(0), mIcon18Off(0), mIcon19Off(0), mIcon12Off(0), mTimeLimit(params->mTime), mClock(params->mTime),
       mHighlightType(0), mHighlightTimer(0), mWaitTimer(0), mMosaicRamping(0), mMosaicLevel(0), mUnk_1b2c(0),
-      mUnk_1b2d(0), mSpawningLineup(0), mShowingLineup(0), mFlashState(0), mCaptureCount(0), mTimeBonusMgr(0),
-      mLineupList(0), mPartnerAssistPending(0), mHealAssistPending(0), mHpToLineTypeAssistPending(0),
+      mUnk_1b2d(0), mSpawningLineup(0), mShowingLineup(0), mFlashState(WHITE_FLASH_STATE_NONE), mCaptureCount(0),
+      mTimeBonusMgr(0), mLineupList(0), mPartnerAssistPending(0), mHealAssistPending(0), mHpToLineTypeAssistPending(0),
       mHoldOthersAssistPending(0), mShakeEventRequested(0), mTelopEndRequested(0), mGainedExperience(0),
       mClearMessageId(params->mClearMessageId), mCameraOffsetZ(0), mDamageEffectLevel(0), mDamageEffectTimer(0),
       mDamageMosaicTimer(0), mMosaicSize(0), mDamageMosaicSize(0) {
@@ -2001,7 +2001,7 @@ BOOL MapSnatch::IsTimerRunning() {
 }
 
 BOOL MapSnatch::IsCapturePlaying() {
-    return mState == 2;
+    return mState == MAP_SNATCH_STATE_PLAY;
 }
 
 void UpdateCaptureClock(MapSnatch *mapSnatch) {
@@ -2498,34 +2498,34 @@ void UpdateWhiteFlash(MapSnatch *mapSnatch) {
     if (IsWhiteFlashRunning(mapSnatch) == 0) {
         return;
     }
-    if (mapSnatch->mFlashState == 1) {
+    if (mapSnatch->mFlashState == WHITE_FLASH_STATE_START) {
         StopStream(gStreamSound, 0);
         StopAllWazaSounds(gWazaSound, 0);
         gStreamSoundVolumeFollowsFade = 1;
         gWazaVolumeFollowsFade = 0;
         PlayWazaSound(gWazaSound, 0x204b);
         StartMainScreenFadeToWhite(gModeMgr, 10);
-        mapSnatch->mFlashState = 2;
+        mapSnatch->mFlashState = WHITE_FLASH_STATE_HOLD;
         mapSnatch->mFlashStateFrames = 0;
-    } else if (mapSnatch->mFlashState == 2) {
+    } else if (mapSnatch->mFlashState == WHITE_FLASH_STATE_HOLD) {
         if (IsMainScreenFadeDone(gModeMgr) != 0) {
             if (mapSnatch->mFlashStateFrames > 70) {
                 FadeInMainScreen(gModeMgr, 20);
-                mapSnatch->mFlashState = 3;
+                mapSnatch->mFlashState = WHITE_FLASH_STATE_FADE_IN;
             }
         }
-    } else if (mapSnatch->mFlashState == 3) {
+    } else if (mapSnatch->mFlashState == WHITE_FLASH_STATE_FADE_IN) {
         if (IsMainScreenFadeDone(gModeMgr) != 0) {
             gStreamSoundVolumeFollowsFade = 1;
             gWazaVolumeFollowsFade = 1;
-            mapSnatch->mFlashState = 0;
+            mapSnatch->mFlashState = WHITE_FLASH_STATE_NONE;
         }
     }
     mapSnatch->mFlashStateFrames++;
 }
 
 BOOL IsWhiteFlashRunning(MapSnatch *mapSnatch) {
-    return mapSnatch->mFlashState != 0;
+    return mapSnatch->mFlashState != WHITE_FLASH_STATE_NONE;
 }
 
 void QueueCaptureMosaic(MapSnatch *mapSnatch) {
@@ -2618,10 +2618,10 @@ s32 MapSnatch::UpdateEffectsAndState() {
     }
     previousCameraOffsetZ = mCameraOffsetZ;
     switch (mState) {
-        case 0:
+        case MAP_SNATCH_STATE_IDLE:
             mIsPlayingState = 0;
             break;
-        case 1:
+        case MAP_SNATCH_STATE_RESUME:
             flag = 0;
             mIsPlayingState = 0;
             if (IsMainScreenFadeDone(gModeMgr) != 0) {
@@ -2638,27 +2638,27 @@ s32 MapSnatch::UpdateEffectsAndState() {
                 SpawnAssistRateEffects(this);
                 if (mPartnerAssistPending != 0) {
                     StartPartnerAssist(this);
-                    mState = 15;
+                    mState = MAP_SNATCH_STATE_PARTNER_ASSIST;
                 } else if (mHealAssistPending != 0) {
                     StartHealAssist(this);
-                    mState = 16;
+                    mState = MAP_SNATCH_STATE_HEAL_ASSIST;
                 } else if (mHpToLineTypeAssistPending != 0) {
                     StartHpToLineTypeAssist(this);
-                    mState = 17;
+                    mState = MAP_SNATCH_STATE_HP_TO_LINE_TYPE_ASSIST;
                 } else if (mHoldOthersAssistPending != 0) {
                     StartHoldOthersAssist(this);
-                    mState = 20;
+                    mState = MAP_SNATCH_STATE_HOLD_OTHERS_ASSIST;
                 } else {
                     func_020707e8(data_020f4724);
                     if (CountLineupPokemon() > 0) {
                         SetMapIcon19Locked(0);
                     }
                     SetMapIcon18Locked(0);
-                    mState = 2;
+                    mState = MAP_SNATCH_STATE_PLAY;
                 }
             }
             break;
-        case 2:
+        case MAP_SNATCH_STATE_PLAY:
             mIsPlayingState = 1;
             if (CountLineupPokemon() > 0) {
                 SetMapIcon19Locked(0);
@@ -2666,38 +2666,38 @@ s32 MapSnatch::UpdateEffectsAndState() {
             SetMapIcon18Locked(0);
             if (ShouldEndCapture(this) != 0) {
                 mStep = 0;
-                mState = 8;
+                mState = MAP_SNATCH_STATE_CLEAR;
             } else if (mCaptureStopped != 0) {
-                mState = 29;
+                mState = MAP_SNATCH_STATE_DONE;
             } else if (mShakeEventRequested != 0) {
                 StartShakeEvent(this);
-                mState = 21;
+                mState = MAP_SNATCH_STATE_SHAKE_EVENT;
             } else if (mTelopEndRequested != 0) {
                 StartTelopEnd(this);
-                mState = 22;
+                mState = MAP_SNATCH_STATE_TELOP_END;
             } else if (flag != 0) {
                 mUnk_1ba8 = 0;
                 mStep = 10;
                 func_020707c8(data_020f4724);
                 StartMainFadeToBlack(gModeMgr, 10);
                 StartMosaicIncrease(this);
-                mFgmFadeState = 2;
+                mFgmFadeState = MAP_FGM_FADE_STATE_OUT;
                 mFgmFadeTimer = 10;
                 mLineupFgm.Play(29);
                 RefreshPartnerHighlight(this);
-                mState = 3;
+                mState = MAP_SNATCH_STATE_LINEUP_OPEN;
             } else if (RecordFreshCaptures(this) != 0) {
                 SetMapIcon19Locked(1);
                 SetMapIcon18Locked(1);
                 mStep = 0;
-                mState = 9;
+                mState = MAP_SNATCH_STATE_LEVEL_UP_WAIT;
             } else if (mStopRequested != 0) {
                 StopCapture();
                 mStopRequested = 0;
             }
             MoveDoneTargetToLineup(this);
             break;
-        case 3:
+        case MAP_SNATCH_STATE_LINEUP_OPEN:
             mIsPlayingState = 0;
             if (IsMainScreenFadeDone(gModeMgr) != 0) {
                 StopStream(gStreamSound, 0);
@@ -2713,10 +2713,10 @@ s32 MapSnatch::UpdateEffectsAndState() {
                 StartMosaicDecrease(this);
                 mShowingLineup = 1;
                 ClearLineupPick(this);
-                mState = 4;
+                mState = MAP_SNATCH_STATE_LINEUP;
             }
             break;
-        case 4:
+        case MAP_SNATCH_STATE_LINEUP:
             mIsPlayingState = 0;
             UpdateLineupHighlight(this);
             if (mCaptureStopped != 0 || mStopRequested != 0 || ShouldEndCapture(this) != 0) {
@@ -2728,7 +2728,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
                 mStep = 10;
                 StartMainFadeToBlack(gModeMgr, 10);
                 StartMosaicIncrease(this);
-                mFgmFadeState = 1;
+                mFgmFadeState = MAP_FGM_FADE_STATE_IN;
                 mFgmFadeTimer = 10;
                 mLineupFgm.Play(31);
                 if (mPickedIndex != -1) {
@@ -2737,10 +2737,10 @@ s32 MapSnatch::UpdateEffectsAndState() {
                     }
                 }
                 CloseCaptureMessage(this);
-                mState = 1;
+                mState = MAP_SNATCH_STATE_RESUME;
             }
             break;
-        case 7:
+        case MAP_SNATCH_STATE_FLY_AWAY:
             mIsPlayingState = 0;
             pokemon = (Pokemon *) mFlyingPokemon.GetCharacter();
             if (pokemon == 0 || pokemon->IsOutOfPlay() != 0) {
@@ -2751,14 +2751,14 @@ s32 MapSnatch::UpdateEffectsAndState() {
                     mStep = 10;
                     StartMainFadeToBlack(gModeMgr, 10);
                     StartMosaicIncrease(this);
-                    mFgmFadeState = 1;
+                    mFgmFadeState = MAP_FGM_FADE_STATE_IN;
                     mFgmFadeTimer = 10;
                     CloseCaptureMessage(this);
-                    mState = 1;
+                    mState = MAP_SNATCH_STATE_RESUME;
                 }
             }
             break;
-        case 5:
+        case MAP_SNATCH_STATE_LINEUP_CONFIRM:
             mIsPlayingState = 0;
             menu = data_020f4724->mUnk_09c;
             if (menu == 0) {
@@ -2774,16 +2774,16 @@ s32 MapSnatch::UpdateEffectsAndState() {
                 goto L_case4;
             }
             if (menuChoice == 0) {
-                mState = 6;
+                mState = MAP_SNATCH_STATE_LINEUP_USE;
             } else if (mCaptureStopped != 0 || ShouldEndCapture(this) != 0) {
                 if (data_020f4724->mUnk_09c != 0) {
                     data_020f4724->mUnk_09c->CloseMenuIconSet(15);
                 }
                 CloseCaptureMessage(this);
-                mState = 4;
+                mState = MAP_SNATCH_STATE_LINEUP;
             }
             break;
-        case 6:
+        case MAP_SNATCH_STATE_LINEUP_USE:
             mIsPlayingState = 0;
             if (IsMenuMgrChoiceOpen(data_020f4724) == 0) {
                 pickedPokemon = mLineup[mPickedIndex].mPokemon;
@@ -2819,10 +2819,10 @@ s32 MapSnatch::UpdateEffectsAndState() {
                     SetLineType(mCaptureLine, mAssistType, value, lineTypeExtraValue);
                 }
                 mStep = 40;
-                mState = 7;
+                mState = MAP_SNATCH_STATE_FLY_AWAY;
             }
             break;
-        case 15:
+        case MAP_SNATCH_STATE_PARTNER_ASSIST:
             mIsPlayingState = 0;
             if (mAssistPokemon->IsNotInState109() != 0) {
                 mPartnerAssistPending = 0;
@@ -2835,10 +2835,10 @@ s32 MapSnatch::UpdateEffectsAndState() {
                 }
                 SetMapIcon18Locked(0);
                 StopAssistTint(this);
-                mState = 2;
+                mState = MAP_SNATCH_STATE_PLAY;
             }
             break;
-        case 16:
+        case MAP_SNATCH_STATE_HEAL_ASSIST:
             mIsPlayingState = 0;
             if (mAssistPokemon->IsNotInState111() != 0) {
                 mHealAssistPending = 0;
@@ -2850,20 +2850,20 @@ s32 MapSnatch::UpdateEffectsAndState() {
                 }
                 SetMapIcon18Locked(0);
                 StopAssistTint(this);
-                mState = 2;
+                mState = MAP_SNATCH_STATE_PLAY;
             }
             break;
-        case 17:
+        case MAP_SNATCH_STATE_HP_TO_LINE_TYPE_ASSIST:
             mIsPlayingState = 0;
             if (mAssistPokemon->IsNotInState112() != 0) {
                 value = mAssistPokemon->GetNameNo();
                 RequestCaptureMessage(this, 0xd60017, value, mOldHp, mHpCost);
                 delete mAssistPokemon;
                 mAssistPokemon = 0;
-                mState = 18;
+                mState = MAP_SNATCH_STATE_HP_TO_LINE_TYPE_MESSAGE;
             }
             break;
-        case 18:
+        case MAP_SNATCH_STATE_HP_TO_LINE_TYPE_MESSAGE:
             mIsPlayingState = 0;
             if (IsCaptureMessageBusy(this) == 0) {
                 CloseCaptureMessage(this);
@@ -2874,10 +2874,10 @@ s32 MapSnatch::UpdateEffectsAndState() {
                 }
                 SetMapIcon18Locked(0);
                 StopAssistTint(this);
-                mState = 2;
+                mState = MAP_SNATCH_STATE_PLAY;
             }
             break;
-        case 20:
+        case MAP_SNATCH_STATE_HOLD_OTHERS_ASSIST:
             mIsPlayingState = 0;
             if (mAssistPokemon->IsNotInState113() != 0) {
                 mHoldOthersAssistPending = 0;
@@ -2889,10 +2889,10 @@ s32 MapSnatch::UpdateEffectsAndState() {
                 }
                 SetMapIcon18Locked(0);
                 StopAssistTint(this);
-                mState = 2;
+                mState = MAP_SNATCH_STATE_PLAY;
             }
             break;
-        case 21:
+        case MAP_SNATCH_STATE_SHAKE_EVENT:
             flag = 0;
             mIsPlayingState = 0;
             if (mStep < 120) {
@@ -2921,11 +2921,11 @@ s32 MapSnatch::UpdateEffectsAndState() {
                 }
                 if (flag == 0) {
                     FinishShakeEvent(this);
-                    mState = 2;
+                    mState = MAP_SNATCH_STATE_PLAY;
                 }
             }
             break;
-        case 22:
+        case MAP_SNATCH_STATE_TELOP_END:
             mIsPlayingState = 0;
             if (mStep < 60) {
                 mStep = mStep + 1;
@@ -2936,11 +2936,11 @@ s32 MapSnatch::UpdateEffectsAndState() {
                 if (IsCaptureMessageBusy(this) == 0) {
                     CloseCaptureMessage(this);
                     FinishTelopEnd(this);
-                    mState = 29;
+                    mState = MAP_SNATCH_STATE_DONE;
                 }
             }
             break;
-        case 8:
+        case MAP_SNATCH_STATE_CLEAR:
             if (mStep == 0) {
                 RemoveMapLineCharacters();
                 gInputMgr->mCaptureLineInput.mKeysDisabled = 1;
@@ -2954,7 +2954,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
                 } else {
                     mStep = 0;
                     gModeMgr->StopCurrentSoundSeq(10);
-                    mState = 29;
+                    mState = MAP_SNATCH_STATE_DONE;
                 }
             } else if (mStep == 1) {
                 if (gModeMgr->IsModeSoundSeqPlaying() == 0) {
@@ -2985,30 +2985,30 @@ s32 MapSnatch::UpdateEffectsAndState() {
                         SetMapIcon19Locked(1);
                         SetMapIcon18Locked(1);
                         mStep = 0;
-                        mState = 9;
+                        mState = MAP_SNATCH_STATE_LEVEL_UP_WAIT;
                     } else {
                         mStep = 0;
-                        mState = 29;
+                        mState = MAP_SNATCH_STATE_DONE;
                     }
                 }
             }
             break;
-        case 9:
+        case MAP_SNATCH_STATE_LEVEL_UP_WAIT:
             mIsPlayingState = 0;
             RemoveMapLineCharacters();
             gInputMgr->mCaptureLineInput.mKeysDisabled = 1;
             SetCaptureLineStopping(this, 1);
             if (mStep == 0) {
-                mFgmFadeState = 2;
+                mFgmFadeState = MAP_FGM_FADE_STATE_OUT;
                 mFgmFadeTimer = 45;
             }
             mStep = mStep + 1;
             if (mStep > 60) {
                 mStep = 0;
-                mState = 10;
+                mState = MAP_SNATCH_STATE_LEVEL_UP_MESSAGE;
             }
             break;
-        case 10:
+        case MAP_SNATCH_STATE_LEVEL_UP_MESSAGE:
             mIsPlayingState = 0;
             if (mStep == 0) {
                 LevelRow *oldLevelRow;
@@ -3033,11 +3033,11 @@ s32 MapSnatch::UpdateEffectsAndState() {
                 if (IsCaptureMessageBusy(this) == 0) {
                     CloseCaptureMessage(this);
                     mStep = 0;
-                    mState = 11;
+                    mState = MAP_SNATCH_STATE_LEVEL_UP_HEAL;
                 }
             }
             break;
-        case 11:
+        case MAP_SNATCH_STATE_LEVEL_UP_HEAL:
             mIsPlayingState = 0;
             if (gModeMgr->IsModeSoundSeqPlaying() == 0) {
                 gModeMgr->StartSoundSeqById(0x2c102c, 600);
@@ -3053,11 +3053,11 @@ s32 MapSnatch::UpdateEffectsAndState() {
             } else if (mStep == 100) {
                 if (gModeMgr->IsHealDone(mPlayerIndex) != 0) {
                     mStep = 0;
-                    mState = 14;
+                    mState = MAP_SNATCH_STATE_LEVEL_UP_APPLY;
                 }
             }
             break;
-        case 14:
+        case MAP_SNATCH_STATE_LEVEL_UP_APPLY:
             mIsPlayingState = 0;
             newLevelRow = GetLevelRowForExperience(GetMapPlayerRecord(mPlayerIndex));
             playerRecord = GetMapPlayerRecord(mPlayerIndex);
@@ -3067,20 +3067,20 @@ s32 MapSnatch::UpdateEffectsAndState() {
             SetHp(GetMapPlayerRecord(mPlayerIndex), data_020f4724->mUnk_204);
             if (AreAllPokemonCaptured() != 0) {
                 mStep = 0;
-                mState = 29;
+                mState = MAP_SNATCH_STATE_DONE;
             } else {
                 SetCaptureLineStopping(this, 0);
                 u8 *disabledFlags = &gInputMgr->mCaptureLineInput.mDisabled;
                 *disabledFlags = 0;
                 disabledFlags[1] = *disabledFlags;
-                mFgmFadeState = 1;
+                mFgmFadeState = MAP_FGM_FADE_STATE_IN;
                 mFgmFadeTimer = 45;
                 gModeMgr->StartSoundSeqById(mSavedSoundSeqId, 120);
                 mStep = 0;
-                mState = 2;
+                mState = MAP_SNATCH_STATE_PLAY;
             }
             break;
-        case 24:
+        case MAP_SNATCH_STATE_RELEASE_ASK:
             mShowingLineup = 1;
             mCameraOffsetZ = 0x60000;
             if (mWaitTimer != 0) {
@@ -3090,10 +3090,10 @@ s32 MapSnatch::UpdateEffectsAndState() {
                 func_02070aac(data_020f4724, 7, 128, 96, 0);
                 CloseCaptureMessage(this);
                 RequestCaptureInstantMessage(this, 0x12e0005, 0, GetPartyExcessCount(mPlayerIndex), 0);
-                mState = 23;
+                mState = MAP_SNATCH_STATE_RELEASE_ASK_WAIT;
             }
             break;
-        case 23:
+        case MAP_SNATCH_STATE_RELEASE_ASK_WAIT:
             mCameraOffsetZ = 0x60000;
             menu = data_020f4724->mUnk_09c;
             if (menu == 0) {
@@ -3104,7 +3104,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
             if (menuChoice == 0) {
                 CloseCaptureMessage(this);
                 mWaitTimer = 2;
-                mState = 26;
+                mState = MAP_SNATCH_STATE_RELEASE_SELECT_OPEN;
             } else if (menuChoice == 1) {
                 s32 excessCount = GetPartyExcessCount(mPlayerIndex);
                 s32 i = mLineupCount - 1;
@@ -3119,10 +3119,10 @@ s32 MapSnatch::UpdateEffectsAndState() {
                 }
                 CloseCaptureMessage(this);
                 mWaitTimer = 2;
-                mState = 27;
+                mState = MAP_SNATCH_STATE_RELEASE_LEAVE;
             }
             break;
-        case 26:
+        case MAP_SNATCH_STATE_RELEASE_SELECT_OPEN:
             mShowingLineup = 1;
             mCameraOffsetZ = 0x60000;
             if (mWaitTimer != 0) {
@@ -3134,11 +3134,11 @@ s32 MapSnatch::UpdateEffectsAndState() {
                     RequestCaptureSizedInstantMessage(this, 0x12e0004, 0);
                     mRefusedTimer = 0;
                     ClearLineupPick(this);
-                    mState = 25;
+                    mState = MAP_SNATCH_STATE_RELEASE_SELECT;
                 }
             }
             break;
-        case 25:
+        case MAP_SNATCH_STATE_RELEASE_SELECT:
             mMenuBackPressed = 0;
             if (mRefusedTimer != 0) {
                 if (mRefusedTimer == 200) {
@@ -3174,16 +3174,16 @@ s32 MapSnatch::UpdateEffectsAndState() {
             if (menuChoice == 6 && CountMarkedLineupPokemon(this) > 0) {
                 CloseCaptureMessage(this);
                 if (CountMarkedLineupPokemon(this) <= 0) {
-                    mState = 26;
+                    mState = MAP_SNATCH_STATE_RELEASE_SELECT_OPEN;
                 } else {
                     mWaitTimer = 60;
-                    mState = 27;
+                    mState = MAP_SNATCH_STATE_RELEASE_LEAVE;
                 }
             } else if (menuChoice == 8) {
                 CloseCaptureMessage(this);
                 if (GetPartyExcessCount(mPlayerIndex) > 0) {
                     mWaitTimer = 2;
-                    mState = 24;
+                    mState = MAP_SNATCH_STATE_RELEASE_ASK;
                 } else {
                     if (data_020f4724->mUnk_09c != 0) {
                         data_020f4724->mUnk_09c->CloseMenuIconSet(12);
@@ -3192,11 +3192,11 @@ s32 MapSnatch::UpdateEffectsAndState() {
                         data_020f4724->mUnk_09c->CloseMenuIconSet(13);
                     }
                     mIcon13Shown = 0;
-                    mState = 29;
+                    mState = MAP_SNATCH_STATE_DONE;
                 }
             }
             break;
-        case 27:
+        case MAP_SNATCH_STATE_RELEASE_LEAVE:
             if (mWaitTimer != 0) {
                 mWaitTimer = mWaitTimer - 1;
             } else if (IsMenuMgrChoiceOpen(data_020f4724) == 0) {
@@ -3236,10 +3236,10 @@ s32 MapSnatch::UpdateEffectsAndState() {
                 } else {
                     RequestCaptureSizedInstantMessage(this, 0x12e0007, 0);
                 }
-                mState = 28;
+                mState = MAP_SNATCH_STATE_RELEASE_LEAVE_WAIT;
             }
             break;
-        case 28: {
+        case MAP_SNATCH_STATE_RELEASE_LEAVE_WAIT: {
             s32 isWaiting = 0;
             for (s32 i = 0; i < mLineupCount; i++) {
                 if (mLineup[i].mPokemon != 0) {
@@ -3277,17 +3277,17 @@ s32 MapSnatch::UpdateEffectsAndState() {
                 }
                 CloseCaptureMessage(this);
                 if (CountRemovableMembers(&gGameData->mParties[mPlayerIndex]) == 0) {
-                    mState = 29;
+                    mState = MAP_SNATCH_STATE_DONE;
                 } else if (mPartyOverLimit != 0 && GetPartyExcessCount(mPlayerIndex) < 1) {
-                    mState = 29;
+                    mState = MAP_SNATCH_STATE_DONE;
                 } else {
                     mWaitTimer = 60;
-                    mState = 26;
+                    mState = MAP_SNATCH_STATE_RELEASE_SELECT_OPEN;
                 }
             }
             break;
         }
-        case 29:
+        case MAP_SNATCH_STATE_DONE:
             mIsPlayingState = 0;
             break;
         default:
@@ -3299,7 +3299,9 @@ s32 MapSnatch::UpdateEffectsAndState() {
         cameraPoint.z += mCameraOffsetZ + 0xc800;
         gMapMgr->mMainCamera->LookAtPoint(&cameraPoint, 0);
     }
-    if (mState == 2 || mState == 8 || mState == 19 || mState == 21 || mState == 22 || mState == 29) {
+    if (mState == MAP_SNATCH_STATE_PLAY || mState == MAP_SNATCH_STATE_CLEAR || mState == 19 ||
+        mState == MAP_SNATCH_STATE_SHAKE_EVENT || mState == MAP_SNATCH_STATE_TELOP_END ||
+        mState == MAP_SNATCH_STATE_DONE) {
         UpdateMapWeather(&mWeather);
     }
     UpdateMosaicRamp(this);
@@ -3408,7 +3410,9 @@ s32 MapSnatch::UpdateAll() {
             if (updatesPokemon != 0) {
                 PlacePokemonSprites(&mLineupList);
             }
-            if (mState == 2 || mState == 8 || mState == 19 || mState == 21 || mState == 22 || mState == 29) {
+            if (mState == MAP_SNATCH_STATE_PLAY || mState == MAP_SNATCH_STATE_CLEAR || mState == 19 ||
+                mState == MAP_SNATCH_STATE_SHAKE_EVENT || mState == MAP_SNATCH_STATE_TELOP_END ||
+                mState == MAP_SNATCH_STATE_DONE) {
                 if (mCaptureLineEnabled != 0) {
                     if (IsCaptureLineStopped(this) == 0) {
                         UpdateCaptureLine(mCaptureLine);
@@ -3443,7 +3447,9 @@ void MapSnatch::Animate() {
     if (mTimeBonusMgr != 0) {
         AdvanceTimeBonuses(mTimeBonusMgr);
     }
-    if (mState == 2 || mState == 8 || mState == 19 || mState == 21 || mState == 22 || mState == 29) {
+    if (mState == MAP_SNATCH_STATE_PLAY || mState == MAP_SNATCH_STATE_CLEAR || mState == 19 ||
+        mState == MAP_SNATCH_STATE_SHAKE_EVENT || mState == MAP_SNATCH_STATE_TELOP_END ||
+        mState == MAP_SNATCH_STATE_DONE) {
         if (mCaptureLineEnabled != 0) {
             captureLine = mCaptureLine;
             AdvanceCaptureNumbers(&captureLine->mNumberMgr);
@@ -3476,9 +3482,10 @@ BOOL IsCaptureLineStopped(MapSnatch *mapSnatch) {
 }
 
 BOOL ShouldDrawCaptureLine(MapSnatch *mapSnatch) {
-    if (mapSnatch->mState == 2 || mapSnatch->mState == 8 || mapSnatch->mState == 9 || mapSnatch->mState == 10 ||
-        mapSnatch->mState == 11 || mapSnatch->mState == 12 || mapSnatch->mState == 13 || mapSnatch->mState == 14 ||
-        mapSnatch->mState == 29) {
+    if (mapSnatch->mState == MAP_SNATCH_STATE_PLAY || mapSnatch->mState == MAP_SNATCH_STATE_CLEAR ||
+        mapSnatch->mState == MAP_SNATCH_STATE_LEVEL_UP_WAIT || mapSnatch->mState == MAP_SNATCH_STATE_LEVEL_UP_MESSAGE ||
+        mapSnatch->mState == MAP_SNATCH_STATE_LEVEL_UP_HEAL || mapSnatch->mState == 12 || mapSnatch->mState == 13 ||
+        mapSnatch->mState == MAP_SNATCH_STATE_LEVEL_UP_APPLY || mapSnatch->mState == MAP_SNATCH_STATE_DONE) {
         return TRUE;
     }
     return FALSE;
@@ -3513,8 +3520,12 @@ void MapSnatch::DrawAll(MapCamera *camera) {
             DrawPokemonDiscs(&mLineupList);
             camera->ReleaseMapView();
         }
-        if (mState != 1 && mState != 4 && mState != 5 && mState != 6 && mState != 7 && mState != 23 && mState != 24 &&
-            mState != 25 && mState != 26 && mState != 27 && mState != 28) {
+        if (mState != MAP_SNATCH_STATE_RESUME && mState != MAP_SNATCH_STATE_LINEUP &&
+            mState != MAP_SNATCH_STATE_LINEUP_CONFIRM && mState != MAP_SNATCH_STATE_LINEUP_USE &&
+            mState != MAP_SNATCH_STATE_FLY_AWAY && mState != MAP_SNATCH_STATE_RELEASE_ASK_WAIT &&
+            mState != MAP_SNATCH_STATE_RELEASE_ASK && mState != MAP_SNATCH_STATE_RELEASE_SELECT &&
+            mState != MAP_SNATCH_STATE_RELEASE_SELECT_OPEN && mState != MAP_SNATCH_STATE_RELEASE_LEAVE &&
+            mState != MAP_SNATCH_STATE_RELEASE_LEAVE_WAIT) {
             DrawMapWeather(&mWeather);
         }
         if (ShouldDrawCaptureLine(this) != 0) {
@@ -3626,7 +3637,7 @@ s32 MapSnatch::PickPokemon(Pokemon *pokemon) {
     }
     if (mCaptureStopped == 0 && mLineupToggleRequested == 0 && mMenuBackPressed == 0 && mStopRequested == 0) {
         if (pokemon == 0) {
-            if (mState == 5) {
+            if (mState == MAP_SNATCH_STATE_LINEUP_CONFIRM) {
                 if (data_020f4724->mUnk_09c != 0) {
                     data_020f4724->mUnk_09c->CloseMenuIconSet(0x12);
                 }
@@ -3638,8 +3649,8 @@ s32 MapSnatch::PickPokemon(Pokemon *pokemon) {
                 }
                 CloseCaptureMessage(this);
                 ClearLineupPick(this);
-                mState = 4;
-            } else if (mState == 4) {
+                mState = MAP_SNATCH_STATE_LINEUP;
+            } else if (mState == MAP_SNATCH_STATE_LINEUP) {
                 if (mPickedIndex != -1) {
                     if (mLineup[mPickedIndex].mPokemon != 0) {
                         mLineup[mPickedIndex].mPokemon->mCharacterFlags &= ~0x200;
@@ -3650,7 +3661,7 @@ s32 MapSnatch::PickPokemon(Pokemon *pokemon) {
             }
             return 0;
         }
-        if (mState == 4 || mState == 5) {
+        if (mState == MAP_SNATCH_STATE_LINEUP || mState == MAP_SNATCH_STATE_LINEUP_CONFIRM) {
             for (i = 0; i < mLineupCount; i++) {
                 if (mLineup[i].mPokemon == pokemon) {
                     if (mPickedIndex == i) {
@@ -3672,18 +3683,18 @@ s32 MapSnatch::PickPokemon(Pokemon *pokemon) {
                         modeMgr->RequestMenu(2, pickedCharacterId, pickedNoInKind, 0);
                     }
                     isUsableOrLineupCount = ShowPickMessage(this, isAlreadyPicked);
-                    if (mState == 4) {
+                    if (mState == MAP_SNATCH_STATE_LINEUP) {
                         if (isUsableOrLineupCount != 0) {
                             func_02070aac(data_020f4724, 9, 0x80, 0x60, 0);
                             SetMapIcon12Locked(1);
-                            mState = 5;
+                            mState = MAP_SNATCH_STATE_LINEUP_CONFIRM;
                             if (mLineup[i].mMemberIndex != -1) {
                                 return 1;
                             }
                             return 2;
                         }
                         return 0;
-                    } else if (mState == 5) {
+                    } else if (mState == MAP_SNATCH_STATE_LINEUP_CONFIRM) {
                         if (isUsableOrLineupCount != 0) {
                             if (mLineup[i].mMemberIndex != -1) {
                                 return 1;
@@ -3694,12 +3705,12 @@ s32 MapSnatch::PickPokemon(Pokemon *pokemon) {
                             data_020f4724->mUnk_09c->CloseMenuIconSet(0x12);
                         }
                         SetMapIcon12Locked(0);
-                        mState = 4;
+                        mState = MAP_SNATCH_STATE_LINEUP;
                         return 0;
                     }
                 }
             }
-        } else if (mState == 25) {
+        } else if (mState == MAP_SNATCH_STATE_RELEASE_SELECT) {
             isUsableOrLineupCount = mLineupCount;
             memberIndex = -1;
             for (i = 0; i < isUsableOrLineupCount; i++) {
@@ -3746,7 +3757,7 @@ s32 MapSnatch::PickPokemon(Pokemon *pokemon) {
 void MapSnatch::StartCapture() {
     mUpdateDisabled = 0;
     SetCaptureLineEnabled(1);
-    if (mState != 0) {
+    if (mState != MAP_SNATCH_STATE_IDLE) {
         return;
     }
     mIcon18Off = 0;
@@ -3762,7 +3773,7 @@ void MapSnatch::StartCapture() {
         SetMapIcon18Locked(0);
     }
     StopLineDrawing();
-    mState = 2;
+    mState = MAP_SNATCH_STATE_PLAY;
 }
 
 void MapSnatch::StopCapture() {
@@ -3775,7 +3786,7 @@ void MapSnatch::StopCapture() {
 }
 
 BOOL MapSnatch::IsCaptureFinished() {
-    return mState == 29;
+    return mState == MAP_SNATCH_STATE_DONE;
 }
 
 void MapSnatch::SetMapIcon19Locked(s32 locked) {
@@ -3862,7 +3873,7 @@ void MapSnatch::AddCaptureSpawns(MapCreateParams *params) {
 
 void MapSnatch::StartSlowMotion() {
     gModeMgr->StopCurrentSoundSeq(0);
-    mFgmFadeState = 2;
+    mFgmFadeState = MAP_FGM_FADE_STATE_OUT;
     mFgmFadeTimer = 0;
     mSlowMotion = 1;
     mSlowMotionFrames = 0;
@@ -4005,7 +4016,7 @@ void StopAssistTint(MapSnatch *mapSnatch) {
 }
 
 void MapSnatch::StartWhiteFlash() {
-    mFlashState = 1;
+    mFlashState = WHITE_FLASH_STATE_START;
 }
 
 void MapSnatch::RequestShakeEvent() {
@@ -4016,7 +4027,7 @@ BOOL MapSnatch::IsShakeEventActive() {
     if (mShakeEventRequested != 0) {
         return TRUE;
     }
-    return mState == 21;
+    return mState == MAP_SNATCH_STATE_SHAKE_EVENT;
 }
 
 void MapSnatch::RequestTelopEnd(s16 telopId) {
@@ -4028,7 +4039,7 @@ BOOL MapSnatch::IsTelopEndActive() {
     if (mTelopEndRequested != 0) {
         return TRUE;
     }
-    return mState == 22;
+    return mState == MAP_SNATCH_STATE_TELOP_END;
 }
 
 void MapSnatch::RequestStopCapture() {
@@ -4130,7 +4141,10 @@ int RecordFreshCaptures(MapSnatch *mapSnatch) {
 }
 
 BOOL IsCaptureInLevelUp(MapSnatch *mapSnatch) {
-    return (u32) (mapSnatch->mState - 9) <= 5 ? TRUE : FALSE;
+    return (u32) (mapSnatch->mState - MAP_SNATCH_STATE_LEVEL_UP_WAIT) <=
+                   MAP_SNATCH_STATE_LEVEL_UP_APPLY - MAP_SNATCH_STATE_LEVEL_UP_WAIT
+               ? TRUE
+               : FALSE;
 }
 
 BOOL ShouldEndCapture(MapSnatch *mapSnatch) {
@@ -4220,7 +4234,7 @@ void MapSnatch::SetPickMessageHidden(s32 hidden) {
         CloseCaptureMessage(this);
         return;
     }
-    if (mState == 4 || mState == 5) {
+    if (mState == MAP_SNATCH_STATE_LINEUP || mState == MAP_SNATCH_STATE_LINEUP_CONFIRM) {
         ShowPickMessage(this, 0);
     }
 }
@@ -4252,14 +4266,14 @@ void ShowMapIcon12(MapSnatch *mapSnatch) {
 void MapSnatch::StartReleaseSelection() {
     mPartyOverLimit = GetPartyExcessCount(mPlayerIndex) > 0;
     if (mPartyOverLimit != 0) {
-        mState = 0x18;
+        mState = MAP_SNATCH_STATE_RELEASE_ASK;
     } else {
-        mState = 0x1a;
+        mState = MAP_SNATCH_STATE_RELEASE_SELECT_OPEN;
     }
 }
 
 BOOL MapSnatch::IsReleaseSelectionDone() {
-    return mState == 0x1d;
+    return mState == MAP_SNATCH_STATE_DONE;
 }
 
 s32 MapSnatch::GetReleaseCount() {

@@ -135,14 +135,14 @@ TrialCommand *ExecTrialCommand(Trial *trial, TrialCommand *command) {
                 if (command->mVariant == 22) {
                     ShowMessageWithArgs(6, command->mArg1, 0, 0, 0, 0);
                     map = trial->mMap;
-                    map->mFgmFadeState = 3;
+                    map->mFgmFadeState = MAP_FGM_FADE_STATE_HALF;
                     map->mFgmFadeTimer = 30;
                     gModeMgr->SetMenuItem19Enabled(trial->mPlayerIndex, 0);
                     gModeMgr->SetMenuItem18Enabled(trial->mPlayerIndex, 0);
                 } else if (command->mVariant == 23) {
                     CloseMessageWindow(6);
                     map = trial->mMap;
-                    map->mFgmFadeState = 1;
+                    map->mFgmFadeState = MAP_FGM_FADE_STATE_IN;
                     map->mFgmFadeTimer = 30;
                     gModeMgr->SetMenuItem19Enabled(trial->mPlayerIndex, 1);
                     gModeMgr->SetMenuItem18Enabled(trial->mPlayerIndex, 1);

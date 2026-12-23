@@ -4153,7 +4153,7 @@ s32 ScriptThread::ScriptExecMap(s32) {
         }
         case 6: {
             s32 fadeFrames = mStack[mStackTop--];
-            map->mFgmFadeState = 2;
+            map->mFgmFadeState = MAP_FGM_FADE_STATE_OUT;
             map->mFgmFadeTimer = fadeFrames;
             StartMainScreenIrisFadeOut(gModeMgr, mPartyIndex, fadeFrames);
             mStack[++mStackTop] = 0;
@@ -4161,14 +4161,14 @@ s32 ScriptThread::ScriptExecMap(s32) {
         }
         case 7: {
             s32 fadeFrames = mStack[mStackTop--];
-            map->mFgmFadeState = 1;
+            map->mFgmFadeState = MAP_FGM_FADE_STATE_IN;
             map->mFgmFadeTimer = fadeFrames;
             StartMainScreenIrisFadeIn(gModeMgr, mPartyIndex, fadeFrames);
             mStack[++mStackTop] = 0;
             break;
         }
         case 8:
-            map->mFgmFadeState = 1;
+            map->mFgmFadeState = MAP_FGM_FADE_STATE_IN;
             map->mFgmFadeTimer = 30;
             StartMainScreenWipeFadeOut(gModeMgr, 0);
             mStack[++mStackTop] = 0;
@@ -4292,12 +4292,12 @@ s32 ScriptThread::ScriptExecMap(s32) {
             s32 isFadeOut = mStack[mStackTop--];
             if (isFadeOut == 1) {
                 SetMapBlackCover(map, TRUE, fadeFrames);
-                map->mFgmFadeState = 2;
+                map->mFgmFadeState = MAP_FGM_FADE_STATE_OUT;
                 map->mFgmFadeTimer = fadeFrames;
                 StartSubFadeToBlack(gModeMgr, fadeFrames);
             } else {
                 SetMapBlackCover(map, FALSE, fadeFrames);
-                map->mFgmFadeState = 1;
+                map->mFgmFadeState = MAP_FGM_FADE_STATE_IN;
                 map->mFgmFadeTimer = fadeFrames;
                 FadeInSubScreen(gModeMgr, fadeFrames);
             }

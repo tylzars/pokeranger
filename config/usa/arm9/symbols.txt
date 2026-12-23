@@ -6581,12 +6581,12 @@ gSetDelivery003DatName kind:data(any) addr:0x020e5154 local
 gSetDelivery004DatName kind:data(any) addr:0x020e5170 local
 gSetDelivery005DatName kind:data(any) addr:0x020e518c local
 gSetDelivery006DatName kind:data(any) addr:0x020e51a8 local
-@9803 kind:data(any) addr:0x020e51c4 local
-@9804 kind:data(any) addr:0x020e51dc local
-@9805 kind:data(any) addr:0x020e51e8 local
-@9806 kind:data(any) addr:0x020e51f4 local
-@9807 kind:data(any) addr:0x020e5200 local
-@10259 kind:data(any) addr:0x020e5210 local
+@9789 kind:data(any) addr:0x020e51c4 local
+@9790 kind:data(any) addr:0x020e51dc local
+@9791 kind:data(any) addr:0x020e51e8 local
+@9792 kind:data(any) addr:0x020e51f4 local
+@9793 kind:data(any) addr:0x020e5200 local
+@10245 kind:data(any) addr:0x020e5210 local
 gEmptyPathString kind:data(any) addr:0x020e5220 local
 gMissionDir kind:data(any) addr:0x020e5224 local
 @6864 kind:data(any) addr:0x020e5230 local
@@ -6794,7 +6794,7 @@ _ZTS11CaptureLine kind:data(any) addr:0x020e62ac weak
 _ZTV11CaptureLine kind:data(any) addr:0x020e62cc
 data_020e62d4 kind:data(any) addr:0x020e62d4
 gLineDescNames kind:data(any) addr:0x020e62dc local
-@10165 kind:data(any) addr:0x020e6324 local
+@10161 kind:data(any) addr:0x020e6324 local
 _ZTV13CaptureEffect kind:data(any) addr:0x020e6330 weak
 data_020e6338 kind:data(any) addr:0x020e6338
 _ZTS13CaptureEffect kind:data(any) addr:0x020e6348 weak
@@ -6907,32 +6907,32 @@ data_020e6d08 kind:data(any) addr:0x020e6d08
 _ZTV9MapSnatch kind:data(any) addr:0x020e6d10
 data_020e6d18 kind:data(any) addr:0x020e6d18
 data_020e6e70 kind:data(any) addr:0x020e6e70
-@12247 kind:data(any) addr:0x020e6e78 local
-@12248 kind:data(any) addr:0x020e6e84 local
-@12249 kind:data(any) addr:0x020e6e90 local
-@12250 kind:data(any) addr:0x020e6e9c local
-@12252 kind:data(any) addr:0x020e6eac local
-@12253 kind:data(any) addr:0x020e6ebc local
-@12255 kind:data(any) addr:0x020e6ecc local
-@12256 kind:data(any) addr:0x020e6ed4 local
-@12258 kind:data(any) addr:0x020e6ee0 local
-@15174 kind:data(any) addr:0x020e6ee8 local
-@16680 kind:data(any) addr:0x020e6efc local
-@16681 kind:data(any) addr:0x020e6f0c local
-@16682 kind:data(any) addr:0x020e6f14 local
-@16683 kind:data(any) addr:0x020e6f24 local
-@16684 kind:data(any) addr:0x020e6f30 local
-@16685 kind:data(any) addr:0x020e6f3c local
-@16686 kind:data(any) addr:0x020e6f48 local
-@16687 kind:data(any) addr:0x020e6f54 local
-@16688 kind:data(any) addr:0x020e6f60 local
-@16689 kind:data(any) addr:0x020e6f6c local
-@16690 kind:data(any) addr:0x020e6f78 local
-@16691 kind:data(any) addr:0x020e6f84 local
-@16692 kind:data(any) addr:0x020e6f90 local
-@16693 kind:data(any) addr:0x020e6f9c local
-@16694 kind:data(any) addr:0x020e6fa8 local
-@16695 kind:data(any) addr:0x020e6fb0 local
+@12244 kind:data(any) addr:0x020e6e78 local
+@12245 kind:data(any) addr:0x020e6e84 local
+@12246 kind:data(any) addr:0x020e6e90 local
+@12247 kind:data(any) addr:0x020e6e9c local
+@12249 kind:data(any) addr:0x020e6eac local
+@12250 kind:data(any) addr:0x020e6ebc local
+@12252 kind:data(any) addr:0x020e6ecc local
+@12253 kind:data(any) addr:0x020e6ed4 local
+@12255 kind:data(any) addr:0x020e6ee0 local
+@15184 kind:data(any) addr:0x020e6ee8 local
+@16690 kind:data(any) addr:0x020e6efc local
+@16691 kind:data(any) addr:0x020e6f0c local
+@16692 kind:data(any) addr:0x020e6f14 local
+@16693 kind:data(any) addr:0x020e6f24 local
+@16694 kind:data(any) addr:0x020e6f30 local
+@16695 kind:data(any) addr:0x020e6f3c local
+@16696 kind:data(any) addr:0x020e6f48 local
+@16697 kind:data(any) addr:0x020e6f54 local
+@16698 kind:data(any) addr:0x020e6f60 local
+@16699 kind:data(any) addr:0x020e6f6c local
+@16700 kind:data(any) addr:0x020e6f78 local
+@16701 kind:data(any) addr:0x020e6f84 local
+@16702 kind:data(any) addr:0x020e6f90 local
+@16703 kind:data(any) addr:0x020e6f9c local
+@16704 kind:data(any) addr:0x020e6fa8 local
+@16705 kind:data(any) addr:0x020e6fb0 local
 _ZTV7MapBase kind:data(any) addr:0x020e6fb8 weak
 data_020e6fc0 kind:data(any) addr:0x020e6fc0
 _ZTS5MapBg kind:data(any) addr:0x020e6fc8 weak

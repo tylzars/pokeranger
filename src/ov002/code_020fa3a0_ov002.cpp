@@ -3841,7 +3841,7 @@ void LoadPlayerMap(FieldPlayer *fieldPlayer, SaveData *saveData) {
         LoadMapSoundGroup(fieldPlayer->mUnk_1cC);
     }
     MapSnatch *map = fieldPlayer->mUnk_1cC;
-    map->mFgmFadeState = 1;
+    map->mFgmFadeState = MAP_FGM_FADE_STATE_IN;
     map->mFgmFadeTimer = 60;
     fieldPlayer->ResetCameraToPlayer(0);
     SpawnMapPartyCharacters(gMapMgr, fieldPlayer->mPlayerIndex, fieldPlayer->mMap, 0);
@@ -3886,7 +3886,7 @@ void FieldPlayer::UpdateTelop() {
         mTelopStep = step + 1;
         gModeMgr->StopCurrentSoundSeq(30);
         map = mUnk_1cC;
-        map->mFgmFadeState = 2;
+        map->mFgmFadeState = MAP_FGM_FADE_STATE_OUT;
         map->mFgmFadeTimer = 30;
     } else if (step < FIELD_TELOP_SHOW) {
         mTelopStep = step + 1;
@@ -3925,7 +3925,7 @@ void FieldPlayer::UpdateTelop() {
         LoadMapSoundGroup(mUnk_1cC);
         mModeField->SetBaseSoundSeq(mModeField->GetBaseSoundSeqId(), 120);
         map = mUnk_1cC;
-        map->mFgmFadeState = 1;
+        map->mFgmFadeState = MAP_FGM_FADE_STATE_IN;
         map->mFgmFadeTimer = 120;
         mTelopStep = FIELD_TELOP_IDLE;
     }
@@ -4477,7 +4477,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 fieldPlayer->mStep = 0;
                 StartSubFadeToBlack(fieldPlayer->mModeField, 20);
                 StartMainFadeToBlack(fieldPlayer->mModeField, 20);
-                SetMapFgmFade(fieldPlayer->mMap, 2, 20);
+                SetMapFgmFade(fieldPlayer->mMap, MAP_FGM_FADE_STATE_OUT, 20);
                 fieldPlayer->mState = FIELD_PLAYER_STATE_PARTY_MAP_CREATE;
                 break;
             }
@@ -4849,7 +4849,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                     fieldPlayer->mModeField->SetPlayerDragVisible(
                         gGameData->mPlayerInputIndices[fieldPlayer->mPlayerIndex], 0);
                     StartMapExtraTint(fieldPlayer->mUnk_1cC, 0x5294, 10);
-                    SetMapFgmFade(fieldPlayer->mMap, 2, 10);
+                    SetMapFgmFade(fieldPlayer->mMap, MAP_FGM_FADE_STATE_OUT, 10);
                     fieldPlayer->ClearSelectionsIfIdle(0);
                     fieldPlayer->mCaptureForced = 0;
                     fieldPlayer->mCaptureRequested = fieldPlayer->mCaptureForced;
@@ -5068,7 +5068,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 fieldPlayer->mModeField->StopCurrentSoundSeq(30);
                 fieldPlayer->mCaptureMap->StopCapture();
                 SetMapBlackCover(fieldPlayer->mCaptureMap, 1, 30);
-                SetMapFgmFade(fieldPlayer->mCaptureMap, 2, 30);
+                SetMapFgmFade(fieldPlayer->mCaptureMap, MAP_FGM_FADE_STATE_OUT, 30);
                 fieldPlayer->mCaptureResults.mEndKind = CAPTURE_END_REQUESTED;
                 fieldPlayer->mState = FIELD_PLAYER_STATE_CAPTURE_END_WAIT;
                 fieldPlayer->mStep = 31;
@@ -5216,7 +5216,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             }
             StartSubFadeToBlack(fieldPlayer->mModeField, 30);
             StartMainFadeToBlack(fieldPlayer->mModeField, 30);
-            SetMapFgmFade(fieldPlayer->mCaptureMap, 2, 30);
+            SetMapFgmFade(fieldPlayer->mCaptureMap, MAP_FGM_FADE_STATE_OUT, 30);
             fieldPlayer->mState = FIELD_PLAYER_STATE_CAPTURE_APPLY;
             fieldPlayer->mStep = 0;
             break;
@@ -5229,7 +5229,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             AddStat(GetPlayStats(), 0x11000004, 1);
             fieldPlayer->mModeField->CloseLocalMenu(fieldPlayer->mPlayerIndex);
             StartMainFadeToBlack(fieldPlayer->mModeField, 0);
-            SetMapFgmFade(fieldPlayer->mCaptureMap, 2, 0);
+            SetMapFgmFade(fieldPlayer->mCaptureMap, MAP_FGM_FADE_STATE_OUT, 0);
             fieldPlayer->mState = FIELD_PLAYER_STATE_CAPTURE_APPLY;
             fieldPlayer->mStep = 0;
             break;
@@ -5240,7 +5240,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             }
             StartSubFadeToBlack(fieldPlayer->mModeField, 30);
             StartMainFadeToBlack(fieldPlayer->mModeField, 30);
-            SetMapFgmFade(fieldPlayer->mCaptureMap, 2, 30);
+            SetMapFgmFade(fieldPlayer->mCaptureMap, MAP_FGM_FADE_STATE_OUT, 30);
             fieldPlayer->mState = FIELD_PLAYER_STATE_CAPTURE_APPLY;
             fieldPlayer->mStep = 0;
             break;
@@ -5252,7 +5252,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             }
             StartSubFadeToBlack(fieldPlayer->mModeField, 180);
             StartMainFadeToBlack(fieldPlayer->mModeField, 180);
-            SetMapFgmFade(fieldPlayer->mCaptureMap, 2, 0);
+            SetMapFgmFade(fieldPlayer->mCaptureMap, MAP_FGM_FADE_STATE_OUT, 0);
             fieldPlayer->mState = FIELD_PLAYER_STATE_CAPTURE_APPLY;
             fieldPlayer->mStep = 0;
             break;
@@ -5481,7 +5481,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 if (soundSeqValue != 0) {
                     fieldPlayer->mModeField->StopCurrentSoundSeq(30);
                 }
-                SetMapFgmFade(fieldPlayer->mMap, 2, 30);
+                SetMapFgmFade(fieldPlayer->mMap, MAP_FGM_FADE_STATE_OUT, 30);
             } else if (fieldPlayer->mFadesOnExit == 0 || IsMainScreenFadeDone(fieldPlayer->mModeField) != 0) {
                 fieldPlayer->mCarriedPokemonId = IsCharacterHandleValid(&fieldPlayer->mCarriedCharacter) != 0
                                                      ? GetCharacterHandleTypeId(&fieldPlayer->mCarriedCharacter)
@@ -5624,7 +5624,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                         FadeInMainScreen(fieldPlayer->mModeField, 45);
                     }
                 }
-                SetMapFgmFade(fieldPlayer->mMap, 1, 40);
+                SetMapFgmFade(fieldPlayer->mMap, MAP_FGM_FADE_STATE_IN, 40);
                 break;
             }
             character = GetPlayerCharacter(GetFieldParty(gGameData, fieldPlayer->mPlayerIndex));
@@ -6197,7 +6197,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             if (fieldPlayer->mModeField->IsPlayerMenuOpen(fieldPlayer->mPlayerIndex) == 0) {
                 fieldPlayer->mMenuOpenRequested = 0;
                 StartMapExtraTint(fieldPlayer->mUnk_1cC, 0x7fff, 10);
-                SetMapFgmFade(fieldPlayer->mMap, 1, 10);
+                SetMapFgmFade(fieldPlayer->mMap, MAP_FGM_FADE_STATE_IN, 10);
                 fieldPlayer->mModeField->SetFreezeFlag16(0);
                 fieldPlayer->mModeField->SetPlayerDragVisible(gGameData->mPlayerInputIndices[fieldPlayer->mPlayerIndex],
                                                               1);
@@ -6221,7 +6221,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 break;
             }
             StartMapExtraTint(fieldPlayer->mUnk_1cC, 0x7fff, 10);
-            SetMapFgmFade(fieldPlayer->mMap, 1, 10);
+            SetMapFgmFade(fieldPlayer->mMap, MAP_FGM_FADE_STATE_IN, 10);
             fieldPlayer->mModeField->ClosePlayerMenu(fieldPlayer->mPlayerIndex);
             fieldPlayer->mModeField->SetFreezeFlag16(0);
             fieldPlayer->mModeField->SetPlayerDragVisible(gGameData->mPlayerInputIndices[fieldPlayer->mPlayerIndex], 1);
@@ -6413,7 +6413,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                             RemoveMemberAt(GetFieldParty(gGameData, fieldPlayer->mPlayerIndex), memberIndex);
                         }
                     }
-                    SetMapFgmFade(fieldPlayer->mMap, 2, 60);
+                    SetMapFgmFade(fieldPlayer->mMap, MAP_FGM_FADE_STATE_OUT, 60);
                     StartMainFadeToBlack(fieldPlayer->mModeField, 60);
                     StartSubFadeToBlack(fieldPlayer->mModeField, 60);
                     fieldPlayer->mStep = 901;
@@ -6820,7 +6820,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 LoadMapSoundGroup(fieldPlayer->mMap);
             }
             if (fieldPlayer->mMap != NULL) {
-                SetMapFgmFade(fieldPlayer->mMap, 1, 30);
+                SetMapFgmFade(fieldPlayer->mMap, MAP_FGM_FADE_STATE_IN, 30);
             }
             FadeInMainScreen(fieldPlayer->mModeField, 30);
             fieldPlayer->mState = FIELD_PLAYER_STATE_RESUME;
@@ -6942,7 +6942,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 }
                 CloseMessageWindow(3);
                 StartMapExtraTint(fieldPlayer->mUnk_1cC, 0x7fff, 10);
-                SetMapFgmFade(fieldPlayer->mMap, 1, 10);
+                SetMapFgmFade(fieldPlayer->mMap, MAP_FGM_FADE_STATE_IN, 10);
                 fieldPlayer->mModeField->SetFreezeFlag16(0);
                 fieldPlayer->mModeField->SetPlayerDragVisible(gGameData->mPlayerInputIndices[fieldPlayer->mPlayerIndex],
                                                               1);
@@ -7272,7 +7272,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
         case FIELD_PLAYER_STATE_SAVE_ERROR: {
             MessageWindow *window;
             if (fieldPlayer->mStep == 0) {
-                SetMapFgmFade(fieldPlayer->mMap, 2, 40);
+                SetMapFgmFade(fieldPlayer->mMap, MAP_FGM_FADE_STATE_OUT, 40);
                 SetMapBlackCover(fieldPlayer->mMap, 1, 60);
                 StartSubFadeToBlack(fieldPlayer->mModeField, 60);
                 fieldPlayer->mModeField->func_ov002_02106e98(1);
@@ -7299,7 +7299,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 FadeInMainScreen(fieldPlayer->mModeField, 1);
                 fieldPlayer->mMap->mDrawHidden = 1;
                 StartMapExtraTint(fieldPlayer->mUnk_1cC, 0, 0);
-                SetMapFgmFade(fieldPlayer->mMap, 2, 40);
+                SetMapFgmFade(fieldPlayer->mMap, MAP_FGM_FADE_STATE_OUT, 40);
                 SetMapBlackCover(fieldPlayer->mMap, 1, 60);
                 StartSubFadeToBlack(fieldPlayer->mModeField, 60);
                 fieldPlayer->mModeField->func_ov002_02106e98(1);
@@ -7554,7 +7554,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             SetDeleteOnRelease(GetDataFileCache(), 0);
             fieldPlayer->ResetCameraToPlayer(0);
             if (fieldPlayer->mPartyOverLimit != 0) {
-                SetMapFgmFade(fieldPlayer->mMap, 1, 20);
+                SetMapFgmFade(fieldPlayer->mMap, MAP_FGM_FADE_STATE_IN, 20);
                 FadeInMainScreen(fieldPlayer->mModeField, 20);
                 fieldPlayer->mModeField->SetFreezeFlag16(0);
                 fieldPlayer->mModeField->SetPlayerDragVisible(gGameData->mPlayerInputIndices[fieldPlayer->mPlayerIndex],
@@ -8212,7 +8212,7 @@ void FieldPlayer::ApplyCaptureResult() {
     }
 
     map = mMap;
-    map->mFgmFadeState = 1;
+    map->mFgmFadeState = MAP_FGM_FADE_STATE_IN;
     map->mFgmFadeTimer = 30;
 }
 
@@ -8635,7 +8635,7 @@ BOOL FieldPlayer::StopMenuTint() {
     if (mMenuOpenRequested != 0) {
         StartMapExtraTint(mUnk_1cC, 0x7fff, 10);
         MapSnatch *map = mUnk_1cC;
-        map->mFgmFadeState = 1;
+        map->mFgmFadeState = MAP_FGM_FADE_STATE_IN;
         map->mFgmFadeTimer = 10;
     }
     return TRUE;
@@ -10590,7 +10590,7 @@ void FieldPlayer::CreatePartyMap() {
     s32 memberCount;
     SetDeleteOnRelease(GetDataFileCache(), 1);
     Map *map = mMap;
-    map->mFgmFadeState = 2;
+    map->mFgmFadeState = MAP_FGM_FADE_STATE_OUT;
     map->mFgmFadeTimer = 0;
     StopStream(gStreamSound, 0);
     gStreamSoundVolumeFollowsFade = 1;
@@ -10733,7 +10733,7 @@ EncountWipe::EncountWipe(EncountWipeParams *params)
         FS_CloseFile(&wipeFile);
     }
     Map *map = mMap;
-    map->mFgmFadeState = 2;
+    map->mFgmFadeState = MAP_FGM_FADE_STATE_OUT;
     map->mFgmFadeTimer = 30;
 }
 
@@ -10775,7 +10775,7 @@ void EncountWipe::Update() {
         Map *map = mMap;
         SetMapWhiteCover(map, 1, 20);
         map = mMap;
-        map->mFgmFadeState = 2;
+        map->mFgmFadeState = MAP_FGM_FADE_STATE_OUT;
         map->mFgmFadeTimer = 20;
         data_020f4724->mUnk_0b4.mSlideState = HP_GAUGE_SLIDE_OUT;
         if (data_020f4724->mUnk_208.mShowMode != -1) {
