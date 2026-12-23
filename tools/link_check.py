@@ -25,8 +25,8 @@ import struct
 import sys
 from pathlib import Path
 
-from elftools.elf.elffile import ELFFile
 from project import VERSION  # noqa: E402  (tools/project.py)
+from objfile import ELFFile
 
 ROOT = Path(__file__).resolve().parent.parent
 CFG = ROOT / f"config/{VERSION}/arm9"
@@ -119,7 +119,7 @@ def mode_calls(elf) -> list[str]:
     linker command file: the linker cannot tell the target's mode and writes BL where the ROM has BLX (or the other
     way round). Each one costs a ROM build to find; the unit links once the caller names the target itself or the
     target's object defines the name."""
-    from elftools.elf.relocation import RelocationSection
+    from objfile import RelocationSection
     al, out = aliases(), []
     if not al:
         return out
@@ -148,7 +148,7 @@ def write_whole(path: Path, text: str):
 
 
 def weak_names(obj: Path):
-    """The weak functions and class data (vtables, type records, their names) an object defines: what several units can hold."""
+    """The weak functions and class data (vtables, type records, their names, statics inside a function) an object defines: what several units can hold."""
     d = obj.read_bytes()
     shoff, shentsize, shnum = struct.unpack_from("<I", d, 32)[0], *struct.unpack_from("<HH", d, 46)
     secs = [struct.unpack_from("<10I", d, shoff + i * shentsize) for i in range(shnum)]
@@ -159,7 +159,7 @@ def weak_names(obj: Path):
         text = secs[link][4]
         for at in range(off, off + size, 16):
             name, _, _, info, _, shndx = struct.unpack_from("<IIIBBH", d, at)
-            if info >> 4 not in (0, 1) and shndx and (info & 15 == 2 or info & 15 == 1 and d[text + name:text + name + 4] in (b"_ZTV", b"_ZTI", b"_ZTS")):
+            if info >> 4 not in (0, 1) and shndx and (info & 15 == 2 or info & 15 == 1 and d[text + name:text + name + 4].startswith((b"_ZTV", b"_ZTI", b"_ZTS", b"_ZZ"))):
                 out.append(d[text + name:d.index(b"\0", text + name)].decode())
     return out
 

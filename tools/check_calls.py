@@ -18,21 +18,22 @@ Usage: check_calls.py [object.o ...]   (default: every object under build/<ver>/
        a function counts as matching when its code equals the original's with relocated words masked (no report.json
        needed)
 """
+import functools
 import json
 import re
 import struct
 import sys
 from pathlib import Path
 
-from elftools.elf.elffile import ELFFile
-
 sys.path.insert(0, str(Path(__file__).parent))
 from probe_compilers import module_bytes, thumb_branch_target  # noqa: E402
 from project import VERSION, module_paths, modules  # noqa: E402  (tools/project.py)
+from objfile import ELFFile   # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 OBJROOT = ROOT / f"build/{VERSION}"   # where objects sit by their source path (--objdir moves it)
 LINE = re.compile(r"^(\S+) kind:(\S+).* addr:(0x[0-9a-f]+)")
+RANGE = re.compile(r"\s+(\.\w+)\s+start:(0x[0-9a-f]+)\s+end:(0x[0-9a-f]+)")
 
 
 def load_symbols() -> dict[str, dict[str, int]]:
@@ -48,6 +49,42 @@ def load_symbols() -> dict[str, dict[str, int]]:
     for name, addr in linker_names().items():
         tables["main"].setdefault(name, addr)
     return tables
+
+
+@functools.cache
+def repeated(module: str) -> dict[str, list[tuple[int, bool]]]:
+    """{name: [(address, has the `local` mark)]} of the names with several rows in the module's symbols.txt: a static of a header
+    that two files include has one copy, and one row, per file."""
+    path = module_paths(module)[0] / "symbols.txt"
+    rows = {}
+    for line in path.read_text().splitlines() if path.is_file() else ():
+        if m := LINE.match(line):
+            rows.setdefault(m.group(1), []).append((int(m.group(3), 16), "local" in line.split()[2:]))
+    return {n: r for n, r in rows.items() if len(r) > 1}
+
+
+def own_names(tables, module: str, unit: str, elf) -> dict[str, int | None]:
+    """The module's {name: address} as this unit's object means it. Of a name with several rows, one the object defines is the row
+    inside the unit's own ranges of that section, and one it only refers to is the row without the `local` mark. None (not compared): data
+    the object defines in a section the unit has no range for, so nothing says which copy is its own."""
+    table = dict(tables[module])
+    ranges = units().get(unit, (None, None, []))[2]
+    several = {**{n: r for n, r in repeated("main").items() if n not in table}, **repeated(module)}
+    for s in elf.get_section_by_name(".symtab").iter_symbols() if several else ():
+        if s.name not in several:
+            continue
+        rows = several[s.name]
+        if isinstance(s["st_shndx"], int):
+            sec = elf.get_section(s["st_shndx"]).name
+            held = [(lo, hi) for n, lo, hi in ranges if n in (sec, ".main" + sec[1:])]
+            fits = {a for a, _ in rows if any(lo <= a < hi for lo, hi in held)}
+            if not held and s["st_info"]["type"] == "STT_OBJECT":
+                table[s.name] = None
+        else:
+            fits = {a for a, own in rows if not own}
+        if len(fits) == 1:
+            table[s.name] = fits.pop()
+    return table
 
 
 def linker_names() -> dict[str, int]:
@@ -67,27 +104,30 @@ def linker_names() -> dict[str, int]:
     return out
 
 
+@functools.cache
+def units() -> dict[str, tuple[str, tuple[int, int] | None, list[tuple[str, int, int]]]]:
+    """{unit path without extension: (module, its .text range or None, [(section, start, end)] of all its ranges)} of every delinks.txt; the first module that lists it."""
+    out = {}
+    for module in modules():
+        path = module_paths(module)[0] / "delinks.txt"
+        cur = None
+        for line in path.read_text().splitlines() if path.is_file() else ():
+            if line and not line[0].isspace() and line.rstrip().endswith((".cpp:", ".c:")):
+                cur = line.rstrip()[:-1].rsplit(".", 1)[0]
+                if cur in out:
+                    cur = None
+                else:
+                    out[cur] = module, None, []
+            elif cur and (m := RANGE.match(line)):
+                _, text, ranges = out[cur]
+                ranges.append((m.group(1), int(m.group(2), 16), int(m.group(3), 16)))
+                if text is None and m.group(1) == ".text":
+                    out[cur] = module, ranges[-1][1:], ranges
+    return out
+
+
 def module_of(obj: Path) -> str | None:
-    for ext in (".cpp", ".c"):
-        rel = obj.relative_to(OBJROOT).with_suffix(ext).as_posix()
-        for module in modules():
-            path = module_paths(module)[0] / "delinks.txt"
-            if path.is_file() and f"{rel}:" in path.read_text():
-                return module
-    return None
-
-
-def unit_range(obj: Path, module: str):
-    """(start, end) of the .text range of the delinks entry that produces obj, or None."""
-    rel = obj.relative_to(OBJROOT).with_suffix("").as_posix()
-    path = module_paths(module)[0] / "delinks.txt"
-    cur = None
-    for line in path.read_text().splitlines() if path.is_file() else ():
-        if line and not line[0].isspace() and line.rstrip().endswith(":"):
-            cur = line.rstrip()[:-1].rsplit(".", 1)[0]
-        elif cur == rel and (m := re.match(r"\s+\.text\s+start:(0x[0-9a-f]+) end:(0x[0-9a-f]+)", line)):
-            return int(m.group(1), 16), int(m.group(2), 16)
-    return None
+    return units().get(obj.relative_to(OBJROOT).with_suffix("").as_posix(), (None,))[0]
 
 
 def matched_functions() -> set[str]:
@@ -155,14 +195,14 @@ def main():
     objs = [Path(p).resolve() for p in args] or sorted([*(ROOT / f"build/{VERSION}/src").rglob("*.o"), *(ROOT / f"build/{VERSION}/libs").rglob("*.o")])
     problems = 0
     for obj in objs:
-        module = module_of(obj)
+        unit = obj.relative_to(OBJROOT).with_suffix("").as_posix()
+        module, rng, _ = units().get(unit, (None, None, None))
         if module is None:
             continue
         base, blob = module_bytes(module)
-        local = tables[module]
-        rng = unit_range(obj, module)
         with open(obj, "rb") as fh:
             elf = ELFFile(fh)
+            local = own_names(tables, module, unit, elf)
             syms = list(elf.get_section_by_name(".symtab").iter_symbols())
             if bytes_match:   # the functions whose code is the original's, relocated words masked
                 matched = set()
@@ -177,9 +217,11 @@ def main():
                     v, n, a = s_["st_value"] & ~1, s_["st_size"], local[s_.name] & ~1
                     if not base <= a <= base + len(blob) - n:
                         continue
-                    code = elf.get_section(s_["st_shndx"]).data()[v:v + n]
-                    mask = {o - v + k for o in rels.get(s_["st_shndx"], ()) if v <= o < v + n for k in range(4)}
-                    if all(i in mask or code[i] == blob[a - base + i] for i in range(n)):
+                    code, rom = bytearray(elf.get_section(s_["st_shndx"]).data()[v:v + n]), bytearray(blob[a - base:a - base + n])
+                    for o in rels.get(s_["st_shndx"], ()):
+                        if v <= o < v + n:
+                            code[o - v:o - v + 4] = rom[o - v:o - v + 4] = bytes(len(code[o - v:o - v + 4]))
+                    if code == rom:
                         matched.add(s_.name)
             for sec in elf.iter_sections():
                 if not sec.name.startswith(".rel"):

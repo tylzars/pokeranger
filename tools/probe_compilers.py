@@ -134,8 +134,7 @@ def elf_functions(obj: Path) -> dict[str, tuple[bytes, set[int], bool]]:
 
     mwcc emits one .text section per function, so relocations are keyed by the
     section index they apply to (sh_info), never by section name."""
-    from elftools.elf.elffile import ELFFile
-    from elftools.elf.relocation import RelocationSection
+    from objfile import ELFFile, RelocationSection
 
     with open(obj, "rb") as fh:
         elf = ELFFile(fh)
@@ -169,8 +168,7 @@ _TABLES: dict | None = None
 def pool_entries(obj: Path) -> dict[str, list[tuple[int, str, int]]]:
     """{function symbol: [(offset in function, target symbol, addend)]} for every pointer word (R_ARM_ABS32) the
     object has inside that function, in offset order. Section symbols and `@`/`$` names are file-local data."""
-    from elftools.elf.elffile import ELFFile
-    from elftools.elf.relocation import RelocationSection
+    from objfile import ELFFile, RelocationSection
 
     with open(obj, "rb") as fh:
         elf = ELFFile(fh)
@@ -202,8 +200,7 @@ def pool_entries(obj: Path) -> dict[str, list[tuple[int, str, int]]]:
 def call_entries(obj: Path) -> dict[str, list[tuple[int, str]]]:
     """{function symbol: [(offset in function, called symbol)]} for every branch relocation (ARM b/bl/blx, Thumb
     bl/blx) inside that function."""
-    from elftools.elf.elffile import ELFFile
-    from elftools.elf.relocation import RelocationSection
+    from objfile import ELFFile, RelocationSection
 
     with open(obj, "rb") as fh:
         elf = ELFFile(fh)
@@ -250,10 +247,17 @@ def compare_calls(entries: list[tuple[int, str]], module: str, orig: bytes, addr
                 from check_calls import through_stub
                 base, blob = module_bytes(module)
                 got = through_stub(blob, base, got)
-        if (got & ~1) != (want & ~1):
+        if (got & ~1) != (want & ~1) and not another_row(module, name, got):
             names = [n for t in _TABLES.values() for n, a_ in t.items() if a_ & ~1 == got & ~1]
             bad.append(f"call +{off:#x}: {name} ({want:#010x}) | original {got:#010x} {names[:1]}")
     return bad
+
+
+def another_row(module: str, name: str, addr: int) -> bool:
+    """addr is one of several rows symbols.txt has for the name (a static of a header, one copy per file): a probe does not say
+    which is this file's; tools/check_calls.py does, by the unit's ranges."""
+    from check_calls import repeated
+    return any(a & ~1 == addr & ~1 for m in (module, "main") for a, _ in repeated(m).get(name, ()))
 
 
 def compare_pool(entries: list[tuple[int, str, int]], module: str, orig: bytes) -> list[str]:
@@ -273,7 +277,7 @@ def compare_pool(entries: list[tuple[int, str, int]], module: str, orig: bytes) 
         if want is None or off + 4 > len(orig):
             continue
         actual = struct.unpack_from("<I", orig, off)[0]
-        if (actual | 1) != ((want + addend) | 1):  # a Thumb function pointer carries the Thumb bit
+        if (actual | 1) != ((want + addend) | 1) and not another_row(module, name, actual - addend):  # a Thumb function pointer carries the Thumb bit
             names = [n for t in _TABLES.values() for n, a in t.items() if a == actual & ~1]
             bad.append(f"pool +{off:#x}: {name}{f'+{addend:#x}' if addend else ''} ({want + addend:#010x}) | "
                        f"original {actual:#010x} {names[:1]}")

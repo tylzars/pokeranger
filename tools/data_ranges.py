@@ -29,11 +29,11 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from link_check import BUILD, CFG, delinks_files, load_symbols, parse_units, weak_owners, write_whole  # noqa: E402
+from check_calls import repeated  # noqa: E402
 from probe_compilers import module_bytes  # noqa: E402
 from project import placeholder  # noqa: E402  (tools/project.py)
+from objfile import ELFFile, RelocationSection   # noqa: E402
 
-from elftools.elf.elffile import ELFFile  # noqa: E402
-from elftools.elf.relocation import RelocationSection  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 KINDS = {".rodata": "rodata", ".data": "data", ".bss": "bss", ".init": "rodata", ".ctor": "rodata",
@@ -53,7 +53,8 @@ def find_unit(src: str):
 def matched_functions(src: str) -> set[str]:
     """Functions at 100% in the report, plus those whose bytes equal the original's with relocated words masked
     (objdiff counts a differently named relocation target, e.g. an `@N` static, as a mismatch)."""
-    report = json.loads((BUILD / "report.json").read_text())
+    path = BUILD / "report.json"   # none in a fresh worktree: the bytes say it below
+    report = json.loads(path.read_text()) if path.exists() else {"units": []}
     name = str(Path(src).with_suffix(""))
     good = set()
     for unit in report["units"]:
@@ -69,7 +70,8 @@ def matched_functions(src: str) -> set[str]:
             masked = {}
             for sec in secs:
                 if isinstance(sec, RelocationSection):
-                    masked.setdefault(sec["sh_info"], set()).update(r["r_offset"] & ~3 for r in sec.iter_relocations())
+                    masked.setdefault(sec["sh_info"], set()).update(
+                        o & ~3 for r in sec.iter_relocations() for o in (r["r_offset"], r["r_offset"] + 3))   # a Thumb call can lie across two words
             for s in elf.get_section_by_name(".symtab").iter_symbols():
                 if s["st_info"]["type"] != "STT_FUNC" or s.name in good or s.name not in syms or not s["st_size"]:
                     continue
@@ -140,6 +142,7 @@ def analyse(src: str):
             if isinstance(sec, RelocationSection):
                 relocs.setdefault(sec["sh_info"], []).extend(sec.iter_relocations())
         data_secs, first, others = {}, weak_owners(), []
+        elsewhere = set()   # sections of which the link keeps another unit's copy, and with it what only they read
         names_in: dict[int, list[str]] = {}
         binds_in: dict[int, set] = {}
         for s in symbols:
@@ -157,13 +160,34 @@ def analyse(src: str):
                 kept = next((first[n] for n in names_in.get(idx, []) if first.get(n, src) != src), None) if weak else None
                 if kept:
                     others.append(f"{names_in[idx][0]}: the link keeps the copy of {kept}")
+                    elsewhere.add(idx)
                 elif not weak or not singleton:
                     data_secs[idx] = sec
+        for s in symbols:
+            if s["st_info"]["type"] == "STT_FUNC" and s["st_info"]["bind"] in ("STB_WEAK", 14) and first.get(s.name, src) != src:
+                elsewhere.add(s["st_shndx"])
+        # Who reads a section, the debug info left out. An object only this file can name and nothing the link keeps reads (a header's
+        # constant, the strings of another unit's copy) is not in the ROM, also where symbols.txt has one of its name.
+        users: dict[int, set] = {}
+        for src_idx, rels in relocs.items():
+            for r in rels if sections[src_idx]["sh_flags"] & 2 else ():
+                tgt = symbols[r["r_info_sym"]]["st_shndx"]
+                if isinstance(tgt, int) and tgt != src_idx:
+                    users.setdefault(tgt, set()).add(src_idx)
+        gone = set(elsewhere)
+        while unread := [i for i, sec in data_secs.items() if sec.name in (".rodata", ".data", ".bss")
+                         and binds_in.get(i) == {"STB_LOCAL"} and users.get(i, set()) <= gone]:
+            for idx in unread:
+                others.append(f"{names_in.get(idx, ['(no name)'])[0]}: nothing the link keeps reads it")
+                del data_secs[idx]
+                gone.add(idx)
         contents = {idx: (sec.data() if sec["sh_type"] != "SHT_NOBITS" else b"") for idx, sec in data_secs.items()}
 
         # Function sections -> original address (exact matches only).
         func_addr = {}
         for s in symbols:
+            if s["st_shndx"] in elsewhere:
+                continue
             if s["st_info"]["type"] == "STT_FUNC" and isinstance(s["st_shndx"], int) and s.name in good \
                     and s.name in syms and s["st_value"] == 0:
                 func_addr[s["st_shndx"]] = syms[s.name]
@@ -230,10 +254,12 @@ def analyse(src: str):
             if data_secs[idx]["sh_type"] != "SHT_NOBITS":
                 scan(idx, base[idx], contents[idx])
         # Data sections addressed by a named symbol that symbols.txt already knows.
+        # One with several rows (a header's static, a copy per file) says nothing: the bytes agree at every copy.
+        several = repeated(module)
         for idx in data_secs:
             if idx not in base:
                 for n in names_in.get(idx, []):
-                    if n in syms:
+                    if n in syms and n not in several:
                         s = next(s for s in symbols if s.name == n and s["st_shndx"] == idx)
                         place(idx, syms[n] - s["st_value"], f"symbols.txt {n}")
                         break
@@ -242,14 +268,17 @@ def analyse(src: str):
             if data_secs[idx]["sh_type"] != "SHT_NOBITS":
                 scan(idx, base[idx], contents[idx])
 
+        # The pointer to the start code, whatever its label is called: the one word of the ROM's .ctor that has the address.
+        ctors = [i for i, s in data_secs.items() if s.name == ".ctor" and i not in base]
+        inits = [i for i, s in data_secs.items() if s.name == ".init" and i in base]
+        if len(ctors) == len(inits) == 1:
+            lo, hi = module_sections(delinks_path).get(".ctor", (0, 0))
+            at = [a for a in range(lo, hi, 4) if (word(a) or 0) & ~1 == base[inits[0]]]
+            if len(at) == 1:
+                place(ctors[0], at[0], "the start code's address")
+
     # Sections used only by functions the original doesn't have (e.g. the unused C2 copy of a C++ constructor,
     # which the linker strips along with its strings) are dropped from the unit.
-    users: dict[int, set] = {}
-    for src_idx, rels in relocs.items():
-        for r in rels:
-            tgt = symbols[r["r_info_sym"]]["st_shndx"]
-            if isinstance(tgt, int) and tgt in data_secs:
-                users.setdefault(tgt, set()).add(src_idx)
     func_names = {}
     for sym in symbols:
         if sym["st_info"]["type"] == "STT_FUNC" and isinstance(sym["st_shndx"], int) and not sym.name.startswith("$"):
@@ -257,7 +286,7 @@ def analyse(src: str):
     for idx in list(data_secs):
         if idx in base or not users.get(idx):
             continue
-        if all(sections[u].name == ".text" and not any(n in syms for n in func_names.get(u, []))
+        if all(sections[u].name == ".text" and (u in elsewhere or not any(n in syms for n in func_names.get(u, [])))
                for u in users[idx]):
             del data_secs[idx]
     reloc_offsets = {idx: [r["r_offset"] for r in relocs.get(idx, [])] for idx in data_secs}
