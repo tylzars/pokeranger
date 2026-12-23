@@ -17,9 +17,16 @@ struct TexturePieceSet {
     /* 0x04 */ u16 mSize;
 };
 
+struct ObjStreamFrame;
+
+struct ObjStreamFrameSet {
+    /* 0x00 */ ObjStreamFrame *mFrames;
+    /* 0x04 */ u16 mSize;
+};
+
 struct ObjDescEntry {
     /* 0x00 */ AnimList *mAnimList;
-    /* 0x04 */ TexturePieceSet *mCells;
+    /* 0x04 */ ObjStreamFrameSet *mCells;
     /* 0x08 */ TexturePieceSet *mTextures;
     /* 0x0c */ ObjDescPalette *mPalette;
 };
@@ -42,7 +49,7 @@ struct Billboard : public ZSort {
 
     /* 0x030 */ ObjDescEntry *mData;
     /* 0x034 */ TexturePiece *mTexturePieces;
-    /* 0x038 */ TexturePiece *mCells;
+    /* 0x038 */ ObjStreamFrame *mCells;
     /* 0x03c */ TextureVram mTexture;
     /* 0x048 */ s32 mPaletteOverride;
     /* 0x04c */ Vec3 mBillboardPos;

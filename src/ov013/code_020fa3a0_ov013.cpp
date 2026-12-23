@@ -1916,7 +1916,7 @@ ModeCommu::~ModeCommu() {
     ReleaseDayCountObj();
     ReleaseRnet9UpObj();
     if (mSaveCopy != 0) {
-        ::operator delete(mSaveCopy);
+        delete mSaveCopy;
     }
     if (mDataBuffer != 0) {
         FreeBlock(mDataBuffer);
@@ -3415,9 +3415,9 @@ FactoryBase *ModeCommu::UpdateTopMenuState(s32 touchX, s32 touchY) {
                 }
             }
             if (mSaveRunning == 0) {
-                mSaveCopy = (GameData *) ::operator new(0x260c);
+                mSaveCopy = new CommonData;
                 BuildCommonData(gGameData, mSaveCopy);
-                saveResult = WriteSaveFile(gSaveFileMgr, mSaveCopy, 0x260c, 0, 0);
+                saveResult = WriteSaveFile(gSaveFileMgr, mSaveCopy, sizeof(CommonData), 0, 0);
                 mStep = 14;
             }
             switch (saveResult) {
@@ -3437,7 +3437,7 @@ FactoryBase *ModeCommu::UpdateTopMenuState(s32 touchX, s32 touchY) {
                         delete mMessageWindow;
                     }
                     if (mSaveCopy != NULL) {
-                        ::operator delete(mSaveCopy);
+                        delete mSaveCopy;
                         mSaveCopy = NULL;
                     }
                     mStep = 15;
@@ -4245,9 +4245,9 @@ FactoryBase *ModeCommu::UpdateDeliverySaveState(s32 touchX, s32 touchY) {
                                                      GetArchiveEntryName(&archive, mSaveEntryIndex));
                     mSaveEntryIndex += 1;
                 } else {
-                    mSaveCopy = (GameData *) ::operator new(0x260c);
+                    mSaveCopy = new CommonData;
                     BuildCommonData(gGameData, mSaveCopy);
-                    saveResult = WriteSaveFile(gSaveFileMgr, mSaveCopy, 0x260c, 0, 0);
+                    saveResult = WriteSaveFile(gSaveFileMgr, mSaveCopy, sizeof(CommonData), 0, 0);
                     mStep = 14;
                 }
             }
@@ -4268,7 +4268,7 @@ FactoryBase *ModeCommu::UpdateDeliverySaveState(s32 touchX, s32 touchY) {
                         delete mMessageWindow;
                     }
                     if (mSaveCopy != NULL) {
-                        ::operator delete(mSaveCopy);
+                        delete mSaveCopy;
                         mSaveCopy = NULL;
                     }
                     LoadMainBg1(gMenuRnet1DatName, 0, 7);
@@ -5217,9 +5217,9 @@ FactoryBase *ModeCommu::UpdatePeerSendState(s32 touchX, s32 touchY) {
             break;
         // The first send finished and the stamp is marked as sent: start the save.
         case 12:
-            mSaveCopy = (GameData *) ::operator new(0x260c);
+            mSaveCopy = new CommonData;
             BuildCommonData(gGameData, mSaveCopy);
-            i = WriteSaveFile(gSaveFileMgr, mSaveCopy, 0x260c, 0, 1);
+            i = WriteSaveFile(gSaveFileMgr, mSaveCopy, sizeof(CommonData), 0, 1);
             switch (i) {
                 case 3:
                 case 4:
@@ -5267,7 +5267,7 @@ FactoryBase *ModeCommu::UpdatePeerSendState(s32 touchX, s32 touchY) {
                         break;
                     default:
                         if (mSaveCopy != NULL) {
-                            ::operator delete(mSaveCopy);
+                            delete mSaveCopy;
                             mSaveCopy = NULL;
                         }
                         mTimer = 30;
@@ -5282,7 +5282,7 @@ FactoryBase *ModeCommu::UpdatePeerSendState(s32 touchX, s32 touchY) {
                         RequestWirelessEnd();
                     }
                     savedData = (GameData *) ::operator new(0x56e0);
-                    if (ReadSaveFile(gSaveFileMgr, savedData, 0x260c, 0) == 0) {
+                    if (ReadSaveFile(gSaveFileMgr, savedData, sizeof(CommonData), 0) == 0) {
                         SetCommonData(gGameData, savedData);
                     }
                     ::operator delete(savedData);
@@ -5577,9 +5577,9 @@ FactoryBase *ModeCommu::UpdatePasswordSaveState(s32 touchX, s32 touchY) {
                 }
             }
             if (mSaveRunning == 0) {
-                mSaveCopy = (GameData *) ::operator new(0x260c);
+                mSaveCopy = new CommonData;
                 BuildCommonData(gGameData, mSaveCopy);
-                saveResult = WriteSaveFile(gSaveFileMgr, mSaveCopy, 0x260c, 0, 0);
+                saveResult = WriteSaveFile(gSaveFileMgr, mSaveCopy, sizeof(CommonData), 0, 0);
                 mStep = 14;
             }
             switch (saveResult) {
@@ -5598,7 +5598,7 @@ FactoryBase *ModeCommu::UpdatePasswordSaveState(s32 touchX, s32 touchY) {
                         delete mMessageWindow;
                     }
                     if (mSaveCopy != NULL) {
-                        ::operator delete(mSaveCopy);
+                        delete mSaveCopy;
                         mSaveCopy = NULL;
                     }
                     LoadMainBg1(gMenuRnet1DatName, 0, 7);
@@ -5644,7 +5644,7 @@ void ModeCommu::SetErrorState(u8 errorIndex) {
 
 void ModeCommu::SetSaveErrorState() {
     if (mSaveCopy != NULL) {
-        ::operator delete(mSaveCopy);
+        delete mSaveCopy;
         mSaveCopy = NULL;
     }
     StartMainFadeToBlack(this, 60);

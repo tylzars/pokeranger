@@ -144,7 +144,9 @@ s32 LoadMissionFile(MissionData *missionData) {
         if (listCount != 0) {
             list = missionData->mNpcList;
             listBytes = listEnd - list;
-            if (((CharacterSpawnFormat1 *) list)->mX == 0 || ((CharacterSpawnFormat1 *) list)->mZ == 0) {
+            CharacterSpawnFormat1 *format1List = (CharacterSpawnFormat1 *) list;
+            CharacterSpawn *spawnList = (CharacterSpawn *) list;
+            if (format1List->mX == 0 || format1List->mZ == 0) {
                 format = 0;
             } else {
                 s32 fitsStride54;
@@ -164,8 +166,7 @@ s32 LoadMissionFile(MissionData *missionData) {
                     format = 2;
                     oldCount = listBytes / 0x50;
                     for (i = 0; i < oldCount; i++) {
-                        if (((CharacterSpawnFormat1 *) list)[i].mX == 0 ||
-                            ((CharacterSpawnFormat1 *) list)[i].mZ == 0) {
+                        if (format1List[i].mX == 0 || format1List[i].mZ == 0) {
                             format = 1;
                             break;
                         }
@@ -173,7 +174,7 @@ s32 LoadMissionFile(MissionData *missionData) {
                 } else if (fitsStride50 && fitsStride5c) {
                     format = 3;
                     for (i = 0; i < listCount; i++) {
-                        if (((CharacterSpawn *) list)[i].mX == 0 || ((CharacterSpawn *) list)[i].mZ == 0) {
+                        if (spawnList[i].mX == 0 || spawnList[i].mZ == 0) {
                             format = 1;
                             break;
                         }
@@ -181,7 +182,7 @@ s32 LoadMissionFile(MissionData *missionData) {
                 } else if (fitsStride54 && fitsStride5c) {
                     format = 3;
                     for (i = 0; i < listCount; i++) {
-                        if (((CharacterSpawn *) list)[i].mX == 0 || ((CharacterSpawn *) list)[i].mZ == 0) {
+                        if (spawnList[i].mX == 0 || spawnList[i].mZ == 0) {
                             format = 2;
                             break;
                         }
@@ -231,7 +232,7 @@ s32 LoadMissionFile(MissionData *missionData) {
                 missionData->mConvertedNpcList = (CharacterSpawn *) AllocBlock(count1 * 0x5c);
                 {
                     CharacterSpawn *spawn = missionData->mConvertedNpcList;
-                    CharacterSpawnFormat1 *oldSpawn = (CharacterSpawnFormat1 *) list;
+                    CharacterSpawnFormat1 *oldSpawn = format1List;
                     s32 i;
                     s32 conditionIndex;
                     for (i = 0; i < count1; i++, spawn++, oldSpawn++) {

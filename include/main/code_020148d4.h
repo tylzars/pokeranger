@@ -777,14 +777,7 @@ typedef struct DeliveryMissions {
     /* 0000 */ DeliveryMission mEntries[7];
 } DeliveryMissions;
 
-typedef struct GameData {
-    BOOL IsSaveLoadedWithStatZero();
-    GameData();
-    ~GameData();
-    void AddPendingCountToStat();
-    void SetupForMission(s32 b);
-    void ClearDeliveryMission(s32 b);
-    void SetupNewGame();
+struct CommonData {
     /* 0000 */ u8 mTextSpeed;
     /* 0001 */ u8 mKeyLayout;
     /* 0002 */ s8 mMessageWindowStyle;
@@ -800,6 +793,16 @@ typedef struct GameData {
     /* 0010 */ u32 mRandomPlayerId;
     /* 0014 */ s32 mUnk_0014;
     /* 0018 */ DeliveryMissions mDeliveryMissions;
+};
+
+typedef struct GameData : CommonData {
+    BOOL IsSaveLoadedWithStatZero();
+    GameData();
+    ~GameData();
+    void AddPendingCountToStat();
+    void SetupForMission(s32 b);
+    void ClearDeliveryMission(s32 b);
+    void SetupNewGame();
     /* 260c */ SaveData mSaveData;
     /* 56e0 */ u8 mUnk_56e0;
     /* 56e1 */ u8 mUnk_56e1;
@@ -835,8 +838,8 @@ void ReturnRecalledFollowers(Party *party);
 void UpdateParty(Party *party);
 void SetMenuStatus(Party *party);
 void BuildSaveData(GameData *game, SaveData *save);
-void BuildCommonData(GameData *game, GameData *destination);
-void SetCommonData(GameData *game, GameData *source);
+void BuildCommonData(GameData *game, CommonData *destination);
+void SetCommonData(GameData *game, CommonData *source);
 s32 RegisterDeliveryMission(GameData *game, DeliveryMissionFile *file);
 BOOL IsDeliveryMissionUnlocked(GameData *game, s32 missionId);
 BOOL IsDeliveryMissionNew(GameData *game, s32 missionId);
@@ -936,6 +939,6 @@ void ResetSaveData(GameData *game);
 SaveData *GetSaveData(GameData *game);
 void ApplySaveData(GameData *game, SaveData *save);
 void InitSaveData(SaveData *save);
-void InitCommonData(GameData *game);
+void InitCommonData(CommonData *commonData);
 void LoadDeliveryMissions();
 void RefreshAllTotalStats(PlayStats *stats);

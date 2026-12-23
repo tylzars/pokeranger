@@ -3083,6 +3083,7 @@ s32 ScriptThread::ScriptProcessTargetCharacter(s32) {
         mStack[++mStackTop] = 0;
         return 3;
     }
+    Yakumono *yakumono = (Yakumono *) character;
     switch (subCommand) {
         case 1:
             if (mStack[mStackTop--] != 0) {
@@ -3211,12 +3212,12 @@ s32 ScriptThread::ScriptProcessTargetCharacter(s32) {
             mStack[++mStackTop] = (character->mCharacterFlags & 0x00400000) != 0 ? 1 : 0;
             break;
         case 22:
-            StartYakumonoReactionByIndex((Yakumono *) character, 0, -1);
+            StartYakumonoReactionByIndex(yakumono, 0, -1);
             RemoveActionControl(gCharacterMgr, character);
             mStack[++mStackTop] = 0;
             break;
         case 28:
-            StartYakumonoReactionByIndex((Yakumono *) character, mStack[mStackTop--], -1);
+            StartYakumonoReactionByIndex(yakumono, mStack[mStackTop--], -1);
             RemoveActionControl(gCharacterMgr, character);
             mStack[++mStackTop] = 0;
             break;
@@ -3273,11 +3274,11 @@ s32 ScriptThread::ScriptProcessTargetCharacter(s32) {
             mStack[++mStackTop] = 0;
             break;
         case 30:
-            StartYakumonoAnim((Yakumono *) character, mStack[mStackTop--]);
+            StartYakumonoAnim(yakumono, mStack[mStackTop--]);
             mStack[++mStackTop] = 0;
             break;
         case 31:
-            if (IsYakumonoAnimFinished((Yakumono *) character) == TRUE) {
+            if (IsYakumonoAnimFinished(yakumono) == TRUE) {
                 return 1;
             }
             mStack[++mStackTop] = 0;
@@ -3296,7 +3297,7 @@ s32 ScriptThread::ScriptProcessTargetCharacter(s32) {
             mStack[++mStackTop] = 0;
             break;
         case 34:
-            ((Yakumono *) character)->mAutoReactTimerDisabled = mStack[mStackTop--] != 0 ? TRUE : FALSE;
+            yakumono->mAutoReactTimerDisabled = mStack[mStackTop--] != 0 ? TRUE : FALSE;
             mStack[++mStackTop] = 0;
             break;
     }

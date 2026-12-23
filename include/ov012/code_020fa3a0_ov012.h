@@ -28,7 +28,7 @@ public:
     virtual FactoryBase *UpdateMode();
     virtual void DrawMode();
 
-    /* 0034 */ u8 mSaveData0[0x260c];
+    /* 0034 */ CommonData mSaveCommonData;
     /* 2640 */ SaveData mSaveData1;
     /* 5714 */ s32 mSaveResult;
     /* 5718 */ BgMgr mBgMgr;

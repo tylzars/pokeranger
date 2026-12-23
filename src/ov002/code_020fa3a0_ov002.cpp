@@ -1177,13 +1177,13 @@ FactoryBase *ModeField::UpdateMode() {
             mSaveStep = saveStep + 1;
         } else if (saveStep == MODE_FIELD_SAVE_STEP_WRITE) {
             DeleteDeliveryMission(gMissionData);
-            mSaveBuffer = ::operator new(0x260c);
-            BuildCommonData(gGameData, (GameData *) mSaveBuffer);
-            DC_FlushRange(mSaveBuffer, 0x260c);
-            if (WriteSaveFile(gSaveFileMgr, mSaveBuffer, 0x260c, 0, 0) == 0) {
+            mSaveBuffer = new CommonData;
+            BuildCommonData(gGameData, mSaveBuffer);
+            DC_FlushRange(mSaveBuffer, sizeof(CommonData));
+            if (WriteSaveFile(gSaveFileMgr, mSaveBuffer, sizeof(CommonData), 0, 0) == 0) {
                 mSaveStep = MODE_FIELD_SAVE_STEP_WAIT_WRITE;
             } else {
-                ::operator delete(mSaveBuffer);
+                delete mSaveBuffer;
                 mSaveBuffer = NULL;
                 mSaveStep = MODE_FIELD_SAVE_STEP_WRITE_ERROR;
             }
@@ -1195,7 +1195,7 @@ FactoryBase *ModeField::UpdateMode() {
                 } else {
                     mSaveStep = MODE_FIELD_SAVE_STEP_WRITE_ERROR;
                 }
-                ::operator delete(mSaveBuffer);
+                delete mSaveBuffer;
                 mSaveBuffer = NULL;
             }
         } else if (saveStep == MODE_FIELD_SAVE_STEP_READ_BACK) {
@@ -6383,9 +6383,9 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 if (fieldPlayer->mStep == 970) {
                     statOrMissionId = GetStat(gPlayStats, 0x11000013);
                     fieldPlayer->mLoadedSave = (GameData *) ::operator new(0x56e0);
-                    readResult = ReadSaveFile(gSaveFileMgr, fieldPlayer->mLoadedSave, 0x260c, 0);
+                    readResult = ReadSaveFile(gSaveFileMgr, fieldPlayer->mLoadedSave, sizeof(CommonData), 0);
                     if (readResult == 0) {
-                        DC_FlushRange(fieldPlayer->mLoadedSave, 0x260c);
+                        DC_FlushRange(fieldPlayer->mLoadedSave, sizeof(CommonData));
                         fieldPlayer->mLoadedSave->mDeliveryFlags = gGameData->mDeliveryFlags;
                         SetCommonData(gGameData, fieldPlayer->mLoadedSave);
                     } else if ((u32) (readResult - 1) <= 1) {
@@ -7133,7 +7133,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 fieldPlayer->mStep = fieldPlayer->mStep - 1;
                 break;
             }
-            fieldPlayer->mSaveCommonData = (GameData *) ::operator new(0x260c);
+            fieldPlayer->mSaveCommonData = new CommonData;
             fieldPlayer->mSaveData = new SaveData;
             BuildCommonData(gGameData, fieldPlayer->mSaveCommonData);
             BuildSaveData(gGameData, fieldPlayer->mSaveData);
@@ -7148,8 +7148,8 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 fieldPlayer->mSaveData->mUnk_0003 = 1;
                 fileNumber = 2;
             }
-            DC_FlushRange(fieldPlayer->mSaveCommonData, 0x260c);
-            if (WriteSaveFile(gSaveFileMgr, fieldPlayer->mSaveCommonData, 0x260c, 0, 0) != 0) {
+            DC_FlushRange(fieldPlayer->mSaveCommonData, sizeof(CommonData));
+            if (WriteSaveFile(gSaveFileMgr, fieldPlayer->mSaveCommonData, sizeof(CommonData), 0, 0) != 0) {
                 fieldPlayer->mStep = 0;
                 fieldPlayer->mState = FIELD_PLAYER_STATE_SAVE_ERROR;
                 break;
@@ -7183,7 +7183,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             if (gModeMgr->IsModeSoundSeqPlaying() != FALSE) {
                 break;
             }
-            ::operator delete(fieldPlayer->mSaveCommonData);
+            delete fieldPlayer->mSaveCommonData;
             fieldPlayer->mSaveCommonData = NULL;
             delete fieldPlayer->mSaveData;
             fieldPlayer->mSaveData = NULL;
@@ -7294,14 +7294,14 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 if (GetVariable(missionState, 0x10006a) == 0) {
                     SetVariable(missionState, 0x10006a, 1);
                 }
-                fieldPlayer->mSaveCommonData = (GameData *) ::operator new(0x260c);
+                fieldPlayer->mSaveCommonData = new CommonData;
                 fieldPlayer->mSaveData = new SaveData;
                 BuildCommonData(gGameData, fieldPlayer->mSaveCommonData);
                 BuildSaveData(gGameData, fieldPlayer->mSaveData);
                 ResetPendingCount(gGameData);
                 fieldPlayer->mSaveDataView->ResetForNextMission(0x101f);
                 ApplySaveData(gGameData, fieldPlayer->mSaveData);
-                ::operator delete(fieldPlayer->mSaveCommonData);
+                delete fieldPlayer->mSaveCommonData;
                 fieldPlayer->mSaveCommonData = NULL;
                 delete fieldPlayer->mSaveData;
                 fieldPlayer->mSaveData = NULL;
@@ -7323,19 +7323,19 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             fieldPlayer->mState = FIELD_PLAYER_STATE_RELOAD;
             break;
         case FIELD_PLAYER_STATE_RELOAD: {
-            GameData *commonData;
+            CommonData *commonData;
             SaveData *saveData;
             if (fieldPlayer->mStep > 0) {
                 fieldPlayer->mStep = fieldPlayer->mStep - 1;
                 break;
             }
-            commonData = (GameData *) ::operator new(0x260c);
+            commonData = new CommonData;
             saveData = new SaveData;
             BuildCommonData(gGameData, commonData);
             BuildSaveData(gGameData, saveData);
             SetCommonData(gGameData, commonData);
             ApplySaveData(gGameData, saveData);
-            ::operator delete(commonData);
+            delete commonData;
             delete saveData;
             fieldPlayer->mStep = 1;
             StartMainFadeToBlack(fieldPlayer->mModeField, 30);
@@ -7392,7 +7392,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 CloseMessageWindow(3);
                 fieldPlayer->mStep = 2;
             } else if (step == 2) {
-                fieldPlayer->mSaveCommonData = (GameData *) ::operator new(0x260c);
+                fieldPlayer->mSaveCommonData = new CommonData;
                 fieldPlayer->mSaveData = new SaveData;
                 ShowMessageWithArgs(3, 0x12e0003, 0, 0, 0, 0);
                 gFieldSaveFrames = 0;
@@ -7402,7 +7402,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 ResetPendingCount(gGameData);
                 BuildCommonData(gGameData, fieldPlayer->mSaveCommonData);
                 if (ReadSaveFile(gSaveFileMgr, fieldPlayer->mSaveData, sizeof(SaveData), 1) != 0) {
-                    ::operator delete(fieldPlayer->mSaveCommonData);
+                    delete fieldPlayer->mSaveCommonData;
                     fieldPlayer->mSaveCommonData = NULL;
                     delete fieldPlayer->mSaveData;
                     fieldPlayer->mSaveData = NULL;
@@ -7413,8 +7413,8 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 DC_FlushRange(fieldPlayer->mSaveData, sizeof(SaveData));
                 CopyProgressToSaveData(gGameData, fieldPlayer->mSaveData);
                 ApplySaveData(gGameData, fieldPlayer->mSaveData);
-                DC_FlushRange(fieldPlayer->mSaveCommonData, 0x260c);
-                if (WriteSaveFile(gSaveFileMgr, fieldPlayer->mSaveCommonData, 0x260c, 0, 0) != 0) {
+                DC_FlushRange(fieldPlayer->mSaveCommonData, sizeof(CommonData));
+                if (WriteSaveFile(gSaveFileMgr, fieldPlayer->mSaveCommonData, sizeof(CommonData), 0, 0) != 0) {
                     fieldPlayer->mStep = 0;
                     fieldPlayer->mState = FIELD_PLAYER_STATE_SAVE_ERROR;
                     break;
@@ -7430,7 +7430,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             } else if (step == 3) {
                 status = AdvanceSaveRequests(gSaveFileMgr);
                 if (status != 6) {
-                    ::operator delete(fieldPlayer->mSaveCommonData);
+                    delete fieldPlayer->mSaveCommonData;
                     fieldPlayer->mSaveCommonData = NULL;
                     delete fieldPlayer->mSaveData;
                     fieldPlayer->mSaveData = NULL;

@@ -123,15 +123,15 @@ void LoadDeliveryMissions() {
     }
 }
 
-void InitCommonData(GameData *game) {
-    MI_CpuFill8(game, 0, 0x260c);
-    game->mTextSpeed = 1;
-    game->mKeyLayout = 1;
-    game->mMessageWindowStyle = 1;
-    game->mUnk_0003 = 2;
-    game->mStampState = STAMP_STATE_NONE;
-    game->mDeliveryFlags = 0;
-    game->mRandomPlayerId = ComputeRandomFromMacAndTime();
+void InitCommonData(CommonData *commonData) {
+    MI_CpuFill8(commonData, 0, sizeof(CommonData));
+    commonData->mTextSpeed = 1;
+    commonData->mKeyLayout = 1;
+    commonData->mMessageWindowStyle = 1;
+    commonData->mUnk_0003 = 2;
+    commonData->mStampState = STAMP_STATE_NONE;
+    commonData->mDeliveryFlags = 0;
+    commonData->mRandomPlayerId = ComputeRandomFromMacAndTime();
 }
 
 void InitSaveData(SaveData *save) {
@@ -2931,12 +2931,12 @@ void BuildSaveData(GameData *game, SaveData *save) {
     SavePlayStats(gPlayStats, save);
 }
 
-void BuildCommonData(GameData *game, GameData *destination) {
-    MI_CpuCopy8(game, destination, 0x260c);
+void BuildCommonData(GameData *game, CommonData *destination) {
+    MI_CpuCopy8(game, destination, sizeof(CommonData));
     destination->mUnk_0004 = GetCommonDataWord();
 }
 
-void SetCommonData(GameData *game, GameData *source) {
+void SetCommonData(GameData *game, CommonData *source) {
     game->mTextSpeed = source->mTextSpeed;
     game->mKeyLayout = source->mKeyLayout;
     game->mMessageWindowStyle = source->mMessageWindowStyle;

@@ -6,7 +6,7 @@
 void SetBillboardData(Billboard *billboard, ObjDescEntry *data) {
     billboard->mData = data;
     billboard->mTexturePieces = billboard->mData->mTextures->mPieces;
-    billboard->mCells = billboard->mData->mCells->mPieces;
+    billboard->mCells = billboard->mData->mCells->mFrames;
     billboard->mDrawFlags |= BILLBOARD_FLAG_CHARS_DIRTY;
     billboard->mDrawFlags &= ~BILLBOARD_FLAG_ANIM_ADVANCED;
     if ((billboard->mDrawFlags & BILLBOARD_FLAG_STREAM_CHARS) == 0) {

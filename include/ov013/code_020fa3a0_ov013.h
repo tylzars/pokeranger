@@ -620,7 +620,7 @@ public:
     /* bd90 */ s32 mDayCount;
     /* bd94 */ u8 mEggKind;
     /* bd95 */ u8 pad_bd95[0x3];
-    /* bd98 */ GameData *mSaveCopy;
+    /* bd98 */ CommonData *mSaveCopy;
     /* bd9c */ s32 mSaveEntryIndex;
 // never set, so the save wait does not run
     /* bda0 */ u8 mSaveRunning;

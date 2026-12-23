@@ -455,7 +455,7 @@ struct FieldPlayer {
     /* 644 */ s32 mSaveKind;
     /* 648 */ u32 mNextMissionId;
     /* 64c */ s32 mSavedSoundSeqId;
-    /* 650 */ GameData *mSaveCommonData;
+    /* 650 */ CommonData *mSaveCommonData;
     union {
         /* 654 */ SaveData *mSaveData;
         /* 654 */ SaveDataView *mSaveDataView;
@@ -790,7 +790,7 @@ public:
     /* b9a6 */ u8 mFreezeFlags;
     /* b9a7 */ u8 mSaveStep;
     /* b9a8 */ HeapBlock **mPaletteBlock;
-    /* b9ac */ void *mSaveBuffer;
+    /* b9ac */ CommonData *mSaveBuffer;
     /* b9b0 */ SaveData *mSaveData;
     /* b9b4 */ s32 mLoadResult;
     /* b9b8 */ TouchLine mTouchLines[1];

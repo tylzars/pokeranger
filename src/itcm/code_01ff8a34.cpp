@@ -511,10 +511,10 @@ void QueueBillboardCellLoad(Billboard *billboard, u32 cell) {
     u32 irqMask;
     TexturePiece *texture;
 
-    parts = (ObjStreamPart *) billboard->mCells[cell].mData;
+    parts = billboard->mCells[cell].mParts;
     loadedSize = 0;
     texAddress = GetVramTextureOffset(&billboard->mTexture);
-    partCount = billboard->mCells[cell].mSize;
+    partCount = billboard->mCells[cell].mCount;
     irqMask = reg_OS_IE;
     OS_SetIrqMask(irqMask & ~1);
     QueueCall(gCallQueue, QUEUED_CALL_START_TEXTURE_UPLOAD);

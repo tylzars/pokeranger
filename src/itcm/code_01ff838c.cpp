@@ -50,8 +50,8 @@ void Billboard::Draw() {
     Vec3 position = mBillboardPos;
     texParamBit = (mDrawFlags & 0x20) ? TEX_PARAM_BIT_CLEAR : TEX_PARAM_BIT_SET;
     reg_G3_COLOR = mColor;
-    parts = (ObjStreamPart *) mCells[mAnim.mCellIndex].mData;
-    partCount = mCells[mAnim.mCellIndex].mSize;
+    parts = mCells[mAnim.mCellIndex].mParts;
+    partCount = mCells[mAnim.mCellIndex].mCount;
     // With the parts drawn in reverse, find where the last part's texture starts.
     if ((mDrawFlags & BILLBOARD_FLAG_REVERSE_PARTS) != 0) {
         reverseOffset = 0;

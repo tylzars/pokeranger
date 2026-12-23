@@ -151,7 +151,7 @@ FactoryBase *ModeCheckSystem::UpdateMode() {
     switch (mState) {
         // First the common data, then the game data.
         case CHECK_STATE_READ_DATA0:
-            mSaveResult = ReadSaveFile(gSaveFileMgr, mSaveData0, 0x260c, 0);
+            mSaveResult = ReadSaveFile(gSaveFileMgr, &mSaveCommonData, sizeof(CommonData), 0);
             switch (mSaveResult) {
                 case 0:
                 case 6:
@@ -165,9 +165,9 @@ FactoryBase *ModeCheckSystem::UpdateMode() {
                     break;
                 // Nothing to read: start with fresh data.
                 default:
-                    InitCommonData((GameData *) mSaveData0);
+                    InitCommonData(&mSaveCommonData);
                     InitSaveData(&mSaveData1);
-                    SetCommonData(gGameData, (GameData *) mSaveData0);
+                    SetCommonData(gGameData, &mSaveCommonData);
                     ApplySaveData(gGameData, &mSaveData1);
                     mState = CHECK_STATE_LEAVE;
                     break;
@@ -177,7 +177,7 @@ FactoryBase *ModeCheckSystem::UpdateMode() {
             mSaveResult = AdvanceSaveRequests(gSaveFileMgr);
             switch (mSaveResult) {
                 case 0:
-                    SetCommonData(gGameData, (GameData *) mSaveData0);
+                    SetCommonData(gGameData, &mSaveCommonData);
                     mState = CHECK_STATE_READ_DATA1;
                     break;
                 case 3:
@@ -224,9 +224,9 @@ FactoryBase *ModeCheckSystem::UpdateMode() {
                 }
             } else {
                 s32 result;
-                InitCommonData((GameData *) mSaveData0);
-                SetCommonData(gGameData, (GameData *) mSaveData0);
-                result = WriteSaveFile(gSaveFileMgr, mSaveData0, 0x260c, 0, 0);
+                InitCommonData(&mSaveCommonData);
+                SetCommonData(gGameData, &mSaveCommonData);
+                result = WriteSaveFile(gSaveFileMgr, &mSaveCommonData, sizeof(CommonData), 0, 0);
                 switch (result) {
                     case 3:
                     case 4:
