@@ -11,10 +11,14 @@ extern ObjPlttVramSubMgr *data_020f4740;
 
 class ObjPlttVramMgrBase;
 
+// blocks, entries and records of one palette VRAM manager
+#define PLTT_VRAM_ENTRY_COUNT 128
+#define PLTT_VRAM_SIZE 512
+#define EXT_PLTT_VRAM_SIZE 0x2000
 typedef struct PaletteVramEntry {
     /* 00 */ HeapBlock *mBlock;
     /* 04 */ u8 mIsExtended;
-// 256 is stored as 0
+    // 256 is stored as 0
     /* 05 */ u8 mColorCount;
     /* 06 */ u8 pad_06[0x2];
     /* 08 */ s32 mSize;
@@ -52,9 +56,9 @@ public:
     /* 000c */ BlockHeap mVramHeap;
     /* 001c */ BlockHeap mExtVramHeap;
     /* 002c */ BlockHeap mNodeHeap;
-    /* 003c */ HeapBlock mNodes[128];
-    /* 0a3c */ PaletteVramEntry mEntries[128];
-    /* 1a3c */ PaletteVramRef mRefs[128];
+    /* 003c */ HeapBlock mNodes[PLTT_VRAM_ENTRY_COUNT];
+    /* 0a3c */ PaletteVramEntry mEntries[PLTT_VRAM_ENTRY_COUNT];
+    /* 1a3c */ PaletteVramRef mRefs[PLTT_VRAM_ENTRY_COUNT];
 };
 
 PaletteVramRef *FreePaletteVramRef(PaletteVramRef *ref);

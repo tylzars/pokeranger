@@ -4,37 +4,53 @@
 #include "main/code_02064648.h"
 #include "main/code_0201f150.h"
 #include "main/code_020b7ac8.h"
+#define TRAVEL_FADE_IN_FRAME 90
+// the spark appears, with its sound
+#define TRAVEL_SPARK_FRAME 150
+// the spark leaves; the logo and the shine fade in 120 frames later
+#define TRAVEL_LOGO_FRAME 0x10e
+// the player crosses the screen
+#define TRAVEL_PLAYER_FRAME 0x3a2
+// the spark comes back
+#define TRAVEL_SPARK_RETURN_FRAME 0x492
+#define TRAVEL_FADE_OUT_FRAME 0x582
+#define TRAVEL_END_FRAME 0x5be
+#define TRAVEL_FADE_FRAMES 60
 
-void func_ov011_020fabc4();
+void ModeTravelVBlank();
 
-struct UnkStruct_020fb6e0 {
-    UnkStruct_020fb6e0();
-    ~UnkStruct_020fb6e0();
+// Next free texture and palette VRAM offsets of the billboards
+struct TravelTitleVramOffsets {
+    TravelTitleVramOffsets();
+    ~TravelTitleVramOffsets();
 
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
+    /* 00 */ s32 mNextTexOffset;
+    /* 04 */ s32 mNextPlttOffset;
 };
 
-class UnkStruct_020fada8 {
+// A textured quad whose texels, and palette if it has one, are in VRAM
+class TravelTitleBillboard {
 public:
-    void func_ov011_020fada8(u32 a, u32 b, u32 c);
-    void func_ov011_020facc4(s32 a, s32 b, s32 c);
+    void SetTexture(u32 a, u32 b, u32 c);
+    void Draw(s32 a, s32 b, s32 c);
 
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u32 mUnk_0c;
-    /* 10 */ u32 mUnk_10;
+    /* 00 */ s32 mFormat;
+    /* 04 */ s32 mWidth;
+    /* 08 */ s32 mHeight;
+    /* 0c */ u32 mTexOffset;
+    /* 10 */ u32 mPlttOffset;
 };
 
-class UnkStruct_020fae20 : public UnkStruct_020fada8 {
+// Billboard loaded from texel and palette files
+class TravelTitleLoadedBillboard : public TravelTitleBillboard {
 public:
-    UnkStruct_020fae20(s32 a, const char *b, s32 c, s32 d, const char *e, s32 f);
+    TravelTitleLoadedBillboard(s32 a, const char *b, s32 c, s32 d, const char *e, s32 f);
 };
 
-class UnkStruct_020faf74 : public UnkStruct_020fada8 {
+// Billboard made from texels and a palette already in memory
+class TravelTitleUploadedBillboard : public TravelTitleBillboard {
 public:
-    UnkStruct_020faf74(s32 a, const u8 *b, s32 c, s32 d, const u16 *e, s32 f);
+    TravelTitleUploadedBillboard(s32 a, const u8 *b, s32 c, s32 d, const u16 *e, s32 f);
 };
 
 class ModeTravelInit : public Mode {
@@ -42,6 +58,8 @@ public:
     ModeTravelInit();
 };
 
+// Mode that shows the title picture, a spark, the logo and the player crossing the screen, then goes on to the next
+// mode
 class ModeTravel : public ModeTravelInit {
 public:
     ModeTravel();
@@ -49,17 +67,17 @@ public:
     virtual FactoryBase *func_v118();
     virtual void func_v119();
 
-    /* 034 */ UnkStruct_020fb6e0 mUnk_034;
-    /* 03c */ UnkStruct_020fae20 mUnk_03c;
-    /* 050 */ UnkStruct_020fae20 mUnk_050;
-    /* 064 */ UnkStruct_020fae20 mUnk_064;
-    /* 078 */ UnkStruct_020fae20 mUnk_078;
-    /* 08c */ UnkStruct_020faf74 mUnk_08c;
-    /* 0a0 */ UnkStruct_020fae20 mUnk_0a0;
+    /* 034 */ TravelTitleVramOffsets mVramOffsets;
+    /* 03c */ TravelTitleLoadedBillboard mRangerLogo;
+    /* 050 */ TravelTitleLoadedBillboard mRangerLogoBack;
+    /* 064 */ TravelTitleLoadedBillboard mTitleMainBack;
+    /* 078 */ TravelTitleLoadedBillboard mTitleMainStar;
+    /* 08c */ TravelTitleUploadedBillboard mShine;
+    /* 0a0 */ TravelTitleLoadedBillboard mPokemonA;
     /* 0b4 */ DataFileCache mUnk_0b4;
-    /* 0bc */ ObjBase mUnk_0bc;
-    /* 10c */ ObjBase mUnk_10c;
-    /* 15c */ u32 mUnk_15c;
-    /* 160 */ HSN::FgmHandle mUnk_160;
-    /* 170 */ u8 mUnk_170;
+    /* 0bc */ ObjBase mPlayerObj;
+    /* 10c */ ObjBase mSparkObj;
+    /* 15c */ u32 mElapsedFrames;
+    /* 160 */ HSN::FgmHandle mFgmHandle;
+    /* 170 */ u8 mStreamSoundOwner;
 };

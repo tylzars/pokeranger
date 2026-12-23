@@ -34,8 +34,8 @@
 #include "main/code_02001afc.h"
 #include "highest_bit.h"
 
-static const u16 data_ov011_020fb060[2] = {0x7fff, 0x7fff};
-static const u8 data_ov011_020fb0a4[128] = {
+static const u16 gTravelShinePalette[2] = {0x7fff, 0x7fff};
+static const u8 gTravelShineTexels[128] = {
     0x00, 0x08, 0x10, 0x20, 0x30, 0x40, 0x58, 0x68, 0x81, 0x91, 0xa1, 0xb9, 0xc9, 0xd9, 0xe9, 0xf1, 0x00, 0x08, 0x10,
     0x20, 0x30, 0x40, 0x58, 0x68, 0x78, 0x91, 0xa1, 0xb9, 0xc9, 0xd9, 0xe9, 0xf1, 0x00, 0x08, 0x10, 0x20, 0x30, 0x40,
     0x58, 0x68, 0x78, 0x91, 0xa1, 0xb9, 0xc9, 0xd9, 0xe9, 0xf1, 0x00, 0x08, 0x10, 0x20, 0x30, 0x40, 0x58, 0x68, 0x81,
@@ -44,121 +44,125 @@ static const u8 data_ov011_020fb0a4[128] = {
     0xf1, 0x00, 0x08, 0x10, 0x20, 0x30, 0x40, 0x58, 0x68, 0x81, 0x91, 0xa1, 0xb9, 0xc9, 0xd9, 0xe9, 0xf1, 0x00, 0x08,
     0x10, 0x20, 0x30, 0x40, 0x58, 0x68, 0x81, 0x91, 0xa1, 0xb9, 0xc9, 0xd9, 0xe9, 0xf1,
 };
-static UnkStruct_020fb6e0 *data_ov011_020fb6e0;
+static TravelTitleVramOffsets *gTravelTitleVramOffsets;
 
-inline UnkStruct_020fb6e0::UnkStruct_020fb6e0() {
-    mUnk_00 = 0;
-    mUnk_04 = 0;
-    data_ov011_020fb6e0 = this;
+inline TravelTitleVramOffsets::TravelTitleVramOffsets() {
+    mNextTexOffset = 0;
+    mNextPlttOffset = 0;
+    gTravelTitleVramOffsets = this;
 }
 
-inline UnkStruct_020fb6e0::~UnkStruct_020fb6e0() {
-    data_ov011_020fb6e0 = 0;
+inline TravelTitleVramOffsets::~TravelTitleVramOffsets() {
+    gTravelTitleVramOffsets = NULL;
 }
 
-static inline s32 func_ov011_020fae20_inline(CompressibleFile *f) {
-    return (f->mStat & 0x10) != 0 ? 1 : 0;
+static inline BOOL IsTravelBillboardFileOpen(CompressibleFile *file) {
+    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 
-UnkStruct_020faf74::UnkStruct_020faf74(s32 a, const u8 *b, s32 c, s32 d, const u16 *e, s32 f) {
-    u32 n;
-    mUnk_00 = a;
-    mUnk_04 = c;
-    mUnk_08 = d;
-    mUnk_0c = data_ov011_020fb6e0->mUnk_00;
-    mUnk_10 = e != 0 ? data_ov011_020fb6e0->mUnk_04 : -1;
+TravelTitleUploadedBillboard::TravelTitleUploadedBillboard(s32 format, const u8 *texels, s32 width, s32 height,
+                                                           const u16 *palette, s32 paletteSize) {
+    u32 texSize;
+    mFormat = format;
+    mWidth = width;
+    mHeight = height;
+    mTexOffset = gTravelTitleVramOffsets->mNextTexOffset;
+    mPlttOffset = palette != NULL ? gTravelTitleVramOffsets->mNextPlttOffset : -1;
     VBlankIntrWait();
-    u32 t[8] = {0, 4, 1, 2, 4, 0, 4, 8};
-    n = (t[a] * (d * (2 << GetHighestBit(c - 1)))) >> 2;
+    u32 halfBits[8] = {0, 4, 1, 2, 4, 0, 4, 8};
+    texSize = (halfBits[format] * (height * (2 << GetHighestBit(width - 1)))) >> 2;
     GX_BeginLoadTex();
-    GX_LoadTex(b, data_ov011_020fb6e0->mUnk_00, n);
+    GX_LoadTex(texels, gTravelTitleVramOffsets->mNextTexOffset, texSize);
     GX_EndLoadTex();
-    if (e != 0) {
+    if (palette != NULL) {
         GX_BeginLoadTexPltt();
-        LoadTexPltt(e, data_ov011_020fb6e0->mUnk_04, f);
+        LoadTexPltt(palette, gTravelTitleVramOffsets->mNextPlttOffset, paletteSize);
         EndLoadTexPltt();
-        data_ov011_020fb6e0->mUnk_04 += f;
+        gTravelTitleVramOffsets->mNextPlttOffset += paletteSize;
     }
-    data_ov011_020fb6e0->mUnk_00 += n;
+    gTravelTitleVramOffsets->mNextTexOffset += texSize;
 }
 
-UnkStruct_020fae20::UnkStruct_020fae20(s32 a, const char *b, s32 c, s32 d, const char *e, s32 f) {
-    u32 n;
-    CompressibleFile g;
-    void *p;
-    mUnk_00 = a;
-    mUnk_04 = c;
-    mUnk_08 = d;
-    mUnk_0c = data_ov011_020fb6e0->mUnk_00;
-    mUnk_10 = e != 0 ? data_ov011_020fb6e0->mUnk_04 : -1;
+TravelTitleLoadedBillboard::TravelTitleLoadedBillboard(s32 format, const char *texPath, s32 width, s32 height,
+                                                       const char *plttPath, s32 plttSize) {
+    u32 texSize;
+    CompressibleFile texFile;
+    void *buffer;
+    mFormat = format;
+    mWidth = width;
+    mHeight = height;
+    mTexOffset = gTravelTitleVramOffsets->mNextTexOffset;
+    mPlttOffset = plttPath != NULL ? gTravelTitleVramOffsets->mNextPlttOffset : -1;
     VBlankIntrWait();
-    u32 t[8] = {0, 4, 1, 2, 4, 0, 4, 8};
-    n = (t[a] * (d * (2 << GetHighestBit(c - 1)))) >> 2;
-    InitAndOpenFile(&g, b);
-    p = AllocBlock(((GetFileDataSize(&g) >> 2) + 1) << 2);
-    ReadFileData(&g, p, 0);
-    DC_FlushRange(p, GetFileDataSize(&g));
+    u32 halfBits[8] = {0, 4, 1, 2, 4, 0, 4, 8};
+    texSize = (halfBits[format] * (height * (2 << GetHighestBit(width - 1)))) >> 2;
+    InitAndOpenFile(&texFile, texPath);
+    buffer = AllocBlock(((GetFileDataSize(&texFile) >> 2) + 1) << 2);
+    ReadFileData(&texFile, buffer, 0);
+    DC_FlushRange(buffer, GetFileDataSize(&texFile));
     GX_BeginLoadTex();
-    GX_LoadTex(p, data_ov011_020fb6e0->mUnk_00, n);
+    GX_LoadTex(buffer, gTravelTitleVramOffsets->mNextTexOffset, texSize);
     GX_EndLoadTex();
-    ::operator delete(p);
-    if (e != 0) {
-        CompressibleFile h;
-        InitAndOpenFile(&h, e);
-        p = AllocBlock(((GetFileDataSize(&h) >> 2) + 1) << 2);
-        ReadFileData(&h, p, 0);
-        DC_FlushRange(p, GetFileDataSize(&h));
+    ::operator delete(buffer);
+    if (plttPath != NULL) {
+        CompressibleFile plttFile;
+        InitAndOpenFile(&plttFile, plttPath);
+        buffer = AllocBlock(((GetFileDataSize(&plttFile) >> 2) + 1) << 2);
+        ReadFileData(&plttFile, buffer, 0);
+        DC_FlushRange(buffer, GetFileDataSize(&plttFile));
         GX_BeginLoadTexPltt();
-        LoadTexPltt(p, data_ov011_020fb6e0->mUnk_04, f);
+        LoadTexPltt(buffer, gTravelTitleVramOffsets->mNextPlttOffset, plttSize);
         EndLoadTexPltt();
-        data_ov011_020fb6e0->mUnk_04 += f;
-        ::operator delete(p);
-        if (func_ov011_020fae20_inline(&h) != 0) {
-            FS_CloseFile(&h);
+        gTravelTitleVramOffsets->mNextPlttOffset += plttSize;
+        ::operator delete(buffer);
+        if (IsTravelBillboardFileOpen(&plttFile) != 0) {
+            FS_CloseFile(&plttFile);
         }
     }
-    data_ov011_020fb6e0->mUnk_00 += n;
-    if (func_ov011_020fae20_inline(&g) != 0) {
-        FS_CloseFile(&g);
+    gTravelTitleVramOffsets->mNextTexOffset += texSize;
+    if (IsTravelBillboardFileOpen(&texFile) != 0) {
+        FS_CloseFile(&texFile);
     }
 }
 
-enum Unk020fada8A {};
+enum TravelTitleTexFormat {};
 
-static inline void func_ov011_020fada8_inline(Unk020fada8A f, u32 w, u32 q, u32 h, u32 a, u32 b, u32 c) {
-    reg_G3_TEXIMAGE_PARAM =
-        (w >> 3) | (f << 26) | 0x40000000 | (q << 20) | (h << 23) | (b << 16) | (c << 18) | (a << 29);
+static inline void SetTravelTitleTexParam(TravelTitleTexFormat format, u32 texOffset, u32 sizeS, u32 sizeT, u32 field29,
+                                          u32 lowWrapBits, u32 highWrapBits) {
+    reg_G3_TEXIMAGE_PARAM = (texOffset >> 3) | (format << 26) | 0x40000000 | (sizeS << 20) | (sizeT << 23) |
+                            (lowWrapBits << 16) | (highWrapBits << 18) | (field29 << 29);
 }
 
-void UnkStruct_020fada8::func_ov011_020fada8(u32 a, u32 b, u32 c) {
-    u32 h, q;
-    u32 w = mUnk_0c;
-    h = GetHighestBit(mUnk_08 - 1) - 2;
-    q = GetHighestBit(mUnk_04 - 1) - 2;
-    func_ov011_020fada8_inline((Unk020fada8A) mUnk_00, w, q, h, a, b, c);
-    if (mUnk_10 != -1) {
-        u32 s = 0;
-        if (mUnk_00 == 2) {
-            s = 1;
+// Binds the texture and palette for the next polygons
+void TravelTitleBillboard::SetTexture(u32 field29, u32 lowWrapBits, u32 highWrapBits) {
+    u32 sizeT, sizeS;
+    u32 texOffset = mTexOffset;
+    sizeT = GetHighestBit(mHeight - 1) - 2;
+    sizeS = GetHighestBit(mWidth - 1) - 2;
+    SetTravelTitleTexParam((TravelTitleTexFormat) mFormat, texOffset, sizeS, sizeT, field29, lowWrapBits, highWrapBits);
+    if (mPlttOffset != -1) {
+        u32 shiftReduction = 0;
+        if (mFormat == 2) {
+            shiftReduction = 1;
         }
-        reg_G3_TEXPLTT_BASE = mUnk_10 >> (4 - s);
+        reg_G3_TEXPLTT_BASE = mPlttOffset >> (4 - shiftReduction);
     }
 }
 
-void UnkStruct_020fada8::func_ov011_020facc4(s32 a, s32 b, s32 c) {
-    s32 t1 = (a - 0x80000) / 128;
-    s32 t2 = -(b - 0x60000) / 96;
-    s32 r4 = (u32) (mUnk_04 << 12) >> 8;
-    s32 r2 = (u32) (mUnk_08 << 12) / 192;
+void TravelTitleBillboard::Draw(s32 x, s32 y, s32 z) {
+    s32 centerX = (x - 0x80000) / 128;
+    s32 centerY = -(y - 0x60000) / 96;
+    s32 halfWidth = (u32) (mWidth << 12) >> 8;
+    s32 halfHeight = (u32) (mHeight << 12) / 192;
     reg_G3_TEXCOORD = 0;
-    reg_G3_VTX_16 = (u16) (s16) (t1 - r4) | ((u16) (s16) (t2 + r2) << 16);
-    reg_G3_VTX_16 = (u16) (s16) c;
-    reg_G3_TEXCOORD = (u16) (s16) (mUnk_04 << 4);
-    reg_G3_VTX_XY = (u16) (s16) (t1 + r4) | ((u16) (s16) (t2 + r2) << 16);
-    reg_G3_TEXCOORD = (u16) (s16) (mUnk_04 << 4) | ((u16) (s16) (mUnk_08 << 4) << 16);
-    reg_G3_VTX_XY = (u16) (s16) (t1 + r4) | ((u16) (s16) (t2 - r2) << 16);
-    reg_G3_TEXCOORD = (u16) (s16) (mUnk_08 << 4) << 16;
-    reg_G3_VTX_XY = (u16) (s16) (t1 - r4) | ((u16) (s16) (t2 - r2) << 16);
+    reg_G3_VTX_16 = (u16) (s16) (centerX - halfWidth) | ((u16) (s16) (centerY + halfHeight) << 16);
+    reg_G3_VTX_16 = (u16) (s16) z;
+    reg_G3_TEXCOORD = (u16) (s16) (mWidth << 4);
+    reg_G3_VTX_XY = (u16) (s16) (centerX + halfWidth) | ((u16) (s16) (centerY + halfHeight) << 16);
+    reg_G3_TEXCOORD = (u16) (s16) (mWidth << 4) | ((u16) (s16) (mHeight << 4) << 16);
+    reg_G3_VTX_XY = (u16) (s16) (centerX + halfWidth) | ((u16) (s16) (centerY - halfHeight) << 16);
+    reg_G3_TEXCOORD = (u16) (s16) (mHeight << 4) << 16;
+    reg_G3_VTX_XY = (u16) (s16) (centerX - halfWidth) | ((u16) (s16) (centerY - halfHeight) << 16);
 }
 
 ModeTravelInit::ModeTravelInit() {
@@ -173,36 +177,37 @@ ModeTravelInit::ModeTravelInit() {
     reg_GX_POWCNT = reg_GX_POWCNT & 0xffff7fff;
     func_0201f0f4(*this, 0x60);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | 0x10;
-    SetIntrHandler(1, func_ov011_020fabc4);
+    SetIntrHandler(1, ModeTravelVBlank);
     data_020f18c8->mUnk_08.func_0201e754();
     data_020f18c8->mUnk_08.func_0201e590(3);
     data_020f18c8->mUnk_08.func_0201e590(2);
     data_020f18c8->mUnk_08.func_0201e584(6);
 }
 
-void func_ov011_020fabc4() {
+void ModeTravelVBlank() {
     ((u32 *) data_027c0000 + 0xc00)[0x3fe] |= 1;
 }
 
 ModeTravel::ModeTravel()
-    : mUnk_03c(1, "/title/ranger_logo_final_t.dat", 196, 0x66, "/title/ranger_logo_final_p.dat", 0x200),
-      mUnk_050(1, "/title/ranger_logo_final_back_t.dat", 181, 0x73, "/title/ranger_logo_final_back_p.dat", 0x200),
-      mUnk_064(1, "/title/title_main_back_t.dat", 130, 0x5a, "/title/title_main_back_p.dat", 0x40),
-      mUnk_078(6, "/title/title_main_star_t.dat", 253, 0x32, "/title/title_main_star_p.dat", 0x40),
-      mUnk_08c(6, data_ov011_020fb0a4, 16, 8, data_ov011_020fb060, 16),
-      mUnk_0a0(4, "/title/pokemonA_t.dat", 256, 0xc0, "/title/pokemonA_p.dat", 0x200), mUnk_0bc(0, 0), mUnk_10c(0, 0),
-      mUnk_15c(0) {
+    : mRangerLogo(1, "/title/ranger_logo_final_t.dat", 196, 0x66, "/title/ranger_logo_final_p.dat", 0x200),
+      mRangerLogoBack(1, "/title/ranger_logo_final_back_t.dat", 181, 0x73, "/title/ranger_logo_final_back_p.dat",
+                      0x200),
+      mTitleMainBack(1, "/title/title_main_back_t.dat", 130, 0x5a, "/title/title_main_back_p.dat", 0x40),
+      mTitleMainStar(6, "/title/title_main_star_t.dat", 253, 0x32, "/title/title_main_star_p.dat", 0x40),
+      mShine(6, gTravelShineTexels, 16, 8, gTravelShinePalette, 16),
+      mPokemonA(4, "/title/pokemonA_t.dat", 256, 0xc0, "/title/pokemonA_p.dat", 0x200), mPlayerObj(0, 0),
+      mSparkObj(0, 0), mElapsedFrames(0) {
     ResetVramHeap((BlockHeap *) ((u8 *) gObjMainMgr + 0x418), 0x8000);
     if (gGameData->mPlayerRecords[gGameData->mUnk_56e6[0]].mPlayerKind == 0) {
-        mUnk_0bc.LoadDataFile("/travel/hero.dat");
+        mPlayerObj.LoadDataFile("/travel/hero.dat");
     } else {
-        mUnk_0bc.LoadDataFile("/travel/heroine.dat");
+        mPlayerObj.LoadDataFile("/travel/heroine.dat");
     }
-    SetObjDesc(&mUnk_0bc, (s32) mUnk_0bc.FindDesc("standObjDesc"), 8, 1);
-    SetObjParked(&mUnk_0bc, 1);
-    mUnk_10c.LoadDataFile("/travel/spark.dat");
-    SetObjDesc(&mUnk_10c, (s32) mUnk_10c.FindDesc("standObjDesc"), 2, 1);
-    SetObjParked(&mUnk_10c, 1);
+    SetObjDesc(&mPlayerObj, (s32) mPlayerObj.FindDesc("standObjDesc"), 8, TRUE);
+    SetObjParked(&mPlayerObj, TRUE);
+    mSparkObj.LoadDataFile("/travel/spark.dat");
+    SetObjDesc(&mSparkObj, (s32) mSparkObj.FindDesc("standObjDesc"), 2, TRUE);
+    SetObjParked(&mSparkObj, TRUE);
     reg_G3_SWAP_BUFFERS = 2;
     G3X_SetClearColor(0, 31, 0x7fff, 63, 0);
     reg_G3_VIEWPORT = 0xbfff0000;
@@ -212,142 +217,142 @@ ModeTravel::~ModeTravel() {
     DisableBankForTex();
     DisableBankForTexPltt();
     DisableBankForOBJ();
-    SetIntrHandler(1, 0);
+    SetIntrHandler(1, NULL);
     StopSoundSeq(data_020f500c, 0x50);
-    SetIntrHandler(1, 0);
+    SetIntrHandler(1, NULL);
 }
 
 FactoryBase *ModeTravel::func_v118() {
-    if (mUnk_15c == 90) {
-        FadeInMainScreen(this, 60);
-    } else if (mUnk_15c == 0x582) {
-        StartMainScreenFadeToWhite(this, 60);
+    if (mElapsedFrames == TRAVEL_FADE_IN_FRAME) {
+        FadeInMainScreen(this, TRAVEL_FADE_FRAMES);
+    } else if (mElapsedFrames == TRAVEL_FADE_OUT_FRAME) {
+        StartMainScreenFadeToWhite(this, TRAVEL_FADE_FRAMES);
     }
-    if (mUnk_15c == 150) {
+    if (mElapsedFrames == TRAVEL_SPARK_FRAME) {
         data_020f18c8->mUnk_08.func_0201e54c(41);
-        mUnk_160.func_v2(108);
+        mFgmHandle.func_v2(108);
     }
-    if (mUnk_15c > 0x3a2 && mUnk_15c < 0x492) {
-        if (mUnk_15c % 49 == 20) {
-            mUnk_160.func_v2(78);
+    if (mElapsedFrames > TRAVEL_PLAYER_FRAME && mElapsedFrames < TRAVEL_SPARK_RETURN_FRAME) {
+        if (mElapsedFrames % 49 == 20) {
+            mFgmHandle.func_v2(78);
         }
     }
-    if (mUnk_15c == 0x492) {
-        mUnk_160.func_v2(79);
+    if (mElapsedFrames == TRAVEL_SPARK_RETURN_FRAME) {
+        mFgmHandle.func_v2(79);
     }
-    mUnk_15c++;
-    if (mUnk_15c >= 0x5be) {
+    mElapsedFrames++;
+    if (mElapsedFrames >= TRAVEL_END_FRAME) {
         func_020180f0(gGameData);
         return data_020f18f8;
     }
-    return 0;
+    return NULL;
 }
 
 void ModeTravel::func_v119() {
-    u32 c;
-    s32 q;
-    s32 s;
-    s32 r4;
-    s32 r6;
-    s32 r7;
-    if (mUnk_15c != 0) {
+    u32 frame;
+    s32 playerX;
+    s32 shineX;
+    s32 sparkX;
+    s32 sparkCoord;
+    s32 remaining;
+    if (mElapsedFrames != 0) {
         G3X_InitMtxStack();
         reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcfff) | 8;
         reg_G3_COLOR = 0x7fff;
-        mUnk_0a0.func_ov011_020fada8(0, 3, 3);
+        mPokemonA.SetTexture(0, 3, 3);
         reg_G3_POLYGON_ATTR = 0x1f00d0;
         reg_G3_BEGIN_VTXS = 1;
-        mUnk_0a0.func_ov011_020facc4(0x80000, 0x60000, 0);
+        mPokemonA.Draw(0x80000, 0x60000, 0);
         reg_G3_END_VTXS = 0;
-        c = mUnk_15c;
-        if (c > 0x3a2 && c < 0x492) {
-            SetObjParked(&mUnk_0bc, 0);
-            q = (s32) ((240 - (c - 0x3a2)) << 9) / 240;
-            SetObjPosition(&mUnk_0bc, q - 128,
-                           gSinCosTable[((((s32) (mUnk_15c * 100) & 0xffff) >> 4) * 2)] / 0x400 + 100);
+        frame = mElapsedFrames;
+        if (frame > TRAVEL_PLAYER_FRAME && frame < TRAVEL_SPARK_RETURN_FRAME) {
+            SetObjParked(&mPlayerObj, FALSE);
+            playerX = (s32) ((240 - (frame - TRAVEL_PLAYER_FRAME)) << 9) / 240;
+            SetObjPosition(&mPlayerObj, playerX - 128,
+                           gSinCosTable[((((s32) (mElapsedFrames * 100) & 0xffff) >> 4) * 2)] / 0x400 + 100);
         } else {
-            SetObjParked(&mUnk_0bc, 1);
+            SetObjParked(&mPlayerObj, TRUE);
         }
-        c = mUnk_15c;
-        if (c > 150 && c < 0x10e) {
-            if (c > 210) {
-                s32 u;
-                if (c == 211) {
-                    RewindObjAnim(&mUnk_10c);
+        frame = mElapsedFrames;
+        if (frame > TRAVEL_SPARK_FRAME && frame < TRAVEL_LOGO_FRAME) {
+            if (frame > 210) {
+                s32 progress;
+                if (frame == 211) {
+                    RewindObjAnim(&mSparkObj);
                 }
-                u = ((mUnk_15c - 210) << 12) / 60;
-                SetObjParked(&mUnk_10c, 0);
-                r6 = (u << 7) / 0x1000;
-                SetObjPosition(&mUnk_10c, r6 + 200, 120 - MUL_FIXED12_ROUNDED(u, u) / 100);
-            } else if (c > 174) {
-                SetObjParked(&mUnk_10c, 1);
-            } else if (c == 151) {
-                RewindObjAnim(&mUnk_10c);
+                progress = ((mElapsedFrames - 210) << 12) / 60;
+                SetObjParked(&mSparkObj, FALSE);
+                sparkCoord = (progress << 7) / 0x1000;
+                SetObjPosition(&mSparkObj, sparkCoord + 200, 120 - MUL_FIXED12_ROUNDED(progress, progress) / 100);
+            } else if (frame > 174) {
+                SetObjParked(&mSparkObj, TRUE);
+            } else if (frame == 151) {
+                RewindObjAnim(&mSparkObj);
             } else {
-                SetObjPosition(&mUnk_10c, 200, 120);
-                SetObjParked(&mUnk_10c, 0);
+                SetObjPosition(&mSparkObj, 200, 120);
+                SetObjParked(&mSparkObj, FALSE);
             }
-        } else if (c > 0x492 && c < 0x582) {
+        } else if (frame > TRAVEL_SPARK_RETURN_FRAME && frame < TRAVEL_FADE_OUT_FRAME) {
             s32 i;
             s32 j;
-            r7 = 0x1000 - (s32) ((c - 0x492) << 12) / 240;
-            SetObjParked(&mUnk_10c, 0);
-            r4 = 54;
-            r6 = 144;
-            i = (r7 >> 4) * 2;
-            r4 += gSinCosTable[i + 1] * 256 / 0x1000 - 256;
-            r6 += -gSinCosTable[i] * 256 / 0x1000;
-            j = (((r7 * 36) & 0xffff) >> 4) * 2;
-            r4 += MUL_FIXED12_ROUNDED_S64(-gSinCosTable[j], (r7 * 10 / 0x200));
-            r6 += MUL_FIXED12_ROUNDED_S64(gSinCosTable[j + 1], (r7 * 10 / 0x200));
-            SetObjPosition(&mUnk_10c, r4, r6);
+            remaining = 0x1000 - (s32) ((frame - TRAVEL_SPARK_RETURN_FRAME) << 12) / 240;
+            SetObjParked(&mSparkObj, FALSE);
+            sparkX = 54;
+            sparkCoord = 144;
+            i = (remaining >> 4) * 2;
+            sparkX += gSinCosTable[i + 1] * 256 / 0x1000 - 256;
+            sparkCoord += -gSinCosTable[i] * 256 / 0x1000;
+            j = (((remaining * 36) & 0xffff) >> 4) * 2;
+            sparkX += MUL_FIXED12_ROUNDED_S64(-gSinCosTable[j], (remaining * 10 / 0x200));
+            sparkCoord += MUL_FIXED12_ROUNDED_S64(gSinCosTable[j + 1], (remaining * 10 / 0x200));
+            SetObjPosition(&mSparkObj, sparkX, sparkCoord);
         } else {
-            SetObjParked(&mUnk_10c, 1);
+            SetObjParked(&mSparkObj, TRUE);
         }
-        c = mUnk_15c;
-        if (c > 0x10e && c < 0x3a2) {
-            s32 d = c - 0x10e;
-            s32 v;
-            if (d == 60) {
-                PlaySharedStream(&mUnk_170, 0xe3, 1);
+        frame = mElapsedFrames;
+        if (frame > TRAVEL_LOGO_FRAME && frame < TRAVEL_PLAYER_FRAME) {
+            s32 logoFrames = frame - TRAVEL_LOGO_FRAME;
+            s32 alpha;
+            if (logoFrames == 60) {
+                PlaySharedStream(&mStreamSoundOwner, 0xe3, TRUE);
             }
-            if (d <= 120) {
-                v = 0;
-            } else if (d > 120 && d < 240) {
-                v = (d - 120) * 30 / 120;
-            } else if (d > 0x21c) {
-                v = (0x294 - d) * 30 / 120;
+            if (logoFrames <= 120) {
+                alpha = 0;
+            } else if (logoFrames > 120 && logoFrames < 240) {
+                alpha = (logoFrames - 120) * 30 / 120;
+            } else if (logoFrames > 0x21c) {
+                alpha = (0x294 - logoFrames) * 30 / 120;
             } else {
-                v = 30;
+                alpha = 30;
             }
-            if (v != 0) {
-                u32 a = v << 16;
-                u32 b = a | 0x210000c0;
-                reg_G3_POLYGON_ATTR = b;
-                mUnk_03c.func_ov011_020fada8(1, 3, 3);
+            if (alpha != 0) {
+                u32 alphaBits = alpha << 16;
+                u32 polygonAttr = alphaBits | 0x210000c0;
+                reg_G3_POLYGON_ATTR = polygonAttr;
+                mRangerLogo.SetTexture(1, 3, 3);
                 reg_G3_BEGIN_VTXS = 1;
-                mUnk_03c.func_ov011_020facc4(0x92000, 0x44000, -10);
+                mRangerLogo.Draw(0x92000, 0x44000, -10);
                 reg_G3_END_VTXS = 0;
-                reg_G3_POLYGON_ATTR = b;
-                mUnk_050.func_ov011_020fada8(1, 3, 3);
+                reg_G3_POLYGON_ATTR = polygonAttr;
+                mRangerLogoBack.SetTexture(1, 3, 3);
                 reg_G3_BEGIN_VTXS = 1;
-                mUnk_050.func_ov011_020facc4(0x89000, 0x42000, -9);
+                mRangerLogoBack.Draw(0x89000, 0x42000, -9);
                 reg_G3_END_VTXS = 0;
-                mUnk_08c.func_ov011_020fada8(0, 1, 1);
-                reg_G3_POLYGON_ATTR = a | 0x40c0;
-                if (((d - 80) / 40) % 16 == 0) {
+                mShine.SetTexture(0, 1, 1);
+                reg_G3_POLYGON_ATTR = alphaBits | 0x40c0;
+                if (((logoFrames - 80) / 40) % 16 == 0) {
                     reg_G3_BEGIN_VTXS = 1;
-                    d -= 80;
-                    s = ((d % 40) * 9000) / 40 - 4500;
+                    logoFrames -= 80;
+                    shineX = ((logoFrames % 40) * 9000) / 40 - 4500;
                     reg_G3_TEXCOORD = 0;
-                    reg_G3_VTX_16 = (u16) (s16) (s - 0x52c);
+                    reg_G3_VTX_16 = (u16) (s16) (shineX - 0x52c);
                     reg_G3_VTX_16 = 0xfff6;
                     reg_G3_TEXCOORD = 0x200;
-                    reg_G3_VTX_XY = (u16) (s16) (s + 0x2d4);
+                    reg_G3_VTX_XY = (u16) (s16) (shineX + 0x2d4);
                     reg_G3_TEXCOORD = 0x00800200;
-                    reg_G3_VTX_XY = (u16) (s16) (s + 0x52c) | 0x3e800000;
+                    reg_G3_VTX_XY = (u16) (s16) (shineX + 0x52c) | 0x3e800000;
                     reg_G3_TEXCOORD = 0x800000;
-                    reg_G3_VTX_XY = (u16) (s16) (s - 0x2d4) | 0x3e800000;
+                    reg_G3_VTX_XY = (u16) (s16) (shineX - 0x2d4) | 0x3e800000;
                     reg_G3_END_VTXS = 0;
                 }
             }

@@ -5,6 +5,8 @@
 #include "code_020bf474.h"
 #include "main/code_02001184.h"
 #include "code_020bd17c.h"
+#define SOUND_PAN_MIN -128
+#define SOUND_PAN_MAX 127
 #include "code_020bf404.h"
 
 #pragma thumb on
@@ -51,7 +53,7 @@ void SetSoundHandlePitch(Unk020f500c *sound, NNSSndSeqPlayer **handle, s32 pitch
 
 void SetSoundHandlePan(Unk020f500c *sound, NNSSndSeqPlayer **handle, s32 pan, ...) {
     SetCurrentSoundArchive(&sound->mUnk_00);
-    if (pan >= -128 && pan <= 127) {
+    if (pan >= SOUND_PAN_MIN && pan <= SOUND_PAN_MAX) {
         PlayerSetTrackPan(handle, 0xffff, pan);
     }
 }

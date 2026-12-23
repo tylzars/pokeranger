@@ -12,7 +12,7 @@ void SetMainObjDesc(Obj *obj, s32 desc, u32 paletteCount, s32 upload) {
     obj->mDesc = (Unk020295fcE *) desc;
     if (obj->mCharsVram != NULL) {
         if ((obj->mFlags & OBJ_FLAG_KEEP_CHARS_VRAM) == 0) {
-            if (IsObjCharsShared(obj) == 0) {
+            if (IsObjCharsShared(obj) == FALSE) {
                 if (obj->mCharsVram != NULL) {
                     FreeCharsVramRef(obj->mCharsVram);
                 }
@@ -32,7 +32,7 @@ void SetMainObjDesc(Obj *obj, s32 desc, u32 paletteCount, s32 upload) {
     }
     if (obj->mPaletteVram != NULL) {
         if ((obj->mFlags & OBJ_FLAG_KEEP_PALETTE_VRAM) == 0) {
-            if (IsObjPaletteShared(obj) == 0) {
+            if (IsObjPaletteShared(obj) == FALSE) {
                 if (obj->mPaletteVram != NULL) {
                     FreePaletteVramRef(obj->mPaletteVram);
                 }

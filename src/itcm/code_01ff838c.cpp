@@ -82,14 +82,16 @@ void Billboard::Draw() {
                 }
             }
             part = &parts[j];
-            reg_G3_TEXIMAGE_PARAM = (texParamBit << 29) | (((u32) (texAddress + texOffset) >> 3) | 0x4c000000 |
-                                                           (part->mUnk_02 << 20) | (part->mUnk_03 << 23) | 0xf0000);
+            reg_G3_TEXIMAGE_PARAM =
+                (texParamBit << 29) | (((u32) (texAddress + texOffset) >> 3) | 0x4c000000 | (part->mSizeShiftS << 20) |
+                                       (part->mSizeShiftT << 23) | 0xf0000);
             texOffset += mUnk_34[part->mTileIndex].mSize;
         } else {
             part = &parts[j];
             texOffset = mUnk_34[part->mTileIndex].mOffset;
-            reg_G3_TEXIMAGE_PARAM = (texParamBit << 29) | (((u32) (texAddress + texOffset) >> 3) | 0x4c000000 |
-                                                           (part->mUnk_02 << 20) | (part->mUnk_03 << 23) | 0xf0000);
+            reg_G3_TEXIMAGE_PARAM =
+                (texParamBit << 29) | (((u32) (texAddress + texOffset) >> 3) | 0x4c000000 | (part->mSizeShiftS << 20) |
+                                       (part->mSizeShiftT << 23) | 0xf0000);
         }
         reg_G3_TEXPLTT_BASE = (u32) (paletteAddress + part->mPaletteByteOffset + (mUnk_87 << 5)) >> 4;
         texFarS = 0;
@@ -98,10 +100,10 @@ void Billboard::Draw() {
         s16 *sinCos = gSinCosTable;
         s32 cosAngle = sinCos[angleIndex * 2 + 1];
         s32 sinAngle = sinCos[angleIndex * 2];
-        texEndS = (8 << part->mUnk_02) << 12;
-        texEndT = (8 << part->mUnk_03) << 12;
-        s32 doubleT = (part->mUnk_06 & 2) ? FALSE : TRUE;
-        if ((part->mUnk_06 & 1) == 0) {
+        texEndS = (8 << part->mSizeShiftS) << 12;
+        texEndT = (8 << part->mSizeShiftT) << 12;
+        s32 doubleT = (part->mFlipBits & 2) ? FALSE : TRUE;
+        if ((part->mFlipBits & 1) == 0) {
             texFarS = texEndS;
             texEndS <<= 1;
             if (cosAngle <= sinAngle) {
@@ -117,8 +119,8 @@ void Billboard::Draw() {
                 texEndT += 0x1000;
             }
         }
-        quadWidth = ((0x1000 << part->mUnk_02) << 12) >> 16;
-        quadHeight = (-(0x1000 << part->mUnk_03) << 12) >> 16;
+        quadWidth = ((0x1000 << part->mSizeShiftS) << 12) >> 16;
+        quadHeight = (-(0x1000 << part->mSizeShiftT) << 12) >> 16;
         texFarT -= 0x1000;
         texEndT -= 0x1000;
         s32 partX = (part->mX + (mAnim.mOffsetX >> 8)) << 5;

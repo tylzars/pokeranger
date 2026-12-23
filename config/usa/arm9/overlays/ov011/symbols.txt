@@ -3,19 +3,19 @@ _ZN10ModeTravel9func_v118Ev kind:function(thumb,size=0xc4) addr:0x020fa7f0
 _ZN10ModeTravelD0Ev kind:function(thumb,size=0x80) addr:0x020fa8b4
 _ZN10ModeTravelD1Ev kind:function(thumb,size=0x7c) addr:0x020fa934
 _ZN10ModeTravelC1Ev kind:function(thumb,size=0x214) addr:0x020fa9b0
-_Z19func_ov011_020fabc4v kind:function(thumb,size=0x18) addr:0x020fabc4
+_Z16ModeTravelVBlankv kind:function(thumb,size=0x18) addr:0x020fabc4
 _ZN14ModeTravelInitC2Ev kind:function(thumb,size=0xe8) addr:0x020fabdc
-_ZN18UnkStruct_020fada819func_ov011_020facc4Eiii kind:function(thumb,size=0xe4) addr:0x020facc4
-_ZN18UnkStruct_020fada819func_ov011_020fada8Ejjj kind:function(thumb,size=0x78) addr:0x020fada8
-_ZN18UnkStruct_020fae20C1EiPKciiS1_i kind:function(thumb,size=0x154) addr:0x020fae20
-_ZN18UnkStruct_020faf74C1EiPKhiiPKti kind:function(thumb,size=0xb0) addr:0x020faf74
+_ZN20TravelTitleBillboard4DrawEiii kind:function(thumb,size=0xe4) addr:0x020facc4
+_ZN20TravelTitleBillboard10SetTextureEjjj kind:function(thumb,size=0x78) addr:0x020fada8
+_ZN26TravelTitleLoadedBillboardC1EiPKciiS1_i kind:function(thumb,size=0x154) addr:0x020fae20
+_ZN28TravelTitleUploadedBillboardC1EiPKhiiPKti kind:function(thumb,size=0xb0) addr:0x020faf74
 _Z13GetHighestBitj kind:function(arm,size=0xc) addr:0x020fb024 local
 _ZN14ModeTravelInitD1Ev kind:function(thumb,size=0x14) addr:0x020fb030
 _ZN14ModeTravelInitD0Ev kind:function(thumb,size=0x1c) addr:0x020fb044
-data_ov011_020fb060 kind:data(any) addr:0x020fb060
+gTravelShinePalette kind:data(any) addr:0x020fb060
 data_ov011_020fb064 kind:data(any) addr:0x020fb064
 data_ov011_020fb084 kind:data(any) addr:0x020fb084
-data_ov011_020fb0a4 kind:data(any) addr:0x020fb0a4
+gTravelShineTexels kind:data(any) addr:0x020fb0a4
 data_ov011_020fb140 kind:data(any) addr:0x020fb140
 data_ov011_020fb14c kind:data(any) addr:0x020fb14c
 data_ov011_020fb158 kind:data(any) addr:0x020fb158
@@ -36,4 +36,4 @@ data_ov011_020fb4b0 kind:data(any) addr:0x020fb4b0
 data_ov011_020fb4c4 kind:data(any) addr:0x020fb4c4
 data_ov011_020fb4d4 kind:data(any) addr:0x020fb4d4
 data_ov011_020fb4f0 kind:data(any) addr:0x020fb4f0
-data_ov011_020fb6e0 kind:bss addr:0x020fb6e0
+gTravelTitleVramOffsets kind:bss addr:0x020fb6e0

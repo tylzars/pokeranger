@@ -31,13 +31,13 @@ ObjCharsVramMgr *InitObjCharsVramMgr(ObjCharsVramMgr *mgr, u32 vramSize) {
     mgr->mNodeHeap.mHead = NULL;
     mgr->mNodeHeap.mTail = NULL;
     InitBlockHeap(&mgr->mVramHeap, vramSize);
-    InitBlockHeap(&mgr->mNodeHeap, 512);
+    InitBlockHeap(&mgr->mNodeHeap, CHARS_VRAM_BLOCK_COUNT);
     HeapBlock *node = mgr->mNodes;
-    for (s32 i = 0; i < 512; i++, node++) {
+    for (s32 i = 0; i < CHARS_VRAM_BLOCK_COUNT; i++, node++) {
         AllocHeapBlockFromStart(&mgr->mNodeHeap, node, 1, 1);
     }
     CharsVramRef *ref = mgr->mRefs;
-    for (s32 i = 0; i < 512; i++, ref++) {
+    for (s32 i = 0; i < CHARS_VRAM_BLOCK_COUNT; i++, ref++) {
         if (ref != NULL) {
             ref->mBlock = NULL;
             ref->mMgr = mgr;
@@ -62,7 +62,7 @@ CharsVramRef *AllocCharsVram(ObjCharsVramMgr *mgr, u32 size, u32 alignment) {
     block = AllocHeapBlockFromStart(&mgr->mVramHeap, node, size, alignment);
     if (block != NULL) {
         ref = mgr->mRefs;
-        for (i = 0; i < 512; i++) {
+        for (i = 0; i < CHARS_VRAM_BLOCK_COUNT; i++) {
             if (ref->mBlock == NULL) {
                 ref->mBlock = block;
                 return ref;

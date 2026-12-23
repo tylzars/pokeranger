@@ -53,36 +53,36 @@ ObjPlttVramMgrBase::ObjPlttVramMgrBase() {
         NopBlockHeap(&mVramHeap);
     }
     mVramHeap.mStart = 0;
-    mVramHeap.mEnd = 512;
+    mVramHeap.mEnd = PLTT_VRAM_SIZE;
     if (mExtVramHeap.mHead != NULL) {
         NopBlockHeap(&mExtVramHeap);
     }
     mExtVramHeap.mStart = 0;
-    mExtVramHeap.mEnd = 0x2000;
+    mExtVramHeap.mEnd = EXT_PLTT_VRAM_SIZE;
     mFirstEntry = NULL;
     mFirstExtEntry = NULL;
     if (mNodeHeap.mHead != NULL) {
         NopBlockHeap(&mNodeHeap);
     }
     mNodeHeap.mStart = 0;
-    mNodeHeap.mEnd = 128;
-    HeapBlock *q = mNodes;
-    for (s32 i = 0; i < 128; i++, q++) {
-        AllocHeapBlockFromStart(&mNodeHeap, q, 1, 1);
+    mNodeHeap.mEnd = PLTT_VRAM_ENTRY_COUNT;
+    HeapBlock *node = mNodes;
+    for (s32 i = 0; i < PLTT_VRAM_ENTRY_COUNT; i++, node++) {
+        AllocHeapBlockFromStart(&mNodeHeap, node, 1, 1);
     }
-    PaletteVramEntry *p = mEntries;
-    for (s32 i = 0; i < 128; i++, p++) {
-        if (p != NULL) {
-            p->mBlock = NULL;
-            p->mRefCount = 0;
-            p->mMgr = this;
+    PaletteVramEntry *entry = mEntries;
+    for (s32 i = 0; i < PLTT_VRAM_ENTRY_COUNT; i++, entry++) {
+        if (entry != NULL) {
+            entry->mBlock = NULL;
+            entry->mRefCount = 0;
+            entry->mMgr = this;
         }
     }
-    PaletteVramRef *r = mRefs;
-    for (s32 i = 0; i < 128; i++, r++) {
-        if (r != NULL) {
-            r->mMgr = this;
-            r->mEntry = NULL;
+    PaletteVramRef *ref = mRefs;
+    for (s32 i = 0; i < PLTT_VRAM_ENTRY_COUNT; i++, ref++) {
+        if (ref != NULL) {
+            ref->mMgr = this;
+            ref->mEntry = NULL;
         }
     }
 }
@@ -93,7 +93,7 @@ ObjPlttVramMgrBase::ObjPlttVramMgrBase() {
 PaletteVramEntry *FindFreePaletteVramEntry(ObjPlttVramMgrBase *mgr) {
     s32 i;
     PaletteVramEntry *entry = mgr->mEntries;
-    for (i = 0; i < 128; entry++, i++) {
+    for (i = 0; i < PLTT_VRAM_ENTRY_COUNT; entry++, i++) {
         if (entry->mBlock == NULL) {
             return entry;
         }
@@ -104,7 +104,7 @@ PaletteVramEntry *FindFreePaletteVramEntry(ObjPlttVramMgrBase *mgr) {
 PaletteVramRef *FindFreePaletteVramRef(ObjPlttVramMgrBase *mgr) {
     s32 i;
     PaletteVramRef *ref = mgr->mRefs;
-    for (i = 0; i < 128; ref++, i++) {
+    for (i = 0; i < PLTT_VRAM_ENTRY_COUNT; ref++, i++) {
         if (ref->mEntry == 0) {
             return ref;
         }
@@ -117,7 +117,7 @@ PaletteVramRef *FindFreePaletteVramRef(ObjPlttVramMgrBase *mgr) {
 
 PaletteVramRef *AllocPaletteVram(ObjPlttVramMgrBase *mgr, signed char *data, s32 colorCount, u32 size) {
     PaletteVramEntry *entry;
-    s32 isExt = 0;
+    BOOL isExt = FALSE;
     HeapBlock *node;
     HeapBlock *block;
     signed char *other;
@@ -125,7 +125,7 @@ PaletteVramRef *AllocPaletteVram(ObjPlttVramMgrBase *mgr, signed char *data, s32
     u32 i;
     if (colorCount == 0x100) {
         if (mgr->HasExtPaletteBank() != 0) {
-            isExt = 1;
+            isExt = TRUE;
         }
     }
     entry = NULL;

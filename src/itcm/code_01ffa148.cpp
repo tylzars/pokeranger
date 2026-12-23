@@ -136,17 +136,17 @@ extern "C" void func_01ffaf24(Obj *a, s32 b) {
     d = q->mCount;
     for (i = 0; i < d; i++) {
         e = &q->mParts[i];
-        if (e->mUnk_03 == 3) {
+        if (e->mSizeShiftT == 3) {
             x = 8;
-        } else if (e->mUnk_03 != 0) {
-            x = e->mUnk_03 << 1;
+        } else if (e->mSizeShiftT != 0) {
+            x = e->mSizeShiftT << 1;
         } else {
             x = 1;
         }
-        if (e->mUnk_02 == 3) {
+        if (e->mSizeShiftS == 3) {
             y = 8;
-        } else if (e->mUnk_02 != 0) {
-            y = e->mUnk_02 << 1;
+        } else if (e->mSizeShiftS != 0) {
+            y = e->mSizeShiftS << 1;
         } else {
             y = 1;
         }
@@ -237,17 +237,17 @@ extern "C" void func_01ffabfc(Obj *a) {
     if ((a->mFlags & OBJ_FLAG_REVERSE_PARTS) != 0) {
         for (i = 0; i < cnt; i++) {
             e = &q->mParts[i];
-            if (e->mUnk_03 == 3) {
+            if (e->mSizeShiftT == 3) {
                 x = 8;
-            } else if (e->mUnk_03 != 0) {
-                x = e->mUnk_03 << 1;
+            } else if (e->mSizeShiftT != 0) {
+                x = e->mSizeShiftT << 1;
             } else {
                 x = 1;
             }
-            if (e->mUnk_02 == 3) {
+            if (e->mSizeShiftS == 3) {
                 y = 8;
-            } else if (e->mUnk_02 != 0) {
-                y = e->mUnk_02 << 1;
+            } else if (e->mSizeShiftS != 0) {
+                y = e->mSizeShiftS << 1;
             } else {
                 y = 1;
             }
@@ -266,23 +266,23 @@ extern "C" void func_01ffabfc(Obj *a) {
         } else {
             e = &q->mParts[i];
         }
-        if (e->mUnk_03 == 3) {
+        if (e->mSizeShiftT == 3) {
             x = 8;
-        } else if (e->mUnk_03 != 0) {
-            x = e->mUnk_03 << 1;
+        } else if (e->mSizeShiftT != 0) {
+            x = e->mSizeShiftT << 1;
         } else {
             x = 1;
         }
-        if (e->mUnk_02 == 3) {
+        if (e->mSizeShiftS == 3) {
             y = 8;
-        } else if (e->mUnk_02 != 0) {
-            y = e->mUnk_02 << 1;
+        } else if (e->mSizeShiftS != 0) {
+            y = e->mSizeShiftS << 1;
         } else {
             y = 1;
         }
         s = *(u32 *) &a->mAttrBits;
         if (s != 0x100 && s != 0x300) {
-            switch (e->mUnk_06 & 3) {
+            switch (e->mFlipBits & 3) {
                 case 1:
                     s = 0x10000000;
                     break;
@@ -304,7 +304,7 @@ extern "C" void func_01ffabfc(Obj *a) {
         }
         t = a->mPaletteOffset + (g + ((u32) e->mPaletteByteOffset >> 5));
         u = k + ((u32) a->mCharsVram->mBlock->mStart >> 5);
-        w = GetObjSizeBits(e->mUnk_02, e->mUnk_03);
+        w = GetObjSizeBits(e->mSizeShiftS, e->mSizeShiftT);
         s32 n = e->mY + a->mY;
         s32 p = e->mX + a->mX;
         func_01ffabfc_inline(o, p + (a->mAnim.mOffsetX >> 8), n + (a->mAnim.mOffsetY >> 8), a->mUnk_2c, a->mUnk_2e, f1,

@@ -20,10 +20,10 @@ struct Unk020295fcE {
 
 struct ObjStreamPart {
     /* 00 */ u16 mTileIndex;
-    /* 02 */ u8 mUnk_02;
-    /* 03 */ u8 mUnk_03;
+    /* 02 */ u8 mSizeShiftS;
+    /* 03 */ u8 mSizeShiftT;
     /* 04 */ u16 mPaletteByteOffset;
-    /* 06 */ u16 mUnk_06;
+    /* 06 */ u16 mFlipBits;
     /* 08 */ s16 mX;
     /* 0a */ s16 mY;
 };

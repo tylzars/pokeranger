@@ -9,12 +9,12 @@
 #pragma thumb off
 
 void UnlinkObj(Obj *obj) {
-    Obj *other;
+    Obj *neighbor;
     Obj **list;
 
-    other = obj->mPrev;
-    if (other != NULL) {
-        other->mNext = obj->mNext;
+    neighbor = obj->mPrev;
+    if (neighbor != NULL) {
+        neighbor->mNext = obj->mNext;
     } else {
         list = GetParkedObjHead(obj);
         if (*list == obj) {
@@ -26,9 +26,9 @@ void UnlinkObj(Obj *obj) {
             }
         }
     }
-    other = obj->mNext;
-    if (other != NULL) {
-        other->mPrev = obj->mPrev;
+    neighbor = obj->mNext;
+    if (neighbor != NULL) {
+        neighbor->mPrev = obj->mPrev;
         return;
     }
     list = GetParkedObjTail(obj);
@@ -42,20 +42,20 @@ void UnlinkObj(Obj *obj) {
     }
 }
 
-Obj::Obj(u32 a) {
-    Obj **p;
-    Obj **q;
+Obj::Obj(u32 flags) {
+    Obj **head;
+    Obj **tail;
 
     mPaletteOffset = 0;
     InitAnimPlayer(&mAnim);
     ResetObj(this);
-    mFlags = a;
-    p = GetParkedObjHead(this);
-    q = GetParkedObjTail(this);
+    mFlags = flags;
+    head = GetParkedObjHead(this);
+    tail = GetParkedObjTail(this);
     if (mFlags & OBJ_FLAG_LINK_AT_TAIL) {
-        LinkObjAtTail(this, p, q);
+        LinkObjAtTail(this, head, tail);
     } else {
-        LinkObjAtHead(this, p, q);
+        LinkObjAtHead(this, head, tail);
     }
 }
 

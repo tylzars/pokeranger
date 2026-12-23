@@ -10,7 +10,7 @@ void FreeObjCharsVram(Obj *obj) {
         return;
     }
     if ((obj->mFlags & OBJ_FLAG_SHARES_VRAM) != 0) {
-        if (IsObjCharsShared(obj) == 0) {
+        if (IsObjCharsShared(obj) == FALSE) {
             if (obj->mCharsVram != NULL) {
                 FreeCharsVramRef(obj->mCharsVram);
             }
@@ -34,7 +34,7 @@ void FreeObjPaletteVram(Obj *obj) {
         return;
     }
     if ((obj->mFlags & OBJ_FLAG_SHARES_VRAM) != 0) {
-        if (IsObjPaletteShared(obj) == 0) {
+        if (IsObjPaletteShared(obj) == FALSE) {
             if (obj->mPaletteVram != NULL) {
                 FreePaletteVramRef(obj->mPaletteVram);
             }

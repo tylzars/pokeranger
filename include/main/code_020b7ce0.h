@@ -5,7 +5,7 @@
 struct Unk020f500c;
 
 void StopAllSoundSeqs(Unk020f500c *sound, ...);
-s32 IsSoundSeqPlaying(Unk020f500c *sound);
+BOOL IsSoundSeqPlaying(Unk020f500c *sound);
 u32 StopSoundSeq(Unk020f500c *sound, u32 fadeFrames, ...);
 s32 StartSoundSeq(Unk020f500c *sound, s32 seqNo, s32 fadeFrames, ...);
 void UpdateSound();

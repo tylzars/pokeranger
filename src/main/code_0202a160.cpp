@@ -10,24 +10,24 @@
 Obj::~Obj() {
     FreeObjMatrix(this);
     if ((mFlags & OBJ_FLAG_SHARES_VRAM) != 0) {
-        if (IsObjCharsShared(this) == 0) {
-            if (mCharsVram != 0) {
+        if (IsObjCharsShared(this) == FALSE) {
+            if (mCharsVram != NULL) {
                 FreeCharsVramRef(mCharsVram);
             }
         }
-        if (IsObjPaletteShared(this) == 0) {
-            if (mPaletteVram != 0) {
+        if (IsObjPaletteShared(this) == FALSE) {
+            if (mPaletteVram != NULL) {
                 FreePaletteVramRef(mPaletteVram);
             }
         }
     } else {
-        if (mPaletteVram != 0) {
-            if (mPaletteVram != 0) {
+        if (mPaletteVram != NULL) {
+            if (mPaletteVram != NULL) {
                 FreePaletteVramRef(mPaletteVram);
             }
         }
-        if (mCharsVram != 0) {
-            if (mCharsVram != 0) {
+        if (mCharsVram != NULL) {
+            if (mCharsVram != NULL) {
                 FreeCharsVramRef(mCharsVram);
             }
         }

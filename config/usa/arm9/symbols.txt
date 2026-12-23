@@ -7059,18 +7059,18 @@ data_020e7bcc kind:data(any) addr:0x020e7bcc
 _ZTV15MapWeatherSmoke kind:data(any) addr:0x020e7be8
 data_020e7bf0 kind:data(any) addr:0x020e7bf0
 gKomorebiBeams kind:data(any) addr:0x020e7c0c local
-@3900 kind:data(any) addr:0x020e7c6c local
-@4015 kind:data(any) addr:0x020e7c7c local
-@4177 kind:data(any) addr:0x020e7c94 local
-@4312 kind:data(any) addr:0x020e7ca8 local
-@4485 kind:data(any) addr:0x020e7cbc local
-@4486 kind:data(any) addr:0x020e7ccc local
-@4692 kind:data(any) addr:0x020e7ce0 local
-@5064 kind:data(any) addr:0x020e7cf0 local
-@5137 kind:data(any) addr:0x020e7d04 local
-@5138 kind:data(any) addr:0x020e7d0c local
-@5139 kind:data(any) addr:0x020e7d14 local
-@5140 kind:data(any) addr:0x020e7d1c local
+@3899 kind:data(any) addr:0x020e7c6c local
+@4014 kind:data(any) addr:0x020e7c7c local
+@4176 kind:data(any) addr:0x020e7c94 local
+@4311 kind:data(any) addr:0x020e7ca8 local
+@4484 kind:data(any) addr:0x020e7cbc local
+@4485 kind:data(any) addr:0x020e7ccc local
+@4691 kind:data(any) addr:0x020e7ce0 local
+@5063 kind:data(any) addr:0x020e7cf0 local
+@5136 kind:data(any) addr:0x020e7d04 local
+@5137 kind:data(any) addr:0x020e7d0c local
+@5138 kind:data(any) addr:0x020e7d14 local
+@5139 kind:data(any) addr:0x020e7d1c local
 _ZTI14InfoHpGaugeObj kind:data(any) addr:0x020e7d24 weak
 _ZTI19InfoHpGaugePointObj kind:data(any) addr:0x020e7d30 weak
 data_020e7d3c kind:data(any) addr:0x020e7d3c local
