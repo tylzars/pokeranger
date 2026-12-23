@@ -188,7 +188,7 @@ inline s32 State::func_v2() {
 static inline void func_ov009_020fa558_inline(Unk020fa3a0 *t, s32 a) {
     t->mUnk_00 = 0;
     {
-        Unk020fa3a0D h(func_0209ac38(1, a, 0, 0, 0, 0));
+        Unk020fa3a0D h(ShowMessageWithArgs(1, a, 0, 0, 0, 0));
         t->func_reset(h.func_release());
     }
     func_02099b40(t->mUnk_00, 1);

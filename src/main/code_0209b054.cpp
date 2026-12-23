@@ -9,11 +9,11 @@
 enum Unk0209b054C { Unk0209b054C_0 };
 #define MAP_POINT_ID_BASE 0x1000
 
-Vec3 func_0209b054(Unk0209b1a4 *mgr, s32 pointId) {
+Vec3 GetMapPointPosition(Unk0209b1a4 *mgr, s32 pointId) {
     Vec3 pos;
     Unk02003260C *map;
     MapMgr *mapMgr;
-    Unk0209b054B *point;
+    MapPoint *point;
     Unk0209b054C mapId;
     s32 i;
     s32 index;
@@ -24,7 +24,7 @@ Vec3 func_0209b054(Unk0209b1a4 *mgr, s32 pointId) {
     func_020b1468(&pos, 0, 0, 0);
     mapMgr = data_020f44bc;
     point = &mgr->mUnk_30[index];
-    mapId = (Unk0209b054C) point->mUnk_00;
+    mapId = (Unk0209b054C) point->mMapId;
     for (i = 0; i < 4; i++) {
         map = mapMgr->mUnk_6f1c[i];
         if (map && mapId == map->mUnk_08) {
@@ -40,8 +40,8 @@ found:
         origin.y = mapPos.y;
         origin.z = mapPos.z;
         func_020b144c(&pos, &origin);
-        pos.x += mgr->mUnk_30[index].mUnk_02 << 9;
-        pos.z += mgr->mUnk_30[index].mUnk_04 << 9;
+        pos.x += mgr->mUnk_30[index].mX << 9;
+        pos.z += mgr->mUnk_30[index].mZ << 9;
     }
     return pos;
 }

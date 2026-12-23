@@ -20,9 +20,10 @@ struct WindowPreset {
 extern const WindowPreset gWindowPresets[8];
 extern const WindowPreset *gCurrentWindowPreset;
 
-MessageWindow *func_0209accc(u8 kind);
-MessageWindow *func_0209ac60(u8 kind, s32 speakerId, s32 textId);
-MessageWindow *func_0209ac38(u8 kind, s32 textId, s32 pokemonId1, s32 pokemonId2, s32 yakumonoId1, s32 yakumonoId2);
-BOOL func_0209ac08(u8 kind);
-void func_0209abe0(u8 kind);
-BOOL func_0209abc0(u8 kind);
+MessageWindow *SetupMessageWindow(u8 kind);
+MessageWindow *ShowCharacterMessage(u8 kind, s32 speakerId, s32 textId);
+MessageWindow *ShowMessageWithArgs(u8 kind, s32 textId, s32 pokemonId1, s32 pokemonId2, s32 yakumonoId1,
+                                   s32 yakumonoId2);
+BOOL IsMessageWindowBusy(u8 kind);
+void CloseMessageWindow(u8 kind);
+BOOL IsMessageWindowClosed(u8 kind);

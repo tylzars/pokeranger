@@ -5,25 +5,25 @@
 
 void NopBlockHeapWrapper(BlockHeap *heap);
 
-void func_02095b20(BlockHeap *heap, u32 size);
+void ResetVramHeap(BlockHeap *heap, u32 size);
 
-struct Unk02095b54;
+struct ObjCharsVramMgr;
 
 struct CharsVramRef {
     /* 0x00 */ Unk020b5214B *mBlock;
-    /* 0x04 */ Unk02095b54 *mMgr;
+    /* 0x04 */ ObjCharsVramMgr *mMgr;
 };
 
-struct Unk02095b54 {
-    /* 0x0000 */ BlockHeap mUnk_0000;
-    /* 0x0010 */ BlockHeap mUnk_0010;
-    /* 0x0020 */ Unk020b5214B mUnk_0020[512];
-    /* 0x2820 */ CharsVramRef mUnk_2820[512];
+struct ObjCharsVramMgr {
+    /* 0x0000 */ BlockHeap mVramHeap;
+    /* 0x0010 */ BlockHeap mNodeHeap;
+    /* 0x0020 */ Unk020b5214B mNodes[512];
+    /* 0x2820 */ CharsVramRef mRefs[512];
 };
 
-void FreeCharsVramBlock(Unk02095b54 *mgr, Unk020b5214B **block);
-CharsVramRef *func_02095b9c(Unk02095b54 *mgr, u32 size, u32 alignment);
+void FreeCharsVramBlock(ObjCharsVramMgr *mgr, Unk020b5214B **block);
+CharsVramRef *AllocCharsVram(ObjCharsVramMgr *mgr, u32 size, u32 alignment);
 
-Unk02095b54 *func_02095c48(Unk02095b54 *mgr, u32 vramSize);
+ObjCharsVramMgr *InitObjCharsVramMgr(ObjCharsVramMgr *mgr, u32 vramSize);
 
-CharsVramRef *func_02095d20(CharsVramRef *ref);
+CharsVramRef *FreeCharsVramRef(CharsVramRef *ref);

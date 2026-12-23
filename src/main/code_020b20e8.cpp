@@ -6,7 +6,7 @@
 #pragma thumb off
 
 void *operator new(unsigned long a) {
-    Unk02096248B *b = (Unk02096248B *) AllocFromCurrentHeap(data_020f1864, a);
+    FontData *b = (FontData *) AllocFromCurrentHeap(data_020f1864, a);
     if (b == NULL) {
         *(s32 *) 0 = 0;
     }

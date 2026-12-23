@@ -132,14 +132,14 @@ Unk020a7828C *ExecTrialCommand(UnkStruct_020a7828 *trial, Unk020a7828C *command)
         case 2:
             if (command->mUnk_02 != 21 && command->mUnk_02 != 9 && command->mUnk_02 != 10) {
                 if (command->mUnk_02 == 22) {
-                    func_0209ac38(6, command->mUnk_04, 0, 0, 0, 0);
+                    ShowMessageWithArgs(6, command->mUnk_04, 0, 0, 0, 0);
                     map = trial->mUnk_318;
                     map->mUnk_1a1c = 3;
                     map->mUnk_1a20 = 30;
                     data_020f18c8->vfunc_43(trial->mUnk_000, 0);
                     data_020f18c8->vfunc_44(trial->mUnk_000, 0);
                 } else if (command->mUnk_02 == 23) {
-                    func_0209abe0(6);
+                    CloseMessageWindow(6);
                     map = trial->mUnk_318;
                     map->mUnk_1a1c = 1;
                     map->mUnk_1a20 = 30;

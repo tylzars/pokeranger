@@ -6,7 +6,7 @@
 void func_020951d8(Unk02092d04B *a, s32 b);
 void func_02095240(Unk02092d04B *a, s32 b, s32 c, Yakumono *d);
 void func_02095264(Unk02092d04B *a, Yakumono *b, int c);
-void func_020953ec(Unk02092d04B *a, Unk02095940 *b, Yakumono *c);
+void func_020953ec(Unk02092d04B *a, AnimChannel *b, Yakumono *c);
 void func_020956f8(Unk02092d04B *a, s32 b);
 void func_02095738(Unk02092d04B *a, Unk02092d04C *b);
 void func_02095758(Unk02092d04B *a, Yakumono *b, u32 c);

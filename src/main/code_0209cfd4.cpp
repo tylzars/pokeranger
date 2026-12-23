@@ -42,7 +42,7 @@ s32 Unk0209b244B::func_0209cfd4(s32 b) {
         case 1: {
             s32 x = mUnk_34[mUnk_28--];
             UnkStruct_02007bc4 *q = func_02017b74(&data_020f18ac->mUnk_60dc[mUnk_160], 0);
-            v = func_0209b054(data_020f475c, x);
+            v = GetMapPointPosition(data_020f475c, x);
             q->vfunc_128(&v);
             mUnk_34[++mUnk_28] = func_02003810(data_020f1884, q);
             break;
@@ -53,11 +53,11 @@ s32 Unk0209b244B::func_0209cfd4(s32 b) {
             CharacterMgr *g = data_020f1884;
             Unk02003260A *o = func_02003758(g, func_02003568(g, y));
             if (o == 0) {
-                v = func_0209b054(data_020f475c, x);
+                v = GetMapPointPosition(data_020f475c, x);
                 o = func_02003758(data_020f1884, func_02003674(data_020f1884, y, &v));
                 func_02002e00(data_020f1884, o);
             }
-            v = func_0209b054(data_020f475c, x);
+            v = GetMapPointPosition(data_020f475c, x);
             o->vfunc_128(&v);
             mUnk_34[++mUnk_28] = func_02003810(data_020f1884, o);
             break;
@@ -149,7 +149,7 @@ s32 Unk0209b244B::func_0209cfd4(s32 b) {
             break;
         }
         case 15: {
-            v = func_0209b054(data_020f475c, mUnk_34[mUnk_28--]);
+            v = GetMapPointPosition(data_020f475c, mUnk_34[mUnk_28--]);
             d.mUnk_04 = 2;
             d.mUnk_08 = 2;
             __clear(&e, 12);

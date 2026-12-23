@@ -78,11 +78,11 @@ struct Unk02096248E {
     /* 3c */ s32 mUnk_3c;
 };
 
-struct Unk02096248B {
-    /* 00 */ u8 *mUnk_00;
-    /* 04 */ u8 *mUnk_04;
-    /* 08 */ u8 mUnk_08;
-    /* 09 */ u8 mUnk_09;
+struct FontData {
+    /* 00 */ u8 *mGlyphs;
+    /* 04 */ u8 *mWidths;
+    /* 08 */ u8 mCellWidth;
+    /* 09 */ u8 mGlyphHeight;
     /* 0a */ u8 pad_0a[0x2];
 };
 
@@ -142,61 +142,62 @@ public:
 };
 
 #define TEXT_PRINTER_NO_WRAP 1
-struct Unk02096248 {
-    Unk02096248();
-    ~Unk02096248();
-    /* 0x00 */ u8 mUnk_00;
+#define TEXT_PRINTER_FIXED_WIDTH 2
+struct TextPrinter {
+    TextPrinter();
+    ~TextPrinter();
+    /* 0x00 */ u8 mFlags;
     /* 0x01 */ u8 pad_01[0x3];
-    /* 0x04 */ u32 *mUnk_04;
-    /* 0x08 */ u16 mUnk_08;
-    /* 0x0a */ u8 mUnk_0a;
-    /* 0x0b */ u8 mUnk_0b;
-    /* 0x0c */ u8 mUnk_0c;
-    /* 0x0d */ u8 mUnk_0d;
-    /* 0x0e */ u8 mUnk_0e;
-    /* 0x0f */ u8 mUnk_0f;
-    /* 0x10 */ u8 mUnk_10;
-    /* 0x11 */ u8 mUnk_11;
-    /* 0x12 */ u8 mUnk_12;
-    /* 0x13 */ u8 mUnk_13;
-    /* 0x14 */ u8 mUnk_14;
-    /* 0x15 */ u8 mUnk_15;
-    /* 0x16 */ u16 mUnk_16;
-    /* 0x18 */ u16 mUnk_18;
-    /* 0x1a */ u8 mUnk_1a;
-    /* 0x1b */ u8 mUnk_1b;
-    /* 0x1c */ u8 mUnk_1c;
+    /* 0x04 */ u32 *mPixels;
+    /* 0x08 */ u16 mPixelsSize;
+    /* 0x0a */ u8 mOwnsPixels;
+    /* 0x0b */ u8 mPenX;
+    /* 0x0c */ u8 mPenY;
+    /* 0x0d */ u8 mStartX;
+    /* 0x0e */ u8 mStartY;
+    /* 0x0f */ u8 mCharSpacing;
+    /* 0x10 */ u8 mLineSpacing;
+    /* 0x11 */ u8 mTextColor;
+    /* 0x12 */ u8 mSecondColor;
+    /* 0x13 */ u8 mBackColor;
+    /* 0x14 */ u8 mTileWidth;
+    /* 0x15 */ u8 mTileHeight;
+    /* 0x16 */ u16 mWidth;
+    /* 0x18 */ u16 mHeight;
+    /* 0x1a */ u8 mCellWidth;
+    /* 0x1b */ u8 mGlyphHeight;
+    /* 0x1c */ u8 mScrollRemaining;
     /* 0x1d */ u8 pad_1d[0x3];
-    /* 0x20 */ Unk02096248B *mUnk_20;
+    /* 0x20 */ FontData *mFont;
 };
 
-u8 func_02096248(Unk02096248 *printer, s32 code);
-u8 *GetGlyphImage(Unk02096248 *printer, s32 code);
-void ScrollTextUpOneRow(Unk02096248 *printer);
-void func_02096468(Unk02096248 *printer, Unk02096248B *font);
-void func_020965e8(Unk02096248 *printer, u8 charSpacing, u8 lineSpacing);
-void func_020965f8(Unk02096248 *printer, u8 x, u8 y);
-void func_02096608(Unk02096248 *printer, u8 textColor, u8 secondColor, u8 backColor);
+u8 GetGlyphWidth(TextPrinter *printer, s32 code);
+u8 *GetGlyphImage(TextPrinter *printer, s32 code);
+void ScrollTextUpOneRow(TextPrinter *printer);
+void SetTextFont(TextPrinter *printer, FontData *font);
+void SetTextSpacing(TextPrinter *printer, u8 charSpacing, u8 lineSpacing);
+void SetTextStart(TextPrinter *printer, u8 x, u8 y);
+void SetTextColors(TextPrinter *printer, u8 textColor, u8 secondColor, u8 backColor);
 
-void DrawTextGlyph(Unk02096248 *printer, s32 code);
+void DrawTextGlyph(TextPrinter *printer, s32 code);
 
-void PrintCharWithWrap(Unk02096248 *printer, s32 code);
+void PrintCharWithWrap(TextPrinter *printer, s32 code);
 
-u16 GetTextLineWidth(Unk02096248 *printer, u16 *text);
-void func_020964d4(Unk02096248 *printer);
+u16 GetTextLineWidth(TextPrinter *printer, u16 *text);
+void ScrollRemainingTextRows(TextPrinter *printer);
 
-void func_020964f8(Unk02096248 *printer);
+void PrintTextNewline(TextPrinter *printer);
 
-void func_02096524(Unk02096248 *printer);
+void ClearTextBuffer(TextPrinter *printer);
 
-void func_0209654c(Unk02096248 *printer, s32 code);
+void PrintChar(TextPrinter *printer, s32 code);
 
-void func_02096568(Unk02096248 *printer, u16 *text);
+void PrintTextRightAligned(TextPrinter *printer, u16 *text);
 
-void func_02096594(Unk02096248 *printer, u16 *text);
+void PrintTextCentered(TextPrinter *printer, u16 *text);
 
-void func_020965c8(Unk02096248 *printer, u16 *text);
+void PrintText(TextPrinter *printer, u16 *text);
 
-void func_020965f0(Unk02096248 *printer, u8 x, u8 y);
+void SetTextPos(TextPrinter *printer, u8 x, u8 y);
 
-void func_02096610(Unk02096248 *printer, u8 tileWidth, u8 tileHeight, u32 *pixels);
+void SetTextBuffer(TextPrinter *printer, u8 tileWidth, u8 tileHeight, u32 *pixels);

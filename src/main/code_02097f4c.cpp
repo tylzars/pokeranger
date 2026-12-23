@@ -425,17 +425,17 @@ void CopyAsciiText(u16 *dest, char *source) {
     *dest = 0;
 }
 
-void func_02098950(Unk02097f4c *args) {
-    args->mUnk_0a = 0;
-    args->mUnk_08 = args->mUnk_0a;
-    args->mUnk_0c = 0;
-    args->mUnk_14 = 0;
-    args->mUnk_10 = args->mUnk_14;
-    args->mUnk_1c = 0;
-    args->mUnk_18 = args->mUnk_1c;
-    args->mUnk_24 = NULL;
-    args->mUnk_20 = args->mUnk_24;
-    args->mUnk_00 = TRUE;
+void ResetMessageArgs(MessageArgs *args) {
+    args->mPokemonId2 = 0;
+    args->mPokemonId1 = args->mPokemonId2;
+    args->mPokemonId3 = 0;
+    args->mYakumonoId2 = 0;
+    args->mYakumonoId1 = args->mYakumonoId2;
+    args->mNumber2 = 0;
+    args->mNumber1 = args->mNumber2;
+    args->mText2 = NULL;
+    args->mText1 = args->mText2;
+    args->mNoZeroPad = TRUE;
 }
 
 #pragma thumb off
@@ -443,17 +443,17 @@ void func_02098950(Unk02097f4c *args) {
 
 #pragma thumb on
 
-void ResetModeMessageArgs(Unk02097f4c *args) {
-    args->mUnk_0a = 0;
-    args->mUnk_08 = args->mUnk_0a;
-    args->mUnk_0c = 0;
-    args->mUnk_14 = 0;
-    args->mUnk_10 = args->mUnk_14;
-    args->mUnk_1c = 0;
-    args->mUnk_18 = args->mUnk_1c;
-    args->mUnk_24 = NULL;
-    args->mUnk_20 = args->mUnk_24;
-    args->mUnk_00 = TRUE;
+void ResetModeMessageArgs(MessageArgs *args) {
+    args->mPokemonId2 = 0;
+    args->mPokemonId1 = args->mPokemonId2;
+    args->mPokemonId3 = 0;
+    args->mYakumonoId2 = 0;
+    args->mYakumonoId1 = args->mYakumonoId2;
+    args->mNumber2 = 0;
+    args->mNumber1 = args->mNumber2;
+    args->mText2 = NULL;
+    args->mText1 = args->mText2;
+    args->mNoZeroPad = TRUE;
 }
 
 #pragma thumb off
@@ -517,7 +517,7 @@ s32 GetMessageCodeLength(void *args, s32 code) {
 
 #pragma thumb on
 
-u16 *ExpandMessageTags(Unk02097f4c *args, u16 *source, u16 *dest) {
+u16 *ExpandMessageTags(MessageArgs *args, u16 *source, u16 *dest) {
     s32 inTag;
     u16 *start;
     char *numberText;
@@ -551,12 +551,12 @@ u16 *ExpandMessageTags(Unk02097f4c *args, u16 *source, u16 *dest) {
                     dest = ExpandMessageTags(args, &entry->mUnk_002, dest);
                     break;
                 case MESSAGE_TAG_POKEMON_1:
-                    ReadMessageText(args, args->mUnk_08 | TEXT_ID_POKEMON_NAME, part);
+                    ReadMessageText(args, args->mPokemonId1 | TEXT_ID_POKEMON_NAME, part);
                     FixNameCase(part);
                     dest = AppendText(args, dest, part);
                     break;
                 case MESSAGE_TAG_POKEMON_2:
-                    ReadMessageText(args, args->mUnk_0a | TEXT_ID_POKEMON_NAME, part);
+                    ReadMessageText(args, args->mPokemonId2 | TEXT_ID_POKEMON_NAME, part);
                     FixNameCase(part);
                     dest = AppendText(args, dest, part);
                     break;
@@ -567,36 +567,36 @@ u16 *ExpandMessageTags(Unk02097f4c *args, u16 *source, u16 *dest) {
                     dest = AppendText(args, dest, part);
                     break;
                 case MESSAGE_TAG_POKEMON_3:
-                    ReadMessageText(args, args->mUnk_0c | TEXT_ID_POKEMON_NAME, part);
+                    ReadMessageText(args, args->mPokemonId3 | TEXT_ID_POKEMON_NAME, part);
                     FixNameCase(part);
                     dest = AppendText(args, dest, part);
                     break;
                 case MESSAGE_TAG_YAKUMONO_1:
-                    ReadMessageText(args, args->mUnk_10 | TEXT_ID_YAKUMONO_NAME, part);
+                    ReadMessageText(args, args->mYakumonoId1 | TEXT_ID_YAKUMONO_NAME, part);
                     dest = AppendText(args, dest, part);
                     break;
                 case MESSAGE_TAG_YAKUMONO_2:
-                    ReadMessageText(args, args->mUnk_14 | TEXT_ID_YAKUMONO_NAME, part);
+                    ReadMessageText(args, args->mYakumonoId2 | TEXT_ID_YAKUMONO_NAME, part);
                     dest = AppendText(args, dest, part);
                     break;
                 case MESSAGE_TAG_NUMBER_1:
-                    if (args->mUnk_00 == 1) {
-                        sprintf(numberText, "%d", args->mUnk_18);
+                    if (args->mNoZeroPad == 1) {
+                        sprintf(numberText, "%d", args->mNumber1);
                     } else {
                         func_020d59ac(format, "%01d");
-                        format[2] = args->mUnk_04 + 48;
-                        sprintf(numberText, format, args->mUnk_18);
+                        format[2] = args->mDigitCount + 48;
+                        sprintf(numberText, format, args->mNumber1);
                     }
                     CopyAsciiText(part, numberText);
                     dest = AppendText(args, dest, part);
                     break;
                 case MESSAGE_TAG_NUMBER_2:
-                    if (args->mUnk_00 == 1) {
-                        sprintf(numberText, "%d", args->mUnk_1c);
+                    if (args->mNoZeroPad == 1) {
+                        sprintf(numberText, "%d", args->mNumber2);
                     } else {
                         func_020d59ac(format, "%01d");
-                        format[2] = args->mUnk_04 + 48;
-                        sprintf(numberText, format, args->mUnk_1c);
+                        format[2] = args->mDigitCount + 48;
+                        sprintf(numberText, format, args->mNumber2);
                     }
                     CopyAsciiText(part, numberText);
                     dest = AppendText(args, dest, part);
@@ -612,13 +612,13 @@ u16 *ExpandMessageTags(Unk02097f4c *args, u16 *source, u16 *dest) {
                     dest = AppendText(args, dest, part);
                     break;
                 case MESSAGE_TAG_TEXT_1:
-                    if (args->mUnk_20 != NULL) {
-                        dest = AppendText(args, dest, (u16 *) args->mUnk_20);
+                    if (args->mText1 != NULL) {
+                        dest = AppendText(args, dest, (u16 *) args->mText1);
                     }
                     break;
                 case MESSAGE_TAG_TEXT_2:
-                    if (args->mUnk_24 != NULL) {
-                        dest = AppendText(args, dest, (u16 *) args->mUnk_24);
+                    if (args->mText2 != NULL) {
+                        dest = AppendText(args, dest, (u16 *) args->mText2);
                     }
                     break;
                 case 0xff2c:
@@ -640,7 +640,7 @@ u16 *ExpandMessageTags(Unk02097f4c *args, u16 *source, u16 *dest) {
         }
     }
     *dest = 0;
-    args->mUnk_28 = (u32) ((u8 *) dest - (u8 *) start) >> 1;
+    args->mLength = (u32) ((u8 *) dest - (u8 *) start) >> 1;
     func_020b20b0(numberText);
     func_020b20b0(part);
     return dest;
@@ -650,12 +650,12 @@ static inline s32 IsTextFileOpen(FSFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-u32 ReadMessageText(Unk02097f4c *args, u32 textId, u16 *dest) {
+u32 ReadMessageText(MessageArgs *args, u32 textId, u16 *dest) {
     FSFile file;
     Unk020982c0C buffer;
     u32 size = 0;
     s32 opened;
-    Unk020982c0B *loaded;
+    TextFile *loaded;
     if ((textId >> 16) != 1000) {
         InitFile(&file);
         const char *path = GetTextFilePath(textId);
@@ -682,21 +682,21 @@ u32 ReadMessageText(Unk02097f4c *args, u32 textId, u16 *dest) {
         u32 index = textId & 0xffff;
         u16 offset;
         u16 *offsets;
-        loaded = (Unk020982c0B *) data_020f18b4->mUnk_154;
-        offsets = loaded->mUnk_04;
+        loaded = (TextFile *) data_020f18b4->mUnk_154;
+        offsets = loaded->mOffsets;
         offset = offsets[index];
         size = (offsets[index + 1] - offset) << 2;
-        MIi_CpuCopy16((u8 *) loaded + (loaded->mUnk_00 + (offset << 2) + 4), dest, size + 2);
+        MIi_CpuCopy16((u8 *) loaded + (loaded->mTableSize + (offset << 2) + 4), dest, size + 2);
     }
     return size;
 }
 
-u16 *func_02098350(UnkStruct_02097f74 *mgr, Unk020982c0B *file, s32 index) {
-    s32 tableSize = file->mUnk_00;
-    return (u16 *) ((u8 *) file + (tableSize + (file->mUnk_04[index & 0xffff] << 2) + 4));
+u16 *GetTextFileEntry(MessageTextMgr *mgr, TextFile *file, s32 index) {
+    s32 tableSize = file->mTableSize;
+    return (u16 *) ((u8 *) file + (tableSize + (file->mOffsets[index & 0xffff] << 2) + 4));
 }
 
-u32 func_020982c0(Unk02097f4c *args, u32 textId, u16 *dest) {
+u32 LoadMessageText(MessageArgs *args, u32 textId, u16 *dest) {
     u16 raw[4098];
     u32 size;
     u16 *resolved;
@@ -704,7 +704,7 @@ u32 func_020982c0(Unk02097f4c *args, u32 textId, u16 *dest) {
     size = ReadMessageText(args, textId, raw);
     resolved = (u16 *) func_020b20e8((size + 16) * 2);
     ExpandMessageTags(args, ResolveMessageConditions(args, resolved, raw), raw);
-    MIi_CpuCopy16(raw, dest, args->mUnk_28 * 2 + 2);
+    MIi_CpuCopy16(raw, dest, args->mLength * 2 + 2);
     func_020b20b0(resolved);
     return size;
 }
@@ -856,22 +856,22 @@ void SkipMessageBranch(void *args, u16 **source) {
 
 #pragma thumb on
 
-UnkStruct_02097f74::UnkStruct_02097f74() {
-    func_02098950(this);
-    if (data_020f474c == NULL) {
-        data_020f474c = this;
+MessageTextMgr::MessageTextMgr() {
+    ResetMessageArgs(this);
+    if (gMessageTextMgr == NULL) {
+        gMessageTextMgr = this;
     }
-    mUnk_2c = (u16 *) func_020b20e8(0x800);
+    mTextBuffer = (u16 *) func_020b20e8(0x800);
 }
 
-UnkStruct_02097f74::~UnkStruct_02097f74() {
-    if (data_020f474c == this) {
-        data_020f474c = NULL;
+MessageTextMgr::~MessageTextMgr() {
+    if (gMessageTextMgr == this) {
+        gMessageTextMgr = NULL;
     }
-    func_020b20b0(mUnk_2c);
+    func_020b20b0(mTextBuffer);
 }
 
-u16 *func_02098000(UnkStruct_02097f74 *mgr, u32 pokemonId, u8 variant) {
+u16 *GetPokemonName(MessageTextMgr *mgr, u32 pokemonId, u8 variant) {
     u32 variants[4] = {
         0x01f700d5,
         0x01f700d6,
@@ -881,12 +881,12 @@ u16 *func_02098000(UnkStruct_02097f74 *mgr, u32 pokemonId, u8 variant) {
     if (pokemonId == 0xd5) {
         pokemonId = variants[variant];
     }
-    ReadMessageText(mgr, pokemonId | TEXT_ID_POKEMON_NAME, mgr->mUnk_2c);
-    return mgr->mUnk_2c;
+    ReadMessageText(mgr, pokemonId | TEXT_ID_POKEMON_NAME, mgr->mTextBuffer);
+    return mgr->mTextBuffer;
 }
 
 // bunrui: the category text of a pokemon
-u16 *func_02097fc4(UnkStruct_02097f74 *mgr, u32 pokemonId, u8 variant) {
+u16 *GetPokemonBunrui(MessageTextMgr *mgr, u32 pokemonId, u8 variant) {
     u32 variants[4] = {
         0x01f800d5,
         0x01f800d6,
@@ -896,17 +896,17 @@ u16 *func_02097fc4(UnkStruct_02097f74 *mgr, u32 pokemonId, u8 variant) {
     if (pokemonId == 0xd5) {
         pokemonId = variants[variant];
     }
-    ReadMessageText(mgr, pokemonId | TEXT_ID_POKEMON_BUNRUI, mgr->mUnk_2c);
-    return mgr->mUnk_2c;
+    ReadMessageText(mgr, pokemonId | TEXT_ID_POKEMON_BUNRUI, mgr->mTextBuffer);
+    return mgr->mTextBuffer;
 }
 
-u16 *func_02097f74(UnkStruct_02097f74 *mgr, s32 kind, u32 index) {
+u16 *GetKindText(MessageTextMgr *mgr, s32 kind, u32 index) {
     if (gTextKindTable[kind].mHasTags == 0) {
-        ReadMessageText(mgr, index | (gTextKindTable[kind].mFileId << gTextKindTable[kind].mShift), mgr->mUnk_2c);
+        ReadMessageText(mgr, index | (gTextKindTable[kind].mFileId << gTextKindTable[kind].mShift), mgr->mTextBuffer);
     } else {
-        func_020982c0(mgr, index | (gTextKindTable[kind].mFileId << gTextKindTable[kind].mShift), mgr->mUnk_2c);
+        LoadMessageText(mgr, index | (gTextKindTable[kind].mFileId << gTextKindTable[kind].mShift), mgr->mTextBuffer);
     }
-    return mgr->mUnk_2c;
+    return mgr->mTextBuffer;
 }
 
 #pragma thumb off
@@ -914,16 +914,16 @@ u16 *func_02097f74(UnkStruct_02097f74 *mgr, s32 kind, u32 index) {
 
 #pragma thumb on
 
-void CopyMessageArgs(Unk02097f4c *source, Unk02097f4c *dest) {
-    dest->mUnk_08 = source->mUnk_08;
-    dest->mUnk_0a = source->mUnk_0a;
-    dest->mUnk_0c = source->mUnk_0c;
-    dest->mUnk_10 = source->mUnk_10;
-    dest->mUnk_14 = source->mUnk_14;
-    dest->mUnk_18 = source->mUnk_18;
-    dest->mUnk_1c = source->mUnk_1c;
-    dest->mUnk_20 = source->mUnk_20;
-    dest->mUnk_24 = source->mUnk_24;
+void CopyMessageArgs(MessageArgs *source, MessageArgs *dest) {
+    dest->mPokemonId1 = source->mPokemonId1;
+    dest->mPokemonId2 = source->mPokemonId2;
+    dest->mPokemonId3 = source->mPokemonId3;
+    dest->mYakumonoId1 = source->mYakumonoId1;
+    dest->mYakumonoId2 = source->mYakumonoId2;
+    dest->mNumber1 = source->mNumber1;
+    dest->mNumber2 = source->mNumber2;
+    dest->mText1 = source->mText1;
+    dest->mText2 = source->mText2;
 }
 
 #pragma thumb off

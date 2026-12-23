@@ -249,7 +249,7 @@ public:
     ~ObjPlttVramMainMgr() {
         data_020f473c = NULL;
     }
-    virtual s32 func_v0() {
+    virtual s32 HasExtPaletteBank() {
         return GetObjExtPlttBank() != 0;
     }
 };
@@ -262,7 +262,7 @@ public:
     ~ObjPlttVramSubMgr() {
         data_020f4740 = NULL;
     }
-    virtual s32 func_v0() {
+    virtual s32 HasExtPaletteBank() {
         return GetSubObjExtPlttBank() != 0;
     }
 };
@@ -275,7 +275,7 @@ public:
         mUnk_040c = 0;
         mUnk_0410 = 0;
         mUnk_0414 = 0;
-        func_02095c48(&mUnk_0418, b);
+        InitObjCharsVramMgr(&mUnk_0418, b);
         func_0202ac88(&mUnk_3c38);
     }
     virtual ~ObjMgrBase() {}
@@ -288,7 +288,7 @@ public:
     /* 040c */ Obj *mUnk_040c;
     /* 0410 */ Obj *mUnk_0410;
     /* 0414 */ Obj *mUnk_0414;
-    /* 0418 */ Unk02095b54 mUnk_0418;
+    /* 0418 */ ObjCharsVramMgr mUnk_0418;
     /* 3c38 */ u32 mUnk_3c38;
 };
 
@@ -614,7 +614,7 @@ public:
     /* 0c9a4 */ Unk0201a5c8 mUnk_0c9a4;
     /* 0ce6c */ u8 pad_0ce6c[0x30];
     /* 0ce9c */ Unk020f398c mUnk_0ce9c;
-    /* 0ceac */ Unk020f4734 mUnk_0ceac;
+    /* 0ceac */ YakumonoCsv mUnk_0ceac;
     /* 0cec0 */ Unk020f4fc8 mUnk_0cec0;
     /* 0ced4 */ Unk020f4fbc mUnk_0ced4;
     /* 0ceec */ LineScrollMgr mUnk_0ceec;

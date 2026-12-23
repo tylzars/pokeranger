@@ -868,12 +868,12 @@ struct Unk0210b9d8G : public Unk020f1898 {
     }
 };
 
-struct Unk0210b9d8H : public Unk02095958A {
+struct Unk0210b9d8H : public MapObjectRecordView {
     Unk0210b9d8H() {
-        func_02095ad8((u8 *) this);
+        InitMapObjectRecords((u8 *) this);
     }
     ~Unk0210b9d8H() {
-        func_02095ab8((u8 *) this);
+        ReleaseMapObjectRecords((u8 *) this);
     }
 };
 
@@ -1068,8 +1068,8 @@ public:
     /* 08e4 */ Unk0210b9d8F mUnk_08e4;
     /* 0910 */ MapMgr mUnk_0910;
     /* 7ce0 */ UnkStruct_02096d18 mUnk_7ce0;
-    /* b2c4 */ Unk02097f4cB mUnk_b2c4;
-    /* b2f0 */ UnkStruct_02097f74 mUnk_b2f0;
+    /* b2c4 */ ModeMessageArgs mUnk_b2c4;
+    /* b2f0 */ MessageTextMgr mUnk_b2f0;
     /* b320 */ Unk020f4754B mUnk_b320;
     /* b38c */ UnkStruct_02063c04 mUnk_b38c;
     /* b974 */ s32 mUnk_b974;

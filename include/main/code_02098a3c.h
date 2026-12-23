@@ -113,10 +113,10 @@ void func_0209aaa0(s32 a, void *b, u32 c, s32 d);
 class MessageString {
 public:
     MessageString() {
-        func_02098950(&mUnk_1c);
+        ResetMessageArgs(&mUnk_1c);
     }
 
-    /* 00 */ Unk02097f4c mUnk_1c;
+    /* 00 */ MessageArgs mUnk_1c;
 };
 
 class MessageWindow : public MessageString, public MessageBitmap {
@@ -128,8 +128,8 @@ public:
         return ::operator new(a);
     }
     ~MessageWindow();
-    virtual void func_v0();
-    virtual s32 func_v1();
+    virtual void Reset();
+    virtual s32 GetPixelsSize();
     void func_02099e88(MessageWindowObject *b);
     void func_02099bd8(s32 b);
     void func_02099cc0();

@@ -328,7 +328,7 @@ ModeMgr::ModeMgr() : mUnk_00064(NULL), mUnk_00068(0), mUnk_0006c(0) {
     func_020a5ec8(&mUnk_0c850);
     data_020f18b0 = &mUnk_0c9a4;
     func_0202c47c(&mUnk_0ce9c);
-    func_02090c44(&mUnk_0ceac);
+    LoadYakumonoCsv(&mUnk_0ceac);
     func_020b0838(&mUnk_0cec0);
     func_020a92d8(&mUnk_0ced4);
     InitLineScroll(&mUnk_0ceec);
@@ -360,7 +360,7 @@ ModeMgr::~ModeMgr() {
     gLineScrollMgr = NULL;
     func_020a92b4(&mUnk_0ced4);
     func_020b0820(&mUnk_0cec0);
-    func_02090c28(&mUnk_0ceac);
+    ReleaseYakumonoCsv(&mUnk_0ceac);
     func_0202c454(&mUnk_0ce9c);
     data_020f18b0 = NULL;
     func_020a5e8c(&mUnk_0c850);

@@ -171,23 +171,23 @@ s32 Unk0209b244B::func_0209c824(s32 b) {
     switch (mUnk_34[mUnk_28--]) {
         case 0: {
             s32 x = mUnk_34[mUnk_28--];
-            (&data_020f474c->mUnk_18)[mUnk_34[mUnk_28--]] = x;
+            (&gMessageTextMgr->mNumber1)[mUnk_34[mUnk_28--]] = x;
             break;
         }
         case 6: {
             s32 x = mUnk_34[mUnk_28--];
             s32 y = mUnk_34[mUnk_28--];
-            (&data_020f474c->mUnk_08)[y] = func_020a5570(x);
+            (&gMessageTextMgr->mPokemonId1)[y] = func_020a5570(x);
             break;
         }
         case 7: {
             s32 x = mUnk_34[mUnk_28--];
-            (&data_020f474c->mUnk_10)[mUnk_34[mUnk_28--]] = x;
+            (&gMessageTextMgr->mYakumonoId1)[mUnk_34[mUnk_28--]] = x;
             break;
         }
         case 8: {
             s32 x = mUnk_34[mUnk_28--];
-            (&data_020f474c->mUnk_0c)[mUnk_34[mUnk_28--]] = x;
+            (&gMessageTextMgr->mPokemonId3)[mUnk_34[mUnk_28--]] = x;
             break;
         }
         case 1: {
@@ -203,7 +203,7 @@ s32 Unk0209b244B::func_0209c824(s32 b) {
                     if (u != 0) {
                         delete u;
                     }
-                    mUnk_190 = func_0209ac60(1, r7, (s << 16) | r6);
+                    mUnk_190 = ShowCharacterMessage(1, r7, (s << 16) | r6);
                     if ((mUnk_198 | mUnk_19c) != 0) {
                         mUnk_190->func_02099b80(mUnk_19c, mUnk_198);
                         mUnk_198 = 0;
@@ -226,7 +226,7 @@ s32 Unk0209b244B::func_0209c824(s32 b) {
                 if (u != 0) {
                     delete u;
                 }
-                mUnk_190 = func_0209ac60(2, 0, (r7 << 16) | r6);
+                mUnk_190 = ShowCharacterMessage(2, 0, (r7 << 16) | r6);
                 if ((mUnk_198 | mUnk_19c) != 0) {
                     mUnk_190->func_02099b80(mUnk_19c, mUnk_198);
                     mUnk_198 = 0;
@@ -383,7 +383,7 @@ s32 Unk0209b244B::func_0209c41c(s32) {
     s32 r7 = mUnk_34[mUnk_28--];
     Unk02003260A *o = func_02003758(data_020f1884, mUnk_34[mUnk_28--]);
     Vec3 w;
-    w = func_0209b054(data_020f475c, r7);
+    w = GetMapPointPosition(data_020f475c, r7);
     w.y = r5 << 9;
     if (o != 0) {
         o->vfunc_e4(&w, r6);
@@ -677,11 +677,11 @@ s32 Unk0209b244B::func_0209bb10(s32) {
             break;
         }
         case 1: {
-            u = func_0209b054(data_020f475c, mUnk_34[mUnk_28--]);
+            u = GetMapPointPosition(data_020f475c, mUnk_34[mUnk_28--]);
             v.x = u.x;
             v.y = u.y;
             v.z = u.z;
-            w = func_0209b054(data_020f475c, mUnk_34[mUnk_28--]);
+            w = GetMapPointPosition(data_020f475c, mUnk_34[mUnk_28--]);
             s32 x = (w.x - v.x) / 2;
             s32 z = (w.z - v.z) / 2;
             mUnk_34[++mUnk_28] = func_0209af74(data_020f475c, v, x >> 9, z >> 9, q, mUnk_34[74]);

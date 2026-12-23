@@ -116,13 +116,13 @@ void Yakumono::func_020023b8() {
         case 4:
         case 5: {
             int c;
-            Unk02095940B *p = mUnk_520.mUnk_00[1].mUnk_00;
+            AnimChannelCommand *p = mUnk_520.mUnk_00[1].mCommand;
             if (p == 0) {
                 c = 1;
-            } else if (mUnk_520.mUnk_00[1].mUnk_0a == -1) {
+            } else if (mUnk_520.mUnk_00[1].mWaitTimer == -1) {
                 c = 1;
-                if (p->mUnk_00 != 2) {
-                    if (p->mUnk_00 != 24) {
+                if (p->mOp != 2) {
+                    if (p->mOp != 24) {
                         c = 0;
                     }
                 }

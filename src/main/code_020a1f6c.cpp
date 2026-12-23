@@ -93,7 +93,7 @@ s32 Unk0209b244B::func_020a2dfc(s32) {
 s32 Unk0209b244B::func_020a2d88(s32) {
     s32 x = mUnk_34[mUnk_28--];
     s32 y = mUnk_34[mUnk_28--];
-    Vec3 v = func_0209b054(data_020f475c, x);
+    Vec3 v = GetMapPointPosition(data_020f475c, x);
     s32 r = func_0200305c(data_020f1884, y, &v);
     CharacterMgr *g = data_020f1884;
     func_02002e00(g, func_02003758(g, r));
@@ -155,7 +155,7 @@ s32 Unk0209b244B::func_020a2c00(s32) {
 s32 Unk0209b244B::func_020a2b8c(s32) {
     s32 x = mUnk_34[mUnk_28--];
     s32 y = mUnk_34[mUnk_28--];
-    Vec3 v = func_0209b054(data_020f475c, x);
+    Vec3 v = GetMapPointPosition(data_020f475c, x);
     s32 r = func_02002fa4(data_020f1884, y, &v);
     CharacterMgr *g = data_020f1884;
     func_02002e00(g, func_02003758(g, r));
@@ -274,7 +274,7 @@ s32 Unk0209b244B::func_020a2844(s32) {
 
 s32 Unk0209b244B::func_020a27e0(s32) {
     s32 x = mUnk_34[mUnk_28--];
-    Vec3 t = func_0209b054(data_020f475c, mUnk_34[mUnk_28--]);
+    Vec3 t = GetMapPointPosition(data_020f475c, mUnk_34[mUnk_28--]);
     Vec3 v = t;
     data_020f18c8->vfunc_94(mUnk_160)->func_02053adc(&v, x);
     return 3;

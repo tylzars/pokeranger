@@ -39,9 +39,9 @@ s32 Unk0209b244B::func_0209f708(s32 b) {
                 delete r4;
             }
             if (r7 != 0) {
-                mUnk_190 = func_0209ac60(1, r6, z);
+                mUnk_190 = ShowCharacterMessage(1, r6, z);
             } else {
-                mUnk_190 = func_0209ac60(1, r6, y);
+                mUnk_190 = ShowCharacterMessage(1, r6, y);
             }
             if ((mUnk_198 | mUnk_19c) != 0) {
                 mUnk_190->func_02099b80(mUnk_19c, mUnk_198);

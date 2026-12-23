@@ -37,7 +37,7 @@ struct Unk0209b1a4 : public Unk0209b118B {
     /* 0x24 */ s32 *mUnk_24;
     /* 0x28 */ s32 mUnk_28;
     /* 0x2c */ s32 mUnk_2c;
-    /* 0x30 */ Unk0209b054B mUnk_30[0x80];
+    /* 0x30 */ MapPoint mUnk_30[0x80];
     /* 0x430 */ s32 mUnk_430;
     /* 0x434 */ s32 mUnk_434[8];
     /* 0x454 */ s32 mUnk_454;

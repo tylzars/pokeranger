@@ -75,9 +75,9 @@ public:
     /* 2120 */ u8 pad_2120[0xfc];
     /* 221c */ u32 mUnk_221c[0x170];
     /* 27dc */ u8 pad_27dc[0x1cc0];
-    /* 449c */ Unk02096248 mUnk_449c;
+    /* 449c */ TextPrinter mUnk_449c;
     /* 44c0 */ UnkStruct_02096d18 mUnk_44c0;
-    /* 7aa4 */ UnkStruct_02097f74 mUnk_7aa4;
+    /* 7aa4 */ MessageTextMgr mUnk_7aa4;
     /* 7ad4 */ u8 mUnk_7ad4[0x800];
     /* 82d4 */ u8 mUnk_82d4[0x800];
     /* 8ad4 */ u8 mUnk_8ad4[0x800];

@@ -2,18 +2,18 @@
 
 #include "types.h"
 
-typedef struct Unk02095940B {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-} Unk02095940B;
+typedef struct AnimChannelCommand {
+    /* 00 */ s32 mOp;
+    /* 04 */ s16 mArg1;
+    /* 06 */ s16 mArg2;
+} AnimChannelCommand;
 
-typedef struct Unk02095940 {
-    /* 00 */ Unk02095940B *mUnk_00;
-    /* 04 */ s16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
+typedef struct AnimChannel {
+    /* 00 */ AnimChannelCommand *mCommand;
+    /* 04 */ s16 mLoopCount;
+    /* 06 */ s16 mLoopLimit;
     /* 08 */ u16 mUnk_08;
-    /* 0a */ s16 mUnk_0a;
-} Unk02095940;
+    /* 0a */ s16 mWaitTimer;
+} AnimChannel;
 
-void func_02095940(Unk02095940 *channels, s32 channel);
+void ResetAnimChannel(AnimChannel *channels, s32 channel);

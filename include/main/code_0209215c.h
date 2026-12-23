@@ -4,4 +4,4 @@
 
 struct Yakumono;
 
-void func_0209215c(Yakumono *view);
+void ClearYakumonoTotals(Yakumono *view);

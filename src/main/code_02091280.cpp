@@ -92,11 +92,11 @@ s32 Yakumono::func_02002328(s32 a, s32 b, s32 c) {
     p = func_0209202c(this, a, b);
     if (p != 0) {
         data_020f18c8->vfunc_67(c);
-        func_0209215c(this);
+        ClearYakumonoTotals(this);
         func_02091abc(this, p, c);
         mUnk_4f2 = 1;
     } else {
-        p = func_02092260(this, a);
+        p = FindYakumonoEntryById(this, a);
         data_020f18c8->vfunc_32(c, p->mUnk_00, this, 0, 0);
         mUnk_4f2 = 0;
     }
@@ -142,7 +142,7 @@ s32 Yakumono::func_0200233c(s32 a) {
                 return 10;
         }
     }
-    p = func_02092260(this, a);
+    p = FindYakumonoEntryById(this, a);
     if (p != 0) {
         return p->mUnk_1c;
     }
@@ -164,7 +164,7 @@ Vec3 Yakumono::func_02002374(s32 a) {
     Vec3 v;
     Unk02092d04L *p;
     func_020b1468(&v, 0, 0, 0);
-    p = func_02092260(this, a);
+    p = FindYakumonoEntryById(this, a);
     if (p != 0) {
         v.x = p->mUnk_08 << 9;
         v.y = p->mUnk_0a << 9;
@@ -413,7 +413,7 @@ s32 func_02091548(Yakumono *a, s32 b, s32 c) {
 
 s32 func_020914f8(Yakumono *a, s32 b, s32 c) {
     if (c > 0 && c < 23) {
-        s32 d = data_020f4734->mUnk_0c[c].mUnk_00;
+        s32 d = gYakumonoCsv->mAnimList[c].mCommands;
         if (d == 0) {
             return 0;
         }
@@ -428,11 +428,11 @@ void func_020914e4(Yakumono *a, s32 b) {
 }
 
 s32 func_0209149c(Yakumono *a) {
-    if (a->mUnk_520.mUnk_00[0].mUnk_00 == 0) {
+    if (a->mUnk_520.mUnk_00[0].mCommand == 0) {
         return 1;
     }
-    if (a->mUnk_520.mUnk_00[0].mUnk_0a == -1) {
-        s32 x = a->mUnk_520.mUnk_00[0].mUnk_00->mUnk_00;
+    if (a->mUnk_520.mUnk_00[0].mWaitTimer == -1) {
+        s32 x = a->mUnk_520.mUnk_00[0].mCommand->mOp;
         s32 r = 1;
         if (x != 2 && x != 24) {
             r = 0;

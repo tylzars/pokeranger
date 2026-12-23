@@ -6,38 +6,39 @@
 
 class MessageBitmap;
 
-struct Unk02097e70 {
+struct PixelByte {
     static void *operator new[](unsigned long a) {
         return func_020b20e8(a);
     }
-    /* 00 */ u8 mUnk_00;
+    /* 00 */ u8 mValue;
 };
 
-void func_02097ea4(MessageBitmap *bitmap, s32 tileWidth, s32 tileHeight, u8 *pixels);
-void func_02097ed8(MessageBitmap *bitmap, s32 proportional);
+void InitMessageBitmap(MessageBitmap *bitmap, s32 tileWidth, s32 tileHeight, u8 *pixels);
+void SetMessageProportional(MessageBitmap *bitmap, s32 proportional);
 
-struct Unk02096248B;
+struct FontData;
 
 #define MESSAGE_BITMAP_OWNS_PIXELS 1
+#define MESSAGE_BITMAP_PROPORTIONAL 2
 class MessageBitmap {
 public:
     MessageBitmap();
-    virtual void func_v0();
-    virtual s32 func_v1();
+    virtual void Reset();
+    virtual s32 GetPixelsSize();
     ~MessageBitmap();
 
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 mUnk_08;
-    /* 09 */ u8 mUnk_09;
+    /* 04 */ s32 mFlags;
+    /* 08 */ u8 mTileWidth;
+    /* 09 */ u8 mTileHeight;
     /* 0a */ u8 pad_0a[0x2];
-    /* 0c */ u8 *mUnk_0c;
-    /* 10 */ u8 mUnk_10;
-    /* 11 */ u8 mUnk_11;
-    /* 12 */ u8 mUnk_12;
-    /* 13 */ u8 mUnk_13;
-    /* 14 */ u8 mUnk_14;
+    /* 0c */ u8 *mPixels;
+    /* 10 */ u8 mTextColor;
+    /* 11 */ u8 mBackColor;
+    /* 12 */ u8 mSecondColor;
+    /* 13 */ u8 mPenX;
+    /* 14 */ u8 mPenY;
     /* 15 */ u8 pad_15[0x3];
-    /* 18 */ Unk02096248B *mUnk_18;
+    /* 18 */ FontData *mFont;
 };
 
 extern MessageBitmap *gMessageBitmap;

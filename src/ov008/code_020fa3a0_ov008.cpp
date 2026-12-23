@@ -64,7 +64,7 @@ static inline Unk020f4fd0 *func_ov008_020fb0c0_inline2() {
     Unk020f4fd0 *g;
     UnkStruct_020e89dc *e;
     s32 i;
-    Unk02096248B *r;
+    FontData *r;
     g = data_020f4fd0;
     if (g->mUnk_00 == 0) {
         e = data_ov008_020fcfac;
@@ -74,23 +74,23 @@ static inline Unk020f4fd0 *func_ov008_020fb0c0_inline2() {
                 break;
             }
         }
-        r = new Unk02096248B;
+        r = new FontData;
         if (r != 0) {
             u8 b = e->mUnk_0d;
             s = e->mUnk_08;
             u = e->mUnk_04;
-            r->mUnk_08 = e->mUnk_0c;
-            r->mUnk_09 = b;
+            r->mCellWidth = e->mUnk_0c;
+            r->mGlyphHeight = b;
             func_020b46d8(&f, u);
             n = func_020b4554(&f);
-            r->mUnk_00 = (u8 *) func_020b20e8(n);
-            func_020b44a0(&f, r->mUnk_00, 0);
-            DC_FlushRange(r->mUnk_00, n);
+            r->mGlyphs = (u8 *) func_020b20e8(n);
+            func_020b44a0(&f, r->mGlyphs, 0);
+            DC_FlushRange(r->mGlyphs, n);
             func_020b45b8(&f, s);
             n = func_020b4554(&f);
-            r->mUnk_04 = (u8 *) func_020b20e8(n);
-            func_020b44a0(&f, r->mUnk_04, 0);
-            DC_FlushRange(r->mUnk_04, n);
+            r->mWidths = (u8 *) func_020b20e8(n);
+            func_020b44a0(&f, r->mWidths, 0);
+            DC_FlushRange(r->mWidths, n);
             if (func_ov008_020fb0c0_inline(&f) != 0) {
                 FS_CloseFile(&f);
             }
@@ -124,11 +124,11 @@ static inline void func_ov008_020fb0c0_inline6(Unk02001af4 *a) {
     a->mUnk_01 = a->mUnk_00;
 }
 
-static inline void func_ov008_020fb0c0_inline7(Unk02096248 *a, u32 b) {
+static inline void func_ov008_020fb0c0_inline7(TextPrinter *a, u32 b) {
     if (b == 94) {
         b = 0x1a9;
     }
-    func_0209654c(a, (u16) b);
+    PrintChar(a, (u16) b);
 }
 
 ModeStaffroll::ModeStaffroll() {
@@ -178,21 +178,21 @@ ModeStaffroll::ModeStaffroll() {
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0xe000;
     r7 = (u32 *) func_020b20e8(0x9880);
     Unk020f4fd0 g;
-    Unk02096248 font;
+    TextPrinter font;
     Unk020b4f84 u;
     u32 buf[32];
     FSFile f1;
     FSFile f2;
     FSFile f3;
     Unk020f4fd0 *gp = func_ov008_020fb0c0_inline2();
-    func_02096468(&font, gp->mUnk_00);
+    SetTextFont(&font, gp->mUnk_00);
     for (i = 0; i < 0x131; i++) {
-        func_02096610(&font, 1, 2, r7 + i * 32);
-        func_02096524(&font);
-        func_020965f0(&font, 1, 1);
+        SetTextBuffer(&font, 1, 2, r7 + i * 32);
+        ClearTextBuffer(&font);
+        SetTextPos(&font, 1, 1);
         func_ov008_020fb0c0_inline7(&font, i + 32);
-        func_02096610(&font, 1, 2, buf);
-        func_02096524(&font);
+        SetTextBuffer(&font, 1, 2, buf);
+        ClearTextBuffer(&font);
         for (j = 0; j < 32; j++) {
             s32 t = (s32) ((j << 12) & 0xffff) >> 4;
             a0 = data_020df688[t * 2 + 1];
@@ -211,7 +211,7 @@ ModeStaffroll::ModeStaffroll() {
             } else {
                 b0 = 0;
             }
-            func_020965f0(&font, a0 + 1, b0 + 1);
+            SetTextPos(&font, a0 + 1, b0 + 1);
             func_ov008_020fb0c0_inline7(&font, i + 32);
             for (k = 0; k < 128; k++) {
                 ((u8(*)[128]) r7)[i][k] |= (((u8 *) buf)[k] << 1) & 0xff;
@@ -299,7 +299,7 @@ ModeStaffroll::ModeStaffroll() {
     while (t1[i] != 0 && *t1[i] != 0) {
         w = 0;
         for (j = 0; t1[i][j] != 0; j++) {
-            w += func_02096248(&font, t1[i][j]) + 1;
+            w += GetGlyphWidth(&font, t1[i][j]) + 1;
         }
         x = (256 - w) / 2;
         for (j = 0; t1[i][j] != 0; j++) {
@@ -314,7 +314,7 @@ ModeStaffroll::ModeStaffroll() {
                     c = 32;
                 }
                 new (o) Unk020fa8b0B(x, y, c, e);
-                x += func_02096248(&font, c) + 1;
+                x += GetGlyphWidth(&font, c) + 1;
             } else {
                 x += 10;
             }
@@ -324,7 +324,7 @@ ModeStaffroll::ModeStaffroll() {
         while (*p != 0) {
             d = 0;
             for (j = 0; p[j] != 10 && p[j] != 32 && p[j] != 0; j++) {
-                d += func_02096248(&font, p[j]) + 1;
+                d += GetGlyphWidth(&font, p[j]) + 1;
             }
             if (p[j] == 32) {
                 z = 123 - d;
@@ -335,7 +335,7 @@ ModeStaffroll::ModeStaffroll() {
                         c = 32;
                     }
                     new (o) Unk020fa8b0B(z, y, c, 0);
-                    z += func_02096248(&font, c) + 1;
+                    z += GetGlyphWidth(&font, c) + 1;
                 }
                 p = p + (j + 1);
                 x = 133;
@@ -349,7 +349,7 @@ ModeStaffroll::ModeStaffroll() {
                     c = 32;
                 }
                 new (o) Unk020fa8b0B(x, y, c, 0);
-                x += func_02096248(&font, c) + 1;
+                x += GetGlyphWidth(&font, c) + 1;
             }
             while (*p != 10 && *p != 0) {
                 p++;

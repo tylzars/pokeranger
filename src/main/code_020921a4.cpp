@@ -40,7 +40,7 @@ static inline BOOL func_02092a58_inline(s32 kind) {
     return FALSE;
 }
 
-void func_02092c24(Yakumono *yakumono) {
+void CheckYakumonoHits(Yakumono *yakumono) {
     HitAreaList *list;
     HitArea *area;
     Yakumono *none;
@@ -337,7 +337,7 @@ void Yakumono::vfunc_0c() {
     }
 }
 
-void func_020922dc(Yakumono *yakumono) {
+void DrawYakumonoShadow(Yakumono *yakumono) {
     s32 alpha;
     s32 shadowAlpha;
     if (((UnkStruct_020346f0 *) yakumono)->func_020043d8() != 0) {
@@ -365,7 +365,7 @@ void func_020922dc(Yakumono *yakumono) {
     }
 }
 
-Unk02092d04L *func_02092260(Yakumono *yakumono, s32 entryId) {
+Unk02092d04L *FindYakumonoEntryById(Yakumono *yakumono, s32 entryId) {
     s32 i;
     Unk020f4734C *group;
     s32 j;

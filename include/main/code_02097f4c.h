@@ -30,31 +30,31 @@
 #define TEXT_ID_POKEMON_BUNRUI 0x01f80000
 #define TEXT_ID_MAP_NAME 0x01f90000
 #define TEXT_ID_SCENARIO_NAME 0x01f60000
-struct Unk02097f4c {
-    /* 0x00 */ u8 mUnk_00;
+struct MessageArgs {
+    /* 0x00 */ u8 mNoZeroPad;
     /* 0x01 */ u8 pad_01[0x3];
-    /* 0x04 */ s32 mUnk_04;
-    /* 0x08 */ u16 mUnk_08;
-    /* 0x0a */ u16 mUnk_0a;
-    /* 0x0c */ u16 mUnk_0c;
+    /* 0x04 */ s32 mDigitCount;
+    /* 0x08 */ u16 mPokemonId1;
+    /* 0x0a */ u16 mPokemonId2;
+    /* 0x0c */ u16 mPokemonId3;
     /* 0x0e */ u8 pad_0e[0x2];
-    /* 0x10 */ u32 mUnk_10;
-    /* 0x14 */ u32 mUnk_14;
-    /* 0x18 */ u32 mUnk_18;
-    /* 0x1c */ u32 mUnk_1c;
-    /* 0x20 */ u32 mUnk_20;
-    /* 0x24 */ u32 mUnk_24;
-    /* 0x28 */ u16 mUnk_28;
+    /* 0x10 */ u32 mYakumonoId1;
+    /* 0x14 */ u32 mYakumonoId2;
+    /* 0x18 */ u32 mNumber1;
+    /* 0x1c */ u32 mNumber2;
+    /* 0x20 */ u32 mText1;
+    /* 0x24 */ u32 mText2;
+    /* 0x28 */ u16 mLength;
 };
 
-void CopyMessageArgs(Unk02097f4c *source, Unk02097f4c *dest);
+void CopyMessageArgs(MessageArgs *source, MessageArgs *dest);
 
-class UnkStruct_02097f74 : public Unk02097f4c {
+class MessageTextMgr : public MessageArgs {
 public:
-    UnkStruct_02097f74();
-    ~UnkStruct_02097f74();
+    MessageTextMgr();
+    ~MessageTextMgr();
 
-    /* 2c */ u16 *mUnk_2c;
+    /* 2c */ u16 *mTextBuffer;
 };
 
 struct TextKindRow {
@@ -68,9 +68,9 @@ struct TextFileRow {
     /* 04 */ const char *mPath;
 };
 
-u16 *func_02097f74(UnkStruct_02097f74 *mgr, s32 kind, u32 index);
-u16 *func_02097fc4(UnkStruct_02097f74 *mgr, u32 pokemonId, u8 variant);
-u16 *func_02098000(UnkStruct_02097f74 *mgr, u32 pokemonId, u8 variant);
+u16 *GetKindText(MessageTextMgr *mgr, s32 kind, u32 index);
+u16 *GetPokemonBunrui(MessageTextMgr *mgr, u32 pokemonId, u8 variant);
+u16 *GetPokemonName(MessageTextMgr *mgr, u32 pokemonId, u8 variant);
 
 void SkipMessageBranch(void *args, u16 **source);
 void CopyMessageBranch(void *args, u16 **dest, u16 **source);
@@ -79,12 +79,12 @@ BOOL TestMessageCondition(void *args, s32 code, s32 value, s32 operand, s32 comp
 
 u16 *ResolveMessageConditions(void *args, u16 *dest, u16 *source, ...);
 
-struct Unk02097f4c;
-class UnkStruct_02097f74;
+struct MessageArgs;
+class MessageTextMgr;
 
-struct Unk020982c0B {
-    /* 0x00 */ s32 mUnk_00;
-    /* 0x04 */ u16 mUnk_04[1];
+struct TextFile {
+    /* 0x00 */ s32 mTableSize;
+    /* 0x04 */ u16 mOffsets[1];
 };
 
 struct Unk020982c0C {
@@ -92,10 +92,10 @@ struct Unk020982c0C {
     /* 0x04 */ u16 mUnk_04[400];
 };
 
-u32 func_020982c0(Unk02097f4c *args, u32 textId, u16 *dest);
-u16 *func_02098350(UnkStruct_02097f74 *mgr, Unk020982c0B *file, s32 index);
-u32 ReadMessageText(Unk02097f4c *args, u32 textId, u16 *dest);
-u16 *ExpandMessageTags(Unk02097f4c *args, u16 *source, u16 *dest);
+u32 LoadMessageText(MessageArgs *args, u32 textId, u16 *dest);
+u16 *GetTextFileEntry(MessageTextMgr *mgr, TextFile *file, s32 index);
+u32 ReadMessageText(MessageArgs *args, u32 textId, u16 *dest);
+u16 *ExpandMessageTags(MessageArgs *args, u16 *source, u16 *dest);
 
 s32 GetMessageCodeLength(void *args, s32 code);
 
@@ -103,15 +103,15 @@ u16 *AppendText(void *args, u16 *dest, u16 *source);
 
 u16 *CopyText(void *args, u16 *dest, u16 *source);
 
-void ResetModeMessageArgs(Unk02097f4c *args);
+void ResetModeMessageArgs(MessageArgs *args);
 
-struct Unk02097f4cB : public Unk02097f4c {
-    Unk02097f4cB() {
+struct ModeMessageArgs : public MessageArgs {
+    ModeMessageArgs() {
         ResetModeMessageArgs(this);
     }
 };
 
-void func_02098950(Unk02097f4c *args);
+void ResetMessageArgs(MessageArgs *args);
 void CopyAsciiText(u16 *dest, char *source);
 const char *GetTextFilePath(u32 textId);
 void FixNameCase(u16 *name);

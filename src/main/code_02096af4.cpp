@@ -85,8 +85,8 @@ void func_020978d4(MsgWindow *a) {
             a->mUnk_a54 = a->mUnk_a54 - 1;
             return;
         }
-        if (a->mUnk_628.mUnk_1c != 0) {
-            func_020964d4(&a->mUnk_628);
+        if (a->mUnk_628.mScrollRemaining != 0) {
+            ScrollRemainingTextRows(&a->mUnk_628);
             a->mUnk_64d = 1;
             return;
         }
@@ -104,9 +104,9 @@ void func_020978d4(MsgWindow *a) {
 
 void func_02097838(MsgWindow *a) {
     if (a->mUnk_64d != 0) {
-        DC_FlushRange(a->mUnk_628.mUnk_04, a->mUnk_628.mUnk_08);
-        u32 *p = a->mUnk_628.mUnk_04;
-        a->mUnk_a68(p, func_02097604(a), a->mUnk_628.mUnk_08);
+        DC_FlushRange(a->mUnk_628.mPixels, a->mUnk_628.mPixelsSize);
+        u32 *p = a->mUnk_628.mPixels;
+        a->mUnk_a68(p, func_02097604(a), a->mUnk_628.mPixelsSize);
         a->mUnk_64d = 0;
     }
     if (a->mUnk_64c != 0) {
@@ -150,26 +150,26 @@ void func_020977b0(MsgWindow *a) {
 }
 
 void func_02097794(MsgWindow *a, s32 b) {
-    func_0209654c(&a->mUnk_628, b);
+    PrintChar(&a->mUnk_628, b);
     a->mUnk_64d = 1;
 }
 
 void func_02097778(MsgWindow *a) {
-    func_02096524(&a->mUnk_628);
+    ClearTextBuffer(&a->mUnk_628);
     a->mUnk_64d = 1;
 }
 
 void func_02097768(MsgWindow *a) {
-    func_020964f8(&a->mUnk_628);
+    PrintTextNewline(&a->mUnk_628);
 }
 
 void func_0209774c(MsgWindow *a) {
-    func_020964d4(&a->mUnk_628);
+    ScrollRemainingTextRows(&a->mUnk_628);
     a->mUnk_64d = 1;
 }
 
 s32 func_02097738(MsgWindow *a) {
-    if (a->mUnk_628.mUnk_1c != 0) {
+    if (a->mUnk_628.mScrollRemaining != 0) {
         return 1;
     }
     return 0;
@@ -184,17 +184,17 @@ void func_02097718(MsgWindow *a) {
 }
 
 void func_02097708(MsgWindow *a, u8 b, u8 c, u8 d) {
-    func_02096608(&a->mUnk_628, b, c, d);
+    SetTextColors(&a->mUnk_628, b, c, d);
 }
 
 u32 func_020976f4(MsgWindow *a) {
     s32 t = (a->mUnk_011 + a->mUnk_017) * 8;
-    return t + a->mUnk_628.mUnk_0b;
+    return t + a->mUnk_628.mPenX;
 }
 
 u32 func_020976e0(MsgWindow *a) {
     s32 t = (a->mUnk_012 + a->mUnk_018) * 8;
-    return t + a->mUnk_628.mUnk_0c;
+    return t + a->mUnk_628.mPenY;
 }
 
 void func_0209762c(MsgWindow *a) {
@@ -217,7 +217,7 @@ void func_0209762c(MsgWindow *a) {
             a->mUnk_a50 = a->mUnk_a50 + 1;
             return;
     }
-    func_0209654c(&a->mUnk_628, v);
+    PrintChar(&a->mUnk_628, v);
     a->mUnk_64d = 1;
     a->mUnk_a54 = a->mUnk_a58;
     a->mUnk_a50 = a->mUnk_a50 + 1;
@@ -276,12 +276,12 @@ void MsgWindow::func_v2() {
     }
 }
 
-Unk02096248B *func_02097440(Unk02096248B **a, s32 b) {
+FontData *func_02097440(FontData **a, s32 b) {
     if (a[b] == 0) {
         FSFile f;
         Unk020ebd00 *e = data_020ebd00;
         s32 i;
-        Unk02096248B *r;
+        FontData *r;
         for (i = 0; i < 1; i++) {
             Unk020ebd00 *h = &data_020ebd00[i];
             if (b == h->mUnk_00) {
@@ -289,24 +289,24 @@ Unk02096248B *func_02097440(Unk02096248B **a, s32 b) {
                 break;
             }
         }
-        r = new Unk02096248B;
+        r = new FontData;
         if (r != 0) {
             u8 d = e->mUnk_0d;
             const char *s = e->mUnk_08;
             const char *u = e->mUnk_04;
             u32 n;
-            r->mUnk_08 = e->mUnk_0c;
-            r->mUnk_09 = d;
+            r->mCellWidth = e->mUnk_0c;
+            r->mGlyphHeight = d;
             func_020b46d8(&f, u);
             n = func_020b4554(&f);
-            r->mUnk_00 = (u8 *) func_020b20e8(n);
-            func_020b44a0(&f, r->mUnk_00, 0);
-            DC_FlushRange(r->mUnk_00, n);
+            r->mGlyphs = (u8 *) func_020b20e8(n);
+            func_020b44a0(&f, r->mGlyphs, 0);
+            DC_FlushRange(r->mGlyphs, n);
             func_020b45b8(&f, s);
             n = func_020b4554(&f);
-            r->mUnk_04 = (u8 *) func_020b20e8(n);
-            func_020b44a0(&f, r->mUnk_04, 0);
-            DC_FlushRange(r->mUnk_04, n);
+            r->mWidths = (u8 *) func_020b20e8(n);
+            func_020b44a0(&f, r->mWidths, 0);
+            DC_FlushRange(r->mWidths, n);
             if (func_02097160_inline(&f) != 0) {
                 FS_CloseFile(&f);
             }

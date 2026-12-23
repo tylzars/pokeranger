@@ -20,7 +20,7 @@ const WindowPreset gWindowPresets[8] = {
 
 const WindowPreset *gCurrentWindowPreset;
 
-MessageWindow *func_0209accc(u8 kind) {
+MessageWindow *SetupMessageWindow(u8 kind) {
     UnkStruct_020ad118 scope;
     MessageWindow *window;
     const WindowPreset *preset;
@@ -51,19 +51,19 @@ MessageWindow *func_0209accc(u8 kind) {
         window->mUnk_4c = kind;
     } else {
         window->func_0209a350();
-        window->func_v0();
+        window->Reset();
     }
-    Unk02097f4c *dest = (Unk02097f4c *) window;
+    MessageArgs *dest = (MessageArgs *) window;
     if (window != NULL) {
         dest = &window->mUnk_1c;
     }
-    CopyMessageArgs((Unk02097f4c *) data_020f474c, dest);
+    CopyMessageArgs((MessageArgs *) gMessageTextMgr, dest);
     return window;
 }
 
-MessageWindow *func_0209ac60(u8 kind, s32 speakerId, s32 textId) {
+MessageWindow *ShowCharacterMessage(u8 kind, s32 speakerId, s32 textId) {
     Unk02003260A *speaker = func_02003758(data_020f1884, speakerId);
-    MessageWindow *window = func_0209accc(kind);
+    MessageWindow *window = SetupMessageWindow(kind);
     if (speaker != NULL) {
         if (speaker->vfunc_08() == 3 || speaker->vfunc_08() == 4) {
             window->func_02099bd8(2);
@@ -77,17 +77,18 @@ MessageWindow *func_0209ac60(u8 kind, s32 speakerId, s32 textId) {
     return window;
 }
 
-MessageWindow *func_0209ac38(u8 kind, s32 textId, s32 pokemonId1, s32 pokemonId2, s32 yakumonoId1, s32 yakumonoId2) {
-    MessageWindow *window = func_0209accc(kind);
-    window->mUnk_1c.mUnk_08 = pokemonId1;
-    window->mUnk_1c.mUnk_0a = pokemonId2;
-    window->mUnk_1c.mUnk_10 = yakumonoId1;
-    window->mUnk_1c.mUnk_14 = yakumonoId2;
+MessageWindow *ShowMessageWithArgs(u8 kind, s32 textId, s32 pokemonId1, s32 pokemonId2, s32 yakumonoId1,
+                                   s32 yakumonoId2) {
+    MessageWindow *window = SetupMessageWindow(kind);
+    window->mUnk_1c.mPokemonId1 = pokemonId1;
+    window->mUnk_1c.mPokemonId2 = pokemonId2;
+    window->mUnk_1c.mYakumonoId1 = yakumonoId1;
+    window->mUnk_1c.mYakumonoId2 = yakumonoId2;
     func_02099e20(window, textId);
     return window;
 }
 
-BOOL func_0209ac08(u8 kind) {
+BOOL IsMessageWindowBusy(u8 kind) {
     MessageWindow *window = func_02098a8c(data_020f4754, kind);
     if (window != NULL) {
         if ((window->mUnk_4d & 8) > 0) {
@@ -98,14 +99,14 @@ BOOL func_0209ac08(u8 kind) {
     return FALSE;
 }
 
-void func_0209abe0(u8 kind) {
+void CloseMessageWindow(u8 kind) {
     MessageWindow *window = func_02098a8c(data_020f4754, kind);
     if (window != NULL) {
         window->mUnk_4d |= 7;
     }
 }
 
-BOOL func_0209abc0(u8 kind) {
+BOOL IsMessageWindowClosed(u8 kind) {
     if (func_02098a8c(data_020f4754, kind) == NULL) {
         return TRUE;
     }

@@ -77,8 +77,8 @@ public:
     /* 00ac */ Unk02014c24 mUnk_00ac;
     /* 3180 */ BgMgr mUnk_3180;
     /* 31d0 */ Unk020f4fd0 mUnk_31d0;
-    /* 31d4 */ Unk02097f4cB mUnk_31d4;
-    /* 3200 */ UnkStruct_02097f74 mUnk_3200;
+    /* 31d4 */ ModeMessageArgs mUnk_31d4;
+    /* 3200 */ MessageTextMgr mUnk_3200;
     /* 3230 */ Unk020f4754B mUnk_3230;
     /* 329c */ MessageWindow *mUnk_329c;
     /* 32a0 */ u8 mUnk_32a0[0x800];

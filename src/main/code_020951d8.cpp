@@ -44,7 +44,7 @@ void func_0209587c(Unk02092d04B *a) {
     a->mUnk_4e = a->mUnk_50;
     a->mUnk_20 = -1;
     for (s32 i = 0; i < 2; i++) {
-        func_02095940(a->mUnk_00, i);
+        ResetAnimChannel(a->mUnk_00, i);
     }
 }
 
@@ -95,120 +95,120 @@ void func_020956f8(Unk02092d04B *a, s32 b) {
     }
 }
 
-void func_020953ec(Unk02092d04B *a, Unk02095940 *b, Yakumono *c) {
-    if (b->mUnk_00 == 0) {
+void func_020953ec(Unk02092d04B *a, AnimChannel *b, Yakumono *c) {
+    if (b->mCommand == 0) {
         return;
     }
-    s32 n = b->mUnk_0a;
+    s32 n = b->mWaitTimer;
     if (n <= 0) {
         return;
     }
     if (n == -1) {
         return;
     }
-    b->mUnk_0a = n - 1;
-    while (b->mUnk_0a == 0) {
-        switch (b->mUnk_00->mUnk_00) {
+    b->mWaitTimer = n - 1;
+    while (b->mWaitTimer == 0) {
+        switch (b->mCommand->mOp) {
             case 0:
                 break;
             case 1:
-                b->mUnk_0a = b->mUnk_00->mUnk_04;
+                b->mWaitTimer = b->mCommand->mArg1;
                 break;
             case 2:
-                b->mUnk_0a = -1;
-                b->mUnk_00--;
+                b->mWaitTimer = -1;
+                b->mCommand--;
                 break;
             case 24:
-                a->mUnk_1c = (s32) (b->mUnk_00 + 1);
-                b->mUnk_0a = -1;
-                b->mUnk_00--;
+                a->mUnk_1c = (s32) (b->mCommand + 1);
+                b->mWaitTimer = -1;
+                b->mCommand--;
                 break;
             case 3:
-                b->mUnk_04 = 0;
-                b->mUnk_06 = b->mUnk_00->mUnk_04;
+                b->mLoopCount = 0;
+                b->mLoopLimit = b->mCommand->mArg1;
                 break;
             case 4:
-                if (b->mUnk_06 != -1) {
-                    b->mUnk_04 = b->mUnk_04 + 1;
-                    if (b->mUnk_04 >= b->mUnk_06) {
+                if (b->mLoopLimit != -1) {
+                    b->mLoopCount = b->mLoopCount + 1;
+                    if (b->mLoopCount >= b->mLoopLimit) {
                         break;
                     }
                 }
-                while (b->mUnk_00->mUnk_00 != 3) {
-                    b->mUnk_00--;
+                while (b->mCommand->mOp != 3) {
+                    b->mCommand--;
                 }
                 break;
             case 5:
-                a->mUnk_48 = b->mUnk_00->mUnk_04;
-                a->mUnk_4a = b->mUnk_00->mUnk_06;
+                a->mUnk_48 = b->mCommand->mArg1;
+                a->mUnk_4a = b->mCommand->mArg2;
                 break;
             case 6:
-                a->mUnk_48 = b->mUnk_00->mUnk_04 +
-                             func_020b2bd4(&data_020f44bc->mUnk_04, b->mUnk_00->mUnk_06 - b->mUnk_00->mUnk_04 + 1);
+                a->mUnk_48 = b->mCommand->mArg1 +
+                             func_020b2bd4(&data_020f44bc->mUnk_04, b->mCommand->mArg2 - b->mCommand->mArg1 + 1);
                 break;
             case 7:
-                a->mUnk_4a = b->mUnk_00->mUnk_04 +
-                             func_020b2bd4(&data_020f44bc->mUnk_04, b->mUnk_00->mUnk_06 - b->mUnk_00->mUnk_04 + 1);
+                a->mUnk_4a = b->mCommand->mArg1 +
+                             func_020b2bd4(&data_020f44bc->mUnk_04, b->mCommand->mArg2 - b->mCommand->mArg1 + 1);
                 break;
             case 8:
-                a->mUnk_48 = a->mUnk_48 + b->mUnk_00->mUnk_04;
-                a->mUnk_4a = a->mUnk_4a + b->mUnk_00->mUnk_06;
+                a->mUnk_48 = a->mUnk_48 + b->mCommand->mArg1;
+                a->mUnk_4a = a->mUnk_4a + b->mCommand->mArg2;
                 break;
             case 25: {
                 Vec3 v = *func_02094474(c);
-                v.z += b->mUnk_00->mUnk_04 << 9;
+                v.z += b->mCommand->mArg1 << 9;
                 func_0209442c(c, &v);
                 break;
             }
             case 9:
-                c->mUnk_80 = c->mUnk_80 - (b->mUnk_00->mUnk_04 << 16) / 360;
+                c->mUnk_80 = c->mUnk_80 - (b->mCommand->mArg1 << 16) / 360;
                 break;
             case 10:
                 a->mUnk_8e = a->mUnk_8c;
-                a->mUnk_90 = b->mUnk_00->mUnk_06;
+                a->mUnk_90 = b->mCommand->mArg2;
                 a->mUnk_92 = 0;
-                a->mUnk_94 = b->mUnk_00->mUnk_04;
+                a->mUnk_94 = b->mCommand->mArg1;
                 break;
             case 11:
-                StartColorFade(&a->mUnk_68, 0x7fff, 31, b->mUnk_00->mUnk_04);
+                StartColorFade(&a->mUnk_68, 0x7fff, 31, b->mCommand->mArg1);
                 break;
             case 12:
-                StartColorFade(&a->mUnk_54, 0, 31, b->mUnk_00->mUnk_04);
+                StartColorFade(&a->mUnk_54, 0, 31, b->mCommand->mArg1);
                 break;
             case 13:
-                StartColorFade(&a->mUnk_54, 0x7fff, 31, b->mUnk_00->mUnk_04);
-                StartColorFade(&a->mUnk_68, 0, 31, b->mUnk_00->mUnk_04);
+                StartColorFade(&a->mUnk_54, 0x7fff, 31, b->mCommand->mArg1);
+                StartColorFade(&a->mUnk_68, 0, 31, b->mCommand->mArg1);
                 break;
             case 14:
                 a->mUnk_7d = a->mUnk_7c;
-                a->mUnk_7e = b->mUnk_00->mUnk_06;
+                a->mUnk_7e = b->mCommand->mArg2;
                 a->mUnk_80 = 0;
-                a->mUnk_82 = b->mUnk_00->mUnk_04;
+                a->mUnk_82 = b->mCommand->mArg1;
                 break;
             case 23:
-                a->mUnk_4e = b->mUnk_00->mUnk_04;
-                a->mUnk_50 = b->mUnk_00->mUnk_06;
+                a->mUnk_4e = b->mCommand->mArg1;
+                a->mUnk_50 = b->mCommand->mArg2;
                 break;
             case 15:
-                a->mUnk_4e = b->mUnk_00->mUnk_04 +
-                             func_020b2bd4(&data_020f44bc->mUnk_04, b->mUnk_00->mUnk_06 - b->mUnk_00->mUnk_04 + 1);
+                a->mUnk_4e = b->mCommand->mArg1 +
+                             func_020b2bd4(&data_020f44bc->mUnk_04, b->mCommand->mArg2 - b->mCommand->mArg1 + 1);
                 break;
             case 16:
-                a->mUnk_50 = b->mUnk_00->mUnk_04 +
-                             func_020b2bd4(&data_020f44bc->mUnk_04, b->mUnk_00->mUnk_06 - b->mUnk_00->mUnk_04 + 1);
+                a->mUnk_50 = b->mCommand->mArg1 +
+                             func_020b2bd4(&data_020f44bc->mUnk_04, b->mCommand->mArg2 - b->mCommand->mArg1 + 1);
                 break;
             case 17:
-                func_02095758(a, c, b->mUnk_00->mUnk_04);
+                func_02095758(a, c, b->mCommand->mArg1);
                 break;
             case 18:
                 a->mUnk_88 = 0;
-                a->mUnk_8a = b->mUnk_00->mUnk_04;
+                a->mUnk_8a = b->mCommand->mArg1;
                 break;
             case 19:
-                func_020956f8(a, b->mUnk_00->mUnk_04);
+                func_020956f8(a, b->mCommand->mArg1);
                 break;
             case 20:
-                func_02091574(c, b->mUnk_00->mUnk_04);
+                func_02091574(c, b->mCommand->mArg1);
                 break;
             case 21:
                 func_02003d4c((Unk02003260A *) c, 1);
@@ -217,16 +217,16 @@ void func_020953ec(Unk02092d04B *a, Unk02095940 *b, Yakumono *c) {
                 func_02003d4c((Unk02003260A *) c, 0);
                 break;
             case 26:
-                if (b->mUnk_00->mUnk_04 == 0) {
-                    func_02093698(c, b->mUnk_00->mUnk_06);
+                if (b->mCommand->mArg1 == 0) {
+                    func_02093698(c, b->mCommand->mArg2);
                 } else {
-                    func_020936cc(c, b->mUnk_00->mUnk_04);
+                    func_020936cc(c, b->mCommand->mArg1);
                 }
                 break;
             case 27:
                 break;
         }
-        b->mUnk_00++;
+        b->mCommand++;
     }
 }
 
@@ -287,8 +287,8 @@ void func_02095264(Unk02092d04B *a, Yakumono *b, int c) {
 }
 
 void func_02095240(Unk02092d04B *a, s32 b, s32 c, Yakumono *d) {
-    func_02095940(a->mUnk_00, b);
-    a->mUnk_00[b].mUnk_00 = (Unk02095940B *) c;
+    ResetAnimChannel(a->mUnk_00, b);
+    a->mUnk_00[b].mCommand = (AnimChannelCommand *) c;
     func_020953ec(a, &a->mUnk_00[b], d);
 }
 

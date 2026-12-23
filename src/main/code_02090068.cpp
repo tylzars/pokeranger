@@ -36,7 +36,7 @@ s32 func_0209026c(s32 p, u16 *q, u16 *r, s32 s) {
 #pragma thumb on
 
 s32 func_02090248(s32 a, u16 *b, u32 c, s32 d) {
-    return func_0209026c(a, b, func_02097f74(data_020f474c, 22, c), d);
+    return func_0209026c(a, b, GetKindText(gMessageTextMgr, 22, c), d);
 }
 
 #pragma thumb on

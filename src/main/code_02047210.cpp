@@ -1641,25 +1641,25 @@ void func_0204eb94(MapSnatch *a) {
     if (b != 0) {
         a->mUnk_2020 = b - 1;
     } else if (a->mUnk_2024 > 0) {
-        if (func_0209abc0(3) != 0) {
-            data_020f474c->mUnk_18 = a->mUnk_202c;
-            data_020f474c->mUnk_1c = a->mUnk_2030;
+        if (IsMessageWindowClosed(3) != 0) {
+            gMessageTextMgr->mNumber1 = a->mUnk_202c;
+            gMessageTextMgr->mNumber2 = a->mUnk_2030;
             if (a->mUnk_2021 == 3) {
                 if (a->mUnk_2022 != 0) {
-                    MessageWindow *r = func_0209ac38(3, a->mUnk_2024, a->mUnk_2028, 0, 0, 0);
+                    MessageWindow *r = ShowMessageWithArgs(3, a->mUnk_2024, a->mUnk_2028, 0, 0, 0);
                     r->mUnk_f4 = 0;
                     r->mUnk_f6 = 0;
                 } else {
-                    func_0209ac38(3, a->mUnk_2024, a->mUnk_2028, 0, 0, 0);
+                    ShowMessageWithArgs(3, a->mUnk_2024, a->mUnk_2028, 0, 0, 0);
                 }
             } else if (a->mUnk_2021 == 1) {
                 if (a->mUnk_2022 != 0) {
-                    MessageWindow *r = func_0209ac38(3, a->mUnk_2024, a->mUnk_2028, 0, 0, 0);
+                    MessageWindow *r = ShowMessageWithArgs(3, a->mUnk_2024, a->mUnk_2028, 0, 0, 0);
                     r->func_02099b80(1, 0);
                     r->mUnk_f4 = 0;
                     r->mUnk_f6 = 0;
                 } else {
-                    (func_0209ac38(3, a->mUnk_2024, a->mUnk_2028, 0, 0, 0))->func_02099b80(1, 0);
+                    (ShowMessageWithArgs(3, a->mUnk_2024, a->mUnk_2028, 0, 0, 0))->func_02099b80(1, 0);
                 }
             }
         }
@@ -1668,7 +1668,7 @@ void func_0204eb94(MapSnatch *a) {
 }
 
 void func_0204eb6c(MapSnatch *a) {
-    func_0209abe0(3);
+    CloseMessageWindow(3);
     a->mUnk_2024 = 0;
     a->mUnk_2020 = 4;
 }
@@ -1677,7 +1677,7 @@ int func_0204eb40(MapSnatch *a) {
     if (a->mUnk_2024 > 0) {
         return 1;
     }
-    return func_0209ac08(3);
+    return IsMessageWindowBusy(3);
 }
 
 void func_0204eb14(MapSnatch *a, s32 b, s32 c, s32 d, s32 e) {
@@ -2444,7 +2444,7 @@ void func_0204d058(MapSnatch *a) {
         d = e;
         c = e;
     }
-    if (func_0209abc0(6) == 0) {
+    if (IsMessageWindowClosed(6) == 0) {
         d = 1;
     }
     if (a->vfunc_39() > 0 || c == 0) {

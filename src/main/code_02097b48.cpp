@@ -8,33 +8,33 @@
 #pragma thumb off
 
 UnkStruct_02097b48::UnkStruct_02097b48(s32 a) {
-    mUnk_00 = 0;
+    mState = 0;
     mUnk_08 = a;
 }
 
 UnkStruct_02097b48::~UnkStruct_02097b48() {}
 
 BOOL func_02097b48(UnkStruct_02097b48 *task) {
-    switch (task->mUnk_00) {
+    switch (task->mState) {
         case 0:
-            task->mUnk_04 = func_0209ac38(1, 0x012e0003, 0, 0, 0, 0);
+            task->mMessageWindow = ShowMessageWithArgs(1, 0x012e0003, 0, 0, 0, 0);
             {
-                MessageWindow *window = task->mUnk_04;
+                MessageWindow *window = task->mMessageWindow;
                 window->mUnk_f4 = 0;
                 window->mUnk_f6 = 0;
             }
             data_020f18c8->vfunc_96(task->mUnk_08, 0);
-            task->mUnk_00 = 1;
+            task->mState = 1;
             break;
         case 1:
             if (data_020f18c8->vfunc_97() != 0) {
-                task->mUnk_00 = 2;
+                task->mState = 2;
             }
             break;
         case 2:
-            if ((task->mUnk_04->mUnk_4d & 2) > 0) {
-                task->mUnk_00 = 3;
-                task->mUnk_04->mUnk_4d |= 7;
+            if ((task->mMessageWindow->mUnk_4d & 2) > 0) {
+                task->mState = 3;
+                task->mMessageWindow->mUnk_4d |= 7;
             }
             break;
         case 3:

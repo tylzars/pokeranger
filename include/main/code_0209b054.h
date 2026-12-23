@@ -4,11 +4,11 @@
 
 struct Unk0209b1a4;
 
-Vec3 func_0209b054(Unk0209b1a4 *mgr, s32 pointId);
+Vec3 GetMapPointPosition(Unk0209b1a4 *mgr, s32 pointId);
 
-typedef struct Unk0209b054B {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
+typedef struct MapPoint {
+    /* 00 */ u16 mMapId;
+    /* 02 */ u16 mX;
+    /* 04 */ u16 mZ;
     /* 06 */ u16 mUnk_06;
-} Unk0209b054B;
+} MapPoint;

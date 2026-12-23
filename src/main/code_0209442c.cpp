@@ -112,12 +112,12 @@ static inline int func_02094888_inline(const Yakumono *a) {
 
 enum Unk02094888A { Unk02094888A_0 };
 
-static inline Unk02092d04I *func_02094888_inline2(Unk020f4734 *a, Unk02094888A b) {
-    return a->mUnk_08[b].mUnk_00;
+static inline Unk02092d04I *func_02094888_inline2(YakumonoCsv *a, Unk02094888A b) {
+    return a->mYakumonoList[b].mUnk_00;
 }
 
-static inline Unk020f4734B *func_02094888_inline3(Unk020f4734 *a, Unk02094888A b) {
-    return &a->mUnk_04[b];
+static inline Unk020f4734B *func_02094888_inline3(YakumonoCsv *a, Unk02094888A b) {
+    return &a->mYakumono[b];
 }
 
 Yakumono::Yakumono(Unk02040018R *b, Unk02040018E *c)
@@ -140,21 +140,21 @@ Yakumono::Yakumono(Unk02040018R *b, Unk02040018E *c)
         mUnk_480 = h;
         *h = this;
     }
-    mUnk_510 = func_02095a88(data_020f4738, mUnk_514, mUnk_516);
+    mUnk_510 = FindMapObjectData(gMapObjectRecords, mUnk_514, mUnk_516);
     if (mUnk_510 != 0) {
         if (mUnk_48c != mUnk_510->mUnk_00) {
             mUnk_48c = mUnk_510->mUnk_00;
         }
     } else {
-        mUnk_510 = func_02095a44(data_020f4738, mUnk_514, mUnk_516);
+        mUnk_510 = FindOrAddMapObjectData(gMapObjectRecords, mUnk_514, mUnk_516);
         if (mUnk_510 != 0) {
             mUnk_510->mUnk_00 = mUnk_48c;
             mUnk_510->mUnk_04 = 0;
         }
     }
-    mUnk_494 = func_02094888_inline2(data_020f4734, (Unk02094888A) mUnk_48c);
+    mUnk_494 = func_02094888_inline2(gYakumonoCsv, (Unk02094888A) mUnk_48c);
     if (mUnk_494 != 0 && mUnk_494->mUnk_00 != 0) {
-        mUnk_490 = &data_020f4734->mUnk_04[mUnk_494->mUnk_00];
+        mUnk_490 = &gYakumonoCsv->mYakumono[mUnk_494->mUnk_00];
     } else {
         mUnk_490 = 0;
     }
@@ -168,12 +168,12 @@ Yakumono::Yakumono(Unk02040018R *b, Unk02040018E *c)
     if (mUnk_498 != 0 && mUnk_498->mUnk_1e != 0) {
         GetBillboardTexture(&(Billboard &) *this)->mUnk_00 |= 0x20;
     }
-    Unk02092d04I *i2 = data_020f4734->mUnk_08[mUnk_48c].mUnk_00;
+    Unk02092d04I *i2 = gYakumonoCsv->mYakumonoList[mUnk_48c].mUnk_00;
     const void *d;
     if (i2 == 0) {
         d = 0;
     } else {
-        Unk02092d04J *j = func_02094888_inline3(data_020f4734, (Unk02094888A) i2->mUnk_00)->mUnk_10;
+        Unk02092d04J *j = func_02094888_inline3(gYakumonoCsv, (Unk02094888A) i2->mUnk_00)->mUnk_10;
         d = j != 0 ? j->mUnk_00 : 0;
         if (d == 0) {
             j = i2->mUnk_08;
@@ -295,7 +295,7 @@ Yakumono::Yakumono(Unk02040018R *b, Unk02040018E *c)
         func_02046d9c((Unk02045a44B *) ((u8 *) this + 0x344), 0);
         TPTarget::mUnk_0c = TPTarget::mUnk_0c & ~2;
     }
-    func_0209215c(this);
+    ClearYakumonoTotals(this);
     if (mUnk_498 != 0 && mUnk_498->mUnk_0e == 1) {
         func_02090a4c(&mUnk_49c, (s32) (((s64) ((mUnk_498->mUnk_0f << 9) / 2) * k + 0x800) >> 12));
         mUnk_49c.mUnk_33 = 0;
@@ -313,7 +313,7 @@ Yakumono::~Yakumono() {
     if (k != 0 && k->mUnk_04 == 0) {
         s32 t = k->mUnk_00;
         if (t == func_020022a4() && mUnk_510->mUnk_08 == -1) {
-            func_02095a20(data_020f4738, mUnk_510);
+            RemoveMapObjectData(gMapObjectRecords, mUnk_510);
         }
     }
     if (mUnk_5c0 != 0) {

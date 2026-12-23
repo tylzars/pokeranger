@@ -7,9 +7,9 @@
 
 s32 func_0209b00c(Unk0209b1a4 *a, s32 b, s32 c, s32 d, s32 e) {
     s32 f;
-    a->mUnk_30[a->mUnk_430].mUnk_02 = b;
-    a->mUnk_30[a->mUnk_430].mUnk_04 = c;
-    a->mUnk_30[a->mUnk_430].mUnk_00 = d;
+    a->mUnk_30[a->mUnk_430].mX = b;
+    a->mUnk_30[a->mUnk_430].mZ = c;
+    a->mUnk_30[a->mUnk_430].mMapId = d;
     a->mUnk_30[a->mUnk_430].mUnk_06 = (u8) e;
     f = a->mUnk_430 + 0x1000;
     func_0209af3c(a);

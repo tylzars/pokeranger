@@ -328,7 +328,7 @@ u8 UpdateQuitPrompt(UnkStruct_020a7828 *trial) {
                 break;
             }
             if (trial->mUnk_334++ > 10) {
-                MessageWindow *window = func_0209ac38(3, 0xda0015, 0, 0, 0, 0);
+                MessageWindow *window = ShowMessageWithArgs(3, 0xda0015, 0, 0, 0, 0);
                 window->mUnk_f4 = 0;
                 window->mUnk_f6 = 0;
                 func_02070aac(data_020f4724, 7, 0x80, 0x60, 0);
@@ -343,7 +343,7 @@ u8 UpdateQuitPrompt(UnkStruct_020a7828 *trial) {
             if (IsTrialQuitAllowed(trial) == 0) {
                 Unk02001af4 *state;
                 UnkStruct_020f1878 *input;
-                func_0209abe0(3);
+                CloseMessageWindow(3);
                 if (data_020f4724->mUnk_09c != NULL) {
                     data_020f4724->mUnk_09c->func_v11(15);
                 }
@@ -363,11 +363,11 @@ u8 UpdateQuitPrompt(UnkStruct_020a7828 *trial) {
                     choice = -1;
                 }
                 if (choice == 0) {
-                    func_0209abe0(3);
+                    CloseMessageWindow(3);
                     trial->mUnk_334 = 0;
                     trial->mUnk_333 = 10;
                 } else if (choice == 1) {
-                    func_0209abe0(3);
+                    CloseMessageWindow(3);
                     trial->mUnk_334 = 0;
                     trial->mUnk_333 = 20;
                 }
@@ -443,7 +443,7 @@ s32 func_020a63b8(UnkStruct_020a7828 *trial) {
         func_02070878(data_020f4724, 10);
         func_020707e8(data_020f4724);
     }
-    if (func_0209abc0(6) == 0) {
+    if (IsMessageWindowClosed(6) == 0) {
         busy = TRUE;
     }
     if (trial->mUnk_332 != 0) {

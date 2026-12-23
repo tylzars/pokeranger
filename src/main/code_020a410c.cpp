@@ -60,7 +60,7 @@ s32 func_020a5570(s32 a) {
 }
 
 s32 func_020a555c(s32 a) {
-    return data_020f4734->mUnk_08[a].mUnk_00->mUnk_00;
+    return gYakumonoCsv->mYakumonoList[a].mUnk_00->mUnk_00;
 }
 
 void func_020a54ec(s32 a, s32 b, s32 c) {
@@ -609,7 +609,7 @@ s32 Unk0209b244B::func_020a485c(s32 b) {
                     ::operator delete(p);
                 }
             }
-            mUnk_190 = func_0209ac60(1, y, x);
+            mUnk_190 = ShowCharacterMessage(1, y, x);
             s32 c = mUnk_19c;
             s32 d = mUnk_198;
             if ((d | c) != 0) {
@@ -644,11 +644,11 @@ s32 Unk0209b244B::func_020a47f0(s32 b) {
         return 3;
     }
     if (b == 0) {
-        func_0209abe0(6);
+        CloseMessageWindow(6);
         func_020026c0(data_020f1884, 0);
         return 1;
     }
-    if (func_0209abc0(6) != 0) {
+    if (IsMessageWindowClosed(6) != 0) {
         return 3;
     }
     return 1;
@@ -664,7 +664,7 @@ s32 Unk0209b244B::func_020a4744(s32 b) {
                 ::operator delete(p);
             }
         }
-        mUnk_190 = func_0209ac60(2, 0, x);
+        mUnk_190 = ShowCharacterMessage(2, 0, x);
         s32 c = mUnk_19c;
         s32 d = mUnk_198;
         if ((d | c) != 0) {
@@ -770,7 +770,7 @@ s32 Unk0209b244B::func_020a44e0(s32) {
     s32 x = mUnk_34[mUnk_28--];
     Unk02003260A *o = func_02003758(data_020f1884, mUnk_34[mUnk_28--]);
     if (o != 0) {
-        Vec3 v = func_0209b054(data_020f475c, x);
+        Vec3 v = GetMapPointPosition(data_020f475c, x);
         func_02002bcc(data_020f1884, o, &v);
         o->mUnk_418 = o->mUnk_418 | 2;
     }
@@ -781,7 +781,7 @@ s32 Unk0209b244B::func_020a4470(s32) {
     s32 x = mUnk_34[mUnk_28--];
     Unk02003260A *o = func_02003758(data_020f1884, mUnk_34[mUnk_28--]);
     if (o != 0) {
-        Vec3 v = func_0209b054(data_020f475c, x);
+        Vec3 v = GetMapPointPosition(data_020f475c, x);
         func_02002af4(data_020f1884, o, &v);
         o->mUnk_418 = o->mUnk_418 | 2;
     }

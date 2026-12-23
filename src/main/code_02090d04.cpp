@@ -154,7 +154,7 @@ void func_02090df4(Unk020519ccF *a) {
         p->func_020023b8();
     }
     for (p = a->mUnk_0000; p != 0; p = p->mUnk_488) {
-        func_02092c24(p);
+        CheckYakumonoHits(p);
     }
 }
 
@@ -175,7 +175,7 @@ void func_02090d9c(Unk020519ccF *a) {
 void func_02090d78(Unk020519ccF *a) {
     Yakumono *p;
     for (p = a->mUnk_0000; p != 0; p = p->mUnk_488) {
-        func_020922dc(p);
+        DrawYakumonoShadow(p);
     }
 }
 

@@ -10,5 +10,5 @@ extern u32 gSupportedGameCodes[11];
 
 BOOL IsSupportedGameCode(void);
 BOOL IsSupportedCartridge(void);
-u32 func_0209ae50(void);
-BOOL func_0209ade8(u8 *dest, s32 size);
+u32 GetCartridgeDataSize(void);
+BOOL ReadCartridgeData(u8 *dest, s32 size);

@@ -1143,7 +1143,7 @@ UnkStruct_020346f0 *MapSpecialEnemybaseSensor::func_0205c7c8(UnkStruct_020346f0 
     s.mUnk_04.z = p->z;
     s.mUnk_10 = mUnk_08->mUnk_08;
     s.mUnk_12 = func_02058cf0(k, (Unk02003260A *) a);
-    q = func_02095a88(data_020f4738, s.mUnk_10, s.mUnk_12);
+    q = FindMapObjectData(gMapObjectRecords, s.mUnk_10, s.mUnk_12);
     if (q != 0 && b != q->mUnk_00) {
         q->mUnk_00 = b;
     }

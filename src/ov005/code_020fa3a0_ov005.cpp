@@ -377,7 +377,7 @@ s32 func_ov005_020fcac8(NameselectSetString *a, u16 *b) {
                     return 0;
                 }
             }
-            p = func_02097f74(data_020f474c, 21, data_ov005_020fd6c0[a->mUnk_22]);
+            p = GetKindText(gMessageTextMgr, 21, data_ov005_020fd6c0[a->mUnk_22]);
             if (data_020f18ac->mUnk_0003 == 1 && a->mUnk_22 == 2) {
                 for (k = 0; k < data_ov005_020fd760[k]; k++) {
                     p[k + 57] = data_ov005_020fd760[k];
@@ -762,8 +762,8 @@ void MenuNameselectBase::func_ov005_020fb75c() {
     UnkStruct_020e89dc *h;
     UnkStruct_020e89dc *e2;
     UnkStruct_020e89dc *h2;
-    Unk02096248B *r;
-    Unk02096248B *r2;
+    FontData *r;
+    FontData *r2;
     const char *s;
     const char *s2;
     s32 j;
@@ -772,7 +772,7 @@ void MenuNameselectBase::func_ov005_020fb75c() {
     const char *u;
     u16 *x;
     for (i = 0; i < 8; i++) {
-        func_02096610(&mUnk_05c4, 22, 2, mUnk_0044);
+        SetTextBuffer(&mUnk_05c4, 22, 2, mUnk_0044);
         g = data_020f4fd0;
         if (g->mUnk_00 == 0) {
             e = data_ov005_020fd780;
@@ -783,43 +783,43 @@ void MenuNameselectBase::func_ov005_020fb75c() {
                     break;
                 }
             }
-            r = new Unk02096248B;
+            r = new FontData;
             if (r != 0) {
                 u8 b = e->mUnk_0d;
                 s = e->mUnk_08;
                 u = e->mUnk_04;
-                r->mUnk_08 = e->mUnk_0c;
-                r->mUnk_09 = b;
+                r->mCellWidth = e->mUnk_0c;
+                r->mGlyphHeight = b;
                 func_020b46d8(&f, u);
                 n = func_020b4554(&f);
-                r->mUnk_00 = (u8 *) func_020b20e8(n);
-                func_020b44a0(&f, r->mUnk_00, a32);
-                DC_FlushRange(r->mUnk_00, n);
+                r->mGlyphs = (u8 *) func_020b20e8(n);
+                func_020b44a0(&f, r->mGlyphs, a32);
+                DC_FlushRange(r->mGlyphs, n);
                 func_020b45b8(&f, s);
                 n2 = func_020b4554(&f);
-                r->mUnk_04 = (u8 *) func_020b20e8(n2);
-                func_020b44a0(&f, r->mUnk_04, a40);
-                DC_FlushRange(r->mUnk_04, n2);
+                r->mWidths = (u8 *) func_020b20e8(n2);
+                func_020b44a0(&f, r->mWidths, a40);
+                DC_FlushRange(r->mWidths, n2);
                 if ((f.mStat & 0x10) != 0 ? a44 : a48) {
                     FS_CloseFile(&f);
                 }
             }
             g->mUnk_00 = r;
         }
-        func_02096468(&mUnk_05c4, g->mUnk_00);
-        func_02096608(&mUnk_05c4, a52, 2, a56);
-        mUnk_05c4.mUnk_00 &= ~2;
-        x = func_02097f74(data_020f474c, 21, data_ov005_020fd8d4[i]);
-        func_020965f8(&mUnk_05c4, 2, a60);
-        func_020965e8(&mUnk_05c4, a64, 3);
-        func_02096524(&mUnk_05c4);
-        func_020965c8(&mUnk_05c4, x);
-        DC_FlushRange(mUnk_05c4.mUnk_04, mUnk_05c4.mUnk_08);
-        u32 *w = mUnk_05c4.mUnk_04;
-        LoadBG2Char(w, m * 32 + func_0201cf50(GetBgCharsBlock(&mUnk_15f0)), mUnk_05c4.mUnk_08);
+        SetTextFont(&mUnk_05c4, g->mUnk_00);
+        SetTextColors(&mUnk_05c4, a52, 2, a56);
+        mUnk_05c4.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
+        x = GetKindText(gMessageTextMgr, 21, data_ov005_020fd8d4[i]);
+        SetTextStart(&mUnk_05c4, 2, a60);
+        SetTextSpacing(&mUnk_05c4, a64, 3);
+        ClearTextBuffer(&mUnk_05c4);
+        PrintText(&mUnk_05c4, x);
+        DC_FlushRange(mUnk_05c4.mPixels, mUnk_05c4.mPixelsSize);
+        u32 *w = mUnk_05c4.mPixels;
+        LoadBG2Char(w, m * 32 + func_0201cf50(GetBgCharsBlock(&mUnk_15f0)), mUnk_05c4.mPixelsSize);
         m += 44;
     }
-    func_02096610(&mUnk_05c4, 9, 2, mUnk_0044);
+    SetTextBuffer(&mUnk_05c4, 9, 2, mUnk_0044);
     g2 = data_020f4fd0;
     if (g2->mUnk_00 == 0) {
         e2 = data_ov005_020fd780;
@@ -830,38 +830,38 @@ void MenuNameselectBase::func_ov005_020fb75c() {
                 break;
             }
         }
-        r2 = new Unk02096248B;
+        r2 = new FontData;
         if (r2 != 0) {
             u8 b = e2->mUnk_0d;
             s2 = e2->mUnk_08;
             u = e2->mUnk_04;
-            r2->mUnk_08 = e2->mUnk_0c;
-            r2->mUnk_09 = b;
+            r2->mCellWidth = e2->mUnk_0c;
+            r2->mGlyphHeight = b;
             func_020b46d8(&f2, u);
             n = func_020b4554(&f2);
-            r2->mUnk_00 = (u8 *) func_020b20e8(n);
-            func_020b44a0(&f2, r2->mUnk_00, 0);
-            DC_FlushRange(r2->mUnk_00, n);
+            r2->mGlyphs = (u8 *) func_020b20e8(n);
+            func_020b44a0(&f2, r2->mGlyphs, 0);
+            DC_FlushRange(r2->mGlyphs, n);
             func_020b45b8(&f2, s2);
             n2 = func_020b4554(&f2);
-            r2->mUnk_04 = (u8 *) func_020b20e8(n2);
-            func_020b44a0(&f2, r2->mUnk_04, 0);
-            DC_FlushRange(r2->mUnk_04, n2);
+            r2->mWidths = (u8 *) func_020b20e8(n2);
+            func_020b44a0(&f2, r2->mWidths, 0);
+            DC_FlushRange(r2->mWidths, n2);
             if (func_020fcac8_inline(&f2) != 0) {
                 FS_CloseFile(&f2);
             }
         }
         g2->mUnk_00 = r2;
     }
-    func_02096468(&mUnk_05c4, g2->mUnk_00);
-    func_020965f8(&mUnk_05c4, 2, 0);
-    func_020965e8(&mUnk_05c4, 0, 3);
-    func_02096524(&mUnk_05c4);
-    func_020965c8(&mUnk_05c4, (u16 *) &data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[0]] + 1);
-    DC_FlushRange(mUnk_05c4.mUnk_04, mUnk_05c4.mUnk_08);
+    SetTextFont(&mUnk_05c4, g2->mUnk_00);
+    SetTextStart(&mUnk_05c4, 2, 0);
+    SetTextSpacing(&mUnk_05c4, 0, 3);
+    ClearTextBuffer(&mUnk_05c4);
+    PrintText(&mUnk_05c4, (u16 *) &data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[0]] + 1);
+    DC_FlushRange(mUnk_05c4.mPixels, mUnk_05c4.mPixelsSize);
     {
-        u32 *w = mUnk_05c4.mUnk_04;
-        LoadBG2Char(w, m * 32 + func_0201cf50(GetBgCharsBlock(&mUnk_15f0)), mUnk_05c4.mUnk_08);
+        u32 *w = mUnk_05c4.mPixels;
+        LoadBG2Char(w, m * 32 + func_0201cf50(GetBgCharsBlock(&mUnk_15f0)), mUnk_05c4.mPixelsSize);
     }
 }
 
@@ -918,9 +918,9 @@ MenuNameselectInput::MenuNameselectInput(const Unk020737c8D &a)
     MessageWindow *q = mUnk_109c;
     q->mUnk_f4 = 0;
     q->mUnk_f6 = 0;
-    func_02097e5c(mUnk_109c, (Unk0209a610B){1, 7, 0});
-    mUnk_109c->func_v0();
-    func_02097ed8(mUnk_109c, 0);
+    SetMessageColors(mUnk_109c, (Unk0209a610B){1, 7, 0});
+    mUnk_109c->Reset();
+    SetMessageProportional(mUnk_109c, 0);
     mUnk_10c8.mUnk_40 = 2;
     mUnk_10c8.mUnk_30 = data_ov005_020fd690.mUnk_00;
     mUnk_10c8.mUnk_34 = data_ov005_020fd690.mUnk_04;
@@ -1006,9 +1006,9 @@ s32 MenuNameselectInput::func_v2() {
                     u16 *p;
                     s32 i;
                     if (data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[0]].mUnk_000 == 0) {
-                        p = func_02097f74(data_020f474c, 21, 0xce0011);
+                        p = GetKindText(gMessageTextMgr, 21, 0xce0011);
                     } else {
-                        p = func_02097f74(data_020f474c, 21, 0xce0012);
+                        p = GetKindText(gMessageTextMgr, 21, 0xce0012);
                     }
                     for (i = 0; p[i] != 0; i++) {
                         mUnk_112e[i] = p[i];
@@ -1031,10 +1031,10 @@ s32 MenuNameselectInput::func_v2() {
                 mUnk_112c = 600;
             }
             if (mUnk_10a0.mUnk_24 != 0) {
-                mUnk_109c->func_v0();
+                mUnk_109c->Reset();
                 if (mUnk_112e[0] != 0) {
                     func_02099e3c(mUnk_109c, mUnk_112e);
-                    func_02097e5c(mUnk_109c, (Unk0209a610B){1, 7, 0});
+                    SetMessageColors(mUnk_109c, (Unk0209a610B){1, 7, 0});
                 }
                 mUnk_112c = 600;
             }
@@ -1172,7 +1172,7 @@ s32 MenuNameselectConfirm::func_v2() {
     switch (mUnk_1178) {
         case 0:
             if (func_02020278(this) != 0) {
-                mUnk_109c = func_0209ac38(6, 0xce0003, 0, 0, 0, 0);
+                mUnk_109c = ShowMessageWithArgs(6, 0xce0003, 0, 0, 0, 0);
                 func_02099b40(mUnk_109c, 2);
                 MessageWindow *q = mUnk_109c;
                 q->mUnk_f4 = 0;
@@ -1181,7 +1181,7 @@ s32 MenuNameselectConfirm::func_v2() {
             }
             break;
         case 1:
-            if (func_0209ac08(6) == 0) {
+            if (IsMessageWindowBusy(6) == 0) {
                 func_0208ee58(&mUnk_10a0, 28, 128, 96, 30, 0);
                 mUnk_1178 = 2;
             }
@@ -1206,7 +1206,7 @@ s32 MenuNameselectConfirm::func_v2() {
         }
         case 3:
             if (func_0208e8e8(&mUnk_10a0) == 0) {
-                func_0209abe0(6);
+                CloseMessageWindow(6);
                 func_v4();
             }
             break;

@@ -115,7 +115,7 @@ ModeCheckSystem::ModeCheckSystem() : mMessageWindow(0), mSaveBlackFile(0), mSave
     mState = CHECK_STATE_READ_DATA0;
     mDelayTimer = 0;
     LoadSaveBlackBg();
-    mUnk_603c = (void *) new Unk02097e70[func_ov015_02108424()];
+    mUnk_603c = (void *) new PixelByte[func_ov015_02108424()];
     mUnk_6040 = func_020b20e8(0xf000);
     data_020f18c8->mUnk_08.func_0201e754();
     data_020f18c8->mUnk_08.func_0201e584(3);
@@ -193,20 +193,20 @@ FactoryBase *ModeCheckSystem::func_v118() {
                 switch (mSaveResult) {
                     case 3:
                     case 5:
-                        mMessageWindow = func_0209ac38(6, 0x12e0064, 0, 0, 0, 0);
+                        mMessageWindow = ShowMessageWithArgs(6, 0x12e0064, 0, 0, 0, 0);
                         mState = CHECK_STATE_CLOSE_ERROR0;
                         break;
                     case 4:
                         data_020f18c8->mUnk_14604 = 0;
-                        mMessageWindow = func_0209ac38(6, 0x12e0066, 0, 0, 0, 0);
+                        mMessageWindow = ShowMessageWithArgs(6, 0x12e0066, 0, 0, 0, 0);
                         mState = CHECK_STATE_STOPPED;
                         break;
                 }
             }
             break;
         case CHECK_STATE_CLOSE_ERROR0:
-            if (func_0209ac08(6) == 0) {
-                func_0209abe0(6);
+            if (IsMessageWindowBusy(6) == 0) {
+                CloseMessageWindow(6);
                 mState = CHECK_STATE_REWRITE_DATA0;
                 mDelayTimer = 2;
             }
@@ -218,7 +218,7 @@ FactoryBase *ModeCheckSystem::func_v118() {
                     if (func_02098a3c(data_020f4754, mMessageWindow) != 0) {
                         delete mMessageWindow;
                     }
-                    mMessageWindow = func_0209ac38(6, 0x12e0067, 0, 0, 0, 0);
+                    mMessageWindow = ShowMessageWithArgs(6, 0x12e0067, 0, 0, 0, 0);
                 }
             } else {
                 s32 r;
@@ -296,20 +296,20 @@ FactoryBase *ModeCheckSystem::func_v118() {
                 switch (mSaveResult) {
                     case 3:
                     case 5:
-                        mMessageWindow = func_0209ac38(6, 0x12e0064, 0, 0, 0, 0);
+                        mMessageWindow = ShowMessageWithArgs(6, 0x12e0064, 0, 0, 0, 0);
                         mState = CHECK_STATE_CLOSE_ERROR1;
                         break;
                     case 4:
                         data_020f18c8->mUnk_14604 = 0;
-                        mMessageWindow = func_0209ac38(6, 0x12e0066, 0, 0, 0, 0);
+                        mMessageWindow = ShowMessageWithArgs(6, 0x12e0066, 0, 0, 0, 0);
                         mState = CHECK_STATE_STOPPED;
                         break;
                 }
             }
             break;
         case CHECK_STATE_CLOSE_ERROR1:
-            if (func_0209ac08(6) == 0) {
-                func_0209abe0(6);
+            if (IsMessageWindowBusy(6) == 0) {
+                CloseMessageWindow(6);
                 mState = CHECK_STATE_REWRITE_DATA1;
                 mDelayTimer = 2;
             }
@@ -321,7 +321,7 @@ FactoryBase *ModeCheckSystem::func_v118() {
                     if (func_02098a3c(data_020f4754, mMessageWindow) != 0) {
                         delete mMessageWindow;
                     }
-                    mMessageWindow = func_0209ac38(6, 0x12e0067, 0, 0, 0, 0);
+                    mMessageWindow = ShowMessageWithArgs(6, 0x12e0067, 0, 0, 0, 0);
                 }
             } else {
                 s32 r;
@@ -342,7 +342,7 @@ FactoryBase *ModeCheckSystem::func_v118() {
             }
             break;
         case CHECK_STATE_WAIT_WRITE1:
-            if (func_0209ac08(6) == 0) {
+            if (IsMessageWindowBusy(6) == 0) {
                 switch (func_02001d0c(data_020f187c)) {
                     case 0:
                         StartMainScreenFadeToWhite(this, 30);
@@ -360,12 +360,12 @@ FactoryBase *ModeCheckSystem::func_v118() {
             if (func_02098a3c(data_020f4754, mMessageWindow) != 0) {
                 delete mMessageWindow;
             }
-            mMessageWindow = func_0209ac38(6, 0x12e0069, 0, 0, 0, 0);
+            mMessageWindow = ShowMessageWithArgs(6, 0x12e0069, 0, 0, 0, 0);
             mState = CHECK_STATE_STOPPED;
             break;
         case CHECK_STATE_LEAVE:
             if (func_02020278(this) != 0) {
-                if (func_0209ae50() != 0) {
+                if (GetCartridgeDataSize() != 0) {
                     return data_020f18d0;
                 }
                 return data_020f18e4;

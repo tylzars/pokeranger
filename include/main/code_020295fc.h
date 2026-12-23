@@ -4,7 +4,7 @@
 #include "main/code_020020d4.h"
 #include "main/code_02095b14.h"
 
-struct Unk020961bc;
+struct PaletteVramRef;
 
 struct ObjDataBlock {
     /* 00 */ signed char *mData;
@@ -77,7 +77,7 @@ struct Obj {
     /* 0x18 */ u32 mAccelerationY;
     /* 0x1c */ Unk020295fcE *mUnk_1c;
     /* 0x20 */ CharsVramRef *mUnk_20;
-    /* 0x24 */ Unk020961bc *mUnk_24;
+    /* 0x24 */ PaletteVramRef *mUnk_24;
     /* 0x28 */ u16 mUnk_28;
     /* 0x2a */ signed char mUploadedCellIndex;
     /* 0x2b */ signed char mUnk_2b;

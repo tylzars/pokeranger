@@ -496,9 +496,9 @@ public:
     /* 02a0 */ Unk020f46b0 mUnk_02a0;
     /* 1228 */ Unk020f1898B mUnk_1228;
     /* 1238 */ u32 mUnk_1238[0x13e0];
-    /* 61b8 */ Unk02096248 mUnk_61b8;
+    /* 61b8 */ TextPrinter mUnk_61b8;
     /* 61dc */ Unk020f4fd0 mUnk_61dc;
-    /* 61e0 */ UnkStruct_02097f74 mUnk_61e0;
+    /* 61e0 */ MessageTextMgr mUnk_61e0;
     /* 6210 */ Unk020f4754B mUnk_6210;
     /* 627c */ MessageWindow *mUnk_627c;
     /* 6280 */ u16 mUnk_6280[5][12];

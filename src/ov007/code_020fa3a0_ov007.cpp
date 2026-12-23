@@ -355,7 +355,7 @@ FactoryBase *ModeDistselect::func_v118() {
             if (func_0202025c(this) != 0) {
                 if (func_02020278(this) != 0) {
                     MessageWindow *p;
-                    mUnk_329c = func_0209ac38(6, 0xce0001, 0, 0, 0, 0);
+                    mUnk_329c = ShowMessageWithArgs(6, 0xce0001, 0, 0, 0, 0);
                     p = mUnk_329c;
                     p->mUnk_f4 = 0;
                     p->mUnk_f6 = 0;
@@ -366,7 +366,7 @@ FactoryBase *ModeDistselect::func_v118() {
         case 2:
             if (func_ov007_020fa4ac_inline(&mUnk_90d4) == 0) {
                 if (func_ov007_020fa4ac_inline(&mUnk_93c4) == 0) {
-                    if (func_0209ac08(6) == 0) {
+                    if (IsMessageWindowBusy(6) == 0) {
                         if ((func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) != 0) {
                             s32 x = data_020f1878->mUnk_1c.mUnk_02;
                             s32 y = data_020f1878->mUnk_1c.mUnk_04;
@@ -374,14 +374,14 @@ FactoryBase *ModeDistselect::func_v118() {
                                 if (x >= 48 && x < 116) {
                                     mUnk_9728 = 3;
                                     mUnk_00ac.mUnk_000c = 0;
-                                    mUnk_329c = func_0209ac38(6, 0xce0004, 0, 0, 0, 0);
+                                    mUnk_329c = ShowMessageWithArgs(6, 0xce0004, 0, 0, 0, 0);
                                     mUnk_90d4.func_020fb0c0(4);
                                     mUnk_93c4.func_020fb0c0(3);
                                     mUnk_009c.func_v2(0x22);
                                 } else if (x >= 136 && x < 204) {
                                     mUnk_9728 = 3;
                                     mUnk_00ac.mUnk_000c = 1;
-                                    mUnk_329c = func_0209ac38(6, 0xce0005, 0, 0, 0, 0);
+                                    mUnk_329c = ShowMessageWithArgs(6, 0xce0005, 0, 0, 0, 0);
                                     mUnk_90d4.func_020fb0c0(3);
                                     mUnk_93c4.func_020fb0c0(4);
                                     mUnk_009c.func_v2(0x22);
@@ -426,13 +426,13 @@ FactoryBase *ModeDistselect::func_v118() {
                     mUnk_90d4.func_020fb0c0(2);
                     mUnk_93c4.func_020fb0c0(1);
                 }
-                mUnk_329c = func_0209ac38(6, 0xce0001, 0, 0, 0, 0);
+                mUnk_329c = ShowMessageWithArgs(6, 0xce0001, 0, 0, 0, 0);
                 mUnk_9728 = 2;
             }
             break;
         case 6:
             if (func_0208e8e8(&mUnk_96b4) == 0) {
-                func_0209abe0(6);
+                CloseMessageWindow(6);
                 if (mUnk_00ac.mUnk_000c == 0) {
                     mUnk_90d4.func_020fb00c();
                 } else {

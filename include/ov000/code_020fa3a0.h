@@ -54,7 +54,7 @@ public:
     /* 0042 */ u8 pad_0042[0x2];
     /* 0044 */ u32 mUnk_0044;
     /* 0048 */ u8 pad_0048[0x77c];
-    /* 07c4 */ Unk02096248 mUnk_07c4;
+    /* 07c4 */ TextPrinter mUnk_07c4;
     /* 07e8 */ u8 mUnk_07e8[0x800];
     /* 0fe8 */ u8 mUnk_0fe8[0x800];
     /* 17e8 */ void *mUnk_17e8;
@@ -130,7 +130,7 @@ public:
     /* 034 */ DataFileCache mUnk_34;
     /* 03c */ BgMgr mUnk_3c;
     /* 08c */ Unk020f4fd0 mUnk_8c;
-    /* 090 */ UnkStruct_02097f74 mUnk_90;
+    /* 090 */ MessageTextMgr mUnk_90;
     /* 0c0 */ Unk020f4754B mUnk_c0;
     /* 12c */ UnkStruct_020fdb7c mUnk_12c;
     /* 15c */ HSN::HeapExpBuf mUnk_15c;

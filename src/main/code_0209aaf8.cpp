@@ -6,7 +6,7 @@
 
 #pragma thumb on
 
-BOOL func_0209ab90(u32 bgIndex) {
+BOOL IsMainScreenBg(u32 bgIndex) {
     switch (bgIndex) {
         case 0:
         case 1:
@@ -30,7 +30,7 @@ BOOL func_0209ab90(u32 bgIndex) {
 
 #pragma thumb on
 
-Unk0201c9c4B *func_0209ab3c(u32 bgIndex, u32 size) {
+Unk0201c9c4B *AllocBgCharsBlock(u32 bgIndex, u32 size) {
     switch (bgIndex) {
         case 0:
         case 1:
@@ -54,7 +54,7 @@ Unk0201c9c4B *func_0209ab3c(u32 bgIndex, u32 size) {
 
 #pragma thumb on
 
-void func_0209aaf8(u32 bgIndex, Unk020b5214B **block) {
+void FreeBgCharsBlock(u32 bgIndex, Unk020b5214B **block) {
     switch (bgIndex) {
         case 0:
         case 1:

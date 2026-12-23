@@ -14,7 +14,7 @@ void SetMainObjDesc(Obj *obj, s32 desc, u32 paletteCount, s32 upload) {
         if ((obj->mUnk_28 & 0x100) == 0) {
             if (func_0202a3a8(obj) == 0) {
                 if (obj->mUnk_20 != NULL) {
-                    func_02095d20(obj->mUnk_20);
+                    FreeCharsVramRef(obj->mUnk_20);
                 }
             }
             obj->mUnk_20 = NULL;
@@ -22,9 +22,9 @@ void SetMainObjDesc(Obj *obj, s32 desc, u32 paletteCount, s32 upload) {
     }
     if (obj->mUnk_20 == NULL) {
         if ((obj->mUnk_28 & 0x40) == 0) {
-            obj->mUnk_20 = func_02095b9c(&data_020f197c->mUnk_0418, obj->mUnk_1c->mChars->mSize, 0x20);
+            obj->mUnk_20 = AllocCharsVram(&data_020f197c->mUnk_0418, obj->mUnk_1c->mChars->mSize, 0x20);
         } else {
-            obj->mUnk_20 = func_02095b9c(&data_020f197c->mUnk_0418, obj->mUnk_1c->mFrames->mSize << 5, 0x20);
+            obj->mUnk_20 = AllocCharsVram(&data_020f197c->mUnk_0418, obj->mUnk_1c->mFrames->mSize << 5, 0x20);
         }
     }
     if (upload != 0) {
@@ -34,7 +34,7 @@ void SetMainObjDesc(Obj *obj, s32 desc, u32 paletteCount, s32 upload) {
         if ((obj->mUnk_28 & 0x200) == 0) {
             if (func_0202a360(obj) == 0) {
                 if (obj->mUnk_24 != NULL) {
-                    func_020961bc(obj->mUnk_24);
+                    FreePaletteVramRef(obj->mUnk_24);
                 }
             }
             obj->mUnk_24 = NULL;
@@ -46,7 +46,7 @@ void SetMainObjDesc(Obj *obj, s32 desc, u32 paletteCount, s32 upload) {
         } else {
             paletteCount <<= 5;
         }
-        obj->mUnk_24 = func_02095e3c(&data_020f197c->mUnk_3c3c, obj->mUnk_1c->mPalette->mData, 0x10, paletteCount);
+        obj->mUnk_24 = AllocPaletteVram(&data_020f197c->mUnk_3c3c, obj->mUnk_1c->mPalette->mData, 0x10, paletteCount);
     }
     if (upload != 0) {
         func_02029b14(obj, obj->mUnk_1c->mPalette->mData, (u16) paletteCount);
@@ -58,20 +58,20 @@ void SetSubObjDesc(Obj *obj, s32 desc, u32 paletteCount, s32 upload) {
     obj->mUnk_1c = (Unk020295fcE *) desc;
     if (obj->mUnk_20 != NULL) {
         if (obj->mUnk_20 != NULL) {
-            func_02095d20(obj->mUnk_20);
+            FreeCharsVramRef(obj->mUnk_20);
         }
     }
     if ((obj->mUnk_28 & 0x40) == 0) {
-        obj->mUnk_20 = func_02095b9c(&data_020f1984->mUnk_0418, obj->mUnk_1c->mChars->mSize, 0x20);
+        obj->mUnk_20 = AllocCharsVram(&data_020f1984->mUnk_0418, obj->mUnk_1c->mChars->mSize, 0x20);
     } else {
-        obj->mUnk_20 = func_02095b9c(&data_020f1984->mUnk_0418, obj->mUnk_1c->mFrames->mSize << 5, 0x20);
+        obj->mUnk_20 = AllocCharsVram(&data_020f1984->mUnk_0418, obj->mUnk_1c->mFrames->mSize << 5, 0x20);
     }
     if (upload != 0) {
         func_02029b74(obj, obj->mUnk_1c->mChars->mData, obj->mUnk_1c->mChars->mSize);
     }
     if (obj->mUnk_24 != NULL) {
         if (obj->mUnk_24 != NULL) {
-            func_020961bc(obj->mUnk_24);
+            FreePaletteVramRef(obj->mUnk_24);
         }
     }
     if (paletteCount == 0) {
@@ -79,7 +79,7 @@ void SetSubObjDesc(Obj *obj, s32 desc, u32 paletteCount, s32 upload) {
     } else {
         paletteCount <<= 5;
     }
-    obj->mUnk_24 = func_02095e3c(&data_020f1984->mUnk_3c3c, obj->mUnk_1c->mPalette->mData, 0x10, paletteCount);
+    obj->mUnk_24 = AllocPaletteVram(&data_020f1984->mUnk_3c3c, obj->mUnk_1c->mPalette->mData, 0x10, paletteCount);
     if (upload != 0) {
         func_02029ab4(obj, obj->mUnk_1c->mPalette->mData, (u16) paletteCount);
     }

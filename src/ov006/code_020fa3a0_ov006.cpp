@@ -118,11 +118,11 @@ ModeLetter::ModeLetter() {
     FSFile textureFile;
     FSFile paletteFile;
     Unk020f4fd0 font;
-    Unk02096248 printer;
-    func_020965e8(&printer, 0, 0);
+    TextPrinter printer;
+    SetTextSpacing(&printer, 0, 0);
     if (font.mUnk_00 == NULL) {
         Unk020ebd00 *fontEntry = gLetterFontTable;
-        Unk02096248B *fontData;
+        FontData *fontData;
         for (i = 0; i < 1; i++) {
             Unk020ebd00 *candidate = &gLetterFontTable[i];
             if (0 == candidate->mUnk_00) {
@@ -130,32 +130,32 @@ ModeLetter::ModeLetter() {
                 break;
             }
         }
-        fontData = new Unk02096248B;
+        fontData = new FontData;
         if (fontData != NULL) {
             FSFile file;
             u32 size;
             u8 height = fontEntry->mUnk_0d;
             const char *tableName = fontEntry->mUnk_08;
             const char *fontName = fontEntry->mUnk_04;
-            fontData->mUnk_08 = fontEntry->mUnk_0c;
-            fontData->mUnk_09 = height;
+            fontData->mCellWidth = fontEntry->mUnk_0c;
+            fontData->mGlyphHeight = height;
             func_020b46d8(&file, fontName);
             size = func_020b4554(&file);
-            fontData->mUnk_00 = (u8 *) func_020b20e8(size);
-            func_020b44a0(&file, fontData->mUnk_00, 0);
-            DC_FlushRange(fontData->mUnk_00, size);
+            fontData->mGlyphs = (u8 *) func_020b20e8(size);
+            func_020b44a0(&file, fontData->mGlyphs, 0);
+            DC_FlushRange(fontData->mGlyphs, size);
             func_020b45b8(&file, tableName);
             size = func_020b4554(&file);
-            fontData->mUnk_04 = (u8 *) func_020b20e8(size);
-            func_020b44a0(&file, fontData->mUnk_04, 0);
-            DC_FlushRange(fontData->mUnk_04, size);
+            fontData->mWidths = (u8 *) func_020b20e8(size);
+            func_020b44a0(&file, fontData->mWidths, 0);
+            DC_FlushRange(fontData->mWidths, size);
             if (IsLetterFileOpen(&file) != 0) {
                 FS_CloseFile(&file);
             }
         }
         font.mUnk_00 = fontData;
     }
-    func_02096468(&printer, font.mUnk_00);
+    SetTextFont(&printer, font.mUnk_00);
     mLineCount = 1;
     for (i = 0; scrollText[i] != 0; i++) {
         if (scrollText[i] == 10) {
@@ -168,26 +168,26 @@ ModeLetter::ModeLetter() {
     }
     s32 zero = 0;
     for (s32 line = 0; (u32) line < (u32) mLineCount; line++) {
-        func_02096610(&printer, 0x20, 3, (u32 *) (mTextPixels + line * 0xc00));
-        func_02096524(&printer);
-        func_020965f0(&printer, 0x10, zero);
+        SetTextBuffer(&printer, 0x20, 3, (u32 *) (mTextPixels + line * 0xc00));
+        ClearTextBuffer(&printer);
+        SetTextPos(&printer, 0x10, zero);
         u16 character;
         while ((character = *scrollText) != 0 && character != 10) {
-            func_0209654c(&printer, character);
+            PrintChar(&printer, character);
             scrollText++;
         }
         scrollText++;
     }
     DC_FlushRange(mTextPixels, mLineCount * 0xc00);
-    func_02096610(&printer, 0x20, 0x18, (u32 *) G2_GetBG1CharPtr());
-    func_02096524(&printer);
+    SetTextBuffer(&printer, 0x20, 0x18, (u32 *) G2_GetBG1CharPtr());
+    ClearTextBuffer(&printer);
     i = 0;
     u16 *introText = (u16 *) func_020b090c(&messageFiles, 0xd00005, 0xd0);
     for (;;) {
         u16 character;
-        func_020965f0(&printer, 0x20, i * 24 + 0x40);
+        SetTextPos(&printer, 0x20, i * 24 + 0x40);
         while ((character = *introText) != 0 && character != 10) {
-            func_0209654c(&printer, character);
+            PrintChar(&printer, character);
             introText++;
         }
         if (character == 0) {

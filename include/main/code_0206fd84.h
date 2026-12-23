@@ -16,7 +16,7 @@ void func_020701d0(MenuMgr *p, s32 q, s32 r);
 
 #include "main/code_02091280.h"
 
-struct Unk020f4734;
+struct YakumonoCsv;
 
 void func_020701e4(MenuMgr *a);
 void func_02070208(MenuMgr *a, s32 b, s32 c);
@@ -43,7 +43,7 @@ typedef struct Unk020f4734B {
     /* 20 */ Unk020f4734C mUnk_20[4];
 } Unk020f4734B;
 
-extern Unk020f4734 *data_020f4734;
+extern YakumonoCsv *gYakumonoCsv;
 
 void func_02070808(MenuMgr *a, s32 b);
 void func_02070814(MenuMgr *a, s32 b);
@@ -122,7 +122,7 @@ s32 func_0207218c(MenuDictionary *a, u16 b, u16 c);
 s32 func_0207211c(MenuDictionary *a, u16 b, u16 c);
 void func_02072b4c(MenuDictionary *a);
 
-struct Unk02096248B;
+struct FontData;
 
 s32 func_0207208c(MenuDictionary *a, u16 b, u16 c);
 void func_02072390(MenuDictionary *a);
@@ -133,7 +133,7 @@ void func_02072bb8(MenuDictionary *a);
 typedef struct Unk020f4fd0 {
     Unk020f4fd0();
     ~Unk020f4fd0();
-    /* 00 */ Unk02096248B *mUnk_00;
+    /* 00 */ FontData *mUnk_00;
 } Unk020f4fd0;
 
 extern Unk020f4fd0 *data_020f4fd0;
@@ -221,7 +221,7 @@ class TouchShadowObj;
 struct Unk020b5214B;
 class MessageWindow;
 
-typedef struct Unk020f4754 : Unk02097f4c {
+typedef struct Unk020f4754 : MessageArgs {
     /* 2c */ u16 *mUnk_2c;
     /* 30 */ u16 mUnk_30;
     /* 32 */ u8 pad_32[0x2];
@@ -420,7 +420,7 @@ public:
 
     /* 0050 */ UnkStruct_020b7ac8 mUnk_0050;
     /* 0060 */ u32 mUnk_0060[0x1100];
-    /* 4460 */ Unk02096248 mUnk_4460;
+    /* 4460 */ TextPrinter mUnk_4460;
     /* 4484 */ u8 mUnk_4484[0x800];
     /* 4c84 */ u8 mUnk_4c84[0x1000];
     /* 5c84 */ u8 mUnk_5c84[0x1000];
@@ -545,8 +545,8 @@ public:
 
     /* 00 */ u16 mUnk_00[0x10];
     /* 20 */ u16 mUnk_20[0x10];
-    /* 40 */ Unk020961bc *mUnk_40;
-    /* 44 */ Unk020961bc *mUnk_44;
+    /* 40 */ PaletteVramRef *mUnk_40;
+    /* 44 */ PaletteVramRef *mUnk_44;
     /* 48 */ UnkStruct_0208fbf8 *mUnk_48[9];
     /* 6c */ s32 mUnk_6c;
 };
@@ -586,7 +586,7 @@ public:
     void func_02075528();
 
     /* 0042 */ u8 pad_0042[0xac2];
-    /* 0b04 */ Unk02096248 mUnk_0b04;
+    /* 0b04 */ TextPrinter mUnk_0b04;
     /* 0b28 */ u32 mUnk_b28;
     /* 0b2c */ u8 pad_0b2c[0x7fc];
     /* 1328 */ void *mUnk_1328;
@@ -690,7 +690,7 @@ public:
 
     /* 0042 */ u8 pad_0042[0x2];
     /* 0044 */ u32 mUnk_0044[0x4c0];
-    /* 1344 */ Unk02096248 mUnk_1344;
+    /* 1344 */ TextPrinter mUnk_1344;
     /* 1368 */ u8 pad_1368[0x800];
     /* 1b68 */ u8 mUnk_1b68[0x800];
     /* 2368 */ u8 mUnk_2368[0x1000];
@@ -781,7 +781,7 @@ public:
 
     /* 0042 */ u8 pad_0042[0x2];
     /* 0044 */ u32 mUnk_0044[0xbd0];
-    /* 2f84 */ Unk02096248 mUnk_2f84;
+    /* 2f84 */ TextPrinter mUnk_2f84;
     /* 2fa8 */ u8 pad_2fa8[0x800];
     /* 37a8 */ u8 mUnk_37a8[0x800];
     /* 3fa8 */ u8 mUnk_3fa8[0x1000];
@@ -990,7 +990,7 @@ public:
 
     /* 0042 */ u8 pad_0042[0x2];
     /* 0044 */ u32 mUnk_0044[0x820];
-    /* 20c4 */ Unk02096248 mUnk_20c4;
+    /* 20c4 */ TextPrinter mUnk_20c4;
     /* 20e8 */ u8 mUnk_20e8[0x1000];
     /* 30e8 */ u8 mUnk_30e8[0x800];
     /* 38e8 */ void *mUnk_38e8;
@@ -1070,7 +1070,7 @@ public:
     void func_0208802c();
 
     /* 44 */ u32 mUnk_44[0xf0];
-    /* 404 */ Unk02096248 mUnk_0404;
+    /* 404 */ TextPrinter mUnk_0404;
     /* 428 */ u8 mUnk_0428[0x1800];
     /* 1c28 */ void *mUnk_1c28;
     /* 1c2c */ void *mUnk_1c2c;
@@ -1129,7 +1129,7 @@ public:
 
     /* 0044 */ u32 mUnk_0044[0x680];
     /* 1a44 */ u8 pad_1a44[0x3c0];
-    /* 1e04 */ Unk02096248 mUnk_1e04;
+    /* 1e04 */ TextPrinter mUnk_1e04;
     /* 1e28 */ u8 mUnk_1e28[0x1800];
     /* 3628 */ void *mUnk_3628;
     /* 362c */ void *mUnk_362c;
@@ -1232,7 +1232,7 @@ public:
     virtual void func_v26() = 0;
 
     /* 0042 */ u8 pad_0042[0x2082];
-    /* 20c4 */ Unk02096248 mUnk_20c4;
+    /* 20c4 */ TextPrinter mUnk_20c4;
     /* 20e8 */ u8 mUnk_20e8[0x1000];
     /* 30e8 */ u8 mUnk_30e8[0x800];
     /* 38e8 */ void *mUnk_38e8;
@@ -1423,7 +1423,7 @@ public:
     /* 0048 */ u8 pad_0048[0x1188];
     /* 11d0 */ u32 mUnk_11d0;
     /* 11d4 */ u8 pad_11d4[0x1630];
-    /* 2804 */ Unk02096248 mUnk_2804;
+    /* 2804 */ TextPrinter mUnk_2804;
     /* 2828 */ u8 pad_2828[0x800];
     /* 3028 */ u8 mUnk_3028[0x800];
     /* 3828 */ u8 mUnk_3828[0x1000];
@@ -1570,7 +1570,7 @@ public:
     /* 11d0 */ u32 mUnk_11d0;
     /* 11d4 */ u8 pad_11d4[0x2b3c];
     /* 3d10 */ u32 mUnk_3d10[0xa0];
-    /* 3f90 */ Unk02096248 mUnk_3f90;
+    /* 3f90 */ TextPrinter mUnk_3f90;
     /* 3fb4 */ u32 mUnk_3fb4;
     /* 3fb8 */ u8 pad_3fb8[0x7fc];
     /* 47b4 */ u8 mUnk_47b4[0x1000];
@@ -1930,7 +1930,7 @@ public:
     /* 4828 */ u8 pad_4828[0xfc];
     /* 4924 */ u32 mUnk_4924;
     /* 4928 */ u8 pad_4928[0x25fc];
-    /* 6f24 */ Unk02096248 mUnk_6f24;
+    /* 6f24 */ TextPrinter mUnk_6f24;
     /* 6f48 */ u8 mUnk_6f48[0x1800];
     /* 8748 */ void *mUnk_8748;
     /* 874c */ void *mUnk_874c;

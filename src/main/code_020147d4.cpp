@@ -313,7 +313,7 @@ void func_02015730(Unk020f18ac *a, Unk020f18ac *b) {
 s32 func_020155c8(Unk020f18ac *a, Unk020155c8 *b) {
     u8 *p = (u8 *) b + b->mUnk_10;
     u32 n = b->mUnk_14;
-    Unk020982c0B *q = (Unk020982c0B *) ((u8 *) b + b->mUnk_18);
+    TextFile *q = (TextFile *) ((u8 *) b + b->mUnk_18);
     Unk020b4f84 d;
     Unk020f18acC *v1;
     Unk020f18acC *e;
@@ -346,7 +346,7 @@ s32 func_020155c8(Unk020f18ac *a, Unk020155c8 *b) {
         r = e->mUnk_06c;
         if (v1->mUnk_050 != 0) {
             e->mUnk_064 = r - e->mUnk_06c;
-            s = func_02098350(data_020f474c, q, v1->mUnk_050);
+            s = GetTextFileEntry(gMessageTextMgr, q, v1->mUnk_050);
             while (1) {
                 *r = *s;
                 if (*r == 0) {
@@ -361,7 +361,7 @@ s32 func_020155c8(Unk020f18ac *a, Unk020155c8 *b) {
         }
         if (v1->mUnk_054 != 0) {
             e->mUnk_066 = r - e->mUnk_06c;
-            s = func_02098350(data_020f474c, q, v1->mUnk_054);
+            s = GetTextFileEntry(gMessageTextMgr, q, v1->mUnk_054);
             while (1) {
                 *r = *s;
                 if (*r == 0) {
@@ -376,7 +376,7 @@ s32 func_020155c8(Unk020f18ac *a, Unk020155c8 *b) {
         }
         if (v1->mUnk_060 != 0) {
             e->mUnk_068 = r - e->mUnk_06c;
-            s = func_02098350(data_020f474c, q, v1->mUnk_060);
+            s = GetTextFileEntry(gMessageTextMgr, q, v1->mUnk_060);
             while (1) {
                 *r = *s;
                 if (*r == 0) {

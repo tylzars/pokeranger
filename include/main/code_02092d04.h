@@ -143,7 +143,7 @@ struct Unk02092d04D : public ColorFade {
 struct Unk02092d04B {
     Unk02092d04B();
 
-    /* 00 */ Unk02095940 mUnk_00[2];
+    /* 00 */ AnimChannel mUnk_00[2];
     /* 18 */ u8 mUnk_18;
     /* 19 */ u8 pad_19[3];
     /* 1c */ s32 mUnk_1c;

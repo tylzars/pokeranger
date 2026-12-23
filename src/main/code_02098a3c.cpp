@@ -281,7 +281,7 @@ void MessageWindow::func_0209a3a8(Unk0209a3a8 *b) {
     Unk020f4fd0 *g;
     s32 h;
     Unk0209a3a8B *e;
-    Unk02096248B *r;
+    FontData *r;
     s32 n;
     const char *u;
     const char *s;
@@ -324,7 +324,7 @@ void MessageWindow::func_0209a3a8(Unk0209a3a8 *b) {
     for (i = 0; i < 32; i++) {
         ((u8 *) mUnk_6c)[i] = 0;
     }
-    func_02097ea4(this, b->mUnk_0c, b->mUnk_10, 0);
+    InitMessageBitmap(this, b->mUnk_0c, b->mUnk_10, 0);
     g = data_020f4fd0;
     h = b->mUnk_2c;
     if (g[h].mUnk_00 == 0) {
@@ -335,32 +335,32 @@ void MessageWindow::func_0209a3a8(Unk0209a3a8 *b) {
                 break;
             }
         }
-        r = new Unk02096248B;
+        r = new FontData;
         if (r != 0) {
             u8 d = e->mUnk_0d;
             s = e->mUnk_08;
             u = e->mUnk_04;
-            r->mUnk_08 = e->mUnk_0c;
-            r->mUnk_09 = d;
+            r->mCellWidth = e->mUnk_0c;
+            r->mGlyphHeight = d;
             func_020b46d8(&f, u);
             n = func_020b4554(&f);
-            r->mUnk_00 = (u8 *) func_020b20e8(n);
-            func_020b44a0(&f, r->mUnk_00, 0);
-            DC_FlushRange(r->mUnk_00, n);
+            r->mGlyphs = (u8 *) func_020b20e8(n);
+            func_020b44a0(&f, r->mGlyphs, 0);
+            DC_FlushRange(r->mGlyphs, n);
             func_020b45b8(&f, s);
             n = func_020b4554(&f);
-            r->mUnk_04 = (u8 *) func_020b20e8(n);
-            func_020b44a0(&f, r->mUnk_04, 0);
-            DC_FlushRange(r->mUnk_04, n);
+            r->mWidths = (u8 *) func_020b20e8(n);
+            func_020b44a0(&f, r->mWidths, 0);
+            DC_FlushRange(r->mWidths, n);
             if (func_0209a910_inline(&f) != 0) {
                 FS_CloseFile(&f);
             }
         }
         g[h].mUnk_00 = r;
     }
-    mUnk_18 = g[h].mUnk_00;
-    func_02097e5c(this, b->mUnk_14);
-    func_v0();
+    mFont = g[h].mUnk_00;
+    SetMessageColors(this, b->mUnk_14);
+    Reset();
     func_0209a350();
     func_0209a2b0(0);
     MI_CpuFill8(&mUnk_70, 0, 24);
@@ -375,37 +375,37 @@ void MessageWindow::func_0209a3a8(Unk0209a3a8 *b) {
 void MessageWindow::func_0209a350() {
     mUnk_4d = 0;
     mUnk_4d = mUnk_4d | 1;
-    mUnk_1c.mUnk_08 = data_020f4754->mUnk_08;
-    mUnk_1c.mUnk_0a = data_020f4754->mUnk_0a;
-    mUnk_1c.mUnk_0c = data_020f4754->mUnk_0c;
-    mUnk_1c.mUnk_10 = data_020f4754->mUnk_10;
-    mUnk_1c.mUnk_14 = data_020f4754->mUnk_14;
-    mUnk_1c.mUnk_18 = data_020f4754->mUnk_18;
-    mUnk_1c.mUnk_1c = data_020f4754->mUnk_1c;
-    mUnk_1c.mUnk_20 = data_020f4754->mUnk_20;
-    mUnk_1c.mUnk_24 = data_020f4754->mUnk_24;
+    mUnk_1c.mPokemonId1 = data_020f4754->mPokemonId1;
+    mUnk_1c.mPokemonId2 = data_020f4754->mPokemonId2;
+    mUnk_1c.mPokemonId3 = data_020f4754->mPokemonId3;
+    mUnk_1c.mYakumonoId1 = data_020f4754->mYakumonoId1;
+    mUnk_1c.mYakumonoId2 = data_020f4754->mYakumonoId2;
+    mUnk_1c.mNumber1 = data_020f4754->mNumber1;
+    mUnk_1c.mNumber2 = data_020f4754->mNumber2;
+    mUnk_1c.mText1 = data_020f4754->mText1;
+    mUnk_1c.mText2 = data_020f4754->mText2;
 }
 
-s32 MessageWindow::func_v1() {
+s32 MessageWindow::GetPixelsSize() {
     return (mUnk_53 * mUnk_54) << 5;
 }
 
 void MessageWindow::func_0209a314(s32 b, s32 c) {
-    mUnk_68 = func_0209ab3c(mUnk_4e, 0x20);
-    mUnk_64 = func_0209ab3c(mUnk_4e, (b * c) << 5);
+    mUnk_68 = AllocBgCharsBlock(mUnk_4e, 0x20);
+    mUnk_64 = AllocBgCharsBlock(mUnk_4e, (b * c) << 5);
     func_020991c4(this);
 }
 
 void MessageWindow::func_0209a2b0(s32 b) {
     if (b != 0) {
         if (mUnk_68 != 0) {
-            func_0209aaf8(mUnk_4e, &mUnk_68->mUnk_00);
+            FreeBgCharsBlock(mUnk_4e, &mUnk_68->mUnk_00);
         }
         if (mUnk_64 != 0) {
-            func_0209aaf8(mUnk_4e, &mUnk_64->mUnk_00);
+            FreeBgCharsBlock(mUnk_4e, &mUnk_64->mUnk_00);
         }
         if (mUnk_80 != 0) {
-            func_0209aaf8(mUnk_4e, &mUnk_80->mUnk_00);
+            FreeBgCharsBlock(mUnk_4e, &mUnk_80->mUnk_00);
         }
         if (mUnk_84 != 0) {
             func_0201cf54(data_020f18c0, mUnk_84);
@@ -438,7 +438,7 @@ void MessageWindow::func_0209a0ac() {
         func_020b44a0(&f, mUnk_74, 0);
         DC_FlushRange(mUnk_74, r);
         if (mUnk_80 == 0) {
-            mUnk_80 = func_0209ab3c(mUnk_4e, r);
+            mUnk_80 = AllocBgCharsBlock(mUnk_4e, r);
         }
         c = mUnk_4e;
         data_020eda40[c][1]((s32) mUnk_74, func_0201cf50(mUnk_80), r);
@@ -452,7 +452,7 @@ void MessageWindow::func_0209a0ac() {
         func_020b44a0(&f, mUnk_78, 0x20);
         if (mUnk_84 == 0) {
             Unk0201cf54 *h = data_020f18c0;
-            mUnk_84 = func_0201cf80(h, 0x20, func_0209ab90(mUnk_4e));
+            mUnk_84 = func_0201cf80(h, 0x20, IsMainScreenBg(mUnk_4e));
         }
     }
     if (func_020b45b8(&f, data_020eda80[mUnk_70].mUnk_08)) {
@@ -464,7 +464,7 @@ void MessageWindow::func_0209a0ac() {
         func_020b44a0(&f, mUnk_7c, 0x20);
         if (mUnk_84 == 0) {
             Unk0201cf54 *h = data_020f18c0;
-            mUnk_84 = func_0201cf80(h, 0x20, func_0209ab90(mUnk_4e));
+            mUnk_84 = func_0201cf80(h, 0x20, IsMainScreenBg(mUnk_4e));
         }
     }
     func_0209a054(this, 1);
@@ -557,7 +557,7 @@ void MessageWindow::func_02099e88(MessageWindowObject *b) {
 }
 
 void MessageWindow::func_02099e68(u16 *b) {
-    func_02097e5c(this, mUnk_94);
+    SetMessageColors(this, mUnk_94);
     mUnk_88 = b;
     mUnk_8c = 0;
 }
@@ -572,7 +572,7 @@ void func_02099e3c(MessageWindow *a, u16 *b) {
 
 void func_02099e20(MessageWindow *a, s32 b) {
     if (b != 0) {
-        func_020982c0(&a->mUnk_1c, b, a->mUnk_48);
+        LoadMessageText(&a->mUnk_1c, b, a->mUnk_48);
         a->func_02099e68(a->mUnk_48);
     }
 }
@@ -587,57 +587,57 @@ void MessageWindow::func_02099df4(s32 b) {
 
 static inline s32 func_02099d5c_inline(MessageWindow *a, s32 g) {
     s32 h;
-    if ((a->mUnk_04 & 2) != 0) {
-        Unk02096248B *p = a->mUnk_18;
+    if ((a->mFlags & MESSAGE_BITMAP_PROPORTIONAL) != 0) {
+        FontData *p = a->mFont;
         if (g < 32) {
             h = 0;
         } else {
-            h = *(p->mUnk_04 + g - 32);
+            h = *(p->mWidths + g - 32);
             if (h == 0) {
                 h = 3;
             }
         }
     } else {
-        h = a->mUnk_18->mUnk_08;
+        h = a->mFont->mCellWidth;
     }
     return h;
 }
 
 void MessageWindow::func_02099d5c(s32 b, s32 c) {
-    s32 d = mUnk_13;
-    s32 e = mUnk_14;
-    s32 f = mUnk_08 << 3;
-    s32 g = mUnk_09 << 3;
+    s32 d = mPenX;
+    s32 e = mPenY;
+    s32 f = mTileWidth << 3;
+    s32 g = mTileHeight << 3;
     s32 h;
-    Unk02096248B *p;
-    if ((mUnk_04 & 2) != 0) {
-        p = mUnk_18;
+    FontData *p;
+    if ((mFlags & MESSAGE_BITMAP_PROPORTIONAL) != 0) {
+        p = mFont;
         if (b < 32) {
             h = 0;
         } else {
-            h = *(p->mUnk_04 + b - 32);
+            h = *(p->mWidths + b - 32);
             if (h == 0) {
                 h = 3;
             }
         }
     } else {
-        p = mUnk_18;
-        h = p->mUnk_08;
+        p = mFont;
+        h = p->mCellWidth;
     }
-    if (d + h <= f && e + p->mUnk_09 <= g) {
-        func_02097d10(this, b);
+    if (d + h <= f && e + p->mGlyphHeight <= g) {
+        DrawMessageGlyph(this, b);
         if (c == 0) {
             s32 i = func_02099d5c_inline(this, b);
-            mUnk_13 = mUnk_13 + (s8) (mUnk_57 + i);
+            mPenX = mPenX + (s8) (mUnk_57 + i);
         }
     }
 }
 
-void MessageWindow::func_v0() {
-    MessageBitmap::func_v0();
+void MessageWindow::Reset() {
+    MessageBitmap::Reset();
     u8 b = mUnk_50;
-    mUnk_13 = mUnk_4f;
-    mUnk_14 = b;
+    mPenX = mUnk_4f;
+    mPenY = b;
     func_02099e88(mUnk_e8);
     mUnk_e8 = 0;
     mUnk_ec = 0;
@@ -646,38 +646,38 @@ void MessageWindow::func_v0() {
 }
 
 void MessageWindow::func_02099cc0() {
-    u8 b = mUnk_14;
-    s32 c = mUnk_09 << 3;
-    s32 d = mUnk_18->mUnk_09;
+    u8 b = mPenY;
+    s32 c = mTileHeight << 3;
+    s32 d = mFont->mGlyphHeight;
     s32 e = b + d;
     s32 f = c - e;
     if (f < d) {
         s32 g = mUnk_50;
         s32 h = mUnk_58 + (g + d);
         s32 i = c - h;
-        func_02097c4c(this, g, h, i, c - i);
-        mUnk_13 = mUnk_4f;
-        mUnk_14 = b;
+        ScrollMessageRows(this, g, h, i, c - i);
+        mPenX = mUnk_4f;
+        mPenY = b;
     } else {
         s32 g = mUnk_58 + e;
-        mUnk_13 = mUnk_4f;
-        mUnk_14 = g;
+        mPenX = mUnk_4f;
+        mPenY = g;
     }
 }
 
 void func_02099c90(MessageWindow *a, u8 b, u8 c) {
     a->mUnk_4f = b;
     a->mUnk_50 = c;
-    s32 d = a->mUnk_13;
-    s32 e = a->mUnk_14;
+    s32 d = a->mPenX;
+    s32 e = a->mPenY;
     if (d < a->mUnk_4f) {
         d = a->mUnk_4f;
     }
     if (e < a->mUnk_50) {
         e = a->mUnk_50;
     }
-    a->mUnk_13 = d;
-    a->mUnk_14 = e;
+    a->mPenX = d;
+    a->mPenY = e;
 }
 
 void MessageWindow::func_02099bd8(s32 b) {
@@ -811,11 +811,11 @@ void MessageWindow::func_02099404() {
                 }
                 break;
             case 12:
-                func_v0();
+                Reset();
                 break;
             case 13:
-                b = mUnk_13;
-                h = mUnk_14;
+                b = mPenX;
+                h = mPenY;
                 b += mUnk_51 * 8 + 8;
                 h += mUnk_52 * 8 + 9;
                 func_02099ea4(1, b, h, 1);
@@ -844,12 +844,12 @@ void MessageWindow::func_02099404() {
                     mUnk_92 = mUnk_8e;
                 }
                 mUnk_8e = 0;
-                func_02097e5c(this, mUnk_a0);
+                SetMessageColors(this, mUnk_a0);
                 break;
             case 5:
                 mUnk_8e = mUnk_92;
                 mUnk_92 = 0;
-                func_02097e5c(this, mUnk_94);
+                SetMessageColors(this, mUnk_94);
                 break;
             case 6:
                 mUnk_88 = mUnk_88 + 1;
@@ -865,12 +865,12 @@ void MessageWindow::func_02099404() {
                 break;
             case 0xff0c:
                 mUnk_88 = mUnk_88 + 1;
-                b = mUnk_13;
-                h = mUnk_14;
+                b = mPenX;
+                h = mPenY;
                 b += mUnk_51 * 8 + 8;
                 h += mUnk_52 * 8 + 9;
                 func_02099ea4(*mUnk_88, b, h, 0);
-                mUnk_13 = mUnk_13 + 16;
+                mPenX = mPenX + 16;
                 if (mUnk_5a < 1) {
                     mUnk_8c = mUnk_8e;
                 }
@@ -893,19 +893,19 @@ void MessageWindow::func_02099404() {
                 mUnk_88 = mUnk_88 + 1;
                 break;
             case 0xff01:
-                func_02097e5c(this, *(Unk0209a610B *) &data_020df1a8);
+                SetMessageColors(this, *(Unk0209a610B *) &data_020df1a8);
                 break;
             case 0xff02:
-                func_02097e5c(this, *(Unk0209a610B *) &data_020df1b4);
+                SetMessageColors(this, *(Unk0209a610B *) &data_020df1b4);
                 break;
             case 0xff03:
-                func_02097e5c(this, *(Unk0209a610B *) &data_020df1c0);
+                SetMessageColors(this, *(Unk0209a610B *) &data_020df1c0);
                 break;
             case 0xff04:
-                func_02097e5c(this, *(Unk0209a610B *) &data_020df1cc);
+                SetMessageColors(this, *(Unk0209a610B *) &data_020df1cc);
                 break;
             case 0xff05:
-                func_02097e5c(this, mUnk_94);
+                SetMessageColors(this, mUnk_94);
                 break;
             case 0xff06:
                 h1 = *(Unk02099404A *) &f;
@@ -929,8 +929,8 @@ void MessageWindow::func_02099404() {
             case 0xfff1: {
                 u8 *q;
                 mUnk_88 = mUnk_88 + 1;
-                h = mUnk_14;
-                b = mUnk_13;
+                h = mPenY;
+                b = mPenX;
                 mUnk_f0[*mUnk_88 * 2] = b;
                 q = &mUnk_f0[*mUnk_88 * 2];
                 q[1] = h;
@@ -942,8 +942,8 @@ void MessageWindow::func_02099404() {
                     u8 *q = (u8 *) this + *mUnk_88 * 2;
                     h = q[0xf1];
                     b = q[0xf0];
-                    mUnk_13 = b;
-                    mUnk_14 = h;
+                    mPenX = b;
+                    mPenY = h;
                 }
                 break;
             case 0xfff4:
@@ -996,8 +996,8 @@ void func_02099390(MessageWindow *a, u16 **b) {
     *b = *b + 1;
     a->mUnk_da = 0;
     a->mUnk_dc = 0;
-    a->mUnk_e0 = a->mUnk_13;
-    a->mUnk_e4 = a->mUnk_14;
+    a->mUnk_e0 = a->mPenX;
+    a->mUnk_e4 = a->mPenY;
     a->mUnk_d8 = 0;
     while (**b != 0xfff3) {
         a->mUnk_ac[a->mUnk_d8++] = **b;
@@ -1012,18 +1012,18 @@ void func_02099388(MessageWindow *a) {
 
 static inline s32 func_02099278_inline(MessageWindow *a, s32 g) {
     s32 h;
-    if ((a->mUnk_04 & 2) != 0) {
-        Unk02096248B *p = a->mUnk_18;
+    if ((a->mFlags & MESSAGE_BITMAP_PROPORTIONAL) != 0) {
+        FontData *p = a->mFont;
         if (g < 32) {
             h = 0;
         } else {
-            h = *(p->mUnk_04 + g - 32);
+            h = *(p->mWidths + g - 32);
             if (h == 0) {
                 h = 3;
             }
         }
     } else {
-        h = a->mUnk_18->mUnk_08;
+        h = a->mFont->mCellWidth;
     }
     return h;
 }
@@ -1035,12 +1035,12 @@ void func_02099278(MessageWindow *a) {
     s32 e;
     s32 f;
     if (a->mUnk_da == 0) {
-        b = a->mUnk_13;
-        c = a->mUnk_14;
+        b = a->mPenX;
+        c = a->mPenY;
         e = a->mUnk_e4;
         d = a->mUnk_e0;
-        a->mUnk_13 = d;
-        a->mUnk_14 = e;
+        a->mPenX = d;
+        a->mPenY = e;
         a->mUnk_dc ^= 1;
         if (a->mUnk_dc != 0) {
             for (f = 0; f < a->mUnk_d8; f++) {
@@ -1048,16 +1048,16 @@ void func_02099278(MessageWindow *a) {
             }
         } else {
             for (f = 0; f < a->mUnk_d8; f++) {
-                func_02097cf4(a, a->mUnk_ac[f]);
-                a->mUnk_13 = a->mUnk_13 + (s8) (a->mUnk_57 + func_02099278_inline(a, a->mUnk_ac[f]));
+                EraseMessageGlyph(a, a->mUnk_ac[f]);
+                a->mPenX = a->mPenX + (s8) (a->mUnk_57 + func_02099278_inline(a, a->mUnk_ac[f]));
             }
         }
         a->mUnk_da = a->mUnk_db;
         func_020991c4(a);
         a->mUnk_4d |= 1;
         if (b != a->mUnk_e0 || c != a->mUnk_e4) {
-            a->mUnk_13 = b;
-            a->mUnk_14 = c;
+            a->mPenX = b;
+            a->mPenY = c;
         }
     }
     a->mUnk_da = a->mUnk_da - 1;
@@ -1077,8 +1077,8 @@ void func_02099220(MessageWindow *a) {
 }
 
 void func_020991c4(MessageWindow *a) {
-    void *b = a->mUnk_0c;
-    u32 c = a->func_v1();
+    void *b = a->mPixels;
+    u32 c = a->GetPixelsSize();
     u8 d;
     DC_FlushRange(a->mUnk_6c, 32);
     d = a->mUnk_4e;
@@ -1148,7 +1148,7 @@ void func_02098ffc(MessageWindow *a, u16 *b) {
 
 Unk020f4754 *func_02098fac(Unk020f4754 *a) {
     s32 i;
-    func_02098950(a);
+    ResetMessageArgs(a);
     data_020f4754 = a;
     for (i = 0; i < 8; i++) {
         a->mUnk_34[i] = 0;
@@ -1200,7 +1200,7 @@ Unk020f4754 *func_02098f18(Unk020f4754 *a) {
 
 void func_02098e70(Unk020f4754 *a, MessageWindow *b, s32 c) {
     s32 i;
-    if (func_0209ab90(b->mUnk_4e) != 0) {
+    if (IsMainScreenBg(b->mUnk_4e) != 0) {
         if (a->mUnk_54 == 0) {
             a->mUnk_54 = func_0201cf80(data_020f18c0, 32, 1);
             func_020b6674(data_020f5008, 54, (s32) func_02098da8(a, 1), (*a->mUnk_54)->mUnk_00, 32);
@@ -1254,7 +1254,7 @@ void *func_02098da8(Unk020f4754 *a, s32 b) {
 }
 
 Unk020b5214B **func_02098d78(Unk020f4754 *a, u32 b) {
-    if (func_0209ab90(b) != 0) {
+    if (IsMainScreenBg(b) != 0) {
         return func_0201cf80(data_020f18c0, 32, 1);
     }
     return func_0201cf80(data_020f18c0, 32, 0);
@@ -1351,7 +1351,7 @@ void func_02098b48(Unk020f4754 *a) {
 }
 
 u32 func_02098ad4(Unk020f4754 *a, u32 b, s32 c) {
-    if (func_0209ab90(b) != 0) {
+    if (IsMainScreenBg(b) != 0) {
         if (c != 0) {
             return (*a->mUnk_54)->mUnk_00 >> 5;
         }

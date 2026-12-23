@@ -3,29 +3,29 @@
 
 #pragma thumb on
 
-Unk02096248::Unk02096248() {
-    mUnk_00 = 0;
-    mUnk_04 = NULL;
-    mUnk_0a = FALSE;
-    mUnk_0b = 0;
-    mUnk_0c = 0;
-    mUnk_0d = 0;
-    mUnk_0e = 0;
-    mUnk_0f = 1;
-    mUnk_10 = 1;
-    mUnk_11 = 1;
-    mUnk_12 = 0;
-    mUnk_13 = 0;
-    mUnk_1c = 0;
+TextPrinter::TextPrinter() {
+    mFlags = 0;
+    mPixels = NULL;
+    mOwnsPixels = FALSE;
+    mPenX = 0;
+    mPenY = 0;
+    mStartX = 0;
+    mStartY = 0;
+    mCharSpacing = 1;
+    mLineSpacing = 1;
+    mTextColor = 1;
+    mSecondColor = 0;
+    mBackColor = 0;
+    mScrollRemaining = 0;
 }
 
 #pragma thumb off
 
 #pragma thumb on
 
-Unk02096248::~Unk02096248() {
-    if (mUnk_0a != FALSE) {
-        func_020b20b0(mUnk_04);
+TextPrinter::~TextPrinter() {
+    if (mOwnsPixels != FALSE) {
+        func_020b20b0(mPixels);
     }
 }
 #pragma thumb off

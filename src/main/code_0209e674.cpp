@@ -247,7 +247,7 @@ s32 Unk0209b244B::func_0209e674(s32 b) {
                         ::operator delete(p);
                     }
                 }
-                mUnk_190 = func_0209ac60(2, 0, x);
+                mUnk_190 = ShowCharacterMessage(2, 0, x);
                 s32 c = mUnk_19c;
                 s32 d = mUnk_198;
                 if ((d | c) != 0) {

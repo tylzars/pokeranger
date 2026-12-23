@@ -2,10 +2,10 @@
 
 #pragma thumb on
 
-void func_02095940(Unk02095940 *channels, s32 channel) {
-    channels[channel].mUnk_00 = NULL;
+void ResetAnimChannel(AnimChannel *channels, s32 channel) {
+    channels[channel].mCommand = NULL;
     channels[channel].mUnk_08 = 0;
-    channels[channel].mUnk_0a = 1;
-    channels[channel].mUnk_04 = 0;
-    channels[channel].mUnk_06 = 0;
+    channels[channel].mWaitTimer = 1;
+    channels[channel].mLoopCount = 0;
+    channels[channel].mLoopLimit = 0;
 }

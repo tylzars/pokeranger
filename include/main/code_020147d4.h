@@ -7,7 +7,7 @@
 
 struct Unk020f18ac;
 struct MenuMgr;
-class UnkStruct_02097f74;
+class MessageTextMgr;
 
 extern char data_020e5098[];
 extern char data_020e50ac[];
@@ -453,4 +453,4 @@ typedef struct Unk020f18ac {
     /* 7478 */ s32 mUnk_7478;
 } Unk020f18ac;
 
-extern UnkStruct_02097f74 *data_020f474c;
+extern MessageTextMgr *gMessageTextMgr;

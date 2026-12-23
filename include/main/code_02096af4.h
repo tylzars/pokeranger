@@ -35,7 +35,7 @@ struct Unk020ebd00 {
     /* 0e */ u8 pad_0e[0x2];
 };
 
-Unk02096248B *func_02097440(Unk02096248B **a, s32 b);
+FontData *func_02097440(FontData **a, s32 b);
 void func_02097160(UnkStruct_02096d18 *a, s32 b);
 void func_020972dc(UnkStruct_02096d18 *a);
 
@@ -65,7 +65,7 @@ public:
     /* 020 */ s32 mUnk_020;
     /* 024 */ u16 mUnk_024[0x300];
     /* 624 */ Unk0201c9c4B *mUnk_624;
-    /* 628 */ Unk02096248 mUnk_628;
+    /* 628 */ TextPrinter mUnk_628;
     /* 64c */ u8 mUnk_64c;
     /* 64d */ u8 mUnk_64d;
     /* 64e */ u16 mUnk_64e[0x201];
@@ -126,14 +126,14 @@ inline Unk020f4fd0::Unk020f4fd0() {
 }
 
 inline Unk020f4fd0::~Unk020f4fd0() {
-    Unk02096248B *p = mUnk_00;
+    FontData *p = mUnk_00;
     if (p != 0) {
         if (p != 0) {
-            if (p->mUnk_04 != 0) {
-                func_020b20b0(p->mUnk_04);
+            if (p->mWidths != 0) {
+                func_020b20b0(p->mWidths);
             }
-            if (p->mUnk_00 != 0) {
-                func_020b20b0(p->mUnk_00);
+            if (p->mGlyphs != 0) {
+                func_020b20b0(p->mGlyphs);
             }
             ::operator delete(p);
         }

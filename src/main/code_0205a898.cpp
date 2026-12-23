@@ -396,7 +396,7 @@ Unk02003260A *func_0205af0c(MapSpawnSlot *a, s32 b, s32 c, s32 d, Unk02040018E *
     Unk02003260A *o;
     Unk02092d04K *q;
     if (b != 0) {
-        q = func_02095a88(data_020f4738, e->mUnk_08, f);
+        q = FindMapObjectData(gMapObjectRecords, e->mUnk_08, f);
         if (q != 0) {
             if (q->mUnk_04 == 5) {
                 return 0;

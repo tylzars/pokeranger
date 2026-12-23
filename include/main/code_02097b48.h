@@ -16,8 +16,8 @@ public:
     UnkStruct_02097b48(s32 a);
     ~UnkStruct_02097b48();
 
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ MessageWindow *mUnk_04;
+    /* 00 */ s32 mState;
+    /* 04 */ MessageWindow *mMessageWindow;
     /* 08 */ s32 mUnk_08;
 };
 

@@ -32,7 +32,7 @@ BOOL IsSupportedCartridge(void) {
     return IsSupportedGameCode() != 0 ? 1 : 0;
 }
 
-u32 func_0209ae50(void) {
+u32 GetCartridgeDataSize(void) {
     u32 size;
     if (IsSupportedCartridge() == 0) {
         return 0;
@@ -42,13 +42,13 @@ u32 func_0209ae50(void) {
 }
 
 // the cartridge holds a size word, then that much data
-BOOL func_0209ade8(u8 *dest, s32 size) {
+BOOL ReadCartridgeData(u8 *dest, s32 size) {
     s32 result;
     if (IsSupportedCartridge() == 0) {
         return FALSE;
     }
     if (size == 0) {
-        size = func_0209ae50();
+        size = GetCartridgeDataSize();
     }
     result = CopyCartridge16(0x08100010, (u32) dest, size) != 0 ? 1 : 0;
     if (CTRDG_IsExisting() == 0) {

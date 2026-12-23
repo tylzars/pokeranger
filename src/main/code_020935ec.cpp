@@ -320,7 +320,7 @@ s32 func_02093c1c(Yakumono *a) {
                 func_020b141c(&u, &v);
                 if (VEC_Mag(&u) < a->mUnk_5d4[i].mUnk_14) {
                     Unk02092d04L *l = &a->mUnk_494->mUnk_38[i];
-                    func_0209215c(a);
+                    ClearYakumonoTotals(a);
                     func_02091abc(a, l, j);
                     a->mUnk_4f2 = 1;
                     return 1;

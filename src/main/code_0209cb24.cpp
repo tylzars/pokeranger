@@ -34,7 +34,7 @@ s32 Unk0209b244B::func_0209ced4(s32) {
     s32 r6 = mUnk_34[mUnk_28--];
     s32 r4;
     if (r0 == 4) {
-        Vec3 t = func_0209b054(data_020f475c, r2);
+        Vec3 t = GetMapPointPosition(data_020f475c, r2);
         r4 = func_02002e90(data_020f1884, r6, &t);
         CharacterMgr *p = data_020f1884;
         func_02002e00(p, func_02003758(p, r4));

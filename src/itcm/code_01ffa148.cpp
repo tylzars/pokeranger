@@ -259,7 +259,7 @@ extern "C" void func_01ffabfc(Obj *a) {
         if (a->mUnk_24 == 0) {
             g = 0;
         } else {
-            g = (u32) a->mUnk_24->mUnk_04->mBlock->mUnk_00 / (a->mUnk_24->mUnk_04->mColorCount << 1);
+            g = (u32) a->mUnk_24->mEntry->mBlock->mUnk_00 / (a->mUnk_24->mEntry->mColorCount << 1);
         }
         o = func_020295e4(a);
         if ((a->mUnk_28 & 0x400) != 0) {
@@ -355,7 +355,7 @@ extern "C" void func_01ffa804(Obj *a) {
     if (a->mUnk_24 == 0) {
         g = 0;
     } else {
-        g = (u32) a->mUnk_24->mUnk_04->mBlock->mUnk_00 / (a->mUnk_24->mUnk_04->mColorCount << 1);
+        g = (u32) a->mUnk_24->mEntry->mBlock->mUnk_00 / (a->mUnk_24->mEntry->mColorCount << 1);
     }
     if ((q1 & 0x400) != 0) {
         e = (Unk020295fcP *) ((u16 *) e + (n1 - 1) * 3);

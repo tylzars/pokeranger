@@ -493,7 +493,7 @@ BOOL UpdateTrialConditions(UnkStruct_020a7828 *trial) {
                 }
                 break;
             case 20:
-                met = func_0209ac08(6) == 0 ? 1 : 0;
+                met = IsMessageWindowBusy(6) == 0 ? 1 : 0;
                 if ((negated ^ met) != 0) {
                     newlyMet = TRUE;
                     condition->mUnk_01 = TRUE;

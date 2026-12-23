@@ -194,7 +194,7 @@ ModeTravel::ModeTravel()
       mUnk_08c(6, data_ov011_020fb0a4, 16, 8, data_ov011_020fb060, 16),
       mUnk_0a0(4, "/title/pokemonA_t.dat", 256, 0xc0, "/title/pokemonA_p.dat", 0x200), mUnk_0bc(0, 0), mUnk_10c(0, 0),
       mUnk_15c(0) {
-    func_02095b20((BlockHeap *) ((u8 *) data_020f197c + 0x418), 0x8000);
+    ResetVramHeap((BlockHeap *) ((u8 *) data_020f197c + 0x418), 0x8000);
     if (data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[0]].mUnk_000 == 0) {
         mUnk_0bc.func_02029390("/travel/hero.dat");
     } else {

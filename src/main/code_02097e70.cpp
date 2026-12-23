@@ -9,7 +9,7 @@ MessageBitmap *gMessageBitmap;
 
 MessageBitmap::MessageBitmap() {
     gMessageBitmap = this;
-    mUnk_04 = 2;
+    mFlags = MESSAGE_BITMAP_PROPORTIONAL;
 }
 
 #pragma thumb off
@@ -17,8 +17,8 @@ MessageBitmap::MessageBitmap() {
 #pragma thumb on
 
 MessageBitmap::~MessageBitmap() {
-    if ((mUnk_04 & MESSAGE_BITMAP_OWNS_PIXELS) != 0) {
-        func_020b20b0(mUnk_0c);
+    if ((mFlags & MESSAGE_BITMAP_OWNS_PIXELS) != 0) {
+        func_020b20b0(mPixels);
     }
 }
 #pragma thumb off
@@ -29,36 +29,36 @@ static inline void *AllocMessageBytes(s32 count, s32 size) {
     return func_020b20e8(count * size);
 }
 
-void func_02097ed8(MessageBitmap *bitmap, s32 proportional) {
+void SetMessageProportional(MessageBitmap *bitmap, s32 proportional) {
     if (proportional != 0) {
-        bitmap->mUnk_04 |= 2;
+        bitmap->mFlags |= MESSAGE_BITMAP_PROPORTIONAL;
     } else {
-        bitmap->mUnk_04 &= ~2;
+        bitmap->mFlags &= ~MESSAGE_BITMAP_PROPORTIONAL;
     }
 }
 
-void func_02097ea4(MessageBitmap *bitmap, s32 tileWidth, s32 tileHeight, u8 *pixels) {
-    bitmap->mUnk_04 = 2;
-    bitmap->mUnk_08 = tileWidth;
-    bitmap->mUnk_09 = tileHeight;
+void InitMessageBitmap(MessageBitmap *bitmap, s32 tileWidth, s32 tileHeight, u8 *pixels) {
+    bitmap->mFlags = MESSAGE_BITMAP_PROPORTIONAL;
+    bitmap->mTileWidth = tileWidth;
+    bitmap->mTileHeight = tileHeight;
     if (pixels == NULL) {
-        bitmap->mUnk_0c = (u8 *) new Unk02097e70[bitmap->func_v1()];
-        bitmap->mUnk_04 |= MESSAGE_BITMAP_OWNS_PIXELS;
+        bitmap->mPixels = (u8 *) new PixelByte[bitmap->GetPixelsSize()];
+        bitmap->mFlags |= MESSAGE_BITMAP_OWNS_PIXELS;
     } else {
-        bitmap->mUnk_0c = pixels;
+        bitmap->mPixels = pixels;
     }
 }
 
-void MessageBitmap::func_v0() {
-    u8 color = mUnk_11;
-    s32 size = func_v1();
-    MI_CpuFill8(mUnk_0c, (u8) (color | (color << 4)), size);
-    mUnk_13 = 0;
-    mUnk_14 = 0;
+void MessageBitmap::Reset() {
+    u8 color = mBackColor;
+    s32 size = GetPixelsSize();
+    MI_CpuFill8(mPixels, (u8) (color | (color << 4)), size);
+    mPenX = 0;
+    mPenY = 0;
 }
 
-s32 MessageBitmap::func_v1() {
-    return mUnk_08 * mUnk_09 * 32;
+s32 MessageBitmap::GetPixelsSize() {
+    return mTileWidth * mTileHeight * 32;
 }
 
 #pragma thumb off

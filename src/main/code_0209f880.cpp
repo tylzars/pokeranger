@@ -236,7 +236,7 @@ s32 Unk0209b244B::func_0209f880(s32) {
             mUnk_34[++mUnk_28] = 0;
             break;
         case 32:
-            v5 = func_0209b054(data_020f475c, mUnk_34[mUnk_28--]);
+            v5 = GetMapPointPosition(data_020f475c, mUnk_34[mUnk_28--]);
             v4 = v5;
             func_020b144c(&v3, &v4);
             func_02002a50(data_020f1884, o, &v3, mUnk_34[mUnk_28--] << 16);

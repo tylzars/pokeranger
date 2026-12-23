@@ -229,8 +229,8 @@ public:
 struct ScrollPath;
 class UnkStruct_020346f0;
 
-struct Unk02095a88;
-extern Unk02095a88 *data_020f4738;
+struct MapObjectRecord;
+extern MapObjectRecord *gMapObjectRecords;
 
 struct Unk0205b6a0A {
     /* 00 */ u16 mUnk_00;

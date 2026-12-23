@@ -30,7 +30,7 @@ public:
     /* 5714 */ s32 mSaveResult;
     /* 5718 */ BgMgr mBgMgr;
     /* 5768 */ Unk020f4fd0 mFont;
-    /* 576c */ UnkStruct_02097f74 mMessages;
+    /* 576c */ MessageTextMgr mMessages;
     /* 579c */ Unk020f4754B mWindowMgr;
     /* 5808 */ MessageWindow *mMessageWindow;
     /* 580c */ u8 mScreenMap[0x800];

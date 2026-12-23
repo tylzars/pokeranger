@@ -4,10 +4,10 @@
 
 #pragma thumb on
 
-void func_02097e5c(MessageBitmap *bitmap, Unk0209a610B colors) {
-    bitmap->mUnk_10 = colors.mUnk_00;
-    bitmap->mUnk_12 = colors.mUnk_04;
-    bitmap->mUnk_11 = colors.mUnk_08;
+void SetMessageColors(MessageBitmap *bitmap, Unk0209a610B colors) {
+    bitmap->mTextColor = colors.mUnk_00;
+    bitmap->mSecondColor = colors.mUnk_04;
+    bitmap->mBackColor = colors.mUnk_08;
 }
 
 #pragma thumb off

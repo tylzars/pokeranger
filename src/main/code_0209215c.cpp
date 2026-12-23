@@ -3,7 +3,7 @@
 
 #pragma thumb off
 
-void func_0209215c(Yakumono *view) {
+void ClearYakumonoTotals(Yakumono *view) {
     s32 i;
     s32 j;
     for (i = 0; i < 4; i++) {

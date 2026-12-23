@@ -16,17 +16,17 @@ PaletteVramEntry *ClearPaletteVramEntry(PaletteVramEntry *entry) {
 
 #pragma thumb off
 
-Unk020961bc *func_020961bc(Unk020961bc *ref) {
-    PaletteVramEntry *entry = ref->mUnk_04;
+PaletteVramRef *FreePaletteVramRef(PaletteVramRef *ref) {
+    PaletteVramEntry *entry = ref->mEntry;
     if (entry != NULL) {
         if (entry->mRefCount != 0) {
             entry->mRefCount--;
         }
         if (entry->mRefCount == 0) {
-            FreePaletteVramEntry(ref->mUnk_00, ref->mUnk_04);
+            FreePaletteVramEntry(ref->mMgr, ref->mEntry);
         }
     }
-    ref->mUnk_04 = NULL;
+    ref->mEntry = NULL;
     return ref;
 }
 #pragma thumb on
@@ -56,8 +56,8 @@ ObjPlttVramMgrBase::ObjPlttVramMgrBase() {
     }
     mExtVramHeap.mStart = 0;
     mExtVramHeap.mEnd = 0x2000;
-    mFirstEntry = 0;
-    mFirstExtEntry = 0;
+    mFirstEntry = NULL;
+    mFirstExtEntry = NULL;
     if (mNodeHeap.mHead != NULL) {
         NopBlockHeap(&mNodeHeap);
     }
@@ -98,11 +98,11 @@ Unk02095ff4C *FindFreePaletteVramEntry(Unk02095ff4 *mgr) {
     return NULL;
 }
 
-Unk020961bc *FindFreePaletteVramRef(Unk02095ff4 *mgr) {
+PaletteVramRef *FindFreePaletteVramRef(Unk02095ff4 *mgr) {
     s32 i;
-    Unk020961bc *ref = mgr->mUnk_1a3c;
+    PaletteVramRef *ref = mgr->mUnk_1a3c;
     for (i = 0; i < 128; ref++, i++) {
-        if (ref->mUnk_04 == 0) {
+        if (ref->mEntry == 0) {
             return ref;
         }
     }
@@ -112,7 +112,7 @@ Unk020961bc *FindFreePaletteVramRef(Unk02095ff4 *mgr) {
 
 #pragma thumb off
 
-Unk020961bc *func_02095e3c(ObjPlttVramMgrBase *mgr, signed char *data, s32 colorCount, u32 size) {
+PaletteVramRef *AllocPaletteVram(ObjPlttVramMgrBase *mgr, signed char *data, s32 colorCount, u32 size) {
     PaletteVramEntry *entry;
     s32 isExt = 0;
     Unk020b5214B *node;
@@ -121,7 +121,7 @@ Unk020961bc *func_02095e3c(ObjPlttVramMgrBase *mgr, signed char *data, s32 color
     signed char *wanted;
     u32 i;
     if (colorCount == 0x100) {
-        if (mgr->func_v0() != 0) {
+        if (mgr->HasExtPaletteBank() != 0) {
             isExt = 1;
         }
     }
@@ -182,8 +182,8 @@ Unk020961bc *func_02095e3c(ObjPlttVramMgrBase *mgr, signed char *data, s32 color
         entry->mRefCount = entry->mRefCount + 1;
     }
     {
-        Unk020961bc *ref = FindFreePaletteVramRef((Unk02095ff4 *) mgr);
-        ref->mUnk_04 = entry;
+        PaletteVramRef *ref = FindFreePaletteVramRef((Unk02095ff4 *) mgr);
+        ref->mEntry = entry;
         return ref;
     }
 }

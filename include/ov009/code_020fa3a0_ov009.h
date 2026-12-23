@@ -33,7 +33,7 @@ public:
     /* 3c */ Unk020f18ac *mUnk_3c;
     /* 40 */ u8 pad_40[0x4];
     /* 44 */ Unk020f4fd0 mUnk_44;
-    /* 48 */ UnkStruct_02097f74 mUnk_48;
+    /* 48 */ MessageTextMgr mUnk_48;
     /* 78 */ Unk020f4754 mUnk_78;
     union {
         /* e4 */ s32 mUnk_e4;
@@ -100,7 +100,7 @@ struct Unk020fa3a0D {
 inline Unk020fa3a0::Unk020fa3a0(s32 a) {
     mUnk_00 = 0;
     {
-        Unk020fa3a0D t(func_0209ac38(1, a, 0, 0, 0, 0));
+        Unk020fa3a0D t(ShowMessageWithArgs(1, a, 0, 0, 0, 0));
         func_reset(t.func_release());
     }
     func_02099b40(mUnk_00, 1);
