@@ -12,7 +12,6 @@
 #include "Player/player.h"
 #include "Math/vector_arithmetic.h"
 #include "Runtime/array_runtime.h"
-#include "Player/player_state_update.h"
 #include "Character/character_mgr.h"
 #include "Collision/hit_area.h"
 #include "fixed_arctangent.h"

@@ -1,8 +1,6 @@
 #pragma once
 
 #include "types.h"
-
-struct ObjDescEntry;
 #include "Character/character_handle_struct.h"
 #include "Character/script_control_create.h"
 #include "fixed_vector_operations.h"
@@ -16,6 +14,15 @@ struct ObjDescEntry;
 #include "Collision/cell_terrain.h"
 #include "Effect/emitter_alloc.h"
 #include "File/data_file_cache.h"
+#include "Character/character.h"
+#include "Player/player_pad.h"
+#include "Graphics/shadow_settings.h"
+#include "Character/character_handle.h"
+#include "Camera/map_camera.h"
+#include "Memory/new_and_delete.h"
+#include "Character/character_script_remove.h"
+
+struct ObjDescEntry;
 
 struct OutlineColorPulse {
     /* 0x00 */ u16 mFirstColor;
@@ -187,9 +194,6 @@ struct CharacterTableRow {
 
 class Pokemon;
 
-#include "Character/outline_and_character_defaults.h"
-#include "Player/player_pad.h"
-#include "Graphics/shadow_settings.h"
 
 struct PlayerMemberRecord;
 class CharacterList;
@@ -699,7 +703,36 @@ Vec3 *SubtractFromVec(Vec3 *vec, const Vec3 &other);
 void operator delete(void *block);
 void SetColorFadeValue(struct ColorFade *fade, u32 color, u32 alpha);
 
-#include "Character/character_handle_queries.h"
-#include "Camera/map_camera.h"
+#define CHARACTER_SCRIPT_FIRST_BUILTIN 0x8000
+#define CHARACTER_SCRIPT_WAIT 0x8000
+#define CHARACTER_SCRIPT_RANDOM_DIR 0x8001
+#define CHARACTER_SCRIPT_LOOK_PLAYER 0x8002
+#define CHARACTER_SCRIPT_RANDOM_WALK 0x8003
 
-#include "Memory/new_and_delete.h"
+struct CharacterMgr;
+
+void SetCharacterScript(CharacterMgr *manager, Character *character, s32 scriptId);
+
+void RemoveActionControl(CharacterMgr *mgr, Character *character);
+
+void RemoveAllActionControls(CharacterMgr *manager);
+
+void SetWaitControl(CharacterMgr *mgr, Character *character);
+
+class Character;
+// SetAllWaitControls flag: leaves characters of kind 4 alone.
+#define WAIT_CONTROLS_SKIP_FOLLOWERS 1
+// SetAllWaitControls flag: leaves characters that have a control alone.
+#define WAIT_CONTROLS_SKIP_CONTROLLED 2
+
+
+void SetRunCurveControl(CharacterMgr *mgr, Character *character, s32 heading, s32 endHeading, s32 curveDelay);
+void SetRunPointsControl(CharacterMgr *mgr, Character *character, s32 firstPoint, s32 endPoint);
+void SetRunSpeedControl(CharacterMgr *mgr, Character *character, Vec3 *goal, s32 runSpeed);
+void SetRunControl(CharacterMgr *mgr, Character *character, Vec3 *goal);
+void SetWalkPointsControl(CharacterMgr *mgr, Character *character, s32 firstPoint, s32 endPoint);
+void SetWalkControl(CharacterMgr *mgr, Character *character, Vec3 *goal);
+void SetTurnToCharacterControl(CharacterMgr *mgr, Character *character, Character *target, s32 turnPerFrame);
+void SetKeepTurnedControl(CharacterMgr *mgr, Character *character, Character *target, s32 turnPerFrame);
+void SetTurnControl(CharacterMgr *mgr, Character *character, s32 heading, s32 turnPerFrame);
+void SetAllWaitControls(CharacterMgr *mgr, u32 flags);

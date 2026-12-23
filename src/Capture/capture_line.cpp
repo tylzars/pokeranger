@@ -1,7 +1,7 @@
 #include "Capture/capture_line.h"
 #include "Capture/capture_line_class.h"
 #include "Sprite/billboard.h"
-#include "Character/character_destructors.h"
+#include "Collision/coll_common.h"
 #include "Graphics/texture_vram.h"
 #include "Camera/map_camera_class.h"
 #include "Character/script_control_create.h"

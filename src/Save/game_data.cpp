@@ -31,8 +31,7 @@
 #include "Character/character_handle.h"
 #include "Player/player.h"
 #include "Sprite/billboard.h"
-#include "Character/control_remove.h"
-#include "Character/character_visibility.h"
+#include "Character/character.h"
 #include "Pokemon/pokemon.h"
 #include "Pokemon/pokemon_data.h"
 #include "Map/map_spawn_mgr_and_fgm_handles.h"
@@ -54,9 +53,7 @@
 #include "Runtime/string_copy.h"
 #include "Runtime/array_runtime.h"
 #include "Memory/heap_exp_and_heap_mgr.h"
-#include "Player/player_timers_and_step_effects.h"
 #include "real_time_clock_requests.h"
-#include "Character/control_set_wait_all_and_moves.h"
 #include "Message/message_text_mgr.h"
 
 static s32 gInitialPlayerKind;

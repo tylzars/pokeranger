@@ -5,7 +5,7 @@
 #include "Character/script_control_create.h"
 #include "Character/character_script_remove.h"
 #include "Character/character_handle.h"
-#include "Character/outline_and_character_defaults.h"
+#include "Character/character.h"
 
 // PaletteAnimCommand::mCode
 #define PALETTE_ANIM_OP_NOP 0

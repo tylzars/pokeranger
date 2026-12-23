@@ -14,7 +14,6 @@ typedef struct MissionPoint {
 #include "tick_counter_and_alarm_init.h"
 #include "Sprite/billboard.h"
 #include "Map/map_base_and_mgr_parts.h"
-#include "Player/player_state_update.h"
 #include "Effect/emitter_release.h"
 
 struct MenuParams;

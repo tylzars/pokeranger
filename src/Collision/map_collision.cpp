@@ -342,7 +342,7 @@ void ComputeMapCellPos(MapCellAttr *cell, Map *map, Vec3 *pos) {
     cell->mTerrain = relativeZ;
 }
 
-#include "Player/player_timers_and_step_effects.h"
+#include "Player/player.h"
 #include "Math/vector_arithmetic.h"
 #include "Math/vector_length_xz.h"
 #include "Math/vector_resize.h"

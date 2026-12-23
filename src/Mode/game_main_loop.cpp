@@ -10,7 +10,6 @@
 #include "Memory/startup_memory_and_devices.h"
 #include "Script/script_threads.h"
 #include "Memory/heap_mgr.h"
-#include "Memory/heap_base_class.h"
 #include "Memory/heap_exp_and_heap_mgr.h"
 #include "types.h"
 #include "Character/character_mgr.h"

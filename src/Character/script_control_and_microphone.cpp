@@ -41,7 +41,6 @@
 #include "Message/message_bitmap.h"
 #include "Message/message_window.h"
 #include "Character/character_script_remove.h"
-#include "Character/control_set_wait_all_and_moves.h"
 #include "Message/message_window_show_close.h"
 #include "Runtime/memory_clear.h"
 

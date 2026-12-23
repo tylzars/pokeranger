@@ -4,10 +4,9 @@
 
 #include "Player/player_data.h"
 #include "Save/game_data.h"
-#include "Graphics/bg_list.h"
+#include "Graphics/bg.h"
 #include "Menu/menu_screens.h"
 #include "Mode/capture_request_and_factory_calls.h"
-#include "Graphics/bg.h"
 #include "Message/message_text_mgr.h"
 #include "Message/message_window.h"
 

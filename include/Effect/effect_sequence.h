@@ -4,6 +4,8 @@
 #include "Effect/effect_sequence_reset.h"
 #include "File/data_file_entry_get.h"
 
+class EffectMgr;
+
 class Character;
 
 #define EFFECT_SEQUENCE_COUNT 4
@@ -15,3 +17,19 @@ struct EffectSequencePool {
 
 EffectSequence *StartEffectSequence(EffectSequencePool *pool, u32 scriptId, u8 hitMask, u8 hitStrength,
                                     Character *owner);
+
+void AdvanceEffectSequences(EffectSequencePool *pool, EffectMgr *system);
+
+void SetEffectScript(s8 **slot, s8 *script);
+
+void SetSequenceWait(EffectSequence *sequence, s8 *command);
+void SetSequencePosition(EffectSequence *sequence, s8 *command);
+void SetSequenceEffectId(EffectSequence *sequence, s8 *command);
+void SpawnSequenceEffect(EffectSequence *sequence, EffectMgr *system);
+void EndSequenceLoop(EffectSequence *sequence, s8 *command);
+void EndSequence(EffectSequence *sequence);
+void SetSequenceVelocity(EffectSequence *sequence, s8 *command);
+void SetSequenceEffectAngle(EffectSequence *sequence, s8 *command, EffectMgr *system);
+void StartSequenceShake(EffectSequence *sequence, s8 *command);
+void QueueSequenceSound(EffectSequence *sequence, s8 *command);
+void AdvanceEffectSequence(EffectSequence *sequence, EffectMgr *system);

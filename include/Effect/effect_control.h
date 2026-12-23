@@ -7,9 +7,9 @@
 #include "Memory/new_and_delete.h"
 #include "Effect/effect_base.h"
 #include "Effect/polygon_effect_spawn_and_list.h"
-#include "Effect/effect_color_anim_calls.h"
-#include "Pokemon/states_fly_away_and_circle.h"
 #include "Effect/effect_color_anim.h"
+#include "Map/map_base_and_mgr_parts.h"
+#include "Pokemon/states_fly_away_and_circle.h"
 #include "Effect/effect_sound_queue_and_flights.h"
 
 #define EFFECT_STEER_NONE 0

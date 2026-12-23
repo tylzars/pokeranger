@@ -34,7 +34,7 @@
 #include "Menu/menu_screens.h"
 #include "Player/player_data.h"
 #include "Save/game_data.h"
-#include "Character/character_destructors.h"
+#include "Collision/coll_common.h"
 #include "Mode/mode_mgr_classes.h"
 #include "Sound/sound_mgr.h"
 

@@ -4,7 +4,6 @@
 #include "Sprite/billboard.h"
 #include "Character/control_stubs_and_toon_table.h"
 #include "Graphics/zsort_and_polygon_attr.h"
-#include "Player/player_timers_and_step_effects.h"
 #include "Player/player.h"
 #include "Collision/map_collision.h"
 #include "Effect/effect_handle.h"

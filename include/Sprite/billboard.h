@@ -117,3 +117,6 @@ void ResetBillboardColors(Billboard *billboard);
 void SetBillboardPosition(Billboard &billboard, const Vec3 &position);
 
 void SetBillboardData(Billboard *billboard, ObjDescEntry *data);
+
+struct BillboardPool;
+extern BillboardPool *gBillboardPool;

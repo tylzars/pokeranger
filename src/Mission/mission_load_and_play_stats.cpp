@@ -17,7 +17,7 @@
 #include "Yakumono/yakumono.h"
 #include "Player/player.h"
 #include "Mission/mission_state.h"
-#include "Character/outline_and_character_defaults.h"
+#include "Character/character.h"
 #include "Player/player_states_and_movement.h"
 #include "Character/character_talk.h"
 

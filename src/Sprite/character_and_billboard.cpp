@@ -19,7 +19,7 @@
 #include "fixed_divide_and_square_root.h"
 #include "fixed_vector_operations.h"
 #include "registers.h"
-#include "Character/control_remove.h"
+#include "Character/character_mgr.h"
 #include "Map/map.h"
 #include "Graphics/shadow_settings.h"
 #include "Yakumono/yakumono.h"

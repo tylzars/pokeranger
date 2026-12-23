@@ -5,7 +5,7 @@
 #include "Character/character_handle_struct.h"
 // an object spawn that overrides nothing
 #define OBJECT_SPAWN_NO_OVERRIDE 255
-#include "Character/outline_and_character_defaults.h"
+#include "Character/character.h"
 
 class MapFgmList;
 

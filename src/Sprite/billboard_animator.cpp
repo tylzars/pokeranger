@@ -1,5 +1,5 @@
 #include "Sprite/billboard_animator.h"
-#include "Character/direction_anim_index.h"
+#include "Character/character.h"
 #include "Sprite/billboard.h"
 #include "Sprite/anim_player.h"
 #include "types.h"

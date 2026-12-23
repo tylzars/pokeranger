@@ -5,8 +5,7 @@
 #include "Collision/hit_area_find.h"
 #include "Pokemon/states_spawn_shake_and_effects.h"
 #include "Pokemon/face_heading.h"
-#include "Character/character_forward_declaration_and_defaults.h"
-#include "Character/character_obj_desc.h"
+#include "Character/character.h"
 #include "Sprite/billboard.h"
 #include "Runtime/array_runtime.h"
 #include "Pokemon/stagger_number.h"
@@ -20,8 +19,6 @@
 #include "Pokemon/move_target_view_and_spawn.h"
 #include "Pokemon/pokemon_state_choice_and_reactions.h"
 #include "Character/control_stubs_and_toon_table.h"
-#include "Sprite/billboard_load_descs.h"
-#include "Sprite/billboard_desc_texture.h"
 #include "Pokemon/fall_accel_and_speed_rate.h"
 #include "Pokemon/collision_size_and_idle.h"
 #include "types.h"
@@ -37,10 +34,9 @@
 #include "Graphics/shadow_settings.h"
 #include "Save/game_data.h"
 #include "Yakumono/yakumono.h"
-#include "Character/character_destructors.h"
+#include "Collision/coll_common.h"
 #include "Map/map.h"
 #include "Mode/mode_mgr_classes.h"
-#include "Character/direction_anim_index.h"
 
 #pragma thumb off
 

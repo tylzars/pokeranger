@@ -7,7 +7,7 @@
 #include "Character/character_mgr.h"
 #include "Map/map_base_and_mgr_parts.h"
 #include "Collision/wall_push_sides.h"
-#include "Player/player_timers_and_step_effects.h"
+#include "Player/player.h"
 #include "Math/vector_arithmetic.h"
 #include "Memory/startup_memory_and_devices.h"
 #include "identity_and_scale_matrices.h"

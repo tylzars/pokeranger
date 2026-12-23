@@ -388,7 +388,6 @@ public:
 class ModeCommu;
 
 #include "Player/player_pad.h"
-#include "Graphics/bg_list.h"
 #include "File/data_file_cache.h"
 #include "Message/message_text_mgr.h"
 #include "Camera/map_camera_class.h"

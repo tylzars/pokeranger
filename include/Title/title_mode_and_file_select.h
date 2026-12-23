@@ -11,7 +11,7 @@ struct FileMenuItem {
     /* 08 */ u32 mDimBottom;
 };
 
-#include "Graphics/bg_list.h"
+#include "Graphics/bg.h"
 #include "Message/message_window.h"
 #include "Message/text_printer.h"
 #include "Menu/menu_screens.h"
@@ -98,7 +98,6 @@ public:
 #include "Message/message_text_mgr.h"
 #include "Memory/heap_exp_and_heap_mgr.h"
 #include "Mode/capture_request_and_factory_calls.h"
-#include "Graphics/bg.h"
 #include "Sound/fgm_handle.h"
 #include "Title/title_anim.h"
 #include "Character/character_mgr.h"

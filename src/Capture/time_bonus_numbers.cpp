@@ -15,7 +15,6 @@
 #include "Sprite/anim_command_runner.h"
 #include "Sprite/character_and_billboard.h"
 #include "registers.h"
-#include "Player/player_state_update.h"
 #include "Map/map.h"
 
 #pragma thumb on

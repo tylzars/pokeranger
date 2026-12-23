@@ -8,12 +8,12 @@
 #include "Character/character_handle_struct.h"
 #include "Collision/cell_terrain.h"
 #include "Effect/emitter_alloc.h"
-#include "Character/outline_and_character_defaults.h"
+#include "Character/character.h"
 #include "Script/script_threads.h"
 #include "Pokemon/segment_chain.h"
-#include "Character/character_visibility.h"
 #include "Map/map.h"
 #include "Pokemon/states_fly_away_and_circle.h"
+#include "Map/map_spawn_mgr_and_fgm_handles.h"
 
 // mStartKind of a reaction spawn
 #define REACTION_SPAWN_START_JUMP 1
@@ -349,3 +349,10 @@ void StopYakumonoSound(Yakumono *yakumono, s32 fadeFrames);
 void SetYakumonoVolumeByDistance(Yakumono *yakumono);
 
 BOOL HasYakumonoSegmentChain(Yakumono *yakumono);
+
+extern char *gCharacterObjDescNames[];
+
+void SetYakumonoMovePosition(Yakumono *yakumono, Vec3 *position);
+Vec3 *GetYakumonoMovePosition(Yakumono *yakumono);
+BOOL IsMapSpawnYakumono(Map *map, s32 spawnId);
+MapObjectSpawnView *FindMapObjectSpawn(Map *map, s32 spawnId);

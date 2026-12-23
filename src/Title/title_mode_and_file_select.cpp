@@ -48,11 +48,7 @@
 #include "File/data_file_entry_get.h"
 #include "File/data_file_entry_find.h"
 #include "File/data_file_load.h"
-#include "Graphics/bg_sizes_set.h"
-#include "Graphics/bg_external_screen_map.h"
-#include "Graphics/bg_init.h"
-#include "Graphics/bg_setup.h"
-#include "Graphics/bg_chars_block.h"
+#include "Graphics/bg.h"
 #include "background_sprite_and_palette_loading.h"
 #include "file_open_read_and_seek.h"
 #define FILE_SELECT_STATE_LOAD_WAIT 1

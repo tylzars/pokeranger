@@ -1,7 +1,8 @@
 #include "Pokemon/view_points.h"
 #include "Pokemon/move_target_view_and_spawn.h"
 #include "Pokemon/hit_rate.h"
-#include "Character/character_in_view.h"
+#include "Character/character.h"
+#include "Pokemon/states_fly_away_and_circle.h"
 #include "Pokemon/focus_position.h"
 #include "Math/map_random.h"
 

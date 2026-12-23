@@ -3,7 +3,7 @@
 #include "types.h"
 #include "Memory/two_end_heap.h"
 #include "Math/random.h"
-#include "Memory/heap_base_class.h"
+#include "Memory/heap_base.h"
 #include "Mode/game_main_loop.h"
 #include "Memory/new_and_delete.h"
 #include <memory>

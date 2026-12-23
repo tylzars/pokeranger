@@ -32,7 +32,7 @@
 #include "Effect/effect_mgr_by_serial_and_owner.h"
 #include "Sound/stream_and_waza_sound.h"
 #include "Sprite/anim_player.h"
-#include "Character/character_touch_default.h"
+#include "Character/character.h"
 #include "Pokemon/state_record_effect.h"
 #include "Pokemon/pokemon_scripted_actions.h"
 #include "Message/text_printer.h"

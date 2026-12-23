@@ -3,7 +3,7 @@
 #include "Math/vector_arithmetic.h"
 #include "Pokemon/move_target_view_and_spawn.h"
 #include "Collision/hit_area_effect_bonus.h"
-#include "Player/player_timers_and_step_effects.h"
+#include "Player/player.h"
 #include "Effect/emitter_alloc.h"
 #include "Effect/effect_emitter.h"
 #include "fixed_divide_and_square_root.h"

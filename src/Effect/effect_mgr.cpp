@@ -1,7 +1,8 @@
 #include "Effect/effect_emitter.h"
 #include "Effect/effect_mgr.h"
 #include "Map/map_base_and_mgr_parts.h"
-#include "Effect/effect_sequence_mgr.h"
+#include "Effect/effect_sequence.h"
+#include "Map/map.h"
 #include "Effect/effect_sound_queue_and_flights.h"
 #include "fixed_divide_and_square_root.h"
 #include "Collision/hit_area_effect_bonus.h"
@@ -12,7 +13,7 @@
 #include "Graphics/zsort_and_polygon_attr.h"
 #include "Effect/jagged_beam_create_and_stops.h"
 #include "Math/random.h"
-#include "Character/direction_anim_index.h"
+#include "Character/character.h"
 
 #pragma thumb off
 

@@ -1,6 +1,6 @@
 #include "Effect/effect_color_anim.h"
 #include "Effect/effect_color_anim_list_links.h"
-#include "Effect/effect_color_anim_calls.h"
+#include "Map/map_base_and_mgr_parts.h"
 #include "Effect/effect_control.h"
 #include "Effect/effect_sound_queue_and_flights.h"
 #include "Menu/menu_screens.h"

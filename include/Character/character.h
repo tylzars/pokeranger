@@ -3,13 +3,16 @@
 #include "types.h"
 #include "Input/tp_target_mgr.h"
 #include "Sprite/billboard.h"
-#include "Character/character_destructors.h"
+#include "Collision/coll_common.h"
 #include "Collision/cell_collision_and_radius.h"
 #include "Character/character_handle_key.h"
 #include "Map/map_access.h"
 #include "Graphics/color_fade_class.h"
 #include "Effect/emitter_alloc.h"
 #include "Math/vector_arithmetic.h"
+#include "Math/hardware_divide.h"
+#include "fixed_divide_and_square_root.h"
+#include "File/data_file_cache.h"
 
 struct PaletteAnim;
 class Character;
@@ -451,3 +454,66 @@ public:
     /* 47a */ u8 pad_47a[0x2];
     /* 47c */ PaletteAnim *mPaletteAnim;
 };
+
+void RefreshCharacterTouchable(Character *character);
+void UpdateCharacterInView(Character *character);
+
+s32 GetCharacterMoveX(Character *character);
+s32 GetCharacterMoveY(Character *character);
+
+BOOL SetCharacterObjDesc(Character *character, s32 descIndex);
+
+static inline u16 MultiplyColors(s32 first, s32 second) {
+    StartDivide((first & 31) * (second & 31), 31);
+    EnumInt greenProduct = (EnumInt) (((first & 0x3e0) >> 5) * ((second & 0x3e0) >> 5));
+    s32 red = GetDivideQuotient();
+    StartDivide(greenProduct, 31);
+    EnumInt blueProduct = (EnumInt) (((first & 0x7c00) >> 10) * ((second & 0x7c00) >> 10));
+    s32 green = GetDivideQuotient();
+    s32 blue = FX_DivS32(blueProduct, 31);
+    return (blue << 10) | (red | green << 5);
+}
+
+s32 GetCharacterOutlinePalette(Character *character);
+
+BOOL IsCharacterOnScreen(Character *character);
+void SetCharacterHidden(Character *character, s32 hidden);
+void SetCharacterScriptHidden(Character *character, s32 hidden);
+
+void SetCondition4Effect(Character *character, BOOL enabled);
+
+void SetCondition4EffectHold(Character *character, BOOL enabled);
+
+// Facing modes: how many facing animations a sprite has.
+#define FACING_MODE_NONE 0
+#define FACING_MODE_EIGHT_WAY 1
+#define FACING_MODE_SIX_WAY 2
+#define FACING_MODE_FOUR_WAY 3
+#define FACING_MODE_FOUR_WAY_FROM_PREV 4
+#define FACING_MODE_TWO_WAY 5
+#define FACING_MODE_SINGLE 6
+s32 GetDirectionAnimIndex(u32 prevIndex, s32 heading, u32 directionMode);
+
+s32 GetEightWayAnimIndex(s32 heading);
+s32 GetFourWayAnimIndex(s32 heading);
+s32 GetSixWayAnimIndex(s32 heading);
+s32 GetFourWayAnimIndexFromPrev(u32 prevIndex, s32 heading);
+
+void SetCondition8Effect(Character *character, BOOL enabled);
+
+void SetCondition8EffectHold(Character *character, BOOL enabled);
+
+void AllocBillboardDescTexture(Billboard *billboard, ObjDescEntry **entries, s32 count, BOOL streamed);
+
+struct ObjDescName {
+    /* 0x00 */ s32 mUnk_00;
+    /* 0x04 */ char *mName;
+};
+
+BOOL LoadObjDescEntries(CachedDataFileRef *fileRef, const char *fileName, const ObjDescName *entryNames, s32 count,
+                        ObjDescEntry **entries);
+void TurnCharacterTowardHeading(Character *character, s32 targetHeading);
+void SetCharacterTurnEnabled(Character *character, BOOL enabled);
+
+BOOL LoadBillboardObjDescs(CachedDataFileRef *fileRef, Billboard *billboard, const char *fileName,
+                           const ObjDescName *entryNames, s32 count, ObjDescEntry **entries, u8 streamed);

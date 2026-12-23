@@ -52,7 +52,7 @@
 #include "File/data_file_cache.h"
 #include "Effect/effect_file_cache.h"
 #include "Pokemon/pokemon.h"
-#include "Character/character_tint_and_velocity.h"
+#include "Character/character.h"
 #include "Character/character_handle.h"
 #include "Capture/time_bonus_numbers.h"
 #include "Save/save_file_mgr_and_key_masks.h"
@@ -70,8 +70,6 @@
 #include "Sound/stream_and_waza_sound.h"
 #include "Effect/flying_effect.h"
 #include "Collision/wall_moves_and_map_bg.h"
-#include "Character/control_set_wait.h"
-#include "Character/control_remove.h"
 #include "Camera/map_camera.h"
 #include "Graphics/palette_blend.h"
 #include "Sprite/anim_player.h"
@@ -85,7 +83,6 @@
 #include "Player/player.h"
 #include "Mission/mission_state.h"
 #include "Character/character_talk.h"
-#include "Player/player_timers_and_step_effects.h"
 
 inline SeededRandomState::SeededRandomState() {
     u32 seed = OS_GetTick() | 1;

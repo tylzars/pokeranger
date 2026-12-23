@@ -1,5 +1,6 @@
 #include "Effect/effect_sequence.h"
-#include "Effect/effect_sequence_mgr.h"
+#include "Map/map_base_and_mgr_parts.h"
+#include "Map/map.h"
 #include "Effect/effect_sequence_reset.h"
 #include "processor_copy_and_fill_loops.h"
 #include "Pokemon/states_fly_away_and_circle.h"

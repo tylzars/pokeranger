@@ -1,5 +1,5 @@
 #include "Pokemon/facing_set.h"
-#include "Character/character_obj_desc.h"
+#include "Character/character.h"
 #include "Character/character_mgr.h"
 
 #pragma thumb on

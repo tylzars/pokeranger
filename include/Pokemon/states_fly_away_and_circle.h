@@ -26,7 +26,7 @@
 #include "Math/vector_arithmetic.h"
 #include "Character/script_control_create.h"
 #include "Runtime/hsn_templates.h"
-#include "Character/outline_and_character_defaults.h"
+#include "Character/character.h"
 #include "Pokemon/pokemon.h"
 #include "Math/sin_cos.h"
 

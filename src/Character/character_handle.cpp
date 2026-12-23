@@ -1,5 +1,5 @@
 #include "Character/character_handle.h"
-#include "Character/character_handle_queries.h"
+#include "Character/character_mgr.h"
 
 void SetCharacterHandle(CharacterHandle *handle, Character *object) {
     handle->mCharacter = object;

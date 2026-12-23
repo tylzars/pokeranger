@@ -3,6 +3,10 @@
 #include "types.h"
 #include "Character/character_mgr.h"
 
+struct CharacterHandle;
+class Character;
+class Map;
+
 BOOL IsCharacterControlDone(CharacterHandle *handle);
 void SetCharacterPolygonId(CharacterHandle *handle, s32 polygonId);
 void SetCharacterOrangeOutline(CharacterHandle *handle, BOOL enable);
@@ -24,3 +28,8 @@ s32 GetCharacterWazaKind(CharacterHandle *handle);
 
 void SetCharacterHandle(CharacterHandle *handle, Character *object);
 BOOL IsCharacterHandleValid(void *self);
+
+u16 GetCharacterHandleSpawnCharacterId(CharacterHandle *handle);
+s32 GetCharacterHandleTypeId(CharacterHandle *handle);
+s32 GetCharacterHandleKind(CharacterHandle *handle);
+Map *GetCharacterHandleMap(CharacterHandle *handle);

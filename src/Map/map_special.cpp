@@ -26,7 +26,6 @@
 #include "Mission/mission_load_and_play_stats.h"
 #include "Character/script_control_create.h"
 #include "Character/character_talk.h"
-#include "Character/character_script_set.h"
 #include "Pokemon/pokemon.h"
 #include "Pokemon/states_fly_away_and_circle.h"
 #include "Weather/pulse_kiri_switch.h"
