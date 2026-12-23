@@ -112,6 +112,9 @@ if extra.exists():
             entries.append(name)
 
 lcf = args.lcf_in.read_text()
+# The generated script keeps every .exceptix section, and with it each function that has an entry there. The ROM lacks unused functions of files
+# with exceptions on (the base destructors of __vmi_class_type_info and __si_class_type_info), so an entry only stays with its function.
+lcf = lcf.replace("    .ctor,\n    .exceptix\n}", "    .ctor\n}", 1)
 # A unit with a section in another module (`.autobss_<n>`, `.autodata_<n>`: an autoload; `.maininit`, `.mainctor`, `.mainrodata`, `.maindata`,
 # `.mainbss`: main) is linked there under that name; the object has the section under its own
 lcf = re.sub(r"(\.o)\(\.(?:auto(bss|data)_\d+|main(init|ctor|rodata|data|bss))\)", lambda m: f"{m[1]}(.{m[2] or m[3]})", lcf)

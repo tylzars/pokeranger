@@ -1616,6 +1616,8 @@ alias func_02010718 _ZN6Player19StopCaptureReactionEi 0
 alias func_020107b0 _ZN6Player20StartCaptureReactionEv 0
 alias func_020107c0 _ZN6Player15GetEffectOffsetEv 0
 alias func_02010828 _ZN6Player18RunTowardHitSourceEP7HitAreaP9Character 0
+# the end of the (empty) overlay digest table, set by the linker script behind the last data of main
+alias SDK_OVERLAY_DIGEST_END _ZTSN3abi21__vmi_class_type_infoE 32
 alias gOverlayDigests SDK_OVERLAY_DIGEST_END 0
 alias AddHayateDemo _ZN7DemoPen13AddHayateDemoEP8PtrTable 0
 alias _Z27DisableBankForSubOBJExtPlttv DisableBankForSubOBJExtPltt 0
@@ -6243,3 +6245,4 @@ alias func_0202c3a0 _ZN5BgMgrD1Ev 0
 alias func_0202c3cc _ZN5BgMgrD0Ev 0
 alias gBgMgrVtable _ZTV5BgMgr 8
 alias gBgMgrBaseVtable _ZTV9BgMgrBase 8
+alias data_020f470c gEffectMgrState 84

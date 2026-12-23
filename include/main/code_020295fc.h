@@ -81,12 +81,18 @@ struct ObjDescFrameView {
     /* 04 */ ObjFrame **mFrameTable;
 };
 
+struct Obj;
+
+void AdvanceObjAnim(Obj *obj);
+
 struct Obj {
     Obj(u32 flags);
     Obj(Obj &source);
     virtual ~Obj();
-    virtual void UpdateObj();
-    virtual void AnimateObj();
+    virtual void UpdateObj() {}
+    virtual void AnimateObj() {
+        AdvanceObjAnim(this);
+    }
     virtual void DrawObj();
     /* 0x04 */ s32 mX;
     /* 0x08 */ s32 mY;

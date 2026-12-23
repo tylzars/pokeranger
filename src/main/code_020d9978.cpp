@@ -6,9 +6,11 @@
 
 #pragma thumb off
 #pragma optimize_for_size off
+#pragma exceptions on
 
 // Runs the cleanup actions of each frame up to the given action
 void RunUnwindActions(ThrowState *state, UnwindInfo *info, u8 *target) {
+#pragma exception_terminate
     u8 action;
     u8 *cursor;
     u8 *data;

@@ -3,6 +3,7 @@
 
 #pragma thumb off
 #pragma optimize_for_size off
+#pragma exceptions on
 
 // Finds the catch block being handled and makes its exception current again, for a rethrow.
 CatchRecord *FindActiveCatch(ThrowState *state, UnwindInfo *info) {
@@ -70,6 +71,7 @@ BOOL IsTypeListed(const u8 *typeName, ExceptionSpec *spec) {
 }
 
 void EnterUnexpectedBlock(ThrowState *state, UnwindInfo *info, ExceptionSpec *spec, u8 *action) {
+#pragma exception_terminate
     CatchRecord *record;
 
     RunUnwindActions(state, info, action);

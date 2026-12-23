@@ -987,8 +987,8 @@ _ZN8BgHandleD0Ev kind:function(arm,size=0x28) addr:0x0201d630
 _ZN8BgHandleD1Ev kind:function(arm,size=0x20) addr:0x0201d658
 _Z13ResetBgHandleP8BgHandle kind:function(arm,size=0x24) addr:0x0201d678
 _ZN8BgHandleC2Ev kind:function(arm,size=0x2c) addr:0x0201d69c
-_ZN3Obj9UpdateObjEv kind:function(thumb,size=0x2) addr:0x0201d6c8
-_ZN3Obj10AnimateObjEv kind:function(thumb,size=0x8) addr:0x0201d6cc
+_ZN3Obj9UpdateObjEv kind:function(thumb,size=0x2) addr:0x0201d6c8 weak
+_ZN3Obj10AnimateObjEv kind:function(thumb,size=0x8) addr:0x0201d6cc weak
 _ZN8ModeBase20SetPlayerDragVisibleEih kind:function(thumb,size=0x4) addr:0x0201d6d4
 _ZN8ModeBase25FinishMissionAndChangeMapEii kind:function(thumb,size=0x2) addr:0x0201d6d8
 _ZN8ModeBase13FinishMissionEv kind:function(thumb,size=0x2) addr:0x0201d6dc
@@ -6194,10 +6194,10 @@ _Z10IsSameTypePSt9type_infoS0_ kind:function(arm,size=0x3c) addr:0x020db270
 _ZNSt9type_infoD2Ev kind:function(arm,size=0x10) addr:0x020db2ac
 _ZNSt9type_infoD0Ev kind:function(arm,size=0x20) addr:0x020db2bc
 _ZNSt9type_infoD1Ev kind:function(arm,size=0x10) addr:0x020db2dc
-@ET@020d9560 kind:data(any) addr:0x020db2ec
-@ET@020d973c kind:data(any) addr:0x020db2f4
-@ET@020d9828 kind:data(any) addr:0x020db2fc
-@ET@020d9978 kind:data(any) addr:0x020db304
+@ET@020d9560 kind:data(any) addr:0x020db2ec local
+@ET@020d973c kind:data(any) addr:0x020db2f4 local
+@ET@020d9828 kind:data(any) addr:0x020db2fc local
+@ET@020d9978 kind:data(any) addr:0x020db304 local
 @ET@020da1f4 kind:data(any) addr:0x020db314 local
 @ET@020daa10 kind:data(any) addr:0x020db31c local
 @ET@020daa78 kind:data(any) addr:0x020db330 local
@@ -6211,12 +6211,12 @@ _ZNSt9type_infoD1Ev kind:function(arm,size=0x10) addr:0x020db2dc
 @EX@020d91f0 kind:data(word[3]) addr:0x020db3d0 local
 @EX@020d9224 kind:data(word[3]) addr:0x020db3dc local
 @EX@020d93dc kind:data(word[3]) addr:0x020db3e8 local
-@EX@020d9418 kind:data(word[3]) addr:0x020db3f4
-@EX@020d9560 kind:data(word[3]) addr:0x020db400
-@EX@020d973c kind:data(word[3]) addr:0x020db40c
-@EX@020d97a4 kind:data(word[3]) addr:0x020db418
-@EX@020d9828 kind:data(word[3]) addr:0x020db424
-@EX@020d9978 kind:data(word[3]) addr:0x020db430
+@EX@020d9418 kind:data(word[3]) addr:0x020db3f4 local
+@EX@020d9560 kind:data(word[3]) addr:0x020db400 local
+@EX@020d973c kind:data(word[3]) addr:0x020db40c local
+@EX@020d97a4 kind:data(word[3]) addr:0x020db418 local
+@EX@020d9828 kind:data(word[3]) addr:0x020db424 local
+@EX@020d9978 kind:data(word[3]) addr:0x020db430 local
 @EX@020da1f4 kind:data(word[3]) addr:0x020db43c local
 @EX@020da5a4 kind:data(word[3]) addr:0x020db448 local
 @EX@020da718 kind:data(word[3]) addr:0x020db454 local
@@ -6232,15 +6232,15 @@ _ZNSt9type_infoD1Ev kind:function(arm,size=0x10) addr:0x020db2dc
 @EX@020dad4c kind:data(word[3]) addr:0x020db4cc local
 @EX@020dadac kind:data(word[3]) addr:0x020db4d8 local
 @EX@020dae88 kind:data(word[3]) addr:0x020db4e4 local
-@EX@020db178 kind:data(word[3]) addr:0x020db4f0
-@EX@020db1a0 kind:data(word[3]) addr:0x020db4fc
-@EX@020db1c0 kind:data(word[3]) addr:0x020db508
-@EX@020db1e8 kind:data(word[3]) addr:0x020db514
-@EX@020db208 kind:data(word[3]) addr:0x020db520
-@EX@020db228 kind:data(word[3]) addr:0x020db52c
-@EX@020db250 kind:data(word[3]) addr:0x020db538
-@EX@020db270 kind:data(word[3]) addr:0x020db544
-@EX@020db2bc kind:data(word[3]) addr:0x020db550
+@EX@020db178 kind:data(word[3]) addr:0x020db4f0 local
+@EX@020db1a0 kind:data(word[3]) addr:0x020db4fc local
+@EX@020db1c0 kind:data(word[3]) addr:0x020db508 local
+@EX@020db1e8 kind:data(word[3]) addr:0x020db514 local
+@EX@020db208 kind:data(word[3]) addr:0x020db520 local
+@EX@020db228 kind:data(word[3]) addr:0x020db52c local
+@EX@020db250 kind:data(word[3]) addr:0x020db538 local
+@EX@020db270 kind:data(word[3]) addr:0x020db544 local
+@EX@020db2bc kind:data(word[3]) addr:0x020db550 local
 __sinit_code_0201f8d4.cpp kind:function(thumb,size=0x3c) addr:0x020db55c local
 __sinit_code_02047210.cpp kind:function(arm,size=0x40) addr:0x020db598 local
 __sinit_code_020db5d8.cpp kind:function(thumb,size=0x1b8) addr:0x020db5d8 local
@@ -6614,10 +6614,10 @@ _ZTI8BgHandle kind:data(any) addr:0x020e5340 weak
 _ZTS8BgHandle kind:data(any) addr:0x020e5348 weak
 _ZTV8BgHandle kind:data(any) addr:0x020e5354
 data_020e535c kind:data(any) addr:0x020e535c
-_ZTS7ObjBase kind:data(any) addr:0x020e536c
-_ZTI7ObjBase kind:data(any) addr:0x020e5378
-_ZTS3Obj kind:data(any) addr:0x020e5384
-_ZTI3Obj kind:data(any) addr:0x020e538c
+_ZTS7ObjBase kind:data(any) addr:0x020e536c weak
+_ZTI7ObjBase kind:data(any) addr:0x020e5378 weak
+_ZTS3Obj kind:data(any) addr:0x020e5384 weak
+_ZTI3Obj kind:data(any) addr:0x020e538c weak
 _ZTS4Mode kind:data(any) addr:0x020e5394 weak
 _ZTI13ModeSoundLoad kind:data(any) addr:0x020e539c weak
 _ZTI8ModeFade kind:data(any) addr:0x020e53a4 weak

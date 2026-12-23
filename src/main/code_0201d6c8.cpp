@@ -1659,10 +1659,4 @@ s32 ModeBase::SetPlayerDragVisible(s32 player, u8 visible) {
     return 1;
 }
 
-void Obj::AnimateObj() {
-    AdvanceObjAnim(this);
-}
-
-void Obj::UpdateObj() {}
-
 #pragma thumb off

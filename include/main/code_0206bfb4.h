@@ -28,6 +28,7 @@ typedef struct EffectMgrState {
     /* 00 */ u16 mUnk_00;
     /* 02 */ u8 pad_02[0x4e];
     /* 50 */ s32 mUnk_50;
+    /* 54 */ u8 pad_54[0xc];
 } EffectMgrState;
 
 extern EffectMgrState gEffectMgrState;
