@@ -11,14 +11,14 @@ extern s16 gSinCosTable[];
 void DrawWarningTitleFade(s32 isBlack, s16 strength);
 
 enum WarningTitleTexFormat {
-    Unk020fd744_0,
-    Unk020fd744_1,
-    Unk020fd744_2,
-    Unk020fd744_3,
-    Unk020fd744_4,
-    Unk020fd744_5,
-    Unk020fd744_6,
-    Unk020fd744_7
+    WARNING_TITLE_TEX_FORMAT_0,
+    WARNING_TITLE_TEX_32_COLORS,
+    WARNING_TITLE_TEX_4_COLORS,
+    WARNING_TITLE_TEX_16_COLORS,
+    WARNING_TITLE_TEX_256_COLORS,
+    WARNING_TITLE_TEX_FORMAT_5,
+    WARNING_TITLE_TEX_8_COLORS,
+    WARNING_TITLE_TEX_DIRECT_COLOR
 };
 
 struct WarningTitleBillboard {

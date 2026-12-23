@@ -1004,8 +1004,8 @@ void Forest2::DrawScenery(u32 frame) {
 
 inline WarningTitleIntro::WarningTitleIntro() : mNextTexOffset(0), mNextPlttOffset(0) {
     gWarningTitleIntro = this;
-    mPokemonD.Load(Unk020fd744_1, "/title/pokemonD_t.dat", 0x80, 0x80, "/title/pokemonD_p.dat", 0x40);
-    mStarC.Load(Unk020fd744_1, "/title/starC_t.dat", 0x20, 0x20, "/title/starC_p.dat", 0x40);
+    mPokemonD.Load(WARNING_TITLE_TEX_32_COLORS, "/title/pokemonD_t.dat", 0x80, 0x80, "/title/pokemonD_p.dat", 0x40);
+    mStarC.Load(WARNING_TITLE_TEX_32_COLORS, "/title/starC_t.dat", 0x20, 0x20, "/title/starC_p.dat", 0x40);
 }
 
 inline WarningTitleIntro::~WarningTitleIntro() {
@@ -1055,53 +1055,53 @@ void Forest2::DrawManky(s16 x, s16 y, s32 depth, s16 scale, s16 hopFrame, u8 isF
 }
 
 inline Back2::Back2() {
-    mRangerLogo.Load(Unk020fd744_1, "/title/ranger_logo_final_t.dat", 0xc4, 0x66, "/title/ranger_logo_final_p.dat",
-                     0x200);
-    mRangerLogoBack.Load(Unk020fd744_1, "/title/ranger_logo_final_back_t.dat", 0xb5, 0x73,
+    mRangerLogo.Load(WARNING_TITLE_TEX_32_COLORS, "/title/ranger_logo_final_t.dat", 0xc4, 0x66,
+                     "/title/ranger_logo_final_p.dat", 0x200);
+    mRangerLogoBack.Load(WARNING_TITLE_TEX_32_COLORS, "/title/ranger_logo_final_back_t.dat", 0xb5, 0x73,
                          "/title/ranger_logo_final_back_p.dat", 0x200);
-    mTitleMainBack.Load(Unk020fd744_1, "/title/title_main_back_t.dat", 0x82, 0x5a, "/title/title_main_back_p.dat",
-                        0x40);
-    mTitleMainStar.Load(Unk020fd744_6, "/title/title_main_star_t.dat", 0xfd, 0x32, "/title/title_main_star_p.dat",
-                        0x40);
-    mShine.Upload(Unk020fd744_6, gWarningShineTexels, 0x10, 8, gWarningShinePalette, 0x10);
-    mCopyright.Load(Unk020fd744_3, "/title/copyright_t.dat", 0x100, 0x20, "/title/copyright_p.dat", 0x20);
+    mTitleMainBack.Load(WARNING_TITLE_TEX_32_COLORS, "/title/title_main_back_t.dat", 0x82, 0x5a,
+                        "/title/title_main_back_p.dat", 0x40);
+    mTitleMainStar.Load(WARNING_TITLE_TEX_8_COLORS, "/title/title_main_star_t.dat", 0xfd, 0x32,
+                        "/title/title_main_star_p.dat", 0x40);
+    mShine.Upload(WARNING_TITLE_TEX_8_COLORS, gWarningShineTexels, 0x10, 8, gWarningShinePalette, 0x10);
+    mCopyright.Load(WARNING_TITLE_TEX_16_COLORS, "/title/copyright_t.dat", 0x100, 0x20, "/title/copyright_p.dat", 0x20);
 }
 
 inline Land2::Land2() {
-    mPokemonA.Load(Unk020fd744_4, "/title/pokemonA_t.dat", 0x100, 0xc0, "/title/pokemonA_p.dat", 0x200);
-    mCloudA.Load(Unk020fd744_1, "/title/cloudA_t.dat", 0x6c, 0x2f, "/title/cloudA_p.dat", 0x40);
-    mCloudB.Load(Unk020fd744_1, "/title/cloudB_t.dat", 0x6c, 0x2f, "/title/cloudB_p.dat", 0x40);
-    mCloudC.Load(Unk020fd744_1, "/title/cloudC_t.dat", 0x6c, 0x2f, "/title/cloudC_p.dat", 0x40);
-    mStarA.Load(Unk020fd744_1, "/title/starA_t.dat", 0x12, 0x17, "/title/starA_p.dat", 0x40);
-    mStarB.Load(Unk020fd744_1, "/title/starB_t.dat", 6, 7, "/title/starB_p.dat", 0x40);
-    mOnidrill1.Load(Unk020fd744_1, "/title/onidrill1_t.dat", 0x24, 0xb4, "/title/onidrill1_p.dat", 0x40);
+    mPokemonA.Load(WARNING_TITLE_TEX_256_COLORS, "/title/pokemonA_t.dat", 0x100, 0xc0, "/title/pokemonA_p.dat", 0x200);
+    mCloudA.Load(WARNING_TITLE_TEX_32_COLORS, "/title/cloudA_t.dat", 0x6c, 0x2f, "/title/cloudA_p.dat", 0x40);
+    mCloudB.Load(WARNING_TITLE_TEX_32_COLORS, "/title/cloudB_t.dat", 0x6c, 0x2f, "/title/cloudB_p.dat", 0x40);
+    mCloudC.Load(WARNING_TITLE_TEX_32_COLORS, "/title/cloudC_t.dat", 0x6c, 0x2f, "/title/cloudC_p.dat", 0x40);
+    mStarA.Load(WARNING_TITLE_TEX_32_COLORS, "/title/starA_t.dat", 0x12, 0x17, "/title/starA_p.dat", 0x40);
+    mStarB.Load(WARNING_TITLE_TEX_32_COLORS, "/title/starB_t.dat", 6, 7, "/title/starB_p.dat", 0x40);
+    mOnidrill1.Load(WARNING_TITLE_TEX_32_COLORS, "/title/onidrill1_t.dat", 0x24, 0xb4, "/title/onidrill1_p.dat", 0x40);
 }
 
 inline Sea2::Sea2() {
-    mPokemonB.Load(Unk020fd744_4, "/title/pokemonB_t.dat", 256, 192, "/title/pokemonB_p.dat", 512);
-    mLight.Load(Unk020fd744_6, "/title/light_t.dat", 128, 150, "/title/light_p.dat", 64);
-    mBubble.Load(Unk020fd744_1, "/title/bubble_t.dat", 32, 32, "/title/bubble_p.dat", 64);
-    mFish.Load(Unk020fd744_1, "/title/fish_t.dat", 32, 16, "/title/fish_p.dat", 64);
-    mLovecass.Load(Unk020fd744_1, "/title/lovecass_t.dat", 16, 16, "/title/lovecass_p.dat", 64);
-    mMantain.Load(Unk020fd744_1, "/title/mantain_t.dat", 32, 16, "/title/mantain_p.dat", 64);
+    mPokemonB.Load(WARNING_TITLE_TEX_256_COLORS, "/title/pokemonB_t.dat", 256, 192, "/title/pokemonB_p.dat", 512);
+    mLight.Load(WARNING_TITLE_TEX_8_COLORS, "/title/light_t.dat", 128, 150, "/title/light_p.dat", 64);
+    mBubble.Load(WARNING_TITLE_TEX_32_COLORS, "/title/bubble_t.dat", 32, 32, "/title/bubble_p.dat", 64);
+    mFish.Load(WARNING_TITLE_TEX_32_COLORS, "/title/fish_t.dat", 32, 16, "/title/fish_p.dat", 64);
+    mLovecass.Load(WARNING_TITLE_TEX_32_COLORS, "/title/lovecass_t.dat", 16, 16, "/title/lovecass_p.dat", 64);
+    mMantain.Load(WARNING_TITLE_TEX_32_COLORS, "/title/mantain_t.dat", 32, 16, "/title/mantain_p.dat", 64);
 }
 
 inline Forest2::Forest2() {
-    mPokemonC.Load(Unk020fd744_4, "/title/pokemonC_t.dat", 256, 192, "/title/pokemonC_p.dat", 512);
-    mSunLight.Load(Unk020fd744_6, "/title/sun_light_t.dat", 217, 160, "/title/sun_light_p.dat", 64);
-    mTreeA00.Load(Unk020fd744_3, "/title/treeA_00_t.dat", 100, 116, "/title/treeA_00_p.dat", 32);
-    mTreeA01.Load(Unk020fd744_3, "/title/treeA_01_t.dat", 108, 141, "/title/treeA_01_p.dat", 32);
-    mTreeB00.Load(Unk020fd744_3, "/title/treeB_00_t.dat", 256, 118, "/title/treeB_00_p.dat", 32);
-    mTreeC00.Load(Unk020fd744_3, "/title/treeC_00_t.dat", 57, 110, "/title/treeC_00_p.dat", 32);
-    mTreeC01.Load(Unk020fd744_3, "/title/treeC_01_t.dat", 72, 119, "/title/treeC_01_p.dat", 32);
-    mTreeD00.Load(Unk020fd744_3, "/title/treeD_00_t.dat", 155, 78, "/title/treeD_00_p.dat", 32);
-    mTreeE00.Load(Unk020fd744_3, "/title/treeE_00_t.dat", 55, 31, "/title/treeE_00_p.dat", 32);
-    mTreeE01.Load(Unk020fd744_3, "/title/treeE_01_t.dat", 45, 36, "/title/treeE_01_p.dat", 32);
-    mTreeE02.Load(Unk020fd744_3, "/title/treeE_02_t.dat", 80, 50, "/title/treeE_02_p.dat", 32);
-    mTreeE03.Load(Unk020fd744_3, "/title/treeE_03_t.dat", 74, 44, "/title/treeE_03_p.dat", 32);
-    mLeaf00.Load(Unk020fd744_3, "/title/leaf_00_t.dat", 25, 22, "/title/leaf_00_p.dat", 32);
-    mOnidrill2.Load(Unk020fd744_1, "/title/onidrill2_t.dat", 32, 32, "/title/onidrill2_p.dat", 64);
-    mManky.Load(Unk020fd744_1, "/title/manky_t.dat", 35, 189, "/title/manky_p.dat", 64);
+    mPokemonC.Load(WARNING_TITLE_TEX_256_COLORS, "/title/pokemonC_t.dat", 256, 192, "/title/pokemonC_p.dat", 512);
+    mSunLight.Load(WARNING_TITLE_TEX_8_COLORS, "/title/sun_light_t.dat", 217, 160, "/title/sun_light_p.dat", 64);
+    mTreeA00.Load(WARNING_TITLE_TEX_16_COLORS, "/title/treeA_00_t.dat", 100, 116, "/title/treeA_00_p.dat", 32);
+    mTreeA01.Load(WARNING_TITLE_TEX_16_COLORS, "/title/treeA_01_t.dat", 108, 141, "/title/treeA_01_p.dat", 32);
+    mTreeB00.Load(WARNING_TITLE_TEX_16_COLORS, "/title/treeB_00_t.dat", 256, 118, "/title/treeB_00_p.dat", 32);
+    mTreeC00.Load(WARNING_TITLE_TEX_16_COLORS, "/title/treeC_00_t.dat", 57, 110, "/title/treeC_00_p.dat", 32);
+    mTreeC01.Load(WARNING_TITLE_TEX_16_COLORS, "/title/treeC_01_t.dat", 72, 119, "/title/treeC_01_p.dat", 32);
+    mTreeD00.Load(WARNING_TITLE_TEX_16_COLORS, "/title/treeD_00_t.dat", 155, 78, "/title/treeD_00_p.dat", 32);
+    mTreeE00.Load(WARNING_TITLE_TEX_16_COLORS, "/title/treeE_00_t.dat", 55, 31, "/title/treeE_00_p.dat", 32);
+    mTreeE01.Load(WARNING_TITLE_TEX_16_COLORS, "/title/treeE_01_t.dat", 45, 36, "/title/treeE_01_p.dat", 32);
+    mTreeE02.Load(WARNING_TITLE_TEX_16_COLORS, "/title/treeE_02_t.dat", 80, 50, "/title/treeE_02_p.dat", 32);
+    mTreeE03.Load(WARNING_TITLE_TEX_16_COLORS, "/title/treeE_03_t.dat", 74, 44, "/title/treeE_03_p.dat", 32);
+    mLeaf00.Load(WARNING_TITLE_TEX_16_COLORS, "/title/leaf_00_t.dat", 25, 22, "/title/leaf_00_p.dat", 32);
+    mOnidrill2.Load(WARNING_TITLE_TEX_32_COLORS, "/title/onidrill2_t.dat", 32, 32, "/title/onidrill2_p.dat", 64);
+    mManky.Load(WARNING_TITLE_TEX_32_COLORS, "/title/manky_t.dat", 35, 189, "/title/manky_p.dat", 64);
 }
 
 WarningTitleAnim::WarningTitleAnim()
