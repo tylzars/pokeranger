@@ -223,10 +223,10 @@ void LoadPlayerRecord(PlayerRecord *record, SaveData *save) {
     } else {
         record->mVariables[0xd7] = 0;
     }
-    if (record->mMissionRecords[0x3a].mStatus == 5) {
+    if (record->mMissionRecords[0x3a].mStatus == MISSION_STATUS_COMPLETED) {
         UnlockDeliveryMission(gGameData, 0x103b);
     }
-    if (record->mMissionRecords[0x3b].mStatus == 5) {
+    if (record->mMissionRecords[0x3b].mStatus == MISSION_STATUS_COMPLETED) {
         UnlockDeliveryMission(gGameData, 0x103c);
     }
 }
@@ -731,7 +731,9 @@ s32 FindFlaggedMissionByStatus(PlayerRecord *record) {
     }
     for (i = 0; i < 0x41; i++) {
         s32 missionId = i + 0x1000;
-        if ((missionId > 0x1000 ? (record->mMissionRecords[missionId - 0x1000].mStatus == 2 ? 1 : 0) : 0) != 0 ||
+        if ((missionId > 0x1000
+                 ? (record->mMissionRecords[missionId - 0x1000].mStatus == MISSION_STATUS_STARTED ? 1 : 0)
+                 : 0) != 0 ||
             (missionId > 0x1000 ? (record->mMissionRecords[missionId - 0x1000].mStatus == 4 ? 1 : 0) : 0) != 0) {
             s32 isEligible;
             if (missionId == 0) {
@@ -762,153 +764,153 @@ void CompleteEarlierMissions(PlayerRecord *record, s32 missionId) {
     // Each case falls into the next, so starting further on completes everything listed below it.
     switch (missionId) {
         default:
-            record->mMissionRecords[14].mStatus = 5;
+            record->mMissionRecords[14].mStatus = MISSION_STATUS_COMPLETED;
             record->mMissionRecords[14].mIsCompleted = 1;
             SetProgressVariable(record);
             SetProgressVariable(record);
         case 0xd:
         case 0x100e:
-            record->mMissionRecords[30].mStatus = 5;
+            record->mMissionRecords[30].mStatus = MISSION_STATUS_COMPLETED;
             record->mMissionRecords[30].mIsCompleted = 1;
             SetProgressVariable(record);
             SetProgressVariable(record);
         case 0x101e:
-            record->mMissionRecords[13].mStatus = 5;
+            record->mMissionRecords[13].mStatus = MISSION_STATUS_COMPLETED;
             record->mMissionRecords[13].mIsCompleted = 1;
             SetProgressVariable(record);
             SetProgressVariable(record);
         case 0xc:
         case 0x100d:
-            record->mMissionRecords[29].mStatus = 5;
+            record->mMissionRecords[29].mStatus = MISSION_STATUS_COMPLETED;
             record->mMissionRecords[29].mIsCompleted = 1;
             SetProgressVariable(record);
             SetProgressVariable(record);
         case 0x101d:
-            record->mMissionRecords[12].mStatus = 5;
+            record->mMissionRecords[12].mStatus = MISSION_STATUS_COMPLETED;
             record->mMissionRecords[12].mIsCompleted = 1;
             SetProgressVariable(record);
             SetProgressVariable(record);
         case 0xb:
         case 0x100c:
-            record->mMissionRecords[28].mStatus = 5;
+            record->mMissionRecords[28].mStatus = MISSION_STATUS_COMPLETED;
             record->mMissionRecords[28].mIsCompleted = 1;
             SetProgressVariable(record);
             SetProgressVariable(record);
         case 0x101c:
-            record->mMissionRecords[11].mStatus = 5;
+            record->mMissionRecords[11].mStatus = MISSION_STATUS_COMPLETED;
             record->mMissionRecords[11].mIsCompleted = 1;
             SetProgressVariable(record);
             SetProgressVariable(record);
         case 0xa:
         case 0x100b:
-            record->mMissionRecords[27].mStatus = 5;
+            record->mMissionRecords[27].mStatus = MISSION_STATUS_COMPLETED;
             record->mMissionRecords[27].mIsCompleted = 1;
             SetProgressVariable(record);
             SetProgressVariable(record);
         case 0x101b:
-            record->mMissionRecords[10].mStatus = 5;
+            record->mMissionRecords[10].mStatus = MISSION_STATUS_COMPLETED;
             record->mMissionRecords[10].mIsCompleted = 1;
             SetProgressVariable(record);
             SetProgressVariable(record);
         case 0x9:
         case 0x100a:
         case 0x101a:
-            record->mMissionRecords[9].mStatus = 5;
+            record->mMissionRecords[9].mStatus = MISSION_STATUS_COMPLETED;
             record->mMissionRecords[9].mIsCompleted = 1;
             SetProgressVariable(record);
             SetProgressVariable(record);
         case 0x1009:
-            record->mMissionRecords[8].mStatus = 5;
+            record->mMissionRecords[8].mStatus = MISSION_STATUS_COMPLETED;
             record->mMissionRecords[8].mIsCompleted = 1;
             SetProgressVariable(record);
             SetProgressVariable(record);
         case 0x1008:
-            record->mMissionRecords[25].mStatus = 5;
+            record->mMissionRecords[25].mStatus = MISSION_STATUS_COMPLETED;
             record->mMissionRecords[25].mIsCompleted = 1;
             SetProgressVariable(record);
             SetProgressVariable(record);
         case 0x1019:
-            record->mMissionRecords[7].mStatus = 5;
+            record->mMissionRecords[7].mStatus = MISSION_STATUS_COMPLETED;
             record->mMissionRecords[7].mIsCompleted = 1;
             SetProgressVariable(record);
             SetProgressVariable(record);
         case 0x8:
         case 0x1007:
-            record->mMissionRecords[24].mStatus = 5;
+            record->mMissionRecords[24].mStatus = MISSION_STATUS_COMPLETED;
             record->mMissionRecords[24].mIsCompleted = 1;
             SetProgressVariable(record);
             SetProgressVariable(record);
         case 0x1018:
-            record->mMissionRecords[6].mStatus = 5;
+            record->mMissionRecords[6].mStatus = MISSION_STATUS_COMPLETED;
             record->mMissionRecords[6].mIsCompleted = 1;
             SetProgressVariable(record);
             SetProgressVariable(record);
         case 0x7:
         case 0x1006:
-            record->mMissionRecords[23].mStatus = 5;
+            record->mMissionRecords[23].mStatus = MISSION_STATUS_COMPLETED;
             record->mMissionRecords[23].mIsCompleted = 1;
             SetProgressVariable(record);
             SetProgressVariable(record);
         case 0x1017:
-            record->mMissionRecords[5].mStatus = 5;
+            record->mMissionRecords[5].mStatus = MISSION_STATUS_COMPLETED;
             record->mMissionRecords[5].mIsCompleted = 1;
             SetProgressVariable(record);
             SetProgressVariable(record);
         case 0x6:
         case 0x1005:
-            record->mMissionRecords[22].mStatus = 5;
+            record->mMissionRecords[22].mStatus = MISSION_STATUS_COMPLETED;
             record->mMissionRecords[22].mIsCompleted = 1;
             SetProgressVariable(record);
             SetProgressVariable(record);
         case 0x1016:
-            record->mMissionRecords[4].mStatus = 5;
+            record->mMissionRecords[4].mStatus = MISSION_STATUS_COMPLETED;
             record->mMissionRecords[4].mIsCompleted = 1;
             SetProgressVariable(record);
             SetProgressVariable(record);
         case 0x5:
         case 0x1004:
-            record->mMissionRecords[21].mStatus = 5;
+            record->mMissionRecords[21].mStatus = MISSION_STATUS_COMPLETED;
             record->mMissionRecords[21].mIsCompleted = 1;
             SetProgressVariable(record);
             SetProgressVariable(record);
         case 0x1015:
-            record->mMissionRecords[3].mStatus = 5;
+            record->mMissionRecords[3].mStatus = MISSION_STATUS_COMPLETED;
             record->mMissionRecords[3].mIsCompleted = 1;
             SetProgressVariable(record);
             SetProgressVariable(record);
         case 0x4:
         case 0x1003:
-            record->mMissionRecords[20].mStatus = 5;
+            record->mMissionRecords[20].mStatus = MISSION_STATUS_COMPLETED;
             record->mMissionRecords[20].mIsCompleted = 1;
             SetProgressVariable(record);
             SetProgressVariable(record);
         case 0x1014:
-            record->mMissionRecords[2].mStatus = 5;
+            record->mMissionRecords[2].mStatus = MISSION_STATUS_COMPLETED;
             record->mMissionRecords[2].mIsCompleted = 1;
             SetProgressVariable(record);
             SetProgressVariable(record);
         case 0x3:
         case 0x1002:
-            record->mMissionRecords[19].mStatus = 5;
+            record->mMissionRecords[19].mStatus = MISSION_STATUS_COMPLETED;
             record->mMissionRecords[19].mIsCompleted = 1;
             SetProgressVariable(record);
             SetProgressVariable(record);
         case 0x1013:
-            record->mMissionRecords[1].mStatus = 5;
+            record->mMissionRecords[1].mStatus = MISSION_STATUS_COMPLETED;
             record->mMissionRecords[1].mIsCompleted = 1;
             SetProgressVariable(record);
             SetProgressVariable(record);
         case 0x1:
         case 0x1001:
-            record->mMissionRecords[16].mStatus = 5;
+            record->mMissionRecords[16].mStatus = MISSION_STATUS_COMPLETED;
             record->mMissionRecords[16].mIsCompleted = 1;
             SetProgressVariable(record);
             SetProgressVariable(record);
-            record->mMissionRecords[17].mStatus = 5;
+            record->mMissionRecords[17].mStatus = MISSION_STATUS_COMPLETED;
             record->mMissionRecords[17].mIsCompleted = 1;
             SetProgressVariable(record);
             SetProgressVariable(record);
-            record->mMissionRecords[18].mStatus = 5;
+            record->mMissionRecords[18].mStatus = MISSION_STATUS_COMPLETED;
             record->mMissionRecords[18].mIsCompleted = 1;
             SetProgressVariable(record);
             SetProgressVariable(record);

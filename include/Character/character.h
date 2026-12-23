@@ -123,6 +123,11 @@ inline void MapColl::SetRadius(s32 radius) {
 #define POKEMON_FACING_UP_LEFT 1
 #define POKEMON_FACING_UP_RIGHT 2
 #define POKEMON_FACING_DOWN_RIGHT 3
+// Corners of a character's cell rectangle on screen, for GetCellRectCorner
+#define CELL_CORNER_LOWER_LEFT 0
+#define CELL_CORNER_UPPER_LEFT 1
+#define CELL_CORNER_UPPER_RIGHT 2
+#define CELL_CORNER_LOWER_RIGHT 3
 
 class Character : public CharacterHandleKey,
                   public Billboard,

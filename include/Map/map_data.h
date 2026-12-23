@@ -9,6 +9,11 @@
 
 // mArrivalWalkKind: the players slide in at once, or after a delay.
 #define ARRIVAL_WALK_AT_ONCE 1
+#define ARRIVAL_DIRECTION_FALL_IN 100
+#define ARRIVAL_DIRECTION_JUMP_DOWN_IN 101
+#define ARRIVAL_DIRECTION_SLIDE_IN 102
+#define ARRIVAL_DIRECTION_FADE_IN 103
+#define ARRIVAL_DIRECTION_SPIN_IN 104
 #define ARRIVAL_WALK_DELAYED 2
 
 struct MapRecord {

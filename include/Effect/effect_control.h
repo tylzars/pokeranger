@@ -129,6 +129,9 @@ s16 GetVectorHeading(Vec3 *vector);
 #define EFFECT_SPIN_NONE 0
 #define EFFECT_RESIZE_NONE 0
 #define EFFECT_SPIN_SUBTRACT 1
+// EffectControl::mVariant values that pick the anim by direction; some move kinds read the number itself too
+#define EFFECT_VARIANT_TWO_ANIMS 1
+#define EFFECT_VARIANT_FOUR_ANIMS 2
 #define EFFECT_SPIN_ADD 2
 #define EFFECT_RESIZE_BOTH 1
 #define EFFECT_RESIZE_Y 2

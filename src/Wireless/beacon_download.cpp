@@ -179,7 +179,7 @@ void ReceiveBeaconScanEndReply(WirelessMessage *message) {
 
 void ReceiveBeaconEndReply(WirelessMessage *message) {
     if (message->mResultCode != 0) {
-        SetBeaconState(10);
+        SetBeaconState(BEACON_STATE_RADIO_ERROR);
     } else {
         SetBeaconState(BEACON_STATE_STOP);
         if (gBeaconDownload->mEventCallback != NULL) {
@@ -211,7 +211,7 @@ BOOL InitBeaconRadio() {
     s32 result = WM_Initialize(gBeaconDownload, ReceiveBeaconInitReply, 2);
     if (result != 2) {
         SetBeaconError(result);
-        SetBeaconState(10);
+        SetBeaconState(BEACON_STATE_RADIO_ERROR);
         return FALSE;
     }
     return TRUE;
@@ -220,12 +220,12 @@ BOOL InitBeaconRadio() {
 void ReceiveBeaconInitReply(WirelessMessage *message) {
     if (message->mResultCode != 0) {
         SetBeaconError(message->mResultCode);
-        SetBeaconState(10);
+        SetBeaconState(BEACON_STATE_RADIO_ERROR);
     } else {
         s32 result = SetIndCallback(ReceiveBeaconIndication);
         if (result != 0) {
             SetBeaconError(result);
-            SetBeaconState(10);
+            SetBeaconState(BEACON_STATE_RADIO_ERROR);
         } else {
             SetBeaconState(BEACON_STATE_IDLE);
             StartBeaconSearch();

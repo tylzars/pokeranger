@@ -193,6 +193,11 @@ void Pokemon::StartSpinState() {
     }
 }
 
+// Edges of the view a Pokemon can run to
+#define VIEW_EDGE_LEFT 0
+#define VIEW_EDGE_RIGHT 1
+#define VIEW_EDGE_TOP 2
+#define VIEW_EDGE_BOTTOM 3
 // Sends the Pokemon running to a random point near one edge of the view.
 s32 Pokemon::StartRunToViewEdge() {
     Vec3 seenPos;
@@ -204,17 +209,17 @@ s32 Pokemon::StartRunToViewEdge() {
         if (FindLineEndInSight(this, &seenPos, &angle, &distance) != FALSE) {
             side = GetPokemonHeadingQuadrant(angle);
             switch (side) {
-                case 0:
-                    side = MapRandomBelow(2) == 0 ? 2 : 1;
+                case POKEMON_FACING_DOWN_LEFT:
+                    side = MapRandomBelow(2) == 0 ? VIEW_EDGE_TOP : VIEW_EDGE_RIGHT;
                     break;
-                case 1:
-                    side = MapRandomBelow(2) == 0 ? 3 : 1;
+                case POKEMON_FACING_UP_LEFT:
+                    side = MapRandomBelow(2) == 0 ? VIEW_EDGE_BOTTOM : VIEW_EDGE_RIGHT;
                     break;
-                case 2:
-                    side = MapRandomBelow(2) == 0 ? 3 : 0;
+                case POKEMON_FACING_UP_RIGHT:
+                    side = MapRandomBelow(2) == 0 ? VIEW_EDGE_BOTTOM : VIEW_EDGE_LEFT;
                     break;
-                case 3:
-                    side = MapRandomBelow(2) == 0 ? 2 : 0;
+                case POKEMON_FACING_DOWN_RIGHT:
+                    side = MapRandomBelow(2) == 0 ? VIEW_EDGE_TOP : VIEW_EDGE_LEFT;
                     break;
             }
         } else {
@@ -228,15 +233,15 @@ s32 Pokemon::StartRunToViewEdge() {
     s32 width = 0x100 - margin;
     s32 height = 0xc0 - margin;
     switch (side) {
-        case 0:
+        case VIEW_EDGE_LEFT:
             target.x += margin << 9;
             target.z += MapRandomBelow(height) << 9;
             break;
-        case 1:
+        case VIEW_EDGE_RIGHT:
             target.x += width << 9;
             target.z += MapRandomBelow(height) << 9;
             break;
-        case 2:
+        case VIEW_EDGE_TOP:
             target.x += MapRandomBelow(width) << 9;
             target.z += margin << 9;
             break;

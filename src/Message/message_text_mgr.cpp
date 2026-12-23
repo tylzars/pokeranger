@@ -756,7 +756,7 @@ u16 *MessageArgs::ResolveMessageConditions(u16 *dest, u16 *source, ...) {
 BOOL MessageArgs::TestMessageCondition(s32 code, s32 value, s32 operand, s32 compare) {
     BOOL result = TRUE;
     switch (code) {
-        case 0:
+        case MSG_CODE_END:
         case MESSAGE_IF_END:
         case MESSAGE_IF_VARIABLE:
             if (compare != 0) {

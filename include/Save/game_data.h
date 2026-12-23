@@ -377,6 +377,8 @@ u32 GetPartnerSpecies(PlayerRecord *record);
 
 #include "Yakumono/map_object_records.h"
 
+#define MISSION_STATUS_STARTED 2
+#define MISSION_STATUS_COMPLETED 5
 // No mission: what FindFlaggedMissionByStatus gives and the menus hold without one.
 #define MISSION_ID_NONE 0x1000
 // mission ids of the delivery missions

@@ -16,11 +16,11 @@ static char gSiskinTsdName[] = "siskin.tsd";
 
 const char *GetSaveFileName(u32 fileNumber) {
     switch (fileNumber) {
-        case 0:
+        case SAVE_FILE_NUMBER_COMMON:
             return gSiskinTsdName;
-        case 1:
+        case SAVE_FILE_NUMBER_RESUME:
             return gWrenTsdName;
-        case 2:
+        case SAVE_FILE_NUMBER_END:
             return gHazelTsdName;
         default:
             return NULL;
@@ -49,10 +49,10 @@ s32 ReadSaveFileByName(SaveFileMgr *manager, void *buffer, u32 size, const char 
                 return SAVE_FILE_RESULT_NO_DATA;
             }
             switch (ReadSaveFileRef(&file, buffer)) {
-                case 0:
+                case SAVE_RESULT_OK:
                     DC_FlushRange(buffer, size);
                     return SAVE_FILE_RESULT_OK;
-                case 3:
+                case SAVE_RESULT_EMPTY_COPY:
                     return SAVE_FILE_RESULT_NO_DATA;
                 default:
                     return SAVE_FILE_RESULT_BAD_DATA;
@@ -140,12 +140,12 @@ s32 SaveFileMgr::WriteExistingSaveFile(void *data, u32 size, const char *name, u
 
 s32 SaveFileMgr::QueueSaveIfBusy(void *data, u32 size, const char *name, s32 kind) {
     s32 busy = GetSaveStoreStatus(&mStore);
-    if (busy == 1) {
+    if (busy == SAVE_RESULT_BUSY) {
         if (AddSaveRequest(data, size, name, kind) != FALSE) {
             return SAVE_FILE_RESULT_PENDING;
         }
         return SAVE_FILE_RESULT_FAILED;
-    } else if (busy == 0) {
+    } else if (busy == SAVE_RESULT_OK) {
         return SAVE_FILE_RESULT_OK;
     }
     return SAVE_FILE_RESULT_FAILED;
@@ -164,13 +164,13 @@ s32 WriteSaveFile(SaveFileMgr *manager, void *data, u32 size, s32 fileNumber, u8
     }
     InitSaveFileRef(&file);
     switch (fileNumber) {
-        case 0:
+        case SAVE_FILE_NUMBER_COMMON:
             created = CreateSaveFileRef(&file, gSiskinTsdName, data, size, 2, 0, 1);
             break;
-        case 1:
+        case SAVE_FILE_NUMBER_RESUME:
             created = CreateSaveFileRef(&file, gWrenTsdName, data, size, 2, 0, 1);
             break;
-        case 2:
+        case SAVE_FILE_NUMBER_END:
             created = CreateSaveFileRef(&file, gHazelTsdName, data, size, 2, 0, 1);
             break;
     }
@@ -204,7 +204,7 @@ s32 EraseHazelSaveFile(SaveFileMgr *manager) {
 // Starts the next queued write once the card is idle; 6 while writes remain.
 u32 AdvanceSaveRequests(SaveFileMgr *manager) {
     switch (GetSaveStoreStatus(&manager->mStore)) {
-        case 0: {
+        case SAVE_RESULT_OK: {
             SaveRequest *request = manager->FindSaveRequest();
             if (request != NULL) {
                 switch (request->mKind) {
@@ -221,7 +221,7 @@ u32 AdvanceSaveRequests(SaveFileMgr *manager) {
             }
             return SAVE_FILE_RESULT_OK;
         }
-        case 1:
+        case SAVE_RESULT_BUSY:
             return SAVE_FILE_RESULT_PENDING;
         default:
             return SAVE_FILE_RESULT_FAILED;
@@ -232,17 +232,17 @@ u32 AdvanceSaveRequests(SaveFileMgr *manager) {
 s32 SaveFileMgr::FormatSaveStoreIfNeeded() {
     if (mOpenState == SAVE_OPEN_NEEDS_FORMAT) {
         switch (FormatSaveStore(&mStore)) {
-            case 0:
+            case SAVE_RESULT_OK:
                 mOpenState = SAVE_OPEN_READY;
                 return SAVE_FILE_RESULT_OK;
-            case 1:
-            case 2:
-            case 3:
-            case 4:
-            case 5:
-            case 6:
-            case 7:
-            case 8:
+            case SAVE_RESULT_BUSY:
+            case SAVE_RESULT_WRONG_MAGIC:
+            case SAVE_RESULT_EMPTY_COPY:
+            case SAVE_RESULT_READ_FAILED:
+            case SAVE_RESULT_WRITE_FAILED:
+            case SAVE_RESULT_BAD_DATA:
+            case SAVE_RESULT_CLOCK_FAILED:
+            case SAVE_RESULT_NO_DIRECTORY:
             default:
                 mOpenState = SAVE_OPEN_READY;
                 return SAVE_FILE_RESULT_FAILED;
@@ -257,18 +257,18 @@ s32 SaveFileMgr::OpenSaveStore() {
     if (mOpenState == SAVE_OPEN_CLOSED) {
         SaveStoreParams params = {"PKR-059", "a00", 0x1202, 10};
         switch (MountSaveStore(&mStore, &params)) {
-            case 0:
+            case SAVE_RESULT_OK:
                 mOpenState = SAVE_OPEN_READY;
                 return SAVE_FILE_RESULT_OK;
 
-            case 2:
+            case SAVE_RESULT_WRONG_MAGIC:
                 mOpenState = SAVE_OPEN_NEEDS_FORMAT;
                 return SAVE_FILE_RESULT_NEEDS_FORMAT;
 
-            case 6:
+            case SAVE_RESULT_BAD_DATA:
                 return SAVE_FILE_RESULT_BAD_DATA;
 
-            case 4:
+            case SAVE_RESULT_READ_FAILED:
                 return SAVE_FILE_RESULT_UNREADABLE;
 
             default:

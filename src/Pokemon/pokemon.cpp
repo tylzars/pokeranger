@@ -350,12 +350,12 @@ Pokemon::Pokemon(PokemonSpawnParams *spawn, Map *map)
     }
     switch (self->mKind) {
         case POKEMON_KIND_FIELD:
-            self->mKindBits = 32;
+            self->mKindBits = COLLISION_KIND_FIELD_POKEMON;
             self->mTargetMask = 0;
             self->mHitKind = HIT_KIND_CAPTURE;
             break;
         case POKEMON_KIND_CAPTURE:
-            self->mKindBits = 16;
+            self->mKindBits = COLLISION_KIND_CAPTURE_POKEMON;
             self->mTargetMask = 0;
             // The time limit is given in seconds and gets ten seconds more.
             self->mTimeLimitTimer = self->GetTimeLimitSeconds() * 60;
@@ -365,11 +365,11 @@ Pokemon::Pokemon(PokemonSpawnParams *spawn, Map *map)
             self->mCapturable = 1;
             break;
         case POKEMON_KIND_FOLLOWER:
-            self->mKindBits = 64;
+            self->mKindBits = COLLISION_KIND_FOLLOWER_POKEMON;
             self->mTargetMask = 0;
             break;
         case POKEMON_KIND_ASSIST:
-            self->mKindBits = 64;
+            self->mKindBits = COLLISION_KIND_FOLLOWER_POKEMON;
             self->mTargetMask = 0;
             break;
     }

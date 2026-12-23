@@ -117,7 +117,7 @@ Trial::~Trial() {
         ReleaseLoadedMap(gMapMgr, mMap);
     }
     ResetTrial(this);
-    gModeMgr->StartScreenTelop(0, 0);
+    gModeMgr->StartScreenTelop(TELOP_ID_NONE, 0);
     if (mUseDemoPen != 0) {
         SetDemoPenEnabled(gInputMgr, FALSE);
     }
@@ -232,16 +232,16 @@ TrialCommand *ExecTrialCommand(Trial *trial, TrialCommand *command) {
         case TRIAL_COMMAND_START:
             trial->mStartPending = TRUE;
             if (command->mVariant == TRIAL_START_ROUND) {
-                trial->mStartEffect = 8;
+                trial->mStartEffect = TELOP_ID_ROUND;
                 trial->mStartEffectArg = command->mArg1;
             } else if (command->mVariant == TRIAL_START_COUNTDOWN_END) {
-                trial->mStartEffect = 9;
+                trial->mStartEffect = TELOP_ID_COUNTDOWN_END;
                 trial->mStartEffectArg = 0;
             } else if (command->mVariant == TRIAL_START_COUNTDOWN) {
-                trial->mStartEffect = 1;
+                trial->mStartEffect = TELOP_ID_COUNTDOWN;
                 trial->mStartEffectArg = 0;
             } else {
-                trial->mStartEffect = 0;
+                trial->mStartEffect = TELOP_ID_NONE;
             }
             trial->mHoldTimer = 0;
             command++;
@@ -455,7 +455,7 @@ void SkipTrialMapSetup(Trial *trial) {
     TrialCommand *command;
     trial->mHasMap = FALSE;
     command = trial->mCommands;
-    while (command->mKind != 3) {
+    while (command->mKind != TRIAL_COMMAND_START) {
         command++;
     }
     trial->mNextCommand = command;
@@ -665,9 +665,9 @@ TrialCommand *ExecTrialMapCommands(Trial *trial, TrialCommand *command) {
                            command->mVariant == TRIAL_MAP_EVENT_LEVEL_MAX) {
                     if (trial->mMapActionRunning == 0) {
                         if (command->mVariant == TRIAL_MAP_EVENT_LEVEL_UP) {
-                            effect = 13;
+                            effect = TELOP_ID_LEVEL_UP;
                         } else if (command->mVariant == TRIAL_MAP_EVENT_LEVEL_MAX) {
-                            effect = 14;
+                            effect = TELOP_ID_LEVEL_MAX;
                         }
                         trial->mMap->RequestTelopEnd(effect);
                         trial->mMapActionRunning = TRUE;
@@ -1626,7 +1626,7 @@ BOOL IsTrialQuitAllowed(Trial *trial) {
     if (trial->mEnding != 0) {
         return FALSE;
     }
-    if (trial->mStartEffect == 0) {
+    if (trial->mStartEffect == TELOP_ID_NONE) {
         return TRUE;
     }
     return FALSE;
@@ -1646,7 +1646,7 @@ BOOL CanOpenQuitPrompt(Trial *trial) {
 BOOL UpdateTrialStart(Trial *trial) {
     s32 started = FALSE;
     if (trial->mStartPending != 0) {
-        if (trial->mStartEffect != 0) {
+        if (trial->mStartEffect != TELOP_ID_NONE) {
             ReleaseMenuHpGauge(gMenuMgr);
             trial->mMap->SetMapIcon19Locked(TRUE);
             trial->mMap->SetMapIcon18Locked(TRUE);
@@ -1664,8 +1664,8 @@ BOOL UpdateTrialStart(Trial *trial) {
             if (trial->mStartTimer != 0) {
                 trial->mStartTimer--;
             } else {
-                gModeMgr->StartScreenTelop(0, 0);
-                trial->mStartEffect = 0;
+                gModeMgr->StartScreenTelop(TELOP_ID_NONE, 0);
+                trial->mStartEffect = TELOP_ID_NONE;
                 trial->mStartEffectRunning = FALSE;
                 started = TRUE;
             }
@@ -1718,9 +1718,9 @@ void StartTrialSuccess(Trial *trial) {
     trial->mEndTimer = 0x78;
     if (trial->mUseEndEffect != 0) {
         if (GetMetConditionKind(trial) == MET_TIME) {
-            trial->mEndEffect = 5;
+            trial->mEndEffect = TELOP_ID_TIME_UP;
         } else {
-            trial->mEndEffect = 12;
+            trial->mEndEffect = TELOP_ID_SUCCESS;
             gModeMgr->StartSoundSeqById(SOUND_SEQ_ID(GROUP_CAPTURE_BGM, SEQ_FANFARE01), 0);
         }
     } else {
@@ -1738,9 +1738,9 @@ void StartTrialFailure(Trial *trial) {
     trial->mEndTimer = 0x78;
     if (trial->mUseEndEffect != 0) {
         if (GetMetConditionKind(trial) == MET_TIME) {
-            trial->mEndEffect = 10;
+            trial->mEndEffect = TELOP_ID_FAILURE_TIME;
         } else {
-            trial->mEndEffect = 11;
+            trial->mEndEffect = TELOP_ID_FAILURE;
         }
     } else {
         trial->mEndEffectTimer = 30;
@@ -1813,7 +1813,7 @@ u8 UpdateQuitPrompt(Trial *trial) {
                 InputMgr *input;
                 CloseMessageWindow(3);
                 if (gMenuMgr->mMenu != NULL) {
-                    gMenuMgr->mMenu->CloseMenuIconSet(15);
+                    gMenuMgr->mMenu->CloseMenuIconSet(MENU_ICON_SET_YES_NO);
                 }
                 gModeMgr->SetVolumeLimit(127);
                 input = gInputMgr;

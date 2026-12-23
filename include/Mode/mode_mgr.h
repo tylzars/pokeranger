@@ -20,6 +20,20 @@
 #include "vram_bank_assign_reset_and_disable.h"
 #include "registers.h"
 
+#define ARRIVAL_KIND_FALL 1
+// Telop numbers passed to StartScreenTelop
+#define TELOP_ID_NONE 0
+#define TELOP_ID_MISSION_CLEAR 6
+#define TELOP_ID_CLASSUP 7
+#define TELOP_ID_COUNTDOWN 1
+#define TELOP_ID_TIME_UP 5
+#define TELOP_ID_ROUND 8
+#define TELOP_ID_COUNTDOWN_END 9
+#define TELOP_ID_FAILURE_TIME 10
+#define TELOP_ID_FAILURE 11
+#define TELOP_ID_SUCCESS 12
+#define TELOP_ID_LEVEL_UP 13
+#define TELOP_ID_LEVEL_MAX 14
 extern "C" char SDK_OVERLAY_OV014_ID[];
 
 extern "C" char SDK_OVERLAY_OV015_ID[];

@@ -99,7 +99,7 @@ Item::Item(MapObjectSpawnParams *spawn, Map *map, Character *collector) : Charac
     if (GetItemCollisionRadius(this) > 0) {
         mBodyRadiusScale = 0x1000;
         mBodyRadius = GetItemCollisionRadius(this) << 9;
-        mTargetMask = 1;
+        mTargetMask = COLLISION_KIND_PLAYER;
         mFlags |= COLLISION_FLAG_ENABLED;
     } else {
         mFlags &= ~COLLISION_FLAG_ENABLED;
@@ -356,7 +356,7 @@ void Item::DrawCharacter() {
 }
 
 void Item::OnCollide(CollCommon *other) {
-    if (other->mKindBits == 1) {
+    if (other->mKindBits == COLLISION_KIND_PLAYER) {
         PickUpItem(this, (Player *) other->mOwner);
     }
 }

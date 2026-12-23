@@ -85,7 +85,7 @@ void CallQueue::RunQueuedCall(QueuedCall *call) {
         case QUEUED_CALL_RESET_SUB_OBJ_EXT_PALETTE_BANKS:
             GX_ResetBankForSubOBJExtPltt();
             return;
-        case 25:
+        case QUEUED_CALL_RESET_ARM7_BANKS:
             SetArm7VramBanksToLcdc();
             return;
         case QUEUED_CALL_DISABLE_MAIN_BG_BANKS:
@@ -121,7 +121,7 @@ void CallQueue::RunQueuedCall(QueuedCall *call) {
         case QUEUED_CALL_DISABLE_SUB_OBJ_EXT_PALETTE_BANKS:
             DisableBankForSubOBJExtPltt();
             return;
-        case 37:
+        case QUEUED_CALL_DISABLE_ARM7_BANKS:
             DisableArm7VramBanks();
             return;
         case QUEUED_CALL_DISABLE_LCDC_BANKS:
@@ -479,7 +479,7 @@ void CallQueue::RunQueuedCall(QueuedCall *call) {
         case QUEUED_CALL_FINISH_TEXTURE_UPLOAD:
             GX_EndLoadTex();
             return;
-        case 135:
+        case QUEUED_CALL_UPLOAD_TEXTURE_TO_BANKS:
             LoadTexToBank(call->mArg, (const void *) call->mArgTwo, call->mArgThree, call->mArgFour);
             return;
         case QUEUED_CALL_START_TEXTURE_PALETTE_UPLOAD:
@@ -491,7 +491,7 @@ void CallQueue::RunQueuedCall(QueuedCall *call) {
         case QUEUED_CALL_FINISH_TEXTURE_PALETTE_UPLOAD:
             EndLoadTexPltt();
             return;
-        case 139:
+        case QUEUED_CALL_UPLOAD_TEXTURE_PALETTE_TO_BANKS:
             LoadTexPlttToBank(call->mArg, (const void *) call->mArgTwo, call->mArgThree, call->mArgFour);
             return;
         case QUEUED_CALL_START_CLEAR_IMAGE_UPLOAD:

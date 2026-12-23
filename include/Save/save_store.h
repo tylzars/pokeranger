@@ -18,6 +18,23 @@
 #define SAVE_JOB_WRITING 2
 #define SAVE_JOB_WRITING_MIRROR 3
 #define SAVE_JOB_FAILED 4
+// Results of the SaveStore calls
+#define SAVE_RESULT_OK 0
+#define SAVE_RESULT_BUSY 1
+#define SAVE_RESULT_WRONG_MAGIC 2
+#define SAVE_RESULT_EMPTY_COPY 3
+#define SAVE_RESULT_READ_FAILED 4
+#define SAVE_RESULT_WRITE_FAILED 5
+#define SAVE_RESULT_BAD_DATA 6
+#define SAVE_RESULT_CLOCK_FAILED 7
+#define SAVE_RESULT_NO_DIRECTORY 8
+#define SAVE_RESULT_NOT_FOUND 9
+#define SAVE_RESULT_NO_FREE_ENTRY 10
+#define SAVE_RESULT_NO_SPACE 11
+// SaveWriteJob::mOperation; READ is checked but never set
+#define SAVE_OPERATION_NONE 0
+#define SAVE_OPERATION_READ 1
+#define SAVE_OPERATION_WRITE 2
 struct PackedDate;
 struct PackedTime;
 struct SaveDirectory;

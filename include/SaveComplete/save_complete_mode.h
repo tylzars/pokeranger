@@ -126,7 +126,7 @@ public:
 class ConfirmPrompt {
 public:
     ConfirmPrompt() : mConfirmed(0), mPromptButtons(0, 9) {
-        OpenMenuIcons(&mPromptButtons, 15, 128, 96, 30, 0);
+        OpenMenuIcons(&mPromptButtons, MENU_ICON_SET_YES_NO, 128, 96, 30, 0);
     }
     ~ConfirmPrompt() {}
     BOOL UpdateConfirmPrompt();

@@ -39,19 +39,19 @@ BOOL UpdateBeforeState(Pokemon *object) {
 
 BOOL UpdateFacingPlayer(Pokemon *object) {
     switch (object->mState) {
-        case 15:
+        case POKEMON_STATE_FALL:
         case 16:
-        case 17:
-        case 32:
-        case 75:
+        case POKEMON_STATE_JUMP:
+        case POKEMON_STATE_BLOCK_CAPTURE:
+        case POKEMON_STATE_FOLLOWER_TARGET:
             return TRUE;
     }
-    if (object->mMoveKind == 26) {
-        object->SetAnimation(5);
-        object->SetState(2);
+    if (object->mMoveKind == POKEMON_MOVE_KIND_ABILITY_ANIM) {
+        object->SetAnimation(POKEMON_ANIM_ABILITY);
+        object->SetState(POKEMON_STATE_DECIDE);
     } else {
         object->SetMoveAnimation();
-        object->SetState(2);
+        object->SetState(POKEMON_STATE_DECIDE);
     }
     object->mHeading = object->GetPlayerHeading();
     object->FaceHeading();
@@ -119,10 +119,10 @@ BOOL UpdateTimersAndFollow(Pokemon *object) {
         }
         if (object->mTimeLimitTimer < 0x258 && object->GetTimeLimitSeconds() != 0) {
             switch (object->mState) {
-                case 44:
-                case 45:
-                case 54:
-                case 92:
+                case POKEMON_STATE_SINK:
+                case POKEMON_STATE_EMERGE:
+                case POKEMON_STATE_HIDDEN_RUN:
+                case POKEMON_STATE_CAPTURED:
                     break;
                 default:
                     if ((object->mUpdateFrames & 31) == 0) {

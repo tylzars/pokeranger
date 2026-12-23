@@ -58,8 +58,8 @@ TrialData::TrialData() {
         commands = mTable[i].mCommands;
         if (commands != NULL) {
             TrialCommand *command = commands;
-            while (command->mKind != 6) {
-                if (command->mKind == 2) {
+            while (command->mKind != TRIAL_COMMAND_ACTION) {
+                if (command->mKind == TRIAL_COMMAND_MESSAGE) {
                     if (command->mVariant == 21) {
                         mSummaries[i].mUnk_02 = command->mArg1;
                     } else if (command->mVariant == 9) {

@@ -196,7 +196,7 @@ Yakumono::Yakumono(MapObjectSpawnParams *spawnParams, Map *map)
         mBodyRadiusScale = 0x1000;
         mBodyRadius = mListEntry->mBodyRadius << 9;
         if (mListEntry->mCollisionEnabled != 0) {
-            CollCommon::mTargetMask = 1;
+            CollCommon::mTargetMask = COLLISION_KIND_PLAYER;
             CollCommon::mFlags |= COLLISION_FLAG_ENABLED;
         }
         u32 *hitType = mListEntry->mHitTypes;
@@ -558,19 +558,19 @@ Vec3 Yakumono::GetCellRectCorner(s32 corner) {
     entry = mListEntry;
     if (entry != NULL && entry->mCellRectKind != 0) {
         switch (corner) {
-            case 0:
+            case CELL_CORNER_LOWER_LEFT:
                 offset.x = entry->mCellRectMinX << 9;
                 offset.z = -(entry->mCellRectMaxZ << 9);
                 break;
-            case 1:
+            case CELL_CORNER_UPPER_LEFT:
                 offset.x = entry->mCellRectMinX << 9;
                 offset.z = -(entry->mCellRectMinZ << 9);
                 break;
-            case 2:
+            case CELL_CORNER_UPPER_RIGHT:
                 offset.x = entry->mCellRectMaxX << 9;
                 offset.z = -(entry->mCellRectMinZ << 9);
                 break;
-            case 3:
+            case CELL_CORNER_LOWER_RIGHT:
                 offset.x = entry->mCellRectMaxX << 9;
                 offset.z = -(entry->mCellRectMaxZ << 9);
                 break;
@@ -1022,8 +1022,12 @@ void Yakumono::UpdateCurrentState() {
 }
 
 static inline BOOL IsOneShotYakumonoAction(s32 actionId) {
-    if (actionId == 3 || actionId == 4 || actionId == 5 || actionId == 6 || actionId == 7 || actionId == 19 ||
-        actionId == 21 || actionId == 27 || actionId == 25 || actionId == 24 || actionId == 30 || actionId == 28) {
+    if (actionId == YAKUMONO_ACTION_CUT || actionId == YAKUMONO_ACTION_ALIVE || actionId == YAKUMONO_ACTION_PUSH ||
+        actionId == YAKUMONO_ACTION_BREAK || actionId == YAKUMONO_ACTION_ACTION_ONCE ||
+        actionId == YAKUMONO_ACTION_ACTION2_ONCE || actionId == YAKUMONO_ACTION_ACTION3_ONCE ||
+        actionId == YAKUMONO_ACTION_SECOND_ABILITY_STAND || actionId == YAKUMONO_ACTION_SECOND_ABILITY_ONCE ||
+        actionId == YAKUMONO_ACTION_SECOND_STAND_ABILITY || actionId == YAKUMONO_ACTION_SECOND_HOVER_STAND ||
+        actionId == YAKUMONO_ACTION_SECOND_STAND_HOVER) {
         return TRUE;
     }
     return FALSE;
@@ -1085,19 +1089,19 @@ void Yakumono::UpdateAnim() {
         if (IsYakumonoSecondAnimDone(this) == FALSE) {
             return;
         }
-        if (mActionId == 27) {
-            SetYakumonoAction(this, 23);
-        } else if (mActionId == 24) {
-            SetYakumonoAction(this, 26);
-        } else if (mActionId == 30) {
-            SetYakumonoAction(this, 23);
-        } else if (mActionId == 28) {
-            SetYakumonoAction(this, 29);
+        if (mActionId == YAKUMONO_ACTION_SECOND_ABILITY_STAND) {
+            SetYakumonoAction(this, YAKUMONO_ACTION_SECOND_STAND);
+        } else if (mActionId == YAKUMONO_ACTION_SECOND_STAND_ABILITY) {
+            SetYakumonoAction(this, YAKUMONO_ACTION_SECOND_ABILITY);
+        } else if (mActionId == YAKUMONO_ACTION_SECOND_HOVER_STAND) {
+            SetYakumonoAction(this, YAKUMONO_ACTION_SECOND_STAND);
+        } else if (mActionId == YAKUMONO_ACTION_SECOND_STAND_HOVER) {
+            SetYakumonoAction(this, YAKUMONO_ACTION_SECOND_HOVER);
         } else {
             SetYakumonoSecondAnimPaused(this, TRUE);
         }
     } else {
-        if ((u32) (mActionId - 8) > 1) {
+        if ((u32) (mActionId - YAKUMONO_ACTION_STAND_NEG_X) > 1) {
             return;
         }
         mAnim.mFlags |= ANIM_FLAG_PAUSED;
@@ -1692,87 +1696,87 @@ void SetYakumonoAction(Yakumono *yakumono, s32 actionId) {
     yakumono->mActionId = actionId;
     yakumono->mFacingMode = FACING_MODE_NONE;
     yakumono->mAnim.mFlags &= ~ANIM_FLAG_PAUSED;
-    if (actionId == 1) {
+    if (actionId == YAKUMONO_ACTION_STAND) {
         SetYakumonoObjDesc(yakumono, 0);
         if (yakumono->mSegmentChain != NULL) {
             yakumono->mSegmentChain->mFlags &= ~SEGMENT_CHAIN_ANIM_PAUSED;
         }
-    } else if (actionId == 2) {
+    } else if (actionId == YAKUMONO_ACTION_SHAKE) {
         SetYakumonoObjDesc(yakumono, 1);
-    } else if (actionId == 3) {
+    } else if (actionId == YAKUMONO_ACTION_CUT) {
         SetYakumonoObjDesc(yakumono, 2);
         SetupYakumonoSecondBillboard(yakumono, 3);
-    } else if (actionId == 4) {
+    } else if (actionId == YAKUMONO_ACTION_ALIVE) {
         SetYakumonoObjDesc(yakumono, 4);
-    } else if (actionId == 5) {
+    } else if (actionId == YAKUMONO_ACTION_PUSH) {
         SetYakumonoObjDesc(yakumono, 5);
-    } else if (actionId == 6) {
+    } else if (actionId == YAKUMONO_ACTION_BREAK) {
         SetYakumonoObjDesc(yakumono, 6);
-    } else if (actionId == 7) {
+    } else if (actionId == YAKUMONO_ACTION_ACTION_ONCE) {
         SetYakumonoObjDesc(yakumono, 7);
-    } else if (actionId == 19) {
+    } else if (actionId == YAKUMONO_ACTION_ACTION2_ONCE) {
         SetYakumonoObjDesc(yakumono, 15);
-    } else if (actionId == 21) {
+    } else if (actionId == YAKUMONO_ACTION_ACTION3_ONCE) {
         SetYakumonoObjDesc(yakumono, 17);
-    } else if (actionId == 10) {
+    } else if (actionId == YAKUMONO_ACTION_ACTION) {
         SetYakumonoObjDesc(yakumono, 8);
-    } else if (actionId == 20) {
+    } else if (actionId == YAKUMONO_ACTION_ACTION2) {
         SetYakumonoObjDesc(yakumono, 16);
-    } else if (actionId == 22) {
+    } else if (actionId == YAKUMONO_ACTION_ACTION3) {
         SetYakumonoObjDesc(yakumono, 18);
-    } else if (actionId == 8) {
+    } else if (actionId == YAKUMONO_ACTION_STAND_NEG_X) {
         yakumono->mFacingMode = FACING_MODE_FOUR_WAY_FROM_PREV;
         yakumono->SetHeading(RADIANS_QUARTER_TURN);
         SetYakumonoObjDesc(yakumono, 0);
-    } else if (actionId == 9) {
+    } else if (actionId == YAKUMONO_ACTION_STAND_POS_X) {
         yakumono->mFacingMode = FACING_MODE_FOUR_WAY_FROM_PREV;
         yakumono->SetHeading(-RADIANS_QUARTER_TURN);
         SetYakumonoObjDesc(yakumono, 0);
-    } else if (actionId == 11) {
+    } else if (actionId == YAKUMONO_ACTION_HOVER_NEG_X) {
         yakumono->mFacingMode = FACING_MODE_FOUR_WAY_FROM_PREV;
         yakumono->SetHeading(RADIANS_QUARTER_TURN);
         SetYakumonoObjDesc(yakumono, 9);
-    } else if (actionId == 12) {
+    } else if (actionId == YAKUMONO_ACTION_HOVER_POS_X) {
         yakumono->mFacingMode = FACING_MODE_FOUR_WAY_FROM_PREV;
         yakumono->SetHeading(-RADIANS_QUARTER_TURN);
         SetYakumonoObjDesc(yakumono, 9);
-    } else if (actionId == 13) {
+    } else if (actionId == YAKUMONO_ACTION_ATTACK1_NEG_X) {
         yakumono->mFacingMode = FACING_MODE_FOUR_WAY_FROM_PREV;
         yakumono->SetHeading(RADIANS_QUARTER_TURN);
         SetYakumonoObjDesc(yakumono, 10);
-    } else if (actionId == 14) {
+    } else if (actionId == YAKUMONO_ACTION_ATTACK1_POS_X) {
         yakumono->mFacingMode = FACING_MODE_FOUR_WAY_FROM_PREV;
         yakumono->SetHeading(-RADIANS_QUARTER_TURN);
         SetYakumonoObjDesc(yakumono, 10);
-    } else if (actionId == 15) {
+    } else if (actionId == YAKUMONO_ACTION_BORO) {
         SetYakumonoObjDesc(yakumono, 11);
-    } else if (actionId == 16) {
+    } else if (actionId == YAKUMONO_ACTION_PUKA) {
         SetYakumonoObjDesc(yakumono, 12);
-    } else if (actionId == 17) {
+    } else if (actionId == YAKUMONO_ACTION_SLEEP) {
         SetYakumonoObjDesc(yakumono, 13);
         if (yakumono->mSegmentChain != NULL) {
             yakumono->mSegmentChain->mFlags |= SEGMENT_CHAIN_ANIM_PAUSED;
         }
-    } else if (actionId == 18) {
+    } else if (actionId == YAKUMONO_ACTION_DISLIKE) {
         SetYakumonoObjDesc(yakumono, 14);
         if (yakumono->mSegmentChain != NULL) {
             yakumono->mSegmentChain->mFlags &= ~SEGMENT_CHAIN_ANIM_PAUSED;
         }
-    } else if (actionId == 23) {
+    } else if (actionId == YAKUMONO_ACTION_SECOND_STAND) {
         SetupYakumonoSecondBillboard(yakumono, 0);
-    } else if (actionId == 24) {
+    } else if (actionId == YAKUMONO_ACTION_SECOND_STAND_ABILITY) {
         SetupYakumonoSecondBillboard(yakumono, 1);
-    } else if (actionId == 25) {
+    } else if (actionId == YAKUMONO_ACTION_SECOND_ABILITY_ONCE) {
         SetupYakumonoSecondBillboard(yakumono, 2);
-    } else if (actionId == 26) {
+    } else if (actionId == YAKUMONO_ACTION_SECOND_ABILITY) {
         SetupYakumonoSecondBillboard(yakumono, 2);
-    } else if (actionId == 27) {
+    } else if (actionId == YAKUMONO_ACTION_SECOND_ABILITY_STAND) {
         SetupYakumonoSecondBillboard(yakumono, 4);
-    } else if (actionId == 28) {
+    } else if (actionId == YAKUMONO_ACTION_SECOND_STAND_HOVER) {
         SetupYakumonoSecondBillboard(yakumono, 5);
-    } else if (actionId == 29) {
+    } else if (actionId == YAKUMONO_ACTION_SECOND_HOVER) {
         SetupYakumonoSecondBillboard(yakumono, 6);
-    } else if (actionId == 30) {
+    } else if (actionId == YAKUMONO_ACTION_SECOND_HOVER_STAND) {
         SetupYakumonoSecondBillboard(yakumono, 7);
     }
 }
@@ -1959,13 +1963,13 @@ Vec3 InitYakumonoAbility(Yakumono *yakumono, Pokemon *pokemon) {
     yakumono->mSecondBillboard->mPaletteRow = pokemon->mPaletteRow;
     Vec3 userPosition = *yakumono->GetPosition();
     if (yakumono->mAbilityPokemonId == SPECIES_UTSUDON || yakumono->mAbilityPokemonId == SPECIES_UTSUBOT) {
-        SetYakumonoAction(yakumono, 23);
+        SetYakumonoAction(yakumono, YAKUMONO_ACTION_SECOND_STAND);
         userPosition.z -= 0x1000;
     } else if (yakumono->mAbilityPokemonId == SPECIES_KABIGON) {
-        SetYakumonoAction(yakumono, 28);
+        SetYakumonoAction(yakumono, YAKUMONO_ACTION_SECOND_STAND_HOVER);
         userPosition.z -= 0x3000;
     } else if (yakumono->mAbilityPokemonId == SPECIES_BANEBOO) {
-        SetYakumonoAction(yakumono, 23);
+        SetYakumonoAction(yakumono, YAKUMONO_ACTION_SECOND_STAND);
         userPosition.z -= 0x1000;
     }
     return userPosition;
@@ -1973,7 +1977,7 @@ Vec3 InitYakumonoAbility(Yakumono *yakumono, Pokemon *pokemon) {
 
 void StartYakumonoAbility(Yakumono *yakumono, Character *user) {
     if (yakumono->mAbilityPokemonId == SPECIES_UTSUDON || yakumono->mAbilityPokemonId == SPECIES_UTSUBOT) {
-        SetYakumonoAction(yakumono, 24);
+        SetYakumonoAction(yakumono, YAKUMONO_ACTION_SECOND_STAND_ABILITY);
         user->SetPosition(yakumono->GetPosition());
         SetCharacterHidden(user, 1);
     }
@@ -1986,10 +1990,10 @@ BOOL IsYakumonoAbilityDone(Yakumono *yakumono) {
 void FinishYakumonoAbility(Yakumono *yakumono, Character *user) {
     if (yakumono->mAbilityPokemonId == SPECIES_UTSUDON || yakumono->mAbilityPokemonId == SPECIES_UTSUBOT) {
         SetAnim(&yakumono->mSecondBillboard->mAnim, yakumono->mSecondBillboard->mData, 1);
-        SetYakumonoAction(yakumono, 27);
+        SetYakumonoAction(yakumono, YAKUMONO_ACTION_SECOND_ABILITY_STAND);
         SetCharacterHidden(user, 0);
     } else if (yakumono->mAbilityPokemonId == SPECIES_KABIGON || yakumono->mAbilityPokemonId == SPECIES_BANEBOO) {
-        SetYakumonoAction(yakumono, 25);
+        SetYakumonoAction(yakumono, YAKUMONO_ACTION_SECOND_ABILITY_ONCE);
     }
 }
 

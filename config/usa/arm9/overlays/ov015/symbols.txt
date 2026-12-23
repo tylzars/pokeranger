@@ -159,19 +159,19 @@ _Z22InvalidateBeaconBufferPv kind:function(thumb,size=0xc) addr:0x0210a654
 _Z16NopWirelessStatet kind:function(thumb,size=0x2) addr:0x0210a660
 _Z16NopWirelessErrorj kind:function(thumb,size=0x2) addr:0x0210a664
 OV015_DATA_START kind:data(any) addr:0x0210a680
-@7551 kind:data(any) addr:0x0210a694 local
-@7553 kind:data(any) addr:0x0210a6a8 local
-@7559 kind:data(any) addr:0x0210a6bc local
-@7552 kind:data(any) addr:0x0210a6d0 local
-@7554 kind:data(any) addr:0x0210a6e8 local
-@7556 kind:data(any) addr:0x0210a700 local
-@7555 kind:data(any) addr:0x0210a71c local
-@7558 kind:data(any) addr:0x0210a738 local
-@7557 kind:data(any) addr:0x0210a754 local
+@265 kind:data(any) addr:0x0210a694 local
+@267 kind:data(any) addr:0x0210a6a8 local
+@273 kind:data(any) addr:0x0210a6bc local
+@266 kind:data(any) addr:0x0210a6d0 local
+@268 kind:data(any) addr:0x0210a6e8 local
+@270 kind:data(any) addr:0x0210a700 local
+@269 kind:data(any) addr:0x0210a71c local
+@272 kind:data(any) addr:0x0210a738 local
+@271 kind:data(any) addr:0x0210a754 local
 gBeaconStateNames kind:data(any) addr:0x0210a774 local
-@8107 kind:data(any) addr:0x0210a79c local
-@8200 kind:data(any) addr:0x0210a7bc local
-@8201 kind:data(any) addr:0x0210a7c4 local
+@821 kind:data(any) addr:0x0210a79c local
+@914 kind:data(any) addr:0x0210a7bc local
+@915 kind:data(any) addr:0x0210a7c4 local
 gParentParameter kind:data(any) addr:0x0210a7e0 local
 gBeaconDownload kind:bss addr:0x0210a820 local
 gBeaconDebugPrint kind:bss addr:0x0210a824 local

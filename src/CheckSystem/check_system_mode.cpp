@@ -114,7 +114,7 @@ FactoryBase *ModeCheckSystem::UpdateMode() {
     switch (mState) {
         // First the common data, then the game data.
         case CHECK_STATE_READ_DATA0:
-            mSaveResult = ReadSaveFile(gSaveFileMgr, &mSaveCommonData, sizeof(CommonData), 0);
+            mSaveResult = ReadSaveFile(gSaveFileMgr, &mSaveCommonData, sizeof(CommonData), SAVE_FILE_NUMBER_COMMON);
             switch (mSaveResult) {
                 case SAVE_FILE_RESULT_OK:
                 case SAVE_FILE_RESULT_PENDING:
@@ -189,7 +189,7 @@ FactoryBase *ModeCheckSystem::UpdateMode() {
                 s32 result;
                 InitCommonData(&mSaveCommonData);
                 SetCommonData(gGameData, &mSaveCommonData);
-                result = WriteSaveFile(gSaveFileMgr, &mSaveCommonData, sizeof(CommonData), 0, 0);
+                result = WriteSaveFile(gSaveFileMgr, &mSaveCommonData, sizeof(CommonData), SAVE_FILE_NUMBER_COMMON, 0);
                 switch (result) {
                     case SAVE_FILE_RESULT_FAILED:
                     case SAVE_FILE_RESULT_UNREADABLE:
@@ -208,7 +208,7 @@ FactoryBase *ModeCheckSystem::UpdateMode() {
             if (result == SAVE_FILE_RESULT_OK) {
                 InitSaveData(&mSaveData1);
                 ApplySaveData(gGameData, &mSaveData1);
-                result = WriteSaveFile(gSaveFileMgr, &mSaveData1, 0x30d4, 1, 0);
+                result = WriteSaveFile(gSaveFileMgr, &mSaveData1, 0x30d4, SAVE_FILE_NUMBER_RESUME, 0);
                 mState = CHECK_STATE_WAIT_WRITE1;
             }
             switch (result) {
@@ -222,7 +222,7 @@ FactoryBase *ModeCheckSystem::UpdateMode() {
         }
         case CHECK_STATE_READ_DATA1:
             gGameData->mSaveDataLoaded = 0;
-            mSaveResult = ReadSaveFile(gSaveFileMgr, &mSaveData1, 0x30d4, 1);
+            mSaveResult = ReadSaveFile(gSaveFileMgr, &mSaveData1, 0x30d4, SAVE_FILE_NUMBER_RESUME);
             switch (mSaveResult) {
                 case SAVE_FILE_RESULT_OK:
                 case SAVE_FILE_RESULT_PENDING:
@@ -294,7 +294,7 @@ FactoryBase *ModeCheckSystem::UpdateMode() {
                 s32 result;
                 InitSaveData(&mSaveData1);
                 ApplySaveData(gGameData, &mSaveData1);
-                result = WriteSaveFile(gSaveFileMgr, &mSaveData1, 0x30d4, 1, 0);
+                result = WriteSaveFile(gSaveFileMgr, &mSaveData1, 0x30d4, SAVE_FILE_NUMBER_RESUME, 0);
                 switch (result) {
                     case SAVE_FILE_RESULT_FAILED:
                     case SAVE_FILE_RESULT_UNREADABLE:

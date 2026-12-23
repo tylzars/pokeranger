@@ -309,7 +309,7 @@ MenuFileSelect::MenuFileSelect(const MenuParams &params, s32 isFirstMenu)
     }
     // Only the mode's first menu reads the save; the result picks the next state.
     if (isFirstMenu != 0) {
-        mSaveResult = ReadSaveFile(gSaveFileMgr, &mSaveData, 0x30d4, 2);
+        mSaveResult = ReadSaveFile(gSaveFileMgr, &mSaveData, 0x30d4, SAVE_FILE_NUMBER_END);
         switch (mSaveResult) {
             case SAVE_FILE_RESULT_OK:
             case SAVE_FILE_RESULT_PENDING:
@@ -728,7 +728,7 @@ s32 MenuFileSelect::UpdateMenu() {
             if (IsMessageWindowBusy(6) == FALSE) {
                 break;
             }
-            OpenMenuIcons(&mPromptButtons, 15, 128, 96, 30, 0);
+            OpenMenuIcons(&mPromptButtons, MENU_ICON_SET_YES_NO, 128, 96, 30, 0);
             mState = FILE_SELECT_STATE_RESUME_ANSWER;
             break;
         case FILE_SELECT_STATE_RESUME_ANSWER: {
@@ -791,7 +791,7 @@ s32 MenuFileSelect::UpdateMenu() {
             if (IsMessageWindowBusy(6) == FALSE) {
                 break;
             }
-            OpenMenuIcons(&mPromptButtons, 15, 128, 96, 30, 0);
+            OpenMenuIcons(&mPromptButtons, MENU_ICON_SET_YES_NO, 128, 96, 30, 0);
             mState = FILE_SELECT_STATE_DISCARD_ANSWER;
             break;
         case FILE_SELECT_STATE_DISCARD_ANSWER: {

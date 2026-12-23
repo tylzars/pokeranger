@@ -91,6 +91,12 @@ struct PokemonFieldParams {
     /* 0x1f */ u8 mAttackClearsHitKind;
 };
 
+// PokemonCaptureParams::mRecordAnimKind values; any other gives the stand animation
+#define POKEMON_RECORD_ANIM_WALK 1
+#define POKEMON_RECORD_ANIM_ATTACK1 2
+#define POKEMON_RECORD_ANIM_ABILITY 3
+#define POKEMON_RECORD_ANIM_HOVER 4
+#define POKEMON_RECORD_ANIM_FLY 5
 struct PokemonCaptureParams {
     /* 0x00 */ u16 mSightAction;
     /* 0x02 */ s16 mSightActionTime;

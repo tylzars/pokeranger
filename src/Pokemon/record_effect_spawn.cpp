@@ -1,6 +1,7 @@
 #include "Pokemon/record_effect_spawn.h"
 #include "Math/wrap_radians.h"
 #include "Map/map.h"
+#include "Pokemon/pokemon_data_table.h"
 
 static const EffectWeight gEffectWeights[8] = {
     {50, 15}, {52, 5}, {53, 5}, {74, 20}, {276, 20}, {75, 20}, {77, 15}, {0, 0},
@@ -16,10 +17,10 @@ void Pokemon::SpawnRecordEffect(EffectHandle *handle, s32 value, Vec3 *offset, V
 
     if (mKind == POKEMON_KIND_FOLLOWER) {
         switch (GetWazaKind()) {
-            case 17:
-            case 18:
-            case 23:
-            case 30:
+            case WAZA_KIND_TINT_AND_DIM:
+            case WAZA_KIND_LINE_WAVE:
+            case WAZA_KIND_WHITE_CIRCLE:
+            case WAZA_KIND_HEAL_FULL:
             case 48:
                 if (value == POKEMON_FACING_UP_LEFT) {
                     value = POKEMON_FACING_DOWN_LEFT;
@@ -124,10 +125,10 @@ void Pokemon::SpawnRecordEffect(EffectHandle *handle, s32 value, Vec3 *offset, V
     if (mKind == POKEMON_KIND_FOLLOWER) {
         u32 hitFlags = 0;
         switch (GetWazaKind()) {
-            case 17:
+            case WAZA_KIND_TINT_AND_DIM:
                 hitFlags = HIT_AREA_KIND_CONDITION8;
                 break;
-            case 18:
+            case WAZA_KIND_LINE_WAVE:
                 hitFlags = HIT_AREA_KIND_CONDITION4;
                 break;
             case 48:

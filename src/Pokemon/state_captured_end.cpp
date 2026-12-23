@@ -41,19 +41,19 @@ void Pokemon::EndCapturedState() {
 void Pokemon::SetRecordAnim() {
     int anim = POKEMON_ANIM_STAND;
     switch (mRecord->mCaptureParams->mRecordAnimKind) {
-        case 1:
+        case POKEMON_RECORD_ANIM_WALK:
             anim = POKEMON_ANIM_WALK;
             break;
-        case 2:
+        case POKEMON_RECORD_ANIM_ATTACK1:
             anim = POKEMON_ANIM_ATTACK1;
             break;
-        case 3:
+        case POKEMON_RECORD_ANIM_ABILITY:
             anim = POKEMON_ANIM_ABILITY;
             break;
-        case 4:
+        case POKEMON_RECORD_ANIM_HOVER:
             anim = POKEMON_ANIM_HOVER;
             break;
-        case 5:
+        case POKEMON_RECORD_ANIM_FLY:
             anim = POKEMON_ANIM_FLY;
             break;
     }

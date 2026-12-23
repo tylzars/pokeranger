@@ -3346,7 +3346,7 @@ FactoryBase *ModeCommu::UpdateTopMenuState(s32 touchX, s32 touchY) {
             if (mSaveRunning == 0) {
                 mSaveCopy = new CommonData;
                 BuildCommonData(gGameData, mSaveCopy);
-                saveResult = WriteSaveFile(gSaveFileMgr, mSaveCopy, sizeof(CommonData), 0, 0);
+                saveResult = WriteSaveFile(gSaveFileMgr, mSaveCopy, sizeof(CommonData), SAVE_FILE_NUMBER_COMMON, 0);
                 mStep = 14;
             }
             switch (saveResult) {
@@ -4176,7 +4176,7 @@ FactoryBase *ModeCommu::UpdateDeliverySaveState(s32 touchX, s32 touchY) {
                 } else {
                     mSaveCopy = new CommonData;
                     BuildCommonData(gGameData, mSaveCopy);
-                    saveResult = WriteSaveFile(gSaveFileMgr, mSaveCopy, sizeof(CommonData), 0, 0);
+                    saveResult = WriteSaveFile(gSaveFileMgr, mSaveCopy, sizeof(CommonData), SAVE_FILE_NUMBER_COMMON, 0);
                     mStep = 14;
                 }
             }
@@ -4357,7 +4357,7 @@ FactoryBase *ModeCommu::UpdateEggReportState(s32 touchX, s32 touchY) {
         case 0:
             RequestSeq(SOUND_SEQ_ID(GROUP_COMMU, SEQ_EGG), 20);
             G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 1, 30, 16, 16);
-            mEggs.SetAllStates(1);
+            mEggs.SetAllStates(COMMU_EGG_STATE_MOVE_IN);
             LoadMainBg1("mainmenu/menu_rnet5.dat", 128, 0);
             mMainScrollState = SCROLL_STATE_IN;
             reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1f00;
@@ -4405,13 +4405,13 @@ FactoryBase *ModeCommu::UpdateEggReportState(s32 touchX, s32 touchY) {
         case 4:
             if (IsBackPressed(touchX, touchY)) {
                 PressCursorObj(&mBackButton->mCursorObj, 0, 2, 1, 0, 0);
-                mEggs.SetAllStates(8);
+                mEggs.SetAllStates(COMMU_EGG_STATE_MOVE_OUT);
                 mMainScrollState = SCROLL_STATE_OUT;
                 mSubScrollState = SCROLL_STATE_OUT;
                 mStep = 11;
                 mFgmHandle.Play(SE_CLOSE_B);
             } else if (GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) {
-                mEggs.SetAllStates(8);
+                mEggs.SetAllStates(COMMU_EGG_STATE_MOVE_OUT);
                 mMainScrollState = SCROLL_STATE_OUT;
                 mSubScrollState = SCROLL_STATE_OUT;
                 mStep = 9;
@@ -4506,7 +4506,7 @@ FactoryBase *ModeCommu::UpdatePeerSearchState(s32 touchX, s32 touchY) {
                 mStep = 7;
                 mStateFgmHandle.Play(SE_CON_SEARCH);
                 mTimer = 0xe10;
-                mPeerStep = 1;
+                mPeerStep = COMMU_PEER_STEP_CONNECT_WAIT;
                 SetupWireless();
                 StartWirelessParent();
                 SetObjPosition(mAntennaIcon, 0, 0xe0);
@@ -4529,22 +4529,22 @@ FactoryBase *ModeCommu::UpdatePeerSearchState(s32 touchX, s32 touchY) {
                 }
             } else {
                 switch (mPeerStep) {
-                    case 1:
+                    case COMMU_PEER_STEP_CONNECT_WAIT:
                         if (CountPeers()) {
-                            mPeerStep = 2;
+                            mPeerStep = COMMU_PEER_STEP_CONNECTED;
                             StartReadyReceive();
                             PrintStatusText(GetKindText(gMessageTextMgr, 17, 0x00d50032));
                             PrintTitleAndBody(11, 0);
                             // A peer connected: give it a couple of minutes to say it is ready.
                             mFgmHandle.Play(SE_CON_FIND);
                             mTimer = 0x1c20;
-                            mPeerStep = 4;
+                            mPeerStep = COMMU_PEER_STEP_READY_WAIT;
                         } else {
                             mTimer -= 1;
                             if (mTimer == 0) {
                                 PrintGuideText(GetKindText(gMessageTextMgr, 17, 0x00d50028));
                                 PrintStatusText(GetKindText(gMessageTextMgr, 17, 0x00d50033));
-                                mPeerStep = 6;
+                                mPeerStep = COMMU_PEER_STEP_NONE_FOUND;
                                 mTimer = 60;
                                 mStateFgmHandle.Stop(0);
                                 if (mWirelessRunning != 0) {
@@ -4553,12 +4553,12 @@ FactoryBase *ModeCommu::UpdatePeerSearchState(s32 touchX, s32 touchY) {
                             }
                         }
                         break;
-                    case 4:
+                    case COMMU_PEER_STEP_READY_WAIT:
                         mTimer -= 1;
                         if (mTimer == 0 || HasConnectedPeer() == FALSE) {
                             PrintGuideText(GetKindText(gMessageTextMgr, 17, 0x00d50028));
                             PrintStatusText(GetKindText(gMessageTextMgr, 17, 0x00d50034));
-                            mPeerStep = 7;
+                            mPeerStep = COMMU_PEER_STEP_READY_FAILED;
                             mTimer = 60;
                             mStateFgmHandle.Stop(0);
                             if (mWirelessRunning != 0) {
@@ -4568,10 +4568,10 @@ FactoryBase *ModeCommu::UpdatePeerSearchState(s32 touchX, s32 touchY) {
                             mFgmHandle.Play(SE_HEAL03);
                             PrintStatusText(GetKindText(gMessageTextMgr, 17, 0x00d5004b));
                             mTimer = 30;
-                            mPeerStep = 5;
+                            mPeerStep = COMMU_PEER_STEP_READY_PRESS_WAIT;
                         }
                         break;
-                    case 5:
+                    case COMMU_PEER_STEP_READY_PRESS_WAIT:
                         if (HasReadyPeer()) {
                             if (mTimer != 0) {
                                 mTimer -= 1;
@@ -4594,7 +4594,7 @@ FactoryBase *ModeCommu::UpdatePeerSearchState(s32 touchX, s32 touchY) {
                         } else {
                             PrintGuideText(GetKindText(gMessageTextMgr, 17, 0x00d50028));
                             PrintStatusText(GetKindText(gMessageTextMgr, 17, 0x00d50034));
-                            mPeerStep = 7;
+                            mPeerStep = COMMU_PEER_STEP_READY_FAILED;
                             mTimer = 60;
                             mStateFgmHandle.Stop(0);
                             if (mWirelessRunning != 0) {
@@ -4603,8 +4603,8 @@ FactoryBase *ModeCommu::UpdatePeerSearchState(s32 touchX, s32 touchY) {
                         }
                         break;
                     // Failed: the message stays a moment before a press leaves.
-                    case 6:
-                    case 7:
+                    case COMMU_PEER_STEP_NONE_FOUND:
+                    case COMMU_PEER_STEP_READY_FAILED:
                         if (mTimer != 0) {
                             mTimer -= 1;
                         } else if (GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) {
@@ -4939,7 +4939,7 @@ FactoryBase *ModeCommu::UpdatePeerConfirmState(s32 touchX, s32 touchY) {
                 SetPeerConfirmOutsidePlanes(0x1f, TRUE);
                 reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffff1fff) | 0x2000;
                 G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 0x1f, -8);
-                OpenMenuIcons(&mPromptButtons, 0x1b, 0x80, 0x7d, 30, 0);
+                OpenMenuIcons(&mPromptButtons, MENU_ICON_SET_RNET_YES_NO, 0x80, 0x7d, 30, 0);
                 if (mPromptButtons.mIcons[0] != 0) {
                     SetMenuIconTarget(mPromptButtons.mIcons[0], 90, 0x7d);
                 }
@@ -5083,7 +5083,7 @@ FactoryBase *ModeCommu::UpdatePeerSendState(s32 touchX, s32 touchY) {
     switch (mStep) {
         case 0:
             // Set up both screens and dim everything outside the text window.
-            mEggs.SetAllStates(1);
+            mEggs.SetAllStates(COMMU_EGG_STATE_MOVE_IN);
             LoadMainBg1("mainmenu/menu_rnet5.dat", 0x80, 0);
             mMainScrollState = SCROLL_STATE_IN;
             PrintGuideText(GetKindText(gMessageTextMgr, 0x11, 0xd50042));
@@ -5140,7 +5140,7 @@ FactoryBase *ModeCommu::UpdatePeerSendState(s32 touchX, s32 touchY) {
                     mStateFgmHandle.Stop(0);
                     mStep = 18;
                     mMainScrollState = SCROLL_STATE_OUT;
-                    mEggs.SetAllStates(8);
+                    mEggs.SetAllStates(COMMU_EGG_STATE_MOVE_OUT);
                 }
             }
             break;
@@ -5148,7 +5148,7 @@ FactoryBase *ModeCommu::UpdatePeerSendState(s32 touchX, s32 touchY) {
         case 12:
             mSaveCopy = new CommonData;
             BuildCommonData(gGameData, mSaveCopy);
-            i = WriteSaveFile(gSaveFileMgr, mSaveCopy, sizeof(CommonData), 0, 1);
+            i = WriteSaveFile(gSaveFileMgr, mSaveCopy, sizeof(CommonData), SAVE_FILE_NUMBER_COMMON, 1);
             switch (i) {
                 case SAVE_FILE_RESULT_FAILED:
                 case SAVE_FILE_RESULT_UNREADABLE:
@@ -5186,7 +5186,7 @@ FactoryBase *ModeCommu::UpdatePeerSendState(s32 touchX, s32 touchY) {
                 if (mWirelessRunning != 0) {
                     RequestWirelessEnd();
                 }
-                i = WriteSaveFileTail(gSaveFileMgr, mSaveCopy, 0);
+                i = WriteSaveFileTail(gSaveFileMgr, mSaveCopy, SAVE_FILE_NUMBER_COMMON);
                 switch (i) {
                     case SAVE_FILE_RESULT_FAILED:
                     case SAVE_FILE_RESULT_UNREADABLE:
@@ -5211,7 +5211,8 @@ FactoryBase *ModeCommu::UpdatePeerSendState(s32 touchX, s32 touchY) {
                         RequestWirelessEnd();
                     }
                     savedData = (GameData *) ::operator new(0x56e0);
-                    if (ReadSaveFile(gSaveFileMgr, savedData, sizeof(CommonData), 0) == SAVE_FILE_RESULT_OK) {
+                    if (ReadSaveFile(gSaveFileMgr, savedData, sizeof(CommonData), SAVE_FILE_NUMBER_COMMON) ==
+                        SAVE_FILE_RESULT_OK) {
                         SetCommonData(gGameData, savedData);
                     }
                     ::operator delete(savedData);
@@ -5508,7 +5509,7 @@ FactoryBase *ModeCommu::UpdatePasswordSaveState(s32 touchX, s32 touchY) {
             if (mSaveRunning == 0) {
                 mSaveCopy = new CommonData;
                 BuildCommonData(gGameData, mSaveCopy);
-                saveResult = WriteSaveFile(gSaveFileMgr, mSaveCopy, sizeof(CommonData), 0, 0);
+                saveResult = WriteSaveFile(gSaveFileMgr, mSaveCopy, sizeof(CommonData), SAVE_FILE_NUMBER_COMMON, 0);
                 mStep = 14;
             }
             switch (saveResult) {
@@ -5608,7 +5609,7 @@ void ModeCommu::ShowTextWindow(BOOL showButtons, s32 left, s32 top, s32 right, s
     G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 31, -8);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1f00;
     if (showButtons != 0) {
-        OpenMenuIcons(&mPromptButtons, 26, 128, 104, 30, 0);
+        OpenMenuIcons(&mPromptButtons, MENU_ICON_SET_YES_NO_LOW, 128, 104, 30, 0);
         mAnswer = PROMPT_ANSWER_NONE;
     }
 }

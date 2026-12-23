@@ -1008,7 +1008,7 @@ void InitEffectMotion(EffectControl *effect) {
 }
 
 void SetEffectAnimByHeading(EffectControl *effect, s32 heading) {
-    if (effect->mVariant == 1) {
+    if (effect->mVariant == EFFECT_VARIANT_TWO_ANIMS) {
         s32 quadrant = GetHeadingQuadrant(heading);
         if (quadrant == 2 || quadrant == 3) {
             effect->mAnimId = 1;
@@ -1019,7 +1019,7 @@ void SetEffectAnimByHeading(EffectControl *effect, s32 heading) {
         SetAnim(&effect->mAnim, effect->mData, effect->mAnimId);
         return;
     }
-    if (effect->mVariant == 2) {
+    if (effect->mVariant == EFFECT_VARIANT_FOUR_ANIMS) {
         effect->mAnimId = GetHeadingQuadrant(heading);
         SetAnim(&effect->mAnim, effect->mData, effect->mAnimId);
     }
@@ -1028,7 +1028,7 @@ void SetEffectAnimByHeading(EffectControl *effect, s32 heading) {
 // Picks the animation of a directional effect to suit the way its owner is facing.
 void SetEffectAnimByOwnerAnim(EffectControl *effect, s32 ownerAnimIndex, s32 directionMode) {
     s32 animId = 0;
-    if (effect->mVariant == 1) {
+    if (effect->mVariant == EFFECT_VARIANT_TWO_ANIMS) {
         switch (directionMode) {
             case FACING_MODE_NONE:
             case FACING_MODE_EIGHT_WAY:
@@ -1045,7 +1045,7 @@ void SetEffectAnimByOwnerAnim(EffectControl *effect, s32 ownerAnimIndex, s32 dir
         }
         effect->mAnimId = (u8) animId;
         SetAnim(&effect->mAnim, effect->mData, effect->mAnimId);
-    } else if (effect->mVariant == 2) {
+    } else if (effect->mVariant == EFFECT_VARIANT_FOUR_ANIMS) {
         switch (directionMode) {
             case FACING_MODE_NONE:
                 break;

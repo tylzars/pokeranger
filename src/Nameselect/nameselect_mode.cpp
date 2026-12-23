@@ -1076,7 +1076,7 @@ s32 MenuNameselectConfirm::UpdateMenu() {
             break;
         case NAMESELECT_CONFIRM_STATE_MESSAGE:
             if (IsMessageWindowBusy(6) == FALSE) {
-                OpenMenuIcons(&mPromptButtons, 28, 128, 96, 30, 0);
+                OpenMenuIcons(&mPromptButtons, MENU_ICON_SET_YES_NO_HIGH, 128, 96, 30, 0);
                 mState = NAMESELECT_CONFIRM_STATE_CHOOSE;
             }
             break;

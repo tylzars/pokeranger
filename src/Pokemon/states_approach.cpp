@@ -16,7 +16,7 @@ void Pokemon::UpdateApproachState(Vec3 *velocity) {
     switch (mStep) {
         case 0:
             // One kind of move acts from where the Pokemon stands.
-            if (GetWazaKind() == 14) {
+            if (GetWazaKind() == WAZA_KIND_JUMP_TWO) {
                 mStep = 10;
             } else {
                 PickApproachPoint();
@@ -58,7 +58,7 @@ void Pokemon::UpdateApproachState(Vec3 *velocity) {
                     case WAZA_KIND_HEAL:
                         SetState(POKEMON_STATE_HEAL);
                         break;
-                    case 14:
+                    case WAZA_KIND_JUMP_TWO:
                         SetState(POKEMON_STATE_POLYGON_EFFECT);
                         break;
                     default:
@@ -95,7 +95,7 @@ void Pokemon::PickApproachPoint() {
             break;
         // Left of it.
         case YAKUMONO_REACTION_VALUE_LEFT: {
-            minXCorner = mApproachTarget.GetCharacter()->GetCellRectCorner(1);
+            minXCorner = mApproachTarget.GetCharacter()->GetCellRectCorner(CELL_CORNER_UPPER_LEFT);
             point.x = point.x + (minXCorner.x - 0x3000);
             mTarget.x = point.x;
             mTarget.y = point.y;
@@ -104,7 +104,7 @@ void Pokemon::PickApproachPoint() {
         }
         // Right of it.
         case YAKUMONO_REACTION_VALUE_RIGHT: {
-            maxXCorner = mApproachTarget.GetCharacter()->GetCellRectCorner(2);
+            maxXCorner = mApproachTarget.GetCharacter()->GetCellRectCorner(CELL_CORNER_UPPER_RIGHT);
             point.x = point.x + (maxXCorner.x + 0x4000);
             mTarget.x = point.x;
             mTarget.y = point.y;
@@ -113,7 +113,7 @@ void Pokemon::PickApproachPoint() {
         }
         // Above it on screen.
         case YAKUMONO_REACTION_VALUE_ABOVE: {
-            minZCorner = mApproachTarget.GetCharacter()->GetCellRectCorner(1);
+            minZCorner = mApproachTarget.GetCharacter()->GetCellRectCorner(CELL_CORNER_UPPER_LEFT);
             point.z = point.z + (minZCorner.z - 0x3000);
             mTarget.x = point.x;
             mTarget.y = point.y;
@@ -122,7 +122,7 @@ void Pokemon::PickApproachPoint() {
         }
         // Below it.
         case YAKUMONO_REACTION_VALUE_BELOW: {
-            maxZCorner = mApproachTarget.GetCharacter()->GetCellRectCorner(0);
+            maxZCorner = mApproachTarget.GetCharacter()->GetCellRectCorner(CELL_CORNER_LOWER_LEFT);
             point.z = point.z + (maxZCorner.z + 0x4000);
             mTarget.x = point.x;
             mTarget.y = point.y;
@@ -131,7 +131,7 @@ void Pokemon::PickApproachPoint() {
         }
         // The four corners.
         case YAKUMONO_REACTION_VALUE_UPPER_LEFT: {
-            minXMinZCorner = mApproachTarget.GetCharacter()->GetCellRectCorner(1);
+            minXMinZCorner = mApproachTarget.GetCharacter()->GetCellRectCorner(CELL_CORNER_UPPER_LEFT);
             point.x = point.x + (minXMinZCorner.x - 0x3000);
             point.z = point.z + (minXMinZCorner.z - 0x3000);
             mTarget.x = point.x;
@@ -140,7 +140,7 @@ void Pokemon::PickApproachPoint() {
             break;
         }
         case YAKUMONO_REACTION_VALUE_UPPER_RIGHT: {
-            maxXMinZCorner = mApproachTarget.GetCharacter()->GetCellRectCorner(2);
+            maxXMinZCorner = mApproachTarget.GetCharacter()->GetCellRectCorner(CELL_CORNER_UPPER_RIGHT);
             point.x = point.x + (maxXMinZCorner.x + 0x4000);
             point.z = point.z + (maxXMinZCorner.z - 0x3000);
             mTarget.x = point.x;
@@ -149,7 +149,7 @@ void Pokemon::PickApproachPoint() {
             break;
         }
         case YAKUMONO_REACTION_VALUE_LOWER_LEFT: {
-            minXMaxZCorner = mApproachTarget.GetCharacter()->GetCellRectCorner(0);
+            minXMaxZCorner = mApproachTarget.GetCharacter()->GetCellRectCorner(CELL_CORNER_LOWER_LEFT);
             point.x = point.x + (minXMaxZCorner.x - 0x3000);
             point.z = point.z + (minXMaxZCorner.z + 0x4000);
             mTarget.x = point.x;
@@ -158,7 +158,7 @@ void Pokemon::PickApproachPoint() {
             break;
         }
         case YAKUMONO_REACTION_VALUE_LOWER_RIGHT: {
-            maxXMaxZCorner = mApproachTarget.GetCharacter()->GetCellRectCorner(3);
+            maxXMaxZCorner = mApproachTarget.GetCharacter()->GetCellRectCorner(CELL_CORNER_LOWER_RIGHT);
             point.x = point.x + (maxXMaxZCorner.x + 0x4000);
             point.z = point.z + (maxXMaxZCorner.z + 0x4000);
             mTarget.x = point.x;
@@ -169,10 +169,10 @@ void Pokemon::PickApproachPoint() {
         // Left or right, whichever is nearer.
         case YAKUMONO_REACTION_VALUE_NEARER_SIDE: {
             otherPoint = point;
-            sideMinXCorner = mApproachTarget.GetCharacter()->GetCellRectCorner(1);
+            sideMinXCorner = mApproachTarget.GetCharacter()->GetCellRectCorner(CELL_CORNER_UPPER_LEFT);
             point.x = point.x + (sideMinXCorner.x - 0x3000);
             s32 distance = GetPointDistance(&point);
-            sideMaxXCorner = mApproachTarget.GetCharacter()->GetCellRectCorner(2);
+            sideMaxXCorner = mApproachTarget.GetCharacter()->GetCellRectCorner(CELL_CORNER_UPPER_RIGHT);
             otherPoint.x = otherPoint.x + (sideMaxXCorner.x + 0x4000);
             if (distance <= GetPointDistance(&otherPoint)) {
                 mTarget.x = point.x;
@@ -218,7 +218,7 @@ BOOL Pokemon::FindSidePointNearPlayer(Vec3 *point, s32 flags) {
     s32 cornerIndex;
     s32 edgeX;
     s32 unusedCornerOffset;
-    s32 maxZCornerIndex = 0;
+    s32 maxZCornerIndex = CELL_CORNER_LOWER_LEFT;
     s32 unusedPointOffset;
     s32 notBlocked = 0;
     s32 j;
@@ -245,14 +245,14 @@ BOOL Pokemon::FindSidePointNearPlayer(Vec3 *point, s32 flags) {
             facingOffset = GetFacingPointOffset((i + 2) & 3);
             edgeX = facingOffset.x + candidates[i].x;
             switch (i) {
-                case 0:
-                case 1:
+                case CELL_CORNER_LOWER_LEFT:
+                case CELL_CORNER_UPPER_LEFT:
                     if (edgeX > -0x1000) {
                         candidates[i].x = candidates[i].x - (edgeX + 0x1000);
                     }
                     break;
-                case 2:
-                case 3:
+                case CELL_CORNER_UPPER_RIGHT:
+                case CELL_CORNER_LOWER_RIGHT:
                     if (edgeX < 0x1000) {
                         candidates[i].x = candidates[i].x + (0x1000 - edgeX);
                     }
@@ -260,19 +260,19 @@ BOOL Pokemon::FindSidePointNearPlayer(Vec3 *point, s32 flags) {
             }
             AddToVec(&candidates[i], *point);
             switch (cornerIndex) {
-                case 0:
+                case CELL_CORNER_LOWER_LEFT:
                     candidates[i].x = candidates[i].x & 0xfffff000;
                     candidates[i].z = (candidates[i].z + 0x1000) & 0xfffff000;
                     break;
-                case 1:
+                case CELL_CORNER_UPPER_LEFT:
                     candidates[i].x = candidates[i].x & 0xfffff000;
                     candidates[i].z = candidates[i].z & 0xfffff000;
                     break;
-                case 2:
+                case CELL_CORNER_UPPER_RIGHT:
                     candidates[i].x = (candidates[i].x + 0x1000) & 0xfffff000;
                     candidates[i].z = candidates[i].z & 0xfffff000;
                     break;
-                case 3:
+                case CELL_CORNER_LOWER_RIGHT:
                     candidates[i].x = (candidates[i].x + 0x1000) & 0xfffff000;
                     candidates[i].z = (candidates[i].z + 0x1000) & 0xfffff000;
                     break;
@@ -287,17 +287,17 @@ BOOL Pokemon::FindSidePointNearPlayer(Vec3 *point, s32 flags) {
                     candidates[i].z = (candidates[i].z + 0x1000) & 0xfffff000;
                     break;
                 case 1:
-                    minXCorner = mApproachTarget.GetCharacter()->GetCellRectCorner(1);
+                    minXCorner = mApproachTarget.GetCharacter()->GetCellRectCorner(CELL_CORNER_UPPER_LEFT);
                     candidates[i].x = candidates[i].x + minXCorner.x;
                     candidates[i].x = candidates[i].x & 0xfffff000;
                     break;
                 case 2:
-                    minZCorner = mApproachTarget.GetCharacter()->GetCellRectCorner(2);
+                    minZCorner = mApproachTarget.GetCharacter()->GetCellRectCorner(CELL_CORNER_UPPER_RIGHT);
                     candidates[i].z = candidates[i].z + minZCorner.z;
                     candidates[i].z = candidates[i].z & 0xfffff000;
                     break;
                 case 3:
-                    maxXCorner = mApproachTarget.GetCharacter()->GetCellRectCorner(3);
+                    maxXCorner = mApproachTarget.GetCharacter()->GetCellRectCorner(CELL_CORNER_LOWER_RIGHT);
                     candidates[i].x = candidates[i].x + maxXCorner.x;
                     candidates[i].x = (candidates[i].x + 0x1000) & 0xfffff000;
                     break;

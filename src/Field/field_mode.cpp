@@ -254,24 +254,6 @@
 #define FIELD_TELOP_WAIT 40
 // FieldPlayer.mTelopStep: from here the fade back starts
 #define FIELD_TELOP_END 70
-// Telop numbers passed to StartScreenTelop
-#define TELOP_ID_NONE 0
-#define TELOP_ID_COUNTDOWN 1
-#define TELOP_ID_TIME_UP 5
-#define TELOP_ID_MISSION_CLEAR 6
-#define TELOP_ID_CLASSUP 7
-// Field action numbers: one member jumps to the object
-#define FIELD_ACTION_JUMP_ONE 13
-// Field action numbers: member and player jump
-#define FIELD_ACTION_JUMP_TWO 14
-// Field action numbers: line scroll wave
-#define FIELD_ACTION_LINE_WAVE 18
-// Field action numbers: white circle from the member
-#define FIELD_ACTION_WHITE_CIRCLE 23
-// Field action numbers: take the player to another map
-#define FIELD_ACTION_CARRY 29
-// Field action numbers: refill the HP
-#define FIELD_ACTION_HEAL 30
 // Frames of a compe, by the map
 #define FIELD_COMPE_FRAME_COUNT 0x4650
 #define FIELD_COMPE_SHORT_FRAME_COUNT 0x2a30
@@ -585,7 +567,7 @@ void ModeField::FinishMission() {
     ResetPlayerValues(playerIndex);
     record = &gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[playerIndex]];
     if (missionId > 0x1000) {
-        record->mMissionRecords[missionId - 0x1000].mStatus = 5;
+        record->mMissionRecords[missionId - 0x1000].mStatus = MISSION_STATUS_COMPLETED;
         if (missionId > 0x1000) {
             record->mMissionRecords[missionId - 0x1000].mIsCompleted = 1;
             SetProgressVariable(record);
@@ -627,7 +609,7 @@ void ModeField::FinishDeliveryMission() {
     if (missionId >= DELIVERY_MISSION_FIRST_ID && missionId <= DELIVERY_MISSION_LAST_ID) {
         record = GetPlayerRecordAt(gGameData->mPlayerRecordIndices[playerIndex]);
         if (missionId > 0x1000) {
-            record->mMissionRecords[missionId - 0x1000].mStatus = 5;
+            record->mMissionRecords[missionId - 0x1000].mStatus = MISSION_STATUS_COMPLETED;
             if (missionId > 0x1000) {
                 record->mMissionRecords[missionId - 0x1000].mIsCompleted = 1;
                 SetProgressVariable(record);
@@ -1064,7 +1046,8 @@ FactoryBase *ModeField::UpdateMode() {
             mSaveBuffer = new CommonData;
             BuildCommonData(gGameData, mSaveBuffer);
             DC_FlushRange(mSaveBuffer, sizeof(CommonData));
-            if (WriteSaveFile(gSaveFileMgr, mSaveBuffer, sizeof(CommonData), 0, 0) == SAVE_FILE_RESULT_OK) {
+            if (WriteSaveFile(gSaveFileMgr, mSaveBuffer, sizeof(CommonData), SAVE_FILE_NUMBER_COMMON, 0) ==
+                SAVE_FILE_RESULT_OK) {
                 mSaveStep = MODE_FIELD_SAVE_STEP_WAIT_WRITE;
             } else {
                 delete mSaveBuffer;
@@ -1084,7 +1067,8 @@ FactoryBase *ModeField::UpdateMode() {
             }
         } else if (saveStep == MODE_FIELD_SAVE_STEP_READ_BACK) {
             mSaveData = new SaveData;
-            if (ReadSaveFile(gSaveFileMgr, mSaveData, sizeof(SaveData), 1) == SAVE_FILE_RESULT_OK) {
+            if (ReadSaveFile(gSaveFileMgr, mSaveData, sizeof(SaveData), SAVE_FILE_NUMBER_RESUME) ==
+                SAVE_FILE_RESULT_OK) {
                 ApplySaveData(gGameData, mSaveData);
                 mSaveStep = MODE_FIELD_SAVE_STEP_CLOSE;
             } else {
@@ -1323,25 +1307,25 @@ static inline BOOL IsTouchablePokemon(Character *character) {
 }
 
 static inline BOOL IsSoloWazaKind(s32 wazaKind) {
-    if (wazaKind == 23) {
+    if (wazaKind == WAZA_KIND_WHITE_CIRCLE) {
         return TRUE;
     }
     if (wazaKind == 24) {
         return FALSE;
     }
-    if (wazaKind == 29) {
+    if (wazaKind == WAZA_KIND_CARRY) {
         return TRUE;
     }
-    if (wazaKind == 30) {
+    if (wazaKind == WAZA_KIND_HEAL_FULL) {
         return TRUE;
     }
     if (wazaKind == 48) {
         return TRUE;
     }
-    if (wazaKind == 49) {
+    if (wazaKind == WAZA_KIND_SPEED_UP_SCROLL) {
         return TRUE;
     }
-    if (wazaKind == 7) {
+    if (wazaKind == WAZA_KIND_HEAL) {
         return TRUE;
     }
     if (wazaKind > 16 && wazaKind < 21) {
@@ -1351,7 +1335,7 @@ static inline BOOL IsSoloWazaKind(s32 wazaKind) {
 }
 
 static inline BOOL IsYakumonoWazaKind(s32 wazaKind) {
-    if (wazaKind == 7) {
+    if (wazaKind == WAZA_KIND_HEAL) {
         return FALSE;
     }
     if (wazaKind > 1 && wazaKind < 15) {
@@ -2447,7 +2431,7 @@ s32 ModeField::PlacePartyOnMap(s32 playerIndex, MapRecord *arrivalRecord, Map *m
                     }
                 }
             }
-        } else if (arrivalRecord->mDirection == 100 || arrivalKind == 1) {
+        } else if (arrivalRecord->mDirection == ARRIVAL_DIRECTION_FALL_IN || arrivalKind == ARRIVAL_KIND_FALL) {
             RecallFollowers(&gGameData->mParties[playerIndex], FALSE);
             followersRecalled = 1;
             for (memberIndex = 0; memberIndex < memberCount; memberIndex++) {
@@ -2466,7 +2450,7 @@ s32 ModeField::PlacePartyOnMap(s32 playerIndex, MapRecord *arrivalRecord, Map *m
                     }
                 }
             }
-        } else if (arrivalRecord->mDirection == 101) {
+        } else if (arrivalRecord->mDirection == ARRIVAL_DIRECTION_JUMP_DOWN_IN) {
             RecallFollowers(&gGameData->mParties[playerIndex], FALSE);
             followersRecalled = 1;
             for (memberIndex = 0; memberIndex < memberCount; memberIndex++) {
@@ -2483,7 +2467,7 @@ s32 ModeField::PlacePartyOnMap(s32 playerIndex, MapRecord *arrivalRecord, Map *m
                     }
                 }
             }
-        } else if (arrivalRecord->mDirection == 102) {
+        } else if (arrivalRecord->mDirection == ARRIVAL_DIRECTION_SLIDE_IN) {
             RecallFollowers(&gGameData->mParties[playerIndex], FALSE);
             followersRecalled = 1;
             for (memberIndex = 0; memberIndex < memberCount; memberIndex++) {
@@ -2496,7 +2480,7 @@ s32 ModeField::PlacePartyOnMap(s32 playerIndex, MapRecord *arrivalRecord, Map *m
                     }
                 }
             }
-        } else if (arrivalRecord->mDirection == 103) {
+        } else if (arrivalRecord->mDirection == ARRIVAL_DIRECTION_FADE_IN) {
             RecallFollowers(&gGameData->mParties[playerIndex], FALSE);
             followersRecalled = 1;
             for (memberIndex = 0; memberIndex < memberCount; memberIndex++) {
@@ -2509,7 +2493,7 @@ s32 ModeField::PlacePartyOnMap(s32 playerIndex, MapRecord *arrivalRecord, Map *m
                     }
                 }
             }
-        } else if (arrivalRecord->mDirection == 104) {
+        } else if (arrivalRecord->mDirection == ARRIVAL_DIRECTION_SPIN_IN) {
             for (memberIndex = 0; memberIndex < memberCount; memberIndex++) {
                 memberCharacter = GetMemberCharacter(&gGameData->mParties[playerIndex], memberIndex);
                 if (memberCharacter != NULL) {
@@ -3291,7 +3275,7 @@ BOOL ModeField::SetupCaptureMenuButtons(s32 playerIndex) {
     if (playerIndex == gGameData->mLocalPlayerIndex) {
         x = mMenuMgr->mMenu;
         if (x != NULL) {
-            x->OpenMenuIconSet(16);
+            x->OpenMenuIconSet(MENU_ICON_SET_PEN);
         }
     }
     return TRUE;
@@ -5747,26 +5731,26 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 if (fieldPlayer->IsAutoMode() != FALSE) {
                     break;
                 }
-                if (wazaKind == FIELD_ACTION_CARRY) {
+                if (wazaKind == WAZA_KIND_CARRY) {
                     window = ShowMessageWithArgs(3, 0x12e0053, GetCharacterNameNo(&fieldPlayer->mSoloMember), 0, 0, 0);
                     window->mKeyWaitFgmNumber = 0;
                     window->mEndFgmNumber = 0;
                     break;
                 }
-                if (wazaKind == FIELD_ACTION_WHITE_CIRCLE) {
+                if (wazaKind == WAZA_KIND_WHITE_CIRCLE) {
                     window = ShowMessageWithArgs(3, 0x12e0051, GetCharacterNameNo(&fieldPlayer->mSoloMember), 0, 0, 0);
                     window->mKeyWaitFgmNumber = 0;
                     window->mEndFgmNumber = 0;
                     break;
                 }
-                if (wazaKind == FIELD_ACTION_HEAL) {
+                if (wazaKind == WAZA_KIND_HEAL_FULL) {
                     window = ShowMessageWithArgs(3, 0x12e0047, GetCharacterNameNo(&fieldPlayer->mSoloMember), 0, 0, 0);
                     window->mKeyWaitFgmNumber = 0;
                     window->mEndFgmNumber = 0;
                     fieldPlayer->mModeField->SetHpGaugeShowRequested(TRUE);
                     break;
                 }
-                if (wazaKind == 7) {
+                if (wazaKind == WAZA_KIND_HEAL) {
                     window = ShowMessageWithArgs(3, 0x12e0047, GetCharacterNameNo(&fieldPlayer->mSoloMember), 0, 0, 0);
                     window->mKeyWaitFgmNumber = 0;
                     window->mEndFgmNumber = 0;
@@ -5805,7 +5789,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 }
                 if (canUse == 0 || IsSoloMemberReady(&fieldPlayer->mSoloMember) == FALSE) {
                     CloseMessageWindow(3);
-                    CloseMgrMenuIconSet(GetMenuMgr(), 15);
+                    CloseMgrMenuIconSet(GetMenuMgr(), MENU_ICON_SET_YES_NO);
                     fieldPlayer->mStep = FIELD_PLAYER_STEP_NO;
                     break;
                 }
@@ -5870,11 +5854,11 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                     break;
                 }
                 wazaKind = GetCharacterWazaKind(&fieldPlayer->mSoloMember);
-                if (wazaKind == FIELD_ACTION_CARRY) {
+                if (wazaKind == WAZA_KIND_CARRY) {
                     fieldPlayer->mState = FIELD_PLAYER_STATE_SOLO_CARRY;
                     break;
                 }
-                if (wazaKind == 7) {
+                if (wazaKind == WAZA_KIND_HEAL) {
                     CopyToVec(position, GetCameraLookAtInMap(fieldPlayer->mCamera, fieldPlayer->mMap));
                 } else {
                     position = *GetCharacterHandlePosition(&fieldPlayer->mSoloMember);
@@ -5892,7 +5876,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 }
                 StartCharacterApproach(&fieldPlayer->mSoloMember, fieldPlayer->mSoloActionObject, 0);
                 SetMapDim(fieldPlayer->mMap, TRUE, 0);
-                if (wazaKind == FIELD_ACTION_HEAL) {
+                if (wazaKind == WAZA_KIND_HEAL_FULL) {
                     soloMember = fieldPlayer->mSoloMember.GetCharacter();
                     fieldPlayer->SetOtherCharactersHidden(TRUE, NULL, soloMember, 0, FALSE);
                 } else {
@@ -5933,7 +5917,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 if (HasCharacterFinishedApproach(&fieldPlayer->mSoloMember) == FALSE) {
                     break;
                 }
-                if (GetCharacterWazaKind(&fieldPlayer->mSoloMember) == 7) {
+                if (GetCharacterWazaKind(&fieldPlayer->mSoloMember) == WAZA_KIND_HEAL) {
                     Vec3 position = *GetCharacterHandlePosition(&fieldPlayer->mSoloMember);
                     position.z = position.z - position.y;
                     position.y = 0;
@@ -6287,7 +6271,8 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 if (fieldPlayer->mStep == 970) {
                     statOrMissionId = GetStat(gPlayStats, 0x11000013);
                     fieldPlayer->mLoadedSave = (GameData *) ::operator new(0x56e0);
-                    readResult = ReadSaveFile(gSaveFileMgr, fieldPlayer->mLoadedSave, sizeof(CommonData), 0);
+                    readResult = ReadSaveFile(gSaveFileMgr, fieldPlayer->mLoadedSave, sizeof(CommonData),
+                                              SAVE_FILE_NUMBER_COMMON);
                     if (readResult == SAVE_FILE_RESULT_OK) {
                         DC_FlushRange(fieldPlayer->mLoadedSave, sizeof(CommonData));
                         fieldPlayer->mLoadedSave->mDeliveryFlags = gGameData->mDeliveryFlags;
@@ -6305,7 +6290,8 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                         break;
                     }
                     if (fieldPlayer->mLoadedSave != NULL) {
-                        readResult = ReadSaveFile(gSaveFileMgr, &fieldPlayer->mLoadedSave->mSaveData, 0x30d4, 1);
+                        readResult = ReadSaveFile(gSaveFileMgr, &fieldPlayer->mLoadedSave->mSaveData, 0x30d4,
+                                                  SAVE_FILE_NUMBER_RESUME);
                         if (readResult == SAVE_FILE_RESULT_OK) {
                             DC_FlushRange(&fieldPlayer->mLoadedSave->mSaveData, 0x30d4);
                             ApplySaveData(gGameData, &fieldPlayer->mLoadedSave->mSaveData);
@@ -7053,14 +7039,14 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 if (fieldPlayer->mNextMissionId > 0x1000) {
                     fieldPlayer->mSaveDataView->ResetForNextMission(fieldPlayer->mNextMissionId);
                 }
-                fileNumber = 1;
+                fileNumber = SAVE_FILE_NUMBER_RESUME;
             } else if (fieldPlayer->mSaveKind == FIELD_SAVE_END) {
                 fieldPlayer->mSaveData->mUnk_0003 = 1;
-                fileNumber = 2;
+                fileNumber = SAVE_FILE_NUMBER_END;
             }
             DC_FlushRange(fieldPlayer->mSaveCommonData, sizeof(CommonData));
-            if (WriteSaveFile(gSaveFileMgr, fieldPlayer->mSaveCommonData, sizeof(CommonData), 0, 0) !=
-                SAVE_FILE_RESULT_OK) {
+            if (WriteSaveFile(gSaveFileMgr, fieldPlayer->mSaveCommonData, sizeof(CommonData), SAVE_FILE_NUMBER_COMMON,
+                              0) != SAVE_FILE_RESULT_OK) {
                 fieldPlayer->mStep = 0;
                 fieldPlayer->mState = FIELD_PLAYER_STATE_SAVE_ERROR;
                 break;
@@ -7282,12 +7268,14 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 fieldPlayer->mModeField->FadeInMainScreen(0);
                 fieldPlayer->mStep = 2;
                 unlockedDelivery = 0;
-                if (GetFieldPlayerRecord(gGameData, fieldPlayer->mPlayerIndex)->mMissionRecords[58].mStatus == 5 &&
+                if (GetFieldPlayerRecord(gGameData, fieldPlayer->mPlayerIndex)->mMissionRecords[58].mStatus ==
+                        MISSION_STATUS_COMPLETED &&
                     HasDeliveryUnlockBit(gGameData, 0x103b) == FALSE) {
                     UnlockDeliveryMission(gGameData, 0x103b);
                     unlockedDelivery = 1;
                 }
-                if (GetFieldPlayerRecord(gGameData, fieldPlayer->mPlayerIndex)->mMissionRecords[59].mStatus == 5 &&
+                if (GetFieldPlayerRecord(gGameData, fieldPlayer->mPlayerIndex)->mMissionRecords[59].mStatus ==
+                        MISSION_STATUS_COMPLETED &&
                     HasDeliveryUnlockBit(gGameData, 0x103c) == FALSE) {
                     UnlockDeliveryMission(gGameData, 0x103c);
                     unlockedDelivery = 1;
@@ -7313,7 +7301,8 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 SetVariable(gMissionState, 0x1000d7, 0);
                 ResetPendingCount(gGameData);
                 BuildCommonData(gGameData, fieldPlayer->mSaveCommonData);
-                if (ReadSaveFile(gSaveFileMgr, fieldPlayer->mSaveData, sizeof(SaveData), 1) != SAVE_FILE_RESULT_OK) {
+                if (ReadSaveFile(gSaveFileMgr, fieldPlayer->mSaveData, sizeof(SaveData), SAVE_FILE_NUMBER_RESUME) !=
+                    SAVE_FILE_RESULT_OK) {
                     delete fieldPlayer->mSaveCommonData;
                     fieldPlayer->mSaveCommonData = NULL;
                     delete fieldPlayer->mSaveData;
@@ -7326,14 +7315,15 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 CopyProgressToSaveData(gGameData, fieldPlayer->mSaveData);
                 ApplySaveData(gGameData, fieldPlayer->mSaveData);
                 DC_FlushRange(fieldPlayer->mSaveCommonData, sizeof(CommonData));
-                if (WriteSaveFile(gSaveFileMgr, fieldPlayer->mSaveCommonData, sizeof(CommonData), 0, 0) !=
-                    SAVE_FILE_RESULT_OK) {
+                if (WriteSaveFile(gSaveFileMgr, fieldPlayer->mSaveCommonData, sizeof(CommonData),
+                                  SAVE_FILE_NUMBER_COMMON, 0) != SAVE_FILE_RESULT_OK) {
                     fieldPlayer->mStep = 0;
                     fieldPlayer->mState = FIELD_PLAYER_STATE_SAVE_ERROR;
                     break;
                 }
                 DC_FlushRange(fieldPlayer->mSaveData, sizeof(SaveData));
-                status = WriteSaveFile(gSaveFileMgr, fieldPlayer->mSaveData, sizeof(SaveData), 1, 0);
+                status =
+                    WriteSaveFile(gSaveFileMgr, fieldPlayer->mSaveData, sizeof(SaveData), SAVE_FILE_NUMBER_RESUME, 0);
                 if (status != SAVE_FILE_RESULT_OK && status != SAVE_FILE_RESULT_PENDING) {
                     fieldPlayer->mStep = 0;
                     fieldPlayer->mState = FIELD_PLAYER_STATE_SAVE_ERROR;
@@ -8169,19 +8159,19 @@ BOOL FieldPlayer::StartSoloAction(u32 memberIndex) {
     if (character != NULL && character->GetCharacterKind() == CHARACTER_KIND_FOLLOWER) {
         s32 canAct;
         s32 actionKind = character->GetWazaKind();
-        if (actionKind == FIELD_ACTION_WHITE_CIRCLE) {
+        if (actionKind == WAZA_KIND_WHITE_CIRCLE) {
             canAct = 1;
         } else if (actionKind == 24) {
             canAct = 0;
-        } else if (actionKind == FIELD_ACTION_CARRY) {
+        } else if (actionKind == WAZA_KIND_CARRY) {
             canAct = 1;
-        } else if (actionKind == FIELD_ACTION_HEAL) {
+        } else if (actionKind == WAZA_KIND_HEAL_FULL) {
             canAct = 1;
         } else if (actionKind == 48) {
             canAct = 1;
-        } else if (actionKind == 49) {
+        } else if (actionKind == WAZA_KIND_SPEED_UP_SCROLL) {
             canAct = 1;
-        } else if (actionKind == 7) {
+        } else if (actionKind == WAZA_KIND_HEAL) {
             canAct = 1;
         } else if (actionKind > 16 && actionKind < 21) {
             canAct = 1;
@@ -8669,7 +8659,7 @@ static inline ScreenPoint GetScreenPointOfPos(Vec3 *pos, MapSnatch *mapSnatch) {
 BOOL FieldPlayer::UpdateSoloAction() {
     s32 actionCode = GetCharacterWazaKind(&mSoloMember);
     GetCharacterLineType(&mSoloMember);
-    if (actionCode == 17) {
+    if (actionCode == WAZA_KIND_TINT_AND_DIM) {
         if (mStep == 0) {
             StartMapExtraTint(mMapSnatch, 0x7c1f, 30);
         } else if (mStep == 60) {
@@ -8680,7 +8670,7 @@ BOOL FieldPlayer::UpdateSoloAction() {
             return FALSE;
         }
         mStep++;
-    } else if (actionCode == FIELD_ACTION_LINE_WAVE) {
+    } else if (actionCode == WAZA_KIND_LINE_WAVE) {
         if (mStep == 0) {
             StartLineScrollWave(gLineScrollMgr, 8, 32, 2, 2, 120, 127);
         } else if (mStep == 60) {
@@ -8693,9 +8683,9 @@ BOOL FieldPlayer::UpdateSoloAction() {
         mStep++;
     } else if (actionCode == 48) {
         return FALSE;
-    } else if (actionCode == FIELD_ACTION_CARRY) {
+    } else if (actionCode == WAZA_KIND_CARRY) {
         return FALSE;
-    } else if (actionCode == FIELD_ACTION_WHITE_CIRCLE) {
+    } else if (actionCode == WAZA_KIND_WHITE_CIRCLE) {
         MapWeatherSet *weather = &mMapSnatch->mWeather;
         if (mStep == 0) {
             Vec3 *characterPos = GetCharacterHandlePosition(&mSoloMember);
@@ -8722,7 +8712,7 @@ BOOL FieldPlayer::UpdateSoloAction() {
                 return FALSE;
             }
         }
-    } else if (actionCode == FIELD_ACTION_HEAL) {
+    } else if (actionCode == WAZA_KIND_HEAL_FULL) {
         if (mStep == 60) {
             Vec3 playerPos = *GetPlayerCharacter(&gGameData->mParties[mPlayerIndex])->GetPosition();
             EffectHandle effect;
@@ -8738,7 +8728,7 @@ BOOL FieldPlayer::UpdateSoloAction() {
             return FALSE;
         }
         mStep++;
-    } else if (actionCode == 7) {
+    } else if (actionCode == WAZA_KIND_HEAL) {
         if (mStep == 0) {
             if (HasCharacterFinishedApproachAction(&mSoloMember)) {
                 mStep = 1;
@@ -8748,7 +8738,7 @@ BOOL FieldPlayer::UpdateSoloAction() {
             SetHp(&gameData->mPlayerRecords[gameData->mPlayerRecordIndices[mPlayerIndex]], gMenuMgr->mHp);
             return FALSE;
         }
-    } else if (actionCode == 49) {
+    } else if (actionCode == WAZA_KIND_SPEED_UP_SCROLL) {
         s32 value = GetCharacterWazaLevel(&mSoloMember);
         if (value == 0) {
             value = 1;
@@ -9062,7 +9052,7 @@ void FieldPlayer::UpdateHelpers() {
         if (AreHelpersReady() == FALSE) {
             CloseMessageWindow(3);
             if (gMenuMgr->mMenu != NULL) {
-                gMenuMgr->mMenu->CloseMenuIconSet(15);
+                gMenuMgr->mMenu->CloseMenuIconSet(MENU_ICON_SET_YES_NO);
             }
             mHelpFrames = 0;
             mHelpState = FIELD_HELP_CANCELLED;
@@ -9084,7 +9074,7 @@ void FieldPlayer::UpdateHelpers() {
             } else {
                 mHelpDoneRequested = 0;
                 mActionYakumono = (Yakumono *) mActionObject.GetCharacter();
-                if (GetHelpActionKind() == FIELD_ACTION_JUMP_TWO) {
+                if (GetHelpActionKind() == WAZA_KIND_JUMP_TWO) {
                     Character *object;
                     Character *member;
                     object = mActionObject.GetCharacter();
@@ -9097,7 +9087,7 @@ void FieldPlayer::UpdateHelpers() {
                     TurnPlayerTo(mPlayerIndex, member);
                     mHelpSucceeded = 1;
                     mHelpState = FIELD_HELP_JUMP_TWO_APPROACH;
-                } else if (GetHelpActionKind() == FIELD_ACTION_JUMP_ONE) {
+                } else if (GetHelpActionKind() == WAZA_KIND_JUMP_ONE) {
                     Character *object;
                     Character *member;
                     object = mActionObject.GetCharacter();
@@ -9910,19 +9900,19 @@ BOOL FieldPlayer::TryStartMemberAction() {
                 s32 actionParam;
                 actionKind = memberCharacter->GetWazaKind();
                 actionParam = memberCharacter->GetWazaLevel();
-                if (actionKind == FIELD_ACTION_WHITE_CIRCLE) {
+                if (actionKind == WAZA_KIND_WHITE_CIRCLE) {
                     canAct = 1;
                 } else if (actionKind == 24) {
                     canAct = 0;
-                } else if (actionKind == FIELD_ACTION_CARRY) {
+                } else if (actionKind == WAZA_KIND_CARRY) {
                     canAct = 1;
-                } else if (actionKind == FIELD_ACTION_HEAL) {
+                } else if (actionKind == WAZA_KIND_HEAL_FULL) {
                     canAct = 1;
                 } else if (actionKind == 48) {
                     canAct = 1;
-                } else if (actionKind == 49) {
+                } else if (actionKind == WAZA_KIND_SPEED_UP_SCROLL) {
                     canAct = 1;
-                } else if (actionKind == 7) {
+                } else if (actionKind == WAZA_KIND_HEAL) {
                     canAct = 1;
                 } else if (actionKind > 16 && actionKind < 21) {
                     canAct = 1;

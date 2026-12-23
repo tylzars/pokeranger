@@ -343,7 +343,7 @@ FactoryBase *ModeDistselect::UpdateMode() {
         case DISTSELECT_STATE_MOVE_WAIT:
             if (IsDistselectPlayerMoving(&mHeroIcon) == FALSE) {
                 if (IsDistselectPlayerMoving(&mHeroineIcon) == FALSE) {
-                    OpenMenuIcons(&mPromptButtons, 0x1c, 0x80, 0x60, 30, 0);
+                    OpenMenuIcons(&mPromptButtons, MENU_ICON_SET_YES_NO_HIGH, 0x80, 0x60, 30, 0);
                     mState = DISTSELECT_STATE_ASK;
                 }
             }

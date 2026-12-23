@@ -115,6 +115,12 @@ struct MapSpawnSlot {
     /* 1a */ u8 pad_1a[0x2];
     /* 1c */ CharacterHandle mCharacter;
 };
+// MapObjectSpawnOption::mStartMode values, the mode of SpawnPokemon
+#define SPAWN_START_HIDDEN_WAIT 1
+#define SPAWN_START_HIDDEN_WAIT_ANGLE 2
+// MapObjectSpawnOption::mRaisedMode values, the mode of SpawnRaisedPokemon
+#define SPAWN_RAISED_FALL 1
+#define SPAWN_RAISED_FALL_ATTACK 2
 
 struct MapObjectSpawnOption {
     /* 00 */ u8 mStartMode;

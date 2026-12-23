@@ -113,10 +113,10 @@ void Pokemon::OnCollide(CollCommon *other) {
     Vec3 difference;
     Vec3 position;
     switch (other->mKindBits) {
-        case 1:
-        case 16:
-        case 32:
-        case 64:
+        case COLLISION_KIND_PLAYER:
+        case COLLISION_KIND_CAPTURE_POKEMON:
+        case COLLISION_KIND_FIELD_POKEMON:
+        case COLLISION_KIND_FOLLOWER_POKEMON:
             push = *other->GetShapePosition();
             position = *GetShapePosition();
             difference = *SubtractFromVec(&position, push);

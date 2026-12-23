@@ -8,15 +8,15 @@ s32 gFacingHeadings[4] = {9651, RADIANS_EIGHTH_TURN, -RADIANS_EIGHTH_TURN, -9651
 
 s32 GetPokemonHeadingQuadrant(s32 heading) {
     if (heading <= -RADIANS_QUARTER_TURN) {
-        return 3;
+        return POKEMON_FACING_DOWN_RIGHT;
     }
     if (heading < 0) {
-        return 2;
+        return POKEMON_FACING_UP_RIGHT;
     }
     if (heading < RADIANS_QUARTER_TURN) {
-        return 1;
+        return POKEMON_FACING_UP_LEFT;
     }
-    return 0;
+    return POKEMON_FACING_DOWN_LEFT;
 }
 
 s32 GetFacingHeading(s32 facing) {

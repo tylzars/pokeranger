@@ -46,6 +46,14 @@ class Character;
 // Height slack used for the two kind pairs tested with it.
 #define COLLISION_HEIGHT_SLACK 0x1400
 
+// CollCommon::mKindBits values, also the bits of a character's mTargetMask
+#define COLLISION_KIND_PLAYER 1
+#define COLLISION_KIND_NPC 2
+#define COLLISION_KIND_PARTY_NPC 4
+#define COLLISION_KIND_CAPTURE_POKEMON 16
+#define COLLISION_KIND_FIELD_POKEMON 32
+// Followers and assist Pokemon
+#define COLLISION_KIND_FOLLOWER_POKEMON 64
 // CollCommon::mHitKind: the kind of hit the shape gives
 #define HIT_KIND_NONE 0
 #define HIT_KIND_CAPTURE 1

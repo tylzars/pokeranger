@@ -3914,7 +3914,8 @@ s32 ScriptThread::ScriptExecMission(BOOL isResumed) {
         case 6: {
             PlayerRecord *record = gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex];
             s32 x = mStack[mStackTop--];
-            s32 result = x > 0x1000 ? (record->mMissionRecords[x - 0x1000].mStatus == 2 ? 1 : 0) : 0;
+            s32 result =
+                x > 0x1000 ? (record->mMissionRecords[x - 0x1000].mStatus == MISSION_STATUS_STARTED ? 1 : 0) : 0;
             mStack[++mStackTop] = result;
             break;
         }
@@ -3922,7 +3923,7 @@ s32 ScriptThread::ScriptExecMission(BOOL isResumed) {
             s32 x = mStack[mStackTop--];
             PlayerRecord *record = gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex];
             if (x > 0x1000) {
-                record->mMissionRecords[x - 0x1000].mStatus = 2;
+                record->mMissionRecords[x - 0x1000].mStatus = MISSION_STATUS_STARTED;
                 SetProgressVariable(record);
             }
             mStack[++mStackTop] = 0;
@@ -3965,7 +3966,8 @@ s32 ScriptThread::ScriptExecMission(BOOL isResumed) {
         case 12: {
             PlayerRecord *record = gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex];
             s32 x = mStack[mStackTop--];
-            s32 result = x > 0x1000 ? (record->mMissionRecords[x - 0x1000].mStatus == 5 ? 1 : 0) : 0;
+            s32 result =
+                x > 0x1000 ? (record->mMissionRecords[x - 0x1000].mStatus == MISSION_STATUS_COMPLETED ? 1 : 0) : 0;
             mStack[++mStackTop] = result;
             break;
         }
@@ -3974,7 +3976,7 @@ s32 ScriptThread::ScriptExecMission(BOOL isResumed) {
             PlayerRecord *record = gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex];
             if (x > 0x1000) {
                 // The last status also marks the mission as completed.
-                record->mMissionRecords[x - 0x1000].mStatus = 5;
+                record->mMissionRecords[x - 0x1000].mStatus = MISSION_STATUS_COMPLETED;
                 if (x > 0x1000) {
                     record->mMissionRecords[x - 0x1000].mIsCompleted = 1;
                     SetProgressVariable(record);

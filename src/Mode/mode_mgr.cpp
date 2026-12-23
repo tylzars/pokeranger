@@ -596,7 +596,7 @@ void ModeBase::RequestMission(s32 missionId, s32 missionInfoIndex) {
     InitParty(gGameData->mParties, 0);
     record = gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0];
     if (missionId > 0x1000) {
-        record->mMissionRecords[missionId - 0x1000].mStatus = 2;
+        record->mMissionRecords[missionId - 0x1000].mStatus = MISSION_STATUS_STARTED;
         SetProgressVariable(record);
     }
     for (player = 0; player < gGameData->mPlayerCount; player++) {

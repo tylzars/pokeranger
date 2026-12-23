@@ -68,25 +68,25 @@ void BuildMapArrows(MapArrows *arrows) {
         arrow->mFacing = zero;
         arrow->mFadeLevel = zero;
         switch (record->mDirection) {
-            case 0:
+            case MAP_DIRECTION_NEG_Z:
                 arrow->mDirection = MAP_ARROW_NEG_Z;
                 arrow->mMaxZ += 0x4000;
                 arrow->mX = (arrow->mMinX + arrow->mMaxX) >> 1;
                 arrow->mZ = arrow->mMinZ - 0x5000;
                 break;
-            case 4:
+            case MAP_DIRECTION_POS_Z:
                 arrow->mDirection = MAP_ARROW_POS_Z;
                 arrow->mMinZ -= 0x4000;
                 arrow->mX = (arrow->mMinX + arrow->mMaxX) >> 1;
                 arrow->mZ = arrow->mMaxZ + 0x5000;
                 break;
-            case 6:
+            case MAP_DIRECTION_NEG_X:
                 arrow->mDirection = MAP_ARROW_NEG_X;
                 arrow->mMaxX += 0x4000;
                 arrow->mX = arrow->mMinX - 0x5000;
                 arrow->mZ = (arrow->mMinZ + arrow->mMaxZ) >> 1;
                 break;
-            case 2:
+            case MAP_DIRECTION_POS_X:
                 arrow->mDirection = MAP_ARROW_POS_X;
                 arrow->mMinX -= 0x4000;
                 arrow->mX = arrow->mMaxX + 0x5000;

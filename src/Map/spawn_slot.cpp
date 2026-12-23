@@ -17,7 +17,7 @@ static inline Vec3 GetSpawnPosition(Map *map, s32 x, s32 z) {
 
 s32 GetDirectionAngle(s32 direction) {
     if (direction < 0 || direction > 7) {
-        direction = 4;
+        direction = MAP_DIRECTION_POS_Z;
     }
     return gDirectionAngles[direction];
 }
@@ -112,7 +112,8 @@ MapSpawnSlot *InitObjectSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, MapO
                 pokemon = SpawnPokemon(slot, spawn->mId, spawn->mX, spawn->mZ, 0, map, slotId, option->mStartMode,
                                        option->mDirection);
             } else if (option->mStartsInHiddenWait != 0) {
-                pokemon = SpawnPokemon(slot, spawn->mId, spawn->mX, spawn->mZ, 0, map, slotId, 2, option->mDirection);
+                pokemon = SpawnPokemon(slot, spawn->mId, spawn->mX, spawn->mZ, 0, map, slotId,
+                                       SPAWN_START_HIDDEN_WAIT_ANGLE, option->mDirection);
             } else if (option->mRaisedMode != 0) {
                 pokemon = SpawnRaisedPokemon(slot, spawn->mId, spawn->mX, spawn->mZ, map, slotId, option->mRaisedMode,
                                              option->mHeight);
@@ -321,7 +322,8 @@ Character *SpawnGeneListPokemon(MapSpawnSlot *slot, MapSpawnMgr *manager, MapObj
                     character = SpawnPokemon(slot, slot->mPokemonId, spawn->mX, spawn->mZ, 0, map, slotId,
                                              option->mStartMode, option->mDirection);
                 } else if (option->mStartsInHiddenWait != 0) {
-                    character = SpawnPokemon(slot, slot->mPokemonId, spawn->mX, spawn->mZ, 0, map, slotId, 1, 0);
+                    character = SpawnPokemon(slot, slot->mPokemonId, spawn->mX, spawn->mZ, 0, map, slotId,
+                                             SPAWN_START_HIDDEN_WAIT, 0);
                 } else if (option->mStartsJumpingAhead != 0) {
                     character = SpawnJumpAheadPokemon(slot, slot->mPokemonId, spawn->mX, spawn->mZ, map, slotId,
                                                       option->mDirection);
@@ -397,9 +399,9 @@ Pokemon *SpawnPokemon(MapSpawnSlot *slot, s32 pokemonId, s32 x, s32 z, s32 degre
     params.mSourcePokemon = NULL;
     params.mUnk_2a = 0;
     character = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&params, map);
-    if (mode == 1) {
+    if (mode == SPAWN_START_HIDDEN_WAIT) {
         character->SetHiddenWaitState();
-    } else if (mode == 2) {
+    } else if (mode == SPAWN_START_HIDDEN_WAIT_ANGLE) {
         character->SetHiddenWaitStateWithAngle(GetDirectionAngle(direction));
     }
     index = character->GetNoInKind();
@@ -433,9 +435,9 @@ Pokemon *SpawnRaisedPokemon(MapSpawnSlot *slot, s32 pokemonId, s32 x, s32 z, Map
     params.mSourcePokemon = NULL;
     params.mUnk_2a = 0;
     character = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&params, map);
-    if (mode == 1) {
+    if (mode == SPAWN_RAISED_FALL) {
         character->SetHiddenWaitStateWithFall();
-    } else if (mode == 2) {
+    } else if (mode == SPAWN_RAISED_FALL_ATTACK) {
         character->SetHiddenWaitStateWithFallAttack();
     }
     index = character->GetNoInKind();
@@ -758,7 +760,7 @@ void UpdateObjectSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, MapObjectSp
                 SpawnGeneListPokemon(slot, manager, spawn, map, slot->mSpawnId);
                 slot->mRespawnTimer = 600;
             }
-        } else if (spawn->mKind == 5) {
+        } else if (spawn->mKind == SPAWN_KIND_ITEM) {
             SpawnItem(slot, spawn->mId, spawn->mX, spawn->mZ, map, slot->mSpawnId);
         }
         object = slot->mCharacter.GetCharacter();
@@ -776,7 +778,7 @@ void UpdateObjectSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, MapObjectSp
         slot->mScriptId = value;
     } else {
         // Still there: delete it once off screen and away from the players; some kinds always stay.
-        if (spawn->mKind == 0 || spawn->mKind == 5) {
+        if (spawn->mKind == SPAWN_KIND_YAKUMONO || spawn->mKind == SPAWN_KIND_ITEM) {
             return;
         }
         Vec3 *position = GetCharacterHandlePosition(&slot->mCharacter);
@@ -915,7 +917,7 @@ void UpdateCharacterSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, Map *map
                 }
                 slot->mRespawnTimer = SPAWN_RESPAWN_FRAMES;
             }
-        } else if (kind == 5) {
+        } else if (kind == SPAWN_KIND_ITEM) {
             spawn = slot->mCharacterSpawn;
             SpawnItem(slot, spawn->mItemId, spawn->mX, spawn->mZ, map, slot->mSpawnId);
             slot->mRespawnTimer = SPAWN_RESPAWN_FRAMES;

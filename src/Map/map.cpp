@@ -2168,7 +2168,7 @@ void StartTelopEnd(MapSnatch *mapSnatch) {
 }
 
 void FinishTelopEnd(MapSnatch *mapSnatch) {
-    gModeMgr->StartScreenTelop(0, 0);
+    gModeMgr->StartScreenTelop(TELOP_ID_NONE, 0);
     mapSnatch->mTelopEndRequested = 0;
 }
 
@@ -2373,11 +2373,11 @@ void UpdateCaptureMenuButtons(MapSnatch *mapSnatch) {
     if (mapSnatch->mIcon12Off != isIcon12Off) {
         if (isIcon12Off != 0) {
             if (gMenuMgr->mMenu != NULL) {
-                gMenuMgr->mMenu->CloseMenuIconSet(12);
+                gMenuMgr->mMenu->CloseMenuIconSet(MENU_ICON_SET_MODORU2);
             }
         } else {
             if (gMenuMgr->mMenu != NULL) {
-                gMenuMgr->mMenu->OpenMenuIconSet(12);
+                gMenuMgr->mMenu->OpenMenuIconSet(MENU_ICON_SET_MODORU2);
             }
         }
         mapSnatch->mIcon12Off = isIcon12Off;
@@ -2703,7 +2703,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
             }
             if (flag != 0) {
                 if (gMenuMgr->mMenu != NULL) {
-                    gMenuMgr->mMenu->CloseMenuIconSet(15);
+                    gMenuMgr->mMenu->CloseMenuIconSet(MENU_ICON_SET_YES_NO);
                 }
                 CloseCaptureMessage(this);
                 goto L_case4;
@@ -2712,7 +2712,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
                 mState = MAP_SNATCH_STATE_LINEUP_USE;
             } else if (mCaptureStopped != 0 || ShouldEndCapture(this) != FALSE) {
                 if (gMenuMgr->mMenu != NULL) {
-                    gMenuMgr->mMenu->CloseMenuIconSet(15);
+                    gMenuMgr->mMenu->CloseMenuIconSet(MENU_ICON_SET_YES_NO);
                 }
                 CloseCaptureMessage(this);
                 mState = MAP_SNATCH_STATE_LINEUP;
@@ -3102,13 +3102,13 @@ s32 MapSnatch::UpdateEffectsAndState() {
             if (CountMarkedLineupPokemon(this) > 0) {
                 if (mIcon13Shown == 0) {
                     if (gMenuMgr->mMenu != NULL) {
-                        gMenuMgr->mMenu->OpenMenuIconSet(13);
+                        gMenuMgr->mMenu->OpenMenuIconSet(MENU_ICON_SET_BYE);
                     }
                     mIcon13Shown = 1;
                 }
             } else if (mIcon13Shown != 0) {
                 if (gMenuMgr->mMenu != NULL) {
-                    gMenuMgr->mMenu->CloseMenuIconSet(13);
+                    gMenuMgr->mMenu->CloseMenuIconSet(MENU_ICON_SET_BYE);
                 }
                 mIcon13Shown = 0;
             }
@@ -3134,10 +3134,10 @@ s32 MapSnatch::UpdateEffectsAndState() {
                     mState = MAP_SNATCH_STATE_RELEASE_ASK;
                 } else {
                     if (gMenuMgr->mMenu != NULL) {
-                        gMenuMgr->mMenu->CloseMenuIconSet(12);
+                        gMenuMgr->mMenu->CloseMenuIconSet(MENU_ICON_SET_MODORU2);
                     }
                     if (gMenuMgr->mMenu != NULL) {
-                        gMenuMgr->mMenu->CloseMenuIconSet(13);
+                        gMenuMgr->mMenu->CloseMenuIconSet(MENU_ICON_SET_BYE);
                     }
                     mIcon13Shown = 0;
                     mState = MAP_SNATCH_STATE_DONE;
@@ -3150,10 +3150,10 @@ s32 MapSnatch::UpdateEffectsAndState() {
                 mWaitTimer = mWaitTimer - 1;
             } else if (IsMenuMgrChoiceOpen(gMenuMgr) == FALSE) {
                 if (gMenuMgr->mMenu != NULL) {
-                    gMenuMgr->mMenu->CloseMenuIconSet(12);
+                    gMenuMgr->mMenu->CloseMenuIconSet(MENU_ICON_SET_MODORU2);
                 }
                 if (gMenuMgr->mMenu != NULL) {
-                    gMenuMgr->mMenu->CloseMenuIconSet(13);
+                    gMenuMgr->mMenu->CloseMenuIconSet(MENU_ICON_SET_BYE);
                 }
                 mIcon13Shown = 0;
                 Pokemon *soleMarkedPokemon = 0;
@@ -3599,7 +3599,7 @@ s32 MapSnatch::PickPokemon(Character *pokemon) {
         if (pokemon == NULL) {
             if (mState == MAP_SNATCH_STATE_LINEUP_CONFIRM) {
                 if (gMenuMgr->mMenu != NULL) {
-                    gMenuMgr->mMenu->CloseMenuIconSet(0x12);
+                    gMenuMgr->mMenu->CloseMenuIconSet(MENU_ICON_SET_TUKAU);
                 }
                 SetMapIcon12Locked(FALSE);
                 if (mPickedIndex != -1) {
@@ -3663,7 +3663,7 @@ s32 MapSnatch::PickPokemon(Character *pokemon) {
                             return 2;
                         }
                         if (gMenuMgr->mMenu != NULL) {
-                            gMenuMgr->mMenu->CloseMenuIconSet(0x12);
+                            gMenuMgr->mMenu->CloseMenuIconSet(MENU_ICON_SET_TUKAU);
                         }
                         SetMapIcon12Locked(FALSE);
                         mState = MAP_SNATCH_STATE_LINEUP;
@@ -4205,10 +4205,10 @@ void ClearReleaseSelection(MapSnatch *mapSnatch) {
     }
     gModeMgr->RequestMenu(FIELD_MENU_REQUEST_POKEMON_CHANGE, 0, 0, 0);
     if (gMenuMgr->mMenu != NULL) {
-        gMenuMgr->mMenu->CloseMenuIconSet(12);
+        gMenuMgr->mMenu->CloseMenuIconSet(MENU_ICON_SET_MODORU2);
     }
     if (gMenuMgr->mMenu != NULL) {
-        gMenuMgr->mMenu->CloseMenuIconSet(13);
+        gMenuMgr->mMenu->CloseMenuIconSet(MENU_ICON_SET_BYE);
     }
     mapSnatch->mIcon13Shown = 0;
 }
@@ -4216,7 +4216,7 @@ void ClearReleaseSelection(MapSnatch *mapSnatch) {
 void ShowMapIcon12(MapSnatch *mapSnatch) {
     gModeMgr->RequestMenu(FIELD_MENU_REQUEST_POKEMON_CHANGE, 0, 0, 0);
     if (gMenuMgr->mMenu != NULL) {
-        gMenuMgr->mMenu->OpenMenuIconSet(12);
+        gMenuMgr->mMenu->OpenMenuIconSet(MENU_ICON_SET_MODORU2);
     }
 }
 

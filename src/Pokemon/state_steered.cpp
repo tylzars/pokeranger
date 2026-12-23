@@ -2,7 +2,31 @@
 #include "Menu/menu_screens.h"
 #include "Player/player_data.h"
 
-static const s32 gMoveDirectionByKeys[16] = {-1, 6, 2, -1, 4, 5, 3, -1, 0, 7, 1, -1, -1, -1, -1, -1};
+// gMoveDirectionByKeys values
+#define MOVE_DIRECTION_POS_Z 0
+#define MOVE_DIRECTION_NEG_X_POS_Z 1
+#define MOVE_DIRECTION_NEG_X 2
+#define MOVE_DIRECTION_NEG_X_NEG_Z 3
+#define MOVE_DIRECTION_NEG_Z 4
+#define MOVE_DIRECTION_POS_X_NEG_Z 5
+#define MOVE_DIRECTION_POS_X 6
+#define MOVE_DIRECTION_POS_X_POS_Z 7
+static const s32 gMoveDirectionByKeys[16] = {-1,
+                                             MOVE_DIRECTION_POS_X,
+                                             MOVE_DIRECTION_NEG_X,
+                                             -1,
+                                             MOVE_DIRECTION_NEG_Z,
+                                             MOVE_DIRECTION_POS_X_NEG_Z,
+                                             MOVE_DIRECTION_NEG_X_NEG_Z,
+                                             -1,
+                                             MOVE_DIRECTION_POS_Z,
+                                             MOVE_DIRECTION_POS_X_POS_Z,
+                                             MOVE_DIRECTION_NEG_X_POS_Z,
+                                             -1,
+                                             -1,
+                                             -1,
+                                             -1,
+                                             -1};
 
 // Moves a steered Pokemon from the keys, its controller or a script, and picks its animation.
 void UpdateSteeredState(Pokemon *pokemon, Vec3 *velocity) {
@@ -95,46 +119,46 @@ void UpdateSteeredState(Pokemon *pokemon, Vec3 *velocity) {
             // Diagonals are slower on each axis so the pace stays even.
             diagonalSpeed = speed * 7 / 10;
             switch (direction) {
-                case 0:
+                case MOVE_DIRECTION_POS_Z:
                     velocity->z = speed;
                     pokemon->SetFacing((facing == POKEMON_FACING_DOWN_LEFT || facing == POKEMON_FACING_UP_LEFT)
                                            ? POKEMON_FACING_DOWN_LEFT
                                            : POKEMON_FACING_DOWN_RIGHT);
                     break;
-                case 1:
+                case MOVE_DIRECTION_NEG_X_POS_Z:
                     velocity->x = -diagonalSpeed;
                     velocity->z = diagonalSpeed;
                     pokemon->SetFacing(POKEMON_FACING_DOWN_LEFT);
                     break;
-                case 2:
+                case MOVE_DIRECTION_NEG_X:
                     velocity->x = -speed;
                     pokemon->SetFacing((facing == POKEMON_FACING_DOWN_LEFT || facing == POKEMON_FACING_DOWN_RIGHT)
                                            ? POKEMON_FACING_DOWN_LEFT
                                            : POKEMON_FACING_UP_LEFT);
                     break;
-                case 3:
+                case MOVE_DIRECTION_NEG_X_NEG_Z:
                     velocity->x = -diagonalSpeed;
                     velocity->z = -diagonalSpeed;
                     pokemon->SetFacing(POKEMON_FACING_UP_LEFT);
                     break;
-                case 4:
+                case MOVE_DIRECTION_NEG_Z:
                     velocity->z = -speed;
                     pokemon->SetFacing((facing == POKEMON_FACING_DOWN_LEFT || facing == POKEMON_FACING_UP_LEFT)
                                            ? POKEMON_FACING_UP_LEFT
                                            : POKEMON_FACING_UP_RIGHT);
                     break;
-                case 5:
+                case MOVE_DIRECTION_POS_X_NEG_Z:
                     velocity->x = diagonalSpeed;
                     velocity->z = -diagonalSpeed;
                     pokemon->SetFacing(POKEMON_FACING_UP_RIGHT);
                     break;
-                case 6:
+                case MOVE_DIRECTION_POS_X:
                     velocity->x = speed;
                     pokemon->SetFacing((facing == POKEMON_FACING_DOWN_LEFT || facing == POKEMON_FACING_DOWN_RIGHT)
                                            ? POKEMON_FACING_DOWN_RIGHT
                                            : POKEMON_FACING_UP_RIGHT);
                     break;
-                case 7:
+                case MOVE_DIRECTION_POS_X_POS_Z:
                     velocity->x = diagonalSpeed;
                     velocity->z = diagonalSpeed;
                     pokemon->SetFacing(POKEMON_FACING_DOWN_RIGHT);

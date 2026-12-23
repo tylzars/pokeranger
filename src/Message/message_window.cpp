@@ -419,7 +419,7 @@ void MessageWindow::LoadIconFile(s32 kind) {
 
 MessageWindowObject *MessageWindow::CreateObject(s32 kind, s32 x, s32 y) {
     MessageWindowObject *object;
-    if (kind == 1 || kind == 2) {
+    if (kind == MESSAGE_OBJECT_NEXT_MSG || kind == MESSAGE_OBJECT_MSG_ICON) {
         object = new MessageWindowObject(kind, x, y, mIconDesc);
     } else if (mSourceObject != NULL) {
         object = new MessageWindowObject(*mSourceObject, kind, x, y);

@@ -25,6 +25,9 @@ typedef struct SaveRequest {
 } SaveRequest;
 
 // Results of the save file reads, writes and requests
+#define SAVE_FILE_NUMBER_COMMON 0
+#define SAVE_FILE_NUMBER_RESUME 1
+#define SAVE_FILE_NUMBER_END 2
 #define SAVE_FILE_RESULT_OK 0
 #define SAVE_FILE_RESULT_NEEDS_FORMAT 1
 #define SAVE_FILE_RESULT_NO_DATA 2

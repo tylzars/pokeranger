@@ -109,10 +109,12 @@ BOOL SaveDialog::Update() {
 BOOL Saving::Update() {
     if (mSaveFrames == SAVING_WRITE_FRAME) {
         DC_FlushRange(mSaveBuffer, sizeof(GameDataCopy));
-        if (WriteSaveFile(gSaveFileMgr, mSaveBuffer, sizeof(GameDataCopy), 0, FALSE) == SAVE_FILE_RESULT_OK) {
+        if (WriteSaveFile(gSaveFileMgr, mSaveBuffer, sizeof(GameDataCopy), SAVE_FILE_NUMBER_COMMON, FALSE) ==
+            SAVE_FILE_RESULT_OK) {
             s32 result;
             DC_FlushRange(&mSaveBuffer->mSaveData, sizeof(SaveDataCopy));
-            result = WriteSaveFile(gSaveFileMgr, &mSaveBuffer->mSaveData, sizeof(SaveDataCopy), 1, FALSE);
+            result = WriteSaveFile(gSaveFileMgr, &mSaveBuffer->mSaveData, sizeof(SaveDataCopy), SAVE_FILE_NUMBER_RESUME,
+                                   FALSE);
             if (result != 0 && result != 6) {
                 mFailed = TRUE;
             }

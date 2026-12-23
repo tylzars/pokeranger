@@ -92,6 +92,13 @@ struct MapFgmSequence {
     /* 00 */ MapFgmStep mSteps[5];
 };
 
+// mDirection values, eighths of a turn: NEG_Z first, then on through POS_X
+#define MAP_DIRECTION_NEG_Z 0
+#define MAP_DIRECTION_POS_X 2
+#define MAP_DIRECTION_POS_Z 4
+#define MAP_DIRECTION_NEG_X 6
+// A map change entry that asks for no direction of movement
+#define MAP_DIRECTION_NONE 8
 struct MapCollEntry {
     /* 00 */ s32 mTargetMapId;
     /* 04 */ const char *mTargetRecordName;

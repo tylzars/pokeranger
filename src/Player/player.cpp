@@ -557,10 +557,10 @@ Player::Player(PlayerMemberRecord *spawn, Map *map)
         self->mBodyOffsetZ = bodyOffset.z;
         self->SetupBodyRadius();
         if (self->mKind == PLAYER_CHARACTER_PLAYER) {
-            self->mKindBits = 1;
+            self->mKindBits = COLLISION_KIND_PLAYER;
             self->mFlags |= COLLISION_FLAG_ENABLED;
         } else {
-            self->mKindBits = 2;
+            self->mKindBits = COLLISION_KIND_NPC;
             self->mFlags &= ~COLLISION_FLAG_ENABLED;
         }
         self->mCollisionPush.x = self->mCollisionPush.y = self->mCollisionPush.z = 0;
@@ -3079,9 +3079,9 @@ void Player::UpdateNpcCollision() {
     Vec3 movement;
     if (mKind == PLAYER_CHARACTER_NPC) {
         if (mCharacterFlags & 0x80000) {
-            mTargetMask = 1;
+            mTargetMask = COLLISION_KIND_PLAYER;
         } else {
-            mTargetMask = 32;
+            mTargetMask = COLLISION_KIND_FIELD_POKEMON;
         }
         if (mFlags & COLLISION_FLAG_ENABLED) {
             wasEnabled = 1;
@@ -3389,11 +3389,11 @@ void Player::UpdateCurrentState() {
         NormalizeVecXZ(&direction);
     }
     if (mKind == PLAYER_CHARACTER_PLAYER) {
-        mKindBits = 1;
+        mKindBits = COLLISION_KIND_PLAYER;
     } else if (mKind == PLAYER_CHARACTER_NPC && mPartyIndex != -1) {
-        mKindBits = 4;
+        mKindBits = COLLISION_KIND_PARTY_NPC;
     } else {
-        mKindBits = 2;
+        mKindBits = COLLISION_KIND_NPC;
     }
     // One kind of ride steers by the camera when the camera gives a heading, and by the input otherwise.
     if (mRideKind == PLAYER_RIDE_KIND_SUBMARINE) {
@@ -4442,7 +4442,7 @@ void Player::UpdateCurrentState() {
 // TRUE when movement and facing both point the given way; only the four straight directions can pass.
 static inline BOOL IsMovingInEntryDirection(u8 direction, s32 moveY, s32 moveX, s32 heading) {
     s32 difference;
-    if (direction == 0) {
+    if (direction == MAP_DIRECTION_NEG_Z) {
         if (moveX < 0) {
             moveX = -moveX;
         }
@@ -4458,7 +4458,7 @@ static inline BOOL IsMovingInEntryDirection(u8 direction, s32 moveY, s32 moveX, 
             }
             return difference < MAP_CHANGE_HEADING_TOLERANCE ? TRUE : FALSE;
         }
-    } else if (direction == 2) {
+    } else if (direction == MAP_DIRECTION_POS_X) {
         if (moveY < 0) {
             moveY = -moveY;
         }
@@ -4474,7 +4474,7 @@ static inline BOOL IsMovingInEntryDirection(u8 direction, s32 moveY, s32 moveX, 
             }
             return difference < MAP_CHANGE_HEADING_TOLERANCE ? TRUE : FALSE;
         }
-    } else if (direction == 4) {
+    } else if (direction == MAP_DIRECTION_POS_Z) {
         if (moveX < 0) {
             moveX = -moveX;
         }
@@ -4490,7 +4490,7 @@ static inline BOOL IsMovingInEntryDirection(u8 direction, s32 moveY, s32 moveX, 
             }
             return difference < MAP_CHANGE_HEADING_TOLERANCE ? TRUE : FALSE;
         }
-    } else if (direction == 6) {
+    } else if (direction == MAP_DIRECTION_NEG_X) {
         if (moveY < 0) {
             moveY = -moveY;
         }
@@ -5052,7 +5052,7 @@ BOOL TryPassTriggersAndMapEntries(Player *character, Vec3 *oldPos, Vec3 *newPos)
                         }
                         return FALSE;
                     }
-                } else if (entry->mDirection == 8) {
+                } else if (entry->mDirection == MAP_DIRECTION_NONE) {
                     if (mayChangeMap != 0 || (mayChangeKind100 != 0 && entry->mKind == 100)) {
                         return gModeMgr->RequestMapChangeByEntry(character->mPartyIndex, map->mMapId, entryIndex) !=
                                        FALSE
@@ -5157,7 +5157,8 @@ BOOL Player::RequestSpawnMapChange(s32 spawnId) {
         if (spawn != NULL) {
             MapChangeOption *option = spawn->mOption;
             if (option != NULL && option->mMapId != 0 && option->mRecordName != NULL) {
-                requested = gModeMgr->RequestMapChangeWithArrival(mPartyIndex, option->mMapId, option->mRecordName, 1);
+                requested = gModeMgr->RequestMapChangeWithArrival(mPartyIndex, option->mMapId, option->mRecordName,
+                                                                  ARRIVAL_KIND_FALL);
             }
         }
     }
@@ -5471,12 +5472,12 @@ void Player::OnCollide(CollCommon *other) {
             return;
         }
         // Only an attack shape that is allowed to hit players counts.
-        if (type == 2) {
+        if (type == COLLISION_KIND_NPC) {
             if (other->CanCollideWithPlayer() != FALSE) {
                 return;
             }
         }
-        if (type != 32) {
+        if (type != COLLISION_KIND_FIELD_POKEMON) {
             return;
         }
         if (other->CanCollideWithPlayer() == FALSE) {
@@ -5606,7 +5607,7 @@ void Player::OnCollide(CollCommon *other) {
         if (self->mNoHitTimer != 0) {
             return;
         }
-        if (type != 32) {
+        if (type != COLLISION_KIND_FIELD_POKEMON) {
             return;
         }
         if (other->CanCollideWithPlayer() == FALSE) {

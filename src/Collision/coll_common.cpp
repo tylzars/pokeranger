@@ -129,7 +129,7 @@ void CollideWithFollowing(CollCommon *object) {
         }
         s32 typeBits = object->mKindBits | other->mKindBits;
         // Two pairs of object kinds allow some slack in height.
-        if (typeBits == 0x21) {
+        if (typeBits == (COLLISION_KIND_PLAYER | COLLISION_KIND_FIELD_POKEMON)) {
             if (IsOverlappingWithHeightSlack(shape, &other->mShape, COLLISION_HEIGHT_SLACK) == FALSE) {
                 continue;
             }
@@ -139,7 +139,7 @@ void CollideWithFollowing(CollCommon *object) {
             if ((object->mKindBits & other->mTargetMask) != 0) {
                 other->OnCollide(object);
             }
-        } else if (typeBits == 0x24) {
+        } else if (typeBits == (COLLISION_KIND_PARTY_NPC | COLLISION_KIND_FIELD_POKEMON)) {
             if (IsOverlappingWithHeightSlack(shape, &other->mShape, COLLISION_HEIGHT_SLACK) == FALSE) {
                 continue;
             }
@@ -200,8 +200,8 @@ BOOL PushOutOfCharacters(CollCommon &object, Vec3 *newPosition, Vec3 *pushedPosi
         if (owner->IsHiddenOutOfPlay() != FALSE) {
             continue;
         }
-        if (other->mKindBits != 2) {
-            if (other->mKindBits != 0x20) {
+        if (other->mKindBits != COLLISION_KIND_NPC) {
+            if (other->mKindBits != COLLISION_KIND_FIELD_POKEMON) {
                 continue;
             }
             if ((owner->mCharacterFlags & 0x80000) == 0) {
