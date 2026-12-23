@@ -3498,45 +3498,12 @@ Party *ConstructParty(Party *party) {
     return party;
 }
 
-GameData::GameData() {
+GameData::GameData() : mUnk_56e0(0) {
     CompressibleFile compressibleFile;
     DataFile dataFile;
-    PlayerRecord *record;
     Party *parties;
-    s32 i;
-    s32 j;
-    s32 k;
     u32 fileDataSize;
     void *fileData;
-    mUnk_56e0 = 0;
-    record = mPlayerRecords;
-    record->mPlayerKind = 0;
-    record->mExperience = 0;
-    record->mRank = 1;
-    record->mLevel = 1;
-    record->mReviveCount = 1;
-    record->mHp = 1;
-    record->mUnk_9e6 = 100;
-    record->mLineLengthLimit = 100;
-    record->mReviveMax = 1;
-    record->mHpMax = 1;
-    record->mPokemonMax = 2;
-    record->mName[0] = 0;
-    for (i = 0; i < 0x100; i++) {
-        record->mVariables[i] = 0;
-    }
-    for (j = 0; j < 0x7b; j++) {
-        record->mSecondaryVariables[j] = 0;
-    }
-    for (k = 0; k < 0x25; k++) {
-        record->mTrialClearFlags[k] = 0;
-    }
-    for (j = 0; j < 0xd6; j++) {
-        record->mZukanStates[j] = ZUKAN_STATE_NONE;
-    }
-    for (k = 0; k < 0x31; k++) {
-        record->mUnk_70b[k] = 0;
-    }
     parties = mParties;
     __cxa_vec_ctor(parties, 1, 0x1340, (void (*)(void *)) ConstructParty, (void (*)(void *)) DestructParty);
     InitParty(parties, 0);

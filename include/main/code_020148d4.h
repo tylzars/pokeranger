@@ -328,6 +328,38 @@ struct MissionRecord {
 };
 
 struct PlayerRecord {
+    PlayerRecord() {
+        s32 i;
+        s32 j;
+        s32 k;
+        mPlayerKind = 0;
+        mExperience = 0;
+        mRank = 1;
+        mLevel = 1;
+        mReviveCount = 1;
+        mHp = 1;
+        mUnk_9e6 = 100;
+        mLineLengthLimit = 100;
+        mReviveMax = 1;
+        mHpMax = 1;
+        mPokemonMax = 2;
+        mName[0] = 0;
+        for (i = 0; i < 0x100; i++) {
+            mVariables[i] = 0;
+        }
+        for (j = 0; j < 0x7b; j++) {
+            mSecondaryVariables[j] = 0;
+        }
+        for (k = 0; k < 0x25; k++) {
+            mTrialClearFlags[k] = 0;
+        }
+        for (j = 0; j < 0xd6; j++) {
+            mZukanStates[j] = ZUKAN_STATE_NONE;
+        }
+        for (k = 0; k < 0x31; k++) {
+            mUnk_70b[k] = 0;
+        }
+    }
     void UpdateZukanAllCapturedFlag();
     u32 GetItemFlag(u32 b);
     void SetItemFlag(u32 b, u32 c);
