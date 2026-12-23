@@ -914,16 +914,16 @@ _Z17ConvertLineLengthx kind:function(thumb,size=0x24) addr:0x0201a764
 _Z21ConvertRiddenDistancex kind:function(thumb,size=0x28) addr:0x0201a788
 _Z21ConvertWalkedDistancex kind:function(thumb,size=0x28) addr:0x0201a7b0
 _Z28CopyDeliveriesToScenarioListP11MissionData kind:function(thumb,size=0xd0) addr:0x0201a7d8
-_Z13func_0201a8a8P11MissionDataiii kind:function(thumb,size=0x5a) addr:0x0201a8a8
-_Z13func_0201a904P11MissionDataiiPcS1_S1_ kind:function(thumb,size=0x28) addr:0x0201a904
+_Z21DoesMissionPathDifferP11MissionDataiii kind:function(thumb,size=0x5a) addr:0x0201a8a8
+_Z19GetMissionFilePathsP11MissionDataiiPcS1_S1_ kind:function(thumb,size=0x28) addr:0x0201a904
 _Z24FindYakuHelpDoneScriptIdP11MissionDataP8Yakumono kind:function(thumb,size=0x15c) addr:0x0201a92c
 _Z22FindYakuQueuedScriptIdP11MissionDataP9Character kind:function(thumb,size=0x15c) addr:0x0201aa88
 _Z17FindYakuMessageIdP11MissionDataP9Character kind:function(thumb,size=0x15c) addr:0x0201abe4
 _Z16FindYakuScriptIdP11MissionDataP9Character kind:function(thumb,size=0x15c) addr:0x0201ad40
 _Z17FindMapExitScriptP11MissionDataiiPjPh kind:function(thumb,size=0xac) addr:0x0201ae9c
 _Z20FindMapArrivalScriptP11MissionDataiiPj kind:function(thumb,size=0x9c) addr:0x0201af48
-_Z13func_0201afe4P11MissionDataii kind:function(thumb,size=0xa4) addr:0x0201afe4
-_Z13func_0201b088P11MissionData kind:function(thumb,size=0xec) addr:0x0201b088
+_Z14LoadMapMissionP11MissionDataii kind:function(thumb,size=0xa4) addr:0x0201afe4
+_Z20LoadRequestedMissionP11MissionData kind:function(thumb,size=0xec) addr:0x0201b088
 _Z15LoadMissionFileP11MissionData kind:function(thumb,size=0x6e0) addr:0x0201b174
 _Z21DeleteDeliveryMissionP11MissionData kind:function(thumb,size=0x6c) addr:0x0201b854
 _Z17UnloadMissionFileP11MissionData kind:function(thumb,size=0x40) addr:0x0201b8c0
@@ -940,7 +940,7 @@ _Z14CheckConditionPvP9Condition kind:function(thumb,size=0x98) addr:0x0201c184
 _Z11GetVariablePvj kind:function(thumb,size=0x108) addr:0x0201c21c
 _Z11SetVariablePvjj kind:function(thumb,size=0x100) addr:0x0201c324
 _Z20UpdateMissionScriptsP12MissionState kind:function(thumb,size=0x18) addr:0x0201c424
-_Z13func_0201c43cP12MissionState kind:function(thumb,size=0x30) addr:0x0201c43c
+_Z20GetMissionSoundSeqIdP12MissionState kind:function(thumb,size=0x30) addr:0x0201c43c
 _Z16CreateMissionMapP12MissionState kind:function(thumb,size=0x1e0) addr:0x0201c46c
 _ZN7ModeMgr17StartScriptThreadEiiP9Character kind:function(thumb,size=0x1c) addr:0x0201c64c
 _ZN8ModeBase17StartScriptThreadEiiP9Character kind:function(thumb,size=0x2) addr:0x0201c668
@@ -4119,8 +4119,8 @@ _ZN8Yakumono10UpdateAnimEv kind:function(arm,size=0x1cc) addr:0x02092a58
 _Z17CheckYakumonoHitsP8Yakumono kind:function(arm,size=0xe0) addr:0x02092c24
 _ZN8Yakumono18UpdateCurrentStateEv kind:function(arm,size=0x8e8) addr:0x02092d04
 _Z27SetYakumonoVolumeByDistanceP8Yakumono kind:function(arm,size=0xac) addr:0x020935ec
-_Z13func_02093698P8Yakumonoi kind:function(arm,size=0x34) addr:0x02093698
-_Z13func_020936ccP8Yakumonoi kind:function(arm,size=0x38) addr:0x020936cc
+_Z17StopYakumonoSoundP8Yakumonoi kind:function(arm,size=0x34) addr:0x02093698
+_Z17PlayYakumonoSoundP8Yakumonoi kind:function(arm,size=0x38) addr:0x020936cc
 _Z28RecordPlayerYakumonoReactionP8Yakumonoi kind:function(arm,size=0xb8) addr:0x02093704
 _Z18DrawYakumonoExtrasP8Yakumono kind:function(arm,size=0x5c) addr:0x020937bc
 _Z21AdvanceYakumonoExtrasP8Yakumono kind:function(arm,size=0x214) addr:0x02093818
@@ -4575,7 +4575,7 @@ _ZN12ScriptThread18NopScriptCommand54Ei kind:function(thumb,size=0x4) addr:0x020
 _ZN12ScriptThread21ScriptTurnPlayerToNpcEi kind:function(thumb,size=0x80) addr:0x020a344c
 _ZN12ScriptThread27ScriptTurnPlayerToDirectionEi kind:function(thumb,size=0x70) addr:0x020a34cc
 _ZN12ScriptThread19ScriptSetPlayerWaitEi kind:function(thumb,size=0x44) addr:0x020a353c
-_ZN12ScriptThread13func_020a3580Ei kind:function(thumb,size=0x80) addr:0x020a3580
+_ZN12ScriptThread28ScriptWalkPlayerToMapPoint50Ei kind:function(thumb,size=0x80) addr:0x020a3580
 _ZN12ScriptThread26ScriptWalkPlayerToMapPointEi kind:function(thumb,size=0x80) addr:0x020a3600
 _ZN12ScriptThread23ScriptFindYakumonoIndexEi kind:function(thumb,size=0x30) addr:0x020a3680
 _ZN12ScriptThread22ScriptFindPokemonIndexEi kind:function(thumb,size=0x30) addr:0x020a36b0
@@ -6588,7 +6588,7 @@ gSetDelivery006DatName kind:data(any) addr:0x020e51a8 local
 @9807 kind:data(any) addr:0x020e5200 local
 @10259 kind:data(any) addr:0x020e5210 local
 gEmptyPathString kind:data(any) addr:0x020e5220 local
-data_020e5224 kind:data(any) addr:0x020e5224 local
+gMissionDir kind:data(any) addr:0x020e5224 local
 @6864 kind:data(any) addr:0x020e5230 local
 @6865 kind:data(any) addr:0x020e5240 local
 @5933 kind:data(any) addr:0x020e5250 local

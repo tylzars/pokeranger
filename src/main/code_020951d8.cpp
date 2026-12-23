@@ -225,9 +225,9 @@ void ExecYakumonoCommands(YakumonoCommandRunner *commands, AnimChannel *channel,
                 break;
             case 26:
                 if (channel->mCommand->mArg1 == 0) {
-                    func_02093698(yakumono, channel->mCommand->mArg2);
+                    StopYakumonoSound(yakumono, channel->mCommand->mArg2);
                 } else {
-                    func_020936cc(yakumono, channel->mCommand->mArg1);
+                    PlayYakumonoSound(yakumono, channel->mCommand->mArg1);
                 }
                 break;
             case 27:

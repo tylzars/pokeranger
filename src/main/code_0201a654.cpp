@@ -24,9 +24,9 @@
 #pragma explicit_zero_data on
 static char gEmptyPathString[] = "";
 #pragma explicit_zero_data reset
-static char data_020e5224[] = "mission/";
+static char gMissionDir[] = "mission/";
 
-s32 func_0201b088(MissionData *data) {
+s32 LoadRequestedMission(MissionData *data) {
     MissionData *view;
     s32 scenarioIndex;
     ScenarioListEntry *entry;
@@ -42,7 +42,7 @@ s32 func_0201b088(MissionData *data) {
                     scenarioIndex = 0;
                 }
                 entry = view->mScenarioList + scenarioIndex;
-                func_020d59ac(data->mFilePath, data_020e5224);
+                func_020d59ac(data->mFilePath, gMissionDir);
                 func_020d5918(data->mFilePath, entry->mFileStem);
                 func_020d59ac(data->mScriptFilePath, "mission/script_");
                 func_020d5918(data->mScriptFilePath, entry->mFileStem);
@@ -55,7 +55,7 @@ s32 func_0201b088(MissionData *data) {
                     scenarioIndex = 0;
                 }
                 entry = view->mScenarioList + scenarioIndex;
-                func_020d59ac(data->mFilePath, data_020e5224);
+                func_020d59ac(data->mFilePath, gMissionDir);
                 func_020d5918(data->mFilePath, entry->mFileStem);
             }
         }
@@ -64,24 +64,24 @@ s32 func_0201b088(MissionData *data) {
     return 0;
 }
 
-void func_0201afe4(MissionData *data, s32 playerIndex, s32 mapId) {
+void LoadMapMission(MissionData *data, s32 playerIndex, s32 mapId) {
     char path[64];
     char scriptPath[64];
     char paramPath[64];
 
     UnloadMissionFile(data);
     data->mMissionId = 0x1000;
-    func_0201a904(gMissionData, playerIndex, mapId, path, scriptPath, paramPath);
+    GetMissionFilePaths(gMissionData, playerIndex, mapId, path, scriptPath, paramPath);
     if (strlen((const u8 *) path) != 0) {
-        func_020d59ac(data->mFilePath, data_020e5224);
+        func_020d59ac(data->mFilePath, gMissionDir);
         func_020d5918(data->mFilePath, path);
     }
     if (strlen((const u8 *) scriptPath) != 0) {
-        func_020d59ac(data->mScriptFilePath, data_020e5224);
+        func_020d59ac(data->mScriptFilePath, gMissionDir);
         func_020d5918(data->mScriptFilePath, scriptPath);
     }
     if (strlen((const u8 *) paramPath) != 0) {
-        func_020d59ac(data->mParamFilePath, data_020e5224);
+        func_020d59ac(data->mParamFilePath, gMissionDir);
         func_020d5918(data->mParamFilePath, paramPath);
     }
     LoadMissionFile(data);
@@ -305,14 +305,14 @@ s32 FindYakuHelpDoneScriptId(MissionData *data, Yakumono *yakumono) {
     return 0;
 }
 
-s32 func_0201a904(MissionData *data, s32 playerIndex, s32 mapId, char *path, char *scriptPath, char *paramPath) {
+s32 GetMissionFilePaths(MissionData *data, s32 playerIndex, s32 mapId, char *path, char *scriptPath, char *paramPath) {
     func_020d59ac(path, gEmptyPathString);
     func_020d59ac(scriptPath, gEmptyPathString);
     func_020d59ac(paramPath, gEmptyPathString);
     return 1;
 }
 
-BOOL func_0201a8a8(MissionData *data, s32 playerIndex, s32 mapId, s32 newMapId) {
+BOOL DoesMissionPathDiffer(MissionData *data, s32 playerIndex, s32 mapId, s32 newMapId) {
     char path[64];
     char scriptPath[64];
     char paramPath[64];
@@ -320,8 +320,8 @@ BOOL func_0201a8a8(MissionData *data, s32 playerIndex, s32 mapId, s32 newMapId) 
     char otherScriptPath[64];
     char otherParamPath[64];
 
-    func_0201a904(data, playerIndex, mapId, path, scriptPath, paramPath);
-    func_0201a904(data, playerIndex, newMapId, otherPath, otherScriptPath, otherParamPath);
+    GetMissionFilePaths(data, playerIndex, mapId, path, scriptPath, paramPath);
+    GetMissionFilePaths(data, playerIndex, newMapId, otherPath, otherScriptPath, otherParamPath);
     return func_020d580c(path, otherPath) != 0 || func_020d580c(scriptPath, otherScriptPath) != 0 ||
            func_020d580c(paramPath, otherParamPath) != 0;
 }

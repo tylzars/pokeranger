@@ -261,7 +261,7 @@ ScriptStepFunc gScriptCommandTable[234] = {&ScriptThread::ScriptAdd,
                                            &ScriptThread::ScriptPlaceCharacterAtRecord,
                                            &ScriptThread::ScriptGetPlayerCharacterIndex,
                                            &ScriptThread::ScriptWalkPlayerToMapPoint,
-                                           &ScriptThread::func_020a3580,
+                                           &ScriptThread::ScriptWalkPlayerToMapPoint50,
                                            &ScriptThread::ScriptSetPlayerWait,
                                            &ScriptThread::ScriptTurnPlayerToDirection,
                                            &ScriptThread::ScriptTurnPlayerToNpc,
@@ -1597,7 +1597,7 @@ s32 ScriptThread::ScriptWalkPlayerToMapPoint(s32) {
     return 3;
 }
 
-s32 ScriptThread::func_020a3580(s32) {
+s32 ScriptThread::ScriptWalkPlayerToMapPoint50(s32) {
     s32 pointId = mStack[mStackTop--];
     Character *player = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
     if (player != NULL) {

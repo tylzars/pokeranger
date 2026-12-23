@@ -420,7 +420,7 @@ void RecordPlayerYakumonoReaction(Yakumono *yakumono, s32 partyIndex) {
     }
 }
 
-void func_020936cc(Yakumono *yakumono, s32 number) {
+void PlayYakumonoSound(Yakumono *yakumono, s32 number) {
     if (number < 200) {
         (&yakumono->mFgmHandle)->Play(number);
     } else {
@@ -428,7 +428,7 @@ void func_020936cc(Yakumono *yakumono, s32 number) {
     }
 }
 
-void func_02093698(Yakumono *yakumono, s32 fadeFrames) {
+void StopYakumonoSound(Yakumono *yakumono, s32 fadeFrames) {
     (&yakumono->mFgmHandle)->Stop(fadeFrames);
     StopSharedStream(&yakumono->mStreamSound, fadeFrames);
 }

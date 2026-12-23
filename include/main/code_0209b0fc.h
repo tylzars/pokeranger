@@ -217,7 +217,7 @@ struct ScriptThread {
     s32 ScriptSetCharacterControlWait(s32 b);
     s32 ScriptWaitCharacterControl(s32 b);
     s32 ScriptTurnPlayerToDirection(s32 b);
-    s32 func_020a3580(s32 b);
+    s32 ScriptWalkPlayerToMapPoint50(s32 b);
     s32 ScriptWalkPlayerToMapPoint(s32 b);
     s32 ScriptGetPlayerCharacterIndex(s32 b);
     s32 ScriptWalkCharacterToMapPoint(s32 b);

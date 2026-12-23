@@ -259,7 +259,7 @@ Map *CreateMissionMap(MissionState *state) {
     return map;
 }
 
-s32 func_0201c43c(MissionState *state) {
+s32 GetMissionSoundSeqId(MissionState *state) {
     MissionInfo *info;
     s32 i = state->mMissionInfoIndex;
     MissionDataView *loadedData = gMissionData->mLoadedData;
@@ -269,7 +269,7 @@ s32 func_0201c43c(MissionState *state) {
         info = 0;
     }
     if (info != 0) {
-        return info->mUnk_04;
+        return info->mSoundSeqId;
     }
     return 0;
 }

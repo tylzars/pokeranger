@@ -34,12 +34,12 @@ MissionState *ReleaseMissionState(MissionState *state);
 void SaveMissionState(MissionState *state, SaveData *save);
 s32 DirectionToAngle(s32 direction);
 Map *CreateMissionMap(MissionState *state);
-s32 func_0201c43c(MissionState *state);
+s32 GetMissionSoundSeqId(MissionState *state);
 void UpdateMissionScripts(MissionState *state);
 
 struct MissionInfo {
     /* 00 */ s32 mMapId;
-    /* 04 */ s32 mUnk_04;
+    /* 04 */ s32 mSoundSeqId;
     /* 08 */ s32 mStartEventId;
     /* 0c */ s32 mStartPointIds[5];
 };

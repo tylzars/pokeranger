@@ -69,13 +69,13 @@ s32 ConvertRiddenDistance(s64 value);
 s32 ConvertWalkedDistance(s64 value);
 
 void CopyDeliveriesToScenarioList(MissionData *data);
-BOOL func_0201a8a8(MissionData *data, s32 playerIndex, s32 mapId, s32 newMapId);
-s32 func_0201a904(MissionData *data, s32 playerIndex, s32 mapId, char *path, char *scriptPath, char *paramPath);
+BOOL DoesMissionPathDiffer(MissionData *data, s32 playerIndex, s32 mapId, s32 newMapId);
+s32 GetMissionFilePaths(MissionData *data, s32 playerIndex, s32 mapId, char *path, char *scriptPath, char *paramPath);
 s32 FindYakuHelpDoneScriptId(MissionData *data, Yakumono *yakumono);
 s32 FindYakuQueuedScriptId(MissionData *data, Character *character);
 s32 FindYakuMessageId(MissionData *data, Character *character);
 s32 FindYakuScriptId(MissionData *data, Character *character);
 BOOL FindMapExitScript(MissionData *data, s32 mapId, s32 exitIndex, u32 *scriptId, u8 *allowsChange);
 BOOL FindMapArrivalScript(MissionData *data, s32 mapId, s32 arrivalIndex, u32 *scriptId);
-void func_0201afe4(MissionData *data, s32 playerIndex, s32 mapId);
-s32 func_0201b088(MissionData *data);
+void LoadMapMission(MissionData *data, s32 playerIndex, s32 mapId);
+s32 LoadRequestedMission(MissionData *data);

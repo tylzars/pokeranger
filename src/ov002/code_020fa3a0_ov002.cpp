@@ -1032,7 +1032,7 @@ FactoryBase *ModeField::UpdateMode() {
         }
         CreatePlayers();
         ResetPlayerValues(gGameData->mLocalPlayerIndex);
-        mLoadResult = func_0201b088(gMissionData);
+        mLoadResult = LoadRequestedMission(gMissionData);
         if (mLoadResult != 1 && mLoadResult != 0) {
             mSaveStep = 0;
             mState = MODE_FIELD_STATE_LOAD_ERROR;
@@ -1067,7 +1067,7 @@ FactoryBase *ModeField::UpdateMode() {
                 Unk0210a8c0C m = (Unk0210a8c0C) c->mMapId;
                 s32 t = GetMapSoundSeqId(gMapMgr, m, c);
                 if (mMissionState != 0) {
-                    s32 missionSoundSeqId = func_0201c43c(mMissionState);
+                    s32 missionSoundSeqId = GetMissionSoundSeqId(mMissionState);
                     if (missionSoundSeqId == 0x270f) {
                         t = 0x11000;
                     } else if (missionSoundSeqId != 0) {
@@ -1111,7 +1111,7 @@ FactoryBase *ModeField::UpdateMode() {
                 ::operator delete(p);
             }
         }
-        func_0201afe4(gMissionData, mReloadPlayer, mReloadMapId);
+        LoadMapMission(gMissionData, mReloadPlayer, mReloadMapId);
         l = *OFFSET_PTR(Unk0210a8c0B, gGameData, 0x741c);
         {
             const MissionData *h = gMissionData;
@@ -5461,7 +5461,7 @@ s32 UpdateFieldPlayer(FieldPlayer *a) {
                 if (GetMissionState()->mUnk_0d == 0) {
                     MissionData *x = GetMissionData();
                     if (x->IsMissionNonFreeByIdOrFirstFlag() == 0 && x->IsMissionNonFreeBySecondFlag() == 0 &&
-                        func_0201a8a8(gMissionData, a->mPlayerIndex, h, g) != 0) {
+                        DoesMissionPathDiffer(gMissionData, a->mPlayerIndex, h, g) != 0) {
                         a->mModeField->RequestMissionReload(a->mPlayerIndex, g);
                         a->mState = FIELD_PLAYER_STATE_MAP_RELEASED;
                         goto block_45;

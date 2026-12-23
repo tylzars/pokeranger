@@ -37,8 +37,8 @@ void AdvanceYakumonoExtraSpawn(Yakumono *yakumono);
 void AdvanceYakumonoExtras(Yakumono *yakumono);
 void DrawYakumonoExtras(Yakumono *yakumono);
 void RecordPlayerYakumonoReaction(Yakumono *yakumono, s32 partyIndex);
-void func_020936cc(Yakumono *yakumono, s32 number);
-void func_02093698(Yakumono *yakumono, s32 fadeFrames);
+void PlayYakumonoSound(Yakumono *yakumono, s32 number);
+void StopYakumonoSound(Yakumono *yakumono, s32 fadeFrames);
 void SetYakumonoVolumeByDistance(Yakumono *yakumono);
 
 BOOL HasYakumonoSegmentChain(Yakumono *yakumono);

@@ -249,7 +249,6 @@ struct Unk020737c8D {
     /* 23 */ u8 pad_23[0x1];
 };
 
-
 void func_0207107c(MenuMgr *a, s32 b);
 void DrawMenuMgr(MenuMgr *mgr);
 void func_02071104(MenuMgr *mgr);
@@ -278,7 +277,6 @@ void LoadContestObjs(MenuContest *owner);
 void LoadContestBg(MenuContest *menu);
 s32 GetContestPick(MenuContest *menu, s32 x, s32 y);
 extern s32 gMenuKeysEnabled;
-
 
 class TouchShadowObj : public Obj {
 public:
