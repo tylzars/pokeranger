@@ -25,23 +25,23 @@ MissionState *gMissionState;
 #pragma thumb on
 
 MissionState *InitMissionState(MissionState *state, MissionState *request, SaveData *save) {
-    state->mUnk_14 = NULL;
+    state->mScriptMgr = NULL;
     state->mUnk_18 = 0;
     state->mUnk_1c = 0;
     state->mUnk_20 = 0;
-    state->mUnk_24 = 0;
-    state->mUnk_28 = 0;
+    state->mRestartScriptId = 0;
+    state->mRestartMessageId = 0;
     gMissionState = state;
-    state->mUnk_10 = 0;
-    state->mUnk_08 = 0;
+    state->mLoadedData = 0;
+    state->mMapId = 0;
     state->mUnk_18 = 0x29;
     state->mUnk_1c = 1;
     state->mUnk_20 = 0;
-    state->mUnk_2c = 0;
+    state->mMoveEventId = 0;
     state->mMissionId = request->mMissionId;
-    state->mUnk_04 = request->mUnk_04;
-    state->mUnk_08 = request->mUnk_08;
-    state->mUnk_0c = request->mUnk_0c;
+    state->mMissionInfoIndex = request->mMissionInfoIndex;
+    state->mMapId = request->mMapId;
+    state->mIsFreeMode = request->mIsFreeMode;
     state->mUnk_0d = request->mUnk_0d;
     if (request->mMissionId >= 0x1000) {
         Unk020f18b4 *d = gMissionData;
@@ -51,11 +51,11 @@ MissionState *InitMissionState(MissionState *state, MissionState *request, SaveD
             t = 0;
         }
         e = d->mScenarioList + t;
-        state->mUnk_04 = e->mUnk_4c;
-        state->mUnk_0c = e->mUnk_20 == 0 && e->mUnk_21 == 0;
+        state->mMissionInfoIndex = e->mUnk_4c;
+        state->mIsFreeMode = e->mUnk_20 == 0 && e->mUnk_21 == 0;
     }
-    state->mUnk_10 = gMissionData->mLoadedData;
-    if (state->mUnk_10 != 0) {
+    state->mLoadedData = gMissionData->mLoadedData;
+    if (state->mLoadedData != 0) {
         ScriptMgr *t = (ScriptMgr *) ::operator new(0x46c);
         if (t != 0) {
             s16 v = gMissionData->mUnk_000;
@@ -64,16 +64,16 @@ MissionState *InitMissionState(MissionState *state, MissionState *request, SaveD
             }
             t = InitScriptMgr(t, 5, v);
         }
-        state->mUnk_14 = t;
+        state->mScriptMgr = t;
     }
     if (save != 0 && save->mMissionState.mIsWritten != 0) {
         state->mUnk_18 = save->mMissionState.mUnk_14;
         state->mUnk_1c = save->mMissionState.mUnk_18;
         state->mUnk_20 = save->mMissionState.mUnk_1c;
-        state->mUnk_24 = save->mMissionState.mRestartScriptId;
-        state->mUnk_28 = save->mMissionState.mRestartMessageId;
-        CopyMissionVariablesFromSaveData((MissionData *) gMissionData, (Unk0201b854A *) save);
-    } else if (state->mUnk_0c == 0) {
+        state->mRestartScriptId = save->mMissionState.mRestartScriptId;
+        state->mRestartMessageId = save->mMissionState.mRestartMessageId;
+        CopyMissionVariablesFromSaveData((MissionData *) gMissionData, (SavedVariablesView *) save);
+    } else if (state->mIsFreeMode == 0) {
         ClearMissionVariables((MissionData *) gMissionData);
     }
     u32 t = request->mMissionId;
@@ -128,7 +128,7 @@ MissionState *InitMissionState(MissionState *state, MissionState *request, SaveD
 MissionState *ReleaseMissionState(MissionState *state) {
     ScriptMgr *p;
     gMissionState = NULL;
-    p = state->mUnk_14;
+    p = state->mScriptMgr;
     if (p != NULL) {
         if (p != NULL) {
             ReleaseScriptMgr(p);
@@ -142,15 +142,15 @@ void SaveMissionState(MissionState *state, SaveData *save) {
     s32 i;
     save->mMissionState.mIsWritten = 1;
     save->mMissionState.mMissionId = state->mMissionId;
-    save->mMissionState.mMissionInfoIndex = state->mUnk_04;
-    save->mMissionState.mMapId = state->mUnk_08;
-    save->mMissionState.mIsFreeMode = state->mUnk_0c;
+    save->mMissionState.mMissionInfoIndex = state->mMissionInfoIndex;
+    save->mMissionState.mMapId = state->mMapId;
+    save->mMissionState.mIsFreeMode = state->mIsFreeMode;
     save->mMissionState.mUnk_11 = state->mUnk_0d;
     save->mMissionState.mUnk_14 = state->mUnk_18;
     save->mMissionState.mUnk_18 = state->mUnk_1c;
     save->mMissionState.mUnk_1c = state->mUnk_20;
-    save->mMissionState.mRestartScriptId = state->mUnk_24;
-    save->mMissionState.mRestartMessageId = state->mUnk_28;
+    save->mMissionState.mRestartScriptId = state->mRestartScriptId;
+    save->mMissionState.mRestartMessageId = state->mRestartMessageId;
     for (i = 0; i < 32; i++) {
         save->mMissionState.mVariables[i] = gMissionData->mUnk_004[i & 0xffff];
     }
@@ -179,90 +179,90 @@ void ModeMgr::func_v111(s32 b, s32 c, Unk02003260A *d) {
 }
 
 Map *CreateMissionMap(MissionState *state) {
-    Party *g;
-    Vec3 z;
+    Party *party;
+    Vec3 zero;
     Unk0201c46cA params;
-    Map *r;
+    Map *map;
     MissionInfo *info;
     s32 player;
-    s32 entry = state->mUnk_04;
-    Unk020f18b4 *d = gMissionData;
-    s32 f = 0;
-    if (d->mLoadedData != NULL) {
-        f = d->mLoadedData->mUnk_00 != 0;
+    s32 entry = state->mMissionInfoIndex;
+    Unk020f18b4 *missionData = gMissionData;
+    s32 hasInfo = 0;
+    if (missionData->mLoadedData != NULL) {
+        hasInfo = missionData->mLoadedData->mUnk_00 != 0;
     }
-    if (f != 0) {
-        info = &d->mLoadedData->mUnk_00[entry];
+    if (hasInfo != 0) {
+        info = &missionData->mLoadedData->mUnk_00[entry];
     } else {
         info = NULL;
     }
-    if (state->mUnk_08 != 0) {
-        params.mUnk_00 = state->mUnk_08;
+    if (state->mMapId != 0) {
+        params.mMapId = state->mMapId;
     } else if (info != 0) {
-        params.mUnk_00 = info->mMapId;
+        params.mMapId = info->mMapId;
     } else {
-        params.mUnk_00 = 0x1d;
+        params.mMapId = 0x1d;
     }
     params.mUnk_08 = 2;
-    params.mUnk_0c = 1;
-    params.mUnk_0d = state->mUnk_0c;
+    params.mReusesLoadedMap = 1;
+    params.mIsFreeMode = state->mIsFreeMode;
     params.mUnk_0f = 0;
     if (state->mUnk_0d != 0) {
         params.mUnk_0e = 1;
         params.mUnk_04 = state->mMissionId;
         params.mUnk_10 = state->mMissionId == 0;
     } else {
-        s32 y;
+        s32 number;
         params.mUnk_0e = 0;
-        y = d->mUnk_000;
-        if (y >= 0x1000) {
-            y = (s32) (y - 0x1000);
-            if (y < 0) {
-                y = 0;
+        number = missionData->mUnk_000;
+        if (number >= 0x1000) {
+            number = (s32) (number - 0x1000);
+            if (number < 0) {
+                number = 0;
             }
-            y = gMissionData->mScenarioList[y].mUnk_2a;
+            number = gMissionData->mScenarioList[number].mUnk_2a;
         }
-        params.mUnk_04 = y;
+        params.mUnk_04 = number;
         params.mUnk_10 = 0;
     }
-    r = func_02047814(gMapMgr, (Unk0204efa8A *) &params, (Unk020519ccB *) 0);
-    z.x = 0;
-    z.y = 0;
-    z.z = 0;
+    map = func_02047814(gMapMgr, (Unk0204efa8A *) &params, (Unk020519ccB *) 0);
+    zero.x = 0;
+    zero.y = 0;
+    zero.z = 0;
     if (info != NULL) {
         for (player = 0; player < gGameData->mPlayerCount; player++) {
-            MapRecord *q = NULL;
-            s32 v = info->mStartPointIds[player];
-            if (v != ~z.z) {
-                if (v == 0) {
-                    v = 1;
+            MapRecord *point = NULL;
+            s32 pointId = info->mStartPointIds[player];
+            if (pointId != ~zero.z) {
+                if (pointId == 0) {
+                    pointId = 1;
                 }
-                q = r->GetMapRecord(v);
+                point = map->GetMapRecord(pointId);
             }
-            if (q != 0) {
-                Vec3 u = func_02050244(r, q);
-                g = &gGameData->mParties[player];
-                SetPartyPosition(g, &u, DirectionToAngle(q->mUnk_0a));
+            if (point != 0) {
+                Vec3 startPosition = func_02050244(map, point);
+                party = &gGameData->mParties[player];
+                SetPartyPosition(party, &startPosition, DirectionToAngle(point->mUnk_0a));
             } else {
-                Vec3 w = FindStartPosition(r);
-                SetPartyPosition(&gGameData->mParties[player], &w, z.y);
+                Vec3 fallbackPosition = FindStartPosition(map);
+                SetPartyPosition(&gGameData->mParties[player], &fallbackPosition, zero.y);
             }
         }
         if (info->mStartEventId != 0) {
             data_020f18c8->vfunc_111(gGameData->mLocalPlayerIndex, info->mStartEventId, 0);
         }
     } else {
-        Vec3 x = FindStartPosition(r);
+        Vec3 defaultPosition = FindStartPosition(map);
         for (player = 0; player < gGameData->mPlayerCount; player++) {
-            SetPartyPosition(&(*(GameData **) &gGameData)->mParties[player], &x, 0);
+            SetPartyPosition(&(*(GameData **) &gGameData)->mParties[player], &defaultPosition, 0);
         }
     }
-    return r;
+    return map;
 }
 
 s32 func_0201c43c(MissionState *a) {
     MissionInfo *t;
-    s32 i = a->mUnk_04;
+    s32 i = a->mMissionInfoIndex;
     Unk020f18b4B *u = gMissionData->mLoadedData;
     if (u != 0 && u->mUnk_00 != 0) {
         t = &u->mUnk_00[i];
@@ -275,8 +275,8 @@ s32 func_0201c43c(MissionState *a) {
     return 0;
 }
 
-void func_0201c424(MissionState *a) {
-    if (a->mUnk_10 != 0 && a->mUnk_14 != 0) {
-        ExecScriptThreads(a->mUnk_14);
+void UpdateMissionScripts(MissionState *state) {
+    if (state->mLoadedData != 0 && state->mScriptMgr != 0) {
+        ExecScriptThreads(state->mScriptMgr);
     }
 }

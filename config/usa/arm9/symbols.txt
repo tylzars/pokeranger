@@ -929,17 +929,17 @@ _Z21DeleteDeliveryMissionP11MissionData kind:function(thumb,size=0x6c) addr:0x02
 _Z17UnloadMissionFileP11MissionData kind:function(thumb,size=0x40) addr:0x0201b8c0
 _Z18ReleaseMissionDataP11MissionData kind:function(thumb,size=0x44) addr:0x0201b900
 _Z15InitMissionDataP11MissionData kind:function(thumb,size=0x128) addr:0x0201b944
-_Z32CopyMissionVariablesFromSaveDataP11MissionDataP12Unk0201b854A kind:function(thumb,size=0x38) addr:0x0201ba6c
+_Z32CopyMissionVariablesFromSaveDataP11MissionDataP18SavedVariablesView kind:function(thumb,size=0x38) addr:0x0201ba6c
 _Z21ClearMissionVariablesP11MissionData kind:function(thumb,size=0x22) addr:0x0201baa4
 _Z17FindStartPositionP3Map kind:function(thumb,size=0x1b4) addr:0x0201bac8
-_Z13func_0201bc7cP12MissionStateiP3MapP4Vec3 kind:function(thumb,size=0xf8) addr:0x0201bc7c
+_Z18CheckTouchTriggersP12MissionStateiP3MapP4Vec3 kind:function(thumb,size=0xf8) addr:0x0201bc7c
 _Z17CheckMoveTriggersP12MissionStateiP3MapP4Vec3S4_i kind:function(thumb,size=0x1b8) addr:0x0201bd74
 _Z23AreTriggerConditionsMetPvP11AreaTrigger kind:function(thumb,size=0x46) addr:0x0201bf2c
 _Z16IsPointInTriggerP12MissionStateP11AreaTriggerP4Vec3S4_ kind:function(thumb,size=0x20e) addr:0x0201bf74
 _Z14CheckConditionPvP9Condition kind:function(thumb,size=0x98) addr:0x0201c184
 _Z11GetVariablePvj kind:function(thumb,size=0x108) addr:0x0201c21c
 _Z11SetVariablePvjj kind:function(thumb,size=0x100) addr:0x0201c324
-_Z13func_0201c424P12MissionState kind:function(thumb,size=0x18) addr:0x0201c424
+_Z20UpdateMissionScriptsP12MissionState kind:function(thumb,size=0x18) addr:0x0201c424
 _Z13func_0201c43cP12MissionState kind:function(thumb,size=0x30) addr:0x0201c43c
 _Z16CreateMissionMapP12MissionState kind:function(thumb,size=0x1e0) addr:0x0201c46c
 _ZN7ModeMgr9func_v111EiiP12Unk02003260A kind:function(thumb,size=0x1c) addr:0x0201c64c
@@ -4876,11 +4876,11 @@ _ZThn836_N4Item8func_v70Eii kind:function(thumb,size=0x1c) addr:0x020b07b0 weak
 _ZThn836_N4Item8vfunc_14Ev kind:function(thumb,size=0x1c) addr:0x020b07cc weak
 _ZThn836_N4ItemD0Ev kind:function(thumb,size=0x1c) addr:0x020b07e8 weak
 _ZThn836_N4ItemD1Ev kind:function(thumb,size=0x1c) addr:0x020b0804 weak
-_Z13func_020b0820P9ItemTable kind:function(thumb,size=0x18) addr:0x020b0820
-_Z13func_020b0838P9ItemTable kind:function(thumb,size=0xd4) addr:0x020b0838
-_Z13func_020b090cP18UnkStruct_020b0a74ii kind:function(thumb,size=0x150) addr:0x020b090c
-_ZN18UnkStruct_020b0a74D1Ev kind:function(thumb,size=0x18) addr:0x020b0a5c
-_ZN18UnkStruct_020b0a74C1Ei kind:function(thumb,size=0x34) addr:0x020b0a74
+_Z16ReleaseItemTableP9ItemTable kind:function(thumb,size=0x18) addr:0x020b0820
+_Z13InitItemTableP9ItemTable kind:function(thumb,size=0xd4) addr:0x020b0838
+_Z23ReadBufferedMessageTextP17MessageTextReaderii kind:function(thumb,size=0x150) addr:0x020b090c
+_ZN17MessageTextReaderD1Ev kind:function(thumb,size=0x18) addr:0x020b0a5c
+_ZN17MessageTextReaderC1Ei kind:function(thumb,size=0x34) addr:0x020b0a74
 _Z15VerifySignaturePhiS_ kind:function(arm,size=0x4c) addr:0x020b0aa8
 _Z17FreeSignatureWorkPv kind:function(arm,size=0xc) addr:0x020b0af4
 _Z18AllocSignatureWorkj kind:function(arm,size=0xc) addr:0x020b0b00
@@ -6353,7 +6353,7 @@ data_020df1cc kind:data(any) addr:0x020df1cc
 gWindowPresets kind:data(any) addr:0x020df1d8
 data_020df228 kind:data(any) addr:0x020df228 local
 gItemObjDescNames kind:data(any) addr:0x020df250 local
-data_020df260 kind:data(any) addr:0x020df260 local
+gReaderTextFileTable kind:data(any) addr:0x020df260 local
 gSignatureKey kind:data(any) addr:0x020df4b8 local
 gCameraDefaultTarget kind:data(any) addr:0x020df538 local
 gCameraDefaultUp kind:data(any) addr:0x020df544 local
@@ -8402,78 +8402,78 @@ data_020ef794 kind:data(any) addr:0x020ef794
 @2141 kind:data(any) addr:0x020ef7e4 local
 @2142 kind:data(any) addr:0x020ef7ec local
 @3907 kind:data(any) addr:0x020ef7f0 local
-data_020ef7f4 kind:data(any) addr:0x020ef7f4 local
-data_020ef808 kind:data(any) addr:0x020ef808 local
-data_020ef81c kind:data(any) addr:0x020ef81c local
-data_020ef830 kind:data(any) addr:0x020ef830 local
-data_020ef844 kind:data(any) addr:0x020ef844 local
-data_020ef858 kind:data(any) addr:0x020ef858 local
-data_020ef86c kind:data(any) addr:0x020ef86c local
-data_020ef880 kind:data(any) addr:0x020ef880 local
-data_020ef898 kind:data(any) addr:0x020ef898 local
-data_020ef8b0 kind:data(any) addr:0x020ef8b0 local
-data_020ef8c8 kind:data(any) addr:0x020ef8c8 local
-data_020ef8e0 kind:data(any) addr:0x020ef8e0 local
-data_020ef8f8 kind:data(any) addr:0x020ef8f8 local
-data_020ef910 kind:data(any) addr:0x020ef910 local
-data_020ef928 kind:data(any) addr:0x020ef928 local
-data_020ef940 kind:data(any) addr:0x020ef940 local
-data_020ef958 kind:data(any) addr:0x020ef958 local
-data_020ef970 kind:data(any) addr:0x020ef970 local
-data_020ef98c kind:data(any) addr:0x020ef98c local
-data_020ef9a8 kind:data(any) addr:0x020ef9a8 local
-data_020ef9c4 kind:data(any) addr:0x020ef9c4 local
-data_020ef9e0 kind:data(any) addr:0x020ef9e0 local
-data_020ef9fc kind:data(any) addr:0x020ef9fc local
-data_020efa18 kind:data(any) addr:0x020efa18 local
-data_020efa34 kind:data(any) addr:0x020efa34 local
-data_020efa50 kind:data(any) addr:0x020efa50 local
-data_020efa6c kind:data(any) addr:0x020efa6c local
-data_020efa88 kind:data(any) addr:0x020efa88 local
-data_020efaa4 kind:data(any) addr:0x020efaa4 local
-data_020efac0 kind:data(any) addr:0x020efac0 local
-data_020efadc kind:data(any) addr:0x020efadc local
-data_020efaf8 kind:data(any) addr:0x020efaf8 local
-data_020efb14 kind:data(any) addr:0x020efb14 local
-data_020efb34 kind:data(any) addr:0x020efb34 local
-data_020efb54 kind:data(any) addr:0x020efb54 local
-data_020efb74 kind:data(any) addr:0x020efb74 local
-data_020efb94 kind:data(any) addr:0x020efb94 local
-data_020efbb4 kind:data(any) addr:0x020efbb4 local
-data_020efbd4 kind:data(any) addr:0x020efbd4 local
-data_020efbf4 kind:data(any) addr:0x020efbf4 local
-data_020efc14 kind:data(any) addr:0x020efc14 local
-data_020efc34 kind:data(any) addr:0x020efc34 local
-data_020efc54 kind:data(any) addr:0x020efc54 local
-data_020efc74 kind:data(any) addr:0x020efc74 local
-data_020efc94 kind:data(any) addr:0x020efc94 local
-data_020efcb4 kind:data(any) addr:0x020efcb4 local
-data_020efcd4 kind:data(any) addr:0x020efcd4 local
-data_020efcf4 kind:data(any) addr:0x020efcf4 local
-data_020efd14 kind:data(any) addr:0x020efd14 local
-data_020efd34 kind:data(any) addr:0x020efd34 local
-data_020efd54 kind:data(any) addr:0x020efd54 local
-data_020efd74 kind:data(any) addr:0x020efd74 local
-data_020efd94 kind:data(any) addr:0x020efd94 local
-data_020efdb4 kind:data(any) addr:0x020efdb4 local
-data_020efdd4 kind:data(any) addr:0x020efdd4 local
-data_020efdf4 kind:data(any) addr:0x020efdf4 local
-data_020efe14 kind:data(any) addr:0x020efe14 local
-data_020efe34 kind:data(any) addr:0x020efe34 local
-data_020efe54 kind:data(any) addr:0x020efe54 local
-data_020efe74 kind:data(any) addr:0x020efe74 local
-data_020efe94 kind:data(any) addr:0x020efe94 local
-data_020efeb4 kind:data(any) addr:0x020efeb4 local
-data_020efed4 kind:data(any) addr:0x020efed4 local
-data_020efef4 kind:data(any) addr:0x020efef4 local
-data_020eff14 kind:data(any) addr:0x020eff14 local
-data_020eff34 kind:data(any) addr:0x020eff34 local
-data_020eff54 kind:data(any) addr:0x020eff54 local
-data_020eff74 kind:data(any) addr:0x020eff74 local
-data_020eff94 kind:data(any) addr:0x020eff94 local
-data_020effb4 kind:data(any) addr:0x020effb4 local
-data_020effd4 kind:data(any) addr:0x020effd4 local
-data_020efff8 kind:data(any) addr:0x020efff8 local
+gReaderNpcNameDatName kind:data(any) addr:0x020ef7f4 local
+gReaderMapTextDatName kind:data(any) addr:0x020ef808 local
+gReaderMapNameDatName kind:data(any) addr:0x020ef81c local
+gReaderItemTextDatName kind:data(any) addr:0x020ef830 local
+gReaderItemNameDatName kind:data(any) addr:0x020ef844 local
+gReaderTrialTextDatName kind:data(any) addr:0x020ef858 local
+gReaderTrialNameDatName kind:data(any) addr:0x020ef86c local
+gReaderPokemonNameDatName kind:data(any) addr:0x020ef880 local
+gReaderYakumonoNameDatName kind:data(any) addr:0x020ef898 local
+gReaderScenarioNameDatName kind:data(any) addr:0x020ef8b0 local
+gReaderMessageRbDatName kind:data(any) addr:0x020ef8c8 local
+gReaderYakumonoTextDatName kind:data(any) addr:0x020ef8e0 local
+gReaderScenarioTextDatName kind:data(any) addr:0x020ef8f8 local
+gReaderPokemonBunruiDatName kind:data(any) addr:0x020ef910 local
+gReaderMessageTapDatName kind:data(any) addr:0x020ef928 local
+gReaderTrialTypenameDatName kind:data(any) addr:0x020ef940 local
+gReaderTrialRanknameDatName kind:data(any) addr:0x020ef958 local
+gReaderMessageMenuDatName kind:data(any) addr:0x020ef970 local
+gReaderMessageArenaDatName kind:data(any) addr:0x020ef98c local
+gReaderMessageAstroDatName kind:data(any) addr:0x020ef9a8 local
+gReaderMessageDebugDatName kind:data(any) addr:0x020ef9c4 local
+gReaderMessageFieldDatName kind:data(any) addr:0x020ef9e0 local
+gReaderMessageTitleDatName kind:data(any) addr:0x020ef9fc local
+gReaderMessageCommuDatName kind:data(any) addr:0x020efa18 local
+gReaderMessageSystemDatName kind:data(any) addr:0x020efa34 local
+gReaderMessageRecordDatName kind:data(any) addr:0x020efa50 local
+gReaderMessageEndingDatName kind:data(any) addr:0x020efa6c local
+gReaderMessageMcarenaDatName kind:data(any) addr:0x020efa88 local
+gReaderMessageOperateDatName kind:data(any) addr:0x020efaa4 local
+gReaderMessageContestDatName kind:data(any) addr:0x020efac0 local
+gReaderMessageOpeningDatName kind:data(any) addr:0x020efadc local
+gReaderMessageBrowserDatName kind:data(any) addr:0x020efaf8 local
+gReaderMessageM004m005DatName kind:data(any) addr:0x020efb14 local
+gReaderMessageM006m007DatName kind:data(any) addr:0x020efb34 local
+gReaderMessagePokewazaDatName kind:data(any) addr:0x020efb54 local
+gReaderMessageYakumonoDatName kind:data(any) addr:0x020efb74 local
+gReaderMessageM009m010DatName kind:data(any) addr:0x020efb94 local
+gReaderMessageM010m011DatName kind:data(any) addr:0x020efbb4 local
+gReaderMessageMcfisherDatName kind:data(any) addr:0x020efbd4 local
+gReaderMessageM012m013DatName kind:data(any) addr:0x020efbf4 local
+gReaderMessageM013m014DatName kind:data(any) addr:0x020efc14 local
+gReaderMessageM014m016DatName kind:data(any) addr:0x020efc34 local
+gReaderMessageM016m018DatName kind:data(any) addr:0x020efc54 local
+gReaderMessageM011m012DatName kind:data(any) addr:0x020efc74 local
+gReaderMessageM018m020DatName kind:data(any) addr:0x020efc94 local
+gReaderMessageM008mex1DatName kind:data(any) addr:0x020efcb4 local
+gReaderMessageM008m009DatName kind:data(any) addr:0x020efcd4 local
+gReaderMessageM007m008DatName kind:data(any) addr:0x020efcf4 local
+gReaderMessageMex1m009DatName kind:data(any) addr:0x020efd14 local
+gReaderMessageM005m006DatName kind:data(any) addr:0x020efd34 local
+gReaderMessageWslot151DatName kind:data(any) addr:0x020efd54 local
+gReaderMessageM003m004DatName kind:data(any) addr:0x020efd74 local
+gReaderMessageWslot382DatName kind:data(any) addr:0x020efd94 local
+gReaderMessageTutorialDatName kind:data(any) addr:0x020efdb4 local
+gReaderMessageWslot383DatName kind:data(any) addr:0x020efdd4 local
+gReaderMessageWslot384DatName kind:data(any) addr:0x020efdf4 local
+gReaderMessageM000m001DatName kind:data(any) addr:0x020efe14 local
+gReaderMessageM001m002DatName kind:data(any) addr:0x020efe34 local
+gReaderMessageM002m003DatName kind:data(any) addr:0x020efe54 local
+gReaderMessagePowerlineDatName kind:data(any) addr:0x020efe74 local
+gReaderMessageShoptrialDatName kind:data(any) addr:0x020efe94 local
+gReaderMessageDictionaryDatName kind:data(any) addr:0x020efeb4 local
+gReaderMessageMcharapperDatName kind:data(any) addr:0x020efed4 local
+gReaderMessageMission100DatName kind:data(any) addr:0x020efef4 local
+gReaderMessageRangertestDatName kind:data(any) addr:0x020eff14 local
+gReaderMessageNameselectDatName kind:data(any) addr:0x020eff34 local
+gReaderMessageFreenpccityDatName kind:data(any) addr:0x020eff54 local
+gReaderMessageFreenpcwestDatName kind:data(any) addr:0x020eff74 local
+gReaderMessageMissionex1aDatName kind:data(any) addr:0x020eff94 local
+gReaderMessageMissionex1bDatName kind:data(any) addr:0x020effb4 local
+gReaderMessageFreenpcnorthDatName kind:data(any) addr:0x020effd4 local
+gReaderMessageFreenpcsouthDatName kind:data(any) addr:0x020efff8 local
 @4020 kind:data(any) addr:0x020f001c local
 @4021 kind:data(any) addr:0x020f003c local
 _ZTIN3HSN13InitializeStdE kind:data(any) addr:0x020f005c weak
@@ -8716,8 +8716,8 @@ gWazaSound kind:bss addr:0x020f4fb8
 gTrialData kind:bss addr:0x020f4fbc
 gDemoPenDebugFrames kind:bss addr:0x020f4fc0
 gDemoPenScriptFrames kind:bss addr:0x020f4fc4
-data_020f4fc8 kind:bss addr:0x020f4fc8
-data_020f4fcc kind:bss addr:0x020f4fcc local
+gItemTable kind:bss addr:0x020f4fc8
+gMessageTextReader kind:bss addr:0x020f4fcc local
 data_020f4fd0 kind:bss addr:0x020f4fd0
 gVBlankCallback kind:bss addr:0x020f4fd4
 gCardBackup kind:bss addr:0x020f4fd8

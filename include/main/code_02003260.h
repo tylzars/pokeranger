@@ -840,7 +840,7 @@ s32 func_02003e48(Unk02003260A *character);
 BOOL IsCharacterHandleValid(void *self);
 Vec3 *GetCharacterHandlePosition(CharacterHandle *handle);
 Vec3 *SubtractFromVec(Vec3 *vec, Vec3 *other);
-void operator delete(void *a);
+void operator delete(void *block);
 void SetColorFadeValue(struct ColorFade *fade, u32 color, u32 alpha);
 
 #include "main/code_020077e0.h"

@@ -5,5 +5,5 @@
 struct FontData;
 
 void *AllocBlock(u32 size);
-void *operator new(unsigned long a);
-void *operator new(unsigned long a);
+void *operator new(unsigned long size);
+void *operator new(unsigned long size);

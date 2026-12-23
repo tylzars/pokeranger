@@ -121,7 +121,7 @@ s32 ScriptThread::func_0209cfd4(s32 b) {
             v = *GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->vfunc_130();
             s32 y = mStack[mStackTop--];
             MissionState *s = gMissionState;
-            s->mUnk_2c = x;
+            s->mMoveEventId = x;
             s->mUnk_34.x = v.x;
             s->mUnk_34.y = v.y;
             s->mUnk_34.z = v.z;
@@ -130,7 +130,7 @@ s32 ScriptThread::func_0209cfd4(s32 b) {
             break;
         }
         case 12:
-            gMissionState->mUnk_2c = 0;
+            gMissionState->mMoveEventId = 0;
             mStack[++mStackTop] = 0;
             break;
         case 13: {

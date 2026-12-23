@@ -1106,7 +1106,7 @@ public:
 };
 
 // callees without a header yet
-void *operator new(unsigned long a);
+void *operator new(unsigned long size);
 
 extern "C" void DC_FlushRange(const void *a, u32 b);
 
@@ -1943,7 +1943,7 @@ extern InputMgr *gInputMgr;
 int IsMainScreenFadeDone(void *fade);
 int IsSubScreenFadeDone(void *fade);
 void func_0208cc78(MenuBase *a, int b);
-void operator delete(void *a);
+void operator delete(void *block);
 void DeactivateBgHandle(BgHandle &handle);
 void SetObjAnim(Obj *obj, int anim);
 

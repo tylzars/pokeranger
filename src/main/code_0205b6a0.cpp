@@ -1361,7 +1361,7 @@ Vec3 MapSpecialSeaTide::GetTidePoint(Vec3 *position) {
 }
 
 MapSpecialSeaTide::MapSpecialSeaTide(Map *map) {
-    s32 freeMode = gMissionState->mUnk_0c;
+    s32 freeMode = gMissionState->mIsFreeMode;
     s32 rows = 0;
     enum Unk0205c24cA { Unk0205c24cA_0 } i;
     enum Unk0205c24cA j;

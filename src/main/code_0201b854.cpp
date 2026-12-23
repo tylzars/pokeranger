@@ -30,58 +30,60 @@
 
 Unk020f18b4 *gMissionData;
 
-BOOL AreTriggerConditionsMet(void *a, AreaTrigger *trigger) {
-    if (CheckCondition(a, &trigger->mUnk_28) && CheckCondition(a, &trigger->mUnk_34) &&
-        CheckCondition(a, &trigger->mUnk_40) && CheckCondition(a, &trigger->mUnk_4c)) {
+BOOL AreTriggerConditionsMet(void *missionState, AreaTrigger *trigger) {
+    if (CheckCondition(missionState, &trigger->mFirstCondition) &&
+        CheckCondition(missionState, &trigger->mSecondCondition) &&
+        CheckCondition(missionState, &trigger->mThirdCondition) &&
+        CheckCondition(missionState, &trigger->mFourthCondition)) {
         return TRUE;
     }
     return FALSE;
 }
 
-s32 CheckMoveTriggers(MissionState *a, s32 playerIndex, Map *map, Vec3 *oldPos, Vec3 *newPos, s32 fire) {
+s32 CheckMoveTriggers(MissionState *missionState, s32 playerIndex, Map *map, Vec3 *oldPos, Vec3 *newPos, s32 fire) {
     s32 mapId;
     s32 i;
     Vec3 *origin;
-    Vec3 g;
-    Vec3 j;
-    Vec3 h;
+    Vec3 offset;
+    Vec3 mapOrigin;
+    Vec3 position;
     AreaTrigger *trigger;
 
-    if (a->mUnk_2c > 0) {
-        g = a->mUnk_34;
-        h = *newPos;
-        SubtractFromVec(&g, &h);
-        if (a->mUnk_30 == 0) {
+    if (missionState->mMoveEventId > 0) {
+        offset = missionState->mUnk_34;
+        position = *newPos;
+        SubtractFromVec(&offset, &position);
+        if (missionState->mUnk_30 == 0) {
             if (oldPos->x != newPos->x || oldPos->z != newPos->z) {
                 if (fire != 0) {
-                    data_020f18c8->vfunc_112(playerIndex, a->mUnk_2c, 0, 0);
+                    data_020f18c8->vfunc_112(playerIndex, missionState->mMoveEventId, 0, 0);
                 }
                 return TRUE;
             }
-        } else if (GetVecLengthXZ(&g) >> 9 > a->mUnk_30) {
+        } else if (GetVecLengthXZ(&offset) >> 9 > missionState->mUnk_30) {
             if (fire != 0) {
-                data_020f18c8->vfunc_112(playerIndex, a->mUnk_2c, 0, 0);
+                data_020f18c8->vfunc_112(playerIndex, missionState->mMoveEventId, 0, 0);
             }
             return TRUE;
         }
     }
-    if (a->mUnk_10 != 0 && a->mUnk_10->mEventCount != 0) {
+    if (missionState->mLoadedData != 0 && missionState->mLoadedData->mEventCount != 0) {
         mapId = map->mUnk_04;
-        *(Unk02040480A *) &j = *(Unk02040480A *) &map->mUnk_19ec;
-        origin = &j;
-        trigger = a->mUnk_10->mEventList;
-        for (i = 0; i < a->mUnk_10->mEventCount; i++, trigger++) {
-            if (trigger->mEventId != 0 && trigger->mMapId == mapId && AreTriggerConditionsMet(a, trigger)) {
+        *(Unk02040480A *) &mapOrigin = *(Unk02040480A *) &map->mUnk_19ec;
+        origin = &mapOrigin;
+        trigger = missionState->mLoadedData->mEventList;
+        for (i = 0; i < missionState->mLoadedData->mEventCount; i++, trigger++) {
+            if (trigger->mEventId != 0 && trigger->mMapId == mapId && AreTriggerConditionsMet(missionState, trigger)) {
                 if (trigger->mKind == AREA_TRIGGER_ENTER) {
-                    if (IsPointInTrigger(a, trigger, origin, oldPos) == 0 &&
-                        IsPointInTrigger(a, trigger, origin, newPos) != 0) {
+                    if (IsPointInTrigger(missionState, trigger, origin, oldPos) == 0 &&
+                        IsPointInTrigger(missionState, trigger, origin, newPos) != 0) {
                         if (fire != 0) {
                             data_020f18c8->vfunc_112(playerIndex, trigger->mEventId, 0, 0);
                         }
                         return TRUE;
                     }
                 } else if (trigger->mKind == AREA_TRIGGER_INSIDE) {
-                    if (IsPointInTrigger(a, trigger, origin, newPos) != 0) {
+                    if (IsPointInTrigger(missionState, trigger, origin, newPos) != 0) {
                         if (fire != 0) {
                             data_020f18c8->vfunc_112(playerIndex, trigger->mEventId, 0, 0);
                             return FALSE;
@@ -89,8 +91,8 @@ s32 CheckMoveTriggers(MissionState *a, s32 playerIndex, Map *map, Vec3 *oldPos, 
                         return TRUE;
                     }
                 } else if (trigger->mKind == AREA_TRIGGER_LEAVE) {
-                    if (IsPointInTrigger(a, trigger, origin, oldPos) != 0 &&
-                        IsPointInTrigger(a, trigger, origin, newPos) == 0) {
+                    if (IsPointInTrigger(missionState, trigger, origin, oldPos) != 0 &&
+                        IsPointInTrigger(missionState, trigger, origin, newPos) == 0) {
                         if (fire != 0) {
                             data_020f18c8->vfunc_112(playerIndex, trigger->mEventId, 0, 0);
                         }
@@ -103,21 +105,22 @@ s32 CheckMoveTriggers(MissionState *a, s32 playerIndex, Map *map, Vec3 *oldPos, 
     return FALSE;
 }
 
-s32 func_0201bc7c(MissionState *a, s32 playerIndex, Map *map, Vec3 *position) {
+s32 CheckTouchTriggers(MissionState *missionState, s32 playerIndex, Map *map, Vec3 *position) {
     s32 mapId;
     s32 i;
     s32 count;
-    Vec3 *k;
+    Vec3 *origin;
     AreaTrigger *trigger;
 
     mapId = map->mUnk_04;
-    Vec3 g = map->mUnk_19ec;
-    k = &g;
-    if (a->mUnk_10 != 0 && a->mUnk_10->mEventCount != 0) {
-        trigger = a->mUnk_10->mEventList;
-        for (i = 0; i < a->mUnk_10->mEventCount; i++, trigger++) {
-            if (trigger->mMapId == mapId && AreTriggerConditionsMet(a, trigger) && trigger->mKind == 3 &&
-                trigger->mEventId != 0 && IsPointInTrigger(a, trigger, k, position) != 0) {
+    Vec3 mapOrigin = map->mUnk_19ec;
+    origin = &mapOrigin;
+    if (missionState->mLoadedData != 0 && missionState->mLoadedData->mEventCount != 0) {
+        trigger = missionState->mLoadedData->mEventList;
+        for (i = 0; i < missionState->mLoadedData->mEventCount; i++, trigger++) {
+            if (trigger->mMapId == mapId && AreTriggerConditionsMet(missionState, trigger) &&
+                trigger->mKind == AREA_TRIGGER_TOUCH && trigger->mEventId != 0 &&
+                IsPointInTrigger(missionState, trigger, origin, position) != 0) {
                 data_020f18c8->vfunc_112(playerIndex, trigger->mEventId, 0, 1);
                 return TRUE;
             }
@@ -127,8 +130,8 @@ s32 func_0201bc7c(MissionState *a, s32 playerIndex, Map *map, Vec3 *position) {
     if (count > 0) {
         trigger = (AreaTrigger *) map->mUnk_1a70;
         for (i = 0; i < count; i++, trigger++) {
-            if (AreTriggerConditionsMet(a, trigger) && trigger->mKind == 3 && trigger->mEventId != 0 &&
-                IsPointInTrigger(a, trigger, &g, position) != 0) {
+            if (AreTriggerConditionsMet(missionState, trigger) && trigger->mKind == AREA_TRIGGER_TOUCH &&
+                trigger->mEventId != 0 && IsPointInTrigger(missionState, trigger, &mapOrigin, position) != 0) {
                 data_020f18c8->vfunc_30(playerIndex, trigger->mEventId, 0);
                 return TRUE;
             }
@@ -139,24 +142,24 @@ s32 func_0201bc7c(MissionState *a, s32 playerIndex, Map *map, Vec3 *position) {
 
 Vec3 FindStartPosition(Map *map) {
     Vec3 result;
-    s32 o1;
-    s32 o2;
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 z3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 m1;
-    s32 v7;
-    s32 v8;
-    s32 m2;
+    s32 offsetX;
+    s32 offsetZ;
+    s32 originZ;
+    s32 depth;
+    s32 scanX;
+    s32 thirdDepth;
+    s32 endZ;
+    s32 endX;
+    s32 middleX;
+    s32 mask;
+    s32 startZ;
+    s32 zeroY;
+    s32 scanMask;
     s32 i;
     s32 j;
     s32 n;
 
-    n = map->mUnk_0350 != 0 ? map->mUnk_0350->mUnk_18 : 0;
+    n = map->mUnk_0350 != 0 ? map->mUnk_0350->mRecordCount : 0;
     while (n > 1) {
         result = func_02050244(map, map->GetMapRecord(1));
         return result;
@@ -165,50 +168,50 @@ Vec3 FindStartPosition(Map *map) {
     Vec3 areaSize = map->mUnk_19f8;
     Vec3 w1;
     Vec3 w2;
-    o1 = 0;
-    o2 = 0;
+    offsetX = 0;
+    offsetZ = 0;
     if ((map->mUnk_0318[0].mUnk_0c & 1) == 0) {
-        o1 = 0x800;
+        offsetX = 0x800;
     }
     if ((map->mUnk_0318[0].mUnk_0e & 1) == 0) {
-        o2 = 0x800;
+        offsetZ = 0x800;
     }
-    result.x = areaOrigin.x + (areaSize.x >> 1) + o1;
+    result.x = areaOrigin.x + (areaSize.x >> 1) + offsetX;
     result.y = 0;
-    v2 = areaSize.z;
-    v1 = areaOrigin.z;
-    result.z = v1 + (v2 >> 1) + o2;
+    depth = areaSize.z;
+    originZ = areaOrigin.z;
+    result.z = originZ + (depth >> 1) + offsetZ;
     if (GetMapNonFlowCollisionBitsAt(&result, -7) == 0) {
         return result;
     }
     i = areaSize.x / 3;
-    z3 = v2 / 3;
-    v4 = z3 * 2;
-    v5 = i * 2;
-    m1 = -7;
-    for (; i < v5; i += 0x1000) {
-        j = z3;
-        v6 = areaOrigin.x + i + o1;
-        for (; j < v4; j += 0x1000) {
-            w1.x = v6;
+    thirdDepth = depth / 3;
+    endZ = thirdDepth * 2;
+    endX = i * 2;
+    mask = -7;
+    for (; i < endX; i += 0x1000) {
+        j = thirdDepth;
+        middleX = areaOrigin.x + i + offsetX;
+        for (; j < endZ; j += 0x1000) {
+            w1.x = middleX;
             w1.y = 0;
-            w1.z = v1 + j + o2;
-            if (GetMapNonFlowCollisionBitsAt(&w1, m1) == 0) {
+            w1.z = originZ + j + offsetZ;
+            if (GetMapNonFlowCollisionBitsAt(&w1, mask) == 0) {
                 return w1;
             }
         }
     }
-    v7 = 0;
-    v8 = 0;
-    m2 = -7;
+    startZ = 0;
+    zeroY = 0;
+    scanMask = -7;
     for (i = 0; i < areaSize.x; i += 0x1000) {
-        j = v7;
-        v3 = areaOrigin.x + i + o1;
-        for (; j < v2; j += 0x1000) {
-            w2.x = v3;
-            w2.y = v8;
-            w2.z = v1 + j + o2;
-            if (GetMapNonFlowCollisionBitsAt(&w2, m2) == 0) {
+        j = startZ;
+        scanX = areaOrigin.x + i + offsetX;
+        for (; j < depth; j += 0x1000) {
+            w2.x = scanX;
+            w2.y = zeroY;
+            w2.z = originZ + j + offsetZ;
+            if (GetMapNonFlowCollisionBitsAt(&w2, scanMask) == 0) {
                 return w2;
             }
         }
@@ -226,10 +229,10 @@ void ClearMissionVariables(MissionData *missionData) {
     }
 }
 
-void CopyMissionVariablesFromSaveData(MissionData *missionData, Unk0201b854A *save) {
+void CopyMissionVariablesFromSaveData(MissionData *missionData, SavedVariablesView *save) {
     s32 i;
     for (i = 0; i < 32; i++) {
-        missionData->mVariables[i] = save->mUnk_1544[i];
+        missionData->mVariables[i] = save->mVariables[i];
     }
     for (i = 0; i < 32; i++) {
         missionData->mUnk_084[i] = save->mUnk_15c4[i];

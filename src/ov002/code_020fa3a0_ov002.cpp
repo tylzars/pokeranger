@@ -854,8 +854,8 @@ FactoryBase *ModeField::func_v118() {
         s32 a = x->mUnk_18;
         s32 b = x->mUnk_1c;
         s32 c = x->mUnk_20;
-        s32 d = x->mUnk_24;
-        s32 k = x->mUnk_28;
+        s32 d = x->mRestartScriptId;
+        s32 k = x->mRestartMessageId;
         GameData *g;
         ResetPlayerValues(gGameData->mLocalPlayerIndex);
         g = gGameData;
@@ -888,14 +888,14 @@ FactoryBase *ModeField::func_v118() {
         x = gMissionState;
         x->mUnk_20 = c;
         x = gMissionState;
-        x->mUnk_24 = d;
-        x->mUnk_28 = k;
+        x->mRestartScriptId = d;
+        x->mRestartMessageId = k;
         RequestPlayerMapLoads();
         SetMenuStatus(gGameData->mParties);
         mState = MODE_FIELD_STATE_PLAY;
     }
     if (mState == MODE_FIELD_STATE_PLAY) {
-        func_0201c424(mUnk_00d0);
+        UpdateMissionScripts(mUnk_00d0);
         if (mExitRequested != 0) {
             if (mState != MODE_FIELD_STATE_FADE_OUT) {
                 StartMainFadeToBlack(this, 30);
@@ -1316,7 +1316,7 @@ s32 ModeField::StartTouchState1(s32 playerIndex, Unk020346f0D *touchPos, Unk0210
                         f = func_ov002_02109f14_inlineF(w);
                         if (f != 0) {
                             Vec3 v4 = func_ov002_02109f14_inlineE(f, touchPos);
-                            if (func_0201bc7c(gMissionState, playerIndex, f, &v4) != 0) {
+                            if (CheckTouchTriggers(gMissionState, playerIndex, f, &v4) != 0) {
                                 UpdateInputStateEmpty(
                                     &gInputMgr->mUnk_8c[*(&gGameData->mPlayerInputIndices + playerIndex)]);
                                 t = 1;
@@ -3649,11 +3649,11 @@ void func_ov002_021065e0(Unk020fb90c *a, Unk020519ccB *b) {
     CopyPartyFromSaveData(&gGameData->mParties[a->mPlayerIndex], (SaveData *) b);
     if (b != 0 && b->mUnk_1e48 != 0) {
         Unk0201c46cA l;
-        l.mUnk_00 = b->mUnk_1e4c;
+        l.mMapId = b->mUnk_1e4c;
         l.mUnk_04 = func_ov002_02106068_inline2(gMissionData);
         l.mUnk_08 = 2;
-        l.mUnk_0c = 0;
-        l.mUnk_0d = gMissionState->mUnk_0c;
+        l.mReusesLoadedMap = 0;
+        l.mIsFreeMode = gMissionState->mIsFreeMode;
         l.mUnk_0f = 0;
         l.mUnk_0e = 0;
         l.mUnk_10 = 0;
@@ -5305,7 +5305,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                     a->mUnk_1cc = 0;
                 }
                 a->mUnk_634 = 0;
-                func_ov002_02106120()->mUnk_2c = 0;
+                func_ov002_02106120()->mMoveEventId = 0;
                 a->mUnk_638 = 0;
                 if (func_ov002_02106120()->mUnk_0d == 0) {
                     Unk020f18b4 *x = func_ov002_02106114();
@@ -5334,7 +5334,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             }
             v4.mUnk_08 = 2;
             v4.mUnk_0c = 1;
-            v4.mUnk_0d = gMissionState->mUnk_0c;
+            v4.mUnk_0d = gMissionState->mIsFreeMode;
             v4.mUnk_04 = n;
             v4.mUnk_0e = gMissionState->mUnk_0d;
             v4.mUnk_0f = a->mUnk_608 == 0 ? 0 : 1;
@@ -6414,7 +6414,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 Map *p;
                 Pokemon *q;
                 data_020f18c8->vfunc_85(60);
-                j = gMissionState->mUnk_28;
+                j = gMissionState->mRestartMessageId;
                 if (j == 0) {
                     j = 0x12e0009;
                 }
@@ -8822,7 +8822,7 @@ Vec3 Map::func_ov002_020fdbd0(Vec3 *b) {
     v1.z -= 0x10000;
     v2 = 0x7fffffff;
     if (mUnk_0350 != 0) {
-        n = mUnk_0350->mUnk_18;
+        n = mUnk_0350->mRecordCount;
     } else {
         n = 0;
     }
@@ -10231,7 +10231,7 @@ static inline s32 func_ov002_020fae10_inline(CompressibleFile *f) {
 void Unk020fb90c::func_ov002_020fb908(s32 b) {}
 
 void Unk020fb90c::func_ov002_020fb8f4() {
-    mUnk_5ec = gMissionState->mUnk_24;
+    mUnk_5ec = gMissionState->mRestartScriptId;
 }
 
 void Unk020fb90c::QueueScript(s32 script, Unk02003260A *owner, u8 lowPriority) {

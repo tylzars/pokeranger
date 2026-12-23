@@ -204,7 +204,7 @@ public:
     MsgWindowMgr();
     ~MsgWindowMgr();
 
-    /* 000 */ UnkStruct_020b0a74 mUnk_000;
+    /* 000 */ MessageTextReader mUnk_000;
     /* 074 */ u8 pad_074[0x4b0];
     /* 524 */ Unk020f4fd0 mFont;
     /* 528 */ u8 mClosesWindowOnKey;

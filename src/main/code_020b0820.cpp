@@ -11,49 +11,49 @@
 
 #pragma thumb on
 
-static inline s32 func_020b0838_inline(CompressibleFile *f) {
+static inline s32 IsItemTableFileOpen(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-static inline u32 func_020b0838_inline2(CompressibleFile *f, s32 n) {
+static inline u32 GetItemTableFileSize(CompressibleFile *f, s32 n) {
     return GetFileDataSize(f) * n;
 }
 
-ItemTable *func_020b0838(ItemTable *a) {
-    DataFile u;
-    CompressibleFile f;
+ItemTable *InitItemTable(ItemTable *itemTable) {
+    DataFile dataFile;
+    CompressibleFile file;
     s32 i;
-    s32 n;
-    u8 *p;
-    a->mParams = 0;
-    data_020f4fc8 = a;
-    InitAndOpenFile(&f, "item/item_csv.dat");
-    a->mFile = AllocBlock(func_020b0838_inline2(&f, 1));
-    ReadFileData(&f, a->mFile, 0);
-    DC_FlushRange(a->mFile, GetFileDataSize(&f));
-    n = GetFileDataSize(&f);
-    p = (u8 *) a->mFile;
-    ClearDataFile(&u);
-    LoadDataFileData(&u, p, n);
-    a->mFlagData = (Unk020f4fc8C *) FindDataFileEntry(&u, "itemflag");
-    a->mParams = (ItemParam *) FindDataFileEntry(&u, "param");
-    a->mIdLimit = *(s32 *) FindDataFileEntry(&u, "max");
-    a->mUnk_04 = 0;
-    for (i = 1; i < a->mIdLimit; i++) {
-        if (a->mParams[i].mUnk_13 != 0) {
-            a->mUnk_04++;
+    s32 size;
+    u8 *bytes;
+    itemTable->mParams = 0;
+    gItemTable = itemTable;
+    InitAndOpenFile(&file, "item/item_csv.dat");
+    itemTable->mFile = AllocBlock(GetItemTableFileSize(&file, 1));
+    ReadFileData(&file, itemTable->mFile, 0);
+    DC_FlushRange(itemTable->mFile, GetFileDataSize(&file));
+    size = GetFileDataSize(&file);
+    bytes = (u8 *) itemTable->mFile;
+    ClearDataFile(&dataFile);
+    LoadDataFileData(&dataFile, bytes, size);
+    itemTable->mFlagData = (Unk020f4fc8C *) FindDataFileEntry(&dataFile, "itemflag");
+    itemTable->mParams = (ItemParam *) FindDataFileEntry(&dataFile, "param");
+    itemTable->mIdLimit = *(s32 *) FindDataFileEntry(&dataFile, "max");
+    itemTable->mUnk_04 = 0;
+    for (i = 1; i < itemTable->mIdLimit; i++) {
+        if (itemTable->mParams[i].mUnk_13 != 0) {
+            itemTable->mUnk_04++;
         }
     }
-    if (func_020b0838_inline(&f) != 0) {
-        FS_CloseFile(&f);
+    if (IsItemTableFileOpen(&file) != 0) {
+        FS_CloseFile(&file);
     }
-    return a;
+    return itemTable;
 }
 
-ItemTable *data_020f4fc8;
+ItemTable *gItemTable;
 
-ItemTable *func_020b0820(ItemTable *a) {
-    data_020f4fc8 = 0;
-    FreeBlock(a->mFile);
-    return a;
+ItemTable *ReleaseItemTable(ItemTable *itemTable) {
+    gItemTable = 0;
+    FreeBlock(itemTable->mFile);
+    return itemTable;
 }

@@ -94,7 +94,7 @@ Item::Item(Unk02040018R *spawn, Map *map, Unk02003260A *collector) : Character(m
         list->mUnk_0000 = (Unk02003260A *) this;
     }
     itemId = mItemId;
-    table = data_020f4fc8;
+    table = gItemTable;
     if (itemId > 0 && itemId < table->mIdLimit) {
         entry = &table->mParams[itemId - 1];
     } else {
@@ -103,7 +103,7 @@ Item::Item(Unk02040018R *spawn, Map *map, Unk02003260A *collector) : Character(m
     mParam = entry;
     mDesc = mParam->mUnk_0c;
     Unk020b0364A dataIndex = (Unk020b0364A) mItemId;
-    data = data_020f4fc8->mParams[(s32) dataIndex - 1].mUnk_0c;
+    data = gItemTable->mParams[(s32) dataIndex - 1].mUnk_0c;
     if (data != NULL) {
         path = data->mDataFileName;
     } else {

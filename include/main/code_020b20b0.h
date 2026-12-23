@@ -3,4 +3,4 @@
 #include "types.h"
 
 void FreeBlock(void *block);
-void operator delete(void *a);
+void operator delete(void *block);

@@ -26,8 +26,8 @@ struct MapCollHeader {
     /* 08 */ u32 mHeight;
     /* 0c */ MapCellAttr *mAttrs;
     /* 10 */ Unk020519ccM *mUnk_10;
-    /* 14 */ MapRecord *mUnk_14;
-    /* 18 */ s32 mUnk_18;
+    /* 14 */ MapRecord *mRecords;
+    /* 18 */ s32 mRecordCount;
 };
 
 struct Unk02058450A {

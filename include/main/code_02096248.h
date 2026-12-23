@@ -86,7 +86,7 @@ struct FontData {
     /* 0a */ u8 pad_0a[0x2];
 };
 
-void *operator new(unsigned long a);
+void *operator new(unsigned long size);
 
 class MapBg : public BgHandle {
 public:

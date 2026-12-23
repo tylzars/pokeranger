@@ -321,7 +321,7 @@ ModeMgr::ModeMgr() : mUnk_00064(NULL), mUnk_00068(0), mUnk_0006c(0) {
     gPlayStats = &mUnk_0c9a4;
     LoadPokemonDataTable(&mUnk_0ce9c);
     LoadYakumonoCsv(&mUnk_0ceac);
-    func_020b0838(&mUnk_0cec0);
+    InitItemTable(&mUnk_0cec0);
     LoadTrialData(&mUnk_0ced4);
     InitLineScroll(&mUnk_0ceec);
     InitMicrophoneHistory(&mUnk_0cf14);
@@ -351,7 +351,7 @@ ModeMgr::~ModeMgr() {
     ReleaseMicrophoneHistory(&mUnk_0cf14);
     gLineScrollMgr = NULL;
     ReleaseTrialData(&mUnk_0ced4);
-    func_020b0820(&mUnk_0cec0);
+    ReleaseItemTable(&mUnk_0cec0);
     ReleaseYakumonoCsv(&mUnk_0ceac);
     ReleasePokemonDataTable(&mUnk_0ce9c);
     gPlayStats = NULL;

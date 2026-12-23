@@ -111,8 +111,8 @@ ModeLetter::ModeLetter() {
         *screen0++ = tile;
         *screen1++ = *source;
     }
-    UnkStruct_020b0a74 messageFiles(0x800);
-    u16 *scrollText = (u16 *) func_020b090c(&messageFiles, 0xd00006, 0xd0);
+    MessageTextReader messageFiles(0x800);
+    u16 *scrollText = (u16 *) ReadBufferedMessageText(&messageFiles, 0xd00006, 0xd0);
     CompressibleFile textureFile;
     CompressibleFile paletteFile;
     Unk020f4fd0 font;
@@ -180,7 +180,7 @@ ModeLetter::ModeLetter() {
     SetTextBuffer(&printer, 0x20, 0x18, (u32 *) G2_GetBG1CharPtr());
     ClearTextBuffer(&printer);
     i = 0;
-    u16 *introText = (u16 *) func_020b090c(&messageFiles, 0xd00005, 0xd0);
+    u16 *introText = (u16 *) ReadBufferedMessageText(&messageFiles, 0xd00005, 0xd0);
     for (;;) {
         u16 character;
         SetTextPos(&printer, 0x20, i * 24 + 0x40);

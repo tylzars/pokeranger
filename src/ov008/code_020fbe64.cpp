@@ -23,7 +23,7 @@
 #include "code_020c1734.h"
 #include "code_020c1504.h"
 
-static const Unk020fc4f4C data_ov008_020fcd68 = {
+static const StaffrollKomaTable gStaffrollKomaTable = {
     {{-47, -25}, {-50, -22}, {-53, -18}, {-57, -14}, {-60, -11}, {-64, -7},  {-69, -4},  {-74, -4},  {-77, -6},
      {-77, -11}, {-75, -14}, {-74, -16}, {-73, -17}, {-72, -17}, {-71, -18}, {-71, -18}, {-70, -18}, {-69, -19},
      {-66, -19}, {-61, -19}, {-54, -17}, {-47, -14}, {-40, -14}, {-34, -16}, {-30, -18}, {-27, -19}, {-25, -21},
@@ -57,174 +57,176 @@ static const Unk020fc4f4C data_ov008_020fcd68 = {
 
 #pragma thumb on
 
-static inline s32 func_ov008_020fcb78_inline(CompressibleFile *f) {
+static inline s32 IsStaffrollEndFileOpen(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-void *func_ov008_020fcb78(void *a) {
-    CompressibleFile f1;
-    CompressibleFile f2;
-    CompressibleFile f3;
-    CompressibleFile f4;
-    u8 *p;
-    u16 *q;
+void *InitStaffrollEnd(void *end) {
+    CompressibleFile endTexFile;
+    CompressibleFile endPlttFile;
+    CompressibleFile komaTexFile;
+    CompressibleFile komaPlttFile;
+    u8 *pixels;
+    u16 *palette;
     u32 i;
-    u8 *r;
-    u32 n;
-    u32 k = 1;
-    InitAndOpenFile(&f1, "/staffroll/staffroll_end_t");
-    p = (u8 *) AllocBlock(GetFileDataSize(&f1) * k);
-    ReadFileData(&f1, p, 0);
-    InitAndOpenFile(&f2, "/staffroll/staffroll_end_p");
-    q = (u16 *) AllocBlock(((GetFileDataSize(&f2) >> 1) + 1) << 1);
-    ReadFileData(&f2, q, 0);
-    for (i = 0; i < GetFileDataSize(&f1); i++) {
-        r = p + i;
-        n = p[i];
-        if (n < GetFileDataSize(&f2)) {
-            s32 v = q[*r];
-            *r = ((v & 0x3c0) >> 2) | ((v & 0x1e) >> 1);
+    u8 *pixel;
+    u32 value;
+    u32 count = 1;
+    InitAndOpenFile(&endTexFile, "/staffroll/staffroll_end_t");
+    pixels = (u8 *) AllocBlock(GetFileDataSize(&endTexFile) * count);
+    ReadFileData(&endTexFile, pixels, 0);
+    InitAndOpenFile(&endPlttFile, "/staffroll/staffroll_end_p");
+    palette = (u16 *) AllocBlock(((GetFileDataSize(&endPlttFile) >> 1) + 1) << 1);
+    ReadFileData(&endPlttFile, palette, 0);
+    for (i = 0; i < GetFileDataSize(&endTexFile); i++) {
+        pixel = pixels + i;
+        value = pixels[i];
+        if (value < GetFileDataSize(&endPlttFile)) {
+            s32 v = palette[*pixel];
+            *pixel = ((v & 0x3c0) >> 2) | ((v & 0x1e) >> 1);
         }
     }
-    FreeBlock(q);
-    DC_FlushRange(p, GetFileDataSize(&f1));
+    FreeBlock(palette);
+    DC_FlushRange(pixels, GetFileDataSize(&endTexFile));
     GX_BeginLoadTex();
-    GX_LoadTex(p, 0x10000, GetFileDataSize(&f1));
+    GX_LoadTex(pixels, 0x10000, GetFileDataSize(&endTexFile));
     GX_EndLoadTex();
-    FreeBlock(p);
-    if (func_ov008_020fcb78_inline(&f2) != 0) {
-        FS_CloseFile(&f2);
+    FreeBlock(pixels);
+    if (IsStaffrollEndFileOpen(&endPlttFile) != 0) {
+        FS_CloseFile(&endPlttFile);
     }
-    if (func_ov008_020fcb78_inline(&f1) != 0) {
-        FS_CloseFile(&f1);
+    if (IsStaffrollEndFileOpen(&endTexFile) != 0) {
+        FS_CloseFile(&endTexFile);
     }
-    InitAndOpenFile(&f3, "/staffroll/staffroll_koma_t");
-    p = (u8 *) AllocBlock(GetFileDataSize(&f3) * k);
-    ReadFileData(&f3, p, 0);
-    DC_FlushRange(p, GetFileDataSize(&f3));
+    InitAndOpenFile(&komaTexFile, "/staffroll/staffroll_koma_t");
+    pixels = (u8 *) AllocBlock(GetFileDataSize(&komaTexFile) * count);
+    ReadFileData(&komaTexFile, pixels, 0);
+    DC_FlushRange(pixels, GetFileDataSize(&komaTexFile));
     GX_BeginLoadTex();
-    GX_LoadTex(p, 0x14000, GetFileDataSize(&f3));
+    GX_LoadTex(pixels, 0x14000, GetFileDataSize(&komaTexFile));
     GX_EndLoadTex();
-    FreeBlock(p);
-    InitAndOpenFile(&f4, "/staffroll/staffroll_koma_p");
-    q = (u16 *) AllocBlock(((GetFileDataSize(&f4) >> 1) + 1) << 1);
-    ReadFileData(&f4, q, 0);
-    DC_FlushRange(q, GetFileDataSize(&f4));
+    FreeBlock(pixels);
+    InitAndOpenFile(&komaPlttFile, "/staffroll/staffroll_koma_p");
+    palette = (u16 *) AllocBlock(((GetFileDataSize(&komaPlttFile) >> 1) + 1) << 1);
+    ReadFileData(&komaPlttFile, palette, 0);
+    DC_FlushRange(palette, GetFileDataSize(&komaPlttFile));
     GX_BeginLoadTexPltt();
-    LoadTexPltt(q, 0x1200, ((GetFileDataSize(&f4) >> 1) + 1) << 1);
+    LoadTexPltt(palette, 0x1200, ((GetFileDataSize(&komaPlttFile) >> 1) + 1) << 1);
     EndLoadTexPltt();
-    FreeBlock(q);
-    if (func_ov008_020fcb78_inline(&f4) != 0) {
-        FS_CloseFile(&f4);
+    FreeBlock(palette);
+    if (IsStaffrollEndFileOpen(&komaPlttFile) != 0) {
+        FS_CloseFile(&komaPlttFile);
     }
-    if (func_ov008_020fcb78_inline(&f3) != 0) {
-        FS_CloseFile(&f3);
+    if (IsStaffrollEndFileOpen(&komaTexFile) != 0) {
+        FS_CloseFile(&komaTexFile);
     }
-    return a;
+    return end;
 }
 
 #pragma thumb on
 
-void func_ov008_020fca90(s32 a, s32 b, s32 c, s32 d, s32 e) {
-    s32 f;
-    s32 g;
-    u32 h;
-    u32 i;
-    u32 j;
-    u32 k;
-    u32 l;
+void DrawStaffrollQuad(s32 x, s32 y, s32 depth, s32 width, s32 height) {
+    s32 halfHeight;
+    s32 halfWidth;
+    u32 left;
+    u32 texCoord;
+    u32 topOrTexT;
+    u32 right;
+    u32 bottom;
     reg_G3_BEGIN_VTXS = 1;
     reg_G3_TEXCOORD = 0;
-    f = e / 2;
-    j = (u16) (s16) (((b + f) << 12) / 96) << 16;
-    g = d / 2;
-    h = (u16) (s16) (((a - g) << 12) / 128);
-    reg_G3_VTX_16 = h | j;
-    reg_G3_VTX_16 = (u16) (s16) c;
-    i = (u16) (s16) (d << 4);
-    reg_G3_TEXCOORD = i;
-    k = (u16) (s16) (((a + g) << 12) / 128);
-    reg_G3_VTX_XY = k | j;
-    j = (u16) (s16) (e << 4) << 16;
-    i |= j;
-    reg_G3_TEXCOORD = i;
-    l = (u16) (s16) (((b - f) << 12) / 96) << 16;
-    k |= l;
-    reg_G3_VTX_XY = k;
-    reg_G3_TEXCOORD = j;
-    h |= l;
-    reg_G3_VTX_XY = h;
+    halfHeight = height / 2;
+    topOrTexT = (u16) (s16) (((y + halfHeight) << 12) / 96) << 16;
+    halfWidth = width / 2;
+    left = (u16) (s16) (((x - halfWidth) << 12) / 128);
+    reg_G3_VTX_16 = left | topOrTexT;
+    reg_G3_VTX_16 = (u16) (s16) depth;
+    texCoord = (u16) (s16) (width << 4);
+    reg_G3_TEXCOORD = texCoord;
+    right = (u16) (s16) (((x + halfWidth) << 12) / 128);
+    reg_G3_VTX_XY = right | topOrTexT;
+    topOrTexT = (u16) (s16) (height << 4) << 16;
+    texCoord |= topOrTexT;
+    reg_G3_TEXCOORD = texCoord;
+    bottom = (u16) (s16) (((y - halfHeight) << 12) / 96) << 16;
+    right |= bottom;
+    reg_G3_VTX_XY = right;
+    reg_G3_TEXCOORD = topOrTexT;
+    left |= bottom;
+    reg_G3_VTX_XY = left;
     reg_G3_END_VTXS = 0;
 }
 
-void func_ov008_020fca00(u32 a) {
+void DrawStaffrollEndPicture(u32 a) {
     G3X_InitMtxStack();
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcfff) | 8;
     reg_G3_COLOR = 0;
     reg_G3_POLYGON_ATTR = 0x001f00c0;
     reg_G3_TEXIMAGE_PARAM = 0x01d00000;
-    func_ov008_020fca90(0, 0, -1, 0x100, 0xc0);
+    DrawStaffrollQuad(0, 0, -1, 0x100, 0xc0);
     reg_G3_COLOR = 0x7fff;
     reg_G3_TEXIMAGE_PARAM = 0x51d02000;
     reg_G3_TEXPLTT_BASE = 0x100;
     reg_G3_POLYGON_ATTR = 0x001f00c0;
-    func_ov008_020fca90(0, 0, -1, 0xa0, 0x38);
+    DrawStaffrollQuad(0, 0, -1, 0xa0, 0x38);
 }
 
-void func_ov008_020fc994(s32 a, s32 b, s32 c, u32 d) {
-    u32 r4;
-    if (c != 0) {
-        r4 = (((d >> 2) & 3) << 9) + 0x14000;
-        reg_G3_TEXIMAGE_PARAM = (r4 >> 3) | 0x6d200000;
+void DrawStaffrollKoma(s32 x, s32 y, s32 alpha, u32 frame) {
+    u32 texOffset;
+    if (alpha != 0) {
+        texOffset = (((frame >> 2) & 3) << 9) + 0x14000;
+        reg_G3_TEXIMAGE_PARAM = (texOffset >> 3) | 0x6d200000;
         reg_G3_TEXPLTT_BASE = 0x120;
-        reg_G3_POLYGON_ATTR = (c << 16) | 0x010000c0;
+        reg_G3_POLYGON_ATTR = (alpha << 16) | 0x010000c0;
         reg_G3_COLOR = 0x7fff;
-        func_ov008_020fca90(a - 80, b + 20, -2, 32, 32);
+        DrawStaffrollQuad(x - 80, y + 20, -2, 32, 32);
     }
 }
 
-void func_ov008_020fc8d8(void *a, u32 b) {
-    Unk020fc4f4C t = data_ov008_020fcd68;
-    Unk020fc4f4D *p = t.mUnk_00;
-    if (b >= 60 && b < 254) {
-        u32 c = b - 60;
-        func_ov008_020fca00(c);
-        func_ov008_020fc994(p[c].mUnk_00 + 80, -8 - p[c].mUnk_01, 31, c);
-    } else if (b < 60) {
-        func_ov008_020fca00(0);
-        func_ov008_020fc994(p[0].mUnk_00 + 80, -8 - p[0].mUnk_01, (s32) (b * 31) / 60, b);
+void DrawStaffrollEnd(void *end, u32 endFrames) {
+    StaffrollKomaTable table = gStaffrollKomaTable;
+    StaffrollKomaPos *positions = table.mPositions;
+    if (endFrames >= 60 && endFrames < 254) {
+        u32 komaFrame = endFrames - 60;
+        DrawStaffrollEndPicture(komaFrame);
+        DrawStaffrollKoma(positions[komaFrame].mX + 80, -8 - positions[komaFrame].mY, 31, komaFrame);
+    } else if (endFrames < 60) {
+        DrawStaffrollEndPicture(0);
+        DrawStaffrollKoma(positions[0].mX + 80, -8 - positions[0].mY, (s32) (endFrames * 31) / 60, endFrames);
     } else {
-        b -= 254;
-        if ((s32) b > 60) {
-            b = 60;
+        endFrames -= 254;
+        if ((s32) endFrames > 60) {
+            endFrames = 60;
         }
-        func_ov008_020fca00(194);
-        func_ov008_020fc994(p[0xc3].mUnk_00 + 80, -8 - p[0xc3].mUnk_01, (s32) ((60 - b) * 31) / 60, b);
+        DrawStaffrollEndPicture(194);
+        DrawStaffrollKoma(positions[0xc3].mX + 80, -8 - positions[0xc3].mY, (s32) ((60 - endFrames) * 31) / 60,
+                          endFrames);
     }
 }
 
-void func_ov008_020fc868(void *a, s32 b) {
-    u16 *p;
+// Entry i of the palette turns white once the end part is i + 60 frames old
+void UploadStaffrollEndPalette(void *end, s32 endFrames) {
+    u16 *palette;
     u32 i;
-    u16 v;
-    p = (u16 *) AllocBlock(0x200);
-    vu32 m = 0;
-    MIi_CpuClearFast(m, p, 0x200);
+    u16 color;
+    palette = (u16 *) AllocBlock(0x200);
+    vu32 zero = 0;
+    MIi_CpuClearFast(zero, palette, 0x200);
     i = 1;
-    s32 c = b - 60;
+    s32 visibleCount = endFrames - 60;
     for (; i < 0x100; i++) {
-        if (c < (s32) i) {
-            v = 0;
+        if (visibleCount < (s32) i) {
+            color = 0;
         } else {
-            v = 0x7fff;
+            color = 0x7fff;
         }
-        p[i] = v;
+        palette[i] = color;
     }
-    DC_FlushRange(p, 0x200);
+    DC_FlushRange(palette, 0x200);
     GX_BeginLoadTexPltt();
-    LoadTexPltt(p, 0x1000, 0x200);
+    LoadTexPltt(palette, 0x1000, 0x200);
     EndLoadTexPltt();
-    FreeBlock(p);
+    FreeBlock(palette);
 }
 
 void func_ov008_020fc83c(Unk020fc4f4A *a, u32 b, Unk020fc4f4G c) {
@@ -403,15 +405,15 @@ void func_ov008_020fc510(Unk020a9b4cA *a, u32 b, Unk020fc4f4G c) {
     func_ov008_020fc5d8(a, b);
 }
 
-u32 func_ov008_020fc508(u32 a) {
+u32 RoundDownToWord(u32 a) {
     return a & ~3;
 }
 
-u32 func_ov008_020fc4fc(u32 a) {
-    return func_ov008_020fc508(a + 3);
+u32 RoundUpToWord(u32 a) {
+    return RoundDownToWord(a + 3);
 }
 
-s32 func_ov008_020fc4f4(s32 a) {
+s32 GetAbsoluteValue(s32 a) {
     if (a <= 0) {
         a = -a;
     }
@@ -420,13 +422,15 @@ s32 func_ov008_020fc4f4(s32 a) {
 
 extern s16 gSinCosTable[];
 
-static inline s32 func_ov008_020fbf0c_inline(CompressibleFile *f) {
+static inline s32 IsStaffrollBackFileOpen(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
 #pragma thumb off
 
-void func_ov008_020fc1e4(Unk020fa8b0B *a, s32 b, s32 c, u32 d, bool e, s32 f, s32 g, s32 h) {
+// Springs a glyph back to its place; a touch nearby pushes it away and the microphone sets it turning
+void UpdateStaffrollGlyph(StaffrollGlyph *glyph, s32 touchX, s32 touchY, u32 isPressed, bool isHeld, s32 centerX,
+                          s32 centerY, s32 micStrength) {
     s32 r7;
     s32 r8;
     s32 r1;
@@ -434,12 +438,12 @@ void func_ov008_020fc1e4(Unk020fa8b0B *a, s32 b, s32 c, u32 d, bool e, s32 f, s3
     s32 r5;
     s32 i;
     s32 j;
-    if (e != 0) {
+    if (isHeld != 0) {
         r7 = 5;
-        r7 += a->mUnk_00;
-        r5 = a->mUnk_08 + (r7 << 12) - (b << 12);
-        i = (a->mUnk_04 + 5 << 12) + a->mUnk_0c - (c << 12);
-        if (func_ov008_020fc4f4(r5) < 0x40000 && func_ov008_020fc4f4(i) < 0x40000) {
+        r7 += glyph->mX;
+        r5 = glyph->mOffsetX + (r7 << 12) - (touchX << 12);
+        i = (glyph->mY + 5 << 12) + glyph->mOffsetY - (touchY << 12);
+        if (GetAbsoluteValue(r5) < 0x40000 && GetAbsoluteValue(i) < 0x40000) {
             r7 = FX_Sqrt(MUL_FIXED12_ROUNDED(r5, r5) + MUL_FIXED12_ROUNDED(i, i));
             if (r7 > 0) {
                 i = FX_Atan2Idx(i, r5) >> 4 << 1;
@@ -447,141 +451,141 @@ void func_ov008_020fc1e4(Unk020fa8b0B *a, s32 b, s32 c, u32 d, bool e, s32 f, s3
                 j = gSinCosTable[i + 1];
                 r7 = gSinCosTable[i];
                 i = j;
-                r1 >>= d + 5;
+                r1 >>= isPressed + 5;
                 if (r1 < 0x1000) {
                     r2 = DivideFixed(0x1000 - r1, 0x1000 + r1) >> 2;
-                    if (d != 0) {
+                    if (isPressed != 0) {
                         r2 <<= 1;
                     }
-                    a->mUnk_10 += MUL_FIXED12_ROUNDED(i, r2) << 8;
-                    a->mUnk_14 += MUL_FIXED12_ROUNDED(r7, r2) << 8;
+                    glyph->mVelocityX += MUL_FIXED12_ROUNDED(i, r2) << 8;
+                    glyph->mVelocityY += MUL_FIXED12_ROUNDED(r7, r2) << 8;
                 }
             }
         }
     }
-    a->mUnk_10 = a->mUnk_10 - (a->mUnk_08 >> 3);
-    a->mUnk_14 = a->mUnk_14 - (a->mUnk_0c >> 3);
-    a->mUnk_10 = a->mUnk_10 >> 1;
-    a->mUnk_14 = a->mUnk_14 >> 1;
-    a->mUnk_08 = a->mUnk_08 + a->mUnk_10;
-    a->mUnk_0c = a->mUnk_0c + a->mUnk_14;
+    glyph->mVelocityX = glyph->mVelocityX - (glyph->mOffsetX >> 3);
+    glyph->mVelocityY = glyph->mVelocityY - (glyph->mOffsetY >> 3);
+    glyph->mVelocityX = glyph->mVelocityX >> 1;
+    glyph->mVelocityY = glyph->mVelocityY >> 1;
+    glyph->mOffsetX = glyph->mOffsetX + glyph->mVelocityX;
+    glyph->mOffsetY = glyph->mOffsetY + glyph->mVelocityY;
     r5 = 0x1000;
-    r8 = (a->mUnk_00 + 5 << 12) + a->mUnk_08 - (f << 12);
-    r7 = (a->mUnk_04 + 5 << 12) + a->mUnk_0c - (g << 12);
-    if (func_ov008_020fc4f4(r8) < 0x1000 && func_ov008_020fc4f4(r7) < 0x1000) {
+    r8 = (glyph->mX + 5 << 12) + glyph->mOffsetX - (centerX << 12);
+    r7 = (glyph->mY + 5 << 12) + glyph->mOffsetY - (centerY << 12);
+    if (GetAbsoluteValue(r8) < 0x1000 && GetAbsoluteValue(r7) < 0x1000) {
         r5 = FX_Sqrt(MUL_FIXED12_ROUNDED(r8, r8) + MUL_FIXED12_ROUNDED(r7, r7));
     }
     r1 = r5;
     r1 >>= 7;
     if (r1 >= 0x1000) {
-        h = 0;
+        micStrength = 0;
     } else {
-        h = MUL_FIXED12_ROUNDED(h, DivideFixed(0x1000 - r1, 0x1000 + r1));
+        micStrength = MUL_FIXED12_ROUNDED(micStrength, DivideFixed(0x1000 - r1, 0x1000 + r1));
     }
-    a->mUnk_1c = a->mUnk_1c + (h >> 2);
-    a->mUnk_1c = a->mUnk_1c - (gSinCosTable[((a->mUnk_18 << 4 & 0xffff) >> 4) * 2] >> 4);
-    a->mUnk_1c = a->mUnk_1c >> 2;
-    if (a->mUnk_1c > 512) {
-        a->mUnk_1c = 512;
+    glyph->mAngleSpeed = glyph->mAngleSpeed + (micStrength >> 2);
+    glyph->mAngleSpeed = glyph->mAngleSpeed - (gSinCosTable[((glyph->mAngle << 4 & 0xffff) >> 4) * 2] >> 4);
+    glyph->mAngleSpeed = glyph->mAngleSpeed >> 2;
+    if (glyph->mAngleSpeed > 512) {
+        glyph->mAngleSpeed = 512;
     }
-    if (a->mUnk_1c < -512) {
-        a->mUnk_1c = -512;
+    if (glyph->mAngleSpeed < -512) {
+        glyph->mAngleSpeed = -512;
     }
-    a->mUnk_18 = a->mUnk_18 + a->mUnk_1c;
-    if (func_ov008_020fc4f4(a->mUnk_18 << 20 >> 20) < 128 && func_ov008_020fc4f4(a->mUnk_1c) < 128) {
-        a->mUnk_1c = 0;
-        a->mUnk_18 = a->mUnk_1c;
+    glyph->mAngle = glyph->mAngle + glyph->mAngleSpeed;
+    if (GetAbsoluteValue(glyph->mAngle << 20 >> 20) < 128 && GetAbsoluteValue(glyph->mAngleSpeed) < 128) {
+        glyph->mAngleSpeed = 0;
+        glyph->mAngle = glyph->mAngleSpeed;
     }
 }
 
-Unk020fc4f4B *func_ov008_020fbf0c(Unk020fc4f4B *a, u32 b) {
+StaffrollBack *InitStaffrollBack(StaffrollBack *back, u32 numberOrSize) {
     Unk020fc4f4G m[9];
-    char v1[67];
+    char path[67];
     Unk020fc4f4A *p;
     Unk020fc4f4A *q;
     CompressibleFile f1;
     CompressibleFile f2;
     CompressibleFile f3;
-    u32 r6;
-    u32 r7;
-    a->mUnk_00.mUnk_00 = 0;
-    a->mUnk_00.mUnk_04 = 0;
-    a->mUnk_00.mUnk_08 = 0;
-    a->mUnk_0c.mUnk_00 = 0;
-    p = &a->mUnk_0c;
+    u32 size;
+    u32 oldSize;
+    back->mChars.mUnk_00 = 0;
+    back->mChars.mUnk_04 = 0;
+    back->mChars.mUnk_08 = 0;
+    back->mScreenMap.mUnk_00 = 0;
+    p = &back->mScreenMap;
     p->mUnk_04 = 0;
     p->mUnk_08 = 0;
-    a->mUnk_18.mUnk_00 = 0;
-    q = &a->mUnk_18;
+    back->mPalette.mUnk_00 = 0;
+    q = &back->mPalette;
     q->mUnk_04 = 0;
     q->mUnk_08 = 0;
-    sprintf(v1, "/staffroll/staffroll_back%02d_c", b);
-    InitAndOpenFile(&f1, v1);
-    r6 = func_ov008_020fc4fc(GetFileDataSize(&f1));
+    sprintf(path, "/staffroll/staffroll_back%02d_c", numberOrSize);
+    InitAndOpenFile(&f1, path);
+    size = RoundUpToWord(GetFileDataSize(&f1));
     m[3] = *(Unk020fc4f4G *) __clear(&m[0], 1);
-    r7 = a->mUnk_00.mUnk_04;
-    if (r6 > r7) {
-        func_ov008_020fc588(&a->mUnk_00, r6 - r7, m[3]);
-    } else if (r6 < r7) {
+    oldSize = back->mChars.mUnk_04;
+    if (size > oldSize) {
+        func_ov008_020fc588(&back->mChars, size - oldSize, m[3]);
+    } else if (size < oldSize) {
         __clear(&m[6], 1);
-        a->mUnk_00.mUnk_04 = a->mUnk_00.mUnk_04 - (r7 - r6);
+        back->mChars.mUnk_04 = back->mChars.mUnk_04 - (oldSize - size);
     }
-    ReadFileData(&f1, a->mUnk_00.mUnk_00, 0);
-    DC_FlushRange(a->mUnk_00.mUnk_00, a->mUnk_00.mUnk_04);
-    sprintf(v1, "/staffroll/staffroll_back%02d_p", b);
-    InitAndOpenFile(&f2, v1);
-    r6 = func_ov008_020fc4fc(GetFileDataSize(&f2));
+    ReadFileData(&f1, back->mChars.mUnk_00, 0);
+    DC_FlushRange(back->mChars.mUnk_00, back->mChars.mUnk_04);
+    sprintf(path, "/staffroll/staffroll_back%02d_p", numberOrSize);
+    InitAndOpenFile(&f2, path);
+    size = RoundUpToWord(GetFileDataSize(&f2));
     m[4] = *(Unk020fc4f4G *) __clear(&m[1], 1);
-    r7 = a->mUnk_18.mUnk_04;
-    if (r6 > r7) {
-        func_ov008_020fc588(&a->mUnk_18, r6 - r7, m[4]);
-    } else if (r6 < r7) {
+    oldSize = back->mPalette.mUnk_04;
+    if (size > oldSize) {
+        func_ov008_020fc588(&back->mPalette, size - oldSize, m[4]);
+    } else if (size < oldSize) {
         __clear(&m[7], 1);
-        a->mUnk_18.mUnk_04 = a->mUnk_18.mUnk_04 - (r7 - r6);
+        back->mPalette.mUnk_04 = back->mPalette.mUnk_04 - (oldSize - size);
     }
-    ReadFileData(&f2, a->mUnk_18.mUnk_00, 0);
-    DC_FlushRange(a->mUnk_18.mUnk_00, a->mUnk_18.mUnk_04);
-    sprintf(v1, "/staffroll/staffroll_back%02d_s", b);
-    InitAndOpenFile(&f3, v1);
-    b = func_ov008_020fc4fc(GetFileDataSize(&f3));
+    ReadFileData(&f2, back->mPalette.mUnk_00, 0);
+    DC_FlushRange(back->mPalette.mUnk_00, back->mPalette.mUnk_04);
+    sprintf(path, "/staffroll/staffroll_back%02d_s", numberOrSize);
+    InitAndOpenFile(&f3, path);
+    numberOrSize = RoundUpToWord(GetFileDataSize(&f3));
     m[5] = *(Unk020fc4f4G *) __clear(&m[2], 1);
-    r6 = a->mUnk_0c.mUnk_04;
-    if (b > r6) {
-        func_ov008_020fc588(&a->mUnk_0c, b - r6, m[5]);
-    } else if (b < r6) {
+    size = back->mScreenMap.mUnk_04;
+    if (numberOrSize > size) {
+        func_ov008_020fc588(&back->mScreenMap, numberOrSize - size, m[5]);
+    } else if (numberOrSize < size) {
         __clear(&m[8], 1);
-        a->mUnk_0c.mUnk_04 = a->mUnk_0c.mUnk_04 - (r6 - b);
+        back->mScreenMap.mUnk_04 = back->mScreenMap.mUnk_04 - (size - numberOrSize);
     }
-    ReadFileData(&f3, a->mUnk_0c.mUnk_00, 0);
-    DC_FlushRange(a->mUnk_0c.mUnk_00, a->mUnk_0c.mUnk_04);
-    if (func_ov008_020fbf0c_inline(&f3) != 0) {
+    ReadFileData(&f3, back->mScreenMap.mUnk_00, 0);
+    DC_FlushRange(back->mScreenMap.mUnk_00, back->mScreenMap.mUnk_04);
+    if (IsStaffrollBackFileOpen(&f3) != 0) {
         FS_CloseFile(&f3);
     }
-    if (func_ov008_020fbf0c_inline(&f2) != 0) {
+    if (IsStaffrollBackFileOpen(&f2) != 0) {
         FS_CloseFile(&f2);
     }
-    if (func_ov008_020fbf0c_inline(&f1) != 0) {
+    if (IsStaffrollBackFileOpen(&f1) != 0) {
         FS_CloseFile(&f1);
     }
-    return a;
+    return back;
 }
 
-void func_ov008_020fbe94(Unk020fc4f4B *a) {
-    QueueCallThreeArgs(gCallQueue, 63, (s32) a->mUnk_00.mUnk_00, 0, a->mUnk_00.mUnk_04);
-    QueueCallThreeArgs(gCallQueue, 54, (s32) a->mUnk_18.mUnk_00, 0, a->mUnk_18.mUnk_04);
-    QueueCallThreeArgs(gCallQueue, 57, (s32) a->mUnk_0c.mUnk_00, 0, a->mUnk_0c.mUnk_04);
+void QueueStaffrollBack(StaffrollBack *back) {
+    QueueCallThreeArgs(gCallQueue, 63, (s32) back->mChars.mUnk_00, 0, back->mChars.mUnk_04);
+    QueueCallThreeArgs(gCallQueue, 54, (s32) back->mPalette.mUnk_00, 0, back->mPalette.mUnk_04);
+    QueueCallThreeArgs(gCallQueue, 57, (s32) back->mScreenMap.mUnk_00, 0, back->mScreenMap.mUnk_04);
 }
 
-void func_ov008_020fbe64(Unk020fa8b0B *a) {
-    a->mUnk_00 = 0;
-    a->mUnk_04 = 0;
-    a->mUnk_08 = 0;
-    a->mUnk_0c = 0;
-    a->mUnk_10 = 0;
-    a->mUnk_14 = 0;
-    a->mUnk_18 = 0;
-    a->mUnk_1c = 0;
-    a->mUnk_20 = 0;
-    a->mUnk_22 = 0;
+void ConstructStaffrollGlyph(StaffrollGlyph *glyph) {
+    glyph->mX = 0;
+    glyph->mY = 0;
+    glyph->mOffsetX = 0;
+    glyph->mOffsetY = 0;
+    glyph->mVelocityX = 0;
+    glyph->mVelocityY = 0;
+    glyph->mAngle = 0;
+    glyph->mAngleSpeed = 0;
+    glyph->mCharCode = 0;
+    glyph->mIsPinned = 0;
 }
 #pragma thumb on

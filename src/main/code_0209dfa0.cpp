@@ -183,8 +183,8 @@ s32 ScriptThread::func_0209dfa0(s32 b) {
             s32 x = mStack[mStackTop--];
             s32 j = mStackTop--;
             MissionState *d = gMissionState;
-            d->mUnk_24 = mStack[j];
-            d->mUnk_28 = x;
+            d->mRestartScriptId = mStack[j];
+            d->mRestartMessageId = x;
             mStack[++mStackTop] = 0;
             break;
         }

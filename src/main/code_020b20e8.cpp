@@ -5,12 +5,12 @@
 
 #pragma thumb off
 
-void *operator new(unsigned long a) {
-    FontData *b = (FontData *) AllocFromCurrentHeap(gHeapMgr, a);
-    if (b == NULL) {
+void *operator new(unsigned long size) {
+    FontData *block = (FontData *) AllocFromCurrentHeap(gHeapMgr, size);
+    if (block == NULL) {
         *(s32 *) 0 = 0;
     }
-    return b;
+    return block;
 }
 
 void *AllocBlock(u32 size) {

@@ -42,123 +42,132 @@
 
 extern s16 gSinCosTable[];
 
-static ModeStaffroll *data_ov008_020fd320;
+static ModeStaffroll *gModeStaffroll;
 
-static char data_ov008_020fcf9c[] = "ptbl10x11.dat";
-static char data_ov008_020fcf8c[] = "font10x11.dat";
-static UnkStruct_020e89dc data_ov008_020fcfac[1] = {{0, data_ov008_020fcf8c, data_ov008_020fcf9c, 10, 14}};
+static char gStaffrollPtblDatName[] = "ptbl10x11.dat";
+static char gStaffrollFontDatName[] = "font10x11.dat";
+static UnkStruct_020e89dc gStaffrollFontTable[1] = {{0, gStaffrollFontDatName, gStaffrollPtblDatName, 10, 14}};
+// Frames of the staff roll at which each part begins
+#define STAFFROLL_SCROLL_FRAME 240
+#define STAFFROLL_BACK_FRAME 540
+#define STAFFROLL_END_FRAME 0x1860
+#define STAFFROLL_FADE_OUT_FRAME 0x1a4e
+#define STAFFROLL_EXIT_FRAME 0x1a8a
+// Frames each back picture is shown for, and how many there are
+#define STAFFROLL_BACK_FRAME_COUNT 475
+#define STAFFROLL_BACK_COUNT 12
 
 #pragma thumb off
 
-static inline s32 func_ov008_020fb0c0_inline(CompressibleFile *f) {
-    return (f->mStat & 0x10) != 0 ? 1 : 0;
+static inline s32 IsStaffrollFileOpen(CompressibleFile *file) {
+    return (file->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-static inline Unk020f4fd0 *func_ov008_020fb0c0_inline2() {
-    CompressibleFile f;
-    u32 n;
-    const char *s;
-    const char *u;
-    Unk020f4fd0 *g;
-    UnkStruct_020e89dc *e;
+static inline Unk020f4fd0 *LoadStaffrollFont() {
+    CompressibleFile file;
+    u32 size;
+    const char *widthName;
+    const char *glyphName;
+    Unk020f4fd0 *holder;
+    UnkStruct_020e89dc *fontEntry;
     s32 i;
-    FontData *r;
-    g = data_020f4fd0;
-    if (g->mUnk_00 == 0) {
-        e = data_ov008_020fcfac;
+    FontData *fontData;
+    holder = data_020f4fd0;
+    if (holder->mUnk_00 == 0) {
+        fontEntry = gStaffrollFontTable;
         for (i = 0; i < 1; i++) {
-            if (data_ov008_020fcfac[i].mUnk_00 == 0) {
-                e = &data_ov008_020fcfac[i];
+            if (gStaffrollFontTable[i].mUnk_00 == 0) {
+                fontEntry = &gStaffrollFontTable[i];
                 break;
             }
         }
-        r = new FontData;
-        if (r != 0) {
-            u8 b = e->mUnk_0d;
-            s = e->mUnk_08;
-            u = e->mUnk_04;
-            r->mCellWidth = e->mUnk_0c;
-            r->mGlyphHeight = b;
-            InitAndOpenFile(&f, u);
-            n = GetFileDataSize(&f);
-            r->mGlyphs = (u8 *) AllocBlock(n);
-            ReadFileData(&f, r->mGlyphs, 0);
-            DC_FlushRange(r->mGlyphs, n);
-            OpenCompressibleFile(&f, s);
-            n = GetFileDataSize(&f);
-            r->mWidths = (u8 *) AllocBlock(n);
-            ReadFileData(&f, r->mWidths, 0);
-            DC_FlushRange(r->mWidths, n);
-            if (func_ov008_020fb0c0_inline(&f) != 0) {
-                FS_CloseFile(&f);
+        fontData = new FontData;
+        if (fontData != 0) {
+            u8 b = fontEntry->mUnk_0d;
+            widthName = fontEntry->mUnk_08;
+            glyphName = fontEntry->mUnk_04;
+            fontData->mCellWidth = fontEntry->mUnk_0c;
+            fontData->mGlyphHeight = b;
+            InitAndOpenFile(&file, glyphName);
+            size = GetFileDataSize(&file);
+            fontData->mGlyphs = (u8 *) AllocBlock(size);
+            ReadFileData(&file, fontData->mGlyphs, 0);
+            DC_FlushRange(fontData->mGlyphs, size);
+            OpenCompressibleFile(&file, widthName);
+            size = GetFileDataSize(&file);
+            fontData->mWidths = (u8 *) AllocBlock(size);
+            ReadFileData(&file, fontData->mWidths, 0);
+            DC_FlushRange(fontData->mWidths, size);
+            if (IsStaffrollFileOpen(&file) != 0) {
+                FS_CloseFile(&file);
             }
         }
-        g->mUnk_00 = r;
+        holder->mUnk_00 = fontData;
     }
-    return g;
+    return holder;
 }
 
-static inline u32 func_ov008_020fb0c0_inline3(CompressibleFile *f, s32 n) {
-    return GetFileDataSize(f) * n;
+static inline u32 GetStaffrollFileSize(CompressibleFile *file, s32 count) {
+    return GetFileDataSize(file) * count;
 }
 
-static inline u32 func_ov008_020fb0c0_inline4(CompressibleFile *f, s32 n) {
-    return func_ov008_020fc4fc(GetFileDataSize(f)) * n;
+static inline u32 GetStaffrollPaddedSize(CompressibleFile *file, s32 count) {
+    return RoundUpToWord(GetFileDataSize(file)) * count;
 }
 
-static inline void func_ov008_020fb0c0_inline5(void **a, Unk020fb0c0A b) {
-    void *p = b.mUnk_00;
-    void *o = *a;
-    if (o != b.mUnk_00) {
-        if (o != 0) {
-            ::operator delete(o);
+static inline void SetStaffrollEndPointer(void **slot, Unk020fb0c0A ref) {
+    void *end = ref.mUnk_00;
+    void *oldEnd = *slot;
+    if (oldEnd != ref.mUnk_00) {
+        if (oldEnd != 0) {
+            ::operator delete(oldEnd);
         }
-        *a = p;
+        *slot = end;
     }
 }
 
-static inline void func_ov008_020fb0c0_inline6(Unk02001af4 *a) {
-    a->mDisabled = 0;
-    a->mKeysDisabled = a->mDisabled;
+static inline void EnableStaffrollInput(Unk02001af4 *input) {
+    input->mDisabled = 0;
+    input->mKeysDisabled = input->mDisabled;
 }
 
-static inline void func_ov008_020fb0c0_inline7(TextPrinter *a, u32 b) {
-    if (b == 94) {
-        b = 0x1a9;
+static inline void PrintStaffrollChar(TextPrinter *printer, u32 character) {
+    if (character == 94) {
+        character = 0x1a9;
     }
-    PrintChar(a, (u16) b);
+    PrintChar(printer, (u16) character);
 }
 
 ModeStaffroll::ModeStaffroll() {
     Unk020fc4f4G m[3];
-    u32 *r7;
-    void *b3;
-    u16 **t1;
-    u16 **t2;
+    u32 *data;
+    void *nameData;
+    u16 **postTable;
+    u16 **nameTable;
     u32 n;
     u32 i;
     u32 j;
     u32 k;
-    s32 a0;
-    s32 b0;
-    s32 v1;
-    s32 v2;
+    s32 outlineX;
+    s32 outlineY;
+    s32 sine;
+    s32 cosine;
     s32 w;
-    s32 d;
-    s32 cnt;
+    s32 partWidth;
+    s32 glyphCount;
     s16 x;
     s16 y;
     s16 z;
-    u16 c;
-    mUnk_40 = 0;
-    mUnk_44 = 0;
-    mUnk_48.mUnk_00 = 0;
-    Unk020a9b4cA *p0 = &mUnk_48;
-    p0->mUnk_04 = 0;
-    p0->mUnk_08 = 0;
-    mUnk_54 = (Unk020fa8b0A *) AllocBlock(0x400);
-    mUnk_58 = (Unk020fa8b0A *) AllocBlock(0x400);
-    data_ov008_020fd320 = this;
+    u16 charCode;
+    mStaffrollFrames = 0;
+    mStaffrollEnd = 0;
+    mBacks.mUnk_00 = 0;
+    Unk020a9b4cA *backs = &mBacks;
+    backs->mUnk_04 = 0;
+    backs->mUnk_08 = 0;
+    mBottomOam = (Unk020fa8b0A *) AllocBlock(0x400);
+    mTopOam = (Unk020fa8b0A *) AllocBlock(0x400);
+    gModeStaffroll = this;
     reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
     func_0201ef40(*this);
     func_0201f114(*this, 4);
@@ -174,180 +183,180 @@ ModeStaffroll::ModeStaffroll() {
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 1;
     reg_GX_DISPCNT = reg_GX_DISPCNT & ~0xe000;
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0xe000;
-    r7 = (u32 *) AllocBlock(0x9880);
-    Unk020f4fd0 g;
-    TextPrinter font;
-    DataFile u;
-    u32 buf[32];
-    CompressibleFile f1;
-    CompressibleFile f2;
-    CompressibleFile f3;
-    Unk020f4fd0 *gp = func_ov008_020fb0c0_inline2();
-    SetTextFont(&font, gp->mUnk_00);
+    data = (u32 *) AllocBlock(0x9880);
+    Unk020f4fd0 fontHolder;
+    TextPrinter printer;
+    DataFile dataFile;
+    u32 glyphPixels[32];
+    CompressibleFile frameFile;
+    CompressibleFile framePlttFile;
+    CompressibleFile nameFile;
+    Unk020f4fd0 *defaultFont = LoadStaffrollFont();
+    SetTextFont(&printer, defaultFont->mUnk_00);
     for (i = 0; i < 0x131; i++) {
-        SetTextBuffer(&font, 1, 2, r7 + i * 32);
-        ClearTextBuffer(&font);
-        SetTextPos(&font, 1, 1);
-        func_ov008_020fb0c0_inline7(&font, i + 32);
-        SetTextBuffer(&font, 1, 2, buf);
-        ClearTextBuffer(&font);
+        SetTextBuffer(&printer, 1, 2, data + i * 32);
+        ClearTextBuffer(&printer);
+        SetTextPos(&printer, 1, 1);
+        PrintStaffrollChar(&printer, i + 32);
+        SetTextBuffer(&printer, 1, 2, glyphPixels);
+        ClearTextBuffer(&printer);
         for (j = 0; j < 32; j++) {
             s32 t = (s32) ((j << 12) & 0xffff) >> 4;
-            a0 = gSinCosTable[t * 2 + 1];
-            b0 = gSinCosTable[t * 2];
-            if (a0 > 0x800) {
-                a0 = 1;
-            } else if (a0 < -0x800) {
-                a0 = -1;
+            outlineX = gSinCosTable[t * 2 + 1];
+            outlineY = gSinCosTable[t * 2];
+            if (outlineX > 0x800) {
+                outlineX = 1;
+            } else if (outlineX < -0x800) {
+                outlineX = -1;
             } else {
-                a0 = 0;
+                outlineX = 0;
             }
-            if (b0 > 0x800) {
-                b0 = 1;
-            } else if (b0 < -0x800) {
-                b0 = -1;
+            if (outlineY > 0x800) {
+                outlineY = 1;
+            } else if (outlineY < -0x800) {
+                outlineY = -1;
             } else {
-                b0 = 0;
+                outlineY = 0;
             }
-            SetTextPos(&font, a0 + 1, b0 + 1);
-            func_ov008_020fb0c0_inline7(&font, i + 32);
+            SetTextPos(&printer, outlineX + 1, outlineY + 1);
+            PrintStaffrollChar(&printer, i + 32);
             for (k = 0; k < 128; k++) {
-                ((u8(*)[128]) r7)[i][k] |= (((u8 *) buf)[k] << 1) & 0xff;
+                ((u8(*)[128]) data)[i][k] |= (((u8 *) glyphPixels)[k] << 1) & 0xff;
             }
         }
     }
-    DC_FlushRange(r7, 0x9880);
-    GX_LoadOBJ(r7, 0, 0x9880);
-    GXS_LoadOBJ(r7, 0, 0x9880);
-    FreeBlock(r7);
-    u16 pal[4] = {0, 0x7fff, 0x318c, 0x7fff};
-    QueueCallThreeArgs(gCallQueue, 55, (s32) pal, 0, 8);
-    QueueCallThreeArgs(gCallQueue, 104, (s32) pal, 0, 8);
+    DC_FlushRange(data, 0x9880);
+    GX_LoadOBJ(data, 0, 0x9880);
+    GXS_LoadOBJ(data, 0, 0x9880);
+    FreeBlock(data);
+    u16 palette[4] = {0, 0x7fff, 0x318c, 0x7fff};
+    QueueCallThreeArgs(gCallQueue, 55, (s32) palette, 0, 8);
+    QueueCallThreeArgs(gCallQueue, 104, (s32) palette, 0, 8);
     for (i = 0; i < 128; i += 4) {
         s32 t = (s32) (i << 9) >> 4;
-        v1 = gSinCosTable[t * 2];
-        v2 = gSinCosTable[t * 2 + 1];
-        s32 a1 = v2 >> 4;
-        s32 a2 = -v1 >> 4;
-        s32 a3 = v1 >> 4;
-        Unk020fa8b0A *o = mUnk_54 + i;
-        o[0].mUnk_06 = a1;
-        o[1].mUnk_06 = a2;
-        o[2].mUnk_06 = a3;
-        o[3].mUnk_06 = a1;
-        o = mUnk_58 + i;
-        o[0].mUnk_06 = a1;
-        o[1].mUnk_06 = a2;
-        o[2].mUnk_06 = a3;
-        o[3].mUnk_06 = a1;
+        sine = gSinCosTable[t * 2];
+        cosine = gSinCosTable[t * 2 + 1];
+        s32 scaledCos = cosine >> 4;
+        s32 negatedSin = -sine >> 4;
+        s32 scaledSin = sine >> 4;
+        Unk020fa8b0A *o = mBottomOam + i;
+        o[0].mUnk_06 = scaledCos;
+        o[1].mUnk_06 = negatedSin;
+        o[2].mUnk_06 = scaledSin;
+        o[3].mUnk_06 = scaledCos;
+        o = mTopOam + i;
+        o[0].mUnk_06 = scaledCos;
+        o[1].mUnk_06 = negatedSin;
+        o[2].mUnk_06 = scaledSin;
+        o[3].mUnk_06 = scaledCos;
     }
     VBlankIntrWait();
-    InitAndOpenFile(&f1, "/staffroll/staffroll_frame_t");
-    r7 = (u32 *) AllocBlock(func_ov008_020fb0c0_inline3(&f1, 1));
-    ReadFileData(&f1, r7, 0);
-    DC_FlushRange(r7, GetFileDataSize(&f1));
+    InitAndOpenFile(&frameFile, "/staffroll/staffroll_frame_t");
+    data = (u32 *) AllocBlock(GetStaffrollFileSize(&frameFile, 1));
+    ReadFileData(&frameFile, data, 0);
+    DC_FlushRange(data, GetFileDataSize(&frameFile));
     GX_BeginLoadTex();
-    GX_LoadTex(r7, 0, GetFileDataSize(&f1));
+    GX_LoadTex(data, 0, GetFileDataSize(&frameFile));
     GX_EndLoadTex();
-    FreeBlock(r7);
-    InitAndOpenFile(&f2, "/staffroll/staffroll_frame_p");
-    r7 = (u32 *) AllocBlock(func_ov008_020fb0c0_inline4(&f2, 1));
-    ReadFileData(&f2, r7, 0);
-    DC_FlushRange(r7, GetFileDataSize(&f2));
+    FreeBlock(data);
+    InitAndOpenFile(&framePlttFile, "/staffroll/staffroll_frame_p");
+    data = (u32 *) AllocBlock(GetStaffrollPaddedSize(&framePlttFile, 1));
+    ReadFileData(&framePlttFile, data, 0);
+    DC_FlushRange(data, GetFileDataSize(&framePlttFile));
     GX_BeginLoadTexPltt();
-    LoadTexPltt(r7, 0, func_ov008_020fc4fc(GetFileDataSize(&f2)));
+    LoadTexPltt(data, 0, RoundUpToWord(GetFileDataSize(&framePlttFile)));
     EndLoadTexPltt();
-    FreeBlock(r7);
-    if (func_ov008_020fb0c0_inline(&f2) != 0) {
-        FS_CloseFile(&f2);
+    FreeBlock(data);
+    if (IsStaffrollFileOpen(&framePlttFile) != 0) {
+        FS_CloseFile(&framePlttFile);
     }
-    if (func_ov008_020fb0c0_inline(&f1) != 0) {
-        FS_CloseFile(&f1);
+    if (IsStaffrollFileOpen(&frameFile) != 0) {
+        FS_CloseFile(&frameFile);
     }
-    InitAndOpenFile(&f3, "/staffroll/staffroll_name");
-    b3 = AllocBlock(func_ov008_020fb0c0_inline3(&f3, 1));
-    ReadFileData(&f3, b3, 0);
-    n = GetFileDataSize(&f3);
-    ClearDataFile(&u);
-    LoadDataFileData(&u, b3, n);
-    t1 = (u16 **) FindDataFileEntry(&u, "table_post");
-    t2 = (u16 **) FindDataFileEntry(&u, "table_name");
-    cnt = 0;
+    InitAndOpenFile(&nameFile, "/staffroll/staffroll_name");
+    nameData = AllocBlock(GetStaffrollFileSize(&nameFile, 1));
+    ReadFileData(&nameFile, nameData, 0);
+    n = GetFileDataSize(&nameFile);
+    ClearDataFile(&dataFile);
+    LoadDataFileData(&dataFile, nameData, n);
+    postTable = (u16 **) FindDataFileEntry(&dataFile, "table_post");
+    nameTable = (u16 **) FindDataFileEntry(&dataFile, "table_name");
+    glyphCount = 0;
     i = 0;
-    while (t1[i] != 0 && *t1[i] != 0) {
-        u16 *p = t1[i];
+    while (postTable[i] != 0 && *postTable[i] != 0) {
+        u16 *p = postTable[i];
         for (j = 0; p[j] != 0; j++) {
             if (p[j] != 32) {
-                cnt++;
+                glyphCount++;
             }
         }
-        p = t2[i];
+        p = nameTable[i];
         for (j = 0; p[j] != 0; j++) {
             if (p[j] != 32 && p[j] != 10) {
-                cnt++;
+                glyphCount++;
             }
         }
         i++;
     }
-    mUnk_38 = cnt;
-    mUnk_34 = (Unk020fa8b0B *) __cxa_vec_new(cnt, 0x24, 0, (void (*)(void *)) func_ov008_020fbe64, 0);
+    mGlyphCount = glyphCount;
+    mGlyphs = (StaffrollGlyph *) __cxa_vec_new(glyphCount, 0x24, 0, (void (*)(void *)) ConstructStaffrollGlyph, 0);
     k = 0;
     y = 0;
     i = 0;
-    while (t1[i] != 0 && *t1[i] != 0) {
+    while (postTable[i] != 0 && *postTable[i] != 0) {
         w = 0;
-        for (j = 0; t1[i][j] != 0; j++) {
-            w += GetGlyphWidth(&font, t1[i][j]) + 1;
+        for (j = 0; postTable[i][j] != 0; j++) {
+            w += GetGlyphWidth(&printer, postTable[i][j]) + 1;
         }
         x = (256 - w) / 2;
-        for (j = 0; t1[i][j] != 0; j++) {
-            c = t1[i][j];
-            if (c != 32 && c != 95) {
-                u8 e = 1;
-                if ((t1 + i)[1] != 0 && *(t1 + i)[1] != 0) {
-                    e = 0;
+        for (j = 0; postTable[i][j] != 0; j++) {
+            charCode = postTable[i][j];
+            if (charCode != 32 && charCode != 95) {
+                u8 isPinned = 1;
+                if ((postTable + i)[1] != 0 && *(postTable + i)[1] != 0) {
+                    isPinned = 0;
                 }
-                Unk020fa8b0B *o = &mUnk_34[k++];
-                if (c == 95) {
-                    c = 32;
+                StaffrollGlyph *o = &mGlyphs[k++];
+                if (charCode == 95) {
+                    charCode = 32;
                 }
-                new (o) Unk020fa8b0B(x, y, c, e);
-                x += GetGlyphWidth(&font, c) + 1;
+                new (o) StaffrollGlyph(x, y, charCode, isPinned);
+                x += GetGlyphWidth(&printer, charCode) + 1;
             } else {
                 x += 10;
             }
         }
-        u16 *p = t2[i];
+        u16 *p = nameTable[i];
         y += 30;
         while (*p != 0) {
-            d = 0;
+            partWidth = 0;
             for (j = 0; p[j] != 10 && p[j] != 32 && p[j] != 0; j++) {
-                d += GetGlyphWidth(&font, p[j]) + 1;
+                partWidth += GetGlyphWidth(&printer, p[j]) + 1;
             }
             if (p[j] == 32) {
-                z = 123 - d;
+                z = 123 - partWidth;
                 for (j = 0; p[j] != 32; j++) {
-                    c = p[j];
-                    Unk020fa8b0B *o = &mUnk_34[k++];
-                    if (c == 95) {
-                        c = 32;
+                    charCode = p[j];
+                    StaffrollGlyph *o = &mGlyphs[k++];
+                    if (charCode == 95) {
+                        charCode = 32;
                     }
-                    new (o) Unk020fa8b0B(z, y, c, 0);
-                    z += GetGlyphWidth(&font, c) + 1;
+                    new (o) StaffrollGlyph(z, y, charCode, 0);
+                    z += GetGlyphWidth(&printer, charCode) + 1;
                 }
                 p = p + (j + 1);
                 x = 133;
             } else {
-                x = (256 - d) / 2;
+                x = (256 - partWidth) / 2;
             }
             for (j = 0; p[j] != 10 && p[j] != 0; j++) {
-                c = p[j];
-                Unk020fa8b0B *o = &mUnk_34[k++];
-                if (c == 95) {
-                    c = 32;
+                charCode = p[j];
+                StaffrollGlyph *o = &mGlyphs[k++];
+                if (charCode == 95) {
+                    charCode = 32;
                 }
-                new (o) Unk020fa8b0B(x, y, c, 0);
-                x += GetGlyphWidth(&font, c) + 1;
+                new (o) StaffrollGlyph(x, y, charCode, 0);
+                x += GetGlyphWidth(&printer, charCode) + 1;
             }
             while (*p != 10 && *p != 0) {
                 p++;
@@ -360,25 +369,25 @@ ModeStaffroll::ModeStaffroll() {
         y += 88;
         i++;
     }
-    mUnk_3c = y;
-    FreeBlock(b3);
-    if (func_ov008_020fb0c0_inline(&f3) != 0) {
-        FS_CloseFile(&f3);
+    mTextHeight = y;
+    FreeBlock(nameData);
+    if (IsStaffrollFileOpen(&nameFile) != 0) {
+        FS_CloseFile(&nameFile);
     }
     m[1] = *(Unk020fc4f4G *) __clear(&m[0], 1);
-    n = mUnk_48.mUnk_04;
-    if (n < 12) {
-        func_ov008_020fc510(&mUnk_48, 12 - n, m[1]);
-    } else if (n > 12) {
+    n = mBacks.mUnk_04;
+    if (n < STAFFROLL_BACK_COUNT) {
+        func_ov008_020fc510(&mBacks, STAFFROLL_BACK_COUNT - n, m[1]);
+    } else if (n > STAFFROLL_BACK_COUNT) {
         __clear(&m[2], 1);
-        mUnk_48.mUnk_04 = mUnk_48.mUnk_04 - (n - 12);
+        mBacks.mUnk_04 = mBacks.mUnk_04 - (n - STAFFROLL_BACK_COUNT);
     }
-    for (i = 0; i < 12; i++) {
-        Unk020fc4f4B *q = new Unk020fc4f4B;
+    for (i = 0; i < STAFFROLL_BACK_COUNT; i++) {
+        StaffrollBack *q = new StaffrollBack;
         if (q != 0) {
-            q = func_ov008_020fbf0c(q, i);
+            q = InitStaffrollBack(q, i);
         }
-        mUnk_48.mUnk_00[i] = (Com *) q;
+        mBacks.mUnk_00[i] = (Com *) q;
     }
     VBlankIntrWait();
     GX_DispOn();
@@ -391,33 +400,33 @@ ModeStaffroll::ModeStaffroll() {
     {
         void *q = ::operator new(1);
         if (q != 0) {
-            q = func_ov008_020fcb78(q);
+            q = InitStaffrollEnd(q);
         }
         Unk020fb0c0B h(q);
-        func_ov008_020fb0c0_inline5(&mUnk_44, h.func_release());
+        SetStaffrollEndPointer(&mStaffrollEnd, h.func_release());
     }
     FadeInMainScreen(this, 60);
     FadeInSubScreen(this, 60);
-    SetIntrHandler(1, func_ov008_020fa3a0);
+    SetIntrHandler(1, ModeStaffrollVBlank);
     UpdateInputStateEmpty(&gInputMgr->mUnk_1c);
-    func_ov008_020fb0c0_inline6(&gInputMgr->mUnk_1c);
+    EnableStaffrollInput(&gInputMgr->mUnk_1c);
 }
 
 ModeStaffroll::~ModeStaffroll() {
     u32 i;
-    Unk020fc4f4B *e;
-    for (i = 0; i < 12; i++) {
-        e = (Unk020fc4f4B *) mUnk_48.mUnk_00[i];
+    StaffrollBack *e;
+    for (i = 0; i < STAFFROLL_BACK_COUNT; i++) {
+        e = (StaffrollBack *) mBacks.mUnk_00[i];
         if (e != 0) {
-            func_ov008_020fc560(&e->mUnk_18);
-            func_ov008_020fc560(&e->mUnk_0c);
-            func_ov008_020fc560(&e->mUnk_00);
+            func_ov008_020fc560(&e->mPalette);
+            func_ov008_020fc560(&e->mScreenMap);
+            func_ov008_020fc560(&e->mChars);
             ::operator delete(e);
         }
     }
-    FreeBlock(mUnk_54);
-    FreeBlock(mUnk_58);
-    FreeBlock(mUnk_34);
+    FreeBlock(mBottomOam);
+    FreeBlock(mTopOam);
+    FreeBlock(mGlyphs);
     QueueCall(gCallQueue, 27);
     QueueCall(gCallQueue, 26);
     QueueCall(gCallQueue, 34);
@@ -425,69 +434,70 @@ ModeStaffroll::~ModeStaffroll() {
     QueueCall(gCallQueue, 31);
     StopSoundSeq(gSound, 0);
     SetIntrHandler(1, 0);
-    data_ov008_020fd320 = 0;
-    mUnk_48.func_t0();
-    if (mUnk_44 != 0) {
-        ::operator delete(mUnk_44);
+    gModeStaffroll = 0;
+    mBacks.func_t0();
+    if (mStaffrollEnd != 0) {
+        ::operator delete(mStaffrollEnd);
     }
 }
 
 FactoryBase *ModeStaffroll::func_v118() {
-    Unk02001af4 *r4;
-    s32 q;
-    s32 c;
-    s32 h;
+    Unk02001af4 *input;
+    s32 scrollY;
+    s32 loudness;
+    s32 touchX;
     u32 i;
-    s32 w;
-    s32 v;
-    u32 r8;
-    bool r9;
-    u32 old = mUnk_40;
-    u32 cur;
-    mUnk_40 = old + 1;
-    cur = mUnk_40;
-    if (old < 120 && cur >= 120) {
+    s32 touchY;
+    s32 micStrength;
+    u32 isPressed;
+    bool isHeld;
+    u32 prevFrames = mStaffrollFrames;
+    u32 frames;
+    mStaffrollFrames = prevFrames + 1;
+    frames = mStaffrollFrames;
+    if (prevFrames < 120 && frames >= 120) {
         func_v84(0x441049, 0);
     }
-    if (mUnk_40 >= 240 && mUnk_40 < 0x1860) {
-        r4 = &gInputMgr->mUnk_1c;
-        q = MUL_FIXED12_ROUNDED(mUnk_3c + 0x180, DivideFixed((mUnk_40 - 240) << 12, 0x01770000));
-        for (c = 100; c > 0; c--) {
-            if (IsMicrophoneLoud(gMicrophoneHistory, c) != 0) {
+    if (mStaffrollFrames >= STAFFROLL_SCROLL_FRAME && mStaffrollFrames < STAFFROLL_END_FRAME) {
+        input = &gInputMgr->mUnk_1c;
+        scrollY = MUL_FIXED12_ROUNDED(mTextHeight + 0x180,
+                                      DivideFixed((mStaffrollFrames - STAFFROLL_SCROLL_FRAME) << 12, 0x01770000));
+        for (loudness = 100; loudness > 0; loudness--) {
+            if (IsMicrophoneLoud(gMicrophoneHistory, loudness) != 0) {
                 break;
             }
         }
-        v = (c << 12) / 100;
-        r8 = GetPressedKeys(r4) != 0;
-        r9 = GetHeldKeys(r4) != 0;
-        if (mUnk_40 > 0x17e8) {
-            r8 = 0;
-            v = 0;
+        micStrength = (loudness << 12) / 100;
+        isPressed = GetPressedKeys(input) != 0;
+        isHeld = GetHeldKeys(input) != 0;
+        if (mStaffrollFrames > 0x17e8) {
+            isPressed = 0;
+            micStrength = 0;
         }
-        w = r4->mTouchY + (q - 192);
-        h = r4->mTouchX;
-        for (i = 0; i < mUnk_38; i++) {
-            func_ov008_020fc1e4(&mUnk_34[i], h, w, r8, r9, 128, q - 96, v);
+        touchY = input->mTouchY + (scrollY - 192);
+        touchX = input->mTouchX;
+        for (i = 0; i < mGlyphCount; i++) {
+            UpdateStaffrollGlyph(&mGlyphs[i], touchX, touchY, isPressed, isHeld, 128, scrollY - 96, micStrength);
         }
     }
-    if (mUnk_40 == 0x1a4e) {
+    if (mStaffrollFrames == STAFFROLL_FADE_OUT_FRAME) {
         StartMainFadeToBlack(this, 60);
         StartSubFadeToBlack(this, 60);
     }
-    return mUnk_40 >= 0x1a8a ? data_020f18d8 : 0;
+    return mStaffrollFrames >= STAFFROLL_EXIT_FRAME ? data_020f18d8 : 0;
 }
 
 void ModeStaffroll::func_v119() {
-    u32 r5;
-    u32 v;
-    u32 x = mUnk_40;
-    if (x < 0x1860) {
+    u32 backFrames;
+    u32 alpha;
+    u32 frames = mStaffrollFrames;
+    if (frames < STAFFROLL_END_FRAME) {
         reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcfff) | 8;
         QueueCallOneArg(gCallQueue, 40, 19);
         QueueCallOneArg(gCallQueue, 44, 16);
-        x = mUnk_40;
+        frames = mStaffrollFrames;
     }
-    if (x >= 540 && x < 0x1860) {
+    if (frames >= STAFFROLL_BACK_FRAME && frames < STAFFROLL_END_FRAME) {
         G3X_InitMtxStack();
         reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcfff) | 8;
         reg_G3_COLOR = 0;
@@ -505,10 +515,10 @@ void ModeStaffroll::func_v119() {
         reg_G3_TEXCOORD = 0x0c000000;
         reg_G3_VTX_XY = 0xf000f000;
         reg_G3_END_VTXS = 0;
-        v = (mUnk_40 - 540) % 475;
-        v = v > 0x1bd ? ((v - 0x1bd) * 31) / 30 : (v >= 30 ? 0 : 31 - (v * 31) / 30);
+        alpha = (mStaffrollFrames - STAFFROLL_BACK_FRAME) % STAFFROLL_BACK_FRAME_COUNT;
+        alpha = alpha > 0x1bd ? ((alpha - 0x1bd) * 31) / 30 : (alpha >= 30 ? 0 : 31 - (alpha * 31) / 30);
         reg_G3_TEXIMAGE_PARAM = 0x20000000;
-        reg_G3_POLYGON_ATTR = 0x010000c0 | (v << 16);
+        reg_G3_POLYGON_ATTR = 0x010000c0 | (alpha << 16);
         reg_G3_BEGIN_VTXS = 1;
         reg_G3_VTX_16 = 0x1000f000;
         reg_G3_VTX_16 = 0;
@@ -517,25 +527,25 @@ void ModeStaffroll::func_v119() {
         reg_G3_VTX_XY = 0xf000f000;
         reg_G3_END_VTXS = 0;
     }
-    if (mUnk_40 >= 540 && mUnk_40 < 0x1860) {
-        r5 = mUnk_40 - 540;
-        if (r5 % 475 == 0) {
-            func_ov008_020fbe94((Unk020fc4f4B *) mUnk_48.mUnk_00[r5 / 475]);
+    if (mStaffrollFrames >= STAFFROLL_BACK_FRAME && mStaffrollFrames < STAFFROLL_END_FRAME) {
+        backFrames = mStaffrollFrames - STAFFROLL_BACK_FRAME;
+        if (backFrames % STAFFROLL_BACK_FRAME_COUNT == 0) {
+            QueueStaffrollBack((StaffrollBack *) mBacks.mUnk_00[backFrames / STAFFROLL_BACK_FRAME_COUNT]);
         }
     }
-    if (mUnk_40 >= 0x1860 && mUnk_40 < 0x1a8a) {
+    if (mStaffrollFrames >= STAFFROLL_END_FRAME && mStaffrollFrames < STAFFROLL_EXIT_FRAME) {
         reg_G2_BLDCNT = 0;
         QueueCallOneArg(gCallQueue, 40, 1);
-        func_ov008_020fc8d8(mUnk_44, mUnk_40 - 0x1860);
+        DrawStaffrollEnd(mStaffrollEnd, mStaffrollFrames - STAFFROLL_END_FRAME);
     }
 }
 
-s32 Unk020fa8b0B::func_ov008_020fa9d0() {
-    return mUnk_00 + (mUnk_08 >> 12);
+s32 StaffrollGlyph::GetDrawX() {
+    return mX + (mOffsetX >> 12);
 }
 
-s32 Unk020fa8b0B::func_ov008_020fa9c0() {
-    return mUnk_04 + (mUnk_0c >> 12);
+s32 StaffrollGlyph::GetDrawY() {
+    return mY + (mOffsetY >> 12);
 }
 
 void Unk020fa8b0A::func_ov008_020fa8b0(s16 b, s16 c, u32 d, u32 e, u32 f, u32 g, u32 h, u32 i, u32 j, u32 k, u32 l) {
@@ -556,79 +566,81 @@ void Unk020fa8b0A::func_ov008_020fa8b0(s16 b, s16 c, u32 d, u32 e, u32 f, u32 g,
     mUnk_04 = j | (d << 10) | (k << 12);
 }
 
-void func_ov008_020fa3a0() {
-    u32 v1;
+void ModeStaffrollVBlank() {
+    u32 frames;
     u32 i;
-    Unk020fa8b0B *p;
-    u32 r7;
-    u32 r6;
-    s32 x;
+    StaffrollGlyph *p;
+    u32 topCount;
+    u32 bottomCount;
+    s32 scrollY;
     s32 y;
-    r7 = 0;
-    v1 = data_ov008_020fd320->mUnk_40;
-    r6 = 0;
-    x = MUL_FIXED12_ROUNDED(data_ov008_020fd320->mUnk_3c + 0x180, DivideFixed((v1 - 240) << 12, 0x01770000));
-    for (i = 0; i < data_ov008_020fd320->mUnk_38; i++) {
-        p = &data_ov008_020fd320->mUnk_34[i];
-        if (p->mUnk_22 == 0) {
-            y = p->mUnk_04 + (p->mUnk_0c >> 12);
-            if (416 - x + y >= 0 && 384 - x + y <= 192 && r7 < 128) {
-                Unk020fa8b0A *q = &data_ov008_020fd320->mUnk_58[r7++];
-                s32 a = p->func_ov008_020fa9d0();
-                s32 b = p->func_ov008_020fa9c0();
-                q->func_ov008_020fa8b0(a, 384 - x + b, 0, 0, 0, 0x300, 0x8000, 0, p->mUnk_20 - 32, 0,
-                                       (p->mUnk_18 >> 7) & 31);
+    topCount = 0;
+    frames = gModeStaffroll->mStaffrollFrames;
+    bottomCount = 0;
+    scrollY = MUL_FIXED12_ROUNDED(gModeStaffroll->mTextHeight + 0x180,
+                                  DivideFixed((frames - STAFFROLL_SCROLL_FRAME) << 12, 0x01770000));
+    for (i = 0; i < gModeStaffroll->mGlyphCount; i++) {
+        p = &gModeStaffroll->mGlyphs[i];
+        if (p->mIsPinned == 0) {
+            y = p->mY + (p->mOffsetY >> 12);
+            if (416 - scrollY + y >= 0 && 384 - scrollY + y <= 192 && topCount < 128) {
+                Unk020fa8b0A *q = &gModeStaffroll->mTopOam[topCount++];
+                s32 a = p->GetDrawX();
+                s32 b = p->GetDrawY();
+                q->func_ov008_020fa8b0(a, 384 - scrollY + b, 0, 0, 0, 0x300, 0x8000, 0, p->mCharCode - 32, 0,
+                                       (p->mAngle >> 7) & 31);
             }
         } else {
-            y = p->mUnk_04 + (p->mUnk_0c >> 12);
-            if (384 - x + y <= 192 && r7 < 128) {
-                if (y + 384 - x > 66) {
-                    Unk020fa8b0A *q = &data_ov008_020fd320->mUnk_58[r7++];
-                    s32 a = p->func_ov008_020fa9d0();
-                    s32 b = p->func_ov008_020fa9c0();
-                    q->func_ov008_020fa8b0(a, 384 - x + b, 0, 0, 0, 0x300, 0x8000, 0, p->mUnk_20 - 32, 0,
-                                           (p->mUnk_18 >> 7) & 31);
+            y = p->mY + (p->mOffsetY >> 12);
+            if (384 - scrollY + y <= 192 && topCount < 128) {
+                if (y + 384 - scrollY > 66) {
+                    Unk020fa8b0A *q = &gModeStaffroll->mTopOam[topCount++];
+                    s32 a = p->GetDrawX();
+                    s32 b = p->GetDrawY();
+                    q->func_ov008_020fa8b0(a, 384 - scrollY + b, 0, 0, 0, 0x300, 0x8000, 0, p->mCharCode - 32, 0,
+                                           (p->mAngle >> 7) & 31);
                 } else {
-                    Unk020fa8b0A *q = &data_ov008_020fd320->mUnk_58[r7++];
-                    s32 a = p->func_ov008_020fa9d0();
-                    s32 b = p->func_ov008_020fa9c0();
-                    q->func_ov008_020fa8b0(a, 66 - y + b, 0, 0, 0, 0x300, 0x8000, 0, p->mUnk_20 - 32, 0,
-                                           (p->mUnk_18 >> 7) & 31);
+                    Unk020fa8b0A *q = &gModeStaffroll->mTopOam[topCount++];
+                    s32 a = p->GetDrawX();
+                    s32 b = p->GetDrawY();
+                    q->func_ov008_020fa8b0(a, 66 - y + b, 0, 0, 0, 0x300, 0x8000, 0, p->mCharCode - 32, 0,
+                                           (p->mAngle >> 7) & 31);
                 }
             }
         }
-        y = p->mUnk_04 + (p->mUnk_0c >> 12);
-        if (408 - x + y >= 192 && 384 - x + y <= 384 && r6 < 128) {
-            Unk020fa8b0A *q = &data_ov008_020fd320->mUnk_54[r6++];
-            s32 a = p->func_ov008_020fa9d0();
-            s32 b = p->func_ov008_020fa9c0();
-            q->func_ov008_020fa8b0(a, 192 - x + b, 0, 0, 0, 0x300, 0x8000, 0, p->mUnk_20 - 32, 0,
-                                   (p->mUnk_18 >> 7) & 31);
+        y = p->mY + (p->mOffsetY >> 12);
+        if (408 - scrollY + y >= 192 && 384 - scrollY + y <= 384 && bottomCount < 128) {
+            Unk020fa8b0A *q = &gModeStaffroll->mBottomOam[bottomCount++];
+            s32 a = p->GetDrawX();
+            s32 b = p->GetDrawY();
+            q->func_ov008_020fa8b0(a, 192 - scrollY + b, 0, 0, 0, 0x300, 0x8000, 0, p->mCharCode - 32, 0,
+                                   (p->mAngle >> 7) & 31);
         }
     }
-    for (; r6 < 128; r6++) {
-        data_ov008_020fd320->mUnk_54[r6].mUnk_00 = (data_ov008_020fd320->mUnk_54[r6].mUnk_00 & 0xc1fffcff) | 0x200;
+    for (; bottomCount < 128; bottomCount++) {
+        gModeStaffroll->mBottomOam[bottomCount].mUnk_00 =
+            (gModeStaffroll->mBottomOam[bottomCount].mUnk_00 & 0xc1fffcff) | 0x200;
     }
-    for (; r7 < 128; r7++) {
-        data_ov008_020fd320->mUnk_58[r7].mUnk_00 = (data_ov008_020fd320->mUnk_58[r7].mUnk_00 & 0xc1fffcff) | 0x200;
+    for (; topCount < 128; topCount++) {
+        gModeStaffroll->mTopOam[topCount].mUnk_00 = (gModeStaffroll->mTopOam[topCount].mUnk_00 & 0xc1fffcff) | 0x200;
     }
-    if (v1 == 0x1860) {
+    if (frames == STAFFROLL_END_FRAME) {
         reg_GX_POWCNT = reg_GX_POWCNT & 0xffff7fff;
     }
-    DC_FlushRange(data_ov008_020fd320->mUnk_54, 0x400);
-    if (v1 < 0x1860) {
-        GXS_LoadOAM(data_ov008_020fd320->mUnk_54, 0, 0x400);
+    DC_FlushRange(gModeStaffroll->mBottomOam, 0x400);
+    if (frames < STAFFROLL_END_FRAME) {
+        GXS_LoadOAM(gModeStaffroll->mBottomOam, 0, 0x400);
     } else {
-        GX_LoadOAM(data_ov008_020fd320->mUnk_54, 0, 0x400);
+        GX_LoadOAM(gModeStaffroll->mBottomOam, 0, 0x400);
     }
-    DC_FlushRange(data_ov008_020fd320->mUnk_58, 0x400);
-    if (v1 < 0x1860) {
-        GX_LoadOAM(data_ov008_020fd320->mUnk_58, 0, 0x400);
+    DC_FlushRange(gModeStaffroll->mTopOam, 0x400);
+    if (frames < STAFFROLL_END_FRAME) {
+        GX_LoadOAM(gModeStaffroll->mTopOam, 0, 0x400);
     } else {
-        GXS_LoadOAM(data_ov008_020fd320->mUnk_58, 0, 0x400);
+        GXS_LoadOAM(gModeStaffroll->mTopOam, 0, 0x400);
     }
     ((u32 *) data_027c0000 + 0xc00)[0x3fe] |= 1;
-    func_ov008_020fc868(data_ov008_020fd320->mUnk_44, v1 - 0x1860);
+    UploadStaffrollEndPalette(gModeStaffroll->mStaffrollEnd, frames - STAFFROLL_END_FRAME);
 }
 
 #pragma thumb on

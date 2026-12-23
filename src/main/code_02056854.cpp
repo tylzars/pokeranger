@@ -9,12 +9,12 @@
 s32 MapData::FindMapRecordIndex(const char *name) {
     MapCollHeader *table = mUnk_0350;
     if (table != NULL) {
-        MapRecord *record = table->mUnk_14;
+        MapRecord *record = table->mRecords;
         if (record != NULL) {
             u32 i;
             u32 count;
             i = 0;
-            count = table->mUnk_18;
+            count = table->mRecordCount;
             for (; i < count; i++, record++) {
                 if (func_020d580c(record->mName, name) == 0) {
                     return i;
@@ -29,7 +29,7 @@ s32 MapData::FindMapRecordIndex(const char *name) {
 MapRecord *MapData::GetMapRecord(s32 index) {
     MapCollHeader *table = mUnk_0350;
     if (table != NULL) {
-        MapRecord *records = table->mUnk_14;
+        MapRecord *records = table->mRecords;
         if (records != NULL) {
             return &records[index];
         }

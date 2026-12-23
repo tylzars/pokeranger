@@ -155,7 +155,7 @@ void InitSaveData(SaveData *save) {
         save->mVariables.mValues[i] = 0;
     }
     for (i = 0; i < 0x7b; i++) {
-        ItemTable *d = data_020f4fc8;
+        ItemTable *d = gItemTable;
         save->mSecondaryVariables.mValues[i] = i != 0 ? d->mFlagData[i & 0xffff].mUnk_04 : 0;
     }
     for (i = 0; i < 0x25; i++) {
@@ -591,7 +591,7 @@ u32 PlayerRecord::GetItemFlag(u32 item) {
 }
 
 static inline ItemParam *GetItemParam(s32 itemId) {
-    ItemTable *table = data_020f4fc8;
+    ItemTable *table = gItemTable;
     return itemId > 0 && itemId < table->mIdLimit ? &table->mParams[itemId - 1] : NULL;
 }
 
@@ -638,7 +638,7 @@ static inline ItemParam *GetTableItemParam(ItemTable *table, s32 itemId) {
 s32 CountObtainedItemsOfKind(PlayerRecord *record, s32 kind) {
     s32 count = 0;
     for (s32 i = 0; i < 0x7e; i++) {
-        ItemParam *param = GetTableItemParam(data_020f4fc8, i);
+        ItemParam *param = GetTableItemParam(gItemTable, i);
         if (param != NULL && param->mKind == kind) {
             if (IsItemObtained(record, i) != 0) {
                 count++;

@@ -5,7 +5,7 @@
 
 struct ItemTable;
 
-extern ItemTable *data_020f4fc8;
+extern ItemTable *gItemTable;
 
 typedef struct Unk020f4fc8C {
     /* 00 */ u8 pad_00[0x4];
@@ -13,5 +13,5 @@ typedef struct Unk020f4fc8C {
     /* 06 */ u8 pad_06[0x2];
 } Unk020f4fc8C;
 
-ItemTable *func_020b0820(ItemTable *a);
-ItemTable *func_020b0838(ItemTable *a);
+ItemTable *ReleaseItemTable(ItemTable *itemTable);
+ItemTable *InitItemTable(ItemTable *itemTable);

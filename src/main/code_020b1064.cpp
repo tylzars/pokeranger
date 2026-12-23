@@ -39,7 +39,7 @@ void InitVBlankIntr(void *unused) {
     OS_SetIrqFunction(1, (void (*)(u32)) RunVBlankIntr);
     OS_EnableIrqMask(1);
     GX_VBlankIntr(1);
-    u16 c = reg_OS_IME;
+    u16 ime = reg_OS_IME;
     reg_OS_IME = 1;
     OS_EnableInterrupts();
 }

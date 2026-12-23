@@ -1197,7 +1197,7 @@ int func_0204fe18(Map *a, Vec3 *b, Vec3 *c) {
 
 Vec3 func_0204fd64(Map *a) {
     MapCollHeader *g = a->mUnk_0350;
-    s32 n = g != 0 ? g->mUnk_18 : 0;
+    s32 n = g != 0 ? g->mRecordCount : 0;
     if (n > 1) {
         return func_02050244(a, a->GetMapRecord(1));
     }

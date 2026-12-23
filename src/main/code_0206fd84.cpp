@@ -5152,7 +5152,7 @@ s32 MenuMission::func_v26() {
                     }
                 }
                 func_0208ee58(&mUnk_4798, 10, mUnk_0014.mUnk_04, mUnk_0014.mUnk_06, 0, 0);
-                if (mUnk_54d0 == 0x1000 || gMissionState->mUnk_24 <= 0) {
+                if (mUnk_54d0 == 0x1000 || gMissionState->mRestartScriptId <= 0) {
                     q = &mUnk_4798.mUnk_48[func_0208eac8(&mUnk_4798, 33)];
                     if (*q != 0) {
                         func_0208f674(*q, 0);
