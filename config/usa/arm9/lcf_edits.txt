@@ -5859,9 +5859,9 @@ alias func_ov013_02106ed4 _ZN15CommuAntennaObj8vfunc_08Ev 0
 alias data_020e4b90 _ZTV9Billboard 8
 alias data_020e64c4 _ZTV2Bg 8
 alias _ZN8ModeBase8func_v66Eii _ZN8ModeBase8func_v66Ev 0
-alias _ZTVN3abi17__class_type_infoE gClassVtable 0
-alias _ZTVN3abi20__si_class_type_infoE gSiClassVtable 0
-alias _ZTVN3abi21__vmi_class_type_infoE gVmiClassVtable 0
+alias gClassVtable _ZTVN3abi17__class_type_infoE 0
+alias gSiClassVtable _ZTVN3abi20__si_class_type_infoE 0
+alias gVmiClassVtable _ZTVN3abi21__vmi_class_type_infoE 0
 alias _ZN8ModeBase8func_v22Eii _ZN8ModeBase8func_v22Ei 1
 alias data_ov010_020fa87c _ZTV13ModeCopyright 8
 alias data_ov012_020faf8c _ZTV15ModeCheckSystem 8
@@ -6314,3 +6314,7 @@ alias data_020e4aa0 _ZTV11ControlMove 8
 alias data_020e4ad0 _ZTV10ControlRun 8
 alias data_020e4b00 _ZTV11ControlTurn 8
 alias data_020e4b60 _ZTV15ControlTurnChar 8
+alias data_020f1600 _ZTVSt9type_info 8
+alias data_020f1610 _ZTVN3abi21__vmi_class_type_infoE 8
+alias data_020f1620 _ZTVN3abi20__si_class_type_infoE 8
+alias data_020f1630 _ZTVN3abi17__class_type_infoE 8

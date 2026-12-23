@@ -8555,21 +8555,22 @@ sMonthNames kind:data(any) addr:0x020f141c local
 @394 kind:data(any) addr:0x020f15b0 local
 @395 kind:data(any) addr:0x020f15b4 local
 gTerminateHandler kind:data(any) addr:0x020f15b8
-data_020f15bc kind:data(any) addr:0x020f15bc
-data_020f15c4 kind:data(any) addr:0x020f15c4
-data_020f15d0 kind:data(any) addr:0x020f15d0
-data_020f15dc kind:data(any) addr:0x020f15dc
-data_020f15e8 kind:data(any) addr:0x020f15e8
+_ZTISt9type_info kind:data(any) addr:0x020f15bc weak
+_ZTIN3abi21__vmi_class_type_infoE kind:data(any) addr:0x020f15c4 weak
+_ZTIN3abi20__si_class_type_infoE kind:data(any) addr:0x020f15d0 weak
+_ZTIN3abi17__class_type_infoE kind:data(any) addr:0x020f15dc weak
+_ZTSSt9type_info kind:data(any) addr:0x020f15e8 weak
+_ZTVSt9type_info kind:data(any) addr:0x020f15f8
 data_020f1600 kind:data(any) addr:0x020f1600
-gVmiClassVtable kind:data(any) addr:0x020f1608
+_ZTVN3abi21__vmi_class_type_infoE kind:data(any) addr:0x020f1608
 data_020f1610 kind:data(any) addr:0x020f1610
-gSiClassVtable kind:data(any) addr:0x020f1618
+_ZTVN3abi20__si_class_type_infoE kind:data(any) addr:0x020f1618
 data_020f1620 kind:data(any) addr:0x020f1620
-gClassVtable kind:data(any) addr:0x020f1628
+_ZTVN3abi17__class_type_infoE kind:data(any) addr:0x020f1628
 data_020f1630 kind:data(any) addr:0x020f1630
-data_020f1638 kind:data(any) addr:0x020f1638
-data_020f1654 kind:data(any) addr:0x020f1654
-data_020f1674 kind:data(any) addr:0x020f1674
+_ZTSN3abi17__class_type_infoE kind:data(any) addr:0x020f1638 weak
+_ZTSN3abi20__si_class_type_infoE kind:data(any) addr:0x020f1654 weak
+_ZTSN3abi21__vmi_class_type_infoE kind:data(any) addr:0x020f1674 weak
 SDK_OVERLAY_DIGEST_END kind:data(any) addr:0x020f1694
 _ZGVgameHeap$4869 kind:bss addr:0x020f16a0 local
 _ZGVsaveFileMgr$4873 kind:bss addr:0x020f16a4 local
