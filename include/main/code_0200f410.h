@@ -153,7 +153,7 @@ public:
     /* 508 */ MapFgmHandle mFgmHandles[2];
     /* 548 */ s32 mUnk_548;
     /* 54c */ s32 mUnk_54c;
-    /* 550 */ Unk02003260O *mUnk_550;
+    /* 550 */ CharacterTableRow *mUnk_550;
     /* 554 */ Unk02003260M *mPlayerIdOrData;
     /* 558 */ s16 mPartyIndex;
     /* 55a */ s16 mCharacterId;
@@ -195,7 +195,7 @@ public:
     /* 620 */ s32 mUnk_620;
     /* 624 */ s32 mUnk_624;
     /* 628 */ s32 mUnk_628;
-    /* 62c */ Unk02003260L *mUnk_62c;
+    /* 62c */ PlayerParams *mUnk_62c;
     /* 630 */ s32 mUnk_630;
     /* 634 */ s32 mUnk_634;
     /* 638 */ s32 mUnk_638;

@@ -4,7 +4,7 @@
 #pragma thumb on
 
 void RemoveAllActionControls(CharacterMgr *manager) {
-    Unk02003260A *character = manager->mUnk_1c;
+    Unk02003260A *character = manager->mUsedHead;
     while (character != NULL) {
         RemoveActionControl(manager, character);
         character = character->mUnk_37c;

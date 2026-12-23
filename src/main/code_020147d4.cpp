@@ -81,7 +81,7 @@ PlayerData *LoadPlayerData(PlayerData *data) {
         ClearDataFile(&myCharArchive);
         LoadDataFileData(&myCharArchive, p, s);
     }
-    data->mPlayerParams = (Unk02003260L *) FindDataFileEntry(&myCharArchive, "playerparam");
+    data->mPlayerParams = (PlayerParams *) FindDataFileEntry(&myCharArchive, "playerparam");
     if (IsGameDataFileOpen(&myCharFile)) {
         FS_CloseFile(&myCharFile);
     }

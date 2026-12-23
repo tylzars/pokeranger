@@ -17,12 +17,12 @@ inline MapFgmHandle::MapFgmHandle() {
 }
 
 void SetAllWaitControls(CharacterMgr *mgr, u32 flags) {
-    Unk02003260A *characters = mgr->mUnk_08;
+    Unk02003260A *characters = mgr->mCharacters;
     u32 i = 0;
     s32 skipKind4 = flags & WAIT_CONTROLS_SKIP_KIND4;
     s32 skipControlled = flags & WAIT_CONTROLS_SKIP_CONTROLLED;
     Unk02003260A *character;
-    for (; i < mgr->mUnk_04; i++) {
+    for (; i < mgr->mCharacterCount; i++) {
         character = &characters[i];
         if (character->mUnk_04 != 0) {
             if (skipKind4 != 0) {

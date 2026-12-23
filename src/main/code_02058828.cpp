@@ -407,18 +407,18 @@ Unk02003260A *CreateSavedCharacter(MapSpawnMgr *mgr, Unk020519ccB *saved, u32 en
     s32 mapId = spawnId != -1 ? map->mMapId : 0;
     if (saved->mUnk_1e60[entryIndex].mUnk_18 == 2) {
         Unk02003260D params;
-        params.mUnk_04 = 2;
-        params.mUnk_08 = 0;
-        __clear(&params.mUnk_30, 12);
-        params.mUnk_0c = params.mUnk_30;
-        params.mUnk_00 = -1;
-        params.mUnk_24 = saved->mUnk_1e60[entryIndex].mUnk_14;
-        params.mUnk_18.x = saved->mUnk_1e60[entryIndex].mUnk_08.x;
-        params.mUnk_18.y = saved->mUnk_1e60[entryIndex].mUnk_08.y;
-        params.mUnk_18.z = saved->mUnk_1e60[entryIndex].mUnk_08.z;
-        params.mUnk_2a = -1;
-        params.mUnk_2c = -1;
-        params.mUnk_28 = saved->mUnk_1e60[entryIndex].mUnk_04;
+        params.mPlayerKind = 2;
+        params.mRideKind = 0;
+        __clear(&params.mClearedStatusValues, 12);
+        params.mStatusValues = params.mClearedStatusValues;
+        params.mPlayerIndex = -1;
+        params.mHeading = saved->mUnk_1e60[entryIndex].mUnk_14;
+        params.mPosition.x = saved->mUnk_1e60[entryIndex].mUnk_08.x;
+        params.mPosition.y = saved->mUnk_1e60[entryIndex].mUnk_08.y;
+        params.mPosition.z = saved->mUnk_1e60[entryIndex].mUnk_08.z;
+        params.mCharacterIndex = -1;
+        params.mSpawnId = -1;
+        params.mPlayerIdOrDataIndex = saved->mUnk_1e60[entryIndex].mUnk_04;
         character = (Unk02003260A *) new (TakeFreeCharacter(gCharacterMgr)) Player(&params, map);
     } else if (saved->mUnk_1e60[entryIndex].mUnk_18 == 3) {
         Unk02040018S params;

@@ -78,9 +78,9 @@ s32 UnkStruct_02007bc4::TryEnterState(s32 state) {
         case 46: {
             Vec3 push;
             push = GetPushHeadingVector(this);
-            ScaleVec(&push, -((mPlayerParams->mUnk_a8 << 12) / 100));
-            push.y = (mPlayerParams->mUnk_aa << 9) / 60;
-            EnterDamageState(&push, (mPlayerParams->mUnk_ac << 9) / 3600);
+            ScaleVec(&push, -((mPlayerParams->mKnockbackSpeed << 12) / 100));
+            push.y = (mPlayerParams->mKnockbackRiseSpeed << 9) / 60;
+            EnterDamageState(&push, (mPlayerParams->mKnockbackGravity << 9) / 3600);
             mUpdateHoldTimer = 0;
             accepted = TRUE;
             break;
@@ -88,8 +88,8 @@ s32 UnkStruct_02007bc4::TryEnterState(s32 state) {
         case 49: {
             Vec3 push;
             push = GetPushHeadingVector(this);
-            ScaleVec(&push, -((mPlayerParams->mUnk_9c << 12) / 100));
-            push.y = (mPlayerParams->mUnk_9e << 9) / 60;
+            ScaleVec(&push, -((mPlayerParams->mState49PushSpeed << 12) / 100));
+            push.y = (mPlayerParams->mState49RiseSpeed << 9) / 60;
             EnterState49(&push);
             mUpdateHoldTimer = 0;
             accepted = TRUE;
@@ -98,8 +98,8 @@ s32 UnkStruct_02007bc4::TryEnterState(s32 state) {
         case 48: {
             Vec3 push;
             push = GetPushHeadingVector(this);
-            ScaleVec(&push, -((mPlayerParams->mUnk_90 << 12) / 100));
-            push.y = (mPlayerParams->mUnk_92 << 9) / 60;
+            ScaleVec(&push, -((mPlayerParams->mState48PushSpeed << 12) / 100));
+            push.y = (mPlayerParams->mState48RiseSpeed << 9) / 60;
             EnterState48(&push);
             mUpdateHoldTimer = 0;
             accepted = TRUE;

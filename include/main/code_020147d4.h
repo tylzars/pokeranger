@@ -8,13 +8,13 @@
 // number of delivery mission slots
 #define DELIVERY_MISSION_COUNT 7
 
-struct Unk02003260L;
+struct PlayerParams;
 
 typedef struct PlayerData {
     /* 00 */ void *mPlayerFile;
     /* 04 */ void *mMyCharFile;
     /* 08 */ void *mCharacterTable;
-    /* 0c */ Unk02003260L *mPlayerParams;
+    /* 0c */ PlayerParams *mPlayerParams;
 } PlayerData;
 
 PlayerData *LoadPlayerData(PlayerData *data);

@@ -205,7 +205,8 @@ void UpdateFollowPoint(Pokemon *object) {
     s32 angle;
     s32 sine;
     if (count < 3 || GetFirstPartyStillFrames() < 45 ||
-        ((object->mUnk_00->mParams != NULL) ? ((object->mUnk_00->mParams->mUnk_15 != 0) ? (1) : (0)) : (0)) != 0) {
+        ((object->mUnk_00->mParams != NULL) ? ((object->mUnk_00->mParams->mUseSideFollowPoints != 0) ? (1) : (0))
+                                            : (0)) != 0) {
         object->mUnk_662 = 1;
         object->mFollowPointPicked = 0;
         object->mUnk_664 = 0;

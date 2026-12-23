@@ -119,7 +119,7 @@ inline MapSpecialLaplace::~MapSpecialLaplace() {}
 
 static inline s32 func_0205e488_inline(Map *map) {
     if (map->mParams != NULL) {
-        if (map->mParams->mUnk_0d != 0) {
+        if (map->mParams->mExtrasDisabled != 0) {
             return TRUE;
         }
         return FALSE;
@@ -295,7 +295,7 @@ void MapSpecialFgmPoint::Update() {
 MapSpecial::MapSpecial(Map *map)
     : mDisabled(0), mPaused(0), mSunlightPaused(0), mMap(map), mUnk_0c(7), mUnk_10(7), mFgmPoints(NULL) {
     s32 i;
-    Unk02003260P *record;
+    MapParams *record;
     Unk0205dbd4F mapId;
     mapId = (Unk0205dbd4F) mMap->mMapId;
     record = &gMapMgr->mMapParams[mapId];
@@ -303,7 +303,7 @@ MapSpecial::MapSpecial(Map *map)
     mBaseFlowSpeed = 0;
     mBaseFlowMode = 2;
     if (record != NULL) {
-        s32 angle = record->mUnk_30 * 71;
+        s32 angle = record->mBaseFlowDegrees * 71;
         s32 cosine;
         s32 sine;
         Vec3 direction;
@@ -320,19 +320,19 @@ MapSpecial::MapSpecial(Map *map)
         }
         SetVec(&direction, -sine, 0, -cosine);
         SetBaseFlowDirection(&direction);
-        SetBaseFlowSpeed((record->mUnk_34 << 9) / 60);
+        SetBaseFlowSpeed((record->mBaseFlowSpeed << 9) / 60);
     }
     if (record != NULL) {
         for (i = 0; i < 4; i++) {
-            if (record->mUnk_3c[i].mUnk_04 == 1) {
+            if (record->mFlowKinds[i].mUnk_04 == 1) {
                 mFlowKinds[i].mUnk_04 = 2;
-            } else if (record->mUnk_3c[i].mUnk_04 == 2) {
+            } else if (record->mFlowKinds[i].mUnk_04 == 2) {
                 mFlowKinds[i].mUnk_04 = 3;
             } else {
                 mFlowKinds[i].mUnk_04 = 1;
             }
-            mFlowKinds[i].mUnk_08 = record->mUnk_3c[i].mUnk_05 != 0;
-            mFlowKinds[i].mUnk_09 = record->mUnk_3c[i].mUnk_06 != 0;
+            mFlowKinds[i].mUnk_08 = record->mFlowKinds[i].mUnk_05 != 0;
+            mFlowKinds[i].mUnk_09 = record->mFlowKinds[i].mUnk_06 != 0;
             ResetFlowKindSpeed(i);
         }
     } else {
@@ -384,9 +384,9 @@ void MapSpecial::Update() {
 
 void MapSpecial::ResetFlowKindSpeed(s32 kind) {
     Unk0205dbd4F mapId = (Unk0205dbd4F) mMap->mMapId;
-    Unk02003260P *record = &gMapMgr->mMapParams[mapId];
+    MapParams *record = &gMapMgr->mMapParams[mapId];
     if (record != NULL) {
-        SetFlowKindSpeed(kind, (record->mUnk_3c[kind].mUnk_00 << 9) / 60);
+        SetFlowKindSpeed(kind, (record->mFlowKinds[kind].mUnk_00 << 9) / 60);
     }
 }
 

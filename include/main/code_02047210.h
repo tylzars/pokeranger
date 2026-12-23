@@ -549,7 +549,7 @@ public:
     /* 1a40 */ HSN::FgmHandle mSequenceFgm;
     /* 1a50 */ Unk020519ccI mFgmSequence;
     /* 1a64 */ s32 mUpdateMode;
-    /* 1a68 */ Unk02003260P *mParams;
+    /* 1a68 */ MapParams *mParams;
     /* 1a6c */ s32 mEventCount;
     /* 1a70 */ Unk02003260Q *mEvents;
     /* 1a74 */ s32 mYakumonoMessageCount;
@@ -1041,7 +1041,7 @@ public:
     /* 0x6f2c */ Map *mCurrentMap;
     /* 0x6f30 */ Map *mViewMap;
     /* 0x6f34 */ void *mMapCsv;
-    /* 0x6f38 */ Unk02003260P *mMapParams;
+    /* 0x6f38 */ MapParams *mMapParams;
     /* 0x6f3c */ Unk02003260X mAttrParams[32];
     /* 0x73bc */ Unk02048accN *mMapEnvs;
     /* 0x73c0 */ s32 mEventCount;

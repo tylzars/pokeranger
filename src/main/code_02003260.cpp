@@ -132,31 +132,32 @@ CharacterMgr::CharacterMgr(u32 b) {
     s32 k;
     Map *e;
 
-    mUnk_04 = b;
-    mUnk_1c = NULL;
-    mUnk_20 = NULL;
+    mCharacterCount = b;
+    mUsedHead = NULL;
+    mFreeHead = NULL;
     mUnk_24 = 0;
     mUnk_28 = -1;
-    __cxa_vec_ctor((u8 *) mUnk_30, 5, 20, (void (*)(void *)) ConstructColorFade, NopCharacterColorFadeDestructor);
-    __cxa_vec_ctor((u8 *) mUnk_94, 5, 12, (void (*)(void *)) ConstructTextureVram,
+    __cxa_vec_ctor((u8 *) mOutlineFades, 5, 20, (void (*)(void *)) ConstructColorFade, NopCharacterColorFadeDestructor);
+    __cxa_vec_ctor((u8 *) mOutlinePaletteVram, 5, 12, (void (*)(void *)) ConstructTextureVram,
                    (void (*)(void *)) DestructTextureVram);
     gCharacterMgr = this;
-    mUnk_08 = (Unk02003260A *) AllocBlock(mUnk_04 * 0x920);
-    q = mUnk_08;
+    mCharacters = (Unk02003260A *) AllocBlock(mCharacterCount * 0x920);
+    q = mCharacters;
     e = NULL;
-    for (i = 0; i < mUnk_04; i++) {
+    for (i = 0; i < mCharacterCount; i++) {
         p = q + i;
         new (p) UnkStruct_02003ca8(e);
         if (p != NULL) {
             p->vfunc_04();
         }
     }
-    mUnk_10 = (CharacterHandle *) __cxa_vec_new(mUnk_04, 8, 0, (void (*)(void *)) ConstructCharacterHandle, NULL);
-    mUnk_14 = (CharacterHandle *) __cxa_vec_new(8, 8, 0, (void (*)(void *)) ConstructCharacterHandle, NULL);
-    mUnk_18 = 0;
-    mUnk_0c = (Unk02003260B *) AllocBlock(mUnk_04 * 0x74);
-    s = mUnk_0c;
-    for (j = 0; j < mUnk_04; j++) {
+    mCharacterHandles =
+        (CharacterHandle *) __cxa_vec_new(mCharacterCount, 8, 0, (void (*)(void *)) ConstructCharacterHandle, NULL);
+    mIdCacheHandles = (CharacterHandle *) __cxa_vec_new(8, 8, 0, (void (*)(void *)) ConstructCharacterHandle, NULL);
+    mIdCacheIndex = 0;
+    mControls = (Unk02003260B *) AllocBlock(mCharacterCount * 0x74);
+    s = mControls;
+    for (j = 0; j < mCharacterCount; j++) {
         r = s + j;
         new (r) UnkStruct_02003c88;
         if (r != NULL) {
@@ -164,50 +165,50 @@ CharacterMgr::CharacterMgr(u32 b) {
         }
     }
     for (k = 0; k < 5; k++) {
-        SetColorFadeValue(&mUnk_30[k], data_020dc6ac[k].mUnk_00, 31);
+        SetColorFadeValue(&mOutlineFades[k], data_020dc6ac[k].mUnk_00, 31);
     }
 }
 
 CharacterMgr::~CharacterMgr() {
     gCharacterMgr = NULL;
-    FreeBlock(mUnk_08);
-    FreeBlock(mUnk_14);
-    FreeBlock(mUnk_10);
-    FreeBlock(mUnk_0c);
-    __cxa_vec_cleanup((u8 *) mUnk_94, 5, 12, (void (*)(void *)) DestructTextureVram);
-    __cxa_vec_cleanup((u8 *) mUnk_30, 5, 20, NopCharacterColorFadeDestructor);
+    FreeBlock(mCharacters);
+    FreeBlock(mIdCacheHandles);
+    FreeBlock(mCharacterHandles);
+    FreeBlock(mControls);
+    __cxa_vec_cleanup((u8 *) mOutlinePaletteVram, 5, 12, (void (*)(void *)) DestructTextureVram);
+    __cxa_vec_cleanup((u8 *) mOutlineFades, 5, 20, NopCharacterColorFadeDestructor);
 }
 
 void NopCharacterColorFadeDestructor(void *a) {}
 
 void AddActiveCharacter(CharacterMgr *mgr, Unk02003260A *character) {
     character->mUnk_380 = NULL;
-    if (mgr->mUnk_1c == NULL) {
+    if (mgr->mUsedHead == NULL) {
         character->mUnk_37c = NULL;
     } else {
-        character->mUnk_37c = mgr->mUnk_1c;
-        mgr->mUnk_1c->mUnk_380 = character;
+        character->mUnk_37c = mgr->mUsedHead;
+        mgr->mUsedHead->mUnk_380 = character;
     }
-    mgr->mUnk_1c = character;
+    mgr->mUsedHead = character;
 }
 
 void AddFreeCharacter(CharacterMgr *mgr, Unk02003260A *character) {
     character->mUnk_380 = NULL;
-    if (mgr->mUnk_20 == NULL) {
+    if (mgr->mFreeHead == NULL) {
         character->mUnk_37c = NULL;
     } else {
-        character->mUnk_37c = mgr->mUnk_20;
-        mgr->mUnk_20->mUnk_380 = character;
+        character->mUnk_37c = mgr->mFreeHead;
+        mgr->mFreeHead->mUnk_380 = character;
     }
-    mgr->mUnk_20 = character;
+    mgr->mFreeHead = character;
 }
 
 void UnlinkCharacter(CharacterMgr *mgr, Unk02003260A *character) {
-    if (mgr->mUnk_1c == character) {
-        mgr->mUnk_1c = character->mUnk_37c;
+    if (mgr->mUsedHead == character) {
+        mgr->mUsedHead = character->mUnk_37c;
     }
-    if (mgr->mUnk_20 == character) {
-        mgr->mUnk_20 = character->mUnk_37c;
+    if (mgr->mFreeHead == character) {
+        mgr->mFreeHead = character->mUnk_37c;
     }
     if (character->mUnk_380 != NULL) {
         character->mUnk_380->mUnk_37c = character->mUnk_37c;
@@ -248,7 +249,7 @@ void UpdateCharacters(CharacterMgr *mgr, MapCamera *views, s32 viewCount) {
         data_020f1880 = 0;
     }
     UpdateOutlinePalettes(mgr);
-    updated = mgr->mUnk_1c;
+    updated = mgr->mUsedHead;
     while (updated != NULL) {
         Unk02003260A *next = updated->mUnk_37c;
         if ((updated->mCharacterFlags & 4) != 0 && updated != NULL) {
@@ -256,7 +257,7 @@ void UpdateCharacters(CharacterMgr *mgr, MapCamera *views, s32 viewCount) {
         }
         updated = next;
     }
-    checked = mgr->mUnk_1c;
+    checked = mgr->mUsedHead;
     while (checked != NULL) {
         Unk02003260A *next = checked->mUnk_37c;
         near = FALSE;
@@ -280,7 +281,7 @@ void UpdateCharacters(CharacterMgr *mgr, MapCamera *views, s32 viewCount) {
 Unk02003260A *TakeFreeCharacter(CharacterMgr *mgr) {
     Unk02003260A *character;
 
-    character = mgr->mUnk_20;
+    character = mgr->mFreeHead;
     if (character != NULL) {
         UnlinkCharacter(mgr, character);
         return character;
@@ -297,8 +298,8 @@ Unk02003260B *FindFreeControl(CharacterMgr *mgr) {
     u32 i;
     Unk02003260B *control;
 
-    controls = mgr->mUnk_0c;
-    for (i = 0; i < mgr->mUnk_04; i++) {
+    controls = mgr->mControls;
+    for (i = 0; i < mgr->mCharacterCount; i++) {
         control = controls + i;
         if (control->vfunc_18() == 0) {
             return control;
@@ -314,12 +315,12 @@ s32 FindOrAddCharacterHandle(CharacterMgr *mgr, Unk02003260A *character) {
     Unk02003260A *none;
     s32 zero;
 
-    handle = mgr->mUnk_10;
+    handle = mgr->mCharacterHandles;
     i = 0;
     freeIndex = -1;
     none = 0;
     zero = 0;
-    for (; i < mgr->mUnk_04; i++, handle++) {
+    for (; i < mgr->mCharacterCount; i++, handle++) {
         if (IsCharacterHandleValid(handle) != 0) {
             Unk02003260A *other;
             if (IsCharacterHandleValid(handle) != 0) {
@@ -335,7 +336,7 @@ s32 FindOrAddCharacterHandle(CharacterMgr *mgr, Unk02003260A *character) {
         }
     }
     if (freeIndex != -1) {
-        SetCharacterHandle(mgr->mUnk_10 + freeIndex, character);
+        SetCharacterHandle(mgr->mCharacterHandles + freeIndex, character);
         return freeIndex;
     }
     return -1;
@@ -350,7 +351,7 @@ Unk02003260A *FindCharacter(CharacterMgr *mgr, s32 characterId) {
         return NULL;
     }
     if ((u32) characterId >= 0x4000) {
-        handle = mgr->mUnk_14;
+        handle = mgr->mIdCacheHandles;
         for (i = 0; i < 8; i++) {
             if (IsCharacterHandleValid(handle) != 0 && (u32) characterId == GetCharacterHandleCharacterId(handle)) {
                 if (IsCharacterHandleValid(handle) != 0) {
@@ -359,22 +360,22 @@ Unk02003260A *FindCharacter(CharacterMgr *mgr, s32 characterId) {
                 return NULL;
             }
         }
-        for (character = mgr->mUnk_1c; character != 0; character = character->mUnk_37c) {
+        for (character = mgr->mUsedHead; character != 0; character = character->mUnk_37c) {
             if ((u32) characterId == character->mUnk_478) {
                 break;
             }
         }
         if (character != NULL) {
-            SetCharacterHandle(mgr->mUnk_14 + mgr->mUnk_18, character);
-            mgr->mUnk_18++;
-            if (mgr->mUnk_18 >= 8) {
-                mgr->mUnk_18 = 0;
+            SetCharacterHandle(mgr->mIdCacheHandles + mgr->mIdCacheIndex, character);
+            mgr->mIdCacheIndex++;
+            if (mgr->mIdCacheIndex >= 8) {
+                mgr->mIdCacheIndex = 0;
             }
         }
         return character;
     }
-    if (IsCharacterHandleValid(&mgr->mUnk_10[characterId]) != 0) {
-        handle = &mgr->mUnk_10[characterId];
+    if (IsCharacterHandleValid(&mgr->mCharacterHandles[characterId]) != 0) {
+        handle = &mgr->mCharacterHandles[characterId];
         if (IsCharacterHandleValid(handle) != 0) {
             return handle->mCharacter;
         }
@@ -412,16 +413,16 @@ s32 SpawnKind2Character(CharacterMgr *mgr, u32 characterId, Vec3 *position) {
             characterId = FindMapSpawnTypeId(map, characterId);
         }
         if (characterId != 0) {
-            params.mUnk_04 = 2;
-            params.mUnk_08 = 0;
-            __clear(&params.mUnk_30, 12);
-            params.mUnk_0c = params.mUnk_30;
-            params.mUnk_00 = -1;
-            params.mUnk_28 = characterId;
-            params.mUnk_2a = -1;
-            params.mUnk_2c = -1;
-            params.mUnk_18 = *position;
-            params.mUnk_24 = 0;
+            params.mPlayerKind = 2;
+            params.mRideKind = 0;
+            __clear(&params.mClearedStatusValues, 12);
+            params.mStatusValues = params.mClearedStatusValues;
+            params.mPlayerIndex = -1;
+            params.mPlayerIdOrDataIndex = characterId;
+            params.mCharacterIndex = -1;
+            params.mSpawnId = -1;
+            params.mPosition = *position;
+            params.mHeading = 0;
             character = (Unk02003260A *) new (TakeFreeCharacter(gCharacterMgr)) Player(&params, map);
             if (spawnId != 0) {
                 character->mUnk_478 = spawnId;
@@ -441,30 +442,30 @@ s32 FindKind2Character(CharacterMgr *mgr, u32 characterId) {
 
     if (characterId >= 0x4000) {
         u32 spawnId = (u16) characterId;
-        handle = mgr->mUnk_10;
-        for (i = 0; i < mgr->mUnk_04; i++, handle++) {
+        handle = mgr->mCharacterHandles;
+        for (i = 0; i < mgr->mCharacterCount; i++, handle++) {
             if (IsCharacterHandleValid(handle) != 0 && GetCharacterHandleKind(handle) == 2 &&
                 spawnId == GetCharacterHandleCharacterId(handle)) {
                 return i;
             }
         }
-        characters = mgr->mUnk_08;
-        for (j = 0; j < mgr->mUnk_04; j++) {
+        characters = mgr->mCharacters;
+        for (j = 0; j < mgr->mCharacterCount; j++) {
             character = &characters[j];
             if (character->mUnk_04 != 0 && character->GetCharacterKind() == 2 && spawnId == character->mUnk_478) {
                 return FindOrAddCharacterHandle(mgr, character);
             }
         }
     } else {
-        handle = mgr->mUnk_10;
-        for (i = 0; i < mgr->mUnk_04; i++, handle++) {
+        handle = mgr->mCharacterHandles;
+        for (i = 0; i < mgr->mCharacterCount; i++, handle++) {
             if (IsCharacterHandleValid(handle) != 0 && GetCharacterHandleKind(handle) == 2 &&
                 characterId == GetCharacterHandleTypeId(handle)) {
                 return i;
             }
         }
-        characters = mgr->mUnk_08;
-        for (j = 0; j < mgr->mUnk_04; j++) {
+        characters = mgr->mCharacters;
+        for (j = 0; j < mgr->mCharacterCount; j++) {
             character = &characters[j];
             if (character->mUnk_04 != 0 && character->GetCharacterKind() == 2 &&
                 characterId == (u32) character->GetCharacterId()) {
@@ -484,30 +485,30 @@ s32 FindYakumono(CharacterMgr *mgr, u32 characterId) {
 
     if (characterId >= 0x4000) {
         u32 spawnId = (u16) characterId;
-        handle = mgr->mUnk_10;
-        for (i = 0; i < mgr->mUnk_04; i++, handle++) {
+        handle = mgr->mCharacterHandles;
+        for (i = 0; i < mgr->mCharacterCount; i++, handle++) {
             if (IsCharacterHandleValid(handle) != 0 && GetCharacterHandleKind(handle) == 5 &&
                 spawnId == GetCharacterHandleCharacterId(handle)) {
                 return i;
             }
         }
-        characters = mgr->mUnk_08;
-        for (j = 0; j < mgr->mUnk_04; j++) {
+        characters = mgr->mCharacters;
+        for (j = 0; j < mgr->mCharacterCount; j++) {
             character = &characters[j];
             if (character->mUnk_04 != 0 && character->GetCharacterKind() == 5 && spawnId == character->mUnk_478) {
                 return FindOrAddCharacterHandle(mgr, character);
             }
         }
     } else {
-        handle = mgr->mUnk_10;
-        for (i = 0; i < mgr->mUnk_04; i++, handle++) {
+        handle = mgr->mCharacterHandles;
+        for (i = 0; i < mgr->mCharacterCount; i++, handle++) {
             if (IsCharacterHandleValid(handle) != 0 && GetCharacterHandleKind(handle) == 5 &&
                 characterId == GetCharacterHandleTypeId(handle)) {
                 return i;
             }
         }
-        characters = mgr->mUnk_08;
-        for (j = 0; j < mgr->mUnk_04; j++) {
+        characters = mgr->mCharacters;
+        for (j = 0; j < mgr->mCharacterCount; j++) {
             character = &characters[j];
             if (character->mUnk_04 != 0 && character->GetCharacterKind() == 5 &&
                 characterId == (u32) character->GetCharacterId()) {
@@ -522,13 +523,13 @@ s32 FindNearbyYakumono(CharacterMgr *mgr, u32 characterId, Vec3 *center, s32 rad
     if (characterId >= 0x4000) {
         u32 spawnId = (u16) characterId;
         s32 limit = radius << 9;
-        CharacterHandle *handle = mgr->mUnk_10;
+        CharacterHandle *handle = mgr->mCharacterHandles;
         u32 i;
         Unk02003260A *characters;
         u32 j;
         Unk02003260A *character;
 
-        for (i = 0; i < mgr->mUnk_04; i++, handle++) {
+        for (i = 0; i < mgr->mCharacterCount; i++, handle++) {
             if (IsCharacterHandleValid(handle) != 0 && GetCharacterHandleKind(handle) == 5 &&
                 spawnId == GetCharacterHandleCharacterId(handle)) {
                 Vec3 offset;
@@ -541,8 +542,8 @@ s32 FindNearbyYakumono(CharacterMgr *mgr, u32 characterId, Vec3 *center, s32 rad
                 }
             }
         }
-        characters = mgr->mUnk_08;
-        for (j = 0; j < mgr->mUnk_04; j++) {
+        characters = mgr->mCharacters;
+        for (j = 0; j < mgr->mCharacterCount; j++) {
             character = &characters[j];
             if (character->mUnk_04 != 0 && character->GetCharacterKind() == 5 && spawnId == character->mUnk_478) {
                 Vec3 offset;
@@ -557,13 +558,13 @@ s32 FindNearbyYakumono(CharacterMgr *mgr, u32 characterId, Vec3 *center, s32 rad
         }
     } else {
         s32 limit = radius << 9;
-        CharacterHandle *handle = mgr->mUnk_10;
+        CharacterHandle *handle = mgr->mCharacterHandles;
         u32 i;
         Unk02003260A *characters;
         u32 j;
         Unk02003260A *character;
 
-        for (i = 0; i < mgr->mUnk_04; i++, handle++) {
+        for (i = 0; i < mgr->mCharacterCount; i++, handle++) {
             if (IsCharacterHandleValid(handle) != 0 && GetCharacterHandleKind(handle) == 5 &&
                 characterId == GetCharacterHandleTypeId(handle)) {
                 Vec3 offset;
@@ -576,8 +577,8 @@ s32 FindNearbyYakumono(CharacterMgr *mgr, u32 characterId, Vec3 *center, s32 rad
                 }
             }
         }
-        characters = mgr->mUnk_08;
-        for (j = 0; j < mgr->mUnk_04; j++) {
+        characters = mgr->mCharacters;
+        for (j = 0; j < mgr->mCharacterCount; j++) {
             character = &characters[j];
             if (character->mUnk_04 != 0 && character->GetCharacterKind() == 5 &&
                 characterId == (u32) character->GetCharacterId()) {

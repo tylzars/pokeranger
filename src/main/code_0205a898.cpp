@@ -611,32 +611,32 @@ Unk02003260A *UpdatePlayerSpawnSlot(MapSpawnSlot *slot, Map *map, s32 slotId) {
             if (slot->mCharacterSpawn != NULL) {
                 firstMetOrFlags = slot->mCharacterSpawn->mFlags;
             }
-            params.mUnk_04 = 2;
-            params.mUnk_08 = 0;
-            __clear(&params.mUnk_30, 12);
-            params.mUnk_0c = params.mUnk_30;
-            params.mUnk_00 = -1;
-            params.mUnk_2a = -1;
-            params.mUnk_2c = slotId;
+            params.mPlayerKind = 2;
+            params.mRideKind = 0;
+            __clear(&params.mClearedStatusValues, 12);
+            params.mStatusValues = params.mClearedStatusValues;
+            params.mPlayerIndex = -1;
+            params.mCharacterIndex = -1;
+            params.mSpawnId = slotId;
             if (slot->mPlayerSpawn != NULL) {
-                params.mUnk_28 = slot->mPlayerSpawn->mPlayerId;
+                params.mPlayerIdOrDataIndex = slot->mPlayerSpawn->mPlayerId;
                 playerSpawn = slot->mPlayerSpawn;
                 Vec3 position = GetPlayerSpawnPosition(map, playerSpawn->mX, playerSpawn->mZ);
-                params.mUnk_18.x = position.x;
-                params.mUnk_18.y = position.y;
-                params.mUnk_18.z = position.z;
+                params.mPosition.x = position.x;
+                params.mPosition.y = position.y;
+                params.mPosition.z = position.z;
             } else if (slot->mCharacterSpawn != NULL) {
-                params.mUnk_28 = slot->mCharacterSpawn->mPlayerId;
+                params.mPlayerIdOrDataIndex = slot->mCharacterSpawn->mPlayerId;
                 characterSpawn = slot->mCharacterSpawn;
                 Vec3 position = GetPlayerSpawnPosition(map, characterSpawn->mX, characterSpawn->mZ);
-                params.mUnk_18.x = position.x;
-                params.mUnk_18.y = position.y;
-                params.mUnk_18.z = position.z;
+                params.mPosition.x = position.x;
+                params.mPosition.y = position.y;
+                params.mPosition.z = position.z;
             } else {
-                params.mUnk_28 = 1;
-                params.mUnk_18.z = 0;
-                params.mUnk_18.y = 0;
-                params.mUnk_18.x = 0;
+                params.mPlayerIdOrDataIndex = 1;
+                params.mPosition.z = 0;
+                params.mPosition.y = 0;
+                params.mPosition.x = 0;
             }
             value = 0;
             if (slot->mPlayerSpawn != NULL) {
@@ -644,9 +644,9 @@ Unk02003260A *UpdatePlayerSpawnSlot(MapSpawnSlot *slot, Map *map, s32 slotId) {
             } else if (slot->mCharacterSpawn != NULL) {
                 value = slot->mCharacterSpawn->mHeadingDegrees;
             }
-            params.mUnk_24 = GetAngleFromDegrees(value);
+            params.mHeading = GetAngleFromDegrees(value);
             if ((firstMetOrFlags & 0x80) != 0) {
-                params.mUnk_08 = 2;
+                params.mRideKind = 2;
             }
             character = (Unk02003260A *) new (TakeFreeCharacter(gCharacterMgr)) Player(&params, map);
             if (slot->mCharacterSpawn != NULL && slot->mCharacterSpawn->mCharacterId != 0) {

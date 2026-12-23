@@ -124,16 +124,16 @@ inline void MapSpecial::SetFlowKindSpeed(s32 a, s32 b) {
     mFlowKinds[a].mUnk_00 = b;
 }
 
-static inline s32 IsMapParamsArrowsOff(Unk02003260P *a) {
+static inline s32 IsMapParamsArrowsOff(MapParams *a) {
     if (a != 0) {
-        return a->mUnk_0d != 0;
+        return a->mExtrasDisabled != 0;
     }
     return 0;
 }
 
-static inline s32 IsMapParamsFgmKept(Unk02003260P *a) {
+static inline s32 IsMapParamsFgmKept(MapParams *a) {
     if (a != 0) {
-        return a->mUnk_10 != 0;
+        return a->mPlayerActionsDisabled != 0;
     }
     return 0;
 }
@@ -245,10 +245,10 @@ Map::Map(Unk0204efa8A *a, Unk020519ccB *b, s32 c, s32 d, s32 e)
     s32 v = gGameData->mPlayerCount;
     s.mAnimsWriteCopies = v > 1 && a->mUnk_0c == 0;
     mMapBg = new MapBg(&s);
-    if (mParams->mUnk_17 != 0 && mUnk_0318[1].mUnk_04 != 0) {
+    if (mParams->mSecondBgKind != 0 && mUnk_0318[1].mUnk_04 != 0) {
         s.mIsBlank = 0;
         s.mBgNumber = 2;
-        if (mParams->mUnk_17 == 1) {
+        if (mParams->mSecondBgKind == 1) {
             s.mPriority = 1;
         } else {
             s.mPriority = 3;
@@ -357,7 +357,7 @@ Map::Map(Unk0204efa8A *a, Unk020519ccB *b, s32 c, s32 d, s32 e)
     mLookAtInMap.y = 0;
     mLookAtInMap.z = 0xc000;
     VEC_Add(&mOrigin, &mLookAtInMap, &mLookAt);
-    if (mParams->mUnk_0d == 0) {
+    if (mParams->mExtrasDisabled == 0) {
         MapArrows *t = (MapArrows *) ::operator new(0x20);
         if (t != 0) {
             t = InitMapArrows(t, this);
@@ -388,7 +388,7 @@ Map::Map(Unk0204efa8A *a, Unk020519ccB *b, s32 c, s32 d, s32 e)
             }
         }
     }
-    if (mParams->mUnk_0d == 0) {
+    if (mParams->mExtrasDisabled == 0) {
         mSpeciesCaptureCounts = (u8 *) AllocBlock(0xd6);
         if (mSpeciesCaptureCounts != 0) {
             for (s32 j = 0; j < 0xd6; j++) {
@@ -522,7 +522,7 @@ Map::Map(Unk0204efa8A *a, Unk020519ccB *b, s32 c, s32 d, s32 e)
     if (b != 0 && b->mUnk_1e50 != 0) {
         StartShakePattern(&mScreenShake, b->mUnk_1e50);
     }
-    Unk02003260P *z = mParams;
+    MapParams *z = mParams;
     if (!IsMapParamsArrowsOff(z) && !IsMapParamsFgmKept(z)) {
         mFgmFadeState = 2;
         mFgmFadeTimer = 0;
@@ -847,10 +847,10 @@ void Map::SetSecondMapBgScroll(s32 a, s32 b) {
     if (p == 0) {
         return;
     }
-    Unk02003260P *q = mParams;
-    u16 c = q->mUnk_18;
+    MapParams *q = mParams;
+    u16 c = q->mSecondBgWidthTiles;
     u16 d;
-    if (c == 0 || (d = q->mUnk_1a) == 0) {
+    if (c == 0 || (d = q->mSecondBgHeightTiles) == 0) {
         SetMapBgScroll(p, a, b);
         return;
     }
@@ -1464,9 +1464,9 @@ s32 FindMapYakumonoMessage(Map *map, Unk02003260A *character) {
 }
 
 void LoadMapSoundGroup(Map *map) {
-    Unk02003260P *p = map->mParams;
+    MapParams *p = map->mParams;
     if (p != 0) {
-        gModeMgr->mUnk_08.LoadKind2SoundGroup(p->mUnk_28);
+        gModeMgr->mUnk_08.LoadKind2SoundGroup(p->mSoundGroup);
     }
 }
 
@@ -4331,7 +4331,7 @@ void MapMgr::LoadMapCsv() {
         ClearDataFile(&dataFile);
         LoadDataFileData(&dataFile, t, fileDataSize);
     }
-    mMapParams = (Unk02003260P *) FindDataFileEntry(&dataFile, "mapparam");
+    mMapParams = (MapParams *) FindDataFileEntry(&dataFile, "mapparam");
     Unk02003260X *attrRows = (Unk02003260X *) FindDataFileEntry(&dataFile, "attrparam");
     Unk02003260X *attrRowsEnd = (Unk02003260X *) FindDataFileEntry(&dataFile, "attrparamend");
     s32 n = attrRowsEnd - attrRows;
@@ -4676,7 +4676,7 @@ Unk0204efa8A MakeCaptureMapParams(s16 a, Map *map, Vec3 *pos) {
     if (t != 0) {
         s32 v;
         if (map->mParams != 0) {
-            v = map->mParams->mUnk_16 != 0;
+            v = map->mParams->mUseRide4 != 0;
         } else {
             v = 0;
         }
@@ -4712,7 +4712,7 @@ s32 AreMapsInSameGroup(MapMgr *mapMgr, s32 b, s32 c) {
     if ((u32) (gMissionState->mMissionId - 0x101f) <= 7) {
         return 1;
     }
-    return mapMgr->mMapParams[b].mUnk_1e == mapMgr->mMapParams[c].mUnk_1e;
+    return mapMgr->mMapParams[b].mMapGroup == mapMgr->mMapParams[c].mMapGroup;
 }
 
 void SaveMapRandomValue(MapMgr *mapMgr, SaveData *saveData) {
@@ -4786,7 +4786,7 @@ s32 GetMapSoundSeqId(MapMgr *mapMgr, s32 missionId, Map *map) {
     if (map != 0 && map->mIsCompe != 0) {
         return 0xe100d;
     }
-    return mapMgr->mMapParams[missionId].mUnk_2c;
+    return mapMgr->mMapParams[missionId].mSoundSeqId;
 }
 
 void Map::SetLookAtInMap(Vec3 *a) {

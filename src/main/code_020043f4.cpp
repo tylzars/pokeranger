@@ -69,35 +69,35 @@ s32 GetCharacterOutlinePalette(Character *character) {
     u32 flags = character->mCharacterFlags;
     s32 kind;
     if ((flags & 0x80) != 0) {
-        return GetVramPaletteOffset(&gCharacterMgr->mUnk_94[2]);
+        return GetVramPaletteOffset(&gCharacterMgr->mOutlinePaletteVram[2]);
     }
     if ((flags & 0x100) != 0) {
-        return GetVramPaletteOffset(&gCharacterMgr->mUnk_94[3]);
+        return GetVramPaletteOffset(&gCharacterMgr->mOutlinePaletteVram[3]);
     }
     if ((flags & 0x20) != 0) {
         kind = character->GetShownKind();
         if (kind == 4 || kind == 0) {
-            return GetVramPaletteOffset(&gCharacterMgr->mUnk_94[1]);
+            return GetVramPaletteOffset(&gCharacterMgr->mOutlinePaletteVram[1]);
         }
         if (kind == 5) {
-            return GetVramPaletteOffset(&gCharacterMgr->mUnk_94[3]);
+            return GetVramPaletteOffset(&gCharacterMgr->mOutlinePaletteVram[3]);
         }
         if (kind == 6) {
-            return GetVramPaletteOffset(&gCharacterMgr->mUnk_94[3]);
+            return GetVramPaletteOffset(&gCharacterMgr->mOutlinePaletteVram[3]);
         }
         if (kind == 2) {
-            return GetVramPaletteOffset(&gCharacterMgr->mUnk_94[3]);
+            return GetVramPaletteOffset(&gCharacterMgr->mOutlinePaletteVram[3]);
         }
         if ((character->mCharacterFlags & 0x80000) != 0) {
-            return GetVramPaletteOffset(&gCharacterMgr->mUnk_94[3]);
+            return GetVramPaletteOffset(&gCharacterMgr->mOutlinePaletteVram[3]);
         }
-        return GetVramPaletteOffset(&gCharacterMgr->mUnk_94[0]);
+        return GetVramPaletteOffset(&gCharacterMgr->mOutlinePaletteVram[0]);
     }
     if ((flags & 0x40) != 0) {
-        return GetVramPaletteOffset(&gCharacterMgr->mUnk_94[1]);
+        return GetVramPaletteOffset(&gCharacterMgr->mOutlinePaletteVram[1]);
     }
     if ((flags & 0x200) != 0) {
-        return GetVramPaletteOffset(&gCharacterMgr->mUnk_94[4]);
+        return GetVramPaletteOffset(&gCharacterMgr->mOutlinePaletteVram[4]);
     }
     return 0;
 }

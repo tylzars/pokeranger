@@ -367,13 +367,13 @@ void UnkStruct_02007bc4::UpdateCurrentState() {
                 playRate = 0;
                 break;
             }
-            value = (mPlayerParams->mUnk_84 << 9) / 60;
+            value = (mPlayerParams->mLadderSpeed << 9) / 60;
             CopyPlayerVecValue(&mVelocity, *ScalePlayerVecValue(input, value));
             SetCharacterHeading(this, FX_Atan2(-input.x, -input.z));
             if (input.z > 0) {
-                playRate = -((mPlayerParams->mUnk_86 << 12) / 100);
+                playRate = -((mPlayerParams->mLadderAnimRatePercent << 12) / 100);
             } else {
-                playRate = (mPlayerParams->mUnk_86 << 12) / 100;
+                playRate = (mPlayerParams->mLadderAnimRatePercent << 12) / 100;
             }
             break;
         case 34:
@@ -601,10 +601,10 @@ void UnkStruct_02007bc4::UpdateCurrentState() {
                         special->SlowDownScroll(1);
                     }
                 } else {
-                    Unk02003260P *link = mMap->mParams;
+                    MapParams *link = mMap->mParams;
                     BOOL linkActive;
                     if (link != NULL) {
-                        linkActive = link->mUnk_16 != 0 ? TRUE : FALSE;
+                        linkActive = link->mUseRide4 != 0 ? TRUE : FALSE;
                     } else {
                         linkActive = FALSE;
                     }
@@ -649,10 +649,10 @@ void UnkStruct_02007bc4::UpdateCurrentState() {
                 if (IsAtScreenEdgeOrHit() != 0) {
                     EnterState28();
                 } else {
-                    Unk02003260P *link = mMap->mParams;
+                    MapParams *link = mMap->mParams;
                     BOOL linkActive;
                     if (link != NULL) {
-                        linkActive = link->mUnk_16 != 0 ? TRUE : FALSE;
+                        linkActive = link->mUseRide4 != 0 ? TRUE : FALSE;
                     } else {
                         linkActive = FALSE;
                     }
@@ -964,7 +964,7 @@ void UnkStruct_02007bc4::UpdateCurrentState() {
             }
             SetCharacterHeading(this, value);
             CopyVec(&mVelocity, &PlayerVec3(GetStateHeadingVector(value)));
-            ScaleVec(&mVelocity, (mPlayerParams->mUnk_0e << 9) / 60);
+            ScaleVec(&mVelocity, (mPlayerParams->mRunSpeedMax << 9) / 60);
             mState63VelocityZ = mState63VelocityZ + 142;
             if (mState63VelocityZ > 1280) {
                 mState63VelocityZ = 1280;
@@ -982,14 +982,14 @@ void UnkStruct_02007bc4::UpdateCurrentState() {
             break;
         case 37:
             mTerrainEnabled = FALSE;
-            mJumpMoveSpeed = mJumpMoveSpeed - (mPlayerParams->mUnk_be << 9) / 3600;
+            mJumpMoveSpeed = mJumpMoveSpeed - (mPlayerParams->mJumpMoveDecel << 9) / 3600;
             if (mJumpMoveSpeed > 0) {
                 CopyPlayerVecValue(&mVelocity, *(Vec3 *) &mLandingX);
                 SubtractPlayerVecValue(&mVelocity, *vfunc_130());
                 mVelocity.y = 0;
                 ResizeVec(&mVelocity, mJumpMoveSpeed);
                 if (mJumpRiseSpeed > 0) {
-                    s32 leftRatio = DivideFixed(mJumpMoveSpeed, (mPlayerParams->mUnk_be << 9) / 3600);
+                    s32 leftRatio = DivideFixed(mJumpMoveSpeed, (mPlayerParams->mJumpMoveDecel << 9) / 3600);
                     s32 riseRatio = DivideFixed(mJumpRiseSpeed, mJumpGravity);
                     s32 lead = leftRatio - riseRatio;
                     if (lead < 0) {
@@ -1038,7 +1038,7 @@ void UnkStruct_02007bc4::UpdateCurrentState() {
                 mPosX = mLandingX;
                 mPosY = mLandingY;
                 mPosZ = mLandingZ;
-                s32 noHitFrames = mPlayerParams->mUnk_c6;
+                s32 noHitFrames = mPlayerParams->mJumpMoveInvincibleFrameCount;
                 mInvincibleTimer = noHitFrames;
                 if (noHitFrames > 0) {
                     mInvincible = TRUE;

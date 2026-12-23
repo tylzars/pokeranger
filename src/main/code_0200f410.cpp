@@ -200,12 +200,12 @@ void UnkStruct_02007bc4::SetRideHeading(s32 heading) {
 }
 
 s32 func_02014038(UnkStruct_02007bc4 *a) {
-    Unk02003260P *record;
+    MapParams *record;
     s32 isBlocked;
     if (a->mMap != NULL) {
         record = a->mMap->mParams;
         if (record != NULL) {
-            isBlocked = record->mUnk_10 != 0;
+            isBlocked = record->mPlayerActionsDisabled != 0;
         } else {
             isBlocked = 0;
         }
@@ -219,12 +219,12 @@ s32 func_02014038(UnkStruct_02007bc4 *a) {
 }
 
 s32 func_02013fdc(UnkStruct_02007bc4 *a) {
-    Unk02003260P *record;
+    MapParams *record;
     s32 isBlocked;
     if (a->mMap != NULL) {
         record = a->mMap->mParams;
         if (record != NULL) {
-            isBlocked = record->mUnk_10 != 0;
+            isBlocked = record->mPlayerActionsDisabled != 0;
         } else {
             isBlocked = 0;
         }
@@ -238,10 +238,10 @@ s32 func_02013fdc(UnkStruct_02007bc4 *a) {
 }
 
 s32 func_02013f80(UnkStruct_02007bc4 *character) {
-    Unk02003260P *record;
+    MapParams *record;
     if (character->mMap != NULL) {
         record = character->mMap->mParams;
-        if ((record != NULL ? record->mUnk_10 != 0 : 0) != 0) {
+        if ((record != NULL ? record->mPlayerActionsDisabled != 0 : 0) != 0) {
             return 0;
         }
     }
@@ -291,70 +291,70 @@ void UnkStruct_02007bc4::SetupMoveParams() {
     s32 radius;
     mProbe.mCollisionMask.mCollision = 6;
     if (rideKind == 1) {
-        mBaseTurnPerFrame = (mPlayerParams->mUnk_14 * 0x6488 / 0x168) / 0x3c;
-        mSpeedEaseLimit = (mPlayerParams->mUnk_16 << 9) / 0x3c;
-        mWalkAccel = (mPlayerParams->mUnk_18 << 9) / 0xe10;
-        mWalkDecel = (mPlayerParams->mUnk_1a << 9) / 0xe10;
-        mWalkSpeedMax = (mPlayerParams->mUnk_1c << 9) / 0x3c;
-        mRunAccel = (mPlayerParams->mUnk_1e << 9) / 0xe10;
-        mRunDecel = (mPlayerParams->mUnk_20 << 9) / 0xe10;
-        mRunSpeedMax = (mPlayerParams->mUnk_22 << 9) / 0x3c;
+        mBaseTurnPerFrame = (mPlayerParams->mDodoTurnDegrees * 0x6488 / 0x168) / 0x3c;
+        mSpeedEaseLimit = (mPlayerParams->mDodoSpeedEaseLimit << 9) / 0x3c;
+        mWalkAccel = (mPlayerParams->mDodoWalkAccel << 9) / 0xe10;
+        mWalkDecel = (mPlayerParams->mDodoWalkDecel << 9) / 0xe10;
+        mWalkSpeedMax = (mPlayerParams->mDodoWalkSpeedMax << 9) / 0x3c;
+        mRunAccel = (mPlayerParams->mDodoRunAccel << 9) / 0xe10;
+        mRunDecel = (mPlayerParams->mDodoRunDecel << 9) / 0xe10;
+        mRunSpeedMax = (mPlayerParams->mDodoRunSpeedMax << 9) / 0x3c;
         mProbe.mCollisionMask.mTerrain = 4;
-        radius = mPlayerParams->mUnk_24 << 9;
+        radius = mPlayerParams->mDodoProbeRadius << 9;
         mProbe.mUnk_04 = radius;
         mProbe.mRadius = AdjustProbeRadius(&mProbe, radius);
-        mUnk_3e8 = mPlayerParams->mUnk_26 << 9;
+        mUnk_3e8 = mPlayerParams->mDodoBodyRadius << 9;
     } else if (rideKind == 2) {
-        mBaseTurnPerFrame = (mPlayerParams->mUnk_28 * 0x6488 / 0x168) / 0x3c;
-        mSpeedEaseLimit = (mPlayerParams->mUnk_2a << 9) / 0x3c;
-        mWalkAccel = (mPlayerParams->mUnk_2c << 9) / 0xe10;
-        mWalkDecel = (mPlayerParams->mUnk_2e << 9) / 0xe10;
-        mWalkSpeedMax = (mPlayerParams->mUnk_30 << 9) / 0x3c;
-        mRunAccel = (mPlayerParams->mUnk_32 << 9) / 0xe10;
-        mRunDecel = (mPlayerParams->mUnk_34 << 9) / 0xe10;
-        mRunSpeedMax = (mPlayerParams->mUnk_36 << 9) / 0x3c;
+        mBaseTurnPerFrame = (mPlayerParams->mDodorioTurnDegrees * 0x6488 / 0x168) / 0x3c;
+        mSpeedEaseLimit = (mPlayerParams->mDodorioSpeedEaseLimit << 9) / 0x3c;
+        mWalkAccel = (mPlayerParams->mDodorioWalkAccel << 9) / 0xe10;
+        mWalkDecel = (mPlayerParams->mDodorioWalkDecel << 9) / 0xe10;
+        mWalkSpeedMax = (mPlayerParams->mDodorioWalkSpeedMax << 9) / 0x3c;
+        mRunAccel = (mPlayerParams->mDodorioRunAccel << 9) / 0xe10;
+        mRunDecel = (mPlayerParams->mDodorioRunDecel << 9) / 0xe10;
+        mRunSpeedMax = (mPlayerParams->mDodorioRunSpeedMax << 9) / 0x3c;
         mProbe.mCollisionMask.mTerrain = 4;
-        radius = mPlayerParams->mUnk_38 << 9;
+        radius = mPlayerParams->mDodorioProbeRadius << 9;
         mProbe.mUnk_04 = radius;
         mProbe.mRadius = AdjustProbeRadius(&mProbe, radius);
-        mUnk_3e8 = mPlayerParams->mUnk_3a << 9;
+        mUnk_3e8 = mPlayerParams->mDodorioBodyRadius << 9;
     } else if (rideKind == 3) {
-        mBaseTurnPerFrame = (mPlayerParams->mUnk_3c * 0x6488 / 0x168) / 0x3c;
-        mSpeedEaseLimit = (mPlayerParams->mUnk_3e << 9) / 0x3c;
-        mWalkAccel = (mPlayerParams->mUnk_40 << 9) / 0xe10;
-        mWalkDecel = (mPlayerParams->mUnk_42 << 9) / 0xe10;
-        mWalkSpeedMax = (mPlayerParams->mUnk_44 << 9) / 0x3c;
-        mRunAccel = (mPlayerParams->mUnk_46 << 9) / 0xe10;
-        mRunDecel = (mPlayerParams->mUnk_48 << 9) / 0xe10;
-        mRunSpeedMax = (mPlayerParams->mUnk_4a << 9) / 0x3c;
+        mBaseTurnPerFrame = (mPlayerParams->mLaplaceTurnDegrees * 0x6488 / 0x168) / 0x3c;
+        mSpeedEaseLimit = (mPlayerParams->mLaplaceSpeedEaseLimit << 9) / 0x3c;
+        mWalkAccel = (mPlayerParams->mLaplaceWalkAccel << 9) / 0xe10;
+        mWalkDecel = (mPlayerParams->mLaplaceWalkDecel << 9) / 0xe10;
+        mWalkSpeedMax = (mPlayerParams->mLaplaceWalkSpeedMax << 9) / 0x3c;
+        mRunAccel = (mPlayerParams->mLaplaceRunAccel << 9) / 0xe10;
+        mRunDecel = (mPlayerParams->mLaplaceRunDecel << 9) / 0xe10;
+        mRunSpeedMax = (mPlayerParams->mLaplaceRunSpeedMax << 9) / 0x3c;
         mProbe.mCollisionMask.mTerrain = -21;
-        radius = mPlayerParams->mUnk_4c << 9;
+        radius = mPlayerParams->mLaplaceProbeRadius << 9;
         mProbe.mUnk_04 = radius;
         mProbe.mRadius = AdjustProbeRadius(&mProbe, radius);
-        mUnk_3e8 = mPlayerParams->mUnk_4e << 9;
+        mUnk_3e8 = mPlayerParams->mLaplaceBodyRadius << 9;
     } else if (rideKind == 4) {
         mBaseTurnPerFrame = 0xd6;
-        mSpeedEaseLimit = (mPlayerParams->mUnk_52 << 9) / 0x3c;
-        mWalkAccel = (mPlayerParams->mUnk_54 << 9) / 0xe10;
-        mWalkDecel = (mPlayerParams->mUnk_56 << 9) / 0xe10;
-        mWalkSpeedMax = (mPlayerParams->mUnk_58 << 9) / 0x3c;
-        mRunAccel = (mPlayerParams->mUnk_5a << 9) / 0xe10;
-        mRunDecel = (mPlayerParams->mUnk_5c << 9) / 0xe10;
-        mRunSpeedMax = (mPlayerParams->mUnk_5e << 9) / 0x3c;
+        mSpeedEaseLimit = (mPlayerParams->mRide4SpeedEaseLimit << 9) / 0x3c;
+        mWalkAccel = (mPlayerParams->mRide4WalkAccel << 9) / 0xe10;
+        mWalkDecel = (mPlayerParams->mRide4WalkDecel << 9) / 0xe10;
+        mWalkSpeedMax = (mPlayerParams->mRide4WalkSpeedMax << 9) / 0x3c;
+        mRunAccel = (mPlayerParams->mRide4RunAccel << 9) / 0xe10;
+        mRunDecel = (mPlayerParams->mRide4RunDecel << 9) / 0xe10;
+        mRunSpeedMax = (mPlayerParams->mRide4RunSpeedMax << 9) / 0x3c;
         mProbe.mCollisionMask.mTerrain = 4;
-        radius = mPlayerParams->mUnk_60 << 9;
+        radius = mPlayerParams->mRide4ProbeRadius << 9;
         mProbe.mUnk_04 = radius;
         mProbe.mRadius = AdjustProbeRadius(&mProbe, radius);
-        mUnk_3e8 = mPlayerParams->mUnk_62 << 9;
+        mUnk_3e8 = mPlayerParams->mRide4BodyRadius << 9;
     } else {
-        mBaseTurnPerFrame = (mPlayerParams->mUnk_00 * 0x6488 / 0x168) / 0x3c;
-        mSpeedEaseLimit = (mPlayerParams->mUnk_02 << 9) / 0x3c;
-        mWalkAccel = (mPlayerParams->mUnk_04 << 9) / 0xe10;
-        mWalkDecel = (mPlayerParams->mUnk_06 << 9) / 0xe10;
-        mWalkSpeedMax = (mPlayerParams->mUnk_08 << 9) / 0x3c;
-        mRunAccel = (mPlayerParams->mUnk_0a << 9) / 0xe10;
-        mRunDecel = (mPlayerParams->mUnk_0c << 9) / 0xe10;
-        mRunSpeedMax = (mPlayerParams->mUnk_0e << 9) / 0x3c;
+        mBaseTurnPerFrame = (mPlayerParams->mTurnDegrees * 0x6488 / 0x168) / 0x3c;
+        mSpeedEaseLimit = (mPlayerParams->mSpeedEaseLimit << 9) / 0x3c;
+        mWalkAccel = (mPlayerParams->mWalkAccel << 9) / 0xe10;
+        mWalkDecel = (mPlayerParams->mWalkDecel << 9) / 0xe10;
+        mWalkSpeedMax = (mPlayerParams->mWalkSpeedMax << 9) / 0x3c;
+        mRunAccel = (mPlayerParams->mRunAccel << 9) / 0xe10;
+        mRunDecel = (mPlayerParams->mRunDecel << 9) / 0xe10;
+        mRunSpeedMax = (mPlayerParams->mRunSpeedMax << 9) / 0x3c;
         mProbe.mCollisionMask.mTerrain = 4;
         SetupProbeRadius();
         SetupBodyRadius();
@@ -433,29 +433,29 @@ Player::Player(Unk02003260D *spawn, Map *map)
     }
     if (spawn != NULL) {
         a->mPlayerParams = gPlayerData->mPlayerParams;
-        a->mKind = spawn->mUnk_04;
-        a->mSleepStatus = spawn->mUnk_0c.mUnk_00;
-        a->mUnk_5f6 = spawn->mUnk_0c.mUnk_02;
-        a->mUnk_5f8 = spawn->mUnk_0c.mUnk_04;
-        a->mCondition4Timer = spawn->mUnk_0c.mUnk_06;
-        a->mSlowTimer = spawn->mUnk_0c.mUnk_08;
-        a->mStatusFlags = spawn->mUnk_0c.mUnk_0a;
+        a->mKind = spawn->mPlayerKind;
+        a->mSleepStatus = spawn->mStatusValues.mUnk_00;
+        a->mUnk_5f6 = spawn->mStatusValues.mUnk_02;
+        a->mUnk_5f8 = spawn->mStatusValues.mUnk_04;
+        a->mCondition4Timer = spawn->mStatusValues.mUnk_06;
+        a->mSlowTimer = spawn->mStatusValues.mUnk_08;
+        a->mStatusFlags = spawn->mStatusValues.mUnk_0a;
         characterIndex = 0;
-        rideKind = spawn->mUnk_08;
+        rideKind = spawn->mRideKind;
         if (rideKind == 4) {
             rideKind = characterIndex;
         }
         if (a->mKind == 1) {
-            a->mPlayerIdOrData = *(Unk02003260M **) &spawn->mUnk_28;
+            a->mPlayerIdOrData = *(Unk02003260M **) &spawn->mPlayerIdOrDataIndex;
             h = 0;
-            a->mPartyIndex = (signed char) spawn->mUnk_00;
+            a->mPartyIndex = (signed char) spawn->mPlayerIndex;
             *(u8 *) &a->mCharacterId = 0;
-            Unk02003260P *n;
+            MapParams *n;
             if (map == NULL) {
                 goto else_h;
             }
             n = map->mParams;
-            if (n != NULL && n->mUnk_16 != 0) {
+            if (n != NULL && n->mUseRide4 != 0) {
                 h = 1;
             }
             if (h != 0) {
@@ -469,7 +469,7 @@ Player::Player(Unk02003260D *spawn, Map *map)
                 }
             } else {
             else_h:
-                if (spawn->mUnk_08 == 4) {
+                if (spawn->mRideKind == 4) {
                     ClearPartyRide(&gGameData->mParties[a->mPartyIndex]);
                 }
                 for (i = 0; i < 3; i++) {
@@ -479,19 +479,19 @@ Player::Player(Unk02003260D *spawn, Map *map)
                     }
                 }
             }
-            a->mUnk_4a0 = spawn->mUnk_00;
+            a->mUnk_4a0 = spawn->mPlayerIndex;
             a->mCharacterFlags |= 0x10000;
             a->mCharacterFlags |= 0x20000;
         } else if (a->mKind == 2) {
             if (gMissionData != NULL) {
-                a->mCharacterId = spawn->mUnk_28;
-                a->mUnk_55c = spawn->mUnk_2a;
-                a->mPartyIndex = spawn->mUnk_00;
+                a->mCharacterId = spawn->mPlayerIdOrDataIndex;
+                a->mUnk_55c = spawn->mCharacterIndex;
+                a->mPartyIndex = spawn->mPlayerIndex;
                 Unk02003260M *m = NULL;
-                if (spawn->mUnk_28 != -1) {
+                if (spawn->mPlayerIdOrDataIndex != -1) {
                     Unk020f18b4B *t = gMissionData->mLoadedData;
                     if (t != NULL) {
-                        m = &t->mUnk_20[spawn->mUnk_28];
+                        m = &t->mUnk_20[spawn->mPlayerIdOrDataIndex];
                     }
                 }
                 a->mPlayerIdOrData = m;
@@ -502,9 +502,9 @@ Player::Player(Unk02003260D *spawn, Map *map)
                 if (a->mPlayerIdOrData != NULL) {
                     a->mUnk_8f = a->mPlayerIdOrData->mUnk_06;
                 }
-                a->mSpawnId = spawn->mUnk_2c;
-                if (spawn->mUnk_2c >= 0x1000) {
-                    s32 k = spawn->mUnk_2c - 0x1000;
+                a->mSpawnId = spawn->mSpawnId;
+                if (spawn->mSpawnId >= 0x1000) {
+                    s32 k = spawn->mSpawnId - 0x1000;
                     s32 n = 0;
                     Unk020f18b4B *t = gMissionData->mLoadedData;
                     CharacterSpawn *q = (t != 0) ? t->mUnk_1c : NULL;
@@ -532,24 +532,24 @@ Player::Player(Unk02003260D *spawn, Map *map)
                 a->mPlayerIdOrData = NULL;
             }
         }
-        a->mUnk_550 = (Unk02003260O *) gPlayerData->mCharacterTable + characterIndex;
-        if (a->mUnk_550->mUnk_05 != 0) {
+        a->mUnk_550 = (CharacterTableRow *) gPlayerData->mCharacterTable + characterIndex;
+        if (a->mUnk_550->mDrawsPartsReversed != 0) {
             a->mUnk_8c |= 4;
         } else {
             a->mUnk_8c &= ~4;
         }
-        if (a->mUnk_550->mUnk_04 == 0) {
+        if (a->mUnk_550->mDirectionModeIndex == 0) {
             a->mUnk_404 = 1;
-        } else if (a->mUnk_550->mUnk_04 == 1) {
+        } else if (a->mUnk_550->mDirectionModeIndex == 1) {
             a->mUnk_404 = 3;
-        } else if (a->mUnk_550->mUnk_04 == 2) {
+        } else if (a->mUnk_550->mDirectionModeIndex == 2) {
             a->mUnk_404 = 4;
-        } else if (a->mUnk_550->mUnk_04 == 3) {
+        } else if (a->mUnk_550->mDirectionModeIndex == 3) {
             a->mUnk_404 = 2;
-        } else if (a->mUnk_550->mUnk_04 == 4) {
+        } else if (a->mUnk_550->mDirectionModeIndex == 4) {
             a->mUnk_404 = 2;
         }
-        const void *path = a->mUnk_550->mUnk_00;
+        const void *path = a->mUnk_550->mPath;
         if (map != NULL && map->mMapId != 45 && map->mMapId != 100 && map->mMapId != 127 && map->mMapId != 0x102 &&
             map->mMapId != 0x103 && map->mMapId != 0x109 && map->mMapId != 37 && map->mMapId != 203) {
             if (characterIndex == 0) {
@@ -577,20 +577,20 @@ Player::Player(Unk02003260D *spawn, Map *map)
         if (a->mKind == 1) {
             SetTouchListed((TPTarget *) &a->mUnk_344, 0);
             a->mUnk_350 &= ~2;
-        } else if (a->mUnk_550->mUnk_08 == 0) {
+        } else if (a->mUnk_550->mTouchShapeKind == 0) {
             SetTouchListed((TPTarget *) &a->mUnk_344, 0);
             a->mUnk_350 &= ~2;
-        } else if (a->mUnk_550->mUnk_08 == 1) {
+        } else if (a->mUnk_550->mTouchShapeKind == 1) {
             SetTouchListed((TPTarget *) &a->mUnk_344, 1);
             a->mUnk_350 |= 2;
-            d = (u32) a->mUnk_550->mUnk_0a >> 1;
+            d = (u32) a->mUnk_550->mTouchWidth >> 1;
             a->mUnk_354 = 0;
             a->mUnk_368 = d;
-        } else if (a->mUnk_550->mUnk_08 == 2) {
+        } else if (a->mUnk_550->mTouchShapeKind == 2) {
             SetTouchListed((TPTarget *) &a->mUnk_344, 1);
             a->mUnk_350 |= 2;
-            k = (u32) a->mUnk_550->mUnk_0b >> 1;
-            d = (u32) a->mUnk_550->mUnk_0a >> 1;
+            k = (u32) a->mUnk_550->mTouchHeight >> 1;
+            d = (u32) a->mUnk_550->mTouchWidth >> 1;
             a->mUnk_354 = 1;
             *(u16 *) &a->mUnk_368 = d;
             *(u16 *) ((u8 *) a + 0x36a) = k;
@@ -600,8 +600,8 @@ Player::Player(Unk02003260D *spawn, Map *map)
         a->ClearVelocity();
         a->mPushVelocityX = a->mPushVelocityY = a->mPushVelocityZ = 0;
         a->mDrawOffsetX = a->mUnk_674 = a->mDrawOffsetZ = 0;
-        SetCharacterHeading(a, spawn->mUnk_24);
-        Vec3 w = spawn->mUnk_18;
+        SetCharacterHeading(a, spawn->mHeading);
+        Vec3 w = spawn->mPosition;
         a->vfunc_128(&w);
         a->mPrevPos.x = w.x;
         a->mPrevPos.y = w.y;
@@ -610,7 +610,7 @@ Player::Player(Unk02003260D *spawn, Map *map)
         a->mUnk_3d0 = 0;
         a->mTurnPerFrame = a->mBaseTurnPerFrame;
         Vec3 x;
-        SetVec(&x, 0, 0, -(a->mUnk_550->mUnk_0e << 9));
+        SetVec(&x, 0, 0, -(a->mUnk_550->mBodyOffsetZ << 9));
         a->mUnk_3a8 = x.x;
         a->mUnk_3ac = x.y;
         a->mUnk_3b0 = x.z;
@@ -629,7 +629,7 @@ Player::Player(Unk02003260D *spawn, Map *map)
         if (a->mKind == 2) {
             a->mProbe.mCollisionMask.mCollision |= 0x40;
         }
-        SetShadowSize((Shadow *) &a->mUnk_4d4, a->mUnk_550->mUnk_07 << 9);
+        SetShadowSize((Shadow *) &a->mUnk_4d4, a->mUnk_550->mShadowSize << 9);
         a->SetupMoveParams();
         a->EnterRestState();
         if (a->mSlowTimer != 0) {
@@ -811,11 +811,11 @@ BOOL UnkStruct_02007bc4::ApplyMotion(s32 motion) {
         applied = ApplyMotion(gPlayerMotions[motion].mFallbackMotion);
     } else {
         if (objDesc != 0) {
-            if (mAnimator.mDirectionMode != gPlayerMotions[descIndex].mDirectionModes[mUnk_550->mUnk_04]) {
-                mAnimator.mDirectionMode = gPlayerMotions[descIndex].mDirectionModes[mUnk_550->mUnk_04];
+            if (mAnimator.mDirectionMode != gPlayerMotions[descIndex].mDirectionModes[mUnk_550->mDirectionModeIndex]) {
+                mAnimator.mDirectionMode = gPlayerMotions[descIndex].mDirectionModes[mUnk_550->mDirectionModeIndex];
                 mAnimator.mIsDirectionSet = 0;
             }
-            mUnk_404 = gPlayerMotions[descIndex].mDirectionModes[mUnk_550->mUnk_04];
+            mUnk_404 = gPlayerMotions[descIndex].mDirectionModes[mUnk_550->mDirectionModeIndex];
             if (mAnimator.mBillboard != NULL && mAnimator.mDataTable[descIndex] != 0) {
                 SetBillboardDataAndRestart(mAnimator.mBillboard, mAnimator.mDataTable[descIndex]);
                 mAnimator.mAnimId = descIndex;
@@ -858,8 +858,9 @@ void UnkStruct_02007bc4::ResetOccasionalMotionTimer(s32 motion) {
     if (GetOccasionalMotion(motion) == 0) {
         mUnk_688 = 0;
     } else {
-        mUnk_688 =
-            mPlayerParams->mUnk_c8 + RandomBelow(&gMapMgr->mRandom, mPlayerParams->mUnk_ca - mPlayerParams->mUnk_c8);
+        mUnk_688 = mPlayerParams->mOccasionalMotionDelayMin +
+                   RandomBelow(&gMapMgr->mRandom,
+                               mPlayerParams->mOccasionalMotionDelayMax - mPlayerParams->mOccasionalMotionDelayMin);
     }
     mUnk_684 = 0;
 }
@@ -967,7 +968,7 @@ BOOL UnkStruct_02007bc4::SetupFallPastCells() {
     mPosX = q.x;
     mPosY = q.y;
     mPosZ = q.z;
-    mJumpGravity = (mPlayerParams->mUnk_ac << 9) / 3600;
+    mJumpGravity = (mPlayerParams->mKnockbackGravity << 9) / 3600;
     return TRUE;
 }
 
@@ -1640,17 +1641,17 @@ void UnkStruct_02007bc4::vfunc_14c(HitArea *area) {
     SubtractFromVec(&v, &w);
     if (knockedBack != 0) {
         if (IsZeroVec(&v) == 0) {
-            ResizeVec(&v, (mPlayerParams->mUnk_a8 << 12) / 100);
+            ResizeVec(&v, (mPlayerParams->mKnockbackSpeed << 12) / 100);
         }
-        v.y = (mPlayerParams->mUnk_aa << 9) / 60;
+        v.y = (mPlayerParams->mKnockbackRiseSpeed << 9) / 60;
         if (mRideKind != 0) {
-            EnterRideDamageState(&v, (mPlayerParams->mUnk_ac << 9) / 3600);
+            EnterRideDamageState(&v, (mPlayerParams->mKnockbackGravity << 9) / 3600);
         } else {
-            EnterDamageState(&v, (mPlayerParams->mUnk_ac << 9) / 3600);
+            EnterDamageState(&v, (mPlayerParams->mKnockbackGravity << 9) / 3600);
         }
         SetDamageFlash(1);
-        mUpdateHoldTimer = mPlayerParams->mUnk_a4;
-        s32 g = mPlayerParams->mUnk_ae;
+        mUpdateHoldTimer = mPlayerParams->mKnockbackHoldFrameCount;
+        s32 g = mPlayerParams->mKnockbackInvincibleFrameCount;
         mInvincibleTimer = g;
         if (g > 0) {
             mInvincible = 1;
@@ -1659,16 +1660,16 @@ void UnkStruct_02007bc4::vfunc_14c(HitArea *area) {
         }
     } else if (statused != 0) {
         if (IsZeroVec(&v) == 0) {
-            ResizeVec(&v, (mPlayerParams->mUnk_b4 << 12) / 100);
+            ResizeVec(&v, (mPlayerParams->mStatusHitSpeed << 12) / 100);
         }
-        v.y = (mPlayerParams->mUnk_b6 << 9) / 60;
+        v.y = (mPlayerParams->mStatusHitRiseSpeed << 9) / 60;
         if (mRideKind != 0) {
-            EnterRideDamageState(&v, (mPlayerParams->mUnk_b8 << 9) / 3600);
+            EnterRideDamageState(&v, (mPlayerParams->mStatusHitGravity << 9) / 3600);
         } else {
-            EnterDamageState(&v, (mPlayerParams->mUnk_b8 << 9) / 3600);
+            EnterDamageState(&v, (mPlayerParams->mStatusHitGravity << 9) / 3600);
         }
-        mUpdateHoldTimer = mPlayerParams->mUnk_b0;
-        s32 g = mPlayerParams->mUnk_ba;
+        mUpdateHoldTimer = mPlayerParams->mStatusHitHoldFrameCount;
+        s32 g = mPlayerParams->mStatusHitInvincibleFrameCount;
         mInvincibleTimer = g;
         if (g > 0) {
             mInvincible = 1;
@@ -1689,7 +1690,7 @@ void Player::func_020024b0() {}
 Vec3 Player::func_02002434() {
     Vec3 v;
     Vec3 w;
-    SetVec(&v, mUnk_550->mUnk_0c << 9, mUnk_550->mUnk_0d << 9, 0);
+    SetVec(&v, mUnk_550->mEffectOffsetX << 9, mUnk_550->mEffectOffsetY << 9, 0);
     w.x = mDrawOffsetX;
     w.y = mUnk_674;
     w.z = mDrawOffsetZ;
@@ -1704,7 +1705,7 @@ void Player::StartCaptureReaction() {
 void UnkStruct_02007bc4::func_02010718(s32 damageKind) {
     func_02012c44(this);
     if (damageKind == 3 || damageKind == 4 || damageKind == 1) {
-        s32 c = mPlayerParams->mUnk_96;
+        s32 c = mPlayerParams->mState48InvincibleFrameCount;
         mInvincibleTimer = c;
         if (c > 0) {
             mInvincible = 1;
@@ -1713,7 +1714,7 @@ void UnkStruct_02007bc4::func_02010718(s32 damageKind) {
         }
         func_02012c44(this);
     } else if (damageKind == 2) {
-        s32 c = mPlayerParams->mUnk_a2;
+        s32 c = mPlayerParams->mState49InvincibleFrameCount;
         mInvincibleTimer = c;
         if (c > 0) {
             mInvincible = 1;
@@ -1771,7 +1772,7 @@ void Player::UpdateTouchArea() {
             a->mUnk_35c = x;
             a->mUnk_360 = *(s32 *) &q.mUnk_04 - 20;
         } else {
-            s32 t = a->mUnk_550->mUnk_09;
+            s32 t = a->mUnk_550->mTouchOffsetY;
             a->mUnk_35c = x;
             a->mUnk_360 = y - t;
         }
@@ -1809,7 +1810,7 @@ void UnkStruct_02007bc4::ReleaseRide() {
             mExtraBillboard = NULL;
         }
         ResetBillboardAnimator(&mRideAnimator);
-        if (mUnk_550->mUnk_05 != 0) {
+        if (mUnk_550->mDrawsPartsReversed != 0) {
             mUnk_8c |= 4;
         } else {
             mUnk_8c &= ~4;
@@ -2179,13 +2180,13 @@ void UnkStruct_02007bc4::EnterState48(Vec3 *push) {
     mPushVelocityX = push->x;
     mPushVelocityY = push->y;
     mPushVelocityZ = push->z;
-    mPushGravity = (mPlayerParams->mUnk_ac << 9) / 3600;
+    mPushGravity = (mPlayerParams->mKnockbackGravity << 9) / 3600;
     if (VEC_Mag(push) > 0) {
         SetCharacterHeading(this, FX_Atan2(push->x, push->z));
     }
     SetCharacterTurnEnabled(this, 0);
-    mUpdateHoldTimer = mPlayerParams->mUnk_8c;
-    s32 c = mPlayerParams->mUnk_96;
+    mUpdateHoldTimer = mPlayerParams->mState48HoldFrameCount;
+    s32 c = mPlayerParams->mState48InvincibleFrameCount;
     mInvincibleTimer = c;
     if (c > 0) {
         mInvincible = 1;
@@ -2203,14 +2204,14 @@ void UnkStruct_02007bc4::EnterState49(Vec3 *push) {
     mPushVelocityX = push->x;
     mPushVelocityY = push->y;
     mPushVelocityZ = push->z;
-    mPushGravity = (mPlayerParams->mUnk_ac << 9) / 3600;
+    mPushGravity = (mPlayerParams->mKnockbackGravity << 9) / 3600;
     if (VEC_Mag(push) > 0) {
         SetCharacterHeading(this, FX_Atan2(push->x, push->z));
     }
     SetCharacterTurnEnabled(this, 0);
     SetDamageFlash(1);
-    mUpdateHoldTimer = mPlayerParams->mUnk_98;
-    s32 c = mPlayerParams->mUnk_a2;
+    mUpdateHoldTimer = mPlayerParams->mState49HoldFrameCount;
+    s32 c = mPlayerParams->mState49InvincibleFrameCount;
     mInvincibleTimer = c;
     if (c > 0) {
         mInvincible = 1;
@@ -2228,7 +2229,7 @@ void UnkStruct_02007bc4::EnterState50(Vec3 *push) {
     mPushVelocityX = push->x;
     mPushVelocityY = push->y;
     mPushVelocityZ = push->z;
-    mPushGravity = (mPlayerParams->mUnk_ac << 9) / 3600;
+    mPushGravity = (mPlayerParams->mKnockbackGravity << 9) / 3600;
     if (VEC_Mag(push) > 0) {
         SetCharacterHeading(this, FX_Atan2(push->x, push->z));
     }

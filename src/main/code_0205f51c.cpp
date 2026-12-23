@@ -17,9 +17,9 @@ void StartWhiteSmoke(MapWeatherSet *view, Vec3 *position) {
     view->mWhiteSmoke.StartFadeIn(120);
 }
 
-static inline BOOL func_0205f5f4_inline(Unk02003260P *record) {
+static inline BOOL func_0205f5f4_inline(MapParams *record) {
     if (record != NULL) {
-        if (record->mUnk_0d != 0) {
+        if (record->mExtrasDisabled != 0) {
             return 1;
         }
         return 0;
@@ -36,7 +36,7 @@ void StartDarkGraySmoke(MapWeatherSet *view, Vec3 *position) {
     } else {
         view->mDarkGraySmoke.mHasPosition = FALSE;
     }
-    Unk02003260P *record = view->mMap->mParams;
+    MapParams *record = view->mMap->mParams;
     if (func_0205f5f4_inline(record)) {
         view->mDarkGraySmoke.mDrawsTint = FALSE;
     }

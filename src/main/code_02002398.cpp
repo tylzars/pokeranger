@@ -12,7 +12,7 @@
 #pragma thumb on
 
 void SetAllCharacterGreenOutlines(CharacterMgr *mgr, s32 marked) {
-    Unk02003260A *character = mgr->mUnk_1c;
+    Unk02003260A *character = mgr->mUsedHead;
     while (character != NULL) {
         if (marked != 0) {
             character->mCharacterFlags &= 0xfffffc1f;
@@ -25,7 +25,7 @@ void SetAllCharacterGreenOutlines(CharacterMgr *mgr, s32 marked) {
 }
 
 void ClearAllCharacterOutlines(CharacterMgr *mgr) {
-    Unk02003260A *character = mgr->mUnk_1c;
+    Unk02003260A *character = mgr->mUsedHead;
     while (character != NULL) {
         character->mCharacterFlags &= ~0x20;
         character->mCharacterFlags &= ~0x40;
@@ -43,28 +43,28 @@ void UpdateOutlinePalettes(CharacterMgr *mgr) {
     u16 newColor;
     mgr->mUnk_2c = 0x600;
     for (i = 0; i < 5; i++) {
-        if (mgr->mUnk_30[i].mFadeTimer == 0) {
-            if (data_020dc6ac[i].mUnk_00 == mgr->mUnk_30[i].mEndColor) {
-                StartColorFade(&mgr->mUnk_30[i], data_020dc6ac[i].mUnk_02, 30, data_020dc6ac[i].mUnk_04);
+        if (mgr->mOutlineFades[i].mFadeTimer == 0) {
+            if (data_020dc6ac[i].mUnk_00 == mgr->mOutlineFades[i].mEndColor) {
+                StartColorFade(&mgr->mOutlineFades[i], data_020dc6ac[i].mUnk_02, 30, data_020dc6ac[i].mUnk_04);
             } else {
-                StartColorFade(&mgr->mUnk_30[i], data_020dc6ac[i].mUnk_00, 30, data_020dc6ac[i].mUnk_04);
+                StartColorFade(&mgr->mOutlineFades[i], data_020dc6ac[i].mUnk_00, 30, data_020dc6ac[i].mUnk_04);
             }
         }
     }
     for (i = 0; i < 5; i++) {
-        oldColor = mgr->mUnk_30[i].mColor;
-        AdvanceColorFade(&mgr->mUnk_30[i]);
-        newColor = mgr->mUnk_30[i].mColor;
-        if (GetVramPaletteOffset(&mgr->mUnk_94[i]) == 0) {
-            AllocTextureVram(&mgr->mUnk_94[i], 0, 128);
+        oldColor = mgr->mOutlineFades[i].mColor;
+        AdvanceColorFade(&mgr->mOutlineFades[i]);
+        newColor = mgr->mOutlineFades[i].mColor;
+        if (GetVramPaletteOffset(&mgr->mOutlinePaletteVram[i]) == 0) {
+            AllocTextureVram(&mgr->mOutlinePaletteVram[i], 0, 128);
         }
-        if (GetVramPaletteOffset(&mgr->mUnk_94[i]) != 0 && oldColor != newColor) {
-            dest = mgr->mUnk_d0[i];
+        if (GetVramPaletteOffset(&mgr->mOutlinePaletteVram[i]) != 0 && oldColor != newColor) {
+            dest = mgr->mOutlinePaletteColors[i];
             for (j = 0; j < 64; j++) {
                 *dest++ = newColor;
             }
-            DC_FlushRange(mgr->mUnk_d0[i], 128);
-            UploadVramPalette(&mgr->mUnk_94[i], mgr->mUnk_d0[i], 128);
+            DC_FlushRange(mgr->mOutlinePaletteColors[i], 128);
+            UploadVramPalette(&mgr->mOutlinePaletteVram[i], mgr->mOutlinePaletteColors[i], 128);
         }
     }
 }

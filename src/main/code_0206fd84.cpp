@@ -356,7 +356,7 @@ static inline void ReopenPokemonMenuIcon(UnkStruct_0208eebc *group, s32 index, s
 
 enum Unk0207f60cA { Unk0207f60cA_0 };
 
-static inline Unk02003260P *GetYakumonoMapMgrRecord(s32 mapIndex);
+static inline MapParams *GetYakumonoMapMgrRecord(s32 mapIndex);
 
 static inline void QueueYakumonoTextChars(s32 pixels, u16 size, s32 dest);
 
@@ -3005,7 +3005,7 @@ void MenuMiniMapNormal::PrintSummary() {
     u16 *buf;
     const char *v;
     const char *v2;
-    Unk02003260P *rec;
+    MapParams *rec;
     u16 *w;
     u16 *x;
     FontHolder *g2;
@@ -3031,7 +3031,7 @@ void MenuMiniMapNormal::PrintSummary() {
 
     buf = (u16 *) AllocBlock(200);
     rec = &gMapMgr->mMapParams[mUnk_0014.mUnk_00];
-    w = GetKindText(gMessageTextMgr, 5, rec->mUnk_04);
+    w = GetKindText(gMessageTextMgr, 5, rec->mNameTextIndex);
     p = mTextPixels;
     SetTextBuffer(&mTextPrinter, 14, 2, p);
     g = gFontHolder;
@@ -3129,7 +3129,7 @@ void MenuMiniMapNormal::PrintSummary() {
         g2->mFont = q1;
     }
     SetTextFont(&mTextPrinter, g2->mFont);
-    y = rec->mUnk_06;
+    y = rec->mSecondTextIndex;
     if ((y & 0xffff) == 13 && GetVariable(gMissionState, 0x100001) == 1) {
         y = 14;
     }
@@ -3378,7 +3378,7 @@ void MenuMiniMapCapture::PrintSummary() {
     CompressibleFile f2;
     u32 *a;
     buf = (u16 *) AllocBlock(200);
-    w = GetKindText(gMessageTextMgr, 5, (&gMapMgr->mMapParams[mUnk_0014.mUnk_00])->mUnk_04);
+    w = GetKindText(gMessageTextMgr, 5, (&gMapMgr->mMapParams[mUnk_0014.mUnk_00])->mNameTextIndex);
     a = mTextPixels;
     p = a;
     SetTextBuffer(&mTextPrinter, 14, 2, p);
@@ -4458,7 +4458,7 @@ static inline BOOL IsNoteFileOpen(CompressibleFile *file) {
 
 void MenuNoteBase::PrintPlaceName() {
     const char *s;
-    Unk02003260P *p = &gMapMgr->mMapParams[mUnk_0014.mUnk_00];
+    MapParams *p = &gMapMgr->mMapParams[mUnk_0014.mUnk_00];
     CompressibleFile f;
     u32 n;
     const char *u;
@@ -4504,7 +4504,7 @@ void MenuNoteBase::PrintPlaceName() {
     SetTextFont(&mTextPrinter, g->mFont);
     SetTextColors(&mTextPrinter, 3, 2, 1);
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
-    u16 *t = GetKindText(gMessageTextMgr, 5, p->mUnk_04);
+    u16 *t = GetKindText(gMessageTextMgr, 5, p->mNameTextIndex);
     SetTextStart(&mTextPrinter, 0, 0);
     SetTextSpacing(&mTextPrinter, 0, 3);
     ClearTextBuffer(&mTextPrinter);
@@ -8185,13 +8185,13 @@ void MenuYakumono::PrintDescription() {
     u16 v;
     u16 *t;
     u32 *x;
-    Unk02003260P *p = GetYakumonoMapMgrRecord(mUnk_0014.mUnk_00);
+    MapParams *p = GetYakumonoMapMgrRecord(mUnk_0014.mUnk_00);
     SetTextBuffer(&mTextPrinter, 15, 2, &mUnk_11d0 + 0x3d);
     g = LoadYakumonoMenuFont();
     SetTextFont(&mTextPrinter, g->mFont);
     SetTextColors(&mTextPrinter, 2, 3, 1);
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
-    t = GetKindText(gMessageTextMgr, 5, p->mUnk_04);
+    t = GetKindText(gMessageTextMgr, 5, p->mNameTextIndex);
     SetTextStart(&mTextPrinter, 2, 0);
     SetTextSpacing(&mTextPrinter, 0, 3);
     ClearTextBuffer(&mTextPrinter);
@@ -8612,7 +8612,7 @@ static inline void QueueYakumonoTextChars(s32 pixels, u16 size, s32 dest) {
     QueueCallThreeArgs(gCallQueue, 111, pixels, dest, size);
 }
 
-static inline Unk02003260P *GetYakumonoMapMgrRecord(s32 mapIndex) {
+static inline MapParams *GetYakumonoMapMgrRecord(s32 mapIndex) {
     return &gMapMgr->mMapParams[mapIndex];
 }
 

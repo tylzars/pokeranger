@@ -431,7 +431,7 @@ void ModeField::FillSaveData(SaveData *saveData) {
         saveData->mMapNameId = 0;
     } else {
         saveData->mScenarioNameId = 0;
-        saveData->mMapNameId = player->mMap->mParams->mUnk_04;
+        saveData->mMapNameId = player->mMap->mParams->mNameTextIndex;
     }
     saveData->mSoundSeqs.mIsWritten = 1;
     saveData->mSoundSeqs.mSoundSeqId = mUnk_b980;
@@ -2381,9 +2381,9 @@ s32 RemapMapId(s32 mapId) {
     return mapId;
 }
 
-static inline s32 IsRidingSpawnMap(Unk02003260P *params) {
+static inline s32 IsRidingSpawnMap(MapParams *params) {
     if (params != 0) {
-        if (params->mUnk_16 != 0) {
+        if (params->mUseRide4 != 0) {
             return 1;
         }
         return 0;
@@ -2391,9 +2391,9 @@ static inline s32 IsRidingSpawnMap(Unk02003260P *params) {
     return 0;
 }
 
-static inline s32 IsPartyRideKeptMap(Unk02003260P *params) {
+static inline s32 IsPartyRideKeptMap(MapParams *params) {
     if (params != 0) {
-        if (params->mUnk_15 != 0) {
+        if (params->mUseSideFollowPoints != 0) {
             return 1;
         }
         return 0;
@@ -4082,27 +4082,27 @@ inline PlayerRecord *func_ov002_021001a4_inline4(GameData *gameData, s32 i) {
     return &gameData->mPlayerRecords[gameData->mPlayerRecordIndices[i]];
 }
 
-inline Unk02003260P *func_ov002_021001a4_inline5(MapMgr *mapMgr, s32 b) {
+inline MapParams *func_ov002_021001a4_inline5(MapMgr *mapMgr, s32 b) {
     return &mapMgr->mMapParams[b];
 }
 
-inline s32 IsIrisInAfterFlaggedMap(Unk02003260P *params) {
+inline s32 IsIrisInAfterFlaggedMap(MapParams *params) {
     if (params != 0) {
-        return params->mUnk_14 == 0;
+        return params->mIrisFadeGroup == 0;
     }
     return 1;
 }
 
-inline s32 IsIrisInAfterPlainMap(Unk02003260P *params) {
+inline s32 IsIrisInAfterPlainMap(MapParams *params) {
     if (params != 0) {
-        return params->mUnk_14 != 0;
+        return params->mIrisFadeGroup != 0;
     }
     return 1;
 }
 
-inline s32 IsIrisInMap(Unk02003260P *params) {
+inline s32 IsIrisInMap(MapParams *params) {
     if (params != 0) {
-        return params->mUnk_13 != 0;
+        return params->mUseIrisFade != 0;
     }
     return 0;
 }
@@ -5292,7 +5292,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                     i = 0;
                 }
                 {
-                    Unk02003260P *x = gMapMgr->mMapParams;
+                    MapParams *x = gMapMgr->mMapParams;
                     if (x[h].mStatIndex != x[g].mStatIndex) {
                         a->mArrivalDelay = 30;
                     } else {
@@ -5309,10 +5309,10 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                     } else if (a->mExitKind == 2) {
                         StartMainFadeToBlack(a->mModeField, 45);
                     } else {
-                        s32 j = gMapMgr->mMapParams[h].mUnk_14 != 0 ? 1 : 0;
-                        s32 k = gMapMgr->mMapParams[g].mUnk_13 != 0 ? 1 : 0;
-                        s32 l = gMapMgr->mMapParams[g].mUnk_14 != 0 ? 1 : 0;
-                        if (gMapMgr->mMapParams[h].mUnk_13 != 0) {
+                        s32 j = gMapMgr->mMapParams[h].mIrisFadeGroup != 0 ? 1 : 0;
+                        s32 k = gMapMgr->mMapParams[g].mUseIrisFade != 0 ? 1 : 0;
+                        s32 l = gMapMgr->mMapParams[g].mIrisFadeGroup != 0 ? 1 : 0;
+                        if (gMapMgr->mMapParams[h].mUseIrisFade != 0) {
                             if (k != 0) {
                                 StartMainScreenIrisFadeOut(a->mModeField, a->mPlayerIndex, 45);
                             } else {
@@ -5465,10 +5465,10 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 if (a->mCarriedPokemonId != 0) {
                     FadeInMainScreen(a->mModeField, 45);
                 } else {
-                    if (func_ov002_021001a4_inline5(GetMapMgr(), a->mPrevMapId)->mUnk_14 != 0 &&
+                    if (func_ov002_021001a4_inline5(GetMapMgr(), a->mPrevMapId)->mIrisFadeGroup != 0 &&
                         IsIrisInAfterFlaggedMap(a->mMap->mParams)) {
                         StartMainScreenIrisFadeIn(a->mModeField, a->mPlayerIndex, -1);
-                    } else if (func_ov002_021001a4_inline5(GetMapMgr(), a->mPrevMapId)->mUnk_14 == 0 &&
+                    } else if (func_ov002_021001a4_inline5(GetMapMgr(), a->mPrevMapId)->mIrisFadeGroup == 0 &&
                                IsIrisInAfterPlainMap(a->mMap->mParams)) {
                         StartMainScreenIrisFadeIn(a->mModeField, a->mPlayerIndex, -1);
                     } else if (IsIrisInMap(a->mMap->mParams)) {
@@ -10755,7 +10755,7 @@ EncountWipe::~EncountWipe() {
     FreeBlock(mCaptureonFile);
     SetMapWhiteCover(mMap, 0, 0);
     QueueCallOneArg(gCallQueue, 88, 2);
-    if (mMap->mParams->mUnk_17 == 1) {
+    if (mMap->mParams->mSecondBgKind == 1) {
         QueueCallOneArg(gCallQueue, 87, 1);
     }
 }
@@ -10871,7 +10871,7 @@ void EncountWipe::Update() {
 
 void EncountWipe::Draw() {
     QueueCallOneArg(gCallQueue, 88, 2);
-    if (mMap->mParams->mUnk_17 == 1) {
+    if (mMap->mParams->mSecondBgKind == 1) {
         QueueCallOneArg(gCallQueue, 87, 2);
     }
     if (mCharBillboard != NULL) {

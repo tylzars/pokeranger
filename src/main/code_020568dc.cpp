@@ -129,7 +129,7 @@ MapData::MapData(s32 mapId) {
     const u8 *paletteFile;
     const u8 *screenFile;
     DataFile *dataFile;
-    Unk02003260P *mapRecord;
+    MapParams *mapRecord;
     Unk02003260U *overrides;
     s32 i;
     s32 k;
@@ -153,7 +153,7 @@ MapData::MapData(s32 mapId) {
         mUnk_0318[i].mUnk_08 = 0;
     }
     InitFile(&mapFile);
-    OpenCompressibleFile(&mapFile, mapRecord->mUnk_00);
+    OpenCompressibleFile(&mapFile, mapRecord->mFileName);
     mUnk_0310 = AllocBlock((GetFileDataSize(&mapFile) + 4) >> 2 << 2);
     ReadFileData(&mapFile, mUnk_0310, 0);
     DC_FlushRange(mUnk_0310, GetFileDataSize(&mapFile));
@@ -173,7 +173,7 @@ MapData::MapData(s32 mapId) {
         mUnk_0010[i].mUnk_06 = record->mUnk_06;
         mUnk_0010[i].mUnk_08 = record->mUnk_08;
     }
-    overrides = mapRecord->mUnk_20;
+    overrides = mapRecord->mTerrainOverrides;
     if (overrides != NULL) {
         for (i = 0; overrides[i].mUnk_00 != 0; i++) {
             u32 bits = overrides[i].mUnk_00;
@@ -199,7 +199,7 @@ MapData::MapData(s32 mapId) {
     } else {
         mUnk_0358 = 0;
     }
-    if (mapRecord->mUnk_0e == 1) {
+    if (mapRecord->mUseBmpData == 1) {
         MapBmpData *bmpData = (MapBmpData *) FindDataFileEntry(mData, "bmpdata");
         mUnk_0318[0].mUnk_10 = 0;
         mUnk_0318[0].mUnk_14 = bmpData->mColorCount << 1;
@@ -216,7 +216,7 @@ MapData::MapData(s32 mapId) {
         mUnk_034a = blockPixelsOrRows;
         mUnk_034c = bmpData->mBlockTiles;
         mCollHeader = (MapCollHeader *) FindDataFileEntry(mData, "header_mapcoll");
-    } else if (mapRecord->mUnk_0c == 1) {
+    } else if (mapRecord->mUseMapCgx == 1) {
         s32 *sizes = (s32 *) FindDataFileEntry(mData, "binsize");
         mUnk_0318[0].mUnk_10 = sizes[0];
         mUnk_0318[0].mUnk_14 = sizes[1];

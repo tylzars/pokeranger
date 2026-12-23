@@ -22,8 +22,8 @@ s32 FindPokemonIndex(CharacterMgr *mgr, u32 characterId) {
 
     if (characterId >= 0x4000) {
         tag = (u16) characterId;
-        handle = mgr->mUnk_10;
-        for (i = 0; i < mgr->mUnk_04; i++, handle++) {
+        handle = mgr->mCharacterHandles;
+        for (i = 0; i < mgr->mCharacterCount; i++, handle++) {
             if (IsCharacterHandleValid(handle) != 0) {
                 if (GetCharacterHandleKind(handle) == 3 || GetCharacterHandleKind(handle) == 4) {
                     if (tag == GetCharacterHandleCharacterId(handle)) {
@@ -32,8 +32,8 @@ s32 FindPokemonIndex(CharacterMgr *mgr, u32 characterId) {
                 }
             }
         }
-        characters = mgr->mUnk_08;
-        for (j = 0; j < mgr->mUnk_04; j++) {
+        characters = mgr->mCharacters;
+        for (j = 0; j < mgr->mCharacterCount; j++) {
             character = &characters[j];
             if (character->mUnk_04 != 0) {
                 if (character->GetCharacterKind() == 3 || character->GetCharacterKind() == 4) {
@@ -44,8 +44,8 @@ s32 FindPokemonIndex(CharacterMgr *mgr, u32 characterId) {
             }
         }
     } else {
-        handle = mgr->mUnk_10;
-        for (i = 0; i < mgr->mUnk_04; i++, handle++) {
+        handle = mgr->mCharacterHandles;
+        for (i = 0; i < mgr->mCharacterCount; i++, handle++) {
             if (IsCharacterHandleValid(handle) != 0) {
                 if (GetCharacterHandleKind(handle) == 3 || GetCharacterHandleKind(handle) == 4) {
                     if (characterId == GetCharacterHandleTypeId(handle)) {
@@ -54,8 +54,8 @@ s32 FindPokemonIndex(CharacterMgr *mgr, u32 characterId) {
                 }
             }
         }
-        characters = mgr->mUnk_08;
-        for (j = 0; j < mgr->mUnk_04; j++) {
+        characters = mgr->mCharacters;
+        for (j = 0; j < mgr->mCharacterCount; j++) {
             character = &characters[j];
             if (character->mUnk_04 != 0) {
                 if (character->GetCharacterKind() == 3 || character->GetCharacterKind() == 4) {

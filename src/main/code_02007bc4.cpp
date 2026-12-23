@@ -39,16 +39,16 @@ s32 UnkStruct_02007bc4::func_02008744(Vec3 *goal) {
     SubtractFromVec(&offset, &position);
     offset.y = 0;
     s32 distance = VEC_Mag(&offset);
-    s32 deceleration = (mPlayerParams->mUnk_be << 9) / 3600;
+    s32 deceleration = (mPlayerParams->mJumpMoveDecel << 9) / 3600;
     s64 speedSquared = (s64) (distance << 1) * deceleration;
     mJumpMoveSpeed = FX_Sqrt(speedSquared + 0x800 >> 12);
     mLandingX = goal->x;
     mLandingY = goal->y;
     mLandingZ = goal->z;
     mJumpRiseSpeed = mJumpMoveSpeed;
-    Unk02003260L *params = mPlayerParams;
-    s32 maxGravity = (params->mUnk_be << 9) / 3600 * 2;
-    s32 gravity = (params->mUnk_c4 << 9) / 3600;
+    PlayerParams *params = mPlayerParams;
+    s32 maxGravity = (params->mJumpMoveDecel << 9) / 3600 * 2;
+    s32 gravity = (params->mJumpMoveGravityMax << 9) / 3600;
     if (gravity >= maxGravity) {
         mJumpGravity = maxGravity;
     } else {
@@ -306,10 +306,10 @@ void Player::func_v2(CollCommon *other) {
         if (self->mMap == NULL) {
             return;
         }
-        Unk02003260P *mapRecord = self->mMap->mParams;
+        MapParams *mapRecord = self->mMap->mParams;
         s32 isHitIgnored;
         if (mapRecord) {
-            isHitIgnored = mapRecord->mUnk_10 != 0;
+            isHitIgnored = mapRecord->mPlayerActionsDisabled != 0;
         } else {
             isHitIgnored = 0;
         }
@@ -342,7 +342,7 @@ void Player::func_v2(CollCommon *other) {
             push.x = 0;
             if (source) {
                 source->vfunc_98(&push, &a);
-                a = (s32) (((s64) a * ((self->mPlayerParams->mUnk_a6 << 12) / 100) + 0x800) >> 12);
+                a = (s32) (((s64) a * ((self->mPlayerParams->mKnockbackScalePercent << 12) / 100) + 0x800) >> 12);
             } else {
                 Vec3 *w = self->vfunc_140();
                 selfPos.x = w->x;
@@ -355,15 +355,15 @@ void Player::func_v2(CollCommon *other) {
                 hitPos.z = u->z;
                 SubtractFromVec(&push, &hitPos);
                 push.y = 0;
-                a = (self->mPlayerParams->mUnk_a8 << 12) / 100;
+                a = (self->mPlayerParams->mKnockbackSpeed << 12) / 100;
             }
             if (IsZeroVec(&push) == 0) {
                 ResizeVec(&push, a);
-                push.y = (self->mPlayerParams->mUnk_aa << 9) / 60;
+                push.y = (self->mPlayerParams->mKnockbackRiseSpeed << 9) / 60;
                 if (self->mRideKind != 0) {
-                    self->EnterRideDamageState(&push, (self->mPlayerParams->mUnk_ac << 9) / 3600);
+                    self->EnterRideDamageState(&push, (self->mPlayerParams->mKnockbackGravity << 9) / 3600);
                 } else {
-                    self->EnterDamageState(&push, (self->mPlayerParams->mUnk_ac << 9) / 3600);
+                    self->EnterDamageState(&push, (self->mPlayerParams->mKnockbackGravity << 9) / 3600);
                 }
             } else {
                 if (self->mRideKind != 0) {
@@ -373,8 +373,8 @@ void Player::func_v2(CollCommon *other) {
                 }
             }
             self->SetDamageFlash(TRUE);
-            self->mUpdateHoldTimer = self->mPlayerParams->mUnk_a4;
-            s32 x = self->mPlayerParams->mUnk_ae;
+            self->mUpdateHoldTimer = self->mPlayerParams->mKnockbackHoldFrameCount;
+            s32 x = self->mPlayerParams->mKnockbackInvincibleFrameCount;
             self->mInvincibleTimer = x;
             if (x > 0) {
                 self->mInvincible = TRUE;
