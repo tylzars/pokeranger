@@ -6,8 +6,8 @@
 u16 *BuildPeerIdText(u32 peerId);
 void SplitPeerId(u32 peerId, u32 *lowPart, u32 *highPart);
 u32 *GetConnectSsid();
-u32 ReadMacTail(void *address);
-s16 ReadMacHead(void *address);
+u32 ReadMacTail(u8 *address);
+s16 ReadMacHead(u8 *address);
 
 struct WirelessTag;
 

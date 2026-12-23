@@ -530,7 +530,7 @@ Player::Player(PlayerMemberRecord *spawn, Map *map)
                 a->mPlayerIdOrData = NULL;
             }
         }
-        a->mCharacterData = (CharacterTableRow *) gPlayerData->mCharacterTable + characterIndex;
+        a->mCharacterData = gPlayerData->mCharacterTable + characterIndex;
         if (a->mCharacterData->mDrawsPartsReversed != 0) {
             a->mDrawFlags |= 4;
         } else {

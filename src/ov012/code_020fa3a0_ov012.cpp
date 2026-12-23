@@ -75,7 +75,7 @@ inline BgMgr::~BgMgr() {
 }
 
 void ModeCheckSystemVBlank() {
-    *(u32 *) ((u8 *) &data_027c0000 + 0x3ff8) |= 1;
+    ((u32 *) data_027c0000 + 0xc00)[0x3fe] |= 1;
 }
 
 inline ModeCheckSystemInit::~ModeCheckSystemInit() {}
@@ -384,7 +384,7 @@ FactoryBase *ModeCheckSystem::UpdateMode() {
             }
             break;
         case 17:
-            if ((u32) (mUnk_6038 - 4) <= 2) {
+            if (mUnk_6038 - 4 <= 2) {
                 gModeMgr->mSleepEnabled = 1;
                 gModeMgr->mResetEnabled = 1;
                 return gFactoryModeCopyright;

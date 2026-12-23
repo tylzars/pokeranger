@@ -9,6 +9,7 @@
 #define DELIVERY_MISSION_COUNT 7
 
 struct PlayerParams;
+struct CharacterTableRow;
 
 typedef struct PlayerData {
     PlayerData();
@@ -16,7 +17,7 @@ typedef struct PlayerData {
 
     /* 00 */ void *mPlayerFile;
     /* 04 */ void *mMyCharFile;
-    /* 08 */ void *mCharacterTable;
+    /* 08 */ CharacterTableRow *mCharacterTable;
     /* 0c */ PlayerParams *mPlayerParams;
 } PlayerData;
 

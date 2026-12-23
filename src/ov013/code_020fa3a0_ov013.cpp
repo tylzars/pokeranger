@@ -3173,7 +3173,8 @@ void ModeCommu::func_ov013_020ffc40(s32 b) {
     ClearTextBuffer(&mUnk_61b8);
     PrintText(&mUnk_61b8, GetKindText(gMessageTextMgr, 0x11, 0xd50041));
     mUnk_61b8.mPenX = 100;
-    PrintText(&mUnk_61b8, (u16 *) &gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]] + 1);
+    PlayerRecord *g = &gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]];
+    PrintText(&mUnk_61b8, &g->mName);
     DC_FlushRange(mUnk_61b8.mPixels, mUnk_61b8.mPixelsSize);
     LoadBG0CharSub(mUnk_61b8.mPixels, 0x1ee0, mUnk_61b8.mPixelsSize);
 }
@@ -3974,7 +3975,7 @@ FactoryBase *ModeCommu::func_ov013_020fe158(s32 b, s32 c) {
                     mUnk_b618->func_ov013_02106eb8(0);
                     SetSignedArchive(&s, mUnk_bc48, mUnk_bc4c);
                     if (VerifySignedArchive(&s) && IsDownloadChecksumOk()) {
-                        func_ov013_020fa500((Unk020fa500B *) GetArchiveEntryData(&s, 0));
+                        func_ov013_020fa500((DeliveryMissionFile *) GetArchiveEntryData(&s, 0));
                         StopBeaconDownload();
                         func_ov013_020fafb4(7);
                     } else {
@@ -5758,13 +5759,13 @@ BOOL ModeCommu::func_ov013_020fac8c() {
     return FALSE;
 }
 
-void ModeCommu::func_ov013_020fabac(s32 b, u16 **c) {
+void ModeCommu::func_ov013_020fabac(u32 b, u16 **c) {
     s32 i;
     s32 n = 4;
     s32 z;
     s32 y;
     func_ov013_0210214c();
-    if ((u32) b < 5) {
+    if (b < 5) {
         n = b;
         func_0208dc04(&mUnk_b648, 0, 0);
         mUnk_b648.func_v1(1);
@@ -5887,8 +5888,7 @@ void ModeCommu::func_ov013_020fa788(s32 b) {
         return;
     }
     func_0208dea0(mUnk_b62c,
-                  (const char *) *OFFSET_PTR(u32, gPlayerData->mCharacterTable,
-                                             gGameData->mDeliveryMissions.mEntries[b].mClientCharacterIndex * 20),
+                  gPlayerData->mCharacterTable[gGameData->mDeliveryMissions.mEntries[b].mClientCharacterIndex].mPath,
                   data_ov013_0210711c, 1);
     RewindObjAnim(mUnk_b62c);
     SetObjParked(mUnk_b62c, 0);
@@ -6012,16 +6012,16 @@ s32 ModeCommu::func_ov013_020fa55c(u8 *a) {
     return r - 1;
 }
 
-void ModeCommu::func_ov013_020fa500(Unk020fa500B *a) {
+void ModeCommu::func_ov013_020fa500(DeliveryMissionFile *a) {
     DataFile b;
-    u8 *c = (u8 *) a + a->mUnk_10;
-    u32 d = a->mUnk_14;
-    TextFile *e = (TextFile *) ((u8 *) a + a->mUnk_18);
+    u8 *c = (u8 *) a + a->mDataOffset;
+    u32 d = a->mDataSize;
+    TextFile *e = (TextFile *) ((u8 *) a + a->mTextsOffset);
     s32 i;
     u16 *h;
     ClearDataFile(&b);
     LoadDataFileData(&b, c, d);
-    h = GetTextFileEntry(gMessageTextMgr, e, *(s32 *) (FindDataFileEntry(&b, "scenariolist") + 0x50));
+    h = GetTextFileEntry(gMessageTextMgr, e, ((DeliveryMission *) FindDataFileEntry(&b, "scenariolist"))->mTitleId);
     for (i = 0;; i++) {
         mUnk_bc66[i] = h[i];
         if (mUnk_bc66[i] == 0) {

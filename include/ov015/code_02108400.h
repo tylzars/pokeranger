@@ -345,8 +345,8 @@ BOOL InitChannelMeasure();
 u32 TakeMeasureChannel();
 void ClearChildConnection(s32 aid);
 BOOL ResetIfEndRequested();
-MacHead GetMacHead(void *address);
-MacTail GetMacTail(void *address);
+MacHead GetMacHead(u8 *address);
+MacTail GetMacTail(u8 *address);
 void AbortWireless();
 
 struct WirelessScanParameter {

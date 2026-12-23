@@ -174,13 +174,6 @@ struct Unk020fa440B {
     /* 18 */ u16 mUnk_18[12];
 };
 
-struct Unk020fa500B {
-    /* 00 */ u8 pad_00[0x10];
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ u32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-};
-
 struct Unk0210922c {
     /* 0x00 */ WirelessTag mUnk_00;
     /* 0x04 */ u16 *mUnk_04;
@@ -361,7 +354,6 @@ class CursorObjBase;
 class SubTextureObj;
 class UnkStruct_0208e818;
 
-struct Unk020fa500B;
 class CommuAntennaObj;
 
 class ModeCommu : public ModeCommuInit {
@@ -374,7 +366,7 @@ public:
     virtual FactoryBase *UpdateMode();
     virtual void DrawMode();
     void func_ov013_020fa420(s32 a, s32 b);
-    void func_ov013_020fa500(Unk020fa500B *a);
+    void func_ov013_020fa500(DeliveryMissionFile *a);
     s32 func_ov013_020fa55c(u8 *a);
     BOOL func_ov013_020fa598(s32 a);
     s32 func_ov013_020fa5d0(s32 a, s32 b, s32 c);
@@ -408,7 +400,7 @@ public:
     s32 func_ov013_020fa61c();
     void func_ov013_020fa788(s32 b);
     void func_ov013_020fa848(s32 b, s32 c, u16 **d);
-    void func_ov013_020fabac(s32 b, u16 **c);
+    void func_ov013_020fabac(u32 b, u16 **c);
     void func_ov013_020faeec();
     FactoryBase *func_ov013_020faff0(s32 b, s32 c);
     FactoryBase *func_ov013_020fb2ac(s32 b, s32 c);

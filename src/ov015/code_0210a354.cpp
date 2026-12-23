@@ -142,18 +142,18 @@ u32 *GetConnectSsid() {
     return GetWirelessControl()->mSsid;
 }
 
-u32 ReadMacTail(void *address) {
+u32 ReadMacTail(u8 *address) {
     u32 tail = 0;
     for (u32 i = 0; i < 4; i++) {
-        ((u8 *) &tail)[i] = ((u8 *) address + i)[2];
+        ((u8 *) &tail)[i] = (address + i)[2];
     }
     return tail;
 }
 
-s16 ReadMacHead(void *address) {
+s16 ReadMacHead(u8 *address) {
     u16 head = 0;
     for (u32 i = 0; i < 2; i++) {
-        ((u8 *) &head)[i] = ((u8 *) address)[i];
+        ((u8 *) &head)[i] = address[i];
     }
     return head;
 }

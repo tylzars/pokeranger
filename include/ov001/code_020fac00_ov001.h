@@ -10,20 +10,29 @@ extern s16 gSinCosTable[];
 
 void DrawWarningTitleFade(s32 isBlack, s16 strength);
 
+enum WarningTitleTexFormat {
+    Unk020fd744_0,
+    Unk020fd744_1,
+    Unk020fd744_2,
+    Unk020fd744_3,
+    Unk020fd744_4,
+    Unk020fd744_5,
+    Unk020fd744_6,
+    Unk020fd744_7
+};
+
 struct WarningTitleBillboard {
     void DrawScaled(s32 b, s32 c, s32 d, s32 e);
     void Draw(s32 b, s32 c, s32 d);
-    WarningTitleBillboard *Load(s32 b, const char *c, s32 d, s32 e, const char *f, s32 g);
-    WarningTitleBillboard *Upload(s32 b, const void *c, s32 d, s32 e, const void *f, s32 g);
+    WarningTitleBillboard *Load(WarningTitleTexFormat b, const char *c, s32 d, s32 e, const char *f, s32 g);
+    WarningTitleBillboard *Upload(WarningTitleTexFormat b, const void *c, s32 d, s32 e, const void *f, s32 g);
 
-    /* 00 */ s32 mFormat;
-    /* 04 */ s32 mWidth;
-    /* 08 */ s32 mHeight;
+    /* 00 */ WarningTitleTexFormat mFormat;
+    /* 04 */ u32 mWidth;
+    /* 08 */ u32 mHeight;
     /* 0c */ s32 mTexOffset;
-    /* 10 */ s32 mPlttOffset;
+    /* 10 */ u32 mPlttOffset;
 };
-
-enum WarningTitleTexFormat { Unk020fd744_0, Unk020fd744_1, Unk020fd744_2 };
 
 static inline u32 MakeWarningTitleTexParam(WarningTitleTexFormat f, s32 y, s32 x, u32 p, u32 k) {
     return ((x << 23) | ((y << 20) | ((p >> 3) | (f << 26) | 0x40000000))) | k;
@@ -93,7 +102,7 @@ class Forest2 : public Back2 {
 public:
     Forest2();
     virtual void DrawScenery(u32 b);
-    void DrawManky(s16 b, s16 c, s32 d, s16 e, s32 f, u8 g);
+    void DrawManky(s16 b, s16 c, s32 d, s16 e, s16 f, u8 g);
     void DrawLeaf(s16 b, s16 c, s32 d, s32 e);
 
     /* 7c */ WarningTitleBillboard mPokemonC;

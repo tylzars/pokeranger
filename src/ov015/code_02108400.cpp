@@ -32,13 +32,13 @@ void AbortWireless() {
     ResetWireless();
 }
 
-MacTail GetMacTail(void *address) {
+MacTail GetMacTail(u8 *address) {
     MacTail tail;
     tail.mBytes = ReadMacTail(address);
     return tail;
 }
 
-MacHead GetMacHead(void *address) {
+MacHead GetMacHead(u8 *address) {
     MacHead head;
     head.mBytes = ReadMacHead(address);
     return head;
@@ -242,9 +242,9 @@ void ReceiveParentModeReply(WirelessMessage *message) {
                     if (tags[0].mProtocolId == GetLinkTagProtocolId() && tags[0].mVersion <= GetLinkTagVersion() &&
                         tags[1].mSeedOrMatchId == GetGameTagMatchId()) {
                         ChildTable *children = GetChildTable();
-                        MacTail tail = GetMacTail(&message->mUnk_0a);
+                        MacTail tail = GetMacTail(message->mMacAddress);
                         MacHeadPair heads;
-                        heads.mHead = GetMacHead(&message->mUnk_0a).mBytes;
+                        heads.mHead = GetMacHead(message->mMacAddress).mBytes;
                         heads.mHeadCopy = heads.mHead;
                         for (s32 i = 0; i < 8; i++) {
                             WirelessChild *child = &children->mChildren[i];
@@ -276,8 +276,8 @@ void ReceiveParentModeReply(WirelessMessage *message) {
 
 BOOL AddFoundParent(WirelessMessage *message, ScannedBeacon *beacon) {
     ParentTable *table = GetParentTable();
-    MacTail tail = GetMacTail(&beacon->mBssid);
-    MacHead head = GetMacHead(&beacon->mBssid);
+    MacTail tail = GetMacTail(beacon->mBssid);
+    MacHead head = GetMacHead(beacon->mBssid);
     for (s32 i = 0; i < 8; i++) {
         FoundParent *parent = &table->mParents[i];
         FoundParentExtra *extra = &parent->mExtra;

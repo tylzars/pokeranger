@@ -67,7 +67,7 @@ PlayerData *LoadPlayerData(PlayerData *data) {
         ClearDataFile(&playerArchive);
         LoadDataFileData(&playerArchive, p, s);
     }
-    data->mCharacterTable = FindDataFileEntry(&playerArchive, "character");
+    data->mCharacterTable = (CharacterTableRow *) FindDataFileEntry(&playerArchive, "character");
     if (IsGameDataFileOpen(&playerFile)) {
         FS_CloseFile(&playerFile);
     }

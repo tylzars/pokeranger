@@ -39,7 +39,7 @@ public:
     /* 580c */ u8 mScreenMap[0x800];
     /* 600c */ void *mSaveBlackFile;
     /* 6010 */ Bg mSaveBlackBg;
-    /* 6038 */ s32 mUnk_6038;
+    /* 6038 */ u32 mUnk_6038;
     /* 603c */ PixelByte *mBeaconDownloadWork;
     /* 6040 */ void *mUnk_6040;
     /* 6044 */ u16 mState;
