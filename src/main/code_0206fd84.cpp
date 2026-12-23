@@ -122,31 +122,31 @@ static u8 data_020e84e4[1] = {0x18};
 static u8 data_020e84e8[1] = {0x12};
 static u8 data_020e84ec[1] = {0x20};
 static u8 data_020e84f0[1] = {0xd};
-static u16 data_020e84f4[1] = {0x10ee};
+static u8 data_020e84f4[2] = {0xee, 0x10};
 static u8 data_020e84f8[2] = {0xd, 6};
 static u8 data_020e84fc[2] = {0x1b, 6};
 static u8 data_020e8500[2] = {0x23, 0x24};
-static u16 data_020e8504[1] = {0x1880};
+static u8 data_020e8504[2] = {0x80, 0x18};
 static u8 data_020e8508[2] = {0x21, 6};
-static u16 data_020e850c[1] = {0xae10};
+static u8 data_020e850c[2] = {0x10, 0xae};
 static u8 data_020e8510[2] = {0x1c, 0x20};
-static u16 data_020e8514[1] = {0xaeee};
+static u8 data_020e8514[2] = {0xee, 0xae};
 static u8 data_020e8518[2] = {0xe, 0xf};
-static u16 data_020e851c[1] = {0x9c80};
+static u8 data_020e851c[2] = {0x80, 0x9c};
 static u8 data_020e8520[2] = {0x1a, 6};
 static u8 data_020e8524[3] = {0x16, 0x13, 0x18};
 static u8 data_020e8528[3] = {0x1c, 0x1d, 0x20};
 static u8 data_020e852c[3] = {0x16, 0x17, 0x18};
 static Unk020ea5ccB data_020e8530[1] = {{0xb0, 0x85}};
-static u16 data_020e8534[2] = {0x5c38, 0x5cc8};
-static u16 data_020e8538[2] = {0x5438, 0x54c8};
+static u8 data_020e8534[4] = {0x38, 0x5c, 0xc8, 0x5c};
+static u8 data_020e8538[4] = {0x38, 0x54, 0xc8, 0x54};
 static u32 data_020e853c[1] = {0xd40030};
 static u8 data_020e8540[4] = {0x1c, 0x1d, 0x1e, 0x20};
-static u16 data_020e8544[2] = {0x1c80, 0x9c80};
+static u8 data_020e8544[4] = {0x80, 0x1c, 0x80, 0x9c};
 static u16 data_020e8548[2] = {0x20, 0};
-static u16 data_020e854c[2] = {0x6e5a, 0x6ea4};
-static u16 data_020e8550[3] = {0x3c38, 0x3cc8, 0x9c80};
-static u16 data_020e8558[3] = {0xae10, 0xaeee, 0x10ee};
+static u8 data_020e854c[4] = {0x5a, 0x6e, 0xa4, 0x6e};
+static u8 data_020e8550[6] = {0x38, 0x3c, 0xc8, 0x3c, 0x80, 0x9c};
+static u8 data_020e8558[6] = {0x10, 0xae, 0xee, 0xae, 0xee, 0x10};
 static u8 data_020e8560[6] = {4, 1, 0x14, 8, 2, 6};
 static u8 data_020e8568[7] = {4, 1, 0x14, 8, 2, 5, 6};
 static u8 data_020e8570[7] = {4, 1, 9, 0x14, 8, 2, 6};
@@ -155,29 +155,31 @@ static u8 data_020e8588[8] = {4, 1, 7, 9, 0x14, 8, 2, 6};
 static u8 data_020e85a0[8] = {4, 1, 7, 0x14, 8, 2, 5, 6};
 static u8 data_020e85a8[8] = {4, 1, 9, 0x14, 8, 2, 5, 6};
 static u8 data_020e85c0[8] = {0x1b, 0x1c, 3, 0x1d, 0x16, 0x1e, 0x10, 0x1f};
-static u16 data_020e85c8[4] = {0x1c80, 0x5c38, 0x5cc8, 0x9c80};
+static u8 data_020e85c8[8] = {0x80, 0x1c, 0x38, 0x5c, 0xc8, 0x5c, 0x80, 0x9c};
 static u8 data_020e85dc[9] = {4, 1, 7, 9, 0x14, 8, 2, 5, 6};
 static u8 data_020e8600[10] = {0, 0, 1, 2, 3, 4, 5, 6, 9, 0x10};
-static u16 data_020e8660[6] = {0x7c42, 0x3c42, 0x1c80, 0x3cbe, 0x7cbe, 0x9c80};
+static u8 data_020e8660[12] = {0x42, 0x7c, 0x42, 0x3c, 0x80, 0x1c, 0xbe, 0x3c, 0xbe, 0x7c, 0x80, 0x9c};
 static Unk020ea5ccB data_020e878c[3] = {{0xb0, 0x85}, {0xb0, 0x19}, {0xb0, 0x34}};
 static Unk020ea5ccB data_020e87bc[3] = {{8, 0x85}, {8, 0x19}, {0x60, 0x19}};
-static u16 data_020e883c[7] = {0x8449, 0x4f3a, 0x235f, 0x23a1, 0x4fc6, 0x84b7, 0x9c80};
-static u16 data_020e88ec[8] = {0x894e, 0x5c38, 0x2f4e, 0x1c80, 0x2fb2, 0x5cc8, 0x89b2, 0x9c80};
+static u8 data_020e883c[14] = {0x49, 0x84, 0x3a, 0x4f, 0x5f, 0x23, 0xa1, 0x23, 0xc6, 0x4f, 0xb7, 0x84, 0x80, 0x9c};
+static u8 data_020e88ec[16] = {0x4e, 0x89, 0x38, 0x5c, 0x4e, 0x2f, 0x80, 0x1c, 0xb2, 0x2f, 0xc8, 0x5c, 0xb2, 0x89, 0x80,
+                               0x9c};
 static u32 data_020e895c[4] = {0xd4002f, 0xd40035, 0xd40042, 0xd40043};
 static u32 data_020e896c[4] = {0xd4002f, 0xd40062, 0xd40063, 0xd40064};
 static u32 data_020e897c[4] = {0xd4002f, 0xd40065, 0xd40066, 0xd40067};
 static u32 data_020e898c[4] = {0xd4002f, 0xd40030, 0xd40033, 0xd40038};
 static Unk020ea5ccB data_020e899c[4] = {{8, 0x85}, {8, 0x19}, {0x60, 0x19}, {0x60, 0x34}};
 static u32 data_020e89ac[4] = {0xd4002f, 0xd4005f, 0xd40060, 0xd40061};
-static u16 data_020e8a50[9] = {0x8d52, 0x673a, 0x3c42, 0x2067, 0x2099, 0x3cbe, 0x67c6, 0x8dae, 0x9c80};
+static u8 data_020e8a50[18] = {0x52, 0x8d, 0x3a, 0x67, 0x42, 0x3c, 0x67, 0x20, 0x99, 0x20, 0xbe, 0x3c, 0xc6, 0x67, 0xae,
+                               0x8d, 0x80, 0x9c};
 static u32 data_020e8bcc[5] = {0xd40068, 0xd40030, 0xd40031, 0xd40036, 0xd40032};
 static u32 data_020e8bf4[5] = {0xd4002f, 0xd40030, 0xd40033, 0xd40035, 0xd40038};
 static Unk020ea5ccB data_020e8c1c[5] = {{0xb0, 0x85}, {0xb0, 0x19}, {0xb0, 0x34}, {0xb0, 0x4f}, {0xb0, 0x6a}};
 static Unk020ea5ccB data_020e8c30[5] = {{8, 0x85}, {8, 0x19}, {0x60, 0x19}, {0x60, 0x34}, {0x60, 0x4f}};
 static u32 data_020e8e30[6] = {0xd4002f, 0xd40031, 0xd4005f, 0xd40037, 0xd40062, 0xd40065};
 static Unk020ea5ccB data_020e8e60[6] = {{8, 0x85}, {8, 0x19}, {0x60, 0x19}, {0x60, 0x34}, {0x60, 0x4f}, {0x60, 0x6a}};
-static u8 data_020e9074[32] = {0,    4,    0xf, 6,    6,   6,    0,   0xd, 0x13, 7,   1, 2, 3, 9, 0xc, 0x12,
-                               0x11, 0x11, 5,   0x10, 0xa, 0x14, 0xb, 0xb, 0xe,  0xd, 8, 0, 0, 0, 0,   0};
+static u8 data_020e9074[29] = {0,    4,    0xf, 6,    6,   6,    0,   0xd, 0x13, 7,   1, 2, 3, 9, 0xc, 0x12,
+                               0x11, 0x11, 5,   0x10, 0xa, 0x14, 0xb, 0xb, 0xe,  0xd, 8, 0, 0};
 static u32 data_020e9338[9] = {0xd40039, 0xd4003a, 0xd4003b, 0xd4003c, 0xd4003d,
                                0xd4003e, 0xd4003f, 0xd40040, 0xd40041};
 static u32 data_020e935c[9] = {0xd4002f, 0xd40043, 0xd40049, 0xd40047, 0xd4004a,
@@ -269,38 +271,38 @@ static Unk020ea6d4 data_020ea6d4[19] = {
 };
 static Unk0208eb20B data_020ea804[33] = {
     {0, 0, 0, 1},
-    {(u8 *) data_020e8660, data_020e8560, 6, 1},
-    {(u8 *) data_020e883c, data_020e8578, 7, 1},
-    {(u8 *) data_020e883c, data_020e8568, 7, 1},
-    {(u8 *) data_020e88ec, data_020e85a0, 8, 1},
-    {(u8 *) data_020e883c, data_020e8570, 7, 1},
-    {(u8 *) data_020e88ec, data_020e8588, 8, 1},
-    {(u8 *) data_020e88ec, data_020e85a8, 8, 1},
-    {(u8 *) data_020e8a50, data_020e85dc, 9, 1},
-    {(u8 *) data_020e851c, data_020e84d8, 1, 1},
-    {(u8 *) data_020e8544, data_020e8508, 2, 1},
+    {data_020e8660, data_020e8560, 6, 1},
+    {data_020e883c, data_020e8578, 7, 1},
+    {data_020e883c, data_020e8568, 7, 1},
+    {data_020e88ec, data_020e85a0, 8, 1},
+    {data_020e883c, data_020e8570, 7, 1},
+    {data_020e88ec, data_020e8588, 8, 1},
+    {data_020e88ec, data_020e85a8, 8, 1},
+    {data_020e8a50, data_020e85dc, 9, 1},
+    {data_020e851c, data_020e84d8, 1, 1},
+    {data_020e8544, data_020e8508, 2, 1},
     {0, 0, 0, 1},
-    {(u8 *) data_020e84f4, data_020e84e4, 1, 1},
-    {(u8 *) data_020e8504, data_020e84f0, 1, 1},
+    {data_020e84f4, data_020e84e4, 1, 1},
+    {data_020e8504, data_020e84f0, 1, 1},
     {0, 0, 0, 1},
-    {(u8 *) data_020e8534, data_020e8518, 2, 1},
-    {(u8 *) data_020e8558, data_020e8524, 3, 2},
-    {(u8 *) data_020e8558, data_020e852c, 3, 2},
-    {(u8 *) data_020e8504, data_020e84dc, 1, 2},
-    {(u8 *) data_020e8514, data_020e84e8, 1, 2},
-    {(u8 *) data_020e850c, data_020e84e0, 1, 2},
-    {(u8 *) data_020e8544, data_020e84f8, 2, 1},
+    {data_020e8534, data_020e8518, 2, 1},
+    {data_020e8558, data_020e8524, 3, 2},
+    {data_020e8558, data_020e852c, 3, 2},
+    {data_020e8504, data_020e84dc, 1, 2},
+    {data_020e8514, data_020e84e8, 1, 2},
+    {data_020e850c, data_020e84e0, 1, 2},
+    {data_020e8544, data_020e84f8, 2, 1},
     {0, 0, 0, 1},
     {0, 0, 0, 1},
-    {(u8 *) data_020e8544, data_020e8520, 2, 1},
-    {(u8 *) data_020e8544, data_020e84fc, 2, 1},
-    {(u8 *) data_020e854c, data_020e8518, 2, 0},
-    {(u8 *) data_020e854c, data_020e8500, 2, 0},
-    {(u8 *) data_020e8538, data_020e8518, 2, 0},
-    {(u8 *) data_020e851c, data_020e84ec, 1, 1},
-    {(u8 *) data_020e8544, data_020e8510, 2, 1},
-    {(u8 *) data_020e8550, data_020e8528, 3, 1},
-    {(u8 *) data_020e85c8, data_020e8540, 4, 1},
+    {data_020e8544, data_020e8520, 2, 1},
+    {data_020e8544, data_020e84fc, 2, 1},
+    {data_020e854c, data_020e8518, 2, 0},
+    {data_020e854c, data_020e8500, 2, 0},
+    {data_020e8538, data_020e8518, 2, 0},
+    {data_020e851c, data_020e84ec, 1, 1},
+    {data_020e8544, data_020e8510, 2, 1},
+    {data_020e8550, data_020e8528, 3, 1},
+    {data_020e85c8, data_020e8540, 4, 1},
 };
 static UnkStruct_020ea990 data_020ea990[37] = {
     {data_020e8d70, 0, 0, 0, 0, 0, 0, 0, 0},
