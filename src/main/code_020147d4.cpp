@@ -1,4 +1,5 @@
 #include "main/code_020147d4.h"
+#include "main/code_0201dba4.h"
 #include "main/code_020184c8.h"
 #include "main/code_0201950c.h"
 #include "main/code_0206fd84.h"
@@ -267,11 +268,11 @@ void func_02015834(Unk02017a30 *a) {
     }
 }
 
-void func_02015830() {}
+void ModeBase::func_v98(Unk02014c24 *b) {}
 
-void Unk02004000::func_02015814(Unk02014c24 *b) {
-    if (mUnk_64 != 0) {
-        mUnk_64->vfunc_98(b);
+void ModeMgr::func_v98(Unk02014c24 *b) {
+    if (mUnk_00064 != 0) {
+        mUnk_00064->func_v98(b);
     }
 }
 

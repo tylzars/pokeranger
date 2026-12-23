@@ -1,4 +1,5 @@
 #include "main/code_0200cc8c.h"
+#include "main/code_0201dba4.h"
 #include "fixed_vector_math_4.h"
 #include "main/code_02003260.h"
 #include "main/code_020346f0.h"
@@ -6,11 +7,11 @@
 
 #pragma thumb off
 
-void func_0200cd78() {}
+void ModeBase::func_v104(u8 a) {}
 
-void Unk02004000::func_0200cd50(s32 b) {
-    if (mUnk_64 != 0) {
-        mUnk_64->vfunc_104(b);
+void ModeMgr::func_v104(u8 a) {
+    if (mUnk_00064 != 0) {
+        mUnk_00064->func_v104(a);
     }
 }
 

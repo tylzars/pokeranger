@@ -10,14 +10,14 @@ gTitlePaletteLoaders kind:data(any) addr:0x020fa7d4 local
 gTitleScreenLoaders kind:data(any) addr:0x020fa7e4 local
 gTitlePlttBankFuncs kind:data(any) addr:0x020fa7f4 local
 OV010_DATA_START kind:data(any) addr:0x020fa820
-@4009 kind:data(any) addr:0x020fa824 local
-@4011 kind:data(any) addr:0x020fa828 local
-@4015 kind:data(any) addr:0x020fa82c local
-@4013 kind:data(any) addr:0x020fa834 local
-@4014 kind:data(any) addr:0x020fa840 local
-@4012 kind:data(any) addr:0x020fa84c local
+@3986 kind:data(any) addr:0x020fa824 local
+@3988 kind:data(any) addr:0x020fa828 local
+@3992 kind:data(any) addr:0x020fa82c local
+@3990 kind:data(any) addr:0x020fa834 local
+@3991 kind:data(any) addr:0x020fa840 local
+@3989 kind:data(any) addr:0x020fa84c local
 _ZTI13ModeCopyright kind:data(any) addr:0x020fa858 weak
 _ZTS13ModeCopyright kind:data(any) addr:0x020fa864 weak
 _ZTV13ModeCopyright kind:data(any) addr:0x020fa874
 data_ov010_020fa87c kind:data(any) addr:0x020fa87c
-@4195 kind:data(any) addr:0x020faa5c local
+@4172 kind:data(any) addr:0x020faa5c local

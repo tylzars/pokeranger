@@ -36,15 +36,15 @@ void func_020a77a8(UnkStruct_020a7828 *trial) {
         command++;
     }
     if (command->mUnk_02 == 1) {
-        if (func_0201e7cc(&data_020f18c8->mUnk_08, 6) == 0) {
-            func_0201e6f0(&data_020f18c8->mUnk_08);
-            func_0201e584(&data_020f18c8->mUnk_08, 6);
+        if (data_020f18c8->mUnk_08.func_0201e7cc(6) == 0) {
+            data_020f18c8->mUnk_08.func_0201e6f0();
+            data_020f18c8->mUnk_08.func_0201e584(6);
         }
         SkipTrialMapSetup(trial);
     } else if (command->mUnk_02 == 2) {
-        if (func_0201e7cc(&data_020f18c8->mUnk_08, 10) == 0) {
-            func_0201e6f0(&data_020f18c8->mUnk_08);
-            func_0201e584(&data_020f18c8->mUnk_08, 10);
+        if (data_020f18c8->mUnk_08.func_0201e7cc(10) == 0) {
+            data_020f18c8->mUnk_08.func_0201e6f0();
+            data_020f18c8->mUnk_08.func_0201e584(10);
         }
         func_020a7828(trial);
     }

@@ -541,7 +541,7 @@ void UnkStruct_020346f0::UpdateFollowerTargetState(Vec3 *step) {
                 mTargetZ = z + 0x1000;
                 if (AdvanceMove(step, GetRunSpeed())) {
                     UnkStruct_020346f0 *q = func_02007818(&mUnk_608) ? mUnk_608 : NULL;
-                    UnkStruct_0203041cE *o = (UnkStruct_0203041cE *) data_020f18c8;
+                    UnkStruct_020f18c8 *o = data_020f18c8;
                     o->vfunc_31(vfunc_13(), this, q);
                     func_020a5d28(data_020f4fb8, 0x2056);
                     (func_02007818(&mUnk_608) ? mUnk_608 : NULL)->func_02043bcc(0);

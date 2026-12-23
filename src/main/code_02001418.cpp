@@ -1,4 +1,5 @@
 #include "main/code_02001418.h"
+#include "main/code_0201dba4.h"
 #include "main/code_02000f90.h"
 #include "main/hsn.h"
 #include "main/code_02001650.h"
@@ -53,11 +54,11 @@ s32 func_020014c0(Unk020011fc *c) {
     return 0;
 }
 
-void func_020014bc() {}
+void Mode::func_v119() {}
 
 void func_02001494(Unk020011fc *a) {
     if (a->mUnk_cc.mUnk_00064 != 0) {
-        ((UnkStruct_020011fcB *) a->mUnk_cc.mUnk_00064)->vfunc_119();
+        a->mUnk_cc.mUnk_00064->func_v119();
     }
     func_0201f8d4(&a->mUnk_cc);
 }

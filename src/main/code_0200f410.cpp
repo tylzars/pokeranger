@@ -1,4 +1,5 @@
 #include "main/code_0200f410.h"
+#include "main/code_0201dba4.h"
 #include "main/code_02016f20.h"
 #include "main/code_020585a8.h"
 #include "main/code_02040018.h"
@@ -1453,23 +1454,23 @@ s32 func_02010fdc(s32 a) {
     return 0;
 }
 
-void func_02010fd8() {}
+void ModeBase::func_v115(s32 b) {}
 
-void func_02010fb0(Unk02003260A *a, s32 b) {
-    if (a->mUnk_64 != 0) {
-        a->mUnk_64->vfunc_115(b);
+void ModeMgr::func_v115(s32 b) {
+    if (mUnk_00064 != 0) {
+        mUnk_00064->func_v115(b);
     }
 }
 
-s32 func_02010fa8() {
+s32 ModeBase::func_v66() {
     return 0;
 }
 
-s32 func_02010f7c(Unk02003260A *a) {
-    if (a->mUnk_64 == 0) {
+s32 ModeMgr::func_v66() {
+    if (mUnk_00064 == 0) {
         return 0;
     }
-    return a->mUnk_64->vfunc_66();
+    return mUnk_00064->func_v66();
 }
 
 s32 UnkStruct_02007bc4::func_02010d84() {

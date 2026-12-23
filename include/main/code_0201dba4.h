@@ -17,6 +17,7 @@
 #include "main/code_02016f20.h"
 #include "main/code_02019288.h"
 #include "main/code_020147d4.h"
+#include "main/code_0201e754.h"
 #include "main/code_0201b174.h"
 #include "code_020c22f0.h"
 #include "registers.h"
@@ -47,7 +48,6 @@ extern "C" char SDK_OVERLAY_OV002_ID[];
 
 extern "C" char SDK_OVERLAY_OV000_ID[];
 
-struct Unk0201e754;
 struct Unk02003260A;
 struct Unk02014c24;
 struct Unk02092d04E;
@@ -63,21 +63,7 @@ class UnkStruct_0201f3d0;
 
 void func_0201ef40(ModeBank *a);
 
-struct Unk0201e8d0C {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-};
-
-void func_0201eec4(Unk0201e8d0C *a);
+void func_0201eec4(ModeBank *a);
 
 struct Unk0201e330 {
     /* 00 */ u8 pad_00[0x8];
@@ -88,23 +74,6 @@ struct Unk0201e330 {
 };
 
 void func_0201e320(void *a, s32 b);
-s32 func_0201e4b4(Unk0201e754 *a);
-s32 func_0201e4c4(Unk0201e754 *a, s32 b);
-void func_0201e4d4(Unk0201e754 *a, s32 b, s32 c, s32 d);
-void func_0201e54c(Unk0201e754 *a, s32 b);
-void func_0201e578(Unk0201e754 *a, s32 b);
-void func_0201e584(Unk0201e754 *a, s32 b);
-void func_0201e590(Unk0201e754 *a, s32 b);
-s32 func_0201e59c(Unk0201e754 *a, s32 b, s32 c);
-s32 func_0201e5d0(Unk0201e754 *a, s32 b, s32 c);
-void func_0201e65c(Unk0201e754 *a, s32 b);
-void func_0201e6e4(Unk0201e754 *a);
-void func_0201e6f0(Unk0201e754 *a);
-void func_0201e6fc(Unk0201e754 *a, s32 b);
-void func_0201e754(Unk0201e754 *a);
-s32 func_0201e784(Unk0201e754 *a, s32 b);
-s32 func_0201e7a4(Unk0201e754 *a, s32 b, s32 c);
-s32 func_0201e7cc(Unk0201e754 *a, s32 b);
 
 typedef struct Unk020f4fb0 {
     /* 00 */ u8 mUnk_00[0x1e];
@@ -151,7 +120,7 @@ public:
     virtual s32 func_v19(s32 a, s32 b);
     virtual s32 func_v20(s32 a);
     virtual s32 func_v21(s32 a);
-    virtual s32 func_v22(s32 a, s32 b);
+    virtual s32 func_v22(s32 a);
     virtual s32 func_v23(s32 a);
     virtual s32 func_v24(s32 a);
     virtual s32 func_v25(s32 a);
@@ -195,7 +164,7 @@ public:
     virtual s32 func_v63(s32 a);
     virtual u8 func_v64(s32 a);
     virtual u8 func_v65(s32 a);
-    virtual s32 func_v66(s32 a, s32 b);
+    virtual s32 func_v66();
     virtual void func_v67(s32 a);
     virtual void func_v68(s32 a, s32 b, u8 c);
     virtual s32 func_v69(s32 a);
@@ -240,7 +209,7 @@ public:
     virtual void func_v108(s32 a, s32 b, u8 c);
     virtual BOOL func_v109(s32 a);
     virtual void func_v110(s32 a);
-    virtual s32 func_v111(s32 b, s32 c, Unk02003260A *d);
+    virtual void func_v111(s32 b, s32 c, Unk02003260A *d);
     virtual void func_v112(s32 b, s32 c, Unk02003260A *d, u8 e);
     virtual s32 func_v113(s32 b, s32 c, s32 d, s32 e);
     virtual s32 func_v114(s32 b);
@@ -353,11 +322,6 @@ public:
     }
 
     /* 3c3c */ ObjPlttVramSubMgr mUnk_3c3c;
-};
-
-class ModeSoundLoad {
-public:
-    virtual ~ModeSoundLoad();
 };
 
 class FactoryBase {
@@ -539,7 +503,7 @@ public:
     virtual s32 func_v19(s32 a, s32 b);
     virtual s32 func_v20(s32 a);
     virtual s32 func_v21(s32 a);
-    virtual s32 func_v22(s32 a, s32 b);
+    virtual s32 func_v22(s32 a);
     virtual s32 func_v23(s32 a);
     virtual s32 func_v24(s32 a);
     virtual s32 func_v25(s32 a);
@@ -583,7 +547,7 @@ public:
     virtual s32 func_v63(s32 a);
     virtual u8 func_v64(s32 a);
     virtual u8 func_v65(s32 a);
-    virtual s32 func_v66(s32 a, s32 b);
+    virtual s32 func_v66();
     virtual void func_v67(s32 a);
     virtual void func_v68(s32 a, s32 b, u8 c);
     virtual s32 func_v69(s32 a);
@@ -628,7 +592,7 @@ public:
     virtual void func_v108(s32 a, s32 b, u8 c);
     virtual BOOL func_v109(s32 a);
     virtual void func_v110(s32 a);
-    virtual s32 func_v111(s32 b, s32 c, Unk02003260A *d);
+    virtual void func_v111(s32 b, s32 c, Unk02003260A *d);
     virtual void func_v112(s32 b, s32 c, Unk02003260A *d, u8 e);
     virtual s32 func_v113(s32 b, s32 c, s32 d, s32 e);
     virtual s32 func_v114(s32 b);
@@ -639,7 +603,6 @@ public:
     s32 func_0201e834(s32 a);
     s32 func_0201e868(s32 a, s32 b);
 
-    /* 0000c */ u8 pad_0000c[0x58];
     /* 00064 */ Mode *mUnk_00064;
     /* 00068 */ FactoryBase *mUnk_00068;
     /* 0006c */ FactoryBase *mUnk_0006c;

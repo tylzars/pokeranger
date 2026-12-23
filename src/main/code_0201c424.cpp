@@ -1,4 +1,5 @@
 #include "main/code_0201c424.h"
+#include "main/code_0201dba4.h"
 #include "main/code_0201c21c.h"
 #include "main/code_0201b854.h"
 #include "main/code_020b20e8.h"
@@ -167,11 +168,11 @@ s32 func_0201c66c(s32 a) {
     return a;
 }
 
-void func_0201c668() {}
+void ModeBase::func_v111(s32 b, s32 c, Unk02003260A *d) {}
 
-void Unk02004000::func_0201c64c(s32 b, s32 c, s32 d) {
-    if (mUnk_64 != 0) {
-        mUnk_64->vfunc_111(b, c, d);
+void ModeMgr::func_v111(s32 b, s32 c, Unk02003260A *d) {
+    if (mUnk_00064 != 0) {
+        mUnk_00064->func_v111(b, c, d);
     }
 }
 

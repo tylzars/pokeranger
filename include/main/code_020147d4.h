@@ -4,7 +4,6 @@
 #include "main/code_02017a30.h"
 #include "main/code_020194b0.h"
 
-struct Unk02004000;
 struct Unk020f18ac;
 struct MenuMgr;
 class UnkStruct_02097f74;
@@ -365,7 +364,6 @@ s32 func_020155c8(Unk020f18ac *a, Unk020155c8 *b);
 void func_02015730(Unk020f18ac *a, Unk020f18ac *b);
 void func_0201579c(Unk020f18ac *a, Unk020f18ac *b);
 void func_020157b4(Unk020f18ac *a, Unk02014c24 *b);
-void func_02015830();
 void func_02015834(Unk02017a30 *a);
 void func_0201592c(Unk02017a30 *a);
 void func_02015a0c(Unk02017a30 *a);

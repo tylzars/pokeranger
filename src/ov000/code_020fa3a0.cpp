@@ -176,11 +176,11 @@ inline HSN::ObjLinkM<HSN::HeapBase>::Mgr::~Mgr() {}
 
 ModeTitle::ModeTitle() : mUnk_15c(0x20000), mUnk_194(0), mUnk_198(-1), mUnk_19c(0) {
     func_ov000_020fc298(30, 1);
-    func_0201e754(&data_020f18c8->mUnk_08);
-    func_0201e590(&data_020f18c8->mUnk_08, 3);
-    func_0201e590(&data_020f18c8->mUnk_08, 2);
-    func_0201e584(&data_020f18c8->mUnk_08, 6);
-    func_0201e54c(&data_020f18c8->mUnk_08, 4);
+    data_020f18c8->mUnk_08.func_0201e754();
+    data_020f18c8->mUnk_08.func_0201e590(3);
+    data_020f18c8->mUnk_08.func_0201e590(2);
+    data_020f18c8->mUnk_08.func_0201e584(6);
+    data_020f18c8->mUnk_08.func_0201e54c(4);
     func_020202dc(this, 60);
     data_ov000_02101ec0 = this;
 }
@@ -189,10 +189,10 @@ ModeTitle::~ModeTitle() {
     func_020b1074(1, 0);
     reg_GX_POWCNT = reg_GX_POWCNT & 0xffff7fff;
     reg_G2S_DB_BLDCNT = 0;
-    func_0201e754(&data_020f18c8->mUnk_08);
-    func_0201e590(&data_020f18c8->mUnk_08, 3);
-    func_0201e590(&data_020f18c8->mUnk_08, 2);
-    func_0201e584(&data_020f18c8->mUnk_08, 6);
+    data_020f18c8->mUnk_08.func_0201e754();
+    data_020f18c8->mUnk_08.func_0201e590(3);
+    data_020f18c8->mUnk_08.func_0201e590(2);
+    data_020f18c8->mUnk_08.func_0201e584(6);
     if (mUnk_194 != 0) {
         delete mUnk_194;
         mUnk_194 = 0;

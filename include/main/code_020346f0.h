@@ -225,7 +225,7 @@ public:
     virtual s32 vfunc_28(s32 a);
     virtual void vfunc_29(s32 a, s32 b);
     virtual s32 vfunc_30(s32 a, s32 b, void *c);
-    virtual s32 vfunc_31(s32 a, s32 b, s32 c);
+    virtual s32 vfunc_31(s32 a, UnkStruct_020346f0 *b, UnkStruct_020346f0 *c);
     virtual s32 vfunc_32(s32 a, s32 b, void *c, void *d, void *e);
     virtual s32 vfunc_33(s32 a, s32 b);
     virtual s32 vfunc_34(s32 a, s32 b);
@@ -311,7 +311,7 @@ public:
     virtual s32 vfunc_114(s32 a);
     virtual void vfunc_115(s32 a);
     /* 04 */ u8 pad_04[0x4];
-    /* 08 */ Unk0201e754 mUnk_08;
+    /* 08 */ ModeSoundLoad mUnk_08;
     /* 64 */ u8 pad_64[0x8];
     /* 6c */ class FactoryBase *mUnk_6c;
     /* 70 */ u8 pad_70[0x14594];

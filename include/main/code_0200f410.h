@@ -193,10 +193,6 @@ void func_02010534(Unk02003260I *a);
 #include "main/code_0206549c.h"
 
 s32 func_02010c5c(UnkStruct_02007bc4 *a, Vec3 *b, Vec3 *c);
-s32 func_02010f7c(Unk02003260A *a);
-s32 func_02010fa8();
-void func_02010fb0(Unk02003260A *a, s32 b);
-void func_02010fd8();
 s32 func_02010fdc(s32 a);
 s32 func_02011004(Unk02003260A *a);
 

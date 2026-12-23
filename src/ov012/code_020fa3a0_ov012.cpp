@@ -117,9 +117,9 @@ ModeCheckSystem::ModeCheckSystem() : mMessageWindow(0), mSaveBlackFile(0), mSave
     LoadSaveBlackBg();
     mUnk_603c = (void *) new Unk02097e70[func_ov015_02108424()];
     mUnk_6040 = func_020b20e8(0xf000);
-    func_0201e754(&data_020f18c8->mUnk_08);
-    func_0201e584(&data_020f18c8->mUnk_08, 3);
-    func_0201e584(&data_020f18c8->mUnk_08, 2);
+    data_020f18c8->mUnk_08.func_0201e754();
+    data_020f18c8->mUnk_08.func_0201e584(3);
+    data_020f18c8->mUnk_08.func_0201e584(2);
     gModeCheckSystem = this;
 }
 

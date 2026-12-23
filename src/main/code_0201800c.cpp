@@ -101,11 +101,11 @@ void func_02018188(Unk020f18ac *a) {
     func_02018830(&a->mUnk_60dc[0], 0);
     func_020186dc(&a->mUnk_60dc[a->mUnk_56e4], 0);
     data_020f18b4->mUnk_002 = 0x1010;
-    func_0201e754(&data_020f18c8->mUnk_08);
-    func_0201e590(&data_020f18c8->mUnk_08, 3);
-    func_0201e590(&data_020f18c8->mUnk_08, 2);
-    func_0201e584(&data_020f18c8->mUnk_08, 6);
-    func_0201e578(&data_020f18c8->mUnk_08, 32);
+    data_020f18c8->mUnk_08.func_0201e754();
+    data_020f18c8->mUnk_08.func_0201e590(3);
+    data_020f18c8->mUnk_08.func_0201e590(2);
+    data_020f18c8->mUnk_08.func_0201e584(6);
+    data_020f18c8->mUnk_08.func_0201e578(32);
     v.mUnk_08 = 0;
     v.mUnk_0d = 0;
     v.mUnk_0c = 0;

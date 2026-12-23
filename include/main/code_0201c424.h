@@ -2,7 +2,6 @@
 
 #include "types.h"
 
-struct Unk02004000;
 struct Unk02014c24;
 struct Unk0209b1a4;
 
@@ -49,7 +48,6 @@ Unk0201c78c *func_0201c78c(Unk0201c78c *a, Unk0201c78c *b, Unk02014c24 *c);
 Unk0201c78c *func_0201c760(Unk0201c78c *a);
 void func_0201c69c(Unk0201c78c *a, Unk02014c24 *b);
 s32 func_0201c66c(s32 a);
-void func_0201c668();
 Unk02040018E *func_0201c46c(Unk0201c46c *a);
 s32 func_0201c43c(Unk0201c46c *a);
 void func_0201c424(Unk0201c78c *a);

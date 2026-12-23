@@ -852,12 +852,7 @@ src/main/code_0201d69c.cpp:
 
 // provisional: file name and boundaries
 src/main/code_0201d6c8.cpp:
-    complete
-    .text       start:0x0201d6c8 end:0x0201dba4
-
-// provisional: file name and boundaries
-src/main/code_0201dba4.cpp:
-    .text       start:0x0201dba4 end:0x0201f8d4
+    .text       start:0x0201d6c8 end:0x0201f8d4
 
 // provisional: file name and boundaries
 src/main/code_0201f8d4.cpp:

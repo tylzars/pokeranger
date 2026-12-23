@@ -24,11 +24,9 @@ struct Unk02009520 {
 };
 
 s32 func_02008c90(UnkStruct_02007bc4 *a, Vec3 *b, Vec3 *c);
-s32 func_020090d0();
 s32 func_020094ec(UnkStruct_02007bc4 *a, Vec3 *b, Vec3 *c);
 s32 func_02009520(UnkStruct_02007bc4 *a, Vec3 *b);
 void func_02009568(UnkStruct_02007bc4 *a, Vec3 *b);
 s32 func_02009620(UnkStruct_02007bc4 *a, Vec3 b, Vec3 c, Vec3 *d);
-s32 func_02009ad0();
 s32 func_02009ad8(Unk02003260A *a);
 void func_02009b68(Unk02003260A *a);

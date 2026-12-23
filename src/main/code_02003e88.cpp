@@ -1,5 +1,6 @@
 #include "main/code_02058918.h"
 #include "main/code_02003e88.h"
+#include "main/code_0201dba4.h"
 #include "main/code_0201a654.h"
 #include "main/code_02003260.h"
 #include "main/code_020147d4.h"
@@ -20,21 +21,21 @@ s32 Pokemon::func_02002408() {
     return 0;
 }
 
-void func_02004038() {}
+void ModeBase::func_v112(s32 b, s32 c, Unk02003260A *d, u8 e) {}
 
-void Unk02004000::func_02004018(s32 b, s32 c, void *d, u8 e) {
-    if (mUnk_64 != 0) {
-        mUnk_64->vfunc_112(b, c, d, e);
+void ModeMgr::func_v112(s32 b, s32 c, Unk02003260A *d, u8 e) {
+    if (mUnk_00064 != 0) {
+        mUnk_00064->func_v112(b, c, d, e);
     }
 }
 
-s32 func_02004014() {
+s32 ModeBase::func_v30(s32 a, s32 b, Unk02003260A *c) {
     return 0;
 }
 
-s32 Unk02004000::func_02004000(s32 b, s32 c, void *d) {
-    if (mUnk_64 != 0) {
-        return mUnk_64->vfunc_30(b, c, d);
+s32 ModeMgr::func_v30(s32 a, s32 b, Unk02003260A *c) {
+    if (mUnk_00064 != 0) {
+        return mUnk_00064->func_v30(a, b, c);
     }
     return 0;
 }

@@ -1,4 +1,5 @@
 #include "main/code_02008c90.h"
+#include "main/code_0201dba4.h"
 #include "itcm/code_01ff8a34.h"
 #include "main/code_0201a104.h"
 #include "main/code_0201b854.h"
@@ -291,15 +292,15 @@ s32 func_02009ad8(Unk02003260A *a) {
     return b;
 }
 
-s32 func_02009ad0() {
+s32 ModeBase::func_v94(s32 a) {
     return 0;
 }
 
-UnkStruct_02053f40 *Unk02004000::func_02009aa4(s32 b) {
-    if (mUnk_64 == 0) {
+s32 ModeMgr::func_v94(s32 a) {
+    if (mUnk_00064 == 0) {
         return 0;
     }
-    return mUnk_64->vfunc_94(b);
+    return mUnk_00064->func_v94(a);
 }
 
 s32 func_02009620(UnkStruct_02007bc4 *a, Vec3 b, Vec3 c, Vec3 *d) {
@@ -573,15 +574,15 @@ void UnkStruct_02007bc4::func_020090d8() {
     mUnk_38c = e.z;
 }
 
-s32 func_020090d0() {
+s32 ModeBase::func_v13(s32 a, s32 b, s32 c) {
     return 0;
 }
 
-s32 Unk02004000::func_020090a4(s32 b, s32 c, s32 d) {
-    if (mUnk_64 == 0) {
+s32 ModeMgr::func_v13(s32 a, s32 b, s32 c) {
+    if (mUnk_00064 == 0) {
         return 0;
     }
-    return mUnk_64->vfunc_13(b, c, d);
+    return mUnk_00064->func_v13(a, b, c);
 }
 
 s32 func_02008c90(UnkStruct_02007bc4 *a, Vec3 *b, Vec3 *c) {

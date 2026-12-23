@@ -20,10 +20,10 @@
 #pragma thumb on
 
 void func_0209cf58(s32 a, s32 b, s32 c) {
-    func_0201e754(&data_020f18c8->mUnk_08);
-    func_0201e590(&data_020f18c8->mUnk_08, 3);
-    func_0201e590(&data_020f18c8->mUnk_08, 2);
-    func_0201e584(&data_020f18c8->mUnk_08, 6);
+    data_020f18c8->mUnk_08.func_0201e754();
+    data_020f18c8->mUnk_08.func_0201e590(3);
+    data_020f18c8->mUnk_08.func_0201e590(2);
+    data_020f18c8->mUnk_08.func_0201e584(6);
     func_0204f5b4((Map *) func_02017b74(&data_020f18ac->mUnk_60dc[a], 0)->mUnk_2f8);
     data_020f18c8->vfunc_83(b, c);
 }
@@ -125,7 +125,7 @@ s32 UnkStruct_020a2fb4::func_0209cb24(s32) {
             break;
         }
         case 11:
-            func_0201e6e4(&data_020f18c8->mUnk_08);
+            data_020f18c8->mUnk_08.func_0201e6e4();
             mUnk_34[++mUnk_28] = 0;
             break;
         case 12: {

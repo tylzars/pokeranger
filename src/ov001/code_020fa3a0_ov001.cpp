@@ -151,11 +151,11 @@ ModeWarning::ModeWarning() {
     if ((f3.mStat & 0x10) != 0 ? 1 : 0) {
         FS_CloseFile(&f3);
     }
-    func_0201e754(&data_020f18c8->mUnk_08);
-    func_0201e590(&data_020f18c8->mUnk_08, 3);
-    func_0201e590(&data_020f18c8->mUnk_08, 2);
-    func_0201e584(&data_020f18c8->mUnk_08, 6);
-    func_0201e54c(&data_020f18c8->mUnk_08, 4);
+    data_020f18c8->mUnk_08.func_0201e754();
+    data_020f18c8->mUnk_08.func_0201e590(3);
+    data_020f18c8->mUnk_08.func_0201e590(2);
+    data_020f18c8->mUnk_08.func_0201e584(6);
+    data_020f18c8->mUnk_08.func_0201e54c(4);
     {
         Unk020fa684A m(new UnkStruct_020fb6cc);
         func_ov001_020fa684_inline2(this, m.func_ov001_020fa684_inline3());

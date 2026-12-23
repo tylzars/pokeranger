@@ -14,7 +14,6 @@ void func_0201e8d0(UnkStruct_020f18c8 *a);
 s32 func_02001434(Unk020011fc *a);
 s32 func_02001464(Unk020011fc *a);
 void func_02001494(Unk020011fc *a);
-void func_020014bc();
 s32 func_020014c0(Unk020011fc *a);
 
 extern HSN::ControllerStd *data_020f1874;

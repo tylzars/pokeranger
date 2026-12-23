@@ -961,7 +961,7 @@ public:
     virtual s32 func_v19(s32 a, s32 b);
     virtual s32 func_v20(s32 a);
     virtual s32 func_v21(s32 a);
-    virtual s32 func_v22(s32 a, s32 b);
+    virtual s32 func_v22(s32 a);
     virtual s32 func_v23(s32 a);
     virtual s32 func_v24(s32 a);
     virtual s32 func_v25(s32 a);
@@ -1005,7 +1005,7 @@ public:
     virtual s32 func_v63(s32 a);
     virtual u8 func_v64(s32 a);
     virtual u8 func_v65(s32 a);
-    virtual s32 func_v66(s32 a, s32 b);
+    virtual s32 func_v66();
     virtual void func_v67(s32 a);
     virtual void func_v68(s32 a, s32 b, u8 c);
     virtual s32 func_v69(s32 a);
@@ -1050,7 +1050,7 @@ public:
     virtual void func_v108(s32 a, s32 b, u8 c);
     virtual BOOL func_v109(s32 a);
     virtual void func_v110(s32 a);
-    virtual s32 func_v111(s32 b, s32 c, Unk02003260A *d);
+    virtual void func_v111(s32 b, s32 c, Unk02003260A *d);
     virtual void func_v112(s32 b, s32 c, Unk02003260A *d, u8 e);
     virtual s32 func_v113(s32 b, s32 c, s32 d, s32 e);
     virtual s32 func_v114(s32 b);

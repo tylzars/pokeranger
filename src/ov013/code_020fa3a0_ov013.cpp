@@ -1764,10 +1764,10 @@ ModeCommuInit::ModeCommuInit() {
     func_0201ca90(data_020f18bc, 0x4000, 0x8000, 0x8000, 0x10000, 0x10000, 0x18000, 0x18000, 0x20000, 0x4000, 0x8000,
                   0x8000, 0xc000, 0xc000, 0x10000, 0x10000, 0x18000);
     func_0201cff4(data_020f18c0);
-    func_0201e754(&data_020f18c8->mUnk_08);
-    func_0201e584(&data_020f18c8->mUnk_08, 3);
-    func_0201e584(&data_020f18c8->mUnk_08, 2);
-    func_0201e584(&data_020f18c8->mUnk_08, 0x46);
+    data_020f18c8->mUnk_08.func_0201e754();
+    data_020f18c8->mUnk_08.func_0201e584(3);
+    data_020f18c8->mUnk_08.func_0201e584(2);
+    data_020f18c8->mUnk_08.func_0201e584(0x46);
     func_020b1074(1, func_ov013_02104878);
     p = func_ov013_02104588_inline(::operator new(0x2c));
     data_ov013_021083e4 = p;
@@ -2128,7 +2128,7 @@ FactoryBase *ModeCommu::func_v118() {
         if (mUnk_bd84 != 0xffff0000) {
             func_v85(mUnk_bd8c);
             mUnk_bd84 = 0xffff0000;
-        } else if (func_0201e4b4(&data_020f18c8->mUnk_08) == 0) {
+        } else if (data_020f18c8->mUnk_08.func_0201e4b4() == 0) {
             func_v84(mUnk_bd88, 0);
             mUnk_bd84 = mUnk_bd88;
             mUnk_bd88 = 0xffff0000;

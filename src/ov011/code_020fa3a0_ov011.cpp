@@ -176,10 +176,10 @@ ModeTravelInit::ModeTravelInit() {
     func_0201f0f4(&(ModeBank &) *this, 0x60);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | 0x10;
     func_020b1074(1, func_ov011_020fabc4);
-    func_0201e754(&data_020f18c8->mUnk_08);
-    func_0201e590(&data_020f18c8->mUnk_08, 3);
-    func_0201e590(&data_020f18c8->mUnk_08, 2);
-    func_0201e584(&data_020f18c8->mUnk_08, 6);
+    data_020f18c8->mUnk_08.func_0201e754();
+    data_020f18c8->mUnk_08.func_0201e590(3);
+    data_020f18c8->mUnk_08.func_0201e590(2);
+    data_020f18c8->mUnk_08.func_0201e584(6);
 }
 
 void func_ov011_020fabc4() {
@@ -226,7 +226,7 @@ FactoryBase *ModeTravel::func_v118() {
         func_020201cc(this, 60);
     }
     if (mUnk_15c == 150) {
-        func_0201e54c(&data_020f18c8->mUnk_08, 41);
+        data_020f18c8->mUnk_08.func_0201e54c(41);
         mUnk_160.func_v2(108);
     }
     if (mUnk_15c > 0x3a2 && mUnk_15c < 0x492) {
