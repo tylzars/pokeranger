@@ -17,10 +17,10 @@ void func_02004388(Character *a) {
     }
 }
 
-void Character::vfunc_0c() {
+void Character::Draw() {
     u16 h;
     Vec3 *p;
-    DrawBillboard(&(Billboard &) *this);
+    Billboard::Draw();
     if ((mUnk_418 & 0x3e0) != 0) {
         s32 r = func_0200446c(this);
         if (r != 0) {
@@ -33,25 +33,25 @@ void Character::vfunc_0c() {
             mUnk_408 = data_020f1884->mUnk_2c;
             w.x = w.x + mUnk_408;
             SetBillboardPosition(&(Billboard &) *this, &w);
-            DrawBillboard(&(Billboard &) *this);
+            Billboard::Draw();
             w.x = v.x;
             w.y = v.y;
             w.z = v.z;
             w.y = w.y + mUnk_408;
             SetBillboardPosition(&(Billboard &) *this, &w);
-            DrawBillboard(&(Billboard &) *this);
+            Billboard::Draw();
             w.x = v.x;
             w.y = v.y;
             w.z = v.z;
             w.x = w.x - mUnk_408;
             SetBillboardPosition(&(Billboard &) *this, &w);
-            DrawBillboard(&(Billboard &) *this);
+            Billboard::Draw();
             w.x = v.x;
             w.y = v.y;
             w.z = v.z;
             w.y = w.y - mUnk_408;
             SetBillboardPosition(&(Billboard &) *this, &w);
-            DrawBillboard(&(Billboard &) *this);
+            Billboard::Draw();
             SetBillboardColor(&(Billboard &) *this, h);
             mUnk_48 = 0;
             SetBillboardPosition(&(Billboard &) *this, &v);

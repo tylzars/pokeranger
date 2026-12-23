@@ -148,7 +148,7 @@ void func_ov005_020fd468(NameselectPlayer *a) {
     reg_G3_DIF_AMB = 0x7fffffff;
     reg_G3_SPE_EMI = 0x7fff;
     reg_G3_POLYGON_ATTR = 0x151e00c0;
-    a->vfunc_0c();
+    a->Draw();
 }
 
 NameselectPlayerS::NameselectPlayerS(u8 a) : mUnk_2b0(0), mUnk_2b4(0), mUnk_2c8(a), mUnk_2cc(0), mUnk_2cd(0) {
@@ -206,7 +206,7 @@ void func_ov005_020fd148(NameselectPlayerS *a) {
     reg_G3_DIF_AMB = 0x7fffffff;
     reg_G3_SPE_EMI = 0x7fff;
     reg_G3_POLYGON_ATTR = 0x151e00c0;
-    a->vfunc_0c();
+    a->Draw();
     if (a->mUnk_2b4 != 0) {
         func_ov005_020fd03c(a->mUnk_2b4);
     }
@@ -235,7 +235,7 @@ void func_ov005_020fd03c(NameselectPlayerS::SubEffect *a) {
     reg_G3_SPE_EMI = 0x7fff;
     reg_G3_POLYGON_ATTR = 0x151e00c0;
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 8;
-    a->vfunc_0c();
+    a->Draw();
 }
 
 NameselectSetString::NameselectSetString(s32 a) {

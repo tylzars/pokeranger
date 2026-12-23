@@ -1282,7 +1282,7 @@ alias func_0200405c _Z13func_0200405cP9Character 0
 alias func_0200411c _Z13func_0200411cP9Characteri 0
 alias func_02004150 _Z13func_02004150P9Characteri 0
 alias func_02004238 _Z13func_02004238P9Character 0
-alias func_0200426c _ZN9Character8vfunc_0cEv 0
+alias func_0200426c _ZN9Character4DrawEv 0
 alias func_02004388 _Z13func_02004388P9Character 0
 alias func_020043f4 _ZN9Character13func_020043f4EP4Vec3i 0
 alias func_0200446c _Z13func_0200446cP9Character 0
@@ -1419,12 +1419,12 @@ alias func_02006984 _ZN11ControlTurn7func_v2EP12Unk02003260A 0
 alias func_02006c08 _Z13func_02006c08P9Character 0
 alias func_02006d54 _ZN9BillboardD0Ev 0
 alias func_02006d90 _ZN9Billboard8vfunc_08Ev 0
-alias _ZN9Billboard8vfunc_0cEv DrawBillboard 0
+alias DrawBillboard _ZN9Billboard4DrawEv 0
 alias func_02006d94 _ZN9BillboardD1Ev 0
 alias CreateBillboard _Z15CreateBillboardP13BillboardPoolP12Unk02007048B 0
 alias GetBillboardColor _Z17GetBillboardColorP9Billboard 0
 alias UpdateBillboardPalette _Z22UpdateBillboardPaletteP9Billboard 0
-alias func_020071b0 _ZN5ZSort8vfunc_0cEv 0
+alias func_020071b0 _ZN5ZSort4DrawEv 0
 alias WritePolygonAttr _Z16WritePolygonAttrP11PolygonAttrS0_j 0
 alias func_020074fc _ZN5ZSortD0Ev 0
 alias func_0200751c _ZN5ZSortD1Ev 0
@@ -3670,7 +3670,7 @@ alias AddAndFindYakumonoReaction _Z26AddAndFindYakumonoReactionP8Yakumonoii 0
 alias func_020921a4 _ZN8Yakumono13func_02002324Eiji 0
 alias FindYakumonoEntryById _Z21FindYakumonoEntryByIdP8Yakumonoi 0
 alias DrawYakumonoShadow _Z18DrawYakumonoShadowP8Yakumono 0
-alias func_020923f0 _ZN8Yakumono8vfunc_0cEv 0
+alias func_020923f0 _ZN8Yakumono4DrawEv 0
 alias DrawBillboardOutline _Z20DrawBillboardOutlineP9Billboardii 0
 alias _Z13func_020732d8Pv _Z13func_020732d8P14MenuDictionary 0
 alias _Z13func_020732fcPv _Z13func_020732fcP14MenuDictionary 0
@@ -5770,7 +5770,7 @@ alias func_02005e60 _ZThn836_N18UnkStruct_02003ca8D1Ev 0
 alias func_02005e7c _ZThn8_N9CharacterD0Ev 0
 alias func_02005e98 _ZThn8_N9CharacterD1Ev 0
 alias func_02005eb4 _ZThn8_N9Character8vfunc_08Ev 0
-alias func_02005ed0 _ZThn8_N9Character8vfunc_0cEv 0
+alias func_02005ed0 _ZThn8_N9Character4DrawEv 0
 alias func_02005eec _ZThn696_N9CharacterD0Ev 0
 alias func_02005f08 _ZThn696_N9Character7vfunc_6Ev 0
 alias func_02005f24 _ZThn696_N9Character7vfunc_5Ev 0
@@ -5835,7 +5835,7 @@ alias func_020904a4 _ZThn68_N14MenuDictionary7vfunc_2Ev 0
 alias func_020904c0 _ZThn68_N14MenuDictionaryD1Ev 0
 alias func_02095138 _ZThn8_N8YakumonoD0Ev 0
 alias func_02095148 _ZThn8_N8YakumonoD1Ev 0
-alias func_02095158 _ZThn8_N8Yakumono8vfunc_0cEv 0
+alias func_02095158 _ZThn8_N8Yakumono4DrawEv 0
 alias func_02095168 _ZThn696_N8YakumonoD0Ev 0
 alias func_02095178 _ZThn696_N8Yakumono7func_v2EP10CollCommon 0
 alias func_02095188 _ZThn696_N8YakumonoD1Ev 0
@@ -5864,6 +5864,7 @@ alias func_020afdf0 _ZN4Item13func_0200455cEv 0
 alias func_0205c700 _ZN8Yakumono13func_020022a4Ev 0
 alias func_020db270 _Z13func_020db270PSt9type_infoS0_ 0
 alias func_ov013_02106ed4 _ZN15CommuAntennaObj8vfunc_08Ev 0
+alias data_020e4b90 _ZTV9Billboard 8
 alias data_020e64c4 _ZTV2Bg 8
 alias _ZN8ModeBase8func_v66Eii _ZN8ModeBase8func_v66Ev 0
 alias _ZTVN3abi17__class_type_infoE gClassVtable 0
@@ -5930,7 +5931,7 @@ alias data_020ef120 _ZTV22ScriptControlRandomDir 8
 alias data_020ef150 _ZTV23ScriptControlRandomWalk 8
 alias data_020ef180 _ZTV23ScriptControlLookPlayer 8
 alias data_ov001_020fec04 _ZTV11ModeWarning 8
-alias func_02067eb8 _ZN13PolygonEffect8vfunc_0cEv 0
+alias func_02067eb8 _ZN13PolygonEffect4DrawEv 0
 alias func_02066e28 _ZN13PolygonEffectD1Ev 0
 alias func_020671e4 _ZN13PolygonEffect8vfunc_08Ev 0
 alias data_020e7d94 _ZTV19InfoHpGaugePointObj 8

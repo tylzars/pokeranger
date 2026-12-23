@@ -10772,16 +10772,16 @@ void UnkStruct_020fae10::func_ov002_020fa95c() {
     mUnk_3c.func_v0();
     reg_G3_POLYGON_ATTR = 0x031e00c0;
     if (mUnk_24 != NULL) {
-        mUnk_24->vfunc_0c();
+        mUnk_24->Draw();
     }
     if (mUnk_30 != NULL) {
-        mUnk_30->vfunc_0c();
+        mUnk_30->Draw();
     }
     if (mUnk_28 != NULL) {
-        mUnk_28->vfunc_0c();
+        mUnk_28->Draw();
     }
     if (mUnk_2c != NULL) {
-        mUnk_2c->vfunc_0c();
+        mUnk_2c->Draw();
     }
     mUnk_3c.func_v1();
 }

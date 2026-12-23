@@ -156,12 +156,12 @@ void CaptureLine::Draw() {
     s32 t = func_020669bc(&mUnk_55cc);
     if (t != 0) {
         reg_G3_POLYGON_ATTR = (func_020669c4(&mUnk_55cc) << 24) | 0xc0 | ((t & 0xff) << 16);
-        mUnk_55cc.vfunc_0c();
+        mUnk_55cc.Draw();
     }
     s32 u = func_020669bc(&mUnk_5888);
     if (u != 0) {
         reg_G3_POLYGON_ATTR = (func_020669c4(&mUnk_5888) << 24) | 0xc0 | ((u & 0xff) << 16);
-        mUnk_5888.vfunc_0c();
+        mUnk_5888.Draw();
     }
     DrawFlashAndLine(this);
     func_02026864(mUnk_4dc0, 0x80, mUnk_e2b8);

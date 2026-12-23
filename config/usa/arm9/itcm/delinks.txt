@@ -10,6 +10,7 @@ src/itcm/code_01ff8000.cpp:
 src/itcm/code_01ff838c.cpp:
     complete
     .text       start:0x01ff838c end:0x01ff8a34
+    .maindata   start:0x020e4b88 end:0x020e4ba0
 
 // provisional: file name and boundaries
 src/itcm/code_01ff8a34.cpp:

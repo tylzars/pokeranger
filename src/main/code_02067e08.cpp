@@ -6,7 +6,7 @@
 
 #pragma thumb off
 
-void PolygonEffect::vfunc_0c() {
+void PolygonEffect::Draw() {
     switch (mKind) {
         case 0:
             break;

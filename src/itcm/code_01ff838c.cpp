@@ -1,4 +1,3 @@
-#include "itcm/code_01ff838c.h"
 #include "registers.h"
 #include "main/code_01ff8000.h"
 #include "main/code_02006fd0.h"
@@ -31,71 +30,71 @@ static inline s32 GetBillboardStreamBit(const Billboard *billboard) {
     return billboard->mUnk_84 & 0x10;
 }
 
-extern "C" void DrawBillboard(Billboard *billboard) {
+void Billboard::Draw() {
     TexParamBit texParamBit;
     s32 texAddress, paletteAddress;
     ObjStreamPart *parts;
     s32 partCount, reverseOffset, texOffset, i, texFarS, texEndS, texFarT, texEndT, quadWidth, quadHeight;
 
-    if (billboard->mUnk_30 == NULL) {
+    if (mUnk_30 == NULL) {
         return;
     }
-    if ((billboard->mUnk_84 & 1) != 0 || (billboard->mUnk_84 & 0x200) != 0) {
+    if ((mUnk_84 & 1) != 0 || (mUnk_84 & 0x200) != 0) {
         return;
     }
-    if ((billboard->mUnk_84 & 0x80) == 0) {
-        AdvanceBillboardAnim(billboard);
+    if ((mUnk_84 & 0x80) == 0) {
+        AdvanceBillboardAnim(this);
     }
-    UpdateBillboardPalette(billboard);
-    texAddress = GetVramTextureOffset(&billboard->mUnk_3c);
-    paletteAddress = billboard->mUnk_48;
+    UpdateBillboardPalette(this);
+    texAddress = GetVramTextureOffset(&mUnk_3c);
+    paletteAddress = mUnk_48;
     if (paletteAddress == 0) {
-        paletteAddress = GetVramPaletteOffset(&billboard->mUnk_8c);
+        paletteAddress = GetVramPaletteOffset(&mUnk_8c);
     }
     if (paletteAddress == 0) {
-        paletteAddress = GetVramPaletteOffset(&billboard->mUnk_3c);
+        paletteAddress = GetVramPaletteOffset(&mUnk_3c);
     }
     if (texAddress == 0 || paletteAddress == 0) {
         return;
     }
-    Vec3 position = billboard->mUnk_4c;
-    texParamBit = (billboard->mUnk_84 & 0x20) ? TEX_PARAM_BIT_CLEAR : TEX_PARAM_BIT_SET;
-    reg_G3_COLOR = billboard->mUnk_88;
-    parts = (ObjStreamPart *) billboard->mUnk_38[billboard->mUnk_2a0.mCellIndex].mData;
-    partCount = billboard->mUnk_38[billboard->mUnk_2a0.mCellIndex].mSize;
-    if ((billboard->mUnk_84 & 4) != 0) {
+    Vec3 position = mUnk_4c;
+    texParamBit = (mUnk_84 & 0x20) ? TEX_PARAM_BIT_CLEAR : TEX_PARAM_BIT_SET;
+    reg_G3_COLOR = mUnk_88;
+    parts = (ObjStreamPart *) mUnk_38[mUnk_2a0.mCellIndex].mData;
+    partCount = mUnk_38[mUnk_2a0.mCellIndex].mSize;
+    if ((mUnk_84 & 4) != 0) {
         reverseOffset = 0;
         for (i = 0; i < partCount - 1; i++) {
-            if (GetBillboardStreamBit(billboard) != 0) {
-                reverseOffset += billboard->mUnk_34[parts[i].mTileIndex].mSize;
+            if (GetBillboardStreamBit(this) != 0) {
+                reverseOffset += mUnk_34[parts[i].mTileIndex].mSize;
             }
         }
     }
     texOffset = 0;
     for (i = 0; i < partCount; i++) {
-        s32 j = (billboard->mUnk_84 & 4) != 0 ? partCount - i - 1 : i;
+        s32 j = (mUnk_84 & 4) != 0 ? partCount - i - 1 : i;
         ObjStreamPart *part;
-        if ((billboard->mUnk_84 & 0x10) != 0) {
-            if ((billboard->mUnk_84 & 4) != 0) {
+        if ((mUnk_84 & 0x10) != 0) {
+            if ((mUnk_84 & 4) != 0) {
                 texOffset = reverseOffset;
                 if (j > 0) {
-                    reverseOffset -= billboard->mUnk_34[parts[j - 1].mTileIndex].mSize;
+                    reverseOffset -= mUnk_34[parts[j - 1].mTileIndex].mSize;
                 }
             }
             part = &parts[j];
             reg_G3_TEXIMAGE_PARAM = (texParamBit << 29) | (((u32) (texAddress + texOffset) >> 3) | 0x4c000000 |
                                                            (part->mUnk_02 << 20) | (part->mUnk_03 << 23) | 0xf0000);
-            texOffset += billboard->mUnk_34[part->mTileIndex].mSize;
+            texOffset += mUnk_34[part->mTileIndex].mSize;
         } else {
             part = &parts[j];
-            texOffset = billboard->mUnk_34[part->mTileIndex].mOffset;
+            texOffset = mUnk_34[part->mTileIndex].mOffset;
             reg_G3_TEXIMAGE_PARAM = (texParamBit << 29) | (((u32) (texAddress + texOffset) >> 3) | 0x4c000000 |
                                                            (part->mUnk_02 << 20) | (part->mUnk_03 << 23) | 0xf0000);
         }
-        reg_G3_TEXPLTT_BASE = (u32) (paletteAddress + part->mPaletteByteOffset + (billboard->mUnk_87 << 5)) >> 4;
+        reg_G3_TEXPLTT_BASE = (u32) (paletteAddress + part->mPaletteByteOffset + (mUnk_87 << 5)) >> 4;
         texFarS = 0;
         texFarT = 0;
-        s32 angleIndex = (billboard->mUnk_80 & 0xffff) >> 4;
+        s32 angleIndex = (mUnk_80 & 0xffff) >> 4;
         s16 *sinCos = gSinCosTable;
         s32 cosAngle = sinCos[angleIndex * 2 + 1];
         s32 sinAngle = sinCos[angleIndex * 2];
@@ -122,10 +121,10 @@ extern "C" void DrawBillboard(Billboard *billboard) {
         quadHeight = (-(0x1000 << part->mUnk_03) << 12) >> 16;
         texFarT -= 0x1000;
         texEndT -= 0x1000;
-        s32 partX = (part->mX + (billboard->mUnk_2a0.mOffsetX >> 8)) << 5;
-        s32 partY = (part->mY + (billboard->mUnk_2a0.mOffsetY >> 8)) << 5;
-        if ((billboard->mUnk_84 & 2) != 0) {
-            s32 clipHeight = billboard->mUnk_82;
+        s32 partX = (part->mX + (mUnk_2a0.mOffsetX >> 8)) << 5;
+        s32 partY = (part->mY + (mUnk_2a0.mOffsetY >> 8)) << 5;
+        if ((mUnk_84 & 2) != 0) {
+            s32 clipHeight = mUnk_82;
             if ((partY >> 5) >= -clipHeight) {
                 continue;
             }
@@ -137,15 +136,14 @@ extern "C" void DrawBillboard(Billboard *billboard) {
         }
         reg_G3_MTX_PUSH = 0;
         reg_G3_MTX_MODE = 2;
-        s32 shiftX = MUL_FIXED12_ROUNDED(partX, billboard->mUnk_70);
-        s32 shiftY = MUL_FIXED12_ROUNDED(partY, billboard->mUnk_74);
-        if (billboard->mUnk_80 == 0) {
+        s32 shiftX = MUL_FIXED12_ROUNDED(partX, mUnk_70);
+        s32 shiftY = MUL_FIXED12_ROUNDED(partY, mUnk_74);
+        if (mUnk_80 == 0) {
             WriteBillboardTranslation(position.x + shiftX, position.y - shiftY, position.z);
         } else {
-            WriteBillboardTranslation(billboard->mUnk_4c.x + billboard->mUnk_7c,
-                                      billboard->mUnk_4c.y - billboard->mUnk_7e, billboard->mUnk_4c.z);
+            WriteBillboardTranslation(mUnk_4c.x + mUnk_7c, mUnk_4c.y - mUnk_7e, mUnk_4c.z);
             G3_RotZ(sinAngle, cosAngle);
-            WriteBillboardTranslation(shiftX - billboard->mUnk_7c, billboard->mUnk_7e - shiftY, 0);
+            WriteBillboardTranslation(shiftX - mUnk_7c, mUnk_7e - shiftY, 0);
         }
         s32 topT = (texEndT << 8) >> 16;
         s32 nearS = ((texEndS - 0x1000) << 8) >> 16;
@@ -154,7 +152,7 @@ extern "C" void DrawBillboard(Billboard *billboard) {
         s32 farS = ((texFarS - 0x1000) << 8) >> 16;
         reg_G3_MTX_MODE = 1;
         WriteBillboardTranslation(-16, 16, 0);
-        WriteBillboardScale(billboard->mUnk_70, billboard->mUnk_74, billboard->mUnk_78);
+        WriteBillboardScale(mUnk_70, mUnk_74, mUnk_78);
         reg_G3_BEGIN_VTXS = 1;
         reg_G3_TEXCOORD = (u16) nearS | ((u16) topT << 16);
         reg_G3_VTX_10 = 0;

@@ -4,8 +4,12 @@
 
 #pragma thumb on
 
-Vec3 *Billboard::vfunc_08() {
+inline Vec3 *Billboard::vfunc_08() {
     return &mUnk_4c;
+}
+
+static Vec3 *GetBillboardVec(Billboard *billboard) {
+    return billboard->vfunc_08();
 }
 
 #pragma thumb off

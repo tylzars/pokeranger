@@ -465,7 +465,7 @@ void ZSortCamera::func_v1() {
             }
         }
         WritePolygonAttr(&mUnk_44, &entry->mAttr, polygonId);
-        entry->vfunc_0c();
+        entry->Draw();
         next = entry->mNext;
         entry->mNext = NULL;
         entry->mPrev = NULL;

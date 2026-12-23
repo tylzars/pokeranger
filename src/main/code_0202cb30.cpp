@@ -650,7 +650,7 @@ void DrawPokemonTrailImage(UnkStruct_020346f0 *pokemon, s32 framesAgo, s32 alpha
     Vec3 pastPosition = pokemon->mPositionHistory[historyIndex];
     Vec3 position = *pokemon->vfunc_76();
     SetBillboardPosition((u8 *) pokemon + 8, &pastPosition);
-    DrawBillboard((Billboard *) ((u8 *) pokemon + 8));
+    ((Billboard *) ((u8 *) pokemon + 8))->Billboard::Draw();
     SetBillboardPosition((u8 *) pokemon + 8, &position);
 }
 

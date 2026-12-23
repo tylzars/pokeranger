@@ -13,7 +13,7 @@ struct PolygonEffect : public ZSort {
     PolygonEffect();
     virtual ~PolygonEffect() {}
     virtual Vec3 *vfunc_08();
-    virtual void vfunc_0c();
+    virtual void Draw();
 
     /* 030 */ s32 mId;
     /* 034 */ u8 mPresent;

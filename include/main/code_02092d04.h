@@ -207,7 +207,7 @@ struct Yakumono : public Character {
     virtual void func_02002430();
     virtual void func_020045d4();
     virtual void func_0200455c();
-    virtual void vfunc_0c();
+    virtual void Draw();
     virtual s32 func_v70(s32 a, s32 b);
     virtual Vec3 func_02002434();
     virtual void func_v2(CollCommon *a);

@@ -280,36 +280,36 @@ void DrawBillboardOutline(Billboard *billboard, s32 outlinePalette, s32 offset) 
     SetBillboardColor(billboard, 0x7fff);
     shifted.x += offset;
     SetBillboardPosition(billboard, &shifted);
-    DrawBillboard(billboard);
+    billboard->Billboard::Draw();
     shifted.x = center.x;
     shifted.y = center.y;
     shifted.z = center.z;
     shifted.y += offset;
     SetBillboardPosition(billboard, &shifted);
-    DrawBillboard(billboard);
+    billboard->Billboard::Draw();
     shifted.x = center.x;
     shifted.y = center.y;
     shifted.z = center.z;
     shifted.x -= offset;
     SetBillboardPosition(billboard, &shifted);
-    DrawBillboard(billboard);
+    billboard->Billboard::Draw();
     shifted.x = center.x;
     shifted.y = center.y;
     shifted.z = center.z;
     shifted.y -= offset;
     SetBillboardPosition(billboard, &shifted);
-    DrawBillboard(billboard);
+    billboard->Billboard::Draw();
     SetBillboardColor(billboard, oldColor);
     billboard->mUnk_48 = 0;
     SetBillboardPosition(billboard, &center);
 }
 
-void Yakumono::vfunc_0c() {
+void Yakumono::Draw() {
     s32 outlinePalette;
     s32 i;
     s32 outlineExtras;
     func_020937bc(this);
-    Character::vfunc_0c();
+    Character::Draw();
     if ((mUnk_418 & 0x3e0) == 0) {
         return;
     }

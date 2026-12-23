@@ -114,7 +114,7 @@ void func_020669e0(EffectBase *a) {
         reg_G3_SPE_EMI = 0x7fff;
         func_020669e0_inline((Unk020669e0A) a->mUnk_2b4, (Unk020669e0A) a->mUnk_2b5);
         reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 8;
-        a->vfunc_0c();
+        a->Draw();
     }
 }
 

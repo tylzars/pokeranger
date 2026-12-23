@@ -23,7 +23,7 @@ void ResetZSort(ZSort *entry) {
 void DrawOrAddZSort(void *self, s32 sortKey, s32 unused) {
     ZSort *entry = (ZSort *) self;
     if (entry->mAttr.mAlpha == 31 || entry->mAttr.mAlpha == 0) {
-        entry->vfunc_0c();
+        entry->Draw();
     } else {
         entry->mSortKey = sortKey;
         AddZSort(entry);
@@ -140,6 +140,6 @@ s32 ZSortCamera::func_v0() {
     return FALSE;
 }
 
-void ZSort::vfunc_0c() {}
+void ZSort::Draw() {}
 
 #pragma thumb on

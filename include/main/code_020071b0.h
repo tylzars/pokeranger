@@ -32,7 +32,7 @@ struct ZSort {
     ZSort();
     virtual ~ZSort();
     virtual Vec3 *vfunc_08() = 0;
-    virtual void vfunc_0c();
+    virtual void Draw();
 
     /* 0x04 */ ZSort *mNext;
     /* 0x08 */ ZSort *mPrev;

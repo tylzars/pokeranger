@@ -398,7 +398,7 @@ void func_020937bc(Yakumono *a) {
     if (func_02093818_inline(a) != 0) {
         for (i = 0; i < 3; i++) {
             if (a->mUnk_5c4[i] != 0) {
-                DrawBillboard(a->mUnk_5c4[i]);
+                a->mUnk_5c4[i]->Billboard::Draw();
             }
         }
     }

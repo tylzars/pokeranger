@@ -875,7 +875,7 @@ void CommuMachineCtrl::CommuMachine::func_ov013_02105f34() {
     reg_G3_DIF_AMB = 0x7fffffff;
     reg_G3_SPE_EMI = 0x7fff;
     reg_G3_POLYGON_ATTR = 0x151e00c0;
-    vfunc_0c();
+    Draw();
 }
 
 void CommuMachineCtrl::CommuMachine::func_ov013_02105f08(s8 a) {

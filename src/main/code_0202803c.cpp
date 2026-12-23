@@ -52,7 +52,7 @@ void DrawTimeBonuses(TimeBonusMgr *views) {
 
 void DrawNumberBillboard(Billboard *billboard) {
     reg_G3_POLYGON_ATTR = 0x151e00c0;
-    billboard->vfunc_0c();
+    billboard->Draw();
 }
 
 void LoadNumberData(const char *path, void **outFile, Unk02007048B **outData) {

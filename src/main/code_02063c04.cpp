@@ -237,9 +237,9 @@ void UnkStruct_02063c04::func_02063f3c() {
             mUnk_56c.func_v0();
             reg_G3_POLYGON_ATTR = (d << 16) | 0x030000c0;
             reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcfff) | 8;
-            mUnk_00c.vfunc_0c();
+            mUnk_00c.Draw();
             if (mUnk_5d0 != 0) {
-                mUnk_2bc.vfunc_0c();
+                mUnk_2bc.Draw();
             }
         }
     }

@@ -91,7 +91,7 @@ void TouchLine::Draw() {
     if (lengthSquaredOrDirX > 40) {
         func_02066a68(&mTopBillboard);
         SetBillboardPosition(&mTopBillboard, &endDrawPos);
-        DrawBillboard(&mTopBillboard);
+        mTopBillboard.Billboard::Draw();
     }
     Vec3 dotPos;
     if (lengthSquaredOrDirX > 140) {
@@ -125,7 +125,7 @@ void TouchLine::Draw() {
             dotX -= stepX;
             dotY -= stepY;
             SetBillboardPosition(&mBodyBillboard, &dotPos);
-            DrawBillboard(&mBodyBillboard);
+            mBodyBillboard.Billboard::Draw();
         }
         mDotPhase += 4;
         if (mDotPhase > 32) {

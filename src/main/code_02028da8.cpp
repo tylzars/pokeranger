@@ -46,7 +46,7 @@ void BillboardRef::FreeRefBillboard() {
 void BillboardRef::DrawRefBillboard() {
     if (mBillboard != NULL) {
         reg_G3_POLYGON_ATTR = 0x151e00c0;
-        mBillboard->vfunc_0c();
+        mBillboard->Draw();
     }
 }
 
