@@ -113,15 +113,15 @@ template <class T> void HSN::ObjLink<T>::AddToListStart() {
     gPokemonLinkCount++;
 }
 
-template <class T> T *HSN::ObjLink<T>::func_v4() {
+template <class T> T *HSN::ObjLink<T>::GetNextLink() {
     return static_cast<T *>(mNextLink);
 }
 
-template <class T> T *HSN::ObjLink<T>::func_v3() {
+template <class T> T *HSN::ObjLink<T>::GetPrevLink() {
     return static_cast<T *>(mPrevLink);
 }
 
-template <class T> s32 HSN::ObjLink<T>::func_v2() {
+template <class T> s32 HSN::ObjLink<T>::IsLinked() {
     if (mPrevLink != NULL || mNextLink != NULL || gFirstPokemonLink == this) {
         return TRUE;
     }
@@ -423,7 +423,7 @@ Pokemon::Pokemon(PokemonSpawnParams *spawn, Map *map)
     SetTouchListed(*self, TRUE);
     self->mTouchPriority = 4;
     TPTarget &base = *self;
-    base.func_v2(self);
+    base.SetTouchOwner(self);
     self->SetTouchable(TRUE);
     switch (self->mKind) {
         case POKEMON_KIND_FOLLOWER:

@@ -43,11 +43,11 @@ void Player::UpdateNpcCollision() {
     }
 }
 
-s32 PlayerPad::func_v3() {
+s32 PlayerPad::GetMoveX() {
     return mMoveX;
 }
 
-s32 PlayerPad::func_v4() {
+s32 PlayerPad::GetMoveY() {
     return mMoveY;
 }
 
@@ -65,21 +65,21 @@ void Player::UpdateMoveInput() {
                 y = 0;
                 x = 0;
             } else {
-                mPlayerPad.func_v2(this);
-                x = mPlayerPad.func_v3();
-                y = mPlayerPad.func_v4();
+                mPlayerPad.UpdateControl(this);
+                x = mPlayerPad.GetMoveX();
+                y = mPlayerPad.GetMoveY();
             }
             // While this timer runs the two axes are swapped or flipped by the chosen rotation.
             if (mStatusValues.mCondition4Timer != 0) {
                 if (mInputRotation == 0) {
-                    x = mPlayerPad.func_v4();
-                    y = -mPlayerPad.func_v3();
+                    x = mPlayerPad.GetMoveY();
+                    y = -mPlayerPad.GetMoveX();
                 } else if (mInputRotation == 1) {
-                    x = -mPlayerPad.func_v3();
-                    y = -mPlayerPad.func_v4();
+                    x = -mPlayerPad.GetMoveX();
+                    y = -mPlayerPad.GetMoveY();
                 } else if (mInputRotation == 2) {
-                    x = -mPlayerPad.func_v4();
-                    y = mPlayerPad.func_v3();
+                    x = -mPlayerPad.GetMoveY();
+                    y = mPlayerPad.GetMoveX();
                 }
             }
             mMoveInputX = x;
@@ -89,8 +89,8 @@ void Player::UpdateMoveInput() {
             mMoveInputY = 0;
         } else {
             SteerToFollowPosition(&mPlayerPad, this, mPartyIndex, memberIndex);
-            mMoveInputX = mPlayerPad.func_v3();
-            mMoveInputY = mPlayerPad.func_v4();
+            mMoveInputX = mPlayerPad.GetMoveX();
+            mMoveInputY = mPlayerPad.GetMoveY();
         }
     } else if (mKind == 2 && mPartyIndex != -1) {
         s32 memberIndex = GetMemberIndex();
@@ -102,8 +102,8 @@ void Player::UpdateMoveInput() {
             mMoveInputY = 0;
         } else {
             SteerToFollowPosition(&mPlayerPad, this, mPartyIndex, memberIndex);
-            mMoveInputX = mPlayerPad.func_v3();
-            mMoveInputY = mPlayerPad.func_v4();
+            mMoveInputX = mPlayerPad.GetMoveX();
+            mMoveInputY = mPlayerPad.GetMoveY();
         }
     } else {
         mPlayerPad.mUnk_28 = 1;

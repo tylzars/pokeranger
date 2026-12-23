@@ -560,7 +560,7 @@ Player::Player(PlayerMemberRecord *spawn, Map *map)
         }
         self->mCharacterFlags |= CHARACTER_FLAG_IN_PLAY;
         TPTarget &base = *self;
-        base.func_v2(self);
+        base.SetTouchOwner(self);
         self->mTouchPriority = 4;
         if (self->mKind == 1) {
             SetTouchListed(*self, FALSE);
@@ -1720,7 +1720,7 @@ BOOL Player::TryStartTalkOrScript(s32 playerIndex) {
                 scriptId = GetSpawnTalkScriptId(spawnMgr, mSpawnId);
                 talkId = GetSpawnTalkMessageId(spawnMgr, mSpawnId);
                 if (scriptId != 0) {
-                    gModeMgr->func_v112(playerIndex, scriptId, this, 0);
+                    gModeMgr->QueueScript(playerIndex, scriptId, this, 0);
                     return TRUE;
                 }
                 if (talkId != 0) {

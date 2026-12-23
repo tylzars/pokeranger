@@ -136,7 +136,7 @@ TPTarget *FindTouchedObject(TPTargetMgr *mgr, ScreenPoint *point, s32 mode, s32 
                             continue;
                         }
                     } else if (object->mTouchShape == TOUCH_SHAPE_CUSTOM) {
-                        if (!object->func_v4(point->mX, point->mY)) {
+                        if (!object->ContainsPoint(point->mX, point->mY)) {
                             continue;
                         }
                     } else {
@@ -300,7 +300,7 @@ BOOL DispatchTouch(TPTargetMgr *mgr, s32 player, ScreenPoint *point, u32 pressed
             Vec3 pressPos;
             mgr->mPlayerStates[player].mPressedObject = pressedHit;
             if (pressedHit != NULL) {
-                SetCharacterHandle(&mgr->mPlayerStates[player].mPressedHandle, pressedHit->func_v3());
+                SetCharacterHandle(&mgr->mPlayerStates[player].mPressedHandle, pressedHit->GetTouchOwner());
                 objectPoint.mX = pressedHit->mScreenX;
                 objectPoint.mY = pressedHit->mScreenY;
                 pointCopy = objectPoint;

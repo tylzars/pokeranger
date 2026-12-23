@@ -138,9 +138,9 @@ public:
         AddToList();
     }
     virtual ~ObjLink();
-    virtual s32 func_v2();
-    virtual T *func_v3();
-    virtual T *func_v4();
+    virtual s32 IsLinked();
+    virtual T *GetPrevLink();
+    virtual T *GetNextLink();
     virtual void AddToList();
     virtual void AddToListStart();
     virtual void AddToListEnd();

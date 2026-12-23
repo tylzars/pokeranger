@@ -345,7 +345,7 @@ public:
     static void operator delete(void *block) {}
     Pokemon(PokemonSpawnParams *spawn, Map *map);
     virtual ~Pokemon();
-    virtual void func_v2(CollCommon *other);
+    virtual void OnCollide(CollCommon *other);
     virtual s32 GetCharacterKind();
     virtual s32 GetCharacterId();
     virtual BOOL HasFinishedApproachAction();

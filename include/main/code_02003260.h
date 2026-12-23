@@ -300,7 +300,7 @@ public:
     virtual void StopCaptureReaction(s32 captureResult);
     virtual void SetMemberIndex(s32 memberIndex);
     virtual BOOL IsBusy();
-    virtual void func_v2(CollCommon *other);
+    virtual void OnCollide(CollCommon *other);
     virtual void UpdateTouchArea();
     virtual BOOL TryTouch(s32 playerIndex, s32 mode);
 

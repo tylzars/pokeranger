@@ -25,7 +25,7 @@ public:
         mPickTimer = 0;
     }
     virtual ~ScriptControlRandomDir() {}
-    virtual void func_v2(Character *ownerAddress);
+    virtual void UpdateControl(Character *ownerAddress);
     virtual s32 GetScriptControlId();
 
     /* 20 */ u8 mFirstPick;
@@ -40,7 +40,7 @@ public:
         mCallCount = 0;
     }
     virtual ~ScriptControlLookPlayer() {}
-    virtual void func_v2(Character *ownerAddress);
+    virtual void UpdateControl(Character *ownerAddress);
     virtual s32 GetScriptControlId();
 
     /* 29 */ u8 mLookingAtPlayer;
@@ -52,7 +52,7 @@ public:
     static void *operator new(unsigned long size);
     ScriptControlRandomWalk(Vec3 *targetPosition);
     virtual ~ScriptControlRandomWalk() {}
-    virtual void func_v2(Character *ownerAddress);
+    virtual void UpdateControl(Character *ownerAddress);
     virtual s32 GetScriptControlId();
     virtual void SaveState(ScriptControlState *state);
     virtual void RestoreState(ScriptControlState *state);

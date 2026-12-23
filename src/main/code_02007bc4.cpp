@@ -259,7 +259,7 @@ BOOL ModeMgr::ForceCaptureAt(s32 player, Vec3 *position, Character *character) {
 }
 
 // Reacts to a shape that touches the player; what happens depends on the attack's hit kind.
-void Player::func_v2(CollCommon *other) {
+void Player::OnCollide(CollCommon *other) {
     Player *self = this;
     u8 type = other->mKindBits;
     s32 knockbackSpeed;

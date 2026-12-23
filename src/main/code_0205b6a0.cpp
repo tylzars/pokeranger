@@ -297,7 +297,7 @@ MapSpecial::MapSpecial(Map *map)
     EnumInt mapId;
     mapId = (EnumInt) mMap->mMapId;
     record = &gMapMgr->mMapParams[mapId];
-    mBaseFlowX.x = mBaseFlowX.y = mBaseFlowX.z = 0;
+    mBaseFlow.x = mBaseFlow.y = mBaseFlow.z = 0;
     mBaseFlowSpeed = 0;
     mBaseFlowMode = 2;
     if (record != NULL) {
@@ -391,9 +391,9 @@ void MapSpecial::SaveState(StoredMapSpecial *saved) {
     saved->mDisabled = mDisabled;
     saved->mSunlightPaused = mSunlightPaused;
     saved->mUnk_08 = mUnk_10;
-    saved->mBaseFlowX = mBaseFlowX.x;
-    saved->mBaseFlowY = mBaseFlowX.y;
-    saved->mBaseFlowZ = mBaseFlowX.z;
+    saved->mBaseFlowX = mBaseFlow.x;
+    saved->mBaseFlowY = mBaseFlow.y;
+    saved->mBaseFlowZ = mBaseFlow.z;
     saved->mBaseFlowSpeed = mBaseFlowSpeed;
     saved->mBaseFlowMode = mBaseFlowMode;
     for (i = 0; i < 4; i++) {
@@ -411,9 +411,9 @@ void MapSpecial::RestoreState(StoredMapSpecial *saved) {
     mSunlightPaused = saved->mSunlightPaused;
     mUnk_10 = saved->mUnk_08;
     mUnk_0c = mUnk_10;
-    mBaseFlowX.x = saved->mBaseFlowX;
-    mBaseFlowX.y = saved->mBaseFlowY;
-    mBaseFlowX.z = saved->mBaseFlowZ;
+    mBaseFlow.x = saved->mBaseFlowX;
+    mBaseFlow.y = saved->mBaseFlowY;
+    mBaseFlow.z = saved->mBaseFlowZ;
     mBaseFlowSpeed = saved->mBaseFlowSpeed;
     mBaseFlowMode = saved->mBaseFlowMode;
     for (i = 0; i < 4; i++) {
@@ -1578,9 +1578,9 @@ void MapSpecialScroll::SaveState(StoredMapSpecial *saved) {
     saved->mScrollingOrKiriZentaiOn = mScrolling;
     saved->mKindData[0].mState = mScrollSpeed;
     saved->mKindData[0].mTimer = mScrollDistance;
-    saved->mKindData[1].mState = mPathX.x;
-    saved->mKindData[1].mTimer = mPathX.y;
-    saved->mKindData[2].mState = mPathX.z;
+    saved->mKindData[1].mState = mPathPosition.x;
+    saved->mKindData[1].mTimer = mPathPosition.y;
+    saved->mKindData[2].mState = mPathPosition.z;
 }
 
 void MapSpecialScroll::RestoreState(StoredMapSpecial *saved) {
@@ -1588,16 +1588,16 @@ void MapSpecialScroll::RestoreState(StoredMapSpecial *saved) {
     mScrolling = saved->mScrollingOrKiriZentaiOn;
     mScrollSpeed = saved->mKindData[0].mState;
     mScrollDistance = saved->mKindData[0].mTimer;
-    mPathX.x = saved->mKindData[1].mState;
-    mPathX.y = saved->mKindData[1].mTimer;
-    mPathX.z = saved->mKindData[2].mState;
+    mPathPosition.x = saved->mKindData[1].mState;
+    mPathPosition.y = saved->mKindData[1].mTimer;
+    mPathPosition.z = saved->mKindData[2].mState;
 }
 
 BOOL MapSpecialScroll::TryFollowWithCamera(MapCamera *camera, s32 frames) {
     if (mScrolling != 0) {
         mPath->AdvanceScrollPath(mScrollDistance);
         UpdatePathPosition();
-        camera->FollowPoint(&mPathX, frames);
+        camera->FollowPoint(&mPathPosition, frames);
         return TRUE;
     }
     return FALSE;
@@ -1636,9 +1636,9 @@ void MapSpecialScroll::UpdatePathPosition() {
     Party *party;
     point.x += pathPos.x;
     point.z += pathPos.y;
-    mPathX.x = point.x;
-    mPathX.y = point.y;
-    mPathX.z = point.z;
+    mPathPosition.x = point.x;
+    mPathPosition.y = point.y;
+    mPathPosition.z = point.z;
     party = &gGameData->mParties[gGameData->mLocalPlayerIndex];
     Vec3 *partyPos = &party->mPosition;
     focus.x = party->mPosition.x;

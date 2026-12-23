@@ -56,7 +56,7 @@ void Pokemon::UpdateFlyAwayState(Vec3 *velocity) {
             break;
         case 10: {
             ModeMgr *modeMgr = gModeMgr;
-            modeMgr->func_v78(GetCharacterPartyIndex(), this);
+            modeMgr->ShowMenuCapturePokemon(GetCharacterPartyIndex(), this);
             mHidden = 1;
             mDrawFlags = mDrawFlags | BILLBOARD_FLAG_HIDDEN;
             mShadow.mHidden = 1;
@@ -484,7 +484,7 @@ void Pokemon::UpdateCenterEffectState(Vec3 *velocity) {
             AddHeadingStep(velocity, speed, mHeading);
             if (HasRisenOutOfView(this)) {
                 if (mState == POKEMON_STATE_ASSIST_CENTER_EFFECT) {
-                    gModeMgr->func_v79(0);
+                    gModeMgr->HideMenuCapturePokemon(0);
                     Map *map = gMapMgr->mCurrentMap;
                     if (map) {
                         if (map->mCaptureLine) {

@@ -59,7 +59,7 @@ BOOL Pokemon::TryStartTalkOrScript(s32 playerIndex) {
     return FALSE;
 }
 
-void Pokemon::func_v2(CollCommon *other) {
+void Pokemon::OnCollide(CollCommon *other) {
     Vec3 push;
     Vec3 difference;
     Vec3 position;

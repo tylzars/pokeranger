@@ -151,7 +151,7 @@ Item::Item(MapObjectSpawnParams *spawn, Map *map, Character *collector) : Charac
         mFlags &= ~COLLISION_FLAG_ENABLED;
     }
     TPTarget &base = *this;
-    base.func_v2(this);
+    base.SetTouchOwner(this);
     TPTarget::mTouchPriority = 4;
     // The item's description gives its touch area: none, round or rectangular.
     if (mDesc != NULL) {
@@ -401,7 +401,7 @@ void Item::DrawCharacter() {
     }
 }
 
-void Item::func_v2(CollCommon *other) {
+void Item::OnCollide(CollCommon *other) {
     if (other->mKindBits == 1) {
         PickUpItem(this, (Player *) other->mOwner);
     }

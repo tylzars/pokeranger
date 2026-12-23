@@ -60,7 +60,7 @@ BOOL RestoreYakumonoCells(Yakumono *yakumono) {
     return FALSE;
 }
 
-void Yakumono::func_v2(CollCommon *other) {}
+void Yakumono::OnCollide(CollCommon *other) {}
 
 void Yakumono::ApplyHitArea(HitArea *area) {
     if (area != NULL) {

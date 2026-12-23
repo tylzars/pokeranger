@@ -712,18 +712,18 @@ void Character::UpdateVelocity() {
     mCharacterVelocity.x = mCharacterVelocity.y = mCharacterVelocity.z = 0;
     // A control object comes first; a script steers only a character outside the party.
     if (*(s32 *) &mControl != 0) {
-        mControl->func_v2(this);
-        mMoveInputX = mControl->func_v3();
-        mMoveInputY = mControl->func_v4();
+        mControl->UpdateControl(this);
+        mMoveInputX = mControl->GetMoveX();
+        mMoveInputY = mControl->GetMoveY();
     } else if (GetMemberIndex() == 0xff && (*(s32 *) &mScriptThread != 0 || mScriptControl != NULL)) {
         if (mScriptThread != NULL) {
             SetThreadOwnerAndExec(mScriptThread, this);
             mMoveInputX = mScriptThread->mMoveInputX;
             mMoveInputY = mScriptThread->mMoveInputY;
         } else if (mScriptControl != NULL) {
-            mScriptControl->func_v2(this);
-            mMoveInputX = mScriptControl->func_v3();
-            mMoveInputY = mScriptControl->func_v4();
+            mScriptControl->UpdateControl(this);
+            mMoveInputX = mScriptControl->GetMoveX();
+            mMoveInputY = mScriptControl->GetMoveY();
         } else {
             mMoveInputX = mMoveInputY = 0;
         }
@@ -1042,11 +1042,11 @@ BOOL Pokemon::IsHiddenOutOfPlay() {
     return FALSE;
 }
 
-void ModeBase::func_v112(s32 playerIndex, s32 script, Character *owner, u8 lowPriority) {}
+void ModeBase::QueueScript(s32 playerIndex, s32 script, Character *owner, u8 lowPriority) {}
 
-void ModeMgr::func_v112(s32 playerIndex, s32 script, Character *owner, u8 lowPriority) {
+void ModeMgr::QueueScript(s32 playerIndex, s32 script, Character *owner, u8 lowPriority) {
     if (mCurrentMode != NULL) {
-        mCurrentMode->func_v112(playerIndex, script, owner, lowPriority);
+        mCurrentMode->QueueScript(playerIndex, script, owner, lowPriority);
     }
 }
 
@@ -1074,13 +1074,13 @@ BOOL Character::TryStartTalkOrScript(s32 playerIndex) {
     }
     // Only the first found runs: own script, queued mission script, own message, then the others.
     if (mTalkScriptId != 0) {
-        gModeMgr->func_v112(playerIndex, mTalkScriptId, this, 1);
+        gModeMgr->QueueScript(playerIndex, mTalkScriptId, this, 1);
         return TRUE;
     }
     if (gMissionState != NULL) {
         scriptId = FindYakuQueuedScriptId(gMissionData, this);
         if (scriptId != 0) {
-            gModeMgr->func_v112(playerIndex, scriptId, this, 1);
+            gModeMgr->QueueScript(playerIndex, scriptId, this, 1);
             return TRUE;
         }
     }
@@ -1102,7 +1102,7 @@ BOOL Character::TryStartTalkOrScript(s32 playerIndex) {
             scriptId = GetCharacterTalkScriptId(spawns, this);
             talkScriptId = GetCharacterTalkMessageId(spawns, this);
             if (scriptId != 0) {
-                gModeMgr->func_v112(playerIndex, scriptId, this, 1);
+                gModeMgr->QueueScript(playerIndex, scriptId, this, 1);
                 return TRUE;
             }
             if (talkScriptId != 0) {
@@ -1226,11 +1226,11 @@ CharacterMgr::CharacterMgr(u32 characterCount)
     class ControlClear : public Control {
     public:
         static void operator delete(void *block) {}
-        virtual void func_v2(Character *owner) {}
-        virtual s32 func_v3() {
+        virtual void UpdateControl(Character *owner) {}
+        virtual s32 GetMoveX() {
             return 0;
         }
-        virtual s32 func_v4() {
+        virtual s32 GetMoveY() {
             return 0;
         }
     };

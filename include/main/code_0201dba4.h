@@ -189,9 +189,9 @@ public:
     virtual void SetCaptureBlockScript(s32 player, s32 scriptId);
     virtual BOOL PickLineupPokemon(s32 player, Pokemon *character);
     virtual BOOL AddUsedPokemon(s32 player, Pokemon *character, s32 entryKind);
-    virtual BOOL func_v78(s32 player, Pokemon *character);
-    virtual BOOL func_v79(s32 player);
-    virtual void func_v80(s32 player);
+    virtual BOOL ShowMenuCapturePokemon(s32 player, Pokemon *character);
+    virtual BOOL HideMenuCapturePokemon(s32 player);
+    virtual void RequestLineupToggle(s32 player);
     virtual void RequestCaptureEnd(s32 player);
     virtual void SetOverrideSoundSeq(s32 groupNo, s32 seqNo);
     virtual void SetBaseSoundSeq(s32 groupNo, s32 seqNo);
@@ -223,7 +223,7 @@ public:
     virtual BOOL IsHealDone(s32 player);
     virtual void SetRestartScript(s32 player);
     virtual void StartScriptThread(s32 playerIndex, s32 script, Character *owner);
-    virtual void func_v112(s32 playerIndex, s32 script, Character *owner, u8 lowPriority);
+    virtual void QueueScript(s32 playerIndex, s32 script, Character *owner, u8 lowPriority);
     virtual BOOL RequestMenu(s32 request, s32 requestArg1, s32 requestArg2, s32 requestArg3);
     virtual s32 GetReleaseCount(s32 player);
     virtual void RequestRecall(s32 playerIndex);
@@ -489,9 +489,9 @@ public:
     virtual void SetCaptureBlockScript(s32 player, s32 scriptId);
     virtual BOOL PickLineupPokemon(s32 player, Pokemon *character);
     virtual BOOL AddUsedPokemon(s32 player, Pokemon *character, s32 entryKind);
-    virtual BOOL func_v78(s32 player, Pokemon *character);
-    virtual BOOL func_v79(s32 player);
-    virtual void func_v80(s32 player);
+    virtual BOOL ShowMenuCapturePokemon(s32 player, Pokemon *character);
+    virtual BOOL HideMenuCapturePokemon(s32 player);
+    virtual void RequestLineupToggle(s32 player);
     virtual void RequestCaptureEnd(s32 player);
     virtual void SetOverrideSoundSeq(s32 seqId, s32 fadeFrames);
     virtual void SetBaseSoundSeq(s32 seqId, s32 fadeFrames);
@@ -523,7 +523,7 @@ public:
     virtual BOOL IsHealDone(s32 player);
     virtual void SetRestartScript(s32 player);
     virtual void StartScriptThread(s32 playerIndex, s32 script, Character *owner);
-    virtual void func_v112(s32 playerIndex, s32 script, Character *owner, u8 lowPriority);
+    virtual void QueueScript(s32 playerIndex, s32 script, Character *owner, u8 lowPriority);
     virtual BOOL RequestMenu(s32 request, s32 requestArg1, s32 requestArg2, s32 requestArg3);
     virtual s32 GetReleaseCount(s32 player);
     virtual void RequestRecall(s32 value);

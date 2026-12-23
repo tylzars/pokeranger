@@ -91,22 +91,22 @@ public:
     }
     virtual Vec3 GetBaseFlowVelocity(const Vec3 *position) {
         Vec3 velocity;
-        velocity.x = mBaseFlowX.x;
-        velocity.y = mBaseFlowX.y;
-        velocity.z = mBaseFlowX.z;
+        velocity.x = mBaseFlow.x;
+        velocity.y = mBaseFlow.y;
+        velocity.z = mBaseFlow.z;
         ScaleVec(&velocity, mBaseFlowSpeed);
         return velocity;
     }
     virtual void SetBaseFlowDirection(Vec3 *direction) {
-        mBaseFlowX.x = direction->x;
-        mBaseFlowX.y = direction->y;
-        mBaseFlowX.z = direction->z;
+        mBaseFlow.x = direction->x;
+        mBaseFlow.y = direction->y;
+        mBaseFlow.z = direction->z;
     }
     virtual void SetBaseFlowSpeed(s32 speed) {
         mBaseFlowSpeed = speed;
     }
     virtual Vec3 *GetBaseFlowDirection() {
-        return &mBaseFlowX;
+        return &mBaseFlow;
     }
     virtual s32 GetBaseFlowSpeed() {
         return mBaseFlowSpeed;
@@ -164,7 +164,7 @@ public:
     /* 10 */ s32 mUnk_10;
     /* 14 */ MapSpecialFgmPoint *mFgmPoints;
     /* 18 */ MapScriptFgm mScriptFgms[1];
-    /* 3c */ Vec3 mBaseFlowX;
+    /* 3c */ Vec3 mBaseFlow;
     /* 48 */ s32 mBaseFlowSpeed;
     /* 4c */ s32 mBaseFlowMode;
     /* 50 */ FlowKind mFlowKinds[4];
@@ -359,7 +359,7 @@ public:
     /* 81 */ u8 pad_81[0x3];
     /* 84 */ s32 mScrollSpeed;
     /* 88 */ s32 mScrollDistance;
-    /* 8c */ Vec3 mPathX;
+    /* 8c */ Vec3 mPathPosition;
     /* 98 */ ScrollPath *mPath;
 };
 

@@ -865,7 +865,7 @@ void AdvanceCaptureLineType(CaptureLine *captureLine) {
             captureLine->mQueuedTypes[i].mUnk_08[1] = captureLine->mQueuedTypes[i + 1].mUnk_08[1];
         }
     } else {
-        gModeMgr->func_v79(0);
+        gModeMgr->HideMenuCapturePokemon(0);
         SetLineType(captureLine, LINE_TYPE_NORMAL, 0, 0);
     }
 }

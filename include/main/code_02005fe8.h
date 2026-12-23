@@ -57,9 +57,9 @@ public:
         mTargetHeading = a;
     }
     virtual ~ControlTurn() {}
-    virtual void func_v2(Character *owner);
-    virtual s32 func_v3();
-    virtual s32 func_v4();
+    virtual void UpdateControl(Character *owner);
+    virtual s32 GetMoveX();
+    virtual s32 GetMoveY();
     virtual BOOL IsDone();
 
     /* 05 */ u8 pad_05[0x3];
@@ -81,7 +81,7 @@ public:
         SetCharacterHandle(&mTargetHandle, a);
     }
     virtual ~ControlTurnChar() {}
-    virtual void func_v2(Character *owner);
+    virtual void UpdateControl(Character *owner);
 
     /* 20 */ CharacterHandle mTargetHandle;
     /* 28 */ u8 mTurnsOnce;
@@ -91,9 +91,9 @@ class ControlMove : public Control {
 public:
     ControlMove();
     virtual ~ControlMove();
-    virtual void func_v2(Character *owner);
-    virtual s32 func_v3();
-    virtual s32 func_v4();
+    virtual void UpdateControl(Character *owner);
+    virtual s32 GetMoveX();
+    virtual s32 GetMoveY();
     virtual BOOL IsDone();
     void PlayMoveFgm(Character *character);
     ControlMove(s32 a, s32 b) : mMoveX(0), mMoveY(0), mArriveDistance(b), mMoveFrames(0), mFgmHandle() {
@@ -134,7 +134,7 @@ class ControlWalk : public ControlMove {
 public:
     ControlWalk();
     virtual ~ControlWalk() {}
-    virtual void func_v2(Character *owner);
+    virtual void UpdateControl(Character *owner);
     ControlWalk(Vec3 *a, s32 b);
 };
 
@@ -142,7 +142,7 @@ class ControlWalkPoints : public ControlMove {
 public:
     ControlWalkPoints(s32 pointIndex, s32 endPointIndex, s32 arriveDistance);
     virtual ~ControlWalkPoints() {}
-    virtual void func_v2(Character *owner);
+    virtual void UpdateControl(Character *owner);
 
     /* 5c */ s32 mPointIndex;
     /* 60 */ s32 mEndPointIndex;
@@ -152,7 +152,7 @@ class ControlRun : public ControlMove {
 public:
     ControlRun(Vec3 *a, s32 b, s32 c) : ControlMove(a, b), mRunSpeed(c) {}
     virtual ~ControlRun() {}
-    virtual void func_v2(Character *owner);
+    virtual void UpdateControl(Character *owner);
 
     /* 5c */ s32 mRunSpeed;
 };
@@ -161,7 +161,7 @@ class ControlRunPoints : public ControlMove {
 public:
     ControlRunPoints(s32 pointIndex, s32 endPointIndex, s32 runSpeed, s32 arriveDistance);
     virtual ~ControlRunPoints() {}
-    virtual void func_v2(Character *owner);
+    virtual void UpdateControl(Character *owner);
 
     /* 5c */ s32 mRunSpeed;
     /* 60 */ s32 mPointIndex;
@@ -172,7 +172,7 @@ class ControlRunCurve : public ControlTurn {
 public:
     ControlRunCurve(s32 a, s32 b, s32 c) : ControlTurn(a, 0x3244), mEndHeading(b), mCurveDelayTimer(c) {}
     virtual ~ControlRunCurve() {}
-    virtual void func_v2(Character *owner);
+    virtual void UpdateControl(Character *owner);
 
     /* 20 */ s32 mEndHeading;
     /* 24 */ s32 mCurveDelayTimer;

@@ -186,7 +186,7 @@ void Pokemon::UpdateHealState(Vec3 *velocity) {
             velocity->y = velocity->y + 0x800;
             AddHeadingStep(velocity, speed, mHeading);
             if (HasRisenOutOfView(this) != FALSE) {
-                gModeMgr->func_v79(0);
+                gModeMgr->HideMenuCapturePokemon(0);
                 if (gMapMgr->mCurrentMap != NULL && gMapMgr->mCurrentMap->mCaptureLine != NULL) {
                     SetLineType(gMapMgr->mCurrentMap->mCaptureLine, LINE_TYPE_NORMAL, 0, 0);
                 }
@@ -441,7 +441,7 @@ void Pokemon::UpdateHoldOthersState(Vec3 *velocity) {
             if (gMapMgr->mCurrentMap != NULL) {
                 gMapMgr->mCurrentMap->StopHoldOthers();
             }
-            gModeMgr->func_v79(0);
+            gModeMgr->HideMenuCapturePokemon(0);
             if (gMapMgr->mCurrentMap != NULL && gMapMgr->mCurrentMap->mCaptureLine != NULL) {
                 SetLineType(gMapMgr->mCurrentMap->mCaptureLine, LINE_TYPE_NORMAL, 0, 0);
             }

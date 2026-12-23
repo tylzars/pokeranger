@@ -325,7 +325,7 @@ public:
     virtual Vec3 *GetShapeVelocity() {
         return &mCharacterVelocity;
     }
-    virtual void func_v2(CollCommon *other) {}
+    virtual void OnCollide(CollCommon *other) {}
     virtual void ApplyHitArea(HitArea *area) {}
     virtual void RunTowardHitSource(HitArea *area, Character *source) {}
     virtual BOOL StartRiseAwayState(Character *target) {

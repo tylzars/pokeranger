@@ -129,7 +129,7 @@ void AdvancePaletteAnim(Character *character) {
 }
 
 // Runs every frame: turns the character toward a heading a step at a time, drifting a little the way it faces.
-void ControlTurn::func_v2(Character *owner) {
+void ControlTurn::UpdateControl(Character *owner) {
     s32 angle;
     if (mStartPending != 0) {
         mHeading = owner->GetHeading();
@@ -192,7 +192,7 @@ void ControlTurn::func_v2(Character *owner) {
     mMoveY = MUL_FIXED12_ROUNDED(trig, 0x155);
 }
 
-void ControlTurnChar::func_v2(Character *owner) {
+void ControlTurnChar::UpdateControl(Character *owner) {
     Vec3 position;
     Vec3 toTarget;
     if (IsCharacterHandleValid(&mTargetHandle) != FALSE) {
@@ -202,7 +202,7 @@ void ControlTurnChar::func_v2(Character *owner) {
         if (IsZeroVec(&toTarget) == FALSE) {
             NormalizeVec(&toTarget);
             mTargetHeading = FX_Atan2(-toTarget.x, -toTarget.z);
-            ControlTurn::func_v2(owner);
+            ControlTurn::UpdateControl(owner);
             if (mTurnsOnce != 0 && mDone != 0) {
                 SetCharacterHandle(&mTargetHandle, 0);
             }
@@ -238,7 +238,7 @@ void ControlMove::PlayMoveFgm(Character *character) {
 }
 
 // Runs every frame: walks the character straight to a point and finishes there.
-void ControlMove::func_v2(Character *owner) {
+void ControlMove::UpdateControl(Character *owner) {
     Vec3 toTarget;
     s32 distance;
     if (owner != NULL) {
@@ -302,16 +302,16 @@ void ControlMove::func_v2(Character *owner) {
     PlayMoveFgm(owner);
 }
 
-void ControlWalk::func_v2(Character *owner) {
-    ControlMove::func_v2(owner);
+void ControlWalk::UpdateControl(Character *owner) {
+    ControlMove::UpdateControl(owner);
     s64 scaled = (s64) mMoveX * 0x955 + 0x800;
     mMoveX = scaled >> 12;
     scaled = (s64) mMoveY * 0x955 + 0x800;
     mMoveY = scaled >> 12;
 }
 
-void ControlRun::func_v2(Character *owner) {
-    ControlMove::func_v2(owner);
+void ControlRun::UpdateControl(Character *owner) {
+    ControlMove::UpdateControl(owner);
     mMoveX = (((s64) mMoveX << 12) + 0x800) >> 12;
     mMoveY = (((s64) mMoveY << 12) + 0x800) >> 12;
     if (mRunSpeed != 0 && owner->mCharacterSpeed != 0) {
@@ -327,9 +327,9 @@ ControlWalkPoints::ControlWalkPoints(s32 pointIndex, s32 endPointIndex, s32 arri
     mTargetPosition = GetMapMgrPointPosition(gMapMgr, mPointIndex);
 }
 
-void ControlWalkPoints::func_v2(Character *owner) {
+void ControlWalkPoints::UpdateControl(Character *owner) {
     while (1) {
-        ControlMove::func_v2(owner);
+        ControlMove::UpdateControl(owner);
         if (mDone == 0) {
             break;
         }
@@ -353,10 +353,10 @@ ControlRunPoints::ControlRunPoints(s32 pointIndex, s32 endPointIndex, s32 runSpe
     mTargetPosition = GetMapMgrPointPosition(gMapMgr, mPointIndex);
 }
 
-void ControlRunPoints::func_v2(Character *owner) {
+void ControlRunPoints::UpdateControl(Character *owner) {
     s32 speedRatio;
     while (1) {
-        ControlMove::func_v2(owner);
+        ControlMove::UpdateControl(owner);
         if (mDone == 0) {
             break;
         }
@@ -380,7 +380,7 @@ void ControlRunPoints::func_v2(Character *owner) {
     }
 }
 
-void ControlRunCurve::func_v2(Character *owner) {
+void ControlRunCurve::UpdateControl(Character *owner) {
     if (mCurveDelayTimer > 0) {
         mCurveDelayTimer--;
     } else {
@@ -394,7 +394,7 @@ void ControlRunCurve::func_v2(Character *owner) {
             mTargetHeading = endHeading;
         }
     }
-    ControlTurn::func_v2(owner);
+    ControlTurn::UpdateControl(owner);
     mMoveX = MUL_FIXED12_ROUNDED(mMoveX, 0xcc33);
     mMoveY = MUL_FIXED12_ROUNDED(mMoveY, 0xcc33);
 }
@@ -403,11 +403,11 @@ BOOL ControlTurn::IsDone() {
     return mDone;
 }
 
-s32 ControlTurn::func_v4() {
+s32 ControlTurn::GetMoveY() {
     return mMoveY;
 }
 
-s32 ControlTurn::func_v3() {
+s32 ControlTurn::GetMoveX() {
     return mMoveX;
 }
 
@@ -415,10 +415,10 @@ BOOL ControlMove::IsDone() {
     return mDone;
 }
 
-s32 ControlMove::func_v4() {
+s32 ControlMove::GetMoveY() {
     return mMoveY;
 }
 
-s32 ControlMove::func_v3() {
+s32 ControlMove::GetMoveX() {
     return mMoveX;
 }

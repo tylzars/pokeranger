@@ -68,30 +68,30 @@ void CollideWithFollowing(CollCommon *object) {
                 continue;
             }
             if ((other->mKindBits & object->mTargetMask) != 0) {
-                object->func_v2(other);
+                object->OnCollide(other);
             }
             if ((object->mKindBits & other->mTargetMask) != 0) {
-                other->func_v2(object);
+                other->OnCollide(object);
             }
         } else if (typeBits == 0x24) {
             if (IsOverlappingWithHeightSlack(shape, &other->mShape, COLLISION_HEIGHT_SLACK) == FALSE) {
                 continue;
             }
             if ((other->mKindBits & object->mTargetMask) != 0) {
-                object->func_v2(other);
+                object->OnCollide(other);
             }
             if ((object->mKindBits & other->mTargetMask) != 0) {
-                other->func_v2(object);
+                other->OnCollide(object);
             }
         } else {
             if (DoShapesOverlap(shape, &other->mShape) == FALSE) {
                 continue;
             }
             if ((other->mKindBits & object->mTargetMask) != 0) {
-                object->func_v2(other);
+                object->OnCollide(other);
             }
             if ((object->mKindBits & other->mTargetMask) != 0) {
-                other->func_v2(object);
+                other->OnCollide(object);
             }
         }
     }

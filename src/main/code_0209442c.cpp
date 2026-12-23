@@ -252,7 +252,7 @@ Yakumono::Yakumono(MapObjectSpawnParams *spawnParams, Map *map)
         SetYakumonoAction(this, mListEntry->mRestActionId);
     }
     TPTargetCharacter &base = *this;
-    base.func_v2(this);
+    base.SetTouchOwner(this);
     TPTarget::mTouchPriority = 4;
     if (mDrawDesc != NULL) {
         switch (mDrawDesc->mTouchShape) {

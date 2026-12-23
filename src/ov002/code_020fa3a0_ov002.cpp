@@ -826,7 +826,7 @@ BOOL ModeField::TryRequestCaptureAt(s32 playerIndex, Vec3 *position, Character *
                 characterIdOrBlocked = 0;
             }
             if (characterIdOrBlocked != 0) {
-                gModeMgr->func_v112(playerIndex, scriptId, 0, 0);
+                gModeMgr->QueueScript(playerIndex, scriptId, 0, 0);
                 return FALSE;
             }
         }
@@ -867,7 +867,7 @@ void ModeField::StartScriptThread(s32 playerIndex, s32 script, Character *owner)
     StartPartyScriptThread(gScriptMgr, script, playerIndex, owner);
 }
 
-void ModeField::func_v112(s32 playerIndex, s32 script, Character *owner, u8 lowPriority) {
+void ModeField::QueueScript(s32 playerIndex, s32 script, Character *owner, u8 lowPriority) {
     FieldPlayer *player = mPlayers[playerIndex];
     if (player != NULL) {
         player->QueueScript(script, owner, lowPriority);
@@ -1542,7 +1542,7 @@ s32 ModeField::StartTouchWhileIdle(s32 playerIndex, ScreenPoint *touchPos, TPTar
         nextSelectedMember = player->mSelectedMember.GetCharacter();
         player->mSelectionTimer = 240;
         if (touched != NULL) {
-            touchedCharacter = touched->func_v3();
+            touchedCharacter = touched->GetTouchOwner();
         } else {
             touchedCharacter = NULL;
         }
@@ -1754,7 +1754,7 @@ BOOL ModeField::UpdateTouchWhileIdle(s32 playerIndex, TPTarget *touched) {
         player->mSelectionTimer = 240;
         heldCharacter = player->mPressedCharacter.GetCharacter();
         if (touched != NULL) {
-            touchedCharacter = touched->func_v3();
+            touchedCharacter = touched->GetTouchOwner();
         } else {
             touchedCharacter = NULL;
         }
@@ -1918,7 +1918,7 @@ BOOL ModeField::StopTouchWhileIdle(s32 playerIndex, TPTarget *touched) {
         nextActionObject = player->mActionObject.GetCharacter();
         nextSelectedMember = player->mSelectedMember.GetCharacter();
         pressedCharacter = player->mPressedCharacter.GetCharacter();
-        releasedCharacter = touched != NULL ? touched->func_v3() : 0;
+        releasedCharacter = touched != NULL ? touched->GetTouchOwner() : 0;
         if (pressedCharacter != NULL) {
             if (releasedCharacter == NULL) {
                 if (pressedCharacter->GetCharacterKind() == 4) {
@@ -1990,7 +1990,7 @@ s32 ModeField::StartTouchWhileHelping(s32 playerIndex, TPTarget *touched) {
     Character *touchedCharacter;
     if (player->IsHelpIdle() != FALSE) {
         player->mSelectionTimer = 0xf0;
-        touchedCharacter = touched != NULL ? touched->func_v3() : 0;
+        touchedCharacter = touched != NULL ? touched->GetTouchOwner() : 0;
         if (touchedCharacter == NULL) {
             player->ClearSelectionsIfIdle(0);
         } else if (touchedCharacter->GetCharacterKind() == 4) {
@@ -2026,7 +2026,7 @@ BOOL ModeField::UpdateTouchWhileHelping(s32 playerIndex, TPTarget *touched) {
     if (player->IsHelpIdle() != FALSE) {
         player->mSelectionTimer = 0xf0;
         SetCharacterKindOutline(&player->mPointedCharacter, FALSE);
-        SetCharacterHandle(&player->mPointedCharacter, touched != NULL ? touched->func_v3() : 0);
+        SetCharacterHandle(&player->mPointedCharacter, touched != NULL ? touched->GetTouchOwner() : 0);
         SetCharacterKindOutline(&player->mPressedCharacter, TRUE);
         SetCharacterKindOutline(&player->mSelectedMember, TRUE);
         SetCharacterKindOutline(&player->mActionObject, TRUE);
@@ -2046,7 +2046,7 @@ s32 ModeField::StartTouchWhileCapturing(s32 playerIndex, TPTarget *touched) {
     Character *touchedCharacter;
     if (player->IsHelpIdle() != FALSE) {
         player->mSelectionTimer = 0xf0;
-        touchedCharacter = touched != NULL ? touched->func_v3() : 0;
+        touchedCharacter = touched != NULL ? touched->GetTouchOwner() : 0;
         if (touchedCharacter == NULL) {
             if (player->mCaptureMap != NULL) {
                 player->mCaptureMap->PickPokemon(0);
@@ -2085,7 +2085,7 @@ s32 ModeField::StartTouchWhileInTrial(s32 playerIndex, TPTarget *touched) {
     FieldPlayer *player = mPlayers[playerIndex];
     Character *touchedCharacter;
     if (player != NULL && player->mTrial->mHasMap != 0) {
-        touchedCharacter = touched != NULL ? touched->func_v3() : 0;
+        touchedCharacter = touched != NULL ? touched->GetTouchOwner() : 0;
         if (touchedCharacter == NULL) {
             if (GetTrialMap(player->mTrial) != NULL) {
                 GetTrialMap(player->mTrial)->PickPokemon(0);
@@ -2119,7 +2119,7 @@ s32 ModeField::StartTouchWhileOnPartyMap(s32 playerIndex, TPTarget *touched) {
     s32 result = 0;
     s32 pickResult;
     if (player != NULL) {
-        Character *touchedCharacter = touched != NULL ? touched->func_v3() : 0;
+        Character *touchedCharacter = touched != NULL ? touched->GetTouchOwner() : 0;
         if (touchedCharacter != NULL) {
             pickResult = player->mPartyMap->PickPokemon(touchedCharacter);
             if (pickResult == 3 || pickResult == 4) {
@@ -2897,7 +2897,7 @@ BOOL ModeField::AddUsedPokemon(s32 playerIndex, Pokemon *pokemon, s32 entryKind)
     return FALSE;
 }
 
-BOOL ModeField::func_v78(s32 playerIndex, Pokemon *pokemon) {
+BOOL ModeField::ShowMenuCapturePokemon(s32 playerIndex, Pokemon *pokemon) {
     FieldPlayer *player = mPlayers[playerIndex];
     s32 speciesNo;
     s32 species;
@@ -2918,7 +2918,7 @@ BOOL ModeField::func_v78(s32 playerIndex, Pokemon *pokemon) {
     return FALSE;
 }
 
-BOOL ModeField::func_v79(s32 playerIndex) {
+BOOL ModeField::HideMenuCapturePokemon(s32 playerIndex) {
     FieldPlayer *player = mPlayers[playerIndex];
     MenuBase *menu;
     if (player != NULL) {
@@ -2935,7 +2935,7 @@ BOOL ModeField::func_v79(s32 playerIndex) {
     return FALSE;
 }
 
-void ModeField::func_v80(s32 playerIndex) {
+void ModeField::RequestLineupToggle(s32 playerIndex) {
     FieldPlayer *player = mPlayers[playerIndex];
     if (player != NULL) {
         if (player->mState == FIELD_PLAYER_STATE_CAPTURE) {
@@ -8344,7 +8344,7 @@ BOOL FieldPlayer::RequestMapChangeByEntry(s32 mapId, s32 recordIndex) {
                     gModeMgr->StartScriptThread(mPlayerIndex, scriptId, 0);
                     ExecNewScriptThreads(gScriptMgr);
                 } else {
-                    gModeMgr->func_v112(mPlayerIndex, scriptId, NULL, 0);
+                    gModeMgr->QueueScript(mPlayerIndex, scriptId, NULL, 0);
                 }
             }
             if (waitsScript == 0) {
@@ -8373,7 +8373,7 @@ BOOL FieldPlayer::RequestMapChangeByName(s32 mapId, const char *recordName, s32 
                     gModeMgr->StartScriptThread(mPlayerIndex, scriptId, 0);
                     ExecNewScriptThreads(gScriptMgr);
                 } else {
-                    gModeMgr->func_v112(mPlayerIndex, scriptId, NULL, 0);
+                    gModeMgr->QueueScript(mPlayerIndex, scriptId, NULL, 0);
                 }
             }
             if (waitsScript == 0) {
@@ -8418,7 +8418,7 @@ BOOL FieldPlayer::RequestMapChangeWithCharacter(s32 mapId, Character *character,
                     gModeMgr->StartScriptThread(mPlayerIndex, scriptId, 0);
                     ExecNewScriptThreads(gScriptMgr);
                 } else {
-                    gModeMgr->func_v112(mPlayerIndex, scriptId, NULL, 0);
+                    gModeMgr->QueueScript(mPlayerIndex, scriptId, NULL, 0);
                 }
             }
             if (waitsScript == 0) {
@@ -10067,7 +10067,7 @@ BOOL FieldPlayer::UpdateDelayedScripts() {
         if (mDelayedScriptTimer != 0) {
             mDelayedScriptTimer--;
         } else {
-            gModeMgr->func_v112(mPlayerIndex, scriptId, NULL, 0);
+            gModeMgr->QueueScript(mPlayerIndex, scriptId, NULL, 0);
             mDelayedScriptId = 0;
             return TRUE;
         }
@@ -10081,7 +10081,7 @@ BOOL FieldPlayer::UpdateDelayedScripts() {
                     if (mIdleScriptTimer != 0) {
                         mIdleScriptTimer--;
                     } else {
-                        gModeMgr->func_v112(mPlayerIndex, mIdleScriptId, NULL, 0);
+                        gModeMgr->QueueScript(mPlayerIndex, mIdleScriptId, NULL, 0);
                         mIdleScriptId = 0;
                         return TRUE;
                     }
@@ -10843,7 +10843,7 @@ ModeField::TPTargetHpgauge::TPTargetHpgauge() {
 
 ModeField::TPTargetHpgauge::~TPTargetHpgauge() {}
 
-s32 ModeField::TPTargetHpgauge::func_v4(s32 touchX, s32 touchY) {
+s32 ModeField::TPTargetHpgauge::ContainsPoint(s32 touchX, s32 touchY) {
     return IsPointOnHpGaugeDisk(&gMenuMgr->mHpGauge, touchX, touchY);
 }
 

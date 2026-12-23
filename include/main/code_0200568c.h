@@ -29,7 +29,7 @@ public:
     CollCommon();
     CollCommon(u8 kindBits, Character *owner);
     virtual ~CollCommon();
-    virtual void func_v2(CollCommon *a);
+    virtual void OnCollide(CollCommon *a);
     virtual BOOL CanCollideWithPlayer() {
         return TRUE;
     }

@@ -579,7 +579,7 @@ public:
     public:
         TPTargetHpgauge();
         virtual ~TPTargetHpgauge();
-        virtual s32 func_v4(s32 touchX, s32 touchY);
+        virtual s32 ContainsPoint(s32 touchX, s32 touchY);
         virtual BOOL TryTouch(s32 playerIndex, s32 mode);
     };
 
@@ -665,9 +665,9 @@ public:
     virtual void SetCaptureBlockScript(s32 playerIndex, s32 scriptId);
     virtual BOOL PickLineupPokemon(s32 playerIndex, Pokemon *character);
     virtual BOOL AddUsedPokemon(s32 playerIndex, Pokemon *pokemon, s32 entryKind);
-    virtual BOOL func_v78(s32 playerIndex, Pokemon *pokemon);
-    virtual BOOL func_v79(s32 playerIndex);
-    virtual void func_v80(s32 playerIndex);
+    virtual BOOL ShowMenuCapturePokemon(s32 playerIndex, Pokemon *pokemon);
+    virtual BOOL HideMenuCapturePokemon(s32 playerIndex);
+    virtual void RequestLineupToggle(s32 playerIndex);
     virtual void RequestCaptureEnd(s32 playerIndex);
     virtual void SetOverrideSoundSeq(s32 seqId, s32 fadeFrames);
     virtual void SetBaseSoundSeq(s32 seqId, s32 fadeFrames);
@@ -699,7 +699,7 @@ public:
     virtual BOOL IsHealDone(s32 playerIndex);
     virtual void SetRestartScript(s32 playerIndex);
     virtual void StartScriptThread(s32 playerIndex, s32 script, Character *owner);
-    virtual void func_v112(s32 playerIndex, s32 script, Character *owner, u8 lowPriority);
+    virtual void QueueScript(s32 playerIndex, s32 script, Character *owner, u8 lowPriority);
     virtual BOOL RequestMenu(s32 request, s32 requestArg1, s32 requestArg2, s32 flag);
     virtual s32 GetReleaseCount(s32 playerIndex);
     virtual void RequestRecall(s32 playerIndex);

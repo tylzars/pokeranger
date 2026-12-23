@@ -857,22 +857,22 @@ void ModeMgr::RequestCaptureEnd(s32 player) {
     }
 }
 
-void ModeMgr::func_v80(s32 player) {
+void ModeMgr::RequestLineupToggle(s32 player) {
     if (mCurrentMode != NULL) {
-        mCurrentMode->func_v80(player);
+        mCurrentMode->RequestLineupToggle(player);
     }
 }
 
-BOOL ModeMgr::func_v79(s32 player) {
+BOOL ModeMgr::HideMenuCapturePokemon(s32 player) {
     if (mCurrentMode != NULL) {
-        return mCurrentMode->func_v79(player);
+        return mCurrentMode->HideMenuCapturePokemon(player);
     }
     return FALSE;
 }
 
-BOOL ModeMgr::func_v78(s32 player, Pokemon *character) {
+BOOL ModeMgr::ShowMenuCapturePokemon(s32 player, Pokemon *character) {
     if (mCurrentMode != NULL) {
-        return mCurrentMode->func_v78(player, character);
+        return mCurrentMode->ShowMenuCapturePokemon(player, character);
     }
     return FALSE;
 }
@@ -1413,13 +1413,13 @@ s32 ModeBase::GetSoundSeqId() {
 
 void ModeBase::RequestCaptureEnd(s32 player) {}
 
-void ModeBase::func_v80(s32 player) {}
+void ModeBase::RequestLineupToggle(s32 player) {}
 
-BOOL ModeBase::func_v79(s32 player) {
+BOOL ModeBase::HideMenuCapturePokemon(s32 player) {
     return FALSE;
 }
 
-BOOL ModeBase::func_v78(s32 player, Pokemon *character) {
+BOOL ModeBase::ShowMenuCapturePokemon(s32 player, Pokemon *character) {
     return FALSE;
 }
 

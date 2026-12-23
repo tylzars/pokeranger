@@ -11,11 +11,11 @@ const u16 *GetToonTable();
 
 class ControlWait : public Control {
 public:
-    virtual void func_v2(Character *owner) {}
-    virtual s32 func_v3() {
+    virtual void UpdateControl(Character *owner) {}
+    virtual s32 GetMoveX() {
         return 0;
     }
-    virtual s32 func_v4() {
+    virtual s32 GetMoveY() {
         return 0;
     }
 };
@@ -25,11 +25,11 @@ public:
     virtual s32 GetScriptControlId() {
         return 0x8000;
     }
-    virtual void func_v2(Character *owner) {}
-    virtual s32 func_v3() {
+    virtual void UpdateControl(Character *owner) {}
+    virtual s32 GetMoveX() {
         return 0;
     }
-    virtual s32 func_v4() {
+    virtual s32 GetMoveY() {
         return 0;
     }
 };

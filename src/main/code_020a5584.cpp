@@ -224,7 +224,7 @@ s32 FindNearestPlayerIndex(Vec3 *position, s32 range) {
     return nearestIndex;
 }
 
-void ScriptControlRandomDir::func_v2(Character *ownerAddress) {
+void ScriptControlRandomDir::UpdateControl(Character *ownerAddress) {
     Character *character = ownerAddress;
     if (mPickTimer > 0) {
         mPickTimer--;
@@ -246,14 +246,14 @@ void ScriptControlRandomDir::func_v2(Character *ownerAddress) {
         mPickTimer = RandomBelow(&gMapMgr->mRandom, 0x4b0) + 0x258;
     }
     if (mDone == 0) {
-        ControlTurn::func_v2(ownerAddress);
+        ControlTurn::UpdateControl(ownerAddress);
     } else {
         mMoveX = 0;
         mMoveY = 0;
     }
 }
 
-void ScriptControlLookPlayer::func_v2(Character *ownerAddress) {
+void ScriptControlLookPlayer::UpdateControl(Character *ownerAddress) {
     Character *character = ownerAddress;
     mCallCount = mCallCount + 1;
     if ((mCallCount & 1) != 0) {
@@ -264,7 +264,7 @@ void ScriptControlLookPlayer::func_v2(Character *ownerAddress) {
         s32 i = FindNearestPlayerIndex(character->GetPosition(), 0x8000);
         if (i != 1) {
             SetCharacterHandle(&mTargetHandle, GetPlayerCharacter(&gGameData->mParties[i]));
-            ControlTurnChar::func_v2(ownerAddress);
+            ControlTurnChar::UpdateControl(ownerAddress);
             mLookingAtPlayer = 1;
         } else {
             mMoveX = 0;
@@ -275,7 +275,7 @@ void ScriptControlLookPlayer::func_v2(Character *ownerAddress) {
 }
 
 // Wanders about the spot it started from, picking a new point there every few seconds.
-void ScriptControlRandomWalk::func_v2(Character *ownerAddress) {
+void ScriptControlRandomWalk::UpdateControl(Character *ownerAddress) {
     Character *character = ownerAddress;
     if (mHomePending != 0) {
         mHomePending = FALSE;
@@ -317,7 +317,7 @@ void ScriptControlRandomWalk::func_v2(Character *ownerAddress) {
         mTargetPosition.z += NextRandomBelow(&gMapMgr->mRandom, span) - range;
         mDone = 0;
     }
-    ControlWalk::func_v2(ownerAddress);
+    ControlWalk::UpdateControl(ownerAddress);
 }
 
 void ScriptControlRandomWalk::SaveState(ScriptControlState *state) {

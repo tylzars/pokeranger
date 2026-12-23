@@ -11,9 +11,9 @@ public:
     virtual ~Control() {
         mInUse = 0;
     }
-    virtual void func_v2(Character *a) = 0;
-    virtual s32 func_v3() = 0;
-    virtual s32 func_v4() = 0;
+    virtual void UpdateControl(Character *a) = 0;
+    virtual s32 GetMoveX() = 0;
+    virtual s32 GetMoveY() = 0;
     virtual BOOL IsDone() {
         return TRUE;
     }

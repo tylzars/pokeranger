@@ -25,9 +25,9 @@ class TPTarget {
 public:
     TPTarget();
     virtual ~TPTarget();
-    virtual void func_v2(Character *owner);
-    virtual Character *func_v3();
-    virtual s32 func_v4(s32 touchX, s32 touchY) {
+    virtual void SetTouchOwner(Character *owner);
+    virtual Character *GetTouchOwner();
+    virtual s32 ContainsPoint(s32 touchX, s32 touchY) {
         return 0;
     }
     virtual void UpdateTouchArea() {}
@@ -58,10 +58,10 @@ public:
     TPTargetCharacter() {
         mTouchOwner = NULL;
     }
-    virtual void func_v2(Character *owner) {
+    virtual void SetTouchOwner(Character *owner) {
         mTouchOwner = owner;
     }
-    virtual Character *func_v3() {
+    virtual Character *GetTouchOwner() {
         return mTouchOwner;
     }
 

@@ -231,7 +231,7 @@ struct Yakumono : public Character {
     virtual void Draw();
     virtual BOOL TryTouch(s32 playerIndex, s32 mode);
     virtual Vec3 GetEffectOffset();
-    virtual void func_v2(CollCommon *other);
+    virtual void OnCollide(CollCommon *other);
     virtual void ApplyHitArea(HitArea *area);
     virtual Vec3 GetCellRectCorner(s32 corner);
     virtual void UpdateTouchArea();

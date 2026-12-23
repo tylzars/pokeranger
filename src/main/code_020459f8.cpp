@@ -34,8 +34,8 @@ void TPTargetMgr::SetHoldAfterDrag(s32 playerIndex, u8 holdAfterDrag) {}
 
 void TPTargetMgr::StartDrag(s32 index) {}
 
-Character *TPTarget::func_v3() {
+Character *TPTarget::GetTouchOwner() {
     return NULL;
 }
 
-void TPTarget::func_v2(Character *owner) {}
+void TPTarget::SetTouchOwner(Character *owner) {}

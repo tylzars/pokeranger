@@ -78,7 +78,7 @@ public:
     virtual void DrawCharacter();
     virtual void UpdateTouchArea();
     virtual BOOL TryTouch(s32 playerIndex, s32 mode);
-    virtual void func_v2(CollCommon *other);
+    virtual void OnCollide(CollCommon *other);
     Item *GetNextItem();
 
     /* 480 */ MapItemList *mList;

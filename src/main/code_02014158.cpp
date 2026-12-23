@@ -31,7 +31,7 @@ static inline InputState *GetPlayerKeyState(PlayerPad *pad) {
 }
 
 // Turns the pad keys or the stylus position into this call's move.
-void PlayerPad::func_v2(Character *owner) {
+void PlayerPad::UpdateControl(Character *owner) {
     Character *character = owner;
     ScreenPoint screenPosCopy;
     ScreenPoint screenPos;

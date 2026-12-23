@@ -6737,7 +6737,7 @@ s32 MenuPokemon::UpdateScreen() {
         case MENU_POKEMON_STATE_CLOSE:
             if (IsMenuCloseDone() != FALSE) {
                 if (mMenuId == MENU_ID_POKEMON_FROM_CAPTURE) {
-                    gModeMgr->func_v80(0);
+                    gModeMgr->RequestLineupToggle(0);
                 }
                 mParams.mTitleIconX = 24;
                 mParams.mTitleIconY = -32;
@@ -11985,7 +11985,7 @@ s32 MenuCapture::UpdateMenu() {
                     case MENU_ICON_KIND_MODORU:
                     case MENU_ICON_KIND_PEN2:
                     case MENU_ICON_KIND_MODORU2:
-                        gModeMgr->func_v80(0);
+                        gModeMgr->RequestLineupToggle(0);
                         CloseMenuIcons(&menu->mMenuIcons, (u8) menu->mPickedIcon, MENU_ICON_STATE_RETURN_UNSCALED,
                                        MENU_ICON_STATE_RETURN_UNSCALED, 2, 4, 4);
                         menu->mState = MENU_CAPTURE_STATE_CLOSE;
