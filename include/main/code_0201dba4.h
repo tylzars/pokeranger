@@ -49,7 +49,7 @@ extern "C" char SDK_OVERLAY_OV000_ID[];
 
 struct Unk02003260A;
 struct SaveData;
-struct Unk020fb90cC;
+struct TrialParams;
 class Unk0210b404B;
 class Pokemon;
 struct ModeBank;
@@ -154,7 +154,7 @@ public:
     virtual s32 ForceCaptureAt(s32 b, Vec3 *c, Unk0210b404B *d);
     virtual s32 RequestCapture(CaptureRequest *b);
     virtual s32 *GetCaptureResult(s32 a);
-    virtual s32 RequestTrial(Unk020fb90cC *b);
+    virtual s32 RequestTrial(TrialParams *b);
     virtual u8 *GetTrialResult(s32 a);
     virtual u8 *GetCompeResult(s32 a);
     virtual void RequestTelop(s32 a, s32 b);
@@ -449,7 +449,7 @@ public:
     virtual s32 ForceCaptureAt(s32 b, Vec3 *c, Unk0210b404B *d);
     virtual s32 RequestCapture(CaptureRequest *b);
     virtual s32 *GetCaptureResult(s32 a);
-    virtual s32 RequestTrial(Unk020fb90cC *b);
+    virtual s32 RequestTrial(TrialParams *b);
     virtual u8 *GetTrialResult(s32 a);
     virtual u8 *GetCompeResult(s32 a);
     virtual void RequestTelop(s32 a, s32 b);

@@ -72,7 +72,7 @@ void Pokemon::SetRecordAnim() {
 // Rock the roll angle from side to side with random pauses
 void Pokemon::UpdateWobble() {
     s32 g;
-    if (mUnk_714 == 0) {
+    if (mStateExtraValue == 0) {
         mStateValue = mStateValue + 1;
         s32 b = mRecord->mUnk_24->mUnk_0a;
         s32 c = (s16) mAngle;
@@ -84,9 +84,9 @@ void Pokemon::UpdateWobble() {
         mPivotX = f;
         mPivotY = e;
         if ((mStateValue - 2) % 16 == 0) {
-            mUnk_714 = (u8) MapRandomBelow(20);
+            mStateExtraValue = (u8) MapRandomBelow(20);
         }
     } else {
-        mUnk_714 = mUnk_714 - 1;
+        mStateExtraValue = mStateExtraValue - 1;
     }
 }

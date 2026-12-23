@@ -215,8 +215,8 @@ void Pokemon::ApplyHit(u32 flags, Unk020655e0 *source) {
             if (state == 67 || state == 69) {
                 break;
             }
-            mUnk_714 = source->mUnk_34->mUnk_2e8;
-            if (mUnk_714 >= 0x1000) {
+            mStateExtraValue = source->mUnk_34->mUnk_2e8;
+            if (mStateExtraValue >= 0x1000) {
                 StopEffects();
                 mStateValue = time10 + GetHitEffectBonus(source) / 10;
                 StopHitEffect(source);

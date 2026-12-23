@@ -131,7 +131,7 @@ void Pokemon::UpdateCirclingState(Vec3 *velocity) {
         case 1:
             if (IsAnimEnding(&mAnim, mData) != 0) {
                 SetAnimation(3);
-                mUnk_6a0 = mRecord->mUnk_28->mUnk_07;
+                mAttackStrength = mRecord->mUnk_28->mUnk_07;
                 mHitKind = 2;
                 facingOffset = GetFacingPointOffset(GetFacing());
                 offsetPtr = &facingOffset;
@@ -250,7 +250,7 @@ void Pokemon::UpdateTransformState(Vec3 *velocity) {
                     SetPokemonSpecies(
                         this, (IsCharacterHandleValid(&mOtherObject) != 0 ? mOtherObject : NULL)->GetCharacterId());
                     SetAnimation(0);
-                    mUnk_633 = 1;
+                    mTransformed = 1;
                     time = mNoActionTimer;
                     if (time < 240) {
                         mNoActionTimer = 240;
@@ -271,13 +271,13 @@ void Pokemon::UpdateOutAndBackState(Vec3 *velocity) {
             SetAnimation(5);
             mAnim.mStepsPerCall = 2;
             mStateValue = vfunc_08()->x;
-            mUnk_714 = vfunc_08()->z;
+            mStateExtraValue = vfunc_08()->z;
             mStateTimer = 180;
             mStep = 1;
             break;
         case 1:
             direction = GetAngleVector(MapRandomSigned(12868));
-            SetVec(&target, mStateValue + direction.x * 6, 0, mUnk_714 + direction.z * 6);
+            SetVec(&target, mStateValue + direction.x * 6, 0, mStateExtraValue + direction.z * 6);
             mTarget.x = target.x;
             mTarget.y = target.y;
             mTarget.z = target.z;
@@ -288,7 +288,7 @@ void Pokemon::UpdateOutAndBackState(Vec3 *velocity) {
             break;
         case 2:
             if (AdvanceMove(velocity, 4000) != 0) {
-                SetVec(&homePoint, mStateValue, 0, mUnk_714);
+                SetVec(&homePoint, mStateValue, 0, mStateExtraValue);
                 mTarget.x = homePoint.x;
                 mTarget.y = homePoint.y;
                 mTarget.z = homePoint.z;
@@ -316,7 +316,7 @@ void Pokemon::UpdateShakeState(Vec3 *velocity) {
     switch (mStep) {
         case 0:
             func_020426a4();
-            mUnk_6a0 = mRecord->mUnk_28->mUnk_07;
+            mAttackStrength = mRecord->mUnk_28->mUnk_07;
             if (mAnimData10 != 0) {
                 SetAnimation(10);
                 mStep = 1;
@@ -349,7 +349,7 @@ void Pokemon::UpdateShakeState(Vec3 *velocity) {
                 SetState(2);
                 return;
             }
-            mUnk_65e = 1;
+            mHitsLineAnywhere = 1;
             time = mStateTimer;
             if (time == 0) {
                 mStateTimer = 30;
@@ -365,7 +365,7 @@ void Pokemon::UpdateDropShakeState(Vec3 *velocity) {
     u16 *q;
     switch (mStep) {
         case 0:
-            mUnk_6a0 = mRecord->mUnk_28->mUnk_07;
+            mAttackStrength = mRecord->mUnk_28->mUnk_07;
             if (vfunc_08()->y > 0) {
                 SetAnimation(13);
                 mAnim.mStepsPerCall = 2;
@@ -411,7 +411,7 @@ void Pokemon::UpdateDropShakeState(Vec3 *velocity) {
             }
             break;
         case 100:
-            mUnk_65e = 1;
+            mHitsLineAnywhere = 1;
             if (IsAnimEnding(&mAnim, mData) != 0) {
                 SetAnimation(0);
                 time = mNoActionTimer;
@@ -490,7 +490,7 @@ void Pokemon::UpdatePulseKiriOffState(Vec3 *velocity) {
                 SetMapWeatherPulseKiri(&mUnk_00->mWeather, 0, 60);
                 SetAnimation(3);
                 mStateTimer = 0;
-                mUnk_61e = 2;
+                mStateCounter = 2;
                 mStep = 2;
             }
             break;
@@ -510,8 +510,8 @@ void Pokemon::UpdatePulseKiriOffState(Vec3 *velocity) {
                 mStateTimer = 20;
             }
             if (IsAnimEnding(&mAnim, mData) != 0) {
-                mUnk_61e--;
-                if (mUnk_61e <= 0) {
+                mStateCounter--;
+                if (mStateCounter <= 0) {
                     time = mNoActionTimer;
                     if (time < 120) {
                         mNoActionTimer = 120;
@@ -532,7 +532,7 @@ void Pokemon::UpdateTurningEffectState(Vec3 *velocity) {
         case 0:
             SetAnimation(5);
             mStateTimer = 0;
-            mUnk_61e = 1;
+            mStateCounter = 1;
             mStep = 1;
             return;
         case 1:
@@ -551,8 +551,8 @@ void Pokemon::UpdateTurningEffectState(Vec3 *velocity) {
                 mStateTimer = 20;
             }
             if (IsAnimEnding(&mAnim, mData) != 0) {
-                mUnk_61e--;
-                if (mUnk_61e <= 0) {
+                mStateCounter--;
+                if (mStateCounter <= 0) {
                     s32 time = GetNoActionTime();
                     if (mNoActionTimer < time) {
                         mNoActionTimer = time;
@@ -689,13 +689,13 @@ void Pokemon::UpdateRandomEffectState(Vec3 *velocity) {
             if (IsAnimEnding(&mAnim, mData) != 0) {
                 mSpeciesTimerExpired = 0;
                 choice = MapRandomBelow(3);
-                if (choice == mUnk_6f2) {
+                if (choice == mPrevEffectChoice) {
                     choice++;
                     if ((s32) choice >= 3) {
                         choice = 0;
                     }
                 }
-                mUnk_6f2 = choice;
+                mPrevEffectChoice = choice;
                 if (GetCharacterId() == 7) {
                     mSpeciesTimer = MapRandomBelow(60) + 600;
                     switch (choice) {
@@ -745,8 +745,8 @@ void Pokemon::UpdateStartEffectSeriesState(Vec3 *velocity) {
             break;
         case 1:
             if (IsAnimEnding(&mAnim, mData) != 0) {
-                mUnk_704 = 75;
-                mUnk_706 = 1;
+                mEffectSeriesInterval = 75;
+                mEffectSeriesTimer = 1;
                 SetAnimation(0);
                 SetState(2);
             }

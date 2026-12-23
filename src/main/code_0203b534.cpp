@@ -55,7 +55,7 @@ int Pokemon::PickKind0IdleState() {
             case 14:
                 return PickOtherAsTarget();
             case 9:
-                if (mUnk_680 == 0) {
+                if (mActionEffectTimer == 0) {
                     return 35;
                 }
                 break;
@@ -64,7 +64,7 @@ int Pokemon::PickKind0IdleState() {
             case 10: {
                 s32 d = GetPlayerDistance();
                 if (d < GetFarDistance()) {
-                    if ((s32) mUnk_672 > 0) {
+                    if ((s32) mSpawnsRemaining > 0) {
                         d = GetHomeDistance();
                         if (d > 0x2000) {
                             if (d < GetFarDistance()) {
@@ -179,7 +179,7 @@ int Pokemon::TryKind1Follow(int turnToPlayer) {
     posForX = vfunc_08();
     posForZ = vfunc_08();
     followXOrDistance = ComputeLength2D(posForX->x - followXOrDistance, posForZ->z - followZ);
-    if (mFollowSettled != 0 && mUnk_662 != 0) {
+    if (mFollowSettled != 0 && mFollowsAtSide != 0) {
         if (followXOrDistance <= GetPlayerDistance()) {
             mFollowSettled = FALSE;
         }
@@ -194,7 +194,7 @@ int Pokemon::TryKind1Follow(int turnToPlayer) {
             return TRUE;
         }
     } else {
-        if (mFollowSettled == 0 && mUnk_662 == 0) {
+        if (mFollowSettled == 0 && mFollowsAtSide == 0) {
             mFollowSettled = TRUE;
         }
         mAnim.mStepsPerCall = 1;

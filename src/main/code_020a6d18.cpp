@@ -35,15 +35,15 @@ void StartTrial(Trial *trial) {
         command++;
     }
     if (command->mVariant == 1) {
-        if (gModeMgr->mUnk_08.IsSoundGroupLoadedBelowKind3(6) == 0) {
-            gModeMgr->mUnk_08.UnloadSoundGroupsFromKind1();
-            gModeMgr->mUnk_08.LoadKind1SoundGroup(6);
+        if (gModeMgr->mSoundLoad.IsSoundGroupLoadedBelowKind3(6) == 0) {
+            gModeMgr->mSoundLoad.UnloadSoundGroupsFromKind1();
+            gModeMgr->mSoundLoad.LoadKind1SoundGroup(6);
         }
         SkipTrialMapSetup(trial);
     } else if (command->mVariant == 2) {
-        if (gModeMgr->mUnk_08.IsSoundGroupLoadedBelowKind3(10) == 0) {
-            gModeMgr->mUnk_08.UnloadSoundGroupsFromKind1();
-            gModeMgr->mUnk_08.LoadKind1SoundGroup(10);
+        if (gModeMgr->mSoundLoad.IsSoundGroupLoadedBelowKind3(10) == 0) {
+            gModeMgr->mSoundLoad.UnloadSoundGroupsFromKind1();
+            gModeMgr->mSoundLoad.LoadKind1SoundGroup(10);
         }
         SetupTrialMap(trial);
     }

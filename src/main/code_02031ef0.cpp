@@ -53,7 +53,7 @@ void Pokemon::UpdateState64(Vec3 *move) {
             ClearCaptureBlockedFlag();
             SetMoveAnimation();
             mAnim.mStepsPerCall = 2;
-            mUnk_61e = mStateValue;
+            mStateCounter = mStateValue;
             mStateTimer = 0;
             mStep = 1;
             break;
@@ -72,9 +72,9 @@ void Pokemon::UpdateState64(Vec3 *move) {
             if ((mUpdateFrames & 0x1f) == 0) {
                 func_020425e0();
             }
-            if (mUnk_61e != 0) {
-                mUnk_61e--;
-                if (mUnk_61e == 0) {
+            if (mStateCounter != 0) {
+                mStateCounter--;
+                if (mStateCounter == 0) {
                     SetEffect152(0);
                     SetAnimation(0);
                     SetState(2);
@@ -106,17 +106,17 @@ void Pokemon::UpdateFloatState(Vec3 *move) {
             ClearCaptureBlockedFlag();
             SetAnimation(0);
             mStateTimer = 20;
-            mUnk_718 = 0;
+            mLineLoopCount = 0;
             EffectHandleResult startHandle = SpawnSizedEffectPart(0);
             mStateEffect = startHandle;
-            SetEffectUniformScale(&mStateEffect, mUnk_714);
+            SetEffectUniformScale(&mStateEffect, mStateExtraValue);
             mStep = 1;
             break;
         case 1:
             if (mStateTimer == 0) {
                 EffectHandleResult partHandle = SpawnSizedEffectPart(1);
                 mStateEffect = partHandle;
-                SetEffectUniformScale(&mStateEffect, mUnk_714);
+                SetEffectUniformScale(&mStateEffect, mStateExtraValue);
                 mStateTimer = mStateValue;
                 mStep = 2;
             }
@@ -124,8 +124,8 @@ void Pokemon::UpdateFloatState(Vec3 *move) {
         case 2:
             if (mStateTimer != 0) {
                 if (ShouldSkipHop() == 0) {
-                    move->y += gSinCosTable[((mUnk_718 & 0xffff) >> 4) * 2] / 32;
-                    mUnk_718 += 0x222;
+                    move->y += gSinCosTable[((mLineLoopCount & 0xffff) >> 4) * 2] / 32;
+                    mLineLoopCount += 0x222;
                     if (move->y < 0) {
                         if (move->y + vfunc_08()->y < 0) {
                             move->y = 0;
@@ -145,7 +145,7 @@ void Pokemon::UpdateFloatState(Vec3 *move) {
                 StopEffects();
                 EffectHandleResult endHandle = SpawnSizedEffectPart(2);
                 mStateEffect = endHandle;
-                SetEffectUniformScale(&mStateEffect, mUnk_714);
+                SetEffectUniformScale(&mStateEffect, mStateExtraValue);
                 mStateTimer = 20;
                 mStep = 3;
             }
@@ -433,7 +433,7 @@ void Pokemon::UpdateState74(Vec3 *move) {
             ClearCaptureBlockedFlag();
             SetMoveAnimation();
             mAnim.mStepsPerCall = 2;
-            mUnk_61e = mStateValue;
+            mStateCounter = mStateValue;
             mStateTimer = 0;
             mStep = 1;
             break;
@@ -454,9 +454,9 @@ void Pokemon::UpdateState74(Vec3 *move) {
                 func_020425e0();
             }
             if ((s32) mStep >= 10) {
-                if (mUnk_61e != 0) {
-                    mUnk_61e--;
-                    if (mUnk_61e == 0) {
+                if (mStateCounter != 0) {
+                    mStateCounter--;
+                    if (mStateCounter == 0) {
                         mVelocityY = 0;
                         SetEffect152(0);
                         if (vfunc_08()->y > 0) {
@@ -517,7 +517,7 @@ void Pokemon::UpdateChaseState(Vec3 *move) {
     }
     switch (mStep) {
         case 0:
-            mUnk_61e = 0;
+            mStateCounter = 0;
             func_020426a4();
             PlaySpeciesStreamSound();
             ResetMoveState();
@@ -612,9 +612,9 @@ void Pokemon::UpdateChaseState(Vec3 *move) {
                 distance = GetTargetDistance();
             }
             moveResult = AdvanceMove(move, GetRunSpeed());
-            mUnk_61e++;
+            mStateCounter++;
             if (mChaseEndsInEffect != 0) {
-                value = (mUnk_61e >> 5) << 9;
+                value = (mStateCounter >> 5) << 9;
                 value = value + (GetShapeExtent() + 0x2000);
                 if (distance < value) {
                     SetState(8);
@@ -746,10 +746,10 @@ void Pokemon::UpdateRunPastState(Vec3 *move) {
                 if (value < 0x1000) {
                     value = 0x1000;
                 }
-                mUnk_6a4.x = direction.x;
-                mUnk_6a4.y = direction.y;
-                mUnk_6a4.z = direction.z;
-                mUnk_6a0 = value;
+                mAttackDirection.x = direction.x;
+                mAttackDirection.y = direction.y;
+                mAttackDirection.z = direction.z;
+                mAttackStrength = value;
                 mHeading = GetTargetHeading();
                 FaceHeading();
             }

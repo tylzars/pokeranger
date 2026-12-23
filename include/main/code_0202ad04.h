@@ -31,7 +31,7 @@ public:
     BgMgrBase();
     virtual ~BgMgrBase();
 
-    /* 04 */ Bg *mUnk_04;
+    /* 04 */ Bg *mBgListHead;
 };
 
 struct DispCntBits {

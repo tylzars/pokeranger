@@ -1236,11 +1236,11 @@ void SetupStartAtMission1010(GameData *game) {
     InitParty(&game->mParties[0], 0);
     SetupStartMembers(&game->mParties[game->mLocalPlayerIndex], FALSE);
     gMissionData->mRequestedId = 0x1010;
-    gModeMgr->mUnk_08.ResetSoundGroups();
-    gModeMgr->mUnk_08.LoadKind0SoundGroup(3);
-    gModeMgr->mUnk_08.LoadKind0SoundGroup(2);
-    gModeMgr->mUnk_08.LoadKind1SoundGroup(6);
-    gModeMgr->mUnk_08.LoadKind2SoundGroup(32);
+    gModeMgr->mSoundLoad.ResetSoundGroups();
+    gModeMgr->mSoundLoad.LoadKind0SoundGroup(3);
+    gModeMgr->mSoundLoad.LoadKind0SoundGroup(2);
+    gModeMgr->mSoundLoad.LoadKind1SoundGroup(6);
+    gModeMgr->mSoundLoad.LoadKind2SoundGroup(32);
     nextMission.mMapId = 0;
     nextMission.mUnk_0d = 0;
     nextMission.mIsFreeMode = 0;

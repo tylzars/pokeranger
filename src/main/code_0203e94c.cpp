@@ -17,18 +17,18 @@ void Pokemon::StopEffects() {
     PolygonEffect *q;
     EffectEmitter *r;
     StopRecordEffect();
-    p = mUnk_610.mEffect;
-    if (!(p != NULL && mUnk_610.mId == p->mId && p->mPresent != 0)) {
+    p = mPolygonEffect.mEffect;
+    if (!(p != NULL && mPolygonEffect.mId == p->mId && p->mPresent != 0)) {
         p = NULL;
     }
     if (p != NULL) {
-        RemovePolygonEffectByRef(&mUnk_610);
+        RemovePolygonEffectByRef(&mPolygonEffect);
         q = NULL;
-        mUnk_610.mEffect = q;
+        mPolygonEffect.mEffect = q;
         if (q != NULL) {
-            mUnk_610.mId = q->mId;
+            mPolygonEffect.mId = q->mId;
         } else {
-            mUnk_610.mId = 0;
+            mPolygonEffect.mId = 0;
         }
     }
     if (IsEffectAlive(&mStateEffect) != 0) {

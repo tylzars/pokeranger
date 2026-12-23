@@ -211,7 +211,7 @@ void Pokemon::UpdateJumpThenRunOffState(Vec3 *velocity) {
     switch (mStep) {
         case 0:
             SetMoveAnimation();
-            if (mUnk_667 != 0) {
+            if (mJumpStreamSoundEnabled != 0) {
                 PlaySpeciesStreamSound();
             }
             mVelocityY = GetJumpVelocity();
@@ -459,14 +459,14 @@ void Pokemon::UpdateFadeMoveState(Vec3 *velocity) {
     switch (mStep) {
         case 0:
             SetCollisionEnabled(0);
-            mUnk_61e = 64;
+            mStateCounter = 64;
             SpawnNoticeEffect();
             mStep = 1;
             break;
         case 1:
-            mUnk_61e = mUnk_61e - 1;
-            mAlpha = mUnk_61e >> 1;
-            if (mUnk_61e <= 0) {
+            mStateCounter = mStateCounter - 1;
+            mAlpha = mStateCounter >> 1;
+            if (mStateCounter <= 0) {
                 PickMoveTarget(this);
                 ResetMoveState();
                 mStep = 2;
@@ -474,14 +474,14 @@ void Pokemon::UpdateFadeMoveState(Vec3 *velocity) {
             break;
         case 2:
             if (AdvanceMove(velocity, GetWalkSpeed()) != 0) {
-                mUnk_61e = 0;
+                mStateCounter = 0;
                 mStep = 3;
             }
             break;
         case 3:
-            mUnk_61e = mUnk_61e + 1;
-            mAlpha = mUnk_61e >> 1;
-            if (mUnk_61e >= 64) {
+            mStateCounter = mStateCounter + 1;
+            mAlpha = mStateCounter >> 1;
+            if (mStateCounter >= 64) {
                 mAlpha = 30;
                 timer = mNoActionTimer;
                 if (timer < 300) {

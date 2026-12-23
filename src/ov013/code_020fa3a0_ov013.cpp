@@ -1760,10 +1760,10 @@ ModeCommuInit::ModeCommuInit() {
     SetRegionRangesEx(gRegionAllocator, 0x4000, 0x8000, 0x8000, 0x10000, 0x10000, 0x18000, 0x18000, 0x20000, 0x4000,
                       0x8000, 0x8000, 0xc000, 0xc000, 0x10000, 0x10000, 0x18000);
     ResetRanges(gRangeAllocator);
-    gModeMgr->mUnk_08.ResetSoundGroups();
-    gModeMgr->mUnk_08.LoadKind1SoundGroup(3);
-    gModeMgr->mUnk_08.LoadKind1SoundGroup(2);
-    gModeMgr->mUnk_08.LoadKind1SoundGroup(0x46);
+    gModeMgr->mSoundLoad.ResetSoundGroups();
+    gModeMgr->mSoundLoad.LoadKind1SoundGroup(3);
+    gModeMgr->mSoundLoad.LoadKind1SoundGroup(2);
+    gModeMgr->mSoundLoad.LoadKind1SoundGroup(0x46);
     SetIntrHandler(1, func_ov013_02104878);
     p = ConstructCommuEffects(::operator new(0x2c));
     data_ov013_021083e4 = p;
@@ -2092,8 +2092,8 @@ ModeCommu::~ModeCommu() {
     reg_G2S_DB_BLDCNT = 0;
     RemoveUnusedDataFiles(GetDataFileCache());
     SetIntrHandler(1, 0);
-    gModeMgr->mUnk_14605 = 1;
-    gModeMgr->mUnk_14604 = 1;
+    gModeMgr->mSleepEnabled = 1;
+    gModeMgr->mResetEnabled = 1;
     DC_FlushAll();
     IC_InvalidateAll();
     FS_UnloadOverlay(0, (s32) SDK_OVERLAY_OV015_ID);
@@ -2124,7 +2124,7 @@ FactoryBase *ModeCommu::UpdateMode() {
         if (mUnk_bd84 != 0xffff0000) {
             StopCurrentSoundSeq(mUnk_bd8c);
             mUnk_bd84 = 0xffff0000;
-        } else if (gModeMgr->mUnk_08.IsModeSoundSeqPlaying() == 0) {
+        } else if (gModeMgr->mSoundLoad.IsModeSoundSeqPlaying() == 0) {
             StartSoundSeqById(mUnk_bd88, 0);
             mUnk_bd84 = mUnk_bd88;
             mUnk_bd88 = 0xffff0000;
@@ -3295,8 +3295,8 @@ FactoryBase *ModeCommu::func_ov013_020ff10c(s32 b, s32 c) {
         case 0:
             if (IsMainScreenFadeDone(this)) {
                 if (IsSubScreenFadeDone(this)) {
-                    gModeMgr->mUnk_14605 = 0;
-                    gModeMgr->mUnk_14604 = 0;
+                    gModeMgr->mSleepEnabled = 0;
+                    gModeMgr->mResetEnabled = 0;
                     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0, 16, 16);
                     mUnk_bd6b = 0;
                     if (mUnk_bd90 != 0) {
@@ -4071,8 +4071,8 @@ FactoryBase *ModeCommu::func_ov013_020fdcec(s32 b, s32 c) {
         case 1:
             if (IsMainScreenFadeDone(this)) {
                 if (IsSubScreenFadeDone(this)) {
-                    gModeMgr->mUnk_14605 = 0;
-                    gModeMgr->mUnk_14604 = 0;
+                    gModeMgr->mSleepEnabled = 0;
+                    gModeMgr->mResetEnabled = 0;
                     mUnk_bd6e = 4;
                 }
             }

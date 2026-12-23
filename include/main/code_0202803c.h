@@ -63,7 +63,7 @@ struct CaptureNumberMgr {
 
 struct Unk0202817cC {
     /* 0x00 */ u8 pad_00[0xc];
-    /* 0x0c */ u8 mUnk_0c;
+    /* 0x0c */ u8 mLineType;
 };
 
 struct Unk0202817cB {
@@ -73,7 +73,7 @@ struct Unk0202817cB {
 
 struct Unk0202817c {
     /* 0x000 */ u8 pad_000[0x4b8];
-    /* 0x4b8 */ Unk0202817cB *mUnk_4b8;
+    /* 0x4b8 */ Unk0202817cB *mRecord;
 };
 
 void ResetCaptureNumbers(CaptureNumberMgr *mgr);

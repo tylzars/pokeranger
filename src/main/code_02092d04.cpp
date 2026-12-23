@@ -245,16 +245,16 @@ void Yakumono::func_020023b8() {
                             CaptureRequest e = g->vfunc_50(vfunc_08(), newPokemon);
                             e.mPartyIndex = mPlayerIndex;
                             if (e.mPokemonCount < 7) {
-                                e.mPokemon.mUnk_00[e.mPokemonCount].mSpecies = pokemonId;
-                                SetCharacterHandle(&e.mPokemon.mUnk_00[e.mPokemonCount].mHandle, newPokemon);
-                                e.mPokemon.mUnk_00[e.mPokemonCount].mHeading = newPokemon->vfunc_138();
-                                e.mPokemon.mUnk_00[e.mPokemonCount].mUnk_08 = 0;
+                                e.mPokemon.mEntries[e.mPokemonCount].mSpecies = pokemonId;
+                                SetCharacterHandle(&e.mPokemon.mEntries[e.mPokemonCount].mHandle, newPokemon);
+                                e.mPokemon.mEntries[e.mPokemonCount].mHeading = newPokemon->vfunc_138();
+                                e.mPokemon.mEntries[e.mPokemonCount].mNotRemovable = 0;
                                 e.mPokemonCount = e.mPokemonCount + 1;
                             } else {
-                                e.mPokemon.mUnk_00[0].mSpecies = pokemonId;
-                                SetCharacterHandle(&e.mPokemon.mUnk_00[0].mHandle, newPokemon);
-                                e.mPokemon.mUnk_00[0].mHeading = newPokemon->vfunc_138();
-                                e.mPokemon.mUnk_00[0].mUnk_08 = 0;
+                                e.mPokemon.mEntries[0].mSpecies = pokemonId;
+                                SetCharacterHandle(&e.mPokemon.mEntries[0].mHandle, newPokemon);
+                                e.mPokemon.mEntries[0].mHeading = newPokemon->vfunc_138();
+                                e.mPokemon.mEntries[0].mNotRemovable = 0;
                             }
                             gModeMgr->vfunc_53(&e);
                         }

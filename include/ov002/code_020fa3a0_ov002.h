@@ -324,7 +324,7 @@ struct FieldPlayer {
     void InitCompe(s32 b);
     BOOL IsSaveDone();
     s32 RequestSave(s32 b, s32 c);
-    void RequestTrial(Unk020fb90cC *b);
+    void RequestTrial(TrialParams *b);
     s32 UpdateSelectionTimer();
     s32 UpdateDelayedScripts();
     s32 TryStartMemberAction();
@@ -484,7 +484,7 @@ struct FieldPlayer {
     /* 370 */ UsedPokemon mUsedPokemon[32];
     /* 3f0 */ u8 mTrialRequested;
     /* 3f1 */ u8 pad_3f1[0x3];
-    /* 3f4 */ Unk020fb90cC mTrialParams;
+    /* 3f4 */ TrialParams mTrialParams;
     /* 414 */ u8 mCleared;
     /* 415 */ u8 mUnk_415;
     /* 416 */ u8 mKeepsBestResults;
@@ -763,7 +763,7 @@ s32 IsAllowedCharacter(UnkStruct_02007bc4 *character);
 #include "main/code_02064648.h"
 
 struct MissionState;
-struct Unk020fb90cC;
+struct TrialParams;
 struct MapRecord;
 
 class Unk0210b404B {
@@ -897,7 +897,7 @@ public:
     virtual s32 ForceCaptureAt(s32 b, Vec3 *c, Unk0210b404B *d);
     virtual s32 RequestCapture(CaptureRequest *b);
     virtual s32 *GetCaptureResult(s32 a);
-    virtual s32 RequestTrial(Unk020fb90cC *b);
+    virtual s32 RequestTrial(TrialParams *b);
     virtual u8 *GetTrialResult(s32 a);
     virtual u8 *GetCompeResult(s32 a);
     virtual void RequestTelop(s32 a, s32 b);

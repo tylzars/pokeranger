@@ -65,8 +65,8 @@ s32 CollideLineWithCharacters(CaptureLine *line) {
             SetVec(&charPos, (worldPos->x - viewOrigin.x - 0x1000) >> 9, 0,
                    (worldPos->z - worldPos->y - viewOrigin.z - 0x600) >> 9);
             radius = character->GetShapeExtent() >> 9;
-            if (line->mNoHitTimer == 0 && headHit == 0 && character->mUnk_65e != 0) {
-                strength = character->mUnk_6a0 / 10;
+            if (line->mNoHitTimer == 0 && headHit == 0 && character->mHitsLineAnywhere != 0) {
+                strength = character->mAttackStrength / 10;
                 if (line->mHitStrength < strength) {
                     CopyVec(&line->mHitScreenPos, &endPos);
                     line->mHitMapPos.x = viewOrigin.x + (endPos.x << 9);
@@ -109,7 +109,7 @@ s32 CollideLineWithCharacters(CaptureLine *line) {
                             CopyPosition(&line->mHitMapPos, character->GetShapePosition());
                         }
                         if (character->mHitKind == 2) {
-                            strength = character->mUnk_6a0 / 10;
+                            strength = character->mAttackStrength / 10;
                             if (line->mHitStrength < strength) {
                                 CopyVec(&line->mHitScreenPos, &charPos);
                                 CopyPosition(&line->mHitMapPos, character->GetShapePosition());

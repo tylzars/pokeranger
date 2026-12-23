@@ -69,8 +69,8 @@ u16 Pokemon::AdvanceSlowingMove(Vec3 *move, int speed) {
     s32 currentSpeed;
     if (DecrementRetargetTimer()) {
         mMoveStarting = FALSE;
-        mUnk_6e4[0] = GetRunSpeed();
-        mUnk_6e4[1] = mUnk_6e4[0] / 30;
+        mMoveValues[0] = GetRunSpeed();
+        mMoveValues[1] = mMoveValues[0] / 30;
         mTargetHeading = GetTargetHeading();
         if (mState == 22) {
             SetAnimation(1);
@@ -79,7 +79,7 @@ u16 Pokemon::AdvanceSlowingMove(Vec3 *move, int speed) {
         if (distance < speed * 2) {
             mNearTarget = TRUE;
         }
-        currentSpeed = mUnk_6e4[0];
+        currentSpeed = mMoveValues[0];
         if (currentSpeed < speed) {
             currentSpeed = speed;
             if (mNearTarget != 0) {
@@ -88,7 +88,7 @@ u16 Pokemon::AdvanceSlowingMove(Vec3 *move, int speed) {
                 mRetargetTimer = 1;
             }
         } else {
-            mUnk_6e4[0] = currentSpeed - mUnk_6e4[1];
+            mMoveValues[0] = currentSpeed - mMoveValues[1];
         }
         AddHeadingStep(move, currentSpeed, mHeading);
         if (mKind == 1 && mNearTarget != 0) {

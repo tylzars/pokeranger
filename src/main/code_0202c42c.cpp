@@ -66,7 +66,7 @@ s32 Pokemon::GetHeading() {
 }
 
 ObjDescEntry **Pokemon::GetObjDescs() {
-    return (ObjDescEntry **) &mUnk_4bc;
+    return (ObjDescEntry **) &mStandDesc;
 }
 
 s32 Pokemon::GetSpawnMapId() {
@@ -78,7 +78,7 @@ s32 Pokemon::GetSpawnId() {
 }
 
 s32 Pokemon::GetCharacterPartyIndex() {
-    return mUnk_4b0;
+    return mPartyIndex;
 }
 
 s32 Pokemon::GetSpeciesNo() {

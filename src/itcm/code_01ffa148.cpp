@@ -197,11 +197,11 @@ extern "C" void QueueObjFrameChars(Obj *obj, s32 frameIndex) {
 static inline void func_01ffabfc_inline(ObjEntry *entry, u32 x, u32 y, u32 attr2Bits, u32 attr0Bits, u32 flag2Set,
                                         u32 attrBits, u32 sizeBits, u32 tile, u32 palette, u32 matrixIndex) {
     if (attrBits == 0x100 || attrBits == 0x300) {
-        entry->mUnk_00_w =
+        entry->mAttr01 =
             attrBits | (sizeBits | ((matrixIndex << 25) | (y & 0xff) | (attr0Bits << 10) | (flag2Set << 12)) |
                         ((x & 0x1ff) << 16));
     } else {
-        entry->mUnk_00_w =
+        entry->mAttr01 =
             attrBits | (sizeBits | ((y & 0xff) | (attr0Bits << 10) | (flag2Set << 12)) | ((x & 0x1ff) << 16));
     }
     entry->mAttr2 = tile | (attr2Bits << 10) | (palette << 12);
@@ -420,21 +420,21 @@ extern "C" void DrawObjAttrParts(Obj *obj) {
             part++;
         }
         if (flag2Set != 0) {
-            entry->mUnk_00_w |= 0x1000;
+            entry->mAttr01 |= 0x1000;
         } else {
-            entry->mUnk_00_w &= ~0x1000;
+            entry->mAttr01 &= ~0x1000;
         }
         entry->mAttr2 = (entry->mAttr2 & ~0xc00) | (obj->mUnk_2c << 10);
         attr0Bits = obj->mUnk_2e;
         if (attr0Bits != 0) {
-            entry->mUnk_00_w = (entry->mUnk_00_w & ~0xc00) | (attr0Bits << 10);
+            entry->mAttr01 = (entry->mAttr01 & ~0xc00) | (attr0Bits << 10);
         }
         if (*(u32 *) &obj->mAttrBits == 0x100 || *(u32 *) &obj->mAttrBits == 0x300) {
             attrBits = obj->mAttrBits;
             if (attrBits != 0x100 && attrBits != 0x300) {
-                entry->mUnk_00_w = (entry->mUnk_00_w & 0xc1fffcff) | attrBits;
+                entry->mAttr01 = (entry->mAttr01 & 0xc1fffcff) | attrBits;
             } else {
-                entry->mUnk_00_w = ((entry->mUnk_00_w & 0xc1fffcff) | attrBits) | (matrixIndex << 25);
+                entry->mAttr01 = ((entry->mAttr01 & 0xc1fffcff) | attrBits) | (matrixIndex << 25);
             }
         }
     }
@@ -581,10 +581,10 @@ extern "C" void SpawnLoopEffects(CaptureLine *line, Pokemon *pokemon) {
     for (k = 1; k <= line->mLoops[c].mPointCount; k++) {
         m = j + line->mLoopPoints[c][k].mLength;
         if (m >= 0x10000) {
-            x = (line->mLoopPoints[c][k - 1].mUnk_00_s - 0x80) << 5;
-            y = (line->mLoopPoints[c][k - 1].mUnk_02_s - 0x60) << 5;
-            deltaX = x - (s16) ((line->mLoopPoints[c][k].mUnk_00_s - 0x80) << 5);
-            deltaY = y - (s16) ((line->mLoopPoints[c][k].mUnk_02_s - 0x60) << 5);
+            x = (line->mLoopPoints[c][k - 1].mSignedX - 0x80) << 5;
+            y = (line->mLoopPoints[c][k - 1].mSignedY - 0x60) << 5;
+            deltaX = x - (s16) ((line->mLoopPoints[c][k].mSignedX - 0x80) << 5);
+            deltaY = y - (s16) ((line->mLoopPoints[c][k].mSignedY - 0x60) << 5);
             n = j;
             j = m;
             o = l;

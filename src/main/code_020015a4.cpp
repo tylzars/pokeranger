@@ -26,7 +26,7 @@ Game::Game() : mUnk_04(), mInputMgr(), mModeMgr() {
         d = InitStreamSound(d);
     }
     mUnk_146d8 = d;
-    gModeMgr->mUnk_08.ResetSoundGroups();
+    gModeMgr->mSoundLoad.ResetSoundGroups();
     CreateModeFactories(gModeMgr);
     mUnk_146e4 = 1;
     mUnk_146e8 = 0;

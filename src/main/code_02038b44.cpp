@@ -90,7 +90,7 @@ u16 Pokemon::AdvanceSteadyHeightMove(Vec3 *move, s32 speed) {
         if (climbRate < 68) {
             climbRate = 68;
         }
-        mUnk_6e4[0] = climbRate;
+        mMoveValues[0] = climbRate;
         mTargetHeading = GetTargetHeading();
         mRetargetTimer = 300;
     }
@@ -111,10 +111,10 @@ u16 Pokemon::AdvanceSteadyHeightMove(Vec3 *move, s32 speed) {
     }
     UpdateMoveEffect();
     if (vfunc_08()->y < mTargetHeight) {
-        move->y = mUnk_6e4[0];
+        move->y = mMoveValues[0];
     }
     if (vfunc_08()->y > mTargetHeight) {
-        move->y = -mUnk_6e4[0];
+        move->y = -mMoveValues[0];
     }
     if (move->y > 0) {
         if (move->y + vfunc_08()->y > mTargetHeight) {

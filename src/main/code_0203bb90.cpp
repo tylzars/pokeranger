@@ -41,9 +41,9 @@ u16 Pokemon::PickKind2IdleState() {
     if (noActionTimer == 0) {
         if (GetIdleAction() == 8) {
             if (IsFullyInView(this) != 0 && MapRandomBelow(100) < chance) {
-                mUnk_680 = 1;
+                mActionEffectTimer = 1;
             } else {
-                mUnk_680 = 2;
+                mActionEffectTimer = 2;
             }
         }
         if (chance > MapRandomBelow(100)) {
@@ -130,7 +130,7 @@ u16 Pokemon::PickKind2IdleState() {
                         }
                         break;
                     case 9:
-                        if (*(u16 *) &mUnk_680 == 0 && IsFullyInView(this) != 0) {
+                        if (*(u16 *) &mActionEffectTimer == 0 && IsFullyInView(this) != 0) {
                             return 35;
                         }
                         break;

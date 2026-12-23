@@ -121,7 +121,7 @@ void Pokemon::UpdateGrowState(Vec3 *velocity) {
             mStep = 1;
             break;
         case 1:
-            if (mUnk_66c) {
+            if (mGrowsByStretching) {
                 if (mUpdateFrames & 2) {
                     x += 0x8000;
                 } else {
@@ -144,7 +144,7 @@ void Pokemon::UpdateGrowState(Vec3 *velocity) {
 }
 
 int Pokemon::GetGrowStepSize(int step) {
-    if (mUnk_66c) {
+    if (mGrowsByStretching) {
         return 0x30000;
     }
     return (step << 14) + 0x10000;
@@ -153,7 +153,7 @@ int Pokemon::GetGrowStepSize(int step) {
 int Pokemon::GetNextGrowSize(int size) {
     int i;
     int stepSize;
-    if (mUnk_66c) {
+    if (mGrowsByStretching) {
         return GetGrowStepSize(0);
     }
     for (i = 1; i <= 8; i++) {
@@ -177,7 +177,7 @@ void Pokemon::UpdateShrinkBack() {
             s32 y = size->y;
             s32 z = size->z;
             if (x > 0x10000) {
-                if (mUnk_66c) {
+                if (mGrowsByStretching) {
                     if (mUpdateFrames & 2) {
                         x -= 0x2000;
                     } else {
@@ -228,12 +228,12 @@ void Pokemon::UpdateState34(Vec3 *velocity) {
                 s32 deltaZ = selfPositionForZ->z - GetPlayerPosition()->z;
                 SetVec(&playerDirection, -deltaX, 0, -deltaZ);
                 NormalizeVec(&playerDirection);
-                mUnk_6a4.x = playerDirection.x;
-                mUnk_6a4.y = playerDirection.y;
-                mUnk_6a4.z = playerDirection.z;
-                mUnk_6a0 = 0x1000;
+                mAttackDirection.x = playerDirection.x;
+                mAttackDirection.y = playerDirection.y;
+                mAttackDirection.z = playerDirection.z;
+                mAttackStrength = 0x1000;
             } else if (mKind == 2) {
-                mUnk_6a0 = mRecord->mUnk_28->mUnk_07;
+                mAttackStrength = mRecord->mUnk_28->mUnk_07;
             }
             mHitKind = 2;
             mStep = 1;
@@ -256,7 +256,7 @@ void Pokemon::UpdateActionEffectState(Vec3 *velocity) {
     Vec3 direction;
     Vec3 position;
     PlaySpeciesStreamSound();
-    mUnk_680 = 300;
+    mActionEffectTimer = 300;
     int effectId = GetIdleActionValue();
     SetVec(&direction, 0, 0, 0);
     Vec3 *effectPosition = GetShapePosition();
@@ -372,28 +372,28 @@ void Pokemon::UpdatePolygonEffectState(Vec3 *velocity) {
             PolygonEffectMgr *effectMgr = gPolygonEffectMgr;
             SpawnCurveBeamEffect(&ref, effectMgr, &position, &targetPoint, this, 16, GetCharacterEffectFlags(this), 0,
                                  10);
-            mUnk_610.mEffect = ref.mEffect;
-            mUnk_610.mId = ref.mId;
+            mPolygonEffect.mEffect = ref.mEffect;
+            mPolygonEffect.mId = ref.mId;
             mStep = 3;
             break;
         }
         case 3: {
-            PolygonEffect *polygonEffect = mUnk_610.mEffect;
-            if (!(polygonEffect != NULL && mUnk_610.mId == polygonEffect->mId && polygonEffect->mPresent != 0)) {
+            PolygonEffect *polygonEffect = mPolygonEffect.mEffect;
+            if (!(polygonEffect != NULL && mPolygonEffect.mId == polygonEffect->mId && polygonEffect->mPresent != 0)) {
                 polygonEffect = NULL;
             }
             if (polygonEffect != NULL) {
-                if (IsCurveBeamComplete(&mUnk_610) == 0) {
+                if (IsCurveBeamComplete(&mPolygonEffect) == 0) {
                     break;
                 }
             }
             if (mKind != 1) {
-                PolygonEffect *liveEffect = mUnk_610.mEffect;
-                if (!(liveEffect != NULL && mUnk_610.mId == liveEffect->mId && liveEffect->mPresent != 0)) {
+                PolygonEffect *liveEffect = mPolygonEffect.mEffect;
+                if (!(liveEffect != NULL && mPolygonEffect.mId == liveEffect->mId && liveEffect->mPresent != 0)) {
                     liveEffect = NULL;
                 }
                 if (liveEffect != NULL) {
-                    RemovePolygonEffectByRef(&mUnk_610);
+                    RemovePolygonEffectByRef(&mPolygonEffect);
                 }
             }
             if (mAttack1StandDesc) {
@@ -435,8 +435,8 @@ void Pokemon::UpdateState40(Vec3 *velocity) {
             if (IsAnimEnding(&mAnim, mData)) {
                 Unk0203071cA enabled = Unk0203071cA_0;
                 if (enabled) {
-                    if (mUnk_672 != 0) {
-                        mUnk_672 = mUnk_672 - 1;
+                    if (mSpawnsRemaining != 0) {
+                        mSpawnsRemaining = mSpawnsRemaining - 1;
                     }
                     Vec3 homePosition = mHomePosition;
                     Pokemon *spawned = SpawnPokemonFromCharacter(this, 0, &homePosition, mSpawnHeading);

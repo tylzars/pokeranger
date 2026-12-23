@@ -61,8 +61,8 @@ struct LinePoint {
             /* 0x02 */ u16 mY;
         };
         struct {
-            /* 0x00 */ s16 mUnk_00_s;
-            /* 0x02 */ s16 mUnk_02_s;
+            /* 0x00 */ s16 mSignedX;
+            /* 0x02 */ s16 mSignedY;
         };
     };
     /* 0x04 */ Unk02022808D mEdge;
@@ -191,7 +191,7 @@ struct CaptureLine {
     /* 0x0048 */ void *mLineDat;
     /* 0x004c */ ObjDescEntry *mTypeDescs[18];
     /* 0x0094 */ Unk020b63a0C mTextures[19];
-    /* 0x0178 */ MapFgmHandle mUnk_0178[4];
+    /* 0x0178 */ MapFgmHandle mFgmHandles[4];
     /* 0x01f8 */ UnkStruct_0206facc mFlyingEffects;
     /* 0x0400 */ LinePoint mPoints[128];
     /* 0x1000 */ s32 mHeadIndex;
@@ -229,7 +229,7 @@ struct CaptureLine {
     /* 0x55c0 */ Unk02022808O mTailPos;
     /* 0x55cc */ Anchor mAnchor;
     /* 0x5888 */ LineFlash mLineFlash;
-    /* 0x5b48 */ CaptureNumberMgr mUnk_5b48;
+    /* 0x5b48 */ CaptureNumberMgr mNumberMgr;
     /* 0xdd48 */ s32 mUnk_dd48;
     /* 0xdd4c */ s32 mUnk_dd4c;
     /* 0xdd50 */ Unk02022808O mLastEffectPos;

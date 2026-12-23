@@ -100,32 +100,32 @@ enum Unk020a8f84C { Unk020a8f84C_0 };
 enum Unk020a8f84D { Unk020a8f84D_0 };
 enum Unk020a8f84E { Unk020a8f84E_0 };
 
-Trial::Trial(Unk020fb90cC *params) : mRandom(7), mArrow(), mSound() {
+Trial::Trial(TrialParams *params) : mRandom(7), mArrow(), mSound() {
     TrialCharacter *character = mCharacters;
     do {
         character->mRef.mCharacter = NULL;
         character++;
     } while (character != &mCharacters[8]);
     InitTrialFields(this);
-    mTrialId = params->mUnk_04;
-    mPlayerIndex = params->mUnk_00;
+    mTrialId = params->mTrialId;
+    mPlayerIndex = params->mPlayerIndex;
     mUnk_2e6 = params->mUnk_08;
-    mUseEndEffect = params->mUnk_09;
-    if (params->mUnk_0a != 0) {
-        mScore = params->mUnk_0c.mUnk_0c;
-        mStartTime = params->mUnk_0c.mUnk_00;
-        mStartHp = params->mUnk_0c.mUnk_08;
-        mPlayFrames = params->mUnk_0c.mUnk_04;
-        mUnk_308 = params->mUnk_0c.mUnk_10;
+    mUseEndEffect = params->mUseEndEffect;
+    if (params->mCarriesProgress != 0) {
+        mScore = params->mCarriedProgress.mScore;
+        mStartTime = params->mCarriedProgress.mStartTime;
+        mStartHp = params->mCarriedProgress.mStartHp;
+        mPlayFrames = params->mCarriedProgress.mPlayFrames;
+        mUnk_308 = params->mCarriedProgress.mUnk_10;
     }
-    Unk020a8f84A commandsIndex = (Unk020a8f84A) params->mUnk_04;
+    Unk020a8f84A commandsIndex = (Unk020a8f84A) params->mTrialId;
     mCommands = gTrialData->mTable[(s32) commandsIndex].mCommands;
-    Unk020a8f84C bestResultsIndex = (Unk020a8f84C) params->mUnk_04;
+    Unk020a8f84C bestResultsIndex = (Unk020a8f84C) params->mTrialId;
     mKeepsBestResults = gTrialData->mTable[(s32) bestResultsIndex].mKeepsBestResults != 0 ? 1 : 0;
-    Unk020a8f84D statsIndex = (Unk020a8f84D) params->mUnk_04;
+    Unk020a8f84D statsIndex = (Unk020a8f84D) params->mTrialId;
     mKeepsStats = gTrialData->mTable[(s32) statsIndex].mKeepsStats != 0 ? 1 : 0;
     mSavedMapSeed = gMapMgr->mRandom.mValue;
-    Unk020a8f84E i3 = (Unk020a8f84E) params->mUnk_04;
+    Unk020a8f84E i3 = (Unk020a8f84E) params->mTrialId;
     if (gTrialData->mTable[(s32) i3].mUseFixedSeed != 0) {
         MapMgr *g = gMapMgr;
         RandomState *t = &g->mRandom;

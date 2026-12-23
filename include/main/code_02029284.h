@@ -9,7 +9,7 @@ class ObjMgrBase;
 typedef struct ObjEntry {
     union {
         /* 0x0 */ u8 mY;
-        /* 0x0 */ u32 mUnk_00_w;
+        /* 0x0 */ u32 mAttr01;
         struct {
             /* 0x0 */ u16 mAttr0;
             /* 0x2 */ u16 mAttr1;

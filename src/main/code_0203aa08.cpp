@@ -233,7 +233,7 @@ int Pokemon::TryTargetSightAction(int distance, Vec3 *targetPos, int angle) {
         case 49:
             if (mState != 24) {
                 if (mCanHide == 0 || mHidden == 0) {
-                    mUnk_6a0 = mRecord->mUnk_28->mUnk_07;
+                    mAttackStrength = mRecord->mUnk_28->mUnk_07;
                     mHeading = angle;
                     SetFacing(GetPokemonHeadingQuadrant(angle));
                     func_020426a4();
@@ -265,13 +265,13 @@ int Pokemon::TryTargetSightAction(int distance, Vec3 *targetPos, int angle) {
             break;
         case 42:
             mSpawnsEffect7a = TRUE;
-            mUnk_667 = TRUE;
+            mJumpStreamSoundEnabled = TRUE;
             mStateValue = GetSightActionTime();
             SetState(84);
             return TRUE;
         case 43:
             mSpawnsEffect7a = FALSE;
-            mUnk_667 = TRUE;
+            mJumpStreamSoundEnabled = TRUE;
             mStateValue = GetSightActionTime();
             SetState(84);
             return TRUE;
@@ -356,7 +356,7 @@ int Pokemon::TryKind0Reaction(int turnToPlayer) {
             if (turnToPlayer != 0) {
                 TurnTowardPlayer();
             }
-            if (GetIdleAction() == 8 && mUnk_680 == 1) {
+            if (GetIdleAction() == 8 && mActionEffectTimer == 1) {
                 isFadedIdle = TRUE;
             } else {
                 isFadedIdle = FALSE;

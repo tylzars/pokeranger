@@ -30,7 +30,7 @@ void Pokemon::UpdateShrinkRingState(Vec3 *velocity) {
             mPivotX = mBodyOffsetX;
             mPivotY = d;
             mStateValue = 2;
-            mUnk_714 = 0;
+            mStateExtraValue = 0;
             mStateTimer = 90;
             mStep = 1;
             break;

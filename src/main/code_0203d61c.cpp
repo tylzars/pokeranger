@@ -5,7 +5,7 @@
 // One fade step per call, out or in by the direction set.
 void Pokemon::AdvanceFade() {
     u32 level = mAlpha;
-    switch (mUnk_680) {
+    switch (mActionEffectTimer) {
         case 1:
             if (level > 1) {
                 mAlpha = level - 1;

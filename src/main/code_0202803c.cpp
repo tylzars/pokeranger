@@ -466,7 +466,7 @@ s32 AdvanceOkScale(CaptureNumberMgr *mgr, CaptureNumber *number) {
 }
 
 u8 func_0202817c(Unk0202817c *a) {
-    return a->mUnk_4b8->mUnk_30->mUnk_0c;
+    return a->mRecord->mUnk_30->mLineType;
 }
 
 void AdvanceCaptureNumberColor(CaptureNumberMgr *mgr, CaptureNumber *number) {

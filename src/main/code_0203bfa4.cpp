@@ -46,8 +46,8 @@ static const s32 gMoveDirectionByKeys[16] = {-1, 6, 2, -1, 4, 5, 3, -1, 0, 7, 1,
 
 void UpdateToonBlinkAndResetScale(Pokemon *pokemon) {
     pokemon->mToonShaded = FALSE;
-    if (pokemon->mUnk_63c != 0) {
-        pokemon->mUnk_63c = FALSE;
+    if (pokemon->mLoopFlashPending != 0) {
+        pokemon->mLoopFlashPending = FALSE;
         pokemon->mToonShaded = TRUE;
         return;
     }
@@ -91,17 +91,17 @@ BOOL UpdateFootstepShake(Pokemon *pokemon) {
     if (kind == 0 || kind == 2) {
         switch (pokemon->GetNoInKind()) {
             case 0xd3:
-                if (pokemon->mUnk_6f6 == 1 || pokemon->mUnk_6f6 == 32) {
+                if (pokemon->mFootstepShakeFrames == 1 || pokemon->mFootstepShakeFrames == 32) {
                     isFootstepFrame = TRUE;
                 }
                 break;
             case 6:
-                if (pokemon->mUnk_6f6 == 1 || pokemon->mUnk_6f6 == 25) {
+                if (pokemon->mFootstepShakeFrames == 1 || pokemon->mFootstepShakeFrames == 25) {
                     isFootstepFrame = TRUE;
                 }
                 break;
             case 0x86:
-                if (pokemon->mUnk_6f6 == 1 || pokemon->mUnk_6f6 == 38) {
+                if (pokemon->mFootstepShakeFrames == 1 || pokemon->mFootstepShakeFrames == 38) {
                     isFootstepFrame = TRUE;
                 }
                 break;
@@ -110,7 +110,7 @@ BOOL UpdateFootstepShake(Pokemon *pokemon) {
         }
     }
     if (pokemon->GetAnimation() == 1) {
-        pokemon->mUnk_6f6 = pokemon->mUnk_6f6 + 1;
+        pokemon->mFootstepShakeFrames = pokemon->mFootstepShakeFrames + 1;
         if (isFootstepFrame != 0) {
             if (pokemon->mKind == 0) {
                 Vec3 *playerPos = GetPlayerPosition();
@@ -134,10 +134,10 @@ BOOL UpdateFootstepShake(Pokemon *pokemon) {
             StartMapShake(1);
         }
         if (IsAnimEnding(&pokemon->mAnim, pokemon->mData) != 0) {
-            pokemon->mUnk_6f6 = 0;
+            pokemon->mFootstepShakeFrames = 0;
         }
     } else {
-        pokemon->mUnk_6f6 = 0;
+        pokemon->mFootstepShakeFrames = 0;
     }
     return TRUE;
 }
@@ -190,13 +190,13 @@ void UpdateAfterState(Pokemon *pokemon) {
         pokemon->mDrawFlags |= 1;
         pokemon->mShadow.mHidden = TRUE;
     }
-    PolygonEffect *effect = pokemon->mUnk_610.mEffect;
-    if (effect == NULL || pokemon->mUnk_610.mId != effect->mId || effect->mPresent == 0) {
+    PolygonEffect *effect = pokemon->mPolygonEffect.mEffect;
+    if (effect == NULL || pokemon->mPolygonEffect.mId != effect->mId || effect->mPresent == 0) {
         effect = NULL;
     }
     if (effect != NULL) {
         Vec3 point = pokemon->GetFacingPointPosition(pokemon->GetFacing());
-        SetCurveBeamStart(&pokemon->mUnk_610, &point);
+        SetCurveBeamStart(&pokemon->mPolygonEffect, &point);
     }
     pokemon->UpdateShrinkBack();
     u8 *flag = &pokemon->mUnk_65f;
@@ -249,7 +249,7 @@ void UpdateSteeredState(Pokemon *pokemon, Vec3 *velocity) {
     }
     pressed &= 2;
     if (pressed != 0) {
-        if (pokemon->mUnk_4c8 != 0) {
+        if (pokemon->mAttack1Desc != 0) {
             pokemon->SetState(8);
         }
     } else {
@@ -343,12 +343,12 @@ void UpdateSteeredState(Pokemon *pokemon, Vec3 *velocity) {
                 case 13:
                 case 14:
                 case 15:
-                    if (pokemon->mUnk_4ec != 0) {
+                    if (pokemon->mHoverDesc != 0) {
                         SetCharacterObjDesc((Character *) pokemon, 12);
                     }
                     break;
                 default:
-                    if (pokemon->mUnk_4bc != 0) {
+                    if (pokemon->mStandDesc != 0) {
                         SetCharacterObjDesc((Character *) pokemon, 0);
                     }
                     break;
@@ -383,9 +383,9 @@ void SetupInitialState(Pokemon *pokemon) {
             if (pokemon->mKind == 2) {
                 pokemon->mSpeciesTimer = MapRandomBelow(300) + 0x2d0;
                 if (pokemon->GetCharacterId() == 0x88) {
-                    u16 *timerField = &pokemon->mUnk_706;
+                    u16 *timerField = &pokemon->mEffectSeriesTimer;
                     *timerField = 0;
-                    pokemon->mUnk_704 = *timerField;
+                    pokemon->mEffectSeriesInterval = *timerField;
                     SetPokemonSpecies(pokemon, 0x89);
                     pokemon->SetState(0x60);
                 }
@@ -428,13 +428,13 @@ void SetupInitialState(Pokemon *pokemon) {
     }
     if (pokemon->mKind == 0 || pokemon->mKind == 2) {
         if (pokemon->GetIdleAction() == 8) {
-            pokemon->mUnk_680 = 1;
+            pokemon->mActionEffectTimer = 1;
             pokemon->mAlpha = 2;
             pokemon->AdvanceFade();
         }
     }
     if (pokemon->mKind == 2 && pokemon->mMoveKind == 34) {
-        pokemon->mUnk_6a0 = pokemon->mRecord->mUnk_28->mUnk_07;
+        pokemon->mAttackStrength = pokemon->mRecord->mUnk_28->mUnk_07;
         pokemon->mHitKind = 2;
     }
     pokemon->ApplyPokemonFlags(pokemon->mPokemonFlags);
@@ -570,9 +570,9 @@ BOOL TryStartSpeciesState(Pokemon *pokemon) {
                 if (IsFullyInView(pokemon) != 0) {
                     u16 *timerField;
                     pokemon->mSpeciesTimer = MapRandomBelow(180) + 0xe10;
-                    timerField = &pokemon->mUnk_706;
+                    timerField = &pokemon->mEffectSeriesTimer;
                     *timerField = 0;
-                    pokemon->mUnk_704 = *timerField;
+                    pokemon->mEffectSeriesInterval = *timerField;
                     SetPokemonSpecies(pokemon, 0x89);
                     pokemon->SetState(0x60);
                     return TRUE;
@@ -584,9 +584,9 @@ BOOL TryStartSpeciesState(Pokemon *pokemon) {
             case 0x89: {
                 u16 *timerField;
                 pokemon->mSpeciesTimer = MapRandomBelow(300) + 0x2d0;
-                timerField = &pokemon->mUnk_706;
+                timerField = &pokemon->mEffectSeriesTimer;
                 *timerField = 0;
-                pokemon->mUnk_704 = *timerField;
+                pokemon->mEffectSeriesInterval = *timerField;
                 SetPokemonSpecies(pokemon, 0x88);
                 return FALSE;
             }

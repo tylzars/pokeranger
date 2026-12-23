@@ -28,8 +28,8 @@
 #pragma thumb on
 
 void DecrementActionEffectTimer(Pokemon *object) {
-    s32 time = object->mUnk_680 - 1;
-    object->mUnk_680 = time;
+    s32 time = object->mActionEffectTimer - 1;
+    object->mActionEffectTimer = time;
     if (time == 0) {
         StopActionEffect(object);
     }
@@ -39,11 +39,11 @@ void StopActionEffect(Pokemon *object) {
     if (object->GetIdleAction() == 9) {
         StopEffectByIdOwner(&object->mUnk_00->mEffectMgr, object->GetIdleActionValue(), (s32) object);
     }
-    object->mUnk_680 = 0;
+    object->mActionEffectTimer = 0;
 }
 
 int IsActionEffectActive(Pokemon *object) {
-    if (object->GetIdleAction() == 9 && (s32) object->mUnk_680 > 0) {
+    if (object->GetIdleAction() == 9 && (s32) object->mActionEffectTimer > 0) {
         return TRUE;
     }
     return FALSE;
@@ -51,7 +51,7 @@ int IsActionEffectActive(Pokemon *object) {
 
 // A nonzero result skips this call's state handler.
 int UpdateBeforeState(Pokemon *object) {
-    object->mUnk_65e = 0;
+    object->mHitsLineAnywhere = 0;
     object->mUnk_621++;
     if (object->mFacesPlayer != 0) {
         return UpdateFacingPlayer(object);
@@ -130,8 +130,8 @@ int UpdateTimersAndFollow(Pokemon *object) {
     if (object->mHistoryIndex >= 41) {
         object->mHistoryIndex = 0;
     }
-    if (object->mUnk_6f5 == 0 && UpdateFootstepShake(object) == 0) {
-        object->mUnk_6f5 = 1;
+    if (object->mFootstepShakeDisabled == 0 && UpdateFootstepShake(object) == 0) {
+        object->mFootstepShakeDisabled = 1;
     }
     if (object->mKind == 2) {
         if (object->mUnk_00->IsCaptureActive() != 0) {
@@ -171,7 +171,7 @@ int UpdateTimersAndFollow(Pokemon *object) {
         if (object->mCaptureStarted == 0) {
             if (object->mCaptureOrder != 0) {
                 object->StartCapturedState();
-            } else if (object->mUnk_640 == 1) {
+            } else if (object->mLineHitReaction == 1) {
                 object->StartSpinState();
             }
         }
@@ -186,7 +186,7 @@ int UpdateTimersAndFollow(Pokemon *object) {
         }
     } else if (object->mKind == 1) {
         UpdateFollowPoint(object);
-        if (object->mUnk_66e == 0 && TryWarpOffView(object) != 0) {
+        if (object->mViewWarpDisabled == 0 && TryWarpOffView(object) != 0) {
             return TRUE;
         }
     }
@@ -207,7 +207,7 @@ void UpdateFollowPoint(Pokemon *object) {
     if (count < 3 || GetFirstPartyStillFrames() < 45 ||
         ((object->mUnk_00->mParams != NULL) ? ((object->mUnk_00->mParams->mUseSideFollowPoints != 0) ? (1) : (0))
                                             : (0)) != 0) {
-        object->mUnk_662 = 1;
+        object->mFollowsAtSide = 1;
         object->mFollowPointPicked = 0;
         object->mUnk_664 = 0;
         object->GetMemberFollowPosition(player, member, point);
@@ -219,7 +219,7 @@ void UpdateFollowPoint(Pokemon *object) {
     if (gGameData->mParties[player].CanMemberSkipAhead(member) != 0) {
         return;
     }
-    object->mUnk_662 = 0;
+    object->mFollowsAtSide = 0;
     if (object->mFollowPointPicked != 0) {
         return;
     }
@@ -258,7 +258,7 @@ void UpdateFollowPoint(Pokemon *object) {
             gSinCosTable[(((((angle < 0) ? (-angle) : (angle)) << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * 0xa00 >> 12;
         if (object->IsBlockedPosition(point) != 0) {
             if (step <= 2) {
-                object->mUnk_662 = 1;
+                object->mFollowsAtSide = 1;
                 object->GetMemberFollowPosition(player, member, point);
                 return;
             }

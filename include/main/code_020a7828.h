@@ -176,20 +176,20 @@ struct TrialCharacter {
 };
 
 struct Unk020fb90cD {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
+    /* 00 */ s32 mStartTime;
+    /* 04 */ s32 mPlayFrames;
+    /* 08 */ s32 mStartHp;
+    /* 0c */ s32 mScore;
     /* 10 */ s32 mUnk_10;
 };
 
-struct Unk020fb90cC {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
+struct TrialParams {
+    /* 00 */ s32 mPlayerIndex;
+    /* 04 */ s32 mTrialId;
     /* 08 */ u8 mUnk_08;
-    /* 09 */ u8 mUnk_09;
-    /* 0a */ u8 mUnk_0a;
-    /* 0c */ Unk020fb90cD mUnk_0c;
+    /* 09 */ u8 mUseEndEffect;
+    /* 0a */ u8 mCarriesProgress;
+    /* 0c */ Unk020fb90cD mCarriedProgress;
 };
 
 struct TrialCondition {
@@ -208,7 +208,7 @@ struct TrialRemovedRecord {
 };
 
 struct Trial {
-    Trial(Unk020fb90cC *a);
+    Trial(TrialParams *a);
     ~Trial();
 
     /* 000 */ s32 mPlayerIndex;

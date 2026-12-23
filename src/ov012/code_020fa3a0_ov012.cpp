@@ -116,9 +116,9 @@ ModeCheckSystem::ModeCheckSystem() : mMessageWindow(0), mSaveBlackFile(0), mSave
     LoadSaveBlackBg();
     mBeaconDownloadWork = new PixelByte[GetBeaconDownloadWorkSize()];
     mUnk_6040 = AllocBlock(0xf000);
-    gModeMgr->mUnk_08.ResetSoundGroups();
-    gModeMgr->mUnk_08.LoadKind1SoundGroup(3);
-    gModeMgr->mUnk_08.LoadKind1SoundGroup(2);
+    gModeMgr->mSoundLoad.ResetSoundGroups();
+    gModeMgr->mSoundLoad.LoadKind1SoundGroup(3);
+    gModeMgr->mSoundLoad.LoadKind1SoundGroup(2);
     gModeCheckSystem = this;
 }
 
@@ -196,7 +196,7 @@ FactoryBase *ModeCheckSystem::UpdateMode() {
                         mState = CHECK_STATE_CLOSE_ERROR0;
                         break;
                     case 4:
-                        gModeMgr->mUnk_14604 = 0;
+                        gModeMgr->mResetEnabled = 0;
                         mMessageWindow = ShowMessageWithArgs(6, 0x12e0066, 0, 0, 0, 0);
                         mState = CHECK_STATE_STOPPED;
                         break;
@@ -299,7 +299,7 @@ FactoryBase *ModeCheckSystem::UpdateMode() {
                         mState = CHECK_STATE_CLOSE_ERROR1;
                         break;
                     case 4:
-                        gModeMgr->mUnk_14604 = 0;
+                        gModeMgr->mResetEnabled = 0;
                         mMessageWindow = ShowMessageWithArgs(6, 0x12e0066, 0, 0, 0, 0);
                         mState = CHECK_STATE_STOPPED;
                         break;
@@ -385,8 +385,8 @@ FactoryBase *ModeCheckSystem::UpdateMode() {
             break;
         case 17:
             if ((u32) (mUnk_6038 - 4) <= 2) {
-                gModeMgr->mUnk_14605 = 1;
-                gModeMgr->mUnk_14604 = 1;
+                gModeMgr->mSleepEnabled = 1;
+                gModeMgr->mResetEnabled = 1;
                 return gFactoryModeCopyright;
             }
             break;

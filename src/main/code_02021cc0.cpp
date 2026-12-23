@@ -876,7 +876,7 @@ void AdvanceCaptureLineType(CaptureLine *captureLine) {
     if (captureLine->mTypeTimer != 0) {
         return;
     }
-    captureLine->mUnk_0178[1].Play(13);
+    captureLine->mFgmHandles[1].Play(13);
     if (captureLine->mQueuedTypeCount > 0) {
         SetLineType(captureLine, captureLine->mQueuedTypes[0].mUnk_00, captureLine->mQueuedTypes[0].mUnk_04, 0);
         captureLine->mQueuedTypeCount--;
@@ -1006,10 +1006,10 @@ void SpawnBrokenLineParticles(CaptureLine *line) {
             s32 pos = walked;
             walked = nextLength;
             s32 nextMark = 0x4000;
-            s32 startX = (s16) ((line->mPoints[i - 1].mUnk_00_s - 128) << 5);
-            s32 startY = (s16) ((line->mPoints[i - 1].mUnk_02_s - 96) << 5);
-            s32 endX = (s16) ((line->mPoints[i].mUnk_00_s - 128) << 5);
-            s32 endY = (s16) ((line->mPoints[i].mUnk_02_s - 96) << 5);
+            s32 startX = (s16) ((line->mPoints[i - 1].mSignedX - 128) << 5);
+            s32 startY = (s16) ((line->mPoints[i - 1].mSignedY - 96) << 5);
+            s32 endX = (s16) ((line->mPoints[i].mSignedX - 128) << 5);
+            s32 endY = (s16) ((line->mPoints[i].mSignedY - 96) << 5);
             s32 angle = FX_Atan2(startX - endX, startY - endY);
             s32 o;
             if (angle >= 0) {
@@ -1604,7 +1604,7 @@ void UpdateHikouLine(CaptureLine *line) {
                 s32 length;
                 line->mHikouPointCount = 0;
                 prevPoint = (LinePoint *) ((u8 *) &((LinePoint *) line)[line->mHeadIndex - 1] + 0x400);
-                SetVec(&direction, (x - prevPoint->mUnk_00_s) << 9, 0, (y - prevPoint->mUnk_02_s) << 9);
+                SetVec(&direction, (x - prevPoint->mSignedX) << 9, 0, (y - prevPoint->mSignedY) << 9);
                 length = VEC_Mag(&direction);
                 if (length > 0) {
                     EffectControl *steered;
@@ -1793,8 +1793,8 @@ void SpawnKooriPoints(CaptureLine *line, s32 startX, s32 startY) {
         } else {
             pointIndex = FX_DivS32(pointCount * i, divisor);
         }
-        x = line->mLoopPoints[loopIndex][pointIndex].mUnk_00_s;
-        y = line->mLoopPoints[loopIndex][pointIndex].mUnk_02_s;
+        x = line->mLoopPoints[loopIndex][pointIndex].mSignedX;
+        y = line->mLoopPoints[loopIndex][pointIndex].mSignedY;
         for (; slot < 10; slot++) {
             if (line->mKooriPoints[slot].mPresent == FALSE) {
                 line->mKooriPoints[slot].mPresent = TRUE;
@@ -1986,10 +1986,10 @@ void func_02023590(CaptureLine *a) {
         case 60:
         case 120:
         case 180:
-            a->mUnk_0178[1].Play(22);
+            a->mFgmHandles[1].Play(22);
             break;
         case 0:
-            a->mUnk_0178[1].Play(13);
+            a->mFgmHandles[1].Play(13);
             break;
     }
 }
@@ -2118,10 +2118,10 @@ void UpdateLineMosaic(CaptureLine *line) {
 void AddLineLoopAtCrossing(CaptureLine *line) {
     s32 n = line->mHeadIndex;
     if (n >= 2) {
-        s32 x = line->mPoints[n].mUnk_00_s;
-        s32 y = line->mPoints[n].mUnk_02_s;
-        s32 p = line->mPoints[n - 1].mUnk_00_s;
-        s32 q = line->mPoints[n - 1].mUnk_02_s;
+        s32 x = line->mPoints[n].mSignedX;
+        s32 y = line->mPoints[n].mSignedY;
+        s32 p = line->mPoints[n - 1].mSignedX;
+        s32 q = line->mPoints[n - 1].mSignedY;
         s32 v2 = x - p;
         s32 v1 = y - q;
         s32 length = FX_Sqrt((v2 * v2 + v1 * v1) << 12) >> 12;
@@ -2133,10 +2133,10 @@ void AddLineLoopAtCrossing(CaptureLine *line) {
             y += (unitY << 2) >> 12;
         }
         for (i = 0; i < line->mHeadIndex - 2; i++) {
-            s32 startX = line->mPoints[i].mUnk_00_s;
-            s32 startY = line->mPoints[i].mUnk_02_s;
-            s32 endX = line->mPoints[i + 1].mUnk_00_s;
-            s32 endY = line->mPoints[i + 1].mUnk_02_s;
+            s32 startX = line->mPoints[i].mSignedX;
+            s32 startY = line->mPoints[i].mSignedY;
+            s32 endX = line->mPoints[i + 1].mSignedX;
+            s32 endY = line->mPoints[i + 1].mSignedY;
             if (DoesSegmentCross(startX, startY, endX, endY, x, y, p, q)) {
                 s32 k = line->mHeadIndex - i;
                 line->mLoops[line->mLoopIndex].mPointCount = k;
@@ -2150,8 +2150,8 @@ void AddLineLoopAtCrossing(CaptureLine *line) {
                 s32 j = i;
                 while (j <= line->mHeadIndex) {
                     line->mLoopPoints[line->mLoopIndex][pointCount] = line->mPoints[j];
-                    sumX += line->mPoints[j].mUnk_00_s;
-                    sumY += line->mPoints[j].mUnk_02_s;
+                    sumX += line->mPoints[j].mSignedX;
+                    sumY += line->mPoints[j].mSignedY;
                     j++;
                     pointCount++;
                 }
@@ -2164,9 +2164,9 @@ void AddLineLoopAtCrossing(CaptureLine *line) {
                 s32 m;
                 ComputeLineCrossPoint(startX, startY, endX, endY, x, y, p, q, &crossX, &crossY);
                 line->mLoopPoints[line->mLoopIndex][k].mX = crossX;
-                line->mLoopPoints[line->mLoopIndex][0].mUnk_00_s = line->mLoopPoints[line->mLoopIndex][k].mUnk_00_s;
+                line->mLoopPoints[line->mLoopIndex][0].mSignedX = line->mLoopPoints[line->mLoopIndex][k].mSignedX;
                 line->mLoopPoints[line->mLoopIndex][k].mY = crossY;
-                line->mLoopPoints[line->mLoopIndex][0].mUnk_02_s = line->mLoopPoints[line->mLoopIndex][k].mUnk_02_s;
+                line->mLoopPoints[line->mLoopIndex][0].mSignedY = line->mLoopPoints[line->mLoopIndex][k].mSignedY;
                 for (m = 0; m <= k; m++) {
                     SetLineEdgePoints(line, line->mLoopPoints[line->mLoopIndex], m, 0x4000);
                 }
@@ -2174,10 +2174,10 @@ void AddLineLoopAtCrossing(CaptureLine *line) {
                 s32 perimeter = 0;
                 line->mLoopPoints[line->mLoopIndex][0].mLength = 0;
                 for (m = 1; m <= k; m++) {
-                    s32 v3 = line->mLoopPoints[line->mLoopIndex][m - 1].mUnk_00_s -
-                             line->mLoopPoints[line->mLoopIndex][m].mUnk_00_s;
-                    s32 v4 = line->mLoopPoints[line->mLoopIndex][m - 1].mUnk_02_s -
-                             line->mLoopPoints[line->mLoopIndex][m].mUnk_02_s;
+                    s32 v3 = line->mLoopPoints[line->mLoopIndex][m - 1].mSignedX -
+                             line->mLoopPoints[line->mLoopIndex][m].mSignedX;
+                    s32 v4 = line->mLoopPoints[line->mLoopIndex][m - 1].mSignedY -
+                             line->mLoopPoints[line->mLoopIndex][m].mSignedY;
                     s32 r = FX_Sqrt((v3 * v3 + v4 * v4) << 12);
                     line->mLoopPoints[line->mLoopIndex][m].mLength = r;
                     perimeter += r;
@@ -2193,10 +2193,10 @@ void AddLineLoopAtCrossing(CaptureLine *line) {
                     line->mLoopIndex = 0;
                 }
                 {
-                    s32 v7 = line->mPoints[line->mHeadIndex].mUnk_00_s;
-                    s32 v8 = line->mPoints[line->mHeadIndex].mUnk_02_s;
-                    s32 v9 = line->mPoints[i].mUnk_00_s;
-                    s32 v10 = line->mPoints[i].mUnk_02_s;
+                    s32 v7 = line->mPoints[line->mHeadIndex].mSignedX;
+                    s32 v8 = line->mPoints[line->mHeadIndex].mSignedY;
+                    s32 v9 = line->mPoints[i].mSignedX;
+                    s32 v10 = line->mPoints[i].mSignedY;
                     s32 crossCoord = (s16) crossX;
                     s32 oldToEnd = FX_Sqrt(((v9 - v7) * (v9 - v7) + (v10 - v8) * (v10 - v8)) << 12);
                     s32 crossToEnd =
@@ -2204,18 +2204,18 @@ void AddLineLoopAtCrossing(CaptureLine *line) {
                     s32 oldToCross = FX_Sqrt(
                         ((v9 - crossCoord) * (v9 - crossCoord) + (v10 - crossCoord) * (v10 - crossCoord)) << 12);
                     if (oldToEnd < 0x4000) {
-                        line->mPoints[i].mUnk_00_s = line->mPoints[line->mHeadIndex].mUnk_00_s;
-                        line->mPoints[i].mUnk_02_s = line->mPoints[line->mHeadIndex].mUnk_02_s;
+                        line->mPoints[i].mSignedX = line->mPoints[line->mHeadIndex].mSignedX;
+                        line->mPoints[i].mSignedY = line->mPoints[line->mHeadIndex].mSignedY;
                         SetLineEdgePoints(line, line->mPoints, i, 0x4000);
                         line->mHeadIndex = i;
                     } else if (crossToEnd < 0x4000 || oldToCross < 0x4000) {
-                        line->mPoints[i + 1].mUnk_00_s = line->mPoints[line->mHeadIndex].mUnk_00_s;
-                        line->mPoints[i + 1].mUnk_02_s = line->mPoints[line->mHeadIndex].mUnk_02_s;
+                        line->mPoints[i + 1].mSignedX = line->mPoints[line->mHeadIndex].mSignedX;
+                        line->mPoints[i + 1].mSignedY = line->mPoints[line->mHeadIndex].mSignedY;
                         SetLineEdgePoints(line, line->mPoints, i + 1, 0x4000);
                         line->mHeadIndex = i + 1;
                     } else {
-                        line->mPoints[i + 2].mUnk_00_s = line->mPoints[line->mHeadIndex].mUnk_00_s;
-                        line->mPoints[i + 2].mUnk_02_s = line->mPoints[line->mHeadIndex].mUnk_02_s;
+                        line->mPoints[i + 2].mSignedX = line->mPoints[line->mHeadIndex].mSignedX;
+                        line->mPoints[i + 2].mSignedY = line->mPoints[line->mHeadIndex].mSignedY;
                         line->mPoints[i + 1].mX = crossX;
                         line->mPoints[i + 1].mY = crossY;
                         SetLineEdgePoints(line, line->mPoints, i + 1, 0x4000);
@@ -2226,8 +2226,8 @@ void AddLineLoopAtCrossing(CaptureLine *line) {
                 line->mLength = 0;
                 line->mPoints[0].mLength = 0;
                 for (m = 1; m <= line->mHeadIndex; m++) {
-                    s32 v3 = line->mPoints[m - 1].mUnk_00_s - line->mPoints[m].mUnk_00_s;
-                    s32 v4 = line->mPoints[m - 1].mUnk_02_s - line->mPoints[m].mUnk_02_s;
+                    s32 v3 = line->mPoints[m - 1].mSignedX - line->mPoints[m].mSignedX;
+                    s32 v4 = line->mPoints[m - 1].mSignedY - line->mPoints[m].mSignedY;
                     line->mPoints[m].mLength = FX_Sqrt((v3 * v3 + v4 * v4) << 12);
                     line->mLength += line->mPoints[m].mLength;
                 }
@@ -2382,7 +2382,7 @@ void FinishLineCaptures(CaptureLine *line) {
         if (handled == 0) {
             character->mCaptureOrder = order + 1;
             if (character->IsCaptureRollWon() != 0) {
-                ShowCaptureOk(&line->mUnk_5b48, character);
+                ShowCaptureOk(&line->mNumberMgr, character);
             }
         }
     }
@@ -2390,7 +2390,7 @@ void FinishLineCaptures(CaptureLine *line) {
         for (index = 0; index < loopedCount; index++) {
             character = looped[index];
             if (character->IsCaptureRollWon() != 0) {
-                character->mUnk_72c = capturedCount;
+                character->mJointCaptureCount = capturedCount;
                 gMapMgr->mCurrentMap->AddCapture((Unk02003260A *) character, capturedCount);
             }
         }
@@ -2539,7 +2539,7 @@ void CaptureLine::Draw() {
     reg_G3_DIF_AMB = 0x7fffffff;
     reg_G3_SPE_EMI = 0x7fff;
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 8;
-    DrawCaptureNumbers(&mUnk_5b48);
+    DrawCaptureNumbers(&mNumberMgr);
     s32 anchorAlpha = GetEffectBaseAlpha(&mAnchor);
     if (anchorAlpha != 0) {
         reg_G3_POLYGON_ATTR = (GetEffectBasePolygonId(&mAnchor) << 24) | 0xc0 | ((anchorAlpha & 0xff) << 16);

@@ -1105,11 +1105,11 @@ s32 ScriptThread::ScriptClearEnabledFlag1(s32) {
 }
 
 s32 ScriptThread::ScriptCountCapturedPokemon(s32) {
-    Unk020346f0H *entries = gModeMgr->vfunc_54(0);
+    CaptureResults *entries = gModeMgr->vfunc_54(0);
     s32 count = 0;
     s32 i;
-    for (i = 0; i < entries->mUnk_06; i++) {
-        if (entries->mUnk_10[i].mUnk_04 != 0) {
+    for (i = 0; i < entries->mResultPokemonCount; i++) {
+        if (entries->mResults[i].mUnk_04 != 0) {
             count++;
         }
     }
@@ -1119,11 +1119,11 @@ s32 ScriptThread::ScriptCountCapturedPokemon(s32) {
 
 s32 ScriptThread::ScriptCountCapturedPokemonOfId(s32) {
     s32 entryId = mStack[mStackTop--];
-    Unk020346f0H *entries = gModeMgr->vfunc_54(0);
+    CaptureResults *entries = gModeMgr->vfunc_54(0);
     s32 count = 0;
     s32 i;
-    for (i = 0; i < entries->mUnk_06; i++) {
-        if (entries->mUnk_10[i].mUnk_04 != 0 && entryId == entries->mUnk_10[i].mUnk_00) {
+    for (i = 0; i < entries->mResultPokemonCount; i++) {
+        if (entries->mResults[i].mUnk_04 != 0 && entryId == entries->mResults[i].mUnk_00) {
             count++;
         }
     }
@@ -2545,18 +2545,18 @@ s32 ScriptThread::ScriptRequestCapture(s32) {
         CaptureRequest request = modeMgr->vfunc_50(&lookAt, 0);
         request.mPartyIndex = mPartyIndex;
         request.mPokemonCount = 1;
-        request.mPokemon.mUnk_00[0].mSpecies = character->GetCharacterId();
-        request.mPokemon.mUnk_00[0].mUnk_09 = 1;
-        SetCharacterHandle(&request.mPokemon.mUnk_00[0].mHandle, character);
-        request.mPokemon.mUnk_00[0].mHeading = character->vfunc_138();
-        request.mPokemon.mUnk_00[0].mUnk_08 = (character->mCharacterFlags & 0x1000000) != 0;
+        request.mPokemon.mEntries[0].mSpecies = character->GetCharacterId();
+        request.mPokemon.mEntries[0].mHasCharacter = 1;
+        SetCharacterHandle(&request.mPokemon.mEntries[0].mHandle, character);
+        request.mPokemon.mEntries[0].mHeading = character->vfunc_138();
+        request.mPokemon.mEntries[0].mNotRemovable = (character->mCharacterFlags & 0x1000000) != 0;
         if (requestValue != 0) {
-            request.mUnk_02 = requestValue;
+            request.mCaptureMapId = requestValue;
         }
         if (captureValue == -1) {
             captureValue = 0x91003;
         }
-        request.mUnk_20 = captureValue;
+        request.mCaptureSeqId = captureValue;
         gModeMgr->vfunc_53(&request);
     }
     return 3;
@@ -2590,26 +2590,26 @@ s32 ScriptThread::ScriptRequestPairCapture(s32) {
     CaptureRequest request = modeMgr->vfunc_50(&lookAt, 0);
     request.mPartyIndex = mPartyIndex;
     request.mPokemonCount = 1;
-    request.mPokemon.mUnk_00[0].mSpecies = first->GetCharacterId();
-    request.mPokemon.mUnk_00[0].mUnk_09 = 1;
-    SetCharacterHandle(&request.mPokemon.mUnk_00[0].mHandle, first);
-    request.mPokemon.mUnk_00[0].mHeading = first->vfunc_138();
-    request.mPokemon.mUnk_00[0].mUnk_08 = (first->mCharacterFlags & 0x1000000) != 0;
+    request.mPokemon.mEntries[0].mSpecies = first->GetCharacterId();
+    request.mPokemon.mEntries[0].mHasCharacter = 1;
+    SetCharacterHandle(&request.mPokemon.mEntries[0].mHandle, first);
+    request.mPokemon.mEntries[0].mHeading = first->vfunc_138();
+    request.mPokemon.mEntries[0].mNotRemovable = (first->mCharacterFlags & 0x1000000) != 0;
     if (second != NULL) {
         request.mPokemonCount = 2;
-        request.mPokemon.mUnk_00[1].mSpecies = second->GetCharacterId();
-        request.mPokemon.mUnk_00[1].mUnk_09 = 1;
-        SetCharacterHandle(&request.mPokemon.mUnk_00[1].mHandle, second);
-        request.mPokemon.mUnk_00[1].mHeading = second->vfunc_138();
-        request.mPokemon.mUnk_00[1].mUnk_08 = (second->mCharacterFlags & 0x1000000) != 0;
+        request.mPokemon.mEntries[1].mSpecies = second->GetCharacterId();
+        request.mPokemon.mEntries[1].mHasCharacter = 1;
+        SetCharacterHandle(&request.mPokemon.mEntries[1].mHandle, second);
+        request.mPokemon.mEntries[1].mHeading = second->vfunc_138();
+        request.mPokemon.mEntries[1].mNotRemovable = (second->mCharacterFlags & 0x1000000) != 0;
     }
     if (requestValue != 0) {
-        request.mUnk_02 = requestValue;
+        request.mCaptureMapId = requestValue;
     }
     if (captureValue == -1) {
         captureValue = 0x91003;
     }
-    request.mUnk_20 = captureValue;
+    request.mCaptureSeqId = captureValue;
     gModeMgr->vfunc_53(&request);
     return 3;
 }
@@ -3432,24 +3432,24 @@ s32 ScriptThread::ScriptExecIdleAndDelayedScript(s32) {
 
 s32 ScriptThread::ScriptGetCaptureResult(s32) {
     s32 operation = mStack[mStackTop--];
-    Unk020346f0H *record = gModeMgr->vfunc_54(0);
+    CaptureResults *record = gModeMgr->vfunc_54(0);
     s32 result = 0;
     switch (operation) {
         case 0:
-            result = record->mUnk_06;
+            result = record->mResultPokemonCount;
             break;
         case 1:
-            result = record->mUnk_08;
+            result = record->mTimeLimit;
             break;
         case 2:
-            result = record->mUnk_0a;
+            result = record->mTimeRemaining;
             break;
         case 3: {
             s32 x = mStack[mStackTop--];
             s32 i = 0;
-            s32 n = record->mUnk_06;
+            s32 n = record->mResultPokemonCount;
             for (; i < n; i++) {
-                if (x == record->mUnk_10[i].mUnk_00) {
+                if (x == record->mResults[i].mUnk_00) {
                     result++;
                 }
             }
@@ -3458,9 +3458,9 @@ s32 ScriptThread::ScriptGetCaptureResult(s32) {
         case 4: {
             s32 n;
             s32 i = 0;
-            n = record->mUnk_06;
+            n = record->mResultPokemonCount;
             for (; i < n; i++) {
-                if (record->mUnk_10[i].mUnk_04 != 0) {
+                if (record->mResults[i].mUnk_04 != 0) {
                     result++;
                 }
             }
@@ -3470,10 +3470,10 @@ s32 ScriptThread::ScriptGetCaptureResult(s32) {
             s32 n;
             s32 x = mStack[mStackTop--];
             s32 i = 0;
-            n = record->mUnk_06;
+            n = record->mResultPokemonCount;
             for (; i < n; i++) {
-                if (record->mUnk_10[i].mUnk_04 != 0) {
-                    if (x == record->mUnk_10[i].mUnk_00) {
+                if (record->mResults[i].mUnk_04 != 0) {
+                    if (x == record->mResults[i].mUnk_00) {
                         result++;
                     }
                 }
@@ -3481,7 +3481,7 @@ s32 ScriptThread::ScriptGetCaptureResult(s32) {
             break;
         }
         case 6:
-            result = record->mUnk_0c;
+            result = record->mMaxCapturedAtOnce;
             break;
     }
     mStack[++mStackTop] = result;
@@ -4577,10 +4577,10 @@ s32 ScriptThread::ScriptExecPlayer(s32 isWaiting) {
 }
 
 void ReloadSoundForBaseSeq(s32 partyIndex, s32 seqId, s32 fadeFrames) {
-    gModeMgr->mUnk_08.ResetSoundGroups();
-    gModeMgr->mUnk_08.LoadKind0SoundGroup(3);
-    gModeMgr->mUnk_08.LoadKind0SoundGroup(2);
-    gModeMgr->mUnk_08.LoadKind1SoundGroup(6);
+    gModeMgr->mSoundLoad.ResetSoundGroups();
+    gModeMgr->mSoundLoad.LoadKind0SoundGroup(3);
+    gModeMgr->mSoundLoad.LoadKind0SoundGroup(2);
+    gModeMgr->mSoundLoad.LoadKind1SoundGroup(6);
     LoadMapSoundGroup(GetMemberCharacter(&gGameData->mParties[partyIndex], 0)->mMap);
     gModeMgr->vfunc_83(seqId, fadeFrames);
 }
@@ -4682,7 +4682,7 @@ s32 ScriptThread::ScriptExecSound(s32) {
             break;
         }
         case 11:
-            gModeMgr->mUnk_08.UnloadSoundGroupsFromKind2();
+            gModeMgr->mSoundLoad.UnloadSoundGroupsFromKind2();
             mStack[++mStackTop] = 0;
             break;
         case 12: {
@@ -5317,64 +5317,64 @@ void RequestListedCapture(ScriptMgr *mgr, s32 partyIndex, s32 c, s32 d) {
     CaptureRequest request = g->vfunc_50(&v, 0);
     request.mPartyIndex = partyIndex;
     request.mPokemonCount = entryCount;
-    request.mUnk_14 = mgr->mUnk_458;
-    request.mUnk_1c = mgr->mUnk_45c;
-    request.mUnk_18 = mgr->mUnk_460;
-    request.mUnk_20 = mgr->mUnk_464;
+    request.mEncountTextId = mgr->mUnk_458;
+    request.mClearMessageId = mgr->mUnk_45c;
+    request.mEncountPokemonId = mgr->mUnk_460;
+    request.mCaptureSeqId = mgr->mUnk_464;
     if (mgr->mUnk_468 == -1) {
         if (leader->GetCharacterId() == 1) {
-            request.mUnk_24 = 0;
+            request.mEncountKind = 0;
         }
         if (leader->GetCharacterId() == 2) {
-            request.mUnk_24 = 1;
+            request.mEncountKind = 1;
         }
     } else {
-        request.mUnk_24 = mgr->mUnk_468;
+        request.mEncountKind = mgr->mUnk_468;
     }
     if (c != 0) {
-        request.mUnk_02 = c;
+        request.mCaptureMapId = c;
     }
     if (d == -1) {
         d = 0x91003;
     }
-    request.mUnk_20 = d;
+    request.mCaptureSeqId = d;
     if ((mgr->mCaptureFlags & 1) != 0) {
-        request.mUnk_26 = 1;
+        request.mIcon18Forbidden = 1;
     }
     if ((mgr->mCaptureFlags & 2) != 0) {
-        request.mUnk_27 = 1;
+        request.mNoPartners = 1;
     }
     if ((mgr->mCaptureFlags & 4) != 0) {
-        request.mUnk_28 = 1;
+        request.mSkipsJoinParty = 1;
     }
     if ((mgr->mCaptureFlags & 8) != 0) {
-        request.mUnk_2a = 1;
+        request.mUsesRevive = 1;
     }
     if ((mgr->mCaptureFlags & 16) != 0) {
-        request.mUnk_2c = 1;
+        request.mDeletesCaptured = 1;
     }
     if ((mgr->mCaptureFlags & 128) != 0) {
-        request.mUnk_29 = 1;
+        request.mExperienceDisabled = 1;
     }
     if ((mgr->mCaptureFlags & 32) != 0) {
-        request.mUnk_2d = 0;
-        request.mUnk_2e = 0;
+        request.mRecordsNewPokemon = 0;
+        request.mShowsNewPokemon = 0;
     }
     for (i = 0; i < entryCount; i++) {
         s32 entry = mgr->mPokemonEntries[i];
         if ((entry & 0xff000000) == 0) {
             Unk02003260A *character = FindCharacter(gCharacterMgr, entry);
-            request.mPokemon.mUnk_00[i].mSpecies = character->GetCharacterId();
-            request.mPokemon.mUnk_00[i].mUnk_09 = 1;
-            SetCharacterHandle(&request.mPokemon.mUnk_00[i].mHandle, character);
-            request.mPokemon.mUnk_00[i].mHeading = character->vfunc_138();
-            request.mPokemon.mUnk_00[i].mUnk_08 = (character->mCharacterFlags & 0x1000000) != 0 ? 1 : 0;
+            request.mPokemon.mEntries[i].mSpecies = character->GetCharacterId();
+            request.mPokemon.mEntries[i].mHasCharacter = 1;
+            SetCharacterHandle(&request.mPokemon.mEntries[i].mHandle, character);
+            request.mPokemon.mEntries[i].mHeading = character->vfunc_138();
+            request.mPokemon.mEntries[i].mNotRemovable = (character->mCharacterFlags & 0x1000000) != 0 ? 1 : 0;
         } else {
-            request.mPokemon.mUnk_00[i].mSpecies = entry & 0xffffff;
-            request.mPokemon.mUnk_00[i].mUnk_09 = 0;
-            SetCharacterHandle(&request.mPokemon.mUnk_00[i].mHandle, NULL);
-            request.mPokemon.mUnk_00[i].mHeading = 0x3244;
-            request.mPokemon.mUnk_00[i].mUnk_08 = 0;
+            request.mPokemon.mEntries[i].mSpecies = entry & 0xffffff;
+            request.mPokemon.mEntries[i].mHasCharacter = 0;
+            SetCharacterHandle(&request.mPokemon.mEntries[i].mHandle, NULL);
+            request.mPokemon.mEntries[i].mHeading = 0x3244;
+            request.mPokemon.mEntries[i].mNotRemovable = 0;
         }
     }
     gModeMgr->vfunc_53(&request);

@@ -44,7 +44,7 @@ int Pokemon::TryStartActionState() {
         case 0x88:
             mSpeciesTimerExpired = state;
             mSpeciesTimer = MapRandomBelow(0xb4) + 0xe10;
-            mUnk_704 = (mUnk_706 = state);
+            mEffectSeriesInterval = (mEffectSeriesTimer = state);
             SetPokemonSpecies(this, 0x89);
             state = 0x60;
             break;
@@ -52,7 +52,7 @@ int Pokemon::TryStartActionState() {
             if (mCaptureCount != 0 || mState == 0x5c) {
                 mSpeciesTimerExpired = 0;
                 mSpeciesTimer = MapRandomBelow(300) + 0x2d0;
-                mUnk_704 = (mUnk_706 = 0);
+                mEffectSeriesInterval = (mEffectSeriesTimer = 0);
                 SetPokemonSpecies(this, 0x88);
             }
             break;
@@ -89,13 +89,13 @@ int Pokemon::TryStartActionState() {
                 break;
             case 0x2a:
                 mSpawnsEffect7a = 1;
-                mUnk_667 = 0;
+                mJumpStreamSoundEnabled = 0;
                 mStateValue = GetCaptureActionTime();
                 state = 0x54;
                 break;
             case 0x2b:
                 mSpawnsEffect7a = 0;
-                mUnk_667 = 0;
+                mJumpStreamSoundEnabled = 0;
                 mStateValue = GetCaptureActionTime();
                 state = 0x54;
                 break;
@@ -154,7 +154,7 @@ int Pokemon::TryStartActionState() {
         state = 0x2f;
     }
     if (state != 0) {
-        mUnk_640 = 0;
+        mLineHitReaction = 0;
         StopEffects();
         mAnim.mStepsPerCall = 1;
         if (state != 0x32) {

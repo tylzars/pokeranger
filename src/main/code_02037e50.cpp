@@ -251,7 +251,7 @@ void Pokemon::UpdateAirRestState(Vec3 *move) {
             } else {
                 mStateTimer = GetRandomRestTime();
             }
-            mUnk_61e = 0;
+            mStateCounter = 0;
             mTurnHeading = mHeading;
             mTargetHeight = GetRandomHeight();
             mStep = 1;
@@ -279,10 +279,10 @@ void Pokemon::UpdateAirRestState(Vec3 *move) {
                 if (mMoveKind != 2 && mMoveKind != 18 && mMoveKind != 19) {
                     limit = 45;
                     if (mStateTimer > limit) {
-                        mUnk_61e = mUnk_61e + 1;
-                        if (mUnk_61e > 20) {
+                        mStateCounter = mStateCounter + 1;
+                        if (mStateCounter > 20) {
                             if (MapRandomBelow(20) == 0) {
-                                mUnk_61e = 0;
+                                mStateCounter = 0;
                                 mTurnHeading = MapRandomSigned(0x3244);
                             }
                         }

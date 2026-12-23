@@ -59,7 +59,7 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
             mPivotX = i;
             mPivotY = e;
             mStateValue = 2;
-            mUnk_714 = 0;
+            mStateExtraValue = 0;
             d = GetCapturePercent();
             if (d < 10) {
                 c = 60;
@@ -247,7 +247,7 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
                     mAfterimageSpacing = 4;
                 }
                 PlayFgmByKind();
-                mUnk_660 = 1;
+                mCaptureFinished = 1;
                 d = GetNoInKind();
                 switch (d) {
                     case 28:

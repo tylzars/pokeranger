@@ -2149,7 +2149,7 @@ alias func_0201d780 _ZN8ModeBase14SetFreezeFlag4Ei 0
 alias func_0201d784 _ZN8ModeBase18MakeCaptureRequestEP4Vec3P7Pokemon 0
 alias func_0201d78c _ZN8ModeBase14RequestCaptureEP14CaptureRequest 0
 alias func_0201d790 _ZN8ModeBase16GetCaptureResultEi 0
-alias func_0201d794 _ZN8ModeBase12RequestTrialEP12Unk020fb90cC 0
+alias func_0201d794 _ZN8ModeBase12RequestTrialEP11TrialParams 0
 alias func_0201d798 _ZN8ModeBase14GetTrialResultEi 0
 alias func_0201d79c _ZN8ModeBase14GetCompeResultEi 0
 alias func_0201d7a0 _ZN8ModeBase12RequestTelopEii 0
@@ -4606,7 +4606,7 @@ alias ResetTrial _Z10ResetTrialP5Trial 0
 alias StartTrial _Z10StartTrialP5Trial 0
 alias SkipTrialMapSetup _Z17SkipTrialMapSetupP5Trial 0
 alias func_020a8ef8 _ZN5TrialD1Ev 0
-alias func_020a8f84 _ZN5TrialC1EP12Unk020fb90cC 0
+alias func_020a8f84 _ZN5TrialC1EP11TrialParams 0
 alias func_020a90fc _ZN9DemoArrowD1Ev 0
 alias func_020a9298 _ZN9DemoArrowD0Ev 0
 alias GetSpeciesOrPartnerSpecies _Z26GetSpeciesOrPartnerSpeciesP5Triali 0
@@ -5233,7 +5233,7 @@ alias AddCompeScore _ZN11FieldPlayer13AddCompeScoreEi 0
 alias InitCompe _ZN11FieldPlayer9InitCompeEi 0
 alias IsSaveDone _ZN11FieldPlayer10IsSaveDoneEv 0
 alias RequestSave _ZN11FieldPlayer11RequestSaveEii 0
-alias RequestTrial _ZN11FieldPlayer12RequestTrialEP12Unk020fb90cC 0
+alias RequestTrial _ZN11FieldPlayer12RequestTrialEP11TrialParams 0
 alias UpdateSelectionTimer _ZN11FieldPlayer20UpdateSelectionTimerEv 0
 alias UpdateDelayedScripts _ZN11FieldPlayer20UpdateDelayedScriptsEv 0
 alias TryStartMemberAction _ZN11FieldPlayer20TryStartMemberActionEv 0
@@ -5948,7 +5948,7 @@ alias data_020e4be8 _ZTV11ZSortCamera 8
 alias func_ov013_02104588 _ZN13ModeCommuInitC2Ev 0
 alias func_0201dca0 _ZN7ModeMgr18MakeCaptureRequestEP4Vec3P7Pokemon 0
 alias func_0201dcd4 _ZN7ModeMgr14RequestCaptureEP14CaptureRequest 0
-alias func_0201dd0c _ZN7ModeMgr12RequestTrialEP12Unk020fb90cC 0
+alias func_0201dd0c _ZN7ModeMgr12RequestTrialEP11TrialParams 0
 alias func_0201ddc4 _ZN7ModeMgr14RequestEffectsEih 0
 alias func_0201de54 _ZN7ModeMgr19SetCaptureEndScriptEiih 0
 alias func_0201df58 _ZN7ModeMgr14AddUsedPokemonEiP7Pokemoni 0

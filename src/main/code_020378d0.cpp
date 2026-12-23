@@ -44,9 +44,9 @@ void Pokemon::UpdateRecordEffectState(Vec3 *move) {
                 func_020426a4();
             }
             StopRecordEffect();
-            mUnk_61e = mRecord->mUnk_28->mEffectCountBase;
+            mStateCounter = mRecord->mUnk_28->mEffectCountBase;
             if (mRecord->mUnk_28->mEffectCountRange != 0) {
-                mUnk_61e = mUnk_61e + (s16) MapRandomBelow(mRecord->mUnk_28->mEffectCountRange + 1);
+                mStateCounter = mStateCounter + (s16) MapRandomBelow(mRecord->mUnk_28->mEffectCountRange + 1);
             }
             if (GetAnimation() == 1 && mMoveKind == 9 && mHidesWhileMoving != 0) {
                 secondValue = 1;
@@ -129,8 +129,8 @@ void Pokemon::UpdateRecordEffectState(Vec3 *move) {
             if (IsAnimEnding(&mAnim, mData) != 0) {
                 switch (GetAnimation()) {
                     case 3:
-                        mUnk_61e = mUnk_61e - 1;
-                        if (mUnk_61e <= 0) {
+                        mStateCounter = mStateCounter - 1;
+                        if (mStateCounter <= 0) {
                             if (mAttack1StandDesc != 0) {
                                 SetAnimation(9);
                             } else {

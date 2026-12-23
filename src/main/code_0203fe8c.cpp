@@ -23,7 +23,7 @@ void Pokemon::ResetActionFields() {
     }
     if (mKind == 2) {
         if (mMoveKind == 0x22) {
-            mUnk_6a0 = mRecord->mUnk_28->mUnk_07;
+            mAttackStrength = mRecord->mUnk_28->mUnk_07;
             mHitKind = 2;
         } else {
             mHitKind = 0;

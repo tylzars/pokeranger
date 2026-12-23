@@ -166,37 +166,37 @@ inline Shadow::Shadow(s32 a) {
 }
 
 Pokemon::Pokemon(Unk02040018S *spawn, Map *map)
-    : Character(map), mList(0), mNext(0), mPrev(0), mSegmentChain(0), mPokemonFlags(0), mUnk_4b0(0), mStaggerNumber(0),
-      mShadow(0) {
+    : Character(map), mList(0), mNext(0), mPrev(0), mSegmentChain(0), mPokemonFlags(0), mPartyIndex(0),
+      mStaggerNumber(0), mShadow(0) {
     Pokemon *self = this;
     s32 i;
     PokemonList *list;
     s32 species;
-    self->mUnk_554.mUnk_00 = 0;
-    self->mUnk_554.mUnk_04 = 0;
+    self->mClipEffect.mUnk_00 = 0;
+    self->mClipEffect.mUnk_04 = 0;
     self->mGroundEffect.mUnk_00 = 0;
     self->mGroundEffect.mUnk_04 = 0;
     self->mRecordEffect.mUnk_00 = 0;
     self->mRecordEffect.mUnk_04 = 0;
     self->mStateEffect.mUnk_00 = 0;
     self->mStateEffect.mUnk_04 = 0;
-    Unk0206a318C *slot = self->mUnk_574;
+    Unk0206a318C *slot = self->mOrbitEffects;
     do {
         slot->mUnk_00 = 0;
         slot->mUnk_04 = 0;
         slot++;
-    } while (slot != self->mUnk_574 + 15);
-    self->mUnk_5ec = 0;
+    } while (slot != self->mOrbitEffects + 15);
+    self->mOrbitAngle = 0;
     self->mOrbitEffectCount = 0;
     self->mSpawnHeading = 0;
     self->mBaseFallAccel = -409;
     self->mOtherObject = NULL;
-    self->mUnk_610.mEffect = 0;
-    self->mUnk_610.mId = 0;
+    self->mPolygonEffect.mEffect = 0;
+    self->mPolygonEffect.mId = 0;
     self->mState = 0;
     self->mStep = 0;
     self->mStateTimer = 0;
-    self->mUnk_61e = 0;
+    self->mStateCounter = 0;
     self->mUpdateFrames = 0;
     self->mUnk_621 = 0;
     self->mFacesPlayer = 0;
@@ -213,7 +213,7 @@ Pokemon::Pokemon(Unk02040018S *spawn, Map *map)
     self->mRingScale = 0x1000;
     self->mHiddenInObjectTimer = 0;
     self->mHiddenInObject = 0;
-    self->mUnk_633 = 0;
+    self->mTransformed = 0;
     self->mShrinkRingVisible = 0;
     self->mUnk_635 = 0;
     self->mCaptureStarted = 0;
@@ -221,11 +221,11 @@ Pokemon::Pokemon(Unk02040018S *spawn, Map *map)
     self->mCaptureSucceeded = 0;
     self->mCaptureOrder = 0;
     self->mCaptureFrames = 0;
-    self->mUnk_63c = 0;
+    self->mLoopFlashPending = 0;
     self->mCaptureCount = 0;
     self->mCaptureCountNeeded = 0;
-    self->mUnk_63f = 0;
-    self->mUnk_640 = 0;
+    self->mCaptureRoll = 0;
+    self->mLineHitReaction = 0;
     self->mApproachCancelled = 0;
     self->mApproachFinished = 0;
     self->mApproachActionRequested = 0;
@@ -246,27 +246,27 @@ Pokemon::Pokemon(Unk02040018S *spawn, Map *map)
     self->mLeadsGroup = 0;
     self->mClaimed = 0;
     self->mHidden = 0;
-    self->mUnk_65e = 0;
+    self->mHitsLineAnywhere = 0;
     self->mUnk_65f = 0;
-    self->mUnk_660 = 0;
+    self->mCaptureFinished = 0;
     self->mFollowSettled = 0;
-    self->mUnk_662 = 0;
+    self->mFollowsAtSide = 0;
     self->mFollowPointPicked = 0;
     self->mUnk_664 = 0;
-    self->mUnk_665 = 0;
+    self->mHiddenByTerrain = 0;
     self->mSpawnsEffect7a = 0;
-    self->mUnk_667 = 0;
+    self->mJumpStreamSoundEnabled = 0;
     self->mLineHitIgnored = 0;
     self->mChaseEndsInEffect = 0;
     self->mIgnoresHits = 0;
     self->mIgnoresHomeArea = 0;
-    self->mUnk_66c = 0;
+    self->mGrowsByStretching = 0;
     self->mLeaveRequested = 0;
-    self->mUnk_66e = 0;
+    self->mViewWarpDisabled = 0;
     self->mStopFollowingRequested = 0;
     self->mRepeatsEffect = 0;
     self->mHoldRest = 0;
-    self->mUnk_672 = 3;
+    self->mSpawnsRemaining = 3;
     self->mEffectStrength = 0;
     self->mSmoothTurnTimer = 0;
     self->mSightedLineEnd = 0;
@@ -277,11 +277,11 @@ Pokemon::Pokemon(Unk02040018S *spawn, Map *map)
     self->mNoticeEffectTimer = 0;
     self->mIdleActionTimer = 0;
     self->mConditionTimer = 0;
-    self->mUnk_680 = 0;
+    self->mActionEffectTimer = 0;
     self->mNoActionTimer = 0;
     self->mGroupTurnBlockTimer = 0;
     self->mTimeLimitTimer = 0;
-    self->mUnk_6a0 = 0;
+    self->mAttackStrength = 0;
     self->mHitVelocity.x = self->mHitVelocity.y = self->mHitVelocity.z = 0;
     self->mHeading = 0;
     self->mTurnHeading = 0;
@@ -300,25 +300,25 @@ Pokemon::Pokemon(Unk02040018S *spawn, Map *map)
     self->mFacingHoldTimer = 0;
     self->mEffectHeading = 0;
     self->mSpeciesTimer = 0;
-    self->mUnk_6f2 = 0;
+    self->mPrevEffectChoice = 0;
     self->mSpeciesTimerExpired = 0;
     self->mUsesSpawnHeading = 0;
-    self->mUnk_6f5 = 0;
-    self->mUnk_6f6 = 0;
+    self->mFootstepShakeDisabled = 0;
+    self->mFootstepShakeFrames = 0;
     self->mMoveToSpeed = 0;
     self->mBobAngle = 0;
     self->mBobHeight = 0;
-    self->mUnk_704 = 0;
-    self->mUnk_706 = 0;
+    self->mEffectSeriesInterval = 0;
+    self->mEffectSeriesTimer = 0;
     self->mUnk_708 = 0;
     self->mTargetCountExperienceBonus = 0;
     self->mSurplusExperienceBonus = 0;
-    self->mUnk_718 = 0;
-    self->mUnk_71c = 0;
-    self->mUnk_720 = 0;
+    self->mLineLoopCount = 0;
+    self->mTotalLoopCount = 0;
+    self->mBestLineLoopCount = 0;
     self->mUnk_724 = 0;
-    self->mUnk_728 = 0;
-    self->mUnk_72c = 0;
+    self->mExtraLoopCount = 0;
+    self->mJointCaptureCount = 0;
     if (map != NULL) {
         list = map->GetPokemonList();
         if (self->mList != NULL) {
@@ -436,7 +436,7 @@ Pokemon::Pokemon(Unk02040018S *spawn, Map *map)
         self->mPokemonFlags = spawn->mUnk_08;
     }
     for (i = 0; i < 2; i++) {
-        self->mUnk_6e4[i] = 0;
+        self->mMoveValues[i] = 0;
     }
     for (i = 0; i < 2; i++) {
         (&self->mStateValue)[i] = 0;
@@ -454,10 +454,10 @@ Pokemon::Pokemon(Unk02040018S *spawn, Map *map)
     SetVec(&zero, 0, 0, 0);
     {
         Vec3 *cleared = CopyVec(&self->mHitVelocity, &zero);
-        self->mFollowPoint = self->mCollisionPush = self->mUnk_6a4 = *cleared;
+        self->mFollowPoint = self->mCollisionPush = self->mAttackDirection = *cleared;
     }
     if (self->GetMemberIndex() != 255) {
-        self->mUnk_4b0 = spawn->mUnk_28;
+        self->mPartyIndex = spawn->mUnk_28;
     }
     switch (self->GetCharacterId()) {
         case 0x88:
@@ -502,10 +502,10 @@ Pokemon::~Pokemon() {
 void SetPokemonSpecies(Pokemon *pokemon, s32 species) {
     u32 i;
     SegmentChain *newChain;
-    pokemon->mUnk_49c = species;
+    pokemon->mSpecies = species;
     // The range test below is never true.
-    if (pokemon->mUnk_49c <= 0 && pokemon->mUnk_49c >= 236) {
-        pokemon->mUnk_49c = 19;
+    if (pokemon->mSpecies <= 0 && pokemon->mSpecies >= 236) {
+        pokemon->mSpecies = 19;
     }
     const void *filePath = gPokemonDataTable->mEntries[pokemon->GetCharacterId()].mDataFilePath;
     ObjDescEntry **animSlots = pokemon->GetObjDescs();

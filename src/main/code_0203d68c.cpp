@@ -33,11 +33,11 @@ void Pokemon::SpawnOrbitEffects() {
         position.x = source->x;
         position.y = source->y;
         position.z = source->z;
-        if (IsEffectAlive(&mUnk_574[slot]) == 0) {
+        if (IsEffectAlive(&mOrbitEffects[slot]) == 0) {
             Unk0206a318C effect;
             SpawnKindFlagEffect(&effect, this, 0x127, &position, 0, 0xffff);
-            mUnk_574[slot].mUnk_00 = effect.mUnk_00;
-            mUnk_574[slot].mUnk_04 = effect.mUnk_04;
+            mOrbitEffects[slot].mUnk_00 = effect.mUnk_00;
+            mOrbitEffects[slot].mUnk_04 = effect.mUnk_04;
         }
     }
 }
@@ -120,13 +120,13 @@ void Pokemon::UpdateTerrainAndKindEffects(Vec3 *velocity) {
         SpawnPlainEffect(&effect, this, 0x148, &position, 0, &effectOffset, 0xffff);
     }
     if (mKind == 2 && GetCharacterId() == 137) {
-        if (mUnk_706 != 0) {
-            mUnk_706--;
-            if (mUnk_706 == 0) {
-                mUnk_706 = mUnk_704;
-                mUnk_704 += mUnk_704 * 100 / 110;
-                if (mUnk_704 > 0x320) {
-                    mUnk_704 = 0x320;
+        if (mEffectSeriesTimer != 0) {
+            mEffectSeriesTimer--;
+            if (mEffectSeriesTimer == 0) {
+                mEffectSeriesTimer = mEffectSeriesInterval;
+                mEffectSeriesInterval += mEffectSeriesInterval * 100 / 110;
+                if (mEffectSeriesInterval > 0x320) {
+                    mEffectSeriesInterval = 0x320;
                 }
                 Vec3 *seriesSource = vfunc_08();
                 Vec3 seriesPos;
@@ -289,7 +289,7 @@ void Pokemon::UpdateShadowAlpha() {
 }
 
 void Pokemon::UpdateClipAndShadow(int onClipTerrain) {
-    mUnk_665 = 0;
+    mHiddenByTerrain = 0;
     u8 hidden = mHidden;
     if (hidden != 0 || onClipTerrain != 0) {
         if (hidden != 0) {
@@ -306,7 +306,7 @@ void Pokemon::UpdateClipAndShadow(int onClipTerrain) {
             mDrawFlags &= ~1;
         } else {
             mDrawFlags |= 1;
-            mUnk_665 = 1;
+            mHiddenByTerrain = 1;
         }
         mShadow.mHidden = 1;
     } else {
@@ -320,22 +320,22 @@ void Pokemon::UpdateClipAndShadow(int onClipTerrain) {
         }
     }
     if (mDrawFlags & 2) {
-        if (IsEffectAlive(&mUnk_554) == 0) {
-            SpawnEffectBelow(&mUnk_554);
+        if (IsEffectAlive(&mClipEffect) == 0) {
+            SpawnEffectBelow(&mClipEffect);
         }
-        if (IsEffectAlive(&mUnk_554) != 0) {
+        if (IsEffectAlive(&mClipEffect) != 0) {
             Vec3 offset;
             SetVec(&offset, 0, mClipHeight << 9, 0);
-            SetEffectOffset(&mUnk_554, &offset);
+            SetEffectOffset(&mClipEffect, &offset);
         }
-    } else if (IsEffectAlive(&mUnk_554) != 0) {
-        StopEffectBySerial(&mUnk_00->mEffectMgr, &mUnk_554);
+    } else if (IsEffectAlive(&mClipEffect) != 0) {
+        StopEffectBySerial(&mUnk_00->mEffectMgr, &mClipEffect);
         EffectEmitter *cleared = NULL;
-        mUnk_554.mUnk_00 = cleared;
+        mClipEffect.mUnk_00 = cleared;
         if (cleared != 0) {
-            mUnk_554.mUnk_04 = cleared->mSerial;
+            mClipEffect.mUnk_04 = cleared->mSerial;
         } else {
-            mUnk_554.mUnk_04 = (s32) cleared;
+            mClipEffect.mUnk_04 = (s32) cleared;
         }
     }
 }
@@ -371,12 +371,12 @@ void Pokemon::UpdateOrbitEffects() {
         posX = source->x;
         posY = source->y;
         posZ = source->z;
-        if (IsEffectAlive(&mUnk_574[slot]) != 0) {
+        if (IsEffectAlive(&mOrbitEffects[slot]) != 0) {
             Vec3 position;
             position.x = posX;
             position.y = posY;
             position.z = posZ;
-            angle = WrapRadians(mUnk_5ec + slot * (0x6488 / mOrbitEffectCount));
+            angle = WrapRadians(mOrbitAngle + slot * (0x6488 / mOrbitEffectCount));
             s32 sine;
             if (angle >= 0) {
                 sine = gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
@@ -388,16 +388,16 @@ void Pokemon::UpdateOrbitEffects() {
                 angle = -angle;
             }
             position.z += -(gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * 0x1800) >> 12;
-            Unk0206a318C *effect = (Unk0206a318C *) ((u8 *) mUnk_574 + slot * 8);
+            Unk0206a318C *effect = (Unk0206a318C *) ((u8 *) mOrbitEffects + slot * 8);
             position.y = GetEffectPos(effect)->y;
             SetEffectPos(effect, &position);
         }
     }
-    mUnk_5ec = WrapRadians(mUnk_5ec + 0x8e);
+    mOrbitAngle = WrapRadians(mOrbitAngle + 0x8e);
 }
 
 void Pokemon::UpdateActionEffect(Vec3 *velocity) {
-    if (mUnk_680 != 0) {
+    if (mActionEffectTimer != 0) {
         if (mMoveKind == 18) {
             UpdateAlphaFadeOutIn();
             return;
@@ -418,7 +418,7 @@ void Pokemon::UpdateActionEffect(Vec3 *velocity) {
 void Pokemon::UpdateAlphaFadeOutIn() {
     if ((mUpdateFrames & 3) == 0) {
         u32 alpha = mAlpha;
-        switch (mUnk_680) {
+        switch (mActionEffectTimer) {
             case 1:
                 if (alpha > 1) {
                     mAlpha = alpha - 1;
@@ -426,7 +426,7 @@ void Pokemon::UpdateAlphaFadeOutIn() {
                     SetShadowAlphaRate(&mShadow, alpha);
                 }
                 if (alpha <= 1) {
-                    mUnk_680 = 2;
+                    mActionEffectTimer = 2;
                 }
                 break;
             case 2:
@@ -437,7 +437,7 @@ void Pokemon::UpdateAlphaFadeOutIn() {
                 }
                 if (alpha >= 31) {
                     mAlpha = 30;
-                    mUnk_680 = 0;
+                    mActionEffectTimer = 0;
                 }
                 break;
         }

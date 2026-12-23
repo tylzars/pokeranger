@@ -18,33 +18,33 @@ void SetLineEdgePoints(CaptureLine *captureLine, LinePoint *points, s32 index, s
     LinePoint *before;
     if (index >= 1) {
         s32 normalY;
-        pointX = points[index].mUnk_00_s << 12;
-        pointY = points[index].mUnk_02_s << 12;
-        normalX = pointY - (points[index - 1].mUnk_02_s << 12);
-        normalY = -(pointX - (points[index - 1].mUnk_00_s << 12));
+        pointX = points[index].mSignedX << 12;
+        pointY = points[index].mSignedY << 12;
+        normalX = pointY - (points[index - 1].mSignedY << 12);
+        normalY = -(pointX - (points[index - 1].mSignedX << 12));
         scale = DivideEdgeWidth(FX_Sqrt((s64) normalX * normalX + (s64) normalY * normalY >> 12), halfWidth << 12);
         edgeX = normalX * scale >> 12;
         edgeY = normalY * scale >> 12;
-        points[index].mEdge.mUnk_00 = edgeX + (points[index].mUnk_00_s << 12);
-        points[index].mEdge.mUnk_04 = edgeY + (points[index].mUnk_02_s << 12);
-        points[index].mEdge.mUnk_08 = (points[index].mUnk_00_s << 12) - edgeX;
-        points[index].mEdge.mUnk_0c = (points[index].mUnk_02_s << 12) - edgeY;
+        points[index].mEdge.mUnk_00 = edgeX + (points[index].mSignedX << 12);
+        points[index].mEdge.mUnk_04 = edgeY + (points[index].mSignedY << 12);
+        points[index].mEdge.mUnk_08 = (points[index].mSignedX << 12) - edgeX;
+        points[index].mEdge.mUnk_0c = (points[index].mSignedY << 12) - edgeY;
         if (index < 2) {
-            points[index - 1].mEdge.mUnk_00 = edgeX + (points[index - 1].mUnk_00_s << 12);
-            points[index - 1].mEdge.mUnk_04 = edgeY + (points[index - 1].mUnk_02_s << 12);
-            points[index - 1].mEdge.mUnk_08 = (points[index - 1].mUnk_00_s << 12) - edgeX;
-            points[index - 1].mEdge.mUnk_0c = (points[index - 1].mUnk_02_s << 12) - edgeY;
+            points[index - 1].mEdge.mUnk_00 = edgeX + (points[index - 1].mSignedX << 12);
+            points[index - 1].mEdge.mUnk_04 = edgeY + (points[index - 1].mSignedY << 12);
+            points[index - 1].mEdge.mUnk_08 = (points[index - 1].mSignedX << 12) - edgeX;
+            points[index - 1].mEdge.mUnk_0c = (points[index - 1].mSignedY << 12) - edgeY;
         } else {
             before = &points[index - 2];
-            normalY = -(pointX - (before->mUnk_00_s << 12));
-            normalX = pointY - (before->mUnk_02_s << 12);
+            normalY = -(pointX - (before->mSignedX << 12));
+            normalX = pointY - (before->mSignedY << 12);
             scale = FX_DivS32(halfWidth << 12, FX_Sqrt((s64) normalX * normalX + (s64) normalY * normalY >> 12));
             edgeX = normalX * scale >> 12;
             edgeY = normalY * scale >> 12;
-            points[index - 1].mEdge.mUnk_00 = edgeX + (points[index - 1].mUnk_00_s << 12);
-            points[index - 1].mEdge.mUnk_04 = edgeY + (points[index - 1].mUnk_02_s << 12);
-            points[index - 1].mEdge.mUnk_08 = (points[index - 1].mUnk_00_s << 12) - edgeX;
-            points[index - 1].mEdge.mUnk_0c = (points[index - 1].mUnk_02_s << 12) - edgeY;
+            points[index - 1].mEdge.mUnk_00 = edgeX + (points[index - 1].mSignedX << 12);
+            points[index - 1].mEdge.mUnk_04 = edgeY + (points[index - 1].mSignedY << 12);
+            points[index - 1].mEdge.mUnk_08 = (points[index - 1].mSignedX << 12) - edgeX;
+            points[index - 1].mEdge.mUnk_0c = (points[index - 1].mSignedY << 12) - edgeY;
         }
     }
 }
@@ -63,18 +63,18 @@ BOOL DoesCircleTouchLine(s32 centerX, s32 centerY, s32 radius, LinePoint *points
         return FALSE;
     }
     if (segmentCount == 0) {
-        s32 deltaX = points->mUnk_00_s - centerX;
-        s32 deltaY = points->mUnk_02_s - centerY;
+        s32 deltaX = points->mSignedX - centerX;
+        s32 deltaY = points->mSignedY - centerY;
         if (FX_Sqrt(deltaX * deltaX + deltaY * deltaY << 12) >> 12 <= radius) {
             return TRUE;
         }
     } else {
         s32 farAway = 0x7fffffff;
         for (s32 i = 0; i <= segmentCount - 1; i++) {
-            s32 startX = points[i].mUnk_00_s;
-            s32 startY = points[i].mUnk_02_s;
-            s32 endX = points[i + 1].mUnk_00_s;
-            s32 endY = points[i + 1].mUnk_02_s;
+            s32 startX = points[i].mSignedX;
+            s32 startY = points[i].mSignedY;
+            s32 endX = points[i + 1].mSignedX;
+            s32 endY = points[i + 1].mSignedY;
             s32 distance;
             s32 relX = centerX - endX;
             s32 relY = centerY - endY;

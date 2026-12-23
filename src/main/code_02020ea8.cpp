@@ -20,17 +20,17 @@ void AddCharacterLoop(CaptureLine *line, s32 isDrawnLoop, Pokemon *character, s3
     LineCharacter *freeEntry;
     s32 value;
     if (loopCharacterCount > 1) {
-        line->mUnk_5b48.mMarkedColor = 0x3e0;
+        line->mNumberMgr.mMarkedColor = 0x3e0;
     } else {
-        line->mUnk_5b48.mMarkedColor = 0x25f;
+        line->mNumberMgr.mMarkedColor = 0x25f;
     }
     if (character->func_02043e38() != 0) {
         if (line->mType == 1 && character->GetCapturePercent() < 100) {
-            line->mUnk_5b48.mColor = 0x51df;
+            line->mNumberMgr.mColor = 0x51df;
         } else {
-            line->mUnk_5b48.mColor = 0x7dc0;
+            line->mNumberMgr.mColor = 0x7dc0;
         }
-        ShowCaptureNumber(&line->mUnk_5b48, character);
+        ShowCaptureNumber(&line->mNumberMgr, character);
     }
     slot = -1;
     ignored = character->IgnoresLoops();
@@ -87,8 +87,8 @@ void AddCharacterLoop(CaptureLine *line, s32 isDrawnLoop, Pokemon *character, s3
         } else {
             character->SetCaptureRoll(0);
             character->mCaptureOrder = slot + 1;
-            ShowCaptureOk(&line->mUnk_5b48, character);
-            character->mUnk_72c = 1;
+            ShowCaptureOk(&line->mNumberMgr, character);
+            character->mJointCaptureCount = 1;
             Map *map = gMapMgr->mCurrentMap;
             map->AddCapture((Unk02003260A *) character, 1);
             SetCharacterHandle(&line->mLoopedCharacters[slot].mCharacter, cleared);
@@ -172,7 +172,7 @@ void UpdateRepeatLoops(CaptureLine *line) {
         }
     }
     if (looped != 0) {
-        line->mUnk_0178[1].Play(loopFgm);
+        line->mFgmHandles[1].Play(loopFgm);
     }
 }
 

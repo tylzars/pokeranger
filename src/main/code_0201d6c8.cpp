@@ -88,12 +88,12 @@ FactoryModeDictionary *gFactoryModeDictionary;
 UnkStruct_020f18c8 *gModeMgr;
 
 CaptureRequest *ConstructCaptureRequest(CaptureRequest *request) {
-    CaptureRequestEntry *entry = request->mPokemon.mUnk_00;
-    CaptureRequestEntry *unusedEnd = &request->mPokemon.mUnk_00[8];
+    CaptureRequestEntry *entry = request->mPokemon.mEntries;
+    CaptureRequestEntry *unusedEnd = &request->mPokemon.mEntries[8];
     do {
         entry->mHandle.mCharacter = 0;
         entry++;
-    } while (entry != &request->mPokemon.mUnk_00[8]);
+    } while (entry != &request->mPokemon.mEntries[8]);
     return request;
 }
 
@@ -102,42 +102,42 @@ enum Unk0201f3d0D { Unk0201f3d0D_0 };
 
 CaptureRequest::CaptureRequest(const CaptureRequest &a) {
     s32 i;
-    CaptureRequestEntry *p = mPokemon.mUnk_00;
+    CaptureRequestEntry *p = mPokemon.mEntries;
     do {
         p->mHandle.mCharacter = 0;
         p++;
-    } while (p != &mPokemon.mUnk_00[8]);
+    } while (p != &mPokemon.mEntries[8]);
     mPartyIndex = a.mPartyIndex;
-    mUnk_02 = a.mUnk_02;
-    mUnk_04 = a.mUnk_04;
+    mCaptureMapId = a.mCaptureMapId;
+    mTimeLimit = a.mTimeLimit;
     mPokemonCount = a.mPokemonCount;
     mPosX.x = a.mPosX.x;
     mPosX.y = a.mPosX.y;
     mPosX.z = a.mPosX.z;
-    mUnk_14 = a.mUnk_14;
-    mUnk_18 = a.mUnk_18;
-    mUnk_1c = a.mUnk_1c;
-    mUnk_20 = a.mUnk_20;
-    mUnk_24 = a.mUnk_24;
-    mUnk_26 = a.mUnk_26;
-    mUnk_27 = a.mUnk_27;
-    mUnk_28 = a.mUnk_28;
-    mUnk_29 = a.mUnk_29;
-    mUnk_2a = a.mUnk_2a;
-    mUnk_2b = a.mUnk_2b;
-    mUnk_2c = a.mUnk_2c;
-    mUnk_2d = a.mUnk_2d;
-    mUnk_2e = a.mUnk_2e;
+    mEncountTextId = a.mEncountTextId;
+    mEncountPokemonId = a.mEncountPokemonId;
+    mClearMessageId = a.mClearMessageId;
+    mCaptureSeqId = a.mCaptureSeqId;
+    mEncountKind = a.mEncountKind;
+    mIcon18Forbidden = a.mIcon18Forbidden;
+    mNoPartners = a.mNoPartners;
+    mSkipsJoinParty = a.mSkipsJoinParty;
+    mExperienceDisabled = a.mExperienceDisabled;
+    mUsesRevive = a.mUsesRevive;
+    mForcedCapture = a.mForcedCapture;
+    mDeletesCaptured = a.mDeletesCaptured;
+    mRecordsNewPokemon = a.mRecordsNewPokemon;
+    mShowsNewPokemon = a.mShowsNewPokemon;
     mUnk_2f = a.mUnk_2f;
     for (i = 0; i < 8; i++) {
-        mPokemon.mUnk_00[i].mSpecies = a.mPokemon.mUnk_00[i].mSpecies;
-        mPokemon.mUnk_00[i].mHeading = a.mPokemon.mUnk_00[i].mHeading;
-        mPokemon.mUnk_00[i].mUnk_08 = a.mPokemon.mUnk_00[i].mUnk_08;
-        mPokemon.mUnk_00[i].mUnk_09 = a.mPokemon.mUnk_00[i].mUnk_09;
-        Unk0201f3d0C t = (Unk0201f3d0C) a.mPokemon.mUnk_00[i].mHandle.mCharacter;
-        Unk0201f3d0D u = (Unk0201f3d0D) a.mPokemon.mUnk_00[i].mHandle.mSerial;
-        mPokemon.mUnk_00[i].mHandle.mCharacter = (Unk02003260A *) t;
-        mPokemon.mUnk_00[i].mHandle.mSerial = u;
+        mPokemon.mEntries[i].mSpecies = a.mPokemon.mEntries[i].mSpecies;
+        mPokemon.mEntries[i].mHeading = a.mPokemon.mEntries[i].mHeading;
+        mPokemon.mEntries[i].mNotRemovable = a.mPokemon.mEntries[i].mNotRemovable;
+        mPokemon.mEntries[i].mHasCharacter = a.mPokemon.mEntries[i].mHasCharacter;
+        Unk0201f3d0C t = (Unk0201f3d0C) a.mPokemon.mEntries[i].mHandle.mCharacter;
+        Unk0201f3d0D u = (Unk0201f3d0D) a.mPokemon.mEntries[i].mHandle.mSerial;
+        mPokemon.mEntries[i].mHandle.mCharacter = (Unk02003260A *) t;
+        mPokemon.mEntries[i].mHandle.mSerial = u;
     }
 }
 
@@ -200,7 +200,7 @@ void CreateModeFactories(UnkStruct_020f18c8 *modeMgr) {
 }
 
 void RequestNextFactory(UnkStruct_020f18c8 *modeMgr, FactoryBase *factory) {
-    modeMgr->mUnk_6c = factory;
+    modeMgr->mNextFactory = factory;
 }
 
 void RequestFirstFactory(UnkStruct_020f18c8 *modeMgr, FactoryBase *factory) {
@@ -612,10 +612,10 @@ void ModeSoundLoad::StartSoundSeqWithGroup(s32 groupNo, s32 seqNo, s32 fadeFrame
     LoadKind3SoundGroup(groupNo);
     seqNo &= 0xffff0fff;
     if (StartSoundSeq(gSound, seqNo, fadeFrames) == 0) {
-        gModeMgr->mUnk_08.ResetSoundGroups();
-        gModeMgr->mUnk_08.LoadKind0SoundGroup(3);
-        gModeMgr->mUnk_08.LoadKind0SoundGroup(2);
-        gModeMgr->mUnk_08.LoadKind1SoundGroup(6);
+        gModeMgr->mSoundLoad.ResetSoundGroups();
+        gModeMgr->mSoundLoad.LoadKind0SoundGroup(3);
+        gModeMgr->mSoundLoad.LoadKind0SoundGroup(2);
+        gModeMgr->mSoundLoad.LoadKind1SoundGroup(6);
         LoadKind3SoundGroup(groupNo);
         StartSoundSeq(gSound, seqNo, fadeFrames);
     }
@@ -631,22 +631,22 @@ s32 ModeSoundLoad::IsModeSoundSeqPlaying() {
 
 void ModeBase::SetOverrideSoundSeq(s32 groupNo, s32 seqNo) {
     mSoundSeqId = groupNo;
-    gModeMgr->mUnk_08.StartSoundSeqWithGroup(groupNo, seqNo, 0);
+    gModeMgr->mSoundLoad.StartSoundSeqWithGroup(groupNo, seqNo, 0);
 }
 
 void ModeBase::SetBaseSoundSeq(s32 groupNo, s32 seqNo) {
     mSoundSeqId = groupNo;
-    gModeMgr->mUnk_08.StartSoundSeqWithGroup(groupNo, seqNo, 0);
+    gModeMgr->mSoundLoad.StartSoundSeqWithGroup(groupNo, seqNo, 0);
 }
 
 void ModeBase::StartSoundSeqById(s32 seqId, s32 fadeFrames) {
     mSoundSeqId = seqId;
-    gModeMgr->mUnk_08.StartSoundSeqWithGroup((u32) seqId >> 16, seqId & 0xffff, fadeFrames);
+    gModeMgr->mSoundLoad.StartSoundSeqWithGroup((u32) seqId >> 16, seqId & 0xffff, fadeFrames);
 }
 
 void ModeBase::StopCurrentSoundSeq(s32 fadeFrames) {
     mSoundSeqId = -0x10000;
-    gModeMgr->mUnk_08.StopModeSoundSeq(fadeFrames);
+    gModeMgr->mSoundLoad.StopModeSoundSeq(fadeFrames);
 }
 
 void ModeBase::RequestMission(s32 missionId, s32 arg) {
@@ -1032,7 +1032,7 @@ u8 *ModeMgr::GetTrialResult(s32 player) {
     return NULL;
 }
 
-s32 ModeMgr::RequestTrial(Unk020fb90cC *params) {
+s32 ModeMgr::RequestTrial(TrialParams *params) {
     if (mCurrentMode != NULL) {
         return mCurrentMode->RequestTrial(params);
     }
@@ -1504,7 +1504,7 @@ u8 *ModeBase::GetTrialResult(s32 player) {
     return NULL;
 }
 
-s32 ModeBase::RequestTrial(Unk020fb90cC *params) {
+s32 ModeBase::RequestTrial(TrialParams *params) {
     return 0;
 }
 

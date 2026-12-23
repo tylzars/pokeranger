@@ -13,8 +13,8 @@ u16 Pokemon::AdvanceZigzagMove(Vec3 *move, int speed) {
     int distance = GetTargetDistance();
     if (DecrementRetargetTimer()) {
         if (mMoveStarting) {
-            mUnk_6e4[1] = nextState;
-            mUnk_6e4[0] = 0xc91;
+            mMoveValues[1] = nextState;
+            mMoveValues[0] = 0xc91;
         }
         mMoveStarting = FALSE;
         mSteersToTarget = FALSE;
@@ -22,16 +22,16 @@ u16 Pokemon::AdvanceZigzagMove(Vec3 *move, int speed) {
         mTargetHeading = GetTargetHeading();
         mRetargetTimer = 60;
     }
-    if (mUnk_6e4[1] > 0x4000) {
+    if (mMoveValues[1] > 0x4000) {
         if (mNearTarget) {
             nextState = GetRestState();
         } else {
-            mUnk_6e4[0] = -mUnk_6e4[0];
-            mUnk_6e4[1] = 0;
+            mMoveValues[0] = -mMoveValues[0];
+            mMoveValues[1] = 0;
         }
     }
     if (nextState == 0) {
-        mUnk_6e4[1] += speed;
+        mMoveValues[1] += speed;
         if (distance < speed * 25 && (mKind == 1 || mState == 101)) {
             mHeading = mTargetHeading;
             FaceHeading();
@@ -41,7 +41,7 @@ u16 Pokemon::AdvanceZigzagMove(Vec3 *move, int speed) {
                 nextState = GetRestState();
             }
         } else {
-            mHeading = WrapRadians(mTargetHeading + mUnk_6e4[0]);
+            mHeading = WrapRadians(mTargetHeading + mMoveValues[0]);
             FaceHeading();
             AddHeadingStep(move, speed, mHeading);
             if (distance < speed * 8) {

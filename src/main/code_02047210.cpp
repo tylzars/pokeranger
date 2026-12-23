@@ -1466,7 +1466,7 @@ s32 FindMapYakumonoMessage(Map *map, Unk02003260A *character) {
 void LoadMapSoundGroup(Map *map) {
     MapParams *p = map->mParams;
     if (p != 0) {
-        gModeMgr->mUnk_08.LoadKind2SoundGroup(p->mSoundGroup);
+        gModeMgr->mSoundLoad.LoadKind2SoundGroup(p->mSoundGroup);
     }
 }
 
@@ -1609,7 +1609,7 @@ MapSnatch::~MapSnatch() {
     if (mCountsLoopStat != 0) {
         Pokemon *r = GetPokemonList()->mFirst;
         while (r != 0) {
-            AddStat(gPlayStats, 0x11000006, r->mUnk_71c);
+            AddStat(gPlayStats, 0x11000006, r->mTotalLoopCount);
             r = r->mNext;
         }
     }
@@ -2382,7 +2382,7 @@ void UpdateCaptureMenuButtons(MapSnatch *mapSnatch) {
             if (p->IsCaptured() != 0) {
                 continue;
             }
-            if (p->mUnk_660 != 0) {
+            if (p->mCaptureFinished != 0) {
                 continue;
             }
             if (IsSpecies231Or233Or235Captured(p) == 0) {
@@ -2986,7 +2986,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
                     mState = 29;
                 }
             } else if (mStep == 1) {
-                if (gModeMgr->mUnk_08.IsModeSoundSeqPlaying() == 0) {
+                if (gModeMgr->mSoundLoad.IsModeSoundSeqPlaying() == 0) {
                     c = RecordFreshCaptures(this);
                     if (mIsCompe == 0) {
                         if (mClearMessageId != 0) {
@@ -3005,7 +3005,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
                     }
                 }
             } else {
-                if (gModeMgr->mUnk_08.IsModeSoundSeqPlaying() == 0) {
+                if (gModeMgr->mSoundLoad.IsModeSoundSeqPlaying() == 0) {
                     gModeMgr->vfunc_84(0x2c102c, 600);
                 }
                 if (IsCaptureMessageBusy(this) == 0) {
@@ -3056,7 +3056,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
                 RequestCaptureMessage(this, 0x12e000b, 0, j, k);
                 mStep = 1;
             } else {
-                if (gModeMgr->mUnk_08.IsModeSoundSeqPlaying() == 0) {
+                if (gModeMgr->mSoundLoad.IsModeSoundSeqPlaying() == 0) {
                     gModeMgr->vfunc_84(0x2c102c, 600);
                 }
                 if (IsCaptureMessageBusy(this) == 0) {
@@ -3068,7 +3068,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
             break;
         case 11:
             mIsPlayingState = 0;
-            if (gModeMgr->mUnk_08.IsModeSoundSeqPlaying() == 0) {
+            if (gModeMgr->mSoundLoad.IsModeSoundSeqPlaying() == 0) {
                 gModeMgr->vfunc_84(0x2c102c, 600);
             }
             if (mStep == 0) {
@@ -3339,12 +3339,12 @@ s32 MapSnatch::UpdateEffectsAndState() {
         if (IsCharacterHandleValid(&mPendingScores[i]) != 0) {
             Pokemon *r2 =
                 IsCharacterHandleValid(&mPendingScores[i]) ? (Pokemon *) mPendingScores[i].mUnk_00.mCharacter : 0;
-            if (r2->mUnk_660 != 0) {
+            if (r2->mCaptureFinished != 0) {
                 if (mScoringEnabled != 0) {
                     s32 j2 = mPendingScores[i].mUnk_08;
                     s32 k2 = mPendingScores[i].mUnk_0a;
-                    s32 c2 = r2->mUnk_728 - 1;
-                    s32 d2 = r2->mUnk_72c;
+                    s32 c2 = r2->mExtraLoopCount - 1;
+                    s32 d2 = r2->mJointCaptureCount;
                     if (c2 < 0) {
                         c2 = 0;
                     } else if (c2 > 10) {
@@ -3477,7 +3477,7 @@ void MapSnatch::Animate() {
     if (mState == 2 || mState == 8 || mState == 19 || mState == 21 || mState == 22 || mState == 29) {
         if (mCaptureLineEnabled != 0) {
             p = mCaptureLine;
-            AdvanceCaptureNumbers(&p->mUnk_5b48);
+            AdvanceCaptureNumbers(&p->mNumberMgr);
             AdvanceEffectBase(&p->mAnchor);
             AdvanceEffectBase(&p->mLineFlash);
         }
@@ -4441,7 +4441,7 @@ void MapMgr::UpdateMaps(s32 a) {
                 mCameras[b].AdvanceLookAt();
             }
         }
-        if (gModeMgr->mUnk_14606 == 0 && (a & 2) != 0) {
+        if (gModeMgr->mPauseTimer == 0 && (a & 2) != 0) {
             for (b = 0; b < 4; b++) {
                 if (mMaps[b] != 0) {
                     if (f[b] != 0 || mMaps[b]->mUpdateMode != 2) {

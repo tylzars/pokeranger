@@ -37,7 +37,7 @@ void UpdateSegmentHitAreas(SegmentChain *chain) {
                 Vec3 position = *GetTrailPoint(chain, (distance - chain->mHeadDistance) >> 11);
                 if (strength == ~0) {
                     if (chain->mOwner->GetCharacterKind() != 3) {
-                        strength = chain->mOwner->mUnk_6a0;
+                        strength = chain->mOwner->mAttackStrength;
                     } else {
                         strength = 0;
                     }

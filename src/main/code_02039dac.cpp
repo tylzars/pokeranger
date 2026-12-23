@@ -16,7 +16,7 @@ u16 Pokemon::AdvanceWeaveMove(Vec3 *move, int speed) {
         SetAnimation(1);
         mTargetHeading = GetTargetHeading();
         mRetargetTimer = 60;
-        mUnk_6e4[0] = nextState;
+        mMoveValues[0] = nextState;
     }
     heading = mHeading;
     if (distance < speed * 20) {
@@ -29,8 +29,8 @@ u16 Pokemon::AdvanceWeaveMove(Vec3 *move, int speed) {
         if (mRetargetTimer >= 15 && mRetargetTimer < 45) {
             value = 1;
         }
-        mUnk_6e4[0] += value ? 107 : -107;
-        value = mUnk_6e4[0];
+        mMoveValues[0] += value ? 107 : -107;
+        value = mMoveValues[0];
         if (value >= 0) {
             sine = gSinCosTable[(((value << 16) / 0x6488 & 0xffff) >> 4) * 2];
         } else {

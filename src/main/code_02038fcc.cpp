@@ -259,7 +259,7 @@ s32 Pokemon::AdvanceBobMove(Vec3 *move, int speed) {
         if (mMoveStarting != 0) {
             mMoveStarting = FALSE;
             mBobAngle = 0;
-            mUnk_6e4[0] = 0;
+            mMoveValues[0] = 0;
         }
         if (mState != 24 && GetAnimation() != 13) {
             if (mAnimData15 != 0) {
@@ -285,8 +285,8 @@ s32 Pokemon::AdvanceBobMove(Vec3 *move, int speed) {
     bobOffset = NextBobOffset(speed);
     switch (mMoveKind) {
         case 23:
-            value = (mUnk_6e4[0] & 32) ? 0xc91 : -0xc91;
-            mUnk_6e4[0]++;
+            value = (mMoveValues[0] & 32) ? 0xc91 : -0xc91;
+            mMoveValues[0]++;
             move->y = mVelocityY + bobOffset;
             heading = mHeading;
             if (value >= 0) {
@@ -297,8 +297,8 @@ s32 Pokemon::AdvanceBobMove(Vec3 *move, int speed) {
             AddHeadingStep(move, speed, heading + sine);
             break;
         case 18:
-            value = gSinCosTable[(((mUnk_6e4[0] << 10) & 0xffff) >> 4) << 1] * 0xc91 >> 12;
-            mUnk_6e4[0]++;
+            value = gSinCosTable[(((mMoveValues[0] << 10) & 0xffff) >> 4) << 1] * 0xc91 >> 12;
+            mMoveValues[0]++;
             move->y = mVelocityY + bobOffset;
             heading = mHeading;
             if (value >= 0) {

@@ -338,13 +338,13 @@ void Pokemon::UpdateState106(Vec3 *velocity) {
         case 0:
             mAnim.mStepsPerCall = 1;
             SetAnimation(5);
-            mUnk_61e = 3;
+            mStateCounter = 3;
             mStep = 1;
             break;
         case 1:
             if (IsAnimEnding(&mAnim, mData)) {
-                mUnk_61e = mUnk_61e - 1;
-                if (mUnk_61e <= 0) {
+                mStateCounter = mStateCounter - 1;
+                if (mStateCounter <= 0) {
                     SetAnimation(0);
                     SetState(2);
                 }
@@ -359,13 +359,13 @@ void Pokemon::UpdateState107(Vec3 *velocity) {
             PlaySpeciesStreamSound();
             mAnim.mStepsPerCall = 1;
             SetAnimation(12);
-            mUnk_61e = 2;
+            mStateCounter = 2;
             mStep = 1;
             break;
         case 1:
             if (IsAnimEnding(&mAnim, mData)) {
-                mUnk_61e = mUnk_61e - 1;
-                if (mUnk_61e <= 0) {
+                mStateCounter = mStateCounter - 1;
+                if (mStateCounter <= 0) {
                     SetAnimation(0);
                     SetState(2);
                 }

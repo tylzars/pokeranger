@@ -109,7 +109,7 @@ void Pokemon::UpdateHealState(Vec3 *velocity) {
             SpawnPlainEffect(&effectHandle, this, 0x1a2, &effectPosition, NULL, NULL, 0xffff);
             mStateEffect.mUnk_00 = effectHandle.mUnk_00;
             mStateEffect.mUnk_04 = effectHandle.mUnk_04;
-            mUnk_61e = GetLineTypeValue();
+            mStateCounter = GetLineTypeValue();
             mStateValue = 0;
             mStateTimer = 10;
             mStep = 13;
@@ -117,14 +117,14 @@ void Pokemon::UpdateHealState(Vec3 *velocity) {
         }
         case 13:
             if (mStateTimer == 0) {
-                if (mUnk_61e > 0 && data_020f4724->mUnk_204 < data_020f4724->mUnk_0b4.mHpMax) {
+                if (mStateCounter > 0 && data_020f4724->mUnk_204 < data_020f4724->mUnk_0b4.mHpMax) {
                     func_02070838(data_020f4724);
                     mFgmHandle[0].Play(0x3a);
-                    mUnk_61e--;
+                    mStateCounter--;
                 } else {
-                    mUnk_61e = 0;
+                    mStateCounter = 0;
                 }
-                if (mUnk_61e <= 0) {
+                if (mStateCounter <= 0) {
                     SetHpGaugeEffectVisible(OFFSET_PTR(InfoHpGauge, data_020f4724, 0xb4), 0);
                     mStep = 14;
                 } else {
@@ -257,7 +257,7 @@ void Pokemon::UpdateHpToLineTypeState(Vec3 *velocity) {
             mAnim.mStepsPerCall = 1;
             SetAnimation(3);
             mStateValue = GetLineTypeHpCost();
-            mUnk_714 = 0;
+            mStateExtraValue = 0;
             mStateTimer = 0;
             mStep = 11;
             break;
@@ -266,11 +266,11 @@ void Pokemon::UpdateHpToLineTypeState(Vec3 *velocity) {
                 mStateTimer = 10;
                 func_0207085c(data_020f4724);
                 PlayWazaSound(gWazaSound, 0x2051);
-                mUnk_714 = mUnk_714 + 0x168;
+                mStateExtraValue = mStateExtraValue + 0x168;
                 mStateValue = mStateValue - 1;
                 if (mStateValue <= 0) {
                     s32 extraValue = GetLineTypeExtraValue();
-                    s32 duration = mUnk_714;
+                    s32 duration = mStateExtraValue;
                     s32 lineType = GetLineType();
                     if (gMapMgr->mCurrentMap != NULL && gMapMgr->mCurrentMap->mCaptureLine != NULL) {
                         SetLineType(gMapMgr->mCurrentMap->mCaptureLine, lineType, duration, extraValue);
@@ -461,7 +461,7 @@ void Pokemon::UpdateHopThenRunState(Vec3 *velocity) {
         case 0:
             ClearCaptureBlockedFlag();
             SetMoveAnimation();
-            mUnk_61e = mStateValue;
+            mStateCounter = mStateValue;
             if (ShouldSkipHop() != 0) {
                 mStep = 2;
             } else {
@@ -475,7 +475,7 @@ void Pokemon::UpdateHopThenRunState(Vec3 *velocity) {
             velocity->y = mVelocityY;
             if (velocity->y + vfunc_08()->y <= 0) {
                 velocity->y = -vfunc_08()->y;
-                if (mUnk_61e == 0) {
+                if (mStateCounter == 0) {
                     mHopHitIgnoreTimer = 60;
                     SetAnimation(0);
                     SetState(2);
@@ -501,8 +501,8 @@ void Pokemon::UpdateHopThenRunState(Vec3 *velocity) {
             break;
     }
     mToonShaded = (mUpdateFrames & 3) == 0 ? 1 : 0;
-    if (mUnk_61e != 0) {
-        mUnk_61e--;
+    if (mStateCounter != 0) {
+        mStateCounter--;
     }
 }
 
@@ -574,7 +574,7 @@ void Pokemon::UpdateState59(Vec3 *velocity) {
                 velocity->y = -vfunc_08()->y;
                 SetMoveAnimation();
                 mAnim.mStepsPerCall = 2;
-                mUnk_61e = mStateValue;
+                mStateCounter = mStateValue;
                 mStateTimer = 0;
                 SetEffectca(1);
                 mStep = 10;
@@ -591,9 +591,9 @@ void Pokemon::UpdateState59(Vec3 *velocity) {
             if ((mUpdateFrames & 0x1f) == 0) {
                 func_020425e0();
             }
-            if (mUnk_61e != 0) {
-                mUnk_61e--;
-                if (mUnk_61e == 0) {
+            if (mStateCounter != 0) {
+                mStateCounter--;
+                if (mStateCounter == 0) {
                     SetEffectca(0);
                     SetAnimation(0);
                     SetState(2);
@@ -611,7 +611,7 @@ void Pokemon::UpdateState60(Vec3 *velocity) {
             SetMoveAnimation();
             velocity->y = -vfunc_08()->y;
             mAnim.mStepsPerCall = 2;
-            mUnk_61e = mStateValue;
+            mStateCounter = mStateValue;
             mStateTimer = 0;
             mStep = 1;
             break;
@@ -626,9 +626,9 @@ void Pokemon::UpdateState60(Vec3 *velocity) {
             if ((mUpdateFrames & 0x1f) == 0) {
                 func_020425e0();
             }
-            if (mUnk_61e != 0) {
-                mUnk_61e--;
-                if (mUnk_61e == 0) {
+            if (mStateCounter != 0) {
+                mStateCounter--;
+                if (mStateCounter == 0) {
                     SetEffecte0(0);
                     SetAnimation(0);
                     SetState(2);
@@ -636,7 +636,7 @@ void Pokemon::UpdateState60(Vec3 *velocity) {
             }
             break;
     }
-    if ((mUnk_61e & 0x3f) == 0) {
+    if ((mStateCounter & 0x3f) == 0) {
         Vec3 position;
         Vec3 *source = GetShapePosition();
         position.x = source->x;
@@ -655,7 +655,7 @@ void Pokemon::UpdateState61(Vec3 *velocity) {
             SetMoveAnimation();
             velocity->y = -vfunc_08()->y;
             mAnim.mStepsPerCall = 2;
-            mUnk_61e = mStateValue;
+            mStateCounter = mStateValue;
             mStateTimer = 0;
             mStep = 1;
             break;
@@ -670,9 +670,9 @@ void Pokemon::UpdateState61(Vec3 *velocity) {
             if ((mUpdateFrames & 0x1f) == 0) {
                 func_020425e0();
             }
-            if (mUnk_61e != 0) {
-                mUnk_61e--;
-                if (mUnk_61e == 0) {
+            if (mStateCounter != 0) {
+                mStateCounter--;
+                if (mStateCounter == 0) {
                     SetEffectd7(0);
                     SetAnimation(0);
                     SetState(2);
@@ -688,7 +688,7 @@ void Pokemon::UpdateState63(Vec3 *velocity) {
             ClearCaptureBlockedFlag();
             SetMoveAnimation();
             mAnim.mStepsPerCall = 2;
-            mUnk_61e = mStateValue;
+            mStateCounter = mStateValue;
             mStateTimer = 0;
             mStep = 1;
             break;
@@ -704,9 +704,9 @@ void Pokemon::UpdateState63(Vec3 *velocity) {
             if ((mUpdateFrames & 0x1f) == 0) {
                 func_020425e0();
             }
-            if (mUnk_61e != 0) {
-                mUnk_61e--;
-                if (mUnk_61e == 0) {
+            if (mStateCounter != 0) {
+                mStateCounter--;
+                if (mStateCounter == 0) {
                     SetEffectc9(0);
                     SetState(2);
                 }
@@ -733,7 +733,7 @@ void Pokemon::UpdateOrbitingEffectState(Vec3 *velocity) {
             SpawnPlainEffect(&effectHandle, this, 0x172, &effectPosition, NULL, NULL, 0xffff);
             mStateEffect.mUnk_00 = effectHandle.mUnk_00;
             mStateEffect.mUnk_04 = effectHandle.mUnk_04;
-            mUnk_714 = GetFacingHeading(mFacing);
+            mStateExtraValue = GetFacingHeading(mFacing);
             mStep = 1;
             break;
         }
@@ -743,7 +743,7 @@ void Pokemon::UpdateOrbitingEffectState(Vec3 *velocity) {
                 mAnim.mFlags &= ~ANIM_FLAG_PAUSED;
                 SetState(2);
             } else {
-                s32 angle = mUnk_714;
+                s32 angle = mStateExtraValue;
                 s32 sine;
                 if (angle >= 0) {
                     sine = gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
@@ -754,8 +754,8 @@ void Pokemon::UpdateOrbitingEffectState(Vec3 *velocity) {
                 s32 absAngle = angle < 0 ? -angle : angle;
                 effectPosition.z += -(gSinCosTable[(((absAngle << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * 0x1800) >> 12;
                 SetEffectPos(&mStateEffect, &effectPosition);
-                mUnk_714 = WrapRadians(angle + 0x359);
-                mHeading = mUnk_714;
+                mStateExtraValue = WrapRadians(angle + 0x359);
+                mHeading = mStateExtraValue;
                 FaceHeading();
             }
             break;

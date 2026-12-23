@@ -67,10 +67,10 @@ void Pokemon::UpdateHiddenWaitState(Vec3 *velocity) {
                 mHeading = GetTargetHeading();
                 FaceHeading();
                 SetVec(&v, 0, 0, 0);
-                mUnk_6a4.x = v.x;
-                mUnk_6a4.y = v.y;
-                mUnk_6a4.z = v.z;
-                mUnk_6a0 = 0;
+                mAttackDirection.x = v.x;
+                mAttackDirection.y = v.y;
+                mAttackDirection.z = v.z;
+                mAttackStrength = 0;
                 mHitKind = 2;
                 mFgmHandle[0].Play(46);
                 SetState(15);
@@ -474,7 +474,7 @@ void Pokemon::UpdateForcedLeaveState(Vec3 *velocity) {
     switch (mStep) {
         case 0:
         case 1:
-            mUnk_66e = 1;
+            mViewWarpDisabled = 1;
             if (mFlying == 0) {
                 if (vfunc_08()->y > 0) {
                     ApplyFall(velocity);
@@ -498,7 +498,7 @@ void Pokemon::UpdateForcedLeaveState(Vec3 *velocity) {
                     break;
                 case 18:
                     PlaySpeciesStreamSound();
-                    mUnk_680 = 1;
+                    mActionEffectTimer = 1;
                     mStep = 30;
                     break;
                 default:
@@ -566,13 +566,13 @@ void Pokemon::UpdateForcedLeaveState(Vec3 *velocity) {
         case 40:
             mCanHide = 1;
             mHidden = 1;
-            mUnk_61e = 64;
+            mStateCounter = 64;
             mStep = 41;
             break;
         case 41:
-            mUnk_61e = mUnk_61e - 1;
-            mAlpha = mUnk_61e >> 1;
-            if (mUnk_61e <= 0) {
+            mStateCounter = mStateCounter - 1;
+            mAlpha = mStateCounter >> 1;
+            if (mStateCounter <= 0) {
                 mStep = 100;
             }
             break;
@@ -590,7 +590,7 @@ void Pokemon::UpdateForcedLeaveState(Vec3 *velocity) {
 void Pokemon::UpdateHopState(Vec3 *velocity) {
     switch (mStep) {
         case 0:
-            mUnk_66e = 1;
+            mViewWarpDisabled = 1;
             SetMoveAnimation();
             PlaySpeciesStreamSound();
             SpawnEffect77();
@@ -624,7 +624,7 @@ void Pokemon::UpdateSpinState(Vec3 *velocity) {
                     SetMoveAnimation();
                 }
             }
-            mUnk_640 = 2;
+            mLineHitReaction = 2;
             StopEffects();
             {
                 s32 c = GetCharacterId();
@@ -647,7 +647,7 @@ void Pokemon::UpdateSpinState(Vec3 *velocity) {
             SetFacing(c);
             if (mStateTimer == 0) {
                 if (mGrown == 0) {
-                    mUnk_640 = 0;
+                    mLineHitReaction = 0;
                     SetState(2);
                 }
             }
@@ -677,7 +677,7 @@ void Pokemon::UpdateLeaveState(Vec3 *velocity) {
                     break;
                 case 18:
                     mFgmHandle[0].Play(59);
-                    mUnk_680 = 1;
+                    mActionEffectTimer = 1;
                     mStep = 30;
                     break;
                 case 10:
@@ -700,7 +700,7 @@ void Pokemon::UpdateLeaveState(Vec3 *velocity) {
                         }
                         mCanHide = 1;
                         mHidden = 1;
-                        mUnk_61e = 64;
+                        mStateCounter = 64;
                     } else {
                         mAnim.mStepsPerCall = 2;
                     }
@@ -712,9 +712,9 @@ void Pokemon::UpdateLeaveState(Vec3 *velocity) {
         case 10:
             f = AdvanceMove(velocity, d);
             if (DoesVanish() != 0) {
-                mUnk_61e = mUnk_61e - 1;
-                mAlpha = mUnk_61e >> 1;
-                if (mUnk_61e <= 0) {
+                mStateCounter = mStateCounter - 1;
+                mAlpha = mStateCounter >> 1;
+                if (mStateCounter <= 0) {
                     mStep = 100;
                 }
             } else if (IsNearViewSide(this) != 0) {

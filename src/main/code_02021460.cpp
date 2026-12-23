@@ -230,6 +230,6 @@ s32 AddLoopAroundCharacters(CaptureLine *line, LinePoint *points, s32 pointCount
     if (insideCount <= 0) {
         return 0;
     }
-    line->mUnk_0178[1].Play(loopFgm);
+    line->mFgmHandles[1].Play(loopFgm);
     return 1;
 }

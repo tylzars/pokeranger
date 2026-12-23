@@ -207,8 +207,9 @@ void Pokemon::UpdateFollowLeaderState(Vec3 *velocity) {
                     mTarget.y = point2.y;
                     mTarget.z = point2.z;
                     mStep = 1;
-                    if (GetIdleAction() == 9 && mUnk_680 == 0) {
-                        if ((IsCharacterHandleValid(&mOtherObject) != 0 ? mOtherObject : NULL)->mUnk_680 != 0) {
+                    if (GetIdleAction() == 9 && mActionEffectTimer == 0) {
+                        if ((IsCharacterHandleValid(&mOtherObject) != 0 ? mOtherObject : NULL)->mActionEffectTimer !=
+                            0) {
                             SetState(35);
                         }
                     }
@@ -277,9 +278,9 @@ void Pokemon::UpdateState28(Vec3 *velocity) {
     Unk0206a318C effect;
     TurnTowardPlayer();
     step = mStep;
-    if (step >= 10 && mUnk_61e > 0) {
-        mUnk_61e = mUnk_61e - 1;
-        if (mUnk_61e == 0) {
+    if (step >= 10 && mStateCounter > 0) {
+        mStateCounter = mStateCounter - 1;
+        if (mStateCounter == 0) {
             follower = StateFindNearestFollower();
             if (follower != NULL) {
                 follower->StartHopThenRemove();
@@ -323,7 +324,7 @@ void Pokemon::UpdateState28(Vec3 *velocity) {
             position = GetFacingPointPosition(GetFacing());
             direction = GetAngleVector(mHeading);
             SpawnKindFlagEffect(&effect, this, 0x140, &position, &direction, 0xffff);
-            mUnk_61e = 30;
+            mStateCounter = 30;
             mStep = 10;
             break;
         case 10:

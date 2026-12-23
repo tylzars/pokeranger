@@ -14,7 +14,7 @@ public:
     virtual void vfunc_3();
     virtual Vec3 *vfunc_4();
 
-    /* 04 */ u8 mUnk_04;
+    /* 04 */ u8 mKindBits;
 };
 
 s32 CollidePokemonWithHitAreas(Pokemon *pokemon);
