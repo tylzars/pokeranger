@@ -1,5 +1,6 @@
 #include "main/code_0200e998.h"
 #include "main/code_0200f410.h"
+#include "main/code_020b132c.h"
 
 #pragma thumb off
 
@@ -269,7 +270,6 @@ void Player::EnterFallHideState() {
 
 void Player::EnterLaunchState(Vec3 *goal) {
     Vec3 offset;
-    Vec3 position;
     mState = PLAYER_STATE_LAUNCH;
     mStateFrames = 0;
     SetMotion(PLAYER_MOTION_DAMAGE);
@@ -278,8 +278,7 @@ void Player::EnterLaunchState(Vec3 *goal) {
     mTerrainEnabled = FALSE;
     SetHiddenByState(FALSE);
     offset = *goal;
-    position = *GetPosition();
-    SubtractFromVec(&offset, position);
+    SubtractVecCopy(&offset, *GetPosition());
     if (VEC_Mag(&offset) > 0) {
         SetCharacterHeading(this, FX_Atan2(offset.x, offset.z));
     }

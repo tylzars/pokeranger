@@ -2015,20 +2015,16 @@ void Party::CutTrailLoops() {
         }
         Vec3 middle;
         u8 hasTarget[24];
-        Vec3 first;
-        Vec3 second;
         u32 targetSerials[24];
         middle.z = 0;
         middle.y = 0;
         middle.x = 0;
         TrailPoint *slotPoint = &mTrail[slot];
         position = &slotPoint->mPosition;
-        first = *position;
-        AddToVec(&middle, first);
+        AddCopyToVec(&middle, *position);
         TrailPoint *linkPoint = &mTrail[linkSlot];
         position = &linkPoint->mPosition;
-        second = *position;
-        AddToVec(&middle, second);
+        AddCopyToVec(&middle, *position);
         middle.x >>= 1;
         middle.y >>= 1;
         middle.z >>= 1;
@@ -2162,9 +2158,6 @@ void AddTrailPoint(Party *party, Vec3 *position, s32 jumping, s32 onLadder, u8 h
     Vec3 delta;
     Vec3 previousDelta;
     Vec3 linkDelta;
-    Vec3 newPosition;
-    Vec3 positionCopy;
-    Vec3 currentPosition;
     Vec3 *linkPosition;
     s32 addPoint = 0;
     s32 length = GetTrailLength(party);
@@ -2181,8 +2174,7 @@ void AddTrailPoint(Party *party, Vec3 *position, s32 jumping, s32 onLadder, u8 h
         TrailPoint *newest = GetTrailPointBack(party, 0);
         Vec3 *newestPosition = &newest->mPosition;
         delta = *newestPosition;
-        newPosition = *position;
-        SubtractFromVec(&delta, newPosition);
+        SubtractVecCopy(&delta, *position);
         moved = VEC_Mag(&delta);
         if (moved < 0x200) {
             return;
@@ -2204,8 +2196,7 @@ void AddTrailPoint(Party *party, Vec3 *position, s32 jumping, s32 onLadder, u8 h
                 addPoint = 1;
             } else {
                 previousDelta = *GetTrailPointPosition(previous);
-                positionCopy = *position;
-                SubtractFromVec(&previousDelta, positionCopy);
+                SubtractVecCopy(&previousDelta, *position);
                 moved = VEC_Mag(&previousDelta);
                 addPoint = 0;
             }
@@ -2269,8 +2260,7 @@ void AddTrailPoint(Party *party, Vec3 *position, s32 jumping, s32 onLadder, u8 h
                             candidate = &party->mTrail[slot];
                             linkPosition = &candidate->mPosition;
                             linkDelta = *linkPosition;
-                            currentPosition = *position;
-                            SubtractFromVec(&linkDelta, currentPosition);
+                            SubtractVecCopy(&linkDelta, *position);
                             s32 gap = GetVecLengthXZ(&linkDelta);
                             if (bestLength > gap) {
                                 bestLength = gap;
@@ -2574,7 +2564,7 @@ void Party::SkipMemberAhead(s32 member) {
 
 // Moves each follower's target point along the leader's trail, keeping the members spaced out.
 void UpdateTrailTargets(Party *party) {
-    Vec3 delta, current, newerPosition, currentCopy;
+    Vec3 delta, current;
     s32 length = GetTrailLength(party);
     u32 i;
     s32 wanted;
@@ -2609,10 +2599,8 @@ void UpdateTrailTargets(Party *party) {
                     SubtractFromVec(&delta, current);
                     distance = GetVecLengthXZ(&delta);
                     position = &newer->mPosition;
-                    newerPosition = *position;
-                    CopyVec(&delta, &newerPosition);
-                    currentCopy = *characterPosition;
-                    SubtractFromVec(&delta, currentCopy);
+                    CopyPosition(&delta, position);
+                    SubtractVecCopy(&delta, *characterPosition);
                     s32 newerDistance = GetVecLengthXZ(&delta);
                     s32 isPokemon = member->mKind == PARTY_MEMBER_POKEMON ? one : 0;
                     flags = &point->mFlags;
@@ -2737,16 +2725,10 @@ BOOL AreFollowerControlsDone(Party *party) {
             Player *follower = GetMemberCharacter(party, i);
             if (follower != NULL) {
                 Vec3 offset;
-                Vec3 followerPos;
-                Vec3 *followerPosPtr;
                 offset.x = (s32) originX;
                 offset.y = (s32) originY;
                 offset.z = (s32) originZ;
-                followerPosPtr = follower->GetPosition();
-                followerPos.x = followerPosPtr->x;
-                followerPos.y = followerPosPtr->y;
-                followerPos.z = followerPosPtr->z;
-                SubtractFromVec(&offset, followerPos);
+                SubtractCopyFromVec(&offset, follower->GetPosition());
                 if (GetVecLengthXZ(&offset) >= 0x1000) {
                     if (follower->mControl == NULL) {
                         return TRUE;
@@ -2797,17 +2779,11 @@ void StartFollowerRunsToPosition(Party *party, s32 paceByDistance) {
                 Player *memberCharacter = GetMemberCharacter(party, i);
                 if (memberCharacter != NULL) {
                     Vec3 offset;
-                    Vec3 followerPos;
-                    Vec3 *followerPosPtr;
                     s32 runSpeed;
                     offset.x = target.x;
                     offset.y = target.y;
                     offset.z = target.z;
-                    followerPosPtr = memberCharacter->GetPosition();
-                    followerPos.x = followerPosPtr->x;
-                    followerPos.y = followerPosPtr->y;
-                    followerPos.z = followerPosPtr->z;
-                    SubtractFromVec(&offset, followerPos);
+                    SubtractCopyFromVec(&offset, memberCharacter->GetPosition());
                     offset.y = 0;
                     // Far followers get a run speed that grows with their distance; near ones keep their own.
                     if (GetVecLengthXZ(&offset) < 0x2000) {

@@ -297,18 +297,12 @@ BOOL TryStartNearbyYakumonoAction(Yakumono *yakumono) {
             s32 playerCount = gGameData->mPlayerCount;
             for (j = 0; j < playerCount; j++) {
                 Vec3 offset;
-                Vec3 position;
-                Vec3 *source;
                 Party *party = &gGameData->mParties[j];
                 Vec3 *partyPosition = &party->mPosition;
                 offset.x = partyPosition->x;
                 offset.y = partyPosition->y;
                 offset.z = partyPosition->z;
-                source = yakumono->GetPosition();
-                position.x = source->x;
-                position.y = source->y;
-                position.z = source->z;
-                SubtractFromVec(&offset, position);
+                SubtractCopyFromVec(&offset, yakumono->GetPosition());
                 if (VEC_Mag(&offset) < yakumono->mReactionSpawns[i].mTriggerDistance) {
                     YakumonoReaction *action = &yakumono->mListEntry->mReactions[i];
                     ClearYakumonoTotals(yakumono);

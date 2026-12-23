@@ -805,15 +805,11 @@ s32 ComputeSunlightLevel(Vec3 *position, SunlightSpot *spots, s32 count, Vec3 *o
         s32 outer = spot->mOuterExtent;
         s32 inner = spot->mInnerExtent;
         Vec3 toCenter;
-        Vec3 from;
         s32 distance;
         toCenter.x = spot->mX;
         toCenter.y = spot->mY;
         toCenter.z = spot->mZ;
-        from.x = position->x;
-        from.y = position->y;
-        from.z = position->z;
-        SubtractFromVec(&toCenter, from);
+        SubtractCopyFromVec(&toCenter, position);
         distance = VEC_Mag(&toCenter);
         if (distance < outer) {
             if (distance < inner) {
@@ -1429,12 +1425,10 @@ void MapSpecialSeaTide::UpdateWeather() {
         Vec3 origin;
         Vec3 originCopy = map->mOrigin;
         origin = originCopy;
-        Vec3 offsetCopy;
         s32 distance;
         s32 level;
         SubtractFromVec(&delta, origin);
-        offsetCopy = offset;
-        SubtractFromVec(&delta, offsetCopy);
+        SubtractVecCopy(&delta, offset);
         distance = GetVecLengthXZ(&delta);
         if (distance < 0x8000) {
             level = 0x1000;

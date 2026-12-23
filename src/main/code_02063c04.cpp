@@ -111,7 +111,6 @@ Telop::Telop(s32 rowId)
     Vec3 lookAt;
     Vec3 billboardPosition;
     Vec3 secondPosition;
-    Vec3 lookAtCopy;
     SetVec(&cameraPosition, 0, 0, 0x1000);
     SetVec(&lookAt, 0, 0, 0);
     bounds.x += 0x7d0;
@@ -124,10 +123,7 @@ Telop::Telop(s32 rowId)
     mCamera.mFovSinOrLeft = bounds.z;
     mCamera.mFovCosOrRight = bounds.wComponent;
     SetCameraPosition(&mCamera, &cameraPosition);
-    lookAtCopy.x = lookAt.x;
-    lookAtCopy.y = lookAt.y;
-    lookAtCopy.z = lookAt.z;
-    CopyVec(&mCamera.mLookAt, &lookAtCopy);
+    CopyPosition(&mCamera.mLookAt, &lookAt);
     SetVec(&billboardPosition, 0, 0, 0x800);
     SetBillboardPosition(mBillboard, billboardPosition);
     SetVec(&secondPosition, 0, 0, 0x800);

@@ -148,7 +148,6 @@ BOOL PushOutOfCharacters(CollCommon &object, Vec3 *newPosition, Vec3 *pushedPosi
         Vec3 ownerPosition = *owner->GetPosition();
         Vec3 ownerPrevPosition = owner->mPrevPos;
         Vec3 toNew;
-        Vec3 otherPosition;
         // A character that moved this frame does not push.
         if (ownerPosition.x - ownerPrevPosition.x != 0) {
             continue;
@@ -161,8 +160,7 @@ BOOL PushOutOfCharacters(CollCommon &object, Vec3 *newPosition, Vec3 *pushedPosi
         }
         toNew = *newPosition;
         Vec3 *otherShapePosition = &other->mShape.mPos;
-        otherPosition = *otherShapePosition;
-        SubtractFromVec(&toNew, otherPosition);
+        SubtractVecCopy(&toNew, *otherShapePosition);
         toNew.y = 0;
         distance = GetVecLengthXZ(&toNew);
         if (distance <= 0) {

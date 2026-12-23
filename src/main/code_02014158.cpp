@@ -10,6 +10,7 @@
 #include "main/code_020147d4.h"
 #include "main/code_020148d4.h"
 #include "main/code_0201dba4.h"
+#include "main/code_020b132c.h"
 #include "main/code_02001650.h"
 
 #pragma thumb on
@@ -176,7 +177,6 @@ void SteerToFollowPosition(PlayerPad *control, Player *follower, s32 partyIndex,
     }
     Vec3 followerPos = *follower->GetPosition();
     Vec3 toTarget;
-    Vec3 followerPosCopy;
     memberIndex = follower->GetMemberIndex();
     if (gGameData->mParties[partyIndex].IsMemberTrailClear(memberIndex) == FALSE) {
         needsFallback = TRUE;
@@ -195,10 +195,7 @@ void SteerToFollowPosition(PlayerPad *control, Player *follower, s32 partyIndex,
     toTarget.x = control->mFollowPoint.x;
     toTarget.y = control->mFollowPoint.y;
     toTarget.z = control->mFollowPoint.z;
-    followerPosCopy.x = followerPos.x;
-    followerPosCopy.y = followerPos.y;
-    followerPosCopy.z = followerPos.z;
-    SubtractFromVec(&toTarget, followerPosCopy);
+    SubtractCopyFromVec(&toTarget, &followerPos);
     distance = VEC_Mag(&toTarget);
     if (control->mFollowMoving != 0) {
         if (distance < 0x800) {

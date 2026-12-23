@@ -164,10 +164,6 @@ void DistselectPlayer::StartMove(s32 moveKind) {
     mMoveTimer = 30;
     positions = gDistselectIconPositions[mIsHeroine];
     Vec3 position = *GetPosition();
-    Vec3 backTarget;
-    Vec3 fadeInTarget;
-    Vec3 fadeOutTarget;
-    Vec3 centerTarget;
     switch (moveKind) {
         // Nothing passes 0; it moves as DISTSELECT_MOVE_FADE_IN does
         case 0:
@@ -176,20 +172,17 @@ void DistselectPlayer::StartMove(s32 moveKind) {
             mFadeFrameCount = frames;
             mFadeIn = TRUE;
         case DISTSELECT_MOVE_BACK:
-            backTarget = positions[0];
-            CopyVec(&mTargetPos, &backTarget);
+            CopyPosition(&mTargetPos, &positions[0]);
             break;
         case DISTSELECT_MOVE_FADE_IN:
-            fadeInTarget = positions[0];
-            CopyVec(&mTargetPos, &fadeInTarget);
+            CopyPosition(&mTargetPos, &positions[0]);
             frames = mMoveTimer;
             mFadeTimer = frames;
             mFadeFrameCount = frames;
             mFadeIn = TRUE;
             break;
         case DISTSELECT_MOVE_FADE_OUT:
-            fadeOutTarget = positions[0];
-            CopyVec(&mTargetPos, &fadeOutTarget);
+            CopyPosition(&mTargetPos, &positions[0]);
             position.z = 0x800;
             SetBillboardPosition(*this, position);
             frames = mMoveTimer;
@@ -198,8 +191,7 @@ void DistselectPlayer::StartMove(s32 moveKind) {
             mFadeIn = FALSE;
             break;
         case DISTSELECT_MOVE_TO_CENTER:
-            centerTarget = positions[1];
-            CopyVec(&mTargetPos, &centerTarget);
+            CopyPosition(&mTargetPos, &positions[1]);
             position.z = 0x400;
             SetBillboardPosition(*this, position);
             break;
@@ -287,7 +279,6 @@ ModeDistselect::ModeDistselect()
     Vec3 cameraPosition;
     Vec3 lookAt;
     DataFile pack;
-    Vec3 lookAtCopy;
     CompressibleFile file;
     BgDesc *bgDesc;
     mBrightness = 0;
@@ -301,10 +292,7 @@ ModeDistselect::ModeDistselect()
     SetVec(&cameraPosition, 0, 0, 0x1000);
     SetCameraPosition(&mCamera, &cameraPosition);
     SetVec(&lookAt, 0, 0, 0);
-    lookAtCopy.x = lookAt.x;
-    lookAtCopy.y = lookAt.y;
-    lookAtCopy.z = lookAt.z;
-    CopyVec(&mCamera.mLookAt, &lookAtCopy);
+    CopyPosition(&mCamera.mLookAt, &lookAt);
     ClearDataFile(&pack);
     InitFile(&file);
     OpenCompressibleFile(&file, "mainmenu/charmake_back.dat");

@@ -134,9 +134,7 @@ void LoadOrthoProjection(HSN::CameraStd *camera, s32 top, s32 bottom, s32 left, 
 }
 
 void SetCameraPosition(HSN::CameraStd *camera, Vec3 *position) {
-    Vec3 copy;
-    copy = *position;
-    CopyVec(&camera->mPosition, &copy);
+    CopyPosition(&camera->mPosition, position);
 }
 
 void OnUserException(ExceptionContext *context) {

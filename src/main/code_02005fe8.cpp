@@ -44,12 +44,6 @@ static inline s32 WrapHeading(s32 heading) {
     return heading;
 }
 
-inline void SubtractCharacterPosition(Vec3 *vec, Character *character) {
-    Vec3 position;
-    position = *character->GetPosition();
-    SubtractFromVec(vec, position);
-}
-
 // Steps the palette command list and copies 16-colour rows.
 void AdvancePaletteAnim(Character *character) {
     PaletteAnim *paletteAnim = character->mPaletteAnim;
@@ -260,7 +254,7 @@ void ControlMove::func_v2(Character *owner) {
     toTarget.x = mTargetPosition.x;
     toTarget.y = mTargetPosition.y;
     toTarget.z = mTargetPosition.z;
-    SubtractCharacterPosition(&toTarget, owner);
+    SubtractVecCopy(&toTarget, *owner->GetPosition());
     toTarget.y = 0;
     distance = GetVecLengthXZ(&toTarget);
     if (mDistanceCount < 2) {

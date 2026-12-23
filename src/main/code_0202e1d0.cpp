@@ -39,6 +39,7 @@
 #include "main/code_02096248.h"
 #include "main/code_02042b8c.h"
 #include "main/code_02047210.h"
+#include "main/code_020b132c.h"
 
 #pragma thumb on
 
@@ -939,8 +940,7 @@ void Pokemon::UpdateTouchArea() {
         TPTarget::mTouchExtent = extent;
     }
     SetVec(&touchPoint, x, y, z);
-    position = *GetPosition();
-    AddToVec(&touchPoint, position);
+    AddCopyToVec(&touchPoint, *GetPosition());
     ScreenPoint screenPosition = GetMapScreenPosition(&this->MapAccess::mAccessMap, &touchPoint);
     TPTarget::mScreenX = screenPosition.mX;
     TPTarget::mScreenY = screenPosition.mY;

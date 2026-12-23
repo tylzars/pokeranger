@@ -106,12 +106,6 @@ static const s32 gLineCameraBounds[4] = {-0xc00, 0xc00, -0x1000, 0x1000};
 static const u16 gLineLoopPalette[16] = {0x3ff, 0x3ff, 0x3ff, 0x3ff, 0x3ff, 0x3ff, 0x3ff, 0x3ff,
                                          0x3ff, 0x3ff, 0x3ff, 0x3ff, 0x3ff, 0x3ff, 0x3ff, 0x3ff};
 
-static inline void CopyVecByValue(Vec3 *dest, Vec3 *source) {
-    Vec3 copy;
-    copy = *source;
-    CopyVec(dest, &copy);
-}
-
 inline Anchor::Anchor() : EffectBase(0x898, 0) {
     Vec3 position;
     AllocTextureVram(GetBillboardTexture(*this), 0x2800, 0x200);
@@ -175,7 +169,7 @@ CaptureLine::CaptureLine()
     SetVec(&cameraPos, 0, 0, 0x1000);
     SetCameraPosition(&mCamera, &cameraPos);
     SetVec(&cameraTarget, 0, 0, 0);
-    CopyVecByValue(&mCamera.mLookAt, &cameraTarget);
+    CopyPosition(&mCamera.mLookAt, &cameraTarget);
     InitAndOpenFile(&file, "line.dat");
     mLineDat = AllocBlock(((GetFileDataSize(&file) >> 2) + 1) << 2);
     ReadFileData(&file, mLineDat, 0);

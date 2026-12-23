@@ -2,6 +2,7 @@
 #include "main/code_02014158.h"
 #include "main/code_02002e6c.h"
 #include "main/code_0200568c.h"
+#include "main/code_020b132c.h"
 
 #pragma thumb off
 
@@ -11,7 +12,6 @@ void Player::UpdateNpcCollision() {
     s32 enable;
     s32 unused;
     Vec3 movement;
-    Vec3 current;
     if (mKind == 2) {
         if (mCharacterFlags & 0x80000) {
             mTargetMask = 1;
@@ -30,8 +30,7 @@ void Player::UpdateNpcCollision() {
         } else {
             Vec3 *lastPosition = &mPrevPos;
             movement = *lastPosition;
-            current = *GetPosition();
-            SubtractFromVec(&movement, current);
+            SubtractVecCopy(&movement, *GetPosition());
             enable = GetVecLengthXZ(&movement) < 512;
         }
         if (enable != 0) {
@@ -116,14 +115,12 @@ void Player::UpdateMoveInput() {
 // An NPC in the party that stays blocked for over 60 frames passes walls until the spot is free.
 void UpdateNpcWallPass(Player *npc) {
     Vec3 movement;
-    Vec3 last;
     if (npc->GetMemberIndex() != 255 && npc->mKind == 2) {
         if (npc->mPassingWalls == 0) {
             u8 blocked = npc->mHit;
             movement = *npc->GetPosition();
             Vec3 *lastPosition = &npc->mPrevPos;
-            last = *lastPosition;
-            SubtractFromVec(&movement, last);
+            SubtractVecCopy(&movement, *lastPosition);
             if (GetVecLengthXZ(&movement) > 1024) {
                 blocked = 0;
             }

@@ -1196,11 +1196,7 @@ Vec3 ComputeMapRecordOrCenter(Map *map) {
     center.y = map->mSize.y;
     center.z = map->mSize.z;
     ScaleVec(&center, 0x800);
-    Vec3 origin;
-    origin.x = map->mOrigin.x;
-    origin.y = map->mOrigin.y;
-    origin.z = map->mOrigin.z;
-    AddToVec(&center, origin);
+    AddCopyToVec(&center, map->mOrigin);
     center.y = 0;
     return center;
 }

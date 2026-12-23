@@ -30,6 +30,7 @@
 #include "main/code_02048acc.h"
 #include "main/code_0205f738.h"
 #include "main/geometry_commands.h"
+#include "main/code_020b132c.h"
 
 static KomorebiBeam gKomorebiBeams[KOMOREBI_BEAM_COUNT] = {
     {-112, 8, 10, 8, 3276, 4096}, {-96, -20, 12, 6, 1638, 4096}, {-48, -2, 16, 10, 2457, 4096},
@@ -41,8 +42,6 @@ static s32 gPulseKiriAlphaMax = 30;
 static s32 gPulseKiriAlphaMin = 30;
 static s32 gPulsePauseFrameCount = 180;
 static s32 gPulseAnglePerFrame = 364;
-
-static inline void SubtractSmokePosition(MapWeatherSmokeWhite *smoke, Vec3 *vector);
 
 static inline void WriteZentaiVtxXY(s16 x, s16 y);
 
@@ -1040,7 +1039,7 @@ void MapWeatherSmokeWhite::Update() {
         if (camera != NULL) {
             const Vec3 &view = GetCameraLookAtInMap(camera, mMap);
             fromSmoke = view;
-            SubtractSmokePosition(this, &fromSmoke);
+            SubtractVecCopy(&fromSmoke, mPosition);
             distance = VEC_Mag(&fromSmoke);
             if (distance < SMOKE_NEAR_DISTANCE) {
                 level = 0x1000;
@@ -1149,12 +1148,6 @@ void UpdateMapWeatherKaze(MapWeatherKaze *kaze) {
         LoadWipeTexture(&kaze->mMap->mWeather, &kaze->mKazeBgDat, "wipe/kaze_bg.dat", 6);
         kaze->mLoaded = TRUE;
     }
-}
-
-static inline void SubtractSmokePosition(MapWeatherSmokeWhite *smoke, Vec3 *vector) {
-    Vec3 position;
-    position = smoke->mPosition;
-    SubtractFromVec(vector, position);
 }
 
 void AnimateMapWeatherKaze(MapWeatherKaze *kaze) {

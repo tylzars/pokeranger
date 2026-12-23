@@ -221,15 +221,11 @@ s32 FindNearestPlayerIndex(Vec3 *position, s32 range) {
         Party *party = &gGameData->mParties[i];
         Vec3 *partyPosition = &party->mPosition;
         Vec3 delta;
-        Vec3 point;
         s32 distance;
         delta.x = partyPosition->x;
         delta.y = partyPosition->y;
         delta.z = partyPosition->z;
-        point.x = position->x;
-        point.y = position->y;
-        point.z = position->z;
-        SubtractFromVec(&delta, point);
+        SubtractCopyFromVec(&delta, position);
         distance = GetVecLengthXZ(&delta);
         if (range > distance) {
             range = distance;

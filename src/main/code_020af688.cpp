@@ -224,10 +224,6 @@ s32 GetItemCollisionRadius(Item *item) {
 void Item::UpdateCurrentState() {
     Vec3 flyPos;
     Vec3 homePos;
-    Vec3 flyFrom;
-    Vec3 flyBase;
-    Vec3 homeFrom;
-    Vec3 homeBase;
     Vec3 *position;
     s32 divisor;
     s32 touchable;
@@ -256,17 +252,9 @@ void Item::UpdateCurrentState() {
                 flyPos.y = position->y;
                 flyPos.z = position->z;
                 flyPos.y += 0x4000;
-                position = GetPosition();
-                flyFrom.x = position->x;
-                flyFrom.y = position->y;
-                flyFrom.z = position->z;
-                SubtractFromVec(&flyPos, flyFrom);
+                SubtractCopyFromVec(&flyPos, GetPosition());
                 DivideVec(&flyPos, 0x2000);
-                position = GetPosition();
-                flyBase.x = position->x;
-                flyBase.y = position->y;
-                flyBase.z = position->z;
-                AddToVec(&flyPos, flyBase);
+                AddCopyToVec(&flyPos, *GetPosition());
                 SetPosition(&flyPos);
             } else {
                 mCharacterFlags |= CHARACTER_FLAG_DELETE_REQUESTED;
@@ -284,17 +272,9 @@ void Item::UpdateCurrentState() {
                 homePos.y = position->y;
                 homePos.z = position->z;
                 homePos.y += 0x5000;
-                position = GetPosition();
-                homeFrom.x = position->x;
-                homeFrom.y = position->y;
-                homeFrom.z = position->z;
-                SubtractFromVec(&homePos, homeFrom);
+                SubtractCopyFromVec(&homePos, GetPosition());
                 DivideVec(&homePos, divisor);
-                position = GetPosition();
-                homeBase.x = position->x;
-                homeBase.y = position->y;
-                homeBase.z = position->z;
-                AddToVec(&homePos, homeBase);
+                AddCopyToVec(&homePos, *GetPosition());
                 SetPosition(&homePos);
             } else {
                 mState = 4;

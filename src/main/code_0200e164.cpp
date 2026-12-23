@@ -1,19 +1,9 @@
 #include "main/code_0200e164.h"
 #include "main/code_0200f410.h"
 #include "main/code_0200d250.h"
+#include "main/sin_cos.h"
 
 #pragma thumb off
-
-static inline Vec3 GetPushHeadingVector(Player *character) {
-    s32 heading = character->GetHeading();
-    s32 sine;
-    sine = LookupSin(heading);
-    Vec3 direction;
-    direction.x = -sine;
-    direction.y = 0;
-    direction.z = -LookupCos(heading);
-    return direction;
-}
 
 // Puts the player into the asked-for state with its setup; FALSE for a state not handled here.
 s32 Player::TryEnterState(s32 state) {
@@ -73,7 +63,7 @@ s32 Player::TryEnterState(s32 state) {
         case PLAYER_STATE_DAMAGE: {
             // The next four states start with a knockback; only the last ignores the player's settings.
             Vec3 push;
-            push = GetPushHeadingVector(this);
+            push = GetFacingVector(GetHeading());
             ScaleVec(&push, -((mPlayerParams->mKnockbackSpeed << 12) / 100));
             push.y = (mPlayerParams->mKnockbackRiseSpeed << 9) / 60;
             EnterDamageState(&push, (mPlayerParams->mKnockbackGravity << 9) / 3600);
@@ -83,7 +73,7 @@ s32 Player::TryEnterState(s32 state) {
         }
         case 49: {
             Vec3 push;
-            push = GetPushHeadingVector(this);
+            push = GetFacingVector(GetHeading());
             ScaleVec(&push, -((mPlayerParams->mState49PushSpeed << 12) / 100));
             push.y = (mPlayerParams->mState49RiseSpeed << 9) / 60;
             EnterState49(&push);
@@ -93,7 +83,7 @@ s32 Player::TryEnterState(s32 state) {
         }
         case 48: {
             Vec3 push;
-            push = GetPushHeadingVector(this);
+            push = GetFacingVector(GetHeading());
             ScaleVec(&push, -((mPlayerParams->mState48PushSpeed << 12) / 100));
             push.y = (mPlayerParams->mState48RiseSpeed << 9) / 60;
             EnterState48(&push);
@@ -103,7 +93,7 @@ s32 Player::TryEnterState(s32 state) {
         }
         case PLAYER_STATE_PUSH_BACK: {
             Vec3 push;
-            push = GetPushHeadingVector(this);
+            push = GetFacingVector(GetHeading());
             ScaleVec(&push, -409);
             push.y = 0x300;
             EnterPushBackState(&push);

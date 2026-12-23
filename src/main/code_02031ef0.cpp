@@ -711,8 +711,6 @@ void Pokemon::UpdateRunPastState(Vec3 *move) {
     Vec3 targetPos;
     Vec3 goal;
     Vec3 direction;
-    Vec3 playerPos;
-    Vec3 goalCopy;
     s32 value;
     s32 deltaZ;
     s32 sineOrAngle;
@@ -731,8 +729,7 @@ void Pokemon::UpdateRunPastState(Vec3 *move) {
                 value = GetPosition()->x - GetPlayerPosition()->x;
                 deltaZ = GetPosition()->z - GetPlayerPosition()->z;
                 heading = WrapRadians(FX_Atan2(value, deltaZ));
-                playerPos = *GetPlayerPosition();
-                CopyVec(&goal, &playerPos);
+                CopyPosition(&goal, GetPlayerPosition());
                 sineOrAngle = LookupSin(heading);
                 goal.x = goal.x - sineOrAngle * 4;
                 goal.z = goal.z - LookupCos(heading) * 4;
@@ -801,8 +798,7 @@ void Pokemon::UpdateRunPastState(Vec3 *move) {
             if (mKind != 0) {
                 if (FindLineEndInSight(this, &targetPos, &heading, &distance) == FALSE) {
                     goalPtr = &mTarget;
-                    goalCopy = *goalPtr;
-                    CopyVec(&targetPos, &goalCopy);
+                    CopyPosition(&targetPos, goalPtr);
                     value = GetPosition()->x - targetPos.x;
                     deltaZ = GetPosition()->z - targetPos.z;
                     heading = WrapRadians(FX_Atan2(value, deltaZ));

@@ -15,6 +15,7 @@
 #include "main/code_020b1218.h"
 #include "main/code_02004768.h"
 #include "main/code_0201dba4.h"
+#include "main/code_020b132c.h"
 
 #pragma thumb off
 
@@ -32,12 +33,7 @@ s32 Player::StartLaunchToward(Vec3 *goal) {
     offset.x = goal->x;
     offset.y = goal->y;
     offset.z = goal->z;
-    Vec3 position;
-    Vec3 *current = GetPosition();
-    position.x = current->x;
-    position.y = current->y;
-    position.z = current->z;
-    SubtractFromVec(&offset, position);
+    SubtractCopyFromVec(&offset, GetPosition());
     offset.y = 0;
     s32 distance = VEC_Mag(&offset);
     s32 deceleration = (mPlayerParams->mJumpMoveDecel << 9) / 3600;
@@ -271,7 +267,6 @@ void Player::func_v2(CollCommon *other) {
     Vec3 midpoint;
     Vec3 selfPos;
     Vec3 hitPos;
-    Vec3 hitPos2;
     if (self->mKind == 1) {
         if (self->mInvincible != 0) {
             return;
@@ -387,12 +382,8 @@ void Player::func_v2(CollCommon *other) {
             midpoint.x = selfShapePos->x;
             midpoint.y = selfShapePos->y;
             midpoint.z = selfShapePos->z;
-            Vec3 *otherShapePos = other->GetShapePosition();
-            hitPos2.x = otherShapePos->x;
-            hitPos2.y = otherShapePos->y;
-            hitPos2.z = otherShapePos->z;
             // Start the capture halfway between the player and the shape.
-            AddToVec(&midpoint, hitPos2);
+            AddCopyToVec(&midpoint, *other->GetShapePosition());
             ScaleVec(&midpoint, 0x800);
             gModeMgr->ForceCaptureAt(self->mPartyIndex, &midpoint, source);
             self->mNoHitTimer = 3;
