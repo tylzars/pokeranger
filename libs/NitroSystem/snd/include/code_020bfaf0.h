@@ -4,6 +4,7 @@
 #include "file_archive_access_2.h"
 #include "linked_list_ops.h"
 
+// A command in a stream thread's mCommandList or in sFreeCommandList: its link and the stream player it belongs to.
 typedef struct LoadCommand {
     /* 00 */ u8 mLink[8];
     /* 08 */ struct NNSSndStrmPlayer *mPlayer;

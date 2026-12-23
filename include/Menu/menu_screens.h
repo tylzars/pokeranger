@@ -123,8 +123,7 @@ struct InputState;
 struct InputMgr;
 class HeapReuseFreedScope;
 
-typedef TouchObj TouchObj;
-
+// Kinds of touch rectangle: edges from the object position, or screen positions.
 #define TOUCH_AREA_AT_OBJ 1
 #define TOUCH_AREA_ON_SCREEN 2
 

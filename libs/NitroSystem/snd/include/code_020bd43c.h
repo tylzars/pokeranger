@@ -10,6 +10,7 @@
 #define STRM_STATUS_INTERRUPT 1
 typedef void (*NNSSndStrmCallback)(s32 status, s32 numChannels, void *buffer[], u32 len, u32 format, void *arg);
 
+// A stream. mActiveFlag is set while it is set up, mStartFlag while its timers run.
 typedef struct NNSSndStrm {
     /* 00 */ u8 mLink[8];
     /* 08 */ PMSleepCallbackInfo mPreSleepInfo;
@@ -41,6 +42,7 @@ void ForceStopStrm(NNSSndStrm *stream);
 }
 #endif
 
+// A stream channel: its buffer and its volume.
 typedef struct NNSSndStrmChannel {
     /* 00 */ void *mBuffer;
     /* 04 */ s32 mVolume;

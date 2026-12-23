@@ -160,8 +160,8 @@ void ModeFade::StartMainScreenFadeToWhite(s32 frames) {
 }
 
 void ModeFade::StartSubScreenFadeToWhite(s32 frames) {
-    SetScreenFadeMode(1, 2);
-    StartScreenFade(1, 2, frames, 0);
+    SetScreenFadeMode(1, SCREEN_FADE_MODE_WHITE);
+    StartScreenFade(1, SCREEN_FADE_OUT, frames, 0);
 }
 
 void ModeFade::StartMainScreenIrisFadeOut(s32 playerIndex, s32 frames) {

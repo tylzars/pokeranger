@@ -2796,6 +2796,7 @@ s32 ScriptThread::ScriptCameraToCharacter(s32) {
     return 3;
 }
 
+// The player values the script commands read and set, by selector.
 #define SCRIPT_PLAYER_VALUE_HP 1
 #define SCRIPT_PLAYER_VALUE_HP_MAX 2
 #define SCRIPT_PLAYER_VALUE_HP_LOST 3
