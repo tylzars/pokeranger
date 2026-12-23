@@ -686,7 +686,7 @@ void func_02012c44(UnkStruct_02007bc4 *character) {
     character->mUnk_4ab = 1;
 }
 
-s32 Player::func_020022e0() {
+s32 Player::GetPlayerKind() {
     s32 b;
     Unk02003260M *c;
     if (mKind == 1) {
@@ -709,8 +709,8 @@ s32 Player::func_020022e0() {
     return 2;
 }
 
-void Player::func_020024f8(s32 memberIndex) {
-    mUnk_41e = memberIndex;
+void Player::SetMemberIndex(s32 memberIndex) {
+    mMemberIndex = memberIndex;
     if (memberIndex == 255) {
         mCharacterFlags = mCharacterFlags & ~0x10000;
         mCharacterFlags = mCharacterFlags & ~0x20000;
@@ -1697,7 +1697,7 @@ Vec3 Player::func_02002434() {
     return v;
 }
 
-void Player::func_020024e4() {
+void Player::StartCaptureReaction() {
     mNoHitTimer = 60;
 }
 
@@ -1738,7 +1738,7 @@ s32 UnkStruct_02007bc4::func_020105f4(s32 b) {
             return 0;
         }
     }
-    if (((Character *) this)->Character::func_02003e88(b) != 0) {
+    if (((Character *) this)->Character::TryStartTalkOrScript(b) != 0) {
         return 1;
     }
     if (mKind != 1 && mKind == 2) {

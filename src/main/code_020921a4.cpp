@@ -63,7 +63,7 @@ void CheckYakumonoHits(Yakumono *yakumono) {
                     RefreshCollisionShape(&coll);
                     if (DoShapesOverlap(area, &yakumono->CollCommon::mShape) != 0) {
                         CallOwnerOnHit(area, (UnkStruct_02007bc4 *) yakumono);
-                        yakumono->func_020024ac(area);
+                        yakumono->ApplyHitArea(area);
                     }
                 }
             }
@@ -71,7 +71,7 @@ void CheckYakumonoHits(Yakumono *yakumono) {
     }
 }
 
-void Yakumono::func_020045d4() {
+void Yakumono::UpdateAnim() {
     if (mListEntry != NULL && mListEntry->mUnk_14 != 0 && mState == YAKUMONO_STATE_REST &&
         ((Pokemon *) this)->func_020043d8() == 0) {
         return;
@@ -79,7 +79,7 @@ void Yakumono::func_020045d4() {
     if (mObjDescs[mAnimation] == NULL) {
         return;
     }
-    Character::func_020045d4();
+    Character::UpdateAnim();
     if (mSecondBillboard != NULL && (mCharacterFlags & 0x400) != 0) {
         AdvanceBillboardAnim(mSecondBillboard);
     }
@@ -160,7 +160,7 @@ static inline u16 AddColors(s32 color, s32 color2) {
     return red | (green << 5) | (blue << 10);
 }
 
-void Yakumono::func_0200455c() {
+void Yakumono::DrawCharacter() {
     s32 alpha;
     u32 i;
     if (((Pokemon *) this)->func_020043d8() == 0) {
@@ -181,15 +181,15 @@ void Yakumono::func_0200455c() {
             if (mSecondBillboard != NULL) {
                 SetBillboardWhiteWeights(mSecondBillboard, color);
             }
-            s32 vertexBase = mUnk_40e;
+            s32 vertexBase = mVertexColor;
             s32 vertexTint = mCommandRunner.mMultiplyColorFade.mColor;
             vertexColor = MultiplyYakumonoColors(vertexBase, vertexTint);
             SetBillboardColor(&(Billboard &) *this, vertexColor);
             if (mSecondBillboard != NULL) {
                 SetBillboardColor(mSecondBillboard, vertexColor);
             }
-            color = mUnk_410;
-            value = mUnk_412;
+            color = mTintColor;
+            value = mTintAlpha;
             Billboard::mPaletteBlend.mTintColor = color;
             Billboard::mPaletteBlend.mTintWeight = value;
             mDrawFlags |= 0x100;
@@ -318,7 +318,7 @@ void Yakumono::Draw() {
         return;
     }
     if (mSecondBillboard != NULL) {
-        DrawBillboardOutline(mSecondBillboard, outlinePalette, mUnk_408);
+        DrawBillboardOutline(mSecondBillboard, outlinePalette, mOutlineOffset);
     }
     outlineExtras = 0;
     if (mListEntry != NULL) {
@@ -331,7 +331,7 @@ void Yakumono::Draw() {
     }
     for (i = 0; i < 3; i++) {
         if (mScatterBillboards[i] != 0) {
-            DrawBillboardOutline(mScatterBillboards[i], outlinePalette, mUnk_408);
+            DrawBillboardOutline(mScatterBillboards[i], outlinePalette, mOutlineOffset);
         }
     }
 }
@@ -381,7 +381,7 @@ YakumonoReaction *FindYakumonoEntryById(Yakumono *yakumono, s32 entryId) {
     return NULL;
 }
 
-s32 Yakumono::func_02002324(s32 entryId, u32 amount, s32 includeSingle) {
+s32 Yakumono::CheckRequirement(s32 entryId, u32 amount, s32 includeSingle) {
     s32 result = -1;
     s32 i;
     if (mState != YAKUMONO_STATE_REST) {

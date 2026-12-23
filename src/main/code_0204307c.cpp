@@ -435,7 +435,7 @@ s32 Pokemon::GetRecordCaptureCountNeeded() {
 
 void Pokemon::SpawnCaptureFullEffect() {
     Vec3 position;
-    Vec3 *current = vfunc_4();
+    Vec3 *current = GetShapePosition();
     position.x = current->x;
     position.y = current->y;
     position.z = current->z;
@@ -636,7 +636,7 @@ void Pokemon::StopFacingPlayer() {
 
 // Experience for this object, or 0 when it gives none.
 int Pokemon::GetGrantedExperience() {
-    if (func_0200234c()) {
+    if (IsCaptured()) {
         return GetExperienceReward();
     }
     return 0;
@@ -1065,7 +1065,7 @@ s32 Pokemon::GetBestPercentAgainstSelf() {
     s32 best;
     s32 percent;
     Pokemon *other;
-    kind = func_02002340();
+    kind = GetLineType();
     if (RemapKind(kind) == 18) {
         return 100;
     }

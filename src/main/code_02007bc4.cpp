@@ -214,12 +214,12 @@ void UnkStruct_02007bc4::StopCharacterJump() {
     EnterLandingState(10);
 }
 
-s32 Player::func_0200240c() {
+s32 Player::HasMapIcon() {
     if (mKind == 1) {
         return 1;
     }
     if (mKind == 2) {
-        if (func_020024ec() == 0xff) {
+        if (GetMemberIndex() == 0xff) {
             return 1;
         }
     }

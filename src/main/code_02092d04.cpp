@@ -239,7 +239,7 @@ void Yakumono::func_020023b8() {
                     } else if (mUnk_5d4[i].mUnk_1a == 2) {
                         ((Pokemon *) newPokemon)->StartState15Ahead(GetDirectionAngle(mUnk_5d4[i].mUnk_18));
                     }
-                    if (func_02002318() != 0) {
+                    if (IsTriggeredByPlayer() != 0) {
                         if (mReaction->mUnk_1f != 0) {
                             UnkStruct_020f18c8 *g = gModeMgr;
                             CaptureRequest e = g->vfunc_50(vfunc_08(), newPokemon);
@@ -269,8 +269,8 @@ void Yakumono::func_020023b8() {
                             if (r2 != -1) {
                                 SetSpawnSlotCharacter(spawnManager, (Unk02003260A *) spawned, r2);
                             }
-                            if (mUnk_478 != 0) {
-                                spawned->mUnk_478 = mUnk_478;
+                            if (mSpawnCharacterId != 0) {
+                                spawned->mUnk_478 = mSpawnCharacterId;
                             }
                         } else {
                             int r2 = -1;
@@ -284,7 +284,7 @@ void Yakumono::func_020023b8() {
                     }
                 }
             }
-            if (func_02002318() != 0) {
+            if (IsTriggeredByPlayer() != 0) {
                 gModeMgr->vfunc_32(mPlayerIndex, mReaction->mUnk_04, this, newYakumono, newPokemon);
                 if (mUnk_504 != 0) {
                     gModeMgr->vfunc_33(mPlayerIndex, mUnk_504);

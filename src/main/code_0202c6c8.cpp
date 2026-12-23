@@ -36,11 +36,11 @@ void Pokemon::func_0200465c() {
     pokemon->mUnk_390.z = pos->z;
     Vec3 current = *pokemon->vfunc_08();
     Vec3 next;
-    VEC_Add(&current, &pokemon->mUnk_3b4, &next);
-    VEC_Add(&next, &pokemon->mUnk_370, &next);
-    pokemon->mUnk_370.x = pokemon->mUnk_370.y = pokemon->mUnk_370.z = 0;
+    VEC_Add(&current, &pokemon->mCharacterVelocity, &next);
+    VEC_Add(&next, &pokemon->mCollisionPush, &next);
+    pokemon->mCollisionPush.x = pokemon->mCollisionPush.y = pokemon->mCollisionPush.z = 0;
     pokemon->mHitWall = MoveAndSlideAlongWalls(&(MapColl &) *pokemon, &current, &next, &next);
-    pokemon->func_02002474(&next);
+    pokemon->SetPosition(&next);
 }
 
 void UpdatePokemonList(PokemonList *list) {
@@ -55,7 +55,7 @@ void UpdatePokemonList(PokemonList *list) {
         CollidePokemonWithHitAreas(object);
     }
     for (object = list->mFirst; object != NULL; object = object->mNext) {
-        object->func_02004718();
+        object->UpdateCollisionPosition();
     }
     ResetFollowersOnPartyChange(list);
     UpdateDiscLatch(list);
@@ -66,7 +66,7 @@ void AnimatePokemonList(PokemonList *list) {
     Pokemon *object;
     s32 partArg = 0;
     for (object = list->mFirst; object != NULL; object = object->mNext) {
-        object->func_020045d4();
+        object->UpdateAnim();
         if (object->mSegmentChain != NULL) {
             AnimateSegmentChain(object->mSegmentChain, partArg);
         }
@@ -83,7 +83,7 @@ void UpdatePokemonMovement(PokemonList *list) {
 void PlacePokemonSprites(PokemonList *list) {
     Pokemon *object;
     for (object = list->mFirst; object != NULL; object = object->mNext) {
-        object->func_020045c0();
+        object->UpdateBillboardPosition();
     }
 }
 
@@ -92,7 +92,7 @@ void DrawPokemonList(PokemonList *list) {
     reg_G3_LIGHT_VECTOR = 0x200;
     reg_G3_LIGHT_COLOR = 0x7fff;
     for (object = list->mFirst; object != NULL; object = object->mNext) {
-        object->func_0200455c();
+        object->DrawCharacter();
         if (object->mSegmentChain != NULL) {
             DrawSegmentChain(object->mSegmentChain);
         }
@@ -103,7 +103,7 @@ void DrawFlaggedPokemon(PokemonList *list) {
     Pokemon *object;
     for (object = list->mFirst; object != NULL; object = object->mNext) {
         if (object->mCharacterFlags & 0x100000) {
-            object->func_0200455c();
+            object->DrawCharacter();
             if (object->mSegmentChain != NULL) {
                 DrawSegmentChain(object->mSegmentChain);
             }

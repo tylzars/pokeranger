@@ -179,7 +179,7 @@ s32 AddLoopAroundCharacters(CaptureLine *line, LinePoint *points, s32 pointCount
          character = character->mNext) {
         if ((character->mCharacterFlags & 16) != 0 && (character->mFlags & COLLISION_FLAG_ENABLED) != 0 &&
             character->mCaptureStarted == 0 && character->mCaptureOrder == 0 && character->IsCapturableNow() != 0) {
-            Vec3 *worldPos = character->vfunc_4();
+            Vec3 *worldPos = character->GetShapePosition();
             s32 x = worldPos->x - viewOrigin.x - 0x1000 >> 9;
             s32 z = worldPos->z - worldPos->y - viewOrigin.z - 0x600 >> 9;
             s32 crossings = 0;

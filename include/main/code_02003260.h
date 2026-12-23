@@ -828,13 +828,13 @@ void UnlinkCharacter(CharacterMgr *mgr, Unk02003260A *character);
 void AddFreeCharacter(CharacterMgr *mgr, Unk02003260A *character);
 void AddActiveCharacter(CharacterMgr *mgr, Unk02003260A *character);
 void NopCharacterColorFadeDestructor(void *a);
-void func_02003c88(Unk02003260B *a);
+void DeleteControlClear(Unk02003260B *control);
 void ConstructCharacterHandle(u32 *handle);
-Unk02003260A *func_02003ca8(Unk02003260A *a);
+Unk02003260A *DeleteCharacterClear(Unk02003260A *character);
 s32 GetCharacterControlScriptId(Unk02003260A *character);
 s32 func_02003d04(Unk02003260A *character, u32 b, s32 force);
 void func_02003d4c(Unk02003260A *character, s32 paused);
-s32 func_02003e48(Unk02003260A *character);
+s32 IsCharacterShownOnMap(Unk02003260A *character);
 
 // callees without a header yet
 BOOL IsCharacterHandleValid(void *self);

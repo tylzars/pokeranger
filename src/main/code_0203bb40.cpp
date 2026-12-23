@@ -5,7 +5,7 @@
 #pragma thumb on
 
 void Pokemon::PickRecordEffectState(u16 *state) {
-    switch (func_020022cc()) {
+    switch (GetNoInKind()) {
         case 0xcf:
         case 0xd0:
         case 0xd1:

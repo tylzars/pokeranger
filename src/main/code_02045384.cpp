@@ -44,9 +44,9 @@ void DrawSegmentChain(SegmentChain *chain) {
             Billboard *billboard = chain->mSegments[i].mBillboard;
             billboard->mPaletteBlend.mWhiteWeights = chain->mOwner->mUnk_40c;
             billboard->mDrawFlags |= 0x100;
-            u8 alpha = chain->mOwner->mUnk_412;
+            u8 alpha = chain->mOwner->mTintAlpha;
             billboard = chain->mSegments[i].mBillboard;
-            billboard->mPaletteBlend.mTintColor = chain->mOwner->mUnk_410;
+            billboard->mPaletteBlend.mTintColor = chain->mOwner->mTintColor;
             billboard->mPaletteBlend.mTintWeight = alpha;
             billboard->mDrawFlags |= 0x100;
             if (chain->mOwner->GetCharacterKind() != 5 && chain->mOwner->GetCharacterKind() != 3 &&

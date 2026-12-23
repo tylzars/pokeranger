@@ -12,7 +12,7 @@
 #pragma thumb on
 void Pokemon::UpdateCurrentState() {
     Vec3 velocity;
-    mUnk_3b4.x = mUnk_3b4.y = mUnk_3b4.z = 0;
+    mCharacterVelocity.x = mCharacterVelocity.y = mCharacterVelocity.z = 0;
     if (mCharacterFlags & 0x10) {
         if (mKind == 0 && (mCharacterFlags & 3) == 0) {
             UpdateCharacterInView((Character *) this);
@@ -380,9 +380,9 @@ void Pokemon::UpdateCurrentState() {
             s32 z = velocity.z;
             s32 y = velocity.y;
             s32 x = velocity.x;
-            mUnk_3b4.x = x;
-            mUnk_3b4.y = y;
-            mUnk_3b4.z = z;
+            mCharacterVelocity.x = x;
+            mCharacterVelocity.y = y;
+            mCharacterVelocity.z = z;
             UpdateActionEffect(&velocity);
             UpdateMoveEffects(&velocity);
         }

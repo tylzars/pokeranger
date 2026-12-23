@@ -10,7 +10,7 @@
 #pragma thumb on
 
 void UpdateCharacterInView(Character *character) {
-    if (character->func_020043f4(character->vfunc_08(), character->mUnk_3ec) != 0) {
+    if (character->IsPointInView(character->vfunc_08(), character->mViewExtent) != 0) {
         character->mCharacterFlags &= 0xfdffffff;
     } else {
         character->mCharacterFlags |= 0x2000000;
@@ -30,26 +30,26 @@ void Character::Draw() {
             Vec3 w = v;
             h = GetBillboardColor(&(Billboard &) *this);
             SetBillboardColor(&(Billboard &) *this, 0x7fff);
-            mUnk_408 = gCharacterMgr->mUnk_2c;
-            w.x = w.x + mUnk_408;
+            mOutlineOffset = gCharacterMgr->mUnk_2c;
+            w.x = w.x + mOutlineOffset;
             SetBillboardPosition(&(Billboard &) *this, &w);
             Billboard::Draw();
             w.x = v.x;
             w.y = v.y;
             w.z = v.z;
-            w.y = w.y + mUnk_408;
+            w.y = w.y + mOutlineOffset;
             SetBillboardPosition(&(Billboard &) *this, &w);
             Billboard::Draw();
             w.x = v.x;
             w.y = v.y;
             w.z = v.z;
-            w.x = w.x - mUnk_408;
+            w.x = w.x - mOutlineOffset;
             SetBillboardPosition(&(Billboard &) *this, &w);
             Billboard::Draw();
             w.x = v.x;
             w.y = v.y;
             w.z = v.z;
-            w.y = w.y - mUnk_408;
+            w.y = w.y - mOutlineOffset;
             SetBillboardPosition(&(Billboard &) *this, &w);
             Billboard::Draw();
             SetBillboardColor(&(Billboard &) *this, h);

@@ -9,7 +9,7 @@
 
 void Pokemon::SetSizedEffect158(int enable) {
     if (enable) {
-        Vec3 *position = vfunc_4();
+        Vec3 *position = GetShapePosition();
         Vec3 spawnPos;
         spawnPos.x = position->x;
         spawnPos.y = position->y;

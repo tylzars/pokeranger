@@ -40,28 +40,28 @@ template <> void HSN::ObjLink<Pokemon>::func_v5() {
     func_v7();
 }
 
-s32 Pokemon::func_02002348() {
+s32 Pokemon::GetLineTypeExtraValue() {
     return mRecord->mUnk_30->mUnk_0e;
 }
 
-s32 Pokemon::func_02002344() {
+s32 Pokemon::GetLineTypeValue() {
     return mRecord->mUnk_30->mUnk_0d;
 }
 
-s32 Pokemon::func_02002304() {
+s32 Pokemon::GetWazaLevel() {
     return mRecord->mUnk_2c->mUnk_09;
 }
 
-u32 Pokemon::func_02002300() {
+u32 Pokemon::GetWazaKind() {
     return mRecord->mUnk_2c->mUnk_08;
 }
 
-void Pokemon::func_02002494(s32 heading) {
+void Pokemon::SetHeading(s32 heading) {
     mCharacterHeading = heading;
     mHeading = heading;
 }
 
-s32 Pokemon::func_020024a0() {
+s32 Pokemon::GetHeading() {
     return mHeading;
 }
 
@@ -69,7 +69,7 @@ ObjDescEntry **Pokemon::GetObjDescs() {
     return (ObjDescEntry **) &mUnk_4bc;
 }
 
-s32 Pokemon::func_020022ec() {
+s32 Pokemon::GetSpawnMapId() {
     return mSpawnMapId;
 }
 
@@ -81,14 +81,14 @@ s32 Pokemon::GetCharacterPartyIndex() {
     return mUnk_4b0;
 }
 
-s32 Pokemon::func_020022f0() {
+s32 Pokemon::GetSpeciesNo() {
     if (mRecord != NULL) {
         return mRecord->mUnk_22;
     }
     return 1;
 }
 
-s32 Pokemon::func_020022cc() {
+s32 Pokemon::GetNoInKind() {
     if (mRecord != NULL) {
         return mRecord->mUnk_22;
     }

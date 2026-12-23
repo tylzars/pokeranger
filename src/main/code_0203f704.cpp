@@ -47,7 +47,7 @@ u16 Pokemon::PickOtherAsTarget() {
         if (count > 0) {
             other = candidates[MapRandomBelow(count)];
             if (other->func_02002394()) {
-                const Vec3 &target = other->func_02002398();
+                const Vec3 &target = other->GetTargetPoint();
                 mTarget.x = target.x;
                 mTarget.y = target.y;
                 mTarget.z = target.z;

@@ -7,7 +7,7 @@
 #pragma thumb on
 
 void Pokemon::StopRecordEffect() {
-    func_020022cc();
+    GetNoInKind();
     if (IsEffectAlive(&mRecordEffect)) {
         u16 r = mRecord->mUnk_28->mEffectId;
         RemoveEffectEmittersByIdOwner(&mUnk_00->mUnk_19b0, r, (s32) this);

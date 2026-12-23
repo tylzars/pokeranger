@@ -68,7 +68,7 @@ extern "C" void DrawPokemonDisc(Pokemon *pokemon) {
         reg_G3_POLYGON_ATTR = 0x120000c0 | ((gDiscAlphaCycle[pokemon->mUpdateFrames & 15] * 2 + 4) << 16);
         radius = (pokemon->mRecord->mUnk_24->mUnk_06 << 9) * pokemon->mRingScale >> 12;
         angle = 0;
-        if (pokemon->func_0200234c() != 0) {
+        if (pokemon->IsCaptured() != 0) {
             color = 0x421f;
         } else if (pokemon->mShrinkRingVisible == 0) {
             color = 0x3ff;
@@ -568,7 +568,7 @@ extern "C" void SpawnLoopEffects(CaptureLine *line, Pokemon *pokemon) {
     const Vec3 &v = GetParticleViewOrigin();
     originX = v.x;
     originZ = v.z;
-    worldPos = pokemon->vfunc_4();
+    worldPos = pokemon->GetShapePosition();
     pokemonPos.x = worldPos->x;
     pokemonPos.y = worldPos->y;
     pokemonPos.z = worldPos->z;

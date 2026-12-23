@@ -278,7 +278,7 @@ void Pokemon::ApplyHit(u32 flags, Unk020655e0 *source) {
             if (source != NULL && IsHitEffectKept(source) == 0) {
                 RequestHitEffectFinish(source);
             }
-            velocityPointer = &mUnk_3b4;
+            velocityPointer = &mCharacterVelocity;
             lastVelocity = *velocityPointer;
             CopyVec(&mHitVelocity, &lastVelocity);
             mUnk_06 = 0;

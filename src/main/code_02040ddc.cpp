@@ -51,7 +51,7 @@ int Pokemon::DoesVanish() {
 }
 
 int Pokemon::ShouldSkipHop() {
-    int group = func_020022cc();
+    int group = GetNoInKind();
     if (group == 28 || group == 29 || group == 82) {
         return TRUE;
     }

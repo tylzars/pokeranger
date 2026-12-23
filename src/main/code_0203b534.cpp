@@ -165,7 +165,7 @@ int Pokemon::TryKind1Follow(int turnToPlayer) {
     s32 followZ;
     Vec3 *posForX;
     Vec3 *posForZ;
-    if (gGameData->mUnk_7450.mUnk_18 != 0 || mControl != 0 || mUnk_474 != 0 || mUnk_468 != 0) {
+    if (gGameData->mUnk_7450.mUnk_18 != 0 || mControl != 0 || mScriptThread != 0 || mScriptControl != 0) {
         if (mFlying != 0 || vfunc_08()->y <= 0) {
             if (mState != 1) {
                 ResetActionFields();
@@ -259,8 +259,8 @@ int Pokemon::TryGroupReaction() {
         for (other = mList->mFirst; other != NULL; other = other->mNext) {
             if (other != this && (other->mCharacterFlags & 0x10) != 0 && other->mKind == 2 &&
                 other->mHiddenInObject != 0) {
-                int group = func_020022cc();
-                if (group == other->func_020022cc()) {
+                int group = GetNoInKind();
+                if (group == other->GetNoInKind()) {
                     groupCount++;
                     if (other->mState != 0x34) {
                         notState52Count++;
@@ -275,8 +275,8 @@ int Pokemon::TryGroupReaction() {
             for (other = mList->mFirst; other != NULL; other = other->mNext) {
                 if (other != this && (other->mCharacterFlags & 0x10) != 0 && other->mKind == 2 &&
                     other->mHiddenInObject != 0) {
-                    int ownGroup = func_020022cc();
-                    if (ownGroup == other->func_020022cc()) {
+                    int ownGroup = GetNoInKind();
+                    if (ownGroup == other->GetNoInKind()) {
                         if (other->mState != 0x34) {
                             other->StartTurnToFocusState();
                         }

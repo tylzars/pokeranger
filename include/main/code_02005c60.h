@@ -45,5 +45,5 @@ public:
     virtual void func_v2(Unk02003260A *a);
     virtual s32 func_v3();
     virtual s32 func_v4();
-    virtual s32 func_v7();
+    virtual s32 GetScriptControlId();
 };

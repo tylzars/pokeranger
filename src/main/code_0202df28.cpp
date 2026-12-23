@@ -21,8 +21,8 @@
 
 #pragma thumb on
 
-s32 Pokemon::func_02003e88(s32 playerIndex) {
-    if (Character::func_02003e88(playerIndex) != 0) {
+s32 Pokemon::TryStartTalkOrScript(s32 playerIndex) {
+    if (Character::TryStartTalkOrScript(playerIndex) != 0) {
         return 1;
     }
     switch (mKind) {
@@ -67,16 +67,16 @@ void Pokemon::func_v2(CollCommon *other) {
         case 16:
         case 32:
         case 64:
-            push = *other->vfunc_4();
-            position = *vfunc_4();
+            push = *other->GetShapePosition();
+            position = *GetShapePosition();
             difference = *SubtractFromVec(&position, &push);
             CopyVec(&push, &difference);
             if (IsZeroVec(&push) == 0) {
                 NormalizeVec(&push);
                 ScaleVec(&push, 0x800);
-                mUnk_370.x = push.x;
-                mUnk_370.y = push.y;
-                mUnk_370.z = push.z;
+                mCollisionPush.x = push.x;
+                mCollisionPush.y = push.y;
+                mCollisionPush.z = push.z;
             }
             break;
     }
@@ -114,7 +114,7 @@ s32 CollidePokemonWithHitAreas(Pokemon *pokemon) {
                     count++;
                     if (DoShapesOverlap(area, (u8 *) pokemon + 0x2c0) != 0) {
                         CallOwnerOnHit(area, (UnkStruct_02007bc4 *) pokemon);
-                        pokemon->func_020024ac(area);
+                        pokemon->ApplyHitArea(area);
                     }
                 }
             }

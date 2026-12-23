@@ -28,7 +28,7 @@
 
 void Pokemon::SpawnOrbitEffects() {
     for (s32 slot = 0; slot < mOrbitEffectCount; slot++) {
-        Vec3 *source = vfunc_4();
+        Vec3 *source = GetShapePosition();
         Vec3 position;
         position.x = source->x;
         position.y = source->y;
@@ -141,7 +141,7 @@ void Pokemon::UpdateTerrainAndKindEffects(Vec3 *velocity) {
         }
     }
     UpdateClipAndShadow(onClipTerrain);
-    if (func_020022cc() == 82) {
+    if (GetNoInKind() == 82) {
         if (mAnimation == 12) {
             s32 depth = -vfunc_08()->y << 7 >> 16;
             mClipHeight = depth;
@@ -167,7 +167,7 @@ void Pokemon::UpdateTerrainAndKindEffects(Vec3 *velocity) {
 
 void Pokemon::SpawnMoveKind11Effect(Vec3 *velocity) {
     s32 effectId = 0;
-    switch (func_020022cc()) {
+    switch (GetNoInKind()) {
         case 55:
             effectId = 100;
             break;
@@ -210,7 +210,7 @@ void Pokemon::SpawnMoveKind11Effect(Vec3 *velocity) {
             }
         }
     } else {
-        switch (func_020022cc()) {
+        switch (GetNoInKind()) {
             case 72:
             case 73:
                 if (vfunc_08()->y == 0) {
@@ -228,7 +228,7 @@ void Pokemon::SpawnMoveKind11Effect(Vec3 *velocity) {
 void Pokemon::SpawnMoveKind9Effect(Vec3 *velocity, int frames) {
     s32 scatters = 0;
     if (vfunc_08()->y == 0) {
-        switch (func_020022cc()) {
+        switch (GetNoInKind()) {
             case 28:
             case 29:
                 scatters = 1;
@@ -367,7 +367,7 @@ void Pokemon::UpdateOrbitEffects() {
     s32 angle;
     s32 slot;
     for (slot = 0; slot < mOrbitEffectCount; slot++) {
-        Vec3 *source = vfunc_4();
+        Vec3 *source = GetShapePosition();
         posX = source->x;
         posY = source->y;
         posZ = source->z;

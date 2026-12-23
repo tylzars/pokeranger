@@ -23,7 +23,7 @@ const Unk020dc6ac data_020dc6ac[5] = {
     {0x7fff, 0x001f, 60}, {0x7fff, 0x7fe0, 60}, {0x7fff, 0x027f, 30}, {0x7fff, 0x03e0, 60}, {0x280a, 0x7fff, 30},
 };
 
-s32 func_02003e48(Unk02003260A *character) {
+s32 IsCharacterShownOnMap(Unk02003260A *character) {
     if (gMissionState != NULL) {
         if (GetVariable(gMissionState, 0x1000d6) == 1) {
             return 0;
@@ -35,13 +35,13 @@ s32 func_02003e48(Unk02003260A *character) {
     return 0;
 }
 
-s32 Character::func_02003d78() {
+s32 Character::GetMapIconKind() {
     u32 f;
-    if (func_02003e48((Unk02003260A *) this) != 0) {
+    if (IsCharacterShownOnMap((Unk02003260A *) this) != 0) {
         if ((mCharacterFlags & 0x400000) != 0) {
             return 7;
         }
-        if (func_0200240c() != 0) {
+        if (HasMapIcon() != 0) {
             f = mCharacterFlags;
             if ((f & 0x4000000) != 0) {
                 return 2;
@@ -92,34 +92,34 @@ s32 func_02003d04(Unk02003260A *character, u32 b, s32 force) {
     return 1;
 }
 
-s32 Control::func_v7() {
+s32 Control::GetScriptControlId() {
     return 0;
 }
 
 s32 GetCharacterControlScriptId(Unk02003260A *character) {
     if (character->mUnk_468 != NULL) {
-        return character->mUnk_468->func_v7();
+        return character->mUnk_468->GetScriptControlId();
     }
     return 0;
 }
 
-Unk02003260A *func_02003ca8(Unk02003260A *a) {
-    *(const void **) a = data_020e45c4;
-    a->mUnk_08 = (u32) data_020e4768;
-    a->mCollCommon = (u32) data_020e4780;
-    a->mUnk_344 = (u32) data_020e47a8;
-    func_0200568c(a);
-    return a;
+Unk02003260A *DeleteCharacterClear(Unk02003260A *character) {
+    *(const void **) character = data_020e45c4;
+    character->mUnk_08 = (u32) data_020e4768;
+    character->mCollCommon = (u32) data_020e4780;
+    character->mUnk_344 = (u32) data_020e47a8;
+    func_0200568c(character);
+    return character;
 }
 
 void ConstructCharacterHandle(u32 *handle) {
     *handle = 0;
 }
 
-void func_02003c88(Unk02003260B *a) {
-    *(const void **) a = data_020e4554;
-    *(const void **) a = data_020e48a8;
-    a->mUnk_04 = 0;
+void DeleteControlClear(Unk02003260B *control) {
+    *(const void **) control = data_020e4554;
+    *(const void **) control = data_020e48a8;
+    control->mUnk_04 = 0;
 }
 
 CharacterMgr::CharacterMgr(u32 b) {
@@ -288,7 +288,7 @@ Unk02003260A *TakeFreeCharacter(CharacterMgr *mgr) {
     return NULL;
 }
 
-u8 Control::func_v6() {
+u8 Control::IsInUse() {
     return mInUse;
 }
 

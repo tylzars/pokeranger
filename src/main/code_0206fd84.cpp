@@ -2766,7 +2766,7 @@ void UpdateMiniMap(MenuMiniMapBase *a) {
     if (a->mMapIconFile != 0) {
         SetObjAnim(a->mMapIconObjs[0],
                    ((0x388c - GetPlayerCharacter(gGameData->mParties)->vfunc_138()) / 0xc91 & 7) + 5);
-        SetObjParked(a->mMapIconObjs[0], func_02003e48(GetPlayerCharacter(gGameData->mParties)) == 0);
+        SetObjParked(a->mMapIconObjs[0], IsCharacterShownOnMap(GetPlayerCharacter(gGameData->mParties)) == 0);
         n = 0;
         o = GetPlayerCharacter(gGameData->mParties)->mMap;
         m = o->mUnk_0360;
@@ -2782,7 +2782,7 @@ void UpdateMiniMap(MenuMiniMapBase *a) {
         }
 
         for (l = o->vfunc_10()->mFirst; l != 0; l = l->mNext) {
-            e = l->func_02003d78();
+            e = l->GetMapIconKind();
             if (e == 3) {
                 t[n].mUnk_00 = 2;
             } else if (e == 5) {
@@ -2800,7 +2800,7 @@ void UpdateMiniMap(MenuMiniMapBase *a) {
         }
 
         for (yakumono = o->mUnk_19a0.mUnk_0000; yakumono != 0; yakumono = yakumono->mNext) {
-            e = yakumono->func_02003d78();
+            e = yakumono->GetMapIconKind();
             if (e == 3) {
                 t[n].mUnk_00 = 2;
             } else if (e == 5) {

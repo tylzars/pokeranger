@@ -351,15 +351,15 @@ void ScriptControlRandomWalk::func_v9(Unk020067acC *state) {
     mPickTimer = 0;
 }
 
-s32 ScriptControlRandomWalk::func_v7() {
+s32 ScriptControlRandomWalk::GetScriptControlId() {
     return 0x8003;
 }
 
-s32 ScriptControlLookPlayer::func_v7() {
+s32 ScriptControlLookPlayer::GetScriptControlId() {
     return 0x8002;
 }
 
-s32 ScriptControlRandomDir::func_v7() {
+s32 ScriptControlRandomDir::GetScriptControlId() {
     return 0x8001;
 }
 

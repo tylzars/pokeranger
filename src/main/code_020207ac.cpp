@@ -61,10 +61,10 @@ s32 CollideLineWithCharacters(CaptureLine *line) {
         s32 sine;
         if ((character->mCharacterFlags & 16) != 0 && (character->mFlags & COLLISION_FLAG_ENABLED) != 0 &&
             character->mCaptureStarted == 0 && character->IsCapturableNow() != 0) {
-            worldPos = character->vfunc_4();
+            worldPos = character->GetShapePosition();
             SetVec(&charPos, (worldPos->x - viewOrigin.x - 0x1000) >> 9, 0,
                    (worldPos->z - worldPos->y - viewOrigin.z - 0x600) >> 9);
-            radius = character->vfunc_6() >> 9;
+            radius = character->GetShapeExtent() >> 9;
             if (line->mNoHitTimer == 0 && headHit == 0 && character->mUnk_65e != 0) {
                 strength = character->mUnk_6a0 / 10;
                 if (line->mHitStrength < strength) {
@@ -94,7 +94,7 @@ s32 CollideLineWithCharacters(CaptureLine *line) {
                         angle = gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
                         SetVec(&push, sine, 0, (s16) - (angle << 2 >> 2));
                         character->StartState70WithVelocity(&push);
-                        worldPos = character->vfunc_4();
+                        worldPos = character->GetShapePosition();
                         effectPos.x = worldPos->x;
                         effectPos.y = worldPos->y;
                         effectPos.z = worldPos->z;
@@ -106,13 +106,13 @@ s32 CollideLineWithCharacters(CaptureLine *line) {
                     if (line->mNoHitTimer == 0 && character->mLineHitIgnored == 0) {
                         if (line->mHitStrength == 0) {
                             CopyVec(&line->mHitScreenPos, &charPos);
-                            CopyPosition(&line->mHitMapPos, character->vfunc_4());
+                            CopyPosition(&line->mHitMapPos, character->GetShapePosition());
                         }
                         if (character->mUnk_06 == 2) {
                             strength = character->mUnk_6a0 / 10;
                             if (line->mHitStrength < strength) {
                                 CopyVec(&line->mHitScreenPos, &charPos);
-                                CopyPosition(&line->mHitMapPos, character->vfunc_4());
+                                CopyPosition(&line->mHitMapPos, character->GetShapePosition());
                                 line->mHitStrength = strength;
                             }
                         }

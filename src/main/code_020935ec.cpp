@@ -34,29 +34,29 @@
 
 #pragma thumb off
 
-s32 Yakumono::func_02002294() {
+s32 Yakumono::GetShownKind() {
     if (mListEntry != 0 && mListEntry->mSpecies != 0) {
         return 3;
     }
     return GetCharacterKind();
 }
 
-s32 Yakumono::func_020022bc() {
+s32 Yakumono::GetShownId() {
     if (mListEntry != 0 && mListEntry->mSpecies != 0) {
         return mListEntry->mSpecies;
     }
     return GetCharacterId();
 }
 
-s32 Yakumono::func_020022d0() {
+s32 Yakumono::GetZukanNo() {
     if (mListEntry != 0 && mListEntry->mSpecies != 0) {
         return gPokemonDataTable->mEntries[mListEntry->mSpecies].mRecord->mSpeciesNo;
     }
-    return func_020022cc();
+    return GetNoInKind();
 }
 
-s32 Yakumono::func_02003d78() {
-    if (func_02003e48((Unk02003260A *) this) != 0 && mListEntry != 0) {
+s32 Yakumono::GetMapIconKind() {
+    if (IsCharacterShownOnMap((Unk02003260A *) this) != 0 && mListEntry != 0) {
         switch (mListEntry->mUnk_1a) {
             case 1:
                 if (mListEntry->mSpecies != 0) {
@@ -75,10 +75,10 @@ s32 Yakumono::func_02003d78() {
                 return 6;
         }
     }
-    return Character::func_02003d78();
+    return Character::GetMapIconKind();
 }
 
-s32 Yakumono::func_0200240c() {
+s32 Yakumono::HasMapIcon() {
     if (mListEntry != 0 && mListEntry->mUnk_1a != 0) {
         return 1;
     }
@@ -247,9 +247,9 @@ void InitYakumonoSpawns(Yakumono *yakumono) {
     yakumono->mSpawnsChosen = 1;
 }
 
-void Yakumono::func_02002430() {
-    mUnk_3fc = 0;
-    mUnk_400 = 0;
+void Yakumono::UpdateMoveInput() {
+    mMoveInputX = 0;
+    mMoveInputY = 0;
 }
 
 void StartYakumonoSpawnAction(Yakumono *yakumono) {
@@ -267,7 +267,7 @@ void StartYakumonoSpawnAction(Yakumono *yakumono) {
     }
 }
 
-Vec3 Yakumono::func_02002504(s32 a) {
+Vec3 Yakumono::GetCellRectCorner(s32 a) {
     Vec3 v;
     YakumonoListEntry *p;
     v.z = 0;
@@ -412,11 +412,11 @@ void func_02093704(Yakumono *yakumono, s32 partyIndex) {
     if (partyIndex == -1) {
         return;
     }
-    if (yakumono->func_020022cc() == 0) {
+    if (yakumono->GetNoInKind() == 0) {
         return;
     }
     player = &gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[partyIndex]];
-    NopRecordYakumonoReaction(player, yakumono->func_020022cc());
+    NopRecordYakumonoReaction(player, yakumono->GetNoInKind());
     if (yakumono->mYakumonoData != 0 && yakumono->mYakumonoData->mUnk_00 != 0) {
         NopRecordYakumonoReaction(&gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[partyIndex]],
                                   yakumono->mYakumonoData->mUnk_00);

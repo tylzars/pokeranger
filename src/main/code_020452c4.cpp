@@ -33,6 +33,6 @@ void PlaceSegmentsAlongTrail(SegmentChain *chain) {
         Vec3 headPos;
         distance = chain->mHeadDistance;
         SampleTrail(chain, &distance, &headPos, &headOctant);
-        chain->mOwner->func_02002474(&headPos);
+        chain->mOwner->SetPosition(&headPos);
     }
 }

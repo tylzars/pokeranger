@@ -46,14 +46,14 @@ void Pokemon::UpdateShrinkRingState(Vec3 *velocity) {
         case 10:
             if (mStateTimer == 0) {
                 Vec3 v;
-                Vec3 *w = vfunc_4();
+                Vec3 *w = GetShapePosition();
                 s32 e;
                 s32 f;
                 v.x = w->x;
                 v.y = w->y;
                 v.z = w->z;
-                e = func_02002344();
-                f = func_02002340();
+                e = GetLineTypeValue();
+                f = GetLineType();
                 if (gMapMgr->mUnk_6f2c != 0 && gMapMgr->mUnk_6f2c->mUnk_19e8 != 0) {
                     SpawnCaptureLineTypeEffect(gMapMgr->mUnk_6f2c->mUnk_19e8, (Unk02003260A *) this, &v, f, e);
                 }
@@ -76,7 +76,7 @@ void Pokemon::UpdateShrinkRingState(Vec3 *velocity) {
                     mHidden = 1;
                 }
             }
-            if (func_02002340() == 0) {
+            if (GetLineType() == 0) {
                 SetState(73);
             } else if (TryStartActionState() == 0) {
                 SetState(2);

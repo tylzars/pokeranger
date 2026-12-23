@@ -209,7 +209,7 @@ s32 FindYakuMessageId(Unk020f18b4 *data, Character *character) {
             }
             if (entry->mPokemonId != 0 && (character->GetCharacterKind() == 3 || character->GetCharacterKind() == 4)) {
                 if (entry->mPokemonId >= 0x4000) {
-                    isMatch = entry->mPokemonId == character->mUnk_478 ? 1 : noPokemonOwnIdMatch;
+                    isMatch = entry->mPokemonId == character->mSpawnCharacterId ? 1 : noPokemonOwnIdMatch;
                 } else {
                     isMatch = entry->mPokemonId == character->GetCharacterId() ? 1 : noPokemonIdMatch;
                 }
@@ -219,7 +219,7 @@ s32 FindYakuMessageId(Unk020f18b4 *data, Character *character) {
             }
             if (entry->mYakumonoId != 0 && character->GetCharacterKind() == 5) {
                 if (entry->mYakumonoId >= 0x4000) {
-                    isMatch = entry->mYakumonoId == character->mUnk_478 ? 1 : noYakumonoOwnIdMatch;
+                    isMatch = entry->mYakumonoId == character->mSpawnCharacterId ? 1 : noYakumonoOwnIdMatch;
                 } else {
                     isMatch = entry->mYakumonoId == character->GetCharacterId() ? 1 : noYakumonoIdMatch;
                 }
@@ -227,7 +227,7 @@ s32 FindYakuMessageId(Unk020f18b4 *data, Character *character) {
                     goto L_match;
                 }
             }
-            if (entry->mCharacterId == 0 || entry->mCharacterId != character->mUnk_478) {
+            if (entry->mCharacterId == 0 || entry->mCharacterId != character->mSpawnCharacterId) {
                 continue;
             }
         L_match:
@@ -265,7 +265,7 @@ s32 FindYakuQueuedScriptId(Unk020f18b4 *data, Character *character) {
             }
             if (entry->mPokemonId != 0 && (character->GetCharacterKind() == 3 || character->GetCharacterKind() == 4)) {
                 if (entry->mPokemonId >= 0x4000) {
-                    isMatch = entry->mPokemonId == character->mUnk_478 ? 1 : noPokemonOwnIdMatch;
+                    isMatch = entry->mPokemonId == character->mSpawnCharacterId ? 1 : noPokemonOwnIdMatch;
                 } else {
                     isMatch = entry->mPokemonId == character->GetCharacterId() ? 1 : noPokemonIdMatch;
                 }
@@ -275,7 +275,7 @@ s32 FindYakuQueuedScriptId(Unk020f18b4 *data, Character *character) {
             }
             if (entry->mYakumonoId != 0 && character->GetCharacterKind() == 5) {
                 if (entry->mYakumonoId >= 0x4000) {
-                    isMatch = entry->mYakumonoId == character->mUnk_478 ? 1 : noYakumonoOwnIdMatch;
+                    isMatch = entry->mYakumonoId == character->mSpawnCharacterId ? 1 : noYakumonoOwnIdMatch;
                 } else {
                     isMatch = entry->mYakumonoId == character->GetCharacterId() ? 1 : noYakumonoIdMatch;
                 }
@@ -283,7 +283,7 @@ s32 FindYakuQueuedScriptId(Unk020f18b4 *data, Character *character) {
                     goto L_match;
                 }
             }
-            if (entry->mCharacterId == 0 || entry->mCharacterId != character->mUnk_478) {
+            if (entry->mCharacterId == 0 || entry->mCharacterId != character->mSpawnCharacterId) {
                 continue;
             }
         L_match:
@@ -321,7 +321,7 @@ s32 FindYakuHelpDoneScriptId(Unk020f18b4 *data, Yakumono *yakumono) {
             }
             if (entry->mPokemonId != 0 && (yakumono->GetCharacterKind() == 3 || yakumono->GetCharacterKind() == 4)) {
                 if (entry->mPokemonId >= 0x4000) {
-                    isMatch = entry->mPokemonId == yakumono->mUnk_478 ? 1 : noPokemonOwnIdMatch;
+                    isMatch = entry->mPokemonId == yakumono->mSpawnCharacterId ? 1 : noPokemonOwnIdMatch;
                 } else {
                     isMatch = entry->mPokemonId == yakumono->GetCharacterId() ? 1 : noPokemonIdMatch;
                 }
@@ -331,7 +331,7 @@ s32 FindYakuHelpDoneScriptId(Unk020f18b4 *data, Yakumono *yakumono) {
             }
             if (entry->mYakumonoId != 0 && yakumono->GetCharacterKind() == 5) {
                 if (entry->mYakumonoId >= 0x4000) {
-                    isMatch = entry->mYakumonoId == yakumono->mUnk_478 ? 1 : noYakumonoOwnIdMatch;
+                    isMatch = entry->mYakumonoId == yakumono->mSpawnCharacterId ? 1 : noYakumonoOwnIdMatch;
                 } else {
                     isMatch = entry->mYakumonoId == yakumono->GetCharacterId() ? 1 : noYakumonoIdMatch;
                 }
@@ -339,7 +339,7 @@ s32 FindYakuHelpDoneScriptId(Unk020f18b4 *data, Yakumono *yakumono) {
                     goto L_match;
                 }
             }
-            if (entry->mCharacterId == 0 || entry->mCharacterId != yakumono->mUnk_478) {
+            if (entry->mCharacterId == 0 || entry->mCharacterId != yakumono->mSpawnCharacterId) {
                 continue;
             }
         L_match:

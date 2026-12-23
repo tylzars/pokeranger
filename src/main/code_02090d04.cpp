@@ -61,7 +61,7 @@ BOOL RestoreYakumonoCells(Yakumono *yakumono) {
 
 void Yakumono::func_v2(CollCommon *other) {}
 
-void Yakumono::func_020024ac(HitArea *area) {
+void Yakumono::ApplyHitArea(HitArea *area) {
     if (area != NULL) {
         BOOL isSelfSpawning = FALSE;
         if (mListEntry != 0) {
@@ -112,7 +112,7 @@ Vec3 InitYakumonoAbility(Yakumono *yakumono, Pokemon *pokemon) {
 void StartYakumonoAbility(Yakumono *yakumono, Character *user) {
     if (yakumono->mUnk_69c == 47 || yakumono->mUnk_69c == 48) {
         SetYakumonoAction(yakumono, 24);
-        user->func_02002474(yakumono->vfunc_08());
+        user->SetPosition(yakumono->vfunc_08());
         SetCharacterHidden(user, 1);
     }
 }
@@ -162,14 +162,14 @@ void AdvanceAllYakumono(Unk020519ccF *list) {
 void AnimateAllYakumono(Unk020519ccF *list) {
     Yakumono *yakumono;
     for (yakumono = list->mUnk_0000; yakumono != NULL; yakumono = yakumono->mNext) {
-        yakumono->func_020045d4();
+        yakumono->UpdateAnim();
     }
 }
 
 void DrawAllYakumono(Unk020519ccF *list) {
     Yakumono *yakumono;
     for (yakumono = list->mUnk_0000; yakumono != NULL; yakumono = yakumono->mNext) {
-        yakumono->func_0200455c();
+        yakumono->DrawCharacter();
     }
 }
 
@@ -180,11 +180,11 @@ void DrawAllYakumonoShadows(Unk020519ccF *list) {
     }
 }
 
-s32 Yakumono::func_02002318() {
+s32 Yakumono::IsTriggeredByPlayer() {
     return mTriggeredByPlayer;
 }
 
-void Yakumono::func_020023f4(s32 scriptId) {
+void Yakumono::SetHelpDoneScriptId(s32 scriptId) {
     mUnk_504 = scriptId;
 }
 
@@ -198,14 +198,14 @@ ObjDescEntry **Yakumono::GetObjDescs() {
     return (ObjDescEntry **) mObjDescs;
 }
 
-s32 Yakumono::func_020022f0() {
+s32 Yakumono::GetSpeciesNo() {
     if (mYakumonoData != NULL) {
         return mYakumonoData->mUnk_04;
     }
     return 0;
 }
 
-s32 Yakumono::func_020022cc() {
+s32 Yakumono::GetNoInKind() {
     if (mListEntry != NULL) {
         return mListEntry->mYakumonoIndex;
     }

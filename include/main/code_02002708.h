@@ -13,8 +13,8 @@ public:
     virtual s32 func_v3() = 0;
     virtual s32 func_v4() = 0;
     virtual s32 func_v5();
-    virtual u8 func_v6();
-    virtual s32 func_v7();
+    virtual u8 IsInUse();
+    virtual s32 GetScriptControlId();
     virtual void func_v8(Unk020067acC *a);
     virtual void func_v9(Unk020067acC *a);
     Control() {

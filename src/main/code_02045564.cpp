@@ -44,7 +44,7 @@ void AnimateSegmentChain(SegmentChain *chain, s32 animKind) {
             }
             chain->mDistanceMoved = chain->mDistanceMoved + (movedX + movedZ);
             chain->mLastOwnerPos = position;
-            if (chain->mOwner->GetCharacterKind() != 5 && chain->mOwner->func_020022cc() == 0x52) {
+            if (chain->mOwner->GetCharacterKind() != 5 && chain->mOwner->GetNoInKind() == 0x52) {
                 chain->mUnk_52 = chain->mUnk_52 + chain->mOwner->mAnim.mStepsPerCall;
                 OwnerBillboardView *ownerBillboard = (OwnerBillboardView *) ((u8 *) chain->mOwner + 8);
                 if (ownerBillboard->mCommandPos == 0 && ownerBillboard->mFrameTimer == 10) {

@@ -109,7 +109,7 @@ void Pokemon::UpdateHealState(Vec3 *velocity) {
             SpawnPlainEffect(&effectHandle, this, 0x1a2, &effectPosition, NULL, NULL, 0xffff);
             mStateEffect.mUnk_00 = effectHandle.mUnk_00;
             mStateEffect.mUnk_04 = effectHandle.mUnk_04;
-            mUnk_61e = func_02002344();
+            mUnk_61e = GetLineTypeValue();
             mStateValue = 0;
             mStateTimer = 10;
             mStep = 13;
@@ -196,7 +196,7 @@ void Pokemon::UpdateHealState(Vec3 *velocity) {
 
 // The share of the current HP that setting the line type takes.
 s32 Pokemon::GetLineTypeHpCost() {
-    s16 costKind = func_02002344();
+    s16 costKind = GetLineTypeValue();
     s32 cost = data_020f4724->mUnk_204;
     if (cost <= 1) {
         return 0;
@@ -269,9 +269,9 @@ void Pokemon::UpdateHpToLineTypeState(Vec3 *velocity) {
                 mUnk_714 = mUnk_714 + 0x168;
                 mStateValue = mStateValue - 1;
                 if (mStateValue <= 0) {
-                    s32 extraValue = func_02002348();
+                    s32 extraValue = GetLineTypeExtraValue();
                     s32 duration = mUnk_714;
-                    s32 lineType = func_02002340();
+                    s32 lineType = GetLineType();
                     if (gMapMgr->mUnk_6f2c != NULL && gMapMgr->mUnk_6f2c->mUnk_19e8 != NULL) {
                         SetLineType(gMapMgr->mUnk_6f2c->mUnk_19e8, lineType, duration, extraValue);
                     }
@@ -340,7 +340,7 @@ void Pokemon::UpdateHoldOthersState(Vec3 *velocity) {
             mHeading = GetTargetHeading();
             FaceHeading();
             if (mMoveKind == 10) {
-                func_02002474(&mTarget);
+                SetPosition(&mTarget);
                 SetAnimation(11);
                 mStep = 3;
             } else {
@@ -638,7 +638,7 @@ void Pokemon::UpdateState60(Vec3 *velocity) {
     }
     if ((mUnk_61e & 0x3f) == 0) {
         Vec3 position;
-        Vec3 *source = vfunc_4();
+        Vec3 *source = GetShapePosition();
         position.x = source->x;
         position.y = source->y;
         position.z = source->z;
@@ -718,7 +718,7 @@ void Pokemon::UpdateState63(Vec3 *velocity) {
 // State 62: an effect circles the character while it turns.
 void Pokemon::UpdateOrbitingEffectState(Vec3 *velocity) {
     Vec3 effectPosition;
-    Vec3 *source = vfunc_4();
+    Vec3 *source = GetShapePosition();
     effectPosition.x = source->x;
     effectPosition.y = source->y;
     effectPosition.z = source->z;

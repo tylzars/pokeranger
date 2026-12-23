@@ -20,7 +20,7 @@ public:
     }
     virtual ~ScriptControlRandomDir() {}
     virtual void func_v2(Unk02003260A *a);
-    virtual s32 func_v7();
+    virtual s32 GetScriptControlId();
 
     /* 20 */ u8 mFirstPick;
     /* 21 */ u8 pad_21[0x3];
@@ -35,7 +35,7 @@ public:
     }
     virtual ~ScriptControlLookPlayer() {}
     virtual void func_v2(Unk02003260A *a);
-    virtual s32 func_v7();
+    virtual s32 GetScriptControlId();
 
     /* 29 */ u8 mUnk_29;
     /* 2a */ u8 mCallCount;
@@ -47,7 +47,7 @@ public:
     ScriptControlRandomWalk(Unk020067acB *a);
     virtual ~ScriptControlRandomWalk() {}
     virtual void func_v2(Unk02003260A *a);
-    virtual s32 func_v7();
+    virtual s32 GetScriptControlId();
     virtual void func_v8(Unk020067acC *a);
     virtual void func_v9(Unk020067acC *a);
 

@@ -64,7 +64,7 @@ void Pokemon::UpdateSpawnPairState(Vec3 *velocity) {
             break;
         case 2:
             if (mStateTimer == 0) {
-                func_02002474(&PickWanderPoint(this));
+                SetPosition(&PickWanderPoint(this));
                 for (i = 0; i < 2; i++) {
                     species = GetCharacterId();
                     if (species == 142) {
@@ -576,7 +576,7 @@ void Pokemon::UpdateNewSpeciesState(Vec3 *velocity) {
             mStep = 1;
             break;
         case 1:
-            position = *vfunc_4();
+            position = *GetShapePosition();
             SetVec(&offset, 0, 0, 1);
             SpawnPlainEffect(&effect, this, 301, &position, 0, &offset, 0xffff);
             mStateTimer = 60;

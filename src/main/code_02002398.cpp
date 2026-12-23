@@ -11,7 +11,7 @@
 
 #pragma thumb on
 
-void func_020026c0(CharacterMgr *mgr, s32 marked) {
+void SetAllCharacterGreenOutlines(CharacterMgr *mgr, s32 marked) {
     Unk02003260A *character = mgr->mUnk_1c;
     while (character != NULL) {
         if (marked != 0) {
@@ -24,7 +24,7 @@ void func_020026c0(CharacterMgr *mgr, s32 marked) {
     }
 }
 
-void func_0200267c(CharacterMgr *mgr) {
+void ClearAllCharacterOutlines(CharacterMgr *mgr) {
     Unk02003260A *character = mgr->mUnk_1c;
     while (character != NULL) {
         character->mCharacterFlags &= ~0x20;
@@ -71,16 +71,16 @@ void UpdateOutlinePalettes(CharacterMgr *mgr) {
 
 void Character::func_v2(CollCommon *a) {}
 
-Vec3 *Character::vfunc_4() {
-    return &mUnk_39c;
+Vec3 *Character::GetShapePosition() {
+    return &mCollisionPos;
 }
 
-Vec3 *Character::vfunc_5() {
-    return &mUnk_3b4;
+Vec3 *Character::GetShapeVelocity() {
+    return &mCharacterVelocity;
 }
 
-s32 Character::vfunc_6() {
-    return (s32) (((s64) mBodyRadius * (s64) mUnk_3e4 + 0x800) >> 12);
+s32 Character::GetShapeExtent() {
+    return (s32) (((s64) mBodyRadius * (s64) mBodyRadiusScale + 0x800) >> 12);
 }
 
 Vec3 *Character::vfunc_08() {
@@ -91,7 +91,7 @@ s32 GetDefaultCollisionScale() {
     return 0x1000;
 }
 
-s32 func_02002538() {
+s32 GetDefaultCollisionFlag() {
     return 1;
 }
 
@@ -113,23 +113,23 @@ s32 Character::IsBusy() {
     return 0;
 }
 
-Vec3 Character::func_02002504(s32 index) {
+Vec3 Character::GetCellRectCorner(s32 index) {
     Vec3 zero;
     SetVec(&zero, 0, 0, 0);
     return zero;
 }
 
-void Character::func_020024f8(s32 a) {
-    mUnk_41e = a;
+void Character::SetMemberIndex(s32 memberIndex) {
+    mMemberIndex = memberIndex;
 }
 
-s32 Character::func_020024ec() {
-    return mUnk_41e;
+s32 Character::GetMemberIndex() {
+    return mMemberIndex;
 }
 
-void Character::func_020024e8(s32 a) {}
+void Character::StopCaptureReaction(s32 a) {}
 
-void Character::func_020024e4() {}
+void Character::StartCaptureReaction() {}
 
 void Character::func_020024e0(s32 a) {}
 
@@ -137,11 +137,11 @@ s32 Character::func_020024dc() {
     return 1;
 }
 
-s32 Character::func_020024d8(Vec3 *a) {
+s32 Character::StartLaunchToward(Vec3 *a) {
     return 0;
 }
 
-s32 Character::func_020024d4() {
+s32 Character::StopAndEnterState17() {
     return 0;
 }
 
@@ -179,17 +179,17 @@ s32 Character::func_020024b4(s32 a) {
 
 void Character::func_020024b0() {}
 
-void Character::func_020024ac(HitArea *a) {}
+void Character::ApplyHitArea(HitArea *a) {}
 
-s32 Character::func_020024a0() {
+s32 Character::GetHeading() {
     return mCharacterHeading;
 }
 
-void Character::func_02002494(s32 heading) {
+void Character::SetHeading(s32 heading) {
     mCharacterHeading = heading;
 }
 
-void Character::func_02002474(Vec3 *position) {
+void Character::SetPosition(Vec3 *position) {
     mPos.x = position->x;
     mPos.y = position->y;
     mPos.z = position->z;
@@ -207,7 +207,7 @@ Vec3 Character::func_02002434() {
     return offset;
 }
 
-void Character::func_02002430() {}
+void Character::UpdateMoveInput() {}
 
 void Character::func_0200242c() {}
 
@@ -229,11 +229,11 @@ s32 Character::func_02002410() {
     return 0;
 }
 
-s32 Character::func_0200240c() {
+s32 Character::HasMapIcon() {
     return 0;
 }
 
-s32 Character::func_02002408() {
+s32 Character::HasEnteredState115() {
     return 0;
 }
 
@@ -245,13 +245,13 @@ ObjDescEntry **Character::GetObjDescs() {
     return NULL;
 }
 
-s32 Character::func_020023f8(s32 a, s32 b, s32 c) {
+s32 Character::GetHelpDoneScriptId(s32 a, s32 b, s32 c) {
     return 0;
 }
 
-void Character::func_020023f4(s32 a) {}
+void Character::SetHelpDoneScriptId(s32 a) {}
 
-void Character::func_020023c8(s32 isSet) {
+void Character::SetAnimUpdatesEnabled(s32 isSet) {
     if (isSet != 0) {
         mCharacterFlags |= 0x800;
     } else {
@@ -271,6 +271,6 @@ void Character::func_020023b8() {
     UpdateCharacterTintAndEffects((UnkStruct_02007bc4 *) this);
 }
 
-Vec3 Character::func_02002398() {
+Vec3 Character::GetTargetPoint() {
     return *vfunc_08();
 }

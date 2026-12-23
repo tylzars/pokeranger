@@ -220,7 +220,7 @@ Yakumono::Yakumono(Unk02040018R *b, Map *c)
     mScale.y = v.y;
     Billboard::mScale.z = v.z;
     Vec3 w = b->mUnk_04;
-    func_02002474(&w);
+    SetPosition(&w);
     mUnk_390.x = w.x;
     mUnk_390.y = w.y;
     mUnk_390.z = w.z;
@@ -229,14 +229,14 @@ Yakumono::Yakumono(Unk02040018R *b, Map *c)
             mAngle = -((mDrawDesc->mAngleDegrees << 16) / 360);
         }
     }
-    func_02002494(0x3244);
+    SetHeading(0x3244);
     mTurnPerFrame = 0x6488;
     InitYakumonoSegmentChain(this);
     mCharacterFlags = mCharacterFlags | 0x10;
     CollCommon::mFlags &= ~COLLISION_FLAG_ENABLED;
     mHitEnabled = 0;
     if (mListEntry != 0 && mListEntry->mUnk_21 != 0) {
-        mUnk_3e4 = 0x1000;
+        mBodyRadiusScale = 0x1000;
         mBodyRadius = mListEntry->mUnk_21 << 9;
         if (mListEntry->mUnk_22 != 0) {
             CollCommon::mTargetMask = 1;
@@ -262,7 +262,7 @@ Yakumono::Yakumono(Unk02040018R *b, Map *c)
             TryStartYakumonoCommands(this, 0, mYakumonoData->mUnk_18);
         }
     }
-    mUnk_404 = 0;
+    mFacingMode = 0;
     if (mYakumonoData != 0) {
         SetYakumonoAction(this, mYakumonoData->mUnk_16);
     } else if (mListEntry != 0) {
@@ -354,7 +354,7 @@ Yakumono::~Yakumono() {
     ResetYakumonoCommands(&mCommandRunner);
 }
 
-s32 Yakumono::func_020043f4(Vec3 *a, s32 b) {
+s32 Yakumono::IsPointInView(Vec3 *a, s32 b) {
     if (MapAccess::mUnk_00 != 0) {
         if (mDrawDesc != 0) {
             Vec3 v = *a;
@@ -362,7 +362,7 @@ s32 Yakumono::func_020043f4(Vec3 *a, s32 b) {
             v.z -= mDrawDesc->mViewOffsetZ << 9;
             return func_0204fe90(MapAccess::mUnk_00, &v, mDrawDesc->mViewExtentX, mDrawDesc->mViewExtentY);
         }
-        return Character::func_020043f4(a, 0x9470);
+        return Character::IsPointInView(a, 0x9470);
     }
     return 1;
 }
@@ -378,6 +378,6 @@ void SetYakumonoMovePosition(Yakumono *yakumono, Vec3 *position) {
     if (HasYakumonoSegmentChain(yakumono)) {
         ExtendTrailOldEndTo(yakumono->mSegmentChain, position);
     } else {
-        yakumono->func_02002474(position);
+        yakumono->SetPosition(position);
     }
 }

@@ -15,7 +15,7 @@
 
 #pragma thumb on
 
-s32 Pokemon::func_02002408() {
+s32 Pokemon::HasEnteredState115() {
     if ((mPokemonFlags & 0x200) != 0) {
         return 1;
     }
@@ -41,18 +41,18 @@ s32 ModeMgr::StartTalk(s32 a, s32 b, Unk02003260A *c) {
     return 0;
 }
 
-s32 Character::func_02003e88(s32 playerIndex) {
+s32 Character::TryStartTalkOrScript(s32 playerIndex) {
     s32 scriptId;
     s32 talkScriptId;
     Map *map;
     MapSpawnMgr *spawns;
     s32 mapScript;
     if ((mCharacterFlags & 0xe000) != 0 ||
-        ((GetCharacterKind() == 3 || GetCharacterKind() == 4) && func_02002408() != 0)) {
+        ((GetCharacterKind() == 3 || GetCharacterKind() == 4) && HasEnteredState115() != 0)) {
         return 0;
     }
-    if (mUnk_46c != 0) {
-        gModeMgr->vfunc_112(playerIndex, mUnk_46c, this, 1);
+    if (mTalkScriptId != 0) {
+        gModeMgr->vfunc_112(playerIndex, mTalkScriptId, this, 1);
         return 1;
     }
     if (gMissionState != 0) {
@@ -62,8 +62,8 @@ s32 Character::func_02003e88(s32 playerIndex) {
             return 1;
         }
     }
-    if (mUnk_470 != 0) {
-        gModeMgr->vfunc_30(playerIndex, mUnk_470, this);
+    if (mTalkMessageId != 0) {
+        gModeMgr->vfunc_30(playerIndex, mTalkMessageId, this);
         return 1;
     }
     if (gMissionState != 0) {

@@ -197,7 +197,7 @@ void AdvanceEffectFollowOwner(EffectControl *effect) {
         pos.z += effect->mUnk_2d8.z;
         AddEffectAnimOffset(effect, owner, &pos);
         SetBillboardPosition(effect, &pos);
-        SetEffectAnimByOwnerAnim(effect, owner->mAnim.mAnimIndex, owner->mUnk_404);
+        SetEffectAnimByOwnerAnim(effect, owner->mAnim.mAnimIndex, owner->mFacingMode);
     }
 }
 
@@ -211,7 +211,7 @@ void AdvanceEffectFollowOwnerXz(EffectControl *effect) {
         target.z += effect->mUnk_2d8.z;
         AddEffectAnimOffset(effect, NULL, &target);
         SetBillboardPosition(effect, &target);
-        SetEffectAnimByOwnerAnim(effect, owner->mAnim.mAnimIndex, owner->mUnk_404);
+        SetEffectAnimByOwnerAnim(effect, owner->mAnim.mAnimIndex, owner->mFacingMode);
     }
 }
 

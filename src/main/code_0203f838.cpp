@@ -58,7 +58,7 @@ int Pokemon::GetRecordEffectState() {
                 return 0;
             }
     }
-    if (func_020022cc() == 0xcb && vfunc_08()->y > 0) {
+    if (GetNoInKind() == 0xcb && vfunc_08()->y > 0) {
         return 0;
     }
     return 8;
@@ -188,7 +188,7 @@ Pokemon *Pokemon::FindNearestFollower() {
 void Pokemon::HideInObject(Pokemon *b) {
     mHiddenInObject = 1;
     SetCharacterHandle((CharacterHandle *) &mOtherObject, (Unk02003260A *) b);
-    if (func_020022cc() == 0x83) {
+    if (GetNoInKind() == 0x83) {
         mHiddenInObjectTimer = 0x1770;
     } else {
         mHiddenInObjectTimer = 0x21c;

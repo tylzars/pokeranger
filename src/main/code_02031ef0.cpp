@@ -264,7 +264,7 @@ void Pokemon::UpdateState69(Vec3 *move) {
                 if (HasFreeWazaPlayer(gWazaSound) != 0) {
                     PlayWazaSound(gWazaSound, 0x2049);
                 }
-                worldPos = vfunc_4();
+                worldPos = GetShapePosition();
                 map = gMapMgr->mUnk_6f2c;
                 if (map != NULL && map->mUnk_19e8 != NULL) {
                     SpawnCyanLineParticles(map->mUnk_19e8, worldPos);
@@ -351,7 +351,7 @@ void Pokemon::UpdateState71(Vec3 *move) {
             }
             break;
     }
-    if (func_020022cc() != 82 && (s32) mStateTimer >= 8 && (mUpdateFrames & 7) == 0) {
+    if (GetNoInKind() != 82 && (s32) mStateTimer >= 8 && (mUpdateFrames & 7) == 0) {
         move->y += 0x800;
     }
     if ((mUpdateFrames & 0x1f) == 0) {
@@ -467,7 +467,7 @@ void Pokemon::UpdateState74(Vec3 *move) {
                     }
                 }
             }
-            value = func_020022cc();
+            value = GetNoInKind();
             if (value != 28 && value != 29) {
                 if (vfunc_08()->y < 0x2800) {
                     move->y = move->y + 0x800;
@@ -615,7 +615,7 @@ void Pokemon::UpdateChaseState(Vec3 *move) {
             mUnk_61e++;
             if (mChaseEndsInEffect != 0) {
                 value = (mUnk_61e >> 5) << 9;
-                value = value + (vfunc_6() + 0x2000);
+                value = value + (GetShapeExtent() + 0x2000);
                 if (distance < value) {
                     SetState(8);
                     break;

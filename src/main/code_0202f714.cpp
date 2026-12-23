@@ -133,14 +133,14 @@ void Pokemon::UpdateState76(Vec3 *velocity) {
                         FaceHeading();
                         if (IsCharacterHandleValid(&mOtherObject) != 0) {
                             Vec3 point = GetFacingPointPosition(GetFacing());
-                            (IsCharacterHandleValid(&mOtherObject) != 0 ? mOtherObject : NULL)->func_02002474(&point);
+                            (IsCharacterHandleValid(&mOtherObject) != 0 ? mOtherObject : NULL)->SetPosition(&point);
                             Vec3 position;
                             targetPoint = &mTarget;
                             position.x = targetPoint->x;
                             position.y = targetPoint->y;
                             position.z = targetPoint->z;
                             (IsCharacterHandleValid(&mOtherObject) != 0 ? mOtherObject : NULL)
-                                ->func_020024d8(&position);
+                                ->StartLaunchToward(&position);
                         }
                         SetCharacterHandle((CharacterHandle *) &mOtherObject, NULL);
                         mFgmHandle[0].Play(63);
@@ -193,7 +193,7 @@ void Pokemon::UpdateRunToPlayerState(Vec3 *velocity) {
 void Pokemon::UpdateRiseAwayState(Vec3 *velocity) {
     Pokemon *target = IsCharacterHandleValid(&mOtherObject) != 0 ? mOtherObject : NULL;
     Pokemon *released;
-    target->func_02002474(vfunc_08());
+    target->SetPosition(vfunc_08());
     velocity->y += 0x400;
     if (HasRisenOutOfView(this) != 0) {
         mUnk_06 = 0;

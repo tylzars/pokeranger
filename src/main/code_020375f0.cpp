@@ -24,7 +24,7 @@ void Pokemon::SpawnRecordEffect(Unk0206a318C *handle, int value, Vec3 *offset, V
     int heading;
 
     if (mKind == 1) {
-        switch (func_02002300()) {
+        switch (GetWazaKind()) {
             case 17:
             case 18:
             case 23:
@@ -101,7 +101,7 @@ void Pokemon::SpawnRecordEffect(Unk0206a318C *handle, int value, Vec3 *offset, V
         handle->mUnk_04 = plainHandle.mUnk_04;
     }
     mEffectStrength = 0;
-    if (func_020022cc() == 209) {
+    if (GetNoInKind() == 209) {
         raisedPos.x = position.x;
         raisedPos.y = position.y;
         raisedPos.z = position.z;
@@ -132,7 +132,7 @@ void Pokemon::SpawnRecordEffect(Unk0206a318C *handle, int value, Vec3 *offset, V
     }
     if (mKind == 1) {
         u32 hitFlags = 0;
-        switch (func_02002300()) {
+        switch (GetWazaKind()) {
             case 17:
                 hitFlags = 0x80;
                 break;

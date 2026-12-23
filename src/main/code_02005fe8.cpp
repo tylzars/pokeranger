@@ -52,7 +52,7 @@ inline void func_v2_inline(Vec3 *vec, Unk02003260A *character) {
 
 // Steps the palette command list and copies 16-colour rows.
 void AdvancePaletteAnim(Character *character) {
-    PaletteAnim *paletteAnim = character->mUnk_47c;
+    PaletteAnim *paletteAnim = character->mPaletteAnim;
     if (paletteAnim == NULL) {
         return;
     }

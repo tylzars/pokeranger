@@ -89,7 +89,7 @@ BOOL UpdateFootstepShake(Pokemon *pokemon) {
     BOOL isFootstepFrame = FALSE;
     u32 kind = pokemon->mKind;
     if (kind == 0 || kind == 2) {
-        switch (pokemon->func_020022cc()) {
+        switch (pokemon->GetNoInKind()) {
             case 0xd3:
                 if (pokemon->mUnk_6f6 == 1 || pokemon->mUnk_6f6 == 32) {
                     isFootstepFrame = TRUE;
@@ -183,7 +183,7 @@ void UpdateAfterState(Pokemon *pokemon) {
                 pokemon->StartFadeOut();
             }
         }
-        if (pokemon->func_0200234c() == 0) {
+        if (pokemon->IsCaptured() == 0) {
             pokemon->mUnk_724 = pokemon->mUnk_724 + 1;
         }
     } else {
@@ -219,12 +219,12 @@ void UpdateSteeredState(Pokemon *pokemon, Vec3 *velocity) {
     s32 pressed = 0;
     s32 inputY;
     s32 direction;
-    if (gGameData->mUnk_7450.mUnk_18 == 0 && pokemon->mControl == 0 && pokemon->mUnk_474 == 0 &&
-        pokemon->mUnk_468 == 0) {
+    if (gGameData->mUnk_7450.mUnk_18 == 0 && pokemon->mControl == 0 && pokemon->mScriptThread == 0 &&
+        pokemon->mScriptControl == 0) {
         pokemon->SetState(2);
         return;
     }
-    if (pokemon->mControl != 0 || pokemon->mUnk_474 != 0 || pokemon->mUnk_468 != 0) {
+    if (pokemon->mControl != 0 || pokemon->mScriptThread != 0 || pokemon->mScriptControl != 0) {
         UpdateCharacterVelocity((UnkStruct_02007bc4 *) pokemon);
         inputX = GetCharacterMoveX((UnkStruct_02007bc4 *) pokemon);
         inputY = GetCharacterMoveY((UnkStruct_02007bc4 *) pokemon);
@@ -364,7 +364,7 @@ void SetupInitialState(Pokemon *pokemon) {
     } else {
         pokemon->SetCollisionEnabled(TRUE);
     }
-    switch (pokemon->func_020022cc()) {
+    switch (pokemon->GetNoInKind()) {
         case 6:
             if (pokemon->mKind == 2) {
                 pokemon->mSpeciesTimer = 1;
@@ -476,8 +476,8 @@ void UpdateDecideState(Pokemon *pokemon) {
     if (TryStartSpeciesState(pokemon) != 0) {
         return;
     }
-    if (gGameData->mUnk_7450.mUnk_18 != 0 || pokemon->mControl != 0 || pokemon->mUnk_474 != 0 ||
-        pokemon->mUnk_468 != 0) {
+    if (gGameData->mUnk_7450.mUnk_18 != 0 || pokemon->mControl != 0 || pokemon->mScriptThread != 0 ||
+        pokemon->mScriptControl != 0) {
         if (pokemon->mState != 1) {
             pokemon->SetState(1);
         }

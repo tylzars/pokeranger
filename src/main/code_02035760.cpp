@@ -111,7 +111,7 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
                 break;
             }
             mAngle = 0;
-            if (func_020022cc() != 82) {
+            if (GetNoInKind() != 82) {
                 mAfterimageSpacing = 4;
             }
             d = 0x64000 / mCaptureCountNeeded;
@@ -131,7 +131,7 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
             } else {
                 mStateTimer = 30;
             }
-            d = func_020022cc();
+            d = GetNoInKind();
             switch (d) {
                 case 28:
                 case 29:
@@ -160,7 +160,7 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
                 mFgmHandle[0].Play(60);
                 mHidden = 0;
                 mStep = 30;
-            } else if (func_020022cc() != 82) {
+            } else if (GetNoInKind() != 82) {
                 if (func_020043d8() != 0) {
                     mHidden = 0;
                 } else {
@@ -179,7 +179,7 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
                     }
                 }
             }
-            func_02002474(&k2);
+            SetPosition(&k2);
             break;
         }
         case 30: {
@@ -194,7 +194,7 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
                     mStep = 31;
                 }
             }
-            func_02002474(&k3);
+            SetPosition(&k3);
             break;
         }
         case 31:
@@ -205,7 +205,7 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
             break;
         case 35:
             if (mUnk_00->vfunc_42() != 0) {
-                q = vfunc_4();
+                q = GetShapePosition();
                 Map *m = gMapMgr->mUnk_6f2c;
                 if (m != 0) {
                     if (m->mUnk_19e8 != 0) {
@@ -243,12 +243,12 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
             UpdateWobble();
             if (mStateTimer == 0) {
                 mAngle = 0;
-                if (func_020022cc() != 82) {
+                if (GetNoInKind() != 82) {
                     mAfterimageSpacing = 4;
                 }
                 PlayFgmByKind();
                 mUnk_660 = 1;
-                d = func_020022cc();
+                d = GetNoInKind();
                 switch (d) {
                     case 28:
                     case 29:
@@ -275,8 +275,8 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
             } else {
                 Vec3 k4 = *vfunc_08();
                 k4.y = k4.y + mVelocityY;
-                func_02002474(&k4);
-                if (func_020022cc() != 82) {
+                SetPosition(&k4);
+                if (GetNoInKind() != 82) {
                     mHidden = func_020043d8() == 0 ? 1 : 0;
                 }
             }
@@ -291,7 +291,7 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
             velocity->z = velocity->z - mVelocityY;
             SpawnMoveKind9Effect(velocity, mUpdateFrames & 1);
             velocity->z = velocity->z + mVelocityY;
-            func_02002474(&l);
+            SetPosition(&l);
             break;
         }
         case 60:

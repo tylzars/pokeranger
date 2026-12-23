@@ -129,7 +129,7 @@ s32 Pokemon::AdvanceMove(Vec3 *move, s32 speed) {
     if (nextState != 0 && mState == 83 && distance < 0x1000) {
         u16 restState = mTargetHeight > 0 ? 86 : 85;
         nextState = restState;
-    } else if (nextState != 0 && mKind == 2 && func_020022cc() == 203 && mNoActionTimer == 0 &&
+    } else if (nextState != 0 && mKind == 2 && GetNoInKind() == 203 && mNoActionTimer == 0 &&
                mSpeciesTimerExpired != 0 && mFlying != 0) {
         mFlying = FALSE;
         nextState = 88;

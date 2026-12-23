@@ -34,7 +34,7 @@ void Pokemon::UpdateRecordEffectState(Vec3 *move) {
     switch (mStep) {
         case 0:
             FaceHeading();
-            switch (func_020022cc()) {
+            switch (GetNoInKind()) {
                 case 207:
                 case 208:
                 case 209:
@@ -107,7 +107,7 @@ void Pokemon::UpdateRecordEffectState(Vec3 *move) {
                     IsCharacterHandleValid(&mApproachTarget) != 0) {
                     Pokemon *other =
                         IsCharacterHandleValid(&mApproachTarget) ? (Pokemon *) mApproachTarget.mCharacter : NULL;
-                    const Vec3 &otherPoint = other->func_02002354(func_02002300());
+                    const Vec3 &otherPoint = other->GetReactionPoint(GetWazaKind());
                     otherPos = otherPoint;
                     if (IsEffectAlive(&mRecordEffect) != 0) {
                         value = GetPointDistance(&otherPos);
@@ -160,8 +160,8 @@ void Pokemon::UpdateRecordEffectState(Vec3 *move) {
                 if (GetAnimation() == 0) {
                     if (mApproachActionRequested != 0 && mApproachCancelled == 0 &&
                         IsCharacterHandleValid(&mApproachTarget) != 0) {
-                        value = func_02002300();
-                        secondValue = func_02002304();
+                        value = GetWazaKind();
+                        secondValue = GetWazaLevel();
                         thirdValue = GetCharacterPartyIndex();
                         func_02007748(&mApproachTarget, value, secondValue, thirdValue);
                     }

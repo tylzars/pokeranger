@@ -1152,7 +1152,7 @@ void MapSpecialEnemybaseSensor::RestoreState(Unk0205dbd4A *saved) {
 
 Yakumono *MapSpecialEnemybaseSensor::RespawnSensor(Yakumono *object, s32 yakumonoId) {
     MapSpawnMgr *spawnMgr = mMap->mUnk_19e4;
-    u16 characterId = object->mUnk_478;
+    u16 characterId = object->mSpawnCharacterId;
     Unk02040018R spawn;
     Vec3 *position;
     Yakumono *created;
@@ -1170,7 +1170,7 @@ Yakumono *MapSpecialEnemybaseSensor::RespawnSensor(Yakumono *object, s32 yakumon
     }
     delete object;
     created = ::new (TakeFreeCharacter(gCharacterMgr)) Yakumono(&spawn, mMap);
-    created->mUnk_478 = characterId;
+    created->mSpawnCharacterId = characterId;
     SetSpawnSlotCharacter(spawnMgr, (Unk02003260A *) created, spawn.mUnk_12);
     return created;
 }
@@ -1194,7 +1194,7 @@ void MapSpecialEnemybaseSensor::ApplySensorState(s32 sensor, s32 state) {
     object = *listHead;
     while (object != NULL) {
         next = object->mNext;
-        if (characterId == object->mUnk_478) {
+        if (characterId == object->mSpawnCharacterId) {
             if (state == SENSOR_STATE_ON || object == triggered) {
                 yakumonoId = SENSOR_YAKUMONO_ON;
                 anim = 0;
@@ -1278,7 +1278,8 @@ void MapSpecialEnemybaseSensor::Update() {
                     characterId = gEnemybaseSensorTable[sensor].mCharacterId;
                     Yakumono *object = *listHead;
                     while (object != NULL) {
-                        if (characterId == object->mUnk_478 && object->GetCharacterId() == SENSOR_YAKUMONO_ON) {
+                        if (characterId == object->mSpawnCharacterId &&
+                            object->GetCharacterId() == SENSOR_YAKUMONO_ON) {
                             Vec3 *view = object->vfunc_08();
                             s32 deltaX = playerPos.x - view->x;
                             s32 deltaZ = playerZ - view->z;
@@ -1489,11 +1490,11 @@ Pokemon *SpawnOrMoveLaplace(Map *map, Vec3 *position) {
         spawn.mUnk_2a = 0;
         laplace = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&spawn, map);
     } else {
-        laplace->func_02002474(position);
+        laplace->SetPosition(position);
     }
     laplace->mDisabled = TRUE;
     laplace->mCharacterFlags |= 0x80000;
-    laplace->mUnk_470 = 0x12e0025;
+    laplace->mTalkMessageId = 0x12e0025;
     SetCharacterScript(gCharacterMgr, (Unk02003260A *) laplace, CHARACTER_SCRIPT_RANDOM_DIR);
     return laplace;
 }
@@ -1519,7 +1520,7 @@ Yakumono *SpawnZero1Yakumono(Map *map, Vec3 *position) {
     object->mDisabled = TRUE;
     object->mCharacterFlags |= 0x80000;
     object->mCharacterFlags |= 0x200000;
-    object->mUnk_470 = 0x12e002b;
+    object->mTalkMessageId = 0x12e002b;
     SetCharacterScript(gCharacterMgr, (Unk02003260A *) object, CHARACTER_SCRIPT_RANDOM_DIR);
     return object;
 }

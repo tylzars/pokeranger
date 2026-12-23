@@ -7,33 +7,33 @@ s32 Character::func_02002394() {
     return 0;
 }
 
-Vec3 Character::func_02002374(s32 a) {
+Vec3 Character::GetReactionPointOffset(s32 a) {
     return *vfunc_08();
 }
 
-Vec3 Character::func_02002354(s32 a) {
+Vec3 Character::GetReactionPoint(s32 a) {
     return *vfunc_08();
 }
 
 void Character::func_02002350() {}
 
-s32 Character::func_0200234c() {
+s32 Character::IsCaptured() {
     return 0;
 }
 
-s32 Character::func_02002348() {
+s32 Character::GetLineTypeExtraValue() {
     return 0;
 }
 
-s32 Character::func_02002344() {
+s32 Character::GetLineTypeValue() {
     return 0;
 }
 
-u32 Character::func_02002340() {
+u32 Character::GetLineType() {
     return 0;
 }
 
-s32 Character::func_0200233c(s32 a) {
+s32 Character::GetReactionValue(s32 a) {
     return 0;
 }
 
@@ -53,11 +53,11 @@ s32 Character::func_0200232c() {
     return 1;
 }
 
-s32 Character::func_02002328(s32 a, s32 b, s32 c) {
+s32 Character::TryStartReaction(s32 a, s32 b, s32 c) {
     return 0;
 }
 
-s32 Character::func_02002324(s32 a, u32 b, s32 c) {
+s32 Character::CheckRequirement(s32 a, u32 b, s32 c) {
     return 0;
 }
 
@@ -69,7 +69,7 @@ s32 Character::func_0200231c() {
     return 1;
 }
 
-s32 Character::func_02002318() {
+s32 Character::IsTriggeredByPlayer() {
     return 0;
 }
 
@@ -89,11 +89,11 @@ s32 Character::func_02002308() {
     return 0;
 }
 
-s32 Character::func_02002304() {
+s32 Character::GetWazaLevel() {
     return 1;
 }
 
-u32 Character::func_02002300() {
+u32 Character::GetWazaKind() {
     return 0;
 }
 
@@ -107,11 +107,11 @@ s32 Character::GetCharacterPartyIndex() {
     return 1;
 }
 
-s32 Character::func_020022f0() {
+s32 Character::GetSpeciesNo() {
     return 0;
 }
 
-s32 Character::func_020022ec() {
+s32 Character::GetSpawnMapId() {
     return 0;
 }
 
@@ -119,23 +119,23 @@ s32 Character::GetSpawnId() {
     return -1;
 }
 
-s32 Character::func_020022e0() {
+s32 Character::GetPlayerKind() {
     return 2;
 }
 
-s32 Character::func_020022d0() {
-    return func_020022cc();
+s32 Character::GetZukanNo() {
+    return GetNoInKind();
 }
 
-s32 Character::func_020022cc() {
+s32 Character::GetNoInKind() {
     return 0;
 }
 
-s32 Character::func_020022bc() {
+s32 Character::GetShownId() {
     return GetCharacterId();
 }
 
-s32 Character::func_020022ac() {
+s32 Character::GetSpeciesId() {
     return GetCharacterId();
 }
 
@@ -143,7 +143,7 @@ s32 Character::GetCharacterId() {
     return -1;
 }
 
-s32 Character::func_02002294() {
+s32 Character::GetShownKind() {
     return GetCharacterKind();
 }
 

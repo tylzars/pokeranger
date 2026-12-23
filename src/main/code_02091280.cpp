@@ -79,13 +79,13 @@ YakumonoReaction *AddAndFindYakumonoReaction(Yakumono *yakumono, s32 listId, s32
     return NULL;
 }
 
-s32 Yakumono::func_02002328(s32 listId, s32 amount, s32 playerIndex) {
+s32 Yakumono::TryStartReaction(s32 listId, s32 amount, s32 playerIndex) {
     s32 r;
     YakumonoReaction *reaction;
     if (mState != YAKUMONO_STATE_REST) {
         return 0;
     }
-    if (func_02002324(listId, amount, 1) == -1) {
+    if (CheckRequirement(listId, amount, 1) == -1) {
         gModeMgr->vfunc_32(playerIndex, 0x12e0063, this, 0, 0);
         mTriggeredByPlayer = 0;
         return 0;
@@ -109,13 +109,13 @@ s32 Yakumono::func_02002314() {
 }
 
 s32 Yakumono::func_0200231c() {
-    if (func_02002318() != 0 || mState - YAKUMONO_STATE_REACTION_0 <= 3U) {
+    if (IsTriggeredByPlayer() != 0 || mState - YAKUMONO_STATE_REACTION_0 <= 3U) {
         return 0;
     }
     return 1;
 }
 
-s32 Yakumono::func_0200233c(s32 listId) {
+s32 Yakumono::GetReactionValue(s32 listId) {
     YakumonoReaction *reaction;
     if (MapAccess::mUnk_00 != NULL) {
         switch (func_020589d4(MapAccess::mUnk_00->mUnk_19e4, mSpawnId)) {
@@ -161,7 +161,7 @@ Vec3 GetYakumonoReactionOffset(Yakumono *yakumono) {
     return offset;
 }
 
-Vec3 Yakumono::func_02002374(s32 listId) {
+Vec3 Yakumono::GetReactionPointOffset(s32 listId) {
     Vec3 offset;
     YakumonoReaction *reaction;
     SetVec(&offset, 0, 0, 0);
@@ -174,19 +174,19 @@ Vec3 Yakumono::func_02002374(s32 listId) {
     return offset;
 }
 
-Vec3 Yakumono::func_02002354(s32 listId) {
+Vec3 Yakumono::GetReactionPoint(s32 listId) {
     Vec3 position;
     Vec3 offset;
     Vec3 *origin = vfunc_08();
     position.x = origin->x;
     position.y = origin->y;
     position.z = origin->z;
-    offset = func_02002374(listId);
+    offset = GetReactionPointOffset(listId);
     AddToVec(&position, &offset);
     return position;
 }
 
-Vec3 Yakumono::func_02002398() {
+Vec3 Yakumono::GetTargetPoint() {
     Vec3 position = *vfunc_08();
     if (mListEntry != NULL) {
         position.x += mListEntry->mOffsetX << 9;
@@ -200,8 +200,8 @@ s32 Yakumono::TryTouch(s32 a, s32 b) {
     return 1;
 }
 
-s32 Yakumono::func_02003e88(s32 a) {
-    return Character::func_02003e88(a);
+s32 Yakumono::TryStartTalkOrScript(s32 a) {
+    return Character::TryStartTalkOrScript(a);
 }
 
 void Yakumono::UpdateTouchArea() {
@@ -318,7 +318,7 @@ void SetYakumonoSecondAnimPaused(Yakumono *yakumono, s32 paused) {
 
 void SetYakumonoAction(Yakumono *yakumono, s32 actionId) {
     yakumono->mActionId = actionId;
-    yakumono->mUnk_404 = 0;
+    yakumono->mFacingMode = 0;
     yakumono->mAnim.mFlags &= ~ANIM_FLAG_PAUSED;
     if (actionId == 1) {
         SetYakumonoObjDesc(yakumono, 0);
@@ -349,28 +349,28 @@ void SetYakumonoAction(Yakumono *yakumono, s32 actionId) {
     } else if (actionId == 22) {
         SetYakumonoObjDesc(yakumono, 18);
     } else if (actionId == 8) {
-        yakumono->mUnk_404 = 4;
-        yakumono->func_02002494(0x1922);
+        yakumono->mFacingMode = 4;
+        yakumono->SetHeading(0x1922);
         SetYakumonoObjDesc(yakumono, 0);
     } else if (actionId == 9) {
-        yakumono->mUnk_404 = 4;
-        yakumono->func_02002494(-6434);
+        yakumono->mFacingMode = 4;
+        yakumono->SetHeading(-6434);
         SetYakumonoObjDesc(yakumono, 0);
     } else if (actionId == 11) {
-        yakumono->mUnk_404 = 4;
-        yakumono->func_02002494(0x1922);
+        yakumono->mFacingMode = 4;
+        yakumono->SetHeading(0x1922);
         SetYakumonoObjDesc(yakumono, 9);
     } else if (actionId == 12) {
-        yakumono->mUnk_404 = 4;
-        yakumono->func_02002494(-6434);
+        yakumono->mFacingMode = 4;
+        yakumono->SetHeading(-6434);
         SetYakumonoObjDesc(yakumono, 9);
     } else if (actionId == 13) {
-        yakumono->mUnk_404 = 4;
-        yakumono->func_02002494(0x1922);
+        yakumono->mFacingMode = 4;
+        yakumono->SetHeading(0x1922);
         SetYakumonoObjDesc(yakumono, 10);
     } else if (actionId == 14) {
-        yakumono->mUnk_404 = 4;
-        yakumono->func_02002494(-6434);
+        yakumono->mFacingMode = 4;
+        yakumono->SetHeading(-6434);
         SetYakumonoObjDesc(yakumono, 10);
     } else if (actionId == 15) {
         SetYakumonoObjDesc(yakumono, 11);

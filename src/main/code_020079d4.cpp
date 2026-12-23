@@ -61,7 +61,7 @@ void Player::SetPositionCoords(s32 x, s32 y, s32 z) {
     position.x = x;
     position.y = y;
     position.z = z;
-    func_02002474(&position);
+    SetPosition(&position);
 }
 
 void Player::SetCharacterPartyIndex(s32 partyIndex) {
@@ -74,7 +74,7 @@ s32 Player::GetCharacterPartyIndex() {
     return mPartyIndex;
 }
 
-s32 Player::func_020022f0() {
+s32 Player::GetSpeciesNo() {
     return 0;
 }
 
@@ -82,7 +82,7 @@ s32 Player::GetSpawnId() {
     return mKind == 2 ? mSpawnId : -1;
 }
 
-s32 Player::func_020022cc() {
+s32 Player::GetNoInKind() {
     return 0;
 }
 

@@ -43,7 +43,7 @@ s32 ScriptControlWait::func_v3() {
 
 void ScriptControlWait::func_v2(Unk02003260A *a) {}
 
-s32 ScriptControlWait::func_v7() {
+s32 ScriptControlWait::GetScriptControlId() {
     return 0x8000;
 }
 

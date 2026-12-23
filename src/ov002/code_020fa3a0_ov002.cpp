@@ -2607,7 +2607,7 @@ s32 ModeField::SetFreezeFlag4(s32 enable) {
         func_ov002_02106e98(0);
         mPlayers[0]->SetEnabledFlag32(1);
         ((ModeMgr *) gModeMgr)->SetPlayerPriorityLimitRaised(gGameData->mLocalPlayerIndex, 1);
-        func_0200267c(gCharacterMgr);
+        ClearAllCharacterOutlines(gCharacterMgr);
         if ((mFreezeFlags & 4) != 0) {
             mFreezeFlags &= ~4;
             if (mFreezeFlags == 0) {
@@ -2769,7 +2769,7 @@ s32 ModeField::func_v77(s32 playerIndex, Pokemon *b, s32 c) {
                         } else {
                             t = 0;
                         }
-                        if (((Pokemon *) t)->func_020022ac() == b->func_020022ac()) {
+                        if (((Pokemon *) t)->GetSpeciesId() == b->GetSpeciesId()) {
                             if (func_ov002_0210a7d4(t) != 0) {
                                 j = 0;
                                 n = player->mUsedPokemonCount;
@@ -2780,7 +2780,7 @@ s32 ModeField::func_v77(s32 playerIndex, Pokemon *b, s32 c) {
                                 }
                                 if (j >= n) {
                                     player->mUsedPokemon[n].mMemberIndex = i;
-                                    player->mUsedPokemon[player->mUsedPokemonCount].mPokemonId = b->func_020022ac();
+                                    player->mUsedPokemon[player->mUsedPokemonCount].mPokemonId = b->GetSpeciesId();
                                     player->mUsedPokemonCount++;
                                     return 1;
                                 }
@@ -2790,7 +2790,7 @@ s32 ModeField::func_v77(s32 playerIndex, Pokemon *b, s32 c) {
                 }
             } else if (c == 2) {
                 player->mUsedPokemon[player->mUsedPokemonCount].mMemberIndex = -1;
-                player->mUsedPokemon[player->mUsedPokemonCount].mPokemonId = b->func_020022ac();
+                player->mUsedPokemon[player->mUsedPokemonCount].mPokemonId = b->GetSpeciesId();
                 player->mUsedPokemonCount++;
                 return 1;
             }
@@ -2811,7 +2811,7 @@ s32 ModeField::func_v78(s32 playerIndex, Pokemon *b) {
     if (player != 0) {
         if (player->mState == 16 || player->mState == 71) {
             if (playerIndex == gGameData->mLocalPlayerIndex) {
-                u = b->func_020022cc();
+                u = b->GetNoInKind();
                 w = b->GetCharacterId();
                 x = mMenuMgr->mUnk_09c;
                 if (x != 0) {
@@ -2949,10 +2949,10 @@ found:
     result.mUnk_29 = 0;
     result.mUnk_2f = 0;
     if (character != 0) {
-        result.mPokemon.mUnk_00[0].mSpecies = character->func_020022ac();
+        result.mPokemon.mUnk_00[0].mSpecies = character->GetSpeciesId();
         result.mPokemon.mUnk_00[0].mUnk_09 = 1;
         SetCharacterHandle(&result.mPokemon.mUnk_00[0].mHandle, (Unk02003260A *) character);
-        h = character != 0 ? character->func_020024a0() : foundCount;
+        h = character != 0 ? character->GetHeading() : foundCount;
         if (ABS(h) < 0x1922) {
             h = 0x3244;
         }
@@ -2963,18 +2963,18 @@ found:
     other = (Pokemon *) map->vfunc_10()->mFirst;
     while (other != 0) {
         if (other != character) {
-            if (other->func_020024ec() == 255 && (other->mCharacterFlags & 0x80000) == 0) {
+            if (other->GetMemberIndex() == 255 && (other->mCharacterFlags & 0x80000) == 0) {
                 if (IsNotInHiddenWait(other) != 0) {
-                    d = *other->vfunc_4();
+                    d = *other->GetShapePosition();
                     e = *center;
                     SubtractFromVec(&d, &e);
                     o = (Unk020fdeb4B *) &(CollCommon &) *other;
                     f = o->vfunc_7();
-                    g = other->vfunc_6();
+                    g = other->GetShapeExtent();
                     distance = GetVecLengthXZ(&d);
                     z = distance < MUL_FIXED12_ROUNDED(g, f) + 0x8000 ? 1 : 0;
                     if (z != 0) {
-                        result.mPokemon.mUnk_00[foundCount].mSpecies = other->func_020022ac();
+                        result.mPokemon.mUnk_00[foundCount].mSpecies = other->GetSpeciesId();
                         result.mPokemon.mUnk_00[foundCount].mUnk_09 = 1;
                         SetCharacterHandle(&result.mPokemon.mUnk_00[foundCount].mHandle, (Unk02003260A *) other);
                         result.mPokemon.mUnk_00[foundCount].mHeading = other->mHeading;
@@ -3217,29 +3217,29 @@ s32 ModeField::ShowCharacterInMenu(s32 playerIndex, Pokemon *b) {
             s32 x;
             s32 y;
             s32 t;
-            t = b->func_02002294();
+            t = b->GetShownKind();
             if (t == 3) {
                 if (b->func_02002410() != 0) {
                     f1 = 1;
-                    x = b->func_020022bc();
-                    y = b->func_020022d0();
+                    x = b->GetShownId();
+                    y = b->GetZukanNo();
                 } else {
                     f0 = 1;
-                    x = b->func_020022bc();
-                    y = b->func_020022d0();
+                    x = b->GetShownId();
+                    y = b->GetZukanNo();
                     SetZukanEntrySeen(&gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[playerIndex]], y);
                 }
             } else if (t == 4) {
-                if (b->func_020024ec() != 255) {
+                if (b->GetMemberIndex() != 255) {
                     f2 = 1;
-                    x = b->func_020022bc();
-                    y = b->func_020022d0();
+                    x = b->GetShownId();
+                    y = b->GetZukanNo();
                     SetZukanEntrySeen(&gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[playerIndex]], y);
                 }
             } else if (t == 5) {
                 f3 = 1;
-                x = b->func_020022bc();
-                y = b->func_020022d0();
+                x = b->GetShownId();
+                y = b->GetZukanNo();
                 NopRecordYakumonoSeen(&gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[playerIndex]], y);
             }
             if (x != 0 && y != 0) {
@@ -5604,7 +5604,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             if (IsMessageWindowBusy(6) != 0) {
                 break;
             }
-            func_020026c0(gCharacterMgr, 0);
+            SetAllCharacterGreenOutlines(gCharacterMgr, 0);
             CloseMessageWindow(6);
             a->mTalkMessageId = 0;
             SetCharacterHandle(&a->mUnk_b0B, 0);
@@ -7552,7 +7552,7 @@ static inline s32 IsReadyHelper(Pokemon *x) {
     if (x->GetCharacterKind() != 4) {
         return 0;
     }
-    if (x->func_02002408() != 0) {
+    if (x->HasEnteredState115() != 0) {
         return 0;
     }
     if (x->mClaimed != 0) {
@@ -7958,8 +7958,8 @@ void FieldPlayer::ApplyCaptureResult() {
             character = 0;
             removesCharacter = 0;
             if (captured != 0) {
-                if (speciesNo == pokemon->func_020022cc()) {
-                    pokemon->func_0200234c();
+                if (speciesNo == pokemon->GetNoInKind()) {
+                    pokemon->IsCaptured();
                     AddStat(gPlayStats, 0x11000002, 1);
                     if (IsCharacterHandleValid(&mCaptureOwner.mPokemon.mUnk_00[i].mHandle) != 0) {
                         character = mCaptureOwner.mPokemon.mUnk_00[i].mHandle.mCharacter;
@@ -7978,7 +7978,7 @@ void FieldPlayer::ApplyCaptureResult() {
                             if (mUsedPokemon[k].mMemberIndex == -1 && mUsedPokemon[k].mPokemonId != 0) {
                                 usedSpeciesNo =
                                     gPokemonDataTable->mEntries[mUsedPokemon[k].mPokemonId].mRecord->mSpeciesNo;
-                                if (usedSpeciesNo == pokemon->func_020022cc()) {
+                                if (usedSpeciesNo == pokemon->GetNoInKind()) {
                                     mUsedPokemon[k].mPokemonId = 0;
                                     replacedUsed = 1;
                                     break;
@@ -8025,7 +8025,7 @@ void FieldPlayer::ApplyCaptureResult() {
                     func_0204f818(mMap, character);
                 }
             } else {
-                if (speciesNo == pokemon->func_020022cc()) {
+                if (speciesNo == pokemon->GetNoInKind()) {
                     AddStat(gPlayStats, 0x11000003, 1);
                     if (IsCharacterHandleValid(&mCaptureOwner.mPokemon.mUnk_00[i].mHandle) != 0) {
                         character = mCaptureOwner.mPokemon.mUnk_00[i].mHandle.mCharacter;
@@ -8185,7 +8185,7 @@ Map *FieldPlayer::CreateCaptureMap() {
             Vec3 offset;
             offset.x = offset.y = offset.z = 0;
             if (character != 0) {
-                mapParams.mUnk_34[i].mUnk_00 = character->func_020022ac();
+                mapParams.mUnk_34[i].mUnk_00 = character->GetSpeciesId();
                 mapParams.mUnk_34[i].mUnk_04 = character->mPokemonFlags;
                 character->func_02002410();
                 CopyOffsetVec(&offset, character->vfunc_08());
@@ -8353,11 +8353,11 @@ s32 FieldPlayer::RequestMapChangeByName(s32 mapId, const char *recordName, s32 e
 s32 FieldPlayer::RequestMapChangeWithCharacter(s32 mapId, Pokemon *character, u8 fades, u8 setsFlag) {
     if (mNextMapId == 0) {
         if (mapId == 0) {
-            if (character->func_020022ac() == 16) {
+            if (character->GetSpeciesId() == 16) {
                 mapId = 87;
-            } else if (character->func_020022ac() == 171) {
+            } else if (character->GetSpeciesId() == 171) {
                 mapId = 100;
-            } else if (character->func_020022ac() == 204) {
+            } else if (character->GetSpeciesId() == 204) {
                 mapId = 177;
             }
         }
@@ -8482,8 +8482,8 @@ s32 FieldPlayer::StartTalk(s32 messageId, Unk02003260A *character) {
 }
 
 s32 FieldPlayer::AddMessagePair(Pokemon *firstCharacter, Pokemon *secondCharacter) {
-    mMessagePairs[mMessagePairCount].mFirstNameId = firstCharacter->func_020022f0();
-    mMessagePairs[mMessagePairCount].mSecondNameId = secondCharacter->func_020022f0();
+    mMessagePairs[mMessagePairCount].mFirstNameId = firstCharacter->GetSpeciesNo();
+    mMessagePairs[mMessagePairCount].mSecondNameId = secondCharacter->GetSpeciesNo();
     mMessagePairCount++;
     return 1;
 }
@@ -8491,9 +8491,9 @@ s32 FieldPlayer::AddMessagePair(Pokemon *firstCharacter, Pokemon *secondCharacte
 s32 FieldPlayer::SetHelpMessage(s32 messageId, Pokemon *firstCharacter, Pokemon *secondCharacter,
                                 Pokemon *thirdCharacter) {
     mHelpMessageId = messageId;
-    mHelpMessageArg3 = firstCharacter != 0 ? firstCharacter->func_020022f0() : 0;
-    mHelpMessageArg4 = secondCharacter != 0 ? secondCharacter->func_020022f0() : 0;
-    mHelpMessageArg2 = thirdCharacter != 0 ? thirdCharacter->func_020022f0() : 0;
+    mHelpMessageArg3 = firstCharacter != 0 ? firstCharacter->GetSpeciesNo() : 0;
+    mHelpMessageArg4 = secondCharacter != 0 ? secondCharacter->GetSpeciesNo() : 0;
+    mHelpMessageArg2 = thirdCharacter != 0 ? thirdCharacter->GetSpeciesNo() : 0;
     return 1;
 }
 
@@ -8701,7 +8701,7 @@ s32 FieldPlayer::SpawnCarriedPokemon(MapRecord *recordIndex, MapSnatch *mapSnatc
 void MapSnatch::func_ov002_020fe244() {
     Pokemon *character = vfunc_10()->mFirst;
     while (character != 0) {
-        if (character->func_020024ec() == 255) {
+        if (character->GetMemberIndex() == 255) {
             character->vfunc_08();
         }
         character = character->mNext;
@@ -8711,7 +8711,7 @@ void MapSnatch::func_ov002_020fe244() {
 void MapSnatch::func_ov002_020fe204() {
     Pokemon *character = vfunc_10()->mFirst;
     while (character != 0) {
-        if (character->func_020024ec() == 255) {
+        if (character->GetMemberIndex() == 255) {
             character->vfunc_08();
         }
         character = character->mNext;
@@ -10559,7 +10559,7 @@ void FieldPlayer::CreateTrial() {
             Pokemon *object = (Pokemon *) *wipeParams.mCaptureMap->func_v10();
             while (object != NULL) {
                 if (object->mKind != 3) {
-                    wipeParams.mPokemonId = object->func_020022f0();
+                    wipeParams.mPokemonId = object->GetSpeciesNo();
                     break;
                 }
                 object = object->mNext;

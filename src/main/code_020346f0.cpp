@@ -18,7 +18,7 @@ void Pokemon::UpdateFlyAwayState(Vec3 *velocity) {
         case 0:
             SetRecordAnim();
             PlayWazaSound(gWazaSound, 0x201a);
-            switch (func_020022cc()) {
+            switch (GetNoInKind()) {
                 case 28:
                 case 29:
                     mStateTimer = 30;
@@ -98,7 +98,7 @@ void Pokemon::UpdateWarpState(Vec3 *velocity) {
                 v.z = r->z;
                 v.x = mTarget.x;
                 v.z = mTarget.z;
-                func_02002474(&v);
+                SetPosition(&v);
                 SetAnimation(11);
                 mStep = 2;
             }
@@ -127,7 +127,7 @@ void Pokemon::UpdateCarryAwayState(Vec3 *velocity) {
                 v.z = r->z;
                 v.y = v.y + 0x4000;
                 v.x = v.x - 0x20000;
-                func_02002474(&v);
+                SetPosition(&v);
                 r = GetPlayerPosition();
                 mTarget.x = r->x;
                 mTarget.y = r->y;
@@ -164,7 +164,7 @@ void Pokemon::UpdateCarryAwayState(Vec3 *velocity) {
                 v.x = vfunc_08()->x;
                 v.y = vfunc_08()->y - 0x2000;
                 v.z = vfunc_08()->z + 1;
-                (IsCharacterHandleValid(&mOtherObject) ? mOtherObject : 0)->func_02002474(&v);
+                (IsCharacterHandleValid(&mOtherObject) ? mOtherObject : 0)->SetPosition(&v);
             }
             break;
     }
@@ -200,7 +200,7 @@ void Pokemon::UpdateDeliverState(Vec3 *velocity) {
                 v.x = vfunc_08()->x;
                 v.y = vfunc_08()->y - 0x2000;
                 v.z = vfunc_08()->z + 1;
-                (IsCharacterHandleValid(&mOtherObject) ? mOtherObject : 0)->func_02002474(&v);
+                (IsCharacterHandleValid(&mOtherObject) ? mOtherObject : 0)->SetPosition(&v);
             }
             break;
         case 2:
@@ -330,7 +330,7 @@ int Pokemon::GetCirclingHeading() {
 }
 
 int Pokemon::GetCircleRadius() {
-    return func_020022cc() == 0x70 ? 0x38 : 0;
+    return GetNoInKind() == 0x70 ? 0x38 : 0;
 }
 
 void Pokemon::UpdateState106(Vec3 *velocity) {
@@ -428,7 +428,7 @@ void Pokemon::UpdateCenterEffectState(Vec3 *velocity) {
             s32 x = o2.x;
             x = (s64) x;
             SetVec(&m, x, vfunc_08()->y, o2.z);
-            func_02002474(&m);
+            SetPosition(&m);
             switch (mStateValue) {
                 case 0:
                 case 1:

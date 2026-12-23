@@ -221,7 +221,7 @@ void PickMoveTarget(Pokemon *a) {
     Vec3 q;
     Vec3 v;
     s32 f;
-    if (a->func_020022cc() == 0xd4 && a->mKind == 2 && a->mState == 11) {
+    if (a->GetNoInKind() == 0xd4 && a->mKind == 2 && a->mState == 11) {
         v = GetPointPastFocus(a);
     } else {
         a->GetMoveDistanceRange(&v6, &v7);
@@ -327,7 +327,7 @@ int IsNearViewSide(Pokemon *character) {
 
 int HasRisenOutOfView(Pokemon *character) {
     s32 margin = character->mRecord->mSize << 9;
-    if (character->func_020022cc() == 0x52) {
+    if (character->GetNoInKind() == 0x52) {
         margin = 0xc0;
     } else {
         margin = margin + (margin >> 1);
@@ -466,12 +466,12 @@ Unk02040018G *SpawnYakumonoFromCharacter(Pokemon *character, int yakumonoId, Vec
     params.mUnk_04.x = position->x;
     params.mUnk_04.y = position->y;
     params.mUnk_04.z = position->z;
-    params.mUnk_10 = character->func_020022ec();
+    params.mUnk_10 = character->GetSpawnMapId();
     params.mUnk_12 = character->GetSpawnId();
     Unk02040018G *yakumono =
         (Unk02040018G *) new (TakeFreeCharacter(gCharacterMgr)) Yakumono(&params, character->mUnk_00);
     SetSpawnSlotCharacter(character->mUnk_00->mUnk_19e4, (Unk02003260A *) yakumono, character->mSpawnId);
-    yakumono->mUnk_478 = character->mUnk_478;
+    yakumono->mUnk_478 = character->mSpawnCharacterId;
     return yakumono;
 }
 

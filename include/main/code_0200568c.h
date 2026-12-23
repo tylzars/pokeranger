@@ -30,9 +30,9 @@ public:
     virtual ~CollCommon();
     virtual void func_v2(CollCommon *a);
     virtual s32 vfunc_3();
-    virtual Vec3 *vfunc_4() = 0;
-    virtual Vec3 *vfunc_5() = 0;
-    virtual s32 vfunc_6();
+    virtual Vec3 *GetShapePosition() = 0;
+    virtual Vec3 *GetShapeVelocity() = 0;
+    virtual s32 GetShapeExtent();
     virtual s32 vfunc_7();
 
     /* 04 */ u8 mKindBits;

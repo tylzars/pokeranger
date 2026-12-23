@@ -138,15 +138,15 @@ Item::Item(Unk02040018R *spawn, Map *map, Unk02003260A *collector) : Character(m
     mScale.x = scale.x;
     mScale.y = scale.y;
     mScale.z = scale.z;
-    func_02002474(&spawn->mUnk_04);
+    SetPosition(&spawn->mUnk_04);
     mUnk_390.x = spawn->mUnk_04.x;
     mUnk_390.y = spawn->mUnk_04.y;
     mUnk_390.z = spawn->mUnk_04.z;
-    mUnk_404 = 0;
+    mFacingMode = 0;
     SetCharacterObjDesc(this, 0);
     mCharacterFlags |= 0x10;
     if (GetItemCollisionRadius(this) > 0) {
-        mUnk_3e4 = 0x1000;
+        mBodyRadiusScale = 0x1000;
         mBodyRadius = GetItemCollisionRadius(this) << 9;
         mTargetMask = 1;
         mFlags |= COLLISION_FLAG_ENABLED;
@@ -269,7 +269,7 @@ void Item::func_020023b8() {
                 flyBase.y = position->y;
                 flyBase.z = position->z;
                 AddToVec(&flyPos, &flyBase);
-                func_02002474(&flyPos);
+                SetPosition(&flyPos);
             } else {
                 mCharacterFlags |= 4;
                 mState = 3;
@@ -296,7 +296,7 @@ void Item::func_020023b8() {
                 homeBase.y = position->y;
                 homeBase.z = position->z;
                 AddToVec(&homePos, &homeBase);
-                func_02002474(&homePos);
+                SetPosition(&homePos);
             } else {
                 mState = 4;
             }
@@ -310,13 +310,13 @@ void Item::func_020023b8() {
     }
 }
 
-void Item::func_020045d4() {
+void Item::UpdateAnim() {
     if (mBillboardFiles[mAnimation] != 0) {
-        Character::func_020045d4();
+        Character::UpdateAnim();
     }
 }
 
-void Item::func_0200455c() {
+void Item::DrawCharacter() {
     Vec3 *position;
     u32 flags;
     s32 blend;
@@ -346,10 +346,10 @@ void Item::func_0200455c() {
     }
     mPaletteBlend.mWhiteWeights = mUnk_40c;
     mDrawFlags |= 0x100;
-    SetBillboardColor(((u8 *) this + 8), mUnk_40e);
+    SetBillboardColor(((u8 *) this + 8), mVertexColor);
     if (mParam != NULL && mParam->mUnk_12 == 1) {
-        color = mUnk_410;
-        blend = mUnk_412;
+        color = mTintColor;
+        blend = mTintAlpha;
         if (mFlashes != 0 && (MapAccess::mUnk_00 != 0 ? MapAccess::mUnk_00->mUnk_1a2d : 0) == 0) {
             list = mList;
             listBlend = list->mUnk_0006;
@@ -427,8 +427,8 @@ s32 Item::TryTouch(s32 a, s32 b) {
     return 1;
 }
 
-s32 Item::func_02003e88(s32 a) {
-    if (Character::func_02003e88(a) != 0) {
+s32 Item::TryStartTalkOrScript(s32 a) {
+    if (Character::TryStartTalkOrScript(a) != 0) {
         return 1;
     }
     if (mParam->mUnk_18 != 0 && IsCharacterOnScreen(this) != 0 && gMissionState != 0) {
@@ -554,13 +554,13 @@ ObjDescEntry **Item::GetObjDescs() {
     return mBillboardFiles;
 }
 
-void Item::func_02002430() {}
+void Item::UpdateMoveInput() {}
 
-s32 Item::func_020022f0() {
+s32 Item::GetSpeciesNo() {
     return mParam->mUnk_08;
 }
 
-s32 Item::func_020022cc() {
+s32 Item::GetNoInKind() {
     return mItemId;
 }
 

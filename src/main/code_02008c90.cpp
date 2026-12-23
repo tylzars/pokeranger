@@ -172,7 +172,7 @@ void UpdateCharacterAfterMove(Unk02003260A *character) {
     if (ShouldSkipUpdate(actor) != 0) {
         return;
     }
-    ((Character *) character)->Character::func_020045c0();
+    ((Character *) character)->Character::UpdateBillboardPosition();
     if (character->mUpdateHeld != 0) {
         return;
     }

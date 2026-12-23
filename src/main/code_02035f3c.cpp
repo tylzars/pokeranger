@@ -126,7 +126,7 @@ void Pokemon::UpdateApproachState(Vec3 *velocity) {
     }
     switch (mStep) {
         case 0:
-            if (func_02002300() == 14) {
+            if (GetWazaKind() == 14) {
                 mStep = 10;
             } else {
                 PickApproachPoint();
@@ -164,7 +164,7 @@ void Pokemon::UpdateApproachState(Vec3 *velocity) {
         case 11:
             if (mApproachActionRequested != 0) {
                 SetTouchable(0);
-                switch (func_02002300()) {
+                switch (GetWazaKind()) {
                     case 7:
                         SetState(111);
                         break;
@@ -195,7 +195,7 @@ void Pokemon::PickApproachPoint() {
     Vec3 u;
     v = *GetCharacterHandlePosition(&mApproachTarget);
     Unk02003260H *p = IsCharacterHandleValid(&mApproachTarget) != 0 ? (Unk02003260H *) mApproachTarget.mCharacter : 0;
-    switch (p->vfunc_32(func_02002300())) {
+    switch (p->vfunc_32(GetWazaKind())) {
         case 1:
             mTarget.x = v.x;
             mTarget.y = v.y;

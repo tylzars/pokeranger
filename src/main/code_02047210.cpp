@@ -1749,7 +1749,7 @@ s32 MapSnatch::vfunc_24() {
     Pokemon *p = vfunc_10()->mFirst;
     while (p != NULL) {
         if (p->mKind != 3) {
-            if (p->func_0200234c() == 0 || (p->mCharacterFlags & 0x10) != 0) {
+            if (p->IsCaptured() == 0 || (p->mCharacterFlags & 0x10) != 0) {
                 return 0;
             }
         }
@@ -1803,11 +1803,11 @@ void func_0204e0a4(MapSnatch *a) {
         }
         for (j = 0; j < n; j++) {
             Pokemon *v = b[j].mUnk_00;
-            if (v->func_02002340() > a->mUnk_1cbc[i].mUnk_00->func_02002340()) {
+            if (v->GetLineType() > a->mUnk_1cbc[i].mUnk_00->GetLineType()) {
                 break;
             }
-            if (v->func_02002340() == a->mUnk_1cbc[i].mUnk_00->func_02002340()) {
-                if (v->func_020022ac() > a->mUnk_1cbc[i].mUnk_00->func_020022ac()) {
+            if (v->GetLineType() == a->mUnk_1cbc[i].mUnk_00->GetLineType()) {
+                if (v->GetSpeciesId() > a->mUnk_1cbc[i].mUnk_00->GetSpeciesId()) {
                     break;
                 }
             }
@@ -1827,14 +1827,14 @@ void func_0204e0a4(MapSnatch *a) {
     v9 = 0;
     if (n > 0) {
         c[0].mUnk_06 = 0;
-        c[0].mUnk_00 = b[0].mUnk_00->func_02002340();
+        c[0].mUnk_00 = b[0].mUnk_00->GetLineType();
         for (j = 1; j < n; j++) {
             Pokemon *v = b[j].mUnk_00;
-            if (c[v9].mUnk_00 != v->func_02002340()) {
+            if (c[v9].mUnk_00 != v->GetLineType()) {
                 c[v9].mUnk_07 = j - 1;
                 v9++;
                 c[v9].mUnk_06 = j;
-                c[v9].mUnk_00 = v->func_02002340();
+                c[v9].mUnk_00 = v->GetLineType();
             }
         }
         c[v9].mUnk_07 = n - 1;
@@ -1948,7 +1948,7 @@ void func_0204e0a4(MapSnatch *a) {
             e.x += MUL_FIXED12_ROUNDED(g, o);
             e.z -= b[m2].mUnk_0a << 9;
             s32 q = b[m2].mUnk_06;
-            a->mUnk_1cbc[q].mUnk_00->func_02002474(&e);
+            a->mUnk_1cbc[q].mUnk_00->SetPosition(&e);
             Vec3 *w = &a->mUnk_1cbc[q].mUnk_04;
             *w = e;
         }
@@ -2037,19 +2037,19 @@ void func_0204dda8(MapSnatch *a) {
             if (a->mUnk_1bc8[i].mUnk_0e == 0) {
                 Pokemon *p =
                     IsCharacterHandleValid(&a->mUnk_1bc8[i]) ? (Pokemon *) a->mUnk_1bc8[i].mUnk_00.mCharacter : 0;
-                if (p->func_0200234c() != 0) {
+                if (p->IsCaptured() != 0) {
                     if ((p->mCharacterFlags & 0x10) == 0) {
                         if (a->mUnk_1bc8[i].mUnk_0c == 0) {
                             if (a->mUnk_1bc8[i].mUnk_0d != 0) {
                                 a->mUnk_1bc8[i].mUnk_0e = 1;
                                 if (a->mUnk_1b0c != 0) {
-                                    if (p->func_02002340() != 0) {
+                                    if (p->GetLineType() != 0) {
                                         s.mUnk_2e = 0;
                                         s.mUnk_28 = 0;
                                         s.mUnk_27 = 0;
                                         s.mUnk_29 = 0;
                                         s.mUnk_30 = 1;
-                                        s.mUnk_134[0].mUnk_00 = p->func_020022ac();
+                                        s.mUnk_134[0].mUnk_00 = p->GetSpeciesId();
                                         a->vfunc_43(&s);
                                         return;
                                     }
@@ -2222,7 +2222,7 @@ void func_0204d6e0(MapSnatch *a) {
             if (p != NULL) {
                 if ((p->mCharacterFlags & 0x10) != 0) {
                     if (p->mCaptureStarted == 0) {
-                        if (p->func_0200234c() == 0) {
+                        if (p->IsCaptured() == 0) {
                             p->func_02002330();
                         }
                     }
@@ -2280,7 +2280,7 @@ void func_0204d3f4(MapSnatch *a) {
     for (i = 0; i < a->mUnk_1cb8; i++) {
         if (a->mUnk_1cbc[i].mUnk_12 == 0) {
             if (a->mUnk_1cbc[i].mUnk_00 != NULL) {
-                u32 k = a->mUnk_1cbc[i].mUnk_00->func_02002340();
+                u32 k = a->mUnk_1cbc[i].mUnk_00->GetLineType();
                 if (b[k] == 0) {
                     if (a->mUnk_1cbc[i].mUnk_00->IsBestPercentOver100() != 0) {
                         f = 1;
@@ -2317,7 +2317,7 @@ void func_0204d3f4(MapSnatch *a) {
             if (a->mUnk_1cbc[i].mUnk_12 == 0) {
                 p = a->mUnk_1cbc[i].mUnk_00;
                 if (p != NULL) {
-                    if (a->mUnk_1b1c == p->func_02002340()) {
+                    if (a->mUnk_1b1c == p->GetLineType()) {
                         p->SetState108();
                     } else {
                         p->LeaveState108();
@@ -2372,7 +2372,7 @@ void func_0204d058(MapSnatch *a) {
             if (p->mCaptureStarted != 0 && p->IsCaptureRollWon() != 0) {
                 continue;
             }
-            if (p->func_0200234c() != 0) {
+            if (p->IsCaptured() != 0) {
                 continue;
             }
             if (p->mUnk_660 != 0) {
@@ -2815,7 +2815,7 @@ s32 MapSnatch::vfunc_2() {
                     mUnk_1cbc[mUnk_1cb0].mUnk_00 = 0;
                 }
                 vfunc_52(1);
-                mUnk_1cb4 = q->func_02002340();
+                mUnk_1cb4 = q->GetLineType();
                 if (mUnk_1cb4 != 0) {
                     AddStatEntry(gPlayStats, 0x21000000, mUnk_1cb4, 1);
                 }
@@ -2826,13 +2826,13 @@ s32 MapSnatch::vfunc_2() {
                 } else if (mUnk_1cb4 == 14) {
                     mUnk_1b77 = 1;
                 } else if (mUnk_1cb4 == 16) {
-                    c = q->func_02002344();
-                    d = q->func_02002348();
+                    c = q->GetLineTypeValue();
+                    d = q->GetLineTypeExtraValue();
                     SetLineType(mUnk_19e8, mUnk_1cb4, c, d);
                     mUnk_1b76 = 1;
                 } else {
-                    c = q->func_02002344();
-                    d = q->func_02002348();
+                    c = q->GetLineTypeValue();
+                    d = q->GetLineTypeExtraValue();
                     SetLineType(mUnk_19e8, mUnk_1cb4, c, d);
                 }
                 mUnk_1ba2 = 40;
@@ -2873,7 +2873,7 @@ s32 MapSnatch::vfunc_2() {
         case 17:
             mUnk_1b01 = 0;
             if (mUnk_1b70->IsNotInState112() != 0) {
-                c = mUnk_1b70->func_020022f0();
+                c = mUnk_1b70->GetSpeciesNo();
                 func_0204eb14(this, 0xd60017, c, mUnk_1b82, mUnk_1b84);
                 delete mUnk_1b70;
                 mUnk_1b70 = 0;
@@ -2928,7 +2928,7 @@ s32 MapSnatch::vfunc_2() {
                         if (p != 0) {
                             if ((p->mCharacterFlags & 0x10) != 0) {
                                 if (p->mCaptureStarted == 0) {
-                                    if (p->func_0200234c() == 0) {
+                                    if (p->IsCaptured() == 0) {
                                         if (p->func_02002334() == 0) {
                                             p->func_02002330();
                                         }
@@ -3252,7 +3252,7 @@ s32 MapSnatch::vfunc_2() {
                 }
                 func_0204eb6c(this);
                 if (n != 0) {
-                    func_0204ea98(this, 0x12e0006, n->func_020022f0());
+                    func_0204ea98(this, 0x12e0006, n->GetSpeciesNo());
                 } else {
                     func_0204ea98(this, 0x12e0007, 0);
                 }
@@ -3572,7 +3572,7 @@ int func_0204a378(MapSnatch *a, s32 b) {
         r6 = 0;
         r5 = 0;
         r4 = 0xd60000;
-        v = p->func_02002340();
+        v = p->GetLineType();
         if (a->mUnk_1cbc[a->mUnk_1cb0].mUnk_12 != 0) {
             v = p->GetCharacterId();
             if (data_020f4724->mUnk_0b4.mPartnerGauge < 1) {
@@ -3689,7 +3689,7 @@ s32 MapSnatch::vfunc_21(Pokemon *a) {
                         mUnk_1cb0 = i;
                         UnkStruct_020f18c8 *o = gModeMgr;
                         x = a->GetCharacterId();
-                        y = a->func_020022cc();
+                        y = a->GetNoInKind();
                         o->vfunc_113(2, x, y, 0);
                     }
                     n = func_0204a378(this, f);
@@ -3735,11 +3735,11 @@ s32 MapSnatch::vfunc_21(Pokemon *a) {
                 if (IsRemovableMember(&gGameData->mParties[mUnk_1af0], j) == 0) {
                     a->mCharacterFlags &= ~0x200;
                     mUnk_1af8 = 200;
-                    mUnk_1af4 = a->func_020022f0();
+                    mUnk_1af4 = a->GetSpeciesNo();
                     if (mUnk_1cb0 != k) {
                         UnkStruct_020f18c8 *o = gModeMgr;
                         l = a->GetCharacterId();
-                        m = a->func_020022cc();
+                        m = a->GetNoInKind();
                         o->vfunc_113(2, l, m, 0);
                     }
                     return 5;
@@ -3749,7 +3749,7 @@ s32 MapSnatch::vfunc_21(Pokemon *a) {
                     if (mUnk_1cb0 != k) {
                         UnkStruct_020f18c8 *o = gModeMgr;
                         l = a->GetCharacterId();
-                        m = a->func_020022cc();
+                        m = a->GetNoInKind();
                         o->vfunc_113(2, l, m, 0);
                     }
                     return 3;
@@ -3900,9 +3900,9 @@ void MapSnatch::vfunc_19(s32 a) {
     for (i = 0; i < 8; i++) {
         if (IsCharacterHandleValid(&mUnk_1bc8[i])) {
             p = IsCharacterHandleValid(&mUnk_1bc8[i]) ? (Pokemon *) mUnk_1bc8[i].mUnk_00.mCharacter : 0;
-            if (a == p->func_020022ac()) {
+            if (a == p->GetSpeciesId()) {
                 if ((p->mCharacterFlags & 0x10) != 0) {
-                    if (p->func_0200234c() == 0) {
+                    if (p->IsCaptured() == 0) {
                         delete p;
                         SetCharacterHandle(&mUnk_1bc8[i].mUnk_00, 0);
                     }
@@ -4136,7 +4136,7 @@ int func_020490f4(MapSnatch *a) {
     s32 r = 0;
     Pokemon *p = a->vfunc_10()->mFirst;
     while (p != 0) {
-        if (p->func_0200234c() != 0) {
+        if (p->IsCaptured() != 0) {
             u32 f = p->mCharacterFlags;
             if ((f & 0x10) == 0 && (f & 4) == 0) {
                 if (a->vfunc_81(p) != 0) {

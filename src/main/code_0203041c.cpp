@@ -259,7 +259,7 @@ void Pokemon::UpdateActionEffectState(Vec3 *velocity) {
     mUnk_680 = 300;
     int effectId = GetIdleActionValue();
     SetVec(&direction, 0, 0, 0);
-    Vec3 *effectPosition = vfunc_4();
+    Vec3 *effectPosition = GetShapePosition();
     position.x = effectPosition->x;
     position.y = effectPosition->y;
     position.z = effectPosition->z;

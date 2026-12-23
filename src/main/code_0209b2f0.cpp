@@ -1009,7 +1009,7 @@ s32 ScriptThread::ScriptCloseMessage(s32 step) {
     if (window != NULL) {
         if (step == 0) {
             window->mWindowFlags |= MESSAGE_WINDOW_CLOSE;
-            func_020026c0(gCharacterMgr, 0);
+            SetAllCharacterGreenOutlines(gCharacterMgr, 0);
             return 1;
         }
         mMessageWindow = 0;
@@ -1017,7 +1017,7 @@ s32 ScriptThread::ScriptCloseMessage(s32 step) {
     }
     if (step == 0) {
         CloseMessageWindow(6);
-        func_020026c0(gCharacterMgr, 0);
+        SetAllCharacterGreenOutlines(gCharacterMgr, 0);
         return 1;
     }
     if (IsMessageWindowClosed(6) != 0) {
@@ -1062,7 +1062,7 @@ s32 ScriptThread::ScriptCloseOwnMessage(s32 step) {
     if (step == 0) {
         mMessageWindow->mWindowFlags |= MESSAGE_WINDOW_CLOSE;
         mMessageWindow = 0;
-        func_020026c0(gCharacterMgr, 0);
+        SetAllCharacterGreenOutlines(gCharacterMgr, 0);
         return 1;
     }
     return 3;
@@ -3237,7 +3237,7 @@ s32 ScriptThread::ScriptProcessTargetCharacter(s32) {
             mStack[++mStackTop] = 0;
             break;
         case 19:
-            mStack[++mStackTop] = func_02003e48(character);
+            mStack[++mStackTop] = IsCharacterShownOnMap(character);
             break;
         case 20:
             if (mStack[mStackTop--] != 0) {

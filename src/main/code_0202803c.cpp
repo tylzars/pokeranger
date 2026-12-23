@@ -351,7 +351,7 @@ void AdvanceCaptureCountNumber(CaptureNumberMgr *mgr, CaptureNumber *number) {
     s32 remaining;
     s32 timer;
     Pokemon *owner = number->mOwner;
-    if (owner->mCaptureCount == 0 || owner->func_0200234c() != 0) {
+    if (owner->mCaptureCount == 0 || owner->IsCaptured() != 0) {
         ResetCaptureNumber(mgr, number);
         return;
     }
@@ -474,7 +474,7 @@ void AdvanceCaptureNumberColor(CaptureNumberMgr *mgr, CaptureNumber *number) {
     u32 flashTimer;
     if ((number->mFlags & CAPTURE_NUMBER_MARKED) != 0) {
         if (gModeMgr->vfunc_24(0)) {
-            if (number->mOwner && number->mOwner->func_02002340() == 11) {
+            if (number->mOwner && number->mOwner->GetLineType() == 11) {
                 color = 0x3ff;
             } else {
                 color = 0x3e0;

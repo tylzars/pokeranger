@@ -365,7 +365,7 @@ Pokemon::Pokemon(Unk02040018S *spawn, Map *map)
             }
         }
     }
-    self->func_02002474(&position);
+    self->SetPosition(&position);
     SetBillboardPosition(&(Billboard &) *self, &position);
     self->mSpawnHeading = spawn->mUnk_18;
     self->mHomePosition.x = position.x;
@@ -409,12 +409,12 @@ Pokemon::Pokemon(Unk02040018S *spawn, Map *map)
             self->mTargetMask = 0;
             break;
     }
-    self->mUnk_404 = 4;
-    self->mUnk_3d0 = self->GetWalkSpeed();
-    self->mUnk_3d4 = 0x7fffffff;
-    self->mUnk_3d8 = 204;
+    self->mFacingMode = 4;
+    self->mCharacterSpeed = self->GetWalkSpeed();
+    self->mVelocityMax = 0x7fffffff;
+    self->mVelocityMin = 204;
     self->mTurnPerFrame = 0x860;
-    self->func_02002494(spawn->mUnk_18);
+    self->SetHeading(spawn->mUnk_18);
     SetCharacterObjDesc(self, 0);
     SetTouchListed(&(TPTarget &) *self, 1);
     self->mTouchPriority = 4;
@@ -454,9 +454,9 @@ Pokemon::Pokemon(Unk02040018S *spawn, Map *map)
     SetVec(&zero, 0, 0, 0);
     {
         Vec3 *cleared = CopyVec(&self->mHitVelocity, &zero);
-        self->mFollowPoint = self->mUnk_370 = self->mUnk_6a4 = *cleared;
+        self->mFollowPoint = self->mCollisionPush = self->mUnk_6a4 = *cleared;
     }
-    if (self->func_020024ec() != 255) {
+    if (self->GetMemberIndex() != 255) {
         self->mUnk_4b0 = spawn->mUnk_28;
     }
     switch (self->GetCharacterId()) {
@@ -606,7 +606,7 @@ void DrawPokemon(Pokemon *pokemon) {
         DrawPokemonTrailImage(pokemon, pokemon->mAfterimageSpacing << 2, 2);
     }
     full = (Unk0202cbecA) 31;
-    color = pokemon->mUnk_40e;
+    color = pokemon->mVertexColor;
     StartDivide(full * (color & full), full);
     green = 31;
     green *= (color & 0x3e0) >> 5;
@@ -619,8 +619,8 @@ void DrawPokemon(Pokemon *pokemon) {
     SetBillboardColor((u8 *) pokemon + 8, (u16) ((scaledBlue << 10) | (scaledRed | (scaledGreen << 5))));
     pokemon->mPaletteBlend.mWhiteWeights = pokemon->mUnk_40c;
     pokemon->mDrawFlags |= 0x100;
-    u8 t = pokemon->mUnk_412;
-    pokemon->mPaletteBlend.mTintColor = pokemon->mUnk_410;
+    u8 t = pokemon->mTintAlpha;
+    pokemon->mPaletteBlend.mTintColor = pokemon->mTintColor;
     pokemon->mPaletteBlend.mTintWeight = t;
     pokemon->mDrawFlags |= 0x100;
     if (pokemon->mToonShaded != 0) {

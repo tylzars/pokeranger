@@ -345,7 +345,7 @@ BOOL UpdateTrialConditions(Trial *trial) {
                                    .mRecord->mSpeciesNo;
                 character = (Pokemon *) *trial->mMap->func_v10();
                 for (; character != NULL; character = character->mNext) {
-                    if (character->mKind != 3 && otherSpecies == character->func_020022cc()) {
+                    if (character->mKind != 3 && otherSpecies == character->GetNoInKind()) {
                         met = (character->mCharacterFlags & 0x10) == 0 && character->mCaptureStarted != 0 ? 1 : 0;
                         if ((negated ^ met) != 0) {
                             newlyMet = TRUE;
@@ -417,7 +417,7 @@ BOOL UpdateTrialConditions(Trial *trial) {
                 character = (Pokemon *) *trial->mMap->func_v10();
                 for (; character != NULL; character = character->mNext) {
                     if (character->mKind != 3 && (character->mCharacterFlags & 0x10) != 0 &&
-                        species == character->func_020022cc()) {
+                        species == character->GetNoInKind()) {
                         activeCount++;
                     }
                 }

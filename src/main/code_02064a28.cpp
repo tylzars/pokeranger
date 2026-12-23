@@ -23,16 +23,16 @@ void RefreshCollisionShape(CollCommon *object) {
     if ((object->mFlags & COLLISION_FLAG_REFRESHED) != 0) {
         return;
     }
-    vector = object->vfunc_4();
+    vector = object->GetShapePosition();
     object->mShape.mPos.x = vector->x;
     object->mShape.mPos.y = vector->y;
     object->mShape.mPos.z = vector->z;
-    vector = object->vfunc_5();
+    vector = object->GetShapeVelocity();
     object->mShape.mVelocity.x = vector->x;
     object->mShape.mVelocity.y = vector->y;
     object->mShape.mVelocity.z = vector->z;
     changed = FALSE;
-    value = object->vfunc_6();
+    value = object->GetShapeExtent();
     if (value != object->mShape.mExtent) {
         object->mShape.mExtent = value;
         changed = TRUE;
@@ -128,7 +128,7 @@ s32 PushOutOfCharacters(CollCommon *object, Vec3 *newPosition, Vec3 *pushedPosit
         if ((owner->mCharacterFlags & 0xe000) != 0) {
             continue;
         }
-        if (owner->func_02002408() != 0) {
+        if (owner->HasEnteredState115() != 0) {
             continue;
         }
         if (other->mKindBits != 2) {
@@ -138,7 +138,7 @@ s32 PushOutOfCharacters(CollCommon *object, Vec3 *newPosition, Vec3 *pushedPosit
             if ((owner->mCharacterFlags & 0x80000) == 0) {
                 continue;
             }
-            if (owner->mUnk_474 == 0 && owner->mUnk_468 == 0) {
+            if (owner->mScriptThread == 0 && owner->mScriptControl == 0) {
                 continue;
             }
         }
