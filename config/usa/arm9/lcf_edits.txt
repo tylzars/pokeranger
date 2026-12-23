@@ -1212,7 +1212,7 @@ alias func_020024cc _ZN9Character12EndStateHoldEPS_ 0
 alias func_020024d0 _ZN9Character20TryStartPlayerLaunchEPS_ 0
 alias func_020024d4 _ZN9Character25StopAndEnterFallHideStateEv 0
 alias func_020024d8 _ZN9Character17StartLaunchTowardEP4Vec3 0
-alias func_020024dc _ZN9Character13func_020024dcEv 0
+alias func_020024dc _ZN9Character15ReturnOneUnusedEv 0
 alias func_020024e0 _ZN9Character12NopCharacterEi 0
 alias func_020024e4 _ZN9Character20StartCaptureReactionEv 0
 alias func_020024e8 _ZN9Character19StopCaptureReactionEi 0

@@ -1,8 +1,8 @@
 #include "code_020c713c.h"
 #include "code_020c6950.h"
 #include "code_020c7350.h"
+#include "interrupt_control_4.h"
 
-extern char data_027c0000[];
 extern char SDK_SYS_STACKSIZE[];
 extern char SDK_IRQ_STACKSIZE[];
 
@@ -18,11 +18,11 @@ void *GetInitArenaHi(s32 arenaId) {
         case 3:
             return (void *) 0x2000000;
         case 4: {
-            u32 stackTop = (u32) data_027c0000 + 0x3f80 - (u32) SDK_IRQ_STACKSIZE;
+            u32 stackTop = (u32) DTCM_STACKS_END - (u32) SDK_IRQ_STACKSIZE;
             s32 stackSize = (s32) SDK_SYS_STACKSIZE;
 
             if (stackSize == 0) {
-                u32 address = (u32) data_027c0000;
+                u32 address = (u32) &OSi_IrqThreadQueue;
 
                 if (address < 0x027c0060) {
                     address = 0x027c0060;
@@ -30,7 +30,7 @@ void *GetInitArenaHi(s32 arenaId) {
                 return (void *) address;
             }
             if (stackSize < 0) {
-                return (void *) ((u32) data_027c0000 - stackSize);
+                return (void *) ((u32) &OSi_IrqThreadQueue - stackSize);
             }
             return (void *) (stackTop - stackSize);
         }

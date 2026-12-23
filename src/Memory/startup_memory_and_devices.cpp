@@ -141,7 +141,7 @@ void ClearVideoMemory() {
 HSN::Initialize::Initialize(InitializeParams *params) {
     gArenaHeaps = mArenaHeaps;
     SetExceptionHandlerPointer(&mExceptionHandler);
-    data_020f186c = &mUnk_20;
+    gUnusedVBlankWord = &mUnusedVBlankWord;
     InitCardBackup(&mCardBackup);
     InitDevices();
     if (params->mGxDmaNo != -1) {
@@ -155,7 +155,7 @@ HSN::Initialize::Initialize(InitializeParams *params) {
 void HSN::Initialize::InitDevices() {
     InitHardware();
     ClearVideoMemory();
-    InitVBlankIntr(&mUnk_20);
+    InitVBlankIntr(&mUnusedVBlankWord);
     InstallExceptionHandler(&mExceptionHandler);
     u32 lockId = OS_GetLockID();
     mLockId = lockId;

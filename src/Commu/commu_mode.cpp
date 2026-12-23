@@ -1649,7 +1649,7 @@ void ShowObjAt(Obj *obj, s8 number, s32 x, s32 y) {
 }
 
 void ModeCommuVBlank() {
-    ((u32 *) data_027c0000 + 0xc00)[0x3fe] |= 1;
+    IRQ_CHECK_FLAGS |= 1;
 }
 
 // Loads the wireless overlay and sets up video memory, both screens and sounds for the link screen.

@@ -209,7 +209,7 @@ _ZN9Character12EndStateHoldEPS_ kind:function(thumb,size=0x4) addr:0x020024cc we
 _ZN9Character20TryStartPlayerLaunchEPS_ kind:function(thumb,size=0x4) addr:0x020024d0 weak
 _ZN9Character25StopAndEnterFallHideStateEv kind:function(thumb,size=0x4) addr:0x020024d4 weak
 _ZN9Character17StartLaunchTowardEP4Vec3 kind:function(thumb,size=0x4) addr:0x020024d8 weak
-_ZN9Character13func_020024dcEv kind:function(thumb,size=0x4) addr:0x020024dc weak
+_ZN9Character15ReturnOneUnusedEv kind:function(thumb,size=0x4) addr:0x020024dc weak
 _ZN9Character12NopCharacterEi kind:function(thumb,size=0x2) addr:0x020024e0 weak
 _ZN9Character20StartCaptureReactionEv kind:function(thumb,size=0x2) addr:0x020024e4 weak
 _ZN9Character19StopCaptureReactionEi kind:function(thumb,size=0x2) addr:0x020024e8 weak
@@ -8617,7 +8617,7 @@ saveFileMgr$6183 kind:bss addr:0x020f1790 local
 gMainLoop kind:bss addr:0x020f1860
 gHeapMgr kind:bss addr:0x020f1864
 gInitialize kind:bss addr:0x020f1868
-data_020f186c kind:bss addr:0x020f186c
+gUnusedVBlankWord kind:bss addr:0x020f186c
 gArenaHeaps kind:bss addr:0x020f1870
 gController kind:bss addr:0x020f1874
 gInputMgr kind:bss addr:0x020f1878

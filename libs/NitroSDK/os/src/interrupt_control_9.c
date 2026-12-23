@@ -13,7 +13,7 @@ void OS_SetIrqFunction(u32 intrBit, void (*function)(u32)) {
             } else if (i >= 3 && i <= 6) {
                 info = &OSi_IrqCallbackInfo[i + 1];
             } else {
-                ((void (**)(u32)) data_027c0004)[i] = function;
+                ((void (**)(u32)) OS_IRQTable)[i] = function;
             }
             if (info != 0) {
                 info->mFunc = function;

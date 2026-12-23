@@ -7,8 +7,6 @@ struct CallQueue;
 
 extern CallQueue *gCallQueue;
 
-extern void (*data_027c0000[22])(void);
-
 OSIrqMask EnableIntrWithVBlank(OSIrqMask mask);
 void SetIntrHandler(u32 mask, void (*handler)());
 void InitVBlankIntr(s32 *unused);

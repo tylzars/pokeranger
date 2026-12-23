@@ -32,7 +32,7 @@ extern "C" void ApplySplitLineScroll(s32 line, s32 layer) {
 extern "C" void ApplyLineScrollsAtHBlank(u32 unused) {
     u32 i;
     s32 line;
-    ((u32 *) data_027c0000 + 0xc00)[0x3fe] |= 2;
+    IRQ_CHECK_FLAGS |= 2;
     line = reg_GX_VCOUNT;
     if (line < 192) {
         for (i = 0; i < LINE_SCROLL_LAYER_COUNT; i++) {

@@ -321,5 +321,5 @@ void ModeLetter::DrawMode() {
 void ModeLetterVBlank() {
     reg_G2_BG1OFS = (gLetterScrollY << 16) & 0x1ff0000;
     reg_G2S_DB_BG0OFS = ((gLetterScrollY - 0xc0) << 16) & 0x1ff0000;
-    ((u32 *) data_027c0000 + 0xc00)[0x3fe] |= 1;
+    IRQ_CHECK_FLAGS |= 1;
 }

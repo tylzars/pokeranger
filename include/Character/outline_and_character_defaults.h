@@ -358,7 +358,7 @@ public:
     virtual s32 StartLaunchToward(Vec3 *goal) {
         return 0;
     }
-    virtual s32 func_020024dc() {
+    virtual s32 ReturnOneUnused() {
         return 1;
     }
     virtual void NopCharacter(s32 a) {}

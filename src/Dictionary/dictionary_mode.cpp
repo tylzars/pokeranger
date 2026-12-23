@@ -84,7 +84,7 @@ static inline FontHolder *LoadDictionaryFont() {
 }
 
 void ModeDictionaryVBlank() {
-    ((u32 *) data_027c0000 + 0xc00)[0x3fe] |= 1;
+    IRQ_CHECK_FLAGS |= 1;
 }
 
 // Sets up video memory, both screens, sounds and music for the dictionary.

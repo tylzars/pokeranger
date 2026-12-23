@@ -532,7 +532,7 @@ void ModeFieldVBlank() {
     if (gBgAffineMgr != NULL) {
         gBgAffineMgr->CopyNextToCurrent();
     }
-    *(u32 *) ((u8 *) &data_027c0000 + 0x3ff8) |= 1;
+    IRQ_CHECK_FLAGS |= 1;
 }
 
 // Sets up video memory, both screens and the frame interrupt for the field.

@@ -48,9 +48,9 @@ void InitThread(void) {
     if (stackSize <= 0) {
         stackBottom = (u8 *) (0x027c0060 - stackSize);
     } else {
-        stackBottom = (u8 *) ((u32) data_027c0000 + 0x3f80 - (u32) SDK_IRQ_STACKSIZE - stackSize);
+        stackBottom = DTCM_STACKS_END - (u32) SDK_IRQ_STACKSIZE - stackSize;
     }
-    stackTop = (u8 *) ((u32) data_027c0000 + 0x3f80 - (u32) SDK_IRQ_STACKSIZE);
+    stackTop = DTCM_STACKS_END - (u32) SDK_IRQ_STACKSIZE;
     gMainThread.mStackTop = stackTop;
     gMainThread.mStackBottom = stackBottom;
     gMainThread.mStackWarningOffset = 0;

@@ -3,7 +3,7 @@
     .extern OS_IrqHandler
     .extern _Z14NopGameStartupv
     .extern _Z26__call_static_initializersv
-    .extern data_027c0000
+    .extern OSi_IrqThreadQueue
     .extern do_autoload
     .extern NopStartup
     .extern init_cp15
@@ -100,7 +100,7 @@ Entry_flush_line:
     ldr lr, Entry_return_address
     bx r1
 Entry_dtcm_base:
-    .word data_027c0000
+    .word OSi_IrqThreadQueue
 Entry_irq_stack_size:
     .word 0x00000400
 Entry_palette:

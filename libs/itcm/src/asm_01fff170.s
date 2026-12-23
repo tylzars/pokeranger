@@ -2,8 +2,8 @@
     .extern CP_SaveContext
     .extern CPi_RestoreContext
     .extern gThreadSystem
-    .extern data_027c0000
-    .extern data_027c0004
+    .extern OSi_IrqThreadQueue
+    .extern OS_IRQTable
     .arm
 
 // Interrupt handler: acknowledges the lowest-numbered enabled pending interrupt and jumps to its table entry, which
@@ -39,7 +39,7 @@ OS_IrqHandler_next_bit:
     ldr lr, OS_IrqHandler_return_to
     bx r0
 OS_IrqHandler_handler_table:
-    .word data_027c0004
+    .word OS_IRQTable
 OS_IrqHandler_return_to:
     .word WakeAndSwitchThreads
     .size OS_IrqHandler, . - OS_IrqHandler
@@ -49,7 +49,7 @@ OS_IrqHandler_return_to:
     .global WakeAndSwitchThreads
     .type WakeAndSwitchThreads, @function
 WakeAndSwitchThreads:
-    // r3 = the flag halfword at data_027c0000; none set: go to the reschedule test
+    // r3 = the flag halfword at OSi_IrqThreadQueue; none set: go to the reschedule test
     ldr ip, WakeAndSwitchThreads_flags
     ldrh r3, [ip]
     mov r0, #0
@@ -159,7 +159,7 @@ WakeAndSwitchThreads_save_context:
     stmda sp!, {r0, r1, r2, r3, ip, lr}
     ldmfd sp!, {pc}
 WakeAndSwitchThreads_flags:
-    .word data_027c0000
+    .word OSi_IrqThreadQueue
 WakeAndSwitchThreads_list:
     .word gThreadSystem
 WakeAndSwitchThreads_save_coprocessor:

@@ -492,7 +492,7 @@ void NameselectSetString::NameselectCursor::Place(s8 animId, s32 x, s32 y, s32 z
 }
 
 void ModeNameselectVBlank() {
-    ((u32 *) data_027c0000 + 0xc00)[0x3fe] |= 1;
+    IRQ_CHECK_FLAGS |= 1;
 }
 
 // Sets up video memory, the background layers and the VBlank handler for name selection.

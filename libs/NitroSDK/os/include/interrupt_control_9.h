@@ -3,7 +3,7 @@
 #include "types.h"
 #include "interrupt_control_4.h"
 
-extern void (*data_027c0004[22])(void);
+extern void (*OS_IRQTable[22])(void);
 
 #ifdef __cplusplus
 extern "C" {

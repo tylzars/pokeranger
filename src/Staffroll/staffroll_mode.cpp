@@ -1166,7 +1166,7 @@ void ModeStaffrollVBlank() {
     } else {
         GXS_LoadOAM(gModeStaffroll->mTopOam, 0, 0x400);
     }
-    ((u32 *) data_027c0000 + 0xc00)[0x3fe] |= 1;
+    IRQ_CHECK_FLAGS |= 1;
     UploadStaffrollEndPalette(gModeStaffroll->mStaffrollEnd.mStaffrollEnd, frames - STAFFROLL_END_FRAME);
 }
 

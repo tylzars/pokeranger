@@ -22,8 +22,8 @@ namespace HSN {
 class Initialize;
 }
 extern HSN::Initialize *gInitialize;
-// points at Initialize.mUnk_20 while the Initialize object lives; nothing reads it
-extern s32 *data_020f186c;
+// Points at the Initialize object's mUnusedVBlankWord while that object lives; nothing reads it.
+extern s32 *gUnusedVBlankWord;
 extern ArenaHeap *gArenaHeaps;
 
 namespace HSN {
@@ -46,7 +46,7 @@ public:
         ::operator delete(block);
     }
     virtual ~Initialize() {
-        data_020f186c = NULL;
+        gUnusedVBlankWord = NULL;
         ClearExceptionHandlerPointer(&mExceptionHandler);
         gArenaHeaps = NULL;
     }
@@ -55,7 +55,7 @@ public:
 
     /* 04 */ ArenaHeap mArenaHeaps[2];
     /* 1c */ s32 mExceptionHandler;
-    /* 20 */ s32 mUnk_20;
+    /* 20 */ s32 mUnusedVBlankWord;
     /* 24 */ CardBackup mCardBackup;
     /* 34 */ s32 mLockId;
 };

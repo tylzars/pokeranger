@@ -1,5 +1,5 @@
     .text
-    .extern data_027c0000
+    .extern OSi_IrqThreadQueue
     .arm
 
 // CP15 setup at start: turns the protection unit, caches and TCMs off, invalidates both caches, sets the 8 protection
@@ -92,7 +92,7 @@ init_cp15_region3:
     .word 0x08000035
 init_cp15_dtcm:
     // data TCM base
-    .word data_027c0000
+    .word OSi_IrqThreadQueue
 init_cp15_region5:
     // size field 0x17 (16 MB), enabled
     .word 0x0100002f

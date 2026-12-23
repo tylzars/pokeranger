@@ -37,7 +37,7 @@ Game::Game() : mController(), mInputMgr(), mModeMgr() {
 }
 
 ArenaHeap *gArenaHeaps;
-s32 *data_020f186c;
+s32 *gUnusedVBlankWord;
 HSN::Initialize *gInitialize;
 HeapMgr *gHeapMgr;
 HSN::MainLoop<Game> *gMainLoop;
