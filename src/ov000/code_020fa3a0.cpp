@@ -263,10 +263,10 @@ void ModeTitle::SetMenu(s32 menu, BOOL isFirstMenu) {
     {
         HeapSwap heapScope(&mHeap);
         switch (menu) {
-            case 21:
+            case MENU_ID_SET_UP:
                 mMenu = new MenuSetUpSub(carried);
                 break;
-            case 30:
+            case MENU_ID_FILE_SELECT:
                 mMenu = (MenuBase *) new MenuFileSelect(carried, isFirstMenu);
                 break;
         }

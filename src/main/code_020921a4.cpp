@@ -314,7 +314,7 @@ void Yakumono::Draw() {
     }
     outlineExtras = FALSE;
     if (mListEntry != NULL) {
-        if (mListEntry->mExtraKind == 1) {
+        if (mListEntry->mExtraKind == YAKUMONO_EXTRA_KIND_SCATTER) {
             outlineExtras = TRUE;
         }
     }

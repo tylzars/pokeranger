@@ -82,6 +82,9 @@ struct YakumonoReaction {
     /* 24 */ s32 mSpecies;
 };
 
+// YakumonoListEntry::mExtraKind values
+#define YAKUMONO_EXTRA_KIND_SCATTER 1
+#define YAKUMONO_EXTRA_KIND_SEGMENT_CHAIN 5
 struct YakumonoListEntry {
     /* 00 */ s32 mYakumonoIndex;
     /* 04 */ s32 mSpecies;

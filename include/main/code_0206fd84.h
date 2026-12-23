@@ -443,6 +443,21 @@ void LoadDictionaryData(MenuDictionary *menu);
 void StartClearCheckerScroll(MenuClearChecker *menu, int scrollState);
 void UpdateClearCheckerScroll(MenuClearChecker *menu);
 
+// Inputs of a scroll bar: what GetInput returns
+#define SCROLL_BAR_INPUT_KNOB 0
+#define SCROLL_BAR_INPUT_ROW_UP 1
+#define SCROLL_BAR_INPUT_ROW_DOWN 2
+#define SCROLL_BAR_INPUT_PAGE_UP 3
+#define SCROLL_BAR_INPUT_PAGE_DOWN 4
+// What the file list input asks for
+#define MENU_FILE_ACTION_UP_ARROW 0
+#define MENU_FILE_ACTION_DOWN_ARROW 1
+#define MENU_FILE_ACTION_TOUCH_ROW 2
+#define MENU_FILE_ACTION_SCROLL_UP 3
+#define MENU_FILE_ACTION_SCROLL_DOWN 4
+#define MENU_FILE_ACTION_KEY_ROW 5
+#define MENU_FILE_ACTION_PAGE_DOWN 6
+#define MENU_FILE_ACTION_PAGE_UP 7
 class ScrollBarBase {
 public:
     class ArrowObj : public TouchObj {

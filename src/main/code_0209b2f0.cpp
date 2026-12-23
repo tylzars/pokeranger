@@ -435,13 +435,13 @@ s32 GetListYakumonoIndex(s32 listIndex) {
 void StartPartyMapColorFade(s32 party, s32 color, s32 frames) {
     Character *leader = GetMemberCharacter(&gGameData->mParties[party], 0);
     switch (color) {
-        case 0:
+        case MAP_COLOR_FADE_BLACK:
             SetMapGrayTint(leader->mAccessMap, FALSE, frames, 0);
             break;
-        case 1:
+        case MAP_COLOR_FADE_WHITE:
             SetMapGrayTint(leader->mAccessMap, FALSE, frames, 0xffff);
             break;
-        case 2:
+        case MAP_COLOR_FADE_GRAY:
             SetMapGrayTint(leader->mAccessMap, TRUE, frames, 0xffff);
             break;
     }
@@ -449,19 +449,19 @@ void StartPartyMapColorFade(s32 party, s32 color, s32 frames) {
 
 void RequestScriptMode(s32 request, s32 party) {
     switch (request) {
-        case 0:
+        case SCRIPT_MODE_CHECK_SYSTEM:
             RequestNextFactory(gModeMgr, gFactoryModeCheckSystem);
             break;
-        case 1:
+        case SCRIPT_MODE_NAMESELECT:
             RequestNextFactory(gModeMgr, gFactoryModeNameselect);
             break;
-        case 2:
+        case SCRIPT_MODE_LETTER:
             RequestNextFactory(gModeMgr, gFactoryModeLetter);
             break;
-        case 3:
+        case SCRIPT_MODE_TRAVEL:
             RequestNextFactory(gModeMgr, gFactoryModeTravel);
             break;
-        case 4:
+        case SCRIPT_MODE_STAFFROLL:
             gModeMgr->RequestStaffroll(party);
             break;
     }
@@ -3097,43 +3097,43 @@ s32 ScriptThread::ScriptProcessTargetCharacter(s32) {
         case 2:
             mStack[++mStackTop] = (character->mCharacterFlags & 0x00080000) == 0 ? 1 : 0;
             break;
-        case 3:
+        case SCRIPT_TARGET_EXISTS:
             if (character != NULL) {
                 mStack[++mStackTop] = 1;
                 break;
             }
             mStack[++mStackTop] = 0;
             break;
-        case 4:
+        case SCRIPT_TARGET_ENABLE_LEADER_ANIM:
             GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->SetAnimUpdatesEnabled(TRUE);
             mStack[++mStackTop] = 0;
             break;
-        case 5:
+        case SCRIPT_TARGET_DISABLE_LEADER_ANIM:
             GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->SetAnimUpdatesEnabled(FALSE);
             mStack[++mStackTop] = 0;
             break;
-        case 6:
+        case SCRIPT_TARGET_ENABLE_ANIM:
             character->SetAnimUpdatesEnabled(TRUE);
             mStack[++mStackTop] = 0;
             break;
-        case 7:
+        case SCRIPT_TARGET_DISABLE_ANIM:
             character->SetAnimUpdatesEnabled(FALSE);
             mStack[++mStackTop] = 0;
             break;
-        case 8:
+        case SCRIPT_TARGET_RESUME_ANIM:
             SetCharacterAnimPaused(character, FALSE);
             mStack[++mStackTop] = 0;
             break;
-        case 9:
+        case SCRIPT_TARGET_PAUSE_ANIM:
             SetCharacterAnimPaused(character, TRUE);
             mStack[++mStackTop] = 0;
             break;
-        case 10:
+        case SCRIPT_TARGET_SET_ALWAYS_ON_SCREEN:
             character->mCharacterFlags |= CHARACTER_FLAG_ALWAYS_ON_SCREEN;
             mStack[++mStackTop] = 0;
             break;
         // Join the party; a character of one kind is rebuilt as a party member first.
-        case 11:
+        case SCRIPT_TARGET_JOIN_PARTY:
             if (character->GetCharacterKind() == 3) {
                 Player *leader = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
                 spawnData.mSpecies = character->GetCharacterId();
@@ -3158,26 +3158,26 @@ s32 ScriptThread::ScriptProcessTargetCharacter(s32) {
             AddPlayerCharacter(&gGameData->mParties[mPartyIndex], character, -1);
             mStack[++mStackTop] = FindOrAddCharacterHandle(gCharacterMgr, character);
             break;
-        case 12:
+        case SCRIPT_TARGET_GET_PLAYER_KIND:
             mStack[++mStackTop] = character->GetPlayerKind();
             break;
-        case 13:
+        case SCRIPT_TARGET_DISABLE_MAP_TINT:
             character->mCharacterFlags |= CHARACTER_FLAG_MAP_TINT0_DISABLED;
             mStack[++mStackTop] = 0;
             break;
-        case 14:
+        case SCRIPT_TARGET_ENABLE_MAP_TINT:
             character->mCharacterFlags &= ~CHARACTER_FLAG_MAP_TINT0_DISABLED;
             mStack[++mStackTop] = 0;
             break;
-        case 15:
+        case SCRIPT_TARGET_SET_REMOVABLE:
             SetCharacterRemovable(&gGameData->mParties[mPartyIndex], character, TRUE);
             mStack[++mStackTop] = 0;
             break;
-        case 16:
+        case SCRIPT_TARGET_CLEAR_REMOVABLE:
             SetCharacterRemovable(&gGameData->mParties[mPartyIndex], character, FALSE);
             mStack[++mStackTop] = 0;
             break;
-        case 17: {
+        case SCRIPT_TARGET_GET_DISTANCE: {
             Character *other = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
             if (character != NULL && other != NULL) {
                 fromPosition = *character->GetPosition();
@@ -3190,7 +3190,7 @@ s32 ScriptThread::ScriptProcessTargetCharacter(s32) {
             mStack[++mStackTop] = 0;
             break;
         }
-        case 18:
+        case SCRIPT_TARGET_SET_SHOWN_ON_MAP:
             if (mStack[mStackTop--] != 0) {
                 character->mCharacterFlags &= ~CHARACTER_FLAG_NOT_SHOWN_ON_MAP;
             } else {
@@ -3198,10 +3198,10 @@ s32 ScriptThread::ScriptProcessTargetCharacter(s32) {
             }
             mStack[++mStackTop] = 0;
             break;
-        case 19:
+        case SCRIPT_TARGET_IS_SHOWN_ON_MAP:
             mStack[++mStackTop] = IsCharacterShownOnMap(character);
             break;
-        case 20:
+        case SCRIPT_TARGET_SET_MAP_ICON7:
             if (mStack[mStackTop--] != 0) {
                 character->mCharacterFlags |= 0x00400000;
             } else {
@@ -3209,26 +3209,26 @@ s32 ScriptThread::ScriptProcessTargetCharacter(s32) {
             }
             mStack[++mStackTop] = 0;
             break;
-        case 21:
+        case SCRIPT_TARGET_HAS_MAP_ICON7:
             mStack[++mStackTop] = (character->mCharacterFlags & 0x00400000) != 0 ? 1 : 0;
             break;
-        case 22:
+        case SCRIPT_TARGET_START_FIRST_REACTION:
             StartYakumonoReactionByIndex(yakumono, 0, -1);
             RemoveActionControl(gCharacterMgr, character);
             mStack[++mStackTop] = 0;
             break;
-        case 28:
+        case SCRIPT_TARGET_START_REACTION:
             StartYakumonoReactionByIndex(yakumono, mStack[mStackTop--], -1);
             RemoveActionControl(gCharacterMgr, character);
             mStack[++mStackTop] = 0;
             break;
-        case 23:
+        case SCRIPT_TARGET_SET_HEIGHT:
             position = *character->GetPosition();
             position.y = mStack[mStackTop--] << 9;
             character->SetPosition(&position);
             mStack[++mStackTop] = 0;
             break;
-        case 24:
+        case SCRIPT_TARGET_FORCE_LEAVE:
             RemoveActionControl(gCharacterMgr, character);
             if (character->IsHiddenOutOfPlay() != FALSE) {
                 character->LeaveOutOfPlayState();
@@ -3236,7 +3236,7 @@ s32 ScriptThread::ScriptProcessTargetCharacter(s32) {
             character->StartForcedLeave();
             mStack[++mStackTop] = 0;
             break;
-        case 25:
+        case SCRIPT_TARGET_FORCE_LEAVE_EFFECT:
             RemoveActionControl(gCharacterMgr, character);
             if (character->IsHiddenOutOfPlay() != FALSE) {
                 character->LeaveOutOfPlayState();
@@ -3244,14 +3244,14 @@ s32 ScriptThread::ScriptProcessTargetCharacter(s32) {
             character->StartForcedLeaveWithEffect();
             mStack[++mStackTop] = 0;
             break;
-        case 26:
+        case SCRIPT_TARGET_WAIT_FORCE_LEAVE:
             if (character->HasFinishedForcedLeave() == FALSE) {
                 return 1;
             }
             mStack[++mStackTop] = 1;
             break;
         // Drop every follower of this species except the leader; two species are never dropped.
-        case 27: {
+        case SCRIPT_TARGET_REMOVE_FOLLOWERS: {
             s32 removedCount = 0;
             s32 i = gGameData->mParties[mPartyIndex].mMemberCount - 1;
             for (; i > 0; i--) {
@@ -3268,24 +3268,24 @@ s32 ScriptThread::ScriptProcessTargetCharacter(s32) {
             mStack[++mStackTop] = removedCount;
             break;
         }
-        case 29:
+        case SCRIPT_TARGET_WAIT_MOVE_TO_POINT:
             if (character->IsMovingToPoint() == TRUE) {
                 return 1;
             }
             mStack[++mStackTop] = 0;
             break;
-        case 30:
+        case SCRIPT_TARGET_START_YAKUMONO_ANIM:
             StartYakumonoAnim(yakumono, mStack[mStackTop--]);
             mStack[++mStackTop] = 0;
             break;
-        case 31:
+        case SCRIPT_TARGET_WAIT_ANIM_UNFINISHED:
             if (IsYakumonoAnimFinished(yakumono) == TRUE) {
                 return 1;
             }
             mStack[++mStackTop] = 0;
             break;
         // Send the character toward a map point at the given speed.
-        case 32:
+        case SCRIPT_TARGET_RUN_TO_MAP_POINT:
             pointPosition = GetMapPointPosition(gScriptMgr, mStack[mStackTop--]);
             pointCopy = pointPosition;
             CopyVec(&position, &pointCopy);
@@ -3293,11 +3293,11 @@ s32 ScriptThread::ScriptProcessTargetCharacter(s32) {
             character->mCharacterFlags |= CHARACTER_FLAG_ALWAYS_UPDATE;
             mStack[++mStackTop] = 0;
             break;
-        case 33:
+        case SCRIPT_TARGET_SET_MESSAGES_DISABLED:
             gModeMgr->SetMessagesDisabled(mStack[mStackTop--] != 0);
             mStack[++mStackTop] = 0;
             break;
-        case 34:
+        case SCRIPT_TARGET_SET_AUTO_REACT_OFF:
             yakumono->mAutoReactTimerDisabled = mStack[mStackTop--] != 0 ? TRUE : FALSE;
             mStack[++mStackTop] = 0;
             break;
@@ -4110,15 +4110,15 @@ s32 ScriptThread::ScriptExecMap(s32) {
     s32 command = mStack[mStackTop--];
     Map *map = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mAccessMap;
     switch (command) {
-        case 0:
+        case SCRIPT_MAP_START_ANIM:
             StartMapAnimByIndex(map, mStack[mStackTop--]);
             mStack[++mStackTop] = 0;
             break;
-        case 1:
+        case SCRIPT_MAP_STOP_ANIM:
             StopMapAnimByIndex(map, mStack[mStackTop--]);
             mStack[++mStackTop] = 0;
             break;
-        case 2: {
+        case SCRIPT_MAP_RESET_FLOW_SPEED: {
             s32 flowKind = mStack[mStackTop--];
             if (map->mSpecial != NULL) {
                 map->mSpecial->ResetFlowKindSpeed(flowKind);
@@ -4126,7 +4126,7 @@ s32 ScriptThread::ScriptExecMap(s32) {
             mStack[++mStackTop] = 0;
             break;
         }
-        case 3: {
+        case SCRIPT_MAP_RESET_FLOW_BY_SPEED: {
             // The reset is handed the flow's present speed, without its sign, as the flow number.
             s32 flowKind = mStack[mStackTop--];
             s32 speed = map->mSpecial != NULL ? map->mSpecial->GetFlowKindSpeed(flowKind) : 0;
@@ -4139,7 +4139,7 @@ s32 ScriptThread::ScriptExecMap(s32) {
             mStack[++mStackTop] = 0;
             break;
         }
-        case 4: {
+        case SCRIPT_MAP_REVERSE_FLOW_AFTER_RESET: {
             // Negate the flow's speed, after a reset that is handed that speed as the flow number.
             s32 flowKind = mStack[mStackTop--];
             s32 speed = map->mSpecial != NULL ? map->mSpecial->GetFlowKindSpeed(flowKind) : 0;
@@ -4156,7 +4156,7 @@ s32 ScriptThread::ScriptExecMap(s32) {
             mStack[++mStackTop] = 0;
             break;
         }
-        case 5: {
+        case SCRIPT_MAP_REVERSE_FLOW: {
             s32 flowKind = mStack[mStackTop--];
             s32 reversedSpeed = -(map->mSpecial != NULL ? map->mSpecial->GetFlowKindSpeed(flowKind) : 0);
             if (map->mSpecial != NULL) {
@@ -4166,7 +4166,7 @@ s32 ScriptThread::ScriptExecMap(s32) {
             break;
         }
         // The script gives the speed in pixels per second.
-        case 24: {
+        case SCRIPT_MAP_SET_FLOW_SPEED: {
             s32 speedPerSecond = mStack[mStackTop--];
             s32 flowKind = mStack[mStackTop--];
             if (map->mSpecial != NULL) {
@@ -4174,7 +4174,7 @@ s32 ScriptThread::ScriptExecMap(s32) {
             }
             break;
         }
-        case 6: {
+        case SCRIPT_MAP_IRIS_FADE_OUT: {
             s32 fadeFrames = mStack[mStackTop--];
             map->mFgmFadeState = MAP_FGM_FADE_STATE_OUT;
             map->mFgmFadeTimer = fadeFrames;
@@ -4182,7 +4182,7 @@ s32 ScriptThread::ScriptExecMap(s32) {
             mStack[++mStackTop] = 0;
             break;
         }
-        case 7: {
+        case SCRIPT_MAP_IRIS_FADE_IN: {
             s32 fadeFrames = mStack[mStackTop--];
             map->mFgmFadeState = MAP_FGM_FADE_STATE_IN;
             map->mFgmFadeTimer = fadeFrames;
@@ -4190,13 +4190,13 @@ s32 ScriptThread::ScriptExecMap(s32) {
             mStack[++mStackTop] = 0;
             break;
         }
-        case 8:
+        case SCRIPT_MAP_WIPE_FADE_OUT:
             map->mFgmFadeState = MAP_FGM_FADE_STATE_IN;
             map->mFgmFadeTimer = 30;
             gModeMgr->StartMainScreenWipeFadeOut(0);
             mStack[++mStackTop] = 0;
             break;
-        case 9: {
+        case SCRIPT_MAP_SET_SPECIAL_DISABLED: {
             s32 value = mStack[mStackTop--];
             BOOL isDisabled = value != 0 ? TRUE : FALSE;
             if (map->mSpecial != NULL) {
@@ -4205,7 +4205,7 @@ s32 ScriptThread::ScriptExecMap(s32) {
             mStack[++mStackTop] = 0;
             break;
         }
-        case 10: {
+        case SCRIPT_MAP_SET_COLL_ENTRY_ENABLED: {
             s32 value = mStack[mStackTop--];
             s32 i = mStackTop--;
             BOOL isOn = value != 0 ? TRUE : FALSE;
@@ -4213,39 +4213,39 @@ s32 ScriptThread::ScriptExecMap(s32) {
             mStack[++mStackTop] = 0;
             break;
         }
-        case 11:
+        case SCRIPT_MAP_IS_COLL_ENTRY_ENABLED:
             mStack[++mStackTop] = IsMapCollEntryEnabled(map, mStack[mStackTop--]);
             break;
-        case 12: {
+        case SCRIPT_MAP_CHANGE_MAP_NO_SCRIPT: {
             s32 recordIndex = mStack[mStackTop--];
             gModeMgr->RequestIndexedMapChangeNoScript(mPartyIndex, mStack[mStackTop--], recordIndex);
             mStack[++mStackTop] = 0;
             break;
         }
-        case 13:
+        case SCRIPT_MAP_WAIT_IDLE:
             if (gModeMgr->IsIdle(mPartyIndex) != FALSE) {
                 mStack[++mStackTop] = 0;
                 return 3;
             }
             return 1;
-        case 14:
+        case SCRIPT_MAP_IS_IDLE:
             mStack[++mStackTop] = gModeMgr->IsIdle(mPartyIndex);
             break;
-        case 15: {
+        case SCRIPT_MAP_SET_DARK_TINT: {
             s32 value = mStack[mStackTop--];
             SetMapDarkTint(map, value != 0 ? TRUE : FALSE, 0, 0xffff);
             mStack[++mStackTop] = 0;
             break;
         }
-        case 16: {
+        case SCRIPT_MAP_IS_DARK_TINT_ACTIVE: {
             u8 x = map->mDarkTintActive;
             mStack[++mStackTop] = x;
             break;
         }
-        case 17:
+        case SCRIPT_MAP_NOP_QUERY:
             mStack[++mStackTop] = NopMapScriptQuery(map, mStack[mStackTop--]);
             break;
-        case 18: {
+        case SCRIPT_MAP_CHANGE_MAP: {
             s32 value = mStack[mStackTop--];
             s32 recordIndex = mStack[mStackTop--];
             s32 j = mStackTop--;
@@ -4254,13 +4254,13 @@ s32 ScriptThread::ScriptExecMap(s32) {
             mStack[++mStackTop] = 0;
             break;
         }
-        case 19: {
+        case SCRIPT_MAP_START_COLOR_FADE: {
             s32 fadeFrames = mStack[mStackTop--];
             StartPartyMapColorFade(mPartyIndex, mStack[mStackTop--], fadeFrames);
             mStack[++mStackTop] = 0;
             break;
         }
-        case 20: {
+        case SCRIPT_MAP_CHANGE_WITH_CHARACTER: {
             s32 value = mStack[mStackTop--];
             s32 mapId = mStack[mStackTop--];
             Character *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
@@ -4270,15 +4270,15 @@ s32 ScriptThread::ScriptExecMap(s32) {
             mStack[++mStackTop] = 0;
             break;
         }
-        case 21: {
+        case SCRIPT_MAP_SHOW_KIRI: {
             s32 fadeFrames = mStack[mStackTop--];
             switch (mStack[mStackTop--]) {
-                case 0:
+                case SCRIPT_KIRI_WHITE:
                     if (map->mSpecial != NULL) {
                         map->mSpecial->ShowKiriWhite(fadeFrames);
                     }
                     break;
-                case 1:
+                case SCRIPT_KIRI_BLACK:
                     if (map->mSpecial != NULL) {
                         map->mSpecial->ShowKiriBlack(fadeFrames);
                     }
@@ -4287,15 +4287,15 @@ s32 ScriptThread::ScriptExecMap(s32) {
             mStack[++mStackTop] = 0;
             break;
         }
-        case 22: {
+        case SCRIPT_MAP_HIDE_KIRI: {
             s32 fadeFrames = mStack[mStackTop--];
             switch (mStack[mStackTop--]) {
-                case 0:
+                case SCRIPT_KIRI_WHITE:
                     if (map->mSpecial != NULL) {
                         map->mSpecial->HideKiriWhite(fadeFrames);
                     }
                     break;
-                case 1:
+                case SCRIPT_KIRI_BLACK:
                     if (map->mSpecial != NULL) {
                         map->mSpecial->HideKiriBlack(fadeFrames);
                     }
@@ -4304,13 +4304,13 @@ s32 ScriptThread::ScriptExecMap(s32) {
             mStack[++mStackTop] = 0;
             break;
         }
-        case 23: {
+        case SCRIPT_MAP_CHANGE_MAP_BY_ENTRY: {
             s32 recordIndex = mStack[mStackTop--];
             gModeMgr->RequestMapChangeByEntry(mPartyIndex, mStack[mStackTop--], recordIndex);
             mStack[++mStackTop] = 0;
             break;
         }
-        case 25: {
+        case SCRIPT_MAP_SET_BLACK_COVER: {
             s32 fadeFrames = mStack[mStackTop--];
             s32 isFadeOut = mStack[mStackTop--];
             if (isFadeOut == 1) {
@@ -4602,13 +4602,13 @@ s32 ScriptThread::ScriptExecSound(s32) {
     s32 command = mStack[mStackTop--];
     s32 baseSeqId = gModeMgr->GetBaseSoundSeqId();
     switch (command) {
-        case 0: {
+        case SCRIPT_SOUND_START_SEQ: {
             s32 x = mStack[mStackTop--];
             gModeMgr->StartSoundSeqById(x, 0);
             mStack[++mStackTop] = 0;
             break;
         }
-        case 1: {
+        case SCRIPT_SOUND_RELOAD_BASE_SEQ: {
             s32 x = mStack[mStackTop--];
             if (x != -1) {
                 baseSeqId = x;
@@ -4617,25 +4617,25 @@ s32 ScriptThread::ScriptExecSound(s32) {
             mStack[++mStackTop] = 0;
             break;
         }
-        case 2: {
+        case SCRIPT_SOUND_STOP_SEQ: {
             s32 x = mStack[mStackTop--];
             gModeMgr->StopCurrentSoundSeq(x);
             mStack[++mStackTop] = 0;
             break;
         }
-        case 3: {
+        case SCRIPT_SOUND_PLAY_FGM: {
             s32 x = mStack[mStackTop--];
             mMapFgm.Play(x);
             mStack[++mStackTop] = 0;
             break;
         }
-        case 4: {
+        case SCRIPT_SOUND_STOP_FGM: {
             s32 x = mStack[mStackTop--];
             mMapFgm.Stop(x);
             mStack[++mStackTop] = 0;
             break;
         }
-        case 5: {
+        case SCRIPT_SOUND_SET_OVERRIDE_SEQ: {
             s32 x = mStack[mStackTop--];
             if (x == 0x270f) {
                 x = 0x11000;
@@ -4644,31 +4644,31 @@ s32 ScriptThread::ScriptExecSound(s32) {
             mStack[++mStackTop] = 0;
             break;
         }
-        case 6:
+        case SCRIPT_SOUND_CLEAR_OVERRIDE_SEQ:
             gModeMgr->SetOverrideSoundSeq(0xffff0000, 0);
             mStack[++mStackTop] = 0;
             break;
-        case 10: {
+        case SCRIPT_SOUND_CLEAR_OVERRIDE_FADE: {
             s32 x = mStack[mStackTop--];
             gModeMgr->SetOverrideSoundSeq(0xffff0000, x);
             mStack[++mStackTop] = 0;
             break;
         }
-        case 7: {
+        case SCRIPT_SOUND_START_SEQ_FADE: {
             s32 x = mStack[mStackTop--];
             s32 y = mStack[mStackTop--];
             gModeMgr->StartSoundSeqById(x, y);
             mStack[++mStackTop] = 0;
             break;
         }
-        case 8: {
+        case SCRIPT_SOUND_RELOAD_BASE_SEQ_FADE: {
             s32 x = mStack[mStackTop--];
             s32 y = mStack[mStackTop--];
             ReloadSoundForBaseSeq(mPartyIndex, x, y);
             mStack[++mStackTop] = 0;
             break;
         }
-        case 9: {
+        case SCRIPT_SOUND_START_OR_RELOAD_SEQ: {
             s32 x = mStack[mStackTop--];
             s32 y = mStack[mStackTop--];
             if (x == -1) {
@@ -4679,11 +4679,11 @@ s32 ScriptThread::ScriptExecSound(s32) {
             mStack[++mStackTop] = 0;
             break;
         }
-        case 11:
+        case SCRIPT_SOUND_UNLOAD_FROM_KIND2:
             gModeMgr->UnloadSoundGroupsFromKind2();
             mStack[++mStackTop] = 0;
             break;
-        case 12: {
+        case SCRIPT_SOUND_SET_FGM_POINT_VOLUME: {
             // The script gives a percentage, turned into a fixed-point scale.
             s32 x = mStack[mStackTop--];
             if (x > 100) {
@@ -4697,7 +4697,7 @@ s32 ScriptThread::ScriptExecSound(s32) {
             mStack[++mStackTop] = 0;
             break;
         }
-        case 13: {
+        case SCRIPT_SOUND_ADD_SCRIPT_FGM: {
             s32 x = mStack[mStackTop--];
             Map *map = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mAccessMap;
             if (map->mSpecial != NULL) {
@@ -4706,7 +4706,7 @@ s32 ScriptThread::ScriptExecSound(s32) {
             mStack[++mStackTop] = 0;
             break;
         }
-        case 14: {
+        case SCRIPT_SOUND_STOP_SCRIPT_FGM: {
             s32 x = mStack[mStackTop--];
             Map *map = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mAccessMap;
             s32 y = mStack[mStackTop--];
@@ -4962,7 +4962,7 @@ s32 ScriptThread::ScriptExecCompe(s32) {
     s32 count = 0;
     s32 i;
     switch (command) {
-        case 0: {
+        case SCRIPT_COMPE_GET_TIME_UP: {
             CompeResult *compeResult = gModeMgr->GetCompeResult(mPartyIndex);
             if (compeResult != NULL) {
                 {
@@ -4974,7 +4974,7 @@ s32 ScriptThread::ScriptExecCompe(s32) {
             }
             break;
         }
-        case 1: {
+        case SCRIPT_COMPE_GET_SCORE: {
             CompeResult *compeResult = gModeMgr->GetCompeResult(mPartyIndex);
             if (compeResult != NULL) {
                 {
@@ -4986,7 +4986,7 @@ s32 ScriptThread::ScriptExecCompe(s32) {
             }
             break;
         }
-        case 2:
+        case SCRIPT_COMPE_CLEAR_AND_COUNT_SPECIES:
             // Clear each species' capture count, keeping its captured flag, then count the flags.
             if (map->mSpeciesNoCaptureCounts != NULL) {
                 for (i = 0; i < 214; i++) {
@@ -5004,7 +5004,7 @@ s32 ScriptThread::ScriptExecCompe(s32) {
             mStack[++mStackTop] = count;
             break;
         // Counts flagged species with no captures recorded besides the flag.
-        case 3: {
+        case SCRIPT_COMPE_COUNT_FLAG_ONLY: {
             u8 *isSpeciesNoCaptured = (u8 *) AllocBlock(214);
             memset(isSpeciesNoCaptured, count, 214);
             for (i = 0; i < 214; i++) {
@@ -5028,11 +5028,11 @@ s32 ScriptThread::ScriptExecCompe(s32) {
             ::operator delete(isSpeciesNoCaptured);
             break;
         }
-        case 4:
+        case SCRIPT_COMPE_CANCEL:
             gModeMgr->CancelCompe(mPartyIndex);
             mStack[++mStackTop] = count;
             break;
-        case 5: {
+        case SCRIPT_COMPE_GET_CANCELLED: {
             CompeResult *compeResult = gModeMgr->GetCompeResult(mPartyIndex);
             if (compeResult != NULL) {
                 {
@@ -5044,7 +5044,7 @@ s32 ScriptThread::ScriptExecCompe(s32) {
             }
             break;
         }
-        case 6: {
+        case SCRIPT_COMPE_GET_KNOCKED_OUT: {
             CompeResult *compeResult = gModeMgr->GetCompeResult(mPartyIndex);
             if (compeResult != NULL) {
                 {
@@ -5056,7 +5056,7 @@ s32 ScriptThread::ScriptExecCompe(s32) {
             }
             break;
         }
-        case 7: {
+        case SCRIPT_COMPE_GET_CAPTURE_COUNT: {
             CompeResult *compeResult = gModeMgr->GetCompeResult(mPartyIndex);
             if (compeResult != NULL) {
                 {
@@ -5078,7 +5078,7 @@ s32 ScriptThread::ScriptExecObtainedItems(s32) {
     s32 countOrId = 0;
     s32 i;
     switch (command) {
-        case 0:
+        case SCRIPT_ITEMS_FIND_PENDING:
             for (i = 0x200015; countOrId == 0 && i < 0x200033; i++) {
                 if (GetVariable(gMissionState, i) == 1) {
                     countOrId = i;
@@ -5086,7 +5086,7 @@ s32 ScriptThread::ScriptExecObtainedItems(s32) {
             }
             mStack[++mStackTop] = i;
             break;
-        case 1: {
+        case SCRIPT_ITEMS_COUNT: {
             s32 obtainedCount =
                 CountObtainedItemsOfKind(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex], 3);
             for (i = 0x200015; i < 0x200033; i++) {
@@ -5097,7 +5097,7 @@ s32 ScriptThread::ScriptExecObtainedItems(s32) {
             mStack[++mStackTop] = obtainedCount;
             break;
         }
-        case 2:
+        case SCRIPT_ITEMS_OBTAIN_PENDING:
             for (i = 0x200015; i < 0x200033; i++) {
                 if (GetVariable(gMissionState, i) == 1) {
                     SetVariable(gMissionState, i, 2);
@@ -5118,7 +5118,7 @@ s32 GetEightWayHeading(s32 direction) {
 s32 ScriptThread::ScriptProcessCharacter(s32) {
     PokemonSpawnParams request;
     s32 command = mStack[mStackTop--];
-    if (command == 5) {
+    if (command == SCRIPT_POKEMON_SPAWN) {
         Player *leader = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
         request.mSpecies = mStack[mStackTop--];
         request.mPokemonFlags = 0;
@@ -5138,7 +5138,7 @@ s32 ScriptThread::ScriptProcessCharacter(s32) {
     }
     // The commands on one Pokemon take its handle and answer zero when it is not a Pokemon.
     Pokemon *character;
-    if (command <= 8) {
+    if (command <= SCRIPT_POKEMON_IS_STEERED) {
         character = (Pokemon *) FindCharacter(gCharacterMgr, mStack[mStackTop--]);
         if (character == NULL) {
             mStack[++mStackTop] = 0;
@@ -5151,11 +5151,11 @@ s32 ScriptThread::ScriptProcessCharacter(s32) {
     }
     {
         switch (command) {
-            case 0:
+            case SCRIPT_POKEMON_JUMP_AHEAD:
                 character->StartJumpAheadState(GetEightWayHeading(mStack[mStackTop--] & 7));
                 mStack[++mStackTop] = 0;
                 break;
-            case 1:
+            case SCRIPT_POKEMON_FALL:
                 character->SetFallState();
                 mStack[++mStackTop] = 0;
                 break;
@@ -5167,11 +5167,11 @@ s32 ScriptThread::ScriptProcessCharacter(s32) {
                 character->SetState107();
                 mStack[++mStackTop] = 0;
                 break;
-            case 4:
+            case SCRIPT_POKEMON_NOT_IN_FALL_OR_JUMP:
                 mStack[++mStackTop] = character->IsNotInFallOrJumpState();
                 break;
             // Rebuild the Pokemon as the party's own, keeping its place and spawn slot.
-            case 6: {
+            case SCRIPT_POKEMON_MAKE_FOLLOWER: {
                 Player *leader = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
                 request.mSpecies = character->GetCharacterId();
                 request.mPokemonFlags = 0;
@@ -5197,28 +5197,28 @@ s32 ScriptThread::ScriptProcessCharacter(s32) {
                 }
                 break;
             }
-            case 7:
+            case SCRIPT_POKEMON_START_ACTION:
                 character->StartIndexedAction(mStack[mStackTop--]);
                 mStack[++mStackTop] = 0;
                 break;
-            case 8:
+            case SCRIPT_POKEMON_IS_STEERED:
                 mStack[++mStackTop] = character->IsInSteeredState();
                 break;
-            case 9:
+            case SCRIPT_POKEMON_RUN_FOLLOWERS:
                 StartFollowerRunsToPosition(&gGameData->mParties[mPartyIndex], FALSE);
                 mStack[++mStackTop] = 0;
                 break;
-            case 10:
+            case SCRIPT_POKEMON_RETURN_FOLLOWERS:
                 ReturnRecalledFollowers(&gGameData->mParties[mPartyIndex]);
                 mStack[++mStackTop] = 0;
                 break;
-            case 11:
+            case SCRIPT_POKEMON_WAIT_FOLLOWERS:
                 if (AreFollowerControlsDone(&gGameData->mParties[mPartyIndex]) == FALSE) {
                     return 1;
                 }
                 mStack[++mStackTop] = 0;
                 break;
-            case 12: {
+            case SCRIPT_POKEMON_RECALL_FOLLOWERS: {
                 s32 plainOnly = mStack[mStackTop--];
                 RecallFollowers(&gGameData->mParties[mPartyIndex], plainOnly != 0 ? 1 : 0);
                 mStack[++mStackTop] = 0;
@@ -5238,7 +5238,7 @@ s32 ScriptThread::ScriptPushMidpoint(s32) {
     command = mStack[mStackTop--];
     mapId = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mAccessMap->mMapId;
     switch (command) {
-        case 0: {
+        case SCRIPT_MIDPOINT_CHARACTERS: {
             Vec3 *firstPosition = FindCharacter(gCharacterMgr, mStack[mStackTop--])->GetPosition();
             basePosition.x = firstPosition->x;
             basePosition.y = firstPosition->y;
@@ -5249,7 +5249,7 @@ s32 ScriptThread::ScriptPushMidpoint(s32) {
             mStack[++mStackTop] = PushMapPointAtPosition(gScriptMgr, basePosition, x >> 9, z >> 9, mapId, mStack[74]);
             break;
         }
-        case 1: {
+        case SCRIPT_MIDPOINT_MAP_POINTS: {
             firstPoint = GetMapPointPosition(gScriptMgr, mStack[mStackTop--]);
             basePosition.x = firstPoint.x;
             basePosition.y = firstPoint.y;

@@ -270,6 +270,11 @@ class EffectMgr;
 void ModeCommuVBlank();
 void ShowObjAt(Obj *obj, s8 number, s32 x, s32 y);
 
+// States of one egg of CommuEggCtrl; states 2 to 7 start one of its scripts
+#define COMMU_EGG_STATE_RESET 0
+#define COMMU_EGG_STATE_MOVE_IN 1
+#define COMMU_EGG_STATE_MOVE_OUT 8
+#define COMMU_EGG_STATE_STAY 9
 class CommuEggCtrl {
 public:
     class CommuEgg;
@@ -290,6 +295,16 @@ public:
     /* 16 */ u8 mPrevStates[2];
 };
 
+// EggCommand::mCommand values
+#define COMMU_EGG_COMMAND_WAIT 0
+#define COMMU_EGG_COMMAND_SCALE 1
+#define COMMU_EGG_COMMAND_ALPHA 2
+#define COMMU_EGG_COMMAND_ANGLE 3
+#define COMMU_EGG_COMMAND_EFFECT 4
+#define COMMU_EGG_COMMAND_FGM 5
+#define COMMU_EGG_COMMAND_LOOP 6
+#define COMMU_EGG_COMMAND_SET_SCRIPT 7
+#define COMMU_EGG_COMMAND_END 8
 struct EggCommand {
     /* 00 */ u16 mCommand;
     /* 02 */ u16 mFrameCount;

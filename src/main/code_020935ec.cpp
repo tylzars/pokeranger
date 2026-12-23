@@ -101,7 +101,7 @@ static inline BOOL HasYakumonoExtras(Yakumono *yakumono) {
     int result = 0;
     YakumonoListEntry *info = yakumono->mListEntry;
     if (info != NULL) {
-        if (info->mExtraKind == 1) {
+        if (info->mExtraKind == YAKUMONO_EXTRA_KIND_SCATTER) {
             result = 1;
         }
     }
@@ -119,7 +119,7 @@ void InitYakumonoSegmentChain(Yakumono *yakumono) {
     s32 j;
     s32 z;
     if (yakumono->mListEntry != NULL && yakumono->mListEntry->mExtraKind != 4 &&
-        yakumono->mListEntry->mExtraKind == 5) {
+        yakumono->mListEntry->mExtraKind == YAKUMONO_EXTRA_KIND_SEGMENT_CHAIN) {
         Vec3 start = *yakumono->GetPosition();
         yakumono->mSegmentChain = new SegmentChain((Pokemon *) yakumono, SPECIES_HAGANEIL);
         if (yakumono->mSegmentChain->mData != 0) {

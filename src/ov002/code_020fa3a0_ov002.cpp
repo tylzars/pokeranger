@@ -915,7 +915,7 @@ void SaveDataView::ResetForNextMission(s32 missionId) {
                     continue;
                 }
             }
-            if (mMembers[i].mSpawnCharacterId == 0xff00) {
+            if (mMembers[i].mSpawnCharacterId == SPAWN_CHARACTER_ID_PARTNER) {
                 continue;
             }
             if (mMembers[i].mIsPlayer == 0) {
@@ -2432,7 +2432,7 @@ void SetPartnerState107(s32 playerIndex) {
     s32 memberIndex;
     for (memberIndex = 0; memberIndex < memberCount; memberIndex++) {
         Player *memberCharacter = GetMemberCharacter(&gGameData->mParties[playerIndex], memberIndex);
-        if (memberCharacter != NULL && memberCharacter->mSpawnCharacterId == 0xff00) {
+        if (memberCharacter != NULL && memberCharacter->mSpawnCharacterId == SPAWN_CHARACTER_ID_PARTNER) {
             memberCharacter->SetState107();
         }
     }
@@ -3787,7 +3787,7 @@ void LoadPlayerMap(FieldPlayer *fieldPlayer, SaveData *saveData) {
         MapLoadParams mapParams;
         mapParams.mMapId = saveData->mMapState.mMapId;
         mapParams.mMapMissionId = GetCurrentMapMissionId(gMissionData);
-        mapParams.mUpdateMode = 2;
+        mapParams.mUpdateMode = MAP_UPDATE_MODE_IN_VIEW;
         mapParams.mReusesLoadedMap = 0;
         mapParams.mIsFreeMode = gMissionState->mIsFreeMode;
         mapParams.mIsCompe = 0;
@@ -5495,7 +5495,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             if (missionId >= 0x1000) {
                 missionId = gMissionData->GetMapMissionId(gMissionData->mMissionId);
             }
-            params.mUpdateMode = 2;
+            params.mUpdateMode = MAP_UPDATE_MODE_IN_VIEW;
             params.mReusesLoadedMap = 1;
             params.mIsFreeMode = gMissionState->mIsFreeMode;
             params.mMapMissionId = missionId;

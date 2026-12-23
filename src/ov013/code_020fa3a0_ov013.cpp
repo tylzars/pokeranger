@@ -1034,16 +1034,16 @@ void CommuEggCtrl::CommuEgg::ExecScript() {
             s32 pos = mScriptPos;
             EggCommand *command = &mScript[pos];
             switch (mScript[pos].mCommand) {
-                case 0:
+                case COMMU_EGG_COMMAND_WAIT:
                     mScriptPos++;
                     mScriptTimer = mScript[(u32) pos].mFrameCount;
                     break;
-                case 1:
+                case COMMU_EGG_COMMAND_SCALE:
                     StartScale(command->mFirstArg, command->mSecondArg, command->mFrameCount);
                     mScriptPos++;
                     break;
                 // Some commands differ, or are skipped, by which of the eggs this is.
-                case 2:
+                case COMMU_EGG_COMMAND_ALPHA:
                     if (mIndex == 0) {
                         StartAlpha(command->mFirstArg, command->mFrameCount);
                     } else if (mIndex == 1) {
@@ -1051,11 +1051,11 @@ void CommuEggCtrl::CommuEgg::ExecScript() {
                     }
                     mScriptPos++;
                     break;
-                case 3:
+                case COMMU_EGG_COMMAND_ANGLE:
                     StartAngle(command->mFirstArg, command->mFrameCount);
                     mScriptPos++;
                     break;
-                case 4:
+                case COMMU_EGG_COMMAND_EFFECT:
                     if (mIndex == command->mFirstArg) {
                         SetEffectHandle(&effect,
                                         SpawnEffect(gCommuEffects, command->mSecondArg, 0, 0, 0, 0, 0xffff, 0, 0, 6));
@@ -1064,19 +1064,19 @@ void CommuEggCtrl::CommuEgg::ExecScript() {
                     }
                     mScriptPos++;
                     break;
-                case 5:
+                case COMMU_EGG_COMMAND_FGM:
                     if (mIndex == command->mFirstArg) {
                         mFgmHandle.Play(command->mSecondArg);
                     }
                     mScriptPos++;
                     break;
-                case 6:
+                case COMMU_EGG_COMMAND_LOOP:
                     mScriptPos = 0;
                     break;
-                case 7:
+                case COMMU_EGG_COMMAND_SET_SCRIPT:
                     SetScript(command->mFirstArg);
                     break;
-                case 8:
+                case COMMU_EGG_COMMAND_END:
                     mScript = 0;
                     mScriptTimer = -1;
                     break;
@@ -1106,8 +1106,8 @@ CommuEggCtrl::CommuEggCtrl() {
     }
     for (i = 0; i < 2; i++) {
         mEggs[i] = new CommuEggCtrl::CommuEgg(i);
-        mStates[i] = 0;
-        mPrevStates[i] = 0;
+        mStates[i] = COMMU_EGG_STATE_RESET;
+        mPrevStates[i] = COMMU_EGG_STATE_RESET;
         ResetPosition(i);
     }
 }
@@ -1126,15 +1126,15 @@ CommuEggCtrl::~CommuEggCtrl() {
 
 void CommuEggCtrl::Update() {
     s32 i;
-    s32 resetState = 0;
-    s32 stopState = 0;
+    s32 resetState = COMMU_EGG_STATE_RESET;
+    s32 stopState = COMMU_EGG_STATE_RESET;
     s32 noScript = -1;
     for (i = 0; i < 2; i++) {
         mEggs[i]->Update();
         switch (mStates[i]) {
-            case 1:
+            case COMMU_EGG_STATE_MOVE_IN:
                 if (mEggs[i]->mMoving == 0) {
-                    SetState(9, i);
+                    SetState(COMMU_EGG_STATE_STAY, i);
                 }
                 break;
             case 7: {
@@ -1144,7 +1144,7 @@ void CommuEggCtrl::Update() {
                 }
                 break;
             }
-            case 8:
+            case COMMU_EGG_STATE_MOVE_OUT:
                 if (mEggs[i]->mMoving == 0) {
                     SetState(stopState, i);
                     SetAllScripts(noScript);
@@ -1190,12 +1190,12 @@ void CommuEggCtrl::SetState(s32 state, s32 index) {
     mPrevStates[index] = mStates[index];
     mStates[index] = state;
     switch (mStates[index]) {
-        case 0:
+        case COMMU_EGG_STATE_RESET:
             ResetPosition(index);
             mEggs[index]->SetDesc(mDescs[0]);
             mEggs[index]->mMoving = 0;
             break;
-        case 1:
+        case COMMU_EGG_STATE_MOVE_IN:
             ResetPosition(index);
             mEggs[index]->StartMove(0x200);
             mEggs[index]->SetDesc(mDescs[0]);
@@ -1222,10 +1222,10 @@ void CommuEggCtrl::SetState(s32 state, s32 index) {
             }
             mEggs[index]->SetScript(5);
             break;
-        case 8:
+        case COMMU_EGG_STATE_MOVE_OUT:
             mEggs[index]->StartMove(-0xe00);
             break;
-        case 9:
+        case COMMU_EGG_STATE_STAY:
             break;
     }
 }
@@ -1274,7 +1274,7 @@ CommuScrollBarCtrl::~CommuScrollBarCtrl() {
 
 void CommuScrollBarCtrl::UpdateParts(s32 a, s32 b) {
     switch (a) {
-        case 0:
+        case SCROLL_BAR_INPUT_KNOB:
             mScroll = ComputeScrollFromTouch(this, b, 42, 115);
             if (mScrollMax != 0) {
                 if ((u32) b < 50) {
@@ -1286,10 +1286,10 @@ void CommuScrollBarCtrl::UpdateParts(s32 a, s32 b) {
                 }
             }
             break;
-        case 1:
+        case SCROLL_BAR_INPUT_ROW_UP:
             mArrowObjs[1]->ShowBriefly();
             break;
-        case 2:
+        case SCROLL_BAR_INPUT_ROW_DOWN:
             mArrowObjs[2]->ShowBriefly();
             break;
     }
@@ -1367,7 +1367,7 @@ s32 CommuScrollBarCtrl::GetInput(s32 touchX, s32 touchY) {
     s32 i;
     if ((GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0) {
         if (IsPointInTouchArea(mArrowObjs[0], touchX, touchY) != FALSE) {
-            return 0;
+            return SCROLL_BAR_INPUT_KNOB;
         }
     }
     if ((mArrowHeld == 0 && (GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0) ||
@@ -1384,16 +1384,16 @@ s32 CommuScrollBarCtrl::GetInput(s32 touchX, s32 touchY) {
         mArrowHeld = 0;
     }
     if ((GetRepeatKeys(&gInputMgr->mInput) & KEY_UP) != 0) {
-        return 1;
+        return SCROLL_BAR_INPUT_ROW_UP;
     }
     if ((GetRepeatKeys(&gInputMgr->mInput) & KEY_DOWN) != 0) {
-        return 2;
+        return SCROLL_BAR_INPUT_ROW_DOWN;
     }
     if ((GetRepeatKeys(&gInputMgr->mInput) & KEY_LEFT) != 0) {
-        return 3;
+        return SCROLL_BAR_INPUT_PAGE_UP;
     }
     if ((GetRepeatKeys(&gInputMgr->mInput) & KEY_RIGHT) != 0) {
-        return 4;
+        return SCROLL_BAR_INPUT_PAGE_DOWN;
     }
     return -1;
 }
@@ -5881,23 +5881,23 @@ void ModeCommu::PlaceCharacterObj() {
 // stores the status of a beacon download event
 void ModeCommu::SetBeaconStatus(s32 event) {
     switch (event) {
-        case 0:
+        case BEACON_EVENT_SEARCHING:
             mBeaconStatus = BEACON_STATUS_SEARCHING;
             break;
-        case 1:
+        case BEACON_EVENT_PARENT_FOUND:
             mBeaconStatus = BEACON_STATUS_FOUND;
             break;
-        case 2:
+        case BEACON_EVENT_COMPLETE:
             mBeaconStatus = BEACON_STATUS_RECEIVED;
             break;
-        case 3:
+        case BEACON_EVENT_STOPPED:
             if (mBeaconStatus == BEACON_STATUS_RECEIVED) {
                 mBeaconStatus = BEACON_STATUS_DONE;
             } else {
                 mBeaconStatus = BEACON_STATUS_ENDED;
             }
             break;
-        case 4:
+        case BEACON_EVENT_ERROR:
             mBeaconStatus = BEACON_STATUS_FAILED;
             break;
     }

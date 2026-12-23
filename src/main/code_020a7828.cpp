@@ -41,7 +41,7 @@ void SetupTrialMap(Trial *trial) {
     }
 
     params.mMapId = MAP_CGRASS_DEFAULT;
-    params.mUpdateMode = 2;
+    params.mUpdateMode = MAP_UPDATE_MODE_IN_VIEW;
     params.mReusesLoadedMap = 0;
     params.mIsFreeMode = 0;
     params.mUnk_0e = 0;

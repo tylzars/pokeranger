@@ -1092,7 +1092,7 @@ void SetupStartMembers(Party *party, BOOL withPartner) {
         party->mMembers[1].mData.mRecord.mPokemon.mPlayerIndex = party->mPlayerIndex;
         party->mMembers[1].mData.mRecord.mPokemon.mUnk_2c = 0;
         party->mMembers[1].mData.mRidden = 0;
-        party->mMembers[1].mSpawnCharacterId = 0xff00;
+        party->mMembers[1].mSpawnCharacterId = SPAWN_CHARACTER_ID_PARTNER;
         party->mMembers[1].mTalkScriptId = 0;
         party->mMembers[1].mUnk_10 = 0;
         party->mMembers[1].mRecalled = 0;
@@ -1550,7 +1550,7 @@ BOOL IsPartnerMember(Party *party, u32 index) {
     if (index < party->mMemberCount) {
         BOOL isMatch = FALSE;
         if (party->mMembers[index].mKind == PARTY_MEMBER_POKEMON) {
-            if (party->mMembers[index].mSpawnCharacterId == 0xff00) {
+            if (party->mMembers[index].mSpawnCharacterId == SPAWN_CHARACTER_ID_PARTNER) {
                 isMatch = TRUE;
             }
         }
@@ -1564,7 +1564,7 @@ BOOL IsExtraPokemonMember(Party *party, u32 index) {
     if (index < party->mMemberCount) {
         BOOL isMatch = FALSE;
         if (party->mMembers[index].mKind == PARTY_MEMBER_POKEMON) {
-            if (party->mMembers[index].mSpawnCharacterId == 0xff02) {
+            if (party->mMembers[index].mSpawnCharacterId == SPAWN_CHARACTER_ID_EXTRA_POKEMON) {
                 isMatch = TRUE;
             }
         }
@@ -1627,13 +1627,13 @@ s32 CountPokemonTowardLimit(Party *party) {
             } else {
                 tag = party->mMembers[i].mSpawnCharacterId;
             }
-            if (tag != 0xff00) {
+            if (tag != SPAWN_CHARACTER_ID_PARTNER) {
                 if (IsCharacterHandleValid((u8 *) &party->mMembers[i] + 4)) {
                     tag = GetMemberCharacterInline(party, i)->mSpawnCharacterId;
                 } else {
                     tag = party->mMembers[i].mSpawnCharacterId;
                 }
-                if (tag != 0xff02) {
+                if (tag != SPAWN_CHARACTER_ID_EXTRA_POKEMON) {
                     count++;
                 }
             }
@@ -1664,10 +1664,11 @@ BOOL IsRemovableMember(Party *party, u32 index) {
         Player *character;
         PokemonDataTable *pokemonDataTable;
         MemberRecord saved;
-        isPartner = IsPokemonMemberWithId(party, index, 0xff00);
+        isPartner = IsPokemonMemberWithId(party, index, SPAWN_CHARACTER_ID_PARTNER);
         if (isPartner) {
             isCandidate = FALSE;
-        } else if (kind == PARTY_MEMBER_POKEMON && party->mMembers[index].mSpawnCharacterId == 0xff02) {
+        } else if (kind == PARTY_MEMBER_POKEMON &&
+                   party->mMembers[index].mSpawnCharacterId == SPAWN_CHARACTER_ID_EXTRA_POKEMON) {
             isCandidate = FALSE;
         } else if (kind == PARTY_MEMBER_POKEMON && party->mMembers[index].mData.mNotRemovable == 0) {
             isCandidate = TRUE;
@@ -2748,11 +2749,12 @@ void RecallFollowers(Party *party, BOOL plainOnly) {
     u32 i;
     if (plainOnly != 0) {
         for (i = 1; i < party->mMemberCount; i++) {
-            EnumInt isPartner = IsPokemonMemberWithId(party, i, 0xff00);
+            EnumInt isPartner = IsPokemonMemberWithId(party, i, SPAWN_CHARACTER_ID_PARTNER);
             s32 kindOrRecall = party->mMembers[i].mKind;
             if (isPartner != 0) {
                 kindOrRecall = 0;
-            } else if (kindOrRecall == PARTY_MEMBER_POKEMON && party->mMembers[i].mSpawnCharacterId == 0xff02) {
+            } else if (kindOrRecall == PARTY_MEMBER_POKEMON &&
+                       party->mMembers[i].mSpawnCharacterId == SPAWN_CHARACTER_ID_EXTRA_POKEMON) {
                 kindOrRecall = 0;
             } else if (kindOrRecall == PARTY_MEMBER_POKEMON && party->mMembers[i].mData.mNotRemovable == 0) {
                 kindOrRecall = 1;
@@ -3364,7 +3366,7 @@ void GameData::SetupForMission(s32 missionId) {
     save->mParty.mSecondIsPlayer = 0;
     save->mParty.mSecondRecalled = 0;
     save->mParty.mSecondTalkScriptId = 0;
-    save->mParty.mSecondSpawnCharacterId = 0xff00;
+    save->mParty.mSecondSpawnCharacterId = SPAWN_CHARACTER_ID_PARTNER;
     save->mParty.mUnk_098 = 0;
     save->mParty.mSecondRidden = 0;
     save->mParty.mSecondNotRemovable = 0;

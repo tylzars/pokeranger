@@ -4440,7 +4440,7 @@ void MapMgr::UpdateMaps(s32 updateFlags) {
                         mMaps[index]->SetLookAt(GetCameraLookAt(mMainCamera));
                     }
                     // Maps of one update mode rest while they are out of view.
-                    if (isInView[index] != 0 || mMaps[index]->mUpdateMode != 2) {
+                    if (isInView[index] != 0 || mMaps[index]->mUpdateMode != MAP_UPDATE_MODE_IN_VIEW) {
                         mCurrentMap = mMaps[index];
                         if (mCurrentMap->BindFgmList() != 0) {
                             mCurrentMap->UpdateAll();
@@ -4459,7 +4459,7 @@ void MapMgr::UpdateMaps(s32 updateFlags) {
         if (gModeMgr->mPauseTimer == 0 && (updateFlags & 2) != 0) {
             for (index = 0; index < 4; index++) {
                 if (mMaps[index] != 0) {
-                    if (isInView[index] != 0 || mMaps[index]->mUpdateMode != 2) {
+                    if (isInView[index] != 0 || mMaps[index]->mUpdateMode != MAP_UPDATE_MODE_IN_VIEW) {
                         mCurrentMap = mMaps[index];
                         if (mCurrentMap->BindFgmList() != 0) {
                             mCurrentMap->Animate();
@@ -4675,7 +4675,7 @@ MapCreateParams MakeCaptureMapParams(s16 playerIndex, Map *map, Vec3 *pos) {
     }
     s32 isIcon19Allowed = 1;
     s32 addsTargets = 0;
-    params.mUpdateMode = 1;
+    params.mUpdateMode = MAP_UPDATE_MODE_ALWAYS;
     params.mReusesLoadedMap = 0;
     params.mIsFreeMode = 0;
     u8 isCompe = map->mIsCompe;

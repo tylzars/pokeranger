@@ -1962,34 +1962,34 @@ void UpdateScrollBar(ScrollBarBase *scrollBar, s32 touchX, s32 touchY) {
             if ((GetHeldKeys(&gInputMgr->mInput) & KEY_TOUCH) == 0) {
                 scrollBar->mKnobGrabbed = 0;
             }
-            scrollBar->UpdateParts(0, touchY);
+            scrollBar->UpdateParts(SCROLL_BAR_INPUT_KNOB, touchY);
         } else {
             input = scrollBar->GetInput(touchX, touchY);
             // The inputs: the knob, one row up, one row down, one page up and one page down.
             switch (input) {
-                case 0:
+                case SCROLL_BAR_INPUT_KNOB:
                     scrollBar->mKnobGrabbed = 1;
                     scrollBar->UpdateParts(input, touchY);
                     break;
-                case 1:
+                case SCROLL_BAR_INPUT_ROW_UP:
                     if (MoveScrollBarUp(scrollBar, 1) != 0) {
                         scrollBar->UpdateParts(input, touchY);
                         scrollBar->mFgm.Play(SE_ENTER_B);
                     }
                     break;
-                case 2:
+                case SCROLL_BAR_INPUT_ROW_DOWN:
                     if (MoveScrollBarDown(scrollBar, 1) != 0) {
                         scrollBar->UpdateParts(input, touchY);
                         scrollBar->mFgm.Play(SE_ENTER_B);
                     }
                     break;
-                case 3:
+                case SCROLL_BAR_INPUT_PAGE_UP:
                     if (MoveScrollBarUp(scrollBar, scrollBar->mPageRows) != 0) {
                         scrollBar->UpdateParts(input, touchY);
                         scrollBar->mFgm.Play(SE_ENTER_B);
                     }
                     break;
-                case 4:
+                case SCROLL_BAR_INPUT_PAGE_DOWN:
                     if (MoveScrollBarDown(scrollBar, scrollBar->mPageRows) != 0) {
                         scrollBar->UpdateParts(input, touchY);
                         scrollBar->mFgm.Play(SE_ENTER_B);
@@ -2120,7 +2120,7 @@ ScrollBarCtrl::~ScrollBarCtrl() {
 
 void ScrollBarCtrl::UpdateParts(s32 input, s32 touchY) {
     switch (input) {
-        case 0:
+        case SCROLL_BAR_INPUT_KNOB:
             if ((GetHeldKeys(&gInputMgr->mInput) & KEY_TOUCH) == 0) {
                 SetScrollArrowRestAnim(mArrows[0], 4);
             } else {
@@ -2137,10 +2137,10 @@ void ScrollBarCtrl::UpdateParts(s32 input, s32 touchY) {
                 SetScrollArrowRestAnim(mArrows[0], 5);
             }
             break;
-        case 1:
+        case SCROLL_BAR_INPUT_ROW_UP:
             PressScrollArrow(mArrows[1], 1, 0, 0);
             break;
-        case 2:
+        case SCROLL_BAR_INPUT_ROW_DOWN:
             PressScrollArrow(mArrows[2], 3, 0, 0);
             break;
     }
@@ -2205,7 +2205,7 @@ s32 ScrollBarCtrl::GetInput(s32 touchX, s32 touchY) {
     s32 i;
     if ((GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0) {
         if (IsPointInTouchArea(mArrows[0], touchX, touchY) != 0) {
-            return 0;
+            return SCROLL_BAR_INPUT_KNOB;
         }
     }
     if ((mArrowHeld == 0 && (GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0) ||
@@ -2222,16 +2222,16 @@ s32 ScrollBarCtrl::GetInput(s32 touchX, s32 touchY) {
         mArrowHeld = 0;
     }
     if ((GetRepeatKeys(&gInputMgr->mInput) & KEY_UP) != 0) {
-        return 1;
+        return SCROLL_BAR_INPUT_ROW_UP;
     }
     if ((GetRepeatKeys(&gInputMgr->mInput) & KEY_DOWN) != 0) {
-        return 2;
+        return SCROLL_BAR_INPUT_ROW_DOWN;
     }
     if ((GetRepeatKeys(&gInputMgr->mInput) & KEY_LEFT) != 0) {
-        return 3;
+        return SCROLL_BAR_INPUT_PAGE_UP;
     }
     if ((GetRepeatKeys(&gInputMgr->mInput) & KEY_RIGHT) != 0) {
-        return 4;
+        return SCROLL_BAR_INPUT_PAGE_DOWN;
     }
     return -1;
 }
@@ -2275,7 +2275,7 @@ DictionaryScrollBarCtrl::~DictionaryScrollBarCtrl() {
 
 void DictionaryScrollBarCtrl::UpdateParts(s32 input, s32 touchY) {
     switch (input) {
-        case 0:
+        case SCROLL_BAR_INPUT_KNOB:
             mScroll = ComputeScrollFromTouch(this, touchY, 65, 152);
             if (mScrollMax != 0) {
                 if ((u32) touchY < 65) {
@@ -2287,10 +2287,10 @@ void DictionaryScrollBarCtrl::UpdateParts(s32 input, s32 touchY) {
                 }
             }
             break;
-        case 1:
+        case SCROLL_BAR_INPUT_ROW_UP:
             PressScrollArrow(mArrows[1], 3, 0, -2);
             break;
-        case 2:
+        case SCROLL_BAR_INPUT_ROW_DOWN:
             PressScrollArrow(mArrows[2], 4, 0, 2);
             break;
     }
@@ -2355,7 +2355,7 @@ s32 DictionaryScrollBarCtrl::GetInput(s32 touchX, s32 touchY) {
     s32 i;
     if ((GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0) {
         if (IsPointInTouchArea(mArrows[0], touchX, touchY) != 0) {
-            return 0;
+            return SCROLL_BAR_INPUT_KNOB;
         }
     }
     if ((mArrowHeld == 0 && (GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0) ||
@@ -2372,16 +2372,16 @@ s32 DictionaryScrollBarCtrl::GetInput(s32 touchX, s32 touchY) {
         mArrowHeld = 0;
     }
     if ((GetRepeatKeys(&gInputMgr->mInput) & KEY_UP) != 0) {
-        return 1;
+        return SCROLL_BAR_INPUT_ROW_UP;
     }
     if ((GetRepeatKeys(&gInputMgr->mInput) & KEY_DOWN) != 0) {
-        return 2;
+        return SCROLL_BAR_INPUT_ROW_DOWN;
     }
     if ((GetRepeatKeys(&gInputMgr->mInput) & KEY_LEFT) != 0) {
-        return 3;
+        return SCROLL_BAR_INPUT_PAGE_UP;
     }
     if ((GetRepeatKeys(&gInputMgr->mInput) & KEY_RIGHT) != 0) {
-        return 4;
+        return SCROLL_BAR_INPUT_PAGE_DOWN;
     }
     return -1;
 }
@@ -8513,7 +8513,7 @@ s32 MenuFile::GetTouchedFileCursor() {
     }
     if ((GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) &&
         IsPointInTouchArea(&mCursors[2]->mCursorObj, touchX, touchY)) {
-        return 2;
+        return MENU_FILE_ACTION_TOUCH_ROW;
     }
     return -1;
 }
@@ -8521,25 +8521,25 @@ s32 MenuFile::GetTouchedFileCursor() {
 s32 MenuFile::GetFileKeyInput() {
     if (GetHeldKeys(&gInputMgr->mInput) & KEY_UP) {
         if (mRow != 0) {
-            return 5;
+            return MENU_FILE_ACTION_KEY_ROW;
         }
         if (mScroll != 0) {
-            return 3;
+            return MENU_FILE_ACTION_SCROLL_UP;
         }
     } else if (GetHeldKeys(&gInputMgr->mInput) & KEY_DOWN) {
         if (mRow < 6) {
-            return 5;
+            return MENU_FILE_ACTION_KEY_ROW;
         }
         if (mScroll + 7 < mListCount) {
-            return 4;
+            return MENU_FILE_ACTION_SCROLL_DOWN;
         }
     } else if (GetHeldKeys(&gInputMgr->mInput) & KEY_LEFT) {
         if (mScroll != 0) {
-            return 7;
+            return MENU_FILE_ACTION_PAGE_UP;
         }
     } else if (GetHeldKeys(&gInputMgr->mInput) & KEY_RIGHT) {
         if (mScroll + 7 < mListCount) {
-            return 6;
+            return MENU_FILE_ACTION_PAGE_DOWN;
         }
     }
     return -1;
@@ -8794,13 +8794,13 @@ void MenuFile::UpdatePageInput() {
         if (mDetailMovesRemaining != 2) {
             action = GetFileKeyInput();
             if (action != -1) {
-                if (mLastListAction == 5 && (u32) (action - 3) <= 1) {
+                if (mLastListAction == MENU_FILE_ACTION_KEY_ROW && (u32) (action - MENU_FILE_ACTION_SCROLL_UP) <= 1) {
                     mLastListAction = action;
                 }
             } else {
                 action = GetTouchedFileCursor();
             }
-            if (mLastListAction != action || action == 2) {
+            if (mLastListAction != action || action == MENU_FILE_ACTION_TOUCH_ROW) {
                 if (mDetailSlideState == MENU_FILE_DETAIL_SLIDE_STATE_HIDDEN) {
                     mDetailMovesRemaining = 2;
                     mDetailSlideState = MENU_FILE_DETAIL_SLIDE_STATE_SWAP;
@@ -8886,7 +8886,7 @@ void MenuFile::UpdateFileListInput() {
             }
         }
         if (action != -1) {
-            if (mLastListAction >= 3 && action < 3) {
+            if (mLastListAction >= MENU_FILE_ACTION_SCROLL_UP && action < MENU_FILE_ACTION_SCROLL_UP) {
                 if (mDetailSlideState == MENU_FILE_DETAIL_SLIDE_STATE_HIDE) {
                     mDetailMovesRemaining = 2;
                     mDetailSlideState = MENU_FILE_DETAIL_SLIDE_STATE_OUT;
@@ -8903,8 +8903,8 @@ void MenuFile::UpdateFileListInput() {
             }
         }
         switch (action) {
-            case 0:
-            case 3:
+            case MENU_FILE_ACTION_UP_ARROW:
+            case MENU_FILE_ACTION_SCROLL_UP:
                 PressCursorObj(&mCursors[0]->mCursorObj, 0, -2, 1, 0, 0);
                 ScrollFileList(-1);
                 PrintFileRows();
@@ -8918,8 +8918,8 @@ void MenuFile::UpdateFileListInput() {
                     StartDetailSlide(MENU_FILE_DETAIL_SLIDE_STATE_HIDE);
                 }
                 break;
-            case 1:
-            case 4:
+            case MENU_FILE_ACTION_DOWN_ARROW:
+            case MENU_FILE_ACTION_SCROLL_DOWN:
                 PressCursorObj(&mCursors[1]->mCursorObj, 0, 2, 1, 0, 0);
                 ScrollFileList(1);
                 PrintFileRows();
@@ -8934,7 +8934,7 @@ void MenuFile::UpdateFileListInput() {
                 }
                 break;
             // The touched row becomes the selected one.
-            case 2:
+            case MENU_FILE_ACTION_TOUCH_ROW:
                 row = (gInputMgr->mInput.mTouchY - 32) / 16;
                 mDetailMovesRemaining = 2;
                 if (mRow != row && mListEntries[mScroll + row] != 0) {
@@ -8949,7 +8949,7 @@ void MenuFile::UpdateFileListInput() {
                     mMenuFgm.Play(SE_OPEN_B);
                 }
                 break;
-            case 5:
+            case MENU_FILE_ACTION_KEY_ROW:
                 if (mRepeatedKeys & KEY_UP) {
                     row = mRow - 1;
                     if (mDetailMovesRemaining != 0) {
@@ -8975,7 +8975,7 @@ void MenuFile::UpdateFileListInput() {
                     mMenuFgm.Play(SE_OPEN_B);
                 }
                 break;
-            case 7:
+            case MENU_FILE_ACTION_PAGE_UP:
                 PressCursorObj(&mCursors[0]->mCursorObj, 0, -2, 1, 0, 0);
                 ScrollFileList(-7);
                 mRow = 0;
@@ -8990,7 +8990,7 @@ void MenuFile::UpdateFileListInput() {
                     StartDetailSlide(MENU_FILE_DETAIL_SLIDE_STATE_HIDE);
                 }
                 break;
-            case 6:
+            case MENU_FILE_ACTION_PAGE_DOWN:
                 PressCursorObj(&mCursors[1]->mCursorObj, 0, 2, 1, 0, 0);
                 ScrollFileList(7);
                 for (mRow = 6; mRow != 0; mRow--) {

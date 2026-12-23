@@ -825,6 +825,9 @@ struct TrialSecondSpawn {
     /* 6 */ s16 mMemberIndex;
 };
 
+// MapLoadParams::mUpdateMode: a map in MAP_UPDATE_MODE_IN_VIEW rests while it is out of view
+#define MAP_UPDATE_MODE_ALWAYS 1
+#define MAP_UPDATE_MODE_IN_VIEW 2
 struct MapLoadParams {
     /* 00 */ s32 mMapId;
     /* 04 */ s16 mMapMissionId;

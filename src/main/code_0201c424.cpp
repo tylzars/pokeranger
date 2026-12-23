@@ -191,7 +191,7 @@ Map *CreateMissionMap(MissionState *state) {
     } else {
         params.mMapId = MAP_FOREST_A;
     }
-    params.mUpdateMode = 2;
+    params.mUpdateMode = MAP_UPDATE_MODE_IN_VIEW;
     params.mReusesLoadedMap = 1;
     params.mIsFreeMode = state->mIsFreeMode;
     params.mIsCompe = 0;

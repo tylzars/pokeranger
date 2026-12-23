@@ -50,6 +50,9 @@ extern PokemonDataTable *gPokemonDataTable;
 class Player;
 
 // mKind values of a party member
+// Spawn character ids that mark the partner and the Pokemon over the party limit
+#define SPAWN_CHARACTER_ID_PARTNER 0xff00
+#define SPAWN_CHARACTER_ID_EXTRA_POKEMON 0xff02
 #define PARTY_MEMBER_POKEMON 1
 #define ZUKAN_STATE_NONE 0
 #define ZUKAN_STATE_SEEN 1
