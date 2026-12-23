@@ -300,8 +300,8 @@ void AddTrialCondition(Trial *trial, u16 kind, u16 variant, s32 arg1, s32 arg2, 
 
 enum Unk020a6d18E { Unk020a6d18E_0, Unk020a6d18E_1, Unk020a6d18E_2 };
 
-static inline Unk020f398cB *func_020a6d18_inline(Unk020a6d18E i) {
-    return &data_020f398c->mUnk_00[i];
+static inline PokemonDataEntry *func_020a6d18_inline(Unk020a6d18E i) {
+    return &gPokemonDataTable->mEntries[i];
 }
 
 BOOL UpdateTrialConditions(Trial *trial) {
@@ -326,7 +326,7 @@ BOOL UpdateTrialConditions(Trial *trial) {
         negated = condition->mCommand.mKind == 8 ? 1 : 0;
         switch (condition->mCommand.mVariant - 39) {
             case 0:
-                for (species = func_020a6d18_inline((Unk020a6d18E) condition->mCommand.mArg1)->mUnk_00->mUnk_22,
+                for (species = func_020a6d18_inline((Unk020a6d18E) condition->mCommand.mArg1)->mRecord->mUnk_22,
                     indexOrSpecies = 0;
                      indexOrSpecies < 32; indexOrSpecies++) {
                     if (species == trial->mRemovedRecords[indexOrSpecies].mSpeciesNo &&
@@ -339,7 +339,8 @@ BOOL UpdateTrialConditions(Trial *trial) {
                 }
                 break;
             case 1:
-                otherSpecies = data_020f398c->mUnk_00[func_020a8bb4(trial, condition->mCommand.mArg1)].mUnk_00->mUnk_22;
+                otherSpecies =
+                    gPokemonDataTable->mEntries[func_020a8bb4(trial, condition->mCommand.mArg1)].mRecord->mUnk_22;
                 character = (UnkStruct_020346f0 *) *trial->mMap->func_v10();
                 for (; character != NULL; character = character->mUnk_490) {
                     if (character->mKind != 3 && otherSpecies == character->vfunc_7()) {
@@ -378,7 +379,7 @@ BOOL UpdateTrialConditions(Trial *trial) {
                 break;
             case 4:
                 removedCount = 0;
-                removedSpecies = func_020a6d18_inline((Unk020a6d18E) condition->mCommand.mArg1)->mUnk_00->mUnk_22;
+                removedSpecies = func_020a6d18_inline((Unk020a6d18E) condition->mCommand.mArg1)->mRecord->mUnk_22;
                 for (indexOrSpecies = 0; indexOrSpecies < 32; indexOrSpecies++) {
                     if (removedSpecies == trial->mRemovedRecords[indexOrSpecies].mSpeciesNo &&
                         trial->mRemovedRecords[indexOrSpecies].mUnk_08 != 0) {
@@ -409,7 +410,7 @@ BOOL UpdateTrialConditions(Trial *trial) {
                 break;
             case 9:
                 activeCount = 0;
-                species = data_020f398c->mUnk_00[func_020a8bb4(trial, condition->mCommand.mArg1)].mUnk_00->mUnk_22;
+                species = gPokemonDataTable->mEntries[func_020a8bb4(trial, condition->mCommand.mArg1)].mRecord->mUnk_22;
                 character = (UnkStruct_020346f0 *) *trial->mMap->func_v10();
                 for (; character != NULL; character = character->mUnk_490) {
                     if (character->mKind != 3 && (character->mUnk_418 & 0x10) != 0 && species == character->vfunc_7()) {

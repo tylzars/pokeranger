@@ -56,629 +56,645 @@
 
 #pragma thumb on
 
-static const s32 data_020ddb08[8] = {0, -3217, -6434, -9651, 12868, 9651, 6434, 3217};
+static const s32 gDirectionAngles[8] = {0, -3217, -6434, -9651, 12868, 9651, 6434, 3217};
 
-static inline Vec3 func_0205a898_inline(Unk02040018E *b, s32 x, s32 z) {
-    Vec3 t = b->mUnk_19ec;
-    t.x += x << 9;
-    t.z += z << 9;
-    return t;
+static inline Vec3 GetPlayerSpawnPosition(Unk02040018E *map, s32 x, s32 z) {
+    Vec3 position = map->mUnk_19ec;
+    position.x += x << 9;
+    position.z += z << 9;
+    return position;
 }
 
-static inline Vec3 func_0205abc8_inline(Unk02040018E *e, s32 c, s32 d) {
-    Vec3 t = e->mUnk_19ec;
-    t.x += c << 9;
-    t.z += d << 9;
-    return t;
+static inline Vec3 GetSpawnPosition(Unk02040018E *map, s32 x, s32 z) {
+    Vec3 position = map->mUnk_19ec;
+    position.x += x << 9;
+    position.z += z << 9;
+    return position;
 }
 
-s32 func_0205b688(s32 a) {
-    if (a < 0 || a > 7) {
-        a = 4;
+s32 GetDirectionAngle(s32 direction) {
+    if (direction < 0 || direction > 7) {
+        direction = 4;
     }
-    return data_020ddb08[a];
+    return gDirectionAngles[direction];
 }
 
-s32 func_0205b654(s32 a) {
-    s32 r = a * 0x3244 / 180;
-    if (r > 0x3244) {
-        r -= 0x6488;
-    } else if (r < -0x3244) {
-        r += 0x6488;
+s32 GetAngleFromDegrees(s32 degrees) {
+    s32 angle = degrees * 0x3244 / 180;
+    if (angle > 0x3244) {
+        angle -= 0x6488;
+    } else if (angle < -0x3244) {
+        angle += 0x6488;
     }
-    return r;
+    return angle;
 }
 
-s32 func_0205b5fc(MapSpawnSlot *a, Map *b, s32 c, s32 d) {
-    Vec3 u = func_0205abc8_inline((Unk02040018E *) b, c, d);
-    if (b->vfunc_13(&u) == 0) {
-        a->mEnabled = 0;
-        return 0;
+// Disables the slot when the map rejects its position.
+s32 CheckSpawnSlotPosition(MapSpawnSlot *slot, Map *map, s32 x, s32 z) {
+    Vec3 position = GetSpawnPosition((Unk02040018E *) map, x, z);
+    if (map->vfunc_13(&position) == 0) {
+        slot->mEnabled = 0;
+        return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
-void func_0205b5e4(MapSpawnSlot *a) {
-    a->mPlayerSpawn = 0;
-    a->mCharacterSpawn = 0;
-    a->mEnabled = 0;
-    a->mRespawnTimer = 0;
-    a->mSpawnId = -1;
-    a->mUnk_14 = 0;
-    a->mCharacter.mUnk_00 = 0;
-    a->mUnk_16 = 0;
-    a->mScriptId = 0;
+void ConstructSpawnSlot(MapSpawnSlot *slot) {
+    slot->mPlayerSpawn = NULL;
+    slot->mCharacterSpawn = NULL;
+    slot->mEnabled = 0;
+    slot->mRespawnTimer = 0;
+    slot->mSpawnId = -1;
+    slot->mUnk_14 = 0;
+    slot->mCharacter.mUnk_00 = NULL;
+    slot->mUnk_16 = 0;
+    slot->mScriptId = 0;
 }
 
-void func_0205b5cc(MapSpawnSlot *a, MapSpawnMgr *b, Map *c, s32 d) {
-    a->mPlayerSpawn = 0;
-    a->mCharacterSpawn = 0;
-    a->mUnk_0c = 0;
-    a->mEnabled = 0;
-    a->mRespawnTimer = 0;
-    a->mSpawnId = d;
-    a->mUnk_14 = 0;
-    a->mCharacter.mUnk_00 = 0;
-    a->mUnk_16 = 0;
-    a->mScriptId = 0;
+void InitEmptySpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, Map *map, s32 slotId) {
+    slot->mPlayerSpawn = NULL;
+    slot->mCharacterSpawn = NULL;
+    slot->mUnk_0c = 0;
+    slot->mEnabled = 0;
+    slot->mRespawnTimer = 0;
+    slot->mSpawnId = slotId;
+    slot->mUnk_14 = 0;
+    slot->mCharacter.mUnk_00 = NULL;
+    slot->mUnk_16 = 0;
+    slot->mScriptId = 0;
 }
 
-MapSpawnSlot *func_0205b3ec(MapSpawnSlot *a, MapSpawnMgr *b, MapObjectSpawn *c, Map *d, s32 e) {
-    MapObjectSpawnOption *p;
-    Unk02003260A *o;
-    s32 f;
-    u16 t;
-    a->mPlayerSpawn = 0;
-    a->mCharacterSpawn = 0;
-    a->mUnk_0c = 0;
-    a->mEnabled = 1;
-    a->mRespawnTimer = 0;
-    a->mSpawnId = e;
-    a->mUnk_14 = 0;
-    a->mCharacter.mUnk_00 = 0;
-    if (c == 0) {
-        return a;
+MapSpawnSlot *InitObjectSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, MapObjectSpawn *spawn, Map *map,
+                                  s32 slotId) {
+    MapObjectSpawnOption *option;
+    Unk02003260A *character;
+    s32 scriptId;
+    u16 progress;
+    slot->mPlayerSpawn = NULL;
+    slot->mCharacterSpawn = NULL;
+    slot->mUnk_0c = 0;
+    slot->mEnabled = 1;
+    slot->mRespawnTimer = 0;
+    slot->mSpawnId = slotId;
+    slot->mUnk_14 = 0;
+    slot->mCharacter.mUnk_00 = NULL;
+    if (spawn == 0) {
+        return slot;
     }
-    if (func_0205b5fc(a, d, c->mX, c->mZ) == 0) {
-        return a;
+    if (CheckSpawnSlotPosition(slot, map, spawn->mX, spawn->mZ) == 0) {
+        return slot;
     }
-    t = b->mMissionProgress;
-    if (c->mProgressBounds == (SPAWN_HAS_START | SPAWN_HAS_END) && c->mStartProgress >= c->mEndProgress) {
-        if (c->mStartProgress > t && c->mEndProgress <= t) {
-            return a;
+    progress = manager->mMissionProgress;
+    if (spawn->mProgressBounds == (SPAWN_HAS_START | SPAWN_HAS_END) && spawn->mStartProgress >= spawn->mEndProgress) {
+        if (spawn->mStartProgress > progress && spawn->mEndProgress <= progress) {
+            return slot;
         }
     } else {
-        if ((c->mProgressBounds & SPAWN_HAS_START) != 0 && c->mStartProgress > t) {
-            return a;
+        if ((spawn->mProgressBounds & SPAWN_HAS_START) != 0 && spawn->mStartProgress > progress) {
+            return slot;
         }
-        if ((c->mProgressBounds & SPAWN_HAS_END) != 0 && c->mEndProgress <= t) {
-            return a;
+        if ((spawn->mProgressBounds & SPAWN_HAS_END) != 0 && spawn->mEndProgress <= progress) {
+            return slot;
         }
     }
-    if (c->mKind == SPAWN_KIND_YAKUMONO) {
-        func_0205af0c(a, c->mId, c->mX, c->mZ, (Unk02040018E *) d, e, b);
-    } else if (c->mKind == SPAWN_KIND_POKEMON) {
-        p = c->mOption;
-        if (p != 0) {
-            o = 0;
-            if (p->mUnk_00 != 0) {
-                o = func_0205ae30(a, c->mId, c->mX, c->mZ, 0, (Unk02040018E *) d, e, p->mUnk_00, p->mUnk_02);
-            } else if (p->mUnk_01 != 0) {
-                o = func_0205ae30(a, c->mId, c->mX, c->mZ, 0, (Unk02040018E *) d, e, 2, p->mUnk_02);
-            } else if (p->mUnk_04 != 0) {
-                o = func_0205ad54(a, c->mId, c->mX, c->mZ, (Unk02040018E *) d, e, p->mUnk_04, p->mHeight);
-            } else if (p->mUnk_05 != 0) {
-                o = func_0205ac88(a, c->mId, c->mX, c->mZ, (Unk02040018E *) d, e, p->mUnk_02);
+    if (spawn->mKind == SPAWN_KIND_YAKUMONO) {
+        SpawnYakumono(slot, spawn->mId, spawn->mX, spawn->mZ, (Unk02040018E *) map, slotId, manager);
+    } else if (spawn->mKind == SPAWN_KIND_POKEMON) {
+        option = spawn->mOption;
+        if (option != NULL) {
+            character = NULL;
+            if (option->mUnk_00 != 0) {
+                character = SpawnPokemon(slot, spawn->mId, spawn->mX, spawn->mZ, 0, (Unk02040018E *) map, slotId,
+                                         option->mUnk_00, option->mUnk_02);
+            } else if (option->mUnk_01 != 0) {
+                character = SpawnPokemon(slot, spawn->mId, spawn->mX, spawn->mZ, 0, (Unk02040018E *) map, slotId, 2,
+                                         option->mUnk_02);
+            } else if (option->mUnk_04 != 0) {
+                character = SpawnRaisedPokemon(slot, spawn->mId, spawn->mX, spawn->mZ, (Unk02040018E *) map, slotId,
+                                               option->mUnk_04, option->mHeight);
+            } else if (option->mUnk_05 != 0) {
+                character = SpawnState18Pokemon(slot, spawn->mId, spawn->mX, spawn->mZ, (Unk02040018E *) map, slotId,
+                                                option->mUnk_02);
             }
-            if (o != 0) {
-                if (p->mUnk_08 == 2) {
-                    ((UnkStruct_020346f0 *) o)->SetIgnoresHomeArea(0);
-                } else if (p->mUnk_08 == 1) {
-                    ((UnkStruct_020346f0 *) o)->SetIgnoresHomeArea(1);
+            if (character != NULL) {
+                if (option->mUnk_08 == 2) {
+                    ((UnkStruct_020346f0 *) character)->SetIgnoresHomeArea(0);
+                } else if (option->mUnk_08 == 1) {
+                    ((UnkStruct_020346f0 *) character)->SetIgnoresHomeArea(1);
                 }
             }
         } else {
-            func_0205ae30(a, c->mId, c->mX, c->mZ, 0, (Unk02040018E *) d, e, 0, 0);
+            SpawnPokemon(slot, spawn->mId, spawn->mX, spawn->mZ, 0, (Unk02040018E *) map, slotId, 0, 0);
         }
-    } else if (c->mKind == 2) {
-        func_0205b10c(a, b, c, d, e);
-    } else if (c->mKind == SPAWN_KIND_ITEM) {
-        func_0205abc8(a, c->mId, c->mX, c->mZ, (Unk02040018E *) d, e);
+    } else if (spawn->mKind == 2) {
+        InitGeneListSpawnSlot(slot, manager, spawn, map, slotId);
+    } else if (spawn->mKind == SPAWN_KIND_ITEM) {
+        SpawnItem(slot, spawn->mId, spawn->mX, spawn->mZ, (Unk02040018E *) map, slotId);
     }
-    o = IsCharacterHandleValid(&a->mCharacter) != 0 ? a->mCharacter.mUnk_00 : 0;
-    if (o != 0) {
-        if (c->mUnk_04 != 0) {
-            o->mUnk_478 = c->mUnk_04;
+    character = IsCharacterHandleValid(&slot->mCharacter) != 0 ? slot->mCharacter.mUnk_00 : NULL;
+    if (character != NULL) {
+        if (spawn->mUnk_04 != 0) {
+            character->mUnk_478 = spawn->mUnk_04;
         }
-        f = func_0201ad40(gMissionData, o);
-        if (f > 0) {
-            SetCharacterScript(data_020f1884, o, f);
+        scriptId = func_0201ad40(gMissionData, character);
+        if (scriptId > 0) {
+            SetCharacterScript(data_020f1884, character, scriptId);
         }
-        a->mUnk_16 = c->mUnk_04;
-        a->mScriptId = f;
+        slot->mUnk_16 = spawn->mUnk_04;
+        slot->mScriptId = scriptId;
     }
-    return a;
+    return slot;
 }
 
-MapSpawnSlot *func_0205b38c(MapSpawnSlot *a, MapSpawnMgr *b, PlayerSpawn *c, Map *d, s32 e) {
-    Unk02003260A *o;
-    a->mPlayerSpawn = c;
-    a->mCharacterSpawn = 0;
-    a->mUnk_0c = 0;
-    a->mEnabled = 1;
-    a->mRespawnTimer = 0;
-    a->mSpawnId = e;
-    a->mUnk_14 = 0;
-    a->mCharacter.mUnk_00 = 0;
-    if (func_0205b5fc(a, d, c->mX, c->mZ) == 0) {
-        return a;
+MapSpawnSlot *InitPlayerSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, PlayerSpawn *spawn, Map *map, s32 slotId) {
+    Unk02003260A *character;
+    slot->mPlayerSpawn = spawn;
+    slot->mCharacterSpawn = 0;
+    slot->mUnk_0c = 0;
+    slot->mEnabled = 1;
+    slot->mRespawnTimer = 0;
+    slot->mSpawnId = slotId;
+    slot->mUnk_14 = 0;
+    slot->mCharacter.mUnk_00 = NULL;
+    if (CheckSpawnSlotPosition(slot, map, spawn->mX, spawn->mZ) == 0) {
+        return slot;
     }
-    o = func_0205a898(a, (Unk02040018E *) d, e);
-    if (o != 0) {
-        if (c->mScriptId != 0) {
-            SetCharacterScript(data_020f1884, o, c->mScriptId);
+    character = UpdatePlayerSpawnSlot(slot, (Unk02040018E *) map, slotId);
+    if (character != NULL) {
+        if (spawn->mScriptId != 0) {
+            SetCharacterScript(data_020f1884, character, spawn->mScriptId);
         }
-        a->mUnk_16 = 0;
-        a->mScriptId = c->mScriptId;
+        slot->mUnk_16 = 0;
+        slot->mScriptId = spawn->mScriptId;
     }
-    return a;
+    return slot;
 }
 
-MapSpawnSlot *func_0205b184(MapSpawnSlot *a, MapSpawnMgr *b, CharacterSpawn *c, Map *d, s32 e) {
-    Unk02003260A *o;
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 f;
-    a->mPlayerSpawn = 0;
-    a->mCharacterSpawn = c;
-    a->mUnk_0c = 0;
-    a->mEnabled = 1;
-    a->mRespawnTimer = 0;
-    a->mSpawnId = e;
-    a->mUnk_14 = 0;
-    a->mCharacter.mUnk_00 = 0;
-    if (func_0205b5fc(a, d, c->mX, c->mZ) == 0) {
-        return a;
+MapSpawnSlot *InitCharacterSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, CharacterSpawn *spawn, Map *map,
+                                     s32 slotId) {
+    Unk02003260A *character;
+    s32 allMet;
+    s32 thirdMet;
+    s32 secondMet;
+    s32 firstMet;
+    s32 scriptId;
+    slot->mPlayerSpawn = NULL;
+    slot->mCharacterSpawn = spawn;
+    slot->mUnk_0c = 0;
+    slot->mEnabled = 1;
+    slot->mRespawnTimer = 0;
+    slot->mSpawnId = slotId;
+    slot->mUnk_14 = 0;
+    slot->mCharacter.mUnk_00 = NULL;
+    if (CheckSpawnSlotPosition(slot, map, spawn->mX, spawn->mZ) == 0) {
+        return slot;
     }
-    o = 0;
-    if (c->mPlayerId != 0) {
-        o = func_0205a898(a, (Unk02040018E *) d, e);
+    character = NULL;
+    if (spawn->mPlayerId != 0) {
+        character = UpdatePlayerSpawnSlot(slot, (Unk02040018E *) map, slotId);
     } else {
-        v1 = 0;
-        v2 = 0;
-        v3 = 0;
-        v4 = 0;
-        if (gMissionState != 0) {
-            if (CheckCondition(gMissionState, &c->mFirstCondition) != 0) {
-                v4 = 1;
+        allMet = 0;
+        thirdMet = 0;
+        secondMet = 0;
+        firstMet = 0;
+        if (gMissionState != NULL) {
+            if (CheckCondition(gMissionState, &spawn->mFirstCondition) != 0) {
+                firstMet = 1;
             }
         }
-        if (v4 != 0) {
-            if (CheckCondition(gMissionState, &c->mSecondCondition) != 0) {
-                v3 = 1;
+        if (firstMet != 0) {
+            if (CheckCondition(gMissionState, &spawn->mSecondCondition) != 0) {
+                secondMet = 1;
             }
         }
-        if (v3 != 0) {
-            if (CheckCondition(gMissionState, &c->mThirdCondition) != 0) {
-                v2 = 1;
+        if (secondMet != 0) {
+            if (CheckCondition(gMissionState, &spawn->mThirdCondition) != 0) {
+                thirdMet = 1;
             }
         }
-        if (v2 != 0) {
-            if (CheckCondition(gMissionState, &c->mFourthCondition) != 0) {
-                v1 = 1;
+        if (thirdMet != 0) {
+            if (CheckCondition(gMissionState, &spawn->mFourthCondition) != 0) {
+                allMet = 1;
             }
         }
-        if (v1 != 0) {
-            if (c->mPokemonId != 0) {
-                o = func_0205ae30(a, c->mPokemonId, c->mX, c->mZ, c->mHeadingDegrees, (Unk02040018E *) d, e,
-                                  (c->mFlags & 1) != 0 ? 1 : 0, 0);
-                if (o != 0) {
-                    if ((c->mFlags & 2) != 0) {
-                        o->mUnk_418 |= 0x80000;
+        if (allMet != 0) {
+            if (spawn->mPokemonId != 0) {
+                character = SpawnPokemon(slot, spawn->mPokemonId, spawn->mX, spawn->mZ, spawn->mHeadingDegrees,
+                                         (Unk02040018E *) map, slotId, (spawn->mFlags & 1) != 0 ? 1 : 0, 0);
+                if (character != NULL) {
+                    if ((spawn->mFlags & 2) != 0) {
+                        character->mUnk_418 |= 0x80000;
                     }
-                    if ((c->mFlags & 8) != 0) {
-                        o->mUnk_418 |= 0x1000000;
+                    if ((spawn->mFlags & 8) != 0) {
+                        character->mUnk_418 |= 0x1000000;
                     }
-                    if ((c->mFlags & 4) != 0) {
-                        o->mUnk_2fc.mDisabled = 1;
+                    if ((spawn->mFlags & 4) != 0) {
+                        character->mUnk_2fc.mDisabled = 1;
                     }
-                    if ((c->mFlags & 0x100) != 0) {
-                        o->mUnk_418 |= 0x200000;
+                    if ((spawn->mFlags & 0x100) != 0) {
+                        character->mUnk_418 |= 0x200000;
                     }
-                    if ((c->mFlags & 0x10) != 0) {
-                        ((UnkStruct_020346f0 *) o)->SetIgnoresHomeArea(0);
-                    } else if ((c->mFlags & 0x20) != 0) {
-                        ((UnkStruct_020346f0 *) o)->SetIgnoresHomeArea(1);
+                    if ((spawn->mFlags & 0x10) != 0) {
+                        ((UnkStruct_020346f0 *) character)->SetIgnoresHomeArea(0);
+                    } else if ((spawn->mFlags & 0x20) != 0) {
+                        ((UnkStruct_020346f0 *) character)->SetIgnoresHomeArea(1);
                     }
                 }
-            } else if (c->mYakumonoId != 0) {
-                o = func_0205af0c(a, c->mYakumonoId, c->mX, c->mZ, (Unk02040018E *) d, e, b);
-            } else if (c->mItemId != 0) {
-                o = func_0205abc8(a, c->mItemId, c->mX, c->mZ, (Unk02040018E *) d, e);
+            } else if (spawn->mYakumonoId != 0) {
+                character = SpawnYakumono(slot, spawn->mYakumonoId, spawn->mX, spawn->mZ, (Unk02040018E *) map, slotId,
+                                          manager);
+            } else if (spawn->mItemId != 0) {
+                character = SpawnItem(slot, spawn->mItemId, spawn->mX, spawn->mZ, (Unk02040018E *) map, slotId);
             }
         }
     }
-    if (o != 0) {
-        if (c->mUnk_08 != 0) {
-            o->mUnk_478 = c->mUnk_08;
+    if (character != NULL) {
+        if (spawn->mUnk_08 != 0) {
+            character->mUnk_478 = spawn->mUnk_08;
         }
-        f = func_0201ad40(gMissionData, o);
-        if (f == 0) {
-            f = c->mScriptId;
+        scriptId = func_0201ad40(gMissionData, character);
+        if (scriptId == 0) {
+            scriptId = spawn->mScriptId;
         }
-        if (f > 0) {
-            SetCharacterScript(data_020f1884, o, f);
+        if (scriptId > 0) {
+            SetCharacterScript(data_020f1884, character, scriptId);
         }
-        a->mUnk_16 = c->mUnk_08;
-        a->mScriptId = f;
+        slot->mUnk_16 = spawn->mUnk_08;
+        slot->mScriptId = scriptId;
     }
-    return a;
+    return slot;
 }
 
-void *func_0205b154(MapSpawnSlot *t) {
-    Unk02003260A *o;
-    if (IsCharacterHandleValid(&t->mCharacter) != 0) {
-        o = IsCharacterHandleValid(&t->mCharacter) != 0 ? t->mCharacter.mUnk_00 : 0;
-        if (o != 0) {
-            o->vfunc_04();
+void *DestructSpawnSlot(MapSpawnSlot *slot) {
+    Unk02003260A *character;
+    if (IsCharacterHandleValid(&slot->mCharacter) != 0) {
+        character = IsCharacterHandleValid(&slot->mCharacter) != 0 ? slot->mCharacter.mUnk_00 : NULL;
+        if (character != NULL) {
+            character->vfunc_04();
         }
     }
-    return t;
+    return slot;
 }
 
-Vec3 func_0205b12c(s32 a) {
-    return gGameData->mParties[a].mPosition;
+Vec3 GetPartyPosition(s32 party) {
+    return gGameData->mParties[party].mPosition;
 }
 
-void func_0205b10c(MapSpawnSlot *a, MapSpawnMgr *b, MapObjectSpawn *c, Map *d, s32 e) {
-    b->mUnk_08.mUnk_08[c->mId].mUnk_04 = 1;
-    a->mPokemonId = PickGeneListItem(gGeneList, c->mId);
+// Sets up a slot that draws its Pokemon from a gene list.
+void InitGeneListSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, MapObjectSpawn *spawn, Map *map, s32 slotId) {
+    manager->mUnk_08.mUnk_08[spawn->mId].mUnk_04 = 1;
+    slot->mPokemonId = PickGeneListItem(gGeneList, spawn->mId);
 }
 
-Unk02003260A *func_0205afc8(MapSpawnSlot *a, MapSpawnMgr *b, MapObjectSpawn *c, Unk02040018E *d, s32 e) {
-    MapObjectSpawnOption *p;
-    Unk02003260A *o;
-    s32 f;
-    s32 n;
-    if (a->mPokemonId != 0) {
-        n = c->mId;
-        f = 0;
-        if (b->mUnk_08.mUnk_08[n].mUnk_00 != 0 && b->mUnk_08.mUnk_08[n].mUnk_02 == 0) {
-            f = 1;
+Unk02003260A *SpawnGeneListPokemon(MapSpawnSlot *slot, MapSpawnMgr *manager, MapObjectSpawn *spawn, Unk02040018E *map,
+                                   s32 slotId) {
+    MapObjectSpawnOption *option;
+    Unk02003260A *character;
+    s32 ready;
+    s32 value;
+    if (slot->mPokemonId != 0) {
+        value = spawn->mId;
+        ready = 0;
+        if (manager->mUnk_08.mUnk_08[value].mUnk_00 != 0 && manager->mUnk_08.mUnk_08[value].mUnk_02 == 0) {
+            ready = 1;
         }
-        if (f != 0) {
-            if (a->mUnk_0c != 0) {
-                if (CanPickGeneListItem(&b->mUnk_08, n) != 0) {
-                    a->mPokemonId = PickGeneListItem(gGeneList, c->mId);
-                    if (a->mPokemonId == 0) {
-                        return 0;
+        if (ready != 0) {
+            if (slot->mUnk_0c != 0) {
+                if (CanPickGeneListItem(&manager->mUnk_08, value) != 0) {
+                    slot->mPokemonId = PickGeneListItem(gGeneList, spawn->mId);
+                    if (slot->mPokemonId == 0) {
+                        return NULL;
                     }
-                    a->mUnk_0c = 0;
+                    slot->mUnk_0c = 0;
                 } else {
-                    return 0;
+                    return NULL;
                 }
             }
-            p = c->mOption;
-            if (p != 0) {
-                if (p->mUnk_00 != 0) {
-                    o = func_0205ae30(a, a->mPokemonId, c->mX, c->mZ, 0, d, e, p->mUnk_00, p->mUnk_02);
-                } else if (p->mUnk_01 != 0) {
-                    o = func_0205ae30(a, a->mPokemonId, c->mX, c->mZ, 0, d, e, 1, 0);
-                } else if (p->mUnk_05 != 0) {
-                    o = func_0205ac88(a, a->mPokemonId, c->mX, c->mZ, d, e, p->mUnk_02);
+            option = spawn->mOption;
+            if (option != NULL) {
+                if (option->mUnk_00 != 0) {
+                    character = SpawnPokemon(slot, slot->mPokemonId, spawn->mX, spawn->mZ, 0, map, slotId,
+                                             option->mUnk_00, option->mUnk_02);
+                } else if (option->mUnk_01 != 0) {
+                    character = SpawnPokemon(slot, slot->mPokemonId, spawn->mX, spawn->mZ, 0, map, slotId, 1, 0);
+                } else if (option->mUnk_05 != 0) {
+                    character =
+                        SpawnState18Pokemon(slot, slot->mPokemonId, spawn->mX, spawn->mZ, map, slotId, option->mUnk_02);
                 } else {
-                    o = func_0205ae30(a, a->mPokemonId, c->mX, c->mZ, 0, d, e, 0, 0);
+                    character = SpawnPokemon(slot, slot->mPokemonId, spawn->mX, spawn->mZ, 0, map, slotId, 0, 0);
                 }
             } else {
-                o = func_0205ae30(a, a->mPokemonId, c->mX, c->mZ, 0, d, e, 0, 0);
+                character = SpawnPokemon(slot, slot->mPokemonId, spawn->mX, spawn->mZ, 0, map, slotId, 0, 0);
             }
-            if (o != 0) {
-                n = func_0201ad40(gMissionData, o);
-                if (n > 0) {
-                    SetCharacterScript(data_020f1884, o, n);
+            if (character != NULL) {
+                value = func_0201ad40(gMissionData, character);
+                if (value > 0) {
+                    SetCharacterScript(data_020f1884, character, value);
                 }
-                a->mUnk_16 = 0;
-                a->mScriptId = n;
+                slot->mUnk_16 = 0;
+                slot->mScriptId = value;
             }
-            return o;
+            return character;
         }
     }
-    return 0;
+    return NULL;
 }
 
-Unk02003260A *func_0205af0c(MapSpawnSlot *a, s32 b, s32 c, s32 d, Unk02040018E *e, s32 f, MapSpawnMgr *g) {
-    Unk02040018R s;
-    Unk02003260A *o;
-    Unk02092d04K *q;
-    if (b != 0) {
-        q = FindMapObjectData(gMapObjectRecords, e->mUnk_08, f);
-        if (q != 0) {
-            if (q->mUnk_04 == 5) {
-                return 0;
+Unk02003260A *SpawnYakumono(MapSpawnSlot *slot, s32 yakumonoId, s32 x, s32 z, Unk02040018E *map, s32 slotId,
+                            MapSpawnMgr *manager) {
+    Unk02040018R params;
+    Unk02003260A *object;
+    Unk02092d04K *record;
+    if (yakumonoId != 0) {
+        record = FindMapObjectData(gMapObjectRecords, map->mUnk_08, slotId);
+        if (record != NULL) {
+            if (record->mUnk_04 == 5) {
+                return NULL;
             }
-            if (q->mUnk_08 != -1) {
-                func_02058dcc(g, q->mUnk_08);
+            if (record->mUnk_08 != -1) {
+                func_02058dcc(manager, record->mUnk_08);
             }
         }
-        s.mUnk_00 = b;
-        Vec3 u = func_0205abc8_inline(e, c, d);
-        s.mUnk_04.x = u.x;
-        s.mUnk_04.y = u.y;
-        s.mUnk_04.z = u.z;
-        s.mUnk_10 = e->mUnk_08;
-        s.mUnk_12 = f;
-        o = (Unk02003260A *) new (func_020038b0(data_020f1884)) Yakumono(&s, e);
-        SetCharacterHandle(&a->mCharacter, o);
-        return o;
+        params.mUnk_00 = yakumonoId;
+        Vec3 position = GetSpawnPosition(map, x, z);
+        params.mUnk_04.x = position.x;
+        params.mUnk_04.y = position.y;
+        params.mUnk_04.z = position.z;
+        params.mUnk_10 = map->mUnk_08;
+        params.mUnk_12 = slotId;
+        object = (Unk02003260A *) new (func_020038b0(data_020f1884)) Yakumono(&params, map);
+        SetCharacterHandle(&slot->mCharacter, object);
+        return object;
     }
-    return 0;
+    return NULL;
 }
 
-Unk02003260A *func_0205ae30(MapSpawnSlot *a, s32 b, s32 c, s32 d, s32 e, Unk02040018E *f, s32 g, s32 h, s32 i) {
-    Unk02040018S s;
-    Unk02003260A *o;
-    s32 n;
-    s.mUnk_00 = b;
-    s.mUnk_04 = 0;
-    s.mUnk_08 = 0;
-    Vec3 u = func_0205abc8_inline(f, c, d);
-    s.mUnk_0c.x = u.x;
-    s.mUnk_0c.y = u.y;
-    s.mUnk_0c.z = u.z;
-    s.mUnk_18 = func_0205b654(e);
-    s.mUnk_1c = 0;
-    s.mUnk_20 = 1;
-    s.mUnk_24 = f->mUnk_08;
-    s.mUnk_26 = g;
-    s.mUnk_28 = 1;
-    s.mUnk_2c = 0;
-    s.mUnk_2a = 0;
-    o = (Unk02003260A *) new (func_020038b0(data_020f1884)) Pokemon(&s, f);
-    if (h == 1) {
-        ((UnkStruct_020346f0 *) o)->SetState21();
-    } else if (h == 2) {
-        ((UnkStruct_020346f0 *) o)->SetState21WithAngle(func_0205b688(i));
+Unk02003260A *SpawnPokemon(MapSpawnSlot *slot, s32 pokemonId, s32 x, s32 z, s32 degrees, Unk02040018E *map, s32 slotId,
+                           s32 mode, s32 direction) {
+    Unk02040018S params;
+    Unk02003260A *character;
+    s32 index;
+    params.mUnk_00 = pokemonId;
+    params.mUnk_04 = 0;
+    params.mUnk_08 = 0;
+    Vec3 position = GetSpawnPosition(map, x, z);
+    params.mUnk_0c.x = position.x;
+    params.mUnk_0c.y = position.y;
+    params.mUnk_0c.z = position.z;
+    params.mUnk_18 = GetAngleFromDegrees(degrees);
+    params.mUnk_1c = 0;
+    params.mUnk_20 = 1;
+    params.mUnk_24 = map->mUnk_08;
+    params.mUnk_26 = slotId;
+    params.mUnk_28 = 1;
+    params.mUnk_2c = 0;
+    params.mUnk_2a = 0;
+    character = (Unk02003260A *) new (func_020038b0(data_020f1884)) Pokemon(&params, map);
+    if (mode == 1) {
+        ((UnkStruct_020346f0 *) character)->SetState21();
+    } else if (mode == 2) {
+        ((UnkStruct_020346f0 *) character)->SetState21WithAngle(GetDirectionAngle(direction));
     }
-    n = o->vfunc_1c();
-    if (f->mUnk_1a38 != 0) {
-        f->mUnk_1a38[n] = f->mUnk_1a38[n] & 1;
+    index = character->vfunc_1c();
+    if (map->mUnk_1a38 != NULL) {
+        map->mUnk_1a38[index] = map->mUnk_1a38[index] & 1;
     }
-    SetCharacterHandle(&a->mCharacter, o);
-    return o;
+    SetCharacterHandle(&slot->mCharacter, character);
+    return character;
 }
 
-Unk02003260A *func_0205ad54(MapSpawnSlot *a, s32 b, s32 c, s32 d, Unk02040018E *e, s32 f, s32 g, s32 h) {
-    Vec3 u = func_0205abc8_inline(e, c, d);
-    Unk02040018S s;
-    Unk02003260A *o;
-    s32 n;
-    u.y += h << 9;
-    s.mUnk_00 = b;
-    s.mUnk_04 = 0;
-    s.mUnk_08 = 0;
-    s.mUnk_0c.x = u.x;
-    s.mUnk_0c.y = u.y;
-    s.mUnk_0c.z = u.z;
-    s.mUnk_18 = 0x3244;
-    s.mUnk_1c = 0;
-    s.mUnk_20 = 1;
-    s.mUnk_24 = e->mUnk_08;
-    s.mUnk_26 = f;
-    s.mUnk_28 = 1;
-    s.mUnk_2c = 0;
-    s.mUnk_2a = 0;
-    o = (Unk02003260A *) new (func_020038b0(data_020f1884)) Pokemon(&s, e);
-    if (g == 1) {
-        ((UnkStruct_020346f0 *) o)->SetState21WithBit6();
-    } else if (g == 2) {
-        ((UnkStruct_020346f0 *) o)->SetState21WithBit7();
+Unk02003260A *SpawnRaisedPokemon(MapSpawnSlot *slot, s32 pokemonId, s32 x, s32 z, Unk02040018E *map, s32 slotId,
+                                 s32 mode, s32 height) {
+    Vec3 position = GetSpawnPosition(map, x, z);
+    Unk02040018S params;
+    Unk02003260A *character;
+    s32 index;
+    position.y += height << 9;
+    params.mUnk_00 = pokemonId;
+    params.mUnk_04 = 0;
+    params.mUnk_08 = 0;
+    params.mUnk_0c.x = position.x;
+    params.mUnk_0c.y = position.y;
+    params.mUnk_0c.z = position.z;
+    params.mUnk_18 = 0x3244;
+    params.mUnk_1c = 0;
+    params.mUnk_20 = 1;
+    params.mUnk_24 = map->mUnk_08;
+    params.mUnk_26 = slotId;
+    params.mUnk_28 = 1;
+    params.mUnk_2c = 0;
+    params.mUnk_2a = 0;
+    character = (Unk02003260A *) new (func_020038b0(data_020f1884)) Pokemon(&params, map);
+    if (mode == 1) {
+        ((UnkStruct_020346f0 *) character)->SetState21WithBit6();
+    } else if (mode == 2) {
+        ((UnkStruct_020346f0 *) character)->SetState21WithBit7();
     }
-    n = o->vfunc_1c();
-    if (e->mUnk_1a38 != 0) {
-        e->mUnk_1a38[n] = e->mUnk_1a38[n] & 1;
+    index = character->vfunc_1c();
+    if (map->mUnk_1a38 != NULL) {
+        map->mUnk_1a38[index] = map->mUnk_1a38[index] & 1;
     }
-    SetCharacterHandle(&a->mCharacter, o);
-    return o;
+    SetCharacterHandle(&slot->mCharacter, character);
+    return character;
 }
 
-Unk02003260A *func_0205ac88(MapSpawnSlot *a, s32 b, s32 c, s32 d, Unk02040018E *e, s32 f, s32 g) {
-    Unk02040018S s;
-    Unk02003260A *o;
-    s32 n;
-    s.mUnk_00 = b;
-    s.mUnk_04 = 0;
-    s.mUnk_08 = 0;
-    Vec3 u = func_0205abc8_inline(e, c, d);
-    s.mUnk_0c.x = u.x;
-    s.mUnk_0c.y = u.y;
-    s.mUnk_0c.z = u.z;
-    s.mUnk_18 = 0x3244;
-    s.mUnk_1c = 0;
-    s.mUnk_20 = 1;
-    s.mUnk_24 = e->mUnk_08;
-    s.mUnk_26 = f;
-    s.mUnk_28 = 1;
-    s.mUnk_2c = 0;
-    s.mUnk_2a = 0;
-    o = (Unk02003260A *) new (func_020038b0(data_020f1884)) Pokemon(&s, e);
-    ((UnkStruct_020346f0 *) o)->StartState18WithAngle(func_0205b688(g));
-    n = o->vfunc_1c();
-    if (e->mUnk_1a38 != 0) {
-        e->mUnk_1a38[n] = e->mUnk_1a38[n] & 1;
+Unk02003260A *SpawnState18Pokemon(MapSpawnSlot *slot, s32 pokemonId, s32 x, s32 z, Unk02040018E *map, s32 slotId,
+                                  s32 direction) {
+    Unk02040018S params;
+    Unk02003260A *character;
+    s32 index;
+    params.mUnk_00 = pokemonId;
+    params.mUnk_04 = 0;
+    params.mUnk_08 = 0;
+    Vec3 position = GetSpawnPosition(map, x, z);
+    params.mUnk_0c.x = position.x;
+    params.mUnk_0c.y = position.y;
+    params.mUnk_0c.z = position.z;
+    params.mUnk_18 = 0x3244;
+    params.mUnk_1c = 0;
+    params.mUnk_20 = 1;
+    params.mUnk_24 = map->mUnk_08;
+    params.mUnk_26 = slotId;
+    params.mUnk_28 = 1;
+    params.mUnk_2c = 0;
+    params.mUnk_2a = 0;
+    character = (Unk02003260A *) new (func_020038b0(data_020f1884)) Pokemon(&params, map);
+    ((UnkStruct_020346f0 *) character)->StartState18WithAngle(GetDirectionAngle(direction));
+    index = character->vfunc_1c();
+    if (map->mUnk_1a38 != NULL) {
+        map->mUnk_1a38[index] = map->mUnk_1a38[index] & 1;
     }
-    SetCharacterHandle(&a->mCharacter, o);
-    return o;
+    SetCharacterHandle(&slot->mCharacter, character);
+    return character;
 }
 
-Unk02003260A *func_0205abc8(MapSpawnSlot *a, s32 b, s32 c, s32 d, Unk02040018E *e, s32 f) {
-    Unk02040018R s;
-    Unk02003260A *o;
-    if (func_02019408(&gGameData->mPlayerRecords[gGameData->mUnk_56e6[gGameData->mLocalPlayerIndex]], b) == 0) {
-        return 0;
+Unk02003260A *SpawnItem(MapSpawnSlot *slot, s32 itemId, s32 x, s32 z, Unk02040018E *map, s32 slotId) {
+    Unk02040018R params;
+    Unk02003260A *item;
+    if (func_02019408(&gGameData->mPlayerRecords[gGameData->mUnk_56e6[gGameData->mLocalPlayerIndex]], itemId) == 0) {
+        return NULL;
     }
-    s.mUnk_00 = b;
-    Vec3 u = func_0205abc8_inline(e, c, d);
-    s.mUnk_04.x = u.x;
-    s.mUnk_04.y = u.y;
-    s.mUnk_04.z = u.z;
-    s.mUnk_10 = e->mUnk_08;
-    s.mUnk_12 = f;
-    o = (Unk02003260A *) new (func_020038b0(data_020f1884)) Item(&s, (Unk02003260C *) e, 0);
-    SetCharacterHandle(&a->mCharacter, o);
-    return o;
+    params.mUnk_00 = itemId;
+    Vec3 position = GetSpawnPosition(map, x, z);
+    params.mUnk_04.x = position.x;
+    params.mUnk_04.y = position.y;
+    params.mUnk_04.z = position.z;
+    params.mUnk_10 = map->mUnk_08;
+    params.mUnk_12 = slotId;
+    item = (Unk02003260A *) new (func_020038b0(data_020f1884)) Item(&params, (Unk02003260C *) map, 0);
+    SetCharacterHandle(&slot->mCharacter, item);
+    return item;
 }
 
-Unk02003260A *func_0205a898(MapSpawnSlot *a, Unk02040018E *b, s32 c) {
-    s32 v;
-    s32 e;
-    s32 f;
-    s32 g;
-    Unk02003260D s;
-    PlayerSpawn *h;
-    CharacterSpawn *k;
-    Unk02003260A *o;
-    if (a->mPlayerSpawn != 0) {
-        v = 0;
-        e = 0;
-        f = 0;
-        g = 0;
-        if (gMissionState != 0) {
-            if (CheckCondition(gMissionState, &a->mPlayerSpawn->mFirstCondition) != 0) {
-                g = 1;
+Unk02003260A *UpdatePlayerSpawnSlot(MapSpawnSlot *slot, Unk02040018E *map, s32 slotId) {
+    s32 allMet;
+    s32 thirdMet;
+    s32 value;
+    s32 temp;
+    Unk02003260D params;
+    PlayerSpawn *playerSpawn;
+    CharacterSpawn *characterSpawn;
+    Unk02003260A *character;
+    if (slot->mPlayerSpawn != NULL) {
+        allMet = 0;
+        thirdMet = 0;
+        value = 0;
+        temp = 0;
+        if (gMissionState != NULL) {
+            if (CheckCondition(gMissionState, &slot->mPlayerSpawn->mFirstCondition) != 0) {
+                temp = 1;
             }
         }
-        if (g != 0) {
-            if (CheckCondition(gMissionState, &a->mPlayerSpawn->mSecondCondition) != 0) {
-                f = 1;
+        if (temp != 0) {
+            if (CheckCondition(gMissionState, &slot->mPlayerSpawn->mSecondCondition) != 0) {
+                value = 1;
             }
         }
-        if (f != 0) {
-            if (CheckCondition(gMissionState, &a->mPlayerSpawn->mThirdCondition) != 0) {
-                e = 1;
+        if (value != 0) {
+            if (CheckCondition(gMissionState, &slot->mPlayerSpawn->mThirdCondition) != 0) {
+                thirdMet = 1;
             }
         }
-        if (e != 0) {
-            if (CheckCondition(gMissionState, &a->mPlayerSpawn->mFourthCondition) != 0) {
-                v = 1;
+        if (thirdMet != 0) {
+            if (CheckCondition(gMissionState, &slot->mPlayerSpawn->mFourthCondition) != 0) {
+                allMet = 1;
             }
         }
-    } else if (a->mCharacterSpawn != 0) {
-        v = 0;
-        e = 0;
-        f = 0;
-        g = 0;
-        if (gMissionState != 0) {
-            if (CheckCondition(gMissionState, &a->mCharacterSpawn->mFirstCondition) != 0) {
-                g = 1;
+    } else if (slot->mCharacterSpawn != NULL) {
+        allMet = 0;
+        thirdMet = 0;
+        value = 0;
+        temp = 0;
+        if (gMissionState != NULL) {
+            if (CheckCondition(gMissionState, &slot->mCharacterSpawn->mFirstCondition) != 0) {
+                temp = 1;
             }
         }
-        if (g != 0) {
-            if (CheckCondition(gMissionState, &a->mCharacterSpawn->mSecondCondition) != 0) {
-                f = 1;
+        if (temp != 0) {
+            if (CheckCondition(gMissionState, &slot->mCharacterSpawn->mSecondCondition) != 0) {
+                value = 1;
             }
         }
-        if (f != 0) {
-            if (CheckCondition(gMissionState, &a->mCharacterSpawn->mThirdCondition) != 0) {
-                e = 1;
+        if (value != 0) {
+            if (CheckCondition(gMissionState, &slot->mCharacterSpawn->mThirdCondition) != 0) {
+                thirdMet = 1;
             }
         }
-        if (e != 0) {
-            if (CheckCondition(gMissionState, &a->mCharacterSpawn->mFourthCondition) != 0) {
-                v = 1;
+        if (thirdMet != 0) {
+            if (CheckCondition(gMissionState, &slot->mCharacterSpawn->mFourthCondition) != 0) {
+                allMet = 1;
             }
         }
     } else {
-        v = 0;
+        allMet = 0;
     }
-    if (IsCharacterHandleValid(&a->mCharacter) == 0) {
-        if (v != 0) {
-            g = 0;
-            if (a->mCharacterSpawn != 0) {
-                g = a->mCharacterSpawn->mFlags;
+    if (IsCharacterHandleValid(&slot->mCharacter) == 0) {
+        if (allMet != 0) {
+            temp = 0;
+            if (slot->mCharacterSpawn != NULL) {
+                temp = slot->mCharacterSpawn->mFlags;
             }
-            s.mUnk_04 = 2;
-            s.mUnk_08 = 0;
-            __clear(&s.mUnk_30, 12);
-            s.mUnk_0c = s.mUnk_30;
-            s.mUnk_00 = -1;
-            s.mUnk_2a = -1;
-            s.mUnk_2c = c;
-            if (a->mPlayerSpawn != 0) {
-                s.mUnk_28 = a->mPlayerSpawn->mPlayerId;
-                h = a->mPlayerSpawn;
-                Vec3 u = func_0205a898_inline(b, h->mX, h->mZ);
-                s.mUnk_18.x = u.x;
-                s.mUnk_18.y = u.y;
-                s.mUnk_18.z = u.z;
-            } else if (a->mCharacterSpawn != 0) {
-                s.mUnk_28 = a->mCharacterSpawn->mPlayerId;
-                k = a->mCharacterSpawn;
-                Vec3 u = func_0205a898_inline(b, k->mX, k->mZ);
-                s.mUnk_18.x = u.x;
-                s.mUnk_18.y = u.y;
-                s.mUnk_18.z = u.z;
+            params.mUnk_04 = 2;
+            params.mUnk_08 = 0;
+            __clear(&params.mUnk_30, 12);
+            params.mUnk_0c = params.mUnk_30;
+            params.mUnk_00 = -1;
+            params.mUnk_2a = -1;
+            params.mUnk_2c = slotId;
+            if (slot->mPlayerSpawn != NULL) {
+                params.mUnk_28 = slot->mPlayerSpawn->mPlayerId;
+                playerSpawn = slot->mPlayerSpawn;
+                Vec3 position = GetPlayerSpawnPosition(map, playerSpawn->mX, playerSpawn->mZ);
+                params.mUnk_18.x = position.x;
+                params.mUnk_18.y = position.y;
+                params.mUnk_18.z = position.z;
+            } else if (slot->mCharacterSpawn != NULL) {
+                params.mUnk_28 = slot->mCharacterSpawn->mPlayerId;
+                characterSpawn = slot->mCharacterSpawn;
+                Vec3 position = GetPlayerSpawnPosition(map, characterSpawn->mX, characterSpawn->mZ);
+                params.mUnk_18.x = position.x;
+                params.mUnk_18.y = position.y;
+                params.mUnk_18.z = position.z;
             } else {
-                s.mUnk_28 = 1;
-                s.mUnk_18.z = 0;
-                s.mUnk_18.y = 0;
-                s.mUnk_18.x = 0;
+                params.mUnk_28 = 1;
+                params.mUnk_18.z = 0;
+                params.mUnk_18.y = 0;
+                params.mUnk_18.x = 0;
             }
-            f = 0;
-            if (a->mPlayerSpawn != 0) {
-                f = a->mPlayerSpawn->mHeadingDegrees;
-            } else if (a->mCharacterSpawn != 0) {
-                f = a->mCharacterSpawn->mHeadingDegrees;
+            value = 0;
+            if (slot->mPlayerSpawn != NULL) {
+                value = slot->mPlayerSpawn->mHeadingDegrees;
+            } else if (slot->mCharacterSpawn != NULL) {
+                value = slot->mCharacterSpawn->mHeadingDegrees;
             }
-            s.mUnk_24 = func_0205b654(f);
-            if ((g & 0x80) != 0) {
-                s.mUnk_08 = 2;
+            params.mUnk_24 = GetAngleFromDegrees(value);
+            if ((temp & 0x80) != 0) {
+                params.mUnk_08 = 2;
             }
-            o = (Unk02003260A *) new (func_020038b0(data_020f1884)) Player(&s, (Unk02003260C *) b);
-            if (a->mCharacterSpawn != 0 && a->mCharacterSpawn->mUnk_08 != 0) {
-                o->mUnk_478 = a->mCharacterSpawn->mUnk_08;
+            character = (Unk02003260A *) new (func_020038b0(data_020f1884)) Player(&params, (Unk02003260C *) map);
+            if (slot->mCharacterSpawn != NULL && slot->mCharacterSpawn->mUnk_08 != 0) {
+                character->mUnk_478 = slot->mCharacterSpawn->mUnk_08;
             }
-            f = func_0201ad40(gMissionData, o);
-            if (f == 0) {
-                if (a->mPlayerSpawn != 0) {
-                    f = a->mPlayerSpawn->mScriptId;
+            value = func_0201ad40(gMissionData, character);
+            if (value == 0) {
+                if (slot->mPlayerSpawn != NULL) {
+                    value = slot->mPlayerSpawn->mScriptId;
                 }
-                if (a->mCharacterSpawn != 0) {
-                    f = a->mCharacterSpawn->mScriptId;
+                if (slot->mCharacterSpawn != NULL) {
+                    value = slot->mCharacterSpawn->mScriptId;
                 }
             }
-            if (f > 0) {
-                SetCharacterScript(data_020f1884, o, f);
+            if (value > 0) {
+                SetCharacterScript(data_020f1884, character, value);
             }
-            if ((g & 4) != 0) {
-                o->mUnk_2fc.mDisabled = 1;
+            if ((temp & 4) != 0) {
+                character->mUnk_2fc.mDisabled = 1;
             }
-            if ((g & 0x100) != 0) {
-                o->mUnk_418 |= 0x200000;
+            if ((temp & 0x100) != 0) {
+                character->mUnk_418 |= 0x200000;
             }
-            if ((g & 0x40) != 0) {
-                ((UnkStruct_02007bc4 *) o)->func_0200820c(0);
+            if ((temp & 0x40) != 0) {
+                ((UnkStruct_02007bc4 *) character)->func_0200820c(0);
             }
-            a->mUnk_16 = o->mUnk_478;
-            a->mScriptId = f;
-            SetCharacterHandle(&a->mCharacter, o);
-            func_02003810(data_020f1884, o);
-            return o;
+            slot->mUnk_16 = character->mUnk_478;
+            slot->mScriptId = value;
+            SetCharacterHandle(&slot->mCharacter, character);
+            func_02003810(data_020f1884, character);
+            return character;
         }
-    } else if (v == 0) {
-        if (IsCharacterHandleValid(&a->mCharacter) != 0) {
-            o = IsCharacterHandleValid(&a->mCharacter) != 0 ? a->mCharacter.mUnk_00 : 0;
-            if (o->vfunc_34() == -1) {
-                o = IsCharacterHandleValid(&a->mCharacter) != 0 ? a->mCharacter.mUnk_00 : 0;
-                if (o != 0) {
-                    o->vfunc_04();
+    } else if (allMet == 0) {
+        if (IsCharacterHandleValid(&slot->mCharacter) != 0) {
+            character = IsCharacterHandleValid(&slot->mCharacter) != 0 ? slot->mCharacter.mUnk_00 : NULL;
+            if (character->vfunc_34() == -1) {
+                character = IsCharacterHandleValid(&slot->mCharacter) != 0 ? slot->mCharacter.mUnk_00 : NULL;
+                if (character != NULL) {
+                    character->vfunc_04();
                 }
-                SetCharacterHandle(&a->mCharacter, 0);
+                SetCharacterHandle(&slot->mCharacter, NULL);
             }
         }
     }
-    return 0;
+    return NULL;
 }
 
 #pragma thumb off

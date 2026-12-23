@@ -12,7 +12,7 @@ s32 UnkStruct_020346f0::GetHitTime(u32 type) {
     }
     enum Unk0203f224A { Unk0203f224A_0 };
     Unk0203f224A k = (Unk0203f224A) mRecord->mUnk_02;
-    base = (data_020f398c->mUnk_08 + k)[type * 20];
+    base = (gPokemonDataTable->mTypeLines + k)[type * 20];
     if (base == 0) {
         return 0;
     }

@@ -20,7 +20,7 @@ void UnkStruct_020346f0::func_020425e0() {
     Vec3 offset;
     Vec3 position;
     s32 height;
-    if (mUnk_626 != 0 && mUnk_65d != 0) {
+    if (mUnk_626 != 0 && mHidden != 0) {
         height = GetSizeClassExtent();
     } else {
         height = GetEffectHeight();

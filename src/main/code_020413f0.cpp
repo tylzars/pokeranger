@@ -42,7 +42,7 @@ void UnkStruct_020346f0::TurnTowardHeading(int heading) {
 // TRUE when the heading is within the record's view angle.
 int UnkStruct_020346f0::IsHeadingInView(int heading) {
     int difference = ComputeTurnStep(mHeading, heading, 0x3243);
-    int limit = func_02043d10();
+    int limit = GetSightAngle();
     if (difference < 0) {
         difference = -difference;
     }

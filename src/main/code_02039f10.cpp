@@ -31,7 +31,7 @@ u16 UnkStruct_020346f0::AdvanceJumpMove(Vec3 *move, int speed) {
             }
         }
     } else if (GetAnimation() == 1) {
-        mVelocityY += mUnk_604;
+        mVelocityY += mBaseFallAccel;
         move->y = mVelocityY;
         AddHeadingStep(move, speed, mHeading);
         if (distance < 0x1000) {

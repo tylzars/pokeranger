@@ -16,16 +16,16 @@
 #include "main/code_0202c408.h"
 #include "main/code_020b44a0.h"
 
-Unk020f398c *data_020f398c;
+PokemonDataTable *gPokemonDataTable;
 
 #pragma thumb on
 
-static inline s32 func_0202c47c_inline(CompressibleFile *f) {
-    return (f->mStat & 0x10) != 0 ? 1 : 0;
+static inline s32 IsPokemonDataFileOpen(CompressibleFile *file) {
+    return (file->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-static inline u32 func_0202c47c_inline2(CompressibleFile *f, s32 n) {
-    return GetFileDataSize(f) * n;
+static inline u32 GetPokemonDataFileBytes(CompressibleFile *file, s32 count) {
+    return GetFileDataSize(file) * count;
 }
 
 s32 Pokemon::vfunc_3() {
@@ -56,9 +56,9 @@ s32 Pokemon::func_02002300(s32 a) {
     return mUnk_4b8->mUnk_2c->mUnk_08;
 }
 
-void Pokemon::func_02002494(s32 a) {
-    mUnk_3cc = a;
-    mUnk_6bc = a;
+void Pokemon::func_02002494(s32 heading) {
+    mUnk_3cc = heading;
+    mUnk_6bc = heading;
 }
 
 s32 Pokemon::func_020024a0() {
@@ -70,11 +70,11 @@ Unk02007048B **Pokemon::func_020023fc() {
 }
 
 s32 Pokemon::func_020022ec() {
-    return mUnk_4ae;
+    return mSpawnMapId;
 }
 
 s32 Pokemon::func_020022e4() {
-    return mUnk_4ac;
+    return mSpawnId;
 }
 
 s32 Pokemon::func_020022f4() {
@@ -105,50 +105,52 @@ s32 Pokemon::func_02002290() {
     return 0;
 }
 
-Unk020f398c *func_0202c47c(Unk020f398c *a) {
-    CompressibleFile f;
-    DataFile u;
-    u32 s;
-    void *t;
-    data_020f398c = a;
-    InitAndOpenFile(&f, "pokemon/pokemon_csv");
-    a->mUnk_04 = AllocBlock(func_0202c47c_inline2(&f, 1));
-    ReadFileData(&f, a->mUnk_04, 0);
-    s = GetFileDataSize(&f);
-    t = a->mUnk_04;
-    ClearDataFile(&u);
-    LoadDataFileData(&u, t, s);
-    a->mUnk_00 = (Unk020f398cB *) FindDataFileEntry(&u, "pokemon");
-    OpenCompressibleFile(&f, "pokemon/typeline_csv.dat");
-    a->mUnk_08 = (u8 *) AllocBlock(func_0202c47c_inline2(&f, 1));
-    ReadFileData(&f, a->mUnk_08, 0);
-    OpenCompressibleFile(&f, "pokemon/experience_csv.dat");
-    a->mUnk_0c = AllocBlock(func_0202c47c_inline2(&f, 1));
-    ReadFileData(&f, a->mUnk_0c, 0);
-    if (func_0202c47c_inline(&f)) {
-        FS_CloseFile(&f);
+// Loads the Pokemon, type line and experience files.
+PokemonDataTable *LoadPokemonDataTable(PokemonDataTable *table) {
+    CompressibleFile file;
+    DataFile parsed;
+    u32 size;
+    void *buffer;
+    gPokemonDataTable = table;
+    InitAndOpenFile(&file, "pokemon/pokemon_csv");
+    table->mPokemonCsv = AllocBlock(GetPokemonDataFileBytes(&file, 1));
+    ReadFileData(&file, table->mPokemonCsv, 0);
+    size = GetFileDataSize(&file);
+    buffer = table->mPokemonCsv;
+    ClearDataFile(&parsed);
+    LoadDataFileData(&parsed, buffer, size);
+    table->mEntries = (PokemonDataEntry *) FindDataFileEntry(&parsed, "pokemon");
+    OpenCompressibleFile(&file, "pokemon/typeline_csv.dat");
+    table->mTypeLines = (u8 *) AllocBlock(GetPokemonDataFileBytes(&file, 1));
+    ReadFileData(&file, table->mTypeLines, 0);
+    OpenCompressibleFile(&file, "pokemon/experience_csv.dat");
+    table->mExperienceData = AllocBlock(GetPokemonDataFileBytes(&file, 1));
+    ReadFileData(&file, table->mExperienceData, 0);
+    if (IsPokemonDataFileOpen(&file)) {
+        FS_CloseFile(&file);
     }
-    return a;
+    return table;
 }
 
-Unk020f398c *func_0202c454(Unk020f398c *a) {
-    data_020f398c = 0;
-    FreeBlock(a->mUnk_0c);
-    FreeBlock(a->mUnk_08);
-    FreeBlock(a->mUnk_04);
-    a->mUnk_00 = 0;
-    return a;
+PokemonDataTable *ReleasePokemonDataTable(PokemonDataTable *table) {
+    gPokemonDataTable = NULL;
+    FreeBlock(table->mExperienceData);
+    FreeBlock(table->mTypeLines);
+    FreeBlock(table->mPokemonCsv);
+    table->mEntries = NULL;
+    return table;
 }
 
-BOOL func_0202c43c(Unk020f398c *a, s32 b) {
-    if (func_0202c42c(a, b) == 0) {
+BOOL IsAllowedSpecies(PokemonDataTable *table, s32 species) {
+    if (IsExcludedSpecies(table, species) == 0) {
         return 1;
     }
     return 0;
 }
 
-BOOL func_0202c42c(void *a, s32 b) {
-    if (b == 191 || b == 193) {
+// Species 191 and 193 are left out of follower searches and member counts.
+BOOL IsExcludedSpecies(void *table, s32 species) {
+    if (species == 191 || species == 193) {
         return 1;
     }
     return 0;

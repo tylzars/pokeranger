@@ -8,7 +8,7 @@ void UnkStruct_020346f0::ResetActionFields() {
     mRunning = FALSE;
     mFootstepsEnabled = 0;
     mVelocityY = 0;
-    mFallAccel = mUnk_604;
+    mFallAccel = mBaseFallAccel;
     mUnk_666 = 0;
     mUnk_668 = 0;
     mUnk_66a = 0;
@@ -33,7 +33,7 @@ void UnkStruct_020346f0::ResetActionFields() {
         return;
     }
     if (mKind == 1) {
-        mUnk_65c = 0;
+        mClaimed = 0;
         if (mUnk_643 != 0) {
             mUnk_643 = 0;
             mUnk_644 = 1;

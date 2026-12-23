@@ -455,8 +455,9 @@ s32 ScriptThread::func_020a0f7c(s32) {
     s.mUnk_04 = 1;
     s.mUnk_28 = mPartyIndex;
     s.mUnk_2a = 0;
-    Unk02003260A *q = func_02017bac(&gGameData->mParties[mPartyIndex],
-                                    InsertPokemonMember(&gGameData->mParties[mPartyIndex], &s, 0, -1), o->mUnk_2f8);
+    Unk02003260A *q =
+        SpawnPartyCharacter(&gGameData->mParties[mPartyIndex],
+                            InsertPokemonMember(&gGameData->mParties[mPartyIndex], &s, 0, -1), o->mUnk_2f8);
     func_02002e00(data_020f1884, q);
     mUnk_34[++mStackTop] = func_02003810(data_020f1884, q);
     return 3;

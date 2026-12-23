@@ -87,17 +87,17 @@ MapSpawnMgr *func_02059a24(MapSpawnMgr *a, Map *b, MapObjectSpawnList *c, Unk020
         g->mUnk_00.mSeed = g->mUnk_00.mValue;
     }
     if (a->mObjectSlotCount != 0) {
-        a->mObjectSlots = (MapSpawnSlot *) __cxa_vec_new(a->mObjectSlotCount, 36, 8, (void (*)(void *)) func_0205b5e4,
-                                                         (void (*)(void *)) func_0205b154);
+        a->mObjectSlots = (MapSpawnSlot *) __cxa_vec_new(
+            a->mObjectSlotCount, 36, 8, (void (*)(void *)) ConstructSpawnSlot, (void (*)(void *)) DestructSpawnSlot);
         for (i = 0; i < a->mObjectSpawnCount; i++) {
             if (&a->mObjectSlots[i] != 0) {
-                func_0205b3ec(&a->mObjectSlots[i], a, &a->mObjectSpawns[i], b, i);
+                InitObjectSpawnSlot(&a->mObjectSlots[i], a, &a->mObjectSpawns[i], b, i);
             }
         }
         n = a->mObjectSpawnCount;
         for (; n < a->mObjectSlotCount; n++) {
             if (&a->mObjectSlots[n] != 0) {
-                func_0205b5cc(&a->mObjectSlots[n], a, b, n);
+                InitEmptySpawnSlot(&a->mObjectSlots[n], a, b, n);
             }
         }
     }
@@ -135,14 +135,14 @@ MapSpawnMgr *func_02059a24(MapSpawnMgr *a, Map *b, MapObjectSpawnList *c, Unk020
     }
     if (a->mCharacterSlotCount != 0) {
         a->mCharacterSlots = (MapSpawnSlot *) __cxa_vec_new(
-            a->mCharacterSlotCount, 36, 8, (void (*)(void *)) func_0205b5e4, (void (*)(void *)) func_0205b154);
+            a->mCharacterSlotCount, 36, 8, (void (*)(void *)) ConstructSpawnSlot, (void (*)(void *)) DestructSpawnSlot);
         if (f != 0) {
             m = 0;
             for (j = 0; j < a->mPlayerSpawnCount; j++) {
                 s32 t = a->mPlayerSpawns[j].mMapId;
                 if (t == b->mUnk_04) {
                     if (&a->mCharacterSlots[m] != 0) {
-                        func_0205b38c(&a->mCharacterSlots[m], a, &a->mPlayerSpawns[j], b, j + 0x1000);
+                        InitPlayerSpawnSlot(&a->mCharacterSlots[m], a, &a->mPlayerSpawns[j], b, j + 0x1000);
                     }
                     m++;
                 }
@@ -153,7 +153,7 @@ MapSpawnMgr *func_02059a24(MapSpawnMgr *a, Map *b, MapObjectSpawnList *c, Unk020
                 s32 t = a->mCharacterSpawns[j].mMapId;
                 if (t == b->mUnk_04) {
                     if (&a->mCharacterSlots[m] != 0) {
-                        func_0205b184(&a->mCharacterSlots[m], a, &a->mCharacterSpawns[j], b, j + 0x1000);
+                        InitCharacterSpawnSlot(&a->mCharacterSlots[m], a, &a->mCharacterSpawns[j], b, j + 0x1000);
                     }
                     m++;
                 }
@@ -168,10 +168,10 @@ MapSpawnMgr *func_02059a24(MapSpawnMgr *a, Map *b, MapObjectSpawnList *c, Unk020
 
 MapSpawnMgr *func_020599e4(MapSpawnMgr *a) {
     if (a->mObjectSlots != 0) {
-        __cxa_vec_delete(a->mObjectSlots, 36, 8, (void (*)(void *)) func_0205b154);
+        __cxa_vec_delete(a->mObjectSlots, 36, 8, (void (*)(void *)) DestructSpawnSlot);
     }
     if (a->mCharacterSlots != 0) {
-        __cxa_vec_delete(a->mCharacterSlots, 36, 8, (void (*)(void *)) func_0205b154);
+        __cxa_vec_delete(a->mCharacterSlots, 36, 8, (void (*)(void *)) DestructSpawnSlot);
     }
     NopGeneConditions(&a->mUnk_08);
     return a;

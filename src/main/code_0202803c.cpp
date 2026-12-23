@@ -373,7 +373,7 @@ void func_02028370(Unk02028004 *a, Unk02027124C *b) {
                 b->mUnk_00c = 10;
             }
         } else {
-            b->mUnk_00c = b->mUnk_004->func_02043c40();
+            b->mUnk_00c = b->mUnk_004->GetExperienceReward();
         }
         b->mUnk_008a |= 2;
     }

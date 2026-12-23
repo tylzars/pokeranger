@@ -123,7 +123,7 @@ void UnkStruct_020346f0::UpdateGroundRestState(Vec3 *move) {
                     SetAnimation(7);
                     if (mUnk_625) {
                         func_020421ec();
-                        mUnk_65d = 0;
+                        mHidden = 0;
                         PlayWazaSound(gWazaSound, 0x205c);
                     }
                     mStep = 1;
@@ -197,7 +197,7 @@ int UnkStruct_020346f0::TryStartRestAction() {
         roll = func_02044ab4(100);
         if (roll < GetIdleActionChance()) {
             func_02042e3c(0);
-            if (mUnk_65d) {
+            if (mHidden) {
                 mIdleActionTimer = GetIdleActionValue();
                 SetState(45);
             } else {

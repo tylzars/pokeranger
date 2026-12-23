@@ -160,7 +160,7 @@ static inline s32 IsNearAnyPlayer(const Vec3 *pos) {
     s32 playerCount = gGameData->mPlayerCount;
     for (i = 0; i < playerCount; i++) {
         Vec3 offset;
-        offset = func_0205b12c(i);
+        offset = GetPartyPosition(i);
         SubtractVec(&offset, pos);
         s32 distance = offset.x;
         if (distance < 0) {

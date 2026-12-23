@@ -183,7 +183,7 @@ void func_02020ea8(CaptureLine *a, UnkStruct_020346f0 *b, s32 c) {
         if (IsCharacterHandleValid(e) == 0) {
             enum Unk02020ea8A { Unk02020ea8A_0 };
             Unk02020ea8A k = (Unk02020ea8A) b->mRecord->mUnk_02;
-            u8 *q = data_020f398c->mUnk_08;
+            u8 *q = gPokemonDataTable->mTypeLines;
             s32 n = (q + k)[20];
             s32 r = b->GetHitRate(1);
             if (n >= 2 && r >= 100) {

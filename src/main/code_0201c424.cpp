@@ -242,10 +242,10 @@ Unk02040018E *CreateMissionMap(MissionState *state) {
             if (q != 0) {
                 Vec3 u = func_02050244(r, q);
                 g = &gGameData->mParties[player];
-                func_02017bdc(g, &u, DirectionToAngle(q->mUnk_0a));
+                SetPartyPosition(g, &u, DirectionToAngle(q->mUnk_0a));
             } else {
                 Vec3 w = FindStartPosition(r);
-                func_02017bdc(&gGameData->mParties[player], &w, z.y);
+                SetPartyPosition(&gGameData->mParties[player], &w, z.y);
             }
         }
         if (info->mStartEventId != 0) {
@@ -254,7 +254,7 @@ Unk02040018E *CreateMissionMap(MissionState *state) {
     } else {
         Vec3 x = FindStartPosition(r);
         for (player = 0; player < gGameData->mPlayerCount; player++) {
-            func_02017bdc(&(*(GameData **) &gGameData)->mParties[player], &x, 0);
+            SetPartyPosition(&(*(GameData **) &gGameData)->mParties[player], &x, 0);
         }
     }
     return r;

@@ -53,7 +53,7 @@
 #pragma thumb on
 
 s32 func_020a5570(s32 a) {
-    return data_020f398c->mUnk_00[a].mUnk_00->mUnk_22;
+    return gPokemonDataTable->mEntries[a].mRecord->mUnk_22;
 }
 
 s32 func_020a555c(s32 a) {

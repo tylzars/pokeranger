@@ -4120,7 +4120,7 @@ s32 MapSnatch::vfunc_81(UnkStruct_020346f0 *a) {
         }
     }
     if (mUnk_1b09 == 0) {
-        s32 t = a->func_02043c60();
+        s32 t = a->GetGrantedExperience();
         PlayerRecord *q;
         u32 c;
         AddExperience(&gGameData->mPlayerRecords[gGameData->mUnk_56e6[mUnk_1af0]], t);
@@ -4601,7 +4601,7 @@ Vec3 MapMgr::func_02047d24(Vec3 *a) {
 }
 
 void func_02047ce8(void *a, s32 b, s32 c, Unk02040018E *d) {
-    func_02017bac(&gGameData->mParties[b], c, d);
+    SpawnPartyCharacter(&gGameData->mParties[b], c, d);
 }
 
 void func_02047c6c(void *a, s32 b, Unk02040018E *c, s32 d) {
@@ -4617,7 +4617,7 @@ void func_02047c6c(void *a, s32 b, Unk02040018E *c, s32 d) {
 }
 
 void func_02047c34(void *a, s32 b, u32 c) {
-    func_02017b9c(&gGameData->mParties[b], c);
+    ReleasePartyCharacter(&gGameData->mParties[b], c);
 }
 
 void func_02047be0(void *a, s32 b) {

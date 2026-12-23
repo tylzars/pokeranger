@@ -70,7 +70,7 @@ void UpdateObjectSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, MapObjectSp
             return;
         }
         if (spawn->mKind == SPAWN_KIND_YAKUMONO) {
-            func_0205af0c(slot, spawn->mId, spawn->mX, spawn->mZ, map, slot->mSpawnId, manager);
+            SpawnYakumono(slot, spawn->mId, spawn->mX, spawn->mZ, map, slot->mSpawnId, manager);
             slot->mRespawnTimer = SPAWN_RESPAWN_FRAMES;
         } else if (spawn->mKind == SPAWN_KIND_POKEMON) {
             value = IsObjectNearPlayer(map, spawn);
@@ -95,30 +95,30 @@ void UpdateObjectSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, MapObjectSp
                     }
                 }
                 if (force != 0 && useState18 == 0) {
-                    func_0205ae30(slot, pokemonId, spawn->mX, spawn->mZ, 0, map, slot->mSpawnId, 0, 0);
+                    SpawnPokemon(slot, pokemonId, spawn->mX, spawn->mZ, 0, map, slot->mSpawnId, 0, 0);
                 } else if (raisedMode != 0) {
-                    func_0205ad54(slot, pokemonId, spawn->mX, spawn->mZ, map, slot->mSpawnId, raisedMode, height);
+                    SpawnRaisedPokemon(slot, pokemonId, spawn->mX, spawn->mZ, map, slot->mSpawnId, raisedMode, height);
                 } else if (useState18 != 0) {
                     character =
-                        func_0205ac88(slot, pokemonId, spawn->mX, spawn->mZ, map, slot->mSpawnId, directionIndex);
+                        SpawnState18Pokemon(slot, pokemonId, spawn->mX, spawn->mZ, map, slot->mSpawnId, directionIndex);
                     if (force != 0 && character != NULL) {
                         character->vfunc_cc();
                         character->vfunc_d0();
                     }
                 } else {
-                    func_0205ae30(slot, pokemonId, spawn->mX, spawn->mZ, 0, map, slot->mSpawnId, startMode,
-                                  directionIndex);
+                    SpawnPokemon(slot, pokemonId, spawn->mX, spawn->mZ, 0, map, slot->mSpawnId, startMode,
+                                 directionIndex);
                 }
                 slot->mRespawnTimer = SPAWN_RESPAWN_FRAMES;
             }
         } else if (spawn->mKind == 2) {
             value = IsGeneListSpawnNearPlayer(map, spawn);
             if (value != 0 || force != 0) {
-                func_0205afc8(slot, manager, spawn, map, slot->mSpawnId);
+                SpawnGeneListPokemon(slot, manager, spawn, map, slot->mSpawnId);
                 slot->mRespawnTimer = 600;
             }
         } else if (spawn->mKind == 5) {
-            func_0205abc8(slot, spawn->mId, spawn->mX, spawn->mZ, map, slot->mSpawnId);
+            SpawnItem(slot, spawn->mId, spawn->mX, spawn->mZ, map, slot->mSpawnId);
         }
         object = IsCharacterHandleValid(&slot->mCharacter) != 0 ? slot->mCharacter.mUnk_00 : NULL;
         if (object == NULL) {

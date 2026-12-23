@@ -8,19 +8,19 @@
 
 struct Unk0203f27cB;
 struct Unk02040018S;
-struct Unk020f398c;
+struct PokemonDataTable;
 struct Unk020f398cC;
 class UnkStruct_020346f0;
 
-Unk020f398c *func_0202c47c(Unk020f398c *a);
-Unk020f398c *func_0202c454(Unk020f398c *a);
-BOOL func_0202c43c(Unk020f398c *a, s32 b);
-BOOL func_0202c42c(void *a, s32 b);
+PokemonDataTable *LoadPokemonDataTable(PokemonDataTable *table);
+PokemonDataTable *ReleasePokemonDataTable(PokemonDataTable *table);
+BOOL IsAllowedSpecies(PokemonDataTable *table, s32 species);
+BOOL IsExcludedSpecies(void *table, s32 species);
 
-typedef struct Unk020f398cB {
-    /* 00 */ Unk020f398cC *mUnk_00;
-    /* 04 */ const void *mUnk_04;
-} Unk020f398cB;
+typedef struct PokemonDataEntry {
+    /* 00 */ Unk020f398cC *mRecord;
+    /* 04 */ const void *mDataFilePath;
+} PokemonDataEntry;
 
 class Pokemon : public Character, public HSN::ObjLink<Pokemon> {
 public:
@@ -93,8 +93,8 @@ public:
     /* 4a0 */ s32 mUnk_4a0;
     /* 4a4 */ u8 pad_4a4[0x4];
     /* 4a8 */ s32 mUnk_4a8;
-    /* 4ac */ s16 mUnk_4ac;
-    /* 4ae */ s16 mUnk_4ae;
+    /* 4ac */ s16 mSpawnId;
+    /* 4ae */ s16 mSpawnMapId;
     /* 4b0 */ u8 mUnk_4b0;
     /* 4b1 */ u8 pad_4b1[0x3];
     /* 4b4 */ void *mUnk_4b4;

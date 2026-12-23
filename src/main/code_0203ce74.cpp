@@ -52,7 +52,7 @@ int IsActionEffectActive(UnkStruct_020346f0 *a) {
 int UpdateBeforeState(UnkStruct_020346f0 *a) {
     a->mUnk_65e = 0;
     a->mUnk_621++;
-    if (a->mUnk_622 != 0) {
+    if (a->mFacesPlayer != 0) {
         return func_0203d4f4(a);
     }
     return UpdateTimersAndFollow(a);

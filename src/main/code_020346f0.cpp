@@ -35,7 +35,7 @@ void UnkStruct_020346f0::func_0203526c(Vec3 *p) {
             if (func_020403d0(this)) {
                 mStep = 10;
             } else {
-                mUnk_65d = func_020043d8() == 0 ? 1 : 0;
+                mHidden = func_020043d8() == 0 ? 1 : 0;
             }
             break;
         case 2:
@@ -46,7 +46,7 @@ void UnkStruct_020346f0::func_0203526c(Vec3 *p) {
             break;
         case 3:
             if (IsAnimEnding(&mUnk_2a8, mUnk_38)) {
-                mUnk_65d = 1;
+                mHidden = 1;
                 mUnk_8c = mUnk_8c | 1;
                 mUnk_520.mHidden = 1;
                 mStep = 10;
@@ -55,7 +55,7 @@ void UnkStruct_020346f0::func_0203526c(Vec3 *p) {
         case 10: {
             UnkStruct_020f18c8 *o = data_020f18c8;
             o->vfunc_78(vfunc_13(), this);
-            mUnk_65d = 1;
+            mHidden = 1;
             mUnk_8c = mUnk_8c | 1;
             mUnk_520.mHidden = 1;
             func_02042e3c(0);
@@ -68,8 +68,8 @@ void UnkStruct_020346f0::func_0203526c(Vec3 *p) {
 
 void UnkStruct_020346f0::func_02035230(Vec3 *p) {
     if ((mUpdateFrames & 3) == 0) {
-        u8 c = mUnk_41f;
-        u8 *q = &mUnk_41f;
+        u8 c = mAlpha;
+        u8 *q = &mAlpha;
         if (c > 1) {
             *q = c - 1;
             SetShadowAlphaRate(&mUnk_520, c - 1);

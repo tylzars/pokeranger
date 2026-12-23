@@ -10,8 +10,8 @@
 #include "main/code_02002398.h"
 
 #pragma thumb on
-void UnkStruct_020346f0::func_0203e1a8() {
-    Vec3 v;
+void UnkStruct_020346f0::UpdateCurrentState() {
+    Vec3 velocity;
     mUnk_3b4.x = mUnk_3b4.y = mUnk_3b4.z = 0;
     if (mUnk_418 & 0x10) {
         if (mKind == 0 && (mUnk_418 & 3) == 0) {
@@ -23,368 +23,368 @@ void UnkStruct_020346f0::func_0203e1a8() {
             func_0203e130();
         }
         if (UpdateBeforeState(this) == 0) {
-            SetVec(&v, 0, 0, 0);
+            SetVec(&velocity, 0, 0, 0);
             switch (mState) {
                 case 0:
                     func_0203c3c8(this);
                     break;
                 case 1:
-                    func_0203c668(this, &v);
+                    func_0203c668(this, &velocity);
                     break;
                 case 2:
                     func_0203c23c(this);
                     break;
                 case 3:
                     if (!TryReact(0)) {
-                        AdvanceMoveState(&v);
+                        AdvanceMoveState(&velocity);
                     }
                     break;
                 case 4:
                     if (!TryReact(1)) {
-                        UpdateGroundRestState(&v);
+                        UpdateGroundRestState(&velocity);
                     }
                     break;
                 case 5:
                     if (!TryReact(1)) {
-                        UpdateAirRestState(&v);
+                        UpdateAirRestState(&velocity);
                     }
                     break;
                 case 7:
-                    UpdateAirRestState(&v);
+                    UpdateAirRestState(&velocity);
                     break;
                 case 6:
-                    UpdateGroundRestState(&v);
+                    UpdateGroundRestState(&velocity);
                     break;
                 case 8:
                 case 9:
-                    UpdateRecordEffectState(&v);
+                    UpdateRecordEffectState(&velocity);
                     break;
                 case 10:
-                    func_0203750c(&v);
+                    UpdateTurnToFocusState(&velocity);
                     break;
                 case 11:
-                    AdvanceMoveState(&v);
+                    AdvanceMoveState(&velocity);
                     break;
                 case 12:
                 case 13:
-                    UpdateRecordEffectState(&v);
+                    UpdateRecordEffectState(&velocity);
                     break;
                 case 15:
-                    func_02037400(&v);
+                    UpdateFallState(&velocity);
                     break;
                 case 16:
                 case 17:
                 case 18:
-                    func_02037290(&v);
+                    UpdateJumpState(&velocity);
                     break;
                 case 19:
-                    func_0202fe98(&v);
+                    UpdatePeekOutState(&velocity);
                     break;
                 case 20:
-                    func_0202fe5c(&v);
+                    UpdatePeekDelayState(&velocity);
                     break;
                 case 21:
-                    func_02036f7c(&v);
+                    func_02036f7c(&velocity);
                     break;
                 case 22:
-                    func_02032480(&v);
+                    func_02032480(&velocity);
                     break;
                 case 23:
-                    func_02032380(&v);
+                    func_02032380(&velocity);
                     break;
                 case 24:
-                    func_02031ef0(&v);
+                    func_02031ef0(&velocity);
                     break;
                 case 25:
-                    UpdateRetreatState(&v);
+                    UpdateRetreatState(&velocity);
                     break;
                 case 26:
-                    UpdateRunHalfwayState(&v);
+                    UpdateRunHalfwayState(&velocity);
                     break;
                 case 27:
-                    func_0202f814(&v);
+                    UpdateFadeMoveState(&velocity);
                     break;
                 case 28:
                     if (!TryReact(1)) {
-                        func_020310fc(&v);
+                        UpdateState28(&velocity);
                     }
                     break;
                 case 29:
-                    func_0203163c(&v);
+                    UpdateReturnHomeState(&velocity);
                     break;
                 case 30:
-                    func_02031444(&v);
+                    UpdateFollowLeaderState(&velocity);
                     break;
                 case 31:
-                    func_02035230(&v);
+                    func_02035230(&velocity);
                     break;
                 case 32:
-                    UpdateState32(&v);
+                    UpdateState32(&velocity);
                     break;
                 case 33:
-                    UpdateGrowState(&v);
+                    UpdateGrowState(&velocity);
                     break;
                 case 34:
-                    UpdateState34(&v);
+                    UpdateState34(&velocity);
                     break;
                 case 35:
-                    UpdateActionEffectState(&v);
+                    UpdateActionEffectState(&velocity);
                     break;
                 case 36:
-                    UpdateRunAheadState(&v);
+                    UpdateRunAheadState(&velocity);
                     break;
                 case 37:
-                    UpdateState37(&v);
+                    UpdateState37(&velocity);
                     break;
                 case 38:
                     if (!TryReact(1)) {
-                        UpdateState37(&v);
+                        UpdateState37(&velocity);
                     }
                     break;
                 case 39:
-                    UpdateState39(&v);
+                    UpdateState39(&velocity);
                     break;
                 case 14:
-                    UpdatePolygonEffectState(&v);
+                    UpdatePolygonEffectState(&velocity);
                     break;
                 case 40:
-                    UpdateState40(&v);
+                    UpdateState40(&velocity);
                     break;
                 case 41:
-                    UpdateState41(&v);
+                    UpdateState41(&velocity);
                     break;
                 case 42:
-                    UpdateState42(&v);
+                    UpdateState42(&velocity);
                     break;
                 case 43:
-                    func_0203515c(&v);
+                    func_0203515c(&velocity);
                     break;
                 case 44:
-                    func_0202fd74(&v);
+                    UpdateSinkState(&velocity);
                     break;
                 case 45:
-                    func_0202fc38(&v);
+                    UpdateEmergeState(&velocity);
                     break;
                 case 46:
-                    func_0202f8ec(&v);
+                    UpdateLeapOutState(&velocity);
                     break;
                 case 47:
-                    func_0202ec10(&v);
+                    func_0202ec10(&velocity);
                     break;
                 case 48:
-                    func_0202eac8(&v);
+                    func_0202eac8(&velocity);
                     break;
                 case 49:
-                    func_0202e9c4(&v);
+                    func_0202e9c4(&velocity);
                     break;
                 case 50:
                     if (!TryReact(0)) {
-                        AdvanceMoveState(&v);
+                        AdvanceMoveState(&velocity);
                     }
                     break;
                 case 51:
-                    func_0202f714(&v);
+                    UpdateLandingState(&velocity);
                     break;
                 case 52:
-                    func_0202f58c(&v);
+                    func_0202f58c(&velocity);
                     break;
                 case 53:
-                    func_0202f314(&v);
+                    func_0202f314(&velocity);
                     break;
                 case 54:
-                    func_0202f1f4(&v);
+                    func_0202f1f4(&velocity);
                     break;
                 case 55:
-                    func_0202f15c(&v);
+                    func_0202f15c(&velocity);
                     break;
                 case 56:
-                    func_0202effc(&v);
+                    func_0202effc(&velocity);
                     break;
                 case 57:
-                    func_02033ae8(&v);
+                    func_02033ae8(&velocity);
                     break;
                 case 58:
-                    func_02033938(&v);
+                    func_02033938(&velocity);
                     break;
                 case 59:
-                    func_020337d0(&v);
+                    func_020337d0(&velocity);
                     break;
                 case 60:
-                    func_02033690(&v);
+                    func_02033690(&velocity);
                     break;
                 case 61:
-                    func_020335b4(&v);
+                    func_020335b4(&velocity);
                     break;
                 case 62:
-                    func_0203336c(&v);
+                    func_0203336c(&velocity);
                     break;
                 case 63:
-                    func_020334f8(&v);
+                    func_020334f8(&velocity);
                     break;
                 case 64:
-                    func_02033290(&v);
+                    func_02033290(&velocity);
                     break;
                 case 65:
-                    func_02033288(&v);
+                    func_02033288(&velocity);
                     break;
                 case 66:
-                    func_02033244(&v);
+                    func_02033244(&velocity);
                     break;
                 case 67:
-                    func_0203306c(&v);
+                    func_0203306c(&velocity);
                     break;
                 case 68:
-                    func_02032e50(&v);
+                    func_02032e50(&velocity);
                     break;
                 case 69:
-                    func_02032d78(&v);
+                    func_02032d78(&velocity);
                     break;
                 case 70:
-                    func_02032c20(&v);
+                    func_02032c20(&velocity);
                     break;
                 case 71:
-                    func_02032b6c(&v);
+                    func_02032b6c(&velocity);
                     break;
                 case 72:
-                    func_02032ac4(&v);
+                    func_02032ac4(&velocity);
                     break;
                 case 73:
-                    func_02032a30(&v);
+                    func_02032a30(&velocity);
                     break;
                 case 74:
-                    func_02032854(&v);
+                    func_02032854(&velocity);
                     break;
                 case 75:
-                    UpdateFollowerTargetState(&v);
+                    UpdateFollowerTargetState(&velocity);
                     break;
                 case 76:
-                    func_02030120(&v);
+                    UpdateState76(&velocity);
                     break;
                 case 77:
-                    func_0203007c(&v);
+                    UpdateRunToPlayerState(&velocity);
                     break;
                 case 78:
-                    func_0202ffc4(&v);
+                    UpdateRiseAwayState(&velocity);
                     break;
                 case 79:
-                    func_02030308(&v);
+                    UpdateJumpSpinState(&velocity);
                     break;
                 case 80:
-                    func_02036e08(&v);
+                    func_02036e08(&velocity);
                     break;
                 case 81:
-                    func_0203639c(&v);
+                    func_0203639c(&velocity);
                     break;
                 case 82:
-                    func_020362e8(&v);
+                    func_020362e8(&velocity);
                     break;
                 case 83:
                     if (!TryReact(0)) {
-                        AdvanceMoveState(&v);
+                        AdvanceMoveState(&velocity);
                     }
                     break;
                 case 84:
-                    func_0202ff2c(&v);
+                    UpdateJumpThenRunOffState(&velocity);
                     break;
                 case 85:
                     if (!TryReact(0)) {
-                        UpdateGroundRestState(&v);
+                        UpdateGroundRestState(&velocity);
                     }
                     break;
                 case 86:
                     if (!TryReact(1)) {
-                        UpdateAirRestState(&v);
+                        UpdateAirRestState(&velocity);
                     }
                     break;
                 case 87:
-                    func_0202eeec(&v);
+                    func_0202eeec(&velocity);
                     break;
                 case 88:
-                    func_0202ecc8(&v);
+                    func_0202ecc8(&velocity);
                     break;
                 case 89:
                 case 90:
-                    func_02036220(&v);
+                    func_02036220(&velocity);
                     break;
                 case 91:
-                    func_02035f40(&v);
+                    func_02035f40(&velocity);
                     break;
                 case 92:
-                    func_02035760(&v);
+                    func_02035760(&velocity);
                     break;
                 case 93:
-                    func_020353cc(&v);
+                    func_020353cc(&velocity);
                     break;
                 case 94:
-                    func_0202e838(&v);
+                    func_0202e838(&velocity);
                     break;
                 case 95:
-                    func_0202e630(&v);
+                    func_0202e630(&velocity);
                     break;
                 case 96:
-                    func_0202e5cc(&v);
+                    func_0202e5cc(&velocity);
                     break;
                 case 97:
-                    func_0202e480(&v);
+                    func_0202e480(&velocity);
                     break;
                 case 98:
-                    func_0202e338(&v);
+                    func_0202e338(&velocity);
                     break;
                 case 100:
-                    func_0203526c(&v);
+                    func_0203526c(&velocity);
                     break;
                 case 101:
-                    AdvanceMoveState(&v);
+                    AdvanceMoveState(&velocity);
                     break;
                 case 102:
-                    func_02034f78(&v);
+                    func_02034f78(&velocity);
                     break;
                 case 103:
-                    func_02034de8(&v);
+                    func_02034de8(&velocity);
                     break;
                 case 104:
-                    func_02034ca0(&v);
+                    func_02034ca0(&velocity);
                     break;
                 case 105:
-                    func_02034bcc(&v);
+                    func_02034bcc(&velocity);
                     break;
                 case 106:
-                    func_02034a44(&v);
+                    func_02034a44(&velocity);
                     break;
                 case 107:
-                    func_020349d4(&v);
+                    func_020349d4(&velocity);
                     break;
                 case 108:
-                    func_020349a8(&v);
+                    func_020349a8(&velocity);
                     break;
                 case 109:
                 case 110:
-                    func_020346f0(&v);
+                    func_020346f0(&velocity);
                     break;
                 case 111:
-                    func_0203431c(&v);
+                    func_0203431c(&velocity);
                     break;
                 case 112:
-                    func_02033ff8(&v);
+                    func_02033ff8(&velocity);
                     break;
                 case 113:
-                    func_02033c78(&v);
+                    func_02033c78(&velocity);
                     break;
                 case 114:
-                    func_02033c50(&v);
+                    func_02033c50(&velocity);
                     break;
                 case 99:
                 case 115:
                     break;
             }
-            s32 z = v.z;
-            s32 y = v.y;
-            s32 x = v.x;
+            s32 z = velocity.z;
+            s32 y = velocity.y;
+            s32 x = velocity.x;
             mUnk_3b4.x = x;
             mUnk_3b4.y = y;
             mUnk_3b4.z = z;
-            func_0203d708(&v);
-            func_0203e0cc(&v);
+            func_0203d708(&velocity);
+            func_0203e0cc(&velocity);
         }
         func_0203ca1c(this);
     }

@@ -55,7 +55,7 @@ void UnkStruct_020346f0::func_0202f58c(Vec3 *b) {
             break;
         case 1:
             if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
-                mUnk_65d = 1;
+                mHidden = 1;
                 func_02042e3c(0);
                 mStateTimer = 30;
                 mStep = 2;
@@ -83,7 +83,7 @@ void UnkStruct_020346f0::func_0202f58c(Vec3 *b) {
         case 11:
             if (mStateTimer == 0) {
                 SetAnimation(11);
-                mUnk_65d = 0;
+                mHidden = 0;
                 PlayWazaSound(gWazaSound, 0x2054);
                 mStep = 12;
             }
@@ -206,7 +206,7 @@ void UnkStruct_020346f0::func_0202f1f4(Vec3 *b) {
                 mTargetY = v.y;
                 mTargetZ = v.z;
                 ResetMoveState();
-                mUnk_65d = 1;
+                mHidden = 1;
                 mStep = 2;
             }
             break;
@@ -214,7 +214,7 @@ void UnkStruct_020346f0::func_0202f1f4(Vec3 *b) {
             if (AdvanceMove(b, GetRunSpeed()) != 0) {
                 PlayWazaSound(gWazaSound, 0x2058);
                 SetAnimation(11);
-                mUnk_65d = 0;
+                mHidden = 0;
                 mStep = 3;
             }
             break;
@@ -372,7 +372,7 @@ void UnkStruct_020346f0::func_0202ecc8(Vec3 *b) {
             break;
         case 1:
             p = &mVelocityY;
-            *p = *p + mUnk_604;
+            *p = *p + mBaseFallAccel;
             b->y = *p;
             if (b->y < 0) {
                 func_02042e7c();
@@ -385,7 +385,7 @@ void UnkStruct_020346f0::func_0202ecc8(Vec3 *b) {
             break;
         case 2:
             p = &mVelocityY;
-            *p = *p + mUnk_604;
+            *p = *p + mBaseFallAccel;
             b->y = *p;
             if (b->y + vfunc_76()->y < 0) {
                 b->y = -vfunc_76()->y;

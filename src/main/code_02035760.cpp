@@ -42,7 +42,7 @@ void UnkStruct_020346f0::func_02035760(Vec3 *b) {
                 ResetGrowth();
             }
             mUnk_628 = 0;
-            mUnk_65d = 0;
+            mHidden = 0;
             if ((mUnk_4a8 & 0x10) == 0) {
                 func_02035630();
             }
@@ -79,7 +79,7 @@ void UnkStruct_020346f0::func_02035760(Vec3 *b) {
                 mUnk_638 = 1;
                 c = 120;
                 if (vfunc_4() == 139) {
-                    func_020439cc();
+                    RequestOtherKind2Leave();
                 }
             }
             mStateTimer = c + (mUnk_639 - 1) * 8;
@@ -139,7 +139,7 @@ void UnkStruct_020346f0::func_02035760(Vec3 *b) {
                     break;
                 default:
                     if (mStateTimer != 0) {
-                        func_0203fe28();
+                        PlayFgmByKind();
                         mStep = 20;
                     } else {
                         mStep = 30;
@@ -157,13 +157,13 @@ void UnkStruct_020346f0::func_02035760(Vec3 *b) {
                 k2.y = 0;
                 mVelocityY = 0x1000;
                 mUnk_4fc[0].func_v2(60);
-                mUnk_65d = 0;
+                mHidden = 0;
                 mStep = 30;
             } else if (vfunc_7() != 82) {
                 if (func_020043d8() != 0) {
-                    mUnk_65d = 0;
+                    mHidden = 0;
                 } else {
-                    mUnk_65d = 1;
+                    mHidden = 1;
                     if (func_0203fdf4() != 0 && func_02044044() >= 100 && GetAnimation() != 6) {
                         d = GetFacing();
                         if (d == 1) {
@@ -245,7 +245,7 @@ void UnkStruct_020346f0::func_02035760(Vec3 *b) {
                 if (vfunc_7() != 82) {
                     mUnk_62c = 4;
                 }
-                func_0203fe28();
+                PlayFgmByKind();
                 mUnk_660 = 1;
                 d = vfunc_7();
                 switch (d) {
@@ -276,7 +276,7 @@ void UnkStruct_020346f0::func_02035760(Vec3 *b) {
                 k4.y = k4.y + mVelocityY;
                 vfunc_74(k4);
                 if (vfunc_7() != 82) {
-                    mUnk_65d = func_020043d8() == 0 ? 1 : 0;
+                    mHidden = func_020043d8() == 0 ? 1 : 0;
                 }
             }
             break;
@@ -303,7 +303,7 @@ void UnkStruct_020346f0::func_02035760(Vec3 *b) {
             } else {
                 func_0202cd68(this, 6);
             }
-            mUnk_65d = 1;
+            mHidden = 1;
             mUnk_8c |= 1;
             mUnk_520.mHidden = 1;
             mUnk_418 &= ~0x10;

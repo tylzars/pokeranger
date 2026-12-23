@@ -182,7 +182,7 @@ Pokemon::Pokemon(Unk02040018S *b, Unk02040018E *c)
     a->mUnk_5ec = 0;
     a->mUnk_5f0 = 0;
     a->mUnk_5f4 = 0;
-    a->mUnk_604 = -409;
+    a->mBaseFallAccel = -409;
     a->mOtherObject = 0;
     a->mUnk_610.mEffect = 0;
     a->mUnk_610.mId = 0;
@@ -192,7 +192,7 @@ Pokemon::Pokemon(Unk02040018S *b, Unk02040018E *c)
     a->mUnk_61e = 0;
     a->mUpdateFrames = 0;
     a->mUnk_621 = 0;
-    a->mUnk_622 = 0;
+    a->mFacesPlayer = 0;
     a->mUnk_623 = 0;
     a->mUnk_624 = 0;
     a->mUnk_625 = 0;
@@ -236,9 +236,9 @@ Pokemon::Pokemon(Unk02040018S *b, Unk02040018E *c)
     a->mSlowed = 0;
     a->mUnk_659 = 0;
     a->mUnk_65a = 0;
-    a->mUnk_65b = 0;
-    a->mUnk_65c = 0;
-    a->mUnk_65d = 0;
+    a->mLeadsGroup = 0;
+    a->mClaimed = 0;
+    a->mHidden = 0;
     a->mUnk_65e = 0;
     a->mUnk_65f = 0;
     a->mUnk_660 = 0;
@@ -254,7 +254,7 @@ Pokemon::Pokemon(Unk02040018S *b, Unk02040018E *c)
     a->mUnk_66a = 0;
     a->mIgnoresHomeArea = 0;
     a->mUnk_66c = 0;
-    a->mUnk_66d = 0;
+    a->mLeaveRequested = 0;
     a->mUnk_66e = 0;
     a->mUnk_66f = 0;
     a->mRepeatsEffect = 0;
@@ -304,8 +304,8 @@ Pokemon::Pokemon(Unk02040018S *b, Unk02040018E *c)
     a->mUnk_704 = 0;
     a->mUnk_706 = 0;
     a->mUnk_708 = 0;
-    a->mUnk_70a = 0;
-    a->mUnk_70c = 0;
+    a->mTargetCountExperienceBonus = 0;
+    a->mSurplusExperienceBonus = 0;
     a->mUnk_718 = 0;
     a->mUnk_71c = 0;
     a->mUnk_720 = 0;
@@ -364,8 +364,8 @@ Pokemon::Pokemon(Unk02040018S *b, Unk02040018E *c)
     a->mHomePosition.x = v.x;
     a->mHomePosition.y = v.y;
     a->mHomePosition.z = v.z;
-    a->mUnk_4ac = b->mUnk_26;
-    a->mUnk_4ae = b->mUnk_24;
+    a->mSpawnId = b->mUnk_26;
+    a->mSpawnMapId = b->mUnk_24;
     Vec3 t;
     SetVec(&t, 0x10000, 0x10000, 0x1000);
     a->mUnk_78.x = t.x;
@@ -502,17 +502,17 @@ void func_0202cd68(UnkStruct_020346f0 *a, s32 b) {
     if (a->mUnk_49c <= 0 && a->mUnk_49c >= 236) {
         a->mUnk_49c = 19;
     }
-    const void *t = data_020f398c->mUnk_00[a->vfunc_4()].mUnk_04;
+    const void *t = gPokemonDataTable->mEntries[a->vfunc_4()].mDataFilePath;
     Unk02007048B **f = a->vfunc_50();
     Billboard *g = (Billboard *) a;
     if (a != 0) {
         g = (Billboard *) ((u8 *) a + 8);
     }
     func_02005420(&a->mUnk_45c, g, t, data_020dd80c, 16, f, 1);
-    a->mRecord = (Unk0203f27cB *) data_020f398c->mUnk_00[a->vfunc_4()].mUnk_00;
+    a->mRecord = (Unk0203f27cB *) gPokemonDataTable->mEntries[a->vfunc_4()].mRecord;
     SetShadowSize(&a->mUnk_520, (a->mRecord->mUnk_24->mUnk_02 << 9) / 2);
     a->mUnk_3e8 = a->mRecord->mBodyRadius << 9;
-    a->mUnk_604 = ComputeFallAccel(a, a->mRecord->mUnk_0e);
+    a->mBaseFallAccel = ComputeFallAccel(a, a->mRecord->mUnk_0e);
     a->mUnk_63e = a->mRecord->mUnk_1f;
     if (a->mKind == 2) {
         a->mUnk_62c = a->mRecord->mUnk_24->mUnk_09;
@@ -522,7 +522,7 @@ void func_0202cd68(UnkStruct_020346f0 *a, s32 b) {
     a->mUnk_368 = x;
     a->mMoveKind = a->mRecord->mUnk_01;
     a->mUnk_623 = a->mUnk_625 = a->mUnk_626 = 0;
-    a->mUnk_65d = 0;
+    a->mHidden = 0;
     switch (a->mMoveKind) {
         case 2:
         case 14:
@@ -549,7 +549,7 @@ void func_0202cd68(UnkStruct_020346f0 *a, s32 b) {
         case 29:
         case 30:
             if (a->mKind == 0 || a->mKind == 2) {
-                a->mUnk_65d = 1;
+                a->mHidden = 1;
             }
             a->mUnk_626 = 1;
             if (a->mKind == 2) {
@@ -622,9 +622,9 @@ void func_0202cbec(UnkStruct_020346f0 *a) {
     if (a->mUnk_62b != 0) {
         reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcffd) | 2;
         G3X_SetToonTable(func_02005c60());
-        SetZSortPolygonAttr((ZSort *) ((u8 *) a + 8), 0, 2, 3, 16, a->mUnk_41f, 0);
+        SetZSortPolygonAttr((ZSort *) ((u8 *) a + 8), 0, 2, 3, 16, a->mAlpha, 0);
     } else {
-        SetZSortPolygonAttr((ZSort *) ((u8 *) a + 8), 0, 0, 3, 16, a->mUnk_41f, 0);
+        SetZSortPolygonAttr((ZSort *) ((u8 *) a + 8), 0, 0, 3, 16, a->mAlpha, 0);
     }
     DrawOrAddZSort((u8 *) a + 8, a->vfunc_76()->z, 3);
 }

@@ -6,7 +6,7 @@ struct Unk02003260A;
 struct Unk02017450A;
 struct Unk020175a8A;
 struct Party;
-struct Unk020f398cB;
+struct PokemonDataEntry;
 
 struct Unk02040018E;
 
@@ -27,15 +27,15 @@ s32 func_02017984(Party *party);
 
 struct Unk020f398cC;
 
-typedef struct Unk020f398c {
+typedef struct PokemonDataTable {
     Unk020f398cC *func_ov002_0210612c(s32 b);
-    /* 00 */ Unk020f398cB *mUnk_00;
-    /* 04 */ void *mUnk_04;
-    /* 08 */ u8 *mUnk_08;
-    /* 0c */ void *mUnk_0c;
-} Unk020f398c;
+    /* 00 */ PokemonDataEntry *mEntries;
+    /* 04 */ void *mPokemonCsv;
+    /* 08 */ u8 *mTypeLines;
+    /* 0c */ void *mExperienceData;
+} PokemonDataTable;
 
-extern Unk020f398c *data_020f398c;
+extern PokemonDataTable *gPokemonDataTable;
 
 class UnkStruct_02007bc4;
 
@@ -201,15 +201,15 @@ UnkStruct_02007bc4 *GetMemberCharacter(Party *party, u32 index);
 
 #include "main/code_02040018.h"
 
-void func_02017b9c(Party *a, u32 b);
-Unk02003260A *func_02017bac(Party *a, s32 b, Unk02040018E *c);
-void func_02017bdc(Party *a, Vec3 *b, s32 c);
-void func_02017c34(PartyMember *a, Vec3 *b);
-void func_02017ce8(PartyMember *a);
-void func_02017d4c(PartyMember *a);
-void func_02017d88(PartyMember *a);
-void func_02017e9c(PartyMember *a);
-UnkStruct_02007bc4 *func_02017ea0(PartyMember *a, Unk02040018E *b);
+void ReleasePartyCharacter(Party *party, u32 index);
+Unk02003260A *SpawnPartyCharacter(Party *party, s32 index, Unk02040018E *map);
+void SetPartyPosition(Party *party, Vec3 *position, s32 angle);
+void ReturnRecalledMember(PartyMember *member, Vec3 *position);
+void RecallMember(PartyMember *member);
+void ReleaseMemberCharacter(PartyMember *member);
+void SaveMemberState(PartyMember *member);
+void NopPartyMember(PartyMember *member);
+UnkStruct_02007bc4 *SpawnMemberCharacter(PartyMember *member, Unk02040018E *map);
 
 #include "main/code_02003260.h"
 

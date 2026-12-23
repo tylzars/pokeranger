@@ -16,7 +16,7 @@ void UnkStruct_020346f0::func_020353cc(Vec3 *b) {
     switch (mStep) {
         case 0:
             mUnk_628 = 0;
-            mUnk_65d = 0;
+            mHidden = 0;
             if ((mUnk_4a8 & 0x10) == 0) {
                 SetAnimation(0);
             }
@@ -72,7 +72,7 @@ void UnkStruct_020346f0::func_020353cc(Vec3 *b) {
             if (DoesVanish() != 0) {
                 SpawnEffectPairBelow();
                 if (mUnk_626 != 0) {
-                    mUnk_65d = 1;
+                    mHidden = 1;
                 }
             }
             if (vfunc_33() == 0) {

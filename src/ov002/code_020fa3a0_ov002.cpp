@@ -1017,11 +1017,11 @@ void ModeField::func_v119() {
 }
 
 s32 func_ov002_0210a7d4(UnkStruct_02007bc4 *a) {
-    Unk020f398c *p;
+    PokemonDataTable *p;
     if (a != 0 && (a->mUnk_418 & 0x1000000) == 0) {
         if (a->vfunc_08() == 3) {
-            p = data_020f398c;
-            if (func_0202c43c(p, a->vfunc_10()) != 0) {
+            p = gPokemonDataTable;
+            if (IsAllowedSpecies(p, a->vfunc_10()) != 0) {
                 return 1;
             }
         } else if (a->vfunc_08() == 4) {
@@ -2345,7 +2345,7 @@ s32 ModeField::func_ov002_02108254(s32 b, MapRecord *c, Unk02040018E *d, s32 e, 
         k = 1;
     }
     Vec3 v = func_02050244(d, c);
-    func_02017bdc(func_ov002_02108254_inline3(b), &v, func_020501e4(d, c));
+    SetPartyPosition(func_ov002_02108254_inline3(b), &v, func_020501e4(d, c));
     ResetTrail(func_ov002_02108254_inline3(b));
     func_02047c6c(data_020f44bc, b, d, k);
     if (func_ov002_02108254_inline(d->mUnk_1a68) != 0 || func_ov002_02108254_inlineB(d->mUnk_1a68) != 0) {
@@ -2402,7 +2402,7 @@ s32 ModeField::func_ov002_02108254(s32 b, MapRecord *c, Unk02040018E *d, s32 e, 
                     v = *o->vfunc_130();
                     if (o->vfunc_08() == 1 || o->vfunc_08() == 2) {
                         v.y += (i * 40 + 92) << 9;
-                        func_02017c34(func_ov002_02108254_inline2(&gGameData->mParties[b], i), &v);
+                        ReturnRecalledMember(func_ov002_02108254_inline2(&gGameData->mParties[b], i), &v);
                         o->vfunc_128(&v);
                         o->vfunc_3c(44);
                     } else {
@@ -3815,7 +3815,7 @@ UnkStruct_020346f0 *UnkStruct_020346f0::func_ov002_021061a8() {
 }
 
 u8 UnkStruct_020346f0::func_ov002_0210619c() {
-    return mUnk_65c;
+    return mClaimed;
 }
 
 void Map::func_ov002_02106180(s32 b) {
@@ -3846,8 +3846,8 @@ s16 Unk02063384::func_ov002_02106134() {
     return mUnk_110;
 }
 
-Unk020f398cC *Unk020f398c::func_ov002_0210612c(s32 b) {
-    return mUnk_00[b].mUnk_00;
+Unk020f398cC *PokemonDataTable::func_ov002_0210612c(s32 b) {
+    return mEntries[b].mRecord;
 }
 
 MissionState *func_ov002_02106120() {
@@ -4933,7 +4933,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 break;
             }
             func_020709e4(a->mUnk_00->mUnk_bfa8, 6, a->mUnk_350[0],
-                          func_ov002_021001a4_inline13(data_020f398c->func_ov002_0210612c(a->mUnk_350[0])), 0);
+                          func_ov002_021001a4_inline13(gPokemonDataTable->func_ov002_0210612c(a->mUnk_350[0])), 0);
             a->mUnk_08 = 40;
             a->mUnk_04 = 29;
             break;
@@ -4949,9 +4949,9 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 if (a->mUnk_08 != 0) {
                     break;
                 }
-                (ShowMessageWithArgs(3, 0x12e0054,
-                                     func_ov002_021001a4_inline13(data_020f398c->func_ov002_0210612c(a->mUnk_350[0])),
-                                     0, 0, 0))
+                (ShowMessageWithArgs(
+                     3, 0x12e0054, func_ov002_021001a4_inline13(gPokemonDataTable->func_ov002_0210612c(a->mUnk_350[0])),
+                     0, 0, 0))
                     ->func_02099b80(2, 0);
                 break;
             }
@@ -7476,7 +7476,7 @@ static inline s32 func_ov002_020fffac_inline(UnkStruct_020346f0 *x) {
     if (x->vfunc_53() != 0) {
         return 0;
     }
-    if (x->mUnk_65c != 0) {
+    if (x->mClaimed != 0) {
         return 0;
     }
     return 1;
@@ -7749,7 +7749,7 @@ void Unk020fb90c::func_ov002_020ff7ec() {
     for (i = 0; i < mUnk_1f2; i++) {
         enum Unk020ff7ecB { Unk020ff7ecB_0 };
         Unk020ff7ecB v = (Unk020ff7ecB) mUnk_21c.mUnk_00[i].mUnk_00;
-        Unk020f398cC *c = data_020f398c->mUnk_00[v].mUnk_00;
+        Unk020f398cC *c = gPokemonDataTable->mEntries[v].mRecord;
         if (c != 0) {
             GameData *d = gGameData;
             func_020192c0(&d->mPlayerRecords[d->mUnk_56e6[mUnk_0c]], c->mUnk_22);
@@ -7801,7 +7801,7 @@ s32 Unk020fb90c::func_ov002_020ff694() {
         s32 i;
         for (i = 0; i < n; i++) {
             s32 v = p[i].z;
-            u32 t = data_020f398c->mUnk_00[v].mUnk_00->mUnk_22;
+            u32 t = gPokemonDataTable->mEntries[v].mRecord->mUnk_22;
             if (func_02019218(&gGameData->mPlayerRecords[gGameData->mUnk_56e6[mUnk_0c]], t) == 0) {
                 func_02019288(&gGameData->mPlayerRecords[gGameData->mUnk_56e6[mUnk_0c]], t);
                 mUnk_350[mUnk_34e++] = v;
@@ -7868,7 +7868,7 @@ void Unk020fb90c::func_ov002_020ff090() {
         p = mUnk_1d8->vfunc_11c(i);
         m = mUnk_21c.mUnk_00[i].mUnk_00;
         if (m != 0) {
-            v3 = data_020f398c->mUnk_00[m].mUnk_00->mUnk_22;
+            v3 = gPokemonDataTable->mEntries[m].mRecord->mUnk_22;
             r4 = 0;
             v4 = 0;
             if (v2 != 0) {
@@ -7890,7 +7890,7 @@ void Unk020fb90c::func_ov002_020ff090() {
                         v5 = 0;
                         for (k = 0; k < mUnk_34c; k++) {
                             if (mUnk_370[k].mUnk_00 == -1 && mUnk_370[k].mUnk_02 != 0) {
-                                v6 = data_020f398c->mUnk_00[mUnk_370[k].mUnk_02].mUnk_00->mUnk_22;
+                                v6 = gPokemonDataTable->mEntries[mUnk_370[k].mUnk_02].mRecord->mUnk_22;
                                 if (v6 == p->vfunc_7()) {
                                     mUnk_370[k].mUnk_02 = 0;
                                     v5 = 1;
@@ -7980,7 +7980,7 @@ void Unk020fb90c::func_ov002_020ff090() {
             if (GetMemberCharacter(u, k) == 0) {
                 func_02047ce8(data_020f44bc, mUnk_0c, k, mUnk_1cD);
                 if (i != 0) {
-                    func_02017ce8(&func_ov002_020ff090_inline(mUnk_0c)->mMembers[k]);
+                    RecallMember(&func_ov002_020ff090_inline(mUnk_0c)->mMembers[k]);
                 }
             }
         }
@@ -9780,8 +9780,8 @@ s32 Unk020fb90c::func_ov002_020fc264(s32 *b, s32 c) {
                         func_ov002_02108994(mUnk_0c, *GetPlayerCharacter(&d[mUnk_0c])->vfunc_130(), 1, 0);
                     } else if (func_ov002_0210a7d4(o) != 0) {
                         if (func_ov002_020fc264_inline(mUnk_0c)->mMembers[i].mRecalled != 0) {
-                            func_02017c34(&func_ov002_020fc264_inline(mUnk_0c)->mMembers[i],
-                                          &func_ov002_020fc264_inline(mUnk_0c)->mPosition);
+                            ReturnRecalledMember(&func_ov002_020fc264_inline(mUnk_0c)->mMembers[i],
+                                                 &func_ov002_020fc264_inline(mUnk_0c)->mPosition);
                         } else {
                             if (o->vfunc_d4() != 0) {
                                 o->vfunc_d0();
@@ -10113,7 +10113,7 @@ void Unk020fb90c::func_ov002_020fbaf8(s32 b) {
 
 void Unk020fb90c::func_ov002_020fbaa8(s32 b) {
     s32 r = GetGeneScore(gGeneList, b);
-    func_02070700(data_020f4724, data_020f398c->mUnk_00[b].mUnk_00->mUnk_22, r);
+    func_02070700(data_020f4724, gPokemonDataTable->mEntries[b].mRecord->mUnk_22, r);
     mUnk_610 += r;
     mUnk_614 += 1;
 }

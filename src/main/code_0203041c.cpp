@@ -29,8 +29,8 @@ UnkStruct_020346f0 *UnkStruct_020346f0::StateFindNearestFollower() {
     int nearestDist = 0x7fffffff;
     for (object = mUnk_48c->mFirst; object != NULL; object = object->mUnk_490) {
         if (object != this && (object->mUnk_418 & 0x10) && object->mKind == 1) {
-            void *speciesTable = data_020f398c;
-            if (func_0202c42c(speciesTable, object->vfunc_4()) == 0) {
+            void *speciesTable = gPokemonDataTable;
+            if (IsExcludedSpecies(speciesTable, object->vfunc_4()) == 0) {
                 Vec3 *pos = vfunc_76();
                 Vec3 *otherPos = object->vfunc_76();
                 Vec3 *pos2 = vfunc_76();
@@ -53,7 +53,7 @@ void UnkStruct_020346f0::UpdateState32(Vec3 *step) {
     ApplyFall(step);
     switch (mStep) {
         case 0:
-            mFallAccel = mUnk_604;
+            mFallAccel = mBaseFallAccel;
             mUnk_4a8 |= 0x10;
             SpawnFacingRecordEffect();
             if (mUnk_4e4) {
@@ -486,7 +486,7 @@ void UnkStruct_020346f0::UpdateState42(Vec3 *step) {
 void UnkStruct_020346f0::UpdateFollowerTargetState(Vec3 *step) {
     if (mUnk_66f) {
         if (IsCharacterHandleValid(&mOtherObject)) {
-            (IsCharacterHandleValid(&mOtherObject) ? mOtherObject : NULL)->func_02043ba8();
+            (IsCharacterHandleValid(&mOtherObject) ? mOtherObject : NULL)->ClearFollowerTarget();
         }
         SetCharacterHandle((Unk02003260G *) &mOtherObject, 0);
     }
@@ -506,7 +506,7 @@ void UnkStruct_020346f0::UpdateFollowerTargetState(Vec3 *step) {
             break;
         case 1: {
             UnkStruct_020346f0 *q = IsCharacterHandleValid(&mOtherObject) ? mOtherObject : NULL;
-            if (q->mUnk_65c) {
+            if (q->mClaimed) {
                 SetCharacterHandle((Unk02003260G *) &mOtherObject, 0);
                 return;
             }
@@ -515,7 +515,8 @@ void UnkStruct_020346f0::UpdateFollowerTargetState(Vec3 *step) {
             mTargetY = v->y;
             mTargetZ = v->z;
             if (GetTargetDistance() < (mRecord->mBodyRadius << 9) + 0x1000) {
-                (IsCharacterHandleValid(&mOtherObject) ? mOtherObject : NULL)->func_02043c00((Unk02003260A *) this);
+                (IsCharacterHandleValid(&mOtherObject) ? mOtherObject : NULL)
+                    ->StartFollowerJumpSpin((Unk02003260A *) this);
                 SetAnimation(3);
                 func_02042e7c();
                 mStateTimer = 300;
@@ -544,9 +545,9 @@ void UnkStruct_020346f0::UpdateFollowerTargetState(Vec3 *step) {
                     UnkStruct_020f18c8 *o = data_020f18c8;
                     o->vfunc_31(vfunc_13(), this, q);
                     PlayWazaSound(gWazaSound, 0x2056);
-                    (IsCharacterHandleValid(&mOtherObject) ? mOtherObject : NULL)->func_02043bcc(0);
+                    (IsCharacterHandleValid(&mOtherObject) ? mOtherObject : NULL)->DismissFollower(0);
                     SetCharacterHandle((Unk02003260G *) &mOtherObject, 0);
-                    func_02043a2c();
+                    StartFadeOut();
                 }
             }
             break;

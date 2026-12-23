@@ -233,7 +233,7 @@ void UnkStruct_020346f0::func_0203db0c(Vec3 *b, int c) {
                 d = 1;
                 break;
             default:
-                if (mKind != 1 && mUnk_65d != 0) {
+                if (mKind != 1 && mHidden != 0) {
                     d = 1;
                 }
                 break;
@@ -281,7 +281,7 @@ void UnkStruct_020346f0::func_0203daa0() {
         if (c > 32) {
             c = 32;
         }
-        if ((u32) c < mUnk_41f) {
+        if ((u32) c < mAlpha) {
             SetShadowAlphaRate(&mUnk_520, c);
         }
     }
@@ -289,7 +289,7 @@ void UnkStruct_020346f0::func_0203daa0() {
 
 void UnkStruct_020346f0::func_0203d8fc(int b) {
     mUnk_665 = 0;
-    u8 c = mUnk_65d;
+    u8 c = mHidden;
     if (c != 0 || b != 0) {
         if (c != 0) {
             mUnk_8c |= 1;
@@ -340,7 +340,7 @@ void UnkStruct_020346f0::func_0203d8fc(int b) {
 }
 
 void UnkStruct_020346f0::func_0203d86c() {
-    if (mUnk_65d != 0) {
+    if (mHidden != 0) {
         mUnk_8c |= 1;
         mUnk_520.mHidden = 1;
     } else {
@@ -349,12 +349,12 @@ void UnkStruct_020346f0::func_0203d86c() {
             mUnk_520.mHidden = 0;
         }
     }
-    if (mUnk_65d != 0) {
+    if (mHidden != 0) {
         if (vfunc_76()->y <= 0) {
             if ((mUpdateFrames & 31) == 0) {
                 SetGroundEffect(1);
             }
-            SetGroundEffectLevel(mUnk_41f);
+            SetGroundEffectLevel(mAlpha);
         }
     }
 }
@@ -416,11 +416,11 @@ void UnkStruct_020346f0::func_0203d708(Vec3 *b) {
 
 void UnkStruct_020346f0::func_0203d68c() {
     if ((mUpdateFrames & 3) == 0) {
-        u32 b = mUnk_41f;
+        u32 b = mAlpha;
         switch (mUnk_680) {
             case 1:
                 if (b > 1) {
-                    mUnk_41f = b - 1;
+                    mAlpha = b - 1;
                     b = b - 1;
                     SetShadowAlphaRate(&mUnk_520, b);
                 }
@@ -430,12 +430,12 @@ void UnkStruct_020346f0::func_0203d68c() {
                 break;
             case 2:
                 if (b < 31) {
-                    mUnk_41f = b + 1;
+                    mAlpha = b + 1;
                     b = b + 1;
                     SetShadowAlphaRate(&mUnk_520, b);
                 }
                 if (b >= 31) {
-                    mUnk_41f = 30;
+                    mAlpha = 30;
                     mUnk_680 = 0;
                 }
                 break;

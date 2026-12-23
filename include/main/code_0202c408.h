@@ -2,9 +2,9 @@
 
 #include "types.h"
 
-struct Unk020f398c;
+struct PokemonDataTable;
 
-u32 GetWazaIconCount(Unk020f398c *table, s32 species);
+u32 GetWazaIconCount(PokemonDataTable *table, s32 species);
 
 typedef struct Unk020f398cD {
     /* 00 */ u8 pad_00[0x8];

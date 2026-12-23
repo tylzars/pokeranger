@@ -1110,7 +1110,7 @@ void SaveParty(Party *party, SaveData *save) {
     save->mUnk_0ec4.mUnk_004[4] = party->mUnk_10.y;
     save->mUnk_0ec4.mUnk_004[5] = party->mUnk_10.z;
     for (i = 0; i < party->mMemberCount; i++) {
-        func_02017d88(&party->mMembers[i]);
+        SaveMemberState(&party->mMembers[i]);
         if (party->mMembers[i].mKind == PARTY_MEMBER_PLAYER) {
             save->mUnk_0ec4.mUnk_rows[i].mUnk_00 = 1;
             save->mUnk_0ec4.mUnk_rows[i].mUnk_04 = party->mMembers[i].mUnk_34.mUnk_00.mUnk_00B.mUnk_00;
@@ -1314,211 +1314,215 @@ void ResetPartyMember(Unk02017fd0 *member) {
     member->mUnk_31 = 0;
 }
 
-UnkStruct_02007bc4 *func_02017ea0(PartyMember *a, Unk02040018E *b) {
-    UnkStruct_02007bc4 *o = 0;
-    if (a->mKind == 2) {
-        MapSpawnMgr *p;
-        o = (UnkStruct_02007bc4 *) new (func_020038b0(data_020f1884))
-            Player((Unk02003260D *) &a->mUnk_34.mUnk_00, (Unk02003260C *) b);
-        if (a->mUnk_34.mUnk_00.mUnk_00B.mUnk_04 == 2 && a->mUnk_34.mUnk_00.mUnk_00B.mUnk_28.mUnk_04 != -1) {
-            p = b->mUnk_19e4;
-            if (p != 0) {
-                Unk02003260A *q = func_02058c70(p, a->mUnk_34.mUnk_00.mUnk_00B.mUnk_28.mUnk_04);
-                if (q != 0) {
-                    if (q != 0) {
-                        q->vfunc_04();
+UnkStruct_02007bc4 *SpawnMemberCharacter(PartyMember *member, Unk02040018E *map) {
+    UnkStruct_02007bc4 *character = NULL;
+    if (member->mKind == 2) {
+        MapSpawnMgr *spawns;
+        character = (UnkStruct_02007bc4 *) new (func_020038b0(data_020f1884))
+            Player((Unk02003260D *) &member->mUnk_34.mUnk_00, (Unk02003260C *) map);
+        if (member->mUnk_34.mUnk_00.mUnk_00B.mUnk_04 == 2 && member->mUnk_34.mUnk_00.mUnk_00B.mUnk_28.mUnk_04 != -1) {
+            spawns = map->mUnk_19e4;
+            if (spawns != NULL) {
+                Unk02003260A *oldCharacter = func_02058c70(spawns, member->mUnk_34.mUnk_00.mUnk_00B.mUnk_28.mUnk_04);
+                if (oldCharacter != NULL) {
+                    if (oldCharacter != NULL) {
+                        oldCharacter->vfunc_04();
                     }
                 }
-                func_02058c0c(p, (Unk02003260A *) o, a->mUnk_34.mUnk_00.mUnk_00B.mUnk_28.mUnk_04);
+                func_02058c0c(spawns, (Unk02003260A *) character, member->mUnk_34.mUnk_00.mUnk_00B.mUnk_28.mUnk_04);
             }
         }
-    } else if (a->mKind == 1) {
-        MapSpawnMgr *p;
-        o = (UnkStruct_02007bc4 *) new (func_020038b0(data_020f1884)) Pokemon((Unk02040018S *) &a->mUnk_34.mUnk_00, b);
-        if (a->mUnk_34.mUnk_00.mUnk_00.mUnk_24 == b->mUnk_08 && a->mUnk_34.mUnk_00.mUnk_00.mUnk_26 != -1) {
-            p = b->mUnk_19e4;
-            if (p != 0) {
-                Unk02003260A *q = func_02058c70(p, a->mUnk_34.mUnk_00.mUnk_00.mUnk_26);
-                if (q != 0) {
-                    if (q != 0) {
-                        q->vfunc_04();
+    } else if (member->mKind == 1) {
+        MapSpawnMgr *spawns;
+        character = (UnkStruct_02007bc4 *) new (func_020038b0(data_020f1884))
+            Pokemon((Unk02040018S *) &member->mUnk_34.mUnk_00, map);
+        if (member->mUnk_34.mUnk_00.mUnk_00.mUnk_24 == map->mUnk_08 && member->mUnk_34.mUnk_00.mUnk_00.mUnk_26 != -1) {
+            spawns = map->mUnk_19e4;
+            if (spawns != NULL) {
+                Unk02003260A *oldCharacter = func_02058c70(spawns, member->mUnk_34.mUnk_00.mUnk_00.mUnk_26);
+                if (oldCharacter != NULL) {
+                    if (oldCharacter != NULL) {
+                        oldCharacter->vfunc_04();
                     }
                 }
-                func_02058c0c(p, (Unk02003260A *) o, a->mUnk_34.mUnk_00.mUnk_00.mUnk_26);
+                func_02058c0c(spawns, (Unk02003260A *) character, member->mUnk_34.mUnk_00.mUnk_00.mUnk_26);
             }
         }
-        if (a->mUnk_34.mUnk_30 != 0) {
-            o->vfunc_cc();
+        if (member->mUnk_34.mUnk_30 != 0) {
+            character->vfunc_cc();
         }
-        if (a->mUnk_34.mUnk_31 != 0) {
-            o->mUnk_418 |= 0x01000000;
+        if (member->mUnk_34.mUnk_31 != 0) {
+            character->mUnk_418 |= 0x01000000;
         }
     }
-    SetCharacterHandle((Unk02003260G *) &a->mCharacter, o);
-    o->mUnk_46c = a->mUnk_0c;
-    o->mUnk_478 = a->mUnk_0e;
-    if (a->mRecalled != 0) {
-        a->mRecalled = 0;
-        func_02017ce8(a);
+    SetCharacterHandle((Unk02003260G *) &member->mCharacter, character);
+    character->mUnk_46c = member->mUnk_0c;
+    character->mUnk_478 = member->mUnk_0e;
+    if (member->mRecalled != 0) {
+        member->mRecalled = 0;
+        RecallMember(member);
     }
-    return o;
+    return character;
 }
 
-void func_02017e9c(PartyMember *a) {}
+void NopPartyMember(PartyMember *member) {}
 
-void func_02017d88(PartyMember *a) {
-    if (IsCharacterHandleValid(&a->mCharacter)) {
-        UnkStruct_02007bc4 *o;
-        if (IsCharacterHandleValid(&a->mCharacter)) {
-            o = a->mCharacter.mUnk_00;
+// Keeps the live character's position and direction in the member record.
+void SaveMemberState(PartyMember *member) {
+    if (IsCharacterHandleValid(&member->mCharacter)) {
+        UnkStruct_02007bc4 *character;
+        if (IsCharacterHandleValid(&member->mCharacter)) {
+            character = member->mCharacter.mUnk_00;
         } else {
-            o = 0;
+            character = NULL;
         }
-        if (o != 0) {
-            if (a->mKind == 2) {
-                Vec3 *v = o->vfunc_130();
-                Unk020175a8B w;
-                a->mUnk_34.mUnk_00.mUnk_00B.mUnk_18.mUnk_00.x = v->x;
-                a->mUnk_34.mUnk_00.mUnk_00B.mUnk_18.mUnk_00.y = v->y;
-                a->mUnk_34.mUnk_00.mUnk_00B.mUnk_18.mUnk_00.z = v->z;
-                a->mUnk_34.mUnk_00.mUnk_00B.mUnk_24 = o->vfunc_138();
-                a->mUnk_34.mUnk_00.mUnk_00B.mUnk_08 = o->mUnk_750;
-                w = *(Unk020175a8B *) &o->mUnk_5f4;
-                a->mUnk_34.mUnk_00.mUnk_00B.mUnk_0c.mUnk_00[0] = w.mUnk_00[0];
-                a->mUnk_34.mUnk_00.mUnk_00B.mUnk_0c.mUnk_00[1] = w.mUnk_00[1];
-                a->mUnk_34.mUnk_00.mUnk_00B.mUnk_0c.mUnk_00[2] = w.mUnk_00[2];
-                a->mUnk_34.mUnk_00.mUnk_00B.mUnk_0c.mUnk_00[3] = w.mUnk_00[3];
-                a->mUnk_34.mUnk_00.mUnk_00B.mUnk_0c.mUnk_00[4] = w.mUnk_00[4];
-                a->mUnk_34.mUnk_00.mUnk_00B.mUnk_0c.mUnk_00[5] = w.mUnk_00[5];
-            } else if (a->mKind == 1) {
-                Vec3 *v = o->vfunc_130();
-                a->mUnk_34.mUnk_00.mUnk_00.mUnk_0c.mUnk_00.x = v->x;
-                a->mUnk_34.mUnk_00.mUnk_00.mUnk_0c.mUnk_00.y = v->y;
-                a->mUnk_34.mUnk_00.mUnk_00.mUnk_0c.mUnk_00.z = v->z;
-                a->mUnk_34.mUnk_00.mUnk_00.mUnk_18 = o->vfunc_138();
-                a->mUnk_34.mUnk_00.mUnk_00.mUnk_08 = *(s32 *) &o->mUnk_4a8;
-                a->mUnk_34.mUnk_31 = (o->mUnk_418 & 0x01000000) != 0 ? 1 : 0;
+        if (character != NULL) {
+            if (member->mKind == 2) {
+                Vec3 *position = character->vfunc_130();
+                Unk020175a8B copy;
+                member->mUnk_34.mUnk_00.mUnk_00B.mUnk_18.mUnk_00.x = position->x;
+                member->mUnk_34.mUnk_00.mUnk_00B.mUnk_18.mUnk_00.y = position->y;
+                member->mUnk_34.mUnk_00.mUnk_00B.mUnk_18.mUnk_00.z = position->z;
+                member->mUnk_34.mUnk_00.mUnk_00B.mUnk_24 = character->vfunc_138();
+                member->mUnk_34.mUnk_00.mUnk_00B.mUnk_08 = character->mUnk_750;
+                copy = *(Unk020175a8B *) &character->mUnk_5f4;
+                member->mUnk_34.mUnk_00.mUnk_00B.mUnk_0c.mUnk_00[0] = copy.mUnk_00[0];
+                member->mUnk_34.mUnk_00.mUnk_00B.mUnk_0c.mUnk_00[1] = copy.mUnk_00[1];
+                member->mUnk_34.mUnk_00.mUnk_00B.mUnk_0c.mUnk_00[2] = copy.mUnk_00[2];
+                member->mUnk_34.mUnk_00.mUnk_00B.mUnk_0c.mUnk_00[3] = copy.mUnk_00[3];
+                member->mUnk_34.mUnk_00.mUnk_00B.mUnk_0c.mUnk_00[4] = copy.mUnk_00[4];
+                member->mUnk_34.mUnk_00.mUnk_00B.mUnk_0c.mUnk_00[5] = copy.mUnk_00[5];
+            } else if (member->mKind == 1) {
+                Vec3 *position = character->vfunc_130();
+                member->mUnk_34.mUnk_00.mUnk_00.mUnk_0c.mUnk_00.x = position->x;
+                member->mUnk_34.mUnk_00.mUnk_00.mUnk_0c.mUnk_00.y = position->y;
+                member->mUnk_34.mUnk_00.mUnk_00.mUnk_0c.mUnk_00.z = position->z;
+                member->mUnk_34.mUnk_00.mUnk_00.mUnk_18 = character->vfunc_138();
+                member->mUnk_34.mUnk_00.mUnk_00.mUnk_08 = *(s32 *) &character->mUnk_4a8;
+                member->mUnk_34.mUnk_31 = (character->mUnk_418 & 0x01000000) != 0 ? 1 : 0;
             }
-            a->mUnk_0c = o->mUnk_46c;
-            a->mUnk_0e = o->mUnk_478;
+            member->mUnk_0c = character->mUnk_46c;
+            member->mUnk_0e = character->mUnk_478;
         }
-    }
-}
-
-void func_02017d4c(PartyMember *a) {
-    func_02017d88(a);
-    if (IsCharacterHandleValid(&a->mCharacter)) {
-        UnkStruct_02007bc4 *o;
-        if (IsCharacterHandleValid(&a->mCharacter)) {
-            o = a->mCharacter.mUnk_00;
-        } else {
-            o = 0;
-        }
-        if (o != 0) {
-            if (o != 0) {
-                o->vfunc_04();
-            }
-        }
-        SetCharacterHandle((Unk02003260G *) &a->mCharacter, 0);
     }
 }
 
-void func_02017ce8(PartyMember *a) {
-    if (a->mRecalled == 0) {
-        UnkStruct_02007bc4 *o;
-        if (IsCharacterHandleValid(&a->mCharacter)) {
-            o = a->mCharacter.mUnk_00;
+void ReleaseMemberCharacter(PartyMember *member) {
+    SaveMemberState(member);
+    if (IsCharacterHandleValid(&member->mCharacter)) {
+        UnkStruct_02007bc4 *character;
+        if (IsCharacterHandleValid(&member->mCharacter)) {
+            character = member->mCharacter.mUnk_00;
         } else {
-            o = 0;
+            character = NULL;
         }
-        if (o != 0) {
-            if (a->mKind == 1) {
-                if (a->mKind == 1) {
-                    if (a->mUnk_34.mUnk_30 != 0) {
+        if (character != NULL) {
+            if (character != NULL) {
+                character->vfunc_04();
+            }
+        }
+        SetCharacterHandle((Unk02003260G *) &member->mCharacter, NULL);
+    }
+}
+
+// Withdraws the member's character until it is returned.
+void RecallMember(PartyMember *member) {
+    if (member->mRecalled == 0) {
+        UnkStruct_02007bc4 *character;
+        if (IsCharacterHandleValid(&member->mCharacter)) {
+            character = member->mCharacter.mUnk_00;
+        } else {
+            character = NULL;
+        }
+        if (character != NULL) {
+            if (member->mKind == 1) {
+                if (member->mKind == 1) {
+                    if (member->mUnk_34.mUnk_30 != 0) {
                         goto L1;
                     }
                 }
-                o->vfunc_cc();
-            } else if (a->mKind == 2) {
-                func_0200411c((Character *) o, 1);
+                character->vfunc_cc();
+            } else if (member->mKind == 2) {
+                func_0200411c((Character *) character, 1);
             }
         }
     L1:
-        a->mTrailTarget.mPoint = 0;
-        a->mTrailTarget.mHasPosition = 0;
-        a->mTrailTarget.mHeadDistance = 0;
-        a->mTrailTarget.mPosition.x = a->mTrailTarget.mPosition.y = a->mTrailTarget.mPosition.z = 0;
-        a->mRecalled = 1;
+        member->mTrailTarget.mPoint = 0;
+        member->mTrailTarget.mHasPosition = 0;
+        member->mTrailTarget.mHeadDistance = 0;
+        member->mTrailTarget.mPosition.x = member->mTrailTarget.mPosition.y = member->mTrailTarget.mPosition.z = 0;
+        member->mRecalled = 1;
     }
 }
 
-void func_02017c34(PartyMember *a, Vec3 *b) {
-    if (a->mRecalled != 0) {
-        UnkStruct_02007bc4 *o;
-        if (IsCharacterHandleValid(&a->mCharacter)) {
-            o = a->mCharacter.mUnk_00;
+void ReturnRecalledMember(PartyMember *member, Vec3 *position) {
+    if (member->mRecalled != 0) {
+        UnkStruct_02007bc4 *character;
+        if (IsCharacterHandleValid(&member->mCharacter)) {
+            character = member->mCharacter.mUnk_00;
         } else {
-            o = 0;
+            character = NULL;
         }
-        if (o != 0) {
-            if (a->mKind == 1) {
-                if (a->mKind == 1) {
-                    if (a->mUnk_34.mUnk_30 != 0) {
+        if (character != NULL) {
+            if (member->mKind == 1) {
+                if (member->mKind == 1) {
+                    if (member->mUnk_34.mUnk_30 != 0) {
                         goto L1;
                     }
                 }
                 {
-                    Unk02017450B v;
-                    o->vfunc_d0();
-                    v = *(Unk02017450B *) b;
-                    v.mUnk_00.z -= 0x200;
-                    o->vfunc_128(&v.mUnk_00);
+                    Unk02017450B shifted;
+                    character->vfunc_d0();
+                    shifted = *(Unk02017450B *) position;
+                    shifted.mUnk_00.z -= 0x200;
+                    character->vfunc_128(&shifted.mUnk_00);
                 }
-            } else if (a->mKind == 2) {
-                func_0200411c((Character *) o, 0);
-                o->vfunc_128(b);
+            } else if (member->mKind == 2) {
+                func_0200411c((Character *) character, 0);
+                character->vfunc_128(position);
             }
         L1:
-            func_02002e6c(data_020f1884, o);
+            func_02002e6c(data_020f1884, character);
         }
-        a->mTrailTarget.mPoint = 0;
-        a->mTrailTarget.mHasPosition = 0;
-        a->mTrailTarget.mHeadDistance = 0;
-        a->mTrailTarget.mPosition.x = a->mTrailTarget.mPosition.y = a->mTrailTarget.mPosition.z = 0;
-        a->mSnapToHead = 1;
-        a->mRecalled = 0;
+        member->mTrailTarget.mPoint = 0;
+        member->mTrailTarget.mHasPosition = 0;
+        member->mTrailTarget.mHeadDistance = 0;
+        member->mTrailTarget.mPosition.x = member->mTrailTarget.mPosition.y = member->mTrailTarget.mPosition.z = 0;
+        member->mSnapToHead = 1;
+        member->mRecalled = 0;
     }
 }
 
-void func_02017bdc(Party *a, Vec3 *b, s32 c) {
+// Sets the party position and each member record's position and direction.
+void SetPartyPosition(Party *party, Vec3 *position, s32 angle) {
     u32 i;
-    a->mPosition = *b;
-    a->mUnk_10 = *b;
-    for (i = 0; i < a->mMemberCount; i++) {
-        if (a->mMembers[i].mKind == 2) {
-            a->mMembers[i].mUnk_34.mUnk_00.mUnk_00B.mUnk_18.mUnk_00.x = b->x;
-            a->mMembers[i].mUnk_34.mUnk_00.mUnk_00B.mUnk_18.mUnk_00.y = b->y;
-            a->mMembers[i].mUnk_34.mUnk_00.mUnk_00B.mUnk_18.mUnk_00.z = b->z;
-            a->mMembers[i].mUnk_34.mUnk_00.mUnk_00B.mUnk_24 = c;
-        } else if (a->mMembers[i].mKind == 1) {
-            a->mMembers[i].mUnk_34.mUnk_00.mUnk_00.mUnk_0c.mUnk_00.x = b->x;
-            a->mMembers[i].mUnk_34.mUnk_00.mUnk_00.mUnk_0c.mUnk_00.y = b->y;
-            a->mMembers[i].mUnk_34.mUnk_00.mUnk_00.mUnk_0c.mUnk_00.z = b->z;
-            a->mMembers[i].mUnk_34.mUnk_00.mUnk_00.mUnk_18 = c;
+    party->mPosition = *position;
+    party->mUnk_10 = *position;
+    for (i = 0; i < party->mMemberCount; i++) {
+        if (party->mMembers[i].mKind == 2) {
+            party->mMembers[i].mUnk_34.mUnk_00.mUnk_00B.mUnk_18.mUnk_00.x = position->x;
+            party->mMembers[i].mUnk_34.mUnk_00.mUnk_00B.mUnk_18.mUnk_00.y = position->y;
+            party->mMembers[i].mUnk_34.mUnk_00.mUnk_00B.mUnk_18.mUnk_00.z = position->z;
+            party->mMembers[i].mUnk_34.mUnk_00.mUnk_00B.mUnk_24 = angle;
+        } else if (party->mMembers[i].mKind == 1) {
+            party->mMembers[i].mUnk_34.mUnk_00.mUnk_00.mUnk_0c.mUnk_00.x = position->x;
+            party->mMembers[i].mUnk_34.mUnk_00.mUnk_00.mUnk_0c.mUnk_00.y = position->y;
+            party->mMembers[i].mUnk_34.mUnk_00.mUnk_00.mUnk_0c.mUnk_00.z = position->z;
+            party->mMembers[i].mUnk_34.mUnk_00.mUnk_00.mUnk_18 = angle;
         }
     }
 }
 
-Unk02003260A *func_02017bac(Party *a, s32 b, Unk02040018E *c) {
-    UnkStruct_02007bc4 *o = func_02017ea0(&a->mMembers[b], c);
-    if (o != 0) {
-        o->vfunc_190(b);
+Unk02003260A *SpawnPartyCharacter(Party *party, s32 index, Unk02040018E *map) {
+    UnkStruct_02007bc4 *character = SpawnMemberCharacter(&party->mMembers[index], map);
+    if (character != NULL) {
+        character->vfunc_190(index);
     }
-    return o;
+    return character;
 }
 
-void func_02017b9c(Party *a, u32 b) {
-    func_02017d4c(&a->mMembers[b]);
+void ReleasePartyCharacter(Party *party, u32 index) {
+    ReleaseMemberCharacter(&party->mMembers[index]);
 }
 
 UnkStruct_02007bc4 *GetMemberCharacter(Party *party, u32 index) {
@@ -1698,7 +1702,7 @@ s32 func_020177fc(Party *party, u32 index) {
         s32 isPartner;
         s32 isCandidate;
         UnkStruct_02007bc4 *character;
-        Unk020f398c *p;
+        PokemonDataTable *p;
         Unk02017a30D saved;
         isPartner = func_020177fc_inline(party, index, 0xff00);
         if (isPartner) {
@@ -1715,14 +1719,14 @@ s32 func_020177fc(Party *party, u32 index) {
         }
         character = GetMemberCharacter(party, index);
         if (character) {
-            p = data_020f398c;
-            if (func_0202c43c(p, character->vfunc_10())) {
+            p = gPokemonDataTable;
+            if (IsAllowedSpecies(p, character->vfunc_10())) {
                 return TRUE;
             }
         } else {
             saved = member->mUnk_34.mUnk_00;
-            if (data_020f398c != 0) {
-                if (func_0202c43c(data_020f398c, saved.mUnk_00.mUnk_00)) {
+            if (gPokemonDataTable != 0) {
+                if (IsAllowedSpecies(gPokemonDataTable, saved.mUnk_00.mUnk_00)) {
                     return TRUE;
                 }
             }
@@ -1737,13 +1741,13 @@ s32 func_02017794(Party *party, Unk02003260A *character) {
         return func_020177fc(party, i);
     }
     if (character->vfunc_08() == 4) {
-        Unk020f398c *p;
+        PokemonDataTable *p;
         if (character->mUnk_418 & 0x01000000) {
             return FALSE;
         }
-        p = data_020f398c;
+        p = gPokemonDataTable;
         if (p != 0) {
-            func_0202c43c(p, character->vfunc_10());
+            IsAllowedSpecies(p, character->vfunc_10());
             return TRUE;
         }
     }
@@ -2827,12 +2831,12 @@ void RecallFollowers(Party *party, s32 plainOnly) {
                 s = 0;
             }
             if (s != 0) {
-                func_02017ce8((PartyMember *) ((u8 *) party + 0x24 + k));
+                RecallMember((PartyMember *) ((u8 *) party + 0x24 + k));
             }
         }
     } else {
         for (i = 1; i < party->mMemberCount; i++) {
-            func_02017ce8(&party->mMembers[i]);
+            RecallMember(&party->mMembers[i]);
         }
     }
 }
@@ -2898,7 +2902,7 @@ void ReturnRecalledFollowers(Party *party) {
     }
     for (i = 1; i < party->mMemberCount; i++) {
         if (party->mMembers[i].mRecalled != 0) {
-            func_02017c34(&party->mMembers[i], &leaderPos);
+            ReturnRecalledMember(&party->mMembers[i], &leaderPos);
             anyReturned = 1;
         }
     }
@@ -2922,7 +2926,7 @@ void UpdateParty(Party *party) {
         TrailPoint *e;
         UpdateFollowSpacing(party);
         for (i = 0; i < count; i++) {
-            func_02017e9c(&party->mMembers[i]);
+            NopPartyMember(&party->mMembers[i]);
         }
         if (GetTrailLength(party) < 1) {
             p = &party->mPosition;

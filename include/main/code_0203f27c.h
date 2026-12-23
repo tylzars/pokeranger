@@ -73,7 +73,7 @@ struct Unk02042c50A {
     /* 0x16 */ u16 mHomeAreaExtent;
     /* 0x18 */ u8 mUnk_18;
     /* 0x19 */ u8 mUnk_19;
-    /* 0x1a */ u8 mUnk_1a;
+    /* 0x1a */ u8 mSightDegrees;
     /* 0x1b */ u8 mHeightBase;
     /* 0x1c */ u8 mHeightRange;
     /* 0x1d */ u8 mHeightChangeChance;
@@ -93,7 +93,7 @@ struct Unk02042c50B {
     /* 0x0d */ u8 mUnk_0d;
     /* 0x0e */ u8 mUnk_0e;
     /* 0x0f */ u8 mUnk_0f;
-    /* 0x10 */ u8 mUnk_10;
+    /* 0x10 */ u8 mFgmKind;
     /* 0x11 */ u8 mTimeLimit;
     /* 0x12 */ u16 mWalkSpeed;
     /* 0x14 */ u16 mRunSpeed;
@@ -102,7 +102,7 @@ struct Unk02042c50B {
     /* 0x1a */ u16 mMoveDistanceMin;
     /* 0x1c */ u16 mMoveDistanceMax;
     /* 0x1e */ u8 mUnk_1e;
-    /* 0x1f */ u8 mUnk_1f;
+    /* 0x1f */ u8 mSightDegrees;
     /* 0x20 */ u8 mHeightBase;
     /* 0x21 */ u8 mHeightRange;
     /* 0x22 */ u8 mHeightChangeChance;
@@ -130,7 +130,7 @@ struct Unk0203f27cB {
     /* 0x00 */ u8 pad_00;
     /* 0x01 */ u8 mUnk_01;
     /* 0x02 */ u8 mUnk_02;
-    /* 0x03 */ u8 mUnk_03;
+    /* 0x03 */ u8 mGroupSpacing;
     /* 0x04 */ u8 mBodyRadius;
     /* 0x05 */ signed char mUnk_05;
     /* 0x06 */ signed char mUnk_06;
@@ -147,7 +147,7 @@ struct Unk0203f27cB {
     /* 0x14 */ u16 mUnk_14;
     /* 0x16 */ u16 mUnk_16;
     /* 0x18 */ u16 mNoActionTime;
-    /* 0x1a */ u16 mUnk_1a;
+    /* 0x1a */ u16 mBaseExperience;
     /* 0x1c */ u16 mUnk_1c;
     /* 0x1e */ u8 mUnk_1e;
     /* 0x1f */ u8 mUnk_1f;

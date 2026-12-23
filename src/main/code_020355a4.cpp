@@ -30,7 +30,7 @@ void UnkStruct_020346f0::func_02035678() {
     if (DoesVanish()) {
         SpawnEffectPairBelow();
         if (mUnk_626 != 0) {
-            mUnk_65d = 1;
+            mHidden = 1;
         }
     }
     if (func_0203fdf4() != 0 && b >= 100) {

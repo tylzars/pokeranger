@@ -3237,7 +3237,7 @@ s32 MenuMiniMapNormal::func_v29(s32 b) {
             } else {
                 a1 = 0;
             }
-            p = func_0208cc4c(this, data_020f398c->mUnk_00[a1].mUnk_00->mUnk_2c->mWazaKind);
+            p = func_0208cc4c(this, gPokemonDataTable->mEntries[a1].mRecord->mUnk_2c->mWazaKind);
             if (p != ~0) {
                 for (j = 0; j < 3; j++) {
                     if (CountPokemonMembers(gGameData->mParties) != 0) {
@@ -3245,7 +3245,7 @@ s32 MenuMiniMapNormal::func_v29(s32 b) {
                     } else {
                         a1 = 0;
                     }
-                    if (j < (s32) GetWazaIconCount(data_020f398c, a1)) {
+                    if (j < (s32) GetWazaIconCount(gPokemonDataTable, a1)) {
                         func_0202a148(mUnk_5860[j + i * 3], p);
                         func_02029f5c(mUnk_5860[j + i * 3], 0);
                     } else {
@@ -3262,7 +3262,7 @@ s32 MenuMiniMapNormal::func_v29(s32 b) {
             } else {
                 a1 = 0;
             }
-            w = GetPokemonName(gMessageTextMgr, data_020f398c->mUnk_00[a1].mUnk_00->mUnk_22, 0);
+            w = GetPokemonName(gMessageTextMgr, gPokemonDataTable->mEntries[a1].mRecord->mUnk_22, 0);
             func_0208c9d4(this, 1);
         } else {
             for (j = 0; j < 3; j++) {
@@ -6768,7 +6768,7 @@ void MenuPokemon::func_v28() {
     mUnk_2804.mPenX = 75;
     if (func_02019218(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0], mUnk_60d8) == 1 && mUnk_0014.mUnk_20 == 0) {
         Unk0208339cA k1 = (Unk0208339cA) mUnk_60dc;
-        t = GetKindText(gMessageTextMgr, 22, data_020e94d0[data_020f398c->mUnk_00[(s32) k1].mUnk_00->mUnk_02]);
+        t = GetKindText(gMessageTextMgr, 22, data_020e94d0[gPokemonDataTable->mEntries[(s32) k1].mRecord->mUnk_02]);
         PrintText(&mUnk_2804, t);
     } else {
         t = GetKindText(gMessageTextMgr, 22, 0xd40070);
@@ -6785,7 +6785,7 @@ void MenuPokemon::func_v28() {
         mUnk_2804.mPenX = 75;
         t = GetKindText(gMessageTextMgr, 22, 0xd40070);
         PrintText(&mUnk_2804, t);
-    } else if (mUnk_60dc != 0 && data_020f398c->mUnk_00[mUnk_60dc].mUnk_00->mUnk_2c->mWazaKind == 0) {
+    } else if (mUnk_60dc != 0 && gPokemonDataTable->mEntries[mUnk_60dc].mRecord->mUnk_2c->mWazaKind == 0) {
         mUnk_2804.mPenX = 75;
         t = GetKindText(gMessageTextMgr, 22, 0xd40056);
         PrintText(&mUnk_2804, t);
@@ -6800,7 +6800,7 @@ void MenuPokemon::func_v28() {
     mUnk_2804.mPenX = 75;
     if (func_02019218(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0], mUnk_60d8) == 1 && mUnk_0014.mUnk_20 == 0) {
         Unk0208339cB k2 = (Unk0208339cB) mUnk_60dc;
-        func_02090248(0, b, data_020e9560[data_020f398c->mUnk_00[(s32) k2].mUnk_00->mUnk_30->mUnk_0c], 1);
+        func_02090248(0, b, data_020e9560[gPokemonDataTable->mEntries[(s32) k2].mRecord->mUnk_30->mUnk_0c], 1);
         PrintText(&mUnk_2804, b);
     } else {
         t = GetKindText(gMessageTextMgr, 22, 0xd40070);
@@ -6947,11 +6947,11 @@ void MenuPokemon::func_v31() {
     }
     r = -1;
     if (mUnk_60dc != 0) {
-        r = func_0208cc4c(this, data_020f398c->mUnk_00[mUnk_60dc].mUnk_00->mUnk_2c->mWazaKind);
+        r = func_0208cc4c(this, gPokemonDataTable->mEntries[mUnk_60dc].mRecord->mUnk_2c->mWazaKind);
     }
     if (r != -1 && mUnk_0014.mUnk_20 == 0 &&
         func_02019218(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0], mUnk_60d8) == 1) {
-        n = GetWazaIconCount(data_020f398c, mUnk_60dc);
+        n = GetWazaIconCount(gPokemonDataTable, mUnk_60dc);
         k = 0;
         for (j = 0; j < 3; j++) {
             if (j < n) {
@@ -7426,7 +7426,7 @@ void MenuPokemonTap::func_v28() {
     if (func_02019218(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0], mUnk_5fdc) == 1 && mUnk_0014.mUnk_20 == 0) {
         k = (Unk02081964B) mUnk_5fe0;
         PrintText(&mUnk_2804,
-                  GetKindText(gMessageTextMgr, 22, data_020e94d0[data_020f398c->mUnk_00[k].mUnk_00->mUnk_02]));
+                  GetKindText(gMessageTextMgr, 22, data_020e94d0[gPokemonDataTable->mEntries[k].mRecord->mUnk_02]));
     } else {
         PrintText(&mUnk_2804, GetKindText(gMessageTextMgr, 22, 0xd40070));
     }
@@ -7441,7 +7441,7 @@ void MenuPokemonTap::func_v28() {
         PrintText(&mUnk_2804, GetKindText(gMessageTextMgr, 22, 0xd40070));
     } else {
         k = (Unk02081964B) mUnk_5fe0;
-        if (data_020f398c->mUnk_00[k].mUnk_00->mUnk_2c->mWazaKind == 0) {
+        if (gPokemonDataTable->mEntries[k].mRecord->mUnk_2c->mWazaKind == 0) {
             mUnk_2804.mPenX = 75;
             PrintText(&mUnk_2804, GetKindText(gMessageTextMgr, 22, 0xd40056));
         }
@@ -7455,7 +7455,7 @@ void MenuPokemonTap::func_v28() {
     mUnk_2804.mPenX = 75;
     if (func_02019218(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0], mUnk_5fdc) == 1 && mUnk_0014.mUnk_20 == 0) {
         k = (Unk02081964B) mUnk_5fe0;
-        func_02090248(0, r, data_020e9560[data_020f398c->mUnk_00[k].mUnk_00->mUnk_30->mUnk_0c], 1);
+        func_02090248(0, r, data_020e9560[gPokemonDataTable->mEntries[k].mRecord->mUnk_30->mUnk_0c], 1);
         PrintText(&mUnk_2804, r);
     } else {
         PrintText(&mUnk_2804, GetKindText(gMessageTextMgr, 22, 0xd40070));
@@ -7555,10 +7555,10 @@ void MenuPokemonTap::func_v31() {
         }
     }
     Unk02081964A h = (Unk02081964A) mUnk_5fe0;
-    e = func_0208cc4c(this, data_020f398c->mUnk_00[h].mUnk_00->mUnk_2c->mWazaKind);
+    e = func_0208cc4c(this, gPokemonDataTable->mEntries[h].mRecord->mUnk_2c->mWazaKind);
     if (e != -1 && mUnk_0014.mUnk_20 == 0 &&
         func_02019218(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0], mUnk_5fdc) == 1) {
-        n = GetWazaIconCount(data_020f398c, mUnk_5fe0);
+        n = GetWazaIconCount(gPokemonDataTable, mUnk_5fe0);
         for (i = 0; i < 3; i++) {
             if (i < n) {
                 func_02029f10(mUnk_5fcc[i], i * 16 + 194, 88);
@@ -7685,7 +7685,7 @@ void MenuPokemonTap::func_v33() {
             } else {
                 k = 0;
             }
-            if (mUnk_0014.mUnk_0c == data_020f398c->mUnk_00[k].mUnk_00->mUnk_22) {
+            if (mUnk_0014.mUnk_0c == gPokemonDataTable->mEntries[k].mRecord->mUnk_22) {
                 break;
             }
             func_0208c9d4(this, 1);
@@ -7695,7 +7695,7 @@ void MenuPokemonTap::func_v33() {
         } else {
             k = 0;
         }
-        mUnk_5fdc = data_020f398c->mUnk_00[k].mUnk_00->mUnk_22;
+        mUnk_5fdc = gPokemonDataTable->mEntries[k].mRecord->mUnk_22;
     } else {
         mUnk_5fdc = mUnk_0014.mUnk_0c;
     }
@@ -7832,7 +7832,8 @@ void MenuPokemonNewEntry::func_v28() {
     PrintText(&mUnk_2804, GetKindText(gMessageTextMgr, 22, 0xd40079));
     mUnk_2804.mPenX = 75;
     Unk0207f60cA l = (Unk0207f60cA) mUnk_0014.mUnk_10;
-    PrintText(&mUnk_2804, GetKindText(gMessageTextMgr, 22, data_020e94d0[data_020f398c->mUnk_00[l].mUnk_00->mUnk_02]));
+    PrintText(&mUnk_2804,
+              GetKindText(gMessageTextMgr, 22, data_020e94d0[gPokemonDataTable->mEntries[l].mRecord->mUnk_02]));
     DC_FlushRange(mUnk_2804.mPixels, mUnk_2804.mPixelsSize);
     QueueCallThreeArgs(gCallQueue, 112, (s32) mUnk_2804.mPixels, 0x13a0, mUnk_2804.mPixelsSize);
     mUnk_2804.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
@@ -7841,7 +7842,7 @@ void MenuPokemonNewEntry::func_v28() {
     ClearTextBuffer(&mUnk_2804);
     PrintText(&mUnk_2804, GetKindText(gMessageTextMgr, 22, 0xd40075));
     Unk0207f60cA m = (Unk0207f60cA) mUnk_0014.mUnk_10;
-    if (data_020f398c->mUnk_00[m].mUnk_00->mUnk_2c->mWazaKind == 0) {
+    if (gPokemonDataTable->mEntries[m].mRecord->mUnk_2c->mWazaKind == 0) {
         mUnk_2804.mPenX = 75;
         PrintText(&mUnk_2804, GetKindText(gMessageTextMgr, 22, 0xd40056));
     }
@@ -7851,7 +7852,7 @@ void MenuPokemonNewEntry::func_v28() {
     ClearTextBuffer(&mUnk_2804);
     PrintText(&mUnk_2804, GetKindText(gMessageTextMgr, 22, 0xd40076));
     Unk0207f60cA n = (Unk0207f60cA) mUnk_0014.mUnk_10;
-    func_02090248(0, r, data_020e9560[data_020f398c->mUnk_00[n].mUnk_00->mUnk_30->mUnk_0c], 1);
+    func_02090248(0, r, data_020e9560[gPokemonDataTable->mEntries[n].mRecord->mUnk_30->mUnk_0c], 1);
     mUnk_2804.mPenX = 75;
     PrintText(&mUnk_2804, r);
     DC_FlushRange(mUnk_2804.mPixels, mUnk_2804.mPixelsSize);
@@ -7947,10 +7948,10 @@ void MenuPokemonNewEntry::func_v31() {
         }
     }
     Unk020806b0A k = (Unk020806b0A) mUnk_0014.mUnk_10;
-    e = func_0208cc4c(this, data_020f398c->mUnk_00[(s32) k].mUnk_00->mUnk_2c->mWazaKind);
+    e = func_0208cc4c(this, gPokemonDataTable->mEntries[(s32) k].mRecord->mUnk_2c->mWazaKind);
     i = 0;
     if (e != -1) {
-        n = GetWazaIconCount(data_020f398c, mUnk_0014.mUnk_10);
+        n = GetWazaIconCount(gPokemonDataTable, mUnk_0014.mUnk_10);
         for (i = 0; i < 3; i++) {
             if (i < n) {
                 func_02029f10(mUnk_5fc4[i], i * 16 + 194, 88);
@@ -10775,7 +10776,7 @@ void MenuFile::func_0207a524() {
             while (k < 213) {
                 k = k + 1;
                 Unk0207e554C v = mUnk_7150.mUnk_04[k];
-                if (v.mUnk_00 != 0 && t == data_020f398c->mUnk_00[v.mUnk_00].mUnk_00->mUnk_30->mUnk_0c &&
+                if (v.mUnk_00 != 0 && t == gPokemonDataTable->mEntries[v.mUnk_00].mRecord->mUnk_30->mUnk_0c &&
                     func_02079fbc(k) != 0) {
                     mUnk_7fca[j] = k;
                     mUnk_81a2 = mUnk_81a2 + 1;
@@ -10850,7 +10851,7 @@ void MenuFile::func_0207a418() {
         while (k < 213) {
             k = k + 1;
             Unk0207e554C v = mUnk_7150.mUnk_04[k];
-            if (v.mUnk_00 != 0 && t == data_020f398c->mUnk_00[v.mUnk_00].mUnk_00->mUnk_2c->mWazaKind &&
+            if (v.mUnk_00 != 0 && t == gPokemonDataTable->mEntries[v.mUnk_00].mRecord->mUnk_2c->mWazaKind &&
                 func_02079fbc(k) != 0) {
                 mUnk_7fca[j] = k;
                 mUnk_81a2 = mUnk_81a2 + 1;
@@ -11318,7 +11319,8 @@ void MenuFile::func_0207932c(s32 a) {
             p = GetKindText(gMessageTextMgr, 22, 0xd40070);
             PrintText(&mUnk_3f90, p);
         } else {
-            p = GetKindText(gMessageTextMgr, 22, data_020e94d0[data_020f398c->mUnk_00[v.mUnk_00].mUnk_00->mUnk_02]);
+            p = GetKindText(gMessageTextMgr, 22,
+                            data_020e94d0[gPokemonDataTable->mEntries[v.mUnk_00].mRecord->mUnk_02]);
             PrintText(&mUnk_3f90, p);
         }
         DC_FlushRange(mUnk_3f90.mPixels, mUnk_3f90.mPixelsSize);
@@ -11331,7 +11333,7 @@ void MenuFile::func_0207932c(s32 a) {
             mUnk_3f90.mPenX = 75;
             p = GetKindText(gMessageTextMgr, 22, 0xd40070);
             PrintText(&mUnk_3f90, p);
-        } else if (data_020f398c->mUnk_00[v.mUnk_00].mUnk_00->mUnk_2c->mWazaKind == 0) {
+        } else if (gPokemonDataTable->mEntries[v.mUnk_00].mRecord->mUnk_2c->mWazaKind == 0) {
             mUnk_3f90.mPenX = 75;
             p = GetKindText(gMessageTextMgr, 22, 0xd40056);
             PrintText(&mUnk_3f90, p);
@@ -11345,7 +11347,7 @@ void MenuFile::func_0207932c(s32 a) {
         if (func_02079fbc(a) == 0) {
             func_02090248(0, r, 0xd40070, 1);
         } else if (v.mUnk_00 != 0) {
-            func_02090248(0, r, data_020e9560[data_020f398c->mUnk_00[v.mUnk_00].mUnk_00->mUnk_30->mUnk_0c], 1);
+            func_02090248(0, r, data_020e9560[gPokemonDataTable->mEntries[v.mUnk_00].mRecord->mUnk_30->mUnk_0c], 1);
         } else {
             func_0209026c(0, r, data_020e8548, 1);
         }
@@ -11628,8 +11630,8 @@ void MenuFile::func_020789b4() {
             func_02029f5c(mUnk_7144[i], 1);
         }
         if (mUnk_81a5 == 0 && b != 0) {
-            c = func_0208cc4c(this, data_020f398c->mUnk_00[b].mUnk_00->mUnk_2c->mWazaKind);
-            d = GetWazaIconCount(data_020f398c, b);
+            c = func_0208cc4c(this, gPokemonDataTable->mEntries[b].mRecord->mUnk_2c->mWazaKind);
+            d = GetWazaIconCount(gPokemonDataTable, b);
             if (c != -1) {
                 if (func_02079fbc(a) == 1) {
                     e = 0;
@@ -12574,7 +12576,7 @@ void func_02076dd0(MenuCapture *a, u16 b, u16 c, u8 d) {
             }
         }
         Unk02076dd0A f = (Unk02076dd0A) t->mUnk_3cce;
-        e = data_020f398c->mUnk_00[f].mUnk_00->mUnk_30->mUnk_0c;
+        e = gPokemonDataTable->mEntries[f].mRecord->mUnk_30->mUnk_0c;
         t->mUnk_3c34.func_020786ec(80, 20, 32, d);
         t->mUnk_3c5c.func_02078238(200, 127, 16, e, d);
         t->mUnk_3c94.func_02077f08(200, 47, 10, e, d);

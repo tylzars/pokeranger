@@ -53,7 +53,7 @@ int UnkStruct_020346f0::func_0203fc18() {
     switch (mMoveKind) {
         case 0x1b:
         case 0x1c:
-            if (mUnk_65d != 0) {
+            if (mHidden != 0) {
                 return 0;
             }
     }
@@ -163,8 +163,8 @@ UnkStruct_020346f0 *UnkStruct_020346f0::FindNearestFollower() {
     UnkStruct_020346f0 *other = mUnk_48c->mFirst;
     while (other != NULL) {
         if (other != this && (other->mUnk_418 & 0x10) != 0 && other->mKind == 1) {
-            void *table = data_020f398c;
-            if (func_0202c42c(table, other->vfunc_4()) == 0) {
+            void *table = gPokemonDataTable;
+            if (IsExcludedSpecies(table, other->vfunc_4()) == 0) {
                 Vec3 *v1 = vfunc_76();
                 Vec3 *v2 = other->vfunc_76();
                 Vec3 *v3 = vfunc_76();
@@ -192,7 +192,7 @@ void UnkStruct_020346f0::func_0203f858(UnkStruct_020346f0 *b) {
     } else {
         mUnk_630 = 0x21c;
     }
-    mUnk_65d = 1;
+    mHidden = 1;
     func_02042e3c(0);
     mUnk_8c |= 1;
     mUnk_520.mHidden = 1;

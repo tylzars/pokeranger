@@ -101,7 +101,7 @@ void UnkStruct_020346f0::AdvanceMoveState(Vec3 *move) {
                     SetAnimation(1);
                 }
                 if (mUnk_625 != 0) {
-                    mUnk_65d = 1;
+                    mHidden = 1;
                     if (ShouldTurnFirst()) {
                         mHeading = GetTargetHeading();
                         FaceHeading();

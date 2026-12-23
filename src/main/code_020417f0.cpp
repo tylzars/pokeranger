@@ -5,9 +5,9 @@
 
 #pragma thumb on
 
-void UnkStruct_020346f0::func_020417f0() {
-    u32 r = GetProbeTerrainAt(&mUnk_2fc, vfunc_76());
-    switch (r) {
+void UnkStruct_020346f0::PlayLandingFgm() {
+    u32 terrain = GetProbeTerrainAt(&mUnk_2fc, vfunc_76());
+    switch (terrain) {
         case 2:
         case 0x80:
         case 0x100:

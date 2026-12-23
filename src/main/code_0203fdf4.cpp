@@ -4,8 +4,8 @@
 
 #pragma thumb on
 
-void UnkStruct_020346f0::func_0203fe28() {
-    switch (mRecord->mUnk_30->mUnk_10) {
+void UnkStruct_020346f0::PlayFgmByKind() {
+    switch (mRecord->mUnk_30->mFgmKind) {
         case 0:
             mUnk_4fc[0].func_v2(19);
             break;

@@ -39,7 +39,7 @@ void UpdateCharacterSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, Unk02040
     BOOL firstMet;
     s32 scriptId;
     if (slot->mPlayerSpawn != NULL || (slot->mCharacterSpawn != NULL && slot->mCharacterSpawn->mPlayerId != 0)) {
-        func_0205a898(slot, map, slot->mSpawnId);
+        UpdatePlayerSpawnSlot(slot, map, slot->mSpawnId);
         return;
     }
     spawn = slot->mCharacterSpawn;
@@ -94,7 +94,7 @@ void UpdateCharacterSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, Unk02040
         }
         if (kind == SPAWN_KIND_YAKUMONO) {
             spawn = slot->mCharacterSpawn;
-            func_0205af0c(slot, spawn->mYakumonoId, spawn->mX, spawn->mZ, map, slot->mSpawnId, manager);
+            SpawnYakumono(slot, spawn->mYakumonoId, spawn->mX, spawn->mZ, map, slot->mSpawnId, manager);
             slot->mRespawnTimer = SPAWN_RESPAWN_FRAMES;
         } else if (kind == SPAWN_KIND_POKEMON) {
             u16 offsetZ = slot->mCharacterSpawn->mZ;
@@ -104,11 +104,11 @@ void UpdateCharacterSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, Unk02040
                 s32 pokemonId = spawn->mPokemonId;
                 s32 startMode = (spawn->mFlags & 1) != 0 ? 1 : 0;
                 if (force != 0) {
-                    character = func_0205ae30(slot, pokemonId, spawn->mX, spawn->mZ, spawn->mHeadingDegrees, map,
-                                              slot->mSpawnId, 0, 0);
+                    character = SpawnPokemon(slot, pokemonId, spawn->mX, spawn->mZ, spawn->mHeadingDegrees, map,
+                                             slot->mSpawnId, 0, 0);
                 } else {
-                    character = func_0205ae30(slot, pokemonId, spawn->mX, spawn->mZ, spawn->mHeadingDegrees, map,
-                                              slot->mSpawnId, startMode, 0);
+                    character = SpawnPokemon(slot, pokemonId, spawn->mX, spawn->mZ, spawn->mHeadingDegrees, map,
+                                             slot->mSpawnId, startMode, 0);
                 }
                 if (character != NULL) {
                     if ((slot->mCharacterSpawn->mFlags & 2) != 0) {
@@ -134,7 +134,7 @@ void UpdateCharacterSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, Unk02040
             }
         } else if (kind == 5) {
             spawn = slot->mCharacterSpawn;
-            func_0205abc8(slot, spawn->mItemId, spawn->mX, spawn->mZ, map, slot->mSpawnId);
+            SpawnItem(slot, spawn->mItemId, spawn->mX, spawn->mZ, map, slot->mSpawnId);
             slot->mRespawnTimer = SPAWN_RESPAWN_FRAMES;
         }
         object = IsCharacterHandleValid(&slot->mCharacter) != 0 ? slot->mCharacter.mUnk_00 : NULL;

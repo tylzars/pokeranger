@@ -190,7 +190,7 @@ void UnkStruct_020346f0::UpdateRetreatState(Vec3 *move) {
             }
             break;
     }
-    if (mUnk_666 != 0 && (mUpdateFrames & 0x1f) == 0 && mUnk_65d == 0) {
+    if (mUnk_666 != 0 && (mUpdateFrames & 0x1f) == 0 && mHidden == 0) {
         func_020425e0();
     }
 }

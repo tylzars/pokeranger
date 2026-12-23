@@ -319,7 +319,7 @@ inline ModeSoundLoad::~ModeSoundLoad() {}
 ModeMgr::ModeMgr() : mUnk_00064(NULL), mUnk_00068(0), mUnk_0006c(0) {
     InitWazaSound(&mUnk_0c850);
     gPlayStats = &mUnk_0c9a4;
-    func_0202c47c(&mUnk_0ce9c);
+    LoadPokemonDataTable(&mUnk_0ce9c);
     LoadYakumonoCsv(&mUnk_0ceac);
     func_020b0838(&mUnk_0cec0);
     func_020a92d8(&mUnk_0ced4);
@@ -353,7 +353,7 @@ ModeMgr::~ModeMgr() {
     func_020a92b4(&mUnk_0ced4);
     func_020b0820(&mUnk_0cec0);
     ReleaseYakumonoCsv(&mUnk_0ceac);
-    func_0202c454(&mUnk_0ce9c);
+    ReleasePokemonDataTable(&mUnk_0ce9c);
     gPlayStats = NULL;
     ReleaseWazaSound(&mUnk_0c850);
 }

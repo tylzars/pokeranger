@@ -129,7 +129,7 @@ int UnkStruct_020346f0::PickKind0IdleState() {
             return 41;
         }
     }
-    func_020312d8();
+    UpdateGroupLeadership();
     return 0;
 }
 
@@ -275,12 +275,12 @@ int UnkStruct_020346f0::TryGroupReaction() {
                     int ownGroup = vfunc_7();
                     if (ownGroup == other->vfunc_7()) {
                         if (other->mState != 0x34) {
-                            other->func_02043af4();
+                            other->StartTurnToFocusState();
                         }
                     }
                 }
             }
-            func_02043af4();
+            StartTurnToFocusState();
             return TRUE;
         }
         if (groupCount == 0 && mState != 0x34) {

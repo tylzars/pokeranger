@@ -256,9 +256,9 @@ void func_02009b68(Unk02003260A *a) {
             return;
         }
         s32 n1 = b->vfunc_18c();
-        func_02017ce8(&func_02009b68_inline4(a->mUnk_558)->mMembers[n1]);
+        RecallMember(&func_02009b68_inline4(a->mUnk_558)->mMembers[n1]);
         s32 n2 = b->vfunc_18c();
-        func_02017c34(func_02009b68_inline8(func_02009b68_inline4(a->mUnk_558), n2), g->vfunc_130());
+        ReturnRecalledMember(func_02009b68_inline8(func_02009b68_inline4(a->mUnk_558), n2), g->vfunc_130());
         a->mUnk_55e = 120;
     }
 }

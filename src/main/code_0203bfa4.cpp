@@ -167,7 +167,7 @@ void func_0203ca1c(UnkStruct_020346f0 *a) {
             }
             break;
     }
-    if (a->mUnk_626 != 0 && a->mUnk_65d != 0) {
+    if (a->mUnk_626 != 0 && a->mHidden != 0) {
         a->mUnk_4a8 |= 0x400;
         a->SetBodyOffsetAndRadius(0);
     } else {
@@ -178,7 +178,7 @@ void func_0203ca1c(UnkStruct_020346f0 *a) {
         if (a->mUnk_632 != 0 && a->mState != 31) {
             if (IsCharacterHandleValid(&a->mOtherObject) == 0 ||
                 ((IsCharacterHandleValid(&a->mOtherObject) != 0 ? a->mOtherObject : 0)->mUnk_418 & 0x10) == 0) {
-                a->func_02043a2c();
+                a->StartFadeOut();
             }
         }
         if (a->vfunc_36() == 0) {
@@ -356,7 +356,7 @@ void func_0203c668(UnkStruct_020346f0 *a, Vec3 *b) {
 }
 
 void func_0203c3c8(UnkStruct_020346f0 *a) {
-    if (a->mUnk_626 != 0 && a->mUnk_65d != 0 && a->mKind == 2) {
+    if (a->mUnk_626 != 0 && a->mHidden != 0 && a->mKind == 2) {
         a->func_02042e3c(0);
     } else {
         a->func_02042e3c(1);
@@ -426,7 +426,7 @@ void func_0203c3c8(UnkStruct_020346f0 *a) {
     if (a->mKind == 0 || a->mKind == 2) {
         if (a->GetIdleAction() == 8) {
             a->mUnk_680 = 1;
-            a->mUnk_41f = 2;
+            a->mAlpha = 2;
             a->AdvanceFade();
         }
     }
@@ -460,7 +460,7 @@ void func_0203c3c8(UnkStruct_020346f0 *a) {
 }
 
 void func_0203c23c(UnkStruct_020346f0 *a) {
-    if (a->mUnk_65d != 0 && (a->mUnk_8c & 1) == 0) {
+    if (a->mHidden != 0 && (a->mUnk_8c & 1) == 0) {
         a->SpawnEffectPairBelow();
     }
     a->ResetActionFields();
@@ -480,7 +480,7 @@ void func_0203c23c(UnkStruct_020346f0 *a) {
         return;
     }
     if (a->mUnk_632 != 0 && a->mUnk_630 == 0) {
-        a->func_02043a2c();
+        a->StartFadeOut();
         return;
     }
     u32 b = a->mUnk_4a8;

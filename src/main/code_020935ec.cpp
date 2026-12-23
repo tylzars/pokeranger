@@ -50,7 +50,7 @@ s32 Yakumono::func_020022bc() {
 
 s32 Yakumono::func_020022d0() {
     if (mUnk_494 != 0 && mUnk_494->mUnk_04 != 0) {
-        return data_020f398c->mUnk_00[mUnk_494->mUnk_04].mUnk_00->mUnk_22;
+        return gPokemonDataTable->mEntries[mUnk_494->mUnk_04].mRecord->mUnk_22;
     }
     return func_020022cc();
 }
@@ -231,7 +231,7 @@ void func_02093ec8(Yakumono *a) {
                     }
                 }
                 if (a->mUnk_5d4[i].mUnk_10 != 0) {
-                    Unk020f398cC *f = data_020f398c->mUnk_00[a->mUnk_5d4[i].mUnk_10].mUnk_00;
+                    Unk020f398cC *f = gPokemonDataTable->mEntries[a->mUnk_5d4[i].mUnk_10].mRecord;
                     if (a->MapAccess::mUnk_00 != 0) {
                         u16 x = f->mUnk_22;
                         u8 *g = a->MapAccess::mUnk_00->mUnk_1a38;

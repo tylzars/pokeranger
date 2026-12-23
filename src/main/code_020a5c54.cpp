@@ -29,7 +29,7 @@
 WazaSound *gWazaSound;
 
 BOOL IsSpeciesTableLoaded() {
-    if (data_020f398c != NULL) {
+    if (gPokemonDataTable != NULL) {
         return TRUE;
     }
     return FALSE;
@@ -47,7 +47,7 @@ void PlayStream(StreamSound *stream, s32 number, s32 isStreamNo) {
             InitStreamHeap(stream);
         }
         if (isStreamNo == 0) {
-            number = data_020f398c->mUnk_00[number].mUnk_00->mUnk_22 - 1;
+            number = gPokemonDataTable->mEntries[number].mRecord->mUnk_22 - 1;
         }
         SetCurrentSoundArchiveWrapper((s32) data_020f500c);
         if (GetStrmInfo(number)->mPlayerNo == 2) {

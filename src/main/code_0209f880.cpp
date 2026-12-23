@@ -98,8 +98,8 @@ s32 ScriptThread::func_0209f880(s32) {
                 if (o != 0) {
                     o->vfunc_04();
                 }
-                o = func_02017bac(&gGameData->mParties[mPartyIndex],
-                                  InsertPokemonMember(&gGameData->mParties[mPartyIndex], &s, w, -1), p->mUnk_2f8);
+                o = SpawnPartyCharacter(&gGameData->mParties[mPartyIndex],
+                                        InsertPokemonMember(&gGameData->mParties[mPartyIndex], &s, w, -1), p->mUnk_2f8);
                 func_02002e00(data_020f1884, o);
                 mUnk_34[++mStackTop] = func_02003810(data_020f1884, o);
                 break;

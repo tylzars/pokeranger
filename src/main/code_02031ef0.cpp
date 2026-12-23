@@ -50,7 +50,7 @@ void UnkStruct_020346f0::func_02033290(Vec3 *b) {
     ApplyFall(b);
     switch (mStep) {
         case 0:
-            mFallAccel = mUnk_604;
+            mFallAccel = mBaseFallAccel;
             func_0203fe78();
             SetMoveAnimation();
             mUnk_2b6 = 2;
@@ -344,7 +344,7 @@ void UnkStruct_020346f0::func_02032b6c(Vec3 *b) {
             mStateTimer = mStateValue;
             mStep = 1;
             mVelocityY = 0;
-            mFallAccel = mUnk_604;
+            mFallAccel = mBaseFallAccel;
             break;
         case 1:
             if (mStateTimer == 0) {
@@ -482,7 +482,7 @@ void UnkStruct_020346f0::func_02032854(Vec3 *b) {
             }
             break;
         case 20:
-            mVelocityY += mUnk_604;
+            mVelocityY += mBaseFallAccel;
             b->y = mVelocityY;
             if (b->y + vfunc_76()->y < 0) {
                 b->y = -vfunc_76()->y;

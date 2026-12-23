@@ -11,21 +11,28 @@ struct PlayerSpawn;
 class Map;
 struct Unk02003260A;
 
-Vec3 func_0205b12c(s32 a);
-Unk02003260A *func_0205a898(MapSpawnSlot *a, Unk02040018E *b, s32 c);
-Unk02003260A *func_0205abc8(MapSpawnSlot *a, s32 b, s32 c, s32 d, Unk02040018E *e, s32 f);
-Unk02003260A *func_0205ac88(MapSpawnSlot *a, s32 b, s32 c, s32 d, Unk02040018E *e, s32 f, s32 g);
-Unk02003260A *func_0205ad54(MapSpawnSlot *a, s32 b, s32 c, s32 d, Unk02040018E *e, s32 f, s32 g, s32 h);
-Unk02003260A *func_0205ae30(MapSpawnSlot *a, s32 b, s32 c, s32 d, s32 e, Unk02040018E *f, s32 g, s32 h, s32 i);
-Unk02003260A *func_0205af0c(MapSpawnSlot *a, s32 b, s32 c, s32 d, Unk02040018E *e, s32 f, MapSpawnMgr *g);
-Unk02003260A *func_0205afc8(MapSpawnSlot *a, MapSpawnMgr *b, MapObjectSpawn *c, Unk02040018E *d, s32 e);
-void func_0205b10c(MapSpawnSlot *a, MapSpawnMgr *b, MapObjectSpawn *c, Map *d, s32 e);
-void *func_0205b154(MapSpawnSlot *a);
-MapSpawnSlot *func_0205b184(MapSpawnSlot *a, MapSpawnMgr *b, CharacterSpawn *c, Map *d, s32 e);
-MapSpawnSlot *func_0205b38c(MapSpawnSlot *a, MapSpawnMgr *b, PlayerSpawn *c, Map *d, s32 e);
-MapSpawnSlot *func_0205b3ec(MapSpawnSlot *a, MapSpawnMgr *b, MapObjectSpawn *c, Map *d, s32 e);
-void func_0205b5cc(MapSpawnSlot *a, MapSpawnMgr *b, Map *c, s32 d);
-void func_0205b5e4(MapSpawnSlot *a);
-s32 func_0205b5fc(MapSpawnSlot *a, Map *b, s32 c, s32 d);
-s32 func_0205b654(s32 a);
-s32 func_0205b688(s32 a);
+Vec3 GetPartyPosition(s32 party);
+Unk02003260A *UpdatePlayerSpawnSlot(MapSpawnSlot *slot, Unk02040018E *map, s32 slotId);
+Unk02003260A *SpawnItem(MapSpawnSlot *slot, s32 itemId, s32 x, s32 z, Unk02040018E *map, s32 slotId);
+Unk02003260A *SpawnState18Pokemon(MapSpawnSlot *slot, s32 pokemonId, s32 x, s32 z, Unk02040018E *map, s32 slotId,
+                                  s32 direction);
+Unk02003260A *SpawnRaisedPokemon(MapSpawnSlot *slot, s32 pokemonId, s32 x, s32 z, Unk02040018E *map, s32 slotId,
+                                 s32 mode, s32 height);
+Unk02003260A *SpawnPokemon(MapSpawnSlot *slot, s32 pokemonId, s32 x, s32 z, s32 degrees, Unk02040018E *map, s32 slotId,
+                           s32 mode, s32 direction);
+Unk02003260A *SpawnYakumono(MapSpawnSlot *slot, s32 yakumonoId, s32 x, s32 z, Unk02040018E *map, s32 slotId,
+                            MapSpawnMgr *manager);
+Unk02003260A *SpawnGeneListPokemon(MapSpawnSlot *slot, MapSpawnMgr *manager, MapObjectSpawn *spawn, Unk02040018E *map,
+                                   s32 slotId);
+void InitGeneListSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, MapObjectSpawn *spawn, Map *map, s32 slotId);
+void *DestructSpawnSlot(MapSpawnSlot *object);
+MapSpawnSlot *InitCharacterSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, CharacterSpawn *spawn, Map *map,
+                                     s32 slotId);
+MapSpawnSlot *InitPlayerSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, PlayerSpawn *spawn, Map *map, s32 slotId);
+MapSpawnSlot *InitObjectSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, MapObjectSpawn *spawn, Map *map,
+                                  s32 slotId);
+void InitEmptySpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, Map *map, s32 slotId);
+void ConstructSpawnSlot(MapSpawnSlot *slot);
+s32 CheckSpawnSlotPosition(MapSpawnSlot *slot, Map *map, s32 x, s32 z);
+s32 GetAngleFromDegrees(s32 degrees);
+s32 GetDirectionAngle(s32 direction);

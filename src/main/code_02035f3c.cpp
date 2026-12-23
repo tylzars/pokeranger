@@ -45,7 +45,7 @@ void UnkStruct_020346f0::func_02036f7c(Vec3 *b) {
         if (IsBlockedPosition(vfunc_76()) == 0) {
             func_02042e3c(1);
         }
-        mUnk_65d = 0;
+        mHidden = 0;
         if (mUnk_6f4 == 0) {
             if ((mUnk_4a8 & 0x40) != 0) {
                 mVelocityY = 0;
@@ -113,7 +113,7 @@ void UnkStruct_020346f0::func_02036f7c(Vec3 *b) {
         mUnk_4a8 = mUnk_4a8 & ~0x20;
         if (vfunc_76()->y == 0) {
             SpawnTerrainEffect();
-            func_020417f0();
+            PlayLandingFgm();
         }
     }
 }
@@ -519,7 +519,7 @@ void UnkStruct_020346f0::func_0203639c(Vec3 *b) {
             if (func_02040444(this) != 0) {
                 func_02042e7c();
                 if (DoesVanish() != 0) {
-                    if (mUnk_65d == 0) {
+                    if (mHidden == 0) {
                         SpawnEffectPairBelow();
                     }
                     mStep = 40;
@@ -542,19 +542,19 @@ void UnkStruct_020346f0::func_0203639c(Vec3 *b) {
             }
             break;
         case 30:
-            if (mUnk_41f <= 1) {
+            if (mAlpha <= 1) {
                 mStep = 100;
             }
             break;
         case 40:
             mUnk_626 = 1;
-            mUnk_65d = 1;
+            mHidden = 1;
             mUnk_61e = 64;
             mStep = 41;
             break;
         case 41:
             mUnk_61e = mUnk_61e - 1;
-            mUnk_41f = mUnk_61e >> 1;
+            mAlpha = mUnk_61e >> 1;
             if (mUnk_61e <= 0) {
                 mStep = 100;
             }
@@ -581,7 +581,7 @@ void UnkStruct_020346f0::func_020362e8(Vec3 *b) {
                 vfunc_28();
             } else {
                 mVelocityY = GetJumpVelocity();
-                mFallAccel = mUnk_604;
+                mFallAccel = mBaseFallAccel;
                 mStep = 1;
             }
             break;
@@ -678,11 +678,11 @@ void UnkStruct_020346f0::func_02035f40(Vec3 *b) {
                     FaceHeading();
                     if (DoesVanish() != 0) {
                         mUnk_4fc[0].func_v2(59);
-                        if (mUnk_65d == 0) {
+                        if (mHidden == 0) {
                             SpawnEffectPairBelow();
                         }
                         mUnk_626 = 1;
-                        mUnk_65d = 1;
+                        mHidden = 1;
                         mUnk_61e = 64;
                     } else {
                         mUnk_2b6 = 2;
@@ -696,7 +696,7 @@ void UnkStruct_020346f0::func_02035f40(Vec3 *b) {
             f = AdvanceMove(b, d);
             if (DoesVanish() != 0) {
                 mUnk_61e = mUnk_61e - 1;
-                mUnk_41f = mUnk_61e >> 1;
+                mAlpha = mUnk_61e >> 1;
                 if (mUnk_61e <= 0) {
                     mStep = 100;
                 }
@@ -729,12 +729,12 @@ void UnkStruct_020346f0::func_02035f40(Vec3 *b) {
             }
             break;
         case 30:
-            if (mUnk_41f <= 1) {
+            if (mAlpha <= 1) {
                 mStep = 100;
             }
             break;
         case 100:
-            mUnk_65d = 1;
+            mHidden = 1;
             mUnk_8c = mUnk_8c | 1;
             mUnk_520.mHidden = 1;
             mUnk_418 = mUnk_418 & ~0x10;

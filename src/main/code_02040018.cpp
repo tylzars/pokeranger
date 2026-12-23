@@ -409,7 +409,7 @@ int func_020401ec(UnkStruct_020346f0 *a) {
             return 1;
         }
     }
-    if (a->mUnk_66d != 0) {
+    if (a->mLeaveRequested != 0) {
         return 1;
     }
     return 0;
@@ -465,7 +465,7 @@ Unk02040018G *func_020400c8(UnkStruct_020346f0 *a, int b, Vec3 *c) {
     s.mUnk_10 = a->vfunc_11();
     s.mUnk_12 = a->vfunc_10();
     Unk02040018G *r = (Unk02040018G *) new (func_020038b0(data_020f1884)) Yakumono(&s, a->mUnk_2f8);
-    func_02058c0c(a->mUnk_2f8->mUnk_19e4, (Unk02003260A *) r, a->mUnk_4ac);
+    func_02058c0c(a->mUnk_2f8->mUnk_19e4, (Unk02003260A *) r, a->mSpawnId);
     r->mUnk_478 = a->mUnk_478;
     return r;
 }

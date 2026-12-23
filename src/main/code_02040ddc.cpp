@@ -44,7 +44,7 @@ int UnkStruct_020346f0::DoesVanish() {
         case 38:
             return TRUE;
     }
-    if (mUnk_626 != 0 && mUnk_65d != 0) {
+    if (mUnk_626 != 0 && mHidden != 0) {
         return TRUE;
     }
     return FALSE;

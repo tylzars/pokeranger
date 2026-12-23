@@ -99,7 +99,7 @@ void UnkStruct_020346f0::func_0203b3d4() {
                 position.x = p->x;
                 position.y = p->y;
                 position.z = p->z;
-                other->func_02043a78(&position);
+                other->StartState22(&position);
             }
         }
     }
@@ -219,7 +219,7 @@ int UnkStruct_020346f0::TryTargetSightAction(int distance, Vec3 *targetPos, int 
             break;
         case 47:
             if (mState != 22) {
-                if (mUnk_626 == 0 || mUnk_65d == 0) {
+                if (mUnk_626 == 0 || mHidden == 0) {
                     mTargetX = targetPos->x;
                     mTargetY = targetPos->y;
                     mTargetZ = targetPos->z;
@@ -232,7 +232,7 @@ int UnkStruct_020346f0::TryTargetSightAction(int distance, Vec3 *targetPos, int 
             break;
         case 49:
             if (mState != 24) {
-                if (mUnk_626 == 0 || mUnk_65d == 0) {
+                if (mUnk_626 == 0 || mHidden == 0) {
                     mUnk_6a0 = mRecord->mUnk_28->mUnk_07;
                     mHeading = angle;
                     SetFacing(func_02044854(angle));
@@ -361,7 +361,7 @@ int UnkStruct_020346f0::TryKind0Reaction(int turnToPlayer) {
             } else {
                 e = 0;
             }
-            if (mUnk_65d == 0 && mNoticedPlayer == 0 && e == 0) {
+            if (mHidden == 0 && mNoticedPlayer == 0 && e == 0) {
                 mNoticedPlayer = TRUE;
                 SpawnNoticeEffect();
             }
