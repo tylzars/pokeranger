@@ -73,7 +73,7 @@ void SetMicrophoneEnabled(Microphone *mic, u8 enable, ...) {
 u32 SampleMicrophone(Microphone *mic) {
     u32 result;
     s32 sample;
-    if (PollMicReady(mic) == 0) {
+    if (PollMicReady(mic) == FALSE) {
         return 0;
     }
     if (mic->mSamplingDisabled == 0) {

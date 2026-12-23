@@ -10,7 +10,7 @@ Vec3 *GetEffectPos(EffectHandle *handle) {
     if (handle->mEmitter != NULL) {
         if (handle->mEmitter != NULL && handle->mEmitter->mEffectId != 0 &&
             handle->mEmitter->mSerial == handle->mUnk_04) {
-            if (IsSequenceEffectId(handle->mEmitter->mEffectId) == 0) {
+            if (IsSequenceEffectId(handle->mEmitter->mEffectId) == FALSE) {
                 return &handle->mEmitter->mPos;
             }
         }

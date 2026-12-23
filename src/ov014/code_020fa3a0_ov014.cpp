@@ -155,8 +155,8 @@ ModeDictionary::ModeDictionary()
     }
     MI_CpuFill8(mEntryIds, 0, DICTIONARY_ENTRY_COUNT);
     for (i = 0; i < DICTIONARY_ENTRY_COUNT; i++) {
-        if (IsDictionaryEntryUnread(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], i) != 0 ||
-            IsDictionaryEntryRead(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], i) != 0) {
+        if (IsDictionaryEntryUnread(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], i) != FALSE ||
+            IsDictionaryEntryRead(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], i) != FALSE) {
             mEntryIds[mEntryCount++] = i + 1;
         }
     }
@@ -270,7 +270,7 @@ void ModeDictionary::LoadParams() {
         DC_FlushRange(mParamFile, GetFileDataSize(&file));
         LoadDataFileData(&pack, mParamFile, GetFileDataSize(&file));
         mParamTable = (DictionaryParam *) FindDataFileEntry(&pack, "dictionary_param");
-        if (IsFileOpen(&file) != 0) {
+        if (IsFileOpen(&file) != FALSE) {
             FS_CloseFile(&file);
         }
     }
@@ -295,7 +295,7 @@ void ModeDictionary::LoadSubBgs() {
     SetupBg(&mSubTextBg, bgDesc, 5, 0, 0);
     LoadSubBgByIndex(0u);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffffe0ff) | 0x1600;
-    if (IsFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
 }
@@ -341,7 +341,7 @@ void ModeDictionary::LoadMainBgs() {
     SetBgScreenEntryCount(&mPageBg, 0x400);
     SetBgScreenMap(&mPageBg, &mPageScreenMap);
     InitBg(&mPageBg, 2, 0x4000, 0x20, 0x400);
-    if (IsFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
 }
@@ -379,7 +379,7 @@ void ModeDictionary::LoadSubBgByIndex(u32 index) {
     SetBgScreenMap(&mSubBg, &mSubBgScreenMap);
     InitBg(&mSubBg, 6, 0x4000, 0x20, 0x400);
     SetupBg(&mSubBg, bgDesc, 6, 0, 0);
-    if (IsFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
 }
@@ -474,7 +474,7 @@ void ModeDictionary::LoadListObjs() {
     }
     PrintBackLabel();
     mScrollBar.InitArrows();
-    if (IsFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
 }
@@ -517,7 +517,7 @@ void ModeDictionary::LoadZitenObjs() {
         SetObjPriority(mZitenICNObj, 0);
         SetObjParked(mZitenICNObj, TRUE);
     }
-    if (IsFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
 }
@@ -670,7 +670,7 @@ s32 ModeDictionary::GetTappedRow(s32 touchX, s32 touchY) {
     row = -1;
     for (i = 0; i < 5; i++) {
         if ((GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0) {
-            if (IsPointInTouchArea(mRowButtons[(mScroll + i) % DICTIONARY_ROW_COUNT], touchX, touchY) != 0) {
+            if (IsPointInTouchArea(mRowButtons[(mScroll + i) % DICTIONARY_ROW_COUNT], touchX, touchY) != FALSE) {
                 row = i;
             }
         }
@@ -680,7 +680,7 @@ s32 ModeDictionary::GetTappedRow(s32 touchX, s32 touchY) {
 
 BOOL ModeDictionary::IsBackPressed(s32 touchX, s32 touchY) {
     if ((GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0) {
-        if (IsPointInTouchArea(mBackButton, touchX, touchY) != 0) {
+        if (IsPointInTouchArea(mBackButton, touchX, touchY) != FALSE) {
             return TRUE;
         }
     } else if ((GetPressedKeys(&gInputMgr->mInput) & KEY_B) != 0 ||
@@ -709,7 +709,7 @@ FactoryBase *ModeDictionary::UpdateList(s32 touchX, s32 touchY) {
                 SetCursorObjPosition(mRowButtons[button], GetObjX(mRowButtons[0]), i * 30 + 49);
                 SetObjParked(mUnreadMarks[button],
                              IsDictionaryEntryUnread(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0],
-                                                     mEntryIds[mScroll + i]) == 0
+                                                     mEntryIds[mScroll + i]) == FALSE
                                  ? TRUE
                                  : FALSE);
             }
@@ -769,7 +769,7 @@ FactoryBase *ModeDictionary::UpdateList(s32 touchX, s32 touchY) {
                                 SetObjParked(mUnreadMarks[rowButton],
                                              IsDictionaryEntryUnread(gGameData->mPlayerRecords +
                                                                          gGameData->mPlayerRecordIndices[0],
-                                                                     mEntryIds[mScroll + i]) == 0
+                                                                     mEntryIds[mScroll + i]) == FALSE
                                                  ? TRUE
                                                  : FALSE);
                             }
@@ -780,7 +780,7 @@ FactoryBase *ModeDictionary::UpdateList(s32 touchX, s32 touchY) {
                             SetObjParked(
                                 mUnreadMarks[button],
                                 IsDictionaryEntryUnread(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0],
-                                                        mEntryIds[mScroll + 5]) == 0);
+                                                        mEntryIds[mScroll + 5]) == FALSE);
                             coord = GetObjX(mRowButtons[0]);
                             SetCursorObjPosition(mRowButtons[button], (s16) coord, 199);
                             for (i = 0; i < DICTIONARY_ROW_COUNT; i++) {
@@ -792,7 +792,7 @@ FactoryBase *ModeDictionary::UpdateList(s32 touchX, s32 touchY) {
                                     SetObjParked(mUnreadMarks[rowButton],
                                                  IsDictionaryEntryUnread(gGameData->mPlayerRecords +
                                                                              gGameData->mPlayerRecordIndices[0],
-                                                                         mEntryIds[mScroll + i]) == 0
+                                                                         mEntryIds[mScroll + i]) == FALSE
                                                      ? TRUE
                                                      : FALSE);
                                 }
@@ -813,7 +813,7 @@ FactoryBase *ModeDictionary::UpdateList(s32 touchX, s32 touchY) {
                                 SetObjParked(mUnreadMarks[rowButton],
                                              IsDictionaryEntryUnread(gGameData->mPlayerRecords +
                                                                          gGameData->mPlayerRecordIndices[0],
-                                                                     mEntryIds[mScroll + i]) == 0
+                                                                     mEntryIds[mScroll + i]) == FALSE
                                                  ? TRUE
                                                  : FALSE);
                             }
@@ -825,7 +825,7 @@ FactoryBase *ModeDictionary::UpdateList(s32 touchX, s32 touchY) {
                             SetObjParked(
                                 mUnreadMarks[button],
                                 IsDictionaryEntryUnread(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0],
-                                                        mEntryIds[mScroll - 1]) == 0
+                                                        mEntryIds[mScroll - 1]) == FALSE
                                     ? TRUE
                                     : FALSE);
                             for (i = 0; i < DICTIONARY_ROW_COUNT; i++) {
@@ -838,7 +838,7 @@ FactoryBase *ModeDictionary::UpdateList(s32 touchX, s32 touchY) {
                                     SetObjParked(mUnreadMarks[rowButton],
                                                  IsDictionaryEntryUnread(gGameData->mPlayerRecords +
                                                                              gGameData->mPlayerRecordIndices[0],
-                                                                         mEntryIds[mScroll + i]) == 0
+                                                                         mEntryIds[mScroll + i]) == FALSE
                                                      ? TRUE
                                                      : FALSE);
                                 }
@@ -861,7 +861,7 @@ FactoryBase *ModeDictionary::UpdateList(s32 touchX, s32 touchY) {
                 mSoundPlayer.Play(29);
                 mStep = DICTIONARY_STEP_PICKED;
             } else {
-                if (IsBackPressed(touchX, touchY) != 0) {
+                if (IsBackPressed(touchX, touchY) != FALSE) {
                     PressCursorObj(mBackButton, 0, 2, 1, 0, 0);
                     mSoundPlayer.Play(32);
                     mStep = DICTIONARY_STEP_LEAVE;
@@ -932,7 +932,7 @@ FactoryBase *ModeDictionary::UpdateDetailState1() {
             }
             break;
         case DICTIONARY_STEP_INPUT:
-            if (IsBackPressed(touchX, touchY) != 0) {
+            if (IsBackPressed(touchX, touchY) != FALSE) {
                 PressCursorObj(mBackButton, 0, 2, 1, 0, 0);
                 mSoundPlayer.Play(37);
                 mStep = DICTIONARY_STEP_LEAVE;
@@ -977,7 +977,7 @@ FactoryBase *ModeDictionary::UpdateDetailState2() {
             }
             break;
         case DICTIONARY_STEP_INPUT:
-            if (IsBackPressed(touchX, touchY) != 0) {
+            if (IsBackPressed(touchX, touchY) != FALSE) {
                 PressCursorObj(mBackButton, 0, 2, 1, 0, 0);
                 mSoundPlayer.Play(37);
                 mStep = DICTIONARY_STEP_LEAVE;
@@ -1024,7 +1024,7 @@ FactoryBase *ModeDictionary::UpdateDetailState3() {
             }
             break;
         case DICTIONARY_STEP_INPUT:
-            if (IsBackPressed(touchX, touchY) != 0) {
+            if (IsBackPressed(touchX, touchY) != FALSE) {
                 PressCursorObj(mBackButton, 0, 2, 1, 0, 0);
                 mSoundPlayer.Play(37);
                 mStep = DICTIONARY_STEP_LEAVE;

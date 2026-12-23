@@ -39,7 +39,7 @@ SoundMgr *ReleaseSound(SoundMgr *sound) {
 BOOL LoadSoundArchive(SoundMgr *sound, const u8 *path, ...) {
     BOOL isSetUp;
     ArcInit(&sound->mSoundArchive, path, sound->mSoundHeap, 0);
-    isSetUp = NNS_SndArcPlayerSetup(sound->mSoundHeap) != 0;
+    isSetUp = NNS_SndArcPlayerSetup(sound->mSoundHeap) != FALSE;
     return isSetUp;
 }
 
@@ -93,7 +93,7 @@ BOOL StartSoundSeq(SoundMgr *sound, s32 seqNo, s32 fadeFrames, ...) {
     if (isLoaded == 0) {
         return FALSE;
     }
-    isStarted = NNS_SndArcPlayerStartSeq(&sound->mSeqHandles[sound->mSeqHandleIndex], seqNo) != 0;
+    isStarted = NNS_SndArcPlayerStartSeq(&sound->mSeqHandles[sound->mSeqHandleIndex], seqNo) != FALSE;
     if (isStarted != 0 && fadeFrames > 0) {
         NNS_SndPlayerMoveVolume(&sound->mSeqHandles[sound->mSeqHandleIndex], 0, 0);
         NNS_SndPlayerMoveVolume(&sound->mSeqHandles[sound->mSeqHandleIndex], sound->mSeqVolume, fadeFrames);

@@ -13,9 +13,9 @@
 
 // Passes the fade level on to the ground effect.
 void Pokemon::SetGroundEffectLevel(int level) {
-    if (IsLargeSize() != 0) {
+    if (IsLargeSize() != FALSE) {
         SetEffectAlphaMaxByIdOwner(&mAccessMap->mEffectMgr, 0xc1, this, level);
-    } else if (IsSmallSize() != 0) {
+    } else if (IsSmallSize() != FALSE) {
         SetEffectAlphaMaxByIdOwner(&mAccessMap->mEffectMgr, 0xbf, this, level);
     } else {
         SetEffectAlphaMaxByIdOwner(&mAccessMap->mEffectMgr, 0xc0, this, level);
@@ -45,7 +45,7 @@ void Pokemon::SpawnEffectBelow(EffectHandle *outHandle) {
 }
 
 void Pokemon::SpawnFacingRecordEffect() {
-    if (IsSpecies230To235() == 0) {
+    if (IsSpecies230To235() == FALSE) {
         Vec3 position;
         EffectHandle handle;
         position = GetFacingPointPosition(GetFacing());

@@ -26,7 +26,7 @@ void AddCharacterLoop(CaptureLine *line, s32 isDrawnLoop, Pokemon *character, s3
     } else {
         line->mNumberMgr.mMarkedColor = 0x25f;
     }
-    if (character->ShouldShowCaptureNumber() != 0) {
+    if (character->ShouldShowCaptureNumber() != FALSE) {
         if (line->mType == 1 && character->GetCapturePercent() < 100) {
             line->mNumberMgr.mColor = 0x51df;
         } else {
@@ -39,7 +39,7 @@ void AddCharacterLoop(CaptureLine *line, s32 isDrawnLoop, Pokemon *character, s3
     ignored = character->IgnoresLoops();
     for (i = 0; i < 10; i++) {
         entry = &line->mLoopedCharacters[i];
-        if (IsCharacterHandleValid(entry) != 0) {
+        if (IsCharacterHandleValid(entry) != FALSE) {
             current = entry->mCharacter.GetCharacter();
             if (character == current) {
                 if (ignored == 0) {
@@ -53,7 +53,7 @@ void AddCharacterLoop(CaptureLine *line, s32 isDrawnLoop, Pokemon *character, s3
     if (slot < 0) {
         for (j = 0; j < 10; j++) {
             freeEntry = &line->mLoopedCharacters[j];
-            if (IsCharacterHandleValid(freeEntry) == 0) {
+            if (IsCharacterHandleValid(freeEntry) == FALSE) {
                 SetCharacterHandle(&freeEntry->mCharacter, character);
                 if (ignored == 0) {
                     line->mLoopedCharacters[j].mLoopCountOrTimer = 1;
@@ -98,9 +98,9 @@ void AddCharacterLoop(CaptureLine *line, s32 isDrawnLoop, Pokemon *character, s3
             *loopFgm = value;
         }
     }
-    if (character->IsCapturedInstantly() != 0) {
+    if (character->IsCapturedInstantly() != FALSE) {
         LineCharacter *loopedEntry = &line->mLoopedCharacters[slot];
-        if (IsCharacterHandleValid(loopedEntry) != 0) {
+        if (IsCharacterHandleValid(loopedEntry) != FALSE) {
             character->mCaptureOrder = slot + 1;
             SetCharacterHandle(&loopedEntry->mCharacter, cleared);
             if (*loopFgm < 53) {
@@ -143,7 +143,7 @@ void UpdateRepeatLoops(CaptureLine *line) {
     for (i = 0; i < 10; i++) {
         s32 offset = i * 12;
         handle = &line->mRepeatLoopCharacters[i];
-        if (IsCharacterHandleValid(handle) != 0) {
+        if (IsCharacterHandleValid(handle) != FALSE) {
             entry = (u8 *) line + offset;
             timer = entry + 0x4d38;
             if (entry[0x4d38] != 0) {
@@ -176,7 +176,7 @@ void AddRepeatLoops(CaptureLine *line, Pokemon *character, s32 loopCharacterCoun
     s32 i;
     for (i = 0; i < 10; i++) {
         LineCharacter *entry = &line->mRepeatLoopCharacters[i];
-        if (IsCharacterHandleValid(entry) == 0) {
+        if (IsCharacterHandleValid(entry) == FALSE) {
             EnumInt type = (EnumInt) character->mRecord->mTypeIndex;
             u8 *typeLines = gPokemonDataTable->mTypeLines;
             s32 totalLoops = (typeLines + type)[20];

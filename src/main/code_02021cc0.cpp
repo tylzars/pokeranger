@@ -212,7 +212,7 @@ CaptureLine::CaptureLine()
     reg_G2_BG3CNT |= 0x40;
     mSavedVisiblePlanes = GetMainVisiblePlanes(gModeMgr);
     SetLineType(this, 0, 0, 0);
-    if (IsFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
 }
@@ -504,7 +504,7 @@ void RemoveLineCharacter(CaptureLine *line, Character *character) {
 
     for (i = 0; i < 10; i++) {
         entry = &line->mLoopedCharacters[i];
-        if (IsCharacterHandleValid(entry) != 0) {
+        if (IsCharacterHandleValid(entry) != FALSE) {
             Character *current;
             current = entry->mCharacter.GetCharacter();
             if (character == current) {
@@ -514,7 +514,7 @@ void RemoveLineCharacter(CaptureLine *line, Character *character) {
     }
     for (j = 0; j < 10; j++) {
         repeatEntry = &line->mRepeatLoopCharacters[j];
-        if (IsCharacterHandleValid(repeatEntry) != 0) {
+        if (IsCharacterHandleValid(repeatEntry) != FALSE) {
             Character *repeatCurrent;
             repeatCurrent = repeatEntry->mCharacter.GetCharacter();
             if (character == repeatCurrent) {
@@ -533,7 +533,7 @@ void RemoveAllLineCharacters(CaptureLine *line) {
     LineCharacter *repeatEntry;
     for (i = 0; i < 10; i++) {
         entry = &line->mLoopedCharacters[i];
-        if (IsCharacterHandleValid(entry) != 0) {
+        if (IsCharacterHandleValid(entry) != FALSE) {
             Pokemon *character;
             character = (Pokemon *) entry->mCharacter.GetCharacter();
             character->ResetCaptureCount();
@@ -542,7 +542,7 @@ void RemoveAllLineCharacters(CaptureLine *line) {
     }
     for (j = 0; j < 10; j++) {
         repeatEntry = &line->mRepeatLoopCharacters[j];
-        if (IsCharacterHandleValid(repeatEntry) != 0) {
+        if (IsCharacterHandleValid(repeatEntry) != FALSE) {
             SetCharacterHandle(&repeatEntry->mCharacter, emptyRepeat);
         }
     }
@@ -918,7 +918,7 @@ void BreakCaptureLine(CaptureLine *line) {
     SpawnBrokenLineParticles(line);
     for (j = 0; j < 10; j++) {
         entry = &line->mLoopedCharacters[j];
-        if (IsCharacterHandleValid(entry) != 0) {
+        if (IsCharacterHandleValid(entry) != FALSE) {
             Pokemon *character;
             character = (Pokemon *) entry->mCharacter.GetCharacter();
             character->ReactToLineBreak();
@@ -928,7 +928,7 @@ void BreakCaptureLine(CaptureLine *line) {
     }
     for (k = 0; k < 10; k++) {
         otherEntry = &line->mRepeatLoopCharacters[k];
-        if (IsCharacterHandleValid(otherEntry) != 0) {
+        if (IsCharacterHandleValid(otherEntry) != FALSE) {
             SetCharacterHandle(&otherEntry->mCharacter, NULL);
         }
     }
@@ -1899,10 +1899,10 @@ void SpawnLineTypeEffect(CaptureLine *line, Character *character, s32 effectId, 
     EffectHandle effect;
     s32 i;
     for (i = 0; i < 4; i++) {
-        if (IsEffectAlive(&line->mTypeEffects[i].mEffect) == 0) {
+        if (IsEffectAlive(&line->mTypeEffects[i].mEffect) == FALSE) {
             SetEffectHandle(&effect, SpawnEffect(&gMapMgr->mCurrentMap->mEffectMgr, effectId, NULL, &spawnPos, NULL,
                                                  NULL, 0xffff, 0, 0, 6));
-            if (IsEffectAlive(&effect) != 0) {
+            if (IsEffectAlive(&effect) != FALSE) {
                 line->mTypeEffects[i].mEffect.mEmitter = effect.mEmitter;
                 line->mTypeEffects[i].mEffect.mUnk_04 = effect.mUnk_04;
                 line->mTypeEffects[i].mState = LINE_TYPE_EFFECT_STATE_LAUNCH;
@@ -2274,7 +2274,7 @@ void FinishLineCaptures(CaptureLine *line) {
     s32 index;
     for (i = 0; i < 10; i++) {
         LineCharacter *entry = &line->mLoopedCharacters[i];
-        if (IsCharacterHandleValid(entry) != 0) {
+        if (IsCharacterHandleValid(entry) != FALSE) {
             character = (Pokemon *) entry->mCharacter.GetCharacter();
             if ((character->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) && (character->mFlags & COLLISION_FLAG_ENABLED) &&
                 character->mCaptureStarted == 0 && character->mCaptureOrder == 0 && character->mCaptureCount != 0 &&
@@ -2283,7 +2283,7 @@ void FinishLineCaptures(CaptureLine *line) {
                 loopedCount++;
                 character->SetCaptureRoll(RandomBelow(&gMapMgr->mRandom, rollRange));
                 if (line->mNeedsAllAtOnce != 0) {
-                    if (character->IsCaptureRollWon() == 0) {
+                    if (character->IsCaptureRollWon() == FALSE) {
                         failed = one;
                     }
                 }
@@ -2313,7 +2313,7 @@ void FinishLineCaptures(CaptureLine *line) {
         character = looped[order];
         if (failed != 0) {
             character->SetCaptureRoll(failRoll);
-        } else if (character->IsCaptureRollWon() != 0) {
+        } else if (character->IsCaptureRollWon() != FALSE) {
             success = one;
             capturedCount++;
         }
@@ -2326,7 +2326,7 @@ void FinishLineCaptures(CaptureLine *line) {
         }
         if (handled == 0) {
             character->mCaptureOrder = order + 1;
-            if (character->IsCaptureRollWon() != 0) {
+            if (character->IsCaptureRollWon() != FALSE) {
                 ShowCaptureOk(&line->mNumberMgr, character);
             }
         }
@@ -2334,7 +2334,7 @@ void FinishLineCaptures(CaptureLine *line) {
     if (failed == 0) {
         for (index = 0; index < loopedCount; index++) {
             character = looped[index];
-            if (character->IsCaptureRollWon() != 0) {
+            if (character->IsCaptureRollWon() != FALSE) {
                 character->mJointCaptureCount = capturedCount;
                 gMapMgr->mCurrentMap->AddCapture(character, capturedCount);
             }
@@ -2402,7 +2402,7 @@ void UpdateCaptureLine(CaptureLine *line) {
     UpdateLineParticles(line->mParticles, 0x80);
     UpdateLineMosaic(line);
     UpdateFlyingEffects(&line->mFlyingEffects);
-    if (TryTakeArrivedEffect(&line->mFlyingEffects) != 0) {
+    if (TryTakeArrivedEffect(&line->mFlyingEffects) != FALSE) {
         AddMenuHpGaugePartnerFraction(gMenuMgr, 5);
     }
     MenuBase *menu = gMenuMgr->mMenu;
@@ -2474,7 +2474,7 @@ void DrawScreenFlash(CaptureLine *line) {
 
 void CaptureLine::Draw() {
     NopCaptureLine();
-    if (mCamera.SetupView() == 0) {
+    if (mCamera.SetupView() == FALSE) {
         return;
     }
     reg_G3_DIF_AMB = 0x7fffffff;

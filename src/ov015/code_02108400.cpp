@@ -460,7 +460,7 @@ void ReceiveDisconnectReply(WirelessMessage *message) {
                 ClearChildConnection(i);
             }
         }
-        if (ResetIfEndRequested() == 0) {
+        if (ResetIfEndRequested() == FALSE) {
             return;
         }
     } else {

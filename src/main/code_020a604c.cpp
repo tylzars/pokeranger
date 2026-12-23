@@ -147,7 +147,7 @@ BOOL IsTrialQuitAllowed(Trial *trial) {
     if (trial->mMap == NULL) {
         return FALSE;
     }
-    if (trial->mMap->IsCapturePlaying() == 0) {
+    if (trial->mMap->IsCapturePlaying() == FALSE) {
         return FALSE;
     }
     if (trial->mMapActionRunning != 0) {
@@ -163,7 +163,7 @@ BOOL IsTrialQuitAllowed(Trial *trial) {
 }
 
 BOOL CanOpenQuitPrompt(Trial *trial) {
-    if (IsTrialQuitAllowed(trial) == 0) {
+    if (IsTrialQuitAllowed(trial) == FALSE) {
         return FALSE;
     }
     if (trial->mQuitState == QUIT_STATE_NONE) {
@@ -190,7 +190,7 @@ BOOL UpdateTrialStart(Trial *trial) {
         trial->mStartPending = FALSE;
     }
     if (trial->mStartEffectRunning == TRUE) {
-        if (gModeMgr->IsScreenTelopDone() == 0) {
+        if (gModeMgr->IsScreenTelopDone() == FALSE) {
             if (trial->mStartTimer != 0) {
                 trial->mStartTimer--;
             } else {
@@ -290,7 +290,7 @@ s32 UpdateTrialEnd(Trial *trial) {
     } else if (trial->mEndTimer > 0) {
         trial->mEndTimer--;
     } else if (trial->mEndDone == 0) {
-        if (gModeMgr->IsScreenTelopDone() == 0) {
+        if (gModeMgr->IsScreenTelopDone() == FALSE) {
             trial->mEndDone = TRUE;
         }
     }
@@ -304,7 +304,7 @@ u8 UpdateQuitPrompt(Trial *trial) {
         case QUIT_STATE_NONE:
             return result;
         case QUIT_STATE_REQUESTED:
-            if (IsTrialQuitAllowed(trial) == 0) {
+            if (IsTrialQuitAllowed(trial) == FALSE) {
                 result = 0;
                 trial->mQuitState = QUIT_STATE_NONE;
                 break;
@@ -316,7 +316,7 @@ u8 UpdateQuitPrompt(Trial *trial) {
             trial->mQuitState = QUIT_STATE_OPENING;
             break;
         case QUIT_STATE_OPENING:
-            if (IsTrialQuitAllowed(trial) == 0) {
+            if (IsTrialQuitAllowed(trial) == FALSE) {
                 InputMgr *input = gInputMgr;
                 Unk02001af4 *state = &input->mCaptureLineInput;
                 result = 0;
@@ -338,7 +338,7 @@ u8 UpdateQuitPrompt(Trial *trial) {
             }
             break;
         case QUIT_STATE_ASKING:
-            if (IsTrialQuitAllowed(trial) == 0) {
+            if (IsTrialQuitAllowed(trial) == FALSE) {
                 Unk02001af4 *state;
                 InputMgr *input;
                 CloseMessageWindow(3);
@@ -420,7 +420,7 @@ s32 UpdateTrial(Trial *trial) {
         UpdateTrialCommands(trial);
     }
     if (prompting == 0) {
-        if (UpdateTrialConditions(trial) != 0 && ApplyTrialConditions(trial) != 0 && trial->mHasMap != 0) {
+        if (UpdateTrialConditions(trial) != FALSE && ApplyTrialConditions(trial) != FALSE && trial->mHasMap != 0) {
             trial->mMap->StopCapture();
         }
         if (trial->mEndDone == 0 && trial->mEnding == 0) {
@@ -433,7 +433,7 @@ s32 UpdateTrial(Trial *trial) {
         if (trial->mEnding != 0) {
             UpdateTrialEnd(trial);
         }
-        if (UpdateTrialStart(trial) != 0) {
+        if (UpdateTrialStart(trial) != FALSE) {
             busy = TRUE;
         }
     }
@@ -442,7 +442,7 @@ s32 UpdateTrial(Trial *trial) {
         SetMenuHpGaugeHpMax(gMenuMgr, 10);
         ShowMenuHpGauge(gMenuMgr);
     }
-    if (IsMessageWindowClosed(6) == 0) {
+    if (IsMessageWindowClosed(6) == FALSE) {
         busy = TRUE;
     }
     if (trial->mHeld != 0) {
@@ -488,7 +488,7 @@ void DrawTrialArrow(Trial *trial) {
     if (trial->mMap != NULL) {
         MapCamera *camera = gMapMgr->mMainCamera;
         if (camera != NULL) {
-            if (camera->SetupMapView(trial->mMap) != 0) {
+            if (camera->SetupMapView(trial->mMap) != FALSE) {
                 Vec3 *position = trial->mArrow.GetPosition();
                 DrawOrAddZSort(trial->mArrow, position->z, 3);
                 camera->ReleaseMapView();
@@ -608,7 +608,7 @@ StreamSound *InitStreamSound(StreamSound *stream) {
     stream->mVolume = 0x7f;
     stream->mSoundHeap = 0;
     InitStreamHeap(stream);
-    if (IsFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
     return stream;

@@ -148,7 +148,7 @@ s32 Character::StopAndEnterFallHideState() {
 }
 
 BOOL Character::TryStartPlayerLaunch(Character *target) {
-    return 0;
+    return FALSE;
 }
 
 s32 Character::EndStateHold(Character *character) {
@@ -176,7 +176,7 @@ s32 Character::StopAndEnterState11() {
 }
 
 BOOL Character::StartRiseAwayState(Character *target) {
-    return 0;
+    return FALSE;
 }
 
 void Character::RunTowardHitSource(HitArea *area, Character *source) {}
@@ -222,13 +222,13 @@ void Character::SetState106() {}
 void Character::SetRecordEffectState() {}
 
 BOOL Character::IsMovingToPoint() {
-    return 0;
+    return FALSE;
 }
 
 void Character::StartMoveToPointState(Vec3 *position, s32 callCount) {}
 
 BOOL Character::IsHidden() {
-    return 0;
+    return FALSE;
 }
 
 BOOL Character::HasMapIcon() {

@@ -36,13 +36,13 @@ void StartTrial(Trial *trial) {
         command++;
     }
     if (command->mVariant == 1) {
-        if (gModeMgr->IsSoundGroupLoadedBelowKind3(6) == 0) {
+        if (gModeMgr->IsSoundGroupLoadedBelowKind3(6) == FALSE) {
             gModeMgr->UnloadSoundGroupsFromKind1();
             gModeMgr->LoadKind1SoundGroup(6);
         }
         SkipTrialMapSetup(trial);
     } else if (command->mVariant == 2) {
-        if (gModeMgr->IsSoundGroupLoadedBelowKind3(10) == 0) {
+        if (gModeMgr->IsSoundGroupLoadedBelowKind3(10) == FALSE) {
             gModeMgr->UnloadSoundGroupsFromKind1();
             gModeMgr->LoadKind1SoundGroup(10);
         }
@@ -217,7 +217,7 @@ void UpdateTrialSpawns(Trial *trial) {
     if (trial->mSpawnGroup == NULL) {
         return;
     }
-    if (trial->mMap->IsTimerRunning() == 0) {
+    if (trial->mMap->IsTimerRunning() == FALSE) {
         return;
     }
     number = trial->mMap->CountTargets();
@@ -505,7 +505,7 @@ BOOL UpdateTrialConditions(Trial *trial) {
                 }
                 break;
             case 20:
-                met = IsMessageWindowBusy(6) == 0 ? 1 : 0;
+                met = IsMessageWindowBusy(6) == FALSE ? 1 : 0;
                 if ((negated ^ met) != 0) {
                     newlyMet = TRUE;
                     condition->mMet = TRUE;

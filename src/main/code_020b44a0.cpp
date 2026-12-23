@@ -10,7 +10,7 @@
 
 u32 GetFileDataSize(CompressibleFile *file) {
     u32 size;
-    if (IsFileOpen(file) != 0) {
+    if (IsFileOpen(file) != FALSE) {
         if (file->mIsCompressed == 0) {
             size = file->mProp.w.mUnk_08 - file->mProp.w.mUnk_04;
         } else {

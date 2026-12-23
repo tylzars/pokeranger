@@ -74,7 +74,7 @@ void Pokemon::UpdateRecordEffectState(Vec3 *move) {
             mStep = 10;
             break;
         case 1:
-            if (IsAnimEnding(&mAnim, mData) == 0) {
+            if (IsAnimEnding(&mAnim, mData) == FALSE) {
                 break;
             }
             switch (GetAnimation()) {
@@ -104,11 +104,11 @@ void Pokemon::UpdateRecordEffectState(Vec3 *move) {
             if (GetAnimation() == 3 && mStateTimer == 0) {
                 SpawnRecordEffect(&mRecordEffect, GetFacing(), NULL, &spawnPos);
                 if (mApproachActionRequested != 0 && mApproachCancelled == 0 &&
-                    IsCharacterHandleValid(&mApproachTarget) != 0) {
+                    IsCharacterHandleValid(&mApproachTarget) != FALSE) {
                     Pokemon *other = (Pokemon *) mApproachTarget.GetCharacter();
                     const Vec3 &otherPoint = other->GetReactionPoint(GetWazaKind());
                     otherPos = otherPoint;
-                    if (IsEffectAlive(&mRecordEffect) != 0) {
+                    if (IsEffectAlive(&mRecordEffect) != FALSE) {
                         value = GetPointDistance(&otherPos);
                         Vec3 spawnCopy;
                         spawnCopy = spawnPos;
@@ -125,7 +125,7 @@ void Pokemon::UpdateRecordEffectState(Vec3 *move) {
                 mStep = 11;
             }
         case 11:
-            if (IsAnimEnding(&mAnim, mData) != 0) {
+            if (IsAnimEnding(&mAnim, mData) != FALSE) {
                 switch (GetAnimation()) {
                     case 3:
                         mStateCounter = mStateCounter - 1;
@@ -159,7 +159,7 @@ void Pokemon::UpdateRecordEffectState(Vec3 *move) {
                 }
                 if (GetAnimation() == 0) {
                     if (mApproachActionRequested != 0 && mApproachCancelled == 0 &&
-                        IsCharacterHandleValid(&mApproachTarget) != 0) {
+                        IsCharacterHandleValid(&mApproachTarget) != FALSE) {
                         value = GetWazaKind();
                         secondValue = GetWazaLevel();
                         thirdValue = GetCharacterPartyIndex();
@@ -195,7 +195,7 @@ void Pokemon::UpdateRecordEffectState(Vec3 *move) {
                 scaled = *ScaleVec(&direction, 64);
                 push = *DivideVec(&scaled, 0x1000);
                 CopyVec(move, &push);
-                if (IsEffectAlive(&mRecordEffect) != 0) {
+                if (IsEffectAlive(&mRecordEffect) != FALSE) {
                     facingPos = GetFacingPointPosition(GetFacing());
                     PlaceFollowEffect(&mRecordEffect, &facingPos);
                 }

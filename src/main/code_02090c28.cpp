@@ -37,7 +37,7 @@ YakumonoCsv::YakumonoCsv() {
     mYakumono = (YakumonoRow *) FindDataFileEntry(&dataFile, "yakumono");
     mYakumonoList = (YakumonoListSlot *) FindDataFileEntry(&dataFile, "yakumonolist");
     mAnimList = (YakumonoAnim *) FindDataFileEntry(&dataFile, "animlist");
-    if (IsFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
 }

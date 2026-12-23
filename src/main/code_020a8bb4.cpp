@@ -214,7 +214,7 @@ void StartCharacterLeaving(Trial *trial, Map *map, s32 slot, s32 stateValue) {
 BOOL IsNoCharacterLeaving(Trial *trial, Map *map) {
     s32 i;
     for (i = 0; i < trial->mCharacterCount; i++) {
-        if (IsCharacterHandleValid(&trial->mCharacters[i]) != 0 && trial->mCharacters[i].mLeaving != 0) {
+        if (IsCharacterHandleValid(&trial->mCharacters[i]) != FALSE && trial->mCharacters[i].mLeaving != 0) {
             return FALSE;
         }
     }
@@ -228,7 +228,7 @@ void RemoveDepartedCharacters(Trial *trial) {
         TrialCharacter *entry = &trial->mCharacters[i];
         Character *character = trial->mCharacters[i].mRef.GetCharacter();
         if (character != NULL && trial->mCharacters[i].mLeaving != 0 &&
-            ((Pokemon *) character)->IsNotInLeaveCenterEffectState() != 0) {
+            ((Pokemon *) character)->IsNotInLeaveCenterEffectState() != FALSE) {
             trial->mCharacters[i].mLeaving = FALSE;
             delete character;
             SetCharacterHandle(&entry->mRef, NULL);

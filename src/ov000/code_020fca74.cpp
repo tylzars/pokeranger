@@ -174,13 +174,13 @@ TitleBillboard *TitleBillboard::Load(s32 format, const char *texPath, s32 width,
         EndLoadTexPltt();
         gTitleIntro->mNextPlttOffset += plttSize;
         FreeBlock(palette);
-        if (IsFileOpen(&plttFile) != 0) {
+        if (IsFileOpen(&plttFile) != FALSE) {
             FS_CloseFile(&plttFile);
         }
     }
     gTitleIntro->mNextTexOffset += texSize;
     FreeBlock(texels);
-    if (IsFileOpen(&texFile) != 0) {
+    if (IsFileOpen(&texFile) != FALSE) {
         FS_CloseFile(&texFile);
     }
     return this;
@@ -1166,14 +1166,15 @@ void TitleAnimation::Update() {
         if (changed != 0 || (lastFrames - 1) / TITLE_CYCLE_FRAMES != (mElapsedFrames - 1) / TITLE_CYCLE_FRAMES) {
             mStreamFadeTimer = TITLE_STREAM_FADE_FRAMES;
         }
-        if (IsSharedStreamPlaying(&mStream) == 0 && (lastFrames - 1) % TITLE_CYCLE_FRAMES < TITLE_SCENERY_START_FRAME &&
+        if (IsSharedStreamPlaying(&mStream) == FALSE &&
+            (lastFrames - 1) % TITLE_CYCLE_FRAMES < TITLE_SCENERY_START_FRAME &&
             (mElapsedFrames - 1) % TITLE_CYCLE_FRAMES >= TITLE_SCENERY_START_FRAME) {
             mStreamRequested = TRUE;
             mStreamFadeTimer = 0;
             mStreamVolume = TITLE_STREAM_VOLUME_MAX;
         }
     } else {
-        if (mStreamRestartBlocked == 0 && IsSharedStreamPlaying(&mStream) == 0 &&
+        if (mStreamRestartBlocked == 0 && IsSharedStreamPlaying(&mStream) == FALSE &&
             mElapsedFrames % TITLE_CYCLE_FRAMES > 13) {
             mStreamRequested = TRUE;
             mStreamFadeTimer = 0;

@@ -72,7 +72,7 @@ struct BgAnimSlotSetup {
 
 static inline Map *FindProbeMapContaining(MapMgr *mapMgr, Vec3 *point) {
     for (s32 i = 0; i < 4; i++) {
-        if (mapMgr->mMaps[i] != NULL && mapMgr->mMaps[i]->ContainsPoint(point) != 0) {
+        if (mapMgr->mMaps[i] != NULL && mapMgr->mMaps[i]->ContainsPoint(point) != FALSE) {
             return mapMgr->mMaps[i];
         }
     }
@@ -166,11 +166,11 @@ extern "C" BOOL MoveAndSidestepAtWalls(MapColl &probe, Vec3 *start, Vec3 *target
     wanted = *target;
     height = wanted.y;
     hit = FALSE;
-    if (SetProbeCurrentMap(probe) != 0) {
+    if (SetProbeCurrentMap(probe) != FALSE) {
         sidestepped = hit;
         reverse = -0x1000;
         tries = sidestepped;
-        while (SweepProbeAgainstWalls(probe, &from, &wanted) != 0) {
+        while (SweepProbeAgainstWalls(probe, &from, &wanted) != FALSE) {
             hit = TRUE;
             if (tries > 20) {
                 Vec3 startCopy;
@@ -209,7 +209,7 @@ extern "C" BOOL MoveAndSidestepAtWalls(MapColl &probe, Vec3 *start, Vec3 *target
             crossLength = VEC_Mag(&cross);
             if (crossLength == 0) {
                 ScaleVec(&slide, reverse);
-                if (FindSidestepDirection(probe, &from, &slide, &slide) != 0) {
+                if (FindSidestepDirection(probe, &from, &slide, &slide) != FALSE) {
                     Vec3 sidePos;
                     Vec3 sideBase;
                     Vec3 sideStep;
@@ -271,10 +271,10 @@ extern "C" BOOL MoveAndSlideAlongWalls(MapColl &probe, Vec3 *start, Vec3 *target
     wanted = *target;
     height = wanted.y;
     hit = FALSE;
-    if (SetProbeCurrentMap(probe) != 0) {
+    if (SetProbeCurrentMap(probe) != FALSE) {
         slid = FALSE;
         tries = 0;
-        while (SweepProbeAgainstWalls(probe, &from, &wanted) != 0) {
+        while (SweepProbeAgainstWalls(probe, &from, &wanted) != FALSE) {
             hit = TRUE;
             if (tries > 20) {
                 Vec3 startCopy;
@@ -428,13 +428,13 @@ extern "C" void AdvanceMapBgScroll(MapBg *mapBg) {
         }
         if ((mapBg->mIsRegistered != 0) ? mapBg->mIsSetUp : 0) {
             s32 loaded = TRUE;
-            if (QueueMapBgScreenMap(mapBg, scrollX, scrollY) == 0) {
+            if (QueueMapBgScreenMap(mapBg, scrollX, scrollY) == FALSE) {
                 loaded = FALSE;
             }
-            if (QueueMapBgChars(mapBg) == 0) {
+            if (QueueMapBgChars(mapBg) == FALSE) {
                 loaded = FALSE;
             }
-            if (QueueMapBgPalette(mapBg) == 0) {
+            if (QueueMapBgPalette(mapBg) == FALSE) {
                 loaded = FALSE;
             }
             if (loaded != 0) {

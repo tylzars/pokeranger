@@ -28,11 +28,11 @@ void SetCharacterScriptHidden(Character *character, s32 hidden) {
         }
         if (wasHidden != isHidden) {
             if (hidden != 0) {
-                if (character->IsHiddenOutOfPlay() == 0) {
+                if (character->IsHiddenOutOfPlay() == FALSE) {
                     character->EnterOutOfPlayState();
                 }
             } else {
-                if (character->IsHiddenOutOfPlay() != 0) {
+                if (character->IsHiddenOutOfPlay() != FALSE) {
                     character->LeaveOutOfPlayState();
                 }
             }

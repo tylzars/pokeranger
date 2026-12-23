@@ -83,7 +83,7 @@ s32 GetAngleFromDegrees(s32 degrees) {
 // Disables the slot when the map rejects its position.
 BOOL CheckSpawnSlotPosition(MapSpawnSlot *slot, Map *map, s32 x, s32 z) {
     Vec3 position = GetSpawnPosition(map, x, z);
-    if (map->ContainsPoint(&position) == 0) {
+    if (map->ContainsPoint(&position) == FALSE) {
         slot->mEnabled = 0;
         return FALSE;
     }
@@ -133,7 +133,7 @@ MapSpawnSlot *InitObjectSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, MapO
     if (spawn == NULL) {
         return slot;
     }
-    if (CheckSpawnSlotPosition(slot, map, spawn->mX, spawn->mZ) == 0) {
+    if (CheckSpawnSlotPosition(slot, map, spawn->mX, spawn->mZ) == FALSE) {
         return slot;
     }
     progress = manager->mMissionProgress;
@@ -208,7 +208,7 @@ MapSpawnSlot *InitPlayerSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, Play
     slot->mSpawnId = slotId;
     slot->mUnk_14 = 0;
     slot->mCharacter.mCharacter = NULL;
-    if (CheckSpawnSlotPosition(slot, map, spawn->mX, spawn->mZ) == 0) {
+    if (CheckSpawnSlotPosition(slot, map, spawn->mX, spawn->mZ) == FALSE) {
         return slot;
     }
     character = UpdatePlayerSpawnSlot(slot, map, slotId);
@@ -239,7 +239,7 @@ MapSpawnSlot *InitCharacterSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, C
     slot->mSpawnId = slotId;
     slot->mUnk_14 = 0;
     slot->mCharacter.mCharacter = NULL;
-    if (CheckSpawnSlotPosition(slot, map, spawn->mX, spawn->mZ) == 0) {
+    if (CheckSpawnSlotPosition(slot, map, spawn->mX, spawn->mZ) == FALSE) {
         return slot;
     }
     character = NULL;
@@ -251,22 +251,22 @@ MapSpawnSlot *InitCharacterSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, C
         secondMet = FALSE;
         firstMet = FALSE;
         if (gMissionState != NULL) {
-            if (CheckCondition(gMissionState, &spawn->mFirstCondition) != 0) {
+            if (CheckCondition(gMissionState, &spawn->mFirstCondition) != FALSE) {
                 firstMet = TRUE;
             }
         }
         if (firstMet != 0) {
-            if (CheckCondition(gMissionState, &spawn->mSecondCondition) != 0) {
+            if (CheckCondition(gMissionState, &spawn->mSecondCondition) != FALSE) {
                 secondMet = TRUE;
             }
         }
         if (secondMet != 0) {
-            if (CheckCondition(gMissionState, &spawn->mThirdCondition) != 0) {
+            if (CheckCondition(gMissionState, &spawn->mThirdCondition) != FALSE) {
                 thirdMet = TRUE;
             }
         }
         if (thirdMet != 0) {
-            if (CheckCondition(gMissionState, &spawn->mFourthCondition) != 0) {
+            if (CheckCondition(gMissionState, &spawn->mFourthCondition) != FALSE) {
                 allMet = TRUE;
             }
         }
@@ -321,7 +321,7 @@ MapSpawnSlot *InitCharacterSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, C
 
 MapSpawnSlot::~MapSpawnSlot() {
     Character *character;
-    if (IsCharacterHandleValid(&mCharacter) != 0) {
+    if (IsCharacterHandleValid(&mCharacter) != FALSE) {
         character = mCharacter.GetCharacter();
         delete character;
     }
@@ -352,7 +352,7 @@ Character *SpawnGeneListPokemon(MapSpawnSlot *slot, MapSpawnMgr *manager, MapObj
         }
         if (ready != 0) {
             if (slot->mNeedsRepick != 0) {
-                if (CanPickGeneListItem(&manager->mGeneConditions, value) != 0) {
+                if (CanPickGeneListItem(&manager->mGeneConditions, value) != FALSE) {
                     slot->mPokemonId = PickGeneListItem(gGeneList, spawn->mId);
                     if (slot->mPokemonId == 0) {
                         return NULL;
@@ -524,7 +524,7 @@ Item *SpawnItem(MapSpawnSlot *slot, s32 itemId, s32 x, s32 z, Map *map, s32 slot
     MapObjectSpawnParams params;
     Item *item;
     if (IsItemUnobtained(&gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[gGameData->mLocalPlayerIndex]],
-                         itemId) == 0) {
+                         itemId) == FALSE) {
         return NULL;
     }
     params.mObjectId = itemId;
@@ -556,22 +556,22 @@ Character *UpdatePlayerSpawnSlot(MapSpawnSlot *slot, Map *map, s32 slotId) {
         value = 0;
         firstMetOrFlags = 0;
         if (gMissionState != NULL) {
-            if (CheckCondition(gMissionState, &slot->mPlayerSpawn->mFirstCondition) != 0) {
+            if (CheckCondition(gMissionState, &slot->mPlayerSpawn->mFirstCondition) != FALSE) {
                 firstMetOrFlags = 1;
             }
         }
         if (firstMetOrFlags != 0) {
-            if (CheckCondition(gMissionState, &slot->mPlayerSpawn->mSecondCondition) != 0) {
+            if (CheckCondition(gMissionState, &slot->mPlayerSpawn->mSecondCondition) != FALSE) {
                 value = 1;
             }
         }
         if (value != 0) {
-            if (CheckCondition(gMissionState, &slot->mPlayerSpawn->mThirdCondition) != 0) {
+            if (CheckCondition(gMissionState, &slot->mPlayerSpawn->mThirdCondition) != FALSE) {
                 thirdMet = TRUE;
             }
         }
         if (thirdMet != 0) {
-            if (CheckCondition(gMissionState, &slot->mPlayerSpawn->mFourthCondition) != 0) {
+            if (CheckCondition(gMissionState, &slot->mPlayerSpawn->mFourthCondition) != FALSE) {
                 allMet = TRUE;
             }
         }
@@ -581,29 +581,29 @@ Character *UpdatePlayerSpawnSlot(MapSpawnSlot *slot, Map *map, s32 slotId) {
         value = 0;
         firstMetOrFlags = 0;
         if (gMissionState != NULL) {
-            if (CheckCondition(gMissionState, &slot->mCharacterSpawn->mFirstCondition) != 0) {
+            if (CheckCondition(gMissionState, &slot->mCharacterSpawn->mFirstCondition) != FALSE) {
                 firstMetOrFlags = 1;
             }
         }
         if (firstMetOrFlags != 0) {
-            if (CheckCondition(gMissionState, &slot->mCharacterSpawn->mSecondCondition) != 0) {
+            if (CheckCondition(gMissionState, &slot->mCharacterSpawn->mSecondCondition) != FALSE) {
                 value = 1;
             }
         }
         if (value != 0) {
-            if (CheckCondition(gMissionState, &slot->mCharacterSpawn->mThirdCondition) != 0) {
+            if (CheckCondition(gMissionState, &slot->mCharacterSpawn->mThirdCondition) != FALSE) {
                 thirdMet = TRUE;
             }
         }
         if (thirdMet != 0) {
-            if (CheckCondition(gMissionState, &slot->mCharacterSpawn->mFourthCondition) != 0) {
+            if (CheckCondition(gMissionState, &slot->mCharacterSpawn->mFourthCondition) != FALSE) {
                 allMet = TRUE;
             }
         }
     } else {
         allMet = FALSE;
     }
-    if (IsCharacterHandleValid(&slot->mCharacter) == 0) {
+    if (IsCharacterHandleValid(&slot->mCharacter) == FALSE) {
         if (allMet != 0) {
             firstMetOrFlags = 0;
             if (slot->mCharacterSpawn != NULL) {
@@ -687,7 +687,7 @@ Character *UpdatePlayerSpawnSlot(MapSpawnSlot *slot, Map *map, s32 slotId) {
         }
     } else if (allMet == 0) {
         // When the conditions stop holding, one that is in no party is removed.
-        if (IsCharacterHandleValid(&slot->mCharacter) != 0) {
+        if (IsCharacterHandleValid(&slot->mCharacter) != FALSE) {
             character = slot->mCharacter.GetCharacter();
             if (character->GetCharacterPartyIndex() == -1) {
                 character = slot->mCharacter.GetCharacter();

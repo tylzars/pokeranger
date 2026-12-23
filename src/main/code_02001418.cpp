@@ -44,7 +44,7 @@ s32 UpdateGameSystem(Game *system) {
     input[2] = gController->mHeldKeys;
     input[0] = GetTouchSamplerX(&gController->mTouchSampler);
     input[1] = GetTouchSamplerY(&gController->mTouchSampler);
-    if (IsTouchSamplerTouching(&gController->mTouchSampler) != 0) {
+    if (IsTouchSamplerTouching(&gController->mTouchSampler) != FALSE) {
         input[2] |= KEY_TOUCH;
     } else {
         input[2] &= ~KEY_TOUCH;

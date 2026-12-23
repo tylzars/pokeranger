@@ -13,9 +13,9 @@ void Pokemon::SpawnCondition2Effect() {
     EffectHandle middleHandle;
     SetVec(&offset, 0, 0, 8);
     position = *GetPosition();
-    if (IsLargeSize() != 0) {
+    if (IsLargeSize() != FALSE) {
         SpawnPlainEffect(&largeHandle, this, 0x138, &position, 0, &offset, 0xffff);
-    } else if (IsSmallSize() != 0) {
+    } else if (IsSmallSize() != FALSE) {
         SpawnPlainEffect(&smallHandle, this, 0x136, &position, 0, &offset, 0xffff);
     } else {
         SpawnPlainEffect(&middleHandle, this, 0x137, &position, 0, &offset, 0xffff);

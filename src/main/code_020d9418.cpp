@@ -108,7 +108,7 @@ u8 *FindMatchingCatch(Unk020da588D *state, Unk020da588B *info, u32 *baseOffset) 
                                                         &spec.mCodeOffset),
                                      &spec.mRecordOffset);
                 // A throw the specification does not allow goes to the unexpected handler instead.
-                if (IsTypeListed(state->mUnk_00, &spec) == 0) {
+                if (IsTypeListed(state->mUnk_00, &spec) == FALSE) {
                     EnterUnexpectedBlock(state, info, &spec, walk.mUnk_00.mUnk_08);
                 }
                 break;

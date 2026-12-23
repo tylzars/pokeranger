@@ -69,7 +69,7 @@ void TouchLine::Draw() {
     if (mHoldTimer == 0) {
         return;
     }
-    if (mCamera.SetupView() == 0) {
+    if (mCamera.SetupView() == FALSE) {
         return;
     }
     Vec3 start = mStartPos;

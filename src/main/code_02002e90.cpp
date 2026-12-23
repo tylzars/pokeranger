@@ -26,7 +26,7 @@ s32 FindPokemonIndex(CharacterMgr *mgr, u32 characterId) {
         tag = (u16) characterId;
         handle = mgr->mCharacterHandles;
         for (i = 0; i < mgr->mCharacterCount; i++, handle++) {
-            if (IsCharacterHandleValid(handle) != 0) {
+            if (IsCharacterHandleValid(handle) != FALSE) {
                 if (GetCharacterHandleKind(handle) == 3 || GetCharacterHandleKind(handle) == 4) {
                     if (tag == GetCharacterHandleSpawnCharacterId(handle)) {
                         return i;
@@ -48,7 +48,7 @@ s32 FindPokemonIndex(CharacterMgr *mgr, u32 characterId) {
     } else {
         handle = mgr->mCharacterHandles;
         for (i = 0; i < mgr->mCharacterCount; i++, handle++) {
-            if (IsCharacterHandleValid(handle) != 0) {
+            if (IsCharacterHandleValid(handle) != FALSE) {
                 if (GetCharacterHandleKind(handle) == 3 || GetCharacterHandleKind(handle) == 4) {
                     if (characterId == GetCharacterHandleTypeId(handle)) {
                         return i;

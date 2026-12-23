@@ -758,13 +758,13 @@ void MapBg::vfunc_2() {
         QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_MAIN_BG3_PRIORITY, mParams.mPriority);
     }
     s32 queuedOrAmplitude = TRUE;
-    if (QueueMapBgScreenMap(this, mScrollX, mScrollY) == 0) {
+    if (QueueMapBgScreenMap(this, mScrollX, mScrollY) == FALSE) {
         queuedOrAmplitude = FALSE;
     }
-    if (QueueMapBgChars(this) == 0) {
+    if (QueueMapBgChars(this) == FALSE) {
         queuedOrAmplitude = FALSE;
     }
-    if (QueueMapBgPalette(this) == 0) {
+    if (QueueMapBgPalette(this) == FALSE) {
         queuedOrAmplitude = FALSE;
     }
     // A full tile upload stays pending until all three parts have been queued.

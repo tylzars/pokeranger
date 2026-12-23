@@ -90,14 +90,14 @@ template <class T> void MainLoop<T>::RunGameMainLoop() {
                 }
             }
             if (((SYSTEM_WORK_PTR->mButtonXY & PAD_DETECT_FOLD_MASK) >> 15) != 0) {
-                if (IsSleepAllowed(system) != 0) {
+                if (IsSleepAllowed(system) != FALSE) {
                     PM_GoSleepMode(12, zeroSleepArg, zeroSleepArg);
                 } else {
                     PM_SetLCDPower(zeroPower);
                     lcdOff = TRUE;
                 }
             } else if (lcdOff != 0) {
-                if (PM_SetLCDPower(1) != 0) {
+                if (PM_SetLCDPower(1) != FALSE) {
                     lcdOff = zeroLcdOff;
                 }
             }

@@ -72,7 +72,7 @@ BOOL CollideLineWithCharacters(CaptureLine *line) {
             } else {
                 deltaX = startPos.x - charPos.x;
                 deltaZ = startPos.z - charPos.z;
-                if (DoesCircleTouchLine(charPos.x, charPos.z, radius, line->mPoints, line->mHeadIndex) != 0) {
+                if (DoesCircleTouchLine(charPos.x, charPos.z, radius, line->mPoints, line->mHeadIndex) != FALSE) {
                     if (line->mType == 15) {
                         angle = FX_Atan2(deltaX << 12, deltaZ << 12);
                         sine = LookupSin(angle);
@@ -150,7 +150,7 @@ BOOL CollideLineWithHitAreas(CaptureLine *line) {
             worldPos.z = area->mPos.z;
             SetVec(&screenPos, (worldPos.x - x - 0x1000) >> 9, 0, (worldPos.z - worldPos.y - z - 0x600) >> 9);
             if (DoesCircleTouchLine(screenPos.x, screenPos.z, area->mScaledExtent >> 9, line->mPoints,
-                                    line->mHeadIndex) != 0) {
+                                    line->mHeadIndex) != FALSE) {
                 if (line->mNoHitTimer == 0) {
                     if (line->mHitStrength == 0) {
                         CopyVec(&line->mHitScreenPos, &screenPos);

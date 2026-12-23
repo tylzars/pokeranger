@@ -241,7 +241,7 @@ void CommuAntennaObj::UpdateObj() {
                 level = GetBeaconLinkLevel();
                 break;
             case COMMU_ANTENNA_PEER:
-                if (HasConnectedPeer() != 0) {
+                if (HasConnectedPeer() != FALSE) {
                     level = GetLinkLevelUnlessFinished();
                 }
                 break;
@@ -287,7 +287,7 @@ CommuCharCtrl::CommuChar::CommuChar(s32 charIndex) {
     }
     GetBillboardTexture(*this)->mFlags |= TEXTURE_VRAM_LARGE_PALETTE;
     SetDesc(mUnk_2e8);
-    if (IsFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
 }
@@ -424,7 +424,7 @@ void UnkStruct_02106a30::Update(s32 touchX, s32 touchY) {
     for (i = 0; i < 2; i++) {
         switch (mStates[i]) {
             case CHAR_STATE_WANDER:
-                if (mCommuChars[i]->IsTapped(touchX, touchY) != 0) {
+                if (mCommuChars[i]->IsTapped(touchX, touchY) != FALSE) {
                     SetState(CHAR_STATE_HURIMUKI, i);
                     break;
                 }
@@ -432,25 +432,25 @@ void UnkStruct_02106a30::Update(s32 touchX, s32 touchY) {
             case CHAR_STATE_ENTER:
                 if (mCommuChars[i]->mUnk_2e9 == 0) {
                     if ((s8) mCommuChars[i]->mUnk_2e8 != CHAR_DESC_KYOROKYORO ||
-                        IsAnimEnding(&mCommuChars[i]->mAnim, mCommuChars[i]->mData) != 0) {
+                        IsAnimEnding(&mCommuChars[i]->mAnim, mCommuChars[i]->mData) != FALSE) {
                         SetState(CHAR_STATE_WANDER, i);
                     }
                 }
                 break;
             case CHAR_STATE_HURIMUKI:
-                if (IsAnimEnding(&mCommuChars[i]->mAnim, mCommuChars[i]->mData) != 0) {
+                if (IsAnimEnding(&mCommuChars[i]->mAnim, mCommuChars[i]->mData) != FALSE) {
                     SetState(mPrevStates[i], i);
                 }
                 break;
             case CHAR_STATE_KYOROKYORO:
-                if (mCommuChars[i]->IsTapped(touchX, touchY) != 0) {
+                if (mCommuChars[i]->IsTapped(touchX, touchY) != FALSE) {
                     SetState(CHAR_STATE_HURIMUKI, i);
                     break;
                 }
                 p = mCommuChars[i];
                 if (p->mUnk_2e9 == 0) {
                     if ((s8) p->mUnk_2e8 == CHAR_DESC_KYOROKYORO) {
-                        if (IsAnimEnding(&p->mAnim, p->mData) == 0) {
+                        if (IsAnimEnding(&p->mAnim, p->mData) == FALSE) {
                             break;
                         }
                     }
@@ -458,7 +458,7 @@ void UnkStruct_02106a30::Update(s32 touchX, s32 touchY) {
                 }
                 break;
             case CHAR_STATE_MITSUKETA:
-                if (IsAnimEnding(&mCommuChars[i]->mAnim, mCommuChars[i]->mData) != 0) {
+                if (IsAnimEnding(&mCommuChars[i]->mAnim, mCommuChars[i]->mData) != FALSE) {
                     SetState(CHAR_STATE_JUNBI, i);
                 }
                 break;
@@ -552,7 +552,7 @@ void UnkStruct_02106a30::SetState(s32 state, s32 index) {
             for (i = 0; i < 10; i++) {
                 endX = (RandomBelow(mRandom, 5) * 44 - 96) << 5;
                 endY = (RandomBelow(mRandom, 4) * 24 - 44) << 5;
-                if (DoPathsCross(pos.x, pos.y, endX, endY, otherPos.x, pos.y, otherEndX, otherEndY) == 0) {
+                if (DoPathsCross(pos.x, pos.y, endX, endY, otherPos.x, pos.y, otherEndX, otherEndY) == FALSE) {
                     break;
                 }
             }
@@ -597,7 +597,8 @@ void UnkStruct_02106a30::SetState(s32 state, s32 index) {
                 for (i = 0; i < 10; i++) {
                     endX = (RandomBelow(mRandom, 5) * 44 - 96) << 5;
                     endY = (RandomBelow(mRandom, 4) * 24 - 44) << 5;
-                    if (DoPathsCross(pos.x, pos.y, endX, endY, otherPos.x, pos.y, lookOtherEndX, lookOtherEndY) == 0) {
+                    if (DoPathsCross(pos.x, pos.y, endX, endY, otherPos.x, pos.y,
+                                 lookOtherEndX, lookOtherEndY) == FALSE) {
                         break;
                     }
                 }
@@ -780,7 +781,7 @@ CommuMachineCtrl::CommuMachine::CommuMachine(s32 machineKind) {
     }
     GetBillboardTexture(*this)->mFlags |= TEXTURE_VRAM_LARGE_PALETTE;
     SetDesc(mUnk_2c4);
-    if (IsFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
 }
@@ -1105,7 +1106,7 @@ UnkStruct_02105784::UnkStruct_02105784() {
     for (j = 0; j < 2; j++) {
         mDescs[j] = (ObjDescEntry *) FindDataFileEntry(&data, gEggDescNames[j]);
     }
-    if (IsFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
     for (i = 0; i < 2; i++) {
@@ -1143,7 +1144,7 @@ void UnkStruct_02105784::Update() {
                 break;
             case 7: {
                 CommuEggCtrl::CommuEgg *egg = mEggs[i];
-                if (IsAnimEnding(&egg->mAnim, egg->mData) != 0) {
+                if (IsAnimEnding(&egg->mAnim, egg->mData) != FALSE) {
                     SetState(resetState, i);
                 }
                 break;
@@ -1348,7 +1349,7 @@ void CommuScrollBarCtrl::InitArrows() {
         SetTouchObjArea(mArrowObjs[3], TOUCH_AREA_ON_SCREEN, 227, 42, 243, 131);
         SetObjPriority(mArrowObjs[3], 3);
     }
-    if (IsFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
 }
@@ -1370,14 +1371,14 @@ void CommuScrollBarCtrl::RefreshKnob() {
 s32 CommuScrollBarCtrl::GetInput(s32 touchX, s32 touchY) {
     s32 i;
     if ((GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0) {
-        if (IsPointInTouchArea(mArrowObjs[0], touchX, touchY) != 0) {
+        if (IsPointInTouchArea(mArrowObjs[0], touchX, touchY) != FALSE) {
             return 0;
         }
     }
     if ((mArrowHeld == 0 && (GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0) ||
         (mArrowHeld != 0 && (GetRepeatKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0)) {
         for (i = 1; i < 3; i++) {
-            if (IsPointInTouchArea(mArrowObjs[i], touchX, touchY) != 0) {
+            if (IsPointInTouchArea(mArrowObjs[i], touchX, touchY) != FALSE) {
                 mArrowHeld = 1;
                 return i;
             }
@@ -1405,7 +1406,7 @@ s32 CommuScrollBarCtrl::GetInput(s32 touchX, s32 touchY) {
 s32 CommuScrollBarCtrl::GetDraggedScroll(u32 touchX, u32 touchY) {
     if ((mBarHeld == 0 && (GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0) ||
         (mBarHeld != 0 && (GetRepeatKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0)) {
-        if (IsPointInTouchArea(mArrowObjs[3], touchX, touchY) != 0) {
+        if (IsPointInTouchArea(mArrowObjs[3], touchX, touchY) != FALSE) {
             mBarHeld = 1;
             return ComputeScrollFromTouch(this, touchY, 42, 115);
         }
@@ -1449,7 +1450,7 @@ UnkStruct_021048b0::UnkStruct_021048b0(u8 maxLength) {
     mTextObj = new CommuSetString::CommuCursorSub(desc);
     Reset();
     mEnabled = 0;
-    if (IsFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
 }
@@ -1855,7 +1856,7 @@ ModeCommu::ModeCommu()
         mBeaconWork = AllocBlock(GetCommuBeaconWorkSize(1));
         mDataBuffer = (u8 *) AllocBlock(0xf000);
         // Which eggs can come up depends on the days passed since a stored date.
-        if (IsStampDated(gGameData) != 0) {
+        if (IsStampDated(gGameData) != FALSE) {
             mDayCount = CountDaysSinceStoredDate();
             if (mDayCount < 22) {
                 if (RandomBelow(mRandom, 2) != 0) {
@@ -1892,7 +1893,7 @@ ModeCommu::ModeCommu()
             }
         }
         for (i = 0; i < DELIVERY_MISSION_COUNT; i++) {
-            if (IsDeliveryMissionUnlocked(gGameData, i + DELIVERY_MISSION_FIRST_ID) != 0) {
+            if (IsDeliveryMissionUnlocked(gGameData, i + DELIVERY_MISSION_FIRST_ID) != FALSE) {
                 mHasAnyDelivery = 1;
                 break;
             }
@@ -1910,7 +1911,7 @@ ModeCommu::~ModeCommu() {
     Obj *obj;
     EffectMgr *effectMgr;
     s32 i;
-    if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != 0) {
+    if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != FALSE) {
         delete mMessageWindow;
     }
     ReleaseMenuButtons();
@@ -2064,7 +2065,7 @@ FactoryBase *ModeCommu::UpdateMode() {
         if (mSeqId != 0xffff0000) {
             StopCurrentSoundSeq(mSeqFadeFrameCount);
             mSeqId = 0xffff0000;
-        } else if (gModeMgr->IsModeSoundSeqPlaying() == 0) {
+        } else if (gModeMgr->IsModeSoundSeqPlaying() == FALSE) {
             StartSoundSeqById(mNextSeqId, 0);
             mSeqId = mNextSeqId;
             mNextSeqId = 0xffff0000;
@@ -2134,7 +2135,7 @@ FactoryBase *ModeCommu::UpdateMode() {
 }
 
 void ModeCommu::DrawMode() {
-    if (mBillboardCamera.SetupView() != 0) {
+    if (mBillboardCamera.SetupView() != FALSE) {
         if (mPasswordKeys != 0) {
             mPasswordKeys->Draw();
         }
@@ -2143,7 +2144,7 @@ void ModeCommu::DrawMode() {
         mEggs.Draw();
         mBillboardCamera.ReleaseView();
     }
-    if (mEffectCamera.SetupView() != 0) {
+    if (mEffectCamera.SetupView() != FALSE) {
         DrawAllEffects(gCommuEffects, 0x7fff);
         mEffectCamera.ReleaseView();
     }
@@ -2169,7 +2170,7 @@ void ModeCommu::LoadMainBg2(u32 guideTextId) {
     SetupBg(&mMainBg2, mMainBg2Desc, 2, 0, 0);
     PrintTitleText(GetKindText(gMessageTextMgr, 17, 0x00d50000));
     PrintGuideText(GetKindText(gMessageTextMgr, 17, guideTextId));
-    if (IsFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
 }
@@ -2194,7 +2195,7 @@ void ModeCommu::LoadMainBg1(const char *path, s16 scrollY, s32 charCount) {
     SetupBg(&mMainBg1, desc, 1, 0, 0);
     mMainScrollY = scrollY;
     reg_G2_BG1OFS = (mMainScrollY << 16) & 0x1ff0000;
-    if (IsFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
 }
@@ -2214,7 +2215,7 @@ void ModeCommu::LoadMainBg3(const char *path) {
     SetBgScreenMap(&mMainBg3, mMainBg3ScreenMap);
     InitBg(&mMainBg3, 3, 0x4000, 0x20, 0x400);
     SetupBg(&mMainBg3, desc, 3, 0, 0);
-    if (IsFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
 }
@@ -2254,7 +2255,7 @@ void ModeCommu::LoadSubBg0And1(s32 index) {
         SetupBg(&mSubBg1, desc, 5, 0, 0);
     }
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffffe0ff) | 0x1f00;
-    if (IsFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
 }
@@ -2289,7 +2290,7 @@ void ModeCommu::LoadSubBg2And3() {
     SetBgScreenMap(&mSubBg3, mSubBg3ScreenMap);
     InitBg(&mSubBg3, 7, 0x4400, 0x80, 0x400);
     SetupBg(&mSubBg3, desc, 7, 0, 0);
-    if (IsFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
 }
@@ -2326,7 +2327,7 @@ void ModeCommu::LoadSubBgPalettes() {
     palette = desc->mPalette;
     MIi_CpuCopy16(palette->mData, mSubBg1Palettes, palette->mSize);
     FreeBlock(buffer);
-    if (IsFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
 }
@@ -2413,7 +2414,7 @@ void ModeCommu::InitIcons() {
     SetObjPriority(mWeakLinkIcon, 0);
     SetObjPosition(mWeakLinkIcon, 0, 0xe0);
     mCommuChars.SetAllStates(CHAR_STATE_ENTER);
-    if (IsFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
 }
@@ -2432,7 +2433,7 @@ void ModeCommu::InitMenuButtons() {
         SetCursorObjParked(mMenuButtons[0], 1);
         PrintMenuButtonText(0, GetKindText(gMessageTextMgr, 17, 0x00d50002), 0);
     }
-    if (mPasswordUnlocked != 0 && IsStampUndated(gGameData) != 0 && IsStampStateSet(gGameData) == 0) {
+    if (mPasswordUnlocked != 0 && IsStampUndated(gGameData) != FALSE && IsStampStateSet(gGameData) == FALSE) {
         if (mMenuButtons[1] == 0) {
             button = &(new WhitePaletteCursorObj(*mMenuButtons[0]))->mCursorObj;
             mMenuButtons[1] = button;
@@ -2519,7 +2520,7 @@ void ModeCommu::InitConfirmButton(u32 textId, s32 x, s32 y, u32 priority) {
         DC_FlushRange(mRnetBase4File, GetFileDataSize(&file));
         LoadDataFileData(&data, mRnetBase4File, GetFileDataSize(&file));
         mRnetBase4Desc = GetDataFileEntry(&data, 0);
-        if (IsFileOpen(&file) != 0) {
+        if (IsFileOpen(&file) != FALSE) {
             FS_CloseFile(&file);
         }
     }
@@ -2551,7 +2552,7 @@ void ModeCommu::InitStartButton() {
         DC_FlushRange(mRnet6File, GetFileDataSize(&file));
         LoadDataFileData(&data, mRnet6File, GetFileDataSize(&file));
         mRnet6Desc = GetDataFileEntry(&data, 0);
-        if (IsFileOpen(&file) != 0) {
+        if (IsFileOpen(&file) != FALSE) {
             FS_CloseFile(&file);
         }
     }
@@ -2588,7 +2589,7 @@ void ModeCommu::InitDayCountObj() {
         DC_FlushRange(mRnet5File, GetFileDataSize(&file));
         LoadDataFileData(&data, mRnet5File, GetFileDataSize(&file));
         mRnet5Desc = GetDataFileEntry(&data, 0);
-        if (IsFileOpen(&file) != 0) {
+        if (IsFileOpen(&file) != FALSE) {
             FS_CloseFile(&file);
         }
     }
@@ -2617,7 +2618,7 @@ void ModeCommu::InitRnet9UpObj() {
         DC_FlushRange(mRnet9UpFile, GetFileDataSize(&file));
         LoadDataFileData(&data, mRnet9UpFile, GetFileDataSize(&file));
         mRnet9UpDesc = GetDataFileEntry(&data, 0);
-        if (IsFileOpen(&file) != 0) {
+        if (IsFileOpen(&file) != FALSE) {
             FS_CloseFile(&file);
         }
     }
@@ -3298,7 +3299,7 @@ FactoryBase *ModeCommu::UpdateTopMenuState(s32 touchX, s32 touchY) {
             if (mPasswordUnlocked == 0) {
                 // A held special key combination unlocks password entry, once and only while the stamp is unused.
                 if (IsStampUndated(gGameData)) {
-                    if (IsStampStateSet(gGameData) == 0) {
+                    if (IsStampStateSet(gGameData) == FALSE) {
                         if ((GetHeldKeys(&gInputMgr->mInput) & (KEY_LEFT | KEY_R | KEY_X)) ==
                             (KEY_LEFT | KEY_R | KEY_X)) {
                             SetPasswordUnlocked(gGameData, 1);
@@ -3570,7 +3571,7 @@ FactoryBase *ModeCommu::UpdateDeliveryListState(s32 touchX, s32 touchY) {
         }
         case 3: {
             MenuTitleIcon *icon;
-            if (IsAnyMenuIconUsed(&mPromptButtons) == 0) {
+            if (IsAnyMenuIconUsed(&mPromptButtons) == FALSE) {
                 HideTextWindow();
                 mStep = 4;
                 mTimer = 0;
@@ -3702,7 +3703,7 @@ FactoryBase *ModeCommu::UpdateBeaconSearchState(s32 touchX, s32 touchY) {
             mStep = 1;
             break;
         case 1:
-            if (StartBeaconDownload(mDataBuffer, ReceiveBeaconEvent, (u32) mBeaconWork) == 0) {
+            if (StartBeaconDownload(mDataBuffer, ReceiveBeaconEvent, (u32) mBeaconWork) == FALSE) {
                 SetErrorState(0);
                 StopBeaconDownload();
             } else {
@@ -3717,7 +3718,7 @@ FactoryBase *ModeCommu::UpdateBeaconSearchState(s32 touchX, s32 touchY) {
             }
             break;
         case 3:
-            if (IsAnyMenuIconUsed(&mPromptButtons) == 0) {
+            if (IsAnyMenuIconUsed(&mPromptButtons) == FALSE) {
                 HideTextWindow();
                 mStep = 4;
             }
@@ -3797,7 +3798,7 @@ FactoryBase *ModeCommu::UpdateBeaconInfoState(s32 touchX, s32 touchY) {
             InitConfirmButton(0x00d50018, 0x80, 0x68, 0);
             break;
         case 3:
-            if (IsAnyMenuIconUsed(&mPromptButtons) == 0) {
+            if (IsAnyMenuIconUsed(&mPromptButtons) == FALSE) {
                 LoadMainBg1(gMenuRnet1DatName, 0, 7);
                 if (info != 0) {
                     PrintMessageText(info->mDeliveryText);
@@ -3851,7 +3852,7 @@ FactoryBase *ModeCommu::UpdateBeaconInfoState(s32 touchX, s32 touchY) {
             }
             break;
         case 9:
-            if (IsAnyMenuIconUsed(&mPromptButtons) == 0) {
+            if (IsAnyMenuIconUsed(&mPromptButtons) == FALSE) {
                 HideTextWindow();
                 mStep = 9;
                 reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1d00;
@@ -3911,7 +3912,7 @@ FactoryBase *ModeCommu::UpdateDownloadState(s32 touchX, s32 touchY) {
             mStateFgmHandle.Play(0x87);
             break;
         case 3:
-            if (IsAnyMenuIconUsed(&mPromptButtons) == 0) {
+            if (IsAnyMenuIconUsed(&mPromptButtons) == FALSE) {
                 HideTextWindow();
                 mStep = 4;
             }
@@ -4043,7 +4044,7 @@ FactoryBase *ModeCommu::UpdateCartridgeReadState(s32 touchX, s32 touchY) {
             }
             break;
         case 3:
-            if (IsAnyMenuIconUsed(&mPromptButtons) == 0) {
+            if (IsAnyMenuIconUsed(&mPromptButtons) == FALSE) {
                 LoadMainBg1(gMenuRnet1DatName, 0, 7);
                 PrintMessageText(mDeliveryText);
                 SetCursorObjParked(mConfirmButton, 0);
@@ -4091,7 +4092,7 @@ FactoryBase *ModeCommu::UpdateCartridgeReadState(s32 touchX, s32 touchY) {
             }
             break;
         case 9:
-            if (IsAnyMenuIconUsed(&mPromptButtons) == 0) {
+            if (IsAnyMenuIconUsed(&mPromptButtons) == FALSE) {
                 HideTextWindow();
                 mStep = 9;
                 reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1d00;
@@ -4148,13 +4149,13 @@ FactoryBase *ModeCommu::UpdateCartridgeGaugeState(s32 touchX, s32 touchY) {
             mStateFgmHandle.Play(0x87);
             break;
         case 3:
-            if (IsAnyMenuIconUsed(&mPromptButtons) == 0) {
+            if (IsAnyMenuIconUsed(&mPromptButtons) == FALSE) {
                 HideTextWindow();
                 mStep = 4;
             }
             break;
         case 4:
-            if (IsBackPressed(touchX, touchY) == 0) {
+            if (IsBackPressed(touchX, touchY) == FALSE) {
                 if (mTimer != 0) {
                     mTimer -= 1;
                     if (mTimer == 0) {
@@ -4645,7 +4646,7 @@ FactoryBase *ModeCommu::UpdatePeerSearchState(s32 touchX, s32 touchY) {
                         break;
                     case 4:
                         mTimer -= 1;
-                        if (mTimer == 0 || HasConnectedPeer() == 0) {
+                        if (mTimer == 0 || HasConnectedPeer() == FALSE) {
                             PrintGuideText(GetKindText(gMessageTextMgr, 17, 0x00d50028));
                             PrintStatusText(GetKindText(gMessageTextMgr, 17, 0x00d50034));
                             mPeerStep = 7;
@@ -5003,7 +5004,7 @@ FactoryBase *ModeCommu::UpdatePeerConfirmState(s32 touchX, s32 touchY) {
             break;
         // The peer can leave while the player is deciding.
         case 4:
-            if (HasReadyPeer() == 0) {
+            if (HasReadyPeer() == FALSE) {
                 mMainScrollState = SCROLL_STATE_OUT;
                 mStep = 18;
             } else if (IsBackPressed(touchX, touchY)) {
@@ -5090,7 +5091,7 @@ FactoryBase *ModeCommu::UpdatePeerConfirmState(s32 touchX, s32 touchY) {
             break;
         case 8:
             if (mAnswer == PROMPT_ANSWER_NONE) {
-                if (HasReadyPeer() == 0) {
+                if (HasReadyPeer() == FALSE) {
                     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffff1fff) | 0x4000;
                     G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 0x1f, 0);
                     CloseMenuIcons(&mPromptButtons, 0, MENU_ICON_STATE_RETURN_RELEASE, MENU_ICON_STATE_RETURN_RELEASE,
@@ -5100,7 +5101,7 @@ FactoryBase *ModeCommu::UpdatePeerConfirmState(s32 touchX, s32 touchY) {
                 } else {
                     UpdatePrompt();
                 }
-            } else if (IsAnyMenuIconUsed(&mPromptButtons) == 0) {
+            } else if (IsAnyMenuIconUsed(&mPromptButtons) == FALSE) {
                 reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffff1fff) | 0x4000;
                 G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 0x1f, 0);
                 if (mAnswer == PROMPT_ANSWER_YES) {
@@ -5129,7 +5130,7 @@ FactoryBase *ModeCommu::UpdatePeerConfirmState(s32 touchX, s32 touchY) {
             }
             break;
         case 10:
-            if (mBackButton->mPressTimer == 0 && IsAnyMenuIconUsed(&mPromptButtons) == 0) {
+            if (mBackButton->mPressTimer == 0 && IsAnyMenuIconUsed(&mPromptButtons) == FALSE) {
                 if (mWirelessRunning != 0) {
                     RequestWirelessEnd();
                 }

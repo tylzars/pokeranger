@@ -907,7 +907,7 @@ s32 ScriptThread::ScriptStartThread(s32) {
 }
 
 s32 ScriptThread::ScriptWaitForThread(s32) {
-    if (IsScriptThreadFinished(mScriptMgr, mStack[mStackTop--]) != 0) {
+    if (IsScriptThreadFinished(mScriptMgr, mStack[mStackTop--]) != FALSE) {
         return 3;
     }
     return 1;
@@ -1022,7 +1022,7 @@ s32 ScriptThread::ScriptCloseMessage(s32 step) {
         SetAllCharacterGreenOutlines(gCharacterMgr, 0);
         return 1;
     }
-    if (IsMessageWindowClosed(6) != 0) {
+    if (IsMessageWindowClosed(6) != FALSE) {
         return 3;
     }
     return 1;
@@ -2310,7 +2310,7 @@ s32 ScriptThread::ScriptStartApproachAction(s32) {
 
 s32 ScriptThread::ScriptWaitApproachAction(s32) {
     Character *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
-    if (character->HasFinishedApproachAction() != 0) {
+    if (character->HasFinishedApproachAction() != FALSE) {
         return 3;
     }
     return 1;
@@ -3233,7 +3233,7 @@ s32 ScriptThread::ScriptProcessTargetCharacter(s32) {
             break;
         case 24:
             RemoveActionControl(gCharacterMgr, character);
-            if (character->IsHiddenOutOfPlay() != 0) {
+            if (character->IsHiddenOutOfPlay() != FALSE) {
                 character->LeaveOutOfPlayState();
             }
             character->StartForcedLeave();
@@ -3241,14 +3241,14 @@ s32 ScriptThread::ScriptProcessTargetCharacter(s32) {
             break;
         case 25:
             RemoveActionControl(gCharacterMgr, character);
-            if (character->IsHiddenOutOfPlay() != 0) {
+            if (character->IsHiddenOutOfPlay() != FALSE) {
                 character->LeaveOutOfPlayState();
             }
             character->StartForcedLeaveWithEffect();
             mStack[++mStackTop] = 0;
             break;
         case 26:
-            if (character->HasFinishedForcedLeave() == 0) {
+            if (character->HasFinishedForcedLeave() == FALSE) {
                 return 1;
             }
             mStack[++mStackTop] = 1;
@@ -3272,7 +3272,7 @@ s32 ScriptThread::ScriptProcessTargetCharacter(s32) {
             break;
         }
         case 29:
-            if (character->IsMovingToPoint() == 1) {
+            if (character->IsMovingToPoint() == TRUE) {
                 return 1;
             }
             mStack[++mStackTop] = 0;
@@ -3282,7 +3282,7 @@ s32 ScriptThread::ScriptProcessTargetCharacter(s32) {
             mStack[++mStackTop] = 0;
             break;
         case 31:
-            if (IsYakumonoAnimFinished((Yakumono *) character) == 1) {
+            if (IsYakumonoAnimFinished((Yakumono *) character) == TRUE) {
                 return 1;
             }
             mStack[++mStackTop] = 0;
@@ -3713,7 +3713,7 @@ s32 ScriptThread::ScriptExecMisc(s32 isResumed) {
             s32 i = 0;
             for (; i < 214; i++) {
                 if (IsZukanEntryCaptured(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex], i) !=
-                    0) {
+                    FALSE) {
                     capturedCount++;
                 }
             }
@@ -3725,7 +3725,7 @@ s32 ScriptThread::ScriptExecMisc(s32 isResumed) {
             s32 i = 0;
             for (; i < 214; i++) {
                 if (IsYakumonoReactionSeen(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex],
-                                           i) != 0) {
+                                           i) != FALSE) {
                     reactionCount++;
                 }
             }
@@ -3753,7 +3753,7 @@ s32 ScriptThread::ScriptExecMisc(s32 isResumed) {
             gModeMgr->RequestSave(0, 0);
             mStack[++mStackTop] = 0;
         case 21:
-            if (gModeMgr->IsSaveDone() == 0) {
+            if (gModeMgr->IsSaveDone() == FALSE) {
                 return 1;
             }
             mStack[++mStackTop] = 0;
@@ -3787,7 +3787,7 @@ s32 ScriptThread::ScriptExecMisc(s32 isResumed) {
                 StartDemoPen(gInputMgr, x);
                 return 1;
             }
-            if (IsDemoPenFinished(gInputMgr) == 0) {
+            if (IsDemoPenFinished(gInputMgr) == FALSE) {
                 return 1;
             }
             mStack[++mStackTop] = 0;
@@ -3828,7 +3828,7 @@ s32 ScriptThread::ScriptExecMisc(s32 isResumed) {
                 gModeMgr->RequestSave(0, 0);
                 return 1;
             }
-            if (gModeMgr->IsSaveDone() == 0) {
+            if (gModeMgr->IsSaveDone() == FALSE) {
                 break;
             }
             return 1;
@@ -3900,15 +3900,15 @@ s32 ScriptThread::ScriptExecMisc(s32 isResumed) {
             break;
         }
         case 41:
-            if (IsStampUndated(gGameData) != 0) {
+            if (IsStampUndated(gGameData) != FALSE) {
                 mStack[++mStackTop] = 0;
                 break;
             }
-            if (IsStampDated(gGameData) != 0) {
+            if (IsStampDated(gGameData) != FALSE) {
                 mStack[++mStackTop] = 1;
                 break;
             }
-            if (IsStampSent(gGameData) != 0) {
+            if (IsStampSent(gGameData) != FALSE) {
                 mStack[++mStackTop] = 2;
                 break;
             }
@@ -4085,7 +4085,7 @@ s32 ScriptThread::ScriptExecMission(s32 isResumed) {
                 gModeMgr->RequestTelop(mPartyIndex, x);
                 return 1;
             }
-            if (gModeMgr->IsTelopDone(mPartyIndex) == 0) {
+            if (gModeMgr->IsTelopDone(mPartyIndex) == FALSE) {
                 return 1;
             }
             mStack[++mStackTop] = 0;
@@ -4431,7 +4431,7 @@ s32 ScriptThread::ScriptExecPlayer(s32 isWaiting) {
                 gModeMgr->RequestMissionClearTelop(mPartyIndex, x != 0 ? 1 : 0);
                 return 1;
             }
-            if (gModeMgr->IsIdle(mPartyIndex) == 0) {
+            if (gModeMgr->IsIdle(mPartyIndex) == FALSE) {
                 return 1;
             }
             mStack[++mStackTop] = 0;
@@ -4570,7 +4570,7 @@ s32 ScriptThread::ScriptExecPlayer(s32 isWaiting) {
             break;
         }
         case 25:
-            if (gModeMgr->IsHealDone(mPartyIndex) == 0) {
+            if (gModeMgr->IsHealDone(mPartyIndex) == FALSE) {
                 return 1;
             }
             mStack[++mStackTop] = 0;
@@ -4883,7 +4883,7 @@ s32 ScriptThread::ScriptExecTrial(s32) {
             break;
         }
         case 6:
-            if (gModeMgr->IsTrialRequested(mPartyIndex) != 0) {
+            if (gModeMgr->IsTrialRequested(mPartyIndex) != FALSE) {
                 return 1;
             }
             mStack[++mStackTop] = 0;
@@ -5219,7 +5219,7 @@ s32 ScriptThread::ScriptProcessCharacter(s32) {
                 mStack[++mStackTop] = 0;
                 break;
             case 11:
-                if (AreFollowerControlsDone(&gGameData->mParties[mPartyIndex]) == 0) {
+                if (AreFollowerControlsDone(&gGameData->mParties[mPartyIndex]) == FALSE) {
                     return 1;
                 }
                 mStack[++mStackTop] = 0;
@@ -5510,7 +5510,7 @@ ScriptMgr *InitScriptMgr(ScriptMgr *mgr, s32 threadCount, s32 missionId) {
                 LoadDataFileData(&paramPack, fileData, fileSize);
                 mgr->mParams = (s32 *) FindDataFileEntry(&paramPack, "paramlist");
             }
-            if (IsFileOpen(&file) != 0) {
+            if (IsFileOpen(&file) != FALSE) {
                 FS_CloseFile(&file);
             }
         } else {
@@ -5583,7 +5583,7 @@ void ExecScriptThreads(ScriptMgr *mgr) {
         if (thread->mRunByMgr == TRUE) {
             ExecScriptMgrThread(thread);
         }
-        if (IsThreadAtScriptEnd(thread) != 0) {
+        if (IsThreadAtScriptEnd(thread) != FALSE) {
             ScriptThread *finished = thread;
             thread = thread->mNext;
             StopScriptThread(mgr, finished);
@@ -5598,11 +5598,11 @@ void ExecNewScriptThreads(ScriptMgr *mgr) {
     s32 i;
     for (i = 0; i < mgr->mCount; i++) {
         if (thread->mRunByMgr == TRUE) {
-            if (IsThreadAtScriptStart(thread) != 0) {
+            if (IsThreadAtScriptStart(thread) != FALSE) {
                 ExecScriptMgrThread(thread);
             }
         }
-        if (IsThreadAtScriptEnd(thread) != 0) {
+        if (IsThreadAtScriptEnd(thread) != FALSE) {
             ScriptThread *finished = thread;
             thread = thread->mNext;
             StopScriptThread(mgr, finished);

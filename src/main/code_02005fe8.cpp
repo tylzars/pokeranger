@@ -208,11 +208,11 @@ void ControlTurn::func_v2(Character *owner) {
 void ControlTurnChar::func_v2(Character *owner) {
     Vec3 position;
     Vec3 toTarget;
-    if (IsCharacterHandleValid(&mTargetHandle) != 0) {
+    if (IsCharacterHandleValid(&mTargetHandle) != FALSE) {
         position = *owner->GetPosition();
         toTarget = *GetCharacterHandlePosition(&mTargetHandle);
         SubtractFromVec(&toTarget, position);
-        if (IsZeroVec(&toTarget) == 0) {
+        if (IsZeroVec(&toTarget) == FALSE) {
             NormalizeVec(&toTarget);
             mTargetHeading = FX_Atan2(-toTarget.x, -toTarget.z);
             ControlTurn::func_v2(owner);

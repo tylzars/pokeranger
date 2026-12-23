@@ -6,7 +6,7 @@
 
 CompressibleFile *InitAndOpenFile(CompressibleFile *file, const char *path, ...) {
     InitFile(file);
-    if (OpenCompressibleFile(file, path) == 0) {
+    if (OpenCompressibleFile(file, path) == FALSE) {
         file;
     }
     return file;

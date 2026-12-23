@@ -982,7 +982,7 @@ static inline Map *FindMapAtPosition(Vec3 *position) {
     mapMgr = gMapMgr;
     for (i = 0; i < 4; i++) {
         if (mapMgr->mMaps[i] != NULL) {
-            if (mapMgr->mMaps[i]->ContainsPoint(position) != 0) {
+            if (mapMgr->mMaps[i]->ContainsPoint(position) != FALSE) {
                 return mapMgr->mMaps[i];
             }
         }

@@ -53,7 +53,7 @@ void UpdateObjectSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, MapObjectSp
         }
     }
     // Nothing there: after the respawn delay, spawn by kind, out of sight unless forced.
-    if (IsCharacterHandleValid(&slot->mCharacter) == 0) {
+    if (IsCharacterHandleValid(&slot->mCharacter) == FALSE) {
         if (slot->mRespawnTimer != 0) {
             slot->mRespawnTimer--;
             return;
@@ -133,11 +133,11 @@ void UpdateObjectSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, MapObjectSp
             return;
         }
         Vec3 *position = GetCharacterHandlePosition(&slot->mCharacter);
-        if (IsVecNearScreen(map, position) != 0) {
+        if (IsVecNearScreen(map, position) != FALSE) {
             return;
         }
         position = GetCharacterHandlePosition(&slot->mCharacter);
-        if (IsNearAnyPlayer(position) != 0) {
+        if (IsNearAnyPlayer(position) != FALSE) {
             return;
         }
         if (GetCharacterHandleKind(&slot->mCharacter) == 4) {

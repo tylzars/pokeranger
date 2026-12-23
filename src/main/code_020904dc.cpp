@@ -119,7 +119,7 @@ void LoadShadowTextures(ShadowMgr *mgr) {
     DC_FlushRange(data, GetFileDataSize(&file));
     LoadDataFileData(&table, data, GetFileDataSize(&file));
     SetupShadowTexture(mgr, (ShadowFile *) GetDataFileEntry(&table, 0), SHADOW_SIZE_L);
-    if (IsFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
 }

@@ -137,7 +137,7 @@ void MapCamera::AdvanceLookAt() {
             break;
         }
         case CAMERA_GOAL_CHARACTER:
-            if (IsCharacterHandleValid(&mGoalCharacter) != 0) {
+            if (IsCharacterHandleValid(&mGoalCharacter) != FALSE) {
                 Vec3 *position = GetCharacterHandlePosition(&mGoalCharacter);
                 x = position->x;
                 y = position->y;

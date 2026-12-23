@@ -56,7 +56,7 @@ s32 GetCharacterNameNo(CharacterHandle *handle) {
 }
 
 void SetCharacterKindOutline(CharacterHandle *handle, s32 enable) {
-    if (IsCharacterHandleValid(handle) != 0) {
+    if (IsCharacterHandleValid(handle) != FALSE) {
         Character *character = handle->mCharacter;
         if (enable != 0) {
             character->mCharacterFlags |= CHARACTER_FLAG_KIND_OUTLINE;
@@ -67,7 +67,7 @@ void SetCharacterKindOutline(CharacterHandle *handle, s32 enable) {
 }
 
 void SetCharacterCyanOutline(CharacterHandle *handle, s32 enable) {
-    if (IsCharacterHandleValid(handle) != 0) {
+    if (IsCharacterHandleValid(handle) != FALSE) {
         Character *character = handle->mCharacter;
         if (enable != 0) {
             character->mCharacterFlags |= CHARACTER_FLAG_CYAN_OUTLINE;
@@ -78,7 +78,7 @@ void SetCharacterCyanOutline(CharacterHandle *handle, s32 enable) {
 }
 
 void SetCharacterOrangeOutline(CharacterHandle *handle, s32 enable) {
-    if (IsCharacterHandleValid(handle) != 0) {
+    if (IsCharacterHandleValid(handle) != FALSE) {
         Character *character = handle->mCharacter;
         if (enable != 0) {
             character->mCharacterFlags |= CHARACTER_FLAG_ORANGE_OUTLINE;
@@ -89,14 +89,14 @@ void SetCharacterOrangeOutline(CharacterHandle *handle, s32 enable) {
 }
 
 void SetCharacterPolygonId(CharacterHandle *handle, s32 polygonId) {
-    if (IsCharacterHandleValid(handle) != 0) {
+    if (IsCharacterHandleValid(handle) != FALSE) {
         handle->mCharacter->mPolygonId = polygonId;
     }
 }
 
 // An invalid handle counts as done
 BOOL IsCharacterControlDone(CharacterHandle *handle) {
-    if (IsCharacterHandleValid(handle) == 0 || handle->mCharacter->IsControlDone() != 0) {
+    if (IsCharacterHandleValid(handle) == FALSE || handle->mCharacter->IsControlDone() != 0) {
         return TRUE;
     }
     return FALSE;

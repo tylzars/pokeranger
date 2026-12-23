@@ -136,7 +136,7 @@ BOOL UpdateFootstepShake(Pokemon *pokemon) {
             }
             StartMapShake(1);
         }
-        if (IsAnimEnding(&pokemon->mAnim, pokemon->mData) != 0) {
+        if (IsAnimEnding(&pokemon->mAnim, pokemon->mData) != FALSE) {
             pokemon->mFootstepShakeFrames = 0;
         }
     } else {
@@ -182,7 +182,7 @@ void UpdateAfterState(Pokemon *pokemon) {
     }
     if ((pokemon->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) != 0) {
         if (pokemon->mHiddenInObject != 0 && pokemon->mState != POKEMON_STATE_FADE_OUT) {
-            if (IsCharacterHandleValid(&pokemon->mOtherObject) == 0 ||
+            if (IsCharacterHandleValid(&pokemon->mOtherObject) == FALSE ||
                 (pokemon->mOtherObject.GetCharacter()->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) == 0) {
                 pokemon->StartFadeOut();
             }
@@ -289,7 +289,7 @@ void UpdateSteeredState(Pokemon *pokemon, Vec3 *velocity) {
                 }
             } else {
                 if (pokemon->GetAnimation() != 2) {
-                    if (SetCharacterObjDesc(pokemon, 2) == 0) {
+                    if (SetCharacterObjDesc(pokemon, 2) == FALSE) {
                         if (pokemon->mFlying != 0) {
                             if (pokemon->GetAnimation() != 13) {
                                 SetCharacterObjDesc(pokemon, 13);
@@ -462,7 +462,7 @@ void SetupInitialState(Pokemon *pokemon) {
                     pokemon->SetState((u16) pokemon->GetRestState());
                     return;
                 case 3:
-                    if (TryStartSpeciesState(pokemon) == 0) {
+                    if (TryStartSpeciesState(pokemon) == FALSE) {
                         pokemon->SetKind2IdleState();
                     }
                     return;
@@ -482,13 +482,13 @@ void UpdateDecideState(Pokemon *pokemon) {
         pokemon->SpawnEffectPairBelow();
     }
     pokemon->ResetActionFields();
-    if (pokemon->mKind == 2 && ShouldLeaveMap(pokemon) != 0) {
+    if (pokemon->mKind == 2 && ShouldLeaveMap(pokemon) != FALSE) {
         pokemon->SetCollisionEnabled(FALSE);
         pokemon->ResetCaptureCount();
         pokemon->SetState(POKEMON_STATE_LEAVE);
         return;
     }
-    if (TryStartSpeciesState(pokemon) != 0) {
+    if (TryStartSpeciesState(pokemon) != FALSE) {
         return;
     }
     if (gGameData->mTuningValues.mSteerPokemonByKeys != 0 || pokemon->mControl != 0 || pokemon->mScriptThread != 0 ||
@@ -568,7 +568,7 @@ BOOL TryStartSpeciesState(Pokemon *pokemon) {
             case 0xe8:
             case 0xea:
                 if (pokemon->mKind == 2) {
-                    if (pokemon->IsInView() == 0) {
+                    if (pokemon->IsInView() == FALSE) {
                         pokemon->mSpeciesTimer = 30;
                         break;
                     }
@@ -585,7 +585,7 @@ BOOL TryStartSpeciesState(Pokemon *pokemon) {
                 }
                 return FALSE;
             case 0x88:
-                if (IsFullyInView(pokemon) != 0) {
+                if (IsFullyInView(pokemon) != FALSE) {
                     u16 *timerField;
                     pokemon->mSpeciesTimer = MapRandomBelow(180) + 0xe10;
                     timerField = &pokemon->mEffectSeriesTimer;
@@ -616,7 +616,7 @@ BOOL TryStartSpeciesState(Pokemon *pokemon) {
         }
     }
     // These do not wait for the timer.
-    if (pokemon->IsInView() != 0 && pokemon->mMoveKind == 30) {
+    if (pokemon->IsInView() != FALSE && pokemon->mMoveKind == 30) {
         pokemon->SetState(POKEMON_STATE_LEAP_OUT);
         return TRUE;
     }

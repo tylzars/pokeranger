@@ -24,7 +24,7 @@ void SearchCastBases(u8 *object, ClassTypeView *classType, CastSearch *search) {
     s32 i;
     CastPathState saved;
 
-    if (search->mSource == object && IsSameType(search->mSourceType, (std::type_info *) classType) != 0) {
+    if (search->mSource == object && IsSameType(search->mSourceType, (std::type_info *) classType) != FALSE) {
         if (search->mPathPublic != 0) {
             search->mSourcePublic = TRUE;
         }
@@ -44,7 +44,7 @@ void SearchCastBases(u8 *object, ClassTypeView *classType, CastSearch *search) {
     saved.mPathTarget = search->mPathTarget;
     saved.mPublicBelowTarget = search->mPublicBelowTarget;
     saved.mPathPublic = search->mPathPublic;
-    if (IsSameType(search->mTargetType, (std::type_info *) classType) != 0) {
+    if (IsSameType(search->mTargetType, (std::type_info *) classType) != FALSE) {
         if (search->mTarget == NULL) {
             search->mTarget = object;
         } else if (search->mTarget != object) {
@@ -57,7 +57,7 @@ void SearchCastBases(u8 *object, ClassTypeView *classType, CastSearch *search) {
         search->mPublicBelowTarget = TRUE;
     }
     prefix = (VtablePrefix *) (classType->mVtable - 8);
-    if (HasSameTypeName(prefix, &gVmiClassVtable) != 0) {
+    if (HasSameTypeName(prefix, &gVmiClassVtable) != FALSE) {
     L1:
         s32 baseCount = classType->mBaseCount;
         u8 publicBelow = search->mPublicBelowTarget;
@@ -75,13 +75,13 @@ void SearchCastBases(u8 *object, ClassTypeView *classType, CastSearch *search) {
             search->mPublicBelowTarget = publicBelow;
             search->mPathPublic = pathPublic;
         }
-    } else if (HasSameTypeName(prefix, &gSiClassVtable) != 0) {
+    } else if (HasSameTypeName(prefix, &gSiClassVtable) != FALSE) {
     L2:
         SearchCastBases(object, classType->mBaseType, search);
-    } else if (HasSameTypeName(prefix, &gClassVtable) == 0) {
-        if (HasSameTypeName(prefix, &gVmiClassVtable) != 0) {
+    } else if (HasSameTypeName(prefix, &gClassVtable) == FALSE) {
+        if (HasSameTypeName(prefix, &gVmiClassVtable) != FALSE) {
             goto L1;
-        } else if (HasSameTypeName(prefix, &gSiClassVtable) != 0) {
+        } else if (HasSameTypeName(prefix, &gSiClassVtable) != FALSE) {
             goto L2;
         }
     }

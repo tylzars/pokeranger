@@ -25,7 +25,7 @@ TouchSampler *InitTouchSampler(TouchSampler *sampler, u32 sampleCount, ...) {
         sampler->mSamples[i].mValidity = 3;
     }
     TP_Init();
-    if (TP_GetUserInfo(&calibration) == 0) {
+    if (TP_GetUserInfo(&calibration) == FALSE) {
         TP_CalcCalibrateParam(&calibration, 0x2d6, 0x393, 0x20, 0x20, 0xcfa, 0xc0c, 0xe0, 0xa0);
         TP_SetCalibrateParam(&calibration);
     } else {
@@ -165,7 +165,7 @@ static inline u16 ReadControllerKeys(void) {
 
 void HSN::ControllerStd::UpdateController() {
     UpdateTouchSampler(&mTouchSampler);
-    if (IsTouchSamplerTouching(&mTouchSampler) != 0) {
+    if (IsTouchSamplerTouching(&mTouchSampler) != FALSE) {
         UpdateKeys(ReadControllerKeys() | KEY_TOUCH);
     } else {
         UpdateKeys(ReadControllerKeys());

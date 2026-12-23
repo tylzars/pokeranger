@@ -237,7 +237,7 @@ void DistselectPlayer::StartShrink() {
 }
 
 void DistselectPlayer::UpdateColorFade() {
-    if (AdvanceColorFade(&mColorFade) != 0) {
+    if (AdvanceColorFade(&mColorFade) != FALSE) {
         u8 alpha = mColorFade.mAlpha;
         u16 color = mColorFade.mColor;
         mPaletteBlend.mTintColor = color;
@@ -317,7 +317,7 @@ ModeDistselect::ModeDistselect()
     SetBgScreenMap(&mCharmakeBackBg, &mScreenMap);
     InitBg(&mCharmakeBackBg, 3, 0x4000, 0xa0, 0x400);
     SetupBg(&mCharmakeBackBg, bgDesc, 3, 0, 0);
-    if (IsFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
     mHeroIcon.mDrawFlags &= ~BILLBOARD_FLAG_HIDDEN;
@@ -329,7 +329,7 @@ ModeDistselect::~ModeDistselect() {
         FreeBlock(mCharmakeBackFile);
         mCharmakeBackFile = NULL;
     }
-    if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != 0) {
+    if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != FALSE) {
         delete mMessageWindow;
     }
     RemoveUnusedDataFiles(GetDataFileCache());
@@ -362,9 +362,9 @@ FactoryBase *ModeDistselect::UpdateMode() {
             }
             break;
         case DISTSELECT_STATE_CHOOSE:
-            if (IsDistselectPlayerMoving(&mHeroIcon) == 0) {
-                if (IsDistselectPlayerMoving(&mHeroineIcon) == 0) {
-                    if (IsMessageWindowBusy(6) == 0) {
+            if (IsDistselectPlayerMoving(&mHeroIcon) == FALSE) {
+                if (IsDistselectPlayerMoving(&mHeroineIcon) == FALSE) {
+                    if (IsMessageWindowBusy(6) == FALSE) {
                         if ((GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0) {
                             s32 x = gInputMgr->mInput.mTouchX;
                             s32 y = gInputMgr->mInput.mTouchY;
@@ -391,15 +391,15 @@ FactoryBase *ModeDistselect::UpdateMode() {
             }
             break;
         case DISTSELECT_STATE_MOVE_WAIT:
-            if (IsDistselectPlayerMoving(&mHeroIcon) == 0) {
-                if (IsDistselectPlayerMoving(&mHeroineIcon) == 0) {
+            if (IsDistselectPlayerMoving(&mHeroIcon) == FALSE) {
+                if (IsDistselectPlayerMoving(&mHeroineIcon) == FALSE) {
                     OpenMenuIcons(&mPromptButtons, 0x1c, 0x80, 0x60, 30, 0);
                     mState = DISTSELECT_STATE_ASK;
                 }
             }
             break;
         case DISTSELECT_STATE_ASK:
-            if (IsAnyMenuIconOpen(&mPromptButtons) != 0) {
+            if (IsAnyMenuIconOpen(&mPromptButtons) != FALSE) {
                 s32 choice = GetPromptButton(gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
                 switch (choice) {
                     case 14:
@@ -419,7 +419,7 @@ FactoryBase *ModeDistselect::UpdateMode() {
             break;
         case DISTSELECT_STATE_CANCEL:
             // A refusal slides the two back and asks again.
-            if (IsAnyMenuIconUsed(&mPromptButtons) == 0) {
+            if (IsAnyMenuIconUsed(&mPromptButtons) == FALSE) {
                 if (mSaveData.mPlayerKind == 0) {
                     mHeroIcon.StartMove(DISTSELECT_MOVE_BACK);
                     mHeroineIcon.StartMove(DISTSELECT_MOVE_FADE_IN);
@@ -432,7 +432,7 @@ FactoryBase *ModeDistselect::UpdateMode() {
             }
             break;
         case DISTSELECT_STATE_CONFIRM:
-            if (IsAnyMenuIconUsed(&mPromptButtons) == 0) {
+            if (IsAnyMenuIconUsed(&mPromptButtons) == FALSE) {
                 CloseMessageWindow(6);
                 if (mSaveData.mPlayerKind == 0) {
                     mHeroIcon.StartShrink();
@@ -443,7 +443,7 @@ FactoryBase *ModeDistselect::UpdateMode() {
             }
             break;
         case DISTSELECT_STATE_FADE_OUT:
-            if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != 0) {
+            if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != FALSE) {
                 delete mMessageWindow;
             }
             // Darken the background while the chosen character shrinks, then fade out.
@@ -471,7 +471,7 @@ FactoryBase *ModeDistselect::UpdateMode() {
 }
 
 void ModeDistselect::DrawMode() {
-    if (mCamera.SetupView() != 0) {
+    if (mCamera.SetupView() != FALSE) {
         mHeroIcon.DrawEffect();
         mHeroineIcon.DrawEffect();
         mCamera.ReleaseView();
@@ -479,7 +479,7 @@ void ModeDistselect::DrawMode() {
 }
 
 s32 ModeDistselect::GetPromptButton(s32 x, s32 y) {
-    if (IsAnyMenuIconOpen(&mPromptButtons) != 0) {
+    if (IsAnyMenuIconOpen(&mPromptButtons) != FALSE) {
         if ((GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0) {
             u8 button = GetTouchedMenuIcon(&mPromptButtons, x, y);
             if (button != 0) {

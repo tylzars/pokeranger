@@ -2,10 +2,10 @@
 #include "main/code_02042d84.h"
 
 int Pokemon::GetSizeClassExtent() {
-    if (IsLargeSize() != 0) {
+    if (IsLargeSize() != FALSE) {
         return 0x3000;
     }
-    if (IsSmallSize() != 0) {
+    if (IsSmallSize() != FALSE) {
         return 0x1000;
     }
     return 0x2000;

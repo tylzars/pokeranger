@@ -106,7 +106,7 @@ void ApplyLineScrollWave(s32 line, s32 layer) {
     s32 sine;
     sine = LookupSin(radians);
     s32 shift = MUL_FIXED12_ROUNDED(amplitude, sine);
-    if (GetLineScrollLayerAffine(layer) == 0) {
+    if (GetLineScrollLayerAffine(layer) == FALSE) {
         WriteShiftedBgOffset(layer, shift >> 12, 0);
     } else {
         WriteShiftedBgAffineX(layer, shift >> 12);

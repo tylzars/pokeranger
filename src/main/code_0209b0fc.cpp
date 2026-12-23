@@ -45,14 +45,14 @@ BOOL IsScriptThreadFinished(ScriptMgr *mgr, s32 threadNo) {
     ScriptThread *thread = mgr->mFirst;
     s32 i;
     for (i = 0; i < mgr->mCount; i++) {
-        if (thread->mThreadNo == threadNo && IsThreadAtScriptEnd(thread) != 0) {
+        if (thread->mThreadNo == threadNo && IsThreadAtScriptEnd(thread) != FALSE) {
             return TRUE;
         }
         thread = thread->mNext;
     }
     thread = mgr->mFreeThreads.mFirst;
     for (i = 0; i < mgr->mFreeThreads.mCount; i++) {
-        if (thread->mThreadNo == threadNo && IsThreadAtScriptEnd(thread) != 0) {
+        if (thread->mThreadNo == threadNo && IsThreadAtScriptEnd(thread) != FALSE) {
             return TRUE;
         }
         thread = thread->mNext;

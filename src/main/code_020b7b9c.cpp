@@ -22,14 +22,14 @@ static inline BOOL HasSeqPlayer(NNSSndSeqPlayer **handle) {
 BOOL StartSoundSeqArc(SoundMgr *sound, NNSSndSeqPlayer **handle, u32 seqArcNo, u32 index, ...) {
     s32 isLoaded;
     SetCurrentSoundArchive(&sound->mSoundArchive);
-    if (HasSeqPlayer(handle) != 0) {
+    if (HasSeqPlayer(handle) != FALSE) {
         StopSoundHandle(sound, handle, 0);
     }
     isLoaded = ArcLoadSeqArc(seqArcNo, sound->mSoundHeap);
     if (isLoaded == 0) {
         return FALSE;
     }
-    return NNS_SndArcPlayerStartSeqArc(handle, seqArcNo, index) != 0;
+    return NNS_SndArcPlayerStartSeqArc(handle, seqArcNo, index) != FALSE;
 }
 
 void StopSoundHandle(SoundMgr *sound, NNSSndSeqPlayer **handle, u32 fadeFrames, ...) {
@@ -38,7 +38,7 @@ void StopSoundHandle(SoundMgr *sound, NNSSndSeqPlayer **handle, u32 fadeFrames, 
 }
 
 BOOL IsSoundHandlePlaying(SoundMgr *sound, NNSSndSeqPlayer **handle) {
-    return HasSeqPlayer(handle) != 0;
+    return HasSeqPlayer(handle) != FALSE;
 }
 
 void SetSoundHandleVolume(SoundMgr *sound, NNSSndSeqPlayer **handle, s32 volume, ...) {

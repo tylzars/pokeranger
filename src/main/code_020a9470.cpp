@@ -199,7 +199,7 @@ void DemoPenScript::UpdateDemoPenScript() {
     current = &mCurrentCommand;
     for (;;) {
         command = mCurrentCommand.mPosition;
-        if ((*command)->AdvancePen(mCommandFrames++, &mPoint) == 0) {
+        if ((*command)->AdvancePen(mCommandFrames++, &mPoint) == FALSE) {
             break;
         }
         end = mCommands.mItems + mCommands.mCount;

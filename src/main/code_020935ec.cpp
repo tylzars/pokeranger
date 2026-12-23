@@ -58,7 +58,7 @@ s32 Yakumono::GetZukanNo() {
 }
 
 s32 Yakumono::GetMapIconKind() {
-    if (IsCharacterShownOnMap(this) != 0 && mListEntry != 0) {
+    if (IsCharacterShownOnMap(this) != FALSE && mListEntry != 0) {
         switch (mListEntry->mMapIconKind) {
             case 1:
                 if (mListEntry->mSpecies != 0) {
@@ -165,7 +165,7 @@ static inline Map *FindYakumonoMap(Yakumono *yakumono) {
     s32 i;
     for (i = 0; i < 4; i++) {
         if (mapMgr->mMaps[i] != 0) {
-            if (mapMgr->mMaps[i]->ContainsPoint(position) != 0) {
+            if (mapMgr->mMaps[i]->ContainsPoint(position) != FALSE) {
                 return mapMgr->mMaps[i];
             }
         }
@@ -371,7 +371,7 @@ void AdvanceYakumonoExtras(Yakumono *yakumono) {
             Billboard *billboard = yakumono->mScatterBillboards[i];
             if (billboard != 0) {
                 AdvanceBillboardAnim(billboard);
-                if (IsAnimEnding(&billboard->mAnim, billboard->Billboard::mData) != 0) {
+                if (IsAnimEnding(&billboard->mAnim, billboard->Billboard::mData) != FALSE) {
                     Vec3 position = *yakumono->GetPosition();
                     position.x += NextRandomBelow(&gMapMgr->mRandom, 0x3fff) - 0x1fff;
                     position.z += NextRandomBelow(&gMapMgr->mRandom, 0x3fff) - 0x1fff;
@@ -379,7 +379,7 @@ void AdvanceYakumonoExtras(Yakumono *yakumono) {
                 }
             }
         }
-        if (IsAnimEnding(&yakumono->mAnim, yakumono->Billboard::mData) != 0) {
+        if (IsAnimEnding(&yakumono->mAnim, yakumono->Billboard::mData) != FALSE) {
             yakumono->mShakeX = NextRandomBelow(&gMapMgr->mRandom, 0x3fff) - 0x1fff;
             yakumono->mShakeZ = NextRandomBelow(&gMapMgr->mRandom, 0x3fff) - 0x1fff;
         }

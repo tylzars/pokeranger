@@ -114,7 +114,7 @@ PaletteVramRef *AllocPaletteVram(ObjPlttVramMgrBase *mgr, signed char *data, s32
     u32 i;
     // A full palette goes to extended palette memory when a bank is set aside for that.
     if (colorCount == 0x100) {
-        if (mgr->HasExtPaletteBank() != 0) {
+        if (mgr->HasExtPaletteBank() != FALSE) {
             isExt = TRUE;
         }
     }

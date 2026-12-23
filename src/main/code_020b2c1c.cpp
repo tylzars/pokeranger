@@ -27,9 +27,9 @@ s32 WriteSaveDirectory(SaveStore *store) {
         return result;
     }
     offset = GetSaveDirectoryCopyOffset(store, 0);
-    if (WriteCardBackup(gCardBackup, offset, store->mDirectory, store->mDirectorySize) != 0) {
+    if (WriteCardBackup(gCardBackup, offset, store->mDirectory, store->mDirectorySize) != FALSE) {
         secondOffset = GetSaveDirectoryCopyOffset(store, 1);
-        if (WriteCardBackup(gCardBackup, secondOffset, store->mDirectory, store->mDirectorySize) != 0) {
+        if (WriteCardBackup(gCardBackup, secondOffset, store->mDirectory, store->mDirectorySize) != FALSE) {
             return 0;
         }
         return 5;
@@ -67,7 +67,7 @@ s32 WriteSaveCopyHeader(SaveStore *store, u32 offset, u32 crc, u32 saveCount, u3
         *(SaveCopyHeaderWords *) outHeader;
     }
     *outKey = ScrambleCopyHeader(store, &header);
-    if (WriteCardBackup(gCardBackup, offset, &header, SAVE_COPY_HEADER_SIZE) == 0) {
+    if (WriteCardBackup(gCardBackup, offset, &header, SAVE_COPY_HEADER_SIZE) == FALSE) {
         return 5;
     }
     return 0;
@@ -77,12 +77,12 @@ s32 WriteSaveCopyData(SaveStore *store, SaveFileEntry *entry, void *data, u32 co
     s32 offset;
     ScrambleData(store, key, entry->mDataSize, data);
     offset = entry->mOffset + GetSaveCopyOffset(store, entry, copy, TRUE) + SAVE_COPY_HEADER_SIZE;
-    if (WriteCardBackup(gCardBackup, offset, data, entry->mDataSize) == 0) {
+    if (WriteCardBackup(gCardBackup, offset, data, entry->mDataSize) == FALSE) {
         return 5;
     }
     if ((entry->mFlags & SAVE_ENTRY_MIRRORED) != 0) {
         offset = entry->mOffset + GetSaveCopyOffset(store, entry, copy, FALSE);
-        if (WriteCardBackup(gCardBackup, offset, data, entry->mDataSize) == 0) {
+        if (WriteCardBackup(gCardBackup, offset, data, entry->mDataSize) == FALSE) {
             return 5;
         }
     }
@@ -106,7 +106,7 @@ BOOL WriteSaveDirectoryIfAsked(SaveWriteJob *jobArg, ...) {
 
 void OnSaveMirrorWritten(SaveWriteJob *jobArg, ...) {
     SaveWriteJob *job = jobArg;
-    if (WriteSaveDirectoryIfAsked(job) != 0) {
+    if (WriteSaveDirectoryIfAsked(job) != FALSE) {
         job->mState = SAVE_JOB_IDLE;
     } else {
         job->mState = SAVE_JOB_FAILED;
@@ -123,7 +123,7 @@ void OnSavePrimaryWritten(SaveWriteJob *jobArg) {
         job->mState = SAVE_JOB_WRITING_MIRROR;
         WriteCardBackupAsync(GetBackupForMirror(), job->mMirrorOffset, job->mMirrorData, job->mMirrorSize,
                              (void (*)(void *, ...)) OnSaveMirrorWritten, jobArg);
-    } else if (WriteSaveDirectoryIfAsked(job) != 0) {
+    } else if (WriteSaveDirectoryIfAsked(job) != FALSE) {
         job->mState = SAVE_JOB_IDLE;
     } else {
         job->mState = SAVE_JOB_FAILED;
@@ -229,7 +229,7 @@ s32 WriteSaveFileEntry(SaveStore *store, SaveFileEntry *entry, void *data, u8 as
             return 9;
         }
         offsetA = GetSaveDirectoryCopyOffset(store, 0);
-        if (WriteCardBackup(gCardBackup, offsetA, store->mDirectory, store->mDirectorySize) == 0) {
+        if (WriteCardBackup(gCardBackup, offsetA, store->mDirectory, store->mDirectorySize) == FALSE) {
             return 5;
         }
     } else {
@@ -240,7 +240,7 @@ s32 WriteSaveFileEntry(SaveStore *store, SaveFileEntry *entry, void *data, u8 as
                 return status;
             }
             offsetB = GetSaveDirectoryCopyOffset(store, 1);
-            if (WriteCardBackup(gCardBackup, offsetB, store->mDirectory, store->mDirectorySize) == 0) {
+            if (WriteCardBackup(gCardBackup, offsetB, store->mDirectory, store->mDirectorySize) == FALSE) {
                 return 5;
             }
         }

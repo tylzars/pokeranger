@@ -463,7 +463,7 @@ extern "C" BOOL SweepProbeAgainstWalls(MapColl &probe, Vec3 *start, Vec3 *target
                                 time = DivideFixed((maxEdgeX - startLocal.mX) << 6, move.mX);
                             } else {
                                 if (ComputeCornerHitTime(cellMaxX, cellMinZ, sweepRadius, startLocal.mX, startLocal.mZ,
-                                                         endLocal.mX << 6, endLocal.mZ << 6, &time) == 0) {
+                                                         endLocal.mX << 6, endLocal.mZ << 6, &time) == FALSE) {
                                     continue;
                                 }
                                 hitKind = WALL_HIT_CORNER_MAX_X_MIN_Z;
@@ -475,14 +475,14 @@ extern "C" BOOL SweepProbeAgainstWalls(MapColl &probe, Vec3 *start, Vec3 *target
                                 time = DivideFixed((edgeZ - startLocal.mZ) << 6, moveZ);
                             } else {
                                 if (ComputeCornerHitTime(cellMinX, cellMaxZ, sweepRadius, startLocal.mX, startLocal.mZ,
-                                                         endLocal.mX << 6, endLocal.mZ << 6, &time) == 0) {
+                                                         endLocal.mX << 6, endLocal.mZ << 6, &time) == FALSE) {
                                     continue;
                                 }
                                 hitKind = WALL_HIT_CORNER_MIN_X_MAX_Z;
                             }
                         } else {
                             if (ComputeCornerHitTime(cellMaxX, cellMaxZ, sweepRadius, startLocal.mX, startLocal.mZ,
-                                                     endLocal.mX << 6, endLocal.mZ << 6, &time) == 0) {
+                                                     endLocal.mX << 6, endLocal.mZ << 6, &time) == FALSE) {
                                 continue;
                             }
                             hitKind = WALL_HIT_CORNER_MAX_X_MAX_Z;
@@ -499,7 +499,7 @@ extern "C" BOOL SweepProbeAgainstWalls(MapColl &probe, Vec3 *start, Vec3 *target
                                 time = DivideFixed((minEdgeX - startLocal.mX) << 6, move.mX);
                             } else {
                                 if (ComputeCornerHitTime(cellMinX, cellMinZ, sweepRadius, startLocal.mX, startLocal.mZ,
-                                                         endLocal.mX << 6, endLocal.mZ << 6, &time) == 0) {
+                                                         endLocal.mX << 6, endLocal.mZ << 6, &time) == FALSE) {
                                     continue;
                                 }
                                 hitKind = WALL_HIT_CORNER_MIN_X_MIN_Z;
@@ -517,14 +517,14 @@ extern "C" BOOL SweepProbeAgainstWalls(MapColl &probe, Vec3 *start, Vec3 *target
                                 time = DivideFixed((edgeZ - startLocal.mZ) << 6, moveZ);
                             } else {
                                 if (ComputeCornerHitTime(cellMaxX, cellMaxZ, sweepRadius, startLocal.mX, startLocal.mZ,
-                                                         endLocal.mX << 6, endLocal.mZ << 6, &time) == 0) {
+                                                         endLocal.mX << 6, endLocal.mZ << 6, &time) == FALSE) {
                                     continue;
                                 }
                                 hitKind = WALL_HIT_CORNER_MAX_X_MAX_Z;
                             }
                         } else {
                             if (ComputeCornerHitTime(cellMinX, cellMaxZ, sweepRadius, startLocal.mX, startLocal.mZ,
-                                                     endLocal.mX << 6, endLocal.mZ << 6, &time) == 0) {
+                                                     endLocal.mX << 6, endLocal.mZ << 6, &time) == FALSE) {
                                 continue;
                             }
                             hitKind = WALL_HIT_CORNER_MIN_X_MAX_Z;
@@ -546,7 +546,7 @@ extern "C" BOOL SweepProbeAgainstWalls(MapColl &probe, Vec3 *start, Vec3 *target
                                 time = DivideFixed((maxEdgeX - startLocal.mX) << 6, move.mX);
                             } else {
                                 if (ComputeCornerHitTime(cellMaxX, cellMaxZ, sweepRadius, startLocal.mX, startLocal.mZ,
-                                                         endLocal.mX << 6, endLocal.mZ << 6, &time) == 0) {
+                                                         endLocal.mX << 6, endLocal.mZ << 6, &time) == FALSE) {
                                     continue;
                                 }
                                 hitKind = WALL_HIT_CORNER_MAX_X_MAX_Z;
@@ -564,14 +564,14 @@ extern "C" BOOL SweepProbeAgainstWalls(MapColl &probe, Vec3 *start, Vec3 *target
                                 time = DivideFixed((edgeZ - startLocal.mZ) << 6, moveZ);
                             } else {
                                 if (ComputeCornerHitTime(cellMinX, cellMinZ, sweepRadius, startLocal.mX, startLocal.mZ,
-                                                         endLocal.mX << 6, endLocal.mZ << 6, &time) == 0) {
+                                                         endLocal.mX << 6, endLocal.mZ << 6, &time) == FALSE) {
                                     continue;
                                 }
                                 hitKind = WALL_HIT_CORNER_MIN_X_MIN_Z;
                             }
                         } else {
                             if (ComputeCornerHitTime(cellMaxX, cellMinZ, sweepRadius, startLocal.mX, startLocal.mZ,
-                                                     endLocal.mX << 6, endLocal.mZ << 6, &time) == 0) {
+                                                     endLocal.mX << 6, endLocal.mZ << 6, &time) == FALSE) {
                                 continue;
                             }
                             hitKind = WALL_HIT_CORNER_MAX_X_MIN_Z;
@@ -593,7 +593,7 @@ extern "C" BOOL SweepProbeAgainstWalls(MapColl &probe, Vec3 *start, Vec3 *target
                                 time = DivideFixed((minEdgeX - startLocal.mX) << 6, move.mX);
                             } else {
                                 if (ComputeCornerHitTime(cellMinX, cellMaxZ, sweepRadius, startLocal.mX, startLocal.mZ,
-                                                         endLocal.mX << 6, endLocal.mZ << 6, &time) == 0) {
+                                                         endLocal.mX << 6, endLocal.mZ << 6, &time) == FALSE) {
                                     continue;
                                 }
                                 hitKind = WALL_HIT_CORNER_MIN_X_MAX_Z;
@@ -611,14 +611,14 @@ extern "C" BOOL SweepProbeAgainstWalls(MapColl &probe, Vec3 *start, Vec3 *target
                                 time = DivideFixed((edgeZ - startLocal.mZ) << 6, moveZ);
                             } else {
                                 if (ComputeCornerHitTime(cellMaxX, cellMinZ, sweepRadius, startLocal.mX, startLocal.mZ,
-                                                         endLocal.mX << 6, endLocal.mZ << 6, &time) == 0) {
+                                                         endLocal.mX << 6, endLocal.mZ << 6, &time) == FALSE) {
                                     continue;
                                 }
                                 hitKind = WALL_HIT_CORNER_MAX_X_MIN_Z;
                             }
                         } else {
                             if (ComputeCornerHitTime(cellMinX, cellMinZ, sweepRadius, startLocal.mX, startLocal.mZ,
-                                                     endLocal.mX << 6, endLocal.mZ << 6, &time) == 0) {
+                                                     endLocal.mX << 6, endLocal.mZ << 6, &time) == FALSE) {
                                 continue;
                             }
                             hitKind = WALL_HIT_CORNER_MIN_X_MIN_Z;

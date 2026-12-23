@@ -25,7 +25,7 @@ Vec3 PickOffViewPoint(Pokemon *actor) {
     Vec3 point = GetFocusPosition(actor);
     point.z -= actor->GetPosition()->y;
     s32 quadrant;
-    if (actor->IsInView() != 0) {
+    if (actor->IsInView() != FALSE) {
         quadrant = MapRandomBelow(4);
     } else {
         quadrant = (actor->GetPointQuadrant(&point) + 2) & 3;

@@ -134,7 +134,7 @@ public:
     }
     virtual ~TouchObj() {}
     virtual void DrawObj() {
-        if (IsObjParked(this) == 0) {
+        if (IsObjParked(this) == FALSE) {
             Obj::DrawObj();
         }
     }

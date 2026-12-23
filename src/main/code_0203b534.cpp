@@ -209,36 +209,36 @@ BOOL Pokemon::TryKind2Reaction(int turnToPlayer) {
     Vec3 targetPos;
     s32 angle;
     s32 distance;
-    if (mAccessMap->IsCaptureActive() == 0) {
+    if (mAccessMap->IsCaptureActive() == FALSE) {
         return FALSE;
     }
-    if (IsFlyingOrGrounded(this) == 0) {
+    if (IsFlyingOrGrounded(this) == FALSE) {
         return FALSE;
     }
     if (GetCharacterId() == 0x8e && mHiddenInObject == 0) {
-        if (TryGroupReaction() != 0) {
+        if (TryGroupReaction() != FALSE) {
             return TRUE;
         }
     }
     if (mNoActionTimer == 0) {
-        if (TryReactToOtherInSight() != 0) {
+        if (TryReactToOtherInSight() != FALSE) {
             return TRUE;
         }
     }
-    if (FindLineEndInSight(this, &targetPos, &angle, &distance) != 0) {
-        if (TryTimedReaction(&targetPos) != 0) {
+    if (FindLineEndInSight(this, &targetPos, &angle, &distance) != FALSE) {
+        if (TryTimedReaction(&targetPos) != FALSE) {
             return TRUE;
         }
-        if (TryCloseReaction(distance) != 0) {
+        if (TryCloseReaction(distance) != FALSE) {
             return TRUE;
         }
         if (distance < GetFarDistance()) {
-            if (IsHeadingInView(angle) != 0) {
-                if (TryUrgentTargetSightAction(&targetPos) != 0) {
+            if (IsHeadingInView(angle) != FALSE) {
+                if (TryUrgentTargetSightAction(&targetPos) != FALSE) {
                     return TRUE;
                 }
                 if (mNoActionTimer == 0) {
-                    if (TryTargetSightAction(distance, &targetPos, angle) != 0) {
+                    if (TryTargetSightAction(distance, &targetPos, angle) != FALSE) {
                         return TRUE;
                     }
                 }
@@ -254,7 +254,7 @@ BOOL Pokemon::TryGroupReaction() {
     int notState52Count;
     int inViewCount;
     Pokemon *other;
-    if (IsFullyInView(this) != 0) {
+    if (IsFullyInView(this) != FALSE) {
         groupCount = 0;
         notState52Count = 0;
         inViewCount = 0;
@@ -266,7 +266,7 @@ BOOL Pokemon::TryGroupReaction() {
                     groupCount++;
                     if (other->mState != POKEMON_STATE_SPAWN_PAIR) {
                         notState52Count++;
-                        if (IsFullyInView(other) != 0) {
+                        if (IsFullyInView(other) != FALSE) {
                             inViewCount++;
                         }
                     }

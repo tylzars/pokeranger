@@ -78,15 +78,15 @@ BOOL CheckMoveTriggers(MissionState *missionState, s32 playerIndex, Map *map, Ve
         for (i = 0; i < missionState->mLoadedData->mEventCount; i++, trigger++) {
             if (trigger->mEventId != 0 && trigger->mMapId == mapId && AreTriggerConditionsMet(missionState, trigger)) {
                 if (trigger->mKind == AREA_TRIGGER_ENTER) {
-                    if (IsPointInTrigger(missionState, trigger, origin, oldPos) == 0 &&
-                        IsPointInTrigger(missionState, trigger, origin, newPos) != 0) {
+                    if (IsPointInTrigger(missionState, trigger, origin, oldPos) == FALSE &&
+                        IsPointInTrigger(missionState, trigger, origin, newPos) != FALSE) {
                         if (fire != 0) {
                             gModeMgr->func_v112(playerIndex, trigger->mEventId, 0, 0);
                         }
                         return TRUE;
                     }
                 } else if (trigger->mKind == AREA_TRIGGER_INSIDE) {
-                    if (IsPointInTrigger(missionState, trigger, origin, newPos) != 0) {
+                    if (IsPointInTrigger(missionState, trigger, origin, newPos) != FALSE) {
                         if (fire != 0) {
                             gModeMgr->func_v112(playerIndex, trigger->mEventId, 0, 0);
                             return FALSE;
@@ -94,8 +94,8 @@ BOOL CheckMoveTriggers(MissionState *missionState, s32 playerIndex, Map *map, Ve
                         return TRUE;
                     }
                 } else if (trigger->mKind == AREA_TRIGGER_LEAVE) {
-                    if (IsPointInTrigger(missionState, trigger, origin, oldPos) != 0 &&
-                        IsPointInTrigger(missionState, trigger, origin, newPos) == 0) {
+                    if (IsPointInTrigger(missionState, trigger, origin, oldPos) != FALSE &&
+                        IsPointInTrigger(missionState, trigger, origin, newPos) == FALSE) {
                         if (fire != 0) {
                             gModeMgr->func_v112(playerIndex, trigger->mEventId, 0, 0);
                         }
@@ -123,7 +123,7 @@ BOOL CheckTouchTriggers(MissionState *missionState, s32 playerIndex, Map *map, V
         for (i = 0; i < missionState->mLoadedData->mEventCount; i++, trigger++) {
             if (trigger->mMapId == mapId && AreTriggerConditionsMet(missionState, trigger) &&
                 trigger->mKind == AREA_TRIGGER_TOUCH && trigger->mEventId != 0 &&
-                IsPointInTrigger(missionState, trigger, origin, position) != 0) {
+                IsPointInTrigger(missionState, trigger, origin, position) != FALSE) {
                 gModeMgr->func_v112(playerIndex, trigger->mEventId, 0, 1);
                 return TRUE;
             }
@@ -134,7 +134,7 @@ BOOL CheckTouchTriggers(MissionState *missionState, s32 playerIndex, Map *map, V
         trigger = (AreaTrigger *) map->mEvents;
         for (i = 0; i < count; i++, trigger++) {
             if (AreTriggerConditionsMet(missionState, trigger) && trigger->mKind == AREA_TRIGGER_TOUCH &&
-                trigger->mEventId != 0 && IsPointInTrigger(missionState, trigger, &mapOrigin, position) != 0) {
+                trigger->mEventId != 0 && IsPointInTrigger(missionState, trigger, &mapOrigin, position) != FALSE) {
                 gModeMgr->StartTalk(playerIndex, trigger->mEventId, 0);
                 return TRUE;
             }
@@ -266,7 +266,7 @@ MissionData::MissionData() {
     mUnk_160 = 0;
     gMissionData = this;
     InitFile(&file);
-    if (OpenCompressibleFile(&file, "scenario/scenario_csv.dat") != 0) {
+    if (OpenCompressibleFile(&file, "scenario/scenario_csv.dat") != FALSE) {
         mScenarioFile = (u8 *) AllocBlock(GetFileTotalSize(&file, 1));
         ReadFileData(&file, mScenarioFile, 0);
         DC_FlushRange(mScenarioFile, GetFileDataSize(&file));

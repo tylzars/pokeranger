@@ -33,7 +33,7 @@ void Pokemon::EndCapturedState() {
             mHidden = 1;
         }
     }
-    if (IsSpecies230To235() != 0 && capturePercent >= 100) {
+    if (IsSpecies230To235() != FALSE && capturePercent >= 100) {
         int characterId = GetCharacterId();
         if (characterId == 231 || characterId == 233 || characterId == 235) {
             mAccessMap->RequestStopCapture();
@@ -42,7 +42,7 @@ void Pokemon::EndCapturedState() {
             mStateValue = 1;
             SetState(POKEMON_STATE_NEW_SPECIES);
         }
-    } else if (TryStartActionState() == 0) {
+    } else if (TryStartActionState() == FALSE) {
         SetState(POKEMON_STATE_DECIDE);
     }
 }

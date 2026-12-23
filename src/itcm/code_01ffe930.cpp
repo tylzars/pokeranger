@@ -24,7 +24,7 @@ extern "C" void ApplySplitLineScroll(s32 line, s32 layer) {
     } else {
         shift = 4 - offset[0];
     }
-    if (gLineScrollLayers[layer].mAffine == 0) {
+    if (gLineScrollLayers[layer].mAffine == FALSE) {
         WriteShiftedBgOffset(layer, 0, shift);
     }
 }
@@ -74,7 +74,7 @@ extern "C" BOOL TryGetShapeOffset(CollisionShape *first, Vec3 *offset, Collision
 extern "C" BOOL DoShapesOverlap(CollisionShape *shape, CollisionShape *other) {
     Vec3 offset;
     s32 reach = shape->mScaledExtent + other->mScaledExtent;
-    if (TryGetShapeOffset(shape, &offset, other, reach) == 0) {
+    if (TryGetShapeOffset(shape, &offset, other, reach) == FALSE) {
         return FALSE;
     }
     s32 distanceSquared = GetVecLengthSquared(&offset);

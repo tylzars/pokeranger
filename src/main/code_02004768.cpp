@@ -135,7 +135,7 @@ void UpdateCharacterTintAndEffects(Character *character) {
     }
     // The other pair of conditions keeps one effect alive that follows the character.
     if ((character->mConditionFlags & CONDITION_FLAGS_CONDITION4) > 0) {
-        if (IsEffectAlive(&character->mCondition4Effect) == 0) {
+        if (IsEffectAlive(&character->mCondition4Effect) == FALSE) {
             if (character->mEffectsHidden == 0) {
                 emitOffset = character->GetEffectOffset();
                 emitPos = *character->GetPosition();

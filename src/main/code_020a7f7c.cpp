@@ -205,7 +205,7 @@ TrialCommand *ExecTrialMapCommands(Trial *trial, TrialCommand *command) {
                         trial->mMap->RequestShakeEvent();
                         trial->mMapActionRunning = TRUE;
                         running = FALSE;
-                    } else if (trial->mMap->IsShakeEventActive() != 0) {
+                    } else if (trial->mMap->IsShakeEventActive() != FALSE) {
                         trial->mCommandTimer = 1;
                         running = FALSE;
                     } else {
@@ -222,7 +222,7 @@ TrialCommand *ExecTrialMapCommands(Trial *trial, TrialCommand *command) {
                         trial->mMap->RequestTelopEnd(effect);
                         trial->mMapActionRunning = TRUE;
                         running = FALSE;
-                    } else if (trial->mMap->IsTelopEndActive() != 0) {
+                    } else if (trial->mMap->IsTelopEndActive() != FALSE) {
                         trial->mCommandTimer = 1;
                         running = FALSE;
                     } else {

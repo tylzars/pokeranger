@@ -250,7 +250,7 @@ u8 *ReadBufferedMessageText(MessageTextReader *reader, s32 textId, s32 fileId) {
     reader->mTextBuffer[0] = reader->mTextBuffer[1];
     InitFile(&file);
     header.mTableSize = 0;
-    if (OpenCompressibleFile(&file, path) != 0) {
+    if (OpenCompressibleFile(&file, path) != FALSE) {
         ReadFileData(&file, &header.mTableSize, 4);
         ReadFileData(&file, header.mOffsets, header.mTableSize);
         isOpened = 1;
@@ -266,7 +266,7 @@ u8 *ReadBufferedMessageText(MessageTextReader *reader, s32 textId, s32 fileId) {
     }
     text = reader->mTextBuffer;
     header.mTableSize = 0;
-    if (IsFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
     return text;

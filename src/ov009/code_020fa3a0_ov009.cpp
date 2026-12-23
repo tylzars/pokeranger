@@ -87,7 +87,7 @@ BOOL ConfirmPrompt::UpdateConfirmPrompt() {
     u8 icon;
     UpdateMenuIcons(&mPromptButtons);
     pressed = GetPressedKeys(&gInputMgr->mInput);
-    if (IsAnyMenuIconOpen(&mPromptButtons) != 0 && (pressed & (KEY_A | KEY_B | KEY_TOUCH)) != 0) {
+    if (IsAnyMenuIconOpen(&mPromptButtons) != FALSE && (pressed & (KEY_A | KEY_B | KEY_TOUCH)) != 0) {
         icon = GetTouchedMenuIcon(&mPromptButtons, gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
         if ((icon == 14 && (pressed & KEY_TOUCH) != 0) || (pressed & KEY_A) != 0) {
             mConfirmed = TRUE;
@@ -101,7 +101,7 @@ BOOL ConfirmPrompt::UpdateConfirmPrompt() {
                            5);
         }
     }
-    if (IsAnyMenuIconUsed(&mPromptButtons) == 0) {
+    if (IsAnyMenuIconUsed(&mPromptButtons) == FALSE) {
         return TRUE;
     }
     return FALSE;

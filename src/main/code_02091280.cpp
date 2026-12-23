@@ -110,7 +110,7 @@ BOOL Yakumono::StartApproachAction() {
 }
 
 BOOL Yakumono::HasFinishedApproachAction() {
-    if (IsTriggeredByPlayer() != 0 || mState - YAKUMONO_STATE_REACTION_0 <= 3U) {
+    if (IsTriggeredByPlayer() != FALSE || mState - YAKUMONO_STATE_REACTION_0 <= 3U) {
         return FALSE;
     }
     return TRUE;
@@ -254,7 +254,7 @@ void StartYakumonoReactionByIndex(Yakumono *yakumono, s32 reactionIndex, s32 pla
 
 BOOL SetYakumonoObjDesc(Yakumono *yakumono, s32 descIndex) {
     s32 i;
-    if (SetCharacterObjDesc(yakumono, descIndex) == 0) {
+    if (SetCharacterObjDesc(yakumono, descIndex) == FALSE) {
         for (i = 0; i < 19; i++) {
             if (yakumono->mObjDescs[i] != NULL) {
                 SetCharacterObjDesc(yakumono, i);
@@ -452,7 +452,7 @@ static inline Map *FindOverrideYakumonoMap(Yakumono *yakumono) {
     Vec3 *position = yakumono->GetPosition();
     s32 i;
     for (i = 0; i < 4; i++) {
-        if (mapMgr->mMaps[i] != NULL && mapMgr->mMaps[i]->ContainsPoint(position) != 0) {
+        if (mapMgr->mMaps[i] != NULL && mapMgr->mMaps[i]->ContainsPoint(position) != FALSE) {
             return mapMgr->mMaps[i];
         }
     }

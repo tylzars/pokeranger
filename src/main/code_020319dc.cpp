@@ -63,14 +63,14 @@ void Pokemon::UpdateRetreatState(Vec3 *move) {
                     mTarget.x = goal.x;
                     mTarget.y = goal.y;
                     mTarget.z = goal.z;
-                    if (IsBlockedPosition(&goal) != 0) {
+                    if (IsBlockedPosition(&goal) != FALSE) {
                         continue;
                     }
                     if (mIgnoresHomeArea != 0) {
                         break;
                     }
                     probe = goal;
-                    if (IsInHomeArea(&probe) != 0) {
+                    if (IsInHomeArea(&probe) != FALSE) {
                         break;
                     }
                 }
@@ -79,7 +79,7 @@ void Pokemon::UpdateRetreatState(Vec3 *move) {
                     return;
                 }
             } else {
-                if (FindLineEndInSight(this, &targetPos, &heading, &distance) != 0) {
+                if (FindLineEndInSight(this, &targetPos, &heading, &distance) != FALSE) {
                     mTarget.x = targetPos.x;
                     mTarget.y = targetPos.y;
                     mTarget.z = targetPos.z;
@@ -130,7 +130,7 @@ void Pokemon::UpdateRetreatState(Vec3 *move) {
         case 2:
             if (mKind == 0 && mIgnoresHomeArea == 0) {
                 position = *GetPosition();
-                if (IsInHomeArea(&position) == 0) {
+                if (IsInHomeArea(&position) == FALSE) {
                     i = 1;
                 }
             }
@@ -175,7 +175,7 @@ void Pokemon::UpdateRetreatState(Vec3 *move) {
             break;
         case 11:
             AdvanceMove(move, GetRunSpeed());
-            if (IsAnimEnding(&mAnim, mData) != 0) {
+            if (IsAnimEnding(&mAnim, mData) != FALSE) {
                 heading = WrapRadians(mHeading + 0x3244);
                 mHeading = heading;
                 SetState(POKEMON_STATE_DECIDE);

@@ -115,12 +115,12 @@ TravelTitleLoadedBillboard::TravelTitleLoadedBillboard(s32 format, const char *t
         EndLoadTexPltt();
         gTravelTitleVramOffsets->mNextPlttOffset += plttSize;
         ::operator delete(buffer);
-        if (IsFileOpen(&plttFile) != 0) {
+        if (IsFileOpen(&plttFile) != FALSE) {
             FS_CloseFile(&plttFile);
         }
     }
     gTravelTitleVramOffsets->mNextTexOffset += texSize;
-    if (IsFileOpen(&texFile) != 0) {
+    if (IsFileOpen(&texFile) != FALSE) {
         FS_CloseFile(&texFile);
     }
 }

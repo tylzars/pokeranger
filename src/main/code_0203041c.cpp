@@ -31,7 +31,7 @@ Pokemon *Pokemon::StateFindNearestFollower() {
     for (object = mList->mFirst; object != NULL; object = object->mNext) {
         if (object != this && (object->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) && object->mKind == 1) {
             void *speciesTable = gPokemonDataTable;
-            if (IsExcludedSpecies(speciesTable, object->GetCharacterId()) == 0) {
+            if (IsExcludedSpecies(speciesTable, object->GetCharacterId()) == FALSE) {
                 Vec3 *pos = GetPosition();
                 Vec3 *otherPos = object->GetPosition();
                 Vec3 *pos2 = GetPosition();
@@ -389,7 +389,7 @@ void Pokemon::UpdatePolygonEffectState(Vec3 *velocity) {
                 polygonEffect = NULL;
             }
             if (polygonEffect != NULL) {
-                if (IsCurveBeamComplete(&mPolygonEffect) == 0) {
+                if (IsCurveBeamComplete(&mPolygonEffect) == FALSE) {
                     break;
                 }
             }
@@ -497,7 +497,7 @@ void Pokemon::UpdateFollowerTargetState(Vec3 *velocity) {
         }
         SetCharacterHandle(&mOtherObject, 0);
     }
-    if (IsCharacterHandleValid(&mOtherObject) == 0) {
+    if (IsCharacterHandleValid(&mOtherObject) == FALSE) {
         SetCharacterHandle(&mOtherObject, 0);
         if ((s32) mNoActionTimer < 240) {
             mNoActionTimer = 240;

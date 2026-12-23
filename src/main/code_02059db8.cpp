@@ -52,26 +52,26 @@ void UpdateCharacterSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, Map *map
     firstMet = FALSE;
     // The four conditions are checked in order; all must hold.
     if (gMissionState != NULL) {
-        if (CheckCondition(gMissionState, &spawn->mFirstCondition) != 0) {
+        if (CheckCondition(gMissionState, &spawn->mFirstCondition) != FALSE) {
             firstMet = TRUE;
         }
     }
     if (firstMet != 0) {
-        if (CheckCondition(gMissionState, &slot->mCharacterSpawn->mSecondCondition) != 0) {
+        if (CheckCondition(gMissionState, &slot->mCharacterSpawn->mSecondCondition) != FALSE) {
             secondMet = TRUE;
         }
     }
     if (secondMet != 0) {
-        if (CheckCondition(gMissionState, &slot->mCharacterSpawn->mThirdCondition) != 0) {
+        if (CheckCondition(gMissionState, &slot->mCharacterSpawn->mThirdCondition) != FALSE) {
             thirdMet = TRUE;
         }
     }
     if (thirdMet != 0) {
-        if (CheckCondition(gMissionState, &slot->mCharacterSpawn->mFourthCondition) != 0) {
+        if (CheckCondition(gMissionState, &slot->mCharacterSpawn->mFourthCondition) != FALSE) {
             fourthMet = TRUE;
         }
     }
-    if (IsCharacterHandleValid(&slot->mCharacter) == 0) {
+    if (IsCharacterHandleValid(&slot->mCharacter) == FALSE) {
         if (fourthMet == 0) {
             return;
         }
@@ -81,7 +81,7 @@ void UpdateCharacterSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, Map *map
         }
         // Unless told otherwise, nothing appears while its spot is on screen.
         if (ignoreScreen == 0 && force == 0) {
-            if (IsMapPointNearScreen(map, slot->mCharacterSpawn->mX, slot->mCharacterSpawn->mZ) != 0) {
+            if (IsMapPointNearScreen(map, slot->mCharacterSpawn->mX, slot->mCharacterSpawn->mZ) != FALSE) {
                 return;
             }
         }
@@ -93,7 +93,7 @@ void UpdateCharacterSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, Map *map
             // A Pokemon also waits until a player is near, unless forced.
             u16 offsetZ = slot->mCharacterSpawn->mZ;
             u16 offsetX = slot->mCharacterSpawn->mX;
-            if (IsCharacterPointNearPlayer(map, offsetX, offsetZ) != 0 || force != 0) {
+            if (IsCharacterPointNearPlayer(map, offsetX, offsetZ) != FALSE || force != 0) {
                 spawn = slot->mCharacterSpawn;
                 s32 pokemonId = spawn->mPokemonId;
                 s32 startMode = (spawn->mFlags & 1) != 0 ? 1 : 0;
@@ -160,11 +160,11 @@ void UpdateCharacterSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, Map *map
     } else {
         // Still there: once far off screen and from every player, remove it so it can spawn afresh.
         Vec3 *position = GetCharacterHandlePosition(&slot->mCharacter);
-        if (IsVecNearScreen(map, position) != 0) {
+        if (IsVecNearScreen(map, position) != FALSE) {
             return;
         }
         position = GetCharacterHandlePosition(&slot->mCharacter);
-        if (IsNearAnyPlayer(position) != 0) {
+        if (IsNearAnyPlayer(position) != FALSE) {
             return;
         }
         // Some kinds are never removed this way.

@@ -76,7 +76,7 @@ void Pokemon::StartCapturedState() {
 void Pokemon::StartSpinState() {
     mAfterimageSpacing = mRecord->mDrawParams->mAfterimageSpacing;
     mAnim.mStepsPerCall = 1;
-    if (TryStartActionState() == 0) {
+    if (TryStartActionState() == FALSE) {
         StopEffects();
         SetState(POKEMON_STATE_SPIN);
     }
@@ -90,7 +90,7 @@ int Pokemon::StartRunToViewEdge() {
     s32 side;
     if (mKind == 2) {
         // In a capture, where the line is seen narrows down which edge can be picked.
-        if (FindLineEndInSight(this, &seenPos, &angle, &distance) != 0) {
+        if (FindLineEndInSight(this, &seenPos, &angle, &distance) != FALSE) {
             side = GetPokemonHeadingQuadrant(angle);
             switch (side) {
                 case 0:
@@ -167,7 +167,7 @@ Pokemon *Pokemon::FindNearestFollower() {
     while (other != NULL) {
         if (other != this && (other->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) != 0 && other->mKind == 1) {
             void *table = gPokemonDataTable;
-            if (IsExcludedSpecies(table, other->GetCharacterId()) == 0) {
+            if (IsExcludedSpecies(table, other->GetCharacterId()) == FALSE) {
                 Vec3 *positionForX = GetPosition();
                 Vec3 *otherForX = other->GetPosition();
                 Vec3 *positionForZ = GetPosition();

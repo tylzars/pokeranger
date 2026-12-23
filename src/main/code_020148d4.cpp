@@ -277,7 +277,7 @@ void LoadPlayerRecord(PlayerRecord *record, SaveData *save) {
     RefreshLevelStats(record);
     SyncStatusVariables(record);
     SetProgressVariable(record);
-    if (gGameData->IsSaveLoadedWithStatZero() != 0) {
+    if (gGameData->IsSaveLoadedWithStatZero() != FALSE) {
         record->mVariables[0xd7] = 1;
     } else {
         record->mVariables[0xd7] = 0;
@@ -304,9 +304,9 @@ void SavePlayerRecord(PlayerRecord *record, SaveData *save) {
         save->mSecondaryVariables.mValues[i] = record->mSecondaryVariables[i];
     }
     for (i = 0; i < 0xd6; i++) {
-        if (IsZukanEntrySeenOnly(record, i) != 0) {
+        if (IsZukanEntrySeenOnly(record, i) != FALSE) {
             save->mZukanStates.mStates[i] = 1;
-        } else if (IsZukanEntryCaptured(record, i) != 0) {
+        } else if (IsZukanEntryCaptured(record, i) != FALSE) {
             save->mZukanStates.mStates[i] = 2;
         } else {
             save->mZukanStates.mStates[i] = 0;
@@ -385,7 +385,7 @@ u32 GetMissionProgress(PlayerRecord *record) {
     u32 progress = 0;
     s32 i;
     for (i = 0; i < 13; i++) {
-        if (IsRowMissionCompleted(record, i, gMissionProgressTable) != 0) {
+        if (IsRowMissionCompleted(record, i, gMissionProgressTable) != FALSE) {
             progress = gMissionProgressTable[i].mProgress;
             break;
         }
@@ -631,7 +631,7 @@ s32 CountObtainedItemsOfKind(PlayerRecord *record, s32 kind) {
     for (s32 i = 0; i < 0x7e; i++) {
         ItemParam *param = GetTableItemParam(gItemTable, i);
         if (param != NULL && param->mKind == kind) {
-            if (IsItemObtained(record, i) != 0) {
+            if (IsItemObtained(record, i) != FALSE) {
                 count++;
             }
         }
@@ -2709,7 +2709,7 @@ void UpdateFollowSpacing(Party *party) {
                 if (map) {
                     s32 radius = character->mViewExtent + 8;
                     s32 margin = -radius;
-                    if (IsBoxInMapView(map, character->GetPosition(), margin, margin) == 0) {
+                    if (IsBoxInMapView(map, character->GetPosition(), margin, margin) == FALSE) {
                         offscreenIndex = i;
                         offscreenRadius = radius;
                     }
@@ -3096,7 +3096,7 @@ BOOL IsDeliveryMissionUnlocked(GameData *game, s32 missionId) {
 }
 
 BOOL IsDeliveryMissionNew(GameData *game, s32 missionId) {
-    if (IsDeliveryMissionUnlocked(game, missionId) == 0) {
+    if (IsDeliveryMissionUnlocked(game, missionId) == FALSE) {
         return FALSE;
     }
     s32 isDelivery = 0;
@@ -3168,7 +3168,7 @@ void UnlockDeliveryMission(GameData *game, s32 missionId) {
 
 u16 *GetDeliveryMissionTitle(GameData *game, s32 missionId) {
     s32 entryIndex;
-    if (IsDeliveryMissionUnlocked(game, missionId) == 0) {
+    if (IsDeliveryMissionUnlocked(game, missionId) == FALSE) {
         return NULL;
     }
     entryIndex = missionId - DELIVERY_MISSION_FIRST_ID;
@@ -3181,7 +3181,7 @@ u16 *GetDeliveryMissionTitle(GameData *game, s32 missionId) {
 
 u16 *GetDeliveryMissionText(GameData *game, s32 missionId) {
     s32 entryIndex;
-    if (IsDeliveryMissionUnlocked(game, missionId) == 0) {
+    if (IsDeliveryMissionUnlocked(game, missionId) == FALSE) {
         return NULL;
     }
     entryIndex = missionId - DELIVERY_MISSION_FIRST_ID;
@@ -3194,7 +3194,7 @@ u16 *GetDeliveryMissionText(GameData *game, s32 missionId) {
 
 u16 *GetDeliveryMissionClient(GameData *game, s32 missionId) {
     s32 entryIndex;
-    if (IsDeliveryMissionUnlocked(game, missionId) == 0) {
+    if (IsDeliveryMissionUnlocked(game, missionId) == FALSE) {
         return NULL;
     }
     entryIndex = missionId - DELIVERY_MISSION_FIRST_ID;
@@ -3207,7 +3207,7 @@ u16 *GetDeliveryMissionClient(GameData *game, s32 missionId) {
 
 u32 GetDeliveryMissionPlaceId(GameData *game, s32 missionId) {
     s32 entryIndex;
-    if (IsDeliveryMissionUnlocked(game, missionId) == 0) {
+    if (IsDeliveryMissionUnlocked(game, missionId) == FALSE) {
         return 0;
     }
     entryIndex = missionId - DELIVERY_MISSION_FIRST_ID;
@@ -3451,7 +3451,7 @@ void CopyProgressToSaveData(GameData *game, SaveData *save) {
     s32 j;
     BuildSaveData(game, built);
     for (i = 0; i < 0x100; i++) {
-        if (IsExcludedVariable(i) == 0) {
+        if (IsExcludedVariable(i) == FALSE) {
             save->mVariables.mValues[i] = built->mVariables.mValues[i];
         }
     }

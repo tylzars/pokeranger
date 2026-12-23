@@ -341,7 +341,7 @@ void LoadMsgWindowKind(MsgWindowMgr *mgr, s32 kind) {
         };
         InitAndOpenFile(&charsFile, charsNames[kind]);
         ReadFileData(&charsFile, mgr->mBorderChars, 0x120);
-        if (IsFileOpen(&charsFile) != 0) {
+        if (IsFileOpen(&charsFile) != FALSE) {
             FS_CloseFile(&charsFile);
         }
         const char *palNames[MSG_WINDOW_KIND_COUNT] = {
@@ -371,7 +371,7 @@ void LoadMsgWindowKind(MsgWindowMgr *mgr, s32 kind) {
         ReadFileData(&palFile, mgr->mPalette, 0x20);
         OpenCompressibleFile(&palFile, "window/msgmoji_cl.dat");
         ReadFileData(&palFile, mgr->mPalette, 0);
-        if (IsFileOpen(&palFile) != 0) {
+        if (IsFileOpen(&palFile) != FALSE) {
             FS_CloseFile(&palFile);
         }
         const char *palBNames[MSG_WINDOW_KIND_COUNT] = {
@@ -400,7 +400,7 @@ void LoadMsgWindowKind(MsgWindowMgr *mgr, s32 kind) {
         ReadFileData(&palBFile, mgr->mPaletteB, 0x20);
         OpenCompressibleFile(&palBFile, "window/msgmoji_b_cl.dat");
         ReadFileData(&palBFile, mgr->mPaletteB, 0);
-        if (IsFileOpen(&palBFile) != 0) {
+        if (IsFileOpen(&palBFile) != FALSE) {
             FS_CloseFile(&palBFile);
         }
     }

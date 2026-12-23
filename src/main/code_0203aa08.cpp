@@ -164,7 +164,7 @@ BOOL Pokemon::TryTargetSightAction(int distance, Vec3 *targetPos, int angle) {
         case 32:
             state = GetRecordEffectState();
             if (state != 0) {
-                if (IsFullyInView(this) != 0) {
+                if (IsFullyInView(this) != FALSE) {
                     mRepeatsEffect = TRUE;
                     mHeading = angle;
                     SetFacing(GetPokemonHeadingQuadrant(angle));
@@ -175,7 +175,7 @@ BOOL Pokemon::TryTargetSightAction(int distance, Vec3 *targetPos, int angle) {
             break;
         case 36:
             if (mState != POKEMON_STATE_SMOKE_EFFECT) {
-                if (IsFullyInView(this) != 0) {
+                if (IsFullyInView(this) != FALSE) {
                     SetFacing(GetPokemonHeadingQuadrant(angle));
                     SetState(POKEMON_STATE_SMOKE_EFFECT);
                     return TRUE;
@@ -184,7 +184,7 @@ BOOL Pokemon::TryTargetSightAction(int distance, Vec3 *targetPos, int angle) {
             break;
         case 54:
             if (mState != POKEMON_STATE_WEIGHTED_SMOKE_EFFECT) {
-                if (IsFullyInView(this) != 0) {
+                if (IsFullyInView(this) != FALSE) {
                     SetFacing(GetPokemonHeadingQuadrant(angle));
                     SetState(POKEMON_STATE_WEIGHTED_SMOKE_EFFECT);
                     return TRUE;
@@ -263,7 +263,7 @@ BOOL Pokemon::TryTargetSightAction(int distance, Vec3 *targetPos, int angle) {
         case 56:
             if (mHiddenInObject == 0) {
                 if (mState != POKEMON_STATE_SPAWN_PAIR) {
-                    if (IsFullyInView(this) != 0) {
+                    if (IsFullyInView(this) != FALSE) {
                         SetState(POKEMON_STATE_SPAWN_PAIR);
                         return TRUE;
                     }
@@ -273,7 +273,7 @@ BOOL Pokemon::TryTargetSightAction(int distance, Vec3 *targetPos, int angle) {
         // This action's beam reaches the target, or further when the action's own reach is longer.
         case 63:
             if (mState != POKEMON_STATE_POLYGON_EFFECT) {
-                if (IsFullyInView(this) != 0) {
+                if (IsFullyInView(this) != FALSE) {
                     mHeading = angle;
                     SetFacing(GetPokemonHeadingQuadrant(angle));
                     reach = GetIdleActionValue() << 9;
@@ -295,7 +295,7 @@ BOOL Pokemon::TryTargetSightAction(int distance, Vec3 *targetPos, int angle) {
             break;
         case 57:
             if (mState != POKEMON_STATE_BLOCK_CAPTURE) {
-                if (IsFullyInView(this) != 0) {
+                if (IsFullyInView(this) != FALSE) {
                     SetState(POKEMON_STATE_BLOCK_CAPTURE);
                     return TRUE;
                 }
@@ -319,7 +319,7 @@ BOOL Pokemon::TryKind0Reaction(int turnToPlayer) {
     if (groundOrDistance != 0 && TryReactToFollower()) {
         return TRUE;
     }
-    if (groundOrDistance != 0 && IsHeadingInView(GetPlayerHeading()) != 0) {
+    if (groundOrDistance != 0 && IsHeadingInView(GetPlayerHeading()) != FALSE) {
         groundOrDistance = GetPlayerDistance();
         homeOrNear = 1;
         if (mIgnoresHomeArea == 0) {
@@ -327,14 +327,14 @@ BOOL Pokemon::TryKind0Reaction(int turnToPlayer) {
             position.x = source->x;
             position.y = source->y;
             position.z = source->z;
-            if (IsInHomeArea(&position) == 0) {
+            if (IsInHomeArea(&position) == FALSE) {
                 homeOrNear = 0;
             }
             source = GetPlayerPosition();
             playerPos.x = source->x;
             playerPos.y = source->y;
             playerPos.z = source->z;
-            if (IsInHomeArea(&playerPos) == 0) {
+            if (IsInHomeArea(&playerPos) == FALSE) {
                 homeOrNear = 0;
             }
         }

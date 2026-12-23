@@ -4,8 +4,8 @@
 #pragma thumb off
 
 BOOL IsObjCharsShared(Obj *obj) {
-    if (ListHasSameChars(obj, *GetParkedObjHead(obj)) == 0) {
-        if (ListHasSameChars(obj, *GetObjHead(obj)) == 0) {
+    if (ListHasSameChars(obj, *GetParkedObjHead(obj)) == FALSE) {
+        if (ListHasSameChars(obj, *GetObjHead(obj)) == FALSE) {
             return FALSE;
         }
     }
@@ -13,8 +13,8 @@ BOOL IsObjCharsShared(Obj *obj) {
 }
 
 BOOL IsObjPaletteShared(Obj *obj) {
-    if (ListHasSamePalette(obj, *GetParkedObjHead(obj)) == 0) {
-        if (ListHasSamePalette(obj, *GetObjHead(obj)) == 0) {
+    if (ListHasSamePalette(obj, *GetParkedObjHead(obj)) == FALSE) {
+        if (ListHasSamePalette(obj, *GetObjHead(obj)) == FALSE) {
             return FALSE;
         }
     }

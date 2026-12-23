@@ -26,7 +26,7 @@ EffectEmitter *SpawnEffect(void *managerPtr, u32 effectId, Character *owner, Vec
     if (effectId == 0) {
         return NULL;
     }
-    if (IsSequenceEffectId((u16) effectId) != 0) {
+    if (IsSequenceEffectId((u16) effectId) != FALSE) {
         request = NULL;
         isSequence = TRUE;
     } else {
@@ -40,7 +40,7 @@ EffectEmitter *SpawnEffect(void *managerPtr, u32 effectId, Character *owner, Vec
         }
         if (manager->mFreeCount < manager->mSpawnRequestCount + 1) {
             manager->mSpawnRequestCount--;
-            if (StopLowPriorityEffect(manager, request->mPriority) == 0) {
+            if (StopLowPriorityEffect(manager, request->mPriority) == FALSE) {
                 return NULL;
             }
         }
@@ -51,7 +51,7 @@ EffectEmitter *SpawnEffect(void *managerPtr, u32 effectId, Character *owner, Vec
         InitEffectEmitter(manager, effectId, owner, targetMask, strength, emitter, request);
         if (isSequence != 0) {
             if (StartEffectSequenceById(managerPtr, effectId, owner, targetMask, (SequenceEmitterView *) emitter) !=
-                0) {
+                FALSE) {
                 return emitter;
             }
             emitter->mEffectId = 0;
@@ -96,9 +96,9 @@ EffectEmitter *SpawnEffect(void *managerPtr, u32 effectId, Character *owner, Vec
             scaled.z = MUL_FIXED12_ROUNDED(direction->z, request->mSpeed);
             direction = &scaled;
         }
-        if (IsPolygonEffectId((u32) (u16) effectId) != 0) {
+        if (IsPolygonEffectId((u32) (u16) effectId) != FALSE) {
             if (CreateJaggedBeamEffect(manager, effectId, owner, pos, direction, emitFrames, targetMask, emitter,
-                                       request) != 0) {
+                                       request) != FALSE) {
                 if (request->mChildEffectId != 0) {
                     SetEffectHandle(&childHandle, SpawnEffect(managerPtr, request->mChildEffectId, owner, pos,
                                                               rawDirection, NULL, 0xffff, 0, 0, 6));
@@ -120,7 +120,7 @@ EffectEmitter *SpawnEffect(void *managerPtr, u32 effectId, Character *owner, Vec
         }
         emitter->mPlayingSoundId = 0;
         if (request->mStartSoundId != 0xffff) {
-            if (IsPointInCurrentView(pos) != 0) {
+            if (IsPointInCurrentView(pos) != FALSE) {
                 PlayEmitterSound(emitter, request);
             }
         }

@@ -98,7 +98,7 @@ void Pokemon::UpdateHealState(Vec3 *velocity) {
             break;
         }
         case 11:
-            if (IsAnimEnding(&mAnim, mData) != 0) {
+            if (IsAnimEnding(&mAnim, mData) != FALSE) {
                 mStep = 12;
             }
             break;
@@ -138,7 +138,7 @@ void Pokemon::UpdateHealState(Vec3 *velocity) {
             }
             break;
         case 14:
-            if (IsAnimEnding(&mAnim, mData) != 0) {
+            if (IsAnimEnding(&mAnim, mData) != FALSE) {
                 StopEffects();
                 StopAllEffectsByOwner(&mAccessMap->mEffectMgr, this);
                 if (mAnimData11 != 0) {
@@ -151,7 +151,7 @@ void Pokemon::UpdateHealState(Vec3 *velocity) {
             }
             break;
         case 15:
-            if (IsAnimEnding(&mAnim, mData) != 0) {
+            if (IsAnimEnding(&mAnim, mData) != FALSE) {
                 SetAnimation(0);
                 mStep = 16;
             }
@@ -177,14 +177,14 @@ void Pokemon::UpdateHealState(Vec3 *velocity) {
         }
         case 21:
             AdvanceMove(velocity, speed);
-            if (IsNearViewSide(this) != 0) {
+            if (IsNearViewSide(this) != FALSE) {
                 mStep = 22;
             }
             break;
         case 22:
             velocity->y = velocity->y + 0x800;
             AddHeadingStep(velocity, speed, mHeading);
-            if (HasRisenOutOfView(this) != 0) {
+            if (HasRisenOutOfView(this) != FALSE) {
                 gModeMgr->func_v79(0);
                 if (gMapMgr->mCurrentMap != NULL && gMapMgr->mCurrentMap->mCaptureLine != NULL) {
                     SetLineType(gMapMgr->mCurrentMap->mCaptureLine, 0, 0, 0);
@@ -287,7 +287,7 @@ void Pokemon::UpdateHpToLineTypeState(Vec3 *velocity) {
             }
             break;
         case 13:
-            if (IsAnimEnding(&mAnim, mData) != 0) {
+            if (IsAnimEnding(&mAnim, mData) != FALSE) {
                 SetAnimation(0);
                 mStep = 20;
             }
@@ -307,14 +307,14 @@ void Pokemon::UpdateHpToLineTypeState(Vec3 *velocity) {
         }
         case 21:
             AdvanceMove(velocity, speed);
-            if (IsNearViewSide(this) != 0) {
+            if (IsNearViewSide(this) != FALSE) {
                 mStep = 22;
             }
             break;
         case 22:
             velocity->y = velocity->y + 0x800;
             AddHeadingStep(velocity, speed, mHeading);
-            if (HasRisenOutOfView(this) != 0) {
+            if (HasRisenOutOfView(this) != FALSE) {
                 if (gMapMgr->mCurrentMap != NULL) {
                     gMapMgr->mCurrentMap->StopHoldOthers();
                 }
@@ -365,7 +365,7 @@ void Pokemon::UpdateHoldOthersState(Vec3 *velocity) {
             }
             break;
         case 3:
-            if (IsAnimEnding(&mAnim, mData) != 0) {
+            if (IsAnimEnding(&mAnim, mData) != FALSE) {
                 SetAnimation(0);
                 mStep = 10;
             }
@@ -377,7 +377,7 @@ void Pokemon::UpdateHoldOthersState(Vec3 *velocity) {
             mStep = 11;
             break;
         case 11:
-            if (IsAnimEnding(&mAnim, mData) != 0) {
+            if (IsAnimEnding(&mAnim, mData) != FALSE) {
                 SetAnimation(0);
                 mAccessMap->StartWhiteFlash();
                 mStep = 20;
@@ -410,19 +410,19 @@ void Pokemon::UpdateHoldOthersState(Vec3 *velocity) {
         }
         case 21:
             AdvanceMove(velocity, speed);
-            if (IsNearViewSide(this) != 0) {
+            if (IsNearViewSide(this) != FALSE) {
                 mStep = 22;
             }
             break;
         case 22:
             velocity->y = velocity->y + 0x800;
             AddHeadingStep(velocity, speed, mHeading);
-            if (HasRisenOutOfView(this) != 0) {
+            if (HasRisenOutOfView(this) != FALSE) {
                 mStep = 30;
             }
             break;
         case 23:
-            if (IsAnimEnding(&mAnim, mData) != 0) {
+            if (IsAnimEnding(&mAnim, mData) != FALSE) {
                 SetAnimation(0);
                 mStep = 30;
             }
@@ -450,7 +450,7 @@ void Pokemon::UpdateHoldOthersState(Vec3 *velocity) {
 }
 
 void Pokemon::UpdateAnimThenRestState(Vec3 *velocity) {
-    if (IsAnimEnding(&mAnim, mData) != 0) {
+    if (IsAnimEnding(&mAnim, mData) != FALSE) {
         SetAnimation(0);
         SetState(POKEMON_STATE_DECIDE);
     }
@@ -463,7 +463,7 @@ void Pokemon::UpdateHopThenRunState(Vec3 *velocity) {
             ClearCaptureBlockedFlag();
             SetMoveAnimation();
             mStateCounter = mStateValue;
-            if (ShouldSkipHop() != 0) {
+            if (ShouldSkipHop() != FALSE) {
                 mStep = 2;
             } else {
                 mVelocityY = 0x1000;
@@ -516,7 +516,7 @@ void Pokemon::UpdateHopBackState(Vec3 *velocity) {
             SetMoveAnimation();
             mHeading = WrapRadians(mHeading + 0x3244);
             FaceHeading();
-            if (ShouldSkipHop() != 0) {
+            if (ShouldSkipHop() != FALSE) {
                 mStep = 10;
             } else {
                 mVelocityY = 0xbb8;

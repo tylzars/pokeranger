@@ -177,7 +177,7 @@ EffectControl *SpawnEmitterEffect(Unk0206a944 *manager, EffectEmitter *emitter) 
             AddEffectHitArea(manager, emitter, effect);
             if (emitter->mUseAngle != 0) {
                 SetEffectAnimByHeading(effect, emitter->mAngle);
-            } else if (IsCharacterHandleValid(&emitter->mOwner) != 0) {
+            } else if (IsCharacterHandleValid(&emitter->mOwner) != FALSE) {
                 Character *character = emitter->mOwner.GetCharacter();
                 SetEffectAnimByOwnerAnim(effect, character->mAnim.mAnimIndex, character->mFacingMode);
             }

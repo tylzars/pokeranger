@@ -50,26 +50,26 @@ BOOL FindLineEndInSight(Pokemon *character, Vec3 *outPosition, s32 *outHeading, 
     Vec3 tailPos;
     Vec3 headPos;
     s32 lineEnd = character->mSightedLineEnd;
-    if (GetLineTailMapPos(&tailPos) != 0) {
+    if (GetLineTailMapPos(&tailPos) != FALSE) {
         tailPos.z = tailPos.z + character->mTargetHeight;
         ownPosForTail = character->GetPosition();
         tailDistance = ComputeLength2D(ownPosForTail->x - tailPos.x, character->GetPosition()->z - tailPos.z);
         if (lineEnd != 0 || tailDistance < farDistance) {
             tailDeltaZ = character->GetPosition()->z - tailPos.z;
             tailHeading = WrapRadians(FX_Atan2(character->GetPosition()->x - tailPos.x, tailDeltaZ));
-            if (lineEnd != 0 || character->IsHeadingInView(tailHeading) != 0) {
+            if (lineEnd != 0 || character->IsHeadingInView(tailHeading) != FALSE) {
                 isTailSeen = 1;
             }
         }
     }
-    if (GetLineHeadMapPos(&headPos) != 0) {
+    if (GetLineHeadMapPos(&headPos) != FALSE) {
         headPos.z = headPos.z + character->mTargetHeight;
         ownPosForHead = character->GetPosition();
         headDistance = ComputeLength2D(ownPosForHead->x - headPos.x, character->GetPosition()->z - headPos.z);
         if (lineEnd != 0 || headDistance < farDistance) {
             headDeltaZ = character->GetPosition()->z - headPos.z;
             headHeading = WrapRadians(FX_Atan2(character->GetPosition()->x - headPos.x, headDeltaZ));
-            if (lineEnd != 0 || character->IsHeadingInView(headHeading) != 0) {
+            if (lineEnd != 0 || character->IsHeadingInView(headHeading) != FALSE) {
                 isHeadSeen = 1;
             }
         }
@@ -152,7 +152,7 @@ Vec3 PickWanderPoint(Pokemon *character) {
         do {
             point.x = homePos.x + (MapRandomSigned(range) << 3);
             point.z = z + (MapRandomSigned(range) << 3);
-        } while (character->IsBlockedPosition(&point) != 0);
+        } while (character->IsBlockedPosition(&point) != FALSE);
     } else if (character->mKind == 1) {
         point.x = character->mFollowPoint.x;
         point.y = character->mFollowPoint.y;
@@ -225,7 +225,7 @@ void PickMoveTarget(Pokemon *pokemon) {
             targetChance = pokemon->GetRandomTargetChance();
             if (targetChance != 0) {
                 if (MapRandomBelow(100) < targetChance) {
-                    if (pokemon->mKind == 2 && IsFullyInView(pokemon) == 0) {
+                    if (pokemon->mKind == 2 && IsFullyInView(pokemon) == FALSE) {
                         outOfViewChance = pokemon->mRecord->mCaptureParams->mRandomTargetChance[1];
                         if (outOfViewChance != 0) {
                             if (MapRandomBelow(100) < outOfViewChance) {
@@ -254,7 +254,7 @@ void PickMoveTarget(Pokemon *pokemon) {
                     sine = LookupSin(heading);
                     aheadPos.x = aheadPos.x - sine;
                     aheadPos.z = aheadPos.z - LookupCos(heading);
-                    if (pokemon->IsBlockedPosition(&aheadPos) == 0) {
+                    if (pokemon->IsBlockedPosition(&aheadPos) == FALSE) {
                         break;
                     }
                 }
@@ -390,7 +390,7 @@ static inline s32 GetFocusHeading(Pokemon *pokemon) {
 
 // The character's time or the map's time is running out, or it was told to leave
 BOOL ShouldLeaveMap(Pokemon *pokemon) {
-    if (gModeMgr->IsTrialRequested(0) != 0) {
+    if (gModeMgr->IsTrialRequested(0) != FALSE) {
         return FALSE;
     }
     if (pokemon->mAccessMap->GetTimeRemaining() < 60) {

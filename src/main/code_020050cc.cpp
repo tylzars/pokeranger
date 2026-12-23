@@ -28,7 +28,7 @@ void SetCondition8EffectHold(Character *character, int enabled) {
         }
     } else {
         character->mConditionFlags &= ~CONDITION_FLAGS_CONDITION8;
-        if (IsEffectAlive(&character->mCondition8Effect) != 0) {
+        if (IsEffectAlive(&character->mCondition8Effect) != FALSE) {
             StopEffect(&character->mCondition8Effect);
         }
     }

@@ -188,7 +188,7 @@ Yakumono::Yakumono(MapObjectSpawnParams *spawnParams, Map *map)
     if (fileName != 0) {
         // The signboard pictures stand in when the file of the object gives none.
         if (LoadObjDescEntries((CachedDataFileRef *) &mDataFileRef, fileName, gYakumonoObjDescNames, 19,
-                               GetObjDescs()) == 0) {
+                               GetObjDescs()) == FALSE) {
             LoadObjDescEntries((CachedDataFileRef *) &mDataFileRef, "kanban.dat", gYakumonoObjDescNames, 19,
                                GetObjDescs());
         }
@@ -375,7 +375,7 @@ BOOL Yakumono::IsPointInView(Vec3 *position, s32 radius) {
 }
 
 Vec3 *GetYakumonoMovePosition(Yakumono *yakumono) {
-    if (HasYakumonoSegmentChain(yakumono) == 0) {
+    if (HasYakumonoSegmentChain(yakumono) == FALSE) {
         return &yakumono->mPos;
     }
     return GetOldestTrailPoint(yakumono->mSegmentChain);

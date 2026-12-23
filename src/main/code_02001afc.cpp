@@ -52,7 +52,7 @@ s32 ReadSaveFileByName(SaveFileMgr *manager, void *buffer, u32 size, const char 
     }
     if (status == 0) {
         InitSaveFileRefByName(&file, name);
-        if (IsSaveFileFound(&file) != 0) {
+        if (IsSaveFileFound(&file) != FALSE) {
             if (GetSaveFileRefSize(&file) > size) {
                 return 2;
             }
@@ -75,8 +75,8 @@ s32 ReadSaveFileByName(SaveFileMgr *manager, void *buffer, u32 size, const char 
 s32 EraseSaveFile(SaveFileMgr *manager, const char *name) {
     SaveFileRef file;
     InitSaveFileRefByName(&file, name);
-    if (IsSaveFileFound(&file) != 0) {
-        if (EraseSaveFileRef(&file) != 0) {
+    if (IsSaveFileFound(&file) != FALSE) {
+        if (EraseSaveFileRef(&file) != FALSE) {
             return 0;
         }
         return 3;
@@ -87,7 +87,7 @@ s32 EraseSaveFile(SaveFileMgr *manager, const char *name) {
 s32 GetSaveFileSize(SaveFileMgr *manager, const char *name) {
     SaveFileRef file;
     InitSaveFileRefByName(&file, name);
-    if (IsSaveFileFound(&file) != 0) {
+    if (IsSaveFileFound(&file) != FALSE) {
         return GetSaveFileRefSize(&file);
     }
     return 0;
@@ -108,7 +108,7 @@ s32 SaveFileMgr::OpenSaveForWrite() {
 s32 WriteSaveFileTail(SaveFileMgr *manager, void *buffer, u32 fileNumber) {
     SaveFileRef file;
     InitSaveFileRefByName(&file, GetSaveFileName(fileNumber));
-    if (WriteSaveFileRefTail(&file, buffer) != 0) {
+    if (WriteSaveFileRefTail(&file, buffer) != FALSE) {
         return 0;
     }
     return 3;
@@ -122,17 +122,17 @@ s32 SaveFileMgr::WriteExistingSaveFile(void *data, u32 size, const char *name, u
         if (status == 0) {
             InitSaveFileRefByName(&file, name);
             DC_FlushRange(data, size);
-            if (IsSaveFileFound(&file) != 0) {
-                if (IsSaveFileReadable(&file) == 0) {
+            if (IsSaveFileFound(&file) != FALSE) {
+                if (IsSaveFileReadable(&file) == FALSE) {
                     return 4;
                 }
                 if (holdTail == 0) {
-                    if (WriteSaveFileRef(&file, data, 1) != 0) {
+                    if (WriteSaveFileRef(&file, data, 1) != FALSE) {
                         return 0;
                     }
                     return 3;
                 } else {
-                    if (WriteSaveFileRefExceptTail(&file, data) != 0) {
+                    if (WriteSaveFileRefExceptTail(&file, data) != FALSE) {
                         return 0;
                     }
                     return 3;
@@ -148,7 +148,7 @@ s32 SaveFileMgr::WriteExistingSaveFile(void *data, u32 size, const char *name, u
 s32 SaveFileMgr::QueueSaveIfBusy(void *data, u32 size, const char *name, s32 kind) {
     s32 busy = GetSaveStoreStatus(&mStore);
     if (busy == 1) {
-        if (AddSaveRequest(data, size, name, kind) != 0) {
+        if (AddSaveRequest(data, size, name, kind) != FALSE) {
             return 6;
         }
         return 3;
@@ -198,7 +198,7 @@ s32 WriteSaveFileByName(SaveFileMgr *manager, void *data, u32 size, const char *
     }
     SaveFileRef file;
     InitSaveFileRef(&file);
-    if (CreateSaveFileRef(&file, name, data, size, 1, 0, 1) != 0) {
+    if (CreateSaveFileRef(&file, name, data, size, 1, 0, 1) != FALSE) {
         return 0;
     }
     return 3;

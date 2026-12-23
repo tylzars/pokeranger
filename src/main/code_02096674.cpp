@@ -113,7 +113,7 @@ void UpdateMessageScript(MessageScript *runner) {
             runner->mState = MSG_STATE_IDLE;
             break;
         case MSG_STATE_PRINT:
-            if (IsMsgWindowScrolling(runner->mWindow) != 0) {
+            if (IsMsgWindowScrolling(runner->mWindow) != FALSE) {
                 ScrollMsgWindowText(runner->mWindow);
             } else {
                 while (ExecMessageCommand(runner) != 0) {

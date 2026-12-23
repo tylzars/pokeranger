@@ -124,7 +124,7 @@ void Pokemon::UpdateFloatState(Vec3 *move) {
             break;
         case 2:
             if (mStateTimer != 0) {
-                if (ShouldSkipHop() == 0) {
+                if (ShouldSkipHop() == FALSE) {
                     // The line loop count serves as the bob's angle here.
                     move->y += gSinCosTable[((mLineLoopCount & 0xffff) >> 4) * 2] / 32;
                     mLineLoopCount += 0x222;
@@ -140,7 +140,7 @@ void Pokemon::UpdateFloatState(Vec3 *move) {
                     }
                 }
                 SetVec(&effectPos, 0, mBodyOffsetY, 1);
-                if (IsEffectAlive(&mStateEffect) != 0) {
+                if (IsEffectAlive(&mStateEffect) != FALSE) {
                     PlaceFollowEffect(&mStateEffect, &effectPos);
                 }
             } else {
@@ -187,7 +187,7 @@ void Pokemon::UpdateKnockbackState(Vec3 *move) {
             SetAnimation(0);
             mStateTimer = mStateValue / 2;
             // One that skips the hop only spins while it slides.
-            if (ShouldSkipHop() != 0) {
+            if (ShouldSkipHop() != FALSE) {
                 mStep = 10;
                 break;
             }
@@ -265,7 +265,7 @@ void Pokemon::UpdatePausedState(Vec3 *move) {
             break;
         case 1:
             if (mStateTimer == 0) {
-                if (HasFreeWazaPlayer(gWazaSound) != 0) {
+                if (HasFreeWazaPlayer(gWazaSound) != FALSE) {
                     PlayWazaSound(gWazaSound, 0x2049);
                 }
                 worldPos = GetShapePosition();
@@ -507,7 +507,7 @@ void Pokemon::UpdateChaseState(Vec3 *move) {
         if (mKind == 0) {
             TurnTowardPlayer();
         } else {
-            if (mChaseEndsInEffect == 0 && FindLineEndInSight(this, &targetPos, &heading, &distance) != 0) {
+            if (mChaseEndsInEffect == 0 && FindLineEndInSight(this, &targetPos, &heading, &distance) != FALSE) {
                 mTarget.x = targetPos.x;
                 mTarget.y = targetPos.y;
                 mTarget.z = targetPos.z;
@@ -568,13 +568,13 @@ void Pokemon::UpdateChaseState(Vec3 *move) {
             }
             break;
         case 2:
-            if (IsAnimEnding(&mAnim, mData) != 0) {
+            if (IsAnimEnding(&mAnim, mData) != FALSE) {
                 SetAnimation(5);
                 mStep = 10;
             }
             break;
         case 3:
-            if (IsAnimEnding(&mAnim, mData) != 0) {
+            if (IsAnimEnding(&mAnim, mData) != FALSE) {
                 SetMoveAnimation();
                 mStep = 10;
             }
@@ -597,16 +597,16 @@ void Pokemon::UpdateChaseState(Vec3 *move) {
                 distance = GetPlayerDistance();
                 if (mIgnoresHomeArea == 0) {
                     selfPos = *GetPosition();
-                    if (IsInHomeArea(&selfPos) == 0) {
+                    if (IsInHomeArea(&selfPos) == FALSE) {
                         outsideHomeArea = TRUE;
                     }
                     goal = &mTarget;
                     goalPos = *goal;
-                    if (IsInHomeArea(&goalPos) == 0) {
+                    if (IsInHomeArea(&goalPos) == FALSE) {
                         outsideHomeArea = TRUE;
                     }
                 }
-            } else if (mChaseEndsInEffect == 0 && FindLineEndInSight(this, &targetPos, &heading, &distance) != 0) {
+            } else if (mChaseEndsInEffect == 0 && FindLineEndInSight(this, &targetPos, &heading, &distance) != FALSE) {
                 mTarget.x = targetPos.x;
                 mTarget.y = targetPos.y;
                 mTarget.z = targetPos.z;
@@ -641,7 +641,7 @@ void Pokemon::UpdateChaseState(Vec3 *move) {
             }
             break;
         case 100:
-            if (IsAnimEnding(&mAnim, mData) != 0) {
+            if (IsAnimEnding(&mAnim, mData) != FALSE) {
                 SetState((u16) GetUnreactingRestState());
             }
             break;
@@ -683,7 +683,7 @@ void Pokemon::UpdateRunToTargetState(Vec3 *move) {
                 if (distance < reach) {
                     reached = TRUE;
                 }
-            } else if (FindLineEndInSight(this, &targetPos, &heading, &distance) != 0) {
+            } else if (FindLineEndInSight(this, &targetPos, &heading, &distance) != FALSE) {
                 mTarget.x = targetPos.x;
                 mTarget.y = targetPos.y;
                 mTarget.z = targetPos.z;
@@ -771,13 +771,13 @@ void Pokemon::UpdateRunPastState(Vec3 *move) {
             break;
         case 1:
             if (mKind != 0) {
-                if (FindLineEndInSight(this, &targetPos, &heading, &distance) != 0) {
+                if (FindLineEndInSight(this, &targetPos, &heading, &distance) != FALSE) {
                     TurnTowardHeading(heading);
                 } else {
                     TurnTowardTarget();
                 }
             }
-            if (IsAnimEnding(&mAnim, mData) != 0) {
+            if (IsAnimEnding(&mAnim, mData) != FALSE) {
                 switch (GetAnimation()) {
                     case 7:
                         if (mAnimData10 != 0) {
@@ -799,7 +799,7 @@ void Pokemon::UpdateRunPastState(Vec3 *move) {
         case 10:
             PlayWazaSound(gWazaSound, 0x205a);
             if (mKind != 0) {
-                if (FindLineEndInSight(this, &targetPos, &heading, &distance) == 0) {
+                if (FindLineEndInSight(this, &targetPos, &heading, &distance) == FALSE) {
                     goalPtr = &mTarget;
                     goalCopy = *goalPtr;
                     CopyVec(&targetPos, &goalCopy);
@@ -847,7 +847,7 @@ void Pokemon::UpdateRunPastState(Vec3 *move) {
             }
             break;
         case 12:
-            if (IsAnimEnding(&mAnim, mData) != 0) {
+            if (IsAnimEnding(&mAnim, mData) != FALSE) {
                 mStep = 20;
             }
             break;

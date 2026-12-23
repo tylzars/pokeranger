@@ -134,13 +134,13 @@ public:
         return *a;
     }
     virtual BOOL IsTideKind0() {
-        return 0;
+        return FALSE;
     }
     virtual BOOL IsTideKind1() {
-        return 0;
+        return FALSE;
     }
     virtual BOOL IsTideKind2() {
-        return 0;
+        return FALSE;
     }
     virtual Character *FindOrSpawnYakumono() {
         return NULL;

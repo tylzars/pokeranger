@@ -29,12 +29,12 @@ BOOL IsSupportedCartridge(void) {
     if (GetAgbMakerCode() != 0x3130) {
         return FALSE;
     }
-    return IsSupportedGameCode() != 0 ? 1 : 0;
+    return IsSupportedGameCode() != FALSE ? 1 : 0;
 }
 
 u32 GetCartridgeDataSize(void) {
     u32 size;
-    if (IsSupportedCartridge() == 0) {
+    if (IsSupportedCartridge() == FALSE) {
         return 0;
     }
     ReadCartridge32(0x8100000, &size);
@@ -44,7 +44,7 @@ u32 GetCartridgeDataSize(void) {
 // the cartridge holds a size word, then that much data
 BOOL ReadCartridgeData(u8 *dest, s32 size) {
     s32 result;
-    if (IsSupportedCartridge() == 0) {
+    if (IsSupportedCartridge() == FALSE) {
         return FALSE;
     }
     if (size == 0) {

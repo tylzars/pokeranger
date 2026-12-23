@@ -174,7 +174,7 @@ s32 LoadSaveDirectory(SaveStore *store, s32 copy, ...) {
     if (ReadCardBackup(gCardBackup, offset, store->mDirectory, store->mDirectorySize) != 0) {
         directory = store->mDirectory;
         store->mDirectoryScrambled = 1;
-        if (IsWrongSaveMagic(store, directory) == 0) {
+        if (IsWrongSaveMagic(store, directory) == FALSE) {
             ScrambleSaveDirectory(store, directory);
             checksum = ComputeSaveDirectoryCrc(store, directory);
             isMatch = directory->mCrc == checksum;
@@ -363,7 +363,7 @@ s32 ReadSaveFileEntry(SaveStore *store, SaveFileEntry *entry, void *buffer, Save
 
 void OnSaveBodyWritten(void *jobArg, ...) {
     SaveWriteJob *job = (SaveWriteJob *) jobArg;
-    if (WriteSaveDirectoryIfAsked(job) != 0) {
+    if (WriteSaveDirectoryIfAsked(job) != FALSE) {
         job->mState = SAVE_JOB_IDLE;
     } else {
         job->mState = SAVE_JOB_FAILED;
@@ -378,7 +378,7 @@ s32 WriteSaveCopyTail(SaveStore *store, SaveFileEntry *entry, u8 *data, s32 copy
     offset += entry->mDataSize - 64;
     size = 64;
     data = data + entry->mDataSize - 64;
-    if (WriteCardBackup(gCardBackup, offset, data, size) == 0) {
+    if (WriteCardBackup(gCardBackup, offset, data, size) == FALSE) {
         return 5;
     }
     return 0;

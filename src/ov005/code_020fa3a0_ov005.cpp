@@ -138,7 +138,7 @@ NameselectPlayer::NameselectPlayer(u8 playerKind) : mFile(NULL) {
     DC_FlushRange(mFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mFile, GetFileDataSize(&file));
     SetBillboardDataAndRestart(*this, (ObjDescEntry *) FindDataFileEntry(&data, "standObjDesc"));
-    if (IsFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
 }
@@ -180,7 +180,7 @@ NameselectPlayerS::NameselectPlayerS(u8 playerKind)
     mDescs[NAMESELECT_PLAYER_DESC_POSE] = (ObjDescEntry *) FindDataFileEntry(&data, "poseObjDesc");
     mDescs[NAMESELECT_PLAYER_DESC_POSE_KO] = (ObjDescEntry *) FindDataFileEntry(&data, "pose_koObjDesc");
     SetNameselectPlayerSDesc(this, NAMESELECT_PLAYER_DESC_STAND);
-    if (IsFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
 }
@@ -205,7 +205,7 @@ void UpdateNameselectPlayerS(NameselectPlayerS *player) {
     }
     if (player->mEffect != NULL) {
         AdvanceBillboardAnim(player->mEffect);
-        if (IsAnimEnding(&player->mEffect->mAnim, player->mEffect->mData) != 0) {
+        if (IsAnimEnding(&player->mEffect->mAnim, player->mEffect->mData) != FALSE) {
             delete player->mEffect;
             player->mEffect = NULL;
         }
@@ -268,7 +268,7 @@ NameselectSetString::NameselectSetString(s32 maxLength) {
     mPosCursor = new NameselectSetString::NameselectCursor(desc);
     mPosBillboard = new NameselectSetString::NameselectCursor(desc);
     Reset(maxLength);
-    if (IsFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
 }
@@ -615,7 +615,7 @@ ModeNameselect::ModeNameselect()
     SetObjPosition(mClipObj, 223, 18);
     SetObjReverseParts(mClipObj, TRUE);
     ChangeMenu(31);
-    if (IsFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
 }
@@ -731,7 +731,7 @@ MenuNameselectBase::MenuNameselectBase(const MenuParams &params)
     PrintLines();
     FadeInMainScreen(this, 30);
     FadeInSubScreen(this, 30);
-    if (IsFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
 }
@@ -847,7 +847,7 @@ s32 MenuNameselectFirst::UpdateNameselectMenu() {
             mMenuFgm.Play(33);
             StartMenuClose();
         }
-    } else if (IsMenuCloseDone() != 0) {
+    } else if (IsMenuCloseDone() != FALSE) {
         return 32;
     }
     return 31;
@@ -923,7 +923,7 @@ MenuNameselectInput::MenuNameselectInput(const MenuParams &params)
 static KeyBgFile gNameselectKeyBgFiles[] = {{"mainmenu/charmake_eisuu.dat", "charmake_eisuuDesc"}};
 
 MenuNameselectInput::~MenuNameselectInput() {
-    if (IsMessageWindowAdded(gMessageWindowMgr, mNameWindow) != 0) {
+    if (IsMessageWindowAdded(gMessageWindowMgr, mNameWindow) != FALSE) {
         MessageWindow *messageWindow = mNameWindow;
         if (messageWindow != NULL) {
             messageWindow->MessageWindow::~MessageWindow();
@@ -945,7 +945,7 @@ MenuNameselectInput::~MenuNameselectInput() {
 // Runs name entry: the player figure's idle motions, typing, then a pose before closing.
 s32 MenuNameselectInput::UpdateMenu() {
     if (mFadingOut != 0) {
-        if (IsMenuCloseDone() != 0) {
+        if (IsMenuCloseDone() != FALSE) {
             return 33;
         }
         return 32;
@@ -960,7 +960,7 @@ s32 MenuNameselectInput::UpdateMenu() {
                 }
                 break;
             case NAMESELECT_PLAYER_DESC_STAND2:
-                if (IsAnimEnding(&mPlayer->mAnim, mPlayer->mData) != 0) {
+                if (IsAnimEnding(&mPlayer->mAnim, mPlayer->mData) != FALSE) {
                     SetNameselectPlayerSDesc(mPlayer, NAMESELECT_PLAYER_DESC_STAND);
                 }
                 break;
@@ -1016,7 +1016,7 @@ s32 MenuNameselectInput::UpdateMenu() {
             }
             break;
         case NAMESELECT_INPUT_STATE_POSE:
-            if (IsAnimEnding(&mPlayer->mAnim, mPlayer->mData) != 0) {
+            if (IsAnimEnding(&mPlayer->mAnim, mPlayer->mData) != FALSE) {
                 mPlayer->mAnim.mFlags |= ANIM_FLAG_PAUSED;
                 StartMenuClose();
             }
@@ -1028,7 +1028,7 @@ s32 MenuNameselectInput::UpdateMenu() {
 }
 
 void MenuNameselectInput::DrawMenu() {
-    if (mCamera.SetupView() != 0) {
+    if (mCamera.SetupView() != FALSE) {
         if (mPlayer != 0) {
             DrawNameselectPlayerS(mPlayer);
         }
@@ -1069,7 +1069,7 @@ void MenuNameselectInput::LoadBgs(s32 page) {
     // The buffer is sized by the first page's file and used for every page.
     if (mKeyBgFile == NULL) {
         maxSize = 0;
-        if (OpenCompressibleFile(&file, gNameselectKeyBgFiles[0].mPath) != 0) {
+        if (OpenCompressibleFile(&file, gNameselectKeyBgFiles[0].mPath) != FALSE) {
             u32 zero = 0;
             if (GetFileDataSize(&file) > zero) {
                 maxSize = GetFileDataSize(&file);
@@ -1092,7 +1092,7 @@ void MenuNameselectInput::LoadBgs(s32 page) {
         QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_BG_PALETTE, paletteData + 32,
                            (*GetBgPaletteBlock(&mKeyBg))->mStart, 32);
     }
-    if (IsFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
 }
@@ -1132,7 +1132,7 @@ MenuNameselectConfirm::~MenuNameselectConfirm() {
     if (mCharmakeBackFile != NULL) {
         FreeBlock(mCharmakeBackFile);
     }
-    if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != 0) {
+    if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != FALSE) {
         MessageWindow *messageWindow = mMessageWindow;
         if (messageWindow != NULL) {
             messageWindow->MessageWindow::~MessageWindow();
@@ -1161,7 +1161,7 @@ s32 MenuNameselectConfirm::UpdateMenu() {
             }
             break;
         case NAMESELECT_CONFIRM_STATE_MESSAGE:
-            if (IsMessageWindowBusy(6) == 0) {
+            if (IsMessageWindowBusy(6) == FALSE) {
                 OpenMenuIcons(&mPromptButtons, 28, 128, 96, 30, 0);
                 mState = NAMESELECT_CONFIRM_STATE_CHOOSE;
             }
@@ -1187,20 +1187,20 @@ s32 MenuNameselectConfirm::UpdateMenu() {
             break;
         }
         case NAMESELECT_CONFIRM_STATE_CHOSEN:
-            if (IsAnyMenuIconUsed(&mPromptButtons) == 0) {
+            if (IsAnyMenuIconUsed(&mPromptButtons) == FALSE) {
                 CloseMessageWindow(6);
                 StartMenuClose();
             }
             break;
         case NAMESELECT_CONFIRM_STATE_FADE_OUT:
-            if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != 0) {
+            if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != FALSE) {
                 MessageWindow *window = mMessageWindow;
                 if (window != NULL) {
                     window->MessageWindow::~MessageWindow();
                     ::operator delete(window);
                 }
             }
-            if (IsMenuCloseDone() != 0) {
+            if (IsMenuCloseDone() != FALSE) {
                 return mNextMenuId;
             }
             break;
@@ -1209,7 +1209,7 @@ s32 MenuNameselectConfirm::UpdateMenu() {
 }
 
 void MenuNameselectConfirm::DrawMenu() {
-    if (mCamera.SetupView() != 0) {
+    if (mCamera.SetupView() != FALSE) {
         if (mPlayer != NULL) {
             DrawNameselectPlayer(mPlayer);
         }
@@ -1256,13 +1256,13 @@ void MenuNameselectConfirm::LoadBgs() {
         InitBg(&mCharmakeBackBg, 3, 0x8000, 128, 0x400);
         SetupBg(&mCharmakeBackBg, desc, 3, 0, 0);
     }
-    if (IsFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
 }
 
 s32 MenuNameselectConfirm::GetPromptButton(s32 x, s32 y) {
-    if (IsAnyMenuIconOpen(&mPromptButtons) != 0) {
+    if (IsAnyMenuIconOpen(&mPromptButtons) != FALSE) {
         if ((GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0) {
             s32 button = GetTouchedMenuIcon(&mPromptButtons, x, y);
             if (button != -1) {
@@ -1303,7 +1303,7 @@ MenuNameselectFinish::MenuNameselectFinish(const MenuParams &params) : MenuNames
     SetObjPosition(mIconObj, 210, 148);
     SetObjParked(mIconObj, TRUE);
     FadeInMainScreen(this, 10);
-    if (IsFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
 }
@@ -1336,7 +1336,7 @@ s32 MenuNameselectFinish::UpdateNameselectMenu() {
                 }
                 break;
         }
-    } else if (IsMenuCloseDone() != 0) {
+    } else if (IsMenuCloseDone() != FALSE) {
         return 26;
     }
     return 34;

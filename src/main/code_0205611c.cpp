@@ -78,7 +78,7 @@ GeneList::GeneList() {
     LoadDataFileData(&dataFile, data, size);
     mGeneTable = (GeneListEntry *) FindDataFileEntry(&dataFile, "genelist");
     mScoreTable = (GeneScore *) FindDataFileEntry(&dataFile, "SCORE");
-    if (IsFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
 }

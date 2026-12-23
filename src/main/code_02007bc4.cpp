@@ -351,7 +351,7 @@ void Player::func_v2(CollCommon *other) {
                 push.y = 0;
                 knockbackSpeed = (self->mPlayerParams->mKnockbackSpeed << 12) / 100;
             }
-            if (IsZeroVec(&push) == 0) {
+            if (IsZeroVec(&push) == FALSE) {
                 ResizeVec(&push, knockbackSpeed);
                 push.y = (self->mPlayerParams->mKnockbackRiseSpeed << 9) / 60;
                 if (self->mRideKind != 0) {
@@ -404,7 +404,7 @@ void Player::func_v2(CollCommon *other) {
             if (source == NULL) {
                 return;
             }
-            if (source->TryStartPlayerLaunch(self) != 0) {
+            if (source->TryStartPlayerLaunch(self) != FALSE) {
                 self->StopAndEnterFallHideState();
             }
         }

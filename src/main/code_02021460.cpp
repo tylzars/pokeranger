@@ -14,7 +14,7 @@ void HSN::CameraStd::ReleaseView() {
 }
 
 void CaptureLine::DrawLoops() {
-    if (mCamera.SetupView() == 0) {
+    if (mCamera.SetupView() == FALSE) {
         return;
     }
     DrawLineLoops(this);

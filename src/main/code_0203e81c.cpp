@@ -29,7 +29,7 @@ int Pokemon::PickOtherInSightState() {
                 s32 deltaZ = ownPos->z - otherPos->z;
                 s32 distance = ComputeLength2D(deltaX, deltaZ);
                 if (distance < GetFarDistance() && distance < bestDistance) {
-                    if (IsHeadingInView(WrapRadians(FX_Atan2(deltaX, deltaZ))) != 0) {
+                    if (IsHeadingInView(WrapRadians(FX_Atan2(deltaX, deltaZ))) != FALSE) {
                         best = other;
                         bestDistance = distance;
                     }

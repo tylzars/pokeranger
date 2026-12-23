@@ -170,7 +170,7 @@ MapSpecial *CreateMapSpecial(Map *map, SaveData *savedMap) {
             mapSpecial = new MapSpecialSubmarine(map, 0, 0x3000, 0);
             break;
         default:
-            if (IsMapWithoutExtras(map) == 0) {
+            if (IsMapWithoutExtras(map) == FALSE) {
                 mapSpecial = new MapSpecial(map);
             }
             break;
@@ -246,13 +246,13 @@ void MapSpecialFgmPoint::Update() {
             mFgmHandles[i].Stop(noFade);
             continue;
         }
-        if (CheckCondition(gMissionState, &mPoints[i].mFirstCondition) == 0) {
+        if (CheckCondition(gMissionState, &mPoints[i].mFirstCondition) == FALSE) {
             continue;
         }
-        if (CheckCondition(gMissionState, &mPoints[i].mSecondCondition) == 0) {
+        if (CheckCondition(gMissionState, &mPoints[i].mSecondCondition) == FALSE) {
             continue;
         }
-        if (mFgmHandles[i].IsPlaying() == 0) {
+        if (mFgmHandles[i].IsPlaying() == FALSE) {
             mFgmHandles[i].Play(mPoints[i].mFgmId);
         }
         // A zero coordinate is left out of the distance; with both zero the volume is fixed.
@@ -467,7 +467,7 @@ void MapSpecial::UpdateScriptFgm() {
         }
         if (mScriptFgms[0].mFgmId != 0) {
             MapFgmHandle *handle = &mScriptFgms[0].mFgmHandle;
-            if (handle->IsPlaying() == 0) {
+            if (handle->IsPlaying() == FALSE) {
                 handle->Play(mScriptFgms[0].mFgmId);
             }
         }
@@ -753,7 +753,7 @@ void MapSpecialDragonFire::ApplyFireState(s32 fire) {
     if (anim != 0) {
         for (i = 0; i < mEntryCount; i++) {
             if (fire == mEntries[i].mGroup) {
-                if (IsCharacterHandleValid(&mEntryHandles[i]) != 0) {
+                if (IsCharacterHandleValid(&mEntryHandles[i]) != FALSE) {
                     CharacterHandle *handle = &mEntryHandles[i];
                     Character *object = handle->GetCharacter();
                     TryStartYakumonoAnim((Yakumono *) object, 1, anim);
@@ -1527,7 +1527,7 @@ static inline BOOL ShouldSpawnZero1Yakumono() {
 }
 
 Character *MapSpecialZero1::FindOrSpawnYakumono() {
-    if (IsCharacterHandleValid(&mYakumonoHandle) != 0) {
+    if (IsCharacterHandleValid(&mYakumonoHandle) != FALSE) {
         return mYakumonoHandle.GetCharacter();
     }
     if (ShouldSpawnZero1Yakumono()) {

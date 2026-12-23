@@ -107,15 +107,15 @@ Item::Item(MapObjectSpawnParams *spawn, Map *map, Character *collector) : Charac
         path = NULL;
     }
     InitFile(&file);
-    if (OpenCompressibleFile(&file, path) == 0) {
+    if (OpenCompressibleFile(&file, path) == FALSE) {
         // A missing data file falls back to a test one.
         path = "item/test.dat";
     }
-    if (IsFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
     if (path != NULL &&
-        LoadObjDescEntries((CachedDataFileRef *) &mDataFileRef, path, gItemObjDescNames, 2, GetObjDescs()) != 0) {
+        LoadObjDescEntries((CachedDataFileRef *) &mDataFileRef, path, gItemObjDescNames, 2, GetObjDescs()) != FALSE) {
         billboardFiles = GetObjDescs();
         AllocBillboardDescTexture(this, billboardFiles, 2, 1);
     } else {
@@ -248,7 +248,7 @@ void Item::UpdateCurrentState() {
     switch (mState) {
         // It rises over the collector first, closing half the remaining way each frame.
         case ITEM_STATE_RISE_TO_COLLECTOR: {
-            if (mStateFrames < 60 && IsCharacterHandleValid(&mCollector) != 0) {
+            if (mStateFrames < 60 && IsCharacterHandleValid(&mCollector) != FALSE) {
                 mRiseOffset += mRiseVelocity;
                 mRiseVelocity -= 17;
                 position = GetCharacterHandlePosition(&mCollector);
@@ -276,7 +276,7 @@ void Item::UpdateCurrentState() {
             break;
         }
         case ITEM_STATE_FLY_TO_COLLECTOR: {
-            if (mStateFrames < 60 && IsCharacterHandleValid(&mCollector) != 0) {
+            if (mStateFrames < 60 && IsCharacterHandleValid(&mCollector) != FALSE) {
                 // Dividing by the frames left makes it arrive on the last one.
                 divisor = (60 - mStateFrames) << 12;
                 position = GetCharacterHandlePosition(&mCollector);
@@ -430,10 +430,10 @@ BOOL Item::TryTouch(s32 playerIndex, s32 mode) {
 }
 
 BOOL Item::TryStartTalkOrScript(s32 playerIndex) {
-    if (Character::TryStartTalkOrScript(playerIndex) != 0) {
+    if (Character::TryStartTalkOrScript(playerIndex) != FALSE) {
         return TRUE;
     }
-    if (mParam->mTalkMessageId != 0 && IsCharacterOnScreen(this) != 0 && gMissionState != 0) {
+    if (mParam->mTalkMessageId != 0 && IsCharacterOnScreen(this) != FALSE && gMissionState != 0) {
         gModeMgr->StartTalk(playerIndex, mParam->mTalkMessageId, this);
         return TRUE;
     }
@@ -600,7 +600,7 @@ void UpdateEffectOrbit(EffectOrbit *orbit) {
     s32 blend;
     for (i = 0; i < orbit->mCount; i++) {
         effect = &orbit->mSlots[i].mEffect;
-        if (IsEffectAlive(effect) != 0 && frame >= 0) {
+        if (IsEffectAlive(effect) != FALSE && frame >= 0) {
             effectObj = FindFirstEffectBySerial(&GetCharacterHandleMap(&orbit->mCharacter)->mEffectMgr, effect);
             if (effectObj == NULL) {
                 continue;

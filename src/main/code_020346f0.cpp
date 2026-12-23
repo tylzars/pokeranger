@@ -36,7 +36,7 @@ void Pokemon::UpdateFlyAwayState(Vec3 *velocity) {
             if (HasRisenOutOfView(this)) {
                 mStep = 10;
             } else {
-                mHidden = IsInView() == 0 ? 1 : 0;
+                mHidden = IsInView() == FALSE ? 1 : 0;
             }
             break;
         case 2:

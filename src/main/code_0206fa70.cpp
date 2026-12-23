@@ -18,7 +18,7 @@ BOOL TryTakeArrivedEffect(FlyingEffectSet *flyingEffects) {
 void UpdateFlyingEffects(FlyingEffectSet *flyingEffects) {
     s32 i;
     for (i = 0; i < 8; i++) {
-        if (flyingEffects->mEffects[i].UpdateFlight() != 0) {
+        if (flyingEffects->mEffects[i].UpdateFlight() != FALSE) {
             flyingEffects->mArrivedCount = flyingEffects->mArrivedCount + 1;
         }
     }

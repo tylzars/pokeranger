@@ -134,7 +134,7 @@ void PlayerPad::func_v2(Character *owner) {
         mMoveY = 0;
     } else {
         length = 0x1020;
-        if (IsFastWalkEnabled() != 0 && (held & KEY_R) != 0) {
+        if (IsFastWalkEnabled() != FALSE && (held & KEY_R) != 0) {
             length = length << 3;
         }
         NormalizeVecXY(&direction);
@@ -178,13 +178,13 @@ void SteerToFollowPosition(PlayerPad *control, Player *follower, s32 partyIndex,
     Vec3 toTarget;
     Vec3 followerPosCopy;
     memberIndex = follower->GetMemberIndex();
-    if (gGameData->mParties[partyIndex].IsMemberTrailClear(memberIndex) == 0) {
+    if (gGameData->mParties[partyIndex].IsMemberTrailClear(memberIndex) == FALSE) {
         needsFallback = TRUE;
     } else {
         needsFallback = FALSE;
     }
     gGameData->mParties[partyIndex].GetFlyingTrailPosition(memberIndex, &control->mFollowPoint);
-    if (needsFallback != 0 || IsProbePointFree(*follower, &control->mFollowPoint) == 0) {
+    if (needsFallback != 0 || IsProbePointFree(*follower, &control->mFollowPoint) == FALSE) {
         gGameData->mParties[follower->GetCharacterPartyIndex()].GetFlyingTrailPosition(memberIndex,
                                                                                        &control->mFollowPoint);
     }

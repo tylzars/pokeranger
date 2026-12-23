@@ -45,7 +45,7 @@ ObjDescEntry *FindOrLoadEffectFile(EffectFileCache *cache, const char *name) {
         InitAndOpenFile(&file, name);
         size = ((GetFileDataSize(&file) >> 2) + 1) << 2;
         fileData = TakeEffectFileBytes(cache, size);
-        if (fileData != NULL && ReadFileData(&file, fileData, 0) != 0) {
+        if (fileData != NULL && ReadFileData(&file, fileData, 0) != FALSE) {
             DC_FlushRange(fileData, GetFileDataSize(&file));
             size = GetFileDataSize(&file);
             ClearDataFile(&archive);

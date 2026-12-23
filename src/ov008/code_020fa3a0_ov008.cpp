@@ -110,10 +110,10 @@ void *InitStaffrollEnd(void *end) {
     GX_LoadTex(pixels, 0x10000, GetFileDataSize(&endTexFile));
     GX_EndLoadTex();
     FreeBlock(pixels);
-    if (IsFileOpen(&endPlttFile) != 0) {
+    if (IsFileOpen(&endPlttFile) != FALSE) {
         FS_CloseFile(&endPlttFile);
     }
-    if (IsFileOpen(&endTexFile) != 0) {
+    if (IsFileOpen(&endTexFile) != FALSE) {
         FS_CloseFile(&endTexFile);
     }
     InitAndOpenFile(&komaTexFile, "/staffroll/staffroll_koma_t");
@@ -132,10 +132,10 @@ void *InitStaffrollEnd(void *end) {
     LoadTexPltt(palette, 0x1200, ((GetFileDataSize(&komaPlttFile) >> 1) + 1) << 1);
     EndLoadTexPltt();
     FreeBlock(palette);
-    if (IsFileOpen(&komaPlttFile) != 0) {
+    if (IsFileOpen(&komaPlttFile) != FALSE) {
         FS_CloseFile(&komaPlttFile);
     }
-    if (IsFileOpen(&komaTexFile) != 0) {
+    if (IsFileOpen(&komaTexFile) != FALSE) {
         FS_CloseFile(&komaTexFile);
     }
     return end;
@@ -573,13 +573,13 @@ StaffrollBack *InitStaffrollBack(StaffrollBack *back, u32 numberOrSize) {
     }
     ReadFileData(&screenFile, back->mScreenMap.mItems, 0);
     DC_FlushRange(back->mScreenMap.mItems, back->mScreenMap.mCount);
-    if (IsFileOpen(&screenFile) != 0) {
+    if (IsFileOpen(&screenFile) != FALSE) {
         FS_CloseFile(&screenFile);
     }
-    if (IsFileOpen(&paletteFile) != 0) {
+    if (IsFileOpen(&paletteFile) != FALSE) {
         FS_CloseFile(&paletteFile);
     }
-    if (IsFileOpen(&charFile) != 0) {
+    if (IsFileOpen(&charFile) != FALSE) {
         FS_CloseFile(&charFile);
     }
     return back;
@@ -782,10 +782,10 @@ ModeStaffroll::ModeStaffroll() : mStaffrollFrames(0), mStaffrollEnd(0) {
     LoadTexPltt(data, 0, RoundUpToWord(GetFileDataSize(&framePlttFile)));
     EndLoadTexPltt();
     FreeBlock(data);
-    if (IsFileOpen(&framePlttFile) != 0) {
+    if (IsFileOpen(&framePlttFile) != FALSE) {
         FS_CloseFile(&framePlttFile);
     }
-    if (IsFileOpen(&frameFile) != 0) {
+    if (IsFileOpen(&frameFile) != FALSE) {
         FS_CloseFile(&frameFile);
     }
     InitAndOpenFile(&nameFile, "/staffroll/staffroll_name");
@@ -890,7 +890,7 @@ ModeStaffroll::ModeStaffroll() : mStaffrollFrames(0), mStaffrollEnd(0) {
     }
     mTextHeight = y;
     FreeBlock(nameData);
-    if (IsFileOpen(&nameFile) != 0) {
+    if (IsFileOpen(&nameFile) != FALSE) {
         FS_CloseFile(&nameFile);
     }
     // Set the list of backgrounds to its fixed size and fill it.
@@ -981,7 +981,7 @@ FactoryBase *ModeStaffroll::UpdateMode() {
                                       DivideFixed((mStaffrollFrames - STAFFROLL_SCROLL_FRAME) << 12, 0x01770000));
         // Finds the highest level that the recent microphone input reaches.
         for (loudness = 100; loudness > 0; loudness--) {
-            if (IsMicrophoneLoud(gMicrophoneHistory, loudness) != 0) {
+            if (IsMicrophoneLoud(gMicrophoneHistory, loudness) != FALSE) {
                 break;
             }
         }

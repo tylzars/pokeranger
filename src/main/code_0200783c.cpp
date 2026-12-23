@@ -41,7 +41,7 @@ void AdvanceBillboardAnimator(BillboardAnimator *anim) {
             frameIndex = &anim->mFrameIndex;
             for (; count < steps; count++) {
                 AdvanceBillboardAnim(anim->mBillboard);
-                if (IsAnimEnding(&anim->mBillboard->mAnim, anim->mBillboard->mData) != 0) {
+                if (IsAnimEnding(&anim->mBillboard->mAnim, anim->mBillboard->mData) != FALSE) {
                     anim->mFrameIndex = firstFrame;
                 } else {
                     *frameIndex = *frameIndex + 1;
@@ -59,7 +59,8 @@ void AdvanceBillboardAnimator(BillboardAnimator *anim) {
             } else {
                 // Stepping back past the start runs to the end first, to learn the length.
                 PlayerOffset playerOffset = (PlayerOffset) 0x2a0;
-                for (; IsAnimEnding((u8 *) anim->mBillboard + playerOffset, anim->mBillboard->mData) == 0; count++) {
+                for (; IsAnimEnding((u8 *) anim->mBillboard + playerOffset, anim->mBillboard->mData) == FALSE;
+                     count++) {
                     AdvanceBillboardAnim(anim->mBillboard);
                 }
                 anim->mFrameIndex = anim->mFrameIndex + steps;

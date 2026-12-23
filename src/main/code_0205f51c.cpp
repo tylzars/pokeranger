@@ -20,11 +20,11 @@ void StartWhiteSmoke(MapWeatherSet *view, Vec3 *position) {
 static inline BOOL IsSmokeMapWithoutExtras(MapParams *record) {
     if (record != NULL) {
         if (record->mExtrasDisabled != 0) {
-            return 1;
+            return TRUE;
         }
-        return 0;
+        return FALSE;
     }
-    return 0;
+    return FALSE;
 }
 
 void StartDarkGraySmoke(MapWeatherSet *view, Vec3 *position) {

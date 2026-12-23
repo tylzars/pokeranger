@@ -4,8 +4,8 @@
 #pragma thumb off
 
 BOOL IsBillboardEffectId(u32 effectId) {
-    if (IsPolygonEffectId(effectId) != 0) {
+    if (IsPolygonEffectId(effectId) != FALSE) {
         return FALSE;
     }
-    return IsSequenceEffectId(effectId) == 0;
+    return IsSequenceEffectId(effectId) == FALSE;
 }

@@ -287,7 +287,7 @@ void SaveMapCharacters(MapSpawnMgr *mgr, SaveData *saved, Map *map) {
         if (slot->mEnabled != 0) {
             CharacterHandle *handle = &slot->mCharacter;
             character = handle->GetCharacter();
-            if (TrySaveCharacter(mgr, saved, count, &mgr->mObjectSlots[j], character) != 0) {
+            if (TrySaveCharacter(mgr, saved, count, &mgr->mObjectSlots[j], character) != FALSE) {
                 count++;
             }
         }
@@ -297,7 +297,7 @@ void SaveMapCharacters(MapSpawnMgr *mgr, SaveData *saved, Map *map) {
         if (slot->mEnabled != 0) {
             CharacterHandle *handle = &slot->mCharacter;
             character = handle->GetCharacter();
-            if (TrySaveCharacter(mgr, saved, count, &mgr->mObjectSlots[k], character) != 0) {
+            if (TrySaveCharacter(mgr, saved, count, &mgr->mObjectSlots[k], character) != FALSE) {
                 count++;
             }
         }
@@ -307,7 +307,7 @@ void SaveMapCharacters(MapSpawnMgr *mgr, SaveData *saved, Map *map) {
         if (slot->mEnabled != 0) {
             CharacterHandle *handle = &slot->mCharacter;
             character = handle->GetCharacter();
-            if (TrySaveCharacter(mgr, saved, count, &mgr->mCharacterSlots[charIndex], character) != 0) {
+            if (TrySaveCharacter(mgr, saved, count, &mgr->mCharacterSlots[charIndex], character) != FALSE) {
                 count++;
             }
         }
@@ -315,7 +315,7 @@ void SaveMapCharacters(MapSpawnMgr *mgr, SaveData *saved, Map *map) {
     // Then come those that no spawn slot holds.
     for (player = map->mCharacterList.mFirst; player != NULL; player = player->mNextCharacter) {
         if (player->GetSpawnId() == -1 && player->GetCharacterKind() == 2) {
-            if (TrySaveCharacter(mgr, saved, count, NULL, player) != 0) {
+            if (TrySaveCharacter(mgr, saved, count, NULL, player) != FALSE) {
                 count++;
             }
         }
@@ -323,12 +323,12 @@ void SaveMapCharacters(MapSpawnMgr *mgr, SaveData *saved, Map *map) {
     for (pokemon = map->mPokemonList.mFirst; pokemon != NULL; pokemon = pokemon->mNext) {
         if (pokemon->GetSpawnId() == -1) {
             if (pokemon->GetCharacterKind() == 3) {
-                if (TrySaveCharacter(mgr, saved, count, NULL, pokemon) != 0) {
+                if (TrySaveCharacter(mgr, saved, count, NULL, pokemon) != FALSE) {
                     count++;
                 }
             } else if (pokemon->GetCharacterKind() == 4) {
                 if (pokemon->GetMemberIndex() == 255) {
-                    if (TrySaveCharacter(mgr, saved, count, NULL, pokemon) != 0) {
+                    if (TrySaveCharacter(mgr, saved, count, NULL, pokemon) != FALSE) {
                         count++;
                     }
                 }
@@ -337,14 +337,14 @@ void SaveMapCharacters(MapSpawnMgr *mgr, SaveData *saved, Map *map) {
     }
     for (yakumono = map->mYakumonoList.mHead; yakumono != NULL; yakumono = yakumono->mNext) {
         if (yakumono->GetSpawnId() == -1 && yakumono->GetCharacterKind() == 5) {
-            if (TrySaveCharacter(mgr, saved, count, NULL, yakumono) != 0) {
+            if (TrySaveCharacter(mgr, saved, count, NULL, yakumono) != FALSE) {
                 count++;
             }
         }
     }
     for (item = map->mItemList.mHead; item != NULL; item = item->mNext) {
         if (item->GetSpawnId() == -1 && item->GetCharacterKind() == 6) {
-            if (TrySaveCharacter(mgr, saved, count, NULL, item) != 0) {
+            if (TrySaveCharacter(mgr, saved, count, NULL, item) != FALSE) {
                 count++;
             }
         }
@@ -637,7 +637,7 @@ Character *GetSpawnedCharacter(MapSpawnMgr *mgr, s32 spawnId) {
             MapSpawnSlot *slot = &mgr->mCharacterSlots[i];
             MapSpawnSlot *slots = mgr->mCharacterSlots;
             if (spawnId == slot->mSpawnId) {
-                character = IsCharacterHandleValid(&slots[i].mCharacter) != 0 ? slot->mCharacter.mCharacter : NULL;
+                character = IsCharacterHandleValid(&slots[i].mCharacter) != FALSE ? slot->mCharacter.mCharacter : NULL;
                 break;
             }
         }
@@ -801,7 +801,7 @@ s32 GetMapFgmScaledVolume(MapFgmHandle *handle) {
 
 BOOL MapFgmHandle::Play(s32 soundId) {
     TryAddMapFgmHandle(this);
-    if (HSN::FgmHandle::Play(soundId) != 0) {
+    if (HSN::FgmHandle::Play(soundId) != FALSE) {
         HSN::FgmHandle::SetVolume(GetMapFgmScaledVolume(this));
         return TRUE;
     }
@@ -810,7 +810,7 @@ BOOL MapFgmHandle::Play(s32 soundId) {
 
 BOOL MapFgmHandle::Replay(s32 soundId) {
     TryAddMapFgmHandle(this);
-    if (HSN::FgmHandle::Replay(soundId) != 0) {
+    if (HSN::FgmHandle::Replay(soundId) != FALSE) {
         HSN::FgmHandle::SetVolume(GetMapFgmScaledVolume(this));
         return TRUE;
     }

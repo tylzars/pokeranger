@@ -132,7 +132,7 @@ PokemonDataTable::~PokemonDataTable() {
 }
 
 BOOL IsAllowedSpecies(PokemonDataTable *table, s32 species) {
-    if (IsExcludedSpecies(table, species) == 0) {
+    if (IsExcludedSpecies(table, species) == FALSE) {
         return TRUE;
     }
     return FALSE;

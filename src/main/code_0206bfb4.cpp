@@ -58,7 +58,7 @@ void DrawEffect(EffectControl *effect, s32 tint) {
     if (effect->mState == EFFECT_STATE_FREE) {
         return;
     }
-    if (IsEffectInViewOrCull(effect) == 0) {
+    if (IsEffectInViewOrCull(effect) == FALSE) {
         return;
     }
     alpha = GetEffectBaseAlpha(effect);

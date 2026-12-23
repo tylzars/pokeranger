@@ -64,7 +64,7 @@ void CollideWithFollowing(CollCommon *object) {
         s32 typeBits = object->mKindBits | other->mKindBits;
         // Two pairs of object kinds allow some slack in height.
         if (typeBits == 0x21) {
-            if (IsOverlappingWithHeightSlack(shape, &other->mShape, COLLISION_HEIGHT_SLACK) == 0) {
+            if (IsOverlappingWithHeightSlack(shape, &other->mShape, COLLISION_HEIGHT_SLACK) == FALSE) {
                 continue;
             }
             if ((other->mKindBits & object->mTargetMask) != 0) {
@@ -74,7 +74,7 @@ void CollideWithFollowing(CollCommon *object) {
                 other->func_v2(object);
             }
         } else if (typeBits == 0x24) {
-            if (IsOverlappingWithHeightSlack(shape, &other->mShape, COLLISION_HEIGHT_SLACK) == 0) {
+            if (IsOverlappingWithHeightSlack(shape, &other->mShape, COLLISION_HEIGHT_SLACK) == FALSE) {
                 continue;
             }
             if ((other->mKindBits & object->mTargetMask) != 0) {
@@ -84,7 +84,7 @@ void CollideWithFollowing(CollCommon *object) {
                 other->func_v2(object);
             }
         } else {
-            if (DoShapesOverlap(shape, &other->mShape) == 0) {
+            if (DoShapesOverlap(shape, &other->mShape) == FALSE) {
                 continue;
             }
             if ((other->mKindBits & object->mTargetMask) != 0) {
@@ -131,7 +131,7 @@ BOOL PushOutOfCharacters(CollCommon &object, Vec3 *newPosition, Vec3 *pushedPosi
         if ((owner->mCharacterFlags & CHARACTER_FLAGS_HIDDEN) != 0) {
             continue;
         }
-        if (owner->IsHiddenOutOfPlay() != 0) {
+        if (owner->IsHiddenOutOfPlay() != FALSE) {
             continue;
         }
         if (other->mKindBits != 2) {
@@ -156,7 +156,7 @@ BOOL PushOutOfCharacters(CollCommon &object, Vec3 *newPosition, Vec3 *pushedPosi
         if (ownerPosition.z - ownerPrevPosition.z != 0) {
             continue;
         }
-        if (IsOverlappingFlat(&object.mShape, &other->mShape) == 0) {
+        if (IsOverlappingFlat(&object.mShape, &other->mShape) == FALSE) {
             continue;
         }
         toNew = *newPosition;

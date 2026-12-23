@@ -137,13 +137,13 @@ WarningTitleBillboard *WarningTitleBillboard::Load(WarningTitleTexFormat format,
         EndLoadTexPltt();
         gWarningTitleIntro->mNextPlttOffset += plttSize;
         FreeBlock(palette);
-        if (IsFileOpen(&plttFile) != 0) {
+        if (IsFileOpen(&plttFile) != FALSE) {
             FS_CloseFile(&plttFile);
         }
     }
     gWarningTitleIntro->mNextTexOffset += texSize;
     FreeBlock(texels);
-    if (IsFileOpen(&texFile) != 0) {
+    if (IsFileOpen(&texFile) != FALSE) {
         FS_CloseFile(&texFile);
     }
     return this;
@@ -1164,13 +1164,13 @@ void WarningTitleAnim::Update() {
         if ((lastFrames - 1) / 0xc6c != (mElapsedFrames - 1) / 0xc6c) {
             mStreamFadeTimer = 60;
         }
-        if (IsSharedStreamPlaying(&mStreamSoundOwner) == 0 && (lastFrames - 1) % 0xc6c < 0x168 &&
+        if (IsSharedStreamPlaying(&mStreamSoundOwner) == FALSE && (lastFrames - 1) % 0xc6c < 0x168 &&
             (mElapsedFrames - 1) % 0xc6c >= 0x168) {
             mStreamRequested = TRUE;
             mStreamFadeTimer = 0;
             mStreamVolume = 0x7f;
         }
-    } else if (mStreamRestartBlocked == 0 && IsSharedStreamPlaying(&mStreamSoundOwner) == 0 &&
+    } else if (mStreamRestartBlocked == 0 && IsSharedStreamPlaying(&mStreamSoundOwner) == FALSE &&
                mElapsedFrames % 0xc6c > 13) {
         mStreamRequested = TRUE;
         mStreamFadeTimer = 0;

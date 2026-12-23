@@ -87,28 +87,28 @@ void Player::UpdateSounds() {
             s32 motion = mMotion;
             s32 playRate = mAnimator.mPlayRate;
             if (motion == PLAYER_MOTION_WALK) {
-                if (PassesFrame(prevFrame, frame, playRate, 0x9000) != 0 ||
-                    PassesFrame(prevFrame, frame, playRate, 0x1d000) != 0) {
+                if (PassesFrame(prevFrame, frame, playRate, 0x9000) != FALSE ||
+                    PassesFrame(prevFrame, frame, playRate, 0x1d000) != FALSE) {
                     playStep = TRUE;
                 }
             } else if (motion == PLAYER_MOTION_RUN) {
-                if (PassesFrame(prevFrame, frame, playRate, 0xc000) != 0 ||
-                    PassesFrame(prevFrame, frame, playRate, 0x20000) != 0) {
+                if (PassesFrame(prevFrame, frame, playRate, 0xc000) != FALSE ||
+                    PassesFrame(prevFrame, frame, playRate, 0x20000) != FALSE) {
                     playStep = TRUE;
                 }
             } else if (motion == PLAYER_MOTION_RIDE_WALK) {
                 switch (*(s32 *) &mRideKind) {
                     case 1:
                     case 2:
-                        if (PassesFrame(prevFrame, frame, playRate, 0xa000) != 0 ||
-                            PassesFrame(prevFrame, frame, playRate, 0x18000) != 0) {
+                        if (PassesFrame(prevFrame, frame, playRate, 0xa000) != FALSE ||
+                            PassesFrame(prevFrame, frame, playRate, 0x18000) != FALSE) {
                             playStep = TRUE;
                             soundId = GetStepFgm(ground);
                         }
                 }
             } else if (motion == PLAYER_MOTION_LADDER) {
-                if (PassesFrame(prevFrame, frame, playRate, 0x8000) != 0 ||
-                    PassesFrame(prevFrame, frame, playRate, 0x19000) != 0) {
+                if (PassesFrame(prevFrame, frame, playRate, 0x8000) != FALSE ||
+                    PassesFrame(prevFrame, frame, playRate, 0x19000) != FALSE) {
                     soundId = GetLadderStepFgm(ground);
                     if (soundId != 0) {
                         playStep = TRUE;
@@ -128,7 +128,7 @@ void Player::UpdateSounds() {
     MapFgmHandle *stateFgmHandle = &mFgmHandles[1];
     // A second channel holds the sound that goes with the current state.
     if (mState == PLAYER_STATE_AUTO_RUN) {
-        if (stateFgmHandle->IsNotPlayingNumber(97) != 0) {
+        if (stateFgmHandle->IsNotPlayingNumber(97) != FALSE) {
             stateFgmHandle->Stop(0);
             stateFgmHandle->Play(97);
             mStateFgmId = 97;
@@ -145,18 +145,18 @@ void Player::UpdateSounds() {
                 move.y = 0;
                 NormalizeVec(&move);
                 if (VEC_DotProduct(&facing, &move) < 0) {
-                    if (stateFgmHandle->IsNotPlayingNumber(99) != 0) {
+                    if (stateFgmHandle->IsNotPlayingNumber(99) != FALSE) {
                         stateFgmHandle->Stop(0);
                         stateFgmHandle->Play(99);
                         mStateFgmId = 99;
                     }
-                } else if (stateFgmHandle->IsPlaying() != 0) {
+                } else if (stateFgmHandle->IsPlaying() != FALSE) {
                     stateFgmHandle->Stop(0);
                     mStateFgmId = 0;
                 }
             }
         }
-    } else if (stateFgmHandle->IsPlaying() != 0) {
+    } else if (stateFgmHandle->IsPlaying() != FALSE) {
         stateFgmHandle->Stop(0);
         mStateFgmId = 0;
     }
@@ -167,7 +167,7 @@ void Player::UpdateSounds() {
             mStateFgmId = 71;
             loopSound->Play(mStateFgmId);
             mRideFgmFrames = 0;
-        } else if (loopSound->IsPlayingNumber(mStateFgmId) == 0) {
+        } else if (loopSound->IsPlayingNumber(mStateFgmId) == FALSE) {
             loopSound->Play(mStateFgmId);
             mRideFgmFrames = 0;
         }

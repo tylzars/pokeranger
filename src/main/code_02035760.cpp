@@ -76,7 +76,7 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
             } else {
                 timerOrHeading = 120;
             }
-            if (IsCaptureRollWon() != 0) {
+            if (IsCaptureRollWon() != FALSE) {
                 mCaptureSucceeded = 1;
                 timerOrHeading = 120;
                 if (GetCharacterId() == 139) {
@@ -88,7 +88,7 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
             break;
         case 1:
             UpdateWobble();
-            if (IsFullyInView(this) != 0) {
+            if (IsFullyInView(this) != FALSE) {
                 if (mStateTimer == 0) {
                     mStep = 2;
                 }
@@ -161,11 +161,11 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
                 mHidden = 0;
                 mStep = 30;
             } else if (GetNoInKind() != 82) {
-                if (IsInView() != 0) {
+                if (IsInView() != FALSE) {
                     mHidden = 0;
                 } else {
                     mHidden = 1;
-                    if (IsSpecies230To235() != 0 && GetCapturePercent() >= 100 && GetAnimation() != 6) {
+                    if (IsSpecies230To235() != FALSE && GetCapturePercent() >= 100 && GetAnimation() != 6) {
                         value = GetFacing();
                         if (value == 1) {
                             value = 0;
@@ -189,7 +189,7 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
             if (hopPosition.y <= 0) {
                 hopPosition.y = 0;
                 mStep = 35;
-                if (IsSpecies230To235() != 0 && GetCapturePercent() >= 100) {
+                if (IsSpecies230To235() != FALSE && GetCapturePercent() >= 100) {
                     SetAnimation(1);
                     mStep = 31;
                 }
@@ -198,13 +198,13 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
             break;
         }
         case 31:
-            if (IsAnimEnding(&mAnim, mData) != 0) {
+            if (IsAnimEnding(&mAnim, mData) != FALSE) {
                 SetAnimation(7);
                 mStep = 35;
             }
             break;
         case 35:
-            if (mAccessMap->IsCaptureActive() != 0) {
+            if (mAccessMap->IsCaptureActive() != FALSE) {
                 position = GetShapePosition();
                 Map *map = gMapMgr->mCurrentMap;
                 if (map != 0) {
@@ -216,12 +216,12 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
             mCaptureRingVisible = 0;
             mFgmHandle[0].Play(6);
             mStep = 40;
-            if (IsSpecies230To235() != 0 && GetCapturePercent() >= 100) {
+            if (IsSpecies230To235() != FALSE && GetCapturePercent() >= 100) {
                 mStep = 36;
             }
             break;
         case 36:
-            if (IsAnimEnding(&mAnim, mData) != 0) {
+            if (IsAnimEnding(&mAnim, mData) != FALSE) {
                 mStep = 40;
             }
             break;
@@ -262,7 +262,7 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
             break;
         case 52:
             position = GetPosition();
-            if (position->y > 0x1a000 && HasRisenOutOfView(this) != 0) {
+            if (position->y > 0x1a000 && HasRisenOutOfView(this) != FALSE) {
                 if (mSegmentChain != 0) {
                     for (i = 0; (u32) i < ((const SegmentChain *) mSegmentChain)->mData->mSegmentCount; i++) {
                         SegmentChain *chain = mSegmentChain;
@@ -277,12 +277,12 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
                 risePosition.y = risePosition.y + mVelocityY;
                 SetPosition(&risePosition);
                 if (GetNoInKind() != 82) {
-                    mHidden = IsInView() == 0 ? 1 : 0;
+                    mHidden = IsInView() == FALSE ? 1 : 0;
                 }
             }
             break;
         case 53: {
-            if (IsInView() == 0) {
+            if (IsInView() == FALSE) {
                 mStep = 60;
                 break;
             }

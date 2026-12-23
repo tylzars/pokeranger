@@ -210,7 +210,7 @@ BOOL IsMenuOpenAllowed(Player *character) {
             isBlocked = 0;
         }
         if (isBlocked != 0) {
-            return 0;
+            return FALSE;
         }
     }
     EnumInt state = (EnumInt) character->mState;
@@ -228,7 +228,7 @@ BOOL IsTouchAllowed(Player *character) {
             isBlocked = 0;
         }
         if (isBlocked != 0) {
-            return 0;
+            return FALSE;
         }
     }
     EnumInt state = (EnumInt) character->mState;
@@ -240,7 +240,7 @@ BOOL IsMemberRecallAllowed(Player *character) {
     if (character->mAccessMap != NULL) {
         record = character->mAccessMap->mParams;
         if ((record != NULL ? record->mPlayerActionsDisabled != 0 : 0) != 0) {
-            return 0;
+            return FALSE;
         }
     }
     EnumInt state = (EnumInt) character->mState;
@@ -858,7 +858,7 @@ BOOL Player::ApplyMotion(s32 motion) {
 
 void Player::SetMotion(s32 motion) {
     if (mMotion != motion) {
-        if (ApplyMotion(motion) != 0) {
+        if (ApplyMotion(motion) != FALSE) {
             ResetOccasionalMotionTimer(motion);
         }
         mMotion = motion;
@@ -879,16 +879,16 @@ void Player::ResetOccasionalMotionTimer(s32 motion) {
 void Player::UpdateOccasionalMotion() {
     s32 occasionalMotion;
     if (mOccasionalMotion != 0) {
-        if (IsAnimEnding(&mAnim, mData) != 0) {
+        if (IsAnimEnding(&mAnim, mData) != FALSE) {
             ApplyMotion(mMotion);
             ResetOccasionalMotionTimer(mMotion);
         }
     } else if (mOccasionalMotionTimer != 0) {
-        if (IsOccasionalMotionAllowed() != 0) {
+        if (IsOccasionalMotionAllowed() != FALSE) {
             mOccasionalMotionTimer = mOccasionalMotionTimer - 1;
             if (mOccasionalMotionTimer == 0) {
                 occasionalMotion = GetOccasionalMotion(mMotion);
-                if (ApplyMotion(occasionalMotion) != 0) {
+                if (ApplyMotion(occasionalMotion) != FALSE) {
                     mOccasionalMotion = occasionalMotion;
                 }
             }
@@ -969,7 +969,7 @@ BOOL Player::SetupFallPastCells() {
     probe.mRadius = AdjustProbeRadius(probe, probe.mUnroundedRadius);
     probe.mCollisionMask.mCollision = 246;
     for (j = 0; j < 20; j++) {
-        if (IsProbeAreaFree(probe, &landingSpot) != 0) {
+        if (IsProbeAreaFree(probe, &landingSpot) != FALSE) {
             break;
         }
         landingSpot.z = landingSpot.z + 0x200;
@@ -1015,15 +1015,15 @@ BOOL Player::SetupJump(s32 cellsX, s32 cellsZ, s32 jumpKind) {
     // Each try also looks at two spots shifted along Z, then moves on by half a cell.
     for (i = 0; i < 24; i++) {
         CopyVec(&spot, &target);
-        if (IsProbeAreaFree(*this, &spot) != 0) {
+        if (IsProbeAreaFree(*this, &spot) != FALSE) {
             break;
         }
         spot.z += mPlayerParams->mJumpData[mJumpKind].mShiftCellsZ << 12;
-        if (IsProbeAreaFree(*this, &spot) != 0) {
+        if (IsProbeAreaFree(*this, &spot) != FALSE) {
             break;
         }
         spot.z += mPlayerParams->mJumpData[mJumpKind].mShiftCellsZ << 13;
-        if (IsProbeAreaFree(*this, &spot) != 0) {
+        if (IsProbeAreaFree(*this, &spot) != FALSE) {
             break;
         }
         AddToVec(&target, step);
@@ -1054,7 +1054,7 @@ BOOL Player::SetupJumpDown() {
     s32 i;
     for (i = 0; i < 72; i++) {
         CopyVec(&spot, &target);
-        if (IsProbeAreaFree(*this, &spot) != 0) {
+        if (IsProbeAreaFree(*this, &spot) != FALSE) {
             break;
         }
         AddToVec(&target, step);
@@ -1317,7 +1317,7 @@ BOOL Player::TryStartJump() {
                 angleDiff = -angleDiff;
             }
             if (angleDiff < mPlayerParams->mJumpData[0].mAngleLimit * 7 && GetCharacterMoveY(this) < -0x2aa &&
-                SetupJump(0, 1, 0) != 0) {
+                SetupJump(0, 1, 0) != FALSE) {
                 SetHeading(0x3244);
                 EnterJumpStartState();
                 return TRUE;
@@ -1328,7 +1328,7 @@ BOOL Player::TryStartJump() {
                 angleDiff = -angleDiff;
             }
             if (angleDiff < mPlayerParams->mJumpData[0].mAngleLimit * 7 && GetCharacterMoveX(this) > 0x2aa &&
-                SetupJump(1, 0, 0) != 0) {
+                SetupJump(1, 0, 0) != FALSE) {
                 SetHeading(-0x1922);
                 EnterJumpStartState();
                 return TRUE;
@@ -1339,7 +1339,7 @@ BOOL Player::TryStartJump() {
                 angleDiff = -angleDiff;
             }
             if (angleDiff < mPlayerParams->mJumpData[0].mAngleLimit * 7 && GetCharacterMoveX(this) < -0x2aa &&
-                SetupJump(-1, 0, 0) != 0) {
+                SetupJump(-1, 0, 0) != FALSE) {
                 SetHeading(0x1922);
                 EnterJumpStartState();
                 return TRUE;
@@ -1350,7 +1350,7 @@ BOOL Player::TryStartJump() {
                 angleDiff = -angleDiff;
             }
             if (angleDiff < mPlayerParams->mJumpData[1].mAngleLimit * 7 && GetCharacterMoveY(this) < -0x2aa &&
-                SetupJump(0, 1, 1) != 0) {
+                SetupJump(0, 1, 1) != FALSE) {
                 SetHeading(0x3244);
                 EnterJumpStartState();
                 return TRUE;
@@ -1361,7 +1361,7 @@ BOOL Player::TryStartJump() {
                 angleDiff = -angleDiff;
             }
             if (angleDiff < mPlayerParams->mJumpData[1].mAngleLimit * 7 && GetCharacterMoveX(this) > 0x2aa &&
-                SetupJump(1, 0, 1) != 0) {
+                SetupJump(1, 0, 1) != FALSE) {
                 SetHeading(-0x1922);
                 EnterJumpStartState();
                 return TRUE;
@@ -1372,7 +1372,7 @@ BOOL Player::TryStartJump() {
                 angleDiff = -angleDiff;
             }
             if (angleDiff < mPlayerParams->mJumpData[1].mAngleLimit * 7 && GetCharacterMoveX(this) < -0x2aa &&
-                SetupJump(-1, 0, 1) != 0) {
+                SetupJump(-1, 0, 1) != FALSE) {
                 SetHeading(0x1922);
                 EnterJumpStartState();
                 return TRUE;
@@ -1399,7 +1399,7 @@ BOOL Player::TryJumpDown() {
         if (angleDiff < 0) {
             angleDiff = -angleDiff;
         }
-        if (angleDiff < 210 && GetCharacterMoveY(this) < -682 && SetupJumpDown() != 0) {
+        if (angleDiff < 210 && GetCharacterMoveY(this) < -682 && SetupJumpDown() != FALSE) {
             SetHeading(0x3244);
             EnterJumpDownState();
             return TRUE;
@@ -1415,7 +1415,7 @@ BOOL Player::TryStartFall() {
     if (mFallDisabled != 0) {
         return FALSE;
     }
-    if (mTerrainEnabled != 0 && mState != PLAYER_STATE_LANDING && (mCollisionBits & 0x40) && SetupFall() != 0) {
+    if (mTerrainEnabled != 0 && mState != PLAYER_STATE_LANDING && (mCollisionBits & 0x40) && SetupFall() != FALSE) {
         EnterFallState();
         return TRUE;
     }
@@ -1426,7 +1426,7 @@ BOOL Player::IsAtLadderTop() {
     Vec3 topSpot = *GetPosition();
     topSpot.z -= 0x4000;
     if ((GetProbeNonFlowCollisionAt(*this, &topSpot) & 0x90) == 0) {
-        if (IsProbeAreaFree(*this, &topSpot) != 0) {
+        if (IsProbeAreaFree(*this, &topSpot) != FALSE) {
             return TRUE;
         }
     }
@@ -1477,7 +1477,7 @@ BOOL Player::TryUseLadder() {
         if (mCollisionBits & 4) {
             return FALSE;
         }
-        if (IsOffLadder(this) == 0) {
+        if (IsOffLadder(this) == FALSE) {
             if (mSpawnedOnLadder != 0) {
                 FaceDownAndDisableTurn();
                 EnterLadderState();
@@ -1501,7 +1501,7 @@ BOOL Player::TryUseLadder() {
                     gModeMgr->RequestRecall(mPartyIndex);
                     EnterLadderDownWaitState();
                 } else {
-                    if (gModeMgr->IsDraggingOrHelping() != 0) {
+                    if (gModeMgr->IsDraggingOrHelping() != FALSE) {
                         return FALSE;
                     }
                     gModeMgr->RequestRecall(mPartyIndex);
@@ -1636,7 +1636,7 @@ void Player::ApplyHitArea(HitArea *area) {
     areaPosition.z = area->mPos.z;
     SubtractFromVec(&push, areaPosition);
     if (knockedBack != 0) {
-        if (IsZeroVec(&push) == 0) {
+        if (IsZeroVec(&push) == FALSE) {
             ResizeVec(&push, (mPlayerParams->mKnockbackSpeed << 12) / 100);
         }
         push.y = (mPlayerParams->mKnockbackRiseSpeed << 9) / 60;
@@ -1655,7 +1655,7 @@ void Player::ApplyHitArea(HitArea *area) {
             mInvincible = 0;
         }
     } else if (statused != 0) {
-        if (IsZeroVec(&push) == 0) {
+        if (IsZeroVec(&push) == FALSE) {
             ResizeVec(&push, (mPlayerParams->mStatusHitSpeed << 12) / 100);
         }
         push.y = (mPlayerParams->mStatusHitRiseSpeed << 9) / 60;
@@ -1673,7 +1673,7 @@ void Player::ApplyHitArea(HitArea *area) {
             mInvincible = 0;
         }
     } else if (pushedBack != 0) {
-        if (IsZeroVec(&push) == 0) {
+        if (IsZeroVec(&push) == FALSE) {
             ResizeVec(&push, 0x199);
         }
         push.y = 0x300;
@@ -1732,11 +1732,11 @@ BOOL Player::TryStartTalkOrScript(s32 playerIndex) {
     s32 scriptId;
     s32 talkId;
     if (mKind == 2) {
-        if (IsCharacterOnScreen(this) == 0) {
+        if (IsCharacterOnScreen(this) == FALSE) {
             return FALSE;
         }
     }
-    if ((this)->Character::TryStartTalkOrScript(playerIndex) != 0) {
+    if ((this)->Character::TryStartTalkOrScript(playerIndex) != FALSE) {
         return TRUE;
     }
     if (mKind != 1 && mKind == 2) {

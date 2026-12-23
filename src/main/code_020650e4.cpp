@@ -8,7 +8,7 @@
 BOOL IsOverlappingFlat(CollisionShape *shape, CollisionShape *other) {
     Vec3 delta;
     s32 extentSum = shape->mScaledExtent + other->mScaledExtent;
-    if (TryGetShapeOffset(shape, &delta, other, extentSum) == 0) {
+    if (TryGetShapeOffset(shape, &delta, other, extentSum) == FALSE) {
         return FALSE;
     }
     delta.y = 0;
@@ -18,7 +18,7 @@ BOOL IsOverlappingFlat(CollisionShape *shape, CollisionShape *other) {
 BOOL IsOverlappingWithHeightSlack(CollisionShape *shape, CollisionShape *other, s32 heightSlack) {
     Vec3 delta;
     s32 extentSum = shape->mScaledExtent + other->mScaledExtent;
-    if (TryGetShapeOffset(shape, &delta, other, extentSum) == 0) {
+    if (TryGetShapeOffset(shape, &delta, other, extentSum) == FALSE) {
         return FALSE;
     }
     if (delta.y < 0) {

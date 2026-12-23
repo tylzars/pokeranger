@@ -56,7 +56,7 @@ void Pokemon::UpdateSpawnPairState(Vec3 *velocity) {
             mStep = 1;
             break;
         case 1:
-            if (IsAnimEnding(&mAnim, mData) != 0) {
+            if (IsAnimEnding(&mAnim, mData) != FALSE) {
                 mHidden = 1;
                 SetCollisionEnabled(0);
                 mStateTimer = 30;
@@ -92,7 +92,7 @@ void Pokemon::UpdateSpawnPairState(Vec3 *velocity) {
             }
             break;
         case 12:
-            if (IsAnimEnding(&mAnim, mData) != 0) {
+            if (IsAnimEnding(&mAnim, mData) != FALSE) {
                 SetAnimation(0);
                 SetCollisionEnabled(1);
                 time = mNoActionTimer;
@@ -132,7 +132,7 @@ void Pokemon::UpdateCirclingState(Vec3 *velocity) {
             break;
 
         case 1:
-            if (IsAnimEnding(&mAnim, mData) != 0) {
+            if (IsAnimEnding(&mAnim, mData) != FALSE) {
                 SetAnimation(3);
                 mAttackStrength = mRecord->mAttackParams->mAttackStrength;
                 mHitKind = 2;
@@ -184,7 +184,7 @@ void Pokemon::UpdateCirclingState(Vec3 *velocity) {
             break;
 
         case 3:
-            if (IsAnimEnding(&mAnim, mData) != 0) {
+            if (IsAnimEnding(&mAnim, mData) != FALSE) {
                 StopRecordEffect();
                 time = mNoActionTimer;
                 if (time < 240) {
@@ -210,7 +210,7 @@ void Pokemon::UpdateHiddenRunState(Vec3 *velocity) {
             mStep = 1;
             break;
         case 1:
-            if (IsAnimEnding(&mAnim, mData) != 0) {
+            if (IsAnimEnding(&mAnim, mData) != FALSE) {
                 const Vec3 &point = PickWanderPoint(this);
                 mTarget.x = point.x;
                 mTarget.y = point.y;
@@ -229,7 +229,7 @@ void Pokemon::UpdateHiddenRunState(Vec3 *velocity) {
             }
             break;
         case 3:
-            if (IsAnimEnding(&mAnim, mData) != 0) {
+            if (IsAnimEnding(&mAnim, mData) != FALSE) {
                 SetCollisionEnabled(1);
                 time = mNoActionTimer;
                 if (time < 240) {
@@ -250,8 +250,8 @@ void Pokemon::UpdateTransformState(Vec3 *velocity) {
             mStep = 1;
             return;
         case 1:
-            if (IsAnimEnding(&mAnim, mData) != 0) {
-                if (IsCharacterHandleValid(&mOtherObject) != 0) {
+            if (IsAnimEnding(&mAnim, mData) != FALSE) {
+                if (IsCharacterHandleValid(&mOtherObject) != FALSE) {
                     SetPokemonSpecies(this, mOtherObject.GetCharacter()->GetCharacterId());
                     SetAnimation(0);
                     mTransformed = 1;
@@ -332,7 +332,7 @@ void Pokemon::UpdateShakeState(Vec3 *velocity) {
             mStep = 2;
             return;
         case 1:
-            if (IsAnimEnding(&mAnim, mData) != 0) {
+            if (IsAnimEnding(&mAnim, mData) != FALSE) {
                 SetAnimation(5);
                 mStep = 2;
                 return;
@@ -346,7 +346,7 @@ void Pokemon::UpdateShakeState(Vec3 *velocity) {
             mStep = 3;
             return;
         case 3:
-            if (IsAnimEnding(&mAnim, mData) != 0) {
+            if (IsAnimEnding(&mAnim, mData) != FALSE) {
                 SetAnimation(0);
                 time = mNoActionTimer;
                 if (time < 30) {
@@ -410,7 +410,7 @@ void Pokemon::UpdateDropShakeState(Vec3 *velocity) {
             }
             break;
         case 10:
-            if (IsAnimEnding(&mAnim, mData) != 0) {
+            if (IsAnimEnding(&mAnim, mData) != FALSE) {
                 PlaySpeciesStreamSound();
                 SetAnimation(5);
                 StartMapShake(1);
@@ -420,7 +420,7 @@ void Pokemon::UpdateDropShakeState(Vec3 *velocity) {
             break;
         case 100:
             mHitsLineAnywhere = 1;
-            if (IsAnimEnding(&mAnim, mData) != 0) {
+            if (IsAnimEnding(&mAnim, mData) != FALSE) {
                 SetAnimation(0);
                 time = mNoActionTimer;
                 if (time < 30) {
@@ -461,7 +461,7 @@ void Pokemon::UpdatePulseKiriOnState(Vec3 *velocity) {
             mStep = 1;
             break;
         case 1:
-            if (IsAnimEnding(&mAnim, mData) != 0) {
+            if (IsAnimEnding(&mAnim, mData) != FALSE) {
                 weather = &mAccessMap->mWeather;
                 if (weather->mPulseKiriOn == 0) {
                     SetMapWeatherPulseKiri(weather, 1, 60);
@@ -520,7 +520,7 @@ void Pokemon::UpdatePulseKiriOffState(Vec3 *velocity) {
                 mHeading = GetFacingHeading(facing);
                 mStateTimer = 20;
             }
-            if (IsAnimEnding(&mAnim, mData) != 0) {
+            if (IsAnimEnding(&mAnim, mData) != FALSE) {
                 mStateCounter--;
                 if (mStateCounter <= 0) {
                     time = mNoActionTimer;
@@ -561,7 +561,7 @@ void Pokemon::UpdateTurningEffectState(Vec3 *velocity) {
                 mHeading = GetFacingHeading(facing);
                 mStateTimer = 20;
             }
-            if (IsAnimEnding(&mAnim, mData) != 0) {
+            if (IsAnimEnding(&mAnim, mData) != FALSE) {
                 mStateCounter--;
                 if (mStateCounter <= 0) {
                     s32 time = GetNoActionTime();
@@ -700,7 +700,7 @@ void Pokemon::UpdateRandomEffectState(Vec3 *velocity) {
             }
             break;
         case 10:
-            if (IsAnimEnding(&mAnim, mData) != 0) {
+            if (IsAnimEnding(&mAnim, mData) != FALSE) {
                 mSpeciesTimerExpired = 0;
                 choice = MapRandomBelow(3);
                 if (choice == mPrevEffectChoice) {
@@ -759,7 +759,7 @@ void Pokemon::UpdateStartEffectSeriesState(Vec3 *velocity) {
             mStep = 1;
             break;
         case 1:
-            if (IsAnimEnding(&mAnim, mData) != 0) {
+            if (IsAnimEnding(&mAnim, mData) != FALSE) {
                 mEffectSeriesInterval = 75;
                 mEffectSeriesTimer = 1;
                 SetAnimation(0);
@@ -788,7 +788,7 @@ void Pokemon::UpdateSpawnFlanksState(Vec3 *velocity) {
             mStep = 1;
             break;
         case 1:
-            if (IsAnimEnding(&mAnim, mData) != 0) {
+            if (IsAnimEnding(&mAnim, mData) != FALSE) {
                 SetVec(&leftPoint, focusX - spacing, 0, focusZ);
                 spawned =
                     SpawnPokemonFromCharacter(this, 82, &leftPoint, WrapRadians(GetPointHeading(&leftPoint) + 12868));
@@ -868,7 +868,7 @@ void Pokemon::UpdateAimedEffectState(Vec3 *velocity) {
             mStep = 1;
             break;
         case 1:
-            if (IsAnimEnding(&mAnim, mData) != 0) {
+            if (IsAnimEnding(&mAnim, mData) != FALSE) {
                 if (GetCharacterId() == 141) {
                     mSpeciesTimer = 420;
                 } else {
@@ -914,9 +914,9 @@ void Pokemon::UpdateTouchArea() {
         x = 0;
         y = 0;
         z = 0;
-        if (IsLargeSize() != 0) {
+        if (IsLargeSize() != FALSE) {
             extent = 24;
-        } else if (IsSmallSize() != 0) {
+        } else if (IsSmallSize() != FALSE) {
             extent = 10;
         } else {
             extent = 16;

@@ -140,7 +140,7 @@ void Player::UpdateAnim() {
     if (mUpdateHeld != 0) {
         return;
     }
-    if (mKind == 2 && mState == PLAYER_STATE_REST && IsInView() == 0) {
+    if (mKind == 2 && mState == PLAYER_STATE_REST && IsInView() == FALSE) {
         return;
     }
     AdvanceBillboardAnimator(&mAnimator);
@@ -156,7 +156,7 @@ void UpdateCharacterAfterMove(Player *character) {
     Vec3 position;
     Player *actor;
     actor = character;
-    if (ShouldSkipUpdate(actor) != 0) {
+    if (ShouldSkipUpdate(actor) != FALSE) {
         return;
     }
     (character)->Character::UpdateBillboardPosition();
@@ -226,7 +226,7 @@ void UpdateCharacterAfterMove(Player *character) {
             }
         }
     } else if (character->mKind == 2) {
-        if (actor->GetMemberIndex() == 255 || character->mControl != NULL || character->IsInView() != 0) {
+        if (actor->GetMemberIndex() == 255 || character->mControl != NULL || character->IsInView() != FALSE) {
             character->mRecallTimer = MEMBER_RECALL_DELAY_FRAMES;
             return;
         }
@@ -244,7 +244,7 @@ void UpdateCharacterAfterMove(Player *character) {
         if (player == NULL) {
             return;
         }
-        if (IsMemberRecallAllowed(player) == 0) {
+        if (IsMemberRecallAllowed(player) == FALSE) {
             return;
         }
         s32 recalledIndex = actor->GetMemberIndex();
@@ -312,9 +312,9 @@ BOOL MoveAndSlideToFreeSide(Player *character, Vec3 pos, Vec3 target, Vec3 *resu
     sweepEnd = target;
     height = sweepEnd.y;
     blocked = FALSE;
-    if (SetProbeCurrentMap(*character) != 0) {
+    if (SetProbeCurrentMap(*character) != FALSE) {
         tries = blocked;
-        while (SweepProbeAgainstWalls(*character, &start, &sweepEnd) != 0) {
+        while (SweepProbeAgainstWalls(*character, &start, &sweepEnd) != FALSE) {
             blocked = TRUE;
             if (tries > 20) {
                 Vec3 startCopy;
@@ -361,7 +361,7 @@ BOOL MoveAndSlideToFreeSide(Player *character, Vec3 pos, Vec3 target, Vec3 *resu
                 }
             } else {
                 if (j == 0) {
-                    if (FindSidestepDirection(*character, &start, &direction, &direction) != 0) {
+                    if (FindSidestepDirection(*character, &start, &direction, &direction) != FALSE) {
                         Vec3 sideResult;
                         Vec3 sideStart;
                         Vec3 sideStep;
@@ -445,7 +445,7 @@ BOOL PopRecentPosition(Player *character, Vec3 *position) {
 
 BOOL PushPlayerOutOfCharacters(Player *character, Vec3 *newPosition, Vec3 *pushedPosition) {
     if (character->mKind == 1) {
-        if (PushOutOfCharacters(*character, newPosition, pushedPosition) != 0) {
+        if (PushOutOfCharacters(*character, newPosition, pushedPosition) != FALSE) {
             return TRUE;
         }
     }
@@ -467,7 +467,7 @@ void Player::UpdateMovement() {
         UpdateNpcWallPass(this);
     }
     mHit = 0;
-    if (ShouldSkipUpdate(this) != 0) {
+    if (ShouldSkipUpdate(this) != FALSE) {
         return;
     }
     if (mUpdateHeld != 0) {
@@ -551,7 +551,7 @@ void Player::UpdateMovement() {
     // Squeezed between a wall and a character: stay put, or step back if not moving anyway.
     flag = PushPlayerOutOfCharacters(this, &oldPos, &pushedPos);
     if (mHit != 0 && (mPushedByCharacter != 0 || flag != 0)) {
-        if (oldPos.x == nextPos.x && oldPos.z == nextPos.z && PopRecentPosition(this, &recentPos) != 0) {
+        if (oldPos.x == nextPos.x && oldPos.z == nextPos.z && PopRecentPosition(this, &recentPos) != FALSE) {
             resultPos.x = recentPos.x;
             resultPos.y = wantedPos.y;
             resultPos.z = recentPos.z;
@@ -565,7 +565,7 @@ void Player::UpdateMovement() {
     }
     EnumInt stateId = (EnumInt) mState;
     if (gPlayerStateFlags[stateId].mFlags[2] != 0) {
-        if (TryPassTriggersAndMapEntries(this, &oldPos, &resultPos) == 0) {
+        if (TryPassTriggersAndMapEntries(this, &oldPos, &resultPos) == FALSE) {
             resultPos.x = oldPos.x;
             resultPos.y = wantedPos.y;
             resultPos.z = oldPos.z;
@@ -609,11 +609,11 @@ BOOL TryPassTriggersAndMapEntries(Player *character, Vec3 *oldPos, Vec3 *newPos)
     mayChangeMap = gPlayerStateFlags[character->mState].mFlags[4];
     mayChangeKind100 = gPlayerStateFlags[character->mState].mFlags[5];
     fireTriggers = gPlayerStateFlags[character->mState].mFlags[3];
-    if (CheckMoveTriggers(gMissionState, character->mPartyIndex, map, oldPos, newPos, fireTriggers) != 0) {
+    if (CheckMoveTriggers(gMissionState, character->mPartyIndex, map, oldPos, newPos, fireTriggers) != FALSE) {
         return FALSE;
     }
     if (map != NULL) {
-        if (IsProbeCellOverridden(*character, oldPos) == 0) {
+        if (IsProbeCellOverridden(*character, oldPos) == FALSE) {
             entryIndex = GetMapCollEntryIndexAt(oldPos);
             if (entryIndex != 0) {
                 entry = map->GetMapCollEntry(entryIndex);
@@ -631,7 +631,7 @@ BOOL TryPassTriggersAndMapEntries(Player *character, Vec3 *oldPos, Vec3 *newPos)
                 }
             }
         }
-        if (IsProbeCellOverridden(*character, newPos) == 0) {
+        if (IsProbeCellOverridden(*character, newPos) == FALSE) {
             entryIndex = GetMapCollEntryIndexAt(newPos);
             if (entryIndex != 0) {
                 entry = map->GetMapCollEntry(entryIndex);
@@ -644,7 +644,8 @@ BOOL TryPassTriggersAndMapEntries(Player *character, Vec3 *oldPos, Vec3 *newPos)
                     }
                 } else if (entry->mDirection == 8) {
                     if (mayChangeMap != 0 || (mayChangeKind100 != 0 && entry->mKind == 100)) {
-                        return gModeMgr->RequestMapChangeByEntry(character->mPartyIndex, map->mMapId, entryIndex) != 0
+                        return gModeMgr->RequestMapChangeByEntry(character->mPartyIndex, map->mMapId, entryIndex) !=
+                                       FALSE
                                    ? TRUE
                                    : FALSE;
                     }

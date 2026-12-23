@@ -288,7 +288,7 @@ void Pokemon::SetCaptureCount(s32 loopCount, s32 loopCharacterCount) {
     // Each new loop removes one circling effect.
     if (mOrbitEffectCount != 0 && previousCount < loopCount) {
         s32 offset = mOrbitEffectCount - 1;
-        if (IsEffectAlive(&mOrbitEffects[offset]) != 0) {
+        if (IsEffectAlive(&mOrbitEffects[offset]) != FALSE) {
             Vec3 position = *GetEffectPos(&mOrbitEffects[offset]);
             EffectHandle newEffect;
             StopEffect(&mOrbitEffects[offset]);
@@ -442,9 +442,9 @@ void Pokemon::SpawnCaptureFullEffect() {
     position.z = current->z;
     EffectHandle effect;
     s32 effectId;
-    if (IsLargeSize() != 0) {
+    if (IsLargeSize() != FALSE) {
         effectId = 0xeb;
-    } else if (IsSmallSize() != 0) {
+    } else if (IsSmallSize() != FALSE) {
         effectId = 0xe9;
     } else {
         effectId = 0xea;
@@ -455,7 +455,7 @@ void Pokemon::SpawnCaptureFullEffect() {
 
 BOOL Pokemon::IsCaptureRollWon() {
     u8 roll;
-    if (IsSpecies230To235() != 0) {
+    if (IsSpecies230To235() != FALSE) {
         return FALSE;
     }
     roll = mCaptureRoll;
@@ -717,7 +717,7 @@ void Pokemon::StartChaseState(Vec3 *position) {
             mChaseEndsInEffect = 1;
             mStateValue = 0;
             SetState(POKEMON_STATE_CHASE);
-            if (FindLineEndInSight(this, &point, &index, &index2) != 0) {
+            if (FindLineEndInSight(this, &point, &index, &index2) != FALSE) {
                 mTarget.x = point.x;
                 mTarget.y = point.y;
                 mTarget.z = point.z;

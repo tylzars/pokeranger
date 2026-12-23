@@ -34,14 +34,14 @@ void Pokemon::UpdateHiddenWaitState(Vec3 *velocity) {
     s32 isRevealed = 0;
     if (mNoActionTimer == 0 && GetPlayerDistance() < GetNearDistance()) {
         isRevealed = 1;
-    } else if (IsInView() != 0) {
+    } else if (IsInView() != FALSE) {
         if (mAccessMap->mRevealsHiddenPokemon != 0) {
             isRevealed = 1;
         }
     }
     if (isRevealed != 0) {
         SetTouchable(1);
-        if (IsBlockedPosition(GetPosition()) == 0) {
+        if (IsBlockedPosition(GetPosition()) == FALSE) {
             SetCollisionEnabled(1);
         }
         mHidden = 0;
@@ -111,7 +111,7 @@ void Pokemon::UpdateHiddenWaitState(Vec3 *velocity) {
 
 // Runs up to the object it was sent to and waits there to be told to act.
 void Pokemon::UpdateApproachState(Vec3 *velocity) {
-    if (IsCharacterHandleValid(&mApproachTarget) == 0 || mApproachCancelled != 0) {
+    if (IsCharacterHandleValid(&mApproachTarget) == FALSE || mApproachCancelled != 0) {
         SetState(POKEMON_STATE_DECIDE);
         return;
     }
@@ -419,7 +419,7 @@ BOOL Pokemon::FindSidePointNearPlayer(Vec3 *point, s32 flags) {
             probePoint.y = candidates[i].y;
             probePoint.z = candidates[i].z;
             for (j = 0; j < 4; j++) {
-                if (IsBlockedPosition(&probePoint) != 0) {
+                if (IsBlockedPosition(&probePoint) != FALSE) {
                     blockedFlags[i] = blocked;
                     break;
                 }
@@ -508,9 +508,9 @@ void Pokemon::UpdateForcedLeaveState(Vec3 *velocity) {
         // Head for the side of the view, then rise out of it or vanish.
         case 10:
             AdvanceMove(velocity, speed);
-            if (IsNearViewSide(this) != 0) {
+            if (IsNearViewSide(this) != FALSE) {
                 PlaySpeciesStreamSound();
-                if (DoesVanish() != 0) {
+                if (DoesVanish() != FALSE) {
                     if (mHidden == 0) {
                         SpawnEffectPairBelow();
                     }
@@ -524,12 +524,12 @@ void Pokemon::UpdateForcedLeaveState(Vec3 *velocity) {
         case 11:
             velocity->y = velocity->y + 0x800;
             AddHeadingStep(velocity, speed, mHeading);
-            if (HasRisenOutOfView(this) != 0) {
+            if (HasRisenOutOfView(this) != FALSE) {
                 mStep = 100;
             }
             break;
         case 20:
-            if (IsAnimEnding(&mAnim, mData) != 0) {
+            if (IsAnimEnding(&mAnim, mData) != FALSE) {
                 mStep = 100;
             }
             break;
@@ -569,7 +569,7 @@ void Pokemon::UpdateHopState(Vec3 *velocity) {
             SetMoveAnimation();
             PlaySpeciesStreamSound();
             SpawnEffect77();
-            if (ShouldSkipHop() != 0) {
+            if (ShouldSkipHop() != FALSE) {
                 StartForcedLeave();
             } else {
                 mVelocityY = GetJumpVelocity();
@@ -672,7 +672,7 @@ void Pokemon::UpdateLeaveState(Vec3 *velocity) {
                     mTargetSet = 1;
                     mHeading = GetTargetHeading();
                     FaceHeading();
-                    if (DoesVanish() != 0) {
+                    if (DoesVanish() != FALSE) {
                         mFgmHandle[0].Play(59);
                         if (mHidden == 0) {
                             SpawnEffectPairBelow();
@@ -690,13 +690,13 @@ void Pokemon::UpdateLeaveState(Vec3 *velocity) {
             break;
         case 10:
             hasArrived = AdvanceMove(velocity, speed);
-            if (DoesVanish() != 0) {
+            if (DoesVanish() != FALSE) {
                 mStateCounter = mStateCounter - 1;
                 mAlpha = mStateCounter >> 1;
                 if (mStateCounter <= 0) {
                     mStep = 100;
                 }
-            } else if (IsNearViewSide(this) != 0) {
+            } else if (IsNearViewSide(this) != FALSE) {
                 mStep = 11;
             } else if (hasArrived != 0) {
                 mStep = 0;
@@ -704,7 +704,7 @@ void Pokemon::UpdateLeaveState(Vec3 *velocity) {
             break;
         case 11:
             hasArrived = AdvanceMove(velocity, speed);
-            if (IsNearViewSide(this) != 0) {
+            if (IsNearViewSide(this) != FALSE) {
                 mFgmHandle[0].Play(59);
                 mAfterimageSpacing = 4;
                 mStep = 12;
@@ -715,12 +715,12 @@ void Pokemon::UpdateLeaveState(Vec3 *velocity) {
         case 12:
             velocity->y = velocity->y + 0x800;
             AddHeadingStep(velocity, speed, mHeading);
-            if (HasRisenOutOfView(this) != 0) {
+            if (HasRisenOutOfView(this) != FALSE) {
                 mStep = 100;
             }
             break;
         case 20:
-            if (IsAnimEnding(&mAnim, mData) != 0) {
+            if (IsAnimEnding(&mAnim, mData) != FALSE) {
                 mStep = 100;
             }
             break;

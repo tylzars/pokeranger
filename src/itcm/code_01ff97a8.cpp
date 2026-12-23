@@ -51,7 +51,7 @@ void Player::DrawCharacter() {
     s32 level;
     s32 mixWeight, g, mixedRed, i, j, k, clipHeightOrState, depthClipHeight;
 
-    if (ShouldSkipUpdate(player) != 0) {
+    if (ShouldSkipUpdate(player) != FALSE) {
         return;
     }
     if ((player->mCharacterFlags & CHARACTER_FLAGS_HIDDEN) != 0) {
@@ -140,7 +140,7 @@ void Player::DrawCharacter() {
         player->mDrawFlags |= BILLBOARD_FLAG_CLIPPED;
         player->mClipHeight = clipHeightOrState;
         player->mShadow.mHidden = 1;
-        if (IsAtFullTerrainHeight(*player, &drawPos) != 0) {
+        if (IsAtFullTerrainHeight(*player, &drawPos) != FALSE) {
             atFullHeight = 1;
         }
     } else if (useDepth != 0 && (depthClipHeight = j - k) > 0) {
@@ -168,13 +168,13 @@ void Player::DrawCharacter() {
     }
     // While the character is at the terrain's full height, a surface effect is kept running.
     if (atFullHeight != 0) {
-        if (IsEffectAlive(&player->mSurfaceEffect) == 0) {
+        if (IsEffectAlive(&player->mSurfaceEffect) == FALSE) {
             SpawnSurfaceEffect(&terrainEffect, player, i, player->mRideKind != 0);
             player->mSurfaceEffect.mEmitter = terrainEffect.mEmitter;
             player->mSurfaceEffect.mUnk_04 = terrainEffect.mUnk_04;
         }
     } else {
-        if (IsEffectAlive(&player->mSurfaceEffect) != 0) {
+        if (IsEffectAlive(&player->mSurfaceEffect) != FALSE) {
             StopEffect(&player->mSurfaceEffect);
         }
     }

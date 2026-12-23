@@ -22,21 +22,21 @@ void UpdateLineDrawFgm(CaptureLine *line, s32 penX, s32 penY) {
     s32 travel;
     switch (line->mType) {
         case 16:
-            if (line->mFgmHandles[0].IsNotPlayingNumber(0x62) != 0) {
+            if (line->mFgmHandles[0].IsNotPlayingNumber(0x62) != FALSE) {
                 line->mFgmHandles[0].Stop(10);
                 line->mFgmHandles[0].Play(0x62);
             }
             break;
 
         case 1:
-            if (line->mFgmHandles[0].IsNotPlayingNumber(0x6d) != 0) {
+            if (line->mFgmHandles[0].IsNotPlayingNumber(0x6d) != FALSE) {
                 line->mFgmHandles[0].Stop(10);
                 line->mFgmHandles[0].Play(0x6d);
             }
             break;
 
         default:
-            if (line->mFgmHandles[0].IsNotPlayingNumber(1) != 0) {
+            if (line->mFgmHandles[0].IsNotPlayingNumber(1) != FALSE) {
                 line->mFgmHandles[0].Stop(10);
                 line->mFgmHandles[0].Play(1);
             }

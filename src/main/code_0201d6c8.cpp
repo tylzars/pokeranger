@@ -540,7 +540,7 @@ BOOL ModeSoundLoad::AddSoundGroup(s32 kind, s32 groupNo) {
     s32 heapState;
     s32 index;
     if (mGroupCount < 8) {
-        if (IsSoundGroupLoaded(groupNo) != 0) {
+        if (IsSoundGroupLoaded(groupNo) != FALSE) {
             return TRUE;
         }
         if (mKindHeapStates[kind] == -1) {
@@ -565,7 +565,7 @@ BOOL ModeSoundLoad::AddSoundGroup(s32 kind, s32 groupNo) {
 }
 
 BOOL ModeSoundLoad::SetSoundGroup(s32 kind, s32 groupNo) {
-    if (IsSoundGroupLoadedAsKind(kind, groupNo) == 0 && mKindHeapStates[kind] != -1) {
+    if (IsSoundGroupLoadedAsKind(kind, groupNo) == FALSE && mKindHeapStates[kind] != -1) {
         UnloadSoundGroupsFromKind(kind);
     }
     return AddSoundGroup(kind, groupNo);
@@ -584,7 +584,7 @@ void ModeSoundLoad::LoadKind2SoundGroup(s32 groupNo) {
 }
 
 void ModeSoundLoad::LoadKind3SoundGroup(s32 groupNo) {
-    if (SetSoundGroup(3, groupNo) == 0) {
+    if (SetSoundGroup(3, groupNo) == FALSE) {
         ReloadSoundGroupsBeforeKind(3);
         SetSoundGroup(3, groupNo);
     }
@@ -594,7 +594,7 @@ void ModeSoundLoad::LoadKind3SoundGroup(s32 groupNo) {
 void ModeSoundLoad::StartSoundSeqWithGroup(s32 groupNo, s32 seqNo, s32 fadeFrames) {
     LoadKind3SoundGroup(groupNo);
     seqNo &= 0xffff0fff;
-    if (StartSoundSeq(gSound, seqNo, fadeFrames) == 0) {
+    if (StartSoundSeq(gSound, seqNo, fadeFrames) == FALSE) {
         gModeMgr->ResetSoundGroups();
         gModeMgr->LoadKind0SoundGroup(3);
         gModeMgr->LoadKind0SoundGroup(2);

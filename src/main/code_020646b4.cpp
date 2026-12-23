@@ -20,7 +20,7 @@ CachedDataFile *InitLoadedDataFile(CachedDataFile *node, const char *path) {
     node->mRefCount = 1;
     node->mFlags = 0;
     InitFile(&file);
-    if (OpenCompressibleFile(&file, path) != 0) {
+    if (OpenCompressibleFile(&file, path) != FALSE) {
         node->mData = AllocBlock(((GetFileDataSize(&file) >> 2) + 1) << 2);
         node->mSize = ((GetFileDataSize(&file) >> 2) + 1) << 2;
         ReadFileData(&file, node->mData, 0);
@@ -53,7 +53,7 @@ void ReloadDataFile(CachedDataFile *node, const char *path) {
     CompressibleFile file;
     if (node->mData != NULL) {
         InitFile(&file);
-        if (OpenCompressibleFile(&file, path) != 0) {
+        if (OpenCompressibleFile(&file, path) != FALSE) {
             ReadFileData(&file, node->mData, 0);
             DC_FlushRange(node->mData, GetFileDataSize(&file));
             LoadDataFileData(&node->mFile, node->mData, GetFileDataSize(&file));

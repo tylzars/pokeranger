@@ -38,11 +38,11 @@ BOOL IsCharacterShownOnMap(Character *character) {
 
 s32 Character::GetMapIconKind() {
     u32 flags;
-    if (IsCharacterShownOnMap(this) != 0) {
+    if (IsCharacterShownOnMap(this) != FALSE) {
         if ((mCharacterFlags & 0x400000) != 0) {
             return 7;
         }
-        if (HasMapIcon() != 0) {
+        if (HasMapIcon() != FALSE) {
             flags = mCharacterFlags;
             if ((flags & 0x4000000) != 0) {
                 return 2;
@@ -254,7 +254,7 @@ void UpdateCharacters(CharacterMgr *mgr, MapCamera *views, s32 viewCount) {
         near = FALSE;
         for (i = 0; i < viewCount; i++) {
             if (views[i].mEnabled != 0) {
-                if (IsCharacterNearView(checked, &views[i]) != 0) {
+                if (IsCharacterNearView(checked, &views[i]) != FALSE) {
                     near = TRUE;
                     break;
                 }
@@ -312,7 +312,7 @@ s32 FindOrAddCharacterHandle(CharacterMgr *mgr, Character *character) {
     none = 0;
     zero = 0;
     for (; i < mgr->mCharacterCount; i++, handle++) {
-        if (IsCharacterHandleValid(handle) != 0) {
+        if (IsCharacterHandleValid(handle) != FALSE) {
             Character *other;
             other = handle->GetCharacter();
             if (other == character) {
@@ -340,7 +340,7 @@ Character *FindCharacter(CharacterMgr *mgr, u32 characterId) {
     if (characterId >= 0x4000) {
         handle = mgr->mIdCacheHandles;
         for (i = 0; i < 8; i++) {
-            if (IsCharacterHandleValid(handle) != 0 && characterId == GetCharacterHandleSpawnCharacterId(handle)) {
+            if (IsCharacterHandleValid(handle) != FALSE && characterId == GetCharacterHandleSpawnCharacterId(handle)) {
                 return handle->GetCharacter();
             }
         }
@@ -358,7 +358,7 @@ Character *FindCharacter(CharacterMgr *mgr, u32 characterId) {
         }
         return character;
     }
-    if (IsCharacterHandleValid(&mgr->mCharacterHandles[characterId]) != 0) {
+    if (IsCharacterHandleValid(&mgr->mCharacterHandles[characterId]) != FALSE) {
         handle = &mgr->mCharacterHandles[characterId];
         return handle->GetCharacter();
     }
@@ -418,7 +418,7 @@ s32 FindKind2Character(CharacterMgr *mgr, u32 characterId) {
         u32 spawnId = (u16) characterId;
         handle = mgr->mCharacterHandles;
         for (i = 0; i < mgr->mCharacterCount; i++, handle++) {
-            if (IsCharacterHandleValid(handle) != 0 && GetCharacterHandleKind(handle) == 2 &&
+            if (IsCharacterHandleValid(handle) != FALSE && GetCharacterHandleKind(handle) == 2 &&
                 spawnId == GetCharacterHandleSpawnCharacterId(handle)) {
                 return i;
             }
@@ -434,7 +434,7 @@ s32 FindKind2Character(CharacterMgr *mgr, u32 characterId) {
     } else {
         handle = mgr->mCharacterHandles;
         for (i = 0; i < mgr->mCharacterCount; i++, handle++) {
-            if (IsCharacterHandleValid(handle) != 0 && GetCharacterHandleKind(handle) == 2 &&
+            if (IsCharacterHandleValid(handle) != FALSE && GetCharacterHandleKind(handle) == 2 &&
                 characterId == GetCharacterHandleTypeId(handle)) {
                 return i;
             }
@@ -464,7 +464,7 @@ s32 FindYakumono(CharacterMgr *mgr, u32 characterId) {
         u32 spawnId = (u16) characterId;
         handle = mgr->mCharacterHandles;
         for (i = 0; i < mgr->mCharacterCount; i++, handle++) {
-            if (IsCharacterHandleValid(handle) != 0 && GetCharacterHandleKind(handle) == 5 &&
+            if (IsCharacterHandleValid(handle) != FALSE && GetCharacterHandleKind(handle) == 5 &&
                 spawnId == GetCharacterHandleSpawnCharacterId(handle)) {
                 return i;
             }
@@ -480,7 +480,7 @@ s32 FindYakumono(CharacterMgr *mgr, u32 characterId) {
     } else {
         handle = mgr->mCharacterHandles;
         for (i = 0; i < mgr->mCharacterCount; i++, handle++) {
-            if (IsCharacterHandleValid(handle) != 0 && GetCharacterHandleKind(handle) == 5 &&
+            if (IsCharacterHandleValid(handle) != FALSE && GetCharacterHandleKind(handle) == 5 &&
                 characterId == GetCharacterHandleTypeId(handle)) {
                 return i;
             }
@@ -510,7 +510,7 @@ s32 FindNearbyYakumono(CharacterMgr *mgr, u32 characterId, Vec3 *center, s32 rad
         Character *character;
 
         for (i = 0; i < mgr->mCharacterCount; i++, handle++) {
-            if (IsCharacterHandleValid(handle) != 0 && GetCharacterHandleKind(handle) == 5 &&
+            if (IsCharacterHandleValid(handle) != FALSE && GetCharacterHandleKind(handle) == 5 &&
                 spawnId == GetCharacterHandleSpawnCharacterId(handle)) {
                 Vec3 offset;
                 Vec3 origin;
@@ -546,7 +546,7 @@ s32 FindNearbyYakumono(CharacterMgr *mgr, u32 characterId, Vec3 *center, s32 rad
         Character *character;
 
         for (i = 0; i < mgr->mCharacterCount; i++, handle++) {
-            if (IsCharacterHandleValid(handle) != 0 && GetCharacterHandleKind(handle) == 5 &&
+            if (IsCharacterHandleValid(handle) != FALSE && GetCharacterHandleKind(handle) == 5 &&
                 characterId == GetCharacterHandleTypeId(handle)) {
                 Vec3 offset;
                 Vec3 origin;

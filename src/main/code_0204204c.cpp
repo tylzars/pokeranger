@@ -16,9 +16,9 @@ void Pokemon::SpawnFootstepEffect() {
     EffectHandle smallHandle;
     EffectHandle middleHandle;
     SetVec(&position, forX->x, 0, forZ->z + 3);
-    if (IsLargeSize() != 0) {
+    if (IsLargeSize() != FALSE) {
         SpawnPlainEffect(&largeHandle, this, 0x5a, &position, NULL, NULL, 0xffff);
-    } else if (IsSmallSize() != 0) {
+    } else if (IsSmallSize() != FALSE) {
         SpawnPlainEffect(&smallHandle, this, 0x59, &position, NULL, NULL, 0xffff);
     } else {
         SpawnPlainEffect(&middleHandle, this, 0x59, &position, NULL, NULL, 0xffff);
@@ -38,7 +38,7 @@ EffectHandleResult Pokemon::SpawnSizedEffectPart(int part) {
     position.z = source->z;
     result.mEmitter = 0;
     result.mUnk_04 = 0;
-    if (IsLargeSize() != 0) {
+    if (IsLargeSize() != FALSE) {
         if (part == 0) {
             EffectHandle handle;
             SpawnPlainEffect(&handle, this, 0xf7, &position, NULL, &offset, 0xffff);
@@ -55,7 +55,7 @@ EffectHandleResult Pokemon::SpawnSizedEffectPart(int part) {
             result.mEmitter = handle.mEmitter;
             result.mUnk_04 = handle.mUnk_04;
         }
-    } else if (IsSmallSize() != 0) {
+    } else if (IsSmallSize() != FALSE) {
         if (part == 0) {
             EffectHandle handle;
             SpawnPlainEffect(&handle, this, 0xf1, &position, NULL, &offset, 0xffff);

@@ -175,7 +175,7 @@ void StartLineScrollWave(LineScrollMgr *mgr, u32 layerMask, s32 amplitude, s32 f
     u32 layer = 0;
     for (; layer < LINE_SCROLL_LAYER_COUNT; layer++, layerMask >>= 1) {
         if ((layerMask & 1) != 0) {
-            if (CanStartLineScroll(mgr, layer, priority) != 0) {
+            if (CanStartLineScroll(mgr, layer, priority) != FALSE) {
                 BOOL affine = IsLineScrollLayerAffine(mgr, layer);
                 mgr->mLayerPriority[layer] = *(s32 *) &priority;
                 SetLineScrollLayerState(layer, LINE_SCROLL_STATE_STARTING);
@@ -196,7 +196,7 @@ void SetupLineScrollSplit(LineScrollMgr *mgr, u32 layerMask, s32 speed, s32 fram
     u32 layer = 0;
     for (; layer < LINE_SCROLL_LAYER_COUNT; layer++, layerMask >>= 1) {
         if ((layerMask & 1) != 0) {
-            if (CanStartLineScroll(mgr, layer, priority) != 0) {
+            if (CanStartLineScroll(mgr, layer, priority) != FALSE) {
                 BOOL affine;
                 ResetLineScrollBgOffset(layer);
                 affine = IsLineScrollLayerAffine(mgr, layer);

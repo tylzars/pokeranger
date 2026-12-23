@@ -350,7 +350,7 @@ MenuFileSelect::MenuFileSelect(const MenuParams &params, s32 isFirstMenu)
             mPlayerName[i] = 32;
         }
     }
-    if (IsRengerNetUnlocked(gGameData) == 0) {
+    if (IsRengerNetUnlocked(gGameData) == FALSE) {
         if (saveData->mPlayStats.mIsWritten != 0) {
             mMenuKind = FILE_MENU_KIND_SAVE;
         } else {
@@ -420,7 +420,7 @@ MenuFileSelect::MenuFileSelect(const MenuParams &params, s32 isFirstMenu)
 
 MenuFileSelect::~MenuFileSelect() {
     s32 i;
-    if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != 0) {
+    if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != FALSE) {
         delete mMessageWindow;
     }
     if (mMessageArgText != NULL) {
@@ -435,7 +435,7 @@ MenuFileSelect::~MenuFileSelect() {
         mPaletteBlock = NULL;
     }
     for (i = 0; i < 4; i++) {
-        if (IsMessageWindowAdded(gMessageWindowMgr, mItemWindows[i]) != 0) {
+        if (IsMessageWindowAdded(gMessageWindowMgr, mItemWindows[i]) != FALSE) {
             delete mItemWindows[i];
             mItemWindows[i] = NULL;
         }
@@ -561,11 +561,11 @@ s32 MenuFileSelect::UpdateMenu() {
                 gModeMgr->mResetEnabled = 0;
                 break;
             }
-            if (IsMessageWindowBusy(6) != 0) {
+            if (IsMessageWindowBusy(6) != FALSE) {
                 break;
             }
             CloseMessageWindow(6);
-            if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != 0) {
+            if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != FALSE) {
                 MessageWindow *window = mMessageWindow;
                 if (window != NULL) {
                     window->MessageWindow::~MessageWindow();
@@ -683,7 +683,7 @@ s32 MenuFileSelect::UpdateMenu() {
             }
             s32 i;
             for (i = 0; i < 4; i++) {
-                if (mItemWindows[i] != 0 && mItemWindows[i]->ContainsPoint(touchX, touchY) != 0) {
+                if (mItemWindows[i] != 0 && mItemWindows[i]->ContainsPoint(touchX, touchY) != FALSE) {
                     mChoice = mItemWindows[i]->mChoice;
                     SetupItemWindow(i, TRUE);
                     // Darken the band of the screen that the table gives for this item.
@@ -777,7 +777,7 @@ s32 MenuFileSelect::UpdateMenu() {
             if (IsSubScreenFadeDone(this) == 0) {
                 break;
             }
-            if (IsAnyMenuIconUsed(&mPromptButtons) != 0) {
+            if (IsAnyMenuIconUsed(&mPromptButtons) != FALSE) {
                 break;
             }
             mMessageWindow = ShowMessageWithArgs(6, 0x012e002f, 0, 0, 0, 0);
@@ -785,7 +785,7 @@ s32 MenuFileSelect::UpdateMenu() {
             mState = FILE_SELECT_STATE_RESUME_ASK_WAIT;
             break;
         case FILE_SELECT_STATE_RESUME_ASK_WAIT:
-            if (IsMessageWindowBusy(6) == 0) {
+            if (IsMessageWindowBusy(6) == FALSE) {
                 break;
             }
             OpenMenuIcons(&mPromptButtons, 15, 128, 96, 30, 0);
@@ -800,7 +800,7 @@ s32 MenuFileSelect::UpdateMenu() {
                                    MENU_ICON_STATE_RETURN_RELEASE, 2, 10, 5);
                     mState = FILE_SELECT_STATE_RESUME_YES_FADE;
                     CloseMessageWindow(6);
-                    if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != 0) {
+                    if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != FALSE) {
                         MessageWindow *window = mMessageWindow;
                         if (window != NULL) {
                             window->MessageWindow::~MessageWindow();
@@ -814,7 +814,7 @@ s32 MenuFileSelect::UpdateMenu() {
                                    MENU_ICON_STATE_RETURN_RELEASE, 2, 10, 5);
                     mState = FILE_SELECT_STATE_DISCARD_ASK;
                     CloseMessageWindow(6);
-                    if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != 0) {
+                    if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != FALSE) {
                         MessageWindow *window = mMessageWindow;
                         if (window != NULL) {
                             window->MessageWindow::~MessageWindow();
@@ -825,7 +825,7 @@ s32 MenuFileSelect::UpdateMenu() {
             break;
         }
         case FILE_SELECT_STATE_RESUME_YES_FADE:
-            if (IsAnyMenuIconUsed(&mPromptButtons) != 0) {
+            if (IsAnyMenuIconUsed(&mPromptButtons) != FALSE) {
                 break;
             }
             gModeTitle->mAnimation.FadeOutStream(TITLE_STREAM_FADE_FRAMES);
@@ -848,7 +848,7 @@ s32 MenuFileSelect::UpdateMenu() {
             break;
         // Declined: confirm that the suspend data should be thrown away.
         case FILE_SELECT_STATE_DISCARD_ASK:
-            if (IsAnyMenuIconUsed(&mPromptButtons) != 0) {
+            if (IsAnyMenuIconUsed(&mPromptButtons) != FALSE) {
                 break;
             }
             mMessageWindow = ShowMessageWithArgs(6, 0x012e0031, 0, 0, 0, 0);
@@ -856,7 +856,7 @@ s32 MenuFileSelect::UpdateMenu() {
             mState = FILE_SELECT_STATE_DISCARD_ASK_WAIT;
             break;
         case FILE_SELECT_STATE_DISCARD_ASK_WAIT:
-            if (IsMessageWindowBusy(6) == 0) {
+            if (IsMessageWindowBusy(6) == FALSE) {
                 break;
             }
             OpenMenuIcons(&mPromptButtons, 15, 128, 96, 30, 0);
@@ -871,7 +871,7 @@ s32 MenuFileSelect::UpdateMenu() {
                                    MENU_ICON_STATE_RETURN_RELEASE, 2, 10, 5);
                     mState = FILE_SELECT_STATE_DISCARD;
                     CloseMessageWindow(6);
-                    if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != 0) {
+                    if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != FALSE) {
                         MessageWindow *window = mMessageWindow;
                         if (window != NULL) {
                             window->MessageWindow::~MessageWindow();
@@ -885,7 +885,7 @@ s32 MenuFileSelect::UpdateMenu() {
                                    MENU_ICON_STATE_RETURN_RELEASE, 2, 10, 5);
                     mState = FILE_SELECT_STATE_RESUME_ASK;
                     CloseMessageWindow(6);
-                    if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != 0) {
+                    if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != FALSE) {
                         MessageWindow *window = mMessageWindow;
                         if (window != NULL) {
                             window->MessageWindow::~MessageWindow();
@@ -896,7 +896,7 @@ s32 MenuFileSelect::UpdateMenu() {
             break;
         }
         case FILE_SELECT_STATE_DISCARD:
-            if (IsAnyMenuIconUsed(&mPromptButtons) != 0) {
+            if (IsAnyMenuIconUsed(&mPromptButtons) != FALSE) {
                 break;
             }
             mState = FILE_SELECT_STATE_MENU_OPEN;
@@ -918,7 +918,7 @@ s32 MenuFileSelect::UpdateMenu() {
             FadeInMainScreen(this, 30);
             FadeInSubScreen(this, 30);
             SetSubVisiblePlanes(this, 1);
-            if (IsRengerNetUnlocked(gGameData) != 0) {
+            if (IsRengerNetUnlocked(gGameData) != FALSE) {
                 mMessageWindow = ShowMessageWithArgs(6, 0x00d4008d, 0, 0, 0, 0);
             } else {
                 mMessageWindow = ShowMessageWithArgs(6, 0x00d4008b, 0, 0, 0, 0);
@@ -930,7 +930,7 @@ s32 MenuFileSelect::UpdateMenu() {
                 mState = FILE_SELECT_STATE_NEW_GAME_WARNING;
             }
         case FILE_SELECT_STATE_NEW_GAME_WARNING:
-            if (IsMessageWindowBusy(6) != 0) {
+            if (IsMessageWindowBusy(6) != FALSE) {
                 break;
             }
             pressed &= KEY_TOUCH;
@@ -1055,7 +1055,7 @@ void MenuFileSelect::LoadMenuSaveFrontBg(s32 useSave2) {
     SetBgScreenMap(&mSaveFrontBg, mSaveFrontScreenMap);
     InitBg(&mSaveFrontBg, 5, 0x8000, 0x60, 0x400);
     SetupBg(&mSaveFrontBg, desc, 5, 0, 0);
-    if (IsFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
 }
@@ -1078,7 +1078,7 @@ void MenuFileSelect::LoadMenuSaveBg() {
     SetBgScreenMap(&mSaveBg, mSaveScreenMap);
     InitBg(&mSaveBg, 7, 0x1000, 0x20, 0x400);
     SetupBg(&mSaveBg, desc, 7, 0, 0);
-    if (IsFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
 }
@@ -1137,8 +1137,8 @@ void MenuFileSelect::LoadIcons() {
         // The net icon is loaded only when some unlocked delivery mission is new.
         for (i = 0; i < 7; i++) {
             missionId = i + DELIVERY_MISSION_FIRST_ID;
-            if (IsDeliveryMissionUnlocked(gGameData, missionId) != 0 &&
-                IsDeliveryMissionNew(gGameData, missionId) != 0) {
+            if (IsDeliveryMissionUnlocked(gGameData, missionId) != FALSE &&
+                IsDeliveryMissionNew(gGameData, missionId) != FALSE) {
                 if (mRnetIconFile == NULL) {
                     OpenCompressibleFile(&file, "mainmenu/icon_rnet_obj.dat");
                     mRnetIconFile = AllocBlock(GetFileBufferSize(&file, 1));
@@ -1190,7 +1190,7 @@ void MenuFileSelect::LoadIcons() {
         SetObjPosition(mSaveSelectIcon, 0x80, 0x90);
         RewindObjAnim(mSaveSelectIcon);
     }
-    if (IsFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
 }

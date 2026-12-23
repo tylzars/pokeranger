@@ -43,7 +43,7 @@ BOOL IsSpeciesTableLoaded() {
 
 // unless the last argument is set, the number names a species and its stream is played
 void PlayStream(StreamSound *stream, s32 number, s32 isStreamNo) {
-    if (IsSpeciesTableLoaded() != 0) {
+    if (IsSpeciesTableLoaded() != FALSE) {
         if (stream->mSetupStatus == -1) {
             InitStreamHeap(stream);
         }
@@ -104,7 +104,7 @@ WazaSound::WazaSound() {
     mUseFullVolume = FALSE;
     gWazaSound = this;
     InitWazaSoundPlayers(this);
-    if (IsFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
 }

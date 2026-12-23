@@ -248,7 +248,7 @@ BOOL IsPlayerMenuOpenAllowed(TPTargetMgr *mgr, s32 player) {
     i = FindInputPartyIndex(gameData, player);
     character = GetPlayerCharacter(&gameData->mParties[i]);
     if (character != NULL) {
-        if (IsMenuOpenAllowed(character) != 0) {
+        if (IsMenuOpenAllowed(character) != FALSE) {
             return TRUE;
         }
     }
@@ -266,7 +266,7 @@ BOOL IsPlayerTouchAllowed(TPTargetMgr *mgr, s32 player) {
     i = FindInputPartyIndex(gameData, player);
     character = GetPlayerCharacter(&gameData->mParties[i]);
     if (character != NULL) {
-        if (IsTouchAllowed(character) != 0) {
+        if (IsTouchAllowed(character) != FALSE) {
             return TRUE;
         }
     }
@@ -330,7 +330,7 @@ int DispatchTouch(TPTargetMgr *mgr, s32 player, Unk020346f0D *point, u32 pressed
                 }
             }
             CharacterHandle *handle = &mgr->mPlayerStates[player].mPressedHandle;
-            if (IsCharacterHandleValid(handle) != 0) {
+            if (IsCharacterHandleValid(handle) != FALSE) {
                 Character *pressedObject = handle->GetCharacter();
                 Vec3 objectPos;
                 originPoint.mX = pressedObject->mScreenX;
@@ -387,7 +387,7 @@ void TPTargetMgr::UpdatePlayerTouch(s32 player) {
         down = GetHeldKeys(&gInputMgr->mPlayerTouchInputs[(gGameData->mPlayerRecordIndices + 1)[i]]) & KEY_TOUCH;
         Unk020346f0D touchPos = gInputMgr->mPlayerTouchInputs[(gGameData->mPlayerRecordIndices + 1)[i]].mTouchPos;
         Unk020346f0D aheadPos;
-        u32 blocked = IsPlayerTouchAllowed(this, player) == 0;
+        u32 blocked = IsPlayerTouchAllowed(this, player) == FALSE;
         s32 recordOffset = player * 0x8c;
         // Once touch is blocked, only a release of the held touch passes until the stylus is lifted.
         if (mPlayerStates[player].mTouchBlockLatch == 0) {

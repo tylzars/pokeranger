@@ -33,7 +33,7 @@ void Pokemon::SpawnOrbitEffects() {
         position.x = source->x;
         position.y = source->y;
         position.z = source->z;
-        if (IsEffectAlive(&mOrbitEffects[slot]) == 0) {
+        if (IsEffectAlive(&mOrbitEffects[slot]) == FALSE) {
             EffectHandle effect;
             SpawnKindFlagEffect(&effect, this, 0x127, &position, 0, 0xffff);
             mOrbitEffects[slot].mEmitter = effect.mEmitter;
@@ -313,15 +313,15 @@ void Pokemon::UpdateClipAndShadow(int onClipTerrain) {
         }
     }
     if (mDrawFlags & BILLBOARD_FLAG_CLIPPED) {
-        if (IsEffectAlive(&mClipEffect) == 0) {
+        if (IsEffectAlive(&mClipEffect) == FALSE) {
             SpawnEffectBelow(&mClipEffect);
         }
-        if (IsEffectAlive(&mClipEffect) != 0) {
+        if (IsEffectAlive(&mClipEffect) != FALSE) {
             Vec3 offset;
             SetVec(&offset, 0, mClipHeight << 9, 0);
             SetEffectOffset(&mClipEffect, offset);
         }
-    } else if (IsEffectAlive(&mClipEffect) != 0) {
+    } else if (IsEffectAlive(&mClipEffect) != FALSE) {
         StopEffectBySerial(&mAccessMap->mEffectMgr, &mClipEffect);
         EffectEmitter *cleared = NULL;
         mClipEffect.mEmitter = cleared;
@@ -364,7 +364,7 @@ void Pokemon::UpdateOrbitEffects() {
         posX = source->x;
         posY = source->y;
         posZ = source->z;
-        if (IsEffectAlive(&mOrbitEffects[slot]) != 0) {
+        if (IsEffectAlive(&mOrbitEffects[slot]) != FALSE) {
             Vec3 position;
             position.x = posX;
             position.y = posY;

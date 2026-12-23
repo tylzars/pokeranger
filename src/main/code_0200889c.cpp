@@ -39,7 +39,7 @@ void Player::CollideWithHitAreas() {
                 if (owner != this) {
                     if ((area->mTargetMask & 0x10) != 0) {
                         RefreshCollisionShape(*this);
-                        if (DoShapesOverlap(area, &mShape) != 0) {
+                        if (DoShapesOverlap(area, &mShape) != FALSE) {
                             CallOwnerOnHit(area, this);
                             ApplyHitArea(area);
                         }
@@ -55,7 +55,7 @@ void Player::CollideWithHitAreas() {
                 if (owner != this) {
                     if ((area->mTargetMask & 0x20) != 0) {
                         RefreshCollisionShape(*this);
-                        if (DoShapesOverlap(area, &mShape) != 0) {
+                        if (DoShapesOverlap(area, &mShape) != FALSE) {
                             CallOwnerOnHit(area, this);
                             ApplyHitArea(area);
                         }

@@ -23,7 +23,7 @@
 #pragma thumb on
 
 BOOL Pokemon::TryStartTalkOrScript(s32 playerIndex) {
-    if (Character::TryStartTalkOrScript(playerIndex) != 0) {
+    if (Character::TryStartTalkOrScript(playerIndex) != FALSE) {
         return TRUE;
     }
     switch (mKind) {
@@ -49,7 +49,7 @@ BOOL Pokemon::TryStartTalkOrScript(s32 playerIndex) {
                 case 107:
                 case POKEMON_STATE_ATTACK_ANIM_HOLD:
                 default:
-                    if (gModeMgr->PickLineupPokemon(playerIndex, this) != 0) {
+                    if (gModeMgr->PickLineupPokemon(playerIndex, this) != FALSE) {
                         return TRUE;
                     }
                     break;
@@ -72,7 +72,7 @@ void Pokemon::func_v2(CollCommon *other) {
             position = *GetShapePosition();
             difference = *SubtractFromVec(&position, push);
             CopyVec(&push, &difference);
-            if (IsZeroVec(&push) == 0) {
+            if (IsZeroVec(&push) == FALSE) {
                 NormalizeVec(&push);
                 ScaleVec(&push, 0x800);
                 mCollisionPush.x = push.x;
@@ -110,7 +110,7 @@ s32 CollidePokemonWithHitAreas(Pokemon *pokemon) {
                 if (isOwner != 0 && (targetMask & 2) != 0 || isOwner == 0 && (targetMask & 4) != 0) {
                     RefreshCollisionShape(*pokemon);
                     count++;
-                    if (DoShapesOverlap(area, &pokemon->CollCommon::mShape) != 0) {
+                    if (DoShapesOverlap(area, &pokemon->CollCommon::mShape) != FALSE) {
                         CallOwnerOnHit(area, pokemon);
                         pokemon->ApplyHitArea(area);
                     }

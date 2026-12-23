@@ -49,7 +49,7 @@ BOOL Character::TryStartTalkOrScript(s32 playerIndex) {
     MapSpawnMgr *spawns;
     s32 mapScript;
     if ((mCharacterFlags & CHARACTER_FLAGS_HIDDEN) != 0 ||
-        ((GetCharacterKind() == 3 || GetCharacterKind() == 4) && IsHiddenOutOfPlay() != 0)) {
+        ((GetCharacterKind() == 3 || GetCharacterKind() == 4) && IsHiddenOutOfPlay() != FALSE)) {
         return FALSE;
     }
     // Only the first found runs: own script, queued mission script, own message, then the others.

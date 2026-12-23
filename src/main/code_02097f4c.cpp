@@ -660,7 +660,7 @@ u32 ReadMessageText(MessageArgs *args, u32 textId, u16 *dest) {
         InitFile(&file);
         const char *path = GetTextFilePath(textId);
         buffer.mTableSize = 0;
-        if (OpenCompressibleFile(&file, path) != 0) {
+        if (OpenCompressibleFile(&file, path) != FALSE) {
             ReadFileData(&file, &buffer.mTableSize, 4);
             ReadFileData(&file, buffer.mOffsets, buffer.mTableSize);
             opened = 1;
@@ -675,7 +675,7 @@ u32 ReadMessageText(MessageArgs *args, u32 textId, u16 *dest) {
             ReadFileData(&file, dest, size);
         }
         buffer.mTableSize = 0;
-        if (IsFileOpen(&file) != 0) {
+        if (IsFileOpen(&file) != FALSE) {
             FS_CloseFile(&file);
         }
     } else {
@@ -732,13 +732,13 @@ u16 *ResolveMessageConditions(void *args, u16 *dest, u16 *source, ...) {
                 source++;
                 break;
             default:
-                if (TestMessageCondition(args, *source, 0, 0, 0) != 0) {
+                if (TestMessageCondition(args, *source, 0, 0, 0) != FALSE) {
                     codePos = source;
                     source++;
                     code = *codePos;
                     source++;
-                    if (TestMessageCondition(args, code, value, codePos[1], compare) != 0) {
-                        if (TestMessageCondition(args, *source, 0, 0, 0) == 0) {
+                    if (TestMessageCondition(args, code, value, codePos[1], compare) != FALSE) {
+                        if (TestMessageCondition(args, *source, 0, 0, 0) == FALSE) {
                             CopyMessageBranch(args, &dest, &source);
                         }
                     } else {

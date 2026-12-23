@@ -5,7 +5,7 @@
 
 BOOL IsEffectFinishing(EffectHandle *handle) {
     if (handle->mEmitter == NULL) {
-        return 0;
+        return FALSE;
     }
     return IsEffectFinishingBySerial(handle->mEmitter->mManager, handle);
 }

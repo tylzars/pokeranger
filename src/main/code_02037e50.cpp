@@ -166,7 +166,7 @@ BOOL Pokemon::ShouldEndRest() {
             return TRUE;
         }
     } else if (mKind == 2) {
-        if (IsInView() == 0) {
+        if (IsInView() == FALSE) {
             return TRUE;
         }
     }

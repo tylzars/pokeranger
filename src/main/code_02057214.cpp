@@ -22,7 +22,7 @@ static inline Map *FindCollMapAtPosition(Vec3 *pos) {
     MapMgr *mapMgr = gMapMgr;
     s32 i;
     for (i = 0; i < 4; i++) {
-        if (mapMgr->mMaps[i] != NULL && mapMgr->mMaps[i]->ContainsPoint(pos) != 0) {
+        if (mapMgr->mMaps[i] != NULL && mapMgr->mMaps[i]->ContainsPoint(pos) != FALSE) {
             return mapMgr->mMaps[i];
         }
     }
@@ -154,125 +154,125 @@ BOOL FindSidestepDirection(MapColl &probe, Vec3 *pos, Vec3 *move, Vec3 *directio
     // Try cells ahead and to both sides, nearest first; sideways movement decides before up or down.
     do {
         if (move->x > 0x800) {
-            if (IsAreaFreeAtCellOffset(probe, pos, 1, 1) != 0) {
+            if (IsAreaFreeAtCellOffset(probe, pos, 1, 1) != FALSE) {
                 stepX = 1;
                 stepZ = 1;
                 break;
             }
-            if (IsAreaFreeAtCellOffset(probe, pos, 1, -1) != 0) {
+            if (IsAreaFreeAtCellOffset(probe, pos, 1, -1) != FALSE) {
                 stepX = 1;
                 stepZ = -1;
                 break;
             }
-            if (IsAreaFreeAtCellOffset(probe, pos, 1, 2) != 0) {
+            if (IsAreaFreeAtCellOffset(probe, pos, 1, 2) != FALSE) {
                 stepX = 1;
                 stepZ = 1;
                 break;
             }
-            if (IsAreaFreeAtCellOffset(probe, pos, 1, -2) != 0) {
+            if (IsAreaFreeAtCellOffset(probe, pos, 1, -2) != FALSE) {
                 stepX = 1;
                 stepZ = -1;
                 break;
             }
-            if (IsAreaFreeAtCellOffset(probe, pos, 1, 3) != 0) {
+            if (IsAreaFreeAtCellOffset(probe, pos, 1, 3) != FALSE) {
                 stepX = 1;
                 stepZ = 1;
                 break;
             }
-            if (IsAreaFreeAtCellOffset(probe, pos, 1, -3) != 0) {
+            if (IsAreaFreeAtCellOffset(probe, pos, 1, -3) != FALSE) {
                 stepX = 1;
                 stepZ = -1;
                 break;
             }
         } else if (move->x < -0x800) {
-            if (IsAreaFreeAtCellOffset(probe, pos, -1, 1) != 0) {
+            if (IsAreaFreeAtCellOffset(probe, pos, -1, 1) != FALSE) {
                 stepX = -1;
                 stepZ = 1;
                 break;
             }
-            if (IsAreaFreeAtCellOffset(probe, pos, -1, -1) != 0) {
+            if (IsAreaFreeAtCellOffset(probe, pos, -1, -1) != FALSE) {
                 stepX = -1;
                 stepZ = -1;
                 break;
             }
-            if (IsAreaFreeAtCellOffset(probe, pos, -1, 2) != 0) {
+            if (IsAreaFreeAtCellOffset(probe, pos, -1, 2) != FALSE) {
                 stepX = -1;
                 stepZ = 1;
                 break;
             }
-            if (IsAreaFreeAtCellOffset(probe, pos, -1, -2) != 0) {
+            if (IsAreaFreeAtCellOffset(probe, pos, -1, -2) != FALSE) {
                 stepX = -1;
                 stepZ = -1;
                 break;
             }
-            if (IsAreaFreeAtCellOffset(probe, pos, -1, 3) != 0) {
+            if (IsAreaFreeAtCellOffset(probe, pos, -1, 3) != FALSE) {
                 stepX = -1;
                 stepZ = 1;
                 break;
             }
-            if (IsAreaFreeAtCellOffset(probe, pos, -1, -3) != 0) {
+            if (IsAreaFreeAtCellOffset(probe, pos, -1, -3) != FALSE) {
                 stepX = -1;
                 stepZ = -1;
                 break;
             }
         } else if (move->z > 0x800) {
-            if (IsAreaFreeAtCellOffset(probe, pos, 1, 1) != 0) {
+            if (IsAreaFreeAtCellOffset(probe, pos, 1, 1) != FALSE) {
                 stepX = 1;
                 stepZ = 1;
                 break;
             }
-            if (IsAreaFreeAtCellOffset(probe, pos, -1, 1) != 0) {
+            if (IsAreaFreeAtCellOffset(probe, pos, -1, 1) != FALSE) {
                 stepX = -1;
                 stepZ = 1;
                 break;
             }
-            if (IsAreaFreeAtCellOffset(probe, pos, 2, 1) != 0) {
+            if (IsAreaFreeAtCellOffset(probe, pos, 2, 1) != FALSE) {
                 stepX = 1;
                 stepZ = 1;
                 break;
             }
-            if (IsAreaFreeAtCellOffset(probe, pos, -2, 1) != 0) {
+            if (IsAreaFreeAtCellOffset(probe, pos, -2, 1) != FALSE) {
                 stepX = -1;
                 stepZ = 1;
                 break;
             }
-            if (IsAreaFreeAtCellOffset(probe, pos, 3, 1) != 0) {
+            if (IsAreaFreeAtCellOffset(probe, pos, 3, 1) != FALSE) {
                 stepX = 1;
                 stepZ = 1;
                 break;
             }
-            if (IsAreaFreeAtCellOffset(probe, pos, -3, 1) != 0) {
+            if (IsAreaFreeAtCellOffset(probe, pos, -3, 1) != FALSE) {
                 stepX = -1;
                 stepZ = 1;
                 break;
             }
         } else if (move->z < -0x800) {
-            if (IsAreaFreeAtCellOffset(probe, pos, 1, -1) != 0) {
+            if (IsAreaFreeAtCellOffset(probe, pos, 1, -1) != FALSE) {
                 stepX = 1;
                 stepZ = -1;
                 break;
             }
-            if (IsAreaFreeAtCellOffset(probe, pos, -1, -1) != 0) {
+            if (IsAreaFreeAtCellOffset(probe, pos, -1, -1) != FALSE) {
                 stepX = -1;
                 stepZ = -1;
                 break;
             }
-            if (IsAreaFreeAtCellOffset(probe, pos, 2, -1) != 0) {
+            if (IsAreaFreeAtCellOffset(probe, pos, 2, -1) != FALSE) {
                 stepX = 1;
                 stepZ = -1;
                 break;
             }
-            if (IsAreaFreeAtCellOffset(probe, pos, -2, -1) != 0) {
+            if (IsAreaFreeAtCellOffset(probe, pos, -2, -1) != FALSE) {
                 stepX = -1;
                 stepZ = -1;
                 break;
             }
-            if (IsAreaFreeAtCellOffset(probe, pos, 3, -1) != 0) {
+            if (IsAreaFreeAtCellOffset(probe, pos, 3, -1) != FALSE) {
                 stepX = 1;
                 stepZ = -1;
                 break;
             }
-            if (IsAreaFreeAtCellOffset(probe, pos, -3, -1) != 0) {
+            if (IsAreaFreeAtCellOffset(probe, pos, -3, -1) != FALSE) {
                 stepX = -1;
                 stepZ = -1;
                 break;
@@ -287,7 +287,7 @@ BOOL FindSidestepDirection(MapColl &probe, Vec3 *pos, Vec3 *move, Vec3 *directio
 }
 
 BOOL MoveWithoutCollision(MapColl &probe, Vec3 *pos, Vec3 *target, Vec3 *result) {
-    if (SetProbeCurrentMap(probe) != 0) {
+    if (SetProbeCurrentMap(probe) != FALSE) {
         NopMapCollProbe(probe);
     }
     *result = *target;
@@ -298,8 +298,8 @@ BOOL MoveAndStopAtHit(MapColl &probe, Vec3 *pos, Vec3 *target, Vec3 *result) {
     Vec3 moved = *target;
     s32 height = moved.y;
     BOOL blocked = FALSE;
-    if (SetProbeCurrentMap(probe) != 0) {
-        if (SweepProbeAgainstWalls(probe, pos, &moved) != 0) {
+    if (SetProbeCurrentMap(probe) != FALSE) {
+        if (SweepProbeAgainstWalls(probe, pos, &moved) != FALSE) {
             Vec3 hitPos = probe.mHitPos;
             moved = hitPos;
             blocked = TRUE;

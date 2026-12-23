@@ -71,7 +71,7 @@ void Pokemon::UpdateShrinkRingState(Vec3 *velocity) {
             SetCollisionEnabled(1);
             ResetCaptureCount();
             ResetActionFields();
-            if (DoesVanish() != 0) {
+            if (DoesVanish() != FALSE) {
                 SpawnEffectPairBelow();
                 if (mCanHide != 0) {
                     mHidden = 1;
@@ -79,7 +79,7 @@ void Pokemon::UpdateShrinkRingState(Vec3 *velocity) {
             }
             if (GetLineType() == 0) {
                 SetState(POKEMON_STATE_LOOK_AROUND);
-            } else if (TryStartActionState() == 0) {
+            } else if (TryStartActionState() == FALSE) {
                 SetState(POKEMON_STATE_DECIDE);
             }
             break;

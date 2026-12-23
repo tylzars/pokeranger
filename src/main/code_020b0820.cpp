@@ -36,7 +36,7 @@ ItemTable::ItemTable() {
             mUnk_04++;
         }
     }
-    if (IsFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
 }

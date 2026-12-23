@@ -263,7 +263,7 @@ MapData::MapData(s32 mapId) {
             }
         }
     }
-    if (IsFileOpen(&mapFile) != 0) {
+    if (IsFileOpen(&mapFile) != FALSE) {
         FS_CloseFile(&mapFile);
     }
 }

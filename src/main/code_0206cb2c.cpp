@@ -206,7 +206,7 @@ void AdvanceEffectAnimAndEnd(EffectControl *effect) {
     if (effect->mColorAnim != NULL) {
         effect->mTintColor = effect->mColorAnim->mColor[0] | (effect->mColorAnim->mColor[1] << 5) |
                              (effect->mColorAnim->mColor[2] << 10);
-        if (AdvanceEffectColorAnim(effect->mColorAnim) == 0) {
+        if (AdvanceEffectColorAnim(effect->mColorAnim) == FALSE) {
             effect->mColorAnim = NULL;
         }
     }
@@ -246,7 +246,7 @@ BOOL IsEffectInViewOrCull(EffectControl *effect) {
         return TRUE;
     }
     Map *view = gMapMgr->mViewMap;
-    if (IsPointInMapView(view, effect->GetPosition()) != 0) {
+    if (IsPointInMapView(view, effect->GetPosition()) != FALSE) {
         return TRUE;
     }
     effect->mCullPending = TRUE;

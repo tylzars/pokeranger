@@ -46,7 +46,7 @@ void DrawCharacterShadow(Player *character) {
     Vec3 ownPos;
     Vec3 offset;
 
-    if (ShouldSkipUpdate(character) != 0) {
+    if (ShouldSkipUpdate(character) != FALSE) {
         return;
     }
     if ((character->mCharacterFlags & CHARACTER_FLAGS_HIDDEN) != 0) {
@@ -56,7 +56,7 @@ void DrawCharacterShadow(Player *character) {
     position.y = 0;
     position.x = 0;
     if (character->mState == PLAYER_STATE_LADDER) {
-        if (character->FindFreeSpotBelow(&freePos) != 0) {
+        if (character->FindFreeSpotBelow(&freePos) != FALSE) {
             freePosCopy = freePos;
             CopyVec(&position, &freePosCopy);
         } else {

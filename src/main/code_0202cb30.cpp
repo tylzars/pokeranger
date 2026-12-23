@@ -362,7 +362,7 @@ Pokemon::Pokemon(PokemonSpawnParams *spawn, Map *map)
     Vec3 position = spawn->mPosition;
     if (self->mFlying == 0) {
         if (self->mKind == 2) {
-            if (gModeMgr->IsTrialRequested(0) == 0) {
+            if (gModeMgr->IsTrialRequested(0) == FALSE) {
                 position.y = 0;
             }
         }
@@ -564,7 +564,7 @@ void SetPokemonSpecies(Pokemon *pokemon, s32 species) {
             }
             break;
     }
-    if (HasSegmentChain(pokemon->GetCharacterId()) != 0) {
+    if (HasSegmentChain(pokemon->GetCharacterId()) != FALSE) {
         if (pokemon->mSegmentChain == NULL) {
             newChain = new SegmentChain(pokemon, 0);
             pokemon->mSegmentChain = newChain;

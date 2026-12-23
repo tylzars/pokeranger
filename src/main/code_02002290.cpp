@@ -38,7 +38,7 @@ s32 Character::GetReactionValue(s32 listId) {
 }
 
 BOOL Character::ShouldDoFieldAction(Character *object) {
-    return 1;
+    return TRUE;
 }
 
 BOOL Character::HasFinishedForcedLeave() {
@@ -86,7 +86,7 @@ BOOL Character::HasFinishedApproach() {
 }
 
 BOOL Character::StartApproach(Character *target, s32 slotIndex) {
-    return 0;
+    return FALSE;
 }
 
 s32 Character::GetWazaLevel() {

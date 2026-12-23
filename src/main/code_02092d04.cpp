@@ -62,7 +62,7 @@ static inline BOOL CanCountSelfSpawnTimer(const Yakumono *yakumono) {
     if (!IsSelfSpawningConst(yakumono)) {
         return FALSE;
     }
-    if (gModeMgr->IsDraggingOrHelping() != 0) {
+    if (gModeMgr->IsDraggingOrHelping() != FALSE) {
         return FALSE;
     }
     return TRUE;
@@ -104,7 +104,7 @@ void Yakumono::UpdateCurrentState() {
             if (IsSelfSpawning(this)) {
                 if (CanCountSelfSpawnTimer(this)) {
                     if (mAutoReactTimerDisabled == 0) {
-                        if (IsMapSpawnYakumono(MapAccess::mAccessMap, mSpawnId) == 0) {
+                        if (IsMapSpawnYakumono(MapAccess::mAccessMap, mSpawnId) == FALSE) {
                             if (mAutoReactTimer != 0) {
                                 mAutoReactTimer = mAutoReactTimer - 1;
                             } else {
@@ -140,7 +140,7 @@ void Yakumono::UpdateCurrentState() {
                 break;
             }
             if (mReaction->mActionId != 0) {
-                if (IsAnimEnding(&mAnim, Billboard::mData) == 0) {
+                if (IsAnimEnding(&mAnim, Billboard::mData) == FALSE) {
                     break;
                 }
             }
@@ -158,7 +158,7 @@ void Yakumono::UpdateCurrentState() {
                     }
                 }
                 mCharacterFlags = mCharacterFlags | CHARACTER_FLAG_DELETE_REQUESTED;
-                if (RestoreYakumonoCells(this) != 0) {
+                if (RestoreYakumonoCells(this) != FALSE) {
                     Yakumono *other = *mListHead;
                     while (other != 0) {
                         OverrideYakumonoCells(other);
@@ -247,7 +247,7 @@ void Yakumono::UpdateCurrentState() {
                         newPokemon->StartFallStateAhead(GetDirectionAngle(mUnk_5d4[i].mUnk_18));
                     }
                     // When a player caused it, the Pokemon can go straight into a capture.
-                    if (IsTriggeredByPlayer() != 0) {
+                    if (IsTriggeredByPlayer() != FALSE) {
                         if (mReaction->mStartsCapture != 0) {
                             ModeMgr *modeMgr = gModeMgr;
                             CaptureRequest request = modeMgr->MakeCaptureRequest(GetPosition(), newPokemon);
@@ -294,7 +294,7 @@ void Yakumono::UpdateCurrentState() {
                 }
             }
             // Show the player the reaction's message and set the script that is to run after it.
-            if (IsTriggeredByPlayer() != 0) {
+            if (IsTriggeredByPlayer() != FALSE) {
                 gModeMgr->SetHelpMessage(mPlayerIndex, mReaction->mReactionMessageId, this, newYakumono, newPokemon);
                 if (mHelpDoneScriptId != 0) {
                     gModeMgr->SetHelpDoneScript(mPlayerIndex, mHelpDoneScriptId);

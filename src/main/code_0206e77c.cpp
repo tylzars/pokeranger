@@ -15,7 +15,7 @@ void ReleaseEffectEmitter(Unk0206e77c *emitter) {
             SetEffectScript(emitter->mSequence, NULL);
             emitter->mSequence = NULL;
         }
-    } else if (IsPolygonEffectId(emitter->mEffectId) != 0) {
+    } else if (IsPolygonEffectId(emitter->mEffectId) != FALSE) {
         PolygonEffect *polygon = FindPolygonEffectById(gPolygonEffectMgr->mEffects, emitter->mPolygonEffectId);
         if (polygon != NULL) {
             RemovePolygonEffect(polygon);

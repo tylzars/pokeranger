@@ -13,7 +13,7 @@ BOOL IsPointInMapView(Map *map, Vec3 *point) {
         lowCorner.x = point->x - 0x2000;
         lowCorner.y = point->y;
         lowCorner.z = point->z - 0x2000;
-        if (IsSpanInMapView(map, &highCorner, &lowCorner) == 0) {
+        if (IsSpanInMapView(map, &highCorner, &lowCorner) == FALSE) {
             return FALSE;
         }
     }

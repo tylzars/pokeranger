@@ -12,7 +12,7 @@ void SetCondition4EffectHold(Character *character, int enabled) {
         }
     } else {
         character->mConditionFlags &= ~CONDITION_FLAGS_CONDITION4;
-        if (IsEffectAlive(&character->mCondition4Effect) != 0) {
+        if (IsEffectAlive(&character->mCondition4Effect) != FALSE) {
             StopEffect(&character->mCondition4Effect);
         }
     }

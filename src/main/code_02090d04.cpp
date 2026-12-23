@@ -28,7 +28,7 @@ static inline Map *FindRestoreYakumonoMap(Yakumono *yakumono) {
     Vec3 *position = yakumono->GetPosition();
     s32 i;
     for (i = 0; i < 4; i++) {
-        if (mapMgr->mMaps[i] != NULL && mapMgr->mMaps[i]->ContainsPoint(position) != 0) {
+        if (mapMgr->mMaps[i] != NULL && mapMgr->mMaps[i]->ContainsPoint(position) != FALSE) {
             return mapMgr->mMaps[i];
         }
     }

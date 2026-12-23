@@ -10,7 +10,7 @@
 #pragma thumb on
 
 void UpdateCharacterInView(Character *character) {
-    if (character->IsPointInView(character->GetPosition(), character->mViewExtent) != 0) {
+    if (character->IsPointInView(character->GetPosition(), character->mViewExtent) != FALSE) {
         character->mCharacterFlags &= ~CHARACTER_FLAG_OUT_OF_VIEW;
     } else {
         character->mCharacterFlags |= CHARACTER_FLAG_OUT_OF_VIEW;

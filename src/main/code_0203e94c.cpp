@@ -31,7 +31,7 @@ void Pokemon::StopEffects() {
             mPolygonEffect.mId = 0;
         }
     }
-    if (IsEffectAlive(&mStateEffect) != 0) {
+    if (IsEffectAlive(&mStateEffect) != FALSE) {
         StopEffect(&mStateEffect);
         noEmitter = NULL;
         mStateEffect.mEmitter = noEmitter;

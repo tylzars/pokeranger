@@ -184,10 +184,10 @@ ModeLetter::ModeLetter() {
     LoadTexPltt(data, 0, GetFileDataSize(&paletteFile));
     EndLoadTexPltt();
     ::operator delete(data);
-    if (IsFileOpen(&paletteFile) != 0) {
+    if (IsFileOpen(&paletteFile) != FALSE) {
         FS_CloseFile(&paletteFile);
     }
-    if (IsFileOpen(&textureFile) != 0) {
+    if (IsFileOpen(&textureFile) != FALSE) {
         FS_CloseFile(&textureFile);
     }
     FadeInMainScreen(this, LETTER_FADE_FRAMES);

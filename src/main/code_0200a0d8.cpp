@@ -122,7 +122,7 @@ void Player::UpdateCurrentState() {
     if (mControl != 0 && mKind == 1) {
         gModeMgr->SetHpGaugeEnabled(0);
     }
-    if (ShouldSkipUpdate(this) != 0) {
+    if (ShouldSkipUpdate(this) != FALSE) {
         return;
     }
     UpdateCharacterTintAndEffects(this);
@@ -163,7 +163,7 @@ void Player::UpdateCurrentState() {
     // One kind of ride steers by the camera when the camera gives a heading, and by the input otherwise.
     if (mRideKind == 4) {
         s32 moveHeading;
-        if (TryGetCameraMoveHeading(&moveHeading) == 0) {
+        if (TryGetCameraMoveHeading(&moveHeading) == FALSE) {
             moveHeading = GetMoveInputHeading();
         }
         TurnCharacterTowardHeading(this, moveHeading);
@@ -186,7 +186,7 @@ void Player::UpdateCurrentState() {
     rideRate = playRate;
     if (mRideKind == 0 || mRideAnimator.mBillboard == 0) {
         // Try the ways of jumping, falling, climbing and sliding in turn; only the first that starts counts.
-        if (TryStartJump() == 0 && TryJumpDown() == 0 && TryStartFall() == 0 && TryUseLadder() == 0) {
+        if (TryStartJump() == FALSE && TryJumpDown() == FALSE && TryStartFall() == FALSE && TryUseLadder() == FALSE) {
             TryEnterAutoRunState();
         }
     }
@@ -345,12 +345,12 @@ void Player::UpdateCurrentState() {
             if (mStatusValues.mSleepStatus != 0) {
                 break;
             }
-            if (IsAtLadderTop() != 0) {
+            if (IsAtLadderTop() != FALSE) {
                 ClearVelocity();
                 EnterLadderUpState();
                 break;
             }
-            if (IsOffLadder(this) != 0) {
+            if (IsOffLadder(this) != FALSE) {
                 ClearVelocity();
                 if (mPrevPos.z < GetPosition()->z) {
                     SetCharacterHeading(this, 0);
@@ -380,7 +380,7 @@ void Player::UpdateCurrentState() {
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
             ClearVelocity();
-            if (IsAnimEnding(&mAnim, mData) != 0) {
+            if (IsAnimEnding(&mAnim, mData) != FALSE) {
                 mPos.x = mLadderEndPos.x;
                 mPos.y = mLadderEndPos.y;
                 mPos.z = mLadderEndPos.z;
@@ -395,7 +395,7 @@ void Player::UpdateCurrentState() {
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
             ClearVelocity();
-            if (IsAnimEnding(&mAnim, mData) != 0) {
+            if (IsAnimEnding(&mAnim, mData) != FALSE) {
                 mPos.x = mLadderEndPos.x;
                 mPos.y = mLadderEndPos.y;
                 mPos.z = mLadderEndPos.z;
@@ -423,7 +423,7 @@ void Player::UpdateCurrentState() {
         // In the air from a jump; some jumps pause on landing.
         case PLAYER_STATE_JUMP:
             mTerrainEnabled = FALSE;
-            if (UpdateJump() != 0) {
+            if (UpdateJump() != FALSE) {
                 s32 waitFrames = mPlayerParams->mJumpData[mJumpKind].mUnk_08;
                 if (waitFrames > 0) {
                     EnterStandLandingState(waitFrames);
@@ -455,7 +455,7 @@ void Player::UpdateCurrentState() {
         case PLAYER_STATE_DAMAGE_FALL:
             mTerrainEnabled = FALSE;
             ClearVelocity();
-            if (IsAnimEnding(&mAnim, mData) != 0) {
+            if (IsAnimEnding(&mAnim, mData) != FALSE) {
                 SetMotion(PLAYER_MOTION_FLY);
             }
             value = mVerticalVelocity + GetPosition()->y;
@@ -559,7 +559,7 @@ void Player::UpdateCurrentState() {
         // Jumping onto the ride.
         case PLAYER_STATE_LAPLACE_JUMP_ON:
             mTerrainEnabled = FALSE;
-            if (UpdateJump() != 0) {
+            if (UpdateJump() != FALSE) {
                 Character *ridden = mRideHandle.GetCharacter();
                 if (ridden != NULL) {
                     ridden->EnterOutOfPlayState();
@@ -573,7 +573,7 @@ void Player::UpdateCurrentState() {
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
             ClearVelocity();
-            if (IsAnimEnding(&mAnim, mData) == 0 && mAnimator.mAnimId != 1) {
+            if (IsAnimEnding(&mAnim, mData) == FALSE && mAnimator.mAnimId != 1) {
                 break;
             }
             SetCharacterTurnEnabled(this, TRUE);
@@ -590,13 +590,13 @@ void Player::UpdateCurrentState() {
             break;
         case PLAYER_STATE_RIDE_JUMP_OFF:
             mTerrainEnabled = TRUE;
-            if (UpdateJump() != 0) {
+            if (UpdateJump() != FALSE) {
                 EnterRestState();
             }
             break;
         case PLAYER_STATE_LAPLACE_JUMP_OFF:
             mTerrainEnabled = TRUE;
-            if (UpdateJump() != 0) {
+            if (UpdateJump() != FALSE) {
                 SetCharacterTurnEnabled(this, TRUE);
                 EnterRestState();
             }
@@ -608,7 +608,7 @@ void Player::UpdateCurrentState() {
             playRate = 0x1000;
             rideRate = 0x1000;
             if (mRideKind == 4) {
-                if (IsAtScreenEdgeOrHit() != 0) {
+                if (IsAtScreenEdgeOrHit() != FALSE) {
                     EnterRideSpinState();
                     MapSpecial *special = mAccessMap->mSpecial;
                     if (special != NULL) {
@@ -661,7 +661,7 @@ void Player::UpdateCurrentState() {
             CopyPlayerVecValue(
                 &mVelocity, ComputeSteeredVelocity(this, &direction, mRunAccel, mRunDecel, accelScale, decelOrSpeed));
             if (mRideKind == 4) {
-                if (IsAtScreenEdgeOrHit() != 0) {
+                if (IsAtScreenEdgeOrHit() != FALSE) {
                     EnterRideSpinState();
                 } else {
                     MapParams *link = mAccessMap->mParams;
@@ -737,7 +737,7 @@ void Player::UpdateCurrentState() {
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
             ClearVelocity();
-            if (IsAnimEnding(&mAnim, mData) != 0) {
+            if (IsAnimEnding(&mAnim, mData) != FALSE) {
                 StopPose();
             }
             break;
@@ -745,7 +745,7 @@ void Player::UpdateCurrentState() {
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
             ClearVelocity();
-            if (IsAnimEnding(&mAnim, mData) != 0) {
+            if (IsAnimEnding(&mAnim, mData) != FALSE) {
                 mAnim.mFlags = mAnim.mFlags | ANIM_FLAG_PAUSED;
             }
             break;

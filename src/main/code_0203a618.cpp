@@ -31,7 +31,7 @@ s32 Pokemon::AdvanceMove(Vec3 *move, s32 speed) {
     }
     s32 turnSpeed = GetTurnSpeed();
     // One move kind goes four times as fast while out of view.
-    if (IsInView() == 0 && mMoveKind == 36) {
+    if (IsInView() == FALSE && mMoveKind == 36) {
         turnSpeed = turnSpeed << 2;
         speed = speed << 2;
     }

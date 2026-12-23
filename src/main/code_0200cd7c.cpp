@@ -147,7 +147,7 @@ void UpdateNpcWallPass(Player *npc) {
                 npc->mWallPassTimer = npc->mWallPassTimer - 1;
             }
             if (npc->mWallPassTimer == 0) {
-                if (IsProbeAreaFree(*npc, npc->GetPosition()) != 0) {
+                if (IsProbeAreaFree(*npc, npc->GetPosition()) != FALSE) {
                     npc->mPassingWalls = FALSE;
                     npc->mBlockedFrames = 0;
                     npc->mWallPassTimer = 0;

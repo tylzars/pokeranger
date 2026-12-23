@@ -124,7 +124,7 @@ ModeCheckSystem::ModeCheckSystem() : mMessageWindow(0), mSaveBlackFile(0), mSave
 }
 
 ModeCheckSystem::~ModeCheckSystem() {
-    if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != 0) {
+    if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != FALSE) {
         MessageWindow *messageWindow = mMessageWindow;
         if (messageWindow != NULL) {
             messageWindow->MessageWindow::~MessageWindow();
@@ -209,7 +209,7 @@ FactoryBase *ModeCheckSystem::UpdateMode() {
             }
             break;
         case CHECK_STATE_CLOSE_ERROR0:
-            if (IsMessageWindowBusy(6) == 0) {
+            if (IsMessageWindowBusy(6) == FALSE) {
                 CloseMessageWindow(6);
                 mState = CHECK_STATE_REWRITE_DATA0;
                 mDelayTimer = 2;
@@ -220,7 +220,7 @@ FactoryBase *ModeCheckSystem::UpdateMode() {
             if (mDelayTimer != 0) {
                 mDelayTimer = mDelayTimer - 1;
                 if (mDelayTimer == 0) {
-                    if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != 0) {
+                    if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != FALSE) {
                         delete mMessageWindow;
                     }
                     mMessageWindow = ShowMessageWithArgs(6, 0x12e0067, 0, 0, 0, 0);
@@ -314,7 +314,7 @@ FactoryBase *ModeCheckSystem::UpdateMode() {
             }
             break;
         case CHECK_STATE_CLOSE_ERROR1:
-            if (IsMessageWindowBusy(6) == 0) {
+            if (IsMessageWindowBusy(6) == FALSE) {
                 CloseMessageWindow(6);
                 mState = CHECK_STATE_REWRITE_DATA1;
                 mDelayTimer = 2;
@@ -325,7 +325,7 @@ FactoryBase *ModeCheckSystem::UpdateMode() {
             if (mDelayTimer != 0) {
                 mDelayTimer = mDelayTimer - 1;
                 if (mDelayTimer == 0) {
-                    if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != 0) {
+                    if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != FALSE) {
                         delete mMessageWindow;
                     }
                     mMessageWindow = ShowMessageWithArgs(6, 0x12e0067, 0, 0, 0, 0);
@@ -349,7 +349,7 @@ FactoryBase *ModeCheckSystem::UpdateMode() {
             }
             break;
         case CHECK_STATE_WAIT_WRITE1:
-            if (IsMessageWindowBusy(6) == 0) {
+            if (IsMessageWindowBusy(6) == FALSE) {
                 switch (AdvanceSaveRequests(gSaveFileMgr)) {
                     case 0:
                         StartMainScreenFadeToWhite(this, 30);
@@ -364,7 +364,7 @@ FactoryBase *ModeCheckSystem::UpdateMode() {
             }
             break;
         case CHECK_STATE_WRITE_FAILED:
-            if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != 0) {
+            if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != FALSE) {
                 delete mMessageWindow;
             }
             mMessageWindow = ShowMessageWithArgs(6, 0x12e0069, 0, 0, 0, 0);
@@ -426,7 +426,7 @@ void ModeCheckSystem::LoadSaveBlackBg() {
     SetBgScreenMap(&mSaveBlackBg, mScreenMap);
     InitBg(&mSaveBlackBg, 3, 0x4000, 64, 0x400);
     SetupBg(&mSaveBlackBg, bgDesc, 3, 0, 0);
-    if (IsFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
 }

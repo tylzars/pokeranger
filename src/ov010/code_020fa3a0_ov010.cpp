@@ -119,7 +119,7 @@ ModeCopyright::ModeCopyright() {
                     break;
             }
             FreeBlock(data);
-            if (IsFileOpen(&file) != 0) {
+            if (IsFileOpen(&file) != FALSE) {
                 FS_CloseFile(&file);
             }
         }
