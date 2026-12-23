@@ -243,8 +243,8 @@ void UpdateSteeredState(Pokemon *pokemon, Vec3 *velocity) {
             strength = 0;
         }
     } else {
-        directionBits = (GetHeldKeys(&gInputMgr->mUnk_1c) >> 4) & 15;
-        pressed = GetPressedKeys(&gInputMgr->mUnk_1c);
+        directionBits = (GetHeldKeys(&gInputMgr->mInput) >> 4) & 15;
+        pressed = GetPressedKeys(&gInputMgr->mInput);
         strength = 0x955;
     }
     pressed &= 2;

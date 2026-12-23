@@ -32,16 +32,16 @@ void func_02070798(MenuMgr *a, s32 b);
 void func_020707c8(MenuMgr *a);
 
 typedef struct YakumonoRow {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
+    /* 00 */ s32 mSecondYakumonoId;
+    /* 04 */ s32 mNameTextId;
     /* 08 */ void **mPictureFileName;
     /* 0c */ u8 pad_0c[0x4];
     /* 10 */ struct YakumonoDrawDesc *mDrawDesc;
-    /* 14 */ u16 mUnk_14;
-    /* 16 */ u16 mUnk_16;
-    /* 18 */ AnimChannelCommand *mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ YakumonoRequirement mUnk_20[4];
+    /* 14 */ u16 mPaletteRow;
+    /* 16 */ u16 mActionId;
+    /* 18 */ AnimChannelCommand *mStartCommands;
+    /* 1c */ s32 mDescriptionTextId;
+    /* 20 */ YakumonoRequirement mRequirements[4];
 } YakumonoRow;
 
 extern YakumonoCsv *gYakumonoCsv;
@@ -74,22 +74,22 @@ void func_02070c90(MenuMgr *a, s32 b, const Unk020737c8D &c);
 void func_02070fc4(MenuMgr *a, s32 b);
 
 struct Unk020737c8D {
-    /* 00 */ s32 mUnk_00;
+    /* 00 */ s32 mMapId;
     /* 04 */ s16 mUnk_04;
     /* 06 */ s16 mUnk_06;
     /* 08 */ s16 mUnk_08;
     /* 0a */ s16 mUnk_0a;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ u8 mUnk_1c;
-    /* 1d */ signed char mUnk_1d;
+    /* 0c */ s32 mEntryNo;
+    /* 10 */ s32 mSpecies;
+    /* 14 */ s32 mCaptureSpeciesNo;
+    /* 18 */ s32 mCaptureCharacterId;
+    /* 1c */ u8 mTrialIndex;
+    /* 1d */ signed char mReturnMenuId;
     /* 1e */ u8 mUnk_1e;
     /* 1f */ u8 mUnk_1f;
-    /* 20 */ u8 mUnk_20;
-    /* 21 */ u8 mUnk_21;
-    /* 22 */ u8 mUnk_22;
+    /* 20 */ u8 mDetailsHidden;
+    /* 21 */ u8 mPokeIconOnly;
+    /* 22 */ u8 mCloseRequested;
     /* 23 */ u8 pad_23[0x1];
 };
 
@@ -174,22 +174,22 @@ public:
     /* 1a */ s8 mUnk_1a;
 };
 
-struct Unk0207e554C {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
+struct PokemonZukanEntry {
+    /* 00 */ u16 mSpecies;
+    /* 02 */ u16 mSpeciesNo;
     /* 04 */ u16 mUnk_04;
     /* 06 */ u16 mUnk_06;
-    /* 08 */ u8 mUnk_08;
-    /* 09 */ u8 mUnk_09;
-    /* 0a */ s16 mUnk_0a;
-    /* 0c */ s16 mUnk_0c;
+    /* 08 */ u8 mTypeIndex;
+    /* 09 */ u8 mSecondTypeIndex;
+    /* 0a */ s16 mPictureOffsetX;
+    /* 0c */ s16 mPictureOffsetY;
 };
 
-struct Unk0207e554B {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ s16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
+struct YakumonoZukanEntry {
+    /* 00 */ u16 mYakumonoId;
+    /* 02 */ u16 mSecondYakumonoId;
+    /* 04 */ s16 mPictureOffsetX;
+    /* 06 */ s16 mPictureOffsetY;
 };
 
 struct Unk020ea5ccB {
@@ -197,12 +197,12 @@ struct Unk020ea5ccB {
     /* 02 */ s16 mUnk_02;
 };
 
-struct Unk020ea5c4 {
+struct MenuFilePageLayout {
     /* 00 */ u32 mUnk_00;
-    /* 04 */ u8 mUnk_04;
+    /* 04 */ u8 mButtonCount;
     /* 05 */ u8 pad_05[0x3];
-    /* 08 */ Unk020ea5ccB *mUnk_08;
-    /* 0c */ u32 *mUnk_0c;
+    /* 08 */ Unk020ea5ccB *mButtonPositions;
+    /* 0c */ u32 *mButtonTextIds;
 };
 
 class TouchShadowObj;
@@ -345,7 +345,7 @@ public:
 #include "main/code_0202c330.h"
 #include "main/code_02096248.h"
 
-struct Unk020737c8B;
+struct DictionaryEntry;
 class CursorObjBase;
 
 void CreateDictionaryRowButtons(MenuDictionary *a);
@@ -446,7 +446,7 @@ public:
     /* 75b0 */ Obj *mUnk_75b0;
     /* 75b4 */ DictionaryScrollBarCtrl mScrollBar;
     /* 75e8 */ void *mDictionaryCsvFile;
-    /* 75ec */ Unk020737c8B *mEntries;
+    /* 75ec */ DictionaryEntry *mEntries;
     /* 75f0 */ u8 mListEntries[0x50];
     /* 7640 */ u8 mEntryCount;
     /* 7641 */ u8 pad_7641[0x3];
@@ -459,12 +459,12 @@ public:
     /* 764e */ u8 mRowsMoving;
 };
 
-struct Unk020737c8B {
-    /* 00 */ signed char mUnk_00;
-    /* 01 */ signed char mUnk_01;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
+struct DictionaryEntry {
+    /* 00 */ signed char mView;
+    /* 01 */ signed char mPictureIndex;
+    /* 02 */ u16 mTitleTextId;
+    /* 04 */ u16 mBodyTextId;
+    /* 06 */ u16 mListTextId;
 };
 
 class ScrollBarBase;
@@ -576,26 +576,26 @@ public:
     void UpdateContestTimeDisplay();
 
     /* 0042 */ u8 pad_0042[0xac2];
-    /* 0b04 */ TextPrinter mUnk_0b04;
-    /* 0b28 */ u32 mUnk_b28;
+    /* 0b04 */ TextPrinter mTextPrinter;
+    /* 0b28 */ u32 mScreenMap;
     /* 0b2c */ u8 pad_0b2c[0x7fc];
-    /* 1328 */ void *mUnk_1328;
-    /* 132c */ Bg mUnk_132c;
-    /* 1354 */ UnkStruct_0208eebc mUnk_1354;
-    /* 13c4 */ UnkStruct_0208eebc mUnk_13c4;
+    /* 1328 */ void *mBgFile;
+    /* 132c */ Bg mBg;
+    /* 1354 */ UnkStruct_0208eebc mMenuIcons;
+    /* 13c4 */ UnkStruct_0208eebc mYesNoIcons;
     /* 1434 */ s32 mChoice;
-    /* 1438 */ u8 *mUnk_1438;
-    /* 143c */ void *mUnk_143c;
-    /* 1440 */ Obj *mUnk_1440;
-    /* 1444 */ Obj *mUnk_1444[5];
-    /* 1458 */ Obj *mUnk_1458[3];
+    /* 1438 */ u8 *mStandObjDesc;
+    /* 143c */ void *mObjFile;
+    /* 1440 */ Obj *mLabelObj;
+    /* 1444 */ Obj *mTimeDigitObjs[5];
+    /* 1458 */ Obj *mTimeMarkObjs[3];
     /* 1464 */ Obj *mScoreDigitObjs[7];
-    /* 1480 */ Obj *mUnk_1480[4];
+    /* 1480 */ Obj *mRemovedCountDigitObjs[4];
     /* 1490 */ u32 mShownTime;
-    /* 1494 */ u32 mUnk_1494;
-    /* 1498 */ u32 mUnk_1498;
-    /* 149c */ s32 mUnk_149c;
-    /* 14a0 */ u8 mUnk_14a0;
+    /* 1494 */ u32 mShownScore;
+    /* 1498 */ u32 mShownRemovedCount;
+    /* 149c */ s32 mPendingAmount;
+    /* 14a0 */ u8 mInputDisabled;
     /* 14a1 */ u8 pad_14a1[3];
 };
 
@@ -991,9 +991,9 @@ public:
     /* 4798 */ UnkStruct_0208eebc mMenuIcons;
     /* 4808 */ UnkStruct_0208fbf8 mUnk_4808;
     /* 54d0 */ s32 mMissionId;
-    /* 54d4 */ s32 mUnk_54d4;
+    /* 54d4 */ s32 mHasMission;
     /* 54d8 */ s32 mChoice;
-    /* 54dc */ u8 mUnk_54dc;
+    /* 54dc */ u8 mInputDisabled;
     /* 54dd */ u8 mFirstDrawPending;
     /* 54de */ u8 pad_54de[0x2];
     /* 54e0 */ void *mUnk_54e0;
@@ -1365,8 +1365,8 @@ public:
     virtual s32 UpdateScreen();
 };
 
-struct Unk0207e554B;
-struct Unk0207e554C;
+struct YakumonoZukanEntry;
+struct PokemonZukanEntry;
 
 struct ZukanList {
     ZukanList()
@@ -1374,8 +1374,8 @@ struct ZukanList {
     ~ZukanList();
 
     /* 00 */ void *mFile;
-    /* 04 */ Unk0207e554C *mPokemonEntries;
-    /* 08 */ Unk0207e554B *mYakumonoEntries;
+    /* 04 */ PokemonZukanEntry *mPokemonEntries;
+    /* 08 */ YakumonoZukanEntry *mYakumonoEntries;
     /* 0c */ s32 mSeenCount;
     /* 10 */ s32 mCapturedCount;
     /* 14 */ u8 mHoldsPokemonList;
@@ -1430,7 +1430,7 @@ public:
     /* 514c */ ZukanList mZukanList;
     /* 5164 */ UnkStruct_0208e818 mTitleIcon;
     /* 5fbc */ u8 mFirstDrawPending;
-    /* 5fbd */ u8 mUnk_5fbd;
+    /* 5fbd */ u8 mChoiceOpen;
 };
 
 class MenuSetUp : public MenuSetUpBase, public BgHandle {
@@ -1449,21 +1449,21 @@ public:
 
 class UnkStruct_0208fbf8;
 
-struct Unk0207e554F {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u16 mUnk_0e;
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u16 mUnk_12;
-    /* 14 */ u16 mUnk_14;
-    /* 16 */ u16 mUnk_16;
-    /* 18 */ u16 mUnk_18;
-    /* 1a */ u16 mUnk_1a;
+struct ZukanSortRow {
+    /* 00 */ u16 mFilter52Entry;
+    /* 02 */ u16 mFilter51Entry;
+    /* 04 */ u16 mFilter50Entry;
+    /* 06 */ u16 mFilter49Entry;
+    /* 08 */ u16 mFilter48Entry;
+    /* 0a */ u16 mFilter1Entry;
+    /* 0c */ u16 mFilter2Entry;
+    /* 0e */ u16 mFilter3Entry;
+    /* 10 */ u16 mFilter4Entry;
+    /* 12 */ u16 mFilter5Entry;
+    /* 14 */ u16 mFilter6Entry;
+    /* 16 */ u16 mFilter7Entry;
+    /* 18 */ u16 mFilter8Entry;
+    /* 1a */ u16 mFilter9Entry;
 };
 
 class MenuFile : public MenuBase, public BgHandle {
@@ -1482,20 +1482,20 @@ public:
     s32 IsFilePokemonCaptured(s32 a);
     s32 IsFilePokemonSeenOnly(s32 a);
     void UpdateListSlide();
-    void BuildListKind17(Unk0207e554F *a);
-    void BuildListKind16(Unk0207e554F *a);
+    void BuildListKind17(ZukanSortRow *a);
+    void BuildListKind16(ZukanSortRow *a);
     void BuildListKind15();
-    void BuildListKind13(Unk0207e554F *a);
+    void BuildListKind13(ZukanSortRow *a);
     void BuildListKind12();
-    void BuildListKind10(Unk0207e554F *a);
+    void BuildListKind10(ZukanSortRow *a);
     void BuildListKind7();
     void BuildListKind6();
     void BuildListKind3();
-    void BuildListKind9(Unk0207e554F *a);
-    void BuildListKind8(Unk0207e554F *a);
-    void BuildListKind2(Unk0207e554F *a);
-    void BuildListKind1(Unk0207e554F *a);
-    u16 GetSortedFileEntry(Unk0207e554F *a, u16 b);
+    void BuildListKind9(ZukanSortRow *a);
+    void BuildListKind8(ZukanSortRow *a);
+    void BuildListKind2(ZukanSortRow *a);
+    void BuildListKind1(ZukanSortRow *a);
+    u16 GetSortedFileEntry(ZukanSortRow *a, u16 b);
     void BuildFileList();
     void OpenFileList(s32 a);
     void RequestPageChange(s32 a, s32 b, s32 c, s32 d, s32 e);
@@ -1554,39 +1554,39 @@ public:
     virtual void vfunc_2();
     virtual void ReleaseBg();
 
-    /* 0050 */ u32 mUnk_0050;
+    /* 0050 */ u32 mDetailTextPixels;
     /* 0054 */ u8 pad_0054[0x117c];
-    /* 11d0 */ u32 mUnk_11d0;
+    /* 11d0 */ u32 mListTextPixels;
     /* 11d4 */ u8 pad_11d4[0x2b3c];
-    /* 3d10 */ u32 mUnk_3d10[0xa0];
-    /* 3f90 */ TextPrinter mUnk_3f90;
-    /* 3fb4 */ u32 mUnk_3fb4;
+    /* 3d10 */ u32 mLabelTextPixels[0xa0];
+    /* 3f90 */ TextPrinter mTextPrinter;
+    /* 3fb4 */ u32 mPageScreenMap;
     /* 3fb8 */ u8 pad_3fb8[0x7fc];
-    /* 47b4 */ u8 mUnk_47b4[0x1000];
-    /* 57b4 */ u8 mUnk_57b4[0x800];
-    /* 5fb4 */ u8 mUnk_5fb4[0x1000];
+    /* 47b4 */ u8 mListScreenMap[0x1000];
+    /* 57b4 */ u8 mMesScreenMap[0x800];
+    /* 5fb4 */ u8 mDetailScreenMap[0x1000];
     /* 6fb4 */ void *mPageBgFile;
-    /* 6fb8 */ void *mUnk_6fb8;
+    /* 6fb8 */ void *mListBgFile;
     /* 6fbc */ void *mDetailBgFile;
-    /* 6fc0 */ void *mUnk_6fc0;
-    /* 6fc4 */ Bg mUnk_6fc4;
-    /* 6fec */ Bg mUnk_6fec;
-    /* 7014 */ Bg mUnk_7014;
-    /* 703c */ Bg mUnk_703c;
+    /* 6fc0 */ void *mMesBgFile;
+    /* 6fc4 */ Bg mPageBg;
+    /* 6fec */ Bg mListBg;
+    /* 7014 */ Bg mDetailBg;
+    /* 703c */ Bg mMesBg;
     /* 7064 */ void *mArrowFile;
     /* 7068 */ void *mButtonFile;
     /* 706c */ void *mLabelFile;
     /* 7070 */ void *mPageIconFile;
     /* 7074 */ void *mCheckFile;
-    /* 7078 */ void *mUnk_7078;
+    /* 7078 */ void *mWazaIconFile;
     /* 707c */ CursorObjBase *mCursors[3];
     /* 7088 */ ZukanIcon *mPageButtons[16];
     /* 70c8 */ Obj *mLabelObjs[14];
     /* 7100 */ Obj *mPageIconObjs[10];
-    /* 7128 */ Obj *mUnk_7128[7];
+    /* 7128 */ Obj *mCheckObjs[7];
     /* 7144 */ Obj *mWazaIconObjs[3];
     /* 7150 */ ZukanList mListData;
-    /* 7168 */ UnkStruct_0208e818 mUnk_7168;
+    /* 7168 */ UnkStruct_0208e818 mTitleIcon;
     /* 7fc0 */ UnkStruct_0208fbf8 *mUnk_7fc0;
     /* 7fc4 */ u16 mRepeatKeys;
     /* 7fc6 */ u16 mRepeatedKeys;
@@ -1602,23 +1602,23 @@ public:
     /* 818c */ s32 mNextPage;
     /* 8190 */ s32 mListScrollX;
     /* 8194 */ s32 mDetailScrollX;
-    /* 8198 */ s32 mUnk_8198;
-    /* 819c */ s32 mUnk_819c;
+    /* 8198 */ s32 mPickedButton;
+    /* 819c */ s32 mLastListAction;
     /* 81a0 */ s16 mScroll;
     /* 81a2 */ s16 mListCount;
     /* 81a4 */ u8 mRow;
-    /* 81a5 */ u8 mUnk_81a5;
+    /* 81a5 */ u8 mDetailPage;
     /* 81a6 */ u8 mDetailSlideState;
     /* 81a7 */ u8 mListSlideState;
-    /* 81a8 */ u8 mUnk_81a8;
+    /* 81a8 */ u8 mDetailMovesRemaining;
     /* 81a9 */ u8 mState;
     /* 81aa */ u8 mUnk_81aa;
     /* 81ab */ u8 mUnk_81ab;
-    /* 81ac */ u8 mUnk_81ac;
-    /* 81ad */ u8 mUnk_81ad;
+    /* 81ac */ u8 mDeoxysForm;
+    /* 81ad */ u8 mClosePending;
     /* 81ae */ u8 mUnk_81ae;
-    /* 81af */ u8 mUnk_81af;
-    /* 81b0 */ u8 mUnk_81b0;
+    /* 81af */ u8 mShowsPokemon;
+    /* 81b0 */ u8 mArrowHeld;
 };
 
 s32 GetPokemonBaseIconInput(MenuPokemonBase *menu, u16 x, u16 y);
@@ -1848,11 +1848,11 @@ struct Unk020e93a4 {
     /* 01 */ s8 mUnk_01;
 };
 
-struct Unk020ea6d4 {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ u32 mUnk_08;
-    /* 0c */ u32 mUnk_0c;
+struct ClearCheckerRow {
+    /* 00 */ u32 mTitleTextId;
+    /* 04 */ u32 mValueTextId;
+    /* 08 */ u32 mValueMax;
+    /* 0c */ u32 mStatId;
 };
 
 void PrintClearCheckerValue(MenuClearChecker *a, int b, signed char c);
@@ -1885,11 +1885,11 @@ struct InputMgr {
     ~InputMgr();
 
     /* 00 */ Unk02001af4 mUnk_00;
-    /* 1c */ Unk02001af4 mUnk_1c;
-    /* 38 */ Unk02001af4 mUnk_38;
-    /* 54 */ Unk02001af4 mUnk_54;
-    /* 70 */ Unk02001af4 mUnk_70[1];
-    /* 8c */ Unk02001af4 mUnk_8c[1];
+    /* 1c */ Unk02001af4 mInput;
+    /* 38 */ Unk02001af4 mDirectInput;
+    /* 54 */ Unk02001af4 mCaptureLineInput;
+    /* 70 */ Unk02001af4 mPlayerTouchInputs[1];
+    /* 8c */ Unk02001af4 mPlayerPadInputs[1];
     /* a8 */ s32 mRepeatDelayFrameCount;
     /* ac */ s32 mRepeatIntervalFrameCount;
     /* b0 */ u8 mUseDemoPen;
@@ -1913,30 +1913,30 @@ public:
     virtual s32 IsMenuCloseDone();
     virtual s32 func_v6();
 
-    /* 4524 */ u32 mUnk_4524;
+    /* 4524 */ u32 mTitleTextPixels;
     /* 4528 */ u8 pad_4528[0x2fc];
-    /* 4824 */ u32 mUnk_4824;
+    /* 4824 */ u32 mCloseTextPixels;
     /* 4828 */ u8 pad_4828[0xfc];
-    /* 4924 */ u32 mUnk_4924;
+    /* 4924 */ u32 mRowTextPixels;
     /* 4928 */ u8 pad_4928[0x25fc];
-    /* 6f24 */ TextPrinter mUnk_6f24;
-    /* 6f48 */ u8 mUnk_6f48[0x1800];
-    /* 8748 */ void *mUnk_8748;
-    /* 874c */ void *mUnk_874c;
-    /* 8750 */ Bg mUnk_8750;
-    /* 8778 */ Bg mUnk_8778;
-    /* 87a0 */ UnkStruct_0208e818 mUnk_87a0;
+    /* 6f24 */ TextPrinter mTextPrinter;
+    /* 6f48 */ u8 mScreenMaps[0x1800];
+    /* 8748 */ void *mRecord1BgFile;
+    /* 874c */ void *mRecord2BgFile;
+    /* 8750 */ Bg mRecord1Bg;
+    /* 8778 */ Bg mRecord2Bg;
+    /* 87a0 */ UnkStruct_0208e818 mTitleIcon;
     /* 95f8 */ UnkStruct_0208fbf8 mUnk_95f8;
-    /* a2c0 */ void *mUnk_a2c0;
-    /* a2c4 */ void *mUnk_a2c4;
+    /* a2c0 */ void *mRecord2IconFile;
+    /* a2c4 */ void *mRecord1IconFile;
     /* a2c8 */ CursorObjBase *mCloseButton;
-    /* a2cc */ CursorObjBase *mUnk_a2cc[4];
-    /* a2dc */ ScrollBarCtrl mUnk_a2dc;
+    /* a2cc */ CursorObjBase *mRowObjs[4];
+    /* a2dc */ ScrollBarCtrl mScrollBar;
     /* a310 */ u16 mScrollY;
-    /* a312 */ u8 mUnk_a312;
+    /* a312 */ u8 mState;
     /* a313 */ u8 mScrollState;
-    /* a314 */ u8 mUnk_a314;
-    /* a315 */ u8 mUnk_a315;
+    /* a314 */ u8 mScroll;
+    /* a315 */ u8 mRowsMoving;
 };
 
 extern InputMgr *gInputMgr;
@@ -1957,7 +1957,7 @@ typedef struct MenuMgr : public ModeFade {
 
     /* 004 */ HSN::HeapExpBuf mUnk_004;
     /* 03c */ BgMgr mUnk_03c;
-    /* 08c */ HSN::FgmHandle mUnk_08c;
+    /* 08c */ HSN::FgmHandle mFgm;
     /* 09c */ MenuBase *mUnk_09c;
     /* 0a0 */ s32 mUnk_0a0;
     /* 0a4 */ s32 mUnk_0a4;
@@ -1972,13 +1972,13 @@ typedef struct MenuMgr : public ModeFade {
     /* 2a8 */ u16 mUnk_2a8;
     /* 2aa */ u8 mUnk_2aa;
     /* 2ab */ u8 pad_2ab;
-    /* 2ac */ Unk020737c8D mUnk_2ac;
+    /* 2ac */ Unk020737c8D mParams;
     /* 2d0 */ u8 mUnk_2d0;
     /* 2d1 */ u8 pad_2d1[0x3];
-    /* 2d4 */ s32 mUnk_2d4;
-    /* 2d8 */ s32 mUnk_2d8;
-    /* 2dc */ u8 mUnk_2dc;
-    /* 2dd */ signed char mUnk_2dd;
+    /* 2d4 */ s32 mListKind;
+    /* 2d8 */ s32 mListFilter;
+    /* 2dc */ u8 mYesChosen;
+    /* 2dd */ signed char mDictionaryScroll;
 } MenuMgr;
 
 void func_0207018c(MenuMgr *a, s32 b);

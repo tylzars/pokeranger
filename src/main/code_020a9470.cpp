@@ -215,8 +215,8 @@ void DemoPenScript::UpdateDemoPenScript() {
     inputMgr->mDemoPenInput[0] = mPoint.x;
     inputMgr->mDemoPenInput[1] = posY;
     inputMgr->mDemoPenInput[2] = keys;
-    SetObjPosition(&mPen, gInputMgr->mUnk_54.mTouchX, gInputMgr->mUnk_54.mTouchY);
-    penDown = (GetHeldKeys(&gInputMgr->mUnk_54) & 0x4000) != 0 ? 1 : 0;
+    SetObjPosition(&mPen, gInputMgr->mCaptureLineInput.mTouchX, gInputMgr->mCaptureLineInput.mTouchY);
+    penDown = (GetHeldKeys(&gInputMgr->mCaptureLineInput) & 0x4000) != 0 ? 1 : 0;
     SetObjAnim(&mPen, penDown);
     SetObjParked(&mPen, mPoint.z == DEMO_PEN_HIDDEN ? 1 : 0);
 }

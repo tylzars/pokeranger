@@ -433,7 +433,7 @@ void CommuCharCtrl::CommuChar::func_ov013_02106b00(s32 a) {
 
 s32 CommuCharCtrl::CommuChar::func_ov013_02106a84(s32 a, s32 b) {
     if (mUnk_2ea == 1) {
-        if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0) {
+        if ((GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) {
             Vec3 v = *vfunc_08();
             v.x = (v.x >> 5) + 128;
             v.y = 96 - (v.y >> 5);
@@ -1429,13 +1429,13 @@ void CommuScrollBarCtrl::func_v3() {
 
 s32 CommuScrollBarCtrl::func_v4(s32 a, s32 b) {
     s32 i;
-    if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0) {
+    if ((GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) {
         if (IsPointInTouchArea(mUnk_20[0], a, b) != 0) {
             return 0;
         }
     }
-    if ((mUnk_1a == 0 && (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0) ||
-        (mUnk_1a != 0 && (GetRepeatKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0)) {
+    if ((mUnk_1a == 0 && (GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) ||
+        (mUnk_1a != 0 && (GetRepeatKeys(&gInputMgr->mInput) & 0x4000) != 0)) {
         for (i = 1; i < 3; i++) {
             if (IsPointInTouchArea(mUnk_20[i], a, b) != 0) {
                 mUnk_1a = 1;
@@ -1444,34 +1444,34 @@ s32 CommuScrollBarCtrl::func_v4(s32 a, s32 b) {
         }
         mUnk_1a = 0;
     }
-    if ((GetHeldKeys(&gInputMgr->mUnk_1c) & 0x4000) == 0) {
+    if ((GetHeldKeys(&gInputMgr->mInput) & 0x4000) == 0) {
         mUnk_1a = 0;
     }
-    if ((GetRepeatKeys(&gInputMgr->mUnk_1c) & 0x40) != 0) {
+    if ((GetRepeatKeys(&gInputMgr->mInput) & 0x40) != 0) {
         return 1;
     }
-    if ((GetRepeatKeys(&gInputMgr->mUnk_1c) & 0x80) != 0) {
+    if ((GetRepeatKeys(&gInputMgr->mInput) & 0x80) != 0) {
         return 2;
     }
-    if ((GetRepeatKeys(&gInputMgr->mUnk_1c) & 0x20) != 0) {
+    if ((GetRepeatKeys(&gInputMgr->mInput) & 0x20) != 0) {
         return 3;
     }
-    if ((GetRepeatKeys(&gInputMgr->mUnk_1c) & 0x10) != 0) {
+    if ((GetRepeatKeys(&gInputMgr->mInput) & 0x10) != 0) {
         return 4;
     }
     return -1;
 }
 
 s32 CommuScrollBarCtrl::func_v5(u32 a, u32 b) {
-    if ((mUnk_1b == 0 && (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0) ||
-        (mUnk_1b != 0 && (GetRepeatKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0)) {
+    if ((mUnk_1b == 0 && (GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) ||
+        (mUnk_1b != 0 && (GetRepeatKeys(&gInputMgr->mInput) & 0x4000) != 0)) {
         if (IsPointInTouchArea(mUnk_20[3], a, b) != 0) {
             mUnk_1b = 1;
             return func_0208db44(this, b, 42, 115);
         }
         mUnk_1b = 0;
     }
-    if ((GetHeldKeys(&gInputMgr->mUnk_1c) & 0x4000) == 0) {
+    if ((GetHeldKeys(&gInputMgr->mInput) & 0x4000) == 0) {
         mUnk_1b = 0;
     }
     return -1;
@@ -1571,10 +1571,10 @@ s32 UnkStruct_021048b0::func_ov013_02104b70(u16 *a, s32 b, s32 c) {
     if (mUnk_2a == 0) {
         return 0;
     }
-    if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0) {
+    if ((GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) {
         s = gInputMgr;
-        x = (u32) (s->mUnk_1c.mTouchX - 12) / 13;
-        y = (u32) (s->mUnk_1c.mTouchY - 47) / 15;
+        x = (u32) (s->mInput.mTouchX - 12) / 13;
+        y = (u32) (s->mInput.mTouchY - 47) / 15;
         if (x >= 0 && x < 18 && y >= 0 && y < 5) {
             if (x >= 14 && x <= 17) {
                 if (y == 4) {
@@ -2105,8 +2105,8 @@ FactoryBase *ModeCommu::UpdateMode() {
     u16 b;
     UpdateEffectMgr(data_ov013_021083e4);
     AdvanceAllEffectsAtPlayRate(data_ov013_021083e4);
-    c = gInputMgr->mUnk_1c.mTouchY;
-    b = gInputMgr->mUnk_1c.mTouchX;
+    c = gInputMgr->mInput.mTouchY;
+    b = gInputMgr->mInput.mTouchX;
     mUnk_b678.func_ov013_02106878(b, c);
     mUnk_b688.func_ov013_02105e70();
     func_0208ea0c(&mUnk_b540);
@@ -3194,7 +3194,7 @@ void ModeCommu::func_ov013_020ffaec() {
 s32 ModeCommu::func_ov013_020ffa98(s32 b, s32 c) {
     s32 r = -1;
     s32 i;
-    if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) {
+    if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
         for (i = 0; i < 3; i++) {
             if (mUnk_b5d8[i] != 0 && IsPointInTouchArea(mUnk_b5d8[i], b, c)) {
                 r = i;
@@ -3208,7 +3208,7 @@ s32 ModeCommu::func_ov013_020ffa38(s32 b, s32 c) {
     s32 r = -1;
     s32 i;
     for (i = 0; i < 4; i++) {
-        if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) {
+        if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
             if (IsPointInTouchArea(mUnk_b5e4[(mUnk_bd7c + i) % 5], b, c)) {
                 r = i;
             }
@@ -3218,12 +3218,12 @@ s32 ModeCommu::func_ov013_020ffa38(s32 b, s32 c) {
 }
 
 s32 ModeCommu::func_ov013_020ff9e4(s32 a, s32 b) {
-    if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) {
+    if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
         if (IsPointInTouchArea(mUnk_b600, a, b)) {
             return 1;
         }
     }
-    if (GetPressedKeys(&gInputMgr->mUnk_1c) & 2) {
+    if (GetPressedKeys(&gInputMgr->mInput) & 2) {
         return 1;
     }
     return 0;
@@ -3352,7 +3352,7 @@ FactoryBase *ModeCommu::func_ov013_020ff10c(s32 b, s32 c) {
             if (mUnk_bda2 == 0) {
                 if (IsStampUndated(gGameData)) {
                     if (IsStampStateSet(gGameData) == 0) {
-                        if ((GetHeldKeys(&gInputMgr->mUnk_1c) & 0x520) == 0x520) {
+                        if ((GetHeldKeys(&gInputMgr->mInput) & 0x520) == 0x520) {
                             SetPasswordUnlocked(gGameData, 1);
                             mUnk_bda2 = 1;
                             mUnk_009c.Play(0x86);
@@ -3461,7 +3461,7 @@ FactoryBase *ModeCommu::func_ov013_020ff10c(s32 b, s32 c) {
             }
             break;
         case 5:
-            if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) {
+            if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
                 mUnk_bd6e = 12;
             }
             break;
@@ -3522,7 +3522,7 @@ FactoryBase *ModeCommu::func_ov013_020ff10c(s32 b, s32 c) {
             mUnk_bd6e = 16;
             break;
         case 16:
-            if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) {
+            if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
                 mUnk_008c.Play(0x20);
                 reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1d00;
                 for (i = 0; i < 2; i++) {
@@ -3855,7 +3855,7 @@ FactoryBase *ModeCommu::func_ov013_020fe45c(s32 b, s32 c) {
                 func_0208df44(mUnk_b600, 0, 2, 1, 0, 0);
                 mUnk_bd6e = 10;
                 mUnk_008c.Play(0x20);
-            } else if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) {
+            } else if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
                 if (IsPointInTouchArea(mUnk_b5f8, b, c)) {
                     func_0208df44(mUnk_b5f8, 0, 2, 1, 0, 0);
                     mUnk_008c.Play(29);
@@ -4092,7 +4092,7 @@ FactoryBase *ModeCommu::func_ov013_020fdcec(s32 b, s32 c) {
                 func_0208df44(mUnk_b600, 0, 2, 1, 0, 0);
                 mUnk_bd6e = 10;
                 mUnk_008c.Play(0x20);
-            } else if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) {
+            } else if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
                 if (IsPointInTouchArea(mUnk_b5f8, b, c)) {
                     func_0208df44(mUnk_b5f8, 0, 2, 1, 0, 0);
                     mUnk_008c.Play(29);
@@ -4377,7 +4377,7 @@ FactoryBase *ModeCommu::func_ov013_020fd61c(s32 b, s32 c) {
         case 10:
             if (mUnk_bd60 != 0) {
                 mUnk_bd60 -= 1;
-            } else if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) {
+            } else if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
                 mUnk_bd6e = 11;
             }
             break;
@@ -4410,7 +4410,7 @@ FactoryBase *ModeCommu::func_ov013_020fd4c4(s32 b, s32 c) {
                 func_0208df44(mUnk_b600, 0, 2, 1, 0, 0);
                 mUnk_008c.Play(0x20);
                 mUnk_bd6e = 10;
-            } else if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) {
+            } else if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
                 mUnk_008c.Play(0x20);
                 mUnk_bd6e = 10;
             }
@@ -4526,7 +4526,7 @@ FactoryBase *ModeCommu::func_ov013_020fd164(s32 b, s32 c) {
                 mUnk_bd69 = 1;
                 mUnk_bd6e = 11;
                 mUnk_008c.Play(0x20);
-            } else if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) {
+            } else if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
                 mUnk_bc18.func_ov013_021055fc(8);
                 mUnk_bd68 = 1;
                 mUnk_bd69 = 1;
@@ -4589,7 +4589,7 @@ FactoryBase *ModeCommu::func_ov013_020fcb10(s32 b, s32 c) {
                     mUnk_bd69 = 1;
                     mUnk_bd6e = 10;
                     mUnk_008c.Play(0x20);
-                } else if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) {
+                } else if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
                     if (IsPointInTouchArea(mUnk_b5fc, b, c)) {
                         func_0208df44(mUnk_b5fc, 0, 2, 1, 0, 0);
                         mUnk_bd69 = 1;
@@ -4688,7 +4688,7 @@ FactoryBase *ModeCommu::func_ov013_020fcb10(s32 b, s32 c) {
                         if (HasReadyPeer()) {
                             if (mUnk_bd60 != 0) {
                                 mUnk_bd60 -= 1;
-                            } else if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) {
+                            } else if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
                                 s32 r;
                                 mUnk_008c.Play(29);
                                 r = CountReadyPeers();
@@ -4718,7 +4718,7 @@ FactoryBase *ModeCommu::func_ov013_020fcb10(s32 b, s32 c) {
                     case 7:
                         if (mUnk_bd60 != 0) {
                             mUnk_bd60 -= 1;
-                        } else if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) {
+                        } else if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
                             mUnk_bd68 = 1;
                             mUnk_bd69 = 1;
                             mUnk_bd6e = 10;
@@ -4945,7 +4945,7 @@ FactoryBase *ModeCommu::func_ov013_020fc504(s32 b, s32 c) {
                         mUnk_bd69 = f;
                     }
                     mUnk_bd6e = 11;
-                } else if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) {
+                } else if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
                     mUnk_008c.Play(0x20);
                     mUnk_bd68 = f;
                     if (mUnk_bd66 != 0x100) {
@@ -5024,7 +5024,7 @@ FactoryBase *ModeCommu::func_ov013_020fbebc(s32 b, s32 c) {
                 func_0208df44(mUnk_b600, 0, 2, 1, 0, 0);
                 mUnk_bd6e = 10;
                 mUnk_008c.Play(0x20);
-            } else if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) {
+            } else if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
                 if (IsPointInTouchArea(mUnk_b5f8, b, c)) {
                     func_0208df44(mUnk_b5f8, 0, 2, 1, 0, 0);
                     mUnk_bd6e = 5;
@@ -5091,7 +5091,7 @@ FactoryBase *ModeCommu::func_ov013_020fbebc(s32 b, s32 c) {
                         mUnk_bd69 = 1;
                     }
                     mUnk_bd6e = 21;
-                } else if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) {
+                } else if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
                     mUnk_008c.Play(0x20);
                     mUnk_bd68 = 1;
                     if (mUnk_bd66 != 0x100) {
@@ -5351,7 +5351,7 @@ FactoryBase *ModeCommu::func_ov013_020fb840(s32 b, s32 c) {
                         mUnk_bd68 = 1;
                         mUnk_bd69 = 1;
                         mUnk_bd6e = 11;
-                    } else if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) {
+                    } else if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
                         mUnk_008c.Play(0x20);
                         mUnk_bd68 = 1;
                         mUnk_bd69 = 1;
@@ -5378,7 +5378,7 @@ FactoryBase *ModeCommu::func_ov013_020fb840(s32 b, s32 c) {
                         StartSubFadeToBlack(this, 60);
                         StopCurrentSoundSeq(60);
                         mUnk_bd6e = 21;
-                    } else if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) {
+                    } else if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
                         mUnk_008c.Play(0x20);
                         StartMainFadeToBlack(this, 60);
                         StartSubFadeToBlack(this, 60);
@@ -5479,7 +5479,7 @@ FactoryBase *ModeCommu::func_ov013_020fb490(s32 b, s32 c) {
                 mUnk_bd69 = 1;
                 mUnk_bd6e = 11;
                 mUnk_008c.Play(0x20);
-            } else if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) {
+            } else if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
                 y = 0;
                 MIi_CpuClear16(y, mUnk_bc38, 26);
                 mUnk_bc34->func_ov013_02104df8();
@@ -5723,16 +5723,16 @@ s32 ModeCommu::func_ov013_020fac8c() {
     s32 r;
     if (func_0208e8bc(&mUnk_b540) && (mUnk_bd80 == -1)) {
         r = -1;
-        if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) {
-            r = func_0208ea70(&mUnk_b540, gInputMgr->mUnk_1c.mTouchX, gInputMgr->mUnk_1c.mTouchY);
+        if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
+            r = func_0208ea70(&mUnk_b540, gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
         } else if (gMenuKeysEnabled == 1 && mUnk_b540.mUnk_6c == 0) {
-            if (GetPressedKeys(&gInputMgr->mUnk_1c) & 1) {
+            if (GetPressedKeys(&gInputMgr->mInput) & 1) {
                 if (func_0208eac8(&mUnk_b540, 14) != -1) {
                     r = 14;
                 } else {
                     r = 35;
                 }
-            } else if (GetPressedKeys(&gInputMgr->mUnk_1c) & 2) {
+            } else if (GetPressedKeys(&gInputMgr->mInput) & 2) {
                 if (func_0208eac8(&mUnk_b540, 15) != -1) {
                     r = 15;
                 } else {

@@ -334,10 +334,10 @@ BOOL UpdateNameselectSetString(NameselectSetString *keys, u16 *text) {
     if (keys->mEnabled == 0) {
         return FALSE;
     }
-    if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0) {
+    if ((GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) {
         input = gInputMgr;
-        x = (u32) (input->mUnk_1c.mTouchX - 12) / 13;
-        y = (u32) (input->mUnk_1c.mTouchY - 99) / 15;
+        x = (u32) (input->mInput.mTouchX - 12) / 13;
+        y = (u32) (input->mInput.mTouchY - 99) / 15;
         if (x >= 0 && x < 18 && y >= 0 && y < 5) {
             if (x >= 14 && x <= 17) {
                 if (y == 4) {
@@ -871,8 +871,8 @@ s32 MenuNameselectFirst::UpdateNameselectMenu() {
     if (mFadingOut == 0) {
         if (mTimer != 0) {
             mTimer--;
-        } else if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0 ||
-                   (GetPressedKeys(&gInputMgr->mUnk_1c) & 1) != 0) {
+        } else if ((GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0 ||
+                   (GetPressedKeys(&gInputMgr->mInput) & 1) != 0) {
             mUnk_0004.Play(33);
             StartMenuClose();
         }
@@ -1189,7 +1189,7 @@ s32 MenuNameselectConfirm::UpdateMenu() {
             }
             break;
         case NAMESELECT_CONFIRM_STATE_CHOOSE: {
-            s32 button = GetPromptButton(gInputMgr->mUnk_1c.mTouchX, gInputMgr->mUnk_1c.mTouchY);
+            s32 button = GetPromptButton(gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
             switch (button) {
                 case 14:
                     mUnk_0004.Play(33);
@@ -1283,17 +1283,17 @@ void MenuNameselectConfirm::LoadBgs() {
 
 s32 MenuNameselectConfirm::GetPromptButton(s32 x, s32 y) {
     if (func_0208e8bc(&mPromptButtons) != 0) {
-        if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0) {
+        if ((GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) {
             s32 button = func_0208ea70(&mPromptButtons, x, y);
             if (button != -1) {
                 return button;
             }
         }
         if (gMenuKeysEnabled == 1 && mPromptButtons.mUnk_6c == 0) {
-            if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 1) != 0) {
+            if ((GetPressedKeys(&gInputMgr->mInput) & 1) != 0) {
                 return 14;
             }
-            if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 2) != 0) {
+            if ((GetPressedKeys(&gInputMgr->mInput) & 2) != 0) {
                 return 15;
             }
         }

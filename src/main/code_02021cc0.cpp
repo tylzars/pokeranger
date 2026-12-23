@@ -1100,11 +1100,11 @@ static inline void SetLineEffectHandle(Unk0206a318C *handle, EffectEmitter *emit
 void ReadLineTouchInput(CaptureLine *line) {
     s32 x;
     s32 y;
-    line->mTouchPressed = (GetPressedKeys(&gInputMgr->mUnk_54) & 0x4000) ? TRUE : FALSE;
-    line->mTouchReleased = (GetReleasedKeys(&gInputMgr->mUnk_54) & 0x4000) ? TRUE : FALSE;
-    line->mTouchDown = (GetHeldKeys(&gInputMgr->mUnk_54) & 0x4000) ? TRUE : FALSE;
-    y = (s16) gInputMgr->mUnk_54.mTouchY;
-    x = (s16) gInputMgr->mUnk_54.mTouchX;
+    line->mTouchPressed = (GetPressedKeys(&gInputMgr->mCaptureLineInput) & 0x4000) ? TRUE : FALSE;
+    line->mTouchReleased = (GetReleasedKeys(&gInputMgr->mCaptureLineInput) & 0x4000) ? TRUE : FALSE;
+    line->mTouchDown = (GetHeldKeys(&gInputMgr->mCaptureLineInput) & 0x4000) ? TRUE : FALSE;
+    y = (s16) gInputMgr->mCaptureLineInput.mTouchY;
+    x = (s16) gInputMgr->mCaptureLineInput.mTouchX;
     if (gModeMgr->vfunc_91(x, y) != FALSE) {
         if (line->mTouchPressed != FALSE) {
             line->mTouchDown = FALSE;

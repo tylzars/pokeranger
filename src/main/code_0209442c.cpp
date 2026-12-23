@@ -202,7 +202,7 @@ Yakumono::Yakumono(MapObjectSpawnParams *b, Map *c)
             mAlpha = mDrawDesc->mAlpha;
         }
     }
-    mPaletteRow = mYakumonoData != 0 ? mYakumonoData->mUnk_14 : mListEntry != 0 ? mListEntry->mUnk_0c : 0;
+    mPaletteRow = mYakumonoData != 0 ? mYakumonoData->mPaletteRow : mListEntry != 0 ? mListEntry->mUnk_0c : 0;
     if (mDrawDesc != 0) {
         if (mDrawDesc->mUnk_1d != 0) {
             mDrawFlags = mDrawFlags & ~4;
@@ -258,13 +258,13 @@ Yakumono::Yakumono(MapObjectSpawnParams *b, Map *c)
     if (mListEntry != 0) {
         if (mListEntry->mYakumonoIndex == 0 && mListEntry->mInitCommands != 0) {
             TryStartYakumonoCommands(this, 0, mListEntry->mInitCommands);
-        } else if (mYakumonoData != 0 && mYakumonoData->mUnk_18 != 0) {
-            TryStartYakumonoCommands(this, 0, mYakumonoData->mUnk_18);
+        } else if (mYakumonoData != 0 && mYakumonoData->mStartCommands != 0) {
+            TryStartYakumonoCommands(this, 0, mYakumonoData->mStartCommands);
         }
     }
     mFacingMode = 0;
     if (mYakumonoData != 0) {
-        SetYakumonoAction(this, mYakumonoData->mUnk_16);
+        SetYakumonoAction(this, mYakumonoData->mActionId);
     } else if (mListEntry != 0) {
         SetYakumonoAction(this, mListEntry->mRestActionId);
     }

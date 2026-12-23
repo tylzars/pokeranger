@@ -247,7 +247,7 @@ static WazaKindAnim gWazaKindAnims[18] = {
     {2, 0},  {3, 1},   {4, 2},   {5, 3},   {6, 4},   {7, 5},   {10, 6},  {9, 7},   {13, 8},
     {14, 9}, {28, 10}, {28, 11}, {17, 12}, {48, 13}, {18, 14}, {24, 15}, {23, 16}, {30, 17},
 };
-static Unk020ea5c4 data_020ea5c4[17] = {
+static MenuFilePageLayout data_020ea5c4[17] = {
     {0, 1, {0, 0, 0}, data_020e8530, data_020e853c},   {1, 5, {0, 0, 0}, data_020e8c1c, data_020e8bcc},
     {2, 5, {0, 0, 0}, data_020e8c30, data_020e8bf4},   {3, 11, {0, 0, 0}, data_020e9474, data_020e941c},
     {4, 4, {0, 0, 0}, data_020e899c, data_020e895c},   {5, 10, {0, 0, 0}, data_020e93f4, data_020e93cc},
@@ -258,7 +258,7 @@ static Unk020ea5c4 data_020ea5c4[17] = {
     {14, 11, {0, 0, 0}, data_020e94a0, data_020e9448}, {15, 3, {0, 0, 0}, data_020e87bc, data_020e8e30},
     {16, 3, {0, 0, 0}, data_020e87bc, data_020e89ac},
 };
-static Unk020ea6d4 data_020ea6d4[19] = {
+static ClearCheckerRow data_020ea6d4[19] = {
     {0x12f0001, 0x12f0016, 0x3b9ac9ff, 0},       {0x12f0002, 0x12f0017, 0x1869f, 0x1100000b},
     {0x12f0003, 0x12f0017, 0x1869f, 0x1100000e}, {0x12f0004, 0x12f0017, 0x1869f, 0x11000000},
     {0x12f0006, 0x12f0018, 0x1869f, 0x11000002}, {0x12f0007, 0x12f0017, 0x1869f, 0x11000004},
@@ -1651,7 +1651,7 @@ void func_0208dc20(ScrollBarBase *a, s32 b, s32 c) {
     s32 e;
     if (a->mUnk_19 != 0) {
         if (a->mUnk_18 != 0) {
-            if ((GetHeldKeys(&gInputMgr->mUnk_1c) & 0x4000) == 0) {
+            if ((GetHeldKeys(&gInputMgr->mInput) & 0x4000) == 0) {
                 a->mUnk_18 = 0;
             }
             a->func_v2(0, c);
@@ -1712,7 +1712,7 @@ void func_0208dc20(ScrollBarBase *a, s32 b, s32 c) {
                 }
             }
         }
-        if ((GetHeldKeys(&gInputMgr->mUnk_1c) & 0x4000) == 0) {
+        if ((GetHeldKeys(&gInputMgr->mInput) & 0x4000) == 0) {
             a->mUnk_17 = 0;
         }
     }
@@ -1811,7 +1811,7 @@ ScrollBarCtrl::~ScrollBarCtrl() {
 void ScrollBarCtrl::func_v2(s32 a, s32 b) {
     switch (a) {
         case 0:
-            if ((GetHeldKeys(&gInputMgr->mUnk_1c) & 0x4000) == 0) {
+            if ((GetHeldKeys(&gInputMgr->mInput) & 0x4000) == 0) {
                 SetScrollArrowRestAnim(mUnk_24[0], 4);
             } else {
                 mUnk_15 = func_0208db44(this, b, 73, 150);
@@ -1893,13 +1893,13 @@ void ScrollBarCtrl::func_v3() {
 
 s32 ScrollBarCtrl::func_v4(s32 a, s32 b) {
     s32 i;
-    if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0) {
+    if ((GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) {
         if (IsPointInTouchArea(mUnk_24[0], a, b) != 0) {
             return 0;
         }
     }
-    if ((mUnk_1a == 0 && (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0) ||
-        (mUnk_1a != 0 && (GetRepeatKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0)) {
+    if ((mUnk_1a == 0 && (GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) ||
+        (mUnk_1a != 0 && (GetRepeatKeys(&gInputMgr->mInput) & 0x4000) != 0)) {
         for (i = 1; i < 3; i++) {
             if (IsPointInTouchArea(mUnk_24[i], a, b) != 0) {
                 mUnk_1a = 1;
@@ -1908,19 +1908,19 @@ s32 ScrollBarCtrl::func_v4(s32 a, s32 b) {
         }
         mUnk_1a = 0;
     }
-    if ((GetHeldKeys(&gInputMgr->mUnk_1c) & 0x4000) == 0) {
+    if ((GetHeldKeys(&gInputMgr->mInput) & 0x4000) == 0) {
         mUnk_1a = 0;
     }
-    if ((GetRepeatKeys(&gInputMgr->mUnk_1c) & 0x40) != 0) {
+    if ((GetRepeatKeys(&gInputMgr->mInput) & 0x40) != 0) {
         return 1;
     }
-    if ((GetRepeatKeys(&gInputMgr->mUnk_1c) & 0x80) != 0) {
+    if ((GetRepeatKeys(&gInputMgr->mInput) & 0x80) != 0) {
         return 2;
     }
-    if ((GetRepeatKeys(&gInputMgr->mUnk_1c) & 0x20) != 0) {
+    if ((GetRepeatKeys(&gInputMgr->mInput) & 0x20) != 0) {
         return 3;
     }
-    if ((GetRepeatKeys(&gInputMgr->mUnk_1c) & 0x10) != 0) {
+    if ((GetRepeatKeys(&gInputMgr->mInput) & 0x10) != 0) {
         return 4;
     }
     return -1;
@@ -1935,15 +1935,15 @@ static inline BOOL IsDictionaryScrollBarFileOpen(CompressibleFile *file) {
 }
 
 s32 ScrollBarCtrl::func_v5(u32 b, u32 c) {
-    if ((mUnk_1b == 0 && (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0) ||
-        (mUnk_1b != 0 && (GetRepeatKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0)) {
+    if ((mUnk_1b == 0 && (GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) ||
+        (mUnk_1b != 0 && (GetRepeatKeys(&gInputMgr->mInput) & 0x4000) != 0)) {
         if (c >= 65 && c <= 158 && b >= mUnk_30 - 12 && b <= mUnk_30 + 12) {
             mUnk_1b = 1;
             return func_0208db44(this, c, 65, 158);
         }
         mUnk_1b = 0;
     }
-    if ((GetHeldKeys(&gInputMgr->mUnk_1c) & 0x4000) == 0) {
+    if ((GetHeldKeys(&gInputMgr->mInput) & 0x4000) == 0) {
         mUnk_1b = 0;
     }
     return -1;
@@ -2051,13 +2051,13 @@ void DictionaryScrollBarCtrl::func_v3() {
 
 s32 DictionaryScrollBarCtrl::func_v4(s32 a, s32 b) {
     s32 i;
-    if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0) {
+    if ((GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) {
         if (IsPointInTouchArea(mUnk_24[0], a, b) != 0) {
             return 0;
         }
     }
-    if ((mUnk_1a == 0 && (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0) ||
-        (mUnk_1a != 0 && (GetRepeatKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0)) {
+    if ((mUnk_1a == 0 && (GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) ||
+        (mUnk_1a != 0 && (GetRepeatKeys(&gInputMgr->mInput) & 0x4000) != 0)) {
         for (i = 1; i < 3; i++) {
             if (IsPointInTouchArea(mUnk_24[i], a, b) != 0) {
                 mUnk_1a = 1;
@@ -2066,34 +2066,34 @@ s32 DictionaryScrollBarCtrl::func_v4(s32 a, s32 b) {
         }
         mUnk_1a = 0;
     }
-    if ((GetHeldKeys(&gInputMgr->mUnk_1c) & 0x4000) == 0) {
+    if ((GetHeldKeys(&gInputMgr->mInput) & 0x4000) == 0) {
         mUnk_1a = 0;
     }
-    if ((GetRepeatKeys(&gInputMgr->mUnk_1c) & 0x40) != 0) {
+    if ((GetRepeatKeys(&gInputMgr->mInput) & 0x40) != 0) {
         return 1;
     }
-    if ((GetRepeatKeys(&gInputMgr->mUnk_1c) & 0x80) != 0) {
+    if ((GetRepeatKeys(&gInputMgr->mInput) & 0x80) != 0) {
         return 2;
     }
-    if ((GetRepeatKeys(&gInputMgr->mUnk_1c) & 0x20) != 0) {
+    if ((GetRepeatKeys(&gInputMgr->mInput) & 0x20) != 0) {
         return 3;
     }
-    if ((GetRepeatKeys(&gInputMgr->mUnk_1c) & 0x10) != 0) {
+    if ((GetRepeatKeys(&gInputMgr->mInput) & 0x10) != 0) {
         return 4;
     }
     return -1;
 }
 
 s32 DictionaryScrollBarCtrl::func_v5(u32 a, u32 b) {
-    if ((mUnk_1b == 0 && (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0) ||
-        (mUnk_1b != 0 && (GetRepeatKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0)) {
+    if ((mUnk_1b == 0 && (GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) ||
+        (mUnk_1b != 0 && (GetRepeatKeys(&gInputMgr->mInput) & 0x4000) != 0)) {
         if (b >= 57 && b <= 160 && a >= mUnk_30 - 12 && a <= mUnk_30 + 12) {
             mUnk_1b = 1;
             return func_0208db44(this, b, 57, 160);
         }
         mUnk_1b = 0;
     }
-    if ((GetHeldKeys(&gInputMgr->mUnk_1c) & 0x4000) == 0) {
+    if ((GetHeldKeys(&gInputMgr->mInput) & 0x4000) == 0) {
         mUnk_1b = 0;
     }
     return -1;
@@ -2237,21 +2237,21 @@ void func_0208cd18(MenuCompeTimer *a) {
 }
 
 void ClearMenuParams(Unk020737c8D *params) {
-    params->mUnk_00 = 0;
+    params->mMapId = 0;
     params->mUnk_04 = 0;
     params->mUnk_06 = 0;
     params->mUnk_08 = 0;
     params->mUnk_0a = 0;
-    params->mUnk_0c = 0;
-    params->mUnk_10 = 0;
-    params->mUnk_14 = 0;
-    params->mUnk_18 = 0;
-    params->mUnk_1c = 0;
+    params->mEntryNo = 0;
+    params->mSpecies = 0;
+    params->mCaptureSpeciesNo = 0;
+    params->mCaptureCharacterId = 0;
+    params->mTrialIndex = 0;
     params->mUnk_1e = 0;
     params->mUnk_1f = 0;
-    params->mUnk_20 = 0;
-    params->mUnk_21 = 0;
-    params->mUnk_22 = 0;
+    params->mDetailsHidden = 0;
+    params->mPokeIconOnly = 0;
+    params->mCloseRequested = 0;
 }
 
 void FadeOutMenuScreens(MenuBase *menu, int fadeMain, int fadeSub, int frames, int e) {
@@ -2432,7 +2432,7 @@ s32 MenuMiniMapFirst::UpdateMenu() {
     s32 r;
     func_0208ea0c(&mMenuIcons);
     if (mCloseRequested == 0) {
-        r = GetMiniMapFirstIconInput(this, gInputMgr->mUnk_1c.mTouchX, gInputMgr->mUnk_1c.mTouchY);
+        r = GetMiniMapFirstIconInput(this, gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
         switch (r) {
             case 14:
                 mChoice = 0;
@@ -2469,7 +2469,7 @@ s32 MenuMiniMapFirst::GetMenuPick(s32 a, s32 b) {
 s32 GetMiniMapFirstIconInput(MenuMiniMapFirst *menu, s32 x, s32 y) {
     if (func_0208e8bc(&menu->mMenuIcons) != 0) {
         u8 icon;
-        if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0) {
+        if ((GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) {
             icon = func_0208ea70(&menu->mMenuIcons, x, y);
             if (icon != 0) {
                 return icon;
@@ -2477,10 +2477,10 @@ s32 GetMiniMapFirstIconInput(MenuMiniMapFirst *menu, s32 x, s32 y) {
         }
         if (gMenuKeysEnabled == 1) {
             if (menu->mMenuIcons.mUnk_6c == 0) {
-                if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 1) != 0) {
+                if ((GetPressedKeys(&gInputMgr->mInput) & 1) != 0) {
                     return 14;
                 }
-                if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 2) != 0) {
+                if ((GetPressedKeys(&gInputMgr->mInput) & 2) != 0) {
                     return 15;
                 }
             }
@@ -2560,7 +2560,7 @@ MenuMiniMapBase::MenuMiniMapBase(const Unk020737c8D &a)
     LoadMiniMapIcons(this);
     *OFFSET_PTR(s32, this, 0x28) = 0;
     *OFFSET_PTR(s32, this, 0x2c) = 0;
-    if (mUnk_0014.mUnk_1d == 29) {
+    if (mUnk_0014.mReturnMenuId == 29) {
         mState = 1;
     }
     UpdateMiniMap(this);
@@ -2636,7 +2636,7 @@ s32 MenuMiniMapBase::UpdateMenu() {
         UpdateRadarAnim();
         switch (mState) {
             case 0:
-                r = GetMiniMapIconInput(this, gInputMgr->mUnk_1c.mTouchX, gInputMgr->mUnk_1c.mTouchY);
+                r = GetMiniMapIconInput(this, gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
                 switch (r) {
                     case 14:
                         mChoice = 0;
@@ -2665,7 +2665,7 @@ s32 MenuMiniMapBase::UpdateMenu() {
                 break;
             case 2:
                 if (IsMenuChoiceOpen() != 0) {
-                    r = GetMenuPick(gInputMgr->mUnk_1c.mTouchX, gInputMgr->mUnk_1c.mTouchY);
+                    r = GetMenuPick(gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
                     if (r != -1) {
                         if (r == 32) {
                             mChoice = 1;
@@ -2928,14 +2928,14 @@ void LoadMiniMapIcons(MenuMiniMapBase *owner) {
 
 s32 MenuMiniMapBase::GetMenuPick(s32 a, s32 b) {
     u8 r;
-    if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0) {
+    if ((GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) {
         r = func_0208ea70(&mMenuIcons, a, b);
         if (r != 0) {
             return r;
         }
     }
     if (gMenuKeysEnabled == 1 && mMenuIcons.mUnk_6c == 0) {
-        if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 2) != 0) {
+        if ((GetPressedKeys(&gInputMgr->mInput) & 2) != 0) {
             return 32;
         }
     }
@@ -2945,17 +2945,17 @@ s32 MenuMiniMapBase::GetMenuPick(s32 a, s32 b) {
 s32 GetMiniMapIconInput(MenuMiniMapBase *menu, s32 x, s32 y) {
     if (func_0208e8bc(&menu->mMenuIcons) != 0) {
         s32 icon;
-        if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0) {
+        if ((GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) {
             icon = menu->GetMenuPick(x, y);
             if (icon != 0) {
                 return icon;
             }
         }
         if (gMenuKeysEnabled == 1 && menu->mMenuIcons.mUnk_6c == 0) {
-            if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 1) != 0) {
+            if ((GetPressedKeys(&gInputMgr->mInput) & 1) != 0) {
                 return 14;
             }
-            if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 2) != 0) {
+            if ((GetPressedKeys(&gInputMgr->mInput) & 2) != 0) {
                 return 15;
             }
         }
@@ -2966,7 +2966,7 @@ s32 GetMiniMapIconInput(MenuMiniMapBase *menu, s32 x, s32 y) {
 void MenuMiniMapBase::OpenMenuIconSet(s32 a) {
     if (a == 29) {
         func_020707c8(data_020f4724);
-        func_0208eb20(&mMenuIcons, gMapMgr->mMapParams[mUnk_0014.mUnk_00].mStatIndex);
+        func_0208eb20(&mMenuIcons, gMapMgr->mMapParams[mUnk_0014.mMapId].mStatIndex);
         mState = 2;
         mChoice = -1;
     } else if (a == 15) {
@@ -3030,7 +3030,7 @@ void MenuMiniMapNormal::PrintSummary() {
     CompressibleFile f2;
 
     buf = (u16 *) AllocBlock(200);
-    rec = &gMapMgr->mMapParams[mUnk_0014.mUnk_00];
+    rec = &gMapMgr->mMapParams[mUnk_0014.mMapId];
     w = GetKindText(gMessageTextMgr, 5, rec->mNameTextIndex);
     p = mTextPixels;
     SetTextBuffer(&mTextPrinter, 14, 2, p);
@@ -3378,7 +3378,7 @@ void MenuMiniMapCapture::PrintSummary() {
     CompressibleFile f2;
     u32 *a;
     buf = (u16 *) AllocBlock(200);
-    w = GetKindText(gMessageTextMgr, 5, (&gMapMgr->mMapParams[mUnk_0014.mUnk_00])->mNameTextIndex);
+    w = GetKindText(gMessageTextMgr, 5, (&gMapMgr->mMapParams[mUnk_0014.mMapId])->mNameTextIndex);
     a = mTextPixels;
     p = a;
     SetTextBuffer(&mTextPrinter, 14, 2, p);
@@ -4049,13 +4049,13 @@ s32 MenuPlayer::UpdateMenu() {
                 }
                 break;
             case 4:
-                if (mUnk_0014.mUnk_22 != 0) {
+                if (mUnk_0014.mCloseRequested != 0) {
                     mPickedIcon = 6;
-                    mUnk_0014.mUnk_22 = 0;
-                } else if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0) {
-                    mPickedIcon = func_0208ea70(&mMenuIcons, gInputMgr->mUnk_1c.mTouchX, gInputMgr->mUnk_1c.mTouchY);
-                } else if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 2) != 0 ||
-                           (GetPressedKeys(&gInputMgr->mUnk_1c) & 8) != 0) {
+                    mUnk_0014.mCloseRequested = 0;
+                } else if ((GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) {
+                    mPickedIcon = func_0208ea70(&mMenuIcons, gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
+                } else if ((GetPressedKeys(&gInputMgr->mInput) & 2) != 0 ||
+                           (GetPressedKeys(&gInputMgr->mInput) & 8) != 0) {
                     mPickedIcon = 6;
                 }
                 if (mPickedIcon != 0) {
@@ -4152,12 +4152,12 @@ s32 MenuPlayer::UpdateMenu() {
                 }
                 break;
             case 8: {
-                s32 r5 = GetPlayerIconInput(this, gInputMgr->mUnk_1c.mTouchX, gInputMgr->mUnk_1c.mTouchY);
+                s32 r5 = GetPlayerIconInput(this, gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
                 if (r5 == 0) {
                     if (func_0208e8bc(&mMenuIcons) != 0) {
                         if (mMenuIcons.mUnk_6c == 0) {
-                            if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 8) != 0) {
-                                mUnk_0014.mUnk_22 = 1;
+                            if ((GetPressedKeys(&gInputMgr->mInput) & 8) != 0) {
+                                mUnk_0014.mCloseRequested = 1;
                                 r5 = 15;
                             }
                         }
@@ -4241,7 +4241,7 @@ s32 MenuPlayer::IsMenuCloseDone() {
 void OpenPlayerMenuIcons(MenuPlayer *menu) {
     GameData *g;
     u8 enabledKind = 0;
-    if (menu->mUnk_0014.mUnk_21 != 0) {
+    if (menu->mUnk_0014.mPokeIconOnly != 0) {
         enabledKind = 20;
     }
     if (GetVariable(gMissionState, 0x10006a) != 2) {
@@ -4282,7 +4282,7 @@ void OpenPlayerMenuIcons(MenuPlayer *menu) {
 u8 GetPlayerIconInput(MenuPlayer *menu, s32 x, s32 y) {
     u8 icon;
     if (func_0208e8bc(&menu->mMenuIcons) != 0) {
-        if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0) {
+        if ((GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) {
             icon = func_0208ea70(&menu->mMenuIcons, x, y);
             if (icon != 0) {
                 return icon;
@@ -4290,10 +4290,10 @@ u8 GetPlayerIconInput(MenuPlayer *menu, s32 x, s32 y) {
         }
         if (gMenuKeysEnabled == 1) {
             if (menu->mMenuIcons.mUnk_6c == 0) {
-                if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 1) != 0) {
+                if ((GetPressedKeys(&gInputMgr->mInput) & 1) != 0) {
                     return 14;
                 }
-                if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 2) != 0) {
+                if ((GetPressedKeys(&gInputMgr->mInput) & 2) != 0) {
                     return 15;
                 }
             }
@@ -4411,7 +4411,7 @@ MenuNoteBase::MenuNoteBase(const Unk020737c8D &a) : MenuBase(a), mTextPrinter(),
             } else {
                 SetObjAnim(mMapIconObjs[i], 22);
             }
-            s32 k = gMapStatIconIndices[gMapMgr->mMapParams[mUnk_0014.mUnk_00].mStatIndex];
+            s32 k = gMapStatIconIndices[gMapMgr->mMapParams[mUnk_0014.mMapId].mStatIndex];
             SetObjPosition(mMapIconObjs[i], gMapIconPositions[k].mX, gMapIconPositions[k].mY);
             SetObjParked(mMapIconObjs[i], 0);
         } else {
@@ -4458,7 +4458,7 @@ static inline BOOL IsNoteFileOpen(CompressibleFile *file) {
 
 void MenuNoteBase::PrintPlaceName() {
     const char *s;
-    MapParams *p = &gMapMgr->mMapParams[mUnk_0014.mUnk_00];
+    MapParams *p = &gMapMgr->mMapParams[mUnk_0014.mMapId];
     CompressibleFile f;
     u32 n;
     const char *u;
@@ -4573,12 +4573,12 @@ s32 MenuNote::UpdateMenu() {
             }
             break;
         case 2:
-            if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0) {
-                mPickedIcon = func_0208ea70(&mMenuIcons, gInputMgr->mUnk_1c.mTouchX, gInputMgr->mUnk_1c.mTouchY);
-            } else if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 8) != 0) {
-                mUnk_0014.mUnk_22 = 1;
+            if ((GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) {
+                mPickedIcon = func_0208ea70(&mMenuIcons, gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
+            } else if ((GetPressedKeys(&gInputMgr->mInput) & 8) != 0) {
+                mUnk_0014.mCloseRequested = 1;
                 mPickedIcon = 6;
-            } else if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 2) != 0) {
+            } else if ((GetPressedKeys(&gInputMgr->mInput) & 2) != 0) {
                 mPickedIcon = 6;
             }
             if (mPickedIcon != 0) {
@@ -4709,9 +4709,9 @@ MenuMissionQuestBase::MenuMissionQuestBase(const Unk020737c8D &a)
       mUnk_4808() {
     s32 i;
     mMissionId = 0x1000;
-    mUnk_54d4 = 0;
+    mHasMission = 0;
     mChoice = -1;
-    mUnk_54dc = 0;
+    mInputDisabled = 0;
     mFirstDrawPending = 1;
     mUnk_54e0 = 0;
     mClientPicture = 0;
@@ -5062,7 +5062,7 @@ void MenuMissionQuestBase::SetMissionBaseObjsParked(s32 a) {
 
 s32 MenuMissionQuestBase::GetMissionBaseIconInput(u16 x, u16 y) {
     if (func_0208e8bc(&mMenuIcons) != 0) {
-        if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0) {
+        if ((GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) {
             s32 icon = GetMenuPick(x, y);
             if (icon != 0) {
                 return icon;
@@ -5070,10 +5070,10 @@ s32 MenuMissionQuestBase::GetMissionBaseIconInput(u16 x, u16 y) {
         }
         if (gMenuKeysEnabled == 1) {
             if (mMenuIcons.mUnk_6c == 0) {
-                if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 1) != 0) {
+                if ((GetPressedKeys(&gInputMgr->mInput) & 1) != 0) {
                     return 14;
                 }
-                if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 2) != 0) {
+                if ((GetPressedKeys(&gInputMgr->mInput) & 2) != 0) {
                     return 15;
                 }
             }
@@ -5090,7 +5090,7 @@ MenuMission::MenuMission(const Unk020737c8D &param_1) : MenuMissionQuestBase(par
     mMessageWindow = 0;
     mState = 0;
     SetMissionId(0);
-    mUnk_54d4 = HasMission();
+    mHasMission = HasMission();
     ClearDataFile(&c);
     InitFile(&d);
     if (mBgFile == 0) {
@@ -5175,12 +5175,12 @@ s32 MenuMission::UpdateScreen() {
             break;
         case 2:
             r = -1;
-            if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0) {
-                r = GetMenuPick(gInputMgr->mUnk_1c.mTouchX, gInputMgr->mUnk_1c.mTouchY);
-            } else if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 8) != 0) {
+            if ((GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) {
+                r = GetMenuPick(gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
+            } else if ((GetPressedKeys(&gInputMgr->mInput) & 8) != 0) {
                 r = 6;
-                mUnk_0014.mUnk_22 = 1;
-            } else if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 2) != 0) {
+                mUnk_0014.mCloseRequested = 1;
+            } else if ((GetPressedKeys(&gInputMgr->mInput) & 2) != 0) {
                 r = 6;
             }
             switch (r) {
@@ -5212,7 +5212,7 @@ s32 MenuMission::UpdateScreen() {
             }
             break;
         case 5:
-            r = GetMissionBaseIconInput(gInputMgr->mUnk_1c.mTouchX, gInputMgr->mUnk_1c.mTouchY);
+            r = GetMissionBaseIconInput(gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
             switch (r) {
                 case 14:
                     mState = 6;
@@ -5264,7 +5264,7 @@ MenuRangerTest::MenuRangerTest(const Unk020737c8D &param_1) : MenuMissionQuestBa
     BgDesc *e;
     s32 z;
     SetMissionId(0);
-    mUnk_54d4 = HasMission();
+    mHasMission = HasMission();
     ClearDataFile(&c);
     InitFile(&d);
     OpenCompressibleFile(&d, "menubg/menu_rangertest.dat");
@@ -5302,10 +5302,10 @@ MenuRangerTest::MenuRangerTest(const Unk020737c8D &param_1) : MenuMissionQuestBa
 
 s32 MenuRangerTest::UpdateScreen() {
     s32 r;
-    if (mUnk_54dc == 0) {
+    if (mInputDisabled == 0) {
         if (IsSubScreenFadeDone(this) != 0) {
-            if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0) {
-                r = GetMenuPick(gInputMgr->mUnk_1c.mTouchX, gInputMgr->mUnk_1c.mTouchY);
+            if ((GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) {
+                r = GetMenuPick(gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
                 switch (r) {
                     case 14:
                         mChoice = 0;
@@ -5417,7 +5417,7 @@ MenuCaptureCompe::MenuCaptureCompe(const Unk020737c8D &param_1) : MenuMissionQue
     BgDesc *e;
     s32 z;
     SetMissionId(0);
-    mUnk_54d4 = HasMission();
+    mHasMission = HasMission();
     ClearDataFile(&c);
     InitFile(&d);
     OpenCompressibleFile(&d, "menubg/menu_capturecompe.dat");
@@ -5563,9 +5563,9 @@ static inline FontHolder *LoadSetUpHeadingFont() {
 
 s32 MenuCaptureCompe::UpdateScreen() {
     s32 r;
-    if (mUnk_54dc == 0) {
+    if (mInputDisabled == 0) {
         if (IsSubScreenFadeDone(this) != 0) {
-            r = GetMissionBaseIconInput(gInputMgr->mUnk_1c.mTouchX, gInputMgr->mUnk_1c.mTouchY);
+            r = GetMissionBaseIconInput(gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
             switch (r) {
                 case 14:
                     mChoice = 0;
@@ -5610,7 +5610,7 @@ s32 MenuRankingBase::UpdateMenu() {
     func_0208ea0c(&mMenuIcons);
     if (mUnk_4810 == 0) {
         if (::IsSubScreenFadeDone(this) != 0) {
-            r = GetRankingIconInput(gInputMgr->mUnk_1c.mTouchX, gInputMgr->mUnk_1c.mTouchY);
+            r = GetRankingIconInput(gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
             switch (r) {
                 case 14:
                     mChoice = 0;
@@ -5655,7 +5655,7 @@ void MenuRankingBase::OpenMenuIconSet(s32 a) {
 
 s32 MenuRankingBase::GetRankingIconInput(u16 x, u16 y) {
     if (func_0208e8bc(&mMenuIcons) != 0) {
-        if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0) {
+        if ((GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) {
             s32 icon = GetMenuPick(x, y);
             if (icon != 0) {
                 return icon;
@@ -5663,10 +5663,10 @@ s32 MenuRankingBase::GetRankingIconInput(u16 x, u16 y) {
         }
         if (gMenuKeysEnabled == 1) {
             if (mMenuIcons.mUnk_6c == 0) {
-                if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 1) != 0) {
+                if ((GetPressedKeys(&gInputMgr->mInput) & 1) != 0) {
                     return 14;
                 }
-                if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 2) != 0) {
+                if ((GetPressedKeys(&gInputMgr->mInput) & 2) != 0) {
                     return 15;
                 }
             }
@@ -5807,12 +5807,12 @@ s32 MenuSetUpBase::UpdateSetUpButtons() {
                 a = gGameData->mTextSpeed;
                 b = gGameData->mMessageWindowStyle;
                 c = 5;
-                if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0) {
-                    c = GetMenuPick(gInputMgr->mUnk_1c.mTouchX, gInputMgr->mUnk_1c.mTouchY);
-                } else if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 8) != 0) {
+                if ((GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) {
+                    c = GetMenuPick(gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
+                } else if ((GetPressedKeys(&gInputMgr->mInput) & 8) != 0) {
                     c = 4;
-                    mUnk_0014.mUnk_22 = 1;
-                } else if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 2) != 0) {
+                    mUnk_0014.mCloseRequested = 1;
+                } else if ((GetPressedKeys(&gInputMgr->mInput) & 2) != 0) {
                     c = 4;
                 }
                 switch (c) {
@@ -6086,7 +6086,7 @@ void SetSetUpButtonPressed(MenuSetUpBase *menu, s32 button, s32 pressed) {
 
 s32 MenuSetUpBase::GetMenuPick(s32 a, s32 b) {
     s32 i;
-    if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0) {
+    if ((GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) {
         for (i = 0; i < 5; i++) {
             if (IsPointInTouchArea(mButtonObjs[i], a, b) != 0) {
                 return i;
@@ -6263,16 +6263,16 @@ BOOL LoadZukanList(ZukanList *list, s32 menuId) {
             ReadFileData(&file, list->mFile, 0);
             DC_FlushRange(list->mFile, GetFileDataSize(&file));
             LoadDataFileData(&data, list->mFile, GetFileDataSize(&file));
-            list->mPokemonEntries = (Unk0207e554C *) FindDataFileEntry(&data, "pokemon_zukan");
+            list->mPokemonEntries = (PokemonZukanEntry *) FindDataFileEntry(&data, "pokemon_zukan");
             list->mSeenCount = 0;
             list->mCapturedCount = 0;
             for (i = 1; i < 214; i++) {
                 if (IsZukanEntrySeenOnly(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0],
-                                         list->mPokemonEntries[i].mUnk_02) == 1) {
+                                         list->mPokemonEntries[i].mSpeciesNo) == 1) {
                     list->mSeenCount++;
                 }
                 if (IsZukanEntryCaptured(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0],
-                                         list->mPokemonEntries[i].mUnk_02) == 1) {
+                                         list->mPokemonEntries[i].mSpeciesNo) == 1) {
                     list->mCapturedCount++;
                     list->mSeenCount++;
                 }
@@ -6290,16 +6290,16 @@ BOOL LoadZukanList(ZukanList *list, s32 menuId) {
             ReadFileData(&file, list->mFile, 0);
             DC_FlushRange(list->mFile, GetFileDataSize(&file));
             LoadDataFileData(&data, list->mFile, GetFileDataSize(&file));
-            list->mYakumonoEntries = (Unk0207e554B *) FindDataFileEntry(&data, "yakumono_zukan");
+            list->mYakumonoEntries = (YakumonoZukanEntry *) FindDataFileEntry(&data, "yakumono_zukan");
             list->mSeenCount = 0;
             list->mCapturedCount = 0;
             for (i = 1; i < 47; i++) {
                 if (IsYakumonoEntrySeen(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0],
-                                        list->mYakumonoEntries[i].mUnk_00) == 1) {
+                                        list->mYakumonoEntries[i].mYakumonoId) == 1) {
                     list->mSeenCount++;
                 }
                 if (IsYakumonoReactionSeen(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0],
-                                           list->mYakumonoEntries[i].mUnk_00) == 1) {
+                                           list->mYakumonoEntries[i].mYakumonoId) == 1) {
                     list->mCapturedCount++;
                 }
             }
@@ -6318,7 +6318,7 @@ BOOL LoadZukanList(ZukanList *list, s32 menuId) {
 s32 FindZukanPokemonEntry(ZukanList *list, s32 speciesNo) {
     s32 i;
     for (i = 0; i < 214; i++) {
-        if (speciesNo == list->mPokemonEntries[i].mUnk_02) {
+        if (speciesNo == list->mPokemonEntries[i].mSpeciesNo) {
             return i;
         }
     }
@@ -6328,11 +6328,11 @@ s32 FindZukanPokemonEntry(ZukanList *list, s32 speciesNo) {
 s32 FindZukanYakumonoEntry(ZukanList *list, s32 yakumonoId) {
     s32 i;
     for (i = 0; i < 47; i++) {
-        Unk0207e554B *entry = &list->mYakumonoEntries[i];
-        if (yakumonoId == entry->mUnk_00) {
+        YakumonoZukanEntry *entry = &list->mYakumonoEntries[i];
+        if (yakumonoId == entry->mYakumonoId) {
             return i;
         }
-        if (yakumonoId == entry->mUnk_02 && entry->mUnk_02 != 0) {
+        if (yakumonoId == entry->mSecondYakumonoId && entry->mSecondYakumonoId != 0) {
             return i;
         }
     }
@@ -6341,7 +6341,7 @@ s32 FindZukanYakumonoEntry(ZukanList *list, s32 yakumonoId) {
 
 MenuPokemonBase::MenuPokemonBase(const Unk020737c8D &a)
     : MenuBase(a), mUnk_5028(0), mMesBgFile(0), mListBgFile(0), mBackBgFile(0), mUnk_5038(0), mMesBg(0), mListBg(0),
-      mBackBg(0), mMenuIcons(0, 6), mChoice(-1), mFirstDrawPending(1), mUnk_5fbd(0) {
+      mBackBg(0), mMenuIcons(0, 6), mChoice(-1), mFirstDrawPending(1), mChoiceOpen(0) {
     SetSubVisiblePlanes(this, 23);
     func_0208cc78(this, 10);
 }
@@ -6403,7 +6403,7 @@ void MenuPokemonBase::OpenMenuIconSet(s32 a) {
         func_0208ee58(&mMenuIcons, a, 128, 96, 0, 0);
     }
     mChoice = -1;
-    mUnk_5fbd = 1;
+    mChoiceOpen = 1;
 }
 
 void MenuPokemonBase::CloseMenuIconSet(s32 a) {
@@ -6646,7 +6646,7 @@ s32 MenuPokemon::UpdateScreen() {
         case 1:
             i = -1;
             if (func_0208e8e8(&mYesNoIcons)) {
-                i = GetPokemonIconInput(this, gInputMgr->mUnk_1c.mTouchX, gInputMgr->mUnk_1c.mTouchY);
+                i = GetPokemonIconInput(this, gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
                 switch (i) {
                     case 14:
                         mChoice = 0;
@@ -6661,12 +6661,12 @@ s32 MenuPokemon::UpdateScreen() {
                 }
             } else {
                 if (func_0208e8bc(&mMenuIcons)) {
-                    if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) {
-                        i = func_0208ea70(&mMenuIcons, gInputMgr->mUnk_1c.mTouchX, gInputMgr->mUnk_1c.mTouchY);
-                    } else if (GetPressedKeys(&gInputMgr->mUnk_1c) & 8) {
+                    if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
+                        i = func_0208ea70(&mMenuIcons, gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
+                    } else if (GetPressedKeys(&gInputMgr->mInput) & 8) {
                         i = 24;
-                        mUnk_0014.mUnk_22 = 1;
-                    } else if (GetPressedKeys(&gInputMgr->mUnk_1c) & 2) {
+                        mUnk_0014.mCloseRequested = 1;
+                    } else if (GetPressedKeys(&gInputMgr->mInput) & 2) {
                         i = 24;
                     }
                     if (i != -1 && i == 24) {
@@ -6680,8 +6680,8 @@ s32 MenuPokemon::UpdateScreen() {
                     }
                 }
                 if (func_0208e8bc(&mActionIcons)) {
-                    if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) {
-                        i = func_0208ea70(&mActionIcons, gInputMgr->mUnk_1c.mTouchX, gInputMgr->mUnk_1c.mTouchY);
+                    if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
+                        i = func_0208ea70(&mActionIcons, gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
                         switch (i) {
                             case 13:
                                 mChoice = 6;
@@ -6783,7 +6783,7 @@ void MenuPokemon::PrintProfile() {
     PrintText(&mTextPrinter, t);
     mTextPrinter.mPenX = 75;
     if (IsZukanEntryCaptured(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mSpeciesNo) == 1 &&
-        mUnk_0014.mUnk_20 == 0) {
+        mUnk_0014.mDetailsHidden == 0) {
         Unk0208339cA k1 = (Unk0208339cA) mSpecies;
         t = GetKindText(gMessageTextMgr, 22, data_020e94d0[gPokemonDataTable->mEntries[(s32) k1].mRecord->mUnk_02]);
         PrintText(&mTextPrinter, t);
@@ -6799,7 +6799,7 @@ void MenuPokemon::PrintProfile() {
     t = GetKindText(gMessageTextMgr, 22, 0xd40075);
     PrintText(&mTextPrinter, t);
     if (IsZukanEntrySeenOnly(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mSpeciesNo) == 1 ||
-        mUnk_0014.mUnk_20 == 1) {
+        mUnk_0014.mDetailsHidden == 1) {
         mTextPrinter.mPenX = 75;
         t = GetKindText(gMessageTextMgr, 22, 0xd40070);
         PrintText(&mTextPrinter, t);
@@ -6817,7 +6817,7 @@ void MenuPokemon::PrintProfile() {
     PrintText(&mTextPrinter, t);
     mTextPrinter.mPenX = 75;
     if (IsZukanEntryCaptured(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mSpeciesNo) == 1 &&
-        mUnk_0014.mUnk_20 == 0) {
+        mUnk_0014.mDetailsHidden == 0) {
         Unk0208339cB k2 = (Unk0208339cB) mSpecies;
         AppendMenuMessageAt(0, b, data_020e9560[gPokemonDataTable->mEntries[(s32) k2].mRecord->mUnk_30->mUnk_0c], 1);
         PrintText(&mTextPrinter, b);
@@ -6829,7 +6829,7 @@ void MenuPokemon::PrintProfile() {
     QueueCallThreeArgs(gCallQueue, 112, (s32) mTextPrinter.mPixels, 0x1ba0, mTextPrinter.mPixelsSize);
     p = &mTextPixels;
     SetTextBuffer(&mTextPrinter, 10, 2, p + 0x400);
-    if (mUnk_0014.mUnk_20 == 0) {
+    if (mUnk_0014.mDetailsHidden == 0) {
         t = GetPokemonName(gMessageTextMgr, (u16) mSpeciesNo, 0);
     } else {
         t = GetKindText(gMessageTextMgr, 22, 0xd40070);
@@ -6899,7 +6899,7 @@ void MenuPokemon::PrintDescription() {
     SetTextColors(&mTextPrinter, 2, 3, 1);
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     if (IsZukanEntryCaptured(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mSpeciesNo) == 1 &&
-        mUnk_0014.mUnk_20 == 0) {
+        mUnk_0014.mDetailsHidden == 0) {
         t = GetKindText(gMessageTextMgr, 20, mSpeciesNo);
     } else {
         t = GetKindText(gMessageTextMgr, 22, 0xd40070);
@@ -6969,7 +6969,7 @@ void MenuPokemon::SetupWazaIcons() {
     if (mSpecies != 0) {
         r = LookupWazaKindAnim(this, gPokemonDataTable->mEntries[mSpecies].mRecord->mWazaData->mWazaKind);
     }
-    if (r != -1 && mUnk_0014.mUnk_20 == 0 &&
+    if (r != -1 && mUnk_0014.mDetailsHidden == 0 &&
         IsZukanEntryCaptured(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mSpeciesNo) == 1) {
         n = GetWazaIconCount(gPokemonDataTable, mSpecies);
         k = 0;
@@ -7226,17 +7226,17 @@ void StartPokemonScroll(MenuPokemon *menu, s32 scrollState) {
 s32 GetPokemonIconInput(MenuPokemon *menu, s32 x, s32 y) {
     s32 icon;
     if (func_0208e8bc(&menu->mYesNoIcons)) {
-        if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) {
+        if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
             icon = func_0208ea70(&menu->mYesNoIcons, x, y);
             if (icon != 0) {
                 return icon;
             }
         }
         if (gMenuKeysEnabled == 1 && menu->mYesNoIcons.mUnk_6c == 0) {
-            if (GetPressedKeys(&gInputMgr->mUnk_1c) & 1) {
+            if (GetPressedKeys(&gInputMgr->mInput) & 1) {
                 return 14;
             }
-            if (GetPressedKeys(&gInputMgr->mUnk_1c) & 2) {
+            if (GetPressedKeys(&gInputMgr->mInput) & 2) {
                 return 15;
             }
         }
@@ -7308,7 +7308,7 @@ void MenuPokemonTap::OpenMenuIconSet(s32 a) {
         func_0208e938(&mMenuIcons, 0, 6, 6, 2, 10, 5);
     }
     mChoice = -1;
-    mUnk_5fbd = 1;
+    mChoiceOpen = 1;
     mState = 1;
 }
 
@@ -7322,7 +7322,7 @@ s32 MenuPokemonTap::UpdateScreen() {
     switch (mState) {
         case 0:
             if (func_0208e8e8(&mMenuIcons) == 0) {
-                mUnk_5fbd = 0;
+                mChoiceOpen = 0;
             }
             break;
         case 1:
@@ -7330,7 +7330,7 @@ s32 MenuPokemonTap::UpdateScreen() {
                 if (func_0208e8e8(&mMenuIcons) == 0) {
                     func_0208ee58(&mMenuIcons, 15, mUnk_0014.mUnk_04, mUnk_0014.mUnk_06, 30, 0);
                 } else {
-                    r = GetPokemonTapIconInput(this, gInputMgr->mUnk_1c.mTouchX, gInputMgr->mUnk_1c.mTouchY);
+                    r = GetPokemonTapIconInput(this, gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
                     switch (r) {
                         case 14:
                             mChoice = 0;
@@ -7338,7 +7338,7 @@ s32 MenuPokemonTap::UpdateScreen() {
                             func_0208e938(&mMenuIcons, (s8) (u8) r, 6, 6, 2, 10, 5);
                             FadeOutMenuScreens(this, 0, 1, 10, 0);
                             gModeMgr->vfunc_35(0);
-                            data_020f4724->mUnk_2dc = 1;
+                            data_020f4724->mYesChosen = 1;
                             mState = 2;
                             break;
                         case 15:
@@ -7354,7 +7354,7 @@ s32 MenuPokemonTap::UpdateScreen() {
             break;
         case 2:
             if (func_0208e8e8(&mMenuIcons) == 0) {
-                mUnk_5fbd = 0;
+                mChoiceOpen = 0;
                 mState = 3;
             }
             break;
@@ -7429,7 +7429,7 @@ void MenuPokemonTap::PrintProfile() {
     SetTextStart(&mTextPrinter, 2, 0);
     SetTextSpacing(&mTextPrinter, 0, 3);
     z = AppendMenuMessageAt(0, r, 0xd40073, 0);
-    if (mUnk_0014.mUnk_20 == 0) {
+    if (mUnk_0014.mDetailsHidden == 0) {
         AppendNumberAt(AppendMenuMessageAt(z, r, 0xd4007e, 0), r, e, 3, 1, 1);
     } else {
         AppendMenuMessageAt(z, r, 0xd40070, 1);
@@ -7444,7 +7444,7 @@ void MenuPokemonTap::PrintProfile() {
     PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 22, 0xd40079));
     mTextPrinter.mPenX = 75;
     if (IsZukanEntryCaptured(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mSpeciesNo) == 1 &&
-        mUnk_0014.mUnk_20 == 0) {
+        mUnk_0014.mDetailsHidden == 0) {
         k = (Unk02081964B) mSpecies;
         PrintText(&mTextPrinter,
                   GetKindText(gMessageTextMgr, 22, data_020e94d0[gPokemonDataTable->mEntries[k].mRecord->mUnk_02]));
@@ -7458,7 +7458,7 @@ void MenuPokemonTap::PrintProfile() {
     ClearTextBuffer(&mTextPrinter);
     PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 22, 0xd40075));
     if (IsZukanEntrySeenOnly(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mSpeciesNo) == 1 ||
-        mUnk_0014.mUnk_20 == 1) {
+        mUnk_0014.mDetailsHidden == 1) {
         mTextPrinter.mPenX = 75;
         PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 22, 0xd40070));
     } else {
@@ -7476,7 +7476,7 @@ void MenuPokemonTap::PrintProfile() {
     PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 22, 0xd40076));
     mTextPrinter.mPenX = 75;
     if (IsZukanEntryCaptured(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mSpeciesNo) == 1 &&
-        mUnk_0014.mUnk_20 == 0) {
+        mUnk_0014.mDetailsHidden == 0) {
         k = (Unk02081964B) mSpecies;
         AppendMenuMessageAt(0, r, data_020e9560[gPokemonDataTable->mEntries[k].mRecord->mUnk_30->mUnk_0c], 1);
         PrintText(&mTextPrinter, r);
@@ -7487,7 +7487,7 @@ void MenuPokemonTap::PrintProfile() {
     QueueCallThreeArgs(gCallQueue, 112, (s32) mTextPrinter.mPixels, 0x1ba0, mTextPrinter.mPixelsSize);
     buf = &mTextPixels;
     SetTextBuffer(&mTextPrinter, 10, 2, buf + 0x400);
-    if (mUnk_0014.mUnk_20 == 0) {
+    if (mUnk_0014.mDetailsHidden == 0) {
         t = GetPokemonName(gMessageTextMgr, (u16) mSpeciesNo, 0);
     } else {
         t = GetKindText(gMessageTextMgr, 22, 0xd40070);
@@ -7527,7 +7527,7 @@ void MenuPokemonTap::PrintDescription() {
     SetTextColors(&mTextPrinter, 2, 3, 1);
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     if (IsZukanEntryCaptured(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mSpeciesNo) == 1 &&
-        mUnk_0014.mUnk_20 == 0) {
+        mUnk_0014.mDetailsHidden == 0) {
         t = GetKindText(gMessageTextMgr, 20, mSpeciesNo);
     } else {
         t = GetKindText(gMessageTextMgr, 22, 0xd40070);
@@ -7544,7 +7544,7 @@ void MenuPokemonTap::PrintDescription() {
 }
 
 void MenuPokemonTap::ShowPicture() {
-    if (mUnk_0014.mUnk_20 != 0) {
+    if (mUnk_0014.mDetailsHidden != 0) {
         func_0207018c(data_020f4724, 1);
         SetObjParked(mNoPictureIconObj, 0);
     } else {
@@ -7580,7 +7580,7 @@ void MenuPokemonTap::SetupWazaIcons() {
     }
     Unk02081964A h = (Unk02081964A) mSpecies;
     e = LookupWazaKindAnim(this, gPokemonDataTable->mEntries[h].mRecord->mWazaData->mWazaKind);
-    if (e != -1 && mUnk_0014.mUnk_20 == 0 &&
+    if (e != -1 && mUnk_0014.mDetailsHidden == 0 &&
         IsZukanEntryCaptured(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mSpeciesNo) == 1) {
         n = GetWazaIconCount(gPokemonDataTable, mSpecies);
         for (i = 0; i < 3; i++) {
@@ -7684,7 +7684,7 @@ void MenuPokemonTap::UpdateObjPositions() {
             SetObjPosition(mWazaIconObjs[i], i * 16 + 194, 88);
         }
     }
-    e = FindZukanPokemonEntry(&mZukanList, mUnk_0014.mUnk_0c);
+    e = FindZukanPokemonEntry(&mZukanList, mUnk_0014.mEntryNo);
     if (e != -1) {
         v = ((Unk0207fe9cA *) mZukanList.mPokemonEntries)[e];
         func_020701d0(data_020f4724, (v.mUnk_00[5] + 67) & 0x1ff, v.mUnk_00[6] + 114);
@@ -7709,7 +7709,7 @@ void MenuPokemonTap::SetupSpeciesNo() {
             } else {
                 k = 0;
             }
-            if (mUnk_0014.mUnk_0c == gPokemonDataTable->mEntries[k].mRecord->mSpeciesNo) {
+            if (mUnk_0014.mEntryNo == gPokemonDataTable->mEntries[k].mRecord->mSpeciesNo) {
                 break;
             }
             func_0208c9d4(this, 1);
@@ -7721,7 +7721,7 @@ void MenuPokemonTap::SetupSpeciesNo() {
         }
         mSpeciesNo = gPokemonDataTable->mEntries[k].mRecord->mSpeciesNo;
     } else {
-        mSpeciesNo = mUnk_0014.mUnk_0c;
+        mSpeciesNo = mUnk_0014.mEntryNo;
     }
 }
 
@@ -7735,24 +7735,24 @@ void MenuPokemonTap::SetupSpecies() {
         }
         mSpecies = v;
     } else {
-        mSpecies = mUnk_0014.mUnk_10;
+        mSpecies = mUnk_0014.mSpecies;
     }
 }
 
 s32 GetPokemonTapIconInput(MenuPokemonTap *menu, s32 x, s32 y) {
     s32 icon;
     if (func_0208e8bc(&menu->mMenuIcons)) {
-        if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) {
+        if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
             icon = func_0208ea70(&menu->mMenuIcons, x, y);
             if (icon != 0) {
                 return icon;
             }
         }
         if (gMenuKeysEnabled == 1 && menu->mMenuIcons.mUnk_6c == 0) {
-            if (GetPressedKeys(&gInputMgr->mUnk_1c) & 1) {
+            if (GetPressedKeys(&gInputMgr->mInput) & 1) {
                 return 14;
             }
-            if (GetPressedKeys(&gInputMgr->mUnk_1c) & 2) {
+            if (GetPressedKeys(&gInputMgr->mInput) & 2) {
                 return 15;
             }
         }
@@ -7837,7 +7837,7 @@ void MenuPokemonNewEntry::LoadBgs() {
 
 void MenuPokemonNewEntry::PrintProfile() {
     u16 *r = (u16 *) AllocBlock(200);
-    s32 e = FindZukanPokemonEntry(&mZukanList, mUnk_0014.mUnk_0c);
+    s32 e = FindZukanPokemonEntry(&mZukanList, mUnk_0014.mEntryNo);
     FontHolder *g;
     SetTextBuffer(&mTextPrinter, 16, 2, &mTextPixels);
     g = LoadNewEntryFont();
@@ -7855,7 +7855,7 @@ void MenuPokemonNewEntry::PrintProfile() {
     ClearTextBuffer(&mTextPrinter);
     PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 22, 0xd40079));
     mTextPrinter.mPenX = 75;
-    Unk0207f60cA l = (Unk0207f60cA) mUnk_0014.mUnk_10;
+    Unk0207f60cA l = (Unk0207f60cA) mUnk_0014.mSpecies;
     PrintText(&mTextPrinter,
               GetKindText(gMessageTextMgr, 22, data_020e94d0[gPokemonDataTable->mEntries[l].mRecord->mUnk_02]));
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
@@ -7865,7 +7865,7 @@ void MenuPokemonNewEntry::PrintProfile() {
     SetTextBuffer(&mTextPrinter, 16, 2, (u32 *) &mTextPixels + 0x200);
     ClearTextBuffer(&mTextPrinter);
     PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 22, 0xd40075));
-    Unk0207f60cA m = (Unk0207f60cA) mUnk_0014.mUnk_10;
+    Unk0207f60cA m = (Unk0207f60cA) mUnk_0014.mSpecies;
     if (gPokemonDataTable->mEntries[m].mRecord->mWazaData->mWazaKind == 0) {
         mTextPrinter.mPenX = 75;
         PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 22, 0xd40056));
@@ -7875,7 +7875,7 @@ void MenuPokemonNewEntry::PrintProfile() {
     SetTextBuffer(&mTextPrinter, 16, 2, (u32 *) &mTextPixels + 0x300);
     ClearTextBuffer(&mTextPrinter);
     PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 22, 0xd40076));
-    Unk0207f60cA n = (Unk0207f60cA) mUnk_0014.mUnk_10;
+    Unk0207f60cA n = (Unk0207f60cA) mUnk_0014.mSpecies;
     AppendMenuMessageAt(0, r, data_020e9560[gPokemonDataTable->mEntries[n].mRecord->mUnk_30->mUnk_0c], 1);
     mTextPrinter.mPenX = 75;
     PrintText(&mTextPrinter, r);
@@ -7883,7 +7883,7 @@ void MenuPokemonNewEntry::PrintProfile() {
     QueueCallThreeArgs(gCallQueue, 112, (s32) mTextPrinter.mPixels, 0x1ba0, mTextPrinter.mPixelsSize);
     SetTextBuffer(&mTextPrinter, 10, 2, (u32 *) &mTextPixels + 0x400);
     ClearTextBuffer(&mTextPrinter);
-    PrintTextCentered(&mTextPrinter, GetPokemonName(gMessageTextMgr, mUnk_0014.mUnk_0c, 0));
+    PrintTextCentered(&mTextPrinter, GetPokemonName(gMessageTextMgr, mUnk_0014.mEntryNo, 0));
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     QueueCallThreeArgs(gCallQueue, 112, (s32) mTextPrinter.mPixels, 0x1fa0, mTextPrinter.mPixelsSize);
     FreeBlock(r);
@@ -7910,7 +7910,7 @@ void MenuPokemonNewEntry::PrintDescription() {
     QueueCallThreeArgs(gCallQueue, 111, (s32) w, q, v);
     p = &mUnk_11d0 + 0x3d;
     SetTextBuffer(&mTextPrinter, 28, 5, p + 0xf0);
-    u16 *t = GetKindText(gMessageTextMgr, 20, mUnk_0014.mUnk_0c);
+    u16 *t = GetKindText(gMessageTextMgr, 20, mUnk_0014.mEntryNo);
     SetTextStart(&mTextPrinter, 2, 3);
     SetTextSpacing(&mTextPrinter, 0, 5);
     SetTextColors(&mTextPrinter, 2, 4, 1);
@@ -7934,7 +7934,7 @@ void MenuPokemonNewEntry::UpdateObjPositions() {
             SetObjPosition(mWazaIconObjs[i], i * 16 + 194, 88);
         }
     }
-    e = FindZukanPokemonEntry(&mZukanList, mUnk_0014.mUnk_0c);
+    e = FindZukanPokemonEntry(&mZukanList, mUnk_0014.mEntryNo);
     if (e != -1) {
         v = ((Unk0207fe9cA *) mZukanList.mPokemonEntries)[e];
         func_020701d0(data_020f4724, (v.mUnk_00[5] + 67) & 0x1ff, v.mUnk_00[6] + 114);
@@ -7944,7 +7944,7 @@ void MenuPokemonNewEntry::UpdateObjPositions() {
 }
 
 void MenuPokemonNewEntry::ShowPicture() {
-    func_02070578(data_020f4724, mUnk_0014.mUnk_0c, 0);
+    func_02070578(data_020f4724, mUnk_0014.mEntryNo, 0);
 }
 
 void MenuPokemonNewEntry::SetupWazaIcons() {
@@ -7971,11 +7971,11 @@ void MenuPokemonNewEntry::SetupWazaIcons() {
             mWazaIconObjs[j] = new Obj(*mWazaIconObjs[0]);
         }
     }
-    Unk020806b0A k = (Unk020806b0A) mUnk_0014.mUnk_10;
+    Unk020806b0A k = (Unk020806b0A) mUnk_0014.mSpecies;
     e = LookupWazaKindAnim(this, gPokemonDataTable->mEntries[(s32) k].mRecord->mWazaData->mWazaKind);
     i = 0;
     if (e != -1) {
-        n = GetWazaIconCount(gPokemonDataTable, mUnk_0014.mUnk_10);
+        n = GetWazaIconCount(gPokemonDataTable, mUnk_0014.mSpecies);
         for (i = 0; i < 3; i++) {
             if (i < n) {
                 SetObjPosition(mWazaIconObjs[i], i * 16 + 194, 88);
@@ -8029,7 +8029,7 @@ MenuYakumono::~MenuYakumono() {
 s32 MenuYakumono::UpdateScreen() {
     s32 r;
     if (func_0208e8e8(&mMenuIcons)) {
-        r = GetPokemonBaseIconInput(this, gInputMgr->mUnk_1c.mTouchX, gInputMgr->mUnk_1c.mTouchY);
+        r = GetPokemonBaseIconInput(this, gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
         switch (r) {
             case 14:
                 mChoice = 0;
@@ -8043,7 +8043,7 @@ s32 MenuYakumono::UpdateScreen() {
                 break;
         }
     } else {
-        mUnk_5fbd = 0;
+        mChoiceOpen = 0;
     }
     return 19;
 }
@@ -8117,8 +8117,8 @@ void MenuYakumono::PrintProfile() {
     SetTextStart(&mTextPrinter, 2, 0);
     SetTextSpacing(&mTextPrinter, 0, 3);
     ClearTextBuffer(&mTextPrinter);
-    Unk0207fbd0C k = (Unk0207fbd0C) mUnk_0014.mUnk_0c;
-    PrintTextCentered(&mTextPrinter, GetKindText(gMessageTextMgr, 1, gYakumonoCsv->mYakumono[(s32) k].mUnk_04));
+    Unk0207fbd0C k = (Unk0207fbd0C) mUnk_0014.mEntryNo;
+    PrintTextCentered(&mTextPrinter, GetKindText(gMessageTextMgr, 1, gYakumonoCsv->mYakumono[(s32) k].mNameTextId));
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     Unk0207fbd0B t2 = (Unk0207fbd0B) mTextPrinter.mPixelsSize;
     u32 w2 = GetBlockOffset(GetBgCharsBlock(&mListBg)) + 0x1c60;
@@ -8185,7 +8185,7 @@ void MenuYakumono::PrintDescription() {
     u16 v;
     u16 *t;
     u32 *x;
-    MapParams *p = GetYakumonoMapMgrRecord(mUnk_0014.mUnk_00);
+    MapParams *p = GetYakumonoMapMgrRecord(mUnk_0014.mMapId);
     SetTextBuffer(&mTextPrinter, 15, 2, &mUnk_11d0 + 0x3d);
     g = LoadYakumonoMenuFont();
     SetTextFont(&mTextPrinter, g->mFont);
@@ -8209,8 +8209,8 @@ void MenuYakumono::PrintDescription() {
     SetTextStart(&mTextPrinter, 2, 3);
     SetTextSpacing(&mTextPrinter, 0, 5);
     ClearTextBuffer(&mTextPrinter);
-    Unk0207e270E n = (Unk0207e270E) mUnk_0014.mUnk_0c;
-    t = GetKindText(gMessageTextMgr, 2, gYakumonoCsv->mYakumono[n].mUnk_1c);
+    Unk0207e270E n = (Unk0207e270E) mUnk_0014.mEntryNo;
+    t = GetKindText(gMessageTextMgr, 2, gYakumonoCsv->mYakumono[n].mDescriptionTextId);
     PrintText(&mTextPrinter, t);
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     w = mTextPrinter.mPixels;
@@ -8227,7 +8227,7 @@ void MenuYakumono::UpdateObjPositions() {
             SetObjPosition(mWazaIconObjs[i], i * 30 + 154, 95);
         }
     }
-    e = FindZukanYakumonoEntry(&mZukanList, mUnk_0014.mUnk_0c);
+    e = FindZukanYakumonoEntry(&mZukanList, mUnk_0014.mEntryNo);
     if (e != -1) {
         v = ((Unk0207e270A *) mZukanList.mYakumonoEntries)[e];
         func_020701d0(data_020f4724, (v.mUnk_00[2] + 63) & 0x1ff, v.mUnk_00[3] + 106);
@@ -8237,7 +8237,7 @@ void MenuYakumono::UpdateObjPositions() {
 }
 
 void MenuYakumono::ShowPicture() {
-    func_02070208(data_020f4724, mUnk_0014.mUnk_0c, 0);
+    func_02070208(data_020f4724, mUnk_0014.mEntryNo, 0);
 }
 
 void MenuYakumono::SetupWazaIcons() {
@@ -8259,8 +8259,8 @@ void MenuYakumono::SetupWazaIcons() {
     i = 0;
     for (; i < 4; i++) {
         for (j = 0; j < 4; j++) {
-            x = GetMenuYakumonoRow((Unk0207e270E) mUnk_0014.mUnk_0c)->mUnk_20[i].mRequiredAmounts[j].mId;
-            y = GetMenuYakumonoRow((Unk0207e270E) mUnk_0014.mUnk_0c)->mUnk_20[i].mRequiredAmounts[j].mAmount;
+            x = GetMenuYakumonoRow((Unk0207e270E) mUnk_0014.mEntryNo)->mRequirements[i].mRequiredAmounts[j].mId;
+            y = GetMenuYakumonoRow((Unk0207e270E) mUnk_0014.mEntryNo)->mRequirements[i].mRequiredAmounts[j].mAmount;
             if (x != 0) {
                 for (s32 k = 0; k < 4; k++) {
                     if (v.mUnk_00[k] == 50) {
@@ -8311,7 +8311,7 @@ void MenuYakumono::SetupWazaIcons() {
 s32 GetPokemonBaseIconInput(MenuPokemonBase *menu, u16 x, u16 y) {
     if (func_0208e8bc(&menu->mMenuIcons) != 0) {
         u8 icon;
-        if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0) {
+        if ((GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) {
             icon = func_0208ea70(&menu->mMenuIcons, x, y);
             if (icon != 0) {
                 return icon;
@@ -8319,10 +8319,10 @@ s32 GetPokemonBaseIconInput(MenuPokemonBase *menu, u16 x, u16 y) {
         }
         if (gMenuKeysEnabled == 1) {
             if (menu->mMenuIcons.mUnk_6c == 0) {
-                if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 1) != 0) {
+                if ((GetPressedKeys(&gInputMgr->mInput) & 1) != 0) {
                     return 14;
                 }
-                if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 2) != 0) {
+                if ((GetPressedKeys(&gInputMgr->mInput) & 2) != 0) {
                     return 15;
                 }
             }
@@ -8332,8 +8332,8 @@ s32 GetPokemonBaseIconInput(MenuPokemonBase *menu, u16 x, u16 y) {
 }
 
 MenuFile::MenuFile(const Unk020737c8D &a)
-    : MenuBase(a), mPageBgFile(0), mUnk_6fb8(0), mDetailBgFile(0), mUnk_6fc0(0), mUnk_6fc4(0), mUnk_6fec(0),
-      mUnk_7014(0), mUnk_703c(0) {
+    : MenuBase(a), mPageBgFile(0), mListBgFile(0), mDetailBgFile(0), mMesBgFile(0), mPageBg(0), mListBg(0),
+      mDetailBg(0), mMesBg(0) {
     DataFile u;
     CompressibleFile f;
     u8 *q;
@@ -8351,47 +8351,47 @@ MenuFile::MenuFile(const Unk020737c8D &a)
     mNextPage = 1;
     mListScrollX = 0;
     mDetailScrollX = 0;
-    mUnk_8198 = -1;
-    mUnk_819c = -1;
+    mPickedButton = -1;
+    mLastListAction = -1;
     mScroll = 0;
     mListCount = 0;
     mRow = 0;
-    mUnk_81a5 = 0;
+    mDetailPage = 0;
     mDetailSlideState = 0;
     mListSlideState = 0;
-    mUnk_81a8 = 2;
+    mDetailMovesRemaining = 2;
     mState = 0;
     mUnk_81aa = 0;
     mUnk_81ab = 0;
-    mUnk_81ac = 0;
-    mUnk_81ad = 0;
+    mDeoxysForm = 0;
+    mClosePending = 0;
     mUnk_81ae = 0;
-    mUnk_81af = 1;
-    mUnk_81b0 = 0;
+    mShowsPokemon = 1;
+    mArrowHeld = 0;
     ClearDataFile(&u);
     InitFile(&f);
-    mListKind = data_020f4724->mUnk_2d4;
-    mListFilter = data_020f4724->mUnk_2d8;
+    mListKind = data_020f4724->mListKind;
+    mListFilter = data_020f4724->mListFilter;
     LoadZukanList(&mListData, 10);
     BuildFileList();
     SetSubVisiblePlanes(this, 31);
     OpenCompressibleFile(&f, "menubg/menu_mes3x.dat");
-    mUnk_6fc0 = AllocBlock(GetYakumonoMenuBufferSize(&f, m));
-    ReadFileData(&f, mUnk_6fc0, 0);
-    DC_FlushRange(mUnk_6fc0, GetFileDataSize(&f));
-    LoadDataFileData(&u, mUnk_6fc0, GetFileDataSize(&f));
+    mMesBgFile = AllocBlock(GetYakumonoMenuBufferSize(&f, m));
+    ReadFileData(&f, mMesBgFile, 0);
+    DC_FlushRange(mMesBgFile, GetFileDataSize(&f));
+    LoadDataFileData(&u, mMesBgFile, GetFileDataSize(&f));
     q = FindDataFileEntry(&u, "menu_mes3xDesc");
-    SetBgScreenEntryCount(&mUnk_703c, 0x400);
-    SetBgScreenMap(&mUnk_703c, mUnk_57b4);
-    InitBg(&mUnk_703c, 4, 0x4000, 32, 0x400);
-    SetupBg(&mUnk_703c, (BgDesc *) q, 4, 0, 0);
+    SetBgScreenEntryCount(&mMesBg, 0x400);
+    SetBgScreenMap(&mMesBg, mMesScreenMap);
+    InitBg(&mMesBg, 4, 0x4000, 32, 0x400);
+    SetupBg(&mMesBg, (BgDesc *) q, 4, 0, 0);
     mDetailBgFile = 0;
     LoadFileDetailBg();
     OpenCompressibleFile(&f, "menu/icon_zukanwaza.dat");
-    mUnk_7078 = AllocBlock(GetYakumonoMenuBufferSize(&f, m));
-    ReadFileData(&f, mUnk_7078, 0);
-    DC_FlushRange(mUnk_7078, GetFileDataSize(&f));
-    LoadDataFileData(&u, mUnk_7078, GetFileDataSize(&f));
+    mWazaIconFile = AllocBlock(GetYakumonoMenuBufferSize(&f, m));
+    ReadFileData(&f, mWazaIconFile, 0);
+    DC_FlushRange(mWazaIconFile, GetFileDataSize(&f));
+    LoadDataFileData(&u, mWazaIconFile, GetFileDataSize(&f));
     q = GetDataFileEntry(&u, 0);
     mWazaIconObjs[0] = new (::operator new(0x4c)) Obj(32);
     SetObjDesc(mWazaIconObjs[0], q, 4, 1);
@@ -8404,12 +8404,12 @@ MenuFile::MenuFile(const Unk020737c8D &a)
     ShowSelectedWazaIcons();
     PlaceDetailObjs();
     SetBgHandleBg(*this, 2);
-    func_0208e818(&mUnk_7168, data_020ea990[10].mUnk_00);
-    SetObjPosition(&mUnk_7168.mUnk_0e00, 24, -32);
-    mUnk_7168.mUnk_0e50 = 4;
-    mUnk_7168.mUnk_0e52 = 0;
-    SetObjParked(&mUnk_7168.mUnk_0e00, 0);
-    mUnk_7168.mUnk_0e4c = 3;
+    func_0208e818(&mTitleIcon, data_020ea990[10].mUnk_00);
+    SetObjPosition(&mTitleIcon.mUnk_0e00, 24, -32);
+    mTitleIcon.mUnk_0e50 = 4;
+    mTitleIcon.mUnk_0e52 = 0;
+    SetObjParked(&mTitleIcon.mUnk_0e00, 0);
+    mTitleIcon.mUnk_0e4c = 3;
     LoadFileScreen();
     ((ModeMgr *) gModeMgr)->SetMenuPriorityLimitRaised(0, 0);
     AddStat(gPlayStats, 0x1100000f, 1);
@@ -8435,9 +8435,9 @@ MenuFile::~MenuFile() {
         }
     }
     for (i = 0; i < 7; i++) {
-        if (mUnk_7128[i] != 0) {
-            delete mUnk_7128[i];
-            mUnk_7128[i] = 0;
+        if (mCheckObjs[i] != 0) {
+            delete mCheckObjs[i];
+            mCheckObjs[i] = 0;
         }
     }
     for (i = 15; i >= 0; i--) {
@@ -8487,20 +8487,20 @@ MenuFile::~MenuFile() {
     if (mPageIconFile != 0) {
         FreeBlock(mPageIconFile);
     }
-    if (mUnk_7078 != 0) {
-        FreeBlock(mUnk_7078);
+    if (mWazaIconFile != 0) {
+        FreeBlock(mWazaIconFile);
     }
     if (mPageBgFile != 0) {
         FreeBlock(mPageBgFile);
     }
-    if (mUnk_6fb8 != 0) {
-        FreeBlock(mUnk_6fb8);
+    if (mListBgFile != 0) {
+        FreeBlock(mListBgFile);
     }
     if (mDetailBgFile != 0) {
         FreeBlock(mDetailBgFile);
     }
-    if (mUnk_6fc0 != 0) {
-        FreeBlock(mUnk_6fc0);
+    if (mMesBgFile != 0) {
+        FreeBlock(mMesBgFile);
     }
     DeactivateBgHandle(*this);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1b00;
@@ -8514,7 +8514,7 @@ MenuFile::~MenuFile() {
 }
 
 s32 MenuFile::UpdateMenu() {
-    func_0208e6f4(&mUnk_7168);
+    func_0208e6f4(&mTitleIcon);
     UpdateFileKeyRepeat();
     switch (mState) {
         case 0:
@@ -8531,7 +8531,7 @@ s32 MenuFile::UpdateMenu() {
             RefreshFileListMarks();
             PlaceDetailObjs();
             UpdatePageState();
-            if (mUnk_81ad == 1) {
+            if (mClosePending == 1) {
                 if (IsMenuCloseDone() != 0) {
                     mUnk_0014.mUnk_08 = 24;
                     mUnk_0014.mUnk_0a = -32;
@@ -8557,22 +8557,22 @@ s32 MenuFile::IsMenuCloseDone() {
 }
 
 s32 MenuFile::GetMenuPick(s32 a, s32 b) {
-    Unk020ea5c4 *p = &data_020ea5c4[mPage];
+    MenuFilePageLayout *p = &data_020ea5c4[mPage];
     s32 i;
     if (p != 0) {
-        for (i = 0; i < p->mUnk_04; i++) {
+        for (i = 0; i < p->mButtonCount; i++) {
             if (mPageButtons[i]->mUnk_04.mTouchEnabled != 0) {
-                if (mUnk_0014.mUnk_22 != 0) {
+                if (mUnk_0014.mCloseRequested != 0) {
                     return 0;
                 }
-                if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) {
+                if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
                     if (IsPointInTouchArea(&mPageButtons[i]->mUnk_04, a, b) != 0) {
                         return i;
                     }
-                } else if (GetPressedKeys(&gInputMgr->mUnk_1c) & 8) {
-                    mUnk_0014.mUnk_22 = 1;
+                } else if (GetPressedKeys(&gInputMgr->mInput) & 8) {
+                    mUnk_0014.mCloseRequested = 1;
                     return 0;
-                } else if (GetPressedKeys(&gInputMgr->mUnk_1c) & 2) {
+                } else if (GetPressedKeys(&gInputMgr->mInput) & 2) {
                     return 0;
                 }
             }
@@ -8591,17 +8591,17 @@ void MenuFile::vfunc_2() {
     QueueCallThreeArgs(gCallQueue, 39, 1, 3, 1);
     QueueCallFourArgs(gCallQueue, 74, 1, 0, 1, 4);
     OpenCompressibleFile(&f, "menubg/menu_zukan3.dat");
-    if (mUnk_6fb8 == 0) {
-        mUnk_6fb8 = AllocBlock(GetYakumonoMenuBufferSize(&f, m));
+    if (mListBgFile == 0) {
+        mListBgFile = AllocBlock(GetYakumonoMenuBufferSize(&f, m));
     }
-    ReadFileData(&f, mUnk_6fb8, 0);
-    DC_FlushRange(mUnk_6fb8, GetFileDataSize(&f));
-    LoadDataFileData(&u, mUnk_6fb8, GetFileDataSize(&f));
+    ReadFileData(&f, mListBgFile, 0);
+    DC_FlushRange(mListBgFile, GetFileDataSize(&f));
+    LoadDataFileData(&u, mListBgFile, GetFileDataSize(&f));
     q = FindDataFileEntry(&u, "menu_zukan3Desc");
-    SetBgScreenEntryCount(&mUnk_6fec, 0x800);
-    SetBgScreenMap(&mUnk_6fec, mUnk_47b4);
-    InitBg(&mUnk_6fec, 2, 0x2c00, 32, 0x800);
-    SetupBg(&mUnk_6fec, (BgDesc *) q, 2, 0, 0);
+    SetBgScreenEntryCount(&mListBg, 0x800);
+    SetBgScreenMap(&mListBg, mListScreenMap);
+    InitBg(&mListBg, 2, 0x2c00, 32, 0x800);
+    SetupBg(&mListBg, (BgDesc *) q, 2, 0, 0);
     QueueCallOneArg(gCallQueue, 87, 3);
     if (IsYakumonoMenuFileOpen(&f) != 0) {
         FS_CloseFile(&f);
@@ -8624,7 +8624,7 @@ void MenuFile::ReleaseBg() {
 }
 
 void MenuFile::UpdateFileKeyRepeat() {
-    u16 a = GetHeldKeys(&gInputMgr->mUnk_1c) & 0x40f0;
+    u16 a = GetHeldKeys(&gInputMgr->mInput) & 0x40f0;
     if (mRepeatKeys != a) {
         mRepeatedKeys = a;
         mRepeatTimer = 60;
@@ -8641,45 +8641,45 @@ void MenuFile::UpdateFileKeyRepeat() {
 }
 
 s32 MenuFile::GetTouchedFileCursor() {
-    u16 a = gInputMgr->mUnk_1c.mTouchX;
-    u16 b = gInputMgr->mUnk_1c.mTouchY;
+    u16 a = gInputMgr->mInput.mTouchX;
+    u16 b = gInputMgr->mInput.mTouchY;
     s32 i;
-    if ((mUnk_81b0 == 0 && (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000)) ||
-        (mUnk_81b0 != 0 && (GetHeldKeys(&gInputMgr->mUnk_1c) & 0x4000))) {
+    if ((mArrowHeld == 0 && (GetPressedKeys(&gInputMgr->mInput) & 0x4000)) ||
+        (mArrowHeld != 0 && (GetHeldKeys(&gInputMgr->mInput) & 0x4000))) {
         for (i = 0; i < 2; i++) {
             if (IsPointInTouchArea(mCursors[i], a, b)) {
-                mUnk_81b0 = 1;
+                mArrowHeld = 1;
                 return i;
             }
         }
-        mUnk_81b0 = 0;
+        mArrowHeld = 0;
     }
-    if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) && IsPointInTouchArea(mCursors[2], a, b)) {
+    if ((GetPressedKeys(&gInputMgr->mInput) & 0x4000) && IsPointInTouchArea(mCursors[2], a, b)) {
         return 2;
     }
     return -1;
 }
 
 s32 MenuFile::GetFileKeyInput() {
-    if (GetHeldKeys(&gInputMgr->mUnk_1c) & 0x40) {
+    if (GetHeldKeys(&gInputMgr->mInput) & 0x40) {
         if (mRow != 0) {
             return 5;
         }
         if (mScroll != 0) {
             return 3;
         }
-    } else if (GetHeldKeys(&gInputMgr->mUnk_1c) & 0x80) {
+    } else if (GetHeldKeys(&gInputMgr->mInput) & 0x80) {
         if (mRow < 6) {
             return 5;
         }
         if (mScroll + 7 < mListCount) {
             return 4;
         }
-    } else if (GetHeldKeys(&gInputMgr->mUnk_1c) & 0x20) {
+    } else if (GetHeldKeys(&gInputMgr->mInput) & 0x20) {
         if (mScroll != 0) {
             return 7;
         }
-    } else if (GetHeldKeys(&gInputMgr->mUnk_1c) & 0x10) {
+    } else if (GetHeldKeys(&gInputMgr->mInput) & 0x10) {
         if (mScroll + 7 < mListCount) {
             return 6;
         }
@@ -8713,10 +8713,10 @@ void MenuFile::LoadFileScreen() {
     DC_FlushRange(mPageBgFile, GetFileDataSize(&f));
     LoadDataFileData(&u, mPageBgFile, GetFileDataSize(&f));
     b = (BgDesc *) FindDataFileEntry(&u, "menu_zukan2Desc");
-    SetBgScreenEntryCount(&mUnk_6fc4, 0x400);
-    SetBgScreenMap(&mUnk_6fc4, &mUnk_3fb4);
-    InitBg(&mUnk_6fc4, 1, 0x2c00, 0x20, 0x400);
-    SetupBg(&mUnk_6fc4, b, 1, 0, 0);
+    SetBgScreenEntryCount(&mPageBg, 0x400);
+    SetBgScreenMap(&mPageBg, &mPageScreenMap);
+    InitBg(&mPageBg, 1, 0x2c00, 0x20, 0x400);
+    SetupBg(&mPageBg, b, 1, 0, 0);
     QueueCallOneArg(gCallQueue, 86, 1);
     ActivateBgHandle(&(BgHandle &) *this);
     OpenCompressibleFile(&f, "menu/icon_zukanmoji.dat");
@@ -8773,11 +8773,11 @@ void MenuFile::LoadFileScreen() {
     DC_FlushRange(mCheckFile, GetFileDataSize(&f));
     LoadDataFileData(&u, mCheckFile, GetFileDataSize(&f));
     t = GetDataFileEntry(&u, 0);
-    mUnk_7128[0] = new Obj(0);
-    SetObjDesc(mUnk_7128[0], t, 1, 1);
-    SetObjParked(mUnk_7128[0], 1);
+    mCheckObjs[0] = new Obj(0);
+    SetObjDesc(mCheckObjs[0], t, 1, 1);
+    SetObjParked(mCheckObjs[0], 1);
     for (i = 1; i < 7; i++) {
-        mUnk_7128[i] = new Obj(*mUnk_7128[0]);
+        mCheckObjs[i] = new Obj(*mCheckObjs[0]);
     }
     OpenCompressibleFile(&f, "menu/icon_zukanarrow.dat");
     mArrowFile = AllocBlock(GetFileScreenBufferSize(&f, 1));
@@ -8859,7 +8859,7 @@ void MenuFile::UpdatePageState() {
 }
 
 void MenuFile::StartPageSlideIn() {
-    Unk020ea5c4 *p;
+    MenuFilePageLayout *p;
     s32 i;
     s32 b;
     s32 c;
@@ -8875,17 +8875,17 @@ void MenuFile::StartPageSlideIn() {
             f = 0;
             e = 0;
             for (i = 0; i < 16; i++) {
-                if (i < p->mUnk_04) {
+                if (i < p->mButtonCount) {
                     if (i == 0) {
                         SetZukanIconAnim(mPageButtons[i], 1);
-                        func_0208e2fc(mPageButtons[i], 0x102, p->mUnk_08[i].mUnk_02);
-                        func_0208e468(&mPageButtons[i]->mUnk_04, p->mUnk_08[i].mUnk_00, p->mUnk_08[i].mUnk_02,
-                                      (u8) (p->mUnk_04 << 2), 18);
+                        func_0208e2fc(mPageButtons[i], 0x102, p->mButtonPositions[i].mUnk_02);
+                        func_0208e468(&mPageButtons[i]->mUnk_04, p->mButtonPositions[i].mUnk_00,
+                                      p->mButtonPositions[i].mUnk_02, (u8) (p->mButtonCount << 2), 18);
                     } else if (i == 4) {
                         SetZukanIconAnim(mPageButtons[i], b);
-                        func_0208e2fc(mPageButtons[i], 0x102, p->mUnk_08[i].mUnk_02);
-                        func_0208e468(&mPageButtons[i]->mUnk_04, p->mUnk_08[i].mUnk_00, p->mUnk_08[i].mUnk_02,
-                                      (u8) ((i - 1) << 2), 18);
+                        func_0208e2fc(mPageButtons[i], 0x102, p->mButtonPositions[i].mUnk_02);
+                        func_0208e468(&mPageButtons[i]->mUnk_04, p->mButtonPositions[i].mUnk_00,
+                                      p->mButtonPositions[i].mUnk_02, (u8) ((i - 1) << 2), 18);
                     } else {
                         if (mNextPage == 2) {
                             SetZukanIconAnim(mPageButtons[i], 7);
@@ -8894,9 +8894,9 @@ void MenuFile::StartPageSlideIn() {
                             SetZukanIconAnim(mPageButtons[i], 4);
                             SetTouchObjArea(&mPageButtons[i]->mUnk_04, TOUCH_AREA_AT_OBJ, d, d, 64, 28);
                         }
-                        func_0208e2fc(mPageButtons[i], 0x102, p->mUnk_08[i].mUnk_02);
-                        func_0208e468(&mPageButtons[i]->mUnk_04, p->mUnk_08[i].mUnk_00, p->mUnk_08[i].mUnk_02,
-                                      (u8) ((i - 1) << 2), 18);
+                        func_0208e2fc(mPageButtons[i], 0x102, p->mButtonPositions[i].mUnk_02);
+                        func_0208e468(&mPageButtons[i]->mUnk_04, p->mButtonPositions[i].mUnk_00,
+                                      p->mButtonPositions[i].mUnk_02, (u8) ((i - 1) << 2), 18);
                     }
                     func_0208e334(mPageButtons[i], e);
                 } else {
@@ -8913,12 +8913,13 @@ void MenuFile::StartPageSlideIn() {
 }
 
 void MenuFile::WaitPageSlideIn() {
-    Unk020ea5c4 *p;
+    MenuFilePageLayout *p;
     s32 i;
     p = &data_020ea5c4[mNextPage];
     if (p != 0) {
-        for (i = 0; i < p->mUnk_04; i++) {
-            if (mPageButtons[i]->mUnk_04.mUnk_7c == 0 && mPageButtons[i]->mUnk_04.mUnk_7b == 0 && i == p->mUnk_04 - 1) {
+        for (i = 0; i < p->mButtonCount; i++) {
+            if (mPageButtons[i]->mUnk_04.mUnk_7c == 0 && mPageButtons[i]->mUnk_04.mUnk_7b == 0 &&
+                i == p->mButtonCount - 1) {
                 if (mPageButtons[0]->mUnk_04.mUnk_7c == 0 && mPageButtons[0]->mUnk_04.mUnk_7b == 0) {
                     mPageState = 4;
                     mPage = mNextPage;
@@ -8931,27 +8932,27 @@ void MenuFile::WaitPageSlideIn() {
 void MenuFile::UpdatePageInput() {
     s32 a;
     if (mDetailSlideState == 0) {
-        mUnk_8198 = GetMenuPick(gInputMgr->mUnk_1c.mTouchX, gInputMgr->mUnk_1c.mTouchY);
+        mPickedButton = GetMenuPick(gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
     }
-    if (mUnk_8198 == -1) {
-        if (mUnk_81a8 != 2) {
+    if (mPickedButton == -1) {
+        if (mDetailMovesRemaining != 2) {
             a = GetFileKeyInput();
             if (a != -1) {
-                if (mUnk_819c == 5 && (u32) (a - 3) <= 1) {
-                    mUnk_819c = a;
+                if (mLastListAction == 5 && (u32) (a - 3) <= 1) {
+                    mLastListAction = a;
                 }
             } else {
                 a = GetTouchedFileCursor();
             }
-            if (mUnk_819c != a || a == 2) {
+            if (mLastListAction != a || a == 2) {
                 if (mDetailSlideState == 5) {
-                    mUnk_81a8 = 2;
+                    mDetailMovesRemaining = 2;
                     mDetailSlideState = 3;
                     LoadFileDetailBg();
                 }
             }
         }
-        if (mUnk_81a8 == 0 || mDetailSlideState == 0) {
+        if (mDetailMovesRemaining == 0 || mDetailSlideState == 0) {
             UpdateFileListInput();
         }
         return;
@@ -9006,7 +9007,7 @@ void MenuFile::UpdatePageInput() {
             UpdateFilePage16();
             break;
     }
-    if (mUnk_8198 > -1) {
+    if (mPickedButton > -1) {
         SwapPickedPageButton();
     }
 }
@@ -9016,31 +9017,31 @@ void MenuFile::UpdateFileListInput() {
     s32 n;
     if ((mPage == 1 || mPage == 11) && (mNextPage == 1 || mNextPage == 11)) {
         a = -1;
-        if (GetHeldKeys(&gInputMgr->mUnk_1c) & 0x4000) {
+        if (GetHeldKeys(&gInputMgr->mInput) & 0x4000) {
             if (mRepeatedKeys & 0x4000) {
                 a = GetTouchedFileCursor();
             }
         } else {
-            mUnk_81b0 = 0;
+            mArrowHeld = 0;
             if (mRepeatedKeys & 0xf0) {
                 a = GetFileKeyInput();
             }
         }
         if (a != -1) {
-            if (mUnk_819c >= 3 && a < 3) {
+            if (mLastListAction >= 3 && a < 3) {
                 if (mDetailSlideState == 4) {
-                    mUnk_81a8 = 2;
+                    mDetailMovesRemaining = 2;
                     mDetailSlideState = 1;
                 } else if (mDetailSlideState == 5) {
-                    mUnk_81a8 = 2;
+                    mDetailMovesRemaining = 2;
                     mDetailSlideState = 3;
                     LoadFileDetailBg();
                 }
             }
-            mUnk_819c = a;
+            mLastListAction = a;
         } else if (mRepeatKeys == 0) {
-            if (mUnk_81a8 != 0 && mUnk_81a8 != 2) {
-                mUnk_81a8 = 2;
+            if (mDetailMovesRemaining != 0 && mDetailMovesRemaining != 2) {
+                mDetailMovesRemaining = 2;
             }
         }
         switch (a) {
@@ -9050,10 +9051,10 @@ void MenuFile::UpdateFileListInput() {
                 ScrollFileList(-1);
                 PrintFileRows();
                 mUnk_0004.Play(34);
-                if (mUnk_81a8 != 0) {
-                    mUnk_81a8--;
+                if (mDetailMovesRemaining != 0) {
+                    mDetailMovesRemaining--;
                 }
-                if (mUnk_81a8 != 0) {
+                if (mDetailMovesRemaining != 0) {
                     StartDetailSlide(1);
                 } else {
                     StartDetailSlide(4);
@@ -9065,23 +9066,23 @@ void MenuFile::UpdateFileListInput() {
                 ScrollFileList(1);
                 PrintFileRows();
                 mUnk_0004.Play(33);
-                if (mUnk_81a8 != 0) {
-                    mUnk_81a8--;
+                if (mDetailMovesRemaining != 0) {
+                    mDetailMovesRemaining--;
                 }
-                if (mUnk_81a8 != 0) {
+                if (mDetailMovesRemaining != 0) {
                     StartDetailSlide(1);
                 } else {
                     StartDetailSlide(4);
                 }
                 break;
             case 2:
-                n = (gInputMgr->mUnk_1c.mTouchY - 32) / 16;
-                mUnk_81a8 = 2;
+                n = (gInputMgr->mInput.mTouchY - 32) / 16;
+                mDetailMovesRemaining = 2;
                 if (mRow != n && mListEntries[mScroll + n] != 0) {
                     mRow = n;
                     func_0208df44(mCursors[2], 0, 0, 1, 0, 0);
                     func_0208e140(mCursors[2], 32, mRow * 16 + 32);
-                    if (mUnk_81a8 != 0) {
+                    if (mDetailMovesRemaining != 0) {
                         StartDetailSlide(1);
                     } else {
                         StartDetailSlide(4);
@@ -9092,14 +9093,14 @@ void MenuFile::UpdateFileListInput() {
             case 5:
                 if (mRepeatedKeys & 0x40) {
                     n = mRow - 1;
-                    if (mUnk_81a8 != 0) {
-                        mUnk_81a8--;
+                    if (mDetailMovesRemaining != 0) {
+                        mDetailMovesRemaining--;
                     }
                     func_0208df44(mCursors[0], 0, -2, 1, 0, 0);
                 } else if (mRepeatedKeys & 0x80) {
                     n = mRow + 1;
-                    if (mUnk_81a8 != 0) {
-                        mUnk_81a8--;
+                    if (mDetailMovesRemaining != 0) {
+                        mDetailMovesRemaining--;
                     }
                     func_0208df44(mCursors[1], 0, 2, 1, 0, 0);
                 }
@@ -9107,7 +9108,7 @@ void MenuFile::UpdateFileListInput() {
                     mRow = n;
                     func_0208df44(mCursors[2], 0, 0, 1, 0, 0);
                     func_0208e140(mCursors[2], 32, mRow * 16 + 32);
-                    if (mUnk_81a8 != 0) {
+                    if (mDetailMovesRemaining != 0) {
                         StartDetailSlide(1);
                     } else {
                         StartDetailSlide(4);
@@ -9121,10 +9122,10 @@ void MenuFile::UpdateFileListInput() {
                 mRow = 0;
                 PrintFileRows();
                 mUnk_0004.Play(34);
-                if (mUnk_81a8 != 0) {
-                    mUnk_81a8--;
+                if (mDetailMovesRemaining != 0) {
+                    mDetailMovesRemaining--;
                 }
-                if (mUnk_81a8 != 0) {
+                if (mDetailMovesRemaining != 0) {
                     StartDetailSlide(1);
                 } else {
                     StartDetailSlide(4);
@@ -9140,10 +9141,10 @@ void MenuFile::UpdateFileListInput() {
                 }
                 PrintFileRows();
                 mUnk_0004.Play(33);
-                if (mUnk_81a8 != 0) {
-                    mUnk_81a8--;
+                if (mDetailMovesRemaining != 0) {
+                    mDetailMovesRemaining--;
                 }
-                if (mUnk_81a8 != 0) {
+                if (mDetailMovesRemaining != 0) {
                     StartDetailSlide(1);
                 } else {
                     StartDetailSlide(4);
@@ -9154,7 +9155,7 @@ void MenuFile::UpdateFileListInput() {
 }
 
 void MenuFile::UpdateFilePage1() {
-    switch (mUnk_8198) {
+    switch (mPickedButton) {
         case 0:
             RequestPageChange(14, 0, 1, 0, 0);
             break;
@@ -9166,17 +9167,17 @@ void MenuFile::UpdateFilePage1() {
             break;
         case 3:
             RequestPageChange(4, mPage, 0, 1, 46);
-            mUnk_81a5 = 0;
+            mDetailPage = 0;
             OpenFileList(10);
             PrintFileTitle();
             break;
         case 4:
             if (mDetailSlideState == 0) {
                 RequestPageChange(4, mPage, 0, 0, 0);
-                if (mUnk_81a5 == 0) {
-                    mUnk_81a5 = 1;
+                if (mDetailPage == 0) {
+                    mDetailPage = 1;
                 } else {
-                    mUnk_81a5 = 0;
+                    mDetailPage = 0;
                 }
                 PrintSelectedDetail();
                 ShowSelectedWazaIcons();
@@ -9187,7 +9188,7 @@ void MenuFile::UpdateFilePage1() {
 }
 
 void MenuFile::UpdateFilePage2() {
-    switch (mUnk_8198) {
+    switch (mPickedButton) {
         case 0:
             RequestPageChange(11, 1, 3, 0, 0);
             break;
@@ -9204,7 +9205,7 @@ void MenuFile::UpdateFilePage2() {
 }
 
 void MenuFile::UpdateFilePage3() {
-    switch (mUnk_8198) {
+    switch (mPickedButton) {
         case 0:
             RequestPageChange(11, 2, 3, 0, 0);
             break;
@@ -9248,7 +9249,7 @@ void MenuFile::UpdateFilePage3() {
 }
 
 void MenuFile::UpdateFilePage4() {
-    switch (mUnk_8198) {
+    switch (mPickedButton) {
         case 0:
             RequestPageChange(11, 2, 3, 0, 0);
             break;
@@ -9264,7 +9265,7 @@ void MenuFile::UpdateFilePage4() {
 }
 
 void MenuFile::UpdateFilePage5() {
-    switch (mUnk_8198) {
+    switch (mPickedButton) {
         case 0:
             RequestPageChange(11, 4, 3, 0, 0);
             break;
@@ -9304,7 +9305,7 @@ void MenuFile::UpdateFilePage5() {
 }
 
 void MenuFile::UpdateFilePage6() {
-    switch (mUnk_8198) {
+    switch (mPickedButton) {
         case 0:
             RequestPageChange(11, 4, 3, 0, 0);
             break;
@@ -9340,7 +9341,7 @@ void MenuFile::UpdateFilePage6() {
 }
 
 void MenuFile::UpdateFilePage7() {
-    switch (mUnk_8198) {
+    switch (mPickedButton) {
         case 0:
             RequestPageChange(11, 2, 3, 0, 0);
             break;
@@ -9384,7 +9385,7 @@ void MenuFile::UpdateFilePage7() {
 }
 
 void MenuFile::UpdateFilePage8() {
-    switch (mUnk_8198) {
+    switch (mPickedButton) {
         case 0:
             RequestPageChange(11, 1, 3, 0, 0);
             break;
@@ -9406,7 +9407,7 @@ void MenuFile::UpdateFilePage8() {
 }
 
 void MenuFile::UpdateFilePage9() {
-    switch (mUnk_8198) {
+    switch (mPickedButton) {
         case 0:
             RequestPageChange(11, 8, 3, 0, 0);
             break;
@@ -9424,7 +9425,7 @@ void MenuFile::UpdateFilePage9() {
 }
 
 void MenuFile::UpdateFilePage10() {
-    switch (mUnk_8198) {
+    switch (mPickedButton) {
         case 0:
             RequestPageChange(11, 8, 3, 0, 0);
             break;
@@ -9442,7 +9443,7 @@ void MenuFile::UpdateFilePage10() {
 }
 
 void MenuFile::UpdateFilePage11() {
-    switch (mUnk_8198) {
+    switch (mPickedButton) {
         case 0:
             RequestPageChange(14, 0, 1, 0, 0);
             break;
@@ -9456,7 +9457,7 @@ void MenuFile::UpdateFilePage11() {
 }
 
 void MenuFile::UpdateFilePage12() {
-    switch (mUnk_8198) {
+    switch (mPickedButton) {
         case 0:
             RequestPageChange(11, 11, 3, 0, 0);
             break;
@@ -9472,7 +9473,7 @@ void MenuFile::UpdateFilePage12() {
 }
 
 void MenuFile::UpdateFilePage13() {
-    switch (mUnk_8198) {
+    switch (mPickedButton) {
         case 0:
             RequestPageChange(11, 12, 3, 0, 0);
             break;
@@ -9516,7 +9517,7 @@ void MenuFile::UpdateFilePage13() {
 }
 
 void MenuFile::UpdateFilePage14() {
-    switch (mUnk_8198) {
+    switch (mPickedButton) {
         case 0:
             RequestPageChange(11, 12, 3, 0, 0);
             break;
@@ -9556,7 +9557,7 @@ void MenuFile::UpdateFilePage14() {
 }
 
 void MenuFile::UpdateFilePage15() {
-    switch (mUnk_8198) {
+    switch (mPickedButton) {
         case 0:
             RequestPageChange(11, 11, 3, 0, 0);
             break;
@@ -9569,7 +9570,7 @@ void MenuFile::UpdateFilePage15() {
 }
 
 void MenuFile::UpdateFilePage16() {
-    if (mUnk_8198 == 0) {
+    if (mPickedButton == 0) {
         RequestPageChange(11, 15, 3, 0, 0);
     }
 }
@@ -9582,23 +9583,23 @@ void MenuFile::SwapPickedPageButton() {
     s32 b;
     s32 c;
     s32 d;
-    n = mUnk_8198;
+    n = mPickedButton;
     if (n != 0) {
         if (mPage == 1 || mPage == 11) {
             if ((u32) (n - 3) <= 1) {
-                mUnk_8198 = ~0;
+                mPickedButton = ~0;
             } else if (n == 1) {
                 SetZukanIconAnim(mPageButtons[n], 3);
-                SetTouchObjArea(&mPageButtons[mUnk_8198]->mUnk_04, TOUCH_AREA_AT_OBJ, 0, 0, 64, 28);
+                SetTouchObjArea(&mPageButtons[mPickedButton]->mUnk_04, TOUCH_AREA_AT_OBJ, 0, 0, 64, 28);
             } else {
                 x = GetObjX(&mPageButtons[n]->mUnk_04);
-                y = GetObjY(&mPageButtons[mUnk_8198]->mUnk_04);
+                y = GetObjY(&mPageButtons[mPickedButton]->mUnk_04);
                 a = GetObjX(&mPageButtons[1]->mUnk_04);
                 b = GetObjY(&mPageButtons[1]->mUnk_04);
-                c = GetObjAnim(mPageButtons[mUnk_8198]->mUnk_04.mUnk_6c);
+                c = GetObjAnim(mPageButtons[mPickedButton]->mUnk_04.mUnk_6c);
                 d = GetObjAnim(mPageButtons[1]->mUnk_04.mUnk_6c);
-                func_0208e2fc(mPageButtons[mUnk_8198], (s16) a, (s16) b);
-                SetObjAnim(mPageButtons[mUnk_8198]->mUnk_04.mUnk_6c, d);
+                func_0208e2fc(mPageButtons[mPickedButton], (s16) a, (s16) b);
+                SetObjAnim(mPageButtons[mPickedButton]->mUnk_04.mUnk_6c, d);
                 func_0208e2fc(mPageButtons[1], (s16) x, (s16) y);
                 SetZukanIconAnim(mPageButtons[1], 3);
                 SetTouchObjArea(&mPageButtons[1]->mUnk_04, TOUCH_AREA_AT_OBJ, 0, 0, 64, 28);
@@ -9610,20 +9611,20 @@ void MenuFile::SwapPickedPageButton() {
         } else if (n == 2) {
             if (mPage == 2) {
                 SetZukanIconAnim(mPageButtons[n], 6);
-                SetTouchObjArea(&mPageButtons[mUnk_8198]->mUnk_04, TOUCH_AREA_AT_OBJ, 0, 0, 74, 28);
+                SetTouchObjArea(&mPageButtons[mPickedButton]->mUnk_04, TOUCH_AREA_AT_OBJ, 0, 0, 74, 28);
             } else {
                 SetZukanIconAnim(mPageButtons[n], 3);
-                SetTouchObjArea(&mPageButtons[mUnk_8198]->mUnk_04, TOUCH_AREA_AT_OBJ, 0, 0, 64, 28);
+                SetTouchObjArea(&mPageButtons[mPickedButton]->mUnk_04, TOUCH_AREA_AT_OBJ, 0, 0, 64, 28);
             }
         } else {
             x = GetObjX(&mPageButtons[n]->mUnk_04);
-            y = GetObjY(&mPageButtons[mUnk_8198]->mUnk_04);
+            y = GetObjY(&mPageButtons[mPickedButton]->mUnk_04);
             a = GetObjX(&mPageButtons[2]->mUnk_04);
             b = GetObjY(&mPageButtons[2]->mUnk_04);
-            c = GetObjAnim(mPageButtons[mUnk_8198]->mUnk_04.mUnk_6c);
+            c = GetObjAnim(mPageButtons[mPickedButton]->mUnk_04.mUnk_6c);
             d = GetObjAnim(mPageButtons[2]->mUnk_04.mUnk_6c);
-            func_0208e2fc(mPageButtons[mUnk_8198], (s16) a, (s16) b);
-            SetObjAnim(mPageButtons[mUnk_8198]->mUnk_04.mUnk_6c, d);
+            func_0208e2fc(mPageButtons[mPickedButton], (s16) a, (s16) b);
+            SetObjAnim(mPageButtons[mPickedButton]->mUnk_04.mUnk_6c, d);
             func_0208e2fc(mPageButtons[2], (s16) x, (s16) y);
             if (mPage == 2) {
                 SetZukanIconAnim(mPageButtons[2], 6);
@@ -9699,7 +9700,7 @@ void MenuFile::WaitPagePress() {
 }
 
 void MenuFile::GatherPageButtons() {
-    Unk020ea5c4 *e;
+    MenuFilePageLayout *e;
     s32 i;
     s16 a;
     s16 b;
@@ -9709,7 +9710,7 @@ void MenuFile::GatherPageButtons() {
     if (e != 0) {
         a = GetObjX(&mPageButtons[1]->mUnk_04);
         b = GetObjY(&mPageButtons[1]->mUnk_04);
-        for (i = 2; i < e->mUnk_04; i++) {
+        for (i = 2; i < e->mButtonCount; i++) {
             x = GetObjX(&mPageButtons[i]->mUnk_04);
             y = GetObjY(&mPageButtons[i]->mUnk_04);
             if (b < y) {
@@ -9734,16 +9735,16 @@ void MenuFile::GatherPageButtons() {
 }
 
 void MenuFile::SetupNextPage() {
-    Unk020ea5c4 *e;
+    MenuFilePageLayout *e;
     s32 i;
     e = &data_020ea5c4[mNextPage];
     if (e != 0) {
         for (i = 0; i < 16; i++) {
             SetZukanIconPriority(mPageButtons[i], 1);
-            if (i < e->mUnk_04) {
+            if (i < e->mButtonCount) {
                 if (i == 0) {
                     SetZukanIconAnim(mPageButtons[i], 1);
-                    func_0208e2fc(mPageButtons[i], e->mUnk_08[i].mUnk_00, e->mUnk_08[i].mUnk_02);
+                    func_0208e2fc(mPageButtons[i], e->mButtonPositions[i].mUnk_00, e->mButtonPositions[i].mUnk_02);
                 } else {
                     if (i == 1 && mNextPage != 1 && mNextPage != 11) {
                         if (mPage == 2 || mNextPage == 4) {
@@ -9768,8 +9769,9 @@ void MenuFile::SetupNextPage() {
                         }
                         SetFileShadowOffset(mPageButtons[i]->mUnk_04.mUnk_80, 2);
                     }
-                    func_0208e2fc(mPageButtons[i], e->mUnk_08[1].mUnk_00, e->mUnk_08[1].mUnk_02);
-                    func_0208e468(&mPageButtons[i]->mUnk_04, e->mUnk_08[i].mUnk_00, e->mUnk_08[i].mUnk_02, 0, 18);
+                    func_0208e2fc(mPageButtons[i], e->mButtonPositions[1].mUnk_00, e->mButtonPositions[1].mUnk_02);
+                    func_0208e468(&mPageButtons[i]->mUnk_04, e->mButtonPositions[i].mUnk_00,
+                                  e->mButtonPositions[i].mUnk_02, 0, 18);
                     func_0208e334(mPageButtons[i], 0);
                 }
             } else {
@@ -9788,13 +9790,14 @@ void MenuFile::SetupNextPage() {
 }
 
 void MenuFile::WaitNextPageSlide() {
-    Unk020ea5c4 *e;
+    MenuFilePageLayout *e;
     s32 i;
     e = &data_020ea5c4[mNextPage];
     if (e != 0) {
-        for (i = 0; i < e->mUnk_04; i++) {
-            if (mPageButtons[i]->mUnk_04.mUnk_7c == 0 && mPageButtons[i]->mUnk_04.mUnk_7b == 0 && i == e->mUnk_04 - 1 &&
-                mPageButtons[0]->mUnk_04.mUnk_7c == 0 && mPageButtons[0]->mUnk_04.mUnk_7b == 0) {
+        for (i = 0; i < e->mButtonCount; i++) {
+            if (mPageButtons[i]->mUnk_04.mUnk_7c == 0 && mPageButtons[i]->mUnk_04.mUnk_7b == 0 &&
+                i == e->mButtonCount - 1 && mPageButtons[0]->mUnk_04.mUnk_7c == 0 &&
+                mPageButtons[0]->mUnk_04.mUnk_7b == 0) {
                 mPageState = 4;
                 mPage = mNextPage;
                 PrintFileTitle();
@@ -9829,27 +9832,30 @@ void MenuFile::WaitFourthButtonSlide() {
 }
 
 void MenuFile::StartPageButtonsReturn() {
-    Unk020ea5c4 *e;
+    MenuFilePageLayout *e;
     s32 i;
     u8 d;
     s32 y;
     e = &data_020ea5c4[mPage];
     if (e != 0) {
-        for (i = 0; i < e->mUnk_04; i++) {
+        for (i = 0; i < e->mButtonCount; i++) {
             if (i < 1) {
                 y = GetObjY(&mPageButtons[i]->mUnk_04);
                 func_0208e468(&mPageButtons[i]->mUnk_04, (u16) GetObjX(&mPageButtons[i]->mUnk_04), (u16) y, 0, 18);
             } else {
                 d = 0;
-                if (mUnk_8198 > 0 && i == 2 && mPage != 1 && mPage != 11) {
+                if (mPickedButton > 0 && i == 2 && mPage != 1 && mPage != 11) {
                     d = 20;
                 }
-                if (mUnk_8198 == 0) {
-                    func_0208e468(&mPageButtons[i]->mUnk_04, e->mUnk_08[1].mUnk_00, e->mUnk_08[1].mUnk_02, d, 18);
-                } else if (mUnk_8198 == 1 && (mPage == 1 || mPage == 11)) {
-                    func_0208e468(&mPageButtons[i]->mUnk_04, e->mUnk_08[1].mUnk_00, e->mUnk_08[1].mUnk_02, d, 18);
+                if (mPickedButton == 0) {
+                    func_0208e468(&mPageButtons[i]->mUnk_04, e->mButtonPositions[1].mUnk_00,
+                                  e->mButtonPositions[1].mUnk_02, d, 18);
+                } else if (mPickedButton == 1 && (mPage == 1 || mPage == 11)) {
+                    func_0208e468(&mPageButtons[i]->mUnk_04, e->mButtonPositions[1].mUnk_00,
+                                  e->mButtonPositions[1].mUnk_02, d, 18);
                 } else if (i == 1) {
-                    func_0208e468(&mPageButtons[i]->mUnk_04, e->mUnk_08[1].mUnk_00, e->mUnk_08[1].mUnk_02, d, 18);
+                    func_0208e468(&mPageButtons[i]->mUnk_04, e->mButtonPositions[1].mUnk_00,
+                                  e->mButtonPositions[1].mUnk_02, d, 18);
                 } else {
                     s32 r = GetObjY(&mPageButtons[2]->mUnk_04);
                     s32 t = GetObjX(&mPageButtons[2]->mUnk_04);
@@ -9862,14 +9868,15 @@ void MenuFile::StartPageButtonsReturn() {
 }
 
 void MenuFile::WaitPageButtonsReturn() {
-    Unk020ea5c4 *e;
+    MenuFilePageLayout *e;
     s32 i;
     e = &data_020ea5c4[mPage];
     if (e != 0) {
-        for (i = 0; i < e->mUnk_04; i++) {
-            if (mPageButtons[i]->mUnk_04.mUnk_7c == 0 && mPageButtons[i]->mUnk_04.mUnk_7b == 0 && i == e->mUnk_04 - 1 &&
-                mPageButtons[1]->mUnk_04.mUnk_7c == 0 && mPageButtons[1]->mUnk_04.mUnk_7b == 0 &&
-                mPageButtons[2]->mUnk_04.mUnk_7c == 0 && mPageButtons[2]->mUnk_04.mUnk_7b == 0) {
+        for (i = 0; i < e->mButtonCount; i++) {
+            if (mPageButtons[i]->mUnk_04.mUnk_7c == 0 && mPageButtons[i]->mUnk_04.mUnk_7b == 0 &&
+                i == e->mButtonCount - 1 && mPageButtons[1]->mUnk_04.mUnk_7c == 0 &&
+                mPageButtons[1]->mUnk_04.mUnk_7b == 0 && mPageButtons[2]->mUnk_04.mUnk_7c == 0 &&
+                mPageButtons[2]->mUnk_04.mUnk_7b == 0) {
                 if (mPage == 1 || mPage == 11) {
                     if (mNextPage == 1 || mNextPage == 11) {
                         mPageState = 7;
@@ -9878,12 +9885,12 @@ void MenuFile::WaitPageButtonsReturn() {
                         mListSlideState = 1;
                     }
                 } else if (mNextPage == 1 || mNextPage == 11) {
-                    if (mUnk_8198 == 1) {
+                    if (mPickedButton == 1) {
                         mPageState = 13;
                     } else {
                         mPageState = 6;
                     }
-                } else if (mUnk_8198 == 1) {
+                } else if (mPickedButton == 1) {
                     mPageState = 7;
                 } else {
                     mPageState = 6;
@@ -9900,9 +9907,9 @@ void MenuFile::SlidePageButtonsSideways() {
     s32 t;
     s16 x;
     s16 y;
-    n = data_020ea5c4[mPage].mUnk_04;
+    n = data_020ea5c4[mPage].mButtonCount;
     if (mPage == 1 || mPage == 11) {
-        l = data_020ea5c4[mNextPage].mUnk_08[1].mUnk_00;
+        l = data_020ea5c4[mNextPage].mButtonPositions[1].mUnk_00;
         for (i = 0; i < n; i++) {
             if (mPageButtons[i]->mUnk_04.mUnk_7c == 0 && mPageButtons[i]->mUnk_04.mUnk_7b == 0) {
                 t = GetObjX(&mPageButtons[i]->mUnk_04);
@@ -9940,11 +9947,11 @@ void MenuFile::SlidePageButtonsSideways() {
 }
 
 void MenuFile::StartPageSlideOut() {
-    Unk020ea5c4 *e;
+    MenuFilePageLayout *e;
     s32 i;
     e = &data_020ea5c4[mPage];
     if (e != 0) {
-        for (i = 0; i < e->mUnk_04; i++) {
+        for (i = 0; i < e->mButtonCount; i++) {
             if (i < 0) {
                 func_0208e468(&mPageButtons[i]->mUnk_04, -82, GetObjY(&mPageButtons[i]->mUnk_04), (u8) (i << 2), 18);
             } else if (i == 0) {
@@ -9964,14 +9971,14 @@ static inline void SetFileShadowOffset(TouchShadowObj *shadow, s16 offset) {
 }
 
 void MenuFile::WaitPageSlideOut() {
-    Unk020ea5c4 *e;
+    MenuFilePageLayout *e;
     e = &data_020ea5c4[mPage];
     if (e != 0) {
         if (mPageButtons[1]->mUnk_04.mUnk_7c == 0 && mPageButtons[1]->mUnk_04.mUnk_7b == 0 &&
             mPageButtons[0]->mUnk_04.mUnk_7c == 0 && mPageButtons[0]->mUnk_04.mUnk_7b == 0) {
             mPageState = 0;
             mPage = mNextPage;
-            mUnk_81ad = 1;
+            mClosePending = 1;
             FadeOutMenuScreens(this, 1, 1, 10, 0);
             OpenLineScrollSplit(gLineScrollMgr, 16);
         }
@@ -9979,11 +9986,11 @@ void MenuFile::WaitPageSlideOut() {
 }
 
 void MenuFile::PrintPageLabels(s32 page) {
-    Unk020ea5c4 *e;
+    MenuFilePageLayout *e;
     s32 i;
     e = &data_020ea5c4[page];
     if (e != 0) {
-        for (i = 0; i < e->mUnk_04; i++) {
+        for (i = 0; i < e->mButtonCount; i++) {
             PrintPageLabel(page, i);
         }
         for (; i < 14; i++) {
@@ -9995,7 +10002,7 @@ void MenuFile::PrintPageLabels(s32 page) {
 
 void MenuFile::PrintPageLabel(s32 page, s32 button) {
     s32 i;
-    Unk020ea5c4 *e;
+    MenuFilePageLayout *e;
     FontHolder *g;
     u16 *w;
     u32 *q;
@@ -10012,41 +10019,41 @@ void MenuFile::PrintPageLabel(s32 page, s32 button) {
         }
         e = &data_020ea5c4[page];
         if (i < 11) {
-            SetTextBuffer(&mUnk_3f90, 8, 2, mUnk_3d10);
+            SetTextBuffer(&mTextPrinter, 8, 2, mLabelTextPixels);
         } else {
-            SetTextBuffer(&mUnk_3f90, 10, 2, mUnk_3d10);
+            SetTextBuffer(&mTextPrinter, 10, 2, mLabelTextPixels);
         }
         g = LoadFilePageLabelFont();
-        SetTextFont(&mUnk_3f90, g->mFont);
+        SetTextFont(&mTextPrinter, g->mFont);
         switch (GetObjAnim(&mPageButtons[button]->mUnk_04)) {
             case 0:
-                SetTextColors(&mUnk_3f90, 1, 9, 0);
+                SetTextColors(&mTextPrinter, 1, 9, 0);
                 break;
             case 1:
-                SetTextColors(&mUnk_3f90, 3, 5, 0);
+                SetTextColors(&mTextPrinter, 3, 5, 0);
                 break;
             case 2:
-                SetTextColors(&mUnk_3f90, 2, 6, 0);
+                SetTextColors(&mTextPrinter, 2, 6, 0);
                 break;
             case 3:
             case 6:
-                SetTextColors(&mUnk_3f90, 1, 7, 0);
+                SetTextColors(&mTextPrinter, 1, 7, 0);
                 break;
             case 4:
             case 7:
-                SetTextColors(&mUnk_3f90, 1, 8, 0);
+                SetTextColors(&mTextPrinter, 1, 8, 0);
                 break;
         }
-        mUnk_3f90.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
-        SetTextStart(&mUnk_3f90, 0, 0);
-        SetTextSpacing(&mUnk_3f90, 0, 0);
-        ClearTextBuffer(&mUnk_3f90);
-        w = GetKindText(gMessageTextMgr, 22, e->mUnk_0c[button]);
-        PrintTextCentered(&mUnk_3f90, w);
-        DC_FlushRange(mUnk_3f90.mPixels, mUnk_3f90.mPixelsSize);
-        q = mUnk_3f90.mPixels;
+        mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
+        SetTextStart(&mTextPrinter, 0, 0);
+        SetTextSpacing(&mTextPrinter, 0, 0);
+        ClearTextBuffer(&mTextPrinter);
+        w = GetKindText(gMessageTextMgr, 22, e->mButtonTextIds[button]);
+        PrintTextCentered(&mTextPrinter, w);
+        DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
+        q = mTextPrinter.mPixels;
         m = mLabelObjs[0]->mCharsVram->mBlock->mStart;
-        h = mUnk_3f90.mPixelsSize;
+        h = mTextPrinter.mPixelsSize;
         if (i < 11) {
             GX_LoadOBJ(q, m + (button << 9), h);
         } else {
@@ -10055,7 +10062,7 @@ void MenuFile::PrintPageLabel(s32 page, s32 button) {
         SetObjPosition(mLabelObjs[button], 0, 200);
         SetObjAnim(mLabelObjs[button], i);
         func_0208e448(&mPageButtons[button]->mUnk_04, mLabelObjs[button], 0, 4);
-        if (e->mUnk_0c[button] != 0xd40001) {
+        if (e->mButtonTextIds[button] != 0xd40001) {
             SetObjParked(mLabelObjs[button], 0);
         } else {
             SetObjParked(mLabelObjs[button], 1);
@@ -10125,24 +10132,24 @@ void MenuFile::RefreshFileListMarks() {
         }
     }
     for (i = 0, j = 0; i < 7; i++) {
-        SetObjPosition(mUnk_7128[i], 16 - mListScrollX, i * 16 + 32);
+        SetObjPosition(mCheckObjs[i], 16 - mListScrollX, i * 16 + 32);
         if (16 - mListScrollX >= 0) {
             h = mListEntries[mScroll + i];
             if (mListKind < 11) {
                 if (h != 0 && IsFilePokemonCaptured(h) != 0) {
-                    SetObjParked(mUnk_7128[i], j);
+                    SetObjParked(mCheckObjs[i], j);
                 } else {
-                    SetObjParked(mUnk_7128[i], 1);
+                    SetObjParked(mCheckObjs[i], 1);
                 }
             } else {
                 if (h != 0 && IsFileYakumonoReactionSeen(h) != 0) {
-                    SetObjParked(mUnk_7128[i], j);
+                    SetObjParked(mCheckObjs[i], j);
                 } else {
-                    SetObjParked(mUnk_7128[i], 1);
+                    SetObjParked(mCheckObjs[i], 1);
                 }
             }
         } else {
-            SetObjParked(mUnk_7128[i], 1);
+            SetObjParked(mCheckObjs[i], 1);
         }
     }
 }
@@ -10205,11 +10212,11 @@ void MenuFile::PrintFileTitle() {
     u32 q;
     FontHolder *g;
     SetObjPosition(mPageIconObjs[0], 0, 200);
-    SetTextBuffer(&mUnk_3f90, 12, 2, &mUnk_11d0);
+    SetTextBuffer(&mTextPrinter, 12, 2, &mListTextPixels);
     g = LoadFileTitleFont();
-    SetTextFont(&mUnk_3f90, g->mFont);
-    SetTextColors(&mUnk_3f90, 1, 2, 3);
-    mUnk_3f90.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
+    SetTextFont(&mTextPrinter, g->mFont);
+    SetTextColors(&mTextPrinter, 1, 2, 3);
+    mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     r = (u16 *) AllocBlock(200);
     switch (mListKind) {
         case 1:
@@ -10276,14 +10283,14 @@ void MenuFile::PrintFileTitle() {
             AppendMenuMessageAt(0, r, 0xd40037, 1);
             break;
     }
-    SetTextStart(&mUnk_3f90, 2, 0);
-    SetTextSpacing(&mUnk_3f90, 0, 3);
-    ClearTextBuffer(&mUnk_3f90);
-    PrintText(&mUnk_3f90, r);
-    DC_FlushRange(mUnk_3f90.mPixels, mUnk_3f90.mPixelsSize);
-    h = mUnk_3f90.mPixelsSize;
-    q = GetBlockOffset(GetBgCharsBlock(&mUnk_6fc4)) + 0x260;
-    QueueCallThreeArgs(gCallQueue, 63, (s32) mUnk_3f90.mPixels, q, h);
+    SetTextStart(&mTextPrinter, 2, 0);
+    SetTextSpacing(&mTextPrinter, 0, 3);
+    ClearTextBuffer(&mTextPrinter);
+    PrintText(&mTextPrinter, r);
+    DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
+    h = mTextPrinter.mPixelsSize;
+    q = GetBlockOffset(GetBgCharsBlock(&mPageBg)) + 0x260;
+    QueueCallThreeArgs(gCallQueue, 63, (s32) mTextPrinter.mPixels, q, h);
     if ((u32) mPage <= 1) {
         p = GetKindText(gMessageTextMgr, 22, 0xd4007b);
     } else if (mPage == 11) {
@@ -10291,20 +10298,20 @@ void MenuFile::PrintFileTitle() {
     } else {
         p = GetKindText(gMessageTextMgr, 22, 0xd4007d);
     }
-    buf = &mUnk_11d0;
-    SetTextBuffer(&mUnk_3f90, 28, 2, buf + 0xc0);
+    buf = &mListTextPixels;
+    SetTextBuffer(&mTextPrinter, 28, 2, buf + 0xc0);
     g = LoadFileTitleFont();
-    SetTextFont(&mUnk_3f90, g->mFont);
-    SetTextColors(&mUnk_3f90, 1, 2, 3);
-    mUnk_3f90.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
-    SetTextStart(&mUnk_3f90, 2, 0);
-    SetTextSpacing(&mUnk_3f90, 0, 3);
-    ClearTextBuffer(&mUnk_3f90);
-    PrintTextCentered(&mUnk_3f90, p);
-    DC_FlushRange(mUnk_3f90.mPixels, mUnk_3f90.mPixelsSize);
-    h = mUnk_3f90.mPixelsSize;
-    q = GetBlockOffset(GetBgCharsBlock(&mUnk_6fc4)) + 0x560;
-    QueueCallThreeArgs(gCallQueue, 63, (s32) mUnk_3f90.mPixels, q, h);
+    SetTextFont(&mTextPrinter, g->mFont);
+    SetTextColors(&mTextPrinter, 1, 2, 3);
+    mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
+    SetTextStart(&mTextPrinter, 2, 0);
+    SetTextSpacing(&mTextPrinter, 0, 3);
+    ClearTextBuffer(&mTextPrinter);
+    PrintTextCentered(&mTextPrinter, p);
+    DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
+    h = mTextPrinter.mPixelsSize;
+    q = GetBlockOffset(GetBgCharsBlock(&mPageBg)) + 0x560;
+    QueueCallThreeArgs(gCallQueue, 63, (s32) mTextPrinter.mPixels, q, h);
 
     FreeBlock(r);
 }
@@ -10387,26 +10394,26 @@ void MenuFile::PrintFileRows() {
     a = 63;
     b = 0;
     for (i = 0; i < 7; i++) {
-        SetFileRowTextBuffer(&mUnk_3f90, (u8 *) this + 0x1bd0, b);
+        SetFileRowTextBuffer(&mTextPrinter, (u8 *) this + 0x1bd0, b);
         g = LoadFileRowFont();
-        SetTextFont(&mUnk_3f90, g->mFont);
+        SetTextFont(&mTextPrinter, g->mFont);
         if (((mScroll + i) & 1) != 0) {
-            SetTextColors(&mUnk_3f90, 1, 2, 3);
+            SetTextColors(&mTextPrinter, 1, 2, 3);
         } else {
-            SetTextColors(&mUnk_3f90, 1, 2, 4);
+            SetTextColors(&mTextPrinter, 1, 2, 4);
         }
-        mUnk_3f90.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
+        mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
         v1 = mListEntries[mScroll + i];
         if (v1 != 0) {
             if (mListKind < 11) {
-                Unk0207e554C c = mListData.mPokemonEntries[v1];
+                PokemonZukanEntry c = mListData.mPokemonEntries[v1];
                 if (v1 != 0) {
                     t = BuildFileEntryNumber(w, v1);
                     if (IsFilePokemonSeenOnly(v1) != 0 || IsFilePokemonCaptured(v1) != 0) {
-                        if (c.mUnk_02 == 213) {
-                            p = GetPokemonName(gMessageTextMgr, c.mUnk_02, mUnk_81ac);
+                        if (c.mSpeciesNo == 213) {
+                            p = GetPokemonName(gMessageTextMgr, c.mSpeciesNo, mDeoxysForm);
                         } else {
-                            p = GetPokemonName(gMessageTextMgr, c.mUnk_02, 0);
+                            p = GetPokemonName(gMessageTextMgr, c.mSpeciesNo, 0);
                         }
                         AppendTextAt(t, w, p, 1);
                     } else {
@@ -10416,10 +10423,10 @@ void MenuFile::PrintFileRows() {
                     AppendTextAt(0, w, data_020e8548, 1);
                 }
             } else {
-                Unk0207e554B d = mListData.mYakumonoEntries[v1];
+                YakumonoZukanEntry d = mListData.mYakumonoEntries[v1];
                 if (v1 != 0) {
                     t = AppendMenuMessageAt(AppendNumberAt(0, w, v1, 2, 1, 0), w, 0xd40071, 0);
-                    p = GetKindText(gMessageTextMgr, 1, gYakumonoCsv->mYakumono[d.mUnk_00].mUnk_04);
+                    p = GetKindText(gMessageTextMgr, 1, gYakumonoCsv->mYakumono[d.mYakumonoId].mNameTextId);
                     AppendTextAt(t, w, p, 1);
                 } else {
                     AppendTextAt(0, w, data_020e8548, 1);
@@ -10429,14 +10436,14 @@ void MenuFile::PrintFileRows() {
         } else {
             o = data_020e8548;
         }
-        SetTextStart(&mUnk_3f90, 16, 0);
-        SetTextSpacing(&mUnk_3f90, 0, 3);
-        ClearTextBuffer(&mUnk_3f90);
-        PrintText(&mUnk_3f90, o);
-        DC_FlushRange(mUnk_3f90.mPixels, mUnk_3f90.mPixelsSize);
-        v = mUnk_3f90.mPixelsSize;
-        q = GetBlockOffset(GetBgCharsBlock(&mUnk_6fec)) + (a << 5);
-        QueueCallThreeArgs(gCallQueue, 64, (s32) mUnk_3f90.mPixels, q, v);
+        SetTextStart(&mTextPrinter, 16, 0);
+        SetTextSpacing(&mTextPrinter, 0, 3);
+        ClearTextBuffer(&mTextPrinter);
+        PrintText(&mTextPrinter, o);
+        DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
+        v = mTextPrinter.mPixelsSize;
+        q = GetBlockOffset(GetBgCharsBlock(&mListBg)) + (a << 5);
+        QueueCallThreeArgs(gCallQueue, 64, (s32) mTextPrinter.mPixels, q, v);
         a += 38;
         b += 38;
     }
@@ -10484,11 +10491,11 @@ void MenuFile::RequestPageChange(s32 nextState, s32 nextPage, s32 soundKind, s32
     mNextPage = nextPage;
     if (listKind != 0) {
         mListKind = listKind;
-        data_020f4724->mUnk_2d4 = listKind;
+        data_020f4724->mListKind = listKind;
     }
     if (listFilter != 0) {
         mListFilter = listFilter;
-        data_020f4724->mUnk_2d8 = listFilter;
+        data_020f4724->mListFilter = listFilter;
     }
     switch (soundKind) {
         case 0:
@@ -10511,7 +10518,7 @@ void MenuFile::RequestPageChange(s32 nextState, s32 nextPage, s32 soundKind, s32
 
 void MenuFile::OpenFileList(s32 a) {
     if (mListData.mHoldsPokemonList == 0 && a == 10) {
-        mUnk_81a5 = 0;
+        mDetailPage = 0;
     }
     if (LoadZukanList(&mListData, a) != 0) {
         mUnk_81ae = 1;
@@ -10525,7 +10532,7 @@ void MenuFile::BuildFileList() {
     DataFile u;
     CompressibleFile f;
     void *n;
-    Unk0207e554F *p;
+    ZukanSortRow *p;
     if (mListKind == 0) {
         return;
     }
@@ -10537,14 +10544,14 @@ void MenuFile::BuildFileList() {
         ReadFileData(&f, n, 0);
         DC_FlushRange(n, GetFileDataSize(&f));
         LoadDataFileData(&u, n, GetFileDataSize(&f));
-        p = (Unk0207e554F *) FindDataFileEntry(&u, "pokemon_sort");
+        p = (ZukanSortRow *) FindDataFileEntry(&u, "pokemon_sort");
     } else {
         OpenCompressibleFile(&f, "menu/yakumono_sort.dat");
         n = AllocBlock(GetFileListBufferSize(&f, 1));
         ReadFileData(&f, n, 0);
         DC_FlushRange(n, GetFileDataSize(&f));
         LoadDataFileData(&u, n, GetFileDataSize(&f));
-        p = (Unk0207e554F *) FindDataFileEntry(&u, "yakumono_sort");
+        p = (ZukanSortRow *) FindDataFileEntry(&u, "yakumono_sort");
     }
     MI_CpuFill8(mListEntries, 0, 0x1ac);
     mScroll = 0;
@@ -10597,43 +10604,43 @@ void MenuFile::BuildFileList() {
     }
 }
 
-u16 MenuFile::GetSortedFileEntry(Unk0207e554F *a, u16 b) {
+u16 MenuFile::GetSortedFileEntry(ZukanSortRow *a, u16 b) {
     switch (mListFilter) {
         case 49:
-            return a[b].mUnk_06;
+            return a[b].mFilter49Entry;
         case 50:
-            return a[b].mUnk_04;
+            return a[b].mFilter50Entry;
         case 51:
-            return a[b].mUnk_02;
+            return a[b].mFilter51Entry;
         case 52:
-            return a[b].mUnk_00;
+            return a[b].mFilter52Entry;
         case 48:
-            return a[b].mUnk_08;
+            return a[b].mFilter48Entry;
         case 1:
-            return a[b].mUnk_0a;
+            return a[b].mFilter1Entry;
         case 2:
-            return a[b].mUnk_0c;
+            return a[b].mFilter2Entry;
         case 3:
-            return a[b].mUnk_0e;
+            return a[b].mFilter3Entry;
         case 4:
-            return a[b].mUnk_10;
+            return a[b].mFilter4Entry;
         case 5:
-            return a[b].mUnk_12;
+            return a[b].mFilter5Entry;
         case 6:
-            return a[b].mUnk_14;
+            return a[b].mFilter6Entry;
         case 7:
-            return a[b].mUnk_16;
+            return a[b].mFilter7Entry;
         case 8:
-            return a[b].mUnk_18;
+            return a[b].mFilter8Entry;
         case 9:
-            return a[b].mUnk_1a;
+            return a[b].mFilter9Entry;
         case 0:
         default:
             return 0;
     }
 }
 
-void MenuFile::BuildListKind1(Unk0207e554F *a) {
+void MenuFile::BuildListKind1(ZukanSortRow *a) {
     s32 r = mListData.mSeenCount;
     u16 k = 0;
     s32 j;
@@ -10676,7 +10683,7 @@ void MenuFile::BuildListKind1(Unk0207e554F *a) {
     }
 }
 
-void MenuFile::BuildListKind2(Unk0207e554F *a) {
+void MenuFile::BuildListKind2(ZukanSortRow *a) {
     u16 k = 0;
     s32 j = 0;
     u16 v;
@@ -10700,7 +10707,7 @@ void MenuFile::BuildListKind2(Unk0207e554F *a) {
     }
 }
 
-void MenuFile::BuildListKind8(Unk0207e554F *a) {
+void MenuFile::BuildListKind8(ZukanSortRow *a) {
     u16 k = 0;
     s32 j = 0;
     u16 v;
@@ -10724,7 +10731,7 @@ void MenuFile::BuildListKind8(Unk0207e554F *a) {
     }
 }
 
-void MenuFile::BuildListKind9(Unk0207e554F *a) {
+void MenuFile::BuildListKind9(ZukanSortRow *a) {
     u16 k = 0;
     s32 j = 0;
     u16 v;
@@ -10759,8 +10766,8 @@ void MenuFile::BuildListKind3() {
     for (j = 0; j < 214; j++) {
         while (k < 213) {
             k = k + 1;
-            Unk0207e554C v = mListData.mPokemonEntries[k];
-            if ((v.mUnk_08 == t || v.mUnk_09 == t) && IsFilePokemonCaptured(k) != 0) {
+            PokemonZukanEntry v = mListData.mPokemonEntries[k];
+            if ((v.mTypeIndex == t || v.mSecondTypeIndex == t) && IsFilePokemonCaptured(k) != 0) {
                 mListEntries[j] = k;
                 mListCount = mListCount + 1;
                 break;
@@ -10784,8 +10791,8 @@ void MenuFile::BuildListKind6() {
         for (j = 0; j < 214; j++) {
             while (k < 213) {
                 k = k + 1;
-                Unk0207e554C v = mListData.mPokemonEntries[k];
-                if ((v.mUnk_00 == 191 || v.mUnk_00 == 193) && IsFilePokemonCaptured(k) != 0) {
+                PokemonZukanEntry v = mListData.mPokemonEntries[k];
+                if ((v.mSpecies == 191 || v.mSpecies == 193) && IsFilePokemonCaptured(k) != 0) {
                     mListEntries[j] = k;
                     mListCount = mListCount + 1;
                     break;
@@ -10799,8 +10806,8 @@ void MenuFile::BuildListKind6() {
         for (j = 0; j < 214; j++) {
             while (k < 213) {
                 k = k + 1;
-                Unk0207e554C v = mListData.mPokemonEntries[k];
-                if (v.mUnk_00 != 0 && t == gPokemonDataTable->mEntries[v.mUnk_00].mRecord->mUnk_30->mUnk_0c &&
+                PokemonZukanEntry v = mListData.mPokemonEntries[k];
+                if (v.mSpecies != 0 && t == gPokemonDataTable->mEntries[v.mSpecies].mRecord->mUnk_30->mUnk_0c &&
                     IsFilePokemonCaptured(k) != 0) {
                     mListEntries[j] = k;
                     mListCount = mListCount + 1;
@@ -10874,8 +10881,8 @@ void MenuFile::BuildListKind7() {
     for (j = 0; j < 214; j++) {
         while (k < 213) {
             k = k + 1;
-            Unk0207e554C v = mListData.mPokemonEntries[k];
-            if (v.mUnk_00 != 0 && t == gPokemonDataTable->mEntries[v.mUnk_00].mRecord->mWazaData->mWazaKind &&
+            PokemonZukanEntry v = mListData.mPokemonEntries[k];
+            if (v.mSpecies != 0 && t == gPokemonDataTable->mEntries[v.mSpecies].mRecord->mWazaData->mWazaKind &&
                 IsFilePokemonCaptured(k) != 0) {
                 mListEntries[j] = k;
                 mListCount = mListCount + 1;
@@ -10888,7 +10895,7 @@ void MenuFile::BuildListKind7() {
     }
 }
 
-void MenuFile::BuildListKind10(Unk0207e554F *a) {
+void MenuFile::BuildListKind10(ZukanSortRow *a) {
     u16 k = 0;
     s32 j = 0;
     u16 v;
@@ -10931,7 +10938,7 @@ void MenuFile::BuildListKind12() {
     }
 }
 
-void MenuFile::BuildListKind13(Unk0207e554F *a) {
+void MenuFile::BuildListKind13(ZukanSortRow *a) {
     u16 k = 0;
     s32 j = 0;
     u16 v;
@@ -10999,11 +11006,11 @@ void MenuFile::BuildListKind15() {
     for (j = 0; j < 46; j++) {
         while (k < 46) {
             k = k + 1;
-            Unk0207e554B v = mListData.mYakumonoEntries[k];
+            YakumonoZukanEntry v = mListData.mYakumonoEntries[k];
             for (x = 0; x < 4; x++) {
                 for (y = 0; y < 4; y++) {
-                    if (t == ((YakumonoRow *) ((u8 *) gYakumonoCsv->mYakumono + v.mUnk_00 * 80))
-                                 ->mUnk_20[x]
+                    if (t == ((YakumonoRow *) ((u8 *) gYakumonoCsv->mYakumono + v.mYakumonoId * 80))
+                                 ->mRequirements[x]
                                  .mRequiredAmounts[y]
                                  .mId) {
                         if (IsFileYakumonoSeen(k) != 0 || IsFileYakumonoReactionSeen(k) != 0) {
@@ -11025,7 +11032,7 @@ void MenuFile::BuildListKind15() {
     }
 }
 
-void MenuFile::BuildListKind16(Unk0207e554F *a) {
+void MenuFile::BuildListKind16(ZukanSortRow *a) {
     u16 k = 0;
     s32 j = 0;
     u16 v;
@@ -11049,7 +11056,7 @@ void MenuFile::BuildListKind16(Unk0207e554F *a) {
     }
 }
 
-void MenuFile::BuildListKind17(Unk0207e554F *a) {
+void MenuFile::BuildListKind17(ZukanSortRow *a) {
     u16 k = 0;
     s32 j = 0;
     u16 v;
@@ -11095,32 +11102,32 @@ void MenuFile::UpdateListSlide() {
 }
 
 s32 MenuFile::IsFilePokemonSeenOnly(s32 entry) {
-    Unk0207e554C v = mListData.mPokemonEntries[entry];
-    if (IsZukanEntrySeenOnly(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], v.mUnk_02) == 1) {
+    PokemonZukanEntry v = mListData.mPokemonEntries[entry];
+    if (IsZukanEntrySeenOnly(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], v.mSpeciesNo) == 1) {
         return 1;
     }
     return 0;
 }
 
 s32 MenuFile::IsFilePokemonCaptured(s32 entry) {
-    Unk0207e554C v = mListData.mPokemonEntries[entry];
-    if (IsZukanEntryCaptured(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], v.mUnk_02) == 1) {
+    PokemonZukanEntry v = mListData.mPokemonEntries[entry];
+    if (IsZukanEntryCaptured(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], v.mSpeciesNo) == 1) {
         return 1;
     }
     return 0;
 }
 
 s32 MenuFile::IsFileYakumonoSeen(s32 entry) {
-    Unk0207e554B v = mListData.mYakumonoEntries[entry];
-    if (IsYakumonoEntrySeen(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], v.mUnk_00) == 1) {
+    YakumonoZukanEntry v = mListData.mYakumonoEntries[entry];
+    if (IsYakumonoEntrySeen(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], v.mYakumonoId) == 1) {
         return 1;
     }
     return 0;
 }
 
 s32 MenuFile::IsFileYakumonoReactionSeen(s32 entry) {
-    Unk0207e554B v = mListData.mYakumonoEntries[entry];
-    if (IsYakumonoReactionSeen(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], v.mUnk_00) == 1) {
+    YakumonoZukanEntry v = mListData.mYakumonoEntries[entry];
+    if (IsYakumonoReactionSeen(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], v.mYakumonoId) == 1) {
         return 1;
     }
     return 0;
@@ -11144,9 +11151,9 @@ void MenuFile::LoadFileDetailBg() {
             n = GetFileDataSize(&f);
         }
         mDetailBgFile = AllocBlock(((n >> 2) + 1) << 2);
-        SetBgScreenEntryCount(&mUnk_7014, 0x800);
-        SetBgScreenMap(&mUnk_7014, mUnk_5fb4);
-        InitBg(&mUnk_7014, 5, 0x2800, 0x60, 0x800);
+        SetBgScreenEntryCount(&mDetailBg, 0x800);
+        SetBgScreenMap(&mDetailBg, mDetailScreenMap);
+        InitBg(&mDetailBg, 5, 0x2800, 0x60, 0x800);
     }
     if (mListData.mHoldsPokemonList != 0) {
         OpenCompressibleFile(&f, "menubg/poke_menu.dat");
@@ -11161,7 +11168,7 @@ void MenuFile::LoadFileDetailBg() {
     if (mListData.mHoldsPokemonList == 0) {
         c->mSize = 0x1060;
     }
-    SetupBg(&mUnk_7014, p, 5, 0, 0);
+    SetupBg(&mDetailBg, p, 5, 0, 0);
     if (IsFileDetailFileOpen(&f) != 0) {
         FS_CloseFile(&f);
     }
@@ -11231,39 +11238,39 @@ static inline FontHolder *LoadFilePokemonFont() {
 void MenuFile::PrintFilePokemonDetail(s32 a) {
     u16 *r = (u16 *) AllocBlock(200);
     u16 t = 125;
-    Unk0207e554C v = mListData.mPokemonEntries[a];
-    u32 b = v.mUnk_02;
+    PokemonZukanEntry v = mListData.mPokemonEntries[a];
+    u32 b = v.mSpeciesNo;
     FontHolder *g;
     u16 *p;
     void *w;
     s32 x;
     s32 y;
-    if (mUnk_81a5 != 0) {
-        SetTextBuffer(&mUnk_3f90, 16, 2, &mUnk_0050);
+    if (mDetailPage != 0) {
+        SetTextBuffer(&mTextPrinter, 16, 2, &mDetailTextPixels);
         g = LoadFilePokemonFont();
-        SetTextFont(&mUnk_3f90, g->mFont);
-        SetTextColors(&mUnk_3f90, 2, 3, 1);
-        mUnk_3f90.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
-        SetTextStart(&mUnk_3f90, 2, 0);
-        SetTextSpacing(&mUnk_3f90, 0, 3);
+        SetTextFont(&mTextPrinter, g->mFont);
+        SetTextColors(&mTextPrinter, 2, 3, 1);
+        mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
+        SetTextStart(&mTextPrinter, 2, 0);
+        SetTextSpacing(&mTextPrinter, 0, 3);
         if (IsFilePokemonCaptured(a) == 0) {
             x = AppendMenuMessageAt(0, r, 0xd40070, 0);
         } else {
             x = AppendTextAt(0, r,
-                             b == 0xd5 ? GetPokemonBunrui(gMessageTextMgr, b, mUnk_81ac)
+                             b == 0xd5 ? GetPokemonBunrui(gMessageTextMgr, b, mDeoxysForm)
                                        : GetPokemonBunrui(gMessageTextMgr, b, 0),
                              0);
         }
         AppendMenuMessageAt(x, r, 0xd4002d, 1);
-        ClearTextBuffer(&mUnk_3f90);
-        PrintText(&mUnk_3f90, r);
-        DC_FlushRange(mUnk_3f90.mPixels, mUnk_3f90.mPixelsSize);
-        LoadBG1CharSub(mUnk_3f90.mPixels, 0xfa0, mUnk_3f90.mPixelsSize);
-        SetTextBuffer(&mUnk_3f90, 16, 2, &mUnk_0050);
-        SetTextStart(&mUnk_3f90, 2, 0);
-        ClearTextBuffer(&mUnk_3f90);
+        ClearTextBuffer(&mTextPrinter);
+        PrintText(&mTextPrinter, r);
+        DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
+        LoadBG1CharSub(mTextPrinter.mPixels, 0xfa0, mTextPrinter.mPixelsSize);
+        SetTextBuffer(&mTextPrinter, 16, 2, &mDetailTextPixels);
+        SetTextStart(&mTextPrinter, 2, 0);
+        ClearTextBuffer(&mTextPrinter);
         p = GetKindText(gMessageTextMgr, 22, 0xd40077);
-        PrintText(&mUnk_3f90, p);
+        PrintText(&mTextPrinter, p);
         if (IsFilePokemonCaptured(a) == 0) {
             AppendMenuMessageAt(0, r, 0xd40070, 1);
         } else {
@@ -11271,15 +11278,15 @@ void MenuFile::PrintFilePokemonDetail(s32 a) {
             y = AppendMenuMessageAt(AppendUnpaddedNumberAt(0, r, c / 100, 0), r, 0xd40089, 0);
             AppendMenuMessageAt(AppendNumberAt(y, r, c % 100, 2, 1, 0), r, 0xd4008a, 1);
         }
-        mUnk_3f90.mPenX = 40;
-        PrintText(&mUnk_3f90, r);
-        DC_FlushRange(mUnk_3f90.mPixels, mUnk_3f90.mPixelsSize);
-        LoadBG1CharSub(mUnk_3f90.mPixels, 0x13a0, mUnk_3f90.mPixelsSize);
-        SetTextBuffer(&mUnk_3f90, 16, 2, &mUnk_0050);
-        SetTextStart(&mUnk_3f90, 2, 0);
-        ClearTextBuffer(&mUnk_3f90);
+        mTextPrinter.mPenX = 40;
+        PrintText(&mTextPrinter, r);
+        DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
+        LoadBG1CharSub(mTextPrinter.mPixels, 0x13a0, mTextPrinter.mPixelsSize);
+        SetTextBuffer(&mTextPrinter, 16, 2, &mDetailTextPixels);
+        SetTextStart(&mTextPrinter, 2, 0);
+        ClearTextBuffer(&mTextPrinter);
         p = GetKindText(gMessageTextMgr, 22, 0xd40078);
-        PrintText(&mUnk_3f90, p);
+        PrintText(&mTextPrinter, p);
         if (IsFilePokemonCaptured(a) == 0) {
             x = AppendMenuMessageAt(0, r, 0xd40070, 0);
         } else {
@@ -11288,139 +11295,139 @@ void MenuFile::PrintFilePokemonDetail(s32 a) {
             x = AppendNumberAt(y, r, d % 10, 1, 1, 0);
         }
         AppendMenuMessageAt(x, r, 0xd4006f, 1);
-        mUnk_3f90.mPenX = 40;
-        PrintText(&mUnk_3f90, r);
-        DC_FlushRange(mUnk_3f90.mPixels, mUnk_3f90.mPixelsSize);
-        LoadBG1CharSub(mUnk_3f90.mPixels, 0x17a0, mUnk_3f90.mPixelsSize);
-        SetTextBuffer(&mUnk_3f90, 16, 2, &mUnk_0050);
-        ClearTextBuffer(&mUnk_3f90);
+        mTextPrinter.mPenX = 40;
+        PrintText(&mTextPrinter, r);
+        DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
+        LoadBG1CharSub(mTextPrinter.mPixels, 0x17a0, mTextPrinter.mPixelsSize);
+        SetTextBuffer(&mTextPrinter, 16, 2, &mDetailTextPixels);
+        ClearTextBuffer(&mTextPrinter);
         p = GetKindText(gMessageTextMgr, 22, 0xd40074);
-        PrintText(&mUnk_3f90, p);
-        mUnk_3f90.mPenX = 40;
+        PrintText(&mTextPrinter, p);
+        mTextPrinter.mPenX = 40;
         if (IsFilePokemonCaptured(a) == 0) {
             AppendMenuMessageAt(0, r, 0xd40070, 1);
-            PrintText(&mUnk_3f90, r);
+            PrintText(&mTextPrinter, r);
         } else {
-            u8 q = v.mUnk_09;
-            u8 o = v.mUnk_08;
+            u8 q = v.mSecondTypeIndex;
+            u8 o = v.mTypeIndex;
             if (o == q) {
                 AppendMenuMessageAt(0, r, data_020e94d0[o], 1);
-                PrintText(&mUnk_3f90, r);
+                PrintText(&mTextPrinter, r);
             } else {
-                mUnk_3f90.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
+                mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
                 x = AppendMenuMessageAt(0, r, data_020e94d0[o], 0);
                 x = AppendMenuMessageAt(x, r, 0xd40072, 0);
                 AppendMenuMessageAt(x, r, data_020e94d0[q], 1);
-                PrintText(&mUnk_3f90, r);
-                mUnk_3f90.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
+                PrintText(&mTextPrinter, r);
+                mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
             }
         }
-        SetTextColors(&mUnk_3f90, 2, 3, 1);
-        DC_FlushRange(mUnk_3f90.mPixels, mUnk_3f90.mPixelsSize);
-        LoadBG1CharSub(mUnk_3f90.mPixels, 0x1ba0, mUnk_3f90.mPixelsSize);
+        SetTextColors(&mTextPrinter, 2, 3, 1);
+        DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
+        LoadBG1CharSub(mTextPrinter.mPixels, 0x1ba0, mTextPrinter.mPixelsSize);
         t += 0x80;
     } else {
-        SetTextBuffer(&mUnk_3f90, 16, 2, &mUnk_0050);
+        SetTextBuffer(&mTextPrinter, 16, 2, &mDetailTextPixels);
         g = LoadFilePokemonFont();
-        SetTextFont(&mUnk_3f90, g->mFont);
-        SetTextColors(&mUnk_3f90, 2, 3, 1);
-        mUnk_3f90.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
-        SetTextStart(&mUnk_3f90, 2, 0);
-        SetTextSpacing(&mUnk_3f90, 0, 3);
+        SetTextFont(&mTextPrinter, g->mFont);
+        SetTextColors(&mTextPrinter, 2, 3, 1);
+        mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
+        SetTextStart(&mTextPrinter, 2, 0);
+        SetTextSpacing(&mTextPrinter, 0, 3);
         x = AppendMenuMessageAt(0, r, 0xd40073, 0);
         x = AppendMenuMessageAt(x, r, 0xd4007e, 0);
         AppendNumberAt(x, r, a, 3, 1, 1);
-        ClearTextBuffer(&mUnk_3f90);
-        PrintText(&mUnk_3f90, r);
-        DC_FlushRange(mUnk_3f90.mPixels, mUnk_3f90.mPixelsSize);
-        LoadBG1CharSub(mUnk_3f90.mPixels, 0xfa0, mUnk_3f90.mPixelsSize);
-        SetTextBuffer(&mUnk_3f90, 16, 2, &mUnk_0050);
-        ClearTextBuffer(&mUnk_3f90);
+        ClearTextBuffer(&mTextPrinter);
+        PrintText(&mTextPrinter, r);
+        DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
+        LoadBG1CharSub(mTextPrinter.mPixels, 0xfa0, mTextPrinter.mPixelsSize);
+        SetTextBuffer(&mTextPrinter, 16, 2, &mDetailTextPixels);
+        ClearTextBuffer(&mTextPrinter);
         p = GetKindText(gMessageTextMgr, 22, 0xd40079);
-        PrintText(&mUnk_3f90, p);
-        mUnk_3f90.mPenX = 75;
+        PrintText(&mTextPrinter, p);
+        mTextPrinter.mPenX = 75;
         if (IsFilePokemonCaptured(a) == 0) {
             p = GetKindText(gMessageTextMgr, 22, 0xd40070);
-            PrintText(&mUnk_3f90, p);
+            PrintText(&mTextPrinter, p);
         } else {
             p = GetKindText(gMessageTextMgr, 22,
-                            data_020e94d0[gPokemonDataTable->mEntries[v.mUnk_00].mRecord->mUnk_02]);
-            PrintText(&mUnk_3f90, p);
+                            data_020e94d0[gPokemonDataTable->mEntries[v.mSpecies].mRecord->mUnk_02]);
+            PrintText(&mTextPrinter, p);
         }
-        DC_FlushRange(mUnk_3f90.mPixels, mUnk_3f90.mPixelsSize);
-        LoadBG1CharSub(mUnk_3f90.mPixels, 0x13a0, mUnk_3f90.mPixelsSize);
-        SetTextBuffer(&mUnk_3f90, 16, 2, &mUnk_0050);
-        ClearTextBuffer(&mUnk_3f90);
+        DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
+        LoadBG1CharSub(mTextPrinter.mPixels, 0x13a0, mTextPrinter.mPixelsSize);
+        SetTextBuffer(&mTextPrinter, 16, 2, &mDetailTextPixels);
+        ClearTextBuffer(&mTextPrinter);
         p = GetKindText(gMessageTextMgr, 22, 0xd40075);
-        PrintText(&mUnk_3f90, p);
+        PrintText(&mTextPrinter, p);
         if (IsFilePokemonCaptured(a) == 0) {
-            mUnk_3f90.mPenX = 75;
+            mTextPrinter.mPenX = 75;
             p = GetKindText(gMessageTextMgr, 22, 0xd40070);
-            PrintText(&mUnk_3f90, p);
-        } else if (gPokemonDataTable->mEntries[v.mUnk_00].mRecord->mWazaData->mWazaKind == 0) {
-            mUnk_3f90.mPenX = 75;
+            PrintText(&mTextPrinter, p);
+        } else if (gPokemonDataTable->mEntries[v.mSpecies].mRecord->mWazaData->mWazaKind == 0) {
+            mTextPrinter.mPenX = 75;
             p = GetKindText(gMessageTextMgr, 22, 0xd40056);
-            PrintText(&mUnk_3f90, p);
+            PrintText(&mTextPrinter, p);
         }
-        DC_FlushRange(mUnk_3f90.mPixels, mUnk_3f90.mPixelsSize);
-        LoadBG1CharSub(mUnk_3f90.mPixels, 0x17a0, mUnk_3f90.mPixelsSize);
-        SetTextBuffer(&mUnk_3f90, 16, 2, &mUnk_0050);
-        ClearTextBuffer(&mUnk_3f90);
+        DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
+        LoadBG1CharSub(mTextPrinter.mPixels, 0x17a0, mTextPrinter.mPixelsSize);
+        SetTextBuffer(&mTextPrinter, 16, 2, &mDetailTextPixels);
+        ClearTextBuffer(&mTextPrinter);
         p = GetKindText(gMessageTextMgr, 22, 0xd40076);
-        PrintText(&mUnk_3f90, p);
+        PrintText(&mTextPrinter, p);
         if (IsFilePokemonCaptured(a) == 0) {
             AppendMenuMessageAt(0, r, 0xd40070, 1);
-        } else if (v.mUnk_00 != 0) {
-            AppendMenuMessageAt(0, r, data_020e9560[gPokemonDataTable->mEntries[v.mUnk_00].mRecord->mUnk_30->mUnk_0c],
+        } else if (v.mSpecies != 0) {
+            AppendMenuMessageAt(0, r, data_020e9560[gPokemonDataTable->mEntries[v.mSpecies].mRecord->mUnk_30->mUnk_0c],
                                 1);
         } else {
             AppendTextAt(0, r, data_020e8548, 1);
         }
-        mUnk_3f90.mPenX = 75;
-        PrintText(&mUnk_3f90, r);
-        DC_FlushRange(mUnk_3f90.mPixels, mUnk_3f90.mPixelsSize);
-        LoadBG1CharSub(mUnk_3f90.mPixels, 0x1ba0, mUnk_3f90.mPixelsSize);
+        mTextPrinter.mPenX = 75;
+        PrintText(&mTextPrinter, r);
+        DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
+        LoadBG1CharSub(mTextPrinter.mPixels, 0x1ba0, mTextPrinter.mPixelsSize);
         t += 0x80;
     }
-    SetTextBuffer(&mUnk_3f90, 10, 2, &mUnk_0050);
-    ClearTextBuffer(&mUnk_3f90);
+    SetTextBuffer(&mTextPrinter, 10, 2, &mDetailTextPixels);
+    ClearTextBuffer(&mTextPrinter);
     if (IsFilePokemonSeenOnly(a) != 0 || IsFilePokemonCaptured(a) != 0) {
         if (b == 0xd5) {
-            PrintTextCentered(&mUnk_3f90, GetPokemonName(gMessageTextMgr, b, mUnk_81ac));
+            PrintTextCentered(&mTextPrinter, GetPokemonName(gMessageTextMgr, b, mDeoxysForm));
         } else {
-            PrintTextCentered(&mUnk_3f90, GetPokemonName(gMessageTextMgr, b, 0));
+            PrintTextCentered(&mTextPrinter, GetPokemonName(gMessageTextMgr, b, 0));
         }
     } else {
-        PrintTextCentered(&mUnk_3f90, GetKindText(gMessageTextMgr, 22, 0xd40070));
+        PrintTextCentered(&mTextPrinter, GetKindText(gMessageTextMgr, 22, 0xd40070));
     }
-    DC_FlushRange(mUnk_3f90.mPixels, mUnk_3f90.mPixelsSize);
-    LoadBG1CharSub(mUnk_3f90.mPixels, t << 5, mUnk_3f90.mPixelsSize);
-    SetTextBuffer(&mUnk_3f90, 15, 2, &mUnk_0050);
-    SetTextColors(&mUnk_3f90, 2, 4, 1);
-    mUnk_3f90.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
-    ClearTextBuffer(&mUnk_3f90);
-    PrintText(&mUnk_3f90, GetKindText(gMessageTextMgr, 22, 0xd4007f));
+    DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
+    LoadBG1CharSub(mTextPrinter.mPixels, t << 5, mTextPrinter.mPixelsSize);
+    SetTextBuffer(&mTextPrinter, 15, 2, &mDetailTextPixels);
+    SetTextColors(&mTextPrinter, 2, 4, 1);
+    mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
+    ClearTextBuffer(&mTextPrinter);
+    PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 22, 0xd4007f));
     AppendNumberAt(0, r, mListData.mCapturedCount, 3, 0, 1);
-    mUnk_3f90.mPenX = 80;
-    PrintText(&mUnk_3f90, r);
-    DC_FlushRange(mUnk_3f90.mPixels, mUnk_3f90.mPixelsSize);
-    w = mUnk_3f90.mPixels;
-    LoadBG0CharSub(w, GetBlockOffset(GetBgCharsBlock(&mUnk_703c)) + 0x20, mUnk_3f90.mPixelsSize);
-    SetTextBuffer(&mUnk_3f90, 28, 5, &mUnk_0050);
+    mTextPrinter.mPenX = 80;
+    PrintText(&mTextPrinter, r);
+    DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
+    w = mTextPrinter.mPixels;
+    LoadBG0CharSub(w, GetBlockOffset(GetBgCharsBlock(&mMesBg)) + 0x20, mTextPrinter.mPixelsSize);
+    SetTextBuffer(&mTextPrinter, 28, 5, &mDetailTextPixels);
     if (IsFilePokemonCaptured(a) == 0) {
         p = GetKindText(gMessageTextMgr, 22, 0xd40070);
     } else {
         p = GetKindText(gMessageTextMgr, 20, b);
     }
-    SetTextStart(&mUnk_3f90, 2, 3);
-    SetTextSpacing(&mUnk_3f90, 0, 5);
-    SetTextColors(&mUnk_3f90, 2, 4, 1);
-    mUnk_3f90.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
-    ClearTextBuffer(&mUnk_3f90);
-    PrintText(&mUnk_3f90, p);
-    DC_FlushRange(mUnk_3f90.mPixels, mUnk_3f90.mPixelsSize);
-    w = mUnk_3f90.mPixels;
-    LoadBG0CharSub(w, GetBlockOffset(GetBgCharsBlock(&mUnk_703c)) + 0x3e0, mUnk_3f90.mPixelsSize);
+    SetTextStart(&mTextPrinter, 2, 3);
+    SetTextSpacing(&mTextPrinter, 0, 5);
+    SetTextColors(&mTextPrinter, 2, 4, 1);
+    mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
+    ClearTextBuffer(&mTextPrinter);
+    PrintText(&mTextPrinter, p);
+    DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
+    w = mTextPrinter.mPixels;
+    LoadBG0CharSub(w, GetBlockOffset(GetBgCharsBlock(&mMesBg)) + 0x3e0, mTextPrinter.mPixelsSize);
     FreeBlock(r);
 }
 
@@ -11476,66 +11483,66 @@ static inline FontHolder *LoadFileYakumonoFont() {
 
 void MenuFile::PrintFileYakumonoDetail(u16 a) {
     u16 *r = (u16 *) AllocBlock(200);
-    Unk0207e554B v = mListData.mYakumonoEntries[a];
+    YakumonoZukanEntry v = mListData.mYakumonoEntries[a];
     FontHolder *g;
     u16 *t;
     void *w;
-    SetTextBuffer(&mUnk_3f90, 14, 2, &mUnk_0050);
+    SetTextBuffer(&mTextPrinter, 14, 2, &mDetailTextPixels);
     g = LoadFileYakumonoFont();
-    SetTextFont(&mUnk_3f90, g->mFont);
-    SetTextColors(&mUnk_3f90, 2, 3, 1);
-    mUnk_3f90.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
-    SetTextStart(&mUnk_3f90, 2, 0);
-    SetTextSpacing(&mUnk_3f90, 0, 3);
-    ClearTextBuffer(&mUnk_3f90);
-    PrintTextCentered(&mUnk_3f90, GetKindText(gMessageTextMgr, 22, 0xd40004));
-    PrintTextNewline(&mUnk_3f90);
-    PrintTextCentered(&mUnk_3f90, GetKindText(gMessageTextMgr, 22, 0xd40005));
-    DC_FlushRange(mUnk_3f90.mPixels, mUnk_3f90.mPixelsSize);
-    LoadBG1CharSub(mUnk_3f90.mPixels, 0x1060, mUnk_3f90.mPixelsSize);
-    SetTextBuffer(&mUnk_3f90, 14, 2, &mUnk_0050);
+    SetTextFont(&mTextPrinter, g->mFont);
+    SetTextColors(&mTextPrinter, 2, 3, 1);
+    mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
+    SetTextStart(&mTextPrinter, 2, 0);
+    SetTextSpacing(&mTextPrinter, 0, 3);
+    ClearTextBuffer(&mTextPrinter);
+    PrintTextCentered(&mTextPrinter, GetKindText(gMessageTextMgr, 22, 0xd40004));
+    PrintTextNewline(&mTextPrinter);
+    PrintTextCentered(&mTextPrinter, GetKindText(gMessageTextMgr, 22, 0xd40005));
+    DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
+    LoadBG1CharSub(mTextPrinter.mPixels, 0x1060, mTextPrinter.mPixelsSize);
+    SetTextBuffer(&mTextPrinter, 14, 2, &mDetailTextPixels);
     g = LoadFileYakumonoFont();
-    SetTextFont(&mUnk_3f90, g->mFont);
-    SetTextColors(&mUnk_3f90, 2, 3, 1);
-    mUnk_3f90.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
-    SetTextStart(&mUnk_3f90, 2, 0);
-    SetTextSpacing(&mUnk_3f90, 0, 3);
-    ClearTextBuffer(&mUnk_3f90);
-    PrintTextCentered(&mUnk_3f90, data_020e8548);
-    DC_FlushRange(mUnk_3f90.mPixels, mUnk_3f90.mPixelsSize);
-    LoadBG1CharSub(mUnk_3f90.mPixels, 0x13e0, mUnk_3f90.mPixelsSize);
-    SetTextBuffer(&mUnk_3f90, 13, 2, &mUnk_0050);
+    SetTextFont(&mTextPrinter, g->mFont);
+    SetTextColors(&mTextPrinter, 2, 3, 1);
+    mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
+    SetTextStart(&mTextPrinter, 2, 0);
+    SetTextSpacing(&mTextPrinter, 0, 3);
+    ClearTextBuffer(&mTextPrinter);
+    PrintTextCentered(&mTextPrinter, data_020e8548);
+    DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
+    LoadBG1CharSub(mTextPrinter.mPixels, 0x13e0, mTextPrinter.mPixelsSize);
+    SetTextBuffer(&mTextPrinter, 13, 2, &mDetailTextPixels);
     g = LoadFileYakumonoFont();
-    SetTextFont(&mUnk_3f90, g->mFont);
-    SetTextColors(&mUnk_3f90, 2, 3, 1);
-    mUnk_3f90.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
-    SetTextStart(&mUnk_3f90, 2, 0);
-    SetTextSpacing(&mUnk_3f90, 0, 3);
-    t = GetKindText(gMessageTextMgr, 1, gYakumonoCsv->mYakumono[v.mUnk_00].mUnk_04);
-    ClearTextBuffer(&mUnk_3f90);
-    PrintTextCentered(&mUnk_3f90, t);
-    DC_FlushRange(mUnk_3f90.mPixels, mUnk_3f90.mPixelsSize);
-    LoadBG1CharSub(mUnk_3f90.mPixels, 0x1760, mUnk_3f90.mPixelsSize);
-    SetTextBuffer(&mUnk_3f90, 15, 2, &mUnk_0050);
+    SetTextFont(&mTextPrinter, g->mFont);
+    SetTextColors(&mTextPrinter, 2, 3, 1);
+    mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
+    SetTextStart(&mTextPrinter, 2, 0);
+    SetTextSpacing(&mTextPrinter, 0, 3);
+    t = GetKindText(gMessageTextMgr, 1, gYakumonoCsv->mYakumono[v.mYakumonoId].mNameTextId);
+    ClearTextBuffer(&mTextPrinter);
+    PrintTextCentered(&mTextPrinter, t);
+    DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
+    LoadBG1CharSub(mTextPrinter.mPixels, 0x1760, mTextPrinter.mPixelsSize);
+    SetTextBuffer(&mTextPrinter, 15, 2, &mDetailTextPixels);
     AppendNumberAt(AppendMenuMessageAt(0, r, 0xd4007f, 0), r, mListData.mCapturedCount, 2, 0, 1);
-    mUnk_3f90.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
-    SetTextColors(&mUnk_3f90, 2, 4, 1);
-    ClearTextBuffer(&mUnk_3f90);
-    PrintText(&mUnk_3f90, r);
-    DC_FlushRange(mUnk_3f90.mPixels, mUnk_3f90.mPixelsSize);
-    w = mUnk_3f90.mPixels;
-    LoadBG0CharSub(w, GetBlockOffset(GetBgCharsBlock(&mUnk_703c)) + 0x20, mUnk_3f90.mPixelsSize);
-    SetTextBuffer(&mUnk_3f90, 28, 5, &mUnk_0050);
-    SetTextStart(&mUnk_3f90, 2, 3);
-    SetTextSpacing(&mUnk_3f90, 0, 5);
-    t = GetKindText(gMessageTextMgr, 2, gYakumonoCsv->mYakumono[v.mUnk_00].mUnk_1c);
-    SetTextColors(&mUnk_3f90, 2, 4, 1);
-    mUnk_3f90.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
-    ClearTextBuffer(&mUnk_3f90);
-    PrintText(&mUnk_3f90, t);
-    DC_FlushRange(mUnk_3f90.mPixels, mUnk_3f90.mPixelsSize);
-    w = mUnk_3f90.mPixels;
-    LoadBG0CharSub(w, GetBlockOffset(GetBgCharsBlock(&mUnk_703c)) + 0x3e0, mUnk_3f90.mPixelsSize);
+    mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
+    SetTextColors(&mTextPrinter, 2, 4, 1);
+    ClearTextBuffer(&mTextPrinter);
+    PrintText(&mTextPrinter, r);
+    DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
+    w = mTextPrinter.mPixels;
+    LoadBG0CharSub(w, GetBlockOffset(GetBgCharsBlock(&mMesBg)) + 0x20, mTextPrinter.mPixelsSize);
+    SetTextBuffer(&mTextPrinter, 28, 5, &mDetailTextPixels);
+    SetTextStart(&mTextPrinter, 2, 3);
+    SetTextSpacing(&mTextPrinter, 0, 5);
+    t = GetKindText(gMessageTextMgr, 2, gYakumonoCsv->mYakumono[v.mYakumonoId].mDescriptionTextId);
+    SetTextColors(&mTextPrinter, 2, 4, 1);
+    mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
+    ClearTextBuffer(&mTextPrinter);
+    PrintText(&mTextPrinter, t);
+    DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
+    w = mTextPrinter.mPixels;
+    LoadBG0CharSub(w, GetBlockOffset(GetBgCharsBlock(&mMesBg)) + 0x3e0, mTextPrinter.mPixelsSize);
     FreeBlock(r);
 }
 
@@ -11567,9 +11574,9 @@ void MenuFile::UpdateDetailSlide() {
             ShowSelectedWazaIcons();
             ShowSelectedPicture();
             mDetailSlideState = 2;
-            mUnk_7168.mUnk_0e4c = 3;
-            mUnk_7168.mUnk_0e50 = 4;
-            mUnk_7168.mUnk_0e52 = 0;
+            mTitleIcon.mUnk_0e4c = 3;
+            mTitleIcon.mUnk_0e50 = 4;
+            mTitleIcon.mUnk_0e52 = 0;
             CloseLineScrollSplit(gLineScrollMgr, 16);
             break;
         case 2:
@@ -11589,9 +11596,9 @@ void MenuFile::UpdateDetailSlide() {
 void MenuFile::StartDetailSlide(u8 slideState) {
     if (mDetailSlideState == 0) {
         mDetailSlideState = slideState;
-        mUnk_7168.mUnk_0e4c = 4;
-        mUnk_7168.mUnk_0e50 = 4;
-        mUnk_7168.mUnk_0e52 = 0;
+        mTitleIcon.mUnk_0e4c = 4;
+        mTitleIcon.mUnk_0e50 = 4;
+        mTitleIcon.mUnk_0e52 = 0;
         OpenLineScrollSplit(gLineScrollMgr, 16);
     }
 }
@@ -11599,8 +11606,8 @@ void MenuFile::StartDetailSlide(u8 slideState) {
 void MenuFile::PlaceDetailObjs() {
     s32 i;
     u16 a;
-    if (mUnk_81af != 0) {
-        if (mUnk_81a5 == 0) {
+    if (mShowsPokemon != 0) {
+        if (mDetailPage == 0) {
             for (i = 0; i < 3; i++) {
                 SetObjPosition(mWazaIconObjs[i], i * 16 + 194 - mDetailScrollX, 88);
             }
@@ -11612,11 +11619,11 @@ void MenuFile::PlaceDetailObjs() {
     }
     a = mListEntries[mScroll + mRow];
     if (mListData.mHoldsPokemonList != 0) {
-        Unk0207e554C v = mListData.mPokemonEntries[a];
-        func_020701d0(data_020f4724, (v.mUnk_0a + 67 - mDetailScrollX) & 0x1ff, v.mUnk_0c + 112);
+        PokemonZukanEntry v = mListData.mPokemonEntries[a];
+        func_020701d0(data_020f4724, (v.mPictureOffsetX + 67 - mDetailScrollX) & 0x1ff, v.mPictureOffsetY + 112);
     } else {
-        Unk0207e554B v = mListData.mYakumonoEntries[a];
-        func_020701d0(data_020f4724, (v.mUnk_04 + 63 - mDetailScrollX) & 0x1ff, v.mUnk_06 + 106);
+        YakumonoZukanEntry v = mListData.mYakumonoEntries[a];
+        func_020701d0(data_020f4724, (v.mPictureOffsetX + 63 - mDetailScrollX) & 0x1ff, v.mPictureOffsetY + 106);
     }
 }
 
@@ -11624,15 +11631,15 @@ enum Unk02078ac0A { Unk02078ac0A_0 };
 
 void MenuFile::ShowSelectedPicture() {
     u16 a = mListEntries[mScroll + mRow];
-    Unk0207e554C v = mListData.mPokemonEntries[a];
-    Unk02078ac0A g = (Unk02078ac0A) v.mUnk_00;
-    u16 c = v.mUnk_02;
+    PokemonZukanEntry v = mListData.mPokemonEntries[a];
+    Unk02078ac0A g = (Unk02078ac0A) v.mSpecies;
+    u16 c = v.mSpeciesNo;
     if (g != 0 && (IsFilePokemonSeenOnly(a) != 0 || IsFilePokemonCaptured(a) != 0)) {
         if (c == 213) {
-            func_02070318(data_020f4724, mUnk_81ac);
-            mUnk_81ac = mUnk_81ac + 1;
-            if (mUnk_81ac == 4) {
-                mUnk_81ac = 0;
+            func_02070318(data_020f4724, mDeoxysForm);
+            mDeoxysForm = mDeoxysForm + 1;
+            if (mDeoxysForm == 4) {
+                mDeoxysForm = 0;
             }
         } else {
             func_02070578(data_020f4724, c, 0);
@@ -11648,13 +11655,13 @@ void MenuFile::ShowSelectedWazaIcons() {
     s32 d;
     s32 e;
     if (mListData.mHoldsPokemonList != 0) {
-        Unk0207e554C v = mListData.mPokemonEntries[a];
-        u32 b = v.mUnk_00;
+        PokemonZukanEntry v = mListData.mPokemonEntries[a];
+        u32 b = v.mSpecies;
         s32 i;
         for (i = 0; i < 3; i++) {
             SetObjParked(mWazaIconObjs[i], 1);
         }
-        if (mUnk_81a5 == 0 && b != 0) {
+        if (mDetailPage == 0 && b != 0) {
             c = LookupWazaKindAnim(this, gPokemonDataTable->mEntries[b].mRecord->mWazaData->mWazaKind);
             d = GetWazaIconCount(gPokemonDataTable, b);
             if (c != -1) {
@@ -11668,9 +11675,9 @@ void MenuFile::ShowSelectedWazaIcons() {
                 }
             }
         }
-        mUnk_81af = 1;
+        mShowsPokemon = 1;
     } else {
-        mUnk_81af = 0;
+        mShowsPokemon = 0;
     }
 }
 
@@ -12184,8 +12191,8 @@ MenuCapture::MenuCapture(const Unk020737c8D &a)
     SetupBg(&mCapture2Bg, mCapture2BgDesc, 6, 0, 0);
     OpenCompressibleFile(&d, data_020e8580[0]);
     mColorPaletteFile = AllocBlock(GetCaptureWinBufferSize(&d, 1));
-    if (a.mUnk_14 != 0) {
-        ShowCapturePokemon(this, a.mUnk_18, a.mUnk_14, 0);
+    if (a.mCaptureSpeciesNo != 0) {
+        ShowCapturePokemon(this, a.mCaptureCharacterId, a.mCaptureSpeciesNo, 0);
         PrintCaptureNames(this);
     } else {
         LoadCaptureBgPalette(this, 0);
@@ -12258,8 +12265,8 @@ s32 MenuCapture::UpdateMenu() {
             t->mState = 1;
         case 1:
             UpdateCapturePicture(this);
-            if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0) {
-                a = GetMenuPick(gInputMgr->mUnk_1c.mTouchX, gInputMgr->mUnk_1c.mTouchY);
+            if ((GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) {
+                a = GetMenuPick(gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
                 t->mPickedIcon = a;
                 switch (t->mPickedIcon) {
                     case 19:
@@ -12284,14 +12291,14 @@ s32 MenuCapture::UpdateMenu() {
                         break;
                 }
                 if (IsMenuChoiceOpen() != 0) {
-                    a = func_0208ea70(&t->mYesNoIcons, gInputMgr->mUnk_1c.mTouchX, gInputMgr->mUnk_1c.mTouchY);
+                    a = func_0208ea70(&t->mYesNoIcons, gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
                     if (a == 34) {
                         t->mChoice = 0;
                         mUnk_0004.Play(35);
                         func_0208e938(&t->mYesNoIcons, (s8) (u8) a, 6, 6, 2, 10, 5);
                     }
                 }
-                a = func_0208ea70(&t->mYesNoIcons, gInputMgr->mUnk_1c.mTouchX, gInputMgr->mUnk_1c.mTouchY);
+                a = func_0208ea70(&t->mYesNoIcons, gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
                 switch (a) {
                     case 14:
                         t->mChoice = 0;
@@ -12570,8 +12577,8 @@ void MenuCapture::ShowMenuCapturePokemon(s32 a, s32 b) {
     MenuCapture *t = this;
     t->mPendingPokemonId = a;
     t->mPendingSpecies = b;
-    mUnk_0014.mUnk_14 = b;
-    mUnk_0014.mUnk_18 = a;
+    mUnk_0014.mCaptureSpeciesNo = b;
+    mUnk_0014.mCaptureCharacterId = a;
 }
 
 enum Unk02076dd0A { Unk02076dd0A_0 };
@@ -12628,8 +12635,8 @@ void MenuCapture::HideMenuCapturePokemon() {
     LoadCaptureBgPalette(this, 0);
     LoadCaptureColorPalette(this, 0);
     if (t->mPendingPokemonId == 0) {
-        mUnk_0014.mUnk_14 = 0;
-        mUnk_0014.mUnk_18 = 0;
+        mUnk_0014.mCaptureSpeciesNo = 0;
+        mUnk_0014.mCaptureCharacterId = 0;
     }
 }
 
@@ -12875,8 +12882,8 @@ void UpdateCapturePictureBob(MenuCapture *a) {
 }
 
 MenuContest::MenuContest(const Unk020737c8D &a)
-    : MenuBase(a), mUnk_1328(0), mUnk_132c(0), mUnk_1354(0, 3), mUnk_13c4(0, 2), mChoice(-1), mUnk_1438(0),
-      mUnk_143c(0), mUnk_1440(0), mShownTime(-1), mUnk_1494(-1), mUnk_1498(-1), mUnk_149c(0), mUnk_14a0(0) {
+    : MenuBase(a), mBgFile(0), mBg(0), mMenuIcons(0, 3), mYesNoIcons(0, 2), mChoice(-1), mStandObjDesc(0), mObjFile(0),
+      mLabelObj(0), mShownTime(-1), mShownScore(-1), mShownRemovedCount(-1), mPendingAmount(0), mInputDisabled(0) {
     SetSubVisiblePlanes(this, 20);
     LoadContestBg(this);
     LoadContestObjs(this);
@@ -12886,7 +12893,7 @@ MenuContest::MenuContest(const Unk020737c8D &a)
 
 MenuContest::~MenuContest() {
     for (s32 i = 0; i < 4; i++) {
-        Obj *p = mUnk_1480[i];
+        Obj *p = mRemovedCountDigitObjs[i];
         if (p != 0) {
             delete p;
         }
@@ -12898,59 +12905,59 @@ MenuContest::~MenuContest() {
         }
     }
     for (s32 i = 0; i < 3; i++) {
-        Obj *p = mUnk_1458[i];
+        Obj *p = mTimeMarkObjs[i];
         if (p != 0) {
             delete p;
         }
     }
     for (s32 i = 0; i < 5; i++) {
-        Obj *p = mUnk_1444[i];
+        Obj *p = mTimeDigitObjs[i];
         if (p != 0) {
             delete p;
         }
     }
     {
-        Obj *p = mUnk_1440;
+        Obj *p = mLabelObj;
         if (p != 0) {
             delete p;
         }
     }
-    if (mUnk_1328 != 0) {
-        FreeBlock(mUnk_1328);
+    if (mBgFile != 0) {
+        FreeBlock(mBgFile);
     }
-    if (mUnk_143c != 0) {
-        FreeBlock(mUnk_143c);
+    if (mObjFile != 0) {
+        FreeBlock(mObjFile);
     }
 }
 
 s32 MenuContest::UpdateMenu() {
     s32 a;
     s32 b;
-    func_0208ea0c(&mUnk_1354);
-    func_0208ea0c(&mUnk_13c4);
+    func_0208ea0c(&mMenuIcons);
+    func_0208ea0c(&mYesNoIcons);
     UpdateContestTimeDisplay();
     UpdateContestScoreDisplay();
     UpdateContestRemovedDisplay();
-    if (mUnk_14a0 == 0) {
-        if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0) {
-            a = GetMenuPick(gInputMgr->mUnk_1c.mTouchX, gInputMgr->mUnk_1c.mTouchY);
+    if (mInputDisabled == 0) {
+        if ((GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) {
+            a = GetMenuPick(gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
             if (a == 18 || a == 22) {
-                mUnk_14a0 = 1;
-                func_0208e938(&mUnk_1354, (s8) (u8) a, 4, 4, 2, 10, 5);
+                mInputDisabled = 1;
+                func_0208e938(&mMenuIcons, (s8) (u8) a, 4, 4, 2, 10, 5);
                 gModeMgr->vfunc_81(0);
             }
         }
-        b = GetContestPick(this, gInputMgr->mUnk_1c.mTouchX, gInputMgr->mUnk_1c.mTouchY);
+        b = GetContestPick(this, gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
         switch (b) {
             case 14:
                 mChoice = 0;
                 mUnk_0004.Play(36);
-                func_0208e938(&mUnk_13c4, (s8) (u8) b, 6, 6, 2, 10, 5);
+                func_0208e938(&mYesNoIcons, (s8) (u8) b, 6, 6, 2, 10, 5);
                 break;
             case 15:
                 mChoice = 1;
                 mUnk_0004.Play(37);
-                func_0208e938(&mUnk_13c4, (s8) (u8) b, 6, 6, 2, 10, 5);
+                func_0208e938(&mYesNoIcons, (s8) (u8) b, 6, 6, 2, 10, 5);
                 break;
         }
     }
@@ -13016,7 +13023,7 @@ static inline FontHolder *LoadContestFont() {
 
 void MenuContest::StartMenuClose() {
     FadeOutMenuScreens(this, 1, 1, 10, 0);
-    mUnk_14a0 = 1;
+    mInputDisabled = 1;
 }
 
 s32 MenuContest::IsMenuCloseDone() {
@@ -13030,14 +13037,14 @@ s32 MenuContest::IsMenuCloseDone() {
 
 s32 MenuContest::GetMenuPick(s32 a, s32 b) {
     u8 r;
-    if (func_0208e8e8(&mUnk_1354)) {
-        r = func_0208ea70(&mUnk_1354, a, b);
+    if (func_0208e8e8(&mMenuIcons)) {
+        r = func_0208ea70(&mMenuIcons, a, b);
         if (r != 0) {
             return r;
         }
     }
-    if (func_0208e8e8(&mUnk_13c4)) {
-        r = func_0208ea70(&mUnk_13c4, a, b);
+    if (func_0208e8e8(&mYesNoIcons)) {
+        r = func_0208ea70(&mYesNoIcons, a, b);
         if (r != 0) {
             return r;
         }
@@ -13046,18 +13053,18 @@ s32 MenuContest::GetMenuPick(s32 a, s32 b) {
 }
 
 s32 GetContestPick(MenuContest *a, s32 b, s32 c) {
-    if (func_0208e8bc(&a->mUnk_13c4)) {
-        if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) {
-            u8 r = func_0208ea70(&a->mUnk_13c4, b, c);
+    if (func_0208e8bc(&a->mYesNoIcons)) {
+        if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
+            u8 r = func_0208ea70(&a->mYesNoIcons, b, c);
             if (r != 0) {
                 return r;
             }
         }
-        if (gMenuKeysEnabled == 1 && a->mUnk_13c4.mUnk_6c == 0) {
-            if (GetPressedKeys(&gInputMgr->mUnk_1c) & 1) {
+        if (gMenuKeysEnabled == 1 && a->mYesNoIcons.mUnk_6c == 0) {
+            if (GetPressedKeys(&gInputMgr->mInput) & 1) {
                 return 14;
             }
-            if (GetPressedKeys(&gInputMgr->mUnk_1c) & 2) {
+            if (GetPressedKeys(&gInputMgr->mInput) & 2) {
                 return 15;
             }
         }
@@ -13070,18 +13077,18 @@ void MenuContest::OpenMenuIconSet(s32 a) {
     s32 i;
     switch (a) {
         case 19:
-            func_0208ee40(&mUnk_1354, 20, 0);
-            i = func_0208eac8(&mUnk_1354, 22);
-            t = &mUnk_1354.mUnk_48[i];
-            if (mUnk_1354.mUnk_48[i] != 0) {
-                func_0208fbcc(mUnk_1354.mUnk_48[i], -24, 214);
+            func_0208ee40(&mMenuIcons, 20, 0);
+            i = func_0208eac8(&mMenuIcons, 22);
+            t = &mMenuIcons.mUnk_48[i];
+            if (mMenuIcons.mUnk_48[i] != 0) {
+                func_0208fbcc(mMenuIcons.mUnk_48[i], -24, 214);
             }
             if (*t != 0) {
                 func_0208f5ec(*t, -24, 214);
             }
             break;
         case 15:
-            func_0208ee58(&mUnk_13c4, 15, 128, 96, 30, 0);
+            func_0208ee58(&mYesNoIcons, 15, 128, 96, 30, 0);
             mChoice = -1;
             break;
     }
@@ -13090,24 +13097,24 @@ void MenuContest::OpenMenuIconSet(s32 a) {
 void MenuContest::CloseMenuIconSet(s32 a) {
     switch (a) {
         case 19:
-            func_0208e938(&mUnk_1354, 0, 6, 6, 2, 10, 5);
+            func_0208e938(&mMenuIcons, 0, 6, 6, 2, 10, 5);
             break;
         case 15:
-            func_0208e938(&mUnk_13c4, 0, 6, 6, 2, 10, 5);
+            func_0208e938(&mYesNoIcons, 0, 6, 6, 2, 10, 5);
             break;
     }
 }
 
 void MenuContest::SlideInMenuIcon(s32 a) {
-    s32 i = func_0208eac8(&mUnk_1354, (signed char) a);
+    s32 i = func_0208eac8(&mMenuIcons, (signed char) a);
     UnkStruct_0208fbf8 **t;
     if (i == -1 && a == 18) {
-        i = func_0208eac8(&mUnk_1354, 22);
+        i = func_0208eac8(&mMenuIcons, 22);
     }
     if (i != -1) {
         UnkStruct_0208fbf8 *q;
-        t = &mUnk_1354.mUnk_48[i];
-        q = mUnk_1354.mUnk_48[i];
+        t = &mMenuIcons.mUnk_48[i];
+        q = mMenuIcons.mUnk_48[i];
         if (q != 0 && q->mUnk_0cc1 == 1) {
             q->mUnk_0ca0 = 1;
         }
@@ -13121,15 +13128,15 @@ void MenuContest::SlideInMenuIcon(s32 a) {
 }
 
 void MenuContest::SlideOutMenuIcon(s32 a) {
-    s32 i = func_0208eac8(&mUnk_1354, (signed char) a);
+    s32 i = func_0208eac8(&mMenuIcons, (signed char) a);
     UnkStruct_0208fbf8 **t;
     if (i == -1 && a == 18) {
-        i = func_0208eac8(&mUnk_1354, 22);
+        i = func_0208eac8(&mMenuIcons, 22);
     }
     if (i != -1) {
         UnkStruct_0208fbf8 *q;
-        t = &mUnk_1354.mUnk_48[i];
-        q = mUnk_1354.mUnk_48[i];
+        t = &mMenuIcons.mUnk_48[i];
+        q = mMenuIcons.mUnk_48[i];
         if (q != 0 && q->mUnk_0cc1 == 1) {
             q->mUnk_0ca0 = 4;
         }
@@ -13144,7 +13151,7 @@ void MenuContest::SlideOutMenuEscapeIcons() {
 }
 
 void MenuContest::AddMenuContestAmount(s32 a) {
-    mUnk_149c += a;
+    mPendingAmount += a;
 }
 
 void LoadContestBg(MenuContest *a) {
@@ -13154,15 +13161,15 @@ void LoadContestBg(MenuContest *a) {
     ClearDataFile(&u);
     InitFile(&f);
     OpenCompressibleFile(&f, "menubg/capture_taikai_BG.dat");
-    a->mUnk_1328 = AllocBlock(GetContestBufferSize(&f, 1));
-    ReadFileData(&f, a->mUnk_1328, 0);
-    DC_FlushRange(a->mUnk_1328, GetFileDataSize(&f));
-    LoadDataFileData(&u, a->mUnk_1328, GetFileDataSize(&f));
+    a->mBgFile = AllocBlock(GetContestBufferSize(&f, 1));
+    ReadFileData(&f, a->mBgFile, 0);
+    DC_FlushRange(a->mBgFile, GetFileDataSize(&f));
+    LoadDataFileData(&u, a->mBgFile, GetFileDataSize(&f));
     b = (BgDesc *) FindDataFileEntry(&u, "capture_taikai_BGDesc");
-    SetBgScreenEntryCount(&a->mUnk_132c, 0x400);
-    SetBgScreenMap(&a->mUnk_132c, &a->mUnk_b28);
-    InitBg(&a->mUnk_132c, 6, 0x4000, 0x80, 0x400);
-    SetupBg(&a->mUnk_132c, b, 6, 0, 0);
+    SetBgScreenEntryCount(&a->mBg, 0x400);
+    SetBgScreenMap(&a->mBg, &a->mScreenMap);
+    InitBg(&a->mBg, 6, 0x4000, 0x80, 0x400);
+    SetupBg(&a->mBg, b, 6, 0, 0);
     if (IsContestFileOpen(&f) != 0) {
         FS_CloseFile(&f);
     }
@@ -13173,29 +13180,29 @@ void LoadContestObjs(MenuContest *a) {
     CompressibleFile f;
     s32 i;
     s32 x;
-    if (a->mUnk_143c == 0) {
+    if (a->mObjFile == 0) {
         ClearDataFile(&u);
         InitFile(&f);
         OpenCompressibleFile(&f, "menu/capture_taikai.dat");
-        a->mUnk_143c = AllocBlock(GetContestBufferSize(&f, 1));
-        ReadFileData(&f, a->mUnk_143c, 0);
-        DC_FlushRange(a->mUnk_143c, GetFileDataSize(&f));
-        LoadDataFileData(&u, a->mUnk_143c, GetFileDataSize(&f));
-        a->mUnk_1438 = FindDataFileEntry(&u, "standObjDesc");
+        a->mObjFile = AllocBlock(GetContestBufferSize(&f, 1));
+        ReadFileData(&f, a->mObjFile, 0);
+        DC_FlushRange(a->mObjFile, GetFileDataSize(&f));
+        LoadDataFileData(&u, a->mObjFile, GetFileDataSize(&f));
+        a->mStandObjDesc = FindDataFileEntry(&u, "standObjDesc");
         if (IsContestFileOpen(&f) != 0) {
             FS_CloseFile(&f);
         }
     }
-    if (a->mUnk_1440 == 0) {
-        a->mUnk_1440 = new Obj(32);
-        SetObjDesc(a->mUnk_1440, a->mUnk_1438, 4, 1);
-        SetObjAnim(a->mUnk_1440, 30);
-        SetObjPosition(a->mUnk_1440, 128, 96);
+    if (a->mLabelObj == 0) {
+        a->mLabelObj = new Obj(32);
+        SetObjDesc(a->mLabelObj, a->mStandObjDesc, 4, 1);
+        SetObjAnim(a->mLabelObj, 30);
+        SetObjPosition(a->mLabelObj, 128, 96);
     }
     x = 40;
     for (i = 0; i < 5; i++) {
-        a->mUnk_1444[i] = new Obj(*a->mUnk_1440);
-        SetObjPosition(a->mUnk_1444[i], x, 60);
+        a->mTimeDigitObjs[i] = new Obj(*a->mLabelObj);
+        SetObjPosition(a->mTimeDigitObjs[i], x, 60);
         if ((i & 1) == 0) {
             x += 48;
         } else {
@@ -13204,9 +13211,9 @@ void LoadContestObjs(MenuContest *a) {
     }
     x = 60;
     for (i = 0; i < 3; i++) {
-        a->mUnk_1458[i] = new Obj(*a->mUnk_1440);
-        SetObjAnim(a->mUnk_1458[i], 31);
-        SetObjPosition(a->mUnk_1458[i], x, 32);
+        a->mTimeMarkObjs[i] = new Obj(*a->mLabelObj);
+        SetObjAnim(a->mTimeMarkObjs[i], 31);
+        SetObjPosition(a->mTimeMarkObjs[i], x, 32);
         if ((i & 1) == 0) {
             x += 84;
         } else {
@@ -13214,12 +13221,12 @@ void LoadContestObjs(MenuContest *a) {
         }
     }
     for (i = 0; i < 7; i++) {
-        a->mScoreDigitObjs[i] = new Obj(*a->mUnk_1440);
+        a->mScoreDigitObjs[i] = new Obj(*a->mLabelObj);
         SetObjPosition(a->mScoreDigitObjs[i], i * 15 + 89, 122);
     }
     for (i = 0; i < 4; i++) {
-        a->mUnk_1480[i] = new Obj(*a->mUnk_1440);
-        SetObjPosition(a->mUnk_1480[i], i * 12 + 150, 166);
+        a->mRemovedCountDigitObjs[i] = new Obj(*a->mLabelObj);
+        SetObjPosition(a->mRemovedCountDigitObjs[i], i * 12 + 150, 166);
     }
     a->UpdateContestTimeDisplay();
     a->UpdateContestScoreDisplay();
@@ -13229,42 +13236,47 @@ void LoadContestObjs(MenuContest *a) {
 void PrintContestLabels(MenuContest *a) {
     FontHolder *g;
     u32 e;
-    SetTextBuffer(&a->mUnk_0b04, 12, 2, OFFSET_PTR(u32, a, 0x44));
+    SetTextBuffer(&a->mTextPrinter, 12, 2, OFFSET_PTR(u32, a, 0x44));
     g = LoadContestFont();
-    SetTextFont(&a->mUnk_0b04, g->mFont);
-    SetTextColors(&a->mUnk_0b04, 1, 2, 0);
-    a->mUnk_0b04.mFlags &= ~2;
-    SetTextStart(&a->mUnk_0b04, 0, 0);
-    SetTextSpacing(&a->mUnk_0b04, 0, 2);
-    ClearTextBuffer(&a->mUnk_0b04);
-    PrintTextCentered(&a->mUnk_0b04, GetKindText(gMessageTextMgr, 22, 0xd40028));
-    DC_FlushRange(a->mUnk_0b04.mPixels, a->mUnk_0b04.mPixelsSize);
-    e = a->mUnk_1440->mCharsVram->mBlock->mStart + 0x1280;
-    QueueCallFourArgs(gCallQueue, 150, (s32) GXS_LoadOBJ, (s32) a->mUnk_0b04.mPixels, e, a->mUnk_0b04.mPixelsSize);
-    SetTextBuffer(&a->mUnk_0b04, 8, 2, OFFSET_PTR(u32, a, 0x44) + 0xc0);
-    ClearTextBuffer(&a->mUnk_0b04);
-    PrintTextCentered(&a->mUnk_0b04, GetKindText(gMessageTextMgr, 22, 0xd40029));
-    DC_FlushRange(a->mUnk_0b04.mPixels, a->mUnk_0b04.mPixelsSize);
-    e = a->mUnk_1440->mCharsVram->mBlock->mStart + 0x1580;
-    QueueCallFourArgs(gCallQueue, 150, (s32) GXS_LoadOBJ, (s32) a->mUnk_0b04.mPixels, e, a->mUnk_0b04.mPixelsSize);
-    SetTextBuffer(&a->mUnk_0b04, 5, 2, OFFSET_PTR(u32, a, 0x44) + 0x140);
-    ClearTextBuffer(&a->mUnk_0b04);
-    PrintTextCentered(&a->mUnk_0b04, GetKindText(gMessageTextMgr, 22, 0xd4002a));
-    DC_FlushRange(a->mUnk_0b04.mPixels, a->mUnk_0b04.mPixelsSize);
-    e = a->mUnk_1440->mCharsVram->mBlock->mStart + 0x1780;
-    QueueCallFourArgs(gCallQueue, 150, (s32) GXS_LoadOBJ, (s32) a->mUnk_0b04.mPixels, e, a->mUnk_0b04.mPixelsSize);
-    SetTextBuffer(&a->mUnk_0b04, 13, 2, OFFSET_PTR(u32, a, 0x44) + 0x190);
-    ClearTextBuffer(&a->mUnk_0b04);
-    PrintTextCentered(&a->mUnk_0b04, GetKindText(gMessageTextMgr, 22, 0xd4002b));
-    DC_FlushRange(a->mUnk_0b04.mPixels, a->mUnk_0b04.mPixelsSize);
-    e = a->mUnk_1440->mCharsVram->mBlock->mStart + 0x18c0;
-    QueueCallFourArgs(gCallQueue, 150, (s32) GXS_LoadOBJ, (s32) a->mUnk_0b04.mPixels, e, a->mUnk_0b04.mPixelsSize);
-    SetTextBuffer(&a->mUnk_0b04, 5, 2, OFFSET_PTR(u32, a, 0x44) + 0x260);
-    ClearTextBuffer(&a->mUnk_0b04);
-    PrintTextCentered(&a->mUnk_0b04, GetKindText(gMessageTextMgr, 22, 0xd4002c));
-    DC_FlushRange(a->mUnk_0b04.mPixels, a->mUnk_0b04.mPixelsSize);
-    e = a->mUnk_1440->mCharsVram->mBlock->mStart + 0x1c00;
-    QueueCallFourArgs(gCallQueue, 150, (s32) GXS_LoadOBJ, (s32) a->mUnk_0b04.mPixels, e, a->mUnk_0b04.mPixelsSize);
+    SetTextFont(&a->mTextPrinter, g->mFont);
+    SetTextColors(&a->mTextPrinter, 1, 2, 0);
+    a->mTextPrinter.mFlags &= ~2;
+    SetTextStart(&a->mTextPrinter, 0, 0);
+    SetTextSpacing(&a->mTextPrinter, 0, 2);
+    ClearTextBuffer(&a->mTextPrinter);
+    PrintTextCentered(&a->mTextPrinter, GetKindText(gMessageTextMgr, 22, 0xd40028));
+    DC_FlushRange(a->mTextPrinter.mPixels, a->mTextPrinter.mPixelsSize);
+    e = a->mLabelObj->mCharsVram->mBlock->mStart + 0x1280;
+    QueueCallFourArgs(gCallQueue, 150, (s32) GXS_LoadOBJ, (s32) a->mTextPrinter.mPixels, e,
+                      a->mTextPrinter.mPixelsSize);
+    SetTextBuffer(&a->mTextPrinter, 8, 2, OFFSET_PTR(u32, a, 0x44) + 0xc0);
+    ClearTextBuffer(&a->mTextPrinter);
+    PrintTextCentered(&a->mTextPrinter, GetKindText(gMessageTextMgr, 22, 0xd40029));
+    DC_FlushRange(a->mTextPrinter.mPixels, a->mTextPrinter.mPixelsSize);
+    e = a->mLabelObj->mCharsVram->mBlock->mStart + 0x1580;
+    QueueCallFourArgs(gCallQueue, 150, (s32) GXS_LoadOBJ, (s32) a->mTextPrinter.mPixels, e,
+                      a->mTextPrinter.mPixelsSize);
+    SetTextBuffer(&a->mTextPrinter, 5, 2, OFFSET_PTR(u32, a, 0x44) + 0x140);
+    ClearTextBuffer(&a->mTextPrinter);
+    PrintTextCentered(&a->mTextPrinter, GetKindText(gMessageTextMgr, 22, 0xd4002a));
+    DC_FlushRange(a->mTextPrinter.mPixels, a->mTextPrinter.mPixelsSize);
+    e = a->mLabelObj->mCharsVram->mBlock->mStart + 0x1780;
+    QueueCallFourArgs(gCallQueue, 150, (s32) GXS_LoadOBJ, (s32) a->mTextPrinter.mPixels, e,
+                      a->mTextPrinter.mPixelsSize);
+    SetTextBuffer(&a->mTextPrinter, 13, 2, OFFSET_PTR(u32, a, 0x44) + 0x190);
+    ClearTextBuffer(&a->mTextPrinter);
+    PrintTextCentered(&a->mTextPrinter, GetKindText(gMessageTextMgr, 22, 0xd4002b));
+    DC_FlushRange(a->mTextPrinter.mPixels, a->mTextPrinter.mPixelsSize);
+    e = a->mLabelObj->mCharsVram->mBlock->mStart + 0x18c0;
+    QueueCallFourArgs(gCallQueue, 150, (s32) GXS_LoadOBJ, (s32) a->mTextPrinter.mPixels, e,
+                      a->mTextPrinter.mPixelsSize);
+    SetTextBuffer(&a->mTextPrinter, 5, 2, OFFSET_PTR(u32, a, 0x44) + 0x260);
+    ClearTextBuffer(&a->mTextPrinter);
+    PrintTextCentered(&a->mTextPrinter, GetKindText(gMessageTextMgr, 22, 0xd4002c));
+    DC_FlushRange(a->mTextPrinter.mPixels, a->mTextPrinter.mPixelsSize);
+    e = a->mLabelObj->mCharsVram->mBlock->mStart + 0x1c00;
+    QueueCallFourArgs(gCallQueue, 150, (s32) GXS_LoadOBJ, (s32) a->mTextPrinter.mPixels, e,
+                      a->mTextPrinter.mPixelsSize);
 }
 
 void MenuContest::UpdateContestTimeDisplay() {
@@ -13275,14 +13287,14 @@ void MenuContest::UpdateContestTimeDisplay() {
     u32 s;
     s32 i;
 
-    a = mUnk_149c;
+    a = mPendingAmount;
     if (a != 0) {
         if ((s32) a < 20) {
             gModeMgr->vfunc_29(0, a);
-            mUnk_149c = 0;
+            mPendingAmount = 0;
         } else {
             gModeMgr->vfunc_29(0, 20);
-            mUnk_149c = mUnk_149c - 20;
+            mPendingAmount = mPendingAmount - 20;
         }
     }
     v = gModeMgr->vfunc_28(0);
@@ -13294,17 +13306,17 @@ void MenuContest::UpdateContestTimeDisplay() {
     }
     if (mShownTime > 0x258 && v <= 0x258) {
         for (i = 0; i < 5; i++) {
-            mUnk_1444[i]->mPaletteOffset = 1;
+            mTimeDigitObjs[i]->mPaletteOffset = 1;
         }
         for (i = 0; i < 3; i++) {
-            mUnk_1458[i]->mPaletteOffset = 1;
+            mTimeMarkObjs[i]->mPaletteOffset = 1;
         }
     } else if (mShownTime <= 0x258 && v > 0x258) {
         for (i = 0; i < 5; i++) {
-            mUnk_1444[i]->mPaletteOffset = 0;
+            mTimeDigitObjs[i]->mPaletteOffset = 0;
         }
         for (i = 0; i < 3; i++) {
-            mUnk_1458[i]->mPaletteOffset = 0;
+            mTimeMarkObjs[i]->mPaletteOffset = 0;
         }
     }
     mShownTime = v;
@@ -13317,11 +13329,11 @@ void MenuContest::UpdateContestTimeDisplay() {
         m = 59;
         s = 99;
     }
-    SetObjAnim(mUnk_1444[0], h + 20);
-    SetObjAnim(mUnk_1444[1], m / 10 + 20);
-    SetObjAnim(mUnk_1444[2], m % 10 + 20);
-    SetObjAnim(mUnk_1444[3], s / 10 + 20);
-    SetObjAnim(mUnk_1444[4], s % 10 + 20);
+    SetObjAnim(mTimeDigitObjs[0], h + 20);
+    SetObjAnim(mTimeDigitObjs[1], m / 10 + 20);
+    SetObjAnim(mTimeDigitObjs[2], m % 10 + 20);
+    SetObjAnim(mTimeDigitObjs[3], s / 10 + 20);
+    SetObjAnim(mTimeDigitObjs[4], s % 10 + 20);
 }
 
 void MenuContest::UpdateContestScoreDisplay() {
@@ -13333,8 +13345,8 @@ void MenuContest::UpdateContestScoreDisplay() {
     if (v >= 0x98967f) {
         v = 0x98967f;
     }
-    if (mUnk_1494 != v) {
-        mUnk_1494 = v;
+    if (mShownScore != v) {
+        mShownScore = v;
         f = 1;
         for (i = 0; i < 7; i++) {
             if (f) {
@@ -13360,41 +13372,41 @@ void MenuContest::UpdateContestRemovedDisplay() {
     if (v >= 0x270f) {
         v = 0x270f;
     }
-    if (mUnk_1498 != v) {
-        mUnk_1498 = v;
+    if (mShownRemovedCount != v) {
+        mShownRemovedCount = v;
         f = 1;
         for (i = 0; i < 4; i++) {
             if (f) {
-                SetObjParked(mUnk_1480[3 - i], 0);
-                SetObjAnim(mUnk_1480[3 - i], v % 10);
+                SetObjParked(mRemovedCountDigitObjs[3 - i], 0);
+                SetObjAnim(mRemovedCountDigitObjs[3 - i], v % 10);
                 v = v / 10;
                 if (v == 0) {
                     f = 0;
                 }
             } else {
-                SetObjParked(mUnk_1480[3 - i], 1);
+                SetObjParked(mRemovedCountDigitObjs[3 - i], 1);
             }
         }
     }
 }
 
 MenuClearChecker::MenuClearChecker(const Unk020737c8D &a)
-    : MenuPlayerSub(a), mUnk_8748(0), mUnk_874c(0), mUnk_8750(0), mUnk_8778(0), mUnk_a2c0(0), mUnk_a2c4(0),
-      mCloseButton(0), mUnk_a2dc(3) {
+    : MenuPlayerSub(a), mRecord1BgFile(0), mRecord2BgFile(0), mRecord1Bg(0), mRecord2Bg(0), mRecord2IconFile(0),
+      mRecord1IconFile(0), mCloseButton(0), mScrollBar(3) {
     mScrollY = 0;
-    mUnk_a312 = 0;
+    mState = 0;
     mScrollState = 0;
-    mUnk_a314 = 0;
-    mUnk_a315 = 0;
+    mScroll = 0;
+    mRowsMoving = 0;
     SetBgHandleBg(*this, 2);
     LoadPlayerSub(this);
     PrintPlayerDataIfLoaded(this);
-    func_0208e818(&mUnk_87a0, data_020ea990[9].mUnk_00);
-    SetObjPosition(&mUnk_87a0.mUnk_0e00, 24, -32);
-    SetObjParked(&mUnk_87a0.mUnk_0e00, 0);
-    mUnk_87a0.mUnk_0e4c = 3;
-    mUnk_87a0.mUnk_0e50 = 8;
-    mUnk_87a0.mUnk_0e52 = 0;
+    func_0208e818(&mTitleIcon, data_020ea990[9].mUnk_00);
+    SetObjPosition(&mTitleIcon.mUnk_0e00, 24, -32);
+    SetObjParked(&mTitleIcon.mUnk_0e00, 0);
+    mTitleIcon.mUnk_0e4c = 3;
+    mTitleIcon.mUnk_0e50 = 8;
+    mTitleIcon.mUnk_0e52 = 0;
 }
 
 MenuClearChecker::~MenuClearChecker() {
@@ -13409,7 +13421,7 @@ MenuClearChecker::~MenuClearChecker() {
         }
     }
     for (i = 0; i < 4; i++) {
-        p = mUnk_a2cc[i];
+        p = mRowObjs[i];
         if (p != 0) {
             if (p != 0) {
                 func_0208e19c(p);
@@ -13417,17 +13429,17 @@ MenuClearChecker::~MenuClearChecker() {
             }
         }
     }
-    if (mUnk_a2c4 != 0) {
-        FreeBlock(mUnk_a2c4);
+    if (mRecord1IconFile != 0) {
+        FreeBlock(mRecord1IconFile);
     }
-    if (mUnk_a2c0 != 0) {
-        FreeBlock(mUnk_a2c0);
+    if (mRecord2IconFile != 0) {
+        FreeBlock(mRecord2IconFile);
     }
-    if (mUnk_8748 != 0) {
-        FreeBlock(mUnk_8748);
+    if (mRecord1BgFile != 0) {
+        FreeBlock(mRecord1BgFile);
     }
-    if (mUnk_874c != 0) {
-        FreeBlock(mUnk_874c);
+    if (mRecord2BgFile != 0) {
+        FreeBlock(mRecord2BgFile);
     }
     DeactivateBgHandle(*this);
     QueueCallOneArg(gCallQueue, 0x56, 1);
@@ -13458,100 +13470,100 @@ s32 MenuClearChecker::UpdateMenu() {
     u8 c;
     u8 d;
 
-    func_0208e6f4(&mUnk_87a0);
+    func_0208e6f4(&mTitleIcon);
     UpdatePlayerSub(this);
-    switch (mUnk_a312) {
+    switch (mState) {
         case 0:
             LoadClearCheckerBg(this);
             LoadClearCheckerIcons(this);
-            mUnk_a312 = 2;
+            mState = 2;
             func_0208cc78(this, 10);
             break;
         case 2:
             if (IsMainScreenFadeDone(this) == 0) {
                 break;
             }
-            a = gInputMgr->mUnk_1c.mTouchX;
-            b = gInputMgr->mUnk_1c.mTouchY;
-            func_0208dc20(&mUnk_a2dc, a, b);
-            if (mUnk_a315 == 1) {
+            a = gInputMgr->mInput.mTouchX;
+            b = gInputMgr->mInput.mTouchY;
+            func_0208dc20(&mScrollBar, a, b);
+            if (mRowsMoving == 1) {
                 for (i = 0; i < 4; i++) {
-                    if (mUnk_a2cc[i]->mUnk_7c != 0) {
+                    if (mRowObjs[i]->mUnk_7c != 0) {
                         break;
                     }
-                    if (mUnk_a2cc[i]->mUnk_7b != 0) {
+                    if (mRowObjs[i]->mUnk_7b != 0) {
                         break;
                     }
                 }
                 if (i == 4) {
-                    mUnk_a315 = 0;
+                    mRowsMoving = 0;
                 }
             }
-            if (mUnk_a315 == 0) {
-                c = mUnk_a2dc.mUnk_15;
-                d = mUnk_a314;
+            if (mRowsMoving == 0) {
+                c = mScrollBar.mUnk_15;
+                d = mScroll;
                 if (c != d) {
                     e = d + 3;
                     r = e % 4;
                     if (d < c) {
                         if (c - d > 1) {
-                            mUnk_a314 = c - 1;
+                            mScroll = c - 1;
                             f1 = 0;
                             h1 = 0;
                             for (i = 0; i < 4; i++) {
-                                v1 = mUnk_a314 + i;
+                                v1 = mScroll + i;
                                 PrintClearCheckerValue(this, v1 % 4, (signed char) v1);
-                                func_0208e020(mUnk_a2cc[(mUnk_a314 + i) % 4], f1);
-                                t1 = GetObjX(mUnk_a2cc[0]);
-                                func_0208e140(mUnk_a2cc[(mUnk_a314 + i) % 4], t1, i * 48 + 64);
-                                u1 = GetObjX(mUnk_a2cc[i]);
-                                func_0208e468(mUnk_a2cc[(mUnk_a314 + i) % 4], u1, (i - 1) * 48 + 64, h1, 16);
+                                func_0208e020(mRowObjs[(mScroll + i) % 4], f1);
+                                t1 = GetObjX(mRowObjs[0]);
+                                func_0208e140(mRowObjs[(mScroll + i) % 4], t1, i * 48 + 64);
+                                u1 = GetObjX(mRowObjs[i]);
+                                func_0208e468(mRowObjs[(mScroll + i) % 4], u1, (i - 1) * 48 + 64, h1, 16);
                             }
                         } else {
                             PrintClearCheckerValue(this, r, (signed char) e);
-                            t2 = GetObjX(mUnk_a2cc[0]);
-                            func_0208e140(mUnk_a2cc[r], (s16) t2, 0xd0);
+                            t2 = GetObjX(mRowObjs[0]);
+                            func_0208e140(mRowObjs[r], (s16) t2, 0xd0);
                             f2 = 0;
                             h2 = 0;
                             for (i = 0; i < 4; i++) {
-                                t2 = GetObjX(mUnk_a2cc[i]);
-                                func_0208e468(mUnk_a2cc[(mUnk_a314 + i) % 4], t2, (i - 1) * 48 + 64, f2, 16);
-                                func_0208e020(mUnk_a2cc[(mUnk_a314 + i) % 4], h2);
+                                t2 = GetObjX(mRowObjs[i]);
+                                func_0208e468(mRowObjs[(mScroll + i) % 4], t2, (i - 1) * 48 + 64, f2, 16);
+                                func_0208e020(mRowObjs[(mScroll + i) % 4], h2);
                             }
                         }
                         StartClearCheckerScroll(this, 2);
-                        mUnk_a314 = mUnk_a314 + 1;
+                        mScroll = mScroll + 1;
                     } else {
                         if (d - c > 1) {
-                            mUnk_a314 = c;
+                            mScroll = c;
                             f3 = 0;
                             h3 = 0;
                             for (i = 0; i < 4; i++) {
-                                v2 = mUnk_a314 + i;
+                                v2 = mScroll + i;
                                 PrintClearCheckerValue(this, v2 % 4, (signed char) v2);
-                                func_0208e020(mUnk_a2cc[(mUnk_a314 + i) % 4], f3);
-                                t3 = GetObjX(mUnk_a2cc[0]);
-                                func_0208e140(mUnk_a2cc[(mUnk_a314 + i) % 4], t3, (i - 1) * 48 + 64);
-                                u3 = GetObjX(mUnk_a2cc[i]);
-                                func_0208e468(mUnk_a2cc[(mUnk_a314 + i) % 4], u3, i * 48 + 64, h3, 16);
+                                func_0208e020(mRowObjs[(mScroll + i) % 4], f3);
+                                t3 = GetObjX(mRowObjs[0]);
+                                func_0208e140(mRowObjs[(mScroll + i) % 4], t3, (i - 1) * 48 + 64);
+                                u3 = GetObjX(mRowObjs[i]);
+                                func_0208e468(mRowObjs[(mScroll + i) % 4], u3, i * 48 + 64, h3, 16);
                             }
                         } else {
                             PrintClearCheckerValue(this, r, (signed char) (d - 1));
-                            t4 = GetObjX(mUnk_a2cc[0]);
-                            func_0208e140(mUnk_a2cc[r], (s16) t4, 16);
+                            t4 = GetObjX(mRowObjs[0]);
+                            func_0208e140(mRowObjs[r], (s16) t4, 16);
                             f4 = 0;
                             h4 = 0;
                             for (i = 0; i < 4; i++) {
-                                t4 = GetObjX(mUnk_a2cc[i]);
-                                func_0208e468(mUnk_a2cc[(mUnk_a314 + i) % 4], t4, ((i + 1) % 4) * 48 + 64, f4, 16);
-                                func_0208e020(mUnk_a2cc[(mUnk_a314 + i) % 4], h4);
+                                t4 = GetObjX(mRowObjs[i]);
+                                func_0208e468(mRowObjs[(mScroll + i) % 4], t4, ((i + 1) % 4) * 48 + 64, f4, 16);
+                                func_0208e020(mRowObjs[(mScroll + i) % 4], h4);
                             }
-                            mUnk_a314 = mUnk_a314 - 1;
+                            mScroll = mScroll - 1;
                         }
                         StartClearCheckerScroll(this, 1);
                     }
-                    mUnk_a315 = 1;
-                    if (mUnk_a2dc.mUnk_18 != 0) {
+                    mRowsMoving = 1;
+                    if (mScrollBar.mUnk_18 != 0) {
                         mUnk_0004.Play(0x25);
                     }
                 }
@@ -13559,10 +13571,10 @@ s32 MenuClearChecker::UpdateMenu() {
             if (IsClearCheckerCloseChosen(a, b)) {
                 mUnk_0004.Play(0x20);
                 func_0208df44(mCloseButton, 0, 1, 1, 0, 0);
-                mUnk_87a0.mUnk_0e4c = 4;
-                mUnk_87a0.mUnk_0e50 = 8;
-                mUnk_87a0.mUnk_0e52 = 0;
-                mUnk_a312 = 3;
+                mTitleIcon.mUnk_0e4c = 4;
+                mTitleIcon.mUnk_0e50 = 8;
+                mTitleIcon.mUnk_0e52 = 0;
+                mState = 3;
             }
             break;
         case 3:
@@ -13584,7 +13596,7 @@ s32 MenuClearChecker::UpdateMenu() {
 
 void MenuClearChecker::StartMenuClose() {
     FadeOutMenuScreens(this, 1, 0, 10, 0);
-    mUnk_a312 = 4;
+    mState = 4;
 }
 
 s32 MenuClearChecker::IsMenuCloseDone() {
@@ -13597,16 +13609,16 @@ s32 MenuClearChecker::IsMenuCloseDone() {
 }
 
 int MenuClearChecker::IsClearCheckerCloseChosen(int a, int b) {
-    if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) {
+    if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
         if (IsPointInTouchArea(mCloseButton, a, b)) {
             return 1;
         }
     } else {
-        if (GetPressedKeys(&gInputMgr->mUnk_1c) & 2) {
+        if (GetPressedKeys(&gInputMgr->mInput) & 2) {
             return 1;
         }
-        if (GetPressedKeys(&gInputMgr->mUnk_1c) & 8) {
-            mUnk_0014.mUnk_22 = 1;
+        if (GetPressedKeys(&gInputMgr->mInput) & 8) {
+            mUnk_0014.mCloseRequested = 1;
             return 1;
         }
     }
@@ -13682,17 +13694,17 @@ void MenuClearChecker::vfunc_2() {
     QueueCallThreeArgs(gCallQueue, 39, 1, 3, 1);
     QueueCallFourArgs(gCallQueue, 74, 1, 0, 1, 4);
     OpenCompressibleFile(&f, "menubg/menu_record2_R.dat");
-    if (mUnk_874c == 0) {
-        mUnk_874c = AllocBlock(GetClearCheckerBufferSize(&f, 1));
+    if (mRecord2BgFile == 0) {
+        mRecord2BgFile = AllocBlock(GetClearCheckerBufferSize(&f, 1));
     }
-    ReadFileData(&f, mUnk_874c, 0);
-    DC_FlushRange(mUnk_874c, GetFileDataSize(&f));
-    LoadDataFileData(&u, mUnk_874c, GetFileDataSize(&f));
+    ReadFileData(&f, mRecord2BgFile, 0);
+    DC_FlushRange(mRecord2BgFile, GetFileDataSize(&f));
+    LoadDataFileData(&u, mRecord2BgFile, GetFileDataSize(&f));
     b = (BgDesc *) GetDataFileEntry(&u, 0);
-    SetBgScreenEntryCount(&mUnk_8778, 0x800);
-    SetBgScreenMap(&mUnk_8778, &mUnk_6f48[0x800]);
-    InitBg(&mUnk_8778, 2, 0x2c00, 0x20, 0x800);
-    SetupBg(&mUnk_8778, b, 2, 0, 0);
+    SetBgScreenEntryCount(&mRecord2Bg, 0x800);
+    SetBgScreenMap(&mRecord2Bg, &mScreenMaps[0x800]);
+    InitBg(&mRecord2Bg, 2, 0x2c00, 0x20, 0x800);
+    SetupBg(&mRecord2Bg, b, 2, 0, 0);
     QueueCallTwoArgs(gCallQueue, 97, 0, 0);
     if (IsClearCheckerFileOpen(&f) != 0) {
         FS_CloseFile(&f);
@@ -13715,12 +13727,12 @@ void LoadClearCheckerIcons(MenuClearChecker *a) {
     s32 i;
     ClearDataFile(&u);
     InitFile(&f);
-    if (a->mUnk_a2c0 == 0) {
+    if (a->mRecord2IconFile == 0) {
         OpenCompressibleFile(&f, "menu/icon_record2.dat");
-        a->mUnk_a2c0 = AllocBlock(GetClearCheckerBufferSize(&f, 1));
-        ReadFileData(&f, a->mUnk_a2c0, 0);
-        DC_FlushRange(a->mUnk_a2c0, GetFileDataSize(&f));
-        LoadDataFileData(&u, a->mUnk_a2c0, GetFileDataSize(&f));
+        a->mRecord2IconFile = AllocBlock(GetClearCheckerBufferSize(&f, 1));
+        ReadFileData(&f, a->mRecord2IconFile, 0);
+        DC_FlushRange(a->mRecord2IconFile, GetFileDataSize(&f));
+        LoadDataFileData(&u, a->mRecord2IconFile, GetFileDataSize(&f));
         t = GetDataFileEntry(&u, 0);
         p = (CursorObjBase *) new WhitePaletteCursorObj(0x800);
         a->mCloseButton = p;
@@ -13730,31 +13742,31 @@ void LoadClearCheckerIcons(MenuClearChecker *a) {
         SetTouchObjArea(a->mCloseButton, TOUCH_AREA_AT_OBJ, -32, -12, 32, 8);
         a->mCloseButton->mTouchEnabled = 1;
     }
-    if (a->mUnk_a2c4 == 0) {
+    if (a->mRecord1IconFile == 0) {
         OpenCompressibleFile(&f, "menu/icon_record1.dat");
-        a->mUnk_a2c4 = AllocBlock(GetClearCheckerBufferSize(&f, 1));
-        ReadFileData(&f, a->mUnk_a2c4, 0);
-        DC_FlushRange(a->mUnk_a2c4, GetFileDataSize(&f));
-        LoadDataFileData(&u, a->mUnk_a2c4, GetFileDataSize(&f));
+        a->mRecord1IconFile = AllocBlock(GetClearCheckerBufferSize(&f, 1));
+        ReadFileData(&f, a->mRecord1IconFile, 0);
+        DC_FlushRange(a->mRecord1IconFile, GetFileDataSize(&f));
+        LoadDataFileData(&u, a->mRecord1IconFile, GetFileDataSize(&f));
         t = GetDataFileEntry(&u, 0);
         p = (CursorObjBase *) new WhitePaletteCursorObj(0x800);
-        a->mUnk_a2cc[0] = p;
-        func_0208e074(a->mUnk_a2cc[0], t, 0, 0, 2, 1, 0);
-        func_0208e140(a->mUnk_a2cc[0], 112, 64);
-        SetCursorObjAnim(a->mUnk_a2cc[0], 0);
-        SetCursorObjPriority(a->mUnk_a2cc[0], 1, 1);
+        a->mRowObjs[0] = p;
+        func_0208e074(a->mRowObjs[0], t, 0, 0, 2, 1, 0);
+        func_0208e140(a->mRowObjs[0], 112, 64);
+        SetCursorObjAnim(a->mRowObjs[0], 0);
+        SetCursorObjPriority(a->mRowObjs[0], 1, 1);
         PrintClearCheckerValue(a, 0, 0);
         for (i = 1; i < 4; i++) {
-            q = (CursorObjBase *) new WhitePaletteCursorObj(*a->mUnk_a2cc[0]);
-            a->mUnk_a2cc[i] = q;
-            func_0208e140(a->mUnk_a2cc[i], 112, i * 48 + 64);
-            SetCursorObjAnim(a->mUnk_a2cc[i], i);
+            q = (CursorObjBase *) new WhitePaletteCursorObj(*a->mRowObjs[0]);
+            a->mRowObjs[i] = q;
+            func_0208e140(a->mRowObjs[i], 112, i * 48 + 64);
+            SetCursorObjAnim(a->mRowObjs[i], i);
             PrintClearCheckerValue(a, i, i);
         }
     }
     PrintClearCheckerButtonLabel(a);
-    a->mUnk_a2dc.func_v0();
-    func_0208dc04(&a->mUnk_a2dc, 16, 0);
+    a->mScrollBar.func_v0();
+    func_0208dc04(&a->mScrollBar, 16, 0);
     if (IsClearCheckerFileOpen(&f) != 0) {
         FS_CloseFile(&f);
     }
@@ -13771,18 +13783,18 @@ void LoadClearCheckerBg(MenuClearChecker *a) {
     ClearDataFile(&u);
     InitFile(&f);
     OpenCompressibleFile(&f, "menubg/menu_record1_R.dat");
-    if (a->mUnk_8748 == 0) {
-        a->mUnk_8748 = AllocBlock(GetClearCheckerBufferSize(&f, 1));
+    if (a->mRecord1BgFile == 0) {
+        a->mRecord1BgFile = AllocBlock(GetClearCheckerBufferSize(&f, 1));
     }
-    ReadFileData(&f, a->mUnk_8748, 0);
-    DC_FlushRange(a->mUnk_8748, GetFileDataSize(&f));
-    LoadDataFileData(&u, a->mUnk_8748, GetFileDataSize(&f));
+    ReadFileData(&f, a->mRecord1BgFile, 0);
+    DC_FlushRange(a->mRecord1BgFile, GetFileDataSize(&f));
+    LoadDataFileData(&u, a->mRecord1BgFile, GetFileDataSize(&f));
     b = (BgDesc *) GetDataFileEntry(&u, 0);
     b->mChars->mSize = 0xb20;
-    SetBgScreenEntryCount(&a->mUnk_8750, 0x400);
-    SetBgScreenMap(&a->mUnk_8750, &a->mUnk_6f48);
-    InitBg(&a->mUnk_8750, 1, 0x2c00, 0x20, 0x400);
-    SetupBg(&a->mUnk_8750, b, 1, 0, 0);
+    SetBgScreenEntryCount(&a->mRecord1Bg, 0x400);
+    SetBgScreenMap(&a->mRecord1Bg, &a->mScreenMaps);
+    InitBg(&a->mRecord1Bg, 1, 0x2c00, 0x20, 0x400);
+    SetupBg(&a->mRecord1Bg, b, 1, 0, 0);
     QueueCallOneArg(gCallQueue, 86, 0);
     PrintClearCheckerTitle(a);
     ActivateBgHandle(&(BgHandle &) *a);
@@ -13794,34 +13806,34 @@ void LoadClearCheckerBg(MenuClearChecker *a) {
 void PrintClearCheckerTitle(MenuClearChecker *a) {
     FontHolder *g;
     u32 *p;
-    SetTextBuffer(&a->mUnk_6f24, 12, 2, &a->mUnk_4524);
+    SetTextBuffer(&a->mTextPrinter, 12, 2, &a->mTitleTextPixels);
     g = LoadClearCheckerFont();
-    SetTextFont(&a->mUnk_6f24, g->mFont);
-    a->mUnk_6f24.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
-    SetTextColors(&a->mUnk_6f24, 1, 14, 13);
-    SetTextStart(&a->mUnk_6f24, 0, 0);
-    SetTextSpacing(&a->mUnk_6f24, 0, 2);
-    ClearTextBuffer(&a->mUnk_6f24);
-    PrintTextCentered(&a->mUnk_6f24, GetKindText(gMessageTextMgr, 22, 0xd40012));
-    DC_FlushRange(a->mUnk_6f24.mPixels, a->mUnk_6f24.mPixelsSize);
-    p = a->mUnk_6f24.mPixels;
-    LoadBG1Char(p, GetBlockOffset(GetBgCharsBlock(&a->mUnk_8750)) + 0xb20, a->mUnk_6f24.mPixelsSize);
+    SetTextFont(&a->mTextPrinter, g->mFont);
+    a->mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
+    SetTextColors(&a->mTextPrinter, 1, 14, 13);
+    SetTextStart(&a->mTextPrinter, 0, 0);
+    SetTextSpacing(&a->mTextPrinter, 0, 2);
+    ClearTextBuffer(&a->mTextPrinter);
+    PrintTextCentered(&a->mTextPrinter, GetKindText(gMessageTextMgr, 22, 0xd40012));
+    DC_FlushRange(a->mTextPrinter.mPixels, a->mTextPrinter.mPixelsSize);
+    p = a->mTextPrinter.mPixels;
+    LoadBG1Char(p, GetBlockOffset(GetBgCharsBlock(&a->mRecord1Bg)) + 0xb20, a->mTextPrinter.mPixelsSize);
 }
 
 void PrintClearCheckerButtonLabel(MenuClearChecker *a) {
     FontHolder *g;
-    SetTextBuffer(&a->mUnk_6f24, 4, 2, &a->mUnk_4824);
+    SetTextBuffer(&a->mTextPrinter, 4, 2, &a->mCloseTextPixels);
     g = LoadClearCheckerFont();
-    SetTextFont(&a->mUnk_6f24, g->mFont);
-    a->mUnk_6f24.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
-    SetTextColors(&a->mUnk_6f24, 1, 2, 0);
-    SetTextStart(&a->mUnk_6f24, 0, 0);
-    SetTextSpacing(&a->mUnk_6f24, 0, 2);
-    ClearTextBuffer(&a->mUnk_6f24);
-    PrintTextCentered(&a->mUnk_6f24, GetKindText(gMessageTextMgr, 22, 0xd40013));
-    DC_FlushRange(a->mUnk_6f24.mPixels, a->mUnk_6f24.mPixelsSize);
-    QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) a->mUnk_6f24.mPixels,
-                      a->mCloseButton->mCharsVram->mBlock->mStart + 0x480, a->mUnk_6f24.mPixelsSize);
+    SetTextFont(&a->mTextPrinter, g->mFont);
+    a->mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
+    SetTextColors(&a->mTextPrinter, 1, 2, 0);
+    SetTextStart(&a->mTextPrinter, 0, 0);
+    SetTextSpacing(&a->mTextPrinter, 0, 2);
+    ClearTextBuffer(&a->mTextPrinter);
+    PrintTextCentered(&a->mTextPrinter, GetKindText(gMessageTextMgr, 22, 0xd40013));
+    DC_FlushRange(a->mTextPrinter.mPixels, a->mTextPrinter.mPixelsSize);
+    QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) a->mTextPrinter.mPixels,
+                      a->mCloseButton->mCharsVram->mBlock->mStart + 0x480, a->mTextPrinter.mPixelsSize);
 }
 
 void PrintClearCheckerValue(MenuClearChecker *a, int b, signed char c) {
@@ -13838,7 +13850,7 @@ void PrintClearCheckerValue(MenuClearChecker *a, int b, signed char c) {
         }
     }
     v = 0;
-    t = data_020ea6d4[c].mUnk_0c;
+    t = data_020ea6d4[c].mStatId;
     if (t != 0) {
         u32 k = t & 0x0f000000;
         switch (k) {
@@ -13875,36 +13887,36 @@ void PrintClearCheckerValue(MenuClearChecker *a, int b, signed char c) {
                 break;
         }
     }
-    m = data_020ea6d4[c].mUnk_08;
+    m = data_020ea6d4[c].mValueMax;
     if (v > m) {
         v = m;
     }
     gMessageTextMgr->mNumber1 = v;
     n = GetClearCheckerRowOffset(b);
     n = GetClearCheckerLabelOffset(n);
-    SetTextBuffer(&a->mUnk_6f24, 24, 2, &a->mUnk_4924 + (n >> 2));
-    SetTextFont(&a->mUnk_6f24, LoadClearCheckerFont()->mFont);
-    SetTextColors(&a->mUnk_6f24, 1, 2, 0);
-    a->mUnk_6f24.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
-    SetTextStart(&a->mUnk_6f24, 0, 0);
-    ClearTextBuffer(&a->mUnk_6f24);
-    PrintTextCentered(&a->mUnk_6f24, GetKindText(gMessageTextMgr, 19, data_020ea6d4[c].mUnk_00));
-    DC_FlushRange(a->mUnk_6f24.mPixels, a->mUnk_6f24.mPixelsSize);
-    QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) a->mUnk_6f24.mPixels,
-                      n + a->mUnk_a2cc[0]->mCharsVram->mBlock->mStart, a->mUnk_6f24.mPixelsSize);
+    SetTextBuffer(&a->mTextPrinter, 24, 2, &a->mRowTextPixels + (n >> 2));
+    SetTextFont(&a->mTextPrinter, LoadClearCheckerFont()->mFont);
+    SetTextColors(&a->mTextPrinter, 1, 2, 0);
+    a->mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
+    SetTextStart(&a->mTextPrinter, 0, 0);
+    ClearTextBuffer(&a->mTextPrinter);
+    PrintTextCentered(&a->mTextPrinter, GetKindText(gMessageTextMgr, 19, data_020ea6d4[c].mTitleTextId));
+    DC_FlushRange(a->mTextPrinter.mPixels, a->mTextPrinter.mPixelsSize);
+    QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) a->mTextPrinter.mPixels,
+                      n + a->mRowObjs[0]->mCharsVram->mBlock->mStart, a->mTextPrinter.mPixelsSize);
     b = b * 0x4c + 0x30;
     n2 = b;
     n2 <<= 5;
-    SetTextBuffer(&a->mUnk_6f24, 14, 2, &a->mUnk_4924 + (n2 >> 2));
-    SetTextFont(&a->mUnk_6f24, LoadClearCheckerFont()->mFont);
-    SetTextColors(&a->mUnk_6f24, 1, 2, 0);
-    a->mUnk_6f24.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
-    SetTextStart(&a->mUnk_6f24, 0, 0);
-    ClearTextBuffer(&a->mUnk_6f24);
-    PrintTextRightAligned(&a->mUnk_6f24, GetKindText(gMessageTextMgr, 19, data_020ea6d4[c].mUnk_04));
-    DC_FlushRange(a->mUnk_6f24.mPixels, a->mUnk_6f24.mPixelsSize);
-    QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) a->mUnk_6f24.mPixels,
-                      n2 + a->mUnk_a2cc[0]->mCharsVram->mBlock->mStart, a->mUnk_6f24.mPixelsSize);
+    SetTextBuffer(&a->mTextPrinter, 14, 2, &a->mRowTextPixels + (n2 >> 2));
+    SetTextFont(&a->mTextPrinter, LoadClearCheckerFont()->mFont);
+    SetTextColors(&a->mTextPrinter, 1, 2, 0);
+    a->mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
+    SetTextStart(&a->mTextPrinter, 0, 0);
+    ClearTextBuffer(&a->mTextPrinter);
+    PrintTextRightAligned(&a->mTextPrinter, GetKindText(gMessageTextMgr, 19, data_020ea6d4[c].mValueTextId));
+    DC_FlushRange(a->mTextPrinter.mPixels, a->mTextPrinter.mPixelsSize);
+    QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) a->mTextPrinter.mPixels,
+                      n2 + a->mRowObjs[0]->mCharsVram->mBlock->mStart, a->mTextPrinter.mPixelsSize);
 }
 
 static inline BOOL IsDictionaryFileOpen(CompressibleFile *file) {
@@ -13985,13 +13997,13 @@ MenuDictionary::MenuDictionary(const Unk020737c8D &a)
     LoadDictionaryZitenBg(this);
     LoadDictionaryBgs(this);
     LoadDictionaryIcons(this);
-    mScroll = data_020f4724->mUnk_2dd;
+    mScroll = data_020f4724->mDictionaryScroll;
     SetDictionaryView(this, 0);
 }
 
 MenuDictionary::~MenuDictionary() {
     CursorObjBase *p;
-    data_020f4724->mUnk_2dd = mScroll;
+    data_020f4724->mDictionaryScroll = mScroll;
     DeleteDictionaryRowButtons(this);
     DeleteDictionaryArrows(this);
     p = mCloseButton;
@@ -14068,8 +14080,8 @@ void MenuDictionary::ReleaseBg() {
 }
 
 s32 MenuDictionary::UpdateMenu() {
-    u16 b = gInputMgr->mUnk_1c.mTouchX;
-    u16 c = gInputMgr->mUnk_1c.mTouchY;
+    u16 b = gInputMgr->mInput.mTouchX;
+    u16 c = gInputMgr->mInput.mTouchY;
     if (mView == 0) {
         return UpdateDictionaryList(b, c);
     } else {
@@ -14105,7 +14117,7 @@ void LoadDictionaryData(MenuDictionary *a) {
         ReadFileData(&f, a->mDictionaryCsvFile, 0);
         DC_FlushRange(a->mDictionaryCsvFile, GetFileDataSize(&f));
         LoadDataFileData(&u, a->mDictionaryCsvFile, GetFileDataSize(&f));
-        a->mEntries = (Unk020737c8B *) FindDataFileEntry(&u, "dictionary_param");
+        a->mEntries = (DictionaryEntry *) FindDataFileEntry(&u, "dictionary_param");
         if (IsDictionaryFileOpen(&f) != 0) {
             FS_CloseFile(&f);
         }
@@ -14771,7 +14783,7 @@ s32 GetTouchedDictionaryRow(MenuDictionary *a, u16 b, u16 c) {
     s32 d = -1;
     s32 i;
     for (i = 0; i < 5; i++) {
-        if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) {
+        if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
             if (IsPointInTouchArea(a->mRowButtons[(a->mScroll + i) % 6], b, c)) {
                 d = i;
             }
@@ -14781,16 +14793,16 @@ s32 GetTouchedDictionaryRow(MenuDictionary *a, u16 b, u16 c) {
 }
 
 s32 IsDictionaryCloseChosen(MenuDictionary *a, u16 b, u16 c) {
-    if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) {
+    if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
         if (IsPointInTouchArea(a->mCloseButton, b, c)) {
             return 1;
         }
     } else {
-        if (GetPressedKeys(&gInputMgr->mUnk_1c) & 2) {
+        if (GetPressedKeys(&gInputMgr->mInput) & 2) {
             return 1;
         }
-        if (GetPressedKeys(&gInputMgr->mUnk_1c) & 8) {
-            a->mUnk_0014.mUnk_22 = 1;
+        if (GetPressedKeys(&gInputMgr->mInput) & 8) {
+            a->mUnk_0014.mCloseRequested = 1;
             return 1;
         }
     }
@@ -14800,17 +14812,17 @@ s32 IsDictionaryCloseChosen(MenuDictionary *a, u16 b, u16 c) {
 s32 GetDictionaryArrowInput(MenuDictionary *a, u16 b, u16 c) {
     s32 d = -1;
     s32 i;
-    if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) {
+    if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
         for (i = 0; i < 2; i++) {
-            if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) {
+            if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
                 if (IsPointInTouchArea(a->mArrowButtons[i], b, c)) {
                     d = i;
                 }
             }
         }
-    } else if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x10) {
+    } else if (GetPressedKeys(&gInputMgr->mInput) & 0x10) {
         d = 0;
-    } else if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x20) {
+    } else if (GetPressedKeys(&gInputMgr->mInput) & 0x20) {
         d = 1;
     }
     return d;
@@ -14835,7 +14847,7 @@ s32 MenuDictionary::UpdateDictionaryList(u16 a, u16 b) {
             for (i = 0; i < 6; i++) {
                 m = (k + i) % 6;
                 PrintDictionaryRow(this, m,
-                                   GetKindText(gMessageTextMgr, 18, mEntries[mListEntries[mScroll + i]].mUnk_02));
+                                   GetKindText(gMessageTextMgr, 18, mEntries[mListEntries[mScroll + i]].mTitleTextId));
                 func_0208e020(mRowButtons[m], 0);
                 func_0208e140(mRowButtons[m], GetObjX(mRowButtons[0]), i * 30 + 49);
                 SetObjParked(mRowMarkObjs[m],
@@ -14848,8 +14860,8 @@ s32 MenuDictionary::UpdateDictionaryList(u16 a, u16 b) {
             } else {
                 func_0208dc04(&mScrollBar, 0, 0);
             }
-            PrintDictionaryListText(this, GetKindText(gMessageTextMgr, 18, mEntries->mUnk_06));
-            LoadDictionaryPicture(this, mEntries->mUnk_01);
+            PrintDictionaryListText(this, GetKindText(gMessageTextMgr, 18, mEntries->mListTextId));
+            LoadDictionaryPicture(this, mEntries->mPictureIndex);
             reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1600;
             reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffffe0ff) | 0x600;
             FadeInMainScreen(this, 10);
@@ -14890,7 +14902,7 @@ s32 MenuDictionary::UpdateDictionaryList(u16 a, u16 b) {
                                 m = (mScroll + i) % 6;
                                 PrintDictionaryRow(
                                     this, m,
-                                    GetKindText(gMessageTextMgr, 18, mEntries[mListEntries[mScroll + i]].mUnk_02));
+                                    GetKindText(gMessageTextMgr, 18, mEntries[mListEntries[mScroll + i]].mTitleTextId));
                                 func_0208e020(mRowButtons[m], 0);
                                 func_0208e140(mRowButtons[m], GetObjX(mRowButtons[0]), i * 30 + 49);
                                 func_0208e468(mRowButtons[m], GetObjX(mRowButtons[i]), (i - 1) * 30 + 49, 0, 10);
@@ -14902,7 +14914,7 @@ s32 MenuDictionary::UpdateDictionaryList(u16 a, u16 b) {
                             }
                         } else {
                             PrintDictionaryRow(
-                                this, n, GetKindText(gMessageTextMgr, 18, mEntries[mListEntries[v6 + 5]].mUnk_02));
+                                this, n, GetKindText(gMessageTextMgr, 18, mEntries[mListEntries[v6 + 5]].mTitleTextId));
                             SetObjParked(
                                 mRowMarkObjs[n],
                                 IsDictionaryEntryUnread(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0],
@@ -14930,7 +14942,7 @@ s32 MenuDictionary::UpdateDictionaryList(u16 a, u16 b) {
                                 m = (mScroll + i) % 6;
                                 PrintDictionaryRow(
                                     this, m,
-                                    GetKindText(gMessageTextMgr, 18, mEntries[mListEntries[mScroll + i]].mUnk_02));
+                                    GetKindText(gMessageTextMgr, 18, mEntries[mListEntries[mScroll + i]].mTitleTextId));
                                 func_0208e020(mRowButtons[m], 0);
                                 func_0208e140(mRowButtons[m], GetObjX(mRowButtons[0]), (i - 1) * 30 + 49);
                                 func_0208e468(mRowButtons[m], GetObjX(mRowButtons[i]), i * 30 + 49, 0, 10);
@@ -14942,7 +14954,7 @@ s32 MenuDictionary::UpdateDictionaryList(u16 a, u16 b) {
                             }
                         } else {
                             PrintDictionaryRow(
-                                this, n, GetKindText(gMessageTextMgr, 18, mEntries[mListEntries[v6 - 1]].mUnk_02));
+                                this, n, GetKindText(gMessageTextMgr, 18, mEntries[mListEntries[v6 - 1]].mTitleTextId));
                             func_0208e140(mRowButtons[n], (s16) GetDictionaryRowButtonX(mRowButtons[0]), 19);
                             SetObjParked(
                                 mRowMarkObjs[n],
@@ -14983,7 +14995,7 @@ s32 MenuDictionary::UpdateDictionaryList(u16 a, u16 b) {
                 mDictionaryFgm.Play(29);
                 mState = 3;
             } else {
-                if (IsDictionaryCloseChosen(this, a, b) != 0 || mUnk_0014.mUnk_22 == 1) {
+                if (IsDictionaryCloseChosen(this, a, b) != 0 || mUnk_0014.mCloseRequested == 1) {
                     func_0208df44(mCloseButton, 0, 2, 1, 0, 0);
                     mDictionaryFgm.Play(32);
                     mState = 5;
@@ -15002,7 +15014,7 @@ s32 MenuDictionary::UpdateDictionaryList(u16 a, u16 b) {
                 if (IsSubScreenFadeDone(this) != 0) {
                     DeleteDictionaryRowButtons(this);
                     mScrollBar.func_v1(1);
-                    SetDictionaryView(this, mEntries[mEntryIndex].mUnk_00);
+                    SetDictionaryView(this, mEntries[mEntryIndex].mView);
                 }
             }
             break;
@@ -15035,9 +15047,9 @@ inline BgMgr::~BgMgr() {
 s32 UpdateDictionaryEntry(MenuDictionary *a, u16 b, u16 c) {
     switch (a->mState) {
         case 0:
-            PrintDictionaryBody(a, GetKindText(gMessageTextMgr, 18, a->mEntries[a->mEntryIndex].mUnk_04));
-            PrintDictionaryTitle(a, GetKindText(gMessageTextMgr, 18, a->mEntries[a->mEntryIndex].mUnk_02));
-            LoadDictionaryPicture(a, a->mEntries[a->mEntryIndex].mUnk_01);
+            PrintDictionaryBody(a, GetKindText(gMessageTextMgr, 18, a->mEntries[a->mEntryIndex].mBodyTextId));
+            PrintDictionaryTitle(a, GetKindText(gMessageTextMgr, 18, a->mEntries[a->mEntryIndex].mTitleTextId));
+            LoadDictionaryPicture(a, a->mEntries[a->mEntryIndex].mPictureIndex);
             CreateDictionaryArrows(a);
             reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffffe0ff) | 0x400;
             FadeInMainScreen(a, 10);
@@ -15098,7 +15110,7 @@ s32 UpdateDictionaryEntry(MenuDictionary *a, u16 b, u16 c) {
                     SetDictionaryEntryRead(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0],
                                            a->mEntryIndex);
                     DeleteDictionaryArrows(a);
-                    SetDictionaryView(a, a->mEntries[a->mEntryIndex].mUnk_00);
+                    SetDictionaryView(a, a->mEntries[a->mEntryIndex].mView);
                 }
             }
             break;
@@ -15138,10 +15150,10 @@ MenuMgr::MenuMgr()
     HeapView *e;
     HeapView *g;
     mUnk_2d0 = 0;
-    mUnk_2d4 = 1;
-    mUnk_2d8 = 46;
-    mUnk_2dc = 0;
-    mUnk_2dd = 0;
+    mListKind = 1;
+    mListFilter = 46;
+    mYesChosen = 0;
+    mDictionaryScroll = 0;
     data_020f4724 = this;
     ClearMenuYesChosen(this);
     SetLineScrollEnabled(gLineScrollMgr, 1);
@@ -15149,8 +15161,8 @@ MenuMgr::MenuMgr()
     LoadHpGaugeFiles(&mUnk_0b4);
     func_0208ce24(&mUnk_208);
     func_02070750(this);
-    ClearMenuParams(&mUnk_2ac);
-    mUnk_2ac.mUnk_1f = 1;
+    ClearMenuParams(&mParams);
+    mParams.mUnk_1f = 1;
     e = (HeapView *) &mUnk_004;
     f = ExchangeWord(&gHeapMgr->mCurrentHeap, &e);
     if (mUnk_0a8 == 0) {
@@ -15234,15 +15246,15 @@ void func_02070fc4(MenuMgr *a, s32 b) {
         a->mUnk_09c->func_v8(&c);
         delete a->mUnk_09c;
         a->mUnk_09c = 0;
-        a->mUnk_2ac.mUnk_1e = c.mUnk_1e;
-        a->mUnk_2ac.mUnk_1f = c.mUnk_1f;
-        a->mUnk_2ac.mUnk_08 = c.mUnk_08;
-        a->mUnk_2ac.mUnk_0a = c.mUnk_0a;
-        a->mUnk_2ac.mUnk_22 = c.mUnk_22;
-        a->mUnk_2ac.mUnk_14 = c.mUnk_14;
-        a->mUnk_2ac.mUnk_18 = c.mUnk_18;
+        a->mParams.mUnk_1e = c.mUnk_1e;
+        a->mParams.mUnk_1f = c.mUnk_1f;
+        a->mParams.mUnk_08 = c.mUnk_08;
+        a->mParams.mUnk_0a = c.mUnk_0a;
+        a->mParams.mCloseRequested = c.mCloseRequested;
+        a->mParams.mCaptureSpeciesNo = c.mCaptureSpeciesNo;
+        a->mParams.mCaptureCharacterId = c.mCaptureCharacterId;
     }
-    func_02070c90(a, b, a->mUnk_2ac);
+    func_02070c90(a, b, a->mParams);
 }
 
 void func_02070c90(MenuMgr *a, s32 b, const Unk020737c8D &c) {
@@ -15329,25 +15341,25 @@ void func_02070c90(MenuMgr *a, s32 b, const Unk020737c8D &c) {
 }
 
 void func_02070c74(MenuMgr *a, s32 b) {
-    a->mUnk_2ac.mUnk_00 = b;
-    a->mUnk_2ac.mUnk_1d = 0;
+    a->mParams.mMapId = b;
+    a->mParams.mReturnMenuId = 0;
     func_0207107c(a, 2);
 }
 
 void func_02070c4c(MenuMgr *a, s32 b) {
-    a->mUnk_2ac.mUnk_00 = b;
-    a->mUnk_2ac.mUnk_1d = 0;
+    a->mParams.mMapId = b;
+    a->mParams.mReturnMenuId = 0;
     func_02070aac(a, 15, 128, 96, 0);
 }
 
 void func_02070bfc(MenuMgr *a) {
     if (a->mUnk_0a0 != 3) {
-        a->mUnk_2ac.mUnk_08 = 24;
-        a->mUnk_2ac.mUnk_0a = -32;
-        a->mUnk_2ac.mUnk_20 = 0;
-        a->mUnk_2ac.mUnk_21 = 0;
-        a->mUnk_2ac.mUnk_1d = 0;
-        a->mUnk_2ac.mUnk_22 = 0;
+        a->mParams.mUnk_08 = 24;
+        a->mParams.mUnk_0a = -32;
+        a->mParams.mDetailsHidden = 0;
+        a->mParams.mPokeIconOnly = 0;
+        a->mParams.mReturnMenuId = 0;
+        a->mParams.mCloseRequested = 0;
         func_0207107c(a, 3);
     }
 }
@@ -15356,17 +15368,17 @@ void func_02070aac(MenuMgr *a, s32 b, s32 c, s32 d, u8 e) {
     if (a->mUnk_0a0 == 3) {
         return;
     }
-    a->mUnk_2ac.mUnk_04 = c;
-    a->mUnk_2ac.mUnk_06 = d;
-    a->mUnk_2ac.mUnk_08 = 24;
-    a->mUnk_2ac.mUnk_0a = -32;
-    a->mUnk_2ac.mUnk_20 = 0;
-    a->mUnk_2ac.mUnk_21 = e;
-    a->mUnk_2ac.mUnk_1d = 0;
-    a->mUnk_2ac.mUnk_22 = 0;
+    a->mParams.mUnk_04 = c;
+    a->mParams.mUnk_06 = d;
+    a->mParams.mUnk_08 = 24;
+    a->mParams.mUnk_0a = -32;
+    a->mParams.mDetailsHidden = 0;
+    a->mParams.mPokeIconOnly = e;
+    a->mParams.mReturnMenuId = 0;
+    a->mParams.mCloseRequested = 0;
     switch (b) {
         case 1:
-            a->mUnk_08c.Play(29);
+            a->mFgm.Play(29);
             ClearMenuYesChosen(a);
             func_02070788(a);
             func_020707c8(a);
@@ -15411,8 +15423,8 @@ void func_02070aac(MenuMgr *a, s32 b, s32 c, s32 d, u8 e) {
             if (a->mUnk_0a0 == 2) {
                 a->mUnk_09c->OpenMenuIconSet(29);
             } else {
-                func_02070c74(a, a->mUnk_2ac.mUnk_00);
-                a->mUnk_2ac.mUnk_1d = 29;
+                func_02070c74(a, a->mParams.mMapId);
+                a->mParams.mReturnMenuId = 29;
             }
             break;
     }
@@ -15425,16 +15437,16 @@ void func_02070a8c(MenuMgr *a, s32 b, s32 c, s32 d, u8 e) {
 }
 
 void func_020709e4(MenuMgr *a, s32 b, s32 c, s32 d, u8 e) {
-    a->mUnk_2ac.mUnk_10 = c;
-    a->mUnk_2ac.mUnk_0c = d;
-    a->mUnk_2ac.mUnk_20 = e;
-    a->mUnk_2ac.mUnk_21 = 0;
-    a->mUnk_2ac.mUnk_04 = 128;
-    a->mUnk_2ac.mUnk_06 = 96;
-    a->mUnk_2ac.mUnk_08 = 24;
-    a->mUnk_2ac.mUnk_0a = -32;
-    a->mUnk_2ac.mUnk_1d = 0;
-    a->mUnk_2ac.mUnk_22 = 0;
+    a->mParams.mSpecies = c;
+    a->mParams.mEntryNo = d;
+    a->mParams.mDetailsHidden = e;
+    a->mParams.mPokeIconOnly = 0;
+    a->mParams.mUnk_04 = 128;
+    a->mParams.mUnk_06 = 96;
+    a->mParams.mUnk_08 = 24;
+    a->mParams.mUnk_0a = -32;
+    a->mParams.mReturnMenuId = 0;
+    a->mParams.mCloseRequested = 0;
     switch (b) {
         case 3:
             func_0207107c(a, 14);
@@ -15452,7 +15464,7 @@ void func_020709e4(MenuMgr *a, s32 b, s32 c, s32 d, u8 e) {
 }
 
 void func_020709c4(MenuMgr *a, s32 b) {
-    a->mUnk_2ac.mUnk_1c = b;
+    a->mParams.mTrialIndex = b;
     func_02070aac(a, 11, 128, 96, 0);
 }
 
@@ -15632,7 +15644,7 @@ void func_02070700(MenuMgr *a, s32 b, s32 c) {
 }
 
 void ClearMenuYesChosen(MenuMgr *a) {
-    a->mUnk_2dc = 0;
+    a->mYesChosen = 0;
 }
 
 void func_02070578(MenuMgr *a, s32 b, s32 c) {
@@ -15768,7 +15780,7 @@ void func_02070208(MenuMgr *a, s32 b, s32 c) {
             }
             func_0208de00(a->mUnk_0a8, 3);
         } else if (a->mUnk_0b0 != 0 && a->mUnk_0b0 == b && c == 0) {
-        } else if (a->mUnk_2ac.mUnk_0c == 46) {
+        } else if (a->mParams.mEntryNo == 46) {
             func_0208de18(a->mUnk_0a8, "pz/haganeil_z.dat", 1);
         } else {
             void *f = GetMenuYakumonoPictureFileName(gYakumonoCsv, b);
@@ -15851,22 +15863,22 @@ inline s32 MenuBase::GetMenuPick(s32 a, s32 b) {
 }
 
 inline void MenuBase::func_v8(Unk020737c8D *b) {
-    b->mUnk_00 = mUnk_0014.mUnk_00;
+    b->mMapId = mUnk_0014.mMapId;
     b->mUnk_04 = mUnk_0014.mUnk_04;
     b->mUnk_06 = mUnk_0014.mUnk_06;
     b->mUnk_08 = mUnk_0014.mUnk_08;
     b->mUnk_0a = mUnk_0014.mUnk_0a;
-    b->mUnk_0c = mUnk_0014.mUnk_0c;
-    b->mUnk_10 = mUnk_0014.mUnk_10;
-    b->mUnk_14 = mUnk_0014.mUnk_14;
-    b->mUnk_18 = mUnk_0014.mUnk_18;
-    b->mUnk_1c = mUnk_0014.mUnk_1c;
-    b->mUnk_1d = mUnk_0014.mUnk_1d;
+    b->mEntryNo = mUnk_0014.mEntryNo;
+    b->mSpecies = mUnk_0014.mSpecies;
+    b->mCaptureSpeciesNo = mUnk_0014.mCaptureSpeciesNo;
+    b->mCaptureCharacterId = mUnk_0014.mCaptureCharacterId;
+    b->mTrialIndex = mUnk_0014.mTrialIndex;
+    b->mReturnMenuId = mUnk_0014.mReturnMenuId;
     b->mUnk_1e = mUnk_0014.mUnk_1e;
     b->mUnk_1f = mUnk_0014.mUnk_1f;
-    b->mUnk_20 = mUnk_0014.mUnk_20;
-    b->mUnk_21 = mUnk_0014.mUnk_21;
-    b->mUnk_22 = mUnk_0014.mUnk_22;
+    b->mDetailsHidden = mUnk_0014.mDetailsHidden;
+    b->mPokeIconOnly = mUnk_0014.mPokeIconOnly;
+    b->mCloseRequested = mUnk_0014.mCloseRequested;
 }
 
 inline s32 MenuBase::GetMenuExitChoice() {
@@ -15890,7 +15902,7 @@ s32 MenuContest::GetMenuChoice() {
 }
 
 s32 MenuContest::IsMenuChoiceOpen() {
-    return func_0208e8e8(&mUnk_13c4);
+    return func_0208e8e8(&mYesNoIcons);
 }
 
 void MenuContest::ShowMenuEscapeIcons() {}
@@ -15928,7 +15940,7 @@ s32 MenuFile::func_v6() {
 void MenuFile::DrawMenu() {}
 
 s32 MenuPokemonBase::IsMenuChoiceOpen() {
-    return mUnk_5fbd;
+    return mChoiceOpen;
 }
 
 s32 MenuPokemonBase::GetMenuChoice() {

@@ -260,8 +260,8 @@ void StartTrialSuccess(Trial *trial) {
         trial->mEndTimer = 30;
     }
     trial->mMap->func_v79();
-    gInputMgr->mUnk_1c.mKeysDisabled = 1;
-    gInputMgr->mUnk_54.mKeysDisabled = 1;
+    gInputMgr->mInput.mKeysDisabled = 1;
+    gInputMgr->mCaptureLineInput.mKeysDisabled = 1;
 }
 
 void StartTrialFailure(Trial *trial) {
@@ -313,14 +313,14 @@ u8 UpdateQuitPrompt(Trial *trial) {
             }
             trial->mMap->func_v79();
             result = QUIT_PROMPT_OPENING;
-            gInputMgr->mUnk_54.mKeysDisabled = TRUE;
+            gInputMgr->mCaptureLineInput.mKeysDisabled = TRUE;
             trial->mQuitStateFrames = 0;
             trial->mQuitState = QUIT_STATE_OPENING;
             break;
         case QUIT_STATE_OPENING:
             if (IsTrialQuitAllowed(trial) == 0) {
                 InputMgr *input = gInputMgr;
-                Unk02001af4 *state = &input->mUnk_54;
+                Unk02001af4 *state = &input->mCaptureLineInput;
                 result = 0;
                 state->mDisabled = result;
                 state->mKeysDisabled = state->mDisabled;
@@ -349,7 +349,7 @@ u8 UpdateQuitPrompt(Trial *trial) {
                 }
                 SetVolumeLimit(gModeMgr, 127);
                 input = gInputMgr;
-                state = &input->mUnk_54;
+                state = &input->mCaptureLineInput;
                 result = 0;
                 state->mDisabled = result;
                 state->mKeysDisabled = state->mDisabled;
@@ -382,7 +382,7 @@ u8 UpdateQuitPrompt(Trial *trial) {
             break;
         case QUIT_STATE_QUIT: {
             InputMgr *input = gInputMgr;
-            Unk02001af4 *state = &input->mUnk_54;
+            Unk02001af4 *state = &input->mCaptureLineInput;
             state->mDisabled = result;
             state->mKeysDisabled = state->mDisabled;
             trial->mEndRequested = TRUE;
@@ -395,7 +395,7 @@ u8 UpdateQuitPrompt(Trial *trial) {
                 InputMgr *input;
                 SetVolumeLimit(gModeMgr, 127);
                 input = gInputMgr;
-                state = &input->mUnk_54;
+                state = &input->mCaptureLineInput;
                 state->mDisabled = FALSE;
                 state->mKeysDisabled = state->mDisabled;
                 trial->mQuitState = QUIT_STATE_NONE;

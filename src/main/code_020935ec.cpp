@@ -417,9 +417,9 @@ void func_02093704(Yakumono *yakumono, s32 partyIndex) {
     }
     player = &gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[partyIndex]];
     NopRecordYakumonoReaction(player, yakumono->GetNoInKind());
-    if (yakumono->mYakumonoData != 0 && yakumono->mYakumonoData->mUnk_00 != 0) {
+    if (yakumono->mYakumonoData != 0 && yakumono->mYakumonoData->mSecondYakumonoId != 0) {
         NopRecordYakumonoReaction(&gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[partyIndex]],
-                                  yakumono->mYakumonoData->mUnk_00);
+                                  yakumono->mYakumonoData->mSecondYakumonoId);
     }
 }
 

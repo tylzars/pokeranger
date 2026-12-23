@@ -370,9 +370,9 @@ FactoryBase *ModeDistselect::UpdateMode() {
             if (IsDistselectPlayerMoving(&mHeroIcon) == 0) {
                 if (IsDistselectPlayerMoving(&mHeroineIcon) == 0) {
                     if (IsMessageWindowBusy(6) == 0) {
-                        if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0) {
-                            s32 x = gInputMgr->mUnk_1c.mTouchX;
-                            s32 y = gInputMgr->mUnk_1c.mTouchY;
+                        if ((GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) {
+                            s32 x = gInputMgr->mInput.mTouchX;
+                            s32 y = gInputMgr->mInput.mTouchY;
                             if (y >= 26 && y <= 126) {
                                 if (x >= 48 && x < 116) {
                                     mState = 3;
@@ -405,7 +405,7 @@ FactoryBase *ModeDistselect::UpdateMode() {
             break;
         case 4:
             if (func_0208e8bc(&mPromptButtons) != 0) {
-                s32 choice = GetPromptButton(gInputMgr->mUnk_1c.mTouchX, gInputMgr->mUnk_1c.mTouchY);
+                s32 choice = GetPromptButton(gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
                 switch (choice) {
                     case 14:
                         mFgmHandle.Play(0x22);
@@ -481,17 +481,17 @@ void ModeDistselect::DrawMode() {
 
 s32 ModeDistselect::GetPromptButton(s32 x, s32 y) {
     if (func_0208e8bc(&mPromptButtons) != 0) {
-        if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0) {
+        if ((GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) {
             u8 button = func_0208ea70(&mPromptButtons, x, y);
             if (button != 0) {
                 return button;
             }
         }
         if (gMenuKeysEnabled == 1 && mPromptButtons.mUnk_6c == 0) {
-            if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 1) != 0) {
+            if ((GetPressedKeys(&gInputMgr->mInput) & 1) != 0) {
                 return 14;
             }
-            if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 2) != 0) {
+            if ((GetPressedKeys(&gInputMgr->mInput) & 2) != 0) {
                 return 15;
             }
         }

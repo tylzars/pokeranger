@@ -759,7 +759,7 @@ struct MessageColorsView {
 };
 
 static inline s32 GetAllowedPressedKeys(InputMgr *p) {
-    Unk02001af4 *q = &p->mUnk_38;
+    Unk02001af4 *q = &p->mDirectInput;
     return GetPressedKeys(q) & GetTouchOrKeyMask(q);
 }
 
@@ -774,7 +774,7 @@ void MessageWindow::ExecCodes() {
     s32 y;
     Unk02001af4 *keys;
     if (mCharDelay == (u16) (3 - gGameData->mTextSpeed) &&
-        (keys = &gInputMgr->mUnk_38, (GetHeldKeys(keys) & GetTouchOrKeyMask(keys)) != 0)) {
+        (keys = &gInputMgr->mDirectInput, (GetHeldKeys(keys) & GetTouchOrKeyMask(keys)) != 0)) {
         if (mKeyDownEnabled != FALSE && mKeyDownFrames < 250) {
             mKeyDownFrames++;
             if (mKeyDownFrames == 1) {

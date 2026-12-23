@@ -28,7 +28,7 @@ BOOL IsFastWalkEnabled() {
 }
 
 static inline Unk02001af4 *GetPlayerKeyState(PlayerPad *pad) {
-    return &gInputMgr->mUnk_8c[0] + *(u16 *) ((u8 *) gGameData + pad->mPlayerIndex * 2 + 0x56e8);
+    return &gInputMgr->mPlayerPadInputs[0] + *(u16 *) ((u8 *) gGameData + pad->mPlayerIndex * 2 + 0x56e8);
 }
 
 // Turns the pad keys or the stylus position into this call's move.
@@ -109,8 +109,8 @@ void PlayerPad::func_v2(Unk02003260A *a) {
             screenPosPtr->mY = screenY;
             ((Unk0201233cB *) (&screenPosCopy))->mX = screenX;
             ((Unk0201233cB *) (&screenPosCopy))->mY = screenY;
-            touchY = gInputMgr->mUnk_1c.mTouchY;
-            direction.x = gInputMgr->mUnk_1c.mTouchX - screenX << 12;
+            touchY = gInputMgr->mInput.mTouchY;
+            direction.x = gInputMgr->mInput.mTouchX - screenX << 12;
             direction.y = -(touchY - screenY) << 12;
             mSteeredByTouch = TRUE;
         }

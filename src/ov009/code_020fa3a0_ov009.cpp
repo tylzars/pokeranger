@@ -87,9 +87,9 @@ s32 ConfirmPrompt::UpdateConfirmPrompt() {
     u32 pressed;
     u8 icon;
     func_0208ea0c(&mPromptButtons);
-    pressed = GetPressedKeys(&gInputMgr->mUnk_1c);
+    pressed = GetPressedKeys(&gInputMgr->mInput);
     if (func_0208e8bc(&mPromptButtons) != 0 && (pressed & 0x4003) != 0) {
-        icon = func_0208ea70(&mPromptButtons, gInputMgr->mUnk_1c.mTouchX, gInputMgr->mUnk_1c.mTouchY);
+        icon = func_0208ea70(&mPromptButtons, gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
         if ((icon == 14 && (pressed & 0x4000) != 0) || (pressed & 1) != 0) {
             mConfirmed = TRUE;
             mFgmHandle.Play(36);

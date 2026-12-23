@@ -395,10 +395,10 @@ void TPTargetMgr::UpdatePlayerTouch(s32 player) {
     i = 1;
 found:
     if (i < 1) {
-        pressed = GetPressedKeys(&gInputMgr->mUnk_70[(gGameData->mPlayerRecordIndices + 1)[i]]) & 0x4000;
-        released = GetReleasedKeys(&gInputMgr->mUnk_70[(gGameData->mPlayerRecordIndices + 1)[i]]) & 0x4000;
-        down = GetHeldKeys(&gInputMgr->mUnk_70[(gGameData->mPlayerRecordIndices + 1)[i]]) & 0x4000;
-        Unk020346f0D touchPos = gInputMgr->mUnk_70[(gGameData->mPlayerRecordIndices + 1)[i]].mTouchPos;
+        pressed = GetPressedKeys(&gInputMgr->mPlayerTouchInputs[(gGameData->mPlayerRecordIndices + 1)[i]]) & 0x4000;
+        released = GetReleasedKeys(&gInputMgr->mPlayerTouchInputs[(gGameData->mPlayerRecordIndices + 1)[i]]) & 0x4000;
+        down = GetHeldKeys(&gInputMgr->mPlayerTouchInputs[(gGameData->mPlayerRecordIndices + 1)[i]]) & 0x4000;
+        Unk020346f0D touchPos = gInputMgr->mPlayerTouchInputs[(gGameData->mPlayerRecordIndices + 1)[i]].mTouchPos;
         Unk020346f0D aheadPos;
         u32 blocked = func_02046518(this, player) == 0;
         s32 recordOffset = player * 0x8c;
@@ -422,12 +422,12 @@ found:
             down = pressed;
         }
         if (mPlayerStates[player].mKeyTouchLatch != 0) {
-            Unk02001af4 *input = &gInputMgr->mUnk_70[(gGameData->mPlayerRecordIndices + 1)[i]];
+            Unk02001af4 *input = &gInputMgr->mPlayerTouchInputs[(gGameData->mPlayerRecordIndices + 1)[i]];
             u32 downKeys = GetHeldKeys(input);
             if (downKeys & GetTouchSubstituteKeyMask(input)) {
                 down |= 0x4000;
             } else {
-                Unk02001af4 *releaseInput = &gInputMgr->mUnk_70[(gGameData->mPlayerRecordIndices + 1)[i]];
+                Unk02001af4 *releaseInput = &gInputMgr->mPlayerTouchInputs[(gGameData->mPlayerRecordIndices + 1)[i]];
                 if (GetReleasedKeys(releaseInput) & GetTouchSubstituteKeyMask(releaseInput)) {
                     mPlayerStates[player].mKeyTouchLatch = FALSE;
                     released |= 0x4000;
@@ -439,14 +439,14 @@ found:
         } else if (IsPriorityAllowed(*this, player, 4)) {
             if ((pressed | released | down) & 0x4000) {
                 DispatchTouch(this, player, &touchPos, pressed, down, released, FALSE, FALSE);
-            } else if (IsBit3KeyPressed(&gInputMgr->mUnk_70[(gGameData->mPlayerRecordIndices + 1)[i]])) {
+            } else if (IsBit3KeyPressed(&gInputMgr->mPlayerTouchInputs[(gGameData->mPlayerRecordIndices + 1)[i]])) {
                 if (IsItemObtained(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[i], 12)) {
                     if (func_020465b4(this, i)) {
                         DispatchTouch(this, player, &touchPos, pressed | 0x4000, down, released, TRUE, FALSE);
                     }
                 }
             } else {
-                Unk02001af4 *pressInput = &gInputMgr->mUnk_70[(gGameData->mPlayerRecordIndices + 1)[i]];
+                Unk02001af4 *pressInput = &gInputMgr->mPlayerTouchInputs[(gGameData->mPlayerRecordIndices + 1)[i]];
                 u32 pressedKeys = GetPressedKeys(pressInput);
                 if ((pressedKeys & GetTouchSubstituteKeyMask(pressInput)) && blocked == 0) {
                     u32 attempt;
@@ -465,7 +465,8 @@ found:
             }
         } else {
             DispatchTouch(this, player, &touchPos, 0, 0,
-                          GetReleasedKeys(&gInputMgr->mUnk_70[(gGameData->mPlayerRecordIndices + 1)[i]]) & 0x4000,
+                          GetReleasedKeys(&gInputMgr->mPlayerTouchInputs[(gGameData->mPlayerRecordIndices + 1)[i]]) &
+                              0x4000,
                           FALSE, FALSE);
         }
     }

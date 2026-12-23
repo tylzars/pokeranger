@@ -200,7 +200,7 @@ ObjDescEntry **Yakumono::GetObjDescs() {
 
 s32 Yakumono::GetSpeciesNo() {
     if (mYakumonoData != NULL) {
-        return mYakumonoData->mUnk_04;
+        return mYakumonoData->mNameTextId;
     }
     return 0;
 }

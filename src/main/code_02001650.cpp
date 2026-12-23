@@ -168,29 +168,29 @@ void UpdateInputStates(InputMgr *input, u32 updateMask, u16 *firstInput, u16 *se
         UpdateInputState(&input->mUnk_00, filtered);
     }
     if (updateMask & 0x10) {
-        UpdateInputState(&input->mUnk_38, firstInput);
+        UpdateInputState(&input->mDirectInput, firstInput);
     }
     if (input->mUseDemoPen != 0) {
         if (updateMask & 4) {
-            UpdateInputState(&input->mUnk_70[0], input->mDemoPenInput);
-            UpdateInputState(&input->mUnk_8c[0], input->mDemoPenInput);
+            UpdateInputState(&input->mPlayerTouchInputs[0], input->mDemoPenInput);
+            UpdateInputState(&input->mPlayerPadInputs[0], input->mDemoPenInput);
         }
         if (updateMask & 2) {
-            UpdateInputState(&input->mUnk_1c, input->mDemoPenInput);
+            UpdateInputState(&input->mInput, input->mDemoPenInput);
         }
         if (updateMask & 8) {
-            UpdateInputState(&input->mUnk_54, input->mDemoPenInput);
+            UpdateInputState(&input->mCaptureLineInput, input->mDemoPenInput);
         }
     } else {
         if (updateMask & 4) {
-            UpdateInputState(&input->mUnk_70[0], secondInput);
-            UpdateInputState(&input->mUnk_8c[0], secondInput);
+            UpdateInputState(&input->mPlayerTouchInputs[0], secondInput);
+            UpdateInputState(&input->mPlayerPadInputs[0], secondInput);
         }
         if (updateMask & 2) {
-            UpdateInputState(&input->mUnk_1c, firstInput);
+            UpdateInputState(&input->mInput, firstInput);
         }
         if (updateMask & 8) {
-            UpdateInputState(&input->mUnk_54, firstInput);
+            UpdateInputState(&input->mCaptureLineInput, firstInput);
         }
     }
 }

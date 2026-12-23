@@ -71,7 +71,7 @@ MsgWindow::~MsgWindow() {
 
 void UpdateMsgWindow(MsgWindow *win) {
     if (win->mTextIndex != -1) {
-        Unk02001af4 *keys = &gInputMgr->mUnk_1c;
+        Unk02001af4 *keys = &gInputMgr->mInput;
         if ((GetHeldKeys(keys) & GetTouchOrKeyMask(keys)) != 0) {
             if (win->mKeyDownFrames < MSG_SKIP_KEY_DOWN_FRAMES) {
                 win->mKeyDownFrames = win->mKeyDownFrames + 1;
@@ -514,7 +514,7 @@ void UpdateMsgWindows(MsgWindowMgr *mgr) {
         return;
     }
     if (mgr->mClosesWindowOnKey != 0) {
-        Unk02001af4 *keys = &gInputMgr->mUnk_1c;
+        Unk02001af4 *keys = &gInputMgr->mInput;
         if ((GetHeldKeys(keys) & GetTouchOrKeyMask(keys)) != 0) {
             CloseMsgWindow(&mgr->mWindow);
             mgr->mClosesWindowOnKey = FALSE;
@@ -564,7 +564,7 @@ void RemoveMsgWindow(MsgWindowMgr *mgr, MsgWindow *win) {
 }
 
 void UpdateMsgWindowKeyWait(MsgWindowMgr *mgr, MsgWindow *win) {
-    Unk02001af4 *keys = &gInputMgr->mUnk_1c;
+    Unk02001af4 *keys = &gInputMgr->mInput;
     if ((GetPressedKeys(keys) & GetTouchOrKeyMask(keys)) != 0) {
         ClearMsgWindowKeyWait(win);
         HideKeyWaitObj(mgr);

@@ -401,8 +401,8 @@ ModeStaffroll::ModeStaffroll() : mStaffrollFrames(0), mStaffrollEnd(0) {
     FadeInMainScreen(this, 60);
     FadeInSubScreen(this, 60);
     SetIntrHandler(1, ModeStaffrollVBlank);
-    UpdateInputStateEmpty(&gInputMgr->mUnk_1c);
-    EnableStaffrollInput(&gInputMgr->mUnk_1c);
+    UpdateInputStateEmpty(&gInputMgr->mInput);
+    EnableStaffrollInput(&gInputMgr->mInput);
 }
 
 ModeStaffroll::~ModeStaffroll() {
@@ -448,7 +448,7 @@ FactoryBase *ModeStaffroll::UpdateMode() {
         StartSoundSeqById(0x441049, 0);
     }
     if (mStaffrollFrames >= STAFFROLL_SCROLL_FRAME && mStaffrollFrames < STAFFROLL_END_FRAME) {
-        input = &gInputMgr->mUnk_1c;
+        input = &gInputMgr->mInput;
         scrollY = MUL_FIXED12_ROUNDED(mTextHeight + 0x180,
                                       DivideFixed((mStaffrollFrames - STAFFROLL_SCROLL_FRAME) << 12, 0x01770000));
         for (loudness = 100; loudness > 0; loudness--) {

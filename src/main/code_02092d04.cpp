@@ -298,7 +298,7 @@ void Yakumono::func_020023b8() {
             mPlayerIndex = -1;
             if (mReaction->mAfterKind == YAKUMONO_AFTER_REST) {
                 if (mYakumonoData != 0) {
-                    SetYakumonoAction(this, mYakumonoData->mUnk_16);
+                    SetYakumonoAction(this, mYakumonoData->mActionId);
                 } else if (mListEntry != 0) {
                     SetYakumonoAction(this, mListEntry->mRestActionId);
                 }

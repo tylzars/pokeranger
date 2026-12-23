@@ -40,7 +40,7 @@ YakumonoReaction *AddAndFindYakumonoReaction(Yakumono *yakumono, s32 listId, s32
         foundAmount = 0;
         for (i = 0; i < 4; i++) {
             YakumonoReaction *reaction = &yakumono->mListEntry->mReactions[i];
-            YakumonoRequirement *requirement = &yakumono->mYakumonoData->mUnk_20[i];
+            YakumonoRequirement *requirement = &yakumono->mYakumonoData->mRequirements[i];
             isEmpty = TRUE;
             for (j = 0; j < 4; j++) {
                 if (requirement->mRequiredAmounts[j].mId != 0) {

@@ -168,27 +168,27 @@ TrialCommand *ExecTrialCommand(Trial *trial, TrialCommand *command) {
 
         case 21:
             if (command->mVariant == 17) {
-                gInputMgr->mUnk_1c.mDisabled = TRUE;
-                gInputMgr->mUnk_54.mDisabled = TRUE;
+                gInputMgr->mInput.mDisabled = TRUE;
+                gInputMgr->mCaptureLineInput.mDisabled = TRUE;
             } else if (command->mVariant == 16) {
                 input = gInputMgr;
-                keys = &input->mUnk_1c;
-                keys->mKeysDisabled = (input->mUnk_1c.mDisabled = FALSE);
+                keys = &input->mInput;
+                keys->mKeysDisabled = (input->mInput.mDisabled = FALSE);
                 input = gInputMgr;
-                keys = &input->mUnk_54;
+                keys = &input->mCaptureLineInput;
                 enabledKeys = keys;
                 keys->mKeysDisabled = (enabledKeys->mDisabled = FALSE);
             } else if (command->mVariant == 80) {
-                gInputMgr->mUnk_1c.mKeysDisabled = TRUE;
-                gInputMgr->mUnk_54.mKeysDisabled = TRUE;
+                gInputMgr->mInput.mKeysDisabled = TRUE;
+                gInputMgr->mCaptureLineInput.mKeysDisabled = TRUE;
             } else if (command->mVariant == 60) {
                 trial->mUseDemoPen = FALSE;
                 SetDemoPenEnabled(gInputMgr, FALSE);
                 input = gInputMgr;
-                keys = &input->mUnk_1c;
-                keys->mKeysDisabled = (input->mUnk_1c.mDisabled = FALSE);
+                keys = &input->mInput;
+                keys->mKeysDisabled = (input->mInput.mDisabled = FALSE);
                 input = gInputMgr;
-                keys = &input->mUnk_54;
+                keys = &input->mCaptureLineInput;
                 offKeys = keys;
                 keys->mKeysDisabled = (offKeys->mDisabled = FALSE);
             } else if (command->mVariant == 61) {
@@ -197,10 +197,10 @@ TrialCommand *ExecTrialCommand(Trial *trial, TrialCommand *command) {
                 SetDemoPenEnabled(gInputMgr, TRUE);
                 StartDemoPen(gInputMgr, command->mArg1);
                 input = gInputMgr;
-                keys = &input->mUnk_1c;
-                keys->mKeysDisabled = (input->mUnk_1c.mDisabled = FALSE);
+                keys = &input->mInput;
+                keys->mKeysDisabled = (input->mInput.mDisabled = FALSE);
                 input = gInputMgr;
-                keys = &input->mUnk_54;
+                keys = &input->mCaptureLineInput;
                 onKeys = keys;
                 keys->mKeysDisabled = (onKeys->mDisabled = FALSE);
             }

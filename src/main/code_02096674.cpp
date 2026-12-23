@@ -53,9 +53,9 @@ void UpdateMessageScript(MessageScript *runner) {
         return;
     }
     if (runner->mUnk_2423 != 8 && runner->mUnk_2423 != 2) {
-        isHeld = func_02096890_inline(&gInputMgr->mUnk_1c);
+        isHeld = func_02096890_inline(&gInputMgr->mInput);
     } else {
-        isHeld = func_02096890_inline(&gInputMgr->mUnk_38);
+        isHeld = func_02096890_inline(&gInputMgr->mDirectInput);
     }
     if (isHeld != 0) {
         if (runner->mKeyDownFrames < MSG_SKIP_KEY_DOWN_FRAMES) {
@@ -69,9 +69,9 @@ void UpdateMessageScript(MessageScript *runner) {
         return;
     }
     if (runner->mUnk_2423 != 8 && runner->mUnk_2423 != 2) {
-        isPressed = func_02096890_inline_b(&gInputMgr->mUnk_1c);
+        isPressed = func_02096890_inline_b(&gInputMgr->mInput);
     } else {
-        isPressed = func_02096890_inline_b(&gInputMgr->mUnk_38);
+        isPressed = func_02096890_inline_b(&gInputMgr->mDirectInput);
     }
     switch (runner->mState) {
         case 1:

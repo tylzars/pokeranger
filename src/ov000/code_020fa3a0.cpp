@@ -483,9 +483,9 @@ MenuFileSelect::~MenuFileSelect() {
 }
 
 s32 MenuFileSelect::UpdateMenu() {
-    u32 pressed = GetPressedKeys(&gInputMgr->mUnk_1c);
-    u16 touchX = gInputMgr->mUnk_1c.mTouchX;
-    u16 touchY = gInputMgr->mUnk_1c.mTouchY;
+    u32 pressed = GetPressedKeys(&gInputMgr->mInput);
+    u16 touchX = gInputMgr->mInput.mTouchX;
+    u16 touchY = gInputMgr->mInput.mTouchY;
     func_0208ea0c(&mPromptButtons);
     switch (mState) {
         case FILE_SELECT_STATE_LOAD_WAIT:
@@ -989,17 +989,17 @@ void MenuFileSelect::StartMenuClose() {
 
 s32 MenuFileSelect::GetMenuPick(s32 x, s32 y) {
     if (func_0208e8bc(&mPromptButtons)) {
-        if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) {
+        if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
             s32 r = func_0208ea70(&mPromptButtons, x, y);
             if (r != NULL) {
                 return r;
             }
         }
         if (gMenuKeysEnabled == 1 && mPromptButtons.mUnk_6c == 0) {
-            if (GetPressedKeys(&gInputMgr->mUnk_1c) & 1) {
+            if (GetPressedKeys(&gInputMgr->mInput) & 1) {
                 return 14;
             }
-            if (GetPressedKeys(&gInputMgr->mUnk_1c) & 2) {
+            if (GetPressedKeys(&gInputMgr->mInput) & 2) {
                 return 15;
             }
         }

@@ -82,19 +82,19 @@ void SetupTrialMap(Trial *trial) {
 
             case 21:
                 if (command->mVariant == 17) {
-                    gInputMgr->mUnk_1c.mDisabled = TRUE;
-                    gInputMgr->mUnk_54.mDisabled = TRUE;
+                    gInputMgr->mInput.mDisabled = TRUE;
+                    gInputMgr->mCaptureLineInput.mDisabled = TRUE;
                 } else if (command->mVariant == 16) {
                     inputMgr = gInputMgr;
-                    input = &inputMgr->mUnk_1c;
-                    input->mKeysDisabled = (inputMgr->mUnk_1c.mDisabled = 0);
+                    input = &inputMgr->mInput;
+                    input->mKeysDisabled = (inputMgr->mInput.mDisabled = 0);
                     inputMgr = gInputMgr;
-                    otherInput = &inputMgr->mUnk_54;
+                    otherInput = &inputMgr->mCaptureLineInput;
                     input = otherInput;
                     input->mKeysDisabled = (otherInput->mDisabled = 0);
                 } else if (command->mVariant == 80) {
-                    gInputMgr->mUnk_1c.mKeysDisabled = TRUE;
-                    gInputMgr->mUnk_54.mKeysDisabled = TRUE;
+                    gInputMgr->mInput.mKeysDisabled = TRUE;
+                    gInputMgr->mCaptureLineInput.mKeysDisabled = TRUE;
                 }
                 command++;
                 break;

@@ -1356,7 +1356,7 @@ s32 ModeField::StartTouchState1(s32 playerIndex, Unk020346f0D *touchPos, Unk0210
                             Vec3 v4 = GetMapTouchPosition(f, touchPos);
                             if (CheckTouchTriggers(gMissionState, playerIndex, f, &v4) != 0) {
                                 UpdateInputStateEmpty(
-                                    &gInputMgr->mUnk_8c[*(&gGameData->mPlayerInputIndices + playerIndex)]);
+                                    &gInputMgr->mPlayerPadInputs[*(&gGameData->mPlayerInputIndices + playerIndex)]);
                                 t = 1;
                             }
                         }
@@ -1451,7 +1451,7 @@ s32 ModeField::StartTouchState1(s32 playerIndex, Unk020346f0D *touchPos, Unk0210
                 }
                 t = 1;
             }
-            UpdateInputStateEmpty(&gInputMgr->mUnk_8c[*(&gGameData->mPlayerInputIndices + playerIndex)]);
+            UpdateInputStateEmpty(&gInputMgr->mPlayerPadInputs[*(&gGameData->mPlayerInputIndices + playerIndex)]);
         }
         if (IsCharacterHandleValid(&player->mPressedCharacter) != 0) {
             y = player->mPressedCharacter.mCharacter;
@@ -1498,7 +1498,7 @@ s32 ModeField::StartTouchState1(s32 playerIndex, Unk020346f0D *touchPos, Unk0210
     }
     if (r != 0) {
         player->mDraggingMember = 1;
-        UpdateInputStateEmpty(&gInputMgr->mUnk_8c[*(&gGameData->mPlayerInputIndices + playerIndex)]);
+        UpdateInputStateEmpty(&gInputMgr->mPlayerPadInputs[*(&gGameData->mPlayerInputIndices + playerIndex)]);
     }
     return r | (t != 0 ? 2 : 0);
 }
@@ -2063,7 +2063,7 @@ found:
         }
     }
     if (result & 1) {
-        UpdateInputStateEmpty(&gInputMgr->mUnk_8c[(gGameData->mPlayerRecordIndices + 1)[playerIndex]]);
+        UpdateInputStateEmpty(&gInputMgr->mPlayerPadInputs[(gGameData->mPlayerRecordIndices + 1)[playerIndex]]);
     }
     return result;
 }
@@ -2099,7 +2099,7 @@ found:
             result = UpdateTouchState71(playerIndex, c);
         }
         if (IsCharacterHandleValid(&player->mPressedCharacter) != 0) {
-            UpdateInputStateEmpty(&gInputMgr->mUnk_8c[(gGameData->mPlayerRecordIndices + 1)[playerIndex]]);
+            UpdateInputStateEmpty(&gInputMgr->mPlayerPadInputs[(gGameData->mPlayerRecordIndices + 1)[playerIndex]]);
         }
     }
     return result;
@@ -4219,7 +4219,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
     }
     if (IsItemObtained(GetPlayerRecord(GetGameData(), a->mPlayerIndex), 12) != 0) {
         if (func_ov002_021001a4_inline17(
-                &GetInputMgr()->mUnk_70[GetPlayerInputIndex(GetGameData(), a->mPlayerIndex)]) != 0) {
+                &GetInputMgr()->mPlayerTouchInputs[GetPlayerInputIndex(GetGameData(), a->mPlayerIndex)]) != 0) {
             a->SetPartyCyanOutline(1);
             a->mUnk_48a = 60;
         } else if (a->mUnk_48a != 0) {
@@ -4993,7 +4993,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             if (a->mCaptureMap->IsCaptureFinished() == 0) {
                 break;
             }
-            func_ov002_021001a4_inline2(&GetInputMgr()->mUnk_54, 1);
+            func_ov002_021001a4_inline2(&GetInputMgr()->mCaptureLineInput, 1);
             if (a->RecordNewPokemon() != 0 && a->mCaptureOwner.mShowsNewPokemon != 0) {
                 a->mState = 28;
             } else {
@@ -5010,7 +5010,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             a->mStep = 0;
             break;
         case 28:
-            func_ov002_021001a4_inline2(&GetInputMgr()->mUnk_54, 1);
+            func_ov002_021001a4_inline2(&GetInputMgr()->mCaptureLineInput, 1);
             if (gModeMgr->mSoundLoad.IsModeSoundSeqPlaying() == 0) {
                 a->mModeField->StartSoundSeqById(0x2c102c, 0x258);
             }
@@ -5026,7 +5026,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
         case 29: {
             s32 h;
             s32 i;
-            func_ov002_021001a4_inline2(&GetInputMgr()->mUnk_54, 1);
+            func_ov002_021001a4_inline2(&GetInputMgr()->mCaptureLineInput, 1);
             if (gModeMgr->mSoundLoad.IsModeSoundSeqPlaying() == 0) {
                 a->mModeField->StartSoundSeqById(0x2c102c, 0x258);
             }
@@ -5066,7 +5066,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             break;
         }
         case 17:
-            func_ov002_021001a4_inline2(&GetInputMgr()->mUnk_54, 1);
+            func_ov002_021001a4_inline2(&GetInputMgr()->mCaptureLineInput, 1);
             if (a->mStep > 0) {
                 a->mStep = a->mStep - 1;
                 break;
@@ -5078,7 +5078,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             a->mStep = 0;
             break;
         case 20:
-            func_ov002_021001a4_inline2(&GetInputMgr()->mUnk_54, 1);
+            func_ov002_021001a4_inline2(&GetInputMgr()->mCaptureLineInput, 1);
             if (a->mStep > 0) {
                 a->mStep = a->mStep - 1;
                 break;
@@ -5102,7 +5102,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             a->mStep = 0;
             break;
         case 19:
-            func_ov002_021001a4_inline2(&GetInputMgr()->mUnk_54, 1);
+            func_ov002_021001a4_inline2(&GetInputMgr()->mCaptureLineInput, 1);
             if (a->mStep > 0) {
                 a->mStep = a->mStep - 1;
                 break;
@@ -5129,7 +5129,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             a->ApplyCaptureResult();
             a->mCaptureForced = 0;
             a->mCaptureRequested = a->mCaptureForced;
-            func_ov002_021001a4_inline15(&GetInputMgr()->mUnk_54);
+            func_ov002_021001a4_inline15(&GetInputMgr()->mCaptureLineInput);
             SetDragEnabled(*a->mModeField, ((&gGameData->mPlayerInputIndices)[a->mPlayerIndex]), 1);
             gModeMgr->mSoundLoad.UnloadSoundGroupsFromKind1();
             gModeMgr->mSoundLoad.LoadKind1SoundGroup(6);
@@ -6564,7 +6564,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 b = 1;
                 break;
             }
-            if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 8) != 0 && CanOpenQuitPrompt(a->mTrial) != 0) {
+            if ((GetPressedKeys(&gInputMgr->mInput) & 8) != 0 && CanOpenQuitPrompt(a->mTrial) != 0) {
                 a->mTrial->mQuitState = QUIT_STATE_REQUESTED;
             }
             g = UpdateTrial(a->mTrial);
@@ -10855,7 +10855,7 @@ void EncountWipe::Update() {
     }
     if (IsDone() == 0) {
         if (mWipeFrames >= 30 && mWipeFrames <= 155) {
-            Unk02001af4 *touch = &gInputMgr->mUnk_38;
+            Unk02001af4 *touch = &gInputMgr->mDirectInput;
             s32 pressedKeys = GetPressedKeys(touch);
             if (pressedKeys & GetTouchOrKeyMask(touch)) {
                 mConfirmPressed = 1;

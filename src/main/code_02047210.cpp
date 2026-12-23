@@ -1590,9 +1590,9 @@ MapSnatch::MapSnatch(MapCreateParams *a)
 
 MapSnatch::~MapSnatch() {
     reg_G2_BG3CNT &= ~0x40;
-    Unk02001af4 *t = &gInputMgr->mUnk_54;
+    Unk02001af4 *t = &gInputMgr->mCaptureLineInput;
     t->mKeysDisabled = t->mDisabled = 0;
-    Unk02001af4 *u = &gInputMgr->mUnk_1c;
+    Unk02001af4 *u = &gInputMgr->mInput;
     u->mKeysDisabled = u->mDisabled = 0;
     CaptureLine *p = mCaptureLine;
     if (p != 0) {
@@ -2217,7 +2217,7 @@ void StartHoldOthersAssist(MapSnatch *mapSnatch) {
 void StartShakeEvent(MapSnatch *mapSnatch) {
     mapSnatch->mStep = 0;
     mapSnatch->RemoveMapLineCharacters();
-    gInputMgr->mUnk_54.mKeysDisabled = 1;
+    gInputMgr->mCaptureLineInput.mKeysDisabled = 1;
     StartShakePattern(&mapSnatch->mScreenShake, 7);
 }
 
@@ -2246,8 +2246,8 @@ void FinishShakeEvent(MapSnatch *mapSnatch) {
     mapSnatch->mStep = 0;
     InputMgr *inputMgr = gInputMgr;
     Unk02001af4 *q;
-    inputMgr->mUnk_54.mDisabled = 0;
-    q = &inputMgr->mUnk_54;
+    inputMgr->mCaptureLineInput.mDisabled = 0;
+    q = &inputMgr->mCaptureLineInput;
     q->mKeysDisabled = q->mDisabled;
     ResetScreenShake(&mapSnatch->mScreenShake);
     mapSnatch->mShakeEventRequested = 0;
@@ -2256,7 +2256,7 @@ void FinishShakeEvent(MapSnatch *mapSnatch) {
 void StartTelopEnd(MapSnatch *mapSnatch) {
     mapSnatch->mStep = 0;
     mapSnatch->RemoveMapLineCharacters();
-    gInputMgr->mUnk_54.mKeysDisabled = 1;
+    gInputMgr->mCaptureLineInput.mKeysDisabled = 1;
     SetCaptureLineStopping(mapSnatch, 0);
     StartMapExtraTint(mapSnatch, 0, 30);
     gModeMgr->vfunc_92(mapSnatch->mTelopId, 0);
@@ -2976,7 +2976,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
         case 8:
             if (mStep == 0) {
                 RemoveMapLineCharacters();
-                gInputMgr->mUnk_54.mKeysDisabled = 1;
+                gInputMgr->mCaptureLineInput.mKeysDisabled = 1;
                 SetCaptureLineStopping(this, 1);
                 SetTimerEnabled(0);
                 SetMapIcon19Locked(1);
@@ -3029,7 +3029,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
         case 9:
             mIsPlayingState = 0;
             RemoveMapLineCharacters();
-            gInputMgr->mUnk_54.mKeysDisabled = 1;
+            gInputMgr->mCaptureLineInput.mKeysDisabled = 1;
             SetCaptureLineStopping(this, 1);
             if (mStep == 0) {
                 mFgmFadeState = 2;
@@ -3103,7 +3103,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
                 mState = 29;
             } else {
                 SetCaptureLineStopping(this, 0);
-                u8 *x = &gInputMgr->mUnk_54.mDisabled;
+                u8 *x = &gInputMgr->mCaptureLineInput.mDisabled;
                 *x = 0;
                 x[1] = *x;
                 mFgmFadeState = 1;
@@ -3805,7 +3805,7 @@ void MapSnatch::StartCapture() {
 void MapSnatch::StopCapture() {
     mCaptureStopped = 1;
     RemoveMapLineCharacters();
-    gInputMgr->mUnk_54.mKeysDisabled = 1;
+    gInputMgr->mCaptureLineInput.mKeysDisabled = 1;
     if (gModeMgr->vfunc_65(mPlayerIndex) == 0) {
         SetCaptureLineStopping(this, 1);
     }
