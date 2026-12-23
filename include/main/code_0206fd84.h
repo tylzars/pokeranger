@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_02020470.h"
+#include "main/code_0201f8d4.h"
 #include "main/code_02095d48.h"
 
 struct MenuMgr;

@@ -4,7 +4,7 @@
 #include "main/code_020295fc.h"
 #include "main/code_0202ad04.h"
 #include "main/code_0206facc.h"
-#include "main/code_02020470.h"
+#include "main/code_0201f8d4.h"
 
 class CommuSetString {
 public:

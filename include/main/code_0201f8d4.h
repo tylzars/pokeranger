@@ -2,8 +2,35 @@
 
 #include "types.h"
 
+void StartSubScreenFadeToWhite(void *mgr, s32 frames);
+
+void func_020201f0(void *fade, s32 frames);
+void func_02020214(void *fade, s32 frames);
+
+s32 func_02020238(void *fade);
+
+void func_02020294(void *fade, s32 frames);
+
+struct Unk020b63a0C;
+
+extern Unk020b63a0C data_020f191c;
+extern Unk020b63a0C data_020f1934;
+
+void FadeInMainScreenEx(void *fade, s32 frames, s32 delay);
+void func_02020360(void *fade, s16 delay);
+void func_0202036c(void *fade, s16 delay);
+
+void func_020202dc(void *fade, s32 frames);
+
+void func_02020378(void *fade, s32 screen, s32 mode);
+
+s32 func_020203f8(void *fade);
+s32 func_02020414(void *fade);
+s32 func_02020430(void *fade);
+s32 func_02020450(void *fade);
+s32 func_02020414(void *fade);
+
 #include "main/code_020346f0.h"
-#include "main/code_020203f8.h"
 
 struct Unk0202004c {
     /* 0x00 */ s32 mUnk_00;
@@ -56,3 +83,13 @@ extern u8 data_020f1904;
 extern u8 data_020f1908;
 extern s32 data_020f190c;
 extern s32 data_020f1910;
+
+void func_02020388(s32 fade, s32 screen, s32 state, s32 frames, s32 delay);
+
+void StartMainScreenFadeToWhite(void *mgr, s32 frames);
+
+class ModeFade {
+public:
+    ModeFade();
+    ~ModeFade();
+};

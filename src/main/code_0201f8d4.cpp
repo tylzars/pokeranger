@@ -1,11 +1,11 @@
 #include "main/code_0201f8d4.h"
+#include "main/code_02007558.h"
+#include "main/code_020b62ac.h"
+#include "main/code_0206fd84.h"
 #include "main/code_02003260.h"
 #include "main/code_020346f0.h"
 #include "main/code_020b6508.h"
 #include "main/code_020621d8.h"
-#include "main/code_02020378.h"
-#include "main/code_02020388.h"
-#include "main/code_0206fd84.h"
 #include "registers.h"
 #include "code_020c3de4.h"
 #include "code_020bc990.h"
@@ -20,6 +20,149 @@
 #include "main/code_020a5584.h"
 #include "main/code_020b5bec.h"
 #include "code_020c1734.h"
+
+ModeFade::ModeFade() {}
+
+ModeFade::~ModeFade() {}
+
+s32 func_02020450(void *fade) {
+    if (data_020f194c[0].mUnk_04 == 2 && data_020f194c[0].mUnk_0c == 0x1000) {
+        return 1;
+    }
+    return 0;
+}
+
+s32 func_02020430(void *fade) {
+    if (data_020f194c[1].mUnk_04 == 2 && data_020f194c[1].mUnk_0c == 0x1000) {
+        return 1;
+    }
+    return 0;
+}
+
+s32 func_02020414(void *fade) {
+    if (data_020f194c[0].mUnk_04 == 1 && data_020f194c[0].mUnk_0c == 0) {
+        return 1;
+    }
+    return 0;
+}
+
+s32 func_020203f8(void *fade) {
+    if (data_020f194c[1].mUnk_04 == 1 && data_020f194c[1].mUnk_0c == 0) {
+        return 1;
+    }
+    return 0;
+}
+
+// A duration of -1 takes the default of the screen's current fade mode. State 1 fades the screen in, 2 fades it out.
+void func_02020388(s32 fade, s32 screen, s32 state, s32 frames, s32 delay) {
+    if (frames == -1) {
+        frames = data_020dd300[data_020f194c[screen].mUnk_00];
+    }
+    data_020f194c[screen].mUnk_04 = state;
+    data_020f194c[screen].mUnk_08 = data_020f194c[screen].mUnk_0c;
+    data_020f194c[screen].mUnk_10 = 0;
+    data_020f194c[screen].mUnk_12 = frames;
+    data_020f194c[screen].mUnk_14 += delay;
+    if (frames == 0 && delay == 0) {
+        ((void (*)(s32)) func_0202004c)(fade);
+    }
+}
+
+void func_02020378(void *fade, s32 screen, s32 mode) {
+    data_020f194c[screen].mUnk_00 = mode;
+}
+
+void func_0202036c(void *fade, s16 delay) {
+    data_020f194c[0].mUnk_14 = delay;
+}
+
+void func_02020360(void *fade, s16 delay) {
+    data_020f194c[1].mUnk_14 = delay;
+}
+
+void FadeInMainScreenEx(void *fade, s32 frames, s32 delay) {
+    switch (data_020f194c[0].mUnk_00) {
+        case 0:
+        case 1:
+        case 2:
+            break;
+        case 3:
+            func_02020378(fade, 0, 1);
+            break;
+        case 4:
+            func_02020378(fade, 0, 2);
+            break;
+    }
+    func_02020388((s32) fade, 0, 1, frames, delay);
+    if (GetVramTextureOffset(&data_020f191c) != 0) {
+        ReleaseTextureVram(&data_020f191c);
+    }
+    if (GetVramTextureOffset(&data_020f1934) != 0) {
+        ReleaseTextureVram(&data_020f1934);
+    }
+}
+
+void func_020202dc(void *fade, s32 frames) {
+    FadeInMainScreenEx(fade, frames, 0);
+}
+
+// Fades the sub screen in, keeping its current fade mode.
+void func_02020294(void *fade, s32 frames) {
+    switch (data_020f194c[1].mUnk_00) {
+        case 0:
+        case 3:
+        case 4:
+            break;
+        case 1:
+            func_020201f0(fade, frames);
+            break;
+        case 2:
+            StartSubScreenFadeToWhite(fade, frames);
+            break;
+    }
+    func_02020388((s32) fade, 1, 1, frames, 0);
+}
+
+int func_02020278(void *a) {
+    if (data_020f194c[0].mUnk_10 == data_020f194c[0].mUnk_12) {
+        return 1;
+    }
+    return 0;
+}
+
+int func_0202025c(void *a) {
+    if (data_020f194c[1].mUnk_10 == data_020f194c[1].mUnk_12) {
+        return 1;
+    }
+    return 0;
+}
+
+s32 func_02020238(void *fade) {
+    if (func_02020278(fade) != 0) {
+        return 0;
+    }
+    return data_020f194c[0].mUnk_12 - data_020f194c[0].mUnk_10;
+}
+
+void func_02020214(void *fade, s32 frames) {
+    func_02020378(fade, 0, 1);
+    func_02020388((s32) fade, 0, 2, frames, 0);
+}
+
+void func_020201f0(void *fade, s32 frames) {
+    func_02020378(fade, 1, 1);
+    func_02020388((s32) fade, 1, 2, frames, 0);
+}
+
+void StartMainScreenFadeToWhite(void *mgr, s32 frames) {
+    func_02020378(mgr, 0, 2);
+    func_02020388((s32) mgr, 0, 2, frames, 0);
+}
+
+void StartSubScreenFadeToWhite(void *mgr, s32 frames) {
+    func_02020378(mgr, 1, 2);
+    func_02020388((s32) mgr, 1, 2, frames, 0);
+}
 
 void func_0202017c(void *a, s32 b, s32 c) {
     func_02020378(a, 0, 3);
@@ -105,19 +248,20 @@ inline Unk020b63a0C::Unk020b63a0C() {
 
 s32 data_020f1910;
 s32 data_020f190c;
-u8 data_020f1908;
-u8 data_020f1904;
 u8 data_020f1900;
 static s16 data_020e61bc = 0x7f;
+const s32 data_020dd300[5] = {1, 60, 60, 30, 30};
+u8 data_020f1908;
+u8 data_020f1904;
 static s16 data_020e61b8 = 0x7f;
 static const u32 data_020dd314[16] = {
     0xf8f8f8f8, 0xf8f8f8f8, 0xf9f9f9f8, 0xf9f9f9f9, 0xfafaf9f8, 0xfafafafa, 0xfbfaf9f8, 0xfbfbfbfb,
     0xfbfaf9f8, 0xfcfcfcfc, 0xfbfaf9f8, 0xfdfdfdfc, 0xfbfaf9f8, 0xfefefdfc, 0xfbfaf9f8, 0xfffefdfc,
 };
-const s32 data_020dd300[5] = {1, 60, 60, 30, 30};
 static const u16 data_020dd2f0[8] = {0, 0x1ce7, 0x2d6b, 0x3def, 0x4e73, 0x5ef7, 0x6f7b, 0x7fff};
 static const u16 data_020dd2ec[2] = {0, 0};
 static s32 data_020f1914[2];
+Unk0202004c data_020f194c[2];
 static const u32 data_020dd354[256] = {
     0,          0,          0,          0,          0,          0,          0,          0xf8000000, 0,
     0,          0,          0,          0,          0,          0,          0xf8000000, 0,          0,
@@ -213,11 +357,11 @@ void func_0201ff40(void *a, s32 b, s32 c) {
 }
 
 void func_0201ff24(void *a, s32 b) {
-    func_0201ff40(a, b, -(*(s32 *) ((u8 *) &data_020f1958 + b * 24) << 4) >> 12);
+    func_0201ff40(a, b, -(data_020f194c[b].mUnk_0c << 4) >> 12);
 }
 
 void func_0201ff08(void *a, s32 b) {
-    func_0201ff40(a, b, (*(s32 *) ((u8 *) &data_020f1958 + b * 24) << 4) >> 12);
+    func_0201ff40(a, b, (data_020f194c[b].mUnk_0c << 4) >> 12);
 }
 
 void func_0201fb7c(void *a, s32 b) {
@@ -245,7 +389,7 @@ void func_0201fb7c(void *a, s32 b) {
     UnkStruct_02007bc4 *n;
     u8 *o;
     if (b == 0) {
-        t = *(s32 *) ((u8 *) &data_020f1958 + b * 24);
+        t = data_020f194c[b].mUnk_0c;
         if (t > 0 && t < 0x1000) {
             if (GetVramTextureOffset(&data_020f191c) == 0) {
                 func_020b5fcc(&data_020f191c, 6, data_020dd354, 0x400, 0, 0);
@@ -365,7 +509,7 @@ void func_0201f934(void *a, s32 b) {
     u32 c1;
     u32 c7;
     if (b == 0) {
-        t = *(s16 *) ((u8 *) &data_020f195c + b * 24);
+        t = data_020f194c[b].mUnk_10;
         if (t < 60) {
             func_0201ff40(a, b, (t * -0x440) >> 12);
         } else if (t < 75) {

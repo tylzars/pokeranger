@@ -48,16 +48,16 @@ _Z19func_ov001_020feabci kind:function(thumb,size=0x18) addr:0x020feabc
 _Z19func_ov001_020fead4i kind:function(thumb,size=0x1c) addr:0x020fead4
 _Z13GetHighestBitj kind:function(arm,size=0xc) addr:0x020feaf0 local
 data_ov001_020feafc kind:data(any) addr:0x020feafc local
-@5565 kind:data(any) addr:0x020feb00 local
-@5585 kind:data(any) addr:0x020feb20 local
+@5743 kind:data(any) addr:0x020feb00 local
+@5763 kind:data(any) addr:0x020feb20 local
 data_ov001_020feb40 kind:data(any) addr:0x020feb40 local
 _ZTI11ModeWarning kind:data(any) addr:0x020febe0 weak
 _ZTS11ModeWarning kind:data(any) addr:0x020febec weak
 _ZTV11ModeWarning kind:data(any) addr:0x020febfc
 data_ov001_020fec04 kind:data(any) addr:0x020fec04
-@5819 kind:data(any) addr:0x020fede4 local
-@5820 kind:data(any) addr:0x020fedfc local
-@5821 kind:data(any) addr:0x020fee14 local
+@5997 kind:data(any) addr:0x020fede4 local
+@5998 kind:data(any) addr:0x020fedfc local
+@5999 kind:data(any) addr:0x020fee14 local
 _ZTV6State2 kind:data(any) addr:0x020fee2c
 data_ov001_020fee34 kind:data(any) addr:0x020fee34
 _ZTS6State2 kind:data(any) addr:0x020fee40

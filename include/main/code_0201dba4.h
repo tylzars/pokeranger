@@ -9,7 +9,7 @@
 #include "main/code_0201c9c4.h"
 #include "main/code_0201cf54.h"
 #include "main/code_0201d4e4.h"
-#include "main/code_02020470.h"
+#include "main/code_0201f8d4.h"
 #include "main/code_0201f034.h"
 #include "main/code_020b6508.h"
 #include "main/code_020a5c54.h"
