@@ -7184,7 +7184,7 @@ _ZTV13PolygonEffect kind:data(any) addr:0x020e83d4
 data_020e83dc kind:data(any) addr:0x020e83dc
 gEffectTextureNames kind:data(any) addr:0x020e83ec local
 gEffectPaletteNames kind:data(any) addr:0x020e8410 local
-@5452 kind:data(any) addr:0x020e8434 local
+@6697 kind:data(any) addr:0x020e8434 local
 @4126 kind:data(any) addr:0x020e843c local
 @4162 kind:data(any) addr:0x020e8440 local
 @4163 kind:data(any) addr:0x020e8454 local
@@ -7193,8 +7193,8 @@ _ZTI13EffectControl kind:data(any) addr:0x020e8470 weak
 _ZTS13EffectControl kind:data(any) addr:0x020e847c weak
 _ZTV13EffectControl kind:data(any) addr:0x020e848c
 data_020e8494 kind:data(any) addr:0x020e8494
-@4324 kind:data(any) addr:0x020e84a4 local
-@5288 kind:data(any) addr:0x020e84bc local
+@4354 kind:data(any) addr:0x020e84a4 local
+@5478 kind:data(any) addr:0x020e84bc local
 gMenuIconSet9Kinds kind:data(any) addr:0x020e84d8 local
 gMenuIconSet18Kinds kind:data(any) addr:0x020e84dc local
 gMenuIconSet20Kinds kind:data(any) addr:0x020e84e0 local
