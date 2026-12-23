@@ -9909,10 +9909,10 @@ void FieldPlayer::SetOtherCharactersHidden(BOOL set, Character *keptObject, Char
 }
 
 struct OriginVec3 : Vec3 {
-    OriginVec3(s32 a, s32 b, s32 c) {
-        x = a;
-        y = b;
-        z = c;
+    OriginVec3(s32 originX, s32 originY, s32 originZ) {
+        x = originX;
+        y = originY;
+        z = originZ;
     }
 };
 

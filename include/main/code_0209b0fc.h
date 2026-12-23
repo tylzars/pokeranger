@@ -66,8 +66,8 @@ struct ThreadOwnerRef : public CharacterHandle {
 class MessageWindow;
 
 struct ScriptThread {
-    ScriptThread(ScriptMgr *a, s32 b)
-        : mPrev(0), mNext(0), mScriptMgr(a), mThreadNo(b), mPartyIndex(0), mParamBase(0), mMoveInputX(0),
+    ScriptThread(ScriptMgr *scriptMgr, s32 threadNo)
+        : mPrev(0), mNext(0), mScriptMgr(scriptMgr), mThreadNo(threadNo), mPartyIndex(0), mParamBase(0), mMoveInputX(0),
           mMoveInputY(0) {
         mMessageWidth = 0;
         mMessageLines = 0;

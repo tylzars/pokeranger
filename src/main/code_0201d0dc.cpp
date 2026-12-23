@@ -35,7 +35,7 @@ void ActivateBgHandleInTable(BgHandleEntry *table, BgHandle *handle) {
     }
     for (index = 0; index < BG_HANDLE_ENTRY_COUNT; index++) {
         if (table[index].mHandle == handle) {
-            table[index].mHandle->vfunc_2();
+            table[index].mHandle->SetupHandleBg();
             table[index].mHandle->mIsSetUp = TRUE;
             table[index].mRank = 0;
             break;
@@ -79,7 +79,7 @@ void DeactivateBgHandleInTable(BgHandleEntry *table, BgHandle *handle) {
         return;
     }
     rank = table[best].mRank;
-    table[best].mHandle->vfunc_2();
+    table[best].mHandle->SetupHandleBg();
     table[best].mHandle->mIsSetUp = TRUE;
     table[best].mRank = 0;
     for (k = 0; k < BG_HANDLE_ENTRY_COUNT; k++) {
@@ -93,4 +93,4 @@ void DeactivateBgHandleInTable(BgHandleEntry *table, BgHandle *handle) {
 
 void BgHandle::ReleaseBg() {}
 
-void BgHandle::vfunc_2() {}
+void BgHandle::SetupHandleBg() {}

@@ -283,11 +283,11 @@ extern s32 gMenuKeysEnabled;
 
 class TouchShadowObj : public Obj {
 public:
-    TouchShadowObj(TouchObj &a) : Obj(a) {
+    TouchShadowObj(TouchObj &touchObj) : Obj(touchObj) {
         mTouchObj = NULL;
         mOffsetX = 2;
         mOffsetY = 2;
-        mTouchObj = &a;
+        mTouchObj = &touchObj;
     }
     virtual ~TouchShadowObj() {}
     // Stays where the object rests, so that a press moves the object over its shadow.
@@ -413,7 +413,7 @@ public:
     ZukanIcon() : mObj(1, 0, 0, 0x40, 0x1c, 0x800) {
         mObj.mShadowObj = NULL;
     }
-    ZukanIcon(ZukanIcon &a) : mObj(a.mObj) {
+    ZukanIcon(ZukanIcon &source) : mObj(source.mObj) {
         mObj.mShadowObj = NULL;
         CreateZukanIconShadow(this);
     }
@@ -469,11 +469,11 @@ class ScrollBarBase {
 public:
     class ArrowObj : public TouchObj {
     public:
-        ArrowObj(u16 a) : TouchObj(a) {
+        ArrowObj(u16 flags) : TouchObj(flags) {
             mRestAnimId = 0;
         }
-        ArrowObj(ArrowObj &a) : TouchObj(a) {
-            mRestAnimId = a.mRestAnimId;
+        ArrowObj(ArrowObj &source) : TouchObj(source) {
+            mRestAnimId = source.mRestAnimId;
         }
         virtual ~ArrowObj() {}
         virtual void UpdateObj();
@@ -745,7 +745,7 @@ public:
 
 class MenuBase : public ModeFade {
 public:
-    MenuBase(const MenuParams &a) : mParams(a), mSkipsFadeOut(0), mFadeFrameCount(0), mMemberIndex(0) {}
+    MenuBase(const MenuParams &params) : mParams(params), mSkipsFadeOut(0), mFadeFrameCount(0), mMemberIndex(0) {}
     virtual ~MenuBase() {}
     s32 LookupWazaKindAnim(s32 wazaKind);
     s32 AppendPokemonLimitCount(s32 pos, u16 *text);
@@ -761,23 +761,23 @@ public:
     virtual s32 GetMenuExitChoice() {
         return 0;
     }
-    virtual void WriteParams(MenuParams *b) {
-        b->mMapId = mParams.mMapId;
-        b->mIconOriginX = mParams.mIconOriginX;
-        b->mIconOriginY = mParams.mIconOriginY;
-        b->mTitleIconX = mParams.mTitleIconX;
-        b->mTitleIconY = mParams.mTitleIconY;
-        b->mNoInKind = mParams.mNoInKind;
-        b->mSpecies = mParams.mSpecies;
-        b->mCaptureSpeciesNo = mParams.mCaptureSpeciesNo;
-        b->mCaptureCharacterId = mParams.mCaptureCharacterId;
-        b->mTrialIndex = mParams.mTrialIndex;
-        b->mReturnMenuId = mParams.mReturnMenuId;
-        b->mFadeInMainScreen = mParams.mFadeInMainScreen;
-        b->mFadeInSubScreen = mParams.mFadeInSubScreen;
-        b->mDetailsHidden = mParams.mDetailsHidden;
-        b->mPokeIconOnly = mParams.mPokeIconOnly;
-        b->mCloseRequested = mParams.mCloseRequested;
+    virtual void WriteParams(MenuParams *params) {
+        params->mMapId = mParams.mMapId;
+        params->mIconOriginX = mParams.mIconOriginX;
+        params->mIconOriginY = mParams.mIconOriginY;
+        params->mTitleIconX = mParams.mTitleIconX;
+        params->mTitleIconY = mParams.mTitleIconY;
+        params->mNoInKind = mParams.mNoInKind;
+        params->mSpecies = mParams.mSpecies;
+        params->mCaptureSpeciesNo = mParams.mCaptureSpeciesNo;
+        params->mCaptureCharacterId = mParams.mCaptureCharacterId;
+        params->mTrialIndex = mParams.mTrialIndex;
+        params->mReturnMenuId = mParams.mReturnMenuId;
+        params->mFadeInMainScreen = mParams.mFadeInMainScreen;
+        params->mFadeInSubScreen = mParams.mFadeInSubScreen;
+        params->mDetailsHidden = mParams.mDetailsHidden;
+        params->mPokeIconOnly = mParams.mPokeIconOnly;
+        params->mCloseRequested = mParams.mCloseRequested;
     }
     virtual s32 GetMenuPick(s32 x, s32 y) {
         return -1;
@@ -812,7 +812,7 @@ public:
 
 class MenuMiniMapFirst : public MenuBase {
 public:
-    MenuMiniMapFirst(const MenuParams &a);
+    MenuMiniMapFirst(const MenuParams &params);
     virtual ~MenuMiniMapFirst();
     virtual s32 UpdateMenu();
     virtual void DrawMenu() {}
@@ -924,7 +924,7 @@ public:
     virtual s32 PrintList(BOOL forced);
 };
 
-s32 GetMiniMapFirstIconInput(MenuMiniMapFirst *menu, s32 b, s32 c);
+s32 GetMiniMapFirstIconInput(MenuMiniMapFirst *menu, s32 x, s32 y);
 
 class MenuPlayerSub : public MenuBase {
 public:
@@ -950,7 +950,7 @@ public:
     /* 4515 */ u8 mCompleteShown;
 };
 
-s32 GetMiniMapIconInput(MenuMiniMapBase *menu, s32 b, s32 c);
+s32 GetMiniMapIconInput(MenuMiniMapBase *menu, s32 x, s32 y);
 void LoadMiniMapIcons(MenuMiniMapBase *owner);
 void LoadMiniMapWazaIcons(MenuMiniMapBase *owner);
 void UpdateMiniMap(MenuMiniMapBase *menu);
@@ -1054,7 +1054,7 @@ public:
         mLoaded = 0;
         mObjFlags = 0;
     }
-    MenuIcon(u16 a) : mObj(a) {
+    MenuIcon(u16 flags) : mObj(flags) {
         mCopyObj = NULL;
         mShadowObj = NULL;
         mSetIndex = 0;
@@ -1072,7 +1072,7 @@ public:
         mTargetY = 0;
         mCopyVisible = 0;
         mLoaded = 0;
-        mObjFlags = a;
+        mObjFlags = flags;
     }
     ~MenuIcon();
     void ReleaseIcon();
@@ -1220,7 +1220,7 @@ public:
     virtual void SetMissionId(s32 scrollDirection) = 0;
     virtual BOOL HasMission() = 0;
     virtual void PrintDetail();
-    s32 GetMissionBaseIconInput(u16 a, u16 b);
+    s32 GetMissionBaseIconInput(u16 x, u16 y);
     void SetMissionBaseObjsParked(BOOL parked);
     void UpdateClientPicturePosition();
     void LoadClientPicture();
@@ -1255,7 +1255,7 @@ public:
 
 // callees without a header yet
 void *operator new(unsigned long size);
-extern "C" void DC_FlushRange(const void *a, u32 b);
+extern "C" void DC_FlushRange(const void *startAddr, u32 nBytes);
 
 class MenuMission : public MenuMissionQuestBase {
 public:
@@ -1325,11 +1325,11 @@ public:
 
 class MenuRankingBase : public MenuBase {
 public:
-    MenuRankingBase(const MenuParams &a)
-        : MenuBase(a), mBgFile(0), mBackBgFile(0), mBg(0), mBackBg(0), mMenuIcons(0, 2), mUnk_4808(0), mChoice(-1),
+    MenuRankingBase(const MenuParams &params)
+        : MenuBase(params), mBgFile(0), mBackBgFile(0), mBg(0), mBackBg(0), mMenuIcons(0, 2), mUnk_4808(0), mChoice(-1),
           mTouchDisabled(0), mFirstDrawPending(1) {}
     virtual ~MenuRankingBase();
-    s32 GetRankingIconInput(u16 a, u16 b);
+    s32 GetRankingIconInput(u16 x, u16 y);
     virtual s32 UpdateMenu();
     virtual void DrawMenu() {}
     virtual void StartMenuClose();
@@ -1382,10 +1382,10 @@ public:
 
 class WhitePaletteCursorObj {
 public:
-    WhitePaletteCursorObj(u32 a) : mCursorObj(a) {
+    WhitePaletteCursorObj(u32 flags) : mCursorObj(flags) {
         mCursorObj.mShadowObj = NULL;
     }
-    WhitePaletteCursorObj(CursorObjBase &a) : mCursorObj(a) {
+    WhitePaletteCursorObj(CursorObjBase &source) : mCursorObj(source) {
         mCursorObj.mShadowObj = NULL;
     }
     ~WhitePaletteCursorObj();
@@ -1453,7 +1453,7 @@ public:
     virtual ~MenuSetUp();
     void LoadSetUpBgs();
     virtual s32 UpdateScreen();
-    virtual void vfunc_2();
+    virtual void SetupHandleBg();
     virtual void ReleaseBg();
 
     /* 7070 */ MenuIcon mUnk_7070;
@@ -1807,7 +1807,7 @@ public:
         return MENU_ID_PLAYER;
     }
     virtual s32 GetMenuPick(s32 x, s32 y);
-    virtual void vfunc_2();
+    virtual void SetupHandleBg();
     virtual void ReleaseBg();
 
     /* 0050 */ u32 mDetailTextPixels;
@@ -2239,7 +2239,7 @@ public:
 
     MenuClearChecker(const MenuParams &params);
     virtual ~MenuClearChecker();
-    virtual void vfunc_2();
+    virtual void SetupHandleBg();
     virtual void ReleaseBg();
 
     BOOL IsClearCheckerCloseChosen(int touchX, int touchY);
@@ -2304,7 +2304,7 @@ public:
     virtual s32 GetMenuId() {
         return MENU_ID_DICTIONARY;
     }
-    virtual void vfunc_2();
+    virtual void SetupHandleBg();
     virtual void ReleaseBg();
 
     /* 0050 */ HSN::FgmHandle mDictionaryFgm;

@@ -46,8 +46,8 @@ void LoadDefaultMsgWindowKind(MsgWindowMgr *mgr);
 
 class MsgWindow {
 public:
-    static void *operator new(unsigned long a) {
-        return ::operator new(a);
+    static void *operator new(unsigned long size) {
+        return ::operator new(size);
     }
     MsgWindow();
     virtual ~MsgWindow();
@@ -113,8 +113,8 @@ void UpdateMsgWindow(MsgWindow *win);
 
 class KeyWaitObj : public ObjBase {
 public:
-    static void *operator new(unsigned long a) {
-        return ::operator new(a);
+    static void *operator new(unsigned long size) {
+        return ::operator new(size);
     }
     KeyWaitObj();
     virtual ~KeyWaitObj() {}

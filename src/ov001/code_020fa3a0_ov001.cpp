@@ -130,7 +130,7 @@ struct WarningTitleAnimRef {
 };
 
 struct WarningTitleAnimPointer {
-    WarningTitleAnimPointer(WarningTitleAnim *a) : mAnim(a) {}
+    WarningTitleAnimPointer(WarningTitleAnim *anim) : mAnim(anim) {}
     ~WarningTitleAnimPointer() {
         delete mAnim;
     }

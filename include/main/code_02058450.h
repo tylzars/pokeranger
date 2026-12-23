@@ -38,7 +38,7 @@ struct MapCollHeader {
 class MapColl {
 public:
     MapColl() {}
-    MapColl(s32 a);
+    MapColl(s32 radius);
     void SetRadius(s32 radius);
     BOOL RestoreMapCell(Map *map, MapCellAttr *cell, MapCellOverride *override);
     void OverrideMapCell(Map *map, MapCellAttr *cell, MapCellOverride *override);

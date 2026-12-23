@@ -41,8 +41,8 @@ struct Yakumono;
 struct SegmentChain;
 
 struct PokemonList {
-    PokemonList(Pokemon *a)
-        : mFirst(a), mUnk_04(0), mUpdateCount(0), mDiscLatch(0), mDiscHoldTimer(0), mPrevMemberCount(0),
+    PokemonList(Pokemon *first)
+        : mFirst(first), mUnk_04(0), mUpdateCount(0), mDiscLatch(0), mDiscHoldTimer(0), mPrevMemberCount(0),
           mLastStaggerNumber(0), mOddStaggerCount(0), mEvenStaggerCount(0) {}
     ~PokemonList();
 
@@ -963,7 +963,7 @@ inline PokemonList::~PokemonList() {
 
 class CharacterList {
 public:
-    CharacterList(Player *a) : mFirst(a) {}
+    CharacterList(Player *first) : mFirst(first) {}
     ~CharacterList() {
         while (mFirst != 0) {
             delete mFirst;

@@ -3,12 +3,12 @@
 #include "types.h"
 #include "main/code_02007048.h"
 
-inline void *operator new(unsigned long, void *p) {
-    return p;
+inline void *operator new(unsigned long, void *place) {
+    return place;
 }
 
-inline void *operator new[](unsigned long, void *p) {
-    return p;
+inline void *operator new[](unsigned long, void *place) {
+    return place;
 }
 
 struct BillboardPool {

@@ -108,12 +108,12 @@ inline Billboard::Billboard() {
 
 inline Billboard::~Billboard() {}
 
-inline Billboard::Billboard(ObjDescEntry *b) {
+inline Billboard::Billboard(ObjDescEntry *data) {
     InitBillboard(this);
-    SetBillboardDataAndRestart(*this, b);
+    SetBillboardDataAndRestart(*this, data);
 }
 
-inline NameselectPlayerS::SubEffect::SubEffect(ObjDescEntry *a) : Billboard(a) {}
+inline NameselectPlayerS::SubEffect::SubEffect(ObjDescEntry *data) : Billboard(data) {}
 
 NameselectPlayer::NameselectPlayer(u8 playerKind) : mFile(NULL) {
     DataFile data;
@@ -542,8 +542,8 @@ inline BgMgr::~BgMgr() {
     gBgMgr = NULL;
 }
 
-inline HSN::HeapExpBuf::HeapExpBuf(u32 a)
-    : std::auto_ptr<u8>(static_cast<u8 *>(AllocBlock(a))), HeapExp((u32 *) get(), a) {}
+inline HSN::HeapExpBuf::HeapExpBuf(u32 size)
+    : std::auto_ptr<u8>(static_cast<u8 *>(AllocBlock(size))), HeapExp((u32 *) get(), size) {}
 
 inline HSN::HeapExpBuf::~HeapExpBuf() {}
 

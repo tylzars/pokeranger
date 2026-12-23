@@ -730,7 +730,7 @@ BOOL QueueMapBgScreenMap(MapBg *mapBg, s32 scrollX, s32 scrollY) {
 void NopMapBg(MapBg *mapBg) {}
 
 // Sets up this background on the main screen and queues its screen map, tiles, palette and wave.
-void MapBg::vfunc_2() {
+void MapBg::SetupHandleBg() {
     DispCntBgWord dispCnt;
     volatile DispCntBgWord dispCntRead;
     dispCntRead.mRaw = reg_GX_DISPCNT;

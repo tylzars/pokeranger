@@ -97,7 +97,7 @@ public:
     }
     MapBg(MapBgParams *params);
     virtual ~MapBg();
-    virtual void vfunc_2();
+    virtual void SetupHandleBg();
     virtual void ReleaseBg();
     /* 00c */ RegionBlock *mCharsBlock;
     /* 010 */ MapBgParams mParams;

@@ -5,8 +5,8 @@
 #include "main/code_020b45b8.h"
 
 extern "C" {
-void DC_FlushRange(const void *a, u32 b);
-s32 MI_ReadUncompLZ8(MIUncompContextLZ *a, void *b, s32 c);
+void DC_FlushRange(const void *startAddr, u32 nBytes);
+s32 MI_ReadUncompLZ8(MIUncompContextLZ *context, void *input, s32 inputSize);
 }
 
 BOOL ReadFileData(CompressibleFile *file, void *buffer, s32 maxSize, ...);

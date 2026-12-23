@@ -58,7 +58,7 @@ struct SaveMessage {
         ::operator delete(block);
     }
     SaveMessage() {}
-    SaveMessage(s32 a);
+    SaveMessage(s32 textId);
     void SetWindow(SaveMessageWindowCarrier ref) {
         MessageWindow *window = ref.mWindow;
         MessageWindow *held = mWindow;

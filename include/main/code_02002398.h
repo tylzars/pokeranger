@@ -26,11 +26,11 @@ void ClearAllCharacterOutlines(CharacterMgr *mgr);
 void UpdateOutlinePalettes(CharacterMgr *mgr);
 void UpdateCharacterTintAndEffects(Character *character);
 
-inline MapColl::MapColl(s32 a) {
+inline MapColl::MapColl(s32 radius) {
     mDisabled = 0;
     mMap = NULL;
-    mUnroundedRadius = a;
-    mRadius = AdjustProbeRadius(*this, a);
+    mUnroundedRadius = radius;
+    mRadius = AdjustProbeRadius(*this, radius);
     mCollisionMask.mCollision = 6;
     mCollisionMask.mTerrain = 0;
     mHit = 0;

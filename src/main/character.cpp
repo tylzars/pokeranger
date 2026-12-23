@@ -1960,7 +1960,8 @@ inline ScriptControlRandomWalk::ScriptControlRandomWalk(Vec3 *targetPosition)
     mDone = 1;
 }
 
-inline ControlWalk::ControlWalk(Vec3 *a, s32 b) : ControlMove(a, b) {}
+inline ControlWalk::ControlWalk(Vec3 *targetPosition, s32 arriveDistance)
+    : ControlMove(targetPosition, arriveDistance) {}
 
 Control *CreateScriptControl(CharacterMgr *characterMgr, s32 scriptId) {
     ScriptControlRandomWalk *walk;

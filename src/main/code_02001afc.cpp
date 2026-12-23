@@ -373,7 +373,7 @@ u32 GetBit3KeyMask(InputState *a) {
     return KEY_START;
 }
 
-s32 GetCyanOutlineKeyMask(InputState *a) {
+s32 GetCyanOutlineKeyMask(InputState *state) {
     if (gGameData->mKeyLayout == 1) {
         return (KEY_X | KEY_Y);
     }

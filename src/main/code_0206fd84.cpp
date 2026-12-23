@@ -2714,8 +2714,8 @@ void ChangeSelectedMember(MenuBase *menu, s32 moveKind) {
     }
 }
 
-MenuMiniMapFirst::MenuMiniMapFirst(const MenuParams &a)
-    : MenuBase(a), mFile(0), mUnk_0848(0), mMenuIcons(0, 2), mChoice(-1), mCloseRequested(0) {}
+MenuMiniMapFirst::MenuMiniMapFirst(const MenuParams &params)
+    : MenuBase(params), mFile(0), mUnk_0848(0), mMenuIcons(0, 2), mChoice(-1), mCloseRequested(0) {}
 
 MenuMiniMapFirst::~MenuMiniMapFirst() {
     if (mFile != 0) {
@@ -6189,7 +6189,7 @@ MenuSetUp::~MenuSetUp() {
     DeactivateBgHandle(*this);
 }
 
-void MenuSetUp::vfunc_2() {
+void MenuSetUp::SetupHandleBg() {
     DataFile data;
     CompressibleFile file;
     ClearDataFile(&data);
@@ -8442,7 +8442,7 @@ s32 MenuFile::GetMenuPick(s32 x, s32 y) {
     return -1;
 }
 
-void MenuFile::vfunc_2() {
+void MenuFile::SetupHandleBg() {
     DataFile data;
     CompressibleFile file;
     BgDesc *bgDesc;
@@ -13262,7 +13262,7 @@ static inline u32 GetClearCheckerLabelOffset(u32 rowOffset) {
     return (u32) rowOffset;
 }
 
-void MenuClearChecker::vfunc_2() {
+void MenuClearChecker::SetupHandleBg() {
     DataFile dataFile;
     CompressibleFile file;
     BgDesc *bgDesc;
@@ -13633,7 +13633,7 @@ MenuDictionary::~MenuDictionary() {
     DeactivateBgHandle(*this);
 }
 
-void MenuDictionary::vfunc_2() {
+void MenuDictionary::SetupHandleBg() {
     DataFile dataFile;
     CompressibleFile file;
     ClearDataFile(&dataFile);
@@ -14383,8 +14383,8 @@ s32 MenuDictionary::UpdateDictionaryList(u16 touchX, u16 touchY) {
     return MENU_ID_DICTIONARY;
 }
 
-inline HSN::HeapExpBuf::HeapExpBuf(u32 a)
-    : std::auto_ptr<u8>(static_cast<u8 *>(AllocBlock(a))), HeapExp((u32 *) get(), a) {}
+inline HSN::HeapExpBuf::HeapExpBuf(u32 size)
+    : std::auto_ptr<u8>(static_cast<u8 *>(AllocBlock(size))), HeapExp((u32 *) get(), size) {}
 
 inline HSN::HeapExpBuf::~HeapExpBuf() {}
 

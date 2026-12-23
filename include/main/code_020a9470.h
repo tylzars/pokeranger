@@ -16,12 +16,12 @@
 class Com;
 
 struct ComIterator {
-    ComIterator(Com **a) : mPosition(a) {}
-    bool operator==(const ComIterator &a) const {
-        return mPosition == a.mPosition;
+    ComIterator(Com **position) : mPosition(position) {}
+    bool operator==(const ComIterator &other) const {
+        return mPosition == other.mPosition;
     }
-    bool operator!=(const ComIterator &a) const {
-        return !(*this == a);
+    bool operator!=(const ComIterator &other) const {
+        return !(*this == other);
     }
     Com *&operator*() const {
         return *mPosition;
@@ -36,9 +36,9 @@ struct ComIterator {
 
 struct ComPosition {
     ComPosition() {}
-    ComPosition(const ComIterator &a, void *b = 0) : mPosition(a.mPosition) {}
-    ComPosition &operator=(const ComPosition &a) {
-        mPosition = a.mPosition;
+    ComPosition(const ComIterator &source, void *b = 0) : mPosition(source.mPosition) {}
+    ComPosition &operator=(const ComPosition &source) {
+        mPosition = source.mPosition;
         return *this;
     }
 
@@ -57,9 +57,9 @@ struct PtrTable : OuterComArray<Com *> {
     ComIterator GetPtrTableEnd() {
         return ComIterator(mItems + mCount);
     }
-    void ReservePtrTable(u32 a) {
-        if (a > mCapacity) {
-            Reallocate(a);
+    void ReservePtrTable(u32 capacity) {
+        if (capacity > mCapacity) {
+            Reallocate(capacity);
         }
     }
 };

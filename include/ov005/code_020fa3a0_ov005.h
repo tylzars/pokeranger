@@ -44,7 +44,7 @@ public:
         static void operator delete(void *block) {
             ::operator delete(block);
         }
-        SubEffect(ObjDescEntry *a);
+        SubEffect(ObjDescEntry *data);
         virtual ~SubEffect() {}
     };
 
@@ -85,7 +85,7 @@ public:
         }
         NameselectCursor(ObjDescEntry *desc);
         virtual ~NameselectCursor();
-        void Place(s8 animId, s32 b, s32 c, s32 d, s8 frames);
+        void Place(s8 animId, s32 x, s32 y, s32 z, s8 frames);
         void DrawWithAlpha();
         void Update();
 
@@ -199,7 +199,7 @@ struct CharVariantRange {
 
 class MenuNameselectFirst : public MenuNameselectBase {
 public:
-    MenuNameselectFirst(const MenuParams &a) : MenuNameselectBase(a), mTimer(120), mFadingOut(FALSE) {}
+    MenuNameselectFirst(const MenuParams &params) : MenuNameselectBase(params), mTimer(120), mFadingOut(FALSE) {}
     virtual ~MenuNameselectFirst();
     virtual void StartMenuClose();
     virtual BOOL IsMenuCloseDone();
@@ -247,7 +247,7 @@ public:
     virtual BOOL IsMenuCloseDone();
     virtual s32 GetMenuId();
 
-    s32 GetPromptButton(s32 a, s32 b);
+    s32 GetPromptButton(s32 x, s32 y);
     void LoadBgs();
 
     /* 0042 */ u8 pad_0042[0x1002];

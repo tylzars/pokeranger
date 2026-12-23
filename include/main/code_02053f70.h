@@ -79,5 +79,4 @@ BOOL QueueCellMapBgChars(MapBg *mapBg, BOOL uploadAll);
 BOOL QueuePlainMapBgChars(MapBg *mapBg);
 void SetMapBgLayout(MapBg *mapBg, s32 bgNumber, s32 vramMapWidth, s32 vramMapHeight, s32 charsVramSize);
 
-extern "C" void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
-
+extern "C" void MI_CpuCopy8(const void *srcp, void *dstp, u32 size);

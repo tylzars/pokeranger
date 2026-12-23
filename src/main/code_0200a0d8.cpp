@@ -24,10 +24,10 @@
 #define PLAYER_INPUT_MIN_LENGTH 0x2aa
 
 struct PlayerVec3 : public Vec3 {
-    PlayerVec3(const Vec3 &a) {
-        x = a.x;
-        y = a.y;
-        z = a.z;
+    PlayerVec3(const Vec3 &source) {
+        x = source.x;
+        y = source.y;
+        z = source.z;
     }
 };
 

@@ -9,19 +9,19 @@ u8 ExchangeSecondByte(u8 *dest, u8 *source);
 
 struct HeapSettingArg {
     HeapSettingArg() {}
-    HeapSettingArg(u8 v) : mValue(v) {}
+    HeapSettingArg(u8 value) : mValue(value) {}
     /* 00 */ mutable u8 mValue;
 };
 
 // Sets the current heap's alignment to 4 and its allocation direction for as long as it lives.
 class HeapSettingsScope {
 public:
-    HeapSettingsScope(const HeapSettingArg &a = 0, const HeapSettingArg &b = HeapSettingArg()) {
+    HeapSettingsScope(const HeapSettingArg &allocFromLow = 0, const HeapSettingArg &alignment = HeapSettingArg()) {
         HSN::HeapExpBase *p = gHeapMgr->mCurrentHeap;
         mHeap = p;
-        b.mValue = 4;
-        mSavedAlignment = ExchangeFirstByte(&p->mAlignment, &b.mValue);
-        mSavedAllocFromLow = ExchangeSecondByte(&p->mAllocFromLow, &a.mValue);
+        alignment.mValue = 4;
+        mSavedAlignment = ExchangeFirstByte(&p->mAlignment, &alignment.mValue);
+        mSavedAllocFromLow = ExchangeSecondByte(&p->mAllocFromLow, &allocFromLow.mValue);
     }
     ~HeapSettingsScope() {
         mHeap->mAllocFromLow = mSavedAllocFromLow;

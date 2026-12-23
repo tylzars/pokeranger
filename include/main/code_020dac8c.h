@@ -2,4 +2,5 @@
 
 #include "types.h"
 
-extern "C" void *__cxa_vec_new(u32 a, u32 b, u32 c, void (*d)(void *), void (*e)(void *));
+extern "C" void *__cxa_vec_new(u32 count, u32 size, u32 header, void (*constructor)(void *),
+                               void (*destructor)(void *));

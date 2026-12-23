@@ -21,7 +21,7 @@ typedef struct ListedType {
 } ListedType;
 
 extern "C" void ReadFrameHeader(ThrowState *state, UnwindInfo *info);
-extern "C" void RestoreSavedRegistersAndJump(ThrowState *a, UnwindInfo *b, u32 c);
+extern "C" void RestoreSavedRegistersAndJump(ThrowState *state, UnwindInfo *info, u32 continueAddress);
 
 void DispatchThrow(ThrowState *state);
 void StoreCaughtException(ThrowState *state, s32 recordOffset, u32 baseOffset);

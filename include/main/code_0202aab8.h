@@ -45,13 +45,13 @@ public:
 
 class ObjMgrBase {
 public:
-    ObjMgrBase(s32 b)
-        : mEntryCount(-1), mObjHead(0), mParkedObjHead(0), mObjTail(0), mParkedObjTail(0), mCharsVramMgr(b) {
+    ObjMgrBase(s32 vramSize)
+        : mEntryCount(-1), mObjHead(0), mParkedObjHead(0), mObjTail(0), mParkedObjTail(0), mCharsVramMgr(vramSize) {
         ClearBitMask(&mUsedMatrixMask);
     }
     virtual ~ObjMgrBase() {}
-    virtual void SetMosaic(s32 a, s32 b) = 0;
-    virtual void QueueOamLoad(const ObjMatrix *a, s32 b) = 0;
+    virtual void SetMosaic(s32 lowNibble, s32 highNibble) = 0;
+    virtual void QueueOamLoad(const ObjMatrix *oamBuffer, s32 size) = 0;
 
     /* 0004 */ u32 mEntryCount;
     /* 0008 */ ObjMatrix mOamBuffer[32];
@@ -69,11 +69,11 @@ public:
     virtual ~ObjMainMgr() {
         gObjMainMgr = NULL;
     }
-    virtual void SetMosaic(s32 a, s32 b) {
-        ((u8 *) &reg_G2_MOSAIC)[1] = a | (b << 4);
+    virtual void SetMosaic(s32 lowNibble, s32 highNibble) {
+        ((u8 *) &reg_G2_MOSAIC)[1] = lowNibble | (highNibble << 4);
     }
-    virtual void QueueOamLoad(const ObjMatrix *a, s32 b) {
-        gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_MAIN_OAM, a, 0, b);
+    virtual void QueueOamLoad(const ObjMatrix *oamBuffer, s32 size) {
+        gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_MAIN_OAM, oamBuffer, 0, size);
     }
 
     /* 3c3c */ ObjPlttVramMainMgr mPlttVramMgr;
@@ -85,11 +85,11 @@ public:
     virtual ~ObjSubMgr() {
         gObjSubMgr = NULL;
     }
-    virtual void SetMosaic(s32 a, s32 b) {
-        ((u8 *) &reg_G2S_DB_MOSAIC)[1] = a | (b << 4);
+    virtual void SetMosaic(s32 lowNibble, s32 highNibble) {
+        ((u8 *) &reg_G2S_DB_MOSAIC)[1] = lowNibble | (highNibble << 4);
     }
-    virtual void QueueOamLoad(const ObjMatrix *a, s32 b) {
-        gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_OAM, a, 0, b);
+    virtual void QueueOamLoad(const ObjMatrix *oamBuffer, s32 size) {
+        gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_OAM, oamBuffer, 0, size);
     }
 
     /* 3c3c */ ObjPlttVramSubMgr mPlttVramMgr;

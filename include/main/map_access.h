@@ -6,8 +6,8 @@ class Map;
 
 class MapAccess {
 public:
-    MapAccess(Map *a) {
-        mAccessMap = a;
+    MapAccess(Map *map) {
+        mAccessMap = map;
     }
 
     /* 00 */ Map *mAccessMap;

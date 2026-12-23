@@ -98,7 +98,7 @@ public:
 
 class HeapExpBuf : private std::auto_ptr<u8>, public HeapExp {
 public:
-    HeapExpBuf(u32 a);
+    HeapExpBuf(u32 size);
     virtual ~HeapExpBuf();
 };
 

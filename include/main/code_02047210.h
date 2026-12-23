@@ -216,9 +216,9 @@ public:
     /* 00 */ MapFgmHandle *mHead;
     /* 04 */ s32 mVolume;
 
-    MapFgmList(MapFgmHandle *a, s32 b) {
-        mHead = a;
-        mVolume = b;
+    MapFgmList(MapFgmHandle *head, s32 volume) {
+        mHead = head;
+        mVolume = volume;
     }
     ~MapFgmList();
 };

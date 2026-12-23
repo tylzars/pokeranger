@@ -6,8 +6,8 @@
 struct InputState;
 struct GameData;
 
-extern "C" void DC_FlushRange(const void *a, u32 b);
-s32 GetCyanOutlineKeyMask(InputState *a);
+extern "C" void DC_FlushRange(const void *startAddr, u32 nBytes);
+s32 GetCyanOutlineKeyMask(InputState *state);
 u32 GetBit3KeyMask(InputState *a);
 s32 GetRightKeyMask(InputState *a);
 s32 GetLeftKeyMask(InputState *a);

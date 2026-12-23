@@ -150,8 +150,8 @@ void FillHpPoint(InfoHpGaugePointObj *point, int restAnimId, BOOL gradual) {
     point->mRestAnimId = restAnimId;
 }
 
-inline HSN::HeapExpBuf::HeapExpBuf(u32 a)
-    : std::auto_ptr<u8>(static_cast<u8 *>(AllocBlock(a))), HeapExp((u32 *) get(), a) {}
+inline HSN::HeapExpBuf::HeapExpBuf(u32 size)
+    : std::auto_ptr<u8>(static_cast<u8 *>(AllocBlock(size))), HeapExp((u32 *) get(), size) {}
 
 InfoHpGauge::InfoHpGauge()
     : mHeap(0xf00), mBaseDesc(0), mDiskDesc(0), mPointDesc(0), mBoostDesc(0), mBaseFile(NULL), mDiskFile(NULL),

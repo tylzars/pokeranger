@@ -10,29 +10,29 @@ struct ArrayTag {
     /* 00 */ u8 mUnk_00;
 };
 
-inline void ReportFatalError(const char *a) {
-    printf((u8 *) "Error: %s\n", a);
+inline void ReportFatalError(const char *message) {
+    printf((u8 *) "Error: %s\n", message);
     abort();
 }
 
 template <class T> struct ArrayMemory {
-    static T *Allocate(u32 n) {
-        T *d = (T *) ::operator new(n * sizeof(T));
+    static T *Allocate(u32 count) {
+        T *d = (T *) ::operator new(count * sizeof(T));
         if (d == NULL) {
             ReportFatalError("Memory allocation failure");
         }
         return d;
     }
-    static void Free(T *a) {
-        ::operator delete(a);
+    static void Free(T *items) {
+        ::operator delete(items);
     }
-    static void FillWithZeros(T *a, u32 n) {
-        memset(a, 0, n * sizeof(T));
+    static void FillWithZeros(T *items, u32 count) {
+        memset(items, 0, count * sizeof(T));
     }
 };
 
-template <class T> inline const T &GetLarger(const T &a, const T &b) {
-    return a < b ? b : a;
+template <class T> inline const T &GetLarger(const T &first, const T &second) {
+    return first < second ? second : first;
 }
 
 template <class T> struct GrowBufferBase {
@@ -41,9 +41,9 @@ template <class T> struct GrowBufferBase {
     u32 GetMaxCount() const {
         return 0xffffffff / sizeof(T);
     }
-    void AllocateBufferStorage(u32 n, ArrayTag c);
-    void AllocateBuffer(u32 n, ArrayTag c) {
-        AllocateBufferStorage(n, c);
+    void AllocateBufferStorage(u32 capacity, ArrayTag tag);
+    void AllocateBuffer(u32 capacity, ArrayTag tag) {
+        AllocateBufferStorage(capacity, tag);
     }
 
     /* 00 */ T *mItems;
@@ -52,7 +52,7 @@ template <class T> struct GrowBufferBase {
 };
 
 template <class T> struct GrowBuffer : GrowBufferBase<T> {
-    GrowBuffer(u32 *a) : mOwnerCapacity(a), mFrontOffset(0) {}
+    GrowBuffer(u32 *ownerCapacity) : mOwnerCapacity(ownerCapacity), mFrontOffset(0) {}
     ~GrowBuffer();
 
     /* 0c */ u32 *mOwnerCapacity;
@@ -69,21 +69,21 @@ template <class T> struct GrowingArray {
     u32 GetMaxCount() const {
         return 0xffffffff / sizeof(T);
     }
-    void AppendGrowing(u32 n, const T &a) {
+    void AppendGrowing(u32 count, const T &item) {
         ArrayTag();
-        ComputeGrownCapacity(n);
-        GrowAndAppend(n, a);
+        ComputeGrownCapacity(count);
+        GrowAndAppend(count, item);
     }
-    u32 ComputeGrownCapacity(u32 n);
-    void GrowAndAppend(u32 n, const T &a);
-    void Reallocate(u32 n);
-    void AppendSlow(const T &a, ArrayTag c);
+    u32 ComputeGrownCapacity(u32 extraCount);
+    void GrowAndAppend(u32 count, const T &item);
+    void Reallocate(u32 capacity);
+    void AppendSlow(const T &item, ArrayTag tag);
     void Clear() {
         u32 n = mCount;
         ArrayTag();
         mCount -= n;
     }
-    void AddCom(const T &item, ArrayTag c) {
+    void AddCom(const T &item, ArrayTag tag) {
         if (mCount < mCapacity) {
             mCount++;
             mItems[mCount - 1] = item;
@@ -122,8 +122,8 @@ template <class T> struct TableStorage {
     u32 GetMaxCount() const {
         return 0xffffffff / sizeof(T);
     }
-    void AllocateStorage(u32 n, ArrayTag c);
-    void AppendZeros(u32 n);
+    void AllocateStorage(u32 capacity, ArrayTag tag);
+    void AppendZeros(u32 count);
     ~TableStorage();
 
     /* 00 */ T *mItems;
@@ -141,7 +141,7 @@ template <class T> struct TableStorageInit : TableStorage<T> {
 };
 
 template <class T> struct ZeroedTable : TableStorageInit<T> {
-    ZeroedTable(u32 n) {
-        this->AppendZeros(n);
+    ZeroedTable(u32 count) {
+        this->AppendZeros(count);
     }
 };

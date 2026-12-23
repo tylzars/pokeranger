@@ -193,8 +193,8 @@ public:
 };
 
 struct InitializedVec3 : Vec3 {
-    InitializedVec3(s32 a, s32 b, s32 c) {
-        SetVec(this, a, b, c);
+    InitializedVec3(s32 x, s32 y, s32 z) {
+        SetVec(this, x, y, z);
     }
 };
 

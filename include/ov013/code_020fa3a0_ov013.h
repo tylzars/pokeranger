@@ -56,7 +56,7 @@ public:
     }
     CommuCursor(ObjDescEntry *desc);
     virtual ~CommuCursor();
-    void Place(u8 animId, s32 b, s32 c, s32 d, s8 frames);
+    void Place(u8 animId, s32 x, s32 y, s32 z, s8 frames);
     void DrawWithAlpha();
     void Update(s32 scrollY);
 
@@ -77,7 +77,7 @@ public:
     static void operator delete(void *block) {
         ::operator delete(block);
     }
-    CommuAntennaObj(u16 a) : Obj(a) {
+    CommuAntennaObj(u16 flags) : Obj(flags) {
         mKind = COMMU_ANTENNA_BEACON;
         mVisible = 0;
     }
@@ -201,11 +201,11 @@ public:
         static void operator delete(void *block) {
             ::operator delete(block);
         }
-        CommuArrowObj(u16 a) : ArrowObj(a) {
+        CommuArrowObj(u16 flags) : ArrowObj(flags) {
             mShowTimer = 0;
         }
-        CommuArrowObj(CommuArrowObj &a) : ArrowObj(a) {
-            mShowTimer = a.mShowTimer;
+        CommuArrowObj(CommuArrowObj &source) : ArrowObj(source) {
+            mShowTimer = source.mShowTimer;
         }
         virtual ~CommuArrowObj() {}
         virtual void UpdateObj();
@@ -493,11 +493,11 @@ public:
     void PlaceRnet9UpObj();
     void PlaceDayCountObj();
     void PlaceStartButton();
-    void PlaceConfirmButton(s32 b, s32 c);
+    void PlaceConfirmButton(s32 x, s32 y);
     void InitRnet9UpObj();
     void InitDayCountObj();
     void InitStartButton();
-    void InitConfirmButton(u32 textId, s32 c, s32 d, u32 priority);
+    void InitConfirmButton(u32 textId, s32 x, s32 y, u32 priority);
     void InitEggMenuButtons();
     void InitMenuButtons();
     void InitIcons();

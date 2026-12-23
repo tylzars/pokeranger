@@ -50,8 +50,8 @@ struct MapFgmPointParams {
 // Effect sounds placed on the map; volume follows the distance to the listener.
 class MapSpecialFgmPoint {
 public:
-    static void *operator new(unsigned long a) {
-        return ::operator new(a);
+    static void *operator new(unsigned long size) {
+        return ::operator new(size);
     }
     MapSpecialFgmPoint(Map *map, MapFgmPointParams *params, s32 count);
     virtual ~MapSpecialFgmPoint();
@@ -68,8 +68,8 @@ public:
 // Behaviour owned by a Map: flow and placed sounds; some maps get a subclass that adds more.
 class MapSpecial {
 public:
-    static void *operator new(unsigned long a) {
-        return ::operator new(a);
+    static void *operator new(unsigned long size) {
+        return ::operator new(size);
     }
     MapSpecial(Map *map);
     virtual ~MapSpecial();
@@ -77,19 +77,19 @@ public:
     virtual void RestoreState(StoredMapSpecial *saved);
     virtual void Update();
     virtual void UpdateWeather() {}
-    virtual void SetDisabled(s32 a) {
-        mDisabled = a;
+    virtual void SetDisabled(s32 disabled) {
+        mDisabled = disabled;
     }
-    virtual void SetPaused(BOOL a) {
-        mPaused = a;
+    virtual void SetPaused(BOOL paused) {
+        mPaused = paused;
     }
-    virtual void SetSunlightPaused(BOOL a) {
-        mSunlightPaused = a;
+    virtual void SetSunlightPaused(BOOL paused) {
+        mSunlightPaused = paused;
     }
-    virtual BOOL TryFollowWithCamera(MapCamera *a, s32 b) {
+    virtual BOOL TryFollowWithCamera(MapCamera *camera, s32 frames) {
         return FALSE;
     }
-    virtual Vec3 GetBaseFlowVelocity(const Vec3 *a) {
+    virtual Vec3 GetBaseFlowVelocity(const Vec3 *position) {
         Vec3 velocity;
         velocity.x = mBaseFlowX.x;
         velocity.y = mBaseFlowX.y;
@@ -97,13 +97,13 @@ public:
         ScaleVec(&velocity, mBaseFlowSpeed);
         return velocity;
     }
-    virtual void SetBaseFlowDirection(Vec3 *a) {
-        mBaseFlowX.x = a->x;
-        mBaseFlowX.y = a->y;
-        mBaseFlowX.z = a->z;
+    virtual void SetBaseFlowDirection(Vec3 *direction) {
+        mBaseFlowX.x = direction->x;
+        mBaseFlowX.y = direction->y;
+        mBaseFlowX.z = direction->z;
     }
-    virtual void SetBaseFlowSpeed(s32 a) {
-        mBaseFlowSpeed = a;
+    virtual void SetBaseFlowSpeed(s32 speed) {
+        mBaseFlowSpeed = speed;
     }
     virtual Vec3 *GetBaseFlowDirection() {
         return &mBaseFlowX;
@@ -114,24 +114,24 @@ public:
     virtual s32 GetBaseFlowMode() {
         return mBaseFlowMode;
     }
-    virtual s32 GetFlowKindSpeed(s32 a) {
-        return mFlowKinds[a].mSpeed;
+    virtual s32 GetFlowKindSpeed(s32 kind) {
+        return mFlowKinds[kind].mSpeed;
     }
-    virtual void SetFlowKindSpeed(s32 a, s32 b) {
-        mFlowKinds[a].mSpeed = b;
+    virtual void SetFlowKindSpeed(s32 kind, s32 speed) {
+        mFlowKinds[kind].mSpeed = speed;
     }
     virtual void ResetFlowKindSpeed(s32 kind);
-    virtual s32 GetFlowKindMode(s32 a) {
-        return mFlowKinds[a].mMode;
+    virtual s32 GetFlowKindMode(s32 kind) {
+        return mFlowKinds[kind].mMode;
     }
-    virtual s32 GetFlowKindLock(s32 a) {
-        return mFlowKinds[a].mLock;
+    virtual s32 GetFlowKindLock(s32 kind) {
+        return mFlowKinds[kind].mLock;
     }
-    virtual s32 GetFlowKindCentering(s32 a) {
-        return mFlowKinds[a].mCentering;
+    virtual s32 GetFlowKindCentering(s32 kind) {
+        return mFlowKinds[kind].mCentering;
     }
-    virtual Vec3 GetTidePoint(const Vec3 *a) {
-        return *a;
+    virtual Vec3 GetTidePoint(const Vec3 *position) {
+        return *position;
     }
     virtual BOOL IsTideKind0() {
         return FALSE;
@@ -145,12 +145,12 @@ public:
     virtual Character *FindOrSpawnYakumono() {
         return NULL;
     }
-    virtual void SpeedUpScroll(s32 a) {}
-    virtual void SlowDownScroll(s32 a) {}
-    virtual void ShowKiriWhite(s32 a) {}
-    virtual void HideKiriWhite(s32 a) {}
-    virtual void ShowKiriBlack(s32 a) {}
-    virtual void HideKiriBlack(s32 a) {}
+    virtual void SpeedUpScroll(s32 steps) {}
+    virtual void SlowDownScroll(s32 steps) {}
+    virtual void ShowKiriWhite(s32 frames) {}
+    virtual void HideKiriWhite(s32 frames) {}
+    virtual void ShowKiriBlack(s32 frames) {}
+    virtual void HideKiriBlack(s32 frames) {}
     void UpdateScriptFgm();
     void StopScriptFgm(s32 fgmId, s32 fadeFrames);
     void AddScriptFgm(s32 fgmId);

@@ -50,7 +50,7 @@ struct LetterBufferRef {
 };
 
 struct LetterBuffer {
-    LetterBuffer(u8 *a) : mData(a) {}
+    LetterBuffer(u8 *data) : mData(data) {}
     ~LetterBuffer() {
         ::operator delete(mData);
     }

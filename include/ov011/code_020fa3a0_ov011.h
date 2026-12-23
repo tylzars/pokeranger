@@ -32,7 +32,7 @@ struct TravelTitleVramOffsets {
 class TravelTitleBillboard {
 public:
     void SetTexture(u32 field29, u32 lowWrapBits, u32 highWrapBits);
-    void Draw(s32 a, s32 b, s32 c);
+    void Draw(s32 x, s32 y, s32 z);
 
     /* 00 */ s32 mFormat;
     /* 04 */ s32 mWidth;

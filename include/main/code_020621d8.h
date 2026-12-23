@@ -9,8 +9,8 @@
 struct InfoHpGauge;
 
 struct InfoHpGaugeObj : public Obj {
-    InfoHpGaugeObj(u16 a) : Obj(a) {}
-    InfoHpGaugeObj(InfoHpGaugeObj &a) : Obj(a) {}
+    InfoHpGaugeObj(u16 flags) : Obj(flags) {}
+    InfoHpGaugeObj(InfoHpGaugeObj &source) : Obj(source) {}
     virtual ~InfoHpGaugeObj();
 };
 

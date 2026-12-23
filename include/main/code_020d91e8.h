@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-extern "C" void SwiWriteByte(u8 *a);
+extern "C" void SwiWriteByte(u8 *byte);
 extern "C" u8 SwiReadByte();
 
 s32 CloseSwiStream();

@@ -202,7 +202,7 @@ public:
     virtual s32 RequestRemoveMember(s32 player, u32 memberIndex);
     virtual s32 GetCaptureTime(s32 player);
     virtual BOOL IsCaptureTimed(s32 player);
-    virtual BOOL IsPointOnCaptureMenu(s32 a, s32 b);
+    virtual BOOL IsPointOnCaptureMenu(s32 x, s32 y);
     virtual void StartScreenTelop(s32 rowId, s32 variant);
     virtual BOOL IsScreenTelopDone();
     virtual MapCamera *GetCamera(s32 playerIndex);
@@ -256,8 +256,8 @@ public:
 
 template <class F, class M> class Factory : public FactoryBase {
 public:
-    Factory(F **p) {
-        *p = (F *) this;
+    Factory(F **factory) {
+        *factory = (F *) this;
     }
     virtual Mode *CreateMode();
 };
@@ -502,7 +502,7 @@ public:
     virtual s32 RequestRemoveMember(s32 player, u32 memberIndex);
     virtual s32 GetCaptureTime(s32 player);
     virtual BOOL IsCaptureTimed(s32 player);
-    virtual BOOL IsPointOnCaptureMenu(s32 a, s32 b);
+    virtual BOOL IsPointOnCaptureMenu(s32 x, s32 y);
     virtual void StartScreenTelop(s32 rowId, s32 variant);
     virtual BOOL IsScreenTelopDone();
     virtual MapCamera *GetCamera(s32 playerIndex);
@@ -522,7 +522,7 @@ public:
     virtual void AddHealAmount(s32 player, s32 amount, bool showsEffect);
     virtual BOOL IsHealDone(s32 player);
     virtual void SetRestartScript(s32 player);
-    virtual void StartScriptThread(s32 b, s32 c, Character *d);
+    virtual void StartScriptThread(s32 playerIndex, s32 script, Character *owner);
     virtual void func_v112(s32 playerIndex, s32 script, Character *owner, u8 lowPriority);
     virtual BOOL RequestMenu(s32 request, s32 requestArg1, s32 requestArg2, s32 requestArg3);
     virtual s32 GetReleaseCount(s32 player);

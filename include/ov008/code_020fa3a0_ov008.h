@@ -57,7 +57,7 @@ class ModeStaffroll;
 void ModeStaffrollVBlank();
 
 struct OamEntry {
-    void SetOamEntry(s16 b, s16 c, u32 attr2Bits, u32 attr0Bits, u32 flag2Set, u32 attrBits, u32 sizeBits,
+    void SetOamEntry(s16 x, s16 y, u32 attr2Bits, u32 attr0Bits, u32 flag2Set, u32 attrBits, u32 sizeBits,
                      u32 flag13Set, u32 tile, u32 palette, u32 matrixIndex);
     /* 00 */ u32 mAttrs;
     /* 04 */ u16 mTileAndPalette;
@@ -70,17 +70,17 @@ struct StaffrollGlyph {
     s32 GetDrawY();
     s32 GetDrawX();
     StaffrollGlyph();
-    StaffrollGlyph(s32 a, s32 b, u16 c, u8 d) {
-        mX = a;
-        mY = b;
+    StaffrollGlyph(s32 x, s32 y, u16 charCode, u8 isPinned) {
+        mX = x;
+        mY = y;
         mOffsetX = 0;
         mOffsetY = 0;
         mVelocityX = 0;
         mVelocityY = 0;
         mAngle = 0;
         mAngleSpeed = 0;
-        mCharCode = c;
-        mIsPinned = d;
+        mCharCode = charCode;
+        mIsPinned = isPinned;
     }
     /* 00 */ s32 mX;
     /* 04 */ s32 mY;
@@ -108,7 +108,7 @@ struct StaffrollEndRef {
 };
 
 struct StaffrollEndPointer {
-    StaffrollEndPointer(void *a) : mStaffrollEnd(a) {}
+    StaffrollEndPointer(void *staffrollEnd) : mStaffrollEnd(staffrollEnd) {}
     ~StaffrollEndPointer() {
         if (mStaffrollEnd != 0) {
             ::operator delete(mStaffrollEnd);

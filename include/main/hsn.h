@@ -45,9 +45,9 @@ public:
     }
     virtual ObjLinkM *GetPrevLink();
     virtual ObjLinkM *GetNextLink();
-    virtual void AddToList(Mgr *a);
-    virtual void AddToListStart(Mgr *a);
-    virtual void AddToListEnd(Mgr *a);
+    virtual void AddToList(Mgr *list);
+    virtual void AddToListStart(Mgr *list);
+    virtual void AddToListEnd(Mgr *list);
     virtual void RemoveFromList();
     BOOL IsObjLinkLinked() {
         if (mPrevLink != NULL || mNextLink != NULL || mMgr->mHead == this) {

@@ -6,21 +6,21 @@ template <bool B> void ArrayLengthError<B>::Report() {
     ReportFatalError("vector length error");
 }
 
-template <class T> void TableStorage<T>::AllocateStorage(u32 n, ArrayTag c) {
-    if (n > GetMaxCount()) {
+template <class T> void TableStorage<T>::AllocateStorage(u32 capacity, ArrayTag tag) {
+    if (capacity > GetMaxCount()) {
         ArrayLengthError<true>::Report();
     }
-    T *d = ArrayMemory<T>::Allocate(n);
+    T *d = ArrayMemory<T>::Allocate(capacity);
     this->mItems = d;
-    this->mCapacity = n;
+    this->mCapacity = capacity;
 }
 
-template <class T> void TableStorage<T>::AppendZeros(u32 n) {
-    if (n != 0) {
-        AllocateStorage(n, ArrayTag());
+template <class T> void TableStorage<T>::AppendZeros(u32 count) {
+    if (count != 0) {
+        AllocateStorage(count, ArrayTag());
         ArrayTag();
-        ArrayMemory<T>::FillWithZeros(this->mItems + this->mCount, n);
-        this->mCount += n;
+        ArrayMemory<T>::FillWithZeros(this->mItems + this->mCount, count);
+        this->mCount += count;
     }
 }
 
@@ -42,13 +42,13 @@ template <class T> GrowBufferBase<T>::~GrowBufferBase() {
     }
 }
 
-template <class T> void GrowBufferBase<T>::AllocateBufferStorage(u32 n, ArrayTag c) {
-    if (n > GetMaxCount()) {
+template <class T> void GrowBufferBase<T>::AllocateBufferStorage(u32 capacity, ArrayTag tag) {
+    if (capacity > GetMaxCount()) {
         ArrayLengthError<true>::Report();
     }
-    T *d = ArrayMemory<T>::Allocate(n);
+    T *d = ArrayMemory<T>::Allocate(capacity);
     this->mItems = d;
-    this->mCapacity = n;
+    this->mCapacity = capacity;
 }
 
 template <class T> GrowBuffer<T>::~GrowBuffer() {
@@ -62,16 +62,16 @@ template <class T> GrowingArray<T>::~GrowingArray() {
     }
 }
 
-template <class T> void GrowingArray<T>::AppendSlow(const T &a, ArrayTag c) {
-    AppendGrowing(1, a);
+template <class T> void GrowingArray<T>::AppendSlow(const T &item, ArrayTag tag) {
+    AppendGrowing(1, item);
 }
 
-template <class T> void GrowingArray<T>::Reallocate(u32 n) {
+template <class T> void GrowingArray<T>::Reallocate(u32 capacity) {
     TableStorageInit<T> c;
     T *d;
     T *e;
     u32 f;
-    c.AllocateStorage(n, ArrayTag());
+    c.AllocateStorage(capacity, ArrayTag());
     d = mItems;
     e = d + mCount;
     ArrayTag();
@@ -98,7 +98,7 @@ template <class T> void GrowingArray<T>::Reallocate(u32 n) {
     }
 }
 
-template <class T> void GrowingArray<T>::GrowAndAppend(u32 b, const T &c) {
+template <class T> void GrowingArray<T>::GrowAndAppend(u32 count, const T &item) {
     GrowBuffer<T> z(&mCapacity);
     u32 h;
     u32 j;
@@ -106,16 +106,16 @@ template <class T> void GrowingArray<T>::GrowAndAppend(u32 b, const T &c) {
     T *l;
     T *d;
     u32 i;
-    h = ComputeGrownCapacity(mCount + b - mCapacity);
+    h = ComputeGrownCapacity(mCount + count - mCapacity);
     z.AllocateBuffer(h, ArrayTag());
     z.mFrontOffset = mCount;
     ArrayTag();
-    i = b;
+    i = count;
     d = z.mItems + z.mFrontOffset + z.mCount;
     for (; i != 0; i--) {
-        *d++ = c;
+        *d++ = item;
     }
-    z.mCount += b;
+    z.mCount += count;
     k = mItems;
     l = k + mCount;
     ArrayTag();
@@ -143,16 +143,16 @@ template <class T> void GrowingArray<T>::GrowAndAppend(u32 b, const T &c) {
     }
 }
 
-template <class T> u32 GrowingArray<T>::ComputeGrownCapacity(u32 b) {
+template <class T> u32 GrowingArray<T>::ComputeGrownCapacity(u32 extraCount) {
     u32 c = mCapacity;
-    if (b > GetMaxCount() - c) {
+    if (extraCount > GetMaxCount() - c) {
         ArrayLengthError<true>::Report();
     }
     if (c < GetMaxCount() / 3) {
-        return c + GetLarger((c + 1) * 3 / 5, b);
+        return c + GetLarger((c + 1) * 3 / 5, extraCount);
     }
     if (c < GetMaxCount() / 3 * 2) {
-        return c + GetLarger((c + 1) >> 1, b);
+        return c + GetLarger((c + 1) >> 1, extraCount);
     }
     return GetMaxCount();
 }

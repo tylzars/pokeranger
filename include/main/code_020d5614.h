@@ -4,7 +4,7 @@
 #include "code_020d2b04.h"
 #include "code_020c6d70.h"
 
-typedef void (*SignalHandler)(s32 a);
+typedef void (*SignalHandler)(s32 signalNo);
 
 #define SIGNAL_ABORT 1
 #define SIGNAL_MAX 7

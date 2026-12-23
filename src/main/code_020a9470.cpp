@@ -73,7 +73,7 @@ public:
 
 class Com {
 public:
-    Com(s32 a) : mFrameCount(a) {}
+    Com(s32 frameCount) : mFrameCount(frameCount) {}
     virtual BOOL AdvancePen(u32 step, Vec3 *point) = 0;
 
     /* 04 */ s32 mFrameCount;
@@ -81,7 +81,7 @@ public:
 
 class ComDebug : public Com {
 public:
-    ComDebug(s32 a, const char *const &b) : Com(a), mLabel(b) {}
+    ComDebug(s32 frameCount, const char *const &label) : Com(frameCount), mLabel(label) {}
     virtual BOOL AdvancePen(u32 step, Vec3 *point) {
         gDemoPenDebugFrames = gDemoPenScriptFrames;
         return TRUE;
@@ -95,7 +95,7 @@ public:
 
 class ComWait : public Com {
 public:
-    ComWait(s32 a, s32 b) : Com(a), mPenState(b) {}
+    ComWait(s32 frameCount, s32 penState) : Com(frameCount), mPenState(penState) {}
     virtual BOOL AdvancePen(u32 step, Vec3 *point) {
         point->z = mPenState;
         if (step >= mFrameCount) {
@@ -112,7 +112,8 @@ public:
 
 class ComLinear : public Com {
 public:
-    ComLinear(s32 a, s32 b, s32 c, s32 d) : Com(a), mPenState(b), mEndX(c), mEndY(d) {}
+    ComLinear(s32 frameCount, s32 penState, s32 endX, s32 endY)
+        : Com(frameCount), mPenState(penState), mEndX(endX), mEndY(endY) {}
     virtual BOOL AdvancePen(u32 step, Vec3 *point);
     static void *operator new(unsigned long size) {
         return ::operator new(size);
@@ -127,8 +128,9 @@ public:
 
 class ComArc : public Com {
 public:
-    ComArc(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g)
-        : Com(a), mPenState(b), mCenterX(c), mCenterY(d), mInnerRadius(e), mInnerSweep(f), mOuterSweep(g) {}
+    ComArc(s32 frameCount, s32 penState, s32 centerX, s32 centerY, s32 innerRadius, s32 innerSweep, s32 outerSweep)
+        : Com(frameCount), mPenState(penState), mCenterX(centerX), mCenterY(centerY), mInnerRadius(innerRadius),
+          mInnerSweep(innerSweep), mOuterSweep(outerSweep) {}
     virtual BOOL AdvancePen(u32 step, Vec3 *point);
     static void *operator new(unsigned long size) {
         return ::operator new(size);
@@ -153,8 +155,8 @@ struct DemoPenPoint : public Vec3 {
 };
 
 struct ComDeleter {
-    void operator()(Com *a) const {
-        delete a;
+    void operator()(Com *com) const {
+        delete com;
     }
 
     /* 00 */ s8 mUnk_00;

@@ -27,8 +27,8 @@ enum WarningTitleTexFormat {
 };
 
 struct WarningTitleBillboard {
-    void DrawScaled(s32 b, s32 c, s32 d, s32 scale);
-    void Draw(s32 b, s32 c, s32 d);
+    void DrawScaled(s32 x, s32 y, s32 z, s32 scale);
+    void Draw(s32 x, s32 y, s32 z);
     WarningTitleBillboard *Load(WarningTitleTexFormat format, const char *texPath, s32 width, s32 height,
                                 const char *plttPath, s32 plttSize);
     WarningTitleBillboard *Upload(WarningTitleTexFormat format, const void *texels, s32 width, s32 height,
@@ -41,15 +41,15 @@ struct WarningTitleBillboard {
     /* 10 */ u32 mPlttOffset;
 };
 
-static inline u32 MakeWarningTitleTexParam(WarningTitleTexFormat f, s32 y, s32 x, u32 p, u32 k) {
-    return ((x << 23) | ((y << 20) | ((p >> 3) | (f << 26) | 0x40000000))) | k;
+static inline u32 MakeWarningTitleTexParam(WarningTitleTexFormat format, s32 y, s32 x, u32 texOffset, u32 k) {
+    return ((x << 23) | ((y << 20) | ((texOffset >> 3) | (format << 26) | 0x40000000))) | k;
 }
 
 class WarningTitleIntro {
 public:
     WarningTitleIntro();
     ~WarningTitleIntro();
-    void DrawStar(s32 kind, s32 c, s32 d, s32 depth, s32 scale);
+    void DrawStar(s32 kind, s32 x, s32 y, s32 depth, s32 scale);
     void Draw(s32 frame);
 
     /* 00 */ s32 mNextTexOffset;
@@ -63,7 +63,7 @@ class Land2;
 class Back2 {
 public:
     Back2();
-    virtual void DrawScenery(u32 a) = 0;
+    virtual void DrawScenery(u32 frame) = 0;
     void Draw(s32 frame);
 
     /* 04 */ WarningTitleBillboard mRangerLogo;
@@ -78,7 +78,7 @@ class Land2 : public Back2 {
 public:
     Land2();
     virtual void DrawScenery(u32 frame);
-    void DrawOnidrill(s32 frame, s32 c, s32 d, s32 e, s32 scale, s32 angle);
+    void DrawOnidrill(s32 frame, s32 x, s32 y, s32 z, s32 scale, s32 angle);
     void DrawCloud(s32 kind, s16 offsetX, s16 phase);
 
     /* 7c */ WarningTitleBillboard mPokemonA;
@@ -94,8 +94,8 @@ class Sea2 : public Back2 {
 public:
     Sea2();
     virtual void DrawScenery(u32 frame);
-    void DrawMantainOrLovecass(s32 kind, s32 c, s32 d, s32 depth, s32 scale, s32 angle);
-    void DrawBubble(s32 b, s32 c, s32 phase, s32 size);
+    void DrawMantainOrLovecass(s32 kind, s32 x, s32 y, s32 depth, s32 scale, s32 angle);
+    void DrawBubble(s32 x, s32 y, s32 phase, s32 size);
 
     /* 7c */ WarningTitleBillboard mPokemonB;
     /* 90 */ WarningTitleBillboard mLight;
@@ -109,8 +109,8 @@ class Forest2 : public Back2 {
 public:
     Forest2();
     virtual void DrawScenery(u32 frame);
-    void DrawManky(s16 b, s16 c, s32 depth, s16 scale, s16 hopFrame, u8 isFlipped);
-    void DrawLeaf(s16 b, s16 c, s32 scale, s32 angle);
+    void DrawManky(s16 x, s16 y, s32 depth, s16 scale, s16 hopFrame, u8 isFlipped);
+    void DrawLeaf(s16 x, s16 y, s32 scale, s32 angle);
 
     /* 7c */ WarningTitleBillboard mPokemonC;
     /* 90 */ WarningTitleBillboard mSunLight;

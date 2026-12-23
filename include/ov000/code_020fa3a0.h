@@ -19,12 +19,12 @@ struct FileMenuItem {
 
 class ModeTitleMsgWindow : public MessageWindow {
 public:
-    ModeTitleMsgWindow(MessageWindowParams *a, u8 b, u8 c) : MessageWindow(a) {
-        mChoice = b;
-        mTouchDisabled = c;
+    ModeTitleMsgWindow(MessageWindowParams *params, u8 choice, u8 touchDisabled) : MessageWindow(params) {
+        mChoice = choice;
+        mTouchDisabled = touchDisabled;
     }
     virtual ~ModeTitleMsgWindow() {}
-    BOOL ContainsPoint(s32 a, s32 b);
+    BOOL ContainsPoint(s32 x, s32 y);
 };
 
 class MenuFileSelect : private MenuBase {
@@ -37,7 +37,7 @@ public:
     virtual BOOL IsMenuCloseDone();
     virtual s32 GetMenuId();
     virtual s32 GetMenuExitChoice();
-    virtual s32 GetMenuPick(s32 a, s32 b);
+    virtual s32 GetMenuPick(s32 x, s32 y);
 
     void SetSaveSelectIconParked(BOOL parked);
     void SetSaveIconParked(BOOL parked);

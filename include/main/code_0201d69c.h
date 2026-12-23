@@ -6,7 +6,7 @@ class BgHandle {
 public:
     BgHandle();
     virtual ~BgHandle();
-    virtual void vfunc_2();
+    virtual void SetupHandleBg();
     virtual void ReleaseBg();
     /* 04 */ u8 mIsRegistered;
     /* 05 */ u8 mIsSetUp;

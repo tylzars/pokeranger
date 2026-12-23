@@ -64,7 +64,7 @@ struct SaveFileRef {
 };
 
 extern "C" {
-u32 GetCRC16(u32 a, void *b, u32 c);
+u32 GetCRC16(u32 a, void *data, u32 size);
 }
 
 s32 PrepareSaveDirectory(SaveStore *store);

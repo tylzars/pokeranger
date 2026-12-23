@@ -25,7 +25,7 @@ public:
     /* 08 */ u32 mSamplingBufferSize;
     /* 0c */ u32 mUnk_0c;
     /* 10 */ u32 mUnk_10;
-    /* 14 */ void (*mSamplingCallback)(s32 a, s8 *b, ...);
+    /* 14 */ void (*mSamplingCallback)(s32 result, s8 *buffer, ...);
     /* 18 */ u32 mSamplingCallbackArg;
     /* 1c */ u8 mSamplingDisabled;
     /* 20 */ s32 mState;
@@ -40,8 +40,8 @@ extern Microphone *gMicrophone;
 extern s32 gMicBufferFullCount;
 
 extern "C" {
-void DC_FlushRange(const void *a, u32 b);
-u64 _ll_mul(u64 a, u64 b);
+void DC_FlushRange(const void *startAddr, u32 nBytes);
+u64 _ll_mul(u64 firstFactor, u64 secondFactor);
 }
 
 BOOL LoadFileSystemTable(FileSystem *table);

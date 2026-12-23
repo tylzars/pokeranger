@@ -5,9 +5,9 @@
 #define RANDOM_MULTIPLIER 0x5d588b65
 struct RandomState {
     RandomState() {}
-    RandomState(s32 a) {
-        mSeed = a;
-        mValue = a;
+    RandomState(s32 seed) {
+        mSeed = seed;
+        mValue = seed;
     }
 
     /* 0x00 */ s32 mSeed;

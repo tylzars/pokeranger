@@ -12,8 +12,8 @@ template <class T> T ExchangeWord(T *current, T *value) {
 
 class HeapSwap {
 public:
-    HeapSwap(HSN::HeapExpBase *a) {
-        HSN::HeapExpBase *l = a;
+    HeapSwap(HSN::HeapExpBase *heap) {
+        HSN::HeapExpBase *l = heap;
         mSavedHeap = ExchangeWord(&gHeapMgr->mCurrentHeap, &l);
     }
     ~HeapSwap() {

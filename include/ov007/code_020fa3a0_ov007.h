@@ -79,7 +79,7 @@ public:
     virtual ~ModeDistselect();
     virtual FactoryBase *UpdateMode();
     virtual void DrawMode();
-    s32 GetPromptButton(s32 b, s32 c);
+    s32 GetPromptButton(s32 x, s32 y);
 
     /* 0034 */ DataFileCache mDataFileCache;
     /* 003c */ ZSortCamera mCamera;
