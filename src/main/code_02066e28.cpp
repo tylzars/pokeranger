@@ -274,7 +274,7 @@ void FindOrLoadEffectTexture(PolygonEffectMgr *mgr, s32 textureIndex, u32 *texAd
     ReadFileData(&textureFile, mgr->mTextureSlots[slot].mTexelData, 0);
     DC_FlushRange(mgr->mTextureSlots[slot].mTexelData, GetFileDataSize(&textureFile));
     Unk020b60f8 *vram = (Unk020b60f8 *) mgr->mTextureSlots[slot].mVram;
-    mgr->mTextureSlots[slot].mTexAddress = func_020b5fcc(vram, 3, mgr->mTextureSlots[slot].mTexelData, 0x400, 0, 0);
+    mgr->mTextureSlots[slot].mTexAddress = UploadVramTexture(vram, 3, mgr->mTextureSlots[slot].mTexelData, 0x400, 0, 0);
     *texAddress = mgr->mTextureSlots[slot].mTexAddress;
     if (IsEffectFileOpen(&textureFile)) {
         FS_CloseFile(&textureFile);
@@ -282,7 +282,7 @@ void FindOrLoadEffectTexture(PolygonEffectMgr *mgr, s32 textureIndex, u32 *texAd
     InitAndOpenFile(&paletteFile, BuildPolygonEffectPath(path, gEffectPaletteNames[textureIndex]));
     ReadFileData(&paletteFile, mgr->mTextureSlots[slot].mPaletteData, 0);
     DC_FlushRange(mgr->mTextureSlots[slot].mPaletteData, 32);
-    mgr->mTextureSlots[slot].mPlttAddress = func_020b5f7c(vram, mgr->mTextureSlots[slot].mPaletteData, 32);
+    mgr->mTextureSlots[slot].mPlttAddress = UploadVramPalette(vram, mgr->mTextureSlots[slot].mPaletteData, 32);
     *plttAddress = mgr->mTextureSlots[slot].mPlttAddress;
     if (IsEffectFileOpen(&paletteFile)) {
         FS_CloseFile(&paletteFile);
@@ -292,10 +292,10 @@ void FindOrLoadEffectTexture(PolygonEffectMgr *mgr, s32 textureIndex, u32 *texAd
 void InitFlashPalettes(PolygonEffectMgr *mgr) {
     vu32 white = 0x7fff7fff;
     MIi_CpuClearFast(white, mgr->mWhitePaletteData, 32);
-    mgr->mWhitePlttAddress = func_020b5f7c((TextureVram *) mgr->mFlashVram, mgr->mWhitePaletteData, 32);
+    mgr->mWhitePlttAddress = UploadVramPalette((TextureVram *) mgr->mFlashVram, mgr->mWhitePaletteData, 32);
     vu32 red = 0x00570057;
     MIi_CpuClearFast(red, mgr->mRedPaletteData, 32);
-    mgr->mRedPlttAddress = func_020b5f7c((TextureVram *) (mgr->mFlashVram + 0xc), mgr->mRedPaletteData, 32);
+    mgr->mRedPlttAddress = UploadVramPalette((TextureVram *) (mgr->mFlashVram + 0xc), mgr->mRedPaletteData, 32);
 }
 
 u32 GetFlashPlttAddress(PolygonEffectMgr *mgr, s32 index) {

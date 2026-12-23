@@ -34,7 +34,7 @@ static inline void CopyPosition(Vec3 *dst, Vec3 *src) {
 s32 CollideLineWithCharacters(CaptureLine *line) {
     BOOL hit;
     BOOL headHit;
-    s32 lastPoint = line->mUnk_1000;
+    s32 lastPoint = line->mHeadIndex;
     Vec3 endPos;
     Vec3 startPos;
     Vec3 charPos;
@@ -50,8 +50,8 @@ s32 CollideLineWithCharacters(CaptureLine *line) {
     hit = FALSE;
     headHit = FALSE;
     viewOrigin = GetViewOrigin();
-    SetVec(&endPos, (s16) line->mUnk_0400[lastPoint].mUnk_00, 0, (s16) line->mUnk_0400[lastPoint].mUnk_02);
-    SetVec(&startPos, (s16) line->mUnk_0400[0].mUnk_00, 0, (s16) line->mUnk_0400[0].mUnk_02);
+    SetVec(&endPos, (s16) line->mPoints[lastPoint].mX, 0, (s16) line->mPoints[lastPoint].mY);
+    SetVec(&startPos, (s16) line->mPoints[0].mX, 0, (s16) line->mPoints[0].mY);
     for (character = gMapMgr->mUnk_6f2c->vfunc_10()->mFirst; character != NULL; character = character->mNext) {
         Vec3 *worldPos;
         s32 radius;
@@ -65,22 +65,22 @@ s32 CollideLineWithCharacters(CaptureLine *line) {
             SetVec(&charPos, (worldPos->x - viewOrigin.x - 0x1000) >> 9, 0,
                    (worldPos->z - worldPos->y - viewOrigin.z - 0x600) >> 9);
             radius = character->vfunc_6() >> 9;
-            if (line->mUnk_4c9c == 0 && headHit == 0 && character->mUnk_65e != 0) {
+            if (line->mNoHitTimer == 0 && headHit == 0 && character->mUnk_65e != 0) {
                 strength = character->mUnk_6a0 / 10;
-                if (line->mUnk_4c94 < strength) {
-                    CopyVec(&line->mUnk_4ca0, &endPos);
-                    line->mUnk_4cac.x = viewOrigin.x + (endPos.x << 9);
-                    line->mUnk_4cac.z = viewOrigin.z + (endPos.z << 9);
-                    line->mUnk_4cac.y = 0;
-                    line->mUnk_4c94 = strength;
+                if (line->mHitStrength < strength) {
+                    CopyVec(&line->mHitScreenPos, &endPos);
+                    line->mHitMapPos.x = viewOrigin.x + (endPos.x << 9);
+                    line->mHitMapPos.z = viewOrigin.z + (endPos.z << 9);
+                    line->mHitMapPos.y = 0;
+                    line->mHitStrength = strength;
                 }
                 headHit = TRUE;
                 hit = headHit;
             } else {
                 deltaX = startPos.x - charPos.x;
                 deltaZ = startPos.z - charPos.z;
-                if (DoesCircleTouchLine(charPos.x, charPos.z, radius, line->mUnk_0400, line->mUnk_1000) != 0) {
-                    if (line->mUnk_e1f8 == 15) {
+                if (DoesCircleTouchLine(charPos.x, charPos.z, radius, line->mPoints, line->mHeadIndex) != 0) {
+                    if (line->mType == 15) {
                         angle = FX_Atan2(deltaX << 12, deltaZ << 12);
                         if (angle >= 0) {
                             sine = gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
@@ -103,17 +103,17 @@ s32 CollideLineWithCharacters(CaptureLine *line) {
                     } else {
                         character->RequestLineHitReaction();
                     }
-                    if (line->mUnk_4c9c == 0 && character->mLineHitIgnored == 0) {
-                        if (line->mUnk_4c94 == 0) {
-                            CopyVec(&line->mUnk_4ca0, &charPos);
-                            CopyPosition(&line->mUnk_4cac, character->vfunc_4());
+                    if (line->mNoHitTimer == 0 && character->mLineHitIgnored == 0) {
+                        if (line->mHitStrength == 0) {
+                            CopyVec(&line->mHitScreenPos, &charPos);
+                            CopyPosition(&line->mHitMapPos, character->vfunc_4());
                         }
                         if (character->mUnk_06 == 2) {
                             strength = character->mUnk_6a0 / 10;
-                            if (line->mUnk_4c94 < strength) {
-                                CopyVec(&line->mUnk_4ca0, &charPos);
-                                CopyPosition(&line->mUnk_4cac, character->vfunc_4());
-                                line->mUnk_4c94 = strength;
+                            if (line->mHitStrength < strength) {
+                                CopyVec(&line->mHitScreenPos, &charPos);
+                                CopyPosition(&line->mHitMapPos, character->vfunc_4());
+                                line->mHitStrength = strength;
                             }
                         }
                         hit = TRUE;
@@ -147,7 +147,7 @@ s32 CollideLineWithHitAreas(CaptureLine *line) {
     HitArea *area;
     s32 x;
     s32 z;
-    if (line->mUnk_1000 < 0) {
+    if (line->mHeadIndex < 0) {
         return FALSE;
     }
     hit = FALSE;
@@ -163,18 +163,18 @@ s32 CollideLineWithHitAreas(CaptureLine *line) {
             worldPos.y = area->mPosY;
             worldPos.z = area->mPosZ;
             SetVec(&screenPos, (worldPos.x - x - 0x1000) >> 9, 0, (worldPos.z - worldPos.y - z - 0x600) >> 9);
-            if (DoesCircleTouchLine(screenPos.x, screenPos.z, area->mScaledExtent >> 9, line->mUnk_0400,
-                                    line->mUnk_1000) != 0) {
-                if (line->mUnk_4c9c == 0) {
-                    if (line->mUnk_4c94 == 0) {
-                        CopyVec(&line->mUnk_4ca0, &screenPos);
-                        CopyVec(&line->mUnk_4cac, &worldPos);
+            if (DoesCircleTouchLine(screenPos.x, screenPos.z, area->mScaledExtent >> 9, line->mPoints,
+                                    line->mHeadIndex) != 0) {
+                if (line->mNoHitTimer == 0) {
+                    if (line->mHitStrength == 0) {
+                        CopyVec(&line->mHitScreenPos, &screenPos);
+                        CopyVec(&line->mHitMapPos, &worldPos);
                     }
                     strength = FX_DivS32(area->mStrength, 10);
-                    if (line->mUnk_4c94 < strength) {
-                        CopyVec(&line->mUnk_4ca0, &screenPos);
-                        CopyVec(&line->mUnk_4cac, &worldPos);
-                        line->mUnk_4c94 = strength;
+                    if (line->mHitStrength < strength) {
+                        CopyVec(&line->mHitScreenPos, &screenPos);
+                        CopyVec(&line->mHitMapPos, &worldPos);
+                        line->mHitStrength = strength;
                     }
                     hit = TRUE;
                 }

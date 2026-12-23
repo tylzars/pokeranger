@@ -617,11 +617,11 @@ void DrawPokemon(Pokemon *pokemon) {
     scaledGreen = GetDivideQuotient();
     s32 scaledBlue = FX_DivS32(blue, 31);
     SetBillboardColor((u8 *) pokemon + 8, (u16) ((scaledBlue << 10) | (scaledRed | (scaledGreen << 5))));
-    pokemon->mPaletteBlend.mUnk_0e = pokemon->mUnk_40c;
+    pokemon->mPaletteBlend.mWhiteWeights = pokemon->mUnk_40c;
     pokemon->mDrawFlags |= 0x100;
     u8 t = pokemon->mUnk_412;
-    pokemon->mPaletteBlend.mUnk_10 = pokemon->mUnk_410;
-    pokemon->mPaletteBlend.mUnk_0c = t;
+    pokemon->mPaletteBlend.mTintColor = pokemon->mUnk_410;
+    pokemon->mPaletteBlend.mTintWeight = t;
     pokemon->mDrawFlags |= 0x100;
     if (pokemon->mToonShaded != 0) {
         reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcffd) | 2;

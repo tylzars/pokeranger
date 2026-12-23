@@ -134,10 +134,10 @@ MapSpecial *CreateMapSpecial(Map *map, Unk020519ccB *savedMap) {
             mapSpecial = new MapSpecialDragonWind(map);
             break;
         case 106:
-            mapSpecial = new MapSpecialDragonFire(map, func_0205e7d8(), func_0205e7d4());
+            mapSpecial = new MapSpecialDragonFire(map, GetDragonFireEntries106(), GetDragonFireEntryCount106());
             break;
         case 71:
-            mapSpecial = new MapSpecialDragonFire(map, func_0205e7e4(), func_0205e7e0());
+            mapSpecial = new MapSpecialDragonFire(map, GetDragonFireEntries71(), GetDragonFireEntryCount71());
             break;
         case 29:
         case 74:
@@ -698,7 +698,7 @@ Vec3 MapSpecialDragonWind::GetBaseFlowVelocity(const Vec3 *position) {
     return flow;
 }
 
-MapSpecialDragonFire::MapSpecialDragonFire(Map *map, const Unk0205d34cA *entries, s32 count) : MapSpecial(map) {
+MapSpecialDragonFire::MapSpecialDragonFire(Map *map, const DragonFireEntry *entries, s32 count) : MapSpecial(map) {
     Unk020f18b4 *mission;
     s32 i;
     s32 recordIndex;
@@ -722,7 +722,7 @@ MapSpecialDragonFire::MapSpecialDragonFire(Map *map, const Unk0205d34cA *entries
     mEntryHandles =
         (CharacterHandle *) __cxa_vec_new(mEntryCount, 8, 0, (void (*)(void *)) ConstructCharacterHandle, NULL);
     for (i = 0; i < mEntryCount; i++) {
-        SetCharacterHandle(&mEntryHandles[i], FindCharacter(gCharacterMgr, mEntries[i].mUnk_00));
+        SetCharacterHandle(&mEntryHandles[i], FindCharacter(gCharacterMgr, mEntries[i].mCharacterId));
     }
     for (i = 0; i < 9; i++) {
         mFires[i].mUnk_04 = gDragonFireTimingTable[i].mStartDelayFrameCount;
@@ -771,7 +771,7 @@ void MapSpecialDragonFire::ApplyFireState(s32 fire) {
     }
     if (anim != 0) {
         for (i = 0; i < mEntryCount; i++) {
-            if (fire == mEntries[i].mUnk_02) {
+            if (fire == mEntries[i].mGroup) {
                 if (IsCharacterHandleValid(&mEntryHandles[i]) != 0) {
                     CharacterHandle *handle = &mEntryHandles[i];
                     Unk02003260A *object = IsCharacterHandleValid(handle) != 0 ? handle->mCharacter : noObject;

@@ -5,9 +5,9 @@
 
 struct MapArrows;
 
-extern const Unk0205d34cA data_020ddca8[];
+extern const DragonFireEntry gDragonFireEntries71[];
 
-s32 func_0205e7e0();
-const Unk0205d34cA *func_0205e7e4();
-u8 func_0205e7ec(MapArrows *a);
-void func_0205e7f0(MapArrows *a, u8 b);
+s32 GetDragonFireEntryCount71();
+const DragonFireEntry *GetDragonFireEntries71();
+u8 IsMapArrowsHidden(MapArrows *a);
+void SetMapArrowsHidden(MapArrows *a, u8 b);

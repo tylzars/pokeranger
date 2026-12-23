@@ -299,7 +299,7 @@ ModeFieldInit::ModeFieldInit() {
     SetBgExtPlttBank(*this, 64);
     QueueCallThreeArgs(gCallQueue, 0x27, 1, 5, 1);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | 0x10;
-    func_02020114(this, 31);
+    SetMainVisiblePlanes(this, 31);
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcffd) | 2;
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcfff) | 0x10;
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
@@ -348,7 +348,7 @@ ModeField::ModeField()
     mPlayers[0] = 0;
     StopStream(gStreamSound, 0);
     data_020f1908 = 1;
-    data_020f1904 = 1;
+    gWazaVolumeFollowsFade = 1;
     mState = MODE_FIELD_STATE_LOAD;
 }
 
@@ -368,7 +368,7 @@ ModeField::~ModeField() {
     FreeAllReleasedVramRefs(gTextureVramMgr);
     SetIntrHandler(1, 0);
     data_020f1908 = 0;
-    data_020f1904 = 0;
+    gWazaVolumeFollowsFade = 0;
 }
 
 TouchLine::~TouchLine() {}
@@ -910,7 +910,7 @@ FactoryBase *ModeField::UpdateMode() {
     L5:
         u8 s = mSaveStep;
         if (s == 0) {
-            func_02020114(this, 18);
+            SetMainVisiblePlanes(this, 18);
             ReleasePlayers();
             ResetSaveData(gGameData);
             mPaletteBlock = AllocInRange(gRangeAllocator, 2, 1);
@@ -4355,7 +4355,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             if (a->mUnk_68 != 0 && IsCharacterHandleValid(&a->mUnk_88B) != 0 && a->mUnk_7f != 0) {
                 a->mUnk_ac = 0;
                 SetCharacterHandle(&a->mUnk_b0B, 0);
-                func_0205e7f0(a->mUnk_1c->mUnk_0364, 1);
+                SetMapArrowsHidden(a->mUnk_1c->mUnk_0364, 1);
                 a->mModeField->SetFreezeFlag8(1, 1);
                 a->mModeField->SetPlayerDragVisible(((&gGameData->mPlayerInputIndices)[a->mPlayerIndex]), 0);
                 a->mModeField->CloseLocalMenu(a->mPlayerIndex);
@@ -4388,7 +4388,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 s32 d = 0;
                 a->mUnk_ac = 0;
                 SetCharacterHandle(&a->mUnk_b0B, 0);
-                func_0205e7f0(a->mUnk_1c->mUnk_0364, 1);
+                SetMapArrowsHidden(a->mUnk_1c->mUnk_0364, 1);
                 a->mModeField->SetFreezeFlag8(1, 1);
                 a->mModeField->SetPlayerDragVisible(((&gGameData->mPlayerInputIndices)[a->mPlayerIndex]), 0);
                 a->mModeField->CloseLocalMenu(a->mPlayerIndex);
@@ -4544,7 +4544,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             }
             if (a->mUnk_9c != 0) {
                 a->mUnk_08 = 20;
-                func_0205e7f0(a->mUnk_1c->mUnk_0364, 1);
+                SetMapArrowsHidden(a->mUnk_1c->mUnk_0364, 1);
                 a->mModeField->SetFreezeFlag8(1, 1);
                 a->mModeField->SetPlayerDragVisible(((&gGameData->mPlayerInputIndices)[a->mPlayerIndex]), 0);
                 a->mModeField->CloseLocalMenu(a->mPlayerIndex);
@@ -5085,7 +5085,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             if (a->mUnk_1c != 0) {
                 func_0204f5b4(a->mUnk_1c);
             }
-            func_020200f4((s32) a->mModeField, 4);
+            CombineMainVisiblePlanes((s32) a->mModeField, 4);
             a->mModeField->ClearHpGaugeHidden();
             if (h != 0) {
                 if (a->mUnk_608 != 0) {
@@ -5263,20 +5263,20 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                         s32 l = gMapMgr->mUnk_6f38[g].mUnk_14 != 0 ? 1 : 0;
                         if (gMapMgr->mUnk_6f38[h].mUnk_13 != 0) {
                             if (k != 0) {
-                                func_0202017c(a->mModeField, a->mPlayerIndex, 45);
+                                StartMainScreenIrisFadeOut(a->mModeField, a->mPlayerIndex, 45);
                             } else {
-                                func_02020130(a->mModeField, 45);
+                                StartMainScreenWipeFadeOut(a->mModeField, 45);
                             }
                         } else if (j != 0) {
                             if (l != 0) {
                                 StartMainFadeToBlack(a->mModeField, 45);
                             } else {
-                                func_0202017c(a->mModeField, a->mPlayerIndex, 45);
+                                StartMainScreenIrisFadeOut(a->mModeField, a->mPlayerIndex, 45);
                             }
                         } else if (k != 0) {
                             StartMainFadeToBlack(a->mModeField, 45);
                         } else if (l != 0) {
-                            func_0202017c(a->mModeField, a->mPlayerIndex, 45);
+                            StartMainScreenIrisFadeOut(a->mModeField, a->mPlayerIndex, 45);
                         } else {
                             StartMainFadeToBlack(a->mModeField, 45);
                         }
@@ -5414,12 +5414,12 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 } else {
                     if (func_ov002_021001a4_inline5(GetMapMgr(), a->mUnk_64)->mUnk_14 != 0 &&
                         func_ov002_021001a4_inline6(a->mUnk_1c->mUnk_1a68)) {
-                        func_02020150(a->mModeField, a->mPlayerIndex, -1);
+                        StartMainScreenIrisFadeIn(a->mModeField, a->mPlayerIndex, -1);
                     } else if (func_ov002_021001a4_inline5(GetMapMgr(), a->mUnk_64)->mUnk_14 == 0 &&
                                func_ov002_021001a4_inline7(a->mUnk_1c->mUnk_1a68)) {
-                        func_02020150(a->mModeField, a->mPlayerIndex, -1);
+                        StartMainScreenIrisFadeIn(a->mModeField, a->mPlayerIndex, -1);
                     } else if (func_ov002_021001a4_inline8(a->mUnk_1c->mUnk_1a68)) {
-                        func_02020150(a->mModeField, a->mPlayerIndex, -1);
+                        StartMainScreenIrisFadeIn(a->mModeField, a->mPlayerIndex, -1);
                     } else {
                         FadeInMainScreen(a->mModeField, 45);
                     }
@@ -6631,7 +6631,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             SetDemoPenEnabled(gInputMgr, 0);
             a->mUnk_3f0 = 0;
             SetDragEnabled(*a->mModeField, ((&gGameData->mPlayerInputIndices)[a->mPlayerIndex]), 1);
-            func_0201ff94(gModeMgr, 127);
+            SetVolumeLimit(gModeMgr, 127);
             gModeMgr->mUnk_08.UnloadSoundGroupsFromKind1();
             gModeMgr->mUnk_08.LoadKind1SoundGroup(6);
             gModeMgr->vfunc_85(0);
@@ -7362,7 +7362,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             }
             func_ov002_02105fb4();
             data_020f1908 = 1;
-            data_020f1904 = 1;
+            gWazaVolumeFollowsFade = 1;
             func_020476d4(gMapMgr, a->mUnk_5dc);
             a->mUnk_5dc = 0;
             StopAllWazaSounds(gWazaSound, 0);
@@ -10515,7 +10515,7 @@ void Unk020fb90c::func_ov002_020fb14c() {
     g->mUnk_1a20 = 0;
     StopStream(gStreamSound, 0);
     data_020f1908 = 1;
-    data_020f1904 = 0;
+    gWazaVolumeFollowsFade = 0;
     func_020707c8(mModeField->mMenuMgr);
     Vec3 v = gGameData->mParties[mPlayerIndex].mPosition;
     Unk0204efa8A b = func_020479ac(mPlayerIndex, mUnk_1c, &v);
@@ -10579,7 +10579,7 @@ EncountWipe::EncountWipe(EncountWipeParams *a)
     mWipeFrames = 0;
     mConfirmPressed = 0;
     StopStream(gStreamSound, 0);
-    func_0201ff94(gModeMgr, 0);
+    SetVolumeLimit(gModeMgr, 0);
     gModeMgr->vfunc_84(0x51009, 0);
     mUnk_08->mUnk_1a31 = 1;
     const char *r7 = "wipe/captureon.dat";
@@ -10755,7 +10755,7 @@ void EncountWipe::Update() {
         gModeMgr->mUnk_08.UnloadSoundGroupsFromKind1();
         gModeMgr->mUnk_08.LoadKind1SoundGroup(10);
         gModeMgr->vfunc_85(0);
-        func_0201ff94(gModeMgr, 127);
+        SetVolumeLimit(gModeMgr, 127);
         gModeMgr->vfunc_84(mUnk_0c, 0);
     }
     if (IsDone() == 0) {

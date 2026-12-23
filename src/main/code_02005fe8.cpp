@@ -116,7 +116,7 @@ void AdvancePaletteAnim(Character *character) {
                 }
 
                 DC_FlushRange(destColors, 32);
-                func_020b5f7c(billboardTexture, data->mPalette->mColors, data->mPalette->mSize);
+                UploadVramPalette(billboardTexture, data->mPalette->mColors, data->mPalette->mSize);
                 break;
             }
 

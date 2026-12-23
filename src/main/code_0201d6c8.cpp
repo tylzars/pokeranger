@@ -400,7 +400,7 @@ void ModeMgr::Update() {
     AnimateAllObjs(&mObjMgrs.mObjSubMgr);
     DrawAllObjs(&mObjMgrs.mObjMainMgr);
     DrawAllObjs(&mObjMgrs.mObjSubMgr);
-    func_0201ffac(this);
+    UpdateScreenFadesAndVolume(this);
     UpdateMicrophoneHistory(&mUnk_0cf14);
     UpdateLineScrolls(&mUnk_0ceec);
 }

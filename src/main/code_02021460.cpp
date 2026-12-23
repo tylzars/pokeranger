@@ -14,11 +14,11 @@ void HSN::CameraStd::func_v1() {
 }
 
 void CaptureLine::DrawLoops() {
-    if (mUnk_0004.func_v0() == 0) {
+    if (mCamera.func_v0() == 0) {
         return;
     }
     DrawLineLoops(this);
-    mUnk_0004.func_v1();
+    mCamera.func_v1();
 }
 
 void NopCaptureLine() {}
@@ -35,27 +35,27 @@ void SetupLineDraw(CaptureLine *line) {
     reg_G3_LIGHT_VECTOR = 0x7fc00;
     reg_G3_COLOR = 0x7fff;
     reg_G3_POLYGON_ATTR = 0x1f00c0;
-    type = line->mUnk_e1f8;
-    if (line->mUnk_004c[type] == 0) {
+    type = line->mType;
+    if (line->mTypeDescs[type] == 0) {
         type = 0;
     }
-    texture = &line->mUnk_0094[type];
+    texture = &line->mTextures[type];
     reg_G3_TEXIMAGE_PARAM = 0x4c920000 | (GetVramTextureOffset(texture) >> 3);
     reg_G3_TEXPLTT_BASE = GetVramPaletteOffset(texture) >> 4;
 }
 
 // Passes straight on to the strip draw; the demo pen path tests the points first.
-void DrawLineStripWrapper(CaptureLine *line, Unk02022808B *points, s32 segmentCount, s16 depth, u8 scrolls) {
+void DrawLineStripWrapper(CaptureLine *line, LinePoint *points, s32 segmentCount, s16 depth, u8 scrolls) {
     DrawLineStrip(line, points, segmentCount, depth, scrolls);
 }
 
-void DrawLineStripIfPoints(CaptureLine *line, Unk02022808B *points, s32 segmentCount, s16 depth, u8 scrolls) {
+void DrawLineStripIfPoints(CaptureLine *line, LinePoint *points, s32 segmentCount, s16 depth, u8 scrolls) {
     if (points != 0) {
         DrawLineStrip(line, points, segmentCount, depth, scrolls);
     }
 }
 
-void DrawLineStrip(CaptureLine *line, Unk02022808B *points, s32 segmentCount, s16 depth, u8 scrolls) {
+void DrawLineStrip(CaptureLine *line, LinePoint *points, s32 segmentCount, s16 depth, u8 scrolls) {
     s32 texturePosition = 0xf800;
     s32 polygonId;
     s32 previousLeftX;
@@ -65,15 +65,15 @@ void DrawLineStrip(CaptureLine *line, Unk02022808B *points, s32 segmentCount, s1
     s32 point;
     Unk02022808D *edge;
     if (scrolls != 0) {
-        if (line->mUnk_e1f8 != 3 && line->mUnk_e1f8 != 6) {
-            texturePosition = ((line->mUnk_e2b4 >> 12 & 15) << 12) - 0x800;
+        if (line->mType != 3 && line->mType != 6) {
+            texturePosition = ((line->mTextureScroll >> 12 & 15) << 12) - 0x800;
         }
-        line->mUnk_e2b4 = line->mUnk_e2b4 - 0x1000;
+        line->mTextureScroll = line->mTextureScroll - 0x1000;
     }
-    previousLeftX = ((points->mUnk_04.mUnk_00 - 0x80000) << 9) >> 16;
-    previousLeftY = (s16) (points->mUnk_04.mUnk_04 - 0x60000 >> 7);
-    previousRightX = (s16) (points->mUnk_04.mUnk_08 - 0x80000 >> 7);
-    previousRightY = ((points->mUnk_04.mUnk_0c - 0x60000) << 9) >> 16;
+    previousLeftX = ((points->mEdge.mUnk_00 - 0x80000) << 9) >> 16;
+    previousLeftY = (s16) (points->mEdge.mUnk_04 - 0x60000 >> 7);
+    previousRightX = (s16) (points->mEdge.mUnk_08 - 0x80000 >> 7);
+    previousRightY = ((points->mEdge.mUnk_0c - 0x60000) << 9) >> 16;
     polygonId = 4;
     for (point = 1; point <= segmentCount; point++) {
         s32 leftX;
@@ -86,14 +86,14 @@ void DrawLineStrip(CaptureLine *line, Unk02022808B *points, s32 segmentCount, s1
         if (texturePosition > 0x20000) {
             texturePosition -= 0x20000;
         }
-        edge = &points[point].mUnk_04;
+        edge = &points[point].mEdge;
         leftX = edge->mUnk_00 - 0x80000 >> 7;
         leftX = (s16) leftX;
-        leftY = points[point].mUnk_04.mUnk_04 - 0x60000 << 9 >> 16;
-        rightX = (s16) (points[point].mUnk_04.mUnk_08 - 0x80000 >> 7);
-        rightY = points[point].mUnk_04.mUnk_0c - 0x60000 << 9 >> 16;
+        leftY = points[point].mEdge.mUnk_04 - 0x60000 << 9 >> 16;
+        rightX = (s16) (points[point].mEdge.mUnk_08 - 0x80000 >> 7);
+        rightY = points[point].mEdge.mUnk_0c - 0x60000 << 9 >> 16;
         temp = texturePosition;
-        texturePosition += points[point].mUnk_14;
+        texturePosition += points[point].mLength;
         startCoord = (u16) ((temp << 8) >> 16);
         reg_G3_BEGIN_VTXS = 1;
         reg_G3_TEXCOORD = 0xfff8 | (startCoord << 16);
@@ -111,7 +111,7 @@ void DrawLineStrip(CaptureLine *line, Unk02022808B *points, s32 segmentCount, s1
         previousRightX = rightX;
         previousRightY = rightY;
         reg_G3_END_VTXS = 0;
-        if (line->mUnk_e3c4 != 0) {
+        if (line->mUsePolygonIds != 0) {
             polygonId++;
             if (polygonId > 15) {
                 polygonId = 4;
@@ -123,11 +123,11 @@ void DrawLineStrip(CaptureLine *line, Unk02022808B *points, s32 segmentCount, s1
 void DrawFlashAndLine(CaptureLine *line) {
     DrawScreenFlash(line);
     SetupLineDraw(line);
-    if (line->mUnk_1000 >= 1) {
+    if (line->mHeadIndex >= 1) {
         if (gInputMgr->mUseDemoPen == 0) {
-            DrawLineStripWrapper(line, line->mUnk_0400, line->mUnk_1000, 0, 1);
+            DrawLineStripWrapper(line, line->mPoints, line->mHeadIndex, 0, 1);
         } else {
-            DrawLineStripIfPoints(line, line->mUnk_0400, line->mUnk_1000, 0, 1);
+            DrawLineStripIfPoints(line, line->mPoints, line->mHeadIndex, 0, 1);
         }
     }
 }
@@ -138,16 +138,16 @@ void DrawLineLoops(CaptureLine *line) {
     s32 demoNoScroll = 0;
     s32 touchNoScroll = 0;
     SetupLineDraw(line);
-    reg_G3_TEXPLTT_BASE = GetVramPaletteOffset(&line->mUnk_0094[18]) >> 4;
-    for (i = 0; i < line->mUnk_4c7c; i++) {
-        pointCount = line->mUnk_4c14[i].mUnk_00;
+    reg_G3_TEXPLTT_BASE = GetVramPaletteOffset(&line->mTextures[18]) >> 4;
+    for (i = 0; i < line->mLoopCount; i++) {
+        pointCount = line->mLoops[i].mPointCount;
         if (pointCount >= 1) {
-            s32 brightness = line->mUnk_4c14[i].mUnk_0c >> 16;
+            s32 brightness = line->mLoops[i].mBrightness >> 16;
             reg_G3_COLOR = (u16) (brightness | (brightness << 5) | (brightness << 10));
             if (gInputMgr->mUseDemoPen == 0) {
-                DrawLineStripWrapper(line, line->mUnk_1014[i], pointCount, line->mUnk_4c14[i].mUnk_10, touchNoScroll);
+                DrawLineStripWrapper(line, line->mLoopPoints[i], pointCount, line->mLoops[i].mDepth, touchNoScroll);
             } else {
-                DrawLineStripIfPoints(line, line->mUnk_1014[i], pointCount, line->mUnk_4c14[i].mUnk_10, demoNoScroll);
+                DrawLineStripIfPoints(line, line->mLoopPoints[i], pointCount, line->mLoops[i].mDepth, demoNoScroll);
             }
         }
     }
@@ -164,7 +164,7 @@ static inline Vec3 GetLoopViewOrigin() {
     return zero;
 }
 
-s32 AddLoopAroundCharacters(CaptureLine *line, Unk02022808B *points, s32 pointCount) {
+s32 AddLoopAroundCharacters(CaptureLine *line, LinePoint *points, s32 pointCount) {
     Vec3 viewOrigin;
     Pokemon *inside[10];
     Pokemon *character;
@@ -172,7 +172,7 @@ s32 AddLoopAroundCharacters(CaptureLine *line, Unk02022808B *points, s32 pointCo
     s32 loopFgm;
     s32 i;
     s32 k;
-    Unk02022808B *point;
+    LinePoint *point;
     viewOrigin = GetLoopViewOrigin();
     insideCount = 0;
     for (character = ((const MapMgr *) gMapMgr)->mUnk_6f2c->vfunc_10()->mFirst; character != 0;
@@ -187,8 +187,8 @@ s32 AddLoopAroundCharacters(CaptureLine *line, Unk02022808B *points, s32 pointCo
             s32 segment;
             for (segment = 0; segment < pointCount - 1; segment++) {
                 point = &points[segment];
-                if (DoesSegmentCross(x, z, -100, z, (s16) point->mUnk_00, (s16) point->mUnk_02,
-                                     (s16) points[segment + 1].mUnk_00, (s16) points[segment + 1].mUnk_02)) {
+                if (DoesSegmentCross(x, z, -100, z, (s16) point->mX, (s16) point->mY, (s16) points[segment + 1].mX,
+                                     (s16) points[segment + 1].mY)) {
                     crossings++;
                 }
             }
@@ -199,8 +199,8 @@ s32 AddLoopAroundCharacters(CaptureLine *line, Unk02022808B *points, s32 pointCo
                 crossings = 0;
                 for (segment = 0; segment < pointCount - 1; segment++) {
                     point = &points[segment];
-                    if (DoesSegmentCross(x, z, x, -100, (s16) point->mUnk_00, (s16) point->mUnk_02,
-                                         (s16) points[segment + 1].mUnk_00, (s16) points[segment + 1].mUnk_02)) {
+                    if (DoesSegmentCross(x, z, x, -100, (s16) point->mX, (s16) point->mY, (s16) points[segment + 1].mX,
+                                         (s16) points[segment + 1].mY)) {
                         crossings++;
                     }
                 }
@@ -222,7 +222,7 @@ s32 AddLoopAroundCharacters(CaptureLine *line, Unk02022808B *points, s32 pointCo
     for (i = 0; i < insideCount; i++) {
         Pokemon *looped = inside[i];
         AddCharacterLoop(line, 1, looped, &loopFgm, insideCount);
-        if (line->mUnk_e1f8 == 1) {
+        if (line->mType == 1) {
             AddRepeatLoops(line, looped, insideCount);
         }
     }

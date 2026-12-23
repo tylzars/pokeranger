@@ -267,7 +267,7 @@ void Pokemon::UpdateState69(Vec3 *move) {
                 worldPos = vfunc_4();
                 map = gMapMgr->mUnk_6f2c;
                 if (map != NULL && map->mUnk_19e8 != NULL) {
-                    func_02027124(map->mUnk_19e8, worldPos);
+                    SpawnCyanLineParticles(map->mUnk_19e8, worldPos);
                 }
                 mAnim.mFlags &= ~ANIM_FLAG_PAUSED;
                 SetSizedEffect14e(0);

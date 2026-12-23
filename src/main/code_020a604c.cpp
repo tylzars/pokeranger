@@ -332,7 +332,7 @@ u8 UpdateQuitPrompt(Trial *trial) {
                 window->mUnk_f4 = 0;
                 window->mUnk_f6 = 0;
                 func_02070aac(data_020f4724, 7, 0x80, 0x60, 0);
-                func_0201ff94(gModeMgr, 30);
+                SetVolumeLimit(gModeMgr, 30);
                 trial->mQuitState = QUIT_STATE_ASKING;
                 result = QUIT_PROMPT_ASKED;
             } else {
@@ -347,7 +347,7 @@ u8 UpdateQuitPrompt(Trial *trial) {
                 if (data_020f4724->mUnk_09c != NULL) {
                     data_020f4724->mUnk_09c->func_v11(15);
                 }
-                func_0201ff94(gModeMgr, 127);
+                SetVolumeLimit(gModeMgr, 127);
                 input = gInputMgr;
                 state = &input->mUnk_54;
                 result = 0;
@@ -393,7 +393,7 @@ u8 UpdateQuitPrompt(Trial *trial) {
             if (trial->mQuitStateFrames++ > 60) {
                 Unk02001af4 *state;
                 InputMgr *input;
-                func_0201ff94(gModeMgr, 127);
+                SetVolumeLimit(gModeMgr, 127);
                 input = gInputMgr;
                 state = &input->mUnk_54;
                 state->mDisabled = FALSE;

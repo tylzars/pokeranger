@@ -239,8 +239,8 @@ void DistselectPlayer::UpdateColorFade() {
     if (AdvanceColorFade(&mColorFade) != 0) {
         u8 alpha = mColorFade.mAlpha;
         u16 color = mColorFade.mColor;
-        mPaletteBlend.mUnk_10 = color;
-        mPaletteBlend.mUnk_0c = alpha;
+        mPaletteBlend.mTintColor = color;
+        mPaletteBlend.mTintWeight = alpha;
         mDrawFlags |= 0x100;
     }
 }

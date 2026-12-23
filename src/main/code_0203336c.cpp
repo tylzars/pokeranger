@@ -186,7 +186,7 @@ void Pokemon::UpdateHealState(Vec3 *velocity) {
             if (HasRisenOutOfView(this) != 0) {
                 gModeMgr->vfunc_79(0);
                 if (gMapMgr->mUnk_6f2c != NULL && gMapMgr->mUnk_6f2c->mUnk_19e8 != NULL) {
-                    func_020273bc(gMapMgr->mUnk_6f2c->mUnk_19e8, 0, 0, 0);
+                    SetLineType(gMapMgr->mUnk_6f2c->mUnk_19e8, 0, 0, 0);
                 }
                 SetState(2);
             }
@@ -273,7 +273,7 @@ void Pokemon::UpdateHpToLineTypeState(Vec3 *velocity) {
                     s32 duration = mUnk_714;
                     s32 lineType = func_02002340();
                     if (gMapMgr->mUnk_6f2c != NULL && gMapMgr->mUnk_6f2c->mUnk_19e8 != NULL) {
-                        func_020273bc(gMapMgr->mUnk_6f2c->mUnk_19e8, lineType, duration, extraValue);
+                        SetLineType(gMapMgr->mUnk_6f2c->mUnk_19e8, lineType, duration, extraValue);
                     }
                     mStep = 12;
                 }
@@ -440,7 +440,7 @@ void Pokemon::UpdateHoldOthersState(Vec3 *velocity) {
             }
             gModeMgr->vfunc_79(0);
             if (gMapMgr->mUnk_6f2c != NULL && gMapMgr->mUnk_6f2c->mUnk_19e8 != NULL) {
-                func_020273bc(gMapMgr->mUnk_6f2c->mUnk_19e8, 0, 0, 0);
+                SetLineType(gMapMgr->mUnk_6f2c->mUnk_19e8, 0, 0, 0);
             }
             SetState(2);
             break;

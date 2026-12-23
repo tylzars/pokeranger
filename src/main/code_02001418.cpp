@@ -68,7 +68,7 @@ void func_02001494(Game *a) {
     if (a->mModeMgr.mCurrentMode != 0) {
         a->mModeMgr.mCurrentMode->DrawMode();
     }
-    func_0201f8d4(&a->mModeMgr);
+    DrawScreenFades(&a->mModeMgr);
 }
 
 s32 func_02001464(Game *a) {

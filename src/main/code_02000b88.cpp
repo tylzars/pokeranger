@@ -36,16 +36,16 @@ struct Unk02000b88F {
 static Unk02000b88F data_02000b88_b[1] = {{0, "font10x11.dat", "ptbl10x11.dat", 10, 14}};
 
 inline char *func_020e3ec4_inline(s32 a) {
-    static char *data_020e3ec4[17] = {
+    static char *gAnchorStems[17] = {
         "normal", "kakutou", "doku",  "jimen", "hikou", "musi", "iwa",    "normal", "normal",
         "honoo",  "mizu",    "denki", "kusa",  "koori", "esp",  "normal", "aku",
     };
-    return data_020e3ec4[a];
+    return gAnchorStems[a];
 }
 
 inline s32 func_020dc684_inline(s32 a) {
-    static const u8 data_020dc684[18] = {0, 0, 1, 0, 2, 0, 0, 3, 0, 4, 5, 6, 7, 8, 9, 0, 10, 0};
-    return data_020dc684[a];
+    static const u8 gFlashPaletteNumbers[18] = {0, 0, 1, 0, 2, 0, 0, 3, 0, 4, 5, 6, 7, 8, 9, 0, 10, 0};
+    return gFlashPaletteNumbers[a];
 }
 
 static const s32 data_02000b88_c[3] = {0};

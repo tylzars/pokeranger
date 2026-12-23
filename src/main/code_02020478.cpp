@@ -19,7 +19,7 @@ void UpdateLineDrawFgm(CaptureLine *line, s32 penX, s32 penY) {
     s32 travelX;
     s32 travelY;
     s32 travel;
-    switch (line->mUnk_e1f8) {
+    switch (line->mType) {
         case 16:
             if (line->mUnk_0178[0].IsNotPlayingNumber(0x62) != 0) {
                 line->mUnk_0178[0].Stop(10);
@@ -43,11 +43,11 @@ void UpdateLineDrawFgm(CaptureLine *line, s32 penX, s32 penY) {
     }
 
     line->mUnk_0178[0].SetPan(penX - 0x80);
-    travelX = line->mUnk_4c88 - penX;
+    travelX = line->mPrevTouchX - penX;
     if (travelX < 0) {
         travelX = -travelX;
     }
-    travelY = line->mUnk_4c8c - penY;
+    travelY = line->mPrevTouchY - penY;
     if (travelY < 0) {
         travelY = -travelY;
     }
@@ -55,17 +55,17 @@ void UpdateLineDrawFgm(CaptureLine *line, s32 penX, s32 penY) {
     if (travel > 30) {
         travel = 30;
     }
-    line->mUnk_4c88 = penX;
-    line->mUnk_4c8c = penY;
-    line->mUnk_4c90 += travel;
-    if (line->mUnk_4c90 > 0x3ff) {
-        line->mUnk_4c90 = 0x3ff;
+    line->mPrevTouchX = penX;
+    line->mPrevTouchY = penY;
+    line->mTouchMoveLevel += travel;
+    if (line->mTouchMoveLevel > 0x3ff) {
+        line->mTouchMoveLevel = 0x3ff;
     }
-    line->mUnk_0178[0].SetPitch(line->mUnk_4c90);
-    if (line->mUnk_4c90 > 0) {
-        line->mUnk_4c90 -= 15;
-        if (line->mUnk_4c90 < 0) {
-            line->mUnk_4c90 = 0;
+    line->mUnk_0178[0].SetPitch(line->mTouchMoveLevel);
+    if (line->mTouchMoveLevel > 0) {
+        line->mTouchMoveLevel -= 15;
+        if (line->mTouchMoveLevel < 0) {
+            line->mTouchMoveLevel = 0;
         }
     }
 }
@@ -85,9 +85,9 @@ void StopLineFgmHandle2(CaptureLine *line) {
 void StartLineBreakFgm(CaptureLine *line) {
     StopLineFgmHandle2(line);
     StopLineDrawFgm(line);
-    if (line->mUnk_4c94 > 0) {
+    if (line->mHitStrength > 0) {
         if (data_020f4724->mUnk_204 > 0) {
-            if (line->mUnk_4c94 <= 6) {
+            if (line->mHitStrength <= 6) {
                 line->mUnk_0178[3].Play(0x3d);
             } else {
                 line->mUnk_0178[3].Play(0x60);

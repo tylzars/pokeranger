@@ -37,7 +37,7 @@ AnimCommand *RepeatAnimLoop(AnimPlayer *player, ObjDescEntry *data) {
 
 void ExecAnimCommands(AnimPlayer *player, ObjDescEntry *data, u32 *velocity, u32 *accel) {
     AnimCommand *command;
-    s32 running;
+    BOOL running;
 
     command = data->mAnimList->mLists[player->mAnimIndex][player->mCommandPos];
     if (command == NULL) {

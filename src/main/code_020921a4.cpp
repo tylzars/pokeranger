@@ -128,13 +128,13 @@ static inline u16 MultiplyYakumonoColors(s32 color, s32 color2) {
 }
 
 static inline void SetBillboardWhiteWeights(Billboard *billboard, u16 color) {
-    billboard->mPaletteBlend.mUnk_0e = color;
+    billboard->mPaletteBlend.mWhiteWeights = color;
     billboard->mDrawFlags |= 0x100;
 }
 
 static inline void SetBillboardTint(Billboard *billboard, u16 value, u8 value2) {
-    billboard->mPaletteBlend.mUnk_10 = value;
-    billboard->mPaletteBlend.mUnk_0c = value2;
+    billboard->mPaletteBlend.mTintColor = value;
+    billboard->mPaletteBlend.mTintWeight = value2;
     billboard->mDrawFlags |= 0x100;
 }
 
@@ -176,7 +176,7 @@ void Yakumono::func_0200455c() {
             s32 baseColor = mUnk_40c;
             s32 tint = mCommandRunner.mAddColorFade.mColor;
             color = AddColors(baseColor, tint);
-            Billboard::mPaletteBlend.mUnk_0e = color;
+            Billboard::mPaletteBlend.mWhiteWeights = color;
             mDrawFlags |= 0x100;
             if (mSecondBillboard != NULL) {
                 SetBillboardWhiteWeights(mSecondBillboard, color);
@@ -190,8 +190,8 @@ void Yakumono::func_0200455c() {
             }
             color = mUnk_410;
             value = mUnk_412;
-            Billboard::mPaletteBlend.mUnk_10 = color;
-            Billboard::mPaletteBlend.mUnk_0c = value;
+            Billboard::mPaletteBlend.mTintColor = color;
+            Billboard::mPaletteBlend.mTintWeight = value;
             mDrawFlags |= 0x100;
             if (mSecondBillboard != NULL) {
                 SetBillboardTint(mSecondBillboard, color, value);

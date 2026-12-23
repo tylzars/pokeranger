@@ -7,7 +7,7 @@
 
 class Map;
 struct Yakumono;
-struct Unk0205d34cA;
+struct DragonFireEntry;
 class MapSpecialFgmPoint;
 
 struct MapFgmPoint {
@@ -192,7 +192,7 @@ public:
 
 class MapSpecialDragonFire : public MapSpecial {
 public:
-    MapSpecialDragonFire(Map *a, const Unk0205d34cA *b, s32 c);
+    MapSpecialDragonFire(Map *a, const DragonFireEntry *b, s32 c);
     virtual ~MapSpecialDragonFire();
     void ApplyFireState(s32 a);
     virtual void SaveState(Unk0205dbd4A *a);
@@ -201,7 +201,7 @@ public:
     virtual void UpdateWeather();
 
     /* 80 */ s32 mEntryCount;
-    /* 84 */ const Unk0205d34cA *mEntries;
+    /* 84 */ const DragonFireEntry *mEntries;
     /* 88 */ CharacterHandle *mEntryHandles;
     /* 8c */ Unk0205dbd4B mFires[9];
 };

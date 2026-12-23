@@ -219,7 +219,7 @@ Vec3 ComputeCharacterNextPos(Unk02003260A *character) {
     return position;
 }
 
-s32 AdvanceColorFade(ColorFade *fade) {
+BOOL AdvanceColorFade(ColorFade *fade) {
     s32 startRed;
     s32 red;
     s32 startGreen;
@@ -287,8 +287,8 @@ s32 AdvanceColorFade(ColorFade *fade) {
 }
 
 BOOL BlendBillboardPalette(PaletteBlendBuffer *palette, ObjDescEntry *data) {
-    s32 hasWhite;
-    s32 hasTint;
+    BOOL hasWhite;
+    BOOL hasTint;
     s32 whiteRed;
     s32 tintRed;
     s32 whiteGreen;
@@ -305,23 +305,23 @@ BOOL BlendBillboardPalette(PaletteBlendBuffer *palette, ObjDescEntry *data) {
     s32 blue;
     u16 *source;
     u32 size;
-    hasWhite = palette->mUnk_0e != 0;
-    hasTint = palette->mUnk_0c != 0;
+    hasWhite = palette->mWhiteWeights != 0;
+    hasTint = palette->mTintWeight != 0;
     if (hasWhite == 0 && hasTint == 0) {
         ReleaseTextureVram(palette);
         return FALSE;
     }
     if (hasWhite != 0) {
-        whiteRed = FX_DivS32((palette->mUnk_0e & 0x1f) << 14, 31);
-        whiteGreen = FX_DivS32((palette->mUnk_0e & 0x3e0) >> 5 << 14, 31);
-        whiteBlue = FX_DivS32((palette->mUnk_0e & 0x7c00) >> 10 << 14, 31);
+        whiteRed = FX_DivS32((palette->mWhiteWeights & 0x1f) << 14, 31);
+        whiteGreen = FX_DivS32((palette->mWhiteWeights & 0x3e0) >> 5 << 14, 31);
+        whiteBlue = FX_DivS32((palette->mWhiteWeights & 0x7c00) >> 10 << 14, 31);
     }
     if (hasTint != 0) {
-        value = palette->mUnk_10;
+        value = palette->mTintColor;
         tintGreen = (value & 0x3e0) >> 5;
         tintRed = value & 0x1f;
         tintBlue = (value & 0x7c00) >> 10;
-        tintWeight = FX_DivS32(palette->mUnk_0c << 14, 31);
+        tintWeight = FX_DivS32(palette->mTintWeight << 14, 31);
     }
     size = data->mPalette->mSize;
     value = size >> 1;
@@ -415,7 +415,7 @@ BOOL BlendBillboardPalette(PaletteBlendBuffer *palette, ObjDescEntry *data) {
     if (GetVramPaletteOffset(palette) == 0) {
         AllocTextureVram(palette, 0, data->mPalette->mSize);
     }
-    func_020b5f7c(palette, palette->mColors, data->mPalette->mSize);
+    UploadVramPalette(palette, palette->mColors, data->mPalette->mSize);
     return TRUE;
 }
 
@@ -516,9 +516,9 @@ void QueueBillboardCellLoad(Billboard *billboard, u32 cell) {
     OS_SetIrqMask(irqMask & ~1);
     QueueCall(gCallQueue, 0x84);
     for (i = 0; i < partCount; i++) {
-        texture = &billboard->mTexturePieces[parts[i].mUnk_00];
+        texture = &billboard->mTexturePieces[parts[i].mTileIndex];
         size = texture->mSize;
-        QueueCallThreeArgs(gCallQueue, 0x85, (s32) billboard->mTexturePieces[parts[i].mUnk_00].mData,
+        QueueCallThreeArgs(gCallQueue, 0x85, (s32) billboard->mTexturePieces[parts[i].mTileIndex].mData,
                            texAddress + loadedSize, size);
         loadedSize += size;
     }

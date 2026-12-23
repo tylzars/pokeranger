@@ -11,24 +11,24 @@
 #pragma thumb off
 #pragma optimize_for_size off
 
-void func_020b603c(TextureVram *a, VramRef *b, const void *c, u32 d) {
-    u32 e;
-    if ((a->mFlags & TEXTURE_VRAM_LARGE_PALETTE) == 0) {
-        if (d > 0x80) {
-            d = 0x80;
+void UploadOrQueuePalette(TextureVram *handle, VramRef *ref, const void *source, u32 size) {
+    u32 address;
+    if ((handle->mFlags & TEXTURE_VRAM_LARGE_PALETTE) == 0) {
+        if (size > 0x80) {
+            size = 0x80;
         }
     }
-    e = b->mBlock->mStart;
-    if ((a->mFlags & TEXTURE_VRAM_UPLOAD_NOW) == 0) {
+    address = ref->mBlock->mStart;
+    if ((handle->mFlags & TEXTURE_VRAM_UPLOAD_NOW) == 0) {
         QueueCall(gCallQueue, 0x88);
-        QueueCallThreeArgs(gCallQueue, 0x89, (s32) c, e, d);
+        QueueCallThreeArgs(gCallQueue, 0x89, (s32) source, address, size);
         QueueCall(gCallQueue, 0x8a);
     } else {
         MI_WaitDma(GXi_DmaId);
         GX_BeginLoadTexPltt();
-        LoadTexPltt(c, e, d);
+        LoadTexPltt(source, address, size);
         EndLoadTexPltt();
-        a->mFlags |= TEXTURE_VRAM_PALETTE_UPLOADED;
+        handle->mFlags |= TEXTURE_VRAM_PALETTE_UPLOADED;
     }
 }
 #pragma thumb on
@@ -36,13 +36,14 @@ void func_020b603c(TextureVram *a, VramRef *b, const void *c, u32 d) {
 #pragma optimize_for_size off
 #pragma thumb off
 
-u32 func_020b5fcc(TextureVram *a, s32 b, const void *c, u32 d, TexturePiece *e, s32 f) {
-    if ((a->mFlags & TEXTURE_VRAM_RESERVED) != 0) {
-        return func_020b5c34(a, b, c, d, e, f);
-    } else if ((a->mFlags & TEXTURE_VRAM_FROM_START) != 0) {
-        return func_020b5ec0(a, b, c, d, e, f);
+u32 UploadVramTexture(TextureVram *handle, s32 format, const void *texels, u32 size, TexturePiece *pieces,
+                      s32 indexSize) {
+    if ((handle->mFlags & TEXTURE_VRAM_RESERVED) != 0) {
+        return UploadAllocatedTexture(handle, format, texels, size, pieces, indexSize);
+    } else if ((handle->mFlags & TEXTURE_VRAM_FROM_START) != 0) {
+        return UploadSharedTextureFromStart(handle, format, texels, size, pieces, indexSize);
     } else {
-        return func_020b5d48(a, b, c, d, e, f);
+        return UploadSharedTextureFromEnd(handle, format, texels, size, pieces, indexSize);
     }
 }
 #pragma thumb on
@@ -50,196 +51,201 @@ u32 func_020b5fcc(TextureVram *a, s32 b, const void *c, u32 d, TexturePiece *e, 
 #pragma thumb off
 #pragma optimize_for_size off
 
-u32 func_020b5f7c(TextureVram *a, const void *b, u32 c) {
-    u32 d = a->mFlags;
+u32 UploadVramPalette(TextureVram *handle, const void *source, u32 size) {
+    u32 flags = handle->mFlags;
 
-    if ((d & TEXTURE_VRAM_LARGE_PALETTE) == 0) {
-        if (c > 0x80) {
-            c = 0x80;
+    if ((flags & TEXTURE_VRAM_LARGE_PALETTE) == 0) {
+        if (size > 0x80) {
+            size = 0x80;
         }
     }
-    if ((d & TEXTURE_VRAM_RESERVED) != 0) {
-        return func_020b5bec(a, b, c);
+    if ((flags & TEXTURE_VRAM_RESERVED) != 0) {
+        return UploadAllocatedPalette(handle, source, size);
     }
-    if ((d & TEXTURE_VRAM_FROM_START) != 0) {
-        return func_020b5e04(a, b, c);
+    if ((flags & TEXTURE_VRAM_FROM_START) != 0) {
+        return UploadSharedPaletteFromStart(handle, source, size);
     }
-    return func_020b5c8c(a, b, c);
+    return UploadSharedPaletteFromEnd(handle, source, size);
 }
 #pragma thumb on
 
 #pragma thumb off
 #pragma optimize_for_size off
 
-static inline VramRef *func_020b5ec0_inline(TextureVramMgr *const *l, const void *b) {
-    VramRef *n = (*l)->mTextureRefs;
-    if (n != 0) {
+static inline VramRef *FindTextureRefForward(TextureVramMgr *const *manager, const void *source) {
+    VramRef *ref = (*manager)->mTextureRefs;
+    if (ref != NULL) {
         do {
-            if (n->mSource == b) {
+            if (ref->mSource == source) {
                 break;
             }
-            n = n->mNext;
-        } while (n != 0);
+            ref = ref->mNext;
+        } while (ref != NULL);
     }
-    return n;
+    return ref;
 }
 
-u32 func_020b5ec0(TextureVram *a, s32 b, const void *c, u32 d, TexturePiece *e, s32 f) {
-    VramRef *n;
-    ReleaseVramTexture(a);
-    n = func_020b5ec0_inline(&gTextureVramMgr, c);
-    if (n == 0) {
-        n = AllocTextureRefFromStart(gTextureVramMgr, d);
-        if (n == 0) {
+u32 UploadSharedTextureFromStart(TextureVram *handle, s32 format, const void *texels, u32 size, TexturePiece *pieces,
+                                 s32 indexSize) {
+    VramRef *ref;
+    ReleaseVramTexture(handle);
+    ref = FindTextureRefForward(&gTextureVramMgr, texels);
+    if (ref == NULL) {
+        ref = AllocTextureRefFromStart(gTextureVramMgr, size);
+        if (ref == 0) {
             return 0;
         }
-        UploadOrQueueTexture(a, n, b, c, d, e, f);
+        UploadOrQueueTexture(handle, ref, format, texels, size, pieces, indexSize);
     }
-    n->mSource = c;
-    AddVramRefUse(n);
-    a->mTexture = n;
-    return n->mBlock->mStart;
+    ref->mSource = texels;
+    AddVramRefUse(ref);
+    handle->mTexture = ref;
+    return ref->mBlock->mStart;
 }
 #pragma thumb on
 
 #pragma optimize_for_size off
 #pragma thumb off
 
-static inline VramRef *func_020b5e04_inline(TextureVramMgr *const *l, const void *b) {
-    VramRef *n = (*l)->mPaletteRefs;
-    if (n != 0) {
+static inline VramRef *FindPaletteRefForward(TextureVramMgr *const *manager, const void *source) {
+    VramRef *ref = (*manager)->mPaletteRefs;
+    if (ref != NULL) {
         do {
-            if (n->mSource == b) {
+            if (ref->mSource == source) {
                 break;
             }
-            n = n->mNext;
-        } while (n != 0);
+            ref = ref->mNext;
+        } while (ref != NULL);
     }
-    return n;
+    return ref;
 }
 
-u32 func_020b5e04(TextureVram *a, const void *b, u32 c) {
-    VramRef *n;
-    if ((a->mFlags & TEXTURE_VRAM_LARGE_PALETTE) == 0) {
-        if (c > 0x80) {
-            c = 0x80;
+u32 UploadSharedPaletteFromStart(TextureVram *handle, const void *source, u32 size) {
+    VramRef *ref;
+    if ((handle->mFlags & TEXTURE_VRAM_LARGE_PALETTE) == 0) {
+        if (size > 0x80) {
+            size = 0x80;
         }
     }
-    ReleaseVramPalette(a);
-    n = func_020b5e04_inline(&gTextureVramMgr, b);
-    if (n == 0) {
-        n = AllocPaletteRefFromStart(gTextureVramMgr, c);
-        if (n == 0) {
+    ReleaseVramPalette(handle);
+    ref = FindPaletteRefForward(&gTextureVramMgr, source);
+    if (ref == NULL) {
+        ref = AllocPaletteRefFromStart(gTextureVramMgr, size);
+        if (ref == 0) {
             return 0;
         }
-        func_020b603c(a, n, b, c);
+        UploadOrQueuePalette(handle, ref, source, size);
     }
-    n->mSource = b;
-    AddVramRefUse(n);
-    a->mPalette = n;
-    return n->mBlock->mStart;
+    ref->mSource = source;
+    AddVramRefUse(ref);
+    handle->mPalette = ref;
+    return ref->mBlock->mStart;
 }
 #pragma thumb on
 
 #pragma thumb off
 #pragma optimize_for_size off
 
-static inline VramRef *func_020b5d48_inline(TextureVramMgr *const *l, const void *b) {
-    VramRef *n = (*l)->mTextureRefs;
-    if (n != 0) {
+// The head ref has no mPrev, so only the newest ref is compared.
+static inline VramRef *FindTextureRefBackward(TextureVramMgr *const *manager, const void *source) {
+    VramRef *ref = (*manager)->mTextureRefs;
+    if (ref != NULL) {
         do {
-            if (n->mSource == b) {
+            if (ref->mSource == source) {
                 break;
             }
-            n = n->mPrev;
-        } while (n != 0);
+            ref = ref->mPrev;
+        } while (ref != NULL);
     }
-    return n;
+    return ref;
 }
 
-u32 func_020b5d48(TextureVram *a, s32 b, const void *c, u32 d, TexturePiece *e, s32 f) {
-    VramRef *n;
-    ReleaseVramTexture(a);
-    n = func_020b5d48_inline(&gTextureVramMgr, c);
-    if (n == 0) {
-        n = AllocTextureRefFromEnd(gTextureVramMgr, d);
-        if (n == 0) {
+u32 UploadSharedTextureFromEnd(TextureVram *handle, s32 format, const void *texels, u32 size, TexturePiece *pieces,
+                               s32 indexSize) {
+    VramRef *ref;
+    ReleaseVramTexture(handle);
+    ref = FindTextureRefBackward(&gTextureVramMgr, texels);
+    if (ref == NULL) {
+        ref = AllocTextureRefFromEnd(gTextureVramMgr, size);
+        if (ref == 0) {
             return 0;
         }
-        UploadOrQueueTexture(a, n, b, c, d, e, f);
+        UploadOrQueueTexture(handle, ref, format, texels, size, pieces, indexSize);
     }
-    n->mSource = c;
-    AddVramRefUse(n);
-    a->mTexture = n;
-    return n->mBlock->mStart;
+    ref->mSource = texels;
+    AddVramRefUse(ref);
+    handle->mTexture = ref;
+    return ref->mBlock->mStart;
 }
 #pragma thumb on
 
 #pragma optimize_for_size off
 #pragma thumb off
 
-static inline VramRef *func_020b5c8c_inline(TextureVramMgr *const *l, const void *b) {
-    VramRef *n = (*l)->mPaletteRefs;
-    if (n != 0) {
+// The head ref has no mPrev, so only the newest ref is compared.
+static inline VramRef *FindPaletteRefBackward(TextureVramMgr *const *manager, const void *source) {
+    VramRef *ref = (*manager)->mPaletteRefs;
+    if (ref != NULL) {
         do {
-            if (n->mSource == b) {
+            if (ref->mSource == source) {
                 break;
             }
-            n = n->mPrev;
-        } while (n != 0);
+            ref = ref->mPrev;
+        } while (ref != NULL);
     }
-    return n;
+    return ref;
 }
 
-u32 func_020b5c8c(TextureVram *a, const void *b, u32 c) {
-    VramRef *n;
-    if ((a->mFlags & TEXTURE_VRAM_LARGE_PALETTE) == 0) {
-        if (c > 0x80) {
-            c = 0x80;
+u32 UploadSharedPaletteFromEnd(TextureVram *handle, const void *source, u32 size) {
+    VramRef *ref;
+    if ((handle->mFlags & TEXTURE_VRAM_LARGE_PALETTE) == 0) {
+        if (size > 0x80) {
+            size = 0x80;
         }
     }
-    ReleaseVramPalette(a);
-    n = func_020b5c8c_inline(&gTextureVramMgr, b);
-    if (n == 0) {
-        n = AllocPaletteRefFromEnd(gTextureVramMgr, c);
-        if (n == 0) {
+    ReleaseVramPalette(handle);
+    ref = FindPaletteRefBackward(&gTextureVramMgr, source);
+    if (ref == NULL) {
+        ref = AllocPaletteRefFromEnd(gTextureVramMgr, size);
+        if (ref == 0) {
             return 0;
         }
-        func_020b603c(a, n, b, c);
+        UploadOrQueuePalette(handle, ref, source, size);
     }
-    n->mSource = b;
-    AddVramRefUse(n);
-    a->mPalette = n;
-    return n->mBlock->mStart;
+    ref->mSource = source;
+    AddVramRefUse(ref);
+    handle->mPalette = ref;
+    return ref->mBlock->mStart;
 }
 #pragma thumb on
 
 #pragma optimize_for_size off
 #pragma thumb off
 
-u32 func_020b5c34(TextureVram *a, s32 b, const void *c, u32 d, TexturePiece *e, s32 f) {
-    VramRef *g = a->mTexture;
-    if (g == 0) {
+u32 UploadAllocatedTexture(TextureVram *handle, s32 format, const void *texels, u32 size, TexturePiece *pieces,
+                           s32 indexSize) {
+    VramRef *ref = handle->mTexture;
+    if (ref == NULL) {
         return 0;
     }
-    UploadOrQueueTexture(a, g, b, c, d, e, f);
-    return g->mBlock->mStart;
+    UploadOrQueueTexture(handle, ref, format, texels, size, pieces, indexSize);
+    return ref->mBlock->mStart;
 }
 #pragma thumb on
 
 #pragma thumb off
 
-u32 func_020b5bec(TextureVram *a, const void *b, u32 c) {
-    if ((a->mFlags & TEXTURE_VRAM_LARGE_PALETTE) == 0) {
-        if (c > 0x80) {
-            c = 0x80;
+u32 UploadAllocatedPalette(TextureVram *handle, const void *source, u32 size) {
+    if ((handle->mFlags & TEXTURE_VRAM_LARGE_PALETTE) == 0) {
+        if (size > 0x80) {
+            size = 0x80;
         }
     }
-    VramRef *d = a->mPalette;
-    if (d == 0) {
+    VramRef *ref = handle->mPalette;
+    if (ref == NULL) {
         return 0;
     }
-    func_020b603c(a, d, b, c);
-    return d->mBlock->mStart;
+    UploadOrQueuePalette(handle, ref, source, size);
+    return ref->mBlock->mStart;
 }
 #pragma thumb on

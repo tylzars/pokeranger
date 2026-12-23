@@ -8,14 +8,14 @@ static inline s32 DivideEdgeWidth(s32 length, s32 width) {
     return FX_DivS32(width, length);
 }
 
-void SetLineEdgePoints(CaptureLine *captureLine, Unk02022808B *points, s32 index, s32 halfWidth) {
+void SetLineEdgePoints(CaptureLine *captureLine, LinePoint *points, s32 index, s32 halfWidth) {
     s32 normalX;
     s32 edgeX;
     s32 edgeY;
     s32 scale;
     s32 pointY;
     s32 pointX;
-    Unk02022808B *before;
+    LinePoint *before;
     if (index >= 1) {
         s32 normalY;
         pointX = points[index].mUnk_00_s << 12;
@@ -25,15 +25,15 @@ void SetLineEdgePoints(CaptureLine *captureLine, Unk02022808B *points, s32 index
         scale = DivideEdgeWidth(FX_Sqrt((s64) normalX * normalX + (s64) normalY * normalY >> 12), halfWidth << 12);
         edgeX = normalX * scale >> 12;
         edgeY = normalY * scale >> 12;
-        points[index].mUnk_04.mUnk_00 = edgeX + (points[index].mUnk_00_s << 12);
-        points[index].mUnk_04.mUnk_04 = edgeY + (points[index].mUnk_02_s << 12);
-        points[index].mUnk_04.mUnk_08 = (points[index].mUnk_00_s << 12) - edgeX;
-        points[index].mUnk_04.mUnk_0c = (points[index].mUnk_02_s << 12) - edgeY;
+        points[index].mEdge.mUnk_00 = edgeX + (points[index].mUnk_00_s << 12);
+        points[index].mEdge.mUnk_04 = edgeY + (points[index].mUnk_02_s << 12);
+        points[index].mEdge.mUnk_08 = (points[index].mUnk_00_s << 12) - edgeX;
+        points[index].mEdge.mUnk_0c = (points[index].mUnk_02_s << 12) - edgeY;
         if (index < 2) {
-            points[index - 1].mUnk_04.mUnk_00 = edgeX + (points[index - 1].mUnk_00_s << 12);
-            points[index - 1].mUnk_04.mUnk_04 = edgeY + (points[index - 1].mUnk_02_s << 12);
-            points[index - 1].mUnk_04.mUnk_08 = (points[index - 1].mUnk_00_s << 12) - edgeX;
-            points[index - 1].mUnk_04.mUnk_0c = (points[index - 1].mUnk_02_s << 12) - edgeY;
+            points[index - 1].mEdge.mUnk_00 = edgeX + (points[index - 1].mUnk_00_s << 12);
+            points[index - 1].mEdge.mUnk_04 = edgeY + (points[index - 1].mUnk_02_s << 12);
+            points[index - 1].mEdge.mUnk_08 = (points[index - 1].mUnk_00_s << 12) - edgeX;
+            points[index - 1].mEdge.mUnk_0c = (points[index - 1].mUnk_02_s << 12) - edgeY;
         } else {
             before = &points[index - 2];
             normalY = -(pointX - (before->mUnk_00_s << 12));
@@ -41,15 +41,15 @@ void SetLineEdgePoints(CaptureLine *captureLine, Unk02022808B *points, s32 index
             scale = FX_DivS32(halfWidth << 12, FX_Sqrt((s64) normalX * normalX + (s64) normalY * normalY >> 12));
             edgeX = normalX * scale >> 12;
             edgeY = normalY * scale >> 12;
-            points[index - 1].mUnk_04.mUnk_00 = edgeX + (points[index - 1].mUnk_00_s << 12);
-            points[index - 1].mUnk_04.mUnk_04 = edgeY + (points[index - 1].mUnk_02_s << 12);
-            points[index - 1].mUnk_04.mUnk_08 = (points[index - 1].mUnk_00_s << 12) - edgeX;
-            points[index - 1].mUnk_04.mUnk_0c = (points[index - 1].mUnk_02_s << 12) - edgeY;
+            points[index - 1].mEdge.mUnk_00 = edgeX + (points[index - 1].mUnk_00_s << 12);
+            points[index - 1].mEdge.mUnk_04 = edgeY + (points[index - 1].mUnk_02_s << 12);
+            points[index - 1].mEdge.mUnk_08 = (points[index - 1].mUnk_00_s << 12) - edgeX;
+            points[index - 1].mEdge.mUnk_0c = (points[index - 1].mUnk_02_s << 12) - edgeY;
         }
     }
 }
 
-BOOL DoesCircleTouchLine(s32 centerX, s32 centerY, s32 radius, Unk02022808B *points, s32 segmentCount) {
+BOOL DoesCircleTouchLine(s32 centerX, s32 centerY, s32 radius, LinePoint *points, s32 segmentCount) {
     if (centerX < -radius) {
         return FALSE;
     }

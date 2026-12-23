@@ -26,7 +26,7 @@ BOOL GetLineHeadMapPos(Vec3 *outPos) {
     Map *field = map->mUnk_6f2c;
     s32 screenPos[2];
     Vec3 mapPos;
-    if (field != NULL && field->mUnk_19e8 != NULL && func_02027668(field->mUnk_19e8, screenPos) != 0) {
+    if (field != NULL && field->mUnk_19e8 != NULL && GetLineHeadScreenPos(field->mUnk_19e8, screenPos) != 0) {
         mapPos = GetMapPosAtScreen(map->mUnk_6f2c, screenPos);
         outPos->x = mapPos.x;
         outPos->y = mapPos.y;
@@ -41,7 +41,7 @@ BOOL GetLineTailMapPos(Vec3 *outPos) {
     Map *field = map->mUnk_6f2c;
     s32 screenPos[2];
     Vec3 mapPos;
-    if (field != NULL && field->mUnk_19e8 != NULL && func_020275ec(field->mUnk_19e8, screenPos) != 0) {
+    if (field != NULL && field->mUnk_19e8 != NULL && GetLineTailScreenPos(field->mUnk_19e8, screenPos) != 0) {
         mapPos = GetMapPosAtScreen(map->mUnk_6f2c, screenPos);
         outPos->x = mapPos.x;
         outPos->y = mapPos.y;

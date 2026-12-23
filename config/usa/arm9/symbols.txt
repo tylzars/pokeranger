@@ -1285,24 +1285,24 @@ _ZThn8_N7ModeMgrD0Ev kind:function(arm,size=0x10) addr:0x0201f89c weak
 $Ven$$_ZN7ModeMgrD0Ev kind:function(arm,size=0xc) addr:0x0201f8ac
 _ZThn8_N7ModeMgrD1Ev kind:function(arm,size=0x10) addr:0x0201f8b8 weak
 $Ven$$_ZN7ModeMgrD1Ev kind:function(arm,size=0xc) addr:0x0201f8c8
-_Z13func_0201f8d4Pv kind:function(thumb,size=0x60) addr:0x0201f8d4
-_Z13func_0201f934Pvi kind:function(thumb,size=0x248) addr:0x0201f934
-_Z13func_0201fb7cPvi kind:function(thumb,size=0x38c) addr:0x0201fb7c
-_Z13func_0201ff08Pvi kind:function(thumb,size=0x1c) addr:0x0201ff08
-_Z13func_0201ff24Pvi kind:function(thumb,size=0x1c) addr:0x0201ff24
-_Z13func_0201ff40Pvii kind:function(thumb,size=0x3c) addr:0x0201ff40
-_Z13func_0201ff7cPvi kind:function(thumb,size=0x18) addr:0x0201ff7c
-_Z13func_0201ff94Pvi kind:function(thumb,size=0x18) addr:0x0201ff94
-_Z13func_0201ffacPv kind:function(thumb,size=0x10) addr:0x0201ffac
-_Z13func_0201ffbcPv kind:function(thumb,size=0x90) addr:0x0201ffbc
-_Z13func_0202004cv kind:function(thumb,size=0x80) addr:0x0202004c
-_Z13func_020200ccPvi kind:function(thumb,size=0x1c) addr:0x020200cc
-_Z13func_020200e8P18UnkStruct_020f18c8 kind:function(thumb,size=0xc) addr:0x020200e8
-_Z13func_020200f4ii kind:function(thumb,size=0x20) addr:0x020200f4
-_Z13func_02020114Pvi kind:function(thumb,size=0x1c) addr:0x02020114
-_Z13func_02020130Pvi kind:function(thumb,size=0x20) addr:0x02020130
-_Z13func_02020150Pvii kind:function(thumb,size=0x2c) addr:0x02020150
-_Z13func_0202017cPvii kind:function(thumb,size=0x2c) addr:0x0202017c
+_Z15DrawScreenFadesPv kind:function(thumb,size=0x60) addr:0x0201f8d4
+_Z12DrawWipeFadePvi kind:function(thumb,size=0x248) addr:0x0201f934
+_Z12DrawIrisFadePvi kind:function(thumb,size=0x38c) addr:0x0201fb7c
+_Z13DrawWhiteFadePvi kind:function(thumb,size=0x1c) addr:0x0201ff08
+_Z13DrawBlackFadePvi kind:function(thumb,size=0x1c) addr:0x0201ff24
+_Z21QueueScreenBrightnessPvii kind:function(thumb,size=0x3c) addr:0x0201ff40
+_Z17SetMapVolumeLimitPvi kind:function(thumb,size=0x18) addr:0x0201ff7c
+_Z14SetVolumeLimitPvi kind:function(thumb,size=0x18) addr:0x0201ff94
+_Z26UpdateScreenFadesAndVolumePv kind:function(thumb,size=0x10) addr:0x0201ffac
+_Z15ApplyFadeVolumePv kind:function(thumb,size=0x90) addr:0x0201ffbc
+_Z17UpdateScreenFadesv kind:function(thumb,size=0x80) addr:0x0202004c
+_Z19SetSubVisiblePlanesPvi kind:function(thumb,size=0x1c) addr:0x020200cc
+_Z20GetMainVisiblePlanesP18UnkStruct_020f18c8 kind:function(thumb,size=0xc) addr:0x020200e8
+_Z24CombineMainVisiblePlanesii kind:function(thumb,size=0x20) addr:0x020200f4
+_Z20SetMainVisiblePlanesPvi kind:function(thumb,size=0x1c) addr:0x02020114
+_Z26StartMainScreenWipeFadeOutPvi kind:function(thumb,size=0x20) addr:0x02020130
+_Z25StartMainScreenIrisFadeInPvii kind:function(thumb,size=0x2c) addr:0x02020150
+_Z26StartMainScreenIrisFadeOutPvii kind:function(thumb,size=0x2c) addr:0x0202017c
 _Z25StartSubScreenFadeToWhitePvi kind:function(thumb,size=0x24) addr:0x020201a8
 _Z26StartMainScreenFadeToWhitePvi kind:function(thumb,size=0x22) addr:0x020201cc
 _Z19StartSubFadeToBlackPvi kind:function(thumb,size=0x24) addr:0x020201f0
@@ -1337,12 +1337,12 @@ _Z17UpdateRepeatLoopsP11CaptureLine kind:function(arm,size=0x158) addr:0x02020f6
 _Z10GetLoopFgmP11CaptureLineii kind:function(arm,size=0x70) addr:0x020210c0
 _Z16AddCharacterLoopP11CaptureLineiP7PokemonPii kind:function(arm,size=0x32c) addr:0x02021130
 _ZN3Map8vfunc_50EP12Unk02003260Ai kind:function(thumb,size=0x2) addr:0x0202145c
-_Z23AddLoopAroundCharactersP11CaptureLineP12Unk02022808Bi kind:function(arm,size=0x2dc) addr:0x02021460
+_Z23AddLoopAroundCharactersP11CaptureLineP9LinePointi kind:function(arm,size=0x2dc) addr:0x02021460
 _Z13DrawLineLoopsP11CaptureLine kind:function(arm,size=0xf4) addr:0x0202173c
 _Z16DrawFlashAndLineP11CaptureLine kind:function(arm,size=0x7c) addr:0x02021830
-_Z13DrawLineStripP11CaptureLineP12Unk02022808Bish kind:function(arm,size=0x294) addr:0x020218ac
-_Z21DrawLineStripIfPointsP11CaptureLineP12Unk02022808Bish kind:function(arm,size=0x24) addr:0x02021b40
-_Z20DrawLineStripWrapperP11CaptureLineP12Unk02022808Bish kind:function(arm,size=0x1c) addr:0x02021b64
+_Z13DrawLineStripP11CaptureLineP9LinePointish kind:function(arm,size=0x294) addr:0x020218ac
+_Z21DrawLineStripIfPointsP11CaptureLineP9LinePointish kind:function(arm,size=0x24) addr:0x02021b40
+_Z20DrawLineStripWrapperP11CaptureLineP9LinePointish kind:function(arm,size=0x1c) addr:0x02021b64
 _Z13SetupLineDrawP11CaptureLine kind:function(arm,size=0xec) addr:0x02021b80
 _Z14NopCaptureLinev kind:function(arm,size=0x4) addr:0x02021c6c
 _ZN11CaptureLine9DrawLoopsEv kind:function(arm,size=0x3c) addr:0x02021c70
@@ -1376,8 +1376,8 @@ _Z13func_020242a0P11CaptureLine kind:function(arm,size=0x2b0) addr:0x020242a0
 _Z13func_02024550P11CaptureLine kind:function(arm,size=0x148) addr:0x02024550
 _Z13func_02024698P11CaptureLine kind:function(arm,size=0x110) addr:0x02024698
 _Z13func_020247a8P11CaptureLine kind:function(arm,size=0x110) addr:0x020247a8
-_Z13func_020248b8P11CaptureLineP12Unk02022808Ji kind:function(arm,size=0x44) addr:0x020248b8
-_Z13func_020248fcP12Unk0206a318CP11CaptureLineiP4Vec3P12Unk02022808JiS4_t kind:function(arm,size=0x150) addr:0x020248fc
+_Z13func_020248b8P11CaptureLineP10AgedEffecti kind:function(arm,size=0x44) addr:0x020248b8
+_Z13func_020248fcP12Unk0206a318CP11CaptureLineiP4Vec3P10AgedEffectiS4_t kind:function(arm,size=0x150) addr:0x020248fc
 _Z13func_02024a4cP11CaptureLine kind:function(arm,size=0x338) addr:0x02024a4c
 _Z13func_02024d84P11CaptureLineP4Vec3 kind:function(arm,size=0x158) addr:0x02024d84
 _Z13func_02024edcP11CaptureLine kind:function(arm,size=0x264) addr:0x02024edc
@@ -1396,20 +1396,20 @@ _ZN3Map8vfunc_61Ev kind:function(thumb,size=0x2) addr:0x02026440
 _Z22AdvanceCaptureLineTypeP11CaptureLine kind:function(arm,size=0x114) addr:0x02026444
 _Z13func_02026558P11CaptureLine kind:function(arm,size=0x18) addr:0x02026558
 _Z21RefreshLineLoopDepthsP11CaptureLine kind:function(arm,size=0x58) addr:0x02026570
-_Z21RefreshLineEdgePointsP11CaptureLineP12Unk02022808Bii kind:function(arm,size=0x40) addr:0x020265c8
+_Z21RefreshLineEdgePointsP11CaptureLineP9LinePointii kind:function(arm,size=0x40) addr:0x020265c8
 _Z17SpawnLineParticleP11CaptureLineissssh kind:function(arm,size=0x25c) addr:0x02026608
-_Z17DrawLineParticlesP12Unk02022808Kii kind:function(arm,size=0x444) addr:0x02026864
-_Z19UpdateLineParticlesP12Unk02022808Ki kind:function(arm,size=0x2b0) addr:0x02026ca8
+_Z17DrawLineParticlesP12LineParticleii kind:function(arm,size=0x444) addr:0x02026864
+_Z19UpdateLineParticlesP12LineParticlei kind:function(arm,size=0x2b0) addr:0x02026ca8
 _Z18GetLineLengthLimitP11CaptureLine kind:function(thumb,size=0x20) addr:0x02026f58
 _Z23RemoveAllLineCharactersP11CaptureLine kind:function(thumb,size=0x78) addr:0x02026f78
 _Z19RemoveLineCharacterP11CaptureLinePv kind:function(thumb,size=0x90) addr:0x02026ff0
 _Z26SpawnCaptureLineTypeEffectP11CaptureLineP12Unk02003260AP4Vec3ii kind:function(thumb,size=0xa4) addr:0x02027080
-_Z13func_02027124P11CaptureLineP4Vec3 kind:function(thumb,size=0x150) addr:0x02027124
-_Z13func_02027274P11CaptureLineP4Vec3 kind:function(thumb,size=0x148) addr:0x02027274
-_Z13func_020273bcP11CaptureLineiii kind:function(thumb,size=0x1b4) addr:0x020273bc
-_Z13func_02027570P11CaptureLine kind:function(thumb,size=0x7c) addr:0x02027570
-_Z13func_020275ecP11CaptureLinePi kind:function(thumb,size=0x7c) addr:0x020275ec
-_Z13func_02027668P11CaptureLinePi kind:function(thumb,size=0x84) addr:0x02027668
+_Z22SpawnCyanLineParticlesP11CaptureLineP4Vec3 kind:function(thumb,size=0x150) addr:0x02027124
+_Z24SpawnYellowLineParticlesP11CaptureLineP4Vec3 kind:function(thumb,size=0x148) addr:0x02027274
+_Z11SetLineTypeP11CaptureLineiii kind:function(thumb,size=0x1b4) addr:0x020273bc
+_Z18GetLineTouchMapPosP11CaptureLine kind:function(thumb,size=0x7c) addr:0x02027570
+_Z20GetLineTailScreenPosP11CaptureLinePi kind:function(thumb,size=0x7c) addr:0x020275ec
+_Z20GetLineHeadScreenPosP11CaptureLinePi kind:function(thumb,size=0x84) addr:0x02027668
 _ZN13CaptureNumberD1Ev kind:function(thumb,size=0x88) addr:0x020276ec weak
 _ZN13CaptureEffectD1Ev kind:function(thumb,size=0x30) addr:0x02027774 weak
 _ZN11CaptureLineD1Ev kind:function(thumb,size=0xbc) addr:0x020277a4
@@ -2766,7 +2766,7 @@ _ZN20MapSpecialDragonFire12RestoreStateEP12Unk0205dbd4A kind:function(thumb,size
 _ZN20MapSpecialDragonFire9SaveStateEP12Unk0205dbd4A kind:function(thumb,size=0x30) addr:0x0205d31c
 _ZN20MapSpecialDragonFireD0Ev kind:function(thumb,size=0x28) addr:0x0205d34c
 _ZN20MapSpecialDragonFireD1Ev kind:function(thumb,size=0x20) addr:0x0205d374
-_ZN20MapSpecialDragonFireC1EP3MapPK12Unk0205d34cAi kind:function(thumb,size=0xe8) addr:0x0205d394
+_ZN20MapSpecialDragonFireC1EP3MapPK15DragonFireEntryi kind:function(thumb,size=0xe8) addr:0x0205d394
 _ZN20MapSpecialDragonWind19GetBaseFlowVelocityEPK4Vec3 kind:function(thumb,size=0xf0) addr:0x0205d47c
 _ZN20MapSpecialDragonWind13UpdateWeatherEv kind:function(thumb,size=0x90) addr:0x0205d56c
 _ZN20MapSpecialDragonWind6UpdateEv kind:function(thumb,size=0x2dc) addr:0x0205d5fc
@@ -2804,12 +2804,12 @@ _ZThn136_N15MapSpecialSouthD0Ev kind:function(thumb,size=0x1c) addr:0x0205e764
 _ZThn136_N15MapSpecialSouthD1Ev kind:function(thumb,size=0x1c) addr:0x0205e780
 _ZThn128_N16MapSpecialHarborD0Ev kind:function(thumb,size=0x1c) addr:0x0205e79c
 _ZThn128_N16MapSpecialHarborD1Ev kind:function(thumb,size=0x1c) addr:0x0205e7b8
-_Z13func_0205e7d4v kind:function(thumb,size=0x4) addr:0x0205e7d4
-_Z13func_0205e7d8v kind:function(thumb,size=0x8) addr:0x0205e7d8
-_Z13func_0205e7e0v kind:function(thumb,size=0x4) addr:0x0205e7e0
-_Z13func_0205e7e4v kind:function(thumb,size=0x8) addr:0x0205e7e4
-_Z13func_0205e7ecP9MapArrows kind:function(thumb,size=0x4) addr:0x0205e7ec
-_Z13func_0205e7f0P9MapArrowsh kind:function(thumb,size=0x4) addr:0x0205e7f0
+_Z26GetDragonFireEntryCount106v kind:function(thumb,size=0x4) addr:0x0205e7d4
+_Z23GetDragonFireEntries106v kind:function(thumb,size=0x8) addr:0x0205e7d8
+_Z25GetDragonFireEntryCount71v kind:function(thumb,size=0x4) addr:0x0205e7e0
+_Z22GetDragonFireEntries71v kind:function(thumb,size=0x8) addr:0x0205e7e4
+_Z17IsMapArrowsHiddenP9MapArrows kind:function(thumb,size=0x4) addr:0x0205e7ec
+_Z18SetMapArrowsHiddenP9MapArrowsh kind:function(thumb,size=0x4) addr:0x0205e7f0
 _Z13DrawMapArrowsP9MapArrows kind:function(thumb,size=0x208) addr:0x0205e7f4
 _Z16AnimateMapArrowsP9MapArrows kind:function(thumb,size=0xb4) addr:0x0205e9fc
 _Z20UpdateMapArrowFacingP9MapArrows kind:function(thumb,size=0x140) addr:0x0205eab0
@@ -5083,15 +5083,15 @@ _ZN14TextureVramMgrD1Ev kind:function(arm,size=0x44) addr:0x020b5a14
 _ZN14TextureVramMgrC1Ev kind:function(arm,size=0x150) addr:0x020b5a58
 _Z15DestructVramRefP7VramRef kind:function(arm,size=0x34) addr:0x020b5ba8
 _Z16ConstructVramRefP7VramRef kind:function(arm,size=0x10) addr:0x020b5bdc
-_Z13func_020b5becP11TextureVramPKvj kind:function(arm,size=0x48) addr:0x020b5bec
-_Z13func_020b5c34P11TextureVramiPKvjP12TexturePiecei kind:function(arm,size=0x58) addr:0x020b5c34
-_Z13func_020b5c8cP11TextureVramPKvj kind:function(arm,size=0xbc) addr:0x020b5c8c
-_Z13func_020b5d48P11TextureVramiPKvjP12TexturePiecei kind:function(arm,size=0xbc) addr:0x020b5d48
-_Z13func_020b5e04P11TextureVramPKvj kind:function(arm,size=0xbc) addr:0x020b5e04
-_Z13func_020b5ec0P11TextureVramiPKvjP12TexturePiecei kind:function(arm,size=0xbc) addr:0x020b5ec0
-_Z13func_020b5f7cP11TextureVramPKvj kind:function(arm,size=0x50) addr:0x020b5f7c
-_Z13func_020b5fccP11TextureVramiPKvjP12TexturePiecei kind:function(arm,size=0x70) addr:0x020b5fcc
-_Z13func_020b603cP11TextureVramP7VramRefPKvj kind:function(arm,size=0xbc) addr:0x020b603c
+_Z22UploadAllocatedPaletteP11TextureVramPKvj kind:function(arm,size=0x48) addr:0x020b5bec
+_Z22UploadAllocatedTextureP11TextureVramiPKvjP12TexturePiecei kind:function(arm,size=0x58) addr:0x020b5c34
+_Z26UploadSharedPaletteFromEndP11TextureVramPKvj kind:function(arm,size=0xbc) addr:0x020b5c8c
+_Z26UploadSharedTextureFromEndP11TextureVramiPKvjP12TexturePiecei kind:function(arm,size=0xbc) addr:0x020b5d48
+_Z28UploadSharedPaletteFromStartP11TextureVramPKvj kind:function(arm,size=0xbc) addr:0x020b5e04
+_Z28UploadSharedTextureFromStartP11TextureVramiPKvjP12TexturePiecei kind:function(arm,size=0xbc) addr:0x020b5ec0
+_Z17UploadVramPaletteP11TextureVramPKvj kind:function(arm,size=0x50) addr:0x020b5f7c
+_Z17UploadVramTextureP11TextureVramiPKvjP12TexturePiecei kind:function(arm,size=0x70) addr:0x020b5fcc
+_Z20UploadOrQueuePaletteP11TextureVramP7VramRefPKvj kind:function(arm,size=0xbc) addr:0x020b603c
 _Z20UploadOrQueueTextureP11TextureVramP7VramRefiPKvjP12TexturePiecei kind:function(arm,size=0x1b4) addr:0x020b60f8
 _Z16AllocTextureVramP11TextureVramjj kind:function(arm,size=0xf4) addr:0x020b62ac
 _Z20GetVramPaletteOffsetP11TextureVram kind:function(arm,size=0x18) addr:0x020b63a0
@@ -6247,7 +6247,7 @@ __sinit_code_020db5d8.cpp kind:function(thumb,size=0x1b8) addr:0x020db5d8 local
 __sinit_code_020db790.cpp kind:function(arm,size=0x4) addr:0x020db790 local
 __sinit_code_0206bfb4.cpp kind:function(arm,size=0x14) addr:0x020db794 local
 __sinit_code_0209b2f0.cpp kind:function(thumb,size=0xedc) addr:0x020db7a8 local
-_ZZ20func_020dc684_inlineiE13data_020dc684 kind:data(any) addr:0x020dc684 weak
+_ZZ20func_020dc684_inlineiE20gFlashPaletteNumbers kind:data(any) addr:0x020dc684 weak
 @3963 kind:data(any) addr:0x020dc698 local
 data_020dc6ac kind:data(any) addr:0x020dc6ac
 gToonTable kind:data(any) addr:0x020dc6d4
@@ -6272,13 +6272,13 @@ data_020dcd66 kind:data(any) addr:0x020dcd66
 gExcludedVariableIds kind:data(any) addr:0x020dd254
 gDeliveryMissionPaths kind:data(any) addr:0x020dd264
 gMissionProgressTable kind:data(any) addr:0x020dd284 local
-data_020dd2ec kind:data(any) addr:0x020dd2ec local
-data_020dd2f0 kind:data(any) addr:0x020dd2f0 local
-data_020dd300 kind:data(any) addr:0x020dd300
-data_020dd314 kind:data(any) addr:0x020dd314 local
-data_020dd354 kind:data(any) addr:0x020dd354 local
-data_020dd754 kind:data(any) addr:0x020dd754 local
-data_020dd764 kind:data(any) addr:0x020dd764 local
+gFadeIrisPalette kind:data(any) addr:0x020dd2ec local
+gFadeWipePalette kind:data(any) addr:0x020dd2f0 local
+gFadeModeFrameCounts kind:data(any) addr:0x020dd300
+gFadeWipeTexels kind:data(any) addr:0x020dd314 local
+gFadeIrisTexels kind:data(any) addr:0x020dd354 local
+gLineCameraBounds kind:data(any) addr:0x020dd754 local
+gLineLoopPalette kind:data(any) addr:0x020dd764 local
 data_020dd784 kind:data(any) addr:0x020dd784 local
 gDiscAlphaCycle kind:data(any) addr:0x020dd7cc
 gPokemonObjDescNames kind:data(any) addr:0x020dd80c local
@@ -6301,8 +6301,8 @@ gSeaTidePointTable kind:data(any) addr:0x020ddb4c
 data_020ddb54 kind:data(any) addr:0x020ddb54
 gEnemybaseSensorTable kind:data(any) addr:0x020ddb5c
 gDragonFireTimingTable kind:data(any) addr:0x020ddb98
-data_020ddbf4 kind:data(any) addr:0x020ddbf4
-data_020ddca8 kind:data(any) addr:0x020ddca8
+gDragonFireEntries106 kind:data(any) addr:0x020ddbf4
+gDragonFireEntries71 kind:data(any) addr:0x020ddca8
 gMapArrowPalette kind:data(any) addr:0x020ddcf4 local
 gMapArrowTexels kind:data(any) addr:0x020ddcfc local
 @3304 kind:data(any) addr:0x020dddfc local
@@ -6385,7 +6385,7 @@ ARM9_CTOR_START kind:data(word) addr:0x020e3e40
 @4808 kind:data(any) addr:0x020e3eac local
 @4797 kind:data(any) addr:0x020e3eb4 local
 @4798 kind:data(any) addr:0x020e3ebc local
-_ZZ20func_020e3ec4_inlineiE13data_020e3ec4 kind:data(any) addr:0x020e3ec4 weak
+_ZZ20func_020e3ec4_inlineiE12gAnchorStems kind:data(any) addr:0x020e3ec4 weak
 _ZTV12GameMainLoop kind:data(any) addr:0x020e3f08 weak
 data_020e3f10 kind:data(any) addr:0x020e3f10
 _ZTS12GameMainLoop kind:data(any) addr:0x020e3f1c weak
@@ -6770,8 +6770,8 @@ _ZTV18ObjPlttVramMgrBase kind:data(any) addr:0x020e618c weak
 data_020e6194 kind:data(any) addr:0x020e6194
 _ZTS18ObjPlttVramMgrBase kind:data(any) addr:0x020e6198 weak
 _ZTI18ObjPlttVramMgrBase kind:data(any) addr:0x020e61b0 weak
-data_020e61b8 kind:data(any) addr:0x020e61b8 local
-data_020e61bc kind:data(any) addr:0x020e61bc local
+gVolumeLimit kind:data(any) addr:0x020e61b8 local
+gMapVolumeLimit kind:data(any) addr:0x020e61bc local
 _ZTI11CaptureLine kind:data(any) addr:0x020e61c0 weak
 @4970 kind:data(any) addr:0x020e61c8 local
 @4962 kind:data(any) addr:0x020e61d4 local
@@ -6793,7 +6793,7 @@ _ZTS11CaptureLine kind:data(any) addr:0x020e62ac weak
 @4957 kind:data(any) addr:0x020e62bc local
 _ZTV11CaptureLine kind:data(any) addr:0x020e62cc
 data_020e62d4 kind:data(any) addr:0x020e62d4
-data_020e62dc kind:data(any) addr:0x020e62dc local
+gLineDescNames kind:data(any) addr:0x020e62dc local
 @9312 kind:data(any) addr:0x020e6324 local
 _ZTV13CaptureEffect kind:data(any) addr:0x020e6330 weak
 data_020e6338 kind:data(any) addr:0x020e6338
@@ -6812,8 +6812,8 @@ _ZTI10EffectBase kind:data(any) addr:0x020e63d0 weak
 _ZZN9LineFlashC1EvEs_1 kind:data(any) addr:0x020e63dc weak
 _ZZN9LineFlashC1EvEs_0 kind:data(any) addr:0x020e63e8 weak
 _ZZN9LineFlashC1EvEs kind:data(any) addr:0x020e63f8 weak
-_ZZN6Anchor20func_02027860_inlineEiEs_0 kind:data(any) addr:0x020e6404 weak
-_ZZN6Anchor20func_02027860_inlineEiEs kind:data(any) addr:0x020e6414 weak
+_ZZN6Anchor16LoadNormalAnchorEiEs_0 kind:data(any) addr:0x020e6404 weak
+_ZZN6Anchor16LoadNormalAnchorEiEs kind:data(any) addr:0x020e6414 weak
 @5148 kind:data(any) addr:0x020e642c local
 @5149 kind:data(any) addr:0x020e6434 local
 @5150 kind:data(any) addr:0x020e6440 local
@@ -8626,17 +8626,17 @@ gFactoryModeDistselect kind:bss addr:0x020f18f0
 gFactoryModeNameselect kind:bss addr:0x020f18f4
 gFactoryModeField kind:bss addr:0x020f18f8
 gFactoryModeTitle kind:bss addr:0x020f18fc
-data_020f1900 kind:bss addr:0x020f1900
-data_020f1904 kind:bss addr:0x020f1904
+gIrisPlayerIndex kind:bss addr:0x020f1900
+gWazaVolumeFollowsFade kind:bss addr:0x020f1904
 data_020f1908 kind:bss addr:0x020f1908
-data_020f190c kind:bss addr:0x020f190c
-data_020f1910 kind:bss addr:0x020f1910
-data_020f1914 kind:bss addr:0x020f1914 local
-data_020f191c kind:bss addr:0x020f191c
+gMainVisiblePlanes kind:bss addr:0x020f190c
+gSubVisiblePlanes kind:bss addr:0x020f1910
+gScreenBrightness kind:bss addr:0x020f1914 local
+gFadeIrisTexture kind:bss addr:0x020f191c
 @5500 kind:bss addr:0x020f1928 local
-data_020f1934 kind:bss addr:0x020f1934
+gFadeWipeTexture kind:bss addr:0x020f1934
 @5499 kind:bss addr:0x020f1940 local
-data_020f194c kind:bss addr:0x020f194c
+gScreenFades kind:bss addr:0x020f194c
 gObjMainMgr kind:bss addr:0x020f197c
 gStagingWordCount kind:bss addr:0x020f1980
 gObjSubMgr kind:bss addr:0x020f1984

@@ -1504,7 +1504,7 @@ MapSnatch::MapSnatch(Unk0204efa8A *a)
     mUnk_1cb4 = 0;
     mUnk_1fbc = 0;
     mUnk_2024 = 0;
-    mUnk_1bbc = func_020200e8(gModeMgr);
+    mUnk_1bbc = GetMainVisiblePlanes(gModeMgr);
     if (mUnk_1b03 != 0) {
         mUnk_1b48 = new TimeBonusMgr;
     }
@@ -1522,8 +1522,8 @@ MapSnatch::MapSnatch(Unk0204efa8A *a)
     if (a->mUnk_2c == 0) {
         s32 h = gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[a->mUnk_14]].mLineLengthLimit;
         mUnk_19e8 = func_0204ea54(this);
-        mUnk_19e8->mUnk_1010 = h;
-        mUnk_19e8->mUnk_4da8 = a->mUnk_24;
+        mUnk_19e8->mLengthLimit = h;
+        mUnk_19e8->mNeedsAllAtOnce = a->mUnk_24;
         for (d = 0; d < 8; d++) {
             SetCharacterHandle(&mUnk_1bc8[d].mUnk_00, 0);
             mUnk_1bc8[d].mUnk_08 = 0;
@@ -2513,7 +2513,7 @@ void func_0204ce38(MapSnatch *a) {
         StopStream(gStreamSound, 0);
         StopAllWazaSounds(gWazaSound, 0);
         data_020f1908 = 1;
-        data_020f1904 = 0;
+        gWazaVolumeFollowsFade = 0;
         PlayWazaSound(gWazaSound, 0x204b);
         StartMainScreenFadeToWhite(gModeMgr, 10);
         a->mUnk_1b30 = 2;
@@ -2528,7 +2528,7 @@ void func_0204ce38(MapSnatch *a) {
     } else if (a->mUnk_1b30 == 3) {
         if (IsMainScreenFadeDone(gModeMgr) != 0) {
             data_020f1908 = 1;
-            data_020f1904 = 1;
+            gWazaVolumeFollowsFade = 1;
             a->mUnk_1b30 = 0;
         }
     }
@@ -2641,7 +2641,7 @@ s32 MapSnatch::vfunc_2() {
             mUnk_1b01 = 0;
             if (IsMainScreenFadeDone(gModeMgr) != 0) {
                 data_020f1908 = 1;
-                data_020f1904 = 1;
+                gWazaVolumeFollowsFade = 1;
                 FadeInMainScreen(gModeMgr, 10);
                 func_0204d010(this);
                 mUnk_1ba4 = 0;
@@ -2717,7 +2717,7 @@ s32 MapSnatch::vfunc_2() {
             if (IsMainScreenFadeDone(gModeMgr) != 0) {
                 StopStream(gStreamSound, 0);
                 data_020f1908 = 1;
-                data_020f1904 = 0;
+                gWazaVolumeFollowsFade = 0;
                 mUnk_1ba4 = 0x60000;
                 vfunc_52(1);
                 vfunc_54(1);
@@ -2828,12 +2828,12 @@ s32 MapSnatch::vfunc_2() {
                 } else if (mUnk_1cb4 == 16) {
                     c = q->func_02002344();
                     d = q->func_02002348();
-                    func_020273bc(mUnk_19e8, mUnk_1cb4, c, d);
+                    SetLineType(mUnk_19e8, mUnk_1cb4, c, d);
                     mUnk_1b76 = 1;
                 } else {
                     c = q->func_02002344();
                     d = q->func_02002348();
-                    func_020273bc(mUnk_19e8, mUnk_1cb4, c, d);
+                    SetLineType(mUnk_19e8, mUnk_1cb4, c, d);
                 }
                 mUnk_1ba2 = 40;
                 mUnk_1aec = 7;
@@ -3469,8 +3469,8 @@ void MapSnatch::vfunc_6() {
         if (mUnk_1afd != 0) {
             p = mUnk_19e8;
             AdvanceCaptureNumbers(&p->mUnk_5b48);
-            AdvanceEffectBase(&p->mUnk_55cc);
-            AdvanceEffectBase(&p->mUnk_5888);
+            AdvanceEffectBase(&p->mAnchor);
+            AdvanceEffectBase(&p->mLineFlash);
         }
     }
 }
@@ -3925,7 +3925,7 @@ void MapSnatch::vfunc_20() {
 }
 
 void MapSnatch::vfunc_46(s32 a) {
-    mUnk_19e8->mUnk_1010 = a;
+    mUnk_19e8->mLengthLimit = a;
 }
 
 void MapSnatch::vfunc_60() {
@@ -3952,11 +3952,11 @@ void MapSnatch::vfunc_61() {
 }
 
 s32 MapSnatch::vfunc_58() {
-    return mUnk_19e8->mUnk_4dac;
+    return mUnk_19e8->mMaxCapturedAtOnce;
 }
 
 void MapSnatch::vfunc_49(u8 a) {
-    mUnk_19e8->mUnk_4da8 = a;
+    mUnk_19e8->mNeedsAllAtOnce = a;
 }
 
 void MapSnatch::vfunc_50(Unk02003260A *a, s32 b) {
@@ -4225,10 +4225,10 @@ void func_02048e28(MapSnatch *a) {
             reg_G3_VTX_XY = 0x10001000;
             reg_G3_VTX_XY = 0x1000f000;
             reg_G3_END_VTXS = 0;
-            func_02020114(gModeMgr, 1);
+            SetMainVisiblePlanes(gModeMgr, 1);
         }
     } else {
-        func_02020114(gModeMgr, a->mUnk_1bbc);
+        SetMainVisiblePlanes(gModeMgr, a->mUnk_1bbc);
     }
 }
 
@@ -4497,9 +4497,9 @@ void MapMgr::func_02047f58() {
     }
     if (mUnk_6f30 != 0) {
         UnkStruct_020f18c8 *g = gModeMgr;
-        func_0201ff7c(g, mUnk_6f30->func_020510f8());
+        SetMapVolumeLimit(g, mUnk_6f30->func_020510f8());
     } else {
-        func_0201ff7c(gModeMgr, 0x7f);
+        SetMapVolumeLimit(gModeMgr, 0x7f);
     }
 }
 
@@ -4819,7 +4819,7 @@ void MapSnatch::vfunc_79() {
 }
 
 void MapSnatch::vfunc_76(u8 a) {
-    mUnk_19e8->mUnk_e2ac = a;
+    mUnk_19e8->mTypeTimerEnabled = a;
 }
 
 Unk02003260A *MapSnatch::vfunc_71(s32 a) {
@@ -4834,7 +4834,7 @@ PokemonList *MapSnatch::vfunc_11() {
 }
 
 s64 MapSnatch::vfunc_69() {
-    return mUnk_19e8->mUnk_4db4;
+    return mUnk_19e8->mTotalLength;
 }
 
 void MapSnatch::vfunc_48(u8 a) {

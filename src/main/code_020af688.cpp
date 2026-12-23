@@ -344,7 +344,7 @@ void Item::func_0200455c() {
     if (mDesc == NULL) {
         return;
     }
-    mPaletteBlend.mUnk_0e = mUnk_40c;
+    mPaletteBlend.mWhiteWeights = mUnk_40c;
     mDrawFlags |= 0x100;
     SetBillboardColor(((u8 *) this + 8), mUnk_40e);
     if (mParam != NULL && mParam->mUnk_12 == 1) {
@@ -398,8 +398,8 @@ void Item::func_0200455c() {
                 blend = (u8) listBlend;
             }
         }
-        mPaletteBlend.mUnk_10 = color;
-        mPaletteBlend.mUnk_0c = blend;
+        mPaletteBlend.mTintColor = color;
+        mPaletteBlend.mTintWeight = blend;
         mDrawFlags |= 0x100;
     }
     position = vfunc_08();

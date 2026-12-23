@@ -563,7 +563,7 @@ extern "C" void SpawnLoopEffects(CaptureLine *line, Pokemon *pokemon) {
     s32 originX, originZ;
     s32 destX, destY;
 
-    c = line->mUnk_4c78;
+    c = line->mLoopIndex;
     particleKind = pokemon->IgnoresLoops() == 1 ? 8 : 7;
     const Vec3 &v = GetParticleViewOrigin();
     originX = v.x;
@@ -578,13 +578,13 @@ extern "C" void SpawnLoopEffects(CaptureLine *line, Pokemon *pokemon) {
     pokemonY = g << 5;
     j = 0;
     l = 0x10000;
-    for (k = 1; k <= line->mUnk_4c14[c].mUnk_00; k++) {
-        m = j + line->mUnk_1014[c][k].mUnk_14;
+    for (k = 1; k <= line->mLoops[c].mPointCount; k++) {
+        m = j + line->mLoopPoints[c][k].mLength;
         if (m >= 0x10000) {
-            x = (line->mUnk_1014[c][k - 1].mUnk_00_s - 0x80) << 5;
-            y = (line->mUnk_1014[c][k - 1].mUnk_02_s - 0x60) << 5;
-            deltaX = x - (s16) ((line->mUnk_1014[c][k].mUnk_00_s - 0x80) << 5);
-            deltaY = y - (s16) ((line->mUnk_1014[c][k].mUnk_02_s - 0x60) << 5);
+            x = (line->mLoopPoints[c][k - 1].mUnk_00_s - 0x80) << 5;
+            y = (line->mLoopPoints[c][k - 1].mUnk_02_s - 0x60) << 5;
+            deltaX = x - (s16) ((line->mLoopPoints[c][k].mUnk_00_s - 0x80) << 5);
+            deltaY = y - (s16) ((line->mLoopPoints[c][k].mUnk_02_s - 0x60) << 5);
             n = j;
             j = m;
             o = l;
@@ -621,6 +621,6 @@ extern "C" void SpawnLoopEffects(CaptureLine *line, Pokemon *pokemon) {
         destX = originX + ((destX + 8) << 9);
         destY = originZ + ((destY + 3) << 9);
         SetVec(&destPos, destX, 0, destY);
-        ((UnkStruct_0206facc *) &line->mUnk_01f8)->func_0206facc(&pokemonPos, &destPos);
+        ((UnkStruct_0206facc *) &line->mFlyingEffects)->func_0206facc(&pokemonPos, &destPos);
     }
 }

@@ -2544,7 +2544,7 @@ MenuMiniMapBase::MenuMiniMapBase(const Unk020737c8D &a)
     SetupBg(&mUnk_5830, e, 6, 0, 0);
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 1;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 2;
-    func_020200cc(this, 23);
+    SetSubVisiblePlanes(this, 23);
     mUnk_5858 = 0;
     mUnk_585c = 0;
     {
@@ -3656,7 +3656,7 @@ void func_0208a028(MenuPlayerSub *a) {
     a->mUnk_4514 = 1;
     func_02089e3c(a);
     func_02089abc(a);
-    func_020200cc(a, 30);
+    SetSubVisiblePlanes(a, 30);
 }
 
 void func_02089e3c(MenuPlayerSub *a) {
@@ -4425,7 +4425,7 @@ MenuNoteBase::MenuNoteBase(const Unk020737c8D &a) : MenuBase(a), mUnk_0404(), mU
             }
         }
     }
-    func_020200cc(this, 30);
+    SetSubVisiblePlanes(this, 30);
     func_0208cc78(this, 10);
     if (func_020883b0_inline2(&d)) {
         FS_CloseFile(&d);
@@ -5115,7 +5115,7 @@ MenuMission::MenuMission(const Unk020737c8D &param_1) : MenuMissionQuestBase(par
         InitBg(&mUnk_3918, 6, 0x1000, 0x80, 0x400);
         SetupBg(&mUnk_3918, e, 6, 0, 0);
     }
-    func_020200cc(this, 22);
+    SetSubVisiblePlanes(this, 22);
     func_0208e818(&mUnk_3940, data_020ea990[7].mUnk_00);
     SetObjPosition(&mUnk_3940.mUnk_0e00, 24, -32);
     SetObjParked(&mUnk_3940.mUnk_0e00, 0);
@@ -5285,7 +5285,7 @@ MenuRangerTest::MenuRangerTest(const Unk020737c8D &param_1) : MenuMissionQuestBa
     SetBgScreenMap(&mUnk_3918, &mUnk_30e8);
     InitBg(&mUnk_3918, 6, 0x1000, 0x80, 0x400);
     SetupBg(&mUnk_3918, e, 6, 0, 0);
-    func_020200cc(this, 22);
+    SetSubVisiblePlanes(this, 22);
     func_0208e818(&mUnk_3940, data_020ea990[26].mUnk_00);
     SetObjPosition(&mUnk_3940.mUnk_0e00, 24, -32);
     SetObjParked(&mUnk_3940.mUnk_0e00, 0);
@@ -5438,7 +5438,7 @@ MenuCaptureCompe::MenuCaptureCompe(const Unk020737c8D &param_1) : MenuMissionQue
     SetBgScreenMap(&mUnk_3918, &mUnk_30e8);
     InitBg(&mUnk_3918, 6, 0x1000, 0x80, 0x400);
     SetupBg(&mUnk_3918, e, 6, 0, 0);
-    func_020200cc(this, 22);
+    SetSubVisiblePlanes(this, 22);
     func_0208e818(&mUnk_3940, data_020ea990[27].mUnk_00);
     SetObjPosition(&mUnk_3940.mUnk_0e00, 24, -32);
     SetObjParked(&mUnk_3940.mUnk_0e00, 0);
@@ -5699,7 +5699,7 @@ MenuRangerTestRanking::MenuRangerTestRanking(const Unk020737c8D &a) : MenuRankin
     SetBgScreenMap(&mUnk_3918, &mUnk_30e8);
     InitBg(&mUnk_3918, 6, 0x1000, 0x80, 0x400);
     SetupBg(&mUnk_3918, e, 6, 0, 0);
-    func_020200cc(this, 22);
+    SetSubVisiblePlanes(this, 22);
     func_0208e818(&mUnk_3940, data_020ea990[7].mUnk_00);
     SetObjPosition(&mUnk_3940.mUnk_0e00, 24, -32);
     SetObjParked(&mUnk_3940.mUnk_0e00, 0);
@@ -5740,7 +5740,7 @@ MenuCaptureCompeRanking::MenuCaptureCompeRanking(const Unk020737c8D &a) : MenuRa
     SetBgScreenMap(&mUnk_3918, &mUnk_30e8);
     InitBg(&mUnk_3918, 6, 0x1000, 0x80, 0x400);
     SetupBg(&mUnk_3918, e, 6, 0, 0);
-    func_020200cc(this, 22);
+    SetSubVisiblePlanes(this, 22);
     func_0208e818(&mUnk_3940, data_020ea990[7].mUnk_00);
     SetObjPosition(&mUnk_3940.mUnk_0e00, 24, -32);
     SetObjParked(&mUnk_3940.mUnk_0e00, 0);
@@ -6183,7 +6183,7 @@ void MenuSetUp::func_0208405c() {
 }
 
 MenuSetUpSub::MenuSetUpSub(const Unk020737c8D &a) : MenuSetUpBase(a) {
-    func_020200cc(this, 26);
+    SetSubVisiblePlanes(this, 26);
     mUnk_7058 = 5;
     mUnk_7059 = 7;
     mUnk_705a = 32;
@@ -6338,7 +6338,7 @@ s32 func_02083bac(Unk02083c0c *a, s32 b) {
 MenuPokemonBase::MenuPokemonBase(const Unk020737c8D &a)
     : MenuBase(a), mUnk_5028(0), mUnk_502c(0), mUnk_5030(0), mUnk_5034(0), mUnk_5038(0), mUnk_5060(0), mUnk_5088(0),
       mUnk_50b0(0), mUnk_50d8(0, 6), mUnk_5148(-1), mUnk_5fbc(1), mUnk_5fbd(0) {
-    func_020200cc(this, 23);
+    SetSubVisiblePlanes(this, 23);
     func_0208cc78(this, 10);
 }
 
@@ -8370,7 +8370,7 @@ MenuFile::MenuFile(const Unk020737c8D &a)
     mUnk_817c = data_020f4724->mUnk_2d8;
     func_02083c0c(&mUnk_7150, 10);
     func_0207a9a0();
-    func_020200cc(this, 31);
+    SetSubVisiblePlanes(this, 31);
     OpenCompressibleFile(&f, "menubg/menu_mes3x.dat");
     mUnk_6fc0 = AllocBlock(func_0207e270_inline(&f, m));
     ReadFileData(&f, mUnk_6fc0, 0);
@@ -12141,7 +12141,7 @@ MenuCapture::MenuCapture(const Unk020737c8D &a)
     mUnk_3c94.func_02077f80();
     ClearDataFile(&c);
     InitFile(&d);
-    func_020200cc(this, 22);
+    SetSubVisiblePlanes(this, 22);
     QueueCallTwoArgs(gCallQueue, 128, 0, 0);
     QueueCallTwoArgs(gCallQueue, 129, 0, 0);
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 2;
@@ -12871,7 +12871,7 @@ void func_02076424(MenuCapture *a) {
 MenuContest::MenuContest(const Unk020737c8D &a)
     : MenuBase(a), mUnk_1328(0), mUnk_132c(0), mUnk_1354(0, 3), mUnk_13c4(0, 2), mUnk_1434(-1), mUnk_1438(0),
       mUnk_143c(0), mUnk_1440(0), mUnk_1490(-1), mUnk_1494(-1), mUnk_1498(-1), mUnk_149c(0), mUnk_14a0(0) {
-    func_020200cc(this, 20);
+    SetSubVisiblePlanes(this, 20);
     func_02075bf4(this);
     func_020759fc(this);
     func_020756c4(this);

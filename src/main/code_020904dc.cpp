@@ -65,8 +65,8 @@ void SetupShadowTexture(Unk020f4730 *mgr, ShadowFile *file, s32 sizeClass) {
     Unk020b63a0 *texture;
     header = file->mHeader->mRef->mHeader;
     texture = &mgr->mUnk_04[sizeClass];
-    func_020b5fcc(texture, 3, file->mImage->mData->mData, file->mImage->mByteCount, file->mImage->mData, 0);
-    func_020b5f7c(texture, file->mPalette->mData, file->mPalette->mByteCount);
+    UploadVramTexture(texture, 3, file->mImage->mData->mData, file->mImage->mByteCount, file->mImage->mData, 0);
+    UploadVramPalette(texture, file->mPalette->mData, file->mPalette->mByteCount);
     mgr->mSizeClasses[sizeClass].mOffsetX = header->mOffsetX;
     mgr->mSizeClasses[sizeClass].mOffsetY = header->mOffsetY;
     mgr->mSizeClasses[sizeClass].mSizeShiftS = header->mSizeShiftS;

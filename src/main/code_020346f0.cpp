@@ -490,7 +490,7 @@ void Pokemon::UpdateCenterEffectState(Vec3 *velocity) {
                     Map *b = gMapMgr->mUnk_6f2c;
                     if (b) {
                         if (b->mUnk_19e8) {
-                            func_020273bc(b->mUnk_19e8, 0, 0, 0);
+                            SetLineType(b->mUnk_19e8, 0, 0, 0);
                         }
                     }
                 }

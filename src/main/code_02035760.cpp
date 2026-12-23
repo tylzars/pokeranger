@@ -209,7 +209,7 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
                 Map *m = gMapMgr->mUnk_6f2c;
                 if (m != 0) {
                     if (m->mUnk_19e8 != 0) {
-                        func_02027274(m->mUnk_19e8, q);
+                        SpawnYellowLineParticles(m->mUnk_19e8, q);
                     }
                 }
             }

@@ -64,7 +64,7 @@ void UpdateOutlinePalettes(CharacterMgr *mgr) {
                 *dest++ = newColor;
             }
             DC_FlushRange(mgr->mUnk_d0[i], 128);
-            func_020b5f7c(&mgr->mUnk_94[i], mgr->mUnk_d0[i], 128);
+            UploadVramPalette(&mgr->mUnk_94[i], mgr->mUnk_d0[i], 128);
         }
     }
 }

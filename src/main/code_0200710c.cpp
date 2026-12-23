@@ -11,7 +11,8 @@ void SetBillboardData(Billboard *billboard, ObjDescEntry *data) {
     billboard->mDrawFlags &= ~0x80;
     if ((billboard->mDrawFlags & 0x10) == 0) {
         TexturePieceSet *texture = billboard->mData->mTextures;
-        func_020b5fcc(&billboard->mTexture, 3, billboard->mTexturePieces->mData, texture->mSize, texture->mPieces, 0);
+        UploadVramTexture(&billboard->mTexture, 3, billboard->mTexturePieces->mData, texture->mSize, texture->mPieces,
+                          0);
     }
-    func_020b5f7c(&billboard->mTexture, billboard->mData->mPalette->mColors, billboard->mData->mPalette->mSize);
+    UploadVramPalette(&billboard->mTexture, billboard->mData->mPalette->mColors, billboard->mData->mPalette->mSize);
 }

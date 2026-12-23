@@ -165,8 +165,8 @@ void LoadWipeTexture(MapWeatherSet *set, Unk020b63a0 *texture, const char *path,
         paletteSize += 4 - (paletteSize & 3);
     }
     AllocTextureVram(texture, texelSize, paletteSize);
-    func_020b5fcc(texture, format, texels, texelSize, 0, 0);
-    func_020b5f7c(texture, paletteData, paletteSize);
+    UploadVramTexture(texture, format, texels, texelSize, 0, 0);
+    UploadVramPalette(texture, paletteData, paletteSize);
     if (IsWipeFileOpen(&file) != 0) {
         FS_CloseFile(&file);
     }

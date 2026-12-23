@@ -56,11 +56,11 @@ extern "C" void func_01ff97a8(UnkStruct_02007bc4 *player) {
         return;
     }
     paletteWord = player->mUnk_40c;
-    player->mUnk_94.mUnk_0e = paletteWord;
+    player->mUnk_94.mWhiteWeights = paletteWord;
     player->mUnk_8c |= 0x100;
     secondBillboard = player->mUnk_6e0;
     if (secondBillboard != NULL) {
-        secondBillboard->mPaletteBlend.mUnk_0e = paletteWord;
+        secondBillboard->mPaletteBlend.mWhiteWeights = paletteWord;
         secondBillboard->mDrawFlags |= 0x100;
     }
     billboardColor = player->mUnk_40e;
@@ -104,13 +104,13 @@ extern "C" void func_01ff97a8(UnkStruct_02007bc4 *player) {
             blendStrength = b & 0xff;
         }
     }
-    player->mUnk_94.mUnk_10 = blendColor;
-    player->mUnk_94.mUnk_0c = blendStrength;
+    player->mUnk_94.mTintColor = blendColor;
+    player->mUnk_94.mTintWeight = blendStrength;
     player->mUnk_8c |= 0x100;
     secondBillboard = player->mUnk_6e0;
     if (secondBillboard != NULL) {
-        secondBillboard->mPaletteBlend.mUnk_10 = blendColor;
-        secondBillboard->mPaletteBlend.mUnk_0c = blendStrength;
+        secondBillboard->mPaletteBlend.mTintColor = blendColor;
+        secondBillboard->mPaletteBlend.mTintWeight = blendStrength;
         secondBillboard->mDrawFlags |= 0x100;
     }
     drawPos = *player->vfunc_130();

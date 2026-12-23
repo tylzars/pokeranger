@@ -7,13 +7,13 @@
 #include "main/code_02003260.h"
 
 struct Unk01ff8a34B {
-    /* 0x00 */ u16 mUnk_00;
+    /* 0x00 */ u16 mTileIndex;
     /* 0x02 */ u8 pad_02[0xa];
 };
 
 void QueueBillboardCellLoad(Billboard *billboard, u32 cell);
 void AdvanceBillboardAnim(Billboard *billboard);
 BOOL BlendBillboardPalette(PaletteBlendBuffer *palette, ObjDescEntry *data);
-s32 AdvanceColorFade(ColorFade *fade);
+BOOL AdvanceColorFade(ColorFade *fade);
 Vec3 ComputeCharacterNextPos(Unk02003260A *character);
 void DrawCharacterShadow(Unk02003260A *character);

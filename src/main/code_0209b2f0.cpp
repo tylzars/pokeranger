@@ -4191,7 +4191,7 @@ s32 ScriptThread::func_0209d900(s32) {
             s32 x = mStack[mStackTop--];
             r->mUnk_1a1c = 2;
             r->mUnk_1a20 = x;
-            func_0202017c(gModeMgr, mPartyIndex, x);
+            StartMainScreenIrisFadeOut(gModeMgr, mPartyIndex, x);
             mStack[++mStackTop] = 0;
             break;
         }
@@ -4199,14 +4199,14 @@ s32 ScriptThread::func_0209d900(s32) {
             s32 x = mStack[mStackTop--];
             r->mUnk_1a1c = 1;
             r->mUnk_1a20 = x;
-            func_02020150(gModeMgr, mPartyIndex, x);
+            StartMainScreenIrisFadeIn(gModeMgr, mPartyIndex, x);
             mStack[++mStackTop] = 0;
             break;
         }
         case 8:
             r->mUnk_1a1c = 1;
             r->mUnk_1a20 = 30;
-            func_02020130(gModeMgr, 0);
+            StartMainScreenWipeFadeOut(gModeMgr, 0);
             mStack[++mStackTop] = 0;
             break;
         case 9: {

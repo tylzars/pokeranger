@@ -41,11 +41,11 @@ static const u8 gMapArrowPalette[8] = {
 // Arrows drawn at the edges of map zones; each shows while the current actor stands in its zone facing its way.
 MapArrows *InitMapArrows(MapArrows *arrows, Map *map) {
     arrows->mMap = map;
-    arrows->mHidden = 0;
+    arrows->mHidden = FALSE;
     arrows->mScrollFrames = 0;
     arrows->mScrollOffset = 0;
     ConstructTextureVram(&arrows->mTexture);
-    arrows->mArrows = 0;
+    arrows->mArrows = NULL;
     arrows->mArrowCount = arrows->mMap->mUnk_0358;
     BuildMapArrows(arrows);
     return arrows;
@@ -53,7 +53,7 @@ MapArrows *InitMapArrows(MapArrows *arrows, Map *map) {
 
 MapArrows *ReleaseMapArrows(MapArrows *arrows) {
     ReleaseTextureVram(&arrows->mTexture);
-    if (arrows->mArrows != 0) {
+    if (arrows->mArrows != NULL) {
         FreeBlock(arrows->mArrows);
     }
     DestructTextureVram(&arrows->mTexture);
@@ -87,7 +87,7 @@ void BuildMapArrows(MapArrows *arrows) {
         arrow->mMinZ = originZ + (record->mUnk_16 << 12);
         arrow->mMaxX = origin.x + ((record->mUnk_18 + 1) << 12);
         arrow->mMaxZ = originZ + ((record->mUnk_1a + 1) << 12);
-        arrow->mEnabled = 1;
+        arrow->mEnabled = TRUE;
         arrow->mFacing = zero;
         arrow->mFadeLevel = zero;
         switch (record->mUnk_09) {
@@ -181,7 +181,7 @@ void UpdateMapArrowFacing(MapArrows *arrows) {
             }
         done:
             if (facing != 0) {
-                arrow->mFacing = 1;
+                arrow->mFacing = TRUE;
                 continue;
             }
         }
@@ -192,7 +192,7 @@ void UpdateMapArrowFacing(MapArrows *arrows) {
 void AnimateMapArrows(MapArrows *arrows) {
     s32 i;
 
-    arrows->mAnyShown = 0;
+    arrows->mAnyShown = FALSE;
     arrows->mScrollFrames++;
     if (arrows->mScrollFrames == 30) {
         arrows->mScrollFrames = 0;
@@ -211,13 +211,13 @@ void AnimateMapArrows(MapArrows *arrows) {
             arrow->mFadeLevel--;
         }
         if (arrow->mFacing != 0 || arrow->mFadeLevel != 0) {
-            arrows->mAnyShown = 1;
+            arrows->mAnyShown = TRUE;
         }
     }
     if (arrows->mAnyShown != 0) {
         if (GetVramTextureOffset(&arrows->mTexture) == 0) {
-            func_020b5fcc(&arrows->mTexture, 2, gMapArrowTexels, 0x100, 0, 0);
-            func_020b5f7c(&arrows->mTexture, gMapArrowPalette, 8);
+            UploadVramTexture(&arrows->mTexture, 2, gMapArrowTexels, 0x100, 0, 0);
+            UploadVramPalette(&arrows->mTexture, gMapArrowPalette, 8);
         }
     } else {
         ReleaseTextureVram(&arrows->mTexture);
@@ -244,7 +244,7 @@ void DrawMapArrows(MapArrows *arrows) {
     s32 rightBits;
     s32 alpha;
     s32 posZ;
-    if (func_0205e7ec(arrows) != 0) {
+    if (IsMapArrowsHidden(arrows) != 0) {
         return;
     }
     if (arrows->mAnyShown == 0) {

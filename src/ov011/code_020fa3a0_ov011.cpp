@@ -172,7 +172,7 @@ ModeTravelInit::ModeTravelInit() {
     SetTexBank(*this, 3);
     SetTexPlttBank(*this, 0x10);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1100;
-    func_020200cc(this, 0);
+    SetSubVisiblePlanes(this, 0);
     QueueCallThreeArgs(gCallQueue, 0x27, 1, 4, 1);
     QueueCallOneArg(gCallQueue, 0x55, 0);
     reg_GX_POWCNT = reg_GX_POWCNT & 0xffff7fff;

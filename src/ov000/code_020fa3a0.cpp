@@ -153,8 +153,8 @@ ModeTitleInit::ModeTitleInit() {
     SetSubBgBank(*this, 4);
     SetTexPlttBank(*this, 0x70);
     SetSubObjBank(*this, 0x100);
-    func_02020114(this, 0x11);
-    func_020200cc(this, 0);
+    SetMainVisiblePlanes(this, 0x11);
+    SetSubVisiblePlanes(this, 0);
     QueueCallThreeArgs(gCallQueue, 0x27, 1, 4, 1);
     QueueCallOneArg(gCallQueue, 0x55, 0);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | 4;
@@ -519,7 +519,7 @@ s32 MenuFileSelect::func_v2() {
             }
             gModeTitle->FadeVolume(0, 0x2d);
             LoadMenuSaveFrontBg(0);
-            func_020200cc(this, 17);
+            SetSubVisiblePlanes(this, 17);
             SetSaveIconParked(TRUE);
             SetSaveSelectIconParked(TRUE);
             mInputDelayTimer = 30;
@@ -589,7 +589,7 @@ s32 MenuFileSelect::func_v2() {
                 FadeInSubScreen(this, 30);
                 mState = FILE_SELECT_STATE_MENU;
             }
-            func_020200cc(this, 30);
+            SetSubVisiblePlanes(this, 30);
             break;
         case FILE_SELECT_STATE_TITLE:
             if (mBlinkTimer != 0) {
@@ -646,7 +646,7 @@ s32 MenuFileSelect::func_v2() {
             FadeInMainScreen(this, 30);
             FadeInSubScreen(this, 30);
             mReturnTimer = 0x4b0;
-            func_020200cc(this, 30);
+            SetSubVisiblePlanes(this, 30);
             break;
         case FILE_SELECT_STATE_MENU: {
             if (IsMainScreenFadeDone(this) == 0) {
@@ -746,7 +746,7 @@ s32 MenuFileSelect::func_v2() {
             if (IsSubScreenFadeDone(this) == 0) {
                 break;
             }
-            func_020200cc(this, 19);
+            SetSubVisiblePlanes(this, 19);
             SetSaveIconParked(TRUE);
             SetSaveSelectIconParked(TRUE);
             mInputDelayTimer = 30;
@@ -895,7 +895,7 @@ s32 MenuFileSelect::func_v2() {
             mState = FILE_SELECT_STATE_NEW_GAME_FADE_IN;
             FadeInMainScreen(this, 30);
             FadeInSubScreen(this, 30);
-            func_020200cc(this, 1);
+            SetSubVisiblePlanes(this, 1);
             if (IsRengerNetUnlocked(gGameData) != 0) {
                 mMessageWindow = ShowMessageWithArgs(6, 0x00d4008d, 0, 0, 0, 0);
             } else {

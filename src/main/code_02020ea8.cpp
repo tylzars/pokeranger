@@ -25,7 +25,7 @@ void AddCharacterLoop(CaptureLine *line, s32 isDrawnLoop, Pokemon *character, s3
         line->mUnk_5b48.mMarkedColor = 0x25f;
     }
     if (character->func_02043e38() != 0) {
-        if (line->mUnk_e1f8 == 1 && character->GetCapturePercent() < 100) {
+        if (line->mType == 1 && character->GetCapturePercent() < 100) {
             line->mUnk_5b48.mColor = 0x51df;
         } else {
             line->mUnk_5b48.mColor = 0x7dc0;
@@ -35,7 +35,7 @@ void AddCharacterLoop(CaptureLine *line, s32 isDrawnLoop, Pokemon *character, s3
     slot = -1;
     ignored = character->IgnoresLoops();
     for (i = 0; i < 10; i++) {
-        entry = &line->mUnk_4cb8[i];
+        entry = &line->mLoopedCharacters[i];
         if (IsCharacterHandleValid(entry) != 0) {
             if (IsCharacterHandleValid(entry) != 0) {
                 value = (s32) entry->mCharacter.mCharacter;
@@ -44,7 +44,7 @@ void AddCharacterLoop(CaptureLine *line, s32 isDrawnLoop, Pokemon *character, s3
             }
             if ((s32) character == value) {
                 if (ignored == 0) {
-                    line->mUnk_4cb8[i].mLoopCountOrTimer++;
+                    line->mLoopedCharacters[i].mLoopCountOrTimer++;
                 }
                 slot = i;
                 break;
@@ -53,13 +53,13 @@ void AddCharacterLoop(CaptureLine *line, s32 isDrawnLoop, Pokemon *character, s3
     }
     if (slot < 0) {
         for (j = 0; j < 10; j++) {
-            freeEntry = &line->mUnk_4cb8[j];
+            freeEntry = &line->mLoopedCharacters[j];
             if (IsCharacterHandleValid(freeEntry) == 0) {
                 SetCharacterHandle(&freeEntry->mCharacter, (Unk02003260A *) character);
                 if (ignored == 0) {
-                    line->mUnk_4cb8[j].mLoopCountOrTimer = 1;
+                    line->mLoopedCharacters[j].mLoopCountOrTimer = 1;
                 } else {
-                    line->mUnk_4cb8[j].mLoopCountOrTimer = 0;
+                    line->mLoopedCharacters[j].mLoopCountOrTimer = 0;
                 }
                 slot = j;
                 break;
@@ -67,7 +67,7 @@ void AddCharacterLoop(CaptureLine *line, s32 isDrawnLoop, Pokemon *character, s3
         }
     }
     if (slot >= 0) {
-        character->SetCaptureCount(line->mUnk_4cb8[slot].mLoopCountOrTimer, loopCharacterCount);
+        character->SetCaptureCount(line->mLoopedCharacters[slot].mLoopCountOrTimer, loopCharacterCount);
         if (isDrawnLoop != 0) {
             character->CountDrawnLoop();
         }
@@ -91,7 +91,7 @@ void AddCharacterLoop(CaptureLine *line, s32 isDrawnLoop, Pokemon *character, s3
             character->mUnk_72c = 1;
             Map *map = gMapMgr->mUnk_6f2c;
             map->vfunc_50((Unk02003260A *) character, 1);
-            SetCharacterHandle(&line->mUnk_4cb8[slot].mCharacter, cleared);
+            SetCharacterHandle(&line->mLoopedCharacters[slot].mCharacter, cleared);
             value = 53;
         }
         if (*loopFgm < value) {
@@ -99,7 +99,7 @@ void AddCharacterLoop(CaptureLine *line, s32 isDrawnLoop, Pokemon *character, s3
         }
     }
     if (character->IsCapturedInstantly() != 0) {
-        LineCharacter *loopedEntry = &line->mUnk_4cb8[slot];
+        LineCharacter *loopedEntry = &line->mLoopedCharacters[slot];
         if (IsCharacterHandleValid(loopedEntry) != 0) {
             character->mCaptureOrder = slot + 1;
             SetCharacterHandle(&loopedEntry->mCharacter, cleared);
@@ -143,7 +143,7 @@ void UpdateRepeatLoops(CaptureLine *line) {
     LineCharacter *handle;
     for (i = 0; i < 10; i++) {
         s32 offset = i * 12;
-        handle = &line->mUnk_4d30[i];
+        handle = &line->mRepeatLoopCharacters[i];
         if (IsCharacterHandleValid(handle) != 0) {
             entry = (u8 *) line + offset;
             timer = entry + 0x4d38;
@@ -179,7 +179,7 @@ void UpdateRepeatLoops(CaptureLine *line) {
 void AddRepeatLoops(CaptureLine *line, Pokemon *character, s32 loopCharacterCount) {
     s32 i;
     for (i = 0; i < 10; i++) {
-        LineCharacter *entry = &line->mUnk_4d30[i];
+        LineCharacter *entry = &line->mRepeatLoopCharacters[i];
         if (IsCharacterHandleValid(entry) == 0) {
             enum Unk02020ea8A { Unk02020ea8A_0 };
             Unk02020ea8A type = (Unk02020ea8A) character->mRecord->mUnk_02;
@@ -188,9 +188,9 @@ void AddRepeatLoops(CaptureLine *line, Pokemon *character, s32 loopCharacterCoun
             s32 hitRate = character->GetHitRate(1);
             if (totalLoops >= 2 && hitRate >= 100) {
                 SetCharacterHandle(&entry->mCharacter, (Unk02003260A *) character);
-                line->mUnk_4d30[i].mLoopCountOrTimer = 15;
-                line->mUnk_4d30[i].mRepeatsRemaining = totalLoops - 1;
-                line->mUnk_4d30[i].mLoopCharacterCount = loopCharacterCount;
+                line->mRepeatLoopCharacters[i].mLoopCountOrTimer = 15;
+                line->mRepeatLoopCharacters[i].mRepeatsRemaining = totalLoops - 1;
+                line->mRepeatLoopCharacters[i].mLoopCharacterCount = loopCharacterCount;
             }
             break;
         }

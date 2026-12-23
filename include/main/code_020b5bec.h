@@ -4,22 +4,26 @@
 #include "main/code_020b60f8.h"
 #include "main/code_020b62ac.h"
 
-u32 func_020b5bec(TextureVram *a, const void *b, u32 c);
+u32 UploadAllocatedPalette(TextureVram *handle, const void *source, u32 size);
 
-u32 func_020b5c34(TextureVram *a, s32 b, const void *c, u32 d, TexturePiece *e, s32 f);
+u32 UploadAllocatedTexture(TextureVram *handle, s32 format, const void *texels, u32 size, TexturePiece *pieces,
+                           s32 indexSize);
 
-u32 func_020b5c8c(TextureVram *a, const void *b, u32 c);
+u32 UploadSharedPaletteFromEnd(TextureVram *handle, const void *source, u32 size);
 
 struct TexturePiece;
 
-u32 func_020b5d48(TextureVram *a, s32 b, const void *c, u32 d, TexturePiece *e, s32 f);
+u32 UploadSharedTextureFromEnd(TextureVram *handle, s32 format, const void *texels, u32 size, TexturePiece *pieces,
+                               s32 indexSize);
 
-u32 func_020b5e04(TextureVram *a, const void *b, u32 c);
+u32 UploadSharedPaletteFromStart(TextureVram *handle, const void *source, u32 size);
 
-u32 func_020b5ec0(TextureVram *a, s32 b, const void *c, u32 d, TexturePiece *e, s32 f);
+u32 UploadSharedTextureFromStart(TextureVram *handle, s32 format, const void *texels, u32 size, TexturePiece *pieces,
+                                 s32 indexSize);
 
-u32 func_020b5f7c(TextureVram *a, const void *b, u32 c);
+u32 UploadVramPalette(TextureVram *handle, const void *source, u32 size);
 
-u32 func_020b5fcc(TextureVram *a, s32 b, const void *c, u32 d, TexturePiece *e, s32 f);
+u32 UploadVramTexture(TextureVram *handle, s32 format, const void *texels, u32 size, TexturePiece *pieces,
+                      s32 indexSize);
 
-void func_020b603c(TextureVram *a, VramRef *b, const void *c, u32 d);
+void UploadOrQueuePalette(TextureVram *handle, VramRef *ref, const void *source, u32 size);
