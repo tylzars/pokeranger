@@ -332,9 +332,14 @@ src/Pokemon/waza_icon_count.cpp:
 // provisional: file name and boundaries
 src/Pokemon/pokemon_data.cpp:
     complete
-    .text       start:0x0202c42c end:0x0202c634
+    .text       start:0x0202c42c end:0x0202c544
     .data       start:0x020e651c end:0x020e6570
     .bss        start:0x020f398c end:0x020f3990
+
+// provisional: file name and boundaries
+src/Pokemon/pokemon_getters.cpp:
+    complete
+    .text       start:0x0202c544 end:0x0202c634
 
 // provisional: file name and boundaries
 src/Pokemon/stagger_number.cpp:
@@ -362,22 +367,57 @@ src/Pokemon/pokemon_hit_and_talk.cpp:
 // provisional: file name and boundaries
 src/Pokemon/states_spawn_shake_and_effects.cpp:
     complete
-    .text       start:0x0202e1d0 end:0x0202f714
+    .text       start:0x0202e1d0 end:0x0202e338
+
+// provisional: file name and boundaries
+src/Pokemon/states_special_moves.cpp:
+    complete
+    .text       start:0x0202e338 end:0x0202f714
 
 // provisional: file name and boundaries
 src/Pokemon/states_jump_and_emerge.cpp:
     complete
-    .text       start:0x0202f714 end:0x0203041c
+    .text       start:0x0202f714 end:0x0202f8ec
+
+// provisional: file name and boundaries
+src/Pokemon/states_hide_and_emerge.cpp:
+    complete
+    .text       start:0x0202f8ec end:0x0202ff2c
+
+// provisional: file name and boundaries
+src/Pokemon/states_jumps_and_rushes.cpp:
+    complete
+    .text       start:0x0202ff2c end:0x0203041c
 
 // provisional: file name and boundaries
 src/Pokemon/states_grow_and_attack.cpp:
     complete
-    .text       start:0x0203041c end:0x020310fc
+    .text       start:0x0203041c end:0x02030d64
+
+// provisional: file name and boundaries
+src/Pokemon/states_block_and_grow.cpp:
+    complete
+    .text       start:0x02030d64 end:0x02031034
+
+// provisional: file name and boundaries
+src/Pokemon/state_remove_follower.cpp:
+    complete
+    .text       start:0x02031034 end:0x020310fc
 
 // provisional: file name and boundaries
 src/Pokemon/states_group_follow.cpp:
     complete
-    .text       start:0x020310fc end:0x020318ec
+    .text       start:0x020310fc end:0x020312d8
+
+// provisional: file name and boundaries
+src/Pokemon/states_group_follow_part.cpp:
+    complete
+    .text       start:0x020312d8 end:0x0203163c
+
+// provisional: file name and boundaries
+src/Pokemon/state_return_home.cpp:
+    complete
+    .text       start:0x0203163c end:0x020318ec
 
 // provisional: file name and boundaries
 src/Pokemon/state_run_halfway.cpp:
@@ -392,17 +432,32 @@ src/Pokemon/state_retreat.cpp:
 // provisional: file name and boundaries
 src/Pokemon/states_hit_and_chase.cpp:
     complete
-    .text       start:0x02031ef0 end:0x0203336c
+    .text       start:0x02031ef0 end:0x02032854
+
+// provisional: file name and boundaries
+src/Pokemon/states_hit_reactions.cpp:
+    complete
+    .text       start:0x02032854 end:0x0203336c
 
 // provisional: file name and boundaries
 src/Pokemon/states_heal_and_hold.cpp:
     complete
-    .text       start:0x0203336c end:0x020346f0
+    .text       start:0x0203336c end:0x02033c50
+
+// provisional: file name and boundaries
+src/Pokemon/states_assist_moves.cpp:
+    complete
+    .text       start:0x02033c50 end:0x020346f0
 
 // provisional: file name and boundaries
 src/Pokemon/states_fly_away_and_circle.cpp:
     complete
-    .text       start:0x020346f0 end:0x020353cc
+    .text       start:0x020346f0 end:0x0203515c
+
+// provisional: file name and boundaries
+src/Pokemon/states_warp_and_exit.cpp:
+    complete
+    .text       start:0x0203515c end:0x020353cc
 
 // provisional: file name and boundaries
 src/Pokemon/state_shrink_ring.cpp:
@@ -422,7 +477,17 @@ src/Pokemon/state_captured.cpp:
 // provisional: file name and boundaries
 src/Pokemon/states_approach_and_hide.cpp:
     complete
-    .text       start:0x02035f3c end:0x02037290
+    .text       start:0x02035f3c end:0x02036684
+
+// provisional: file name and boundaries
+src/Pokemon/states_approach.cpp:
+    complete
+    .text       start:0x02036684 end:0x02036f7c
+
+// provisional: file name and boundaries
+src/Pokemon/state_hidden_wait.cpp:
+    complete
+    .text       start:0x02036f7c end:0x02037290
 
 // provisional: file name and boundaries
 src/Pokemon/states_turn_fall_jump.cpp:
@@ -443,7 +508,12 @@ src/Pokemon/state_record_effect.cpp:
 // provisional: file name and boundaries
 src/Pokemon/states_rest.cpp:
     complete
-    .text       start:0x02037e50 end:0x020384c8
+    .text       start:0x02037e50 end:0x02038394
+
+// provisional: file name and boundaries
+src/Pokemon/pokemon_movement_part.cpp:
+    complete
+    .text       start:0x02038394 end:0x020384c8
 
 // provisional: file name and boundaries
 src/Pokemon/pokemon_movement.cpp:
@@ -453,8 +523,28 @@ src/Pokemon/pokemon_movement.cpp:
 // provisional: file name and boundaries
 src/Pokemon/pokemon_state_choice_and_reactions.cpp:
     complete
-    .text       start:0x0203aa08 end:0x0203ce74
+    .text       start:0x0203aa08 end:0x0203b908
+
+// provisional: file name and boundaries
+src/Pokemon/pokemon_state_choice.cpp:
+    complete
+    .text       start:0x0203b908 end:0x0203c668
+
+// provisional: file name and boundaries
+src/Pokemon/state_steered.cpp:
+    complete
+    .text       start:0x0203c668 end:0x0203ca1c
     .rodata     start:0x020dd8ac end:0x020dd8ec
+
+// provisional: file name and boundaries
+src/Pokemon/post_state_update.cpp:
+    complete
+    .text       start:0x0203ca1c end:0x0203cc28
+
+// provisional: file name and boundaries
+src/Pokemon/pre_state_update_part.cpp:
+    complete
+    .text       start:0x0203cc28 end:0x0203ce74
 
 // provisional: file name and boundaries
 src/Pokemon/pre_state_update.cpp:
@@ -539,7 +629,22 @@ src/Effect/kind_flag_effect_spawn.cpp:
 // provisional: file name and boundaries
 src/Pokemon/move_target_view_and_spawn.cpp:
     complete
-    .text       start:0x02040018 end:0x02040b80
+    .text       start:0x02040018 end:0x02040198
+
+// provisional: file name and boundaries
+src/Pokemon/pokemon_status_checks.cpp:
+    complete
+    .text       start:0x02040198 end:0x02040288
+
+// provisional: file name and boundaries
+src/Pokemon/view_edge_checks.cpp:
+    complete
+    .text       start:0x02040288 end:0x02040518
+
+// provisional: file name and boundaries
+src/Pokemon/move_target_and_line_search.cpp:
+    complete
+    .text       start:0x02040518 end:0x02040b80
 
 // provisional: file name and boundaries
 src/Pokemon/view_points.cpp:
@@ -824,7 +929,17 @@ src/Pokemon/hop_hit_start.cpp:
 // provisional: file name and boundaries
 src/Pokemon/pokemon_capture_and_state_sets.cpp:
     complete
-    .text       start:0x0204307c end:0x0204487c
+    .text       start:0x0204307c end:0x02043270
+
+// provisional: file name and boundaries
+src/Pokemon/pokemon_line_type_rates.cpp:
+    complete
+    .text       start:0x02043270 end:0x020433dc
+
+// provisional: file name and boundaries
+src/Pokemon/capture_counts_and_state_starts.cpp:
+    complete
+    .text       start:0x020433dc end:0x0204487c
     .data       start:0x020e6958 end:0x020e69a0
 
 // provisional: file name and boundaries

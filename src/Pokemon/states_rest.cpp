@@ -24,32 +24,6 @@
 
 #pragma thumb on
 
-// Keeps the sight action 48 target point beyond the found target.
-void Pokemon::UpdateOvershootTargetAndClearCount() {
-    s32 heading;
-    s32 distance;
-    Vec3 targetPos;
-    s32 angle;
-    s32 deltaZ;
-
-    if (mKind == POKEMON_KIND_CAPTURE && GetSightAction() == POKEMON_ACTION_OVERSHOOT) {
-        if (FindLineEndInSight(this, &targetPos, &heading, &distance)) {
-            angle = GetPosition()->x - targetPos.x;
-            deltaZ = GetPosition()->z - targetPos.z;
-            angle = WrapRadians(FX_Atan2(angle, deltaZ));
-            Vec3 position = targetPos;
-            MoveAlongHeading(&position, 0xa000, angle);
-            mTarget.x = position.x;
-            mTarget.y = position.y;
-            mTarget.z = position.z;
-            TurnTowardTarget();
-        }
-    }
-    if (mMoveKind == 36 && mKind == POKEMON_KIND_CAPTURE && mState == POKEMON_STATE_MOVE_ATTACK) {
-        mCaptureFrames = 0;
-    }
-}
-
 // Rest state on the ground: waits until the rest ends.
 void Pokemon::UpdateGroundRestState(Vec3 *move) {
     s32 moveKind;

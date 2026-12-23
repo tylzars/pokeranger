@@ -6837,10 +6837,10 @@ _ZTV9BgMgrBase kind:data(any) addr:0x020e64f8 weak
 gBgMgrBaseVtable kind:data(any) addr:0x020e6500
 _ZTS9BgMgrBase kind:data(any) addr:0x020e6508 weak
 _ZTI9BgMgrBase kind:data(any) addr:0x020e6514 weak
-@7336 kind:data(any) addr:0x020e651c local
-@7337 kind:data(any) addr:0x020e6530 local
-@7338 kind:data(any) addr:0x020e6538 local
-@7339 kind:data(any) addr:0x020e6554 local
+@7263 kind:data(any) addr:0x020e651c local
+@7264 kind:data(any) addr:0x020e6530 local
+@7265 kind:data(any) addr:0x020e6538 local
+@7266 kind:data(any) addr:0x020e6554 local
 _ZTIN3HSN7ObjLinkI7PokemonEE kind:data(any) addr:0x020e6570 weak
 _ZTS7Pokemon kind:data(any) addr:0x020e6578 weak
 gFlyObjDescName kind:data(any) addr:0x020e6584 local
