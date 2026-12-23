@@ -12,7 +12,7 @@ typedef struct MissionPoint {
 } MissionPoint;
 
 #include "tick_counter_and_alarm_init.h"
-#include "Sprite/billboard_pool_alloc.h"
+#include "Sprite/billboard.h"
 #include "Map/map_base_and_mgr_parts.h"
 #include "Player/player_state_update.h"
 #include "Effect/emitter_release.h"
@@ -56,7 +56,7 @@ struct AreaTrigger;
 #include "Effect/effect_file_store.h"
 #include "Weather/map_weather_and_scroll_paths.h"
 #include "Weather/map_weather_layers.h"
-#include "Sound/fgm_handle_class.h"
+#include "Sound/fgm_handle.h"
 #include "Pokemon/states_fly_away_and_circle.h"
 
 struct MapLoadParams;

@@ -1,9 +1,7 @@
 #include "Memory/new_and_delete.h"
-#include "Memory/new_and_block_alloc.h"
 #include "Message/text_printer.h"
-#include "Memory/heap_find_and_current_alloc.h"
-#include "Mode/game_main_loop.h"
 #include "Memory/heap_mgr.h"
+#include "Mode/game_main_loop.h"
 
 #pragma thumb off
 

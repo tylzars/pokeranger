@@ -7,13 +7,13 @@
 #include "Graphics/obj_chars_vram_mgr.h"
 #include "Graphics/obj_palette_vram_mgr.h"
 #include "Sprite/obj_staging_words.h"
-#include "Memory/region_alloc.h"
+#include "Memory/region_allocator.h"
 #include "Memory/range_allocator.h"
-#include "Graphics/bg_handle_table.h"
+#include "Graphics/bg_handle.h"
 #include "Graphics/screen_fade.h"
 #include "Graphics/call_queue.h"
 #include "Sound/stream_and_waza_sound.h"
-#include "Save/play_stats_get.h"
+#include "Save/play_stats.h"
 #include "Save/game_data.h"
 #include "Player/player_data.h"
 #include "Sound/mode_sound_load.h"
@@ -232,7 +232,7 @@ public:
 };
 
 #include "Mode/mode_bank.h"
-#include "Graphics/line_scroll_layer_state.h"
+#include "Graphics/line_scroll_mgr.h"
 
 class ModeTitle;
 class ModeField;

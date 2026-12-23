@@ -19,3 +19,41 @@ s32 GetMapNonFlowCollisionBitsAt(Vec3 *pos, s32 mask);
 s32 GetMapNonFlowCollisionAt(Vec3 *pos);
 s32 GetMapCollisionAt(Vec3 *pos);
 u16 *FindBaseMapCell(Vec3 *pos);
+
+void ComputeMapCellPos(MapCellAttr *cell, Map *map, Vec3 *pos);
+
+static inline MapCellAttr GetMapCellPos(Map *map, Vec3 *pos) {
+    MapCellAttr cell;
+    ComputeMapCellPos(&cell, map, pos);
+    return cell;
+}
+
+s32 GetProbeTerrainDepth(MapColl &probe, Vec3 *pos);
+BOOL IsAtFullTerrainHeight(MapColl &probe, Vec3 *pos);
+s32 GetProbeTerrainHeight(MapColl &probe, Vec3 *pos);
+s32 GetRampedTerrainHeight(MapColl &probe, Vec3 *pos);
+s32 GetMapCollEntryIndexAt(Vec3 *pos);
+BOOL IsProbeCellOverridden(MapColl &probe, Vec3 *pos);
+s32 GetProbeTerrainBitsAt(MapColl &probe, Vec3 *pos, s32 mask);
+s32 GetProbeTerrainAt(MapColl &probe, Vec3 *pos);
+
+s32 GetProbeNonFlowCollisionBitsAt(MapColl &probe, Vec3 *pos, s32 mask);
+s32 GetProbeNonFlowCollisionAt(MapColl &probe, Vec3 *pos);
+s32 GetProbeCollisionBitsAt(MapColl &probe, Vec3 *pos, u32 mask);
+s32 GetProbeCollisionAt(MapColl &probe, Vec3 *pos);
+
+static inline s32 GetProbeFlowBits(MapColl &probe, Vec3 *pos) {
+    s32 collision = GetProbeCollisionBitsAt(probe, pos, (MAP_ATTR_FLOW | MAP_ATTR_FLOW_KIND | MAP_ATTR_FLOW_DIR));
+    if ((collision & MAP_ATTR_FLOW) == 0) {
+        collision = 0;
+    }
+    return collision;
+}
+
+MapCellAttr GetMaskedCellAttr(MapColl &probe, s32 column, s32 row);
+MapCellAttr MaskCellAttr(MapColl &probe, MapCellAttr attr);
+BOOL IsProbeAreaFree(MapColl &probe, Vec3 *pos);
+BOOL IsProbePointFree(MapColl &probe, Vec3 *pos);
+void NopMapCollProbe(MapColl &probe);
+BOOL SetProbeCurrentMap(MapColl &probe);
+BOOL SetProbeMap(MapColl &probe, Map *map);

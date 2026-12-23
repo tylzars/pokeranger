@@ -4,10 +4,10 @@
 #include "Pokemon/facing_point_position.h"
 #include "Pokemon/pokemon_capture_and_state_sets.h"
 #include "Math/wrap_radians.h"
-#include "Math/map_random_below.h"
+#include "Math/map_random.h"
 #include "Effect/kind_flag_effect_spawn.h"
 #include "Weather/smoke_starts.h"
-#include "Pokemon/pokemon_apply_hit.h"
+#include "Pokemon/pokemon_hit.h"
 #include "Character/character_in_view.h"
 #include "Map/map.h"
 

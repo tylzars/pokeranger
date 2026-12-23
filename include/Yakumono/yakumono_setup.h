@@ -1,9 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "Yakumono/yakumono_state_update.h"
+#include "Yakumono/yakumono.h"
 #include "Map/map_spawn_mgr_and_fgm_handles.h"
-#include "Yakumono/yakumono_spawns_and_extras.h"
 
 extern char *gCharacterObjDescNames[];
 

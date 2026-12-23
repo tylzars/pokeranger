@@ -1,5 +1,4 @@
 #include "Effect/point_in_view.h"
-#include "Effect/map_view_test.h"
 #include "Character/character_mgr.h"
 
 #pragma thumb off

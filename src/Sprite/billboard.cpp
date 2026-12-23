@@ -1,21 +1,9 @@
 #include "Sprite/billboard.h"
-#include "Sprite/billboard_set_data.h"
 #include "Graphics/vram_upload.h"
-#include "Sprite/billboard_set_data_restart.h"
-#include "Sprite/billboard_anim_restart.h"
-#include "Sprite/billboard_position_colors.h"
-#include "Sprite/billboard_palette.h"
 #include "Sprite/character_and_billboard.h"
-#include "Sprite/billboard_set_color.h"
-#include "Sprite/billboard_get_color.h"
-#include "Sprite/billboard_get_texture.h"
-#include "Sprite/billboard_init.h"
-#include "Sprite/billboard_pool_alloc.h"
-#include "Graphics/palette_blend_construct.h"
-#include "Sprite/anim_player_construct.h"
+#include "Graphics/palette_blend.h"
+#include "Sprite/anim_player.h"
 #include "Graphics/texture_vram.h"
-#include "Sprite/billboard_create.h"
-#include "Sprite/billboard_pool_free.h"
 
 #pragma thumb off
 

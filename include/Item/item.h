@@ -6,7 +6,7 @@
 #include "Collision/hit_area_effect_bonus.h"
 #include "Effect/effect_stop_by_serial.h"
 #include "Character/character_handle_struct.h"
-#include "Sound/fgm_handle_class.h"
+#include "Sound/fgm_handle.h"
 
 // mDepthMode of an item description: where a lying item sorts.
 #define ITEM_DEPTH_MODE_LOWERED 0

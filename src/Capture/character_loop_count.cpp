@@ -1,10 +1,10 @@
 #include "Capture/character_loop_count.h"
 #include "Pokemon/hit_rate.h"
 #include "Pokemon/move_target_view_and_spawn.h"
-#include "Character/character_handle_set.h"
+#include "Character/character_handle.h"
 #include "Save/game_data.h"
 #include "Pokemon/pokemon_data.h"
-#include "Yakumono/yakumono_spawns_and_extras.h"
+#include "Yakumono/yakumono.h"
 #include "Map/map.h"
 #include "Sound/sound_mgr.h"
 

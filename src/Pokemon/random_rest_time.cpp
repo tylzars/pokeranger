@@ -1,6 +1,6 @@
 #include "Pokemon/random_rest_time.h"
 #include "Pokemon/hit_rate.h"
-#include "Math/map_random_below.h"
+#include "Math/map_random.h"
 
 #pragma thumb on
 

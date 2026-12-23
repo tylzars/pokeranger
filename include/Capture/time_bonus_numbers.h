@@ -1,8 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "Sprite/billboard_anim_restart.h"
-#include "Memory/new_and_block_alloc.h"
+#include "Sprite/billboard.h"
+#include "Memory/new_and_delete.h"
 
 // One billboard taken from the shared pool, or none.
 class BillboardRef {

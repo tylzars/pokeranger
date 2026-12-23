@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "Collision/shape_init.h"
+#include "Collision/coll_common.h"
 
 class Character;
 

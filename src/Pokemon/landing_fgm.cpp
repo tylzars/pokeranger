@@ -1,7 +1,7 @@
 #include "Pokemon/landing_fgm.h"
 #include "Pokemon/pokemon.h"
 #include "Player/player_states_and_movement.h"
-#include "Collision/probe_terrain.h"
+#include "Collision/map_collision.h"
 #include "Sound/sound_mgr.h"
 
 #pragma thumb on

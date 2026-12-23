@@ -1,10 +1,9 @@
 #include "Pokemon/segment_chain_data_119.h"
 #include "types.h"
-#include "Sprite/billboard_anim_restart.h"
-#include "Sprite/billboard_animator_reset.h"
+#include "Sprite/billboard.h"
+#include "Sprite/billboard_animator.h"
 #include "Pokemon/states_fly_away_and_circle.h"
-#include "Pokemon/segment_chain_alloc.h"
-#include "Pokemon/segment_trail_points.h"
+#include "Pokemon/segment_chain.h"
 
 static const SegmentDef gHaganeilSegmentDefs[8] = {
     {0, {0}, 0x1b28, 0x10000}, {3, {0}, 0x1f40, 0xee48}, {0, {0}, 0x1f40, 0xdac0}, {3, {0}, 0x1f40, 0xc000},

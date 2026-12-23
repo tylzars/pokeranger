@@ -6,7 +6,7 @@
 #include "Script/script_threads.h"
 #include "Math/sin_cos.h"
 #include "Script/map_point.h"
-#include "Yakumono/yakumono_state_update.h"
+#include "Yakumono/yakumono.h"
 #include "Message/message_window.h"
 #include "memory_copy_fill_and_search.h"
 
@@ -33,7 +33,7 @@ void RequestListedCapture(ScriptMgr *mgr, s32 partyIndex, s32 captureMapId, s32 
 void ReloadSoundForBaseSeq(s32 partyIndex, s32 seqId, s32 fadeFrames);
 
 #include "Pokemon/states_fly_away_and_circle.h"
-#include "Effect/effect_spawn.h"
+#include "Effect/effect_emitter.h"
 #include "Save/game_data.h"
 #include "Weather/map_weather_layers.h"
 #include "Character/control_set_wait.h"
@@ -43,7 +43,7 @@ void ReloadSoundForBaseSeq(s32 partyIndex, s32 seqId, s32 fadeFrames);
 #include "Camera/shake_pattern_start.h"
 #include "Camera/map_camera.h"
 #include "Camera/map_camera_class.h"
-#include "Character/character_handle_set.h"
+#include "Character/character_handle.h"
 #include "Sound/stream_and_waza_sound.h"
 
 #include "Character/script_control_create.h"

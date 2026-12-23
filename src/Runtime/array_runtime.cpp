@@ -1,12 +1,5 @@
 #include "Runtime/array_runtime.h"
-#include "Runtime/array_destroy_downward.h"
-#include "Runtime/array_new.h"
 #include "Memory/new_and_delete.h"
-#include "Memory/new_and_block_alloc.h"
-#include "Runtime/array_construct_in_buffer.h"
-#include "Runtime/array_construct.h"
-#include "Runtime/array_element_destroy.h"
-#include "Runtime/array_cleanup.h"
 #include "Input/demo_pen_script.h"
 #include "program_exit_and_flush_all.h"
 

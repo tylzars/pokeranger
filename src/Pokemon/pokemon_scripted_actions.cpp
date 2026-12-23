@@ -1,5 +1,5 @@
 #include "Pokemon/pokemon_scripted_actions.h"
-#include "Character/character_handle_set.h"
+#include "Character/character_handle.h"
 #include "Message/message_window.h"
 #include "Pokemon/pokemon_touchable.h"
 #include "Pokemon/pokemon_hit.h"

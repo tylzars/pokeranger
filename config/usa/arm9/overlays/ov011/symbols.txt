@@ -13,8 +13,8 @@ _Z13GetHighestBitj kind:function(arm,size=0xc) addr:0x020fb024 local
 _ZN14ModeTravelInitD1Ev kind:function(thumb,size=0x14) addr:0x020fb030 weak
 _ZN14ModeTravelInitD0Ev kind:function(thumb,size=0x1c) addr:0x020fb044 weak
 gTravelShinePalette kind:data(any) addr:0x020fb060 local
-@7546 kind:data(any) addr:0x020fb064 local
-@7565 kind:data(any) addr:0x020fb084 local
+@8233 kind:data(any) addr:0x020fb064 local
+@8252 kind:data(any) addr:0x020fb084 local
 gTravelShineTexels kind:data(any) addr:0x020fb0a4 local
 _ZTI14ModeTravelInit kind:data(any) addr:0x020fb140 weak
 _ZTI10ModeTravel kind:data(any) addr:0x020fb14c weak
@@ -22,20 +22,20 @@ _ZTS10ModeTravel kind:data(any) addr:0x020fb158 weak
 _ZTS14ModeTravelInit kind:data(any) addr:0x020fb168 weak
 _ZTV10ModeTravel kind:data(any) addr:0x020fb17c
 data_ov011_020fb184 kind:data(any) addr:0x020fb184
-@7842 kind:data(any) addr:0x020fb364 local
-@7843 kind:data(any) addr:0x020fb384 local
-@7844 kind:data(any) addr:0x020fb3a4 local
-@7845 kind:data(any) addr:0x020fb3c8 local
-@7846 kind:data(any) addr:0x020fb3ec local
-@7847 kind:data(any) addr:0x020fb40c local
-@7848 kind:data(any) addr:0x020fb42c local
-@7849 kind:data(any) addr:0x020fb44c local
-@7850 kind:data(any) addr:0x020fb46c local
-@7851 kind:data(any) addr:0x020fb484 local
-@7852 kind:data(any) addr:0x020fb49c local
-@7853 kind:data(any) addr:0x020fb4b0 local
-@7854 kind:data(any) addr:0x020fb4c4 local
-@7855 kind:data(any) addr:0x020fb4d4 local
+@8529 kind:data(any) addr:0x020fb364 local
+@8530 kind:data(any) addr:0x020fb384 local
+@8531 kind:data(any) addr:0x020fb3a4 local
+@8532 kind:data(any) addr:0x020fb3c8 local
+@8533 kind:data(any) addr:0x020fb3ec local
+@8534 kind:data(any) addr:0x020fb40c local
+@8535 kind:data(any) addr:0x020fb42c local
+@8536 kind:data(any) addr:0x020fb44c local
+@8537 kind:data(any) addr:0x020fb46c local
+@8538 kind:data(any) addr:0x020fb484 local
+@8539 kind:data(any) addr:0x020fb49c local
+@8540 kind:data(any) addr:0x020fb4b0 local
+@8541 kind:data(any) addr:0x020fb4c4 local
+@8542 kind:data(any) addr:0x020fb4d4 local
 _ZTV14ModeTravelInit kind:data(any) addr:0x020fb4e8 weak
 data_ov011_020fb4f0 kind:data(any) addr:0x020fb4f0
 gTravelTitleVramOffsets kind:bss addr:0x020fb6e0 local

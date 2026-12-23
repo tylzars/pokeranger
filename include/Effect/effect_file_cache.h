@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "Sprite/billboard_anim_restart.h"
+#include "Sprite/billboard.h"
 
 // bytes of a cached file name
 #define EFFECT_FILE_NAME_LENGTH 0x20

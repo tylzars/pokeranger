@@ -1,5 +1,4 @@
 #include "Mission/mission_data_and_triggers.h"
-#include "Mission/trigger_area_test.h"
 #include "Math/vector_arithmetic.h"
 #include "fixed_vector_operations.h"
 #include "Mission/mission_file_load.h"
@@ -11,10 +10,9 @@
 #include "Script/script_commands.h"
 #include "Math/vector_length_xz.h"
 #include "Memory/new_and_delete.h"
-#include "Memory/new_and_block_alloc.h"
 #include "File/data_file_entry_find.h"
 #include "File/data_file_load.h"
-#include "File/compressible_file_open.h"
+#include "File/compressible_file.h"
 #include "Runtime/string_compare_n_and_find_char.h"
 #include "Runtime/string_copy.h"
 #include "file_open_read_and_seek.h"
@@ -28,7 +26,6 @@
 #include "Character/character_talk.h"
 #include "Map/map_data.h"
 #include "Collision/map_collision.h"
-#include "File/compressible_file.h"
 #include "Mode/mode_mgr_classes.h"
 
 // Whether a point lies inside a trigger's four-cornered area, seen from above.

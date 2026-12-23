@@ -9,7 +9,7 @@
 #include "Pokemon/anim_get.h"
 #include "Pokemon/move_target_view_and_spawn.h"
 #include "Pokemon/pokemon.h"
-#include "Pokemon/move_heading_step.h"
+#include "Pokemon/pokemon_movement.h"
 #include "Pokemon/state_set.h"
 #include "Pokemon/action_fields_reset.h"
 #include "Pokemon/collision_size_and_idle.h"

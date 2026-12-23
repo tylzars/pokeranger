@@ -4,14 +4,14 @@
 #include "Mission/mission_condition.h"
 #include "Character/character_mgr.h"
 #include "Graphics/shadow_mgr_class.h"
-#include "Math/random_next.h"
+#include "Math/random.h"
 #include "Camera/map_camera_class.h"
 #include "Map/map_bg.h"
-#include "Effect/polygon_effect_mgr.h"
-#include "Memory/new_and_block_alloc.h"
+#include "Effect/polygon_effect.h"
+#include "Memory/new_and_delete.h"
 #include "Effect/effect_color_anim.h"
 #include "Effect/effect_sequence.h"
-#include "Effect/effect_sound_queue_add.h"
+#include "Effect/effect_sound_queue_and_flights.h"
 
 class MapBase {
 public:

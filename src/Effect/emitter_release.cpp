@@ -1,11 +1,10 @@
 #include "Effect/emitter_release.h"
 #include "Effect/effect_sequence_reset.h"
-#include "Effect/polygon_effect_mgr.h"
+#include "Effect/polygon_effect.h"
 #include "Effect/polygon_effect_spawn_and_list.h"
-#include "Effect/polygon_effect_remove.h"
-#include "Effect/active_effect_stop.h"
-#include "Effect/effect_id_kind_tests.h"
-#include "Effect/effect_script_set.h"
+#include "Effect/effect_control.h"
+#include "Effect/effect_id_kind.h"
+#include "Effect/effect_sequence_mgr.h"
 #include "Effect/effect_sound_queue_and_flights.h"
 
 #pragma thumb off

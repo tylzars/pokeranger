@@ -1,10 +1,9 @@
 #include "Map/terrain_params_and_gene_lists.h"
-#include "Save/play_stats_get.h"
+#include "Save/play_stats.h"
 #include "Save/game_data.h"
-#include "Math/random_below.h"
-#include "Memory/new_and_block_alloc.h"
+#include "Math/random.h"
 #include "Memory/new_and_delete.h"
-#include "File/file_init_and_open.h"
+#include "File/compressible_file.h"
 #include "File/data_file_entry_get.h"
 #include "File/data_file_entry_find.h"
 #include "File/data_file_load.h"
@@ -18,7 +17,6 @@
 #include "Map/spawn_slot.h"
 #include "Character/script_control_create.h"
 #include "Player/player_states_and_movement.h"
-#include "File/compressible_file.h"
 #include "Map/map_special.h"
 
 #pragma thumb on

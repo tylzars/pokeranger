@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "Collision/shape_init.h"
+#include "Collision/coll_common.h"
 
 extern "C" {
 BOOL ComputeCornerHitTime(s32 pointX, s32 pointZ, s32 radius, s32 startX, s32 startZ, s32 endX, s32 endZ, s32 *time);

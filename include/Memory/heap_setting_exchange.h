@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "Memory/heap_find_and_current_alloc.h"
+#include "Memory/heap_mgr.h"
 #include "Mode/game_main_loop.h"
 
 u8 ExchangeFirstByte(u8 *dest, u8 *source);

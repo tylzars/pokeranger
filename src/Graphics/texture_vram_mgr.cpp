@@ -1,11 +1,9 @@
 #include "Graphics/texture_vram_mgr.h"
-#include "Graphics/texture_vram_mgr_ctor.h"
 #include "Memory/new_and_delete.h"
 #include "Memory/block_heap.h"
 #include "Graphics/call_queue.h"
 #include "Graphics/texture_vram.h"
 #include "Mode/sound_mgr_and_game.h"
-#include "Graphics/texture_vram_mgr_dtor.h"
 
 #define TEXTURE_VRAM_REF_COUNT 0x200
 

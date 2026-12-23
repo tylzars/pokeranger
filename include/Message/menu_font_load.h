@@ -1,9 +1,7 @@
 #pragma once
 
-#include "Message/msg_window_and_mgr.h"
+#include "Message/msg_window_and_script.h"
 #include "File/compressible_file.h"
-#include "File/compressible_file_open.h"
-#include "File/file_init_and_open.h"
 #include "Memory/startup_memory_and_devices.h"
 
 static FontTableRow gMenuFontTable[1] = {{0, "font10x11.dat", "ptbl10x11.dat", 10, 14}};

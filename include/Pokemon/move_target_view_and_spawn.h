@@ -2,13 +2,13 @@
 
 #include "types.h"
 #include "Pokemon/pokemon_spawn_params.h"
-#include "Math/map_random_below.h"
+#include "Math/map_random.h"
 #include "Weather/smoke_starts.h"
 #include "Weather/map_weather_and_scroll_paths.h"
 #include "Pokemon/states_fly_away_and_circle.h"
 #include "Character/character_mgr.h"
 #include "Effect/emitter_alloc.h"
-#include "Effect/effect_spawn.h"
+#include "Effect/effect_emitter.h"
 #include "Weather/pulse_kiri_switch.h"
 #include "Effect/jagged_beam_create_and_stops.h"
 #include "Pokemon/view_points.h"
@@ -20,8 +20,7 @@
 #include "Pokemon/pokemon_capture_and_state_sets.h"
 #include "Capture/line_end_map_positions.h"
 #include "Graphics/color_fade_class.h"
-#include "Effect/effect_scale_alpha_and_flags.h"
-#include "Math/map_random.h"
+#include "Effect/effect_handle.h"
 
 // mSightedLineEnd and mPreferredLineEnd
 #define LINE_END_TAIL 1

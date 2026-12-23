@@ -93,13 +93,13 @@ public:
     /* 7050 */ u8 mShowsTitleFirst;
 };
 
-#include "Memory/two_end_heap_init.h"
-#include "File/data_file_cache_class.h"
+#include "Memory/two_end_heap.h"
+#include "File/data_file_cache.h"
 #include "Message/message_text_mgr.h"
 #include "Memory/heap_exp_and_heap_mgr.h"
 #include "Mode/capture_request_and_factory_calls.h"
 #include "Graphics/bg.h"
-#include "Sound/fgm_handle_class.h"
+#include "Sound/fgm_handle.h"
 #include "Title/title_anim.h"
 #include "Character/character_mgr.h"
 

@@ -1,17 +1,15 @@
 #include "Effect/effect_color_anim.h"
 #include "Effect/effect_color_anim_list_links.h"
 #include "Effect/effect_color_anim_calls.h"
-#include "Effect/active_effect_stop.h"
-#include "Effect/effect_sound_play.h"
+#include "Effect/effect_control.h"
+#include "Effect/effect_sound_queue_and_flights.h"
 #include "Menu/menu_screens.h"
-#include "File/file_init_and_open.h"
+#include "File/compressible_file.h"
 #include "File/data_file_load.h"
 #include "File/data_file_entry_get.h"
 #include "Memory/new_and_delete.h"
-#include "Memory/new_and_block_alloc.h"
 #include "fixed_divide_and_square_root.h"
 #include "file_open_read_and_seek.h"
-#include "File/compressible_file.h"
 
 void PushEffectColorAnim(EffectColorAnim *anim, EffectColorAnimList *list) {
     if (list->mHead != NULL) {

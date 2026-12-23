@@ -3,7 +3,7 @@
 #include "types.h"
 #define HIT_AREA_COUNT 56
 #include "Character/character_mgr.h"
-#include "Collision/shape_init.h"
+#include "Collision/coll_common.h"
 
 // HitArea::mFlags
 #define HIT_AREA_FLAG_ENABLED 1

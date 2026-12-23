@@ -6,7 +6,7 @@
 #include "Math/vector_arithmetic.h"
 #include "Character/turning_and_obj_desc_load.h"
 #define MEMBER_RECALL_DELAY_FRAMES 120
-#include "Collision/probe_map_and_free_tests.h"
+#include "Collision/map_collision.h"
 #include "Player/player_pad.h"
 
 void UpdateNpcWallPass(Player *npc);

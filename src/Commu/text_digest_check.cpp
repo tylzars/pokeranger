@@ -1,5 +1,4 @@
 #include "Commu/text_digest_check.h"
-#include "Memory/new_and_block_alloc.h"
 #include "Memory/new_and_delete.h"
 #include "one_call_message_digest.h"
 #include "processor_copy_and_fill_loops.h"

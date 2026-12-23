@@ -1,5 +1,4 @@
 #include "Effect/effect_id_kind.h"
-#include "Effect/effect_id_kind_tests.h"
 
 #pragma thumb off
 

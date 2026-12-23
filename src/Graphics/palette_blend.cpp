@@ -1,5 +1,4 @@
 #include "Graphics/palette_blend.h"
-#include "Graphics/palette_blend_construct.h"
 
 #pragma thumb off
 

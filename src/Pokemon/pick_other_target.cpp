@@ -3,7 +3,7 @@
 #include "Pokemon/rest_time_and_home_extent.h"
 #include "Pokemon/pokemon_capture_and_state_sets.h"
 #include "Map/map.h"
-#include "Yakumono/yakumono_state_update.h"
+#include "Yakumono/yakumono.h"
 
 #pragma thumb on
 

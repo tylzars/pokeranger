@@ -3,7 +3,7 @@
 #include "Pokemon/face_heading.h"
 #include "Pokemon/focus_position.h"
 #include "Effect/kind_flag_effect_spawn.h"
-#include "Pokemon/move_dispatch.h"
+#include "Pokemon/pokemon_movement.h"
 #include "Capture/capture_line_class.h"
 #include "Pokemon/state_captured_end.h"
 #include "Pokemon/remove_and_sight_pick.h"

@@ -3,7 +3,7 @@
 #include "Pokemon/collision_size_and_idle.h"
 #include "Effect/plain_effect_spawn.h"
 #include "Math/vector_arithmetic.h"
-#include "Effect/effect_alive_test.h"
+#include "Effect/effect_handle.h"
 #include "Effect/effect_stop_by_serial.h"
 #include "Map/map.h"
 

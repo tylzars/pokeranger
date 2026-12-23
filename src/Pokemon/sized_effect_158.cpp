@@ -2,7 +2,7 @@
 #include "Pokemon/collision_size_and_idle.h"
 #include "Effect/plain_effect_spawn.h"
 #include "Pokemon/move_target_view_and_spawn.h"
-#include "Effect/effect_stop_family_by_owner.h"
+#include "Effect/effect_mgr_by_serial_and_owner.h"
 #include "Map/map.h"
 
 #pragma thumb on

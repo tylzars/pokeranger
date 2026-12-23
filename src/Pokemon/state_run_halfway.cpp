@@ -1,5 +1,5 @@
 #include "Pokemon/state_run_halfway.h"
-#include "Pokemon/move_dispatch.h"
+#include "Pokemon/pokemon_movement.h"
 #include "Pokemon/state_set.h"
 #include "Pokemon/states_grow_and_attack.h"
 #include "Pokemon/pokemon_headings.h"

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "Menu/menu_screens.h"
 
 struct InputState;
 struct InputMgr;
@@ -38,3 +39,6 @@ void UpdateInputState(InputState *state, u16 *input);
 void UpdateInputStateEmpty(InputState *state);
 u16 GetRepeatKeys(InputState *state);
 u32 GetReleasedKeys(InputState *state);
+
+u16 GetHeldKeys(InputState *state);
+u32 GetPressedKeys(InputState *state);

@@ -1,5 +1,5 @@
 #include "Memory/heap_base.h"
-#include "Memory/heap_find_and_current_alloc.h"
+#include "Memory/heap_mgr.h"
 #include "Mode/game_main_loop.h"
 
 #pragma thumb off

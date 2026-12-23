@@ -1,9 +1,7 @@
 #include "Sprite/anim_player.h"
-#include "Sprite/anim_player_construct.h"
-#include "Sprite/anim_player_set.h"
 #include "Runtime/memory_clear.h"
 #include "Sprite/anim_command_runner.h"
-#include "Sprite/billboard_anim_restart.h"
+#include "Sprite/billboard.h"
 
 AnimPlayer::AnimPlayer() {
     mCellIndex = 0;

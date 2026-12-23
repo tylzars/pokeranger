@@ -26,3 +26,9 @@ struct RangeAllocator {
 
 void FreeRangeBlock(RangeAllocator *allocator, HeapBlock **block);
 HeapBlock **AllocInRange(RangeAllocator *allocator, u32 size, BOOL useFirst);
+
+struct RangeAllocator;
+
+void ResetRanges(RangeAllocator *allocator);
+
+extern RangeAllocator *gRangeAllocator;

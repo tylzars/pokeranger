@@ -1,19 +1,16 @@
 #include "Pokemon/pokemon_list_update_and_draw.h"
 #include "Pokemon/pokemon_data.h"
-#include "Pokemon/segment_chain_animate.h"
+#include "Pokemon/segment_chain.h"
 #include "Character/character_mgr.h"
-#include "Player/player_movement.h"
+#include "Player/player_timers_and_step_effects.h"
 #include "fixed_vector_operations.h"
 #include "registers.h"
-#include "Pokemon/segment_trail_points.h"
 #include "Player/player_data.h"
 #include "Save/game_data.h"
 #include "Character/outline_and_character_defaults.h"
 #include "Save/save_file_mgr_and_key_masks.h"
 #include "Sprite/capture_and_obj_draw.h"
 #include "Pokemon/pokemon_hit_and_talk.h"
-#include "Pokemon/segment_chain_advance.h"
-#include "Pokemon/segment_chain_draw.h"
 
 #pragma thumb off
 

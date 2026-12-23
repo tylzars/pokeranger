@@ -1,8 +1,6 @@
 #include "Sound/stream_and_waza_sound.h"
 #include "Save/game_data.h"
-#include "Memory/new_and_block_alloc.h"
 #include "Memory/new_and_delete.h"
-#include "File/compressible_file_open.h"
 #include "File/compressible_file.h"
 #include "Pokemon/states_fly_away_and_circle.h"
 #include "file_open_read_and_seek.h"
@@ -15,7 +13,7 @@
 #include "Sound/current_sound_archive_wrapper.h"
 #include "Trial/trial.h"
 #include "Pokemon/pokemon_data.h"
-#include "Yakumono/yakumono_spawns_and_extras.h"
+#include "Yakumono/yakumono.h"
 #include "Mode/sound_mgr_and_game.h"
 #include "Pokemon/hit_rate.h"
 

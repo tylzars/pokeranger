@@ -1,9 +1,6 @@
-#include "Input/tp_target.h"
-#include "Input/tp_target_and_mgr_classes.h"
-#include "Input/tp_target_list.h"
+#include "Input/tp_target_mgr.h"
 #include "Player/player_states_and_movement.h"
 #include "Player/player.h"
-#include "Input/tp_target_drag_and_priority.h"
 #include "Save/game_data.h"
 #include "Character/control_remove.h"
 #include "Pokemon/states_fly_away_and_circle.h"
@@ -12,9 +9,8 @@
 #include "Save/save_file_mgr_and_key_masks.h"
 #include "Character/character_mgr.h"
 #include "Math/vector_arithmetic.h"
-#include "Character/character_handle_set.h"
+#include "Character/character_handle.h"
 #include "types.h"
-#include "Input/input_key_getters.h"
 #include "Input/input_mgr_and_random_player_id.h"
 
 #pragma thumb off

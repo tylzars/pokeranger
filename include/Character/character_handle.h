@@ -21,3 +21,6 @@ void StartCharacterApproach(CharacterHandle *handle, Character *target, s32 slot
 void GetCharacterLineType(CharacterHandle *handle);
 s32 GetCharacterWazaLevel(CharacterHandle *handle);
 s32 GetCharacterWazaKind(CharacterHandle *handle);
+
+void SetCharacterHandle(CharacterHandle *handle, Character *object);
+BOOL IsCharacterHandleValid(void *self);

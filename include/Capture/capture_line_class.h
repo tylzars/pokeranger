@@ -3,7 +3,7 @@
 #include "types.h"
 #include "Character/character_mgr.h"
 #include "Memory/new_and_delete.h"
-#include "Effect/effect_sound_queue_and_flight.h"
+#include "Effect/effect_sound_queue_and_flights.h"
 #include "Graphics/texture_vram.h"
 #include "Effect/effect_base.h"
 #include "Effect/polygon_effect_spawn_and_list.h"
@@ -11,15 +11,13 @@
 #include "Character/script_control_create.h"
 #include "Effect/flying_effect.h"
 #include "Menu/menu_screens.h"
-#include "Memory/new_and_block_alloc.h"
 #include "Math/vector_arithmetic.h"
 #include "Pokemon/states_fly_away_and_circle.h"
 #include "Collision/hit_area_effect_bonus.h"
 #include "Effect/emitter_alloc.h"
 #include "Effect/effect_finish_find_by_id_owner.h"
-#include "Effect/effect_steering.h"
-#include "Effect/effect_scale_alpha_and_flags.h"
-#include "Effect/effect_position_read.h"
+#include "Effect/effect_control.h"
+#include "Effect/effect_handle.h"
 
 struct CaptureLine;
 

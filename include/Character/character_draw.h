@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "Sprite/billboard_get_color.h"
+#include "Sprite/billboard.h"
 
 class Character;
 

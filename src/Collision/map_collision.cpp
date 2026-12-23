@@ -1,13 +1,9 @@
 #include "Collision/map_collision.h"
-#include "Collision/probe_map_and_free_tests.h"
 #include "Character/character_mgr.h"
 #include "Map/map.h"
 #include "Map/map_base_and_mgr_parts.h"
 #include "Collision/cell_collision_and_radius.h"
-#include "Collision/probe_collision.h"
-#include "Collision/map_cell_position.h"
 #include "Collision/cell_terrain.h"
-#include "Collision/probe_terrain.h"
 #include "Pokemon/states_fly_away_and_circle.h"
 #include "Math/vector_arithmetic.h"
 
@@ -346,8 +342,7 @@ void ComputeMapCellPos(MapCellAttr *cell, Map *map, Vec3 *pos) {
     cell->mTerrain = relativeZ;
 }
 
-#include "Collision/map_collision.h"
-#include "Player/player_movement.h"
+#include "Player/player_timers_and_step_effects.h"
 #include "Math/vector_arithmetic.h"
 #include "Math/vector_length_xz.h"
 #include "Math/vector_resize.h"

@@ -1,5 +1,5 @@
 #include "Collision/wall_overlap_sides.h"
-#include "Collision/probe_map_and_free_tests.h"
+#include "Collision/map_collision.h"
 
 #pragma thumb off
 

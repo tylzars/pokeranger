@@ -1,6 +1,6 @@
 #include "Pokemon/growth_position_vanish_and_hop.h"
 #include "Pokemon/hit_rate.h"
-#include "Collision/probe_collision.h"
+#include "Collision/map_collision.h"
 
 #pragma thumb on
 

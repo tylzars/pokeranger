@@ -1,5 +1,4 @@
 #include "Runtime/printf_formatting.h"
-#include "Runtime/number_formatting.h"
 #include "Runtime/string_copy.h"
 #include "double_sign_and_exponent_functions.h"
 #include "print_format_specifier_parsing.h"

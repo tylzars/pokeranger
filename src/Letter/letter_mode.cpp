@@ -1,7 +1,7 @@
 #include "Letter/letter_mode.h"
 #include "Mode/mode_mgr_classes.h"
 #include "Mode/mode_bank.h"
-#include "Input/input_key_getters.h"
+#include "Input/input_mgr_and_random_player_id.h"
 #include "Save/game_data.h"
 #include "Mode/sound_mgr_and_game.h"
 #include "Sound/sound_mgr.h"
@@ -10,10 +10,7 @@
 #include "Message/message_text_reader.h"
 #include "Graphics/vblank_interrupt.h"
 #include "Memory/new_and_delete.h"
-#include "Memory/new_and_block_alloc.h"
 #include "File/compressible_file.h"
-#include "File/compressible_file_open.h"
-#include "File/file_init_and_open.h"
 #include "Graphics/call_queue.h"
 #include "Graphics/screen_fade.h"
 #include "Message/text_printer.h"
@@ -27,12 +24,11 @@
 #include "texture_and_clear_image_loading.h"
 #include "file_open_read_and_seek.h"
 #include "registers.h"
-#include "Message/msg_window_and_mgr.h"
+#include "Message/msg_window_and_script.h"
 #include "Script/script_threads.h"
 #include "Player/player_data.h"
 #include "Script/script_commands.h"
 #include "Save/save_file_mgr_and_key_masks.h"
-#include "Input/input_mgr_and_random_player_id.h"
 #define LETTER_INTRO_FADE_FRAME 0x168
 #define LETTER_PICTURE_FRAME 0x1a4
 #define LETTER_DIM_FRAME 0x258

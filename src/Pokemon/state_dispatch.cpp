@@ -4,7 +4,7 @@
 #include "Character/character_tint_and_velocity.h"
 #include "Character/character_draw.h"
 #include "Pokemon/pokemon.h"
-#include "Pokemon/post_state_update_and_decide.h"
+#include "Pokemon/pokemon_state_choice_and_reactions.h"
 #include "Pokemon/pre_state_update.h"
 #include "Pokemon/pokemon_movement.h"
 #include "Character/outline_and_character_defaults.h"

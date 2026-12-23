@@ -4,7 +4,7 @@
 #include "Map/map.h"
 #include "Collision/wall_push_sides.h"
 #include "Graphics/line_scroll_and_shape_overlap.h"
-#include "Collision/probe_map_and_free_tests.h"
+#include "Collision/map_collision.h"
 #include "Math/vector_length_xz.h"
 #include "Math/vector_arithmetic.h"
 #include "fixed_divide_and_square_root.h"

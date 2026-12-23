@@ -1,8 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "Memory/region_block_offset.h"
-#include "Memory/region_alloc.h"
+#include "Memory/region_allocator.h"
 #include "Graphics/bg_list.h"
 
 struct BgData {

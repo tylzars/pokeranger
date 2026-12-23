@@ -3,9 +3,8 @@
 #include "Runtime/string_copy.h"
 #include "Mission/mission_variables.h"
 #include "Memory/new_and_delete.h"
-#include "Memory/new_and_block_alloc.h"
 #include "File/file_seek.h"
-#include "File/compressible_file_open.h"
+#include "File/compressible_file.h"
 #include "file_open_read_and_seek.h"
 #include "dma_and_halfword_copy_and_fill.h"
 #include "formatted_print_to_buffer_and_stream.h"
@@ -15,7 +14,6 @@
 #include "Mission/mission_load_and_play_stats.h"
 #include "Save/save_file_mgr_and_key_masks.h"
 #include "Character/character_talk.h"
-#include "File/compressible_file.h"
 
 #pragma thumb on
 

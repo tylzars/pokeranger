@@ -2,7 +2,7 @@
 #include "Player/player_pad.h"
 #include "Player/player.h"
 #include "Memory/new_and_delete.h"
-#include "Input/input_key_getters.h"
+#include "Input/input_mgr_and_random_player_id.h"
 #include "Save/save_file_mgr_and_key_masks.h"
 #include "Pokemon/states_fly_away_and_circle.h"
 #include "Menu/menu_screens.h"
@@ -11,7 +11,6 @@
 #include "Save/game_data.h"
 #include "Mode/mode_mgr_classes.h"
 #include "Math/vector_arithmetic.h"
-#include "Input/input_mgr_and_random_player_id.h"
 
 #pragma thumb on
 

@@ -7,7 +7,7 @@
 #include "Pokemon/pokemon_capture_and_state_sets.h"
 #include "Player/player_position.h"
 #include "Pokemon/move_target_view_and_spawn.h"
-#include "Pokemon/move_dispatch.h"
+#include "Pokemon/pokemon_movement.h"
 
 #pragma thumb on
 

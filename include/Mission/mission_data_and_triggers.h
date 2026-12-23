@@ -31,3 +31,5 @@ void ClearMissionVariables(MissionData *missionData);
 Vec3 FindStartPosition(Map *map);
 BOOL CheckTouchTriggers(MissionState *missionState, s32 playerIndex, Map *map, Vec3 *position);
 BOOL CheckMoveTriggers(MissionState *missionState, s32 playerIndex, Map *map, Vec3 *oldPos, Vec3 *newPos, BOOL fire);
+
+BOOL IsPointInTrigger(MissionState *missionState, AreaTrigger *trigger, Vec3 *origin, Vec3 *point);

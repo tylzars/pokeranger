@@ -1,9 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "Sprite/billboard_get_texture.h"
-#include "Input/tp_target_and_mgr_classes.h"
-#include "Sprite/billboard_anim_restart.h"
+#include "Input/tp_target_mgr.h"
+#include "Sprite/billboard.h"
 #include "Character/character_destructors.h"
 #include "Collision/cell_collision_and_radius.h"
 #include "Character/character_handle_key.h"

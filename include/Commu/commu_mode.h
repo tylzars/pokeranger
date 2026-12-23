@@ -5,7 +5,7 @@
 #include "Graphics/bg.h"
 #include "Effect/flying_effect.h"
 #include "Graphics/screen_fade.h"
-#include "Sound/fgm_handle_class.h"
+#include "Sound/fgm_handle.h"
 
 // the keyboard that types a password
 class CommuSetString {
@@ -43,7 +43,7 @@ public:
 };
 
 #include "Menu/menu_screens.h"
-#include "Sprite/billboard_anim_restart.h"
+#include "Sprite/billboard.h"
 #include "Map/map_base_and_mgr_parts.h"
 #include "Effect/emitter_alloc.h"
 
@@ -253,8 +253,6 @@ struct TitleBodyIds {
 
 #include "Message/text_printer.h"
 #include "File/compressible_file.h"
-#include "File/compressible_file_open.h"
-#include "File/file_init_and_open.h"
 #include "file_open_read_and_seek.h"
 #include "Character/character_mgr.h"
 
@@ -391,12 +389,12 @@ class ModeCommu;
 
 #include "Player/player_pad.h"
 #include "Graphics/bg_list.h"
-#include "File/data_file_cache_class.h"
+#include "File/data_file_cache.h"
 #include "Message/message_text_mgr.h"
 #include "Camera/map_camera_class.h"
 #include "Player/player_data.h"
 #include "Save/game_data.h"
-#include "Message/msg_window_and_mgr.h"
+#include "Message/msg_window_and_script.h"
 #include "Message/message_window.h"
 #include "Effect/effect_csv_tables.h"
 

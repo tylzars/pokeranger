@@ -7,8 +7,8 @@
 #include "Effect/effect_color_anim_list_links.h"
 #include "Sprite/anim_player.h"
 #include "Effect/emitter_release.h"
-#include "Memory/new_and_block_alloc.h"
-#include "Math/random_next.h"
+#include "Memory/new_and_delete.h"
+#include "Math/random.h"
 
 #define EFFECT_MOVE_STRAIGHT 1
 #define EFFECT_MOVE_ARC_UP 2

@@ -1,9 +1,9 @@
 #pragma once
 
 #include "types.h"
-#include "Sprite/billboard_anim_restart.h"
+#include "Sprite/billboard.h"
 #include "Camera/map_camera_class.h"
-#include "Sound/fgm_handle_class.h"
+#include "Sound/fgm_handle.h"
 
 struct CachedDataFileRef;
 struct DataFile;

@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "Sprite/billboard_anim_restart.h"
+#include "Sprite/billboard.h"
 
 struct CachedDataFileRef;
 struct PolygonEffectMgr;

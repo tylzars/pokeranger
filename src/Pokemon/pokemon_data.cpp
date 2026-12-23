@@ -1,8 +1,6 @@
 #include "Pokemon/pokemon_data.h"
 #include "Memory/new_and_delete.h"
-#include "Memory/new_and_block_alloc.h"
-#include "File/compressible_file_open.h"
-#include "File/file_init_and_open.h"
+#include "File/compressible_file.h"
 #include "File/data_file_entry_get.h"
 #include "File/data_file_entry_find.h"
 #include "File/data_file_load.h"
@@ -11,9 +9,8 @@
 #include "Pokemon/pokemon.h"
 #include "Pokemon/hit_rate.h"
 #include "Save/game_data.h"
-#include "Yakumono/yakumono_spawns_and_extras.h"
+#include "Yakumono/yakumono.h"
 #include "Pokemon/waza_icon_count.h"
-#include "File/compressible_file.h"
 
 PokemonDataTable *gPokemonDataTable;
 

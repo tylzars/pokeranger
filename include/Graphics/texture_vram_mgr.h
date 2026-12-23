@@ -3,6 +3,7 @@
 #include "types.h"
 #include "Memory/block_heap.h"
 #include "Memory/new_and_delete.h"
+#include "Runtime/array_runtime.h"
 
 // Counted reference to one VRAM block; mSource lets equal loads share it.
 struct VramRef {
@@ -47,3 +48,6 @@ void ReleaseTextureRef(TextureVramMgr *manager, VramRef *ref);
 
 VramRef *AllocTextureRefFromEnd(TextureVramMgr *manager, u32 size);
 VramRef *AllocTextureRefFromStart(TextureVramMgr *manager, u32 size);
+
+VramRef *DestructVramRef(VramRef *ref);
+void ConstructVramRef(VramRef *ref);

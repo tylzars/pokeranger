@@ -6,17 +6,16 @@ struct ObjDescEntry;
 #include "Character/character_handle_struct.h"
 #include "Character/script_control_create.h"
 #include "fixed_vector_operations.h"
-#include "Math/random_next.h"
+#include "Math/random.h"
 #include "Graphics/palette_blend.h"
 #include "Graphics/texture_vram.h"
-#include "Runtime/array_construct.h"
-#include "Runtime/array_new.h"
+#include "Runtime/array_runtime.h"
 #include "Graphics/color_fade_class.h"
-#include "Input/tp_target.h"
-#include "Sprite/billboard_animator_reset.h"
+#include "Input/tp_target_mgr.h"
+#include "Sprite/billboard_animator.h"
 #include "Collision/cell_terrain.h"
 #include "Effect/emitter_alloc.h"
-#include "File/data_file_cache_release.h"
+#include "File/data_file_cache.h"
 
 struct OutlineColorPulse {
     /* 0x00 */ u16 mFirstColor;
@@ -704,4 +703,3 @@ void SetColorFadeValue(struct ColorFade *fade, u32 color, u32 alpha);
 #include "Camera/map_camera.h"
 
 #include "Memory/new_and_delete.h"
-#include "Memory/new_and_block_alloc.h"

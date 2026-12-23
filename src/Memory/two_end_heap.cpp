@@ -1,6 +1,4 @@
 #include "Memory/two_end_heap.h"
-#include "Memory/two_end_heap_init.h"
-#include "Memory/two_end_heap_queries.h"
 
 #pragma thumb off
 

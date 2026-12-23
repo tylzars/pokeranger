@@ -826,7 +826,7 @@ BOOL IsZukanComplete(PlayerRecord *record);
 void NopRecordYakumonoReaction(PlayerRecord *record, s32 yakumonoId);
 void NopRecordYakumonoSeen(PlayerRecord *record, s32 yakumonoId);
 
-#include "Save/play_stats_get.h"
+#include "Save/play_stats.h"
 
 extern PlayStats *gPlayStats;
 

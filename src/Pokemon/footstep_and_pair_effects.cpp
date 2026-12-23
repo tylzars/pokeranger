@@ -3,7 +3,7 @@
 #include "Pokemon/move_target_view_and_spawn.h"
 #include "Pokemon/collision_size_and_idle.h"
 #include "Player/player_states_and_movement.h"
-#include "Collision/probe_terrain.h"
+#include "Collision/map_collision.h"
 
 #pragma thumb on
 

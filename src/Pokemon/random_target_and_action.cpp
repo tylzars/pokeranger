@@ -3,7 +3,7 @@
 #include "Pokemon/pokemon.h"
 #include "Pokemon/move_target_view_and_spawn.h"
 #include "Pokemon/collision_size_and_idle.h"
-#include "Math/map_random_below.h"
+#include "Math/map_random.h"
 #include "Pokemon/pokemon_hit.h"
 #include "Pokemon/state_set.h"
 #include "Pokemon/rest_state_get.h"

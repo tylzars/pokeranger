@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "Yakumono/yakumono_state_update.h"
+#include "Yakumono/yakumono.h"
 
 void SetYakumonoEffectsHidden(YakumonoCommandRunner *commands, BOOL hidden);
 void StartYakumonoCommands(YakumonoCommandRunner *commands, s32 channel, AnimChannelCommand *script,

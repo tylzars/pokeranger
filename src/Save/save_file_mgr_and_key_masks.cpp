@@ -2,7 +2,6 @@
 #include "Save/save_store.h"
 #include "Pokemon/states_fly_away_and_circle.h"
 #include "Menu/menu_screens.h"
-#include "Save/save_file_refs.h"
 #include "Player/player_data.h"
 #include "Save/game_data.h"
 #include "Mode/game.h"

@@ -10,7 +10,6 @@
 #include "Math/vector_arithmetic.h"
 #include "Camera/map_camera.h"
 #include "Collision/map_collision.h"
-#include "Collision/probe_collision.h"
 #include "Map/map_size_get.h"
 #include "Map/map_origin_get.h"
 #include "Player/player.h"
@@ -23,7 +22,7 @@
 #include "Character/control_remove.h"
 #include "Map/map.h"
 #include "Graphics/shadow_settings.h"
-#include "Yakumono/yakumono_state_update.h"
+#include "Yakumono/yakumono.h"
 #include "Menu/menu_screens.h"
 #include "Mode/mode_mgr_classes.h"
 

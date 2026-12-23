@@ -1,7 +1,7 @@
 #include "Capture/capture_line_fgm.h"
 #include "Capture/capture_line_class.h"
 #include "Menu/menu_screens.h"
-#include "Sound/fgm_handle_class.h"
+#include "Sound/fgm_handle.h"
 #include "Player/player_data.h"
 #include "Save/game_data.h"
 #include "Sound/sound_mgr.h"

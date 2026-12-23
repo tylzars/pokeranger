@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "Sound/fgm_handle_class.h"
+#include "Sound/fgm_handle.h"
 
 struct CharacterMgr;
 

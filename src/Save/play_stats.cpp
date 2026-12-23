@@ -1,12 +1,4 @@
 #include "Save/play_stats.h"
-#include "Save/play_stats_get.h"
-#include "Save/play_stats_set.h"
-#include "Save/play_stats_set_entry.h"
-#include "Save/play_stats_add.h"
-#include "Save/play_stats_add_entry.h"
-#include "Save/play_stats_get_nop.h"
-#include "Save/play_stats_get_64.h"
-#include "Save/play_stats_set_add_64.h"
 
 PlayStats *gPlayStats;
 

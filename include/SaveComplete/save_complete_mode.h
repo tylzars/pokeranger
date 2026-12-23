@@ -5,7 +5,7 @@
 #include "Message/message_window.h"
 #include "Menu/menu_screens.h"
 #include "Message/message_window_show_close.h"
-#include "Sprite/billboard_pool_alloc.h"
+#include "Sprite/billboard.h"
 #include "Character/character_mgr.h"
 #include "Message/message_text_mgr.h"
 #include "Mode/capture_request_and_factory_calls.h"

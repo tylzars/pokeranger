@@ -3,7 +3,7 @@
 #include "Pokemon/hit_rate.h"
 #include "Character/character_in_view.h"
 #include "Pokemon/focus_position.h"
-#include "Math/map_random_below.h"
+#include "Math/map_random.h"
 
 #pragma thumb on
 

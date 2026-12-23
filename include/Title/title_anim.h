@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "Message/text_printer.h"
-#include "Sound/fgm_handle_class.h"
+#include "Sound/fgm_handle.h"
 
 // Frames of one scenery, its intro included; the next scenery follows.
 #define TITLE_CYCLE_FRAMES 3180

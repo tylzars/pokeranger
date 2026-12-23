@@ -2,12 +2,10 @@
 
 #include "types.h"
 #include "Memory/two_end_heap.h"
-#include "Memory/two_end_heap_queries.h"
-#include "Memory/two_end_heap_init.h"
-#include "Math/random_next.h"
+#include "Math/random.h"
 #include "Memory/heap_base_class.h"
 #include "Mode/game_main_loop.h"
-#include "Memory/new_and_block_alloc.h"
+#include "Memory/new_and_delete.h"
 #include <memory>
 
 #pragma push

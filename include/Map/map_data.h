@@ -1,6 +1,8 @@
 #pragma once
 
 #include "types.h"
+#include "Map/map.h"
+#include "Runtime/string_compare_n_and_find_char.h"
 
 // mArrivalWalkKind: the players slide in at once, or after a delay.
 #define ARRIVAL_WALK_AT_ONCE 1
@@ -22,4 +24,13 @@ struct MapRecord {
     /* 10 */ u8 mFgmSequenceId;
     /* 11 */ u8 pad_11[0x3];
     /* 14 */ BgAnimCommand *mBgAnimScript;
+};
+
+struct MapBmpData {
+    /* 00 */ u16 mWidth;
+    /* 02 */ u16 mHeight;
+    /* 04 */ u16 mColorCount;
+    /* 06 */ u16 mBlockTiles;
+    /* 08 */ u8 *mChars;
+    /* 0c */ const u8 *mPalette;
 };

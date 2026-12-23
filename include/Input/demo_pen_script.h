@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "Memory/new_and_block_alloc.h"
+#include "Memory/new_and_delete.h"
 #include "Runtime/array_templates.h"
 #include "Memory/heap_swap.h"
 #include "Sprite/obj_base.h"

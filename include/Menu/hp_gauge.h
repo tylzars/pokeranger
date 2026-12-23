@@ -2,9 +2,7 @@
 
 #include "types.h"
 #include "Sprite/obj.h"
-#include "Sprite/obj_attr_bits_and_parked.h"
-#include "Sprite/obj_position_and_draw_settings.h"
-#include "Sprite/obj_anim_set_get.h"
+#include "Sprite/obj_matrix.h"
 
 struct InfoHpGauge;
 
@@ -64,9 +62,9 @@ void RefreshHpGaugePoints(InfoHpGauge *view, u16 prevHitPoints, u16 hitPoints, B
 
 void SetHpGaugeParked(InfoHpGauge *view, BOOL parked);
 
-#include "Memory/two_end_heap_init.h"
+#include "Memory/two_end_heap.h"
 #include "Memory/heap_exp_and_heap_mgr.h"
-#include "Sound/fgm_handle_class.h"
+#include "Sound/fgm_handle.h"
 
 // The HP and partner gauge shown by the menu.
 struct InfoHpGauge {

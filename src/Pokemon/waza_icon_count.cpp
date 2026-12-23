@@ -1,7 +1,7 @@
 #include "Pokemon/waza_icon_count.h"
 #include "Save/game_data.h"
 #include "Pokemon/pokemon_data.h"
-#include "Yakumono/yakumono_spawns_and_extras.h"
+#include "Yakumono/yakumono.h"
 #include "Pokemon/hit_rate.h"
 
 // Icons to show for a species waza (the move drawn by icon_zukanwaza): kind 7 gives 1 to 3 by level.

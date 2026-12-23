@@ -1,5 +1,5 @@
 #include "Pokemon/random_height.h"
-#include "Math/map_random_below.h"
+#include "Math/map_random.h"
 
 #pragma thumb on
 

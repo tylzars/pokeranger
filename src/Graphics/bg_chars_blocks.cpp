@@ -1,7 +1,4 @@
 #include "Graphics/bg_chars_blocks.h"
-#include "Memory/region_alloc_main_sub.h"
-#include "Memory/region_allocator_global.h"
-#include "Memory/region_alloc.h"
 #include "Memory/region_allocator.h"
 
 #pragma thumb on

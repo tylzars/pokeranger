@@ -2,7 +2,7 @@
 #include "Mode/mode_mgr_classes.h"
 #include "Mission/mission_variables.h"
 #include "Mission/mission_data_and_triggers.h"
-#include "Memory/new_and_block_alloc.h"
+#include "Memory/new_and_delete.h"
 #include "Character/character_mgr.h"
 #include "Script/script_commands.h"
 #include "Save/game_data.h"

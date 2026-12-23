@@ -7,7 +7,7 @@
 #include "Sprite/obj.h"
 #include "Sprite/obj_staging_words.h"
 #include "Sprite/obj_base.h"
-#include "Sprite/obj_size_bits.h"
+#include "Sprite/obj_matrix.h"
 #include "Sprite/obj_mgr_bits.h"
 #include "fixed_divide_and_square_root.h"
 #include "Graphics/call_queue.h"
@@ -28,7 +28,7 @@
 #include "Player/player_data.h"
 #include "Save/game_data.h"
 #include "Map/map.h"
-#include "Sprite/billboard_anim_restart.h"
+#include "Sprite/billboard.h"
 
 #pragma thumb off
 

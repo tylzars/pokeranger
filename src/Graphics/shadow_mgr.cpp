@@ -3,20 +3,15 @@
 #include "Yakumono/yakumono_reactions.h"
 #include "Menu/menu_screens.h"
 #include "Memory/new_and_delete.h"
-#include "Memory/new_and_block_alloc.h"
-#include "File/compressible_file_open.h"
-#include "File/file_init_and_open.h"
+#include "File/compressible_file.h"
 #include "File/data_file_entry_get.h"
 #include "File/data_file_load.h"
 #include "Graphics/vram_upload.h"
-#include "Runtime/array_cleanup.h"
-#include "Runtime/array_construct.h"
-#include "Runtime/array_new.h"
+#include "Runtime/array_runtime.h"
 #include "Graphics/texture_vram.h"
 #include "processor_copy_and_fill_loops.h"
 #include "registers.h"
 #include "Map/map_base_and_mgr_parts.h"
-#include "File/compressible_file.h"
 
 #pragma thumb off
 

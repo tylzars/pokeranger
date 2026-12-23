@@ -1,6 +1,5 @@
 #include "Message/text_printer.h"
 #include "Memory/new_and_delete.h"
-#include "Memory/new_and_block_alloc.h"
 #include "cpu_copy_fill.h"
 
 TextPrinter::TextPrinter() {

@@ -1,8 +1,8 @@
 #include "Pokemon/record_effect_stop.h"
 #include "Map/map.h"
 #include "Pokemon/hit_rate.h"
-#include "Effect/emitter_remove_by_id_owner.h"
-#include "Effect/effect_alive_test.h"
+#include "Effect/effect_mgr_by_serial_and_owner.h"
+#include "Effect/effect_handle.h"
 
 #pragma thumb on
 

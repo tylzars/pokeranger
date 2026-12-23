@@ -2,15 +2,19 @@
 
 #include "types.h"
 #include "Graphics/screen_point.h"
-#include "Input/tp_target_list.h"
 #include "Character/character_handle_struct.h"
 #include "Camera/map_camera_class.h"
+
+class TPTarget;
+class TPTargetMgr;
+
+void UnlinkTPTarget(TPTargetMgr *list, TPTarget *node);
+void LinkTPTarget(TPTargetMgr *list, TPTarget *node);
 
 // TPTarget::mTouchShape
 #define TOUCH_SHAPE_ROUND 0
 #define TOUCH_SHAPE_RECT 1
 #define TOUCH_SHAPE_CUSTOM 2
-class TPTarget;
 class Character;
 
 void SetTouchListed(TPTarget &object, BOOL listed);
@@ -127,3 +131,13 @@ BOOL IsPlayerMenuOpenAllowed(TPTargetMgr *mgr, s32 player);
 BOOL GetScreenPointAhead(s32 partyIndex, ScreenPoint *outPoint, s32 distance);
 TPTarget *FindTouchedObject(TPTargetMgr *mgr, ScreenPoint *point, s32 mode, s32 player, BOOL ignorePoint,
                             u8 aheadSearch);
+
+BOOL IsPriorityAllowed(TPTargetMgr &mgr, s32 player, s32 priority);
+BOOL IsDragVisible(TPTargetMgr *mgr, s32 player);
+s32 GetPriorityLimit(TPTargetMgr &mgr, s32 player);
+void SetPriorityLimit(TPTargetMgr &mgr, s32 player, s32 limit);
+void SetDragVisible(TPTargetMgr &mgr, s32 player, BOOL visible);
+BOOL IsDragEnabled(TPTargetMgr *mgr, s32 player);
+void SetDragEnabled(TPTargetMgr &mgr, s32 player, BOOL enabled);
+void DrawTouchDrag(TPTargetMgr &mgr);
+void UpdateTouch(TPTargetMgr &mgr);

@@ -4,8 +4,8 @@
 
 #include "Menu/menu_screens.h"
 #include "Graphics/bg_list.h"
-#include "File/data_file_cache_class.h"
-#include "Message/msg_window_and_mgr.h"
+#include "File/data_file_cache.h"
+#include "Message/msg_window_and_script.h"
 #include "Message/message_text_mgr.h"
 #include "Mode/capture_request_and_factory_calls.h"
 #include "Graphics/bg.h"

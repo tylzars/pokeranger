@@ -3,13 +3,13 @@
 #include "Message/message_text_mgr.h"
 #include "Character/character_mgr.h"
 #include "Memory/heap_setting_exchange.h"
-#include "Memory/new_and_block_alloc.h"
+#include "Memory/new_and_delete.h"
 #include "Memory/block_heap.h"
 #include "Player/player_data.h"
 #include "Save/game_data.h"
 #include "Menu/menu_screens.h"
-#include "Message/message_bitmap_class.h"
-#include "Sprite/billboard_pool_alloc.h"
+#include "Message/message_bitmap.h"
+#include "Sprite/billboard.h"
 
 #pragma thumb on
 

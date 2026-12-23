@@ -4,9 +4,8 @@
 #include "Menu/menu_screens.h"
 #include "file_command_handlers.h"
 #include "file_open_read_and_seek.h"
-#include "Effect/polygon_effect_kind_updates.h"
+#include "Effect/polygon_effect.h"
 #include "File/compressible_file.h"
-#include "File/compressible_file_open.h"
 
 #pragma thumb on
 

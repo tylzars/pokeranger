@@ -1,10 +1,9 @@
 #include "Yakumono/map_object_records.h"
 #include "Player/player_data.h"
 #include "Save/game_data.h"
-#include "Runtime/array_cleanup.h"
-#include "Runtime/array_construct.h"
+#include "Runtime/array_runtime.h"
 #include "Map/map_special.h"
-#include "Map/spawn_slot_setup_and_spawns.h"
+#include "Map/spawn_slot.h"
 
 MapObjectRecord *gMapObjectRecords;
 

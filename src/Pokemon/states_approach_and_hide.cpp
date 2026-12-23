@@ -1,6 +1,6 @@
 #include "Pokemon/states_approach_and_hide.h"
 #include "Pokemon/pokemon.h"
-#include "Pokemon/move_dispatch.h"
+#include "Pokemon/pokemon_movement.h"
 #include "Pokemon/pokemon_hit.h"
 #include "Pokemon/state_set.h"
 #include "Pokemon/face_heading.h"
@@ -26,7 +26,7 @@
 #include "Pokemon/collision_size_and_idle.h"
 #include "Map/map.h"
 #include "Sound/sound_mgr.h"
-#include "Yakumono/yakumono_state_update.h"
+#include "Yakumono/yakumono.h"
 #include "Pokemon/pokemon_data.h"
 
 #define APPROACH_FLAG_ALLOW_BLOCKED 2

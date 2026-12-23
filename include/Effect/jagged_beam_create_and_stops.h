@@ -2,10 +2,10 @@
 
 #include "Effect/effect_csv_tables.h"
 #include "Effect/polygon_effect_set_ref.h"
-#include "Character/character_handle_set.h"
+#include "Character/character_handle.h"
 #include "Math/hardware_divide.h"
 #include "Collision/hit_area_effect_bonus.h"
-#include "Effect/active_effect_stop.h"
+#include "Effect/effect_control.h"
 #include "Effect/emitter_release.h"
 
 class Character;

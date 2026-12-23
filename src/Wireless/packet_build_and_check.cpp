@@ -2,7 +2,7 @@
 #include "Wireless/packet_scramble_seed.h"
 #include "Wireless/packet_header_size.h"
 #include "Wireless/wireless_state.h"
-#include "Save/save_file_refs.h"
+#include "Save/save_store.h"
 #include "interrupt_and_copy_declarations.h"
 #include "Wireless/wireless_link_and_beacon.h"
 

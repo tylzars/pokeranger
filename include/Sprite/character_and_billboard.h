@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "Sprite/billboard_anim_restart.h"
+#include "Sprite/billboard.h"
 #include "Graphics/palette_blend.h"
 #include "Graphics/color_fade_class.h"
 #include "Character/character_mgr.h"

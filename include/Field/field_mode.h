@@ -76,10 +76,10 @@ struct SaveDataView {
 };
 
 #include "Character/character_handle_struct.h"
-#include "Input/tp_target_and_mgr_classes.h"
+#include "Input/tp_target_mgr.h"
 #include "Camera/map_camera_class.h"
 #include "Message/text_printer.h"
-#include "Sound/fgm_handle_class.h"
+#include "Sound/fgm_handle.h"
 #include "Runtime/string_copy.h"
 
 struct Billboard;
@@ -155,9 +155,9 @@ public:
 };
 
 #include "Script/script_threads.h"
-#include "Trial/trial_map_setup.h"
+#include "Trial/trial.h"
 #include "Mode/capture_request_and_factory_calls.h"
-#include "Yakumono/yakumono_state_update.h"
+#include "Yakumono/yakumono.h"
 
 struct SaveData;
 struct SaveDataView;
@@ -466,7 +466,6 @@ struct FieldPlayer {
 void MakeRoomInParty(s32 playerIndex);
 Vec3 RoundDownVec(Vec3 *pos);
 
-#include "Yakumono/yakumono.h"
 #include "Pokemon/states_fly_away_and_circle.h"
 #include "Pokemon/move_target_view_and_spawn.h"
 
@@ -542,12 +541,12 @@ BOOL IsAllowedCharacter(Character *character);
 #include "Yakumono/map_object_records.h"
 #include "Input/touch_line.h"
 #include "Sprite/billboard_and_telop.h"
-#include "Message/msg_window_and_mgr.h"
+#include "Message/msg_window_and_script.h"
 #include "Player/player_data.h"
 #include "Message/message_window.h"
 #include "Message/message_text_mgr.h"
 #include "Effect/effect_csv_tables.h"
-#include "File/data_file_cache_class.h"
+#include "File/data_file_cache.h"
 
 // FieldPlayer::mMapExitKind and mExitKind
 #define MAP_EXIT_KIND_FADE_OUT 103

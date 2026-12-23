@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "File/data_file_cache_release.h"
+#include "File/data_file_cache.h"
 #include "Sprite/billboard_desc_texture.h"
 #include "Character/character_mgr.h"
 

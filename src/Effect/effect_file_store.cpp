@@ -1,6 +1,5 @@
 #include "Effect/effect_file_store.h"
 #include "Memory/new_and_delete.h"
-#include "Memory/new_and_block_alloc.h"
 #include "Message/text_printer.h"
 
 #pragma thumb on

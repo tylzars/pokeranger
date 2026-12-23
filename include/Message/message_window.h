@@ -3,8 +3,8 @@
 #include "types.h"
 #include "Sprite/obj.h"
 #include "Message/message_text_mgr.h"
-#include "Message/message_bitmap_class.h"
-#include "Sound/fgm_handle_class.h"
+#include "Message/message_bitmap.h"
+#include "Sound/fgm_handle.h"
 #define MESSAGE_WINDOW_DIRTY 1
 #define MESSAGE_WINDOW_HIDDEN 2
 #define MESSAGE_WINDOW_DELETE 4

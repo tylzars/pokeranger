@@ -1,7 +1,7 @@
 #include "Pokemon/state_captured_end.h"
 #include "Pokemon/move_target_view_and_spawn.h"
 #include "Pokemon/hit_rate.h"
-#include "Math/map_random_below.h"
+#include "Math/map_random.h"
 #include "Pokemon/anim_set.h"
 #include "Pokemon/pokemon_capture_and_state_sets.h"
 #include "Pokemon/action_fields_reset.h"

@@ -1,5 +1,4 @@
 #include "Sound/fgm_handle.h"
-#include "Sound/fgm_handle_class.h"
 #include "Sound/sound_handle_release.h"
 #include "Sound/sound_handle_init.h"
 #include "Mode/sound_mgr_and_game.h"
