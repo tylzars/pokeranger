@@ -36,7 +36,7 @@ struct LineCharacter {
     /* 0x0b */ u8 pad_0b;
 };
 
-void RemoveLineCharacter(CaptureLine *line, void *character);
+void RemoveLineCharacter(CaptureLine *line, Character *character);
 
 void SpawnCyanLineParticles(CaptureLine *line, Vec3 *mapPos);
 void SpawnYellowLineParticles(CaptureLine *line, Vec3 *mapPos);

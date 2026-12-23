@@ -41,7 +41,7 @@ inline void MapData::LocateGraphicsBlocks(const u8 *charFile, const u8 *screenFi
     s32 paletteSize;
     s32 screenWidth;
     s32 screenHeight;
-    s16 *screenData;
+    u16 *screenData;
     if (charFile != NULL && func_020d57d8(charFile, "NCCG", 4) == 0) {
         chunkCount = ((charFile[15] << 8) + charFile[14]);
         chunk = charFile + ((charFile[13] << 8) + charFile[12]);
@@ -95,7 +95,7 @@ inline void MapData::LocateGraphicsBlocks(const u8 *charFile, const u8 *screenFi
             if (func_020d57d8(chunk, "SCRN", 4) == 0) {
                 screenWidth = (chunk[8] + ((chunk[9] << 8) + ((chunk[11] << 24) + (chunk[10] << 16))));
                 screenHeight = (chunk[12] + ((chunk[13] << 8) + ((chunk[15] << 24) + (chunk[14] << 16))));
-                screenData = (s16 *) (chunk + 24);
+                screenData = (u16 *) (chunk + 24);
                 break;
             } else if (func_020d57d8(chunk, "CLRF", 4) == 0) {
                 chunk += (chunk[4] + ((chunk[5] << 8) + ((chunk[7] << 24) + (chunk[6] << 16))));
@@ -211,7 +211,7 @@ MapData::MapData(s32 mapId) {
         mBgParts[0].mMapWidth = (u32) bmpData->mWidth >> 3;
         mBgParts[0].mMapHeight = (u32) bmpData->mHeight >> 3;
         mBgParts[0].mScreenMap =
-            (s16 *) AllocBlock(bmpData->mBlockTiles * (bmpData->mBlockTiles * (k * blockPixelsOrRows)) * 2);
+            (u16 *) AllocBlock(bmpData->mBlockTiles * (bmpData->mBlockTiles * (k * blockPixelsOrRows)) * 2);
         mMapCellWidth = k;
         mMapCellHeight = blockPixelsOrRows;
         mCellTiles = bmpData->mBlockTiles;
@@ -225,7 +225,7 @@ MapData::MapData(s32 mapId) {
         u16 *screenHeader = (u16 *) FindDataFileEntry(mData, "map_scr");
         mBgParts[0].mMapWidth = screenHeader[0];
         mBgParts[0].mMapHeight = screenHeader[1];
-        mBgParts[0].mScreenMap = (s16 *) (screenHeader + 2);
+        mBgParts[0].mScreenMap = screenHeader + 2;
         sizes = (s32 *) FindDataFileEntry(mData, "binsize2");
         if (sizes != NULL) {
             mBgParts[1].mCharsSize = sizes[0];
@@ -235,7 +235,7 @@ MapData::MapData(s32 mapId) {
             screenHeader = (u16 *) FindDataFileEntry(mData, "map2_scr");
             mBgParts[1].mMapWidth = screenHeader[0];
             mBgParts[1].mMapHeight = screenHeader[1];
-            mBgParts[1].mScreenMap = (s16 *) (screenHeader + 2);
+            mBgParts[1].mScreenMap = screenHeader + 2;
         }
         mMapCellWidth = 0;
         mMapCellHeight = 0;

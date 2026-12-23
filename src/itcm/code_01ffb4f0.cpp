@@ -61,7 +61,7 @@ struct BgAnimBoundsData {
 
 struct BgAnimSlotSetup {
     /* 00 */ const void *mSourcePalette;
-    /* 04 */ const s16 *mSourceScreenMap;
+    /* 04 */ const u16 *mSourceScreenMap;
     /* 08 */ u32 mSourceChars;
     union {
         /* 0c */ BgAnimBounds mBounds;

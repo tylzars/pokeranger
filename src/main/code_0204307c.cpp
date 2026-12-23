@@ -130,7 +130,7 @@ int ComputeLength2D(int sideX, int sideZ) {
 
     wideX = sideX;
     wideZ = sideZ;
-    return FX_Sqrt((s32) ((wideX * wideX) >> 12) + (s32) ((wideZ * wideZ) >> 12));
+    return FX_Sqrt(((wideX * wideX) >> 12) + ((wideZ * wideZ) >> 12));
 }
 
 // True when x and z lie in the 0x100 by 0xc0 box at the view origin, widened by margin.
@@ -423,7 +423,7 @@ BOOL Pokemon::IsCapturedInstantly() {
 }
 
 int Pokemon::GetCapturePercent() {
-    if ((s32) mCaptureCount >= (s32) mCaptureCountNeeded) {
+    if ((s32) mCaptureCount >= mCaptureCountNeeded) {
         return 100;
     }
     return 0;

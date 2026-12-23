@@ -140,7 +140,7 @@ struct MapCollEntry {
 };
 
 struct MapBgParts {
-    /* 00 */ s16 *mScreenMap;
+    /* 00 */ u16 *mScreenMap;
     /* 04 */ s32 mChars;
     /* 08 */ const u8 *mPalette;
     /* 0c */ u16 mMapWidth;

@@ -439,7 +439,7 @@ void SpawnCyanLineParticles(CaptureLine *line, Vec3 *mapPos) {
             sine = -gSinCosTable[(((-xAngle << 16) / 0x6488 & 0xffff) >> 4) * 2];
         }
         sine *= RandomBelow(random, 20) + 20;
-        velocityX = (s16) (sine >> 12);
+        velocityX = sine >> 12;
         yRandom = &gMapMgr->mRandom;
         yAngle = RandomSigned(yRandom, 0x1922);
         yAngle = (yAngle < 0) ? (-yAngle) : (yAngle);
@@ -496,12 +496,12 @@ void SpawnCaptureLineTypeEffect(CaptureLine *captureLine, Character *character, 
     }
 }
 
-void RemoveLineCharacter(CaptureLine *line, void *character) {
+void RemoveLineCharacter(CaptureLine *line, Character *character) {
     s32 i;
     s32 j;
-    s32 noLooped = 0;
+    Character *noLooped = NULL;
     Character *emptyLooped = NULL;
-    s32 noRepeat = 0;
+    Character *noRepeat = NULL;
     Character *emptyRepeat = NULL;
     LineCharacter *entry;
     LineCharacter *repeatEntry;
@@ -509,13 +509,13 @@ void RemoveLineCharacter(CaptureLine *line, void *character) {
     for (i = 0; i < 10; i++) {
         entry = &line->mLoopedCharacters[i];
         if (IsCharacterHandleValid(entry) != 0) {
-            s32 current;
+            Character *current;
             if (IsCharacterHandleValid(entry) != 0) {
-                current = (s32) entry->mCharacter.mCharacter;
+                current = entry->mCharacter.mCharacter;
             } else {
                 current = noLooped;
             }
-            if ((s32) character == current) {
+            if (character == current) {
                 SetCharacterHandle(&entry->mCharacter, emptyLooped);
             }
         }
@@ -523,13 +523,13 @@ void RemoveLineCharacter(CaptureLine *line, void *character) {
     for (j = 0; j < 10; j++) {
         repeatEntry = &line->mRepeatLoopCharacters[j];
         if (IsCharacterHandleValid(repeatEntry) != 0) {
-            s32 repeatCurrent;
+            Character *repeatCurrent;
             if (IsCharacterHandleValid(repeatEntry) != 0) {
-                repeatCurrent = (s32) repeatEntry->mCharacter.mCharacter;
+                repeatCurrent = repeatEntry->mCharacter.mCharacter;
             } else {
                 repeatCurrent = noRepeat;
             }
-            if ((s32) character == repeatCurrent) {
+            if (character == repeatCurrent) {
                 SetCharacterHandle(&repeatEntry->mCharacter, emptyRepeat);
             }
         }
@@ -1093,13 +1093,13 @@ static inline void SetLineEffectHandle(Unk0206a318C *handle, EffectEmitter *emit
 }
 
 void ReadLineTouchInput(CaptureLine *line) {
-    s32 x;
-    s32 y;
+    s16 x;
+    s16 y;
     line->mTouchPressed = (GetPressedKeys(&gInputMgr->mCaptureLineInput) & 0x4000) ? TRUE : FALSE;
     line->mTouchReleased = (GetReleasedKeys(&gInputMgr->mCaptureLineInput) & 0x4000) ? TRUE : FALSE;
     line->mTouchDown = (GetHeldKeys(&gInputMgr->mCaptureLineInput) & 0x4000) ? TRUE : FALSE;
-    y = (s16) gInputMgr->mCaptureLineInput.mTouchY;
-    x = (s16) gInputMgr->mCaptureLineInput.mTouchX;
+    y = gInputMgr->mCaptureLineInput.mTouchY;
+    x = gInputMgr->mCaptureLineInput.mTouchX;
     if (gModeMgr->vfunc_91(x, y) != FALSE) {
         if (line->mTouchPressed != FALSE) {
             line->mTouchDown = FALSE;
@@ -2263,8 +2263,8 @@ void TrimLineToLimit(CaptureLine *line) {
         }
 
         line->mPoints[0].mLength = 0;
-        line->mTailPos.x = (s16) line->mPoints[0].mX - 128 << 5;
-        line->mTailPos.y = (s16) line->mPoints[0].mY - 96 << 5;
+        line->mTailPos.x = line->mPoints[0].mSignedX - 128 << 5;
+        line->mTailPos.y = line->mPoints[0].mSignedY - 96 << 5;
         SetBillboardPosition(line->mLineFlash, line->mTailPos);
         line->mHeadIndex--;
     } else {
@@ -2289,8 +2289,8 @@ void TrimLineToLimit(CaptureLine *line) {
         }
 
         line->mPoints[0].mLength = 0;
-        line->mTailPos.x = (s16) line->mPoints[0].mX - 128 << 5;
-        line->mTailPos.y = (s16) line->mPoints[0].mY - 96 << 5;
+        line->mTailPos.x = line->mPoints[0].mSignedX - 128 << 5;
+        line->mTailPos.y = line->mPoints[0].mSignedY - 96 << 5;
         SetBillboardPosition(line->mLineFlash, line->mTailPos);
         line->mHeadIndex -= dropCount;
     }
@@ -2474,8 +2474,8 @@ void UpdateLinePoints(CaptureLine *line, s32 touchX, s32 touchY, s32 minDistance
         if (line->mTouchPressed != 0) {
             line->mHeadIndex = segmentLength;
         } else if (previousHead >= 0) {
-            s32 x = (s16) line->mPoints[previousHead].mX;
-            s32 y = (s16) line->mPoints[previousHead].mY;
+            s32 x = line->mPoints[previousHead].mSignedX;
+            s32 y = line->mPoints[previousHead].mSignedY;
             s32 deltaX = touchX - x;
             s32 deltaY = touchY - y;
             segmentLength = FX_Sqrt(deltaX * deltaX + deltaY * deltaY << 12);

@@ -268,7 +268,7 @@ alias UpdateTotalStats _Z16UpdateTotalStatsP9PlayStatsjj 0
 alias SetStat _Z7SetStatP9PlayStatsjj 0
 alias GetVariable _Z11GetVariablePvj 0
 alias SetVariable _Z11SetVariablePvjj 0
-alias RemoveLineCharacter _Z19RemoveLineCharacterP11CaptureLinePv 0
+alias RemoveLineCharacter _Z19RemoveLineCharacterP11CaptureLineP9Character 0
 alias FreeObjMatrix _Z13FreeObjMatrixP3Obj 0
 alias SetObjMatrix _Z12SetObjMatrixP3ObjPi 0
 alias RewindObjAnim _Z13RewindObjAnimP3Obj 0

@@ -74,7 +74,7 @@ MapBg::MapBg(MapBgParams *params) {
         mPaletteCopy = AllocBlock(2);
         *(s16 *) mPaletteCopy = 0;
         DC_FlushRange(mPaletteCopy, 1);
-        mScreenMapCopy = (s16 *) AllocBlock(0x80);
+        mScreenMapCopy = (u16 *) AllocBlock(0x80);
         for (value = 0; value < 32; value++) {
             mScreenMapCopy[value] = 0;
         }
@@ -141,7 +141,7 @@ MapBg::MapBg(MapBgParams *params) {
             mapCols = mAnimBounds.mMapRect[2] - mAnimBounds.mMapRect[0] + 1;
             mapRows = mAnimBounds.mMapRect[3] - mAnimBounds.mMapRect[1] + 1;
             mapBytes = mapCols * mapRows * 2;
-            mScreenMapCopy = (s16 *) AllocBlock(mapBytes * 2);
+            mScreenMapCopy = (u16 *) AllocBlock(mapBytes * 2);
             if (mapCols == mParams.mMapWidth) {
                 MI_CpuCopy8(mParams.mScreenMap +
                                 (mAnimBounds.mMapRect[0] + mAnimBounds.mMapRect[1] * mParams.mMapWidth),
@@ -476,7 +476,7 @@ void ClearMapBgPaletteUploadPending(MapBg *mapBg) {
 }
 
 void QueuePlainMapBgScreenMap(MapBg *mapBg, s32 scrollX, s32 scrollY) {
-    s16 *screenMap;
+    u16 *screenMap;
     s32 skippedCols;
     s32 top;
     s32 skippedRows;

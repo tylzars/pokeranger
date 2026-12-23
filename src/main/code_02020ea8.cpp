@@ -14,11 +14,12 @@ void AddCharacterLoop(CaptureLine *line, s32 isDrawnLoop, Pokemon *character, s3
     s32 ignored;
     s32 i;
     s32 j;
-    s32 noCharacter = 0;
+    Character *noCharacter = 0;
     Character *cleared = 0;
     LineCharacter *entry;
     LineCharacter *freeEntry;
     s32 value;
+    Character *current;
     if (loopCharacterCount > 1) {
         line->mNumberMgr.mMarkedColor = 0x3e0;
     } else {
@@ -38,11 +39,11 @@ void AddCharacterLoop(CaptureLine *line, s32 isDrawnLoop, Pokemon *character, s3
         entry = &line->mLoopedCharacters[i];
         if (IsCharacterHandleValid(entry) != 0) {
             if (IsCharacterHandleValid(entry) != 0) {
-                value = (s32) entry->mCharacter.mCharacter;
+                current = entry->mCharacter.mCharacter;
             } else {
-                value = noCharacter;
+                current = noCharacter;
             }
-            if ((s32) character == value) {
+            if (character == current) {
                 if (ignored == 0) {
                     line->mLoopedCharacters[i].mLoopCountOrTimer++;
                 }
@@ -133,7 +134,7 @@ s32 GetLoopFgm(CaptureLine *line, s32 loopIndex, s32 neededIndex) {
 void UpdateRepeatLoops(CaptureLine *line) {
     s32 looped = 0;
     s32 i;
-    s32 noCharacter = 0;
+    Pokemon *noCharacter = 0;
     Character *cleared = 0;
     s32 isDrawnLoop = 0;
     s32 one = 1;
@@ -154,7 +155,7 @@ void UpdateRepeatLoops(CaptureLine *line) {
                     if (IsCharacterHandleValid(handle) != 0) {
                         character = (Pokemon *) handle->mCharacter.mCharacter;
                     } else {
-                        character = (Pokemon *) noCharacter;
+                        character = noCharacter;
                     }
                     if ((character->mCharacterFlags & 16) != 0 && (character->mFlags & COLLISION_FLAG_ENABLED) != 0 &&
                         character->mCaptureStarted == 0 && character->IsCapturableNow() != 0) {

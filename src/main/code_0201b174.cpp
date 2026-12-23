@@ -34,7 +34,7 @@ s32 LoadMissionFile(MissionData *missionData) {
     s32 result;
     u8 *bytes = NULL;
     u32 size = 0;
-    s32 listBytes;
+    u32 listBytes;
     s32 count0;
     s32 j1;
     s32 zero0;
@@ -150,9 +150,9 @@ s32 LoadMissionFile(MissionData *missionData) {
             } else {
                 s32 fitsStride54;
                 s32 fitsStride5c;
-                fitsStride50 = (u32) listBytes % 0x50 == 0 ? 1 : 0;
-                fitsStride54 = (u32) listBytes % 0x54 == 0 ? 1 : 0;
-                fitsStride5c = (u32) listBytes % 0x5c == 0 ? 1 : 0;
+                fitsStride50 = listBytes % 0x50 == 0 ? 1 : 0;
+                fitsStride54 = listBytes % 0x54 == 0 ? 1 : 0;
+                fitsStride5c = listBytes % 0x5c == 0 ? 1 : 0;
                 if (fitsStride50 && fitsStride54 && fitsStride5c) {
                 } else if (fitsStride50 && !fitsStride54 && !fitsStride5c) {
                     format = 1;
@@ -162,7 +162,7 @@ s32 LoadMissionFile(MissionData *missionData) {
                     format = 3;
                 } else if (fitsStride50 && fitsStride54) {
                     format = 2;
-                    oldCount = (u32) listBytes / 0x50;
+                    oldCount = listBytes / 0x50;
                     for (i = 0; i < oldCount; i++) {
                         if (((CharacterSpawnFormat1 *) list)[i].mX == 0 ||
                             ((CharacterSpawnFormat1 *) list)[i].mZ == 0) {
@@ -190,7 +190,7 @@ s32 LoadMissionFile(MissionData *missionData) {
             }
             if (format == 0) {
                 zero0 = 0;
-                count0 = (u32) listBytes / 0x50;
+                count0 = listBytes / 0x50;
                 missionData->mConvertedNpcList = (CharacterSpawn *) AllocBlock(count0 * 0x5c);
                 {
                     CharacterSpawn *w = missionData->mConvertedNpcList;
@@ -222,7 +222,7 @@ s32 LoadMissionFile(MissionData *missionData) {
                 missionData->mNpcCount = count0;
             } else if (format == 1) {
                 zero1 = 0;
-                count1 = (u32) listBytes / 0x50;
+                count1 = listBytes / 0x50;
                 missionData->mConvertedNpcList = (CharacterSpawn *) AllocBlock(count1 * 0x5c);
                 {
                     CharacterSpawn *w = missionData->mConvertedNpcList;
@@ -255,7 +255,7 @@ s32 LoadMissionFile(MissionData *missionData) {
                 missionData->mNpcCount = count1;
             } else if (format == 2) {
                 zero2 = 0;
-                count2 = (u32) listBytes / 0x54;
+                count2 = listBytes / 0x54;
                 missionData->mConvertedNpcList = (CharacterSpawn *) AllocBlock(count2 * 0x5c);
                 {
                     CharacterSpawn *w = missionData->mConvertedNpcList;

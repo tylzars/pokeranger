@@ -24,7 +24,7 @@ struct MapBgParams {
             /* 12 */ u8 pad_12[0x2];
             /* 14 */ const u8 *mPalette;
             /* 18 */ u32 mPaletteSize;
-            /* 1c */ s16 *mScreenMap;
+            /* 1c */ u16 *mScreenMap;
             /* 20 */ s16 mMapWidth;
             /* 22 */ s16 mMapHeight;
             /* 24 */ s16 mMapCellWidth;
@@ -69,7 +69,7 @@ struct BgAnimDest {
 
 struct Unk02096248E {
     /* 00 */ const void *mSourcePalette;
-    /* 04 */ const s16 *mSourceScreenMap;
+    /* 04 */ const u16 *mSourceScreenMap;
     /* 08 */ u32 mSourceChars;
     /* 0c */ BgAnimBounds mBounds;
     /* 20 */ BgAnimDest mDest;
@@ -121,9 +121,9 @@ public:
     /* 05e */ s16 mWindowRow;
     /* 060 */ void *mCharsCopy;
     /* 064 */ void *mPaletteCopy;
-    /* 068 */ s16 *mScreenMapCopy;
+    /* 068 */ u16 *mScreenMapCopy;
     /* 06c */ void *mCurrentChars;
-    /* 070 */ s16 *mCurrentScreenMap;
+    /* 070 */ u16 *mCurrentScreenMap;
     /* 074 */ void *mWindowScreenMap;
     /* 078 */ s16 *mUploadedSlotCells;
     /* 07c */ s16 *mSlotCells;
