@@ -6,6 +6,7 @@
 #include "main/code_02053f40.h"
 
 class TPTarget;
+class Character;
 
 void SetTouchListed(TPTarget &object, int listed);
 
@@ -14,8 +15,8 @@ class TPTarget {
 public:
     TPTarget();
     virtual ~TPTarget();
-    virtual void func_v2(s32 a);
-    virtual s32 func_v3();
+    virtual void func_v2(Character *a);
+    virtual Character *func_v3();
     virtual s32 func_v4(s32 a, s32 b);
     virtual void UpdateTouchArea();
     virtual s32 TryTouch(s32 a, s32 b);
@@ -42,10 +43,10 @@ class TPTargetCharacter : public TPTarget {
 public:
     TPTargetCharacter();
     virtual ~TPTargetCharacter();
-    virtual void func_v2(s32 a);
-    virtual s32 func_v3();
+    virtual void func_v2(Character *a);
+    virtual Character *func_v3();
 
-    /* 28 */ s32 mTouchOwner;
+    /* 28 */ Character *mTouchOwner;
 };
 
 struct Unk020346f0D;

@@ -150,7 +150,7 @@ Item::Item(MapObjectSpawnParams *spawn, Map *map, Character *collector) : Charac
         mFlags &= ~COLLISION_FLAG_ENABLED;
     }
     TPTarget &base = *this;
-    base.func_v2((s32) this);
+    base.func_v2(this);
     TPTarget::mTouchPriority = 4;
     if (mDesc != NULL) {
         switch (mDesc->mTouchShape) {

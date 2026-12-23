@@ -1143,7 +1143,7 @@ s32 ScriptThread::NopScriptCommand30(s32) {
 
 s32 ScriptThread::ScriptWalkToMapPoint(s32) {
     s32 pointId = mStack[mStackTop--];
-    Character *character = (Character *) FindCharacter(gCharacterMgr, mStack[mStackTop--]);
+    Character *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
     if (character != NULL) {
         Vec3 point = GetMapPointPosition(gScriptMgr, pointId);
         SetWalkControl(gCharacterMgr, character, &point);
@@ -1154,7 +1154,7 @@ s32 ScriptThread::ScriptWalkToMapPoint(s32) {
 
 s32 ScriptThread::ScriptRunToMapPoint(s32) {
     s32 pointId = mStack[mStackTop--];
-    Character *character = (Character *) FindCharacter(gCharacterMgr, mStack[mStackTop--]);
+    Character *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
     if (character != NULL) {
         Vec3 point = GetMapPointPosition(gScriptMgr, pointId);
         SetRunControl(gCharacterMgr, character, &point);
@@ -1210,7 +1210,7 @@ s32 ScriptThread::ScriptRunPoints(s32) {
 
 s32 ScriptThread::ScriptTurnToHeading(s32) {
     s32 eighth = mStack[mStackTop--];
-    Character *character = (Character *) FindCharacter(gCharacterMgr, mStack[mStackTop--]);
+    Character *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
     if (character != NULL) {
         CharacterMgr *characterMgr = gCharacterMgr;
         SetTurnControl(characterMgr, character, GetEighthTurnHeading(eighth), 0x6488);
@@ -1221,7 +1221,7 @@ s32 ScriptThread::ScriptTurnToHeading(s32) {
 
 s32 ScriptThread::ScriptTurnToCharacter(s32) {
     s32 targetId = mStack[mStackTop--];
-    Character *character = (Character *) FindCharacter(gCharacterMgr, mStack[mStackTop--]);
+    Character *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
     Character *target = FindCharacter(gCharacterMgr, targetId);
     if (character != NULL && target != NULL) {
         SetTurnToCharacterControl(gCharacterMgr, character, target, 0x6488);
@@ -1232,7 +1232,7 @@ s32 ScriptThread::ScriptTurnToCharacter(s32) {
 
 s32 ScriptThread::ScriptKeepTurnedToCharacter(s32) {
     s32 targetId = mStack[mStackTop--];
-    Character *character = (Character *) FindCharacter(gCharacterMgr, mStack[mStackTop--]);
+    Character *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
     Character *target = FindCharacter(gCharacterMgr, targetId);
     if (character != NULL && target != NULL) {
         SetKeepTurnedControl(gCharacterMgr, character, target, 0x6488);
@@ -1243,7 +1243,7 @@ s32 ScriptThread::ScriptKeepTurnedToCharacter(s32) {
 
 s32 ScriptThread::ScriptWalkTowardHeading(s32) {
     s32 eighth = mStack[mStackTop--];
-    Character *character = (Character *) FindCharacter(gCharacterMgr, mStack[mStackTop--]);
+    Character *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
     if (character != NULL) {
         s32 angle = GetEighthTurnHeading(eighth);
         Vec3 offset;
@@ -2722,7 +2722,7 @@ s32 ScriptThread::ScriptSpawnEffect(s32) {
             Vec3 position = GetMapPointPosition(gScriptMgr, pointId);
             Unk0206a318C effect;
             SetEffectHandle(
-                &effect, SpawnEffect(&map->mEffectMgr, effectId, NULL, &position, NULL, NULL, (u16) duration, 0, 0, 6));
+                &effect, SpawnEffect(&map->mEffectMgr, effectId, NULL, &position, NULL, NULL, duration, 0, 0, 6));
         }
     }
     return 3;
@@ -2738,7 +2738,7 @@ s32 ScriptThread::ScriptSpawnAnimLoopEffect(s32) {
         if (map != NULL) {
             Vec3 position = GetMapPointPosition(gScriptMgr, pointId);
             Unk0206a318C effect;
-            SetEffectHandle(&effect, SpawnEffect(&map->mEffectMgr, effectId, NULL, &position, NULL, NULL, (u16) loops,
+            SetEffectHandle(&effect, SpawnEffect(&map->mEffectMgr, effectId, NULL, &position, NULL, NULL, loops,
                                                  0, 0, EFFECT_END_ANIM_LOOPS));
         }
     }
@@ -5399,7 +5399,7 @@ BOOL IsThreadAtScriptStart(ScriptThread *thread) {
 }
 
 BOOL IsThreadAtScriptEnd(ScriptThread *thread) {
-    if ((u32) thread->mPc >= (u32) thread->mCode + thread->mCodeSize - 1) {
+    if (thread->mPc >= thread->mCode + thread->mCodeSize - 1) {
         return TRUE;
     }
     return FALSE;
@@ -5509,7 +5509,7 @@ ScriptMgr *InitScriptMgr(ScriptMgr *a, s32 b, s32 c) {
     m = 1;
     for (i = 0; i < b; i++) {
         e = new ScriptThread(a, m++);
-        AppendListNode(a, &a->mFreeThreads, (ListNode *) e);
+        AppendListNode(a, &a->mFreeThreads, e);
     }
     for (j = 0; j < 8; j++) {
         a->mPokemonEntries[j] = -1;
@@ -5532,14 +5532,14 @@ ScriptMgr *ReleaseScriptMgr(ScriptMgr *mgr) {
         FreeBlock(mgr->mScriptData);
     }
     while (mgr->mFirst != NULL) {
-        thread = (ScriptThread *) RemoveLastListNode(mgr, mgr);
+        thread = RemoveLastListNode(mgr, mgr);
         if (thread != NULL) {
             thread->mMapFgm.MapFgmHandle::~MapFgmHandle();
             ::operator delete(thread);
         }
     }
     while (mgr->mFreeThreads.mFirst != NULL) {
-        thread = (ScriptThread *) RemoveLastListNode(mgr, &mgr->mFreeThreads);
+        thread = RemoveLastListNode(mgr, &mgr->mFreeThreads);
         if (thread != NULL) {
             thread->mMapFgm.MapFgmHandle::~MapFgmHandle();
             ::operator delete(thread);
@@ -5550,7 +5550,7 @@ ScriptMgr *ReleaseScriptMgr(ScriptMgr *mgr) {
 }
 
 void ExecScriptThreads(ScriptMgr *mgr) {
-    ScriptThread *thread = (ScriptThread *) mgr->mFirst;
+    ScriptThread *thread = mgr->mFirst;
     s32 i;
     for (i = 0; i < mgr->mCount; i++) {
         if (thread->mRunByMgr == TRUE) {
@@ -5559,7 +5559,7 @@ void ExecScriptThreads(ScriptMgr *mgr) {
         if (IsThreadAtScriptEnd(thread) != 0) {
             ScriptThread *finished = thread;
             thread = thread->mNext;
-            StopScriptThread(mgr, (ListNode *) finished);
+            StopScriptThread(mgr, finished);
         } else {
             thread = thread->mNext;
         }
@@ -5567,7 +5567,7 @@ void ExecScriptThreads(ScriptMgr *mgr) {
 }
 
 void ExecNewScriptThreads(ScriptMgr *mgr) {
-    ScriptThread *thread = (ScriptThread *) mgr->mFirst;
+    ScriptThread *thread = mgr->mFirst;
     s32 i;
     for (i = 0; i < mgr->mCount; i++) {
         if (thread->mRunByMgr == TRUE) {
@@ -5578,7 +5578,7 @@ void ExecNewScriptThreads(ScriptMgr *mgr) {
         if (IsThreadAtScriptEnd(thread) != 0) {
             ScriptThread *finished = thread;
             thread = thread->mNext;
-            StopScriptThread(mgr, (ListNode *) finished);
+            StopScriptThread(mgr, finished);
         } else {
             thread = thread->mNext;
         }
@@ -5586,13 +5586,13 @@ void ExecNewScriptThreads(ScriptMgr *mgr) {
 }
 
 s32 StartPartyScriptThread(ScriptMgr *mgr, s32 scriptId, s32 partyIndex, Character *owner) {
-    ScriptThread *thread = (ScriptThread *) RemoveLastListNode(mgr, &mgr->mFreeThreads);
+    ScriptThread *thread = RemoveLastListNode(mgr, &mgr->mFreeThreads);
     if (thread != NULL) {
         thread->mPartyIndex = partyIndex;
         SetCharacterHandle(&thread->mOwner, owner);
         thread->mRunByMgr = TRUE;
         SetThreadScript(mgr, thread, scriptId);
-        AppendListNode(mgr, mgr, (ListNode *) thread);
+        AppendListNode(mgr, mgr, thread);
     } else {
         OS_Terminate();
     }

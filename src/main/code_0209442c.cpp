@@ -268,7 +268,8 @@ Yakumono::Yakumono(MapObjectSpawnParams *b, Map *c)
     } else if (mListEntry != 0) {
         SetYakumonoAction(this, mListEntry->mRestActionId);
     }
-    ((TPTargetCharacter &) *this).func_v2((s32) this);
+    TPTargetCharacter &base = *this;
+    base.func_v2(this);
     TPTarget::mTouchPriority = 4;
     if (mDrawDesc != 0) {
         switch (mDrawDesc->mTouchShape) {

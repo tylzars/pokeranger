@@ -226,13 +226,13 @@ void UpdateCharacterAfterMove(Player *character) {
         switch (rideKind) {
             case 1:
             case 2:
-                AddSignedStat64(gPlayStats, 0x14000002, (s64) distance);
+                AddSignedStat64(gPlayStats, 0x14000002, distance);
                 break;
             case 0: {
                 u8 hasFlag = character->mPlayerPad.mSteeredByTouch;
-                AddSignedStat64(gPlayStats, 0x14000000, (s64) distance);
+                AddSignedStat64(gPlayStats, 0x14000000, distance);
                 if (hasFlag != 0) {
-                    AddSignedStat64(gPlayStats, 0x14000001, (s64) distance);
+                    AddSignedStat64(gPlayStats, 0x14000001, distance);
                 }
                 break;
             }

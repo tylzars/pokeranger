@@ -8,19 +8,19 @@
 
 // takes a free thread, gives it the owner and script and moves it to the running list
 ScriptThread *StartScriptThread(ScriptMgr *mgr, s32 scriptId, Character *owner, u32 runByMgr) {
-    ScriptThread *thread = (ScriptThread *) RemoveLastListNode(mgr, &mgr->mFreeThreads);
+    ScriptThread *thread = RemoveLastListNode(mgr, &mgr->mFreeThreads);
     if (thread != NULL) {
         SetCharacterHandle(&thread->mOwner, owner);
         thread->mRunByMgr = runByMgr;
         SetThreadScript(mgr, thread, scriptId);
-        AppendListNode(mgr, mgr, (ListNode *) thread);
+        AppendListNode(mgr, mgr, thread);
     } else {
         OS_Terminate();
     }
     return thread;
 }
 
-void StopScriptThread(ScriptMgr *mgr, ListNode *thread) {
+void StopScriptThread(ScriptMgr *mgr, ScriptThread *thread) {
     RemoveListNode(mgr, mgr, thread);
     AppendListNode(mgr, &mgr->mFreeThreads, thread);
 }
@@ -42,7 +42,7 @@ void SetThreadScript(ScriptMgr *mgr, ScriptThread *thread, s32 scriptId) {
 #pragma thumb on
 
 s32 IsScriptThreadFinished(ScriptMgr *mgr, s32 threadNo) {
-    ScriptThread *thread = (ScriptThread *) mgr->mFirst;
+    ScriptThread *thread = mgr->mFirst;
     s32 i;
     for (i = 0; i < mgr->mCount; i++) {
         if (thread->mThreadNo == threadNo && IsThreadAtScriptEnd(thread) != 0) {
@@ -50,7 +50,7 @@ s32 IsScriptThreadFinished(ScriptMgr *mgr, s32 threadNo) {
         }
         thread = thread->mNext;
     }
-    thread = (ScriptThread *) mgr->mFreeThreads.mFirst;
+    thread = mgr->mFreeThreads.mFirst;
     for (i = 0; i < mgr->mFreeThreads.mCount; i++) {
         if (thread->mThreadNo == threadNo && IsThreadAtScriptEnd(thread) != 0) {
             return TRUE;
@@ -85,7 +85,7 @@ u32 GetScriptSize(ScriptMgr *mgr, s32 scriptId) {
     return size;
 }
 
-void LinkListNodeAfter(void *mgr, ListNode *prevNode, ListNode *node) {
+void LinkListNodeAfter(void *mgr, ScriptThread *prevNode, ScriptThread *node) {
     node->mPrev = prevNode;
     node->mNext = prevNode->mNext;
     prevNode->mNext->mPrev = node;
@@ -98,7 +98,7 @@ void LinkListNodeAfter(void *mgr, ListNode *prevNode, ListNode *node) {
 #pragma thumb on
 
 // with no trailNode appends leadNode; with no leadNode links trailNode after the first node and makes it first
-ListNode *InsertListNode(void *mgr, NodeList *list, ListNode *leadNode, ListNode *trailNode) {
+ScriptThread *InsertListNode(void *mgr, NodeList *list, ScriptThread *leadNode, ScriptThread *trailNode) {
     list->mCount++;
     if (trailNode == NULL) {
         if (list->mLast) {
@@ -128,10 +128,10 @@ ListNode *InsertListNode(void *mgr, NodeList *list, ListNode *leadNode, ListNode
 
 #pragma thumb on
 
-ListNode *RemoveListNode(void *mgr, NodeList *list, ListNode *node) {
+ScriptThread *RemoveListNode(void *mgr, NodeList *list, ScriptThread *node) {
     list->mCount = list->mCount - 1;
     if (list->mCount != 0) {
-        ListNode *end = list->mFirst;
+        ScriptThread *end = list->mFirst;
         if (end == node) {
             list->mFirst = end->mNext;
         }
@@ -153,12 +153,12 @@ ListNode *RemoveListNode(void *mgr, NodeList *list, ListNode *node) {
 
 #pragma thumb on
 
-ListNode *AppendListNode(void *mgr, NodeList *list, ListNode *node) {
+ScriptThread *AppendListNode(void *mgr, NodeList *list, ScriptThread *node) {
     return InsertListNode(mgr, list, node, NULL);
 }
 
 #pragma thumb on
 
-ListNode *RemoveLastListNode(void *mgr, NodeList *list) {
+ScriptThread *RemoveLastListNode(void *mgr, NodeList *list) {
     return RemoveListNode(mgr, list, list->mLast);
 }

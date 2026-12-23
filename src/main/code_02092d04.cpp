@@ -265,7 +265,7 @@ void Yakumono::func_020023b8() {
                         if ((mCharacterFlags & 4) != 0) {
                             int r2 = FindSpawnId(spawnManager, this);
                             if (r2 != -1) {
-                                SetSpawnSlotCharacter(spawnManager, (Character *) spawned, r2);
+                                SetSpawnSlotCharacter(spawnManager, spawned, r2);
                             }
                             if (mSpawnCharacterId != 0) {
                                 spawned->mSpawnCharacterId = mSpawnCharacterId;
@@ -276,7 +276,7 @@ void Yakumono::func_020023b8() {
                                 r2 = mObjectData->mSpawnSlotId;
                             }
                             if (r2 != -1) {
-                                SetSpawnSlotCharacter(spawnManager, (Character *) spawned, r2);
+                                SetSpawnSlotCharacter(spawnManager, spawned, r2);
                             }
                         }
                     }

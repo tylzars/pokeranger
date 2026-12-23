@@ -418,7 +418,8 @@ Pokemon::Pokemon(PokemonSpawnParams *spawn, Map *map)
     SetCharacterObjDesc(self, 0);
     SetTouchListed(*self, 1);
     self->mTouchPriority = 4;
-    ((TPTarget &) *self).func_v2((s32) self);
+    TPTarget &base = *self;
+    base.func_v2(self);
     self->SetTouchable(1);
     switch (self->mKind) {
         case 1:
@@ -479,7 +480,7 @@ Pokemon::Pokemon(PokemonSpawnParams *spawn, Map *map)
 Pokemon::~Pokemon() {
     SegmentChain *p;
     if (mList != NULL) {
-        FreeStaggerNumber(mList, (u32) mStaggerNumber);
+        FreeStaggerNumber(mList, mStaggerNumber);
         if (mList != NULL) {
             if (mPrev != NULL) {
                 mPrev->mNext = mNext;
@@ -617,7 +618,7 @@ void DrawPokemon(Pokemon *pokemon) {
     blue *= (color & 0x7c00) >> 10;
     scaledGreen = GetDivideQuotient();
     s32 scaledBlue = FX_DivS32(blue, 31);
-    SetBillboardColor(*pokemon, (u16) ((scaledBlue << 10) | (scaledRed | (scaledGreen << 5))));
+    SetBillboardColor(*pokemon, (scaledBlue << 10) | (scaledRed | (scaledGreen << 5)));
     pokemon->mPaletteBlend.mWhiteWeights = pokemon->mUnk_40c;
     pokemon->mDrawFlags |= 0x100;
     u8 t = pokemon->mTintAlpha;

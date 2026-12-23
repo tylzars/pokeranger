@@ -34,8 +34,8 @@ void TPTargetMgr::SetHoldAfterDrag(s32 a, u8 b) {}
 
 void TPTargetMgr::StartDrag(s32 a) {}
 
-s32 TPTarget::func_v3() {
+Character *TPTarget::func_v3() {
     return 0;
 }
 
-void TPTarget::func_v2(s32 a) {}
+void TPTarget::func_v2(Character *a) {}

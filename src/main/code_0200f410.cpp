@@ -570,7 +570,8 @@ Player::Player(Unk02003260D *spawn, Map *map)
             a->SetupRide(rideKind, FALSE);
         }
         a->mCharacterFlags |= 0x10;
-        ((Unk02012ef4B *) &(TPTarget &) *a)->vfunc_08(a);
+        TPTarget &base = *a;
+        base.func_v2(a);
         a->mTouchPriority = 4;
         if (a->mKind == 1) {
             SetTouchListed(*a, 0);

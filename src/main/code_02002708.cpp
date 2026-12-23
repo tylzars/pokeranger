@@ -11,7 +11,7 @@ inline Control::~Control() {
 
 void RemoveCharacterScript(CharacterMgr *manager, Character *character) {
     BOOL active = TRUE;
-    ListNode *thread = (ListNode *) character->mScriptThread;
+    ScriptThread *thread = character->mScriptThread;
     if (thread == NULL) {
         if (character->mScriptControl == NULL) {
             active = FALSE;

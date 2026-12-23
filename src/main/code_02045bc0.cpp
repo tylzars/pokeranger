@@ -309,7 +309,7 @@ int DispatchTouch(TPTargetMgr *mgr, s32 player, Unk020346f0D *point, u32 pressed
             Vec3 pressPos;
             mgr->mPlayerStates[player].mUnk_74 = pressedHit;
             if (pressedHit != NULL) {
-                SetCharacterHandle(&mgr->mPlayerStates[player].mUnk_78, (Character *) pressedHit->func_v3());
+                SetCharacterHandle(&mgr->mPlayerStates[player].mUnk_78, pressedHit->func_v3());
                 objectPoint.mX = pressedHit->mScreenX;
                 objectPoint.mY = pressedHit->mScreenY;
                 pointCopy = objectPoint;

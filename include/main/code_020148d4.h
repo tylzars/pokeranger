@@ -718,8 +718,7 @@ typedef struct LevelRow {
 } LevelRow;
 
 typedef struct DeliveryMission {
-    /* 000 */ s8 mName;
-    /* 001 */ u8 pad_001[0x4f];
+    /* 000 */ char mName[0x50];
     /* 050 */ u32 mTitleId;
     /* 054 */ u32 mTextId;
     /* 058 */ u32 mPlaceId;

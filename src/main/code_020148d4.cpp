@@ -1922,7 +1922,7 @@ void RemoveMemberCharacter(Party *party, Character *character) {
 void MoveMemberToIndex(Party *party, Character *character, s32 targetIndex) {
     u32 i;
     PartyMember swapped;
-    if (targetIndex < 0 && (u32) targetIndex >= party->mMemberCount) {
+    if (targetIndex < 0 && targetIndex >= party->mMemberCount) {
         return;
     }
     for (i = 0; i < party->mMemberCount; i++) {
@@ -3041,10 +3041,10 @@ s32 RegisterDeliveryMission(GameData *game, DeliveryMissionFile *file) {
     ClearDataFile(&dataFile);
     LoadDataFileData(&dataFile, p, n);
     dataFileEntry = (DeliveryMission *) FindDataFileEntry(&dataFile, "scenariolist");
-    func_020d59ac(v2, func_020d579c((char *) dataFileEntry, 0x30));
+    func_020d59ac(v2, func_020d579c(dataFileEntry->mName, 0x30));
     number = 0;
     for (i = 0; i < 10; i++) {
-        s32 c = (s8) v2[i];
+        s32 c = v2[i];
         if (c < 48 || c > 57) {
             break;
         }
@@ -3052,7 +3052,7 @@ s32 RegisterDeliveryMission(GameData *game, DeliveryMissionFile *file) {
     }
     if (number - 1 >= 0 && number - 1 < 7) {
         entry = &game->mDeliveryMissions.mEntries[number - 1];
-        if (entry->mName != 0) {
+        if (entry->mName[0] != 0) {
             wasUsed = 1;
         } else {
             wasUsed = 0;

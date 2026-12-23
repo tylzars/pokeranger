@@ -9,21 +9,18 @@
 #include "main/code_02003260.h"
 #include "main/code_0209b054.h"
 
-// a link of a circular list; a NodeList holds the first and last
-struct ListNode {
-    /* 0x00 */ ListNode *mPrev;
-    /* 0x04 */ ListNode *mNext;
-};
+struct ScriptThread;
 
+// a NodeList holds the first and last of a circular list
 struct NodeList {
-    /* 0x00 */ ListNode *mFirst;
-    /* 0x04 */ ListNode *mLast;
+    /* 0x00 */ ScriptThread *mFirst;
+    /* 0x04 */ ScriptThread *mLast;
     /* 0x08 */ s32 mCount;
 };
 
-ListNode *RemoveListNode(void *mgr, NodeList *list, ListNode *node);
+ScriptThread *RemoveListNode(void *mgr, NodeList *list, ScriptThread *node);
 
-ListNode *RemoveLastListNode(void *mgr, NodeList *list);
+ScriptThread *RemoveLastListNode(void *mgr, NodeList *list);
 
 struct ScriptRecord {
     /* 0x00 */ u32 mSize;
@@ -50,13 +47,13 @@ struct ScriptMgr : public NodeList {
     /* 0x46a */ u8 pad_46a[0x2];
 };
 
-void LinkListNodeAfter(void *mgr, ListNode *prevNode, ListNode *node);
+void LinkListNodeAfter(void *mgr, ScriptThread *prevNode, ScriptThread *node);
 u32 GetScriptSize(ScriptMgr *mgr, s32 scriptId);
 u8 *GetScriptCode(ScriptMgr *mgr, s32 scriptId);
 
-ListNode *InsertListNode(void *mgr, NodeList *list, ListNode *leadNode, ListNode *trailNode);
+ScriptThread *InsertListNode(void *mgr, NodeList *list, ScriptThread *leadNode, ScriptThread *trailNode);
 
-ListNode *AppendListNode(void *mgr, NodeList *list, ListNode *node);
+ScriptThread *AppendListNode(void *mgr, NodeList *list, ScriptThread *node);
 
 struct ThreadOwnerRef : public CharacterHandle {
     ThreadOwnerRef() {
@@ -379,5 +376,5 @@ void SetThreadScript(ScriptMgr *mgr, ScriptThread *thread, s32 scriptId);
 s32 GetScriptParam(ScriptMgr *mgr, s32 index);
 s32 IsScriptThreadFinished(ScriptMgr *mgr, s32 threadNo);
 
-void StopScriptThread(ScriptMgr *mgr, ListNode *thread);
+void StopScriptThread(ScriptMgr *mgr, ScriptThread *thread);
 ScriptThread *StartScriptThread(ScriptMgr *mgr, s32 scriptId, Character *owner, u32 runByMgr);

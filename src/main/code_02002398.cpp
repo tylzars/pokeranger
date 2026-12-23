@@ -103,11 +103,11 @@ s32 TPTarget::func_v4(s32 a, s32 b) {
     return 0;
 }
 
-s32 TPTargetCharacter::func_v3() {
+Character *TPTargetCharacter::func_v3() {
     return mTouchOwner;
 }
 
-void TPTargetCharacter::func_v2(s32 a) {
+void TPTargetCharacter::func_v2(Character *a) {
     mTouchOwner = a;
 }
 
