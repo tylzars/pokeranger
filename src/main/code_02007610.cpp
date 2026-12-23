@@ -15,8 +15,8 @@ void GetCharacterLineType(CharacterHandle *handle) {
     handle->mCharacter->GetLineType();
 }
 
-void StartCharacterApproach(CharacterHandle *handle, Character *b, s32 c) {
-    handle->mCharacter->func_02002308(b, c);
+void StartCharacterApproach(CharacterHandle *handle, Character *target, s32 slotIndex) {
+    handle->mCharacter->func_02002308(target, slotIndex);
 }
 
 BOOL HasCharacterFinishedApproach(CharacterHandle *handle) {

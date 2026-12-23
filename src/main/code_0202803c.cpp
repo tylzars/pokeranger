@@ -33,8 +33,8 @@ inline Billboard::Billboard() {
     InitBillboard(this);
 }
 
-static inline BOOL IsNumberFileOpen(CompressibleFile *f) {
-    return (f->mStat & 0x10) != 0 ? TRUE : FALSE;
+static inline BOOL IsNumberFileOpen(CompressibleFile *file) {
+    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 
 void AdvanceTimeBonuses(TimeBonusMgr *views) {
@@ -110,8 +110,8 @@ s32 GetNumberOffsetY(CaptureNumberMgr *mgr) {
     return -1024;
 }
 
-static inline Vec3 GetNumberMapOrigin(Map *p) {
-    return p->mOrigin;
+static inline Vec3 GetNumberMapOrigin(Map *map) {
+    return map->mOrigin;
 }
 
 void GetNumberPosition(CaptureNumberMgr *mgr, Vec3 *outPos, Pokemon *character) {

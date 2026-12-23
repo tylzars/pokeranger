@@ -4,8 +4,8 @@
 
 #pragma optimization_level 0
 
-static inline s32 MulSpline(s32 a, s32 b) {
-    return MUL_FIXED12_ROUNDED(a, b);
+static inline s32 MulSpline(s32 value, s32 factor) {
+    return MUL_FIXED12_ROUNDED(value, factor);
 }
 
 // Point at the given time on the cubic B-spline of four points

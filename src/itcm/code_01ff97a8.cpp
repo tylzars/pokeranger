@@ -19,11 +19,11 @@
 
 #pragma thumb off
 
-static inline Vec3 FloorVecToPixel(Vec3 *p) {
+static inline Vec3 FloorVecToPixel(Vec3 *position) {
     Vec3 x;
-    x.x = p->x & -0x200;
-    x.y = p->y & -0x200;
-    x.z = p->z & -0x200;
+    x.x = position->x & -0x200;
+    x.y = position->y & -0x200;
+    x.z = position->z & -0x200;
     return x;
 }
 
@@ -31,11 +31,11 @@ struct Unk01ff97a8A : Vec3 {
     Unk01ff97a8A() {}
 };
 
-static inline Unk01ff97a8A GetDrawOffset(Player *a) {
+static inline Unk01ff97a8A GetDrawOffset(Player *character) {
     Unk01ff97a8A x;
-    x.x = a->mDrawOffsetX;
-    x.y = a->mDrawOffsetY;
-    x.z = a->mDrawOffsetZ;
+    x.x = character->mDrawOffsetX;
+    x.y = character->mDrawOffsetY;
+    x.z = character->mDrawOffsetZ;
     return x;
 }
 

@@ -3,4 +3,4 @@
 #include "types.h"
 #include "main/code_0201c9c4.h"
 
-u32 GetBlockOffset(RegionBlock *a);
+u32 GetBlockOffset(RegionBlock *block);

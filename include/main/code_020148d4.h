@@ -206,10 +206,10 @@ BOOL GetFlyingSidePosition(Party *party, s32 member, Vec3 *output);
 BOOL GetGroundSidePosition(Party *party, s32 member, Vec3 *output);
 // member index of the place behind the last member
 #define FOLLOW_MEMBER_REAR 255
-BOOL GetFollowPosition(Party *party, s32 member, Vec3 *output, u8 d, u8 groundBound, u8 sideStep);
+BOOL GetFollowPosition(Party *party, s32 member, Vec3 *output, u8 unused, u8 groundBound, u8 sideStep);
 void ResetTrail(Party *party);
 s32 GetTrailLength(Party *party);
-void AddTrailPoint(Party *party, Vec3 *position, s32 jumping, s32 onLadder, u8 e);
+void AddTrailPoint(Party *party, Vec3 *position, s32 jumping, s32 onLadder, u8 hasFlag8);
 void ClearPartyRide(Party *party);
 s32 GetPartyRideKind(Party *party);
 void SetPartyRideKind(Party *party, s32 rideKind);

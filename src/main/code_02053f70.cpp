@@ -450,13 +450,13 @@ BOOL QueueMapBgPalette(MapBg *mapBg) {
 #pragma thumb off
 
 static inline BOOL IsMapBgAnimAbsentOrHeld(BgAnimCommand *command) {
-    BOOL r = TRUE;
+    BOOL isAbsentOrHeld = TRUE;
     if (command != NULL) {
         if (command->mOpcode != 2) {
-            r = FALSE;
+            isAbsentOrHeld = FALSE;
         }
     }
-    return r;
+    return isAbsentOrHeld;
 }
 
 u8 IsMapBgFullUploadPending(MapBg *mapBg) {

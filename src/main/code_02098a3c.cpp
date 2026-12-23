@@ -540,22 +540,22 @@ void MessageWindow::RestartWithTextId(s32 textId) {
     StartMessageTextById(this, textId);
 }
 
-static inline s32 GetPrintGlyphAdvance(MessageWindow *a, s32 g) {
-    s32 h;
-    if ((a->mFlags & MESSAGE_BITMAP_PROPORTIONAL) != 0) {
-        FontData *p = a->mFont;
-        if (g < 32) {
-            h = 0;
+static inline s32 GetPrintGlyphAdvance(MessageWindow *window, s32 code) {
+    s32 width;
+    if ((window->mFlags & MESSAGE_BITMAP_PROPORTIONAL) != 0) {
+        FontData *font = window->mFont;
+        if (code < 32) {
+            width = 0;
         } else {
-            h = *(p->mWidths + g - 32);
-            if (h == 0) {
-                h = 3;
+            width = *(font->mWidths + code - 32);
+            if (width == 0) {
+                width = 3;
             }
         }
     } else {
-        h = a->mFont->mCellWidth;
+        width = window->mFont->mCellWidth;
     }
-    return h;
+    return width;
 }
 
 void MessageWindow::PrintGlyph(s32 code, s32 keepPen) {
@@ -695,9 +695,9 @@ struct MessageColorsView {
     /* 00 */ u32 mWords[3];
 };
 
-static inline s32 GetAllowedPressedKeys(InputMgr *p) {
-    Unk02001af4 *q = &p->mDirectInput;
-    return GetPressedKeys(q) & GetTouchOrKeyMask(q);
+static inline s32 GetAllowedPressedKeys(InputMgr *inputMgr) {
+    Unk02001af4 *input = &inputMgr->mDirectInput;
+    return GetPressedKeys(input) & GetTouchOrKeyMask(input);
 }
 
 void MessageWindow::ExecCodes() {
@@ -1164,31 +1164,31 @@ static inline BOOL IsFontFileOpen(CompressibleFile *file) {
 }
 
 void *FindOrLoadFontPalette(MessageWindowMgr *mgr, s32 useFirst) {
-    CompressibleFile f;
+    CompressibleFile file;
     void *data;
-    InitFile(&f);
+    InitFile(&file);
     if (useFirst != FALSE) {
         if (mgr->mFontNPalette == NULL) {
-            OpenCompressibleFile(&f, "window/msgwin_font_n.dat");
-            mgr->mFontNPalette = AllocBlock(GetFileDataSize(&f) / 2 * 2);
-            ReadFileData(&f, mgr->mFontNPalette, 0);
-            DC_FlushRange(mgr->mFontNPalette, GetFileDataSize(&f));
+            OpenCompressibleFile(&file, "window/msgwin_font_n.dat");
+            mgr->mFontNPalette = AllocBlock(GetFileDataSize(&file) / 2 * 2);
+            ReadFileData(&file, mgr->mFontNPalette, 0);
+            DC_FlushRange(mgr->mFontNPalette, GetFileDataSize(&file));
         }
         data = mgr->mFontNPalette;
-        if (IsFontFileOpen(&f) != FALSE) {
-            FS_CloseFile(&f);
+        if (IsFontFileOpen(&file) != FALSE) {
+            FS_CloseFile(&file);
         }
         return data;
     }
     if (mgr->mFontBPalette == NULL) {
-        OpenCompressibleFile(&f, "window/msgwin_font_b.dat");
-        mgr->mFontBPalette = AllocBlock(GetFileDataSize(&f) / 2 * 2);
-        ReadFileData(&f, mgr->mFontBPalette, 0);
-        DC_FlushRange(mgr->mFontBPalette, GetFileDataSize(&f));
+        OpenCompressibleFile(&file, "window/msgwin_font_b.dat");
+        mgr->mFontBPalette = AllocBlock(GetFileDataSize(&file) / 2 * 2);
+        ReadFileData(&file, mgr->mFontBPalette, 0);
+        DC_FlushRange(mgr->mFontBPalette, GetFileDataSize(&file));
     }
     data = mgr->mFontBPalette;
-    if (IsFontFileOpen(&f) != FALSE) {
-        FS_CloseFile(&f);
+    if (IsFontFileOpen(&file) != FALSE) {
+        FS_CloseFile(&file);
     }
     return data;
 }

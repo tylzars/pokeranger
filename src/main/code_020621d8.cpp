@@ -147,8 +147,8 @@ void FillHpPoint(InfoHpGaugePointObj *point, int b, int gradual) {
     point->mUnk_50 = b;
 }
 
-static inline BOOL IsHpGaugeFileOpen(CompressibleFile *f) {
-    return (f->mStat & 0x10) != 0 ? TRUE : FALSE;
+static inline BOOL IsHpGaugeFileOpen(CompressibleFile *file) {
+    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 
 inline HSN::HeapExpBuf::HeapExpBuf(u32 a)

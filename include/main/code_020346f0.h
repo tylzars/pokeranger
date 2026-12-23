@@ -793,4 +793,4 @@ Vec3 GetViewSidePoint(Pokemon *character, int farSide);
 Vec3 PickWanderPoint(Pokemon *character);
 BOOL HasRisenOutOfView(Pokemon *character);
 BOOL IsNearViewSide(Pokemon *character);
-void PickMoveTarget(Pokemon *a);
+void PickMoveTarget(Pokemon *pokemon);

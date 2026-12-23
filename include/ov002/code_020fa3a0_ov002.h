@@ -21,7 +21,7 @@ Pokemon *FindRidePokemon(Map *map);
 void StopPartyRide(s32 playerIndex, Vec3 pos, u8 isAnimated, u8 keepsPokemon);
 void StartPartyRide(s32 playerIndex, Character *character);
 s32 IsPlayerControlDone(s32 playerIndex);
-void RunPlayerInCurve(s32 playerIndex, Vec3 *b);
+void RunPlayerInCurve(s32 playerIndex, Vec3 *unusedPos);
 void RunPlayerToOffsetZ(s32 playerIndex, Vec3 *pos);
 void RunPlayerToOffsetX(s32 playerIndex, Vec3 *pos);
 void WalkPlayerForward(s32 playerIndex);

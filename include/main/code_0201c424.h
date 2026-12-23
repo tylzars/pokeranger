@@ -34,7 +34,7 @@ MissionState *ReleaseMissionState(MissionState *state);
 void SaveMissionState(MissionState *state, SaveData *save);
 s32 DirectionToAngle(s32 direction);
 Map *CreateMissionMap(MissionState *state);
-s32 func_0201c43c(MissionState *a);
+s32 func_0201c43c(MissionState *state);
 void UpdateMissionScripts(MissionState *state);
 
 struct MissionInfo {

@@ -359,18 +359,18 @@ void RestoreCharacter(SaveData *saved, u32 entryIndex, Character *character) {
             flags &= ~0x200;
             hadBit9 = TRUE;
         }
-        Pokemon *p = (Pokemon *) character;
-        p->mPokemonFlags = flags;
-        p->ApplyPokemonFlags(p->mPokemonFlags);
+        Pokemon *pokemon = (Pokemon *) character;
+        pokemon->mPokemonFlags = flags;
+        pokemon->ApplyPokemonFlags(pokemon->mPokemonFlags);
     } else if (kind == 4) {
         u32 flags = *(u32 *) &saved->mMapState.mUnk_0018[entryIndex].mKindValue;
         if ((flags & 0x200) != 0) {
             flags &= ~0x200;
             hadBit9 = TRUE;
         }
-        Pokemon *p = (Pokemon *) character;
-        p->mPokemonFlags = flags;
-        p->ApplyPokemonFlags(p->mPokemonFlags);
+        Pokemon *pokemon = (Pokemon *) character;
+        pokemon->mPokemonFlags = flags;
+        pokemon->ApplyPokemonFlags(pokemon->mPokemonFlags);
     } else if (kind == 5) {
         character->SetHelpDoneScriptId(*(u32 *) &saved->mMapState.mUnk_0018[entryIndex].mKindValue);
     }

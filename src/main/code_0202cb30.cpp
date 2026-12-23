@@ -622,9 +622,9 @@ void DrawPokemon(Pokemon *pokemon) {
     SetBillboardColor(*pokemon, (scaledBlue << 10) | (scaledRed | (scaledGreen << 5)));
     pokemon->mPaletteBlend.mWhiteWeights = pokemon->mUnk_40c;
     pokemon->mDrawFlags |= 0x100;
-    u8 t = pokemon->mTintAlpha;
+    u8 tintAlpha = pokemon->mTintAlpha;
     pokemon->mPaletteBlend.mTintColor = pokemon->mTintColor;
-    pokemon->mPaletteBlend.mTintWeight = t;
+    pokemon->mPaletteBlend.mTintWeight = tintAlpha;
     pokemon->mDrawFlags |= 0x100;
     if (pokemon->mToonShaded != 0) {
         reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcffd) | 2;

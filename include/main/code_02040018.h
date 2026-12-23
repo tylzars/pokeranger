@@ -61,18 +61,18 @@ struct MapObjectSpawnParams {
     /* 12 */ s16 mSpawnId;
 };
 
-u16 GetCharacterEffectFlags(Pokemon *a);
+u16 GetCharacterEffectFlags(Pokemon *pokemon);
 void SpawnCharacterEffect(Unk0206a318C *handle, Pokemon *character, u32 effectId, Vec3 *position, Vec3 *direction,
                           Vec3 *offset, u16 duration);
 struct Yakumono;
 Yakumono *SpawnYakumonoFromCharacter(Pokemon *character, int yakumonoId, Vec3 *position);
 Pokemon *SpawnPokemonFromCharacter(Pokemon *character, int species, Vec3 *position, int heading);
-BOOL IsSpecies231Or233Or235Captured(Pokemon *a);
-void RequestStopFollowing(Pokemon *a);
-BOOL IsNotInHiddenWait(Pokemon *a);
-BOOL ShouldLeaveMap(Pokemon *a);
-BOOL IsFlyingOrGrounded(Pokemon *a);
+BOOL IsSpecies231Or233Or235Captured(Pokemon *pokemon);
+void RequestStopFollowing(Pokemon *pokemon);
+BOOL IsNotInHiddenWait(Pokemon *pokemon);
+BOOL ShouldLeaveMap(Pokemon *pokemon);
+BOOL IsFlyingOrGrounded(Pokemon *pokemon);
 BOOL IsFullyInView(Pokemon *character);
 BOOL IsHeadingOutOfView(Pokemon *character);
 BOOL FindLineEndInSight(Pokemon *character, Vec3 *outPosition, s32 *outHeading, s32 *outDistance);
-Vec3 GetPointPastFocus(Pokemon *a);
+Vec3 GetPointPastFocus(Pokemon *pokemon);

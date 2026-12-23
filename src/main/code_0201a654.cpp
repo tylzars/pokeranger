@@ -64,14 +64,14 @@ s32 func_0201b088(MissionData *data) {
     return 0;
 }
 
-void func_0201afe4(MissionData *data, s32 b, s32 c) {
+void func_0201afe4(MissionData *data, s32 playerIndex, s32 mapId) {
     char path[64];
     char scriptPath[64];
     char paramPath[64];
 
     UnloadMissionFile(data);
     data->mMissionId = 0x1000;
-    func_0201a904(gMissionData, b, c, path, scriptPath, paramPath);
+    func_0201a904(gMissionData, playerIndex, mapId, path, scriptPath, paramPath);
     if (strlen((const u8 *) path) != 0) {
         func_020d59ac(data->mFilePath, data_020e5224);
         func_020d5918(data->mFilePath, path);
@@ -305,14 +305,14 @@ s32 FindYakuHelpDoneScriptId(MissionData *data, Yakumono *yakumono) {
     return 0;
 }
 
-s32 func_0201a904(MissionData *data, s32 b, s32 c, char *path, char *scriptPath, char *paramPath) {
+s32 func_0201a904(MissionData *data, s32 playerIndex, s32 mapId, char *path, char *scriptPath, char *paramPath) {
     func_020d59ac(path, gEmptyPathString);
     func_020d59ac(scriptPath, gEmptyPathString);
     func_020d59ac(paramPath, gEmptyPathString);
     return 1;
 }
 
-BOOL func_0201a8a8(MissionData *data, s32 b, s32 c, s32 d) {
+BOOL func_0201a8a8(MissionData *data, s32 playerIndex, s32 mapId, s32 newMapId) {
     char path[64];
     char scriptPath[64];
     char paramPath[64];
@@ -320,8 +320,8 @@ BOOL func_0201a8a8(MissionData *data, s32 b, s32 c, s32 d) {
     char otherScriptPath[64];
     char otherParamPath[64];
 
-    func_0201a904(data, b, c, path, scriptPath, paramPath);
-    func_0201a904(data, b, d, otherPath, otherScriptPath, otherParamPath);
+    func_0201a904(data, playerIndex, mapId, path, scriptPath, paramPath);
+    func_0201a904(data, playerIndex, newMapId, otherPath, otherScriptPath, otherParamPath);
     return func_020d580c(path, otherPath) != 0 || func_020d580c(scriptPath, otherScriptPath) != 0 ||
            func_020d580c(paramPath, otherParamPath) != 0;
 }

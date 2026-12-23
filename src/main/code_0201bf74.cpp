@@ -4,83 +4,83 @@
 
 #pragma thumb on
 
-BOOL IsPointInTrigger(MissionState *p0, AreaTrigger *trigger, Vec3 *origin, Vec3 *point) {
-    Vec3 a;
-    Vec3 b;
-    Vec3 c;
-    Vec3 d;
-    Vec3 e;
-    Vec3 f1;
-    Vec3 g1;
-    Vec3 h1;
-    Vec3 i1;
-    Vec3 f2;
-    Vec3 g2;
-    Vec3 h2;
-    Vec3 i2;
-    Vec3 f3;
-    Vec3 g3;
-    Vec3 h3;
-    Vec3 i3;
-    Vec3 f4;
-    Vec3 g4;
-    Vec3 h4;
-    Vec3 i4;
-    a.x = a.y = a.z = 0;
-    b.x = b.y = b.z = 0;
-    c.x = c.y = c.z = 0;
-    d.x = d.y = d.z = 0;
-    e.x = e.y = e.z = 0;
-    e.x = origin->x + (trigger->mCorners[0] << 9);
-    e.y = origin->y;
-    e.z = origin->z + (trigger->mCorners[1] << 9);
-    c.x = origin->x + (trigger->mCorners[2] << 9);
-    c.y = origin->y;
-    c.z = origin->z + (trigger->mCorners[3] << 9);
-    g1 = c;
-    f1 = *SubtractFromVec(&g1, e);
-    CopyVec(&a, &f1);
-    i1 = *point;
-    h1 = *SubtractFromVec(&i1, e);
-    CopyVec(&b, &h1);
-    VEC_CrossProduct(&b, &a, &b);
-    if (b.y < 0) {
+BOOL IsPointInTrigger(MissionState *missionState, AreaTrigger *trigger, Vec3 *origin, Vec3 *point) {
+    Vec3 side;
+    Vec3 sideCross;
+    Vec3 secondOrFourthCorner;
+    Vec3 thirdCorner;
+    Vec3 firstCorner;
+    Vec3 firstEdge;
+    Vec3 firstEnd;
+    Vec3 firstOffset;
+    Vec3 firstPoint;
+    Vec3 secondEdge;
+    Vec3 secondEnd;
+    Vec3 secondOffset;
+    Vec3 secondPoint;
+    Vec3 thirdEdge;
+    Vec3 thirdEnd;
+    Vec3 thirdOffset;
+    Vec3 thirdPoint;
+    Vec3 lastEdge;
+    Vec3 lastEnd;
+    Vec3 lastOffset;
+    Vec3 lastPoint;
+    side.x = side.y = side.z = 0;
+    sideCross.x = sideCross.y = sideCross.z = 0;
+    secondOrFourthCorner.x = secondOrFourthCorner.y = secondOrFourthCorner.z = 0;
+    thirdCorner.x = thirdCorner.y = thirdCorner.z = 0;
+    firstCorner.x = firstCorner.y = firstCorner.z = 0;
+    firstCorner.x = origin->x + (trigger->mCorners[0] << 9);
+    firstCorner.y = origin->y;
+    firstCorner.z = origin->z + (trigger->mCorners[1] << 9);
+    secondOrFourthCorner.x = origin->x + (trigger->mCorners[2] << 9);
+    secondOrFourthCorner.y = origin->y;
+    secondOrFourthCorner.z = origin->z + (trigger->mCorners[3] << 9);
+    firstEnd = secondOrFourthCorner;
+    firstEdge = *SubtractFromVec(&firstEnd, firstCorner);
+    CopyVec(&side, &firstEdge);
+    firstPoint = *point;
+    firstOffset = *SubtractFromVec(&firstPoint, firstCorner);
+    CopyVec(&sideCross, &firstOffset);
+    VEC_CrossProduct(&sideCross, &side, &sideCross);
+    if (sideCross.y < 0) {
         return FALSE;
     }
-    d.x = origin->x + (trigger->mCorners[4] << 9);
-    d.y = origin->y;
-    d.z = origin->z + (trigger->mCorners[5] << 9);
-    g2 = d;
-    f2 = *SubtractFromVec(&g2, c);
-    CopyVec(&a, &f2);
-    i2 = *point;
-    h2 = *SubtractFromVec(&i2, c);
-    CopyVec(&b, &h2);
-    VEC_CrossProduct(&b, &a, &b);
-    if (b.y < 0) {
+    thirdCorner.x = origin->x + (trigger->mCorners[4] << 9);
+    thirdCorner.y = origin->y;
+    thirdCorner.z = origin->z + (trigger->mCorners[5] << 9);
+    secondEnd = thirdCorner;
+    secondEdge = *SubtractFromVec(&secondEnd, secondOrFourthCorner);
+    CopyVec(&side, &secondEdge);
+    secondPoint = *point;
+    secondOffset = *SubtractFromVec(&secondPoint, secondOrFourthCorner);
+    CopyVec(&sideCross, &secondOffset);
+    VEC_CrossProduct(&sideCross, &side, &sideCross);
+    if (sideCross.y < 0) {
         return FALSE;
     }
-    c.x = origin->x + (trigger->mCorners[6] << 9);
-    c.y = origin->y;
-    c.z = origin->z + (trigger->mCorners[7] << 9);
-    g3 = c;
-    f3 = *SubtractFromVec(&g3, d);
-    CopyVec(&a, &f3);
-    i3 = *point;
-    h3 = *SubtractFromVec(&i3, d);
-    CopyVec(&b, &h3);
-    VEC_CrossProduct(&b, &a, &b);
-    if (b.y < 0) {
+    secondOrFourthCorner.x = origin->x + (trigger->mCorners[6] << 9);
+    secondOrFourthCorner.y = origin->y;
+    secondOrFourthCorner.z = origin->z + (trigger->mCorners[7] << 9);
+    thirdEnd = secondOrFourthCorner;
+    thirdEdge = *SubtractFromVec(&thirdEnd, thirdCorner);
+    CopyVec(&side, &thirdEdge);
+    thirdPoint = *point;
+    thirdOffset = *SubtractFromVec(&thirdPoint, thirdCorner);
+    CopyVec(&sideCross, &thirdOffset);
+    VEC_CrossProduct(&sideCross, &side, &sideCross);
+    if (sideCross.y < 0) {
         return FALSE;
     }
-    g4 = e;
-    f4 = *SubtractFromVec(&g4, c);
-    CopyVec(&a, &f4);
-    i4 = *point;
-    h4 = *SubtractFromVec(&i4, c);
-    CopyVec(&b, &h4);
-    VEC_CrossProduct(&b, &a, &b);
-    if (b.y < 0) {
+    lastEnd = firstCorner;
+    lastEdge = *SubtractFromVec(&lastEnd, secondOrFourthCorner);
+    CopyVec(&side, &lastEdge);
+    lastPoint = *point;
+    lastOffset = *SubtractFromVec(&lastPoint, secondOrFourthCorner);
+    CopyVec(&sideCross, &lastOffset);
+    VEC_CrossProduct(&sideCross, &side, &sideCross);
+    if (sideCross.y < 0) {
         return FALSE;
     }
     return TRUE;

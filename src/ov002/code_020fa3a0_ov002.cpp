@@ -1311,25 +1311,25 @@ static inline void CopyWordsToVec(Vec3 *dest, const Unk020ffd24A &words) {
 BOOL IsTouchPathBlocked(s32 playerIndex, Unk020346f0D *touchPos, Character *character) {
     MapMgr *mapMgr = gMapMgr;
     Map *map;
-    Vec3 v;
+    Vec3 targetPos;
     Unk020ffd24A playerPos;
-    Vec3 e;
-    Vec3 s;
+    Vec3 toTarget;
+    Vec3 samplePos;
     s32 i;
     s32 distance;
-    s32 f;
-    s32 h;
+    s32 isTargetBlocked;
+    s32 wasBlocked;
     s32 k;
     if (mapMgr->mMainCamera != 0) {
-        Vec3Result w = GetCameraLookAt(mapMgr->mMainCamera);
-        Unk020ffd24A v1;
-        Vec3 u;
-        Vec3 g;
-        Vec3 g1;
-        Vec3 g2;
-        Vec3 t;
+        Vec3Result viewPoint = GetCameraLookAt(mapMgr->mMainCamera);
+        Unk020ffd24A targetWords;
+        Vec3 fromPos;
+        Vec3 sampleOffset;
+        Vec3 scaledToTarget;
+        Vec3 targetCopy;
+        Vec3 touchMapPos;
         for (i = 0; i < 4; i++) {
-            if (mapMgr->mMaps[i] != 0 && mapMgr->mMaps[i]->ContainsPoint(&w) != 0) {
+            if (mapMgr->mMaps[i] != 0 && mapMgr->mMaps[i]->ContainsPoint(&viewPoint) != 0) {
                 map = mapMgr->mMaps[i];
                 goto found;
             }
@@ -1338,43 +1338,43 @@ BOOL IsTouchPathBlocked(s32 playerIndex, Unk020346f0D *touchPos, Character *char
     found:
         if (map != 0) {
             if (character != 0) {
-                v = *character->GetPosition();
+                targetPos = *character->GetPosition();
             } else {
-                t.x = map->mOrigin.x + (map->mLookAtInMap.x + ((touchPos->mX - 0x80) << 9));
-                t.y = 0;
-                t.z = map->mOrigin.y + (map->mLookAtInMap.z + ((touchPos->mY - 0x60) << 9));
-                v1 = *(Unk020ffd24A *) &t;
-                v.x = v1.mUnk_00[0];
-                v.y = v1.mUnk_00[1];
-                v.z = v1.mUnk_00[2];
+                touchMapPos.x = map->mOrigin.x + (map->mLookAtInMap.x + ((touchPos->mX - 0x80) << 9));
+                touchMapPos.y = 0;
+                touchMapPos.z = map->mOrigin.y + (map->mLookAtInMap.z + ((touchPos->mY - 0x60) << 9));
+                targetWords = *(Unk020ffd24A *) &touchMapPos;
+                targetPos.x = targetWords.mUnk_00[0];
+                targetPos.y = targetWords.mUnk_00[1];
+                targetPos.z = targetWords.mUnk_00[2];
             }
             playerPos = *(Unk020ffd24A *) GetPlayerCharacter(&gGameData->mParties[playerIndex])->GetPosition();
-            e = v;
-            CopyWordsToVec(&u, playerPos);
-            SubtractFromVec(&e, u);
-            e.y = 0;
-            distance = GetVecLengthXZ(&e);
+            toTarget = targetPos;
+            CopyWordsToVec(&fromPos, playerPos);
+            SubtractFromVec(&toTarget, fromPos);
+            toTarget.y = 0;
+            distance = GetVecLengthXZ(&toTarget);
             if (distance > 0x800) {
-                f = GetMapNonFlowCollisionBitsAt(&v, 2) != 0 ? 1 : 0;
-                h = 0;
-                NormalizeVec(&e);
+                isTargetBlocked = GetMapNonFlowCollisionBitsAt(&targetPos, 2) != 0 ? 1 : 0;
+                wasBlocked = 0;
+                NormalizeVec(&toTarget);
                 k = 0x800;
                 for (;;) {
-                    CopyWordsToVec(&s, playerPos);
+                    CopyWordsToVec(&samplePos, playerPos);
                     if (k < distance) {
-                        g1 = e;
-                        g = *ScaleVec(&g1, k);
-                        AddToVec(&s, g);
+                        scaledToTarget = toTarget;
+                        sampleOffset = *ScaleVec(&scaledToTarget, k);
+                        AddToVec(&samplePos, sampleOffset);
                     } else {
-                        g2 = v;
-                        CopyVec(&s, &g2);
+                        targetCopy = targetPos;
+                        CopyVec(&samplePos, &targetCopy);
                     }
-                    if (GetMapNonFlowCollisionBitsAt(&s, 2) != 0) {
-                        if (f == 0) {
+                    if (GetMapNonFlowCollisionBitsAt(&samplePos, 2) != 0) {
+                        if (isTargetBlocked == 0) {
                             return 1;
                         }
-                        h = 1;
-                    } else if (h != 0 && f != 0) {
+                        wasBlocked = 1;
+                    } else if (wasBlocked != 0 && isTargetBlocked != 0) {
                         return 1;
                     }
                     if (k > distance) {
@@ -2394,29 +2394,29 @@ void FieldPlayer::ClearSelectionsIfIdle(s32 mode) {
 }
 
 void TurnPlayerTo(s32 playerIndex, Character *character) {
-    Vec3 s;
-    Vec3 t;
+    Vec3 fromPos;
+    Vec3 toTarget;
     Player *playerCharacter = GetPlayerCharacter(&gGameData->mParties[playerIndex]);
-    s = *playerCharacter->GetPosition();
-    t = *character->GetPosition();
-    SubtractFromVec(&t, s);
-    if (IsZeroVec(&t) == 0) {
-        NormalizeVec(&t);
-        playerCharacter->SetHeading(FX_Atan2(-t.x, -t.z));
+    fromPos = *playerCharacter->GetPosition();
+    toTarget = *character->GetPosition();
+    SubtractFromVec(&toTarget, fromPos);
+    if (IsZeroVec(&toTarget) == 0) {
+        NormalizeVec(&toTarget);
+        playerCharacter->SetHeading(FX_Atan2(-toTarget.x, -toTarget.z));
     }
     SetKeepTurnedControl(gCharacterMgr, playerCharacter, character, 0x3244);
 }
 
 void RunPlayerTo(s32 playerIndex, Vec3 *pos) {
-    Vec3 s;
-    Vec3 t;
+    Vec3 fromPos;
+    Vec3 toTarget;
     Player *playerCharacter = GetPlayerCharacter(&gGameData->mParties[playerIndex]);
-    s = *playerCharacter->GetPosition();
-    t = *pos;
-    SubtractFromVec(&t, s);
-    if (IsZeroVec(&t) == 0) {
-        NormalizeVec(&t);
-        playerCharacter->SetHeading(FX_Atan2(-t.x, -t.z));
+    fromPos = *playerCharacter->GetPosition();
+    toTarget = *pos;
+    SubtractFromVec(&toTarget, fromPos);
+    if (IsZeroVec(&toTarget) == 0) {
+        NormalizeVec(&toTarget);
+        playerCharacter->SetHeading(FX_Atan2(-toTarget.x, -toTarget.z));
     }
     SetRunControl(gCharacterMgr, playerCharacter, pos);
 }
@@ -2426,46 +2426,46 @@ void SetPlayerProbeDisabled(s32 playerIndex, u8 disabled) {
 }
 
 void WalkPlayerForward(s32 playerIndex) {
-    Vec3 v;
-    Vec3 t;
-    s32 r;
+    Vec3 goal;
+    Vec3 playerPos;
+    s32 heading;
     Player *playerCharacter;
     playerCharacter = GetPlayerCharacter(&gGameData->mParties[playerIndex]);
-    v.z = 0;
-    v.y = 0;
-    v.x = 0;
-    r = playerCharacter->GetHeading();
-    v.x = r >= 0 ? gSinCosTable[(((r << 16) / 0x6488 & 0xffff) >> 4) * 2]
-                 : -gSinCosTable[(((-r << 16) / 0x6488 & 0xffff) >> 4) * 2];
-    v.y = 0;
-    if (r < 0) {
-        r = -r;
+    goal.z = 0;
+    goal.y = 0;
+    goal.x = 0;
+    heading = playerCharacter->GetHeading();
+    goal.x = heading >= 0 ? gSinCosTable[(((heading << 16) / 0x6488 & 0xffff) >> 4) * 2]
+                          : -gSinCosTable[(((-heading << 16) / 0x6488 & 0xffff) >> 4) * 2];
+    goal.y = 0;
+    if (heading < 0) {
+        heading = -heading;
     }
-    v.z = gSinCosTable[(((r << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
-    v.y = 0;
-    if (v.x != 0 || v.z != 0) {
-        ResizeVec(&v, 0x4000);
+    goal.z = gSinCosTable[(((heading << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
+    goal.y = 0;
+    if (goal.x != 0 || goal.z != 0) {
+        ResizeVec(&goal, 0x4000);
     }
-    t = *playerCharacter->GetPosition();
-    AddToVec(&v, t);
-    SetWalkControl(gCharacterMgr, playerCharacter, &v);
+    playerPos = *playerCharacter->GetPosition();
+    AddToVec(&goal, playerPos);
+    SetWalkControl(gCharacterMgr, playerCharacter, &goal);
 }
 
 void RunPlayerToOffsetX(s32 playerIndex, Vec3 *pos) {
     Player *playerCharacter = GetPlayerCharacter(&gGameData->mParties[playerIndex]);
-    Vec3 v = *pos;
-    v.x += 0x14000;
-    SetRunControl(gCharacterMgr, playerCharacter, &v);
+    Vec3 goal = *pos;
+    goal.x += 0x14000;
+    SetRunControl(gCharacterMgr, playerCharacter, &goal);
 }
 
 void RunPlayerToOffsetZ(s32 playerIndex, Vec3 *pos) {
     Player *playerCharacter = GetPlayerCharacter(&gGameData->mParties[playerIndex]);
-    Vec3 v = *pos;
-    v.z += 0x14000;
-    SetRunControl(gCharacterMgr, playerCharacter, &v);
+    Vec3 goal = *pos;
+    goal.z += 0x14000;
+    SetRunControl(gCharacterMgr, playerCharacter, &goal);
 }
 
-void RunPlayerInCurve(s32 playerIndex, Vec3 *b) {
+void RunPlayerInCurve(s32 playerIndex, Vec3 *unusedPos) {
     SetRunCurveControl(gCharacterMgr, GetPlayerCharacter(&gGameData->mParties[playerIndex]), -0x1922, -0x3ed5, 0x50);
 }
 
@@ -2515,10 +2515,10 @@ void StopPartyRide(s32 playerIndex, Vec3 pos, u8 isAnimated, u8 keepsPokemon) {
 }
 
 Pokemon *FindRidePokemon(Map *map) {
-    Pokemon *q = map->GetPokemonList()->mFirst;
+    Pokemon *pokemon = map->GetPokemonList()->mFirst;
     s32 rideKind;
-    while (q != 0) {
-        s32 species = q->GetCharacterId();
+    while (pokemon != 0) {
+        s32 species = pokemon->GetCharacterId();
         if (species == 0x38) {
             rideKind = 1;
         } else if (species == 0x39) {
@@ -2528,10 +2528,10 @@ Pokemon *FindRidePokemon(Map *map) {
         } else {
             rideKind = 0;
         }
-        if (rideKind != 0 && q->mKind == 0) {
-            return q;
+        if (rideKind != 0 && pokemon->mKind == 0) {
+            return pokemon;
         }
-        q = q->mNext;
+        pokemon = pokemon->mNext;
     }
     return 0;
 }

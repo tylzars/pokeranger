@@ -152,5 +152,5 @@ void DrawWarningTitleBillboardPartScaled(WarningTitleBillboard *billboard, s32 l
 void DrawWarningTitleBillboardPart(WarningTitleBillboard *billboard, s32 left, s16 top, s32 right, s16 bottom, s32 x,
                                    s32 y, s32 z);
 
-s16 WarningTitleSin(s32 a);
-s16 WarningTitleCos(s32 a);
+s16 WarningTitleSin(s32 angle);
+s16 WarningTitleCos(s32 angle);

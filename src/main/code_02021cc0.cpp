@@ -455,7 +455,8 @@ void SpawnCyanLineParticles(CaptureLine *line, Vec3 *mapPos) {
 }
 
 // Spawns the effect of a capture line mode number; numbers without one spawn nothing
-void SpawnCaptureLineTypeEffect(CaptureLine *captureLine, Character *character, Vec3 *position, s32 type, s32 e) {
+void SpawnCaptureLineTypeEffect(CaptureLine *captureLine, Character *character, Vec3 *position, s32 type,
+                                s32 duration) {
     s32 effectId = 0;
     switch (type) {
         case 2:
@@ -493,7 +494,7 @@ void SpawnCaptureLineTypeEffect(CaptureLine *captureLine, Character *character, 
             break;
     }
     if (effectId != 0) {
-        SpawnLineTypeEffect(captureLine, character, effectId, position, type, e);
+        SpawnLineTypeEffect(captureLine, character, effectId, position, type, duration);
     }
 }
 
@@ -671,28 +672,28 @@ void DrawLineParticles(LineParticle *particles, s32 count, s32 frame) {
     s32 i;
     s32 posX;
     s32 k;
-    s32 l;
-    s32 m;
-    s32 n;
-    s32 o;
-    s32 p;
-    s32 q;
-    s32 r;
-    s32 s;
+    s32 firstSin;
+    s32 angleIndex;
+    s32 thirdAngleIndex;
+    s32 secondAngleIndex;
+    s32 secondCos;
+    s32 secondSin;
+    s32 thirdCos;
+    s32 thirdSin;
     s32 posY;
     s32 size;
     s32 color;
     s32 kind;
-    m = (frame << 13 & 0xffff) >> 4 << 1;
-    o = ((frame << 13) + 0x5555 & 0xffff) >> 4 << 1;
-    n = ((frame << 13) + 0xaaaa & 0xffff) >> 4 << 1;
+    angleIndex = (frame << 13 & 0xffff) >> 4 << 1;
+    secondAngleIndex = ((frame << 13) + 0x5555 & 0xffff) >> 4 << 1;
+    thirdAngleIndex = ((frame << 13) + 0xaaaa & 0xffff) >> 4 << 1;
     reg_G3_TEXIMAGE_PARAM = 0x20000000;
-    k = gSinCosTable[m + 1];
-    l = gSinCosTable[m];
-    p = gSinCosTable[o + 1];
-    q = gSinCosTable[o];
-    r = gSinCosTable[n + 1];
-    s = gSinCosTable[n];
+    k = gSinCosTable[angleIndex + 1];
+    firstSin = gSinCosTable[angleIndex];
+    secondCos = gSinCosTable[secondAngleIndex + 1];
+    secondSin = gSinCosTable[secondAngleIndex];
+    thirdCos = gSinCosTable[thirdAngleIndex + 1];
+    thirdSin = gSinCosTable[thirdAngleIndex];
     for (i = 0; i < count; i++) {
         LineParticle *particle;
         kind = particles[i].mKind;
@@ -729,23 +730,25 @@ void DrawLineParticles(LineParticle *particles, s32 count, s32 frame) {
                 reg_G3_POLYGON_ATTR = 0x031e00c0;
                 reg_G3_COLOR = color;
                 reg_G3_BEGIN_VTXS = 0;
-                reg_G3_VTX_16 = PACK_HALFWORDS_S16(posX + (s16) (l * size >> 12), posY + (s16) (k * size >> 12));
+                reg_G3_VTX_16 = PACK_HALFWORDS_S16(posX + (s16) (firstSin * size >> 12), posY + (s16) (k * size >> 12));
                 reg_G3_VTX_16 = 0xfc00;
-                reg_G3_VTX_XY = PACK_HALFWORDS_S16(posX + (s16) (q * size >> 12), posY + (s16) (p * size >> 12));
-                reg_G3_VTX_XY = PACK_HALFWORDS_S16(posX + (s16) (s * size >> 12), posY + (s16) (r * size >> 12));
+                reg_G3_VTX_XY =
+                    PACK_HALFWORDS_S16(posX + (s16) (secondSin * size >> 12), posY + (s16) (secondCos * size >> 12));
+                reg_G3_VTX_XY =
+                    PACK_HALFWORDS_S16(posX + (s16) (thirdSin * size >> 12), posY + (s16) (thirdCos * size >> 12));
                 reg_G3_END_VTXS = 0;
                 break;
             case 10:
             case 11:
-                m = (particle->mAngle & 0xffff) >> 4 << 1;
+                angleIndex = (particle->mAngle & 0xffff) >> 4 << 1;
                 reg_G3_POLYGON_ATTR = 0x031700c0;
                 reg_G3_COLOR = color;
                 reg_G3_MTX_PUSH = 0;
                 reg_G3_MTX_TRANS = posX;
                 reg_G3_MTX_TRANS = posY;
                 reg_G3_MTX_TRANS = -1024;
-                s32 x = gSinCosTable[m + 1];
-                s32 y = gSinCosTable[m];
+                s32 x = gSinCosTable[angleIndex + 1];
+                s32 y = gSinCosTable[angleIndex];
                 MultRotationX(y, x);
                 MultRotationY(y, x);
                 reg_G3_BEGIN_VTXS = 0;
@@ -1009,14 +1012,15 @@ void SpawnBrokenLineParticles(CaptureLine *line) {
             s32 endX = (s16) ((line->mPoints[i].mSignedX - 128) << 5);
             s32 endY = (s16) ((line->mPoints[i].mSignedY - 96) << 5);
             s32 angle = FX_Atan2(startX - endX, startY - endY);
-            s32 o;
+            s32 sine;
             if (angle >= 0) {
-                o = gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
+                sine = gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
             } else {
-                o = -gSinCosTable[(((-angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
+                sine = -gSinCosTable[(((-angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
             }
-            s32 p = -(o << 5);
-            s32 q = -(gSinCosTable[((((angle < 0 ? -angle : angle) << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] << 5);
+            s32 incrementX = -(sine << 5);
+            s32 incrementY =
+                -(gSinCosTable[((((angle < 0 ? -angle : angle) << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] << 5);
             s32 x = startX << 12;
             s32 y = startY << 12;
             angle += 0x1922;
@@ -1029,17 +1033,17 @@ void SpawnBrokenLineParticles(CaptureLine *line) {
             if (angle <= -0x3244) {
                 angle += 0x6488;
             }
-            s32 f;
+            s32 sideSine;
             if (angle >= 0) {
-                f = gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
+                sideSine = gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
             } else {
-                f = -gSinCosTable[(((-angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
+                sideSine = -gSinCosTable[(((-angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
             }
-            s32 r = -(f << 14) >> 12;
+            s32 offsetX = -(sideSine << 14) >> 12;
             if (angle < 0) {
                 angle = -angle;
             }
-            s32 s = -(gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] << 14) >> 12;
+            s32 offsetY = -(gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] << 14) >> 12;
             s32 kind = 1;
             if (line->mHitStrength > 0) {
                 if (line->mHitStrength <= 4) {
@@ -1048,26 +1052,28 @@ void SpawnBrokenLineParticles(CaptureLine *line) {
                     kind = 3;
                 }
             }
-            s32 c0 = s << 3 >> 12;
-            s32 c1 = r << 3 >> 12;
-            s32 c2 = -s << 3 >> 12;
-            s32 c3 = -r << 3 >> 12;
+            s32 velocityY = offsetY << 3 >> 12;
+            s32 velocityX = offsetX << 3 >> 12;
+            s32 otherVelocityY = -offsetY << 3 >> 12;
+            s32 otherVelocityX = -offsetX << 3 >> 12;
             while (pos <= nextLength) {
                 pos += 0x1000;
-                x += p;
-                y += q;
+                x += incrementX;
+                y += incrementY;
                 if (pos >= nextMark) {
                     nextMark += 0x4000;
                     walked -= 0x4000;
-                    s32 w = line->mHitScreenPos.x - ((x >> 17) + 128);
-                    s32 b = line->mHitScreenPos.z - ((y >> 17) + 96);
-                    u8 c = (u16) (FX_Sqrt((w * w + b * b) << 12) >> 12) >> 3;
+                    s32 hitDeltaX = line->mHitScreenPos.x - ((x >> 17) + 128);
+                    s32 hitDeltaY = line->mHitScreenPos.z - ((y >> 17) + 96);
+                    u8 delay = (u16) (FX_Sqrt((hitDeltaX * hitDeltaX + hitDeltaY * hitDeltaY) << 12) >> 12) >> 3;
                     if (side != 0) {
-                        if (SpawnLineParticle(line, kind, x + r >> 12, y + s >> 12, c1, c0, c) == -1) {
+                        if (SpawnLineParticle(line, kind, x + offsetX >> 12, y + offsetY >> 12, velocityX, velocityY,
+                                              delay) == -1) {
                             break;
                         }
                     } else {
-                        if (SpawnLineParticle(line, kind, x - r >> 12, y - s >> 12, c3, c2, c) == -1) {
+                        if (SpawnLineParticle(line, kind, x - offsetX >> 12, y - offsetY >> 12, otherVelocityX,
+                                              otherVelocityY, delay) == -1) {
                             break;
                         }
                     }
@@ -2116,19 +2122,19 @@ void UpdateLineMosaic(CaptureLine *line) {
 
 // Where the line crosses itself, stores the closed part as a loop and cuts it off.
 void AddLineLoopAtCrossing(CaptureLine *line) {
-    s32 n = line->mHeadIndex;
-    if (n >= 2) {
-        s32 x = line->mPoints[n].mSignedX;
-        s32 y = line->mPoints[n].mSignedY;
-        s32 p = line->mPoints[n - 1].mSignedX;
-        s32 q = line->mPoints[n - 1].mSignedY;
-        s32 v2 = x - p;
-        s32 v1 = y - q;
-        s32 length = FX_Sqrt((v2 * v2 + v1 * v1) << 12) >> 12;
+    s32 newestIndex = line->mHeadIndex;
+    if (newestIndex >= 2) {
+        s32 x = line->mPoints[newestIndex].mSignedX;
+        s32 y = line->mPoints[newestIndex].mSignedY;
+        s32 prevX = line->mPoints[newestIndex - 1].mSignedX;
+        s32 prevY = line->mPoints[newestIndex - 1].mSignedY;
+        s32 deltaX = x - prevX;
+        s32 deltaY = y - prevY;
+        s32 length = FX_Sqrt((deltaX * deltaX + deltaY * deltaY) << 12) >> 12;
         s32 i;
         if (length != 0) {
-            s32 unitX = FX_DivS32(v2 << 12, length);
-            s32 unitY = FX_DivS32(v1 << 12, length);
+            s32 unitX = FX_DivS32(deltaX << 12, length);
+            s32 unitY = FX_DivS32(deltaY << 12, length);
             x += (unitX << 2) >> 12;
             y += (unitY << 2) >> 12;
         }
@@ -2137,7 +2143,7 @@ void AddLineLoopAtCrossing(CaptureLine *line) {
             s32 startY = line->mPoints[i].mSignedY;
             s32 endX = line->mPoints[i + 1].mSignedX;
             s32 endY = line->mPoints[i + 1].mSignedY;
-            if (DoesSegmentCross(startX, startY, endX, endY, x, y, p, q)) {
+            if (DoesSegmentCross(startX, startY, endX, endY, x, y, prevX, prevY)) {
                 s32 k = line->mHeadIndex - i;
                 line->mLoops[line->mLoopIndex].mPointCount = k;
                 line->mLoops[line->mLoopIndex].mState = 0;
@@ -2161,26 +2167,26 @@ void AddLineLoopAtCrossing(CaptureLine *line) {
                 }
                 s32 crossX;
                 s32 crossY;
-                s32 m;
-                ComputeLineCrossPoint(startX, startY, endX, endY, x, y, p, q, &crossX, &crossY);
+                s32 pointIndex;
+                ComputeLineCrossPoint(startX, startY, endX, endY, x, y, prevX, prevY, &crossX, &crossY);
                 line->mLoopPoints[line->mLoopIndex][k].mX = crossX;
                 line->mLoopPoints[line->mLoopIndex][0].mSignedX = line->mLoopPoints[line->mLoopIndex][k].mSignedX;
                 line->mLoopPoints[line->mLoopIndex][k].mY = crossY;
                 line->mLoopPoints[line->mLoopIndex][0].mSignedY = line->mLoopPoints[line->mLoopIndex][k].mSignedY;
-                for (m = 0; m <= k; m++) {
-                    SetLineEdgePoints(line, line->mLoopPoints[line->mLoopIndex], m, 0x4000);
+                for (pointIndex = 0; pointIndex <= k; pointIndex++) {
+                    SetLineEdgePoints(line, line->mLoopPoints[line->mLoopIndex], pointIndex, 0x4000);
                 }
                 line->mLoopPoints[line->mLoopIndex][k] = line->mLoopPoints[line->mLoopIndex][0];
                 s32 perimeter = 0;
                 line->mLoopPoints[line->mLoopIndex][0].mLength = 0;
-                for (m = 1; m <= k; m++) {
-                    s32 v3 = line->mLoopPoints[line->mLoopIndex][m - 1].mSignedX -
-                             line->mLoopPoints[line->mLoopIndex][m].mSignedX;
-                    s32 v4 = line->mLoopPoints[line->mLoopIndex][m - 1].mSignedY -
-                             line->mLoopPoints[line->mLoopIndex][m].mSignedY;
-                    s32 r = FX_Sqrt((v3 * v3 + v4 * v4) << 12);
-                    line->mLoopPoints[line->mLoopIndex][m].mLength = r;
-                    perimeter += r;
+                for (pointIndex = 1; pointIndex <= k; pointIndex++) {
+                    s32 segmentX = line->mLoopPoints[line->mLoopIndex][pointIndex - 1].mSignedX -
+                                   line->mLoopPoints[line->mLoopIndex][pointIndex].mSignedX;
+                    s32 segmentY = line->mLoopPoints[line->mLoopIndex][pointIndex - 1].mSignedY -
+                                   line->mLoopPoints[line->mLoopIndex][pointIndex].mSignedY;
+                    s32 segmentLength = FX_Sqrt((segmentX * segmentX + segmentY * segmentY) << 12);
+                    line->mLoopPoints[line->mLoopIndex][pointIndex].mLength = segmentLength;
+                    perimeter += segmentLength;
                 }
                 if (pointCount > 0) {
                     SpawnLineLoopTypeEffect(line, sumX, sumY, perimeter);
@@ -2193,16 +2199,18 @@ void AddLineLoopAtCrossing(CaptureLine *line) {
                     line->mLoopIndex = 0;
                 }
                 {
-                    s32 v7 = line->mPoints[line->mHeadIndex].mSignedX;
-                    s32 v8 = line->mPoints[line->mHeadIndex].mSignedY;
-                    s32 v9 = line->mPoints[i].mSignedX;
-                    s32 v10 = line->mPoints[i].mSignedY;
+                    s32 newestX = line->mPoints[line->mHeadIndex].mSignedX;
+                    s32 newestY = line->mPoints[line->mHeadIndex].mSignedY;
+                    s32 oldX = line->mPoints[i].mSignedX;
+                    s32 oldY = line->mPoints[i].mSignedY;
                     s32 crossCoord = (s16) crossX;
-                    s32 oldToEnd = FX_Sqrt(((v9 - v7) * (v9 - v7) + (v10 - v8) * (v10 - v8)) << 12);
-                    s32 crossToEnd =
-                        FX_Sqrt(((crossCoord - v7) * (crossCoord - v7) + (crossCoord - v8) * (crossCoord - v8)) << 12);
+                    s32 oldToEnd =
+                        FX_Sqrt(((oldX - newestX) * (oldX - newestX) + (oldY - newestY) * (oldY - newestY)) << 12);
+                    s32 crossToEnd = FX_Sqrt(((crossCoord - newestX) * (crossCoord - newestX) +
+                                              (crossCoord - newestY) * (crossCoord - newestY))
+                                             << 12);
                     s32 oldToCross = FX_Sqrt(
-                        ((v9 - crossCoord) * (v9 - crossCoord) + (v10 - crossCoord) * (v10 - crossCoord)) << 12);
+                        ((oldX - crossCoord) * (oldX - crossCoord) + (oldY - crossCoord) * (oldY - crossCoord)) << 12);
                     if (oldToEnd < 0x4000) {
                         line->mPoints[i].mSignedX = line->mPoints[line->mHeadIndex].mSignedX;
                         line->mPoints[i].mSignedY = line->mPoints[line->mHeadIndex].mSignedY;
@@ -2225,11 +2233,11 @@ void AddLineLoopAtCrossing(CaptureLine *line) {
                 }
                 line->mLength = 0;
                 line->mPoints[0].mLength = 0;
-                for (m = 1; m <= line->mHeadIndex; m++) {
-                    s32 v3 = line->mPoints[m - 1].mSignedX - line->mPoints[m].mSignedX;
-                    s32 v4 = line->mPoints[m - 1].mSignedY - line->mPoints[m].mSignedY;
-                    line->mPoints[m].mLength = FX_Sqrt((v3 * v3 + v4 * v4) << 12);
-                    line->mLength += line->mPoints[m].mLength;
+                for (pointIndex = 1; pointIndex <= line->mHeadIndex; pointIndex++) {
+                    s32 segmentX = line->mPoints[pointIndex - 1].mSignedX - line->mPoints[pointIndex].mSignedX;
+                    s32 segmentY = line->mPoints[pointIndex - 1].mSignedY - line->mPoints[pointIndex].mSignedY;
+                    line->mPoints[pointIndex].mLength = FX_Sqrt((segmentX * segmentX + segmentY * segmentY) << 12);
+                    line->mLength += line->mPoints[pointIndex].mLength;
                 }
                 break;
             }

@@ -16,4 +16,4 @@ struct Condition {
     /* 0x08 */ u32 mValue;
 };
 
-BOOL CheckCondition(void *a, Condition *condition);
+BOOL CheckCondition(void *missionState, Condition *condition);

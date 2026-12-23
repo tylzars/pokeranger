@@ -16,8 +16,8 @@
 
 #pragma thumb on
 
-static inline BOOL IsMissionFileOpen(CompressibleFile *f) {
-    return (f->mStat & 0x10) != 0 ? TRUE : FALSE;
+static inline BOOL IsMissionFileOpen(CompressibleFile *file) {
+    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 
 static inline u32 GetDeliveryFileBytes(CompressibleFile *file, s32 count) {
@@ -36,7 +36,7 @@ s32 LoadMissionFile(MissionData *missionData) {
     u32 size = 0;
     u32 listBytes;
     s32 count0;
-    s32 j1;
+    s32 formatZeroConditionIndex;
     s32 zero0;
     s32 count1;
     s32 count2;
@@ -193,28 +193,32 @@ s32 LoadMissionFile(MissionData *missionData) {
                 count0 = listBytes / 0x50;
                 missionData->mConvertedNpcList = (CharacterSpawn *) AllocBlock(count0 * 0x5c);
                 {
-                    CharacterSpawn *w = missionData->mConvertedNpcList;
-                    CharacterSpawnFormat0 *x = (CharacterSpawnFormat0 *) list;
+                    CharacterSpawn *spawn = missionData->mConvertedNpcList;
+                    CharacterSpawnFormat0 *oldSpawn = (CharacterSpawnFormat0 *) list;
                     s32 i;
-                    for (i = 0; i < count0; i++, w++, x++) {
-                        w->mPlayerId = x->mPlayerId;
-                        w->mPokemonId = zero0;
-                        w->mYakumonoId = zero0;
-                        w->mItemId = zero0;
-                        w->mCharacterId = zero0;
-                        w->mMapId = x->mMapId;
-                        w->mX = x->mX;
-                        w->mZ = x->mZ;
-                        w->mHeadingDegrees = x->mDirectionDegrees;
-                        w->mFlags = zero0;
-                        w->mTalkMessageId = x->mTalkMessageId;
-                        w->mAltTalkMessageId = zero0;
-                        w->mTalkScriptId = zero0;
-                        w->mScriptId = x->mScriptId;
-                        for (j1 = zero0; j1 < 4; j1++) {
-                            (&w->mFirstCondition)[j1].mVariableId = x->mConditionWords[j1][0];
-                            (&w->mFirstCondition)[j1].mOperator = x->mConditionWords[j1][1];
-                            (&w->mFirstCondition)[j1].mValue = x->mConditionWords[j1][2];
+                    for (i = 0; i < count0; i++, spawn++, oldSpawn++) {
+                        spawn->mPlayerId = oldSpawn->mPlayerId;
+                        spawn->mPokemonId = zero0;
+                        spawn->mYakumonoId = zero0;
+                        spawn->mItemId = zero0;
+                        spawn->mCharacterId = zero0;
+                        spawn->mMapId = oldSpawn->mMapId;
+                        spawn->mX = oldSpawn->mX;
+                        spawn->mZ = oldSpawn->mZ;
+                        spawn->mHeadingDegrees = oldSpawn->mDirectionDegrees;
+                        spawn->mFlags = zero0;
+                        spawn->mTalkMessageId = oldSpawn->mTalkMessageId;
+                        spawn->mAltTalkMessageId = zero0;
+                        spawn->mTalkScriptId = zero0;
+                        spawn->mScriptId = oldSpawn->mScriptId;
+                        for (formatZeroConditionIndex = zero0; formatZeroConditionIndex < 4;
+                             formatZeroConditionIndex++) {
+                            (&spawn->mFirstCondition)[formatZeroConditionIndex].mVariableId =
+                                oldSpawn->mConditionWords[formatZeroConditionIndex][0];
+                            (&spawn->mFirstCondition)[formatZeroConditionIndex].mOperator =
+                                oldSpawn->mConditionWords[formatZeroConditionIndex][1];
+                            (&spawn->mFirstCondition)[formatZeroConditionIndex].mValue =
+                                oldSpawn->mConditionWords[formatZeroConditionIndex][2];
                         }
                     }
                 }
@@ -225,29 +229,32 @@ s32 LoadMissionFile(MissionData *missionData) {
                 count1 = listBytes / 0x50;
                 missionData->mConvertedNpcList = (CharacterSpawn *) AllocBlock(count1 * 0x5c);
                 {
-                    CharacterSpawn *w = missionData->mConvertedNpcList;
-                    CharacterSpawnFormat1 *x = (CharacterSpawnFormat1 *) list;
+                    CharacterSpawn *spawn = missionData->mConvertedNpcList;
+                    CharacterSpawnFormat1 *oldSpawn = (CharacterSpawnFormat1 *) list;
                     s32 i;
-                    s32 j2;
-                    for (i = 0; i < count1; i++, w++, x++) {
-                        w->mPlayerId = x->mPlayerId;
-                        w->mPokemonId = x->mPokemonId;
-                        w->mYakumonoId = x->mYakumonoId;
-                        w->mItemId = x->mItemId;
-                        w->mCharacterId = x->mCharacterId;
-                        w->mMapId = x->mMapId;
-                        w->mX = x->mX;
-                        w->mZ = x->mZ;
-                        w->mHeadingDegrees = x->mDirectionDegrees;
-                        w->mFlags = x->mFlags;
-                        w->mTalkMessageId = x->mTalkMessageId;
-                        w->mAltTalkMessageId = zero1;
-                        w->mTalkScriptId = x->mTalkScriptId;
-                        w->mScriptId = x->mScriptId;
-                        for (j2 = zero1; j2 < 4; j2++) {
-                            (&w->mFirstCondition)[j2].mVariableId = x->mConditionWords[j2][0];
-                            (&w->mFirstCondition)[j2].mOperator = x->mConditionWords[j2][1];
-                            (&w->mFirstCondition)[j2].mValue = x->mConditionWords[j2][2];
+                    s32 conditionIndex;
+                    for (i = 0; i < count1; i++, spawn++, oldSpawn++) {
+                        spawn->mPlayerId = oldSpawn->mPlayerId;
+                        spawn->mPokemonId = oldSpawn->mPokemonId;
+                        spawn->mYakumonoId = oldSpawn->mYakumonoId;
+                        spawn->mItemId = oldSpawn->mItemId;
+                        spawn->mCharacterId = oldSpawn->mCharacterId;
+                        spawn->mMapId = oldSpawn->mMapId;
+                        spawn->mX = oldSpawn->mX;
+                        spawn->mZ = oldSpawn->mZ;
+                        spawn->mHeadingDegrees = oldSpawn->mDirectionDegrees;
+                        spawn->mFlags = oldSpawn->mFlags;
+                        spawn->mTalkMessageId = oldSpawn->mTalkMessageId;
+                        spawn->mAltTalkMessageId = zero1;
+                        spawn->mTalkScriptId = oldSpawn->mTalkScriptId;
+                        spawn->mScriptId = oldSpawn->mScriptId;
+                        for (conditionIndex = zero1; conditionIndex < 4; conditionIndex++) {
+                            (&spawn->mFirstCondition)[conditionIndex].mVariableId =
+                                oldSpawn->mConditionWords[conditionIndex][0];
+                            (&spawn->mFirstCondition)[conditionIndex].mOperator =
+                                oldSpawn->mConditionWords[conditionIndex][1];
+                            (&spawn->mFirstCondition)[conditionIndex].mValue =
+                                oldSpawn->mConditionWords[conditionIndex][2];
                         }
                     }
                 }
@@ -258,31 +265,34 @@ s32 LoadMissionFile(MissionData *missionData) {
                 count2 = listBytes / 0x54;
                 missionData->mConvertedNpcList = (CharacterSpawn *) AllocBlock(count2 * 0x5c);
                 {
-                    CharacterSpawn *w = missionData->mConvertedNpcList;
-                    CharacterSpawnFormat2 *x = (CharacterSpawnFormat2 *) list;
+                    CharacterSpawn *spawn = missionData->mConvertedNpcList;
+                    CharacterSpawnFormat2 *oldSpawn = (CharacterSpawnFormat2 *) list;
                     s32 i;
-                    for (i = 0; i < count2; i++, w++, x++) {
-                        s32 j3;
-                        w->mPlayerId = x->mPlayerId;
-                        w->mPokemonId = x->mPokemonId;
-                        w->mYakumonoId = x->mYakumonoId;
-                        w->mItemId = x->mItemId;
-                        w->mCharacterId = x->mCharacterId;
-                        w->mMapId = x->mMapId;
-                        w->mX = x->mX;
-                        w->mZ = x->mZ;
-                        w->mHeadingDegrees = x->mDirectionDegrees;
-                        w->mFlags = x->mFlags;
-                        w->mTalkMessageId = x->mTalkMessageId;
-                        w->mAltTalkMessageId = x->mAltTalkMessageId;
-                        w->mUnk_1c = zero2;
-                        w->mUnk_20 = zero2;
-                        w->mTalkScriptId = x->mTalkScriptId;
-                        w->mScriptId = x->mScriptId;
-                        for (j3 = zero2; j3 < 4; j3++) {
-                            (&w->mFirstCondition)[j3].mVariableId = x->mConditionWords[j3][0];
-                            (&w->mFirstCondition)[j3].mOperator = x->mConditionWords[j3][1];
-                            (&w->mFirstCondition)[j3].mValue = x->mConditionWords[j3][2];
+                    for (i = 0; i < count2; i++, spawn++, oldSpawn++) {
+                        s32 conditionIndex;
+                        spawn->mPlayerId = oldSpawn->mPlayerId;
+                        spawn->mPokemonId = oldSpawn->mPokemonId;
+                        spawn->mYakumonoId = oldSpawn->mYakumonoId;
+                        spawn->mItemId = oldSpawn->mItemId;
+                        spawn->mCharacterId = oldSpawn->mCharacterId;
+                        spawn->mMapId = oldSpawn->mMapId;
+                        spawn->mX = oldSpawn->mX;
+                        spawn->mZ = oldSpawn->mZ;
+                        spawn->mHeadingDegrees = oldSpawn->mDirectionDegrees;
+                        spawn->mFlags = oldSpawn->mFlags;
+                        spawn->mTalkMessageId = oldSpawn->mTalkMessageId;
+                        spawn->mAltTalkMessageId = oldSpawn->mAltTalkMessageId;
+                        spawn->mUnk_1c = zero2;
+                        spawn->mUnk_20 = zero2;
+                        spawn->mTalkScriptId = oldSpawn->mTalkScriptId;
+                        spawn->mScriptId = oldSpawn->mScriptId;
+                        for (conditionIndex = zero2; conditionIndex < 4; conditionIndex++) {
+                            (&spawn->mFirstCondition)[conditionIndex].mVariableId =
+                                oldSpawn->mConditionWords[conditionIndex][0];
+                            (&spawn->mFirstCondition)[conditionIndex].mOperator =
+                                oldSpawn->mConditionWords[conditionIndex][1];
+                            (&spawn->mFirstCondition)[conditionIndex].mValue =
+                                oldSpawn->mConditionWords[conditionIndex][2];
                         }
                     }
                 }

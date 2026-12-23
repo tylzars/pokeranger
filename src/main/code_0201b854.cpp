@@ -158,17 +158,17 @@ Vec3 FindStartPosition(Map *map) {
     s32 scanMask;
     s32 i;
     s32 j;
-    s32 n;
+    s32 recordCount;
 
-    n = map->mCollHeader != 0 ? map->mCollHeader->mRecordCount : 0;
-    while (n > 1) {
+    recordCount = map->mCollHeader != 0 ? map->mCollHeader->mRecordCount : 0;
+    while (recordCount > 1) {
         result = GetMapRecordPosition(map, map->GetMapRecord(1));
         return result;
     }
     Vec3 areaOrigin = map->mOrigin;
     Vec3 areaSize = map->mSize;
-    Vec3 w1;
-    Vec3 w2;
+    Vec3 middlePoint;
+    Vec3 mapPoint;
     offsetX = 0;
     offsetZ = 0;
     if ((map->mBgParts[0].mMapWidth & 1) == 0) {
@@ -194,11 +194,11 @@ Vec3 FindStartPosition(Map *map) {
         j = thirdDepth;
         middleX = areaOrigin.x + i + offsetX;
         for (; j < endZ; j += 0x1000) {
-            w1.x = middleX;
-            w1.y = 0;
-            w1.z = originZ + j + offsetZ;
-            if (GetMapNonFlowCollisionBitsAt(&w1, mask) == 0) {
-                return w1;
+            middlePoint.x = middleX;
+            middlePoint.y = 0;
+            middlePoint.z = originZ + j + offsetZ;
+            if (GetMapNonFlowCollisionBitsAt(&middlePoint, mask) == 0) {
+                return middlePoint;
             }
         }
     }
@@ -209,11 +209,11 @@ Vec3 FindStartPosition(Map *map) {
         j = startZ;
         scanX = areaOrigin.x + i + offsetX;
         for (; j < depth; j += 0x1000) {
-            w2.x = scanX;
-            w2.y = zeroY;
-            w2.z = originZ + j + offsetZ;
-            if (GetMapNonFlowCollisionBitsAt(&w2, scanMask) == 0) {
-                return w2;
+            mapPoint.x = scanX;
+            mapPoint.y = zeroY;
+            mapPoint.z = originZ + j + offsetZ;
+            if (GetMapNonFlowCollisionBitsAt(&mapPoint, scanMask) == 0) {
+                return mapPoint;
             }
         }
     }
@@ -249,8 +249,8 @@ static inline u32 GetScenarioFileBytes(CompressibleFile *file, s32 count) {
 }
 
 MissionData::MissionData() {
-    CompressibleFile f;
-    DataFile g;
+    CompressibleFile file;
+    DataFile dataFile;
     u32 size;
     u8 *bytes;
     u32 *maximum;
@@ -268,25 +268,25 @@ MissionData::MissionData() {
     mParamDataSize = 0;
     mUnk_160 = 0;
     gMissionData = this;
-    InitFile(&f);
-    if (OpenCompressibleFile(&f, "scenario/scenario_csv.dat") != 0) {
-        mScenarioFile = (u8 *) AllocBlock(GetScenarioFileBytes(&f, 1));
-        ReadFileData(&f, mScenarioFile, 0);
-        DC_FlushRange(mScenarioFile, GetFileDataSize(&f));
-        size = GetFileDataSize(&f);
+    InitFile(&file);
+    if (OpenCompressibleFile(&file, "scenario/scenario_csv.dat") != 0) {
+        mScenarioFile = (u8 *) AllocBlock(GetScenarioFileBytes(&file, 1));
+        ReadFileData(&file, mScenarioFile, 0);
+        DC_FlushRange(mScenarioFile, GetFileDataSize(&file));
+        size = GetFileDataSize(&file);
         bytes = mScenarioFile;
-        ClearDataFile(&g);
-        LoadDataFileData(&g, bytes, size);
-        mScenarioList = (ScenarioListEntry *) FindDataFileEntry(&g, "scenariolist");
-        maximum = (u32 *) FindDataFileEntry(&g, "max");
+        ClearDataFile(&dataFile);
+        LoadDataFileData(&dataFile, bytes, size);
+        mScenarioList = (ScenarioListEntry *) FindDataFileEntry(&dataFile, "scenariolist");
+        maximum = (u32 *) FindDataFileEntry(&dataFile, "max");
         if (maximum != 0) {
             mMissionMax = *maximum - 0x1000;
         }
     }
     UnloadMissionFile(this);
     ClearMissionVariables(this);
-    if (IsScenarioFileOpen(&f)) {
-        FS_CloseFile(&f);
+    if (IsScenarioFileOpen(&file)) {
+        FS_CloseFile(&file);
     }
 }
 

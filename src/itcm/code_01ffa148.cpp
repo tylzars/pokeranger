@@ -537,14 +537,14 @@ extern "C" BOOL ComputeLineCrossPoint(s32 startX, s32 startY, s32 endX, s32 endY
 }
 
 static inline Vec3 GetParticleViewOrigin() {
-    Vec3 u;
+    Vec3 zeroVec;
     if (gMapMgr->mCurrentMap != NULL) {
         return gMapMgr->mCurrentMap->mOrigin;
     }
-    u.z = 0;
-    u.y = 0;
-    u.x = 0;
-    return u;
+    zeroVec.z = 0;
+    zeroVec.y = 0;
+    zeroVec.x = 0;
+    return zeroVec;
 }
 
 extern "C" void SpawnLoopEffects(CaptureLine *line, Pokemon *pokemon) {

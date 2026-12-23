@@ -155,8 +155,8 @@ void InitSaveData(SaveData *save) {
         save->mVariables.mValues[i] = 0;
     }
     for (i = 0; i < 0x7b; i++) {
-        ItemTable *d = gItemTable;
-        save->mSecondaryVariables.mValues[i] = i != 0 ? d->mFlagData[i & 0xffff].mStartValue : 0;
+        ItemTable *itemTable = gItemTable;
+        save->mSecondaryVariables.mValues[i] = i != 0 ? itemTable->mFlagData[i & 0xffff].mStartValue : 0;
     }
     for (i = 0; i < 0x25; i++) {
         save->mTrialClearFlags.mFlags[i] = 0;
@@ -371,9 +371,9 @@ void SetPartnerGauge(PlayerRecord *record, s32 value) {
 
 void SetPartnerGaugeFraction(PlayerRecord *record, s32 hundredths) {
     if (hundredths >= 100) {
-        s32 q = hundredths / 100;
-        record->mPartnerGauge += q;
-        hundredths -= q * 100;
+        s32 wholePoints = hundredths / 100;
+        record->mPartnerGauge += wholePoints;
+        hundredths -= wholePoints * 100;
     }
     if (record->mPartnerGauge >= record->mPartnerGaugeMax) {
         record->mPartnerGauge = record->mPartnerGaugeMax;
@@ -467,17 +467,17 @@ void AddExperience(PlayerRecord *record, u32 points) {
     cap = GetLevelCap(record);
     game = gGameData;
     if (cap < game->mLevelMax) {
-        s32 e = cap + 1;
+        s32 nextLevel = cap + 1;
         u32 limit;
-        if (e < 1) {
-            e = 1;
+        if (nextLevel < 1) {
+            nextLevel = 1;
         } else {
             game = gGameData;
-            if (e > game->mLevelMax) {
-                e = game->mLevelMax;
+            if (nextLevel > game->mLevelMax) {
+                nextLevel = game->mLevelMax;
             }
         }
-        limit = (game->mLevelTable + e)[-1].mExperience;
+        limit = (game->mLevelTable + nextLevel)[-1].mExperience;
         if (record->mExperience >= limit) {
             record->mExperience = limit - 1;
         }
@@ -486,17 +486,17 @@ void AddExperience(PlayerRecord *record, u32 points) {
 
 LevelRow *GetLevelRowForExperience(PlayerRecord *record) {
     GameData *game = gGameData;
-    s32 e = 1;
+    s32 firstLevel = 1;
     LevelRow *row;
     s32 cap;
     u32 experience;
     s32 level;
-    if (e < 1) {
-        e = 1;
-    } else if (e > game->mLevelMax) {
-        e = game->mLevelMax;
+    if (firstLevel < 1) {
+        firstLevel = 1;
+    } else if (firstLevel > game->mLevelMax) {
+        firstLevel = game->mLevelMax;
     }
-    row = game->mLevelTable + e - 1;
+    row = game->mLevelTable + firstLevel - 1;
     cap = GetLevelCap(record);
     experience = record->mExperience;
     level = 0;
@@ -1536,9 +1536,9 @@ Player *GetPlayerCharacter(Party *party) {
     return NULL;
 }
 
-static inline Player *GetMemberCharacterInline(Party *party, u32 b) {
-    if (IsCharacterHandleValid((u8 *) &party->mMembers[b] + 4)) {
-        return party->mMembers[b].mCharacter.mObject;
+static inline Player *GetMemberCharacterInline(Party *party, u32 memberIndex) {
+    if (IsCharacterHandleValid((u8 *) &party->mMembers[memberIndex] + 4)) {
+        return party->mMembers[memberIndex].mCharacter.mObject;
     }
     return NULL;
 }
@@ -1678,12 +1678,13 @@ s32 GetPokemonSpeciesId(Pokemon *pokemon) {
 
 enum Unk020177fcA { Unk020177fcA_0, Unk020177fcA_1 };
 
-static inline Unk020177fcA IsPokemonMemberWithId(Party *party, u32 b, u32 c) {
-    Unk020177fcA r = Unk020177fcA_0;
-    if (party->mMembers[b].mKind == PARTY_MEMBER_POKEMON && party->mMembers[b].mCharacterId == c) {
-        r = Unk020177fcA_1;
+static inline Unk020177fcA IsPokemonMemberWithId(Party *party, u32 memberIndex, u32 characterId) {
+    Unk020177fcA isMatch = Unk020177fcA_0;
+    if (party->mMembers[memberIndex].mKind == PARTY_MEMBER_POKEMON &&
+        party->mMembers[memberIndex].mCharacterId == characterId) {
+        isMatch = Unk020177fcA_1;
     }
-    return r;
+    return isMatch;
 }
 
 BOOL IsRemovableMember(Party *party, u32 index) {
@@ -2192,7 +2193,7 @@ static inline Vec3 *GetTrailPointPosition(TrailPoint *point) {
     return &point->mPosition;
 }
 
-void AddTrailPoint(Party *party, Vec3 *position, s32 jumping, s32 onLadder, u8 e) {
+void AddTrailPoint(Party *party, Vec3 *position, s32 jumping, s32 onLadder, u8 hasFlag8) {
     Vec3 delta;
     Vec3 previousDelta;
     Vec3 linkDelta;
@@ -2268,7 +2269,7 @@ void AddTrailPoint(Party *party, Vec3 *position, s32 jumping, s32 onLadder, u8 e
     if (onLadder) {
         point->mFlags |= TRAIL_POINT_LADDER;
     }
-    if (e) {
+    if (hasFlag8) {
         point->mFlags |= 8;
     }
     point->mStepLength = moved;
@@ -2383,7 +2384,7 @@ static inline Vec3 *GetTrailTargetPosition(TrailTarget *trailTarget) {
 }
 
 // Point of the trail where the member belongs; FOLLOW_MEMBER_REAR asks for the place behind the last one.
-BOOL GetFollowPosition(Party *party, s32 member, Vec3 *output, u8 d, u8 groundBound, u8 sideStep) {
+BOOL GetFollowPosition(Party *party, s32 member, Vec3 *output, u8 unused, u8 groundBound, u8 sideStep) {
     s32 spacingOrValid = party->mSpacing;
     s32 distance = member * spacingOrValid;
     if (member == FOLLOW_MEMBER_REAR) {
@@ -2779,9 +2780,9 @@ BOOL AreFollowerControlsDone(Party *party) {
     Vec3 origin = party->mPosition;
     s32 count = party->mMemberCount;
     s32 i = 1;
-    Unk02015c08A v1 = (Unk02015c08A) origin.x;
-    Unk02015c08A v2 = (Unk02015c08A) origin.y;
-    Unk02015c08A v3 = (Unk02015c08A) origin.z;
+    Unk02015c08A originX = (Unk02015c08A) origin.x;
+    Unk02015c08A originY = (Unk02015c08A) origin.y;
+    Unk02015c08A originZ = (Unk02015c08A) origin.z;
     for (; i < count; i++) {
         if (party->mMembers[i].mRecalled == 0) {
             Player *o = GetMemberCharacter(party, i);
@@ -2789,9 +2790,9 @@ BOOL AreFollowerControlsDone(Party *party) {
                 Vec3 w;
                 Vec3 q;
                 Vec3 *p;
-                w.x = (s32) v1;
-                w.y = (s32) v2;
-                w.z = (s32) v3;
+                w.x = (s32) originX;
+                w.y = (s32) originY;
+                w.z = (s32) originZ;
                 p = o->GetPosition();
                 q.x = p->x;
                 q.y = p->y;
@@ -2815,18 +2816,18 @@ void RecallFollowers(Party *party, s32 plainOnly) {
     u32 i;
     if (plainOnly != 0) {
         for (i = 1; i < party->mMemberCount; i++) {
-            Unk020177fcA r = IsPokemonMemberWithId(party, i, 0xff00);
-            s32 s = party->mMembers[i].mKind;
-            if (r != 0) {
-                s = 0;
-            } else if (s == PARTY_MEMBER_POKEMON && party->mMembers[i].mCharacterId == 0xff02) {
-                s = 0;
-            } else if (s == PARTY_MEMBER_POKEMON && party->mMembers[i].mData.mNotRemovable == 0) {
-                s = 1;
+            Unk020177fcA isPartner = IsPokemonMemberWithId(party, i, 0xff00);
+            s32 kindOrRecall = party->mMembers[i].mKind;
+            if (isPartner != 0) {
+                kindOrRecall = 0;
+            } else if (kindOrRecall == PARTY_MEMBER_POKEMON && party->mMembers[i].mCharacterId == 0xff02) {
+                kindOrRecall = 0;
+            } else if (kindOrRecall == PARTY_MEMBER_POKEMON && party->mMembers[i].mData.mNotRemovable == 0) {
+                kindOrRecall = 1;
             } else {
-                s = 0;
+                kindOrRecall = 0;
             }
-            if (s != 0) {
+            if (kindOrRecall != 0) {
                 RecallMember(&party->mMembers[i]);
             }
         }
@@ -2845,25 +2846,25 @@ void StartFollowerRunsToPosition(Party *party, s32 paceByDistance) {
             if (party->mMembers[i].mRecalled == 0) {
                 Player *memberCharacter = GetMemberCharacter(party, i);
                 if (memberCharacter != 0) {
-                    Vec3 w;
-                    Vec3 q;
-                    Vec3 *p;
-                    s32 t;
-                    w.x = target.x;
-                    w.y = target.y;
-                    w.z = target.z;
-                    p = memberCharacter->GetPosition();
-                    q.x = p->x;
-                    q.y = p->y;
-                    q.z = p->z;
-                    SubtractFromVec(&w, q);
-                    w.y = 0;
-                    if (GetVecLengthXZ(&w) < 0x2000) {
-                        t = 0;
+                    Vec3 offset;
+                    Vec3 followerPos;
+                    Vec3 *followerPosPtr;
+                    s32 runSpeed;
+                    offset.x = target.x;
+                    offset.y = target.y;
+                    offset.z = target.z;
+                    followerPosPtr = memberCharacter->GetPosition();
+                    followerPos.x = followerPosPtr->x;
+                    followerPos.y = followerPosPtr->y;
+                    followerPos.z = followerPosPtr->z;
+                    SubtractFromVec(&offset, followerPos);
+                    offset.y = 0;
+                    if (GetVecLengthXZ(&offset) < 0x2000) {
+                        runSpeed = 0;
                     } else {
-                        t = GetVecLengthXZ(&w) / 30;
+                        runSpeed = GetVecLengthXZ(&offset) / 30;
                     }
-                    SetRunSpeedControl(gCharacterMgr, memberCharacter, &target, t);
+                    SetRunSpeedControl(gCharacterMgr, memberCharacter, &target, runSpeed);
                 }
             }
         }
@@ -2884,17 +2885,17 @@ void ReturnRecalledFollowers(Party *party) {
     Vec3 leaderPos;
     u32 i;
     Player *leader = GetMemberCharacter(party, 0);
-    Vec3 *p;
+    Vec3 *sourcePos;
     if (leader != 0) {
-        p = leader->GetPosition();
-        leaderPos.x = p->x;
-        leaderPos.y = p->y;
-        leaderPos.z = p->z;
+        sourcePos = leader->GetPosition();
+        leaderPos.x = sourcePos->x;
+        leaderPos.y = sourcePos->y;
+        leaderPos.z = sourcePos->z;
     } else {
-        p = &party->mPosition;
-        leaderPos.x = p->x;
-        leaderPos.y = p->y;
-        leaderPos.z = p->z;
+        sourcePos = &party->mPosition;
+        leaderPos.x = sourcePos->x;
+        leaderPos.y = sourcePos->y;
+        leaderPos.z = sourcePos->z;
     }
     for (i = 1; i < party->mMemberCount; i++) {
         if (party->mMembers[i].mRecalled != 0) {
@@ -2918,17 +2919,17 @@ void UpdateParty(Party *party) {
         s32 cellX;
         s32 cellY;
         s32 cellZ;
-        Vec3 *p;
-        TrailPoint *e;
+        Vec3 *pos;
+        TrailPoint *point;
         UpdateFollowSpacing(party);
         for (i = 0; i < count; i++) {
             NopPartyMember(&party->mMembers[i]);
         }
         if (GetTrailLength(party) < 1) {
-            p = &party->mPosition;
-            x = p->x;
-            y = p->y;
-            z = p->z;
+            pos = &party->mPosition;
+            x = pos->x;
+            y = pos->y;
+            z = pos->z;
         } else {
             s32 k;
             i = 0;
@@ -2939,11 +2940,11 @@ void UpdateParty(Party *party) {
             if (k < 0) {
                 k += 64;
             }
-            e = &party->mTrail[k];
-            p = &e->mPosition;
-            x = p->x;
-            y = p->y;
-            z = p->z;
+            point = &party->mTrail[k];
+            pos = &point->mPosition;
+            x = pos->x;
+            y = pos->y;
+            z = pos->z;
         }
         cellX = x >> 9;
         cellY = y >> 9;
@@ -3026,29 +3027,29 @@ void SetCommonData(GameData *game, GameData *source) {
 }
 
 s32 RegisterDeliveryMission(GameData *game, DeliveryMissionFile *file) {
-    u8 *p = (u8 *) file + file->mDataOffset;
-    u32 n = file->mDataSize;
-    TextFile *q = (TextFile *) ((u8 *) file + file->mTextsOffset);
+    u8 *scenarioData = (u8 *) file + file->mDataOffset;
+    u32 scenarioSize = file->mDataSize;
+    TextFile *textFile = (TextFile *) ((u8 *) file + file->mTextsOffset);
     DataFile dataFile;
     DeliveryMission *dataFileEntry;
     DeliveryMission *entry;
-    char v2[12];
-    u16 *r;
+    char numberText[12];
+    u16 *textDest;
     u16 *textFileEntry;
     s32 number;
     u32 i;
     s32 wasUsed;
     ClearDataFile(&dataFile);
-    LoadDataFileData(&dataFile, p, n);
+    LoadDataFileData(&dataFile, scenarioData, scenarioSize);
     dataFileEntry = (DeliveryMission *) FindDataFileEntry(&dataFile, "scenariolist");
-    func_020d59ac(v2, func_020d579c(dataFileEntry->mName, 0x30));
+    func_020d59ac(numberText, func_020d579c(dataFileEntry->mName, 0x30));
     number = 0;
     for (i = 0; i < 10; i++) {
-        s32 c = v2[i];
-        if (c < 48 || c > 57) {
+        s32 digit = numberText[i];
+        if (digit < 48 || digit > 57) {
             break;
         }
-        number = number * 10 + (c - 48);
+        number = number * 10 + (digit - 48);
     }
     if (number - 1 >= 0 && number - 1 < 7) {
         entry = &game->mDeliveryMissions.mEntries[number - 1];
@@ -3058,49 +3059,49 @@ s32 RegisterDeliveryMission(GameData *game, DeliveryMissionFile *file) {
             wasUsed = 0;
         }
         MI_CpuCopy8(dataFileEntry, entry, 100);
-        r = entry->mTextBuffer;
+        textDest = entry->mTextBuffer;
         if (dataFileEntry->mTitleId != 0) {
-            entry->mTitleOffset = r - entry->mTextBuffer;
-            textFileEntry = GetTextFileEntry(gMessageTextMgr, q, dataFileEntry->mTitleId);
+            entry->mTitleOffset = textDest - entry->mTextBuffer;
+            textFileEntry = GetTextFileEntry(gMessageTextMgr, textFile, dataFileEntry->mTitleId);
             while (1) {
-                *r = *textFileEntry;
-                if (*r == 0) {
+                *textDest = *textFileEntry;
+                if (*textDest == 0) {
                     break;
                 }
-                r++;
+                textDest++;
                 textFileEntry++;
             }
-            r++;
+            textDest++;
         } else {
             entry->mTitleOffset = 0;
         }
         if (dataFileEntry->mTextId != 0) {
-            entry->mTextOffset = r - entry->mTextBuffer;
-            textFileEntry = GetTextFileEntry(gMessageTextMgr, q, dataFileEntry->mTextId);
+            entry->mTextOffset = textDest - entry->mTextBuffer;
+            textFileEntry = GetTextFileEntry(gMessageTextMgr, textFile, dataFileEntry->mTextId);
             while (1) {
-                *r = *textFileEntry;
-                if (*r == 0) {
+                *textDest = *textFileEntry;
+                if (*textDest == 0) {
                     break;
                 }
-                r++;
+                textDest++;
                 textFileEntry++;
             }
-            r++;
+            textDest++;
         } else {
             entry->mTextOffset = 0;
         }
         if (dataFileEntry->mClientId != 0) {
-            entry->mClientOffset = r - entry->mTextBuffer;
-            textFileEntry = GetTextFileEntry(gMessageTextMgr, q, dataFileEntry->mClientId);
+            entry->mClientOffset = textDest - entry->mTextBuffer;
+            textFileEntry = GetTextFileEntry(gMessageTextMgr, textFile, dataFileEntry->mClientId);
             while (1) {
-                *r = *textFileEntry;
-                if (*r == 0) {
+                *textDest = *textFileEntry;
+                if (*textDest == 0) {
                     break;
                 }
-                r++;
+                textDest++;
                 textFileEntry++;
             }
-            r++;
+            textDest++;
         } else {
             entry->mClientOffset = 0;
         }

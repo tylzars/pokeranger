@@ -6,8 +6,8 @@
 
 void ComputeMapCellPos(MapCellAttr *cell, Map *map, Vec3 *pos) {
     struct W {
-        s32 g;
-        s32 h;
+        s32 relativeX;
+        s32 relativeZ;
         W() {}
         ~W() {}
     } w;
@@ -19,10 +19,10 @@ void ComputeMapCellPos(MapCellAttr *cell, Map *map, Vec3 *pos) {
     originCopy = origin;
 
     SubtractFromVec(&relative, originCopy);
-    s32 g = relative.x >> 12;
-    s32 h = relative.z >> 12;
-    w.g = g;
-    w.h = h;
-    cell->mCollision = g;
-    cell->mTerrain = h;
+    s32 relativeX = relative.x >> 12;
+    s32 relativeZ = relative.z >> 12;
+    w.relativeX = relativeX;
+    w.relativeZ = relativeZ;
+    cell->mCollision = relativeX;
+    cell->mTerrain = relativeZ;
 }

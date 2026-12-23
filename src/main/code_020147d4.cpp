@@ -62,10 +62,10 @@ PlayerData *LoadPlayerData(PlayerData *data) {
     ReadFileData(&playerFile, data->mPlayerFile, 0);
     DC_FlushRange(data->mPlayerFile, GetFileDataSize(&playerFile));
     {
-        u32 s = GetFileDataSize(&playerFile);
-        void *p = data->mPlayerFile;
+        u32 size = GetFileDataSize(&playerFile);
+        void *bytes = data->mPlayerFile;
         ClearDataFile(&playerArchive);
-        LoadDataFileData(&playerArchive, p, s);
+        LoadDataFileData(&playerArchive, bytes, size);
     }
     data->mCharacterTable = (CharacterTableRow *) FindDataFileEntry(&playerArchive, "character");
     if (IsGameDataFileOpen(&playerFile)) {
@@ -76,10 +76,10 @@ PlayerData *LoadPlayerData(PlayerData *data) {
     ReadFileData(&myCharFile, data->mMyCharFile, 0);
     DC_FlushRange(data->mMyCharFile, GetFileDataSize(&myCharFile));
     {
-        u32 s = GetFileDataSize(&myCharFile);
-        void *p = data->mMyCharFile;
+        u32 size = GetFileDataSize(&myCharFile);
+        void *bytes = data->mMyCharFile;
         ClearDataFile(&myCharArchive);
-        LoadDataFileData(&myCharArchive, p, s);
+        LoadDataFileData(&myCharArchive, bytes, size);
     }
     data->mPlayerParams = (PlayerParams *) FindDataFileEntry(&myCharArchive, "playerparam");
     if (IsGameDataFileOpen(&myCharFile)) {

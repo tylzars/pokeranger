@@ -1554,17 +1554,17 @@ s32 Player::IsFreeAtOffset(Vec3 *position, s32 offsetX, s32 offsetZ) {
     return IsProbeAreaFree(*this, &spot);
 }
 
-s32 FindFreeSide(Player *a, Vec3 *b, Vec3 *c) {
+s32 FindFreeSide(Player *character, Vec3 *position, Vec3 *direction) {
     s32 i = 1;
     s32 j = 1;
     s32 k = 1;
     while (i < 32) {
-        s32 c = a->IsFreeAtOffset(b, i, j);
-        s32 d = a->IsFreeAtOffset(b, -i, k);
-        if (c != 0) {
+        s32 isPlusFree = character->IsFreeAtOffset(position, i, j);
+        s32 isMinusFree = character->IsFreeAtOffset(position, -i, k);
+        if (isPlusFree != 0) {
             return 0x1000;
         }
-        if (d != 0) {
+        if (isMinusFree != 0) {
             return -0x1000;
         }
         i += 4;

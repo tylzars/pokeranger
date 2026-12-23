@@ -20,125 +20,125 @@
 
 static inline s32 GetFocusHeading(Pokemon *pokemon);
 
-Vec3 GetPointPastFocus(Pokemon *a) {
-    s32 d = a->mRecord->mSize;
-    d = d + d;
-    Vec3 p = GetFocusPosition(a);
-    s32 s = GetPokemonPointHeading(a, p);
-    d = 0x80 - d;
-    s32 c;
-    if (s >= 0) {
-        c = gSinCosTable[(((s << 16) / 0x6488 & 0xffff) >> 4) * 2];
+Vec3 GetPointPastFocus(Pokemon *pokemon) {
+    s32 distance = pokemon->mRecord->mSize;
+    distance = distance + distance;
+    Vec3 point = GetFocusPosition(pokemon);
+    s32 heading = GetPokemonPointHeading(pokemon, point);
+    distance = 0x80 - distance;
+    s32 sine;
+    if (heading >= 0) {
+        sine = gSinCosTable[(((heading << 16) / 0x6488 & 0xffff) >> 4) * 2];
     } else {
-        c = -gSinCosTable[(((-s << 16) / 0x6488 & 0xffff) >> 4) * 2];
+        sine = -gSinCosTable[(((-heading << 16) / 0x6488 & 0xffff) >> 4) * 2];
     }
-    p.x = p.x + d * -(c >> 3);
-    if (s < 0) {
-        s = -s;
+    point.x = point.x + distance * -(sine >> 3);
+    if (heading < 0) {
+        heading = -heading;
     }
-    s32 k = gSinCosTable[(((s << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
-    p.z = p.z + d * -(k >> 3);
-    return p;
+    s32 k = gSinCosTable[(((heading << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
+    point.z = point.z + distance * -(k >> 3);
+    return point;
 }
 
 // Find the capture line end in sight, keeping to one already seen
 BOOL FindLineEndInSight(Pokemon *character, Vec3 *outPosition, s32 *outHeading, s32 *outDistance) {
-    s32 v3 = character->GetFarDistance();
-    s32 d1;
-    s32 d2;
-    s32 g1;
-    s32 g2;
-    s32 f1 = 0;
-    s32 f2 = 0;
-    s32 e1;
-    s32 e2;
-    Vec3 *o1;
-    Vec3 *o2;
-    Vec3 v1;
-    Vec3 v2;
-    s32 m = character->mSightedLineEnd;
-    if (GetLineTailMapPos(&v1) != 0) {
-        v1.z = v1.z + character->mTargetHeight;
-        o1 = character->GetPosition();
-        d1 = ComputeLength2D(o1->x - v1.x, character->GetPosition()->z - v1.z);
-        if (m != 0 || d1 < v3) {
-            e1 = character->GetPosition()->z - v1.z;
-            g1 = WrapRadians(FX_Atan2(character->GetPosition()->x - v1.x, e1));
-            if (m != 0 || character->IsHeadingInView(g1) != 0) {
-                f1 = 1;
+    s32 farDistance = character->GetFarDistance();
+    s32 tailDistance;
+    s32 headDistance;
+    s32 tailHeading;
+    s32 headHeading;
+    s32 isTailSeen = 0;
+    s32 isHeadSeen = 0;
+    s32 tailDeltaZ;
+    s32 headDeltaZ;
+    Vec3 *ownPosForTail;
+    Vec3 *ownPosForHead;
+    Vec3 tailPos;
+    Vec3 headPos;
+    s32 lineEnd = character->mSightedLineEnd;
+    if (GetLineTailMapPos(&tailPos) != 0) {
+        tailPos.z = tailPos.z + character->mTargetHeight;
+        ownPosForTail = character->GetPosition();
+        tailDistance = ComputeLength2D(ownPosForTail->x - tailPos.x, character->GetPosition()->z - tailPos.z);
+        if (lineEnd != 0 || tailDistance < farDistance) {
+            tailDeltaZ = character->GetPosition()->z - tailPos.z;
+            tailHeading = WrapRadians(FX_Atan2(character->GetPosition()->x - tailPos.x, tailDeltaZ));
+            if (lineEnd != 0 || character->IsHeadingInView(tailHeading) != 0) {
+                isTailSeen = 1;
             }
         }
     }
-    if (GetLineHeadMapPos(&v2) != 0) {
-        v2.z = v2.z + character->mTargetHeight;
-        o2 = character->GetPosition();
-        d2 = ComputeLength2D(o2->x - v2.x, character->GetPosition()->z - v2.z);
-        if (m != 0 || d2 < v3) {
-            e2 = character->GetPosition()->z - v2.z;
-            g2 = WrapRadians(FX_Atan2(character->GetPosition()->x - v2.x, e2));
-            if (m != 0 || character->IsHeadingInView(g2) != 0) {
-                f2 = 1;
+    if (GetLineHeadMapPos(&headPos) != 0) {
+        headPos.z = headPos.z + character->mTargetHeight;
+        ownPosForHead = character->GetPosition();
+        headDistance = ComputeLength2D(ownPosForHead->x - headPos.x, character->GetPosition()->z - headPos.z);
+        if (lineEnd != 0 || headDistance < farDistance) {
+            headDeltaZ = character->GetPosition()->z - headPos.z;
+            headHeading = WrapRadians(FX_Atan2(character->GetPosition()->x - headPos.x, headDeltaZ));
+            if (lineEnd != 0 || character->IsHeadingInView(headHeading) != 0) {
+                isHeadSeen = 1;
             }
         }
     }
-    if (m == 0) {
-        m = character->mRecord->mCaptureParams->mPreferredLineEnd;
+    if (lineEnd == 0) {
+        lineEnd = character->mRecord->mCaptureParams->mPreferredLineEnd;
     }
-    switch (m) {
+    switch (lineEnd) {
         case 1:
-            if (f1 != 0 || f2 != 0) {
-                outPosition->x = v1.x;
-                outPosition->y = v1.y;
-                outPosition->z = v1.z;
-                *outHeading = g1;
-                *outDistance = d1;
-                character->mSightedLineEnd = m;
+            if (isTailSeen != 0 || isHeadSeen != 0) {
+                outPosition->x = tailPos.x;
+                outPosition->y = tailPos.y;
+                outPosition->z = tailPos.z;
+                *outHeading = tailHeading;
+                *outDistance = tailDistance;
+                character->mSightedLineEnd = lineEnd;
                 return TRUE;
             }
             break;
         case 2:
-            if (f1 != 0 || f2 != 0) {
-                outPosition->x = v2.x;
-                outPosition->y = v2.y;
-                outPosition->z = v2.z;
-                *outHeading = g2;
-                *outDistance = d2;
-                character->mSightedLineEnd = m;
+            if (isTailSeen != 0 || isHeadSeen != 0) {
+                outPosition->x = headPos.x;
+                outPosition->y = headPos.y;
+                outPosition->z = headPos.z;
+                *outHeading = headHeading;
+                *outDistance = headDistance;
+                character->mSightedLineEnd = lineEnd;
                 return TRUE;
             }
             break;
         default:
-            if (f1 != 0 && f2 != 0) {
-                if (d1 < d2) {
-                    outPosition->x = v1.x;
-                    outPosition->y = v1.y;
-                    outPosition->z = v1.z;
-                    *outHeading = g1;
-                    *outDistance = d1;
+            if (isTailSeen != 0 && isHeadSeen != 0) {
+                if (tailDistance < headDistance) {
+                    outPosition->x = tailPos.x;
+                    outPosition->y = tailPos.y;
+                    outPosition->z = tailPos.z;
+                    *outHeading = tailHeading;
+                    *outDistance = tailDistance;
                     character->mSightedLineEnd = 1;
                 } else {
-                    outPosition->x = v2.x;
-                    outPosition->y = v2.y;
-                    outPosition->z = v2.z;
-                    *outHeading = g2;
-                    *outDistance = d2;
+                    outPosition->x = headPos.x;
+                    outPosition->y = headPos.y;
+                    outPosition->z = headPos.z;
+                    *outHeading = headHeading;
+                    *outDistance = headDistance;
                     character->mSightedLineEnd = 2;
                 }
                 return TRUE;
-            } else if (f1 != 0) {
-                outPosition->x = v1.x;
-                outPosition->y = v1.y;
-                outPosition->z = v1.z;
-                *outHeading = g1;
-                *outDistance = d1;
+            } else if (isTailSeen != 0) {
+                outPosition->x = tailPos.x;
+                outPosition->y = tailPos.y;
+                outPosition->z = tailPos.z;
+                *outHeading = tailHeading;
+                *outDistance = tailDistance;
                 character->mSightedLineEnd = 1;
                 return TRUE;
-            } else if (f2 != 0) {
-                outPosition->x = v2.x;
-                outPosition->y = v2.y;
-                outPosition->z = v2.z;
-                *outHeading = g2;
-                *outDistance = d2;
+            } else if (isHeadSeen != 0) {
+                outPosition->x = headPos.x;
+                outPosition->y = headPos.y;
+                outPosition->z = headPos.z;
+                *outHeading = headHeading;
+                *outDistance = headDistance;
                 character->mSightedLineEnd = 2;
                 return TRUE;
             }
@@ -150,146 +150,146 @@ BOOL FindLineEndInSight(Pokemon *character, Vec3 *outPosition, s32 *outHeading, 
 Vec3 PickWanderPoint(Pokemon *character) {
     Vec3 point;
     if (character->mKind == 0) {
-        Vec3 t = character->mHomePosition;
-        s32 g = character->GetHomeAreaExtent();
-        point.y = t.y;
-        s32 h = g >> 3;
-        s32 z = t.z;
+        Vec3 homePos = character->mHomePosition;
+        s32 extent = character->GetHomeAreaExtent();
+        point.y = homePos.y;
+        s32 range = extent >> 3;
+        s32 z = homePos.z;
         do {
-            point.x = t.x + (MapRandomSigned(h) << 3);
-            point.z = z + (MapRandomSigned(h) << 3);
+            point.x = homePos.x + (MapRandomSigned(range) << 3);
+            point.z = z + (MapRandomSigned(range) << 3);
         } while (character->IsBlockedPosition(&point) != 0);
     } else if (character->mKind == 1) {
         point.x = character->mFollowPoint.x;
         point.y = character->mFollowPoint.y;
         point.z = character->mFollowPoint.z;
     } else if (character->mKind == 2) {
-        s32 p;
-        s32 q;
-        s32 u;
-        s32 v;
+        s32 minX;
+        s32 minZ;
+        s32 maxX;
+        s32 maxZ;
         switch (character->mRecord->mCaptureParams->mWanderAreaKind) {
             case 1:
-                p = 0x40;
-                q = 0x4a;
-                u = 0xc0;
-                v = 0xa2;
+                minX = 0x40;
+                minZ = 0x4a;
+                maxX = 0xc0;
+                maxZ = 0xa2;
                 break;
             case 2:
-                p = 0x50;
-                q = 0x46;
-                u = 0xb0;
-                v = 0x8e;
+                minX = 0x50;
+                minZ = 0x46;
+                maxX = 0xb0;
+                maxZ = 0x8e;
                 break;
             case 3:
-                p = 0x12;
-                q = 0x5a;
-                u = 0xee;
-                v = 0xb4;
+                minX = 0x12;
+                minZ = 0x5a;
+                maxX = 0xee;
+                maxZ = 0xb4;
                 break;
             case 4:
-                p = 0x20;
-                q = 0x50;
-                u = 0xe0;
-                v = 0xa2;
+                minX = 0x20;
+                minZ = 0x50;
+                maxX = 0xe0;
+                maxZ = 0xa2;
                 break;
             default:
-                p = 0x20;
-                q = 0x3d;
-                u = 0xe0;
-                v = 0xaa;
+                minX = 0x20;
+                minZ = 0x3d;
+                maxX = 0xe0;
+                maxZ = 0xaa;
                 break;
         }
         point = GetMapOrigin(&character->mUnk_00);
-        point.x = point.x + ((p + MapRandomBelow(u - p)) << 9);
-        point.z = point.z + ((q + MapRandomBelow(v - q)) << 9);
+        point.x = point.x + ((minX + MapRandomBelow(maxX - minX)) << 9);
+        point.z = point.z + ((minZ + MapRandomBelow(maxZ - minZ)) << 9);
     } else {
-        Vec3 *g = &character->mHomePosition;
-        point.x = g->x;
-        point.y = g->y;
-        point.z = g->z;
+        Vec3 *homePos = &character->mHomePosition;
+        point.x = homePos->x;
+        point.y = homePos->y;
+        point.z = homePos->z;
     }
     return point;
 }
 
 // Choose the next point to move to
-void PickMoveTarget(Pokemon *a) {
-    u32 v4;
+void PickMoveTarget(Pokemon *pokemon) {
+    u32 outOfViewChance;
     s32 i;
-    u32 r;
-    s32 v6;
-    s32 v7;
-    Vec3 q;
-    Vec3 v;
-    s32 f;
-    if (a->GetNoInKind() == 0xd4 && a->mKind == 2 && a->mState == 11) {
-        v = GetPointPastFocus(a);
+    u32 targetChance;
+    s32 minDistance;
+    s32 maxDistance;
+    Vec3 aheadPos;
+    Vec3 target;
+    s32 useOffView;
+    if (pokemon->GetNoInKind() == 0xd4 && pokemon->mKind == 2 && pokemon->mState == 11) {
+        target = GetPointPastFocus(pokemon);
     } else {
-        a->GetMoveDistanceRange(&v6, &v7);
-        f = 0;
-        if (a->mKind == 0 || a->mKind == 2) {
-            r = a->GetRandomTargetChance();
-            if (r != 0) {
-                if (MapRandomBelow(100) < r) {
-                    if (a->mKind == 2 && IsFullyInView(a) == 0) {
-                        v4 = a->mRecord->mCaptureParams->mRandomTargetChance[1];
-                        if (v4 != 0) {
-                            if (MapRandomBelow(100) < v4) {
-                                f = 1;
+        pokemon->GetMoveDistanceRange(&minDistance, &maxDistance);
+        useOffView = 0;
+        if (pokemon->mKind == 0 || pokemon->mKind == 2) {
+            targetChance = pokemon->GetRandomTargetChance();
+            if (targetChance != 0) {
+                if (MapRandomBelow(100) < targetChance) {
+                    if (pokemon->mKind == 2 && IsFullyInView(pokemon) == 0) {
+                        outOfViewChance = pokemon->mRecord->mCaptureParams->mRandomTargetChance[1];
+                        if (outOfViewChance != 0) {
+                            if (MapRandomBelow(100) < outOfViewChance) {
+                                useOffView = 1;
                             }
                         }
                     } else {
-                        f = 1;
+                        useOffView = 1;
                     }
                 }
             }
         }
-        if (f != 0) {
-            v = PickOffViewPoint(a);
+        if (useOffView != 0) {
+            target = PickOffViewPoint(pokemon);
         } else {
             for (i = 0; i < 8; i++) {
-                v = PickWanderPoint(a);
-                s32 t = GetPokemonPointDistance(a, v);
-                if (t >= v6 && t <= v7) {
-                    if (a->mFlying != 0) {
+                target = PickWanderPoint(pokemon);
+                s32 distance = GetPokemonPointDistance(pokemon, target);
+                if (distance >= minDistance && distance <= maxDistance) {
+                    if (pokemon->mFlying != 0) {
                         break;
                     }
-                    s32 s = a->GetTargetHeading();
-                    q = *a->GetPosition();
-                    s32 c;
-                    if (s >= 0) {
-                        c = gSinCosTable[(((s << 16) / 0x6488 & 0xffff) >> 4) * 2];
+                    s32 heading = pokemon->GetTargetHeading();
+                    aheadPos = *pokemon->GetPosition();
+                    s32 sine;
+                    if (heading >= 0) {
+                        sine = gSinCosTable[(((heading << 16) / 0x6488 & 0xffff) >> 4) * 2];
                     } else {
-                        c = -gSinCosTable[(((-s << 16) / 0x6488 & 0xffff) >> 4) * 2];
+                        sine = -gSinCosTable[(((-heading << 16) / 0x6488 & 0xffff) >> 4) * 2];
                     }
-                    q.x = q.x - c;
-                    if (s < 0) {
-                        s = -s;
+                    aheadPos.x = aheadPos.x - sine;
+                    if (heading < 0) {
+                        heading = -heading;
                     }
-                    q.z = q.z - gSinCosTable[(((s << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
-                    if (a->IsBlockedPosition(&q) == 0) {
+                    aheadPos.z = aheadPos.z - gSinCosTable[(((heading << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
+                    if (pokemon->IsBlockedPosition(&aheadPos) == 0) {
                         break;
                     }
                 }
-                if (v6 == 0 && v7 == 0) {
-                    a->mTurnOnly = 1;
+                if (minDistance == 0 && maxDistance == 0) {
+                    pokemon->mTurnOnly = 1;
                     break;
                 }
-                if (i == 7 && a->mKind == 0 && a->mKind == 2) {
-                    Vec3 *g = &a->mHomePosition;
-                    v.x = g->x;
-                    v.y = g->y;
-                    v.z = g->z;
-                    v.x = v.x + (MapRandomSigned(v6 >> 3) << 8);
-                    v.z = v.z + (MapRandomSigned(v6 >> 3) << 8);
+                if (i == 7 && pokemon->mKind == 0 && pokemon->mKind == 2) {
+                    Vec3 *homePos = &pokemon->mHomePosition;
+                    target.x = homePos->x;
+                    target.y = homePos->y;
+                    target.z = homePos->z;
+                    target.x = target.x + (MapRandomSigned(minDistance >> 3) << 8);
+                    target.z = target.z + (MapRandomSigned(minDistance >> 3) << 8);
                     break;
                 }
             }
         }
     }
-    a->mTarget.x = v.x;
-    a->mTarget.y = v.y;
-    a->mTarget.z = v.z;
+    pokemon->mTarget.x = target.x;
+    pokemon->mTarget.y = target.y;
+    pokemon->mTarget.z = target.z;
 }
 
 Vec3 GetViewSidePoint(Pokemon *character, int farSide) {
@@ -376,11 +376,11 @@ BOOL IsFullyInView(Pokemon *character) {
     return FALSE;
 }
 
-BOOL IsFlyingOrGrounded(Pokemon *a) {
-    if (a->mFlying != 0) {
+BOOL IsFlyingOrGrounded(Pokemon *pokemon) {
+    if (pokemon->mFlying != 0) {
         return TRUE;
     }
-    if (a->GetPosition()->y == 0) {
+    if (pokemon->GetPosition()->y == 0) {
         return TRUE;
     }
     return FALSE;
@@ -402,41 +402,41 @@ static inline s32 GetFocusHeading(Pokemon *pokemon) {
 }
 
 // The character's time or the map's time is running out, or it was told to leave
-BOOL ShouldLeaveMap(Pokemon *a) {
+BOOL ShouldLeaveMap(Pokemon *pokemon) {
     if (gModeMgr->IsTrialRequested(0) != 0) {
         return FALSE;
     }
-    if (a->mUnk_00->GetTimeRemaining() < 60) {
+    if (pokemon->mUnk_00->GetTimeRemaining() < 60) {
         return TRUE;
     }
-    if (a->mTimeLimitTimer == 0) {
-        if (a->GetTimeLimitSeconds() != 0) {
+    if (pokemon->mTimeLimitTimer == 0) {
+        if (pokemon->GetTimeLimitSeconds() != 0) {
             return TRUE;
         }
     }
-    if (a->mLeaveRequested != 0) {
+    if (pokemon->mLeaveRequested != 0) {
         return TRUE;
     }
     return FALSE;
 }
 
-BOOL IsNotInHiddenWait(Pokemon *a) {
-    switch (a->mState) {
+BOOL IsNotInHiddenWait(Pokemon *pokemon) {
+    switch (pokemon->mState) {
         case 21:
             return FALSE;
     }
     return TRUE;
 }
 
-void RequestStopFollowing(Pokemon *a) {
-    a->mStopFollowingRequested = 1;
+void RequestStopFollowing(Pokemon *pokemon) {
+    pokemon->mStopFollowingRequested = 1;
 }
 
-BOOL IsSpecies231Or233Or235Captured(Pokemon *a) {
-    int v = a->GetCharacterId();
-    if (v == 0xe7 || v == 0xe9 || v == 0xeb) {
-        if (a->mCaptureOrder != 0) {
-            if (a->GetCapturePercent() >= 100) {
+BOOL IsSpecies231Or233Or235Captured(Pokemon *pokemon) {
+    int species = pokemon->GetCharacterId();
+    if (species == 0xe7 || species == 0xe9 || species == 0xeb) {
+        if (pokemon->mCaptureOrder != 0) {
+            if (pokemon->GetCapturePercent() >= 100) {
                 return TRUE;
             }
         }
@@ -476,17 +476,17 @@ Yakumono *SpawnYakumonoFromCharacter(Pokemon *character, int yakumonoId, Vec3 *p
 }
 
 // Effect flags that depend on mKind
-u16 GetCharacterEffectFlags(Pokemon *a) {
-    int g = 1;
-    int v = a->mKind;
-    if (v != 1 && v != 3) {
-        g = 0;
+u16 GetCharacterEffectFlags(Pokemon *pokemon) {
+    int skipBaseFlags = 1;
+    int kind = pokemon->mKind;
+    if (kind != 1 && kind != 3) {
+        skipBaseFlags = 0;
     }
-    u16 r = g ? 0 : 0x11;
-    if (v == 3) {
-        r = r | 4;
+    u16 flags = skipBaseFlags ? 0 : 0x11;
+    if (kind == 3) {
+        flags = flags | 4;
     }
-    return r;
+    return flags;
 }
 
 void SpawnCharacterEffect(Unk0206a318C *handle, Pokemon *character, u32 effectId, Vec3 *position, Vec3 *direction,

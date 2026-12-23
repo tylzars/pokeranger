@@ -43,27 +43,27 @@ MissionState *InitMissionState(MissionState *state, MissionState *request, SaveD
     state->mIsFreeMode = request->mIsFreeMode;
     state->mUnk_0d = request->mUnk_0d;
     if (request->mMissionId >= 0x1000) {
-        MissionData *d = gMissionData;
-        s32 t = request->mMissionId - 0x1000;
-        ScenarioListEntry *e;
-        if (t < 0) {
-            t = 0;
+        MissionData *missionData = gMissionData;
+        s32 scenarioIndex = request->mMissionId - 0x1000;
+        ScenarioListEntry *scenario;
+        if (scenarioIndex < 0) {
+            scenarioIndex = 0;
         }
-        e = d->mScenarioList + t;
-        state->mMissionInfoIndex = e->mMissionInfoIndex;
-        state->mIsFreeMode = e->mFirstNonFreeFlag == 0 && e->mSecondNonFreeFlag == 0;
+        scenario = missionData->mScenarioList + scenarioIndex;
+        state->mMissionInfoIndex = scenario->mMissionInfoIndex;
+        state->mIsFreeMode = scenario->mFirstNonFreeFlag == 0 && scenario->mSecondNonFreeFlag == 0;
     }
     state->mLoadedData = gMissionData->mLoadedData;
     if (state->mLoadedData != 0) {
-        ScriptMgr *t = (ScriptMgr *) ::operator new(0x46c);
-        if (t != 0) {
-            s16 v = gMissionData->mMissionId;
-            if (v == -1) {
-                v = 0;
+        ScriptMgr *scriptMgr = (ScriptMgr *) ::operator new(0x46c);
+        if (scriptMgr != 0) {
+            s16 missionId = gMissionData->mMissionId;
+            if (missionId == -1) {
+                missionId = 0;
             }
-            t = InitScriptMgr(t, 5, v);
+            scriptMgr = InitScriptMgr(scriptMgr, 5, missionId);
         }
-        state->mScriptMgr = t;
+        state->mScriptMgr = scriptMgr;
     }
     if (save != 0 && save->mMissionState.mIsWritten != 0) {
         state->mUnk_18 = save->mMissionState.mUnk_14;
@@ -75,63 +75,63 @@ MissionState *InitMissionState(MissionState *state, MissionState *request, SaveD
     } else if (state->mIsFreeMode == 0) {
         ClearMissionVariables(gMissionData);
     }
-    u32 t = request->mMissionId;
+    u32 variableMissionId = request->mMissionId;
     switch (request->mMissionId) {
         case 0x1027:
-            t = 0x1011;
+            variableMissionId = 0x1011;
             break;
         case 0x1028:
-            t = 0x1013;
+            variableMissionId = 0x1013;
             break;
         case 0x1029:
-            t = 0x1014;
+            variableMissionId = 0x1014;
             break;
         case 0x102a:
-            t = 0x1015;
+            variableMissionId = 0x1015;
             break;
         case 0x102b:
-            t = 0x1016;
+            variableMissionId = 0x1016;
             break;
         case 0x102c:
-            t = 0x1017;
+            variableMissionId = 0x1017;
             break;
         case 0x102d:
-            t = 0x1018;
+            variableMissionId = 0x1018;
             break;
         case 0x102e:
-            t = 0x1019;
+            variableMissionId = 0x1019;
             break;
         case 0x102f:
-            t = 0x101a;
+            variableMissionId = 0x101a;
             break;
         case 0x1030:
-            t = 0x101a;
+            variableMissionId = 0x101a;
             break;
         case 0x1031:
-            t = 0x101b;
+            variableMissionId = 0x101b;
             break;
         case 0x1032:
-            t = 0x101c;
+            variableMissionId = 0x101c;
             break;
         case 0x1033:
-            t = 0x101d;
+            variableMissionId = 0x101d;
             break;
         case 0x1034:
-            t = 0x101e;
+            variableMissionId = 0x101e;
             break;
     }
-    SetVariable(state, 0x1000d5, t);
+    SetVariable(state, 0x1000d5, variableMissionId);
     return state;
 }
 
 MissionState *ReleaseMissionState(MissionState *state) {
-    ScriptMgr *p;
+    ScriptMgr *scriptMgr;
     gMissionState = NULL;
-    p = state->mScriptMgr;
-    if (p != NULL) {
-        if (p != NULL) {
-            ReleaseScriptMgr(p);
-            ::operator delete(p);
+    scriptMgr = state->mScriptMgr;
+    if (scriptMgr != NULL) {
+        if (scriptMgr != NULL) {
+            ReleaseScriptMgr(scriptMgr);
+            ::operator delete(scriptMgr);
         }
     }
     return state;
@@ -259,17 +259,17 @@ Map *CreateMissionMap(MissionState *state) {
     return map;
 }
 
-s32 func_0201c43c(MissionState *a) {
-    MissionInfo *t;
-    s32 i = a->mMissionInfoIndex;
-    Unk020f18b4B *u = gMissionData->mLoadedData;
-    if (u != 0 && u->mMissionInfo != 0) {
-        t = &u->mMissionInfo[i];
+s32 func_0201c43c(MissionState *state) {
+    MissionInfo *info;
+    s32 i = state->mMissionInfoIndex;
+    Unk020f18b4B *loadedData = gMissionData->mLoadedData;
+    if (loadedData != 0 && loadedData->mMissionInfo != 0) {
+        info = &loadedData->mMissionInfo[i];
     } else {
-        t = 0;
+        info = 0;
     }
-    if (t != 0) {
-        return t->mUnk_04;
+    if (info != 0) {
+        return info->mUnk_04;
     }
     return 0;
 }

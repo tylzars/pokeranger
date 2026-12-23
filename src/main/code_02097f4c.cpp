@@ -646,8 +646,8 @@ u16 *ExpandMessageTags(MessageArgs *args, u16 *source, u16 *dest) {
     return dest;
 }
 
-static inline BOOL IsTextFileOpen(CompressibleFile *f) {
-    return (f->mStat & 0x10) != 0 ? TRUE : FALSE;
+static inline BOOL IsTextFileOpen(CompressibleFile *file) {
+    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 
 u32 ReadMessageText(MessageArgs *args, u32 textId, u16 *dest) {

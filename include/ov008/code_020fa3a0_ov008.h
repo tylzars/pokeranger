@@ -27,22 +27,22 @@ struct StaffrollKomaTable {
     /* 1fc */ s32 mUnk_1fc;
 };
 
-s32 GetAbsoluteValue(s32 a);
-u32 RoundUpToWord(u32 a);
-u32 RoundDownToWord(u32 a);
-void func_ov008_020fc510(PtrTable *a, u32 b, Unk020fc4f4G c);
-Unk020fc4f4A *func_ov008_020fc560(Unk020fc4f4A *a);
-void func_ov008_020fc588(Unk020fc4f4A *a, u32 b, Unk020fc4f4G c);
-void func_ov008_020fc5d8(PtrTable *a, u32 b);
-void func_ov008_020fc6bc(Unk020fc4f4A *a, u32 b);
-u32 func_ov008_020fc790(Unk020fc4f4A *a, u32 b);
-Unk020fc4f4A *func_ov008_020fc804(Unk020fc4f4A *a);
-Unk020fc4f4A *func_ov008_020fc814(Unk020fc4f4A *a);
-void func_ov008_020fc83c(Unk020fc4f4A *a, u32 b, Unk020fc4f4G c);
+s32 GetAbsoluteValue(s32 value);
+u32 RoundUpToWord(u32 size);
+u32 RoundDownToWord(u32 value);
+void func_ov008_020fc510(PtrTable *list, u32 count, Unk020fc4f4G tag);
+Unk020fc4f4A *func_ov008_020fc560(Unk020fc4f4A *vector);
+void func_ov008_020fc588(Unk020fc4f4A *vector, u32 count, Unk020fc4f4G tag);
+void func_ov008_020fc5d8(PtrTable *list, u32 count);
+void func_ov008_020fc6bc(Unk020fc4f4A *vector, u32 count);
+u32 func_ov008_020fc790(Unk020fc4f4A *vector, u32 extraSize);
+Unk020fc4f4A *func_ov008_020fc804(Unk020fc4f4A *vector);
+Unk020fc4f4A *func_ov008_020fc814(Unk020fc4f4A *vector);
+void func_ov008_020fc83c(Unk020fc4f4A *vector, u32 capacity, Unk020fc4f4G tag);
 void UploadStaffrollEndPalette(void *end, s32 endFrames);
 void DrawStaffrollEnd(void *end, u32 endFrames);
 void DrawStaffrollKoma(s32 x, s32 y, s32 alpha, u32 frame);
-void DrawStaffrollEndPicture(u32 a);
+void DrawStaffrollEndPicture(u32 entryIndex);
 void DrawStaffrollQuad(s32 x, s32 y, s32 depth, s32 width, s32 height);
 
 struct Unk020fc4f4E : Unk020fc4f4A {

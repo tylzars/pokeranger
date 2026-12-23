@@ -286,11 +286,11 @@ static inline FontHolder *LoadCommuFont() {
         }
         font = new FontData;
         if (font != NULL) {
-            u8 b = row->mGlyphHeight;
+            u8 glyphHeight = row->mGlyphHeight;
             widthFileName = row->mWidthFileName;
             glyphFileName = row->mGlyphFileName;
             font->mCellWidth = row->mCellWidth;
-            font->mGlyphHeight = b;
+            font->mGlyphHeight = glyphHeight;
             InitAndOpenFile(&file, glyphFileName);
             size = GetFileDataSize(&file);
             font->mGlyphs = (u8 *) AllocBlock(size);

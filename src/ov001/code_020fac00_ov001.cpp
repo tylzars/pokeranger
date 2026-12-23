@@ -74,12 +74,12 @@ static inline BOOL IsWarningBillboardFileOpen(CompressibleFile *file) {
 }
 
 // Cosine and sine of an angle of 0x10000 per turn.
-s16 WarningTitleCos(s32 a) {
-    return gSinCosTable[(((a & 0xffff) >> 4) << 1) + 1];
+s16 WarningTitleCos(s32 angle) {
+    return gSinCosTable[(((angle & 0xffff) >> 4) << 1) + 1];
 }
 
-s16 WarningTitleSin(s32 a) {
-    return gSinCosTable[((a & 0xffff) >> 4) << 1];
+s16 WarningTitleSin(s32 angle) {
+    return gSinCosTable[((angle & 0xffff) >> 4) << 1];
 }
 
 // Copies texels and an optional palette in memory to the next free texture and palette VRAM.

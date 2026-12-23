@@ -22,12 +22,12 @@
 void AdvanceEffectEmitters(void *mgrPtr) {
     Unk0206a944 *mgr = (Unk0206a944 *) mgrPtr;
     s32 i;
-    s32 z0 = 0;
-    s32 z1 = 0;
-    s32 z2 = 0;
-    s32 z3 = 0;
-    s32 z4 = 0;
-    s32 z5 = 0;
+    s32 noScript = 0;
+    s32 zeroMissing = 0;
+    s32 zeroNoHandle = 0;
+    s32 zeroOneShot = 0;
+    s32 zeroExpired = 0;
+    s32 zeroFinished = 0;
     s32 hasScript;
     EffectEmitter *emitter;
     PolygonEffect *polygon;
@@ -40,20 +40,20 @@ void AdvanceEffectEmitters(void *mgrPtr) {
         emitter->mAliveFrames++;
         if (IsSequenceEffectId(emitter->mEffectId)) {
             if (emitter->mPos.x != 0) {
-                hasScript = *(s32 *) emitter->mPos.x != 0 ? 1 : z0;
+                hasScript = *(s32 *) emitter->mPos.x != 0 ? 1 : noScript;
                 if (hasScript == 0) {
-                    emitter->mPos.x = z5;
-                    emitter->mEffectId = z5;
+                    emitter->mPos.x = zeroFinished;
+                    emitter->mEffectId = zeroFinished;
                 }
             } else {
-                emitter->mEffectId = z2;
+                emitter->mEffectId = zeroNoHandle;
             }
         } else if (IsPolygonEffectId(emitter->mEffectId)) {
             polygon = FindPolygonEffectById(gPolygonEffectMgr->mEffects, emitter->mPolygonEffectId);
             if (polygon == NULL) {
-                emitter->mEffectId = z1;
+                emitter->mEffectId = zeroMissing;
                 if (emitter->mPlayingSoundId != 0) {
-                    StopEffectSound(gEffectSoundQueue, emitter->mPlayingSoundId, z1);
+                    StopEffectSound(gEffectSoundQueue, emitter->mPlayingSoundId, zeroMissing);
                 }
             } else if (polygon->mKind == POLYGON_EFFECT_JAGGED_BEAM) {
                 polygon->mParams.mStart.x = emitter->mPos.x;
@@ -67,13 +67,13 @@ void AdvanceEffectEmitters(void *mgrPtr) {
                 EmitEffects(mgr, emitter);
                 emitter->mIntervalTimer = emitter->mInterval;
                 if (emitter->mIntervalTimer == 0) {
-                    emitter->mEffectId = z3;
+                    emitter->mEffectId = zeroOneShot;
                 }
             }
             if (emitter->mDurationTimer != 0) {
                 emitter->mDurationTimer--;
                 if (emitter->mDurationTimer == 0) {
-                    emitter->mEffectId = z4;
+                    emitter->mEffectId = zeroExpired;
                 }
             }
         }

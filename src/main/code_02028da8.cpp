@@ -26,8 +26,8 @@
 
 #pragma thumb on
 
-static inline BOOL IsTimeBonusFileOpen(CompressibleFile *f) {
-    return (f->mStat & 0x10) != 0 ? TRUE : FALSE;
+static inline BOOL IsTimeBonusFileOpen(CompressibleFile *file) {
+    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 
 void BillboardRef::AllocRefBillboard() {

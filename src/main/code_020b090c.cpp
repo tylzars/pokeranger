@@ -219,21 +219,21 @@ u8 *ReadBufferedMessageText(MessageTextReader *reader, s32 textId, s32 fileId) {
     CompressibleFile file;
     TextFileBuffer header;
     u8 *text;
-    s32 g;
+    s32 scenarioIndex;
     s32 j;
     s32 isOpened;
     if (fileId == -1) {
         fileId = textId >> 16;
         if (fileId == 0) {
-            MissionData *const r = gMissionData;
-            missionData = r;
+            MissionData *const gameMissionData = gMissionData;
+            missionData = gameMissionData;
             fileId = missionData->mMissionId;
             if (fileId >= 0x1000) {
-                g = fileId - 0x1000;
-                if (g < 0) {
-                    g = 0;
+                scenarioIndex = fileId - 0x1000;
+                if (scenarioIndex < 0) {
+                    scenarioIndex = 0;
                 }
-                fileId = missionData->mScenarioList[g].mMapMissionId;
+                fileId = missionData->mScenarioList[scenarioIndex].mMapMissionId;
             }
         }
     }

@@ -140,8 +140,8 @@ TitleBillboard *TitleBillboard::Upload(s32 format, const void *texels, s32 width
     return this;
 }
 
-static inline BOOL IsSpriteFileOpen(CompressibleFile *f) {
-    return (f->mStat & 0x10) != 0 ? TRUE : FALSE;
+static inline BOOL IsSpriteFileOpen(CompressibleFile *file) {
+    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 
 // Reads a texture and an optional palette file into the next free texture and palette VRAM.

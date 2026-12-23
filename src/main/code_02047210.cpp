@@ -120,9 +120,9 @@ static const MapFgmSequenceParams gMapFgmSequences[7] = {
 GlobalCollisionList gCollisionList;
 MapMgr *gMapMgr = 0;
 
-static inline BOOL IsMapParamsArrowsOff(MapParams *a) {
-    if (a != 0) {
-        return a->mExtrasDisabled != 0;
+static inline BOOL IsMapParamsArrowsOff(MapParams *params) {
+    if (params != 0) {
+        return params->mExtrasDisabled != 0;
     }
     return FALSE;
 }
@@ -141,9 +141,9 @@ static inline BOOL IsMapMissionVariableSet(u32 variableId) {
     return FALSE;
 }
 
-static inline BOOL IsMapSpeciesCaptured(u8 *p, s32 i) {
-    if (p != 0) {
-        return (p[i] & 1) > 0;
+static inline BOOL IsMapSpeciesCaptured(u8 *captureCounts, s32 i) {
+    if (captureCounts != 0) {
+        return (captureCounts[i] & 1) > 0;
     }
     return FALSE;
 }
@@ -967,26 +967,26 @@ void Map::UpdateFgmVolume() {
 }
 
 void SetMapFgmPointVolumeScale(Map *map, s32 volume) {
-    MapSpecial *p = map->mSpecial;
-    if (p != 0) {
-        s32 c = (volume * 127) >> 12;
-        if (c < 0) {
-            c = 0;
-        } else if (c > 127) {
-            c = 127;
+    MapSpecial *special = map->mSpecial;
+    if (special != 0) {
+        s32 clampedVolume = (volume * 127) >> 12;
+        if (clampedVolume < 0) {
+            clampedVolume = 0;
+        } else if (clampedVolume > 127) {
+            clampedVolume = 127;
         }
-        if (p->mFgmPoints != 0) {
-            p->mFgmPoints->SetVolumeScale(c);
+        if (special->mFgmPoints != 0) {
+            special->mFgmPoints->SetVolumeScale(clampedVolume);
         }
     }
 }
 
 Vec3 GetMapCollEntryCenter(Map *map, s32 entryIndex) {
-    MapCollEntry *m = map->GetMapCollEntry(entryIndex);
-    Vec3 v = map->mOrigin;
-    v.x = v.x + (((m->mMinX + m->mMaxX + 1) << 12) >> 1);
-    v.z = v.z + (((m->mMinZ + m->mMaxZ + 1) << 12) >> 1);
-    return v;
+    MapCollEntry *entry = map->GetMapCollEntry(entryIndex);
+    Vec3 center = map->mOrigin;
+    center.x = center.x + (((entry->mMinX + entry->mMaxX + 1) << 12) >> 1);
+    center.z = center.z + (((entry->mMinZ + entry->mMaxZ + 1) << 12) >> 1);
+    return center;
 }
 
 void SetMapCollEntryEnabled(Map *map, s32 entryIndex, s32 enabled) {
@@ -996,115 +996,115 @@ void SetMapCollEntryEnabled(Map *map, s32 entryIndex, s32 enabled) {
 }
 
 s32 IsMapCollEntryEnabled(Map *map, s32 entryIndex) {
-    s32 r;
+    s32 isEnabled;
     if (gMissionState == 0 || GetVariable(gMissionState, 0x1000d6) != 1) {
         if (map->mCollEntryEnabled != 0) {
-            r = map->mCollEntryEnabled[entryIndex];
+            isEnabled = map->mCollEntryEnabled[entryIndex];
         } else {
-            r = 0;
+            isEnabled = 0;
         }
     } else {
-        r = 0;
+        isEnabled = 0;
     }
-    return r;
+    return isEnabled;
 }
 
-Vec3 GetMapRecordPosition(Map *a, MapRecord *mapRecord) {
-    Vec3 v = a->mOrigin;
-    v.x = v.x + ((mapRecord->mOffsetX + (mapRecord->mCellX * 8 + 4)) << 9);
-    v.z = v.z + ((mapRecord->mCellZ * 8 + 4 - mapRecord->mOffsetZ) << 9);
-    return v;
+Vec3 GetMapRecordPosition(Map *map, MapRecord *mapRecord) {
+    Vec3 pos = map->mOrigin;
+    pos.x = pos.x + ((mapRecord->mOffsetX + (mapRecord->mCellX * 8 + 4)) << 9);
+    pos.z = pos.z + ((mapRecord->mCellZ * 8 + 4 - mapRecord->mOffsetZ) << 9);
+    return pos;
 }
 
-static inline MapTerrainRecord *GetMapTerrainAttrParams(u32 b) {
-    MapMgr *g = gMapMgr;
-    if (b != 0) {
+static inline MapTerrainRecord *GetMapTerrainAttrParams(u32 terrain) {
+    MapMgr *mapMgr = gMapMgr;
+    if (terrain != 0) {
         s32 i;
         for (i = 0; i < 32; i++) {
-            if ((b & 1) != 0) {
-                return &g->mAttrParams[i];
+            if ((terrain & 1) != 0) {
+                return &mapMgr->mAttrParams[i];
             }
-            b >>= 1;
+            terrain >>= 1;
         }
     }
     return 0;
 }
 
-s32 GetMapRecordHeading(void *a, MapRecord *mapRecord) {
-    s32 c = mapRecord->mDirection;
-    if (c >= 0 && c < 8) {
-        s32 d = -c * 0xc91;
-        if (d < -0x3244) {
-            return d + 0x6488;
+s32 GetMapRecordHeading(void *map, MapRecord *mapRecord) {
+    s32 direction = mapRecord->mDirection;
+    if (direction >= 0 && direction < 8) {
+        s32 angle = -direction * 0xc91;
+        if (angle < -0x3244) {
+            return angle + 0x6488;
         }
-        if (d > 0x3244) {
-            d -= 0x6488;
+        if (angle > 0x3244) {
+            angle -= 0x6488;
         }
-        return d;
+        return angle;
     }
     return 0x3244;
 }
 
-s32 GetMapTerrainHeight(void *a, u32 b) {
-    MapTerrainRecord *r = GetMapTerrainAttrParams(b);
-    if (r != 0) {
-        s32 v = r->mHeight;
-        if (v > 0) {
-            return v;
+s32 GetMapTerrainHeight(void *map, u32 terrain) {
+    MapTerrainRecord *attrParams = GetMapTerrainAttrParams(terrain);
+    if (attrParams != 0) {
+        s32 height = attrParams->mHeight;
+        if (height > 0) {
+            return height;
         }
     }
     return 0;
 }
 
-s32 GetMapTerrainDepth(void *a, u32 b) {
-    MapTerrainRecord *r = GetMapTerrainAttrParams(b);
-    if (r != 0) {
-        s32 v = r->mHeight;
-        if (v < 0) {
-            return -v;
+s32 GetMapTerrainDepth(void *map, u32 terrain) {
+    MapTerrainRecord *attrParams = GetMapTerrainAttrParams(terrain);
+    if (attrParams != 0) {
+        s32 height = attrParams->mHeight;
+        if (height < 0) {
+            return -height;
         }
     }
     return 0;
 }
 
-s32 GetMapTerrainSpeedScale(void *a, u32 b) {
-    MapTerrainRecord *r = GetMapTerrainAttrParams(b);
-    if (r != 0) {
-        u16 v = r->mSpeedScale;
-        if (v != 1000) {
-            return FX_DivS32(v << 12, 1000);
+s32 GetMapTerrainSpeedScale(void *map, u32 terrain) {
+    MapTerrainRecord *attrParams = GetMapTerrainAttrParams(terrain);
+    if (attrParams != 0) {
+        u16 speedScale = attrParams->mSpeedScale;
+        if (speedScale != 1000) {
+            return FX_DivS32(speedScale << 12, 1000);
         }
     }
     return 0x1000;
 }
 
-s32 GetMapTerrainAccelScale(void *a, u32 b) {
-    MapTerrainRecord *r = GetMapTerrainAttrParams(b);
-    if (r != 0) {
-        u16 v = r->mAccelScale;
-        if (v != 1000) {
-            return FX_DivS32(v << 12, 1000);
+s32 GetMapTerrainAccelScale(void *map, u32 terrain) {
+    MapTerrainRecord *attrParams = GetMapTerrainAttrParams(terrain);
+    if (attrParams != 0) {
+        u16 accelScale = attrParams->mAccelScale;
+        if (accelScale != 1000) {
+            return FX_DivS32(accelScale << 12, 1000);
         }
     }
     return 0x1000;
 }
 
-s32 GetMapTerrainDecelScale(void *a, u32 b) {
-    MapTerrainRecord *r = GetMapTerrainAttrParams(b);
-    if (r != 0) {
-        u16 v = r->mDecelScale;
-        if (v != 1000) {
-            return FX_DivS32(v << 12, 1000);
+s32 GetMapTerrainDecelScale(void *map, u32 terrain) {
+    MapTerrainRecord *attrParams = GetMapTerrainAttrParams(terrain);
+    if (attrParams != 0) {
+        u16 decelScale = attrParams->mDecelScale;
+        if (decelScale != 1000) {
+            return FX_DivS32(decelScale << 12, 1000);
         }
     }
     return 0x1000;
 }
 
-u32 FindMapSpawnTypeId(Map *map, u32 b) {
+u32 FindMapSpawnTypeId(Map *map, u32 characterId) {
     if (map->mSpawnMgr == 0) {
         return 0;
     }
-    return FindSpawnTypeId(map->mSpawnMgr, b);
+    return FindSpawnTypeId(map->mSpawnMgr, characterId);
 }
 
 u16 GetMapExtraTintColor(Map *mapSnatch) {
@@ -1148,78 +1148,78 @@ struct Unk0204fe18A {
     Unk0204fe18A() {}
 };
 
-static inline Unk0204fe18A ProjectToMapView(Vec3 *p) {
-    Unk0204fe18A r;
-    r.x = p->x;
-    r.y = p->z - p->y;
-    return r;
+static inline Unk0204fe18A ProjectToMapView(Vec3 *position) {
+    Unk0204fe18A point;
+    point.x = position->x;
+    point.y = position->z - position->y;
+    return point;
 }
 
 BOOL IsSpanInMapView(Map *map, Vec3 *fromPoint, Vec3 *toPoint) {
-    Unk0204fe18A p = ProjectToMapView(fromPoint);
-    Unk0204fe18A q = ProjectToMapView(toPoint);
-    Vec3 v;
-    s32 f = (p.x - q.x) >> 1;
-    if (f < 0) {
-        f = -f;
+    Unk0204fe18A fromFlat = ProjectToMapView(fromPoint);
+    Unk0204fe18A toFlat = ProjectToMapView(toPoint);
+    Vec3 center;
+    s32 halfWidth = (fromFlat.x - toFlat.x) >> 1;
+    if (halfWidth < 0) {
+        halfWidth = -halfWidth;
     }
-    s32 g = (p.y - q.y) >> 1;
-    if (g < 0) {
-        g = -g;
+    s32 halfHeight = (fromFlat.y - toFlat.y) >> 1;
+    if (halfHeight < 0) {
+        halfHeight = -halfHeight;
     }
-    v.x = (p.x + q.x) >> 1;
-    v.y = (p.y + q.y) >> 1;
-    v.z = 0;
-    return IsBoxInMapView(map, &v, f >> 9, g >> 9);
+    center.x = (fromFlat.x + toFlat.x) >> 1;
+    center.y = (fromFlat.y + toFlat.y) >> 1;
+    center.z = 0;
+    return IsBoxInMapView(map, &center, halfWidth >> 9, halfHeight >> 9);
 }
 
 Vec3 ComputeMapRecordOrCenter(Map *map) {
-    MapCollHeader *g = map->mCollHeader;
-    s32 n = g != 0 ? g->mRecordCount : 0;
-    if (n > 1) {
+    MapCollHeader *header = map->mCollHeader;
+    s32 recordCount = header != 0 ? header->mRecordCount : 0;
+    if (recordCount > 1) {
         return GetMapRecordPosition(map, map->GetMapRecord(1));
     }
-    Vec3 v;
-    v.x = map->mSize.x;
-    v.y = map->mSize.y;
-    v.z = map->mSize.z;
-    ScaleVec(&v, 0x800);
-    Vec3 w;
-    w.x = map->mOrigin.x;
-    w.y = map->mOrigin.y;
-    w.z = map->mOrigin.z;
-    AddToVec(&v, w);
-    v.y = 0;
-    return v;
+    Vec3 center;
+    center.x = map->mSize.x;
+    center.y = map->mSize.y;
+    center.z = map->mSize.z;
+    ScaleVec(&center, 0x800);
+    Vec3 origin;
+    origin.x = map->mOrigin.x;
+    origin.y = map->mOrigin.y;
+    origin.z = map->mOrigin.z;
+    AddToVec(&center, origin);
+    center.y = 0;
+    return center;
 }
 
-MapTerrainParams *FindMapTerrainParams(Map *a, u32 b) {
-    if (b != 0) {
+MapTerrainParams *FindMapTerrainParams(Map *map, u32 terrain) {
+    if (terrain != 0) {
         s32 i = 0;
         for (; i < 32; i++) {
-            if ((b & 1) != 0) {
-                return &a->mTerrainParams[i];
+            if ((terrain & 1) != 0) {
+                return &map->mTerrainParams[i];
             }
-            b >>= 1;
+            terrain >>= 1;
         }
     }
     return 0;
 }
 
 s32 GetMapTerrainCaptureMapId(Map *map, s32 terrain) {
-    MapTerrainParams *r = FindMapTerrainParams(map, terrain);
-    if (r != 0) {
-        return r->mCaptureMapId;
+    MapTerrainParams *params = FindMapTerrainParams(map, terrain);
+    if (params != 0) {
+        return params->mCaptureMapId;
     }
     return 2;
 }
 
 TerrainStepEffects GetMapTerrainStepEffects(Map *map, s32 terrain) {
     TerrainStepEffects terrainStepEffects;
-    MapTerrainParams *r = FindMapTerrainParams(map, terrain);
-    if (r != 0) {
-        terrainStepEffects.mFirstEffectId = r->mFirstStepEffectId;
-        terrainStepEffects.mSecondEffectId = r->mSecondStepEffectId;
+    MapTerrainParams *params = FindMapTerrainParams(map, terrain);
+    if (params != 0) {
+        terrainStepEffects.mFirstEffectId = params->mFirstStepEffectId;
+        terrainStepEffects.mSecondEffectId = params->mSecondStepEffectId;
     } else {
         terrainStepEffects.mSecondEffectId = 0;
         terrainStepEffects.mFirstEffectId = 0;
@@ -1227,43 +1227,43 @@ TerrainStepEffects GetMapTerrainStepEffects(Map *map, s32 terrain) {
     return terrainStepEffects;
 }
 
-u16 GetMapTerrainStepFgm(Map *a, u32 b) {
-    MapTerrainParams *r = FindMapTerrainParams(a, b);
-    if (r != 0) {
-        return r->mStepFgmId;
+u16 GetMapTerrainStepFgm(Map *map, u32 terrain) {
+    MapTerrainParams *params = FindMapTerrainParams(map, terrain);
+    if (params != 0) {
+        return params->mStepFgmId;
     }
     return 0;
 }
 
 s32 GetMapSurfaceEffectId(Map *map, s32 isRiding) {
-    MapTerrainParams *r = FindMapTerrainParams(map, 0x100);
+    MapTerrainParams *params = FindMapTerrainParams(map, 0x100);
     if (isRiding == 0) {
-        if (r != 0) {
-            return r->mSurfaceEffectIds.mWords[0];
+        if (params != 0) {
+            return params->mSurfaceEffectIds.mWords[0];
         }
         return 0;
     }
-    if (r != 0) {
-        return r->mSurfaceEffectIds.mWords[isRiding + 1];
+    if (params != 0) {
+        return params->mSurfaceEffectIds.mWords[isRiding + 1];
     }
     return 0;
 }
 
 MapCellOverride *AllocMapCellOverrides(Map *map, int count) {
     if (count > 0) {
-        MapCellOverride *h = map->mFreeCellOverrides;
-        MapCellOverride *p = h;
+        MapCellOverride *head = map->mFreeCellOverrides;
+        MapCellOverride *last = head;
         count--;
-        while (count != 0 && p != 0) {
-            p = p->mNext;
+        while (count != 0 && last != 0) {
+            last = last->mNext;
             count--;
         }
-        map->mFreeCellOverrides = p->mNext;
+        map->mFreeCellOverrides = last->mNext;
         if (map->mFreeCellOverrides != 0) {
             map->mFreeCellOverrides->mPrev = 0;
         }
-        p->mNext = 0;
-        return h;
+        last->mNext = 0;
+        return head;
     }
     return 0;
 }
@@ -1272,13 +1272,13 @@ void FreeMapCellOverrides(Map *map, MapCellOverride *overrides) {
     if (overrides == 0) {
         return;
     }
-    MapCellOverride *p = overrides;
-    while (p->mNext != 0) {
-        p = p->mNext;
+    MapCellOverride *tail = overrides;
+    while (tail->mNext != 0) {
+        tail = tail->mNext;
     }
     if (map->mFreeCellOverrides != 0) {
-        p->mNext = map->mFreeCellOverrides;
-        map->mFreeCellOverrides->mPrev = p;
+        tail->mNext = map->mFreeCellOverrides;
+        map->mFreeCellOverrides->mPrev = tail;
     }
     map->mFreeCellOverrides = overrides;
     overrides->mPrev = 0;
@@ -1357,11 +1357,11 @@ void StartMapAnimByIndex(Map *map, s32 index) {
 }
 
 void StopMapAnimByIndex(Map *map, s32 index) {
-    MapBg *p = map->mMapBg;
-    if (p != 0) {
-        BgAnimCommand *c = map->mAnimScripts != 0 ? map->mAnimScripts[index] : 0;
-        if (c != 0) {
-            StopMapBgAnim(p, c);
+    MapBg *mapBg = map->mMapBg;
+    if (mapBg != 0) {
+        BgAnimCommand *command = map->mAnimScripts != 0 ? map->mAnimScripts[index] : 0;
+        if (command != 0) {
+            StopMapBgAnim(mapBg, command);
         }
     }
 }
@@ -1372,18 +1372,18 @@ void CountMapSpeciesCapture(Map *map, Character *character) {
             if (map->mSpawnMgr != 0) {
                 SetSpawnCaptured(map->mSpawnMgr, character, FindSpawnId(map->mSpawnMgr, character));
             }
-            s32 c = character->GetNoInKind();
-            s32 d = map->mSpeciesCaptureCounts != 0 ? map->mSpeciesCaptureCounts[c] >> 1 : 0;
-            s32 e = d + 1;
-            if (e > 100) {
-                e = 100;
+            s32 species = character->GetNoInKind();
+            s32 captureCount = map->mSpeciesCaptureCounts != 0 ? map->mSpeciesCaptureCounts[species] >> 1 : 0;
+            s32 newCount = captureCount + 1;
+            if (newCount > 100) {
+                newCount = 100;
             }
-            ((Map *) map)->mSpeciesCaptureCounts[c] = e * 2 + 1;
+            ((Map *) map)->mSpeciesCaptureCounts[species] = newCount * 2 + 1;
         }
     }
 }
 
-s32 NopMapScriptQuery(Map *map, s32 b) {
+s32 NopMapScriptQuery(Map *map, s32 unused) {
     return 0;
 }
 
@@ -1424,33 +1424,33 @@ s32 FindMapYakumonoMessage(Map *map, Character *character) {
     if (map->mYakumonoMessageCount == 0) {
         return 0;
     }
-    YakumonoMessage *p = map->mYakumonoMessages;
+    YakumonoMessage *message = map->mYakumonoMessages;
     s32 i = 0;
     while (i < map->mYakumonoMessageCount) {
-        if (p->mYakumonoId != 0 || p->mCharacterId != 0) {
-            if (p->mYakumonoId == 0 || p->mYakumonoId == character->GetCharacterId()) {
-                if (p->mCharacterId == 0 || p->mCharacterId == character->mSpawnCharacterId) {
-                    return p->mMessageId;
+        if (message->mYakumonoId != 0 || message->mCharacterId != 0) {
+            if (message->mYakumonoId == 0 || message->mYakumonoId == character->GetCharacterId()) {
+                if (message->mCharacterId == 0 || message->mCharacterId == character->mSpawnCharacterId) {
+                    return message->mMessageId;
                 }
             }
         }
         i++;
-        p++;
+        message++;
     }
     return 0;
 }
 
 void LoadMapSoundGroup(Map *map) {
-    MapParams *p = map->mParams;
-    if (p != 0) {
-        gModeMgr->LoadKind2SoundGroup(p->mSoundGroup);
+    MapParams *params = map->mParams;
+    if (params != 0) {
+        gModeMgr->LoadKind2SoundGroup(params->mSoundGroup);
     }
 }
 
 s32 GetPartyExcessCount(s32 playerIndex) {
     GameData *gameData = gGameData;
-    u16 t = gameData->mPlayerRecords[gameData->mPlayerRecordIndices[playerIndex]].mPokemonMax;
-    return CountPokemonTowardLimit(&gameData->mParties[playerIndex]) - t;
+    u16 limit = gameData->mPlayerRecords[gameData->mPlayerRecordIndices[playerIndex]].mPokemonMax;
+    return CountPokemonTowardLimit(&gameData->mParties[playerIndex]) - limit;
 }
 
 MapSnatch::MapSnatch(MapCreateParams *a)
@@ -1595,27 +1595,29 @@ MapSnatch::~MapSnatch() {
 }
 
 void UpdateCaptureMessage(MapSnatch *mapSnatch) {
-    u8 b = mapSnatch->mMessageDelayTimer;
-    if (b != 0) {
-        mapSnatch->mMessageDelayTimer = b - 1;
+    u8 delay = mapSnatch->mMessageDelayTimer;
+    if (delay != 0) {
+        mapSnatch->mMessageDelayTimer = delay - 1;
     } else if (mapSnatch->mMessageId > 0) {
         if (IsMessageWindowClosed(3) != 0) {
             gMessageTextMgr->mNumber1 = mapSnatch->mMessageNumber1;
             gMessageTextMgr->mNumber2 = mapSnatch->mMessageNumber2;
             if (mapSnatch->mMessageStyle == 3) {
                 if (mapSnatch->mMessageNoWait != 0) {
-                    MessageWindow *r = ShowMessageWithArgs(3, mapSnatch->mMessageId, mapSnatch->mMessageArg, 0, 0, 0);
-                    r->mKeyWaitFgmNumber = 0;
-                    r->mEndFgmNumber = 0;
+                    MessageWindow *window =
+                        ShowMessageWithArgs(3, mapSnatch->mMessageId, mapSnatch->mMessageArg, 0, 0, 0);
+                    window->mKeyWaitFgmNumber = 0;
+                    window->mEndFgmNumber = 0;
                 } else {
                     ShowMessageWithArgs(3, mapSnatch->mMessageId, mapSnatch->mMessageArg, 0, 0, 0);
                 }
             } else if (mapSnatch->mMessageStyle == 1) {
                 if (mapSnatch->mMessageNoWait != 0) {
-                    MessageWindow *r = ShowMessageWithArgs(3, mapSnatch->mMessageId, mapSnatch->mMessageArg, 0, 0, 0);
-                    r->SetSize(1, 0);
-                    r->mKeyWaitFgmNumber = 0;
-                    r->mEndFgmNumber = 0;
+                    MessageWindow *window =
+                        ShowMessageWithArgs(3, mapSnatch->mMessageId, mapSnatch->mMessageArg, 0, 0, 0);
+                    window->SetSize(1, 0);
+                    window->mKeyWaitFgmNumber = 0;
+                    window->mEndFgmNumber = 0;
                 } else {
                     (ShowMessageWithArgs(3, mapSnatch->mMessageId, mapSnatch->mMessageArg, 0, 0, 0))->SetSize(1, 0);
                 }
@@ -1690,26 +1692,26 @@ PokemonList *MapSnatch::GetPokemonList() {
     return &mPokemonList;
 }
 
-Pokemon *CreateLineupPokemon(MapSnatch *mapSnatch, s32 b, Vec3 *c, Pokemon *d) {
-    PokemonSpawnParams s;
-    s.mSpecies = b;
-    s.mKind = 3;
-    s.mPokemonFlags = 0;
-    s.mPosition = *c;
-    s.mHeading = 0x3244;
-    s.mSpawnMapId = 0;
-    s.mSpawnId = -1;
-    s.mPartyIndex = mapSnatch->mPlayerIndex;
-    s.mUnk_2c = 0;
-    s.mUnk_2a = 0;
+Pokemon *CreateLineupPokemon(MapSnatch *mapSnatch, s32 species, Vec3 *position, Pokemon *pokemon) {
+    PokemonSpawnParams params;
+    params.mSpecies = species;
+    params.mKind = 3;
+    params.mPokemonFlags = 0;
+    params.mPosition = *position;
+    params.mHeading = 0x3244;
+    params.mSpawnMapId = 0;
+    params.mSpawnId = -1;
+    params.mPartyIndex = mapSnatch->mPlayerIndex;
+    params.mUnk_2c = 0;
+    params.mUnk_2a = 0;
     mapSnatch->mSpawningLineup = 1;
-    if (d != 0) {
-        d = new (d) Pokemon(&s, mapSnatch);
+    if (pokemon != 0) {
+        pokemon = new (pokemon) Pokemon(&params, mapSnatch);
     } else {
-        d = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&s, mapSnatch);
+        pokemon = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&params, mapSnatch);
     }
     mapSnatch->mSpawningLineup = 0;
-    return d;
+    return pokemon;
 }
 
 void MapSnatch::InitSizeAndOrigin() {
@@ -1746,196 +1748,198 @@ struct Unk0204e0a4C {
 
 void ArrangeLineup(MapSnatch *mapSnatch) {
     RandomState randomState;
-    Vec3 d;
-    Vec3 e;
-    LineupPlacement b[32];
-    LineupGroup c[19];
+    Vec3 groupStart;
+    Vec3 memberPos;
+    LineupPlacement slots[32];
+    LineupGroup groups[19];
     s32 i;
-    s32 o;
-    s32 j4;
-    s32 m2;
+    s32 scale;
+    s32 placeGroupIndex;
+    s32 placeIndex;
     s32 j;
-    s32 l;
-    s32 m;
-    s32 r;
-    s32 n;
-    s32 p;
-    s32 s;
-    s32 o1;
-    s32 v9;
-    s32 l0;
-    s32 z;
-    s32 t2;
-    s32 j1;
-    s32 m1;
+    s32 insertIndex;
+    s32 shiftIndex;
+    s32 partnerIndex;
+    s32 slotCount;
+    s32 halfOrShiftX;
+    s32 totalWidth;
+    s32 widthSum;
+    s32 groupCount;
+    s32 groupSize;
+    s32 prevOrMaxExtent;
+    s32 placeEnd;
+    s32 sizeGroupIndex;
+    s32 padIndex;
     randomState.mSeed = 1;
     randomState.mValue = 1;
     if (mapSnatch->mLineupCount == 0) {
         return;
     }
-    n = 0;
-    r = -1;
+    slotCount = 0;
+    partnerIndex = -1;
     for (i = 0; i < mapSnatch->mLineupCount; i++) {
         if (mapSnatch->mLineup[i].mPokemon == 0) {
             continue;
         }
         if (mapSnatch->mLineup[i].mIsPartner != 0) {
-            r = i;
+            partnerIndex = i;
             continue;
         }
-        for (j = 0; j < n; j++) {
-            Pokemon *v = b[j].mPokemon;
-            if (v->GetLineType() > mapSnatch->mLineup[i].mPokemon->GetLineType()) {
+        for (j = 0; j < slotCount; j++) {
+            Pokemon *pokemon = slots[j].mPokemon;
+            if (pokemon->GetLineType() > mapSnatch->mLineup[i].mPokemon->GetLineType()) {
                 break;
             }
-            if (v->GetLineType() == mapSnatch->mLineup[i].mPokemon->GetLineType()) {
-                if (v->GetSpeciesId() > mapSnatch->mLineup[i].mPokemon->GetSpeciesId()) {
+            if (pokemon->GetLineType() == mapSnatch->mLineup[i].mPokemon->GetLineType()) {
+                if (pokemon->GetSpeciesId() > mapSnatch->mLineup[i].mPokemon->GetSpeciesId()) {
                     break;
                 }
             }
         }
-        for (l = n; l > j; l--) {
-            b[l].mPokemon = b[l - 1].mPokemon;
-            b[l].mExtent = b[l - 1].mExtent;
-            b[l].mLineupIndex = b[l - 1].mLineupIndex;
-            b[l].mX = b[l - 1].mX;
-            b[l].mZ = b[l - 1].mZ;
+        for (insertIndex = slotCount; insertIndex > j; insertIndex--) {
+            slots[insertIndex].mPokemon = slots[insertIndex - 1].mPokemon;
+            slots[insertIndex].mExtent = slots[insertIndex - 1].mExtent;
+            slots[insertIndex].mLineupIndex = slots[insertIndex - 1].mLineupIndex;
+            slots[insertIndex].mX = slots[insertIndex - 1].mX;
+            slots[insertIndex].mZ = slots[insertIndex - 1].mZ;
         }
-        b[j].mPokemon = mapSnatch->mLineup[i].mPokemon;
-        b[j].mLineupIndex = i;
-        b[j].mExtent = b[j].mPokemon->mUnk_24_w + 4;
-        n++;
+        slots[j].mPokemon = mapSnatch->mLineup[i].mPokemon;
+        slots[j].mLineupIndex = i;
+        slots[j].mExtent = slots[j].mPokemon->mUnk_24_w + 4;
+        slotCount++;
     }
-    v9 = 0;
-    if (n > 0) {
-        c[0].mFirstIndex = 0;
-        c[0].mLineType = b[0].mPokemon->GetLineType();
-        for (j = 1; j < n; j++) {
-            Pokemon *v = b[j].mPokemon;
-            if (c[v9].mLineType != v->GetLineType()) {
-                c[v9].mLastIndex = j - 1;
-                v9++;
-                c[v9].mFirstIndex = j;
-                c[v9].mLineType = v->GetLineType();
+    groupCount = 0;
+    if (slotCount > 0) {
+        groups[0].mFirstIndex = 0;
+        groups[0].mLineType = slots[0].mPokemon->GetLineType();
+        for (j = 1; j < slotCount; j++) {
+            Pokemon *pokemon = slots[j].mPokemon;
+            if (groups[groupCount].mLineType != pokemon->GetLineType()) {
+                groups[groupCount].mLastIndex = j - 1;
+                groupCount++;
+                groups[groupCount].mFirstIndex = j;
+                groups[groupCount].mLineType = pokemon->GetLineType();
             }
         }
-        c[v9].mLastIndex = n - 1;
-        v9++;
+        groups[groupCount].mLastIndex = slotCount - 1;
+        groupCount++;
     }
-    for (j1 = 0; j1 < v9; j1++) {
-        s32 q = c[j1].mLastIndex;
-        q -= c[j1].mFirstIndex;
-        l0 = q + 1;
-        if (l0 == 1) {
-            LineupPlacement *u = &b[c[j1].mFirstIndex];
-            u->mX = u->mExtent;
-            u->mZ = RandomSigned(&randomState, 18);
+    for (sizeGroupIndex = 0; sizeGroupIndex < groupCount; sizeGroupIndex++) {
+        s32 span = groups[sizeGroupIndex].mLastIndex;
+        span -= groups[sizeGroupIndex].mFirstIndex;
+        groupSize = span + 1;
+        if (groupSize == 1) {
+            LineupPlacement *slot = &slots[groups[sizeGroupIndex].mFirstIndex];
+            slot->mX = slot->mExtent;
+            slot->mZ = RandomSigned(&randomState, 18);
         } else {
-            for (s32 m0 = 0; m0 < l0; m0++) {
+            for (s32 m0 = 0; m0 < groupSize; m0++) {
                 if (m0 & 1) {
-                    b[m0 + c[j1].mFirstIndex].mZ = 18;
+                    slots[m0 + groups[sizeGroupIndex].mFirstIndex].mZ = 18;
                 } else {
-                    b[m0 + c[j1].mFirstIndex].mZ = -18;
+                    slots[m0 + groups[sizeGroupIndex].mFirstIndex].mZ = -18;
                 }
             }
-            b[c[j1].mFirstIndex].mX = ((LineupPlacement *) b)[c[j1].mFirstIndex].mExtent;
-            for (s32 m0 = 1; m0 < l0; m0++) {
-                LineupPlacement *v;
-                LineupPlacement *u;
-                u = &b[m0 + c[j1].mFirstIndex];
-                v = &b[m0 + c[j1].mFirstIndex - 1];
-                s32 y = u->mExtent;
-                z = v->mExtent;
-                s32 w = z + y;
-                s32 t;
-                if (z < y) {
-                    z = y;
+            slots[groups[sizeGroupIndex].mFirstIndex].mX =
+                ((LineupPlacement *) slots)[groups[sizeGroupIndex].mFirstIndex].mExtent;
+            for (s32 m0 = 1; m0 < groupSize; m0++) {
+                LineupPlacement *previous;
+                LineupPlacement *slot;
+                slot = &slots[m0 + groups[sizeGroupIndex].mFirstIndex];
+                previous = &slots[m0 + groups[sizeGroupIndex].mFirstIndex - 1];
+                s32 extent = slot->mExtent;
+                prevOrMaxExtent = previous->mExtent;
+                s32 extentSum = prevOrMaxExtent + extent;
+                s32 spacing;
+                if (prevOrMaxExtent < extent) {
+                    prevOrMaxExtent = extent;
                 }
-                if (w > 36) {
-                    t = FX_Sqrt((w * w << 12) - 0x510000) >> 12;
-                    if (t < z) {
-                        t = z;
+                if (extentSum > 36) {
+                    spacing = FX_Sqrt((extentSum * extentSum << 12) - 0x510000) >> 12;
+                    if (spacing < prevOrMaxExtent) {
+                        spacing = prevOrMaxExtent;
                     }
                 } else {
-                    t = z;
+                    spacing = prevOrMaxExtent;
                 }
-                u->mX = t + v->mX;
+                slot->mX = spacing + previous->mX;
             }
         }
-        c[j1].mWidth = (b[c[j1].mLastIndex].mX + b[c[j1].mLastIndex].mExtent) -
-                       (b[c[j1].mFirstIndex].mX - b[c[j1].mFirstIndex].mExtent);
+        groups[sizeGroupIndex].mWidth =
+            (slots[groups[sizeGroupIndex].mLastIndex].mX + slots[groups[sizeGroupIndex].mLastIndex].mExtent) -
+            (slots[groups[sizeGroupIndex].mFirstIndex].mX - slots[groups[sizeGroupIndex].mFirstIndex].mExtent);
     }
-    s = 0;
-    for (j = 0; j < v9; j++) {
-        s += c[j].mWidth;
+    totalWidth = 0;
+    for (j = 0; j < groupCount; j++) {
+        totalWidth += groups[j].mWidth;
     }
-    if (r != -1) {
-        Pokemon *v = mapSnatch->mLineup[r].mPokemon;
-        b[n].mPokemon = v;
-        b[n].mLineupIndex = r;
-        b[n].mExtent = v->mUnk_24_w + 4;
-        b[n].mX = b[n].mExtent;
-        b[n].mZ = 0;
-        p = s >> 1;
-        o1 = 0;
-        for (l = 0; l < v9; l++) {
-            o1 += c[l].mWidth;
-            if (o1 > p) {
+    if (partnerIndex != -1) {
+        Pokemon *pokemon = mapSnatch->mLineup[partnerIndex].mPokemon;
+        slots[slotCount].mPokemon = pokemon;
+        slots[slotCount].mLineupIndex = partnerIndex;
+        slots[slotCount].mExtent = pokemon->mUnk_24_w + 4;
+        slots[slotCount].mX = slots[slotCount].mExtent;
+        slots[slotCount].mZ = 0;
+        halfOrShiftX = totalWidth >> 1;
+        widthSum = 0;
+        for (insertIndex = 0; insertIndex < groupCount; insertIndex++) {
+            widthSum += groups[insertIndex].mWidth;
+            if (widthSum > halfOrShiftX) {
                 break;
             }
         }
-        for (m = v9; m > l; m--) {
-            c[m].mLineType = c[m - 1].mLineType;
-            c[m].mWidth = c[m - 1].mWidth;
-            c[m].mFirstIndex = c[m - 1].mFirstIndex;
-            c[m].mLastIndex = c[m - 1].mLastIndex;
+        for (shiftIndex = groupCount; shiftIndex > insertIndex; shiftIndex--) {
+            groups[shiftIndex].mLineType = groups[shiftIndex - 1].mLineType;
+            groups[shiftIndex].mWidth = groups[shiftIndex - 1].mWidth;
+            groups[shiftIndex].mFirstIndex = groups[shiftIndex - 1].mFirstIndex;
+            groups[shiftIndex].mLastIndex = groups[shiftIndex - 1].mLastIndex;
         }
-        c[l].mLineType = 0;
-        c[l].mWidth = b[n].mExtent << 1;
-        c[l].mFirstIndex = n;
-        c[l].mLastIndex = n;
-        v9++;
+        groups[insertIndex].mLineType = 0;
+        groups[insertIndex].mWidth = slots[slotCount].mExtent << 1;
+        groups[insertIndex].mFirstIndex = slotCount;
+        groups[insertIndex].mLastIndex = slotCount;
+        groupCount++;
     }
-    s = 0;
-    for (j = 0; j < v9; j++) {
-        m1 = c[j].mFirstIndex;
-        s32 t = c[j].mLastIndex;
-        for (; m1 <= t; m1++) {
-            b[m1].mX += 2;
+    totalWidth = 0;
+    for (j = 0; j < groupCount; j++) {
+        padIndex = groups[j].mFirstIndex;
+        s32 padEnd = groups[j].mLastIndex;
+        for (; padIndex <= padEnd; padIndex++) {
+            slots[padIndex].mX += 2;
         }
-        c[j].mWidth += 4;
-        s += c[j].mWidth;
+        groups[j].mWidth += 4;
+        totalWidth += groups[j].mWidth;
     }
-    if (s > 224) {
-        o = 0xe0000 / s;
-        p = 0x2000;
-    } else if (s >= 128) {
-        p = ((256 - s) >> 1) << 9;
-        o = 0x1000;
+    if (totalWidth > 224) {
+        scale = 0xe0000 / totalWidth;
+        halfOrShiftX = 0x2000;
+    } else if (totalWidth >= 128) {
+        halfOrShiftX = ((256 - totalWidth) >> 1) << 9;
+        scale = 0x1000;
     } else {
-        o = 0x80000 / s;
-        p = 0x8000;
+        scale = 0x80000 / totalWidth;
+        halfOrShiftX = 0x8000;
     }
-    *(Unk0204e0a4C *) &d = *(Unk0204e0a4C *) &mapSnatch->mOrigin;
-    d.x += 0x1000;
-    d.z += 0x60800;
-    d.x += p;
-    d.z += 0xb400;
-    for (j4 = 0; j4 < v9; j4++) {
-        m2 = c[j4].mFirstIndex;
-        t2 = c[j4].mLastIndex;
-        for (; m2 <= t2; m2++) {
-            *(Unk0204e0a4C *) &e = *(Unk0204e0a4C *) &d;
-            s32 g = b[m2].mX << 9;
-            e.x += MUL_FIXED12_ROUNDED(g, o);
-            e.z -= b[m2].mZ << 9;
-            s32 q = b[m2].mLineupIndex;
-            mapSnatch->mLineup[q].mPokemon->SetPosition(&e);
-            Vec3 *w = &mapSnatch->mLineup[q].mPosition;
-            *w = e;
+    *(Unk0204e0a4C *) &groupStart = *(Unk0204e0a4C *) &mapSnatch->mOrigin;
+    groupStart.x += 0x1000;
+    groupStart.z += 0x60800;
+    groupStart.x += halfOrShiftX;
+    groupStart.z += 0xb400;
+    for (placeGroupIndex = 0; placeGroupIndex < groupCount; placeGroupIndex++) {
+        placeIndex = groups[placeGroupIndex].mFirstIndex;
+        placeEnd = groups[placeGroupIndex].mLastIndex;
+        for (; placeIndex <= placeEnd; placeIndex++) {
+            *(Unk0204e0a4C *) &memberPos = *(Unk0204e0a4C *) &groupStart;
+            s32 offsetX = slots[placeIndex].mX << 9;
+            memberPos.x += MUL_FIXED12_ROUNDED(offsetX, scale);
+            memberPos.z -= slots[placeIndex].mZ << 9;
+            s32 lineupIndex = slots[placeIndex].mLineupIndex;
+            mapSnatch->mLineup[lineupIndex].mPokemon->SetPosition(&memberPos);
+            Vec3 *entryPos = &mapSnatch->mLineup[lineupIndex].mPosition;
+            *entryPos = memberPos;
         }
-        s32 g = c[j4].mWidth << 9;
-        d.x += MUL_FIXED12_ROUNDED(g, o);
+        s32 groupWidth = groups[placeGroupIndex].mWidth << 9;
+        groupStart.x += MUL_FIXED12_ROUNDED(groupWidth, scale);
     }
 }
 
@@ -2013,27 +2017,27 @@ void UpdateCaptureClock(MapSnatch *mapSnatch) {
 
 void MoveDoneTargetToLineup(MapSnatch *mapSnatch) {
     s32 i;
-    MapCreateParams s;
+    MapCreateParams params;
     for (i = 0; i < 8; i++) {
         if (IsCharacterHandleValid(&mapSnatch->mTargets[i])) {
             if (mapSnatch->mTargets[i].mFinished == 0) {
-                Pokemon *p = IsCharacterHandleValid(&mapSnatch->mTargets[i])
-                                 ? (Pokemon *) mapSnatch->mTargets[i].mCharacter.mCharacter
-                                 : 0;
-                if (p->IsCaptured() != 0) {
-                    if ((p->mCharacterFlags & 0x10) == 0) {
+                Pokemon *pokemon = IsCharacterHandleValid(&mapSnatch->mTargets[i])
+                                       ? (Pokemon *) mapSnatch->mTargets[i].mCharacter.mCharacter
+                                       : 0;
+                if (pokemon->IsCaptured() != 0) {
+                    if ((pokemon->mCharacterFlags & 0x10) == 0) {
                         if (mapSnatch->mTargets[i].mStaysCounted == 0) {
                             if (mapSnatch->mTargets[i].mCaptureRecorded != 0) {
                                 mapSnatch->mTargets[i].mFinished = 1;
                                 if (mapSnatch->mAddsTargetsToLineup != 0) {
-                                    if (p->GetLineType() != 0) {
-                                        s.mSpawnCount = 0;
-                                        s.mStartsDarkTinted = 0;
-                                        s.mStartsGrayTinted = 0;
-                                        s.mAddsTargetsToLineup = 0;
-                                        s.mSecondSpawnCount = 1;
-                                        s.mSecondSpawns[0].mSpecies = p->GetSpeciesId();
-                                        mapSnatch->AddCaptureSpawns(&s);
+                                    if (pokemon->GetLineType() != 0) {
+                                        params.mSpawnCount = 0;
+                                        params.mStartsDarkTinted = 0;
+                                        params.mStartsGrayTinted = 0;
+                                        params.mAddsTargetsToLineup = 0;
+                                        params.mSecondSpawnCount = 1;
+                                        params.mSecondSpawns[0].mSpecies = pokemon->GetSpeciesId();
+                                        mapSnatch->AddCaptureSpawns(&params);
                                         return;
                                     }
                                 }
@@ -2050,11 +2054,11 @@ void RecreatePartnerLineupPokemon(MapSnatch *mapSnatch) {
     s32 i;
     for (i = 0; i < mapSnatch->mLineupCount; i++) {
         if (mapSnatch->mLineup[i].mIsPartner != 0) {
-            MapLineupEntry *e = &mapSnatch->mLineup[i];
+            MapLineupEntry *entry = &mapSnatch->mLineup[i];
             if (mapSnatch->mLineup[i].mPokemon != NULL) {
                 mapSnatch->mLineup[i].mPokemon->mCharacterFlags |= 4;
             }
-            e->mPokemon =
+            entry->mPokemon =
                 CreateLineupPokemon(mapSnatch, mapSnatch->mLineup[i].mSpecies, &mapSnatch->mLineup[i].mPosition, 0);
             return;
         }
@@ -2062,25 +2066,25 @@ void RecreatePartnerLineupPokemon(MapSnatch *mapSnatch) {
 }
 
 void StartPartnerAssist(MapSnatch *mapSnatch) {
-    PokemonSpawnParams s;
-    Vec3 v = mapSnatch->mOrigin;
-    Pokemon *p;
-    v.x -= 0x2000;
-    v.z += 0xc000;
-    s.mSpecies = mapSnatch->mLineup[mapSnatch->mPickedIndex].mSpecies;
-    s.mKind = 3;
-    s.mPokemonFlags = 0;
-    s.mPosition.x = v.x;
-    s.mPosition.y = v.y;
-    s.mPosition.z = v.z;
-    s.mHeading = 0x3244;
-    s.mSpawnMapId = 0;
-    s.mSpawnId = -1;
-    s.mPartyIndex = mapSnatch->mPlayerIndex;
-    s.mUnk_2c = 0;
-    s.mUnk_2a = 0;
-    p = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&s, mapSnatch);
-    mapSnatch->mAssistPokemon = p;
+    PokemonSpawnParams params;
+    Vec3 position = mapSnatch->mOrigin;
+    Pokemon *pokemon;
+    position.x -= 0x2000;
+    position.z += 0xc000;
+    params.mSpecies = mapSnatch->mLineup[mapSnatch->mPickedIndex].mSpecies;
+    params.mKind = 3;
+    params.mPokemonFlags = 0;
+    params.mPosition.x = position.x;
+    params.mPosition.y = position.y;
+    params.mPosition.z = position.z;
+    params.mHeading = 0x3244;
+    params.mSpawnMapId = 0;
+    params.mSpawnId = -1;
+    params.mPartyIndex = mapSnatch->mPlayerIndex;
+    params.mUnk_2c = 0;
+    params.mUnk_2a = 0;
+    pokemon = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&params, mapSnatch);
+    mapSnatch->mAssistPokemon = pokemon;
     mapSnatch->mAssistPokemon->SetState109WithValue(data_020f4724->mUnk_0b4.mPartnerGauge);
     func_0207082c(data_020f4724, 0);
     func_02070820(data_020f4724, 0);
@@ -2090,25 +2094,25 @@ void StartPartnerAssist(MapSnatch *mapSnatch) {
 }
 
 void StartHealAssist(MapSnatch *mapSnatch) {
-    PokemonSpawnParams s;
-    Vec3 v = mapSnatch->mOrigin;
-    Pokemon *p;
-    v.x -= 0x2000;
-    v.z += 0xc000;
-    s.mSpecies = mapSnatch->mLineup[mapSnatch->mPickedIndex].mSpecies;
-    s.mKind = 3;
-    s.mPokemonFlags = 0;
-    s.mPosition.x = v.x;
-    s.mPosition.y = v.y;
-    s.mPosition.z = v.z;
-    s.mHeading = 0x3244;
-    s.mSpawnMapId = 0;
-    s.mSpawnId = -1;
-    s.mPartyIndex = mapSnatch->mPlayerIndex;
-    s.mUnk_2c = 0;
-    s.mUnk_2a = 0;
-    p = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&s, mapSnatch);
-    mapSnatch->mAssistPokemon = p;
+    PokemonSpawnParams params;
+    Vec3 position = mapSnatch->mOrigin;
+    Pokemon *pokemon;
+    position.x -= 0x2000;
+    position.z += 0xc000;
+    params.mSpecies = mapSnatch->mLineup[mapSnatch->mPickedIndex].mSpecies;
+    params.mKind = 3;
+    params.mPokemonFlags = 0;
+    params.mPosition.x = position.x;
+    params.mPosition.y = position.y;
+    params.mPosition.z = position.z;
+    params.mHeading = 0x3244;
+    params.mSpawnMapId = 0;
+    params.mSpawnId = -1;
+    params.mPartyIndex = mapSnatch->mPlayerIndex;
+    params.mUnk_2c = 0;
+    params.mUnk_2a = 0;
+    pokemon = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&params, mapSnatch);
+    mapSnatch->mAssistPokemon = pokemon;
     mapSnatch->mAssistPokemon->SetState111();
     func_020707e8(data_020f4724);
     mapSnatch->SetMapIcon19Locked(1);
@@ -2117,25 +2121,25 @@ void StartHealAssist(MapSnatch *mapSnatch) {
 }
 
 void StartHpToLineTypeAssist(MapSnatch *mapSnatch) {
-    PokemonSpawnParams s;
-    Vec3 v = mapSnatch->mOrigin;
-    Pokemon *p;
-    v.x -= 0x2000;
-    v.z += 0xc000;
-    s.mSpecies = mapSnatch->mLineup[mapSnatch->mPickedIndex].mSpecies;
-    s.mKind = 3;
-    s.mPokemonFlags = 0;
-    s.mPosition.x = v.x;
-    s.mPosition.y = v.y;
-    s.mPosition.z = v.z;
-    s.mHeading = 0x3244;
-    s.mSpawnMapId = 0;
-    s.mSpawnId = -1;
-    s.mPartyIndex = mapSnatch->mPlayerIndex;
-    s.mUnk_2c = 0;
-    s.mUnk_2a = 0;
-    p = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&s, mapSnatch);
-    mapSnatch->mAssistPokemon = p;
+    PokemonSpawnParams params;
+    Vec3 position = mapSnatch->mOrigin;
+    Pokemon *pokemon;
+    position.x -= 0x2000;
+    position.z += 0xc000;
+    params.mSpecies = mapSnatch->mLineup[mapSnatch->mPickedIndex].mSpecies;
+    params.mKind = 3;
+    params.mPokemonFlags = 0;
+    params.mPosition.x = position.x;
+    params.mPosition.y = position.y;
+    params.mPosition.z = position.z;
+    params.mHeading = 0x3244;
+    params.mSpawnMapId = 0;
+    params.mSpawnId = -1;
+    params.mPartyIndex = mapSnatch->mPlayerIndex;
+    params.mUnk_2c = 0;
+    params.mUnk_2a = 0;
+    pokemon = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&params, mapSnatch);
+    mapSnatch->mAssistPokemon = pokemon;
     mapSnatch->mAssistPokemon->SetState112();
     mapSnatch->mOldHp = data_020f4724->mUnk_204;
     mapSnatch->mHpCost = mapSnatch->mAssistPokemon->GetLineTypeHpCost();
@@ -2148,16 +2152,16 @@ void StartHpToLineTypeAssist(MapSnatch *mapSnatch) {
 void RefreshPartnerHighlight(MapSnatch *mapSnatch) {
     s32 i;
     for (i = 0; i < mapSnatch->mLineupCount; i++) {
-        Pokemon *p = mapSnatch->mLineup[i].mPokemon;
-        if (p != NULL) {
+        Pokemon *pokemon = mapSnatch->mLineup[i].mPokemon;
+        if (pokemon != NULL) {
             if (mapSnatch->mLineup[i].mIsPartner != 0) {
                 if (data_020f4724->mUnk_0b4.mPartnerGauge > 0) {
-                    p->SetState108();
+                    pokemon->SetState108();
                 } else {
-                    p->LeaveState108();
+                    pokemon->LeaveState108();
                 }
             } else {
-                p->LeaveState108();
+                pokemon->LeaveState108();
             }
         }
     }
@@ -2165,25 +2169,25 @@ void RefreshPartnerHighlight(MapSnatch *mapSnatch) {
 }
 
 void StartHoldOthersAssist(MapSnatch *mapSnatch) {
-    PokemonSpawnParams s;
-    Vec3 v = mapSnatch->mOrigin;
-    Pokemon *p;
-    v.x -= 0x2000;
-    v.z += 0xc000;
-    s.mSpecies = mapSnatch->mLineup[mapSnatch->mPickedIndex].mSpecies;
-    s.mKind = 3;
-    s.mPokemonFlags = 0;
-    s.mPosition.x = v.x;
-    s.mPosition.y = v.y;
-    s.mPosition.z = v.z;
-    s.mHeading = 0x3244;
-    s.mSpawnMapId = 0;
-    s.mSpawnId = -1;
-    s.mPartyIndex = mapSnatch->mPlayerIndex;
-    s.mUnk_2c = 0;
-    s.mUnk_2a = 0;
-    p = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&s, mapSnatch);
-    mapSnatch->mAssistPokemon = p;
+    PokemonSpawnParams params;
+    Vec3 position = mapSnatch->mOrigin;
+    Pokemon *pokemon;
+    position.x -= 0x2000;
+    position.z += 0xc000;
+    params.mSpecies = mapSnatch->mLineup[mapSnatch->mPickedIndex].mSpecies;
+    params.mKind = 3;
+    params.mPokemonFlags = 0;
+    params.mPosition.x = position.x;
+    params.mPosition.y = position.y;
+    params.mPosition.z = position.z;
+    params.mHeading = 0x3244;
+    params.mSpawnMapId = 0;
+    params.mSpawnId = -1;
+    params.mPartyIndex = mapSnatch->mPlayerIndex;
+    params.mUnk_2c = 0;
+    params.mUnk_2a = 0;
+    pokemon = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&params, mapSnatch);
+    mapSnatch->mAssistPokemon = pokemon;
     mapSnatch->mAssistPokemon->SetState113();
     mapSnatch->SetMapIcon19Locked(1);
     mapSnatch->SetMapIcon18Locked(1);
@@ -2199,17 +2203,17 @@ void StartShakeEvent(MapSnatch *mapSnatch) {
 
 void DismissUnlinedPokemon(MapSnatch *mapSnatch) {
     s32 i;
-    Pokemon *p;
+    Pokemon *pokemon;
     for (i = 0; i < 8; i++) {
         if (IsCharacterHandleValid(&mapSnatch->mTargets[i])) {
-            p = IsCharacterHandleValid(&mapSnatch->mTargets[i])
-                    ? (Pokemon *) mapSnatch->mTargets[i].mCharacter.mCharacter
-                    : 0;
-            if (p != NULL) {
-                if ((p->mCharacterFlags & 0x10) != 0) {
-                    if (p->mCaptureStarted == 0) {
-                        if (p->IsCaptured() == 0) {
-                            p->func_02002330();
+            pokemon = IsCharacterHandleValid(&mapSnatch->mTargets[i])
+                          ? (Pokemon *) mapSnatch->mTargets[i].mCharacter.mCharacter
+                          : 0;
+            if (pokemon != NULL) {
+                if ((pokemon->mCharacterFlags & 0x10) != 0) {
+                    if (pokemon->mCaptureStarted == 0) {
+                        if (pokemon->IsCaptured() == 0) {
+                            pokemon->func_02002330();
                         }
                     }
                 }
@@ -2221,10 +2225,10 @@ void DismissUnlinedPokemon(MapSnatch *mapSnatch) {
 void FinishShakeEvent(MapSnatch *mapSnatch) {
     mapSnatch->mStep = 0;
     InputMgr *inputMgr = gInputMgr;
-    Unk02001af4 *q;
+    Unk02001af4 *input;
     inputMgr->mCaptureLineInput.mDisabled = 0;
-    q = &inputMgr->mCaptureLineInput;
-    q->mKeysDisabled = q->mDisabled;
+    input = &inputMgr->mCaptureLineInput;
+    input->mKeysDisabled = input->mDisabled;
     ResetScreenShake(&mapSnatch->mScreenShake);
     mapSnatch->mShakeEventRequested = 0;
 }
@@ -2244,14 +2248,14 @@ void FinishTelopEnd(MapSnatch *mapSnatch) {
 }
 
 void UpdateLineupHighlight(MapSnatch *mapSnatch) {
-    s32 b[18];
-    s32 f;
+    s32 typeMarks[18];
+    s32 found;
     s32 i;
     s32 j;
-    s32 s;
-    s32 m;
-    s32 t;
-    Pokemon *p;
+    s32 type;
+    s32 tried;
+    s32 lastType;
+    Pokemon *pokemon;
     if (mapSnatch->mPickedIndex != -1) {
         return;
     }
@@ -2259,54 +2263,54 @@ void UpdateLineupHighlight(MapSnatch *mapSnatch) {
         mapSnatch->mHighlightTimer--;
         return;
     }
-    f = 0;
+    found = 0;
     for (j = 0; j < 18; j++) {
-        b[j] = 0;
+        typeMarks[j] = 0;
     }
     for (i = 0; i < mapSnatch->mLineupCount; i++) {
         if (mapSnatch->mLineup[i].mIsPartner == 0) {
             if (mapSnatch->mLineup[i].mPokemon != NULL) {
                 u32 k = mapSnatch->mLineup[i].mPokemon->GetLineType();
-                if (b[k] == 0) {
+                if (typeMarks[k] == 0) {
                     if (mapSnatch->mLineup[i].mPokemon->IsBestPercentOver100() != 0) {
-                        f = 1;
-                        b[k] = f;
+                        found = 1;
+                        typeMarks[k] = found;
                     } else {
-                        b[k] = 2;
+                        typeMarks[k] = 2;
                     }
                 }
             }
         }
     }
-    t = mapSnatch->mHighlightType;
-    s = t;
-    if (f != 0) {
-        for (m = 0; m < 18; m++) {
-            s++;
-            if (s == 18) {
-                s = 0;
+    lastType = mapSnatch->mHighlightType;
+    type = lastType;
+    if (found != 0) {
+        for (tried = 0; tried < 18; tried++) {
+            type++;
+            if (type == 18) {
+                type = 0;
             }
-            if (b[s] == 1) {
+            if (typeMarks[type] == 1) {
                 break;
             }
         }
-        if (s == t) {
-            if (b[s] != 1) {
-                f = 0;
+        if (type == lastType) {
+            if (typeMarks[type] != 1) {
+                found = 0;
             }
         }
     }
-    if (f != 0) {
-        mapSnatch->mHighlightType = s;
+    if (found != 0) {
+        mapSnatch->mHighlightType = type;
         mapSnatch->mHighlightTimer = 300;
         for (i = 0; i < mapSnatch->mLineupCount; i++) {
             if (mapSnatch->mLineup[i].mIsPartner == 0) {
-                p = mapSnatch->mLineup[i].mPokemon;
-                if (p != NULL) {
-                    if (mapSnatch->mHighlightType == p->GetLineType()) {
-                        p->SetState108();
+                pokemon = mapSnatch->mLineup[i].mPokemon;
+                if (pokemon != NULL) {
+                    if (mapSnatch->mHighlightType == pokemon->GetLineType()) {
+                        pokemon->SetState108();
                     } else {
-                        p->LeaveState108();
+                        pokemon->LeaveState108();
                     }
                 }
             }
@@ -2319,91 +2323,91 @@ void UpdateLineupHighlight(MapSnatch *mapSnatch) {
 void ClearLineupHighlight(MapSnatch *mapSnatch) {
     s32 i;
     for (i = 0; i < mapSnatch->mLineupCount; i++) {
-        Pokemon *p = mapSnatch->mLineup[i].mPokemon;
-        if (p != NULL && mapSnatch->mLineup[i].mIsPartner == 0) {
-            if (p != NULL) {
-                p->LeaveState108();
+        Pokemon *pokemon = mapSnatch->mLineup[i].mPokemon;
+        if (pokemon != NULL && mapSnatch->mLineup[i].mIsPartner == 0) {
+            if (pokemon != NULL) {
+                pokemon->LeaveState108();
             }
         }
     }
 }
 
 void UpdateCaptureMenuButtons(MapSnatch *mapSnatch) {
-    s32 c;
-    s32 d;
-    s32 e;
-    s32 n;
-    Pokemon *p;
-    s32 f = mapSnatch->mIsLineDrawing;
-    e = mapSnatch->mIcon12Off;
-    if (f != 0) {
-        c = 1;
-        d = c;
+    s32 isIcon18Off;
+    s32 isIcon19Off;
+    s32 isIcon12Off;
+    s32 hasUncaptured;
+    Pokemon *pokemon;
+    s32 isDrawing = mapSnatch->mIsLineDrawing;
+    isIcon12Off = mapSnatch->mIcon12Off;
+    if (isDrawing != 0) {
+        isIcon18Off = 1;
+        isIcon19Off = isIcon18Off;
     } else {
         if (mapSnatch->mPokemonList.mDiscLatch != 0) {
-            c = 0;
+            isIcon18Off = 0;
         } else {
-            c = 1;
+            isIcon18Off = 1;
         }
-        d = 0;
-        e = d;
+        isIcon19Off = 0;
+        isIcon12Off = isIcon19Off;
     }
-    n = 0;
-    for (p = mapSnatch->mPokemonList.mFirst; p != NULL; p = p->mNext) {
-        if ((p->mCharacterFlags & 0x10) != 0) {
-            if (p->mCaptureStarted != 0 && p->IsCaptureRollWon() != 0) {
+    hasUncaptured = 0;
+    for (pokemon = mapSnatch->mPokemonList.mFirst; pokemon != NULL; pokemon = pokemon->mNext) {
+        if ((pokemon->mCharacterFlags & 0x10) != 0) {
+            if (pokemon->mCaptureStarted != 0 && pokemon->IsCaptureRollWon() != 0) {
                 continue;
             }
-            if (p->IsCaptured() != 0) {
+            if (pokemon->IsCaptured() != 0) {
                 continue;
             }
-            if (p->mCaptureFinished != 0) {
+            if (pokemon->mCaptureFinished != 0) {
                 continue;
             }
-            if (IsSpecies231Or233Or235Captured(p) == 0) {
-                n = 1;
+            if (IsSpecies231Or233Or235Captured(pokemon) == 0) {
+                hasUncaptured = 1;
                 break;
             }
         }
     }
-    if (n == 0) {
-        c = 1;
-        d = c;
+    if (hasUncaptured == 0) {
+        isIcon18Off = 1;
+        isIcon19Off = isIcon18Off;
     }
     if (mapSnatch->mIcon18Forbidden != 0) {
-        c = 1;
+        isIcon18Off = 1;
     }
     if (mapSnatch->mIcon19Forbidden != 0) {
-        d = 1;
+        isIcon19Off = 1;
     }
     if (mapSnatch->mIcon18Unlocked == 0) {
-        c = 1;
+        isIcon18Off = 1;
     }
     if (mapSnatch->mIcon19Unlocked == 0) {
-        d = 1;
+        isIcon19Off = 1;
     }
     if (mapSnatch->mIcon12Unlocked == 0) {
-        e = 1;
+        isIcon12Off = 1;
     }
     if (mapSnatch->mCaptureStopped != 0) {
-        e = 1;
-        d = e;
-        c = e;
+        isIcon12Off = 1;
+        isIcon19Off = isIcon12Off;
+        isIcon18Off = isIcon12Off;
     }
     if (mapSnatch->mStopRequested != 0) {
-        e = 1;
-        d = e;
-        c = e;
+        isIcon12Off = 1;
+        isIcon19Off = isIcon12Off;
+        isIcon18Off = isIcon12Off;
     }
     if (IsCaptureInLevelUp(mapSnatch) != 0) {
-        e = 1;
-        d = e;
-        c = e;
+        isIcon12Off = 1;
+        isIcon19Off = isIcon12Off;
+        isIcon18Off = isIcon12Off;
     }
     if (IsMessageWindowClosed(6) == 0) {
-        d = 1;
+        isIcon19Off = 1;
     }
-    if (mapSnatch->CountLineupPokemon() > 0 || c == 0) {
+    if (mapSnatch->CountLineupPokemon() > 0 || isIcon18Off == 0) {
         if (data_020f4724->mUnk_09c != 0) {
             data_020f4724->mUnk_09c->SetMenuIconKindParked(19, 0);
         }
@@ -2412,8 +2416,8 @@ void UpdateCaptureMenuButtons(MapSnatch *mapSnatch) {
             data_020f4724->mUnk_09c->SetMenuIconKindParked(19, 1);
         }
     }
-    if (mapSnatch->mIcon18Off != c) {
-        if (c != 0) {
+    if (mapSnatch->mIcon18Off != isIcon18Off) {
+        if (isIcon18Off != 0) {
             if (data_020f4724->mUnk_09c != 0) {
                 data_020f4724->mUnk_09c->SlideOutMenuIcon(18);
             }
@@ -2422,10 +2426,10 @@ void UpdateCaptureMenuButtons(MapSnatch *mapSnatch) {
                 data_020f4724->mUnk_09c->SlideInMenuIcon(18);
             }
         }
-        mapSnatch->mIcon18Off = c;
+        mapSnatch->mIcon18Off = isIcon18Off;
     }
-    if (mapSnatch->mIcon19Off != d) {
-        if (d != 0) {
+    if (mapSnatch->mIcon19Off != isIcon19Off) {
+        if (isIcon19Off != 0) {
             if (data_020f4724->mUnk_09c != 0) {
                 data_020f4724->mUnk_09c->SlideOutMenuIcon(19);
             }
@@ -2434,10 +2438,10 @@ void UpdateCaptureMenuButtons(MapSnatch *mapSnatch) {
                 data_020f4724->mUnk_09c->SlideInMenuIcon(19);
             }
         }
-        mapSnatch->mIcon19Off = d;
+        mapSnatch->mIcon19Off = isIcon19Off;
     }
-    if (mapSnatch->mIcon12Off != e) {
-        if (e != 0) {
+    if (mapSnatch->mIcon12Off != isIcon12Off) {
+        if (isIcon12Off != 0) {
             if (data_020f4724->mUnk_09c != 0) {
                 data_020f4724->mUnk_09c->CloseMenuIconSet(12);
             }
@@ -2446,7 +2450,7 @@ void UpdateCaptureMenuButtons(MapSnatch *mapSnatch) {
                 data_020f4724->mUnk_09c->OpenMenuIconSet(12);
             }
         }
-        mapSnatch->mIcon12Off = e;
+        mapSnatch->mIcon12Off = isIcon12Off;
     }
 }
 
@@ -2472,10 +2476,10 @@ void StartMosaicIncrease(MapSnatch *mapSnatch) {
 
 void UpdateMosaicRamp(MapSnatch *mapSnatch) {
     if (mapSnatch->mMosaicRamping != 0) {
-        s32 d = mapSnatch->mTargetMosaicLevel - mapSnatch->mMosaicLevel;
-        if (d > 0x1800) {
+        s32 gap = mapSnatch->mTargetMosaicLevel - mapSnatch->mMosaicLevel;
+        if (gap > 0x1800) {
             mapSnatch->mMosaicLevel = mapSnatch->mMosaicLevel + 0x1800;
-        } else if (d < -0x1800) {
+        } else if (gap < -0x1800) {
             mapSnatch->mMosaicLevel = mapSnatch->mMosaicLevel - 0x1800;
         } else {
             mapSnatch->mMosaicLevel = mapSnatch->mTargetMosaicLevel;
@@ -2522,48 +2526,48 @@ BOOL IsWhiteFlashRunning(MapSnatch *mapSnatch) {
 }
 
 void QueueCaptureMosaic(MapSnatch *mapSnatch) {
-    s32 v = mapSnatch->mMosaicSize;
-    if (v <= 0) {
-        v = mapSnatch->mDamageMosaicSize;
-        if (v <= 0) {
-            v = 0;
+    s32 mosaicSize = mapSnatch->mMosaicSize;
+    if (mosaicSize <= 0) {
+        mosaicSize = mapSnatch->mDamageMosaicSize;
+        if (mosaicSize <= 0) {
+            mosaicSize = 0;
         }
     }
     reg_G2_BG3CNT |= 0x40;
-    QueueCallTwoArgs(gCallQueue, 0x5d, v, v);
+    QueueCallTwoArgs(gCallQueue, 0x5d, mosaicSize, mosaicSize);
 }
 
 void SpawnAssistRateEffects(MapSnatch *mapSnatch) {
     if (mapSnatch->mAssistType != 0) {
-        Pokemon *p = mapSnatch->GetPokemonList()->mFirst;
-        while (p != NULL) {
-            if (p->mKind != 3) {
-                if ((p->mCharacterFlags & 0x10) != 0) {
-                    p->SpawnRateEffect(mapSnatch->mAssistType);
+        Pokemon *pokemon = mapSnatch->GetPokemonList()->mFirst;
+        while (pokemon != NULL) {
+            if (pokemon->mKind != 3) {
+                if ((pokemon->mCharacterFlags & 0x10) != 0) {
+                    pokemon->SpawnRateEffect(mapSnatch->mAssistType);
                 }
             }
-            p = p->mNext;
+            pokemon = pokemon->mNext;
         }
     }
 }
 
 int CountMarkedLineupPokemon(MapSnatch *mapSnatch) {
-    s32 n = 0;
+    s32 count = 0;
     s32 i;
-    s32 c = mapSnatch->mLineupCount;
-    for (i = 0; i < c; i++) {
-        Pokemon *p = mapSnatch->mLineup[i].mPokemon;
-        if (p != NULL) {
-            if ((p->mCharacterFlags & 0x3e0) != 0 || mapSnatch->mLineup[i].mSpecies == 0) {
-                n++;
+    s32 lineupCount = mapSnatch->mLineupCount;
+    for (i = 0; i < lineupCount; i++) {
+        Pokemon *pokemon = mapSnatch->mLineup[i].mPokemon;
+        if (pokemon != NULL) {
+            if ((pokemon->mCharacterFlags & 0x3e0) != 0 || mapSnatch->mLineup[i].mSpecies == 0) {
+                count++;
             }
         }
     }
-    return n;
+    return count;
 }
 
-static inline PlayerRecord *GetMapPlayerRecord(s16 a) {
-    return gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[a];
+static inline PlayerRecord *GetMapPlayerRecord(s16 playerIndex) {
+    return gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[playerIndex];
 }
 
 s32 MapSnatch::UpdateEffectsAndState() {
@@ -3454,8 +3458,8 @@ void MapSnatch::Animate() {
     }
 }
 
-void SetCaptureLineStopping(MapSnatch *mapSnatch, s32 b) {
-    if (b != 0) {
+void SetCaptureLineStopping(MapSnatch *mapSnatch, s32 stopping) {
+    if (stopping != 0) {
         if (mapSnatch->mLineStopFrames == 0) {
             mapSnatch->mLineStopFrames = 1;
         }
@@ -3539,77 +3543,77 @@ void MapSnatch::DrawAll(MapCamera *a) {
     }
 }
 
-int ShowPickMessage(MapSnatch *mapSnatch, s32 b) {
-    s32 r8;
-    Pokemon *p;
-    s32 r6;
-    s32 r5;
-    s32 r4;
-    s32 v;
-    r8 = 1;
+int ShowPickMessage(MapSnatch *mapSnatch, s32 checkOnly) {
+    s32 isUsable;
+    Pokemon *pokemon;
+    s32 currentHp;
+    s32 hpCost;
+    s32 messageId;
+    s32 typeSpeciesOrCost;
+    isUsable = 1;
     if (mapSnatch->mPickedIndex != -1) {
-        p = mapSnatch->mLineup[mapSnatch->mPickedIndex].mPokemon;
-        r6 = 0;
-        r5 = 0;
-        r4 = 0xd60000;
-        v = p->GetLineType();
+        pokemon = mapSnatch->mLineup[mapSnatch->mPickedIndex].mPokemon;
+        currentHp = 0;
+        hpCost = 0;
+        messageId = 0xd60000;
+        typeSpeciesOrCost = pokemon->GetLineType();
         if (mapSnatch->mLineup[mapSnatch->mPickedIndex].mIsPartner != 0) {
-            v = p->GetCharacterId();
+            typeSpeciesOrCost = pokemon->GetCharacterId();
             if (data_020f4724->mUnk_0b4.mPartnerGauge < 1) {
-                if (v == 191) {
-                    r4 = 0xd6001e;
-                } else if (v == 193) {
-                    r4 = 0xd60020;
+                if (typeSpeciesOrCost == 191) {
+                    messageId = 0xd6001e;
+                } else if (typeSpeciesOrCost == 193) {
+                    messageId = 0xd60020;
                 }
-                r8 = 0;
-            } else if (v == 191) {
-                r4 = 0xd6001d;
-            } else if (v == 193) {
-                r4 = 0xd6001f;
+                isUsable = 0;
+            } else if (typeSpeciesOrCost == 191) {
+                messageId = 0xd6001d;
+            } else if (typeSpeciesOrCost == 193) {
+                messageId = 0xd6001f;
             }
-        } else if (v == 16) {
-            v = p->GetLineTypeHpCost();
-            if (v == 0) {
-                r4 = 0xd60015;
-                r8 = r6;
+        } else if (typeSpeciesOrCost == 16) {
+            typeSpeciesOrCost = pokemon->GetLineTypeHpCost();
+            if (typeSpeciesOrCost == 0) {
+                messageId = 0xd60015;
+                isUsable = currentHp;
             } else {
-                r5 = v;
-                r4 = 0xd60012;
-                r6 = data_020f4724->mUnk_204;
+                hpCost = typeSpeciesOrCost;
+                messageId = 0xd60012;
+                currentHp = data_020f4724->mUnk_204;
             }
-        } else if (v == 9) {
-            r4 = 0xd60001;
-        } else if (v == 12) {
-            r4 = 0xd60002;
-        } else if (v == 2) {
-            r4 = 0xd60003;
-        } else if (v == 10) {
-            r4 = 0xd60004;
-        } else if (v == 4) {
-            r4 = 0xd60005;
-        } else if (v == 7) {
-            r4 = 0xd60006;
-        } else if (v == 13) {
-            r4 = 0xd60007;
-        } else if (v == 11) {
-            r4 = 0xd6001b;
-        } else if (v == 14) {
-            r4 = 0xd60008;
-        } else if (v == 5) {
-            r4 = 0xd60021;
-        } else if (v == 3) {
-            r4 = 0xd60022;
-        } else if (v == 6) {
-            r4 = 0xd60023;
-        } else if (v == 1) {
-            r4 = 0xd60024;
+        } else if (typeSpeciesOrCost == 9) {
+            messageId = 0xd60001;
+        } else if (typeSpeciesOrCost == 12) {
+            messageId = 0xd60002;
+        } else if (typeSpeciesOrCost == 2) {
+            messageId = 0xd60003;
+        } else if (typeSpeciesOrCost == 10) {
+            messageId = 0xd60004;
+        } else if (typeSpeciesOrCost == 4) {
+            messageId = 0xd60005;
+        } else if (typeSpeciesOrCost == 7) {
+            messageId = 0xd60006;
+        } else if (typeSpeciesOrCost == 13) {
+            messageId = 0xd60007;
+        } else if (typeSpeciesOrCost == 11) {
+            messageId = 0xd6001b;
+        } else if (typeSpeciesOrCost == 14) {
+            messageId = 0xd60008;
+        } else if (typeSpeciesOrCost == 5) {
+            messageId = 0xd60021;
+        } else if (typeSpeciesOrCost == 3) {
+            messageId = 0xd60022;
+        } else if (typeSpeciesOrCost == 6) {
+            messageId = 0xd60023;
+        } else if (typeSpeciesOrCost == 1) {
+            messageId = 0xd60024;
         }
-        if (b == 0) {
+        if (checkOnly == 0) {
             CloseCaptureMessage(mapSnatch);
-            RequestCaptureInstantMessage(mapSnatch, r4, 0, r6, r5);
+            RequestCaptureInstantMessage(mapSnatch, messageId, 0, currentHp, hpCost);
         }
     }
-    return r8;
+    return isUsable;
 }
 
 s32 MapSnatch::PickPokemon(Pokemon *pokemon) {
@@ -3989,13 +3993,13 @@ void MapSnatch::StopHoldOthers() {
 }
 
 void StartAssistTint(MapSnatch *mapSnatch, s32 assistOnly) {
-    Pokemon *p;
+    Pokemon *pokemon;
     StartMapExtraTint(mapSnatch, 0x5294, 20);
-    for (p = mapSnatch->mPokemonList.mFirst; p != 0; p = p->mNext) {
-        if (assistOnly == 0 || p == mapSnatch->mAssistPokemon) {
-            p->mCharacterFlags |= 0x20000;
+    for (pokemon = mapSnatch->mPokemonList.mFirst; pokemon != 0; pokemon = pokemon->mNext) {
+        if (assistOnly == 0 || pokemon == mapSnatch->mAssistPokemon) {
+            pokemon->mCharacterFlags |= 0x20000;
         } else {
-            p->mCharacterFlags &= ~0x20000;
+            pokemon->mCharacterFlags &= ~0x20000;
         }
     }
 }
@@ -4104,8 +4108,8 @@ s32 MapSnatch::RecordCapture(Pokemon *a) {
 
 inline MapBase::~MapBase() {}
 
-static inline u32 GetMapCsvBufferSize(CompressibleFile *file, s32 n) {
-    return GetFileDataSize(file) * n;
+static inline u32 GetMapCsvBufferSize(CompressibleFile *file, s32 count) {
+    return GetFileDataSize(file) * count;
 }
 
 static inline BOOL IsMapCsvFileOpen(CompressibleFile *compressibleFile) {
@@ -4113,20 +4117,20 @@ static inline BOOL IsMapCsvFileOpen(CompressibleFile *compressibleFile) {
 }
 
 int RecordFreshCaptures(MapSnatch *mapSnatch) {
-    s32 r = 0;
-    Pokemon *p = mapSnatch->GetPokemonList()->mFirst;
-    while (p != 0) {
-        if (p->IsCaptured() != 0) {
-            u32 f = p->mCharacterFlags;
-            if ((f & 0x10) == 0 && (f & 4) == 0) {
-                if (mapSnatch->RecordCapture(p) != 0) {
-                    r = 1;
+    s32 leveledUp = 0;
+    Pokemon *pokemon = mapSnatch->GetPokemonList()->mFirst;
+    while (pokemon != 0) {
+        if (pokemon->IsCaptured() != 0) {
+            u32 flags = pokemon->mCharacterFlags;
+            if ((flags & 0x10) == 0 && (flags & 4) == 0) {
+                if (mapSnatch->RecordCapture(pokemon) != 0) {
+                    leveledUp = 1;
                 }
             }
         }
-        p = p->mNext;
+        pokemon = pokemon->mNext;
     }
-    return r;
+    return leveledUp;
 }
 
 BOOL IsCaptureInLevelUp(MapSnatch *mapSnatch) {
@@ -4445,11 +4449,11 @@ void MapMgr::UpdateMapCamerasAndVolume() {
     UpdateMaps(0);
 }
 
-static inline Map *FindLoadedMapAtPosition(MapMgr *mapMgr, Vec3 *v) {
+static inline Map *FindLoadedMapAtPosition(MapMgr *mapMgr, Vec3 *position) {
     s32 i;
     for (i = 0; i < 4; i++) {
         if (mapMgr->mMaps[i] != 0) {
-            if (mapMgr->mMaps[i]->ContainsPoint(v) != 0) {
+            if (mapMgr->mMaps[i]->ContainsPoint(position) != 0) {
                 return mapMgr->mMaps[i];
             }
         }
@@ -4553,31 +4557,31 @@ Vec3 MapMgr::FindFreeMapOrigin(Vec3 *a) {
     return r;
 }
 
-void SpawnMapPartyCharacter(void *a, s32 playerIndex, s32 index, Map *map) {
+void SpawnMapPartyCharacter(void *mapMgr, s32 playerIndex, s32 index, Map *map) {
     SpawnPartyCharacter(&gGameData->mParties[playerIndex], index, map);
 }
 
-void SpawnMapPartyCharacters(void *a, s32 playerIndex, Map *map, s32 leaderOnly) {
+void SpawnMapPartyCharacters(void *mapMgr, s32 playerIndex, Map *map, s32 leaderOnly) {
     u32 i;
     if (leaderOnly != 0) {
-        SpawnMapPartyCharacter(a, playerIndex, 0, map);
+        SpawnMapPartyCharacter(mapMgr, playerIndex, 0, map);
     } else {
-        s32 o = playerIndex * 0x1340;
-        for (i = 0; i < ((Party *) ((u8 *) gGameData->mParties + o))->mMemberCount; i++) {
-            SpawnMapPartyCharacter(a, playerIndex, i, map);
+        s32 partyOffset = playerIndex * 0x1340;
+        for (i = 0; i < ((Party *) ((u8 *) gGameData->mParties + partyOffset))->mMemberCount; i++) {
+            SpawnMapPartyCharacter(mapMgr, playerIndex, i, map);
         }
     }
 }
 
-void ReleaseMapPartyCharacter(void *a, s32 playerIndex, u32 index) {
+void ReleaseMapPartyCharacter(void *mapMgr, s32 playerIndex, u32 index) {
     ReleasePartyCharacter(&gGameData->mParties[playerIndex], index);
 }
 
-void ReleaseMapPartyCharacters(void *a, s32 playerIndex) {
+void ReleaseMapPartyCharacters(void *mapMgr, s32 playerIndex) {
     u32 i;
-    s32 o = playerIndex * 0x1340;
-    for (i = 0; i < ((Party *) ((u8 *) gGameData->mParties + o))->mMemberCount; i++) {
-        ReleaseMapPartyCharacter(a, playerIndex, i);
+    s32 partyOffset = playerIndex * 0x1340;
+    for (i = 0; i < ((Party *) ((u8 *) gGameData->mParties + partyOffset))->mMemberCount; i++) {
+        ReleaseMapPartyCharacter(mapMgr, playerIndex, i);
     }
 }
 
@@ -4593,91 +4597,91 @@ static inline Map *func_02047acc_inline(MapMgr *mapMgr, s32 mapId) {
 }
 
 Vec3 GetMapMgrPointPosition(MapMgr *mapMgr, u32 pointId) {
-    Vec3 v;
-    SetVec(&v, 0, 0, 0);
-    Unk020f18b4B *p = gMissionData->mLoadedData;
-    MissionPoint *t = p ? p->mPointList : 0;
-    if (t) {
-        Map *c;
-        c = func_02047acc_inline(gMapMgr, t[pointId].mMapId);
-        if (c) {
-            Vec3 u;
-            Vec3 w = c->mOrigin;
-            u.x = w.x;
-            u.y = w.y;
-            u.z = w.z;
-            CopyVec(&v, &u);
-            v.x += t[pointId].mX << 9;
-            v.z += t[pointId].mZ << 9;
+    Vec3 position;
+    SetVec(&position, 0, 0, 0);
+    Unk020f18b4B *loadedData = gMissionData->mLoadedData;
+    MissionPoint *points = loadedData ? loadedData->mPointList : 0;
+    if (points) {
+        Map *map;
+        map = func_02047acc_inline(gMapMgr, points[pointId].mMapId);
+        if (map) {
+            Vec3 originCopy;
+            Vec3 origin = map->mOrigin;
+            originCopy.x = origin.x;
+            originCopy.y = origin.y;
+            originCopy.z = origin.z;
+            CopyVec(&position, &originCopy);
+            position.x += points[pointId].mX << 9;
+            position.z += points[pointId].mZ << 9;
         }
     }
-    return v;
+    return position;
 }
 
-MapCreateParams MakeCaptureMapParams(s16 a, Map *map, Vec3 *pos) {
-    MapCreateParams r;
-    r.mMapId = 2;
+MapCreateParams MakeCaptureMapParams(s16 playerIndex, Map *map, Vec3 *pos) {
+    MapCreateParams params;
+    params.mMapId = 2;
     if (pos != 0) {
-        r.mMapId = GetMapTerrainCaptureMapId(map, GetMapTerrainAt(pos));
+        params.mMapId = GetMapTerrainCaptureMapId(map, GetMapTerrainAt(pos));
     }
-    s32 t = 1;
-    s32 u = 0;
-    r.mUpdateMode = 1;
-    r.mReusesLoadedMap = 0;
-    r.mIsFreeMode = 0;
-    u8 g = map->mIsCompe;
-    r.mIsCompe = g;
-    r.mUsesSmallEffectStore = 1;
-    r.mTime = 0;
-    r.mTimeCountsUp = 0;
-    r.mTimePenaltyEnabled = 0;
-    r.mScoringEnabled = 0;
-    r.mNeedsAllAtOnce = 0;
-    r.mStartsDarkTinted = map->mDarkTintActive;
-    r.mStartsGrayTinted = map->mGrayTintOn;
-    if (g != 0) {
-        t = 0;
+    s32 isIcon19Allowed = 1;
+    s32 addsTargets = 0;
+    params.mUpdateMode = 1;
+    params.mReusesLoadedMap = 0;
+    params.mIsFreeMode = 0;
+    u8 isCompe = map->mIsCompe;
+    params.mIsCompe = isCompe;
+    params.mUsesSmallEffectStore = 1;
+    params.mTime = 0;
+    params.mTimeCountsUp = 0;
+    params.mTimePenaltyEnabled = 0;
+    params.mScoringEnabled = 0;
+    params.mNeedsAllAtOnce = 0;
+    params.mStartsDarkTinted = map->mDarkTintActive;
+    params.mStartsGrayTinted = map->mGrayTintOn;
+    if (isCompe != 0) {
+        isIcon19Allowed = 0;
     }
-    if (t != 0) {
-        s32 v;
+    if (isIcon19Allowed != 0) {
+        s32 usesRide4;
         if (map->mParams != 0) {
-            v = map->mParams->mUseRide4 != 0;
+            usesRide4 = map->mParams->mUseRide4 != 0;
         } else {
-            v = 0;
+            usesRide4 = 0;
         }
-        if (v == 0) {
-            u = 1;
+        if (usesRide4 == 0) {
+            addsTargets = 1;
         }
     }
-    r.mAddsTargetsToLineup = u;
-    r.mSpawnCount = 0;
-    r.mSecondSpawnCount = 0;
-    r.mPlayerIndex = a;
-    r.mIcon18Allowed = 1;
-    r.mIcon19Allowed = t;
-    r.mExperienceEnabled = 1;
-    r.mEndCheckDisabled = 0;
-    r.mClearMessageId = 0;
-    r.mIsReleaseMap = 0;
-    r.mCountsLoopStat = 1;
-    return r;
+    params.mAddsTargetsToLineup = addsTargets;
+    params.mSpawnCount = 0;
+    params.mSecondSpawnCount = 0;
+    params.mPlayerIndex = playerIndex;
+    params.mIcon18Allowed = 1;
+    params.mIcon19Allowed = isIcon19Allowed;
+    params.mExperienceEnabled = 1;
+    params.mEndCheckDisabled = 0;
+    params.mClearMessageId = 0;
+    params.mIsReleaseMap = 0;
+    params.mCountsLoopStat = 1;
+    return params;
 }
 
 void ForceMapSpawns(MapMgr *mapMgr) {
     s32 i;
     for (i = 0; i < 4; i++) {
-        Map *p = mapMgr->mMaps[i];
-        if (p != 0 && p->mSpawnMgr != 0) {
-            UpdateSpawnSlots(p->mSpawnMgr, p, 1);
+        Map *map = mapMgr->mMaps[i];
+        if (map != 0 && map->mSpawnMgr != 0) {
+            UpdateSpawnSlots(map->mSpawnMgr, map, 1);
         }
     }
 }
 
-BOOL AreMapsInSameGroup(MapMgr *mapMgr, s32 b, s32 c) {
+BOOL AreMapsInSameGroup(MapMgr *mapMgr, s32 firstMapId, s32 secondMapId) {
     if ((u32) (gMissionState->mMissionId - 0x101f) <= 7) {
         return TRUE;
     }
-    return mapMgr->mMapParams[b].mMapGroup == mapMgr->mMapParams[c].mMapGroup;
+    return mapMgr->mMapParams[firstMapId].mMapGroup == mapMgr->mMapParams[secondMapId].mMapGroup;
 }
 
 void SaveMapRandomValue(MapMgr *mapMgr, SaveData *saveData) {
@@ -4688,12 +4692,12 @@ Map *LoadFieldMap(MapMgr *mapMgr, Unk0201c46cA *params, SaveData *reloadState) {
     s32 i;
     if (params->mReusesLoadedMap != 0) {
         for (i = 0; i < 4; i++) {
-            Map *p = mapMgr->mMaps[i];
-            if (p != 0) {
+            Map *map = mapMgr->mMaps[i];
+            if (map != 0) {
                 enum Unk02047814A { Unk02047814A_0 };
-                Unk02047814A g = (Unk02047814A) p->mMapId;
-                if (params->mMapId == g) {
-                    p->mRefCount++;
+                Unk02047814A mapId = (Unk02047814A) map->mMapId;
+                if (params->mMapId == mapId) {
+                    map->mRefCount++;
                     return mapMgr->mMaps[i];
                 }
             }
@@ -4712,12 +4716,12 @@ Map *LoadCaptureMap(MapMgr *mapMgr, MapCreateParams *params) {
     s32 i;
     if (params->mReusesLoadedMap != 0) {
         for (i = 0; i < 4; i++) {
-            Map *p = mapMgr->mMaps[i];
-            if (p != 0) {
+            Map *map = mapMgr->mMaps[i];
+            if (map != 0) {
                 enum Unk0204774cA { Unk0204774cA_0 };
-                Unk0204774cA g = (Unk0204774cA) p->mMapId;
-                if (params->mMapId == g) {
-                    p->mRefCount++;
+                Unk0204774cA mapId = (Unk0204774cA) map->mMapId;
+                if (params->mMapId == mapId) {
+                    map->mRefCount++;
                     return mapMgr->mMaps[i];
                 }
             }
@@ -4736,9 +4740,9 @@ void ReleaseLoadedMap(MapMgr *mapMgr, Map *map) {
     s32 i;
     for (i = 0; i < 4; i++) {
         if (mapMgr->mMaps[i] == map) {
-            Map *p = mapMgr->mMaps[i];
-            p->mRefCount--;
-            if (p->mRefCount == 0) {
+            Map *slotMap = mapMgr->mMaps[i];
+            slotMap->mRefCount--;
+            if (slotMap->mRefCount == 0) {
                 mapMgr->mMaps[i] = 0;
                 delete map;
             }

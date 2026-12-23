@@ -338,4 +338,4 @@ void UpdateLineParticles(LineParticle *particles, s32 count);
 s32 GetLineLengthLimit(CaptureLine *line);
 void RemoveAllLineCharacters(CaptureLine *line);
 
-void SpawnCaptureLineTypeEffect(CaptureLine *captureLine, Character *character, Vec3 *position, s32 type, s32 e);
+void SpawnCaptureLineTypeEffect(CaptureLine *captureLine, Character *character, Vec3 *position, s32 type, s32 duration);

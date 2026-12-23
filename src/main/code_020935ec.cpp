@@ -118,12 +118,12 @@ static inline int IsStartSelfSpawning(Yakumono *yakumono) {
     return result;
 }
 
-static inline s32 NextRandomBelow(RandomState *random, u32 n) {
+static inline s32 NextRandomBelow(RandomState *random, u32 limit) {
     u32 high;
     random->mValue *= RANDOM_MULTIPLIER;
     high = random->mValue;
     random->mValue *= RANDOM_MULTIPLIER;
-    return ((u64) ((high & 0xffff0000) | (random->mValue >> 16)) * n) >> 32;
+    return ((u64) ((high & 0xffff0000) | (random->mValue >> 16)) * limit) >> 32;
 }
 
 // Points behind the depth set with the segment chain are not shown

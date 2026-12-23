@@ -55,9 +55,9 @@ void UpdateCharacterTintAndEffects(Character *character) {
     Vec3 emitPos;
     Unk0206a318C handle;
     Unk0206a318C handle2;
-    s32 p;
+    s32 cycleFrame;
     s32 color;
-    s32 m;
+    s32 flags;
     u8 alpha;
     u8 isHidden;
     UpdateCharacterInView(character);
@@ -74,8 +74,8 @@ void UpdateCharacterTintAndEffects(Character *character) {
     character->mTintColor = 0;
     character->mTintAlpha = 0;
     alpha = 0;
-    m = character->mConditionFlags;
-    if ((m & 8) != 0) {
+    flags = character->mConditionFlags;
+    if ((flags & 8) != 0) {
         character->mConditionFrames++;
         character->mTintColor = 0x5014;
         frame = data_020f1880;
@@ -96,14 +96,14 @@ void UpdateCharacterTintAndEffects(Character *character) {
             }
         }
         character->mTintAlpha = alpha;
-    } else if ((m & 4) != 0) {
+    } else if ((flags & 4) != 0) {
         if (character->mConditionFrames == 120) {
             SetCondition8EffectHold(character, 1);
         } else {
-            p = character->mConditionFrames % 120;
-            if (p == 0) {
+            cycleFrame = character->mConditionFrames % 120;
+            if (cycleFrame == 0) {
                 StartColorFade(&character->mConditionFade, 0x5014, 31, 60);
-            } else if (p == 60) {
+            } else if (cycleFrame == 60) {
                 StartColorFade(&character->mConditionFade, 0x5014, 0, 60);
             }
             AdvanceColorFade(&character->mConditionFade);
@@ -122,10 +122,10 @@ void UpdateCharacterTintAndEffects(Character *character) {
         character->mUnk_44c.mUnk_00 = handle.mUnk_00;
         character->mUnk_44c.mUnk_04 = handle.mUnk_04;
     }
-    m = character->mConditionFlags;
-    if ((m & 0x200) != 0) {
+    flags = character->mConditionFlags;
+    if ((flags & 0x200) != 0) {
         character->mUnk_449++;
-    } else if ((m & 0x100) != 0) {
+    } else if ((flags & 0x100) != 0) {
         character->mUnk_449++;
         if (character->mUnk_449 == 120) {
             SetCondition4EffectHold(character, 1);
@@ -149,10 +149,10 @@ void UpdateCharacterTintAndEffects(Character *character) {
         if (character->mDamageFlashFrames == 0x20) {
             character->SetDamageFlash(FALSE);
         } else {
-            p = character->mDamageFlashFrames % 16;
-            if (p == 0) {
+            cycleFrame = character->mDamageFlashFrames % 16;
+            if (cycleFrame == 0) {
                 StartColorFade(&character->mDamageFlashFade, 31, 31, 8);
-            } else if (p == 8) {
+            } else if (cycleFrame == 8) {
                 StartColorFade(&character->mDamageFlashFade, 31, 0, 8);
             }
             AdvanceColorFade(&character->mDamageFlashFade);

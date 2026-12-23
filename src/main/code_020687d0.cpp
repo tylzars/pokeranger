@@ -184,9 +184,9 @@ void DrawParticleEffect(PolygonEffect *effect) {
     for (index = 0; index < EFFECT_PARTICLE_COUNT; index++) {
         reg_G3_MTX_PUSH = 0;
         target = IsCharacterHandleValid(&effect->mCharacter) ? effect->mCharacter.mCharacter : NULL;
-        Vec3 v = *target->GetPosition();
-        WriteParticleTranslate(v.x + (params->mParticles[index].mOffsetX << 4),
-                               v.y + (params->mParticles[index].mOffsetY << 4), v.z + 1);
+        Vec3 position = *target->GetPosition();
+        WriteParticleTranslate(position.x + (params->mParticles[index].mOffsetX << 4),
+                               position.y + (params->mParticles[index].mOffsetY << 4), position.z + 1);
         WriteParticleScale(params->mParticles[index].mScale, params->mParticles[index].mScale,
                            params->mParticles[index].mScale);
         brightness = (gSinCosTable[(params->mSpinAngle >> 4) * 2 + 1] * 8) >> 12;

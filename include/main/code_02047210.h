@@ -11,8 +11,8 @@ typedef struct MissionPoint {
     /* 08 */ s32 mZ;
 } MissionPoint;
 
-void ReleaseMapPartyCharacters(void *a, s32 playerIndex);
-void ReleaseMapPartyCharacter(void *a, s32 playerIndex, u32 index);
+void ReleaseMapPartyCharacters(void *mapMgr, s32 playerIndex);
+void ReleaseMapPartyCharacter(void *mapMgr, s32 playerIndex, u32 index);
 
 #include "code_020c7d94.h"
 #include "main/code_02006e80.h"
@@ -42,8 +42,8 @@ struct DamageEffectParams {
     /* 0x08 */ u32 mShakePatternId;
 };
 
-void SpawnMapPartyCharacters(void *a, s32 playerIndex, Map *map, s32 leaderOnly);
-void SpawnMapPartyCharacter(void *a, s32 playerIndex, s32 index, Map *map);
+void SpawnMapPartyCharacters(void *mapMgr, s32 playerIndex, Map *map, s32 leaderOnly);
+void SpawnMapPartyCharacter(void *mapMgr, s32 playerIndex, s32 index, Map *map);
 void ShowMapIcon12(MapSnatch *mapSnatch);
 void ClearReleaseSelection(MapSnatch *mapSnatch);
 void UpdateDamageFlash(MapSnatch *mapSnatch);
@@ -675,11 +675,11 @@ void StartAssistTint(MapSnatch *mapSnatch, s32 assistOnly);
 void UnlockMapCaptureMenu(MapSnatch *mapSnatch);
 void LockMapCaptureMenu(MapSnatch *mapSnatch);
 
-int ShowPickMessage(MapSnatch *mapSnatch, s32 b);
+int ShowPickMessage(MapSnatch *mapSnatch, s32 checkOnly);
 BOOL ShouldDrawCaptureLine(MapSnatch *mapSnatch);
 BOOL IsCaptureLineStopped(MapSnatch *mapSnatch);
 void UpdateLineStopFrames(MapSnatch *mapSnatch);
-void SetCaptureLineStopping(MapSnatch *mapSnatch, s32 b);
+void SetCaptureLineStopping(MapSnatch *mapSnatch, s32 stopping);
 
 BOOL IsSlowMotionSkipFrame(MapSnatch *mapSnatch);
 
@@ -727,7 +727,7 @@ void ArrangeLineup(MapSnatch *mapSnatch);
 
 #include "main/code_02021cc0.h"
 
-Pokemon *CreateLineupPokemon(MapSnatch *mapSnatch, s32 b, Vec3 *c, Pokemon *d);
+Pokemon *CreateLineupPokemon(MapSnatch *mapSnatch, s32 species, Vec3 *position, Pokemon *pokemon);
 CaptureLine *CreateMapCaptureLine(MapSnatch *mapSnatch);
 void ClearLineupPick(MapSnatch *mapSnatch);
 void RequestCaptureSizedInstantMessage(MapSnatch *mapSnatch, s32 messageId, s32 messageArg);
@@ -797,9 +797,9 @@ struct MapCreateParams : Unk0201c46cA {
     /* 134 */ TrialSecondSpawn mSecondSpawns[32];
 };
 
-MapCreateParams MakeCaptureMapParams(s16 a, Map *map, Vec3 *pos);
+MapCreateParams MakeCaptureMapParams(s16 playerIndex, Map *map, Vec3 *pos);
 void ForceMapSpawns(MapMgr *mapMgr);
-BOOL AreMapsInSameGroup(MapMgr *mapMgr, s32 b, s32 c);
+BOOL AreMapsInSameGroup(MapMgr *mapMgr, s32 firstMapId, s32 secondMapId);
 struct SaveData;
 void SaveMapRandomValue(MapMgr *mapMgr, SaveData *saveData);
 Map *LoadFieldMap(MapMgr *mapMgr, Unk0201c46cA *params, SaveData *reloadState);
@@ -827,14 +827,14 @@ extern GlobalCollisionList gCollisionList;
 u16 GetMapDarkTintColor(Map *mapSnatch);
 void StartMapExtraTint(Map *mapSnatch, u32 color, u32 frames);
 u16 GetMapExtraTintColor(Map *mapSnatch);
-u32 FindMapSpawnTypeId(Map *map, u32 b);
-s32 GetMapTerrainDecelScale(void *a, u32 b);
-s32 GetMapTerrainAccelScale(void *a, u32 b);
-s32 GetMapTerrainSpeedScale(void *a, u32 b);
-s32 GetMapTerrainDepth(void *a, u32 b);
-s32 GetMapTerrainHeight(void *a, u32 b);
-s32 GetMapRecordHeading(void *a, MapRecord *mapRecord);
-Vec3 GetMapRecordPosition(Map *a, MapRecord *mapRecord);
+u32 FindMapSpawnTypeId(Map *map, u32 characterId);
+s32 GetMapTerrainDecelScale(void *map, u32 terrain);
+s32 GetMapTerrainAccelScale(void *map, u32 terrain);
+s32 GetMapTerrainSpeedScale(void *map, u32 terrain);
+s32 GetMapTerrainDepth(void *map, u32 terrain);
+s32 GetMapTerrainHeight(void *map, u32 terrain);
+s32 GetMapRecordHeading(void *map, MapRecord *mapRecord);
+Vec3 GetMapRecordPosition(Map *map, MapRecord *mapRecord);
 s32 IsMapCollEntryEnabled(Map *map, s32 entryIndex);
 void SetMapCollEntryEnabled(Map *map, s32 entryIndex, s32 enabled);
 Vec3 GetMapCollEntryCenter(Map *map, s32 entryIndex);
@@ -853,7 +853,7 @@ void LoadMapSoundGroup(Map *map);
 s32 FindMapYakumonoMessage(Map *map, Character *character);
 void StartMapSecondFgmSequence(Map *map, s32 sequenceId);
 void StartMapFgmSequence(Map *map, s32 sequenceId);
-s32 NopMapScriptQuery(Map *map, s32 b);
+s32 NopMapScriptQuery(Map *map, s32 unused);
 void CountMapSpeciesCapture(Map *map, Character *character);
 void StopMapAnimByIndex(Map *map, s32 index);
 void StartMapAnimByIndex(Map *map, s32 index);
@@ -867,10 +867,10 @@ void FreeMapCellOverrides(Map *map, MapCellOverride *overrides);
 struct TerrainStepEffects;
 
 s32 GetMapSurfaceEffectId(Map *map, s32 isRiding);
-u16 GetMapTerrainStepFgm(Map *a, u32 b);
+u16 GetMapTerrainStepFgm(Map *map, u32 terrain);
 TerrainStepEffects GetMapTerrainStepEffects(Map *map, s32 terrain);
 s32 GetMapTerrainCaptureMapId(Map *map, s32 terrain);
-MapTerrainParams *FindMapTerrainParams(Map *a, u32 b);
+MapTerrainParams *FindMapTerrainParams(Map *map, u32 terrain);
 Vec3 ComputeMapRecordOrCenter(Map *map);
 
 #include "main/code_02058450.h"

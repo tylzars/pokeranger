@@ -67,27 +67,27 @@ TrialData::TrialData() {
     mGroupIdLimit = dataFile.func_020a92d8_inline6();
     mSummaries = (TrialSummary *) AllocBlock(mTrialCount << 3);
     for (i = 0; i < mTrialCount; i++) {
-        TrialCommand *q;
+        TrialCommand *commands;
         mSummaries[i].mCommandsSize = 0;
         mSummaries[i].mUnk_02 = 0;
         mSummaries[i].mUnk_04 = 0;
         mSummaries[i].mUnk_06 = 0;
-        q = mTable[i].mCommands;
-        if (q != NULL) {
-            TrialCommand *p = q;
-            while (p->mKind != 6) {
-                if (p->mKind == 2) {
-                    if (p->mVariant == 21) {
-                        mSummaries[i].mUnk_02 = p->mArg1;
-                    } else if (p->mVariant == 9) {
-                        mSummaries[i].mUnk_04 = p->mArg1;
-                    } else if (p->mVariant == 10) {
-                        mSummaries[i].mUnk_06 = p->mArg1;
+        commands = mTable[i].mCommands;
+        if (commands != NULL) {
+            TrialCommand *command = commands;
+            while (command->mKind != 6) {
+                if (command->mKind == 2) {
+                    if (command->mVariant == 21) {
+                        mSummaries[i].mUnk_02 = command->mArg1;
+                    } else if (command->mVariant == 9) {
+                        mSummaries[i].mUnk_04 = command->mArg1;
+                    } else if (command->mVariant == 10) {
+                        mSummaries[i].mUnk_06 = command->mArg1;
                     }
                 }
-                p++;
+                command++;
             }
-            mSummaries[i].mCommandsSize = (p - q + 1) << 4;
+            mSummaries[i].mCommandsSize = (command - commands + 1) << 4;
         }
     }
     mGroups = (TrialGroup *) AllocBlock((mGroupIdLimit - FIRST_SPAWN_GROUP_ID) << 3);

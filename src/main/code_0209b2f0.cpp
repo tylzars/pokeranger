@@ -5296,7 +5296,7 @@ BOOL AddSpeciesEntry(ScriptMgr *mgr, s32 speciesNo) {
     return FALSE;
 }
 
-void RequestListedCapture(ScriptMgr *mgr, s32 partyIndex, s32 c, s32 d) {
+void RequestListedCapture(ScriptMgr *mgr, s32 partyIndex, s32 captureMapId, s32 captureSeqId) {
     s32 entryCount = 0;
     s32 i;
     for (i = 0; i < 8; i++) {
@@ -5306,10 +5306,10 @@ void RequestListedCapture(ScriptMgr *mgr, s32 partyIndex, s32 c, s32 d) {
         return;
     }
     Player *leader = GetMemberCharacter(&gGameData->mParties[partyIndex], 0);
-    MapCamera *t = gModeMgr->GetCamera(partyIndex);
-    ModeMgr *g = gModeMgr;
-    Vec3Result v = GetCameraLookAtInMap(t, leader->mUnk_00);
-    CaptureRequest request = g->MakeCaptureRequest(&v, 0);
+    MapCamera *camera = gModeMgr->GetCamera(partyIndex);
+    ModeMgr *modeMgr = gModeMgr;
+    Vec3Result lookAt = GetCameraLookAtInMap(camera, leader->mUnk_00);
+    CaptureRequest request = modeMgr->MakeCaptureRequest(&lookAt, 0);
     request.mPartyIndex = partyIndex;
     request.mPokemonCount = entryCount;
     request.mEncountTextId = mgr->mEncountTextId;
@@ -5326,13 +5326,13 @@ void RequestListedCapture(ScriptMgr *mgr, s32 partyIndex, s32 c, s32 d) {
     } else {
         request.mEncountKind = mgr->mEncountKind;
     }
-    if (c != 0) {
-        request.mCaptureMapId = c;
+    if (captureMapId != 0) {
+        request.mCaptureMapId = captureMapId;
     }
-    if (d == -1) {
-        d = 0x91003;
+    if (captureSeqId == -1) {
+        captureSeqId = 0x91003;
     }
-    request.mCaptureSeqId = d;
+    request.mCaptureSeqId = captureSeqId;
     if ((mgr->mCaptureFlags & 1) != 0) {
         request.mIcon18Forbidden = 1;
     }

@@ -210,7 +210,7 @@ void UpdateTrialSpawns(Trial *trial) {
     TrialSpawnPick pick;
     MapCreateParams params;
     s32 number;
-    s32 n;
+    s32 unused;
     if (trial->mSpawnGroup == NULL) {
         return;
     }

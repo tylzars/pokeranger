@@ -5,11 +5,11 @@
 ScreenPoint GetMapScreenPosition(Map **map, Vec3 *position) {
     Map *view = *map;
     ScreenPoint screen;
-    s32 v1 = (position->z - view->mLookAtInMap.z - view->mOrigin.z) >> 9;
-    s32 v2 = (position->y - view->mLookAtInMap.y - view->mOrigin.y) >> 9;
-    s32 v3 = (position->x - view->mLookAtInMap.x - view->mOrigin.x) >> 9;
-    v1 = v1 - v2;
-    screen.mX = v3 + 128;
-    screen.mY = v1 + 96;
+    s32 flatZ = (position->z - view->mLookAtInMap.z - view->mOrigin.z) >> 9;
+    s32 relativeY = (position->y - view->mLookAtInMap.y - view->mOrigin.y) >> 9;
+    s32 relativeX = (position->x - view->mLookAtInMap.x - view->mOrigin.x) >> 9;
+    flatZ = flatZ - relativeY;
+    screen.mX = relativeX + 128;
+    screen.mY = flatZ + 96;
     return screen;
 }

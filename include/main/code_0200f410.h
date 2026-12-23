@@ -114,7 +114,7 @@ void StartJumpFgm(MapFgmHandle *handles);
 #include "main/code_02058510.h"
 #include "main/code_0206549c.h"
 
-s32 FindFreeSide(Player *a, Vec3 *b, Vec3 *c);
+s32 FindFreeSide(Player *character, Vec3 *position, Vec3 *direction);
 s32 GetLadderStepFgm(s32 terrain);
 BOOL IsOffLadder(Player *character);
 

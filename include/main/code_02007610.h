@@ -17,7 +17,7 @@ void TryStartCharacterReaction(CharacterHandle *handle, s32 listId, s32 amount, 
 void StartCharacterApproachAction(CharacterHandle *handle);
 void CancelCharacterApproach(CharacterHandle *handle);
 BOOL HasCharacterFinishedApproach(CharacterHandle *handle);
-void StartCharacterApproach(CharacterHandle *handle, Character *b, s32 c);
+void StartCharacterApproach(CharacterHandle *handle, Character *target, s32 slotIndex);
 void GetCharacterLineType(CharacterHandle *handle);
 s32 GetCharacterWazaLevel(CharacterHandle *handle);
 s32 GetCharacterWazaKind(CharacterHandle *handle);

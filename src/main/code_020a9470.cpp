@@ -260,7 +260,7 @@ void DemoPenScript::StartDemoPenScript(s32 demoId) {
 }
 
 DemoPenHandle::DemoPenHandle() {
-    HeapSettingsScope s;
+    HeapSettingsScope heapScope;
     mScript = new DemoPenScript;
 }
 

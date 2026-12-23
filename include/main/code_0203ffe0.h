@@ -6,4 +6,5 @@
 
 void SpawnKindFlagOffsetEffect(Unk0206a318C *handle, Pokemon *owner, u32 effectId, Vec3 *position, Vec3 *d,
                                Vec3 *offset, u16 duration);
-void SpawnKindFlagEffect(Unk0206a318C *handle, Pokemon *owner, u32 effectId, Vec3 *position, Vec3 *d, u16 duration);
+void SpawnKindFlagEffect(Unk0206a318C *handle, Pokemon *owner, u32 effectId, Vec3 *position, Vec3 *direction,
+                         u16 duration);

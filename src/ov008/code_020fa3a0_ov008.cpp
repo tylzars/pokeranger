@@ -77,8 +77,8 @@ static const StaffrollKomaTable gStaffrollKomaTable = {
      {81, 11},   {81, 11}},
     189860689};
 
-static inline BOOL IsStaffrollEndFileOpen(CompressibleFile *f) {
-    return (f->mStat & 0x10) != 0 ? TRUE : FALSE;
+static inline BOOL IsStaffrollEndFileOpen(CompressibleFile *file) {
+    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 
 void *InitStaffrollEnd(void *end) {
@@ -102,8 +102,8 @@ void *InitStaffrollEnd(void *end) {
         pixel = pixels + i;
         value = pixels[i];
         if (value < GetFileDataSize(&endPlttFile)) {
-            s32 v = palette[*pixel];
-            *pixel = ((v & 0x3c0) >> 2) | ((v & 0x1e) >> 1);
+            s32 color = palette[*pixel];
+            *pixel = ((color & 0x3c0) >> 2) | ((color & 0x1e) >> 1);
         }
     }
     FreeBlock(palette);
@@ -175,7 +175,7 @@ void DrawStaffrollQuad(s32 x, s32 y, s32 depth, s32 width, s32 height) {
     reg_G3_END_VTXS = 0;
 }
 
-void DrawStaffrollEndPicture(u32 a) {
+void DrawStaffrollEndPicture(u32 entryIndex) {
     G3X_InitMtxStack();
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcfff) | 8;
     reg_G3_COLOR = 0;
@@ -247,201 +247,201 @@ void UploadStaffrollEndPalette(void *end, s32 endFrames) {
     FreeBlock(palette);
 }
 
-void func_ov008_020fc83c(Unk020fc4f4A *a, u32 b, Unk020fc4f4G c) {
-    u8 *d = (u8 *) ::operator new(b);
-    if (d == 0) {
+void func_ov008_020fc83c(Unk020fc4f4A *vector, u32 capacity, Unk020fc4f4G tag) {
+    u8 *memory = (u8 *) ::operator new(capacity);
+    if (memory == 0) {
         func_020af4c8_inline("Memory allocation failure");
     }
-    a->mUnk_00 = d;
-    a->mUnk_08 = b;
+    vector->mUnk_00 = memory;
+    vector->mUnk_08 = capacity;
 }
 
-Unk020fc4f4A *func_ov008_020fc814(Unk020fc4f4A *a) {
-    u32 b;
-    u8 e;
-    b = a->mUnk_04;
-    __clear(&e, 1);
-    a->mUnk_04 = a->mUnk_04 - b;
-    if (a->mUnk_00 != 0) {
-        ::operator delete(a->mUnk_00);
+Unk020fc4f4A *func_ov008_020fc814(Unk020fc4f4A *vector) {
+    u32 size;
+    u8 tag;
+    size = vector->mUnk_04;
+    __clear(&tag, 1);
+    vector->mUnk_04 = vector->mUnk_04 - size;
+    if (vector->mUnk_00 != 0) {
+        ::operator delete(vector->mUnk_00);
     }
-    return a;
+    return vector;
 }
 
-Unk020fc4f4A *func_ov008_020fc804(Unk020fc4f4A *a) {
-    a->mUnk_04 = 0;
-    func_ov008_020fc814(a);
-    return a;
+Unk020fc4f4A *func_ov008_020fc804(Unk020fc4f4A *vector) {
+    vector->mUnk_04 = 0;
+    func_ov008_020fc814(vector);
+    return vector;
 }
 
-u32 func_ov008_020fc790(Unk020fc4f4A *a, u32 b) {
-    u32 c = a->mUnk_08;
-    u32 d;
-    u32 f;
-    u32 *e;
-    if (b > 0xffffffff - c) {
+u32 func_ov008_020fc790(Unk020fc4f4A *vector, u32 extraSize) {
+    u32 capacity = vector->mUnk_08;
+    u32 growth;
+    u32 halfGrowth;
+    u32 *larger;
+    if (extraSize > 0xffffffff - capacity) {
         Unk020af4c8<true>::func_t9();
     }
-    if (c < 0x55555555) {
-        d = (c + 1) * 3 / 5;
-        e = d < b ? &b : &d;
-        return c + *e;
+    if (capacity < 0x55555555) {
+        growth = (capacity + 1) * 3 / 5;
+        larger = growth < extraSize ? &extraSize : &growth;
+        return capacity + *larger;
     }
-    if (c < 0xaaaaaaaa) {
-        f = (c + 1) >> 1;
-        e = f < b ? &b : &f;
-        return c + *e;
+    if (capacity < 0xaaaaaaaa) {
+        halfGrowth = (capacity + 1) >> 1;
+        larger = halfGrowth < extraSize ? &extraSize : &halfGrowth;
+        return capacity + *larger;
     }
     return 0xffffffff;
 }
 
-void func_ov008_020fc6bc(Unk020fc4f4A *a, u32 b) {
-    Unk020fc4f4G m[5];
-    Unk020fc4f4E e;
-    u32 h;
+void func_ov008_020fc6bc(Unk020fc4f4A *vector, u32 count) {
+    Unk020fc4f4G tags[5];
+    Unk020fc4f4E buffer;
+    u32 newCapacity;
     u32 j;
     u8 *k;
-    u8 *l;
-    e.mUnk_00 = 0;
-    e.mUnk_04 = 0;
-    e.mUnk_08 = 0;
-    e.mUnk_0c = &a->mUnk_08;
-    e.mUnk_10 = 0;
-    h = func_ov008_020fc790(a, a->mUnk_04 + b - a->mUnk_08);
-    m[4] = *(Unk020fc4f4G *) __clear(&m[0], 1);
-    func_ov008_020fc83c(&e, h, m[4]);
-    e.mUnk_10 = a->mUnk_04;
-    __clear(&m[1], 1);
-    func_020d342c(e.mUnk_00 + e.mUnk_10 + e.mUnk_04, 0, b);
-    e.mUnk_04 += b;
-    k = a->mUnk_00;
-    l = k + a->mUnk_04;
-    __clear(&m[2], 1);
-    j = l - k;
-    e.mUnk_10 -= j;
-    func_020d3440(e.mUnk_00 + e.mUnk_10, k, j);
-    e.mUnk_04 += j;
-    __clear(&m[3], 1);
-    a->mUnk_04 = 0;
+    u8 *end;
+    buffer.mUnk_00 = 0;
+    buffer.mUnk_04 = 0;
+    buffer.mUnk_08 = 0;
+    buffer.mUnk_0c = &vector->mUnk_08;
+    buffer.mUnk_10 = 0;
+    newCapacity = func_ov008_020fc790(vector, vector->mUnk_04 + count - vector->mUnk_08);
+    tags[4] = *(Unk020fc4f4G *) __clear(&tags[0], 1);
+    func_ov008_020fc83c(&buffer, newCapacity, tags[4]);
+    buffer.mUnk_10 = vector->mUnk_04;
+    __clear(&tags[1], 1);
+    func_020d342c(buffer.mUnk_00 + buffer.mUnk_10 + buffer.mUnk_04, 0, count);
+    buffer.mUnk_04 += count;
+    k = vector->mUnk_00;
+    end = k + vector->mUnk_04;
+    __clear(&tags[2], 1);
+    j = end - k;
+    buffer.mUnk_10 -= j;
+    func_020d3440(buffer.mUnk_00 + buffer.mUnk_10, k, j);
+    buffer.mUnk_04 += j;
+    __clear(&tags[3], 1);
+    vector->mUnk_04 = 0;
     {
-        u32 *p = &e.mUnk_08;
-        u32 n = a->mUnk_08;
-        a->mUnk_08 = *p;
-        *p = n;
+        u32 *capacityPtr = &buffer.mUnk_08;
+        u32 savedCapacity = vector->mUnk_08;
+        vector->mUnk_08 = *capacityPtr;
+        *capacityPtr = savedCapacity;
     }
     {
-        u8 *n = a->mUnk_00;
-        a->mUnk_00 = e.mUnk_00;
-        e.mUnk_00 = n;
+        u8 *savedData = vector->mUnk_00;
+        vector->mUnk_00 = buffer.mUnk_00;
+        buffer.mUnk_00 = savedData;
     }
     {
-        u32 n = a->mUnk_04;
-        a->mUnk_04 = e.mUnk_04;
-        e.mUnk_04 = n;
+        u32 savedSize = vector->mUnk_04;
+        vector->mUnk_04 = buffer.mUnk_04;
+        buffer.mUnk_04 = savedSize;
     }
-    func_ov008_020fc804(&e);
+    func_ov008_020fc804(&buffer);
 }
 
-void func_ov008_020fc5d8(PtrTable *a, u32 b) {
-    Unk020af4e4<Com *> e(&a->mUnk_08);
-    u32 h;
+void func_ov008_020fc5d8(PtrTable *list, u32 count) {
+    Unk020af4e4<Com *> e(&list->mUnk_08);
+    u32 newCapacity;
     u32 j;
     Com **k;
-    Com **l;
-    h = a->func_t4(a->mUnk_04 + b - a->mUnk_08);
-    e.func_t7_inline(h, Unk020a9b4cG());
-    e.mUnk_10 = a->mUnk_04;
+    Com **end;
+    newCapacity = list->func_t4(list->mUnk_04 + count - list->mUnk_08);
+    e.func_t7_inline(newCapacity, Unk020a9b4cG());
+    e.mUnk_10 = list->mUnk_04;
     Unk020a9b4cG();
-    func_020d342c(e.mUnk_00 + e.mUnk_10 + e.mUnk_04, 0, b * 4);
-    e.mUnk_04 += b;
-    k = a->mUnk_00;
-    l = k + a->mUnk_04;
+    func_020d342c(e.mUnk_00 + e.mUnk_10 + e.mUnk_04, 0, count * 4);
+    e.mUnk_04 += count;
+    k = list->mUnk_00;
+    end = k + list->mUnk_04;
     Unk020a9b4cG();
-    j = l - k;
+    j = end - k;
     e.mUnk_10 -= j;
     func_020d3440(e.mUnk_00 + e.mUnk_10, k, j * 4);
     e.mUnk_04 += j;
     Unk020a9b4cG();
-    a->mUnk_04 = 0;
+    list->mUnk_04 = 0;
     {
-        u32 *p = &e.mUnk_08;
-        u32 n = a->mUnk_08;
-        a->mUnk_08 = *p;
-        *p = n;
+        u32 *capacityPtr = &e.mUnk_08;
+        u32 savedCapacity = list->mUnk_08;
+        list->mUnk_08 = *capacityPtr;
+        *capacityPtr = savedCapacity;
     }
     {
-        Com **n = a->mUnk_00;
-        a->mUnk_00 = e.mUnk_00;
-        e.mUnk_00 = n;
+        Com **savedData = list->mUnk_00;
+        list->mUnk_00 = e.mUnk_00;
+        e.mUnk_00 = savedData;
     }
     {
-        u32 n = a->mUnk_04;
-        a->mUnk_04 = e.mUnk_04;
-        e.mUnk_04 = n;
+        u32 savedSize = list->mUnk_04;
+        list->mUnk_04 = e.mUnk_04;
+        e.mUnk_04 = savedSize;
     }
 }
 
-void func_ov008_020fc588(Unk020fc4f4A *a, u32 b, Unk020fc4f4G c) {
-    u8 e[4];
-    u32 f;
-    if (b > a->mUnk_08 || a->mUnk_04 > a->mUnk_08 - b) {
-        f = a->mUnk_04 + b - a->mUnk_08;
-        __clear(&e[0], 1);
-        func_ov008_020fc790(a, f);
+void func_ov008_020fc588(Unk020fc4f4A *vector, u32 count, Unk020fc4f4G tag) {
+    u8 tagStorage[4];
+    u32 extraCount;
+    if (count > vector->mUnk_08 || vector->mUnk_04 > vector->mUnk_08 - count) {
+        extraCount = vector->mUnk_04 + count - vector->mUnk_08;
+        __clear(&tagStorage[0], 1);
+        func_ov008_020fc790(vector, extraCount);
     } else {
-        func_020d342c(a->mUnk_00 + a->mUnk_04, 0, b);
-        a->mUnk_04 += b;
+        func_020d342c(vector->mUnk_00 + vector->mUnk_04, 0, count);
+        vector->mUnk_04 += count;
         return;
     }
-    func_ov008_020fc6bc(a, b);
+    func_ov008_020fc6bc(vector, count);
 }
 
-Unk020fc4f4A *func_ov008_020fc560(Unk020fc4f4A *a) {
-    u32 b;
-    u8 e;
-    b = a->mUnk_04;
-    __clear(&e, 1);
-    a->mUnk_04 = a->mUnk_04 - b;
-    if (a->mUnk_00 != 0) {
-        ::operator delete(a->mUnk_00);
+Unk020fc4f4A *func_ov008_020fc560(Unk020fc4f4A *vector) {
+    u32 size;
+    u8 tag;
+    size = vector->mUnk_04;
+    __clear(&tag, 1);
+    vector->mUnk_04 = vector->mUnk_04 - size;
+    if (vector->mUnk_00 != 0) {
+        ::operator delete(vector->mUnk_00);
     }
-    return a;
+    return vector;
 }
 
-void func_ov008_020fc510(PtrTable *a, u32 b, Unk020fc4f4G c) {
-    u8 e[4];
-    u32 f;
-    if (b > a->mUnk_08 || a->mUnk_04 > a->mUnk_08 - b) {
-        f = a->mUnk_04 + b - a->mUnk_08;
-        __clear(&e[0], 1);
-        a->func_t4(f);
+void func_ov008_020fc510(PtrTable *list, u32 count, Unk020fc4f4G tag) {
+    u8 tagStorage[4];
+    u32 extraCount;
+    if (count > list->mUnk_08 || list->mUnk_04 > list->mUnk_08 - count) {
+        extraCount = list->mUnk_04 + count - list->mUnk_08;
+        __clear(&tagStorage[0], 1);
+        list->func_t4(extraCount);
     } else {
-        func_020d342c(a->mUnk_00 + a->mUnk_04, 0, b * 4);
-        a->mUnk_04 += b;
+        func_020d342c(list->mUnk_00 + list->mUnk_04, 0, count * 4);
+        list->mUnk_04 += count;
         return;
     }
-    func_ov008_020fc5d8(a, b);
+    func_ov008_020fc5d8(list, count);
 }
 
-u32 RoundDownToWord(u32 a) {
-    return a & ~3;
+u32 RoundDownToWord(u32 value) {
+    return value & ~3;
 }
 
-u32 RoundUpToWord(u32 a) {
-    return RoundDownToWord(a + 3);
+u32 RoundUpToWord(u32 size) {
+    return RoundDownToWord(size + 3);
 }
 
-s32 GetAbsoluteValue(s32 a) {
-    if (a <= 0) {
-        a = -a;
+s32 GetAbsoluteValue(s32 value) {
+    if (value <= 0) {
+        value = -value;
     }
-    return a;
+    return value;
 }
 
 extern s16 gSinCosTable[];
 
-static inline BOOL IsStaffrollBackFileOpen(CompressibleFile *f) {
-    return (f->mStat & 0x10) != 0 ? TRUE : FALSE;
+static inline BOOL IsStaffrollBackFileOpen(CompressibleFile *file) {
+    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 
 #pragma thumb off
@@ -449,34 +449,34 @@ static inline BOOL IsStaffrollBackFileOpen(CompressibleFile *f) {
 // Springs a glyph back to its place; a touch nearby pushes it away and the microphone sets it turning
 void StaffrollGlyph::UpdateStaffrollGlyph(s32 touchX, s32 touchY, u32 isPressed, bool isHeld, s32 centerX, s32 centerY,
                                           s32 micStrength) {
-    s32 r7;
-    s32 r8;
-    s32 r1;
-    s32 r2;
-    s32 r5;
+    s32 work;
+    s32 centerDeltaX;
+    s32 scaledDistance;
+    s32 pushStrength;
+    s32 workDistance;
     s32 i;
     s32 j;
     if (isHeld != 0) {
-        r7 = 5;
-        r7 += mX;
-        r5 = mOffsetX + (r7 << 12) - (touchX << 12);
+        work = 5;
+        work += mX;
+        workDistance = mOffsetX + (work << 12) - (touchX << 12);
         i = (mY + 5 << 12) + mOffsetY - (touchY << 12);
-        if (GetAbsoluteValue(r5) < 0x40000 && GetAbsoluteValue(i) < 0x40000) {
-            r7 = FX_Sqrt(MUL_FIXED12_ROUNDED(r5, r5) + MUL_FIXED12_ROUNDED(i, i));
-            if (r7 > 0) {
-                i = FX_Atan2Idx(i, r5) >> 4 << 1;
-                r1 = r7;
+        if (GetAbsoluteValue(workDistance) < 0x40000 && GetAbsoluteValue(i) < 0x40000) {
+            work = FX_Sqrt(MUL_FIXED12_ROUNDED(workDistance, workDistance) + MUL_FIXED12_ROUNDED(i, i));
+            if (work > 0) {
+                i = FX_Atan2Idx(i, workDistance) >> 4 << 1;
+                scaledDistance = work;
                 j = gSinCosTable[i + 1];
-                r7 = gSinCosTable[i];
+                work = gSinCosTable[i];
                 i = j;
-                r1 >>= isPressed + 5;
-                if (r1 < 0x1000) {
-                    r2 = DivideFixed(0x1000 - r1, 0x1000 + r1) >> 2;
+                scaledDistance >>= isPressed + 5;
+                if (scaledDistance < 0x1000) {
+                    pushStrength = DivideFixed(0x1000 - scaledDistance, 0x1000 + scaledDistance) >> 2;
                     if (isPressed != 0) {
-                        r2 <<= 1;
+                        pushStrength <<= 1;
                     }
-                    mVelocityX += MUL_FIXED12_ROUNDED(i, r2) << 8;
-                    mVelocityY += MUL_FIXED12_ROUNDED(r7, r2) << 8;
+                    mVelocityX += MUL_FIXED12_ROUNDED(i, pushStrength) << 8;
+                    mVelocityY += MUL_FIXED12_ROUNDED(work, pushStrength) << 8;
                 }
             }
         }
@@ -487,18 +487,18 @@ void StaffrollGlyph::UpdateStaffrollGlyph(s32 touchX, s32 touchY, u32 isPressed,
     mVelocityY = mVelocityY >> 1;
     mOffsetX = mOffsetX + mVelocityX;
     mOffsetY = mOffsetY + mVelocityY;
-    r5 = 0x1000;
-    r8 = (mX + 5 << 12) + mOffsetX - (centerX << 12);
-    r7 = (mY + 5 << 12) + mOffsetY - (centerY << 12);
-    if (GetAbsoluteValue(r8) < 0x1000 && GetAbsoluteValue(r7) < 0x1000) {
-        r5 = FX_Sqrt(MUL_FIXED12_ROUNDED(r8, r8) + MUL_FIXED12_ROUNDED(r7, r7));
+    workDistance = 0x1000;
+    centerDeltaX = (mX + 5 << 12) + mOffsetX - (centerX << 12);
+    work = (mY + 5 << 12) + mOffsetY - (centerY << 12);
+    if (GetAbsoluteValue(centerDeltaX) < 0x1000 && GetAbsoluteValue(work) < 0x1000) {
+        workDistance = FX_Sqrt(MUL_FIXED12_ROUNDED(centerDeltaX, centerDeltaX) + MUL_FIXED12_ROUNDED(work, work));
     }
-    r1 = r5;
-    r1 >>= 7;
-    if (r1 >= 0x1000) {
+    scaledDistance = workDistance;
+    scaledDistance >>= 7;
+    if (scaledDistance >= 0x1000) {
         micStrength = 0;
     } else {
-        micStrength = MUL_FIXED12_ROUNDED(micStrength, DivideFixed(0x1000 - r1, 0x1000 + r1));
+        micStrength = MUL_FIXED12_ROUNDED(micStrength, DivideFixed(0x1000 - scaledDistance, 0x1000 + scaledDistance));
     }
     mAngleSpeed = mAngleSpeed + (micStrength >> 2);
     mAngleSpeed = mAngleSpeed - (gSinCosTable[((mAngle << 4 & 0xffff) >> 4) * 2] >> 4);
@@ -517,73 +517,73 @@ void StaffrollGlyph::UpdateStaffrollGlyph(s32 touchX, s32 touchY, u32 isPressed,
 }
 
 StaffrollBack *InitStaffrollBack(StaffrollBack *back, u32 numberOrSize) {
-    Unk020fc4f4G m[9];
+    Unk020fc4f4G tags[9];
     char path[67];
-    Unk020fc4f4A *p;
-    Unk020fc4f4A *q;
-    CompressibleFile f1;
-    CompressibleFile f2;
-    CompressibleFile f3;
+    Unk020fc4f4A *screenBuffer;
+    Unk020fc4f4A *paletteBuffer;
+    CompressibleFile charFile;
+    CompressibleFile paletteFile;
+    CompressibleFile screenFile;
     u32 size;
     u32 oldSize;
     back->mChars.mUnk_00 = 0;
     back->mChars.mUnk_04 = 0;
     back->mChars.mUnk_08 = 0;
     back->mScreenMap.mUnk_00 = 0;
-    p = &back->mScreenMap;
-    p->mUnk_04 = 0;
-    p->mUnk_08 = 0;
+    screenBuffer = &back->mScreenMap;
+    screenBuffer->mUnk_04 = 0;
+    screenBuffer->mUnk_08 = 0;
     back->mPalette.mUnk_00 = 0;
-    q = &back->mPalette;
-    q->mUnk_04 = 0;
-    q->mUnk_08 = 0;
+    paletteBuffer = &back->mPalette;
+    paletteBuffer->mUnk_04 = 0;
+    paletteBuffer->mUnk_08 = 0;
     sprintf(path, "/staffroll/staffroll_back%02d_c", numberOrSize);
-    InitAndOpenFile(&f1, path);
-    size = RoundUpToWord(GetFileDataSize(&f1));
-    m[3] = *(Unk020fc4f4G *) __clear(&m[0], 1);
+    InitAndOpenFile(&charFile, path);
+    size = RoundUpToWord(GetFileDataSize(&charFile));
+    tags[3] = *(Unk020fc4f4G *) __clear(&tags[0], 1);
     oldSize = back->mChars.mUnk_04;
     if (size > oldSize) {
-        func_ov008_020fc588(&back->mChars, size - oldSize, m[3]);
+        func_ov008_020fc588(&back->mChars, size - oldSize, tags[3]);
     } else if (size < oldSize) {
-        __clear(&m[6], 1);
+        __clear(&tags[6], 1);
         back->mChars.mUnk_04 = back->mChars.mUnk_04 - (oldSize - size);
     }
-    ReadFileData(&f1, back->mChars.mUnk_00, 0);
+    ReadFileData(&charFile, back->mChars.mUnk_00, 0);
     DC_FlushRange(back->mChars.mUnk_00, back->mChars.mUnk_04);
     sprintf(path, "/staffroll/staffroll_back%02d_p", numberOrSize);
-    InitAndOpenFile(&f2, path);
-    size = RoundUpToWord(GetFileDataSize(&f2));
-    m[4] = *(Unk020fc4f4G *) __clear(&m[1], 1);
+    InitAndOpenFile(&paletteFile, path);
+    size = RoundUpToWord(GetFileDataSize(&paletteFile));
+    tags[4] = *(Unk020fc4f4G *) __clear(&tags[1], 1);
     oldSize = back->mPalette.mUnk_04;
     if (size > oldSize) {
-        func_ov008_020fc588(&back->mPalette, size - oldSize, m[4]);
+        func_ov008_020fc588(&back->mPalette, size - oldSize, tags[4]);
     } else if (size < oldSize) {
-        __clear(&m[7], 1);
+        __clear(&tags[7], 1);
         back->mPalette.mUnk_04 = back->mPalette.mUnk_04 - (oldSize - size);
     }
-    ReadFileData(&f2, back->mPalette.mUnk_00, 0);
+    ReadFileData(&paletteFile, back->mPalette.mUnk_00, 0);
     DC_FlushRange(back->mPalette.mUnk_00, back->mPalette.mUnk_04);
     sprintf(path, "/staffroll/staffroll_back%02d_s", numberOrSize);
-    InitAndOpenFile(&f3, path);
-    numberOrSize = RoundUpToWord(GetFileDataSize(&f3));
-    m[5] = *(Unk020fc4f4G *) __clear(&m[2], 1);
+    InitAndOpenFile(&screenFile, path);
+    numberOrSize = RoundUpToWord(GetFileDataSize(&screenFile));
+    tags[5] = *(Unk020fc4f4G *) __clear(&tags[2], 1);
     size = back->mScreenMap.mUnk_04;
     if (numberOrSize > size) {
-        func_ov008_020fc588(&back->mScreenMap, numberOrSize - size, m[5]);
+        func_ov008_020fc588(&back->mScreenMap, numberOrSize - size, tags[5]);
     } else if (numberOrSize < size) {
-        __clear(&m[8], 1);
+        __clear(&tags[8], 1);
         back->mScreenMap.mUnk_04 = back->mScreenMap.mUnk_04 - (size - numberOrSize);
     }
-    ReadFileData(&f3, back->mScreenMap.mUnk_00, 0);
+    ReadFileData(&screenFile, back->mScreenMap.mUnk_00, 0);
     DC_FlushRange(back->mScreenMap.mUnk_00, back->mScreenMap.mUnk_04);
-    if (IsStaffrollBackFileOpen(&f3) != 0) {
-        FS_CloseFile(&f3);
+    if (IsStaffrollBackFileOpen(&screenFile) != 0) {
+        FS_CloseFile(&screenFile);
     }
-    if (IsStaffrollBackFileOpen(&f2) != 0) {
-        FS_CloseFile(&f2);
+    if (IsStaffrollBackFileOpen(&paletteFile) != 0) {
+        FS_CloseFile(&paletteFile);
     }
-    if (IsStaffrollBackFileOpen(&f1) != 0) {
-        FS_CloseFile(&f1);
+    if (IsStaffrollBackFileOpen(&charFile) != 0) {
+        FS_CloseFile(&charFile);
     }
     return back;
 }
@@ -649,11 +649,11 @@ static inline FontHolder *LoadStaffrollFont() {
         }
         fontData = new FontData;
         if (fontData != 0) {
-            u8 b = fontEntry->mGlyphHeight;
+            u8 glyphHeight = fontEntry->mGlyphHeight;
             widthName = fontEntry->mWidthFileName;
             glyphName = fontEntry->mGlyphFileName;
             fontData->mCellWidth = fontEntry->mCellWidth;
-            fontData->mGlyphHeight = b;
+            fontData->mGlyphHeight = glyphHeight;
             InitAndOpenFile(&file, glyphName);
             size = GetFileDataSize(&file);
             fontData->mGlyphs = (u8 *) AllocBlock(size);
@@ -1125,7 +1125,7 @@ void Unk020fa8b0A::func_ov008_020fa8b0(s16 b, s16 c, u32 d, u32 e, u32 f, u32 g,
 void ModeStaffrollVBlank() {
     u32 frames;
     u32 i;
-    StaffrollGlyph *p;
+    StaffrollGlyph *glyph;
     u32 topCount;
     u32 bottomCount;
     s32 scrollY;
@@ -1136,41 +1136,41 @@ void ModeStaffrollVBlank() {
     scrollY = MUL_FIXED12_ROUNDED(gModeStaffroll->mTextHeight + 0x180,
                                   DivideFixed((frames - STAFFROLL_SCROLL_FRAME) << 12, 0x01770000));
     for (i = 0; i < gModeStaffroll->mGlyphCount; i++) {
-        p = &gModeStaffroll->mGlyphs[i];
-        if (p->mIsPinned == 0) {
-            y = p->mY + (p->mOffsetY >> 12);
+        glyph = &gModeStaffroll->mGlyphs[i];
+        if (glyph->mIsPinned == 0) {
+            y = glyph->mY + (glyph->mOffsetY >> 12);
             if (416 - scrollY + y >= 0 && 384 - scrollY + y <= 192 && topCount < 128) {
-                Unk020fa8b0A *q = &gModeStaffroll->mTopOam[topCount++];
-                s32 a = p->GetDrawX();
-                s32 b = p->GetDrawY();
-                q->func_ov008_020fa8b0(a, 384 - scrollY + b, 0, 0, 0, 0x300, 0x8000, 0, p->mCharCode - 32, 0,
-                                       (p->mAngle >> 7) & 31);
+                Unk020fa8b0A *oamEntry = &gModeStaffroll->mTopOam[topCount++];
+                s32 glyphX = glyph->GetDrawX();
+                s32 glyphY = glyph->GetDrawY();
+                oamEntry->func_ov008_020fa8b0(glyphX, 384 - scrollY + glyphY, 0, 0, 0, 0x300, 0x8000, 0,
+                                              glyph->mCharCode - 32, 0, (glyph->mAngle >> 7) & 31);
             }
         } else {
-            y = p->mY + (p->mOffsetY >> 12);
+            y = glyph->mY + (glyph->mOffsetY >> 12);
             if (384 - scrollY + y <= 192 && topCount < 128) {
                 if (y + 384 - scrollY > 66) {
-                    Unk020fa8b0A *q = &gModeStaffroll->mTopOam[topCount++];
-                    s32 a = p->GetDrawX();
-                    s32 b = p->GetDrawY();
-                    q->func_ov008_020fa8b0(a, 384 - scrollY + b, 0, 0, 0, 0x300, 0x8000, 0, p->mCharCode - 32, 0,
-                                           (p->mAngle >> 7) & 31);
+                    Unk020fa8b0A *oamEntry = &gModeStaffroll->mTopOam[topCount++];
+                    s32 glyphX = glyph->GetDrawX();
+                    s32 glyphY = glyph->GetDrawY();
+                    oamEntry->func_ov008_020fa8b0(glyphX, 384 - scrollY + glyphY, 0, 0, 0, 0x300, 0x8000, 0,
+                                                  glyph->mCharCode - 32, 0, (glyph->mAngle >> 7) & 31);
                 } else {
-                    Unk020fa8b0A *q = &gModeStaffroll->mTopOam[topCount++];
-                    s32 a = p->GetDrawX();
-                    s32 b = p->GetDrawY();
-                    q->func_ov008_020fa8b0(a, 66 - y + b, 0, 0, 0, 0x300, 0x8000, 0, p->mCharCode - 32, 0,
-                                           (p->mAngle >> 7) & 31);
+                    Unk020fa8b0A *oamEntry = &gModeStaffroll->mTopOam[topCount++];
+                    s32 glyphX = glyph->GetDrawX();
+                    s32 glyphY = glyph->GetDrawY();
+                    oamEntry->func_ov008_020fa8b0(glyphX, 66 - y + glyphY, 0, 0, 0, 0x300, 0x8000, 0,
+                                                  glyph->mCharCode - 32, 0, (glyph->mAngle >> 7) & 31);
                 }
             }
         }
-        y = p->mY + (p->mOffsetY >> 12);
+        y = glyph->mY + (glyph->mOffsetY >> 12);
         if (408 - scrollY + y >= 192 && 384 - scrollY + y <= 384 && bottomCount < 128) {
-            Unk020fa8b0A *q = &gModeStaffroll->mBottomOam[bottomCount++];
-            s32 a = p->GetDrawX();
-            s32 b = p->GetDrawY();
-            q->func_ov008_020fa8b0(a, 192 - scrollY + b, 0, 0, 0, 0x300, 0x8000, 0, p->mCharCode - 32, 0,
-                                   (p->mAngle >> 7) & 31);
+            Unk020fa8b0A *oamEntry = &gModeStaffroll->mBottomOam[bottomCount++];
+            s32 glyphX = glyph->GetDrawX();
+            s32 glyphY = glyph->GetDrawY();
+            oamEntry->func_ov008_020fa8b0(glyphX, 192 - scrollY + glyphY, 0, 0, 0, 0x300, 0x8000, 0,
+                                          glyph->mCharCode - 32, 0, (glyph->mAngle >> 7) & 31);
         }
     }
     for (; bottomCount < 128; bottomCount++) {

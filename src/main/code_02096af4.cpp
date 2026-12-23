@@ -106,8 +106,8 @@ void UpdateMsgWindow(MsgWindow *win) {
 void UploadMsgWindow(MsgWindow *msgWindow) {
     if (msgWindow->mCharsPending != 0) {
         DC_FlushRange(msgWindow->mTextPrinter.mPixels, msgWindow->mTextPrinter.mPixelsSize);
-        u32 *p = msgWindow->mTextPrinter.mPixels;
-        msgWindow->mUploadCharsFunc(p, GetMsgWindowCharsOffset(msgWindow), msgWindow->mTextPrinter.mPixelsSize);
+        u32 *pixels = msgWindow->mTextPrinter.mPixels;
+        msgWindow->mUploadCharsFunc(pixels, GetMsgWindowCharsOffset(msgWindow), msgWindow->mTextPrinter.mPixelsSize);
         msgWindow->mCharsPending = FALSE;
     }
     if (msgWindow->mScreenMapPending != 0) {

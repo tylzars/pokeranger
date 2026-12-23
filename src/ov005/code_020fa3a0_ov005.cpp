@@ -409,11 +409,12 @@ BOOL UpdateNameselectSetString(NameselectSetString *keys, u16 *text) {
                         j = 0;
                         textChar = &text[i];
                         for (; j < 6; j++) {
-                            u16 v = *textChar;
-                            if (gFirstVariantRanges[j].mFirst <= v && v <= gFirstVariantRanges[j].mLast) {
-                                s32 m = (v - gFirstVariantRanges[j].mFirst) % gFirstVariantRanges[j].mGroupSize;
-                                if (m < gFirstVariantRanges[j].mGroupSize) {
-                                    *textChar += 1 - m;
+                            u16 charCode = *textChar;
+                            if (gFirstVariantRanges[j].mFirst <= charCode && charCode <= gFirstVariantRanges[j].mLast) {
+                                s32 variantIndex =
+                                    (charCode - gFirstVariantRanges[j].mFirst) % gFirstVariantRanges[j].mGroupSize;
+                                if (variantIndex < gFirstVariantRanges[j].mGroupSize) {
+                                    *textChar += 1 - variantIndex;
                                 }
                                 break;
                             }
@@ -425,11 +426,13 @@ BOOL UpdateNameselectSetString(NameselectSetString *keys, u16 *text) {
                         j = 0;
                         textChar = &text[i];
                         for (; j < 2; j++) {
-                            u16 v = *textChar;
-                            if (gSecondVariantRanges[j].mFirst <= v && v <= gSecondVariantRanges[j].mLast) {
-                                s32 m = (v - gSecondVariantRanges[j].mFirst) % gSecondVariantRanges[j].mGroupSize;
-                                if (m < gSecondVariantRanges[j].mGroupSize) {
-                                    *textChar += 2 - m;
+                            u16 charCode = *textChar;
+                            if (gSecondVariantRanges[j].mFirst <= charCode &&
+                                charCode <= gSecondVariantRanges[j].mLast) {
+                                s32 variantIndex =
+                                    (charCode - gSecondVariantRanges[j].mFirst) % gSecondVariantRanges[j].mGroupSize;
+                                if (variantIndex < gSecondVariantRanges[j].mGroupSize) {
+                                    *textChar += 2 - variantIndex;
                                 }
                                 break;
                             }

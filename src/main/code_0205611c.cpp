@@ -191,18 +191,18 @@ void AdvanceGeneConditions(GeneConditions *geneState, Map *map) {
                 }
             }
             if (row->mTideCondition == 1) {
-                MapSpecial *o = map->mSpecial;
-                if ((o != NULL ? o->IsTideKind2() : 0) == 0) {
+                MapSpecial *special = map->mSpecial;
+                if ((special != NULL ? special->IsTideKind2() : 0) == 0) {
                     met = 0;
                 }
             } else if (row->mTideCondition == 2) {
-                MapSpecial *o = map->mSpecial;
-                if ((o != NULL ? o->IsTideKind1() : 0) == 0) {
+                MapSpecial *special = map->mSpecial;
+                if ((special != NULL ? special->IsTideKind1() : 0) == 0) {
                     met = 0;
                 }
             } else if (row->mTideCondition == 3) {
-                MapSpecial *o = map->mSpecial;
-                if ((o != NULL ? o->IsTideKind0() : 0) == 0) {
+                MapSpecial *special = map->mSpecial;
+                if ((special != NULL ? special->IsTideKind0() : 0) == 0) {
                     met = 0;
                 }
             }
