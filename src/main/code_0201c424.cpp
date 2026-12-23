@@ -189,7 +189,7 @@ Map *CreateMissionMap(MissionState *state) {
     } else if (info != NULL) {
         params.mMapId = info->mMapId;
     } else {
-        params.mMapId = 0x1d;
+        params.mMapId = MAP_FOREST_A;
     }
     params.mUpdateMode = 2;
     params.mReusesLoadedMap = 1;

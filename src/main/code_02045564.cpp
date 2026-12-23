@@ -40,7 +40,7 @@ void AnimateSegmentChain(SegmentChain *chain, s32 animKind) {
             chain->mDistanceMoved = chain->mDistanceMoved + (movedX + movedZ);
             chain->mLastOwnerPos = position;
             // One species also counts its animation steps, starting over with each loop.
-            if (chain->mOwner->GetCharacterKind() != 5 && chain->mOwner->GetNoInKind() == 0x52) {
+            if (chain->mOwner->GetCharacterKind() != 5 && chain->mOwner->GetNoInKind() == SPECIES_NO_GYARADOS_F) {
                 chain->mOwnerAnimStepCount = chain->mOwnerAnimStepCount + chain->mOwner->mAnim.mStepsPerCall;
                 Billboard &ownerBillboard = *chain->mOwner;
                 if (ownerBillboard.mAnim.mCommandPos == 0 && ownerBillboard.mAnim.mFrameTimer == 10) {

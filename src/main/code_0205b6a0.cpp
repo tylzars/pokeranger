@@ -133,44 +133,44 @@ static inline BOOL IsMapWithoutExtras(Map *map) {
 MapSpecial *CreateMapSpecial(Map *map, SaveData *savedMap) {
     MapSpecial *mapSpecial = NULL;
     switch (map->mMapId) {
-        case 80:
+        case MAP_DRAGON_B:
             mapSpecial = new MapSpecialDragonWind(map);
             break;
-        case 106:
+        case MAP_DRAGON_N:
             mapSpecial = new MapSpecialDragonFire(map, GetDragonFireEntries106(), GetDragonFireEntryCount106());
             break;
-        case 71:
+        case MAP_VOLCANO_L:
             mapSpecial = new MapSpecialDragonFire(map, GetDragonFireEntries71(), GetDragonFireEntryCount71());
             break;
-        case 29:
-        case 74:
-        case 262:
+        case MAP_FOREST_A:
+        case MAP_FOREST2_A:
+        case MAP_FOREST2_G:
             mapSpecial = new MapSpecialForestSunlight(map);
             break;
-        case 136:
+        case MAP_MOUNTAIN_M:
             mapSpecial = new MapSpecialMountain(map);
             break;
-        case 263:
+        case MAP_FOREST2_H:
             mapSpecial = new MapSpecialForest2(map);
             break;
-        case 158:
-        case 162:
+        case MAP_ENEMYBASE_C:
+        case MAP_ENEMYBASE_G:
             mapSpecial = new MapSpecialEnemybaseSensor(map);
             break;
-        case 45:
+        case MAP_HARBOR_A:
             mapSpecial = new MapSpecialHarbor(map);
             break;
-        case 100:
+        case MAP_SOUTH_A:
             mapSpecial = new MapSpecialSouth(map);
             break;
-        case 28:
-        case 48:
+        case MAP_WATERWORKS_N:
+        case MAP_CAVE2_A:
             mapSpecial = new MapSpecialZero1(map);
             break;
-        case 259:
+        case MAP_SEA_C:
             mapSpecial = new MapSpecialSeaTide(map);
             break;
-        case 204:
+        case MAP_SUBMARINE_A:
             mapSpecial = new MapSpecialSubmarine(map, 0, 0x3000, 0);
             break;
         default:
@@ -850,11 +850,11 @@ MapSpecialForestSunlight::MapSpecialForestSunlight(Map *map) : MapSpecial(map) {
     s32 first;
     s32 j;
     s32 value;
-    if (mapId == 29) {
+    if (mapId == MAP_FOREST_A) {
         cells = gSunlightCellsMap29;
-    } else if (mapId == 74) {
+    } else if (mapId == MAP_FOREST2_A) {
         cells = gSunlightCellsMap74;
-    } else if (mapId == 0x106) {
+    } else if (mapId == MAP_FOREST2_G) {
         cells = gSunlightCellsMap262;
     }
     i = 0;
@@ -1460,14 +1460,14 @@ Pokemon *SpawnOrMoveLaplace(Map *map, Vec3 *position) {
     Pokemon *laplace = NULL;
     Pokemon *object;
     for (object = map->GetPokemonList()->mFirst; object != NULL; object = object->mNext) {
-        if (object->GetCharacterId() == 90) {
+        if (object->GetCharacterId() == SPECIES_LAPLACE) {
             laplace = object;
             break;
         }
     }
     if (laplace == NULL) {
         PokemonSpawnParams spawn;
-        spawn.mSpecies = 90;
+        spawn.mSpecies = SPECIES_LAPLACE;
         spawn.mKind = 0;
         spawn.mPokemonFlags = 0;
         spawn.mPosition.x = position->x;
@@ -1503,7 +1503,7 @@ MapSpecialLaplace::MapSpecialLaplace(Map *map, s32 entryIndex) {
 Yakumono *SpawnZero1Yakumono(Map *map, Vec3 *position) {
     MapObjectSpawnParams spawn;
     Yakumono *object;
-    spawn.mObjectId = 0x59;
+    spawn.mObjectId = YAKUMONO_BGMOGU_PUKA;
     spawn.mPosition.x = position->x;
     spawn.mPosition.y = position->y;
     spawn.mPosition.z = position->z;
@@ -1520,7 +1520,7 @@ Yakumono *SpawnZero1Yakumono(Map *map, Vec3 *position) {
 
 MapSpecialZero1::MapSpecialZero1(Map *map) : MapSpecial(map) {
     mYakumonoHandle.mCharacter = 0;
-    if (mMap->mMapId == 100) {
+    if (mMap->mMapId == MAP_SOUTH_A) {
         FindOrSpawnYakumono();
     }
 }
@@ -1540,13 +1540,13 @@ Character *MapSpecialZero1::FindOrSpawnYakumono() {
         place.y = origin.y;
         place.z = origin.z;
         Character *object;
-        if (mMap->mMapId == 100) {
+        if (mMap->mMapId == MAP_SOUTH_A) {
             place.x += 0x44000;
             place.z += 0x75000;
-        } else if (mMap->mMapId == 48) {
+        } else if (mMap->mMapId == MAP_CAVE2_A) {
             place.x += 0x1f000;
             place.z += 0x49800;
-        } else if (mMap->mMapId == 28) {
+        } else if (mMap->mMapId == MAP_WATERWORKS_N) {
             place.x += 0x2e400;
             place.z += 0x12800;
         } else {

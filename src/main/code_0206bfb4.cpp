@@ -74,27 +74,27 @@ void DrawEffect(EffectControl *effect, s32 tint) {
         if (kind == 3 || kind == 4) {
             // Some species leave one effect of their own undrawn while a draw flag is set on them.
             ownerNumber = owner->GetCharacterId();
-            if (ownerNumber == 30 || ownerNumber == 31 || ownerNumber == 178) {
+            if (ownerNumber == SPECIES_DIGDA || ownerNumber == SPECIES_DAGTRIO || ownerNumber == SPECIES_TUTININ) {
                 if (effect->mEffectId == 101 && (owner->mDrawFlags & BILLBOARD_FLAG_HIDDEN_AS_OTHER) != 0) {
                     return;
                 }
             }
-            if (ownerNumber == 58) {
+            if (ownerNumber == SPECIES_BETBETER) {
                 if (effect->mEffectId == 100 && (owner->mDrawFlags & BILLBOARD_FLAG_HIDDEN_AS_OTHER) != 0) {
                     return;
                 }
             }
-            if (ownerNumber == 59) {
+            if (ownerNumber == SPECIES_BETBETON) {
                 if (effect->mEffectId == 0x176 && (owner->mDrawFlags & BILLBOARD_FLAG_HIDDEN_AS_OTHER) != 0) {
                     return;
                 }
             }
-            if (ownerNumber == 124) {
+            if (ownerNumber == SPECIES_MAGUMAGGU) {
                 if (effect->mEffectId == 0x13f && (owner->mDrawFlags & BILLBOARD_FLAG_HIDDEN_AS_OTHER) != 0) {
                     return;
                 }
             }
-            if (ownerNumber == 125) {
+            if (ownerNumber == SPECIES_MAGUKARUGO) {
                 if (effect->mEffectId == 0x179 && (owner->mDrawFlags & BILLBOARD_FLAG_HIDDEN_AS_OTHER) != 0) {
                     return;
                 }

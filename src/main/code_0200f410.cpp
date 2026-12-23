@@ -121,9 +121,9 @@ static const ObjDescName gPlayerObjDescNames[31] = {
 };
 
 static const PlayerIdCharacter gPlayerIdCharacters[3] = {
-    {1, 0},
-    {2, 2},
-    {0, 0},
+    {1, PLAYER_CHARACTER_HERO},
+    {2, PLAYER_CHARACTER_HEROINE},
+    {0, PLAYER_CHARACTER_HERO},
 };
 
 const PlayerStateFlags gPlayerStateFlags[64] = {
@@ -437,7 +437,7 @@ Player::Player(PlayerMemberRecord *spawn, Map *map)
         self->mStatusValues.mCondition4Timer = spawn->mStatusValues.mValues[3];
         self->mStatusValues.mSlowTimer = spawn->mStatusValues.mValues[4];
         self->mStatusValues.mStatusFlags = spawn->mStatusValues.mValues[5];
-        characterIndex = 0;
+        characterIndex = PLAYER_CHARACTER_HERO;
         rideKind = spawn->mRideKind;
         if (rideKind == 4) {
             rideKind = characterIndex;
@@ -449,11 +449,11 @@ Player::Player(PlayerMemberRecord *spawn, Map *map)
             if (map != NULL && UsesRide4(map)) {
                 self->SetupRide(4, FALSE);
                 if (self->GetPlayerKind() == 0) {
-                    characterIndex = 45;
+                    characterIndex = PLAYER_CHARACTER_HERO_ZERO1;
                 } else if (self->GetPlayerKind() == 1) {
-                    characterIndex = 46;
+                    characterIndex = PLAYER_CHARACTER_HEROINE_ZERO1;
                 } else {
-                    characterIndex = 45;
+                    characterIndex = PLAYER_CHARACTER_HERO_ZERO1;
                 }
             } else {
                 if (spawn->mRideKind == 4) {
@@ -515,7 +515,7 @@ Player::Player(PlayerMemberRecord *spawn, Map *map)
                     characterIndex = self->mCharacterIndex;
                 }
             } else {
-                characterIndex = 0;
+                characterIndex = PLAYER_CHARACTER_HERO;
                 self->mCharacterId = -1;
                 self->mPlayerIdOrData = NULL;
             }
@@ -539,11 +539,12 @@ Player::Player(PlayerMemberRecord *spawn, Map *map)
         }
         const char *path = self->mCharacterData->mPath;
         // On all but a few maps the hero and heroine load the sprites without a ride.
-        if (map != NULL && map->mMapId != 45 && map->mMapId != 100 && map->mMapId != 127 && map->mMapId != 0x102 &&
-            map->mMapId != 0x103 && map->mMapId != 0x109 && map->mMapId != 37 && map->mMapId != 203) {
-            if (characterIndex == 0) {
+        if (map != NULL && map->mMapId != MAP_HARBOR_A && map->mMapId != MAP_SOUTH_A && map->mMapId != MAP_SEA_A &&
+            map->mMapId != MAP_SEA_B && map->mMapId != MAP_SEA_C && map->mMapId != MAP_SEA_A2 &&
+            map->mMapId != MAP_WEST_A && map->mMapId != MAP_GRASS_B) {
+            if (characterIndex == PLAYER_CHARACTER_HERO) {
                 path = "player/hero_noride";
-            } else if (characterIndex == 2) {
+            } else if (characterIndex == PLAYER_CHARACTER_HEROINE) {
                 path = "player/heroine_noride";
             }
         }
@@ -1496,7 +1497,7 @@ BOOL Player::TryUseLadder() {
 }
 
 BOOL Player::TryEnterAutoRunState() {
-    if (mAccessMap != NULL && mAccessMap->mMapId == 61 && mTerrainEnabled != 0 &&
+    if (mAccessMap != NULL && mAccessMap->mMapId == MAP_CAVE2_P && mTerrainEnabled != 0 &&
         (mState == PLAYER_STATE_REST || ((u32) (mState - PLAYER_STATE_TURN) <= 3)) && FaceDownAndEnableTurn() != 0) {
         EnterAutoRunState();
         return TRUE;

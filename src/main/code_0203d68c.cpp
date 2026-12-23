@@ -122,7 +122,7 @@ void Pokemon::UpdateTerrainAndKindEffects(Vec3 *velocity) {
         SpawnPlainEffect(&effect, this, 0x148, &position, 0, &effectOffset, 0xffff);
     }
     // One species releases effect pairs at intervals that keep growing up to a limit.
-    if (mKind == 2 && GetCharacterId() == 137) {
+    if (mKind == 2 && GetCharacterId() == SPECIES_RAIKOU_SERIES_ON) {
         if (mEffectSeriesTimer != 0) {
             mEffectSeriesTimer--;
             if (mEffectSeriesTimer == 0) {
@@ -145,7 +145,7 @@ void Pokemon::UpdateTerrainAndKindEffects(Vec3 *velocity) {
     }
     UpdateClipAndShadow(onClipTerrain);
     // One species is cut off at ground level in one animation, and stirs the surface unless well above it.
-    if (GetNoInKind() == 82) {
+    if (GetNoInKind() == SPECIES_NO_GYARADOS_F) {
         if (mAnimation == 12) {
             s32 depth = -GetPosition()->y << 7 >> 16;
             mClipHeight = depth;
@@ -173,16 +173,16 @@ void Pokemon::UpdateTerrainAndKindEffects(Vec3 *velocity) {
 void Pokemon::SpawnMoveKind11Effect(Vec3 *velocity) {
     s32 effectId = 0;
     switch (GetNoInKind()) {
-        case 55:
+        case SPECIES_NO_BETBETER:
             effectId = 100;
             break;
-        case 56:
+        case SPECIES_NO_BETBETON:
             effectId = 0x176;
             break;
-        case 117:
+        case SPECIES_NO_MAGUMAGGU:
             effectId = 0x13f;
             break;
-        case 118:
+        case SPECIES_NO_MAGUKARUGO:
             effectId = 0x179;
             break;
     }
@@ -210,8 +210,8 @@ void Pokemon::SpawnMoveKind11Effect(Vec3 *velocity) {
         }
     } else {
         switch (GetNoInKind()) {
-            case 72:
-            case 73:
+            case SPECIES_NO_HITODEMAN:
+            case SPECIES_NO_STARMIE:
                 if (GetPosition()->y == 0) {
                     if ((mUpdateFrames & 15) == 0) {
                         if (velocity->x != 0 || velocity->z != 0) {
@@ -228,8 +228,8 @@ void Pokemon::SpawnMoveKind9Effect(Vec3 *velocity, int frames) {
     s32 scatters = 0;
     if (GetPosition()->y == 0) {
         switch (GetNoInKind()) {
-            case 28:
-            case 29:
+            case SPECIES_NO_DIGDA:
+            case SPECIES_NO_DAGTRIO:
                 scatters = 1;
                 break;
             default:

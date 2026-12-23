@@ -52,7 +52,7 @@ BOOL Pokemon::DoesVanish() {
 
 BOOL Pokemon::ShouldSkipHop() {
     int group = GetNoInKind();
-    if (group == 28 || group == 29 || group == 82) {
+    if (group == SPECIES_NO_DIGDA || group == SPECIES_NO_DAGTRIO || group == SPECIES_NO_GYARADOS_F) {
         return TRUE;
     }
     return FALSE;

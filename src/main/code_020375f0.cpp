@@ -101,7 +101,7 @@ void Pokemon::SpawnRecordEffect(EffectHandle *handle, int value, Vec3 *offset, V
         handle->mSerial = plainHandle.mSerial;
     }
     mEffectStrength = 0;
-    if (GetNoInKind() == 209) {
+    if (GetNoInKind() == SPECIES_NO_REGISTEEL) {
         raisedPos.x = position.x;
         raisedPos.y = position.y;
         raisedPos.z = position.z;

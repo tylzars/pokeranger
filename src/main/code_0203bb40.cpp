@@ -6,10 +6,10 @@
 
 void Pokemon::PickRecordEffectState(u16 *state) {
     switch (GetNoInKind()) {
-        case 0xcf:
-        case 0xd0:
-        case 0xd1:
-        case 0xd2:
+        case SPECIES_NO_REGIROCK:
+        case SPECIES_NO_REGICE:
+        case SPECIES_NO_REGISTEEL:
+        case SPECIES_NO_KYOGRE:
             if (IsEffectAlive(&mRecordEffect) == FALSE) {
                 if (IsFullyInView(this) != FALSE) {
                     *state = POKEMON_STATE_KEPT_RECORD_EFFECT;

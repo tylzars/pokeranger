@@ -215,7 +215,7 @@ BOOL Pokemon::TryKind2Reaction(BOOL turnToPlayer) {
     if (IsFlyingOrGrounded(this) == FALSE) {
         return FALSE;
     }
-    if (GetCharacterId() == 0x8e && mHiddenInObject == 0) {
+    if (GetCharacterId() == SPECIES_SUIKUN_SPAWNER && mHiddenInObject == 0) {
         if (TryGroupReaction() != FALSE) {
             return TRUE;
         }

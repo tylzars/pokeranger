@@ -35,7 +35,8 @@ void Pokemon::EndCapturedState() {
     }
     if (IsSpecies230To235() != FALSE && capturePercent >= 100) {
         int characterId = GetCharacterId();
-        if (characterId == 231 || characterId == 233 || characterId == 235) {
+        if (characterId == SPECIES_DEOXYS_A_OUT_OF_PLAY || characterId == SPECIES_DEOXYS_D_OUT_OF_PLAY ||
+            characterId == SPECIES_DEOXYS_S_OUT_OF_PLAY) {
             mAccessMap->RequestStopCapture();
             SetState(POKEMON_STATE_OUT_OF_PLAY);
         } else {

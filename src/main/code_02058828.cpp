@@ -54,7 +54,7 @@ MapSpawnMgr::MapSpawnMgr(Map *map, MapObjectSpawnList *objectSpawns, SaveData *s
     mUsedObjectSlotCount = mObjectSpawnCount;
     mObjectSlotCount = mObjectSpawnCount + 32;
     // One mission changes the kind of one map's object spawns, all but a block at the end.
-    if (map != NULL && map->mMapId == 29) {
+    if (map != NULL && map->mMapId == MAP_FOREST_A) {
         MissionData *missionData = gMissionData;
         if (missionData != NULL) {
             s32 missionId = missionData->mMissionId;

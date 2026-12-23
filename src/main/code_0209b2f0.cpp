@@ -2282,7 +2282,7 @@ s32 ScriptThread::ScriptDeleteSpecies58Members(s32) {
     s32 i = 0;
     do {
         Character *member = GetMemberCharacter(&gGameData->mParties[mPartyIndex], i);
-        if (member != NULL && member->GetCharacterKind() == 4 && member->GetCharacterId() == 0x3a) {
+        if (member != NULL && member->GetCharacterKind() == 4 && member->GetCharacterId() == SPECIES_BETBETER) {
             RemoveMemberCharacter(&gGameData->mParties[mPartyIndex], member);
             delete member;
         } else {
@@ -2475,7 +2475,7 @@ s32 ScriptThread::ScriptDeletePokemonMembers(s32) {
         Character *member = GetMemberCharacter(&gGameData->mParties[mPartyIndex], i);
         if (member != NULL && member->GetCharacterKind() == 4) {
             s32 species = member->GetCharacterId();
-            if (species != 0xbf && species != 0xc1) {
+            if (species != SPECIES_PLUSLE_PARTNER && species != SPECIES_MINUN_PARTNER) {
                 RemoveMemberCharacter(&gGameData->mParties[mPartyIndex], member);
                 delete member;
             }
@@ -3258,7 +3258,7 @@ s32 ScriptThread::ScriptProcessTargetCharacter(s32) {
                 Player *member = GetMemberCharacter(&gGameData->mParties[mPartyIndex], i);
                 if (member != NULL && member->GetCharacterKind() == 4) {
                     s32 species = member->GetCharacterId();
-                    if (species != 0xbf && species != 0xc1 && species == operand) {
+                    if (species != SPECIES_PLUSLE_PARTNER && species != SPECIES_MINUN_PARTNER && species == operand) {
                         RemoveMemberCharacter(&gGameData->mParties[mPartyIndex], member);
                         removedCount++;
                         delete member;

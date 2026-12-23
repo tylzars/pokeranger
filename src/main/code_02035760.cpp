@@ -80,7 +80,7 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
             if (IsCaptureRollWon() != FALSE) {
                 mCaptureSucceeded = 1;
                 timerOrHeading = 120;
-                if (GetCharacterId() == 139) {
+                if (GetCharacterId() == SPECIES_ENTEI_SPAWN_FLANKS) {
                     RequestOtherKind2Leave();
                 }
             }
@@ -112,7 +112,7 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
                 break;
             }
             mAngle = 0;
-            if (GetNoInKind() != 82) {
+            if (GetNoInKind() != SPECIES_NO_GYARADOS_F) {
                 mAfterimageSpacing = 4;
             }
             value = 0x64000 / mCaptureCountNeeded;
@@ -134,8 +134,8 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
             }
             value = GetNoInKind();
             switch (value) {
-                case 28:
-                case 29:
+                case SPECIES_NO_DIGDA:
+                case SPECIES_NO_DAGTRIO:
                     mStateTimer = 0;
                     mStep = 35;
                     break;
@@ -161,7 +161,7 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
                 mFgmHandle[0].Play(SE_CAP_MISS);
                 mHidden = 0;
                 mStep = 30;
-            } else if (GetNoInKind() != 82) {
+            } else if (GetNoInKind() != SPECIES_NO_GYARADOS_F) {
                 if (IsInView() != FALSE) {
                     mHidden = 0;
                 } else {
@@ -244,15 +244,15 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
             UpdateWobble();
             if (mStateTimer == 0) {
                 mAngle = 0;
-                if (GetNoInKind() != 82) {
+                if (GetNoInKind() != SPECIES_NO_GYARADOS_F) {
                     mAfterimageSpacing = 4;
                 }
                 PlayFgmByKind();
                 mCaptureFinished = 1;
                 value = GetNoInKind();
                 switch (value) {
-                    case 28:
-                    case 29:
+                    case SPECIES_NO_DIGDA:
+                    case SPECIES_NO_DAGTRIO:
                         mStep = 53;
                         break;
                     default:
@@ -277,7 +277,7 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
                 Vec3 risePosition = *GetPosition();
                 risePosition.y = risePosition.y + mVelocityY;
                 SetPosition(&risePosition);
-                if (GetNoInKind() != 82) {
+                if (GetNoInKind() != SPECIES_NO_GYARADOS_F) {
                     mHidden = IsInView() == FALSE ? 1 : 0;
                 }
             }
@@ -298,9 +298,9 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
         case 60:
             SetAnimation(0);
             value = GetCharacterId();
-            if (value != 8) {
-                if (value == 207) {
-                    SetPokemonSpecies(this, 206);
+            if (value != SPECIES_LIZAADON_A) {
+                if (value == SPECIES_TIRUTARISU_PULSE_KIRI_ON) {
+                    SetPokemonSpecies(this, SPECIES_TIRUTARISU_PULSE_KIRI_OFF);
                 }
             } else {
                 SetPokemonSpecies(this, 6);

@@ -29,34 +29,34 @@ BOOL Pokemon::TryStartActionState() {
     s32 state = 0;
     u32 action = GetCaptureAction();
     switch (GetCharacterId()) {
-        case 8:
+        case SPECIES_LIZAADON_A:
             if (mCaptureCount != 0 || mState == POKEMON_STATE_CAPTURED) {
                 SetPokemonSpecies(this, 6);
                 state = POKEMON_STATE_RANDOM_EFFECT;
             }
             break;
-        case 0xdb:
+        case SPECIES_BOOMANDA:
             if (mFlying == 0) {
                 mFlying = 1;
                 state = POKEMON_STATE_DROP_SHAKE;
             }
             break;
-        case 0x88:
+        case SPECIES_RAIKOU_SERIES_OFF:
             mSpeciesTimerExpired = state;
             mSpeciesTimer = MapRandomBelow(0xb4) + 0xe10;
             mEffectSeriesInterval = (mEffectSeriesTimer = state);
-            SetPokemonSpecies(this, 0x89);
+            SetPokemonSpecies(this, SPECIES_RAIKOU_SERIES_ON);
             state = POKEMON_STATE_START_EFFECT_SERIES;
             break;
-        case 0x89:
+        case SPECIES_RAIKOU_SERIES_ON:
             if (mCaptureCount != 0 || mState == POKEMON_STATE_CAPTURED) {
                 mSpeciesTimerExpired = 0;
                 mSpeciesTimer = MapRandomBelow(300) + 0x2d0;
                 mEffectSeriesInterval = (mEffectSeriesTimer = 0);
-                SetPokemonSpecies(this, 0x88);
+                SetPokemonSpecies(this, SPECIES_RAIKOU_SERIES_OFF);
             }
             break;
-        case 0xe4:
+        case SPECIES_RAYQUAZA:
             if (mState != POKEMON_STATE_CAPTURED) {
                 return TRUE;
             }
@@ -137,8 +137,8 @@ BOOL Pokemon::TryStartActionState() {
                 break;
         }
     }
-    if (state == 0 && GetCharacterId() == 0xce && mAccessMap->mWeather.mPulseKiriOn == 0) {
-        SetPokemonSpecies(this, 0xcf);
+    if (state == 0 && GetCharacterId() == SPECIES_TIRUTARISU_PULSE_KIRI_OFF && mAccessMap->mWeather.mPulseKiriOn == 0) {
+        SetPokemonSpecies(this, SPECIES_TIRUTARISU_PULSE_KIRI_ON);
         mSpeciesTimer = 0x30c;
         state = POKEMON_STATE_PULSE_KIRI_ON;
     }

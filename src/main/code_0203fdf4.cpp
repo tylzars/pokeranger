@@ -21,12 +21,12 @@ void Pokemon::PlayFgmByKind() {
 
 BOOL Pokemon::IsSpecies230To235() {
     switch (GetCharacterId()) {
-        case 230:
-        case 231:
-        case 232:
-        case 233:
-        case 234:
-        case 235:
+        case SPECIES_DEOXYS_A_TO_N:
+        case SPECIES_DEOXYS_A_OUT_OF_PLAY:
+        case SPECIES_DEOXYS_D_TO_N:
+        case SPECIES_DEOXYS_D_OUT_OF_PLAY:
+        case SPECIES_DEOXYS_S_TO_N:
+        case SPECIES_DEOXYS_S_OUT_OF_PLAY:
             return TRUE;
     }
     return FALSE;

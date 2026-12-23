@@ -814,10 +814,12 @@ BOOL ModeField::TryRequestCaptureAt(s32 playerIndex, Vec3 *position, Character *
         scriptId = (*playerSlot)->mCaptureBlockScriptId;
         if (scriptId > 0 && character != NULL) {
             characterIdOrBlocked = character->GetCharacterId();
-            if (characterIdOrBlocked == 0x9f || characterIdOrBlocked == 0xa1 || characterIdOrBlocked == 0xa0 ||
-                characterIdOrBlocked == 0x6d || characterIdOrBlocked == 6 || characterIdOrBlocked == 0xa8 ||
-                characterIdOrBlocked == 0xba || characterIdOrBlocked == 0xdf || characterIdOrBlocked == 0xe0 ||
-                characterIdOrBlocked == 0xe1 || characterIdOrBlocked == 0x15 || characterIdOrBlocked == 0x1d) {
+            if (characterIdOrBlocked == SPECIES_KEMUSSO || characterIdOrBlocked == SPECIES_AGEHUNT ||
+                characterIdOrBlocked == SPECIES_KARASALIS || characterIdOrBlocked == SPECIES_ARIADOS ||
+                characterIdOrBlocked == 6 || characterIdOrBlocked == SPECIES_SUBAME ||
+                characterIdOrBlocked == SPECIES_ENECO || characterIdOrBlocked == SPECIES_REGIROCK ||
+                characterIdOrBlocked == SPECIES_REGICE || characterIdOrBlocked == SPECIES_REGISTEEL ||
+                characterIdOrBlocked == SPECIES_PURIN || characterIdOrBlocked == SPECIES_KONPAN) {
                 characterIdOrBlocked = 1;
             } else {
                 characterIdOrBlocked = 0;
@@ -2377,11 +2379,11 @@ void StartPartyRide(s32 playerIndex, Character *character) {
     }
     party = &gGameData->mParties[playerIndex];
     species = character->GetCharacterId();
-    if (species == 0x38) {
+    if (species == SPECIES_DODO) {
         rideKind = 1;
-    } else if (species == 0x39) {
+    } else if (species == SPECIES_DODORIO) {
         rideKind = 2;
-    } else if (species == 0x5a) {
+    } else if (species == SPECIES_LAPLACE) {
         rideKind = 3;
     } else {
         rideKind = 0;
@@ -2406,11 +2408,11 @@ Pokemon *FindRidePokemon(Map *map) {
     s32 rideKind;
     while (pokemon != NULL) {
         s32 species = pokemon->GetCharacterId();
-        if (species == 0x38) {
+        if (species == SPECIES_DODO) {
             rideKind = 1;
-        } else if (species == 0x39) {
+        } else if (species == SPECIES_DODORIO) {
             rideKind = 2;
-        } else if (species == 0x5a) {
+        } else if (species == SPECIES_LAPLACE) {
             rideKind = 3;
         } else {
             rideKind = 0;
@@ -2443,24 +2445,24 @@ s32 GetPokemonCountOverLimit(s32 playerIndex) {
 
 // Some maps are replaced by another map once a progress variable is set.
 s32 RemapMapId(s32 mapId) {
-    if (mapId == 0x3f) {
+    if (mapId == MAP_VOLCANO_B) {
         if (GetVariable(gMissionState, 0x100001) > 0) {
-            return 0x49;
+            return MAP_VOLCANO_N;
         }
     }
-    if (mapId == 0x9d) {
+    if (mapId == MAP_ENEMYBASE_B) {
         if (GetVariable(gMissionState, 0x100076) > 0) {
-            return 0x10a;
+            return MAP_ENEMYBASE_B2;
         }
     }
-    if (mapId == 0x9e) {
+    if (mapId == MAP_ENEMYBASE_C) {
         if (GetVariable(gMissionState, 0x100076) > 0) {
-            return 0x10b;
+            return MAP_ENEMYBASE_C2;
         }
     }
-    if (mapId == 0xa2) {
+    if (mapId == MAP_ENEMYBASE_G) {
         if (GetVariable(gMissionState, 0x100076) > 0) {
-            return 0x10c;
+            return MAP_ENEMYBASE_G2;
         }
     }
     return mapId;
@@ -4665,7 +4667,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                     } else if (fieldPlayer->mExitKind == 2) {
                         Yakumono *yakumono = fieldPlayer->mMap->GetYakumonoList()->GetFirstYakumono();
                         while (yakumono != NULL) {
-                            if (yakumono->GetCharacterId() == 130) {
+                            if (yakumono->GetCharacterId() == YAKUMONO_OOKINAIWA_KITI) {
                                 StartYakumonoAnim(yakumono, 16);
                                 break;
                             }
@@ -5359,7 +5361,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             } else if (fieldPlayer->mExitKind == 2) {
                 Yakumono *yakumono = fieldPlayer->mMap->GetYakumonoList()->GetFirstYakumono();
                 while (yakumono != NULL) {
-                    if (yakumono->GetCharacterId() == 130) {
+                    if (yakumono->GetCharacterId() == YAKUMONO_OOKINAIWA_KITI) {
                         StartYakumonoAnim(yakumono, 16);
                         break;
                     }
@@ -5526,7 +5528,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 } else if (record->mArrivalWalkKind == 2) {
                     Yakumono *yakumono = fieldPlayer->mMap->GetYakumonoList()->GetFirstYakumono();
                     while (yakumono != NULL) {
-                        if (yakumono->GetCharacterId() == 130) {
+                        if (yakumono->GetCharacterId() == YAKUMONO_OOKINAIWA_KITI) {
                             StartYakumonoAnim(yakumono, 16);
                             break;
                         }
@@ -5626,13 +5628,13 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                     recordPosition.x += 0xa0000;
                     recordPosition.z -= 0xa0000;
                     SetWalkControl(gCharacterMgr, firstMember, &recordPosition);
-                    gModeMgr->RequestMapChangeByName(fieldPlayer->mPlayerIndex, 45, "A4", 0);
+                    gModeMgr->RequestMapChangeByName(fieldPlayer->mPlayerIndex, MAP_HARBOR_A, "A4", 0);
                     fieldPlayer->mStep = 300;
                 } else if (fieldPlayer->mNextRecordIndex == 1) {
                     recordPosition.x -= 0xa0000;
                     recordPosition.z += 0xa0000;
                     SetWalkControl(gCharacterMgr, firstMember, &recordPosition);
-                    gModeMgr->RequestMapChangeByName(fieldPlayer->mPlayerIndex, 100, "A7", 0);
+                    gModeMgr->RequestMapChangeByName(fieldPlayer->mPlayerIndex, MAP_SOUTH_A, "A7", 0);
                     fieldPlayer->mStep = 300;
                 } else {
                     fieldPlayer->mStep = 0;
@@ -8377,12 +8379,12 @@ BOOL FieldPlayer::RequestMapChangeWithCharacter(s32 mapId, Character *character,
     if (mNextMapId == 0) {
         // Three species have a destination of their own when none is given.
         if (mapId == 0) {
-            if (character->GetSpeciesId() == 16) {
-                mapId = 87;
-            } else if (character->GetSpeciesId() == 171) {
-                mapId = 100;
-            } else if (character->GetSpeciesId() == 204) {
-                mapId = 177;
+            if (character->GetSpeciesId() == SPECIES_ONIDRILL) {
+                mapId = MAP_CITY_A;
+            } else if (character->GetSpeciesId() == SPECIES_PERIPPER) {
+                mapId = MAP_SOUTH_A;
+            } else if (character->GetSpeciesId() == SPECIES_FRYGON) {
+                mapId = MAP_NORTH_A;
             }
         }
         u8 waitsScript;
@@ -8794,13 +8796,13 @@ BOOL FieldPlayer::UpdateSoloAction() {
             PlayWazaSound(gWazaSound, 0x202e);
             SetMapDarkTint(mMapSnatch, 0, 0, 0xffff);
             s32 mapId = mMapSnatch->mMapId;
-            if (mapId == 36) {
+            if (mapId == MAP_CAVE_G) {
                 SetVariable(gMissionState, 0x100006, 0);
-            } else if (mapId == 51) {
+            } else if (mapId == MAP_CAVE2_F) {
                 SetVariable(gMissionState, 0x100007, 0);
-            } else if (mapId == 161) {
+            } else if (mapId == MAP_ENEMYBASE_F) {
                 SetVariable(gMissionState, 0x100009, 0);
-            } else if (mapId == 0x108) {
+            } else if (mapId == MAP_CITY_O2) {
                 SetVariable(gMissionState, 0x100069, 0);
             }
             mStep = 2;

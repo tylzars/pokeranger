@@ -348,7 +348,7 @@ void Pokemon::UpdateHitBounceState(Vec3 *move) {
             }
             break;
     }
-    if (GetNoInKind() != 82 && (s32) mStateTimer >= 8 && (mUpdateFrames & 7) == 0) {
+    if (GetNoInKind() != SPECIES_NO_GYARADOS_F && (s32) mStateTimer >= 8 && (mUpdateFrames & 7) == 0) {
         move->y += 0x800;
     }
     if ((mUpdateFrames & 0x1f) == 0) {
@@ -467,7 +467,7 @@ void Pokemon::UpdateHeldState(Vec3 *move) {
                 }
             }
             value = GetNoInKind();
-            if (value != 28 && value != 29) {
+            if (value != SPECIES_NO_DIGDA && value != SPECIES_NO_DAGTRIO) {
                 if (GetPosition()->y < 0x2800) {
                     move->y = move->y + 0x800;
                 }

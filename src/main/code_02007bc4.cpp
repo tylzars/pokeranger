@@ -59,11 +59,11 @@ s32 Player::StartLaunchToward(Vec3 *goal) {
 BOOL Player::StartRide(Character *pokemon) {
     s32 rideKind;
     s32 pokemonId = pokemon->GetCharacterId();
-    if (pokemonId == 56) {
+    if (pokemonId == SPECIES_DODO) {
         rideKind = 1;
-    } else if (pokemonId == 57) {
+    } else if (pokemonId == SPECIES_DODORIO) {
         rideKind = 2;
-    } else if (pokemonId == 90) {
+    } else if (pokemonId == SPECIES_LAPLACE) {
         rideKind = 3;
     } else {
         rideKind = 0;
@@ -110,10 +110,10 @@ Character *Player::PlaceRidePokemon() {
         PokemonSpawnParams spawn;
         switch (mRideKind) {
             case 1:
-                spawn.mSpecies = 56;
+                spawn.mSpecies = SPECIES_DODO;
                 break;
             case 2:
-                spawn.mSpecies = 57;
+                spawn.mSpecies = SPECIES_DODORIO;
                 break;
         }
         spawn.mKind = 0;

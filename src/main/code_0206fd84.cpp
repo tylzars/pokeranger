@@ -10119,7 +10119,7 @@ void MenuFile::PrintFileRows() {
                 if (entryNo != 0) {
                     length = BuildFileEntryNumber(textBuffer, entryNo);
                     if (IsFilePokemonSeenOnly(entryNo) != 0 || IsFilePokemonCaptured(entryNo) != 0) {
-                        if (pokemonEntry.mSpeciesNo == 213) {
+                        if (pokemonEntry.mSpeciesNo == SPECIES_NO_DEOXYS_N) {
                             name = GetPokemonName(gMessageTextMgr, pokemonEntry.mSpeciesNo, mDeoxysForm);
                         } else {
                             name = GetPokemonName(gMessageTextMgr, pokemonEntry.mSpeciesNo, 0);
@@ -10500,7 +10500,8 @@ void MenuFile::BuildListKind6() {
             while (k < 213) {
                 k = k + 1;
                 PokemonZukanEntry zukanEntry = mListData.mPokemonEntries[k];
-                if ((zukanEntry.mSpecies == 191 || zukanEntry.mSpecies == 193) && IsFilePokemonCaptured(k) != 0) {
+                if ((zukanEntry.mSpecies == SPECIES_PLUSLE_PARTNER || zukanEntry.mSpecies == SPECIES_MINUN_PARTNER) &&
+                    IsFilePokemonCaptured(k) != 0) {
                     mListEntries[j] = k;
                     mListCount = mListCount + 1;
                     break;
@@ -10921,8 +10922,9 @@ void MenuFile::PrintFilePokemonDetail(s32 entry) {
             textPos = AppendMenuMessageAt(0, textBuffer, 0xd40070, 0);
         } else {
             textPos = AppendTextAt(0, textBuffer,
-                                   speciesNo == 0xd5 ? GetPokemonBunrui(gMessageTextMgr, speciesNo, mDeoxysForm)
-                                                     : GetPokemonBunrui(gMessageTextMgr, speciesNo, 0),
+                                   speciesNo == SPECIES_NO_DEOXYS_N
+                                       ? GetPokemonBunrui(gMessageTextMgr, speciesNo, mDeoxysForm)
+                                       : GetPokemonBunrui(gMessageTextMgr, speciesNo, 0),
                                    0);
         }
         AppendMenuMessageAt(textPos, textBuffer, 0xd4002d, 1);
@@ -11061,7 +11063,7 @@ void MenuFile::PrintFilePokemonDetail(s32 entry) {
     SetTextBuffer(&mTextPrinter, 10, 2, &mDetailTextPixels);
     ClearTextBuffer(&mTextPrinter);
     if (IsFilePokemonSeenOnly(entry) != 0 || IsFilePokemonCaptured(entry) != 0) {
-        if (speciesNo == 0xd5) {
+        if (speciesNo == SPECIES_NO_DEOXYS_N) {
             PrintTextCentered(&mTextPrinter, GetPokemonName(gMessageTextMgr, speciesNo, mDeoxysForm));
         } else {
             PrintTextCentered(&mTextPrinter, GetPokemonName(gMessageTextMgr, speciesNo, 0));
@@ -11256,7 +11258,7 @@ void MenuFile::ShowSelectedPicture() {
     EnumInt species = (EnumInt) zukanEntry.mSpecies;
     u16 speciesNo = zukanEntry.mSpeciesNo;
     if (species != 0 && (IsFilePokemonSeenOnly(entry) != 0 || IsFilePokemonCaptured(entry) != 0)) {
-        if (speciesNo == 213) {
+        if (speciesNo == SPECIES_NO_DEOXYS_N) {
             ShowMenuDeoxysPicture(gMenuMgr, mDeoxysForm);
             mDeoxysForm = mDeoxysForm + 1;
             if (mDeoxysForm == 4) {
@@ -13329,9 +13331,9 @@ void PrintClearCheckerValue(MenuClearChecker *menu, int row, signed char lineInd
     // This line's text names one of two Pokemon, by the kind of player.
     if (lineIndex == 9) {
         if (gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mPlayerKind == 0) {
-            gMessageTextMgr->mSpeciesNo1 = 180;
+            gMessageTextMgr->mSpeciesNo1 = SPECIES_NO_MINUN;
         } else {
-            gMessageTextMgr->mSpeciesNo1 = 179;
+            gMessageTextMgr->mSpeciesNo1 = SPECIES_NO_PLUSLE;
         }
     }
     value = 0;

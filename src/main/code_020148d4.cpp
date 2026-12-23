@@ -1281,7 +1281,7 @@ void InitTuningValues(TuningValues *values) {
     values->mUnk_14 = 5;
     values->mSteerPokemonByKeys = 0;
     values->mUnk_1c = 1;
-    values->mDefaultSpecies = 19;
+    values->mDefaultSpecies = SPECIES_PIKACHU;
     values->mUnk_24 = 0;
     values->mSpeedRate = 4096;
 }
@@ -3371,9 +3371,9 @@ void GameData::SetupForMission(s32 missionId) {
     {
         s32 species = 0;
         if (save->mPlayerKind == 0) {
-            species = 0xc1;
+            species = SPECIES_MINUN_PARTNER;
         } else if (save->mPlayerKind == 1) {
-            species = 0xbf;
+            species = SPECIES_PLUSLE_PARTNER;
         }
         save->mParty.mSecondSpecies = species;
     }

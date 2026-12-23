@@ -15,6 +15,10 @@ class Pokemon;
 
 struct MapCreateParams;
 
+// trial ids (rows of the trial table)
+#define TRIAL_PARTNER_M 20
+#define TRIAL_PARTNER_P 21
+#define TRIAL_PARTNER 23
 struct TrialCommand {
     /* 00 */ u16 mKind;
     /* 02 */ u16 mVariant;

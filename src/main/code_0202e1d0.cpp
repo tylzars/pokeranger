@@ -70,8 +70,8 @@ void Pokemon::UpdateSpawnPairState(Vec3 *velocity) {
                 for (i = 0; i < 2; i++) {
                     species = GetCharacterId();
                     // One species spawns the next one in the list instead of its own.
-                    if (species == 142) {
-                        species = 143;
+                    if (species == SPECIES_SUIKUN_SPAWNER) {
+                        species = SPECIES_SUIKUN_SPAWNED;
                     }
                     Vec3 spawnPoint = PickWanderPoint(this);
                     spawned = SpawnPokemonFromCharacter(this, species, &spawnPoint, mHeading);
@@ -588,43 +588,43 @@ void Pokemon::UpdateNewSpeciesState(Vec3 *velocity) {
                 // A set state value gives the first of the four, else one of the other three, never the current one.
                 if (mStateValue == 0) {
                     switch (species) {
-                        case 229:
+                        case SPECIES_DEOXYS_N:
                             switch (MapRandomBelow(3)) {
                                 case 1:
-                                    species = 230;
+                                    species = SPECIES_DEOXYS_A_TO_N;
                                     break;
                                 case 2:
-                                    species = 232;
+                                    species = SPECIES_DEOXYS_D_TO_N;
                                     break;
                                 default:
-                                    species = 234;
+                                    species = SPECIES_DEOXYS_S_TO_N;
                                     break;
                             }
                             break;
-                        case 230:
+                        case SPECIES_DEOXYS_A_TO_N:
                             if (MapRandomBelow(2) == 1) {
-                                species = 232;
+                                species = SPECIES_DEOXYS_D_TO_N;
                             } else {
-                                species = 234;
+                                species = SPECIES_DEOXYS_S_TO_N;
                             }
                             break;
-                        case 232:
+                        case SPECIES_DEOXYS_D_TO_N:
                             if (MapRandomBelow(2) == 1) {
-                                species = 230;
+                                species = SPECIES_DEOXYS_A_TO_N;
                             } else {
-                                species = 234;
+                                species = SPECIES_DEOXYS_S_TO_N;
                             }
                             break;
-                        case 234:
+                        case SPECIES_DEOXYS_S_TO_N:
                             if (MapRandomBelow(2) == 1) {
-                                species = 230;
+                                species = SPECIES_DEOXYS_A_TO_N;
                             } else {
-                                species = 232;
+                                species = SPECIES_DEOXYS_D_TO_N;
                             }
                             break;
                     }
                 } else {
-                    species = 229;
+                    species = SPECIES_DEOXYS_N;
                 }
                 SetPokemonSpecies(this, species);
                 FaceHeading();
@@ -635,7 +635,7 @@ void Pokemon::UpdateNewSpeciesState(Vec3 *velocity) {
         case 3:
             if (mStateTimer == 0) {
                 mSpeciesTimerExpired = 0;
-                if (GetCharacterId() == 229) {
+                if (GetCharacterId() == SPECIES_DEOXYS_N) {
                     mSpeciesTimer = MapRandomBelow(60) + 600;
                 } else {
                     mSpeciesTimer = MapRandomBelow(120) + 1320;
@@ -712,7 +712,7 @@ void Pokemon::UpdateRandomEffectState(Vec3 *velocity) {
                             break;
                     }
                 } else {
-                    if (GetCharacterId() == 8) {
+                    if (GetCharacterId() == SPECIES_LIZAADON_A) {
                         mSpeciesTimer = MapRandomBelow(60) + 3600;
                     } else {
                         mSpeciesTimer = MapRandomBelow(120) + 840;
@@ -777,7 +777,7 @@ void Pokemon::UpdateSpawnFlanksState(Vec3 *velocity) {
         case 1:
             if (mAnim.IsAnimEnding(mData) != FALSE) {
                 SetVec(&leftPoint, focusX - spacing, 0, focusZ);
-                spawned = SpawnPokemonFromCharacter(this, 82, &leftPoint,
+                spawned = SpawnPokemonFromCharacter(this, SPECIES_BUUBAA_FLANK, &leftPoint,
                                                     WrapRadians(GetPointHeading(&leftPoint) + RADIANS_HALF_TURN));
                 if (spawned != NULL) {
                     spawned->PlaySpeciesStreamSound();
@@ -795,7 +795,7 @@ void Pokemon::UpdateSpawnFlanksState(Vec3 *velocity) {
         case 2:
             if (mStateTimer == 0) {
                 SetVec(&rightPoint, focusX + spacing, 0, focusZ);
-                spawned = SpawnPokemonFromCharacter(this, 82, &rightPoint,
+                spawned = SpawnPokemonFromCharacter(this, SPECIES_BUUBAA_FLANK, &rightPoint,
                                                     WrapRadians(GetPointHeading(&rightPoint) + RADIANS_HALF_TURN));
                 if (spawned != NULL) {
                     spawned->PlaySpeciesStreamSound();
@@ -823,7 +823,7 @@ void Pokemon::UpdateAimedEffectState(Vec3 *velocity) {
             SpawnOverheadEffect();
             direction = GetAngleVector(mHeading);
             Vec3 facingPos = GetFacingPointPosition(GetFacing());
-            if (GetCharacterId() == 141) {
+            if (GetCharacterId() == SPECIES_ENTEI_NO_ORBIT) {
                 switch (MapRandomBelow(3)) {
                     case 0:
                         effectId = 403;
@@ -856,7 +856,7 @@ void Pokemon::UpdateAimedEffectState(Vec3 *velocity) {
             break;
         case 1:
             if (mAnim.IsAnimEnding(mData) != FALSE) {
-                if (GetCharacterId() == 141) {
+                if (GetCharacterId() == SPECIES_ENTEI_NO_ORBIT) {
                     mSpeciesTimer = 420;
                 } else {
                     mSpeciesTimer = 480;

@@ -216,7 +216,8 @@ void PickMoveTarget(Pokemon *pokemon) {
     Vec3 aheadPos;
     Vec3 target;
     s32 useOffView;
-    if (pokemon->GetNoInKind() == 0xd4 && pokemon->mKind == 2 && pokemon->mState == POKEMON_STATE_MOVE_ATTACK) {
+    if (pokemon->GetNoInKind() == SPECIES_NO_RAYQUAZA && pokemon->mKind == 2 &&
+        pokemon->mState == POKEMON_STATE_MOVE_ATTACK) {
         target = GetPointPastFocus(pokemon);
     } else {
         pokemon->GetMoveDistanceRange(&minDistance, &maxDistance);
@@ -315,7 +316,7 @@ BOOL IsNearViewSide(Pokemon *character) {
 
 BOOL HasRisenOutOfView(Pokemon *character) {
     s32 margin = character->mRecord->mSize << 9;
-    if (character->GetNoInKind() == 0x52) {
+    if (character->GetNoInKind() == SPECIES_NO_GYARADOS_F) {
         margin = 0xc0;
     } else {
         margin = margin + (margin >> 1);
@@ -421,7 +422,8 @@ void RequestStopFollowing(Pokemon *pokemon) {
 
 BOOL IsSpecies231Or233Or235Captured(Pokemon *pokemon) {
     int species = pokemon->GetCharacterId();
-    if (species == 0xe7 || species == 0xe9 || species == 0xeb) {
+    if (species == SPECIES_DEOXYS_A_OUT_OF_PLAY || species == SPECIES_DEOXYS_D_OUT_OF_PLAY ||
+        species == SPECIES_DEOXYS_S_OUT_OF_PLAY) {
         if (pokemon->mCaptureOrder != 0) {
             if (pokemon->GetCapturePercent() >= 100) {
                 return TRUE;

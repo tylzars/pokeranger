@@ -121,7 +121,7 @@ void InitYakumonoSegmentChain(Yakumono *yakumono) {
     if (yakumono->mListEntry != NULL && yakumono->mListEntry->mExtraKind != 4 &&
         yakumono->mListEntry->mExtraKind == 5) {
         Vec3 start = *yakumono->GetPosition();
-        yakumono->mSegmentChain = new SegmentChain((Pokemon *) yakumono, 119);
+        yakumono->mSegmentChain = new SegmentChain((Pokemon *) yakumono, SPECIES_HAGANEIL);
         if (yakumono->mSegmentChain->mData != 0) {
             yakumono->mSegmentChain->mFlags |= SEGMENT_CHAIN_ENABLED;
         } else {

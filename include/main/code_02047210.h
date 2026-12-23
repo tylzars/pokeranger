@@ -127,6 +127,62 @@ struct MapCollHeader;
 struct MapCellOverride;
 struct MapCaptureRecord;
 
+// map ids (rows of the map parameter table)
+#define MAP_CGRASS_DEFAULT 2
+#define MAP_WATERWORKS_N 28
+#define MAP_FOREST_A 29
+#define MAP_CAVE_G 36
+#define MAP_WEST_A 37
+#define MAP_HARBOR_A 45
+#define MAP_CAVE2_A 48
+#define MAP_CAVE2_F 51
+#define MAP_CAVE2_P 61
+#define MAP_VOLCANO_B 63
+#define MAP_VOLCANO_K 70
+#define MAP_VOLCANO_L 71
+#define MAP_VOLCANO_N 73
+#define MAP_FOREST2_A 74
+#define MAP_DRAGON_B 80
+#define MAP_CITY_A 87
+#define MAP_SOUTH_A 100
+#define MAP_DRAGON_N 106
+#define MAP_FACTORY_A 108
+#define MAP_FACTORY_B 109
+#define MAP_FACTORY_E1 110
+#define MAP_FACTORY_E2 111
+#define MAP_FACTORY_F 112
+#define MAP_FACTORY_H 113
+#define MAP_FACTORY_I 114
+#define MAP_FACTORY_L 115
+#define MAP_FACTORY_M 116
+#define MAP_FACTORY_N 117
+#define MAP_FACTORY_O 118
+#define MAP_FACTORY_P 119
+#define MAP_FACTORY_Q 120
+#define MAP_FACTORY_V 124
+#define MAP_FACTORY_W 125
+#define MAP_SEA_A 127
+#define MAP_MOUNTAIN_M 136
+#define MAP_CSHOAL1 149
+#define MAP_CWATER1 153
+#define MAP_ENEMYBASE_A 156
+#define MAP_ENEMYBASE_B 157
+#define MAP_ENEMYBASE_C 158
+#define MAP_ENEMYBASE_F 161
+#define MAP_ENEMYBASE_G 162
+#define MAP_NORTH_A 177
+#define MAP_SHRINE_A 199
+#define MAP_GRASS_B 203
+#define MAP_SUBMARINE_A 204
+#define MAP_SEA_B 258
+#define MAP_SEA_C 259
+#define MAP_FOREST2_G 262
+#define MAP_FOREST2_H 263
+#define MAP_CITY_O2 264
+#define MAP_SEA_A2 265
+#define MAP_ENEMYBASE_B2 266
+#define MAP_ENEMYBASE_C2 267
+#define MAP_ENEMYBASE_G2 268
 class MapData {
 public:
     MapData(s32 mapId);

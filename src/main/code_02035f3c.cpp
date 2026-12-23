@@ -605,7 +605,7 @@ void Pokemon::UpdateSpinState(Vec3 *velocity) {
             StopEffects();
             {
                 s32 characterId = GetCharacterId();
-                if (characterId != 140 && characterId != 141) {
+                if (characterId != SPECIES_ENTEI_ORBIT && characterId != SPECIES_ENTEI_NO_ORBIT) {
                     StopRecordEffect();
                 }
             }

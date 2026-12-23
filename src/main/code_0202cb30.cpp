@@ -348,10 +348,10 @@ Pokemon::Pokemon(PokemonSpawnParams *spawn, Map *map)
     if (self->mKind == 2) {
         switch (species) {
             case 0x57:
-                species = 0x59;
+                species = SPECIES_GYARADOS_D;
                 break;
             case 0x58:
-                species = 0x59;
+                species = SPECIES_GYARADOS_D;
                 break;
         }
     }
@@ -464,14 +464,14 @@ Pokemon::Pokemon(PokemonSpawnParams *spawn, Map *map)
         self->mPartyIndex = spawn->mPartyIndex;
     }
     switch (self->GetCharacterId()) {
-        case 0x88:
-        case 0x8b:
-        case 0x8e:
+        case SPECIES_RAIKOU_SERIES_OFF:
+        case SPECIES_ENTEI_SPAWN_FLANKS:
+        case SPECIES_SUIKUN_SPAWNER:
             if (self->mList != NULL) {
                 self->mList->mUnk_04 = 1;
             }
             break;
-        case 0x8c:
+        case SPECIES_ENTEI_ORBIT:
             if (self->mKind == 2) {
                 self->mOrbitEffectCount = 10;
             }
@@ -509,7 +509,7 @@ void SetPokemonSpecies(Pokemon *pokemon, s32 species) {
     pokemon->mSpecies = species;
     // The range test below is never true.
     if (pokemon->mSpecies <= 0 && pokemon->mSpecies >= 236) {
-        pokemon->mSpecies = 19;
+        pokemon->mSpecies = SPECIES_PIKACHU;
     }
     const char *filePath = gPokemonDataTable->mEntries[pokemon->GetCharacterId()].mDataFilePath;
     ObjDescEntry **animSlots = pokemon->GetObjDescs();

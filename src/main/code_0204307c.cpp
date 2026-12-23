@@ -306,9 +306,9 @@ void Pokemon::SetCaptureCount(s32 loopCount, s32 loopCharacterCount) {
         // One species changes form when the last is gone.
         mOrbitEffectCount--;
         if (mOrbitEffectCount == 0) {
-            if (GetCharacterId() == 0x8c) {
+            if (GetCharacterId() == SPECIES_ENTEI_ORBIT) {
                 mSpeciesTimer = 1;
-                SetPokemonSpecies(this, 0x8d);
+                SetPokemonSpecies(this, SPECIES_ENTEI_NO_ORBIT);
             }
         }
     }
@@ -340,7 +340,7 @@ void Pokemon::ReactToLineBreak() {
         return;
     }
     switch (GetCharacterId()) {
-        case 8:
+        case SPECIES_LIZAADON_A:
             if (mState == POKEMON_STATE_RANDOM_EFFECT) {
                 return;
             }
@@ -349,7 +349,7 @@ void Pokemon::ReactToLineBreak() {
             SetPokemonSpecies(this, 6);
             SetState(POKEMON_STATE_RANDOM_EFFECT);
             return;
-        case 0xdb:
+        case SPECIES_BOOMANDA:
             if (GetPosition()->y != 0) {
                 return;
             }
@@ -537,7 +537,7 @@ void Pokemon::RequestLineHitReaction() {
             return;
     }
     // One species only reacts while off the ground.
-    if (GetCharacterId() == 0xdb) {
+    if (GetCharacterId() == SPECIES_BOOMANDA) {
         if (GetPosition()->y == 0) {
             return;
         }
@@ -749,7 +749,7 @@ void Pokemon::RequestOtherKind2Leave() {
     Pokemon *other;
     for (other = mList->mFirst; other != NULL; other = other->mNext) {
         if (other != this && (other->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) != 0 && other->mKind == 2) {
-            if (GetCharacterId() == 0x52) {
+            if (GetCharacterId() == SPECIES_BUUBAA_FLANK) {
                 SetPokemonSpecies(this, 0x51);
             }
             other->mLeaveRequested = 1;

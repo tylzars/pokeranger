@@ -133,7 +133,7 @@ s32 Pokemon::AdvanceMove(Vec3 *move, s32 speed) {
     if (nextState != 0 && mState == POKEMON_STATE_RUN_TO_VIEW_EDGE && distance < 0x1000) {
         u16 restState = mTargetHeight > 0 ? POKEMON_STATE_VIEW_EDGE_AIR_REST : POKEMON_STATE_VIEW_EDGE_GROUND_REST;
         nextState = restState;
-    } else if (nextState != 0 && mKind == 2 && GetNoInKind() == 203 && mNoActionTimer == 0 &&
+    } else if (nextState != 0 && mKind == 2 && GetNoInKind() == SPECIES_NO_BOOMANDA && mNoActionTimer == 0 &&
                mSpeciesTimerExpired != 0 && mFlying != 0) {
         mFlying = FALSE;
         nextState = POKEMON_STATE_DROP_SHAKE;

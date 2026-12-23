@@ -20,8 +20,8 @@ void Pokemon::UpdateFlyAwayState(Vec3 *velocity) {
             SetRecordAnim();
             PlayWazaSound(gWazaSound, 0x201a);
             switch (GetNoInKind()) {
-                case 28:
-                case 29:
+                case SPECIES_NO_DIGDA:
+                case SPECIES_NO_DAGTRIO:
                     mStateTimer = 30;
                     mStep = 2;
                     break;
@@ -327,7 +327,7 @@ int Pokemon::GetCirclingHeading() {
 }
 
 int Pokemon::GetCircleRadius() {
-    return GetNoInKind() == 0x70 ? 0x38 : 0;
+    return GetNoInKind() == SPECIES_NO_HAGANEIL ? 0x38 : 0;
 }
 
 void Pokemon::UpdateState106(Vec3 *velocity) {

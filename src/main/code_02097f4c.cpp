@@ -878,7 +878,7 @@ u16 *GetPokemonName(MessageTextMgr *mgr, u32 speciesNo, u8 variant) {
         0x01f700d7,
         0x01f700d8,
     };
-    if (speciesNo == 0xd5) {
+    if (speciesNo == SPECIES_NO_DEOXYS_N) {
         speciesNo = variants[variant];
     }
     ReadMessageText(mgr, speciesNo | TEXT_ID_POKEMON_NAME, mgr->mTextBuffer);
@@ -893,7 +893,7 @@ u16 *GetPokemonBunrui(MessageTextMgr *mgr, u32 speciesNo, u8 variant) {
         0x01f800d7,
         0x01f800d8,
     };
-    if (speciesNo == 0xd5) {
+    if (speciesNo == SPECIES_NO_DEOXYS_N) {
         speciesNo = variants[variant];
     }
     ReadMessageText(mgr, speciesNo | TEXT_ID_POKEMON_BUNRUI, mgr->mTextBuffer);

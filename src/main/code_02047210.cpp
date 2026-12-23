@@ -171,7 +171,7 @@ Map::Map(MapLoadParams *loadParams, SaveData *reloadState, s32 effectCount, s32 
     mSpecial = NULL;
     BindFgmList();
     if (loadParams->mUnk_0e == 0) {
-        if (mMapId == 264) {
+        if (mMapId == MAP_CITY_O2) {
             if (GetVariable(gMissionState, 0x100069) > 0) {
                 SetMapDarkTint(this, 1, 0, 0xffff);
             }
@@ -179,30 +179,30 @@ Map::Map(MapLoadParams *loadParams, SaveData *reloadState, s32 effectCount, s32 
     }
     if (loadParams->mUnk_0e == 0) {
         switch (mMapId) {
-            case 108:
+            case MAP_FACTORY_A:
                 break;
-            case 114:
-            case 115:
-            case 118:
-            case 119:
+            case MAP_FACTORY_I:
+            case MAP_FACTORY_L:
+            case MAP_FACTORY_O:
+            case MAP_FACTORY_P:
                 if (GetVariable(gMissionState, 0x100072) > 0) {
                     SetMapGrayTint(this, TRUE, 0, 0xffff);
                 }
                 break;
-            case 109:
-            case 110:
-            case 111:
-            case 112:
-            case 113:
-            case 116:
-            case 120:
+            case MAP_FACTORY_B:
+            case MAP_FACTORY_E1:
+            case MAP_FACTORY_E2:
+            case MAP_FACTORY_F:
+            case MAP_FACTORY_H:
+            case MAP_FACTORY_M:
+            case MAP_FACTORY_Q:
                 if (GetVariable(gMissionState, 0x100071) > 0) {
                     SetMapGrayTint(this, TRUE, 0, 0xffff);
                 }
                 break;
-            case 117:
-            case 124:
-            case 125:
+            case MAP_FACTORY_N:
+            case MAP_FACTORY_V:
+            case MAP_FACTORY_W:
                 if (GetVariable(gMissionState, 0x100079) > 0) {
                     SetMapGrayTint(this, TRUE, 0, 0xffff);
                 }
@@ -268,13 +268,13 @@ Map::Map(MapLoadParams *loadParams, SaveData *reloadState, s32 effectCount, s32 
     mSecondMapBg = new MapBg(&bgParams);
     // On two maps the background animations and the flows stay still once a mission variable is set.
     s32 isMap112Still = 0;
-    if (mMapId == 112) {
+    if (mMapId == MAP_FACTORY_F) {
         if (IsMapMissionVariableSet(0x100071)) {
             isMap112Still = 1;
         }
     }
     s32 isMap115Still = 0;
-    if (mMapId == 115) {
+    if (mMapId == MAP_FACTORY_L) {
         if (IsMapMissionVariableSet(0x100072)) {
             isMap115Still = 1;
         }
@@ -331,23 +331,23 @@ Map::Map(MapLoadParams *loadParams, SaveData *reloadState, s32 effectCount, s32 
             StartMapBgAnimWrapper(mMapBg, (BgAnimCommand *) bgAnim);
         }
     }
-    if (mMapId == 199) {
+    if (mMapId == MAP_SHRINE_A) {
         if (GetVariable(gMissionState, 0x10006e) > 0) {
             StartMapAnimByIndex(this, 3);
         }
-    } else if (mMapId == 108) {
+    } else if (mMapId == MAP_FACTORY_A) {
         if (GetVariable(gMissionState, 0x10006f) > 0) {
             StartMapAnimByIndex(this, 7);
         }
-    } else if (mMapId == 124) {
+    } else if (mMapId == MAP_FACTORY_V) {
         if (GetVariable(gMissionState, 0x100070) > 0) {
             StartMapAnimByIndex(this, 3);
         }
-    } else if (mMapId == 156) {
+    } else if (mMapId == MAP_ENEMYBASE_A) {
         if (GetVariable(gMissionState, 0x100074) > 0) {
             StartMapAnimByIndex(this, 3);
         }
-    } else if (mMapId == 70) {
+    } else if (mMapId == MAP_VOLCANO_K) {
         if (GetVariable(gMissionState, 0x100075) > 0) {
             StartMapAnimByIndex(this, 5);
         }
@@ -372,7 +372,7 @@ Map::Map(MapLoadParams *loadParams, SaveData *reloadState, s32 effectCount, s32 
         mCollEntryEnabled = NULL;
     }
     if (mCollEntryEnabled != NULL) {
-        if (mMapId == 45) {
+        if (mMapId == MAP_HARBOR_A) {
             mCollEntryEnabled[1] = 0;
         }
         for (k = 0; k < indexOrCount; k++) {
@@ -3602,15 +3602,15 @@ int ShowPickMessage(MapSnatch *mapSnatch, BOOL checkOnly) {
         if (mapSnatch->mLineup[mapSnatch->mPickedIndex].mIsPartner != 0) {
             typeSpeciesOrCost = pokemon->GetCharacterId();
             if (gMenuMgr->mHpGauge.mPartnerGauge < 1) {
-                if (typeSpeciesOrCost == 191) {
+                if (typeSpeciesOrCost == SPECIES_PLUSLE_PARTNER) {
                     messageId = 0xd6001e;
-                } else if (typeSpeciesOrCost == 193) {
+                } else if (typeSpeciesOrCost == SPECIES_MINUN_PARTNER) {
                     messageId = 0xd60020;
                 }
                 isUsable = 0;
-            } else if (typeSpeciesOrCost == 191) {
+            } else if (typeSpeciesOrCost == SPECIES_PLUSLE_PARTNER) {
                 messageId = 0xd6001d;
-            } else if (typeSpeciesOrCost == 193) {
+            } else if (typeSpeciesOrCost == SPECIES_MINUN_PARTNER) {
                 messageId = 0xd6001f;
             }
         } else if (typeSpeciesOrCost == 16) {
@@ -4669,7 +4669,7 @@ Vec3 GetMapMgrPointPosition(MapMgr *mapMgr, u32 pointId) {
 // Load parameters for a capture map, picked by the ground at the position when one is given.
 MapCreateParams MakeCaptureMapParams(s16 playerIndex, Map *map, Vec3 *pos) {
     MapCreateParams params;
-    params.mMapId = 2;
+    params.mMapId = MAP_CGRASS_DEFAULT;
     if (pos != NULL) {
         params.mMapId = GetMapTerrainCaptureMapId(map, GetMapTerrainAt(pos));
     }

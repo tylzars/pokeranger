@@ -93,17 +93,17 @@ BOOL UpdateFootstepShake(Pokemon *pokemon) {
     u32 kind = pokemon->mKind;
     if (kind == 0 || kind == 2) {
         switch (pokemon->GetNoInKind()) {
-            case 0xd3:
+            case SPECIES_NO_GROUDON:
                 if (pokemon->mFootstepShakeFrames == 1 || pokemon->mFootstepShakeFrames == 32) {
                     isFootstepFrame = TRUE;
                 }
                 break;
-            case 6:
+            case SPECIES_NO_LIZAADON:
                 if (pokemon->mFootstepShakeFrames == 1 || pokemon->mFootstepShakeFrames == 25) {
                     isFootstepFrame = TRUE;
                 }
                 break;
-            case 0x86:
+            case SPECIES_NO_BANGIRASU:
                 if (pokemon->mFootstepShakeFrames == 1 || pokemon->mFootstepShakeFrames == 38) {
                     isFootstepFrame = TRUE;
                 }
@@ -211,7 +211,7 @@ void UpdateAfterState(Pokemon *pokemon) {
             *flag = FALSE;
         }
     }
-    if (pokemon->GetCharacterId() == 139 && pokemon->mKind == 2) {
+    if (pokemon->GetCharacterId() == SPECIES_ENTEI_SPAWN_FLANKS && pokemon->mKind == 2) {
         pokemon->StartOthersCaptureReaction();
     }
 }
@@ -379,7 +379,7 @@ void SetupInitialState(Pokemon *pokemon) {
     }
     // Some species start a timer or a special state.
     switch (pokemon->GetNoInKind()) {
-        case 6:
+        case SPECIES_NO_LIZAADON:
             if (pokemon->mKind == 2) {
                 pokemon->mSpeciesTimer = 1;
             }
@@ -387,39 +387,39 @@ void SetupInitialState(Pokemon *pokemon) {
                 pokemon->mSpeciesTimerExpired = TRUE;
             }
             break;
-        case 0xcb:
+        case SPECIES_NO_BOOMANDA:
             if (pokemon->mKind == 2) {
                 pokemon->mFlying = FALSE;
                 pokemon->mSpeciesTimer = MapRandomBelow(300) + 0x708;
             }
             break;
-        case 0x81:
+        case SPECIES_NO_RAIKOU:
             if (pokemon->mKind == 2) {
                 pokemon->mSpeciesTimer = MapRandomBelow(300) + 0x2d0;
-                if (pokemon->GetCharacterId() == 0x88) {
+                if (pokemon->GetCharacterId() == SPECIES_RAIKOU_SERIES_OFF) {
                     u16 *timerField = &pokemon->mEffectSeriesTimer;
                     *timerField = 0;
                     pokemon->mEffectSeriesInterval = *timerField;
-                    SetPokemonSpecies(pokemon, 0x89);
+                    SetPokemonSpecies(pokemon, SPECIES_RAIKOU_SERIES_ON);
                     pokemon->SetState(POKEMON_STATE_START_EFFECT_SERIES);
                 }
             }
             break;
-        case 0x82:
+        case SPECIES_NO_ENTEI:
             if (pokemon->mKind == 2) {
                 switch (pokemon->GetCharacterId()) {
-                    case 0x8b:
+                    case SPECIES_ENTEI_SPAWN_FLANKS:
                         pokemon->SetState(POKEMON_STATE_SPAWN_FLANKS);
                         break;
-                    case 0x8c:
+                    case SPECIES_ENTEI_ORBIT:
                         pokemon->SetState(POKEMON_STATE_AIMED_EFFECT);
                         break;
                 }
             }
             break;
-        case 0xd5:
+        case SPECIES_NO_DEOXYS_N:
             if (pokemon->mKind == 2) {
-                if (pokemon->GetCharacterId() == 0xe5) {
+                if (pokemon->GetCharacterId() == SPECIES_DEOXYS_N) {
                     pokemon->mStateValue = 0;
                     pokemon->SetState(POKEMON_STATE_NEW_SPECIES);
                 } else {
@@ -540,7 +540,7 @@ BOOL TryStartSpeciesState(Pokemon *pokemon) {
         switch (pokemon->GetCharacterId()) {
             case 6:
                 RequestEffectFinishByOwner(&pokemon->mAccessMap->mEffectMgr, pokemon);
-                SetPokemonSpecies(pokemon, 8);
+                SetPokemonSpecies(pokemon, SPECIES_LIZAADON_A);
                 pokemon->mSpeciesTimer = MapRandomBelow(60) + 0xe10;
                 return FALSE;
             case 7:
@@ -549,11 +549,11 @@ BOOL TryStartSpeciesState(Pokemon *pokemon) {
                     return TRUE;
                 }
                 return FALSE;
-            case 8:
+            case SPECIES_LIZAADON_A:
                 SetPokemonSpecies(pokemon, 6);
                 pokemon->SetState(POKEMON_STATE_RANDOM_EFFECT);
                 return TRUE;
-            case 0xdb: {
+            case SPECIES_BOOMANDA: {
                 if (pokemon->mFlying != 0) {
                     if (pokemon->mSpeciesTimer == 0) {
                         pokemon->mSpeciesTimer = 1;
@@ -564,10 +564,10 @@ BOOL TryStartSpeciesState(Pokemon *pokemon) {
                 pokemon->SetState(POKEMON_STATE_DROP_SHAKE);
                 return TRUE;
             }
-            case 0xe5:
-            case 0xe6:
-            case 0xe8:
-            case 0xea:
+            case SPECIES_DEOXYS_N:
+            case SPECIES_DEOXYS_A_TO_N:
+            case SPECIES_DEOXYS_D_TO_N:
+            case SPECIES_DEOXYS_S_TO_N:
                 if (pokemon->mKind == 2) {
                     if (pokemon->IsInView() == FALSE) {
                         pokemon->mSpeciesTimer = 30;
@@ -578,21 +578,21 @@ BOOL TryStartSpeciesState(Pokemon *pokemon) {
                     return TRUE;
                 }
                 break;
-            case 0xcf:
-                SetPokemonSpecies(pokemon, 0xce);
+            case SPECIES_TIRUTARISU_PULSE_KIRI_ON:
+                SetPokemonSpecies(pokemon, SPECIES_TIRUTARISU_PULSE_KIRI_OFF);
                 if (pokemon->mAccessMap->mWeather.mPulseKiriOn != 0) {
                     pokemon->SetState(POKEMON_STATE_PULSE_KIRI_OFF);
                     return TRUE;
                 }
                 return FALSE;
-            case 0x88:
+            case SPECIES_RAIKOU_SERIES_OFF:
                 if (IsFullyInView(pokemon) != FALSE) {
                     u16 *timerField;
                     pokemon->mSpeciesTimer = MapRandomBelow(180) + 0xe10;
                     timerField = &pokemon->mEffectSeriesTimer;
                     *timerField = 0;
                     pokemon->mEffectSeriesInterval = *timerField;
-                    SetPokemonSpecies(pokemon, 0x89);
+                    SetPokemonSpecies(pokemon, SPECIES_RAIKOU_SERIES_ON);
                     pokemon->SetState(POKEMON_STATE_START_EFFECT_SERIES);
                     return TRUE;
                 }
@@ -600,17 +600,17 @@ BOOL TryStartSpeciesState(Pokemon *pokemon) {
                     pokemon->mSpeciesTimer = 1;
                 }
                 return FALSE;
-            case 0x89: {
+            case SPECIES_RAIKOU_SERIES_ON: {
                 u16 *timerField;
                 pokemon->mSpeciesTimer = MapRandomBelow(300) + 0x2d0;
                 timerField = &pokemon->mEffectSeriesTimer;
                 *timerField = 0;
                 pokemon->mEffectSeriesInterval = *timerField;
-                SetPokemonSpecies(pokemon, 0x88);
+                SetPokemonSpecies(pokemon, SPECIES_RAIKOU_SERIES_OFF);
                 return FALSE;
             }
-            case 0x8c:
-            case 0x8d:
+            case SPECIES_ENTEI_ORBIT:
+            case SPECIES_ENTEI_NO_ORBIT:
                 pokemon->StopRecordEffect();
                 pokemon->SetState(POKEMON_STATE_AIMED_EFFECT);
                 return TRUE;
@@ -623,16 +623,16 @@ BOOL TryStartSpeciesState(Pokemon *pokemon) {
     }
     if (pokemon->mKind == 2) {
         switch (pokemon->GetCharacterId()) {
-            case 0xce: {
+            case SPECIES_TIRUTARISU_PULSE_KIRI_OFF: {
                 MapWeatherLayers *weather = &pokemon->mAccessMap->mWeather;
                 if (weather->mPulseKiriOn != 0) {
                     SetMapWeatherPulseKiri(weather, FALSE, 60);
                 }
                 return FALSE;
             }
-            case 0xcf:
+            case SPECIES_TIRUTARISU_PULSE_KIRI_ON:
                 if (pokemon->mAccessMap->mWeather.mPulseKiriOn == 0) {
-                    SetPokemonSpecies(pokemon, 0xce);
+                    SetPokemonSpecies(pokemon, SPECIES_TIRUTARISU_PULSE_KIRI_OFF);
                 }
                 return FALSE;
         }

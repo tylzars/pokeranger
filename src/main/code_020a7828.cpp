@@ -40,7 +40,7 @@ void SetupTrialMap(Trial *trial) {
         trial->mCharacters[i].mPinned = FALSE;
     }
 
-    params.mMapId = 2;
+    params.mMapId = MAP_CGRASS_DEFAULT;
     params.mUpdateMode = 2;
     params.mReusesLoadedMap = 0;
     params.mIsFreeMode = 0;
@@ -64,7 +64,7 @@ void SetupTrialMap(Trial *trial) {
     params.mCountsLoopStat = trial->mKeepsStats;
     params.mClearMessageId = 0;
     params.mIsReleaseMap = 0;
-    if (trial->mTrialId == 20 || trial->mTrialId == 21 || trial->mTrialId == 23) {
+    if (trial->mTrialId == TRIAL_PARTNER_M || trial->mTrialId == TRIAL_PARTNER_P || trial->mTrialId == TRIAL_PARTNER) {
         params.mExperienceEnabled = 1;
     }
     SetMenuHpGaugeHp(gMenuMgr, gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[trial->mPlayerIndex]].mHp);

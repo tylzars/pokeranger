@@ -58,7 +58,7 @@ int Pokemon::GetRecordEffectState() {
                 return 0;
             }
     }
-    if (GetNoInKind() == 0xcb && GetPosition()->y > 0) {
+    if (GetNoInKind() == SPECIES_NO_BOOMANDA && GetPosition()->y > 0) {
         return 0;
     }
     return POKEMON_STATE_RECORD_EFFECT;
@@ -190,7 +190,7 @@ Pokemon *Pokemon::FindNearestFollower() {
 void Pokemon::HideInObject(Pokemon *object) {
     mHiddenInObject = 1;
     SetCharacterHandle(&mOtherObject, object);
-    if (GetNoInKind() == 0x83) {
+    if (GetNoInKind() == SPECIES_NO_SUIKUN) {
         mHiddenInObjectTimer = 0x1770;
     } else {
         mHiddenInObjectTimer = 0x21c;

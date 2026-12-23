@@ -159,6 +159,9 @@ struct YakumonoCommandRunner {
     /* 96 */ u8 pad_96[2];
 };
 
+// yakumono ids (rows of the yakumono list)
+#define YAKUMONO_BGMOGU_PUKA 89
+#define YAKUMONO_OOKINAIWA_KITI 130
 #define YAKUMONO_STATE_REST 1
 #define YAKUMONO_STATE_REACTION_0 2
 #define YAKUMONO_STATE_REACTION_1 3

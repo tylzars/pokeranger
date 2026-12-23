@@ -137,9 +137,9 @@ MapData::MapData(s32 mapId) {
     mMapId = mapId;
     // An ID out of range falls back to a fixed map.
     if (mMapId < 0 || mMapId >= 278) {
-        mMapId = 29;
+        mMapId = MAP_FOREST_A;
     }
-    if (mMapId == 149 || mMapId == 153) {
+    if (mMapId == MAP_CSHOAL1 || mMapId == MAP_CWATER1) {
         mDefaultCellAttr.mCollision = 1;
         mDefaultCellAttr.mTerrain = 16;
     } else {

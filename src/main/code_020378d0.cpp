@@ -35,9 +35,9 @@ void Pokemon::UpdateRecordEffectState(Vec3 *move) {
         case 0:
             FaceHeading();
             switch (GetNoInKind()) {
-                case 207:
-                case 208:
-                case 209:
+                case SPECIES_NO_REGIROCK:
+                case SPECIES_NO_REGICE:
+                case SPECIES_NO_REGISTEEL:
                     mIgnoresHits = TRUE;
             }
             if (mRepeatsEffect == 0 || mRepeatRemaining == mRecord->mAttackParams->mRepeatCount) {

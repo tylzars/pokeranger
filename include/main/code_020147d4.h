@@ -8,6 +8,11 @@
 // number of delivery mission slots
 #define DELIVERY_MISSION_COUNT 7
 
+// rows of the player character table
+#define PLAYER_CHARACTER_HERO 0
+#define PLAYER_CHARACTER_HEROINE 2
+#define PLAYER_CHARACTER_HERO_ZERO1 45
+#define PLAYER_CHARACTER_HEROINE_ZERO1 46
 struct PlayerParams;
 struct CharacterTableRow;
 

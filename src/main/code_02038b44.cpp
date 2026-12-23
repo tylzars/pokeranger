@@ -34,13 +34,13 @@ u16 Pokemon::AdvanceSteadyHeightMove(Vec3 *move, s32 speed) {
                 break;
             default:
                 switch (GetCharacterId()) {
-                    case 8:
+                    case SPECIES_LIZAADON_A:
                         mTargetHeight = GetRandomHeight();
                         break;
                     case 6:
                         mTargetHeight = 0;
                         break;
-                    case 219:
+                    case SPECIES_BOOMANDA:
                         if (mFlying) {
                             mTargetHeight = GetRandomHeight();
                         } else {
