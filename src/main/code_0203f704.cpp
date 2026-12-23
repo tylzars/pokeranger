@@ -28,7 +28,7 @@ u16 Pokemon::PickOtherAsTarget() {
         for (; other != NULL; other = other->mNext) {
             info = other->mListEntry;
             if (info != NULL) {
-                infoKind = info->mUnk_15;
+                infoKind = info->mTargetPointKind;
             } else {
                 infoKind = 0;
             }

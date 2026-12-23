@@ -89,15 +89,15 @@ TrialCommand *ExecTrialCommand(Trial *trial, TrialCommand *command) {
         case 11:
             if (command->mVariant == 16) {
                 trial->mUseTimer = TRUE;
-                trial->mUnk_2ec = 0;
+                trial->mTimeCountsUp = 0;
                 trial->mMap->SetTimeLimit(command->mArg1 * 60);
                 trial->mMap->SetTimeCountsUp(0);
             } else if (command->mVariant == 17) {
                 trial->mUseTimer = FALSE;
-                trial->mUnk_2ec = 0;
+                trial->mTimeCountsUp = 0;
             } else if (command->mVariant == 62) {
                 trial->mUseTimer = FALSE;
-                trial->mUnk_2ec = 1;
+                trial->mTimeCountsUp = 1;
                 trial->mMap->SetTimeLimit(command->mArg1 * 60);
                 trial->mMap->SetTimeCountsUp(1);
             }

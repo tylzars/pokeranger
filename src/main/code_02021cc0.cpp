@@ -2092,12 +2092,12 @@ void UpdateLineTouch(CaptureLine *line) {
     }
     if (line->mHeadIndex >= 0) {
         data_020f4724->mUnk_0b4.mSlideState = HP_GAUGE_SLIDE_PART_OUT;
-        if (data_020f4724->mUnk_208.mUnk_60 != -1) {
+        if (data_020f4724->mUnk_208.mShowMode != -1) {
             data_020f4724->mUnk_208.mUnk_61 = 3;
         }
     } else {
         data_020f4724->mUnk_0b4.mSlideState = HP_GAUGE_SLIDE_BACK;
-        if (data_020f4724->mUnk_208.mUnk_60 != -1) {
+        if (data_020f4724->mUnk_208.mShowMode != -1) {
             data_020f4724->mUnk_208.mUnk_61 = 1;
         }
     }

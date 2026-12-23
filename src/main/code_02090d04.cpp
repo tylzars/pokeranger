@@ -82,7 +82,7 @@ Vec3 InitYakumonoAbility(Yakumono *yakumono, Pokemon *pokemon) {
     Vec3 scale;
     Billboard *billboard;
     s32 i;
-    yakumono->mUnk_69c = pokemon->GetCharacterId();
+    yakumono->mAbilityPokemonId = pokemon->GetCharacterId();
     for (i = 0; i < 8; i++) {
         yakumono->mAbilityObjDescs[i] = pokemon->FindPokemonDataFileRefEntry(gCharacterObjDescNames[i]);
     }
@@ -96,13 +96,13 @@ Vec3 InitYakumonoAbility(Yakumono *yakumono, Pokemon *pokemon) {
     SetBillboardPosition(*yakumono->mSecondBillboard, *yakumono->GetPosition());
     yakumono->mSecondBillboard->mPaletteRow = pokemon->mPaletteRow;
     Vec3 userPosition = *yakumono->GetPosition();
-    if (yakumono->mUnk_69c == 47 || yakumono->mUnk_69c == 48) {
+    if (yakumono->mAbilityPokemonId == 47 || yakumono->mAbilityPokemonId == 48) {
         SetYakumonoAction(yakumono, 23);
         userPosition.z -= 0x1000;
-    } else if (yakumono->mUnk_69c == 96) {
+    } else if (yakumono->mAbilityPokemonId == 96) {
         SetYakumonoAction(yakumono, 28);
         userPosition.z -= 0x3000;
-    } else if (yakumono->mUnk_69c == 203) {
+    } else if (yakumono->mAbilityPokemonId == 203) {
         SetYakumonoAction(yakumono, 23);
         userPosition.z -= 0x1000;
     }
@@ -110,7 +110,7 @@ Vec3 InitYakumonoAbility(Yakumono *yakumono, Pokemon *pokemon) {
 }
 
 void StartYakumonoAbility(Yakumono *yakumono, Character *user) {
-    if (yakumono->mUnk_69c == 47 || yakumono->mUnk_69c == 48) {
+    if (yakumono->mAbilityPokemonId == 47 || yakumono->mAbilityPokemonId == 48) {
         SetYakumonoAction(yakumono, 24);
         user->SetPosition(yakumono->GetPosition());
         SetCharacterHidden(user, 1);
@@ -122,11 +122,11 @@ BOOL IsYakumonoAbilityDone(Yakumono *yakumono) {
 }
 
 void FinishYakumonoAbility(Yakumono *yakumono, Character *user) {
-    if (yakumono->mUnk_69c == 47 || yakumono->mUnk_69c == 48) {
+    if (yakumono->mAbilityPokemonId == 47 || yakumono->mAbilityPokemonId == 48) {
         SetAnim(&yakumono->mSecondBillboard->mAnim, yakumono->mSecondBillboard->mData, 1);
         SetYakumonoAction(yakumono, 27);
         SetCharacterHidden(user, 0);
-    } else if (yakumono->mUnk_69c == 96 || yakumono->mUnk_69c == 203) {
+    } else if (yakumono->mAbilityPokemonId == 96 || yakumono->mAbilityPokemonId == 203) {
         SetYakumonoAction(yakumono, 25);
     }
 }
@@ -185,7 +185,7 @@ BOOL Yakumono::IsTriggeredByPlayer() {
 }
 
 void Yakumono::SetHelpDoneScriptId(s32 scriptId) {
-    mUnk_504 = scriptId;
+    mHelpDoneScriptId = scriptId;
 }
 
 Vec3 Yakumono::func_02002434() {

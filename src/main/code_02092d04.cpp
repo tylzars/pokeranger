@@ -148,7 +148,7 @@ void Yakumono::func_020023b8() {
             if (mReaction->mAfterKind == YAKUMONO_AFTER_REMOVE) {
                 if (!IsSelfSpawning(this)) {
                     if (mObjectData != 0) {
-                        mObjectData->mUnk_04 = 5;
+                        mObjectData->mYakumonoStatus = 5;
                     }
                 }
                 mCharacterFlags = mCharacterFlags | 4;
@@ -162,7 +162,7 @@ void Yakumono::func_020023b8() {
             } else if (mReaction->mAfterKind == YAKUMONO_AFTER_REPLACE) {
                 MapObjectSpawnParams s;
                 if (mObjectData != 0) {
-                    mObjectData->mUnk_04 = 6;
+                    mObjectData->mYakumonoStatus = 6;
                     mObjectData->mYakumonoId = mReaction->mReplacementYakumonoId;
                 }
                 mCharacterFlags = mCharacterFlags | 4;
@@ -239,7 +239,7 @@ void Yakumono::func_020023b8() {
                         newPokemon->StartState15Ahead(GetDirectionAngle(mUnk_5d4[i].mUnk_18));
                     }
                     if (IsTriggeredByPlayer() != 0) {
-                        if (mReaction->mUnk_1f != 0) {
+                        if (mReaction->mStartsCapture != 0) {
                             ModeMgr *g = gModeMgr;
                             CaptureRequest e = g->MakeCaptureRequest(GetPosition(), newPokemon);
                             e.mPartyIndex = mPlayerIndex;
@@ -283,9 +283,9 @@ void Yakumono::func_020023b8() {
                 }
             }
             if (IsTriggeredByPlayer() != 0) {
-                gModeMgr->SetHelpMessage(mPlayerIndex, mReaction->mUnk_04, this, newYakumono, newPokemon);
-                if (mUnk_504 != 0) {
-                    gModeMgr->SetHelpDoneScript(mPlayerIndex, mUnk_504);
+                gModeMgr->SetHelpMessage(mPlayerIndex, mReaction->mReactionMessageId, this, newYakumono, newPokemon);
+                if (mHelpDoneScriptId != 0) {
+                    gModeMgr->SetHelpDoneScript(mPlayerIndex, mHelpDoneScriptId);
                 } else if (gMissionState != 0) {
                     s32 r2 = FindYakuHelpDoneScriptId(gMissionData, this);
                     if (r2 != 0) {

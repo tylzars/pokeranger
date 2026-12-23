@@ -58,7 +58,7 @@ s32 Yakumono::GetZukanNo() {
 
 s32 Yakumono::GetMapIconKind() {
     if (IsCharacterShownOnMap(this) != 0 && mListEntry != 0) {
-        switch (mListEntry->mUnk_1a) {
+        switch (mListEntry->mMapIconKind) {
             case 1:
                 if (mListEntry->mSpecies != 0) {
                     return 3;
@@ -80,7 +80,7 @@ s32 Yakumono::GetMapIconKind() {
 }
 
 BOOL Yakumono::HasMapIcon() {
-    if (mListEntry != 0 && mListEntry->mUnk_1a != 0) {
+    if (mListEntry != 0 && mListEntry->mMapIconKind != 0) {
         return TRUE;
     }
     return FALSE;
@@ -426,15 +426,15 @@ void RecordPlayerYakumonoReaction(Yakumono *yakumono, s32 partyIndex) {
 
 void func_020936cc(Yakumono *yakumono, s32 number) {
     if (number < 200) {
-        (&yakumono->mUnk_4d0)->Play(number);
+        (&yakumono->mFgmHandle)->Play(number);
     } else {
-        PlaySharedStream(&yakumono->mUnk_4f0, number, 1);
+        PlaySharedStream(&yakumono->mStreamSound, number, 1);
     }
 }
 
 void func_02093698(Yakumono *yakumono, s32 fadeFrames) {
-    (&yakumono->mUnk_4d0)->Stop(fadeFrames);
-    StopSharedStream(&yakumono->mUnk_4f0, fadeFrames);
+    (&yakumono->mFgmHandle)->Stop(fadeFrames);
+    StopSharedStream(&yakumono->mStreamSound, fadeFrames);
 }
 
 enum Unk020935ecA { Unk020935ecA_0 = 10000 };
@@ -462,6 +462,6 @@ void SetYakumonoVolumeByDistance(Yakumono *yakumono) {
         Unk020935ecA scale = Unk020935ecA_0;
         x = (x - 200) * 127 * scale / -1200000;
     }
-    (&yakumono->mUnk_4d0)->SetVolume(x);
+    (&yakumono->mFgmHandle)->SetVolume(x);
 }
 #pragma thumb on

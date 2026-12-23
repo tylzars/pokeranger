@@ -182,8 +182,8 @@ void UpdateCharacterVelocity(Character *character) {
                (*(s32 *) &character->mScriptThread != 0 || character->mScriptControl != 0)) {
         if (character->mScriptThread != NULL) {
             SetThreadOwnerAndExec(character->mScriptThread, character);
-            character->mMoveInputX = character->mScriptThread->mUnk_168;
-            character->mMoveInputY = character->mScriptThread->mUnk_16c;
+            character->mMoveInputX = character->mScriptThread->mMoveInputX;
+            character->mMoveInputY = character->mScriptThread->mMoveInputY;
         } else if (character->mScriptControl != NULL) {
             character->mScriptControl->func_v2(character);
             character->mMoveInputX = character->mScriptControl->func_v3();

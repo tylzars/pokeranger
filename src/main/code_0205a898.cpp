@@ -400,7 +400,7 @@ Character *SpawnYakumono(MapSpawnSlot *slot, s32 yakumonoId, s32 x, s32 z, Map *
     if (yakumonoId != 0) {
         record = FindMapObjectData(gMapObjectRecords, map->mMapId, slotId);
         if (record != NULL) {
-            if (record->mUnk_04 == 5) {
+            if (record->mYakumonoStatus == 5) {
                 return NULL;
             }
             if (record->mSpawnSlotId != -1) {

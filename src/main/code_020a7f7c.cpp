@@ -88,10 +88,10 @@ TrialCommand *ExecTrialMapCommands(Trial *trial, TrialCommand *command) {
                     }
                 } else if (command->mVariant == 32) {
                 } else if (command->mVariant == 33) {
-                    trial->mUnk_344 = command->mArg1;
+                    trial->mRemovedPerCut = command->mArg1;
                     trial->mIntervalCut = command->mArg2;
                     trial->mMinSpawnInterval = command->mArg3;
-                    trial->mUnk_370 = 0;
+                    trial->mCapturedSinceCutCount = 0;
                 } else if (command->mVariant == 34) {
                     if (command->mArg1 == 0) {
                         trial->mMap->DeleteAllTargets();

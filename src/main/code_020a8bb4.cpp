@@ -55,7 +55,7 @@ void InitTrialFields(Trial *trial) {
     trial->mHasMap = FALSE;
     trial->mKeepsBestResults = FALSE;
     trial->mUnk_2f5 = 0;
-    trial->mUnk_2e0 = 0xffff0000;
+    trial->mSoundSeqId = 0xffff0000;
     trial->mUseDemoPen = FALSE;
     trial->mUsedDemoPen = FALSE;
     trial->mArrow.mDrawFlags |= 1;
@@ -68,14 +68,14 @@ void InitTrialFields(Trial *trial) {
     }
     ClearRemovedRecords(trial);
     trial->mSpawnCount = 0;
-    trial->mUnk_36c = 0;
+    trial->mTrialCaptureCount = 0;
     trial->mLastPickGroup = NULL;
     trial->mSpawnGroup = NULL;
     trial->mSpawnInterval = 0;
-    trial->mUnk_344 = 0;
+    trial->mRemovedPerCut = 0;
     trial->mIntervalCut = 0;
     trial->mMinSpawnInterval = 0;
-    trial->mUnk_370 = 0;
+    trial->mCapturedSinceCutCount = 0;
     trial->mPendingHp = 0;
     trial->mHpTimer = 0;
     trial->mHpEffectOn = FALSE;
@@ -84,7 +84,7 @@ void InitTrialFields(Trial *trial) {
     trial->mStartHp = -1;
     trial->mStartTime = -1;
     trial->mPlayFrames = 0;
-    trial->mUnk_308 = 0;
+    trial->mCaptureCount = 0;
     trial->mUnk_2f6 = 0;
     trial->mEnding = FALSE;
     trial->mEndDone = FALSE;
@@ -116,7 +116,7 @@ Trial::Trial(TrialParams *params) : mRandom(7), mArrow(), mSound() {
         mStartTime = params->mCarriedProgress.mStartTime;
         mStartHp = params->mCarriedProgress.mStartHp;
         mPlayFrames = params->mCarriedProgress.mPlayFrames;
-        mUnk_308 = params->mCarriedProgress.mUnk_10;
+        mCaptureCount = params->mCarriedProgress.mUnk_10;
     }
     Unk020a8f84A commandsIndex = (Unk020a8f84A) params->mTrialId;
     mCommands = gTrialData->mTable[commandsIndex].mCommands;

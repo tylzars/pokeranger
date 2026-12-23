@@ -509,9 +509,9 @@ void RemoveInactiveCharacters(Trial *trial) {
         if ((character->mCharacterFlags & 0x10) == 0 && character->mKind != 3) {
             if (character->IsCaptured() != 0) {
                 AddRemovedRecord(trial, character, TRUE);
-                trial->mUnk_36c++;
-                trial->mUnk_308++;
-                trial->mUnk_370++;
+                trial->mTrialCaptureCount++;
+                trial->mCaptureCount++;
+                trial->mCapturedSinceCutCount++;
                 if (trial->mKeepsBestResults != 0 && character->GetWazaKind() == 7) {
                     s32 points = character->mExtraLoopCount - 1;
                     if (points > 0) {

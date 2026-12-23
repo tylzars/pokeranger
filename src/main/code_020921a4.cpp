@@ -71,7 +71,8 @@ void CheckYakumonoHits(Yakumono *yakumono) {
 }
 
 void Yakumono::UpdateAnim() {
-    if (mListEntry != NULL && mListEntry->mUnk_14 != 0 && mState == YAKUMONO_STATE_REST && IsInView() == FALSE) {
+    if (mListEntry != NULL && mListEntry->mAnimInViewOnly != 0 && mState == YAKUMONO_STATE_REST &&
+        IsInView() == FALSE) {
         return;
     }
     if (mObjDescs[mAnimation] == NULL) {

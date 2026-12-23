@@ -210,7 +210,7 @@ BOOL Yakumono::HasTargetPoint() {
     YakumonoListEntry *listData = mListEntry;
     int targetFlag;
     if (listData != NULL) {
-        targetFlag = listData->mUnk_15;
+        targetFlag = listData->mTargetPointKind;
     } else {
         targetFlag = 0;
     }

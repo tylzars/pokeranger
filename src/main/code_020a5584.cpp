@@ -274,17 +274,17 @@ void ScriptControlLookPlayer::func_v2(Character *ownerAddress) {
     if ((mCallCount & 1) != 0) {
         mMoveX = 0;
         mMoveY = 0;
-        mUnk_29 = 0;
+        mLookingAtPlayer = 0;
     } else {
         s32 i = FindNearestPlayerIndex(character->GetPosition(), 0x8000);
         if (i != 1) {
             SetCharacterHandle(&mTargetHandle, GetPlayerCharacter(&gGameData->mParties[i]));
             ControlTurnChar::func_v2(ownerAddress);
-            mUnk_29 = 1;
+            mLookingAtPlayer = 1;
         } else {
             mMoveX = 0;
             mMoveY = 0;
-            mUnk_29 = 0;
+            mLookingAtPlayer = 0;
         }
     }
 }

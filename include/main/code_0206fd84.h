@@ -70,7 +70,7 @@ class Unk020f4724C;
 struct FontHolder;
 class Unk0207890cB;
 class CaptureWinObj;
-struct Unk020ea5ccB;
+struct MenuFileButtonPosition;
 struct MenuFilePageLayout;
 struct MessageWindowMgr;
 struct WazaKindAnim;
@@ -108,18 +108,18 @@ class MenuSetUp;
 struct ZukanSortRow;
 class MenuFile;
 struct Unk0207e270A;
-struct Unk0207e270B;
+struct MenuYakumonoWazaKinds;
 struct Unk0207fe9cA;
 class MenuYakumono;
 class MenuPokemonNewEntry;
 struct Unk02082178A;
 struct MapIconPosition;
 class MenuPlayerNoMenu;
-struct Unk020e93a4;
+struct MenuCaptureColor;
 struct ClearCheckerRow;
 struct Unk02001af4;
 struct InputMgr;
-class Unk0208f8c8E;
+class HeapReuseFreedScope;
 
 typedef TouchObj UnkStruct_0208fffc;
 
@@ -180,7 +180,7 @@ extern MenuMgr *data_020f4724;
 
 typedef struct Unk020701d0 {
     /* 00 */ u8 pad_00[0xa8];
-    /* a8 */ void *mUnk_a8;
+    /* a8 */ void *mPicture;
 } Unk020701d0;
 
 void func_020701d0(MenuMgr *p, s32 q, s32 r);
@@ -342,16 +342,16 @@ struct YakumonoZukanEntry {
     /* 06 */ s16 mPictureOffsetY;
 };
 
-struct Unk020ea5ccB {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ s16 mUnk_02;
+struct MenuFileButtonPosition {
+    /* 00 */ s16 mX;
+    /* 02 */ s16 mY;
 };
 
 struct MenuFilePageLayout {
     /* 00 */ u32 mUnk_00;
     /* 04 */ u8 mButtonCount;
     /* 05 */ u8 pad_05[0x3];
-    /* 08 */ Unk020ea5ccB *mButtonPositions;
+    /* 08 */ MenuFileButtonPosition *mButtonPositions;
     /* 0c */ u32 *mButtonTextIds;
 };
 
@@ -474,15 +474,15 @@ public:
     class ArrowObj : public TouchObj {
     public:
         ArrowObj(u16 a) : TouchObj(a) {
-            mUnk_6c = 0;
+            mRestAnimId = 0;
         }
         ArrowObj(ArrowObj &a) : TouchObj(a) {
-            mUnk_6c = a.mUnk_6c;
+            mRestAnimId = a.mRestAnimId;
         }
         virtual ~ArrowObj() {}
         virtual void UpdateObj();
 
-        /* 6c */ s32 mUnk_6c;
+        /* 6c */ s32 mRestAnimId;
     };
 
     ScrollBarBase(s32 a) : mUnk_04() {
@@ -624,7 +624,7 @@ public:
     /* 3c */ void *mUnk_3c;
     /* 40 */ u8 *mUnk_40;
     /* 44 */ Obj *mUnk_44[7];
-    /* 60 */ signed char mUnk_60;
+    /* 60 */ signed char mShowMode;
     /* 61 */ u8 mUnk_61;
     /* 62 */ s16 mUnk_62;
     /* 64 */ s16 mUnk_64;
@@ -632,7 +632,7 @@ public:
 
 class MenuBase : public ModeFade {
 public:
-    MenuBase(const Unk020737c8D &a) : mUnk_0014(a), mUnk_0038(0), mUnk_003c(0), mUnk_0040(0) {}
+    MenuBase(const Unk020737c8D &a) : mUnk_0014(a), mSkipsFadeOut(0), mFadeFrameCount(0), mUnk_0040(0) {}
     virtual ~MenuBase() {}
     virtual s32 UpdateMenu() = 0;
     virtual void DrawMenu() = 0;
@@ -688,8 +688,8 @@ public:
 
     /* 04 */ HSN::FgmHandle mUnk_0004;
     /* 14 */ Unk020737c8D mUnk_0014;
-    /* 38 */ s32 mUnk_0038;
-    /* 3c */ s32 mUnk_003c;
+    /* 38 */ s32 mSkipsFadeOut;
+    /* 3c */ s32 mFadeFrameCount;
     /* 40 */ u16 mUnk_0040;
 };
 
@@ -844,7 +844,7 @@ public:
         return 3;
     }
 
-    /* 4516 */ u8 mUnk_4516[0x802];
+    /* 4516 */ u8 mToumeiScreenMap[0x802];
     /* 4d18 */ void *mToumeiFile;
     /* 4d1c */ Bg mToumeiBg;
     /* 4d44 */ SaveMessageTask *mSaveTask;
@@ -860,7 +860,7 @@ struct Unk0208eb20B {
     /* 00 */ u8 *mUnk_00;
     /* 04 */ u8 *mUnk_04;
     /* 08 */ u8 mUnk_08;
-    /* 09 */ u8 mUnk_09;
+    /* 09 */ u8 mPriority;
 };
 
 void func_0208eb20(UnkStruct_0208eebc *a, s32 b);
@@ -891,7 +891,7 @@ public:
         mUnk_0c90 = 0;
         mUnk_0c94 = 0;
         mUnk_0c98 = 0;
-        mUnk_0c9c = 0;
+        mKind = 0;
         mUnk_0ca0 = 0;
         mUnk_0ca4 = 0;
         mUnk_0ca8 = 0;
@@ -911,7 +911,7 @@ public:
         mUnk_0c90 = 0;
         mUnk_0c94 = 0;
         mUnk_0c98 = 0;
-        mUnk_0c9c = 0;
+        mKind = 0;
         mUnk_0ca0 = 0;
         mUnk_0ca4 = 0;
         mUnk_0ca8 = 0;
@@ -938,7 +938,7 @@ public:
     /* c90 */ Obj *mUnk_0c90;
     /* c94 */ Obj *mUnk_0c94;
     /* c98 */ s32 mUnk_0c98;
-    /* c9c */ u8 mUnk_0c9c;
+    /* c9c */ u8 mKind;
     /* ca0 */ s32 mUnk_0ca0;
     /* ca4 */ s32 mUnk_0ca4;
     /* ca8 */ u16 mUnk_0ca8;
@@ -967,7 +967,7 @@ public:
         return 4;
     }
 
-    /* 4516 */ u8 mUnk_4516[0x802];
+    /* 4516 */ u8 mToumeiScreenMap[0x802];
     /* 4d18 */ void *mToumeiFile;
     /* 4d1c */ Bg mToumeiBg;
     /* 4d44 */ u8 mStarted;
@@ -992,7 +992,7 @@ public:
     /* 1c80 */ BgDesc *mWorldMap2BgDesc;
     /* 1c84 */ void *mMapIconFile;
     /* 1c88 */ Obj *mMapIconObjs[22];
-    /* 1ce0 */ u8 mUnk_1ce0[0x804];
+    /* 1ce0 */ u8 mToumeiScreenMap[0x804];
 };
 
 struct UnkStruct_020ea990 {
@@ -1001,7 +1001,7 @@ struct UnkStruct_020ea990 {
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
-    /* 14 */ u8 mUnk_14;
+    /* 14 */ u8 mShadowAnimId;
     /* 15 */ u8 mUnk_15;
     /* 16 */ u8 mUnk_16;
     /* 17 */ u8 mUnk_17;
@@ -1159,7 +1159,7 @@ class MenuRankingBase : public MenuBase {
 public:
     MenuRankingBase(const Unk020737c8D &a)
         : MenuBase(a), mBgFile(0), mBackBgFile(0), mBg(0), mBackBg(0), mMenuIcons(0, 2), mUnk_4808(0), mChoice(-1),
-          mUnk_4810(0), mFirstDrawPending(1) {}
+          mTouchDisabled(0), mFirstDrawPending(1) {}
     virtual ~MenuRankingBase();
     s32 GetRankingIconInput(u16 a, u16 b);
     virtual s32 UpdateMenu();
@@ -1185,7 +1185,7 @@ public:
     /* 4798 */ UnkStruct_0208eebc mMenuIcons;
     /* 4808 */ s32 mUnk_4808;
     /* 480c */ s32 mChoice;
-    /* 4810 */ u8 mUnk_4810;
+    /* 4810 */ u8 mTouchDisabled;
     /* 4811 */ u8 mFirstDrawPending;
     /* 4812 */ u8 pad_4812[2];
 };
@@ -1654,8 +1654,8 @@ struct Unk0207e270A {
     /* 00 */ s16 mUnk_00[4];
 };
 
-struct Unk0207e270B {
-    /* 00 */ u8 mUnk_00[4];
+struct MenuYakumonoWazaKinds {
+    /* 00 */ u8 mWazaKinds[4];
 };
 
 struct Unk0207fe9cA {
@@ -1922,9 +1922,9 @@ void func_0208e458(CursorObjBase *a);
 void func_0208e468(CursorObjBase *a, s16 b, s16 c, u8 d, s16 e);
 void func_0208e6e0(UnkStruct_0208e818 *a, s16 b, s16 c);
 
-struct Unk020e93a4 {
-    /* 00 */ s8 mUnk_00;
-    /* 01 */ s8 mUnk_01;
+struct MenuCaptureColor {
+    /* 00 */ s8 mFileIndex;
+    /* 01 */ s8 mPaletteIndex;
 };
 
 struct ClearCheckerRow {
@@ -2131,18 +2131,18 @@ typedef struct MenuMgr : public ModeFade {
     /* 2dd */ signed char mDictionaryScroll;
 } MenuMgr;
 
-class Unk0208f8c8E {
+class HeapReuseFreedScope {
 public:
-    Unk0208f8c8E() {
-        mUnk_00 = gHeapMgr->mCurrentHeap;
-        mUnk_04 = 1;
+    HeapReuseFreedScope() {
+        mHeap = gHeapMgr->mCurrentHeap;
+        mReuseFreedOnExit = 1;
     }
-    ~Unk0208f8c8E() {
-        mUnk_00->mReuseFreed = mUnk_04;
+    ~HeapReuseFreedScope() {
+        mHeap->mReuseFreed = mReuseFreedOnExit;
     }
 
-    /* 0x00 */ HSN::HeapExpBase *mUnk_00;
-    /* 0x04 */ u8 mUnk_04;
+    /* 0x00 */ HSN::HeapExpBase *mHeap;
+    /* 0x04 */ u8 mReuseFreedOnExit;
 };
 
 #define APPEND_TEXT_LIMIT 100

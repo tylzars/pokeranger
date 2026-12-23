@@ -531,7 +531,7 @@ void ExecScriptThreadWrapper(ScriptThread *thread) {
 
 // A command that does not return 3 is rewound by its two bytes and run again on the next call
 void ExecScriptThread(ScriptThread *thread) {
-    s32 step = thread->mUnk_10;
+    s32 step = thread->mCommandStep;
     while (thread->mWaitTimer == 0) {
         u8 opcode = *thread->mPc++;
         if (opcode != SCRIPT_OPCODE_COMMAND) {
@@ -548,7 +548,7 @@ void ExecScriptThread(ScriptThread *thread) {
             }
         }
     }
-    thread->mUnk_10 = step;
+    thread->mCommandStep = step;
     if (thread->mWaitTimer != 0) {
         thread->mWaitTimer--;
     }
@@ -556,16 +556,16 @@ void ExecScriptThread(ScriptThread *thread) {
 
 void ScriptThread::ScriptAllocLocals() {
     s32 frameBase = mFrameBase;
-    mUnk_fc[++mCallStackTop] = frameBase;
+    mCallStack[++mCallStackTop] = frameBase;
     mFrameBase = mFrameBase - *mPc++;
 }
 
 void ScriptThread::ScriptReturn() {
-    mFrameBase = mUnk_fc[mCallStackTop--];
+    mFrameBase = mCallStack[mCallStackTop--];
     if (mCallStackTop != -1) {
-        mCodeSize = mUnk_fc[mCallStackTop--];
-        mCode = (u8 *) mUnk_fc[mCallStackTop--];
-        mPc = (u8 *) mUnk_fc[mCallStackTop--];
+        mCodeSize = mCallStack[mCallStackTop--];
+        mCode = (u8 *) mCallStack[mCallStackTop--];
+        mPc = (u8 *) mCallStack[mCallStackTop--];
     } else {
         mWaitTimer = 1;
     }
@@ -593,7 +593,7 @@ void ScriptThread::ScriptPushWord() {
 }
 
 void ScriptThread::ScriptPushLocal() {
-    s32 value = mUnk_84[mFrameBase + *mPc++];
+    s32 value = mVariables[mFrameBase + *mPc++];
     mStack[++mStackTop] = value;
 }
 
@@ -603,7 +603,7 @@ void ScriptThread::ScriptPop() {
 
 void ScriptThread::ScriptPopToLocal() {
     s32 value = mStack[mStackTop--];
-    mUnk_84[mFrameBase + *mPc++] = value;
+    mVariables[mFrameBase + *mPc++] = value;
 }
 
 u32 ReadScriptByte(ScriptThread *thread) {
@@ -654,17 +654,17 @@ void ScriptThread::ScriptJumpIfZero() {
 
 void ScriptThread::ScriptPushSwitch() {
     s32 value = mStack[mStackTop--];
-    mUnk_140[++mSwitchStackTop] = value << 1;
+    mSwitchStack[++mSwitchStackTop] = value << 1;
 }
 
 // The switch entry is the value times 2, bit 0 set once a case matched
 void ScriptThread::ScriptCaseByte() {
     s32 caseValue = ReadScriptByte(this);
-    s32 entry = mUnk_140[mSwitchStackTop];
+    s32 entry = mSwitchStack[mSwitchStackTop];
     if ((entry & 1) == 0) {
         if (caseValue == entry >> 1) {
             mStack[++mStackTop] = 1;
-            mUnk_140[mSwitchStackTop] |= 1;
+            mSwitchStack[mSwitchStackTop] |= 1;
             return;
         }
         mStack[++mStackTop] = 0;
@@ -675,11 +675,11 @@ void ScriptThread::ScriptCaseByte() {
 
 void ScriptThread::ScriptCaseHalf() {
     s32 caseValue = ReadScriptHalf(this);
-    s32 entry = mUnk_140[mSwitchStackTop];
+    s32 entry = mSwitchStack[mSwitchStackTop];
     if ((entry & 1) == 0) {
         if (caseValue == entry >> 1) {
             mStack[++mStackTop] = 1;
-            mUnk_140[mSwitchStackTop] |= 1;
+            mSwitchStack[mSwitchStackTop] |= 1;
             return;
         }
         mStack[++mStackTop] = 0;
@@ -690,11 +690,11 @@ void ScriptThread::ScriptCaseHalf() {
 
 void ScriptThread::ScriptCaseWord() {
     s32 caseValue = ReadScriptWord(this);
-    s32 entry = mUnk_140[mSwitchStackTop];
+    s32 entry = mSwitchStack[mSwitchStackTop];
     if ((entry & 1) == 0) {
         if (caseValue == entry >> 1) {
             mStack[++mStackTop] = 1;
-            mUnk_140[mSwitchStackTop] |= 1;
+            mSwitchStack[mSwitchStackTop] |= 1;
             return;
         }
         mStack[++mStackTop] = 0;
@@ -709,11 +709,11 @@ void ScriptThread::ScriptPopSwitch() {
 
 void ScriptThread::ScriptCall() {
     s32 returnPos = (s32) mPc + 4;
-    mUnk_fc[++mCallStackTop] = returnPos;
+    mCallStack[++mCallStackTop] = returnPos;
     s32 codeStart = (s32) mCode;
-    mUnk_fc[++mCallStackTop] = codeStart;
+    mCallStack[++mCallStackTop] = codeStart;
     s32 codeSize = mCodeSize;
-    mUnk_fc[++mCallStackTop] = codeSize;
+    mCallStack[++mCallStackTop] = codeSize;
     mCode = (u8 *) ReadScriptWord(this);
     mPc = mCode;
     mCodeSize = ReadScriptWord(this) + 4;
@@ -3509,7 +3509,7 @@ s32 ScriptThread::ScriptExecCapture(s32) {
         }
         case 4: {
             s32 x = mStack[mStackTop--];
-            gScriptMgr->mUnk_458 = x;
+            gScriptMgr->mEncountTextId = x;
             ++mStackTop;
             mStack[mStackTop] = 0;
             break;
@@ -3517,21 +3517,21 @@ s32 ScriptThread::ScriptExecCapture(s32) {
         case 5: {
             Character *p = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
             if (p != NULL) {
-                gScriptMgr->mUnk_460 = p->GetSpeciesNo();
+                gScriptMgr->mEncountPokemonId = p->GetSpeciesNo();
             }
             mStack[++mStackTop] = 0;
             break;
         }
         case 6: {
             s32 x = mStack[mStackTop--];
-            gScriptMgr->mUnk_464 = x;
+            gScriptMgr->mCaptureSeqId = x;
             ++mStackTop;
             mStack[mStackTop] = 0;
             break;
         }
         case 7: {
             s32 x = mStack[mStackTop--];
-            gScriptMgr->mUnk_468 = x;
+            gScriptMgr->mEncountKind = x;
             ++mStackTop;
             mStack[mStackTop] = 0;
             break;
@@ -3544,7 +3544,7 @@ s32 ScriptThread::ScriptExecCapture(s32) {
         }
         case 9: {
             s32 x = mStack[mStackTop--];
-            gScriptMgr->mUnk_45c = x;
+            gScriptMgr->mClearMessageId = x;
             ++mStackTop;
             mStack[mStackTop] = 0;
             break;
@@ -3715,11 +3715,11 @@ s32 ScriptThread::ScriptExecMisc(s32 isResumed) {
             mStack[++mStackTop] = 0;
             break;
         case 12:
-            if (gScriptMgr->mUnk_2c == 0) {
-                gScriptMgr->mUnk_2c = RandomBelow(&gMapMgr->mRandom, 0x00010000);
+            if (gScriptMgr->mRandomValue == 0) {
+                gScriptMgr->mRandomValue = RandomBelow(&gMapMgr->mRandom, 0x00010000);
             }
             {
-                s32 v = gScriptMgr->mUnk_2c;
+                s32 v = gScriptMgr->mRandomValue;
                 mStack[++mStackTop] = v;
             }
             break;
@@ -3754,11 +3754,11 @@ s32 ScriptThread::ScriptExecMisc(s32 isResumed) {
             mStack[++mStackTop] = GetScriptPlayStat(mStack[mStackTop--]);
             break;
         case 17:
-            mUnk_164 = mStack[mStackTop--];
+            mParamBase = mStack[mStackTop--];
             mStack[++mStackTop] = 0;
             break;
         case 18: {
-            s32 v = GetScriptParam(mScriptMgr, mUnk_164 + mStack[mStackTop--]);
+            s32 v = GetScriptParam(mScriptMgr, mParamBase + mStack[mStackTop--]);
             mStack[++mStackTop] = v;
             break;
         }
@@ -5271,11 +5271,11 @@ BOOL AddPokemonEntryOrReset(ScriptMgr *mgr, s32 characterId) {
             mgr->mPokemonEntries[i] = -1;
         }
         mgr->mCaptureFlags = 0;
-        mgr->mUnk_458 = 0;
-        mgr->mUnk_45c = 0;
-        mgr->mUnk_460 = 0;
-        mgr->mUnk_464 = 0;
-        mgr->mUnk_468 = -1;
+        mgr->mEncountTextId = 0;
+        mgr->mClearMessageId = 0;
+        mgr->mEncountPokemonId = 0;
+        mgr->mCaptureSeqId = 0;
+        mgr->mEncountKind = -1;
         return TRUE;
     }
     return FALSE;
@@ -5312,11 +5312,11 @@ void RequestListedCapture(ScriptMgr *mgr, s32 partyIndex, s32 c, s32 d) {
     CaptureRequest request = g->MakeCaptureRequest(&v, 0);
     request.mPartyIndex = partyIndex;
     request.mPokemonCount = entryCount;
-    request.mEncountTextId = mgr->mUnk_458;
-    request.mClearMessageId = mgr->mUnk_45c;
-    request.mEncountPokemonId = mgr->mUnk_460;
-    request.mCaptureSeqId = mgr->mUnk_464;
-    if (mgr->mUnk_468 == -1) {
+    request.mEncountTextId = mgr->mEncountTextId;
+    request.mClearMessageId = mgr->mClearMessageId;
+    request.mEncountPokemonId = mgr->mEncountPokemonId;
+    request.mCaptureSeqId = mgr->mCaptureSeqId;
+    if (mgr->mEncountKind == -1) {
         if (leader->GetCharacterId() == 1) {
             request.mEncountKind = 0;
         }
@@ -5324,7 +5324,7 @@ void RequestListedCapture(ScriptMgr *mgr, s32 partyIndex, s32 c, s32 d) {
             request.mEncountKind = 1;
         }
     } else {
-        request.mEncountKind = mgr->mUnk_468;
+        request.mEncountKind = mgr->mEncountKind;
     }
     if (c != 0) {
         request.mCaptureMapId = c;
@@ -5438,7 +5438,7 @@ ScriptMgr *InitScriptMgr(ScriptMgr *a, s32 b, s32 c) {
     a->mParamData = NULL;
     a->mParams = NULL;
     a->mScriptCount = 0;
-    a->mUnk_2c = 0;
+    a->mRandomValue = 0;
     gScriptMgr = a;
     ClearMapPoints(a);
     v = c;
@@ -5520,11 +5520,11 @@ ScriptMgr *InitScriptMgr(ScriptMgr *a, s32 b, s32 c) {
         a->mPokemonEntries[j] = -1;
     }
     a->mCaptureFlags = 0;
-    a->mUnk_458 = 0;
-    a->mUnk_45c = 0;
-    a->mUnk_460 = 0;
-    a->mUnk_464 = 0;
-    a->mUnk_468 = -1;
+    a->mEncountTextId = 0;
+    a->mClearMessageId = 0;
+    a->mEncountPokemonId = 0;
+    a->mCaptureSeqId = 0;
+    a->mEncountKind = -1;
     return a;
 }
 

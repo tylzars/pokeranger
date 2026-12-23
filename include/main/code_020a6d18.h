@@ -29,6 +29,6 @@ typedef struct TrialGroupEntry {
     /* 02 */ u16 mSpecies;
     /* 04 */ u8 pad_04[0x2];
     /* 06 */ u16 mWeight;
-    /* 08 */ s16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
+    /* 08 */ s16 mTimeBonusSeconds;
+    /* 0a */ u16 mScore;
 } TrialGroupEntry;

@@ -57,9 +57,9 @@ void ResetTrial(Trial *trial) {
     }
     trial->mNextCommand = trial->mCommands;
     trial->mUseTimer = FALSE;
-    trial->mUnk_2ec = FALSE;
+    trial->mTimeCountsUp = FALSE;
     trial->mUseHp = FALSE;
-    trial->mUnk_2ee = FALSE;
+    trial->mIcon19Allowed = FALSE;
     trial->mSucceeded = FALSE;
     trial->mFailed = FALSE;
     trial->mEndRequested = FALSE;
@@ -82,8 +82,8 @@ s32 PickGroupEntries(Trial *trial, TrialGroup *group, TrialSpawnPick *picks, s32
         // when every entry is asked for, take them all and draw the rest
         for (i = 0; i < group->mEntryCount; i++) {
             picks[i].mSpecies = group->mEntries[i].mSpecies;
-            picks[i].mUnk_04 = group->mEntries[i].mUnk_0a;
-            picks[i].mUnk_08 = group->mEntries[i].mUnk_08;
+            picks[i].mUnk_04 = group->mEntries[i].mScore;
+            picks[i].mUnk_08 = group->mEntries[i].mTimeBonusSeconds;
         }
         PickGroupEntries(trial, group, picks + group->mEntryCount, count - group->mEntryCount);
     } else {
@@ -104,8 +104,8 @@ s32 PickGroupEntries(Trial *trial, TrialGroup *group, TrialSpawnPick *picks, s32
                 }
             }
             picks[pickIndex].mSpecies = entries[j].mSpecies;
-            picks[pickIndex].mUnk_04 = entries[j].mUnk_0a;
-            picks[pickIndex].mUnk_08 = entries[j].mUnk_08;
+            picks[pickIndex].mUnk_04 = entries[j].mScore;
+            picks[pickIndex].mUnk_08 = entries[j].mTimeBonusSeconds;
             taken[j] = TRUE;
             weightLeft -= entries[j].mWeight;
         }
@@ -150,8 +150,8 @@ s32 PickUnusedGroupEntries(Trial *trial, TrialGroup *group, TrialSpawnPick *pick
             if (trial->mUsedEntries[unused[j]] == 0) {
                 trial->mUsedEntries[unused[j]] = TRUE;
                 picks[count].mSpecies = entries[j].mSpecies;
-                picks[count].mUnk_04 = entries[j].mUnk_0a;
-                picks[count].mUnk_08 = entries[j].mUnk_08;
+                picks[count].mUnk_04 = entries[j].mScore;
+                picks[count].mUnk_08 = entries[j].mTimeBonusSeconds;
                 count++;
             }
         }
@@ -170,8 +170,8 @@ s32 PickUnusedGroupEntries(Trial *trial, TrialGroup *group, TrialSpawnPick *pick
             entryCount = unused[j];
             entry = &entries[entryCount];
             picks[i].mSpecies = entry->mSpecies;
-            picks[i].mUnk_04 = entry->mUnk_0a;
-            picks[i].mUnk_08 = entry->mUnk_08;
+            picks[i].mUnk_04 = entry->mScore;
+            picks[i].mUnk_08 = entry->mTimeBonusSeconds;
             weightSum -= entry->mWeight;
             trial->mUsedEntries[entryCount] = TRUE;
         }
@@ -258,9 +258,9 @@ void UpdateTrialSpawns(Trial *trial) {
             }
         }
     }
-    if (trial->mUnk_344 != 0) {
-        if (trial->mUnk_370 >= trial->mUnk_344) {
-            trial->mUnk_370 -= trial->mUnk_344;
+    if (trial->mRemovedPerCut != 0) {
+        if (trial->mCapturedSinceCutCount >= trial->mRemovedPerCut) {
+            trial->mCapturedSinceCutCount -= trial->mRemovedPerCut;
             trial->mSpawnInterval -= trial->mIntervalCut;
             if (trial->mSpawnInterval < trial->mMinSpawnInterval) {
                 trial->mSpawnInterval = trial->mMinSpawnInterval;
@@ -358,7 +358,7 @@ BOOL UpdateTrialConditions(Trial *trial) {
                 }
                 break;
             case 2:
-                met = trial->mUnk_36c >= condition->mCommand.mArg1 ? 1 : 0;
+                met = trial->mTrialCaptureCount >= condition->mCommand.mArg1 ? 1 : 0;
                 if ((negated ^ met) != 0) {
                     newlyMet = TRUE;
                     condition->mMet = TRUE;

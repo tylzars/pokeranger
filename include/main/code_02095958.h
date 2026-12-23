@@ -6,7 +6,7 @@ struct SaveData;
 
 struct YakumonoObjectData {
     /* 00 */ s32 mYakumonoId;
-    /* 04 */ s32 mUnk_04;
+    /* 04 */ s32 mYakumonoStatus;
     /* 08 */ s16 mSpawnSlotId;
 };
 

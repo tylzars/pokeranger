@@ -6708,7 +6708,7 @@ s32 UpdateFieldPlayer(FieldPlayer *a) {
             } else {
                 if (IsSubScreenFadedOut(a->mModeField) != 0) {
                     a->mTrialResult.mScore = a->mTrial->mScore;
-                    a->mTrialResult.mUnk_08 = a->mTrial->mUnk_308;
+                    a->mTrialResult.mUnk_08 = a->mTrial->mCaptureCount;
                     a->mTrialResult.mPlayFrames = a->mTrial->mPlayFrames;
                     a->mTrialTime = GetTrialTime(a->mTrial);
                 }
@@ -6750,7 +6750,7 @@ s32 UpdateFieldPlayer(FieldPlayer *a) {
             SetPriorityLimit(*a->mModeField, gGameData->mPlayerInputIndices[a->mPlayerIndex], 7);
             if (a->mTrialResult.mKeepsBestResults != 0) {
                 a->mTrialResult.mScore = a->mTrial->mScore;
-                a->mTrialResult.mUnk_08 = a->mTrial->mUnk_308;
+                a->mTrialResult.mUnk_08 = a->mTrial->mCaptureCount;
                 a->mTrialResult.mPlayFrames = a->mTrial->mPlayFrames;
                 a->mTrialTime = GetTrialTime(a->mTrial);
             }
@@ -6806,7 +6806,7 @@ s32 UpdateFieldPlayer(FieldPlayer *a) {
             a->mTrialParams.mCarriedProgress.mPlayFrames = a->mTrial->mPlayFrames;
             a->mTrialParams.mCarriedProgress.mStartHp = a->mModeField->mMenuMgr->mUnk_204;
             a->mTrialParams.mCarriedProgress.mScore = a->mTrial->mScore;
-            a->mTrialParams.mCarriedProgress.mUnk_10 = a->mTrial->mUnk_308;
+            a->mTrialParams.mCarriedProgress.mUnk_10 = a->mTrial->mCaptureCount;
             if (a->mTrial->mUsedDemoPen == 0) {
                 q = GetTrialMap(a->mTrial);
                 AddTrialMapStat(gPlayStats, q);
@@ -6837,7 +6837,7 @@ s32 UpdateFieldPlayer(FieldPlayer *a) {
             }
             if (a->mTrialResult.mKeepsBestResults != 0) {
                 a->mTrialResult.mScore = a->mTrial->mScore;
-                a->mTrialResult.mUnk_08 = a->mTrial->mUnk_308;
+                a->mTrialResult.mUnk_08 = a->mTrial->mCaptureCount;
                 a->mTrialResult.mPlayFrames = a->mTrial->mPlayFrames;
                 a->mTrialTime = GetTrialTime(a->mTrial);
                 SetStat(gPlayStats, 0x11200014, a->mTrialResult.mScore);
@@ -8026,7 +8026,7 @@ void FieldPlayer::StartCapture() {
     func_02070798(mModeField->mMenuMgr, gGameData->mKeyLayout);
     func_020707e8(mModeField->mMenuMgr);
     mModeField->mMenuMgr->mUnk_0b4.mSlideState = HP_GAUGE_SLIDE_BACK;
-    if (mModeField->mMenuMgr->mUnk_208.mUnk_60 != -1) {
+    if (mModeField->mMenuMgr->mUnk_208.mShowMode != -1) {
         mModeField->mMenuMgr->mUnk_208.mUnk_61 = 1;
     }
     mModeField->SetupCaptureMenuButtons(mPlayerIndex);
@@ -10463,7 +10463,7 @@ void FieldPlayer::AddTrialScore(s32 score) {
 
 s32 FieldPlayer::GetTrialRemovedCount() {
     if ((u32) (mState - FIELD_PLAYER_STATE_TRIAL_FADE_IN) <= 3 && mTrial != NULL) {
-        return mTrial->mUnk_308;
+        return mTrial->mCaptureCount;
     }
     if (mTrialResult.mKeepsBestResults != 0) {
         return mTrialResult.mUnk_08;
@@ -10705,7 +10705,7 @@ void FieldPlayer::CreateTrial() {
     r7 = gModeMgr->GetSoundSeqId();
     mTrial = new Trial(&mTrialParams);
     StartTrial(mTrial);
-    r4 = mTrial->mUnk_2e0;
+    r4 = mTrial->mSoundSeqId;
     if (gTrialData->mTable[entryOffset].mUnk_0a != 0) {
         switch (gTrialData->mTable[entryOffset].mUnk_0a) {
             case 1:
@@ -10960,7 +10960,7 @@ void EncountWipe::Update() {
         map->mFgmFadeState = 2;
         map->mFgmFadeTimer = 20;
         data_020f4724->mUnk_0b4.mSlideState = HP_GAUGE_SLIDE_OUT;
-        if (data_020f4724->mUnk_208.mUnk_60 != -1) {
+        if (data_020f4724->mUnk_208.mShowMode != -1) {
             data_020f4724->mUnk_208.mUnk_61 = 3;
         }
     }

@@ -34,16 +34,16 @@ struct ScriptMgr : public NodeList {
     /* 0x20 */ void *mParamData;
     /* 0x24 */ s32 *mParams;
     /* 0x28 */ s32 mScriptCount;
-    /* 0x2c */ s32 mUnk_2c;
-    /* 0x30 */ MapPoint mUnk_30[0x80];
-    /* 0x430 */ s32 mUnk_430;
+    /* 0x2c */ s32 mRandomValue;
+    /* 0x30 */ MapPoint mPoints[0x80];
+    /* 0x430 */ s32 mNextPointIndex;
     /* 0x434 */ s32 mPokemonEntries[8];
     /* 0x454 */ s32 mCaptureFlags;
-    /* 0x458 */ s32 mUnk_458;
-    /* 0x45c */ s32 mUnk_45c;
-    /* 0x460 */ s32 mUnk_460;
-    /* 0x464 */ s32 mUnk_464;
-    /* 0x468 */ s16 mUnk_468;
+    /* 0x458 */ s32 mEncountTextId;
+    /* 0x45c */ s32 mClearMessageId;
+    /* 0x460 */ s32 mEncountPokemonId;
+    /* 0x464 */ s32 mCaptureSeqId;
+    /* 0x468 */ s16 mEncountKind;
     /* 0x46a */ u8 pad_46a[0x2];
 };
 
@@ -65,7 +65,8 @@ class MessageWindow;
 
 struct ScriptThread {
     ScriptThread(ScriptMgr *a, s32 b)
-        : mPrev(0), mNext(0), mScriptMgr(a), mThreadNo(b), mPartyIndex(0), mUnk_164(0), mUnk_168(0), mUnk_16c(0) {
+        : mPrev(0), mNext(0), mScriptMgr(a), mThreadNo(b), mPartyIndex(0), mParamBase(0), mMoveInputX(0),
+          mMoveInputY(0) {
         mMessageWidth = 0;
         mMessageLines = 0;
         mMessageWindow = 0;
@@ -342,7 +343,7 @@ struct ScriptThread {
     /* 004 */ ScriptThread *mNext;
     /* 008 */ ScriptMgr *mScriptMgr;
     /* 00c */ u32 mRunByMgr;
-    /* 010 */ s32 mUnk_10;
+    /* 010 */ s32 mCommandStep;
     /* 014 */ u8 *mPc;
     /* 018 */ u8 pad_018[4];
     /* 01c */ u8 *mCode;
@@ -352,17 +353,17 @@ struct ScriptThread {
     /* 02c */ s32 mUnk_2c;
     /* 030 */ s32 mFrameBase;
     /* 034 */ s32 mStack[20];
-    /* 084 */ s32 mUnk_84[30];
-    /* 0fc */ s32 mUnk_fc[16];
+    /* 084 */ s32 mVariables[30];
+    /* 0fc */ s32 mCallStack[16];
     /* 13c */ s32 mCallStackTop;
-    /* 140 */ s32 mUnk_140[4];
+    /* 140 */ s32 mSwitchStack[4];
     /* 150 */ s32 mSwitchStackTop;
     /* 154 */ ThreadOwnerRef mOwner;
     /* 15c */ s32 mThreadNo;
     /* 160 */ s32 mPartyIndex;
-    /* 164 */ s32 mUnk_164;
-    /* 168 */ s32 mUnk_168;
-    /* 16c */ s32 mUnk_16c;
+    /* 164 */ s32 mParamBase;
+    /* 168 */ s32 mMoveInputX;
+    /* 16c */ s32 mMoveInputY;
     /* 170 */ MapFgmHandle mMapFgm;
     /* 190 */ MessageWindow *mMessageWindow;
     /* 194 */ u8 mMessagePosition;

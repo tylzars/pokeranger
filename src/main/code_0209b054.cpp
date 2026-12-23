@@ -33,7 +33,7 @@ Vec3 GetMapPointPosition(ScriptMgr *mgr, s32 pointId) {
     index = pointId - MAP_POINT_ID_BASE;
     SetVec(&pos, 0, 0, 0);
     mapMgr = gMapMgr;
-    point = &mgr->mUnk_30[index];
+    point = &mgr->mPoints[index];
     mapId = (Unk0209b054C) point->mMapId;
     map = func_0209b054_inline(mapMgr, mapId);
     if (map) {
@@ -43,8 +43,8 @@ Vec3 GetMapPointPosition(ScriptMgr *mgr, s32 pointId) {
         origin.y = mapPos.y;
         origin.z = mapPos.z;
         CopyVec(&pos, &origin);
-        pos.x += mgr->mUnk_30[index].mX << 9;
-        pos.z += mgr->mUnk_30[index].mZ << 9;
+        pos.x += mgr->mPoints[index].mX << 9;
+        pos.z += mgr->mPoints[index].mZ << 9;
     }
     return pos;
 }

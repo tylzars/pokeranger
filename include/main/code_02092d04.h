@@ -47,13 +47,13 @@ struct YakumonoDrawDesc {
     /* 1a */ u8 mViewExtentY;
     /* 1b */ u8 mViewOffsetX;
     /* 1c */ u8 mViewOffsetZ;
-    /* 1d */ u8 mUnk_1d;
-    /* 1e */ u8 mUnk_1e;
+    /* 1d */ u8 mDrawsPartsInOrder;
+    /* 1e */ u8 mUsesLargePalette;
 };
 
 struct YakumonoReaction {
     /* 00 */ s32 mNoReactionMessageId;
-    /* 04 */ s32 mUnk_04;
+    /* 04 */ s32 mReactionMessageId;
     /* 08 */ s16 mPointOffsetX;
     /* 0a */ s16 mPointOffsetY;
     /* 0c */ AnimChannelCommand *mCommands;
@@ -64,9 +64,9 @@ struct YakumonoReaction {
     /* 19 */ signed char mSpawnOffsetX;
     /* 1a */ signed char mSpawnOffsetY;
     /* 1b */ signed char mSpawnOffsetZ;
-    /* 1c */ u8 mUnk_1c;
+    /* 1c */ u8 mReactionValue;
     /* 1d */ u8 pad_1d[2];
-    /* 1f */ u8 mUnk_1f;
+    /* 1f */ u8 mStartsCapture;
     /* 20 */ u8 pad_20[0x4];
     /* 24 */ s32 mSpecies;
 };
@@ -75,19 +75,19 @@ struct YakumonoListEntry {
     /* 00 */ s32 mYakumonoIndex;
     /* 04 */ s32 mSpecies;
     /* 08 */ YakumonoDrawDesc *mDrawDesc;
-    /* 0c */ u16 mUnk_0c;
+    /* 0c */ u16 mPaletteRow;
     /* 0e */ u16 mRestActionId;
     /* 10 */ AnimChannelCommand *mInitCommands;
-    /* 14 */ u8 mUnk_14;
-    /* 15 */ u8 mUnk_15;
+    /* 14 */ u8 mAnimInViewOnly;
+    /* 15 */ u8 mTargetPointKind;
     /* 16 */ s16 mOffsetX;
     /* 18 */ s16 mOffsetY;
-    /* 1a */ u8 mUnk_1a;
+    /* 1a */ u8 mMapIconKind;
     /* 1b */ u8 mAutoReacts;
     /* 1c */ u32 *mHitTypes;
     /* 20 */ u8 pad_20;
-    /* 21 */ u8 mUnk_21;
-    /* 22 */ u8 mUnk_22;
+    /* 21 */ u8 mBodyRadius;
+    /* 22 */ u8 mCollisionEnabled;
     /* 23 */ u8 mCellRectKind;
     /* 24 */ s32 mCellCollision;
     /* 28 */ s32 mCellTerrain;
@@ -223,8 +223,8 @@ struct Yakumono : public Character {
     /* 494 */ YakumonoListEntry *mListEntry;
     /* 498 */ YakumonoDrawDesc *mDrawDesc;
     /* 49c */ Shadow mShadow;
-    /* 4d0 */ MapFgmHandle mUnk_4d0;
-    /* 4f0 */ u8 mUnk_4f0;
+    /* 4d0 */ MapFgmHandle mFgmHandle;
+    /* 4f0 */ u8 mStreamSound;
     /* 4f1 */ u8 mHitEnabled;
     /* 4f2 */ u8 mTriggeredByPlayer;
     /* 4f3 */ u8 mSpawnsChosen;
@@ -233,7 +233,7 @@ struct Yakumono : public Character {
     /* 4f8 */ SegmentChain *mSegmentChain;
     /* 4fc */ s32 mClipZ;
     /* 500 */ s32 mActionId;
-    /* 504 */ s32 mUnk_504;
+    /* 504 */ s32 mHelpDoneScriptId;
     /* 508 */ u32 mHitTypeBits;
     /* 50c */ s32 mState;
     /* 510 */ YakumonoObjectData *mObjectData;
@@ -253,6 +253,6 @@ struct Yakumono : public Character {
     /* 644 */ MapCellOverride *mCellOverrides;
     /* 648 */ MapCellAttr mCellAttr;
     /* 650 */ ObjDescEntry *mObjDescs[19];
-    /* 69c */ s32 mUnk_69c;
+    /* 69c */ s32 mAbilityPokemonId;
     /* 6a0 */ ObjDescEntry *mAbilityObjDescs[19];
 };

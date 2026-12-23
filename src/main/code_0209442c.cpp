@@ -126,9 +126,9 @@ static inline YakumonoRow *GetYakumonoRow(YakumonoCsv *csv, Unk02094888A index) 
 
 Yakumono::Yakumono(MapObjectSpawnParams *b, Map *c)
     : Character(c), mListHead(0), mPrev(0), mNext(0), mShadow(0), mHitEnabled(0), mTriggeredByPlayer(0),
-      mSpawnsChosen(0), mAutoReactTimerDisabled(0), mSegmentChain(0), mActionId(0), mUnk_504(0), mHitTypeBits(0),
-      mState(YAKUMONO_STATE_REST), mAutoReactTimer(0), mReaction(0), mShakeX(0), mShakeZ(0), mSecondBillboard(0),
-      mScatterFrames(0), mCellOverrides(0), mUnk_69c(0) {
+      mSpawnsChosen(0), mAutoReactTimerDisabled(0), mSegmentChain(0), mActionId(0), mHelpDoneScriptId(0),
+      mHitTypeBits(0), mState(YAKUMONO_STATE_REST), mAutoReactTimer(0), mReaction(0), mShakeX(0), mShakeZ(0),
+      mSecondBillboard(0), mScatterFrames(0), mCellOverrides(0), mAbilityPokemonId(0) {
     mYakumonoId = b->mObjectId;
     mSpawnMapId = b->mSpawnMapId;
     mSpawnId = b->mSpawnId;
@@ -154,7 +154,7 @@ Yakumono::Yakumono(MapObjectSpawnParams *b, Map *c)
         mObjectData = FindOrAddMapObjectData(gMapObjectRecords, mSpawnMapId, mSpawnId);
         if (mObjectData != 0) {
             mObjectData->mYakumonoId = mYakumonoId;
-            mObjectData->mUnk_04 = 0;
+            mObjectData->mYakumonoStatus = 0;
         }
     }
     mListEntry = GetYakumonoListEntry(gYakumonoCsv, (Unk02094888A) mYakumonoId);
@@ -170,7 +170,7 @@ Yakumono::Yakumono(MapObjectSpawnParams *b, Map *c)
     } else {
         mDrawDesc = 0;
     }
-    if (mDrawDesc != 0 && mDrawDesc->mUnk_1e != 0) {
+    if (mDrawDesc != 0 && mDrawDesc->mUsesLargePalette != 0) {
         GetBillboardTexture(*this)->mFlags |= 0x20;
     }
     YakumonoListEntry *i2 = gYakumonoCsv->mYakumonoList[mYakumonoId].mEntry;
@@ -202,9 +202,9 @@ Yakumono::Yakumono(MapObjectSpawnParams *b, Map *c)
             mAlpha = mDrawDesc->mAlpha;
         }
     }
-    mPaletteRow = mYakumonoData != 0 ? mYakumonoData->mPaletteRow : mListEntry != 0 ? mListEntry->mUnk_0c : 0;
+    mPaletteRow = mYakumonoData != 0 ? mYakumonoData->mPaletteRow : mListEntry != 0 ? mListEntry->mPaletteRow : 0;
     if (mDrawDesc != 0) {
-        if (mDrawDesc->mUnk_1d != 0) {
+        if (mDrawDesc->mDrawsPartsInOrder != 0) {
             mDrawFlags = mDrawFlags & ~4;
         }
     }
@@ -235,10 +235,10 @@ Yakumono::Yakumono(MapObjectSpawnParams *b, Map *c)
     mCharacterFlags = mCharacterFlags | 0x10;
     CollCommon::mFlags &= ~COLLISION_FLAG_ENABLED;
     mHitEnabled = 0;
-    if (mListEntry != 0 && mListEntry->mUnk_21 != 0) {
+    if (mListEntry != 0 && mListEntry->mBodyRadius != 0) {
         mBodyRadiusScale = 0x1000;
-        mBodyRadius = mListEntry->mUnk_21 << 9;
-        if (mListEntry->mUnk_22 != 0) {
+        mBodyRadius = mListEntry->mBodyRadius << 9;
+        if (mListEntry->mCollisionEnabled != 0) {
             CollCommon::mTargetMask = 1;
             CollCommon::mFlags |= COLLISION_FLAG_ENABLED;
         }
@@ -316,7 +316,7 @@ Yakumono::~Yakumono() {
     s32 r;
     YakumonoObjectData *k = mObjectData;
     r4 = mListHead;
-    if (k != 0 && k->mUnk_04 == 0) {
+    if (k != 0 && k->mYakumonoStatus == 0) {
         s32 t = k->mYakumonoId;
         if (t == GetCharacterId() && mObjectData->mSpawnSlotId == -1) {
             RemoveMapObjectData(gMapObjectRecords, mObjectData);

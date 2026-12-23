@@ -146,7 +146,7 @@ s32 Yakumono::GetReactionValue(s32 listId) {
     }
     reaction = FindYakumonoEntryById(this, listId);
     if (reaction != NULL) {
-        return reaction->mUnk_1c;
+        return reaction->mReactionValue;
     }
     return 1;
 }
@@ -271,7 +271,7 @@ void SetupYakumonoSecondBillboard(Yakumono *yakumono, s32 descIndex) {
             yakumono->mSecondBillboard = CreateBillboard(gBillboardPool, yakumono->mObjDescs[descIndex]);
         }
     }
-    if (yakumono->mUnk_69c != 0) {
+    if (yakumono->mAbilityPokemonId != 0) {
         if (yakumono->mAbilityObjDescs[descIndex] != NULL) {
             SetBillboardDataAndRestart(*yakumono->mSecondBillboard, yakumono->mAbilityObjDescs[descIndex]);
         }

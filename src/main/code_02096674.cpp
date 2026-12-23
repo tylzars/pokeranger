@@ -77,13 +77,13 @@ void UpdateMessageScript(MessageScript *runner) {
         case 1:
             AddMsgWindow(gMsgWindowMgr, runner->mWindow);
             OpenMsgWindow(runner->mWindow, runner->mWindowCol, runner->mWindowRow);
-            (&runner->mUnk_2430)->Play(31);
+            (&runner->mFgmHandle)->Play(31);
             runner->mState = 2;
             break;
         case 3:
             if (isPressed != 0) {
                 HideKeyWaitObj(gMsgWindowMgr);
-                (&runner->mUnk_2430)->Play(34);
+                (&runner->mFgmHandle)->Play(34);
                 StopWazaSound(gWazaSound, 0);
                 runner->mKeyDownFrames = 0;
                 runner->mSkipsDelays = 0;
@@ -107,7 +107,7 @@ void UpdateMessageScript(MessageScript *runner) {
             break;
         case 8:
             RemoveMsgWindow(gMsgWindowMgr, runner->mWindow);
-            (&runner->mUnk_2430)->Play(32);
+            (&runner->mFgmHandle)->Play(32);
             runner->mState = 0;
             break;
         case 2:

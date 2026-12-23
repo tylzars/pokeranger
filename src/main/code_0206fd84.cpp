@@ -449,7 +449,7 @@ static u8 data_020e883c[14] = {0x49, 0x84, 0x3a, 0x4f, 0x5f, 0x23, 0xa1, 0x23, 0
 static u32 data_020e8e30[6] = {0xd4002f, 0xd40031, 0xd4005f, 0xd40037, 0xd40062, 0xd40065};
 static u8 data_020e8588[8] = {4, 1, 7, 9, 0x14, 8, 2, 6};
 static u8 data_020e8578[7] = {4, 1, 7, 0x14, 8, 2, 6};
-static Unk020ea5ccB data_020e878c[3] = {{0xb0, 0x85}, {0xb0, 0x19}, {0xb0, 0x34}};
+static MenuFileButtonPosition data_020e878c[3] = {{0xb0, 0x85}, {0xb0, 0x19}, {0xb0, 0x34}};
 static u8 data_020e852c[3] = {0x16, 0x17, 0x18};
 static u8 data_020e8660[12] = {0x42, 0x7c, 0x42, 0x3c, 0x80, 0x1c, 0xbe, 0x3c, 0xbe, 0x7c, 0x80, 0x9c};
 static u8 data_020e850c[2] = {0x10, 0xae};
@@ -476,13 +476,13 @@ static u8 data_020e84f0[1] = {0xd};
 static u8 data_020e85dc[9] = {4, 1, 7, 9, 0x14, 8, 2, 5, 6};
 static u8 data_020e8570[7] = {4, 1, 9, 0x14, 8, 2, 6};
 static const char *data_020e8580[2] = {"menubg/menu_capcolPalt.dat", "menubg/menu_capcol_bPalt.dat"};
-static const Unk0207e270B data_020de488 = {{0x32, 0x32, 0x32, 0x32}};
+static const MenuYakumonoWazaKinds data_020de488 = {{0x32, 0x32, 0x32, 0x32}};
 static u8 data_020e8540[4] = {0x1c, 0x1d, 0x1e, 0x20};
 static u8 data_020e85a0[8] = {4, 1, 7, 0x14, 8, 2, 5, 6};
 static u8 data_020e8510[2] = {0x1c, 0x20};
-static Unk020e93a4 data_020e93a4[20] = {{0, -1}, {1, 8},  {0, 2}, {1, 4},  {0, 4},  {1, 2},  {1, 6},
-                                        {0, 8},  {0, -1}, {0, 0}, {0, 6},  {1, 10}, {0, 10}, {0, 12},
-                                        {0, 14}, {0, -1}, {1, 0}, {0, -1}, {0, -1}, {0, 0}};
+static MenuCaptureColor data_020e93a4[20] = {{0, -1}, {1, 8},  {0, 2}, {1, 4},  {0, 4},  {1, 2},  {1, 6},
+                                             {0, 8},  {0, -1}, {0, 0}, {0, 6},  {1, 10}, {0, 10}, {0, 12},
+                                             {0, 14}, {0, -1}, {1, 0}, {0, -1}, {0, -1}, {0, 0}};
 static u8 data_020e84dc[1] = {0x22};
 static u8 data_020e84e4[1] = {0x18};
 static ClearCheckerRow data_020ea6d4[19] = {
@@ -517,9 +517,9 @@ static MapIconPosition gMapIconPositions[21] = {
     {0x64, 0x84}, {0x64, 0x6c}, {0x64, 0x4c}, {0x68, 0x3c}, {0x6d, 0x27}, {0x62, 0x17}, {0x78, 0x17},
 };
 static u16 data_020e8548[2] = {0x20, 0};
-static Unk020ea5ccB data_020e94a0[12] = {{8, 0x85},    {8, 0x19},    {0x60, 0x19}, {0x60, 0x34},
-                                         {0x60, 0x4f}, {0x60, 0x6a}, {0x60, 0x85}, {0xb0, 0x19},
-                                         {0xb0, 0x34}, {0xb0, 0x4f}, {0xb0, 0x6a}, {0xb0, 0x85}};
+static MenuFileButtonPosition data_020e94a0[12] = {{8, 0x85},    {8, 0x19},    {0x60, 0x19}, {0x60, 0x34},
+                                                   {0x60, 0x4f}, {0x60, 0x6a}, {0x60, 0x85}, {0xb0, 0x19},
+                                                   {0xb0, 0x34}, {0xb0, 0x4f}, {0xb0, 0x6a}, {0xb0, 0x85}};
 static u8 data_020e84fc[2] = {0x1b, 6};
 static u32 data_020e9560[19] = {0xd40056, 0xd40045, 0xd40046, 0xd40047, 0xd40048, 0xd40049, 0xd4004a,
                                 0xd4004b, 0xd4004c, 0xd4004d, 0xd4004e, 0xd4004f, 0xd40050, 0xd40051,
@@ -543,31 +543,33 @@ static u32 data_020e896c[4] = {0xd4002f, 0xd40062, 0xd40063, 0xd40064};
 static u8 data_020e85a8[8] = {4, 1, 9, 0x14, 8, 2, 5, 6};
 static u32 data_020e935c[9] = {0xd4002f, 0xd40043, 0xd40049, 0xd40047, 0xd4004a,
                                0xd40048, 0xd40054, 0xd4004b, 0xd40051};
-static Unk020ea5ccB data_020e8c1c[5] = {{0xb0, 0x85}, {0xb0, 0x19}, {0xb0, 0x34}, {0xb0, 0x4f}, {0xb0, 0x6a}};
+static MenuFileButtonPosition data_020e8c1c[5] = {{0xb0, 0x85}, {0xb0, 0x19}, {0xb0, 0x34}, {0xb0, 0x4f}, {0xb0, 0x6a}};
 static u32 data_020e93cc[10] = {0xd4002f, 0xd40042, 0xd4004d, 0xd4004f, 0xd4004e,
                                 0xd40050, 0xd40045, 0xd40046, 0xd40052, 0xd40055};
-static Unk020ea5ccB data_020e8c30[5] = {{8, 0x85}, {8, 0x19}, {0x60, 0x19}, {0x60, 0x34}, {0x60, 0x4f}};
+static MenuFileButtonPosition data_020e8c30[5] = {{8, 0x85}, {8, 0x19}, {0x60, 0x19}, {0x60, 0x34}, {0x60, 0x4f}};
 static u32 data_020e94d0[17] = {0xd40044, 0xd40045, 0xd40046, 0xd40047, 0xd40048, 0xd40049,
                                 0xd4004a, 0xd4004b, 0xd4004c, 0xd4004d, 0xd4004e, 0xd4004f,
                                 0xd40050, 0xd40051, 0xd40052, 0xd40053, 0xd40054};
 static u8 data_020e84e8[1] = {0x12};
-static Unk020ea5ccB data_020e9380[9] = {{8, 0x85},    {8, 0x19},    {0x60, 0x19}, {0x60, 0x34}, {0x60, 0x4f},
-                                        {0x60, 0x6a}, {0xb0, 0x19}, {0xb0, 0x34}, {0xb0, 0x4f}};
+static MenuFileButtonPosition data_020e9380[9] = {{8, 0x85},    {8, 0x19},    {0x60, 0x19}, {0x60, 0x34}, {0x60, 0x4f},
+                                                  {0x60, 0x6a}, {0xb0, 0x19}, {0xb0, 0x34}, {0xb0, 0x4f}};
 static u32 data_020e897c[4] = {0xd4002f, 0xd40065, 0xd40066, 0xd40067};
-static Unk020ea5ccB data_020e8e60[6] = {{8, 0x85}, {8, 0x19}, {0x60, 0x19}, {0x60, 0x34}, {0x60, 0x4f}, {0x60, 0x6a}};
-static Unk020ea5ccB data_020e93f4[10] = {{8, 0x85},    {8, 0x19},    {0x60, 0x19}, {0x60, 0x34}, {0x60, 0x4f},
-                                         {0x60, 0x6a}, {0xb0, 0x19}, {0xb0, 0x34}, {0xb0, 0x4f}, {0xb0, 0x6a}};
-static Unk020ea5ccB data_020e9474[11] = {{8, 0x85},    {8, 0x19},    {0x60, 0x19}, {0x60, 0x34},
-                                         {0x60, 0x4f}, {0x60, 0x6a}, {0x60, 0x85}, {0xb0, 0x19},
-                                         {0xb0, 0x34}, {0xb0, 0x4f}, {0xb0, 0x6a}};
+static MenuFileButtonPosition data_020e8e60[6] = {{8, 0x85},    {8, 0x19},    {0x60, 0x19},
+                                                  {0x60, 0x34}, {0x60, 0x4f}, {0x60, 0x6a}};
+static MenuFileButtonPosition data_020e93f4[10] = {{8, 0x85},    {8, 0x19},    {0x60, 0x19}, {0x60, 0x34},
+                                                   {0x60, 0x4f}, {0x60, 0x6a}, {0xb0, 0x19}, {0xb0, 0x34},
+                                                   {0xb0, 0x4f}, {0xb0, 0x6a}};
+static MenuFileButtonPosition data_020e9474[11] = {{8, 0x85},    {8, 0x19},    {0x60, 0x19}, {0x60, 0x34},
+                                                   {0x60, 0x4f}, {0x60, 0x6a}, {0x60, 0x85}, {0xb0, 0x19},
+                                                   {0xb0, 0x34}, {0xb0, 0x4f}, {0xb0, 0x6a}};
 static u32 data_020e898c[4] = {0xd4002f, 0xd40030, 0xd40033, 0xd40038};
-static Unk020ea5ccB data_020e899c[4] = {{8, 0x85}, {8, 0x19}, {0x60, 0x19}, {0x60, 0x34}};
+static MenuFileButtonPosition data_020e899c[4] = {{8, 0x85}, {8, 0x19}, {0x60, 0x19}, {0x60, 0x34}};
 static u8 data_020e8568[7] = {4, 1, 0x14, 8, 2, 5, 6};
 static u8 gMapStatIconIndices[29] = {0,    4,    0xf,  6, 6,    6,   0,    0xd, 0x13, 7,   1,   2, 3, 9, 0xc,
                                      0x12, 0x11, 0x11, 5, 0x10, 0xa, 0x14, 0xb, 0xb,  0xe, 0xd, 8, 0, 0};
 static u32 data_020e89ac[4] = {0xd4002f, 0xd4005f, 0xd40060, 0xd40061};
-static Unk020ea5ccB data_020e8530[1] = {{0xb0, 0x85}};
-static Unk020ea5ccB data_020e87bc[3] = {{8, 0x85}, {8, 0x19}, {0x60, 0x19}};
+static MenuFileButtonPosition data_020e8530[1] = {{0xb0, 0x85}};
+static MenuFileButtonPosition data_020e87bc[3] = {{8, 0x85}, {8, 0x19}, {0x60, 0x19}};
 static MenuFilePageLayout data_020ea5c4[17] = {
     {0, 1, {0, 0, 0}, data_020e8530, data_020e853c},   {1, 5, {0, 0, 0}, data_020e8c1c, data_020e8bcc},
     {2, 5, {0, 0, 0}, data_020e8c30, data_020e8bf4},   {3, 11, {0, 0, 0}, data_020e9474, data_020e941c},
@@ -708,7 +710,7 @@ void UnkStruct_0208fbf8::func_0208f8c8(s32 a, signed char b, s32 c, u8 d, u8 e) 
         mUnk_0c04[i] = (((w & 0x7c00) >> 11) << 10) | (((w & 0x1f) >> 1) | (((w & 0x3e0) >> 6) << 5));
     }
     {
-        Unk0208f8c8E v;
+        HeapReuseFreedScope v;
         mUnk_0cc0 = data_020ea990[a].mUnk_15;
         if (mUnk_0c90 == 0) {
             mUnk_0c90 = new Obj(mUnk_0c24);
@@ -728,11 +730,11 @@ void UnkStruct_0208fbf8::func_0208f8c8(s32 a, signed char b, s32 c, u8 d, u8 e) 
             if (mUnk_0c94 == 0) {
                 mUnk_0c94 = new TouchShadowObj(mUnk_0c24);
             }
-            SetObjAnim(mUnk_0c94, data_020ea990[a].mUnk_14);
+            SetObjAnim(mUnk_0c94, data_020ea990[a].mShadowAnimId);
             FreeObjMatrix(mUnk_0c94);
             RewindObjAnim(mUnk_0c94);
             SetObjPriority(mUnk_0c94, k);
-            if (data_020ea990[a].mUnk_14 == 0) {
+            if (data_020ea990[a].mShadowAnimId == 0) {
                 mUnk_0c94->mPaletteOffset = b - (signed char) (mUnk_0c94->mPaletteVram->mEntry->mBlock->mStart >> 5);
             }
         }
@@ -776,7 +778,7 @@ void func_0208f830(UnkStruct_0208fbf8 *a, s32 b) {
 }
 
 void func_0208f7e8(UnkStruct_0208fbf8 *a, u8 b) {
-    a->mUnk_0c9c = b;
+    a->mKind = b;
     SetTouchObjArea(&a->mUnk_0c24, TOUCH_AREA_AT_OBJ, data_020ea990[b].mUnk_04, data_020ea990[b].mUnk_08,
                     data_020ea990[b].mUnk_0c, data_020ea990[b].mUnk_10);
 }
@@ -1163,7 +1165,7 @@ void func_0208ec74(UnkStruct_0208eebc *a, s32 b, s16 c, s16 d, s32 e, s32 f) {
                 } else {
                     n = i;
                 }
-                func_0208edf8(a, m, o->mUnk_04[g], n, o->mUnk_09);
+                func_0208edf8(a, m, o->mUnk_04[g], n, o->mPriority);
                 if (a->mUnk_48[m] != 0) {
                     func_0208f5ec(a->mUnk_48[m], c, d);
                 }
@@ -1260,7 +1262,7 @@ void func_0208eb20(UnkStruct_0208eebc *a, s32 b) {
                     } else {
                         j = c[l];
                     }
-                    func_0208edf8(a, e, j, 1, k->mUnk_09);
+                    func_0208edf8(a, e, j, 1, k->mPriority);
                     if (a->mUnk_48[e] != 0) {
                         func_0208f5ec(a->mUnk_48[e], 128, 96);
                     }
@@ -1317,7 +1319,7 @@ s32 func_0208eac8(UnkStruct_0208eebc *p, s32 q) {
     s32 i;
     for (i = 0; i < 9; i++) {
         UnkStruct_0208fbf8 *o = p->mUnk_48[i];
-        if (o != 0 && q == o->mUnk_0c9c) {
+        if (o != 0 && q == o->mKind) {
             return i;
         }
     }
@@ -1329,7 +1331,7 @@ u8 func_0208ea70(UnkStruct_0208eebc *a, s32 b, s32 c) {
     for (i = 0; i < 9; i++) {
         UnkStruct_0208fbf8 *o = a->mUnk_48[i];
         if (o && o->mUnk_0ca0 == 2 && IsPointInTouchArea(&o->mUnk_0c24, b, c)) {
-            return a->mUnk_48[i]->mUnk_0c9c;
+            return a->mUnk_48[i]->mKind;
         }
     }
     return 0;
@@ -2039,13 +2041,13 @@ u8 func_0208db44(ScrollBarBase *a, u32 b, s32 c, s32 d) {
 void ScrollBarBase::ArrowObj::UpdateObj() {
     TouchObj::UpdateObj();
     if (mPressTimer == 0) {
-        SetObjAnim(this, mUnk_6c);
+        SetObjAnim(this, mRestAnimId);
     }
 }
 
 void SetScrollArrowRestAnim(ScrollBarBase::ArrowObj *arrow, s32 animId) {
-    arrow->mUnk_6c = animId;
-    SetObjAnim(arrow, arrow->mUnk_6c);
+    arrow->mRestAnimId = animId;
+    SetObjAnim(arrow, arrow->mRestAnimId);
 }
 
 void func_0208daf4(ScrollBarBase::ArrowObj *a, s32 b, s32 c, s32 d) {
@@ -2369,7 +2371,7 @@ s32 DictionaryScrollBarCtrl::func_v5(u32 a, u32 b) {
 MenuCompeTimer::MenuCompeTimer() : mUnk_04(0xf80) {
     s32 i;
     mUnk_3c = 0;
-    mUnk_60 = -1;
+    mShowMode = -1;
     mUnk_61 = 0;
     mUnk_62 = 0;
     mUnk_64 = 0;
@@ -2466,7 +2468,7 @@ void func_0208ce24(MenuCompeTimer *a) {
 void func_0208cd80(MenuCompeTimer *a, s32 b) {
     HSN::HeapExpBase *v[3];
     s32 i;
-    a->mUnk_60 = b;
+    a->mShowMode = b;
     v[1] = &a->mUnk_04;
     v[0] = ExchangeWord(&gHeapMgr->mCurrentHeap, &v[1]);
     if (a->mUnk_44[0] == 0) {
@@ -2493,7 +2495,7 @@ void func_0208cd44(MenuCompeTimer *a) {
             a->mUnk_44[i] = 0;
         }
     }
-    a->mUnk_60 = -1;
+    a->mShowMode = -1;
 }
 
 void func_0208cd18(MenuCompeTimer *a) {
@@ -2524,9 +2526,9 @@ void ClearMenuParams(Unk020737c8D *params) {
 void FadeOutMenuScreens(MenuBase *menu, int fadeMain, int fadeSub, int frames, int e) {
     menu->mUnk_0014.mUnk_1e = fadeMain;
     menu->mUnk_0014.mUnk_1f = fadeSub;
-    menu->mUnk_0038 = e;
-    menu->mUnk_003c = frames;
-    if (menu->mUnk_0038 == 0) {
+    menu->mSkipsFadeOut = e;
+    menu->mFadeFrameCount = frames;
+    if (menu->mSkipsFadeOut == 0) {
         if (menu->mUnk_0014.mUnk_1e != 0) {
             StartMainFadeToBlack(menu, frames);
         }
@@ -4269,7 +4271,7 @@ MenuPlayer::MenuPlayer(const Unk020737c8D &a)
     LoadDataFileData(&c, mToumeiFile, GetFileDataSize(&d));
     e = (BgDesc *) FindDataFileEntry(&c, "menu_toumeiDesc");
     SetBgScreenEntryCount(&mToumeiBg, 0x400);
-    SetBgScreenMap(&mToumeiBg, mUnk_4516);
+    SetBgScreenMap(&mToumeiBg, mToumeiScreenMap);
     InitBg(&mToumeiBg, 1, 0x2c00, 0x20, 0x400);
     SetupBg(&mToumeiBg, e, 1, 0, 0);
     LoadPlayerSub(this);
@@ -4583,7 +4585,7 @@ MenuPlayerNoMenu::MenuPlayerNoMenu(const Unk020737c8D &a)
     LoadDataFileData(&c, mToumeiFile, GetFileDataSize(&d));
     e = (BgDesc *) FindDataFileEntry(&c, "menu_toumeiDesc");
     SetBgScreenEntryCount(&mToumeiBg, 0x400);
-    SetBgScreenMap(&mToumeiBg, mUnk_4516);
+    SetBgScreenMap(&mToumeiBg, mToumeiScreenMap);
     InitBg(&mToumeiBg, 1, 0x2c00, 0x20, 0x400);
     SetupBg(&mToumeiBg, e, 1, 0, 0);
     LoadPlayerSub(this);
@@ -4630,7 +4632,7 @@ MenuNoteBase::MenuNoteBase(const Unk020737c8D &a) : MenuBase(a), mTextPrinter(),
     BgDesc *e;
     u8 *q;
     s32 i;
-    mUnk_1ce0[0] = 0;
+    mToumeiScreenMap[0] = 0;
     ClearDataFile(&c);
     InitFile(&d);
     OpenCompressibleFile(&d, "menubg/menu_worldmap2.dat");
@@ -4803,7 +4805,7 @@ MenuNote::MenuNote(const Unk020737c8D &param_1)
     LoadDataFileData(&a, mToumeiFile, GetFileDataSize(&f));
     b = (BgDesc *) FindDataFileEntry(&a, "menu_toumeiDesc");
     SetBgScreenEntryCount(&mToumeiBg, 0x400);
-    SetBgScreenMap(&mToumeiBg, &mUnk_1ce0[2]);
+    SetBgScreenMap(&mToumeiBg, &mToumeiScreenMap[2]);
     InitBg(&mToumeiBg, 1, 0x2c00, 0x20, 0x400);
     SetupBg(&mToumeiBg, b, 1, 0, 0);
     if (IsNoteFileOpen(&f) != 0) {
@@ -5876,7 +5878,7 @@ s32 MenuRankingBase::UpdateMenu() {
     }
     func_0208e6f4(&mTitleIcon);
     func_0208ea0c(&mMenuIcons);
-    if (mUnk_4810 == 0) {
+    if (mTouchDisabled == 0) {
         if (::IsSubScreenFadeDone(this) != 0) {
             r = GetRankingIconInput(gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
             switch (r) {
@@ -8509,7 +8511,7 @@ void MenuYakumono::ShowPicture() {
 void MenuYakumono::SetupWazaIcons() {
     DataFile u;
     CompressibleFile f;
-    Unk0207e270B v;
+    MenuYakumonoWazaKinds v;
     u8 w[4];
     u8 *q;
     s32 m = 1;
@@ -8529,11 +8531,11 @@ void MenuYakumono::SetupWazaIcons() {
             y = GetMenuYakumonoRow((Unk0207e270E) mUnk_0014.mEntryNo)->mRequirements[i].mRequiredAmounts[j].mAmount;
             if (x != 0) {
                 for (s32 k = 0; k < 4; k++) {
-                    if (v.mUnk_00[k] == 50) {
-                        v.mUnk_00[k] = x;
+                    if (v.mWazaKinds[k] == 50) {
+                        v.mWazaKinds[k] = x;
                         w[k] = y;
                         break;
-                    } else if (v.mUnk_00[k] == x) {
+                    } else if (v.mWazaKinds[k] == x) {
                         if (w[k] > y) {
                             w[k] = y;
                         }
@@ -8558,9 +8560,9 @@ void MenuYakumono::SetupWazaIcons() {
         }
     }
     for (i = 0; i < 4; i++) {
-        e = LookupWazaKindAnim(this, v.mUnk_00[i]);
+        e = LookupWazaKindAnim(this, v.mWazaKinds[i]);
         for (j = 0; j < 3; j++) {
-            if (e != -1 && v.mUnk_00[i] != 50 && j < w[i]) {
+            if (e != -1 && v.mWazaKinds[i] != 50 && j < w[i]) {
                 SetObjPosition(mWazaIconObjs[j + i * 3], j * 30 + 154, 95);
                 SetObjAnim(mWazaIconObjs[j + i * 3], e);
                 SetObjParked(mWazaIconObjs[j + i * 3], 0);
@@ -9141,14 +9143,14 @@ void MenuFile::StartPageSlideIn() {
                 if (i < p->mButtonCount) {
                     if (i == 0) {
                         SetZukanIconAnim(mPageButtons[i], 1);
-                        func_0208e2fc(mPageButtons[i], 0x102, p->mButtonPositions[i].mUnk_02);
-                        func_0208e468(&mPageButtons[i]->mUnk_04, p->mButtonPositions[i].mUnk_00,
-                                      p->mButtonPositions[i].mUnk_02, (u8) (p->mButtonCount << 2), 18);
+                        func_0208e2fc(mPageButtons[i], 0x102, p->mButtonPositions[i].mY);
+                        func_0208e468(&mPageButtons[i]->mUnk_04, p->mButtonPositions[i].mX, p->mButtonPositions[i].mY,
+                                      (u8) (p->mButtonCount << 2), 18);
                     } else if (i == 4) {
                         SetZukanIconAnim(mPageButtons[i], b);
-                        func_0208e2fc(mPageButtons[i], 0x102, p->mButtonPositions[i].mUnk_02);
-                        func_0208e468(&mPageButtons[i]->mUnk_04, p->mButtonPositions[i].mUnk_00,
-                                      p->mButtonPositions[i].mUnk_02, (u8) ((i - 1) << 2), 18);
+                        func_0208e2fc(mPageButtons[i], 0x102, p->mButtonPositions[i].mY);
+                        func_0208e468(&mPageButtons[i]->mUnk_04, p->mButtonPositions[i].mX, p->mButtonPositions[i].mY,
+                                      (u8) ((i - 1) << 2), 18);
                     } else {
                         if (mNextPage == 2) {
                             SetZukanIconAnim(mPageButtons[i], 7);
@@ -9157,9 +9159,9 @@ void MenuFile::StartPageSlideIn() {
                             SetZukanIconAnim(mPageButtons[i], 4);
                             SetTouchObjArea(&mPageButtons[i]->mUnk_04, TOUCH_AREA_AT_OBJ, d, d, 64, 28);
                         }
-                        func_0208e2fc(mPageButtons[i], 0x102, p->mButtonPositions[i].mUnk_02);
-                        func_0208e468(&mPageButtons[i]->mUnk_04, p->mButtonPositions[i].mUnk_00,
-                                      p->mButtonPositions[i].mUnk_02, (u8) ((i - 1) << 2), 18);
+                        func_0208e2fc(mPageButtons[i], 0x102, p->mButtonPositions[i].mY);
+                        func_0208e468(&mPageButtons[i]->mUnk_04, p->mButtonPositions[i].mX, p->mButtonPositions[i].mY,
+                                      (u8) ((i - 1) << 2), 18);
                     }
                     func_0208e334(mPageButtons[i], e);
                 } else {
@@ -10007,7 +10009,7 @@ void MenuFile::SetupNextPage() {
             if (i < e->mButtonCount) {
                 if (i == 0) {
                     SetZukanIconAnim(mPageButtons[i], 1);
-                    func_0208e2fc(mPageButtons[i], e->mButtonPositions[i].mUnk_00, e->mButtonPositions[i].mUnk_02);
+                    func_0208e2fc(mPageButtons[i], e->mButtonPositions[i].mX, e->mButtonPositions[i].mY);
                 } else {
                     if (i == 1 && mNextPage != 1 && mNextPage != 11) {
                         if (mPage == 2 || mNextPage == 4) {
@@ -10032,9 +10034,9 @@ void MenuFile::SetupNextPage() {
                         }
                         SetFileShadowOffset(mPageButtons[i]->mUnk_04.mUnk_80, 2);
                     }
-                    func_0208e2fc(mPageButtons[i], e->mButtonPositions[1].mUnk_00, e->mButtonPositions[1].mUnk_02);
-                    func_0208e468(&mPageButtons[i]->mUnk_04, e->mButtonPositions[i].mUnk_00,
-                                  e->mButtonPositions[i].mUnk_02, 0, 18);
+                    func_0208e2fc(mPageButtons[i], e->mButtonPositions[1].mX, e->mButtonPositions[1].mY);
+                    func_0208e468(&mPageButtons[i]->mUnk_04, e->mButtonPositions[i].mX, e->mButtonPositions[i].mY, 0,
+                                  18);
                     func_0208e334(mPageButtons[i], 0);
                 }
             } else {
@@ -10111,14 +10113,14 @@ void MenuFile::StartPageButtonsReturn() {
                     d = 20;
                 }
                 if (mPickedButton == 0) {
-                    func_0208e468(&mPageButtons[i]->mUnk_04, e->mButtonPositions[1].mUnk_00,
-                                  e->mButtonPositions[1].mUnk_02, d, 18);
+                    func_0208e468(&mPageButtons[i]->mUnk_04, e->mButtonPositions[1].mX, e->mButtonPositions[1].mY, d,
+                                  18);
                 } else if (mPickedButton == 1 && (mPage == 1 || mPage == 11)) {
-                    func_0208e468(&mPageButtons[i]->mUnk_04, e->mButtonPositions[1].mUnk_00,
-                                  e->mButtonPositions[1].mUnk_02, d, 18);
+                    func_0208e468(&mPageButtons[i]->mUnk_04, e->mButtonPositions[1].mX, e->mButtonPositions[1].mY, d,
+                                  18);
                 } else if (i == 1) {
-                    func_0208e468(&mPageButtons[i]->mUnk_04, e->mButtonPositions[1].mUnk_00,
-                                  e->mButtonPositions[1].mUnk_02, d, 18);
+                    func_0208e468(&mPageButtons[i]->mUnk_04, e->mButtonPositions[1].mX, e->mButtonPositions[1].mY, d,
+                                  18);
                 } else {
                     s32 r = GetObjY(&mPageButtons[2]->mUnk_04);
                     s32 t = GetObjX(&mPageButtons[2]->mUnk_04);
@@ -10172,7 +10174,7 @@ void MenuFile::SlidePageButtonsSideways() {
     s16 y;
     n = data_020ea5c4[mPage].mButtonCount;
     if (mPage == 1 || mPage == 11) {
-        l = data_020ea5c4[mNextPage].mButtonPositions[1].mUnk_00;
+        l = data_020ea5c4[mNextPage].mButtonPositions[1].mX;
         for (i = 0; i < n; i++) {
             if (mPageButtons[i]->mUnk_04.mUnk_7c == 0 && mPageButtons[i]->mUnk_04.mUnk_7b == 0) {
                 t = GetObjX(&mPageButtons[i]->mUnk_04);
@@ -13087,15 +13089,15 @@ void LoadCaptureColorPalette(MenuCapture *a, s32 b) {
     MenuCapture *t = a;
     DataFile c;
     CompressibleFile d;
-    if (data_020e93a4[b].mUnk_01 != -1) {
+    if (data_020e93a4[b].mPaletteIndex != -1) {
         ClearDataFile(&c);
         InitFile(&d);
-        OpenCompressibleFile(&d, data_020e8580[data_020e93a4[b].mUnk_00]);
+        OpenCompressibleFile(&d, data_020e8580[data_020e93a4[b].mFileIndex]);
         ReadFileData(&d, t->mColorPaletteFile, 0);
         DC_FlushRange(t->mColorPaletteFile, GetFileDataSize(&d));
         LoadDataFileData(&c, t->mColorPaletteFile, GetFileDataSize(&d));
         t->mColorPalettes = (u8 **) GetDataFileEntry(&c, 0);
-        QueueBgPaletteWrapper(&t->mCapture2Bg, 6, *t->mColorPalettes + (data_020e93a4[b].mUnk_01 << 5), 64);
+        QueueBgPaletteWrapper(&t->mCapture2Bg, 6, *t->mColorPalettes + (data_020e93a4[b].mPaletteIndex << 5), 64);
         if (IsCaptureFileOpen(&d)) {
             FS_CloseFile(&d);
         }

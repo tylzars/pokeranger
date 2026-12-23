@@ -87,7 +87,7 @@ struct Trial {
     /* 01c */ DemoArrow mArrow;
     /* 2d8 */ s32 mUnk_2d8;
     /* 2dc */ s32 mSavedMapSeed;
-    /* 2e0 */ s32 mUnk_2e0;
+    /* 2e0 */ s32 mSoundSeqId;
     /* 2e4 */ u8 mKeepsStats;
     /* 2e5 */ u8 mKeepsBestResults;
     /* 2e6 */ u8 mUnk_2e6;
@@ -96,9 +96,9 @@ struct Trial {
     /* 2e9 */ u8 mUseEndEffect;
     /* 2ea */ u8 mHasMap;
     /* 2eb */ u8 mUseTimer;
-    /* 2ec */ u8 mUnk_2ec;
+    /* 2ec */ u8 mTimeCountsUp;
     /* 2ed */ u8 mUseHp;
-    /* 2ee */ u8 mUnk_2ee;
+    /* 2ee */ u8 mIcon19Allowed;
     /* 2ef */ u8 mSucceeded;
     /* 2f0 */ u8 mFailed;
     /* 2f1 */ u8 mEndRequested;
@@ -113,7 +113,7 @@ struct Trial {
     /* 2fc */ s32 mStartHp;
     /* 300 */ s32 mStartTime;
     /* 304 */ s32 mPlayFrames;
-    /* 308 */ s32 mUnk_308;
+    /* 308 */ s32 mCaptureCount;
     /* 30c */ s16 mEndTimer;
     /* 30e */ s16 mEndEffectTimer;
     /* 310 */ s32 mEndEffect;
@@ -135,7 +135,7 @@ struct Trial {
     /* 33c */ TrialGroup *mSpawnGroup;
     /* 340 */ u16 mSpawnTimer;
     /* 342 */ u16 mSpawnInterval;
-    /* 344 */ u16 mUnk_344;
+    /* 344 */ u16 mRemovedPerCut;
     /* 346 */ u16 mIntervalCut;
     /* 348 */ u16 mMinSpawnInterval;
     /* 34a */ s16 mPendingHp;
@@ -147,8 +147,8 @@ struct Trial {
     /* 364 */ u16 mExtraInterval;
     /* 366 */ u16 mExtraRemaining;
     /* 368 */ u32 mSpawnCount;
-    /* 36c */ s32 mUnk_36c;
-    /* 370 */ u32 mUnk_370;
+    /* 36c */ s32 mTrialCaptureCount;
+    /* 370 */ u32 mCapturedSinceCutCount;
     /* 374 */ s32 mCharacterCount;
     /* 378 */ TrialCharacter mCharacters[8];
     /* 418 */ TrialGroup *mLastPickGroup;

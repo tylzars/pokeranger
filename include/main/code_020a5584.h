@@ -36,14 +36,14 @@ public:
 class ScriptControlLookPlayer : public ControlTurnChar {
 public:
     ScriptControlLookPlayer() : ControlTurnChar(0, 0x3244, 0) {
-        mUnk_29 = 0;
+        mLookingAtPlayer = 0;
         mCallCount = 0;
     }
     virtual ~ScriptControlLookPlayer() {}
     virtual void func_v2(Character *a);
     virtual s32 GetScriptControlId();
 
-    /* 29 */ u8 mUnk_29;
+    /* 29 */ u8 mLookingAtPlayer;
     /* 2a */ u8 mCallCount;
 };
 

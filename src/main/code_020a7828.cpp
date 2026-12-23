@@ -101,9 +101,9 @@ void SetupTrialMap(Trial *trial) {
 
             case 28:
                 if (command->mVariant == 77) {
-                    trial->mUnk_2e0 = command->mArg2;
+                    trial->mSoundSeqId = command->mArg2;
                 } else if (command->mVariant == 78) {
-                    trial->mUnk_2e0 = 0x11000;
+                    trial->mSoundSeqId = 0x11000;
                 }
                 command++;
                 break;
@@ -111,15 +111,15 @@ void SetupTrialMap(Trial *trial) {
             case 11:
                 if (command->mVariant == 16) {
                     trial->mUseTimer = TRUE;
-                    trial->mUnk_2ec = FALSE;
+                    trial->mTimeCountsUp = FALSE;
                     params.mTime = command->mArg1 * 60;
                 } else if (command->mVariant == 17) {
                     trial->mUseTimer = FALSE;
-                    trial->mUnk_2ec = FALSE;
+                    trial->mTimeCountsUp = FALSE;
                     params.mTime = 0x1734;
                 } else if (command->mVariant == 62) {
                     trial->mUseTimer = TRUE;
-                    trial->mUnk_2ec = TRUE;
+                    trial->mTimeCountsUp = TRUE;
                     params.mTime = command->mArg1 * 60;
                     params.mTimeCountsUp = 1;
                 }
@@ -164,10 +164,10 @@ void SetupTrialMap(Trial *trial) {
             case 16:
                 if (command->mVariant == 16) {
                     params.mIcon19Allowed = 1;
-                    trial->mUnk_2ee = TRUE;
+                    trial->mIcon19Allowed = TRUE;
                 } else if (command->mVariant == 17) {
                     params.mIcon19Allowed = 0;
-                    trial->mUnk_2ee = FALSE;
+                    trial->mIcon19Allowed = FALSE;
                 }
                 command++;
                 break;
@@ -227,10 +227,10 @@ void SetupTrialMap(Trial *trial) {
                     }
                 } else if (command->mVariant == 32) {
                 } else if (command->mVariant == 33) {
-                    trial->mUnk_344 = command->mArg1;
+                    trial->mRemovedPerCut = command->mArg1;
                     trial->mIntervalCut = command->mArg2;
                     trial->mMinSpawnInterval = command->mArg3;
-                    trial->mUnk_370 = 0;
+                    trial->mCapturedSinceCutCount = 0;
                 } else if (command->mVariant == 38) {
                     trial->mSpawnLimit = command->mArg1;
                 }

@@ -195,7 +195,7 @@ public:
     /* 2429 */ u8 mIsHighlighted;
     /* 242a */ u8 pad_242a[0x2];
     /* 242c */ s32 mHighlightKind;
-    /* 2430 */ HSN::FgmHandle mUnk_2430;
+    /* 2430 */ HSN::FgmHandle mFgmHandle;
     /* 2440 */ ObjOpenWin mOpenWin;
 };
 

@@ -63,7 +63,7 @@ YakumonoObjectData *FindOrAddMapObjectData(MapObjectRecord *record, s32 mapId, s
             record->mMapId = mapId;
             record->mIndex = index;
             record->mData.mYakumonoId = 0;
-            record->mData.mUnk_04 = 0;
+            record->mData.mYakumonoStatus = 0;
             record->mData.mSpawnSlotId = -1;
             return &record->mData;
         }
