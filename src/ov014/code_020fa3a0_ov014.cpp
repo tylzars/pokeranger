@@ -719,13 +719,13 @@ FactoryBase *ModeDictionary::UpdateList(s32 touchX, s32 touchY) {
             SetupListPage();
             LoadSubBgByIndex(mParamTable->mSubBgIndex);
             reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1600;
-            FadeInMainScreen(this, 10);
-            FadeInSubScreen(this, 10);
+            FadeInMainScreen(10);
+            FadeInSubScreen(10);
             mStep = DICTIONARY_STEP_FADE_IN;
             break;
         case DICTIONARY_STEP_FADE_IN:
-            if (IsMainScreenFadeDone(this) != FALSE) {
-                if (IsSubScreenFadeDone(this) != FALSE) {
+            if (IsMainScreenFadeDone() != FALSE) {
+                if (IsSubScreenFadeDone() != FALSE) {
                     mStep = DICTIONARY_STEP_INPUT;
                 }
             }
@@ -870,14 +870,14 @@ FactoryBase *ModeDictionary::UpdateList(s32 touchX, s32 touchY) {
             break;
         case DICTIONARY_STEP_PICKED:
             if (mRowButtons[(mScroll + mTappedRow) % DICTIONARY_ROW_COUNT]->mCursorObj.mPressTimer == 0) {
-                StartMainScreenFadeToWhite(this, 10);
-                StartSubScreenFadeToWhite(this, 10);
+                StartMainScreenFadeToWhite(10);
+                StartSubScreenFadeToWhite(10);
                 mStep = DICTIONARY_STEP_TO_DETAIL;
             }
             break;
         case DICTIONARY_STEP_TO_DETAIL:
-            if (IsMainScreenFadeDone(this) != FALSE) {
-                if (IsSubScreenFadeDone(this) != FALSE) {
+            if (IsMainScreenFadeDone() != FALSE) {
+                if (IsSubScreenFadeDone() != FALSE) {
                     for (i = 0; i < DICTIONARY_ROW_COUNT; i++) {
                         SetCursorObjParked(&mRowButtons[i]->mCursorObj, TRUE);
                         SetObjParked(mUnreadMarks[i], TRUE);
@@ -889,15 +889,15 @@ FactoryBase *ModeDictionary::UpdateList(s32 touchX, s32 touchY) {
             break;
         case DICTIONARY_STEP_LEAVE:
             if (mBackButton->mCursorObj.mPressTimer == 0) {
-                StartMainScreenFadeToWhite(this, 10);
-                StartSubScreenFadeToWhite(this, 10);
+                StartMainScreenFadeToWhite(10);
+                StartSubScreenFadeToWhite(10);
                 StopCurrentSoundSeq(30);
                 mStep = DICTIONARY_STEP_WAIT_LEAVE;
             }
             break;
         case DICTIONARY_STEP_WAIT_LEAVE:
-            if (IsMainScreenFadeDone(this) != FALSE) {
-                if (IsSubScreenFadeDone(this) != FALSE) {
+            if (IsMainScreenFadeDone() != FALSE) {
+                if (IsSubScreenFadeDone() != FALSE) {
                     return gFactoryModeField;
                 }
             }
@@ -920,13 +920,13 @@ FactoryBase *ModeDictionary::UpdateDetailState1() {
             PrintSubScreenHeading(GetKindText(gMessageTextMgr, 18, mParamTable[mEntryIndex].mCaptionId));
             SetupDetailPage();
             LoadSubBgByIndex(mParamTable[mEntryIndex].mSubBgIndex);
-            FadeInMainScreen(this, 10);
-            FadeInSubScreen(this, 10);
+            FadeInMainScreen(10);
+            FadeInSubScreen(10);
             mStep = DICTIONARY_STEP_FADE_IN;
             break;
         case DICTIONARY_STEP_FADE_IN:
-            if (IsMainScreenFadeDone(this) != FALSE) {
-                if (IsSubScreenFadeDone(this) != FALSE) {
+            if (IsMainScreenFadeDone() != FALSE) {
+                if (IsSubScreenFadeDone() != FALSE) {
                     mStep = DICTIONARY_STEP_INPUT;
                 }
             }
@@ -940,14 +940,14 @@ FactoryBase *ModeDictionary::UpdateDetailState1() {
             break;
         case DICTIONARY_STEP_LEAVE:
             if (mBackButton->mCursorObj.mPressTimer == 0) {
-                StartMainScreenFadeToWhite(this, 10);
-                StartSubScreenFadeToWhite(this, 10);
+                StartMainScreenFadeToWhite(10);
+                StartSubScreenFadeToWhite(10);
                 mStep = DICTIONARY_STEP_WAIT_LEAVE;
             }
             break;
         case DICTIONARY_STEP_WAIT_LEAVE:
-            if (IsMainScreenFadeDone(this) != FALSE) {
-                if (IsSubScreenFadeDone(this) != FALSE) {
+            if (IsMainScreenFadeDone() != FALSE) {
+                if (IsSubScreenFadeDone() != FALSE) {
                     SetState(DICTIONARY_STATE_LIST);
                 }
             }
@@ -965,13 +965,13 @@ FactoryBase *ModeDictionary::UpdateDetailState2() {
             PrintSubScreenHeading(GetKindText(gMessageTextMgr, 18, mParamTable[mEntryIndex].mCaptionId));
             SetupDetailPage();
             LoadSubBgByIndex(mParamTable[mEntryIndex].mSubBgIndex);
-            FadeInMainScreen(this, 10);
-            FadeInSubScreen(this, 10);
+            FadeInMainScreen(10);
+            FadeInSubScreen(10);
             mStep = DICTIONARY_STEP_FADE_IN;
             break;
         case DICTIONARY_STEP_FADE_IN:
-            if (IsMainScreenFadeDone(this) != FALSE) {
-                if (IsSubScreenFadeDone(this) != FALSE) {
+            if (IsMainScreenFadeDone() != FALSE) {
+                if (IsSubScreenFadeDone() != FALSE) {
                     mStep = DICTIONARY_STEP_INPUT;
                 }
             }
@@ -985,14 +985,14 @@ FactoryBase *ModeDictionary::UpdateDetailState2() {
             break;
         case DICTIONARY_STEP_LEAVE:
             if (mBackButton->mCursorObj.mPressTimer == 0) {
-                StartMainScreenFadeToWhite(this, 10);
-                StartSubScreenFadeToWhite(this, 10);
+                StartMainScreenFadeToWhite(10);
+                StartSubScreenFadeToWhite(10);
                 mStep = DICTIONARY_STEP_WAIT_LEAVE;
             }
             break;
         case DICTIONARY_STEP_WAIT_LEAVE:
-            if (IsMainScreenFadeDone(this) != FALSE) {
-                if (IsSubScreenFadeDone(this) != FALSE) {
+            if (IsMainScreenFadeDone() != FALSE) {
+                if (IsSubScreenFadeDone() != FALSE) {
                     SetState(DICTIONARY_STATE_LIST);
                 }
             }
@@ -1010,15 +1010,15 @@ FactoryBase *ModeDictionary::UpdateDetailState3() {
             PrintSubScreenHeading(GetKindText(gMessageTextMgr, 18, mParamTable[mEntryIndex].mCaptionId));
             SetupDetailPage();
             LoadSubBgByIndex(mParamTable[mEntryIndex].mSubBgIndex);
-            FadeInMainScreen(this, 10);
-            FadeInSubScreen(this, 10);
+            FadeInMainScreen(10);
+            FadeInSubScreen(10);
             mStep = DICTIONARY_STEP_FADE_IN;
             SetObjParked(mZitenFrameObj, FALSE);
             SetObjParked(mZitenICNObj, FALSE);
             break;
         case DICTIONARY_STEP_FADE_IN:
-            if (IsMainScreenFadeDone(this) != FALSE) {
-                if (IsSubScreenFadeDone(this) != FALSE) {
+            if (IsMainScreenFadeDone() != FALSE) {
+                if (IsSubScreenFadeDone() != FALSE) {
                     mStep = DICTIONARY_STEP_INPUT;
                 }
             }
@@ -1032,14 +1032,14 @@ FactoryBase *ModeDictionary::UpdateDetailState3() {
             break;
         case DICTIONARY_STEP_LEAVE:
             if (mBackButton->mCursorObj.mPressTimer == 0) {
-                StartMainScreenFadeToWhite(this, 10);
-                StartSubScreenFadeToWhite(this, 10);
+                StartMainScreenFadeToWhite(10);
+                StartSubScreenFadeToWhite(10);
                 mStep = DICTIONARY_STEP_WAIT_LEAVE;
             }
             break;
         case DICTIONARY_STEP_WAIT_LEAVE:
-            if (IsMainScreenFadeDone(this) != FALSE) {
-                if (IsSubScreenFadeDone(this) != FALSE) {
+            if (IsMainScreenFadeDone() != FALSE) {
+                if (IsSubScreenFadeDone() != FALSE) {
                     SetObjParked(mZitenFrameObj, TRUE);
                     SetObjParked(mZitenICNObj, TRUE);
                     SetState(DICTIONARY_STATE_LIST);

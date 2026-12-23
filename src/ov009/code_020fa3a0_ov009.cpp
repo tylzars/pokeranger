@@ -72,8 +72,8 @@ ModeSaveComplete::ModeSaveComplete() : mUnk_34(0), mUnk_38(0) {
     *(GameDataCopy *) saveCopy = *(GameDataCopy *) gameData;
     *(SaveDataCopy *) &saveCopy->mSaveData = *(SaveDataCopy *) &gameData->mSaveData;
     DC_FlushRange(&mSaveBuffer, (sizeof(GameDataCopy) + sizeof(SaveDataCopy)));
-    FadeInMainScreen(this, 1);
-    FadeInSubScreen(this, 1);
+    FadeInMainScreen(1);
+    FadeInSubScreen(1);
     SetRegionRanges(gRegionAllocator, 0x4000, 0x8000, 0xc000, 0x10000, 0, 0, 0, 0);
     ResetRanges(gRangeAllocator);
 }

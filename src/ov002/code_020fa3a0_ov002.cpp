@@ -543,7 +543,7 @@ ModeFieldInit::ModeFieldInit() {
     SetBgExtPlttBank(*this, 64);
     QueueCallThreeArgs(gCallQueue, QUEUED_CALL_SET_MAIN_DISPLAY_MODE, 1, 5, 1);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | 0x10;
-    SetMainVisiblePlanes(this, 31);
+    SetMainVisiblePlanes(31);
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcffd) | 2;
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcfff) | 0x10;
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
@@ -1081,9 +1081,9 @@ FactoryBase *ModeField::UpdateMode() {
                     SetFreezeFlag4(1);
                 }
             }
-            SetMainScreenFadeDelay(this, 30);
-            SetSubScreenFadeDelay(this, 30);
-            FadeInMainScreen(this, 10);
+            SetMainScreenFadeDelay(30);
+            SetSubScreenFadeDelay(30);
+            FadeInMainScreen(10);
             mState = MODE_FIELD_STATE_PLAY;
         }
     }
@@ -1133,13 +1133,13 @@ FactoryBase *ModeField::UpdateMode() {
         UpdateMissionScripts(mMissionState);
         if (mExitRequested != 0) {
             if (mState != MODE_FIELD_STATE_FADE_OUT) {
-                StartMainFadeToBlack(this, 30);
+                StartMainFadeToBlack(30);
                 mState = MODE_FIELD_STATE_FADE_OUT;
             }
         }
     }
     if (mState == MODE_FIELD_STATE_FADE_OUT) {
-        if (IsMainScreenFadeDone(this) != FALSE) {
+        if (IsMainScreenFadeDone() != FALSE) {
             mState = 0;
         }
     }
@@ -1148,13 +1148,13 @@ FactoryBase *ModeField::UpdateMode() {
     L5:
         u8 saveStep = mSaveStep;
         if (saveStep == 0) {
-            SetMainVisiblePlanes(this, 18);
+            SetMainVisiblePlanes(18);
             ReleasePlayers();
             ResetSaveData(gGameData);
             mPaletteBlock = AllocInRange(gRangeAllocator, 2, 1);
             QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_BG_PALETTE, (s32) gBlackColor,
                                (**mPaletteBlock).mStart, 2);
-            FadeInMainScreen(this, 1);
+            FadeInMainScreen(1);
             if (mLoadResult == 3) {
                 ShowMessageWithArgs(3, 0x012e0065, 0, 0, 0, 0);
                 gModeMgr->mResetEnabled = 0;
@@ -1211,10 +1211,10 @@ FactoryBase *ModeField::UpdateMode() {
         } else if (saveStep == MODE_FIELD_SAVE_STEP_CLOSE) {
             FreeRangeBlock(gRangeAllocator, mPaletteBlock);
             CloseMessageWindow(3);
-            StartMainFadeToBlack(this, 30);
+            StartMainFadeToBlack(30);
             mSaveStep = MODE_FIELD_SAVE_STEP_WAIT_FADE;
         } else if (saveStep == MODE_FIELD_SAVE_STEP_WAIT_FADE) {
-            if (IsMainScreenFadeDone(this) != FALSE) {
+            if (IsMainScreenFadeDone() != FALSE) {
                 RequestNextFactory(gModeMgr, gFactoryModeTitle);
             }
         } else if (saveStep == MODE_FIELD_SAVE_STEP_READ_ERROR) {
@@ -2510,9 +2510,9 @@ s32 ModeField::PlacePartyOnMap(s32 playerIndex, MapRecord *arrivalRecord, Map *m
         leaderOnly = 1;
     }
     Vec3 position = GetMapRecordPosition(map, arrivalRecord);
-    SetPartyPosition(GetPlayerParty(playerIndex), &position, GetMapRecordHeading(map, arrivalRecord));
+    SetPartyPosition(GetPlayerParty(playerIndex), &position, map->GetMapRecordHeading(arrivalRecord));
     ResetTrail(GetPlayerParty(playerIndex));
-    SpawnMapPartyCharacters(gMapMgr, playerIndex, map, leaderOnly);
+    gMapMgr->SpawnMapPartyCharacters(playerIndex, map, leaderOnly);
     if (IsRidingSpawnMap(map->mParams) != FALSE || IsPartyRideKeptMap(map->mParams) != FALSE) {
         for (memberIndex = 0; memberIndex < memberCount; memberIndex++) {
             if (IsPartnerMember(&gGameData->mParties[playerIndex], memberIndex) != FALSE) {
@@ -3802,7 +3802,7 @@ void LoadPlayerMap(FieldPlayer *fieldPlayer, SaveData *saveData) {
     map->mFgmFadeState = MAP_FGM_FADE_STATE_IN;
     map->mFgmFadeTimer = 60;
     fieldPlayer->ResetCameraToPlayer(0);
-    SpawnMapPartyCharacters(gMapMgr, fieldPlayer->mPlayerIndex, fieldPlayer->mMap, 0);
+    gMapMgr->SpawnMapPartyCharacters(fieldPlayer->mPlayerIndex, fieldPlayer->mMap, 0);
     fieldPlayer->mModeField->OpenMenuMiniMap(fieldPlayer->mPlayerIndex, fieldPlayer->mMap);
     SetDragEnabled(*fieldPlayer->mModeField, gGameData->mPlayerInputIndices[fieldPlayer->mPlayerIndex], 1);
     fieldPlayer->LoadScriptFields(saveData);
@@ -3813,7 +3813,7 @@ void LoadPlayerMap(FieldPlayer *fieldPlayer, SaveData *saveData) {
 void FieldPlayer::ReleaseMap() {
     mCarriedPokemonId = 0;
     ResetTrail(&gGameData->mParties[mPlayerIndex]);
-    ReleaseMapPartyCharacters(gMapMgr, mPlayerIndex);
+    gMapMgr->ReleaseMapPartyCharacters(mPlayerIndex);
     ReleaseLoadedMap(gMapMgr, mMap);
     mMapSnatch = NULL;
     RemoveUnusedDataFiles(GetDataFileCache());
@@ -4293,7 +4293,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
 
     if (fieldPlayer->mCaptureRequested != 0 && fieldPlayer->mCaptureForced == 0) {
         fieldPlayer->IsDraggingOrHelping();
-        IsMainScreenFadeDone(fieldPlayer->mModeField);
+        fieldPlayer->mModeField->IsMainScreenFadeDone();
     }
     if (fieldPlayer->mPrevDraggingMember != fieldPlayer->mDraggingMember) {
         fieldPlayer->mPrevDraggingMember = fieldPlayer->mDraggingMember;
@@ -4357,7 +4357,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             fieldPlayer->mMap->UpdateSpawns();
             fieldPlayer->TryStartMemberAction();
             status = 0;
-            if (fieldPlayer->mModeField->mFreezeFlags == 0 && IsMainScreenFadedIn(fieldPlayer->mModeField) != FALSE) {
+            if (fieldPlayer->mModeField->mFreezeFlags == 0 && fieldPlayer->mModeField->IsMainScreenFadedIn() != FALSE) {
                 status = 1;
             }
             if (fieldPlayer->mModeField->mFreezeFlags == 0) {
@@ -4420,7 +4420,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 break;
             }
             if (value != 0 && GetPokemonCountOverLimit(fieldPlayer->mPlayerIndex) > 0) {
-                FadeInMainScreen(fieldPlayer->mModeField, 30);
+                fieldPlayer->mModeField->FadeInMainScreen(30);
                 fieldPlayer->mModeField->SetFreezeFlag16(1);
                 fieldPlayer->mModeField->SetPlayerDragVisible(gGameData->mPlayerInputIndices[fieldPlayer->mPlayerIndex],
                                                               0);
@@ -4432,8 +4432,8 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 fieldPlayer->mTalkMessageId = 0;
                 SetCharacterHandle(&fieldPlayer->mTalkCharacter, NULL);
                 fieldPlayer->mStep = 0;
-                StartSubFadeToBlack(fieldPlayer->mModeField, 20);
-                StartMainFadeToBlack(fieldPlayer->mModeField, 20);
+                fieldPlayer->mModeField->StartSubFadeToBlack(20);
+                fieldPlayer->mModeField->StartMainFadeToBlack(20);
                 SetMapFgmFade(fieldPlayer->mMap, MAP_FGM_FADE_STATE_OUT, 20);
                 fieldPlayer->mState = FIELD_PLAYER_STATE_PARTY_MAP_CREATE;
                 break;
@@ -4918,10 +4918,10 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             fieldPlayer->ClearSelectionsIfIdle(0);
             break;
         case FIELD_PLAYER_STATE_CAPTURE_PREPARE:
-            if (IsMainScreenFadeDone(fieldPlayer->mModeField) == FALSE) {
+            if (fieldPlayer->mModeField->IsMainScreenFadeDone() == FALSE) {
                 break;
             }
-            if (IsMainScreenFadedIn(fieldPlayer->mModeField) != FALSE) {
+            if (fieldPlayer->mModeField->IsMainScreenFadedIn() != FALSE) {
                 Player *character;
                 if (fieldPlayer->StartCapturePokemon() != FALSE) {
                     fieldPlayer->StartEncountWipe();
@@ -4940,7 +4940,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 fieldPlayer->mState = FIELD_PLAYER_STATE_RESUME;
                 break;
             }
-            if (IsMainScreenFadedOut(fieldPlayer->mModeField) == FALSE) {
+            if (fieldPlayer->mModeField->IsMainScreenFadedOut() == FALSE) {
                 break;
             }
             {
@@ -4958,11 +4958,11 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 break;
             }
             fieldPlayer->EndEncountWipe();
-            FadeInMainScreen(fieldPlayer->mModeField, 10);
+            fieldPlayer->mModeField->FadeInMainScreen(10);
             fieldPlayer->mState = FIELD_PLAYER_STATE_CAPTURE_START;
             break;
         case FIELD_PLAYER_STATE_CAPTURE_START:
-            if (IsMainScreenFadeDone(fieldPlayer->mModeField) == FALSE) {
+            if (fieldPlayer->mModeField->IsMainScreenFadeDone() == FALSE) {
                 break;
             }
             AddStat(GetPlayStats(), 0x11000000, 1);
@@ -5173,8 +5173,8 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 fieldPlayer->mStep = fieldPlayer->mStep - 1;
                 break;
             }
-            StartSubFadeToBlack(fieldPlayer->mModeField, 30);
-            StartMainFadeToBlack(fieldPlayer->mModeField, 30);
+            fieldPlayer->mModeField->StartSubFadeToBlack(30);
+            fieldPlayer->mModeField->StartMainFadeToBlack(30);
             SetMapFgmFade(fieldPlayer->mCaptureMap, MAP_FGM_FADE_STATE_OUT, 30);
             fieldPlayer->mState = FIELD_PLAYER_STATE_CAPTURE_APPLY;
             fieldPlayer->mStep = 0;
@@ -5187,7 +5187,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             }
             AddStat(GetPlayStats(), 0x11000004, 1);
             fieldPlayer->mModeField->CloseLocalMenu(fieldPlayer->mPlayerIndex);
-            StartMainFadeToBlack(fieldPlayer->mModeField, 0);
+            fieldPlayer->mModeField->StartMainFadeToBlack(0);
             SetMapFgmFade(fieldPlayer->mCaptureMap, MAP_FGM_FADE_STATE_OUT, 0);
             fieldPlayer->mState = FIELD_PLAYER_STATE_CAPTURE_APPLY;
             fieldPlayer->mStep = 0;
@@ -5197,8 +5197,8 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 fieldPlayer->mStep = fieldPlayer->mStep - 1;
                 break;
             }
-            StartSubFadeToBlack(fieldPlayer->mModeField, 30);
-            StartMainFadeToBlack(fieldPlayer->mModeField, 30);
+            fieldPlayer->mModeField->StartSubFadeToBlack(30);
+            fieldPlayer->mModeField->StartMainFadeToBlack(30);
             SetMapFgmFade(fieldPlayer->mCaptureMap, MAP_FGM_FADE_STATE_OUT, 30);
             fieldPlayer->mState = FIELD_PLAYER_STATE_CAPTURE_APPLY;
             fieldPlayer->mStep = 0;
@@ -5209,8 +5209,8 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 fieldPlayer->mStep = fieldPlayer->mStep - 1;
                 break;
             }
-            StartSubFadeToBlack(fieldPlayer->mModeField, 180);
-            StartMainFadeToBlack(fieldPlayer->mModeField, 180);
+            fieldPlayer->mModeField->StartSubFadeToBlack(180);
+            fieldPlayer->mModeField->StartMainFadeToBlack(180);
             SetMapFgmFade(fieldPlayer->mCaptureMap, MAP_FGM_FADE_STATE_OUT, 0);
             fieldPlayer->mState = FIELD_PLAYER_STATE_CAPTURE_APPLY;
             fieldPlayer->mStep = 0;
@@ -5218,7 +5218,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
         case FIELD_PLAYER_STATE_CAPTURE_APPLY: {
             s32 outOfRevives;
             InputMgr *unusedInputMgr;
-            if (IsMainScreenFadeDone(fieldPlayer->mModeField) == FALSE) {
+            if (fieldPlayer->mModeField->IsMainScreenFadeDone() == FALSE) {
                 break;
             }
             if (GetRecordReviveCount(GetFieldPlayerRecord(gGameData, fieldPlayer->mPlayerIndex)) == 0) {
@@ -5239,7 +5239,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             if (fieldPlayer->mMap != NULL) {
                 LoadMapSoundGroup(fieldPlayer->mMap);
             }
-            CombineMainVisiblePlanes(fieldPlayer->mModeField, 4);
+            fieldPlayer->mModeField->CombineMainVisiblePlanes(4);
             fieldPlayer->mModeField->ClearHpGaugeHidden();
             if (outOfRevives != 0) {
                 if (fieldPlayer->mCompeScriptId != 0) {
@@ -5256,7 +5256,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                     break;
                 }
                 fieldPlayer->mModeField->SetFreezeFlag8(1, 1);
-                FadeInMainScreen(fieldPlayer->mModeField, 240);
+                fieldPlayer->mModeField->FadeInMainScreen(240);
                 fieldPlayer->mStep = 0;
                 {
                     Player *character = GetPlayerCharacter(GetFieldParty(gGameData, fieldPlayer->mPlayerIndex));
@@ -5286,8 +5286,8 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 }
             }
             if (GetPokemonCountOverLimit(fieldPlayer->mPlayerIndex) > 0) {
-                SetSubScreenFadeDelay(fieldPlayer->mModeField, 10);
-                SetMainScreenFadeDelay(fieldPlayer->mModeField, 10);
+                fieldPlayer->mModeField->SetSubScreenFadeDelay(10);
+                fieldPlayer->mModeField->SetMainScreenFadeDelay(10);
                 fieldPlayer->mMap->mFgmFadeDelayTimer = 3;
             }
             fieldPlayer->mState = FIELD_PLAYER_STATE_CAPTURE_RETURN;
@@ -5298,7 +5298,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             if (fieldPlayer->mCaptureEndScriptId != 0) {
                 gModeMgr->StartScriptThread(fieldPlayer->mPlayerIndex, fieldPlayer->mCaptureEndScriptId, 0);
             } else {
-                FadeInMainScreen(fieldPlayer->mModeField, 30);
+                fieldPlayer->mModeField->FadeInMainScreen(30);
             }
             if (fieldPlayer->mMap->mSpecial != NULL) {
                 fieldPlayer->mMap->mSpecial->SetPaused(0);
@@ -5404,49 +5404,49 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 }
                 if (fieldPlayer->mFadesOnExit != 0) {
                     if (IsCharacterHandleValid(&fieldPlayer->mCarriedCharacter) != FALSE) {
-                        StartMainScreenFadeToWhite(fieldPlayer->mModeField, 45);
+                        fieldPlayer->mModeField->StartMainScreenFadeToWhite(45);
                     } else if (fieldPlayer->mExitKind == 104) {
-                        StartMainFadeToBlack(fieldPlayer->mModeField, 45);
+                        fieldPlayer->mModeField->StartMainFadeToBlack(45);
                     } else if (fieldPlayer->mExitKind == 1) {
-                        StartMainFadeToBlack(fieldPlayer->mModeField, 45);
+                        fieldPlayer->mModeField->StartMainFadeToBlack(45);
                     } else if (fieldPlayer->mExitKind == 2) {
-                        StartMainFadeToBlack(fieldPlayer->mModeField, 45);
+                        fieldPlayer->mModeField->StartMainFadeToBlack(45);
                     } else {
                         s32 prevHasIrisGroup = gMapMgr->mMapParams[prevMapId].mIrisFadeGroup != 0 ? 1 : 0;
                         s32 nextUsesIrisFade = gMapMgr->mMapParams[value].mUseIrisFade != 0 ? 1 : 0;
                         s32 nextHasIrisGroup = gMapMgr->mMapParams[value].mIrisFadeGroup != 0 ? 1 : 0;
                         if (gMapMgr->mMapParams[prevMapId].mUseIrisFade != 0) {
                             if (nextUsesIrisFade != 0) {
-                                StartMainScreenIrisFadeOut(fieldPlayer->mModeField, fieldPlayer->mPlayerIndex, 45);
+                                fieldPlayer->mModeField->StartMainScreenIrisFadeOut(fieldPlayer->mPlayerIndex, 45);
                             } else {
-                                StartMainScreenWipeFadeOut(fieldPlayer->mModeField, 45);
+                                fieldPlayer->mModeField->StartMainScreenWipeFadeOut(45);
                             }
                         } else if (prevHasIrisGroup != 0) {
                             if (nextHasIrisGroup != 0) {
-                                StartMainFadeToBlack(fieldPlayer->mModeField, 45);
+                                fieldPlayer->mModeField->StartMainFadeToBlack(45);
                             } else {
-                                StartMainScreenIrisFadeOut(fieldPlayer->mModeField, fieldPlayer->mPlayerIndex, 45);
+                                fieldPlayer->mModeField->StartMainScreenIrisFadeOut(fieldPlayer->mPlayerIndex, 45);
                             }
                         } else if (nextUsesIrisFade != 0) {
-                            StartMainFadeToBlack(fieldPlayer->mModeField, 45);
+                            fieldPlayer->mModeField->StartMainFadeToBlack(45);
                         } else if (nextHasIrisGroup != 0) {
-                            StartMainScreenIrisFadeOut(fieldPlayer->mModeField, fieldPlayer->mPlayerIndex, 45);
+                            fieldPlayer->mModeField->StartMainScreenIrisFadeOut(fieldPlayer->mPlayerIndex, 45);
                         } else {
-                            StartMainFadeToBlack(fieldPlayer->mModeField, 45);
+                            fieldPlayer->mModeField->StartMainFadeToBlack(45);
                         }
                     }
                 }
-                StartSubFadeToBlack(fieldPlayer->mModeField, 30);
+                fieldPlayer->mModeField->StartSubFadeToBlack(30);
                 if (soundSeqValue != 0) {
                     fieldPlayer->mModeField->StopCurrentSoundSeq(30);
                 }
                 SetMapFgmFade(fieldPlayer->mMap, MAP_FGM_FADE_STATE_OUT, 30);
-            } else if (fieldPlayer->mFadesOnExit == 0 || IsMainScreenFadeDone(fieldPlayer->mModeField) != FALSE) {
+            } else if (fieldPlayer->mFadesOnExit == 0 || fieldPlayer->mModeField->IsMainScreenFadeDone() != FALSE) {
                 fieldPlayer->mCarriedPokemonId = IsCharacterHandleValid(&fieldPlayer->mCarriedCharacter) != FALSE
                                                      ? GetCharacterHandleTypeId(&fieldPlayer->mCarriedCharacter)
                                                      : 0;
                 ResetTrail(GetFieldParty(gGameData, fieldPlayer->mPlayerIndex));
-                ReleaseMapPartyCharacters(gMapMgr, fieldPlayer->mPlayerIndex);
+                gMapMgr->ReleaseMapPartyCharacters(fieldPlayer->mPlayerIndex);
                 if (fieldPlayer->mCompeScriptId == 0 || fieldPlayer->mMap->mIsCompe == 0 || prevMapId != value) {
                     ReleaseLoadedMap(gMapMgr, fieldPlayer->mMap);
                     fieldPlayer->mMap = NULL;
@@ -5569,18 +5569,18 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                     break;
                 }
                 if (fieldPlayer->mCarriedPokemonId != 0) {
-                    FadeInMainScreen(fieldPlayer->mModeField, 45);
+                    fieldPlayer->mModeField->FadeInMainScreen(45);
                 } else {
                     if (GetMapMgrRecord(GetMapMgr(), fieldPlayer->mPrevMapId)->mIrisFadeGroup != 0 &&
                         IsIrisInAfterFlaggedMap(fieldPlayer->mMap->mParams)) {
-                        StartMainScreenIrisFadeIn(fieldPlayer->mModeField, fieldPlayer->mPlayerIndex, -1);
+                        fieldPlayer->mModeField->StartMainScreenIrisFadeIn(fieldPlayer->mPlayerIndex, -1);
                     } else if (GetMapMgrRecord(GetMapMgr(), fieldPlayer->mPrevMapId)->mIrisFadeGroup == 0 &&
                                IsIrisInAfterPlainMap(fieldPlayer->mMap->mParams)) {
-                        StartMainScreenIrisFadeIn(fieldPlayer->mModeField, fieldPlayer->mPlayerIndex, -1);
+                        fieldPlayer->mModeField->StartMainScreenIrisFadeIn(fieldPlayer->mPlayerIndex, -1);
                     } else if (IsIrisInMap(fieldPlayer->mMap->mParams)) {
-                        StartMainScreenIrisFadeIn(fieldPlayer->mModeField, fieldPlayer->mPlayerIndex, -1);
+                        fieldPlayer->mModeField->StartMainScreenIrisFadeIn(fieldPlayer->mPlayerIndex, -1);
                     } else {
-                        FadeInMainScreen(fieldPlayer->mModeField, 45);
+                        fieldPlayer->mModeField->FadeInMainScreen(45);
                     }
                 }
                 SetMapFgmFade(fieldPlayer->mMap, MAP_FGM_FADE_STATE_IN, 40);
@@ -5653,13 +5653,13 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
         case FIELD_PLAYER_STATE_MAP_ARRIVE_WAIT: {
             Player *character;
             if (fieldPlayer->mModeField->mHoldBaseSoundSeq != 0 &&
-                GetMainScreenFadeRemaining(fieldPlayer->mModeField) < 15) {
+                fieldPlayer->mModeField->GetMainScreenFadeRemaining() < 15) {
                 fieldPlayer->mModeField->mHoldBaseSoundSeq = 0;
                 if (fieldPlayer->IsTelopDone() != FALSE) {
                     fieldPlayer->mModeField->SetBaseSoundSeq(fieldPlayer->mModeField->GetBaseSoundSeqId(), 0);
                 }
             }
-            if (IsMainScreenFadeDone(fieldPlayer->mModeField) == FALSE) {
+            if (fieldPlayer->mModeField->IsMainScreenFadeDone() == FALSE) {
                 break;
             }
             character = GetMemberCharacter(GetFieldParty(gGameData, fieldPlayer->mPlayerIndex), 0);
@@ -5722,7 +5722,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             break;
         case FIELD_PLAYER_STATE_PAIR_MESSAGE: {
             s32 step;
-            if (IsMainScreenFadeDone(fieldPlayer->mModeField) == FALSE) {
+            if (fieldPlayer->mModeField->IsMainScreenFadeDone() == FALSE) {
                 break;
             }
             step = fieldPlayer->mStep;
@@ -6345,7 +6345,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             break;
         case FIELD_PLAYER_STATE_KNOCKED_OUT: {
             s32 step;
-            if (IsMainScreenFadeDone(fieldPlayer->mModeField) == FALSE) {
+            if (fieldPlayer->mModeField->IsMainScreenFadeDone() == FALSE) {
                 break;
             }
             step = fieldPlayer->mStep;
@@ -6373,8 +6373,8 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                         }
                     }
                     SetMapFgmFade(fieldPlayer->mMap, MAP_FGM_FADE_STATE_OUT, 60);
-                    StartMainFadeToBlack(fieldPlayer->mModeField, 60);
-                    StartSubFadeToBlack(fieldPlayer->mModeField, 60);
+                    fieldPlayer->mModeField->StartMainFadeToBlack(60);
+                    fieldPlayer->mModeField->StartSubFadeToBlack(60);
                     fieldPlayer->mStep = 901;
                 }
             } else if (step >= 901 && step < 970) {
@@ -6437,7 +6437,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                     if (fieldPlayer->mLoadedSave == NULL) {
                         fieldPlayer->mStep = 3000;
                     } else {
-                        FadeInMainScreen(fieldPlayer->mModeField, 1);
+                        fieldPlayer->mModeField->FadeInMainScreen(1);
                         fieldPlayer->mMap->mDrawHidden = 1;
                         StartMapExtraTint(fieldPlayer->mMapSnatch, 0, 0);
                         window = ShowMessageWithArgs(3, 0x12e0013, 0, 0, 0, 0);
@@ -6465,8 +6465,8 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             } else if (step >= 3000 && step < 3060) {
                 fieldPlayer->mStep = fieldPlayer->mStep + 1;
                 if (fieldPlayer->mStep == 3050) {
-                    StartMainFadeToBlack(fieldPlayer->mModeField, 1);
-                    StartSubFadeToBlack(fieldPlayer->mModeField, 1);
+                    fieldPlayer->mModeField->StartMainFadeToBlack(1);
+                    fieldPlayer->mModeField->StartSubFadeToBlack(1);
                 }
             } else if (step == 3060) {
                 if (fieldPlayer->mLoadedSave != NULL) {
@@ -6483,7 +6483,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                         RequestNextFactory(gModeMgr, gFactoryModeCheckSystem);
                     } else {
                         fieldPlayer->mLoadedSave = NULL;
-                        FadeInMainScreen(fieldPlayer->mModeField, 1);
+                        fieldPlayer->mModeField->FadeInMainScreen(1);
                         fieldPlayer->mMap->mDrawHidden = 1;
                         StartMapExtraTint(fieldPlayer->mMapSnatch, 0, 0);
                         window = ShowMessageWithArgs(3, 0x12e0008, 0, 0, 0, 0);
@@ -6510,16 +6510,16 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             } else if (step >= 5000 && step < 6000) {
                 fieldPlayer->mStep = fieldPlayer->mStep + 1;
                 if (fieldPlayer->mStep == 5050) {
-                    StartMainFadeToBlack(fieldPlayer->mModeField, 1);
-                    StartSubFadeToBlack(fieldPlayer->mModeField, 1);
+                    fieldPlayer->mModeField->StartMainFadeToBlack(1);
+                    fieldPlayer->mModeField->StartSubFadeToBlack(1);
                     SetupGameForMission(gModeMgr, gMissionState->mMissionId);
                     RequestNextFactory(gModeMgr, gFactoryModeField);
                 }
             } else if (step >= 6000 && step < 7000) {
                 fieldPlayer->mStep = fieldPlayer->mStep + 1;
                 if (fieldPlayer->mStep == 6050) {
-                    StartMainFadeToBlack(fieldPlayer->mModeField, 1);
-                    StartSubFadeToBlack(fieldPlayer->mModeField, 1);
+                    fieldPlayer->mModeField->StartMainFadeToBlack(1);
+                    fieldPlayer->mModeField->StartSubFadeToBlack(1);
                     RequestNextFactory(gModeMgr, gFactoryModeTitle);
                 }
             }
@@ -6574,7 +6574,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                     SetMapTint0Disabled(item, 0);
                 }
                 SetMapBlackCover(fieldPlayer->mMap, 1, 120);
-                StartSubFadeToBlack(fieldPlayer->mModeField, 120);
+                fieldPlayer->mModeField->StartSubFadeToBlack(120);
                 break;
             }
             if (IsMessageWindowBusy(3) == FALSE) {
@@ -6586,8 +6586,8 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             if (IsMessageWindowClosed(3) == FALSE) {
                 break;
             }
-            StartMainFadeToBlack(fieldPlayer->mModeField, 1);
-            StartSubFadeToBlack(fieldPlayer->mModeField, 1);
+            fieldPlayer->mModeField->StartMainFadeToBlack(1);
+            fieldPlayer->mModeField->StartSubFadeToBlack(1);
             SetupStartMembers(GetFieldParty(gGameData, fieldPlayer->mPlayerIndex), 1);
             fieldPlayer->mModeField->SetMenuSaveEnabled(1);
             gModeMgr->StartScriptThread(fieldPlayer->mPlayerIndex, fieldPlayer->mRestartScriptId, 0);
@@ -6607,13 +6607,13 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                     *fieldPlayer->mModeField, gGameData->mPlayerInputIndices[fieldPlayer->mPlayerIndex]);
                 fieldPlayer->mState = FIELD_PLAYER_STATE_TRIAL;
             } else {
-                if (IsSubScreenFadedOut(fieldPlayer->mModeField) != FALSE) {
+                if (fieldPlayer->mModeField->IsSubScreenFadedOut() != FALSE) {
                     fieldPlayer->mTrialResult.mScore = fieldPlayer->mTrial->mScore;
                     fieldPlayer->mTrialResult.mCaptureCount = fieldPlayer->mTrial->mCaptureCount;
                     fieldPlayer->mTrialResult.mPlayFrames = fieldPlayer->mTrial->mPlayFrames;
                     fieldPlayer->mTrialTime = GetTrialTime(fieldPlayer->mTrial);
                 }
-                if (IsMainScreenFadeDone(fieldPlayer->mModeField) != FALSE) {
+                if (fieldPlayer->mModeField->IsMainScreenFadeDone() != FALSE) {
                     if (fieldPlayer->mTrialSoundSeqId != 0xffff0000) {
                         fieldPlayer->mModeField->StartSoundSeqById(fieldPlayer->mTrialSoundSeqId, 0);
                     }
@@ -6625,7 +6625,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                         AddVecCopy(&position, trialMap->mOrigin);
                         camera->LookAtPoint(&position, 0);
                     }
-                    FadeInMainScreen(fieldPlayer->mModeField, 30);
+                    fieldPlayer->mModeField->FadeInMainScreen(30);
                     fieldPlayer->mEndRequested = 0;
                     fieldPlayer->mState = FIELD_PLAYER_STATE_TRIAL_FADE_IN;
                 } else {
@@ -6634,14 +6634,14 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 }
             }
         case FIELD_PLAYER_STATE_TRIAL_FADE_IN:
-            if (IsMainScreenFadedIn(fieldPlayer->mModeField) == FALSE ||
-                IsSubScreenFadedIn(fieldPlayer->mModeField) == FALSE) {
+            if (fieldPlayer->mModeField->IsMainScreenFadedIn() == FALSE ||
+                fieldPlayer->mModeField->IsSubScreenFadedIn() == FALSE) {
                 mapFrozen = 1;
                 break;
             }
             fieldPlayer->mState = FIELD_PLAYER_STATE_TRIAL;
         case FIELD_PLAYER_STATE_TRIAL:
-            if (IsMainScreenFadeDone(fieldPlayer->mModeField) == FALSE) {
+            if (fieldPlayer->mModeField->IsMainScreenFadeDone() == FALSE) {
                 mapFrozen = 1;
                 break;
             }
@@ -6662,10 +6662,10 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                     fieldPlayer->mTrialResult.mCleared = 0;
                     fieldPlayer->mTrialResult.mEndRequested = 1;
                     fieldPlayer->mModeField->CloseLocalMenu(fieldPlayer->mPlayerIndex);
-                    StartMainFadeToBlack(fieldPlayer->mModeField, 10);
+                    fieldPlayer->mModeField->StartMainFadeToBlack(10);
                     fieldPlayer->mState = FIELD_PLAYER_STATE_TRIAL_END;
                 } else {
-                    StartMainFadeToBlack(fieldPlayer->mModeField, 1);
+                    fieldPlayer->mModeField->StartMainFadeToBlack(1);
                     fieldPlayer->mState = FIELD_PLAYER_STATE_TRIAL_NEXT;
                 }
                 mapFrozen = 1;
@@ -6675,7 +6675,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 fieldPlayer->mTrialResult.mCleared = 1;
                 fieldPlayer->mTrialResult.mEndRequested = 0;
                 fieldPlayer->mModeField->CloseLocalMenu(fieldPlayer->mPlayerIndex);
-                StartMainFadeToBlack(fieldPlayer->mModeField, 30);
+                fieldPlayer->mModeField->StartMainFadeToBlack(30);
                 fieldPlayer->mState = FIELD_PLAYER_STATE_TRIAL_END;
                 break;
             }
@@ -6683,7 +6683,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 fieldPlayer->mTrialResult.mCleared = 0;
                 fieldPlayer->mTrialResult.mEndRequested = 0;
                 fieldPlayer->mModeField->CloseLocalMenu(fieldPlayer->mPlayerIndex);
-                StartMainFadeToBlack(fieldPlayer->mModeField, 30);
+                fieldPlayer->mModeField->StartMainFadeToBlack(30);
                 fieldPlayer->mState = FIELD_PLAYER_STATE_TRIAL_END;
                 break;
             }
@@ -6700,7 +6700,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             Map *trialMap;
             fieldPlayer->SetMenuItem19Enabled(0);
             fieldPlayer->SetMenuItem18Enabled(0);
-            if (IsMainScreenFadeDone(fieldPlayer->mModeField) == FALSE) {
+            if (fieldPlayer->mModeField->IsMainScreenFadeDone() == FALSE) {
                 break;
             }
             fieldPlayer->mTrialParams.mTrialId = fieldPlayer->mTrial->mNextTrialId;
@@ -6730,7 +6730,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
         case FIELD_PLAYER_STATE_TRIAL_END: {
             fieldPlayer->SetMenuItem19Enabled(0);
             fieldPlayer->SetMenuItem18Enabled(0);
-            if (IsMainScreenFadeDone(fieldPlayer->mModeField) == FALSE) {
+            if (fieldPlayer->mModeField->IsMainScreenFadeDone() == FALSE) {
                 mapFrozen = 1;
                 break;
             }
@@ -6773,7 +6773,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             SetDemoPenEnabled(gInputMgr, 0);
             fieldPlayer->mTrialRequested = 0;
             SetDragEnabled(*fieldPlayer->mModeField, gGameData->mPlayerInputIndices[fieldPlayer->mPlayerIndex], 1);
-            SetVolumeLimit(gModeMgr, 127);
+            gModeMgr->SetVolumeLimit(127);
             gModeMgr->UnloadSoundGroupsFromKind1();
             gModeMgr->LoadKind1SoundGroup(GROUP_FIELD_FGM);
             gModeMgr->StopCurrentSoundSeq(0);
@@ -6783,13 +6783,13 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             if (fieldPlayer->mMap != NULL) {
                 SetMapFgmFade(fieldPlayer->mMap, MAP_FGM_FADE_STATE_IN, 30);
             }
-            FadeInMainScreen(fieldPlayer->mModeField, 30);
+            fieldPlayer->mModeField->FadeInMainScreen(30);
             fieldPlayer->mState = FIELD_PLAYER_STATE_RESUME;
             break;
         }
         case FIELD_PLAYER_STATE_COMPE_START_WAIT: {
             Player *character;
-            if (IsMainScreenFadeDone(fieldPlayer->mModeField) == FALSE) {
+            if (fieldPlayer->mModeField->IsMainScreenFadeDone() == FALSE) {
                 break;
             }
             fieldPlayer->SetEnabledFlag4(1);
@@ -6820,11 +6820,11 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 if (fieldPlayer->mModeField->IsScreenTelopDone() != FALSE) {
                     break;
                 }
-                StartMainFadeToBlack(fieldPlayer->mModeField, 60);
+                fieldPlayer->mModeField->StartMainFadeToBlack(60);
                 fieldPlayer->mStep = 1;
                 break;
             }
-            if (IsMainScreenFadeDone(fieldPlayer->mModeField) == FALSE) {
+            if (fieldPlayer->mModeField->IsMainScreenFadeDone() == FALSE) {
                 break;
             }
             SetHp(GetFieldPlayerRecord(gGameData, fieldPlayer->mPlayerIndex),
@@ -6859,10 +6859,10 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             s32 statIndex;
             if (fieldPlayer->mStep == 0) {
                 MessageWindow *window;
-                if (IsMainScreenFadedIn(fieldPlayer->mModeField) == FALSE) {
+                if (fieldPlayer->mModeField->IsMainScreenFadedIn() == FALSE) {
                     break;
                 }
-                if (IsSubScreenFadedIn(fieldPlayer->mModeField) == FALSE) {
+                if (fieldPlayer->mModeField->IsSubScreenFadedIn() == FALSE) {
                     break;
                 }
                 if (fieldPlayer->mModeField->IsMenuRequestDone() == FALSE) {
@@ -6893,7 +6893,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 }
                 if (choiceOrCaptureCount == 0) {
                     CloseMessageWindow(3);
-                    StartMainFadeToBlack(fieldPlayer->mModeField, 60);
+                    fieldPlayer->mModeField->StartMainFadeToBlack(60);
                     fieldPlayer->mModeField->StopCurrentSoundSeq(60);
                     fieldPlayer->mStep = 2;
                     break;
@@ -6912,7 +6912,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 fieldPlayer->mState = FIELD_PLAYER_STATE_RESUME;
                 break;
             }
-            if (IsMainScreenFadeDone(fieldPlayer->mModeField) == FALSE) {
+            if (fieldPlayer->mModeField->IsMainScreenFadeDone() == FALSE) {
                 break;
             }
             DeleteMenuCompeTimer(fieldPlayer->mModeField->mMenuMgr);
@@ -7207,7 +7207,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 break;
             }
             SetMapBlackCover(fieldPlayer->mMap, 1, 60);
-            StartSubFadeToBlack(fieldPlayer->mModeField, 60);
+            fieldPlayer->mModeField->StartSubFadeToBlack(60);
             fieldPlayer->mStep = 0;
             fieldPlayer->mState = FIELD_PLAYER_STATE_SAVE_END_MESSAGE;
             break;
@@ -7217,13 +7217,13 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             if (fieldPlayer->mStep != 0) {
                 break;
             }
-            if (IsMainScreenFadeDone(fieldPlayer->mModeField) == FALSE) {
+            if (fieldPlayer->mModeField->IsMainScreenFadeDone() == FALSE) {
                 break;
             }
             if (IsMessageWindowClosed(3) == FALSE) {
                 break;
             }
-            FadeInMainScreen(fieldPlayer->mModeField, 1);
+            fieldPlayer->mModeField->FadeInMainScreen(1);
             fieldPlayer->mMap->mDrawHidden = 1;
             StartMapExtraTint(fieldPlayer->mMapSnatch, 0, 0);
             window = ShowMessageWithArgs(3, 0x12e002d, 0, 0, 0, 0);
@@ -7237,7 +7237,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             if (fieldPlayer->mStep == 0) {
                 SetMapFgmFade(fieldPlayer->mMap, MAP_FGM_FADE_STATE_OUT, 40);
                 SetMapBlackCover(fieldPlayer->mMap, 1, 60);
-                StartSubFadeToBlack(fieldPlayer->mModeField, 60);
+                fieldPlayer->mModeField->StartSubFadeToBlack(60);
                 fieldPlayer->mModeField->SetHpGaugeHideRequestedByFreeze(1);
                 fieldPlayer->mModeField->StopCurrentSoundSeq(40);
                 fieldPlayer->mStep = 1;
@@ -7246,7 +7246,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             if (fieldPlayer->mStep != 1) {
                 break;
             }
-            if (IsSubScreenFadeDone(fieldPlayer->mModeField) == FALSE) {
+            if (fieldPlayer->mModeField->IsSubScreenFadeDone() == FALSE) {
                 break;
             }
             window = ShowMessageWithArgs(3, 0x12e0069, 0, 0, 0, 0);
@@ -7259,12 +7259,12 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
         case FIELD_PLAYER_STATE_READ_ERROR: {
             MessageWindow *window;
             if (fieldPlayer->mStep == 0) {
-                FadeInMainScreen(fieldPlayer->mModeField, 1);
+                fieldPlayer->mModeField->FadeInMainScreen(1);
                 fieldPlayer->mMap->mDrawHidden = 1;
                 StartMapExtraTint(fieldPlayer->mMapSnatch, 0, 0);
                 SetMapFgmFade(fieldPlayer->mMap, MAP_FGM_FADE_STATE_OUT, 40);
                 SetMapBlackCover(fieldPlayer->mMap, 1, 60);
-                StartSubFadeToBlack(fieldPlayer->mModeField, 60);
+                fieldPlayer->mModeField->StartSubFadeToBlack(60);
                 fieldPlayer->mModeField->SetHpGaugeHideRequestedByFreeze(1);
                 fieldPlayer->mModeField->StopCurrentSoundSeq(40);
                 fieldPlayer->mStep = 1;
@@ -7273,7 +7273,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             if (fieldPlayer->mStep != 1) {
                 break;
             }
-            if (IsSubScreenFadeDone(fieldPlayer->mModeField) == FALSE) {
+            if (fieldPlayer->mModeField->IsSubScreenFadeDone() == FALSE) {
                 break;
             }
             window = ShowMessageWithArgs(3, 0x12e0066, 0, 0, 0, 0);
@@ -7339,16 +7339,16 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             delete commonData;
             delete saveData;
             fieldPlayer->mStep = 1;
-            StartMainFadeToBlack(fieldPlayer->mModeField, 30);
-            StartSubFadeToBlack(fieldPlayer->mModeField, 30);
+            fieldPlayer->mModeField->StartMainFadeToBlack(30);
+            fieldPlayer->mModeField->StartSubFadeToBlack(30);
             fieldPlayer->mState = FIELD_PLAYER_STATE_RELOAD_END;
             break;
         }
         case FIELD_PLAYER_STATE_RELOAD_END:
-            if (IsMainScreenFadeDone(fieldPlayer->mModeField) == FALSE) {
+            if (fieldPlayer->mModeField->IsMainScreenFadeDone() == FALSE) {
                 break;
             }
-            if (IsSubScreenFadeDone(fieldPlayer->mModeField) == FALSE) {
+            if (fieldPlayer->mModeField->IsSubScreenFadeDone() == FALSE) {
                 break;
             }
             RequestNextFactory(gModeMgr, gFactoryModeDictionary);
@@ -7361,14 +7361,14 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 fieldPlayer->mModeField->StopCurrentSoundSeq(40);
                 fieldPlayer->mModeField->SetHpGaugeHideRequested(1);
                 SetMapBlackCover(fieldPlayer->mMap, 1, 60);
-                StartMainFadeToBlack(fieldPlayer->mModeField, 60);
-                StartSubFadeToBlack(fieldPlayer->mModeField, 60);
+                fieldPlayer->mModeField->StartMainFadeToBlack(60);
+                fieldPlayer->mModeField->StartSubFadeToBlack(60);
                 fieldPlayer->mStep = 1;
             } else if (step == 1) {
-                if (IsMainScreenFadeDone(fieldPlayer->mModeField) == FALSE) {
+                if (fieldPlayer->mModeField->IsMainScreenFadeDone() == FALSE) {
                     break;
                 }
-                FadeInMainScreen(fieldPlayer->mModeField, 0);
+                fieldPlayer->mModeField->FadeInMainScreen(0);
                 fieldPlayer->mStep = 2;
                 unlockedDelivery = 0;
                 if (GetFieldPlayerRecord(gGameData, fieldPlayer->mPlayerIndex)->mMissionRecords[58].mStatus == 5 &&
@@ -7456,11 +7456,11 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 CloseMessageWindow(3);
                 fieldPlayer->mStep = 5;
             } else if (step == 5) {
-                StartMainFadeToBlack(fieldPlayer->mModeField, 30);
-                StartSubFadeToBlack(fieldPlayer->mModeField, 30);
+                fieldPlayer->mModeField->StartMainFadeToBlack(30);
+                fieldPlayer->mModeField->StartSubFadeToBlack(30);
                 fieldPlayer->mStep = 6;
             } else if (step == 6) {
-                if (IsMainScreenFadeDone(fieldPlayer->mModeField) == FALSE) {
+                if (fieldPlayer->mModeField->IsMainScreenFadeDone() == FALSE) {
                     break;
                 }
                 RequestNextFactory(gModeMgr, gFactoryModeTitle);
@@ -7470,7 +7470,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
         }
         case FIELD_PLAYER_STATE_PARTY_MAP_CREATE:
             if (fieldPlayer->mStep == 0) {
-                if (IsMainScreenFadeDone(fieldPlayer->mModeField) == FALSE) {
+                if (fieldPlayer->mModeField->IsMainScreenFadeDone() == FALSE) {
                     break;
                 }
                 fieldPlayer->CreatePartyMap();
@@ -7484,7 +7484,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             if (fieldPlayer->mModeField->IsMenuRequestDone() == FALSE) {
                 break;
             }
-            FadeInMainScreen(fieldPlayer->mModeField, 20);
+            fieldPlayer->mModeField->FadeInMainScreen(20);
             fieldPlayer->mState = FIELD_PLAYER_STATE_PARTY_MAP_START;
             break;
         case FIELD_PLAYER_STATE_PARTY_MAP_START:
@@ -7494,7 +7494,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             if (fieldPlayer->mPartyMap->IsReleaseSelectionDone() == FALSE) {
                 break;
             }
-            StartMainFadeToBlack(fieldPlayer->mModeField, 20);
+            fieldPlayer->mModeField->StartMainFadeToBlack(20);
             fieldPlayer->mState = FIELD_PLAYER_STATE_PARTY_MAP_DELETE;
             if (fieldPlayer->mPartyOverLimit != 0) {
                 fieldPlayer->mModeField->RequestMenu(9, 0, 0, 0);
@@ -7504,7 +7504,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             fieldPlayer->mMenuOpenRequested = 1;
             break;
         case FIELD_PLAYER_STATE_PARTY_MAP_DELETE:
-            if (IsMainScreenFadeDone(fieldPlayer->mModeField) == FALSE) {
+            if (fieldPlayer->mModeField->IsMainScreenFadeDone() == FALSE) {
                 break;
             }
             GetModeMgr();
@@ -7518,7 +7518,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             fieldPlayer->ResetCameraToPlayer(0);
             if (fieldPlayer->mPartyOverLimit != 0) {
                 SetMapFgmFade(fieldPlayer->mMap, MAP_FGM_FADE_STATE_IN, 20);
-                FadeInMainScreen(fieldPlayer->mModeField, 20);
+                fieldPlayer->mModeField->FadeInMainScreen(20);
                 fieldPlayer->mModeField->SetFreezeFlag16(0);
                 fieldPlayer->mModeField->SetPlayerDragVisible(gGameData->mPlayerInputIndices[fieldPlayer->mPlayerIndex],
                                                               1);
@@ -7527,7 +7527,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 fieldPlayer->mState = FIELD_PLAYER_STATE_RESUME;
                 break;
             }
-            FadeInMainScreen(fieldPlayer->mModeField, 20);
+            fieldPlayer->mModeField->FadeInMainScreen(20);
             fieldPlayer->mStep = 0;
             fieldPlayer->mState = FIELD_PLAYER_STATE_MENU;
             break;
@@ -8103,7 +8103,7 @@ void FieldPlayer::ApplyCaptureResult() {
         i = IsOnRecallLadder(GetPlayerCharacter(&gGameData->mParties[mPlayerIndex]));
         for (k = 0; party = &gGameData->mParties[mPlayerIndex], k < party->mMemberCount; k++) {
             if (GetMemberCharacter(party, k) == NULL) {
-                SpawnMapPartyCharacter(gMapMgr, mPlayerIndex, k, mMap);
+                gMapMgr->SpawnMapPartyCharacter(mPlayerIndex, k, mMap);
                 if (i != 0) {
                     RecallMember(&GetPartyOfPlayer(mPlayerIndex)->mMembers[k]);
                 }
@@ -9668,8 +9668,8 @@ s32 FieldPlayer::RequestRemoveMember(u32 memberIndex) {
     if (mRemoveMemberIndex == -1) {
         if (memberIndex == 0) {
             mRemoveMemberIndex = memberIndex;
-            SetMainScreenFadeDelay(mModeField, 3);
-            SetSubScreenFadeDelay(mModeField, 3);
+            mModeField->SetMainScreenFadeDelay(3);
+            mModeField->SetSubScreenFadeDelay(3);
             mMap->mFgmFadeDelayTimer = 3;
         }
         party = &gGameData->mParties[mPlayerIndex];
@@ -10490,8 +10490,8 @@ void FieldPlayer::CreateTrial() {
         mEncountWipe = wipe;
     } else {
         mTrialSoundSeqId = trialSoundSeqId;
-        if (IsMainScreenFadedOut(mModeField) == FALSE) {
-            StartMainFadeToBlack(mModeField, 60);
+        if (mModeField->IsMainScreenFadedOut() == FALSE) {
+            mModeField->StartMainFadeToBlack(60);
         }
         if (trialSoundSeqId != -65536 && prevSoundSeqId != trialSoundSeqId) {
             mModeField->StopCurrentSoundSeq(40);
@@ -10576,7 +10576,7 @@ EncountWipe::EncountWipe(EncountWipeParams *params)
     mWipeFrames = 0;
     mConfirmPressed = 0;
     StopStream(gStreamSound, 0);
-    SetVolumeLimit(gModeMgr, 0);
+    gModeMgr->SetVolumeLimit(0);
     gModeMgr->StartSoundSeqById(SOUND_SEQ_ID(GROUP_FIELD_BGM, SEQ_ENCOUNT02), 0);
     mCaptureMap->mUpdateDisabled = 1;
     const char *wipePath = "wipe/captureon.dat";
@@ -10679,14 +10679,14 @@ BOOL EncountWipe::IsDone() {
 void EncountWipe::Update() {
     MapCamera *camera = gMapMgr->mMainCamera;
     if (mWipeFrames == 0) {
-        StartMainScreenFadeToWhite(gModeMgr, 5);
+        gModeMgr->StartMainScreenFadeToWhite(5);
     } else if (mWipeFrames == 6) {
-        FadeInMainScreen(gModeMgr, 5);
+        gModeMgr->FadeInMainScreen(5);
     }
     if (mWipeFrames == 12) {
-        StartMainScreenFadeToWhite(gModeMgr, 5);
+        gModeMgr->StartMainScreenFadeToWhite(5);
     } else if (mWipeFrames == 18) {
-        FadeInMainScreen(gModeMgr, 5);
+        gModeMgr->FadeInMainScreen(5);
     }
     if (mWipeFrames == 30) {
         Map *map = mMap;
@@ -10753,7 +10753,7 @@ void EncountWipe::Update() {
         gModeMgr->UnloadSoundGroupsFromKind1();
         gModeMgr->LoadKind1SoundGroup(GROUP_CAPTURE_FGM);
         gModeMgr->StopCurrentSoundSeq(0);
-        SetVolumeLimit(gModeMgr, 127);
+        gModeMgr->SetVolumeLimit(127);
         gModeMgr->StartSoundSeqById(mSoundSeqId, 0);
     }
     if (IsDone() == FALSE) {

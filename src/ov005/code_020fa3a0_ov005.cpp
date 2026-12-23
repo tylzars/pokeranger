@@ -721,8 +721,8 @@ MenuNameselectBase::MenuNameselectBase(const MenuParams &params)
     InitBg(&mSyoumei3Bg, 3, 0x8000, 0xc0, 0x400);
     SetupBg(&mSyoumei3Bg, desc, 3, 0, 0);
     PrintLines();
-    FadeInMainScreen(this, 30);
-    FadeInSubScreen(this, 30);
+    FadeInMainScreen(30);
+    FadeInSubScreen(30);
     if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
@@ -846,11 +846,11 @@ s32 MenuNameselectFirst::UpdateNameselectMenu() {
 }
 
 BOOL MenuNameselectFirst::IsMenuCloseDone() {
-    return IsMainScreenFadeDone(this);
+    return IsMainScreenFadeDone();
 }
 
 void MenuNameselectFirst::StartMenuClose() {
-    StartMainFadeToBlack(this, 10);
+    StartMainFadeToBlack(10);
     mFadingOut = TRUE;
 }
 
@@ -905,7 +905,7 @@ MenuNameselectInput::MenuNameselectInput(const MenuParams &params)
     SetBillboardPosition(*mPlayer, playerPos);
     mPlayer->mAnim.mFlags &= ~ANIM_FLAG_PAUSED;
     SetNameselectPlayerSDesc(mPlayer, NAMESELECT_PLAYER_DESC_STAND);
-    FadeInMainScreen(this, 10);
+    FadeInMainScreen(10);
 }
 
 static KeyBgFile gNameselectKeyBgFiles[] = {{"mainmenu/charmake_eisuu.dat", "charmake_eisuuDesc"}};
@@ -954,7 +954,7 @@ s32 MenuNameselectInput::UpdateMenu() {
     s32 isDecided = UpdateNameselectSetString(&mKeys, mName);
     switch (mState) {
         case NAMESELECT_INPUT_STATE_FADE_IN:
-            if (IsMainScreenFadeDone(this) != FALSE) {
+            if (IsMainScreenFadeDone() != FALSE) {
                 mKeys.mEnabled = TRUE;
                 mState = NAMESELECT_INPUT_STATE_TYPE;
             }
@@ -1022,11 +1022,11 @@ void MenuNameselectInput::DrawMenu() {
 }
 
 BOOL MenuNameselectInput::IsMenuCloseDone() {
-    return IsMainScreenFadeDone(this);
+    return IsMainScreenFadeDone();
 }
 
 void MenuNameselectInput::StartMenuClose() {
-    StartMainFadeToBlack(this, 10);
+    StartMainFadeToBlack(10);
     mFadingOut = TRUE;
 }
 
@@ -1102,7 +1102,7 @@ MenuNameselectConfirm::MenuNameselectConfirm(const MenuParams &params)
     mPlayer = new NameselectPlayer(gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mPlayerKind);
     SetVec(&playerPos, 0, -0x3e0, 0x400);
     SetBillboardPosition(*mPlayer, playerPos);
-    FadeInMainScreen(this, 10);
+    FadeInMainScreen(10);
 }
 
 MenuNameselectConfirm::~MenuNameselectConfirm() {
@@ -1127,7 +1127,7 @@ s32 MenuNameselectConfirm::UpdateMenu() {
     UpdateMenuIcons(&mPromptButtons);
     switch (mState) {
         case NAMESELECT_CONFIRM_STATE_FADE_IN:
-            if (IsMainScreenFadeDone(this) != FALSE) {
+            if (IsMainScreenFadeDone() != FALSE) {
                 mMessageWindow = ShowMessageWithArgs(6, 0xce0003, 0, 0, 0, 0);
                 SetupMessageWindowBg(mMessageWindow, 2);
                 MessageWindow *window = mMessageWindow;
@@ -1190,11 +1190,11 @@ void MenuNameselectConfirm::DrawMenu() {
 }
 
 BOOL MenuNameselectConfirm::IsMenuCloseDone() {
-    return IsMainScreenFadeDone(this);
+    return IsMainScreenFadeDone();
 }
 
 void MenuNameselectConfirm::StartMenuClose() {
-    StartMainFadeToBlack(this, 10);
+    StartMainFadeToBlack(10);
     mState = NAMESELECT_CONFIRM_STATE_FADE_OUT;
 }
 
@@ -1274,7 +1274,7 @@ MenuNameselectFinish::MenuNameselectFinish(const MenuParams &params) : MenuNames
     SetObjPriority(mIconObj, 3);
     SetObjPosition(mIconObj, 210, 148);
     SetObjParked(mIconObj, TRUE);
-    FadeInMainScreen(this, 10);
+    FadeInMainScreen(10);
     if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
@@ -1315,8 +1315,8 @@ s32 MenuNameselectFinish::UpdateNameselectMenu() {
 }
 
 BOOL MenuNameselectFinish::IsMenuCloseDone() {
-    if (IsMainScreenFadeDone(this) != FALSE) {
-        if (IsSubScreenFadeDone(this) != FALSE) {
+    if (IsMainScreenFadeDone() != FALSE) {
+        if (IsSubScreenFadeDone() != FALSE) {
             return TRUE;
         }
     }
@@ -1324,8 +1324,8 @@ BOOL MenuNameselectFinish::IsMenuCloseDone() {
 }
 
 void MenuNameselectFinish::StartMenuClose() {
-    StartMainFadeToBlack(this, 30);
-    StartSubFadeToBlack(this, 30);
+    StartMainFadeToBlack(30);
+    StartSubFadeToBlack(30);
     mFadingOut = TRUE;
 }
 

@@ -335,12 +335,12 @@ FactoryBase *ModeDistselect::UpdateMode() {
     switch (mState) {
         case DISTSELECT_STATE_START:
             reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1b00;
-            FadeInMainScreen(this, 0x3c);
+            FadeInMainScreen(0x3c);
             mState = DISTSELECT_STATE_FADE_IN;
             break;
         case DISTSELECT_STATE_FADE_IN:
-            if (IsSubScreenFadeDone(this) != FALSE) {
-                if (IsMainScreenFadeDone(this) != FALSE) {
+            if (IsSubScreenFadeDone() != FALSE) {
+                if (IsMainScreenFadeDone() != FALSE) {
                     MessageWindow *window;
                     mMessageWindow = ShowMessageWithArgs(6, 0xce0001, 0, 0, 0, 0);
                     window = mMessageWindow;
@@ -440,13 +440,13 @@ FactoryBase *ModeDistselect::UpdateMode() {
                 mBrightness -= 0x222;
                 G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 30, mBrightness >> 12);
             } else if (mHeroIcon.mShrinking == 0 && mHeroineIcon.mShrinking == 0) {
-                StartMainFadeToBlack(this, 0x3c);
+                StartMainFadeToBlack(0x3c);
                 StopCurrentSoundSeq(0x3c);
                 mState = DISTSELECT_STATE_LEAVE;
             }
             break;
         case DISTSELECT_STATE_LEAVE:
-            if (IsMainScreenFadeDone(this) != FALSE) {
+            if (IsMainScreenFadeDone() != FALSE) {
                 ApplySaveData(gGameData, &mSaveData);
                 SetupStartAtMission1010(gGameData);
                 return gFactoryModeField;

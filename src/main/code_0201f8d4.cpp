@@ -25,28 +25,28 @@ ModeFade::ModeFade() {}
 
 ModeFade::~ModeFade() {}
 
-BOOL IsMainScreenFadedOut(void *fade) {
+BOOL ModeFade::IsMainScreenFadedOut() {
     if (gScreenFades[0].mState == SCREEN_FADE_OUT && gScreenFades[0].mLevel == 0x1000) {
         return TRUE;
     }
     return FALSE;
 }
 
-BOOL IsSubScreenFadedOut(void *fade) {
+BOOL ModeFade::IsSubScreenFadedOut() {
     if (gScreenFades[1].mState == SCREEN_FADE_OUT && gScreenFades[1].mLevel == 0x1000) {
         return TRUE;
     }
     return FALSE;
 }
 
-BOOL IsMainScreenFadedIn(void *fade) {
+BOOL ModeFade::IsMainScreenFadedIn() {
     if (gScreenFades[0].mState == SCREEN_FADE_IN && gScreenFades[0].mLevel == 0) {
         return TRUE;
     }
     return FALSE;
 }
 
-BOOL IsSubScreenFadedIn(void *fade) {
+BOOL ModeFade::IsSubScreenFadedIn() {
     if (gScreenFades[1].mState == SCREEN_FADE_IN && gScreenFades[1].mLevel == 0) {
         return TRUE;
     }
@@ -54,7 +54,7 @@ BOOL IsSubScreenFadedIn(void *fade) {
 }
 
 // A duration of -1 takes the default of the screen's current fade mode. State 1 fades the screen in, 2 fades it out.
-void StartScreenFade(void *fade, s32 screen, s32 state, s32 frames, s32 delay) {
+void ModeFade::StartScreenFade(s32 screen, s32 state, s32 frames, s32 delay) {
     if (frames == -1) {
         frames = gFadeModeFrameCounts[gScreenFades[screen].mMode];
     }
@@ -64,36 +64,36 @@ void StartScreenFade(void *fade, s32 screen, s32 state, s32 frames, s32 delay) {
     gScreenFades[screen].mFadeFrameCount = frames;
     gScreenFades[screen].mDelayTimer += delay;
     if (frames == 0 && delay == 0) {
-        UpdateScreenFades(fade);
+        UpdateScreenFades();
     }
 }
 
-void SetScreenFadeMode(void *fade, s32 screen, s32 mode) {
+void ModeFade::SetScreenFadeMode(s32 screen, s32 mode) {
     gScreenFades[screen].mMode = mode;
 }
 
-void SetMainScreenFadeDelay(void *fade, s16 delay) {
+void ModeFade::SetMainScreenFadeDelay(s16 delay) {
     gScreenFades[0].mDelayTimer = delay;
 }
 
-void SetSubScreenFadeDelay(void *fade, s16 delay) {
+void ModeFade::SetSubScreenFadeDelay(s16 delay) {
     gScreenFades[1].mDelayTimer = delay;
 }
 
-void FadeInMainScreenEx(void *fade, s32 frames, s32 delay) {
+void ModeFade::FadeInMainScreenEx(s32 frames, s32 delay) {
     switch (gScreenFades[0].mMode) {
         case 0:
         case SCREEN_FADE_MODE_BLACK:
         case SCREEN_FADE_MODE_WHITE:
             break;
         case SCREEN_FADE_MODE_IRIS:
-            SetScreenFadeMode(fade, 0, SCREEN_FADE_MODE_BLACK);
+            SetScreenFadeMode(0, SCREEN_FADE_MODE_BLACK);
             break;
         case SCREEN_FADE_MODE_WIPE:
-            SetScreenFadeMode(fade, 0, SCREEN_FADE_MODE_WHITE);
+            SetScreenFadeMode(0, SCREEN_FADE_MODE_WHITE);
             break;
     }
-    StartScreenFade(fade, 0, SCREEN_FADE_IN, frames, delay);
+    StartScreenFade(0, SCREEN_FADE_IN, frames, delay);
     if (GetVramTextureOffset(&gFadeIrisTexture) != 0) {
         ReleaseTextureVram(&gFadeIrisTexture);
     }
@@ -102,106 +102,106 @@ void FadeInMainScreenEx(void *fade, s32 frames, s32 delay) {
     }
 }
 
-void FadeInMainScreen(void *fade, s32 frames) {
-    FadeInMainScreenEx(fade, frames, 0);
+void ModeFade::FadeInMainScreen(s32 frames) {
+    FadeInMainScreenEx(frames, 0);
 }
 
 // Fades the sub screen in, keeping its current fade mode.
-void FadeInSubScreen(void *fade, s32 frames) {
+void ModeFade::FadeInSubScreen(s32 frames) {
     switch (gScreenFades[1].mMode) {
         case 0:
         case SCREEN_FADE_MODE_IRIS:
         case SCREEN_FADE_MODE_WIPE:
             break;
         case SCREEN_FADE_MODE_BLACK:
-            StartSubFadeToBlack(fade, frames);
+            StartSubFadeToBlack(frames);
             break;
         case SCREEN_FADE_MODE_WHITE:
-            StartSubScreenFadeToWhite(fade, frames);
+            StartSubScreenFadeToWhite(frames);
             break;
     }
-    StartScreenFade(fade, 1, SCREEN_FADE_IN, frames, 0);
+    StartScreenFade(1, SCREEN_FADE_IN, frames, 0);
 }
 
-BOOL IsMainScreenFadeDone(void *fade) {
+BOOL ModeFade::IsMainScreenFadeDone() {
     if (gScreenFades[0].mFadeFrames == gScreenFades[0].mFadeFrameCount) {
         return TRUE;
     }
     return FALSE;
 }
 
-BOOL IsSubScreenFadeDone(void *fade) {
+BOOL ModeFade::IsSubScreenFadeDone() {
     if (gScreenFades[1].mFadeFrames == gScreenFades[1].mFadeFrameCount) {
         return TRUE;
     }
     return FALSE;
 }
 
-s32 GetMainScreenFadeRemaining(void *fade) {
-    if (IsMainScreenFadeDone(fade) != FALSE) {
+s32 ModeFade::GetMainScreenFadeRemaining() {
+    if (IsMainScreenFadeDone() != FALSE) {
         return 0;
     }
     return gScreenFades[0].mFadeFrameCount - gScreenFades[0].mFadeFrames;
 }
 
-void StartMainFadeToBlack(void *fade, s32 frames) {
-    SetScreenFadeMode(fade, 0, SCREEN_FADE_MODE_BLACK);
-    StartScreenFade(fade, 0, SCREEN_FADE_OUT, frames, 0);
+void ModeFade::StartMainFadeToBlack(s32 frames) {
+    SetScreenFadeMode(0, SCREEN_FADE_MODE_BLACK);
+    StartScreenFade(0, SCREEN_FADE_OUT, frames, 0);
 }
 
-void StartSubFadeToBlack(void *fade, s32 frames) {
-    SetScreenFadeMode(fade, 1, SCREEN_FADE_MODE_BLACK);
-    StartScreenFade(fade, 1, SCREEN_FADE_OUT, frames, 0);
+void ModeFade::StartSubFadeToBlack(s32 frames) {
+    SetScreenFadeMode(1, SCREEN_FADE_MODE_BLACK);
+    StartScreenFade(1, SCREEN_FADE_OUT, frames, 0);
 }
 
-void StartMainScreenFadeToWhite(void *mgr, s32 frames) {
-    SetScreenFadeMode(mgr, 0, SCREEN_FADE_MODE_WHITE);
-    StartScreenFade(mgr, 0, SCREEN_FADE_OUT, frames, 0);
+void ModeFade::StartMainScreenFadeToWhite(s32 frames) {
+    SetScreenFadeMode(0, SCREEN_FADE_MODE_WHITE);
+    StartScreenFade(0, SCREEN_FADE_OUT, frames, 0);
 }
 
-void StartSubScreenFadeToWhite(void *mgr, s32 frames) {
-    SetScreenFadeMode(mgr, 1, 2);
-    StartScreenFade(mgr, 1, 2, frames, 0);
+void ModeFade::StartSubScreenFadeToWhite(s32 frames) {
+    SetScreenFadeMode(1, 2);
+    StartScreenFade(1, 2, frames, 0);
 }
 
-void StartMainScreenIrisFadeOut(void *fade, s32 playerIndex, s32 frames) {
-    SetScreenFadeMode(fade, 0, SCREEN_FADE_MODE_IRIS);
-    StartScreenFade(fade, 0, SCREEN_FADE_OUT, frames, 0);
+void ModeFade::StartMainScreenIrisFadeOut(s32 playerIndex, s32 frames) {
+    SetScreenFadeMode(0, SCREEN_FADE_MODE_IRIS);
+    StartScreenFade(0, SCREEN_FADE_OUT, frames, 0);
     gIrisPlayerIndex = playerIndex;
 }
 
-void StartMainScreenIrisFadeIn(void *fade, s32 playerIndex, s32 frames) {
-    SetScreenFadeMode(fade, 0, SCREEN_FADE_MODE_IRIS);
-    StartScreenFade(fade, 0, SCREEN_FADE_IN, frames, 0);
+void ModeFade::StartMainScreenIrisFadeIn(s32 playerIndex, s32 frames) {
+    SetScreenFadeMode(0, SCREEN_FADE_MODE_IRIS);
+    StartScreenFade(0, SCREEN_FADE_IN, frames, 0);
     gIrisPlayerIndex = playerIndex;
 }
 
-void StartMainScreenWipeFadeOut(void *fade, s32 unused) {
-    SetScreenFadeMode(fade, 0, SCREEN_FADE_MODE_WIPE);
-    StartScreenFade(fade, 0, SCREEN_FADE_OUT, 90, 0);
+void ModeFade::StartMainScreenWipeFadeOut(s32 unused) {
+    SetScreenFadeMode(0, SCREEN_FADE_MODE_WIPE);
+    StartScreenFade(0, SCREEN_FADE_OUT, 90, 0);
 }
 
-void SetMainVisiblePlanes(void *fade, s32 planes) {
+void ModeFade::SetMainVisiblePlanes(s32 planes) {
     gMainVisiblePlanes = planes;
     QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_MAIN_VISIBLE_PLANES, gMainVisiblePlanes);
 }
 
-void CombineMainVisiblePlanes(ModeBase *fade, s32 planes) {
+void ModeFade::CombineMainVisiblePlanes(s32 planes) {
     gMainVisiblePlanes |= planes;
     QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_MAIN_VISIBLE_PLANES, gMainVisiblePlanes);
 }
 
-s32 GetMainVisiblePlanes(ModeMgr *fade) {
+s32 ModeFade::GetMainVisiblePlanes() {
     return gMainVisiblePlanes;
 }
 
-void SetSubVisiblePlanes(void *fade, s32 planes) {
+void ModeFade::SetSubVisiblePlanes(s32 planes) {
     gSubVisiblePlanes = planes;
     QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_SUB_VISIBLE_PLANES, planes);
 }
 
 // Steps the fade of each screen once a frame, after its delay has run out.
-void UpdateScreenFades(void *unused) {
+void ModeFade::UpdateScreenFades() {
     s32 i;
     s32 levelZero;
     s32 levelMin;
@@ -293,7 +293,7 @@ static const u32 gFadeIrisTexels[256] = {
 TextureVram gFadeIrisTexture;
 TextureVram gFadeWipeTexture;
 
-void ApplyFadeVolume(void *fade) {
+void ModeFade::ApplyFadeVolume() {
     s32 volume;
     volume = ((0x1000 - gScreenFades[0].mLevel) * 0x7f) >> 12;
     if (volume > gVolumeLimit) {
@@ -319,12 +319,12 @@ void ApplyFadeVolume(void *fade) {
     }
 }
 
-void UpdateScreenFadesAndVolume(void *fade) {
-    UpdateScreenFades(fade);
-    ApplyFadeVolume(fade);
+void ModeFade::UpdateScreenFadesAndVolume() {
+    UpdateScreenFades();
+    ApplyFadeVolume();
 }
 
-void SetVolumeLimit(void *fade, s32 limit) {
+void ModeFade::SetVolumeLimit(s32 limit) {
     if (limit > 0x7f) {
         limit = 0x7f;
     } else if (limit < 0) {
@@ -333,7 +333,7 @@ void SetVolumeLimit(void *fade, s32 limit) {
     gVolumeLimit = limit;
 }
 
-void SetMapVolumeLimit(void *fade, s32 limit) {
+void ModeFade::SetMapVolumeLimit(s32 limit) {
     if (limit > 0x7f) {
         limit = 0x7f;
     } else if (limit < 0) {
@@ -342,7 +342,7 @@ void SetMapVolumeLimit(void *fade, s32 limit) {
     gMapVolumeLimit = limit;
 }
 
-void QueueScreenBrightness(void *fade, s32 screen, s32 brightness) {
+void ModeFade::QueueScreenBrightness(s32 screen, s32 brightness) {
     if (brightness != gScreenBrightness[screen]) {
         if (screen == 0) {
             QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_MAIN_BRIGHTNESS, brightness);
@@ -353,16 +353,16 @@ void QueueScreenBrightness(void *fade, s32 screen, s32 brightness) {
     }
 }
 
-void DrawBlackFade(void *fade, s32 screen) {
-    QueueScreenBrightness(fade, screen, -(gScreenFades[screen].mLevel << 4) >> 12);
+void ModeFade::DrawBlackFade(s32 screen) {
+    QueueScreenBrightness(screen, -(gScreenFades[screen].mLevel << 4) >> 12);
 }
 
-void DrawWhiteFade(void *fade, s32 screen) {
-    QueueScreenBrightness(fade, screen, (gScreenFades[screen].mLevel << 4) >> 12);
+void ModeFade::DrawWhiteFade(s32 screen) {
+    QueueScreenBrightness(screen, (gScreenFades[screen].mLevel << 4) >> 12);
 }
 
 // Draws the iris fade around the player: its texture is scaled by the fade level.
-void DrawIrisFade(void *fade, s32 screen) {
+void ModeFade::DrawIrisFade(s32 screen) {
     FadeCenter center;
     FadeCenter chosenCenter;
     FadeCenter screenPosCopy;
@@ -486,17 +486,17 @@ void DrawIrisFade(void *fade, s32 screen) {
         }
         // At high fade levels the whole screen is darkened to black as well.
         if (level < 0xe00) {
-            QueueScreenBrightness(fade, screen, 0);
+            QueueScreenBrightness(screen, 0);
         } else if (level < 0xf00) {
-            QueueScreenBrightness(fade, screen, -(DivideFixed(level - 0xe00, 0x100) << 4) >> 12);
+            QueueScreenBrightness(screen, -(DivideFixed(level - 0xe00, 0x100) << 4) >> 12);
         } else {
-            QueueScreenBrightness(fade, screen, -16);
+            QueueScreenBrightness(screen, -16);
         }
     }
 }
 
 // Draws the wipe fade: darken to black, sweep a texture across the screen, then end on white.
-void DrawWipeFade(void *fade, s32 screen) {
+void ModeFade::DrawWipeFade(s32 screen) {
     s32 frames;
     s32 progress;
     s32 texEnd;
@@ -512,7 +512,7 @@ void DrawWipeFade(void *fade, s32 screen) {
     if (screen == 0) {
         frames = gScreenFades[screen].mFadeFrames;
         if (frames < 60) {
-            QueueScreenBrightness(fade, screen, (frames * -0x440) >> 12);
+            QueueScreenBrightness(screen, (frames * -0x440) >> 12);
         } else if (frames < 75) {
             progress = ((frames - 60) << 12) / 15;
             if (GetVramTextureOffset(&gFadeWipeTexture) == 0) {
@@ -580,9 +580,9 @@ void DrawWipeFade(void *fade, s32 screen) {
             reg_G3_TEXCOORD = texLowHigh;
             reg_G3_VTX_XY = 0x1000;
             reg_G3_END_VTXS = 0;
-            QueueScreenBrightness(fade, screen, 0);
+            QueueScreenBrightness(screen, 0);
         } else {
-            QueueScreenBrightness(fade, screen, 16);
+            QueueScreenBrightness(screen, 16);
             if (GetVramTextureOffset(&gFadeWipeTexture) != 0) {
                 ReleaseTextureVram(&gFadeWipeTexture);
             }
@@ -590,21 +590,21 @@ void DrawWipeFade(void *fade, s32 screen) {
     }
 }
 
-void DrawScreenFades(void *fade) {
+void ModeFade::DrawScreenFades() {
     s32 i;
     for (i = 0; i < 2; i++) {
         switch (gScreenFades[i].mMode) {
             case SCREEN_FADE_MODE_BLACK:
-                DrawBlackFade(fade, i);
+                DrawBlackFade(i);
                 break;
             case SCREEN_FADE_MODE_WHITE:
-                DrawWhiteFade(fade, i);
+                DrawWhiteFade(i);
                 break;
             case SCREEN_FADE_MODE_IRIS:
-                DrawIrisFade(fade, i);
+                DrawIrisFade(i);
                 break;
             case SCREEN_FADE_MODE_WIPE:
-                DrawWipeFade(fade, i);
+                DrawWipeFade(i);
                 break;
         }
     }

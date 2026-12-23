@@ -39,8 +39,8 @@
 inline BOOL State2::Update() {
     mShownFrames++;
     if (mShownFrames == 270) {
-        StartMainScreenFadeToWhite(gModeMgr, 30);
-        StartSubScreenFadeToWhite(gModeMgr, 30);
+        gModeMgr->StartMainScreenFadeToWhite(30);
+        gModeMgr->StartSubScreenFadeToWhite(30);
     }
     return mShownFrames > 300;
 }
@@ -56,7 +56,7 @@ inline BOOL State1::Update() {
         }
         if (mShownFrames > 90 && (mShownFrames > 0xe10 || gController->mPressedKeys != 0)) {
             mFadeOutFrames = 1;
-            StartSubScreenFadeToWhite(gModeMgr, 30);
+            gModeMgr->StartSubScreenFadeToWhite(30);
         }
     } else {
         mFadeOutFrames++;
@@ -79,7 +79,7 @@ inline BOOL State0::Update() {
         }
         if (gController->mPressedKeys != 0) {
             mFadeOutFrames = 1;
-            StartSubScreenFadeToWhite(gModeMgr, 30);
+            gModeMgr->StartSubScreenFadeToWhite(30);
         }
     } else {
         mFadeOutFrames++;
@@ -110,7 +110,7 @@ inline State1::State1() : mShownFrames(0), mFadeOutFrames(0) {
     reg_G2S_DB_WINOUT = (reg_G2S_DB_WINOUT & ~0x3f) | 1;
     reg_G2S_DB_WIN0H = 0xff;
     reg_G2S_DB_WIN0V = 0xa0b4;
-    FadeInSubScreen(gModeMgr, 30);
+    gModeMgr->FadeInSubScreen(30);
 }
 
 inline State2::State2() : mShownFrames(0) {
@@ -122,7 +122,7 @@ inline State2::State2() : mShownFrames(0) {
     reg_G2S_DB_WINOUT = (reg_G2S_DB_WINOUT & ~0x3f) | 0x20;
     reg_G2S_DB_WIN0H = 0xff;
     reg_G2S_DB_WIN0V = 0x3c82;
-    FadeInSubScreen(gModeMgr, 30);
+    gModeMgr->FadeInSubScreen(30);
 }
 
 struct WarningTitleAnimRef {
@@ -213,8 +213,8 @@ ModeWarning::ModeWarning() {
         WarningTitleAnimPointer titleAnim(new WarningTitleAnim);
         SetWarningTitleAnim(this, titleAnim.Detach());
     }
-    FadeInMainScreen(gModeMgr, 30);
-    FadeInSubScreen(gModeMgr, 30);
+    gModeMgr->FadeInMainScreen(30);
+    gModeMgr->FadeInSubScreen(30);
 }
 
 ModeWarning::~ModeWarning() {

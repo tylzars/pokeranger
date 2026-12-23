@@ -171,7 +171,7 @@ ModeTravelInit::ModeTravelInit() {
     SetTexBank(*this, 3);
     SetTexPlttBank(*this, 0x10);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1100;
-    SetSubVisiblePlanes(this, 0);
+    SetSubVisiblePlanes(0);
     QueueCallThreeArgs(gCallQueue, QUEUED_CALL_SET_MAIN_DISPLAY_MODE, 1, 4, 1);
     QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_MAIN_BG0_PRIORITY, 0);
     reg_GX_POWCNT = reg_GX_POWCNT & 0xffff7fff;
@@ -224,9 +224,9 @@ ModeTravel::~ModeTravel() {
 
 FactoryBase *ModeTravel::UpdateMode() {
     if (mElapsedFrames == TRAVEL_FADE_IN_FRAME) {
-        FadeInMainScreen(this, TRAVEL_FADE_FRAMES);
+        FadeInMainScreen(TRAVEL_FADE_FRAMES);
     } else if (mElapsedFrames == TRAVEL_FADE_OUT_FRAME) {
-        StartMainScreenFadeToWhite(this, TRAVEL_FADE_FRAMES);
+        StartMainScreenFadeToWhite(TRAVEL_FADE_FRAMES);
     }
     if (mElapsedFrames == TRAVEL_SPARK_FRAME) {
         gModeMgr->LoadKind3SoundGroup(GROUP_TITLE_ARRANGE10);

@@ -154,8 +154,8 @@ ModeTitleInit::ModeTitleInit() {
     SetSubBgBank(*this, 4);
     SetTexPlttBank(*this, 0x70);
     SetSubObjBank(*this, 0x100);
-    SetMainVisiblePlanes(this, 0x11);
-    SetSubVisiblePlanes(this, 0);
+    SetMainVisiblePlanes(0x11);
+    SetSubVisiblePlanes(0);
     QueueCallThreeArgs(gCallQueue, QUEUED_CALL_SET_MAIN_DISPLAY_MODE, 1, 4, 1);
     QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_MAIN_BG0_PRIORITY, 0);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | 4;
@@ -199,7 +199,7 @@ ModeTitle::ModeTitle() : mHeap(0x20000), mMenu(0), mTargetVolume(-1), mVolumeFad
     gModeMgr->LoadKind0SoundGroup(GROUP_SYSTEM);
     gModeMgr->LoadKind1SoundGroup(GROUP_FIELD_FGM);
     gModeMgr->LoadKind3SoundGroup(GROUP_TITLE);
-    FadeInMainScreen(this, 60);
+    FadeInMainScreen(60);
     gModeTitle = this;
 }
 
@@ -522,25 +522,25 @@ s32 MenuFileSelect::UpdateMenu() {
             break;
         // A failed load gets its own screen with an error message.
         case FILE_SELECT_STATE_ERROR_FADE:
-            if (IsSubScreenFadeDone(this) == FALSE) {
+            if (IsSubScreenFadeDone() == FALSE) {
                 break;
             }
             gModeTitle->FadeVolume(0, 0x2d);
             LoadMenuSaveFrontBg(0);
-            SetSubVisiblePlanes(this, 17);
+            SetSubVisiblePlanes(17);
             SetSaveIconParked(TRUE);
             SetSaveSelectIconParked(TRUE);
             mInputDelayTimer = 30;
             reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
             mState = FILE_SELECT_STATE_ERROR_SHOW;
-            FadeInMainScreen(this, 30);
-            FadeInSubScreen(this, 30);
+            FadeInMainScreen(30);
+            FadeInSubScreen(30);
             break;
         case FILE_SELECT_STATE_ERROR_SHOW:
-            if (IsMainScreenFadeDone(this) == FALSE) {
+            if (IsMainScreenFadeDone() == FALSE) {
                 break;
             }
-            if (IsSubScreenFadeDone(this) == FALSE) {
+            if (IsSubScreenFadeDone() == FALSE) {
                 break;
             }
             if (mSaveResult == 4) {
@@ -570,7 +570,7 @@ s32 MenuFileSelect::UpdateMenu() {
                 delete mMessageWindow;
             }
             // Otherwise the suspend data is erased once the message is closed, and the menu opens.
-            StartSubFadeToBlack(this, 30);
+            StartSubFadeToBlack(30);
             EraseHazelSaveFile(gSaveFileMgr);
             mSaveResult = 7;
             mState = FILE_SELECT_STATE_MENU_OPEN;
@@ -580,22 +580,22 @@ s32 MenuFileSelect::UpdateMenu() {
         }
         case FILE_SELECT_STATE_ENTER:
             if (mShowsTitleFirst != 0) {
-                if (IsSubScreenFadeDone(this) != FALSE) {
+                if (IsSubScreenFadeDone() != FALSE) {
                     LoadMenuSaveFrontBg(0);
                     SetSaveIconParked(FALSE);
                     SetSaveSelectIconParked(FALSE);
                     mState = FILE_SELECT_STATE_TITLE;
-                    FadeInSubScreen(this, 30);
+                    FadeInSubScreen(30);
                 }
             } else {
                 LoadMenuSaveFrontBg(1);
                 PrintMenuHeader();
                 SetRankIconsParked(FALSE);
                 SetCommuIconsParked(FALSE);
-                FadeInSubScreen(this, 30);
+                FadeInSubScreen(30);
                 mState = FILE_SELECT_STATE_MENU;
             }
-            SetSubVisiblePlanes(this, 30);
+            SetSubVisiblePlanes(30);
             break;
         // Title: blink the prompt until a confirming press.
         case FILE_SELECT_STATE_TITLE:
@@ -625,21 +625,21 @@ s32 MenuFileSelect::UpdateMenu() {
             if (mSaveResult == 0) {
                 mState = FILE_SELECT_STATE_RESUME_FADE;
                 mMenuFgm.Play(SE_ENTER_A);
-                StartMainFadeToBlack(this, 30);
-                StartSubFadeToBlack(this, 30);
+                StartMainFadeToBlack(30);
+                StartSubFadeToBlack(30);
                 gModeTitle->FadeVolume(0, 0x2d);
             } else {
                 mState = FILE_SELECT_STATE_MENU_OPEN;
                 mMenuFgm.Play(SE_ENTER_A);
-                StartMainFadeToBlack(this, 30);
-                StartSubFadeToBlack(this, 30);
+                StartMainFadeToBlack(30);
+                StartSubFadeToBlack(30);
             }
             break;
         case FILE_SELECT_STATE_MENU_OPEN:
-            if (IsMainScreenFadeDone(this) == FALSE) {
+            if (IsMainScreenFadeDone() == FALSE) {
                 break;
             }
-            if (IsSubScreenFadeDone(this) == FALSE) {
+            if (IsSubScreenFadeDone() == FALSE) {
                 break;
             }
             LoadMenuSaveFrontBg(1);
@@ -651,16 +651,16 @@ s32 MenuFileSelect::UpdateMenu() {
             mInputDelayTimer = 30;
             reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
             mState = FILE_SELECT_STATE_MENU;
-            FadeInMainScreen(this, 30);
-            FadeInSubScreen(this, 30);
+            FadeInMainScreen(30);
+            FadeInSubScreen(30);
             mReturnTimer = 0x4b0;
-            SetSubVisiblePlanes(this, 30);
+            SetSubVisiblePlanes(30);
             break;
         case FILE_SELECT_STATE_MENU: {
-            if (IsMainScreenFadeDone(this) == FALSE) {
+            if (IsMainScreenFadeDone() == FALSE) {
                 break;
             }
-            if (IsSubScreenFadeDone(this) == FALSE) {
+            if (IsSubScreenFadeDone() == FALSE) {
                 break;
             }
             if (mInputDelayTimer != 0) {
@@ -671,8 +671,8 @@ s32 MenuFileSelect::UpdateMenu() {
             mReturnTimer--;
             if (mReturnTimer == 0) {
                 mState = FILE_SELECT_STATE_MENU_CLOSE;
-                StartMainFadeToBlack(this, 30);
-                StartSubFadeToBlack(this, 30);
+                StartMainFadeToBlack(30);
+                StartSubFadeToBlack(30);
             }
             pressed &= KEY_TOUCH;
             if ((u16) pressed == 0) {
@@ -714,8 +714,8 @@ s32 MenuFileSelect::UpdateMenu() {
                 case FILE_CHOICE_CONTINUE:
                 case FILE_CHOICE_COMMU:
                     gModeTitle->mAnimation.FadeOutStream(TITLE_STREAM_FADE_FRAMES);
-                    StartMainFadeToBlack(this, 60);
-                    StartSubFadeToBlack(this, 60);
+                    StartMainFadeToBlack(60);
+                    StartSubFadeToBlack(60);
                     break;
                 case FILE_CHOICE_SET_UP:
                     FadeOutMenuScreens(this, 0, 1, 30, 0);
@@ -724,10 +724,10 @@ s32 MenuFileSelect::UpdateMenu() {
             break;
         }
         case FILE_SELECT_STATE_MENU_CLOSE:
-            if (IsMainScreenFadeDone(this) == FALSE) {
+            if (IsMainScreenFadeDone() == FALSE) {
                 break;
             }
-            if (IsSubScreenFadeDone(this) == FALSE) {
+            if (IsSubScreenFadeDone() == FALSE) {
                 break;
             }
             LoadMenuSaveFrontBg(0);
@@ -737,13 +737,13 @@ s32 MenuFileSelect::UpdateMenu() {
             SetCommuIconsParked(TRUE);
             reg_GX_POWCNT = reg_GX_POWCNT & 0xffff7fff;
             mState = FILE_SELECT_STATE_TITLE;
-            FadeInMainScreen(this, 30);
-            FadeInSubScreen(this, 30);
+            FadeInMainScreen(30);
+            FadeInSubScreen(30);
             mBlinkTimer = 60;
             mInputDelayTimer = 30;
             break;
         case FILE_SELECT_STATE_LEAVE:
-            if (IsSubScreenFadeDone(this) == FALSE) {
+            if (IsSubScreenFadeDone() == FALSE) {
                 break;
             }
             if (mChoice == FILE_CHOICE_SET_UP) {
@@ -751,27 +751,27 @@ s32 MenuFileSelect::UpdateMenu() {
             }
             return 26;
         case FILE_SELECT_STATE_RESUME_FADE:
-            if (IsMainScreenFadeDone(this) == FALSE) {
+            if (IsMainScreenFadeDone() == FALSE) {
                 break;
             }
-            if (IsSubScreenFadeDone(this) == FALSE) {
+            if (IsSubScreenFadeDone() == FALSE) {
                 break;
             }
-            SetSubVisiblePlanes(this, 19);
+            SetSubVisiblePlanes(19);
             SetSaveIconParked(TRUE);
             SetSaveSelectIconParked(TRUE);
             mInputDelayTimer = 30;
             reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
             mState = FILE_SELECT_STATE_RESUME_ASK;
-            FadeInMainScreen(this, 30);
-            FadeInSubScreen(this, 30);
+            FadeInMainScreen(30);
+            FadeInSubScreen(30);
             break;
         // Resume question, then its yes or no answer.
         case FILE_SELECT_STATE_RESUME_ASK:
-            if (IsMainScreenFadeDone(this) == FALSE) {
+            if (IsMainScreenFadeDone() == FALSE) {
                 break;
             }
-            if (IsSubScreenFadeDone(this) == FALSE) {
+            if (IsSubScreenFadeDone() == FALSE) {
                 break;
             }
             if (IsAnyMenuIconUsed(&mPromptButtons) != FALSE) {
@@ -818,15 +818,15 @@ s32 MenuFileSelect::UpdateMenu() {
                 break;
             }
             gModeTitle->mAnimation.FadeOutStream(TITLE_STREAM_FADE_FRAMES);
-            StartMainFadeToBlack(this, 60);
-            StartSubFadeToBlack(this, 60);
+            StartMainFadeToBlack(60);
+            StartSubFadeToBlack(60);
             mState = FILE_SELECT_STATE_RESUME_LOAD;
             break;
         case FILE_SELECT_STATE_RESUME_LOAD:
-            if (IsMainScreenFadeDone(this) == FALSE) {
+            if (IsMainScreenFadeDone() == FALSE) {
                 break;
             }
-            if (IsSubScreenFadeDone(this) == FALSE) {
+            if (IsSubScreenFadeDone() == FALSE) {
                 break;
             }
             // Resume: apply the suspend data and erase it, so it can be used only once.
@@ -881,7 +881,7 @@ s32 MenuFileSelect::UpdateMenu() {
                 break;
             }
             mState = FILE_SELECT_STATE_MENU_OPEN;
-            StartSubFadeToBlack(this, 30);
+            StartSubFadeToBlack(30);
             EraseHazelSaveFile(gSaveFileMgr);
             mSaveResult = 7;
             gModeTitle->FadeVolume(TITLE_STREAM_VOLUME_MAX, 0);
@@ -889,16 +889,16 @@ s32 MenuFileSelect::UpdateMenu() {
             break;
         // Warning before a new game, then wait for a press.
         case FILE_SELECT_STATE_NEW_GAME_FADE:
-            if (IsMainScreenFadeDone(this) == FALSE) {
+            if (IsMainScreenFadeDone() == FALSE) {
                 break;
             }
-            if (IsSubScreenFadeDone(this) == FALSE) {
+            if (IsSubScreenFadeDone() == FALSE) {
                 break;
             }
             mState = FILE_SELECT_STATE_NEW_GAME_FADE_IN;
-            FadeInMainScreen(this, 30);
-            FadeInSubScreen(this, 30);
-            SetSubVisiblePlanes(this, 1);
+            FadeInMainScreen(30);
+            FadeInSubScreen(30);
+            SetSubVisiblePlanes(1);
             if (IsRengerNetUnlocked(gGameData) != FALSE) {
                 mMessageWindow = ShowMessageWithArgs(6, 0x00d4008d, 0, 0, 0, 0);
             } else {
@@ -907,7 +907,7 @@ s32 MenuFileSelect::UpdateMenu() {
             SetupMessageWindowBg(mMessageWindow, 4);
             break;
         case FILE_SELECT_STATE_NEW_GAME_FADE_IN:
-            if (IsMainScreenFadeDone(this) != FALSE && IsSubScreenFadeDone(this) != FALSE) {
+            if (IsMainScreenFadeDone() != FALSE && IsSubScreenFadeDone() != FALSE) {
                 mState = FILE_SELECT_STATE_NEW_GAME_WARNING;
             }
         case FILE_SELECT_STATE_NEW_GAME_WARNING:
@@ -921,8 +921,8 @@ s32 MenuFileSelect::UpdateMenu() {
             mState = FILE_SELECT_STATE_LEAVE;
             mChoice = FILE_CHOICE_NEW_GAME;
             gModeTitle->mAnimation.FadeOutStream(TITLE_STREAM_FADE_FRAMES);
-            StartMainFadeToBlack(this, 60);
-            StartSubFadeToBlack(this, 60);
+            StartMainFadeToBlack(60);
+            StartSubFadeToBlack(60);
             break;
     }
     return 30;
@@ -935,11 +935,11 @@ static inline FontHolder *LoadFileSelectFont() {
 }
 
 BOOL MenuFileSelect::IsMenuCloseDone() {
-    return IsSubScreenFadeDone(this);
+    return IsSubScreenFadeDone();
 }
 
 void MenuFileSelect::StartMenuClose() {
-    StartSubFadeToBlack(this, 10);
+    StartSubFadeToBlack(10);
 }
 
 s32 MenuFileSelect::GetMenuPick(s32 x, s32 y) {

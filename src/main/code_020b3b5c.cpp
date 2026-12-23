@@ -194,7 +194,7 @@ s32 ProbeSaveFileEntry(SaveStore *store, SaveFileEntry *entry) {
     return 0;
 }
 
-s32 ReadSaveCopyHeader(SaveStore *store, SaveFileEntry *entry, void *header, s32 copy, ...) {
+s32 ReadSaveCopyHeader(SaveStore *store, SaveFileEntry *entry, SaveCopyHeader *header, s32 copy, ...) {
     u8 isRead;
     s32 offset;
     offset = GetSaveCopyOffset(store, entry, copy, TRUE);
@@ -228,7 +228,7 @@ s32 LoadSaveCopyHeader(SaveStore *store, SaveFileEntry *entry, SaveCopyHeader *h
     if ((header->mKey & 1) == 0) {
         return 6;
     }
-    *dataKey = ScrambleCopyHeader(store, header);
+    *dataKey = store->ScrambleCopyHeader(header);
     if (header->mHasData == 0) {
         return 3;
     }
@@ -246,7 +246,7 @@ s32 LoadSaveCopyData(SaveStore *store, SaveFileEntry *entry, SaveCopyHeader *hea
     offset = entry->mOffset + GetSaveCopyOffset(store, entry, copy, TRUE);
     result = ReadSaveBytes(store, offset + SAVE_COPY_HEADER_SIZE, entry->mDataSize, buffer);
     if (result == 0) {
-        ScrambleData(store, dataKey, entry->mDataSize, buffer);
+        store->ScrambleData(dataKey, entry->mDataSize, buffer);
         isValid = IsDataCrcValid(store, header->mDataCrc, entry->mDataSize, buffer);
     }
     if (result != 0 || isValid == 0) {
@@ -256,7 +256,7 @@ s32 LoadSaveCopyData(SaveStore *store, SaveFileEntry *entry, SaveCopyHeader *hea
             if (result != 0) {
                 return result;
             }
-            ScrambleData(store, dataKey, entry->mDataSize, buffer);
+            store->ScrambleData(dataKey, entry->mDataSize, buffer);
             isValid = IsDataCrcValid(store, header->mDataCrc, entry->mDataSize, buffer);
             if (isValid == 0) {
                 return 6;
@@ -356,8 +356,8 @@ s32 ReadSaveFileEntry(SaveStore *store, SaveFileEntry *entry, void *buffer, Save
     return result;
 }
 
-void OnSaveBodyWritten(void *jobArg, ...) {
-    SaveWriteJob *job = (SaveWriteJob *) jobArg;
+void OnSaveBodyWritten(SaveWriteJob *jobArg, ...) {
+    SaveWriteJob *job = jobArg;
     if (WriteSaveDirectoryIfAsked(job) != FALSE) {
         job->mState = SAVE_JOB_IDLE;
     } else {
@@ -395,16 +395,16 @@ void WriteSaveCopyBodyAsync(SaveStore *store, SaveFileEntry *entry, void *data, 
     } else {
         store->mWriteJob.mWriteDirectory = 0;
     }
-    ScrambleData(store, dataKey, size, data);
+    store->ScrambleData(dataKey, size, data);
     store->mWriteJob.mState = SAVE_JOB_WRITING;
     StartSaveBodyWrite(gCardBackup, offset, data, size, store);
 }
 
-u32 MakeSaveScrambleKey(void *store) {
+u32 SaveStore::MakeSaveScrambleKey() {
     return ((u32) OS_GetTick() & ~1) + 1;
 }
 
-u8 GetPackedDateTime(void *store, PackedDate *date, PackedTime *time) {
+u8 SaveStore::GetPackedDateTime(PackedDate *date, PackedTime *time) {
     s32 result;
     s32 dateWords[4];
     s32 timeWords[4];
@@ -428,8 +428,8 @@ s32 PrepareSaveDirectory(SaveStore *store) {
     if (directory == NULL) {
         return 8;
     }
-    directory->mKey = MakeSaveScrambleKey(store);
-    isRead = GetPackedDateTime(store, &directory->mDate, &directory->mTime);
+    directory->mKey = store->MakeSaveScrambleKey();
+    isRead = store->GetPackedDateTime(&directory->mDate, &directory->mTime);
     if (isRead == 0) {
         return 7;
     }

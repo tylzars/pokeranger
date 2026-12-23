@@ -307,7 +307,7 @@ BOOL SaveFileMgr::AddSaveRequest(void *data, u32 size, const char *name, s32 kin
             request->mSize = size;
             request->mData = data;
             if (name != NULL) {
-                CopyPaddedString(&mStore, request->mName, name, 28);
+                mStore.CopyPaddedString(request->mName, name, 28);
             }
             return TRUE;
         }

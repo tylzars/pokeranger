@@ -1895,8 +1895,8 @@ ModeCommu::ModeCommu()
         }
     }
     RequestSeq(0x001d101a, 0);
-    FadeInMainScreen(this, 0x3c);
-    FadeInSubScreen(this, 0x3c);
+    FadeInMainScreen(0x3c);
+    FadeInSubScreen(0x3c);
     gModeCommu = this;
 }
 
@@ -3219,8 +3219,8 @@ FactoryBase *ModeCommu::UpdateTopMenuState(s32 touchX, s32 touchY) {
     switch (mStep) {
         case 0:
             // Once faded in, set up the buttons; they differ when there is a day count.
-            if (IsMainScreenFadeDone(this)) {
-                if (IsSubScreenFadeDone(this)) {
+            if (IsMainScreenFadeDone()) {
+                if (IsSubScreenFadeDone()) {
                     gModeMgr->mSleepEnabled = 0;
                     gModeMgr->mResetEnabled = 0;
                     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0, 16, 16);
@@ -3378,15 +3378,15 @@ FactoryBase *ModeCommu::UpdateTopMenuState(s32 touchX, s32 touchY) {
         }
         case 10:
             if (mBackButton->mCursorObj.mPressTimer == 0) {
-                StartMainFadeToBlack(this, 60);
-                StartSubFadeToBlack(this, 60);
+                StartMainFadeToBlack(60);
+                StartSubFadeToBlack(60);
                 StopCurrentSoundSeq(60);
                 mStep = 11;
             }
             break;
         case 11:
-            if (IsMainScreenFadeDone(this)) {
-                if (IsSubScreenFadeDone(this)) {
+            if (IsMainScreenFadeDone()) {
+                if (IsSubScreenFadeDone()) {
                     return gFactoryModeTitle;
                 }
             }
@@ -3607,8 +3607,8 @@ FactoryBase *ModeCommu::UpdateDeliveryListState(s32 touchX, s32 touchY) {
         case 9:
             if (UpdatePrompt()) {
                 if (mAnswer == PROMPT_ANSWER_YES) {
-                    StartMainFadeToBlack(this, 60);
-                    StartSubFadeToBlack(this, 60);
+                    StartMainFadeToBlack(60);
+                    StartSubFadeToBlack(60);
                     StopCurrentSoundSeq(60);
                     mStep = 21;
                 } else {
@@ -3665,8 +3665,8 @@ FactoryBase *ModeCommu::UpdateDeliveryListState(s32 touchX, s32 touchY) {
             break;
         }
         case 21:
-            if (IsMainScreenFadeDone(this)) {
-                if (IsSubScreenFadeDone(this)) {
+            if (IsMainScreenFadeDone()) {
+                if (IsSubScreenFadeDone()) {
                     SetupGameForMission(gModeMgr, mDeliveryIndices[mScroll + mEntryIndex] + DELIVERY_MISSION_FIRST_ID);
                     return gFactoryModeField;
                 }
@@ -3742,8 +3742,8 @@ FactoryBase *ModeCommu::UpdateBeaconSearchState(s32 touchX, s32 touchY) {
         case 11:
             if (UpdatePrompt()) {
                 if (mAnswer == PROMPT_ANSWER_YES) {
-                    StartMainFadeToBlack(this, 60);
-                    StartSubFadeToBlack(this, 60);
+                    StartMainFadeToBlack(60);
+                    StartSubFadeToBlack(60);
                     StopCurrentSoundSeq(60);
                     mStateFgmHandle.Stop(0);
                     mStep = 21;
@@ -3755,8 +3755,8 @@ FactoryBase *ModeCommu::UpdateBeaconSearchState(s32 touchX, s32 touchY) {
             }
             break;
         case 21:
-            if (IsMainScreenFadeDone(this)) {
-                if (IsSubScreenFadeDone(this)) {
+            if (IsMainScreenFadeDone()) {
+                if (IsSubScreenFadeDone()) {
                     return gFactoryModeTitle;
                 }
             }
@@ -3820,8 +3820,8 @@ FactoryBase *ModeCommu::UpdateBeaconInfoState(s32 touchX, s32 touchY) {
         case 6:
             if (UpdatePrompt()) {
                 if (mAnswer == PROMPT_ANSWER_NO) {
-                    StartMainFadeToBlack(this, 60);
-                    StartSubFadeToBlack(this, 60);
+                    StartMainFadeToBlack(60);
+                    StartSubFadeToBlack(60);
                     StopCurrentSoundSeq(60);
                     mStep = 21;
                     mAntennaIcon->SetVisible(0);
@@ -3852,8 +3852,8 @@ FactoryBase *ModeCommu::UpdateBeaconInfoState(s32 touchX, s32 touchY) {
         case 11:
             if (UpdatePrompt()) {
                 if (mAnswer == PROMPT_ANSWER_YES) {
-                    StartMainFadeToBlack(this, 60);
-                    StartSubFadeToBlack(this, 60);
+                    StartMainFadeToBlack(60);
+                    StartSubFadeToBlack(60);
                     StopCurrentSoundSeq(60);
                     mStep = 21;
                     mAntennaIcon->SetVisible(0);
@@ -3864,8 +3864,8 @@ FactoryBase *ModeCommu::UpdateBeaconInfoState(s32 touchX, s32 touchY) {
             }
             break;
         case 21:
-            if (IsMainScreenFadeDone(this)) {
-                if (IsSubScreenFadeDone(this)) {
+            if (IsMainScreenFadeDone()) {
+                if (IsSubScreenFadeDone()) {
                     return gFactoryModeTitle;
                 }
             }
@@ -3947,8 +3947,8 @@ FactoryBase *ModeCommu::UpdateDownloadState(s32 touchX, s32 touchY) {
         case 11:
             if (UpdatePrompt()) {
                 if (mAnswer == PROMPT_ANSWER_YES) {
-                    StartMainFadeToBlack(this, 60);
-                    StartSubFadeToBlack(this, 60);
+                    StartMainFadeToBlack(60);
+                    StartSubFadeToBlack(60);
                     mStateFgmHandle.Stop(0);
                     StopCurrentSoundSeq(60);
                     mStep = 21;
@@ -3960,8 +3960,8 @@ FactoryBase *ModeCommu::UpdateDownloadState(s32 touchX, s32 touchY) {
             }
             break;
         case 21:
-            if (IsMainScreenFadeDone(this)) {
-                if (IsSubScreenFadeDone(this)) {
+            if (IsMainScreenFadeDone()) {
+                if (IsSubScreenFadeDone()) {
                     return gFactoryModeTitle;
                 }
             }
@@ -4015,8 +4015,8 @@ FactoryBase *ModeCommu::UpdateCartridgeReadState(s32 touchX, s32 touchY) {
             break;
         }
         case 1:
-            if (IsMainScreenFadeDone(this)) {
-                if (IsSubScreenFadeDone(this)) {
+            if (IsMainScreenFadeDone()) {
+                if (IsSubScreenFadeDone()) {
                     gModeMgr->mSleepEnabled = 0;
                     gModeMgr->mResetEnabled = 0;
                     mStep = 4;
@@ -4062,8 +4062,8 @@ FactoryBase *ModeCommu::UpdateCartridgeReadState(s32 touchX, s32 touchY) {
         case 6:
             if (UpdatePrompt()) {
                 if (mAnswer == PROMPT_ANSWER_NO) {
-                    StartMainFadeToBlack(this, 60);
-                    StartSubFadeToBlack(this, 60);
+                    StartMainFadeToBlack(60);
+                    StartSubFadeToBlack(60);
                     StopCurrentSoundSeq(60);
                     mStep = 21;
                 } else {
@@ -4096,8 +4096,8 @@ FactoryBase *ModeCommu::UpdateCartridgeReadState(s32 touchX, s32 touchY) {
         case 11:
             if (UpdatePrompt()) {
                 if (mAnswer == PROMPT_ANSWER_YES) {
-                    StartMainFadeToBlack(this, 60);
-                    StartSubFadeToBlack(this, 60);
+                    StartMainFadeToBlack(60);
+                    StartSubFadeToBlack(60);
                     StopCurrentSoundSeq(60);
                     mStep = 21;
                 } else {
@@ -4106,8 +4106,8 @@ FactoryBase *ModeCommu::UpdateCartridgeReadState(s32 touchX, s32 touchY) {
             }
             break;
         case 21:
-            if (IsMainScreenFadeDone(this)) {
-                if (IsSubScreenFadeDone(this)) {
+            if (IsMainScreenFadeDone()) {
+                if (IsSubScreenFadeDone()) {
                     return gFactoryModeTitle;
                 }
             }
@@ -4162,8 +4162,8 @@ FactoryBase *ModeCommu::UpdateCartridgeGaugeState(s32 touchX, s32 touchY) {
         case 11:
             if (UpdatePrompt()) {
                 if (mAnswer == PROMPT_ANSWER_YES) {
-                    StartMainFadeToBlack(this, 60);
-                    StartSubFadeToBlack(this, 60);
+                    StartMainFadeToBlack(60);
+                    StartSubFadeToBlack(60);
                     StopCurrentSoundSeq(60);
                     mStep = 21;
                 } else {
@@ -4172,8 +4172,8 @@ FactoryBase *ModeCommu::UpdateCartridgeGaugeState(s32 touchX, s32 touchY) {
             }
             break;
         case 21:
-            if (IsMainScreenFadeDone(this)) {
-                if (IsSubScreenFadeDone(this)) {
+            if (IsMainScreenFadeDone()) {
+                if (IsSubScreenFadeDone()) {
                     return gFactoryModeTitle;
                 }
             }
@@ -4371,15 +4371,15 @@ FactoryBase *ModeCommu::UpdateErrorState(s32 touchX, s32 touchY) {
             break;
         case 10:
             if (mBackButton->mCursorObj.mPressTimer == 0) {
-                StartMainFadeToBlack(this, 60);
-                StartSubFadeToBlack(this, 60);
+                StartMainFadeToBlack(60);
+                StartSubFadeToBlack(60);
                 StopCurrentSoundSeq(60);
                 mStep = 21;
             }
             break;
         case 21:
-            if (IsMainScreenFadeDone(this)) {
-                if (IsSubScreenFadeDone(this)) {
+            if (IsMainScreenFadeDone()) {
+                if (IsSubScreenFadeDone()) {
                     return gFactoryModeTitle;
                 }
             }
@@ -4391,8 +4391,8 @@ FactoryBase *ModeCommu::UpdateErrorState(s32 touchX, s32 touchY) {
 FactoryBase *ModeCommu::UpdateSaveErrorState(s32 touchX, s32 touchY) {
     switch (mStep) {
         case 0:
-            if (IsMainScreenFadeDone(this)) {
-                if (IsSubScreenFadeDone(this)) {
+            if (IsMainScreenFadeDone()) {
+                if (IsSubScreenFadeDone()) {
                     if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow)) {
                         delete mMessageWindow;
                         mMessageWindow = NULL;
@@ -4401,12 +4401,12 @@ FactoryBase *ModeCommu::UpdateSaveErrorState(s32 touchX, s32 touchY) {
                     LoadMainBg1("mainmenu/menu_saveblack.dat", 0, 0);
                     LoadMainBg3("mainmenu/menu_saveblack.dat");
                     mStep = 1;
-                    FadeInMainScreen(this, 1);
+                    FadeInMainScreen(1);
                 }
             }
             break;
         case 1:
-            if (IsMainScreenFadeDone(this)) {
+            if (IsMainScreenFadeDone()) {
                 gMessageWindowMgr->mUploadNonBlankOnly = 0x20;
                 mMessageWindow = SetupMessageWindow(6);
                 SetupMessageWindowBg(mMessageWindow, 1);
@@ -5343,14 +5343,14 @@ FactoryBase *ModeCommu::UpdatePeerSendState(s32 touchX, s32 touchY) {
                     if (IsBackPressed(touchX, touchY)) {
                         mFgmHandle.Play(SE_CLOSE_B);
                         PressCursorObj(&mBackButton->mCursorObj, 0, 2, 1, 0, 0);
-                        StartMainFadeToBlack(this, 60);
-                        StartSubFadeToBlack(this, 60);
+                        StartMainFadeToBlack(60);
+                        StartSubFadeToBlack(60);
                         StopCurrentSoundSeq(60);
                         mStep = 21;
                     } else if (GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) {
                         mFgmHandle.Play(SE_CLOSE_B);
-                        StartMainFadeToBlack(this, 60);
-                        StartSubFadeToBlack(this, 60);
+                        StartMainFadeToBlack(60);
+                        StartSubFadeToBlack(60);
                         StopCurrentSoundSeq(60);
                         mStep = 21;
                     }
@@ -5366,8 +5366,8 @@ FactoryBase *ModeCommu::UpdatePeerSendState(s32 touchX, s32 touchY) {
             break;
         case 21:
             if (mBackButton->mCursorObj.mPressTimer == 0) {
-                if (IsMainScreenFadeDone(this)) {
-                    if (IsSubScreenFadeDone(this)) {
+                if (IsMainScreenFadeDone()) {
+                    if (IsSubScreenFadeDone()) {
                         return gFactoryModeTitle;
                     }
                 }
@@ -5647,8 +5647,8 @@ void ModeCommu::SetSaveErrorState() {
         delete mSaveCopy;
         mSaveCopy = NULL;
     }
-    StartMainFadeToBlack(this, 60);
-    StartSubFadeToBlack(this, 60);
+    StartMainFadeToBlack(60);
+    StartSubFadeToBlack(60);
     StopCurrentSoundSeq(60);
     SetState(COMMU_STATE_SAVE_ERROR);
 }

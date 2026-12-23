@@ -920,8 +920,8 @@ ModeStaffroll::ModeStaffroll() : mStaffrollFrames(0), mStaffrollEnd(0) {
         StaffrollEndPointer endPointer(end);
         SetStaffrollEndPointer(&mStaffrollEnd.mStaffrollEnd, endPointer.Detach());
     }
-    FadeInMainScreen(this, 60);
-    FadeInSubScreen(this, 60);
+    FadeInMainScreen(60);
+    FadeInSubScreen(60);
     SetIntrHandler(1, ModeStaffrollVBlank);
     UpdateInputStateEmpty(&gInputMgr->mInput);
     EnableStaffrollInput(&gInputMgr->mInput);
@@ -995,8 +995,8 @@ FactoryBase *ModeStaffroll::UpdateMode() {
         }
     }
     if (mStaffrollFrames == STAFFROLL_FADE_OUT_FRAME) {
-        StartMainFadeToBlack(this, 60);
-        StartSubFadeToBlack(this, 60);
+        StartMainFadeToBlack(60);
+        StartSubFadeToBlack(60);
     }
     return mStaffrollFrames >= STAFFROLL_EXIT_FRAME ? gFactoryModeSaveComplete : 0;
 }

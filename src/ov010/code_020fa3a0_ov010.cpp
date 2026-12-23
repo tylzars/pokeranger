@@ -139,20 +139,20 @@ FactoryBase *ModeCopyright::UpdateMode() {
     mShownFrames = mShownFrames + 1;
     frames = mShownFrames;
     if (frames >= COPYRIGHT_END_FRAMES) {
-        FadeInMainScreen(this, 0);
-        StartSubFadeToBlack(this, 0);
+        FadeInMainScreen(0);
+        StartSubFadeToBlack(0);
         return gFactoryModeTitle;
     }
     if (frames % COPYRIGHT_PAGE_FRAMES < COPYRIGHT_FADE_FRAMES && (phase == 0 || phase > COPYRIGHT_FADE_OUT_FRAME)) {
-        FadeInMainScreen(this, COPYRIGHT_FADE_FRAMES);
-        FadeInSubScreen(this, COPYRIGHT_FADE_FRAMES);
+        FadeInMainScreen(COPYRIGHT_FADE_FRAMES);
+        FadeInSubScreen(COPYRIGHT_FADE_FRAMES);
     } else if (frames % COPYRIGHT_PAGE_FRAMES >= COPYRIGHT_FADE_OUT_FRAME && phase < COPYRIGHT_FADE_OUT_FRAME) {
         if ((frames / COPYRIGHT_PAGE_FRAMES) & 1) {
-            StartMainFadeToBlack(this, COPYRIGHT_FADE_FRAMES);
-            StartSubFadeToBlack(this, COPYRIGHT_FADE_FRAMES);
+            StartMainFadeToBlack(COPYRIGHT_FADE_FRAMES);
+            StartSubFadeToBlack(COPYRIGHT_FADE_FRAMES);
         } else {
-            StartMainScreenFadeToWhite(this, COPYRIGHT_FADE_FRAMES);
-            StartSubScreenFadeToWhite(this, COPYRIGHT_FADE_FRAMES);
+            StartMainScreenFadeToWhite(COPYRIGHT_FADE_FRAMES);
+            StartSubScreenFadeToWhite(COPYRIGHT_FADE_FRAMES);
         }
     }
     return NULL;

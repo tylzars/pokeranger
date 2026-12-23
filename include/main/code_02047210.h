@@ -11,9 +11,6 @@ typedef struct MissionPoint {
     /* 08 */ s32 mZ;
 } MissionPoint;
 
-void ReleaseMapPartyCharacters(void *mapMgr, s32 playerIndex);
-void ReleaseMapPartyCharacter(void *mapMgr, s32 playerIndex, u32 index);
-
 #include "code_020c7d94.h"
 #include "main/code_02006e80.h"
 #include "main/code_02048acc.h"
@@ -42,8 +39,6 @@ struct DamageEffectParams {
     /* 0x08 */ u32 mShakePatternId;
 };
 
-void SpawnMapPartyCharacters(void *mapMgr, s32 playerIndex, Map *map, s32 leaderOnly);
-void SpawnMapPartyCharacter(void *mapMgr, s32 playerIndex, s32 index, Map *map);
 void ShowMapIcon12(MapSnatch *mapSnatch);
 void ClearReleaseSelection(MapSnatch *mapSnatch);
 void UpdateDamageFlash(MapSnatch *mapSnatch);
@@ -378,6 +373,12 @@ public:
     void SetMapSunlightPaused(s32 b);
     MapYakumonoList *GetYakumonoList();
     EffectMgr *GetEffectMgr();
+    s32 GetMapRecordHeading(MapRecord *mapRecord);
+    s32 GetMapTerrainHeight(u32 terrain);
+    s32 GetMapTerrainDepth(u32 terrain);
+    s32 GetMapTerrainSpeedScale(u32 terrain);
+    s32 GetMapTerrainAccelScale(u32 terrain);
+    s32 GetMapTerrainDecelScale(u32 terrain);
 
     /* 036c */ MapFgmList mFgmList;
     /* 0374 */ MapWeatherSet mWeather;
@@ -838,12 +839,6 @@ u16 GetMapDarkTintColor(Map *mapSnatch);
 void StartMapExtraTint(Map *mapSnatch, u32 color, u32 frames);
 u16 GetMapExtraTintColor(Map *mapSnatch);
 u32 FindMapSpawnTypeId(Map *map, u32 spawnCharacterId);
-s32 GetMapTerrainDecelScale(void *map, u32 terrain);
-s32 GetMapTerrainAccelScale(void *map, u32 terrain);
-s32 GetMapTerrainSpeedScale(void *map, u32 terrain);
-s32 GetMapTerrainDepth(void *map, u32 terrain);
-s32 GetMapTerrainHeight(void *map, u32 terrain);
-s32 GetMapRecordHeading(void *map, MapRecord *mapRecord);
 Vec3 GetMapRecordPosition(Map *map, MapRecord *mapRecord);
 BOOL IsMapCollEntryEnabled(Map *map, s32 entryIndex);
 void SetMapCollEntryEnabled(Map *map, s32 entryIndex, s32 enabled);
@@ -914,6 +909,10 @@ public:
     void UpdateAndAnimateMaps();
     void UpdateMaps(s32 updateFlags);
     void LoadMapCsv();
+    void SpawnMapPartyCharacter(s32 playerIndex, s32 index, Map *map);
+    void SpawnMapPartyCharacters(s32 playerIndex, Map *map, s32 leaderOnly);
+    void ReleaseMapPartyCharacter(s32 playerIndex, u32 index);
+    void ReleaseMapPartyCharacters(s32 playerIndex);
 
     /* 0x0004 */ SeededRandomState mRandom;
     /* 0x000c */ BillboardPool mBillboardPool;

@@ -111,7 +111,7 @@ s32 Player::RequestSpawnMapChange(s32 spawnId) {
         requested = gModeMgr->RequestIndexedMapChange(mPartyIndex, map->mMapId, 1, 0);
     }
     if (requested != 0) {
-        StartMainFadeToBlack(gModeMgr, 10);
+        gModeMgr->StartMainFadeToBlack(10);
     }
     return requested;
 }

@@ -326,8 +326,8 @@ ModeMgr::ModeMgr() : mCurrentMode(NULL), mCurrentFactory(NULL), mNextFactory(NUL
     QueueCall(gCallQueue, QUEUED_CALL_TURN_ON_SUB_DISPLAY);
     GXx_SetMasterBrightness_(&reg_GX_MASTER_BRIGHT, 16);
     GXx_SetMasterBrightness_(&reg_GXS_DB_MASTER_BRIGHT, 16);
-    StartMainScreenFadeToWhite(this, 0);
-    StartSubScreenFadeToWhite(this, 0);
+    StartMainScreenFadeToWhite(0);
+    StartSubScreenFadeToWhite(0);
 }
 
 ModeMgr::~ModeMgr() {
@@ -384,7 +384,7 @@ void ModeMgr::Update() {
     AnimateAllObjs(&mObjMgrs.mObjSubMgr);
     DrawAllObjs(&mObjMgrs.mObjMainMgr);
     DrawAllObjs(&mObjMgrs.mObjSubMgr);
-    UpdateScreenFadesAndVolume(this);
+    UpdateScreenFadesAndVolume();
     UpdateMicrophoneHistory(&mMicrophoneHistory);
     UpdateLineScrolls(&mLineScrollMgr);
 }

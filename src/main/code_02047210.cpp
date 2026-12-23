@@ -1043,7 +1043,7 @@ static inline MapTerrainRecord *GetMapTerrainAttrParams(u32 terrain) {
     return NULL;
 }
 
-s32 GetMapRecordHeading(void *map, MapRecord *mapRecord) {
+s32 Map::GetMapRecordHeading(MapRecord *mapRecord) {
     s32 direction = mapRecord->mDirection;
     if (direction >= 0 && direction < 8) {
         s32 angle = -direction * RADIANS_EIGHTH_TURN;
@@ -1058,7 +1058,7 @@ s32 GetMapRecordHeading(void *map, MapRecord *mapRecord) {
     return RADIANS_HALF_TURN;
 }
 
-s32 GetMapTerrainHeight(void *map, u32 terrain) {
+s32 Map::GetMapTerrainHeight(u32 terrain) {
     MapTerrainRecord *attrParams = GetMapTerrainAttrParams(terrain);
     if (attrParams != NULL) {
         s32 height = attrParams->mHeight;
@@ -1069,7 +1069,7 @@ s32 GetMapTerrainHeight(void *map, u32 terrain) {
     return 0;
 }
 
-s32 GetMapTerrainDepth(void *map, u32 terrain) {
+s32 Map::GetMapTerrainDepth(u32 terrain) {
     MapTerrainRecord *attrParams = GetMapTerrainAttrParams(terrain);
     if (attrParams != NULL) {
         s32 height = attrParams->mHeight;
@@ -1080,7 +1080,7 @@ s32 GetMapTerrainDepth(void *map, u32 terrain) {
     return 0;
 }
 
-s32 GetMapTerrainSpeedScale(void *map, u32 terrain) {
+s32 Map::GetMapTerrainSpeedScale(u32 terrain) {
     MapTerrainRecord *attrParams = GetMapTerrainAttrParams(terrain);
     if (attrParams != NULL) {
         u16 speedScale = attrParams->mSpeedScale;
@@ -1091,7 +1091,7 @@ s32 GetMapTerrainSpeedScale(void *map, u32 terrain) {
     return 0x1000;
 }
 
-s32 GetMapTerrainAccelScale(void *map, u32 terrain) {
+s32 Map::GetMapTerrainAccelScale(u32 terrain) {
     MapTerrainRecord *attrParams = GetMapTerrainAttrParams(terrain);
     if (attrParams != NULL) {
         u16 accelScale = attrParams->mAccelScale;
@@ -1102,7 +1102,7 @@ s32 GetMapTerrainAccelScale(void *map, u32 terrain) {
     return 0x1000;
 }
 
-s32 GetMapTerrainDecelScale(void *map, u32 terrain) {
+s32 Map::GetMapTerrainDecelScale(u32 terrain) {
     MapTerrainRecord *attrParams = GetMapTerrainAttrParams(terrain);
     if (attrParams != NULL) {
         u16 decelScale = attrParams->mDecelScale;
@@ -1497,7 +1497,7 @@ MapSnatch::MapSnatch(MapCreateParams *params)
     mAssistType = 0;
     mRecordCount = 0;
     mMessageId = 0;
-    mSavedVisiblePlanes = GetMainVisiblePlanes(gModeMgr);
+    mSavedVisiblePlanes = gModeMgr->GetMainVisiblePlanes();
     if (mScoringEnabled != 0) {
         mTimeBonusMgr = new TimeBonusMgr;
     }
@@ -2510,18 +2510,18 @@ void UpdateWhiteFlash(MapSnatch *mapSnatch) {
         gStreamSoundVolumeFollowsFade = 1;
         gWazaVolumeFollowsFade = 0;
         PlayWazaSound(gWazaSound, 0x204b);
-        StartMainScreenFadeToWhite(gModeMgr, 10);
+        gModeMgr->StartMainScreenFadeToWhite(10);
         mapSnatch->mFlashState = WHITE_FLASH_STATE_HOLD;
         mapSnatch->mFlashStateFrames = 0;
     } else if (mapSnatch->mFlashState == WHITE_FLASH_STATE_HOLD) {
-        if (IsMainScreenFadeDone(gModeMgr) != FALSE) {
+        if (gModeMgr->IsMainScreenFadeDone() != FALSE) {
             if (mapSnatch->mFlashStateFrames > 70) {
-                FadeInMainScreen(gModeMgr, 20);
+                gModeMgr->FadeInMainScreen(20);
                 mapSnatch->mFlashState = WHITE_FLASH_STATE_FADE_IN;
             }
         }
     } else if (mapSnatch->mFlashState == WHITE_FLASH_STATE_FADE_IN) {
-        if (IsMainScreenFadeDone(gModeMgr) != FALSE) {
+        if (gModeMgr->IsMainScreenFadeDone() != FALSE) {
             gStreamSoundVolumeFollowsFade = 1;
             gWazaVolumeFollowsFade = 1;
             mapSnatch->mFlashState = WHITE_FLASH_STATE_NONE;
@@ -2615,7 +2615,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
     // Set when the player asked to open or close the party lineup this frame.
     flag = 0;
     if (mUpdateDisabled == 0) {
-        if (IsMainScreenFadedIn(gModeMgr) != FALSE) {
+        if (gModeMgr->IsMainScreenFadedIn() != FALSE) {
             if (mLineupToggleRequested != 0) {
                 if (CountLineupPokemon() > 0) {
                     flag = 1;
@@ -2634,10 +2634,10 @@ s32 MapSnatch::UpdateEffectsAndState() {
         case MAP_SNATCH_STATE_RESUME:
             flag = 0;
             mIsPlayingState = 0;
-            if (IsMainScreenFadeDone(gModeMgr) != FALSE) {
+            if (gModeMgr->IsMainScreenFadeDone() != FALSE) {
                 gStreamSoundVolumeFollowsFade = 1;
                 gWazaVolumeFollowsFade = 1;
-                FadeInMainScreen(gModeMgr, 10);
+                gModeMgr->FadeInMainScreen(10);
                 StartMosaicDecrease(this);
                 mCameraOffsetZ = 0;
                 flag = 1;
@@ -2690,7 +2690,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
                 mUnk_1ba8 = 0;
                 mStep = 10;
                 ReleaseMenuHpGauge(gMenuMgr);
-                StartMainFadeToBlack(gModeMgr, 10);
+                gModeMgr->StartMainFadeToBlack(10);
                 StartMosaicIncrease(this);
                 mFgmFadeState = MAP_FGM_FADE_STATE_OUT;
                 mFgmFadeTimer = 10;
@@ -2711,7 +2711,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
         // Fading out: once dark, stop the music and show the lineup.
         case MAP_SNATCH_STATE_LINEUP_OPEN:
             mIsPlayingState = 0;
-            if (IsMainScreenFadeDone(gModeMgr) != FALSE) {
+            if (gModeMgr->IsMainScreenFadeDone() != FALSE) {
                 StopStream(gStreamSound, 0);
                 gStreamSoundVolumeFollowsFade = 1;
                 gWazaVolumeFollowsFade = 0;
@@ -2721,7 +2721,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
                 SetMapIcon12Locked(0);
                 LockMapCaptureMenu(this);
                 RefreshPartnerHighlight(this);
-                FadeInMainScreen(gModeMgr, 10);
+                gModeMgr->FadeInMainScreen(10);
                 StartMosaicDecrease(this);
                 mShowingLineup = 1;
                 ClearLineupPick(this);
@@ -2739,7 +2739,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
             if (flag != 0) {
                 mUnk_1ba8 = 0;
                 mStep = 10;
-                StartMainFadeToBlack(gModeMgr, 10);
+                gModeMgr->StartMainFadeToBlack(10);
                 StartMosaicIncrease(this);
                 mFgmFadeState = MAP_FGM_FADE_STATE_IN;
                 mFgmFadeTimer = 10;
@@ -2763,7 +2763,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
                     gWazaSound->mUseFullVolume = 0;
                     mUnk_1ba8 = 0;
                     mStep = 10;
-                    StartMainFadeToBlack(gModeMgr, 10);
+                    gModeMgr->StartMainFadeToBlack(10);
                     StartMosaicIncrease(this);
                     mFgmFadeState = MAP_FGM_FADE_STATE_IN;
                     mFgmFadeTimer = 10;
@@ -3110,7 +3110,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
             // Over the party limit: show how many must go.
             if (mWaitTimer != 0) {
                 mWaitTimer = mWaitTimer - 1;
-            } else if (IsMainScreenFadedIn(gModeMgr) != FALSE) {
+            } else if (gModeMgr->IsMainScreenFadedIn() != FALSE) {
                 ClearReleaseSelection(this);
                 RequestMenuByKind(gMenuMgr, 7, 128, 96, 0);
                 CloseCaptureMessage(this);
@@ -3153,7 +3153,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
             mCameraOffsetZ = 0x60000;
             if (mWaitTimer != 0) {
                 mWaitTimer = mWaitTimer - 1;
-            } else if (IsMainScreenFadedIn(gModeMgr) != FALSE) {
+            } else if (gModeMgr->IsMainScreenFadedIn() != FALSE) {
                 if (IsMenuMgrChoiceOpen(gMenuMgr) == FALSE) {
                     ShowMapIcon12(this);
                     CloseCaptureMessage(this);
@@ -3670,7 +3670,7 @@ s32 MapSnatch::PickPokemon(Character *pokemon) {
     s32 isAlreadyPicked;
     s32 pickedCharacterId;
     s32 pickedNoInKind;
-    if (IsMainScreenFadedIn(gModeMgr) == FALSE) {
+    if (gModeMgr->IsMainScreenFadedIn() == FALSE) {
         return 0;
     }
     if (mCaptureStopped == 0 && mLineupToggleRequested == 0 && mMenuBackPressed == 0 && mStopRequested == 0) {
@@ -4255,10 +4255,10 @@ void UpdateDamageFlash(MapSnatch *mapSnatch) {
             reg_G3_VTX_XY = 0x10001000;
             reg_G3_VTX_XY = 0x1000f000;
             reg_G3_END_VTXS = 0;
-            SetMainVisiblePlanes(gModeMgr, 1);
+            gModeMgr->SetMainVisiblePlanes(1);
         }
     } else {
-        SetMainVisiblePlanes(gModeMgr, mapSnatch->mSavedVisiblePlanes);
+        gModeMgr->SetMainVisiblePlanes(mapSnatch->mSavedVisiblePlanes);
     }
 }
 
@@ -4524,9 +4524,9 @@ void MapMgr::DrawViewMap() {
     }
     if (mViewMap != NULL) {
         ModeMgr *modeMgr = gModeMgr;
-        SetMapVolumeLimit(modeMgr, mViewMap->GetFgmVolume());
+        modeMgr->SetMapVolumeLimit(mViewMap->GetFgmVolume());
     } else {
-        SetMapVolumeLimit(gModeMgr, 0x7f);
+        gModeMgr->SetMapVolumeLimit(0x7f);
     }
 }
 
@@ -4605,31 +4605,31 @@ Vec3 MapMgr::FindFreeMapOrigin(Vec3 *size) {
     return origin;
 }
 
-void SpawnMapPartyCharacter(void *mapMgr, s32 playerIndex, s32 index, Map *map) {
+void MapMgr::SpawnMapPartyCharacter(s32 playerIndex, s32 index, Map *map) {
     SpawnPartyCharacter(&gGameData->mParties[playerIndex], index, map);
 }
 
-void SpawnMapPartyCharacters(void *mapMgr, s32 playerIndex, Map *map, s32 leaderOnly) {
+void MapMgr::SpawnMapPartyCharacters(s32 playerIndex, Map *map, s32 leaderOnly) {
     u32 i;
     if (leaderOnly != 0) {
-        SpawnMapPartyCharacter(mapMgr, playerIndex, 0, map);
+        SpawnMapPartyCharacter(playerIndex, 0, map);
     } else {
         s32 partyOffset = playerIndex * 0x1340;
         for (i = 0; i < ((Party *) ((u8 *) gGameData->mParties + partyOffset))->mMemberCount; i++) {
-            SpawnMapPartyCharacter(mapMgr, playerIndex, i, map);
+            SpawnMapPartyCharacter(playerIndex, i, map);
         }
     }
 }
 
-void ReleaseMapPartyCharacter(void *mapMgr, s32 playerIndex, u32 index) {
+void MapMgr::ReleaseMapPartyCharacter(s32 playerIndex, u32 index) {
     ReleasePartyCharacter(&gGameData->mParties[playerIndex], index);
 }
 
-void ReleaseMapPartyCharacters(void *mapMgr, s32 playerIndex) {
+void MapMgr::ReleaseMapPartyCharacters(s32 playerIndex) {
     u32 i;
     s32 partyOffset = playerIndex * 0x1340;
     for (i = 0; i < ((Party *) ((u8 *) gGameData->mParties + partyOffset))->mMemberCount; i++) {
-        ReleaseMapPartyCharacter(mapMgr, playerIndex, i);
+        ReleaseMapPartyCharacter(playerIndex, i);
     }
 }
 

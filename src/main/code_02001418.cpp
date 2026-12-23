@@ -64,7 +64,7 @@ void DrawGameSystem(Game *system) {
     if (system->mModeMgr.mCurrentMode != NULL) {
         system->mModeMgr.mCurrentMode->DrawMode();
     }
-    DrawScreenFades(&system->mModeMgr);
+    system->mModeMgr.DrawScreenFades();
 }
 
 BOOL IsResetAllowed(Game *system) {

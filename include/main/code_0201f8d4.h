@@ -6,28 +6,49 @@ class ModeFade {
 public:
     ModeFade();
     ~ModeFade();
+    BOOL IsMainScreenFadedOut();
+    BOOL IsSubScreenFadedOut();
+    BOOL IsMainScreenFadedIn();
+    BOOL IsSubScreenFadedIn();
+    void StartScreenFade(s32 screen, s32 state, s32 frames, s32 delay);
+    void SetScreenFadeMode(s32 screen, s32 mode);
+    void SetMainScreenFadeDelay(s16 delay);
+    void SetSubScreenFadeDelay(s16 delay);
+    void FadeInMainScreenEx(s32 frames, s32 delay);
+    void FadeInMainScreen(s32 frames);
+    void FadeInSubScreen(s32 frames);
+    BOOL IsMainScreenFadeDone();
+    BOOL IsSubScreenFadeDone();
+    s32 GetMainScreenFadeRemaining();
+    void StartMainFadeToBlack(s32 frames);
+    void StartSubFadeToBlack(s32 frames);
+    void StartMainScreenFadeToWhite(s32 frames);
+    void StartSubScreenFadeToWhite(s32 frames);
+    void StartMainScreenIrisFadeOut(s32 playerIndex, s32 frames);
+    void StartMainScreenIrisFadeIn(s32 playerIndex, s32 frames);
+    void StartMainScreenWipeFadeOut(s32 unused);
+    void SetMainVisiblePlanes(s32 planes);
+    void CombineMainVisiblePlanes(s32 planes);
+    s32 GetMainVisiblePlanes();
+    void SetSubVisiblePlanes(s32 planes);
+    void UpdateScreenFades();
+    void ApplyFadeVolume();
+    void UpdateScreenFadesAndVolume();
+    void SetVolumeLimit(s32 limit);
+    void SetMapVolumeLimit(s32 limit);
+    void QueueScreenBrightness(s32 screen, s32 brightness);
+    void DrawBlackFade(s32 screen);
+    void DrawWhiteFade(s32 screen);
+    void DrawIrisFade(s32 screen);
+    void DrawWipeFade(s32 screen);
+    void DrawScreenFades();
 };
-
-void StartSubScreenFadeToWhite(void *mgr, s32 frames);
-
-void StartSubFadeToBlack(void *fade, s32 frames);
-void StartMainFadeToBlack(void *fade, s32 frames);
-
-s32 GetMainScreenFadeRemaining(void *fade);
-
-void FadeInSubScreen(void *fade, s32 frames);
 
 class ModeBase;
 
 struct TextureVram;
 extern TextureVram gFadeIrisTexture;
 extern TextureVram gFadeWipeTexture;
-
-void FadeInMainScreenEx(void *fade, s32 frames, s32 delay);
-void SetSubScreenFadeDelay(void *fade, s16 delay);
-void SetMainScreenFadeDelay(void *fade, s16 delay);
-
-void FadeInMainScreen(void *fade, s32 frames);
 
 // How a screen fade is drawn: toward black, toward white, a circle around a character, a gradient sweep.
 #define SCREEN_FADE_MODE_BLACK 1
@@ -37,13 +58,6 @@ void FadeInMainScreen(void *fade, s32 frames);
 // State of a screen fade: in steps the level to 0, out to 0x1000.
 #define SCREEN_FADE_IN 1
 #define SCREEN_FADE_OUT 2
-void SetScreenFadeMode(void *fade, s32 screen, s32 mode);
-
-BOOL IsSubScreenFadedIn(void *fade);
-BOOL IsMainScreenFadedIn(void *fade);
-BOOL IsSubScreenFadedOut(void *fade);
-BOOL IsMainScreenFadedOut(void *fade);
-BOOL IsMainScreenFadedIn(void *fade);
 
 #include "main/code_020346f0.h"
 
@@ -57,8 +71,6 @@ struct ScreenFade {
     /* 0x14 */ s16 mDelayTimer;
 };
 
-void UpdateScreenFades(void *fade);
-
 struct StreamSound;
 class ModeMgr;
 
@@ -69,24 +81,6 @@ struct FadeCenter {
 
 extern const s32 gFadeModeFrameCounts[5];
 
-void DrawScreenFades(void *fade);
-void DrawWipeFade(void *fade, s32 screen);
-void DrawIrisFade(void *fade, s32 screen);
-void DrawWhiteFade(void *fade, s32 screen);
-void DrawBlackFade(void *fade, s32 screen);
-void QueueScreenBrightness(void *fade, s32 screen, s32 brightness);
-void SetMapVolumeLimit(void *fade, s32 limit);
-void SetVolumeLimit(void *fade, s32 limit);
-void UpdateScreenFadesAndVolume(void *fade);
-void ApplyFadeVolume(void *fade);
-void SetSubVisiblePlanes(void *fade, s32 planes);
-s32 GetMainVisiblePlanes(ModeMgr *fade);
-void CombineMainVisiblePlanes(ModeBase *fade, s32 planes);
-void SetMainVisiblePlanes(void *fade, s32 planes);
-void StartMainScreenWipeFadeOut(void *fade, s32 unused);
-void StartMainScreenIrisFadeIn(void *fade, s32 playerIndex, s32 frames);
-void StartMainScreenIrisFadeOut(void *fade, s32 playerIndex, s32 frames);
-
 extern ScreenFade gScreenFades[2];
 extern StreamSound *gStreamSound;
 extern u8 gIrisPlayerIndex;
@@ -94,7 +88,3 @@ extern u8 gWazaVolumeFollowsFade;
 extern u8 gStreamSoundVolumeFollowsFade;
 extern s32 gMainVisiblePlanes;
 extern s32 gSubVisiblePlanes;
-
-void StartScreenFade(void *fade, s32 screen, s32 state, s32 frames, s32 delay);
-
-void StartMainScreenFadeToWhite(void *mgr, s32 frames);

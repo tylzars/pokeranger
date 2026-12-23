@@ -2151,8 +2151,6 @@ public:
 };
 
 extern InputMgr *gInputMgr;
-BOOL IsMainScreenFadeDone(void *fade);
-BOOL IsSubScreenFadeDone(void *fade);
 void FadeInMenuScreens(MenuBase *menu, int frames);
 void operator delete(void *block);
 void DeactivateBgHandle(BgHandle &handle);

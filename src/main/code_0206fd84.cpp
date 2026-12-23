@@ -2545,20 +2545,20 @@ void FadeOutMenuScreens(MenuBase *menu, int fadeMain, int fadeSub, int frames, i
     menu->mFadeFrameCount = frames;
     if (menu->mSkipsFadeOut == 0) {
         if (menu->mParams.mFadeInMainScreen != 0) {
-            StartMainFadeToBlack(menu, frames);
+            menu->StartMainFadeToBlack(frames);
         }
         if (menu->mParams.mFadeInSubScreen != 0) {
-            StartSubFadeToBlack(menu, frames);
+            menu->StartSubFadeToBlack(frames);
         }
     }
 }
 
 void FadeInMenuScreens(MenuBase *menu, int frames) {
     if (menu->mParams.mFadeInMainScreen != 0) {
-        FadeInMainScreen(menu, frames);
+        menu->FadeInMainScreen(frames);
     }
     if (menu->mParams.mFadeInSubScreen != 0) {
-        FadeInSubScreen(menu, frames);
+        menu->FadeInSubScreen(frames);
     }
 }
 
@@ -2824,7 +2824,7 @@ MenuMiniMapBase::MenuMiniMapBase(const MenuParams &params)
     SetupBg(&mRadarGridBg, bgDesc, 6, 0, 0);
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 1;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 2;
-    SetSubVisiblePlanes(this, 23);
+    SetSubVisiblePlanes(23);
     mWazaIconFile = NULL;
     mMapIconFile = NULL;
     {
@@ -3003,7 +3003,7 @@ void MenuMiniMapBase::StartMenuClose() {
 }
 
 BOOL MenuMiniMapBase::IsMenuCloseDone() {
-    return IsSubScreenFadedOut(this);
+    return IsSubScreenFadedOut();
 }
 
 // Redraws the mini map around the player: scrolls it, turns the player's icon and places the icons of things nearby.
@@ -3895,7 +3895,7 @@ void LoadPlayerSub(MenuPlayerSub *menu) {
     menu->mLoaded = 1;
     LoadPlayerSubBgs(menu);
     CreatePlayerSubObjs(menu);
-    SetSubVisiblePlanes(menu, 30);
+    menu->SetSubVisiblePlanes(30);
 }
 
 void LoadPlayerSubBgs(MenuPlayerSub *menu) {
@@ -4238,8 +4238,8 @@ s32 MenuPlayer::UpdateMenu() {
         UpdateMenuIcons(&mMenuIcons);
         switch (mState) {
             case MENU_PLAYER_STATE_FADE_IN:
-                if (IsMainScreenFadeDone(this) != FALSE) {
-                    if (IsSubScreenFadeDone(this) != FALSE) {
+                if (IsMainScreenFadeDone() != FALSE) {
+                    if (IsSubScreenFadeDone() != FALSE) {
                         if (IsAnyMenuIconOpen(&mMenuIcons) != 0) {
                             mState = MENU_PLAYER_STATE_INPUT;
                             mPickedIcon = 0;
@@ -4427,8 +4427,8 @@ void MenuPlayer::StartMenuClose() {
 }
 
 BOOL MenuPlayer::IsMenuCloseDone() {
-    if (IsMainScreenFadeDone(this) != FALSE) {
-        if (IsSubScreenFadeDone(this) != FALSE) {
+    if (IsMainScreenFadeDone() != FALSE) {
+        if (IsSubScreenFadeDone() != FALSE) {
             if (IsAnyMenuIconUsed(&mMenuIcons) == 0) {
                 return TRUE;
             }
@@ -4557,8 +4557,8 @@ void MenuPlayerNoMenu::StartMenuClose() {
 }
 
 BOOL MenuPlayerNoMenu::IsMenuCloseDone() {
-    if (IsMainScreenFadeDone(this) != FALSE) {
-        if (IsSubScreenFadeDone(this) != FALSE) {
+    if (IsMainScreenFadeDone() != FALSE) {
+        if (IsSubScreenFadeDone() != FALSE) {
             return TRUE;
         }
     }
@@ -4639,7 +4639,7 @@ MenuNoteBase::MenuNoteBase(const MenuParams &params)
             }
         }
     }
-    SetSubVisiblePlanes(this, 30);
+    SetSubVisiblePlanes(30);
     FadeInMenuScreens(this, 10);
     if (IsFileOpen(&file)) {
         FS_CloseFile(&file);
@@ -4770,7 +4770,7 @@ s32 MenuNote::UpdateMenu() {
     UpdateMenuIcons(&mMenuIcons);
     switch (mState) {
         case MENU_NOTE_STATE_FADE_IN:
-            if (IsSubScreenFadeDone(this) != FALSE) {
+            if (IsSubScreenFadeDone() != FALSE) {
                 if (IsAnyMenuIconOpen(&mMenuIcons) != 0) {
                     mState = MENU_NOTE_STATE_INPUT;
                     mPickedIcon = 0;
@@ -4866,8 +4866,8 @@ void MenuNote::StartMenuClose() {
 }
 
 BOOL MenuNote::IsMenuCloseDone() {
-    if (IsMainScreenFadeDone(this) != FALSE) {
-        if (IsSubScreenFadeDone(this) != FALSE) {
+    if (IsMainScreenFadeDone() != FALSE) {
+        if (IsSubScreenFadeDone() != FALSE) {
             if (IsAnyMenuIconUsed(&mMenuIcons) == 0) {
                 return TRUE;
             }
@@ -4901,8 +4901,8 @@ void MenuNoteTap::StartMenuClose() {
 }
 
 BOOL MenuNoteTap::IsMenuCloseDone() {
-    if (IsMainScreenFadeDone(this) != FALSE) {
-        if (IsSubScreenFadeDone(this) != FALSE) {
+    if (IsMainScreenFadeDone() != FALSE) {
+        if (IsSubScreenFadeDone() != FALSE) {
             return TRUE;
         }
     }
@@ -4970,8 +4970,8 @@ void MenuMissionQuestBase::StartMenuClose() {
 }
 
 BOOL MenuMissionQuestBase::IsMenuCloseDone() {
-    if (IsMainScreenFadeDone(this) != FALSE) {
-        if (IsSubScreenFadeDone(this) != FALSE) {
+    if (IsMainScreenFadeDone() != FALSE) {
+        if (IsSubScreenFadeDone() != FALSE) {
             if (IsAnyMenuIconUsed(&mMenuIcons) == 0) {
                 return TRUE;
             }
@@ -5274,7 +5274,7 @@ MenuMission::MenuMission(const MenuParams &params) : MenuMissionQuestBase(params
         InitBg(&mBackBg, 6, 0x1000, 0x80, 0x400);
         SetupBg(&mBackBg, bgDesc, 6, 0, 0);
     }
-    SetSubVisiblePlanes(this, 22);
+    SetSubVisiblePlanes(22);
     LoadMenuTitleIcon(&mTitleIcon, gMenuIconDataTable[7].mFileName);
     SetObjPosition(&mTitleIcon.mObj, 24, -32);
     SetObjParked(&mTitleIcon.mObj, 0);
@@ -5320,7 +5320,7 @@ s32 MenuMission::UpdateScreen() {
                     }
                 }
             }
-            if (IsSubScreenFadeDone(this) != FALSE) {
+            if (IsSubScreenFadeDone() != FALSE) {
                 if (IsAnyMenuIconOpen(&mMenuIcons) != 0) {
                     mState = MENU_MISSION_STATE_INPUT;
                 }
@@ -5442,7 +5442,7 @@ MenuRangerTest::MenuRangerTest(const MenuParams &params) : MenuMissionQuestBase(
     SetBgScreenMap(&mBackBg, &mBackScreenMap);
     InitBg(&mBackBg, 6, 0x1000, 0x80, 0x400);
     SetupBg(&mBackBg, bgDesc, 6, 0, 0);
-    SetSubVisiblePlanes(this, 22);
+    SetSubVisiblePlanes(22);
     LoadMenuTitleIcon(&mTitleIcon, gMenuIconDataTable[26].mFileName);
     SetObjPosition(&mTitleIcon.mObj, 24, -32);
     SetObjParked(&mTitleIcon.mObj, 0);
@@ -5458,7 +5458,7 @@ MenuRangerTest::MenuRangerTest(const MenuParams &params) : MenuMissionQuestBase(
 s32 MenuRangerTest::UpdateScreen() {
     s32 menuPick;
     if (mInputDisabled == 0) {
-        if (IsSubScreenFadeDone(this) != FALSE) {
+        if (IsSubScreenFadeDone() != FALSE) {
             if ((GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0) {
                 menuPick = GetMenuPick(gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
                 switch (menuPick) {
@@ -5561,7 +5561,7 @@ MenuCaptureCompe::MenuCaptureCompe(const MenuParams &params) : MenuMissionQuestB
     SetBgScreenMap(&mBackBg, &mBackScreenMap);
     InitBg(&mBackBg, 6, 0x1000, 0x80, 0x400);
     SetupBg(&mBackBg, bgDesc, 6, 0, 0);
-    SetSubVisiblePlanes(this, 22);
+    SetSubVisiblePlanes(22);
     LoadMenuTitleIcon(&mTitleIcon, gMenuIconDataTable[27].mFileName);
     SetObjPosition(&mTitleIcon.mObj, 24, -32);
     SetObjParked(&mTitleIcon.mObj, 0);
@@ -5624,7 +5624,7 @@ static inline FontHolder *LoadSetUpLabelFont(s32 firstRow, s32 glyphMaxSize, s32
 s32 MenuCaptureCompe::UpdateScreen() {
     s32 menuPick;
     if (mInputDisabled == 0) {
-        if (IsSubScreenFadeDone(this) != FALSE) {
+        if (IsSubScreenFadeDone() != FALSE) {
             menuPick = GetMissionBaseIconInput(gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
             switch (menuPick) {
                 case 14:
@@ -5671,7 +5671,7 @@ s32 MenuRankingBase::UpdateMenu() {
     UpdateMenuTitleIcon(&mTitleIcon);
     UpdateMenuIcons(&mMenuIcons);
     if (mTouchDisabled == 0) {
-        if (::IsSubScreenFadeDone(this) != FALSE) {
+        if (IsSubScreenFadeDone() != FALSE) {
             r = GetRankingIconInput(gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
             switch (r) {
                 case 14:
@@ -5700,8 +5700,7 @@ void MenuRankingBase::StartMenuClose() {
 }
 
 BOOL MenuRankingBase::IsMenuCloseDone() {
-    if (::IsMainScreenFadeDone(this) != FALSE && ::IsSubScreenFadeDone(this) != FALSE &&
-        IsAnyMenuIconUsed(&mMenuIcons) == 0) {
+    if (IsMainScreenFadeDone() != FALSE && IsSubScreenFadeDone() != FALSE && IsAnyMenuIconUsed(&mMenuIcons) == 0) {
         return TRUE;
     }
     return FALSE;
@@ -5766,7 +5765,7 @@ MenuRangerTestRanking::MenuRangerTestRanking(const MenuParams &params) : MenuRan
     SetBgScreenMap(&mBackBg, &mBackScreenMap);
     InitBg(&mBackBg, 6, 0x1000, 0x80, 0x400);
     SetupBg(&mBackBg, bgDesc, 6, 0, 0);
-    SetSubVisiblePlanes(this, 22);
+    SetSubVisiblePlanes(22);
     LoadMenuTitleIcon(&mTitleIcon, gMenuIconDataTable[7].mFileName);
     SetObjPosition(&mTitleIcon.mObj, 24, -32);
     SetObjParked(&mTitleIcon.mObj, 0);
@@ -5807,7 +5806,7 @@ MenuCaptureCompeRanking::MenuCaptureCompeRanking(const MenuParams &params) : Men
     SetBgScreenMap(&mBackBg, &mBackScreenMap);
     InitBg(&mBackBg, 6, 0x1000, 0x80, 0x400);
     SetupBg(&mBackBg, bgDesc, 6, 0, 0);
-    SetSubVisiblePlanes(this, 22);
+    SetSubVisiblePlanes(22);
     LoadMenuTitleIcon(&mTitleIcon, gMenuIconDataTable[7].mFileName);
     SetObjPosition(&mTitleIcon.mObj, 24, -32);
     SetObjParked(&mTitleIcon.mObj, 0);
@@ -5867,7 +5866,7 @@ s32 MenuSetUpBase::UpdateSetUpButtons() {
     s32 button;
     switch (mInputStep) {
         case MENU_SET_UP_INPUT_STEP_CHOOSE:
-            if (IsMainScreenFadeDone(this) != FALSE && IsSubScreenFadeDone(this) != FALSE) {
+            if (IsMainScreenFadeDone() != FALSE && IsSubScreenFadeDone() != FALSE) {
                 textSpeed = gGameData->mTextSpeed;
                 windowStyle = gGameData->mMessageWindowStyle;
                 button = 5;
@@ -5936,7 +5935,7 @@ void MenuSetUpBase::StartMenuClose() {
 }
 
 BOOL MenuSetUpBase::IsMenuCloseDone() {
-    if (IsMainScreenFadeDone(this) != FALSE && IsSubScreenFadeDone(this) != FALSE) {
+    if (IsMainScreenFadeDone() != FALSE && IsSubScreenFadeDone() != FALSE) {
         return TRUE;
     }
     return FALSE;
@@ -6247,7 +6246,7 @@ void MenuSetUp::LoadSetUpBgs() {
 }
 
 MenuSetUpSub::MenuSetUpSub(const MenuParams &params) : MenuSetUpBase(params) {
-    SetSubVisiblePlanes(this, 26);
+    SetSubVisiblePlanes(26);
     mSampleBgIndex = 5;
     mBgIndex = 7;
     mObjFlags = 32;
@@ -6405,7 +6404,7 @@ s32 FindZukanYakumonoEntry(ZukanList *list, s32 yakumonoId) {
 MenuPokemonBase::MenuPokemonBase(const MenuParams &params)
     : MenuBase(params), mUnk_5028(0), mMesBgFile(0), mListBgFile(0), mBackBgFile(0), mUnk_5038(0), mMesBg(0),
       mListBg(0), mBackBg(0), mMenuIcons(0, 6), mChoice(-1), mFirstDrawPending(1), mChoiceOpen(0) {
-    SetSubVisiblePlanes(this, 23);
+    SetSubVisiblePlanes(23);
     FadeInMenuScreens(this, 10);
 }
 
@@ -6445,7 +6444,7 @@ void MenuPokemonBase::StartMenuClose() {
 }
 
 BOOL MenuPokemonBase::IsMenuCloseDone() {
-    if (IsMainScreenFadeDone(this) != FALSE && IsSubScreenFadedOut(this) != 0) {
+    if (IsMainScreenFadeDone() != FALSE && IsSubScreenFadedOut() != 0) {
         return TRUE;
     }
     return FALSE;
@@ -6536,7 +6535,7 @@ void MenuPokemon::StartMenuClose() {
 }
 
 BOOL MenuPokemon::IsMenuCloseDone() {
-    return IsSubScreenFadedOut(this);
+    return IsSubScreenFadedOut();
 }
 
 void MenuPokemon::OpenMenuIconSet(s32 setIndex) {
@@ -6651,7 +6650,7 @@ s32 MenuPokemon::UpdateScreen() {
     }
     switch (mState) {
         case MENU_POKEMON_STATE_FADE_IN:
-            if (IsSubScreenFadeDone(this) != FALSE) {
+            if (IsSubScreenFadeDone() != FALSE) {
                 mState = MENU_POKEMON_STATE_INPUT;
             }
             break;
@@ -7233,7 +7232,7 @@ void MenuPokemonTap::StartMenuClose() {
 }
 
 BOOL MenuPokemonTap::IsMenuCloseDone() {
-    if (IsMainScreenFadeDone(this) != FALSE && IsSubScreenFadedOut(this) != 0 && IsAnyMenuIconUsed(&mMenuIcons) == 0) {
+    if (IsMainScreenFadeDone() != FALSE && IsSubScreenFadedOut() != 0 && IsAnyMenuIconUsed(&mMenuIcons) == 0) {
         return TRUE;
     }
     return FALSE;
@@ -7263,7 +7262,7 @@ s32 MenuPokemonTap::UpdateScreen() {
             }
             break;
         case MENU_POKEMON_TAP_STATE_CHOOSE:
-            if (IsSubScreenFadeDone(this) != FALSE) {
+            if (IsSubScreenFadeDone() != FALSE) {
                 if (IsAnyMenuIconUsed(&mMenuIcons) == 0) {
                     OpenMenuIcons(&mMenuIcons, 15, mParams.mIconOriginX, mParams.mIconOriginY, 30, 0);
                 } else {
@@ -8229,7 +8228,7 @@ MenuFile::MenuFile(const MenuParams &params)
     mListFilter = gMenuMgr->mListFilter;
     LoadZukanList(&mListData, 10);
     BuildFileList();
-    SetSubVisiblePlanes(this, 31);
+    SetSubVisiblePlanes(31);
     OpenCompressibleFile(&file, "menubg/menu_mes3x.dat");
     mMesBgFile = AllocBlock(GetFileBufferSize(&file, count));
     ReadFileData(&file, mMesBgFile, 0);
@@ -8402,7 +8401,7 @@ static inline YakumonoRow *GetMenuYakumonoRow(EnumInt yakumonoIndex) {
 }
 
 BOOL MenuFile::IsMenuCloseDone() {
-    return IsSubScreenFadeDone(this);
+    return IsSubScreenFadeDone();
 }
 
 s32 MenuFile::GetMenuPick(s32 x, s32 y) {
@@ -8711,7 +8710,7 @@ void MenuFile::StartPageSlideIn() {
     s32 areaOffset;
     s32 parked;
     s32 hiddenX;
-    if (IsMainScreenFadeDone(this) != FALSE && IsSubScreenFadeDone(this) != FALSE) {
+    if (IsMainScreenFadeDone() != FALSE && IsSubScreenFadeDone() != FALSE) {
         layout = &gFilePageLayouts[mNextPage];
         if (layout != NULL) {
             areaOffset = 0;
@@ -11780,7 +11779,7 @@ MenuCapture::MenuCapture(const MenuParams &params)
     mExpWindow.LoadExpWindow();
     ClearDataFile(&dataFile);
     InitFile(&file);
-    SetSubVisiblePlanes(this, 22);
+    SetSubVisiblePlanes(22);
     QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_SUB_BG1_SCROLL, 0, 0);
     QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_SUB_BG2_SCROLL, 0, 0);
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 2;
@@ -11970,7 +11969,7 @@ void MenuCapture::StartMenuClose() {
 }
 
 BOOL MenuCapture::IsMenuCloseDone() {
-    return IsSubScreenFadeDone(this);
+    return IsSubScreenFadeDone();
 }
 
 s32 MenuCapture::GetMenuPick(s32 x, s32 y) {
@@ -12473,7 +12472,7 @@ MenuContest::MenuContest(const MenuParams &params)
     : MenuBase(params), mBgFile(0), mBg(0), mMenuIcons(0, 3), mYesNoIcons(0, 2), mChoice(-1), mStandObjDesc(0),
       mObjFile(0), mLabelObj(0), mShownTime(-1), mShownScore(-1), mShownRemovedCount(-1), mPendingAmount(0),
       mInputDisabled(0) {
-    SetSubVisiblePlanes(this, 20);
+    SetSubVisiblePlanes(20);
     LoadContestBg(this);
     LoadContestObjs(this);
     PrintContestLabels(this);
@@ -12561,8 +12560,8 @@ void MenuContest::StartMenuClose() {
 }
 
 BOOL MenuContest::IsMenuCloseDone() {
-    if (IsMainScreenFadeDone(this)) {
-        if (IsSubScreenFadeDone(this)) {
+    if (IsMainScreenFadeDone()) {
+        if (IsSubScreenFadeDone()) {
             return TRUE;
         }
     }
@@ -13014,7 +13013,7 @@ s32 MenuClearChecker::UpdateMenu() {
             FadeInMenuScreens(this, 10);
             break;
         case MENU_CLEAR_CHECKER_STATE_INPUT:
-            if (IsMainScreenFadeDone(this) == FALSE) {
+            if (IsMainScreenFadeDone() == FALSE) {
                 break;
             }
             touchX = gInputMgr->mInput.mTouchX;
@@ -13142,8 +13141,8 @@ void MenuClearChecker::StartMenuClose() {
 }
 
 BOOL MenuClearChecker::IsMenuCloseDone() {
-    if (IsMainScreenFadeDone(this)) {
-        if (IsSubScreenFadeDone(this)) {
+    if (IsMainScreenFadeDone()) {
+        if (IsSubScreenFadeDone()) {
             return TRUE;
         }
     }
@@ -13584,8 +13583,8 @@ void MenuDictionary::StartMenuClose() {
 }
 
 BOOL MenuDictionary::IsMenuCloseDone() {
-    if (IsMainScreenFadeDone(this)) {
-        if (IsSubScreenFadeDone(this)) {
+    if (IsMainScreenFadeDone()) {
+        if (IsSubScreenFadeDone()) {
             return TRUE;
         }
     }
@@ -14113,13 +14112,13 @@ s32 MenuDictionary::UpdateDictionaryList(u16 touchX, u16 touchY) {
             LoadDictionaryPicture(this, mEntries->mPictureIndex);
             reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1600;
             reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffffe0ff) | 0x600;
-            FadeInMainScreen(this, 10);
-            FadeInSubScreen(this, 10);
+            FadeInMainScreen(10);
+            FadeInSubScreen(10);
             mState = MENU_DICTIONARY_STATE_FADE_IN;
             break;
         case MENU_DICTIONARY_STATE_FADE_IN:
-            if (IsMainScreenFadeDone(this) != FALSE) {
-                if (IsSubScreenFadeDone(this) != FALSE) {
+            if (IsMainScreenFadeDone() != FALSE) {
+                if (IsSubScreenFadeDone() != FALSE) {
                     mState = MENU_DICTIONARY_STATE_INPUT;
                 }
             }
@@ -14268,14 +14267,14 @@ s32 MenuDictionary::UpdateDictionaryList(u16 touchX, u16 touchY) {
             break;
         case MENU_DICTIONARY_STATE_PRESS:
             if (mRowButtons[(mScroll + mPickedRow) % 6]->mCursorObj.mPressTimer == 0) {
-                StartMainFadeToBlack(this, 10);
-                StartSubFadeToBlack(this, 10);
+                StartMainFadeToBlack(10);
+                StartSubFadeToBlack(10);
                 mState = MENU_DICTIONARY_STATE_FADE_OUT;
             }
             break;
         case MENU_DICTIONARY_STATE_FADE_OUT:
-            if (IsMainScreenFadeDone(this) != FALSE) {
-                if (IsSubScreenFadeDone(this) != FALSE) {
+            if (IsMainScreenFadeDone() != FALSE) {
+                if (IsSubScreenFadeDone() != FALSE) {
                     DeleteDictionaryRowButtons(this);
                     mScrollBar.SetParked(1);
                     SetDictionaryView(this, mEntries[mEntryIndex].mView);
@@ -14318,13 +14317,13 @@ s32 UpdateDictionaryEntry(MenuDictionary *menu, u16 x, u16 y) {
             LoadDictionaryPicture(menu, menu->mEntries[menu->mEntryIndex].mPictureIndex);
             CreateDictionaryArrows(menu);
             reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffffe0ff) | 0x400;
-            FadeInMainScreen(menu, 10);
-            FadeInSubScreen(menu, 10);
+            menu->FadeInMainScreen(10);
+            menu->FadeInSubScreen(10);
             menu->mState = MENU_DICTIONARY_STATE_FADE_IN;
             break;
         case MENU_DICTIONARY_STATE_FADE_IN:
-            if (IsMainScreenFadeDone(menu) != FALSE) {
-                if (IsSubScreenFadeDone(menu) != FALSE) {
+            if (menu->IsMainScreenFadeDone() != FALSE) {
+                if (menu->IsSubScreenFadeDone() != FALSE) {
                     menu->mState = MENU_DICTIONARY_STATE_INPUT;
                 }
             }
@@ -14364,15 +14363,15 @@ s32 UpdateDictionaryEntry(MenuDictionary *menu, u16 x, u16 y) {
         case MENU_DICTIONARY_STATE_PRESS:
             if (menu->mArrowButtons[0]->mCursorObj.mPressTimer == 0) {
                 if (menu->mArrowButtons[1]->mCursorObj.mPressTimer == 0) {
-                    StartMainFadeToBlack(menu, 10);
-                    StartSubFadeToBlack(menu, 10);
+                    menu->StartMainFadeToBlack(10);
+                    menu->StartSubFadeToBlack(10);
                     menu->mState = MENU_DICTIONARY_STATE_FADE_OUT;
                 }
             }
             break;
         case MENU_DICTIONARY_STATE_FADE_OUT:
-            if (IsMainScreenFadeDone(menu) != FALSE) {
-                if (IsSubScreenFadeDone(menu) != FALSE) {
+            if (menu->IsMainScreenFadeDone() != FALSE) {
+                if (menu->IsSubScreenFadeDone() != FALSE) {
                     SetDictionaryEntryRead(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0],
                                            menu->mEntryIndex);
                     DeleteDictionaryArrows(menu);
@@ -14382,14 +14381,14 @@ s32 UpdateDictionaryEntry(MenuDictionary *menu, u16 x, u16 y) {
             break;
         case MENU_DICTIONARY_STATE_CLOSE_PRESS:
             if (menu->mCloseButton->mCursorObj.mPressTimer == 0) {
-                StartMainFadeToBlack(menu, 10);
-                StartSubFadeToBlack(menu, 10);
+                menu->StartMainFadeToBlack(10);
+                menu->StartSubFadeToBlack(10);
                 menu->mState = MENU_DICTIONARY_STATE_CLOSE;
             }
             break;
         case MENU_DICTIONARY_STATE_CLOSE:
-            if (IsMainScreenFadeDone(menu) != FALSE) {
-                if (IsSubScreenFadeDone(menu) != FALSE) {
+            if (menu->IsMainScreenFadeDone() != FALSE) {
+                if (menu->IsSubScreenFadeDone() != FALSE) {
                     DeleteDictionaryArrows(menu);
                     SetDictionaryView(menu, 0);
                 }

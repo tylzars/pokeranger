@@ -461,7 +461,7 @@ void ResetModeMessageArgs(MessageArgs *args) {
 
 #pragma thumb on
 
-u16 *CopyText(void *args, u16 *dest, u16 *source) {
+u16 *MessageArgs::CopyText(u16 *dest, u16 *source) {
     while (*source != 0) {
         *dest++ = *source++;
     }
@@ -474,16 +474,16 @@ u16 *CopyText(void *args, u16 *dest, u16 *source) {
 
 #pragma thumb on
 
-u16 *AppendText(void *args, u16 *dest, u16 *source) {
+u16 *MessageArgs::AppendText(u16 *dest, u16 *source) {
     while (*dest != 0) {
         dest++;
     }
-    return CopyText(args, dest, source);
+    return CopyText(dest, source);
 }
 
 #pragma thumb on
 
-s32 GetMessageCodeLength(void *args, s32 code) {
+s32 MessageArgs::GetMessageCodeLength(s32 code) {
     switch (code) {
         case MSG_CODE_BLINK:
             return 4;
@@ -536,7 +536,7 @@ u16 *ExpandMessageTags(MessageArgs *args, u16 *source, u16 *dest) {
                 inTag = 1;
             } else {
                 // Outside a tag, copy each code together with its arguments.
-                s32 length = GetMessageCodeLength(args, code);
+                s32 length = args->GetMessageCodeLength(code);
                 for (i = 0; i < length; i++) {
                     *dest++ = *source++;
                 }
@@ -556,31 +556,31 @@ u16 *ExpandMessageTags(MessageArgs *args, u16 *source, u16 *dest) {
                 case MESSAGE_TAG_POKEMON_1:
                     ReadMessageText(args, args->mSpeciesNo1 | TEXT_ID_POKEMON_NAME, part);
                     FixNameCase(part);
-                    dest = AppendText(args, dest, part);
+                    dest = args->AppendText(dest, part);
                     break;
                 case MESSAGE_TAG_POKEMON_2:
                     ReadMessageText(args, args->mSpeciesNo2 | TEXT_ID_POKEMON_NAME, part);
                     FixNameCase(part);
-                    dest = AppendText(args, dest, part);
+                    dest = args->AppendText(dest, part);
                     break;
                 case MESSAGE_TAG_POKEMON_ARG:
                     source++;
                     ReadMessageText(args, *source | TEXT_ID_POKEMON_NAME, part);
                     FixNameCase(part);
-                    dest = AppendText(args, dest, part);
+                    dest = args->AppendText(dest, part);
                     break;
                 case MESSAGE_TAG_POKEMON_3:
                     ReadMessageText(args, args->mSpeciesNo3 | TEXT_ID_POKEMON_NAME, part);
                     FixNameCase(part);
-                    dest = AppendText(args, dest, part);
+                    dest = args->AppendText(dest, part);
                     break;
                 case MESSAGE_TAG_YAKUMONO_1:
                     ReadMessageText(args, args->mYakumonoId1 | TEXT_ID_YAKUMONO_NAME, part);
-                    dest = AppendText(args, dest, part);
+                    dest = args->AppendText(dest, part);
                     break;
                 case MESSAGE_TAG_YAKUMONO_2:
                     ReadMessageText(args, args->mYakumonoId2 | TEXT_ID_YAKUMONO_NAME, part);
-                    dest = AppendText(args, dest, part);
+                    dest = args->AppendText(dest, part);
                     break;
                 case MESSAGE_TAG_NUMBER_1:
                     if (args->mNoZeroPad == 1) {
@@ -592,7 +592,7 @@ u16 *ExpandMessageTags(MessageArgs *args, u16 *source, u16 *dest) {
                         sprintf(numberText, format, args->mNumber1);
                     }
                     CopyAsciiText(part, numberText);
-                    dest = AppendText(args, dest, part);
+                    dest = args->AppendText(dest, part);
                     break;
                 case MESSAGE_TAG_NUMBER_2:
                     if (args->mNoZeroPad == 1) {
@@ -603,42 +603,42 @@ u16 *ExpandMessageTags(MessageArgs *args, u16 *source, u16 *dest) {
                         sprintf(numberText, format, args->mNumber2);
                     }
                     CopyAsciiText(part, numberText);
-                    dest = AppendText(args, dest, part);
+                    dest = args->AppendText(dest, part);
                     break;
                 case MESSAGE_TAG_MAP_NAME:
                     source++;
                     ReadMessageText(args, *source | TEXT_ID_MAP_NAME, part);
-                    dest = AppendText(args, dest, part);
+                    dest = args->AppendText(dest, part);
                     break;
                 case MESSAGE_TAG_SCENARIO_NAME:
                     source++;
                     ReadMessageText(args, *source | TEXT_ID_SCENARIO_NAME, part);
-                    dest = AppendText(args, dest, part);
+                    dest = args->AppendText(dest, part);
                     break;
                 case MESSAGE_TAG_TEXT_1:
                     if (args->mText1 != NULL) {
-                        dest = AppendText(args, dest, args->mText1);
+                        dest = args->AppendText(dest, args->mText1);
                     }
                     break;
                 case MESSAGE_TAG_TEXT_2:
                     if (args->mText2 != NULL) {
-                        dest = AppendText(args, dest, args->mText2);
+                        dest = args->AppendText(dest, args->mText2);
                     }
                     break;
                 case 0xff2c:
                     sprintf(numberText, "%d", GetVariable(gMissionState, 0x10007e));
                     CopyAsciiText(part, numberText);
-                    dest = AppendText(args, dest, part);
+                    dest = args->AppendText(dest, part);
                     break;
                 case 0xff2d:
                     sprintf(numberText, "%d", GetVariable(gMissionState, 0x1000cf));
                     CopyAsciiText(part, numberText);
-                    dest = AppendText(args, dest, part);
+                    dest = args->AppendText(dest, part);
                     break;
                 case 0xff2e:
                     sprintf(numberText, "%d", GetVariable(gMissionState, 0x1000cd));
                     CopyAsciiText(part, numberText);
-                    dest = AppendText(args, dest, part);
+                    dest = args->AppendText(dest, part);
                     break;
             }
         }
@@ -703,7 +703,7 @@ u32 LoadMessageText(MessageArgs *args, u32 textId, u16 *dest) {
     raw[0] = 0;
     size = ReadMessageText(args, textId, raw);
     resolved = (u16 *) AllocBlock((size + 16) * 2);
-    ExpandMessageTags(args, ResolveMessageConditions(args, resolved, raw), raw);
+    ExpandMessageTags(args, args->ResolveMessageConditions(resolved, raw), raw);
     MIi_CpuCopy16(raw, dest, args->mLength * 2 + 2);
     FreeBlock(resolved);
     return size;
@@ -715,7 +715,7 @@ u32 LoadMessageText(MessageArgs *args, u32 textId, u16 *dest) {
 #pragma thumb on
 
 // keeps the branches whose variable test holds
-u16 *ResolveMessageConditions(void *args, u16 *dest, u16 *source, ...) {
+u16 *MessageArgs::ResolveMessageConditions(u16 *dest, u16 *source, ...) {
     u16 *start = dest;
     s32 compare = 1;
     s32 value;
@@ -732,20 +732,20 @@ u16 *ResolveMessageConditions(void *args, u16 *dest, u16 *source, ...) {
                 source++;
                 break;
             default:
-                if (TestMessageCondition(args, *source, 0, 0, 0) != FALSE) {
+                if (TestMessageCondition(*source, 0, 0, 0) != FALSE) {
                     codePos = source;
                     source++;
                     code = *codePos;
                     source++;
-                    if (TestMessageCondition(args, code, value, codePos[1], compare) != FALSE) {
-                        if (TestMessageCondition(args, *source, 0, 0, 0) == FALSE) {
-                            CopyMessageBranch(args, &dest, &source);
+                    if (TestMessageCondition(code, value, codePos[1], compare) != FALSE) {
+                        if (TestMessageCondition(*source, 0, 0, 0) == FALSE) {
+                            CopyMessageBranch(&dest, &source);
                         }
                     } else {
-                        SkipMessageBranch(args, &source);
+                        SkipMessageBranch(&source);
                     }
                 } else {
-                    code = GetMessageCodeLength(args, *source);
+                    code = GetMessageCodeLength(*source);
                     while (code-- != 0) {
                         *dest++ = *source++;
                     }
@@ -760,7 +760,7 @@ u16 *ResolveMessageConditions(void *args, u16 *dest, u16 *source, ...) {
 #pragma thumb on
 
 // compare 0 only asks whether the code is a condition
-BOOL TestMessageCondition(void *args, s32 code, s32 value, s32 operand, s32 compare) {
+BOOL MessageArgs::TestMessageCondition(s32 code, s32 value, s32 operand, s32 compare) {
     BOOL result = TRUE;
     switch (code) {
         case 0:
@@ -812,12 +812,12 @@ BOOL TestMessageCondition(void *args, s32 code, s32 value, s32 operand, s32 comp
 
 #pragma thumb on
 
-void CopyMessageBranch(void *args, u16 **dest, u16 **source) {
+void MessageArgs::CopyMessageBranch(u16 **dest, u16 **source) {
     s32 zero = 0;
-    while (!TestMessageCondition(args, **source, zero, zero, zero)) {
+    while (!TestMessageCondition(**source, zero, zero, zero)) {
         s32 i;
         s32 length;
-        length = GetMessageCodeLength(args, **source);
+        length = GetMessageCodeLength(**source);
         for (i = zero; i < length; i++) {
             **dest = **source;
             *dest += 1;
@@ -826,11 +826,11 @@ void CopyMessageBranch(void *args, u16 **dest, u16 **source) {
     }
 }
 
-void SkipMessageBranch(void *args, u16 **source) {
+void MessageArgs::SkipMessageBranch(u16 **source) {
     s32 done = 0;
     s32 zero = done;
     while (done == 0) {
-        if (TestMessageCondition(args, **source, zero, zero, zero)) {
+        if (TestMessageCondition(**source, zero, zero, zero)) {
             u16 code = **source;
             switch (code) {
                 case MESSAGE_IF_VARIABLE:
@@ -849,7 +849,7 @@ void SkipMessageBranch(void *args, u16 **source) {
         }
     }
     done = 0;
-    while (!TestMessageCondition(args, **source, done, done, done)) {
+    while (!TestMessageCondition(**source, done, done, done)) {
         *source += 1;
     }
 }

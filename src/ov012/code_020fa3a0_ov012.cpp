@@ -161,7 +161,7 @@ FactoryBase *ModeCheckSystem::UpdateMode() {
                 case 4:
                 case 5:
                     mState = CHECK_STATE_SHOW_ERROR0;
-                    FadeInMainScreen(this, 30);
+                    FadeInMainScreen(30);
                     break;
                 // Nothing to read: start with fresh data.
                 default:
@@ -184,12 +184,12 @@ FactoryBase *ModeCheckSystem::UpdateMode() {
                 case 4:
                 case 5:
                     mState = CHECK_STATE_SHOW_ERROR0;
-                    FadeInMainScreen(this, 30);
+                    FadeInMainScreen(30);
                     break;
             }
             break;
         case CHECK_STATE_SHOW_ERROR0:
-            if (IsMainScreenFadeDone(this) != FALSE) {
+            if (IsMainScreenFadeDone() != FALSE) {
                 switch (mSaveResult) {
                     case 3:
                     case 5:
@@ -269,7 +269,7 @@ FactoryBase *ModeCheckSystem::UpdateMode() {
                 case 4:
                 case 5:
                     mState = CHECK_STATE_SHOW_ERROR1;
-                    FadeInMainScreen(this, 30);
+                    FadeInMainScreen(30);
                     break;
                 default:
                     InitSaveData(&mSaveData1);
@@ -290,12 +290,12 @@ FactoryBase *ModeCheckSystem::UpdateMode() {
                 case 4:
                 case 5:
                     mState = CHECK_STATE_SHOW_ERROR1;
-                    FadeInMainScreen(this, 30);
+                    FadeInMainScreen(30);
                     break;
             }
             break;
         case CHECK_STATE_SHOW_ERROR1:
-            if (IsMainScreenFadeDone(this) != FALSE) {
+            if (IsMainScreenFadeDone() != FALSE) {
                 switch (mSaveResult) {
                     case 3:
                     case 5:
@@ -349,7 +349,7 @@ FactoryBase *ModeCheckSystem::UpdateMode() {
             if (IsMessageWindowBusy(6) == FALSE) {
                 switch (AdvanceSaveRequests(gSaveFileMgr)) {
                     case 0:
-                        StartMainScreenFadeToWhite(this, 30);
+                        StartMainScreenFadeToWhite(30);
                         mState = CHECK_STATE_LEAVE;
                         break;
                     case 3:
@@ -369,7 +369,7 @@ FactoryBase *ModeCheckSystem::UpdateMode() {
             break;
         // A cartridge with data on it leads to the connection screen instead of the usual start.
         case CHECK_STATE_LEAVE:
-            if (IsMainScreenFadeDone(this) != FALSE) {
+            if (IsMainScreenFadeDone() != FALSE) {
                 if (GetCartridgeDataSize() != 0) {
                     return gFactoryModeCommu;
                 }

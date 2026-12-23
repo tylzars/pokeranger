@@ -26,15 +26,15 @@
 GeneList *gGeneList;
 
 s32 GetTerrainSpeedScale(Map **map, s32 terrain) {
-    return GetMapTerrainSpeedScale(*map, terrain);
+    return (*map)->GetMapTerrainSpeedScale(terrain);
 }
 
 s32 GetTerrainAccelScale(Map **map, s32 terrain) {
-    return GetMapTerrainAccelScale(*map, terrain);
+    return (*map)->GetMapTerrainAccelScale(terrain);
 }
 
 s32 GetTerrainDecelScale(Map **map, s32 terrain) {
-    return GetMapTerrainDecelScale(*map, terrain);
+    return (*map)->GetMapTerrainDecelScale(terrain);
 }
 
 u32 GetMapTintColor0(Map **map) {

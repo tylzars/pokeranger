@@ -4,6 +4,7 @@
 #define SAVE_FILE_MIRRORED 1
 
 struct SaveStore;
+struct SaveWriteJob;
 
 struct PackedDate {
     /* 00 */ u16 mYear : 7;
@@ -66,20 +67,18 @@ extern "C" {
 u32 GetCRC16(u32 a, void *b, u32 c);
 }
 
-u32 MakeSaveScrambleKey(void *store);
-u8 GetPackedDateTime(void *store, PackedDate *date, PackedTime *time);
 s32 PrepareSaveDirectory(SaveStore *store);
 void WriteSaveCopyBodyAsync(SaveStore *store, SaveFileEntry *entry, void *data, s32 copy, s32 dataKey,
                             u8 writeDirectory, ...);
 s32 WriteSaveCopyTail(SaveStore *store, SaveFileEntry *entry, u8 *data, s32 copy, ...);
-void OnSaveBodyWritten(void *jobArg, ...);
+void OnSaveBodyWritten(SaveWriteJob *jobArg, ...);
 s32 ReadSaveFileEntry(SaveStore *store, SaveFileEntry *entry, void *buffer, SaveCopyHeader *outHeader, ...);
 void EraseSaveCopy(SaveStore *store, SaveFileEntry *entry, s32 copy, ...);
 s32 LoadSaveCopyData(SaveStore *store, SaveFileEntry *entry, SaveCopyHeader *header, void *buffer, s32 dataKey,
                      s32 copy, ...);
 s32 LoadSaveCopyHeader(SaveStore *store, SaveFileEntry *entry, SaveCopyHeader *header, u32 *dataKey, s32 copy, ...);
 s32 ReadSaveBytes(SaveStore *store, s32 offset, s32 size, void *buffer, ...);
-s32 ReadSaveCopyHeader(SaveStore *store, SaveFileEntry *entry, void *header, s32 copy, ...);
+s32 ReadSaveCopyHeader(SaveStore *store, SaveFileEntry *entry, SaveCopyHeader *header, s32 copy, ...);
 s32 ProbeSaveFileEntry(SaveStore *store, SaveFileEntry *entry);
 s32 LoadSaveDirectory(SaveStore *store, s32 copy, ...);
 u8 IsDataCrcValid(SaveStore *store, u16 expectedCrc, u32 size, void *data, ...);

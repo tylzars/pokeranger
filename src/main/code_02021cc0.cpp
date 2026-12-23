@@ -205,7 +205,7 @@ CaptureLine::CaptureLine()
     mLineFlash.mDrawFlags |= BILLBOARD_FLAG_HIDDEN;
     ((vu8 *) &reg_G2_MOSAIC)[0] = 0;
     reg_G2_BG3CNT |= 0x40;
-    mSavedVisiblePlanes = GetMainVisiblePlanes(gModeMgr);
+    mSavedVisiblePlanes = gModeMgr->GetMainVisiblePlanes();
     SetLineType(this, 0, 0, 0);
     if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
@@ -2456,7 +2456,7 @@ void DrawScreenFlash(CaptureLine *line) {
         reg_G3_VTX_XY = 0x1000f000;
         reg_G3_END_VTXS = 0;
     } else {
-        SetMainVisiblePlanes(gModeMgr, line->mSavedVisiblePlanes);
+        gModeMgr->SetMainVisiblePlanes(line->mSavedVisiblePlanes);
     }
 }
 

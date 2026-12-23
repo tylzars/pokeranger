@@ -18,10 +18,13 @@
 #define SAVE_JOB_WRITING 2
 #define SAVE_JOB_WRITING_MIRROR 3
 #define SAVE_JOB_FAILED 4
+struct PackedDate;
+struct PackedTime;
 struct SaveDirectory;
 struct SaveFileEntry;
 struct SaveCopyHeader;
 struct SaveStore;
+struct SaveWriteJob;
 
 struct SaveStoreParams {
     /* 00 */ char mMagic[8];
@@ -34,19 +37,18 @@ typedef struct CardBackup {
     /* 00 */ u32 mType;
     /* 04 */ u16 mLockId;
     /* 06 */ u16 mFlags;
-    /* 08 */ void (*mCallback)(void *, ...);
-    /* 0c */ void *mCallbackArg;
+    /* 08 */ void (*mCallback)(SaveWriteJob *, ...);
+    /* 0c */ SaveWriteJob *mCallbackArg;
 } CardBackup;
 
-void WriteCardBackupAsync(CardBackup *backup, s32 offset, void *source, s32 size, void (*callback)(void *, ...),
-                          void *callbackArg, ...);
+void WriteCardBackupAsync(CardBackup *backup, s32 offset, void *source, s32 size, void (*callback)(SaveWriteJob *, ...),
+                          SaveWriteJob *callbackArg, ...);
 BOOL WriteCardBackup(CardBackup *backup, s32 offset, void *source, s32 size, ...);
 u8 ReadCardBackup(CardBackup *backup, s32 offset, void *dest, s32 size, ...);
 void IdentifyCardBackup(CardBackup *backup, u32 type);
 void SetupCardBackup(CardBackup *backup);
 CardBackup *InitCardBackup(CardBackup *backup);
 void FinishCardBackupWrite(void *arg);
-char *CopyPaddedString(void *store, char *dest, const char *source, u32 size, ...);
 s32 GetSaveStoreStatus(SaveStore *store);
 s32 GetSaveCopyOffset(SaveStore *store, SaveFileEntry *entry, s32 copy, u8 isMain, ...);
 s32 GetSaveDirectoryCopyOffset(SaveStore *store, s32 copy, ...);
@@ -54,7 +56,6 @@ u32 FindSaveSpace(SaveStore *store, u32 size, ...);
 SaveFileEntry *GetSaveFileEntries(SaveStore *store, ...);
 SaveDirectory *GetSaveDirectory(SaveStore *store);
 u32 ComputeSaveDirectoryCrc(SaveStore *store, SaveDirectory *directory, ...);
-u32 RoundUpToSector(void *store, u32 size, ...);
 BOOL IsWrongSaveMagic(SaveStore *store, SaveDirectory *directory, ...);
 SaveFileEntry *FindSaveFileEntry(SaveStore *store, const char *name, ...);
 s32 EraseSaveFileEntry(SaveStore *store, SaveFileEntry *entry, ...);
@@ -62,12 +63,8 @@ s32 CreateSaveFileEntry(SaveStore *store, const char *name, u32 size, void *data
                         SaveCopyHeader *outHeader, ...);
 SaveFileEntry *FindFreeSaveFileEntry(SaveStore *store, ...);
 s32 FormatSaveStore(SaveStore *store);
-void ClearSaveFileEntry(void *store, SaveFileEntry *entry);
 s32 MountSaveStore(SaveStore *store, SaveStoreParams *params);
-u32 ScrambleData(void *store, u32 key, u32 size, void *data, ...);
-u32 ScrambleCopyHeader(void *store, SaveCopyHeader *header, ...);
 void ScrambleSaveDirectory(SaveStore *store, SaveDirectory *directory);
-void ScrambleWords(void *store, u32 key, u32 size, u32 *data, ...);
 s32 WriteSaveTail(SaveStore *store, SaveFileEntry *entry, void *data, ...);
 s32 WriteSaveFileEntry(SaveStore *store, SaveFileEntry *entry, void *data, u8 async, u8 holdTail,
                        SaveCopyHeader *outHeader, ...);
@@ -89,6 +86,14 @@ typedef struct SaveWriteJob {
 struct SaveStore {
     SaveStore();
     ~SaveStore();
+    void ScrambleWords(u32 key, u32 size, u32 *data, ...);
+    u32 ScrambleCopyHeader(SaveCopyHeader *header, ...);
+    u32 ScrambleData(u32 key, u32 size, void *data, ...);
+    void ClearSaveFileEntry(SaveFileEntry *entry);
+    u32 RoundUpToSector(u32 size, ...);
+    char *CopyPaddedString(char *dest, const char *source, u32 size, ...);
+    u32 MakeSaveScrambleKey();
+    u8 GetPackedDateTime(PackedDate *date, PackedTime *time);
     /* 00 */ u32 mEntryMax;
     /* 04 */ SaveDirectory *mDirectory;
     /* 08 */ s32 mDirectorySize;

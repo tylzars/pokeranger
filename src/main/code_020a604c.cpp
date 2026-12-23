@@ -331,7 +331,7 @@ u8 UpdateQuitPrompt(Trial *trial) {
                 window->mKeyWaitFgmNumber = 0;
                 window->mEndFgmNumber = 0;
                 RequestMenuByKind(gMenuMgr, 7, 0x80, 0x60, 0);
-                SetVolumeLimit(gModeMgr, 30);
+                gModeMgr->SetVolumeLimit(30);
                 trial->mQuitState = QUIT_STATE_ASKING;
                 result = QUIT_PROMPT_ASKED;
             } else {
@@ -346,7 +346,7 @@ u8 UpdateQuitPrompt(Trial *trial) {
                 if (gMenuMgr->mMenu != NULL) {
                     gMenuMgr->mMenu->CloseMenuIconSet(15);
                 }
-                SetVolumeLimit(gModeMgr, 127);
+                gModeMgr->SetVolumeLimit(127);
                 input = gInputMgr;
                 state = &input->mCaptureLineInput;
                 result = 0;
@@ -392,7 +392,7 @@ u8 UpdateQuitPrompt(Trial *trial) {
             if (trial->mQuitStateFrames++ > 60) {
                 InputState *state;
                 InputMgr *input;
-                SetVolumeLimit(gModeMgr, 127);
+                gModeMgr->SetVolumeLimit(127);
                 input = gInputMgr;
                 state = &input->mCaptureLineInput;
                 state->mDisabled = FALSE;

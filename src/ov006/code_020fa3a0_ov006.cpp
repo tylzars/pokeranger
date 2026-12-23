@@ -191,8 +191,8 @@ ModeLetter::ModeLetter() {
     if (IsFileOpen(&textureFile) != FALSE) {
         FS_CloseFile(&textureFile);
     }
-    FadeInMainScreen(this, LETTER_FADE_FRAMES);
-    FadeInSubScreen(this, LETTER_FADE_FRAMES);
+    FadeInMainScreen(LETTER_FADE_FRAMES);
+    FadeInSubScreen(LETTER_FADE_FRAMES);
     SetIntrHandler(1, ModeLetterVBlank);
     VBlankIntrWait();
     GX_DispOn();
@@ -235,12 +235,12 @@ FactoryBase *ModeLetter::UpdateMode() {
     }
     if ((oldFrames == 0 && mLetterFrames != 0) ||
         (oldFrames <= LETTER_PICTURE_FRAME && mLetterFrames > LETTER_PICTURE_FRAME)) {
-        FadeInMainScreen(this, LETTER_FADE_FRAMES);
-        FadeInSubScreen(this, LETTER_FADE_FRAMES);
+        FadeInMainScreen(LETTER_FADE_FRAMES);
+        FadeInSubScreen(LETTER_FADE_FRAMES);
     } else if ((oldFrames <= LETTER_FADE_OUT_FRAME && mLetterFrames > LETTER_FADE_OUT_FRAME) ||
                (oldFrames <= LETTER_INTRO_FADE_FRAME && mLetterFrames > LETTER_INTRO_FADE_FRAME)) {
-        StartMainFadeToBlack(this, LETTER_FADE_FRAMES);
-        StartSubFadeToBlack(this, LETTER_FADE_FRAMES);
+        StartMainFadeToBlack(LETTER_FADE_FRAMES);
+        StartSubFadeToBlack(LETTER_FADE_FRAMES);
     }
     // The text is loaded a row at a time as it scrolls into view on each screen.
     if (mLetterFrames >= LETTER_SCROLL_FRAME) {

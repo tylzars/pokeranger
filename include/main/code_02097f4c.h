@@ -70,6 +70,14 @@ struct MessageArgs {
     /* 0x20 */ u16 *mText1;
     /* 0x24 */ u16 *mText2;
     /* 0x28 */ u16 mLength;
+
+    u16 *CopyText(u16 *dest, u16 *source);
+    u16 *AppendText(u16 *dest, u16 *source);
+    s32 GetMessageCodeLength(s32 code);
+    u16 *ResolveMessageConditions(u16 *dest, u16 *source, ...);
+    BOOL TestMessageCondition(s32 code, s32 value, s32 operand, s32 compare);
+    void CopyMessageBranch(u16 **dest, u16 **source);
+    void SkipMessageBranch(u16 **source);
 };
 
 void CopyMessageArgs(MessageArgs *source, MessageArgs *dest);
@@ -97,13 +105,6 @@ u16 *GetKindText(MessageTextMgr *mgr, s32 kind, u32 index);
 u16 *GetPokemonBunrui(MessageTextMgr *mgr, u32 speciesNo, u8 variant);
 u16 *GetPokemonName(MessageTextMgr *mgr, u32 speciesNo, u8 variant);
 
-void SkipMessageBranch(void *args, u16 **source);
-void CopyMessageBranch(void *args, u16 **dest, u16 **source);
-
-BOOL TestMessageCondition(void *args, s32 code, s32 value, s32 operand, s32 compare);
-
-u16 *ResolveMessageConditions(void *args, u16 *dest, u16 *source, ...);
-
 struct MessageArgs;
 class MessageTextMgr;
 
@@ -121,12 +122,6 @@ u32 LoadMessageText(MessageArgs *args, u32 textId, u16 *dest);
 u16 *GetTextFileEntry(MessageTextMgr *mgr, TextFile *file, s32 index);
 u32 ReadMessageText(MessageArgs *args, u32 textId, u16 *dest);
 u16 *ExpandMessageTags(MessageArgs *args, u16 *source, u16 *dest);
-
-s32 GetMessageCodeLength(void *args, s32 code);
-
-u16 *AppendText(void *args, u16 *dest, u16 *source);
-
-u16 *CopyText(void *args, u16 *dest, u16 *source);
 
 void ResetModeMessageArgs(MessageArgs *args);
 

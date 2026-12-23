@@ -11,12 +11,12 @@
 
 static inline s32 LookupProbeTerrainHeight(MapColl &probe, u32 terrain) {
     if (probe.mMap != NULL) {
-        return GetMapTerrainHeight(probe.mMap, terrain);
+        return probe.mMap->GetMapTerrainHeight(terrain);
     }
     if (gMapMgr->mCurrentMap == NULL) {
         return 0;
     }
-    return GetMapTerrainHeight(gMapMgr->mCurrentMap, terrain);
+    return gMapMgr->mCurrentMap->GetMapTerrainHeight(terrain);
 }
 
 s32 GetProbeTerrainAt(MapColl &probe, Vec3 *pos) {
@@ -104,11 +104,11 @@ s32 GetRampedTerrainHeight(MapColl &probe, Vec3 *pos) {
     s32 i;
     s32 steps;
     if (probe.mMap != NULL) {
-        maxHeight = GetMapTerrainHeight(probe.mMap, terrain);
+        maxHeight = probe.mMap->GetMapTerrainHeight(terrain);
     } else if (gMapMgr->mCurrentMap == NULL) {
         maxHeight = 0;
     } else {
-        maxHeight = GetMapTerrainHeight(gMapMgr->mCurrentMap, terrain);
+        maxHeight = gMapMgr->mCurrentMap->GetMapTerrainHeight(terrain);
     }
     Vec3 point = *pos;
     i = 0;
@@ -147,10 +147,10 @@ BOOL IsAtFullTerrainHeight(MapColl &probe, Vec3 *pos) {
 s32 GetProbeTerrainDepth(MapColl &probe, Vec3 *pos) {
     u32 terrain = GetProbeTerrainAt(probe, pos);
     if (probe.mMap != NULL) {
-        return GetMapTerrainDepth(probe.mMap, terrain);
+        return probe.mMap->GetMapTerrainDepth(terrain);
     }
     if (gMapMgr->mCurrentMap == NULL) {
         return 0;
     }
-    return GetMapTerrainDepth(gMapMgr->mCurrentMap, terrain);
+    return gMapMgr->mCurrentMap->GetMapTerrainDepth(terrain);
 }
