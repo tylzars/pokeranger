@@ -70,14 +70,14 @@ _Z13GetHighestBitj kind:function(arm,size=0xc) addr:0x02100fa0 local
 gFileMenuTextColors kind:data(any) addr:0x02100fac local
 gFileMenuHighlightColors kind:data(any) addr:0x02100fb8 local
 gShinePalette kind:data(any) addr:0x02100fc4 local
-@6170 kind:data(any) addr:0x02100fc8 local
-@6193 kind:data(any) addr:0x02100fe8 local
+@6552 kind:data(any) addr:0x02100fc8 local
+@6575 kind:data(any) addr:0x02100fe8 local
 gShineTexels kind:data(any) addr:0x02101008 local
 _ZTS9ModeTitle kind:data(any) addr:0x021010a0 weak
 _ZTI13ModeTitleInit kind:data(any) addr:0x021010ac weak
 _ZTI9ModeTitle kind:data(any) addr:0x021010b8 weak
-@4625 kind:data(any) addr:0x021010c4 local
-@4626 kind:data(any) addr:0x021010d4 local
+@5021 kind:data(any) addr:0x021010c4 local
+@5022 kind:data(any) addr:0x021010d4 local
 _ZTS13ModeTitleInit kind:data(any) addr:0x021010e4 weak
 gMenuFontTable kind:data(any) addr:0x021010f4 local
 gFileMenuTables kind:data(any) addr:0x02101104 local
@@ -92,16 +92,16 @@ _ZTV14MenuFileSelect kind:data(any) addr:0x02101214
 data_ov000_0210121c kind:data(any) addr:0x0210121c
 _ZTV9ModeTitle kind:data(any) addr:0x02101284
 data_ov000_0210128c kind:data(any) addr:0x0210128c
-@7549 kind:data(any) addr:0x0210146c local
-@7550 kind:data(any) addr:0x02101488 local
-@7551 kind:data(any) addr:0x02101498 local
-@7552 kind:data(any) addr:0x021014b4 local
-@7553 kind:data(any) addr:0x021014d0 local
-@7554 kind:data(any) addr:0x021014e8 local
-@7576 kind:data(any) addr:0x02101508 local
-@7577 kind:data(any) addr:0x02101520 local
-@7599 kind:data(any) addr:0x02101530 local
-@7600 kind:data(any) addr:0x0210154c local
+@7948 kind:data(any) addr:0x0210146c local
+@7949 kind:data(any) addr:0x02101488 local
+@7950 kind:data(any) addr:0x02101498 local
+@7951 kind:data(any) addr:0x021014b4 local
+@7952 kind:data(any) addr:0x021014d0 local
+@7953 kind:data(any) addr:0x021014e8 local
+@7975 kind:data(any) addr:0x02101508 local
+@7976 kind:data(any) addr:0x02101520 local
+@7998 kind:data(any) addr:0x02101530 local
+@7999 kind:data(any) addr:0x0210154c local
 _ZTV13ModeTitleInit kind:data(any) addr:0x02101564 weak
 data_ov000_0210156c kind:data(any) addr:0x0210156c
 _ZTV18ModeTitleMsgWindow kind:data(any) addr:0x0210174c weak

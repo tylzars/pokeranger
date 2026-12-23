@@ -279,7 +279,6 @@ struct CaptureLine {
     /* 0xe3cc */ s32 mSavedVisiblePlanes;
 };
 
-void func_020222a4();
 void AddLineLoopAtCrossing(CaptureLine *line);
 
 void UpdateCaptureLine(CaptureLine *line);

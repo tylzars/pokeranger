@@ -1,7 +1,18 @@
-#include "main/code_0201c424.h"
+#include "main/code_020dc684.h"
 #include "main/code_0206fd84.h"
-#include "main/code_02092d04.h"
 #include "main/code_02029ee4.h"
+#include "main/code_0201f8d4.h"
+#include "fixed_vector_math.h"
+#include "main/code_02097f4c.h"
+#include "main/code_020147d4.h"
+#include "main/code_020148d4.h"
+#include "main/code_020d93b4.h"
+#include "main/code_020b20b0.h"
+#include "main/code_020b20e8.h"
+#include "cpu_copy_fill_2.h"
+#include "main/code_02029f5c.h"
+#include "main/code_0201c424.h"
+#include "main/code_02092d04.h"
 #include "main/code_02029d60.h"
 #include "main/code_02029ab4.h"
 #include "main/code_02029640.h"
@@ -13,11 +24,7 @@
 #include "code_020cbe2c.h"
 #include "code_020c833c.h"
 #include "main/code_020b44a0.h"
-#include "main/code_02029f5c.h"
-#include "main/code_0208fc40.h"
-#include "main/code_020d93b4.h"
 #include "main/code_02029e68.h"
-#include "main/code_02090068.h"
 #include "main/code_02006e80.h"
 #include "main/code_02095d48.h"
 #include "code_020c5034.h"
@@ -27,16 +34,13 @@
 #include "main/code_02003260.h"
 #include "main/code_0202a140.h"
 #include "file_archive_access_7.h"
-#include "main/code_020b20b0.h"
 #include "main/code_0200140c.h"
 #include "main/code_020b46d8.h"
 #include "main/code_020296f4.h"
 #include "main/code_02001af4.h"
 #include "main/code_02001650.h"
-#include "main/code_020b20e8.h"
 #include "main/code_020020d4.h"
 #include "main/code_020b7ac8.h"
-#include "main/code_0201f8d4.h"
 #include "main/code_020346f0.h"
 #include "main/code_020b2624.h"
 #include "main/code_020b2760.h"
@@ -49,11 +53,9 @@
 #include "main/code_0202b6cc.h"
 #include "main/code_0202b708.h"
 #include "main/code_0202c330.h"
-#include "main/code_020148d4.h"
 #include "main/code_02096248.h"
 #include "registers.h"
 #include "main/code_0206facc.h"
-#include "main/code_020147d4.h"
 #include "main/code_02047210.h"
 #include "main/code_02007bc4.h"
 #include "main/code_02001afc.h"
@@ -62,7 +64,6 @@
 #include "main/code_0202a074.h"
 #include "main/code_02029e84.h"
 #include "main/code_0202c408.h"
-#include "main/code_02097f4c.h"
 #include "main/code_0201c21c.h"
 #include "main/code_0203f27c.h"
 #include "main/code_02040018.h"
@@ -96,7 +97,6 @@
 #include "main/code_02065d68.h"
 #include "main/code_0201a3d8.h"
 #include "main/code_02096af4.h"
-#include "cpu_copy_fill_2.h"
 #include "main/code_0206b4ac.h"
 #include "main/code_0201a104.h"
 #include "main/code_0201a2ec.h"
@@ -111,153 +111,380 @@
 #include "fixed_vector_math.h"
 #include "main/code_0206672c.h"
 
-static char data_020e9094[] = "menubg/menu_capture3_nPalt.dat";
-static char data_020e8d70[] = "menu/icon_profile.dat";
-static char data_020e8e18[] = "mainmenu/icon_rnet8.dat";
+// One step of a straight move that reaches the target in framesRemaining steps.
+s16 ComputeNextTowardTarget(s32 current, s32 target, s32 framesRemaining) {
+    if (framesRemaining != 0) {
+        current += FX_DivS32(target - current, framesRemaining);
+    }
+    return current;
+}
 
-static const Unk0207e270B data_020de488 = {{0x32, 0x32, 0x32, 0x32}};
-static u8 data_020e84d8[1] = {6};
-static u8 data_020e84dc[1] = {0x22};
-static u8 data_020e84e0[1] = {0x16};
-static u8 data_020e84e4[1] = {0x18};
-static u8 data_020e84e8[1] = {0x12};
-static u8 data_020e84ec[1] = {0x20};
-static u8 data_020e84f0[1] = {0xd};
-static u8 data_020e84f4[2] = {0xee, 0x10};
-static u8 data_020e84f8[2] = {0xd, 6};
-static u8 data_020e84fc[2] = {0x1b, 6};
-static u8 data_020e8500[2] = {0x23, 0x24};
-static u8 data_020e8504[2] = {0x80, 0x18};
-static u8 data_020e8508[2] = {0x21, 6};
-static u8 data_020e850c[2] = {0x10, 0xae};
-static u8 data_020e8510[2] = {0x1c, 0x20};
-static u8 data_020e8514[2] = {0xee, 0xae};
-static u8 data_020e8518[2] = {0xe, 0xf};
-static u8 data_020e851c[2] = {0x80, 0x9c};
-static u8 data_020e8520[2] = {0x1a, 6};
-static u8 data_020e8524[3] = {0x16, 0x13, 0x18};
-static u8 data_020e8528[3] = {0x1c, 0x1d, 0x20};
-static u8 data_020e852c[3] = {0x16, 0x17, 0x18};
-static Unk020ea5ccB data_020e8530[1] = {{0xb0, 0x85}};
-static u8 data_020e8534[4] = {0x38, 0x5c, 0xc8, 0x5c};
-static u8 data_020e8538[4] = {0x38, 0x54, 0xc8, 0x54};
-static u32 data_020e853c[1] = {0xd40030};
-static u8 data_020e8540[4] = {0x1c, 0x1d, 0x1e, 0x20};
-static u8 data_020e8544[4] = {0x80, 0x1c, 0x80, 0x9c};
-static u16 data_020e8548[2] = {0x20, 0};
-static u8 data_020e854c[4] = {0x5a, 0x6e, 0xa4, 0x6e};
-static u8 data_020e8550[6] = {0x38, 0x3c, 0xc8, 0x3c, 0x80, 0x9c};
-static u8 data_020e8558[6] = {0x10, 0xae, 0xee, 0xae, 0xee, 0x10};
-static u8 data_020e8560[6] = {4, 1, 0x14, 8, 2, 6};
-static u8 data_020e8568[7] = {4, 1, 0x14, 8, 2, 5, 6};
-static u8 data_020e8570[7] = {4, 1, 9, 0x14, 8, 2, 6};
-static u8 data_020e8578[7] = {4, 1, 7, 0x14, 8, 2, 6};
-static u8 data_020e8588[8] = {4, 1, 7, 9, 0x14, 8, 2, 6};
-static u8 data_020e85a0[8] = {4, 1, 7, 0x14, 8, 2, 5, 6};
-static u8 data_020e85a8[8] = {4, 1, 9, 0x14, 8, 2, 5, 6};
-static u8 data_020e85c0[8] = {0x1b, 0x1c, 3, 0x1d, 0x16, 0x1e, 0x10, 0x1f};
-static u8 data_020e85c8[8] = {0x80, 0x1c, 0x38, 0x5c, 0xc8, 0x5c, 0x80, 0x9c};
-static u8 data_020e85dc[9] = {4, 1, 7, 9, 0x14, 8, 2, 5, 6};
-static u8 data_020e8600[10] = {0, 0, 1, 2, 3, 4, 5, 6, 9, 0x10};
-static u8 data_020e8660[12] = {0x42, 0x7c, 0x42, 0x3c, 0x80, 0x1c, 0xbe, 0x3c, 0xbe, 0x7c, 0x80, 0x9c};
-static Unk020ea5ccB data_020e878c[3] = {{0xb0, 0x85}, {0xb0, 0x19}, {0xb0, 0x34}};
-static Unk020ea5ccB data_020e87bc[3] = {{8, 0x85}, {8, 0x19}, {0x60, 0x19}};
-static u8 data_020e883c[14] = {0x49, 0x84, 0x3a, 0x4f, 0x5f, 0x23, 0xa1, 0x23, 0xc6, 0x4f, 0xb7, 0x84, 0x80, 0x9c};
+// Copies text into dest from pos, stopping before APPEND_TEXT_LIMIT; returns the end position.
+s32 AppendTextAt(s32 pos, u16 *dest, u16 *text, BOOL addsTerminator) {
+    s32 i;
+    for (i = 0; pos < APPEND_TEXT_LIMIT; pos++, i++) {
+        u16 code = text[i];
+        if (code != 0) {
+            dest[pos] = code;
+        } else {
+            if (addsTerminator == TRUE) {
+                dest[pos] = code;
+            }
+            return pos;
+        }
+    }
+    return APPEND_TEXT_LIMIT;
+}
+
+s32 AppendMenuMessageAt(s32 pos, u16 *dest, u32 messageId, BOOL addsTerminator) {
+    return AppendTextAt(pos, dest, GetKindText(gMessageTextMgr, 22, messageId), addsTerminator);
+}
+
+// Decimal of digitCount places; leading zeros become spaces unless kept.
+s32 AppendNumberAt(s32 pos, u16 *dest, s32 value, s32 digitCount, u8 keepsZeros, u8 addsTerminator) {
+    u16 digits[10];
+    int i;
+    __clear(digits, 20);
+    if (digitCount < 1) {
+        digitCount = 1;
+    }
+    for (i = digitCount - 1; i >= 0; i--) {
+        digits[i] = value % 10 + '0';
+        value = value / 10;
+    }
+    if (keepsZeros == 0) {
+        for (i = 0; i < digitCount - 1; i++) {
+            if (digits[i] != '0') {
+                break;
+            }
+            digits[i] = ' ';
+        }
+    }
+    return AppendTextAt(pos, dest, digits, addsTerminator);
+}
+
+// As AppendNumberAt, but each leading zero that is not kept becomes two spaces.
+s32 AppendTwoSpacePaddedNumberAt(s32 pos, u16 *dest, s32 value, s32 digitCount, u8 keepsZeros, u8 addsTerminator) {
+    s32 i;
+    u16 *digits;
+    u16 *padded;
+    s32 spaceCount;
+    s32 restIndex;
+    s32 digitIndex;
+    s32 endPos;
+    digits = (u16 *) AllocBlock(20);
+    MI_CpuFill8(digits, 0, 20);
+    if (digitCount < 1) {
+        digitCount = 1;
+    }
+    for (i = digitCount - 1; i >= 0; i--) {
+        digits[i] = value % 10 + '0';
+        value = value / 10;
+    }
+    if (keepsZeros == 0) {
+        padded = (u16 *) AllocBlock(60);
+        MI_CpuFill8(padded, 0, 60);
+        spaceCount = 0;
+        for (digitIndex = 0; digitIndex < digitCount - 1; digitIndex++) {
+            if (digits[digitIndex] != '0') {
+                break;
+            }
+            spaceCount += 2;
+        }
+        for (i = 0; i < spaceCount; i++) {
+            padded[i] = ' ';
+        }
+        for (restIndex = 0; digitIndex < digitCount; restIndex++, digitIndex++) {
+            padded[spaceCount + restIndex] = digits[digitIndex];
+        }
+        endPos = AppendTextAt(pos, dest, padded, addsTerminator);
+        FreeBlock(padded);
+    } else {
+        endPos = AppendTextAt(pos, dest, digits, addsTerminator);
+    }
+    FreeBlock(digits);
+    return endPos;
+}
+
+s32 AppendUnpaddedNumberAt(s32 pos, u16 *dest, s32 value, u8 addsTerminator) {
+    s32 digitCount = 0;
+    s32 rest = value;
+    for (; rest != 0; digitCount++) {
+        rest = rest / 10;
+    }
+    return AppendNumberAt(pos, dest, value, digitCount, FALSE, addsTerminator);
+}
+
+TouchObj::TouchObj(u32 flags) : Obj(flags) {
+    mTouchLeft = 0;
+    mTouchTop = 0;
+    mTouchRight = 0;
+    mTouchBottom = 0;
+    mPressOriginX = 0;
+    mPressOriginY = 0;
+    mPressOffsetX = 0;
+    mPressOffsetY = 0;
+    mPressTargetOffsetX = 0;
+    mPressTargetOffsetY = 0;
+    mPressTimer = 0;
+    mReturnFrameCount = 0;
+    mPaletteTimer = 0;
+    mRestorePaletteOffset = 0;
+    mTouchAreaKind = 0;
+    mTouchEnabled = FALSE;
+    mPressHold = FALSE;
+}
+
+TouchObj::TouchObj(u8 areaKind, s32 left, s32 top, s32 right, s32 bottom, u32 flags) : Obj(flags) {
+    mPressOriginX = 0;
+    mPressOriginY = 0;
+    mPressOffsetX = 0;
+    mPressOffsetY = 0;
+    mPressTargetOffsetX = 0;
+    mPressTargetOffsetY = 0;
+    mPressTimer = 0;
+    mReturnFrameCount = 0;
+    mPaletteTimer = 0;
+    mRestorePaletteOffset = 0;
+    mTouchAreaKind = 0;
+    mTouchEnabled = FALSE;
+    mPressHold = FALSE;
+    SetTouchObjArea(this, areaKind, left, top, right, bottom);
+}
+
+TouchObj::TouchObj(TouchObj &source) : Obj(source) {
+    mTouchLeft = source.mTouchLeft;
+    mTouchTop = source.mTouchTop;
+    mTouchRight = source.mTouchRight;
+    mTouchBottom = source.mTouchBottom;
+    mPressOriginX = source.mPressOriginX;
+    mPressOriginY = source.mPressOriginY;
+    mPressOffsetX = source.mPressOffsetX;
+    mPressOffsetY = source.mPressOffsetY;
+    mPressTargetOffsetX = source.mPressTargetOffsetX;
+    mPressTargetOffsetY = source.mPressTargetOffsetY;
+    mPressTimer = source.mPressTimer;
+    mReturnFrameCount = source.mReturnFrameCount;
+    mPaletteTimer = source.mPaletteTimer;
+    mRestorePaletteOffset = source.mRestorePaletteOffset;
+    mTouchAreaKind = source.mTouchAreaKind;
+    mTouchEnabled = source.mTouchEnabled;
+    mPressHold = source.mPressHold;
+}
+
+void TouchObj::UpdateObj() {
+    if (mPressTimer != 0) {
+        if (mPressHold == FALSE || mPressTimer > mReturnFrameCount) {
+            mPressTimer--;
+        }
+        if (mPressTargetOffsetX != 0 || mPressTargetOffsetY != 0) {
+            s32 timer = mPressTimer;
+            if (timer == 0) {
+                mPressOffsetX = 0;
+                mPressOffsetY = 0;
+            } else {
+                s32 x = 0;
+                s32 y = 0;
+                if (timer >= mReturnFrameCount) {
+                    x = mPressTargetOffsetX;
+                    y = mPressTargetOffsetY;
+                }
+                if (mPressOffsetX < x) {
+                    mPressOffsetX = mPressOffsetX + 1;
+                } else if (mPressOffsetX > x) {
+                    mPressOffsetX = mPressOffsetX - 1;
+                }
+                if (mPressOffsetY < y) {
+                    mPressOffsetY = mPressOffsetY + 1;
+                } else if (mPressOffsetY > y) {
+                    mPressOffsetY = mPressOffsetY - 1;
+                }
+            }
+            SetObjPosition(this, mPressOriginX + mPressOffsetX, mPressOriginY + mPressOffsetY);
+        }
+    }
+    if (mPaletteTimer != 0) {
+        mPaletteTimer = mPaletteTimer - 1;
+        if (mPaletteTimer == 0) {
+            mPaletteOffset = mRestorePaletteOffset;
+        }
+    }
+}
+
+void SetTouchObjParked(TouchObj *touchObj, BOOL parked) {
+    SetObjParked(touchObj, parked);
+    if (parked != 0) {
+        ResetTouchObjPress(touchObj);
+    }
+}
+
+void SetTouchObjArea(TouchObj *touchObj, u8 areaKind, s32 left, s32 top, s32 right, s32 bottom) {
+    touchObj->mTouchAreaKind = areaKind;
+    touchObj->mTouchLeft = left;
+    touchObj->mTouchTop = top;
+    touchObj->mTouchRight = right;
+    touchObj->mTouchBottom = bottom;
+}
+
+BOOL IsPointInTouchArea(TouchObj *touchObj, s32 x, s32 y) {
+    if (touchObj->mTouchEnabled == TRUE) {
+        switch (touchObj->mTouchAreaKind) {
+            case TOUCH_AREA_AT_OBJ: {
+                s32 objX = GetObjX(touchObj);
+                s32 objY = GetObjY(touchObj);
+                if (x >= objX + touchObj->mTouchLeft && x <= objX + touchObj->mTouchRight &&
+                    y >= objY + touchObj->mTouchTop && y <= objY + touchObj->mTouchBottom) {
+                    return TRUE;
+                }
+                break;
+            }
+            case TOUCH_AREA_ON_SCREEN:
+                if (x >= touchObj->mTouchLeft && x <= touchObj->mTouchRight && y >= touchObj->mTouchTop &&
+                    y <= touchObj->mTouchBottom) {
+                    return TRUE;
+                }
+                break;
+        }
+    }
+    return FALSE;
+}
+
+// Shifts the object by the offset and back; sets the palette offset and, half the push later, the restore offset.
+void StartTouchObjPress(TouchObj *touchObj, s32 targetOffsetX, s32 targetOffsetY, s32 pushFrameCount,
+                        signed char returnFrameCount, signed char paletteOffset) {
+    if (touchObj->mPressTimer == 0) {
+        touchObj->mPressOriginX = GetObjX(touchObj);
+        touchObj->mPressOriginY = GetObjY(touchObj);
+        touchObj->mPressOffsetX = 0;
+        touchObj->mPressOffsetY = 0;
+        touchObj->mPressTargetOffsetX = targetOffsetX;
+        touchObj->mPressTargetOffsetY = targetOffsetY;
+    }
+    touchObj->mPaletteTimer = pushFrameCount >> 1;
+    touchObj->mPaletteOffset = paletteOffset;
+    touchObj->mPressTimer = pushFrameCount + returnFrameCount;
+    touchObj->mReturnFrameCount = returnFrameCount;
+}
+
+void StartTouchObjPressEx(TouchObj *touchObj, s32 targetOffsetX, s32 targetOffsetY, s32 pushFrameCount,
+                          signed char returnFrameCount, signed char paletteOffset, signed char restorePaletteOffset,
+                          u8 holdsPress) {
+    touchObj->mRestorePaletteOffset = restorePaletteOffset;
+    SetTouchObjPressHold(touchObj, holdsPress);
+    StartTouchObjPress(touchObj, targetOffsetX, targetOffsetY, pushFrameCount, returnFrameCount, paletteOffset);
+}
+
+// While held, the press stays pushed in.
+void SetTouchObjPressHold(TouchObj *touchObj, u8 holdsPress) {
+    touchObj->mPressHold = holdsPress;
+}
+
+void ClearTouchObjRestorePaletteOffset(TouchObj *touchObj) {
+    touchObj->mRestorePaletteOffset = 0;
+}
+
+void ResetTouchObjPress(TouchObj *touchObj) {
+    touchObj->mPressOriginX = 0;
+    touchObj->mPressOriginY = 0;
+    touchObj->mPressOffsetX = 0;
+    touchObj->mPressOffsetY = 0;
+    touchObj->mPressTargetOffsetX = 0;
+    touchObj->mPressTargetOffsetY = 0;
+    touchObj->mPressTimer = 0;
+    touchObj->mReturnFrameCount = 0;
+    touchObj->mPaletteTimer = 0;
+    touchObj->mPressHold = FALSE;
+    touchObj->mPaletteOffset = 0;
+}
+
+static UnkStruct_020ea990 data_020ea990[37] = {
+    {"menu/icon_profile.dat", 0, 0, 0, 0, 0, 0, 0, 0},
+    {"menu/icon_memo.dat", -20, -20, 20, 20, 0, 1, 0, 0},
+    {"menu/icon_profile.dat", -20, -20, 20, 20, 0, 1, 0, 0},
+    {"menu/icon_poke2.dat", -20, -20, 20, 20, 0, 1, 0, 0},
+    {"menu/icon_config.dat", -20, -20, 20, 20, 0, 1, 0, 0},
+    {"menu/icon_save.dat", -20, -20, 20, 20, 0, 1, 0, 0},
+    {"menu/icon_return.dat", -20, -20, 20, 20, 0, 1, 0, 0},
+    {"menu/icon_mission.dat", -20, -20, 20, 20, 0, 1, 0, 0},
+    {"menu/icon_jiten.dat", -20, -20, 20, 20, 0, 1, 0, 0},
+    {"menu/icon_prize.dat", -20, -20, 20, 20, 0, 1, 0, 0},
+    {"menu/icon_profile.dat", -20, -20, 20, 20, 0, 1, 0, 0},
+    {"menu/icon_profile.dat", -20, -20, 20, 20, 0, 1, 0, 0},
+    {"menu/icon_profile.dat", -20, -20, 20, 20, 0, 1, 0, 0},
+    {"menu/icon_bye.dat", -20, -20, 20, 20, 2, 1, 0, 0},
+    {"menu/icon_yes.dat", -20, -20, 20, 20, 0, 1, 0, 0},
+    {"menu/icon_no.dat", -20, -20, 20, 20, 0, 1, 0, 0},
+    {"menu/cursor_bigarrow.dat", -16, -24, 16, 24, 0, 0, 0, 0},
+    {"menu/cursor_bigarrowr.dat", -16, -24, 16, 24, 0, 0, 0, 0},
+    {"menu/icon_escape.dat", -16, -16, 16, 16, 1, 0, 0, 0},
+    {"menu/icon_pen.dat", -16, -16, 16, 16, 1, 0, 0, 0},
+    {"menu/icon_poke.dat", -20, -20, 20, 20, 0, 1, 0, 0},
+    {"menu/icon_modoru.dat", -16, -16, 16, 16, 1, 0, 0, 0},
+    {"menu/icon_escape2.dat", -16, -16, 16, 16, 1, 0, 0, 0},
+    {"menu/icon_pen2.dat", -16, -16, 16, 16, 1, 0, 0, 0},
+    {"menu/icon_modoru2.dat", -16, -16, 16, 16, 1, 0, 0, 0},
+    {"menu/icon_rangermark.dat", -20, -20, 20, 20, 0, 0, 0, 0},
+    {"menu/icon_rangertest.dat", -20, -20, 20, 20, 0, 0, 0, 0},
+    {"menu/icon_capturecompe.dat", -20, -20, 20, 20, 0, 0, 0, 0},
+    {"menu/icon_ringtown.dat", -20, -20, 20, 20, 0, 1, 0, 0},
+    {"menu/icon_folcity.dat", -20, -20, 20, 20, 0, 1, 0, 0},
+    {"menu/icon_samaland.dat", -20, -20, 20, 20, 0, 1, 0, 0},
+    {"menu/icon_wintown.dat", -20, -20, 20, 20, 0, 1, 0, 0},
+    {"menu/icon_yameru.dat", -20, -20, 20, 20, 0, 1, 0, 0},
+    {"menu/icon_retire.dat", -20, -20, 20, 20, 0, 1, 0, 0},
+    {"menu/icon_tukau.dat", -40, -20, 40, 20, 2, 1, 0, 0},
+    {"mainmenu/icon_rnet8.dat", -24, -20, 24, 20, 2, 1, 0, 0},
+    {"mainmenu/icon_rnet8.dat", -24, -20, 24, 20, 2, 1, 0, 0},
+};
 static u8 data_020e88ec[16] = {0x4e, 0x89, 0x38, 0x5c, 0x4e, 0x2f, 0x80, 0x1c,
                                0xb2, 0x2f, 0xc8, 0x5c, 0xb2, 0x89, 0x80, 0x9c};
-static u32 data_020e895c[4] = {0xd4002f, 0xd40035, 0xd40042, 0xd40043};
-static u32 data_020e896c[4] = {0xd4002f, 0xd40062, 0xd40063, 0xd40064};
-static u32 data_020e897c[4] = {0xd4002f, 0xd40065, 0xd40066, 0xd40067};
-static u32 data_020e898c[4] = {0xd4002f, 0xd40030, 0xd40033, 0xd40038};
-static Unk020ea5ccB data_020e899c[4] = {{8, 0x85}, {8, 0x19}, {0x60, 0x19}, {0x60, 0x34}};
-static u32 data_020e89ac[4] = {0xd4002f, 0xd4005f, 0xd40060, 0xd40061};
-static u8 data_020e8a50[18] = {0x52, 0x8d, 0x3a, 0x67, 0x42, 0x3c, 0x67, 0x20, 0x99,
-                               0x20, 0xbe, 0x3c, 0xc6, 0x67, 0xae, 0x8d, 0x80, 0x9c};
-static u32 data_020e8bcc[5] = {0xd40068, 0xd40030, 0xd40031, 0xd40036, 0xd40032};
-static u32 data_020e8bf4[5] = {0xd4002f, 0xd40030, 0xd40033, 0xd40035, 0xd40038};
-static Unk020ea5ccB data_020e8c1c[5] = {{0xb0, 0x85}, {0xb0, 0x19}, {0xb0, 0x34}, {0xb0, 0x4f}, {0xb0, 0x6a}};
-static Unk020ea5ccB data_020e8c30[5] = {{8, 0x85}, {8, 0x19}, {0x60, 0x19}, {0x60, 0x34}, {0x60, 0x4f}};
+static u8 data_020e8560[6] = {4, 1, 0x14, 8, 2, 6};
+static u8 data_020e8524[3] = {0x16, 0x13, 0x18};
+static u8 data_020e8538[4] = {0x38, 0x54, 0xc8, 0x54};
+static u8 data_020e854c[4] = {0x5a, 0x6e, 0xa4, 0x6e};
+static u8 data_020e8600[10] = {0, 0, 1, 2, 3, 4, 5, 6, 9, 0x10};
+static u8 data_020e8558[6] = {0x10, 0xae, 0xee, 0xae, 0xee, 0x10};
+static u8 data_020e8520[2] = {0x1a, 6};
+static u8 data_020e883c[14] = {0x49, 0x84, 0x3a, 0x4f, 0x5f, 0x23, 0xa1, 0x23, 0xc6, 0x4f, 0xb7, 0x84, 0x80, 0x9c};
 static u32 data_020e8e30[6] = {0xd4002f, 0xd40031, 0xd4005f, 0xd40037, 0xd40062, 0xd40065};
-static Unk020ea5ccB data_020e8e60[6] = {{8, 0x85}, {8, 0x19}, {0x60, 0x19}, {0x60, 0x34}, {0x60, 0x4f}, {0x60, 0x6a}};
-static u8 gMapStatIconIndices[29] = {0,    4,    0xf,  6, 6,    6,   0,    0xd, 0x13, 7,   1,   2, 3, 9, 0xc,
-                                     0x12, 0x11, 0x11, 5, 0x10, 0xa, 0x14, 0xb, 0xb,  0xe, 0xd, 8, 0, 0};
-static u32 data_020e9338[9] = {0xd40039, 0xd4003a, 0xd4003b, 0xd4003c, 0xd4003d,
-                               0xd4003e, 0xd4003f, 0xd40040, 0xd40041};
-static u32 data_020e935c[9] = {0xd4002f, 0xd40043, 0xd40049, 0xd40047, 0xd4004a,
-                               0xd40048, 0xd40054, 0xd4004b, 0xd40051};
-static Unk020ea5ccB data_020e9380[9] = {{8, 0x85},    {8, 0x19},    {0x60, 0x19}, {0x60, 0x34}, {0x60, 0x4f},
-                                        {0x60, 0x6a}, {0xb0, 0x19}, {0xb0, 0x34}, {0xb0, 0x4f}};
-static Unk020e93a4 data_020e93a4[20] = {{0, -1}, {1, 8},  {0, 2}, {1, 4},  {0, 4},  {1, 2},  {1, 6},
-                                        {0, 8},  {0, -1}, {0, 0}, {0, 6},  {1, 10}, {0, 10}, {0, 12},
-                                        {0, 14}, {0, -1}, {1, 0}, {0, -1}, {0, -1}, {0, 0}};
-static u32 data_020e93cc[10] = {0xd4002f, 0xd40042, 0xd4004d, 0xd4004f, 0xd4004e,
-                                0xd40050, 0xd40045, 0xd40046, 0xd40052, 0xd40055};
-static Unk020ea5ccB data_020e93f4[10] = {{8, 0x85},    {8, 0x19},    {0x60, 0x19}, {0x60, 0x34}, {0x60, 0x4f},
-                                         {0x60, 0x6a}, {0xb0, 0x19}, {0xb0, 0x34}, {0xb0, 0x4f}, {0xb0, 0x6a}};
-static u32 data_020e941c[11] = {0xd4002f, 0xd40033, 0xd40039, 0xd4003a, 0xd4003b, 0xd4003c,
-                                0xd4003d, 0xd4003e, 0xd4003f, 0xd40040, 0xd40041};
-static u32 data_020e9448[11] = {0xd4002f, 0xd40038, 0xd40001, 0xd40001, 0xd40001, 0xd40001,
-                                0xd40001, 0xd40001, 0xd40001, 0xd40001, 0xd40001};
-static Unk020ea5ccB data_020e9474[11] = {{8, 0x85},    {8, 0x19},    {0x60, 0x19}, {0x60, 0x34},
-                                         {0x60, 0x4f}, {0x60, 0x6a}, {0x60, 0x85}, {0xb0, 0x19},
-                                         {0xb0, 0x34}, {0xb0, 0x4f}, {0xb0, 0x6a}};
-static Unk020ea5ccB data_020e94a0[12] = {{8, 0x85},    {8, 0x19},    {0x60, 0x19}, {0x60, 0x34},
-                                         {0x60, 0x4f}, {0x60, 0x6a}, {0x60, 0x85}, {0xb0, 0x19},
-                                         {0xb0, 0x34}, {0xb0, 0x4f}, {0xb0, 0x6a}, {0xb0, 0x85}};
-static u32 data_020e94d0[17] = {0xd40044, 0xd40045, 0xd40046, 0xd40047, 0xd40048, 0xd40049,
-                                0xd4004a, 0xd4004b, 0xd4004c, 0xd4004d, 0xd4004e, 0xd4004f,
-                                0xd40050, 0xd40051, 0xd40052, 0xd40053, 0xd40054};
-static u32 data_020e9560[19] = {0xd40056, 0xd40045, 0xd40046, 0xd40047, 0xd40048, 0xd40049, 0xd4004a,
-                                0xd4004b, 0xd4004c, 0xd4004d, 0xd4004e, 0xd4004f, 0xd40050, 0xd40051,
-                                0xd40052, 0xd40053, 0xd40054, 0xd40055, 0xd40055};
-static MapIconPosition gMapIconPositions[21] = {
-    {0x28, 0x7b}, {0x2c, 0x67}, {0x15, 0x5c}, {0x3d, 0x7f}, {0x5e, 0x5c}, {0x8c, 0x5c}, {0xac, 0x64},
-    {0xc5, 0x5c}, {0xc5, 0x6c}, {0xac, 0x7d}, {0xac, 0xb1}, {0x73, 0xa0}, {0x87, 0x9c}, {0x87, 0x90},
-    {0x64, 0x84}, {0x64, 0x6c}, {0x64, 0x4c}, {0x68, 0x3c}, {0x6d, 0x27}, {0x62, 0x17}, {0x78, 0x17},
-};
-static const char *data_020e8580[2] = {"menubg/menu_capcolPalt.dat", "menubg/menu_capcol_bPalt.dat"};
-static FontTableRow gMenuFontTable[1] = {{0, "font10x11.dat", "ptbl10x11.dat", 0xa, 0xe, {0, 0}}};
-static const char *data_020e9514[19] = {
-    data_020e9094,
-    "menubg/menu_capture3_fPalt.dat",
-    "menubg/menu_capture3_pPalt.dat",
-    "menubg/menu_capture3_gPalt.dat",
-    "menubg/menu_capture3_fyPalt.dat",
-    "menubg/menu_capture3_inPalt.dat",
-    "menubg/menu_capture3_rPalt.dat",
-    "menubg/menu_capture3_ghPalt.dat",
-    data_020e9094,
-    "menubg/menu_capture3_frPalt.dat",
-    "menubg/menu_capture3_wPalt.dat",
-    "menubg/menu_capture3_elPalt.dat",
-    "menubg/menu_capture3_grPalt.dat",
-    "menubg/menu_capture3_iPalt.dat",
-    "menubg/menu_capture3_espPalt.dat",
-    data_020e9094,
-    "menubg/menu_capture3_evPalt.dat",
-    data_020e9094,
-    data_020e9094,
-};
-static SetUpLabel gSetUpLabels[10] = {
-    {0xd40007, 9, 2, 1, 6, 0}, {0xd4000b, 9, 2, 1, 6, 0}, {0xd4000e, 9, 2, 1, 6, 0}, {0xd40008, 4, 2, 1, 4, 0},
-    {0xd40009, 4, 2, 1, 4, 0}, {0xd4000a, 4, 2, 1, 4, 0}, {0xd4000c, 7, 2, 1, 4, 0}, {0xd4000d, 7, 2, 1, 4, 0},
-    {0xd4000f, 7, 2, 1, 4, 0}, {0xd40010, 7, 2, 1, 4, 0},
-};
+static u8 data_020e8588[8] = {4, 1, 7, 9, 0x14, 8, 2, 6};
+static u8 data_020e8578[7] = {4, 1, 7, 0x14, 8, 2, 6};
+static Unk020ea5ccB data_020e878c[3] = {{0xb0, 0x85}, {0xb0, 0x19}, {0xb0, 0x34}};
+static u8 data_020e852c[3] = {0x16, 0x17, 0x18};
+static u8 data_020e8660[12] = {0x42, 0x7c, 0x42, 0x3c, 0x80, 0x1c, 0xbe, 0x3c, 0xbe, 0x7c, 0x80, 0x9c};
+static u8 data_020e850c[2] = {0x10, 0xae};
+static u8 data_020e85c8[8] = {0x80, 0x1c, 0x38, 0x5c, 0xc8, 0x5c, 0x80, 0x9c};
+static u8 data_020e8518[2] = {0xe, 0xf};
+static u8 data_020e8500[2] = {0x23, 0x24};
+static u8 data_020e84f4[2] = {0xee, 0x10};
+static u8 data_020e84e0[1] = {0x16};
+static u8 data_020e8550[6] = {0x38, 0x3c, 0xc8, 0x3c, 0x80, 0x9c};
 static WazaKindAnim gWazaKindAnims[18] = {
     {2, 0},  {3, 1},   {4, 2},   {5, 3},   {6, 4},   {7, 5},   {10, 6},  {9, 7},   {13, 8},
     {14, 9}, {28, 10}, {28, 11}, {17, 12}, {48, 13}, {18, 14}, {24, 15}, {23, 16}, {30, 17},
 };
-static MenuFilePageLayout data_020ea5c4[17] = {
-    {0, 1, {0, 0, 0}, data_020e8530, data_020e853c},   {1, 5, {0, 0, 0}, data_020e8c1c, data_020e8bcc},
-    {2, 5, {0, 0, 0}, data_020e8c30, data_020e8bf4},   {3, 11, {0, 0, 0}, data_020e9474, data_020e941c},
-    {4, 4, {0, 0, 0}, data_020e899c, data_020e895c},   {5, 10, {0, 0, 0}, data_020e93f4, data_020e93cc},
-    {6, 9, {0, 0, 0}, data_020e9380, data_020e935c},   {7, 11, {0, 0, 0}, data_020e9474, data_020e9448},
-    {8, 6, {0, 0, 0}, data_020e8e60, data_020e8e30},   {9, 4, {0, 0, 0}, data_020e899c, data_020e896c},
-    {10, 4, {0, 0, 0}, data_020e899c, data_020e897c},  {11, 3, {0, 0, 0}, data_020e878c, data_020e8bcc},
-    {12, 4, {0, 0, 0}, data_020e8c30, data_020e898c},  {13, 11, {0, 0, 0}, data_020e9474, data_020e941c},
-    {14, 11, {0, 0, 0}, data_020e94a0, data_020e9448}, {15, 3, {0, 0, 0}, data_020e87bc, data_020e8e30},
-    {16, 3, {0, 0, 0}, data_020e87bc, data_020e89ac},
-};
+static u8 data_020e8544[4] = {0x80, 0x1c, 0x80, 0x9c};
+static u32 data_020e853c[1] = {0xd40030};
+static u8 data_020e8514[2] = {0xee, 0xae};
+static u8 data_020e8528[3] = {0x1c, 0x1d, 0x20};
+static u8 data_020e8a50[18] = {0x52, 0x8d, 0x3a, 0x67, 0x42, 0x3c, 0x67, 0x20, 0x99,
+                               0x20, 0xbe, 0x3c, 0xc6, 0x67, 0xae, 0x8d, 0x80, 0x9c};
+static u8 data_020e8508[2] = {0x21, 6};
+static u32 data_020e8bcc[5] = {0xd40068, 0xd40030, 0xd40031, 0xd40036, 0xd40032};
+static const u8 data_0206fd84_a[11] = {0};
+static u8 data_020e84f0[1] = {0xd};
+static u8 data_020e85dc[9] = {4, 1, 7, 9, 0x14, 8, 2, 5, 6};
+static u8 data_020e8570[7] = {4, 1, 9, 0x14, 8, 2, 6};
+static const char *data_020e8580[2] = {"menubg/menu_capcolPalt.dat", "menubg/menu_capcol_bPalt.dat"};
+static const Unk0207e270B data_020de488 = {{0x32, 0x32, 0x32, 0x32}};
+static u8 data_020e8540[4] = {0x1c, 0x1d, 0x1e, 0x20};
+static u8 data_020e85a0[8] = {4, 1, 7, 0x14, 8, 2, 5, 6};
+static u8 data_020e8510[2] = {0x1c, 0x20};
+static Unk020e93a4 data_020e93a4[20] = {{0, -1}, {1, 8},  {0, 2}, {1, 4},  {0, 4},  {1, 2},  {1, 6},
+                                        {0, 8},  {0, -1}, {0, 0}, {0, 6},  {1, 10}, {0, 10}, {0, 12},
+                                        {0, 14}, {0, -1}, {1, 0}, {0, -1}, {0, -1}, {0, 0}};
+static u8 data_020e84dc[1] = {0x22};
+static u8 data_020e84e4[1] = {0x18};
 static ClearCheckerRow data_020ea6d4[19] = {
     {0x12f0001, 0x12f0016, 0x3b9ac9ff, 0},       {0x12f0002, 0x12f0017, 0x1869f, 0x1100000b},
     {0x12f0003, 0x12f0017, 0x1869f, 0x1100000e}, {0x12f0004, 0x12f0017, 0x1869f, 0x11000000},
@@ -270,6 +497,90 @@ static ClearCheckerRow data_020ea6d4[19] = {
     {0x12f0013, 0x12f0018, 0x270f, 0x11200019},  {0x12f0014, 0x12f001a, 0x98967f, 0x11200014},
     {0x12f0015, 0x12f0018, 0x270f, 0x11200015},
 };
+static u8 data_020e85c0[8] = {0x1b, 0x1c, 3, 0x1d, 0x16, 0x1e, 0x10, 0x1f};
+static u8 data_020e8504[2] = {0x80, 0x18};
+static const char *data_020e9514[19] = {
+    "menubg/menu_capture3_nPalt.dat",  "menubg/menu_capture3_fPalt.dat",  "menubg/menu_capture3_pPalt.dat",
+    "menubg/menu_capture3_gPalt.dat",  "menubg/menu_capture3_fyPalt.dat", "menubg/menu_capture3_inPalt.dat",
+    "menubg/menu_capture3_rPalt.dat",  "menubg/menu_capture3_ghPalt.dat", "menubg/menu_capture3_nPalt.dat",
+    "menubg/menu_capture3_frPalt.dat", "menubg/menu_capture3_wPalt.dat",  "menubg/menu_capture3_elPalt.dat",
+    "menubg/menu_capture3_grPalt.dat", "menubg/menu_capture3_iPalt.dat",  "menubg/menu_capture3_espPalt.dat",
+    "menubg/menu_capture3_nPalt.dat",  "menubg/menu_capture3_evPalt.dat", "menubg/menu_capture3_nPalt.dat",
+    "menubg/menu_capture3_nPalt.dat",
+};
+static u8 data_020e851c[2] = {0x80, 0x9c};
+static u8 data_020e84f8[2] = {0xd, 6};
+MenuMgr *data_020f4724;
+static MapIconPosition gMapIconPositions[21] = {
+    {0x28, 0x7b}, {0x2c, 0x67}, {0x15, 0x5c}, {0x3d, 0x7f}, {0x5e, 0x5c}, {0x8c, 0x5c}, {0xac, 0x64},
+    {0xc5, 0x5c}, {0xc5, 0x6c}, {0xac, 0x7d}, {0xac, 0xb1}, {0x73, 0xa0}, {0x87, 0x9c}, {0x87, 0x90},
+    {0x64, 0x84}, {0x64, 0x6c}, {0x64, 0x4c}, {0x68, 0x3c}, {0x6d, 0x27}, {0x62, 0x17}, {0x78, 0x17},
+};
+static u16 data_020e8548[2] = {0x20, 0};
+static Unk020ea5ccB data_020e94a0[12] = {{8, 0x85},    {8, 0x19},    {0x60, 0x19}, {0x60, 0x34},
+                                         {0x60, 0x4f}, {0x60, 0x6a}, {0x60, 0x85}, {0xb0, 0x19},
+                                         {0xb0, 0x34}, {0xb0, 0x4f}, {0xb0, 0x6a}, {0xb0, 0x85}};
+static u8 data_020e84fc[2] = {0x1b, 6};
+static u32 data_020e9560[19] = {0xd40056, 0xd40045, 0xd40046, 0xd40047, 0xd40048, 0xd40049, 0xd4004a,
+                                0xd4004b, 0xd4004c, 0xd4004d, 0xd4004e, 0xd4004f, 0xd40050, 0xd40051,
+                                0xd40052, 0xd40053, 0xd40054, 0xd40055, 0xd40055};
+static SetUpLabel gSetUpLabels[10] = {
+    {0xd40007, 9, 2, 1, 6, 0}, {0xd4000b, 9, 2, 1, 6, 0}, {0xd4000e, 9, 2, 1, 6, 0}, {0xd40008, 4, 2, 1, 4, 0},
+    {0xd40009, 4, 2, 1, 4, 0}, {0xd4000a, 4, 2, 1, 4, 0}, {0xd4000c, 7, 2, 1, 4, 0}, {0xd4000d, 7, 2, 1, 4, 0},
+    {0xd4000f, 7, 2, 1, 4, 0}, {0xd40010, 7, 2, 1, 4, 0},
+};
+static u32 data_020e941c[11] = {0xd4002f, 0xd40033, 0xd40039, 0xd4003a, 0xd4003b, 0xd4003c,
+                                0xd4003d, 0xd4003e, 0xd4003f, 0xd40040, 0xd40041};
+static u32 data_020e895c[4] = {0xd4002f, 0xd40035, 0xd40042, 0xd40043};
+static u32 data_020e8bf4[5] = {0xd4002f, 0xd40030, 0xd40033, 0xd40035, 0xd40038};
+static const u8 data_0206fd84_b[40] = {0};
+static u32 data_020e9448[11] = {0xd4002f, 0xd40038, 0xd40001, 0xd40001, 0xd40001, 0xd40001,
+                                0xd40001, 0xd40001, 0xd40001, 0xd40001, 0xd40001};
+static u32 data_020e9338[9] = {0xd40039, 0xd4003a, 0xd4003b, 0xd4003c, 0xd4003d,
+                               0xd4003e, 0xd4003f, 0xd40040, 0xd40041};
+static u8 data_020e8534[4] = {0x38, 0x5c, 0xc8, 0x5c};
+static u32 data_020e896c[4] = {0xd4002f, 0xd40062, 0xd40063, 0xd40064};
+static u8 data_020e85a8[8] = {4, 1, 9, 0x14, 8, 2, 5, 6};
+static u32 data_020e935c[9] = {0xd4002f, 0xd40043, 0xd40049, 0xd40047, 0xd4004a,
+                               0xd40048, 0xd40054, 0xd4004b, 0xd40051};
+static Unk020ea5ccB data_020e8c1c[5] = {{0xb0, 0x85}, {0xb0, 0x19}, {0xb0, 0x34}, {0xb0, 0x4f}, {0xb0, 0x6a}};
+static u32 data_020e93cc[10] = {0xd4002f, 0xd40042, 0xd4004d, 0xd4004f, 0xd4004e,
+                                0xd40050, 0xd40045, 0xd40046, 0xd40052, 0xd40055};
+static Unk020ea5ccB data_020e8c30[5] = {{8, 0x85}, {8, 0x19}, {0x60, 0x19}, {0x60, 0x34}, {0x60, 0x4f}};
+static u32 data_020e94d0[17] = {0xd40044, 0xd40045, 0xd40046, 0xd40047, 0xd40048, 0xd40049,
+                                0xd4004a, 0xd4004b, 0xd4004c, 0xd4004d, 0xd4004e, 0xd4004f,
+                                0xd40050, 0xd40051, 0xd40052, 0xd40053, 0xd40054};
+static u8 data_020e84e8[1] = {0x12};
+static Unk020ea5ccB data_020e9380[9] = {{8, 0x85},    {8, 0x19},    {0x60, 0x19}, {0x60, 0x34}, {0x60, 0x4f},
+                                        {0x60, 0x6a}, {0xb0, 0x19}, {0xb0, 0x34}, {0xb0, 0x4f}};
+static u32 data_020e897c[4] = {0xd4002f, 0xd40065, 0xd40066, 0xd40067};
+static Unk020ea5ccB data_020e8e60[6] = {{8, 0x85}, {8, 0x19}, {0x60, 0x19}, {0x60, 0x34}, {0x60, 0x4f}, {0x60, 0x6a}};
+static Unk020ea5ccB data_020e93f4[10] = {{8, 0x85},    {8, 0x19},    {0x60, 0x19}, {0x60, 0x34}, {0x60, 0x4f},
+                                         {0x60, 0x6a}, {0xb0, 0x19}, {0xb0, 0x34}, {0xb0, 0x4f}, {0xb0, 0x6a}};
+static Unk020ea5ccB data_020e9474[11] = {{8, 0x85},    {8, 0x19},    {0x60, 0x19}, {0x60, 0x34},
+                                         {0x60, 0x4f}, {0x60, 0x6a}, {0x60, 0x85}, {0xb0, 0x19},
+                                         {0xb0, 0x34}, {0xb0, 0x4f}, {0xb0, 0x6a}};
+static u32 data_020e898c[4] = {0xd4002f, 0xd40030, 0xd40033, 0xd40038};
+static Unk020ea5ccB data_020e899c[4] = {{8, 0x85}, {8, 0x19}, {0x60, 0x19}, {0x60, 0x34}};
+static u8 data_020e8568[7] = {4, 1, 0x14, 8, 2, 5, 6};
+static u8 gMapStatIconIndices[29] = {0,    4,    0xf,  6, 6,    6,   0,    0xd, 0x13, 7,   1,   2, 3, 9, 0xc,
+                                     0x12, 0x11, 0x11, 5, 0x10, 0xa, 0x14, 0xb, 0xb,  0xe, 0xd, 8, 0, 0};
+static u32 data_020e89ac[4] = {0xd4002f, 0xd4005f, 0xd40060, 0xd40061};
+static Unk020ea5ccB data_020e8530[1] = {{0xb0, 0x85}};
+static Unk020ea5ccB data_020e87bc[3] = {{8, 0x85}, {8, 0x19}, {0x60, 0x19}};
+static MenuFilePageLayout data_020ea5c4[17] = {
+    {0, 1, {0, 0, 0}, data_020e8530, data_020e853c},   {1, 5, {0, 0, 0}, data_020e8c1c, data_020e8bcc},
+    {2, 5, {0, 0, 0}, data_020e8c30, data_020e8bf4},   {3, 11, {0, 0, 0}, data_020e9474, data_020e941c},
+    {4, 4, {0, 0, 0}, data_020e899c, data_020e895c},   {5, 10, {0, 0, 0}, data_020e93f4, data_020e93cc},
+    {6, 9, {0, 0, 0}, data_020e9380, data_020e935c},   {7, 11, {0, 0, 0}, data_020e9474, data_020e9448},
+    {8, 6, {0, 0, 0}, data_020e8e60, data_020e8e30},   {9, 4, {0, 0, 0}, data_020e899c, data_020e896c},
+    {10, 4, {0, 0, 0}, data_020e899c, data_020e897c},  {11, 3, {0, 0, 0}, data_020e878c, data_020e8bcc},
+    {12, 4, {0, 0, 0}, data_020e8c30, data_020e898c},  {13, 11, {0, 0, 0}, data_020e9474, data_020e941c},
+    {14, 11, {0, 0, 0}, data_020e94a0, data_020e9448}, {15, 3, {0, 0, 0}, data_020e87bc, data_020e8e30},
+    {16, 3, {0, 0, 0}, data_020e87bc, data_020e89ac},
+};
+static u8 data_020e84d8[1] = {6};
+static u8 data_020e84ec[1] = {0x20};
 static Unk0208eb20B data_020ea804[33] = {
     {0, 0, 0, 1},
     {data_020e8660, data_020e8560, 6, 1},
@@ -305,46 +616,6 @@ static Unk0208eb20B data_020ea804[33] = {
     {data_020e8550, data_020e8528, 3, 1},
     {data_020e85c8, data_020e8540, 4, 1},
 };
-static UnkStruct_020ea990 data_020ea990[37] = {
-    {data_020e8d70, 0, 0, 0, 0, 0, 0, 0, 0},
-    {"menu/icon_memo.dat", -20, -20, 20, 20, 0, 1, 0, 0},
-    {data_020e8d70, -20, -20, 20, 20, 0, 1, 0, 0},
-    {"menu/icon_poke2.dat", -20, -20, 20, 20, 0, 1, 0, 0},
-    {"menu/icon_config.dat", -20, -20, 20, 20, 0, 1, 0, 0},
-    {"menu/icon_save.dat", -20, -20, 20, 20, 0, 1, 0, 0},
-    {"menu/icon_return.dat", -20, -20, 20, 20, 0, 1, 0, 0},
-    {"menu/icon_mission.dat", -20, -20, 20, 20, 0, 1, 0, 0},
-    {"menu/icon_jiten.dat", -20, -20, 20, 20, 0, 1, 0, 0},
-    {"menu/icon_prize.dat", -20, -20, 20, 20, 0, 1, 0, 0},
-    {data_020e8d70, -20, -20, 20, 20, 0, 1, 0, 0},
-    {data_020e8d70, -20, -20, 20, 20, 0, 1, 0, 0},
-    {data_020e8d70, -20, -20, 20, 20, 0, 1, 0, 0},
-    {"menu/icon_bye.dat", -20, -20, 20, 20, 2, 1, 0, 0},
-    {"menu/icon_yes.dat", -20, -20, 20, 20, 0, 1, 0, 0},
-    {"menu/icon_no.dat", -20, -20, 20, 20, 0, 1, 0, 0},
-    {"menu/cursor_bigarrow.dat", -16, -24, 16, 24, 0, 0, 0, 0},
-    {"menu/cursor_bigarrowr.dat", -16, -24, 16, 24, 0, 0, 0, 0},
-    {"menu/icon_escape.dat", -16, -16, 16, 16, 1, 0, 0, 0},
-    {"menu/icon_pen.dat", -16, -16, 16, 16, 1, 0, 0, 0},
-    {"menu/icon_poke.dat", -20, -20, 20, 20, 0, 1, 0, 0},
-    {"menu/icon_modoru.dat", -16, -16, 16, 16, 1, 0, 0, 0},
-    {"menu/icon_escape2.dat", -16, -16, 16, 16, 1, 0, 0, 0},
-    {"menu/icon_pen2.dat", -16, -16, 16, 16, 1, 0, 0, 0},
-    {"menu/icon_modoru2.dat", -16, -16, 16, 16, 1, 0, 0, 0},
-    {"menu/icon_rangermark.dat", -20, -20, 20, 20, 0, 0, 0, 0},
-    {"menu/icon_rangertest.dat", -20, -20, 20, 20, 0, 0, 0, 0},
-    {"menu/icon_capturecompe.dat", -20, -20, 20, 20, 0, 0, 0, 0},
-    {"menu/icon_ringtown.dat", -20, -20, 20, 20, 0, 1, 0, 0},
-    {"menu/icon_folcity.dat", -20, -20, 20, 20, 0, 1, 0, 0},
-    {"menu/icon_samaland.dat", -20, -20, 20, 20, 0, 1, 0, 0},
-    {"menu/icon_wintown.dat", -20, -20, 20, 20, 0, 1, 0, 0},
-    {"menu/icon_yameru.dat", -20, -20, 20, 20, 0, 1, 0, 0},
-    {"menu/icon_retire.dat", -20, -20, 20, 20, 0, 1, 0, 0},
-    {"menu/icon_tukau.dat", -40, -20, 40, 20, 2, 1, 0, 0},
-    {data_020e8e18, -24, -20, 24, 20, 2, 1, 0, 0},
-    {data_020e8e18, -24, -20, 24, 20, 2, 1, 0, 0},
-};
-MenuMgr *data_020f4724;
 
 struct Unk0208b920A {
     s32 mUnk_00;
@@ -1473,17 +1744,13 @@ void func_0208e1d4(ZukanIcon *a, s32 b, s32 c, s32 d, signed char e) {
 
 inline CursorObjBase::~CursorObjBase() {}
 
-CursorObjBase *func_0208e19c(CursorObjBase *a) {
-    TouchShadowObj *p = a->mUnk_80;
+WhitePaletteCursorObj::~WhitePaletteCursorObj() {
+    TouchShadowObj *p = mCursorObj.mUnk_80;
     if (p != 0) {
         delete p;
-        a->mUnk_80 = 0;
+        mCursorObj.mUnk_80 = 0;
     }
-    a->CursorObjBase::~CursorObjBase();
-    return a;
 }
-
-TouchShadowObj::~TouchShadowObj() {}
 
 void SetCursorObjAnim(CursorObjBase *cursor, s32 animId) {
     SetObjAnim(cursor, animId);
@@ -5764,15 +6031,12 @@ MenuSetUpBase::MenuSetUpBase(const Unk020737c8D &a)
 
 MenuSetUpBase::~MenuSetUpBase() {
     s32 i;
-    CursorObjBase *p;
+    WhitePaletteCursorObj *p;
     Obj *q;
     for (i = 0; i < 5; i++) {
         p = mButtonObjs[i];
         if (p != 0) {
-            if (p != 0) {
-                func_0208e19c(p);
-                ::operator delete(p);
-            }
+            delete p;
             mButtonObjs[i] = 0;
         }
     }
@@ -5835,20 +6099,20 @@ s32 MenuSetUpBase::UpdateSetUpButtons() {
                         }
                         SetMessageWindowStyleSetting(b);
                         PrintButtonLabels();
-                        func_0208df44(mButtonObjs[3], 2, 2, 3, 0, 0);
+                        func_0208df44(&mButtonObjs[3]->mCursorObj, 2, 2, 3, 0, 0);
                         break;
                     case 4:
                         mUnk_0004.Play(30);
                         mInputStep = 1;
                         mUnk_0014.mUnk_08 = 24;
                         mUnk_0014.mUnk_0a = -32;
-                        func_0208df44(mButtonObjs[4], 2, 2, 1, 0, 0);
+                        func_0208df44(&mButtonObjs[4]->mCursorObj, 2, 2, 1, 0, 0);
                         break;
                 }
             }
             break;
         case 1:
-            if (mButtonObjs[4]->mPressTimer == 0) {
+            if (mButtonObjs[4]->mCursorObj.mPressTimer == 0) {
                 StartMenuClose();
                 mInputStep = 2;
             }
@@ -5965,7 +6229,7 @@ void MenuSetUpBase::PrintButtonLabels() {
         ClearTextBuffer(&mTextPrinter);
         PrintTextCentered(&mTextPrinter, e);
         DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
-        w = ((k + 20) << 5) + mButtonObjs[0]->mCharsVram->mBlock->mStart;
+        w = ((k + 20) << 5) + mButtonObjs[0]->mCursorObj.mCharsVram->mBlock->mStart;
         if (mBgIndex == 2) {
             QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) mTextPrinter.mPixels, w,
                               mTextPrinter.mPixelsSize);
@@ -6004,8 +6268,8 @@ void MenuSetUpBase::CreateButtons() {
     s32 h = TOUCH_AREA_AT_OBJ;
     s32 j = TOUCH_AREA_AT_OBJ;
     s32 k = 0;
-    CursorObjBase **q;
-    CursorObjBase *p;
+    WhitePaletteCursorObj **q;
+    WhitePaletteCursorObj *p;
     u8 *r;
     u8 v;
     if (mButtonFile == 0) {
@@ -6017,45 +6281,45 @@ void MenuSetUpBase::CreateButtons() {
         DC_FlushRange(mButtonFile, GetFileDataSize(&d));
         LoadDataFileData(&c, mButtonFile, GetFileDataSize(&d));
         r = GetDataFileEntry(&c, 0);
-        p = &(new WhitePaletteCursorObj(mObjFlags | 0x800))->mCursorObj;
+        p = new WhitePaletteCursorObj(mObjFlags | 0x800);
         q = &mButtonObjs[0];
         *q = p;
-        func_0208e074(*q, r, 2, 2, 4, 1, 0);
-        func_0208e020(*q, 0);
-        SetCursorObjAnim(*q, 3);
-        func_0208e140(*q, 102, 56);
-        func_0208df64(*q, 2, 2, 10);
-        SetTouchObjArea(*q, 1, -2, -2, 34, 18);
+        func_0208e074(&(*q)->mCursorObj, r, 2, 2, 4, 1, 0);
+        func_0208e020(&(*q)->mCursorObj, 0);
+        SetCursorObjAnim(&(*q)->mCursorObj, 3);
+        func_0208e140(&(*q)->mCursorObj, 102, 56);
+        func_0208df64(&(*q)->mCursorObj, 2, 2, 10);
+        SetTouchObjArea(&(*q)->mCursorObj, 1, -2, -2, 34, 18);
         i = 1;
-        (*q)->mTouchEnabled = i;
+        (*q)->mCursorObj.mTouchEnabled = i;
         for (; i < 5; i++) {
-            p = &(new WhitePaletteCursorObj(*mButtonObjs[0]))->mCursorObj;
+            p = new WhitePaletteCursorObj(mButtonObjs[0]->mCursorObj);
             mButtonObjs[i] = p;
             q = &mButtonObjs[i];
-            func_0208e020(*q, 0);
+            func_0208e020(&(*q)->mCursorObj, 0);
             if (i < 3) {
-                SetCursorObjAnim(*q, i + 3);
+                SetCursorObjAnim(&(*q)->mCursorObj, i + 3);
             } else {
-                SetCursorObjAnim(*q, i + 5);
+                SetCursorObjAnim(&(*q)->mCursorObj, i + 5);
             }
-            (*q)->mTouchEnabled = e;
+            (*q)->mCursorObj.mTouchEnabled = e;
             if (i < 3) {
-                func_0208df64(*q, 2, 2, 10);
-                func_0208e140(*q, i * 45 + 102, 56);
-                SetTouchObjArea(*q, f, g, g, 34, 18);
+                func_0208df64(&(*q)->mCursorObj, 2, 2, 10);
+                func_0208e140(&(*q)->mCursorObj, i * 45 + 102, 56);
+                SetTouchObjArea(&(*q)->mCursorObj, f, g, g, 34, 18);
             } else {
-                func_0208df64(*q, 2, 2, 11);
+                func_0208df64(&(*q)->mCursorObj, 2, 2, 11);
                 if (i == 3) {
-                    func_0208e140(*q, 102, 90);
-                    SetTouchObjArea(*q, h, g, g, 66, 18);
+                    func_0208e140(&(*q)->mCursorObj, 102, 90);
+                    SetTouchObjArea(&(*q)->mCursorObj, h, g, g, 66, 18);
                 } else if (i == 4) {
-                    func_0208e140(*q, 170, 120);
-                    SetTouchObjArea(*q, j, g, g, 66, 18);
+                    func_0208e140(&(*q)->mCursorObj, 170, 120);
+                    SetTouchObjArea(&(*q)->mCursorObj, j, g, g, 66, 18);
                 }
             }
         }
         for (i = 0; i < 2; i++) {
-            mMarkObjs[i] = new (::operator new(0x4c)) Obj(*mButtonObjs[0]);
+            mMarkObjs[i] = new (::operator new(0x4c)) Obj(mButtonObjs[0]->mCursorObj);
             SetObjParked(mMarkObjs[i], k);
             SetObjAnim(mMarkObjs[i], i * 2);
             SetObjPosition(mMarkObjs[i], 21, i * 34 + 59);
@@ -6077,11 +6341,11 @@ void MenuSetUpBase::CreateButtons() {
 
 void SetSetUpButtonPressed(MenuSetUpBase *menu, s32 button, s32 pressed) {
     if (pressed != 0) {
-        func_0208df44(menu->mButtonObjs[button], 2, 2, 3, 1, 1);
+        func_0208df44(&menu->mButtonObjs[button]->mCursorObj, 2, 2, 3, 1, 1);
     } else {
-        func_0208df3c(menu->mButtonObjs[button], 0);
-        ClearCursorObjRestorePaletteOffset(menu->mButtonObjs[button]);
-        func_0208df34(menu->mButtonObjs[button], 0);
+        func_0208df3c(&menu->mButtonObjs[button]->mCursorObj, 0);
+        ClearCursorObjRestorePaletteOffset(&menu->mButtonObjs[button]->mCursorObj);
+        func_0208df34(&menu->mButtonObjs[button]->mCursorObj, 0);
     }
 }
 
@@ -6089,7 +6353,7 @@ s32 MenuSetUpBase::GetMenuPick(s32 a, s32 b) {
     s32 i;
     if ((GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) {
         for (i = 0; i < 5; i++) {
-            if (IsPointInTouchArea(mButtonObjs[i], a, b) != 0) {
+            if (IsPointInTouchArea(&mButtonObjs[i]->mCursorObj, a, b) != 0) {
                 return i;
             }
         }
@@ -8427,12 +8691,9 @@ MenuFile::~MenuFile() {
     func_0207018c(data_020f4724, 1);
     func_020701e4(data_020f4724);
     for (i = 0; i < 3; i++) {
-        CursorObjBase *p = mCursors[i];
+        WhitePaletteCursorObj *p = mCursors[i];
         if (p != 0) {
-            if (p != 0) {
-                func_0208e19c(p);
-                ::operator delete(p);
-            }
+            delete p;
             mCursors[i] = 0;
         }
     }
@@ -8649,14 +8910,14 @@ s32 MenuFile::GetTouchedFileCursor() {
     if ((mArrowHeld == 0 && (GetPressedKeys(&gInputMgr->mInput) & 0x4000)) ||
         (mArrowHeld != 0 && (GetHeldKeys(&gInputMgr->mInput) & 0x4000))) {
         for (i = 0; i < 2; i++) {
-            if (IsPointInTouchArea(mCursors[i], a, b)) {
+            if (IsPointInTouchArea(&mCursors[i]->mCursorObj, a, b)) {
                 mArrowHeld = 1;
                 return i;
             }
         }
         mArrowHeld = 0;
     }
-    if ((GetPressedKeys(&gInputMgr->mInput) & 0x4000) && IsPointInTouchArea(mCursors[2], a, b)) {
+    if ((GetPressedKeys(&gInputMgr->mInput) & 0x4000) && IsPointInTouchArea(&mCursors[2]->mCursorObj, a, b)) {
         return 2;
     }
     return -1;
@@ -8704,7 +8965,7 @@ void MenuFile::LoadFileScreen() {
     u8 *t;
     s32 i;
     ZukanIcon *q;
-    CursorObjBase *a;
+    WhitePaletteCursorObj *a;
     ClearDataFile(&u);
     InitFile(&f);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1600;
@@ -8787,20 +9048,20 @@ void MenuFile::LoadFileScreen() {
     DC_FlushRange(mArrowFile, GetFileDataSize(&f));
     LoadDataFileData(&u, mArrowFile, GetFileDataSize(&f));
     t = GetDataFileEntry(&u, 0);
-    a = (CursorObjBase *) new WhitePaletteCursorObj(0x800);
+    a = new WhitePaletteCursorObj(0x800);
     mCursors[0] = a;
-    func_0208e040(mCursors[0], t, 0, -2, 2, 1, 1);
-    SetCursorObjAnim(mCursors[0], 0);
-    SetTouchObjArea(mCursors[0], TOUCH_AREA_AT_OBJ, 0, 0, 0x26, 0x14);
+    func_0208e040(&mCursors[0]->mCursorObj, t, 0, -2, 2, 1, 1);
+    SetCursorObjAnim(&mCursors[0]->mCursorObj, 0);
+    SetTouchObjArea(&mCursors[0]->mCursorObj, TOUCH_AREA_AT_OBJ, 0, 0, 0x26, 0x14);
     for (i = 1; i < 3; i++) {
-        a = (CursorObjBase *) new WhitePaletteCursorObj(*mCursors[0]);
+        a = new WhitePaletteCursorObj(mCursors[0]->mCursorObj);
         mCursors[i] = a;
-        SetCursorObjAnim(mCursors[i], i * 2);
+        SetCursorObjAnim(&mCursors[i]->mCursorObj, i * 2);
         if (i == 2) {
-            SetTouchObjArea(mCursors[i], TOUCH_AREA_ON_SCREEN, 8, 32, 0xa0, 0x8e);
+            SetTouchObjArea(&mCursors[i]->mCursorObj, TOUCH_AREA_ON_SCREEN, 8, 32, 0xa0, 0x8e);
         } else if (i == 1) {
-            SetTouchObjArea(mCursors[i], TOUCH_AREA_AT_OBJ, 0, 0, 0x26, 0x14);
-            func_0208df64(mCursors[i], 0, 2, -1);
+            SetTouchObjArea(&mCursors[i]->mCursorObj, TOUCH_AREA_AT_OBJ, 0, 0, 0x26, 0x14);
+            func_0208df64(&mCursors[i]->mCursorObj, 0, 2, -1);
         }
     }
     RefreshFileListMarks();
@@ -9049,7 +9310,7 @@ void MenuFile::UpdateFileListInput() {
         switch (a) {
             case 0:
             case 3:
-                func_0208df44(mCursors[0], 0, -2, 1, 0, 0);
+                func_0208df44(&mCursors[0]->mCursorObj, 0, -2, 1, 0, 0);
                 ScrollFileList(-1);
                 PrintFileRows();
                 mUnk_0004.Play(34);
@@ -9064,7 +9325,7 @@ void MenuFile::UpdateFileListInput() {
                 break;
             case 1:
             case 4:
-                func_0208df44(mCursors[1], 0, 2, 1, 0, 0);
+                func_0208df44(&mCursors[1]->mCursorObj, 0, 2, 1, 0, 0);
                 ScrollFileList(1);
                 PrintFileRows();
                 mUnk_0004.Play(33);
@@ -9082,8 +9343,8 @@ void MenuFile::UpdateFileListInput() {
                 mDetailMovesRemaining = 2;
                 if (mRow != n && mListEntries[mScroll + n] != 0) {
                     mRow = n;
-                    func_0208df44(mCursors[2], 0, 0, 1, 0, 0);
-                    func_0208e140(mCursors[2], 32, mRow * 16 + 32);
+                    func_0208df44(&mCursors[2]->mCursorObj, 0, 0, 1, 0, 0);
+                    func_0208e140(&mCursors[2]->mCursorObj, 32, mRow * 16 + 32);
                     if (mDetailMovesRemaining != 0) {
                         StartDetailSlide(1);
                     } else {
@@ -9098,18 +9359,18 @@ void MenuFile::UpdateFileListInput() {
                     if (mDetailMovesRemaining != 0) {
                         mDetailMovesRemaining--;
                     }
-                    func_0208df44(mCursors[0], 0, -2, 1, 0, 0);
+                    func_0208df44(&mCursors[0]->mCursorObj, 0, -2, 1, 0, 0);
                 } else if (mRepeatedKeys & 0x80) {
                     n = mRow + 1;
                     if (mDetailMovesRemaining != 0) {
                         mDetailMovesRemaining--;
                     }
-                    func_0208df44(mCursors[1], 0, 2, 1, 0, 0);
+                    func_0208df44(&mCursors[1]->mCursorObj, 0, 2, 1, 0, 0);
                 }
                 if (mRow != n && mListEntries[mScroll + n] != 0) {
                     mRow = n;
-                    func_0208df44(mCursors[2], 0, 0, 1, 0, 0);
-                    func_0208e140(mCursors[2], 32, mRow * 16 + 32);
+                    func_0208df44(&mCursors[2]->mCursorObj, 0, 0, 1, 0, 0);
+                    func_0208e140(&mCursors[2]->mCursorObj, 32, mRow * 16 + 32);
                     if (mDetailMovesRemaining != 0) {
                         StartDetailSlide(1);
                     } else {
@@ -9119,7 +9380,7 @@ void MenuFile::UpdateFileListInput() {
                 }
                 break;
             case 7:
-                func_0208df44(mCursors[0], 0, -2, 1, 0, 0);
+                func_0208df44(&mCursors[0]->mCursorObj, 0, -2, 1, 0, 0);
                 ScrollFileList(-7);
                 mRow = 0;
                 PrintFileRows();
@@ -9134,7 +9395,7 @@ void MenuFile::UpdateFileListInput() {
                 }
                 break;
             case 6:
-                func_0208df44(mCursors[1], 0, 2, 1, 0, 0);
+                func_0208df44(&mCursors[1]->mCursorObj, 0, 2, 1, 0, 0);
                 ScrollFileList(7);
                 for (mRow = 6; mRow != 0; mRow--) {
                     if (mListEntries[mScroll + mRow] != 0) {
@@ -10104,33 +10365,33 @@ void MenuFile::RefreshFileListMarks() {
     u16 h;
     if ((mPage == 1 || mPage == 11) && (mNextPage == 1 || mNextPage == 11)) {
         if (mScroll != 0) {
-            func_0208e140(mCursors[0], 64, 9);
-            func_0208e020(mCursors[0], 0);
-            mCursors[0]->mTouchEnabled = 1;
+            func_0208e140(&mCursors[0]->mCursorObj, 64, 9);
+            func_0208e020(&mCursors[0]->mCursorObj, 0);
+            mCursors[0]->mCursorObj.mTouchEnabled = 1;
         } else {
-            func_0208e020(mCursors[0], 1);
-            mCursors[0]->mTouchEnabled = 0;
+            func_0208e020(&mCursors[0]->mCursorObj, 1);
+            mCursors[0]->mCursorObj.mTouchEnabled = 0;
         }
         if (mListCount > mScroll + 7) {
-            func_0208e140(mCursors[1], 64, 143);
-            func_0208e020(mCursors[1], 0);
-            mCursors[1]->mTouchEnabled = 1;
+            func_0208e140(&mCursors[1]->mCursorObj, 64, 143);
+            func_0208e020(&mCursors[1]->mCursorObj, 0);
+            mCursors[1]->mCursorObj.mTouchEnabled = 1;
         } else {
-            func_0208e020(mCursors[1], 1);
-            mCursors[1]->mTouchEnabled = 0;
+            func_0208e020(&mCursors[1]->mCursorObj, 1);
+            mCursors[1]->mCursorObj.mTouchEnabled = 0;
         }
         n = mRow;
         if (mListEntries[mScroll + n] != 0) {
-            func_0208e140(mCursors[2], 32, n * 16 + 32);
-            func_0208e020(mCursors[2], 0);
-            mCursors[2]->mTouchEnabled = 1;
+            func_0208e140(&mCursors[2]->mCursorObj, 32, n * 16 + 32);
+            func_0208e020(&mCursors[2]->mCursorObj, 0);
+            mCursors[2]->mCursorObj.mTouchEnabled = 1;
         } else {
-            func_0208e020(mCursors[2], 1);
+            func_0208e020(&mCursors[2]->mCursorObj, 1);
         }
     } else {
         for (i = 0, k = 0; i < 3; i++) {
-            func_0208e020(mCursors[i], 1);
-            mCursors[i]->mTouchEnabled = k;
+            func_0208e020(&mCursors[i]->mCursorObj, 1);
+            mCursors[i]->mCursorObj.mTouchEnabled = k;
         }
     }
     for (i = 0, j = 0; i < 7; i++) {
@@ -13414,22 +13675,16 @@ MenuClearChecker::MenuClearChecker(const Unk020737c8D &a)
 
 MenuClearChecker::~MenuClearChecker() {
     s32 i;
-    CursorObjBase *p;
+    WhitePaletteCursorObj *p;
 
     p = mCloseButton;
     if (p != 0) {
-        if (p != 0) {
-            func_0208e19c(p);
-            ::operator delete(p);
-        }
+        delete p;
     }
     for (i = 0; i < 4; i++) {
         p = mRowObjs[i];
         if (p != 0) {
-            if (p != 0) {
-                func_0208e19c(p);
-                ::operator delete(p);
-            }
+            delete p;
         }
     }
     if (mRecord1IconFile != 0) {
@@ -13491,10 +13746,10 @@ s32 MenuClearChecker::UpdateMenu() {
             func_0208dc20(&mScrollBar, a, b);
             if (mRowsMoving == 1) {
                 for (i = 0; i < 4; i++) {
-                    if (mRowObjs[i]->mUnk_7c != 0) {
+                    if (mRowObjs[i]->mCursorObj.mUnk_7c != 0) {
                         break;
                     }
-                    if (mRowObjs[i]->mUnk_7b != 0) {
+                    if (mRowObjs[i]->mCursorObj.mUnk_7b != 0) {
                         break;
                     }
                 }
@@ -13516,22 +13771,22 @@ s32 MenuClearChecker::UpdateMenu() {
                             for (i = 0; i < 4; i++) {
                                 v1 = mScroll + i;
                                 PrintClearCheckerValue(this, v1 % 4, (signed char) v1);
-                                func_0208e020(mRowObjs[(mScroll + i) % 4], f1);
-                                t1 = GetObjX(mRowObjs[0]);
-                                func_0208e140(mRowObjs[(mScroll + i) % 4], t1, i * 48 + 64);
-                                u1 = GetObjX(mRowObjs[i]);
-                                func_0208e468(mRowObjs[(mScroll + i) % 4], u1, (i - 1) * 48 + 64, h1, 16);
+                                func_0208e020(&mRowObjs[(mScroll + i) % 4]->mCursorObj, f1);
+                                t1 = GetObjX(&mRowObjs[0]->mCursorObj);
+                                func_0208e140(&mRowObjs[(mScroll + i) % 4]->mCursorObj, t1, i * 48 + 64);
+                                u1 = GetObjX(&mRowObjs[i]->mCursorObj);
+                                func_0208e468(&mRowObjs[(mScroll + i) % 4]->mCursorObj, u1, (i - 1) * 48 + 64, h1, 16);
                             }
                         } else {
                             PrintClearCheckerValue(this, r, (signed char) e);
-                            t2 = GetObjX(mRowObjs[0]);
-                            func_0208e140(mRowObjs[r], (s16) t2, 0xd0);
+                            t2 = GetObjX(&mRowObjs[0]->mCursorObj);
+                            func_0208e140(&mRowObjs[r]->mCursorObj, (s16) t2, 0xd0);
                             f2 = 0;
                             h2 = 0;
                             for (i = 0; i < 4; i++) {
-                                t2 = GetObjX(mRowObjs[i]);
-                                func_0208e468(mRowObjs[(mScroll + i) % 4], t2, (i - 1) * 48 + 64, f2, 16);
-                                func_0208e020(mRowObjs[(mScroll + i) % 4], h2);
+                                t2 = GetObjX(&mRowObjs[i]->mCursorObj);
+                                func_0208e468(&mRowObjs[(mScroll + i) % 4]->mCursorObj, t2, (i - 1) * 48 + 64, f2, 16);
+                                func_0208e020(&mRowObjs[(mScroll + i) % 4]->mCursorObj, h2);
                             }
                         }
                         StartClearCheckerScroll(this, 2);
@@ -13544,22 +13799,23 @@ s32 MenuClearChecker::UpdateMenu() {
                             for (i = 0; i < 4; i++) {
                                 v2 = mScroll + i;
                                 PrintClearCheckerValue(this, v2 % 4, (signed char) v2);
-                                func_0208e020(mRowObjs[(mScroll + i) % 4], f3);
-                                t3 = GetObjX(mRowObjs[0]);
-                                func_0208e140(mRowObjs[(mScroll + i) % 4], t3, (i - 1) * 48 + 64);
-                                u3 = GetObjX(mRowObjs[i]);
-                                func_0208e468(mRowObjs[(mScroll + i) % 4], u3, i * 48 + 64, h3, 16);
+                                func_0208e020(&mRowObjs[(mScroll + i) % 4]->mCursorObj, f3);
+                                t3 = GetObjX(&mRowObjs[0]->mCursorObj);
+                                func_0208e140(&mRowObjs[(mScroll + i) % 4]->mCursorObj, t3, (i - 1) * 48 + 64);
+                                u3 = GetObjX(&mRowObjs[i]->mCursorObj);
+                                func_0208e468(&mRowObjs[(mScroll + i) % 4]->mCursorObj, u3, i * 48 + 64, h3, 16);
                             }
                         } else {
                             PrintClearCheckerValue(this, r, (signed char) (d - 1));
-                            t4 = GetObjX(mRowObjs[0]);
-                            func_0208e140(mRowObjs[r], (s16) t4, 16);
+                            t4 = GetObjX(&mRowObjs[0]->mCursorObj);
+                            func_0208e140(&mRowObjs[r]->mCursorObj, (s16) t4, 16);
                             f4 = 0;
                             h4 = 0;
                             for (i = 0; i < 4; i++) {
-                                t4 = GetObjX(mRowObjs[i]);
-                                func_0208e468(mRowObjs[(mScroll + i) % 4], t4, ((i + 1) % 4) * 48 + 64, f4, 16);
-                                func_0208e020(mRowObjs[(mScroll + i) % 4], h4);
+                                t4 = GetObjX(&mRowObjs[i]->mCursorObj);
+                                func_0208e468(&mRowObjs[(mScroll + i) % 4]->mCursorObj, t4, ((i + 1) % 4) * 48 + 64, f4,
+                                              16);
+                                func_0208e020(&mRowObjs[(mScroll + i) % 4]->mCursorObj, h4);
                             }
                             mScroll = mScroll - 1;
                         }
@@ -13573,7 +13829,7 @@ s32 MenuClearChecker::UpdateMenu() {
             }
             if (IsClearCheckerCloseChosen(a, b)) {
                 mUnk_0004.Play(0x20);
-                func_0208df44(mCloseButton, 0, 1, 1, 0, 0);
+                func_0208df44(&mCloseButton->mCursorObj, 0, 1, 1, 0, 0);
                 mTitleIcon.mUnk_0e4c = 4;
                 mTitleIcon.mUnk_0e50 = 8;
                 mTitleIcon.mUnk_0e52 = 0;
@@ -13581,7 +13837,7 @@ s32 MenuClearChecker::UpdateMenu() {
             }
             break;
         case 3:
-            if (mCloseButton->mPressTimer == 0) {
+            if (mCloseButton->mCursorObj.mPressTimer == 0) {
                 StartMenuClose();
             }
             break;
@@ -13613,7 +13869,7 @@ s32 MenuClearChecker::IsMenuCloseDone() {
 
 int MenuClearChecker::IsClearCheckerCloseChosen(int a, int b) {
     if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
-        if (IsPointInTouchArea(mCloseButton, a, b)) {
+        if (IsPointInTouchArea(&mCloseButton->mCursorObj, a, b)) {
             return 1;
         }
     } else {
@@ -13725,8 +13981,8 @@ void LoadClearCheckerIcons(MenuClearChecker *a) {
     DataFile u;
     CompressibleFile f;
     u8 *t;
-    CursorObjBase *p;
-    CursorObjBase *q;
+    WhitePaletteCursorObj *p;
+    WhitePaletteCursorObj *q;
     s32 i;
     ClearDataFile(&u);
     InitFile(&f);
@@ -13737,13 +13993,13 @@ void LoadClearCheckerIcons(MenuClearChecker *a) {
         DC_FlushRange(a->mRecord2IconFile, GetFileDataSize(&f));
         LoadDataFileData(&u, a->mRecord2IconFile, GetFileDataSize(&f));
         t = GetDataFileEntry(&u, 0);
-        p = (CursorObjBase *) new WhitePaletteCursorObj(0x800);
+        p = new WhitePaletteCursorObj(0x800);
         a->mCloseButton = p;
-        func_0208e074(a->mCloseButton, t, 0, 1, 2, 1, 1);
-        func_0208e140(a->mCloseButton, 204, 24);
-        SetCursorObjAnim(a->mCloseButton, 0);
-        SetTouchObjArea(a->mCloseButton, TOUCH_AREA_AT_OBJ, -32, -12, 32, 8);
-        a->mCloseButton->mTouchEnabled = 1;
+        func_0208e074(&a->mCloseButton->mCursorObj, t, 0, 1, 2, 1, 1);
+        func_0208e140(&a->mCloseButton->mCursorObj, 204, 24);
+        SetCursorObjAnim(&a->mCloseButton->mCursorObj, 0);
+        SetTouchObjArea(&a->mCloseButton->mCursorObj, TOUCH_AREA_AT_OBJ, -32, -12, 32, 8);
+        a->mCloseButton->mCursorObj.mTouchEnabled = 1;
     }
     if (a->mRecord1IconFile == 0) {
         OpenCompressibleFile(&f, "menu/icon_record1.dat");
@@ -13752,18 +14008,18 @@ void LoadClearCheckerIcons(MenuClearChecker *a) {
         DC_FlushRange(a->mRecord1IconFile, GetFileDataSize(&f));
         LoadDataFileData(&u, a->mRecord1IconFile, GetFileDataSize(&f));
         t = GetDataFileEntry(&u, 0);
-        p = (CursorObjBase *) new WhitePaletteCursorObj(0x800);
+        p = new WhitePaletteCursorObj(0x800);
         a->mRowObjs[0] = p;
-        func_0208e074(a->mRowObjs[0], t, 0, 0, 2, 1, 0);
-        func_0208e140(a->mRowObjs[0], 112, 64);
-        SetCursorObjAnim(a->mRowObjs[0], 0);
-        SetCursorObjPriority(a->mRowObjs[0], 1, 1);
+        func_0208e074(&a->mRowObjs[0]->mCursorObj, t, 0, 0, 2, 1, 0);
+        func_0208e140(&a->mRowObjs[0]->mCursorObj, 112, 64);
+        SetCursorObjAnim(&a->mRowObjs[0]->mCursorObj, 0);
+        SetCursorObjPriority(&a->mRowObjs[0]->mCursorObj, 1, 1);
         PrintClearCheckerValue(a, 0, 0);
         for (i = 1; i < 4; i++) {
-            q = (CursorObjBase *) new WhitePaletteCursorObj(*a->mRowObjs[0]);
+            q = new WhitePaletteCursorObj(a->mRowObjs[0]->mCursorObj);
             a->mRowObjs[i] = q;
-            func_0208e140(a->mRowObjs[i], 112, i * 48 + 64);
-            SetCursorObjAnim(a->mRowObjs[i], i);
+            func_0208e140(&a->mRowObjs[i]->mCursorObj, 112, i * 48 + 64);
+            SetCursorObjAnim(&a->mRowObjs[i]->mCursorObj, i);
             PrintClearCheckerValue(a, i, i);
         }
     }
@@ -13836,7 +14092,7 @@ void PrintClearCheckerButtonLabel(MenuClearChecker *a) {
     PrintTextCentered(&a->mTextPrinter, GetKindText(gMessageTextMgr, 22, 0xd40013));
     DC_FlushRange(a->mTextPrinter.mPixels, a->mTextPrinter.mPixelsSize);
     QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) a->mTextPrinter.mPixels,
-                      a->mCloseButton->mCharsVram->mBlock->mStart + 0x480, a->mTextPrinter.mPixelsSize);
+                      a->mCloseButton->mCursorObj.mCharsVram->mBlock->mStart + 0x480, a->mTextPrinter.mPixelsSize);
 }
 
 void PrintClearCheckerValue(MenuClearChecker *a, int b, signed char c) {
@@ -13906,7 +14162,7 @@ void PrintClearCheckerValue(MenuClearChecker *a, int b, signed char c) {
     PrintTextCentered(&a->mTextPrinter, GetKindText(gMessageTextMgr, 19, data_020ea6d4[c].mTitleTextId));
     DC_FlushRange(a->mTextPrinter.mPixels, a->mTextPrinter.mPixelsSize);
     QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) a->mTextPrinter.mPixels,
-                      n + a->mRowObjs[0]->mCharsVram->mBlock->mStart, a->mTextPrinter.mPixelsSize);
+                      n + a->mRowObjs[0]->mCursorObj.mCharsVram->mBlock->mStart, a->mTextPrinter.mPixelsSize);
     b = b * 0x4c + 0x30;
     n2 = b;
     n2 <<= 5;
@@ -13919,7 +14175,7 @@ void PrintClearCheckerValue(MenuClearChecker *a, int b, signed char c) {
     PrintTextRightAligned(&a->mTextPrinter, GetKindText(gMessageTextMgr, 19, data_020ea6d4[c].mValueTextId));
     DC_FlushRange(a->mTextPrinter.mPixels, a->mTextPrinter.mPixelsSize);
     QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) a->mTextPrinter.mPixels,
-                      n2 + a->mRowObjs[0]->mCharsVram->mBlock->mStart, a->mTextPrinter.mPixelsSize);
+                      n2 + a->mRowObjs[0]->mCursorObj.mCharsVram->mBlock->mStart, a->mTextPrinter.mPixelsSize);
 }
 
 static inline BOOL IsDictionaryFileOpen(CompressibleFile *file) {
@@ -14005,16 +14261,13 @@ MenuDictionary::MenuDictionary(const Unk020737c8D &a)
 }
 
 MenuDictionary::~MenuDictionary() {
-    CursorObjBase *p;
+    WhitePaletteCursorObj *p;
     data_020f4724->mDictionaryScroll = mScroll;
     DeleteDictionaryRowButtons(this);
     DeleteDictionaryArrows(this);
     p = mCloseButton;
     if (p != 0) {
-        if (p != 0) {
-            func_0208e19c(p);
-            ::operator delete(p);
-        }
+        delete p;
     }
     if (mUnk_75ac != 0) {
         delete mUnk_75ac;
@@ -14231,7 +14484,7 @@ void LoadDictionaryPicture(MenuDictionary *a, s32 b) {
 void LoadDictionaryIcons(MenuDictionary *a) {
     DataFile u;
     CompressibleFile f;
-    CursorObjBase *p;
+    WhitePaletteCursorObj *p;
     ClearDataFile(&u);
     InitFile(&f);
     if (a->mRowButtonFile == 0) {
@@ -14259,14 +14512,14 @@ void LoadDictionaryIcons(MenuDictionary *a) {
         a->mCloseButtonObjDesc = FindDataFileEntry(&u, "standObjDesc");
     }
     if (a->mCloseButton == 0) {
-        p = (CursorObjBase *) new WhitePaletteCursorObj(0x800);
+        p = new WhitePaletteCursorObj(0x800);
         a->mCloseButton = p;
-        func_0208e074(a->mCloseButton, a->mCloseButtonObjDesc, 0, 2, 2, 1, 1);
-        func_0208e140(a->mCloseButton, 0xd7, 0x14);
-        SetCursorObjAnim(a->mCloseButton, 0);
-        SetCursorObjPriority(a->mCloseButton, 0, 1);
-        SetTouchObjArea(a->mCloseButton, TOUCH_AREA_AT_OBJ, -40, -10, 40, 10);
-        a->mCloseButton->mTouchEnabled = 1;
+        func_0208e074(&a->mCloseButton->mCursorObj, a->mCloseButtonObjDesc, 0, 2, 2, 1, 1);
+        func_0208e140(&a->mCloseButton->mCursorObj, 0xd7, 0x14);
+        SetCursorObjAnim(&a->mCloseButton->mCursorObj, 0);
+        SetCursorObjPriority(&a->mCloseButton->mCursorObj, 0, 1);
+        SetTouchObjArea(&a->mCloseButton->mCursorObj, TOUCH_AREA_AT_OBJ, -40, -10, 40, 10);
+        a->mCloseButton->mCursorObj.mTouchEnabled = 1;
     }
     PrintDictionaryButtonLabel(a);
     if (a->mArrowButtonFile == 0) {
@@ -14286,30 +14539,30 @@ void LoadDictionaryIcons(MenuDictionary *a) {
 void CreateDictionaryRowButtons(MenuDictionary *a) {
     DataFile u;
     CompressibleFile f;
-    CursorObjBase *p;
+    WhitePaletteCursorObj *p;
     Obj *q;
     s32 i;
     ClearDataFile(&u);
     InitFile(&f);
     if (a->mRowButtons[0] == 0) {
-        p = (CursorObjBase *) new WhitePaletteCursorObj(0x800);
+        p = new WhitePaletteCursorObj(0x800);
         a->mRowButtons[0] = p;
-        func_0208e074(a->mRowButtons[0], a->mRowButtonObjDesc, 0, 0, 2, 1, 0);
-        func_0208e140(a->mRowButtons[0], 0x73, 0x31);
-        SetCursorObjAnim(a->mRowButtons[0], 0);
-        SetCursorObjPriority(a->mRowButtons[0], 3, 1);
-        SetTouchObjArea(a->mRowButtons[0], TOUCH_AREA_AT_OBJ, -100, -16, 100, 16);
-        a->mRowButtons[0]->mTouchEnabled = 1;
+        func_0208e074(&a->mRowButtons[0]->mCursorObj, a->mRowButtonObjDesc, 0, 0, 2, 1, 0);
+        func_0208e140(&a->mRowButtons[0]->mCursorObj, 0x73, 0x31);
+        SetCursorObjAnim(&a->mRowButtons[0]->mCursorObj, 0);
+        SetCursorObjPriority(&a->mRowButtons[0]->mCursorObj, 3, 1);
+        SetTouchObjArea(&a->mRowButtons[0]->mCursorObj, TOUCH_AREA_AT_OBJ, -100, -16, 100, 16);
+        a->mRowButtons[0]->mCursorObj.mTouchEnabled = 1;
     }
     for (i = 1; i < 6; i++) {
         if (a->mRowButtons[i] == 0) {
-            p = (CursorObjBase *) new WhitePaletteCursorObj(*a->mRowButtons[0]);
+            p = new WhitePaletteCursorObj(a->mRowButtons[0]->mCursorObj);
             a->mRowButtons[i] = p;
-            func_0208e140(a->mRowButtons[i], 0x73, i * 30 + 0x31);
-            SetCursorObjAnim(a->mRowButtons[i], i);
-            SetCursorObjPriority(a->mRowButtons[i], 3, 1);
-            SetTouchObjArea(a->mRowButtons[i], TOUCH_AREA_AT_OBJ, -100, -16, 100, 16);
-            a->mRowButtons[i]->mTouchEnabled = 1;
+            func_0208e140(&a->mRowButtons[i]->mCursorObj, 0x73, i * 30 + 0x31);
+            SetCursorObjAnim(&a->mRowButtons[i]->mCursorObj, i);
+            SetCursorObjPriority(&a->mRowButtons[i]->mCursorObj, 3, 1);
+            SetTouchObjArea(&a->mRowButtons[i]->mCursorObj, TOUCH_AREA_AT_OBJ, -100, -16, 100, 16);
+            a->mRowButtons[i]->mCursorObj.mTouchEnabled = 1;
         }
     }
     if (a->mRowMarkObjs[0] == 0) {
@@ -14332,36 +14585,36 @@ void CreateDictionaryRowButtons(MenuDictionary *a) {
 void CreateDictionaryArrows(MenuDictionary *a) {
     DataFile g;
     CompressibleFile f;
-    CursorObjBase *p;
+    WhitePaletteCursorObj *p;
     ClearDataFile(&g);
     InitFile(&f);
     if (a->mArrowButtons[0] == 0) {
-        p = (CursorObjBase *) new WhitePaletteCursorObj(0x800);
+        p = new WhitePaletteCursorObj(0x800);
         a->mArrowButtons[0] = p;
-        func_0208e074(a->mArrowButtons[0], a->mArrowButtonObjDesc, 0, 2, 2, 1, 0);
-        func_0208df64(a->mArrowButtons[0], 0, 2, 1);
-        func_0208e140(a->mArrowButtons[0], 234, 176);
-        SetCursorObjAnim(a->mArrowButtons[0], 0);
-        SetCursorObjPriority(a->mArrowButtons[0], 0, 1);
-        SetTouchObjArea(a->mArrowButtons[0], TOUCH_AREA_AT_OBJ, -12, -8, 16, 8);
-        a->mArrowButtons[0]->mTouchEnabled = 1;
+        func_0208e074(&a->mArrowButtons[0]->mCursorObj, a->mArrowButtonObjDesc, 0, 2, 2, 1, 0);
+        func_0208df64(&a->mArrowButtons[0]->mCursorObj, 0, 2, 1);
+        func_0208e140(&a->mArrowButtons[0]->mCursorObj, 234, 176);
+        SetCursorObjAnim(&a->mArrowButtons[0]->mCursorObj, 0);
+        SetCursorObjPriority(&a->mArrowButtons[0]->mCursorObj, 0, 1);
+        SetTouchObjArea(&a->mArrowButtons[0]->mCursorObj, TOUCH_AREA_AT_OBJ, -12, -8, 16, 8);
+        a->mArrowButtons[0]->mCursorObj.mTouchEnabled = 1;
     }
     if (a->mArrowButtons[1] == 0) {
-        p = (CursorObjBase *) new WhitePaletteCursorObj(*a->mArrowButtons[0]);
+        p = new WhitePaletteCursorObj(a->mArrowButtons[0]->mCursorObj);
         a->mArrowButtons[1] = p;
-        func_0208df64(a->mArrowButtons[1], 0, 2, 3);
-        func_0208e140(a->mArrowButtons[1], 22, 176);
-        SetCursorObjAnim(a->mArrowButtons[1], 2);
-        SetCursorObjPriority(a->mArrowButtons[1], 0, 1);
-        SetTouchObjArea(a->mArrowButtons[1], TOUCH_AREA_AT_OBJ, -12, -8, 16, 8);
-        a->mArrowButtons[1]->mTouchEnabled = 1;
+        func_0208df64(&a->mArrowButtons[1]->mCursorObj, 0, 2, 3);
+        func_0208e140(&a->mArrowButtons[1]->mCursorObj, 22, 176);
+        SetCursorObjAnim(&a->mArrowButtons[1]->mCursorObj, 2);
+        SetCursorObjPriority(&a->mArrowButtons[1]->mCursorObj, 0, 1);
+        SetTouchObjArea(&a->mArrowButtons[1]->mCursorObj, TOUCH_AREA_AT_OBJ, -12, -8, 16, 8);
+        a->mArrowButtons[1]->mCursorObj.mTouchEnabled = 1;
     }
     if (a->mListIndex == 0) {
-        func_0208e140(a->mArrowButtons[0], 234, 176);
-        func_0208e140(a->mArrowButtons[1], 22, 200);
+        func_0208e140(&a->mArrowButtons[0]->mCursorObj, 234, 176);
+        func_0208e140(&a->mArrowButtons[1]->mCursorObj, 22, 200);
     } else if (a->mListIndex >= a->mEntryCount - 1) {
-        func_0208e140(a->mArrowButtons[0], 234, 200);
-        func_0208e140(a->mArrowButtons[1], 22, 176);
+        func_0208e140(&a->mArrowButtons[0]->mCursorObj, 234, 200);
+        func_0208e140(&a->mArrowButtons[1]->mCursorObj, 22, 176);
     }
     if (IsDictionaryPrintFileOpen(&f) != 0) {
         FS_CloseFile(&f);
@@ -14372,12 +14625,9 @@ void DeleteDictionaryRowButtons(MenuDictionary *a) {
     s32 i;
     for (i = 0; i < 6; i++) {
         if (a->mRowButtons[i] != 0) {
-            func_0208e448(a->mRowButtons[i], 0, 0, 0);
-            CursorObjBase *p = a->mRowButtons[i];
-            if (p != 0) {
-                func_0208e19c(p);
-                ::operator delete(p);
-            }
+            func_0208e448(&a->mRowButtons[i]->mCursorObj, 0, 0, 0);
+            WhitePaletteCursorObj *p = a->mRowButtons[i];
+            delete p;
             a->mRowButtons[i] = 0;
         }
         if (a->mRowMarkObjs[i] != 0) {
@@ -14390,12 +14640,9 @@ void DeleteDictionaryRowButtons(MenuDictionary *a) {
 void DeleteDictionaryArrows(MenuDictionary *a) {
     s32 i;
     for (i = 0; i < 2; i++) {
-        CursorObjBase *p = a->mArrowButtons[i];
+        WhitePaletteCursorObj *p = a->mArrowButtons[i];
         if (p != 0) {
-            if (p != 0) {
-                func_0208e19c(p);
-                ::operator delete(p);
-            }
+            delete p;
             a->mArrowButtons[i] = 0;
         }
     }
@@ -14712,7 +14959,7 @@ void PrintDictionaryButtonLabel(MenuDictionary *a) {
     PrintText((&a->mTextPrinter), GetKindText(gMessageTextMgr, 18, 0x00d80002));
     DC_FlushRange((&a->mTextPrinter)->mPixels, (&a->mTextPrinter)->mPixelsSize);
     QueueCallFourArgs(gCallQueue, 0x96, (s32) GX_LoadOBJ, (s32) (&a->mTextPrinter)->mPixels,
-                      a->mCloseButton->mCharsVram->mBlock->mStart + 0x400, (&a->mTextPrinter)->mPixelsSize);
+                      a->mCloseButton->mCursorObj.mCharsVram->mBlock->mStart + 0x400, (&a->mTextPrinter)->mPixelsSize);
 }
 
 void PrintDictionaryRow(MenuDictionary *a, s32 b, u16 *c) {
@@ -14774,9 +15021,9 @@ void PrintDictionaryRow(MenuDictionary *a, s32 b, u16 *c) {
     if (b != 0) {
         b = b * 46 + 88;
         s32 t = b * 32;
-        e2 = t + a->mRowButtons[0]->mCharsVram->mBlock->mStart;
+        e2 = t + a->mRowButtons[0]->mCursorObj.mCharsVram->mBlock->mStart;
     } else {
-        e2 = a->mRowButtons[0]->mCharsVram->mBlock->mStart + 0x580;
+        e2 = a->mRowButtons[0]->mCursorObj.mCharsVram->mBlock->mStart + 0x580;
     }
     QueueCallFourArgs(gCallQueue, 0x96, (s32) GX_LoadOBJ, (s32) (&a->mTextPrinter)->mPixels, e2,
                       (&a->mTextPrinter)->mPixelsSize);
@@ -14787,7 +15034,7 @@ s32 GetTouchedDictionaryRow(MenuDictionary *a, u16 b, u16 c) {
     s32 i;
     for (i = 0; i < 5; i++) {
         if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
-            if (IsPointInTouchArea(a->mRowButtons[(a->mScroll + i) % 6], b, c)) {
+            if (IsPointInTouchArea(&a->mRowButtons[(a->mScroll + i) % 6]->mCursorObj, b, c)) {
                 d = i;
             }
         }
@@ -14797,7 +15044,7 @@ s32 GetTouchedDictionaryRow(MenuDictionary *a, u16 b, u16 c) {
 
 s32 IsDictionaryCloseChosen(MenuDictionary *a, u16 b, u16 c) {
     if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
-        if (IsPointInTouchArea(a->mCloseButton, b, c)) {
+        if (IsPointInTouchArea(&a->mCloseButton->mCursorObj, b, c)) {
             return 1;
         }
     } else {
@@ -14818,7 +15065,7 @@ s32 GetDictionaryArrowInput(MenuDictionary *a, u16 b, u16 c) {
     if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
         for (i = 0; i < 2; i++) {
             if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
-                if (IsPointInTouchArea(a->mArrowButtons[i], b, c)) {
+                if (IsPointInTouchArea(&a->mArrowButtons[i]->mCursorObj, b, c)) {
                     d = i;
                 }
             }
@@ -14851,12 +15098,12 @@ s32 MenuDictionary::UpdateDictionaryList(u16 a, u16 b) {
                 m = (k + i) % 6;
                 PrintDictionaryRow(this, m,
                                    GetKindText(gMessageTextMgr, 18, mEntries[mListEntries[mScroll + i]].mTitleTextId));
-                func_0208e020(mRowButtons[m], 0);
-                func_0208e140(mRowButtons[m], GetObjX(mRowButtons[0]), i * 30 + 49);
+                func_0208e020(&mRowButtons[m]->mCursorObj, 0);
+                func_0208e140(&mRowButtons[m]->mCursorObj, GetObjX(&mRowButtons[0]->mCursorObj), i * 30 + 49);
                 SetObjParked(mRowMarkObjs[m],
                              IsDictionaryEntryUnread(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0],
                                                      mListEntries[mScroll + i]) == 0);
-                func_0208e448(mRowButtons[m], mRowMarkObjs[m], -93, 0);
+                func_0208e448(&mRowButtons[m]->mCursorObj, mRowMarkObjs[m], -93, 0);
             }
             if (mEntryCount > 5) {
                 func_0208dc04(&mScrollBar, mEntryCount - 5, mScroll);
@@ -14882,10 +15129,10 @@ s32 MenuDictionary::UpdateDictionaryList(u16 a, u16 b) {
             func_0208dc20(&mScrollBar, a, b);
             if (mRowsMoving == 1) {
                 for (i = 0; i < 6; i++) {
-                    if (mRowButtons[i]->mUnk_7c != 0) {
+                    if (mRowButtons[i]->mCursorObj.mUnk_7c != 0) {
                         break;
                     }
-                    if (mRowButtons[i]->mUnk_7b != 0) {
+                    if (mRowButtons[i]->mCursorObj.mUnk_7b != 0) {
                         break;
                     }
                 }
@@ -14906,14 +15153,16 @@ s32 MenuDictionary::UpdateDictionaryList(u16 a, u16 b) {
                                 PrintDictionaryRow(
                                     this, m,
                                     GetKindText(gMessageTextMgr, 18, mEntries[mListEntries[mScroll + i]].mTitleTextId));
-                                func_0208e020(mRowButtons[m], 0);
-                                func_0208e140(mRowButtons[m], GetObjX(mRowButtons[0]), i * 30 + 49);
-                                func_0208e468(mRowButtons[m], GetObjX(mRowButtons[i]), (i - 1) * 30 + 49, 0, 10);
+                                func_0208e020(&mRowButtons[m]->mCursorObj, 0);
+                                func_0208e140(&mRowButtons[m]->mCursorObj, GetObjX(&mRowButtons[0]->mCursorObj),
+                                              i * 30 + 49);
+                                func_0208e468(&mRowButtons[m]->mCursorObj, GetObjX(&mRowButtons[i]->mCursorObj),
+                                              (i - 1) * 30 + 49, 0, 10);
                                 SetObjParked(mRowMarkObjs[m],
                                              IsDictionaryEntryUnread(gGameData->mPlayerRecords +
                                                                          gGameData->mPlayerRecordIndices[0],
                                                                      mListEntries[mScroll + i]) == 0);
-                                func_0208e448(mRowButtons[m], mRowMarkObjs[m], -93, 0);
+                                func_0208e448(&mRowButtons[m]->mCursorObj, mRowMarkObjs[m], -93, 0);
                             }
                         } else {
                             PrintDictionaryRow(
@@ -14922,18 +15171,19 @@ s32 MenuDictionary::UpdateDictionaryList(u16 a, u16 b) {
                                 mRowMarkObjs[n],
                                 IsDictionaryEntryUnread(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0],
                                                         mListEntries[mScroll + 5]) == 0);
-                            func_0208e140(mRowButtons[n], (s16) GetObjX(mRowButtons[0]), 199);
+                            func_0208e140(&mRowButtons[n]->mCursorObj, (s16) GetObjX(&mRowButtons[0]->mCursorObj), 199);
                             for (i = 0; i < 6; i++) {
                                 m = (mScroll + i) % 6;
-                                func_0208e468(mRowButtons[m], GetDictionaryRowButtonX(mRowButtons[i]),
-                                              (i - 1) * 30 + 49, 0, 10);
-                                func_0208e020(mRowButtons[m], 0);
+                                func_0208e468(&mRowButtons[m]->mCursorObj,
+                                              GetDictionaryRowButtonX(&mRowButtons[i]->mCursorObj), (i - 1) * 30 + 49,
+                                              0, 10);
+                                func_0208e020(&mRowButtons[m]->mCursorObj, 0);
                                 if (n != m) {
                                     SetObjParked(mRowMarkObjs[m],
                                                  IsDictionaryEntryUnread(gGameData->mPlayerRecords +
                                                                              gGameData->mPlayerRecordIndices[0],
                                                                          mListEntries[mScroll + i]) == 0);
-                                    func_0208e448(mRowButtons[m], mRowMarkObjs[m], -93, 0);
+                                    func_0208e448(&mRowButtons[m]->mCursorObj, mRowMarkObjs[m], -93, 0);
                                 }
                             }
                         }
@@ -14946,19 +15196,22 @@ s32 MenuDictionary::UpdateDictionaryList(u16 a, u16 b) {
                                 PrintDictionaryRow(
                                     this, m,
                                     GetKindText(gMessageTextMgr, 18, mEntries[mListEntries[mScroll + i]].mTitleTextId));
-                                func_0208e020(mRowButtons[m], 0);
-                                func_0208e140(mRowButtons[m], GetObjX(mRowButtons[0]), (i - 1) * 30 + 49);
-                                func_0208e468(mRowButtons[m], GetObjX(mRowButtons[i]), i * 30 + 49, 0, 10);
+                                func_0208e020(&mRowButtons[m]->mCursorObj, 0);
+                                func_0208e140(&mRowButtons[m]->mCursorObj, GetObjX(&mRowButtons[0]->mCursorObj),
+                                              (i - 1) * 30 + 49);
+                                func_0208e468(&mRowButtons[m]->mCursorObj, GetObjX(&mRowButtons[i]->mCursorObj),
+                                              i * 30 + 49, 0, 10);
                                 SetObjParked(mRowMarkObjs[m],
                                              IsDictionaryEntryUnread(gGameData->mPlayerRecords +
                                                                          gGameData->mPlayerRecordIndices[0],
                                                                      mListEntries[mScroll + i]) == 0);
-                                func_0208e448(mRowButtons[m], mRowMarkObjs[m], -93, 0);
+                                func_0208e448(&mRowButtons[m]->mCursorObj, mRowMarkObjs[m], -93, 0);
                             }
                         } else {
                             PrintDictionaryRow(
                                 this, n, GetKindText(gMessageTextMgr, 18, mEntries[mListEntries[v6 - 1]].mTitleTextId));
-                            func_0208e140(mRowButtons[n], (s16) GetDictionaryRowButtonX(mRowButtons[0]), 19);
+                            func_0208e140(&mRowButtons[n]->mCursorObj,
+                                          (s16) GetDictionaryRowButtonX(&mRowButtons[0]->mCursorObj), 19);
                             SetObjParked(
                                 mRowMarkObjs[n],
                                 IsDictionaryEntryUnread(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0],
@@ -14967,15 +15220,16 @@ s32 MenuDictionary::UpdateDictionaryList(u16 a, u16 b) {
                                     : 0);
                             for (i = 0; i < 6; i++) {
                                 m = (mScroll + i) % 6;
-                                func_0208e468(mRowButtons[m], GetDictionaryRowButtonX(mRowButtons[i]),
+                                func_0208e468(&mRowButtons[m]->mCursorObj,
+                                              GetDictionaryRowButtonX(&mRowButtons[i]->mCursorObj),
                                               ((i + 1) % 6) * 30 + 49, 0, 10);
-                                func_0208e020(mRowButtons[m], 0);
+                                func_0208e020(&mRowButtons[m]->mCursorObj, 0);
                                 if (n != m) {
                                     SetObjParked(mRowMarkObjs[m],
                                                  IsDictionaryEntryUnread(gGameData->mPlayerRecords +
                                                                              gGameData->mPlayerRecordIndices[0],
                                                                          mListEntries[mScroll + i]) == 0);
-                                    func_0208e448(mRowButtons[m], mRowMarkObjs[m], -93, 0);
+                                    func_0208e448(&mRowButtons[m]->mCursorObj, mRowMarkObjs[m], -93, 0);
                                 }
                             }
                             mScroll--;
@@ -14994,19 +15248,19 @@ s32 MenuDictionary::UpdateDictionaryList(u16 a, u16 b) {
                 mEntryIndex = mListEntries[mListIndex];
                 SetDictionaryEntryRead(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0],
                                        mListEntries[mListIndex]);
-                func_0208df44(mRowButtons[mListIndex % 6], 0, 0, 1, 0, 0);
+                func_0208df44(&mRowButtons[mListIndex % 6]->mCursorObj, 0, 0, 1, 0, 0);
                 mDictionaryFgm.Play(29);
                 mState = 3;
             } else {
                 if (IsDictionaryCloseChosen(this, a, b) != 0 || mUnk_0014.mCloseRequested == 1) {
-                    func_0208df44(mCloseButton, 0, 2, 1, 0, 0);
+                    func_0208df44(&mCloseButton->mCursorObj, 0, 2, 1, 0, 0);
                     mDictionaryFgm.Play(32);
                     mState = 5;
                 }
             }
             break;
         case 3:
-            if (mRowButtons[(mScroll + mPickedRow) % 6]->mPressTimer == 0) {
+            if (mRowButtons[(mScroll + mPickedRow) % 6]->mCursorObj.mPressTimer == 0) {
                 StartMainFadeToBlack(this, 10);
                 StartSubFadeToBlack(this, 10);
                 mState = 4;
@@ -15022,7 +15276,7 @@ s32 MenuDictionary::UpdateDictionaryList(u16 a, u16 b) {
             }
             break;
         case 5:
-            if (mCloseButton->mPressTimer == 0) {
+            if (mCloseButton->mCursorObj.mPressTimer == 0) {
                 StartMenuClose();
                 mState = 6;
             }
@@ -15068,7 +15322,7 @@ s32 UpdateDictionaryEntry(MenuDictionary *a, u16 b, u16 c) {
             break;
         case 2:
             if (IsDictionaryCloseChosen(a, b, c) != 0) {
-                func_0208df44(a->mCloseButton, 0, 2, 1, 0, 0);
+                func_0208df44(&a->mCloseButton->mCursorObj, 0, 2, 1, 0, 0);
                 a->mDictionaryFgm.Play(37);
                 a->mState = 5;
             } else {
@@ -15081,7 +15335,7 @@ s32 UpdateDictionaryEntry(MenuDictionary *a, u16 b, u16 c) {
                         }
                         a->mEntryIndex = a->mListEntries[a->mListIndex];
                         a->mState = 3;
-                        func_0208df44(a->mArrowButtons[d], 0, 2, 1, 0, 0);
+                        func_0208df44(&a->mArrowButtons[d]->mCursorObj, 0, 2, 1, 0, 0);
                         a->mDictionaryFgm.Play(29);
                     }
                 } else if (d == 0) {
@@ -15092,15 +15346,15 @@ s32 UpdateDictionaryEntry(MenuDictionary *a, u16 b, u16 c) {
                         }
                         a->mEntryIndex = a->mListEntries[a->mListIndex];
                         a->mState = 3;
-                        func_0208df44(a->mArrowButtons[d], 0, 2, 1, 0, 0);
+                        func_0208df44(&a->mArrowButtons[d]->mCursorObj, 0, 2, 1, 0, 0);
                         a->mDictionaryFgm.Play(29);
                     }
                 }
             }
             break;
         case 3:
-            if (a->mArrowButtons[0]->mPressTimer == 0) {
-                if (a->mArrowButtons[1]->mPressTimer == 0) {
+            if (a->mArrowButtons[0]->mCursorObj.mPressTimer == 0) {
+                if (a->mArrowButtons[1]->mCursorObj.mPressTimer == 0) {
                     StartMainFadeToBlack(a, 10);
                     StartSubFadeToBlack(a, 10);
                     a->mState = 4;
@@ -15118,7 +15372,7 @@ s32 UpdateDictionaryEntry(MenuDictionary *a, u16 b, u16 c) {
             }
             break;
         case 5:
-            if (a->mCloseButton->mPressTimer == 0) {
+            if (a->mCloseButton->mCursorObj.mPressTimer == 0) {
                 StartMainFadeToBlack(a, 10);
                 StartSubFadeToBlack(a, 10);
                 a->mState = 6;
@@ -15839,251 +16093,4 @@ s32 IsMenuPictureAnimDone(MenuMgr *a) {
         return IsObjAnimFinished(a->mUnk_0a8);
     }
     return 1;
-}
-
-inline void MenuBase::AddMenuContestAmount(s32 a) {}
-
-inline void MenuBase::ClearMenuWindowOffset() {}
-
-inline void MenuBase::SetMenuWindowOffset(s32 *a) {}
-
-inline void MenuBase::HideMenuCapturePokemon() {}
-
-inline void MenuBase::ShowMenuCapturePokemon(s32 a, s32 b) {}
-
-inline void MenuBase::RequestMenuPokemonChange(s32 a, s32 b) {}
-
-inline s32 MenuBase::IsMenuChoiceOpen() {
-    return 0;
-}
-
-inline void MenuBase::ShowMenuEscapeIcons() {}
-
-inline void MenuBase::SlideOutMenuEscapeIcons() {}
-
-inline s32 MenuBase::GetMenuPick(s32 a, s32 b) {
-    return -1;
-}
-
-inline void MenuBase::func_v8(Unk020737c8D *b) {
-    b->mMapId = mUnk_0014.mMapId;
-    b->mUnk_04 = mUnk_0014.mUnk_04;
-    b->mUnk_06 = mUnk_0014.mUnk_06;
-    b->mUnk_08 = mUnk_0014.mUnk_08;
-    b->mUnk_0a = mUnk_0014.mUnk_0a;
-    b->mEntryNo = mUnk_0014.mEntryNo;
-    b->mSpecies = mUnk_0014.mSpecies;
-    b->mCaptureSpeciesNo = mUnk_0014.mCaptureSpeciesNo;
-    b->mCaptureCharacterId = mUnk_0014.mCaptureCharacterId;
-    b->mTrialIndex = mUnk_0014.mTrialIndex;
-    b->mReturnMenuId = mUnk_0014.mReturnMenuId;
-    b->mUnk_1e = mUnk_0014.mUnk_1e;
-    b->mUnk_1f = mUnk_0014.mUnk_1f;
-    b->mDetailsHidden = mUnk_0014.mDetailsHidden;
-    b->mPokeIconOnly = mUnk_0014.mPokeIconOnly;
-    b->mCloseRequested = mUnk_0014.mCloseRequested;
-}
-
-inline s32 MenuBase::GetMenuExitChoice() {
-    return 0;
-}
-
-s32 MenuDictionary::func_v6() {
-    return 29;
-}
-
-void MenuDictionary::DrawMenu() {}
-
-s32 MenuClearChecker::func_v6() {
-    return 27;
-}
-
-void MenuClearChecker::DrawMenu() {}
-
-s32 MenuContest::GetMenuChoice() {
-    return mChoice;
-}
-
-s32 MenuContest::IsMenuChoiceOpen() {
-    return func_0208e8e8(&mYesNoIcons);
-}
-
-void MenuContest::ShowMenuEscapeIcons() {}
-
-s32 MenuContest::func_v6() {
-    return 28;
-}
-
-void MenuContest::DrawMenu() {}
-
-s32 MenuCapture::GetMenuChoice() {
-    return mChoice;
-}
-
-s32 MenuCapture::IsMenuChoiceOpen() {
-    return func_0208e8e8(&mYesNoIcons);
-}
-
-s32 MenuCapture::func_v6() {
-    return 20;
-}
-
-void MenuCapture::DrawMenu() {}
-
-void CaptureWinObj::func_v4() {}
-
-void CaptureWinObj::func_v3() {}
-
-void CaptureWinObj::func_v2() {}
-
-s32 MenuFile::func_v6() {
-    return 3;
-}
-
-void MenuFile::DrawMenu() {}
-
-s32 MenuPokemonBase::IsMenuChoiceOpen() {
-    return mChoiceOpen;
-}
-
-s32 MenuPokemonBase::GetMenuChoice() {
-    return mChoice;
-}
-
-void MenuPokemonBase::DrawMenu() {}
-
-s32 MenuYakumono::func_v6() {
-    return 19;
-}
-
-s32 MenuPokemonNewEntry::UpdateScreen() {
-    return 18;
-}
-
-s32 MenuPokemonNewEntry::func_v6() {
-    return 18;
-}
-
-s32 MenuPokemonTap::func_v6() {
-    return mMenuId;
-}
-
-s32 MenuPokemon::func_v6() {
-    return mMenuId;
-}
-
-inline s32 MenuBase::func_v6() {
-    return 0;
-}
-
-s32 MenuSetUpBase::func_v6() {
-    return 21;
-}
-
-void MenuSetUpBase::DrawMenu() {}
-
-s32 MenuRankingBase::GetMenuChoice() {
-    return mChoice;
-}
-
-void MenuRankingBase::DrawMenu() {}
-
-s32 MenuCaptureCompeRanking::func_v6() {
-    return 25;
-}
-
-MenuCaptureCompeRanking::~MenuCaptureCompeRanking() {}
-
-s32 MenuRangerTestRanking::func_v6() {
-    return 24;
-}
-
-MenuRangerTestRanking::~MenuRangerTestRanking() {}
-
-s32 MenuMissionQuestBase::GetMenuChoice() {
-    return mChoice;
-}
-
-void MenuMissionQuestBase::DrawMenu() {}
-
-s32 MenuCaptureCompe::func_v6() {
-    return 23;
-}
-
-MenuCaptureCompe::~MenuCaptureCompe() {}
-
-s32 MenuRangerTest::func_v6() {
-    return 22;
-}
-
-MenuRangerTest::~MenuRangerTest() {}
-
-s32 MenuMission::func_v6() {
-    return 5;
-}
-
-void MenuNoteBase::DrawMenu() {}
-
-s32 MenuNoteTap::func_v6() {
-    return 6;
-}
-
-s32 MenuNote::func_v6() {
-    return 5;
-}
-
-s32 MenuPlayerNoMenu::func_v6() {
-    return 4;
-}
-
-void MenuPlayerNoMenu::DrawMenu() {}
-
-s32 MenuPlayer::func_v6() {
-    return 3;
-}
-
-void MenuPlayer::DrawMenu() {}
-
-s32 MenuMiniMapBase::GetMenuChoice() {
-    return mChoice;
-}
-
-s32 MenuMiniMapBase::IsMenuChoiceOpen() {
-    return func_0208e8e8(&mMenuIcons);
-}
-
-s32 MenuMiniMapBase::func_v6() {
-    return 2;
-}
-
-void MenuMiniMapBase::DrawMenu() {}
-
-void MenuMiniMapNormal::NopMiniMapClose() {}
-
-s32 MenuMiniMapFirst::GetMenuChoice() {
-    return mChoice;
-}
-
-s32 MenuMiniMapFirst::IsMenuChoiceOpen() {
-    return func_0208e8e8(&mMenuIcons);
-}
-
-s32 MenuMiniMapFirst::func_v6() {
-    return 1;
-}
-
-void MenuMiniMapFirst::DrawMenu() {}
-
-void TouchObj::DrawObj() {
-    if (IsObjParked(this) == 0) {
-        Obj::DrawObj();
-    }
-}
-
-void SubTextureObj::DrawObj() {
-    Obj::DrawObj();
-}
-
-SubTextureObj::~SubTextureObj() {
-    FreeBlock(mUnk_4c);
 }

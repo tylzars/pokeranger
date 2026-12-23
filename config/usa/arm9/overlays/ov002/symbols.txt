@@ -389,7 +389,7 @@ _ZThn52_N9ModeField9StartDragEi kind:function(thumb,size=0x1c) addr:0x0210c4a8 w
 _ZThn52_N9ModeFieldD1Ev kind:function(thumb,size=0x1c) addr:0x0210c4c4 weak
 gBlackColor kind:data(any) addr:0x0210c4e0 local
 gEncountWipeNames kind:data(any) addr:0x0210c4e4 local
-@14438 kind:data(any) addr:0x0210c4f0 local
+@14820 kind:data(any) addr:0x0210c4f0 local
 data_ov002_0210c520 kind:data(any) addr:0x0210c520 local
 data_ov002_0210c524 kind:data(any) addr:0x0210c524 local
 data_ov002_0210c528 kind:data(any) addr:0x0210c528 local
@@ -398,9 +398,9 @@ _ZTIN9ModeField15TPTargetHpgaugeE kind:data(any) addr:0x0210c538 weak
 _ZTI13ModeFieldInit kind:data(any) addr:0x0210c544 weak
 gStandObjDescName kind:data(any) addr:0x0210c550 local
 _ZTS13ModeFieldInit kind:data(any) addr:0x0210c560 weak
-@7866 kind:data(any) addr:0x0210c570 local
-@7867 kind:data(any) addr:0x0210c584 local
-@7868 kind:data(any) addr:0x0210c598 local
+@8248 kind:data(any) addr:0x0210c570 local
+@8249 kind:data(any) addr:0x0210c584 local
+@8250 kind:data(any) addr:0x0210c598 local
 _ZTSN9ModeField15TPTargetHpgaugeE kind:data(any) addr:0x0210c5ac weak
 _ZTI9ModeField kind:data(any) addr:0x0210c5cc weak
 _ZTVN9ModeField15TPTargetHpgaugeE kind:data(any) addr:0x0210c5ec
@@ -408,11 +408,11 @@ data_ov002_0210c5f4 kind:data(any) addr:0x0210c5f4
 _ZTV9ModeField kind:data(any) addr:0x0210c610
 data_ov002_0210c618 kind:data(any) addr:0x0210c618
 data_ov002_0210c834 kind:data(any) addr:0x0210c834
-@16151 kind:data(any) addr:0x0210c870 local
-@16152 kind:data(any) addr:0x0210c884 local
-@16153 kind:data(any) addr:0x0210c894 local
-@23107 kind:data(any) addr:0x0210c8a4 local
-@23108 kind:data(any) addr:0x0210c8a8 local
+@16533 kind:data(any) addr:0x0210c870 local
+@16534 kind:data(any) addr:0x0210c884 local
+@16535 kind:data(any) addr:0x0210c894 local
+@23492 kind:data(any) addr:0x0210c8a4 local
+@23493 kind:data(any) addr:0x0210c8a8 local
 _ZTV13ModeFieldInit kind:data(any) addr:0x0210c8ac weak
 data_ov002_0210c8b4 kind:data(any) addr:0x0210c8b4
 _ZZN11FieldPlayer19ClearNextRecordNameEvEs kind:data(any) addr:0x0210ca94 weak

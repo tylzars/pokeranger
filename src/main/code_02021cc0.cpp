@@ -2399,12 +2399,6 @@ void FinishLineCaptures(CaptureLine *line) {
     }
 }
 
-#pragma thumb on
-
-void func_020222a4() {}
-
-#pragma thumb off
-
 void UpdateCaptureLine(CaptureLine *line) {
     BOOL hitCharacter;
     BOOL hitArea;

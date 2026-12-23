@@ -1,11 +1,181 @@
 #pragma once
-
+#include "main/code_020295fc.h"
+#include "main/code_020b20e8.h"
 #include "types.h"
 #include "main/code_02095940.h"
 #include "main/code_0201f8d4.h"
 #include "main/code_02095d48.h"
+#include "main/code_02091280.h"
+#include "main/code_02097f4c.h"
+#include "main/code_02098a3c.h"
+#include "main/code_02000dd8.h"
+#include "main/code_020b2624.h"
+#include "main/code_020b7ac8.h"
+#include "main/code_0202ba08.h"
+#include "main/code_0202c330.h"
+#include "main/code_02096248.h"
+#include "main/code_0202b680.h"
+#include "main/code_02029ab4.h"
+#include "main/code_020b6508.h"
+#include "main/code_0206a318.h"
+#include "main/code_020655e0.h"
+#include "main/code_0206b4ac.h"
+#include "main/code_0201d69c.h"
+#include "main/code_0206facc.h"
+#include "main/code_020346f0.h"
+#include "main/code_02029f5c.h"
+#include "main/code_020b20b0.h"
+#include "main/code_0202ad04.h"
+#include "main/code_020621d8.h"
+#include "main/code_020b2690.h"
+#include "main/code_02000b88.h"
+#include "main/code_020b0be8.h"
 
 struct MenuMgr;
+struct YakumonoCsv;
+struct Unk020737c8D;
+class MenuDictionary;
+struct FontData;
+class MenuClearChecker;
+class MenuContest;
+struct Obj;
+class TouchShadowObj;
+struct HeapBlock;
+class MessageWindow;
+class MenuPlayerSub;
+class MenuBase;
+class TouchObj;
+struct DictionaryEntry;
+class CursorObjBase;
+class ScrollBarBase;
+class UnkStruct_0208eebc;
+class UnkStruct_0208fbf8;
+class MenuCapture;
+class SubTextureObj;
+struct MessageWindowMgr;
+struct TrialData;
+struct CallQueue;
+class ZukanIcon;
+struct YakumonoZukanEntry;
+struct PokemonZukanEntry;
+class MenuPokemonTap;
+class MenuPokemon;
+class MenuPlayer;
+class SaveMessageTask;
+class UnkStruct_0208e818;
+struct Unk020aef18C;
+struct Unk020701d0;
+struct YakumonoRow;
+class Unk020f4724C;
+struct FontHolder;
+class Unk0207890cB;
+class CaptureWinObj;
+struct Unk020ea5ccB;
+struct MenuFilePageLayout;
+struct MessageWindowMgr;
+struct WazaKindAnim;
+class MenuCompeTimer;
+class DictionaryScrollBarCtrl;
+class ScrollBarCtrl;
+class CaptureExpWinObj;
+class CaptureTimeWinObj;
+class CaptureNameWinObj;
+class MenuMiniMapFirst;
+class MenuMiniMapBase;
+class MenuMiniMapNormal;
+struct Unk0208eb20B;
+struct Unk020295fcE;
+class MenuMissionQuestBase;
+class MenuMission;
+struct FontTableRow;
+struct UnkStruct_020ea990;
+class MenuNoteBase;
+class MenuNoteTap;
+class MenuNote;
+class MenuMiniMapCapture;
+struct SetUpLabel;
+class MenuSetUpBase;
+class MenuRankingBase;
+class WhitePaletteCursorObj;
+class MenuRangerTest;
+class MenuCaptureCompe;
+class MenuRangerTestRanking;
+class MenuCaptureCompeRanking;
+class MenuSetUpSub;
+struct ZukanList;
+class MenuPokemonBase;
+class MenuSetUp;
+struct ZukanSortRow;
+class MenuFile;
+struct Unk0207e270A;
+struct Unk0207e270B;
+struct Unk0207fe9cA;
+class MenuYakumono;
+class MenuPokemonNewEntry;
+struct Unk02082178A;
+struct MapIconPosition;
+class MenuPlayerNoMenu;
+struct Unk020e93a4;
+struct ClearCheckerRow;
+struct Unk02001af4;
+struct InputMgr;
+class Unk0208f8c8E;
+
+typedef TouchObj UnkStruct_0208fffc;
+
+#define TOUCH_AREA_AT_OBJ 1
+#define TOUCH_AREA_ON_SCREEN 2
+
+// A drawn object that can be touched inside a rectangle and shifts when pressed.
+class TouchObj : public Obj {
+public:
+    TouchObj(u32 flags);
+    TouchObj(TouchObj &source);
+    TouchObj(u8 areaKind, s32 left, s32 top, s32 right, s32 bottom, u32 flags);
+    static void *operator new(unsigned long a) {
+        return ::operator new(a);
+    }
+    virtual ~TouchObj() {}
+    virtual void DrawObj() {
+        if (IsObjParked(this) == 0) {
+            Obj::DrawObj();
+        }
+    }
+    virtual void UpdateObj();
+
+    /* 4c */ s32 mTouchLeft;
+    /* 50 */ s32 mTouchTop;
+    /* 54 */ s32 mTouchRight;
+    /* 58 */ s32 mTouchBottom;
+    /* 5c */ s16 mPressOriginX;
+    /* 5e */ s16 mPressOriginY;
+    /* 60 */ signed char mPressOffsetX;
+    /* 61 */ signed char mPressOffsetY;
+    /* 62 */ signed char mPressTargetOffsetX;
+    /* 63 */ signed char mPressTargetOffsetY;
+    /* 64 */ signed char mPressTimer;
+    /* 65 */ signed char mReturnFrameCount;
+    /* 66 */ signed char mPaletteTimer;
+    /* 67 */ signed char mRestorePaletteOffset;
+    /* 68 */ u8 mTouchAreaKind;
+    /* 69 */ u8 mTouchEnabled;
+    /* 6a */ u8 mPressHold;
+    /* 6b */ u8 pad_6b;
+};
+
+void ResetTouchObjPress(TouchObj *touchObj);
+void ClearTouchObjRestorePaletteOffset(TouchObj *touchObj);
+void SetTouchObjPressHold(TouchObj *touchObj, u8 holdsPress);
+
+void StartTouchObjPressEx(TouchObj *touchObj, s32 targetOffsetX, s32 targetOffsetY, s32 pushFrameCount,
+                          signed char returnFrameCount, signed char paletteOffset, signed char restorePaletteOffset,
+                          u8 holdsPress);
+
+void StartTouchObjPress(TouchObj *touchObj, s32 targetOffsetX, s32 targetOffsetY, s32 pushFrameCount,
+                        signed char returnFrameCount, signed char paletteOffset);
+BOOL IsPointInTouchArea(TouchObj *touchObj, s32 x, s32 y);
+void SetTouchObjArea(TouchObj *touchObj, u8 areaKind, s32 left, s32 top, s32 right, s32 bottom);
+void SetTouchObjParked(TouchObj *touchObj, BOOL parked);
 extern MenuMgr *data_020f4724;
 
 typedef struct Unk020701d0 {
@@ -14,11 +184,6 @@ typedef struct Unk020701d0 {
 } Unk020701d0;
 
 void func_020701d0(MenuMgr *p, s32 q, s32 r);
-
-#include "main/code_02091280.h"
-
-struct YakumonoCsv;
-
 void func_020701e4(MenuMgr *a);
 void func_02070208(MenuMgr *a, s32 b, s32 c);
 void func_02070318(MenuMgr *a, s32 b);
@@ -45,7 +210,6 @@ typedef struct YakumonoRow {
 } YakumonoRow;
 
 extern YakumonoCsv *gYakumonoCsv;
-
 void func_02070808(MenuMgr *a, s32 b);
 void func_02070814(MenuMgr *a, s32 b);
 void func_02070820(MenuMgr *a, s32 b);
@@ -68,8 +232,6 @@ void func_02070aac(MenuMgr *a, s32 b, s32 c, s32 d, u8 e);
 void func_02070bfc(MenuMgr *a);
 void func_02070c4c(MenuMgr *a, s32 b);
 void func_02070c74(MenuMgr *a, s32 b);
-struct Unk020737c8D;
-
 void func_02070c90(MenuMgr *a, s32 b, const Unk020737c8D &c);
 void func_02070fc4(MenuMgr *a, s32 b);
 
@@ -93,8 +255,6 @@ struct Unk020737c8D {
     /* 23 */ u8 pad_23[0x1];
 };
 
-class MenuDictionary;
-
 class Unk020f4724C {
 public:
     virtual void vfunc_0();
@@ -105,19 +265,14 @@ public:
 void func_0207107c(MenuMgr *a, s32 b);
 void DrawMenuMgr(MenuMgr *a);
 void func_02071104(MenuMgr *a);
-
 void SetDictionaryView(MenuDictionary *a, s32 b);
 s32 UpdateDictionaryEntry(MenuDictionary *a, u16 b, u16 c);
-
 void PrintDictionaryTitle(MenuDictionary *a, u16 *b);
 void PrintDictionaryRow(MenuDictionary *a, s32 b, u16 *c);
 void PrintDictionaryListText(MenuDictionary *a, u16 *b);
 s32 GetTouchedDictionaryRow(MenuDictionary *a, u16 b, u16 c);
 s32 IsDictionaryCloseChosen(MenuDictionary *a, u16 b, u16 c);
 void DeleteDictionaryRowButtons(MenuDictionary *a);
-
-struct FontData;
-
 s32 GetDictionaryArrowInput(MenuDictionary *a, u16 b, u16 c);
 void PrintDictionaryButtonLabel(MenuDictionary *a);
 void PrintDictionaryBody(MenuDictionary *a, u16 *b);
@@ -130,48 +285,43 @@ typedef struct FontHolder {
     /* 00 */ FontData *mFont;
 } FontHolder;
 
-class MenuClearChecker;
-class MenuContest;
-
 void PrintContestLabels(MenuContest *a);
 void LoadContestObjs(MenuContest *a);
 void LoadContestBg(MenuContest *a);
 s32 GetContestPick(MenuContest *a, s32 b, s32 c);
-
 extern s32 gMenuKeysEnabled;
-
-struct Obj;
 
 class Unk0207890cB {
 public:
     virtual ~Unk0207890cB();
 };
 
-class CaptureWinObj {
+class TouchShadowObj : public Obj {
 public:
-    CaptureWinObj();
-    CaptureWinObj(s16 a, s16 b);
-    virtual ~CaptureWinObj();
-    virtual void func_v2();
-    virtual void func_v3();
-    virtual void func_v4();
+    TouchShadowObj(UnkStruct_0208fffc &a) : Obj(a) {
+        mTouchObj = 0;
+        mOffsetX = 2;
+        mOffsetY = 2;
+        mTouchObj = &a;
+    }
+    virtual ~TouchShadowObj() {}
+    // Stays where the object rests, so that a press moves the object over its shadow.
+    virtual void UpdateObj() {
+        TouchObj *touchObj = mTouchObj;
+        signed char pressOffsetY = touchObj->mPressOffsetY;
+        signed char pressOffsetX = touchObj->mPressOffsetX;
+        s32 x = GetObjX(touchObj);
+        s32 y = GetObjY(touchObj);
+        SetObjPosition(this, mOffsetX + (x - pressOffsetX), mOffsetY + (y - pressOffsetY));
+    }
 
-    void func_020785e4(s32 a, s32 b, s32 c);
-    void func_020785fc(const char *a);
-    void func_020786c4(s32 a, s32 b);
-    void func_020786ec(s32 a, s32 b, s32 c, u8 d);
-    void func_02078718();
+    static void *operator new(unsigned long a) {
+        return ::operator new(a);
+    }
 
-    /* 04 */ Obj *mUnk_04;
-    /* 08 */ void *mUnk_08;
-    /* 0c */ s16 mUnk_0c;
-    /* 0e */ s16 mUnk_0e;
-    /* 10 */ s16 mUnk_10;
-    /* 12 */ s16 mUnk_12;
-    /* 14 */ s16 mUnk_14;
-    /* 16 */ s16 mUnk_16;
-    /* 18 */ s16 mUnk_18;
-    /* 1a */ s8 mUnk_1a;
+    /* 4c */ UnkStruct_0208fffc *mTouchObj;
+    /* 50 */ s16 mOffsetX;
+    /* 52 */ s16 mOffsetY;
 };
 
 struct PokemonZukanEntry {
@@ -205,14 +355,6 @@ struct MenuFilePageLayout {
     /* 0c */ u32 *mButtonTextIds;
 };
 
-class TouchShadowObj;
-
-#include "main/code_02097f4c.h"
-#include "main/code_02098a3c.h"
-
-struct HeapBlock;
-class MessageWindow;
-
 typedef struct MessageWindowMgr : MessageArgs {
     MessageWindowMgr();
     ~MessageWindowMgr();
@@ -237,15 +379,9 @@ inline MessageWindowMgr::~MessageWindowMgr() {
     ReleaseMessageWindowMgr(this);
 }
 
-class MenuPlayerSub;
-
 void PrintPlayerData(MenuPlayerSub *a);
-
 void PrintPlayerDataIfLoaded(MenuPlayerSub *menu);
 void ClosePlayerTitleIcon(MenuPlayerSub *menu);
-
-class MenuBase;
-
 void func_0208c9d4(MenuBase *a, s32 b);
 s32 GetMenuLimitExceptPartner(void *menu);
 s32 GetMenuPartyLimit();
@@ -260,31 +396,28 @@ typedef struct WazaKindAnim {
 } WazaKindAnim;
 
 s32 LookupWazaKindAnim(void *menu, s32 wazaKind);
-
-#include "main/code_02000dd8.h"
-#include "main/code_020b2624.h"
-#include "main/code_020b7ac8.h"
-
-class TouchObj;
-
 void ClearMenuParams(Unk020737c8D *params);
-
 void FadeOutMenuScreens(MenuBase *menu, int fadeMain, int fadeSub, int frames, int e);
 
-class MenuCompeTimer {
+class CursorObjBase : public TouchObj {
 public:
-    MenuCompeTimer();
-    virtual ~MenuCompeTimer();
-    virtual void func_v2();
+    CursorObjBase(u32 a);
+    CursorObjBase(u8 a, s32 b, s32 c, s32 d, s32 e, u32 g);
+    CursorObjBase(CursorObjBase &a);
+    virtual ~CursorObjBase();
+    virtual void UpdateObj();
 
-    /* 04 */ HSN::HeapExpBuf mUnk_04;
-    /* 3c */ void *mUnk_3c;
-    /* 40 */ u8 *mUnk_40;
-    /* 44 */ Obj *mUnk_44[7];
-    /* 60 */ signed char mUnk_60;
-    /* 61 */ u8 mUnk_61;
-    /* 62 */ s16 mUnk_62;
-    /* 64 */ s16 mUnk_64;
+    /* 6c */ Obj *mUnk_6c;
+    /* 70 */ s16 mUnk_70;
+    /* 72 */ s16 mUnk_72;
+    /* 74 */ s16 mUnk_74;
+    /* 76 */ s16 mUnk_76;
+    /* 78 */ s16 mUnk_78;
+    /* 7a */ u8 mUnk_7a;
+    /* 7b */ u8 mUnk_7b;
+    /* 7c */ u8 mUnk_7c;
+    /* 7d */ u8 pad_7d[0x3];
+    /* 80 */ TouchShadowObj *mUnk_80;
 };
 
 void func_0208cd18(MenuCompeTimer *a);
@@ -292,10 +425,65 @@ void func_0208cd44(MenuCompeTimer *a);
 void func_0208cd80(MenuCompeTimer *a, s32 b);
 void func_0208ce24(MenuCompeTimer *a);
 void func_0208cf98(MenuCompeTimer *a, s32 b);
+void func_0208e238(ZukanIcon *a);
+
+class ZukanIcon {
+public:
+    ZukanIcon() : mUnk_04(1, 0, 0, 0x40, 0x1c, 0x800) {
+        mUnk_04.mUnk_80 = 0;
+    }
+    ZukanIcon(ZukanIcon &a) : mUnk_04(a.mUnk_04) {
+        mUnk_04.mUnk_80 = 0;
+        func_0208e238(this);
+    }
+    virtual ~ZukanIcon();
+
+    /* 04 */ CursorObjBase mUnk_04;
+};
+
+class SubTextureObj : public Obj {
+public:
+    SubTextureObj();
+    virtual ~SubTextureObj() {
+        FreeBlock(mUnk_4c);
+    }
+    virtual void AnimateObj();
+    virtual void DrawObj() {
+        Obj::DrawObj();
+    }
+
+    /* 4c */ void *mUnk_4c;
+    /* 50 */ u8 *mUnk_50;
+    /* 54 */ u8 mUnk_54;
+    /* 58 */ s32 mUnk_58;
+};
+
+void CreateDictionaryRowButtons(MenuDictionary *a);
+void LoadDictionaryIcons(MenuDictionary *a);
+void LoadDictionaryPicture(MenuDictionary *a, s32 b);
+void SetupDictionaryEntryBg(MenuDictionary *a);
+void SetupDictionaryListBg(MenuDictionary *a);
+void LoadDictionaryBgs(MenuDictionary *a);
+void LoadDictionaryZitenBg(MenuDictionary *a);
+void LoadDictionaryData(MenuDictionary *a);
+void StartClearCheckerScroll(MenuClearChecker *a, int b);
+void UpdateClearCheckerScroll(MenuClearChecker *a);
 
 class ScrollBarBase {
 public:
-    class ArrowObj;
+    class ArrowObj : public TouchObj {
+    public:
+        ArrowObj(u16 a) : TouchObj(a) {
+            mUnk_6c = 0;
+        }
+        ArrowObj(ArrowObj &a) : TouchObj(a) {
+            mUnk_6c = a.mUnk_6c;
+        }
+        virtual ~ArrowObj() {}
+        virtual void UpdateObj();
+
+        /* 6c */ s32 mUnk_6c;
+    };
 
     ScrollBarBase(s32 a) : mUnk_04() {
         mUnk_14 = 0;
@@ -326,10 +514,10 @@ public:
     /* 1b */ u8 mUnk_1b;
 };
 
-class DictionaryScrollBarCtrl : public ScrollBarBase {
+class ScrollBarCtrl : public ScrollBarBase {
 public:
-    DictionaryScrollBarCtrl(s32 a);
-    ~DictionaryScrollBarCtrl();
+    ScrollBarCtrl(s32 a);
+    ~ScrollBarCtrl();
     virtual void func_v0();
     virtual void func_v1(s32 a);
     virtual void func_v2(s32 a, s32 b);
@@ -343,124 +531,6 @@ public:
     /* 30 */ s16 mUnk_30;
 };
 
-#include "main/code_0202ba08.h"
-#include "main/code_0202c330.h"
-#include "main/code_02096248.h"
-
-struct DictionaryEntry;
-class CursorObjBase;
-
-void CreateDictionaryRowButtons(MenuDictionary *a);
-void LoadDictionaryIcons(MenuDictionary *a);
-void LoadDictionaryPicture(MenuDictionary *a, s32 b);
-void SetupDictionaryEntryBg(MenuDictionary *a);
-void SetupDictionaryListBg(MenuDictionary *a);
-void LoadDictionaryBgs(MenuDictionary *a);
-void LoadDictionaryZitenBg(MenuDictionary *a);
-void LoadDictionaryData(MenuDictionary *a);
-void StartClearCheckerScroll(MenuClearChecker *a, int b);
-void UpdateClearCheckerScroll(MenuClearChecker *a);
-
-class MenuBase : public ModeFade {
-public:
-    MenuBase(const Unk020737c8D &a) : mUnk_0014(a), mUnk_0038(0), mUnk_003c(0), mUnk_0040(0) {}
-    virtual ~MenuBase() {}
-    virtual s32 UpdateMenu() = 0;
-    virtual void DrawMenu() = 0;
-    virtual void StartMenuClose() = 0;
-    virtual s32 IsMenuCloseDone() = 0;
-    virtual inline s32 func_v6();
-    virtual inline s32 GetMenuExitChoice();
-    virtual inline void func_v8(Unk020737c8D *b);
-    virtual inline s32 GetMenuPick(s32 a, s32 b);
-    virtual inline void OpenMenuIconSet(s32 a);
-    virtual inline void CloseMenuIconSet(s32 a);
-    virtual inline void SlideInMenuIcon(s32 a);
-    virtual inline void SlideOutMenuIcon(s32 a);
-    virtual inline void SlideOutMenuEscapeIcons();
-    virtual inline void ShowMenuEscapeIcons();
-    virtual inline void SetMenuShownTime(s32 a);
-    virtual inline void SetMenuIconKindParked(s32 a, s32 b);
-    virtual inline s32 IsMenuChoiceOpen();
-    virtual inline s32 GetMenuChoice();
-    virtual inline void RequestMenuPokemonChange(s32 a, s32 b);
-    virtual inline void ShowMenuCapturePokemon(s32 a, s32 b);
-    virtual inline void HideMenuCapturePokemon();
-    virtual inline void SetMenuWindowOffset(s32 *a);
-    virtual inline void ClearMenuWindowOffset();
-    virtual inline void AddMenuContestAmount(s32 a);
-
-    /* 04 */ HSN::FgmHandle mUnk_0004;
-    /* 14 */ Unk020737c8D mUnk_0014;
-    /* 38 */ s32 mUnk_0038;
-    /* 3c */ s32 mUnk_003c;
-    /* 40 */ u16 mUnk_0040;
-};
-
-class MenuDictionary : public MenuBase, public BgHandle {
-public:
-    s32 UpdateDictionaryList(u16 a, u16 b);
-    MenuDictionary(const Unk020737c8D &a);
-    virtual ~MenuDictionary();
-    virtual s32 UpdateMenu();
-    virtual void DrawMenu();
-    virtual void StartMenuClose();
-    virtual s32 IsMenuCloseDone();
-    virtual s32 func_v6();
-    virtual void vfunc_2();
-    virtual void ReleaseBg();
-
-    /* 0050 */ HSN::FgmHandle mDictionaryFgm;
-    /* 0060 */ u32 mTextPixels[0x1100];
-    /* 4460 */ TextPrinter mTextPrinter;
-    /* 4484 */ u8 mTitleScreenMap[0x800];
-    /* 4c84 */ u8 mViewScreenMap[0x1000];
-    /* 5c84 */ u8 mZitenScreenMap[0x1000];
-    /* 6c84 */ u8 mPictureScreenMap[0x800];
-    /* 7484 */ void *mTitleBgFile;
-    /* 7488 */ void *mListBgFile;
-    /* 748c */ void *mEntryBgFile;
-    /* 7490 */ void *mZitenBgFile;
-    /* 7494 */ void *mPictureFile;
-    /* 7498 */ Bg mTitleBg;
-    /* 74c0 */ Bg mViewBg;
-    /* 74e8 */ Bg mZitenBg;
-    /* 7510 */ Bg mPictureBg;
-    /* 7538 */ void *mListBgDesc;
-    /* 753c */ void *mEntryBgDesc;
-    /* 7540 */ void *mRowButtonFile;
-    /* 7544 */ void *mRowMarkFile;
-    /* 7548 */ void *mCloseButtonFile;
-    /* 754c */ void *mArrowButtonFile;
-    /* 7550 */ void *mUnk_7550;
-    /* 7554 */ void *mUnk_7554;
-    /* 7558 */ u8 *mRowButtonObjDesc;
-    /* 755c */ u8 *mRowMarkObjDesc;
-    /* 7560 */ u8 *mCloseButtonObjDesc;
-    /* 7564 */ u8 *mArrowButtonObjDesc;
-    /* 7568 */ s32 mUnk_7568;
-    /* 756c */ s32 mUnk_756c;
-    /* 7570 */ CursorObjBase *mRowButtons[6];
-    /* 7588 */ Obj *mRowMarkObjs[6];
-    /* 75a0 */ CursorObjBase *mCloseButton;
-    /* 75a4 */ CursorObjBase *mArrowButtons[2];
-    /* 75ac */ Obj *mUnk_75ac;
-    /* 75b0 */ Obj *mUnk_75b0;
-    /* 75b4 */ DictionaryScrollBarCtrl mScrollBar;
-    /* 75e8 */ void *mDictionaryCsvFile;
-    /* 75ec */ DictionaryEntry *mEntries;
-    /* 75f0 */ u8 mListEntries[0x50];
-    /* 7640 */ u8 mEntryCount;
-    /* 7641 */ u8 pad_7641[0x3];
-    /* 7644 */ s32 mPickedRow;
-    /* 7648 */ s16 mView;
-    /* 764a */ u8 mState;
-    /* 764b */ u8 mEntryIndex;
-    /* 764c */ u8 mListIndex;
-    /* 764d */ u8 mScroll;
-    /* 764e */ u8 mRowsMoving;
-};
-
 struct DictionaryEntry {
     /* 00 */ signed char mView;
     /* 01 */ signed char mPictureIndex;
@@ -469,12 +539,10 @@ struct DictionaryEntry {
     /* 06 */ u16 mListTextId;
 };
 
-class ScrollBarBase;
-
-class ScrollBarCtrl : public ScrollBarBase {
+class DictionaryScrollBarCtrl : public ScrollBarBase {
 public:
-    ScrollBarCtrl(s32 a);
-    ~ScrollBarCtrl();
+    DictionaryScrollBarCtrl(s32 a);
+    ~DictionaryScrollBarCtrl();
     virtual void func_v0();
     virtual void func_v1(s32 a);
     virtual void func_v2(s32 a, s32 b);
@@ -495,8 +563,6 @@ s32 func_0208dba8(ScrollBarBase *a, s32 b);
 s32 func_0208dbd4(ScrollBarBase *a, s32 b);
 void func_0208dc04(ScrollBarBase *a, u8 b, u8 c);
 void func_0208dc20(ScrollBarBase *a, s32 b, s32 c);
-
-#include "main/code_020295fc.h"
 
 class UnkStruct_0208e818 {
 public:
@@ -521,15 +587,9 @@ public:
 };
 
 void func_0208e818(UnkStruct_0208e818 *a, const char *b);
-
 void func_0208e6f4(UnkStruct_0208e818 *a);
-
-struct UnkStruct_0208eebc;
-class UnkStruct_0208fbf8;
-
 BOOL func_0208e8bc(UnkStruct_0208eebc *p);
 BOOL func_0208e8e8(UnkStruct_0208eebc *p);
-
 s32 func_0208eac8(UnkStruct_0208eebc *p, s32 q);
 s32 func_0208eaf4(UnkStruct_0208eebc *p);
 
@@ -546,8 +606,6 @@ public:
     /* 6c */ s32 mUnk_6c;
 };
 
-class MenuCapture;
-
 void UpdateCapturePictureBob(MenuCapture *a);
 void LoadCaptureColorPalette(MenuCapture *a, s32 b);
 void LoadCaptureBgPalette(MenuCapture *a, s32 b);
@@ -556,195 +614,104 @@ void ClearCaptureText(MenuCapture *a);
 void UpdateCapturePicture(MenuCapture *a);
 void ShowCapturePokemon(MenuCapture *a, u16 b, u16 c, u8 d);
 
-class MenuContest : public MenuBase {
+class MenuCompeTimer {
 public:
-    MenuContest(const Unk020737c8D &a);
-    virtual ~MenuContest();
-    virtual s32 UpdateMenu();
-    virtual void DrawMenu();
-    virtual void StartMenuClose();
-    virtual s32 IsMenuCloseDone();
-    virtual s32 func_v6();
-    virtual s32 GetMenuPick(s32 a, s32 b);
-    virtual void OpenMenuIconSet(s32 a);
-    virtual void CloseMenuIconSet(s32 a);
-    virtual void SlideInMenuIcon(s32 a);
-    virtual void SlideOutMenuIcon(s32 a);
-    virtual void SlideOutMenuEscapeIcons();
-    virtual void ShowMenuEscapeIcons();
-    virtual s32 IsMenuChoiceOpen();
-    virtual s32 GetMenuChoice();
-    virtual void AddMenuContestAmount(s32 a);
-
-    void UpdateContestRemovedDisplay();
-    void UpdateContestScoreDisplay();
-    void UpdateContestTimeDisplay();
-
-    /* 0042 */ u8 pad_0042[0xac2];
-    /* 0b04 */ TextPrinter mTextPrinter;
-    /* 0b28 */ u32 mScreenMap;
-    /* 0b2c */ u8 pad_0b2c[0x7fc];
-    /* 1328 */ void *mBgFile;
-    /* 132c */ Bg mBg;
-    /* 1354 */ UnkStruct_0208eebc mMenuIcons;
-    /* 13c4 */ UnkStruct_0208eebc mYesNoIcons;
-    /* 1434 */ s32 mChoice;
-    /* 1438 */ u8 *mStandObjDesc;
-    /* 143c */ void *mObjFile;
-    /* 1440 */ Obj *mLabelObj;
-    /* 1444 */ Obj *mTimeDigitObjs[5];
-    /* 1458 */ Obj *mTimeMarkObjs[3];
-    /* 1464 */ Obj *mScoreDigitObjs[7];
-    /* 1480 */ Obj *mRemovedCountDigitObjs[4];
-    /* 1490 */ u32 mShownTime;
-    /* 1494 */ u32 mShownScore;
-    /* 1498 */ u32 mShownRemovedCount;
-    /* 149c */ s32 mPendingAmount;
-    /* 14a0 */ u8 mInputDisabled;
-    /* 14a1 */ u8 pad_14a1[3];
-};
-
-class CaptureExpWinObj : public CaptureWinObj {
-public:
-    CaptureExpWinObj(s16 a, s16 b);
-    virtual ~CaptureExpWinObj();
+    MenuCompeTimer();
+    virtual ~MenuCompeTimer();
     virtual void func_v2();
-    virtual void func_v3();
-    virtual void func_v4();
 
-    void func_02077f08(s32 a, s32 b, s32 c, s32 d, u8 e);
-    void func_02077f80();
-
-    /* 1b */ u8 pad_1b[0x1];
-    /* 1c */ void *mUnk_1c;
-    /* 20 */ Obj *mUnk_20;
-    /* 24 */ void *mUnk_24;
-    /* 28 */ u8 **mUnk_28;
-    /* 2c */ s16 mUnk_2c;
+    /* 04 */ HSN::HeapExpBuf mUnk_04;
+    /* 3c */ void *mUnk_3c;
+    /* 40 */ u8 *mUnk_40;
+    /* 44 */ Obj *mUnk_44[7];
+    /* 60 */ signed char mUnk_60;
+    /* 61 */ u8 mUnk_61;
+    /* 62 */ s16 mUnk_62;
+    /* 64 */ s16 mUnk_64;
 };
 
-class CaptureTimeWinObj : public CaptureWinObj {
+class MenuBase : public ModeFade {
 public:
-    CaptureTimeWinObj(s16 a, s16 b);
-    virtual ~CaptureTimeWinObj();
-    virtual void func_v2();
-    virtual void func_v3();
-    virtual void func_v4();
+    MenuBase(const Unk020737c8D &a) : mUnk_0014(a), mUnk_0038(0), mUnk_003c(0), mUnk_0040(0) {}
+    virtual ~MenuBase() {}
+    virtual s32 UpdateMenu() = 0;
+    virtual void DrawMenu() = 0;
+    virtual void StartMenuClose() = 0;
+    virtual s32 IsMenuCloseDone() = 0;
+    virtual s32 func_v6() {
+        return 0;
+    }
+    virtual s32 GetMenuExitChoice() {
+        return 0;
+    }
+    virtual void func_v8(Unk020737c8D *b) {
+        b->mMapId = mUnk_0014.mMapId;
+        b->mUnk_04 = mUnk_0014.mUnk_04;
+        b->mUnk_06 = mUnk_0014.mUnk_06;
+        b->mUnk_08 = mUnk_0014.mUnk_08;
+        b->mUnk_0a = mUnk_0014.mUnk_0a;
+        b->mEntryNo = mUnk_0014.mEntryNo;
+        b->mSpecies = mUnk_0014.mSpecies;
+        b->mCaptureSpeciesNo = mUnk_0014.mCaptureSpeciesNo;
+        b->mCaptureCharacterId = mUnk_0014.mCaptureCharacterId;
+        b->mTrialIndex = mUnk_0014.mTrialIndex;
+        b->mReturnMenuId = mUnk_0014.mReturnMenuId;
+        b->mUnk_1e = mUnk_0014.mUnk_1e;
+        b->mUnk_1f = mUnk_0014.mUnk_1f;
+        b->mDetailsHidden = mUnk_0014.mDetailsHidden;
+        b->mPokeIconOnly = mUnk_0014.mPokeIconOnly;
+        b->mCloseRequested = mUnk_0014.mCloseRequested;
+    }
+    virtual s32 GetMenuPick(s32 a, s32 b) {
+        return -1;
+    }
+    virtual void OpenMenuIconSet(s32 a) {}
+    virtual void CloseMenuIconSet(s32 a) {}
+    virtual void SlideInMenuIcon(s32 a) {}
+    virtual void SlideOutMenuIcon(s32 a) {}
+    virtual void SlideOutMenuEscapeIcons() {}
+    virtual void ShowMenuEscapeIcons() {}
+    virtual void SetMenuShownTime(s32 a) {}
+    virtual void SetMenuIconKindParked(s32 a, s32 b) {}
+    virtual s32 IsMenuChoiceOpen() {
+        return 0;
+    }
+    virtual s32 GetMenuChoice() {
+        return -1;
+    }
+    virtual void RequestMenuPokemonChange(s32 a, s32 b) {}
+    virtual void ShowMenuCapturePokemon(s32 a, s32 b) {}
+    virtual void HideMenuCapturePokemon() {}
+    virtual void SetMenuWindowOffset(s32 *a) {}
+    virtual void ClearMenuWindowOffset() {}
+    virtual void AddMenuContestAmount(s32 a) {}
 
-    void func_02078150(u32 a);
-    void func_02078154();
-    void func_02078238(s32 a, s32 b, s32 c, u32 d, u8 e);
-    void func_020782a0();
-
-    /* 1b */ u8 pad_1b[0x1];
-    /* 1c */ void *mUnk_1c;
-    /* 20 */ Obj *mUnk_20[5];
-    /* 34 */ u32 mUnk_34;
+    /* 04 */ HSN::FgmHandle mUnk_0004;
+    /* 14 */ Unk020737c8D mUnk_0014;
+    /* 38 */ s32 mUnk_0038;
+    /* 3c */ s32 mUnk_003c;
+    /* 40 */ u16 mUnk_0040;
 };
-
-class CaptureNameWinObj : public CaptureWinObj {
-public:
-    CaptureNameWinObj(s16 a, s16 b);
-    virtual ~CaptureNameWinObj();
-    virtual void func_v2();
-    virtual void func_v3();
-    virtual void func_v4();
-
-    void func_020784ec();
-
-    /* 1b */ u8 pad_1b[0x1];
-    /* 1c */ void *mUnk_1c;
-    /* 20 */ u8 **mUnk_20;
-    /* 24 */ s16 mUnk_24;
-};
-
-class MenuCapture : public MenuBase {
-public:
-    MenuCapture(const Unk020737c8D &a);
-    virtual ~MenuCapture();
-    virtual s32 UpdateMenu();
-    virtual void DrawMenu();
-    virtual void StartMenuClose();
-    virtual s32 IsMenuCloseDone();
-    virtual s32 func_v6();
-    virtual s32 GetMenuPick(s32 a, s32 b);
-    virtual void OpenMenuIconSet(s32 a);
-    virtual void CloseMenuIconSet(s32 a);
-    virtual void SlideInMenuIcon(s32 a);
-    virtual void SlideOutMenuIcon(s32 a);
-    virtual void SlideOutMenuEscapeIcons();
-    virtual void ShowMenuEscapeIcons();
-    virtual void SetMenuShownTime(s32 a);
-    virtual void SetMenuIconKindParked(s32 a, s32 b);
-    virtual s32 IsMenuChoiceOpen();
-    virtual s32 GetMenuChoice();
-    virtual void ShowMenuCapturePokemon(s32 a, s32 b);
-    virtual void HideMenuCapturePokemon();
-    virtual void SetMenuWindowOffset(s32 *a);
-    virtual void ClearMenuWindowOffset();
-
-    /* 0042 */ u8 pad_0042[0x2];
-    /* 0044 */ u32 mTextPixels[0x4c0];
-    /* 1344 */ TextPrinter mTextPrinter;
-    /* 1368 */ u8 pad_1368[0x800];
-    /* 1b68 */ u8 mCapture1ScreenMap[0x800];
-    /* 2368 */ u8 mCapture3ScreenMap[0x1000];
-    /* 3368 */ u8 mCapture2ScreenMap[0x800];
-    /* 3b68 */ void *mUnk_3b68;
-    /* 3b6c */ void *mCapture1File;
-    /* 3b70 */ void *mCapture3File;
-    /* 3b74 */ void *mCapture2File;
-    /* 3b78 */ Bg mUnk_3b78;
-    /* 3ba0 */ Bg mCapture1Bg;
-    /* 3bc8 */ Bg mCapture3Bg;
-    /* 3bf0 */ Bg mCapture2Bg;
-    /* 3c18 */ void *mUnk_3c18;
-    /* 3c1c */ void *mCapture3PaletteFile;
-    /* 3c20 */ void *mColorPaletteFile;
-    /* 3c24 */ BgDesc *mCapture2BgDesc;
-    /* 3c28 */ void *mUnk_3c28;
-    /* 3c2c */ u8 **mCapture3Palettes;
-    /* 3c30 */ u8 **mColorPalettes;
-    /* 3c34 */ CaptureNameWinObj mNameWindow;
-    /* 3c5c */ CaptureTimeWinObj mTimeWindow;
-    /* 3c94 */ CaptureExpWinObj mExpWindow;
-    /* 3cc4 */ u16 mUnk_3cc4;
-    /* 3cc6 */ u8 mPaletteFrames;
-    /* 3cc7 */ u8 mPaletteIndex;
-    /* 3cc8 */ u8 mPictureState;
-    /* 3cc9 */ u8 mPictureFrames;
-    /* 3cca */ u16 mShownSpecies;
-    /* 3ccc */ u16 mPendingSpecies;
-    /* 3cce */ u16 mShownPokemonId;
-    /* 3cd0 */ u16 mPendingPokemonId;
-    /* 3cd2 */ u16 mPictureBobY;
-    /* 3cd4 */ u16 mBobFrames;
-    /* 3cd6 */ u16 mBobbingUp;
-    /* 3cd8 */ UnkStruct_0208eebc mMenuIcons;
-    /* 3d48 */ UnkStruct_0208eebc mYesNoIcons;
-    /* 3db8 */ s32 mChoice;
-    /* 3dbc */ s32 mPickedIcon;
-    /* 3dc0 */ s32 mNextMenuId;
-    /* 3dc4 */ u8 mState;
-    /* 3dc5 */ u8 mWindowOffsetSet;
-    /* 3dc6 */ u8 pad_3dc6[2];
-};
-
-#include "main/code_0202b680.h"
 
 class MenuMiniMapFirst : public MenuBase {
 public:
     MenuMiniMapFirst(const Unk020737c8D &a);
     virtual ~MenuMiniMapFirst();
     virtual s32 UpdateMenu();
-    virtual void DrawMenu();
+    virtual void DrawMenu() {}
     virtual void StartMenuClose();
     virtual s32 IsMenuCloseDone();
-    virtual s32 func_v6();
+    virtual s32 func_v6() {
+        return 1;
+    }
     virtual s32 GetMenuPick(s32 a, s32 b);
     virtual void OpenMenuIconSet(s32 a);
-    virtual s32 IsMenuChoiceOpen();
-    virtual s32 GetMenuChoice();
+    virtual s32 IsMenuChoiceOpen() {
+        return func_0208e8e8(&mMenuIcons);
+    }
+    virtual s32 GetMenuChoice() {
+        return mChoice;
+    }
 
     /* 0042 */ u8 pad_0042[0x802];
     /* 0844 */ void *mFile;
@@ -754,21 +721,25 @@ public:
     /* 08e4 */ u8 mCloseRequested;
 };
 
-s32 GetMiniMapFirstIconInput(MenuMiniMapFirst *menu, s32 x, s32 y);
-
 class MenuMiniMapBase : public MenuBase {
 public:
     MenuMiniMapBase(const Unk020737c8D &a);
     virtual ~MenuMiniMapBase();
     virtual s32 UpdateMenu();
-    virtual void DrawMenu();
+    virtual void DrawMenu() {}
     virtual void StartMenuClose();
     virtual s32 IsMenuCloseDone();
-    virtual s32 func_v6();
+    virtual s32 func_v6() {
+        return 2;
+    }
     virtual s32 GetMenuPick(s32 a, s32 b);
     virtual void OpenMenuIconSet(s32 a);
-    virtual s32 IsMenuChoiceOpen();
-    virtual s32 GetMenuChoice();
+    virtual s32 IsMenuChoiceOpen() {
+        return func_0208e8e8(&mMenuIcons);
+    }
+    virtual s32 GetMenuChoice() {
+        return mChoice;
+    }
     virtual void UpdateRadarAnim() = 0;
     virtual void NopMiniMapClose() = 0;
     virtual void PrintSummary() = 0;
@@ -803,17 +774,12 @@ public:
     /* 59b1 */ u8 mFirstDrawPending;
 };
 
-s32 GetMiniMapIconInput(MenuMiniMapBase *menu, s32 x, s32 y);
-void LoadMiniMapIcons(MenuMiniMapBase *owner);
-void LoadMiniMapWazaIcons(MenuMiniMapBase *owner);
-void UpdateMiniMap(MenuMiniMapBase *a);
-
 class MenuMiniMapNormal : public MenuMiniMapBase {
 public:
     MenuMiniMapNormal(const Unk020737c8D &a);
     virtual ~MenuMiniMapNormal();
     virtual void UpdateRadarAnim();
-    virtual void NopMiniMapClose();
+    virtual void NopMiniMapClose() {}
     virtual void PrintSummary();
     virtual s32 PrintList(s32 a);
     void ReleaseRadarAnim();
@@ -823,6 +789,69 @@ public:
     /* 59b4 */ void *mRadarIconFile;
     /* 59b8 */ Obj *mRadarIconObj;
     /* 59bc */ u8 mRadarAnimPlaying;
+};
+
+class MenuMiniMapCapture : public MenuMiniMapBase {
+public:
+    MenuMiniMapCapture(const Unk020737c8D &a);
+    virtual ~MenuMiniMapCapture();
+    virtual void UpdateRadarAnim();
+    virtual void NopMiniMapClose();
+    virtual void PrintSummary();
+    virtual s32 PrintList(s32 a);
+};
+
+s32 GetMiniMapFirstIconInput(MenuMiniMapFirst *a, s32 b, s32 c);
+
+class MenuPlayerSub : public MenuBase {
+public:
+    MenuPlayerSub(const Unk020737c8D &a);
+    virtual ~MenuPlayerSub();
+
+    /* 0044 */ u32 mTextPixels[0x680];
+    /* 1a44 */ u8 pad_1a44[0x3c0];
+    /* 1e04 */ TextPrinter mTextPrinter;
+    /* 1e28 */ u8 mScreenMaps[0x1800];
+    /* 3628 */ void *mPlayerMenuFile;
+    /* 362c */ void *mBackFile;
+    /* 3630 */ Bg mPlayerMenuBg;
+    /* 3658 */ Bg mBackBg;
+    /* 3680 */ void *mRankIconFile;
+    /* 3684 */ void *mPlayerIconFile;
+    /* 3688 */ void *mCompleteIconFile;
+    /* 368c */ Obj *mRankIconObjs[10];
+    /* 36b4 */ Obj *mPlayerIconObj;
+    /* 36b8 */ Obj *mCompleteIconObj;
+    /* 36bc */ UnkStruct_0208e818 mTitleIcon;
+    /* 4514 */ u8 mLoaded;
+    /* 4515 */ u8 mCompleteShown;
+};
+
+s32 GetMiniMapIconInput(MenuMiniMapBase *a, s32 b, s32 c);
+void LoadMiniMapIcons(MenuMiniMapBase *a);
+void LoadMiniMapWazaIcons(MenuMiniMapBase *a);
+void UpdateMiniMap(MenuMiniMapBase *a);
+
+class MenuPlayer : public MenuPlayerSub {
+public:
+    MenuPlayer(const Unk020737c8D &a);
+    virtual ~MenuPlayer();
+    virtual s32 UpdateMenu();
+    virtual void DrawMenu() {}
+    virtual void StartMenuClose();
+    virtual s32 IsMenuCloseDone();
+    virtual s32 func_v6() {
+        return 3;
+    }
+
+    /* 4516 */ u8 mUnk_4516[0x802];
+    /* 4d18 */ void *mToumeiFile;
+    /* 4d1c */ Bg mToumeiBg;
+    /* 4d44 */ SaveMessageTask *mSaveTask;
+    /* 4d48 */ MessageWindow *mMessageWindow;
+    /* 4d4c */ UnkStruct_0208eebc mMenuIcons;
+    /* 4dbc */ u8 mState;
+    /* 4dbd */ u8 mPickedIcon;
 };
 
 s32 func_0208e910(UnkStruct_0208eebc *a);
@@ -839,37 +868,19 @@ void func_0208ec74(UnkStruct_0208eebc *a, s32 b, s16 c, s16 d, s32 e, s32 f);
 void func_0208edf8(UnkStruct_0208eebc *a, s32 b, s32 c, u8 d, u8 e);
 void func_0208ee40(UnkStruct_0208eebc *a, s32 b, s32 c);
 void func_0208ee58(UnkStruct_0208eebc *a, s32 b, s16 c, s16 d, s32 e, u8 f);
-
 void func_0208f5ec(UnkStruct_0208fbf8 *p, s16 q, s16 r);
 void func_0208f600(UnkStruct_0208fbf8 *p, u16 q, u16 r);
 BOOL func_0208f614(UnkStruct_0208fbf8 *p);
-
-#include "main/code_02029ab4.h"
-
 void func_0208f674(UnkStruct_0208fbf8 *a, u8 b);
-
-#include "main/code_0208fc40.h"
-
 void func_0208f6ec(UnkStruct_0208fbf8 *a, s32 b, signed char c, s32 d, signed char e);
-
 void func_0208f724(UnkStruct_0208fbf8 *p, s32 q);
-
 void func_0208f75c(UnkStruct_0208fbf8 *a, s32 b, s32 c, s32 d);
-
 void func_0208f7d4(UnkStruct_0208fbf8 *p, u16 q, u16 r);
-
 void func_0208f7e8(UnkStruct_0208fbf8 *a, u8 b);
-
 void func_0208f830(UnkStruct_0208fbf8 *a, s32 b);
 void func_0208f848(UnkStruct_0208fbf8 *a, s32 b);
-
 void func_0208f878(UnkStruct_0208fbf8 *a, s32 b);
-
 void func_0208fbcc(UnkStruct_0208fbf8 *p, s32 q, s32 r);
-
-#include "main/code_020b20e8.h"
-
-typedef TouchObj UnkStruct_0208fffc;
 
 class UnkStruct_0208fbf8 {
 public:
@@ -944,19 +955,108 @@ public:
     /* cc4 */ s32 mUnk_0cc4;
 };
 
-class SubTextureObj;
+class MenuPlayerNoMenu : public MenuPlayerSub {
+public:
+    MenuPlayerNoMenu(const Unk020737c8D &a);
+    virtual ~MenuPlayerNoMenu();
+    virtual s32 UpdateMenu();
+    virtual void DrawMenu() {}
+    virtual void StartMenuClose();
+    virtual s32 IsMenuCloseDone();
+    virtual s32 func_v6() {
+        return 4;
+    }
+
+    /* 4516 */ u8 mUnk_4516[0x802];
+    /* 4d18 */ void *mToumeiFile;
+    /* 4d1c */ Bg mToumeiBg;
+    /* 4d44 */ u8 mStarted;
+};
+
+extern TrialData *gTrialData;
+
+class MenuNoteBase : public MenuBase {
+public:
+    MenuNoteBase(const Unk020737c8D &a);
+    virtual ~MenuNoteBase();
+    virtual void DrawMenu() {}
+    void PrintPlaceName();
+
+    /* 44 */ u32 mTextPixels[0xf0];
+    /* 404 */ TextPrinter mTextPrinter;
+    /* 428 */ u8 mScreenMaps[0x1800];
+    /* 1c28 */ void *mWorldMapFile;
+    /* 1c2c */ void *mWorldMap2File;
+    /* 1c30 */ Bg mWorldMapBg;
+    /* 1c58 */ Bg mWorldMap2Bg;
+    /* 1c80 */ BgDesc *mWorldMap2BgDesc;
+    /* 1c84 */ void *mMapIconFile;
+    /* 1c88 */ Obj *mMapIconObjs[22];
+    /* 1ce0 */ u8 mUnk_1ce0[0x804];
+};
+
+struct UnkStruct_020ea990 {
+    /* 00 */ const char *mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ u8 mUnk_14;
+    /* 15 */ u8 mUnk_15;
+    /* 16 */ u8 mUnk_16;
+    /* 17 */ u8 mUnk_17;
+};
+
+class MenuNote : public MenuNoteBase {
+public:
+    MenuNote(const Unk020737c8D &a);
+    virtual ~MenuNote();
+    virtual s32 UpdateMenu();
+    virtual void StartMenuClose();
+    virtual s32 IsMenuCloseDone();
+    virtual s32 func_v6() {
+        return 5;
+    }
+
+    /* 24e4 */ void *mToumeiFile;
+    /* 24e8 */ Bg mToumeiBg;
+    /* 2510 */ UnkStruct_0208eebc mMenuIcons;
+    /* 2580 */ UnkStruct_0208e818 mTitleIcon;
+    /* 33d8 */ UnkStruct_0208fbf8 mUnk_33d8;
+    /* 40a0 */ u8 mUnk_40a0;
+    /* 40a1 */ u8 mPickedIcon;
+    /* 40a2 */ u8 mState;
+};
+
+class MenuNoteTap : public MenuNoteBase {
+public:
+    MenuNoteTap(const Unk020737c8D &a);
+    virtual ~MenuNoteTap();
+    virtual s32 UpdateMenu();
+    virtual void StartMenuClose();
+    virtual s32 IsMenuCloseDone();
+    virtual s32 func_v6() {
+        return 6;
+    }
+
+    /* 24e4 */ void *mUnk_24e4;
+    /* 24e8 */ Bg mUnk_24e8;
+    /* 2510 */ UnkStruct_0208e818 mTitleIcon;
+};
 
 class MenuMissionQuestBase : public MenuBase {
 public:
     MenuMissionQuestBase(const Unk020737c8D &a);
     virtual ~MenuMissionQuestBase();
     virtual s32 UpdateMenu();
-    virtual void DrawMenu();
+    virtual void DrawMenu() {}
     virtual void StartMenuClose();
     virtual s32 IsMenuCloseDone();
     virtual s32 GetMenuPick(s32 a, s32 b);
     virtual void OpenMenuIconSet(s32 a);
-    virtual s32 GetMenuChoice();
+    virtual s32 GetMenuChoice() {
+        return mChoice;
+    }
     virtual s32 UpdateScreen() = 0;
     virtual void SetMissionId(s32 a) = 0;
     virtual s32 HasMission() = 0;
@@ -994,16 +1094,17 @@ public:
     /* 54f4 */ u8 mScrollState;
 };
 
-struct MessageWindowMgr;
-struct TrialData;
-
-extern TrialData *gTrialData;
+// callees without a header yet
+void *operator new(unsigned long size);
+extern "C" void DC_FlushRange(const void *a, u32 b);
 
 class MenuMission : public MenuMissionQuestBase {
 public:
     MenuMission(const Unk020737c8D &a);
     virtual ~MenuMission();
-    virtual s32 func_v6();
+    virtual s32 func_v6() {
+        return 5;
+    }
     virtual s32 UpdateScreen();
     virtual void SetMissionId(s32 a);
     virtual s32 HasMission();
@@ -1013,118 +1114,23 @@ public:
     /* 54fc */ u8 mState;
 };
 
-struct CallQueue;
-
-struct UnkStruct_020ea990 {
-    /* 00 */ const char *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ u8 mUnk_14;
-    /* 15 */ u8 mUnk_15;
-    /* 16 */ u8 mUnk_16;
-    /* 17 */ u8 mUnk_17;
-};
-
-class MenuNoteBase : public MenuBase {
-public:
-    MenuNoteBase(const Unk020737c8D &a);
-    virtual ~MenuNoteBase();
-    virtual void DrawMenu();
-    void PrintPlaceName();
-
-    /* 44 */ u32 mTextPixels[0xf0];
-    /* 404 */ TextPrinter mTextPrinter;
-    /* 428 */ u8 mScreenMaps[0x1800];
-    /* 1c28 */ void *mWorldMapFile;
-    /* 1c2c */ void *mWorldMap2File;
-    /* 1c30 */ Bg mWorldMapBg;
-    /* 1c58 */ Bg mWorldMap2Bg;
-    /* 1c80 */ BgDesc *mWorldMap2BgDesc;
-    /* 1c84 */ void *mMapIconFile;
-    /* 1c88 */ Obj *mMapIconObjs[22];
-    /* 1ce0 */ u8 mUnk_1ce0[0x804];
-};
-
-class MenuNoteTap : public MenuNoteBase {
-public:
-    MenuNoteTap(const Unk020737c8D &a);
-    virtual ~MenuNoteTap();
-    virtual s32 UpdateMenu();
-    virtual void StartMenuClose();
-    virtual s32 IsMenuCloseDone();
-    virtual s32 func_v6();
-
-    /* 24e4 */ void *mUnk_24e4;
-    /* 24e8 */ Bg mUnk_24e8;
-    /* 2510 */ UnkStruct_0208e818 mTitleIcon;
-};
-
-class MenuNote : public MenuNoteBase {
-public:
-    MenuNote(const Unk020737c8D &a);
-    virtual ~MenuNote();
-    virtual s32 UpdateMenu();
-    virtual void StartMenuClose();
-    virtual s32 IsMenuCloseDone();
-    virtual s32 func_v6();
-
-    /* 24e4 */ void *mToumeiFile;
-    /* 24e8 */ Bg mToumeiBg;
-    /* 2510 */ UnkStruct_0208eebc mMenuIcons;
-    /* 2580 */ UnkStruct_0208e818 mTitleIcon;
-    /* 33d8 */ UnkStruct_0208fbf8 mUnk_33d8;
-    /* 40a0 */ u8 mUnk_40a0;
-    /* 40a1 */ u8 mPickedIcon;
-    /* 40a2 */ u8 mState;
-};
-
-// callees without a header yet
-void *operator new(unsigned long size);
-
-extern "C" void DC_FlushRange(const void *a, u32 b);
-
-#include "main/code_020b6508.h"
-
-class MenuPlayerSub : public MenuBase {
-public:
-    MenuPlayerSub(const Unk020737c8D &a);
-    virtual ~MenuPlayerSub();
-
-    /* 0044 */ u32 mTextPixels[0x680];
-    /* 1a44 */ u8 pad_1a44[0x3c0];
-    /* 1e04 */ TextPrinter mTextPrinter;
-    /* 1e28 */ u8 mScreenMaps[0x1800];
-    /* 3628 */ void *mPlayerMenuFile;
-    /* 362c */ void *mBackFile;
-    /* 3630 */ Bg mPlayerMenuBg;
-    /* 3658 */ Bg mBackBg;
-    /* 3680 */ void *mRankIconFile;
-    /* 3684 */ void *mPlayerIconFile;
-    /* 3688 */ void *mCompleteIconFile;
-    /* 368c */ Obj *mRankIconObjs[10];
-    /* 36b4 */ Obj *mPlayerIconObj;
-    /* 36b8 */ Obj *mCompleteIconObj;
-    /* 36bc */ UnkStruct_0208e818 mTitleIcon;
-    /* 4514 */ u8 mLoaded;
-    /* 4515 */ u8 mCompleteShown;
-};
-
 void OpenPlayerTitleIcon(MenuPlayerSub *menu, s32 x, s32 y, u16 frames);
 void CreatePlayerSubObjs(MenuPlayerSub *owner);
 void LoadPlayerSubBgs(MenuPlayerSub *menu);
 void LoadPlayerSub(MenuPlayerSub *menu);
 void UpdatePlayerSub(MenuPlayerSub *menu);
 
-class MenuMiniMapCapture : public MenuMiniMapBase {
+class MenuRangerTest : public MenuMissionQuestBase {
 public:
-    MenuMiniMapCapture(const Unk020737c8D &a);
-    virtual ~MenuMiniMapCapture();
-    virtual void UpdateRadarAnim();
-    virtual void NopMiniMapClose();
-    virtual void PrintSummary();
-    virtual s32 PrintList(s32 a);
+    MenuRangerTest(const Unk020737c8D &a);
+    virtual ~MenuRangerTest() {}
+    virtual s32 func_v6() {
+        return 22;
+    }
+    virtual s32 UpdateScreen();
+    virtual void SetMissionId(s32 a);
+    virtual s32 HasMission();
+    virtual void PrintDetail();
 };
 
 struct SetUpLabel {
@@ -1137,45 +1143,16 @@ struct SetUpLabel {
     /* 09 */ u8 pad_09[0x3];
 };
 
-class MenuSetUpBase : public MenuPlayerSub {
+class MenuCaptureCompe : public MenuMissionQuestBase {
 public:
-    MenuSetUpBase(const Unk020737c8D &a);
-    virtual ~MenuSetUpBase();
-    void PrintButtonLabels();
-    void PrintBgLabels();
-    void SetMessageWindowStyleSetting(u8 a);
-    void QueueMessageWindowStyleSample();
-    s32 UpdateSetUpButtons();
-    void CreateButtons();
-    virtual s32 UpdateMenu();
-    virtual void DrawMenu();
-    virtual void StartMenuClose();
-    virtual s32 IsMenuCloseDone();
-    virtual s32 func_v6();
-    virtual s32 GetMenuPick(s32 a, s32 b);
-    virtual s32 UpdateScreen() = 0;
-
-    /* 4516 */ u8 pad_4516[0x2];
-    /* 4518 */ u8 mLabelPixels[0x140];
-    /* 4658 */ u8 pad_4658[0x1180];
-    /* 57d8 */ u8 mSampleScreenMap[0x800];
-    /* 5fd8 */ u8 mScreenMap[0x1000];
-    /* 6fd8 */ void *mSampleBgFile;
-    /* 6fdc */ void *mBgFile;
-    /* 6fe0 */ Bg mSampleBg;
-    /* 7008 */ Bg mCreateBg;
-    /* 7030 */ BgDesc *mSampleBgDesc;
-    /* 7034 */ BgDesc *mBgDesc;
-    /* 7038 */ void *mButtonFile;
-    /* 703c */ Obj *mMarkObjs[2];
-    /* 7044 */ CursorObjBase *mButtonObjs[5];
-    /* 7058 */ u8 mSampleBgIndex;
-    /* 7059 */ u8 mBgIndex;
-    /* 705a */ u8 mObjFlags;
-    /* 705b */ u8 mState;
-    /* 705c */ u8 mInputStep;
-    /* 705d */ u8 pad_705d[0x3];
-    /* 7060 */ s32 mReturnMenuId;
+    MenuCaptureCompe(const Unk020737c8D &a);
+    virtual ~MenuCaptureCompe() {}
+    virtual s32 func_v6() {
+        return 23;
+    }
+    virtual s32 UpdateScreen();
+    virtual void SetMissionId(s32 a);
+    virtual s32 HasMission();
 };
 
 class MenuRankingBase : public MenuBase {
@@ -1186,12 +1163,14 @@ public:
     virtual ~MenuRankingBase();
     s32 GetRankingIconInput(u16 a, u16 b);
     virtual s32 UpdateMenu();
-    virtual void DrawMenu();
+    virtual void DrawMenu() {}
     virtual void StartMenuClose();
     virtual s32 IsMenuCloseDone();
     virtual s32 GetMenuPick(s32 a, s32 b);
     virtual void OpenMenuIconSet(s32 a);
-    virtual s32 GetMenuChoice();
+    virtual s32 GetMenuChoice() {
+        return mChoice;
+    }
     virtual void NopRankingFirstUpdate() = 0;
 
     /* 0042 */ u8 pad_0042[0x2082];
@@ -1211,48 +1190,26 @@ public:
     /* 4812 */ u8 pad_4812[2];
 };
 
-#include "main/code_0206a318.h"
-#include "main/code_020655e0.h"
-#include "main/code_0206b4ac.h"
-
 s32 IsMenuPictureAnimDone(MenuMgr *a);
 
-class CursorObjBase : public TouchObj {
+class MenuRangerTestRanking : public MenuRankingBase {
 public:
-    CursorObjBase(u32 a);
-    CursorObjBase(u8 a, s32 b, s32 c, s32 d, s32 e, u32 g);
-    CursorObjBase(CursorObjBase &a);
-    virtual ~CursorObjBase();
-    virtual void UpdateObj();
-
-    /* 6c */ Obj *mUnk_6c;
-    /* 70 */ s16 mUnk_70;
-    /* 72 */ s16 mUnk_72;
-    /* 74 */ s16 mUnk_74;
-    /* 76 */ s16 mUnk_76;
-    /* 78 */ s16 mUnk_78;
-    /* 7a */ u8 mUnk_7a;
-    /* 7b */ u8 mUnk_7b;
-    /* 7c */ u8 mUnk_7c;
-    /* 7d */ u8 pad_7d[0x3];
-    /* 80 */ TouchShadowObj *mUnk_80;
+    MenuRangerTestRanking(const Unk020737c8D &a);
+    virtual ~MenuRangerTestRanking() {}
+    virtual s32 func_v6() {
+        return 24;
+    }
+    virtual void NopRankingFirstUpdate();
 };
 
-class ZukanIcon;
-void func_0208e238(ZukanIcon *a);
-
-class ZukanIcon {
+class MenuCaptureCompeRanking : public MenuRankingBase {
 public:
-    ZukanIcon() : mUnk_04(1, 0, 0, 0x40, 0x1c, 0x800) {
-        mUnk_04.mUnk_80 = 0;
+    MenuCaptureCompeRanking(const Unk020737c8D &a);
+    virtual ~MenuCaptureCompeRanking() {}
+    virtual s32 func_v6() {
+        return 25;
     }
-    ZukanIcon(ZukanIcon &a) : mUnk_04(a.mUnk_04) {
-        mUnk_04.mUnk_80 = 0;
-        func_0208e238(this);
-    }
-    virtual ~ZukanIcon();
-
-    /* 04 */ CursorObjBase mUnk_04;
+    virtual void NopRankingFirstUpdate();
 };
 
 class WhitePaletteCursorObj {
@@ -1263,73 +1220,65 @@ public:
     WhitePaletteCursorObj(CursorObjBase &a) : mCursorObj(a) {
         mCursorObj.mUnk_80 = 0;
     }
+    ~WhitePaletteCursorObj();
 
     /* 00 */ CursorObjBase mCursorObj;
     /* 84 */ u16 mWhitePalette[16];
 };
 
-class SubTextureObj : public Obj {
+class MenuSetUpBase : public MenuPlayerSub {
 public:
-    SubTextureObj();
-    virtual ~SubTextureObj();
-    virtual void AnimateObj();
-    virtual void DrawObj();
-
-    /* 4c */ void *mUnk_4c;
-    /* 50 */ u8 *mUnk_50;
-    /* 54 */ u8 mUnk_54;
-    /* 58 */ s32 mUnk_58;
-};
-
-class ScrollBarBase::ArrowObj : public TouchObj {
-public:
-    ArrowObj(u16 a) : TouchObj(a) {
-        mUnk_6c = 0;
+    MenuSetUpBase(const Unk020737c8D &a);
+    virtual ~MenuSetUpBase();
+    void PrintButtonLabels();
+    void PrintBgLabels();
+    void SetMessageWindowStyleSetting(u8 a);
+    void QueueMessageWindowStyleSample();
+    s32 UpdateSetUpButtons();
+    void CreateButtons();
+    virtual s32 UpdateMenu();
+    virtual void DrawMenu() {}
+    virtual void StartMenuClose();
+    virtual s32 IsMenuCloseDone();
+    virtual s32 func_v6() {
+        return 21;
     }
-    ArrowObj(ArrowObj &a) : TouchObj(a) {
-        mUnk_6c = a.mUnk_6c;
-    }
-    virtual ~ArrowObj() {}
-    virtual void UpdateObj();
+    virtual s32 GetMenuPick(s32 a, s32 b);
+    virtual s32 UpdateScreen() = 0;
 
-    /* 6c */ s32 mUnk_6c;
+    /* 4516 */ u8 pad_4516[0x2];
+    /* 4518 */ u8 mLabelPixels[0x140];
+    /* 4658 */ u8 pad_4658[0x1180];
+    /* 57d8 */ u8 mSampleScreenMap[0x800];
+    /* 5fd8 */ u8 mScreenMap[0x1000];
+    /* 6fd8 */ void *mSampleBgFile;
+    /* 6fdc */ void *mBgFile;
+    /* 6fe0 */ Bg mSampleBg;
+    /* 7008 */ Bg mCreateBg;
+    /* 7030 */ BgDesc *mSampleBgDesc;
+    /* 7034 */ BgDesc *mBgDesc;
+    /* 7038 */ void *mButtonFile;
+    /* 703c */ Obj *mMarkObjs[2];
+    /* 7044 */ WhitePaletteCursorObj *mButtonObjs[5];
+    /* 7058 */ u8 mSampleBgIndex;
+    /* 7059 */ u8 mBgIndex;
+    /* 705a */ u8 mObjFlags;
+    /* 705b */ u8 mState;
+    /* 705c */ u8 mInputStep;
+    /* 705d */ u8 pad_705d[0x3];
+    /* 7060 */ s32 mReturnMenuId;
 };
 
-class MenuRangerTest : public MenuMissionQuestBase {
+class MenuSetUp : public MenuSetUpBase, public BgHandle {
 public:
-    MenuRangerTest(const Unk020737c8D &a);
-    virtual ~MenuRangerTest();
-    virtual s32 func_v6();
+    MenuSetUp(const Unk020737c8D &a);
+    virtual ~MenuSetUp();
+    void LoadSetUpBgs();
     virtual s32 UpdateScreen();
-    virtual void SetMissionId(s32 a);
-    virtual s32 HasMission();
-    virtual void PrintDetail();
-};
+    virtual void vfunc_2();
+    virtual void ReleaseBg();
 
-class MenuCaptureCompe : public MenuMissionQuestBase {
-public:
-    MenuCaptureCompe(const Unk020737c8D &a);
-    virtual ~MenuCaptureCompe();
-    virtual s32 func_v6();
-    virtual s32 UpdateScreen();
-    virtual void SetMissionId(s32 a);
-    virtual s32 HasMission();
-};
-
-class MenuRangerTestRanking : public MenuRankingBase {
-public:
-    MenuRangerTestRanking(const Unk020737c8D &a);
-    virtual ~MenuRangerTestRanking();
-    virtual s32 func_v6();
-    virtual void NopRankingFirstUpdate();
-};
-
-class MenuCaptureCompeRanking : public MenuRankingBase {
-public:
-    MenuCaptureCompeRanking(const Unk020737c8D &a);
-    virtual ~MenuCaptureCompeRanking();
-    virtual s32 func_v6();
-    virtual void NopRankingFirstUpdate();
+    /* 7070 */ UnkStruct_0208fbf8 mUnk_7070;
 };
 
 class MenuSetUpSub : public MenuSetUpBase {
@@ -1339,9 +1288,6 @@ public:
     void LoadSetUpSubBgs();
     virtual s32 UpdateScreen();
 };
-
-struct YakumonoZukanEntry;
-struct PokemonZukanEntry;
 
 struct ZukanList {
     ZukanList()
@@ -1356,24 +1302,23 @@ struct ZukanList {
     /* 14 */ u8 mHoldsPokemonList;
 };
 
-s32 FindZukanYakumonoEntry(ZukanList *list, s32 yakumonoId);
-s32 FindZukanPokemonEntry(ZukanList *list, s32 speciesNo);
-BOOL LoadZukanList(ZukanList *list, s32 menuId);
-void SetSetUpButtonPressed(MenuSetUpBase *menu, s32 button, s32 pressed);
-
 class MenuPokemonBase : public MenuBase {
 public:
     MenuPokemonBase(const Unk020737c8D &a);
     virtual ~MenuPokemonBase();
     virtual s32 UpdateMenu();
-    virtual void DrawMenu();
+    virtual void DrawMenu() {}
     virtual void StartMenuClose();
     virtual s32 IsMenuCloseDone();
     virtual s32 GetMenuPick(s32 a, s32 b);
     virtual void OpenMenuIconSet(s32 a);
     virtual void CloseMenuIconSet(s32 a);
-    virtual s32 IsMenuChoiceOpen();
-    virtual s32 GetMenuChoice();
+    virtual s32 GetMenuChoice() {
+        return mChoice;
+    }
+    virtual s32 IsMenuChoiceOpen() {
+        return mChoiceOpen;
+    }
     virtual s32 UpdateScreen() = 0;
     virtual void LoadBgs() = 0;
     virtual void PrintProfile() = 0;
@@ -1408,21 +1353,126 @@ public:
     /* 5fbd */ u8 mChoiceOpen;
 };
 
-class MenuSetUp : public MenuSetUpBase, public BgHandle {
+class MenuPokemon : public MenuPokemonBase {
 public:
-    MenuSetUp(const Unk020737c8D &a);
-    virtual ~MenuSetUp();
-    void LoadSetUpBgs();
+    MenuPokemon(const Unk020737c8D &a, s32 b, s32 c);
+    virtual ~MenuPokemon();
+    virtual void StartMenuClose();
+    virtual s32 IsMenuCloseDone();
+    virtual s32 func_v6() {
+        return mMenuId;
+    }
+    virtual s32 GetMenuPick(s32 a, s32 b);
+    virtual void OpenMenuIconSet(s32 a);
+    virtual void CloseMenuIconSet(s32 a);
+    virtual void RequestMenuPokemonChange(s32 a, s32 b);
     virtual s32 UpdateScreen();
-    virtual void vfunc_2();
-    virtual void ReleaseBg();
+    virtual void LoadBgs();
+    virtual void PrintProfile();
+    virtual void PrintDescription();
+    virtual void UpdateObjPositions();
+    virtual void SetupWazaIcons();
+    virtual void ShowPicture();
 
-    /* 7070 */ UnkStruct_0208fbf8 mUnk_7070;
+    /* 5fbe */ u8 pad_5fbe[0x2];
+    /* 5fc0 */ void *mReleaseIconFile;
+    /* 5fc4 */ void *mWazaIconFile;
+    /* 5fc8 */ Obj *mCountObjs[5];
+    /* 5fdc */ Obj *mWazaIconObjs[3];
+    /* 5fe8 */ s32 mMenuId;
+    /* 5fec */ s32 mReturnMenuId;
+    /* 5ff0 */ UnkStruct_0208eebc mYesNoIcons;
+    /* 6060 */ UnkStruct_0208eebc mActionIcons;
+    /* 60d0 */ s32 mShownCount;
+    /* 60d4 */ s32 mShownLimit;
+    /* 60d8 */ s32 mSpeciesNo;
+    /* 60dc */ s32 mSpecies;
+    /* 60e0 */ s32 mNextSpeciesNo;
+    /* 60e4 */ s32 mNextSpecies;
+    /* 60e8 */ s32 mScrollX;
+    /* 60ec */ u8 mScrollState;
+    /* 60ed */ u8 mState;
 };
 
-#include "main/code_0201d69c.h"
+class MenuPokemonTap : public MenuPokemonBase {
+public:
+    MenuPokemonTap(const Unk020737c8D &a, s32 b);
+    virtual ~MenuPokemonTap();
+    virtual void StartMenuClose();
+    virtual s32 IsMenuCloseDone();
+    virtual s32 func_v6() {
+        return mMenuId;
+    }
+    virtual void OpenMenuIconSet(s32 a);
+    virtual void CloseMenuIconSet(s32 a);
+    virtual s32 UpdateScreen();
+    virtual void LoadBgs();
+    virtual void PrintProfile();
+    virtual void PrintDescription();
+    virtual void UpdateObjPositions();
+    virtual void SetupWazaIcons();
+    virtual void ShowPicture();
+    virtual void SetupSpeciesNo();
+    virtual void SetupSpecies();
 
-class UnkStruct_0208fbf8;
+    /* 5fbe */ u8 pad_5fbe[0x2];
+    /* 5fc0 */ void *mNoPictureIconFile;
+    /* 5fc4 */ void *mWazaIconFile;
+    /* 5fc8 */ Obj *mNoPictureIconObj;
+    /* 5fcc */ Obj *mWazaIconObjs[3];
+    /* 5fd8 */ s32 mMenuId;
+    /* 5fdc */ s32 mSpeciesNo;
+    /* 5fe0 */ s32 mSpecies;
+    /* 5fe4 */ u8 mState;
+};
+
+s32 FindZukanYakumonoEntry(ZukanList *a, s32 b);
+s32 FindZukanPokemonEntry(ZukanList *a, s32 b);
+BOOL LoadZukanList(ZukanList *a, s32 b);
+void SetSetUpButtonPressed(MenuSetUpBase *a, s32 b, s32 c);
+
+class MenuPokemonNewEntry : public MenuPokemonBase {
+public:
+    MenuPokemonNewEntry(const Unk020737c8D &a);
+    virtual ~MenuPokemonNewEntry();
+    virtual s32 func_v6() {
+        return 18;
+    }
+    virtual s32 UpdateScreen() {
+        return 18;
+    }
+    virtual void LoadBgs();
+    virtual void PrintProfile();
+    virtual void PrintDescription();
+    virtual void UpdateObjPositions();
+    virtual void SetupWazaIcons();
+    virtual void ShowPicture();
+
+    /* 5fbe */ u8 pad_5fbe[0x2];
+    /* 5fc0 */ void *mWazaIconFile;
+    /* 5fc4 */ Obj *mWazaIconObjs[3];
+};
+
+// Menu screen for one yakumono: its name, text, picture and the icons of the Pokemon moves it lists.
+class MenuYakumono : public MenuPokemonBase {
+public:
+    MenuYakumono(const Unk020737c8D &a);
+    virtual ~MenuYakumono();
+    virtual s32 func_v6() {
+        return 19;
+    }
+    virtual s32 UpdateScreen();
+    virtual void LoadBgs();
+    virtual void PrintProfile();
+    virtual void PrintDescription();
+    virtual void UpdateObjPositions();
+    virtual void SetupWazaIcons();
+    virtual void ShowPicture();
+
+    /* 5fbe */ u8 pad_5fbe[0x2];
+    /* 5fc0 */ void *mWazaIconFile;
+    /* 5fc4 */ Obj *mWazaIconObjs[12];
+};
 
 struct ZukanSortRow {
     /* 00 */ u16 mFilter52Entry;
@@ -1521,10 +1571,12 @@ public:
     MenuFile(const Unk020737c8D &a);
     virtual ~MenuFile();
     virtual s32 UpdateMenu();
-    virtual void DrawMenu();
+    virtual void DrawMenu() {}
     virtual void StartMenuClose();
     virtual s32 IsMenuCloseDone();
-    virtual s32 func_v6();
+    virtual s32 func_v6() {
+        return 3;
+    }
     virtual s32 GetMenuPick(s32 a, s32 b);
     virtual void vfunc_2();
     virtual void ReleaseBg();
@@ -1554,7 +1606,7 @@ public:
     /* 7070 */ void *mPageIconFile;
     /* 7074 */ void *mCheckFile;
     /* 7078 */ void *mWazaIconFile;
-    /* 707c */ CursorObjBase *mCursors[3];
+    /* 707c */ WhitePaletteCursorObj *mCursors[3];
     /* 7088 */ ZukanIcon *mPageButtons[16];
     /* 70c8 */ Obj *mLabelObjs[14];
     /* 7100 */ Obj *mPageIconObjs[10];
@@ -1606,52 +1658,54 @@ struct Unk0207e270B {
     /* 00 */ u8 mUnk_00[4];
 };
 
-class MenuPokemonTap;
-
 struct Unk0207fe9cA {
     /* 00 */ s16 mUnk_00[7];
 };
 
 s32 GetPokemonTapIconInput(MenuPokemonTap *menu, s32 x, s32 y);
 
-// Menu screen for one yakumono: its name, text, picture and the icons of the Pokemon moves it lists.
-class MenuYakumono : public MenuPokemonBase {
+class CaptureWinObj {
 public:
-    MenuYakumono(const Unk020737c8D &a);
-    virtual ~MenuYakumono();
-    virtual s32 func_v6();
-    virtual s32 UpdateScreen();
-    virtual void LoadBgs();
-    virtual void PrintProfile();
-    virtual void PrintDescription();
-    virtual void UpdateObjPositions();
-    virtual void SetupWazaIcons();
-    virtual void ShowPicture();
+    CaptureWinObj();
+    CaptureWinObj(s16 a, s16 b);
+    virtual ~CaptureWinObj();
+    virtual void func_v2() {}
+    virtual void func_v3() {}
+    virtual void func_v4() {}
 
-    /* 5fbe */ u8 pad_5fbe[0x2];
-    /* 5fc0 */ void *mWazaIconFile;
-    /* 5fc4 */ Obj *mWazaIconObjs[12];
+    void func_020785e4(s32 a, s32 b, s32 c);
+    void func_020785fc(const char *a);
+    void func_020786c4(s32 a, s32 b);
+    void func_020786ec(s32 a, s32 b, s32 c, u8 d);
+    void func_02078718();
+
+    /* 04 */ Obj *mUnk_04;
+    /* 08 */ void *mUnk_08;
+    /* 0c */ s16 mUnk_0c;
+    /* 0e */ s16 mUnk_0e;
+    /* 10 */ s16 mUnk_10;
+    /* 12 */ s16 mUnk_12;
+    /* 14 */ s16 mUnk_14;
+    /* 16 */ s16 mUnk_16;
+    /* 18 */ s16 mUnk_18;
+    /* 1a */ s8 mUnk_1a;
 };
 
-class MenuPokemonNewEntry : public MenuPokemonBase {
+class CaptureNameWinObj : public CaptureWinObj {
 public:
-    MenuPokemonNewEntry(const Unk020737c8D &a);
-    virtual ~MenuPokemonNewEntry();
-    virtual s32 func_v6();
-    virtual s32 UpdateScreen();
-    virtual void LoadBgs();
-    virtual void PrintProfile();
-    virtual void PrintDescription();
-    virtual void UpdateObjPositions();
-    virtual void SetupWazaIcons();
-    virtual void ShowPicture();
+    CaptureNameWinObj(s16 a, s16 b);
+    virtual ~CaptureNameWinObj();
+    virtual void func_v2();
+    virtual void func_v3();
+    virtual void func_v4();
 
-    /* 5fbe */ u8 pad_5fbe[0x2];
-    /* 5fc0 */ void *mWazaIconFile;
-    /* 5fc4 */ Obj *mWazaIconObjs[3];
+    void func_020784ec();
+
+    /* 1b */ u8 pad_1b[0x1];
+    /* 1c */ void *mUnk_1c;
+    /* 20 */ u8 **mUnk_20;
+    /* 24 */ s16 mUnk_24;
 };
-
-class MenuPokemon;
 
 s32 GetPokemonIconInput(MenuPokemon *menu, s32 x, s32 y);
 void StartPokemonScroll(MenuPokemon *menu, s32 scrollState);
@@ -1659,80 +1713,47 @@ void UpdatePokemonScroll(MenuPokemon *menu);
 void UpdatePartyCountObjs(MenuPokemon *menu);
 void LoadPartyCountObjs(MenuPokemon *owner);
 
-class MenuPokemonTap : public MenuPokemonBase {
+class CaptureTimeWinObj : public CaptureWinObj {
 public:
-    MenuPokemonTap(const Unk020737c8D &a, s32 b);
-    virtual ~MenuPokemonTap();
-    virtual void StartMenuClose();
-    virtual s32 IsMenuCloseDone();
-    virtual s32 func_v6();
-    virtual void OpenMenuIconSet(s32 a);
-    virtual void CloseMenuIconSet(s32 a);
-    virtual s32 UpdateScreen();
-    virtual void LoadBgs();
-    virtual void PrintProfile();
-    virtual void PrintDescription();
-    virtual void UpdateObjPositions();
-    virtual void SetupWazaIcons();
-    virtual void ShowPicture();
-    virtual void SetupSpeciesNo();
-    virtual void SetupSpecies();
+    CaptureTimeWinObj(s16 a, s16 b);
+    virtual ~CaptureTimeWinObj();
+    virtual void func_v2();
+    virtual void func_v3();
+    virtual void func_v4();
 
-    /* 5fbe */ u8 pad_5fbe[0x2];
-    /* 5fc0 */ void *mNoPictureIconFile;
-    /* 5fc4 */ void *mWazaIconFile;
-    /* 5fc8 */ Obj *mNoPictureIconObj;
-    /* 5fcc */ Obj *mWazaIconObjs[3];
-    /* 5fd8 */ s32 mMenuId;
-    /* 5fdc */ s32 mSpeciesNo;
-    /* 5fe0 */ s32 mSpecies;
-    /* 5fe4 */ u8 mState;
+    void func_02078150(u32 a);
+    void func_02078154();
+    void func_02078238(s32 a, s32 b, s32 c, u32 d, u8 e);
+    void func_020782a0();
+
+    /* 1b */ u8 pad_1b[0x1];
+    /* 1c */ void *mUnk_1c;
+    /* 20 */ Obj *mUnk_20[5];
+    /* 34 */ u32 mUnk_34;
 };
 
 struct Unk02082178A {
     /* 00 */ s16 mUnk_00[7];
 };
 
-class MenuPokemon : public MenuPokemonBase {
+class CaptureExpWinObj : public CaptureWinObj {
 public:
-    MenuPokemon(const Unk020737c8D &a, s32 b, s32 c);
-    virtual ~MenuPokemon();
-    virtual void StartMenuClose();
-    virtual s32 IsMenuCloseDone();
-    virtual s32 func_v6();
-    virtual s32 GetMenuPick(s32 a, s32 b);
-    virtual void OpenMenuIconSet(s32 a);
-    virtual void CloseMenuIconSet(s32 a);
-    virtual void RequestMenuPokemonChange(s32 a, s32 b);
-    virtual s32 UpdateScreen();
-    virtual void LoadBgs();
-    virtual void PrintProfile();
-    virtual void PrintDescription();
-    virtual void UpdateObjPositions();
-    virtual void SetupWazaIcons();
-    virtual void ShowPicture();
+    CaptureExpWinObj(s16 a, s16 b);
+    virtual ~CaptureExpWinObj();
+    virtual void func_v2();
+    virtual void func_v3();
+    virtual void func_v4();
 
-    /* 5fbe */ u8 pad_5fbe[0x2];
-    /* 5fc0 */ void *mReleaseIconFile;
-    /* 5fc4 */ void *mWazaIconFile;
-    /* 5fc8 */ Obj *mCountObjs[5];
-    /* 5fdc */ Obj *mWazaIconObjs[3];
-    /* 5fe8 */ s32 mMenuId;
-    /* 5fec */ s32 mReturnMenuId;
-    /* 5ff0 */ UnkStruct_0208eebc mYesNoIcons;
-    /* 6060 */ UnkStruct_0208eebc mActionIcons;
-    /* 60d0 */ s32 mShownCount;
-    /* 60d4 */ s32 mShownLimit;
-    /* 60d8 */ s32 mSpeciesNo;
-    /* 60dc */ s32 mSpecies;
-    /* 60e0 */ s32 mNextSpeciesNo;
-    /* 60e4 */ s32 mNextSpecies;
-    /* 60e8 */ s32 mScrollX;
-    /* 60ec */ u8 mScrollState;
-    /* 60ed */ u8 mState;
+    void func_02077f08(s32 a, s32 b, s32 c, s32 d, u8 e);
+    void func_02077f80();
+
+    /* 1b */ u8 pad_1b[0x1];
+    /* 1c */ void *mUnk_1c;
+    /* 20 */ Obj *mUnk_20;
+    /* 24 */ void *mUnk_24;
+    /* 28 */ u8 **mUnk_28;
+    /* 2c */ s16 mUnk_2c;
 };
-
-class MenuPlayer;
 
 u8 GetPlayerIconInput(MenuPlayer *menu, s32 x, s32 y);
 void OpenPlayerMenuIcons(MenuPlayer *menu);
@@ -1742,49 +1763,140 @@ struct MapIconPosition {
     /* 02 */ u16 mY;
 };
 
-class MenuPlayerNoMenu : public MenuPlayerSub {
+class MenuCapture : public MenuBase {
 public:
-    MenuPlayerNoMenu(const Unk020737c8D &a);
-    virtual ~MenuPlayerNoMenu();
+    MenuCapture(const Unk020737c8D &a);
+    virtual ~MenuCapture();
     virtual s32 UpdateMenu();
-    virtual void DrawMenu();
+    virtual void DrawMenu() {}
     virtual void StartMenuClose();
     virtual s32 IsMenuCloseDone();
-    virtual s32 func_v6();
+    virtual s32 func_v6() {
+        return 20;
+    }
+    virtual s32 GetMenuPick(s32 a, s32 b);
+    virtual void OpenMenuIconSet(s32 a);
+    virtual void CloseMenuIconSet(s32 a);
+    virtual void SlideInMenuIcon(s32 a);
+    virtual void SlideOutMenuIcon(s32 a);
+    virtual void SlideOutMenuEscapeIcons();
+    virtual void ShowMenuEscapeIcons();
+    virtual void SetMenuShownTime(s32 a);
+    virtual void SetMenuIconKindParked(s32 a, s32 b);
+    virtual s32 IsMenuChoiceOpen() {
+        return func_0208e8e8(&mYesNoIcons);
+    }
+    virtual s32 GetMenuChoice() {
+        return mChoice;
+    }
+    virtual void ShowMenuCapturePokemon(s32 a, s32 b);
+    virtual void HideMenuCapturePokemon();
+    virtual void SetMenuWindowOffset(s32 *a);
+    virtual void ClearMenuWindowOffset();
 
-    /* 4516 */ u8 mUnk_4516[0x802];
-    /* 4d18 */ void *mToumeiFile;
-    /* 4d1c */ Bg mToumeiBg;
-    /* 4d44 */ u8 mStarted;
+    /* 0042 */ u8 pad_0042[0x2];
+    /* 0044 */ u32 mTextPixels[0x4c0];
+    /* 1344 */ TextPrinter mTextPrinter;
+    /* 1368 */ u8 pad_1368[0x800];
+    /* 1b68 */ u8 mCapture1ScreenMap[0x800];
+    /* 2368 */ u8 mCapture3ScreenMap[0x1000];
+    /* 3368 */ u8 mCapture2ScreenMap[0x800];
+    /* 3b68 */ void *mUnk_3b68;
+    /* 3b6c */ void *mCapture1File;
+    /* 3b70 */ void *mCapture3File;
+    /* 3b74 */ void *mCapture2File;
+    /* 3b78 */ Bg mUnk_3b78;
+    /* 3ba0 */ Bg mCapture1Bg;
+    /* 3bc8 */ Bg mCapture3Bg;
+    /* 3bf0 */ Bg mCapture2Bg;
+    /* 3c18 */ void *mUnk_3c18;
+    /* 3c1c */ void *mCapture3PaletteFile;
+    /* 3c20 */ void *mColorPaletteFile;
+    /* 3c24 */ BgDesc *mCapture2BgDesc;
+    /* 3c28 */ void *mUnk_3c28;
+    /* 3c2c */ u8 **mCapture3Palettes;
+    /* 3c30 */ u8 **mColorPalettes;
+    /* 3c34 */ CaptureNameWinObj mNameWindow;
+    /* 3c5c */ CaptureTimeWinObj mTimeWindow;
+    /* 3c94 */ CaptureExpWinObj mExpWindow;
+    /* 3cc4 */ u16 mUnk_3cc4;
+    /* 3cc6 */ u8 mPaletteFrames;
+    /* 3cc7 */ u8 mPaletteIndex;
+    /* 3cc8 */ u8 mPictureState;
+    /* 3cc9 */ u8 mPictureFrames;
+    /* 3cca */ u16 mShownSpecies;
+    /* 3ccc */ u16 mPendingSpecies;
+    /* 3cce */ u16 mShownPokemonId;
+    /* 3cd0 */ u16 mPendingPokemonId;
+    /* 3cd2 */ u16 mPictureBobY;
+    /* 3cd4 */ u16 mBobFrames;
+    /* 3cd6 */ u16 mBobbingUp;
+    /* 3cd8 */ UnkStruct_0208eebc mMenuIcons;
+    /* 3d48 */ UnkStruct_0208eebc mYesNoIcons;
+    /* 3db8 */ s32 mChoice;
+    /* 3dbc */ s32 mPickedIcon;
+    /* 3dc0 */ s32 mNextMenuId;
+    /* 3dc4 */ u8 mState;
+    /* 3dc5 */ u8 mWindowOffsetSet;
+    /* 3dc6 */ u8 pad_3dc6[2];
 };
 
-class SaveMessageTask;
-
-class MenuPlayer : public MenuPlayerSub {
+class MenuContest : public MenuBase {
 public:
-    MenuPlayer(const Unk020737c8D &a);
-    virtual ~MenuPlayer();
+    MenuContest(const Unk020737c8D &a);
+    virtual ~MenuContest();
     virtual s32 UpdateMenu();
-    virtual void DrawMenu();
+    virtual void DrawMenu() {}
     virtual void StartMenuClose();
     virtual s32 IsMenuCloseDone();
-    virtual s32 func_v6();
+    virtual s32 func_v6() {
+        return 28;
+    }
+    virtual s32 GetMenuPick(s32 a, s32 b);
+    virtual void OpenMenuIconSet(s32 a);
+    virtual void CloseMenuIconSet(s32 a);
+    virtual void SlideInMenuIcon(s32 a);
+    virtual void SlideOutMenuIcon(s32 a);
+    virtual void SlideOutMenuEscapeIcons();
+    virtual void ShowMenuEscapeIcons() {}
+    virtual s32 IsMenuChoiceOpen() {
+        return func_0208e8e8(&mYesNoIcons);
+    }
+    virtual s32 GetMenuChoice() {
+        return mChoice;
+    }
+    virtual void AddMenuContestAmount(s32 a);
 
-    /* 4516 */ u8 mUnk_4516[0x802];
-    /* 4d18 */ void *mToumeiFile;
-    /* 4d1c */ Bg mToumeiBg;
-    /* 4d44 */ SaveMessageTask *mSaveTask;
-    /* 4d48 */ MessageWindow *mMessageWindow;
-    /* 4d4c */ UnkStruct_0208eebc mMenuIcons;
-    /* 4dbc */ u8 mState;
-    /* 4dbd */ u8 mPickedIcon;
+    void UpdateContestRemovedDisplay();
+    void UpdateContestScoreDisplay();
+    void UpdateContestTimeDisplay();
+
+    /* 0042 */ u8 pad_0042[0xac2];
+    /* 0b04 */ TextPrinter mTextPrinter;
+    /* 0b28 */ u32 mScreenMap;
+    /* 0b2c */ u8 pad_0b2c[0x7fc];
+    /* 1328 */ void *mBgFile;
+    /* 132c */ Bg mBg;
+    /* 1354 */ UnkStruct_0208eebc mMenuIcons;
+    /* 13c4 */ UnkStruct_0208eebc mYesNoIcons;
+    /* 1434 */ s32 mChoice;
+    /* 1438 */ u8 *mStandObjDesc;
+    /* 143c */ void *mObjFile;
+    /* 1440 */ Obj *mLabelObj;
+    /* 1444 */ Obj *mTimeDigitObjs[5];
+    /* 1458 */ Obj *mTimeMarkObjs[3];
+    /* 1464 */ Obj *mScoreDigitObjs[7];
+    /* 1480 */ Obj *mRemovedCountDigitObjs[4];
+    /* 1490 */ u32 mShownTime;
+    /* 1494 */ u32 mShownScore;
+    /* 1498 */ u32 mShownRemovedCount;
+    /* 149c */ s32 mPendingAmount;
+    /* 14a0 */ u8 mInputDisabled;
+    /* 14a1 */ u8 pad_14a1[3];
 };
 
 void func_0208ddd4(SubTextureObj *a);
 void func_0208de00(SubTextureObj *a, s32 b);
-
-#include "main/code_0206facc.h"
-
 void func_0208de18(SubTextureObj *a, const char *b, s32 c);
 void func_0208dea0(SubTextureObj *a, const char *b, const char *c, s32 d);
 void ClearCursorObjRestorePaletteOffset(CursorObjBase *cursor);
@@ -1796,11 +1908,7 @@ void func_0208e020(CursorObjBase *a, s32 b);
 void func_0208e040(CursorObjBase *a, u8 *b, s32 c, s32 d, s32 e, u8 f, u8 g);
 void func_0208e074(CursorObjBase *a, u8 *b, s32 c, s32 d, s32 e, u8 f, u8 g);
 void SetCursorObjPriority(CursorObjBase *a, u32 b, s32 c);
-
 void func_0208e140(CursorObjBase *p, s32 q, s32 r);
-
-class UnkStruct_0208e818;
-
 void SetCursorObjAnim(CursorObjBase *cursor, s32 animId);
 CursorObjBase *func_0208e19c(CursorObjBase *a);
 void func_0208e1d4(ZukanIcon *a, s32 b, s32 c, s32 d, signed char e);
@@ -1813,10 +1921,6 @@ void func_0208e448(CursorObjBase *a, Obj *b, s32 c, s32 d);
 void func_0208e458(CursorObjBase *a);
 void func_0208e468(CursorObjBase *a, s16 b, s16 c, u8 d, s16 e);
 void func_0208e6e0(UnkStruct_0208e818 *a, s16 b, s16 c);
-
-#include "main/code_020346f0.h"
-#include "main/code_02029f5c.h"
-#include "main/code_020b20b0.h"
 
 struct Unk020e93a4 {
     /* 00 */ s8 mUnk_00;
@@ -1853,8 +1957,6 @@ struct Unk02001af4 {
     /* 0x14 */ Unk020346f0D mTouchPos;
 };
 
-struct Unk020aef18C;
-
 struct InputMgr {
     InputMgr();
     ~InputMgr();
@@ -1883,10 +1985,12 @@ public:
 
     int IsClearCheckerCloseChosen(int a, int b);
     virtual s32 UpdateMenu();
-    virtual void DrawMenu();
+    virtual void DrawMenu() {}
     virtual void StartMenuClose();
     virtual s32 IsMenuCloseDone();
-    virtual s32 func_v6();
+    virtual s32 func_v6() {
+        return 27;
+    }
 
     /* 4524 */ u32 mTitleTextPixels;
     /* 4528 */ u8 pad_4528[0x2fc];
@@ -1904,8 +2008,8 @@ public:
     /* 95f8 */ UnkStruct_0208fbf8 mUnk_95f8;
     /* a2c0 */ void *mRecord2IconFile;
     /* a2c4 */ void *mRecord1IconFile;
-    /* a2c8 */ CursorObjBase *mCloseButton;
-    /* a2cc */ CursorObjBase *mRowObjs[4];
+    /* a2c8 */ WhitePaletteCursorObj *mCloseButton;
+    /* a2cc */ WhitePaletteCursorObj *mRowObjs[4];
     /* a2dc */ ScrollBarCtrl mScrollBar;
     /* a310 */ u16 mScrollY;
     /* a312 */ u8 mState;
@@ -1915,7 +2019,6 @@ public:
 };
 
 extern InputMgr *gInputMgr;
-
 int IsMainScreenFadeDone(void *fade);
 int IsSubScreenFadeDone(void *fade);
 void func_0208cc78(MenuBase *a, int b);
@@ -1923,8 +2026,80 @@ void operator delete(void *block);
 void DeactivateBgHandle(BgHandle &handle);
 void SetObjAnim(Obj *obj, int anim);
 
-#include "main/code_0202ad04.h"
-#include "main/code_020621d8.h"
+class MenuDictionary : public MenuBase, public BgHandle {
+public:
+    s32 UpdateDictionaryList(u16 a, u16 b);
+    MenuDictionary(const Unk020737c8D &a);
+    virtual ~MenuDictionary();
+    virtual s32 UpdateMenu();
+    virtual void DrawMenu() {}
+    virtual void StartMenuClose();
+    virtual s32 IsMenuCloseDone();
+    virtual s32 func_v6() {
+        return 29;
+    }
+    virtual void vfunc_2();
+    virtual void ReleaseBg();
+
+    /* 0050 */ HSN::FgmHandle mDictionaryFgm;
+    /* 0060 */ u32 mTextPixels[0x1100];
+    /* 4460 */ TextPrinter mTextPrinter;
+    /* 4484 */ u8 mTitleScreenMap[0x800];
+    /* 4c84 */ u8 mViewScreenMap[0x1000];
+    /* 5c84 */ u8 mZitenScreenMap[0x1000];
+    /* 6c84 */ u8 mPictureScreenMap[0x800];
+    /* 7484 */ void *mTitleBgFile;
+    /* 7488 */ void *mListBgFile;
+    /* 748c */ void *mEntryBgFile;
+    /* 7490 */ void *mZitenBgFile;
+    /* 7494 */ void *mPictureFile;
+    /* 7498 */ Bg mTitleBg;
+    /* 74c0 */ Bg mViewBg;
+    /* 74e8 */ Bg mZitenBg;
+    /* 7510 */ Bg mPictureBg;
+    /* 7538 */ void *mListBgDesc;
+    /* 753c */ void *mEntryBgDesc;
+    /* 7540 */ void *mRowButtonFile;
+    /* 7544 */ void *mRowMarkFile;
+    /* 7548 */ void *mCloseButtonFile;
+    /* 754c */ void *mArrowButtonFile;
+    /* 7550 */ void *mUnk_7550;
+    /* 7554 */ void *mUnk_7554;
+    /* 7558 */ u8 *mRowButtonObjDesc;
+    /* 755c */ u8 *mRowMarkObjDesc;
+    /* 7560 */ u8 *mCloseButtonObjDesc;
+    /* 7564 */ u8 *mArrowButtonObjDesc;
+    /* 7568 */ s32 mUnk_7568;
+    /* 756c */ s32 mUnk_756c;
+    /* 7570 */ WhitePaletteCursorObj *mRowButtons[6];
+    /* 7588 */ Obj *mRowMarkObjs[6];
+    /* 75a0 */ WhitePaletteCursorObj *mCloseButton;
+    /* 75a4 */ WhitePaletteCursorObj *mArrowButtons[2];
+    /* 75ac */ Obj *mUnk_75ac;
+    /* 75b0 */ Obj *mUnk_75b0;
+    /* 75b4 */ DictionaryScrollBarCtrl mScrollBar;
+    /* 75e8 */ void *mDictionaryCsvFile;
+    /* 75ec */ DictionaryEntry *mEntries;
+    /* 75f0 */ u8 mListEntries[0x50];
+    /* 7640 */ u8 mEntryCount;
+    /* 7641 */ u8 pad_7641[0x3];
+    /* 7644 */ s32 mPickedRow;
+    /* 7648 */ s16 mView;
+    /* 764a */ u8 mState;
+    /* 764b */ u8 mEntryIndex;
+    /* 764c */ u8 mListIndex;
+    /* 764d */ u8 mScroll;
+    /* 764e */ u8 mRowsMoving;
+};
+
+void func_0207018c(MenuMgr *a, s32 b);
+s32 func_020701a0(MenuMgr *a);
+s32 func_020701b8(MenuMgr *a);
+void func_020707e8(MenuMgr *a);
+void func_0208e938(UnkStruct_0208eebc *a, signed char b, s32 c, s32 d, signed char e, signed char f, signed char g);
+s32 func_0208ea0c(UnkStruct_0208eebc *a);
+u8 func_0208ea70(UnkStruct_0208eebc *a, s32 b, s32 c);
+int func_0208f0e8(UnkStruct_0208fbf8 *a);
 
 typedef struct MenuMgr : public ModeFade {
     MenuMgr();
@@ -1956,45 +2131,6 @@ typedef struct MenuMgr : public ModeFade {
     /* 2dd */ signed char mDictionaryScroll;
 } MenuMgr;
 
-void func_0207018c(MenuMgr *a, s32 b);
-
-s32 func_020701a0(MenuMgr *a);
-s32 func_020701b8(MenuMgr *a);
-
-void func_020707e8(MenuMgr *a);
-
-void func_0208e938(UnkStruct_0208eebc *a, signed char b, s32 c, s32 d, signed char e, signed char f, signed char g);
-
-s32 func_0208ea0c(UnkStruct_0208eebc *a);
-
-u8 func_0208ea70(UnkStruct_0208eebc *a, s32 b, s32 c);
-
-int func_0208f0e8(UnkStruct_0208fbf8 *a);
-
-#include "main/code_020b2690.h"
-#include "main/code_02000b88.h"
-#include "main/code_020b0be8.h"
-
-class TouchShadowObj : public Obj {
-public:
-    TouchShadowObj(UnkStruct_0208fffc &a) : Obj(a) {
-        mTouchObj = 0;
-        mOffsetX = 2;
-        mOffsetY = 2;
-        mTouchObj = &a;
-    }
-    virtual ~TouchShadowObj();
-    virtual void UpdateObj();
-
-    static void *operator new(unsigned long a) {
-        return ::operator new(a);
-    }
-
-    /* 4c */ UnkStruct_0208fffc *mTouchObj;
-    /* 50 */ s16 mOffsetX;
-    /* 52 */ s16 mOffsetY;
-};
-
 class Unk0208f8c8E {
 public:
     Unk0208f8c8E() {
@@ -2008,3 +2144,11 @@ public:
     /* 0x00 */ HSN::HeapExpBase *mUnk_00;
     /* 0x04 */ u8 mUnk_04;
 };
+
+#define APPEND_TEXT_LIMIT 100
+s32 AppendUnpaddedNumberAt(s32 pos, u16 *dest, s32 value, u8 addsTerminator);
+s32 AppendTwoSpacePaddedNumberAt(s32 pos, u16 *dest, s32 value, s32 digitCount, u8 keepsZeros, u8 addsTerminator);
+s32 AppendNumberAt(s32 pos, u16 *dest, s32 value, s32 digitCount, u8 keepsZeros, u8 addsTerminator);
+s32 AppendMenuMessageAt(s32 pos, u16 *dest, u32 messageId, BOOL addsTerminator);
+s32 AppendTextAt(s32 pos, u16 *dest, u16 *text, BOOL addsTerminator);
+s16 ComputeNextTowardTarget(s32 current, s32 target, s32 framesRemaining);

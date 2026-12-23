@@ -2328,10 +2328,6 @@ void ClearLineupHighlight(MapSnatch *mapSnatch) {
     }
 }
 
-void NopSlideOutMenuIcon() {}
-
-void NopSlideInMenuIcon() {}
-
 void UpdateCaptureMenuButtons(MapSnatch *mapSnatch) {
     s32 c;
     s32 d;
@@ -2564,10 +2560,6 @@ int CountMarkedLineupPokemon(MapSnatch *mapSnatch) {
         }
     }
     return n;
-}
-
-s32 GetNoMenuChoice() {
-    return -1;
 }
 
 static inline PlayerRecord *GetMapPlayerRecord(s16 a) {
@@ -3752,8 +3744,6 @@ s32 MapSnatch::PickPokemon(Pokemon *pokemon) {
     return 0;
 }
 
-void Unk020f4724B::SetMenuIconKindParked(s32 a, s32 b) {}
-
 void MapSnatch::StartCapture() {
     mUpdateDisabled = 0;
     SetCaptureLineEnabled(1);
@@ -4235,8 +4225,6 @@ void MapSnatch::SetPickMessageHidden(s32 hidden) {
     }
 }
 
-void Unk020f4724B::CloseMenuIconSet(s32 a) {}
-
 void ClearReleaseSelection(MapSnatch *mapSnatch) {
     s32 i;
     for (i = 0; i < mapSnatch->mLineupCount; i++) {
@@ -4253,8 +4241,6 @@ void ClearReleaseSelection(MapSnatch *mapSnatch) {
     }
     mapSnatch->mIcon13Shown = 0;
 }
-
-void Unk020f4724B::OpenMenuIconSet(s32 a) {}
 
 void ShowMapIcon12(MapSnatch *mapSnatch) {
     gModeMgr->RequestMenu(2, 0, 0, 0);

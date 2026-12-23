@@ -52,33 +52,6 @@ BOOL ShouldEndCapture(MapSnatch *mapSnatch);
 BOOL IsCaptureInLevelUp(MapSnatch *mapSnatch);
 int RecordFreshCaptures(MapSnatch *mapSnatch);
 
-class Unk020f4724B {
-public:
-    virtual void vfunc_0();
-    virtual void vfunc_1();
-    virtual s32 vfunc_2();
-    virtual void vfunc_3();
-    virtual void vfunc_4();
-    virtual s32 vfunc_5();
-    virtual s32 vfunc_6();
-    virtual s32 vfunc_7();
-    virtual void vfunc_8(Unk020737c8D *a);
-    virtual s32 vfunc_9(s32 a, s32 b);
-    virtual void OpenMenuIconSet(s32 a);
-    virtual void CloseMenuIconSet(s32 a);
-    virtual void vfunc_12(s32 a);
-    virtual void vfunc_13(s32 a);
-    virtual void vfunc_14();
-    virtual void vfunc_15();
-    virtual void vfunc_16(s32 a);
-    virtual void SetMenuIconKindParked(s32 a, s32 b);
-    virtual s32 vfunc_18();
-    virtual s32 vfunc_19();
-    virtual void vfunc_20(s32 a, s32 b);
-    virtual void vfunc_21(s32 a, s32 b);
-    virtual void vfunc_22();
-};
-
 #include "main/code_02003260.h"
 #include "main/code_02065784.h"
 #include "main/code_020027b8.h"
@@ -710,7 +683,6 @@ void SetCaptureLineStopping(MapSnatch *mapSnatch, s32 b);
 
 BOOL IsSlowMotionSkipFrame(MapSnatch *mapSnatch);
 
-s32 GetNoMenuChoice();
 int CountMarkedLineupPokemon(MapSnatch *mapSnatch);
 void SpawnAssistRateEffects(MapSnatch *mapSnatch);
 void QueueCaptureMosaic(MapSnatch *mapSnatch);
@@ -720,8 +692,6 @@ void UpdateMosaicRamp(MapSnatch *mapSnatch);
 void StartMosaicIncrease(MapSnatch *mapSnatch);
 void StartMosaicDecrease(MapSnatch *mapSnatch);
 void UpdateCaptureMenuButtons(MapSnatch *mapSnatch);
-void NopSlideInMenuIcon();
-void NopSlideOutMenuIcon();
 void ClearLineupHighlight(MapSnatch *mapSnatch);
 void UpdateLineupHighlight(MapSnatch *mapSnatch);
 void FinishTelopEnd(MapSnatch *mapSnatch);
