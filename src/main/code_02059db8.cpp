@@ -141,8 +141,8 @@ void UpdateCharacterSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, Map *map
         if (object == NULL) {
             return;
         }
-        if (slot->mCharacterSpawn->mCharacterId != 0) {
-            object->mSpawnCharacterId = slot->mCharacterSpawn->mCharacterId;
+        if (slot->mCharacterSpawn->mSpawnCharacterId != 0) {
+            object->mSpawnCharacterId = slot->mCharacterSpawn->mSpawnCharacterId;
         }
         scriptId = FindYakuScriptId(gMissionData, object);
         if (scriptId == 0) {
@@ -151,7 +151,7 @@ void UpdateCharacterSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, Map *map
         if (scriptId > 0) {
             SetCharacterScript(gCharacterMgr, object, scriptId);
         }
-        slot->mCharacterId = object->mSpawnCharacterId;
+        slot->mSpawnCharacterId = object->mSpawnCharacterId;
         slot->mScriptId = scriptId;
         FindOrAddCharacterHandle(gCharacterMgr, object);
     } else if (fourthMet == 0) {

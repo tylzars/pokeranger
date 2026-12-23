@@ -14,6 +14,6 @@ s32 GetCharacterHandleTypeId(CharacterHandle *handle) {
     return handle->mCharacter->GetCharacterId();
 }
 
-u16 GetCharacterHandleCharacterId(CharacterHandle *handle) {
+u16 GetCharacterHandleSpawnCharacterId(CharacterHandle *handle) {
     return handle->mCharacter->mSpawnCharacterId;
 }

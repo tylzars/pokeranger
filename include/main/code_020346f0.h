@@ -141,7 +141,7 @@ public:
     virtual s32 GetNoInKind();
     virtual s32 GetSpawnId();
     virtual s32 GetSpawnMapId();
-    virtual s32 GetSpeciesNo();
+    virtual s32 GetNameNo();
     virtual s32 GetCharacterPartyIndex();
     virtual u32 GetWazaKind();
     virtual s32 GetWazaLevel();

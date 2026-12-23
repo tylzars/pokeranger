@@ -51,8 +51,8 @@ BOOL HasCharacterFinishedForcedLeave(CharacterHandle *handle) {
     return handle->mCharacter->HasFinishedForcedLeave();
 }
 
-s32 GetCharacterSpeciesNo(CharacterHandle *handle) {
-    return handle->mCharacter->GetSpeciesNo();
+s32 GetCharacterNameNo(CharacterHandle *handle) {
+    return handle->mCharacter->GetNameNo();
 }
 
 void SetCharacterKindOutline(CharacterHandle *handle, s32 enable) {

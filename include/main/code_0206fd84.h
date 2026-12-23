@@ -220,8 +220,8 @@ int IsNonDetailMenuOpen(MenuMgr *mgr);
 void func_02070950(MenuMgr *mgr);
 int func_02070968(MenuMgr *mgr);
 void func_020709c4(MenuMgr *mgr, s32 trialIndex);
-void func_020709e4(MenuMgr *mgr, s32 kind, s32 species, s32 entryNo, u8 detailsHidden);
-void func_02070a8c(MenuMgr *mgr, s32 kind, s32 species, s32 entryNo, u8 detailsHidden);
+void func_020709e4(MenuMgr *mgr, s32 kind, s32 species, s32 noInKind, u8 detailsHidden);
+void func_02070a8c(MenuMgr *mgr, s32 kind, s32 species, s32 noInKind, u8 detailsHidden);
 void func_02070aac(MenuMgr *a, s32 b, s32 c, s32 d, u8 pokeIconOnly);
 void func_02070bfc(MenuMgr *mgr);
 void func_02070c4c(MenuMgr *mgr, s32 mapId);
@@ -235,7 +235,7 @@ struct Unk020737c8D {
     /* 06 */ s16 mUnk_06;
     /* 08 */ s16 mUnk_08;
     /* 0a */ s16 mUnk_0a;
-    /* 0c */ s32 mEntryNo;
+    /* 0c */ s32 mNoInKind;
     /* 10 */ s32 mSpecies;
     /* 14 */ s32 mCaptureSpeciesNo;
     /* 18 */ s32 mCaptureCharacterId;
@@ -594,7 +594,7 @@ void LoadCaptureBgPalette(MenuCapture *owner, s32 lineType);
 void PrintCaptureNames(MenuCapture *owner);
 void ClearCaptureText(MenuCapture *owner);
 void UpdateCapturePicture(MenuCapture *owner);
-void ShowCapturePokemon(MenuCapture *owner, u16 pokemonId, u16 species, u8 animated);
+void ShowCapturePokemon(MenuCapture *owner, u16 pokemonId, u16 speciesNo, u8 animated);
 
 class MenuCompeTimer {
 public:
@@ -632,7 +632,7 @@ public:
         b->mUnk_06 = mUnk_0014.mUnk_06;
         b->mUnk_08 = mUnk_0014.mUnk_08;
         b->mUnk_0a = mUnk_0014.mUnk_0a;
-        b->mEntryNo = mUnk_0014.mEntryNo;
+        b->mNoInKind = mUnk_0014.mNoInKind;
         b->mSpecies = mUnk_0014.mSpecies;
         b->mCaptureSpeciesNo = mUnk_0014.mCaptureSpeciesNo;
         b->mCaptureCharacterId = mUnk_0014.mCaptureCharacterId;
@@ -1806,8 +1806,8 @@ public:
     /* 3cc7 */ u8 mPaletteIndex;
     /* 3cc8 */ u8 mPictureState;
     /* 3cc9 */ u8 mPictureFrames;
-    /* 3cca */ u16 mShownSpecies;
-    /* 3ccc */ u16 mPendingSpecies;
+    /* 3cca */ u16 mShownSpeciesNo;
+    /* 3ccc */ u16 mPendingSpeciesNo;
     /* 3cce */ u16 mShownPokemonId;
     /* 3cd0 */ u16 mPendingPokemonId;
     /* 3cd2 */ u16 mPictureBobY;

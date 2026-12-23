@@ -8,7 +8,7 @@ void ClearYakumonoTotals(Yakumono *view) {
     s32 j;
     for (i = 0; i < 4; i++) {
         for (j = 0; j < 4; j++) {
-            view->mUnk_5d4[i].mSpecies[j] = 0;
+            view->mUnk_5d4[i].mTotals[j] = 0;
         }
     }
 }

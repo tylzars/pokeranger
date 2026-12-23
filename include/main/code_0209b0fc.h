@@ -41,7 +41,7 @@ struct ScriptMgr : public NodeList {
     /* 0x454 */ s32 mCaptureFlags;
     /* 0x458 */ s32 mEncountTextId;
     /* 0x45c */ s32 mClearMessageId;
-    /* 0x460 */ s32 mEncountPokemonId;
+    /* 0x460 */ s32 mEncountSpeciesNo;
     /* 0x464 */ s32 mCaptureSeqId;
     /* 0x468 */ s16 mEncountKind;
     /* 0x46a */ u8 pad_46a[0x2];

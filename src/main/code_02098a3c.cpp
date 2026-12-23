@@ -330,9 +330,9 @@ void MessageWindow::InitWindow(MessageWindowParams *params) {
 void MessageWindow::ResetFlagsAndArgs() {
     mWindowFlags = 0;
     mWindowFlags = mWindowFlags | MESSAGE_WINDOW_DIRTY;
-    mArgs.mPokemonId1 = gMessageWindowMgr->mPokemonId1;
-    mArgs.mPokemonId2 = gMessageWindowMgr->mPokemonId2;
-    mArgs.mPokemonId3 = gMessageWindowMgr->mPokemonId3;
+    mArgs.mSpeciesNo1 = gMessageWindowMgr->mSpeciesNo1;
+    mArgs.mSpeciesNo2 = gMessageWindowMgr->mSpeciesNo2;
+    mArgs.mSpeciesNo3 = gMessageWindowMgr->mSpeciesNo3;
     mArgs.mYakumonoId1 = gMessageWindowMgr->mYakumonoId1;
     mArgs.mYakumonoId2 = gMessageWindowMgr->mYakumonoId2;
     mArgs.mNumber1 = gMessageWindowMgr->mNumber1;

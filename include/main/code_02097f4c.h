@@ -59,9 +59,9 @@ struct MessageArgs {
     /* 0x00 */ u8 mNoZeroPad;
     /* 0x01 */ u8 pad_01[0x3];
     /* 0x04 */ s32 mDigitCount;
-    /* 0x08 */ u16 mPokemonId1;
-    /* 0x0a */ u16 mPokemonId2;
-    /* 0x0c */ u16 mPokemonId3;
+    /* 0x08 */ u16 mSpeciesNo1;
+    /* 0x0a */ u16 mSpeciesNo2;
+    /* 0x0c */ u16 mSpeciesNo3;
     /* 0x0e */ u8 pad_0e[0x2];
     /* 0x10 */ u32 mYakumonoId1;
     /* 0x14 */ u32 mYakumonoId2;
@@ -94,8 +94,8 @@ struct TextFileRow {
 };
 
 u16 *GetKindText(MessageTextMgr *mgr, s32 kind, u32 index);
-u16 *GetPokemonBunrui(MessageTextMgr *mgr, u32 pokemonId, u8 variant);
-u16 *GetPokemonName(MessageTextMgr *mgr, u32 pokemonId, u8 variant);
+u16 *GetPokemonBunrui(MessageTextMgr *mgr, u32 speciesNo, u8 variant);
+u16 *GetPokemonName(MessageTextMgr *mgr, u32 speciesNo, u8 variant);
 
 void SkipMessageBranch(void *args, u16 **source);
 void CopyMessageBranch(void *args, u16 **dest, u16 **source);

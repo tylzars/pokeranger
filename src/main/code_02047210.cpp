@@ -141,7 +141,7 @@ static inline BOOL IsMapMissionVariableSet(u32 variableId) {
     return FALSE;
 }
 
-static inline BOOL IsMapSpeciesCaptured(u8 *captureCounts, s32 i) {
+static inline BOOL IsMapSpeciesNoCaptured(u8 *captureCounts, s32 i) {
     if (captureCounts != 0) {
         return (captureCounts[i] & 1) > 0;
     }
@@ -381,14 +381,14 @@ Map::Map(MapLoadParams *loadParams, SaveData *reloadState, s32 effectCount, s32 
         }
     }
     if (mParams->mExtrasDisabled == 0) {
-        mSpeciesCaptureCounts = (u8 *) AllocBlock(0xd6);
-        if (mSpeciesCaptureCounts != 0) {
+        mSpeciesNoCaptureCounts = (u8 *) AllocBlock(0xd6);
+        if (mSpeciesNoCaptureCounts != 0) {
             for (s32 j = 0; j < 0xd6; j++) {
-                mSpeciesCaptureCounts[j] = IsMapSpeciesCaptured(mSpeciesCaptureCounts, j);
+                mSpeciesNoCaptureCounts[j] = IsMapSpeciesNoCaptured(mSpeciesNoCaptureCounts, j);
             }
         }
     } else {
-        mSpeciesCaptureCounts = 0;
+        mSpeciesNoCaptureCounts = 0;
     }
     u8 *spawnList = 0;
     if (loadParams->mUnk_0e != 0) {
@@ -494,7 +494,7 @@ Map::Map(MapLoadParams *loadParams, SaveData *reloadState, s32 effectCount, s32 
                     destMessage->mMessageId = sourceMessage->mMessageId;
                     destMessage->mMapId = sourceMessage->mMapId;
                     destMessage->mYakumonoId = sourceMessage->mYakumonoId;
-                    destMessage->mCharacterId = sourceMessage->mCharacterId;
+                    destMessage->mSpawnCharacterId = sourceMessage->mSpawnCharacterId;
                     destMessage->mUnk_0a = sourceMessage->mUnk_0a;
                     messageIndex++;
                     destMessage->mUnk_0c = sourceMessage->mUnk_0c;
@@ -519,8 +519,8 @@ Map::Map(MapLoadParams *loadParams, SaveData *reloadState, s32 effectCount, s32 
 }
 
 Map::~Map() {
-    if (mSpeciesCaptureCounts != 0) {
-        FreeBlock(mSpeciesCaptureCounts);
+    if (mSpeciesNoCaptureCounts != 0) {
+        FreeBlock(mSpeciesNoCaptureCounts);
     }
     if (mMapBg != 0) {
         delete mMapBg;
@@ -1101,11 +1101,11 @@ s32 GetMapTerrainDecelScale(void *map, u32 terrain) {
     return 0x1000;
 }
 
-u32 FindMapSpawnTypeId(Map *map, u32 characterId) {
+u32 FindMapSpawnTypeId(Map *map, u32 spawnCharacterId) {
     if (map->mSpawnMgr == 0) {
         return 0;
     }
-    return FindSpawnTypeId(map->mSpawnMgr, characterId);
+    return FindSpawnTypeId(map->mSpawnMgr, spawnCharacterId);
 }
 
 u16 GetMapExtraTintColor(Map *mapSnatch) {
@@ -1367,19 +1367,19 @@ void StopMapAnimByIndex(Map *map, s32 index) {
     }
 }
 
-void CountMapSpeciesCapture(Map *map, Character *character) {
-    if (map->mSpeciesCaptureCounts != 0) {
+void CountMapSpeciesNoCapture(Map *map, Character *character) {
+    if (map->mSpeciesNoCaptureCounts != 0) {
         if (character->GetCharacterKind() == 3) {
             if (map->mSpawnMgr != 0) {
                 SetSpawnCaptured(map->mSpawnMgr, character, FindSpawnId(map->mSpawnMgr, character));
             }
-            s32 species = character->GetNoInKind();
-            s32 captureCount = map->mSpeciesCaptureCounts != 0 ? map->mSpeciesCaptureCounts[species] >> 1 : 0;
+            s32 speciesNo = character->GetNoInKind();
+            s32 captureCount = map->mSpeciesNoCaptureCounts != 0 ? map->mSpeciesNoCaptureCounts[speciesNo] >> 1 : 0;
             s32 newCount = captureCount + 1;
             if (newCount > 100) {
                 newCount = 100;
             }
-            ((Map *) map)->mSpeciesCaptureCounts[species] = newCount * 2 + 1;
+            ((Map *) map)->mSpeciesNoCaptureCounts[speciesNo] = newCount * 2 + 1;
         }
     }
 }
@@ -1428,9 +1428,9 @@ s32 FindMapYakumonoMessage(Map *map, Character *character) {
     YakumonoMessage *message = map->mYakumonoMessages;
     s32 i = 0;
     while (i < map->mYakumonoMessageCount) {
-        if (message->mYakumonoId != 0 || message->mCharacterId != 0) {
+        if (message->mYakumonoId != 0 || message->mSpawnCharacterId != 0) {
             if (message->mYakumonoId == 0 || message->mYakumonoId == character->GetCharacterId()) {
-                if (message->mCharacterId == 0 || message->mCharacterId == character->mSpawnCharacterId) {
+                if (message->mSpawnCharacterId == 0 || message->mSpawnCharacterId == character->mSpawnCharacterId) {
                     return message->mMessageId;
                 }
             }
@@ -2856,7 +2856,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
         case 17:
             mIsPlayingState = 0;
             if (mAssistPokemon->IsNotInState112() != 0) {
-                value = mAssistPokemon->GetSpeciesNo();
+                value = mAssistPokemon->GetNameNo();
                 RequestCaptureMessage(this, 0xd60017, value, mOldHp, mHpCost);
                 delete mAssistPokemon;
                 mAssistPokemon = 0;
@@ -3232,7 +3232,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
                 }
                 CloseCaptureMessage(this);
                 if (soleMarkedPokemon != 0) {
-                    RequestCaptureSizedInstantMessage(this, 0x12e0006, soleMarkedPokemon->GetSpeciesNo());
+                    RequestCaptureSizedInstantMessage(this, 0x12e0006, soleMarkedPokemon->GetNameNo());
                 } else {
                     RequestCaptureSizedInstantMessage(this, 0x12e0007, 0);
                 }
@@ -3714,7 +3714,7 @@ s32 MapSnatch::PickPokemon(Pokemon *pokemon) {
                 if (IsRemovableMember(&gGameData->mParties[mPlayerIndex], memberIndex) == 0) {
                     pokemon->mCharacterFlags &= ~0x200;
                     mRefusedTimer = 200;
-                    mRefusedName = pokemon->GetSpeciesNo();
+                    mRefusedName = pokemon->GetNameNo();
                     if (mPickedIndex != previousPickedIndex) {
                         ModeMgr *modeMgr = gModeMgr;
                         releaseCharacterId = pokemon->GetCharacterId();

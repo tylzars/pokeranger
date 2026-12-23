@@ -2956,8 +2956,8 @@ s32 ScriptThread::ScriptGetCharacterIdOrIndex(s32) {
     Character *character = FindCharacter(gCharacterMgr, value);
     if (character != NULL) {
         if (value < 0x5000) {
-            s32 characterId = character->mSpawnCharacterId;
-            mStack[++mStackTop] = characterId;
+            s32 spawnCharacterId = character->mSpawnCharacterId;
+            mStack[++mStackTop] = spawnCharacterId;
         } else {
             mStack[++mStackTop] = FindOrAddCharacterHandle(gCharacterMgr, character);
         }
@@ -2968,10 +2968,10 @@ s32 ScriptThread::ScriptGetCharacterIdOrIndex(s32) {
 }
 
 s32 ScriptThread::ScriptSetCharacterId(s32) {
-    s32 characterId = mStack[mStackTop--];
+    s32 spawnCharacterId = mStack[mStackTop--];
     Character *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
     if (character != NULL) {
-        character->mSpawnCharacterId = characterId;
+        character->mSpawnCharacterId = spawnCharacterId;
     }
     return 3;
 }
@@ -2983,14 +2983,14 @@ s32 ScriptThread::ScriptRandomBelow(s32) {
 }
 
 s32 ScriptThread::ScriptSpawnPokemonWithId(s32) {
-    s64 characterId = mStack[mStackTop--];
+    s64 spawnCharacterId = mStack[mStackTop--];
     s32 pointId = mStack[mStackTop--];
     s32 species = mStack[mStackTop--];
     Vec3 position = GetMapPointPosition(gScriptMgr, pointId);
     s32 index = SpawnPokemonAtPoint(gCharacterMgr, species, &position);
     Character *character = FindCharacter(gCharacterMgr, index);
     if (character != NULL) {
-        character->mSpawnCharacterId = characterId;
+        character->mSpawnCharacterId = spawnCharacterId;
         SetWaitControl(gCharacterMgr, character);
     }
     mStack[++mStackTop] = index;
@@ -3145,11 +3145,11 @@ s32 ScriptThread::ScriptProcessTargetCharacter(s32) {
                 spawnData.mKind = 1;
                 spawnData.mPlayerIndex = mPartyIndex;
                 spawnData.mUnk_2a = 0;
-                s32 characterId = character->mSpawnCharacterId;
+                s32 spawnCharacterId = character->mSpawnCharacterId;
                 delete character;
                 character = SpawnPartyCharacter(
                     &gGameData->mParties[mPartyIndex],
-                    InsertPokemonMember(&gGameData->mParties[mPartyIndex], &spawnData, characterId, -1),
+                    InsertPokemonMember(&gGameData->mParties[mPartyIndex], &spawnData, spawnCharacterId, -1),
                     leader->mAccessMap);
                 SetWaitControl(gCharacterMgr, character);
                 mStack[++mStackTop] = FindOrAddCharacterHandle(gCharacterMgr, character);
@@ -3482,7 +3482,7 @@ s32 ScriptThread::ScriptExecCapture(s32) {
         case 5: {
             Character *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
             if (character != NULL) {
-                gScriptMgr->mEncountPokemonId = character->GetSpeciesNo();
+                gScriptMgr->mEncountSpeciesNo = character->GetNameNo();
             }
             mStack[++mStackTop] = 0;
             break;
@@ -4697,7 +4697,7 @@ s32 ScriptThread::ScriptProcessMessage(s32 isWaiting) {
         case 6: {
             s32 x = mStack[mStackTop--];
             s32 y = mStack[mStackTop--];
-            (&gMessageTextMgr->mPokemonId1)[y] = GetSpeciesNo(x);
+            (&gMessageTextMgr->mSpeciesNo1)[y] = GetSpeciesNo(x);
             break;
         }
         case 7: {
@@ -4707,7 +4707,7 @@ s32 ScriptThread::ScriptProcessMessage(s32 isWaiting) {
         }
         case 8: {
             s32 x = mStack[mStackTop--];
-            (&gMessageTextMgr->mPokemonId3)[mStack[mStackTop--]] = x;
+            (&gMessageTextMgr->mSpeciesNo3)[mStack[mStackTop--]] = x;
             break;
         }
         case 1: {
@@ -4947,15 +4947,15 @@ s32 ScriptThread::ScriptExecCompe(s32) {
             break;
         }
         case 2:
-            if (map->mSpeciesCaptureCounts != NULL) {
+            if (map->mSpeciesNoCaptureCounts != NULL) {
                 for (i = 0; i < 214; i++) {
-                    map->mSpeciesCaptureCounts[i] =
-                        map->mSpeciesCaptureCounts != NULL ? ((map->mSpeciesCaptureCounts[i] & 1) > 0 ? 1 : 0) : 0;
+                    map->mSpeciesNoCaptureCounts[i] =
+                        map->mSpeciesNoCaptureCounts != NULL ? ((map->mSpeciesNoCaptureCounts[i] & 1) > 0 ? 1 : 0) : 0;
                 }
             }
             for (i = 0; i < 214; i++) {
-                u8 *speciesCounts = map->mSpeciesCaptureCounts;
-                s32 isCaptured = speciesCounts != NULL ? ((speciesCounts[i] & 1) > 0 ? 1 : 0) : 0;
+                u8 *speciesNoCounts = map->mSpeciesNoCaptureCounts;
+                s32 isCaptured = speciesNoCounts != NULL ? ((speciesNoCounts[i] & 1) > 0 ? 1 : 0) : 0;
                 if (isCaptured != 0) {
                     count++;
                 }
@@ -4963,26 +4963,27 @@ s32 ScriptThread::ScriptExecCompe(s32) {
             mStack[++mStackTop] = count;
             break;
         case 3: {
-            u8 *capturedSpecies = (u8 *) AllocBlock(214);
-            func_020d342c(capturedSpecies, count, 214);
+            u8 *isSpeciesNoCaptured = (u8 *) AllocBlock(214);
+            func_020d342c(isSpeciesNoCaptured, count, 214);
             for (i = 0; i < 214; i++) {
                 s32 isCaptured =
-                    map->mSpeciesCaptureCounts != NULL ? ((map->mSpeciesCaptureCounts[i] & 1) > 0 ? 1 : 0) : 0;
+                    map->mSpeciesNoCaptureCounts != NULL ? ((map->mSpeciesNoCaptureCounts[i] & 1) > 0 ? 1 : 0) : 0;
                 if (isCaptured != 0) {
-                    capturedSpecies[i] = 1;
+                    isSpeciesNoCaptured[i] = 1;
                     count++;
                 }
             }
             for (i = 0; i < 214; i++) {
-                if (capturedSpecies[i] != 0) {
-                    s32 mapCaptureCount = map->mSpeciesCaptureCounts != NULL ? (map->mSpeciesCaptureCounts[i] >> 1) : 0;
+                if (isSpeciesNoCaptured[i] != 0) {
+                    s32 mapCaptureCount =
+                        map->mSpeciesNoCaptureCounts != NULL ? (map->mSpeciesNoCaptureCounts[i] >> 1) : 0;
                     if (mapCaptureCount != 0) {
                         count--;
                     }
                 }
             }
             mStack[++mStackTop] = count;
-            ::operator delete(capturedSpecies);
+            ::operator delete(isSpeciesNoCaptured);
             break;
         }
         case 4:
@@ -5241,7 +5242,7 @@ BOOL AddPokemonEntryOrReset(ScriptMgr *mgr, s32 characterId) {
         mgr->mCaptureFlags = 0;
         mgr->mEncountTextId = 0;
         mgr->mClearMessageId = 0;
-        mgr->mEncountPokemonId = 0;
+        mgr->mEncountSpeciesNo = 0;
         mgr->mCaptureSeqId = 0;
         mgr->mEncountKind = -1;
         return TRUE;
@@ -5249,15 +5250,15 @@ BOOL AddPokemonEntryOrReset(ScriptMgr *mgr, s32 characterId) {
     return FALSE;
 }
 
-// Adds a species number as an entry with no character; the top byte marks it
-BOOL AddSpeciesEntry(ScriptMgr *mgr, s32 speciesNo) {
+// Adds a species as an entry with no character; the top byte marks it
+BOOL AddSpeciesEntry(ScriptMgr *mgr, s32 species) {
     s32 i;
-    if (speciesNo <= 0 || speciesNo >= 236) {
+    if (species <= 0 || species >= 236) {
         return FALSE;
     }
     for (i = 0; i < 8; i++) {
         if (mgr->mPokemonEntries[i] == -1) {
-            mgr->mPokemonEntries[i] = speciesNo | 0xff000000;
+            mgr->mPokemonEntries[i] = species | 0xff000000;
             return TRUE;
         }
     }
@@ -5282,7 +5283,7 @@ void RequestListedCapture(ScriptMgr *mgr, s32 partyIndex, s32 captureMapId, s32 
     request.mPokemonCount = entryCount;
     request.mEncountTextId = mgr->mEncountTextId;
     request.mClearMessageId = mgr->mClearMessageId;
-    request.mEncountPokemonId = mgr->mEncountPokemonId;
+    request.mEncountSpeciesNo = mgr->mEncountSpeciesNo;
     request.mCaptureSeqId = mgr->mCaptureSeqId;
     if (mgr->mEncountKind == -1) {
         if (leader->GetCharacterId() == 1) {
@@ -5490,7 +5491,7 @@ ScriptMgr *InitScriptMgr(ScriptMgr *mgr, s32 threadCount, s32 missionId) {
     mgr->mCaptureFlags = 0;
     mgr->mEncountTextId = 0;
     mgr->mClearMessageId = 0;
-    mgr->mEncountPokemonId = 0;
+    mgr->mEncountSpeciesNo = 0;
     mgr->mCaptureSeqId = 0;
     mgr->mEncountKind = -1;
     return mgr;

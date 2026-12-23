@@ -154,7 +154,7 @@ struct PartyMember {
     /* 0x00 */ s32 mKind;
     /* 0x04 */ CharacterHandle mCharacter;
     /* 0x0c */ s16 mTalkScriptId;
-    /* 0x0e */ u16 mCharacterId;
+    /* 0x0e */ u16 mSpawnCharacterId;
     /* 0x10 */ u32 mUnk_10;
     /* 0x14 */ TrailTarget mTrailTarget;
     /* 0x30 */ u8 mGroundBound;
@@ -280,9 +280,9 @@ struct PlayerRecord;
 struct ItemFlagEntry;
 struct ItemDesc;
 
-void SetZukanEntryCaptured(PlayerRecord *record, s32 entry);
-void SetZukanEntrySeen(PlayerRecord *record, s32 entry);
-void ClearZukanEntry(PlayerRecord *record, s32 entry);
+void SetZukanEntryCaptured(PlayerRecord *record, s32 speciesNo);
+void SetZukanEntrySeen(PlayerRecord *record, s32 speciesNo);
+void ClearZukanEntry(PlayerRecord *record, s32 speciesNo);
 s32 CountObtainedItemsOfKind(PlayerRecord *record, s32 kind);
 BOOL IsItemObtained(PlayerRecord *record, s32 itemId);
 BOOL IsItemUnobtained(PlayerRecord *record, s32 itemId);
@@ -479,7 +479,7 @@ struct StoredPartyMember {
     /* 0x35 */ u8 mNotRemovable;
     /* 0x36 */ u8 pad_36[0x2];
     /* 0x38 */ s16 mTalkScriptId;
-    /* 0x3a */ u16 mCharacterId;
+    /* 0x3a */ u16 mSpawnCharacterId;
     /* 0x3c */ u32 mUnk_3c;
 };
 
@@ -515,7 +515,7 @@ struct StoredParty {
             /* 0x048 */ u32 mFirstPlayerType;
             /* 0x04c */ u8 pad_04c[0x8];
             /* 0x054 */ u16 mFirstTalkScriptId;
-            /* 0x056 */ u16 mFirstCharacterId;
+            /* 0x056 */ u16 mFirstSpawnCharacterId;
             /* 0x058 */ u32 mUnk_058;
             /* 0x05c */ u8 mSecondIsPlayer;
             /* 0x05d */ u8 mSecondRecalled;
@@ -538,7 +538,7 @@ struct StoredParty {
             /* 0x091 */ u8 mSecondNotRemovable;
             /* 0x092 */ u8 pad_092[0x2];
             /* 0x094 */ u16 mSecondTalkScriptId;
-            /* 0x096 */ u16 mSecondCharacterId;
+            /* 0x096 */ u16 mSecondSpawnCharacterId;
             /* 0x098 */ u32 mUnk_098;
             /* 0x09c */ u8 pad_09c[0x580];
         };

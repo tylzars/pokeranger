@@ -106,7 +106,7 @@ struct YakumonoListSlot {
 };
 
 struct YakumonoReactionSpawn {
-    /* 00 */ s32 mSpecies[4];
+    /* 00 */ s32 mTotals[4];
     /* 10 */ u16 mUnk_10;
     /* 12 */ u16 mUnk_12;
     /* 14 */ s32 mUnk_14;
@@ -185,7 +185,7 @@ struct Yakumono : public Character {
     virtual s32 GetNoInKind();
     virtual s32 GetZukanNo();
     virtual s32 GetSpawnId();
-    virtual s32 GetSpeciesNo();
+    virtual s32 GetNameNo();
     virtual BOOL TryStartTalkOrScript(s32 a);
     virtual BOOL StartApproachAction();
     virtual BOOL IsTriggeredByPlayer();

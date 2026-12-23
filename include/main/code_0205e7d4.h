@@ -3,7 +3,7 @@
 #include "types.h"
 
 struct DragonFireEntry {
-    /* 00 */ u16 mCharacterId;
+    /* 00 */ u16 mSpawnCharacterId;
     /* 02 */ u16 mGroup;
 };
 

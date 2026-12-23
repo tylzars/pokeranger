@@ -661,23 +661,23 @@ void PlayerRecord::UpdateZukanAllCapturedFlag() {
     mVariables[0x65] = 1;
 }
 
-void ClearZukanEntry(PlayerRecord *record, s32 entry) {
-    record->mZukanStates[entry] = ZUKAN_STATE_NONE;
-    SetStatEntry(gPlayStats, 0x31000000, entry, 0);
+void ClearZukanEntry(PlayerRecord *record, s32 speciesNo) {
+    record->mZukanStates[speciesNo] = ZUKAN_STATE_NONE;
+    SetStatEntry(gPlayStats, 0x31000000, speciesNo, 0);
 }
 
-void SetZukanEntrySeen(PlayerRecord *record, s32 entry) {
-    if (record->mZukanStates[entry] < ZUKAN_STATE_SEEN) {
-        record->mZukanStates[entry] = ZUKAN_STATE_SEEN;
+void SetZukanEntrySeen(PlayerRecord *record, s32 speciesNo) {
+    if (record->mZukanStates[speciesNo] < ZUKAN_STATE_SEEN) {
+        record->mZukanStates[speciesNo] = ZUKAN_STATE_SEEN;
     }
-    SetStatEntry(gPlayStats, 0x31000000, entry, 1);
+    SetStatEntry(gPlayStats, 0x31000000, speciesNo, 1);
 }
 
-void SetZukanEntryCaptured(PlayerRecord *record, s32 entry) {
-    if (record->mZukanStates[entry] < ZUKAN_STATE_CAPTURED) {
-        record->mZukanStates[entry] = ZUKAN_STATE_CAPTURED;
+void SetZukanEntryCaptured(PlayerRecord *record, s32 speciesNo) {
+    if (record->mZukanStates[speciesNo] < ZUKAN_STATE_CAPTURED) {
+        record->mZukanStates[speciesNo] = ZUKAN_STATE_CAPTURED;
     }
-    SetStatEntry(gPlayStats, 0x31000000, entry, 1);
+    SetStatEntry(gPlayStats, 0x31000000, speciesNo, 1);
     record->UpdateZukanAllCapturedFlag();
 }
 
@@ -1097,7 +1097,7 @@ void SetupStartMembers(Party *party, s32 withPartner) {
         party->mMembers[1].mData.mRecord.mPokemon.mPlayerIndex = party->mPlayerIndex;
         party->mMembers[1].mData.mRecord.mPokemon.mUnk_2c = 0;
         party->mMembers[1].mData.mRidden = 0;
-        party->mMembers[1].mCharacterId = 0xff00;
+        party->mMembers[1].mSpawnCharacterId = 0xff00;
         party->mMembers[1].mTalkScriptId = 0;
         party->mMembers[1].mUnk_10 = 0;
         party->mMembers[1].mRecalled = 0;
@@ -1149,7 +1149,7 @@ void SaveParty(Party *party, SaveData *save) {
             save->mParty.mUnk_rows[i].mNotRemovable = party->mMembers[i].mData.mNotRemovable;
         }
         save->mParty.mUnk_rows[i].mTalkScriptId = party->mMembers[i].mTalkScriptId;
-        save->mParty.mUnk_rows[i].mCharacterId = party->mMembers[i].mCharacterId;
+        save->mParty.mUnk_rows[i].mSpawnCharacterId = party->mMembers[i].mSpawnCharacterId;
         save->mParty.mUnk_rows[i].mUnk_3c = party->mMembers[i].mUnk_10;
         save->mParty.mUnk_rows[i].mRecalled = party->mMembers[i].mRecalled;
     }
@@ -1203,7 +1203,7 @@ void CopyPartyFromSaveData(Party *party, SaveData *save) {
             party->mMembers[i].mData.mNotRemovable = save->mParty.mUnk_rows[i].mNotRemovable;
         }
         party->mMembers[i].mTalkScriptId = save->mParty.mUnk_rows[i].mTalkScriptId;
-        party->mMembers[i].mCharacterId = save->mParty.mUnk_rows[i].mCharacterId;
+        party->mMembers[i].mSpawnCharacterId = save->mParty.mUnk_rows[i].mSpawnCharacterId;
         party->mMembers[i].mUnk_10 = save->mParty.mUnk_rows[i].mUnk_3c;
         party->mMembers[i].mRecalled = save->mParty.mUnk_rows[i].mRecalled;
     }
@@ -1309,7 +1309,7 @@ void ResetPartyMember(PartyMember *member) {
     member->mKind = 0;
     SetCharacterHandle(&member->mCharacter, NULL);
     member->mTalkScriptId = 0;
-    member->mCharacterId = 0;
+    member->mSpawnCharacterId = 0;
     member->mUnk_10 = 0;
     member->mTrailTarget.mPoint = 0;
     member->mTrailTarget.mHasPosition = FALSE;
@@ -1359,7 +1359,7 @@ Player *SpawnMemberCharacter(PartyMember *member, Map *map) {
     }
     SetCharacterHandle(&member->mCharacter, character);
     character->mTalkScriptId = member->mTalkScriptId;
-    character->mSpawnCharacterId = member->mCharacterId;
+    character->mSpawnCharacterId = member->mSpawnCharacterId;
     if (member->mRecalled != 0) {
         member->mRecalled = 0;
         RecallMember(member);
@@ -1399,7 +1399,7 @@ void SaveMemberState(PartyMember *member) {
                 member->mData.mNotRemovable = (character->mCharacterFlags & 0x01000000) != 0 ? 1 : 0;
             }
             member->mTalkScriptId = character->mTalkScriptId;
-            member->mCharacterId = character->mSpawnCharacterId;
+            member->mSpawnCharacterId = character->mSpawnCharacterId;
         }
     }
 }
@@ -1560,7 +1560,7 @@ BOOL IsPartnerMember(Party *party, u32 index) {
     if (index < party->mMemberCount) {
         BOOL isMatch = FALSE;
         if (party->mMembers[index].mKind == PARTY_MEMBER_POKEMON) {
-            if (party->mMembers[index].mCharacterId == 0xff00) {
+            if (party->mMembers[index].mSpawnCharacterId == 0xff00) {
                 isMatch = TRUE;
             }
         }
@@ -1574,7 +1574,7 @@ BOOL IsExtraPokemonMember(Party *party, u32 index) {
     if (index < party->mMemberCount) {
         BOOL isMatch = FALSE;
         if (party->mMembers[index].mKind == PARTY_MEMBER_POKEMON) {
-            if (party->mMembers[index].mCharacterId == 0xff02) {
+            if (party->mMembers[index].mSpawnCharacterId == 0xff02) {
                 isMatch = TRUE;
             }
         }
@@ -1635,13 +1635,13 @@ s32 CountPokemonTowardLimit(Party *party) {
             if (IsCharacterHandleValid((u8 *) &party->mMembers[i] + 4)) {
                 tag = GetMemberCharacterInline(party, i)->mSpawnCharacterId;
             } else {
-                tag = party->mMembers[i].mCharacterId;
+                tag = party->mMembers[i].mSpawnCharacterId;
             }
             if (tag != 0xff00) {
                 if (IsCharacterHandleValid((u8 *) &party->mMembers[i] + 4)) {
                     tag = GetMemberCharacterInline(party, i)->mSpawnCharacterId;
                 } else {
-                    tag = party->mMembers[i].mCharacterId;
+                    tag = party->mMembers[i].mSpawnCharacterId;
                 }
                 if (tag != 0xff02) {
                     count++;
@@ -1658,10 +1658,10 @@ s32 Pokemon::GetCharacterId() {
 
 enum Unk020177fcA { Unk020177fcA_0, Unk020177fcA_1 };
 
-static inline Unk020177fcA IsPokemonMemberWithId(Party *party, u32 memberIndex, u32 characterId) {
+static inline Unk020177fcA IsPokemonMemberWithId(Party *party, u32 memberIndex, u32 spawnCharacterId) {
     Unk020177fcA isMatch = Unk020177fcA_0;
     if (party->mMembers[memberIndex].mKind == PARTY_MEMBER_POKEMON &&
-        party->mMembers[memberIndex].mCharacterId == characterId) {
+        party->mMembers[memberIndex].mSpawnCharacterId == spawnCharacterId) {
         isMatch = Unk020177fcA_1;
     }
     return isMatch;
@@ -1679,7 +1679,7 @@ BOOL IsRemovableMember(Party *party, u32 index) {
         isPartner = IsPokemonMemberWithId(party, index, 0xff00);
         if (isPartner) {
             isCandidate = FALSE;
-        } else if (kind == PARTY_MEMBER_POKEMON && party->mMembers[index].mCharacterId == 0xff02) {
+        } else if (kind == PARTY_MEMBER_POKEMON && party->mMembers[index].mSpawnCharacterId == 0xff02) {
             isCandidate = FALSE;
         } else if (kind == PARTY_MEMBER_POKEMON && party->mMembers[index].mData.mNotRemovable == 0) {
             isCandidate = TRUE;
@@ -1794,7 +1794,7 @@ s32 Party::InsertPlayerMember(PlayerMemberRecord *source, u16 tag, s32 index) {
         mMembers[index].mData.mRecord.mUnk_00B.mIds.mPlayerType = playerType;
         mMembers[index].mData.mRecord.mUnk_00B.mIds.mSpawnId = spawnId;
     }
-    mMembers[index].mCharacterId = tag;
+    mMembers[index].mSpawnCharacterId = tag;
     mMemberCount++;
     AssignMemberIndices();
     return index;
@@ -1827,7 +1827,7 @@ s32 InsertPokemonMember(Party *party, PokemonMemberRecord *source, u16 tag, s32 
     party->mMembers[index].mData.mRecord.mPokemon.mUnk_2c = source->mUnk_2c;
     party->mMembers[index].mData.mRidden = FALSE;
     party->mMembers[index].mData.mNotRemovable = FALSE;
-    party->mMembers[index].mCharacterId = tag;
+    party->mMembers[index].mSpawnCharacterId = tag;
     party->mMemberCount++;
     party->AssignMemberIndices();
     return index;
@@ -2797,7 +2797,7 @@ void RecallFollowers(Party *party, s32 plainOnly) {
             s32 kindOrRecall = party->mMembers[i].mKind;
             if (isPartner != 0) {
                 kindOrRecall = 0;
-            } else if (kindOrRecall == PARTY_MEMBER_POKEMON && party->mMembers[i].mCharacterId == 0xff02) {
+            } else if (kindOrRecall == PARTY_MEMBER_POKEMON && party->mMembers[i].mSpawnCharacterId == 0xff02) {
                 kindOrRecall = 0;
             } else if (kindOrRecall == PARTY_MEMBER_POKEMON && party->mMembers[i].mData.mNotRemovable == 0) {
                 kindOrRecall = 1;
@@ -3386,7 +3386,7 @@ void GameData::SetupForMission(s32 missionId) {
     save->mParty.mFirstIsPlayer = 1;
     save->mParty.mFirstRecalled = 0;
     save->mParty.mFirstTalkScriptId = 0;
-    save->mParty.mFirstCharacterId = 0;
+    save->mParty.mFirstSpawnCharacterId = 0;
     save->mParty.mUnk_058 = 0;
     save->mParty.mFirstPlayerKind = 1;
     save->mParty.mFirstRideKind = 0;
@@ -3407,7 +3407,7 @@ void GameData::SetupForMission(s32 missionId) {
     save->mParty.mSecondIsPlayer = 0;
     save->mParty.mSecondRecalled = 0;
     save->mParty.mSecondTalkScriptId = 0;
-    save->mParty.mSecondCharacterId = 0xff00;
+    save->mParty.mSecondSpawnCharacterId = 0xff00;
     save->mParty.mUnk_098 = 0;
     save->mParty.mSecondRidden = 0;
     save->mParty.mSecondNotRemovable = 0;

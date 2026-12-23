@@ -115,7 +115,7 @@ CaptureRequest::CaptureRequest(const CaptureRequest &source) {
     mPosX.y = source.mPosX.y;
     mPosX.z = source.mPosX.z;
     mEncountTextId = source.mEncountTextId;
-    mEncountPokemonId = source.mEncountPokemonId;
+    mEncountSpeciesNo = source.mEncountSpeciesNo;
     mClearMessageId = source.mClearMessageId;
     mCaptureSeqId = source.mCaptureSeqId;
     mEncountKind = source.mEncountKind;

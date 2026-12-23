@@ -24,7 +24,7 @@ void ExecScriptMgrThread(ScriptThread *thread);
 
 s32 GetEightWayHeading(s32 direction);
 BOOL AddPokemonEntryOrReset(ScriptMgr *mgr, s32 characterId);
-BOOL AddSpeciesEntry(ScriptMgr *mgr, s32 speciesNo);
+BOOL AddSpeciesEntry(ScriptMgr *mgr, s32 species);
 void RequestListedCapture(ScriptMgr *mgr, s32 partyIndex, s32 captureMapId, s32 captureSeqId);
 
 #include "main/code_02040018.h"

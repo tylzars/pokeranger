@@ -39,7 +39,7 @@ s32 GetCharacterTalkScriptId(MapSpawnMgr *mgr, Character *character);
 s32 GetSpawnTalkScriptId(MapSpawnMgr *mgr, s32 spawnId);
 s32 GetCharacterTalkMessageId(MapSpawnMgr *mgr, Character *character);
 s32 GetSpawnTalkMessageId(MapSpawnMgr *mgr, s32 spawnId);
-s32 FindSpawnTypeId(MapSpawnMgr *mgr, u32 characterId);
+s32 FindSpawnTypeId(MapSpawnMgr *mgr, u32 spawnCharacterId);
 void SetSpawnSlotCharacter(MapSpawnMgr *mgr, Character *character, s32 spawnId);
 Character *GetSpawnedCharacter(MapSpawnMgr *mgr, s32 spawnId);
 s32 FindSpawnId(MapSpawnMgr *mgr, Character *character);
@@ -65,7 +65,7 @@ public:
     virtual s32 GetCharacterId();
     virtual s32 GetNoInKind();
     virtual s32 GetSpawnId();
-    virtual s32 GetSpeciesNo();
+    virtual s32 GetNameNo();
     virtual BOOL TryStartTalkOrScript(s32 a);
     virtual void UpdateCurrentState();
     virtual ObjDescEntry **GetObjDescs();

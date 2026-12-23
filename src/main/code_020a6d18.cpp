@@ -312,12 +312,12 @@ BOOL UpdateTrialConditions(Trial *trial) {
     s32 i;
     for (i = 0; i < 16; condition++, i++) {
         s32 negated;
-        s32 species;
-        s32 indexOrSpecies;
+        s32 speciesNo;
+        s32 indexOrYakumonoId;
         s32 count;
-        s32 otherSpecies;
+        s32 otherSpeciesNo;
         s32 removedCount;
-        s32 removedSpecies;
+        s32 removedSpeciesNo;
         s32 activeCount;
         s32 met;
         Pokemon *character;
@@ -329,11 +329,12 @@ BOOL UpdateTrialConditions(Trial *trial) {
         negated = condition->mCommand.mKind == 8 ? 1 : 0;
         switch (condition->mCommand.mVariant - 39) {
             case 0:
-                for (species = GetTrialPokemonDataEntry((Unk020a6d18E) condition->mCommand.mArg1)->mRecord->mSpeciesNo,
-                    indexOrSpecies = 0;
-                     indexOrSpecies < 32; indexOrSpecies++) {
-                    if (species == trial->mRemovedRecords[indexOrSpecies].mSpeciesNo &&
-                        (negated ^ trial->mRemovedRecords[indexOrSpecies].mCaptured) != 0) {
+                for (speciesNo =
+                         GetTrialPokemonDataEntry((Unk020a6d18E) condition->mCommand.mArg1)->mRecord->mSpeciesNo,
+                    indexOrYakumonoId = 0;
+                     indexOrYakumonoId < 32; indexOrYakumonoId++) {
+                    if (speciesNo == trial->mRemovedRecords[indexOrYakumonoId].mSpeciesNo &&
+                        (negated ^ trial->mRemovedRecords[indexOrYakumonoId].mCaptured) != 0) {
                         newlyMet = TRUE;
                         condition->mMet = TRUE;
                         condition->mAction = condition->mCommand.mArg2;
@@ -342,11 +343,12 @@ BOOL UpdateTrialConditions(Trial *trial) {
                 }
                 break;
             case 1:
-                otherSpecies = gPokemonDataTable->mEntries[GetSpeciesOrPartnerSpecies(trial, condition->mCommand.mArg1)]
-                                   .mRecord->mSpeciesNo;
+                otherSpeciesNo =
+                    gPokemonDataTable->mEntries[GetSpeciesOrPartnerSpecies(trial, condition->mCommand.mArg1)]
+                        .mRecord->mSpeciesNo;
                 character = trial->mMap->GetPokemonList()->mFirst;
                 for (; character != NULL; character = character->mNext) {
-                    if (character->mKind != 3 && otherSpecies == character->GetNoInKind()) {
+                    if (character->mKind != 3 && otherSpeciesNo == character->GetNoInKind()) {
                         met = (character->mCharacterFlags & 0x10) == 0 && character->mCaptureStarted != 0 ? 1 : 0;
                         if ((negated ^ met) != 0) {
                             newlyMet = TRUE;
@@ -382,11 +384,11 @@ BOOL UpdateTrialConditions(Trial *trial) {
                 break;
             case 4:
                 removedCount = 0;
-                removedSpecies =
+                removedSpeciesNo =
                     GetTrialPokemonDataEntry((Unk020a6d18E) condition->mCommand.mArg1)->mRecord->mSpeciesNo;
-                for (indexOrSpecies = 0; indexOrSpecies < 32; indexOrSpecies++) {
-                    if (removedSpecies == trial->mRemovedRecords[indexOrSpecies].mSpeciesNo &&
-                        trial->mRemovedRecords[indexOrSpecies].mCaptured != 0) {
+                for (indexOrYakumonoId = 0; indexOrYakumonoId < 32; indexOrYakumonoId++) {
+                    if (removedSpeciesNo == trial->mRemovedRecords[indexOrYakumonoId].mSpeciesNo &&
+                        trial->mRemovedRecords[indexOrYakumonoId].mCaptured != 0) {
                         removedCount++;
                     }
                 }
@@ -414,12 +416,12 @@ BOOL UpdateTrialConditions(Trial *trial) {
                 break;
             case 9:
                 activeCount = 0;
-                species = gPokemonDataTable->mEntries[GetSpeciesOrPartnerSpecies(trial, condition->mCommand.mArg1)]
-                              .mRecord->mSpeciesNo;
+                speciesNo = gPokemonDataTable->mEntries[GetSpeciesOrPartnerSpecies(trial, condition->mCommand.mArg1)]
+                                .mRecord->mSpeciesNo;
                 character = trial->mMap->GetPokemonList()->mFirst;
                 for (; character != NULL; character = character->mNext) {
                     if (character->mKind != 3 && (character->mCharacterFlags & 0x10) != 0 &&
-                        species == character->GetNoInKind()) {
+                        speciesNo == character->GetNoInKind()) {
                         activeCount++;
                     }
                 }
@@ -445,8 +447,8 @@ BOOL UpdateTrialConditions(Trial *trial) {
             case 12:
                 count = 0;
                 for (yakumono = trial->mMap->mYakumonoList.mHead; yakumono != NULL; yakumono = yakumono->mNext) {
-                    indexOrSpecies = yakumono->GetCharacterId();
-                    if (indexOrSpecies == GetSpeciesOrPartnerSpecies(trial, condition->mCommand.mArg1)) {
+                    indexOrYakumonoId = yakumono->GetCharacterId();
+                    if (indexOrYakumonoId == GetSpeciesOrPartnerSpecies(trial, condition->mCommand.mArg1)) {
                         count++;
                     }
                 }

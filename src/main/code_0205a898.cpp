@@ -105,7 +105,7 @@ MapSpawnSlot::MapSpawnSlot() {
     mSpawnId = -1;
     mUnk_14 = 0;
     mCharacter.mCharacter = NULL;
-    mCharacterId = 0;
+    mSpawnCharacterId = 0;
     mScriptId = 0;
 }
 
@@ -118,7 +118,7 @@ void InitEmptySpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, Map *map, s32 
     slot->mSpawnId = slotId;
     slot->mUnk_14 = 0;
     slot->mCharacter.mCharacter = NULL;
-    slot->mCharacterId = 0;
+    slot->mSpawnCharacterId = 0;
     slot->mScriptId = 0;
 }
 
@@ -189,14 +189,14 @@ MapSpawnSlot *InitObjectSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, MapO
     }
     character = slot->mCharacter.GetCharacter();
     if (character != NULL) {
-        if (spawn->mCharacterId != 0) {
-            character->mSpawnCharacterId = spawn->mCharacterId;
+        if (spawn->mSpawnCharacterId != 0) {
+            character->mSpawnCharacterId = spawn->mSpawnCharacterId;
         }
         scriptId = FindYakuScriptId(gMissionData, character);
         if (scriptId > 0) {
             SetCharacterScript(gCharacterMgr, character, scriptId);
         }
-        slot->mCharacterId = spawn->mCharacterId;
+        slot->mSpawnCharacterId = spawn->mSpawnCharacterId;
         slot->mScriptId = scriptId;
     }
     return slot;
@@ -220,7 +220,7 @@ MapSpawnSlot *InitPlayerSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, Play
         if (spawn->mScriptId != 0) {
             SetCharacterScript(gCharacterMgr, character, spawn->mScriptId);
         }
-        slot->mCharacterId = 0;
+        slot->mSpawnCharacterId = 0;
         slot->mScriptId = spawn->mScriptId;
     }
     return slot;
@@ -305,8 +305,8 @@ MapSpawnSlot *InitCharacterSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, C
         }
     }
     if (character != NULL) {
-        if (spawn->mCharacterId != 0) {
-            character->mSpawnCharacterId = spawn->mCharacterId;
+        if (spawn->mSpawnCharacterId != 0) {
+            character->mSpawnCharacterId = spawn->mSpawnCharacterId;
         }
         scriptId = FindYakuScriptId(gMissionData, character);
         if (scriptId == 0) {
@@ -315,7 +315,7 @@ MapSpawnSlot *InitCharacterSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, C
         if (scriptId > 0) {
             SetCharacterScript(gCharacterMgr, character, scriptId);
         }
-        slot->mCharacterId = spawn->mCharacterId;
+        slot->mSpawnCharacterId = spawn->mSpawnCharacterId;
         slot->mScriptId = scriptId;
     }
     return slot;
@@ -384,7 +384,7 @@ Character *SpawnGeneListPokemon(MapSpawnSlot *slot, MapSpawnMgr *manager, MapObj
                 if (value > 0) {
                     SetCharacterScript(gCharacterMgr, character, value);
                 }
-                slot->mCharacterId = 0;
+                slot->mSpawnCharacterId = 0;
                 slot->mScriptId = value;
             }
             return character;
@@ -448,8 +448,8 @@ Pokemon *SpawnPokemon(MapSpawnSlot *slot, s32 pokemonId, s32 x, s32 z, s32 degre
         character->SetState21WithAngle(GetDirectionAngle(direction));
     }
     index = character->GetNoInKind();
-    if (map->mSpeciesCaptureCounts != NULL) {
-        map->mSpeciesCaptureCounts[index] = map->mSpeciesCaptureCounts[index] & 1;
+    if (map->mSpeciesNoCaptureCounts != NULL) {
+        map->mSpeciesNoCaptureCounts[index] = map->mSpeciesNoCaptureCounts[index] & 1;
     }
     SetCharacterHandle(&slot->mCharacter, character);
     return character;
@@ -483,8 +483,8 @@ Pokemon *SpawnRaisedPokemon(MapSpawnSlot *slot, s32 pokemonId, s32 x, s32 z, Map
         character->SetState21WithBit7();
     }
     index = character->GetNoInKind();
-    if (map->mSpeciesCaptureCounts != NULL) {
-        map->mSpeciesCaptureCounts[index] = map->mSpeciesCaptureCounts[index] & 1;
+    if (map->mSpeciesNoCaptureCounts != NULL) {
+        map->mSpeciesNoCaptureCounts[index] = map->mSpeciesNoCaptureCounts[index] & 1;
     }
     SetCharacterHandle(&slot->mCharacter, character);
     return character;
@@ -512,8 +512,8 @@ Pokemon *SpawnState18Pokemon(MapSpawnSlot *slot, s32 pokemonId, s32 x, s32 z, Ma
     character = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&params, map);
     character->StartState18WithAngle(GetDirectionAngle(direction));
     index = character->GetNoInKind();
-    if (map->mSpeciesCaptureCounts != NULL) {
-        map->mSpeciesCaptureCounts[index] = map->mSpeciesCaptureCounts[index] & 1;
+    if (map->mSpeciesNoCaptureCounts != NULL) {
+        map->mSpeciesNoCaptureCounts[index] = map->mSpeciesNoCaptureCounts[index] & 1;
     }
     SetCharacterHandle(&slot->mCharacter, character);
     return character;
@@ -651,8 +651,8 @@ Character *UpdatePlayerSpawnSlot(MapSpawnSlot *slot, Map *map, s32 slotId) {
             }
             Player *player = new (TakeFreeCharacter(gCharacterMgr)) Player(&params, map);
             character = player;
-            if (slot->mCharacterSpawn != NULL && slot->mCharacterSpawn->mCharacterId != 0) {
-                character->mSpawnCharacterId = slot->mCharacterSpawn->mCharacterId;
+            if (slot->mCharacterSpawn != NULL && slot->mCharacterSpawn->mSpawnCharacterId != 0) {
+                character->mSpawnCharacterId = slot->mCharacterSpawn->mSpawnCharacterId;
             }
             value = FindYakuScriptId(gMissionData, character);
             if (value == 0) {
@@ -675,7 +675,7 @@ Character *UpdatePlayerSpawnSlot(MapSpawnSlot *slot, Map *map, s32 slotId) {
             if ((firstMetOrFlags & 0x40) != 0) {
                 player->StartHover(0);
             }
-            slot->mCharacterId = character->mSpawnCharacterId;
+            slot->mSpawnCharacterId = character->mSpawnCharacterId;
             slot->mScriptId = value;
             SetCharacterHandle(&slot->mCharacter, character);
             FindOrAddCharacterHandle(gCharacterMgr, character);

@@ -198,7 +198,7 @@ ObjDescEntry **Yakumono::GetObjDescs() {
     return mObjDescs;
 }
 
-s32 Yakumono::GetSpeciesNo() {
+s32 Yakumono::GetNameNo() {
     if (mYakumonoData != NULL) {
         return mYakumonoData->mNameTextId;
     }

@@ -123,14 +123,14 @@ void UpdateObjectSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, MapObjectSp
         if (object == NULL) {
             return;
         }
-        if (spawn->mCharacterId != 0) {
-            object->mSpawnCharacterId = spawn->mCharacterId;
+        if (spawn->mSpawnCharacterId != 0) {
+            object->mSpawnCharacterId = spawn->mSpawnCharacterId;
         }
         value = FindYakuScriptId(gMissionData, object);
         if (value > 0) {
             SetCharacterScript(gCharacterMgr, object, value);
         }
-        slot->mCharacterId = object->mSpawnCharacterId;
+        slot->mSpawnCharacterId = object->mSpawnCharacterId;
         slot->mScriptId = value;
     } else {
         if (spawn->mKind == 0 || spawn->mKind == 5) {

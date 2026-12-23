@@ -75,11 +75,11 @@ MessageWindow *ShowCharacterMessage(u8 kind, s32 speakerId, s32 textId) {
     return window;
 }
 
-MessageWindow *ShowMessageWithArgs(u8 kind, s32 textId, s32 pokemonId1, s32 pokemonId2, s32 yakumonoId1,
+MessageWindow *ShowMessageWithArgs(u8 kind, s32 textId, s32 speciesNo1, s32 speciesNo2, s32 yakumonoId1,
                                    s32 yakumonoId2) {
     MessageWindow *window = SetupMessageWindow(kind);
-    window->mArgs.mPokemonId1 = pokemonId1;
-    window->mArgs.mPokemonId2 = pokemonId2;
+    window->mArgs.mSpeciesNo1 = speciesNo1;
+    window->mArgs.mSpeciesNo2 = speciesNo2;
     window->mArgs.mYakumonoId1 = yakumonoId1;
     window->mArgs.mYakumonoId2 = yakumonoId2;
     StartMessageTextById(window, textId);

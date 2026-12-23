@@ -22,7 +22,7 @@ extern const WindowPreset *gCurrentWindowPreset;
 
 MessageWindow *SetupMessageWindow(u8 kind);
 MessageWindow *ShowCharacterMessage(u8 kind, s32 speakerId, s32 textId);
-MessageWindow *ShowMessageWithArgs(u8 kind, s32 textId, s32 pokemonId1, s32 pokemonId2, s32 yakumonoId1,
+MessageWindow *ShowMessageWithArgs(u8 kind, s32 textId, s32 speciesNo1, s32 speciesNo2, s32 yakumonoId1,
                                    s32 yakumonoId2);
 BOOL IsMessageWindowBusy(u8 kind);
 void CloseMessageWindow(u8 kind);

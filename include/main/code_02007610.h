@@ -8,7 +8,7 @@ void SetCharacterPolygonId(CharacterHandle *handle, s32 polygonId);
 void SetCharacterOrangeOutline(CharacterHandle *handle, s32 enable);
 void SetCharacterCyanOutline(CharacterHandle *handle, s32 enable);
 void SetCharacterKindOutline(CharacterHandle *handle, s32 enable);
-s32 GetCharacterSpeciesNo(CharacterHandle *handle);
+s32 GetCharacterNameNo(CharacterHandle *handle);
 BOOL HasCharacterFinishedForcedLeave(CharacterHandle *handle);
 void StartCharacterForcedLeave(CharacterHandle *handle);
 s32 IsCharacterStillBusy(CharacterHandle *handle);

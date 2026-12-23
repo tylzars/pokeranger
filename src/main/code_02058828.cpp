@@ -188,7 +188,7 @@ BOOL TrySaveCharacter(MapSpawnMgr *mgr, SaveData *saved, u32 entryIndex, MapSpaw
         needsSave = TRUE;
         spawnId = -1;
     } else {
-        if (slot->mCharacterId != character->mSpawnCharacterId) {
+        if (slot->mSpawnCharacterId != character->mSpawnCharacterId) {
             needsSave = TRUE;
         }
         if (slot->mScriptId != GetCharacterControlScriptId(character)) {
@@ -650,20 +650,20 @@ void SetSpawnSlotCharacter(MapSpawnMgr *mgr, Character *character, s32 spawnId) 
     }
 }
 
-// Returns the id of the spawn entry with this character id (a gene list entry gives its row), else 0
-s32 FindSpawnTypeId(MapSpawnMgr *mgr, u32 characterId) {
+// Returns the id of the spawn entry with this spawn character id (a gene list entry gives its row), else 0
+s32 FindSpawnTypeId(MapSpawnMgr *mgr, u32 spawnCharacterId) {
     u32 i;
     s32 j;
     CharacterSpawn *spawn;
     for (i = 0; i < mgr->mObjectSpawnCount; i++) {
-        if (characterId == *(const u16 *) &mgr->mObjectSpawns[i].mCharacterId) {
+        if (spawnCharacterId == *(const u16 *) &mgr->mObjectSpawns[i].mSpawnCharacterId) {
             return mgr->mObjectSpawns[i].mId;
         }
     }
 
     for (j = 0; j < mgr->mCharacterSpawnCount; j++) {
         spawn = (CharacterSpawn *) &mgr->mCharacterSpawns[(u32) j];
-        if (characterId == spawn->mCharacterId) {
+        if (spawnCharacterId == spawn->mSpawnCharacterId) {
             if (mgr->mCharacterSpawns[j].mPlayerId != 0) {
                 return mgr->mCharacterSpawns[j].mPlayerId;
             }

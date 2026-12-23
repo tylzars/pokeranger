@@ -201,7 +201,7 @@ public:
     virtual s32 GetNoInKind();
     virtual s32 GetPlayerKind();
     virtual s32 GetSpawnId();
-    virtual s32 GetSpeciesNo();
+    virtual s32 GetNameNo();
     virtual s32 GetCharacterPartyIndex();
     virtual void SetCharacterPartyIndex(s32 a);
     virtual s32 TryEnterState(s32 a);
@@ -612,7 +612,7 @@ struct YakumonoMessage {
     /* 0x00 */ s32 mMessageId;
     /* 0x04 */ u16 mMapId;
     /* 0x06 */ u16 mYakumonoId;
-    /* 0x08 */ u16 mCharacterId;
+    /* 0x08 */ u16 mSpawnCharacterId;
     /* 0x0a */ u16 mUnk_0a;
     /* 0x0c */ TwelveWords mUnk_0c;
 };

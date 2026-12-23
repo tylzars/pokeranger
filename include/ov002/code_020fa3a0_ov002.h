@@ -43,7 +43,7 @@ struct Unk0210b130B {
     /* 02 */ u8 pad_02[0x2];
     /* 04 */ Unk0210b130C mMemberWords;
     /* 38 */ s16 mTalkScriptId;
-    /* 3a */ u16 mCharacterId;
+    /* 3a */ u16 mSpawnCharacterId;
     /* 3c */ s32 mUnk_3c;
 };
 
@@ -136,7 +136,7 @@ struct EncountWipeParams {
     /* 10 */ s32 mPosX;
     /* 14 */ s32 mPosY;
     /* 18 */ s32 mPosZ;
-    /* 1c */ s32 mPokemonId;
+    /* 1c */ s32 mSpeciesNo;
     /* 20 */ s32 mTextId;
 };
 
@@ -835,7 +835,7 @@ public:
         u16 mUnk_bf9cB[2];
     };
     /* bfa0 */ union {
-        s32 mMenuRequestEntryNo;
+        s32 mMenuRequestNoInKind;
         u8 mUnk_bfa0B;
     };
     /* bfa4 */ FieldPlayer *mPlayers[1];

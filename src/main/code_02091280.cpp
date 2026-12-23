@@ -55,8 +55,8 @@ YakumonoReaction *AddAndFindYakumonoReaction(Yakumono *yakumono, s32 listId, s32
                 for (k = 0; k < 4; k++) {
                     if (listId == requirement->mRequiredAmounts[k].mId) {
                         if (requirement->mAccumulates != 0) {
-                            yakumono->mUnk_5d4[i].mSpecies[k] += amount;
-                            if (yakumono->mUnk_5d4[i].mSpecies[k] >= requirement->mRequiredAmounts[k].mAmount) {
+                            yakumono->mUnk_5d4[i].mTotals[k] += amount;
+                            if (yakumono->mUnk_5d4[i].mTotals[k] >= requirement->mRequiredAmounts[k].mAmount) {
                                 if (foundAmount < requirement->mRequiredAmounts[k].mAmount) {
                                     foundAmount = requirement->mRequiredAmounts[k].mAmount;
                                     found = reaction;

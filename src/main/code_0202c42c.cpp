@@ -81,7 +81,7 @@ s32 Pokemon::GetCharacterPartyIndex() {
     return mPartyIndex;
 }
 
-s32 Pokemon::GetSpeciesNo() {
+s32 Pokemon::GetNameNo() {
     if (mRecord != NULL) {
         return mRecord->mSpeciesNo;
     }

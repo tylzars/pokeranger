@@ -74,7 +74,7 @@ s32 Player::GetCharacterPartyIndex() {
     return mPartyIndex;
 }
 
-s32 Player::GetSpeciesNo() {
+s32 Player::GetNameNo() {
     return 0;
 }
 

@@ -426,9 +426,9 @@ void CopyAsciiText(u16 *dest, char *source) {
 }
 
 void ResetMessageArgs(MessageArgs *args) {
-    args->mPokemonId2 = 0;
-    args->mPokemonId1 = args->mPokemonId2;
-    args->mPokemonId3 = 0;
+    args->mSpeciesNo2 = 0;
+    args->mSpeciesNo1 = args->mSpeciesNo2;
+    args->mSpeciesNo3 = 0;
     args->mYakumonoId2 = 0;
     args->mYakumonoId1 = args->mYakumonoId2;
     args->mNumber2 = 0;
@@ -444,9 +444,9 @@ void ResetMessageArgs(MessageArgs *args) {
 #pragma thumb on
 
 void ResetModeMessageArgs(MessageArgs *args) {
-    args->mPokemonId2 = 0;
-    args->mPokemonId1 = args->mPokemonId2;
-    args->mPokemonId3 = 0;
+    args->mSpeciesNo2 = 0;
+    args->mSpeciesNo1 = args->mSpeciesNo2;
+    args->mSpeciesNo3 = 0;
     args->mYakumonoId2 = 0;
     args->mYakumonoId1 = args->mYakumonoId2;
     args->mNumber2 = 0;
@@ -551,12 +551,12 @@ u16 *ExpandMessageTags(MessageArgs *args, u16 *source, u16 *dest) {
                     dest = ExpandMessageTags(args, entry->mName, dest);
                     break;
                 case MESSAGE_TAG_POKEMON_1:
-                    ReadMessageText(args, args->mPokemonId1 | TEXT_ID_POKEMON_NAME, part);
+                    ReadMessageText(args, args->mSpeciesNo1 | TEXT_ID_POKEMON_NAME, part);
                     FixNameCase(part);
                     dest = AppendText(args, dest, part);
                     break;
                 case MESSAGE_TAG_POKEMON_2:
-                    ReadMessageText(args, args->mPokemonId2 | TEXT_ID_POKEMON_NAME, part);
+                    ReadMessageText(args, args->mSpeciesNo2 | TEXT_ID_POKEMON_NAME, part);
                     FixNameCase(part);
                     dest = AppendText(args, dest, part);
                     break;
@@ -567,7 +567,7 @@ u16 *ExpandMessageTags(MessageArgs *args, u16 *source, u16 *dest) {
                     dest = AppendText(args, dest, part);
                     break;
                 case MESSAGE_TAG_POKEMON_3:
-                    ReadMessageText(args, args->mPokemonId3 | TEXT_ID_POKEMON_NAME, part);
+                    ReadMessageText(args, args->mSpeciesNo3 | TEXT_ID_POKEMON_NAME, part);
                     FixNameCase(part);
                     dest = AppendText(args, dest, part);
                     break;
@@ -871,32 +871,32 @@ MessageTextMgr::~MessageTextMgr() {
     FreeBlock(mTextBuffer);
 }
 
-u16 *GetPokemonName(MessageTextMgr *mgr, u32 pokemonId, u8 variant) {
+u16 *GetPokemonName(MessageTextMgr *mgr, u32 speciesNo, u8 variant) {
     u32 variants[4] = {
         0x01f700d5,
         0x01f700d6,
         0x01f700d7,
         0x01f700d8,
     };
-    if (pokemonId == 0xd5) {
-        pokemonId = variants[variant];
+    if (speciesNo == 0xd5) {
+        speciesNo = variants[variant];
     }
-    ReadMessageText(mgr, pokemonId | TEXT_ID_POKEMON_NAME, mgr->mTextBuffer);
+    ReadMessageText(mgr, speciesNo | TEXT_ID_POKEMON_NAME, mgr->mTextBuffer);
     return mgr->mTextBuffer;
 }
 
 // bunrui: the category text of a pokemon
-u16 *GetPokemonBunrui(MessageTextMgr *mgr, u32 pokemonId, u8 variant) {
+u16 *GetPokemonBunrui(MessageTextMgr *mgr, u32 speciesNo, u8 variant) {
     u32 variants[4] = {
         0x01f800d5,
         0x01f800d6,
         0x01f800d7,
         0x01f800d8,
     };
-    if (pokemonId == 0xd5) {
-        pokemonId = variants[variant];
+    if (speciesNo == 0xd5) {
+        speciesNo = variants[variant];
     }
-    ReadMessageText(mgr, pokemonId | TEXT_ID_POKEMON_BUNRUI, mgr->mTextBuffer);
+    ReadMessageText(mgr, speciesNo | TEXT_ID_POKEMON_BUNRUI, mgr->mTextBuffer);
     return mgr->mTextBuffer;
 }
 
@@ -915,9 +915,9 @@ u16 *GetKindText(MessageTextMgr *mgr, s32 kind, u32 index) {
 #pragma thumb on
 
 void CopyMessageArgs(MessageArgs *source, MessageArgs *dest) {
-    dest->mPokemonId1 = source->mPokemonId1;
-    dest->mPokemonId2 = source->mPokemonId2;
-    dest->mPokemonId3 = source->mPokemonId3;
+    dest->mSpeciesNo1 = source->mSpeciesNo1;
+    dest->mSpeciesNo2 = source->mSpeciesNo2;
+    dest->mSpeciesNo3 = source->mSpeciesNo3;
     dest->mYakumonoId1 = source->mYakumonoId1;
     dest->mYakumonoId2 = source->mYakumonoId2;
     dest->mNumber1 = source->mNumber1;

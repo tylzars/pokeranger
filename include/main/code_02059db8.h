@@ -65,7 +65,7 @@ struct CharacterSpawn {
     /* 02 */ u16 mPokemonId;
     /* 04 */ u16 mYakumonoId;
     /* 06 */ u16 mItemId;
-    /* 08 */ u16 mCharacterId;
+    /* 08 */ u16 mSpawnCharacterId;
     /* 0a */ u16 mMapId;
     /* 0c */ u16 mX;
     /* 0e */ u16 mZ;
@@ -96,7 +96,7 @@ struct MapSpawnSlot {
     /* 10 */ s16 mSpawnId;
     /* 12 */ u16 mPokemonId;
     /* 14 */ u16 mUnk_14;
-    /* 16 */ u16 mCharacterId;
+    /* 16 */ u16 mSpawnCharacterId;
     /* 18 */ u16 mScriptId;
     /* 1a */ u8 pad_1a[0x2];
     /* 1c */ CharacterHandle mCharacter;
@@ -116,7 +116,7 @@ struct MapObjectSpawnOption {
 struct MapObjectSpawn {
     /* 00 */ u16 mX;
     /* 02 */ u16 mZ;
-    /* 04 */ u16 mCharacterId;
+    /* 04 */ u16 mSpawnCharacterId;
     /* 06 */ u16 mKind;
     /* 08 */ u8 mReactionOverride;
     /* 09 */ u8 mProgressBounds;

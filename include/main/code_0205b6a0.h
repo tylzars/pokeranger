@@ -371,7 +371,7 @@ public:
 };
 
 struct EnemybaseSensorRow {
-    /* 00 */ u16 mCharacterId;
+    /* 00 */ u16 mSpawnCharacterId;
     /* 02 */ u8 mStartsOn;
     /* 03 */ u8 pad_03;
     /* 04 */ u16 mStartDelayFrameCount;

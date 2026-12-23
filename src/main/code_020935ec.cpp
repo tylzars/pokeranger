@@ -232,9 +232,9 @@ void InitYakumonoSpawns(Yakumono *yakumono) {
                     PokemonRecord *record = gPokemonDataTable->mEntries[yakumono->mUnk_5d4[i].mUnk_10].mRecord;
                     if (yakumono->MapAccess::mAccessMap != 0) {
                         u16 speciesNo = record->mSpeciesNo;
-                        u8 *speciesCounts = yakumono->MapAccess::mAccessMap->mSpeciesCaptureCounts;
-                        if (speciesCounts != 0) {
-                            speciesCounts[speciesNo] &= 1;
+                        u8 *speciesNoCounts = yakumono->MapAccess::mAccessMap->mSpeciesNoCaptureCounts;
+                        if (speciesNoCounts != 0) {
+                            speciesNoCounts[speciesNo] &= 1;
                         }
                     }
                 }

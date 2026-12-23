@@ -162,7 +162,7 @@ s32 FindYakuScriptId(MissionData *data, Character *character) {
                   (entry->mYakumonoId >= 0x4000
                        ? (entry->mYakumonoId == character->mSpawnCharacterId ? 1 : noYakumonoOwnIdMatch)
                        : (entry->mYakumonoId == character->GetCharacterId() ? 1 : noYakumonoIdMatch)) != 0) &&
-                (entry->mCharacterId == 0 || entry->mCharacterId != character->mSpawnCharacterId)) {
+                (entry->mSpawnCharacterId == 0 || entry->mSpawnCharacterId != character->mSpawnCharacterId)) {
                 continue;
             }
             if (CheckCondition(gMissionState, &entry->mFirstCondition) &&
@@ -206,7 +206,7 @@ s32 FindYakuMessageId(MissionData *data, Character *character) {
                   (entry->mYakumonoId >= 0x4000
                        ? (entry->mYakumonoId == character->mSpawnCharacterId ? 1 : noYakumonoOwnIdMatch)
                        : (entry->mYakumonoId == character->GetCharacterId() ? 1 : noYakumonoIdMatch)) != 0) &&
-                (entry->mCharacterId == 0 || entry->mCharacterId != character->mSpawnCharacterId)) {
+                (entry->mSpawnCharacterId == 0 || entry->mSpawnCharacterId != character->mSpawnCharacterId)) {
                 continue;
             }
             if (CheckCondition(gMissionState, &entry->mFirstCondition) &&
@@ -249,7 +249,7 @@ s32 FindYakuQueuedScriptId(MissionData *data, Character *character) {
                   (entry->mYakumonoId >= 0x4000
                        ? (entry->mYakumonoId == character->mSpawnCharacterId ? 1 : noYakumonoOwnIdMatch)
                        : (entry->mYakumonoId == character->GetCharacterId() ? 1 : noYakumonoIdMatch)) != 0) &&
-                (entry->mCharacterId == 0 || entry->mCharacterId != character->mSpawnCharacterId)) {
+                (entry->mSpawnCharacterId == 0 || entry->mSpawnCharacterId != character->mSpawnCharacterId)) {
                 continue;
             }
             if (CheckCondition(gMissionState, &entry->mFirstCondition) &&
@@ -291,7 +291,7 @@ s32 FindYakuHelpDoneScriptId(MissionData *data, Yakumono *yakumono) {
                   (entry->mYakumonoId >= 0x4000
                        ? (entry->mYakumonoId == yakumono->mSpawnCharacterId ? 1 : noYakumonoOwnIdMatch)
                        : (entry->mYakumonoId == yakumono->GetCharacterId() ? 1 : noYakumonoIdMatch)) != 0) &&
-                (entry->mCharacterId == 0 || entry->mCharacterId != yakumono->mSpawnCharacterId)) {
+                (entry->mSpawnCharacterId == 0 || entry->mSpawnCharacterId != yakumono->mSpawnCharacterId)) {
                 continue;
             }
             if (CheckCondition(gMissionState, &entry->mFirstCondition) &&

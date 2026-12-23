@@ -2534,7 +2534,7 @@ void ClearMenuParams(Unk020737c8D *params) {
     params->mUnk_06 = 0;
     params->mUnk_08 = 0;
     params->mUnk_0a = 0;
-    params->mEntryNo = 0;
+    params->mNoInKind = 0;
     params->mSpecies = 0;
     params->mCaptureSpeciesNo = 0;
     params->mCaptureCharacterId = 0;
@@ -7997,7 +7997,7 @@ void MenuPokemonTap::UpdateObjPositions() {
             SetObjPosition(mWazaIconObjs[i], i * 16 + 194, 88);
         }
     }
-    entryIndex = FindZukanPokemonEntry(&mZukanList, mUnk_0014.mEntryNo);
+    entryIndex = FindZukanPokemonEntry(&mZukanList, mUnk_0014.mNoInKind);
     if (entryIndex != -1) {
         entry = ((Unk0207fe9cA *) mZukanList.mPokemonEntries)[entryIndex];
         func_020701d0(data_020f4724, (entry.mUnk_00[5] + 67) & 0x1ff, entry.mUnk_00[6] + 114);
@@ -8022,7 +8022,7 @@ void MenuPokemonTap::SetupSpeciesNo() {
             } else {
                 species = 0;
             }
-            if (mUnk_0014.mEntryNo == gPokemonDataTable->mEntries[species].mRecord->mSpeciesNo) {
+            if (mUnk_0014.mNoInKind == gPokemonDataTable->mEntries[species].mRecord->mSpeciesNo) {
                 break;
             }
             func_0208c9d4(this, 1);
@@ -8034,7 +8034,7 @@ void MenuPokemonTap::SetupSpeciesNo() {
         }
         mSpeciesNo = gPokemonDataTable->mEntries[species].mRecord->mSpeciesNo;
     } else {
-        mSpeciesNo = mUnk_0014.mEntryNo;
+        mSpeciesNo = mUnk_0014.mNoInKind;
     }
 }
 
@@ -8150,7 +8150,7 @@ void MenuPokemonNewEntry::LoadBgs() {
 
 void MenuPokemonNewEntry::PrintProfile() {
     u16 *textBuffer = (u16 *) AllocBlock(200);
-    s32 entryIndex = FindZukanPokemonEntry(&mZukanList, mUnk_0014.mEntryNo);
+    s32 entryIndex = FindZukanPokemonEntry(&mZukanList, mUnk_0014.mNoInKind);
     FontHolder *holder;
     SetTextBuffer(&mTextPrinter, 16, 2, &mTextPixels);
     holder = LoadNewEntryFont();
@@ -8200,7 +8200,7 @@ void MenuPokemonNewEntry::PrintProfile() {
     QueueCallThreeArgs(gCallQueue, 112, (s32) mTextPrinter.mPixels, 0x1ba0, mTextPrinter.mPixelsSize);
     SetTextBuffer(&mTextPrinter, 10, 2, (u32 *) &mTextPixels + 0x400);
     ClearTextBuffer(&mTextPrinter);
-    PrintTextCentered(&mTextPrinter, GetPokemonName(gMessageTextMgr, mUnk_0014.mEntryNo, 0));
+    PrintTextCentered(&mTextPrinter, GetPokemonName(gMessageTextMgr, mUnk_0014.mNoInKind, 0));
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     QueueCallThreeArgs(gCallQueue, 112, (s32) mTextPrinter.mPixels, 0x1fa0, mTextPrinter.mPixelsSize);
     FreeBlock(textBuffer);
@@ -8227,7 +8227,7 @@ void MenuPokemonNewEntry::PrintDescription() {
     QueueCallThreeArgs(gCallQueue, 111, (s32) printedPixels, dest, pixelsSize);
     pixels = mDescriptionTextPixels;
     SetTextBuffer(&mTextPrinter, 28, 5, pixels + 0xf0);
-    u16 *text = GetKindText(gMessageTextMgr, 20, mUnk_0014.mEntryNo);
+    u16 *text = GetKindText(gMessageTextMgr, 20, mUnk_0014.mNoInKind);
     SetTextStart(&mTextPrinter, 2, 3);
     SetTextSpacing(&mTextPrinter, 0, 5);
     SetTextColors(&mTextPrinter, 2, 4, 1);
@@ -8251,7 +8251,7 @@ void MenuPokemonNewEntry::UpdateObjPositions() {
             SetObjPosition(mWazaIconObjs[i], i * 16 + 194, 88);
         }
     }
-    entryIndex = FindZukanPokemonEntry(&mZukanList, mUnk_0014.mEntryNo);
+    entryIndex = FindZukanPokemonEntry(&mZukanList, mUnk_0014.mNoInKind);
     if (entryIndex != -1) {
         entry = ((Unk0207fe9cA *) mZukanList.mPokemonEntries)[entryIndex];
         func_020701d0(data_020f4724, (entry.mUnk_00[5] + 67) & 0x1ff, entry.mUnk_00[6] + 114);
@@ -8261,7 +8261,7 @@ void MenuPokemonNewEntry::UpdateObjPositions() {
 }
 
 void MenuPokemonNewEntry::ShowPicture() {
-    func_02070578(data_020f4724, mUnk_0014.mEntryNo, 0);
+    func_02070578(data_020f4724, mUnk_0014.mNoInKind, 0);
 }
 
 void MenuPokemonNewEntry::SetupWazaIcons() {
@@ -8434,7 +8434,7 @@ void MenuYakumono::PrintProfile() {
     SetTextStart(&mTextPrinter, 2, 0);
     SetTextSpacing(&mTextPrinter, 0, 3);
     ClearTextBuffer(&mTextPrinter);
-    Unk0207fbd0C yakumonoIndex = (Unk0207fbd0C) mUnk_0014.mEntryNo;
+    Unk0207fbd0C yakumonoIndex = (Unk0207fbd0C) mUnk_0014.mNoInKind;
     PrintTextCentered(&mTextPrinter,
                       GetKindText(gMessageTextMgr, 1, gYakumonoCsv->mYakumono[(s32) yakumonoIndex].mNameTextId));
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
@@ -8527,7 +8527,7 @@ void MenuYakumono::PrintDescription() {
     SetTextStart(&mTextPrinter, 2, 3);
     SetTextSpacing(&mTextPrinter, 0, 5);
     ClearTextBuffer(&mTextPrinter);
-    Unk0207e270E yakumonoIndex = (Unk0207e270E) mUnk_0014.mEntryNo;
+    Unk0207e270E yakumonoIndex = (Unk0207e270E) mUnk_0014.mNoInKind;
     text = GetKindText(gMessageTextMgr, 2, gYakumonoCsv->mYakumono[yakumonoIndex].mDescriptionTextId);
     PrintText(&mTextPrinter, text);
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
@@ -8545,7 +8545,7 @@ void MenuYakumono::UpdateObjPositions() {
             SetObjPosition(mWazaIconObjs[i], i * 30 + 154, 95);
         }
     }
-    entryIndex = FindZukanYakumonoEntry(&mZukanList, mUnk_0014.mEntryNo);
+    entryIndex = FindZukanYakumonoEntry(&mZukanList, mUnk_0014.mNoInKind);
     if (entryIndex != -1) {
         entry = ((Unk0207e270A *) mZukanList.mYakumonoEntries)[entryIndex];
         func_020701d0(data_020f4724, (entry.mUnk_00[2] + 63) & 0x1ff, entry.mUnk_00[3] + 106);
@@ -8555,7 +8555,7 @@ void MenuYakumono::UpdateObjPositions() {
 }
 
 void MenuYakumono::ShowPicture() {
-    func_02070208(data_020f4724, mUnk_0014.mEntryNo, 0);
+    func_02070208(data_020f4724, mUnk_0014.mNoInKind, 0);
 }
 
 void MenuYakumono::SetupWazaIcons() {
@@ -8577,9 +8577,9 @@ void MenuYakumono::SetupWazaIcons() {
     i = 0;
     for (; i < 4; i++) {
         for (j = 0; j < 4; j++) {
-            wazaKind = GetMenuYakumonoRow((Unk0207e270E) mUnk_0014.mEntryNo)->mRequirements[i].mRequiredAmounts[j].mId;
+            wazaKind = GetMenuYakumonoRow((Unk0207e270E) mUnk_0014.mNoInKind)->mRequirements[i].mRequiredAmounts[j].mId;
             amount =
-                GetMenuYakumonoRow((Unk0207e270E) mUnk_0014.mEntryNo)->mRequirements[i].mRequiredAmounts[j].mAmount;
+                GetMenuYakumonoRow((Unk0207e270E) mUnk_0014.mNoInKind)->mRequirements[i].mRequiredAmounts[j].mAmount;
             if (wazaKind != 0) {
                 for (s32 k = 0; k < 4; k++) {
                     if (wazaKinds.mWazaKinds[k] == 50) {
@@ -12479,7 +12479,7 @@ MenuCapture::MenuCapture(const Unk020737c8D &params)
       mCapture1Bg(0), mCapture3Bg(0), mCapture2Bg(0), mUnk_3c18(0), mCapture3PaletteFile(0), mColorPaletteFile(0),
       mCapture2BgDesc(0), mUnk_3c28(0), mCapture3Palettes(0), mColorPalettes(0), mNameWindow(80, -28),
       mTimeWindow(0x138, 127), mExpWindow(0x138, 47), mUnk_3cc4(0), mPaletteFrames(15), mPaletteIndex(0),
-      mPictureState(0), mPictureFrames(0), mShownSpecies(0), mPendingSpecies(0), mShownPokemonId(0),
+      mPictureState(0), mPictureFrames(0), mShownSpeciesNo(0), mPendingSpeciesNo(0), mShownPokemonId(0),
       mPendingPokemonId(0), mPictureBobY(0), mBobFrames(0), mBobbingUp(0), mMenuIcons(0, 3), mYesNoIcons(0, 2),
       mChoice(-1), mPickedIcon(-1), mNextMenuId(0), mState(0), mWindowOffsetSet(0) {
     DataFile dataFile;
@@ -12912,30 +12912,30 @@ void MenuCapture::SetMenuIconKindParked(s32 iconKind, s32 parked) {
 void MenuCapture::ShowMenuCapturePokemon(s32 pokemonId, s32 speciesNo) {
     MenuCapture *menu = this;
     menu->mPendingPokemonId = pokemonId;
-    menu->mPendingSpecies = speciesNo;
+    menu->mPendingSpeciesNo = speciesNo;
     mUnk_0014.mCaptureSpeciesNo = speciesNo;
     mUnk_0014.mCaptureCharacterId = pokemonId;
 }
 
 enum Unk02076dd0A { Unk02076dd0A_0 };
 
-void ShowCapturePokemon(MenuCapture *owner, u16 pokemonId, u16 species, u8 animated) {
+void ShowCapturePokemon(MenuCapture *owner, u16 pokemonId, u16 speciesNo, u8 animated) {
     MenuCapture *menu = owner;
     u8 lineType;
     if (menu->mShownPokemonId == 0) {
-        menu->mShownSpecies = species;
+        menu->mShownSpeciesNo = speciesNo;
         menu->mShownPokemonId = pokemonId;
-        if ((u16) (menu->mShownSpecies + 0xffe4) <= 1) {
+        if ((u16) (menu->mShownSpeciesNo + 0xffe4) <= 1) {
             if (animated == 0) {
-                func_02070418(data_020f4724, menu->mShownSpecies, "standObjDesc", 0);
+                func_02070418(data_020f4724, menu->mShownSpeciesNo, "standObjDesc", 0);
                 menu->mPictureState = 4;
             } else {
-                func_02070418(data_020f4724, menu->mShownSpecies, "walk_standObjDesc", 1);
+                func_02070418(data_020f4724, menu->mShownSpeciesNo, "walk_standObjDesc", 1);
                 menu->mPictureState = 3;
             }
             func_020701d0(data_020f4724, 78, 130 - menu->mPictureBobY);
         } else {
-            func_02070578(data_020f4724, menu->mShownSpecies, 0);
+            func_02070578(data_020f4724, menu->mShownSpeciesNo, 0);
             if (animated == 0) {
                 func_020701d0(data_020f4724, 78, 130);
                 menu->mPictureState = 4;
@@ -12957,8 +12957,8 @@ void ShowCapturePokemon(MenuCapture *owner, u16 pokemonId, u16 species, u8 anima
 
 void MenuCapture::HideMenuCapturePokemon() {
     MenuCapture *menu = this;
-    if ((u16) (menu->mShownSpecies + 0xffe4) <= 1) {
-        func_02070418(data_020f4724, menu->mShownSpecies, "stand_walkObjDesc", 1);
+    if ((u16) (menu->mShownSpeciesNo + 0xffe4) <= 1) {
+        func_02070418(data_020f4724, menu->mShownSpeciesNo, "stand_walkObjDesc", 1);
         func_020701d0(data_020f4724, 78, 130 - menu->mPictureBobY);
         menu->mPictureState = 6;
     } else {
@@ -12983,9 +12983,9 @@ void UpdateCapturePicture(MenuCapture *owner) {
     switch (menu->mPictureState) {
         case 0:
             if (menu->mPendingPokemonId != 0) {
-                ShowCapturePokemon(owner, menu->mPendingPokemonId, menu->mPendingSpecies, 1);
+                ShowCapturePokemon(owner, menu->mPendingPokemonId, menu->mPendingSpeciesNo, 1);
                 menu->mPendingPokemonId = 0;
-                menu->mPendingSpecies = 0;
+                menu->mPendingSpeciesNo = 0;
                 PrintCaptureNames(owner);
             }
             break;
@@ -13003,7 +13003,7 @@ void UpdateCapturePicture(MenuCapture *owner) {
             break;
         case 3:
             if (IsMenuPictureAnimDone(data_020f4724) != 0) {
-                func_02070418(data_020f4724, menu->mShownSpecies, "standObjDesc", 1);
+                func_02070418(data_020f4724, menu->mShownSpeciesNo, "standObjDesc", 1);
                 menu->mPictureState = 4;
             }
             func_020701d0(data_020f4724, 78, 130 - menu->mPictureBobY);
@@ -13033,7 +13033,7 @@ void UpdateCapturePicture(MenuCapture *owner) {
             func_020701d0(data_020f4724, (s16) (x - 2), y);
             if ((s16) (x - 2) <= -8) {
                 menu->mPictureState = 0;
-                menu->mShownSpecies = 0;
+                menu->mShownSpeciesNo = 0;
                 menu->mShownPokemonId = 0;
                 func_0207018c(data_020f4724, 1);
             }
@@ -13042,7 +13042,7 @@ void UpdateCapturePicture(MenuCapture *owner) {
             func_020701d0(data_020f4724, 78, 130 - menu->mPictureBobY);
             if (IsMenuPictureAnimDone(data_020f4724) != 0) {
                 menu->mPictureState = 0;
-                menu->mShownSpecies = 0;
+                menu->mShownSpeciesNo = 0;
                 menu->mShownPokemonId = 0;
                 func_0207018c(data_020f4724, 1);
             }
@@ -13093,7 +13093,7 @@ void PrintCaptureNames(MenuCapture *owner) {
     SetTextColors(&menu->mTextPrinter, 2, 3, 1);
     menu->mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     if (menu->mShownPokemonId != 0) {
-        text = GetPokemonName(gMessageTextMgr, menu->mShownSpecies, 0);
+        text = GetPokemonName(gMessageTextMgr, menu->mShownSpeciesNo, 0);
     } else {
         text = data_020e8548;
     }
@@ -14182,9 +14182,9 @@ void PrintClearCheckerValue(MenuClearChecker *menu, int row, signed char lineInd
     u32 valueOffset;
     if (lineIndex == 9) {
         if (gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mPlayerKind == 0) {
-            gMessageTextMgr->mPokemonId1 = 180;
+            gMessageTextMgr->mSpeciesNo1 = 180;
         } else {
-            gMessageTextMgr->mPokemonId1 = 179;
+            gMessageTextMgr->mSpeciesNo1 = 179;
         }
     }
     value = 0;
@@ -15778,15 +15778,15 @@ void func_02070aac(MenuMgr *a, s32 b, s32 c, s32 d, u8 pokeIconOnly) {
     }
 }
 
-void func_02070a8c(MenuMgr *mgr, s32 kind, s32 species, s32 entryNo, u8 detailsHidden) {
+void func_02070a8c(MenuMgr *mgr, s32 kind, s32 species, s32 noInKind, u8 detailsHidden) {
     if (mgr->mUnk_0a0 != 3 && mgr->mUnk_0a0 != 20) {
-        func_020709e4(mgr, kind, species, entryNo, detailsHidden);
+        func_020709e4(mgr, kind, species, noInKind, detailsHidden);
     }
 }
 
-void func_020709e4(MenuMgr *mgr, s32 kind, s32 species, s32 entryNo, u8 detailsHidden) {
+void func_020709e4(MenuMgr *mgr, s32 kind, s32 species, s32 noInKind, u8 detailsHidden) {
     mgr->mParams.mSpecies = species;
-    mgr->mParams.mEntryNo = entryNo;
+    mgr->mParams.mNoInKind = noInKind;
     mgr->mParams.mDetailsHidden = detailsHidden;
     mgr->mParams.mPokeIconOnly = 0;
     mgr->mParams.mUnk_04 = 128;
@@ -16129,7 +16129,7 @@ void func_02070208(MenuMgr *mgr, s32 yakumonoPictureId, s32 reload) {
             }
             func_0208de00(mgr->mUnk_0a8, 3);
         } else if (mgr->mUnk_0b0 != 0 && mgr->mUnk_0b0 == yakumonoPictureId && reload == 0) {
-        } else if (mgr->mParams.mEntryNo == 46) {
+        } else if (mgr->mParams.mNoInKind == 46) {
             func_0208de18(mgr->mUnk_0a8, "pz/haganeil_z.dat", 1);
         } else {
             const char *fileName = GetMenuYakumonoPictureFileName(gYakumonoCsv, yakumonoPictureId);

@@ -51,7 +51,7 @@ public:
     /* 06 */ s16 mPokemonCount;
     /* 08 */ Vec3 mPosX;
     /* 14 */ s32 mEncountTextId;
-    /* 18 */ s32 mEncountPokemonId;
+    /* 18 */ s32 mEncountSpeciesNo;
     /* 1c */ s32 mClearMessageId;
     /* 20 */ s32 mCaptureSeqId;
     /* 24 */ u16 mEncountKind;

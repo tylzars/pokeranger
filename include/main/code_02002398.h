@@ -56,7 +56,7 @@ public:
     virtual s32 GetPlayerKind();
     virtual s32 GetSpawnId();
     virtual s32 GetSpawnMapId();
-    virtual s32 GetSpeciesNo();
+    virtual s32 GetNameNo();
     virtual s32 GetCharacterPartyIndex();
     virtual void SetCharacterPartyIndex(s32 partyIndex);
     virtual s32 TryEnterState(s32 state);

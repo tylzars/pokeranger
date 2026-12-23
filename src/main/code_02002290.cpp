@@ -107,7 +107,7 @@ s32 Character::GetCharacterPartyIndex() {
     return 1;
 }
 
-s32 Character::GetSpeciesNo() {
+s32 Character::GetNameNo() {
     return 0;
 }
 

@@ -700,7 +700,7 @@ MapSpecialDragonFire::MapSpecialDragonFire(Map *map, const DragonFireEntry *entr
     mEntries = entries;
     mEntryHandles = new ClearedCharacterHandle[mEntryCount];
     for (i = 0; i < mEntryCount; i++) {
-        SetCharacterHandle(&mEntryHandles[i], FindCharacter(gCharacterMgr, mEntries[i].mCharacterId));
+        SetCharacterHandle(&mEntryHandles[i], FindCharacter(gCharacterMgr, mEntries[i].mSpawnCharacterId));
     }
     for (i = 0; i < 9; i++) {
         mFires[i].mTimer = gDragonFireTimingTable[i].mStartDelayFrameCount;
@@ -1090,7 +1090,7 @@ MapSpecialEnemybaseSensor::MapSpecialEnemybaseSensor(Map *map) : MapSpecial(map)
     }
     for (i = 0; i < 4; i++) {
         const EnemybaseSensorRow *row = &gEnemybaseSensorTable[i];
-        if (row->mCharacterId != 0) {
+        if (row->mSpawnCharacterId != 0) {
             mSensors[i].mTimer = row->mStartDelayFrameCount;
             if (mSensorsDisabled == 0 && row->mStartsOn != 0) {
                 mSensors[i].mState = SENSOR_STATE_ON;
@@ -1127,7 +1127,7 @@ void MapSpecialEnemybaseSensor::RestoreState(StoredMapSpecial *saved) {
 
 Yakumono *MapSpecialEnemybaseSensor::RespawnSensor(Yakumono *object, s32 yakumonoId) {
     MapSpawnMgr *spawnMgr = mMap->mSpawnMgr;
-    u16 characterId = object->mSpawnCharacterId;
+    u16 spawnCharacterId = object->mSpawnCharacterId;
     MapObjectSpawnParams spawn;
     Vec3 *position;
     Yakumono *created;
@@ -1145,13 +1145,13 @@ Yakumono *MapSpecialEnemybaseSensor::RespawnSensor(Yakumono *object, s32 yakumon
     }
     delete object;
     created = ::new (TakeFreeCharacter(gCharacterMgr)) Yakumono(&spawn, mMap);
-    created->mSpawnCharacterId = characterId;
+    created->mSpawnCharacterId = spawnCharacterId;
     SetSpawnSlotCharacter(spawnMgr, created, spawn.mSpawnId);
     return created;
 }
 
 void MapSpecialEnemybaseSensor::ApplySensorState(s32 sensor, s32 state) {
-    u16 characterId;
+    u16 spawnCharacterId;
     s32 yakumonoId;
     s32 anim;
     Yakumono **listHead;
@@ -1165,11 +1165,11 @@ void MapSpecialEnemybaseSensor::ApplySensorState(s32 sensor, s32 state) {
     if (mTriggeredSpawnId != -1) {
         triggered = (Yakumono *) GetSpawnedCharacter(spawnMgr, mTriggeredSpawnId);
     }
-    characterId = gEnemybaseSensorTable[sensor].mCharacterId;
+    spawnCharacterId = gEnemybaseSensorTable[sensor].mSpawnCharacterId;
     object = *listHead;
     while (object != NULL) {
         next = object->mNext;
-        if (characterId == object->mSpawnCharacterId) {
+        if (spawnCharacterId == object->mSpawnCharacterId) {
             if (state == SENSOR_STATE_ON || object == triggered) {
                 yakumonoId = SENSOR_YAKUMONO_ON;
                 anim = 0;
@@ -1198,7 +1198,7 @@ s32 Yakumono::GetCharacterId() {
 void MapSpecialEnemybaseSensor::Update() {
     s32 found;
     s32 sameSensor;
-    u16 characterId;
+    u16 spawnCharacterId;
     Yakumono *triggered;
     MapSpawnMgr *spawnMgr;
     MapSpecial::Update();
@@ -1250,10 +1250,10 @@ void MapSpecialEnemybaseSensor::Update() {
             s32 playerZ = playerPos.z;
             for (; sensor < 4; sensor++) {
                 if (mSensors[sensor].mState == SENSOR_STATE_ON) {
-                    characterId = gEnemybaseSensorTable[sensor].mCharacterId;
+                    spawnCharacterId = gEnemybaseSensorTable[sensor].mSpawnCharacterId;
                     Yakumono *object = *listHead;
                     while (object != NULL) {
-                        if (characterId == object->mSpawnCharacterId &&
+                        if (spawnCharacterId == object->mSpawnCharacterId &&
                             object->GetCharacterId() == SENSOR_YAKUMONO_ON) {
                             Vec3 *view = object->GetPosition();
                             s32 deltaX = playerPos.x - view->x;

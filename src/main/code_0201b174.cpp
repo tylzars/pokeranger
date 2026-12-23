@@ -201,7 +201,7 @@ s32 LoadMissionFile(MissionData *missionData) {
                         spawn->mPokemonId = zero0;
                         spawn->mYakumonoId = zero0;
                         spawn->mItemId = zero0;
-                        spawn->mCharacterId = zero0;
+                        spawn->mSpawnCharacterId = zero0;
                         spawn->mMapId = oldSpawn->mMapId;
                         spawn->mX = oldSpawn->mX;
                         spawn->mZ = oldSpawn->mZ;
@@ -238,7 +238,7 @@ s32 LoadMissionFile(MissionData *missionData) {
                         spawn->mPokemonId = oldSpawn->mPokemonId;
                         spawn->mYakumonoId = oldSpawn->mYakumonoId;
                         spawn->mItemId = oldSpawn->mItemId;
-                        spawn->mCharacterId = oldSpawn->mCharacterId;
+                        spawn->mSpawnCharacterId = oldSpawn->mSpawnCharacterId;
                         spawn->mMapId = oldSpawn->mMapId;
                         spawn->mX = oldSpawn->mX;
                         spawn->mZ = oldSpawn->mZ;
@@ -274,7 +274,7 @@ s32 LoadMissionFile(MissionData *missionData) {
                         spawn->mPokemonId = oldSpawn->mPokemonId;
                         spawn->mYakumonoId = oldSpawn->mYakumonoId;
                         spawn->mItemId = oldSpawn->mItemId;
-                        spawn->mCharacterId = oldSpawn->mCharacterId;
+                        spawn->mSpawnCharacterId = oldSpawn->mSpawnCharacterId;
                         spawn->mMapId = oldSpawn->mMapId;
                         spawn->mX = oldSpawn->mX;
                         spawn->mZ = oldSpawn->mZ;

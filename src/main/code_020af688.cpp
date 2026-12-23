@@ -552,7 +552,7 @@ ObjDescEntry **Item::GetObjDescs() {
 
 void Item::UpdateMoveInput() {}
 
-s32 Item::GetSpeciesNo() {
+s32 Item::GetNameNo() {
     return mParam->mNameNo;
 }
 

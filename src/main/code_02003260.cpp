@@ -339,7 +339,7 @@ Character *FindCharacter(CharacterMgr *mgr, u32 characterId) {
     if (characterId >= 0x4000) {
         handle = mgr->mIdCacheHandles;
         for (i = 0; i < 8; i++) {
-            if (IsCharacterHandleValid(handle) != 0 && characterId == GetCharacterHandleCharacterId(handle)) {
+            if (IsCharacterHandleValid(handle) != 0 && characterId == GetCharacterHandleSpawnCharacterId(handle)) {
                 return handle->GetCharacter();
             }
         }
@@ -431,7 +431,7 @@ s32 FindKind2Character(CharacterMgr *mgr, u32 characterId) {
         handle = mgr->mCharacterHandles;
         for (i = 0; i < mgr->mCharacterCount; i++, handle++) {
             if (IsCharacterHandleValid(handle) != 0 && GetCharacterHandleKind(handle) == 2 &&
-                spawnId == GetCharacterHandleCharacterId(handle)) {
+                spawnId == GetCharacterHandleSpawnCharacterId(handle)) {
                 return i;
             }
         }
@@ -475,7 +475,7 @@ s32 FindYakumono(CharacterMgr *mgr, u32 characterId) {
         handle = mgr->mCharacterHandles;
         for (i = 0; i < mgr->mCharacterCount; i++, handle++) {
             if (IsCharacterHandleValid(handle) != 0 && GetCharacterHandleKind(handle) == 5 &&
-                spawnId == GetCharacterHandleCharacterId(handle)) {
+                spawnId == GetCharacterHandleSpawnCharacterId(handle)) {
                 return i;
             }
         }
@@ -519,7 +519,7 @@ s32 FindNearbyYakumono(CharacterMgr *mgr, u32 characterId, Vec3 *center, s32 rad
 
         for (i = 0; i < mgr->mCharacterCount; i++, handle++) {
             if (IsCharacterHandleValid(handle) != 0 && GetCharacterHandleKind(handle) == 5 &&
-                spawnId == GetCharacterHandleCharacterId(handle)) {
+                spawnId == GetCharacterHandleSpawnCharacterId(handle)) {
                 Vec3 offset;
                 Vec3 origin;
                 offset = *GetCharacterHandlePosition(handle);

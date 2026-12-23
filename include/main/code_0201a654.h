@@ -41,7 +41,7 @@ struct YakuMessageEntry {
     /* 0x08 */ u16 mScriptId;
     /* 0x0a */ u16 mQueuedScriptId;
     /* 0x0c */ u16 mHelpDoneScriptId;
-    /* 0x0e */ u16 mCharacterId;
+    /* 0x0e */ u16 mSpawnCharacterId;
     /* 0x10 */ Condition mFirstCondition;
     /* 0x1c */ Condition mSecondCondition;
     /* 0x28 */ Condition mThirdCondition;
