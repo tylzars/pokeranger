@@ -3,7 +3,7 @@
 
 #pragma thumb on
 
-void UnkStruct_020346f0::func_02041a04(Vec3 *position) {
+void UnkStruct_020346f0::SpawnEffectd7At(Vec3 *position) {
     Unk0206a318C effect;
     SpawnPlainEffect(&effect, this, 0xd7, position, 0, 0, 0xffff);
 }

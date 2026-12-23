@@ -5,7 +5,7 @@
 
 #pragma thumb on
 
-void UnkStruct_020346f0::func_020418e0(int enable) {
+void UnkStruct_020346f0::SetEffectc9(int enable) {
     if (enable) {
         Vec3 *position = vfunc_76();
         Vec3 spawnPos;
@@ -22,7 +22,7 @@ void UnkStruct_020346f0::func_020418e0(int enable) {
     }
 }
 
-void UnkStruct_020346f0::func_0204186c(int enable) {
+void UnkStruct_020346f0::SetEffectca(int enable) {
     if (enable) {
         Vec3 *position = vfunc_76();
         Vec3 spawnPos;

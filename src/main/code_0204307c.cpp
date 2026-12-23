@@ -867,7 +867,7 @@ void UnkStruct_020346f0::StartState15Ahead(s32 angle) {
 }
 
 void UnkStruct_020346f0::StartState70WithVelocity(Vec3 *velocity) {
-    CopyVec(&mUnk_6b0, velocity);
+    CopyVec(&mHitVelocity, velocity);
     SetState(0x46);
 }
 

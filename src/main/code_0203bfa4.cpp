@@ -44,28 +44,28 @@
 static const s32 data_020dd8ac[16] = {-1, 6, 2, -1, 4, 5, 3, -1, 0, 7, 1, -1, -1, -1, -1, -1};
 
 void func_0203cd98(UnkStruct_020346f0 *a) {
-    a->mUnk_62b = 0;
+    a->mToonShaded = 0;
     if (a->mUnk_63c != 0) {
         a->mUnk_63c = 0;
-        a->mUnk_62b = 1;
+        a->mToonShaded = 1;
         return;
     }
     if (a->mUnk_63d != 0) {
         s32 b = a->mUnk_63d;
         s32 c = a->mUnk_63e;
         if (b >= c) {
-            a->mUnk_62b = 1;
+            a->mToonShaded = 1;
         } else if (b >= c - 1) {
             if ((a->mUpdateFrames & 1) == 0) {
-                a->mUnk_62b = 1;
+                a->mToonShaded = 1;
             }
         } else if (b >= c - 2) {
             if ((a->mUpdateFrames & 3) == 0) {
-                a->mUnk_62b = 1;
+                a->mToonShaded = 1;
             }
         } else if (b >= c - 3) {
             if ((a->mUpdateFrames & 7) == 0) {
-                a->mUnk_62b = 1;
+                a->mToonShaded = 1;
             }
         }
         if (a->mUnk_636 != 0) {

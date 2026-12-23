@@ -4487,7 +4487,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                                 ->func_ov002_021061b4();
                         while (p != 0) {
                             if (p->vfunc_4() == 130) {
-                                func_020914e4((Yakumono *) p, 16);
+                                StartYakumonoAnim((Yakumono *) p, 16);
                                 break;
                             }
                             p = p->func_ov002_021061a8();
@@ -5175,7 +5175,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                     (UnkStruct_020346f0 *) ((Unk020fb90c *) a->mUnk_1cB->func_ov002_021061b8())->func_ov002_021061b4();
                 while (p != 0) {
                     if (p->vfunc_4() == 130) {
-                        func_020914e4((Yakumono *) p, 16);
+                        StartYakumonoAnim((Yakumono *) p, 16);
                         break;
                     }
                     p = p->func_ov002_021061a8();
@@ -5337,7 +5337,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                                                 ->func_ov002_021061b4();
                     while (p != 0) {
                         if (p->vfunc_4() == 130) {
-                            func_020914e4((Yakumono *) p, 16);
+                            StartYakumonoAnim((Yakumono *) p, 16);
                             break;
                         }
                         p = p->func_ov002_021061a8();
@@ -8821,25 +8821,25 @@ Vec3 Unk02040018E::func_ov002_020fdbd0(Vec3 *b) {
 
 Vec3 UnkStruct_020346f0::func_ov002_020fdb98(Yakumono *b) {
     vfunc_51();
-    Vec3 t = func_02090f98(b, this);
+    Vec3 t = InitYakumonoAbility(b, this);
     return t;
 }
 
 void func_ov002_020fdb90(Yakumono *a, Character *b) {
-    func_02090f38(a, b);
+    StartYakumonoAbility(a, b);
 }
 
 s32 func_ov002_020fdb88(Yakumono *a) {
-    return func_02090f2c(a);
+    return IsYakumonoAbilityDone(a);
 }
 
 void func_ov002_020fdb80(Yakumono *a, Character *b) {
-    func_02090eb8(a, b);
+    FinishYakumonoAbility(a, b);
 }
 
 void UnkStruct_020346f0::func_ov002_020fdb6c(Yakumono *b) {
     vfunc_52();
-    func_02090e88(b);
+    ReleaseYakumonoAbility(b);
 }
 
 Vec3 func_ov002_020fd94c(Unk02003260C *a, Vec3 *b, Vec3 *c) {
@@ -10583,21 +10583,21 @@ UnkStruct_020fae10::UnkStruct_020fae10(Unk020fae10B *a)
     LoadDataFileData(&h, r4, n);
     r6 = FindDataFileEntry(&h, "enc_charObjDesc");
     r4 = FindDataFileEntry(&h, "enc_bgObjDesc");
-    mUnk_28 = CreateBillboard(data_020f1888, (Unk02007048B *) r4);
+    mUnk_28 = CreateBillboard(gBillboardPool, (Unk02007048B *) r4);
     mUnk_28->mUnk_84 |= 1;
-    mUnk_28->mUnk_2a0.mFlags |= 1;
+    mUnk_28->mUnk_2a0.mFlags |= ANIM_FLAG_PAUSED;
     mUnk_28->mUnk_4c.x = 0x1000;
     mUnk_28->mUnk_4c.y = -0x1000;
     mUnk_28->mUnk_4c.z = 0;
-    mUnk_2c = CreateBillboard(data_020f1888, (Unk02007048B *) r4);
+    mUnk_2c = CreateBillboard(gBillboardPool, (Unk02007048B *) r4);
     mUnk_2c->mUnk_84 |= 1;
-    mUnk_2c->mUnk_2a0.mFlags |= 1;
+    mUnk_2c->mUnk_2a0.mFlags |= ANIM_FLAG_PAUSED;
     mUnk_2c->mUnk_4c.x = 0x1000;
     mUnk_2c->mUnk_4c.y = -0x1000;
     mUnk_2c->mUnk_4c.z = 0;
-    mUnk_24 = CreateBillboard(data_020f1888, (Unk02007048B *) r6);
+    mUnk_24 = CreateBillboard(gBillboardPool, (Unk02007048B *) r6);
     mUnk_24->mUnk_84 |= 1;
-    mUnk_24->mUnk_2a0.mFlags |= 1;
+    mUnk_24->mUnk_2a0.mFlags |= ANIM_FLAG_PAUSED;
     mUnk_24->mUnk_4c.x = 0x2600;
     mUnk_24->mUnk_4c.y = -0x1400;
     mUnk_24->mUnk_4c.z = 0;
@@ -10613,9 +10613,9 @@ UnkStruct_020fae10::UnkStruct_020fae10(Unk020fae10B *a)
     r4 = mUnk_38;
     ClearDataFile(&k);
     LoadDataFileData(&k, r4, n);
-    mUnk_30 = CreateBillboard(data_020f1888, (Unk02007048B *) FindDataFileEntry(&k, data_ov002_0210c550));
+    mUnk_30 = CreateBillboard(gBillboardPool, (Unk02007048B *) FindDataFileEntry(&k, data_ov002_0210c550));
     mUnk_30->mUnk_84 |= 1;
-    mUnk_30->mUnk_2a0.mFlags |= 1;
+    mUnk_30->mUnk_2a0.mFlags |= ANIM_FLAG_PAUSED;
     mUnk_30->mUnk_4c.x = 0x1800;
     mUnk_30->mUnk_4c.y = -0x1000;
     mUnk_30->mUnk_4c.z = 0;
@@ -10628,10 +10628,10 @@ UnkStruct_020fae10::UnkStruct_020fae10(Unk020fae10B *a)
 }
 
 UnkStruct_020fae10::~UnkStruct_020fae10() {
-    FreeBillboard(data_020f1888, mUnk_24);
-    FreeBillboard(data_020f1888, mUnk_30);
-    FreeBillboard(data_020f1888, mUnk_2c);
-    FreeBillboard(data_020f1888, mUnk_28);
+    FreeBillboard(gBillboardPool, mUnk_24);
+    FreeBillboard(gBillboardPool, mUnk_30);
+    FreeBillboard(gBillboardPool, mUnk_2c);
+    FreeBillboard(gBillboardPool, mUnk_28);
     FreeBlock(mUnk_34);
     FreeBlock(mUnk_38);
     func_0204f9b8(mUnk_04, 0, 0);
@@ -10738,9 +10738,9 @@ void UnkStruct_020fae10::func_ov002_020faa4c() {
         }
         if (mUnk_9c == 155) {
             if (mUnk_a0 != 0) {
-                mUnk_24->mUnk_2a0.mFlags &= ~1;
+                mUnk_24->mUnk_2a0.mFlags &= ~ANIM_FLAG_PAUSED;
                 mUnk_30->mUnk_84 &= ~1;
-                mUnk_30->mUnk_2a0.mFlags &= ~1;
+                mUnk_30->mUnk_2a0.mFlags &= ~ANIM_FLAG_PAUSED;
                 mUnk_9c = mUnk_9c + 1;
             }
         } else {
@@ -10757,13 +10757,13 @@ void UnkStruct_020fae10::func_ov002_020fa95c() {
     if (mUnk_24 != NULL) {
         AdvanceBillboardAnim(mUnk_24);
         if (IsAnimEnding(&mUnk_24->mUnk_2a0, mUnk_24->mUnk_30)) {
-            mUnk_24->mUnk_2a0.mFlags |= 1;
+            mUnk_24->mUnk_2a0.mFlags |= ANIM_FLAG_PAUSED;
         }
     }
     if (mUnk_30 != NULL) {
         AdvanceBillboardAnim(mUnk_30);
         if (IsAnimEnding(&mUnk_30->mUnk_2a0, mUnk_30->mUnk_30)) {
-            mUnk_30->mUnk_2a0.mFlags |= 1;
+            mUnk_30->mUnk_2a0.mFlags |= ANIM_FLAG_PAUSED;
         }
     }
     if (mUnk_28 != NULL) {

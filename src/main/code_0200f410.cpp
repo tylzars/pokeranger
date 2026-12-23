@@ -695,7 +695,7 @@ Player::~Player() {
         a->mUnk_760 = NULL;
     }
     if (a->mUnk_6e0 != NULL) {
-        FreeBillboard(data_020f1888, a->mUnk_6e0);
+        FreeBillboard(gBillboardPool, a->mUnk_6e0);
     }
 }
 
@@ -1826,7 +1826,7 @@ void UnkStruct_02007bc4::ReleaseRide() {
             mUnk_760 = NULL;
         }
         if (mUnk_6e0 != NULL) {
-            FreeBillboard(data_020f1888, mUnk_6e0);
+            FreeBillboard(gBillboardPool, mUnk_6e0);
             mUnk_6e0 = NULL;
         }
         ResetBillboardAnimator(&mUnk_6b8);
@@ -1847,7 +1847,7 @@ void UnkStruct_02007bc4::SetupRide(s32 rideKind, s32 loadFile) {
             ReleaseRide();
         }
         if (rideKind != 0) {
-            mUnk_6e0 = AllocBillboard(data_020f1888);
+            mUnk_6e0 = AllocBillboard(gBillboardPool);
             if (mUnk_6e0 != NULL) {
                 const RideData *e = &gRideData[rideKind];
                 const void *d = e->mPath;
@@ -1875,7 +1875,7 @@ void UnkStruct_02007bc4::SetupRide(s32 rideKind, s32 loadFile) {
 
 void UnkStruct_02007bc4::ReleaseExtraBillboard() {
     if (mUnk_6e0 != NULL) {
-        FreeBillboard(data_020f1888, mUnk_6e0);
+        FreeBillboard(gBillboardPool, mUnk_6e0);
         mUnk_6e0 = NULL;
     }
     ResetBillboardAnimator(&mUnk_6b8);
@@ -1887,7 +1887,7 @@ void UnkStruct_02007bc4::CreatePoseKoBillboard() {
         ReleaseExtraBillboard();
     }
     if (mUnk_574[19] != 0) {
-        mUnk_6e0 = AllocBillboard(data_020f1888);
+        mUnk_6e0 = AllocBillboard(gBillboardPool);
         if (mUnk_6e0 != 0) {
             func_02005450(mUnk_6e0, mUnk_574, 31, 1);
             SetVec(&v, 0x10000, 0x10000, 0x1000);

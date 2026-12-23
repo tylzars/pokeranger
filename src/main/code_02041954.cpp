@@ -4,7 +4,7 @@
 
 #pragma thumb on
 
-void UnkStruct_020346f0::func_02041954(Vec3 *position) {
+void UnkStruct_020346f0::SpawnEffect152At(Vec3 *position) {
     Vec3 offset;
     Unk0206a318C effect;
     SetVec(&offset, 0, 0, 1);

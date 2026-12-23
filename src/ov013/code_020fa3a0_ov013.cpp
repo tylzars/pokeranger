@@ -898,9 +898,9 @@ UnkStruct_02105e88::UnkStruct_02105e88() : mUnk_00(1), mUnk_2c8(0) {
     v.y = 0xc00;
     v.z = 0x400;
     SetBillboardPosition(&mUnk_00, &v);
-    mUnk_00.mUnk_2a0.mFlags |= 1;
+    mUnk_00.mUnk_2a0.mFlags |= ANIM_FLAG_PAUSED;
     SetBillboardPosition(&mUnk_2c8, &v);
-    mUnk_2c8.mUnk_2a0.mFlags |= 1;
+    mUnk_2c8.mUnk_2a0.mFlags |= ANIM_FLAG_PAUSED;
 }
 
 void UnkStruct_02105e88::func_ov013_02105e70() {
@@ -931,12 +931,12 @@ void UnkStruct_02105e88::func_ov013_02105e08(s32 a) {
 }
 
 void UnkStruct_02105e88::func_ov013_02105de4(s32 a) {
-    mUnk_2c8.mUnk_2a0.mFlags &= ~1;
+    mUnk_2c8.mUnk_2a0.mFlags &= ~ANIM_FLAG_PAUSED;
     mUnk_2c8.func_ov013_02105f08(a);
 }
 
 void CommuMachineCtrl::CommuMachine::func_ov013_02105d88(s32 a, s32 b) {
-    mUnk_2a0.mFlags &= ~1;
+    mUnk_2a0.mFlags &= ~ANIM_FLAG_PAUSED;
     if (a == 1) {
         SetAnim(&mUnk_2a0, (u32) mUnk_30, 0);
         func_ov013_02105f08(a);

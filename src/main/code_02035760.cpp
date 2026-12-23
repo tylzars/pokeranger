@@ -46,7 +46,7 @@ void UnkStruct_020346f0::func_02035760(Vec3 *b) {
             if ((mPokemonFlags & 0x10) == 0) {
                 func_02035630();
             }
-            func_0203fe78();
+            ClearCaptureBlockedFlag();
             FaceHeading();
             StopEffects();
             mUnk_637 = 1;

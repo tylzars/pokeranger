@@ -4,7 +4,7 @@
 #include "main/code_02002274.h"
 #include "main/code_020b62ac.h"
 
-BillboardPool *data_020f1888;
+BillboardPool *gBillboardPool;
 
 #pragma thumb off
 

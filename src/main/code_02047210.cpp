@@ -754,7 +754,7 @@ s32 Map::vfunc_3() {
         func_02054598(mUnk_19e0);
     }
     UpdatePokemonList((PokemonList *) &mUnk_1924);
-    func_02090df4(&mUnk_19a0);
+    AdvanceAllYakumono(&mUnk_19a0);
     func_020afaf4(&mUnk_19a4);
     func_0206c054(&mUnk_19b0);
     UpdateHitAreas(&mUnk_0798);
@@ -770,7 +770,7 @@ s32 Map::vfunc_3() {
 void Map::vfunc_6() {
     AnimateMapCharacters((Unk02003260G *) &mUnk_1920);
     AnimatePokemonList((PokemonList *) &mUnk_1924);
-    func_02090dc8(&mUnk_19a0);
+    AnimateAllYakumono(&mUnk_19a0);
     func_020afacc(&mUnk_19a4);
     func_0206c018(&mUnk_19b0);
     AnimateMapWeather(&mUnk_0374);
@@ -881,7 +881,7 @@ void Map::vfunc_7(UnkStruct_02053f40 *a) {
                 SetupShadowDraw(gShadowMgr);
                 DrawMapCharacterShadows((Unk02003260G *) &mUnk_1920);
                 DrawPokemonShadows((PokemonList *) &mUnk_1924);
-                func_02090d78(&mUnk_19a0);
+                DrawAllYakumonoShadows(&mUnk_19a0);
                 DrawQueuedShadows(gShadowMgr);
                 a->func_02053b44();
             }
@@ -889,7 +889,7 @@ void Map::vfunc_7(UnkStruct_02053f40 *a) {
         if (a->func_02053b5c(this) != 0) {
             DrawMapCharacters((Unk02003260G *) &mUnk_1920);
             DrawPokemonList((PokemonList *) &mUnk_1924);
-            func_02090d9c(&mUnk_19a0);
+            DrawAllYakumono(&mUnk_19a0);
             func_020afaa8(&mUnk_19a4);
             func_0206bfcc(&mUnk_19b0, 0x7fff);
             a->func_02053b44();
@@ -2172,7 +2172,7 @@ void func_0204d968(MapSnatch *a) {
     a->mUnk_1b70 = (UnkStruct_020346f0 *) p;
     a->mUnk_1b70->SetState112();
     a->mUnk_1b82 = data_020f4724->mUnk_204;
-    a->mUnk_1b84 = a->mUnk_1b70->func_020342c8();
+    a->mUnk_1b84 = a->mUnk_1b70->GetLineTypeHpCost();
     func_020707e8(data_020f4724);
     a->vfunc_52(1);
     a->vfunc_54(1);
@@ -3607,7 +3607,7 @@ int func_0204a378(MapSnatch *a, s32 b) {
                 r4 = 0xd6001f;
             }
         } else if (v == 16) {
-            v = p->func_020342c8();
+            v = p->GetLineTypeHpCost();
             if (v == 0) {
                 r4 = 0xd60015;
                 r8 = r6;

@@ -28,11 +28,11 @@ inline BillboardPool::BillboardPool() {
     for (i = 0; i < 2; i++) {
         mUnk_00[i] = 0;
     }
-    data_020f1888 = this;
+    gBillboardPool = this;
 }
 
 inline BillboardPool::~BillboardPool() {
-    data_020f1888 = 0;
+    gBillboardPool = 0;
 }
 
 struct Unk02048fd0A {

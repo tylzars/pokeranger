@@ -49,7 +49,7 @@ void DrawSegmentChain(SegmentChain *chain) {
             billboard->mUnk_8c.mUnk_10 = chain->mOwner->mUnk_410;
             billboard->mUnk_8c.mUnk_0c = alpha;
             billboard->mUnk_84 |= 0x100;
-            if (chain->mOwner->vfunc_2() != 5 && chain->mOwner->vfunc_2() != 3 && chain->mOwner->mUnk_62b != 0) {
+            if (chain->mOwner->vfunc_2() != 5 && chain->mOwner->vfunc_2() != 3 && chain->mOwner->mToonShaded != 0) {
                 reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcffd) | 2;
                 G3X_SetToonTable(func_02005c60());
                 SetZSortPolygonAttr(chain->mSegments[i].mBillboard, toonAttr, 2, 3, 16, chain->mOwner->mAlpha,

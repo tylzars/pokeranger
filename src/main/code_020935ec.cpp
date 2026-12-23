@@ -258,7 +258,7 @@ void func_02093e28(Yakumono *a) {
             for (i = 0; i < 4; i++) {
                 Unk02092d04L *l = &a->mUnk_494->mUnk_38[i];
                 if (l->mUnk_24 != 0) {
-                    func_02091abc(a, l, -1);
+                    StartYakumonoReaction(a, l, -1);
                     break;
                 }
             }
@@ -319,7 +319,7 @@ s32 func_02093c1c(Yakumono *a) {
                 if (VEC_Mag(&u) < a->mUnk_5d4[i].mUnk_14) {
                     Unk02092d04L *l = &a->mUnk_494->mUnk_38[i];
                     ClearYakumonoTotals(a);
-                    func_02091abc(a, l, j);
+                    StartYakumonoReaction(a, l, j);
                     a->mUnk_4f2 = 1;
                     return 1;
                 }
@@ -342,7 +342,7 @@ void func_02093a2c(Yakumono *a) {
                 }
             }
             if (i < 3) {
-                p = CreateBillboard(data_020f1888, a->mUnk_650[0]);
+                p = CreateBillboard(gBillboardPool, a->mUnk_650[0]);
                 a->mUnk_5c4[i] = p;
                 if (p != 0) {
                     s32 d;

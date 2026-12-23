@@ -111,7 +111,7 @@ TrialCommand *ExecTrialMapCommands(Trial *trial, TrialCommand *command) {
                     trial->mArrow.mUnk_84 &= ~1;
                     RestartBillboardAnim(&trial->mArrow);
                     AdvanceBillboardAnim(&trial->mArrow);
-                    trial->mArrow.mUnk_2a0.mFlags &= ~1;
+                    trial->mArrow.mUnk_2a0.mFlags &= ~ANIM_FLAG_PAUSED;
                     trial->mUnk_2d8 = 60;
                 } else if (command->mVariant == 63) {
                     Vec3 downPos = trial->mMap->mUnk_19ec;
@@ -122,7 +122,7 @@ TrialCommand *ExecTrialMapCommands(Trial *trial, TrialCommand *command) {
                     trial->mArrow.mUnk_84 &= ~1;
                     RestartBillboardAnim(&trial->mArrow);
                     AdvanceBillboardAnim(&trial->mArrow);
-                    trial->mArrow.mUnk_2a0.mFlags &= ~1;
+                    trial->mArrow.mUnk_2a0.mFlags &= ~ANIM_FLAG_PAUSED;
                     trial->mUnk_2d8 = 60;
                 } else if (command->mVariant == 64) {
                     Vec3 rightPos = trial->mMap->mUnk_19ec;
@@ -133,7 +133,7 @@ TrialCommand *ExecTrialMapCommands(Trial *trial, TrialCommand *command) {
                     trial->mArrow.mUnk_84 &= ~1;
                     RestartBillboardAnim(&trial->mArrow);
                     AdvanceBillboardAnim(&trial->mArrow);
-                    trial->mArrow.mUnk_2a0.mFlags &= ~1;
+                    trial->mArrow.mUnk_2a0.mFlags &= ~ANIM_FLAG_PAUSED;
                     trial->mUnk_2d8 = 60;
                 } else if (command->mVariant == 65) {
                     Vec3 leftPos = trial->mMap->mUnk_19ec;
@@ -144,7 +144,7 @@ TrialCommand *ExecTrialMapCommands(Trial *trial, TrialCommand *command) {
                     trial->mArrow.mUnk_84 &= ~1;
                     RestartBillboardAnim(&trial->mArrow);
                     AdvanceBillboardAnim(&trial->mArrow);
-                    trial->mArrow.mUnk_2a0.mFlags &= ~1;
+                    trial->mArrow.mUnk_2a0.mFlags &= ~ANIM_FLAG_PAUSED;
                     trial->mUnk_2d8 = 60;
                 } else if (command->mVariant == 17) {
                     trial->mArrow.mUnk_84 |= 1;

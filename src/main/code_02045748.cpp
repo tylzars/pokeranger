@@ -71,7 +71,7 @@ Unk02045748::Unk02045748(UnkStruct_020346f0 *character, s32 kind)
     for (i = 0; i < mData->mSegmentCount; i++) {
         u32 advanceCount;
         u32 step;
-        mBillboards[i] = AllocBillboard(data_020f1888);
+        mBillboards[i] = AllocBillboard(gBillboardPool);
         SetScaleFromVec(mBillboards[i], &scale);
         InitSegmentAnimator(&mSegments[i], mBillboards[i], &mAnimations[mAnimSet][mData->mSegmentDefs[i].mPart]);
         SetScaleXy(mSegments[i].mBillboard, mData->mSegmentDefs[i].mScale);

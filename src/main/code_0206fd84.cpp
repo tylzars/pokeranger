@@ -8234,8 +8234,8 @@ void MenuYakumono::func_v31() {
     i = 0;
     for (; i < 4; i++) {
         for (j = 0; j < 4; j++) {
-            x = func_0207e270_inline6((Unk0207e270E) mUnk_0014.mUnk_0c)->mUnk_20[i].mUnk_04[j].mUnk_00;
-            y = func_0207e270_inline6((Unk0207e270E) mUnk_0014.mUnk_0c)->mUnk_20[i].mUnk_04[j].mUnk_01;
+            x = func_0207e270_inline6((Unk0207e270E) mUnk_0014.mUnk_0c)->mUnk_20[i].mRequiredAmounts[j].mId;
+            y = func_0207e270_inline6((Unk0207e270E) mUnk_0014.mUnk_0c)->mUnk_20[i].mRequiredAmounts[j].mAmount;
             if (x != 0) {
                 for (s32 k = 0; k < 4; k++) {
                     if (v.mUnk_00[k] == 50) {
@@ -10978,8 +10978,8 @@ void MenuFile::func_0207a1a8() {
                 for (y = 0; y < 4; y++) {
                     if (t == ((Unk020f4734B *) ((u8 *) gYakumonoCsv->mYakumono + v.mUnk_00 * 80))
                                  ->mUnk_20[x]
-                                 .mUnk_04[y]
-                                 .mUnk_00) {
+                                 .mRequiredAmounts[y]
+                                 .mId) {
                         if (func_02079f60(k) != 0 || func_02079f04(k) != 0) {
                             mUnk_7fca[j] = k;
                             mUnk_81a2 = mUnk_81a2 + 1;

@@ -193,7 +193,7 @@ void UnkStruct_02007bc4::func_020082d4() {
         return;
     }
     ReleaseExtraBillboard();
-    mUnk_2b7 &= ~1;
+    mUnk_2b7 &= ~ANIM_FLAG_PAUSED;
     EnterRestState();
 }
 

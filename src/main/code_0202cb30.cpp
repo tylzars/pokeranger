@@ -173,8 +173,8 @@ Pokemon::Pokemon(Unk02040018S *spawn, Unk02040018E *map)
     self->mGroundEffect.mUnk_04 = 0;
     self->mRecordEffect.mUnk_00 = 0;
     self->mRecordEffect.mUnk_04 = 0;
-    self->mUnk_56c.mUnk_00 = 0;
-    self->mUnk_56c.mUnk_04 = 0;
+    self->mStateEffect.mUnk_00 = 0;
+    self->mStateEffect.mUnk_04 = 0;
     Unk0206a318C *slot = self->mUnk_574;
     do {
         slot->mUnk_00 = 0;
@@ -203,7 +203,7 @@ Pokemon::Pokemon(Unk02040018S *spawn, Unk02040018E *map)
     self->mUnk_628 = 0;
     self->mFootstepsEnabled = 0;
     self->mGrown = 0;
-    self->mUnk_62b = 0;
+    self->mToonShaded = 0;
     self->mUnk_62c = 0;
     self->mUnk_62e = 0x1000;
     self->mUnk_630 = 0;
@@ -266,7 +266,7 @@ Pokemon::Pokemon(Unk02040018S *spawn, Unk02040018E *map)
     self->mSmoothTurnTimer = 0;
     self->mUnk_675 = 0;
     self->mUnk_676 = 0;
-    self->mUnk_677 = 0;
+    self->mHopHitIgnoreTimer = 0;
     self->mRestOverrideState = 0;
     self->mRepeatRemaining = 0;
     self->mNoticeEffectTimer = 0;
@@ -277,7 +277,7 @@ Pokemon::Pokemon(Unk02040018S *spawn, Unk02040018E *map)
     self->mUnk_684 = 0;
     self->mTimeLimitTimer = 0;
     self->mUnk_6a0 = 0;
-    self->mUnk_6b0.x = self->mUnk_6b0.y = self->mUnk_6b0.z = 0;
+    self->mHitVelocity.x = self->mHitVelocity.y = self->mHitVelocity.z = 0;
     self->mHeading = 0;
     self->mTurnHeading = 0;
     self->mTargetHeight = 0;
@@ -448,7 +448,7 @@ Pokemon::Pokemon(Unk02040018S *spawn, Unk02040018E *map)
     Vec3 zero;
     SetVec(&zero, 0, 0, 0);
     {
-        Vec3 *cleared = CopyVec(&self->mUnk_6b0, &zero);
+        Vec3 *cleared = CopyVec(&self->mHitVelocity, &zero);
         self->mFollowPoint = self->mUnk_370 = self->mUnk_6a4 = *cleared;
     }
     if (self->vfunc_99() != 255) {
@@ -623,7 +623,7 @@ void DrawPokemon(UnkStruct_020346f0 *pokemon) {
     pokemon->mUnk_a4 = pokemon->mUnk_410;
     pokemon->mUnk_a0 = t;
     pokemon->mUnk_8c |= 0x100;
-    if (pokemon->mUnk_62b != 0) {
+    if (pokemon->mToonShaded != 0) {
         reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcffd) | 2;
         G3X_SetToonTable(func_02005c60());
         SetZSortPolygonAttr((ZSort *) ((u8 *) pokemon + 8), 0, 2, 3, 16, pokemon->mAlpha, 0);
@@ -635,7 +635,7 @@ void DrawPokemon(UnkStruct_020346f0 *pokemon) {
 
 void DrawPokemonTrailImage(UnkStruct_020346f0 *pokemon, s32 framesAgo, s32 alpha) {
     s32 historyIndex;
-    if (pokemon->mUnk_62b != 0) {
+    if (pokemon->mToonShaded != 0) {
         reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcffd) | 2;
         G3X_SetToonTable(func_02005c60());
         reg_G3_POLYGON_ATTR = (alpha << 16) | 0x100000e0;

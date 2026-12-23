@@ -163,12 +163,12 @@ s32 ScriptThread::ScriptProcessTargetCharacter(s32) {
             mUnk_34[++mStackTop] = (character->mUnk_418 & 0x00400000) != 0 ? 1 : 0;
             break;
         case 22:
-            func_02091a84((Yakumono *) character, 0, -1);
+            StartYakumonoReactionByIndex((Yakumono *) character, 0, -1);
             func_02002e6c(data_020f1884, character);
             mUnk_34[++mStackTop] = 0;
             break;
         case 28:
-            func_02091a84((Yakumono *) character, mUnk_34[mStackTop--], -1);
+            StartYakumonoReactionByIndex((Yakumono *) character, mUnk_34[mStackTop--], -1);
             func_02002e6c(data_020f1884, character);
             mUnk_34[++mStackTop] = 0;
             break;
@@ -226,11 +226,11 @@ s32 ScriptThread::ScriptProcessTargetCharacter(s32) {
             mUnk_34[++mStackTop] = 0;
             break;
         case 30:
-            func_020914e4((Yakumono *) character, mUnk_34[mStackTop--]);
+            StartYakumonoAnim((Yakumono *) character, mUnk_34[mStackTop--]);
             mUnk_34[++mStackTop] = 0;
             break;
         case 31:
-            if (func_0209149c((Yakumono *) character) == 1) {
+            if (IsYakumonoAnimFinished((Yakumono *) character) == 1) {
                 return 1;
             }
             mUnk_34[++mStackTop] = 0;

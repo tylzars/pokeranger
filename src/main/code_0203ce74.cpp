@@ -177,8 +177,8 @@ int UpdateTimersAndFollow(UnkStruct_020346f0 *object) {
         if (object->mUnk_676 != 0) {
             object->mUnk_676--;
         }
-        if (object->mUnk_677 != 0) {
-            object->mUnk_677--;
+        if (object->mHopHitIgnoreTimer != 0) {
+            object->mHopHitIgnoreTimer--;
         }
         if (object->mIdleActionTimer != 0) {
             object->mIdleActionTimer--;

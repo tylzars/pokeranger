@@ -201,25 +201,25 @@ void UnkStruct_020346f0::UpdateCurrentState() {
                     UpdateOutAndBackState(&velocity);
                     break;
                 case 57:
-                    func_02033ae8(&velocity);
+                    UpdateHopThenRunState(&velocity);
                     break;
                 case 58:
-                    func_02033938(&velocity);
+                    UpdateHopBackState(&velocity);
                     break;
                 case 59:
-                    func_020337d0(&velocity);
+                    UpdateState59(&velocity);
                     break;
                 case 60:
-                    func_02033690(&velocity);
+                    UpdateState60(&velocity);
                     break;
                 case 61:
-                    func_020335b4(&velocity);
+                    UpdateState61(&velocity);
                     break;
                 case 62:
-                    func_0203336c(&velocity);
+                    UpdateOrbitingEffectState(&velocity);
                     break;
                 case 63:
-                    func_020334f8(&velocity);
+                    UpdateState63(&velocity);
                     break;
                 case 64:
                     func_02033290(&velocity);
@@ -362,16 +362,16 @@ void UnkStruct_020346f0::UpdateCurrentState() {
                     func_020346f0(&velocity);
                     break;
                 case 111:
-                    func_0203431c(&velocity);
+                    UpdateHealState(&velocity);
                     break;
                 case 112:
-                    func_02033ff8(&velocity);
+                    UpdateHpToLineTypeState(&velocity);
                     break;
                 case 113:
-                    func_02033c78(&velocity);
+                    UpdateHoldOthersState(&velocity);
                     break;
                 case 114:
-                    func_02033c50(&velocity);
+                    UpdateAnimThenRestState(&velocity);
                     break;
                 case 99:
                 case 115:

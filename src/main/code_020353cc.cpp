@@ -20,7 +20,7 @@ void UnkStruct_020346f0::func_020353cc(Vec3 *b) {
             if ((mPokemonFlags & 0x10) == 0) {
                 SetAnimation(0);
             }
-            func_0203fe78();
+            ClearCaptureBlockedFlag();
             StopEffects();
             mUnk_634 = 1;
             mUnk_62e = 0x1000;

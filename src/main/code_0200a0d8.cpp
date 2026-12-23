@@ -567,7 +567,7 @@ void UnkStruct_02007bc4::func_0200a0d8() {
                 mUnk_760 = NULL;
             }
             if (mUnk_6e0 != NULL) {
-                FreeBillboard(data_020f1888, mUnk_6e0);
+                FreeBillboard(gBillboardPool, mUnk_6e0);
                 mUnk_6e0 = NULL;
             }
             ResetBillboardAnimator(&mUnk_6b8);
@@ -731,7 +731,7 @@ void UnkStruct_02007bc4::func_0200a0d8() {
             mUnk_65c = 0;
             ClearVelocity();
             if (IsAnimEnding(mUnk_2a8, mUnk_38) != 0) {
-                mUnk_2b7 = mUnk_2b7 | 1;
+                mUnk_2b7 = mUnk_2b7 | ANIM_FLAG_PAUSED;
             }
             break;
         case 52:

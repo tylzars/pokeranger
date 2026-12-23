@@ -32,13 +32,13 @@ static inline s32 IsTimeBonusFileOpen(CompressibleFile *f) {
 
 void BillboardRef::AllocRefBillboard() {
     if (mBillboard == NULL) {
-        mBillboard = AllocBillboard(data_020f1888);
+        mBillboard = AllocBillboard(gBillboardPool);
     }
 }
 
 void BillboardRef::FreeRefBillboard() {
     if (mBillboard != NULL) {
-        FreeBillboard(data_020f1888, mBillboard);
+        FreeBillboard(gBillboardPool, mBillboard);
         mBillboard = NULL;
     }
 }

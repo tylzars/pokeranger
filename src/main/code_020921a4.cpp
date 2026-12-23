@@ -31,9 +31,9 @@
 
 #pragma thumb off
 
-static inline BOOL func_02092a58_inline(s32 kind) {
-    if (kind == 3 || kind == 4 || kind == 5 || kind == 6 || kind == 7 || kind == 19 || kind == 21 || kind == 27 ||
-        kind == 25 || kind == 24 || kind == 30 || kind == 28) {
+static inline BOOL IsOneShotYakumonoAction(s32 actionId) {
+    if (actionId == 3 || actionId == 4 || actionId == 5 || actionId == 6 || actionId == 7 || actionId == 19 ||
+        actionId == 21 || actionId == 27 || actionId == 25 || actionId == 24 || actionId == 30 || actionId == 28) {
         return TRUE;
     }
     return FALSE;
@@ -87,30 +87,30 @@ void Yakumono::func_020045d4() {
         AnimateSegmentChain((SegmentChainView *) mUnk_4f8, 0);
     }
     func_02093818(this);
-    if (func_02092a58_inline(mUnk_500) != 0) {
+    if (IsOneShotYakumonoAction(mUnk_500) != 0) {
         if (IsAnimEnding(&mUnk_2a0, Billboard::mUnk_30) != 0) {
-            mUnk_2a0.mFlags |= 1;
+            mUnk_2a0.mFlags |= ANIM_FLAG_PAUSED;
         }
-        if (func_02091910(this) == 0) {
+        if (IsYakumonoSecondAnimDone(this) == 0) {
             return;
         }
         if (mUnk_500 == 27) {
-            func_02091574(this, 23);
+            SetYakumonoAction(this, 23);
         } else if (mUnk_500 == 24) {
-            func_02091574(this, 26);
+            SetYakumonoAction(this, 26);
         } else if (mUnk_500 == 30) {
-            func_02091574(this, 23);
+            SetYakumonoAction(this, 23);
         } else if (mUnk_500 == 28) {
-            func_02091574(this, 29);
+            SetYakumonoAction(this, 29);
         } else {
-            func_020918e4(this, 1);
+            SetYakumonoSecondAnimPaused(this, 1);
         }
     } else {
         if ((u32) (mUnk_500 - 8) > 1) {
             return;
         }
-        mUnk_2a0.mFlags |= 1;
-        func_020918e4(this, 1);
+        mUnk_2a0.mFlags |= ANIM_FLAG_PAUSED;
+        SetYakumonoSecondAnimPaused(this, 1);
     }
 }
 
@@ -127,12 +127,12 @@ static inline u16 MultiplyYakumonoColors(s32 color, s32 color2) {
     return (blueOut << 10) | (red | greenOut << 5);
 }
 
-static inline void func_020925bc_inline2(Billboard *billboard, u16 color) {
+static inline void SetBillboardWhiteWeights(Billboard *billboard, u16 color) {
     billboard->mUnk_8c.mUnk_0e = color;
     billboard->mUnk_84 |= 0x100;
 }
 
-static inline void func_020925bc_inline3(Billboard *billboard, u16 value, u8 value2) {
+static inline void SetBillboardTint(Billboard *billboard, u16 value, u8 value2) {
     billboard->mUnk_8c.mUnk_10 = value;
     billboard->mUnk_8c.mUnk_0c = value2;
     billboard->mUnk_84 |= 0x100;
@@ -179,7 +179,7 @@ void Yakumono::func_0200455c() {
             Billboard::mUnk_8c.mUnk_0e = color;
             mUnk_84 |= 0x100;
             if (mUnk_5c0 != NULL) {
-                func_020925bc_inline2(mUnk_5c0, color);
+                SetBillboardWhiteWeights(mUnk_5c0, color);
             }
             s32 vertexBase = mUnk_40e;
             s32 vertexTint = mUnk_520.mUnk_54.mColor;
@@ -194,7 +194,7 @@ void Yakumono::func_0200455c() {
             Billboard::mUnk_8c.mUnk_0c = value;
             mUnk_84 |= 0x100;
             if (mUnk_5c0 != NULL) {
-                func_020925bc_inline3(mUnk_5c0, color, value);
+                SetBillboardTint(mUnk_5c0, color, value);
             }
             mUnk_41f = (((mUnk_520.mUnk_7c << 8) / 30) * mUnk_498->mUnk_0c) >> 8;
             clipHeight = mUnk_520.mUnk_8c;
@@ -366,13 +366,13 @@ void DrawYakumonoShadow(Yakumono *yakumono) {
 
 Unk02092d04L *FindYakumonoEntryById(Yakumono *yakumono, s32 entryId) {
     s32 i;
-    Unk020f4734C *group;
+    YakumonoRequirement *requirement;
     s32 j;
     if (yakumono->mUnk_490 != NULL && yakumono->mUnk_494 != NULL) {
         for (i = 0; i < 4; i++) {
-            group = &(*(Unk020f4734B **) &yakumono->mUnk_490)->mUnk_20[i];
+            requirement = &(*(Unk020f4734B **) &yakumono->mUnk_490)->mUnk_20[i];
             for (j = 0; j < 4; j++) {
-                if (entryId == group->mUnk_04[j].mUnk_00) {
+                if (entryId == requirement->mRequiredAmounts[j].mId) {
                     return &yakumono->mUnk_494->mUnk_38[i];
                 }
             }
@@ -393,12 +393,12 @@ s32 Yakumono::func_02002324(s32 entryId, u32 amount, s32 includeSingle) {
     Unk020f4734B *data = mUnk_490;
     if (data != NULL && mUnk_494 != NULL) {
         for (i = 0; i < 4; i++) {
-            Unk020f4734C *group = &data->mUnk_20[i];
+            YakumonoRequirement *group = &data->mUnk_20[i];
             s32 j;
             for (j = 0; j < 4; j++) {
-                if (entryId == group->mUnk_04[j].mUnk_00) {
-                    if (amount >= group->mUnk_04[j].mUnk_01) {
-                        if (group->mUnk_00 != 0 || includeSingle == 1) {
+                if (entryId == group->mRequiredAmounts[j].mId) {
+                    if (amount >= group->mRequiredAmounts[j].mAmount) {
+                        if (group->mAccumulates != 0 || includeSingle == 1) {
                             return 1;
                         }
                     }

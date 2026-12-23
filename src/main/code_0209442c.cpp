@@ -252,16 +252,16 @@ Yakumono::Yakumono(Unk02040018R *b, Unk02040018E *c)
     }
     if (mUnk_494 != 0) {
         if (mUnk_494->mUnk_00 == 0 && mUnk_494->mUnk_10 != 0) {
-            func_02091548(this, 0, mUnk_494->mUnk_10);
+            TryStartYakumonoCommands(this, 0, mUnk_494->mUnk_10);
         } else if (mUnk_490 != 0 && mUnk_490->mUnk_18 != 0) {
-            func_02091548(this, 0, mUnk_490->mUnk_18);
+            TryStartYakumonoCommands(this, 0, mUnk_490->mUnk_18);
         }
     }
     mUnk_404 = 0;
     if (mUnk_490 != 0) {
-        func_02091574(this, mUnk_490->mUnk_16);
+        SetYakumonoAction(this, mUnk_490->mUnk_16);
     } else if (mUnk_494 != 0) {
-        func_02091574(this, mUnk_494->mUnk_0e);
+        SetYakumonoAction(this, mUnk_494->mUnk_0e);
     }
     ((TPTargetCharacter &) *this).func_v2((s32) this);
     TPTarget::mUnk_14 = 4;
@@ -302,7 +302,7 @@ Yakumono::Yakumono(Unk02040018R *b, Unk02040018E *c)
     } else {
         mUnk_49c.mHidden = 1;
     }
-    func_02091280(this);
+    OverrideYakumonoCells(this);
 }
 
 Yakumono::~Yakumono() {
@@ -317,7 +317,7 @@ Yakumono::~Yakumono() {
         }
     }
     if (mUnk_5c0 != 0) {
-        FreeBillboard(data_020f1888, mUnk_5c0);
+        FreeBillboard(gBillboardPool, mUnk_5c0);
     }
     SegmentChain *p = mUnk_4f8;
     if (p != 0) {
@@ -328,10 +328,10 @@ Yakumono::~Yakumono() {
     }
     for (s32 i = 0; i < 3; i++) {
         if (mUnk_5c4[i] != 0) {
-            FreeBillboard(data_020f1888, mUnk_5c4[i]);
+            FreeBillboard(gBillboardPool, mUnk_5c4[i]);
         }
     }
-    r = func_02091160(this);
+    r = RestoreYakumonoCells(this);
     if (r4 != 0) {
         if (mUnk_484 != 0) {
             mUnk_484->mUnk_488 = mUnk_488;
@@ -346,7 +346,7 @@ Yakumono::~Yakumono() {
     }
     if (r != 0 && r4 != 0) {
         for (Yakumono *q = *r4; q != 0; q = q->mUnk_488) {
-            func_02091280(q);
+            OverrideYakumonoCells(q);
         }
     }
     func_0209587c(&mUnk_520);

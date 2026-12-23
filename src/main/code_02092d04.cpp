@@ -151,10 +151,10 @@ void Yakumono::func_020023b8() {
                     }
                 }
                 mUnk_418 = mUnk_418 | 4;
-                if (func_02091160(this) != 0) {
+                if (RestoreYakumonoCells(this) != 0) {
                     Yakumono *q = *mUnk_480;
                     while (q != 0) {
-                        func_02091280(q);
+                        OverrideYakumonoCells(q);
                         q = q->mUnk_488;
                     }
                 }
@@ -177,7 +177,7 @@ void Yakumono::func_020023b8() {
                 s.mUnk_12 = mUnk_516;
                 r8 = ::new (func_020038b0(data_020f1884)) Yakumono(&s, MapAccess::mUnk_00);
                 if (mUnk_520.mUnk_1c != 0) {
-                    func_02091548(r8, 1, mUnk_520.mUnk_1c);
+                    TryStartYakumonoCommands(r8, 1, mUnk_520.mUnk_1c);
                 }
                 mUnk_520.mUnk_1c = 0;
                 func_02093704(r8, mUnk_51a);
@@ -294,9 +294,9 @@ void Yakumono::func_020023b8() {
             mUnk_51a = -1;
             if (mUnk_51c->mUnk_12 == 0) {
                 if (mUnk_490 != 0) {
-                    func_02091574(this, mUnk_490->mUnk_16);
+                    SetYakumonoAction(this, mUnk_490->mUnk_16);
                 } else if (mUnk_494 != 0) {
-                    func_02091574(this, mUnk_494->mUnk_0e);
+                    SetYakumonoAction(this, mUnk_494->mUnk_0e);
                 }
                 mUnk_4f2 = 0;
                 mUnk_50c = 1;

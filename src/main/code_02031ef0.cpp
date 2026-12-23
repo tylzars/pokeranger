@@ -51,7 +51,7 @@ void UnkStruct_020346f0::func_02033290(Vec3 *b) {
     switch (mStep) {
         case 0:
             mFallAccel = mBaseFallAccel;
-            func_0203fe78();
+            ClearCaptureBlockedFlag();
             SetMoveAnimation();
             mUnk_2b6 = 2;
             mUnk_61e = mStateValue;
@@ -86,12 +86,12 @@ void UnkStruct_020346f0::func_02033290(Vec3 *b) {
 }
 
 void UnkStruct_020346f0::func_02033288(Vec3 *b) {
-    func_0203fe78();
+    ClearCaptureBlockedFlag();
 }
 
 void UnkStruct_020346f0::func_02033244(Vec3 *b) {
     if (mStep == 0) {
-        func_0203fe78();
+        ClearCaptureBlockedFlag();
         SetAnimation(0);
         ApplyFall(b);
         if ((mPokemonFlags & 2) == 0) {
@@ -104,20 +104,20 @@ void UnkStruct_020346f0::func_0203306c(Vec3 *b) {
     Vec3 f;
     switch (mStep) {
         case 0:
-            func_0203fe78();
+            ClearCaptureBlockedFlag();
             SetAnimation(0);
             mStateTimer = 20;
             mUnk_718 = 0;
             EffectHandleResult t = SpawnSizedEffectPart(0);
-            mUnk_56c = t;
-            SetEffectUniformScale(&mUnk_56c, mUnk_714);
+            mStateEffect = t;
+            SetEffectUniformScale(&mStateEffect, mUnk_714);
             mStep = 1;
             break;
         case 1:
             if (mStateTimer == 0) {
                 EffectHandleResult t = SpawnSizedEffectPart(1);
-                mUnk_56c = t;
-                SetEffectUniformScale(&mUnk_56c, mUnk_714);
+                mStateEffect = t;
+                SetEffectUniformScale(&mStateEffect, mUnk_714);
                 mStateTimer = mStateValue;
                 mStep = 2;
             }
@@ -139,14 +139,14 @@ void UnkStruct_020346f0::func_0203306c(Vec3 *b) {
                     }
                 }
                 SetVec(&f, 0, mUnk_3ac, 1);
-                if (IsEffectAlive(&mUnk_56c) != 0) {
-                    PlaceFollowEffect(&mUnk_56c, &f);
+                if (IsEffectAlive(&mStateEffect) != 0) {
+                    PlaceFollowEffect(&mStateEffect, &f);
                 }
             } else {
                 StopEffects();
                 EffectHandleResult t = SpawnSizedEffectPart(2);
-                mUnk_56c = t;
-                SetEffectUniformScale(&mUnk_56c, mUnk_714);
+                mStateEffect = t;
+                SetEffectUniformScale(&mStateEffect, mUnk_714);
                 mStateTimer = 20;
                 mStep = 3;
             }
@@ -171,17 +171,17 @@ void UnkStruct_020346f0::func_02032e50(Vec3 *b) {
     Vec3 d;
     Vec3 e;
     Vec3 g;
-    d.x = mUnk_6b0.x;
-    d.y = mUnk_6b0.y;
-    d.z = mUnk_6b0.z;
+    d.x = mHitVelocity.x;
+    d.y = mHitVelocity.y;
+    d.z = mHitVelocity.z;
     g = d;
     e = *ScaleVec(&g, 0xf31);
     CopyVec(&d, &e);
-    CopyVec(&mUnk_6b0, &d);
+    CopyVec(&mHitVelocity, &d);
     AddToVec(b, &d);
     switch (mStep) {
         case 0:
-            func_0203fe78();
+            ClearCaptureBlockedFlag();
             SetAnimation(0);
             mStateTimer = mStateValue / 2;
             if (ShouldSkipHop() != 0) {
@@ -245,7 +245,7 @@ void UnkStruct_020346f0::func_02032e50(Vec3 *b) {
     }
     SetFacing(c);
     mHeading = GetFacingHeading(c);
-    mUnk_62b = (mUpdateFrames & 3) == 0 ? 1 : 0;
+    mToonShaded = (mUpdateFrames & 3) == 0 ? 1 : 0;
 }
 
 void UnkStruct_020346f0::func_02032d78(Vec3 *b) {
@@ -254,9 +254,9 @@ void UnkStruct_020346f0::func_02032d78(Vec3 *b) {
     ApplyFall(b);
     switch (mStep) {
         case 0:
-            func_0203fe78();
+            ClearCaptureBlockedFlag();
             SetSizedEffect14e(1);
-            mUnk_2b7 |= 1;
+            mUnk_2b7 |= ANIM_FLAG_PAUSED;
             mStateTimer = mStateValue;
             mStep = 1;
             break;
@@ -270,7 +270,7 @@ void UnkStruct_020346f0::func_02032d78(Vec3 *b) {
                 if (d != 0 && d->mUnk_19e8 != 0) {
                     func_02027124(d->mUnk_19e8, c);
                 }
-                mUnk_2b7 &= ~1;
+                mUnk_2b7 &= ~ANIM_FLAG_PAUSED;
                 SetSizedEffect14e(0);
                 mUnk_676 = 60;
                 SetAnimation(0);
@@ -287,12 +287,12 @@ void UnkStruct_020346f0::func_02032c20(Vec3 *b) {
     c = mFacing;
     switch (mStep) {
         case 0:
-            func_0203fe78();
+            ClearCaptureBlockedFlag();
             SetAnimation(0);
             mStateTimer = 3;
             mStep = 1;
         case 1:
-            AddToVec(b, &mUnk_6b0);
+            AddToVec(b, &mHitVelocity);
             if (mStateTimer == 0) {
                 mTurnHeading = MapRandomSigned(0x3244);
                 mStateTimer = 120;
@@ -339,7 +339,7 @@ void UnkStruct_020346f0::func_02032b6c(Vec3 *b) {
     ApplyFall(b);
     switch (mStep) {
         case 0:
-            func_0203fe78();
+            ClearCaptureBlockedFlag();
             SetAnimation(0);
             mStateTimer = mStateValue;
             mStep = 1;
@@ -365,7 +365,7 @@ void UnkStruct_020346f0::func_02032ac4(Vec3 *b) {
     ApplyFall(b);
     switch (mStep) {
         case 0:
-            func_0203fe78();
+            ClearCaptureBlockedFlag();
             SetAnimation(0);
             mStateTimer = 15;
             mStep = 1;
@@ -375,8 +375,8 @@ void UnkStruct_020346f0::func_02032ac4(Vec3 *b) {
                 mStateTimer = 60;
                 mStep = 2;
             } else {
-                b->x = mUnk_6b0.x;
-                b->z = mUnk_6b0.z;
+                b->x = mHitVelocity.x;
+                b->z = mHitVelocity.z;
             }
             break;
         case 2:
@@ -401,7 +401,7 @@ void UnkStruct_020346f0::func_02032a30(Vec3 *b) {
     c = mFacing;
     switch (mStep) {
         case 0:
-            func_0203fe78();
+            ClearCaptureBlockedFlag();
             SpawnEffect79();
             if (c == 1) {
                 c = 0;
@@ -431,7 +431,7 @@ void UnkStruct_020346f0::func_02032854(Vec3 *b) {
     s32 g;
     switch (mStep) {
         case 0:
-            func_0203fe78();
+            ClearCaptureBlockedFlag();
             SetMoveAnimation();
             mUnk_2b6 = 2;
             mUnk_61e = mStateValue;

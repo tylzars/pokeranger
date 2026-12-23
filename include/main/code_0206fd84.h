@@ -40,7 +40,7 @@ typedef struct Unk020f4734B {
     /* 16 */ u16 mUnk_16;
     /* 18 */ s32 mUnk_18;
     /* 1c */ s32 mUnk_1c;
-    /* 20 */ Unk020f4734C mUnk_20[4];
+    /* 20 */ YakumonoRequirement mUnk_20[4];
 } Unk020f4734B;
 
 extern YakumonoCsv *gYakumonoCsv;

@@ -50,7 +50,7 @@ void func_0209587c(Unk02092d04B *a) {
 
 void func_02095758(Unk02092d04B *a, Yakumono *b, u32 c) {
     Vec3 v = *b->vfunc_08();
-    Vec3 u = func_02091d78(b);
+    Vec3 u = GetYakumonoReactionOffset(b);
     Unk0206a318C e;
     v.z -= 0x200;
     v.y -= 0x200;
@@ -208,7 +208,7 @@ void func_020953ec(Unk02092d04B *a, AnimChannel *b, Yakumono *c) {
                 func_020956f8(a, b->mCommand->mArg1);
                 break;
             case 20:
-                func_02091574(c, b->mCommand->mArg1);
+                SetYakumonoAction(c, b->mCommand->mArg1);
                 break;
             case 21:
                 func_02003d4c((Unk02003260A *) c, 1);

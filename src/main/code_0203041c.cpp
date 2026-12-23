@@ -90,7 +90,7 @@ void UnkStruct_020346f0::UpdateState32(Vec3 *velocity) {
             }
             break;
         case 10:
-            func_0203fe78();
+            ClearCaptureBlockedFlag();
             if ((s32) mNoActionTimer < 240) {
                 mNoActionTimer = 240;
             }

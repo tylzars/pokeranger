@@ -5,7 +5,7 @@
 #pragma thumb on
 
 void UnkStruct_020346f0::StartHopHitState(s32 hitValue) {
-    func_02042474();
+    SpawnSizedEffectfb();
     if (hitValue > 10) {
         SetState(57);
     } else {

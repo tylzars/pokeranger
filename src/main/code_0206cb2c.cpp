@@ -215,7 +215,7 @@ void AdvanceEffectAnimAndEnd(Unk020655e0B *effect) {
     s32 animEnding = IsAnimEnding(&effect->mUnk_2a0, (void *) effect->mUnk_30);
     if (animEnding != 0) {
         if (effect->mUnk_338_4 == 1) {
-            effect->mUnk_2a0.mFlags |= 1;
+            effect->mUnk_2a0.mFlags |= ANIM_FLAG_PAUSED;
         }
     }
     if (AdvanceEffectEndCondition(effect, animEnding) != 0) {

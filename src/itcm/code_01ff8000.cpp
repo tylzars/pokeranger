@@ -41,7 +41,7 @@ void ExecAnimCommands(AnimPlayer *player, Unk02007048B *data, u32 *velocity, u32
 
     command = data->mUnk_00->mLists[player->mAnimIndex][player->mCommandPos];
     if (command == NULL) {
-        player->mFlags = player->mFlags | 1;
+        player->mFlags = player->mFlags | ANIM_FLAG_PAUSED;
         return;
     }
     running = TRUE;
@@ -78,10 +78,10 @@ void ExecAnimCommands(AnimPlayer *player, Unk02007048B *data, u32 *velocity, u32
                 command = RepeatAnimLoop(player, data);
                 break;
             case ANIM_CMD_STOP:
-                player->mFlags = player->mFlags | 1;
+                player->mFlags = player->mFlags | ANIM_FLAG_PAUSED;
                 return;
             default:
-                player->mFlags = player->mFlags | 1;
+                player->mFlags = player->mFlags | ANIM_FLAG_PAUSED;
                 return;
         }
     }
@@ -91,7 +91,7 @@ void AdvanceAnim(AnimPlayer *player, Unk02007048B *data, u32 *velocity, u32 *acc
     s32 i;
     s16 *commandPos;
 
-    if (player->mFlags & 1) {
+    if (player->mFlags & ANIM_FLAG_PAUSED) {
         return;
     }
     if (data->mUnk_00->mCount != 0) {

@@ -626,7 +626,7 @@ void UnkStruct_020346f0::func_02036220(Vec3 *b) {
                     StopRecordEffect();
                 }
             }
-            mUnk_2b7 = mUnk_2b7 & ~1;
+            mUnk_2b7 = mUnk_2b7 & ~ANIM_FLAG_PAUSED;
             mStateTimer = 30;
             mStep = 1;
             break;

@@ -2,6 +2,8 @@
 
 #include "types.h"
 
+// AnimPlayer flag bit: playback does not advance while it is set.
+#define ANIM_FLAG_PAUSED 1
 struct AnimPlayer {
     void Rewind();
     void ResetPlayback();

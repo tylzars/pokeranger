@@ -3,7 +3,7 @@
 #include "main/code_020148d4.h"
 #include "main/code_02001afc.h"
 
-s32 ComputeFallAccel(void *a, s32 value) {
+s32 ComputeFallAccel(void *object, s32 value) {
     return (value * -409) >> 12;
 }
 

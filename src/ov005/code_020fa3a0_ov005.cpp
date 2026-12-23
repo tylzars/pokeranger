@@ -937,7 +937,7 @@ MenuNameselectInput::MenuNameselectInput(const Unk020737c8D &a)
     mUnk_1128 = new NameselectPlayerS(gGameData->mPlayerRecords[gGameData->mUnk_56e6[0]].mPlayerKind);
     mUnk_1128->mUnk_84 &= ~1;
     SetBillboardPosition(mUnk_1128, &y);
-    mUnk_1128->mUnk_2a0.mFlags &= ~1;
+    mUnk_1128->mUnk_2a0.mFlags &= ~ANIM_FLAG_PAUSED;
     func_ov005_020fd08c(mUnk_1128, 0);
     FadeInMainScreen(this, 10);
 }
@@ -1037,7 +1037,7 @@ s32 MenuNameselectInput::func_v2() {
             break;
         case 2:
             if (IsAnimEnding(&mUnk_1128->mUnk_2a0, mUnk_1128->mUnk_30) != 0) {
-                mUnk_1128->mUnk_2a0.mFlags |= 1;
+                mUnk_1128->mUnk_2a0.mFlags |= ANIM_FLAG_PAUSED;
                 func_v4();
             }
             break;

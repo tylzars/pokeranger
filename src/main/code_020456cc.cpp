@@ -22,7 +22,7 @@ SegmentChain *ReleaseSegmentChain(SegmentChain *chain) {
         }
     }
     for (i = 0; i < chain->mData->mSegmentCount; i++) {
-        FreeBillboard(data_020f1888, chain->mBillboards[i]);
+        FreeBillboard(gBillboardPool, chain->mBillboards[i]);
     }
     __cxa_vec_cleanup((u8 *) chain->mSegments, 10, 40, (void (*)(void *)) DestructSegmentAnimator);
     return chain;

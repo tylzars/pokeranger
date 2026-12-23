@@ -5,7 +5,7 @@
 
 #pragma thumb on
 
-void UnkStruct_020346f0::func_02042474() {
+void UnkStruct_020346f0::SpawnSizedEffectfb() {
     Vec3 *posX = vfunc_76();
     Vec3 *posY = vfunc_76();
     Vec3 *posZ = vfunc_76();

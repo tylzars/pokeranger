@@ -13,13 +13,13 @@ struct Unk02090d04B {
     /* 0x48 */ u32 mUnk_48;
 };
 
-void func_02090d78(Unk020519ccF *a);
-void func_02090d9c(Unk020519ccF *a);
-void func_02090dc8(Unk020519ccF *a);
-void func_02090df4(Unk020519ccF *a);
-void func_02090e88(Yakumono *a);
-void func_02090eb8(Yakumono *a, Character *b);
-s32 func_02090f2c(Yakumono *a);
-void func_02090f38(Yakumono *a, Character *b);
-Vec3 func_02090f98(Yakumono *a, UnkStruct_020346f0 *b);
-s32 func_02091160(Yakumono *a);
+void DrawAllYakumonoShadows(Unk020519ccF *list);
+void DrawAllYakumono(Unk020519ccF *list);
+void AnimateAllYakumono(Unk020519ccF *list);
+void AdvanceAllYakumono(Unk020519ccF *list);
+void ReleaseYakumonoAbility(Yakumono *yakumono);
+void FinishYakumonoAbility(Yakumono *yakumono, Character *user);
+BOOL IsYakumonoAbilityDone(Yakumono *yakumono);
+void StartYakumonoAbility(Yakumono *yakumono, Character *user);
+Vec3 InitYakumonoAbility(Yakumono *yakumono, UnkStruct_020346f0 *pokemon);
+BOOL RestoreYakumonoCells(Yakumono *yakumono);

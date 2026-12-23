@@ -751,7 +751,7 @@ void MapSpecialDragonFire::func_0205d254(s32 a) {
                 if (IsCharacterHandleValid(&mUnk_88[i]) != 0) {
                     Unk02003260G *g = &mUnk_88[i];
                     Unk02003260A *o = IsCharacterHandleValid(g) != 0 ? g->mUnk_00 : z;
-                    func_020914f8((Yakumono *) o, 1, n);
+                    TryStartYakumonoAnim((Yakumono *) o, 1, n);
                 }
             }
         }
@@ -1185,7 +1185,7 @@ void MapSpecialEnemybaseSensor::func_0205c70c(s32 a, s32 b) {
                 r4 = func_0205c7c8(r4, t);
             }
             if (u != 0) {
-                func_020914e4((Yakumono *) r4, u);
+                StartYakumonoAnim((Yakumono *) r4, u);
             }
         }
         r4 = v3;
