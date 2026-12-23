@@ -82,8 +82,8 @@ void FlyingEffect::StartFlight(EffectMgr *mgr, Vec3 *startPos, Vec3 *targetPos) 
     random = &gMapMgr->mRandom;
     angle = NextRandom(random);
     arcExtent = RandomBelow(random, 24) + 16;
-    mArcX = MUL_FIXED12_ROUNDED(arcExtent, gSinCosTable[(angle >> 4) * 2 + 1]);
-    mArcZ = MUL_FIXED12_ROUNDED(arcExtent, gSinCosTable[(angle >> 4) * 2]);
+    mArcX = MUL_FIXED12_ROUNDED(arcExtent, COS_OF_ANGLE(angle));
+    mArcZ = MUL_FIXED12_ROUNDED(arcExtent, SIN_OF_ANGLE(angle));
     mArcY = 0;
     SetEffectHandle(&effect, SpawnEffect(mEffectMgr, 0x145, NULL, NULL, NULL, NULL, 0xffff, 0, 0, 6));
     mEffect.mEmitter = effect.mEmitter;

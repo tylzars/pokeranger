@@ -2,14 +2,12 @@
 
 void Pokemon::AddHeadingStep(Vec3 *move, int length, int angle) {
     s32 trig;
-    s32 index;
 
     trig = LookupSin(angle);
     if (angle < 0) {
         angle = -angle;
     }
     move->x = move->x + (-(trig * length) >> 12);
-    index = (((angle << 16) / 0x6488) & 0xffff) >> 4;
-    trig = gSinCosTable[(index << 1) + 1];
+    trig = gSinCosTable[RADIANS_SIN_COS_INDEX(angle) + 1];
     move->z = move->z + (-(trig * length) >> 12);
 }

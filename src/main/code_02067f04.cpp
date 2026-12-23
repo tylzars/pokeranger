@@ -30,11 +30,11 @@ static inline s32 MultiplyBeamFixed(s32 value, s32 factor) {
 }
 
 static inline s16 GetBeamSin(s32 angle) {
-    return gSinCosTable[(angle >> 4) * 2];
+    return SIN_OF_ANGLE(angle);
 }
 
 static inline s16 GetBeamCos(s32 angle) {
-    return gSinCosTable[(angle >> 4) * 2 + 1];
+    return COS_OF_ANGLE(angle);
 }
 
 static inline void WriteBeamMatrixPush() {

@@ -111,7 +111,7 @@ void EmitEffectFan(EffectMgr *manager, EffectEmitter *emitter, s32 angle) {
 }
 
 void EmitEffectRing(EffectMgr *manager, EffectEmitter *emitter) {
-    s32 angleStep = FX_DivS32(0x6488, emitter->mEmitCount);
+    s32 angleStep = FX_DivS32(RADIANS_FULL_TURN, emitter->mEmitCount);
     s32 angle = 0;
     s32 i = angle;
     Vec3 velocity;
@@ -144,7 +144,7 @@ void EmitEffectsAllAround(EffectMgr *manager, EffectEmitter *emitter) {
         velocity.x = emitter->mVelocity.x;
         velocity.y = emitter->mVelocity.y;
         velocity.z = emitter->mVelocity.z;
-        RotateVecY(&velocity, RandomSigned(manager->mRandom, 0x6488));
+        RotateVecY(&velocity, RandomSigned(manager->mRandom, RADIANS_FULL_TURN));
         effect = SpawnEmitterEffect(manager, emitter);
         if (effect != NULL) {
             effect->mVelocity.x = velocity.x;
@@ -253,7 +253,7 @@ void EmitEffects(EffectMgr *manager, EffectEmitter *emitter) {
             EmitEffectFan(manager, emitter, 0xa0d);
             break;
         case EFFECT_EMIT_FAN_WIDE:
-            EmitEffectFan(manager, emitter, 0xc91);
+            EmitEffectFan(manager, emitter, RADIANS_EIGHTH_TURN);
             break;
         case EFFECT_EMIT_SINGLE_10:
             SpawnEmitterEffect(manager, emitter);

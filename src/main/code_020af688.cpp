@@ -128,7 +128,7 @@ Item::Item(MapObjectSpawnParams *spawn, Map *map, Character *collector) : Charac
     if (mDesc != NULL && mDesc->mPaletteRow != 0) {
         mPaletteRow = mDesc->mPaletteRow;
     }
-    mTurnPerFrame = 0x3244;
+    mTurnPerFrame = RADIANS_HALF_TURN;
     SetVec(&scale, 0x10000, 0x10000, 0x1000);
     mScale.x = scale.x;
     mScale.y = scale.y;
@@ -620,16 +620,16 @@ void UpdateEffectOrbit(EffectOrbit *orbit) {
                 if (frame < spiralEnd + 50) {
                     // Hold the circle.
                     tableIndex = (angle >> 4) << 1;
-                    position.x += (s32) ((((s64) gSinCosTable[tableIndex] << 15) + 0x800) >> 12);
-                    position.z -= (s32) ((((s64) gSinCosTable[tableIndex + 1] << 15) + 0x800) >> 12);
+                    position.x += MUL_FIXED12_ROUNDED(gSinCosTable[tableIndex], 0x8000);
+                    position.z -= MUL_FIXED12_ROUNDED(gSinCosTable[tableIndex + 1], 0x8000);
                     rotation = 0;
                 } else {
                     orbitEnd = spiralEnd;
                     orbitEnd += 60;
                     if (frame < orbitEnd) {
                         tableIndex = (angle >> 4) << 1;
-                        position.x += (s32) ((((s64) gSinCosTable[tableIndex] << 15) + 0x800) >> 12);
-                        position.z -= (s32) ((((s64) gSinCosTable[tableIndex + 1] << 15) + 0x800) >> 12);
+                        position.x += MUL_FIXED12_ROUNDED(gSinCosTable[tableIndex], 0x8000);
+                        position.z -= MUL_FIXED12_ROUNDED(gSinCosTable[tableIndex + 1], 0x8000);
                         // Swell once and shrink back.
                         growAngle = (u16) ((((s32) orbitEnd - frame) << 15) / 10);
                         growAngle = growAngle >> 4;
@@ -640,8 +640,8 @@ void UpdateEffectOrbit(EffectOrbit *orbit) {
                         // Close in on the character and shrink.
                         framesLeft = (spiralEnd + 100) - frame;
                         tableIndex = (angle >> 4) << 1;
-                        position.x += (s32) ((((s64) gSinCosTable[tableIndex] << 15) + 0x800) >> 12);
-                        position.z -= (s32) ((((s64) gSinCosTable[tableIndex + 1] << 15) + 0x800) >> 12);
+                        position.x += MUL_FIXED12_ROUNDED(gSinCosTable[tableIndex], 0x8000);
+                        position.z -= MUL_FIXED12_ROUNDED(gSinCosTable[tableIndex + 1], 0x8000);
                         blend = 40 - framesLeft;
                         position.x = (position.x * framesLeft + characterX * blend) / 40;
                         position.z = (position.z * framesLeft + (characterZ - 0x1000) * blend) / 40;

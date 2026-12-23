@@ -1046,16 +1046,16 @@ static inline MapTerrainRecord *GetMapTerrainAttrParams(u32 terrain) {
 s32 GetMapRecordHeading(void *map, MapRecord *mapRecord) {
     s32 direction = mapRecord->mDirection;
     if (direction >= 0 && direction < 8) {
-        s32 angle = -direction * 0xc91;
-        if (angle < -0x3244) {
-            return angle + 0x6488;
+        s32 angle = -direction * RADIANS_EIGHTH_TURN;
+        if (angle < -RADIANS_HALF_TURN) {
+            return angle + RADIANS_FULL_TURN;
         }
-        if (angle > 0x3244) {
-            angle -= 0x6488;
+        if (angle > RADIANS_HALF_TURN) {
+            angle -= RADIANS_FULL_TURN;
         }
         return angle;
     }
-    return 0x3244;
+    return RADIANS_HALF_TURN;
 }
 
 s32 GetMapTerrainHeight(void *map, u32 terrain) {
@@ -1705,7 +1705,7 @@ Pokemon *CreateLineupPokemon(MapSnatch *mapSnatch, s32 species, Vec3 *position, 
     params.mKind = 3;
     params.mPokemonFlags = 0;
     params.mPosition = *position;
-    params.mHeading = 0x3244;
+    params.mHeading = RADIANS_HALF_TURN;
     params.mSpawnMapId = 0;
     params.mSpawnId = -1;
     params.mPartyIndex = mapSnatch->mPlayerIndex;
@@ -2083,7 +2083,7 @@ void StartPartnerAssist(MapSnatch *mapSnatch) {
     params.mPosition.x = position.x;
     params.mPosition.y = position.y;
     params.mPosition.z = position.z;
-    params.mHeading = 0x3244;
+    params.mHeading = RADIANS_HALF_TURN;
     params.mSpawnMapId = 0;
     params.mSpawnId = -1;
     params.mPartyIndex = mapSnatch->mPlayerIndex;
@@ -2111,7 +2111,7 @@ void StartHealAssist(MapSnatch *mapSnatch) {
     params.mPosition.x = position.x;
     params.mPosition.y = position.y;
     params.mPosition.z = position.z;
-    params.mHeading = 0x3244;
+    params.mHeading = RADIANS_HALF_TURN;
     params.mSpawnMapId = 0;
     params.mSpawnId = -1;
     params.mPartyIndex = mapSnatch->mPlayerIndex;
@@ -2138,7 +2138,7 @@ void StartHpToLineTypeAssist(MapSnatch *mapSnatch) {
     params.mPosition.x = position.x;
     params.mPosition.y = position.y;
     params.mPosition.z = position.z;
-    params.mHeading = 0x3244;
+    params.mHeading = RADIANS_HALF_TURN;
     params.mSpawnMapId = 0;
     params.mSpawnId = -1;
     params.mPartyIndex = mapSnatch->mPlayerIndex;
@@ -2186,7 +2186,7 @@ void StartHoldOthersAssist(MapSnatch *mapSnatch) {
     params.mPosition.x = position.x;
     params.mPosition.y = position.y;
     params.mPosition.z = position.z;
-    params.mHeading = 0x3244;
+    params.mHeading = RADIANS_HALF_TURN;
     params.mSpawnMapId = 0;
     params.mSpawnId = -1;
     params.mPartyIndex = mapSnatch->mPlayerIndex;
@@ -3875,7 +3875,7 @@ void MapSnatch::AddCaptureSpawns(MapCreateParams *params) {
             // They start high above the map.
             spawnParams.mPosition.y = 0x19000;
             spawnParams.mPosition.z = homeLookAt.z + params->mSpawns[spawnIndex].mPosZ;
-            spawnParams.mHeading = 0x3244;
+            spawnParams.mHeading = RADIANS_HALF_TURN;
             spawnParams.mSpawnMapId = 0;
             spawnParams.mSpawnId = -1;
             spawnParams.mPartyIndex = mPlayerIndex;

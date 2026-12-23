@@ -294,8 +294,7 @@ void Pokemon::UpdateCirclePointState(Vec3 *velocity) {
 // Aim beside the target so that the character circles it
 int Pokemon::GetCirclingHeading() {
     s32 angle = WrapRadians(GetTargetHeading() + 0x3ebf);
-    s32 absAngle = angle < 0 ? -angle : angle;
-    s16 cosine = gSinCosTable[(((absAngle << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
+    s16 cosine = LookupCos(angle);
     s32 sine;
     sine = LookupSin(angle);
     Vec3 offset;
@@ -414,7 +413,7 @@ void Pokemon::UpdateCenterEffectState(Vec3 *velocity) {
             break;
         case 2:
             if (AdvanceMove(velocity, speed)) {
-                mHeading = -0x1922;
+                mHeading = -RADIANS_QUARTER_TURN;
                 FaceHeading();
                 mStep = 10;
             }

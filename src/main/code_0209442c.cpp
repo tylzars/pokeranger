@@ -221,8 +221,8 @@ Yakumono::Yakumono(MapObjectSpawnParams *spawnParams, Map *map)
             mAngle = -((mDrawDesc->mAngleDegrees << 16) / 360);
         }
     }
-    SetHeading(0x3244);
-    mTurnPerFrame = 0x6488;
+    SetHeading(RADIANS_HALF_TURN);
+    mTurnPerFrame = RADIANS_FULL_TURN;
     InitYakumonoSegmentChain(this);
     mCharacterFlags = mCharacterFlags | CHARACTER_FLAG_IN_PLAY;
     CollCommon::mFlags &= ~COLLISION_FLAG_ENABLED;

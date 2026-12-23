@@ -20,7 +20,7 @@ struct ScriptControlState {
 
 class ScriptControlRandomDir : public ControlTurn {
 public:
-    ScriptControlRandomDir() : ControlTurn(0x3244, 0x3244) {
+    ScriptControlRandomDir() : ControlTurn(RADIANS_HALF_TURN, RADIANS_HALF_TURN) {
         mFirstPick = TRUE;
         mPickTimer = 0;
     }
@@ -35,7 +35,7 @@ public:
 
 class ScriptControlLookPlayer : public ControlTurnChar {
 public:
-    ScriptControlLookPlayer() : ControlTurnChar(0, 0x3244, 0) {
+    ScriptControlLookPlayer() : ControlTurnChar(0, RADIANS_HALF_TURN, 0) {
         mLookingAtPlayer = 0;
         mCallCount = 0;
     }

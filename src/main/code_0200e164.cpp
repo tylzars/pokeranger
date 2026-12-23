@@ -42,7 +42,7 @@ s32 Player::TryEnterState(s32 state) {
         case PLAYER_STATE_FALL: {
             Vec3 position = *GetPosition();
             SetupFall();
-            SetCharacterHeading(this, 0x3244);
+            SetCharacterHeading(this, RADIANS_HALF_TURN);
             if (state == 43) {
                 EnterState43();
             } else if (state == 44) {

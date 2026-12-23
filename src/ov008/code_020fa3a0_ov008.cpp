@@ -497,7 +497,7 @@ void StaffrollGlyph::UpdateStaffrollGlyph(s32 touchX, s32 touchY, u32 isPressed,
         micStrength = MUL_FIXED12_ROUNDED(micStrength, DivideFixed(0x1000 - scaledDistance, 0x1000 + scaledDistance));
     }
     mAngleSpeed = mAngleSpeed + (micStrength >> 2);
-    mAngleSpeed = mAngleSpeed - (gSinCosTable[((mAngle << 4 & 0xffff) >> 4) * 2] >> 4);
+    mAngleSpeed = mAngleSpeed - (SIN_OF_ANGLE(mAngle << 4 & 0xffff) >> 4);
     mAngleSpeed = mAngleSpeed >> 2;
     if (mAngleSpeed > 512) {
         mAngleSpeed = 512;

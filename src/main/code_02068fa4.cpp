@@ -31,7 +31,7 @@ void ComputeCurveBeamPoint(s32 progress, s32 fraction, Vec3 *point) {
     s64 firstSine;
     if (progress < 0x800) {
         along = MUL_FIXED12_ROUNDED(fraction, progress << 1);
-        radius = gSinCosTable[(along << 3 >> 4) * 2];
+        radius = SIN_OF_ANGLE(along << 3);
         index = ((along << 6 & 0xffff) >> 4) * 2;
         firstCosine = gSinCosTable[index + 1];
         firstSine = gSinCosTable[index];
@@ -44,7 +44,7 @@ void ComputeCurveBeamPoint(s32 progress, s32 fraction, Vec3 *point) {
         s32 remaining = 0x1000 - (progress - 0x800 << 2);
         s32 turn = ((s64) remaining << 18) + 0x800 >> 12;
         s32 bend = MUL_FIXED12_ROUNDED(turn, fraction);
-        radius = gSinCosTable[(fraction << 3 >> 4) * 2];
+        radius = SIN_OF_ANGLE(fraction << 3);
         index = ((0x40000 - turn + bend & 0xffff) >> 4) * 2;
         sine = gSinCosTable[index];
         cosine = gSinCosTable[index + 1];
@@ -57,7 +57,7 @@ void ComputeCurveBeamPoint(s32 progress, s32 fraction, Vec3 *point) {
         s32 shifted = progress - 0x3000 & ~3;
         s32 reach;
         index = ((shifted << 6 & 0xffff) >> 4) * 2;
-        radius = gSinCosTable[(fraction << 3 >> 4) * 2];
+        radius = SIN_OF_ANGLE(fraction << 3);
         reach = MUL_FIXED12_ROUNDED(radius, gSinCosTable[index]);
         point->x = MUL_FIXED12_ROUNDED(reach, 0x1000 - shifted);
         point->y = 0;
@@ -155,9 +155,9 @@ void UpdateParticleEffect(PolygonEffect *effect) {
                 params->mParticles[i].mOffsetY -= 16;
             }
         } else {
-            sway = gSinCosTable[(params->mSwayAngle >> 4) * 2];
+            sway = SIN_OF_ANGLE(params->mSwayAngle);
             params->mParticles[i].mOffsetX += sway >> 8;
-            fall = gSinCosTable[(params->mSecondTiltAngle >> 4) * 2 + 1];
+            fall = COS_OF_ANGLE(params->mSecondTiltAngle);
             params->mParticles[i].mOffsetY -= ((fall + 0x1800 + RandomSigned(random, 0x800)) << 8) >> 16;
         }
     }

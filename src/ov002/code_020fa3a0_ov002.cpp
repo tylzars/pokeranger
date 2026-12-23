@@ -2294,7 +2294,7 @@ void TurnPlayerTo(s32 playerIndex, Character *character) {
         NormalizeVec(&toTarget);
         playerCharacter->SetHeading(FX_Atan2(-toTarget.x, -toTarget.z));
     }
-    SetKeepTurnedControl(gCharacterMgr, playerCharacter, character, 0x3244);
+    SetKeepTurnedControl(gCharacterMgr, playerCharacter, character, RADIANS_HALF_TURN);
 }
 
 void RunPlayerTo(s32 playerIndex, Vec3 *pos) {
@@ -2352,7 +2352,8 @@ void RunPlayerToOffsetZ(s32 playerIndex, Vec3 *pos) {
 }
 
 void RunPlayerInCurve(s32 playerIndex, Vec3 *unusedPos) {
-    SetRunCurveControl(gCharacterMgr, GetPlayerCharacter(&gGameData->mParties[playerIndex]), -0x1922, -0x3ed5, 0x50);
+    SetRunCurveControl(gCharacterMgr, GetPlayerCharacter(&gGameData->mParties[playerIndex]), -RADIANS_QUARTER_TURN,
+                       -0x3ed5, 0x50);
 }
 
 BOOL IsPlayerControlDone(s32 playerIndex) {
@@ -3034,8 +3035,8 @@ CaptureRequest ModeField::MakeCaptureRequest(const Vec3 *center, Character *char
         SetCharacterHandle(&result.mPokemon.mEntries[0].mHandle, character);
         // A heading within a quarter turn of zero is replaced by half a turn.
         heading = character != NULL ? character->GetHeading() : foundCount;
-        if (ABS(heading) < 0x1922) {
-            heading = 0x3244;
+        if (ABS(heading) < RADIANS_QUARTER_TURN) {
+            heading = RADIANS_HALF_TURN;
         }
         result.mPokemon.mEntries[0].mHeading = heading;
         result.mPokemon.mEntries[0].mNotRemovable =
@@ -4723,9 +4724,9 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                     SetCharacterHandle(&fieldPlayer->mTalkPlayerCharacter, talkPlayerCharacter);
                     if (talkPlayerCharacter != NULL) {
                         if (talkCharacter->GetCharacterKind() != 4) {
-                            SetKeepTurnedControl(gCharacterMgr, talkCharacter, talkPlayerCharacter, 0x6488);
+                            SetKeepTurnedControl(gCharacterMgr, talkCharacter, talkPlayerCharacter, RADIANS_FULL_TURN);
                         }
-                        SetKeepTurnedControl(gCharacterMgr, talkPlayerCharacter, talkCharacter, 0x6488);
+                        SetKeepTurnedControl(gCharacterMgr, talkPlayerCharacter, talkCharacter, RADIANS_FULL_TURN);
                     }
                 }
                 fieldPlayer->mStep = 0;
@@ -6946,7 +6947,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             if (step == 0) {
                 if (character != NULL) {
                     fieldPlayer->mPrevHeading = character->GetHeading();
-                    SetTurnControl(gCharacterMgr, character, 0x3244, 0x3244);
+                    SetTurnControl(gCharacterMgr, character, RADIANS_HALF_TURN, RADIANS_HALF_TURN);
                     character->StartPose(1);
                 }
                 fieldPlayer->mModeField->StartScreenTelop(TELOP_ID_MISSION_CLEAR, 0);
@@ -6990,7 +6991,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             if (step == 0) {
                 EffectOrbit *effects;
                 fieldPlayer->mModeField->StopCurrentSoundSeq(120);
-                SetTurnControl(gCharacterMgr, character, 0x3244, 0x3244);
+                SetTurnControl(gCharacterMgr, character, RADIANS_HALF_TURN, RADIANS_HALF_TURN);
                 effects = new EffectOrbit;
                 fieldPlayer->mEffects = effects;
                 StartEffectOrbit(fieldPlayer->mEffects, character, fieldPlayer->mEffectCount);
@@ -7046,7 +7047,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 if (character != NULL) {
                     character->StartPose(0);
                     fieldPlayer->mPrevHeading = character->GetHeading();
-                    SetTurnControl(gCharacterMgr, character, 0x3244, 0x3244);
+                    SetTurnControl(gCharacterMgr, character, RADIANS_HALF_TURN, RADIANS_HALF_TURN);
                     Vec3 position = *character->GetPosition();
                     MapObjectSpawnParams spawnParams;
                     position.y += 0x3000;
@@ -8041,7 +8042,7 @@ void FieldPlayer::ApplyCaptureResult() {
                                 newMember.mPosition.mVec.x = mCaptureOwner.mPosition.x;
                                 newMember.mPosition.mVec.y = mCaptureOwner.mPosition.y;
                                 newMember.mPosition.mVec.z = mCaptureOwner.mPosition.z;
-                                newMember.mHeading = 0x3244;
+                                newMember.mHeading = RADIANS_HALF_TURN;
                                 newMember.mSpawnId = -1;
                                 insertTag = 0;
                             }
@@ -8198,7 +8199,7 @@ Map *FieldPlayer::CreateCaptureMap() {
         mapParams.mSpawns[0].mPosX = 0;
         mapParams.mSpawns[0].mPosY = 0;
         mapParams.mSpawns[0].mPosZ = 0;
-        mapParams.mSpawns[0].mHeading = 0x3244;
+        mapParams.mSpawns[0].mHeading = RADIANS_HALF_TURN;
         mapParams.mSpawns[0].mScore = 0;
         mapParams.mSpawns[0].mStaysCounted = 0;
     } else {
@@ -8707,7 +8708,7 @@ BOOL FieldPlayer::SpawnCarriedPokemon(MapRecord *recordIndex, MapSnatch *mapSnat
         pokemonParams.mPosition.x = startPos.x;
         pokemonParams.mPosition.y = startPos.y;
         pokemonParams.mPosition.z = startPos.z;
-        pokemonParams.mHeading = 0x3244;
+        pokemonParams.mHeading = RADIANS_HALF_TURN;
         pokemonParams.mSpawnMapId = 0;
         pokemonParams.mSpawnId = ~0;
         pokemonParams.mPartyIndex = 1;

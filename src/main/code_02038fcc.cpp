@@ -288,7 +288,7 @@ s32 Pokemon::AdvanceBobMove(Vec3 *move, int speed) {
     // Two move kinds swerve from side to side.
     switch (mMoveKind) {
         case 23:
-            value = (mMoveValues[0] & 32) ? 0xc91 : -0xc91;
+            value = (mMoveValues[0] & 32) ? RADIANS_EIGHTH_TURN : -RADIANS_EIGHTH_TURN;
             mMoveValues[0]++;
             move->y = mVelocityY + bobOffset;
             heading = mHeading;
@@ -296,7 +296,7 @@ s32 Pokemon::AdvanceBobMove(Vec3 *move, int speed) {
             AddHeadingStep(move, speed, heading + sine);
             break;
         case 18:
-            value = gSinCosTable[(((mMoveValues[0] << 10) & 0xffff) >> 4) << 1] * 0xc91 >> 12;
+            value = FROM_FIXED12(SIN_OF_ANGLE((mMoveValues[0] << 10) & 0xffff) * RADIANS_EIGHTH_TURN);
             mMoveValues[0]++;
             move->y = mVelocityY + bobOffset;
             heading = mHeading;
@@ -340,7 +340,7 @@ s32 Pokemon::AdvanceBobMove(Vec3 *move, int speed) {
         if (turnStep < 0) {
             turnStep = -turnStep;
         }
-        if (turnStep >= 0xc91) {
+        if (turnStep >= RADIANS_EIGHTH_TURN) {
             move->z = 0;
             move->x = move->z;
         }

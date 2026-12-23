@@ -155,10 +155,10 @@ void DrawParticleEffect(PolygonEffect *effect) {
     reg_G3_TEXIMAGE_PARAM = 0;
     reg_G3_POLYGON_ATTR = 0x141e00d0;
     params = &effect->mParticleParams;
-    cosTilt2 = gSinCosTable[(params->mSecondTiltAngle >> 4) * 2 + 1];
-    sinTilt1 = gSinCosTable[(params->mFirstTiltAngle >> 4) * 2];
-    cosSpin = gSinCosTable[(params->mSpinAngle >> 4) * 2 + 1];
-    sinSpin = gSinCosTable[(params->mSpinAngle >> 4) * 2];
+    cosTilt2 = COS_OF_ANGLE(params->mSecondTiltAngle);
+    sinTilt1 = SIN_OF_ANGLE(params->mFirstTiltAngle);
+    cosSpin = COS_OF_ANGLE(params->mSpinAngle);
+    sinSpin = SIN_OF_ANGLE(params->mSpinAngle);
     halfCos = cosSpin >> 1;
     halfSin = sinSpin >> 1;
     quarterSin = sinSpin >> 2;
@@ -169,11 +169,11 @@ void DrawParticleEffect(PolygonEffect *effect) {
         target = effect->mCharacter.GetCharacter();
         Vec3 position = *target->GetPosition();
         WriteTranslation(position.x + (params->mParticles[index].mOffsetX << 4),
-                               position.y + (params->mParticles[index].mOffsetY << 4), position.z + 1);
+                         position.y + (params->mParticles[index].mOffsetY << 4), position.z + 1);
         WriteScale(params->mParticles[index].mScale, params->mParticles[index].mScale,
-                           params->mParticles[index].mScale);
+                   params->mParticles[index].mScale);
         // The colour pulses with the spin, paler in one half of the turn and darker in the other.
-        brightness = (gSinCosTable[(params->mSpinAngle >> 4) * 2 + 1] * 8) >> 12;
+        brightness = FROM_FIXED12(COS_OF_ANGLE(params->mSpinAngle) * 8);
         if (brightness > 0) {
             green = (params->mParticles[index].mColor & 0x3e0) ? 31 : brightness;
             red = (params->mParticles[index].mColor & 0x1f) ? 31 : brightness;

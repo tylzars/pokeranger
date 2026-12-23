@@ -134,7 +134,7 @@ void InitYakumonoSegmentChain(Yakumono *yakumono) {
             z = start.z;
             do {
                 for (j = 3; j >= 0; j--) {
-                    s32 angle = j * 0x1922;
+                    s32 angle = j * RADIANS_QUARTER_TURN;
                     s32 sine;
                     sine = LookupSin(angle);
                     point.x = start.x + MUL_FIXED12_ROUNDED(sine, 0x800);

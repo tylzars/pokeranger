@@ -147,12 +147,12 @@ void SaveMissionState(MissionState *state, SaveData *save) {
 }
 
 s32 DirectionToAngle(s32 direction) {
-    direction = -direction * 3217;
-    if (direction < -12868) {
-        return direction + 25736;
+    direction = -direction * RADIANS_EIGHTH_TURN;
+    if (direction < -RADIANS_HALF_TURN) {
+        return direction + RADIANS_FULL_TURN;
     }
-    if (direction > 12868) {
-        direction -= 25736;
+    if (direction > RADIANS_HALF_TURN) {
+        direction -= RADIANS_FULL_TURN;
     }
     return direction;
 }

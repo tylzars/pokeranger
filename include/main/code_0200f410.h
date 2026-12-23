@@ -122,10 +122,11 @@ BOOL IsOffLadder(Player *character);
 #include "code_020c1734.h"
 
 inline s32 WrapPlayerHeading(s32 heading) {
-    if (heading > 0x3244) {
-        heading = heading - ((heading + 0x3244) / 0x6488) * 0x6488;
-    } else if (heading < -0x3244) {
-        heading = heading + (((heading < 0) ? -heading : heading) + 0x3244) / 0x6488 * 0x6488;
+    if (heading > RADIANS_HALF_TURN) {
+        heading = heading - ((heading + RADIANS_HALF_TURN) / RADIANS_FULL_TURN) * RADIANS_FULL_TURN;
+    } else if (heading < -RADIANS_HALF_TURN) {
+        heading = heading +
+                  (((heading < 0) ? -heading : heading) + RADIANS_HALF_TURN) / RADIANS_FULL_TURN * RADIANS_FULL_TURN;
     }
     return heading;
 }

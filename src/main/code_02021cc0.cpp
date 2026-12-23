@@ -392,17 +392,16 @@ void SpawnYellowLineParticles(CaptureLine *line, Vec3 *mapPos) {
         s32 velocityY;
         s32 yAngle;
         RandomState *random = &gMapMgr->mRandom;
-        s32 xAngle = RandomBelow(random, 0x6488);
+        s32 xAngle = RandomBelow(random, RADIANS_FULL_TURN);
         RandomState *yRandom;
         sine = LookupSin(xAngle);
         sine *= RandomBelow(random, 20) + 20;
         velocityX = (sine << 4) >> 16;
         yRandom = &gMapMgr->mRandom;
-        yAngle = RandomBelow(yRandom, 0x6488);
+        yAngle = RandomBelow(yRandom, RADIANS_FULL_TURN);
         yAngle = (yAngle < 0) ? -yAngle : yAngle;
         velocityY = RandomBelow(yRandom, 20);
-        velocityY =
-            (gSinCosTable[(((yAngle << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * AddBaseSpeed(velocityY) << 4) >> 16;
+        velocityY = (gSinCosTable[RADIANS_SIN_COS_INDEX(yAngle) + 1] * AddBaseSpeed(velocityY) << 4) >> 16;
         if (SpawnLineParticle(line, 10, screenX, screenY, velocityX * 2, velocityY * 2, 60) == ~zero) {
             break;
         }
@@ -424,18 +423,17 @@ void SpawnCyanLineParticles(CaptureLine *line, Vec3 *mapPos) {
         s32 velocityY;
         s32 yAngle;
         RandomState *random = &gMapMgr->mRandom;
-        s32 xAngle = RandomBelow(random, 0x6488);
+        s32 xAngle = RandomBelow(random, RADIANS_FULL_TURN);
         RandomState *yRandom;
         sine = LookupSin(xAngle);
         sine *= RandomBelow(random, 20) + 20;
         velocityX = sine >> 12;
         yRandom = &gMapMgr->mRandom;
-        yAngle = RandomSigned(yRandom, 0x1922);
+        yAngle = RandomSigned(yRandom, RADIANS_QUARTER_TURN);
         yAngle = (yAngle < 0) ? (-yAngle) : (yAngle);
         velocityY = RandomBelow(yRandom, 20);
         velocityY =
-            (s16) -
-            ((u32) (gSinCosTable[(((yAngle << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * AddBaseSpeed(velocityY)) >> 12);
+            (s16) -FROM_FIXED12((u32) (gSinCosTable[RADIANS_SIN_COS_INDEX(yAngle) + 1] * AddBaseSpeed(velocityY)));
         if (SpawnLineParticle(line, 11, screenX, screenY, velocityX, velocityY * 3, 60) == ~zero) {
             break;
         }
@@ -951,16 +949,16 @@ void SpawnLineHitParticles(CaptureLine *line) {
         s32 speed;
         s32 velocityY;
         RandomState *random = &gMapMgr->mRandom;
-        s32 angle = RandomBelow(random, 0x6488);
+        s32 angle = RandomBelow(random, RADIANS_FULL_TURN);
         RandomState *otherRandom;
         velocity = LookupSin(angle);
         velocity *= RandomBelow(random, 20) + 20;
         velocityX = velocity >> 12;
         otherRandom = &gMapMgr->mRandom;
-        velocityY = RandomBelow(otherRandom, 0x6488);
+        velocityY = RandomBelow(otherRandom, RADIANS_FULL_TURN);
         velocityY = (velocityY < 0) ? -velocityY : velocityY;
         speed = RandomBelow(otherRandom, 20);
-        velocityY = gSinCosTable[(((velocityY << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
+        velocityY = gSinCosTable[RADIANS_SIN_COS_INDEX(velocityY) + 1];
         velocityY *= speed + 20;
         if (SpawnLineParticle(line, kind, x, y, velocityX, velocityY >> 12, 0) == -1) {
             break;
@@ -987,19 +985,18 @@ void SpawnBrokenLineParticles(CaptureLine *line) {
             s32 sine;
             sine = LookupSin(angle);
             s32 incrementX = -(sine << 5);
-            s32 incrementY =
-                -(gSinCosTable[((((angle < 0 ? -angle : angle) << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] << 5);
+            s32 incrementY = -(gSinCosTable[RADIANS_SIN_COS_INDEX(angle < 0 ? -angle : angle) + 1] << 5);
             s32 x = startX << 12;
             s32 y = startY << 12;
-            angle += 0x1922;
-            if ((angle < 0 ? -angle : angle) >= 0x6488) {
-                angle = angle % 0x6488;
+            angle += RADIANS_QUARTER_TURN;
+            if ((angle < 0 ? -angle : angle) >= RADIANS_FULL_TURN) {
+                angle = angle % RADIANS_FULL_TURN;
             }
-            if (angle > 0x3244) {
-                angle -= 0x6488;
+            if (angle > RADIANS_HALF_TURN) {
+                angle -= RADIANS_FULL_TURN;
             }
-            if (angle <= -0x3244) {
-                angle += 0x6488;
+            if (angle <= -RADIANS_HALF_TURN) {
+                angle += RADIANS_FULL_TURN;
             }
             s32 sideSine;
             sideSine = LookupSin(angle);
@@ -1814,7 +1811,7 @@ void UpdateLineTypeEffects(CaptureLine *line) {
         scale.z = GetEffectScaleZ(&line->mTypeEffects[i].mEffect);
         switch (state) {
             case LINE_TYPE_EFFECT_STATE_LAUNCH: {
-                s32 baseAngle = (screenPoint.mX < 0x80) ? -0x1922 : 0x1922;
+                s32 baseAngle = (screenPoint.mX < 0x80) ? -RADIANS_QUARTER_TURN : RADIANS_QUARTER_TURN;
                 angle = baseAngle + RandomSigned(&gMapMgr->mRandom, 0x648);
                 velocityY = 0x1000;
                 state = LINE_TYPE_EFFECT_STATE_FLY;
@@ -1823,8 +1820,7 @@ void UpdateLineTypeEffects(CaptureLine *line) {
                 s32 sine;
                 sine = LookupSin(angle);
                 s32 deltaX = -(sine << 9) >> 12;
-                s32 deltaZ =
-                    -(gSinCosTable[((((angle < 0 ? -angle : angle) << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] << 9) >> 12;
+                s32 deltaZ = FROM_FIXED12(-(gSinCosTable[RADIANS_SIN_COS_INDEX(angle < 0 ? -angle : angle) + 1] << 9));
                 pos.x += deltaX;
                 pos.z += deltaZ;
                 pos.y += velocityY;

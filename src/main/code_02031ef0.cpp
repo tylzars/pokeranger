@@ -126,7 +126,7 @@ void Pokemon::UpdateFloatState(Vec3 *move) {
             if (mStateTimer != 0) {
                 if (ShouldSkipHop() == FALSE) {
                     // The line loop count serves as the bob's angle here.
-                    move->y += gSinCosTable[((mLineLoopCount & 0xffff) >> 4) * 2] / 32;
+                    move->y += SIN_OF_ANGLE(mLineLoopCount & 0xffff) / 32;
                     mLineLoopCount += 0x222;
                     if (move->y < 0) {
                         if (move->y + GetPosition()->y < 0) {
@@ -298,7 +298,7 @@ void Pokemon::UpdatePushSpinState(Vec3 *move) {
         case 1:
             AddToVec(move, mHitVelocity);
             if (mStateTimer == 0) {
-                mTurnHeading = MapRandomSigned(0x3244);
+                mTurnHeading = MapRandomSigned(RADIANS_HALF_TURN);
                 mStateTimer = 120;
                 mStep = 2;
             }

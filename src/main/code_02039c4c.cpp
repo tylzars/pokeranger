@@ -15,7 +15,7 @@ u16 Pokemon::AdvanceZigzagMove(Vec3 *move, int speed) {
     if (DecrementRetargetTimer()) {
         if (mMoveStarting) {
             mMoveValues[1] = nextState;
-            mMoveValues[0] = 0xc91;
+            mMoveValues[0] = RADIANS_EIGHTH_TURN;
         }
         mMoveStarting = FALSE;
         mSteersToTarget = FALSE;

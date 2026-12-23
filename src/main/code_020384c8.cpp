@@ -136,12 +136,12 @@ void Pokemon::AdvanceMoveState(Vec3 *move) {
                 s32 spread;
                 heading = mHeading;
                 position = *GetPosition();
-                spread = -6434;
+                spread = -RADIANS_QUARTER_TURN;
                 blocked = FALSE;
                 k = 0;
                 for (; k < 5; k++) {
                     angle = WrapRadians(heading + spread);
-                    spread += 0xc91;
+                    spread += RADIANS_EIGHTH_TURN;
                     sine = LookupSin(angle);
                     probeX = position.x + (-sine << 1);
                     cosine = LookupCos(angle);

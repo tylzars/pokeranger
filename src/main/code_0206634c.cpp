@@ -101,7 +101,7 @@ void ApplyLineScrollWave(s32 line, s32 layer) {
     while (phase > 192) {
         phase -= 192;
     }
-    s32 radians = (phase * 0x3244) / 192;
+    s32 radians = (phase * RADIANS_HALF_TURN) / 192;
     s32 amplitude = params[1] << 12;
     s32 sine;
     sine = LookupSin(radians);

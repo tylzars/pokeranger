@@ -38,10 +38,10 @@ static inline BOOL IsMovingInEntryDirection(u8 direction, s32 moveY, s32 moveX, 
         }
         if (moveX < MAP_CHANGE_AXIS_LIMIT && moveY > MAP_CHANGE_AXIS_LIMIT) {
             difference = -heading;
-            if (difference > 0x3244) {
-                difference += -0x6488;
-            } else if (difference < -0x3244) {
-                difference += 0x6488;
+            if (difference > RADIANS_HALF_TURN) {
+                difference += -RADIANS_FULL_TURN;
+            } else if (difference < -RADIANS_HALF_TURN) {
+                difference += RADIANS_FULL_TURN;
             }
             if (difference < 0) {
                 difference = -difference;
@@ -53,11 +53,11 @@ static inline BOOL IsMovingInEntryDirection(u8 direction, s32 moveY, s32 moveX, 
             moveY = -moveY;
         }
         if (moveY < MAP_CHANGE_AXIS_LIMIT && moveX > MAP_CHANGE_AXIS_LIMIT) {
-            difference = -0x1922 - heading;
-            if (difference > 0x3244) {
-                difference += -0x6488;
-            } else if (difference < -0x3244) {
-                difference += 0x6488;
+            difference = -RADIANS_QUARTER_TURN - heading;
+            if (difference > RADIANS_HALF_TURN) {
+                difference += -RADIANS_FULL_TURN;
+            } else if (difference < -RADIANS_HALF_TURN) {
+                difference += RADIANS_FULL_TURN;
             }
             if (difference < 0) {
                 difference = -difference;
@@ -69,11 +69,11 @@ static inline BOOL IsMovingInEntryDirection(u8 direction, s32 moveY, s32 moveX, 
             moveX = -moveX;
         }
         if (moveX < MAP_CHANGE_AXIS_LIMIT && moveY < -MAP_CHANGE_AXIS_LIMIT) {
-            difference = 0x3244 - heading;
-            if (difference > 0x3244) {
-                difference += -0x6488;
-            } else if (difference < -0x3244) {
-                difference += 0x6488;
+            difference = RADIANS_HALF_TURN - heading;
+            if (difference > RADIANS_HALF_TURN) {
+                difference += -RADIANS_FULL_TURN;
+            } else if (difference < -RADIANS_HALF_TURN) {
+                difference += RADIANS_FULL_TURN;
             }
             if (difference < 0) {
                 difference = -difference;
@@ -85,11 +85,11 @@ static inline BOOL IsMovingInEntryDirection(u8 direction, s32 moveY, s32 moveX, 
             moveY = -moveY;
         }
         if (moveY < MAP_CHANGE_AXIS_LIMIT && moveX < -MAP_CHANGE_AXIS_LIMIT) {
-            difference = 0x1922 - heading;
-            if (difference > 0x3244) {
-                difference += -0x6488;
-            } else if (difference < -0x3244) {
-                difference += 0x6488;
+            difference = RADIANS_QUARTER_TURN - heading;
+            if (difference > RADIANS_HALF_TURN) {
+                difference += -RADIANS_FULL_TURN;
+            } else if (difference < -RADIANS_HALF_TURN) {
+                difference += RADIANS_FULL_TURN;
             }
             if (difference < 0) {
                 difference = -difference;

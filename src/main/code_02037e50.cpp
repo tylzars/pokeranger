@@ -266,7 +266,7 @@ void Pokemon::UpdateAirRestState(Vec3 *move) {
                         if (mStateCounter > 20) {
                             if (MapRandomBelow(20) == 0) {
                                 mStateCounter = 0;
-                                mTurnHeading = MapRandomSigned(0x3244);
+                                mTurnHeading = MapRandomSigned(RADIANS_HALF_TURN);
                             }
                         }
                     }

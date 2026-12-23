@@ -26,7 +26,7 @@ u16 Pokemon::AdvancePlainMove(Vec3 *move, int speed) {
         if (turnStep < 0) {
             turnStep = -turnStep;
         }
-        if (turnStep >= 0xc91) {
+        if (turnStep >= RADIANS_EIGHTH_TURN) {
             move->z = 0;
             move->x = move->z;
         }

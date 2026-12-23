@@ -85,12 +85,15 @@ typedef enum EnumInt { ENUM_INT_ZERO } EnumInt;
 #define ANGLE_HALF_TURN 0x8000
 #define ANGLE_MINUS_QUARTER_TURN 0xc000
 #define ANGLE_FULL_TURN 0x10000
+// angles in radians as fixed-point numbers (12 fractional bits)
+#define RADIANS_EIGHTH_TURN 0xc91
+#define RADIANS_QUARTER_TURN 0x1922
+#define RADIANS_HALF_TURN 0x3244
+#define RADIANS_FULL_TURN 0x6488
 #define COLOR15_WHITE 0x7fff
 #define COLOR15_MASK 0x7fff
 #define DEG_TO_ANGLE(deg) ((u16) (((s64) (deg) * 0xb60b60b60bLL + 0x80000000000LL) >> 44))
 #define DEG_TO_ANGLE_TRUNCATED(deg) ((u16) ((s32) (((s64) (deg) * 0xb60b60b60bLL + 0x80000000LL) >> 32) >> 12))
-#define SIN_OF_ANGLE(angle) FX_SinCosTable_[((angle) >> 4) * 2]
-#define COS_OF_ANGLE(angle) FX_SinCosTable_[((angle) >> 4) * 2 + 1]
 #define SQUARE_SUM2(a, b) ((s64) (a) * (a) + (s64) (b) * (b))
 #define SQUARE_SUM3(a, b, c) ((s64) (a) * (a) + (s64) (b) * (b) + (s64) (c) * (c))
 #define LENGTH_SQUARED(v) ((s64) (v).x * (v).x + (s64) (v).y * (v).y + (s64) (v).z * (v).z)

@@ -64,11 +64,11 @@ void AnimateSegmentChain(SegmentChain *chain, s32 animKind) {
 // Which eighth of a full turn the (x, -z) direction falls in.
 s32 ComputeOctant(s32 vecX, s32 vecZ) {
     s32 angle = FX_Atan2(vecX, -vecZ);
-    if (angle > 0x6488) {
-        angle -= 0x6488;
+    if (angle > RADIANS_FULL_TURN) {
+        angle -= RADIANS_FULL_TURN;
     }
     if (angle < 0) {
-        angle += 0x6488;
+        angle += RADIANS_FULL_TURN;
     }
-    return (angle << 3) / 0x6488;
+    return (angle << 3) / RADIANS_FULL_TURN;
 }

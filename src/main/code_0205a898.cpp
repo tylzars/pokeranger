@@ -54,7 +54,8 @@
 
 #pragma thumb on
 
-static const s32 gDirectionAngles[8] = {0, -3217, -6434, -9651, 12868, 9651, 6434, 3217};
+static const s32 gDirectionAngles[8] = {0,    -RADIANS_EIGHTH_TURN, -RADIANS_QUARTER_TURN, -9651, RADIANS_HALF_TURN,
+                                        9651, RADIANS_QUARTER_TURN, RADIANS_EIGHTH_TURN};
 
 static inline Vec3 GetSpawnPosition(Map *map, s32 x, s32 z) {
     Vec3 position = map->mOrigin;
@@ -71,11 +72,11 @@ s32 GetDirectionAngle(s32 direction) {
 }
 
 s32 GetAngleFromDegrees(s32 degrees) {
-    s32 angle = degrees * 0x3244 / 180;
-    if (angle > 0x3244) {
-        angle -= 0x6488;
-    } else if (angle < -0x3244) {
-        angle += 0x6488;
+    s32 angle = degrees * RADIANS_HALF_TURN / 180;
+    if (angle > RADIANS_HALF_TURN) {
+        angle -= RADIANS_FULL_TURN;
+    } else if (angle < -RADIANS_HALF_TURN) {
+        angle += RADIANS_FULL_TURN;
     }
     return angle;
 }
@@ -469,7 +470,7 @@ Pokemon *SpawnRaisedPokemon(MapSpawnSlot *slot, s32 pokemonId, s32 x, s32 z, Map
     params.mPosition.x = position.x;
     params.mPosition.y = position.y;
     params.mPosition.z = position.z;
-    params.mHeading = 0x3244;
+    params.mHeading = RADIANS_HALF_TURN;
     params.mUnk_1c = 0;
     params.mUnk_20 = 1;
     params.mSpawnMapId = map->mMapId;
@@ -502,7 +503,7 @@ Pokemon *SpawnJumpAheadPokemon(MapSpawnSlot *slot, s32 pokemonId, s32 x, s32 z, 
     params.mPosition.x = position.x;
     params.mPosition.y = position.y;
     params.mPosition.z = position.z;
-    params.mHeading = 0x3244;
+    params.mHeading = RADIANS_HALF_TURN;
     params.mUnk_1c = 0;
     params.mUnk_20 = 1;
     params.mSpawnMapId = map->mMapId;

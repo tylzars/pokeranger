@@ -241,7 +241,7 @@ void ScriptControlRandomDir::func_v2(Character *ownerAddress) {
             mTargetHeading = heading;
             mFirstPick = FALSE;
         } else {
-            s32 randomHeading = RandomSigned(&gMapMgr->mRandom, 4) * 0xc91;
+            s32 randomHeading = RandomSigned(&gMapMgr->mRandom, 4) * RADIANS_EIGHTH_TURN;
             mStartPending = 1;
             mDone = 0;
             mAtTargetFrames = 0;

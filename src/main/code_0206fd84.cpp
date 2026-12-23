@@ -3039,7 +3039,7 @@ void UpdateMiniMap(MenuMiniMapBase *menu) {
     if (menu->mMapIconFile != NULL) {
         // The heading picks one of eight animations of the player's icon.
         SetObjAnim(menu->mMapIconObjs[0],
-                   ((0x388c - GetPlayerCharacter(gGameData->mParties)->GetHeading()) / 0xc91 & 7) + 5);
+                   ((0x388c - GetPlayerCharacter(gGameData->mParties)->GetHeading()) / RADIANS_EIGHTH_TURN & 7) + 5);
         SetObjParked(menu->mMapIconObjs[0], IsCharacterShownOnMap(GetPlayerCharacter(gGameData->mParties)) == 0);
         entryCount = 0;
         map = GetPlayerCharacter(gGameData->mParties)->mAccessMap;

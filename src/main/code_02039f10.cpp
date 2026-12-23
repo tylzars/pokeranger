@@ -127,7 +127,7 @@ u16 Pokemon::AdvanceSwerveMove(Vec3 *move, int speed) {
         mRetargetTimer = MapRandomBelow(60) + 30;
         mTargetHeading = GetTargetHeading();
         heading = mHeading;
-        mHeading = WrapRadians(heading + MapRandomSigned(2) * 0x1922);
+        mHeading = WrapRadians(heading + MapRandomSigned(2) * RADIANS_QUARTER_TURN);
         if (mState == POKEMON_STATE_CHASE) {
             mTargetHeight = 0;
         } else {

@@ -51,7 +51,7 @@ TrialCommand *ExecTrialMapCommands(Trial *trial, TrialCommand *command) {
                             params.mSpawns[params.mSpawnCount].mPosX = RandomSigned(&trial->mRandom, 96) << 9;
                             params.mSpawns[params.mSpawnCount].mPosY = 0;
                             params.mSpawns[params.mSpawnCount].mPosZ = RandomSigned(&trial->mRandom, 64) << 9;
-                            params.mSpawns[params.mSpawnCount].mHeading = 0x3244;
+                            params.mSpawns[params.mSpawnCount].mHeading = RADIANS_HALF_TURN;
                             params.mSpawns[params.mSpawnCount].mStaysCounted = 0;
                             params.mSpawnCount++;
                         }

@@ -515,7 +515,7 @@ void Pokemon::UpdateHopBackState(Vec3 *velocity) {
         case 0:
             ClearCaptureBlockedFlag();
             SetMoveAnimation();
-            mHeading = WrapRadians(mHeading + 0x3244);
+            mHeading = WrapRadians(mHeading + RADIANS_HALF_TURN);
             FaceHeading();
             if (ShouldSkipHop() != FALSE) {
                 mStep = 10;
@@ -753,7 +753,7 @@ void Pokemon::UpdateOrbitingEffectState(Vec3 *velocity) {
                 sine = LookupSin(angle);
                 effectPosition.x += -(sine * 0x3000) >> 12;
                 s32 absAngle = angle < 0 ? -angle : angle;
-                effectPosition.z += -(gSinCosTable[(((absAngle << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * 0x1800) >> 12;
+                effectPosition.z += FROM_FIXED12(-(gSinCosTable[RADIANS_SIN_COS_INDEX(absAngle) + 1] * 0x1800));
                 SetEffectPos(&mStateEffect, &effectPosition);
                 mStateExtraValue = WrapRadians(angle + 0x359);
                 mHeading = mStateExtraValue;

@@ -352,27 +352,27 @@ void SetYakumonoAction(Yakumono *yakumono, s32 actionId) {
         SetYakumonoObjDesc(yakumono, 18);
     } else if (actionId == 8) {
         yakumono->mFacingMode = 4;
-        yakumono->SetHeading(0x1922);
+        yakumono->SetHeading(RADIANS_QUARTER_TURN);
         SetYakumonoObjDesc(yakumono, 0);
     } else if (actionId == 9) {
         yakumono->mFacingMode = 4;
-        yakumono->SetHeading(-6434);
+        yakumono->SetHeading(-RADIANS_QUARTER_TURN);
         SetYakumonoObjDesc(yakumono, 0);
     } else if (actionId == 11) {
         yakumono->mFacingMode = 4;
-        yakumono->SetHeading(0x1922);
+        yakumono->SetHeading(RADIANS_QUARTER_TURN);
         SetYakumonoObjDesc(yakumono, 9);
     } else if (actionId == 12) {
         yakumono->mFacingMode = 4;
-        yakumono->SetHeading(-6434);
+        yakumono->SetHeading(-RADIANS_QUARTER_TURN);
         SetYakumonoObjDesc(yakumono, 9);
     } else if (actionId == 13) {
         yakumono->mFacingMode = 4;
-        yakumono->SetHeading(0x1922);
+        yakumono->SetHeading(RADIANS_QUARTER_TURN);
         SetYakumonoObjDesc(yakumono, 10);
     } else if (actionId == 14) {
         yakumono->mFacingMode = 4;
-        yakumono->SetHeading(-6434);
+        yakumono->SetHeading(-RADIANS_QUARTER_TURN);
         SetYakumonoObjDesc(yakumono, 10);
     } else if (actionId == 15) {
         SetYakumonoObjDesc(yakumono, 11);

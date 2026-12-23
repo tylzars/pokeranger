@@ -4,31 +4,30 @@
 
 extern s16 gSinCosTable[];
 
+#define SIN_OF_ANGLE(angle) gSinCosTable[((angle) >> 4) * 2]
+#define COS_OF_ANGLE(angle) gSinCosTable[((angle) >> 4) * 2 + 1]
+#define RADIANS_SIN_COS_INDEX(angle) (((((angle) << 16) / RADIANS_FULL_TURN & 0xffff) >> 4) * 2)
+
 inline s32 LookupSin(s32 angle) {
     if (angle >= 0) {
-        return gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
+        return gSinCosTable[RADIANS_SIN_COS_INDEX(angle)];
     }
-    return -gSinCosTable[(((-angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
+    return -gSinCosTable[RADIANS_SIN_COS_INDEX(-angle)];
 }
 
 inline s32 LookupCos(s32 angle) {
     if (angle < 0) {
         angle = -angle;
     }
-    return gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
+    return gSinCosTable[RADIANS_SIN_COS_INDEX(angle) + 1];
 }
 
 static inline void MoveAlongHeading(Vec3 *position, int step, int heading) {
     s32 trig;
-    s32 index;
 
     trig = LookupSin(heading);
     position->x = position->x + (-(step * trig) >> 12);
-    if (heading < 0) {
-        heading = -heading;
-    }
-    index = (((heading << 16) / 0x6488) & 0xffff) >> 4;
-    trig = gSinCosTable[(index << 1) + 1];
+    trig = LookupCos(heading);
     position->z = position->z + (-(step * trig) >> 12);
 }
 

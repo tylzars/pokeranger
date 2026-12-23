@@ -66,7 +66,7 @@ u16 Pokemon::AdvanceWalkMove(Vec3 *move, s32 speed) {
             turnStep = -turnStep;
         }
         // Near the target but facing well away from it, it stands still while it turns.
-        if (turnStep >= 0xc91) {
+        if (turnStep >= RADIANS_EIGHTH_TURN) {
             move->z = 0;
             move->x = move->z;
         }

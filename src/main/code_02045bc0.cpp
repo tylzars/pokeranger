@@ -207,18 +207,18 @@ BOOL GetScreenPointAhead(s32 partyIndex, ScreenPoint *outPoint, s32 distance) {
     // The heading is snapped to the nearest of eight directions.
     heading = character->GetHeading();
     if (heading < 0) {
-        heading += 0x6488;
+        heading += RADIANS_FULL_TURN;
     }
     if (heading < 0x648) {
         snapped = 0;
     } else if (heading < 0x12d9) {
-        snapped = 0xc91;
+        snapped = RADIANS_EIGHTH_TURN;
     } else if (heading < 0x1f6a) {
-        snapped = 0x1922;
+        snapped = RADIANS_QUARTER_TURN;
     } else if (heading < 0x2bfb) {
         snapped = 0x25b3;
     } else if (heading < 0x388c) {
-        snapped = 0x3244;
+        snapped = RADIANS_HALF_TURN;
     } else if (heading < 0x451d) {
         snapped = 0x3ed5;
     } else if (heading < 0x51ae) {

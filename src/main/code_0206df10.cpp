@@ -34,7 +34,7 @@ void SetEffectSteerDirection(EffectControl *effect, Vec3 *direction, s32 turns) 
     effect->mSteerDirection.z = direction->z;
     effect->mSteerDirection.y = 0;
     VEC_Normalize(&effect->mSteerDirection, &effect->mSteerDirection);
-    effect->mTurnPerFrame = MUL_FIXED12_ROUNDED(turns, 0x6488);
+    effect->mTurnPerFrame = MUL_FIXED12_ROUNDED(turns, RADIANS_FULL_TURN);
 }
 
 static inline s32 MulByInverseLength(s32 dot, s32 inverse) {
@@ -72,9 +72,9 @@ void AdvanceEffectSteering(EffectControl *effect) {
                 }
             } else {
                 if (dot <= -0x1000) {
-                    turnOrRatio = 0x3244;
+                    turnOrRatio = RADIANS_HALF_TURN;
                 } else {
-                    turnOrRatio = 0x3244 - LookupArcCos(-dot >> 2);
+                    turnOrRatio = RADIANS_HALF_TURN - LookupArcCos(-dot >> 2);
                 }
             }
             if (turnOrRatio > effect->mTurnPerFrame) {

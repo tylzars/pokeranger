@@ -232,7 +232,7 @@ void Player::EnterDropWaitState() {
     mHitAreaEnabled = FALSE;
     SetCharacterTurnEnabled(this, FALSE);
     mTerrainEnabled = FALSE;
-    SetCharacterHeading(this, 0x3244);
+    SetCharacterHeading(this, RADIANS_HALF_TURN);
 }
 
 void Player::EnterDropFallState() {
@@ -244,7 +244,7 @@ void Player::EnterDropFallState() {
     SetCharacterTurnEnabled(this, FALSE);
     mTerrainEnabled = FALSE;
     mVerticalVelocity = 0;
-    SetCharacterHeading(this, 0x3244);
+    SetCharacterHeading(this, RADIANS_HALF_TURN);
 }
 
 void Player::EnterDropLandState(s32 waitFrames) {
@@ -256,7 +256,7 @@ void Player::EnterDropLandState(s32 waitFrames) {
     SetCharacterTurnEnabled(this, FALSE);
     mTerrainEnabled = TRUE;
     mLandingFrameCount = waitFrames;
-    SetCharacterHeading(this, 0x3244);
+    SetCharacterHeading(this, RADIANS_HALF_TURN);
 }
 
 void Player::EnterFallHideState() {
@@ -302,7 +302,7 @@ void Player::EnterStandFaceDownState() {
     mHitAreaEnabled = FALSE;
     mTerrainEnabled = TRUE;
     SetCharacterTurnEnabled(this, FALSE);
-    SetCharacterHeading(this, 0x3244);
+    SetCharacterHeading(this, RADIANS_HALF_TURN);
 }
 
 void Player::EnterRideSpinState() {

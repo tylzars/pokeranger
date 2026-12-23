@@ -206,10 +206,10 @@ void SteerToFollowPosition(PlayerPad *control, Player *follower, s32 partyIndex,
     }
     heading = FX_Atan2(-toTarget.x, -toTarget.z);
     turn = heading - follower->GetHeading();
-    if (turn > 0x3244) {
-        turn = turn - 0x6488;
-    } else if (turn < -0x3244) {
-        turn = turn + 0x6488;
+    if (turn > RADIANS_HALF_TURN) {
+        turn = turn - RADIANS_FULL_TURN;
+    } else if (turn < -RADIANS_HALF_TURN) {
+        turn = turn + RADIANS_FULL_TURN;
     }
     if (control->mFollowMoving == 0) {
         control->mMoveX = 0;
@@ -218,7 +218,7 @@ void SteerToFollowPosition(PlayerPad *control, Player *follower, s32 partyIndex,
         if (turn < 0) {
             turn = -turn;
         }
-        if (turn > 0x1922) {
+        if (turn > RADIANS_QUARTER_TURN) {
             ResizeVec(&toTarget, 0x2aa);
             control->mMoveX = toTarget.x;
             control->mMoveY = -toTarget.z;

@@ -221,7 +221,7 @@ void Yakumono::UpdateCurrentState() {
                     pokemonParams.mKind = 0;
                     pokemonParams.mPokemonFlags = 0;
                     pokemonParams.mPosition = spawnPosition;
-                    pokemonParams.mHeading = 0x3244;
+                    pokemonParams.mHeading = RADIANS_HALF_TURN;
                     pokemonParams.mSpawnMapId = mSpawnMapId;
                     pokemonParams.mSpawnId = spawnId;
                     pokemonParams.mPartyIndex = 1;

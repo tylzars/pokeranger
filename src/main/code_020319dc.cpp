@@ -29,37 +29,28 @@ void Pokemon::UpdateRetreatState(Vec3 *move) {
             SpawnNoticeEffect();
             if (mKind == 0) {
 
-                s16 *sineTable = gSinCosTable;
                 for (; i < 4; i++) {
                     switch (i) {
                         case 0:
                             angle = GetPlayerHeading();
-                            heading = WrapRadians(angle + 0x3244 + MapRandomSigned(0xc91));
+                            heading = WrapRadians(angle + RADIANS_HALF_TURN + MapRandomSigned(RADIANS_EIGHTH_TURN));
                             break;
                         case 1:
                             heading = WrapRadians(GetPlayerHeading() + 0x4b66);
                             break;
                         case 2:
-                            heading = WrapRadians(GetPlayerHeading() + 0x1922);
+                            heading = WrapRadians(GetPlayerHeading() + RADIANS_QUARTER_TURN);
                             break;
                         case 3:
                             angle = GetPlayerHeading();
-                            heading = WrapRadians(angle + 0x3244 + MapRandomSigned(0x1922));
+                            heading = WrapRadians(angle + RADIANS_HALF_TURN + MapRandomSigned(RADIANS_QUARTER_TURN));
                             break;
                     }
                     goal = *GetPlayerPosition();
                     length = (GetNearDistance() >> 9) * 2;
-                    if (heading >= 0) {
-                        sine = sineTable[(((heading << 16) / 0x6488 & 0xffff) >> 4) * 2];
-                    } else {
-                        sine = -sineTable[(((-heading << 16) / 0x6488 & 0xffff) >> 4) * 2];
-                    }
+                    sine = LookupSin(heading);
                     goal.x = goal.x - ((length * sine) >> 3);
-                    angle = heading;
-                    if (angle < 0) {
-                        angle = -angle;
-                    }
-                    goal.z = goal.z - ((length * sineTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1]) >> 3);
+                    goal.z = goal.z - ((length * LookupCos(heading)) >> 3);
                     mTarget.x = goal.x;
                     mTarget.y = goal.y;
                     mTarget.z = goal.z;
@@ -84,7 +75,7 @@ void Pokemon::UpdateRetreatState(Vec3 *move) {
                     mTarget.y = targetPos.y;
                     mTarget.z = targetPos.z;
                     angle = GetTargetHeading();
-                    heading = WrapRadians(angle + 0x3244 + MapRandomSigned(0xc91));
+                    heading = WrapRadians(angle + RADIANS_HALF_TURN + MapRandomSigned(RADIANS_EIGHTH_TURN));
                     target = &mTarget;
                     goal = *target;
                     length = (GetFarDistance() >> 9) * 2 / 8;
@@ -135,11 +126,11 @@ void Pokemon::UpdateRetreatState(Vec3 *move) {
                 }
             }
             if (AdvanceMove(move, GetRunSpeed()) != 0 || i != 0) {
-                mTurnHeading = WrapRadians(mTurnHeading + 0x3244);
+                mTurnHeading = WrapRadians(mTurnHeading + RADIANS_HALF_TURN);
                 mStep = 3;
             } else if (mStateTimer == 0) {
                 if (mFlying != 0 || GetPosition()->y == 0) {
-                    mTurnHeading = WrapRadians(mTurnHeading + 0x3244);
+                    mTurnHeading = WrapRadians(mTurnHeading + RADIANS_HALF_TURN);
                     mStep = 3;
                 }
             }
@@ -161,7 +152,7 @@ void Pokemon::UpdateRetreatState(Vec3 *move) {
             }
             break;
         case 10:
-            heading = WrapRadians(mTurnHeading + 0x3244);
+            heading = WrapRadians(mTurnHeading + RADIANS_HALF_TURN);
             TurnTowardHeading(heading);
             angle = ComputeTurnStep(mHeading, heading, 0x3243);
             if (angle < 0) {
@@ -176,7 +167,7 @@ void Pokemon::UpdateRetreatState(Vec3 *move) {
         case 11:
             AdvanceMove(move, GetRunSpeed());
             if (IsAnimEnding(&mAnim, mData) != FALSE) {
-                heading = WrapRadians(mHeading + 0x3244);
+                heading = WrapRadians(mHeading + RADIANS_HALF_TURN);
                 mHeading = heading;
                 SetState(POKEMON_STATE_DECIDE);
             }

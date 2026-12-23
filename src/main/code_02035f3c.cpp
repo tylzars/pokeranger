@@ -74,7 +74,7 @@ void Pokemon::UpdateHiddenWaitState(Vec3 *velocity) {
                 mFgmHandle[0].Play(SE_FALL);
                 SetState(POKEMON_STATE_FALL);
             } else {
-                s32 angle = WrapRadians(GetPlayerHeading() + 0x3244);
+                s32 angle = WrapRadians(GetPlayerHeading() + RADIANS_HALF_TURN);
                 Vec3 targetPoint = *GetPosition();
                 targetPoint.x = targetPoint.x - LookupSin(angle);
                 targetPoint.z = targetPoint.z - LookupCos(angle);

@@ -285,7 +285,7 @@ void Player::SetupMoveParams() {
     mCollisionMask.mCollision = 6;
     if (rideKind == 1) {
         // The table values are in degrees, pixels and seconds; these become per-frame values.
-        mBaseTurnPerFrame = (mPlayerParams->mDodoTurnDegrees * 0x6488 / 0x168) / 0x3c;
+        mBaseTurnPerFrame = (mPlayerParams->mDodoTurnDegrees * RADIANS_FULL_TURN / 0x168) / 0x3c;
         mSpeedEaseLimit = (mPlayerParams->mDodoSpeedEaseLimit << 9) / 0x3c;
         mWalkAccel = (mPlayerParams->mDodoWalkAccel << 9) / 0xe10;
         mWalkDecel = (mPlayerParams->mDodoWalkDecel << 9) / 0xe10;
@@ -297,7 +297,7 @@ void Player::SetupMoveParams() {
         SetRadius(mPlayerParams->mDodoProbeRadius << 9);
         mBodyRadius = mPlayerParams->mDodoBodyRadius << 9;
     } else if (rideKind == 2) {
-        mBaseTurnPerFrame = (mPlayerParams->mDodorioTurnDegrees * 0x6488 / 0x168) / 0x3c;
+        mBaseTurnPerFrame = (mPlayerParams->mDodorioTurnDegrees * RADIANS_FULL_TURN / 0x168) / 0x3c;
         mSpeedEaseLimit = (mPlayerParams->mDodorioSpeedEaseLimit << 9) / 0x3c;
         mWalkAccel = (mPlayerParams->mDodorioWalkAccel << 9) / 0xe10;
         mWalkDecel = (mPlayerParams->mDodorioWalkDecel << 9) / 0xe10;
@@ -309,7 +309,7 @@ void Player::SetupMoveParams() {
         SetRadius(mPlayerParams->mDodorioProbeRadius << 9);
         mBodyRadius = mPlayerParams->mDodorioBodyRadius << 9;
     } else if (rideKind == 3) {
-        mBaseTurnPerFrame = (mPlayerParams->mLaplaceTurnDegrees * 0x6488 / 0x168) / 0x3c;
+        mBaseTurnPerFrame = (mPlayerParams->mLaplaceTurnDegrees * RADIANS_FULL_TURN / 0x168) / 0x3c;
         mSpeedEaseLimit = (mPlayerParams->mLaplaceSpeedEaseLimit << 9) / 0x3c;
         mWalkAccel = (mPlayerParams->mLaplaceWalkAccel << 9) / 0xe10;
         mWalkDecel = (mPlayerParams->mLaplaceWalkDecel << 9) / 0xe10;
@@ -333,7 +333,7 @@ void Player::SetupMoveParams() {
         SetRadius(mPlayerParams->mRide4ProbeRadius << 9);
         mBodyRadius = mPlayerParams->mRide4BodyRadius << 9;
     } else {
-        mBaseTurnPerFrame = (mPlayerParams->mTurnDegrees * 0x6488 / 0x168) / 0x3c;
+        mBaseTurnPerFrame = (mPlayerParams->mTurnDegrees * RADIANS_FULL_TURN / 0x168) / 0x3c;
         mSpeedEaseLimit = (mPlayerParams->mSpeedEaseLimit << 9) / 0x3c;
         mWalkAccel = (mPlayerParams->mWalkAccel << 9) / 0xe10;
         mWalkDecel = (mPlayerParams->mWalkDecel << 9) / 0xe10;
@@ -1263,13 +1263,13 @@ BOOL Player::FindFreeSpotBelow(Vec3 *spot) {
 
 // Faces down the screen and stops the move input from turning the player, for a ladder.
 s32 Player::FaceDownAndDisableTurn() {
-    SetHeading(0x3244);
+    SetHeading(RADIANS_HALF_TURN);
     SetCharacterTurnEnabled(this, 0);
     return TRUE;
 }
 
 s32 Player::FaceDownAndEnableTurn() {
-    SetHeading(0x3244);
+    SetHeading(RADIANS_HALF_TURN);
     SetCharacterTurnEnabled(this, 1);
     mAutoRunVelocityZ = 0;
     return TRUE;
@@ -1283,68 +1283,68 @@ BOOL Player::TryStartJump() {
         cellFlags = mCollisionBits;
         // Each direction has two cell flags, one for each of the two kinds of jump.
         if (cellFlags & 0x100) {
-            angleDiff = WrapPlayerHeading(0x3244 - GetHeading());
+            angleDiff = WrapPlayerHeading(RADIANS_HALF_TURN - GetHeading());
             if (angleDiff < 0) {
                 angleDiff = -angleDiff;
             }
             if (angleDiff < mPlayerParams->mJumpData[0].mAngleLimit * 7 && GetCharacterMoveY(this) < -0x2aa &&
                 SetupJump(0, 1, 0) != FALSE) {
-                SetHeading(0x3244);
+                SetHeading(RADIANS_HALF_TURN);
                 EnterJumpStartState();
                 return TRUE;
             }
         } else if (cellFlags & 0x400) {
-            angleDiff = WrapPlayerHeading(-0x1922 - GetHeading());
+            angleDiff = WrapPlayerHeading(-RADIANS_QUARTER_TURN - GetHeading());
             if (angleDiff < 0) {
                 angleDiff = -angleDiff;
             }
             if (angleDiff < mPlayerParams->mJumpData[0].mAngleLimit * 7 && GetCharacterMoveX(this) > 0x2aa &&
                 SetupJump(1, 0, 0) != FALSE) {
-                SetHeading(-0x1922);
+                SetHeading(-RADIANS_QUARTER_TURN);
                 EnterJumpStartState();
                 return TRUE;
             }
         } else if (cellFlags & 0x200) {
-            angleDiff = WrapPlayerHeading(0x1922 - GetHeading());
+            angleDiff = WrapPlayerHeading(RADIANS_QUARTER_TURN - GetHeading());
             if (angleDiff < 0) {
                 angleDiff = -angleDiff;
             }
             if (angleDiff < mPlayerParams->mJumpData[0].mAngleLimit * 7 && GetCharacterMoveX(this) < -0x2aa &&
                 SetupJump(-1, 0, 0) != FALSE) {
-                SetHeading(0x1922);
+                SetHeading(RADIANS_QUARTER_TURN);
                 EnterJumpStartState();
                 return TRUE;
             }
         } else if (cellFlags & 0x800) {
-            angleDiff = WrapPlayerHeading(0x3244 - GetHeading());
+            angleDiff = WrapPlayerHeading(RADIANS_HALF_TURN - GetHeading());
             if (angleDiff < 0) {
                 angleDiff = -angleDiff;
             }
             if (angleDiff < mPlayerParams->mJumpData[1].mAngleLimit * 7 && GetCharacterMoveY(this) < -0x2aa &&
                 SetupJump(0, 1, 1) != FALSE) {
-                SetHeading(0x3244);
+                SetHeading(RADIANS_HALF_TURN);
                 EnterJumpStartState();
                 return TRUE;
             }
         } else if (cellFlags & 0x2000) {
-            angleDiff = WrapPlayerHeading(-0x1922 - GetHeading());
+            angleDiff = WrapPlayerHeading(-RADIANS_QUARTER_TURN - GetHeading());
             if (angleDiff < 0) {
                 angleDiff = -angleDiff;
             }
             if (angleDiff < mPlayerParams->mJumpData[1].mAngleLimit * 7 && GetCharacterMoveX(this) > 0x2aa &&
                 SetupJump(1, 0, 1) != FALSE) {
-                SetHeading(-0x1922);
+                SetHeading(-RADIANS_QUARTER_TURN);
                 EnterJumpStartState();
                 return TRUE;
             }
         } else if (cellFlags & 0x1000) {
-            angleDiff = WrapPlayerHeading(0x1922 - GetHeading());
+            angleDiff = WrapPlayerHeading(RADIANS_QUARTER_TURN - GetHeading());
             if (angleDiff < 0) {
                 angleDiff = -angleDiff;
             }
             if (angleDiff < mPlayerParams->mJumpData[1].mAngleLimit * 7 && GetCharacterMoveX(this) < -0x2aa &&
                 SetupJump(-1, 0, 1) != FALSE) {
-                SetHeading(0x1922);
+                SetHeading(RADIANS_QUARTER_TURN);
                 EnterJumpStartState();
                 return TRUE;
             }
@@ -1355,23 +1355,23 @@ BOOL Player::TryStartJump() {
 
 BOOL Player::TryJumpDown() {
     if (mTerrainEnabled != 0 && mState != PLAYER_STATE_LANDING && (mCollisionBits & 0x20)) {
-        s32 angleDiff = 0x3244 - GetHeading();
-        if (angleDiff > 0x3244) {
-            angleDiff -= ((angleDiff + 0x3244) / 0x6488) * 0x6488;
-        } else if (angleDiff < -0x3244) {
+        s32 angleDiff = RADIANS_HALF_TURN - GetHeading();
+        if (angleDiff > RADIANS_HALF_TURN) {
+            angleDiff -= ((angleDiff + RADIANS_HALF_TURN) / RADIANS_FULL_TURN) * RADIANS_FULL_TURN;
+        } else if (angleDiff < -RADIANS_HALF_TURN) {
             s32 magnitude;
             if (angleDiff < 0) {
                 magnitude = -angleDiff;
             } else {
                 magnitude = angleDiff;
             }
-            angleDiff += ((magnitude + 0x3244) / 0x6488) * 0x6488;
+            angleDiff += ((magnitude + RADIANS_HALF_TURN) / RADIANS_FULL_TURN) * RADIANS_FULL_TURN;
         }
         if (angleDiff < 0) {
             angleDiff = -angleDiff;
         }
         if (angleDiff < 210 && GetCharacterMoveY(this) < -682 && SetupJumpDown() != FALSE) {
-            SetHeading(0x3244);
+            SetHeading(RADIANS_HALF_TURN);
             EnterJumpDownState();
             return TRUE;
         }
@@ -1990,7 +1990,7 @@ void Player::EnterLadderDownWaitState() {
     ResetStateFields();
     mHitAreaEnabled = 1;
     mTerrainEnabled = 1;
-    SetCharacterHeading(this, 0x3244);
+    SetCharacterHeading(this, RADIANS_HALF_TURN);
     SetCharacterTurnEnabled(this, 0);
 }
 

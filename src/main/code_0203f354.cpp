@@ -124,21 +124,10 @@ BOOL Pokemon::TryStartActionState() {
                     s32 y = position->y;
                     s32 z = position->z;
                     s32 distance = GetIdleActionValue() << 9;
-                    s32 angleIndex;
                     s32 sine;
-                    if (state >= 0) {
-                        angleIndex = ((state << 16) / 0x6488) & 0xffff;
-                        sine = gSinCosTable[(angleIndex >> 4) * 2];
-                    } else {
-                        angleIndex = ((-state << 16) / 0x6488) & 0xffff;
-                        sine = -gSinCosTable[(angleIndex >> 4) * 2];
-                    }
+                    sine = LookupSin(state);
                     x += -(distance * sine) >> 12;
-                    if (state < 0) {
-                        state = -state;
-                    }
-                    angleIndex = ((state << 16) / 0x6488) & 0xffff;
-                    distance *= gSinCosTable[(angleIndex >> 4) * 2 + 1];
+                    distance *= LookupCos(state);
                     z += -distance >> 12;
                     mTarget.x = x;
                     mTarget.y = y;

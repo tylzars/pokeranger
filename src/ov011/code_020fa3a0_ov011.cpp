@@ -271,7 +271,7 @@ void ModeTravel::DrawMode() {
             SetObjParked(&mPlayerObj, FALSE);
             playerX = (s32) ((240 - (frame - TRAVEL_PLAYER_FRAME)) << 9) / 240;
             SetObjPosition(&mPlayerObj, playerX - 128,
-                           gSinCosTable[((((s32) (mElapsedFrames * 100) & 0xffff) >> 4) * 2)] / 0x400 + 100);
+                           SIN_OF_ANGLE((s32) (mElapsedFrames * 100) & 0xffff) / 0x400 + 100);
         } else {
             SetObjParked(&mPlayerObj, TRUE);
         }

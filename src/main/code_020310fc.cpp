@@ -117,7 +117,7 @@ void Pokemon::UpdateReturnHomeState(Vec3 *velocity) {
                 mStep = 10;
             } else if (result != 0) {
                 // Blocked: turn about and give up.
-                mTurnHeading = WrapRadians(mTurnHeading + 0x3244);
+                mTurnHeading = WrapRadians(mTurnHeading + RADIANS_HALF_TURN);
                 mStep = 3;
             }
             break;
@@ -178,8 +178,7 @@ void Pokemon::UpdateFollowLeaderState(Vec3 *velocity) {
             mStep = 1;
         case 1:
             SetMoveAnimation();
-            if (IsCharacterHandleValid(&mOtherObject) != FALSE &&
-                mOtherObject.GetPokemon()->mLeadsGroup != 0) {
+            if (IsCharacterHandleValid(&mOtherObject) != FALSE && mOtherObject.GetPokemon()->mLeadsGroup != 0) {
                 if (mStateTimer == 0) {
                     mStateTimer = 120;
                     Vec3 point = *GetCharacterHandlePosition(&mOtherObject);
@@ -200,8 +199,7 @@ void Pokemon::UpdateFollowLeaderState(Vec3 *velocity) {
             break;
         case 2:
             SetAnimation(0);
-            if (IsCharacterHandleValid(&mOtherObject) != FALSE &&
-                mOtherObject.GetPokemon()->mLeadsGroup != 0) {
+            if (IsCharacterHandleValid(&mOtherObject) != FALSE && mOtherObject.GetPokemon()->mLeadsGroup != 0) {
                 Vec3 point2 = *GetCharacterHandlePosition(&mOtherObject);
                 position = GetPosition();
                 if (ComputeLength2D(position->x - point2.x, GetPosition()->z - point2.z) > spacing) {

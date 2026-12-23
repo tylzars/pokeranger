@@ -124,15 +124,15 @@ static inline BOOL IsHeadingAlongArrow(MapArrow *arrow, s32 heading, s32 angleZe
             break;
 
         case MAP_ARROW_POS_Z:
-            angle = -0x3244;
+            angle = -RADIANS_HALF_TURN;
             break;
 
         case MAP_ARROW_NEG_X:
-            angle = -0x1922;
+            angle = -RADIANS_QUARTER_TURN;
             break;
 
         case MAP_ARROW_POS_X:
-            angle = 0x1922;
+            angle = RADIANS_QUARTER_TURN;
             break;
 
         default:
@@ -140,15 +140,15 @@ static inline BOOL IsHeadingAlongArrow(MapArrow *arrow, s32 heading, s32 angleZe
     }
 
     delta = angle - heading;
-    if (delta > 0x3244) {
-        delta -= (delta + 0x3244) / 0x6488 * 0x6488;
-    } else if (delta < -0x3244) {
-        delta += (((delta < 0) ? (-delta) : (delta)) + 0x3244) / 0x6488 * 0x6488;
+    if (delta > RADIANS_HALF_TURN) {
+        delta -= (delta + RADIANS_HALF_TURN) / RADIANS_FULL_TURN * RADIANS_FULL_TURN;
+    } else if (delta < -RADIANS_HALF_TURN) {
+        delta += (((delta < 0) ? (-delta) : (delta)) + RADIANS_HALF_TURN) / RADIANS_FULL_TURN * RADIANS_FULL_TURN;
     }
     if (delta < 0) {
         delta = -delta;
     }
-    if (delta < 0xc91) {
+    if (delta < RADIANS_EIGHTH_TURN) {
         return TRUE;
     }
     return turnedAway;

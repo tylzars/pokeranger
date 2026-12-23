@@ -47,16 +47,16 @@
 #include "main/code_02047210.h"
 #include "main/code_020b7ce0.h"
 
-s32 gFacingHeadings[4] = {9651, 3217, -3217, -9651};
+s32 gFacingHeadings[4] = {9651, RADIANS_EIGHTH_TURN, -RADIANS_EIGHTH_TURN, -9651};
 
 int GetPokemonHeadingQuadrant(int heading) {
-    if (heading <= -6434) {
+    if (heading <= -RADIANS_QUARTER_TURN) {
         return 3;
     }
     if (heading < 0) {
         return 2;
     }
-    if (heading < 6434) {
+    if (heading < RADIANS_QUARTER_TURN) {
         return 1;
     }
     return 0;
@@ -72,7 +72,7 @@ Vec3 GetAngleVector(s32 angle) {
     s32 sine;
     s32 cosine;
 
-    cosine = gSinCosTable[((((((angle < 0) ? -angle : angle) << 16) / 0x6488) & 0xffff) >> 4 << 1) + 1];
+    cosine = gSinCosTable[RADIANS_SIN_COS_INDEX((angle < 0) ? -angle : angle) + 1];
     sine = LookupSin(angle);
     SetVec(&direction, -sine, 0, -cosine);
     return direction;
@@ -82,38 +82,38 @@ Vec3 GetAngleVector(s32 angle) {
 int ComputeTurnStep(int fromAngle, int toAngle, int maxStep) {
     s32 difference;
 
-    if (((fromAngle < 0) ? -fromAngle : fromAngle) >= 0x6488) {
-        fromAngle = fromAngle % 0x6488;
+    if (((fromAngle < 0) ? -fromAngle : fromAngle) >= RADIANS_FULL_TURN) {
+        fromAngle = fromAngle % RADIANS_FULL_TURN;
     }
-    if (((toAngle < 0) ? -toAngle : toAngle) >= 0x6488) {
-        toAngle = toAngle % 0x6488;
+    if (((toAngle < 0) ? -toAngle : toAngle) >= RADIANS_FULL_TURN) {
+        toAngle = toAngle % RADIANS_FULL_TURN;
     }
     if (fromAngle < 0) {
-        fromAngle += 0x6488;
+        fromAngle += RADIANS_FULL_TURN;
     }
     if (toAngle < 0) {
-        toAngle += 0x6488;
+        toAngle += RADIANS_FULL_TURN;
     }
     difference = toAngle - fromAngle;
     if (difference >= 0) {
-        if (difference < 0x3244) {
+        if (difference < RADIANS_HALF_TURN) {
             if (maxStep > difference) {
                 maxStep = difference;
             }
         } else {
-            difference = 0x6488 - difference;
+            difference = RADIANS_FULL_TURN - difference;
             if (maxStep > difference) {
                 maxStep = difference;
             }
             maxStep = -maxStep;
         }
-    } else if (difference > -0x3244) {
+    } else if (difference > -RADIANS_HALF_TURN) {
         maxStep = -maxStep;
         if (maxStep < difference) {
             maxStep = difference;
         }
     } else {
-        difference = -0x6488 - difference;
+        difference = -RADIANS_FULL_TURN - difference;
         if (-maxStep < difference) {
             maxStep = -difference;
         }
@@ -837,7 +837,7 @@ void Pokemon::StartJumpAheadState(s32 angle) {
     if (angle < 0) {
         angle = -angle;
     }
-    aheadZ = selfZ - ((const s16 *) gSinCosTable)[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
+    aheadZ = selfZ - ((const s16 *) gSinCosTable)[RADIANS_SIN_COS_INDEX(angle) + 1];
     mTarget.x = aheadX;
     mTarget.y = aheadY;
     mTarget.z = aheadZ;

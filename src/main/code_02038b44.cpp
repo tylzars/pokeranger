@@ -151,7 +151,7 @@ u16 Pokemon::AdvanceSteadyHeightMove(Vec3 *move, s32 speed) {
         if (turnStep < 0) {
             turnStep = -turnStep;
         }
-        if (turnStep >= 0xc91) {
+        if (turnStep >= RADIANS_EIGHTH_TURN) {
             move->x = move->z = 0;
         }
     }

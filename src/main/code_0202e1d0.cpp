@@ -152,31 +152,17 @@ void Pokemon::UpdateCirclingState(Vec3 *velocity) {
             speed = GetRunSpeed();
             heading = &mStateValue;
             *heading = WrapRadians(*heading - 428);
-            velocity->x =
-                velocity->x +
-                (-(speed * ((*heading >= 0) ? (gSinCosTable[(((*heading << 16) / 0x6488 & 0xffff) >> 4) * 2])
-                                            : (-gSinCosTable[(((-(*heading) << 16) / 0x6488 & 0xffff) >> 4) * 2]))) >>
-                 12);
-            angle = mStateValue;
-            if (angle < 0) {
-                angle = -angle;
-            }
-            velocity->z =
-                velocity->z + (-(speed * gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1]) >> 12);
+            velocity->x = velocity->x + FROM_FIXED12(-(speed * LookupSin(*heading)));
+            velocity->z = velocity->z + FROM_FIXED12(-(speed * LookupCos(mStateValue)));
             angle = mTurnHeading;
             if (angle >= 0) {
-                value = gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
+                value = gSinCosTable[RADIANS_SIN_COS_INDEX(angle)];
             } else {
-                value = -gSinCosTable[(((-angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
+                value = -gSinCosTable[RADIANS_SIN_COS_INDEX(-angle)];
             }
             speed = speed / 2;
-            velocity->x = velocity->x + (-(speed * value) >> 12);
-            angle = mTurnHeading;
-            if (angle < 0) {
-                angle = -angle;
-            }
-            velocity->z =
-                velocity->z + (-(speed * gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1]) >> 12);
+            velocity->x = velocity->x + FROM_FIXED12(-(speed * value));
+            velocity->z = velocity->z + FROM_FIXED12(-(speed * LookupCos(mTurnHeading)));
             if (mStateTimer == 0) {
                 SetAnimation(9);
                 mHitKind = 0;
@@ -282,7 +268,7 @@ void Pokemon::UpdateOutAndBackState(Vec3 *velocity) {
             mStep = 1;
             break;
         case 1:
-            direction = GetAngleVector(MapRandomSigned(12868));
+            direction = GetAngleVector(MapRandomSigned(RADIANS_HALF_TURN));
             SetVec(&target, mStateValue + direction.x * 6, 0, mStateExtraValue + direction.z * 6);
             mTarget.x = target.x;
             mTarget.y = target.y;
@@ -791,8 +777,8 @@ void Pokemon::UpdateSpawnFlanksState(Vec3 *velocity) {
         case 1:
             if (IsAnimEnding(&mAnim, mData) != FALSE) {
                 SetVec(&leftPoint, focusX - spacing, 0, focusZ);
-                spawned =
-                    SpawnPokemonFromCharacter(this, 82, &leftPoint, WrapRadians(GetPointHeading(&leftPoint) + 12868));
+                spawned = SpawnPokemonFromCharacter(this, 82, &leftPoint,
+                                                    WrapRadians(GetPointHeading(&leftPoint) + RADIANS_HALF_TURN));
                 if (spawned != NULL) {
                     spawned->PlaySpeciesStreamSound();
                     if ((mCharacterFlags & CHARACTER_FLAG_MAP_TINT3_DISABLED) != 0) {
@@ -809,8 +795,8 @@ void Pokemon::UpdateSpawnFlanksState(Vec3 *velocity) {
         case 2:
             if (mStateTimer == 0) {
                 SetVec(&rightPoint, focusX + spacing, 0, focusZ);
-                spawned =
-                    SpawnPokemonFromCharacter(this, 82, &rightPoint, WrapRadians(GetPointHeading(&rightPoint) + 12868));
+                spawned = SpawnPokemonFromCharacter(this, 82, &rightPoint,
+                                                    WrapRadians(GetPointHeading(&rightPoint) + RADIANS_HALF_TURN));
                 if (spawned != NULL) {
                     spawned->PlaySpeciesStreamSound();
                     if ((mCharacterFlags & CHARACTER_FLAG_MAP_TINT3_DISABLED) != 0) {

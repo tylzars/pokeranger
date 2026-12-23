@@ -191,7 +191,8 @@ void Pokemon::SpawnMoveKind11Effect(Vec3 *velocity) {
             if (velocity->x != 0 || velocity->z != 0) {
                 if (GetPosition()->y == 0) {
                     s32 angle = FX_Atan2(velocity->x, velocity->z);
-                    angle = WrapRadians(angle + (MapRandomBelow(2) != 0 ? 0x1922 : -0x1922));
+                    angle =
+                        WrapRadians(angle + (MapRandomBelow(2) != 0 ? RADIANS_QUARTER_TURN : -RADIANS_QUARTER_TURN));
                     s32 distance = MapRandomBelow(0x400);
                     Vec3 *source = GetPosition();
                     Vec3 position;
@@ -241,7 +242,7 @@ void Pokemon::SpawnMoveKind9Effect(Vec3 *velocity, int frames) {
     if (scatters != 0 && (frames & 7) == 0) {
         if (velocity->x != 0 || velocity->z != 0) {
             s32 angle = FX_Atan2(velocity->x, velocity->z);
-            angle = WrapRadians(angle + (MapRandomBelow(2) != 0 ? 0x1922 : -0x1922));
+            angle = WrapRadians(angle + (MapRandomBelow(2) != 0 ? RADIANS_QUARTER_TURN : -RADIANS_QUARTER_TURN));
             s32 distance = MapRandomBelow(0x800);
             Vec3 *source = GetPosition();
             Vec3 position;
@@ -369,7 +370,7 @@ void Pokemon::UpdateOrbitEffects() {
             position.x = posX;
             position.y = posY;
             position.z = posZ;
-            angle = WrapRadians(mOrbitAngle + slot * (0x6488 / mOrbitEffectCount));
+            angle = WrapRadians(mOrbitAngle + slot * (RADIANS_FULL_TURN / mOrbitEffectCount));
             s32 sine;
             sine = LookupSin(angle);
             position.x += -(sine * 0x3000) >> 12;

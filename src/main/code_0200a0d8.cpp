@@ -178,7 +178,7 @@ void Player::UpdateCurrentState() {
     }
     // Face the input direction at once, then restore the normal turn rate.
     if ((mCharacterFlags & CHARACTER_FLAG_ANIM_UPDATES) == 0 && inputLength > PLAYER_INPUT_MIN_LENGTH) {
-        mTurnPerFrame = 0x6488;
+        mTurnPerFrame = RADIANS_FULL_TURN;
         TurnCharacterTowardHeading(this, GetMoveInputHeading());
         mTurnPerFrame = mBaseTurnPerFrame;
     }
@@ -862,13 +862,13 @@ void Player::UpdateCurrentState() {
             heading = heading - value;
             SetCharacterHeading(this, heading);
             if (mStateFrames > 120) {
-                value = WrapPlayerHeading(heading - 0x3244);
+                value = WrapPlayerHeading(heading - RADIANS_HALF_TURN);
                 if (value < 0) {
                     value = -value;
                 }
-                if (value < 0xc91) {
+                if (value < RADIANS_EIGHTH_TURN) {
                     SetCharacterTurnEnabled(this, TRUE);
-                    SetCharacterHeading(this, 0x3244);
+                    SetCharacterHeading(this, RADIANS_HALF_TURN);
                     EnterRestState();
                 }
             }
@@ -975,10 +975,10 @@ void Player::UpdateCurrentState() {
                 } else {
                     value = value - 214;
                 }
-                if (value > 0x3244) {
-                    value = 0x3244;
-                } else if (value < -0x3244) {
-                    value = -0x3244;
+                if (value > RADIANS_HALF_TURN) {
+                    value = RADIANS_HALF_TURN;
+                } else if (value < -RADIANS_HALF_TURN) {
+                    value = -RADIANS_HALF_TURN;
                 }
             }
             SetCharacterHeading(this, value);

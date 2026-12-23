@@ -73,11 +73,11 @@ static WarningTitleIntro *gWarningTitleIntro;
 
 // Cosine and sine of an angle of 0x10000 per turn.
 s16 WarningTitleCos(s32 angle) {
-    return gSinCosTable[(((angle & 0xffff) >> 4) << 1) + 1];
+    return COS_OF_ANGLE(angle & 0xffff);
 }
 
 s16 WarningTitleSin(s32 angle) {
-    return gSinCosTable[((angle & 0xffff) >> 4) << 1];
+    return SIN_OF_ANGLE(angle & 0xffff);
 }
 
 // Copies texels and an optional palette in memory to the next free texture and palette VRAM.

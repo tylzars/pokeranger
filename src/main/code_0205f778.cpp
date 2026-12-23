@@ -769,7 +769,7 @@ void DrawMapWeatherPulseKiri(MapWeatherPulseKiri *kiri) {
     s32 tintAlpha;
 
     if (kiri->mLoaded != 0 && kiri->mFadeLevel > 0) {
-        swing = (0x1000 - gSinCosTable[((kiri->mPulseAngle >> 4) << 1) + 1]) >> 1;
+        swing = (0x1000 - COS_OF_ANGLE(kiri->mPulseAngle)) >> 1;
         alpha = gPulseKiriAlphaMax;
         if (swing > 0) {
             alpha = alpha - ((swing * (alpha - gPulseKiriAlphaMin)) >> 12);
@@ -936,7 +936,7 @@ void MapWeatherSmoke::Draw() {
     if (mFadeLevel <= 0) {
         return;
     }
-    cosine = gSinCosTable[((mPulseAngle >> 4) << 1) + 1];
+    cosine = COS_OF_ANGLE(mPulseAngle);
     blend = (0x1000 - cosine) >> 1;
     if (mPulses != 0) {
         if (blend > 0) {

@@ -421,7 +421,8 @@ static const s32 gScriptEffectIds[10] = {
     0x0, 0x77, 0x78, 0x79, 0x148, 0x7b, 0x7c, 0x7d, 0x7e, 0x7f,
 };
 
-static s32 gEightWayHeadings[8] = {0x0, 0xc91, 0x1922, 0x25b3, 0x3244, -0x25b3, -0x1922, -0xc91};
+static s32 gEightWayHeadings[8] = {0x0,     RADIANS_EIGHTH_TURN,   RADIANS_QUARTER_TURN, 0x25b3, RADIANS_HALF_TURN,
+                                   -0x25b3, -RADIANS_QUARTER_TURN, -RADIANS_EIGHTH_TURN};
 
 s32 GetSpeciesNo(s32 pokemonId) {
     return gPokemonDataTable->mEntries[pokemonId].mRecord->mSpeciesNo;
@@ -521,9 +522,9 @@ void SetPartyMembersFlag(s32 party, s32 enable) {
 // Eighth turns 0..8 to a signed angle
 s32 GetEighthTurnHeading(s32 eighth) {
     if (eighth <= 4) {
-        return eighth * 0xc91;
+        return eighth * RADIANS_EIGHTH_TURN;
     }
-    return (8 - eighth) * -0xc91;
+    return (8 - eighth) * -RADIANS_EIGHTH_TURN;
 }
 
 void ExecScriptThreadWrapper(ScriptThread *thread) {
@@ -1208,7 +1209,7 @@ s32 ScriptThread::ScriptTurnToHeading(s32) {
     Character *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
     if (character != NULL) {
         CharacterMgr *characterMgr = gCharacterMgr;
-        SetTurnControl(characterMgr, character, GetEighthTurnHeading(eighth), 0x6488);
+        SetTurnControl(characterMgr, character, GetEighthTurnHeading(eighth), RADIANS_FULL_TURN);
         character->mCharacterFlags = character->mCharacterFlags | CHARACTER_FLAG_ALWAYS_UPDATE;
     }
     return 3;
@@ -1219,7 +1220,7 @@ s32 ScriptThread::ScriptTurnToCharacter(s32) {
     Character *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
     Character *target = FindCharacter(gCharacterMgr, targetId);
     if (character != NULL && target != NULL) {
-        SetTurnToCharacterControl(gCharacterMgr, character, target, 0x6488);
+        SetTurnToCharacterControl(gCharacterMgr, character, target, RADIANS_FULL_TURN);
         character->mCharacterFlags = character->mCharacterFlags | CHARACTER_FLAG_ALWAYS_UPDATE;
     }
     return 3;
@@ -1230,7 +1231,7 @@ s32 ScriptThread::ScriptKeepTurnedToCharacter(s32) {
     Character *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
     Character *target = FindCharacter(gCharacterMgr, targetId);
     if (character != NULL && target != NULL) {
-        SetKeepTurnedControl(gCharacterMgr, character, target, 0x6488);
+        SetKeepTurnedControl(gCharacterMgr, character, target, RADIANS_FULL_TURN);
         character->mCharacterFlags = character->mCharacterFlags | CHARACTER_FLAG_ALWAYS_UPDATE;
     }
     return 3;
@@ -1279,7 +1280,7 @@ static inline ScreenPixel MakeScreenPixel(EnumInt y, s32 x) {
 s32 ScriptThread::ScriptWalkCharacterBack(s32) {
     Character *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
     if (character != NULL) {
-        s32 heading = character->GetHeading() + 0x3244;
+        s32 heading = character->GetHeading() + RADIANS_HALF_TURN;
         Vec3 direction;
         __clear(&direction, 12);
         s32 sine;
@@ -1614,7 +1615,7 @@ s32 ScriptThread::ScriptTurnPlayerToDirection(s32) {
     Character *player = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
     if (player != NULL) {
         CharacterMgr *mgr = gCharacterMgr;
-        SetTurnControl(mgr, player, GetEighthTurnHeading(direction), 0x6488);
+        SetTurnControl(mgr, player, GetEighthTurnHeading(direction), RADIANS_FULL_TURN);
         player->mCharacterFlags = player->mCharacterFlags | CHARACTER_FLAG_ALWAYS_UPDATE;
     }
     return 3;
@@ -1626,7 +1627,7 @@ s32 ScriptThread::ScriptTurnPlayerToNpc(s32) {
     CharacterMgr *mgr = gCharacterMgr;
     Character *npc = FindCharacter(mgr, FindKind2Character(mgr, npcId));
     if (player != NULL && npc != NULL) {
-        SetTurnToCharacterControl(gCharacterMgr, player, npc, 0x6488);
+        SetTurnToCharacterControl(gCharacterMgr, player, npc, RADIANS_FULL_TURN);
         player->mCharacterFlags = player->mCharacterFlags | CHARACTER_FLAG_ALWAYS_UPDATE;
     }
     return 3;
@@ -1642,7 +1643,7 @@ s32 ScriptThread::ScriptKeepPlayerTurnedToNpc(s32) {
     CharacterMgr *mgr = gCharacterMgr;
     Character *npc = FindCharacter(mgr, FindKind2Character(mgr, npcId));
     if (player != NULL && npc != NULL) {
-        SetKeepTurnedControl(gCharacterMgr, player, npc, 0x6488);
+        SetKeepTurnedControl(gCharacterMgr, player, npc, RADIANS_FULL_TURN);
         player->mCharacterFlags = player->mCharacterFlags | CHARACTER_FLAG_ALWAYS_UPDATE;
     }
     return 3;
@@ -1727,7 +1728,7 @@ s32 ScriptThread::ScriptWalkPlayerInDirection(s32) {
 s32 ScriptThread::ScriptWalkPlayerBack(s32) {
     Character *player = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
     if (player != NULL) {
-        s32 heading = player->GetHeading() + 0x3244;
+        s32 heading = player->GetHeading() + RADIANS_HALF_TURN;
         Vec3 backward;
         __clear(&backward, 12);
         s32 sine;
@@ -2346,7 +2347,7 @@ s32 ScriptThread::ScriptKeepPlayerTurnedToCharacter(s32) {
     Character *player = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
     Character *character = FindCharacter(gCharacterMgr, characterId);
     if (player != NULL && character != NULL) {
-        SetKeepTurnedControl(gCharacterMgr, player, character, 0x6488);
+        SetKeepTurnedControl(gCharacterMgr, player, character, RADIANS_FULL_TURN);
         player->mCharacterFlags = player->mCharacterFlags | CHARACTER_FLAG_ALWAYS_UPDATE;
     }
     return 3;
@@ -2740,8 +2741,8 @@ s32 ScriptThread::ScriptTurnToEachOther(s32) {
     Character *first = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
     Character *second = FindCharacter(gCharacterMgr, secondId);
     if (first != NULL && second != NULL) {
-        SetTurnToCharacterControl(gCharacterMgr, first, second, 0x6488);
-        SetTurnToCharacterControl(gCharacterMgr, second, first, 0x6488);
+        SetTurnToCharacterControl(gCharacterMgr, first, second, RADIANS_FULL_TURN);
+        SetTurnToCharacterControl(gCharacterMgr, second, first, RADIANS_FULL_TURN);
         first->mCharacterFlags = first->mCharacterFlags | CHARACTER_FLAG_ALWAYS_UPDATE;
         second->mCharacterFlags = second->mCharacterFlags | CHARACTER_FLAG_ALWAYS_UPDATE;
     }
@@ -5384,7 +5385,7 @@ void RequestListedCapture(ScriptMgr *mgr, s32 partyIndex, s32 captureMapId, s32 
             request.mPokemon.mEntries[i].mSpecies = entry & 0xffffff;
             request.mPokemon.mEntries[i].mHasCharacter = 0;
             SetCharacterHandle(&request.mPokemon.mEntries[i].mHandle, NULL);
-            request.mPokemon.mEntries[i].mHeading = 0x3244;
+            request.mPokemon.mEntries[i].mHeading = RADIANS_HALF_TURN;
             request.mPokemon.mEntries[i].mNotRemovable = 0;
         }
     }

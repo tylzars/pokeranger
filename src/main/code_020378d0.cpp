@@ -177,7 +177,7 @@ void Pokemon::UpdateRecordEffectState(Vec3 *move) {
                     if (mRepeatsEffect != 0 && mRepeatRemaining != 0) {
                         mRepeatRemaining = mRepeatRemaining - 1;
                         if (mRepeatRemaining != 0) {
-                            value = MapRandomBelow(2) != 0 ? 0x1922 : -0x1922;
+                            value = MapRandomBelow(2) != 0 ? RADIANS_QUARTER_TURN : -RADIANS_QUARTER_TURN;
                             mHeading = WrapRadians(value + mHeading);
                             FaceHeading();
                             SetState(POKEMON_STATE_RECORD_EFFECT);
@@ -187,7 +187,7 @@ void Pokemon::UpdateRecordEffectState(Vec3 *move) {
                     SetState(POKEMON_STATE_DECIDE);
                 }
             } else if (mKind == 2 && GetAnimation() == 3 && mRecord->mAttackParams->mEffectId == 4) {
-                const Vec3 &backward = GetAngleVector(WrapRadians(mEffectHeading + 0x3244));
+                const Vec3 &backward = GetAngleVector(WrapRadians(mEffectHeading + RADIANS_HALF_TURN));
                 Vec3 push;
                 Vec3 scaled;
                 Vec3 direction;

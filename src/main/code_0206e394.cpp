@@ -13,13 +13,13 @@ s16 GetVectorHeading(Vec3 *vector) {
 }
 
 u8 GetHeadingQuadrant(s32 heading) {
-    if (heading < -0x1922) {
+    if (heading < -RADIANS_QUARTER_TURN) {
         return 3;
     }
     if (heading < 0) {
         return 2;
     }
-    if (heading < 0x1922) {
+    if (heading < RADIANS_QUARTER_TURN) {
         return 1;
     }
     return 0;

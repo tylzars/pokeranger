@@ -144,9 +144,9 @@ void AdvanceEffectWave(EffectControl *effect) {
     offsetY = MUL_FIXED12_ROUNDED(wave, effect->mUnk_340);
     effect->mUnk_348 = effect->mUnk_348 + effect->mUnk_344;
     phase = effect->mUnk_348;
-    if (phase > 0x6488) {
+    if (phase > RADIANS_FULL_TURN) {
         SetupEffectWave(effect);
-        effect->mUnk_348 = phase - 0x6488;
+        effect->mUnk_348 = phase - RADIANS_FULL_TURN;
     }
     AdvanceEffectStraight(effect);
     effect->mBillboardPos.y += offsetY;
