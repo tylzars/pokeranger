@@ -4863,7 +4863,7 @@ s32 ScriptThread::ScriptExecTrial(s32) {
             Unk020346f0F *result = gModeMgr->GetTrialResult(mPartyIndex);
             if (result->mCleared != 0) {
                 mStack[++mStackTop] = 1;
-            } else if (result->mUnk_01 != 0) {
+            } else if (result->mEndRequested != 0) {
                 mStack[++mStackTop] = 2;
             } else {
                 mStack[++mStackTop] = 0;
@@ -4890,7 +4890,7 @@ s32 ScriptThread::ScriptExecTrial(s32) {
                 case 0:
                     if (result->mKeepsBestResults == 0) {
                         mStack[++mStackTop] = 0;
-                    } else if (result->mUnk_01 != 0) {
+                    } else if (result->mEndRequested != 0) {
                         mStack[++mStackTop] = 2;
                     } else if (result->mCleared != 0) {
                         mStack[++mStackTop] = 1;
@@ -4904,7 +4904,7 @@ s32 ScriptThread::ScriptExecTrial(s32) {
                     break;
                 }
                 case 2: {
-                    s32 t = result->mUnk_08;
+                    s32 t = result->mCaptureCount;
                     mStack[++mStackTop] = t;
                     break;
                 }

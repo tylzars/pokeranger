@@ -7,7 +7,7 @@ RangeAllocator *gRangeAllocator;
 #pragma thumb on
 
 BlockSlot::BlockSlot() {
-    mUnk_00 = 0;
+    mBlock = 0;
 }
 
 RangeAllocator::RangeAllocator() {

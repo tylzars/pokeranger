@@ -503,11 +503,11 @@ Map::Map(Unk0201c46cA *a, SaveData *b, s32 c, s32 d, s32 e)
             mYakumonoMessageCount = f;
         }
     }
-    if (b != 0 && b->mMapState.mIsWritten != 0 && b->mMapState.mUnk_0001 != 0) {
-        SetMapGrayTint(this, 1, 0, b->mMapState.mUnk_000c);
+    if (b != 0 && b->mMapState.mIsWritten != 0 && b->mMapState.mGrayTintOn != 0) {
+        SetMapGrayTint(this, 1, 0, b->mMapState.mGrayTintColor);
     }
-    if (b != 0 && b->mMapState.mUnk_0008 != 0) {
-        StartShakePattern(&mScreenShake, b->mMapState.mUnk_0008);
+    if (b != 0 && b->mMapState.mShakePatternId != 0) {
+        StartShakePattern(&mScreenShake, b->mMapState.mShakePatternId);
     }
     MapParams *z = mParams;
     if (!IsMapParamsArrowsOff(z) && !IsMapParamsFgmKept(z)) {
@@ -555,26 +555,26 @@ Map::~Map() {
 
 void Map::SaveMapState(SaveData *a) {
     a->mMapState.mIsWritten = 1;
-    a->mMapState.mUnk_0004 = mMapId;
-    a->mMapState.mUnk_0008 = 0;
+    a->mMapState.mMapId = mMapId;
+    a->mMapState.mShakePatternId = 0;
     if (mScreenShake.mRandomShakeEnabled != 0 || mScreenShake.mPatternId != 0) {
         s32 t = mScreenShake.mPatternId;
         if ((u32) (t - 5) <= 3) {
-            a->mMapState.mUnk_0008 = t;
+            a->mMapState.mShakePatternId = t;
         }
     }
     if (mSpawnMgr != 0) {
         SaveMapCharacters(mSpawnMgr, a, this);
     }
     if (mSpecial != 0) {
-        mSpecial->SaveState(&a->mMapState.mUnk_1218);
+        mSpecial->SaveState(&a->mMapState.mSpecialState);
     }
     if (mGrayTintOn != 0) {
-        a->mMapState.mUnk_0001 = 1;
-        a->mMapState.mUnk_000c = mColorFades[1].mEndColor;
+        a->mMapState.mGrayTintOn = 1;
+        a->mMapState.mGrayTintColor = mColorFades[1].mEndColor;
     } else {
-        a->mMapState.mUnk_0001 = 0;
-        a->mMapState.mUnk_000c = 0x7fff;
+        a->mMapState.mGrayTintOn = 0;
+        a->mMapState.mGrayTintColor = 0x7fff;
     }
 }
 

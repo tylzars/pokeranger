@@ -10,7 +10,7 @@ struct BlockSlot {
     BlockSlot();
     ~BlockSlot();
 
-    /* 0x00 */ HeapBlock *mUnk_00;
+    /* 0x00 */ HeapBlock *mBlock;
 };
 
 struct RangeAllocator {

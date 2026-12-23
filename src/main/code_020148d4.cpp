@@ -193,7 +193,7 @@ void InitSaveData(SaveData *save) {
         save->mMissionRecords.mRecords[i].mUnk_04 = 0x14996ff;
     }
     save->mParty.mIsWritten = 0;
-    save->mUnk_14e0.mIsWritten = 0;
+    save->mScriptFields.mIsWritten = 0;
     save->mMissionState.mIsWritten = 0;
     save->mMapObjectRecords.mHasRecords = 0;
     save->mMapState.mIsWritten = 0;
@@ -3388,12 +3388,12 @@ void GameData::SetupForMission(s32 missionId) {
     save->mMapRandomValue = current->mMapRandomValue;
     save->mMissionRecords = current->mMissionRecords;
     save->mParty = current->mParty;
-    save->mUnk_14e0 = current->mUnk_14e0;
+    save->mScriptFields = current->mScriptFields;
     save->mSoundSeqs = current->mSoundSeqs;
     save->mMissionState = current->mMissionState;
     save->mMapObjectRecords = current->mMapObjectRecords;
     save->mMapState = current->mMapState;
-    save->mUnk_14e0.mIsWritten = 0;
+    save->mScriptFields.mIsWritten = 0;
     save->mSoundSeqs.mIsWritten = 0;
     save->mMapObjectRecords.mHasRecords = 0;
     save->mMapState.mIsWritten = 0;
@@ -3602,7 +3602,7 @@ GameData::GameData() {
     q = mParties;
     __cxa_vec_ctor(q, 1, 0x1340, (void (*)(void *)) ConstructParty, (void (*)(void *)) DestructParty);
     InitParty(q, 0);
-    InitTuningValues(&mUnk_7450);
+    InitTuningValues(&mTuningValues);
     gGameData = this;
     mSaveDataLoaded = 0;
     mUnk_56e1 = 2;

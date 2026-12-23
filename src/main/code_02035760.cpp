@@ -93,7 +93,7 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
                     mStep = 2;
                 }
             } else {
-                int h = (gGameData->mUnk_7450.mSpeedRate * 500) >> 12;
+                int h = (gGameData->mTuningValues.mSpeedRate * 500) >> 12;
                 Vec3 k = GetFocusPosition(this);
                 c = GetPokemonPointHeading(this, k);
                 if (GetPokemonPointDistance(this, k) > 0x2000) {

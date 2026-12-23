@@ -165,7 +165,8 @@ BOOL Pokemon::TryKind1Follow(int turnToPlayer) {
     s32 followZ;
     Vec3 *posForX;
     Vec3 *posForZ;
-    if (gGameData->mUnk_7450.mSteerPokemonByKeys != 0 || mControl != 0 || mScriptThread != 0 || mScriptControl != 0) {
+    if (gGameData->mTuningValues.mSteerPokemonByKeys != 0 || mControl != 0 || mScriptThread != 0 ||
+        mScriptControl != 0) {
         if (mFlying != 0 || GetPosition()->y <= 0) {
             if (mState != 1) {
                 ResetActionFields();

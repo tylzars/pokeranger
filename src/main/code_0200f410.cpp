@@ -1713,7 +1713,8 @@ void Player::StartCaptureReaction() {
 
 void Player::StopCaptureReaction(s32 captureResult) {
     KeepPlayerHeldInput(this);
-    if (captureResult == 3 || captureResult == 4 || captureResult == 1) {
+    if (captureResult == CAPTURE_END_REQUESTED || captureResult == CAPTURE_END_ONLY_KIND3 ||
+        captureResult == CAPTURE_END_TIME_UP) {
         s32 frames = mPlayerParams->mState48InvincibleFrameCount;
         mInvincibleTimer = frames;
         if (frames > 0) {
@@ -1722,7 +1723,7 @@ void Player::StopCaptureReaction(s32 captureResult) {
             mInvincible = 0;
         }
         KeepPlayerHeldInput(this);
-    } else if (captureResult == 2) {
+    } else if (captureResult == CAPTURE_END_NO_HP) {
         s32 frames = mPlayerParams->mState49InvincibleFrameCount;
         mInvincibleTimer = frames;
         if (frames > 0) {

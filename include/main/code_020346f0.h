@@ -65,11 +65,11 @@ struct PokemonList {
 
 struct Unk020346f0F {
     /* 00 */ u8 mCleared;
-    /* 01 */ u8 mUnk_01;
+    /* 01 */ u8 mEndRequested;
     /* 02 */ u8 mKeepsBestResults;
     /* 03 */ u8 mUnk_03;
     /* 04 */ s32 mScore;
-    /* 08 */ s32 mUnk_08;
+    /* 08 */ s32 mCaptureCount;
     /* 0c */ u32 mPlayFrames;
 };
 
@@ -98,8 +98,15 @@ struct CaptureResult {
 
 struct TrialParams;
 
+// CaptureResults::mEndKind values
+#define CAPTURE_END_ALL_CAPTURED 0
+#define CAPTURE_END_TIME_UP 1
+#define CAPTURE_END_NO_HP 2
+#define CAPTURE_END_REQUESTED 3
+#define CAPTURE_END_ONLY_KIND3 4
+#define CAPTURE_END_NOT_ALL_CAPTURED 5
 struct CaptureResults {
-    /* 0x00 */ s32 mUnk_00;
+    /* 0x00 */ s32 mEndKind;
     /* 0x04 */ s16 mResultPlayerIndex;
     /* 0x06 */ s16 mResultPokemonCount;
     /* 0x08 */ s16 mTimeLimit;

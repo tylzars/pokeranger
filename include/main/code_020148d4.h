@@ -641,16 +641,16 @@ struct StoredMapState {
         u32 mUnk_raw[0x4a3];
         struct {
             /* 0x0000 */ u8 mIsWritten;
-            /* 0x0001 */ u8 mUnk_0001;
+            /* 0x0001 */ u8 mGrayTintOn;
             /* 0x0002 */ u8 pad_0002[0x2];
-            /* 0x0004 */ s32 mUnk_0004;
-            /* 0x0008 */ s32 mUnk_0008;
-            /* 0x000c */ u16 mUnk_000c;
+            /* 0x0004 */ s32 mMapId;
+            /* 0x0008 */ s32 mShakePatternId;
+            /* 0x000c */ u16 mGrayTintColor;
             /* 0x000e */ u8 pad_000e[0x2];
-            /* 0x0010 */ s32 mUnk_0010;
-            /* 0x0014 */ u32 mUnk_0014;
-            /* 0x0018 */ StoredMapCharacter mUnk_0018[64];
-            /* 0x1218 */ StoredMapSpecial mUnk_1218;
+            /* 0x0010 */ s32 mGeneListSeed;
+            /* 0x0014 */ u32 mCharacterCount;
+            /* 0x0018 */ StoredMapCharacter mCharacters[64];
+            /* 0x1218 */ StoredMapSpecial mSpecialState;
         };
     };
 };
@@ -688,7 +688,7 @@ struct SaveData {
     /* 0x0cb8 */ u32 mMapRandomValue;
     /* 0x0cbc */ StoredMissionRecords mMissionRecords;
     /* 0x0ec4 */ StoredParty mParty;
-    /* 0x14e0 */ StoredScriptFields mUnk_14e0;
+    /* 0x14e0 */ StoredScriptFields mScriptFields;
     /* 0x150c */ StoredSoundSeqs mSoundSeqs;
     /* 0x151c */ StoredMissionState mMissionState;
     /* 0x1644 */ StoredMapObjectRecords mMapObjectRecords;
@@ -786,7 +786,7 @@ typedef struct GameData {
     /* 7444 */ u32 mPendingCount;
     /* 7448 */ s32 mUnk_7448;
     /* 744c */ s32 mUnk_744c;
-    /* 7450 */ TuningValues mUnk_7450;
+    /* 7450 */ TuningValues mTuningValues;
 } GameData;
 
 BOOL AreFollowerControlsDone(Party *party);

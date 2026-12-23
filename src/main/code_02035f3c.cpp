@@ -455,7 +455,7 @@ BOOL Pokemon::FindSidePointNearPlayer(Vec3 *b, s32 c) {
 }
 
 void Pokemon::UpdateForcedLeaveState(Vec3 *velocity) {
-    s32 d = (gGameData->mUnk_7450.mSpeedRate * 1000) >> 12;
+    s32 d = (gGameData->mTuningValues.mSpeedRate * 1000) >> 12;
     switch (mStep) {
         case 0:
         case 1:
@@ -642,7 +642,7 @@ void Pokemon::UpdateSpinState(Vec3 *velocity) {
 }
 
 void Pokemon::UpdateLeaveState(Vec3 *velocity) {
-    s32 d = (gGameData->mUnk_7450.mSpeedRate * 1000) >> 12;
+    s32 d = (gGameData->mTuningValues.mSpeedRate * 1000) >> 12;
     s32 f;
     switch (mStep) {
         case 0:

@@ -177,8 +177,8 @@ MapSpecial *CreateMapSpecial(Map *map, SaveData *savedMap) {
             break;
     }
     if (mapSpecial != NULL && savedMap != NULL && savedMap->mMapState.mIsWritten != 0 &&
-        savedMap->mMapState.mUnk_0004 == map->mMapId) {
-        mapSpecial->RestoreState(&savedMap->mMapState.mUnk_1218);
+        savedMap->mMapState.mMapId == map->mMapId) {
+        mapSpecial->RestoreState(&savedMap->mMapState.mSpecialState);
     }
     return mapSpecial;
 }

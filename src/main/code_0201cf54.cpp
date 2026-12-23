@@ -19,7 +19,7 @@ HeapBlock **AllocInRange(RangeAllocator *allocator, u32 size, s32 useFirst) {
         block = AllocHeapBlockFromStart(&allocator->mSecondRange, node, size, 0x20);
     }
     if (block != NULL) {
-        slot = &allocator->mBlocks[0].mUnk_00;
+        slot = &allocator->mBlocks[0].mBlock;
         for (i = 0; i < RANGE_BLOCK_COUNT; i++) {
             if (*slot == NULL) {
                 *slot = block;

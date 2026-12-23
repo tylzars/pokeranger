@@ -62,13 +62,13 @@ void BillboardRef::SetRefData(ObjDescEntry *data) {
     }
 }
 
-void BillboardRef::func_020291e0(s32 animIndex) {
+void BillboardRef::SetRefAnim(s32 animIndex) {
     if (mBillboard != NULL) {
         SetAnim(&mBillboard->mAnim, mBillboard->mData, animIndex);
     }
 }
 
-BOOL BillboardRef::func_020291c0() {
+BOOL BillboardRef::IsRefAnimEnding() {
     if (mBillboard != NULL) {
         return IsAnimEnding(&mBillboard->mAnim, mBillboard->mData);
     }
@@ -172,15 +172,15 @@ void TimeBonusNumber::StartTimeBonusNumber(Vec3 *pos, s32 value) {
     mVelocityX = RandomBelow(random, 0);
     mVelocityY = RandomBelow(random, 0) + 0x1000;
     mVelocityZ = RandomBelow(random, 0);
-    mBillboards[0].func_020291e0(value % 10);
-    mBillboards[1].func_020291e0(value / 10);
-    mBillboards[2].func_020291e0(12);
+    mBillboards[0].SetRefAnim(value % 10);
+    mBillboards[1].SetRefAnim(value / 10);
+    mBillboards[2].SetRefAnim(12);
     Vec3 billboardPos = mPos;
     if (mValue > 9) {
         billboardPos.x += 0x1000;
     }
     for (i = 0; i < 3; i++) {
-        if (mBillboards[i].func_020291c0() == FALSE && mBillboards[i].mBillboard != NULL) {
+        if (mBillboards[i].IsRefAnimEnding() == FALSE && mBillboards[i].mBillboard != NULL) {
             AdvanceBillboardAnim(mBillboards[i].mBillboard);
         }
         mBillboards[i].SetRefAngle(-0x8000);
