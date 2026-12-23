@@ -3,7 +3,7 @@
 
 #pragma thumb on
 
-int Pokemon::GetRandomHeight() {
+s32 Pokemon::GetRandomHeight() {
     u32 kind = mKind;
     u32 base;
     u32 range;

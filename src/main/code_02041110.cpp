@@ -4,13 +4,13 @@
 
 #pragma thumb on
 
-int Pokemon::GetPointDistance(Vec3 *point) {
+s32 Pokemon::GetPointDistance(Vec3 *point) {
     Vec3 *forX = GetPosition();
     Vec3 *forZ = GetPosition();
     return ComputeLength2D(forX->x - point->x, forZ->z - point->z);
 }
 
-int Pokemon::GetHomeDistance() {
+s32 Pokemon::GetHomeDistance() {
     Vec3 *forX = GetPosition();
     Vec3 *forZ = GetPosition();
     return ComputeLength2D(forX->x - mHomePosition.x, forZ->z - mHomePosition.z);

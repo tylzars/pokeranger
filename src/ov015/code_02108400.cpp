@@ -47,9 +47,9 @@ MacHead GetMacHead(u8 *address) {
 BOOL ResetIfEndRequested() {
     if (GetRequestedState() == WIRELESS_STATE_FINISHED) {
         WirelessControl *control = GetWirelessControl();
-        if (control->mIsEndResetSent == 0) {
+        if (control->mIsEndResetSent == FALSE) {
             ResetWireless();
-            control->mIsEndResetSent = 1;
+            control->mIsEndResetSent = TRUE;
         }
         return TRUE;
     }
@@ -165,7 +165,7 @@ void ReceiveDisableReply(WirelessMessage *message) {
         if (GetRequestedState() == WIRELESS_STATE_FINISHED) {
             WM_Finish();
             SetWirelessState(WIRELESS_STATE_FINISHED);
-            SetWirelessFinished(1);
+            SetWirelessFinished(TRUE);
         } else {
             SetWirelessState(WIRELESS_STATE_DISABLED);
         }
@@ -661,7 +661,7 @@ void ReceiveResetReply(WirelessMessage *message) {
 void ReceiveEndReply(WirelessMessage *message) {
     if (message->mResultCode == 0) {
         SetWirelessState(WIRELESS_STATE_FINISHED);
-        SetWirelessFinished(1);
+        SetWirelessFinished(TRUE);
     } else {
         NopWirelessError(message->mResultCode);
         SetWirelessState(WIRELESS_STATE_ERROR);
@@ -898,10 +898,10 @@ u16 InitWireless(WirelessGameParameter *gameParameter, u32 workMemory) {
     workMemory += 0xe0;
     WM_Init((void *) control->mWmBuffer, 2);
     control->mIsCallbackSet = SetWirelessIndicationCallback();
-    control->mIsConnected = 0;
-    control->mWasDisconnected = 0;
-    control->mIsEndResetSent = 0;
-    control->mIsFinished = 0;
+    control->mIsConnected = FALSE;
+    control->mWasDisconnected = FALSE;
+    control->mIsEndResetSent = FALSE;
+    control->mIsFinished = FALSE;
     control->mBeaconTags[0].mProtocolId = 15;
     control->mBeaconTags[0].mVersion = 1;
     control->mBeaconTags[0].mEncryption = WIRELESS_SCRAMBLED;
@@ -1142,7 +1142,7 @@ void DisconnectOtherPeers(u32 peerId) {
 }
 
 s32 GetLinkLevelUnlessFinished() {
-    if (GetWirelessControl()->mIsFinished != 0) {
+    if (GetWirelessControl()->mIsFinished != FALSE) {
         return 0;
     }
     return GetLinkLevel();
@@ -1289,20 +1289,20 @@ void RequestWirelessEnd() {
         case WIRELESS_STATE_INIT:
         case WIRELESS_STATE_DISABLED:
             WM_Finish();
-            SetWirelessFinished(1);
+            SetWirelessFinished(TRUE);
             break;
         case WIRELESS_STATE_PARENT_OPEN:
         case WIRELESS_STATE_CHILD_JOINED:
             if (GetConnectedFlag() == 0) {
                 WirelessControl *control = GetWirelessControl();
                 ResetWireless();
-                control->mIsEndResetSent = 1;
+                control->mIsEndResetSent = TRUE;
             }
             break;
     }
 }
 
-u32 IsWirelessFinished() {
+BOOL IsWirelessFinished() {
     return GetWirelessControl()->mIsFinished;
 }
 
@@ -1581,13 +1581,13 @@ BOOL StartBeaconDownload(u8 *dataBuffer, void (*eventCallback)(u32), u32 workMem
     gBeaconDownload->mReceivedChunkCount = 0;
     gBeaconDownload->mEventCallback = eventCallback;
     gBeaconDownload->mChannelCursor = 16;
-    gBeaconDownload->mHasInfoChunk = 0;
+    gBeaconDownload->mHasInfoChunk = FALSE;
     gBeaconDownload->mLinkLevel = -1;
     return StartBeaconRadio();
 }
 
 void ResetBeaconDownload(UserGameInfo *info) {
-    gBeaconDownload->mHasInfoChunk = 0;
+    gBeaconDownload->mHasInfoChunk = FALSE;
     gBeaconDownload->mReceiveState = BEACON_RECEIVE_PARENT_CHOSEN;
     gBeaconDownload->mChecksum = info->mUnk_00_h;
     gBeaconDownload->mDataSize = info->mUnk_04_w;
@@ -1619,7 +1619,7 @@ BOOL StoreBeaconChunk(UserGameInfo *info) {
     u32 chunk = info->mUnk_02_h;
     if (chunk == BEACON_INFO_CHUNK) {
         MIi_CpuCopy32(info->mUnk_08_b, &gBeaconDownload->mInfoChunk, BEACON_CHUNK_SIZE);
-        gBeaconDownload->mHasInfoChunk = 1;
+        gBeaconDownload->mHasInfoChunk = TRUE;
     } else {
         gBeaconDownload->mChunkIndex = chunk;
         work = gBeaconDownload;
@@ -1691,7 +1691,7 @@ u32 GetBeaconDownloadWorkSize() {
 }
 
 BeaconInfoChunk *GetBeaconInfoChunk() {
-    if (gBeaconDownload->mHasInfoChunk != 0) {
+    if (gBeaconDownload->mHasInfoChunk != FALSE) {
         return &gBeaconDownload->mInfoChunk;
     }
     return NULL;

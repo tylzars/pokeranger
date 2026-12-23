@@ -9,6 +9,7 @@
 #include "main/code_020b1064.h"
 
 class TextureVramMgr;
+struct StreamSound;
 
 typedef struct SoundMgr {
     SoundMgr(void *heapStart, u32 heapSize, ...);
@@ -31,7 +32,7 @@ struct Game {
     /* 00004 */ HSN::Controller mController;
     /* 0000c */ InputMgr mInputMgr;
     /* 000cc */ ModeMgr mModeMgr;
-    /* 146d8 */ void *mStreamSound;
+    /* 146d8 */ StreamSound *mStreamSound;
     /* 146dc */ void (*mResetCallback)();
     /* 146e0 */ void *mUnk_146e0;
     /* 146e4 */ u32 mSwapBuffersBit0;

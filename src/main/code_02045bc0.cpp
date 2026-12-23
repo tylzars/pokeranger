@@ -277,9 +277,9 @@ struct TempScreenPoint : ScreenPoint {
     ~TempScreenPoint() {}
 };
 
-int DispatchTouch(TPTargetMgr *mgr, s32 player, ScreenPoint *point, u32 pressed, u32 down, u32 released, u8 ignorePoint,
+BOOL DispatchTouch(TPTargetMgr *mgr, s32 player, ScreenPoint *point, u32 pressed, u32 down, u32 released, u8 ignorePoint,
                   u8 aheadSearch) {
-    s32 handled = 0;
+    BOOL handled = FALSE;
     TempScreenPoint originCopy;
     TempScreenPoint pointCopy;
     TempScreenPoint originPoint;

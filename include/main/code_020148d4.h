@@ -42,7 +42,7 @@ typedef struct PokemonDataTable {
     /* 00 */ PokemonDataEntry *mEntries;
     /* 04 */ void *mPokemonCsv;
     /* 08 */ u8 *mTypeLines;
-    /* 0c */ void *mExperienceData;
+    /* 0c */ u8 *mExperienceData;
 } PokemonDataTable;
 
 extern PokemonDataTable *gPokemonDataTable;
@@ -890,7 +890,7 @@ BOOL IsDictionaryEntryRead(PlayerRecord *record, s32 entry);
 BOOL IsDictionaryEntryUnread(PlayerRecord *record, s32 entry);
 void SetDictionaryEntryRead(PlayerRecord *record, s32 entry);
 void AddDictionaryEntry(PlayerRecord *record, s32 entry);
-u32 IsZukanComplete(PlayerRecord *record);
+BOOL IsZukanComplete(PlayerRecord *record);
 
 void NopRecordYakumonoReaction(PlayerRecord *record, s32 yakumonoId);
 void NopRecordYakumonoSeen(PlayerRecord *record, s32 yakumonoId);

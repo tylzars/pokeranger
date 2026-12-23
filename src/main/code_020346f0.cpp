@@ -293,7 +293,7 @@ void Pokemon::UpdateCirclePointState(Vec3 *velocity) {
 }
 
 // Aim beside the target so that the character circles it
-int Pokemon::GetCirclingHeading() {
+s32 Pokemon::GetCirclingHeading() {
     s32 angle = WrapRadians(GetTargetHeading() + 0x3ebf);
     s16 cosine = LookupCos(angle);
     s32 sine;
@@ -312,7 +312,7 @@ int Pokemon::GetCirclingHeading() {
     mTarget.x = x;
     mTarget.y = y;
     mTarget.z = z;
-    int heading = GetTargetHeading();
+    s32 heading = GetTargetHeading();
     Vec3 restoredTarget;
     restoredTarget.x = mTarget.x;
     restoredTarget.y = mTarget.y;
@@ -327,7 +327,7 @@ int Pokemon::GetCirclingHeading() {
     return heading;
 }
 
-int Pokemon::GetCircleRadius() {
+s32 Pokemon::GetCircleRadius() {
     return GetNoInKind() == SPECIES_NO_HAGANEIL ? 0x38 : 0;
 }
 
@@ -389,7 +389,7 @@ void Pokemon::UpdateCenterEffectState(Vec3 *velocity) {
     EffectHandle effect;
     Vec3 centerPosition;
     Vec3 effectPosition;
-    int speed = GetRunSpeed() * 2;
+    s32 speed = GetRunSpeed() * 2;
     switch (mStep) {
         case 0: {
             mAnim.mStepsPerCall = 2;

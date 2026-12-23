@@ -1,6 +1,6 @@
 #include "main/code_02045960.h"
 
-int GetSegmentAnimSet(int kind) {
+s32 GetSegmentAnimSet(int kind) {
     switch (kind) {
         case 0:
             return 0;

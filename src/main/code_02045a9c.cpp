@@ -24,7 +24,7 @@ void SetDragEnabled(TPTargetMgr &mgr, s32 player, u8 enabled) {
     mgr.SetDragHidden(player, enabled == 0);
 }
 
-u8 IsDragEnabled(TPTargetMgr *mgr, s32 player) {
+BOOL IsDragEnabled(TPTargetMgr *mgr, s32 player) {
     return mgr->mPlayerStates[player].mDragEnabled;
 }
 
@@ -40,7 +40,7 @@ s32 GetPriorityLimit(TPTargetMgr &mgr, s32 player) {
     return mgr.mPlayerStates[player].mPriorityLimit;
 }
 
-u8 IsDragVisible(TPTargetMgr *mgr, s32 player) {
+BOOL IsDragVisible(TPTargetMgr *mgr, s32 player) {
     return mgr->mPlayerStates[player].mDragVisible;
 }
 

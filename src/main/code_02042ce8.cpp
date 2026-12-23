@@ -13,7 +13,7 @@ u32 Pokemon::GetSightAction() {
     return 0;
 }
 
-int Pokemon::GetSightActionTime() {
+s32 Pokemon::GetSightActionTime() {
     if (mKind == POKEMON_KIND_FIELD) {
         return mRecord->mFieldParams->mSightActionTime;
     }
@@ -23,7 +23,7 @@ int Pokemon::GetSightActionTime() {
     return 0;
 }
 
-int Pokemon::GetCaptureAction() {
+s32 Pokemon::GetCaptureAction() {
     if (mKind == POKEMON_KIND_CAPTURE) {
         return mRecord->mCaptureParams->mCaptureAction;
     }

@@ -12,7 +12,7 @@ void SetMapArrowsHidden(MapArrows *mapArrows, u8 hidden) {
     mapArrows->mHidden = hidden;
 }
 
-u8 IsMapArrowsHidden(MapArrows *mapArrows) {
+BOOL IsMapArrowsHidden(MapArrows *mapArrows) {
     return mapArrows->mHidden;
 }
 

@@ -11,7 +11,7 @@
 
 #pragma thumb on
 
-int Pokemon::TryPickRandomTarget() {
+s32 Pokemon::TryPickRandomTarget() {
     if (mState != POKEMON_STATE_RANDOM_TARGET_MOVE) {
         const Vec3 &targetPos = PickOffViewPoint(this);
         mTarget.x = targetPos.x;

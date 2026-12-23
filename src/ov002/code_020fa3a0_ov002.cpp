@@ -3186,7 +3186,7 @@ s32 ModeField::GetCompeTimer(s32 playerIndex) {
     return 0;
 }
 
-s32 ModeField::IsKeepingBestResults(s32 playerIndex) {
+BOOL ModeField::IsKeepingBestResults(s32 playerIndex) {
     FieldPlayer *player = mPlayers[playerIndex];
     if (player != NULL) {
         return player->IsKeepingBestResults();
@@ -3981,7 +3981,7 @@ Yakumono *Yakumono::GetNextYakumono() {
     return mNext;
 }
 
-u8 Pokemon::IsClaimed() {
+BOOL Pokemon::IsClaimed() {
     return mClaimed;
 }
 
@@ -10172,7 +10172,7 @@ BOOL FieldPlayer::UpdateCompeTimer() {
     return TRUE;
 }
 
-u8 FieldPlayer::IsKeepingBestResults() {
+BOOL FieldPlayer::IsKeepingBestResults() {
     if (mTrial != NULL) {
         return mTrial->mKeepsBestResults;
     }
@@ -10917,7 +10917,7 @@ void ModeField::AddHealAmount(s32 playerIndex, s32 amount, bool showsEffect) {
     }
 }
 
-u8 ModeField::IsMenuSaveEnabled() {
+BOOL ModeField::IsMenuSaveEnabled() {
     return mMenuSaveEnabled;
 }
 

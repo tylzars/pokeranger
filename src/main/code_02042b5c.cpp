@@ -3,6 +3,6 @@
 
 #pragma thumb on
 
-u8 Pokemon::ShouldTurnFirst() {
+BOOL Pokemon::ShouldTurnFirst() {
     return mRecord->mTurnsFirst;
 }

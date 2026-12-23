@@ -29,5 +29,5 @@ class EffectMgr;
 
 class EffectControl;
 
-u8 IsHitEffectKept(HitArea *area);
+BOOL IsHitEffectKept(HitArea *area);
 u32 GetHitEffectBonus(HitArea *area);

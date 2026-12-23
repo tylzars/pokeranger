@@ -7,7 +7,7 @@
 
 u16 Pokemon::AdvancePlainMove(Vec3 *move, int speed) {
     u16 nextState = 0;
-    int distance = GetTargetDistance();
+    s32 distance = GetTargetDistance();
     if (DecrementRetargetTimer()) {
         mMoveStarting = FALSE;
         if (mState == POKEMON_STATE_RETREAT) {
@@ -22,7 +22,7 @@ u16 Pokemon::AdvancePlainMove(Vec3 *move, int speed) {
     if (distance < speed * 2) {
         nextState = GetRestState();
     } else {
-        int turnStep = ComputeTurnStep(mHeading, mTargetHeading, 0x3243);
+        s32 turnStep = ComputeTurnStep(mHeading, mTargetHeading, 0x3243);
         if (turnStep < 0) {
             turnStep = -turnStep;
         }

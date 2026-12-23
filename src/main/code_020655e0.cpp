@@ -10,9 +10,9 @@ u32 GetHitEffectBonus(HitArea *area) {
     return 0;
 }
 
-u8 IsHitEffectKept(HitArea *area) {
+BOOL IsHitEffectKept(HitArea *area) {
     if (area->mEffect != NULL) {
         return area->mEffect->mKeptOnHit;
     }
-    return 0;
+    return FALSE;
 }

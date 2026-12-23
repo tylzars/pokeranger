@@ -703,7 +703,7 @@ void ModeMgr::AddHealAmount(s32 player, s32 amount, bool showsEffect) {
     }
 }
 
-u8 ModeMgr::IsMenuSaveEnabled() {
+BOOL ModeMgr::IsMenuSaveEnabled() {
     if (mCurrentMode != NULL) {
         return mCurrentMode->IsMenuSaveEnabled();
     }
@@ -1205,7 +1205,7 @@ s32 ModeMgr::GetTrialScore(s32 player) {
     return 0;
 }
 
-s32 ModeMgr::IsKeepingBestResults(s32 player) {
+BOOL ModeMgr::IsKeepingBestResults(s32 player) {
     if (mCurrentMode != NULL) {
         return mCurrentMode->IsKeepingBestResults(player);
     }
@@ -1353,7 +1353,7 @@ BOOL ModeBase::IsHealDone(s32 player) {
 
 void ModeBase::AddHealAmount(s32 player, s32 amount, bool showsEffect) {}
 
-u8 ModeBase::IsMenuSaveEnabled() {
+BOOL ModeBase::IsMenuSaveEnabled() {
     return 1;
 }
 
@@ -1594,7 +1594,7 @@ s32 ModeBase::GetTrialScore(s32 player) {
     return 0;
 }
 
-s32 ModeBase::IsKeepingBestResults(s32 player) {
+BOOL ModeBase::IsKeepingBestResults(s32 player) {
     return 0;
 }
 

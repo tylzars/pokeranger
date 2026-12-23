@@ -116,7 +116,7 @@ PokemonDataTable::PokemonDataTable() {
     mTypeLines = (u8 *) AllocBlock(GetFileTotalSize(&file, 1));
     ReadFileData(&file, mTypeLines, 0);
     OpenCompressibleFile(&file, "pokemon/experience_csv.dat");
-    mExperienceData = AllocBlock(GetFileTotalSize(&file, 1));
+    mExperienceData = (u8 *) AllocBlock(GetFileTotalSize(&file, 1));
     ReadFileData(&file, mExperienceData, 0);
     if (IsFileOpen(&file)) {
         FS_CloseFile(&file);

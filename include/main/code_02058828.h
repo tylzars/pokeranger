@@ -9,7 +9,7 @@
 
 class MapFgmList;
 
-int RemoveMapFgmHandle(MapFgmList *list, MapFgmHandle *handle);
+s32 RemoveMapFgmHandle(MapFgmList *list, MapFgmHandle *handle);
 void AddMapFgmHandle(MapFgmList *list, MapFgmHandle *handle);
 void SetMapFgmListVolume(MapFgmList *list, s32 volume);
 void RemoveMapFgmHandleFromList(MapFgmHandle *handle);

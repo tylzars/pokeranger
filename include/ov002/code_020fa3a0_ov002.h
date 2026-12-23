@@ -255,7 +255,7 @@ struct FieldPlayer {
     s32 GetTrialRemovedCount();
     void AddTrialScore(s32 score);
     s32 GetTrialScore();
-    u8 IsKeepingBestResults();
+    BOOL IsKeepingBestResults();
     BOOL UpdateCompeTimer();
     void AddCompeScore(s32 geneId);
     void InitCompe(s32 mapId);
@@ -610,7 +610,7 @@ public:
     virtual BOOL IsCompeRunning(s32 playerIndex);
     virtual s32 GetCompeScore(s32 playerIndex);
     virtual s32 GetCompeTimer(s32 playerIndex);
-    virtual s32 IsKeepingBestResults(s32 playerIndex);
+    virtual BOOL IsKeepingBestResults(s32 playerIndex);
     virtual s32 GetTrialScore(s32 playerIndex);
     virtual void AddTrialScore(s32 playerIndex, s32 score);
     virtual s32 GetTrialRemovedCount(s32 playerIndex);
@@ -694,7 +694,7 @@ public:
     virtual void SetHpGaugeEnabled(u8 enabled);
     virtual void SetHpGaugeShowNowRequested(bool requested);
     virtual void SetMenuSaveEnabled(bool enabled);
-    virtual u8 IsMenuSaveEnabled();
+    virtual BOOL IsMenuSaveEnabled();
     virtual void AddHealAmount(s32 playerIndex, s32 amount, bool showsEffect);
     virtual BOOL IsHealDone(s32 playerIndex);
     virtual void SetRestartScript(s32 playerIndex);

@@ -2561,7 +2561,7 @@ void FadeOutMenuScreens(MenuBase *menu, int fadeMain, int fadeSub, int frames, i
     menu->mParams.mFadeInSubScreen = fadeSub;
     menu->mSkipsFadeOut = skipsFadeOut;
     menu->mFadeFrameCount = frames;
-    if (menu->mSkipsFadeOut == 0) {
+    if (menu->mSkipsFadeOut == FALSE) {
         if (menu->mParams.mFadeInMainScreen != 0) {
             menu->StartMainFadeToBlack(frames);
         }
@@ -4928,7 +4928,7 @@ MenuMissionQuestBase::MenuMissionQuestBase(const MenuParams &params)
       mUnk_4808() {
     s32 i;
     mMissionId = MISSION_ID_NONE;
-    mHasMission = 0;
+    mHasMission = FALSE;
     mChoice = -1;
     mInputDisabled = 0;
     mFirstDrawPending = 1;

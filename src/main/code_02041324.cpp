@@ -1,7 +1,7 @@
 #include "main/code_02041324.h"
 #include "main/code_020413cc.h"
 
-int Pokemon::GetWalkSpeed() {
+s32 Pokemon::GetWalkSpeed() {
     s32 speed;
     s32 kind;
 
@@ -20,7 +20,7 @@ int Pokemon::GetWalkSpeed() {
     return speed;
 }
 
-int Pokemon::GetRunSpeed() {
+s32 Pokemon::GetRunSpeed() {
     s32 speed;
     s32 kind;
 

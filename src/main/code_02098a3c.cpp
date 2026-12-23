@@ -271,9 +271,9 @@ void MessageWindow::InitWindow(MessageWindowParams *params) {
     mHighlightColors.mSecondColor = params->mHighlightColors.mSecondColor;
     mHighlightColors.mBackColor = params->mHighlightColors.mBackColor;
     mTextBuffer = (u16 *) AllocBlock(0x1000);
-    mBlankChar = AllocBlock(0x20);
+    mBlankChar = (u8 *) AllocBlock(0x20);
     for (i = 0; i < 32; i++) {
-        ((u8 *) mBlankChar)[i] = 0;
+        mBlankChar[i] = 0;
     }
     InitMessageBitmap(this, params->mWidth, params->mHeight, 0);
     fonts = gFontHolder;

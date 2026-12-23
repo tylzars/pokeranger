@@ -37,7 +37,7 @@ void Pokemon::SetFieldIdleState() {
 }
 
 // Chooses a state from the idle action, a random target or the record; 0 for none.
-int Pokemon::PickFieldIdleState() {
+s32 Pokemon::PickFieldIdleState() {
     u32 chance = GetIdleActionChance();
     u32 targetChance;
     if (MapRandomBelow(100) < chance) {
@@ -120,7 +120,7 @@ int Pokemon::PickFieldIdleState() {
         Vec3 *playerForZ = GetPlayerPosition();
         s32 distance = ComputeLength2D(playerForX->x - mHomePosition.x, playerForZ->z - mHomePosition.z);
         if (distance < GetHomeAreaExtent()) {
-            int state = TryPickRandomTarget();
+            s32 state = TryPickRandomTarget();
             if (state != 0) {
                 return state;
             }

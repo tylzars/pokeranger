@@ -21,7 +21,7 @@
 
 #pragma thumb on
 
-int Pokemon::GetUnreactingRestState() {
+s32 Pokemon::GetUnreactingRestState() {
     switch (mMoveKind) {
         case 15:
         case 17:
@@ -44,7 +44,7 @@ int Pokemon::GetUnreactingRestState() {
     return POKEMON_STATE_UNREACTING_GROUND_REST;
 }
 
-int Pokemon::GetRecordEffectState() {
+s32 Pokemon::GetRecordEffectState() {
     if (mState == POKEMON_STATE_RECORD_EFFECT) {
         return 0;
     }
@@ -83,7 +83,7 @@ void Pokemon::StartSpinState() {
 }
 
 // Sends the Pokemon running to a random point near one edge of the view.
-int Pokemon::StartRunToViewEdge() {
+s32 Pokemon::StartRunToViewEdge() {
     Vec3 seenPos;
     s32 angle;
     s32 distance;
@@ -149,7 +149,7 @@ int Pokemon::StartRunToViewEdge() {
     return 1;
 }
 
-int Pokemon::PickFollowerTargetState() {
+s32 Pokemon::PickFollowerTargetState() {
     if (mState != POKEMON_STATE_FOLLOWER_TARGET) {
         Pokemon *follower = FindNearestFollower();
         if (follower != NULL) {

@@ -60,8 +60,8 @@ void QueueCellMapBgScreenMap(MapBg *mapBg, s32 scrollX, s32 scrollY);
 void QueuePlainMapBgScreenMap(MapBg *mapBg, s32 scrollX, s32 scrollY);
 void ClearMapBgPaletteUploadPending(MapBg *mapBg);
 void ClearMapBgFullUploadPending(MapBg *mapBg);
-u8 IsMapBgPaletteUploadPending(MapBg *mapBg);
-u8 IsMapBgFullUploadPending(MapBg *mapBg);
+BOOL IsMapBgPaletteUploadPending(MapBg *mapBg);
+BOOL IsMapBgFullUploadPending(MapBg *mapBg);
 
 struct LineScrollMgr;
 

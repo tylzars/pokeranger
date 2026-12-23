@@ -15,7 +15,7 @@
 void Map::RequestStopCapture() {}
 
 void Pokemon::EndCapturedState() {
-    int capturePercent = GetCapturePercent();
+    s32 capturePercent = GetCapturePercent();
     SetAnimation(POKEMON_ANIM_STAND);
     mCaptureStarted = 0;
     mCaptureOrder = 0;

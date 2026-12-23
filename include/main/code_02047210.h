@@ -45,7 +45,7 @@ void UpdateDamageFlash(MapSnatch *mapSnatch);
 void UpdateDamageMosaic(MapSnatch *mapSnatch);
 BOOL ShouldEndCapture(MapSnatch *mapSnatch);
 BOOL IsCaptureInLevelUp(MapSnatch *mapSnatch);
-int RecordFreshCaptures(MapSnatch *mapSnatch);
+BOOL RecordFreshCaptures(MapSnatch *mapSnatch);
 
 #include "main/code_02003260.h"
 #include "main/code_02065784.h"
@@ -742,7 +742,7 @@ void StartAssistTint(MapSnatch *mapSnatch, BOOL assistOnly);
 void UnlockMapCaptureMenu(MapSnatch *mapSnatch);
 void LockMapCaptureMenu(MapSnatch *mapSnatch);
 
-int ShowPickMessage(MapSnatch *mapSnatch, BOOL checkOnly);
+BOOL ShowPickMessage(MapSnatch *mapSnatch, BOOL checkOnly);
 BOOL ShouldDrawCaptureLine(MapSnatch *mapSnatch);
 BOOL IsCaptureLineStopped(MapSnatch *mapSnatch);
 void UpdateLineStopFrames(MapSnatch *mapSnatch);
@@ -750,7 +750,7 @@ void SetCaptureLineStopping(MapSnatch *mapSnatch, BOOL stopping);
 
 BOOL IsSlowMotionSkipFrame(MapSnatch *mapSnatch);
 
-int CountMarkedLineupPokemon(MapSnatch *mapSnatch);
+s32 CountMarkedLineupPokemon(MapSnatch *mapSnatch);
 void SpawnAssistRateEffects(MapSnatch *mapSnatch);
 void QueueCaptureMosaic(MapSnatch *mapSnatch);
 BOOL IsWhiteFlashRunning(MapSnatch *mapSnatch);

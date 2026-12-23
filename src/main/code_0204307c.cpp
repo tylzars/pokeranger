@@ -49,7 +49,7 @@
 
 s32 gFacingHeadings[4] = {9651, RADIANS_EIGHTH_TURN, -RADIANS_EIGHTH_TURN, -9651};
 
-int GetPokemonHeadingQuadrant(int heading) {
+s32 GetPokemonHeadingQuadrant(int heading) {
     if (heading <= -RADIANS_QUARTER_TURN) {
         return 3;
     }
@@ -79,7 +79,7 @@ Vec3 GetAngleVector(s32 angle) {
 }
 
 // Signed step from one angle toward another by the shorter way, at most the given size.
-int ComputeTurnStep(int fromAngle, int toAngle, int maxStep) {
+s32 ComputeTurnStep(int fromAngle, int toAngle, int maxStep) {
     s32 difference;
 
     if (((fromAngle < 0) ? -fromAngle : fromAngle) >= RADIANS_FULL_TURN) {
@@ -121,7 +121,7 @@ int ComputeTurnStep(int fromAngle, int toAngle, int maxStep) {
     return maxStep;
 }
 
-int ComputeLength2D(int sideX, int sideZ) {
+s32 ComputeLength2D(int sideX, int sideZ) {
     s64 wideX;
     s64 wideZ;
 
@@ -256,7 +256,7 @@ void Pokemon::SetCaptureCount(s32 loopCount, s32 loopCharacterCount) {
                     if ((u32) extraLoops > 31) {
                         extraLoops = 31;
                     }
-                    percent = *(experienceCurve * 32 + ((u8 *) table->mExperienceData + extraLoops));
+                    percent = *(experienceCurve * 32 + (table->mExperienceData + extraLoops));
                     if (percent > 0) {
                         surplusExperience = surplusExperience * percent;
                         mSurplusExperienceBonus += surplusExperience / 100;
@@ -424,7 +424,7 @@ BOOL Pokemon::IsCapturedInstantly() {
     return FALSE;
 }
 
-int Pokemon::GetCapturePercent() {
+s32 Pokemon::GetCapturePercent() {
     if ((s32) mCaptureCount >= mCaptureCountNeeded) {
         return 100;
     }
@@ -578,14 +578,14 @@ void Pokemon::GetStoredOrPlayerDirection(Vec3 *direction, s32 *scale) {
     }
 }
 
-int Pokemon::GetNearDistance() {
+s32 Pokemon::GetNearDistance() {
     if (mKind == POKEMON_KIND_FIELD) {
         return mRecord->mFieldParams->mNearDistance << 9;
     }
     return 0;
 }
 
-int Pokemon::GetFarDistance() {
+s32 Pokemon::GetFarDistance() {
     s32 kind = mKind;
     if (kind == POKEMON_KIND_FIELD) {
         return mRecord->mFieldParams->mFarDistance << 9;
@@ -597,7 +597,7 @@ int Pokemon::GetFarDistance() {
     return 0;
 }
 
-int Pokemon::GetSightAngle() {
+s32 Pokemon::GetSightAngle() {
     if (mKind == POKEMON_KIND_FIELD) {
         return mRecord->mFieldParams->mSightDegrees * 0x47;
     }
@@ -640,14 +640,14 @@ void Pokemon::StopCaptureReaction(s32 damageKind) {
 }
 
 // Experience for this object, or 0 when it gives none.
-int Pokemon::GetGrantedExperience() {
+s32 Pokemon::GetGrantedExperience() {
     if (IsCaptured()) {
         return GetExperienceReward();
     }
     return 0;
 }
 
-int Pokemon::GetExperienceReward() {
+s32 Pokemon::GetExperienceReward() {
     return mTargetCountExperienceBonus + (mRecord->mBaseExperience + mSurplusExperienceBonus);
 }
 

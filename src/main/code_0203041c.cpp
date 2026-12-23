@@ -38,7 +38,7 @@ Pokemon *Pokemon::StateFindNearestFollower() {
                 Vec3 *otherPos = object->GetPosition();
                 Vec3 *pos2 = GetPosition();
                 Vec3 *otherPos2 = object->GetPosition();
-                int dist = ComputeLength2D(pos->x - otherPos->x, pos2->z - otherPos2->z);
+                s32 dist = ComputeLength2D(pos->x - otherPos->x, pos2->z - otherPos2->z);
                 if (dist < nearestDist) {
                     nearest = object;
                     nearestDist = dist;
@@ -149,16 +149,16 @@ void Pokemon::UpdateGrowState(Vec3 *velocity) {
     }
 }
 
-int Pokemon::GetGrowStepSize(int step) {
+s32 Pokemon::GetGrowStepSize(int step) {
     if (mGrowsByStretching) {
         return 0x30000;
     }
     return (step << 14) + 0x10000;
 }
 
-int Pokemon::GetNextGrowSize(int size) {
+s32 Pokemon::GetNextGrowSize(int size) {
     int i;
-    int stepSize;
+    s32 stepSize;
     if (mGrowsByStretching) {
         return GetGrowStepSize(0);
     }

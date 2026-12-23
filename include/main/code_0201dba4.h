@@ -134,7 +134,7 @@ public:
     virtual BOOL IsCompeRunning(s32 player);
     virtual s32 GetCompeScore(s32 player);
     virtual s32 GetCompeTimer(s32 player);
-    virtual s32 IsKeepingBestResults(s32 player);
+    virtual BOOL IsKeepingBestResults(s32 player);
     virtual s32 GetTrialScore(s32 player);
     virtual void AddTrialScore(s32 player, s32 score);
     virtual s32 GetTrialRemovedCount(s32 player);
@@ -218,7 +218,7 @@ public:
     virtual void SetHpGaugeEnabled(u8 enabled);
     virtual void SetHpGaugeShowNowRequested(bool requested);
     virtual void SetMenuSaveEnabled(bool value);
-    virtual u8 IsMenuSaveEnabled();
+    virtual BOOL IsMenuSaveEnabled();
     virtual void AddHealAmount(s32 player, s32 amount, bool showsEffect);
     virtual BOOL IsHealDone(s32 player);
     virtual void SetRestartScript(s32 player);
@@ -434,7 +434,7 @@ public:
     virtual BOOL IsCompeRunning(s32 player);
     virtual s32 GetCompeScore(s32 player);
     virtual s32 GetCompeTimer(s32 player);
-    virtual s32 IsKeepingBestResults(s32 player);
+    virtual BOOL IsKeepingBestResults(s32 player);
     virtual s32 GetTrialScore(s32 player);
     virtual void AddTrialScore(s32 player, s32 score);
     virtual s32 GetTrialRemovedCount(s32 player);
@@ -518,7 +518,7 @@ public:
     virtual void SetHpGaugeEnabled(u8 enabled);
     virtual void SetHpGaugeShowNowRequested(bool requested);
     virtual void SetMenuSaveEnabled(bool value);
-    virtual u8 IsMenuSaveEnabled();
+    virtual BOOL IsMenuSaveEnabled();
     virtual void AddHealAmount(s32 player, s32 amount, bool showsEffect);
     virtual BOOL IsHealDone(s32 player);
     virtual void SetRestartScript(s32 player);

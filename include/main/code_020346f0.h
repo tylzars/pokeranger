@@ -597,8 +597,8 @@ public:
     void UpdateAttackAnimHoldState(Vec3 *velocity);
     void UpdateState107(Vec3 *velocity);
     void UpdateState106(Vec3 *velocity);
-    int GetCircleRadius();
-    int GetCirclingHeading();
+    s32 GetCircleRadius();
+    s32 GetCirclingHeading();
     void UpdateCirclePointState(Vec3 *velocity);
     void UpdateChaseLineTailState(Vec3 *velocity);
     void UpdateDeliverState(Vec3 *velocity);
@@ -609,7 +609,7 @@ public:
     void ReleasePokemonYakumonoAbility(Yakumono *yakumono);
     Vec3 InitPokemonYakumonoAbility(Yakumono *yakumono);
     Pokemon *GetNextMapPokemon();
-    u8 IsClaimed();
+    BOOL IsClaimed();
     void UpdateFollowerTargetState(Vec3 *velocity);
     void UpdateState42(Vec3 *velocity);
     void UpdateBecomeYakumonoState(Vec3 *velocity);
@@ -621,8 +621,8 @@ public:
     void UpdateActionEffectState(Vec3 *velocity);
     void UpdateAttackState(Vec3 *velocity);
     void UpdateShrinkBack();
-    int GetNextGrowSize(int size);
-    int GetGrowStepSize(int step);
+    s32 GetNextGrowSize(int size);
+    s32 GetGrowStepSize(int step);
     void UpdateGrowState(Vec3 *velocity);
     void UpdateBlockCaptureState(Vec3 *velocity);
     Pokemon *StateFindNearestFollower();
@@ -710,7 +710,7 @@ public:
     BOOL TryCaptureReaction(BOOL turnToPlayer);
     BOOL TryFollowerFollow(BOOL turnToPlayer);
     BOOL TryReact(BOOL turnToPlayer);
-    int PickFieldIdleState();
+    s32 PickFieldIdleState();
     void PickRecordEffectState(u16 *state);
     void NopPickIdleState();
     u16 PickCaptureIdleState();
@@ -724,15 +724,15 @@ public:
     void UpdateTerrainAndKindEffects(Vec3 *velocity);
     void UpdateMoveEffects(Vec3 *velocity);
     void SpawnOrbitEffects();
-    int PickOtherInSightState();
+    s32 PickOtherInSightState();
     s32 GetHitTime(u32 hitType);
     u16 PickOtherAsTarget();
-    int GetPointQuadrant(Vec3 *point);
+    s32 GetPointQuadrant(Vec3 *point);
     BOOL DoesVanish();
     BOOL IsNoRestPosition(Vec3 *position);
     BOOL IsInHomeArea(Vec3 *point);
-    int GetHomeDistance();
-    int GetPlayerDistance();
+    s32 GetHomeDistance();
+    s32 GetPlayerDistance();
     s32 GetMaxRestTime();
     s32 GetRandomRestTime();
     void TurnTowardHeading(int heading);
@@ -757,12 +757,12 @@ public:
     void SpawnNoticeEffect();
     void SpawnEffect5fPair();
     void SpawnEffect53Pair();
-    int GetSizeClassExtent();
+    s32 GetSizeClassExtent();
     s32 GetEffectHeight();
-    u8 ShouldTurnFirst();
+    BOOL ShouldTurnFirst();
     s32 GetTurnSpeed();
     u8 GetHeightChangeChance();
-    int GetSightActionTime();
+    s32 GetSightActionTime();
     u32 GetSightAction();
     u8 GetIdleActionChance();
     void StartHopHitState(s32 hitValue);
@@ -771,7 +771,7 @@ public:
     s32 GetBestPercentAgainstSelf();
     void StartPushSpinState(Vec3 *velocity);
     void PrepareHiddenWaitState();
-    int GetNearDistance();
+    s32 GetNearDistance();
     ObjDescEntry *FindPokemonDataFileRefEntry(const char *name);
     void UpdateAimedEffectState(Vec3 *velocity);
     void UpdateSpawnFlanksState(Vec3 *velocity);
@@ -819,15 +819,15 @@ public:
     void ApplyHit(u32 flags, HitArea *source);
     u32 GetHitRate(u32 hitType);
     BOOL TryStartActionState();
-    int TryPickRandomTarget();
+    s32 TryPickRandomTarget();
     void HideInObject(Pokemon *object);
     Pokemon *FindNearestFollower();
-    int PickFollowerTargetState();
-    int StartRunToViewEdge();
+    s32 PickFollowerTargetState();
+    s32 StartRunToViewEdge();
     void StartSpinState();
     void StartCapturedState();
-    int GetRecordEffectState();
-    int GetUnreactingRestState();
+    s32 GetRecordEffectState();
+    s32 GetUnreactingRestState();
     s32 GetRestState();
     void SetState(s32 state);
     BOOL IsDeoxysOtherThanN();
@@ -841,15 +841,15 @@ public:
     void SetTouchable(BOOL enabled);
     Vec3 GetFacingPointPosition(int facing);
     Vec3 GetFacingPointOffset(u32 facing);
-    int GetPointDistance(Vec3 *point);
-    int GetTargetDistance();
+    s32 GetPointDistance(Vec3 *point);
+    s32 GetTargetDistance();
     s32 GetHomeAreaExtent();
-    int GetRunSpeed();
-    int GetWalkSpeed();
+    s32 GetRunSpeed();
+    s32 GetWalkSpeed();
     s32 ScaleBySpeedRate(s32 speed);
     s32 ComputeFallAccel(s32 value);
     BOOL IsHeadingInView(int heading);
-    int GetPointHeading(Vec3 *point);
+    s32 GetPointHeading(Vec3 *point);
     s32 GetTargetHeading();
     s32 GetPlayerHeading();
     void SetMoveAnimation();
@@ -880,9 +880,9 @@ public:
     u8 GetTimeLimitSeconds();
     u8 GetRandomTargetChance();
     void GetMoveDistanceRange(s32 *minDistance, s32 *maxDistance);
-    int GetRandomHeight();
+    s32 GetRandomHeight();
     u32 GetCaptureActionTime();
-    int GetCaptureAction();
+    s32 GetCaptureAction();
     s16 GetIdleActionValue();
     u8 GetIdleAction();
     BOOL IsLargeSize();
@@ -929,16 +929,16 @@ public:
     void ClearFollowerTarget();
     BOOL DismissFollower(s32 unused);
     BOOL StartFollowerJumpSpin(Character *target);
-    int GetExperienceReward();
-    int GetGrantedExperience();
-    int GetSightAngle();
-    int GetFarDistance();
+    s32 GetExperienceReward();
+    s32 GetGrantedExperience();
+    s32 GetSightAngle();
+    s32 GetFarDistance();
     BOOL ShouldShowCaptureNumber();
     void RequestLineHitReaction();
     BOOL IsCaptureRollWon();
     void SpawnCaptureFullEffect();
     s32 GetRecordCaptureCountNeeded();
-    int GetCapturePercent();
+    s32 GetCapturePercent();
     BOOL IsCapturedInstantly();
     BOOL IsIgnoringHits();
     s32 IgnoresLoops();
@@ -976,7 +976,7 @@ public:
     /* 00 */ Player *mFirst;
 };
 
-static inline int GetPokemonPointHeading(Pokemon *pokemon, const Vec3 &point) {
+static inline s32 GetPokemonPointHeading(Pokemon *pokemon, const Vec3 &point) {
     Vec3 copy;
     copy.x = point.x;
     copy.y = point.y;
@@ -984,7 +984,7 @@ static inline int GetPokemonPointHeading(Pokemon *pokemon, const Vec3 &point) {
     return pokemon->GetPointHeading(&copy);
 }
 
-static inline int GetPokemonPointDistance(Pokemon *pokemon, const Vec3 &point) {
+static inline s32 GetPokemonPointDistance(Pokemon *pokemon, const Vec3 &point) {
     Vec3 copy;
     copy.x = point.x;
     copy.y = point.y;

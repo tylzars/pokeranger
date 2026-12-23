@@ -224,7 +224,7 @@ BOOL UpdateTrialStart(Trial *trial) {
     return FALSE;
 }
 
-u8 IsTrialTimed(Trial *trial) {
+BOOL IsTrialTimed(Trial *trial) {
     return trial->mUseTimer;
 }
 

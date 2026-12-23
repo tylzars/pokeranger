@@ -67,7 +67,7 @@ public:
     /* 017 */ u8 mTextCol;
     /* 018 */ u8 mTextRow;
     /* 019 */ u8 pad_019[0x7];
-    /* 020 */ s32 mHasBorder;
+    /* 020 */ BOOL mHasBorder;
     /* 024 */ u16 mScreenMap[0x300];
     /* 624 */ RegionBlock *mCharsBlock;
     /* 628 */ TextPrinter mTextPrinter;
@@ -236,7 +236,7 @@ public:
 };
 
 void FreeObjOpenWinVram(ObjOpenWin *openWin);
-u8 IsObjOpenWinBusy(ObjOpenWin *openWin);
+BOOL IsObjOpenWinBusy(ObjOpenWin *openWin);
 void CloseObjOpenWin(ObjOpenWin *openWin);
 void HideKeyWaitObj(MsgWindowMgr *mgr);
 void ShowKeyWaitObj(MsgWindowMgr *mgr, s32 x, s32 y);

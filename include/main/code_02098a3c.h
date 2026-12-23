@@ -160,7 +160,7 @@ public:
     /* 60 */ u8 *mIconDesc;
     /* 64 */ RegionBlock *mTextCharsBlock;
     /* 68 */ RegionBlock *mBlankCharBlock;
-    /* 6c */ void *mBlankChar;
+    /* 6c */ u8 *mBlankChar;
     /* 70 */ u32 mStyle;
     /* 74 */ void *mBorderCharsFile;
     /* 78 */ void *mFirstPaletteData;

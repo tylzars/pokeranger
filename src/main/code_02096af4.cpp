@@ -253,7 +253,7 @@ void FillMsgWindowTextCells(MsgWindow *win) {
 }
 
 void MsgWindow::BuildBorder() {
-    if (mHasBorder != 0) {
+    if (mHasBorder != FALSE) {
         u16 base = mBorderTile + (mPaletteIndex << 12);
         s32 right = mWidth - 1;
         s32 bottom = (mHeight - 1) * mWidth;
@@ -640,7 +640,7 @@ void CloseObjOpenWin(ObjOpenWin *openWin) {
     FreeObjOpenWinVram(openWin);
 }
 
-u8 IsObjOpenWinBusy(ObjOpenWin *openWin) {
+BOOL IsObjOpenWinBusy(ObjOpenWin *openWin) {
     return openWin->mIsBusy;
 }
 

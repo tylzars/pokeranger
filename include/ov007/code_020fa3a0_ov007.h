@@ -52,7 +52,7 @@ public:
     /* 2c0 */ ColorFade mColorFade;
     /* 2d4 */ Vec3 mTargetPos;
     /* 2e0 */ s32 mMoveTimer;
-    /* 2e4 */ s32 mIsHeroine;
+    /* 2e4 */ BOOL mIsHeroine;
     /* 2e8 */ s32 mShrinkPerFrame;
     /* 2ec */ u8 mShrinking;
     /* 2ed */ u8 mShrinkTimer;

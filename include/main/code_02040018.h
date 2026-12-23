@@ -50,7 +50,7 @@ struct PokemonSpawnParams {
     /* 26 */ s16 mSpawnId;
     /* 28 */ s16 mPartyIndex;
     /* 2a */ u8 mUnk_2a;
-    /* 2c */ void *mSourcePokemon;
+    /* 2c */ Pokemon *mSourcePokemon;
 };
 
 struct MapObjectSpawnParams {

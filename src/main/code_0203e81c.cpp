@@ -14,7 +14,7 @@ void Pokemon::RemoveFromPlay() {
     mCharacterFlags |= CHARACTER_FLAG_DELETE_REQUESTED;
 }
 
-int Pokemon::PickOtherInSightState() {
+s32 Pokemon::PickOtherInSightState() {
     Pokemon *best = NULL;
     s32 bestDistance = 0x7fffffff;
     for (Pokemon *other = mList->mFirst; other != NULL; other = other->mNext) {

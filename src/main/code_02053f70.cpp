@@ -187,7 +187,7 @@ MapBg::MapBg(MapBgParams *params) {
             mCellSlots[colsOrCell] = -1;
         }
         value = value * mParams.mCellTiles;
-        mWindowScreenMap = AllocBlock(mParams.mCellTiles * value * 2);
+        mWindowScreenMap = (s16 *) AllocBlock(mParams.mCellTiles * value * 2);
         mCurrentPalette = mParams.mPalette;
     }
     blankColor = 0;
@@ -235,7 +235,7 @@ MapBg::MapBg(MapBgParams *params) {
         *tile = blankColor;
         tile++;
     }
-    mTintedPalette = AllocBlock(mParams.mPaletteSize & ~1);
+    mTintedPalette = (u16 *) AllocBlock(mParams.mPaletteSize & ~1);
     MIi_CpuCopy16(mParams.mPalette, mTintedPalette, mParams.mPaletteSize);
 }
 
@@ -475,11 +475,11 @@ static inline BOOL IsMapBgAnimAbsentOrHeld(BgAnimCommand *command) {
     return isAbsentOrHeld;
 }
 
-u8 IsMapBgFullUploadPending(MapBg *mapBg) {
+BOOL IsMapBgFullUploadPending(MapBg *mapBg) {
     return mapBg->mFullUploadPending;
 }
 
-u8 IsMapBgPaletteUploadPending(MapBg *mapBg) {
+BOOL IsMapBgPaletteUploadPending(MapBg *mapBg) {
     return mapBg->mPaletteUploadPending;
 }
 
@@ -649,7 +649,7 @@ void QueueCellMapBgScreenMap(MapBg *mapBg, s32 scrollX, s32 scrollY) {
     mapBytes = clearCellTiles * (clearCellTiles * (mapBg->mWindowCellWidth * mapBg->mWindowCellHeight)) * 2;
     MIi_CpuClear16(*(u16 *) zero, mapBg->mWindowScreenMap, mapBytes);
     drawCount = mapBg->mWindowCellWidth * mapBg->mWindowCellHeight;
-    screenMap = (s16 *) mapBg->mWindowScreenMap;
+    screenMap = mapBg->mWindowScreenMap;
     for (drawSlot = 0; drawSlot < drawCount; drawSlot++) {
         drawCell = mapBg->mSlotCells[drawSlot];
         if (drawCell != -1) {
@@ -799,7 +799,7 @@ void SetMapBgScroll(MapBg *mapBg, s32 scrollX, s32 scrollY) {
 void BuildMapBgPalette(MapBg *mapBg) {
     s32 count = mapBg->mParams.mPaletteSize >> 1;
     const u16 *source = (const u16 *) mapBg->mCurrentPalette;
-    u16 *dest = (u16 *) mapBg->mTintedPalette;
+    u16 *dest = mapBg->mTintedPalette;
     s32 i;
     u32 redGreen;
     u32 blue;

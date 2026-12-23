@@ -887,7 +887,7 @@ void AddMapFgmHandle(MapFgmList *list, MapFgmHandle *handle) {
     list->mHead = handle;
 }
 
-int RemoveMapFgmHandle(MapFgmList *list, MapFgmHandle *handle) {
+s32 RemoveMapFgmHandle(MapFgmList *list, MapFgmHandle *handle) {
     if (handle->mPrevHandle != NULL) {
         handle->mPrevHandle->mNextHandle = handle->mNextHandle;
     }

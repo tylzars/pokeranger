@@ -120,8 +120,8 @@ public:
     /* 08 */ PlayerTouchState mPlayerStates[1];
 };
 
-int DispatchTouch(TPTargetMgr *mgr, s32 player, ScreenPoint *point, u32 pressed, u32 down, u32 released, u8 ignorePoint,
-                  u8 aheadSearch);
+BOOL DispatchTouch(TPTargetMgr *mgr, s32 player, ScreenPoint *point, u32 pressed, u32 down, u32 released,
+                   u8 ignorePoint, u8 aheadSearch);
 BOOL IsPlayerTouchAllowed(TPTargetMgr *mgr, s32 player);
 BOOL IsPlayerMenuOpenAllowed(TPTargetMgr *mgr, s32 player);
 BOOL GetScreenPointAhead(s32 partyIndex, ScreenPoint *outPoint, s32 distance);

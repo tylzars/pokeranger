@@ -707,8 +707,8 @@ BOOL IsYakumonoReactionSeen(PlayerRecord *record, u32 yakumonoId) {
 }
 
 // Whether every Zukan entry but 91, 135 and 213 is filled; variables 0x7a and 0x65 must be set too.
-u32 IsZukanComplete(PlayerRecord *record) {
-    u32 result = FALSE;
+BOOL IsZukanComplete(PlayerRecord *record) {
+    BOOL result = FALSE;
     s32 i;
     if (record->mVariables[0x7a] != 1) {
         return FALSE;

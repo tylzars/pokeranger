@@ -3,7 +3,7 @@
 
 #pragma thumb on
 
-int Pokemon::GetTargetDistance() {
+s32 Pokemon::GetTargetDistance() {
     Vec3 *positionForX = GetPosition();
     Vec3 *positionForZ = GetPosition();
     return ComputeLength2D(positionForX->x - mTarget.x, positionForZ->z - mTarget.z);

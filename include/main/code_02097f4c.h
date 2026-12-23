@@ -91,7 +91,7 @@ public:
 };
 
 struct TextKindRow {
-    /* 00 */ s32 mHasTags;
+    /* 00 */ BOOL mHasTags;
     /* 04 */ u32 mFileId;
     /* 08 */ u32 mShift;
 };

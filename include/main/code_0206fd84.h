@@ -745,7 +745,7 @@ public:
 
 class MenuBase : public ModeFade {
 public:
-    MenuBase(const MenuParams &params) : mParams(params), mSkipsFadeOut(0), mFadeFrameCount(0), mMemberIndex(0) {}
+    MenuBase(const MenuParams &params) : mParams(params), mSkipsFadeOut(FALSE), mFadeFrameCount(0), mMemberIndex(0) {}
     virtual ~MenuBase() {}
     s32 LookupWazaKindAnim(s32 wazaKind);
     s32 AppendPokemonLimitCount(s32 pos, u16 *text);
@@ -805,7 +805,7 @@ public:
 
     /* 04 */ HSN::FgmHandle mMenuFgm;
     /* 14 */ MenuParams mParams;
-    /* 38 */ s32 mSkipsFadeOut;
+    /* 38 */ BOOL mSkipsFadeOut;
     /* 3c */ s32 mFadeFrameCount;
     /* 40 */ u16 mMemberIndex;
 };
@@ -1240,7 +1240,7 @@ public:
     /* 4798 */ MenuIconGroup mMenuIcons;
     /* 4808 */ MenuIcon mUnk_4808;
     /* 54d0 */ s32 mMissionId;
-    /* 54d4 */ s32 mHasMission;
+    /* 54d4 */ BOOL mHasMission;
     /* 54d8 */ s32 mChoice;
     /* 54dc */ u8 mInputDisabled;
     /* 54dd */ u8 mFirstDrawPending;

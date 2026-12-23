@@ -2562,7 +2562,7 @@ void SpawnAssistRateEffects(MapSnatch *mapSnatch) {
     }
 }
 
-int CountMarkedLineupPokemon(MapSnatch *mapSnatch) {
+s32 CountMarkedLineupPokemon(MapSnatch *mapSnatch) {
     s32 count = 0;
     s32 i;
     s32 lineupCount = mapSnatch->mLineupCount;
@@ -3586,14 +3586,14 @@ void MapSnatch::DrawAll(MapCamera *camera) {
 }
 
 // Returns whether the picked lineup Pokemon can be used now and, unless only checking, shows its message.
-int ShowPickMessage(MapSnatch *mapSnatch, BOOL checkOnly) {
-    s32 isUsable;
+BOOL ShowPickMessage(MapSnatch *mapSnatch, BOOL checkOnly) {
+    BOOL isUsable;
     Pokemon *pokemon;
     s32 currentHp;
     s32 hpCost;
     s32 messageId;
     s32 typeSpeciesOrCost;
-    isUsable = 1;
+    isUsable = TRUE;
     if (mapSnatch->mPickedIndex != -1) {
         pokemon = mapSnatch->mLineup[mapSnatch->mPickedIndex].mPokemon;
         currentHp = 0;
@@ -3609,7 +3609,7 @@ int ShowPickMessage(MapSnatch *mapSnatch, BOOL checkOnly) {
                 } else if (typeSpeciesOrCost == SPECIES_MINUN_PARTNER) {
                     messageId = 0xd60020;
                 }
-                isUsable = 0;
+                isUsable = FALSE;
             } else if (typeSpeciesOrCost == SPECIES_PLUSLE_PARTNER) {
                 messageId = 0xd6001d;
             } else if (typeSpeciesOrCost == SPECIES_MINUN_PARTNER) {
@@ -4161,15 +4161,15 @@ s32 MapSnatch::RecordCapture(Pokemon *pokemon) {
 
 inline MapBase::~MapBase() {}
 
-int RecordFreshCaptures(MapSnatch *mapSnatch) {
-    s32 leveledUp = 0;
+BOOL RecordFreshCaptures(MapSnatch *mapSnatch) {
+    BOOL leveledUp = FALSE;
     Pokemon *pokemon = mapSnatch->GetPokemonList()->mFirst;
     while (pokemon != NULL) {
         if (pokemon->IsCaptured() != FALSE) {
             u32 flags = pokemon->mCharacterFlags;
             if ((flags & CHARACTER_FLAG_IN_PLAY) == 0 && (flags & CHARACTER_FLAG_DELETE_REQUESTED) == 0) {
                 if (mapSnatch->RecordCapture(pokemon) != 0) {
-                    leveledUp = 1;
+                    leveledUp = TRUE;
                 }
             }
         }

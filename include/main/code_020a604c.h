@@ -43,7 +43,7 @@ void StartTrialSuccess(Trial *trial);
 void RequestTrialLineupToggle(Trial *trial);
 s32 PickTrialPokemon(Trial *trial, Pokemon *pokemon);
 s32 GetTrialTime(Trial *trial);
-u8 IsTrialTimed(Trial *trial);
+BOOL IsTrialTimed(Trial *trial);
 BOOL UpdateTrialStart(Trial *trial);
 BOOL CanOpenQuitPrompt(Trial *trial);
 BOOL IsTrialQuitAllowed(Trial *trial);

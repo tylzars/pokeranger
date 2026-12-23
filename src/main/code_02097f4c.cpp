@@ -901,7 +901,7 @@ u16 *GetPokemonBunrui(MessageTextMgr *mgr, u32 speciesNo, u8 variant) {
 }
 
 u16 *GetKindText(MessageTextMgr *mgr, s32 kind, u32 index) {
-    if (gTextKindTable[kind].mHasTags == 0) {
+    if (gTextKindTable[kind].mHasTags == FALSE) {
         ReadMessageText(mgr, index | (gTextKindTable[kind].mFileId << gTextKindTable[kind].mShift), mgr->mTextBuffer);
     } else {
         LoadMessageText(mgr, index | (gTextKindTable[kind].mFileId << gTextKindTable[kind].mShift), mgr->mTextBuffer);

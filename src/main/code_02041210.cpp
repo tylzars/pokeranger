@@ -4,7 +4,7 @@
 
 #pragma thumb on
 
-int Pokemon::GetPlayerDistance() {
+s32 Pokemon::GetPlayerDistance() {
     Vec3 *position = GetPosition();
     Vec3 *player = GetPlayerPosition();
     Vec3 *positionAgain = GetPosition();

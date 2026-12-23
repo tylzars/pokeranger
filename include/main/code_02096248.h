@@ -122,9 +122,9 @@ public:
     /* 060 */ u8 *mCharsCopy;
     /* 064 */ u16 *mPaletteCopy;
     /* 068 */ u16 *mScreenMapCopy;
-    /* 06c */ void *mCurrentChars;
+    /* 06c */ u8 *mCurrentChars;
     /* 070 */ u16 *mCurrentScreenMap;
-    /* 074 */ void *mWindowScreenMap;
+    /* 074 */ s16 *mWindowScreenMap;
     /* 078 */ s16 *mUploadedSlotCells;
     /* 07c */ s16 *mSlotCells;
     /* 080 */ s16 *mCellSlots;
@@ -137,7 +137,7 @@ public:
     /* 098 */ u8 mBlankTile[0x40];
     /* 0d8 */ u16 mTintColor;
     /* 0da */ u8 pad_0da[0x2];
-    /* 0dc */ void *mTintedPalette;
+    /* 0dc */ u16 *mTintedPalette;
     /* 0e0 */ s32 mScale;
     /* 0e4 */ BgAnimBounds mAnimBounds;
     /* 0f8 */ BgAnim mAnims[MAP_BG_ANIM_COUNT];

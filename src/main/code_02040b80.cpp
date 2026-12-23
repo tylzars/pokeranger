@@ -7,7 +7,7 @@
 
 #pragma thumb on
 
-int Pokemon::GetPointQuadrant(Vec3 *point) {
+s32 Pokemon::GetPointQuadrant(Vec3 *point) {
     if (GetPosition()->x < point->x) {
         if (GetPosition()->z < point->z) {
             return 1;
