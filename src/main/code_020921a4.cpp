@@ -46,7 +46,7 @@ void CheckYakumonoHits(Yakumono *yakumono) {
     if ((yakumono->mCharacterFlags & 3) == 0) {
         return;
     }
-    if (yakumono->mHitEnabled == 0) {
+    if (yakumono->mHitEnabled == FALSE) {
         return;
     }
     list = &gMapMgr->mCurrentMap->mHitAreas.mActiveList;
@@ -57,11 +57,11 @@ void CheckYakumonoHits(Yakumono *yakumono) {
     for (area = list->mHead; area != NULL; area = GetNextHitArea(area)) {
         if ((area->mFlags & 1) != 0) {
             if ((area->mTargetMask & 8) != 0) {
-                if (((IsCharacterHandleValid(&area->mOwner) != 0) ? ((Yakumono *) area->mOwner.mCharacter) : (none)) !=
-                    yakumono) {
+                if (((IsCharacterHandleValid(&area->mOwner) != FALSE) ? ((Yakumono *) area->mOwner.mCharacter)
+                                                                      : (none)) != yakumono) {
                     CollCommon &coll = *yakumono;
                     RefreshCollisionShape(&coll);
-                    if (DoShapesOverlap(area, &yakumono->CollCommon::mShape) != 0) {
+                    if (DoShapesOverlap(area, &yakumono->CollCommon::mShape) != FALSE) {
                         CallOwnerOnHit(area, (UnkStruct_02007bc4 *) yakumono);
                         yakumono->ApplyHitArea(area);
                     }
@@ -73,7 +73,7 @@ void CheckYakumonoHits(Yakumono *yakumono) {
 
 void Yakumono::UpdateAnim() {
     if (mListEntry != NULL && mListEntry->mUnk_14 != 0 && mState == YAKUMONO_STATE_REST &&
-        ((Pokemon *) this)->func_020043d8() == 0) {
+        ((Pokemon *) this)->func_020043d8() == FALSE) {
         return;
     }
     if (mObjDescs[mAnimation] == NULL) {
@@ -87,11 +87,11 @@ void Yakumono::UpdateAnim() {
         AnimateSegmentChain(mSegmentChain, 0);
     }
     AdvanceYakumonoExtras(this);
-    if (IsOneShotYakumonoAction(mActionId) != 0) {
-        if (IsAnimEnding(&mAnim, Billboard::mData) != 0) {
+    if (IsOneShotYakumonoAction(mActionId) != FALSE) {
+        if (IsAnimEnding(&mAnim, Billboard::mData) != FALSE) {
             mAnim.mFlags |= ANIM_FLAG_PAUSED;
         }
-        if (IsYakumonoSecondAnimDone(this) == 0) {
+        if (IsYakumonoSecondAnimDone(this) == FALSE) {
             return;
         }
         if (mActionId == 27) {
@@ -103,14 +103,14 @@ void Yakumono::UpdateAnim() {
         } else if (mActionId == 28) {
             SetYakumonoAction(this, 29);
         } else {
-            SetYakumonoSecondAnimPaused(this, 1);
+            SetYakumonoSecondAnimPaused(this, TRUE);
         }
     } else {
         if ((u32) (mActionId - 8) > 1) {
             return;
         }
         mAnim.mFlags |= ANIM_FLAG_PAUSED;
-        SetYakumonoSecondAnimPaused(this, 1);
+        SetYakumonoSecondAnimPaused(this, TRUE);
     }
 }
 
@@ -163,7 +163,7 @@ static inline u16 AddColors(s32 color, s32 color2) {
 void Yakumono::DrawCharacter() {
     s32 alpha;
     u32 i;
-    if (((Pokemon *) this)->func_020043d8() == 0) {
+    if (((Pokemon *) this)->func_020043d8() == FALSE) {
         SetBillboardPosition((u8 *) this + 8, vfunc_08());
         return;
     }
@@ -217,7 +217,7 @@ void Yakumono::DrawCharacter() {
             }
             alpha = mAlpha;
             if (mSegmentChain != NULL) {
-                if (IsYakumonoPointHidden(this, vfunc_08()) != 0) {
+                if (IsYakumonoPointHidden(this, vfunc_08()) != FALSE) {
                     alpha = 0;
                 }
             }
@@ -247,10 +247,10 @@ void Yakumono::DrawCharacter() {
                 for (i = 0; i < mSegmentChain->mData->mSegmentCount; i++) {
                     Vec3 *segmentPos = GetSegmentPosition(mSegmentChain, i);
                     if (segmentPos != NULL) {
-                        s32 hidden = IsYakumonoPointHidden(this, segmentPos);
+                        BOOL hidden = IsYakumonoPointHidden(this, segmentPos);
                         if (mSegmentChain->mData != NULL && i <= mSegmentChain->mData->mSegmentCount) {
                             Billboard *billboard = mSegmentChain->mSegments[i].mBillboard;
-                            if (hidden != 0) {
+                            if (hidden != FALSE) {
                                 billboard->mDrawFlags |= 1;
                             } else {
                                 billboard->mDrawFlags &= ~1;
@@ -261,9 +261,9 @@ void Yakumono::DrawCharacter() {
                 DrawSegmentChain(mSegmentChain);
             }
         }
-        SetYakumonoEffectsHidden(&mCommandRunner, 0);
+        SetYakumonoEffectsHidden(&mCommandRunner, FALSE);
     } else {
-        SetYakumonoEffectsHidden(&mCommandRunner, 1);
+        SetYakumonoEffectsHidden(&mCommandRunner, TRUE);
     }
 }
 #pragma thumb on
@@ -277,7 +277,7 @@ void DrawBillboardOutline(Billboard *billboard, s32 outlinePalette, s32 offset) 
     Vec3 center = billboard->mBillboardPos;
     Vec3 shifted = center;
     oldColor = GetBillboardColor(billboard);
-    SetBillboardColor(billboard, 0x7fff);
+    SetBillboardColor(billboard, COLOR15_WHITE);
     shifted.x += offset;
     SetBillboardPosition(billboard, &shifted);
     billboard->Billboard::Draw();
@@ -307,7 +307,7 @@ void DrawBillboardOutline(Billboard *billboard, s32 outlinePalette, s32 offset) 
 void Yakumono::Draw() {
     s32 outlinePalette;
     s32 i;
-    s32 outlineExtras;
+    BOOL outlineExtras;
     DrawYakumonoExtras(this);
     Character::Draw();
     if ((mCharacterFlags & 0x3e0) == 0) {
@@ -320,13 +320,13 @@ void Yakumono::Draw() {
     if (mSecondBillboard != NULL) {
         DrawBillboardOutline(mSecondBillboard, outlinePalette, mOutlineOffset);
     }
-    outlineExtras = 0;
+    outlineExtras = FALSE;
     if (mListEntry != NULL) {
         if (mListEntry->mExtraKind == 1) {
-            outlineExtras = 1;
+            outlineExtras = TRUE;
         }
     }
-    if (outlineExtras == 0) {
+    if (outlineExtras == FALSE) {
         return;
     }
     for (i = 0; i < 3; i++) {
@@ -339,7 +339,7 @@ void Yakumono::Draw() {
 void DrawYakumonoShadow(Yakumono *yakumono) {
     s32 alpha;
     s32 shadowAlpha;
-    if (((Pokemon *) yakumono)->func_020043d8() != 0) {
+    if (((Pokemon *) yakumono)->func_020043d8() != FALSE) {
         if ((yakumono->mCharacterFlags & 0xe000) == 0) {
             Vec3 ground = *yakumono->vfunc_08();
             ground.y = 0;
@@ -357,9 +357,9 @@ void DrawYakumonoShadow(Yakumono *yakumono) {
             }
             yakumono->mShadow.mAlpha = shadowAlpha;
             DrawShadowQuad(&yakumono->mShadow);
-            SetYakumonoEffectsHidden(&yakumono->mCommandRunner, 0);
+            SetYakumonoEffectsHidden(&yakumono->mCommandRunner, FALSE);
         } else {
-            SetYakumonoEffectsHidden(&yakumono->mCommandRunner, 1);
+            SetYakumonoEffectsHidden(&yakumono->mCommandRunner, TRUE);
         }
     }
 }
@@ -398,7 +398,7 @@ s32 Yakumono::CheckRequirement(s32 entryId, u32 amount, s32 includeSingle) {
             for (j = 0; j < 4; j++) {
                 if (entryId == group->mRequiredAmounts[j].mId) {
                     if (amount >= group->mRequiredAmounts[j].mAmount) {
-                        if (group->mAccumulates != 0 || includeSingle == 1) {
+                        if (group->mAccumulates != FALSE || includeSingle == TRUE) {
                             return 1;
                         }
                     }

@@ -162,7 +162,7 @@ MessageWindowObject::MessageWindowObject(s32 b, s32 c, s32 d, u8 *e) : Obj(0) {
     mFileData = NULL;
     mOwnsVram = TRUE;
     switch (b) {
-        case 1:
+        case MESSAGE_OBJECT_NEXT_MSG:
             mPaletteCount = 1;
             OpenCompressibleFile(&f, "obj_next_msg.dat");
             mFileData = AllocBlock(GetPaddedFileSize(&f, 1));
@@ -171,10 +171,10 @@ MessageWindowObject::MessageWindowObject(s32 b, s32 c, s32 d, u8 *e) : Obj(0) {
             LoadDataFileData(&g, mFileData, GetFileDataSize(&f));
             mDesc = GetDataFileEntry(&g, 0);
             SetMessageObjectPosition(this, c, d);
-            SetObjParked(this, 0);
-            SetObjDesc(this, mDesc, mPaletteCount, 1);
+            SetObjParked(this, FALSE);
+            SetObjDesc(this, mDesc, mPaletteCount, TRUE);
             break;
-        case 2:
+        case MESSAGE_OBJECT_MSG_ICON:
             mPaletteCount = 1;
             OpenCompressibleFile(&f, "obj_msg_icon.dat");
             mFileData = AllocBlock(GetPaddedFileSize(&f, 1));
@@ -183,19 +183,19 @@ MessageWindowObject::MessageWindowObject(s32 b, s32 c, s32 d, u8 *e) : Obj(0) {
             LoadDataFileData(&g, mFileData, GetFileDataSize(&f));
             mDesc = GetDataFileEntry(&g, 0);
             SetMessageObjectPosition(this, c - 10, d - 11);
-            SetObjParked(this, 0);
-            SetObjDesc(this, mDesc, mPaletteCount, 1);
+            SetObjParked(this, FALSE);
+            SetObjDesc(this, mDesc, mPaletteCount, TRUE);
             break;
         default:
             mPaletteCount = 4;
-            SetObjDesc(this, e, mPaletteCount, 1);
+            SetObjDesc(this, e, mPaletteCount, TRUE);
             mDesc = e;
             SetObjAnim(this, b - 3);
             SetMessageObjectPosition(this, c - 10, d - 11);
             break;
     }
     mKind = b;
-    if (IsMessageFileOpen(&f) != 0) {
+    if (IsMessageFileOpen(&f) != FALSE) {
         FS_CloseFile(&f);
     }
 }
@@ -204,7 +204,7 @@ MessageWindowObject::MessageWindowObject(Obj &a, s32 b, s32 c, s32 d) : Obj(a) {
     mOwnsVram = FALSE;
     mFileData = NULL;
     SetMessageObjectPosition(this, c - 10, d - 11);
-    SetObjParked(this, 0);
+    SetObjParked(this, FALSE);
     SetObjAnim(this, b - 3);
     mKind = b;
 }
@@ -214,7 +214,7 @@ MessageWindowObject::~MessageWindowObject() {
         FreeBlock(mFileData);
     }
     mFileData = NULL;
-    if (mOwnsVram != 0) {
+    if (mOwnsVram != FALSE) {
         FreeObjCharsVram(this);
         FreeObjPaletteVram(this);
     }
@@ -262,7 +262,7 @@ MessageWindow::MessageWindow(s32 b, s32 c, s32 d, s32 e, s32 f) {
 }
 
 MessageWindow::~MessageWindow() {
-    ReleaseVram(1);
+    ReleaseVram(TRUE);
     FreeBlock(mTextBuffer);
     FreeBlock(mBlankChar);
     if (mBorderCharsFile != NULL) {
@@ -294,7 +294,7 @@ void MessageWindow::InitWindow(MessageWindowParams *params) {
     const char *widthFileName;
 
     mBgNumber = params->mBgNumber;
-    AddMessageWindow(gMessageWindowMgr, this, 0);
+    AddMessageWindow(gMessageWindowMgr, this, FALSE);
     missionState = gMissionState;
     if (missionState != NULL) {
         SetVariable(missionState, 0x001000d4, RandomBelow(&gMapMgr->mRandom, 12));
@@ -359,7 +359,7 @@ void MessageWindow::InitWindow(MessageWindowParams *params) {
             font->mWidths = (u8 *) AllocBlock(size);
             ReadFileData(&f, font->mWidths, 0);
             DC_FlushRange(font->mWidths, size);
-            if (IsMessageFileOpen(&f) != 0) {
+            if (IsMessageFileOpen(&f) != FALSE) {
                 FS_CloseFile(&f);
             }
         }
@@ -369,7 +369,7 @@ void MessageWindow::InitWindow(MessageWindowParams *params) {
     SetMessageColors(this, params->mTextColors);
     Reset();
     ResetFlagsAndArgs();
-    ReleaseVram(0);
+    ReleaseVram(FALSE);
     MI_CpuFill8(&mStyle, 0, 24);
     mStyle = params->mStyle;
     mUseFirstPalette = TRUE;
@@ -404,7 +404,7 @@ void MessageWindow::InitTextVram(s32 width, s32 height) {
 }
 
 void MessageWindow::ReleaseVram(s32 shouldFree) {
-    if (shouldFree != 0) {
+    if (shouldFree != FALSE) {
         if (mBlankCharBlock != NULL) {
             FreeBgCharsBlock(mBgNumber, &mBlankCharBlock->mNode);
         }
@@ -431,7 +431,7 @@ void MessageWindow::LoadStyle() {
 
     InitFile(&file);
     if (mStyle == 0) {
-        if (IsMessageFileOpen(&file) != 0) {
+        if (IsMessageFileOpen(&file) != FALSE) {
             FS_CloseFile(&file);
         }
         return;
@@ -458,8 +458,8 @@ void MessageWindow::LoadStyle() {
         SeekFileFromStart(&file, gMessageWindowStyles[mStyle].mPaletteIndex << 5);
         ReadFileData(&file, mFirstPaletteData, 0x20);
         if (mBorderPaletteBlock == NULL) {
-            RangeAllocator *h = gRangeAllocator;
-            mBorderPaletteBlock = AllocInRange(h, 0x20, IsMainScreenBg(mBgNumber));
+            RangeAllocator *allocator = gRangeAllocator;
+            mBorderPaletteBlock = AllocInRange(allocator, 0x20, IsMainScreenBg(mBgNumber));
         }
     }
     if (OpenCompressibleFile(&file, gMessageWindowStyles[mStyle].mSecondPaletteFileName)) {
@@ -470,18 +470,18 @@ void MessageWindow::LoadStyle() {
         SeekFileFromStart(&file, gMessageWindowStyles[mStyle].mPaletteIndex << 5);
         ReadFileData(&file, mSecondPaletteData, 0x20);
         if (mBorderPaletteBlock == NULL) {
-            RangeAllocator *h = gRangeAllocator;
-            mBorderPaletteBlock = AllocInRange(h, 0x20, IsMainScreenBg(mBgNumber));
+            RangeAllocator *allocator = gRangeAllocator;
+            mBorderPaletteBlock = AllocInRange(allocator, 0x20, IsMainScreenBg(mBgNumber));
         }
     }
-    SetMessageWindowPalette(this, 1);
-    if (IsMessageFileOpen(&file) != 0) {
+    SetMessageWindowPalette(this, TRUE);
+    if (IsMessageFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
 }
 
 void SetMessageWindowPalette(MessageWindow *window, s32 useFirst) {
-    if (useFirst != 0) {
+    if (useFirst != FALSE) {
         DC_FlushRange(window->mFirstPaletteData, 32);
         QueueMessagePlttLoad(window->mBgNumber, window->mFirstPaletteData, (*window->mBorderPaletteBlock)->mStart, 32);
     } else {
@@ -497,15 +497,15 @@ void MessageWindow::LoadIconFile(s32 kind) {
     InitFile(&file);
     ClearDataFile(&dataFile);
     switch (kind) {
-        case 1:
-        case 2:
-            if (IsMessageFileOpen(&file) != 0) {
+        case MESSAGE_OBJECT_NEXT_MSG:
+        case MESSAGE_OBJECT_MSG_ICON:
+            if (IsMessageFileOpen(&file) != FALSE) {
                 FS_CloseFile(&file);
             }
             break;
         default:
             if (mIconFile != NULL) {
-                if (IsMessageFileOpen(&file) != 0) {
+                if (IsMessageFileOpen(&file) != FALSE) {
                     FS_CloseFile(&file);
                 }
             } else {
@@ -515,7 +515,7 @@ void MessageWindow::LoadIconFile(s32 kind) {
                 DC_FlushRange(mIconFile, GetFileDataSize(&file));
                 LoadDataFileData(&dataFile, mIconFile, GetFileDataSize(&file));
                 mIconDesc = GetDataFileEntry(&dataFile, 0);
-                if (IsMessageFileOpen(&file) != 0) {
+                if (IsMessageFileOpen(&file) != FALSE) {
                     FS_CloseFile(&file);
                 }
             }
@@ -538,7 +538,7 @@ MessageWindowObject *MessageWindow::CreateObject(s32 kind, s32 x, s32 y) {
 
 void MessageWindow::ShowObject(s32 kind, s32 x, s32 y, s32 shouldReuse) {
     MessageWindowObject *object;
-    if (shouldReuse == 1) {
+    if (shouldReuse == TRUE) {
         object = FindMessageObjectByKind(mObjects, kind);
         if (object != 0) {
             SetMessageObjectPosition(object, x, y);
@@ -570,7 +570,7 @@ void MessageWindow::StartText(u16 *text) {
 }
 
 void RestartMessageWithText(MessageWindow *window, u16 *text) {
-    if (window->mBlinkEnabled == 1) {
+    if (window->mBlinkEnabled == TRUE) {
         StopMessageBlink(window);
     }
     window->mWindowFlags = 0;
@@ -585,7 +585,7 @@ void StartMessageTextById(MessageWindow *window, s32 textId) {
 }
 
 void MessageWindow::RestartWithTextId(s32 textId) {
-    if (mBlinkEnabled == 1) {
+    if (mBlinkEnabled == TRUE) {
         StopMessageBlink(this);
     }
     mWindowFlags = 0;
@@ -633,7 +633,7 @@ void MessageWindow::PrintGlyph(s32 code, s32 keepPen) {
     }
     if (penX + advance <= maxX && penY + font->mGlyphHeight <= maxY) {
         DrawMessageGlyph(this, code);
-        if (keepPen == 0) {
+        if (keepPen == FALSE) {
             s32 penAdvance = GetPrintGlyphAdvance(this, code);
             mPenX = mPenX + (s8) (mCharSpacing + penAdvance);
         }
@@ -642,9 +642,9 @@ void MessageWindow::PrintGlyph(s32 code, s32 keepPen) {
 
 void MessageWindow::Reset() {
     MessageBitmap::Reset();
-    u8 b = mTextY;
+    u8 textY = mTextY;
     mPenX = mTextX;
-    mPenY = b;
+    mPenY = textY;
     DeleteObjects(mObjects);
     mObjects = NULL;
     mSourceObject = NULL;
@@ -743,9 +743,9 @@ void MessageWindow::SetSize(s32 lineCount, s32 width) {
 #pragma thumb on
 
 void SetupMessageWindowBg(MessageWindow *window, u32 bgNum) {
-    window->ReleaseVram(1);
+    window->ReleaseVram(TRUE);
     window->mBgNumber = bgNum;
-    AddMessageWindow(gMessageWindowMgr, window, 1);
+    AddMessageWindow(gMessageWindowMgr, window, TRUE);
     window->InitTextVram(window->mWidth, window->mHeight);
     window->LoadStyle();
 }
@@ -767,15 +767,15 @@ void MessageWindow::ExecCodes() {
     MessageColorsView words1;
     MessageColorsView words2;
     s32 printedCount = 0;
-    s32 isWaiting = 0;
-    s32 isPressed;
+    BOOL isWaiting = FALSE;
+    BOOL isPressed;
     s32 code;
     s32 x;
     s32 y;
     Unk02001af4 *keys;
     if (mCharDelay == (u16) (3 - gGameData->mTextSpeed) &&
         (keys = &gInputMgr->mUnk_38, (GetHeldKeys(keys) & GetTouchOrKeyMask(keys)) != 0)) {
-        if (mKeyDownEnabled != 0 && mKeyDownFrames < 250) {
+        if (mKeyDownEnabled != FALSE && mKeyDownFrames < 250) {
             mKeyDownFrames++;
             if (mKeyDownFrames == 1) {
                 AddStat(gPlayStats, 0x11000010, 1);
@@ -791,11 +791,11 @@ void MessageWindow::ExecCodes() {
         code = *mNextCode;
         switch (code) {
             case MSG_CODE_END:
-                isPressed = GetAllowedPressedKeys(gInputMgr) ? 1 : 0;
+                isPressed = GetAllowedPressedKeys(gInputMgr) ? TRUE : FALSE;
                 if (printedCount != 0) {
-                    isPressed = 0;
+                    isPressed = FALSE;
                 }
-                if (isPressed != 0) {
+                if (isPressed != FALSE) {
                     mNextCode = NULL;
                     if (mEndFgmNumber != 0) {
                         HSN::FgmHandle *y = &mFgmHandle;
@@ -808,7 +808,7 @@ void MessageWindow::ExecCodes() {
                         mWindowFlags = mWindowFlags | MESSAGE_WINDOW_HIDDEN;
                     }
                 } else {
-                    isWaiting = 1;
+                    isWaiting = TRUE;
                 }
                 mPrintTimer = 1;
                 break;
@@ -826,9 +826,9 @@ void MessageWindow::ExecCodes() {
                 y = mPenY;
                 x += mCol * 8 + 8;
                 y += mRow * 8 + 9;
-                ShowObject(1, x, y, 1);
-                isPressed = GetAllowedPressedKeys(gInputMgr) ? 1 : 0;
-                if (isPressed != 0) {
+                ShowObject(MESSAGE_OBJECT_NEXT_MSG, x, y, TRUE);
+                isPressed = GetAllowedPressedKeys(gInputMgr) ? TRUE : FALSE;
+                if (isPressed != FALSE) {
                     DeleteObjects(mObjects);
                     mObjects = NULL;
                     mSourceObject = NULL;
@@ -838,12 +838,12 @@ void MessageWindow::ExecCodes() {
                     }
                     mKeyDownEnabled = FALSE;
                 } else {
-                    isWaiting = 1;
+                    isWaiting = TRUE;
                 }
                 mPrintTimer = 1;
                 break;
             case MSG_CODE_STOP:
-                isWaiting = 1;
+                isWaiting = TRUE;
                 mPrintTimer = 1;
                 mWindowFlags = mWindowFlags | MESSAGE_WINDOW_STOPPED;
                 break;
@@ -877,7 +877,7 @@ void MessageWindow::ExecCodes() {
                 y = mPenY;
                 x += mCol * 8 + 8;
                 y += mRow * 8 + 9;
-                ShowObject(*mNextCode, x, y, 0);
+                ShowObject(*mNextCode, x, y, FALSE);
                 mPenX = mPenX + 16;
                 if (mKeyDownFrames < 1) {
                     mPrintTimer = mCharDelay;
@@ -970,7 +970,7 @@ void MessageWindow::ExecCodes() {
             case 3:
                 break;
             default:
-                PrintGlyph(code, 0);
+                PrintGlyph(code, FALSE);
                 printedCount = printedCount + 1;
                 if (mKeyDownFrames < 1) {
                     mPrintTimer = mCharDelay;
@@ -979,7 +979,7 @@ void MessageWindow::ExecCodes() {
                 }
                 break;
         }
-        if (isWaiting == 0 && mNextCode != NULL) {
+        if (isWaiting == FALSE && mNextCode != NULL) {
             mNextCode = mNextCode + 1;
         }
     }
@@ -1003,7 +1003,7 @@ void ReadBlinkText(MessageWindow *window, u16 **source) {
     window->mBlinkFrameCount = **source;
     *source = *source + 1;
     window->mBlinkTimer = 0;
-    window->mBlinkVisible = 0;
+    window->mBlinkVisible = FALSE;
     window->mBlinkX = window->mPenX;
     window->mBlinkY = window->mPenY;
     window->mBlinkCodeCount = 0;
@@ -1051,9 +1051,9 @@ void UpdateMessageBlink(MessageWindow *window) {
         window->mPenX = blinkX;
         window->mPenY = blinkY;
         window->mBlinkVisible ^= 1;
-        if (window->mBlinkVisible != 0) {
+        if (window->mBlinkVisible != FALSE) {
             for (i = 0; i < window->mBlinkCodeCount; i++) {
-                window->PrintGlyph(window->mBlinkCodes[i], 0);
+                window->PrintGlyph(window->mBlinkCodes[i], FALSE);
             }
         } else {
             for (i = 0; i < window->mBlinkCodeCount; i++) {
@@ -1080,7 +1080,7 @@ void UpdateMessageWindow(MessageWindow *window) {
             SetupMessageWindowBg(window, window->mBgNumber);
         }
         window->ExecCodes();
-        if (window->mBlinkEnabled == 1) {
+        if (window->mBlinkEnabled == TRUE) {
             UpdateMessageBlink(window);
         }
     }
@@ -1171,9 +1171,9 @@ MessageWindowMgr *InitMessageWindowMgr(MessageWindowMgr *mgr) {
     mgr->mScreenMap = (u16 *) AllocBlock(0x800);
     mgr->mUploadNonBlankOnly = 0;
     mgr->mFontNPalette = NULL;
-    FindOrLoadFontPalette(mgr, 1);
+    FindOrLoadFontPalette(mgr, TRUE);
     mgr->mFontBPalette = NULL;
-    FindOrLoadFontPalette(mgr, 0);
+    FindOrLoadFontPalette(mgr, FALSE);
     return mgr;
 }
 
@@ -1211,18 +1211,18 @@ MessageWindowMgr *ReleaseMessageWindowMgr(MessageWindowMgr *mgr) {
 
 void AddMessageWindow(MessageWindowMgr *mgr, MessageWindow *window, s32 isAdded) {
     s32 i;
-    if (IsMainScreenBg(window->mBgNumber) != 0) {
+    if (IsMainScreenBg(window->mBgNumber) != FALSE) {
         if (mgr->mMainFontNPaletteBlock == NULL) {
-            mgr->mMainFontNPaletteBlock = AllocInRange(gRangeAllocator, 32, 1);
-            QueueCallThreeArgs(gCallQueue, 54, (s32) FindOrLoadFontPalette(mgr, 1),
+            mgr->mMainFontNPaletteBlock = AllocInRange(gRangeAllocator, 32, TRUE);
+            QueueCallThreeArgs(gCallQueue, 54, (s32) FindOrLoadFontPalette(mgr, TRUE),
                                (*mgr->mMainFontNPaletteBlock)->mStart, 32);
         }
     } else if (mgr->mSubFontNPaletteBlock == NULL) {
-        mgr->mSubFontNPaletteBlock = AllocInRange(gRangeAllocator, 32, 0);
-        QueueCallThreeArgs(gCallQueue, 103, (s32) FindOrLoadFontPalette(mgr, 1), (*mgr->mSubFontNPaletteBlock)->mStart,
-                           32);
+        mgr->mSubFontNPaletteBlock = AllocInRange(gRangeAllocator, 32, FALSE);
+        QueueCallThreeArgs(gCallQueue, 103, (s32) FindOrLoadFontPalette(mgr, TRUE),
+                           (*mgr->mSubFontNPaletteBlock)->mStart, 32);
     }
-    if (isAdded == 0) {
+    if (isAdded == FALSE) {
         for (i = 0; i < 8; i++) {
             if (mgr->mWindows[i] == NULL) {
                 mgr->mWindows[i] = window;
@@ -1240,7 +1240,7 @@ void *FindOrLoadFontPalette(MessageWindowMgr *mgr, s32 useFirst) {
     CompressibleFile f;
     void *data;
     InitFile(&f);
-    if (useFirst != 0) {
+    if (useFirst != FALSE) {
         if (mgr->mFontNPalette == NULL) {
             OpenCompressibleFile(&f, "window/msgwin_font_n.dat");
             mgr->mFontNPalette = AllocBlock(GetFileDataSize(&f) / 2 * 2);
@@ -1248,7 +1248,7 @@ void *FindOrLoadFontPalette(MessageWindowMgr *mgr, s32 useFirst) {
             DC_FlushRange(mgr->mFontNPalette, GetFileDataSize(&f));
         }
         data = mgr->mFontNPalette;
-        if (IsFontFileOpen(&f) != 0) {
+        if (IsFontFileOpen(&f) != FALSE) {
             FS_CloseFile(&f);
         }
         return data;
@@ -1260,41 +1260,41 @@ void *FindOrLoadFontPalette(MessageWindowMgr *mgr, s32 useFirst) {
         DC_FlushRange(mgr->mFontBPalette, GetFileDataSize(&f));
     }
     data = mgr->mFontBPalette;
-    if (IsFontFileOpen(&f) != 0) {
+    if (IsFontFileOpen(&f) != FALSE) {
         FS_CloseFile(&f);
     }
     return data;
 }
 
 HeapBlock **AllocFontPaletteBlock(MessageWindowMgr *mgr, u32 bgNum) {
-    if (IsMainScreenBg(bgNum) != 0) {
-        return AllocInRange(gRangeAllocator, 32, 1);
+    if (IsMainScreenBg(bgNum) != FALSE) {
+        return AllocInRange(gRangeAllocator, 32, TRUE);
     }
-    return AllocInRange(gRangeAllocator, 32, 0);
+    return AllocInRange(gRangeAllocator, 32, FALSE);
 }
 
 // Uploads the screen map runs that differ from the blank tile; a run reaching the end is skipped.
 void UploadNonBlankCells(MessageWindowMgr *mgr, s32 bgNum, u32 blankTile) {
-    s32 inRun;
+    BOOL inRun;
     s32 pos;
     u16 *screenMap;
     s32 runStart;
     s32 runLength;
     BgLoadFunc *loadFunc;
     screenMap = mgr->mScreenMap;
-    inRun = 0;
+    inRun = FALSE;
     pos = inRun;
     loadFunc = &gMessageBgLoadFuncs[bgNum][0];
     for (; pos < 0x400; pos++) {
-        if (inRun == 0) {
+        if (inRun == FALSE) {
             if (blankTile != screenMap[pos]) {
-                inRun = 1;
+                inRun = TRUE;
                 runLength = 1;
                 runStart = pos;
             }
         } else if (blankTile == screenMap[pos]) {
             (*loadFunc)((s32) (screenMap + runStart), runStart * 2, runLength * 2);
-            inRun = 0;
+            inRun = FALSE;
         } else {
             runLength++;
         }
@@ -1343,19 +1343,19 @@ void UpdateMessageWindows(MessageWindowMgr *mgr) {
             UploadNonBlankCells(mgr, bgNum, blankTile);
         }
         if (mgr->mMainFontNPaletteBlock != NULL) {
-            QueueCallThreeArgs(gCallQueue, 54, (s32) FindOrLoadFontPalette(mgr, 1),
+            QueueCallThreeArgs(gCallQueue, 54, (s32) FindOrLoadFontPalette(mgr, TRUE),
                                bgNum = (*mgr->mMainFontNPaletteBlock)->mStart, 32);
         }
         if (mgr->mMainFontBPaletteBlock != NULL) {
-            QueueCallThreeArgs(gCallQueue, 54, (s32) FindOrLoadFontPalette(mgr, 0),
+            QueueCallThreeArgs(gCallQueue, 54, (s32) FindOrLoadFontPalette(mgr, FALSE),
                                bgNum = (*mgr->mMainFontBPaletteBlock)->mStart, 32);
         }
         if (mgr->mSubFontNPaletteBlock != NULL) {
-            QueueCallThreeArgs(gCallQueue, 103, (s32) FindOrLoadFontPalette(mgr, 1),
+            QueueCallThreeArgs(gCallQueue, 103, (s32) FindOrLoadFontPalette(mgr, TRUE),
                                bgNum = (*mgr->mSubFontNPaletteBlock)->mStart, 32);
         }
         if (mgr->mSubFontBPaletteBlock != NULL) {
-            QueueCallThreeArgs(gCallQueue, 103, (s32) FindOrLoadFontPalette(mgr, 0),
+            QueueCallThreeArgs(gCallQueue, 103, (s32) FindOrLoadFontPalette(mgr, FALSE),
                                bgNum = (*mgr->mSubFontBPaletteBlock)->mStart, 32);
         }
     }
@@ -1369,8 +1369,8 @@ void UpdateMessageWindows(MessageWindowMgr *mgr) {
 }
 
 u32 FindOrLoadFontPaletteNumber(MessageWindowMgr *mgr, u32 bgNum, s32 useFirst) {
-    if (IsMainScreenBg(bgNum) != 0) {
-        if (useFirst != 0) {
+    if (IsMainScreenBg(bgNum) != FALSE) {
+        if (useFirst != FALSE) {
             return (*mgr->mMainFontNPaletteBlock)->mStart >> 5;
         }
         if (mgr->mMainFontBPaletteBlock == NULL) {
@@ -1379,7 +1379,7 @@ u32 FindOrLoadFontPaletteNumber(MessageWindowMgr *mgr, u32 bgNum, s32 useFirst) 
         }
         return (*mgr->mMainFontBPaletteBlock)->mStart >> 5;
     }
-    if (useFirst != 0) {
+    if (useFirst != FALSE) {
         return (*mgr->mSubFontNPaletteBlock)->mStart >> 5;
     }
     if (mgr->mSubFontBPaletteBlock == NULL) {

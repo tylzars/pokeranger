@@ -20,7 +20,7 @@ struct MessageWindowMgr;
 class MessageWindow;
 
 BOOL IsMessageWindowAdded(MessageWindowMgr *mgr, MessageWindow *window);
-void RequestMessageForceDraw(MessageWindowMgr *mgr, s32 bgNum);
+void RequestMessageForceDraw(MessageWindowMgr *mgr, s32 bgNumber);
 
 extern MessageWindowMgr *gMessageWindowMgr;
 
@@ -30,7 +30,7 @@ void RemoveMessageWindow(MessageWindowMgr *mgr, MessageWindow *window);
 struct MessageColors;
 struct HeapBlock;
 
-typedef void (*BgLoadFunc)(s32 a, s32 b, s32 c);
+typedef void (*BgLoadFunc)(s32 source, s32 offset, s32 size);
 
 struct MessageWindowStyle {
     /* 00 */ char *mCharsFileName;
@@ -39,10 +39,10 @@ struct MessageWindowStyle {
     /* 0c */ s32 mPaletteIndex;
 };
 
-u32 FindOrLoadFontPaletteNumber(MessageWindowMgr *mgr, u32 bgNum, s32 useFirst);
+u32 FindOrLoadFontPaletteNumber(MessageWindowMgr *mgr, u32 bgNumber, s32 useFirst);
 void UpdateMessageWindows(MessageWindowMgr *mgr);
-void UploadNonBlankCells(MessageWindowMgr *mgr, s32 bgNum, u32 blankTile);
-HeapBlock **AllocFontPaletteBlock(MessageWindowMgr *mgr, u32 bgNum);
+void UploadNonBlankCells(MessageWindowMgr *mgr, s32 bgNumber, u32 blankTile);
+HeapBlock **AllocFontPaletteBlock(MessageWindowMgr *mgr, u32 bgNumber);
 void *FindOrLoadFontPalette(MessageWindowMgr *mgr, s32 useFirst);
 void AddMessageWindow(MessageWindowMgr *mgr, MessageWindow *window, s32 isAdded);
 MessageWindowMgr *ReleaseMessageWindowMgr(MessageWindowMgr *mgr);
@@ -56,7 +56,7 @@ void UpdateMessageBlink(MessageWindow *window);
 void StopMessageBlink(MessageWindow *window);
 void ReadBlinkText(MessageWindow *window, u16 **source);
 
-void SetupMessageWindowBg(MessageWindow *window, u32 bgNum);
+void SetupMessageWindowBg(MessageWindow *window, u32 bgNumber);
 
 class MessageWindowObject;
 
@@ -94,10 +94,13 @@ struct MessageFontEntry {
     /* 0x0e */ u8 pad_0e[0x2];
 };
 
+// MessageWindowObject kinds with a drawing file of their own
+#define MESSAGE_OBJECT_NEXT_MSG 1
+#define MESSAGE_OBJECT_MSG_ICON 2
 class MessageWindowObject : public Obj {
 public:
-    MessageWindowObject(Obj &a, s32 b, s32 c, s32 d);
-    MessageWindowObject(s32 b, s32 c, s32 d, u8 *e);
+    MessageWindowObject(Obj &source, s32 kind, s32 x, s32 y);
+    MessageWindowObject(s32 kind, s32 x, s32 y, u8 *desc);
     virtual ~MessageWindowObject();
 
     static void *operator new(unsigned long a) {
@@ -128,8 +131,8 @@ public:
 
 class MessageWindow : public MessageString, public MessageBitmap {
 public:
-    MessageWindow(s32 b, s32 c, s32 d, s32 e, s32 f);
-    MessageWindow(MessageWindowParams *b);
+    MessageWindow(s32 bgNumber, s32 col, s32 row, s32 width, s32 height);
+    MessageWindow(MessageWindowParams *params);
 
     static void *operator new(unsigned long a) {
         return ::operator new(a);
@@ -137,21 +140,21 @@ public:
     ~MessageWindow();
     virtual void Reset();
     virtual s32 GetPixelsSize();
-    void DeleteObjects(MessageWindowObject *b);
-    void SetHighlightColors(s32 b);
+    void DeleteObjects(MessageWindowObject *object);
+    void SetHighlightColors(s32 kind);
     void PrintNewline();
-    void PrintGlyph(s32 b, s32 c);
-    void RestartWithTextId(s32 b);
-    void StartText(u16 *b);
-    void ShowObject(s32 b, s32 c, s32 d, s32 e);
-    MessageWindowObject *CreateObject(s32 b, s32 c, s32 d);
-    void LoadIconFile(s32 b);
+    void PrintGlyph(s32 code, s32 keepPen);
+    void RestartWithTextId(s32 textId);
+    void StartText(u16 *text);
+    void ShowObject(s32 kind, s32 x, s32 y, s32 shouldReuse);
+    MessageWindowObject *CreateObject(s32 kind, s32 x, s32 y);
+    void LoadIconFile(s32 kind);
     void LoadStyle();
-    void ReleaseVram(s32 b);
-    void InitTextVram(s32 b, s32 c);
+    void ReleaseVram(s32 shouldFree);
+    void InitTextVram(s32 width, s32 height);
     void ResetFlagsAndArgs();
-    void InitWindow(MessageWindowParams *b);
-    void SetSize(s32 b, s32 c);
+    void InitWindow(MessageWindowParams *params);
+    void SetSize(s32 lineCount, s32 width);
     void ExecCodes();
 
     /* 48 */ u16 *mTextBuffer;

@@ -8,7 +8,7 @@
 #pragma thumb off
 
 SaveMessageTask::SaveMessageTask(s32 a) {
-    mState = 0;
+    mState = SAVE_MESSAGE_STATE_START;
     mSaveKind = a;
 }
 
@@ -16,7 +16,7 @@ SaveMessageTask::~SaveMessageTask() {}
 
 BOOL UpdateSaveMessageTask(SaveMessageTask *task) {
     switch (task->mState) {
-        case 0:
+        case SAVE_MESSAGE_STATE_START:
             task->mMessageWindow = ShowMessageWithArgs(1, 0x012e0003, 0, 0, 0, 0);
             {
                 MessageWindow *messageWindow = task->mMessageWindow;
@@ -24,20 +24,20 @@ BOOL UpdateSaveMessageTask(SaveMessageTask *task) {
                 messageWindow->mEndFgmNumber = 0;
             }
             gModeMgr->vfunc_96(task->mSaveKind, 0);
-            task->mState = 1;
+            task->mState = SAVE_MESSAGE_STATE_WAIT_SAVE;
             break;
-        case 1:
-            if (gModeMgr->vfunc_97() != 0) {
-                task->mState = 2;
+        case SAVE_MESSAGE_STATE_WAIT_SAVE:
+            if (gModeMgr->vfunc_97() != FALSE) {
+                task->mState = SAVE_MESSAGE_STATE_WAIT_WINDOW;
             }
             break;
-        case 2:
+        case SAVE_MESSAGE_STATE_WAIT_WINDOW:
             if ((task->mMessageWindow->mWindowFlags & MESSAGE_WINDOW_HIDDEN) > 0) {
-                task->mState = 3;
+                task->mState = SAVE_MESSAGE_STATE_DONE;
                 task->mMessageWindow->mWindowFlags |= MESSAGE_WINDOW_CLOSE;
             }
             break;
-        case 3:
+        case SAVE_MESSAGE_STATE_DONE:
             return TRUE;
     }
     return FALSE;

@@ -5,6 +5,11 @@
 
 class MessageWindow;
 
+// SaveMessageTask::mState
+#define SAVE_MESSAGE_STATE_START 0
+#define SAVE_MESSAGE_STATE_WAIT_SAVE 1
+#define SAVE_MESSAGE_STATE_WAIT_WINDOW 2
+#define SAVE_MESSAGE_STATE_DONE 3
 class SaveMessageTask {
 public:
     static void *operator new(unsigned long a) {
@@ -13,7 +18,7 @@ public:
     static void operator delete(void *a) {
         ::operator delete(a);
     }
-    SaveMessageTask(s32 a);
+    SaveMessageTask(s32 saveKind);
     ~SaveMessageTask();
 
     /* 00 */ s32 mState;

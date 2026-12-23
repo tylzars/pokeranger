@@ -4138,71 +4138,71 @@ s32 ScriptThread::ScriptExecMap(s32) {
             mStack[++mStackTop] = 0;
             break;
         case 2: {
-            s32 x = mStack[mStackTop--];
+            s32 flowKind = mStack[mStackTop--];
             if (map->mSpecial != NULL) {
-                map->mSpecial->ResetFlowKindSpeed(x);
+                map->mSpecial->ResetFlowKindSpeed(flowKind);
             }
             mStack[++mStackTop] = 0;
             break;
         }
         case 3: {
-            s32 x = mStack[mStackTop--];
-            s32 y = map->mSpecial != NULL ? map->mSpecial->GetFlowKindSpeed(x) : 0;
-            if (y < 0) {
-                y = -y;
+            s32 flowKind = mStack[mStackTop--];
+            s32 speed = map->mSpecial != NULL ? map->mSpecial->GetFlowKindSpeed(flowKind) : 0;
+            if (speed < 0) {
+                speed = -speed;
             }
             if (map->mSpecial != NULL) {
-                map->mSpecial->ResetFlowKindSpeed(y);
+                map->mSpecial->ResetFlowKindSpeed(speed);
             }
             mStack[++mStackTop] = 0;
             break;
         }
         case 4: {
-            s32 x = mStack[mStackTop--];
-            s32 y = map->mSpecial != NULL ? map->mSpecial->GetFlowKindSpeed(x) : 0;
-            if (y < 0) {
-                y = -y;
+            s32 flowKind = mStack[mStackTop--];
+            s32 speed = map->mSpecial != NULL ? map->mSpecial->GetFlowKindSpeed(flowKind) : 0;
+            if (speed < 0) {
+                speed = -speed;
             }
             if (map->mSpecial != NULL) {
-                map->mSpecial->ResetFlowKindSpeed(y);
+                map->mSpecial->ResetFlowKindSpeed(speed);
             }
-            s32 z = -(map->mSpecial != NULL ? map->mSpecial->GetFlowKindSpeed(x) : 0);
+            s32 reversedSpeed = -(map->mSpecial != NULL ? map->mSpecial->GetFlowKindSpeed(flowKind) : 0);
             if (map->mSpecial != NULL) {
-                map->mSpecial->SetFlowKindSpeed(x, z);
+                map->mSpecial->SetFlowKindSpeed(flowKind, reversedSpeed);
             }
             mStack[++mStackTop] = 0;
             break;
         }
         case 5: {
-            s32 x = mStack[mStackTop--];
-            s32 z = -(map->mSpecial != NULL ? map->mSpecial->GetFlowKindSpeed(x) : 0);
+            s32 flowKind = mStack[mStackTop--];
+            s32 reversedSpeed = -(map->mSpecial != NULL ? map->mSpecial->GetFlowKindSpeed(flowKind) : 0);
             if (map->mSpecial != NULL) {
-                map->mSpecial->SetFlowKindSpeed(x, z);
+                map->mSpecial->SetFlowKindSpeed(flowKind, reversedSpeed);
             }
             mStack[++mStackTop] = 0;
             break;
         }
         case 24: {
-            s32 x = mStack[mStackTop--];
-            s32 y = mStack[mStackTop--];
+            s32 speedPerSecond = mStack[mStackTop--];
+            s32 flowKind = mStack[mStackTop--];
             if (map->mSpecial != NULL) {
-                map->mSpecial->SetFlowKindSpeed(y, (x << 9) / 60);
+                map->mSpecial->SetFlowKindSpeed(flowKind, (speedPerSecond << 9) / 60);
             }
             break;
         }
         case 6: {
-            s32 x = mStack[mStackTop--];
+            s32 fadeFrames = mStack[mStackTop--];
             map->mFgmFadeState = 2;
-            map->mFgmFadeTimer = x;
-            StartMainScreenIrisFadeOut(gModeMgr, mPartyIndex, x);
+            map->mFgmFadeTimer = fadeFrames;
+            StartMainScreenIrisFadeOut(gModeMgr, mPartyIndex, fadeFrames);
             mStack[++mStackTop] = 0;
             break;
         }
         case 7: {
-            s32 x = mStack[mStackTop--];
+            s32 fadeFrames = mStack[mStackTop--];
             map->mFgmFadeState = 1;
-            map->mFgmFadeTimer = x;
-            StartMainScreenIrisFadeIn(gModeMgr, mPartyIndex, x);
+            map->mFgmFadeTimer = fadeFrames;
+            StartMainScreenIrisFadeIn(gModeMgr, mPartyIndex, fadeFrames);
             mStack[++mStackTop] = 0;
             break;
         }
@@ -4213,18 +4213,18 @@ s32 ScriptThread::ScriptExecMap(s32) {
             mStack[++mStackTop] = 0;
             break;
         case 9: {
-            s32 x = mStack[mStackTop--];
-            s32 y = x != 0 ? 1 : 0;
+            s32 value = mStack[mStackTop--];
+            BOOL isDisabled = value != 0 ? TRUE : FALSE;
             if (map->mSpecial != NULL) {
-                map->mSpecial->SetDisabled(y);
+                map->mSpecial->SetDisabled(isDisabled);
             }
             mStack[++mStackTop] = 0;
             break;
         }
         case 10: {
-            s32 x = mStack[mStackTop--];
+            s32 value = mStack[mStackTop--];
             s32 i = mStackTop--;
-            s32 isOn = x != 0 ? 1 : 0;
+            BOOL isOn = value != 0 ? TRUE : FALSE;
             SetMapCollEntryEnabled(map, mStack[i], isOn);
             mStack[++mStackTop] = 0;
             break;
@@ -4233,13 +4233,13 @@ s32 ScriptThread::ScriptExecMap(s32) {
             mStack[++mStackTop] = IsMapCollEntryEnabled(map, mStack[mStackTop--]);
             break;
         case 12: {
-            s32 x = mStack[mStackTop--];
-            gModeMgr->vfunc_18(mPartyIndex, mStack[mStackTop--], x);
+            s32 recordIndex = mStack[mStackTop--];
+            gModeMgr->vfunc_18(mPartyIndex, mStack[mStackTop--], recordIndex);
             mStack[++mStackTop] = 0;
             break;
         }
         case 13:
-            if (gModeMgr->vfunc_63(mPartyIndex) != 0) {
+            if (gModeMgr->vfunc_63(mPartyIndex) != FALSE) {
                 mStack[++mStackTop] = 0;
                 return 3;
             }
@@ -4248,8 +4248,8 @@ s32 ScriptThread::ScriptExecMap(s32) {
             mStack[++mStackTop] = gModeMgr->vfunc_63(mPartyIndex);
             break;
         case 15: {
-            s32 x = mStack[mStackTop--];
-            SetMapDarkTint(map, x != 0 ? 1 : 0, 0, 0xffff);
+            s32 value = mStack[mStackTop--];
+            SetMapDarkTint(map, value != 0 ? TRUE : FALSE, 0, 0xffff);
             mStack[++mStackTop] = 0;
             break;
         }
@@ -4262,41 +4262,41 @@ s32 ScriptThread::ScriptExecMap(s32) {
             mStack[++mStackTop] = NopMapScriptQuery(map, mStack[mStackTop--]);
             break;
         case 18: {
-            s32 x = mStack[mStackTop--];
-            s32 y = mStack[mStackTop--];
+            s32 value = mStack[mStackTop--];
+            s32 recordIndex = mStack[mStackTop--];
             s32 j = mStackTop--;
-            s32 isOn = x != 0 ? 1 : 0;
-            gModeMgr->vfunc_16(mPartyIndex, mStack[j], y, isOn);
+            BOOL isOn = value != 0 ? TRUE : FALSE;
+            gModeMgr->vfunc_16(mPartyIndex, mStack[j], recordIndex, isOn);
             mStack[++mStackTop] = 0;
             break;
         }
         case 19: {
-            s32 x = mStack[mStackTop--];
-            StartPartyMapColorFade(mPartyIndex, mStack[mStackTop--], x);
+            s32 fadeFrames = mStack[mStackTop--];
+            StartPartyMapColorFade(mPartyIndex, mStack[mStackTop--], fadeFrames);
             mStack[++mStackTop] = 0;
             break;
         }
         case 20: {
-            s32 x = mStack[mStackTop--];
-            s32 y = mStack[mStackTop--];
+            s32 value = mStack[mStackTop--];
+            s32 mapId = mStack[mStackTop--];
             Unk02003260A *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
             if (character != NULL) {
-                gModeMgr->vfunc_15(mPartyIndex, y, character, x != 0 ? 1 : 0, 0);
+                gModeMgr->vfunc_15(mPartyIndex, mapId, character, value != 0 ? TRUE : FALSE, FALSE);
             }
             mStack[++mStackTop] = 0;
             break;
         }
         case 21: {
-            s32 x = mStack[mStackTop--];
+            s32 fadeFrames = mStack[mStackTop--];
             switch (mStack[mStackTop--]) {
                 case 0:
                     if (map->mSpecial != NULL) {
-                        map->mSpecial->ShowKiriWhite(x);
+                        map->mSpecial->ShowKiriWhite(fadeFrames);
                     }
                     break;
                 case 1:
                     if (map->mSpecial != NULL) {
-                        map->mSpecial->ShowKiriBlack(x);
+                        map->mSpecial->ShowKiriBlack(fadeFrames);
                     }
                     break;
             }
@@ -4304,16 +4304,16 @@ s32 ScriptThread::ScriptExecMap(s32) {
             break;
         }
         case 22: {
-            s32 x = mStack[mStackTop--];
+            s32 fadeFrames = mStack[mStackTop--];
             switch (mStack[mStackTop--]) {
                 case 0:
                     if (map->mSpecial != NULL) {
-                        map->mSpecial->HideKiriWhite(x);
+                        map->mSpecial->HideKiriWhite(fadeFrames);
                     }
                     break;
                 case 1:
                     if (map->mSpecial != NULL) {
-                        map->mSpecial->HideKiriBlack(x);
+                        map->mSpecial->HideKiriBlack(fadeFrames);
                     }
                     break;
             }
@@ -4321,24 +4321,24 @@ s32 ScriptThread::ScriptExecMap(s32) {
             break;
         }
         case 23: {
-            s32 x = mStack[mStackTop--];
-            gModeMgr->vfunc_13(mPartyIndex, mStack[mStackTop--], x);
+            s32 recordIndex = mStack[mStackTop--];
+            gModeMgr->vfunc_13(mPartyIndex, mStack[mStackTop--], recordIndex);
             mStack[++mStackTop] = 0;
             break;
         }
         case 25: {
-            s32 x = mStack[mStackTop--];
-            s32 y = mStack[mStackTop--];
-            if (y == 1) {
-                SetMapBlackCover(map, 1, x);
+            s32 fadeFrames = mStack[mStackTop--];
+            s32 isFadeOut = mStack[mStackTop--];
+            if (isFadeOut == 1) {
+                SetMapBlackCover(map, TRUE, fadeFrames);
                 map->mFgmFadeState = 2;
-                map->mFgmFadeTimer = x;
-                StartSubFadeToBlack(gModeMgr, x);
+                map->mFgmFadeTimer = fadeFrames;
+                StartSubFadeToBlack(gModeMgr, fadeFrames);
             } else {
-                SetMapBlackCover(map, 0, x);
+                SetMapBlackCover(map, FALSE, fadeFrames);
                 map->mFgmFadeState = 1;
-                map->mFgmFadeTimer = x;
-                FadeInSubScreen(gModeMgr, x);
+                map->mFgmFadeTimer = fadeFrames;
+                FadeInSubScreen(gModeMgr, fadeFrames);
             }
             mStack[++mStackTop] = 0;
             break;
