@@ -62,7 +62,7 @@ struct BgAnimBoundsData {
 struct BgAnimSlotSetup {
     /* 00 */ const void *mSourcePalette;
     /* 04 */ const u16 *mSourceScreenMap;
-    /* 08 */ u32 mSourceChars;
+    /* 08 */ u8 *mSourceChars;
     union {
         /* 0c */ BgAnimBounds mBounds;
         /* 0c */ BgAnimBoundsData mBoundsData;
@@ -366,11 +366,11 @@ extern "C" void AdvanceMapBgAnims(MapBg *mapBg) {
             } else {
                 setup.mSourcePalette = mapBg->mPaletteCopy;
                 setup.mSourceScreenMap = mapBg->mScreenMapCopy;
-                setup.mSourceChars = (u32) mapBg->mCharsCopy;
+                setup.mSourceChars = mapBg->mCharsCopy;
                 setup.mBounds = mapBg->mAnimBounds;
-                setup.mDest.mPalette = (void *) mapBg->mParams.mPalette;
+                setup.mDest.mPalette = (u16 *) mapBg->mParams.mPalette;
                 setup.mDest.mScreenMap = mapBg->mParams.mScreenMap;
-                setup.mDest.mChars = (void *) mapBg->mParams.mChars;
+                setup.mDest.mChars = mapBg->mParams.mChars;
                 setup.mDest.mMapWidth = mapBg->mParams.mMapWidth;
                 setup.mDest.mTileBytes = mapBg->mParams.mTileBytes;
             }
@@ -380,8 +380,7 @@ extern "C" void AdvanceMapBgAnims(MapBg *mapBg) {
             *(BgAnimBoundsData *) &mapBg->mAnims[i].mBounds = setup.mBoundsData;
             mapBg->mAnims[i].mDest = setup.mDest;
             if (!IsBgAnimAbsentOrHeld(mapBg->mAnims[i].mCommand)) {
-                changed = AdvanceBgAnim((BgAnim *) &mapBg->mAnims[(u32) i], mapBg->mBgNumber,
-                                        GetBlockOffset(mapBg->mCharsBlock));
+                changed = AdvanceBgAnim(&mapBg->mAnims[(u32) i], mapBg->mBgNumber, GetBlockOffset(mapBg->mCharsBlock));
                 if (changed & BG_ANIM_PALETTE_CHANGED) {
                     BuildMapBgPalette(mapBg);
                     mapBg->mPaletteUploadPending = TRUE;

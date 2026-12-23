@@ -114,7 +114,7 @@ struct MapCollEntry {
 
 struct MapBgParts {
     /* 00 */ u16 *mScreenMap;
-    /* 04 */ s32 mChars;
+    /* 04 */ u8 *mChars;
     /* 08 */ const u8 *mPalette;
     /* 0c */ u16 mMapWidth;
     /* 0e */ u16 mMapHeight;
@@ -318,7 +318,7 @@ public:
     virtual void SetBgColorsInverted(u8 inverted);
     virtual void DeleteTargetsOfSpecies(s32 species);
     virtual void DeleteAllTargets();
-    virtual s32 PickPokemon(Pokemon *pokemon);
+    virtual s32 PickPokemon(Character *pokemon);
     virtual void RequestLineupToggle();
     virtual BOOL IsOnlyKind3ActiveOnMap();
     virtual BOOL AreAllPokemonCaptured();
@@ -541,7 +541,7 @@ public:
     virtual void SetBgColorsInverted(u8 inverted);
     virtual void DeleteTargetsOfSpecies(s32 species);
     virtual void DeleteAllTargets();
-    virtual s32 PickPokemon(Pokemon *pokemon);
+    virtual s32 PickPokemon(Character *pokemon);
     virtual void RequestLineupToggle();
     virtual BOOL IsOnlyKind3ActiveOnMap();
     virtual BOOL AreAllPokemonCaptured();

@@ -3622,7 +3622,7 @@ int ShowPickMessage(MapSnatch *mapSnatch, s32 checkOnly) {
     return isUsable;
 }
 
-s32 MapSnatch::PickPokemon(Pokemon *pokemon) {
+s32 MapSnatch::PickPokemon(Character *pokemon) {
     s32 memberIndex;
     s32 i;
     s32 isUsableOrLineupCount;
@@ -4986,7 +4986,7 @@ BOOL Map::IsOnlyKind3ActiveOnMap() {
     return FALSE;
 }
 void Map::RequestLineupToggle() {}
-s32 Map::PickPokemon(Pokemon *pokemon) {
+s32 Map::PickPokemon(Character *pokemon) {
     return 0;
 }
 void Map::DeleteAllTargets() {}

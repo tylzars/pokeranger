@@ -31,7 +31,7 @@ inline void MapData::LocateGraphicsBlocks(const u8 *charFile, const u8 *screenFi
     const u8 *chunk;
     s32 k;
     s32 chunkCount;
-    s32 charData;
+    u8 *charData;
     s32 charSize;
     const u8 *paletteData;
     s32 paletteSize;
@@ -45,7 +45,7 @@ inline void MapData::LocateGraphicsBlocks(const u8 *charFile, const u8 *screenFi
             if (func_020d57d8(chunk, "CHAR", 4) == 0) {
                 u32 widthTiles = (chunk[8] + ((chunk[9] << 8) + ((chunk[11] << 24) + (chunk[10] << 16))));
                 u32 heightTiles = (chunk[12] + ((chunk[13] << 8) + ((chunk[15] << 24) + (chunk[14] << 16))));
-                charData = (s32) (chunk + 20);
+                charData = (u8 *) (chunk + 20);
                 if ((chunk[16] + ((chunk[17] << 8) + ((chunk[19] << 24) + (chunk[18] << 16)))) == 0) {
                     charSize = (widthTiles * heightTiles) << 5;
                 } else {
@@ -216,7 +216,7 @@ MapData::MapData(s32 mapId) {
         s32 *sizes = (s32 *) FindDataFileEntry(mData, "binsize");
         mBgParts[0].mCharsSize = sizes[0];
         mBgParts[0].mPaletteSize = sizes[1];
-        mBgParts[0].mChars = (s32) FindDataFileEntry(mData, "map_cgx");
+        mBgParts[0].mChars = FindDataFileEntry(mData, "map_cgx");
         mBgParts[0].mPalette = FindDataFileEntry(mData, "map_pal");
         u16 *screenHeader = (u16 *) FindDataFileEntry(mData, "map_scr");
         mBgParts[0].mMapWidth = screenHeader[0];
@@ -226,7 +226,7 @@ MapData::MapData(s32 mapId) {
         if (sizes != NULL) {
             mBgParts[1].mCharsSize = sizes[0];
             mBgParts[1].mPaletteSize = sizes[1];
-            mBgParts[1].mChars = (s32) FindDataFileEntry(mData, "map2_cgx");
+            mBgParts[1].mChars = FindDataFileEntry(mData, "map2_cgx");
             mBgParts[1].mPalette = FindDataFileEntry(mData, "map2_pal");
             screenHeader = (u16 *) FindDataFileEntry(mData, "map2_scr");
             mBgParts[1].mMapWidth = screenHeader[0];

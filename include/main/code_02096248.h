@@ -18,7 +18,7 @@ struct MapBgParams {
             /* 02 */ s16 mBgNumber;
             /* 04 */ s16 mPriority;
             /* 06 */ u8 pad_06[0x2];
-            /* 08 */ s32 mChars;
+            /* 08 */ u8 *mChars;
             /* 0c */ s32 mCharsSize;
             /* 10 */ u16 mTileBytes;
             /* 12 */ u8 pad_12[0x2];
@@ -60,17 +60,17 @@ struct BgAnimBounds {
 };
 
 struct BgAnimDest {
-    /* 00 */ void *mPalette;
-    /* 04 */ void *mScreenMap;
-    /* 08 */ void *mChars;
+    /* 00 */ u16 *mPalette;
+    /* 04 */ u16 *mScreenMap;
+    /* 08 */ u8 *mChars;
     /* 0c */ u16 mMapWidth;
     /* 0e */ u16 mTileBytes;
 };
 
-struct Unk02096248E {
+struct BgAnim {
     /* 00 */ const void *mSourcePalette;
     /* 04 */ const u16 *mSourceScreenMap;
-    /* 08 */ u32 mSourceChars;
+    /* 08 */ u8 *mSourceChars;
     /* 0c */ BgAnimBounds mBounds;
     /* 20 */ BgAnimDest mDest;
     /* 30 */ BgAnimCommand *mScript;
@@ -119,8 +119,8 @@ public:
     /* 05a */ s16 mLoadedScrollY;
     /* 05c */ s16 mWindowCol;
     /* 05e */ s16 mWindowRow;
-    /* 060 */ void *mCharsCopy;
-    /* 064 */ void *mPaletteCopy;
+    /* 060 */ u8 *mCharsCopy;
+    /* 064 */ u16 *mPaletteCopy;
     /* 068 */ u16 *mScreenMapCopy;
     /* 06c */ void *mCurrentChars;
     /* 070 */ u16 *mCurrentScreenMap;
@@ -140,7 +140,7 @@ public:
     /* 0dc */ void *mTintedPalette;
     /* 0e0 */ s32 mScale;
     /* 0e4 */ BgAnimBounds mAnimBounds;
-    /* 0f8 */ Unk02096248E mAnims[MAP_BG_ANIM_COUNT];
+    /* 0f8 */ BgAnim mAnims[MAP_BG_ANIM_COUNT];
 };
 
 #define TEXT_PRINTER_NO_WRAP 1

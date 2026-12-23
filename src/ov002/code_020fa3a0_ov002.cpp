@@ -1045,7 +1045,7 @@ FactoryBase *ModeField::UpdateMode() {
             }
             fieldMissionState = new MissionState;
             if (fieldMissionState != 0) {
-                fieldMissionState = InitMissionState(fieldMissionState, (MissionState *) &request, saveData);
+                fieldMissionState = InitMissionState(fieldMissionState, (Unk0201800cD *) &request, saveData);
             }
             mMissionState = fieldMissionState;
             CopyInMapObjectRecords(&mMapObjectRecords, saveData);
@@ -1121,7 +1121,7 @@ FactoryBase *ModeField::UpdateMode() {
         }
         fieldMissionState = new MissionState;
         if (fieldMissionState != 0) {
-            fieldMissionState = InitMissionState(fieldMissionState, (MissionState *) &request, 0);
+            fieldMissionState = InitMissionState(fieldMissionState, (Unk0201800cD *) &request, 0);
         }
         mMissionState = fieldMissionState;
         missionState = gMissionState;
@@ -2094,7 +2094,7 @@ s32 ModeField::StartTouchState9(s32 playerIndex, TPTarget *touched) {
     if (player != 0) {
         Character *touchedCharacter = touched != 0 ? touched->func_v3() : 0;
         if (touchedCharacter != 0) {
-            pickResult = player->mPartyMap->PickPokemon((Pokemon *) touchedCharacter);
+            pickResult = player->mPartyMap->PickPokemon(touchedCharacter);
             if (pickResult == 3 || pickResult == 4) {
                 player->mFgmHandle.Play(0x22);
                 result = 1;

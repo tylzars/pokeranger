@@ -39,25 +39,6 @@ struct BgAnimCommand {
     };
 };
 
-struct BgAnim {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ u8 *mSourceChars;
-    /* 0c */ u8 pad_0c[0xc];
-    /* 18 */ s16 mOriginX;
-    /* 1a */ s16 mOriginY;
-    /* 1c */ s16 mSourceMaxX;
-    /* 1e */ u8 pad_1e[0x2];
-    /* 20 */ u16 *mPalette;
-    /* 24 */ u16 *mScreenMap;
-    /* 28 */ u8 *mChars;
-    /* 2c */ u16 mMapWidth;
-    /* 2e */ u16 mTileBytes;
-    /* 30 */ s32 mScript;
-    /* 34 */ BgAnimCommand *mCommand;
-    /* 38 */ s32 mRunFrames;
-    /* 3c */ s32 mWaitTimer;
-};
-
 extern const BgAnimBounds gEmptyBgAnimBounds;
 
 BgAnimBounds ComputeBgAnimBounds(BgAnimCommand **scripts, s32 width, u32 tileBytes);

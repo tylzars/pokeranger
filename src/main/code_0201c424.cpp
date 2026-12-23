@@ -23,7 +23,7 @@ MissionState *gMissionState;
 
 #pragma thumb on
 
-MissionState *InitMissionState(MissionState *state, MissionState *request, SaveData *save) {
+MissionState *InitMissionState(MissionState *state, Unk0201800cD *request, SaveData *save) {
     state->mScriptMgr = NULL;
     state->mUnk_18 = 0;
     state->mUnk_1c = 0;

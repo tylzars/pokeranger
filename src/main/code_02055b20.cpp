@@ -35,7 +35,7 @@ s32 AdvanceBgAnim(BgAnim *anim, s32 background, s32 vramOffset) {
 
                 case BG_ANIM_ROTATE_UP: {
                     BgAnimCommand *command = anim->mCommand;
-                    u16 *first = anim->mPalette + command->mPaletteRow * 16 + command->mFirstColor;
+                    u16 *first = anim->mDest.mPalette + command->mPaletteRow * 16 + command->mFirstColor;
                     s32 span = command->mLastColor - command->mFirstColor;
                     u16 *end = first + span;
                     u16 saved = *end;
@@ -52,7 +52,7 @@ s32 AdvanceBgAnim(BgAnim *anim, s32 background, s32 vramOffset) {
 
                 case BG_ANIM_ROTATE_DOWN: {
                     BgAnimCommand *command = anim->mCommand;
-                    u16 *first = anim->mPalette + command->mPaletteRow * 16 + command->mFirstColor;
+                    u16 *first = anim->mDest.mPalette + command->mPaletteRow * 16 + command->mFirstColor;
                     s32 span = command->mLastColor - command->mFirstColor;
                     u16 *end = first + span;
                     u16 saved = *first;
@@ -96,19 +96,19 @@ s32 AdvanceBgAnim(BgAnim *anim, s32 background, s32 vramOffset) {
                             firstRow = endRow;
                             endRow = swapRow;
                         }
-                        originX = anim->mOriginX;
-                        firstRow -= anim->mOriginY;
+                        originX = anim->mBounds.mTileRect[0];
+                        firstRow -= anim->mBounds.mTileRect[1];
                         endCol -= originX;
                         firstCol -= originX;
-                        rowBytes = anim->mTileBytes * (endCol - firstCol + 1);
-                        endRow -= anim->mOriginY;
+                        rowBytes = anim->mDest.mTileBytes * (endCol - firstCol + 1);
+                        endRow -= anim->mBounds.mTileRect[1];
                         rowCount = endRow - firstRow + 1;
-                        sheetWidth = anim->mSourceMaxX - originX + 1;
+                        sheetWidth = anim->mBounds.mTileRect[2] - originX + 1;
                         for (row = 0; row < rowCount; row++) {
-                            destOffset = anim->mTileBytes * (destCol + (destRow + row << 4));
-                            dest = anim->mChars + destOffset;
+                            destOffset = anim->mDest.mTileBytes * (destCol + (destRow + row << 4));
+                            dest = anim->mDest.mChars + destOffset;
                             MI_CpuCopy8(anim->mSourceChars +
-                                            anim->mTileBytes * (sheetWidth * (firstRow + row) + firstCol),
+                                            anim->mDest.mTileBytes * (sheetWidth * (firstRow + row) + firstCol),
                                         dest, rowBytes);
                             DC_FlushRange(dest, rowBytes);
                             if (background == 2) {
@@ -165,8 +165,8 @@ s32 AdvanceBgAnim(BgAnim *anim, s32 background, s32 vramOffset) {
                         for (row = 0; row < rowCount; row++) {
                             tile = firstRow + row;
                             tile = firstCol + (tile << 4);
-                            j = anim->mMapWidth * (destRow + row);
-                            dest = anim->mScreenMap + j;
+                            j = anim->mDest.mMapWidth * (destRow + row);
+                            dest = anim->mDest.mScreenMap + j;
                             dest += destCol;
                             entry = dest;
                             for (col = 0; col < colCount; col++, entry++) {

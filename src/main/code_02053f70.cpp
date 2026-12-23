@@ -62,7 +62,7 @@ MapBg::MapBg(MapBgParams *params) {
     mTintColor = MAP_BG_TINT_NONE;
     mTintedPalette = NULL;
     mScale = 0x1000;
-    Unk02096248E *anim = mAnims;
+    BgAnim *anim = mAnims;
     do {
         anim->mCommand = NULL;
         anim->mScript = anim->mCommand;
@@ -71,8 +71,8 @@ MapBg::MapBg(MapBgParams *params) {
     } while (anim != &mAnims[MAP_BG_ANIM_COUNT]);
     SetMapBgLayout(this, params->mBgNumber, 0x40, 0x40, 0x10000);
     if (mParams.mIsBlank != 0) {
-        mPaletteCopy = AllocBlock(2);
-        *(s16 *) mPaletteCopy = 0;
+        mPaletteCopy = (u16 *) AllocBlock(2);
+        *mPaletteCopy = 0;
         DC_FlushRange(mPaletteCopy, 1);
         mScreenMapCopy = (u16 *) AllocBlock(0x80);
         for (value = 0; value < 32; value++) {
@@ -106,16 +106,16 @@ MapBg::MapBg(MapBgParams *params) {
             rectRows = mAnimBounds.mTileRect[3] - mAnimBounds.mTileRect[1] + 1;
             byteCount = mParams.mTileBytes;
             byteCount = byteCount * (colsOrCell * rectRows);
-            mCharsCopy = AllocBlock(byteCount);
+            mCharsCopy = (u8 *) AllocBlock(byteCount);
             if (colsOrCell == 16) {
-                MI_CpuCopy8((u8 *) mParams.mChars +
+                MI_CpuCopy8(mParams.mChars +
                                 mParams.mTileBytes * (mAnimBounds.mTileRect[0] + mAnimBounds.mTileRect[1] * 16),
                             mCharsCopy, byteCount);
             } else {
                 for (value = 0; value < rectRows; value++) {
-                    MI_CpuCopy8((u8 *) mParams.mChars + mParams.mTileBytes * (mAnimBounds.mTileRect[0] +
-                                                                              (mAnimBounds.mTileRect[1] + value) * 16),
-                                (u8 *) mCharsCopy + mParams.mTileBytes * (value * colsOrCell),
+                    MI_CpuCopy8(mParams.mChars + mParams.mTileBytes * (mAnimBounds.mTileRect[0] +
+                                                                       (mAnimBounds.mTileRect[1] + value) * 16),
+                                mCharsCopy + mParams.mTileBytes * (value * colsOrCell),
                                 colsOrCell * mParams.mTileBytes);
                 }
             }
@@ -127,7 +127,7 @@ MapBg::MapBg(MapBgParams *params) {
             mAnimBounds.mFirstColor = bounds.mFirstColor;
             mAnimBounds.mLastColor = bounds.mLastColor;
             colorBytes = (mAnimBounds.mLastColor - mAnimBounds.mFirstColor + 1) * 2;
-            mPaletteCopy = AllocBlock(colorBytes * 2);
+            mPaletteCopy = (u16 *) AllocBlock(colorBytes * 2);
             MI_CpuCopy8(mParams.mPalette + mAnimBounds.mFirstColor, mPaletteCopy, colorBytes);
             DC_FlushRange(mPaletteCopy, colorBytes);
         } else {
@@ -162,7 +162,7 @@ MapBg::MapBg(MapBgParams *params) {
             mCurrentPalette = mPaletteCopy;
             mCurrentScreenMap = mScreenMapCopy;
         } else {
-            mCurrentChars = (void *) mParams.mChars;
+            mCurrentChars = mParams.mChars;
             mCurrentPalette = mParams.mPalette;
             mCurrentScreenMap = mParams.mScreenMap;
         }
@@ -333,7 +333,7 @@ BOOL QueueCellMapBgChars(MapBg *mapBg, s32 uploadAll) {
     queueChars((s32) mapBg->mBlankTile, 0, 64);
     if (uploadAll != 0) {
         for (i = 0; i < slotCount; i++) {
-            s32 x = mapBg->mParams.mChars + cellBytes * mapBg->mSlotCells[i];
+            s32 x = (s32) mapBg->mParams.mChars + cellBytes * mapBg->mSlotCells[i];
             s32 y = vramOffset + 64 + i * cellBytes;
             s32 z = cellBytes;
             j = i;
@@ -347,7 +347,7 @@ BOOL QueueCellMapBgChars(MapBg *mapBg, s32 uploadAll) {
     } else {
         for (slot = 0; slot < slotCount; slot++) {
             if (mapBg->mSlotCells[slot] != -1 && mapBg->mUploadedSlotCells[slot] != mapBg->mSlotCells[slot]) {
-                s32 x = mapBg->mParams.mChars + cellBytes * mapBg->mSlotCells[slot];
+                s32 x = (s32) mapBg->mParams.mChars + cellBytes * mapBg->mSlotCells[slot];
                 s32 y = vramOffset + 64 + slot * cellBytes;
                 s32 z = cellBytes;
                 runEnd = slot;

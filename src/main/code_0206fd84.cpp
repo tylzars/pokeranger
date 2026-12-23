@@ -5127,8 +5127,7 @@ void MenuMissionQuestBase::LoadClientPicture() {
             characterIndex = *OFFSET_PTR(u16, OFFSET_PTR(u8, missionData->mScenarioList, missionIndex * 100), 0x5c);
         }
         if (characterIndex != 0) {
-            LoadSubTextureObjEntry(mClientPicture,
-                                   (const char *) *OFFSET_PTR(u32, gPlayerData->mCharacterTable, characterIndex * 20),
+            LoadSubTextureObjEntry(mClientPicture, gPlayerData->mCharacterTable[characterIndex].mPath,
                                    "standObjDesc", 1);
             RewindObjAnim(mClientPicture);
             SetObjParked(mClientPicture, 0);
