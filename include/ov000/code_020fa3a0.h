@@ -35,7 +35,7 @@ public:
     virtual void DrawMenu();
     virtual void StartMenuClose();
     virtual s32 IsMenuCloseDone();
-    virtual s32 func_v6();
+    virtual s32 GetMenuId();
     virtual s32 GetMenuExitChoice();
     virtual s32 GetMenuPick(s32 a, s32 b);
 

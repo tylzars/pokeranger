@@ -525,7 +525,7 @@ void ModeDictionary::LoadListObjs() {
         mBackButton->mTouchEnabled = TRUE;
     }
     PrintBackLabel();
-    mScrollBar.func_v0();
+    mScrollBar.InitArrows();
     if (IsFontOrIconFileOpen(&file) != 0) {
         FS_CloseFile(&file);
     }
@@ -1001,7 +1001,7 @@ FactoryBase *ModeDictionary::UpdateList(s32 touchX, s32 touchY) {
                         func_0208e020(mRowButtons[i], TRUE);
                         SetObjParked(mUnreadMarks[i], TRUE);
                     }
-                    mScrollBar.func_v1(TRUE);
+                    mScrollBar.SetParked(TRUE);
                     SetState(mParamTable[mEntryIndex].mDetailState);
                 }
             }

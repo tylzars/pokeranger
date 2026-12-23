@@ -656,7 +656,7 @@ FactoryBase *ModeNameselect::UpdateMode() {
     menuId = mMenu->UpdateMenu();
     restoredHeap = previousHeap;
     ExchangeWord(&gHeapMgr->mCurrentHeap, &restoredHeap);
-    if (menuId != mMenu->func_v6()) {
+    if (menuId != mMenu->GetMenuId()) {
         if (menuId == 26) {
             SetupStartAtMission1012(gGameData);
             return gFactoryModeField;
@@ -674,7 +674,7 @@ void ModeNameselect::ChangeMenu(s32 menuId) {
     Unk020737c8D params;
     ClearMenuParams(&params);
     if (mMenu != NULL) {
-        mMenu->func_v8(&params);
+        mMenu->WriteParams(&params);
         delete mMenu;
     }
     {
@@ -1382,19 +1382,19 @@ void MenuNameselectFinish::StartMenuClose() {
 
 void MenuNameselectBase::DrawMenu() {}
 
-s32 MenuNameselectFinish::func_v6() {
+s32 MenuNameselectFinish::GetMenuId() {
     return 34;
 }
 
-s32 MenuNameselectConfirm::func_v6() {
+s32 MenuNameselectConfirm::GetMenuId() {
     return 33;
 }
 
-s32 MenuNameselectInput::func_v6() {
+s32 MenuNameselectInput::GetMenuId() {
     return 32;
 }
 
-inline s32 MenuNameselectFirst::func_v6() {
+inline s32 MenuNameselectFirst::GetMenuId() {
     return 31;
 }
 

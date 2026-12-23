@@ -1946,40 +1946,40 @@ void func_0208dc20(ScrollBarBase *scrollBar, s32 touchX, s32 touchY) {
             if ((GetHeldKeys(&gInputMgr->mInput) & 0x4000) == 0) {
                 scrollBar->mUnk_18 = 0;
             }
-            scrollBar->func_v2(0, touchY);
+            scrollBar->UpdateParts(0, touchY);
         } else {
-            input = scrollBar->func_v4(touchX, touchY);
+            input = scrollBar->GetInput(touchX, touchY);
             switch (input) {
                 case 0:
                     scrollBar->mUnk_18 = 1;
-                    scrollBar->func_v2(input, touchY);
+                    scrollBar->UpdateParts(input, touchY);
                     break;
                 case 1:
                     if (func_0208dba8(scrollBar, 1) != 0) {
-                        scrollBar->func_v2(input, touchY);
+                        scrollBar->UpdateParts(input, touchY);
                         scrollBar->mUnk_04.Play(34);
                     }
                     break;
                 case 2:
                     if (func_0208dbd4(scrollBar, 1) != 0) {
-                        scrollBar->func_v2(input, touchY);
+                        scrollBar->UpdateParts(input, touchY);
                         scrollBar->mUnk_04.Play(34);
                     }
                     break;
                 case 3:
                     if (func_0208dba8(scrollBar, scrollBar->mUnk_16) != 0) {
-                        scrollBar->func_v2(input, touchY);
+                        scrollBar->UpdateParts(input, touchY);
                         scrollBar->mUnk_04.Play(34);
                     }
                     break;
                 case 4:
                     if (func_0208dbd4(scrollBar, scrollBar->mUnk_16) != 0) {
-                        scrollBar->func_v2(input, touchY);
+                        scrollBar->UpdateParts(input, touchY);
                         scrollBar->mUnk_04.Play(34);
                     }
                     break;
             }
-            draggedScroll = scrollBar->func_v5(touchX, touchY);
+            draggedScroll = scrollBar->GetDraggedScroll(touchX, touchY);
             if (draggedScroll != -1) {
                 if (scrollBar->mUnk_17 == 0) {
                     if (draggedScroll > scrollBar->mUnk_15) {
@@ -2013,8 +2013,8 @@ void func_0208dc20(ScrollBarBase *scrollBar, s32 touchX, s32 touchY) {
 void func_0208dc04(ScrollBarBase *scrollBar, u8 scrollMax, u8 scroll) {
     scrollBar->mUnk_14 = scrollMax;
     scrollBar->mUnk_15 = scroll;
-    scrollBar->func_v3();
-    scrollBar->func_v1(0);
+    scrollBar->RefreshKnob();
+    scrollBar->SetParked(0);
 }
 
 s32 func_0208dbd4(ScrollBarBase *scrollBar, s32 rows) {
@@ -2023,7 +2023,7 @@ s32 func_0208dbd4(ScrollBarBase *scrollBar, s32 rows) {
         if (scrollBar->mUnk_15 > scrollBar->mUnk_14) {
             scrollBar->mUnk_15 = scrollBar->mUnk_14;
         }
-        scrollBar->func_v3();
+        scrollBar->RefreshKnob();
         return 1;
     }
     return 0;
@@ -2035,7 +2035,7 @@ s32 func_0208dba8(ScrollBarBase *scrollBar, s32 rows) {
         if (scrollBar->mUnk_15 < 0) {
             scrollBar->mUnk_15 = 0;
         }
-        scrollBar->func_v3();
+        scrollBar->RefreshKnob();
         return 1;
     }
     return 0;
@@ -2100,7 +2100,7 @@ ScrollBarCtrl::~ScrollBarCtrl() {
     }
 }
 
-void ScrollBarCtrl::func_v2(s32 input, s32 touchY) {
+void ScrollBarCtrl::UpdateParts(s32 input, s32 touchY) {
     switch (input) {
         case 0:
             if ((GetHeldKeys(&gInputMgr->mInput) & 0x4000) == 0) {
@@ -2128,7 +2128,7 @@ void ScrollBarCtrl::func_v2(s32 input, s32 touchY) {
     }
 }
 
-void ScrollBarCtrl::func_v0() {
+void ScrollBarCtrl::InitArrows() {
     DataFile data;
     CompressibleFile file;
     ScrollBarBase::ArrowObj *arrow;
@@ -2172,18 +2172,18 @@ void ScrollBarCtrl::func_v0() {
     }
 }
 
-void ScrollBarCtrl::func_v1(s32 parked) {
+void ScrollBarCtrl::SetParked(s32 parked) {
     SetTouchObjParked(mUnk_24[0], parked);
     SetTouchObjParked(mUnk_24[1], parked);
     SetTouchObjParked(mUnk_24[2], parked);
     mUnk_19 = parked == 0 ? 1 : 0;
 }
 
-void ScrollBarCtrl::func_v3() {
+void ScrollBarCtrl::RefreshKnob() {
     SetObjPosition(mUnk_24[0], mUnk_30, mUnk_15 * 77 / mUnk_14 + 73);
 }
 
-s32 ScrollBarCtrl::func_v4(s32 touchX, s32 touchY) {
+s32 ScrollBarCtrl::GetInput(s32 touchX, s32 touchY) {
     s32 i;
     if ((GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) {
         if (IsPointInTouchArea(mUnk_24[0], touchX, touchY) != 0) {
@@ -2226,7 +2226,7 @@ static inline BOOL IsDictionaryScrollBarFileOpen(CompressibleFile *file) {
     return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 
-s32 ScrollBarCtrl::func_v5(u32 touchX, u32 touchY) {
+s32 ScrollBarCtrl::GetDraggedScroll(u32 touchX, u32 touchY) {
     if ((mUnk_1b == 0 && (GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) ||
         (mUnk_1b != 0 && (GetRepeatKeys(&gInputMgr->mInput) & 0x4000) != 0)) {
         if (touchY >= 65 && touchY <= 158 && touchX >= mUnk_30 - 12 && touchX <= mUnk_30 + 12) {
@@ -2263,7 +2263,7 @@ DictionaryScrollBarCtrl::~DictionaryScrollBarCtrl() {
     }
 }
 
-void DictionaryScrollBarCtrl::func_v2(s32 input, s32 touchY) {
+void DictionaryScrollBarCtrl::UpdateParts(s32 input, s32 touchY) {
     switch (input) {
         case 0:
             mUnk_15 = func_0208db44(this, touchY, 65, 152);
@@ -2286,7 +2286,7 @@ void DictionaryScrollBarCtrl::func_v2(s32 input, s32 touchY) {
     }
 }
 
-void DictionaryScrollBarCtrl::func_v0() {
+void DictionaryScrollBarCtrl::InitArrows() {
     DataFile data;
     CompressibleFile file;
     ScrollBarBase::ArrowObj *arrow;
@@ -2330,18 +2330,18 @@ void DictionaryScrollBarCtrl::func_v0() {
     }
 }
 
-void DictionaryScrollBarCtrl::func_v1(s32 parked) {
+void DictionaryScrollBarCtrl::SetParked(s32 parked) {
     SetTouchObjParked(mUnk_24[0], parked);
     SetTouchObjParked(mUnk_24[1], parked);
     SetTouchObjParked(mUnk_24[2], parked);
     mUnk_19 = parked == 0 ? 1 : 0;
 }
 
-void DictionaryScrollBarCtrl::func_v3() {
+void DictionaryScrollBarCtrl::RefreshKnob() {
     SetObjPosition(mUnk_24[0], mUnk_30, mUnk_15 * 87 / mUnk_14 + 65);
 }
 
-s32 DictionaryScrollBarCtrl::func_v4(s32 touchX, s32 touchY) {
+s32 DictionaryScrollBarCtrl::GetInput(s32 touchX, s32 touchY) {
     s32 i;
     if ((GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) {
         if (IsPointInTouchArea(mUnk_24[0], touchX, touchY) != 0) {
@@ -2376,7 +2376,7 @@ s32 DictionaryScrollBarCtrl::func_v4(s32 touchX, s32 touchY) {
     return -1;
 }
 
-s32 DictionaryScrollBarCtrl::func_v5(u32 touchX, u32 touchY) {
+s32 DictionaryScrollBarCtrl::GetDraggedScroll(u32 touchX, u32 touchY) {
     if ((mUnk_1b == 0 && (GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) ||
         (mUnk_1b != 0 && (GetRepeatKeys(&gInputMgr->mInput) & 0x4000) != 0)) {
         if (touchY >= 57 && touchY <= 160 && touchX >= mUnk_30 - 12 && touchX <= mUnk_30 + 12) {
@@ -2430,7 +2430,7 @@ void func_0208cf98(MenuCompeTimer *a, s32 b) {
     }
 }
 
-void MenuCompeTimer::func_v2() {
+void MenuCompeTimer::UpdateTimer() {
     if (mUnk_44[0] != 0) {
         func_0208cf98(this, gModeMgr->GetCompeTimer(0));
         switch (mUnk_61) {
@@ -4074,7 +4074,7 @@ void CreatePlayerSubObjs(MenuPlayerSub *owner) {
 }
 
 void OpenPlayerTitleIcon(MenuPlayerSub *menu, s32 x, s32 y, u16 frames) {
-    if (menu->func_v6() == 3 || menu->func_v6() == 4) {
+    if (menu->GetMenuId() == 3 || menu->GetMenuId() == 4) {
         func_0208e818(&menu->mTitleIcon, data_020ea990[25].mUnk_00);
     } else {
         func_0208e818(&menu->mTitleIcon, data_020ea990[4].mUnk_00);
@@ -5932,7 +5932,7 @@ s32 MenuRankingBase::UpdateMenu() {
             }
         }
     }
-    return func_v6();
+    return GetMenuId();
 }
 
 void MenuRankingBase::StartMenuClose() {
@@ -12090,13 +12090,13 @@ void CaptureWinObj::func_02078718() {
                 }
                 break;
             case 4:
-                func_v4();
+                UpdateContents();
                 break;
             case 5:
                 mUnk_0c = 6;
                 ResetObjAnim(mUnk_04);
                 SetObjAnim(mUnk_04, 3);
-                func_v3();
+                HideContents();
                 break;
             case 6:
                 if (IsObjAnimFinished(windowObj) != 0) {
@@ -12155,7 +12155,7 @@ void CaptureWinObj::func_020786c4(s32 x, s32 y) {
     mUnk_0c = 4;
     ResetObjAnim(mUnk_04);
     SetObjAnim(mUnk_04, 2);
-    func_v2();
+    ShowContents();
     mUnk_0e = x;
     mUnk_10 = y;
 }
@@ -12225,7 +12225,7 @@ void CaptureNameWinObj::func_020784ec() {
     }
 }
 
-void CaptureNameWinObj::func_v4() {
+void CaptureNameWinObj::UpdateContents() {
     if (mUnk_24 == 0) {
         QueueSubObjPalette(mUnk_04, *mUnk_20, 32);
     } else if (mUnk_24 == 60) {
@@ -12248,11 +12248,11 @@ void CaptureNameWinObj::func_v4() {
     mUnk_24 = mUnk_24 + 1;
 }
 
-void CaptureNameWinObj::func_v2() {
+void CaptureNameWinObj::ShowContents() {
     mUnk_24 = 0;
 }
 
-void CaptureNameWinObj::func_v3() {}
+void CaptureNameWinObj::HideContents() {}
 
 enum Unk02078154A { Unk02078154A_0 };
 
@@ -12300,7 +12300,7 @@ void CaptureTimeWinObj::func_020782a0() {
     }
 }
 
-void CaptureTimeWinObj::func_v2() {
+void CaptureTimeWinObj::ShowContents() {
     func_02078154();
     for (s32 i = 0; i < 5; i++) {
         SetObjParked(mUnk_20[i], 0);
@@ -12323,13 +12323,13 @@ void CaptureTimeWinObj::func_02078238(s32 x, s32 y, s32 delayTimer, u32 lineType
     }
 }
 
-void CaptureTimeWinObj::func_v3() {
+void CaptureTimeWinObj::HideContents() {
     for (s32 i = 0; i < 5; i++) {
         SetObjParked(mUnk_20[i], 1);
     }
 }
 
-void CaptureTimeWinObj::func_v4() {
+void CaptureTimeWinObj::UpdateContents() {
     func_02078154();
 }
 
@@ -12442,16 +12442,16 @@ void CaptureExpWinObj::func_02077f08(s32 x, s32 y, s32 delayTimer, s32 lineType,
     func_020786ec(x, y, delayTimer, animated);
 }
 
-void CaptureExpWinObj::func_v2() {
+void CaptureExpWinObj::ShowContents() {
     SetObjPosition(mUnk_20, 200, 47);
     mUnk_2c = 0;
 }
 
-void CaptureExpWinObj::func_v3() {
+void CaptureExpWinObj::HideContents() {
     SetObjPosition(mUnk_20, -64, -200);
 }
 
-void CaptureExpWinObj::func_v4() {
+void CaptureExpWinObj::UpdateContents() {
     if (mUnk_2c == 0) {
         QueueSubObjPalette(mUnk_04, *mUnk_28, 32);
     } else if (mUnk_2c == 60) {
@@ -14102,7 +14102,7 @@ void LoadClearCheckerIcons(MenuClearChecker *owner) {
         }
     }
     PrintClearCheckerButtonLabel(owner);
-    owner->mScrollBar.func_v0();
+    owner->mScrollBar.InitArrows();
     func_0208dc04(&owner->mScrollBar, 16, 0);
     if (IsClearCheckerFileOpen(&file) != 0) {
         FS_CloseFile(&file);
@@ -14612,7 +14612,7 @@ void LoadDictionaryIcons(MenuDictionary *menu) {
         LoadDataFileData(&data, menu->mArrowButtonFile, GetFileDataSize(&file));
         menu->mArrowButtonObjDesc = FindDataFileEntry(&data, "standObjDesc");
     }
-    menu->mScrollBar.func_v0();
+    menu->mScrollBar.InitArrows();
     if (IsDictionaryFileOpen(&file) != 0) {
         FS_CloseFile(&file);
     }
@@ -15360,7 +15360,7 @@ s32 MenuDictionary::UpdateDictionaryList(u16 touchX, u16 touchY) {
             if (IsMainScreenFadeDone(this) != 0) {
                 if (IsSubScreenFadeDone(this) != 0) {
                     DeleteDictionaryRowButtons(this);
-                    mScrollBar.func_v1(1);
+                    mScrollBar.SetParked(1);
                     SetDictionaryView(this, mEntries[mEntryIndex].mView);
                 }
             }
@@ -15543,7 +15543,7 @@ void func_02071104(MenuMgr *mgr) {
     HSN::HeapExpBase *heap;
     HSN::HeapExpBase *restoredHeap;
     UpdateHpGauge(&mgr->mUnk_0b4);
-    mgr->mUnk_208.func_v2();
+    mgr->mUnk_208.UpdateTimer();
     heap = &mgr->mUnk_004;
     prevHeap = ExchangeWord(&gHeapMgr->mCurrentHeap, &heap);
     if (mgr->mUnk_09c != 0) {
@@ -15591,7 +15591,7 @@ void func_0207107c(MenuMgr *a, s32 b) {
 void func_02070fc4(MenuMgr *mgr, s32 menuId) {
     Unk020737c8D params;
     if (mgr->mUnk_09c != 0) {
-        mgr->mUnk_09c->func_v8(&params);
+        mgr->mUnk_09c->WriteParams(&params);
         delete mgr->mUnk_09c;
         mgr->mUnk_09c = 0;
         mgr->mParams.mUnk_1e = params.mUnk_1e;

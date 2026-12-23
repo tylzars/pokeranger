@@ -203,7 +203,7 @@ public:
     virtual ~MenuNameselectFirst();
     virtual void StartMenuClose();
     virtual s32 IsMenuCloseDone();
-    virtual s32 func_v6();
+    virtual s32 GetMenuId();
     virtual s32 UpdateNameselectMenu();
 
     /* 1640 */ s32 mTimer;
@@ -218,7 +218,7 @@ public:
     virtual void DrawMenu();
     virtual void StartMenuClose();
     virtual s32 IsMenuCloseDone();
-    virtual s32 func_v6();
+    virtual s32 GetMenuId();
 
     void LoadBgs(s32 a);
 
@@ -245,7 +245,7 @@ public:
     virtual void DrawMenu();
     virtual void StartMenuClose();
     virtual s32 IsMenuCloseDone();
-    virtual s32 func_v6();
+    virtual s32 GetMenuId();
 
     s32 GetPromptButton(s32 a, s32 b);
     void LoadBgs();
@@ -269,7 +269,7 @@ public:
     virtual ~MenuNameselectFinish();
     virtual void StartMenuClose();
     virtual s32 IsMenuCloseDone();
-    virtual s32 func_v6();
+    virtual s32 GetMenuId();
     virtual s32 UpdateNameselectMenu();
 
     /* 1640 */ void *mIconFile;

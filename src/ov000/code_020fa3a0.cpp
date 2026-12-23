@@ -225,7 +225,7 @@ FactoryBase *ModeTitle::UpdateMode() {
         HeapSwap heapScope(&mHeap);
         nextMenu = mMenu->UpdateMenu();
     }
-    menu = mMenu->func_v6();
+    menu = mMenu->GetMenuId();
     if (nextMenu != menu) {
         if (nextMenu == 26) {
             switch (mMenu->GetMenuExitChoice()) {
@@ -255,7 +255,7 @@ void ModeTitle::SetMenu(s32 menu, s32 isFirstMenu) {
     Unk020737c8D carried;
     ClearMenuParams(&carried);
     if (mMenu != NULL) {
-        mMenu->func_v8(&carried);
+        mMenu->WriteParams(&carried);
         delete mMenu;
     }
     {
@@ -1267,7 +1267,7 @@ s32 MenuFileSelect::GetMenuExitChoice() {
     return mChoice;
 }
 
-s32 MenuFileSelect::func_v6() {
+s32 MenuFileSelect::GetMenuId() {
     return 30;
 }
 

@@ -1345,7 +1345,7 @@ static inline BOOL IsCommuScrollBarFileOpen(CompressibleFile *file) {
     return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 
-void CommuScrollBarCtrl::func_v2(s32 a, s32 b) {
+void CommuScrollBarCtrl::UpdateParts(s32 a, s32 b) {
     switch (a) {
         case 0:
             mUnk_15 = func_0208db44(this, b, 42, 115);
@@ -1368,7 +1368,7 @@ void CommuScrollBarCtrl::func_v2(s32 a, s32 b) {
     }
 }
 
-void CommuScrollBarCtrl::func_v0() {
+void CommuScrollBarCtrl::InitArrows() {
     DataFile data;
     CompressibleFile file;
     CommuScrollBarCtrl::CommuArrowObj *arrow;
@@ -1421,7 +1421,7 @@ void CommuScrollBarCtrl::func_v0() {
     }
 }
 
-void CommuScrollBarCtrl::func_v1(s32 a) {
+void CommuScrollBarCtrl::SetParked(s32 a) {
     SetTouchObjParked(mArrowObjs[0], a);
     if (a == 1) {
         SetTouchObjParked(mArrowObjs[1], a);
@@ -1431,11 +1431,11 @@ void CommuScrollBarCtrl::func_v1(s32 a) {
     mUnk_19 = a == 0 ? TRUE : FALSE;
 }
 
-void CommuScrollBarCtrl::func_v3() {
+void CommuScrollBarCtrl::RefreshKnob() {
     SetObjPosition(mArrowObjs[0], 240, mUnk_15 * 73 / mUnk_14 + 50);
 }
 
-s32 CommuScrollBarCtrl::func_v4(s32 a, s32 b) {
+s32 CommuScrollBarCtrl::GetInput(s32 a, s32 b) {
     s32 i;
     if ((GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) {
         if (IsPointInTouchArea(mArrowObjs[0], a, b) != 0) {
@@ -1470,7 +1470,7 @@ s32 CommuScrollBarCtrl::func_v4(s32 a, s32 b) {
     return -1;
 }
 
-s32 CommuScrollBarCtrl::func_v5(u32 a, u32 b) {
+s32 CommuScrollBarCtrl::GetDraggedScroll(u32 a, u32 b) {
     if ((mUnk_1b == 0 && (GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) ||
         (mUnk_1b != 0 && (GetRepeatKeys(&gInputMgr->mInput) & 0x4000) != 0)) {
         if (IsPointInTouchArea(mArrowObjs[3], a, b) != 0) {
@@ -2448,7 +2448,7 @@ void ModeCommu::InitIcons() {
     mBackButton->mTouchEnabled = 1;
     SetCursorObjPriority(mBackButton, 0, 0);
     PrintBackButtonText(0x00d50015);
-    mScrollBar.func_v0();
+    mScrollBar.InitArrows();
     for (i = 0; i < 5; i++) {
         obj = new Obj(*mScrollBar.mArrowObjs[0]);
         mNewMarks[i] = obj;
@@ -3710,7 +3710,7 @@ FactoryBase *ModeCommu::UpdateDeliveryListState(s32 touchX, s32 touchY) {
                     func_0208e468(mListButtons[(mScroll + i) % 5], buttonX, i * 28 + 156, z, 8);
                 }
                 func_0208e020(mListButtons[(mScroll + 4) % 5], 1);
-                mScrollBar.func_v1(1);
+                mScrollBar.SetParked(1);
                 mStep = 11;
             }
             break;
@@ -4872,7 +4872,7 @@ FactoryBase *ModeCommu::UpdatePeerListState(s32 touchX, s32 touchY) {
                     func_0208e468(mListButtons[(mScroll + i) % 5], j, i * 28 + 156, delayTimer, 8);
                 }
                 func_0208e020(mListButtons[(mScroll + 4) % 5], 1);
-                mScrollBar.func_v1(1);
+                mScrollBar.SetParked(1);
                 mStep = 9;
             }
             break;
@@ -4916,7 +4916,7 @@ FactoryBase *ModeCommu::UpdatePeerListState(s32 touchX, s32 touchY) {
                     func_0208e468(mListButtons[(mScroll + i) % 5], j, i * 28 + 156, delayTimer, 8);
                 }
                 func_0208e020(mListButtons[(mScroll + 4) % 5], 1);
-                mScrollBar.func_v1(1);
+                mScrollBar.SetParked(1);
                 mStep = 11;
             }
             break;
@@ -5788,7 +5788,7 @@ void ModeCommu::SetupList(u32 count, u16 **names) {
     if (count < 5) {
         shown = count;
         func_0208dc04(&mScrollBar, 0, 0);
-        mScrollBar.func_v1(1);
+        mScrollBar.SetParked(1);
     } else {
         func_0208dc04(&mScrollBar, count - 4, 0);
     }
