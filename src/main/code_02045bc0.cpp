@@ -72,7 +72,7 @@ UnkStruct_02046c30::UnkStruct_02046c30() : mUnk_14(0), mUnk_15(0), mUnk_16(0) {
     mUnk_18.mUnk_34 = w.y;
     mUnk_18.mUnk_38 = w.z;
     mUnk_18.mUnk_3c = w.wComponent;
-    mUnk_78.mUnk_00 = 0;
+    mUnk_78.mCharacter = 0;
 }
 
 TPTargetMgr::~TPTargetMgr() {
@@ -344,9 +344,9 @@ int func_020460e4(TPTargetMgr *a, s32 b, Unk020346f0D *c, u32 d, u32 e, u32 f, u
                     *q = 1;
                 }
             }
-            Unk02003260G *v1 = &a->mUnk_08[b].mUnk_78;
+            CharacterHandle *v1 = &a->mUnk_08[b].mUnk_78;
             if (IsCharacterHandleValid(v1) != 0) {
-                Unk02003260A *y = IsCharacterHandleValid(v1) != 0 ? v1->mUnk_00 : 0;
+                Unk02003260A *y = IsCharacterHandleValid(v1) != 0 ? v1->mCharacter : 0;
                 Vec3 v;
                 s1.mUnk_00 = y->mUnk_35c;
                 s1.mUnk_04 = y->mUnk_360;

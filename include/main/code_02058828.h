@@ -5,16 +5,16 @@
 #include "main/code_02003260G.h"
 #include "main/code_02002398.h"
 
-class Unk020519ccU;
+class MapFgmList;
 
-int func_02058848(Unk020519ccU *a, MapFgmHandle *b);
-void func_02058870(Unk020519ccU *a, MapFgmHandle *b);
-void func_02058888(Unk020519ccU *a, s32 b);
-void func_020588cc(MapFgmHandle *a);
-s32 func_020588e0(MapFgmHandle *a);
-Unk020519ccU *func_02058908();
-s32 func_02058914(MapFgmHandle *a);
-void func_0205893c(MapFgmHandle *a);
+int RemoveMapFgmHandle(MapFgmList *list, MapFgmHandle *handle);
+void AddMapFgmHandle(MapFgmList *list, MapFgmHandle *handle);
+void SetMapFgmListVolume(MapFgmList *list, s32 volume);
+void RemoveMapFgmHandleFromList(MapFgmHandle *handle);
+BOOL TryAddMapFgmHandle(MapFgmHandle *handle);
+MapFgmList *GetMapFgmList();
+s32 GetMapFgmVolume(MapFgmHandle *handle);
+void RefreshMapFgmVolume(MapFgmHandle *handle);
 
 struct Unk02003260A;
 struct Unk02040018R;
@@ -28,32 +28,35 @@ struct MapSpawnMgr;
 struct MapObjectSpawnList;
 struct Unk020f4fc8B;
 struct Unk020f4fc8D;
-s32 func_020589b0(MapFgmHandle *a);
-u8 func_020589d4(MapSpawnMgr *a, s32 b);
-void func_02058a00(MapSpawnMgr *a, Unk02003260A *b, s32 c);
-s32 func_02058a80(MapSpawnMgr *a, Unk02003260A *b);
-s32 func_02058a94(MapSpawnMgr *a, s32 b);
-s32 func_02058ae0(MapSpawnMgr *a, Unk02003260A *b);
-s32 func_02058af4(MapSpawnMgr *a, s32 b);
-s32 func_02058b8c(MapSpawnMgr *a, u32 b);
-void func_02058c0c(MapSpawnMgr *a, Unk02003260A *b, s32 c);
-Unk02003260A *func_02058c70(MapSpawnMgr *a, s32 b);
-s32 func_02058cf0(MapSpawnMgr *a, Unk02003260A *b);
-s32 func_02058dcc(MapSpawnMgr *a, u32 b);
-s32 func_02058e0c(MapSpawnMgr *a);
-s32 func_02058e4c(MapSpawnMgr *a, s32 b);
-MapObjectSpawn *func_02058e9c(MapSpawnMgr *a, s32 b);
-void func_02058ebc(MapSpawnMgr *a, Map *b, s32 c);
-void func_02058f48(MapSpawnMgr *a, Map *b);
-void func_02058f54(MapSpawnMgr *a, Unk020519ccB *b, Map *c);
-Unk02003260A *func_020590e0(MapSpawnMgr *a, Unk020519ccB *b, u32 c, Map *d, s32 e);
-void func_020592d4(MapSpawnSlot *a, Unk020519ccB *b, u32 c, Map *d);
-void func_020592fc(Unk020519ccB *a, u32 b, Unk02003260A *c);
-void func_020594d8(MapSpawnMgr *a, Unk020519ccB *b, Map *c);
-s32 func_0205978c(MapSpawnMgr *a, Unk020519ccB *b, u32 c, MapSpawnSlot *d, Unk02003260A *e);
-MapSpawnMgr *func_020599e4(MapSpawnMgr *a);
-MapSpawnMgr *func_02059a24(MapSpawnMgr *a, Map *b, MapObjectSpawnList *c, Unk020519ccB *d);
-void func_02059d7c(MapSpawnMgr *a);
+// spawn ids from this value up are character or player spawns, lower ones are object spawns
+#define SPAWN_ID_CHARACTER_BASE 0x1000
+s32 GetMapFgmScaledVolume(MapFgmHandle *handle);
+u8 func_020589d4(MapSpawnMgr *mgr, s32 spawnId);
+void SetSpawnCaptured(MapSpawnMgr *mgr, Unk02003260A *character, s32 spawnId);
+s32 GetCharacterTalkScriptId(MapSpawnMgr *mgr, Unk02003260A *character);
+s32 GetSpawnTalkScriptId(MapSpawnMgr *mgr, s32 spawnId);
+s32 GetCharacterTalkMessageId(MapSpawnMgr *mgr, Unk02003260A *character);
+s32 GetSpawnTalkMessageId(MapSpawnMgr *mgr, s32 spawnId);
+s32 FindSpawnTypeId(MapSpawnMgr *mgr, u32 characterId);
+void SetSpawnSlotCharacter(MapSpawnMgr *mgr, Unk02003260A *character, s32 spawnId);
+Unk02003260A *GetSpawnedCharacter(MapSpawnMgr *mgr, s32 spawnId);
+s32 FindSpawnId(MapSpawnMgr *mgr, Unk02003260A *character);
+s32 EnableObjectSpawnSlot(MapSpawnMgr *mgr, u32 slotIndex);
+s32 TakeObjectSpawnSlot(MapSpawnMgr *mgr);
+BOOL IsYakumonoSpawn(MapSpawnMgr *mgr, s32 spawnId);
+MapObjectSpawn *GetObjectSpawn(MapSpawnMgr *mgr, s32 spawnId);
+void UpdateSpawnSlots(MapSpawnMgr *mgr, Map *map, s32 ignoreScreen);
+void AdvanceSpawnGeneConditions(MapSpawnMgr *mgr, Map *map);
+void RestoreMapCharacters(MapSpawnMgr *mgr, Unk020519ccB *saved, Map *map);
+Unk02003260A *CreateSavedCharacter(MapSpawnMgr *mgr, Unk020519ccB *saved, u32 entryIndex, Map *map, s32 spawnId);
+void RestoreSlotCharacter(MapSpawnSlot *slot, Unk020519ccB *saved, u32 entryIndex, Map *map);
+void RestoreCharacter(Unk020519ccB *saved, u32 entryIndex, Unk02003260A *character);
+void SaveMapCharacters(MapSpawnMgr *mgr, Unk020519ccB *saved, Map *map);
+s32 TrySaveCharacter(MapSpawnMgr *mgr, Unk020519ccB *saved, u32 entryIndex, MapSpawnSlot *slot,
+                     Unk02003260A *character);
+MapSpawnMgr *DestructMapSpawnMgr(MapSpawnMgr *mgr);
+MapSpawnMgr *ConstructMapSpawnMgr(MapSpawnMgr *mgr, Map *map, MapObjectSpawnList *objectSpawns, Unk020519ccB *saved);
+void RefreshMissionProgress(MapSpawnMgr *mgr);
 
 class Item : public Character {
 public:
@@ -74,20 +77,20 @@ public:
     virtual s32 func_v70(s32 a, s32 b);
     virtual void func_v2(CollCommon *b);
 
-    /* 480 */ Unk020519ccG *mUnk_480;
-    /* 484 */ Unk02003260A *mUnk_484;
-    /* 488 */ Unk02003260A *mUnk_488;
-    /* 48c */ s32 mUnk_48c;
-    /* 490 */ s32 mUnk_490;
-    /* 494 */ Unk020f4fc8B *mUnk_494;
-    /* 498 */ Unk020f4fc8D *mUnk_498;
-    /* 49c */ u16 mUnk_49c;
-    /* 49e */ s16 mUnk_49e;
-    /* 4a0 */ s16 mUnk_4a0;
-    /* 4a2 */ u8 mUnk_4a2;
-    /* 4a3 */ u8 mUnk_4a3;
-    /* 4a4 */ Unk02003260G mUnk_4a4;
-    /* 4ac */ s32 mUnk_4ac;
-    /* 4b0 */ s32 mUnk_4b0;
-    /* 4b4 */ Unk02007048B *mUnk_4b4[2];
+    /* 480 */ Unk020519ccG *mList;
+    /* 484 */ Unk02003260A *mNext;
+    /* 488 */ Unk02003260A *mPrev;
+    /* 48c */ s32 mItemId;
+    /* 490 */ s32 mState;
+    /* 494 */ Unk020f4fc8B *mParam;
+    /* 498 */ Unk020f4fc8D *mDesc;
+    /* 49c */ u16 mMapId;
+    /* 49e */ s16 mSpawnId;
+    /* 4a0 */ s16 mStateFrames;
+    /* 4a2 */ u8 mFlashes;
+    /* 4a3 */ u8 mMadeForCollector;
+    /* 4a4 */ CharacterHandle mCollector;
+    /* 4ac */ s32 mRiseVelocity;
+    /* 4b0 */ s32 mRiseOffset;
+    /* 4b4 */ Unk02007048B *mBillboardFiles[2];
 };

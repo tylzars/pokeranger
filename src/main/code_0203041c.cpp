@@ -488,10 +488,10 @@ void Pokemon::UpdateFollowerTargetState(Vec3 *velocity) {
         if (IsCharacterHandleValid(&mOtherObject)) {
             (IsCharacterHandleValid(&mOtherObject) ? mOtherObject : NULL)->ClearFollowerTarget();
         }
-        SetCharacterHandle((Unk02003260G *) &mOtherObject, 0);
+        SetCharacterHandle((CharacterHandle *) &mOtherObject, 0);
     }
     if (IsCharacterHandleValid(&mOtherObject) == 0) {
-        SetCharacterHandle((Unk02003260G *) &mOtherObject, 0);
+        SetCharacterHandle((CharacterHandle *) &mOtherObject, 0);
         if ((s32) mNoActionTimer < 240) {
             mNoActionTimer = 240;
         }
@@ -507,10 +507,10 @@ void Pokemon::UpdateFollowerTargetState(Vec3 *velocity) {
         case 1: {
             Pokemon *follower = IsCharacterHandleValid(&mOtherObject) ? mOtherObject : NULL;
             if (follower->mClaimed) {
-                SetCharacterHandle((Unk02003260G *) &mOtherObject, 0);
+                SetCharacterHandle((CharacterHandle *) &mOtherObject, 0);
                 return;
             }
-            Vec3 *followerPosition = GetCharacterHandlePosition((Unk02003260G *) &mOtherObject);
+            Vec3 *followerPosition = GetCharacterHandlePosition((CharacterHandle *) &mOtherObject);
             mTarget.x = followerPosition->x;
             mTarget.y = followerPosition->y;
             mTarget.z = followerPosition->z;
@@ -533,7 +533,7 @@ void Pokemon::UpdateFollowerTargetState(Vec3 *velocity) {
             break;
         case 3:
             if (IsCharacterHandleValid(&mOtherObject)) {
-                Vec3 *followerPosition = GetCharacterHandlePosition((Unk02003260G *) &mOtherObject);
+                Vec3 *followerPosition = GetCharacterHandlePosition((CharacterHandle *) &mOtherObject);
                 s32 y = followerPosition->y;
                 s32 z = followerPosition->z;
                 s32 x = followerPosition->x;
@@ -546,7 +546,7 @@ void Pokemon::UpdateFollowerTargetState(Vec3 *velocity) {
                     modeMgr->vfunc_31(func_020022f4(), this, follower);
                     PlayWazaSound(gWazaSound, 0x2056);
                     (IsCharacterHandleValid(&mOtherObject) ? mOtherObject : NULL)->DismissFollower(0);
-                    SetCharacterHandle((Unk02003260G *) &mOtherObject, 0);
+                    SetCharacterHandle((CharacterHandle *) &mOtherObject, 0);
                     StartFadeOut();
                 }
             }

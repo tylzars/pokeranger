@@ -187,7 +187,7 @@ enum Unk020a8f84E { Unk020a8f84E_0 };
 Trial::Trial(Unk020fb90cC *b) : mRandom(7), mArrow(data_020ef204), mSound() {
     TrialCharacter *p = mCharacters;
     do {
-        p->mRef.mUnk_00 = 0;
+        p->mRef.mCharacter = 0;
         p++;
     } while (p != &mCharacters[8]);
     func_020a9110(this);
@@ -240,7 +240,7 @@ Trial::~Trial() {
 void func_020a8e64(Trial *a) {
     s32 i;
     for (i = 0; i < a->mCharacterCount; i++) {
-        Unk02003260A *p = IsCharacterHandleValid(&a->mCharacters[i]) != 0 ? a->mCharacters[i].mRef.mUnk_00 : 0;
+        Unk02003260A *p = IsCharacterHandleValid(&a->mCharacters[i]) != 0 ? a->mCharacters[i].mRef.mCharacter : 0;
         if (p != 0 && a->mCharacters[i].mPinned != 0) {
             Vec3 v = *p->vfunc_130();
             v.x = a->mCharacters[i].mPinX;
@@ -252,7 +252,7 @@ void func_020a8e64(Trial *a) {
 
 void func_020a8df0(Trial *a, UnkStruct_0204774c *b, s32 c) {
     TrialCharacter *g = &a->mCharacters[c - 1];
-    Unk02003260A *p = IsCharacterHandleValid(g) != 0 ? g->mRef.mUnk_00 : 0;
+    Unk02003260A *p = IsCharacterHandleValid(g) != 0 ? g->mRef.mCharacter : 0;
     if (p != 0) {
         func_02002e00(data_020f1884, p);
         a->mCharacters[c - 1].mPinned = 1;
@@ -263,7 +263,7 @@ void func_020a8df0(Trial *a, UnkStruct_0204774c *b, s32 c) {
 
 void func_020a8d60(Trial *a, UnkStruct_0204774c *b, s32 c, s32 d, s32 e, s32 f) {
     TrialCharacter *g = &a->mCharacters[c - 1];
-    Unk02003260A *p = IsCharacterHandleValid(g) != 0 ? g->mRef.mUnk_00 : 0;
+    Unk02003260A *p = IsCharacterHandleValid(g) != 0 ? g->mRef.mCharacter : 0;
     if (p != 0) {
         Vec3 v;
         Vec3 t = b->mUnk_19ec;
@@ -280,7 +280,7 @@ void func_020a8d60(Trial *a, UnkStruct_0204774c *b, s32 c, s32 d, s32 e, s32 f) 
 
 void func_020a8d10(Trial *a, UnkStruct_0204774c *b, s32 c) {
     TrialCharacter *g = &a->mCharacters[c - 1];
-    Unk02003260A *p = IsCharacterHandleValid(g) != 0 ? g->mRef.mUnk_00 : 0;
+    Unk02003260A *p = IsCharacterHandleValid(g) != 0 ? g->mRef.mCharacter : 0;
     if (p != 0) {
         func_02002e6c(data_020f1884, p);
         p->vfunc_ec();
@@ -290,7 +290,7 @@ void func_020a8d10(Trial *a, UnkStruct_0204774c *b, s32 c) {
 
 void func_020a8cb4(Trial *a, UnkStruct_0204774c *b, s32 c, s32 d) {
     TrialCharacter *g = &a->mCharacters[c - 1];
-    Unk02003260A *p = IsCharacterHandleValid(g) != 0 ? g->mRef.mUnk_00 : 0;
+    Unk02003260A *p = IsCharacterHandleValid(g) != 0 ? g->mRef.mCharacter : 0;
     if (p != 0) {
         func_02002e6c(data_020f1884, p);
         ((Pokemon *) p)->SetState110WithValue(d);
@@ -313,7 +313,7 @@ void func_020a8bf0(Trial *a) {
     s32 i;
     for (i = 0; i < a->mCharacterCount; i++) {
         TrialCharacter *g = &a->mCharacters[i];
-        Unk02003260A *p = IsCharacterHandleValid(g) != 0 ? a->mCharacters[i].mRef.mUnk_00 : 0;
+        Unk02003260A *p = IsCharacterHandleValid(g) != 0 ? a->mCharacters[i].mRef.mCharacter : 0;
         if (p != 0 && a->mCharacters[i].mLeaving != 0 && ((Pokemon *) p)->IsNotInState110() != 0) {
             a->mCharacters[i].mLeaving = 0;
             if (p != 0) {

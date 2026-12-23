@@ -3,7 +3,7 @@
 #include "types.h"
 #include "main/code_02003260.h"
 
-u16 func_020077e0(Unk02003260G *a);
-s32 func_020077ec(Unk02003260G *a);
-s32 func_020077fc(Unk02003260G *a);
-Map *func_0200780c(Unk02003260G *a);
+u16 GetCharacterHandleCharacterId(CharacterHandle *handle);
+s32 GetCharacterHandleTypeId(CharacterHandle *handle);
+s32 GetCharacterHandleKind(CharacterHandle *handle);
+Map *GetCharacterHandleMap(CharacterHandle *handle);

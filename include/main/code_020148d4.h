@@ -225,7 +225,7 @@ UnkStruct_02007bc4 *SpawnMemberCharacter(PartyMember *member, Map *map);
 
 struct Unk02017fd0 {
     /* 0x00 */ u32 mKind;
-    /* 0x04 */ Unk02003260G mCharacter;
+    /* 0x04 */ CharacterHandle mCharacter;
     /* 0x0c */ u16 mUnk_0c;
     /* 0x0e */ u16 mUnk_0e;
     /* 0x10 */ u32 mUnk_10;

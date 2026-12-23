@@ -124,9 +124,9 @@ void UpdateCharacterSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, Map *map
                         character->mUnk_418 |= 0x200000;
                     }
                     u16 spawnFlags = slot->mCharacterSpawn->mFlags;
-                    if ((spawnFlags & 0x10) != 0) {
+                    if ((spawnFlags & SPAWN_FLAG_KEEPS_HOME_AREA) != 0) {
                         ((Pokemon *) character)->SetIgnoresHomeArea(0);
-                    } else if ((spawnFlags & 0x20) != 0) {
+                    } else if ((spawnFlags & SPAWN_FLAG_IGNORES_HOME_AREA) != 0) {
                         ((Pokemon *) character)->SetIgnoresHomeArea(1);
                     }
                 }
@@ -137,12 +137,12 @@ void UpdateCharacterSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, Map *map
             SpawnItem(slot, spawn->mItemId, spawn->mX, spawn->mZ, map, slot->mSpawnId);
             slot->mRespawnTimer = SPAWN_RESPAWN_FRAMES;
         }
-        object = IsCharacterHandleValid(&slot->mCharacter) != 0 ? slot->mCharacter.mUnk_00 : NULL;
+        object = IsCharacterHandleValid(&slot->mCharacter) != 0 ? slot->mCharacter.mCharacter : NULL;
         if (object == NULL) {
             return;
         }
-        if (slot->mCharacterSpawn->mUnk_08 != 0) {
-            object->mUnk_478 = slot->mCharacterSpawn->mUnk_08;
+        if (slot->mCharacterSpawn->mCharacterId != 0) {
+            object->mUnk_478 = slot->mCharacterSpawn->mCharacterId;
         }
         scriptId = func_0201ad40(gMissionData, object);
         if (scriptId == 0) {
@@ -151,14 +151,14 @@ void UpdateCharacterSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, Map *map
         if (scriptId > 0) {
             SetCharacterScript(data_020f1884, object, scriptId);
         }
-        slot->mUnk_16 = object->mUnk_478;
+        slot->mCharacterId = object->mUnk_478;
         slot->mScriptId = scriptId;
         func_02003810(data_020f1884, object);
     } else if (fourthMet == 0) {
-        if (func_020077fc(&slot->mCharacter) == 4) {
+        if (GetCharacterHandleKind(&slot->mCharacter) == 4) {
             return;
         }
-        object = IsCharacterHandleValid(&slot->mCharacter) != 0 ? slot->mCharacter.mUnk_00 : NULL;
+        object = IsCharacterHandleValid(&slot->mCharacter) != 0 ? slot->mCharacter.mCharacter : NULL;
         if (object != NULL) {
             object->vfunc_04();
         }
@@ -173,16 +173,16 @@ void UpdateCharacterSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, Map *map
         if (IsNearAnyPlayer(position) != 0) {
             return;
         }
-        if (func_020077fc(&slot->mCharacter) == 5) {
+        if (GetCharacterHandleKind(&slot->mCharacter) == 5) {
             return;
         }
-        if (func_020077fc(&slot->mCharacter) == 6) {
+        if (GetCharacterHandleKind(&slot->mCharacter) == 6) {
             return;
         }
-        if (func_020077fc(&slot->mCharacter) == 4) {
+        if (GetCharacterHandleKind(&slot->mCharacter) == 4) {
             return;
         }
-        object = IsCharacterHandleValid(&slot->mCharacter) != 0 ? slot->mCharacter.mUnk_00 : NULL;
+        object = IsCharacterHandleValid(&slot->mCharacter) != 0 ? slot->mCharacter.mCharacter : NULL;
         if (object != NULL) {
             object->vfunc_04();
         }

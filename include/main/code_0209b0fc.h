@@ -58,9 +58,9 @@ ListNode *InsertListNode(void *mgr, NodeList *list, ListNode *leadNode, ListNode
 
 ListNode *AppendListNode(void *mgr, NodeList *list, ListNode *node);
 
-struct ThreadOwnerRef : public Unk02003260G {
+struct ThreadOwnerRef : public CharacterHandle {
     ThreadOwnerRef() {
-        mUnk_00 = 0;
+        mCharacter = 0;
     }
 };
 

@@ -236,9 +236,9 @@ s32 ScriptThread::ScriptGetPartnerSpecies(s32) {
 }
 
 s32 ScriptThread::ScriptGetOwnerIndex(s32) {
-    Unk02003260A *owner = IsCharacterHandleValid(&mOwner) ? mOwner.mUnk_00 : 0;
+    Unk02003260A *owner = IsCharacterHandleValid(&mOwner) ? mOwner.mCharacter : 0;
     if (owner != 0) {
-        Unk02003260A *ownerAgain = IsCharacterHandleValid(&mOwner) ? mOwner.mUnk_00 : 0;
+        Unk02003260A *ownerAgain = IsCharacterHandleValid(&mOwner) ? mOwner.mCharacter : 0;
         mUnk_34[++mStackTop] = func_02003810(data_020f1884, ownerAgain);
     } else {
         mUnk_34[++mStackTop] = -1;

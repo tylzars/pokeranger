@@ -102,9 +102,9 @@ struct Unk020af558B {
     };
 };
 
-struct Unk020af558C : public Unk02003260G {
+struct Unk020af558C : public CharacterHandle {
     Unk020af558C() {
-        mUnk_00 = 0;
+        mCharacter = 0;
     }
 };
 

@@ -55,7 +55,7 @@ void AddEffectHitArea(Unk0206a944 *manager, EffectEmitter *emitter, EffectContro
     HitArea *area;
     effect->mUnk_302 = emitter->mTargetMask;
     if (emitter->mTargetMask != 0 && manager->mHitAreas != NULL) {
-        Unk02003260A *character = IsCharacterHandleValid(&emitter->mOwner) != 0 ? emitter->mOwner.mUnk_00 : 0;
+        Unk02003260A *character = IsCharacterHandleValid(&emitter->mOwner) != 0 ? emitter->mOwner.mCharacter : 0;
         s32 extent;
         s32 holeExtent;
         s32 size;

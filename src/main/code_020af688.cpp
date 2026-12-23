@@ -70,39 +70,39 @@ Item::Item(Unk02040018R *b, Map *c, Unk02003260A *d) : Character(c) {
     Unk02007048B **q;
     s32 i;
     s32 k;
-    mUnk_480 = 0;
-    mUnk_484 = 0;
-    mUnk_488 = 0;
-    mUnk_48c = b->mUnk_00;
-    mUnk_490 = 0;
-    mUnk_49c = b->mUnk_10;
-    mUnk_49e = b->mUnk_12;
-    mUnk_4a0 = 0;
-    mUnk_4a2 = 1;
-    mUnk_4a3 = 0;
-    mUnk_4a4.mUnk_00 = 0;
-    mUnk_4ac = 0;
-    mUnk_4b0 = 0;
+    mList = 0;
+    mNext = 0;
+    mPrev = 0;
+    mItemId = b->mUnk_00;
+    mState = 0;
+    mMapId = b->mUnk_10;
+    mSpawnId = b->mUnk_12;
+    mStateFrames = 0;
+    mFlashes = 1;
+    mMadeForCollector = 0;
+    mCollector.mCharacter = 0;
+    mRiseVelocity = 0;
+    mRiseOffset = 0;
     if (c != 0) {
         g = &(c)->mUnk_19a4;
-        mUnk_484 = g->mUnk_0000;
-        if (mUnk_484 != 0) {
-            mUnk_484->mUnk_488 = (Unk02003260A *) this;
+        mNext = g->mUnk_0000;
+        if (mNext != 0) {
+            mNext->mUnk_488 = (Unk02003260A *) this;
         }
-        mUnk_488 = 0;
-        mUnk_480 = g;
+        mPrev = 0;
+        mList = g;
         g->mUnk_0000 = (Unk02003260A *) this;
     }
-    k = mUnk_48c;
+    k = mItemId;
     t = data_020f4fc8;
     if (k > 0 && k < t->mUnk_00) {
         e = &t->mUnk_10[k - 1];
     } else {
         e = 0;
     }
-    mUnk_494 = e;
-    mUnk_498 = mUnk_494->mUnk_0c;
-    Unk020b0364A g2 = (Unk020b0364A) mUnk_48c;
+    mParam = e;
+    mDesc = mParam->mUnk_0c;
+    Unk020b0364A g2 = (Unk020b0364A) mItemId;
     h = data_020f4fc8->mUnk_10[(s32) g2 - 1].mUnk_0c;
     if (h != 0) {
         s = h->mUnk_00;
@@ -126,12 +126,12 @@ Item::Item(Unk02040018R *b, Map *c, Unk02003260A *d) : Character(c) {
     } else {
     l1:
         for (i = 0; i < 2; i++) {
-            mUnk_4b4[i] = 0;
+            mBillboardFiles[i] = 0;
         }
     }
     SetBillboardColor(((u8 *) this + 8), 0x7fff);
-    if (mUnk_498 != 0 && mUnk_498->mUnk_04 != 0) {
-        mUnk_87 = mUnk_498->mUnk_04;
+    if (mDesc != 0 && mDesc->mUnk_04 != 0) {
+        mUnk_87 = mDesc->mUnk_04;
     }
     mUnk_3dc = 0x3244;
     SetVec(&v, 0x10000, 0x10000, 0x1000);
@@ -155,8 +155,8 @@ Item::Item(Unk02040018R *b, Map *c, Unk02003260A *d) : Character(c) {
     }
     ((Unk02045a44B *) ((u8 *) this + 0x344))->vfunc_2(this);
     TPTarget::mUnk_14 = 4;
-    if (mUnk_498 != 0) {
-        switch (mUnk_498->mUnk_11) {
+    if (mDesc != 0) {
+        switch (mDesc->mUnk_11) {
             case 0:
             default:
                 func_02046d9c((Unk02045a44B *) ((u8 *) this + 0x344), 0);
@@ -166,7 +166,7 @@ Item::Item(Unk02040018R *b, Map *c, Unk02003260A *d) : Character(c) {
                 func_02046d9c((Unk02045a44B *) ((u8 *) this + 0x344), 1);
                 TPTarget::mUnk_0c |= 2;
                 {
-                    s32 x = (u32) mUnk_498->mUnk_12 >> 1;
+                    s32 x = (u32) mDesc->mUnk_12 >> 1;
                     TPTarget::mUnk_10 = 0;
                     *(s32 *) &this->TPTarget::mUnk_24 = x;
                 }
@@ -175,8 +175,8 @@ Item::Item(Unk02040018R *b, Map *c, Unk02003260A *d) : Character(c) {
                 func_02046d9c((Unk02045a44B *) ((u8 *) this + 0x344), 1);
                 TPTarget::mUnk_0c |= 2;
                 {
-                    s32 y = (u32) mUnk_498->mUnk_13 >> 1;
-                    s32 x = (u32) mUnk_498->mUnk_12 >> 1;
+                    s32 y = (u32) mDesc->mUnk_13 >> 1;
+                    s32 x = (u32) mDesc->mUnk_12 >> 1;
                     TPTarget::mUnk_10 = 1;
                     TPTarget::mUnk_24 = x;
                     TPTarget::mUnk_26 = y;
@@ -188,35 +188,35 @@ Item::Item(Unk02040018R *b, Map *c, Unk02003260A *d) : Character(c) {
         TPTarget::mUnk_0c &= ~2;
     }
     if (d != 0) {
-        mUnk_4a3 = 1;
-        SetCharacterHandle(&mUnk_4a4, d);
-        mUnk_4ac = 0x200;
-        mUnk_4b0 = 0;
+        mMadeForCollector = 1;
+        SetCharacterHandle(&mCollector, d);
+        mRiseVelocity = 0x200;
+        mRiseOffset = 0;
         TPTarget::mUnk_0c &= ~2;
         mFlags &= ~1;
-        mUnk_4a2 = 0;
-        mUnk_490 = 2;
+        mFlashes = 0;
+        mState = 2;
     }
 }
 
 Item::~Item() {
-    if (mUnk_480 != 0) {
-        if (mUnk_488 != 0) {
-            mUnk_488->mUnk_484 = mUnk_484;
+    if (mList != 0) {
+        if (mPrev != 0) {
+            mPrev->mUnk_484 = mNext;
         }
-        if (mUnk_484 != 0) {
-            mUnk_484->mUnk_488 = mUnk_488;
+        if (mNext != 0) {
+            mNext->mUnk_488 = mPrev;
         }
-        if (mUnk_480->mUnk_0000 == (Unk02003260A *) this) {
-            mUnk_480->mUnk_0000 = mUnk_484;
+        if (mList->mUnk_0000 == (Unk02003260A *) this) {
+            mList->mUnk_0000 = mNext;
         }
-        mUnk_480 = 0;
+        mList = 0;
     }
 }
 
 s32 func_020b024c(Item *a) {
-    if (a->mUnk_498 != 0) {
-        s32 r = a->mUnk_498->mUnk_14;
+    if (a->mDesc != 0) {
+        s32 r = a->mDesc->mUnk_14;
         if (r != 0) {
             return r;
         }
@@ -234,7 +234,7 @@ void Item::func_020023b8() {
     Vec3 *p;
     s32 e;
     s32 t;
-    if (mUnk_4a3 == 0 && MapAccess::mUnk_00 != 0) {
+    if (mMadeForCollector == 0 && MapAccess::mUnk_00 != 0) {
         if (MapAccess::mUnk_00->mUnk_1a2d != 0) {
             mFlags &= ~1;
         } else {
@@ -248,12 +248,12 @@ void Item::func_020023b8() {
     }
     func_02004a24((UnkStruct_02007bc4 *) this);
     func_02004768((UnkStruct_02007bc4 *) this);
-    switch (mUnk_490) {
+    switch (mState) {
         case 1: {
-            if (mUnk_4a0 < 60 && IsCharacterHandleValid(&mUnk_4a4) != 0) {
-                mUnk_4b0 += mUnk_4ac;
-                mUnk_4ac -= 17;
-                p = GetCharacterHandlePosition(&mUnk_4a4);
+            if (mStateFrames < 60 && IsCharacterHandleValid(&mCollector) != 0) {
+                mRiseOffset += mRiseVelocity;
+                mRiseVelocity -= 17;
+                p = GetCharacterHandlePosition(&mCollector);
                 v.x = p->x;
                 v.y = p->y;
                 v.z = p->z;
@@ -272,15 +272,15 @@ void Item::func_020023b8() {
                 func_02002474(&v);
             } else {
                 mCharacterFlags |= 4;
-                mUnk_490 = 3;
+                mState = 3;
             }
-            mUnk_4a0++;
+            mStateFrames++;
             break;
         }
         case 2: {
-            if (mUnk_4a0 < 60 && IsCharacterHandleValid(&mUnk_4a4) != 0) {
-                e = (60 - mUnk_4a0) << 12;
-                p = GetCharacterHandlePosition(&mUnk_4a4);
+            if (mStateFrames < 60 && IsCharacterHandleValid(&mCollector) != 0) {
+                e = (60 - mStateFrames) << 12;
+                p = GetCharacterHandlePosition(&mCollector);
                 u.x = p->x;
                 u.y = p->y;
                 u.z = p->z;
@@ -298,9 +298,9 @@ void Item::func_020023b8() {
                 AddToVec(&u, &z);
                 func_02002474(&u);
             } else {
-                mUnk_490 = 4;
+                mState = 4;
             }
-            mUnk_4a0++;
+            mStateFrames++;
             break;
         }
         case 0:
@@ -311,7 +311,7 @@ void Item::func_020023b8() {
 }
 
 void Item::func_020045d4() {
-    if (mUnk_4b4[mAnimation] != 0) {
+    if (mBillboardFiles[mAnimation] != 0) {
         Character::func_020045d4();
     }
 }
@@ -341,17 +341,17 @@ void Item::func_0200455c() {
     if ((f & 0xe000) != 0) {
         return;
     }
-    if (mUnk_498 == 0) {
+    if (mDesc == 0) {
         return;
     }
     mUnk_8c.mUnk_0e = mUnk_40c;
     mUnk_84 |= 0x100;
     SetBillboardColor(((u8 *) this + 8), mUnk_40e);
-    if (mUnk_494 != 0 && mUnk_494->mUnk_12 == 1) {
+    if (mParam != 0 && mParam->mUnk_12 == 1) {
         c = mUnk_410;
         n = mUnk_412;
-        if (mUnk_4a2 != 0 && (MapAccess::mUnk_00 != 0 ? MapAccess::mUnk_00->mUnk_1a2d : 0) == 0) {
-            q = mUnk_480;
+        if (mFlashes != 0 && (MapAccess::mUnk_00 != 0 ? MapAccess::mUnk_00->mUnk_1a2d : 0) == 0) {
+            q = mList;
             t = q->mUnk_0006;
             d = (t << 14) / (t + n);
             v1 = c & 0x1f;
@@ -404,14 +404,14 @@ void Item::func_0200455c() {
     }
     p = vfunc_08();
     Vec3 v = *p;
-    v.y += mUnk_4b0;
+    v.y += mRiseOffset;
     SetBillboardPosition(((u8 *) this + 8), &v);
     SetZSortPolygonAttr((ZSort *) ((u8 *) this + 8), 0, 0, 3, 1, mAlpha, 0);
-    if (mUnk_490 != 0) {
+    if (mState != 0) {
         DrawOrAddZSort(((u8 *) this + 8), v.z, 3);
-    } else if (mUnk_498->mUnk_10 == 1) {
+    } else if (mDesc->mUnk_10 == 1) {
         DrawOrAddZSort(((u8 *) this + 8), v.z, 3);
-    } else if (mUnk_498->mUnk_10 == 0) {
+    } else if (mDesc->mUnk_10 == 0) {
         DrawOrAddZSort(((u8 *) this + 8), v.z - 0x1f4000, 3);
     }
 }
@@ -431,8 +431,8 @@ s32 Item::func_02003e88(s32 a) {
     if (Character::func_02003e88(a) != 0) {
         return 1;
     }
-    if (mUnk_494->mUnk_18 != 0 && func_0200405c(this) != 0 && gMissionState != 0) {
-        data_020f18c8->vfunc_30(a, mUnk_494->mUnk_18, this);
+    if (mParam->mUnk_18 != 0 && func_0200405c(this) != 0 && gMissionState != 0) {
+        data_020f18c8->vfunc_30(a, mParam->mUnk_18, this);
         return 1;
     }
     return 0;
@@ -455,8 +455,8 @@ void func_020afc34(Item *a, UnkStruct_02007bc4 *b) {
     i = b->vfunc_34();
     m = &gGameData->mPlayerRecords[gGameData->mUnk_56e6[i]];
     func_02019448(m, a->func_020022a4());
-    if (a->mUnk_494->mUnk_22 == 1) {
-        e = a->mUnk_494->mUnk_24;
+    if (a->mParam->mUnk_22 == 1) {
+        e = a->mParam->mUnk_24;
         GetPlayerCharacter(&gGameData->mParties[i])->vfunc_130();
         HSN::FgmHandle o;
         o.HSN::FgmHandle::func_v2(0x38);
@@ -471,23 +471,23 @@ void func_020afb60(Item *a, UnkStruct_02007bc4 *b) {
     s32 x;
     UnkStruct_020f18c8 *l;
     a->mFlags &= ~1;
-    v = a->mUnk_494->mUnk_20;
+    v = a->mParam->mUnk_20;
     if (v == 0) {
         func_020afc34(a, b);
         a->mCharacterFlags |= 4;
-        a->mUnk_490 = 3;
-        a->mUnk_4a0 = 0;
+        a->mState = 3;
+        a->mStateFrames = 0;
     } else if (v == 1) {
         func_020afc34(a, b);
-        SetCharacterHandle(&a->mUnk_4a4, b);
-        a->mUnk_4ac = 0x200;
-        a->mUnk_4b0 = 0;
-        a->mUnk_490 = 1;
-        a->mUnk_4a0 = 0;
+        SetCharacterHandle(&a->mCollector, b);
+        a->mRiseVelocity = 0x200;
+        a->mRiseOffset = 0;
+        a->mState = 1;
+        a->mStateFrames = 0;
     } else if (v == 2) {
         func_020afc34(a, b);
-        a->mUnk_490 = 4;
-        a->mUnk_4a0 = 0;
+        a->mState = 4;
+        a->mStateFrames = 0;
         l = data_020f18c8;
         x = b->vfunc_34();
         l->vfunc_61(x, a->func_020022a4());
@@ -550,21 +550,21 @@ void func_020afa7c(Unk020519ccG *a) {
 }
 
 Unk02007048B **Item::func_020023fc() {
-    return mUnk_4b4;
+    return mBillboardFiles;
 }
 
 void Item::func_02002430() {}
 
 s32 Item::func_020022f0() {
-    return mUnk_494->mUnk_08;
+    return mParam->mUnk_08;
 }
 
 s32 Item::func_020022cc() {
-    return mUnk_48c;
+    return mItemId;
 }
 
 s32 Item::func_020022a4() {
-    return mUnk_48c;
+    return mItemId;
 }
 
 Unk020af558A::Unk020af558A() {
@@ -599,11 +599,11 @@ void func_020af688(Unk020af558A *a) {
     for (i = 0; i < a->mUnk_bc; i++) {
         e = &a->mUnk_00[i].mUnk_00_b;
         if (IsEffectAlive(e) != 0 && c >= 0) {
-            f = FindFirstEffectBySerial(&func_0200780c(&a->mUnk_a0)->mUnk_19b0, e);
+            f = FindFirstEffectBySerial(&GetCharacterHandleMap(&a->mUnk_a0)->mUnk_19b0, e);
             if (f == 0) {
                 continue;
             }
-            p = func_0200780c(&a->mUnk_a0)->vfunc_15();
+            p = GetCharacterHandleMap(&a->mUnk_a0)->vfunc_15();
             v.x = p->x;
             v.y = p->y;
             v.z = p->z;

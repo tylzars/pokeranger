@@ -104,7 +104,7 @@ s32 CollidePokemonWithHitAreas(Pokemon *pokemon) {
     if (&data_020f44bc->mUnk_6f2c->mUnk_0798.mActiveList != NULL) {
         for (area = data_020f44bc->mUnk_6f2c->mUnk_0798.mActiveList.mHead; area != NULL; area = GetNextHitArea(area)) {
             if ((area->mFlags & 1) != 0) {
-                isOwner = (((IsCharacterHandleValid(&area->mOwner) != 0) ? ((Pokemon *) area->mOwner.mUnk_00)
+                isOwner = (((IsCharacterHandleValid(&area->mOwner) != 0) ? ((Pokemon *) area->mOwner.mCharacter)
                                                                          : (noOwner)) == pokemon)
                               ? (1)
                               : (notOwner);

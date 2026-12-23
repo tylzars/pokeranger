@@ -26,229 +26,234 @@
 #include "main/code_020af688.h"
 #include "main/code_020da9a4.h"
 
-void func_02059d7c(MapSpawnMgr *a) {
-    GameData *d = gGameData;
-    a->mMissionProgress = GetMissionProgress(&d->mPlayerRecords[d->mUnk_56e6[d->mLocalPlayerIndex]]);
+void RefreshMissionProgress(MapSpawnMgr *mgr) {
+    GameData *gameData = gGameData;
+    mgr->mMissionProgress =
+        GetMissionProgress(&gameData->mPlayerRecords[gameData->mUnk_56e6[gameData->mLocalPlayerIndex]]);
 }
 
-MapSpawnMgr *func_02059a24(MapSpawnMgr *a, Map *b, MapObjectSpawnList *c, Unk020519ccB *d) {
+MapSpawnMgr *ConstructMapSpawnMgr(MapSpawnMgr *mgr, Map *map, MapObjectSpawnList *objectSpawns, Unk020519ccB *saved) {
     u32 i;
-    u32 n;
+    u32 emptyIndex;
     s32 j;
-    s32 m;
-    s32 f;
-    a->mMissionProgress = 0;
-    InitGeneConditions(&a->mUnk_08);
-    a->mObjectSpawns = 0;
-    a->mObjectSlots = 0;
-    a->mObjectSpawnCount = 0;
-    a->mCharacterSlots = 0;
-    a->mCharacterSlotCount = 0;
-    a->mPlayerSpawns = 0;
-    a->mPlayerSpawnCount = 0;
-    a->mCharacterSpawns = 0;
-    a->mCharacterSpawnCount = 0;
-    func_02059d7c(a);
-    if (c != 0) {
-        a->mObjectSpawns = c->mEntries;
-        a->mObjectSpawnCount = c->mCount;
+    s32 charSlotIndex;
+    BOOL usesPlayerSpawns;
+    mgr->mMissionProgress = 0;
+    InitGeneConditions(&mgr->mUnk_08);
+    mgr->mObjectSpawns = NULL;
+    mgr->mObjectSlots = NULL;
+    mgr->mObjectSpawnCount = 0;
+    mgr->mCharacterSlots = NULL;
+    mgr->mCharacterSlotCount = 0;
+    mgr->mPlayerSpawns = NULL;
+    mgr->mPlayerSpawnCount = 0;
+    mgr->mCharacterSpawns = NULL;
+    mgr->mCharacterSpawnCount = 0;
+    RefreshMissionProgress(mgr);
+    if (objectSpawns != NULL) {
+        mgr->mObjectSpawns = objectSpawns->mEntries;
+        mgr->mObjectSpawnCount = objectSpawns->mCount;
     }
-    a->mUnk_25c = a->mObjectSpawnCount;
-    a->mObjectSlotCount = a->mObjectSpawnCount + 32;
-    if (b != 0 && b->mUnk_04 == 29) {
-        Unk020f18b4 *e = gMissionData;
-        if (e != 0) {
-            s32 x = e->mUnk_000;
-            if (x >= 0x1000) {
-                s32 y = x - 0x1000;
-                if (y < 0) {
-                    y = 0;
+    mgr->mUnk_25c = mgr->mObjectSpawnCount;
+    mgr->mObjectSlotCount = mgr->mObjectSpawnCount + 32;
+    if (map != NULL && map->mUnk_04 == 29) {
+        Unk020f18b4 *missionData = gMissionData;
+        if (missionData != NULL) {
+            s32 missionId = missionData->mUnk_000;
+            if (missionId >= 0x1000) {
+                s32 scenarioIndex = missionId - 0x1000;
+                if (scenarioIndex < 0) {
+                    scenarioIndex = 0;
                 }
-                x = e->mUnk_144[y].mUnk_2a;
+                missionId = missionData->mUnk_144[scenarioIndex].mUnk_2a;
             }
-            if (x == 100) {
-                for (i = 0; i < c->mCount - 46; i++) {
-                    a->mObjectSpawns[i].mKind = 99;
+            if (missionId == 100) {
+                for (i = 0; i < objectSpawns->mCount - 46; i++) {
+                    mgr->mObjectSpawns[i].mKind = 99;
                 }
             }
         }
     }
-    if (d != 0 && d->mUnk_1e48 != 0) {
-        a->mUnk_00 = d->mUnk_1e58;
+    if (saved != NULL && saved->mUnk_1e48 != 0) {
+        mgr->mUnk_00 = saved->mUnk_1e58;
     } else {
-        a->mUnk_00 = data_020f44bc->mUnk_04.mValue;
+        mgr->mUnk_00 = data_020f44bc->mUnk_04.mValue;
     }
     {
-        GeneList *g = gGeneList;
-        g->mUnk_00.mValue = a->mUnk_00;
-        g->mUnk_00.mSeed = g->mUnk_00.mValue;
+        GeneList *geneList = gGeneList;
+        geneList->mRandom.mValue = mgr->mUnk_00;
+        geneList->mRandom.mSeed = geneList->mRandom.mValue;
     }
-    if (a->mObjectSlotCount != 0) {
-        a->mObjectSlots = (MapSpawnSlot *) __cxa_vec_new(
-            a->mObjectSlotCount, 36, 8, (void (*)(void *)) ConstructSpawnSlot, (void (*)(void *)) DestructSpawnSlot);
-        for (i = 0; i < a->mObjectSpawnCount; i++) {
-            if (&a->mObjectSlots[i] != 0) {
-                InitObjectSpawnSlot(&a->mObjectSlots[i], a, &a->mObjectSpawns[i], b, i);
+    if (mgr->mObjectSlotCount != 0) {
+        mgr->mObjectSlots = (MapSpawnSlot *) __cxa_vec_new(
+            mgr->mObjectSlotCount, 36, 8, (void (*)(void *)) ConstructSpawnSlot, (void (*)(void *)) DestructSpawnSlot);
+        for (i = 0; i < mgr->mObjectSpawnCount; i++) {
+            if (&mgr->mObjectSlots[i] != NULL) {
+                InitObjectSpawnSlot(&mgr->mObjectSlots[i], mgr, &mgr->mObjectSpawns[i], map, i);
             }
         }
-        n = a->mObjectSpawnCount;
-        for (; n < a->mObjectSlotCount; n++) {
-            if (&a->mObjectSlots[n] != 0) {
-                InitEmptySpawnSlot(&a->mObjectSlots[n], a, b, n);
+        emptyIndex = mgr->mObjectSpawnCount;
+        for (; emptyIndex < mgr->mObjectSlotCount; emptyIndex++) {
+            if (&mgr->mObjectSlots[emptyIndex] != NULL) {
+                InitEmptySpawnSlot(&mgr->mObjectSlots[emptyIndex], mgr, map, emptyIndex);
             }
         }
     }
     {
-        Unk020f18b4B *t = gMissionData->mUnk_134;
-        a->mCharacterSpawns = t != 0 ? t->mUnk_1c : 0;
+        Unk020f18b4B *loadedData = gMissionData->mUnk_134;
+        mgr->mCharacterSpawns = loadedData != NULL ? loadedData->mUnk_1c : NULL;
     }
     {
-        Unk020f18b4B *t = gMissionData->mUnk_134;
-        a->mCharacterSpawnCount = t != 0 ? t->mUnk_2e : 0;
+        Unk020f18b4B *loadedData = gMissionData->mUnk_134;
+        mgr->mCharacterSpawnCount = loadedData != NULL ? loadedData->mUnk_2e : 0;
     }
-    if (a->mCharacterSpawns != 0 && a->mCharacterSpawns->mX != 0 && a->mCharacterSpawns->mZ != 0) {
-        f = 0;
-        a->mPlayerSpawns = 0;
-        a->mPlayerSpawnCount = 0;
+    if (mgr->mCharacterSpawns != NULL && mgr->mCharacterSpawns->mX != 0 && mgr->mCharacterSpawns->mZ != 0) {
+        usesPlayerSpawns = FALSE;
+        mgr->mPlayerSpawns = NULL;
+        mgr->mPlayerSpawnCount = 0;
     } else {
-        f = 1;
-        a->mPlayerSpawns = (PlayerSpawn *) a->mCharacterSpawns;
-        a->mPlayerSpawnCount = a->mCharacterSpawnCount;
-        a->mCharacterSpawns = 0;
-        a->mCharacterSpawnCount = 0;
+        usesPlayerSpawns = TRUE;
+        mgr->mPlayerSpawns = (PlayerSpawn *) mgr->mCharacterSpawns;
+        mgr->mPlayerSpawnCount = mgr->mCharacterSpawnCount;
+        mgr->mCharacterSpawns = NULL;
+        mgr->mCharacterSpawnCount = 0;
     }
-    a->mCharacterSlotCount = 0;
-    for (j = 0; j < a->mPlayerSpawnCount; j++) {
-        s32 t = a->mPlayerSpawns[j].mMapId;
-        if (t == b->mUnk_04) {
-            a->mCharacterSlotCount++;
+    mgr->mCharacterSlotCount = 0;
+    for (j = 0; j < mgr->mPlayerSpawnCount; j++) {
+        s32 mapId = mgr->mPlayerSpawns[j].mMapId;
+        if (mapId == map->mUnk_04) {
+            mgr->mCharacterSlotCount++;
         }
     }
-    for (j = 0; j < a->mCharacterSpawnCount; j++) {
-        s32 t = a->mCharacterSpawns[j].mMapId;
-        if (t == b->mUnk_04) {
-            a->mCharacterSlotCount++;
+    for (j = 0; j < mgr->mCharacterSpawnCount; j++) {
+        s32 mapId = mgr->mCharacterSpawns[j].mMapId;
+        if (mapId == map->mUnk_04) {
+            mgr->mCharacterSlotCount++;
         }
     }
-    if (a->mCharacterSlotCount != 0) {
-        a->mCharacterSlots = (MapSpawnSlot *) __cxa_vec_new(
-            a->mCharacterSlotCount, 36, 8, (void (*)(void *)) ConstructSpawnSlot, (void (*)(void *)) DestructSpawnSlot);
-        if (f != 0) {
-            m = 0;
-            for (j = 0; j < a->mPlayerSpawnCount; j++) {
-                s32 t = a->mPlayerSpawns[j].mMapId;
-                if (t == b->mUnk_04) {
-                    if (&a->mCharacterSlots[m] != 0) {
-                        InitPlayerSpawnSlot(&a->mCharacterSlots[m], a, &a->mPlayerSpawns[j], b, j + 0x1000);
+    if (mgr->mCharacterSlotCount != 0) {
+        mgr->mCharacterSlots =
+            (MapSpawnSlot *) __cxa_vec_new(mgr->mCharacterSlotCount, 36, 8, (void (*)(void *)) ConstructSpawnSlot,
+                                           (void (*)(void *)) DestructSpawnSlot);
+        if (usesPlayerSpawns != 0) {
+            charSlotIndex = 0;
+            for (j = 0; j < mgr->mPlayerSpawnCount; j++) {
+                s32 mapId = mgr->mPlayerSpawns[j].mMapId;
+                if (mapId == map->mUnk_04) {
+                    if (&mgr->mCharacterSlots[charSlotIndex] != NULL) {
+                        InitPlayerSpawnSlot(&mgr->mCharacterSlots[charSlotIndex], mgr, &mgr->mPlayerSpawns[j], map,
+                                            j + SPAWN_ID_CHARACTER_BASE);
                     }
-                    m++;
+                    charSlotIndex++;
                 }
             }
         } else {
-            m = 0;
-            for (j = 0; j < a->mCharacterSpawnCount; j++) {
-                s32 t = a->mCharacterSpawns[j].mMapId;
-                if (t == b->mUnk_04) {
-                    if (&a->mCharacterSlots[m] != 0) {
-                        InitCharacterSpawnSlot(&a->mCharacterSlots[m], a, &a->mCharacterSpawns[j], b, j + 0x1000);
+            charSlotIndex = 0;
+            for (j = 0; j < mgr->mCharacterSpawnCount; j++) {
+                s32 mapId = mgr->mCharacterSpawns[j].mMapId;
+                if (mapId == map->mUnk_04) {
+                    if (&mgr->mCharacterSlots[charSlotIndex] != NULL) {
+                        InitCharacterSpawnSlot(&mgr->mCharacterSlots[charSlotIndex], mgr, &mgr->mCharacterSpawns[j],
+                                               map, j + SPAWN_ID_CHARACTER_BASE);
                     }
-                    m++;
+                    charSlotIndex++;
                 }
             }
         }
     }
-    if (d != 0 && d->mUnk_1e48 != 0 && d->mUnk_1e4c == b->mUnk_04) {
-        func_02058f54(a, d, b);
+    if (saved != NULL && saved->mUnk_1e48 != 0 && saved->mUnk_1e4c == map->mUnk_04) {
+        RestoreMapCharacters(mgr, saved, map);
     }
-    return a;
+    return mgr;
 }
 
-MapSpawnMgr *func_020599e4(MapSpawnMgr *a) {
-    if (a->mObjectSlots != 0) {
-        __cxa_vec_delete(a->mObjectSlots, 36, 8, (void (*)(void *)) DestructSpawnSlot);
+MapSpawnMgr *DestructMapSpawnMgr(MapSpawnMgr *mgr) {
+    if (mgr->mObjectSlots != NULL) {
+        __cxa_vec_delete(mgr->mObjectSlots, 36, 8, (void (*)(void *)) DestructSpawnSlot);
     }
-    if (a->mCharacterSlots != 0) {
-        __cxa_vec_delete(a->mCharacterSlots, 36, 8, (void (*)(void *)) DestructSpawnSlot);
+    if (mgr->mCharacterSlots != NULL) {
+        __cxa_vec_delete(mgr->mCharacterSlots, 36, 8, (void (*)(void *)) DestructSpawnSlot);
     }
-    NopGeneConditions(&a->mUnk_08);
-    return a;
+    NopGeneConditions(&mgr->mUnk_08);
+    return mgr;
 }
 
-static inline Unk02003260E func_0205978c_inline(Unk02003260A *e) {
-    return *(Unk02003260E *) &e->mUnk_5f4;
+static inline Unk02003260E func_0205978c_inline(Unk02003260A *character) {
+    return *(Unk02003260E *) &character->mUnk_5f4;
 }
 
-s32 func_0205978c(MapSpawnMgr *a, Unk020519ccB *b, u32 c, MapSpawnSlot *d, Unk02003260A *e) {
-    s32 f;
-    s32 g;
-    s32 k;
-    Vec3 *v;
-    if (e == 0) {
-        return 0;
+s32 TrySaveCharacter(MapSpawnMgr *mgr, Unk020519ccB *saved, u32 entryIndex, MapSpawnSlot *slot,
+                     Unk02003260A *character) {
+    BOOL needsSave;
+    s32 spawnId;
+    s32 kind;
+    Vec3 *position;
+    if (character == NULL) {
+        return FALSE;
     }
-    if (((UnkStruct_02007bc4 *) e)->vfunc_18c() != 255) {
-        return 0;
+    if (((UnkStruct_02007bc4 *) character)->vfunc_18c() != 255) {
+        return FALSE;
     }
-    f = 0;
-    if (d == 0) {
-        f = 1;
-        g = -1;
+    needsSave = FALSE;
+    if (slot == NULL) {
+        needsSave = TRUE;
+        spawnId = -1;
     } else {
-        if (d->mUnk_16 != e->mUnk_478) {
-            f = 1;
+        if (slot->mCharacterId != character->mUnk_478) {
+            needsSave = TRUE;
         }
-        if (d->mScriptId != func_02003ce0(e)) {
-            f = 1;
+        if (slot->mScriptId != func_02003ce0(character)) {
+            needsSave = TRUE;
         }
-        g = d->mSpawnId;
-        if (g >= a->mObjectSpawnCount) {
-            f = 1;
+        spawnId = slot->mSpawnId;
+        if (spawnId >= mgr->mObjectSpawnCount) {
+            needsSave = TRUE;
         }
     }
-    k = e->vfunc_08();
-    if (k == 2) {
-        f = 1;
-        b->mUnk_1e60[c].mUnk_3c = func_0205978c_inline(e);
-    } else if (k == 3) {
-        if ((*(u32 *) &e->mUnk_4a8 & 0x20) == 0) {
-            f = 1;
-            *(u32 *) &b->mUnk_1e60[c].mUnk_3c = *(u32 *) &e->mUnk_4a8;
+    kind = character->vfunc_08();
+    if (kind == 2) {
+        needsSave = TRUE;
+        saved->mUnk_1e60[entryIndex].mUnk_3c = func_0205978c_inline(character);
+    } else if (kind == 3) {
+        if ((*(u32 *) &character->mUnk_4a8 & 0x20) == 0) {
+            needsSave = TRUE;
+            *(u32 *) &saved->mUnk_1e60[entryIndex].mUnk_3c = *(u32 *) &character->mUnk_4a8;
         }
-    } else if (k == 4) {
-        f = 1;
-        *(u32 *) &b->mUnk_1e60[c].mUnk_3c = *(u32 *) &e->mUnk_4a8;
-    } else if (k == 5) {
-        if (e->vfunc_c4() != 0) {
-            f = 1;
+    } else if (kind == 4) {
+        needsSave = TRUE;
+        *(u32 *) &saved->mUnk_1e60[entryIndex].mUnk_3c = *(u32 *) &character->mUnk_4a8;
+    } else if (kind == 5) {
+        if (character->vfunc_c4() != 0) {
+            needsSave = TRUE;
         }
-        *(u32 *) &b->mUnk_1e60[c].mUnk_3c = e->vfunc_c4();
+        *(u32 *) &saved->mUnk_1e60[entryIndex].mUnk_3c = character->vfunc_c4();
     }
-    if (e->mUnk_46c > 0) {
-        f = 1;
+    if (character->mUnk_46c > 0) {
+        needsSave = TRUE;
     }
-    if (e->mUnk_470 > 0) {
-        f = 1;
+    if (character->mUnk_470 > 0) {
+        needsSave = TRUE;
     }
-    if (f != 0) {
-        b->mUnk_1e60[c].mUnk_00 = g;
-        b->mUnk_1e60[c].mUnk_04 = e->vfunc_10();
-        v = e->vfunc_130();
-        b->mUnk_1e60[c].mUnk_08.x = v->x;
-        b->mUnk_1e60[c].mUnk_08.y = v->y;
-        b->mUnk_1e60[c].mUnk_08.z = v->z;
-        b->mUnk_1e60[c].mUnk_14 = e->vfunc_138();
-        b->mUnk_1e60[c].mUnk_18 = k;
-        b->mUnk_1e60[c].mUnk_1a = e->mUnk_478;
-        b->mUnk_1e60[c].mUnk_1c = e->mUnk_418 & 0x1de9e01f;
-        b->mUnk_1e60[c].mUnk_24 = e->mUnk_46c;
-        b->mUnk_1e60[c].mUnk_28 = func_02003ce0(e);
-        b->mUnk_1e60[c].mUnk_20 = e->mUnk_470;
-        if (e->mUnk_468 != 0) {
-            e->mUnk_468->func_v8(&b->mUnk_1e60[c].mUnk_2c);
+    if (needsSave != 0) {
+        saved->mUnk_1e60[entryIndex].mUnk_00 = spawnId;
+        saved->mUnk_1e60[entryIndex].mUnk_04 = character->vfunc_10();
+        position = character->vfunc_130();
+        saved->mUnk_1e60[entryIndex].mUnk_08.x = position->x;
+        saved->mUnk_1e60[entryIndex].mUnk_08.y = position->y;
+        saved->mUnk_1e60[entryIndex].mUnk_08.z = position->z;
+        saved->mUnk_1e60[entryIndex].mUnk_14 = character->vfunc_138();
+        saved->mUnk_1e60[entryIndex].mUnk_18 = kind;
+        saved->mUnk_1e60[entryIndex].mUnk_1a = character->mUnk_478;
+        saved->mUnk_1e60[entryIndex].mUnk_1c = character->mUnk_418 & 0x1de9e01f;
+        saved->mUnk_1e60[entryIndex].mUnk_24 = character->mUnk_46c;
+        saved->mUnk_1e60[entryIndex].mUnk_28 = func_02003ce0(character);
+        saved->mUnk_1e60[entryIndex].mUnk_20 = character->mUnk_470;
+        if (character->mUnk_468 != NULL) {
+            character->mUnk_468->func_v8(&saved->mUnk_1e60[entryIndex].mUnk_2c);
         }
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 s32 Yakumono::func_020022e4() {
@@ -260,344 +265,349 @@ s32 Yakumono::func_02002290() {
 }
 
 s32 Item::func_020022e4() {
-    return mUnk_49e;
+    return mSpawnId;
 }
 
 s32 Item::func_02002290() {
     return 6;
 }
 
-void func_020594d8(MapSpawnMgr *a, Unk020519ccB *b, Map *c) {
-    u32 i = 0;
+void SaveMapCharacters(MapSpawnMgr *mgr, Unk020519ccB *saved, Map *map) {
+    u32 count = 0;
     u32 j;
     u32 k;
-    s32 n;
-    Unk02003260A *o;
-    Unk02003260A *z = 0;
-    Unk02003260A *y = 0;
-    b->mUnk_1e58 = a->mUnk_00;
-    for (j = 0; j < a->mObjectSpawnCount; j++) {
-        MapSpawnSlot *p = &a->mObjectSlots[j];
-        if (p->mEnabled != 0) {
-            Unk02003260G *g = &p->mCharacter;
-            o = IsCharacterHandleValid(g) != 0 ? g->mUnk_00 : z;
-            if (func_0205978c(a, b, i, &a->mObjectSlots[j], o) != 0) {
-                i++;
+    s32 charIndex;
+    Unk02003260A *character;
+    Unk02003260A *noObject = NULL;
+    Unk02003260A *noCharacter = NULL;
+    saved->mUnk_1e58 = mgr->mUnk_00;
+    for (j = 0; j < mgr->mObjectSpawnCount; j++) {
+        MapSpawnSlot *slot = &mgr->mObjectSlots[j];
+        if (slot->mEnabled != 0) {
+            CharacterHandle *handle = &slot->mCharacter;
+            character = IsCharacterHandleValid(handle) != 0 ? handle->mCharacter : noObject;
+            if (TrySaveCharacter(mgr, saved, count, &mgr->mObjectSlots[j], character) != 0) {
+                count++;
             }
         }
     }
-    for (k = a->mObjectSpawnCount; k < a->mUnk_25c; k++) {
-        MapSpawnSlot *p = &a->mObjectSlots[k];
-        if (p->mEnabled != 0) {
-            Unk02003260G *g = &p->mCharacter;
-            o = IsCharacterHandleValid(g) != 0 ? g->mUnk_00 : 0;
-            if (func_0205978c(a, b, i, &a->mObjectSlots[k], o) != 0) {
-                i++;
+    for (k = mgr->mObjectSpawnCount; k < mgr->mUnk_25c; k++) {
+        MapSpawnSlot *slot = &mgr->mObjectSlots[k];
+        if (slot->mEnabled != 0) {
+            CharacterHandle *handle = &slot->mCharacter;
+            character = IsCharacterHandleValid(handle) != 0 ? handle->mCharacter : NULL;
+            if (TrySaveCharacter(mgr, saved, count, &mgr->mObjectSlots[k], character) != 0) {
+                count++;
             }
         }
     }
-    for (n = 0; n < a->mCharacterSlotCount; n++) {
-        MapSpawnSlot *p = &a->mCharacterSlots[n];
-        if (p->mEnabled != 0) {
-            Unk02003260G *g = &p->mCharacter;
-            o = IsCharacterHandleValid(g) != 0 ? g->mUnk_00 : y;
-            if (func_0205978c(a, b, i, &a->mCharacterSlots[n], o) != 0) {
-                i++;
+    for (charIndex = 0; charIndex < mgr->mCharacterSlotCount; charIndex++) {
+        MapSpawnSlot *slot = &mgr->mCharacterSlots[charIndex];
+        if (slot->mEnabled != 0) {
+            CharacterHandle *handle = &slot->mCharacter;
+            character = IsCharacterHandleValid(handle) != 0 ? handle->mCharacter : noCharacter;
+            if (TrySaveCharacter(mgr, saved, count, &mgr->mCharacterSlots[charIndex], character) != 0) {
+                count++;
             }
         }
     }
-    for (o = (Unk02003260A *) c->mUnk_1920.mUnk_00; o != 0; o = o->mUnk_484) {
-        if (o->vfunc_28() == -1 && o->vfunc_08() == 2) {
-            if (func_0205978c(a, b, i, 0, o) != 0) {
-                i++;
+    for (character = (Unk02003260A *) map->mUnk_1920.mUnk_00; character != NULL; character = character->mUnk_484) {
+        if (character->vfunc_28() == -1 && character->vfunc_08() == 2) {
+            if (TrySaveCharacter(mgr, saved, count, NULL, character) != 0) {
+                count++;
             }
         }
     }
-    for (o = (Unk02003260A *) c->mUnk_1924.mUnk_00; o != 0; o = (Unk02003260A *) o->mUnk_490) {
-        if (o->vfunc_28() == -1) {
-            if (o->vfunc_08() == 3) {
-                if (func_0205978c(a, b, i, 0, o) != 0) {
-                    i++;
+    for (character = (Unk02003260A *) map->mUnk_1924.mUnk_00; character != NULL;
+         character = (Unk02003260A *) character->mUnk_490) {
+        if (character->vfunc_28() == -1) {
+            if (character->vfunc_08() == 3) {
+                if (TrySaveCharacter(mgr, saved, count, NULL, character) != 0) {
+                    count++;
                 }
-            } else if (o->vfunc_08() == 4) {
-                if (((UnkStruct_02007bc4 *) o)->vfunc_18c() == 255) {
-                    if (func_0205978c(a, b, i, 0, o) != 0) {
-                        i++;
+            } else if (character->vfunc_08() == 4) {
+                if (((UnkStruct_02007bc4 *) character)->vfunc_18c() == 255) {
+                    if (TrySaveCharacter(mgr, saved, count, NULL, character) != 0) {
+                        count++;
                     }
                 }
             }
         }
     }
-    for (o = *(Unk02003260A **) &c->mUnk_19a0; o != 0; o = o->mUnk_488) {
-        if (o->vfunc_28() == -1 && o->vfunc_08() == 5) {
-            if (func_0205978c(a, b, i, 0, o) != 0) {
-                i++;
+    for (character = *(Unk02003260A **) &map->mUnk_19a0; character != NULL; character = character->mUnk_488) {
+        if (character->vfunc_28() == -1 && character->vfunc_08() == 5) {
+            if (TrySaveCharacter(mgr, saved, count, NULL, character) != 0) {
+                count++;
             }
         }
     }
-    for (o = c->mUnk_19a4.mUnk_0000; o != 0; o = o->mUnk_484) {
-        if (o->vfunc_28() == -1 && o->vfunc_08() == 6) {
-            if (func_0205978c(a, b, i, 0, o) != 0) {
-                i++;
+    for (character = map->mUnk_19a4.mUnk_0000; character != NULL; character = character->mUnk_484) {
+        if (character->vfunc_28() == -1 && character->vfunc_08() == 6) {
+            if (TrySaveCharacter(mgr, saved, count, NULL, character) != 0) {
+                count++;
             }
         }
     }
-    b->mUnk_1e5c = i;
+    saved->mUnk_1e5c = count;
 }
 
-void func_020592fc(Unk020519ccB *a, u32 b, Unk02003260A *c) {
-    u32 k = a->mUnk_1e60[b].mUnk_18;
-    s32 f;
-    if (k != c->vfunc_08()) {
+void RestoreCharacter(Unk020519ccB *saved, u32 entryIndex, Unk02003260A *character) {
+    u32 kind = saved->mUnk_1e60[entryIndex].mUnk_18;
+    BOOL hadBit9;
+    if (kind != character->vfunc_08()) {
         return;
     }
-    f = 0;
-    if (k == 2) {
-        ((UnkStruct_02007bc4 *) c)->SetStatusValues(a->mUnk_1e60[b].mUnk_3c);
-    } else if (k == 3) {
-        u32 g = *(u32 *) &a->mUnk_1e60[b].mUnk_3c;
-        if ((g & 0x200) != 0) {
-            g &= ~0x200;
-            f = 1;
+    hadBit9 = FALSE;
+    if (kind == 2) {
+        ((UnkStruct_02007bc4 *) character)->SetStatusValues(saved->mUnk_1e60[entryIndex].mUnk_3c);
+    } else if (kind == 3) {
+        u32 flags = *(u32 *) &saved->mUnk_1e60[entryIndex].mUnk_3c;
+        if ((flags & 0x200) != 0) {
+            flags &= ~0x200;
+            hadBit9 = TRUE;
         }
-        *(u32 *) &c->mUnk_4a8 = g;
-        ((Pokemon *) c)->ApplyPokemonFlags(*(u32 *) &c->mUnk_4a8);
-    } else if (k == 4) {
-        u32 g = *(u32 *) &a->mUnk_1e60[b].mUnk_3c;
-        if ((g & 0x200) != 0) {
-            g &= ~0x200;
-            f = 1;
+        *(u32 *) &character->mUnk_4a8 = flags;
+        ((Pokemon *) character)->ApplyPokemonFlags(*(u32 *) &character->mUnk_4a8);
+    } else if (kind == 4) {
+        u32 flags = *(u32 *) &saved->mUnk_1e60[entryIndex].mUnk_3c;
+        if ((flags & 0x200) != 0) {
+            flags &= ~0x200;
+            hadBit9 = TRUE;
         }
-        *(u32 *) &c->mUnk_4a8 = g;
-        ((Pokemon *) c)->ApplyPokemonFlags(*(u32 *) &c->mUnk_4a8);
-    } else if (k == 5) {
-        c->vfunc_c0(*(u32 *) &a->mUnk_1e60[b].mUnk_3c);
+        *(u32 *) &character->mUnk_4a8 = flags;
+        ((Pokemon *) character)->ApplyPokemonFlags(*(u32 *) &character->mUnk_4a8);
+    } else if (kind == 5) {
+        character->vfunc_c0(*(u32 *) &saved->mUnk_1e60[entryIndex].mUnk_3c);
     }
-    c->vfunc_128(&a->mUnk_1e60[b].mUnk_08);
-    c->vfunc_134(a->mUnk_1e60[b].mUnk_14);
-    c->mUnk_478 = a->mUnk_1e60[b].mUnk_1a;
-    if ((a->mUnk_1e60[b].mUnk_1c & 0x4000) != 0 || f != 0) {
-        func_02004150((Character *) c, 1);
+    character->vfunc_128(&saved->mUnk_1e60[entryIndex].mUnk_08);
+    character->vfunc_134(saved->mUnk_1e60[entryIndex].mUnk_14);
+    character->mUnk_478 = saved->mUnk_1e60[entryIndex].mUnk_1a;
+    if ((saved->mUnk_1e60[entryIndex].mUnk_1c & 0x4000) != 0 || hadBit9 != 0) {
+        func_02004150((Character *) character, 1);
     }
-    c->mUnk_418 = (c->mUnk_418 & 0xe2161fe0) | a->mUnk_1e60[b].mUnk_1c;
-    c->mUnk_46c = a->mUnk_1e60[b].mUnk_24;
-    if (a->mUnk_1e60[b].mUnk_28 != 0) {
-        SetCharacterScript(data_020f1884, c, a->mUnk_1e60[b].mUnk_28);
-        c->mUnk_468->func_v9(&a->mUnk_1e60[b].mUnk_2c);
+    character->mUnk_418 = (character->mUnk_418 & 0xe2161fe0) | saved->mUnk_1e60[entryIndex].mUnk_1c;
+    character->mUnk_46c = saved->mUnk_1e60[entryIndex].mUnk_24;
+    if (saved->mUnk_1e60[entryIndex].mUnk_28 != 0) {
+        SetCharacterScript(data_020f1884, character, saved->mUnk_1e60[entryIndex].mUnk_28);
+        character->mUnk_468->func_v9(&saved->mUnk_1e60[entryIndex].mUnk_2c);
     }
-    c->mUnk_470 = a->mUnk_1e60[b].mUnk_20;
+    character->mUnk_470 = saved->mUnk_1e60[entryIndex].mUnk_20;
 }
 
-void func_020592d4(MapSpawnSlot *a, Unk020519ccB *b, u32 c, Map *d) {
-    Unk02003260A *o = IsCharacterHandleValid(&a->mCharacter) != 0 ? a->mCharacter.mUnk_00 : 0;
-    if (o != 0) {
-        func_020592fc(b, c, o);
+void RestoreSlotCharacter(MapSpawnSlot *slot, Unk020519ccB *saved, u32 entryIndex, Map *map) {
+    Unk02003260A *character = IsCharacterHandleValid(&slot->mCharacter) != 0 ? slot->mCharacter.mCharacter : NULL;
+    if (character != NULL) {
+        RestoreCharacter(saved, entryIndex, character);
     }
 }
 
-Unk02003260A *func_020590e0(MapSpawnMgr *a, Unk020519ccB *b, u32 c, Map *d, s32 e) {
-    Unk02003260A *r;
-    s32 m = e != -1 ? d->mUnk_04 : 0;
-    if (b->mUnk_1e60[c].mUnk_18 == 2) {
-        Unk02003260D s;
-        s.mUnk_04 = 2;
-        s.mUnk_08 = 0;
-        __clear(&s.mUnk_30, 12);
-        s.mUnk_0c = s.mUnk_30;
-        s.mUnk_00 = -1;
-        s.mUnk_24 = b->mUnk_1e60[c].mUnk_14;
-        s.mUnk_18.x = b->mUnk_1e60[c].mUnk_08.x;
-        s.mUnk_18.y = b->mUnk_1e60[c].mUnk_08.y;
-        s.mUnk_18.z = b->mUnk_1e60[c].mUnk_08.z;
-        s.mUnk_2a = -1;
-        s.mUnk_2c = -1;
-        s.mUnk_28 = b->mUnk_1e60[c].mUnk_04;
-        r = (Unk02003260A *) new (func_020038b0(data_020f1884)) Player(&s, d);
-    } else if (b->mUnk_1e60[c].mUnk_18 == 3) {
-        Unk02040018S s;
-        s.mUnk_00 = b->mUnk_1e60[c].mUnk_04;
-        s.mUnk_04 = 0;
-        s.mUnk_08 = 0;
-        s.mUnk_0c = b->mUnk_1e60[c].mUnk_08;
-        s.mUnk_18 = b->mUnk_1e60[c].mUnk_14;
-        s.mUnk_1c = 0;
-        s.mUnk_20 = 1;
-        s.mUnk_24 = m;
-        s.mUnk_26 = e;
-        s.mUnk_28 = 1;
-        s.mUnk_2c = 0;
-        s.mUnk_2a = 0;
-        r = (Unk02003260A *) new (func_020038b0(data_020f1884)) Pokemon(&s, d);
-    } else if (b->mUnk_1e60[c].mUnk_18 == 4) {
-        Unk02040018S s;
-        s.mUnk_00 = b->mUnk_1e60[c].mUnk_04;
-        s.mUnk_04 = 1;
-        s.mUnk_08 = 0;
-        s.mUnk_0c = b->mUnk_1e60[c].mUnk_08;
-        s.mUnk_18 = b->mUnk_1e60[c].mUnk_14;
-        s.mUnk_1c = 0;
-        s.mUnk_20 = 1;
-        s.mUnk_24 = 0;
-        s.mUnk_26 = -1;
-        s.mUnk_28 = 0;
-        s.mUnk_2c = 0;
-        s.mUnk_2a = 0;
-        r = (Unk02003260A *) new (func_020038b0(data_020f1884)) Pokemon(&s, d);
-    } else if (b->mUnk_1e60[c].mUnk_18 == 5) {
-        Unk02040018R s;
-        s.mUnk_00 = b->mUnk_1e60[c].mUnk_04;
-        s.mUnk_04.x = b->mUnk_1e60[c].mUnk_08.x;
-        s.mUnk_04.y = b->mUnk_1e60[c].mUnk_08.y;
-        s.mUnk_04.z = b->mUnk_1e60[c].mUnk_08.z;
-        s.mUnk_10 = 0;
-        s.mUnk_12 = -1;
-        r = (Unk02003260A *) new (func_020038b0(data_020f1884)) Yakumono(&s, d);
-    } else if (b->mUnk_1e60[c].mUnk_18 == 6) {
-        Unk02040018R s;
-        s.mUnk_00 = b->mUnk_1e60[c].mUnk_04;
-        s.mUnk_04.x = b->mUnk_1e60[c].mUnk_08.x;
-        s.mUnk_04.y = b->mUnk_1e60[c].mUnk_08.y;
-        s.mUnk_04.z = b->mUnk_1e60[c].mUnk_08.z;
-        s.mUnk_10 = 0;
-        s.mUnk_12 = -1;
-        r = (Unk02003260A *) new (func_020038b0(data_020f1884)) Item(&s, d, 0);
+Unk02003260A *CreateSavedCharacter(MapSpawnMgr *mgr, Unk020519ccB *saved, u32 entryIndex, Map *map, s32 spawnId) {
+    Unk02003260A *character;
+    s32 mapId = spawnId != -1 ? map->mUnk_04 : 0;
+    if (saved->mUnk_1e60[entryIndex].mUnk_18 == 2) {
+        Unk02003260D params;
+        params.mUnk_04 = 2;
+        params.mUnk_08 = 0;
+        __clear(&params.mUnk_30, 12);
+        params.mUnk_0c = params.mUnk_30;
+        params.mUnk_00 = -1;
+        params.mUnk_24 = saved->mUnk_1e60[entryIndex].mUnk_14;
+        params.mUnk_18.x = saved->mUnk_1e60[entryIndex].mUnk_08.x;
+        params.mUnk_18.y = saved->mUnk_1e60[entryIndex].mUnk_08.y;
+        params.mUnk_18.z = saved->mUnk_1e60[entryIndex].mUnk_08.z;
+        params.mUnk_2a = -1;
+        params.mUnk_2c = -1;
+        params.mUnk_28 = saved->mUnk_1e60[entryIndex].mUnk_04;
+        character = (Unk02003260A *) new (func_020038b0(data_020f1884)) Player(&params, map);
+    } else if (saved->mUnk_1e60[entryIndex].mUnk_18 == 3) {
+        Unk02040018S params;
+        params.mUnk_00 = saved->mUnk_1e60[entryIndex].mUnk_04;
+        params.mUnk_04 = 0;
+        params.mUnk_08 = 0;
+        params.mUnk_0c = saved->mUnk_1e60[entryIndex].mUnk_08;
+        params.mUnk_18 = saved->mUnk_1e60[entryIndex].mUnk_14;
+        params.mUnk_1c = 0;
+        params.mUnk_20 = 1;
+        params.mUnk_24 = mapId;
+        params.mUnk_26 = spawnId;
+        params.mUnk_28 = 1;
+        params.mUnk_2c = 0;
+        params.mUnk_2a = 0;
+        character = (Unk02003260A *) new (func_020038b0(data_020f1884)) Pokemon(&params, map);
+    } else if (saved->mUnk_1e60[entryIndex].mUnk_18 == 4) {
+        Unk02040018S params;
+        params.mUnk_00 = saved->mUnk_1e60[entryIndex].mUnk_04;
+        params.mUnk_04 = 1;
+        params.mUnk_08 = 0;
+        params.mUnk_0c = saved->mUnk_1e60[entryIndex].mUnk_08;
+        params.mUnk_18 = saved->mUnk_1e60[entryIndex].mUnk_14;
+        params.mUnk_1c = 0;
+        params.mUnk_20 = 1;
+        params.mUnk_24 = 0;
+        params.mUnk_26 = -1;
+        params.mUnk_28 = 0;
+        params.mUnk_2c = 0;
+        params.mUnk_2a = 0;
+        character = (Unk02003260A *) new (func_020038b0(data_020f1884)) Pokemon(&params, map);
+    } else if (saved->mUnk_1e60[entryIndex].mUnk_18 == 5) {
+        Unk02040018R params;
+        params.mUnk_00 = saved->mUnk_1e60[entryIndex].mUnk_04;
+        params.mUnk_04.x = saved->mUnk_1e60[entryIndex].mUnk_08.x;
+        params.mUnk_04.y = saved->mUnk_1e60[entryIndex].mUnk_08.y;
+        params.mUnk_04.z = saved->mUnk_1e60[entryIndex].mUnk_08.z;
+        params.mUnk_10 = 0;
+        params.mUnk_12 = -1;
+        character = (Unk02003260A *) new (func_020038b0(data_020f1884)) Yakumono(&params, map);
+    } else if (saved->mUnk_1e60[entryIndex].mUnk_18 == 6) {
+        Unk02040018R params;
+        params.mUnk_00 = saved->mUnk_1e60[entryIndex].mUnk_04;
+        params.mUnk_04.x = saved->mUnk_1e60[entryIndex].mUnk_08.x;
+        params.mUnk_04.y = saved->mUnk_1e60[entryIndex].mUnk_08.y;
+        params.mUnk_04.z = saved->mUnk_1e60[entryIndex].mUnk_08.z;
+        params.mUnk_10 = 0;
+        params.mUnk_12 = -1;
+        character = (Unk02003260A *) new (func_020038b0(data_020f1884)) Item(&params, map, NULL);
     }
-    func_020592fc(b, c, r);
-    return r;
+    RestoreCharacter(saved, entryIndex, character);
+    return character;
 }
 
-void func_02058f54(MapSpawnMgr *a, Unk020519ccB *b, Map *c) {
+void RestoreMapCharacters(MapSpawnMgr *mgr, Unk020519ccB *saved, Map *map) {
     u32 i;
     s32 j;
-    s32 k;
-    Unk02003260A *o;
-    MapSpawnSlot *p;
-    Unk02003260A *z = 0;
-    for (i = 0; i < b->mUnk_1e5c; i++) {
-        k = b->mUnk_1e60[i].mUnk_00;
-        if (k == -1) {
-            func_020590e0(a, b, i, c, -1);
-        } else if (k < 0x1000) {
-            if (k < a->mObjectSpawnCount) {
-                p = &a->mObjectSlots[k];
-                o = IsCharacterHandleValid(&p->mCharacter) != 0 ? p->mCharacter.mUnk_00 : z;
-                if (o != 0) {
-                    if (o != 0) {
-                        o->vfunc_04();
+    s32 spawnId;
+    Unk02003260A *character;
+    MapSpawnSlot *slot;
+    Unk02003260A *noCharacter = NULL;
+    for (i = 0; i < saved->mUnk_1e5c; i++) {
+        spawnId = saved->mUnk_1e60[i].mUnk_00;
+        if (spawnId == -1) {
+            CreateSavedCharacter(mgr, saved, i, map, -1);
+        } else if (spawnId < SPAWN_ID_CHARACTER_BASE) {
+            if (spawnId < mgr->mObjectSpawnCount) {
+                slot = &mgr->mObjectSlots[spawnId];
+                character = IsCharacterHandleValid(&slot->mCharacter) != 0 ? slot->mCharacter.mCharacter : noCharacter;
+                if (character != NULL) {
+                    if (character != NULL) {
+                        character->vfunc_04();
                     }
                 }
-                UpdateObjectSpawnSlot(&a->mObjectSlots[k], a, &a->mObjectSpawns[k], c, 1);
-                func_020592d4(&a->mObjectSlots[k], b, i, c);
+                UpdateObjectSpawnSlot(&mgr->mObjectSlots[spawnId], mgr, &mgr->mObjectSpawns[spawnId], map, 1);
+                RestoreSlotCharacter(&mgr->mObjectSlots[spawnId], saved, i, map);
             } else {
-                func_02058c0c(a, func_020590e0(a, b, i, c, k), k);
+                SetSpawnSlotCharacter(mgr, CreateSavedCharacter(mgr, saved, i, map, spawnId), spawnId);
             }
         } else {
-            for (j = 0; j < a->mCharacterSlotCount; j++) {
-                if (k == a->mCharacterSlots[j].mSpawnId) {
-                    p = &a->mCharacterSlots[j];
-                    o = IsCharacterHandleValid(&p->mCharacter) != 0 ? p->mCharacter.mUnk_00 : z;
-                    if (o != 0) {
-                        if (o != 0) {
-                            o->vfunc_04();
+            for (j = 0; j < mgr->mCharacterSlotCount; j++) {
+                if (spawnId == mgr->mCharacterSlots[j].mSpawnId) {
+                    slot = &mgr->mCharacterSlots[j];
+                    character =
+                        IsCharacterHandleValid(&slot->mCharacter) != 0 ? slot->mCharacter.mCharacter : noCharacter;
+                    if (character != NULL) {
+                        if (character != NULL) {
+                            character->vfunc_04();
                         }
                     }
-                    UpdateCharacterSpawnSlot(&a->mCharacterSlots[j], a, c, 0, 1);
-                    func_020592d4(&a->mCharacterSlots[j], b, i, c);
+                    UpdateCharacterSpawnSlot(&mgr->mCharacterSlots[j], mgr, map, 0, 1);
+                    RestoreSlotCharacter(&mgr->mCharacterSlots[j], saved, i, map);
                 }
             }
         }
     }
 }
 
-void func_02058f48(MapSpawnMgr *a, Map *b) {
-    AdvanceGeneConditions(&a->mUnk_08, b);
+void AdvanceSpawnGeneConditions(MapSpawnMgr *mgr, Map *map) {
+    AdvanceGeneConditions(&mgr->mUnk_08, map);
 }
 
-void func_02058ebc(MapSpawnMgr *a, Map *b, s32 c) {
+void UpdateSpawnSlots(MapSpawnMgr *mgr, Map *map, s32 ignoreScreen) {
     u32 i;
     s32 j;
-    for (i = 0; i < a->mObjectSpawnCount; i++) {
-        if (a->mObjectSlots[i].mEnabled != 0) {
-            UpdateObjectSpawnSlot(&a->mObjectSlots[i], a, &a->mObjectSpawns[i], b, 0);
+    for (i = 0; i < mgr->mObjectSpawnCount; i++) {
+        if (mgr->mObjectSlots[i].mEnabled != 0) {
+            UpdateObjectSpawnSlot(&mgr->mObjectSlots[i], mgr, &mgr->mObjectSpawns[i], map, 0);
         }
     }
-    for (j = 0; j < a->mCharacterSlotCount; j++) {
-        if (a->mCharacterSlots[j].mEnabled != 0) {
-            UpdateCharacterSpawnSlot(&a->mCharacterSlots[j], a, b, c, 0);
+    for (j = 0; j < mgr->mCharacterSlotCount; j++) {
+        if (mgr->mCharacterSlots[j].mEnabled != 0) {
+            UpdateCharacterSpawnSlot(&mgr->mCharacterSlots[j], mgr, map, ignoreScreen, 0);
         }
     }
 }
 
-MapObjectSpawn *func_02058e9c(MapSpawnMgr *a, s32 b) {
-    if (b < 0x1000) {
-        return &a->mObjectSpawns[b];
+MapObjectSpawn *GetObjectSpawn(MapSpawnMgr *mgr, s32 spawnId) {
+    if (spawnId < SPAWN_ID_CHARACTER_BASE) {
+        return &mgr->mObjectSpawns[spawnId];
     }
-    return 0;
+    return NULL;
 }
 
-s32 func_02058e4c(MapSpawnMgr *a, s32 b) {
-    if (b < 0x1000) {
-        if (a->mObjectSpawns != 0) {
-            if (a->mObjectSpawns[b].mKind == SPAWN_KIND_YAKUMONO) {
-                return 1;
+BOOL IsYakumonoSpawn(MapSpawnMgr *mgr, s32 spawnId) {
+    if (spawnId < SPAWN_ID_CHARACTER_BASE) {
+        if (mgr->mObjectSpawns != NULL) {
+            if (mgr->mObjectSpawns[spawnId].mKind == SPAWN_KIND_YAKUMONO) {
+                return TRUE;
             }
-            return 0;
+            return FALSE;
         }
     } else {
-        if (a->mCharacterSpawns != 0) {
-            if (a->mCharacterSpawns[b - 0x1000].mYakumonoId != 0) {
-                return 1;
+        if (mgr->mCharacterSpawns != NULL) {
+            if (mgr->mCharacterSpawns[spawnId - SPAWN_ID_CHARACTER_BASE].mYakumonoId != 0) {
+                return TRUE;
             }
-            return 0;
+            return FALSE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_02058e0c(MapSpawnMgr *a) {
-    u32 n = a->mUnk_25c;
-    if (n < a->mObjectSlotCount) {
-        a->mObjectSlots[n].mEnabled = 1;
-        a->mUnk_25c++;
-        return n;
+s32 TakeObjectSpawnSlot(MapSpawnMgr *mgr) {
+    u32 slotIndex = mgr->mUnk_25c;
+    if (slotIndex < mgr->mObjectSlotCount) {
+        mgr->mObjectSlots[slotIndex].mEnabled = 1;
+        mgr->mUnk_25c++;
+        return slotIndex;
     }
     return -1;
 }
 
-s32 func_02058dcc(MapSpawnMgr *a, u32 b) {
-    if (b < a->mObjectSlotCount) {
-        if (a->mUnk_25c <= b) {
-            a->mUnk_25c = b + 1;
+s32 EnableObjectSpawnSlot(MapSpawnMgr *mgr, u32 slotIndex) {
+    if (slotIndex < mgr->mObjectSlotCount) {
+        if (mgr->mUnk_25c <= slotIndex) {
+            mgr->mUnk_25c = slotIndex + 1;
         }
-        a->mObjectSlots[b].mEnabled = 1;
-        return b;
+        mgr->mObjectSlots[slotIndex].mEnabled = 1;
+        return slotIndex;
     }
     return -1;
 }
 
-s32 func_02058cf0(MapSpawnMgr *a, Unk02003260A *b) {
+s32 FindSpawnId(MapSpawnMgr *mgr, Unk02003260A *character) {
     u32 i;
     s32 j;
-    Unk02003260A *z = 0;
-    for (i = 0; i < a->mUnk_25c; i++) {
-        MapSpawnSlot *p = &a->mObjectSlots[i];
-        Unk02003260A *o = IsCharacterHandleValid(&p->mCharacter) != 0 ? p->mCharacter.mUnk_00 : z;
-        if (b == o) {
+    Unk02003260A *noCharacter = NULL;
+    for (i = 0; i < mgr->mUnk_25c; i++) {
+        MapSpawnSlot *objectSlot = &mgr->mObjectSlots[i];
+        Unk02003260A *held =
+            IsCharacterHandleValid(&objectSlot->mCharacter) != 0 ? objectSlot->mCharacter.mCharacter : noCharacter;
+        if (character == held) {
             return i;
         }
     }
-    for (j = 0; j < a->mCharacterSlotCount; j++) {
-        MapSpawnSlot *q = &a->mCharacterSlots[j];
-        Unk02003260A *o = IsCharacterHandleValid(&q->mCharacter) != 0 ? q->mCharacter.mUnk_00 : z;
-        if (b == o) {
-            MapSpawnSlot *t = &a->mCharacterSlots[j];
-            PlayerSpawn *h = a->mCharacterSlots[j].mPlayerSpawn;
-            CharacterSpawn *g = t->mCharacterSpawn;
-            if (h != 0 && a->mPlayerSpawns != 0) {
-                return (h - a->mPlayerSpawns) + 0x1000;
+    for (j = 0; j < mgr->mCharacterSlotCount; j++) {
+        MapSpawnSlot *characterSlot = &mgr->mCharacterSlots[j];
+        Unk02003260A *held = IsCharacterHandleValid(&characterSlot->mCharacter) != 0
+                                 ? characterSlot->mCharacter.mCharacter
+                                 : noCharacter;
+        if (character == held) {
+            MapSpawnSlot *found = &mgr->mCharacterSlots[j];
+            PlayerSpawn *playerSpawn = mgr->mCharacterSlots[j].mPlayerSpawn;
+            CharacterSpawn *characterSpawn = found->mCharacterSpawn;
+            if (playerSpawn != NULL && mgr->mPlayerSpawns != NULL) {
+                return (playerSpawn - mgr->mPlayerSpawns) + SPAWN_ID_CHARACTER_BASE;
             }
-            if (g != 0 && a->mCharacterSpawns != 0) {
-                return (g - a->mCharacterSpawns) + 0x1000;
+            if (characterSpawn != NULL && mgr->mCharacterSpawns != NULL) {
+                return (characterSpawn - mgr->mCharacterSpawns) + SPAWN_ID_CHARACTER_BASE;
             }
             return -1;
         }
@@ -605,75 +615,76 @@ s32 func_02058cf0(MapSpawnMgr *a, Unk02003260A *b) {
     return -1;
 }
 
-Unk02003260A *func_02058c70(MapSpawnMgr *a, s32 b) {
-    Unk02003260A *r;
+Unk02003260A *GetSpawnedCharacter(MapSpawnMgr *mgr, s32 spawnId) {
+    Unk02003260A *character;
     s32 i;
-    s32 n;
-    if (b < 0) {
-        r = 0;
-    } else if (b < 0x1000) {
-        MapSpawnSlot *p = &a->mObjectSlots[b];
-        if (IsCharacterHandleValid(&p->mCharacter) != 0) {
-            r = p->mCharacter.mUnk_00;
+    s32 count;
+    if (spawnId < 0) {
+        character = NULL;
+    } else if (spawnId < SPAWN_ID_CHARACTER_BASE) {
+        MapSpawnSlot *objectSlot = &mgr->mObjectSlots[spawnId];
+        if (IsCharacterHandleValid(&objectSlot->mCharacter) != 0) {
+            character = objectSlot->mCharacter.mCharacter;
         } else {
-            r = 0;
+            character = NULL;
         }
     } else {
-        r = 0;
+        character = NULL;
         i = 0;
-        n = a->mCharacterSlotCount;
-        for (; i < n; i++) {
-            MapSpawnSlot *q = &a->mCharacterSlots[i];
-            MapSpawnSlot *c = a->mCharacterSlots;
-            if (b == q->mSpawnId) {
-                r = IsCharacterHandleValid(&c[i].mCharacter) != 0 ? q->mCharacter.mUnk_00 : 0;
+        count = mgr->mCharacterSlotCount;
+        for (; i < count; i++) {
+            MapSpawnSlot *slot = &mgr->mCharacterSlots[i];
+            MapSpawnSlot *slots = mgr->mCharacterSlots;
+            if (spawnId == slot->mSpawnId) {
+                character = IsCharacterHandleValid(&slots[i].mCharacter) != 0 ? slot->mCharacter.mCharacter : NULL;
                 break;
             }
         }
     }
-    return r;
+    return character;
 }
 
-void func_02058c0c(MapSpawnMgr *a, Unk02003260A *b, s32 c) {
+void SetSpawnSlotCharacter(MapSpawnMgr *mgr, Unk02003260A *character, s32 spawnId) {
     s32 i;
-    if (c >= 0) {
-        if (c < 0x1000) {
-            SetCharacterHandle(&a->mObjectSlots[c].mCharacter, b);
+    if (spawnId >= 0) {
+        if (spawnId < SPAWN_ID_CHARACTER_BASE) {
+            SetCharacterHandle(&mgr->mObjectSlots[spawnId].mCharacter, character);
         } else {
-            for (i = 0; i < a->mCharacterSlotCount; i++) {
-                MapSpawnSlot *p = &a->mCharacterSlots[i];
-                if (c == p->mSpawnId) {
-                    SetCharacterHandle(&p->mCharacter, b);
+            for (i = 0; i < mgr->mCharacterSlotCount; i++) {
+                MapSpawnSlot *slot = &mgr->mCharacterSlots[i];
+                if (spawnId == slot->mSpawnId) {
+                    SetCharacterHandle(&slot->mCharacter, character);
                 }
             }
         }
     }
 }
 
-s32 func_02058b8c(MapSpawnMgr *a, u32 b) {
+// Returns the id of the spawn entry with this character id (a gene list entry gives its row), else 0
+s32 FindSpawnTypeId(MapSpawnMgr *mgr, u32 characterId) {
     u32 i;
     s32 j;
-    CharacterSpawn *d;
-    for (i = 0; i < a->mObjectSpawnCount; i++) {
-        if (b == *(const u16 *) &a->mObjectSpawns[i].mUnk_04) {
-            return a->mObjectSpawns[i].mId;
+    CharacterSpawn *spawn;
+    for (i = 0; i < mgr->mObjectSpawnCount; i++) {
+        if (characterId == *(const u16 *) &mgr->mObjectSpawns[i].mCharacterId) {
+            return mgr->mObjectSpawns[i].mId;
         }
     }
 
-    for (j = 0; j < a->mCharacterSpawnCount; j++) {
-        d = (CharacterSpawn *) &a->mCharacterSpawns[(u32) j];
-        if (b == d->mUnk_08) {
-            if (a->mCharacterSpawns[j].mPlayerId != 0) {
-                return a->mCharacterSpawns[j].mPlayerId;
+    for (j = 0; j < mgr->mCharacterSpawnCount; j++) {
+        spawn = (CharacterSpawn *) &mgr->mCharacterSpawns[(u32) j];
+        if (characterId == spawn->mCharacterId) {
+            if (mgr->mCharacterSpawns[j].mPlayerId != 0) {
+                return mgr->mCharacterSpawns[j].mPlayerId;
             }
-            if (a->mCharacterSpawns[j].mPokemonId != 0) {
-                return a->mCharacterSpawns[j].mPokemonId;
+            if (mgr->mCharacterSpawns[j].mPokemonId != 0) {
+                return mgr->mCharacterSpawns[j].mPokemonId;
             }
-            if (a->mCharacterSpawns[j].mYakumonoId != 0) {
-                return a->mCharacterSpawns[j].mYakumonoId;
+            if (mgr->mCharacterSpawns[j].mYakumonoId != 0) {
+                return mgr->mCharacterSpawns[j].mYakumonoId;
             }
-            if (a->mCharacterSpawns[j].mItemId != 0) {
-                return a->mCharacterSpawns[(u32) j].mItemId;
+            if (mgr->mCharacterSpawns[j].mItemId != 0) {
+                return mgr->mCharacterSpawns[(u32) j].mItemId;
             }
             return 0;
         }
@@ -682,212 +693,214 @@ s32 func_02058b8c(MapSpawnMgr *a, u32 b) {
     return 0;
 }
 
-s32 func_02058af4(MapSpawnMgr *a, s32 b) {
+s32 GetSpawnTalkMessageId(MapSpawnMgr *mgr, s32 spawnId) {
     s32 i;
-    CharacterSpawn *p;
-    s32 r = 0;
-    GameData *d;
-    if (b == -1) {
-        return r;
+    CharacterSpawn *spawns;
+    s32 messageId = 0;
+    GameData *gameData;
+    if (spawnId == -1) {
+        return messageId;
     }
-    if (b < 0x1000) {
-        return r;
+    if (spawnId < SPAWN_ID_CHARACTER_BASE) {
+        return messageId;
     }
-    i = b - 0x1000;
-    if (a->mPlayerSpawns != 0) {
-        return a->mPlayerSpawns[i].mUnk_14;
+    i = spawnId - SPAWN_ID_CHARACTER_BASE;
+    if (mgr->mPlayerSpawns != NULL) {
+        return mgr->mPlayerSpawns[i].mTalkMessageId;
     }
-    p = a->mCharacterSpawns;
-    if (p != 0) {
-        d = gGameData;
-        if (d->mPlayerRecords[d->mUnk_56e6[d->mLocalPlayerIndex]].mPlayerKind == 0 && p[i].mUnk_14 != 0 ||
-            p[i].mUnk_18 == 0) {
-            return p[i].mUnk_14;
+    spawns = mgr->mCharacterSpawns;
+    if (spawns != NULL) {
+        gameData = gGameData;
+        if (gameData->mPlayerRecords[gameData->mUnk_56e6[gameData->mLocalPlayerIndex]].mPlayerKind == 0 &&
+                spawns[i].mTalkMessageId != 0 ||
+            spawns[i].mAltTalkMessageId == 0) {
+            return spawns[i].mTalkMessageId;
         }
-        return p[i].mUnk_18;
+        return spawns[i].mAltTalkMessageId;
     }
-    return r;
+    return messageId;
 }
 
-s32 func_02058ae0(MapSpawnMgr *a, Unk02003260A *b) {
-    return func_02058af4(a, func_02058cf0(a, b));
+s32 GetCharacterTalkMessageId(MapSpawnMgr *mgr, Unk02003260A *character) {
+    return GetSpawnTalkMessageId(mgr, FindSpawnId(mgr, character));
 }
 
-s32 func_02058a94(MapSpawnMgr *a, s32 b) {
-    s32 r = 0;
+s32 GetSpawnTalkScriptId(MapSpawnMgr *mgr, s32 spawnId) {
+    s32 scriptId = 0;
     s32 i;
-    if (b == -1) {
-        return r;
+    if (spawnId == -1) {
+        return scriptId;
     }
-    if (b < 0x1000) {
-        return r;
+    if (spawnId < SPAWN_ID_CHARACTER_BASE) {
+        return scriptId;
     }
-    i = b - 0x1000;
-    if (a->mPlayerSpawns != 0) {
-        return a->mPlayerSpawns[i].mUnk_18;
+    i = spawnId - SPAWN_ID_CHARACTER_BASE;
+    if (mgr->mPlayerSpawns != NULL) {
+        return mgr->mPlayerSpawns[i].mTalkScriptId;
     }
-    if (a->mCharacterSpawns != 0) {
-        r = a->mCharacterSpawns[i].mUnk_24;
+    if (mgr->mCharacterSpawns != NULL) {
+        scriptId = mgr->mCharacterSpawns[i].mTalkScriptId;
     }
-    return r;
+    return scriptId;
 }
 
-s32 func_02058a80(MapSpawnMgr *a, Unk02003260A *b) {
-    return func_02058a94(a, func_02058cf0(a, b));
+s32 GetCharacterTalkScriptId(MapSpawnMgr *mgr, Unk02003260A *character) {
+    return GetSpawnTalkScriptId(mgr, FindSpawnId(mgr, character));
 }
 
-void func_02058a00(MapSpawnMgr *a, Unk02003260A *b, s32 c) {
-    s32 v = 0;
-    if (c >= 0) {
-        if (c < 0x1000) {
-            if (a->mObjectSpawns[c].mKind == 2) {
-                v = a->mObjectSpawns[c].mId;
+// Marks the slot so a gene list spawn draws a new Pokemon, and counts the capture for the gene conditions
+void SetSpawnCaptured(MapSpawnMgr *mgr, Unk02003260A *character, s32 spawnId) {
+    s32 geneRow = 0;
+    if (spawnId >= 0) {
+        if (spawnId < SPAWN_ID_CHARACTER_BASE) {
+            if (mgr->mObjectSpawns[spawnId].mKind == SPAWN_KIND_GENE_LIST) {
+                geneRow = mgr->mObjectSpawns[spawnId].mId;
             }
-            a->mObjectSlots[c].mUnk_0c = 1;
+            mgr->mObjectSlots[spawnId].mNeedsRepick = 1;
         } else {
             s32 i;
-            u16 n = a->mCharacterSlotCount;
-            for (i = v; i < n; i++) {
-                MapSpawnSlot *q = &a->mCharacterSlots[i];
-                if (c == q->mSpawnId) {
-                    q->mUnk_0c = 1;
+            u16 count = mgr->mCharacterSlotCount;
+            for (i = geneRow; i < count; i++) {
+                MapSpawnSlot *slot = &mgr->mCharacterSlots[i];
+                if (spawnId == slot->mSpawnId) {
+                    slot->mNeedsRepick = 1;
                     break;
                 }
             }
         }
     }
-    AddGeneConditionHits(&a->mUnk_08, b, v);
+    AddGeneConditionHits(&mgr->mUnk_08, character, geneRow);
 }
 
-u8 func_020589d4(MapSpawnMgr *a, s32 b) {
-    if (b == -1) {
+u8 func_020589d4(MapSpawnMgr *mgr, s32 spawnId) {
+    if (spawnId == -1) {
         return 255;
     }
-    if (b < 0x1000) {
-        return a->mObjectSpawns[b].mUnk_08;
+    if (spawnId < SPAWN_ID_CHARACTER_BASE) {
+        return mgr->mObjectSpawns[spawnId].mUnk_08;
     }
     return 255;
 }
 
-s32 func_020589b0(MapFgmHandle *a) {
-    Unk020519ccU *p = a->mUnk_10;
-    if (p != 0) {
-        s32 r = (a->mUnk_1c * p->mUnk_04) >> 7;
-        if (r < 0) {
+s32 GetMapFgmScaledVolume(MapFgmHandle *handle) {
+    MapFgmList *list = handle->mUnk_10;
+    if (list != NULL) {
+        s32 volume = (handle->mUnk_1c * list->mVolume) >> 7;
+        if (volume < 0) {
             return 0;
         }
-        if (r > 127) {
+        if (volume > 127) {
             return 127;
         }
-        return r;
+        return volume;
     }
-    return a->mUnk_1c;
+    return handle->mUnk_1c;
 }
 
-s32 MapFgmHandle::func_v2(s32 a) {
-    func_020588e0(this);
-    if (HSN::FgmHandle::func_v2(a) != 0) {
-        HSN::FgmHandle::func_v8(func_020589b0(this));
-        return 1;
+s32 MapFgmHandle::func_v2(s32 soundId) {
+    TryAddMapFgmHandle(this);
+    if (HSN::FgmHandle::func_v2(soundId) != 0) {
+        HSN::FgmHandle::func_v8(GetMapFgmScaledVolume(this));
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 MapFgmHandle::func_v3(s32 a) {
-    func_020588e0(this);
-    if (HSN::FgmHandle::func_v3(a) != 0) {
-        HSN::FgmHandle::func_v8(func_020589b0(this));
-        return 1;
+s32 MapFgmHandle::func_v3(s32 soundId) {
+    TryAddMapFgmHandle(this);
+    if (HSN::FgmHandle::func_v3(soundId) != 0) {
+        HSN::FgmHandle::func_v8(GetMapFgmScaledVolume(this));
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-void func_0205893c(MapFgmHandle *a) {
-    a->HSN::FgmHandle::func_v8(func_020589b0(a));
+void RefreshMapFgmVolume(MapFgmHandle *handle) {
+    handle->HSN::FgmHandle::func_v8(GetMapFgmScaledVolume(handle));
 }
 
-void MapFgmHandle::func_v8(s32 a) {
-    s32 r = func_020588e0(this);
-    if (mUnk_1c != a) {
-        mUnk_1c = a;
-        r = 1;
+void MapFgmHandle::func_v8(s32 volume) {
+    BOOL changed = TryAddMapFgmHandle(this);
+    if (mUnk_1c != volume) {
+        mUnk_1c = volume;
+        changed = TRUE;
     }
-    if (r != 0) {
-        func_0205893c(this);
-    }
-}
-
-s32 func_02058914(MapFgmHandle *a) {
-    return a->mUnk_1c;
-}
-
-Unk020519ccU *func_02058908() {
-    return data_020f44d4;
-}
-
-s32 func_020588e0(MapFgmHandle *a) {
-    if (a->mUnk_10 == 0 && data_020f44d4 != 0) {
-        func_02058870(func_02058908(), a);
-        return 1;
-    }
-    return 0;
-}
-
-void func_020588cc(MapFgmHandle *a) {
-    if (a->mUnk_10) {
-        func_02058848(a->mUnk_10, a);
+    if (changed != 0) {
+        RefreshMapFgmVolume(this);
     }
 }
 
-Unk020519ccU *data_020f44d4;
+s32 GetMapFgmVolume(MapFgmHandle *handle) {
+    return handle->mUnk_1c;
+}
 
-Unk020519ccU::~Unk020519ccU() {
-    if (data_020f44d4 == this) {
-        data_020f44d4 = 0;
+MapFgmList *GetMapFgmList() {
+    return gMapFgmList;
+}
+
+BOOL TryAddMapFgmHandle(MapFgmHandle *handle) {
+    if (handle->mUnk_10 == NULL && gMapFgmList != NULL) {
+        AddMapFgmHandle(GetMapFgmList(), handle);
+        return TRUE;
     }
-    while (mUnk_00 != 0) {
-        func_02058848(this, mUnk_00);
+    return FALSE;
+}
+
+void RemoveMapFgmHandleFromList(MapFgmHandle *handle) {
+    if (handle->mUnk_10) {
+        RemoveMapFgmHandle(handle->mUnk_10, handle);
     }
 }
 
-void func_02058888(Unk020519ccU *a, s32 b) {
-    MapFgmHandle *p;
-    if (a->mUnk_04 != b) {
-        a->mUnk_04 = b;
-        p = a->mUnk_00;
-        while (p != 0) {
-            func_0205893c(p);
-            p = p->mUnk_18;
+MapFgmList *gMapFgmList;
+
+MapFgmList::~MapFgmList() {
+    if (gMapFgmList == this) {
+        gMapFgmList = NULL;
+    }
+    while (mHead != NULL) {
+        RemoveMapFgmHandle(this, mHead);
+    }
+}
+
+void SetMapFgmListVolume(MapFgmList *list, s32 volume) {
+    MapFgmHandle *handle;
+    if (list->mVolume != volume) {
+        list->mVolume = volume;
+        handle = list->mHead;
+        while (handle != NULL) {
+            RefreshMapFgmVolume(handle);
+            handle = handle->mUnk_18;
         }
     }
 }
 
-void func_02058870(Unk020519ccU *a, MapFgmHandle *b) {
-    b->mUnk_14 = 0;
-    b->mUnk_18 = a->mUnk_00;
-    if (b->mUnk_18 != 0) {
-        b->mUnk_18->mUnk_14 = b;
+void AddMapFgmHandle(MapFgmList *list, MapFgmHandle *handle) {
+    handle->mUnk_14 = NULL;
+    handle->mUnk_18 = list->mHead;
+    if (handle->mUnk_18 != NULL) {
+        handle->mUnk_18->mUnk_14 = handle;
     }
-    b->mUnk_10 = a;
-    a->mUnk_00 = b;
+    handle->mUnk_10 = list;
+    list->mHead = handle;
 }
 
-int func_02058848(Unk020519ccU *a, MapFgmHandle *b) {
-    if (b->mUnk_14 != 0) {
-        b->mUnk_14->mUnk_18 = b->mUnk_18;
+int RemoveMapFgmHandle(MapFgmList *list, MapFgmHandle *handle) {
+    if (handle->mUnk_14 != NULL) {
+        handle->mUnk_14->mUnk_18 = handle->mUnk_18;
     }
-    if (b->mUnk_18 != 0) {
-        b->mUnk_18->mUnk_14 = b->mUnk_14;
+    if (handle->mUnk_18 != NULL) {
+        handle->mUnk_18->mUnk_14 = handle->mUnk_14;
     }
-    if (a->mUnk_00 == b) {
-        a->mUnk_00 = b->mUnk_18;
+    if (list->mHead == handle) {
+        list->mHead = handle->mUnk_18;
     }
-    b->mUnk_18 = 0;
-    b->mUnk_14 = 0;
-    b->mUnk_10 = 0;
+    handle->mUnk_18 = NULL;
+    handle->mUnk_14 = NULL;
+    handle->mUnk_10 = NULL;
     return 0;
 }
 
 inline MapFgmHandle::~MapFgmHandle() {
-    func_020588cc(this);
+    RemoveMapFgmHandleFromList(this);
 }

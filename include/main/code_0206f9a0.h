@@ -20,7 +20,7 @@ struct EffectSequence {
     /* 1c */ Vec3 mVelocity;
     /* 28 */ s32 mEffectId;
     /* 2c */ s32 mEffectAngle;
-    /* 30 */ Unk02003260G mOwner;
+    /* 30 */ CharacterHandle mOwner;
 };
 
 void ResetEffectSequence(EffectSequence *sequence);

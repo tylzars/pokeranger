@@ -45,8 +45,8 @@ s32 func_0206ca98(s32 a) {
 enum Unk0206c838A { Unk0206c838A_0 };
 
 void func_0206c838(EffectControl *a, s32 b) {
-    Unk02003260G g;
-    Unk02003260G *p;
+    CharacterHandle g;
+    CharacterHandle *p;
     Unk02003260A *x;
     s32 h;
     s32 s;
@@ -67,9 +67,9 @@ void func_0206c838(EffectControl *a, s32 b) {
         return;
     }
     p = &g;
-    g.mUnk_00 = (Unk02003260A *) a->mUnk_34c;
-    g.mUnk_04 = a->mUnk_350;
-    x = IsCharacterHandleValid(p) != 0 ? p->mUnk_00 : 0;
+    g.mCharacter = (Unk02003260A *) a->mUnk_34c;
+    g.mSerial = a->mUnk_350;
+    x = IsCharacterHandleValid(p) != 0 ? p->mCharacter : 0;
     if (x != 0) {
         if ((u32) (x->vfunc_08() - 3) <= 1) {
             r = x->vfunc_10();

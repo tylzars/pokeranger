@@ -185,7 +185,7 @@ public:
     virtual ~MapSpecialZero1() {}
     virtual Unk02003260A *func_v26();
 
-    /* 80 */ Unk02003260G mUnk_80;
+    /* 80 */ CharacterHandle mUnk_80;
 };
 
 class MapSpecialDragonFire : public MapSpecial {
@@ -200,7 +200,7 @@ public:
 
     /* 80 */ s32 mUnk_80;
     /* 84 */ const Unk0205d34cA *mUnk_84;
-    /* 88 */ Unk02003260G *mUnk_88;
+    /* 88 */ CharacterHandle *mUnk_88;
     /* 8c */ Unk0205dbd4B mUnk_8c[9];
 };
 

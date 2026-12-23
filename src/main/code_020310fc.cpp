@@ -178,7 +178,7 @@ void Pokemon::UpdateFollowLeaderState(Vec3 *velocity) {
                 (IsCharacterHandleValid(&mOtherObject) != 0 ? mOtherObject : NULL)->mLeadsGroup != 0) {
                 if (mStateTimer == 0) {
                     mStateTimer = 120;
-                    Vec3 point = *GetCharacterHandlePosition((Unk02003260G *) &mOtherObject);
+                    Vec3 point = *GetCharacterHandlePosition((CharacterHandle *) &mOtherObject);
                     point.x += MapRandomSigned(spacing);
                     point.z += MapRandomSigned(spacing);
                     mTarget.x = point.x;
@@ -190,7 +190,7 @@ void Pokemon::UpdateFollowLeaderState(Vec3 *velocity) {
                     mStep = 2;
                 }
             } else {
-                SetCharacterHandle((Unk02003260G *) &mOtherObject, NULL);
+                SetCharacterHandle((CharacterHandle *) &mOtherObject, NULL);
                 SetState(3);
             }
             break;
@@ -198,7 +198,7 @@ void Pokemon::UpdateFollowLeaderState(Vec3 *velocity) {
             SetAnimation(0);
             if (IsCharacterHandleValid(&mOtherObject) != 0 &&
                 (IsCharacterHandleValid(&mOtherObject) != 0 ? mOtherObject : NULL)->mLeadsGroup != 0) {
-                Vec3 point2 = *GetCharacterHandlePosition((Unk02003260G *) &mOtherObject);
+                Vec3 point2 = *GetCharacterHandlePosition((CharacterHandle *) &mOtherObject);
                 position = vfunc_08();
                 if (ComputeLength2D(position->x - point2.x, vfunc_08()->z - point2.z) > spacing) {
                     point2.x += MapRandomSigned(spacing);
@@ -214,7 +214,7 @@ void Pokemon::UpdateFollowLeaderState(Vec3 *velocity) {
                     }
                 }
             } else {
-                SetCharacterHandle((Unk02003260G *) &mOtherObject, NULL);
+                SetCharacterHandle((CharacterHandle *) &mOtherObject, NULL);
                 SetState(4);
             }
             break;

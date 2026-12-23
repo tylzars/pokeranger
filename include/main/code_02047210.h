@@ -280,16 +280,16 @@ public:
     /* 0364 */ MapArrows *mUnk_0364;
 };
 
-class Unk020519ccU {
+class MapFgmList {
 public:
-    /* 00 */ MapFgmHandle *mUnk_00;
-    /* 04 */ s32 mUnk_04;
+    /* 00 */ MapFgmHandle *mHead;
+    /* 04 */ s32 mVolume;
 
-    Unk020519ccU(MapFgmHandle *a, s32 b) {
-        mUnk_00 = a;
-        mUnk_04 = b;
+    MapFgmList(MapFgmHandle *a, s32 b) {
+        mHead = a;
+        mVolume = b;
     }
-    ~Unk020519ccU();
+    ~MapFgmList();
 };
 
 struct WipeFileBuffer {
@@ -495,7 +495,7 @@ public:
     Unk020519ccF *func_ov002_021061b8();
     Unk020519ccH *func_ov002_021061c4();
 
-    /* 036c */ Unk020519ccU mUnk_036c;
+    /* 036c */ MapFgmList mUnk_036c;
     /* 0374 */ MapWeatherSet mUnk_0374;
     /* 0798 */ HitAreaPool mUnk_0798;
     /* 1920 */ Unk020519ccK mUnk_1920;
@@ -555,12 +555,12 @@ public:
     /* 1ae8 */ Unk0204fc00B *mUnk_1ae8;
 };
 
-extern Unk020519ccU *data_020f44d4;
+extern MapFgmList *gMapFgmList;
 
 class TimeBonusMgr;
 
 struct Unk02049e1cC {
-    /* 00 */ Unk02003260G mUnk_00;
+    /* 00 */ CharacterHandle mUnk_00;
     /* 08 */ s16 mUnk_08;
     /* 0a */ s16 mUnk_0a;
     /* 0c */ u8 mUnk_0c;
@@ -570,7 +570,7 @@ struct Unk02049e1cC {
 };
 
 struct Unk02049e1cD {
-    /* 00 */ Unk02003260G mUnk_00;
+    /* 00 */ CharacterHandle mUnk_00;
     /* 08 */ s16 mUnk_08;
     /* 0a */ s16 mUnk_0a;
 };
@@ -753,7 +753,7 @@ public:
     /* 1bc4 */ s32 mUnk_1bc4;
     /* 1bc8 */ Unk02049e1cC mUnk_1bc8[8];
     /* 1c48 */ Unk02049e1cD mUnk_1c48[8];
-    /* 1ca8 */ Unk02003260G mUnk_1ca8;
+    /* 1ca8 */ CharacterHandle mUnk_1ca8;
     /* 1cb0 */ s16 mUnk_1cb0;
     /* 1cb2 */ u8 pad_1cb2[0x2];
     /* 1cb4 */ s32 mUnk_1cb4;

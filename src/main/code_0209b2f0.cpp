@@ -617,7 +617,7 @@ s32 ScriptThread::func_0209bc7c(s32) {
                 if (v1.mUnk_26 != -1) {
                     MapSpawnMgr *q = p->mUnk_2f8->mUnk_19e4;
                     if (q != 0) {
-                        func_02058c0c(q, o, o->vfunc_28());
+                        SetSpawnSlotCharacter(q, o, o->vfunc_28());
                     }
                 }
                 break;
@@ -821,7 +821,7 @@ inline MapFgmHandle::MapFgmHandle() {
 }
 
 inline MapFgmHandle::~MapFgmHandle() {
-    func_020588cc(this);
+    RemoveMapFgmHandleFromList(this);
 }
 
 void func_0209b7a0(ScriptThread *a) {

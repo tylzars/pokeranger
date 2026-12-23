@@ -469,7 +469,7 @@ Unk02040018G *SpawnYakumonoFromCharacter(Pokemon *character, int yakumonoId, Vec
     params.mUnk_10 = character->func_020022ec();
     params.mUnk_12 = character->func_020022e4();
     Unk02040018G *yakumono = (Unk02040018G *) new (func_020038b0(data_020f1884)) Yakumono(&params, character->mUnk_00);
-    func_02058c0c(character->mUnk_00->mUnk_19e4, (Unk02003260A *) yakumono, character->mSpawnId);
+    SetSpawnSlotCharacter(character->mUnk_00->mUnk_19e4, (Unk02003260A *) yakumono, character->mSpawnId);
     yakumono->mUnk_478 = character->mUnk_478;
     return yakumono;
 }

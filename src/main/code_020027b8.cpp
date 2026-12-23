@@ -12,7 +12,7 @@
 #pragma thumb on
 
 inline MapFgmHandle::~MapFgmHandle() {
-    func_020588cc(this);
+    RemoveMapFgmHandleFromList(this);
 }
 
 inline MapFgmHandle::MapFgmHandle() {

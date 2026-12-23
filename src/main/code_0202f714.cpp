@@ -86,7 +86,7 @@ void Pokemon::UpdateJumpSpinState(Vec3 *velocity) {
                 }
                 SetFacing(facing);
             } else {
-                SetCharacterHandle((Unk02003260G *) &mOtherObject, NULL);
+                SetCharacterHandle((CharacterHandle *) &mOtherObject, NULL);
                 SetState(2);
             }
             break;
@@ -142,7 +142,7 @@ void Pokemon::UpdateState76(Vec3 *velocity) {
                             (IsCharacterHandleValid(&mOtherObject) != 0 ? mOtherObject : NULL)
                                 ->func_020024d8(&position);
                         }
-                        SetCharacterHandle((Unk02003260G *) &mOtherObject, NULL);
+                        SetCharacterHandle((CharacterHandle *) &mOtherObject, NULL);
                         mFgmHandle[0].func_v2(63);
                         if (mAnimData11 != 0) {
                             SetAnimation(11);
@@ -203,7 +203,7 @@ void Pokemon::UpdateRiseAwayState(Vec3 *velocity) {
             released = IsCharacterHandleValid(&mOtherObject) != 0 ? mOtherObject : NULL;
             released->func_020024bc(func_020022e4());
         }
-        SetCharacterHandle((Unk02003260G *) &mOtherObject, NULL);
+        SetCharacterHandle((CharacterHandle *) &mOtherObject, NULL);
     }
 }
 

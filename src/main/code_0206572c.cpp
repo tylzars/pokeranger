@@ -5,7 +5,7 @@
 
 HitArea *InitHitArea(HitArea *area) {
     InitCollisionShape((CollisionShape *) area);
-    area->mOwner.mUnk_00 = NULL;
+    area->mOwner.mCharacter = NULL;
     area->mEffect = NULL;
     area->mPrev = NULL;
     area->mNext = NULL;

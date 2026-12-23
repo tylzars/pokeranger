@@ -17,7 +17,7 @@ typedef struct HitArea {
     /* 20 */ s32 mScale;
     /* 24 */ s32 mScaledExtent;
     /* 28 */ s32 mScaledHoleExtent;
-    /* 2c */ Unk02003260G mOwner;
+    /* 2c */ CharacterHandle mOwner;
     /* 34 */ void *mEffect;
     /* 38 */ struct HitArea *mPrev;
     /* 3c */ struct HitArea *mNext;

@@ -4,50 +4,50 @@
 #pragma thumb off
 
 // Per-frame passes over the characters of a list.
-void UpdateMapCharacters(Unk02003260G *list) {
+void UpdateMapCharacters(CharacterHandle *list) {
     Unk02003260A *character;
-    for (character = list->mUnk_00; character != NULL; character = character->mUnk_484) {
+    for (character = list->mCharacter; character != NULL; character = character->mUnk_484) {
         character->vfunc_ac();
     }
-    for (character = list->mUnk_00; character != NULL; character = character->mUnk_484) {
+    for (character = list->mCharacter; character != NULL; character = character->mUnk_484) {
         ((UnkStruct_02007bc4 *) character)->CollideWithHitAreas();
     }
-    for (character = list->mUnk_00; character != NULL; character = character->mUnk_484) {
+    for (character = list->mCharacter; character != NULL; character = character->mUnk_484) {
         character->vfunc_108();
     }
 }
 
-void MoveMapCharacters(Unk02003260G *list) {
+void MoveMapCharacters(CharacterHandle *list) {
     Unk02003260A *character;
-    for (character = list->mUnk_00; character != NULL; character = character->mUnk_484) {
+    for (character = list->mCharacter; character != NULL; character = character->mUnk_484) {
         character->vfunc_10c();
     }
 }
 
-void UpdateMapCharactersAfterMove(Unk02003260G *list) {
+void UpdateMapCharactersAfterMove(CharacterHandle *list) {
     Unk02003260A *character;
-    for (character = list->mUnk_00; character != NULL; character = character->mUnk_484) {
+    for (character = list->mCharacter; character != NULL; character = character->mUnk_484) {
         func_02009b68(character);
     }
 }
 
-void AnimateMapCharacters(Unk02003260G *list) {
+void AnimateMapCharacters(CharacterHandle *list) {
     Unk02003260A *character;
-    for (character = list->mUnk_00; character != NULL; character = character->mUnk_484) {
+    for (character = list->mCharacter; character != NULL; character = character->mUnk_484) {
         character->vfunc_114();
     }
 }
 
-void DrawMapCharacters(Unk02003260G *list) {
+void DrawMapCharacters(CharacterHandle *list) {
     Unk02003260A *character;
-    for (character = list->mUnk_00; character != NULL; character = character->mUnk_484) {
+    for (character = list->mCharacter; character != NULL; character = character->mUnk_484) {
         character->vfunc_118();
     }
 }
 
-void DrawMapCharacterShadows(Unk02003260G *list) {
+void DrawMapCharacterShadows(CharacterHandle *list) {
     Unk02003260A *character;
-    for (character = list->mUnk_00; character != NULL; character = character->mUnk_484) {
+    for (character = list->mCharacter; character != NULL; character = character->mUnk_484) {
         DrawCharacterShadow(character);
     }
 }

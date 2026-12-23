@@ -383,7 +383,7 @@ public:
     /* 644 */ u8 mApproachActionDone;
     /* 645 */ u8 mUnk_645;
     /* 646 */ u8 mUnk_646[0x2];
-    /* 648 */ Unk02003260G mApproachTarget;
+    /* 648 */ CharacterHandle mApproachTarget;
     /* 650 */ u8 mForcedLeaveFinished;
     /* 651 */ u8 mRemoveAfterLeave;
     /* 652 */ u8 mRunning;

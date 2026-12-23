@@ -25,28 +25,28 @@
 
 GeneList *gGeneList;
 
-s32 func_020567b8(Map **a, s32 b) {
-    return func_0205008c(*a, b);
+s32 GetTerrainSpeedScale(Map **map, s32 terrain) {
+    return func_0205008c(*map, terrain);
 }
 
-s32 func_020567ac(Map **a, s32 b) {
-    return func_02050008(*a, b);
+s32 GetTerrainAccelScale(Map **map, s32 terrain) {
+    return func_02050008(*map, terrain);
 }
 
-s32 func_020567a0(Map **a, s32 b) {
-    return func_0204ff84(*a, b);
+s32 GetTerrainDecelScale(Map **map, s32 terrain) {
+    return func_0204ff84(*map, terrain);
 }
 
-u32 func_02056784(Map **a) {
-    if (*a != NULL) {
-        return func_0204ff1c(*a);
+u32 GetMapTintColor0(Map **map) {
+    if (*map != NULL) {
+        return func_0204ff1c(*map);
     }
     return 0x7fff;
 }
 
-u32 func_02056768(Map **a) {
-    if (*a != NULL) {
-        return func_0204ff50(*a);
+u32 GetMapTintColor3(Map **map) {
+    if (*map != NULL) {
+        return func_0204ff50(*map);
     }
     return 0x7fff;
 }
@@ -55,62 +55,62 @@ Vec3 GetMapRecordOrCenter(Map **map, s32 unused) {
     return func_0204fd64(*map);
 }
 
-s32 func_02056750(Map **map, u32 mask) {
+s32 GetTerrainStepFgm(Map **map, u32 mask) {
     return func_0204fca8(*map, mask);
 }
 
-static inline BOOL IsGeneListFileOpen(CompressibleFile *f) {
-    return (f->mStat & 0x10) != 0 ? 1 : 0;
+static inline BOOL IsGeneListFileOpen(CompressibleFile *file) {
+    return (file->mStat & 0x10) != 0 ? 1 : 0;
 }
 
 GeneList::GeneList() {
-    CompressibleFile f;
-    DataFile g;
-    u32 n;
-    u8 *q;
-    mUnk_00.mSeed = 7;
-    mUnk_00.mValue = 7;
-    mUnk_08 = 0;
+    CompressibleFile file;
+    DataFile dataFile;
+    u32 size;
+    u8 *data;
+    mRandom.mSeed = 7;
+    mRandom.mValue = 7;
+    mFileData = 0;
     gGeneList = this;
-    InitAndOpenFile(&f, "map/gene_csv");
-    mUnk_08 = (u8 *) AllocBlock(GetFileDataSize(&f) * (this != 0 ? 1 : 1));
-    ReadFileData(&f, mUnk_08, 0);
-    DC_FlushRange(mUnk_08, GetFileDataSize(&f));
-    n = GetFileDataSize(&f);
-    q = mUnk_08;
-    ClearDataFile(&g);
-    LoadDataFileData(&g, q, n);
-    mUnk_0c = (Unk02048accK *) FindDataFileEntry(&g, "genelist");
-    mUnk_10 = (Unk02048accL *) FindDataFileEntry(&g, "SCORE");
-    if (IsGeneListFileOpen(&f) != 0) {
-        FS_CloseFile(&f);
+    InitAndOpenFile(&file, "map/gene_csv");
+    mFileData = (u8 *) AllocBlock(GetFileDataSize(&file) * (this != 0 ? 1 : 1));
+    ReadFileData(&file, mFileData, 0);
+    DC_FlushRange(mFileData, GetFileDataSize(&file));
+    size = GetFileDataSize(&file);
+    data = mFileData;
+    ClearDataFile(&dataFile);
+    LoadDataFileData(&dataFile, data, size);
+    mGeneTable = (GeneListEntry *) FindDataFileEntry(&dataFile, "genelist");
+    mScoreTable = (GeneScore *) FindDataFileEntry(&dataFile, "SCORE");
+    if (IsGeneListFileOpen(&file) != 0) {
+        FS_CloseFile(&file);
     }
 }
 
 GeneList::~GeneList() {
     gGeneList = NULL;
-    if (mUnk_08 != NULL) {
-        FreeBlock(mUnk_08);
+    if (mFileData != NULL) {
+        FreeBlock(mFileData);
     }
 }
 
 u32 PickGeneListItem(GeneList *list, s32 row) {
     s32 total = 0;
     s32 roll;
-    Unk02048accK *entry = &list->mUnk_0c[row];
-    Unk02048accM *item = entry->mUnk_04;
-    Unk02048accM *pick;
-    while (item->mUnk_00 != 0) {
-        total += item->mUnk_02;
+    GeneListEntry *entry = &list->mGeneTable[row];
+    GenePick *item = entry->mPicks;
+    GenePick *pick;
+    while (item->mPokemonId != 0) {
+        total += item->mWeight;
         item++;
     }
 
-    roll = RandomBelow(&list->mUnk_00, total);
-    for (pick = entry->mUnk_04; pick->mUnk_00 != 0; pick++) {
-        if (roll > pick->mUnk_02) {
-            roll -= pick->mUnk_02;
+    roll = RandomBelow(&list->mRandom, total);
+    for (pick = entry->mPicks; pick->mPokemonId != 0; pick++) {
+        if (roll > pick->mWeight) {
+            roll -= pick->mWeight;
         } else {
-            return pick->mUnk_00;
+            return pick->mPokemonId;
         }
     }
 
@@ -118,11 +118,11 @@ u32 PickGeneListItem(GeneList *list, s32 row) {
 }
 
 u32 GetGeneScore(GeneList *list, u32 geneId) {
-    Unk02048accL *entry = list->mUnk_10;
+    GeneScore *entry = list->mScoreTable;
     if (entry != NULL) {
-        while (entry->mUnk_00 != 0) {
-            if (entry->mUnk_00 == geneId) {
-                return entry->mUnk_02;
+        while (entry->mGeneId != 0) {
+            if (entry->mGeneId == geneId) {
+                return entry->mScore;
             }
             entry++;
         }
@@ -130,238 +130,240 @@ u32 GetGeneScore(GeneList *list, u32 geneId) {
     return 0;
 }
 
-Unk02059db8I *InitGeneConditions(Unk02059db8I *geneState) {
+GeneConditions *InitGeneConditions(GeneConditions *geneState) {
     s32 i;
-    geneState->mUnk_00 = 0;
-    for (i = 0; i < 36; i++) {
-        geneState->mUnk_08[i].mUnk_00 = 0;
-        geneState->mUnk_08[i].mUnk_01 = 0;
-        geneState->mUnk_08[i].mUnk_02 = 0;
-        geneState->mUnk_08[i].mUnk_03 = 0;
-        geneState->mUnk_08[i].mUnk_04 = 0;
-        geneState->mUnk_08[i].mUnk_05 = 0;
-        geneState->mUnk_08[i].mUnk_08 = 0;
-        geneState->mUnk_08[i].mUnk_0c = 0;
-        geneState->mUnk_08[i].mUnk_0e = 0;
+    geneState->mElapsedFrames = 0;
+    for (i = 0; i < GENE_ENTRY_COUNT; i++) {
+        geneState->mEntries[i].mInEffect = 0;
+        geneState->mEntries[i].mActivationPending = 0;
+        geneState->mEntries[i].mBlocked = 0;
+        geneState->mEntries[i].mRevoked = 0;
+        geneState->mEntries[i].mUsedOnMap = 0;
+        geneState->mEntries[i].mUnk_05 = 0;
+        geneState->mEntries[i].mMetFrames = 0;
+        geneState->mEntries[i].mCaptureCount = 0;
+        geneState->mEntries[i].mUpdateCount = 0;
     }
-    geneState->mUnk_05 = GetStat(gPlayStats, 0x11200018) > 0x1388 ? 1 : 0;
-    geneState->mUnk_04 = GetStat(gPlayStats, 0x11200016) > 0xdac ? 1 : 0;
-    geneState->mUnk_06 = GetStat(gPlayStats, 0x11200014) > 0xc350 ? 1 : 0;
-    geneState->mUnk_07 = GetStat(gPlayStats, 0x1100001c) != 0 ? 1 : 0;
+    geneState->mStatCondition2Met = GetStat(gPlayStats, 0x11200018) > 0x1388 ? 1 : 0;
+    geneState->mStatCondition1Met = GetStat(gPlayStats, 0x11200016) > 0xdac ? 1 : 0;
+    geneState->mStatCondition3Met = GetStat(gPlayStats, 0x11200014) > 0xc350 ? 1 : 0;
+    geneState->mStatCondition4Met = GetStat(gPlayStats, 0x1100001c) != 0 ? 1 : 0;
     return geneState;
 }
 
-void NopGeneConditions(Unk02059db8I *geneState) {}
+void NopGeneConditions(GeneConditions *geneState) {}
 
-s32 func_02056584() {
+s32 NopIsTideKind2() {
     return 0;
 }
 
-s32 func_02056580() {
+s32 NopIsTideKind1() {
     return 0;
 }
 
-s32 func_0205657c() {
+s32 NopIsTideKind0() {
     return 0;
 }
 
-void AdvanceGeneConditions(Unk02059db8I *geneState, Map *map) {
-    Unk02048accK *row;
+// A gene list row whose conditions hold long enough takes effect and blocks or revokes the rows it names
+void AdvanceGeneConditions(GeneConditions *geneState, Map *map) {
+    GeneListEntry *row;
     s32 activated = 0;
     s32 anyBlocked = 0;
     s32 i;
     s32 j;
     s32 slot;
-    geneState->mUnk_00++;
-    for (i = 0; i < 36; i++) {
-        Unk02059db8K *e = &geneState->mUnk_08[i];
-        if (e->mUnk_04 != 0 && e->mUnk_00 == 0 && e->mUnk_03 == 0) {
-            s32 k = 1;
-            row = &gGeneList->mUnk_0c[i];
-            if (row->mUnk_0a != 0 && e->mUnk_05 == 0) {
-                k = 0;
+    geneState->mElapsedFrames++;
+    for (i = 0; i < GENE_ENTRY_COUNT; i++) {
+        GeneConditionEntry *entry = &geneState->mEntries[i];
+        if (entry->mUsedOnMap != 0 && entry->mInEffect == 0 && entry->mRevoked == 0) {
+            s32 met = 1;
+            row = &gGeneList->mGeneTable[i];
+            if (row->mUnk_0a != 0 && entry->mUnk_05 == 0) {
+                met = 0;
             }
-            if (row->mUnk_0d == 1) {
-                if (geneState->mUnk_04 == 0) {
-                    k = 0;
+            if (row->mStatCondition == 1) {
+                if (geneState->mStatCondition1Met == 0) {
+                    met = 0;
                 }
-            } else if (row->mUnk_0d == 2) {
-                if (geneState->mUnk_05 == 0) {
-                    k = 0;
+            } else if (row->mStatCondition == 2) {
+                if (geneState->mStatCondition2Met == 0) {
+                    met = 0;
                 }
-            } else if (row->mUnk_0d == 3) {
-                if (geneState->mUnk_06 == 0) {
-                    k = 0;
+            } else if (row->mStatCondition == 3) {
+                if (geneState->mStatCondition3Met == 0) {
+                    met = 0;
                 }
-            } else if (row->mUnk_0d == 4) {
-                if (geneState->mUnk_07 == 0) {
-                    k = 0;
+            } else if (row->mStatCondition == 4) {
+                if (geneState->mStatCondition4Met == 0) {
+                    met = 0;
                 }
             }
-            if (row->mUnk_0b == 1) {
+            if (row->mTideCondition == 1) {
                 MapSpecial *o = map->mUnk_1ae0;
                 if ((o != NULL ? o->func_v25() : 0) == 0) {
-                    k = 0;
+                    met = 0;
                 }
-            } else if (row->mUnk_0b == 2) {
+            } else if (row->mTideCondition == 2) {
                 MapSpecial *o = map->mUnk_1ae0;
                 if ((o != NULL ? o->func_v24() : 0) == 0) {
-                    k = 0;
+                    met = 0;
                 }
-            } else if (row->mUnk_0b == 3) {
+            } else if (row->mTideCondition == 3) {
                 MapSpecial *o = map->mUnk_1ae0;
                 if ((o != NULL ? o->func_v23() : 0) == 0) {
-                    k = 0;
+                    met = 0;
                 }
             }
             if (row->mUnk_0c != 0 && map->mUnk_1a2b == 0) {
-                k = 0;
+                met = 0;
             }
-            if (row->mUnk_12 != 0 && geneState->mUnk_08[row->mUnk_12].mUnk_00 == 0) {
-                k = 0;
+            if (row->mRequiredIndex != 0 && geneState->mEntries[row->mRequiredIndex].mInEffect == 0) {
+                met = 0;
             }
-            if (row->mUnk_1c != 0 && row->mUnk_1e != 0 && row->mUnk_1c > e->mUnk_0c) {
-                k = 0;
+            if (row->mRequiredCaptureCount != 0 && row->mCaptureCountMode != 0 &&
+                row->mRequiredCaptureCount > entry->mCaptureCount) {
+                met = 0;
             }
-            if (row->mUnk_0e != 0 && row->mUnk_0e * 60 > geneState->mUnk_00) {
-                k = 0;
+            if (row->mDelaySeconds != 0 && row->mDelaySeconds * 60 > geneState->mElapsedFrames) {
+                met = 0;
             }
-            if (k != 0) {
-                e->mUnk_08++;
+            if (met != 0) {
+                entry->mMetFrames++;
             } else {
-                e->mUnk_08 = 0;
+                entry->mMetFrames = 0;
             }
-            if (row->mUnk_10 != 0 && row->mUnk_10 * 60 > e->mUnk_08) {
-                k = 0;
+            if (row->mRequiredMetSeconds != 0 && row->mRequiredMetSeconds * 60 > entry->mMetFrames) {
+                met = 0;
             }
-            if (k != 0) {
-                e->mUnk_01 = 1;
-                e->mUnk_0c = 0;
-                e->mUnk_08 = 0;
+            if (met != 0) {
+                entry->mActivationPending = 1;
+                entry->mCaptureCount = 0;
+                entry->mMetFrames = 0;
                 activated = 1;
             }
         }
     }
     if (activated != 0) {
-        for (slot = 0; slot < 36; slot++) {
-            Unk02059db8K *e = &geneState->mUnk_08[slot];
-            if (e->mUnk_01 != 0) {
-                row = &gGeneList->mUnk_0c[slot];
-                if (row->mUnk_22 != 0) {
-                    for (s32 m = 0; m < 36; m++) {
-                        s32 t = gGeneList->mUnk_0c[m].mUnk_00;
-                        if (t == row->mUnk_22) {
-                            geneState->mUnk_08[m].mUnk_02 = 1;
+        for (slot = 0; slot < GENE_ENTRY_COUNT; slot++) {
+            GeneConditionEntry *entry = &geneState->mEntries[slot];
+            if (entry->mActivationPending != 0) {
+                row = &gGeneList->mGeneTable[slot];
+                if (row->mBlockGeneId != 0) {
+                    for (s32 other = 0; other < GENE_ENTRY_COUNT; other++) {
+                        s32 geneId = gGeneList->mGeneTable[other].mGeneId;
+                        if (geneId == row->mBlockGeneId) {
+                            geneState->mEntries[other].mBlocked = 1;
                             anyBlocked = 1;
                         }
                     }
                 }
-                if (row->mUnk_24 != 0) {
-                    geneState->mUnk_08[row->mUnk_24].mUnk_02 = 1;
+                if (row->mBlockIndex != 0) {
+                    geneState->mEntries[row->mBlockIndex].mBlocked = 1;
                     anyBlocked = 1;
                 }
-                if (row->mUnk_26 != 0) {
-                    for (s32 m = 0; m < 36; m++) {
-                        s32 t = gGeneList->mUnk_0c[m].mUnk_00;
-                        if (t == row->mUnk_26) {
-                            geneState->mUnk_08[m].mUnk_03 = 1;
+                if (row->mRevokeGeneId != 0) {
+                    for (s32 other = 0; other < GENE_ENTRY_COUNT; other++) {
+                        s32 geneId = gGeneList->mGeneTable[other].mGeneId;
+                        if (geneId == row->mRevokeGeneId) {
+                            geneState->mEntries[other].mRevoked = 1;
                             anyBlocked = 1;
                         }
                     }
                 }
-                if (row->mUnk_28 != 0) {
-                    geneState->mUnk_08[row->mUnk_28].mUnk_03 = 1;
+                if (row->mRevokeIndex != 0) {
+                    geneState->mEntries[row->mRevokeIndex].mRevoked = 1;
                     anyBlocked = 1;
                 }
-                e->mUnk_02 = 0;
-                e->mUnk_00 = 1;
-                e->mUnk_01 = 0;
-                e->mUnk_0e++;
+                entry->mBlocked = 0;
+                entry->mInEffect = 1;
+                entry->mActivationPending = 0;
+                entry->mUpdateCount++;
             }
         }
     }
     if (anyBlocked != 0) {
-        for (j = 0; j < 36; j++) {
-            Unk02059db8K *e = &geneState->mUnk_08[j];
-            if (e->mUnk_00 != 0) {
-                if (e->mUnk_02 != 0 || e->mUnk_03 != 0) {
-                    row = &gGeneList->mUnk_0c[j];
-                    if (row->mUnk_2a != 0) {
-                        if (row->mUnk_22 != 0) {
-                            for (s32 m = 0; m < 36; m++) {
-                                s32 t = gGeneList->mUnk_0c[m].mUnk_00;
-                                if (t == row->mUnk_22) {
-                                    geneState->mUnk_08[m].mUnk_02 = 0;
+        for (j = 0; j < GENE_ENTRY_COUNT; j++) {
+            GeneConditionEntry *entry = &geneState->mEntries[j];
+            if (entry->mInEffect != 0) {
+                if (entry->mBlocked != 0 || entry->mRevoked != 0) {
+                    row = &gGeneList->mGeneTable[j];
+                    if (row->mUnblocksWhenSuppressed != 0) {
+                        if (row->mBlockGeneId != 0) {
+                            for (s32 other = 0; other < GENE_ENTRY_COUNT; other++) {
+                                s32 geneId = gGeneList->mGeneTable[other].mGeneId;
+                                if (geneId == row->mBlockGeneId) {
+                                    geneState->mEntries[other].mBlocked = 0;
                                 }
                             }
                         }
-                        if (row->mUnk_24 != 0) {
-                            geneState->mUnk_08[row->mUnk_24].mUnk_02 = 0;
+                        if (row->mBlockIndex != 0) {
+                            geneState->mEntries[row->mBlockIndex].mBlocked = 0;
                         }
                     }
-                    if (row->mUnk_2b != 0) {
-                        if (row->mUnk_26 != 0) {
-                            for (s32 m = 0; m < 36; m++) {
-                                s32 t = gGeneList->mUnk_0c[m].mUnk_00;
-                                if (t == row->mUnk_26) {
-                                    geneState->mUnk_08[m].mUnk_03 = 0;
+                    if (row->mUnrevokesWhenSuppressed != 0) {
+                        if (row->mRevokeGeneId != 0) {
+                            for (s32 other = 0; other < GENE_ENTRY_COUNT; other++) {
+                                s32 geneId = gGeneList->mGeneTable[other].mGeneId;
+                                if (geneId == row->mRevokeGeneId) {
+                                    geneState->mEntries[other].mRevoked = 0;
                                 }
                             }
                         }
-                        if (row->mUnk_28 != 0) {
-                            geneState->mUnk_08[row->mUnk_28].mUnk_03 = 0;
+                        if (row->mRevokeIndex != 0) {
+                            geneState->mEntries[row->mRevokeIndex].mRevoked = 0;
                         }
                     }
                 }
-                if (e->mUnk_03 != 0) {
-                    e->mUnk_00 = 0;
+                if (entry->mRevoked != 0) {
+                    entry->mInEffect = 0;
                 }
-                e->mUnk_0e++;
+                entry->mUpdateCount++;
             }
         }
     }
-    if (geneState->mUnk_00 % 60 == 0) {
-        for (i = 0; i < 36; i++) {
-            if (geneState->mUnk_08[i].mUnk_0e > 5) {
+    if (geneState->mElapsedFrames % 60 == 0) {
+        for (i = 0; i < GENE_ENTRY_COUNT; i++) {
+            if (geneState->mEntries[i].mUpdateCount > 5) {
                 break;
             }
         }
-        for (j = 0; j < 36; j++) {
-            geneState->mUnk_08[j].mUnk_0e = 0;
+        for (j = 0; j < GENE_ENTRY_COUNT; j++) {
+            geneState->mEntries[j].mUpdateCount = 0;
         }
     }
 }
 
-BOOL CanPickGeneListItem(Unk02059db8I *geneState, s32 index) {
-    if (geneState->mUnk_08[index].mUnk_00 != 0 && geneState->mUnk_08[index].mUnk_02 == 0) {
-        if (gGeneList->mUnk_0c[index].mUnk_08 != 0) {
+BOOL CanPickGeneListItem(GeneConditions *geneState, s32 index) {
+    if (geneState->mEntries[index].mInEffect != 0 && geneState->mEntries[index].mBlocked == 0) {
+        if (gGeneList->mGeneTable[index].mCanRepick != 0) {
             return TRUE;
         }
     }
     return FALSE;
 }
 
-void AddGeneConditionHits(Unk02059db8I *geneState, Unk02003260A *object, s32 row) {
+void AddGeneConditionHits(GeneConditions *geneState, Unk02003260A *object, s32 row) {
     s32 kind = object->vfunc_10();
-    u32 geneId = gGeneList->mUnk_0c[row].mUnk_00;
+    u32 geneId = gGeneList->mGeneTable[row].mGeneId;
     s32 i;
-    for (i = 0; i < 36; i++) {
-        Unk02059db8K *entry = &geneState->mUnk_08[i];
-        if (entry->mUnk_04 != 0) {
-            Unk02048accK *entryRow = &gGeneList->mUnk_0c[i];
-            if (entryRow->mUnk_1e == 1) {
-                u16 wanted = entryRow->mUnk_14;
-                if ((wanted != 0 && wanted == geneId) || entryRow->mUnk_16 == kind || entryRow->mUnk_18 == kind ||
-                    entryRow->mUnk_1a == kind) {
-                    entry->mUnk_0c++;
+    for (i = 0; i < GENE_ENTRY_COUNT; i++) {
+        GeneConditionEntry *entry = &geneState->mEntries[i];
+        if (entry->mUsedOnMap != 0) {
+            GeneListEntry *entryRow = &gGeneList->mGeneTable[i];
+            if (entryRow->mCaptureCountMode == GENE_CAPTURES_TOTAL) {
+                u16 wanted = entryRow->mCaptureGeneId;
+                if ((wanted != 0 && wanted == geneId) || entryRow->mFirstCaptureTypeId == kind ||
+                    entryRow->mSecondCaptureTypeId == kind || entryRow->mThirdCaptureTypeId == kind) {
+                    entry->mCaptureCount++;
                 }
-            } else if (entryRow->mUnk_1e == 2) {
-                u16 wanted = entryRow->mUnk_14;
-                if ((wanted != 0 && wanted == geneId) || entryRow->mUnk_16 == kind || entryRow->mUnk_18 == kind ||
-                    entryRow->mUnk_1a == kind) {
-                    entry->mUnk_0c++;
+            } else if (entryRow->mCaptureCountMode == GENE_CAPTURES_IN_A_ROW) {
+                u16 wanted = entryRow->mCaptureGeneId;
+                if ((wanted != 0 && wanted == geneId) || entryRow->mFirstCaptureTypeId == kind ||
+                    entryRow->mSecondCaptureTypeId == kind || entryRow->mThirdCaptureTypeId == kind) {
+                    entry->mCaptureCount++;
                 } else {
-                    entry->mUnk_0c = 0;
+                    entry->mCaptureCount = 0;
                 }
             }
         }

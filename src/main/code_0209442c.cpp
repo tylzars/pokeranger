@@ -48,7 +48,7 @@ inline MapFgmHandle::MapFgmHandle() {
 }
 
 inline MapFgmHandle::~MapFgmHandle() {
-    func_020588cc(this);
+    RemoveMapFgmHandleFromList(this);
 }
 
 static char data_020eb95c[] = "standObjDesc";
@@ -79,14 +79,14 @@ static const Unk020054e0B data_020de4b0[19] = {
 
 Unk020935ecB *func_02095104(Map *a, s32 b) {
     if (a != 0 && a->mUnk_19e4 != 0) {
-        return (Unk020935ecB *) func_02058e9c(a->mUnk_19e4, b);
+        return (Unk020935ecB *) GetObjectSpawn(a->mUnk_19e4, b);
     }
     return 0;
 }
 
 s32 func_020950cc(Map *a, s32 b) {
     if (b != -1 && a->mUnk_19e4 != 0) {
-        return func_02058e4c(a->mUnk_19e4, b);
+        return IsYakumonoSpawn(a->mUnk_19e4, b);
     }
     return 0;
 }

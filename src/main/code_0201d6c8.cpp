@@ -100,7 +100,7 @@ UnkStruct_0201f3d0 *func_0201f4d4(UnkStruct_0201f3d0 *a) {
     Unk0201f3d0B *p = a->mPokemon.mUnk_00;
     Unk0201f3d0B *q = &a->mPokemon.mUnk_00[8];
     do {
-        p->mUnk_0c.mUnk_00 = 0;
+        p->mUnk_0c.mCharacter = 0;
         p++;
     } while (p != &a->mPokemon.mUnk_00[8]);
     return a;
@@ -113,7 +113,7 @@ UnkStruct_0201f3d0::UnkStruct_0201f3d0(const UnkStruct_0201f3d0 &a) {
     s32 i;
     Unk0201f3d0B *p = mPokemon.mUnk_00;
     do {
-        p->mUnk_0c.mUnk_00 = 0;
+        p->mUnk_0c.mCharacter = 0;
         p++;
     } while (p != &mPokemon.mUnk_00[8]);
     mPartyIndex = a.mPartyIndex;
@@ -143,10 +143,10 @@ UnkStruct_0201f3d0::UnkStruct_0201f3d0(const UnkStruct_0201f3d0 &a) {
         mPokemon.mUnk_00[i].mUnk_04 = a.mPokemon.mUnk_00[i].mUnk_04;
         mPokemon.mUnk_00[i].mUnk_08 = a.mPokemon.mUnk_00[i].mUnk_08;
         mPokemon.mUnk_00[i].mUnk_09 = a.mPokemon.mUnk_00[i].mUnk_09;
-        Unk0201f3d0C t = (Unk0201f3d0C) a.mPokemon.mUnk_00[i].mUnk_0c.mUnk_00;
-        Unk0201f3d0D u = (Unk0201f3d0D) a.mPokemon.mUnk_00[i].mUnk_0c.mUnk_04;
-        mPokemon.mUnk_00[i].mUnk_0c.mUnk_00 = (Unk02003260A *) t;
-        mPokemon.mUnk_00[i].mUnk_0c.mUnk_04 = u;
+        Unk0201f3d0C t = (Unk0201f3d0C) a.mPokemon.mUnk_00[i].mUnk_0c.mCharacter;
+        Unk0201f3d0D u = (Unk0201f3d0D) a.mPokemon.mUnk_00[i].mUnk_0c.mSerial;
+        mPokemon.mUnk_00[i].mUnk_0c.mCharacter = (Unk02003260A *) t;
+        mPokemon.mUnk_00[i].mUnk_0c.mSerial = u;
     }
 }
 

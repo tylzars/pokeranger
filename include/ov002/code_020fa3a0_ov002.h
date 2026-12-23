@@ -123,9 +123,9 @@ struct Unk0210b9d8D {
     /* 09 */ u8 mUnk_09;
 };
 
-struct Unk020fb90cF : Unk02003260G {
+struct Unk020fb90cF : CharacterHandle {
     Unk020fb90cF() {
-        mUnk_00 = 0;
+        mCharacter = 0;
     }
 };
 
@@ -198,10 +198,10 @@ class UnkStruct_020fae10;
 
 struct Unk020fb90cB {
     Unk020fb90cB() {
-        mUnk_00.mUnk_00 = 0;
+        mUnk_00.mCharacter = 0;
     }
 
-    /* 00 */ Unk02003260G mUnk_00;
+    /* 00 */ CharacterHandle mUnk_00;
     /* 08 */ s32 mUnk_08;
 };
 
@@ -215,7 +215,7 @@ struct Unk020fb90cE {
     /* 05 */ u8 pad_05[0x3];
     union {
         /* 08 */ s32 mUnk_08;
-        /* 08 */ Unk02003260G mUnk_08B;
+        /* 08 */ CharacterHandle mUnk_08B;
     };
 };
 
@@ -411,7 +411,7 @@ struct Unk020fb90c {
     /* 086 */ s16 mUnk_86;
     union {
         /* 088 */ s32 mUnk_88;
-        /* 088 */ Unk02003260G mUnk_88B;
+        /* 088 */ CharacterHandle mUnk_88B;
     };
     union {
         struct {
@@ -439,11 +439,11 @@ struct Unk020fb90c {
     /* 0ac */ s32 mUnk_ac;
     union {
         /* 0b0 */ s32 mUnk_b0;
-        /* 0b0 */ Unk02003260G mUnk_b0B;
+        /* 0b0 */ CharacterHandle mUnk_b0B;
     };
     union {
         /* 0b8 */ s32 mUnk_b8;
-        /* 0b8 */ Unk02003260G mUnk_b8B;
+        /* 0b8 */ CharacterHandle mUnk_b8B;
     };
     /* 0c0 */ s32 mUnk_c0;
     /* 0c4 */ Unk020fb90cL mUnk_c4[0x18];
@@ -542,7 +542,7 @@ struct Unk020fb90c {
     /* 5f6 */ u8 pad_5f6[0x2];
     union {
         /* 5f8 */ s32 mUnk_5f8;
-        /* 5f8 */ Unk02003260G mUnk_5f8B;
+        /* 5f8 */ CharacterHandle mUnk_5f8B;
     };
     /* 600 */ HSN::FgmHandle *mUnk_600;
     /* 604 */ s32 mUnk_604;
@@ -806,9 +806,9 @@ struct Unk0210b9d8F : public EffectCsvTables {
     }
 };
 
-struct Unk0210b9d8I : public Unk02003260G {
+struct Unk0210b9d8I : public CharacterHandle {
     Unk0210b9d8I() {
-        mUnk_00 = 0;
+        mCharacter = 0;
     }
 };
 

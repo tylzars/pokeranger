@@ -39,7 +39,7 @@ PolygonEffect::PolygonEffect() {
     mKind = 0;
     mUnk_130.mUnk_00 = 0;
     mUnk_130.mUnk_04 = 0;
-    mUnk_138.mUnk_00 = 0;
+    mUnk_138.mCharacter = 0;
 }
 
 Unk02067a20::Unk02067a20() {

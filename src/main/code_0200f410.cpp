@@ -175,8 +175,8 @@ static inline void RemoveCharacterFromList(Unk02003260A *character) {
         if (character->mUnk_484 != NULL) {
             character->mUnk_484->mUnk_488 = character->mUnk_488;
         }
-        if (character->mUnk_480->mUnk_00 == character) {
-            character->mUnk_480->mUnk_00 = character->mUnk_484;
+        if (character->mUnk_480->mCharacter == character) {
+            character->mUnk_480->mCharacter = character->mUnk_484;
         }
         character->mUnk_480 = NULL;
     }
@@ -426,13 +426,13 @@ Player::Player(Unk02003260D *spawn, Map *map) : Character(map), mUnk_480(NULL), 
     a->mUnk_738.x = a->mUnk_738.y = a->mUnk_738.z = 0;
     a->mUnk_744.x = a->mUnk_744.y = a->mUnk_744.z = 0;
     a->mUnk_750 = 0;
-    a->mUnk_754.mUnk_00 = NULL;
+    a->mUnk_754.mCharacter = NULL;
     a->mUnk_760 = NULL;
     a->mUnk_7e8.mUnk_00 = 0;
     a->mUnk_7e8.mUnk_04 = 0;
     a->mUnk_7fc = 0;
     if (map != NULL) {
-        Unk02003260G *g = (Unk02003260G *) &map->mUnk_1920;
+        CharacterHandle *g = (CharacterHandle *) &map->mUnk_1920;
         if (a->mUnk_480 != NULL) {
             if (a->mUnk_488 != NULL) {
                 a->mUnk_488->mUnk_484 = a->mUnk_484;
@@ -440,17 +440,17 @@ Player::Player(Unk02003260D *spawn, Map *map) : Character(map), mUnk_480(NULL), 
             if (a->mUnk_484 != NULL) {
                 a->mUnk_484->mUnk_488 = a->mUnk_488;
             }
-            if (a->mUnk_480->mUnk_00 == a) {
-                a->mUnk_480->mUnk_00 = a->mUnk_484;
+            if (a->mUnk_480->mCharacter == a) {
+                a->mUnk_480->mCharacter = a->mUnk_484;
             }
             a->mUnk_480 = NULL;
         }
-        a->mUnk_484 = g->mUnk_00;
+        a->mUnk_484 = g->mCharacter;
         a->mUnk_488 = NULL;
-        if (g->mUnk_00 != NULL) {
-            g->mUnk_00->mUnk_488 = a;
+        if (g->mCharacter != NULL) {
+            g->mCharacter->mUnk_488 = a;
         }
-        g->mUnk_00 = a;
+        g->mCharacter = a;
         a->mUnk_480 = g;
     }
     if (spawn != NULL) {
@@ -1765,8 +1765,8 @@ s32 UnkStruct_02007bc4::func_020105f4(s32 b) {
         if (mUnk_560 != -1) {
             d = mUnk_2f8->mUnk_19e4;
             if (d != NULL) {
-                e = func_02058a94(d, mUnk_560);
-                f = func_02058af4(d, mUnk_560);
+                e = GetSpawnTalkScriptId(d, mUnk_560);
+                f = GetSpawnTalkMessageId(d, mUnk_560);
                 if (e != 0) {
                     data_020f18c8->vfunc_112(b, e, this, 0);
                     return 1;

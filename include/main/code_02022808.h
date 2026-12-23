@@ -62,7 +62,7 @@ struct Unk02022808P : Unk0206a318C {
 
 struct Unk02022808H {
     Unk02022808H() {
-        mUnk_18.mUnk_00 = 0;
+        mUnk_18.mCharacter = 0;
         mUnk_20.mUnk_00 = 0;
         mUnk_20.mUnk_04 = 0;
     }
@@ -72,7 +72,7 @@ struct Unk02022808H {
     /* 0x0c */ s32 mUnk_0c;
     /* 0x10 */ s32 mUnk_10;
     /* 0x14 */ s32 mUnk_14;
-    /* 0x18 */ Unk02003260G mUnk_18;
+    /* 0x18 */ CharacterHandle mUnk_18;
     /* 0x20 */ Unk0206a318C mUnk_20;
 };
 

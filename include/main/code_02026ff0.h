@@ -5,9 +5,9 @@
 
 struct LineCharacter {
     LineCharacter() {
-        mCharacter.mUnk_00 = 0;
+        mCharacter.mCharacter = 0;
     }
-    /* 0x00 */ Unk02003260G mCharacter;
+    /* 0x00 */ CharacterHandle mCharacter;
     /* 0x08 */ u8 mLoopCountOrTimer;
     /* 0x09 */ u8 mRepeatsRemaining;
     /* 0x0a */ u8 mLoopCharacterCount;

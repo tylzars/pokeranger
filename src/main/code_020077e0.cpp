@@ -2,18 +2,18 @@
 
 #pragma thumb on
 
-Map *func_0200780c(Unk02003260G *a) {
-    return a->mUnk_00->mUnk_2f8;
+Map *GetCharacterHandleMap(CharacterHandle *handle) {
+    return handle->mCharacter->mUnk_2f8;
 }
 
-s32 func_020077fc(Unk02003260G *a) {
-    return a->mUnk_00->vfunc_08();
+s32 GetCharacterHandleKind(CharacterHandle *handle) {
+    return handle->mCharacter->vfunc_08();
 }
 
-s32 func_020077ec(Unk02003260G *a) {
-    return a->mUnk_00->vfunc_10();
+s32 GetCharacterHandleTypeId(CharacterHandle *handle) {
+    return handle->mCharacter->vfunc_10();
 }
 
-u16 func_020077e0(Unk02003260G *a) {
-    return a->mUnk_00->mUnk_478;
+u16 GetCharacterHandleCharacterId(CharacterHandle *handle) {
+    return handle->mCharacter->mUnk_478;
 }

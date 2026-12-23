@@ -101,7 +101,7 @@ s32 UnkStruct_02007bc4::func_02008618(Unk02003260A *param_1) {
 Unk02003260A *UnkStruct_02007bc4::func_02008488() {
     Unk02003260A *a;
     if (IsCharacterHandleValid(&mUnk_754) != 0) {
-        a = mUnk_754.mUnk_00;
+        a = mUnk_754.mCharacter;
     } else {
         a = 0;
     }

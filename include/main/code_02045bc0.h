@@ -62,7 +62,7 @@ public:
     /* 5c */ Vec3 mUnk_5c;
     /* 68 */ Vec3 mUnk_68;
     /* 74 */ TPTarget *mUnk_74;
-    /* 78 */ Unk02003260G mUnk_78;
+    /* 78 */ CharacterHandle mUnk_78;
     /* 80 */ s32 mUnk_80;
     /* 84 */ s32 mUnk_84;
     /* 88 */ u32 mUnk_88;

@@ -206,14 +206,14 @@ void Yakumono::func_020023b8() {
                     if (r5 != 0) {
                         if (mObjectData != 0) {
                             if (mObjectData->mSpawnSlotId == -1) {
-                                mObjectData->mSpawnSlotId = func_02058e0c(r5);
+                                mObjectData->mSpawnSlotId = TakeObjectSpawnSlot(r5);
                             }
                             r6 = mObjectData->mSpawnSlotId;
                         }
                     }
                 }
                 if (!(mObjectData != 0 && mObjectData->mSpawnSlotId != -1 &&
-                      func_02058c70(r5, mObjectData->mSpawnSlotId) != 0) &&
+                      GetSpawnedCharacter(r5, mObjectData->mSpawnSlotId) != 0) &&
                     r7 != 0) {
                     Vec3 w = *vfunc_08();
                     w.x = w.x + (mReaction->mSpawnOffsetX << 9);
@@ -263,9 +263,9 @@ void Yakumono::func_020023b8() {
                 if (r4 != 0) {
                     if (r5 != 0) {
                         if ((mCharacterFlags & 4) != 0) {
-                            int r2 = func_02058cf0(r5, (Unk02003260A *) this);
+                            int r2 = FindSpawnId(r5, (Unk02003260A *) this);
                             if (r2 != -1) {
-                                func_02058c0c(r5, (Unk02003260A *) r4, r2);
+                                SetSpawnSlotCharacter(r5, (Unk02003260A *) r4, r2);
                             }
                             if (mUnk_478 != 0) {
                                 r4->mUnk_478 = mUnk_478;
@@ -276,7 +276,7 @@ void Yakumono::func_020023b8() {
                                 r2 = mObjectData->mSpawnSlotId;
                             }
                             if (r2 != -1) {
-                                func_02058c0c(r5, (Unk02003260A *) r4, r2);
+                                SetSpawnSlotCharacter(r5, (Unk02003260A *) r4, r2);
                             }
                         }
                     }

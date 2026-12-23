@@ -199,8 +199,8 @@ void UnkStruct_02007bc4::func_0200a0d8() {
     }
     mUnk_60d = 0;
     s32 terrain = GetProbeTerrainAt(&mUnk_2fc, vfunc_130());
-    s32 accelScale = func_020567ac(&mUnk_2f8, terrain);
-    decelOrSpeed = func_020567a0(&mUnk_2f8, terrain);
+    s32 accelScale = GetTerrainAccelScale(&mUnk_2f8, terrain);
+    decelOrSpeed = GetTerrainDecelScale(&mUnk_2f8, terrain);
     s32 prevState = mUnk_5f0;
     switch (prevState) {
         case 0:
@@ -532,7 +532,7 @@ void UnkStruct_02007bc4::func_0200a0d8() {
             mUnk_600 = TRUE;
             mUnk_65c = 0;
             ClearVelocity();
-            Unk02003260A *ridden = IsCharacterHandleValid(&mUnk_754) != 0 ? mUnk_754.mUnk_00 : NULL;
+            Unk02003260A *ridden = IsCharacterHandleValid(&mUnk_754) != 0 ? mUnk_754.mCharacter : NULL;
             if (ridden != NULL && ridden->vfunc_b0() == 0 && mUnk_60a <= 300) {
                 break;
             }
@@ -546,7 +546,7 @@ void UnkStruct_02007bc4::func_0200a0d8() {
         case 24:
             mUnk_600 = FALSE;
             if (UpdateJump() != 0) {
-                Unk02003260A *ridden = IsCharacterHandleValid(&mUnk_754) != 0 ? mUnk_754.mUnk_00 : NULL;
+                Unk02003260A *ridden = IsCharacterHandleValid(&mUnk_754) != 0 ? mUnk_754.mCharacter : NULL;
                 if (ridden != NULL) {
                     ridden->vfunc_cc();
                     ridden->mUnk_418 = ridden->mUnk_418 | 0x200000;
@@ -1104,7 +1104,7 @@ void UnkStruct_02007bc4::func_0200a0d8() {
     mUnk_60a = mUnk_60a + 1;
     decelOrSpeed = VEC_Mag(&mUnk_650);
     if (mUnk_600 != 0) {
-        value = func_020567b8(&mUnk_2f8, terrain);
+        value = GetTerrainSpeedScale(&mUnk_2f8, terrain);
         if (mUnk_5fc != 0) {
             value = (value * 25) / 100;
         }

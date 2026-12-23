@@ -526,7 +526,7 @@ s32 ScriptThread::func_020a4a60(s32) {
 
 s32 ScriptThread::func_020a4a10(s32) {
     s32 x = mUnk_34[mStackTop--];
-    Unk02003260A *r = IsCharacterHandleValid(&mOwner) != 0 ? mOwner.mUnk_00 : 0;
+    Unk02003260A *r = IsCharacterHandleValid(&mOwner) != 0 ? mOwner.mCharacter : 0;
     mUnk_34[++mStackTop] = func_0209b2f0(mScriptMgr, x, mPartyIndex, r);
     return 3;
 }

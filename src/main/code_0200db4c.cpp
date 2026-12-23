@@ -137,7 +137,7 @@ void UnkStruct_02007bc4::ClearVelocity() {
 }
 
 s32 UnkStruct_02007bc4::GetStepFgm(s32 terrain) {
-    s32 fgm = func_02056750(&mUnk_2f8, terrain);
+    s32 fgm = GetTerrainStepFgm(&mUnk_2f8, terrain);
     switch (mUnk_750) {
         case 1:
         case 2:

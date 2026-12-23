@@ -43,7 +43,7 @@ typedef struct EffectEmitter {
     /* 46 */ u8 pad_46[0x2];
     /* 48 */ s32 mPlayingSoundId;
     /* 4c */ s32 mSerial;
-    /* 50 */ Unk02003260G mOwner;
+    /* 50 */ CharacterHandle mOwner;
     /* 58 */ class Unk020519ccH *mManager;
     /* 5c */ void (*mHitCallback)(struct HitArea *, struct HitArea *);
 } EffectEmitter;

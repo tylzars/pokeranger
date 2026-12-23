@@ -4,7 +4,7 @@
 
 struct Unk02003260A;
 
-struct Unk02003260G {
-    /* 0x0 */ struct Unk02003260A *mUnk_00;
-    /* 0x4 */ u32 mUnk_04;
+struct CharacterHandle {
+    /* 0x0 */ struct Unk02003260A *mCharacter;
+    /* 0x4 */ u32 mSerial;
 };

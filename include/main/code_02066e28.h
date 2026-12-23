@@ -42,7 +42,7 @@ struct PolygonEffect : public ZSort {
     /* 0b4 */ s32 mUnk_b4[4];
     /* 0c4 */ u8 pad_0c4[0x6c];
     /* 130 */ Unk0206a318C mUnk_130;
-    /* 138 */ Unk02003260G mUnk_138;
+    /* 138 */ CharacterHandle mUnk_138;
 };
 
 PolygonEffect *func_02066ea4(PolygonEffect *p, s32 q);

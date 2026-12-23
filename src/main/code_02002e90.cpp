@@ -13,7 +13,7 @@
 #pragma thumb on
 
 s32 func_02003128(CharacterMgr *a, u32 b) {
-    Unk02003260G *p;
+    CharacterHandle *p;
     u32 i;
     Unk02003260A *q;
     u32 j;
@@ -25,8 +25,8 @@ s32 func_02003128(CharacterMgr *a, u32 b) {
         p = a->mUnk_10;
         for (i = 0; i < a->mUnk_04; i++, p++) {
             if (IsCharacterHandleValid(p) != 0) {
-                if (func_020077fc(p) == 3 || func_020077fc(p) == 4) {
-                    if (c == func_020077e0(p)) {
+                if (GetCharacterHandleKind(p) == 3 || GetCharacterHandleKind(p) == 4) {
+                    if (c == GetCharacterHandleCharacterId(p)) {
                         return i;
                     }
                 }
@@ -47,8 +47,8 @@ s32 func_02003128(CharacterMgr *a, u32 b) {
         p = a->mUnk_10;
         for (i = 0; i < a->mUnk_04; i++, p++) {
             if (IsCharacterHandleValid(p) != 0) {
-                if (func_020077fc(p) == 3 || func_020077fc(p) == 4) {
-                    if (b == func_020077ec(p)) {
+                if (GetCharacterHandleKind(p) == 3 || GetCharacterHandleKind(p) == 4) {
+                    if (b == GetCharacterHandleTypeId(p)) {
                         return i;
                     }
                 }

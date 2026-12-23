@@ -194,7 +194,7 @@ void Pokemon::PickApproachPoint() {
     Vec3 t10;
     Vec3 u;
     v = *GetCharacterHandlePosition(&mApproachTarget);
-    Unk02003260H *p = IsCharacterHandleValid(&mApproachTarget) != 0 ? (Unk02003260H *) mApproachTarget.mUnk_00 : 0;
+    Unk02003260H *p = IsCharacterHandleValid(&mApproachTarget) != 0 ? (Unk02003260H *) mApproachTarget.mCharacter : 0;
     switch (p->vfunc_32(func_02002300())) {
         case 1:
             mTarget.x = v.x;
@@ -202,7 +202,7 @@ void Pokemon::PickApproachPoint() {
             mTarget.z = v.z;
             break;
         case 2: {
-            t2 = (IsCharacterHandleValid(&mApproachTarget) != 0 ? (Unk02003260H *) mApproachTarget.mUnk_00 : 0)
+            t2 = (IsCharacterHandleValid(&mApproachTarget) != 0 ? (Unk02003260H *) mApproachTarget.mCharacter : 0)
                      ->vfunc_101(1);
             v.x = v.x + (t2.x - 0x3000);
             mTarget.x = v.x;
@@ -211,7 +211,7 @@ void Pokemon::PickApproachPoint() {
             break;
         }
         case 3: {
-            t3 = (IsCharacterHandleValid(&mApproachTarget) != 0 ? (Unk02003260H *) mApproachTarget.mUnk_00 : 0)
+            t3 = (IsCharacterHandleValid(&mApproachTarget) != 0 ? (Unk02003260H *) mApproachTarget.mCharacter : 0)
                      ->vfunc_101(2);
             v.x = v.x + (t3.x + 0x4000);
             mTarget.x = v.x;
@@ -220,7 +220,7 @@ void Pokemon::PickApproachPoint() {
             break;
         }
         case 4: {
-            t4 = (IsCharacterHandleValid(&mApproachTarget) != 0 ? (Unk02003260H *) mApproachTarget.mUnk_00 : 0)
+            t4 = (IsCharacterHandleValid(&mApproachTarget) != 0 ? (Unk02003260H *) mApproachTarget.mCharacter : 0)
                      ->vfunc_101(1);
             v.z = v.z + (t4.z - 0x3000);
             mTarget.x = v.x;
@@ -229,7 +229,7 @@ void Pokemon::PickApproachPoint() {
             break;
         }
         case 5: {
-            t5 = (IsCharacterHandleValid(&mApproachTarget) != 0 ? (Unk02003260H *) mApproachTarget.mUnk_00 : 0)
+            t5 = (IsCharacterHandleValid(&mApproachTarget) != 0 ? (Unk02003260H *) mApproachTarget.mCharacter : 0)
                      ->vfunc_101(0);
             v.z = v.z + (t5.z + 0x4000);
             mTarget.x = v.x;
@@ -238,7 +238,7 @@ void Pokemon::PickApproachPoint() {
             break;
         }
         case 6: {
-            t6 = (IsCharacterHandleValid(&mApproachTarget) != 0 ? (Unk02003260H *) mApproachTarget.mUnk_00 : 0)
+            t6 = (IsCharacterHandleValid(&mApproachTarget) != 0 ? (Unk02003260H *) mApproachTarget.mCharacter : 0)
                      ->vfunc_101(1);
             v.x = v.x + (t6.x - 0x3000);
             v.z = v.z + (t6.z - 0x3000);
@@ -248,7 +248,7 @@ void Pokemon::PickApproachPoint() {
             break;
         }
         case 7: {
-            t7 = (IsCharacterHandleValid(&mApproachTarget) != 0 ? (Unk02003260H *) mApproachTarget.mUnk_00 : 0)
+            t7 = (IsCharacterHandleValid(&mApproachTarget) != 0 ? (Unk02003260H *) mApproachTarget.mCharacter : 0)
                      ->vfunc_101(2);
             v.x = v.x + (t7.x + 0x4000);
             v.z = v.z + (t7.z - 0x3000);
@@ -258,7 +258,7 @@ void Pokemon::PickApproachPoint() {
             break;
         }
         case 8: {
-            t8 = (IsCharacterHandleValid(&mApproachTarget) != 0 ? (Unk02003260H *) mApproachTarget.mUnk_00 : 0)
+            t8 = (IsCharacterHandleValid(&mApproachTarget) != 0 ? (Unk02003260H *) mApproachTarget.mCharacter : 0)
                      ->vfunc_101(0);
             v.x = v.x + (t8.x - 0x3000);
             v.z = v.z + (t8.z + 0x4000);
@@ -268,7 +268,7 @@ void Pokemon::PickApproachPoint() {
             break;
         }
         case 9: {
-            t9 = (IsCharacterHandleValid(&mApproachTarget) != 0 ? (Unk02003260H *) mApproachTarget.mUnk_00 : 0)
+            t9 = (IsCharacterHandleValid(&mApproachTarget) != 0 ? (Unk02003260H *) mApproachTarget.mCharacter : 0)
                      ->vfunc_101(3);
             v.x = v.x + (t9.x + 0x4000);
             v.z = v.z + (t9.z + 0x4000);
@@ -279,11 +279,11 @@ void Pokemon::PickApproachPoint() {
         }
         case 10: {
             w = v;
-            t10 = (IsCharacterHandleValid(&mApproachTarget) != 0 ? (Unk02003260H *) mApproachTarget.mUnk_00 : 0)
+            t10 = (IsCharacterHandleValid(&mApproachTarget) != 0 ? (Unk02003260H *) mApproachTarget.mCharacter : 0)
                       ->vfunc_101(1);
             v.x = v.x + (t10.x - 0x3000);
             s32 c = GetPointDistance(&v);
-            u = (IsCharacterHandleValid(&mApproachTarget) != 0 ? (Unk02003260H *) mApproachTarget.mUnk_00 : 0)
+            u = (IsCharacterHandleValid(&mApproachTarget) != 0 ? (Unk02003260H *) mApproachTarget.mCharacter : 0)
                     ->vfunc_101(2);
             w.x = w.x + (u.x + 0x4000);
             if (c <= GetPointDistance(&w)) {
@@ -354,7 +354,7 @@ int Pokemon::FindSidePointNearPlayer(Vec3 *b, s32 c) {
     c = c & 2;
     for (i = 0; i < 4; i++) {
         if (f == 0) {
-            t = (IsCharacterHandleValid(&mApproachTarget) != 0 ? (Unk02003260H *) mApproachTarget.mUnk_00 : n1)
+            t = (IsCharacterHandleValid(&mApproachTarget) != 0 ? (Unk02003260H *) mApproachTarget.mCharacter : n1)
                     ->vfunc_101(i & 3);
             k = (Unk02036684A) (i & 3);
             u = t;
@@ -400,25 +400,29 @@ int Pokemon::FindSidePointNearPlayer(Vec3 *b, s32 c) {
             CopyVec(&v1[i], b);
             switch (i & 3) {
                 case 0:
-                    t0 = (IsCharacterHandleValid(&mApproachTarget) != 0 ? (Unk02003260H *) mApproachTarget.mUnk_00 : n2)
+                    t0 = (IsCharacterHandleValid(&mApproachTarget) != 0 ? (Unk02003260H *) mApproachTarget.mCharacter
+                                                                        : n2)
                              ->vfunc_101(z0);
                     v1[i].z = v1[i].z + t0.z;
                     v1[i].z = (v1[i].z + 0x1000) & 0xfffff000;
                     break;
                 case 1:
-                    t1 = (IsCharacterHandleValid(&mApproachTarget) != 0 ? (Unk02003260H *) mApproachTarget.mUnk_00 : n3)
+                    t1 = (IsCharacterHandleValid(&mApproachTarget) != 0 ? (Unk02003260H *) mApproachTarget.mCharacter
+                                                                        : n3)
                              ->vfunc_101(1);
                     v1[i].x = v1[i].x + t1.x;
                     v1[i].x = v1[i].x & 0xfffff000;
                     break;
                 case 2:
-                    t2 = (IsCharacterHandleValid(&mApproachTarget) != 0 ? (Unk02003260H *) mApproachTarget.mUnk_00 : n4)
+                    t2 = (IsCharacterHandleValid(&mApproachTarget) != 0 ? (Unk02003260H *) mApproachTarget.mCharacter
+                                                                        : n4)
                              ->vfunc_101(2);
                     v1[i].z = v1[i].z + t2.z;
                     v1[i].z = v1[i].z & 0xfffff000;
                     break;
                 case 3:
-                    t3 = (IsCharacterHandleValid(&mApproachTarget) != 0 ? (Unk02003260H *) mApproachTarget.mUnk_00 : n5)
+                    t3 = (IsCharacterHandleValid(&mApproachTarget) != 0 ? (Unk02003260H *) mApproachTarget.mCharacter
+                                                                        : n5)
                              ->vfunc_101(3);
                     v1[i].x = v1[i].x + t3.x;
                     v1[i].x = (v1[i].x + 0x1000) & 0xfffff000;

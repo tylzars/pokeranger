@@ -151,8 +151,8 @@ CharacterMgr::CharacterMgr(u32 b) {
             p->vfunc_04();
         }
     }
-    mUnk_10 = (Unk02003260G *) __cxa_vec_new(mUnk_04, 8, 0, (void (*)(void *)) func_02003ca0, 0);
-    mUnk_14 = (Unk02003260G *) __cxa_vec_new(8, 8, 0, (void (*)(void *)) func_02003ca0, 0);
+    mUnk_10 = (CharacterHandle *) __cxa_vec_new(mUnk_04, 8, 0, (void (*)(void *)) func_02003ca0, 0);
+    mUnk_14 = (CharacterHandle *) __cxa_vec_new(8, 8, 0, (void (*)(void *)) func_02003ca0, 0);
     mUnk_18 = 0;
     mUnk_0c = (Unk02003260B *) AllocBlock(mUnk_04 * 0x74);
     s = mUnk_0c;
@@ -308,7 +308,7 @@ Unk02003260B *func_02003878(CharacterMgr *a) {
 }
 
 s32 func_02003810(CharacterMgr *a, Unk02003260A *b) {
-    Unk02003260G *p;
+    CharacterHandle *p;
     u32 i;
     s32 r;
     Unk02003260A *t;
@@ -323,7 +323,7 @@ s32 func_02003810(CharacterMgr *a, Unk02003260A *b) {
         if (IsCharacterHandleValid(p) != 0) {
             Unk02003260A *v;
             if (IsCharacterHandleValid(p) != 0) {
-                v = p->mUnk_00;
+                v = p->mCharacter;
             } else {
                 v = t;
             }
@@ -342,7 +342,7 @@ s32 func_02003810(CharacterMgr *a, Unk02003260A *b) {
 }
 
 Unk02003260A *func_02003758(CharacterMgr *a, s32 b) {
-    Unk02003260G *p;
+    CharacterHandle *p;
     s32 i;
     Unk02003260A *q;
 
@@ -352,9 +352,9 @@ Unk02003260A *func_02003758(CharacterMgr *a, s32 b) {
     if ((u32) b >= 0x4000) {
         p = a->mUnk_14;
         for (i = 0; i < 8; i++) {
-            if (IsCharacterHandleValid(p) != 0 && (u32) b == func_020077e0(p)) {
+            if (IsCharacterHandleValid(p) != 0 && (u32) b == GetCharacterHandleCharacterId(p)) {
                 if (IsCharacterHandleValid(p) != 0) {
-                    return p->mUnk_00;
+                    return p->mCharacter;
                 }
                 return 0;
             }
@@ -376,7 +376,7 @@ Unk02003260A *func_02003758(CharacterMgr *a, s32 b) {
     if (IsCharacterHandleValid(&a->mUnk_10[b]) != 0) {
         p = &a->mUnk_10[b];
         if (IsCharacterHandleValid(p) != 0) {
-            return p->mUnk_00;
+            return p->mCharacter;
         }
         return 0;
     }
@@ -433,7 +433,7 @@ s32 func_02003674(CharacterMgr *a, u32 b, Vec3 *c) {
 }
 
 s32 func_02003568(CharacterMgr *a, u32 b) {
-    Unk02003260G *p;
+    CharacterHandle *p;
     u32 i;
     Unk02003260A *q;
     u32 j;
@@ -443,7 +443,8 @@ s32 func_02003568(CharacterMgr *a, u32 b) {
         u32 v2 = (u16) b;
         p = a->mUnk_10;
         for (i = 0; i < a->mUnk_04; i++, p++) {
-            if (IsCharacterHandleValid(p) != 0 && func_020077fc(p) == 2 && v2 == func_020077e0(p)) {
+            if (IsCharacterHandleValid(p) != 0 && GetCharacterHandleKind(p) == 2 &&
+                v2 == GetCharacterHandleCharacterId(p)) {
                 return i;
             }
         }
@@ -457,7 +458,7 @@ s32 func_02003568(CharacterMgr *a, u32 b) {
     } else {
         p = a->mUnk_10;
         for (i = 0; i < a->mUnk_04; i++, p++) {
-            if (IsCharacterHandleValid(p) != 0 && func_020077fc(p) == 2 && b == func_020077ec(p)) {
+            if (IsCharacterHandleValid(p) != 0 && GetCharacterHandleKind(p) == 2 && b == GetCharacterHandleTypeId(p)) {
                 return i;
             }
         }
@@ -473,7 +474,7 @@ s32 func_02003568(CharacterMgr *a, u32 b) {
 }
 
 s32 func_0200345c(CharacterMgr *a, u32 b) {
-    Unk02003260G *p;
+    CharacterHandle *p;
     u32 i;
     Unk02003260A *q;
     u32 j;
@@ -483,7 +484,8 @@ s32 func_0200345c(CharacterMgr *a, u32 b) {
         u32 v2 = (u16) b;
         p = a->mUnk_10;
         for (i = 0; i < a->mUnk_04; i++, p++) {
-            if (IsCharacterHandleValid(p) != 0 && func_020077fc(p) == 5 && v2 == func_020077e0(p)) {
+            if (IsCharacterHandleValid(p) != 0 && GetCharacterHandleKind(p) == 5 &&
+                v2 == GetCharacterHandleCharacterId(p)) {
                 return i;
             }
         }
@@ -497,7 +499,7 @@ s32 func_0200345c(CharacterMgr *a, u32 b) {
     } else {
         p = a->mUnk_10;
         for (i = 0; i < a->mUnk_04; i++, p++) {
-            if (IsCharacterHandleValid(p) != 0 && func_020077fc(p) == 5 && b == func_020077ec(p)) {
+            if (IsCharacterHandleValid(p) != 0 && GetCharacterHandleKind(p) == 5 && b == GetCharacterHandleTypeId(p)) {
                 return i;
             }
         }
@@ -516,14 +518,15 @@ s32 func_02003260(CharacterMgr *a, u32 b, Vec3 *c, s32 d) {
     if (b >= 0x4000) {
         u32 v1 = (u16) b;
         s32 v2 = d << 9;
-        Unk02003260G *p = a->mUnk_10;
+        CharacterHandle *p = a->mUnk_10;
         u32 i;
         Unk02003260A *v3;
         u32 j;
         Unk02003260A *q;
 
         for (i = 0; i < a->mUnk_04; i++, p++) {
-            if (IsCharacterHandleValid(p) != 0 && func_020077fc(p) == 5 && v1 == func_020077e0(p)) {
+            if (IsCharacterHandleValid(p) != 0 && GetCharacterHandleKind(p) == 5 &&
+                v1 == GetCharacterHandleCharacterId(p)) {
                 Vec3 v;
                 Vec3 w;
                 v = *GetCharacterHandlePosition(p);
@@ -550,14 +553,14 @@ s32 func_02003260(CharacterMgr *a, u32 b, Vec3 *c, s32 d) {
         }
     } else {
         s32 v2 = d << 9;
-        Unk02003260G *p = a->mUnk_10;
+        CharacterHandle *p = a->mUnk_10;
         u32 i;
         Unk02003260A *v3;
         u32 j;
         Unk02003260A *q;
 
         for (i = 0; i < a->mUnk_04; i++, p++) {
-            if (IsCharacterHandleValid(p) != 0 && func_020077fc(p) == 5 && b == func_020077ec(p)) {
+            if (IsCharacterHandleValid(p) != 0 && GetCharacterHandleKind(p) == 5 && b == GetCharacterHandleTypeId(p)) {
                 Vec3 v;
                 Vec3 w;
                 v = *GetCharacterHandlePosition(p);

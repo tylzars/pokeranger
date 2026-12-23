@@ -17,7 +17,7 @@ void RemoveLineCharacter(CaptureLine *line, void *character) {
         if (IsCharacterHandleValid(entry) != 0) {
             s32 current;
             if (IsCharacterHandleValid(entry) != 0) {
-                current = (s32) entry->mCharacter.mUnk_00;
+                current = (s32) entry->mCharacter.mCharacter;
             } else {
                 current = noLooped;
             }
@@ -31,7 +31,7 @@ void RemoveLineCharacter(CaptureLine *line, void *character) {
         if (IsCharacterHandleValid(repeatEntry) != 0) {
             s32 repeatCurrent;
             if (IsCharacterHandleValid(repeatEntry) != 0) {
-                repeatCurrent = (s32) repeatEntry->mCharacter.mUnk_00;
+                repeatCurrent = (s32) repeatEntry->mCharacter.mCharacter;
             } else {
                 repeatCurrent = noRepeat;
             }

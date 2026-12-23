@@ -167,7 +167,7 @@ public:
 };
 
 struct TrialCharacter {
-    /* 00 */ Unk02003260G mRef;
+    /* 00 */ CharacterHandle mRef;
     /* 08 */ u8 mLeaving;
     /* 09 */ u8 mPinned;
     /* 0a */ u8 pad_0a[0x2];

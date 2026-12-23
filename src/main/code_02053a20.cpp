@@ -13,7 +13,7 @@
 
 UnkStruct_02053f40::UnkStruct_02053f40() {
     mUnk_60 = 0;
-    mUnk_b4.mUnk_00 = 0;
+    mUnk_b4.mCharacter = 0;
     func_02053ea8();
 }
 

@@ -231,7 +231,7 @@ Pokemon::Pokemon(Unk02040018S *spawn, Map *map)
     self->mApproachActionRequested = 0;
     self->mApproachActionDone = 0;
     self->mUnk_645 = 0;
-    self->mApproachTarget.mUnk_00 = 0;
+    self->mApproachTarget.mCharacter = 0;
     self->mForcedLeaveFinished = 0;
     self->mRemoveAfterLeave = 0;
     self->mRunning = 0;

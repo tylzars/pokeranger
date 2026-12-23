@@ -44,7 +44,7 @@ void func_020261d0(CaptureLine *a) {
         if (IsCharacterHandleValid(r) != 0) {
             Pokemon *x;
             if (IsCharacterHandleValid(r) != 0) {
-                x = (Pokemon *) r->mCharacter.mUnk_00;
+                x = (Pokemon *) r->mCharacter.mCharacter;
             } else {
                 x = 0;
             }

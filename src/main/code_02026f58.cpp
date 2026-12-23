@@ -16,7 +16,7 @@ void RemoveAllLineCharacters(CaptureLine *line) {
         if (IsCharacterHandleValid(entry) != 0) {
             Pokemon *character;
             if (IsCharacterHandleValid(entry) != 0) {
-                character = (Pokemon *) entry->mCharacter.mUnk_00;
+                character = (Pokemon *) entry->mCharacter.mCharacter;
             } else {
                 character = noCharacter;
             }

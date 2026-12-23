@@ -64,11 +64,11 @@ void func_02004a24(UnkStruct_02007bc4 *a) {
     a->mUnk_40c = 0;
     a->mUnk_40e = 0x7fff;
     if ((a->mUnk_418 & 0x10000) == 0) {
-        n = func_02056784(&a->mUnk_2f8);
+        n = GetMapTintColor0(&a->mUnk_2f8);
         a->mUnk_40e = func_02004a24_inline(a->mUnk_40e, n);
     }
     if ((a->mUnk_418 & 0x20000) == 0) {
-        n = func_02056768(&a->mUnk_2f8);
+        n = GetMapTintColor3(&a->mUnk_2f8);
         a->mUnk_40e = func_02004a24_inline(a->mUnk_40e, n);
     }
     a->mUnk_410 = 0;

@@ -46,7 +46,7 @@ public:
     void func_0200673c(Unk02003260A *a);
     ControlMove(s32 a, s32 b) : mUnk_08(0), mUnk_0c(0), mUnk_10(b), mUnk_14(0), mUnk_24() {
         mUnk_44 = 0;
-        mUnk_48.mUnk_00 = 0;
+        mUnk_48.mCharacter = 0;
         mUnk_50 = 0;
         mUnk_51 = 0;
         mUnk_52 = 0;
@@ -54,7 +54,7 @@ public:
     }
     ControlMove(Unk020067acB *a, s32 b) : mUnk_08(0), mUnk_0c(0), mUnk_10(b), mUnk_14(0), mUnk_18(*a), mUnk_24() {
         mUnk_44 = 0;
-        mUnk_48.mUnk_00 = 0;
+        mUnk_48.mCharacter = 0;
         mUnk_50 = 0;
         mUnk_51 = 0;
         mUnk_52 = 0;
@@ -69,7 +69,7 @@ public:
     /* 18 */ Unk020067acB mUnk_18;
     /* 24 */ MapFgmHandle mUnk_24;
     /* 44 */ s32 mUnk_44;
-    /* 48 */ Unk02003260G mUnk_48;
+    /* 48 */ CharacterHandle mUnk_48;
     /* 50 */ u8 mUnk_50;
     /* 51 */ u8 mUnk_51;
     /* 52 */ u8 mUnk_52;
@@ -106,14 +106,14 @@ public:
 class ControlTurnChar : public ControlTurn {
 public:
     ControlTurnChar(Unk02003260A *a, s32 b, u8 c) : ControlTurn(0, b) {
-        mUnk_20.mUnk_00 = 0;
+        mUnk_20.mCharacter = 0;
         mUnk_28 = c;
         SetCharacterHandle(&mUnk_20, a);
     }
     virtual ~ControlTurnChar() {}
     virtual void func_v2(Unk02003260A *a);
 
-    /* 20 */ Unk02003260G mUnk_20;
+    /* 20 */ CharacterHandle mUnk_20;
     /* 28 */ u8 mUnk_28;
 };
 

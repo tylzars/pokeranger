@@ -23,35 +23,39 @@ struct PlayerSpawn {
     /* 0c */ s32 mZ;
     /* 10 */ s16 mHeadingDegrees;
     /* 12 */ u8 pad_12[0x2];
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
+    /* 14 */ s32 mTalkMessageId;
+    /* 18 */ s32 mTalkScriptId;
     /* 1c */ s32 mScriptId;
     /* 20 */ Condition mFirstCondition;
     /* 2c */ Condition mSecondCondition;
     /* 38 */ Condition mThirdCondition;
     /* 44 */ Condition mFourthCondition;
 };
+#define SPAWN_KIND_GENE_LIST 2
+#define GENE_ENTRY_COUNT 36
+#define SPAWN_FLAG_KEEPS_HOME_AREA 0x10
+#define SPAWN_FLAG_IGNORES_HOME_AREA 0x20
 
-struct Unk02059db8K {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 mUnk_02;
-    /* 03 */ u8 mUnk_03;
-    /* 04 */ u8 mUnk_04;
+struct GeneConditionEntry {
+    /* 00 */ u8 mInEffect;
+    /* 01 */ u8 mActivationPending;
+    /* 02 */ u8 mBlocked;
+    /* 03 */ u8 mRevoked;
+    /* 04 */ u8 mUsedOnMap;
     /* 05 */ u8 mUnk_05;
     /* 06 */ u8 pad_06[0x2];
-    /* 08 */ u32 mUnk_08;
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u16 mUnk_0e;
+    /* 08 */ u32 mMetFrames;
+    /* 0c */ u16 mCaptureCount;
+    /* 0e */ u16 mUpdateCount;
 };
 
-struct Unk02059db8I {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ u8 mUnk_04;
-    /* 05 */ u8 mUnk_05;
-    /* 06 */ u8 mUnk_06;
-    /* 07 */ u8 mUnk_07;
-    /* 08 */ Unk02059db8K mUnk_08[36];
+struct GeneConditions {
+    /* 00 */ u32 mElapsedFrames;
+    /* 04 */ u8 mStatCondition1Met;
+    /* 05 */ u8 mStatCondition2Met;
+    /* 06 */ u8 mStatCondition3Met;
+    /* 07 */ u8 mStatCondition4Met;
+    /* 08 */ GeneConditionEntry mEntries[GENE_ENTRY_COUNT];
 };
 
 struct CharacterSpawn {
@@ -59,16 +63,16 @@ struct CharacterSpawn {
     /* 02 */ u16 mPokemonId;
     /* 04 */ u16 mYakumonoId;
     /* 06 */ u16 mItemId;
-    /* 08 */ u16 mUnk_08;
+    /* 08 */ u16 mCharacterId;
     /* 0a */ u16 mMapId;
     /* 0c */ u16 mX;
     /* 0e */ u16 mZ;
     /* 10 */ s16 mHeadingDegrees;
     /* 12 */ u16 mFlags;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
+    /* 14 */ s32 mTalkMessageId;
+    /* 18 */ s32 mAltTalkMessageId;
     /* 1c */ u8 pad_1c[0x8];
-    /* 24 */ s32 mUnk_24;
+    /* 24 */ s32 mTalkScriptId;
     /* 28 */ s32 mScriptId;
     /* 2c */ Condition mFirstCondition;
     /* 38 */ Condition mSecondCondition;
@@ -80,33 +84,33 @@ struct MapSpawnSlot {
     /* 00 */ PlayerSpawn *mPlayerSpawn;
     /* 04 */ CharacterSpawn *mCharacterSpawn;
     /* 08 */ u8 pad_08[0x4];
-    /* 0c */ u8 mUnk_0c;
+    /* 0c */ u8 mNeedsRepick;
     /* 0d */ u8 mEnabled;
     /* 0e */ u16 mRespawnTimer;
     /* 10 */ s16 mSpawnId;
     /* 12 */ u16 mPokemonId;
     /* 14 */ u16 mUnk_14;
-    /* 16 */ u16 mUnk_16;
+    /* 16 */ u16 mCharacterId;
     /* 18 */ u16 mScriptId;
     /* 1a */ u8 pad_1a[0x2];
-    /* 1c */ Unk02003260G mCharacter;
+    /* 1c */ CharacterHandle mCharacter;
 };
 
 struct MapObjectSpawnOption {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u8 mUnk_04;
-    /* 05 */ u8 mUnk_05;
+    /* 00 */ u8 mStartMode;
+    /* 01 */ u8 mStartsInState21;
+    /* 02 */ u16 mDirection;
+    /* 04 */ u8 mRaisedMode;
+    /* 05 */ u8 mStartsInState18;
     /* 06 */ u16 mHeight;
-    /* 08 */ u8 mUnk_08;
+    /* 08 */ u8 mHomeAreaMode;
     /* 09 */ u8 pad_09[0x3];
 };
 
 struct MapObjectSpawn {
     /* 00 */ u16 mX;
     /* 02 */ u16 mZ;
-    /* 04 */ u16 mUnk_04;
+    /* 04 */ u16 mCharacterId;
     /* 06 */ u16 mKind;
     /* 08 */ u8 mUnk_08;
     /* 09 */ u8 mProgressBounds;
@@ -129,8 +133,8 @@ struct MapObjectSpawnList {
 struct MapSpawnMgr {
     /* 00 */ s32 mUnk_00;
     /* 04 */ u16 mMissionProgress;
-    /* 06 */ u8 mUnk_06[0x2];
-    /* 08 */ Unk02059db8I mUnk_08;
+    /* 06 */ u8 pad_06[0x2];
+    /* 08 */ GeneConditions mUnk_08;
     /* 250 */ MapObjectSpawn *mObjectSpawns;
     /* 254 */ MapSpawnSlot *mObjectSlots;
     /* 258 */ u32 mObjectSpawnCount;
@@ -138,7 +142,7 @@ struct MapSpawnMgr {
     /* 260 */ u32 mObjectSlotCount;
     /* 264 */ MapSpawnSlot *mCharacterSlots;
     /* 268 */ u16 mCharacterSlotCount;
-    /* 26a */ u8 mUnk_26a[0x2];
+    /* 26a */ u8 pad_26a[0x2];
     /* 26c */ PlayerSpawn *mPlayerSpawns;
     /* 270 */ s32 mPlayerSpawnCount;
     /* 274 */ CharacterSpawn *mCharacterSpawns;

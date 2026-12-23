@@ -494,7 +494,7 @@ struct Unk02003260A {
     /* 0x474 */ ScriptThread *mUnk_474;
     /* 0x478 */ u16 mUnk_478;
     /* 0x47a */ u8 mUnk_47a[0x6];
-    /* 0x480 */ Unk02003260G *mUnk_480;
+    /* 0x480 */ CharacterHandle *mUnk_480;
     /* 0x484 */ Unk02003260A *mUnk_484;
     /* 0x488 */ Unk02003260A *mUnk_488;
     /* 0x48c */ s32 mUnk_48c;
@@ -635,7 +635,7 @@ struct Unk02003260A {
     /* 0x738 */ Vec3 mUnk_738;
     /* 0x744 */ Vec3 mUnk_744;
     /* 0x750 */ s32 mUnk_750;
-    /* 0x754 */ Unk02003260G mUnk_754;
+    /* 0x754 */ CharacterHandle mUnk_754;
     /* 0x75c */ u8 mUnk_75c;
     /* 0x75d */ u8 mUnk_75d[0x3];
     /* 0x760 */ CachedDataFileRef *mUnk_760;
@@ -668,8 +668,8 @@ struct CharacterMgr {
     /* 0x0004 */ u32 mUnk_04;
     /* 0x0008 */ Unk02003260A *mUnk_08;
     /* 0x000c */ Unk02003260B *mUnk_0c;
-    /* 0x0010 */ Unk02003260G *mUnk_10;
-    /* 0x0014 */ Unk02003260G *mUnk_14;
+    /* 0x0010 */ CharacterHandle *mUnk_10;
+    /* 0x0014 */ CharacterHandle *mUnk_14;
     /* 0x0018 */ s32 mUnk_18;
     /* 0x001c */ Unk02003260A *mUnk_1c;
     /* 0x0020 */ Unk02003260A *mUnk_20;
@@ -838,7 +838,7 @@ s32 func_02003e48(Unk02003260A *a);
 
 // callees without a header yet
 BOOL IsCharacterHandleValid(void *self);
-Vec3 *GetCharacterHandlePosition(Unk02003260G *handle);
+Vec3 *GetCharacterHandlePosition(CharacterHandle *handle);
 Vec3 *SubtractFromVec(Vec3 *vec, Vec3 *other);
 void operator delete(void *a);
 void SetColorFadeValue(struct ColorFade *fade, u32 color, u32 alpha);

@@ -46,5 +46,5 @@ public:
     /* a8 */ s32 mUnk_a8;
     /* ac */ s32 mUnk_ac;
     /* b0 */ s32 mUnk_b0;
-    /* b4 */ Unk02003260G mUnk_b4;
+    /* b4 */ CharacterHandle mUnk_b4;
 };

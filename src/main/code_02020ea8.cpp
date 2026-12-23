@@ -38,7 +38,7 @@ void AddCharacterLoop(CaptureLine *line, s32 isDrawnLoop, Pokemon *character, s3
         entry = &line->mUnk_4cb8[i];
         if (IsCharacterHandleValid(entry) != 0) {
             if (IsCharacterHandleValid(entry) != 0) {
-                value = (s32) entry->mCharacter.mUnk_00;
+                value = (s32) entry->mCharacter.mCharacter;
             } else {
                 value = noCharacter;
             }
@@ -152,7 +152,7 @@ void UpdateRepeatLoops(CaptureLine *line) {
                 if (*timer == 0) {
                     Pokemon *character;
                     if (IsCharacterHandleValid(handle) != 0) {
-                        character = (Pokemon *) handle->mCharacter.mUnk_00;
+                        character = (Pokemon *) handle->mCharacter.mCharacter;
                     } else {
                         character = (Pokemon *) noCharacter;
                     }

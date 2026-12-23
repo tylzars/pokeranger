@@ -106,7 +106,7 @@ void Pokemon::UpdateRecordEffectState(Vec3 *move) {
                 if (mApproachActionRequested != 0 && mApproachCancelled == 0 &&
                     IsCharacterHandleValid(&mApproachTarget) != 0) {
                     Pokemon *other =
-                        IsCharacterHandleValid(&mApproachTarget) ? (Pokemon *) mApproachTarget.mUnk_00 : NULL;
+                        IsCharacterHandleValid(&mApproachTarget) ? (Pokemon *) mApproachTarget.mCharacter : NULL;
                     const Vec3 &otherPoint = other->func_02002354(func_02002300());
                     otherPos = otherPoint;
                     if (IsEffectAlive(&mRecordEffect) != 0) {

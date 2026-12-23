@@ -33,7 +33,7 @@ struct Unk0201f3d0B {
     /* 04 */ s32 mUnk_04;
     /* 08 */ u8 mUnk_08;
     /* 09 */ u8 mUnk_09;
-    /* 0c */ Unk02003260G mUnk_0c;
+    /* 0c */ CharacterHandle mUnk_0c;
 };
 
 struct Unk020fb90cI {

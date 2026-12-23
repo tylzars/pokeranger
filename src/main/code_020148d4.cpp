@@ -1322,13 +1322,13 @@ UnkStruct_02007bc4 *SpawnMemberCharacter(PartyMember *member, Map *map) {
         if (member->mData.mRecord.mUnk_00B.mPlayerKind == 2 && member->mData.mRecord.mUnk_00B.mIds.mSpawnId != -1) {
             spawns = map->mUnk_19e4;
             if (spawns != NULL) {
-                Unk02003260A *oldCharacter = func_02058c70(spawns, member->mData.mRecord.mUnk_00B.mIds.mSpawnId);
+                Unk02003260A *oldCharacter = GetSpawnedCharacter(spawns, member->mData.mRecord.mUnk_00B.mIds.mSpawnId);
                 if (oldCharacter != NULL) {
                     if (oldCharacter != NULL) {
                         oldCharacter->vfunc_04();
                     }
                 }
-                func_02058c0c(spawns, (Unk02003260A *) character, member->mData.mRecord.mUnk_00B.mIds.mSpawnId);
+                SetSpawnSlotCharacter(spawns, (Unk02003260A *) character, member->mData.mRecord.mUnk_00B.mIds.mSpawnId);
             }
         }
     } else if (member->mKind == 1) {
@@ -1339,13 +1339,13 @@ UnkStruct_02007bc4 *SpawnMemberCharacter(PartyMember *member, Map *map) {
             member->mData.mRecord.mPokemon.mSpawnId != -1) {
             spawns = map->mUnk_19e4;
             if (spawns != NULL) {
-                Unk02003260A *oldCharacter = func_02058c70(spawns, member->mData.mRecord.mPokemon.mSpawnId);
+                Unk02003260A *oldCharacter = GetSpawnedCharacter(spawns, member->mData.mRecord.mPokemon.mSpawnId);
                 if (oldCharacter != NULL) {
                     if (oldCharacter != NULL) {
                         oldCharacter->vfunc_04();
                     }
                 }
-                func_02058c0c(spawns, (Unk02003260A *) character, member->mData.mRecord.mPokemon.mSpawnId);
+                SetSpawnSlotCharacter(spawns, (Unk02003260A *) character, member->mData.mRecord.mPokemon.mSpawnId);
             }
         }
         if (member->mData.mRidden != 0) {
@@ -1355,7 +1355,7 @@ UnkStruct_02007bc4 *SpawnMemberCharacter(PartyMember *member, Map *map) {
             character->mUnk_418 |= 0x01000000;
         }
     }
-    SetCharacterHandle((Unk02003260G *) &member->mCharacter, character);
+    SetCharacterHandle((CharacterHandle *) &member->mCharacter, character);
     character->mUnk_46c = member->mTalkScriptId;
     character->mUnk_478 = member->mCharacterId;
     if (member->mRecalled != 0) {
@@ -1421,7 +1421,7 @@ void ReleaseMemberCharacter(PartyMember *member) {
                 character->vfunc_04();
             }
         }
-        SetCharacterHandle((Unk02003260G *) &member->mCharacter, NULL);
+        SetCharacterHandle((CharacterHandle *) &member->mCharacter, NULL);
     }
 }
 
@@ -1890,13 +1890,13 @@ s32 AddPlayerCharacter(Party *party, Unk02003260A *character, s32 index) {
             x = character->mUnk_55c;
         }
         entry.mIds.mUnk_00s[1] = x;
-        entry.mIds.mSpawnId = func_02058cf0(spawnMgr, character);
+        entry.mIds.mSpawnId = FindSpawnId(spawnMgr, character);
         entry.mPosition.mVec.x = 0;
         entry.mPosition.mVec.y = 0;
         entry.mPosition.mVec.z = 0;
         entry.mHeading = 0;
         i = party->InsertPlayerMember(&entry, character->mUnk_478, index);
-        SetCharacterHandle((Unk02003260G *) &party->mMembers[i].mCharacter, character);
+        SetCharacterHandle((CharacterHandle *) &party->mMembers[i].mCharacter, character);
         ((UnkStruct_02007bc4 *) character)->vfunc_190(i);
         character->vfunc_38(party->mPlayerIndex);
         return i;
@@ -2482,7 +2482,7 @@ s32 GetFollowPosition(Party *party, s32 member, Vec3 *output, u8 d, u8 groundBou
     } else {
         void *handle = &party->mMembers[member].mCharacter;
         if (IsCharacterHandleValid(handle)) {
-            *output = *GetCharacterHandlePosition((Unk02003260G *) handle);
+            *output = *GetCharacterHandlePosition((CharacterHandle *) handle);
         } else {
             *output = *GetPartyPositionPtr(party);
         }
@@ -2653,7 +2653,7 @@ void UpdateTrailTargets(Party *party) {
             if (isValid != 0) {
                 TrailPoint *newer = point->mNewer;
                 if (point->mHeadDistance != 0) {
-                    Vec3 *characterPosition = GetCharacterHandlePosition((Unk02003260G *) &member->mCharacter);
+                    Vec3 *characterPosition = GetCharacterHandlePosition((CharacterHandle *) &member->mCharacter);
                     Vec3 *position = &point->mPosition;
                     delta = *position;
                     current = *characterPosition;

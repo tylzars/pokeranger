@@ -4,6 +4,6 @@
 
 EffectSequence::EffectSequence() {
     mScript = NULL;
-    mOwner.mUnk_00 = NULL;
+    mOwner.mCharacter = NULL;
     ResetEffectSequence(this);
 }

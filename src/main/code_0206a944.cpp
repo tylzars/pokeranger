@@ -162,9 +162,9 @@ EffectControl *SpawnEmitterEffect(Unk0206a944 *manager, EffectEmitter *emitter) 
             AddEffectToList(effect, &manager->mActiveList);
             manager->mFreeCount--;
             effect->mUnk_364 = manager;
-            Unk02003260G ownerRef = emitter->mOwner;
-            effect->mUnk_34c = (s32) ownerRef.mUnk_00;
-            effect->mUnk_350 = ownerRef.mUnk_04;
+            CharacterHandle ownerRef = emitter->mOwner;
+            effect->mUnk_34c = (s32) ownerRef.mCharacter;
+            effect->mUnk_350 = ownerRef.mSerial;
             if (emitter != NULL) {
                 effect->mUnk_354 = emitter->mSerial;
             } else {
@@ -175,7 +175,8 @@ EffectControl *SpawnEmitterEffect(Unk0206a944 *manager, EffectEmitter *emitter) 
             if (emitter->mUseAngle != 0) {
                 func_0206c440(effect, emitter->mAngle);
             } else if (IsCharacterHandleValid(&emitter->mOwner) != 0) {
-                Unk02003260A *character = IsCharacterHandleValid(&emitter->mOwner) != 0 ? emitter->mOwner.mUnk_00 : 0;
+                Unk02003260A *character =
+                    IsCharacterHandleValid(&emitter->mOwner) != 0 ? emitter->mOwner.mCharacter : 0;
                 func_0206c2fc(effect, character->mUnk_2a8[1], character->mUnk_404);
             }
             if (emitter->mHidden != 0) {

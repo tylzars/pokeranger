@@ -33,7 +33,7 @@ void UnkStruct_02007bc4::CollideWithHitAreas() {
         HitArea *area;
         for (area = hitAreas->mHead; area != NULL; area = GetNextHitArea(area)) {
             if ((area->mFlags & 1) != 0) {
-                Unk02003260A *owner = IsCharacterHandleValid(&area->mOwner) ? area->mOwner.mUnk_00 : NULL;
+                Unk02003260A *owner = IsCharacterHandleValid(&area->mOwner) ? area->mOwner.mCharacter : NULL;
                 if (owner != this) {
                     if ((area->mTargetMask & 0x10) != 0) {
                         RefreshCollisionShape((CollCommon *) &mUnk_2b8);
@@ -49,7 +49,7 @@ void UnkStruct_02007bc4::CollideWithHitAreas() {
         HitArea *area;
         for (area = hitAreas->mHead; area != NULL; area = GetNextHitArea(area)) {
             if ((area->mFlags & 1) != 0) {
-                Unk02003260A *owner = IsCharacterHandleValid(&area->mOwner) ? area->mOwner.mUnk_00 : NULL;
+                Unk02003260A *owner = IsCharacterHandleValid(&area->mOwner) ? area->mOwner.mCharacter : NULL;
                 if (owner != this) {
                     if ((area->mTargetMask & 0x20) != 0) {
                         RefreshCollisionShape((CollCommon *) &mUnk_2b8);
@@ -97,7 +97,7 @@ s32 UnkStruct_02007bc4::func_02008968(s32 spawnId) {
     Map *map = mUnk_2f8;
     s32 requested = 0;
     if (spawnId != -1) {
-        MapChangeSpawnView *spawn = (MapChangeSpawnView *) func_02058e9c(map->mUnk_19e4, spawnId);
+        MapChangeSpawnView *spawn = (MapChangeSpawnView *) GetObjectSpawn(map->mUnk_19e4, spawnId);
         if (spawn != NULL) {
             MapChangeOption *option = spawn->mOption;
             if (option != NULL && option->mMapId != 0 && option->mRecordName != 0) {

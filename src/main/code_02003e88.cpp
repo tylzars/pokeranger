@@ -76,8 +76,8 @@ s32 Character::func_02003e88(s32 a) {
     if (g != 0) {
         h = g->mUnk_19e4;
         if (h != 0) {
-            b = func_02058a80(h, (Unk02003260A *) this);
-            c = func_02058ae0(h, (Unk02003260A *) this);
+            b = GetCharacterTalkScriptId(h, (Unk02003260A *) this);
+            c = GetCharacterTalkMessageId(h, (Unk02003260A *) this);
             if (b != 0) {
                 data_020f18c8->vfunc_112(a, b, this, 1);
                 return 1;

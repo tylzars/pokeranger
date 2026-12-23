@@ -38,7 +38,7 @@ int Pokemon::PickOtherInSightState() {
         }
     }
     if (best != NULL) {
-        SetCharacterHandle((Unk02003260G *) &mOtherObject, (Unk02003260A *) best);
+        SetCharacterHandle((CharacterHandle *) &mOtherObject, (Unk02003260A *) best);
         return 55;
     }
     return 0;

@@ -30,7 +30,7 @@ inline Control::~Control() {
 }
 
 inline MapFgmHandle::~MapFgmHandle() {
-    func_020588cc(this);
+    RemoveMapFgmHandleFromList(this);
 }
 
 static inline s32 func_02006984_inline(s32 c) {
@@ -234,7 +234,7 @@ void ControlTurnChar::func_v2(Unk02003260A *a) {
 
 ControlMove::~ControlMove() {
     if (mUnk_52 == 0x5b && mUnk_51 == 0) {
-        Unk02003260A *p = IsCharacterHandleValid(&mUnk_48) ? mUnk_48.mUnk_00 : 0;
+        Unk02003260A *p = IsCharacterHandleValid(&mUnk_48) ? mUnk_48.mCharacter : 0;
         if (p != 0) {
             p->mUnk_2fc.mDisabled = 0;
         }
