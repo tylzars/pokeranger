@@ -5,6 +5,12 @@
 #include "card_removal_handling.h"
 #include "thread_creation_and_scheduling.h"
 #include "card_backup_requests_and_access_init.h"
+#include "processor_interrupt_flags_and_halt.h"
+#include "dma_and_halfword_copy_and_fill.h"
+#include "exception_handler_and_memory_protection.h"
+#include "cache_flush_and_invalidate.h"
+#include "card_dma_copy.h"
+#include "console_type_detection.h"
 
 // Waits for the card to be idle, then writes the 8 command bytes of a ROM operation, high byte first.
 void CARDi_SetRomOp(u32 cmd1, u32 cmd2) {
@@ -21,22 +27,12 @@ void CARDi_SetRomOp(u32 cmd1, u32 cmd2) {
     reg_MI_MCCMD1_B3 = cmd2;
 }
 
-u32 OS_DisableInterrupts(void);
-u32 OS_RestoreInterrupts(u32 a);
-void MI_StopDma(u32 dmaNo);
-void *OS_GetDTCMAddress(void);
-void IC_InvalidateRange(void *startAddr, u32 nBytes);
-void DC_StoreRange(const void *startAddr, u32 nBytes);
-void DC_InvalidateRange(void *startAddr, u32 nBytes);
-void DC_WaitWriteBufferEmpty(void);
-void MIi_CardDmaCopy32(u32 dmaNo, const void *src, void *dest, u32 size);
-
 void SetCardDma(void) {
     CARDiCommon *const common = &gAccessState;
     u32 src;
 
-    MIi_CardDmaCopy32(common->mDma, (void *) 0x04100010, common->mDst, ROM_READ_PAGE_SIZE);
-    src = (u32) common->mSrc;
+    MIi_CardDmaCopy32(common->mDma, &reg_MI_MCD1, common->mDst, ROM_READ_PAGE_SIZE);
+    src = common->mSrc;
     CARDi_SetRomOp((src >> 8) | 0xb7000000, src << 24);
     reg_MI_MCCNT1 = gCardRomStat.mCtrl;
 }
@@ -105,14 +101,14 @@ u32 TryReadCardDma(RomStat *romStat) {
         }
     }
     if (isBufferUsable != 0) {
-        if ((((u32) common->mSrc | len) & 0x1ff) == 0) {
+        if (((common->mSrc | len) & 0x1ff) == 0) {
             isAligned = 1;
         }
     }
     if (isAligned != 0 && len != 0) {
         useDma = 1;
     }
-    romStat->mCtrl = (*(u32 *) 0x027ffe60 & ~0x7000000) | 0xa1000000;
+    romStat->mCtrl = (SYSTEM_WORK_PTR->mRomHeader.mRomCtrl & ~0x7000000) | 0xa1000000;
     if (useDma != 0) {
         scratch = OS_DisableInterrupts();
         IC_InvalidateRange((void *) dst, len);
@@ -142,12 +138,12 @@ void ReadCard(RomStat *romStat) {
     u32 pageOrData;
     u32 wordIndex;
     u32 nextSrc;
-    u32 nextDst;
+    u8 *nextDst;
     u32 nextLen;
 
     pageMask = -512;
     while (1) {
-        value = (u32) common->mSrc;
+        value = common->mSrc;
         pageOrData = value & pageMask;
         if (pageOrData != value || (((u32) (buffer = (u32 *) common->mDst)) & 3) != 0 ||
             common->mLen < ROM_READ_PAGE_SIZE) {
@@ -168,12 +164,12 @@ void ReadCard(RomStat *romStat) {
             }
         } while (value & 0x80000000);
         if (buffer == (u32 *) gAccessState.mDst) {
-            nextSrc = (u32) common->mSrc + ROM_READ_PAGE_SIZE;
+            nextSrc = common->mSrc + ROM_READ_PAGE_SIZE;
             nextSrc = (u32) nextSrc;
-            nextDst = (u32) common->mDst + ROM_READ_PAGE_SIZE;
+            nextDst = common->mDst + ROM_READ_PAGE_SIZE;
             nextLen = common->mLen - ROM_READ_PAGE_SIZE;
-            gAccessState.mSrc = (u8 *) nextSrc;
-            gAccessState.mDst = (u8 *) nextDst;
+            gAccessState.mSrc = nextSrc;
+            gAccessState.mDst = nextDst;
             gAccessState.mLen = nextLen;
             if (nextLen == 0) {
                 return;
@@ -192,7 +188,7 @@ void ReadRomSyncCore(void *taskCommon) {
     u32 enabled;
 
     if (ReadFromCache(romStat) != 0) {
-        ((void (*)(RomStat *)) romStat->mReadFunc)(romStat);
+        romStat->mReadFunc(romStat);
     }
     {
         CARDiCommon *const access = &gAccessState;
@@ -229,7 +225,7 @@ void ReadRom(u32 dma, u32 src, u8 *dst, u32 len, void (*callback)(void *dma), vo
     common->mCallbackArg = callbackArg;
     OS_RestoreInterrupts(enabled);
     common->mDma = dma;
-    common->mSrc = (u8 *) (src + gCardRomBase);
+    common->mSrc = src + gCardRomBase;
     common->mDst = dst;
     common->mLen = len;
     if (dma <= ROM_CARD_LAST_DMA_CHANNEL) {

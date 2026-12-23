@@ -3,6 +3,7 @@
 #include "processor_fifo_link_init.h"
 #include "interrupt_and_copy_declarations.h"
 #include "backup_lock_and_date_time_command.h"
+#include "real_time_clock_request_wait.h"
 
 // Sends the command that reads the date word.
 BOOL RTCi_ReadRawDateAsync(void) {
@@ -61,8 +62,6 @@ RTCResult RTC_GetDateAsync(RTCDate *date, RTCCallback callback, void *arg) {
     rtcWork.mCallbackArg = arg;
     return RTCi_ReadRawDateAsync() != 0 ? RTC_RESULT_SUCCESS : RTC_RESULT_SEND_ERROR;
 }
-
-void WaitRtcRequestDone(void);
 
 s32 GetDate(void *date) {
     rtcWork.mCommonResult = RTC_GetDateAsync(date, RtcGetResultCallback, 0);

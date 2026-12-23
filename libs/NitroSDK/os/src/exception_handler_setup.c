@@ -1,6 +1,7 @@
 #include "exception_handler_setup.h"
 #include "lock_word_and_bus_ownership.h"
 #include "console_type_detection.h"
+#include "exception_handler_and_memory_protection.h"
 
 void (*gUserExceptionHandler)(struct ExceptionContext *a);
 void (*gDebugExceptionVector)(void);
@@ -9,10 +10,8 @@ ExceptionRegisters OSi_ExContext;
 
 typedef struct DtcmTail {
     /* 000 */ u8 pad_000[0xfdc];
-    /* fdc */ u32 mExceptionHandler;
+    /* fdc */ void (*mExceptionHandler)(void);
 } DtcmTail;
-
-void OSi_ExceptionHandler(void);
 
 void InitException(void) {
     u32 vector = *HW_EXCP_VECTOR_MAIN;
@@ -25,7 +24,7 @@ void InitException(void) {
     }
     if (gDebugExceptionVector == 0 || (OS_GetConsoleType() & 0x40000000) == 0) {
         *HW_EXCP_VECTOR_MAIN = (u32) OSi_ExceptionHandler;
-        dtcmTail->mExceptionHandler = (u32) OSi_ExceptionHandler;
+        dtcmTail->mExceptionHandler = OSi_ExceptionHandler;
     }
     gUserExceptionHandler = 0;
 }

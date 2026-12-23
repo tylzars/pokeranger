@@ -6,9 +6,7 @@
 #include "interrupt_and_copy_declarations.h"
 #include "arm_fifo_messaging.h"
 #include "sound_command_requests.h"
-
-void DC_StoreRange(const void *startAddr, u32 nBytes);
-void OS_SpinWait(u32 a);
+#include "processor_interrupt_flags_and_halt.h"
 
 SNDCommand *sFreeListEnd;
 static u32 sCurrentTag;

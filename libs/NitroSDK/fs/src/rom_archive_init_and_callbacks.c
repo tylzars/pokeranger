@@ -6,6 +6,7 @@
 #include "file_and_archive_types.h"
 #include "interrupt_and_copy_declarations.h"
 #include "file_open_read_and_seek.h"
+#include "lock_id_and_cartridge_unlock.h"
 
 void OnRomReadDone(void *arc) {
     NotifyArchiveAsyncEnd(arc, 0);
@@ -45,7 +46,6 @@ s32 FSi_EmptyArchiveProc(FSFile *file, u32 command) {
     return ARCHIVE_RESULT_UNSUPPORTED;
 }
 
-s32 OS_GetLockID(void);
 static u8 gRomArchiveLabel[4] = "rom";
 
 u32 is_init;
@@ -65,7 +65,7 @@ void FSi_InitRom(u32 dmaNo) {
     InitCardAccess();
     InitArchive(&fsi_arc_rom);
     RegisterArchiveName(&fsi_arc_rom, gRomArchiveLabel, 3);
-    if (((OSSystemWork *) 0x027ffc00)->mWmBootBuf.mBootType == 2) {
+    if (SYSTEM_WORK_PTR->mWmBootBuf.mBootType == 2) {
         fsi_ovt9.mData = -1;
         fsi_ovt9.mSize = 0;
         fsi_ovt7.mData = -1;
@@ -76,10 +76,10 @@ void FSi_InitRom(u32 dmaNo) {
         const CARDRomRegion *const v1 = GetNameTableRegion();
         const CARDRomRegion *const v2 = GetFileTableRegion();
         SetArchiveProc(&fsi_arc_rom, FSi_RomArchiveProc, 0x602);
-        if (v1->mOffset == (void *) -1 || v1->mOffset == 0 || v2->mOffset == (void *) -1 || v2->mOffset == 0) {
+        if (v1->mOffset == -1 || v1->mOffset == 0 || v2->mOffset == -1 || v2->mOffset == 0) {
             return;
         }
-        LoadArchive(&fsi_arc_rom, 0, (u32) v2->mOffset, v2->mLength, (u32) v1->mOffset, v1->mLength,
+        LoadArchive(&fsi_arc_rom, 0, v2->mOffset, v2->mLength, v1->mOffset, v1->mLength,
                     FSi_ReadRomCallback, WriteDummyCallback);
     }
 }

@@ -1,8 +1,10 @@
 #include "lock_word_and_bus_ownership.h"
 #include "interrupt_and_copy_declarations.h"
 #include "console_type_detection.h"
+#include "processor_interrupt_flags_and_halt.h"
+#include "processor_copy_and_fill_loops.h"
+#include "atomic_word_exchange.h"
 
-void FillWords(u32 data, void *destp, u32 size);
 static s32 gLockInitialized;
 
 void OS_InitLock(void) {
@@ -46,9 +48,6 @@ s32 LockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void)) {
     return OSi_DoLockByWord(lockID, lockp, ctrlFuncp, 0);
 }
 
-u32 OS_RestoreInterrupts_IrqAndFiq(u32 a);
-u32 OS_DisableInterrupts_IrqAndFiq(void);
-
 s32 OSi_DoUnlockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void), s32 disableFiq) {
     u32 savedIrqState;
 
@@ -76,8 +75,6 @@ s32 OSi_DoUnlockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void), s
 s32 UnlockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void)) {
     return OSi_DoUnlockByWord(lockID, lockp, ctrlFuncp, 0);
 }
-
-s32 MI_SwapWord(u16 a, OSLockWord *b);
 
 s32 OSi_DoTryLockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void), s32 disableFiq) {
     u32 enabled;
@@ -142,8 +139,6 @@ void OSi_FreeCardBus(void) {
 u16 OS_ReadOwnerOfLockWord(OSLockWord *lockp) {
     return lockp->mOwnerID;
 }
-
-void OS_SpinWait(u32 a);
 
 void OSi_WaitByLoop(void) {
     OS_SpinWait(0x1000u);

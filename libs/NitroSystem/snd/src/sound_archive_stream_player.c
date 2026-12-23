@@ -346,7 +346,7 @@ void ReleaseStreamPlayer(NNSSndStrmPlayer *player) {
     player->mCloseFunc(player);
     RemoveCommandByPlayer(&sStrmThread.mCommandList, player);
     if (sPrepareThread != 0) {
-        RemoveCommandByPlayer((NNSFndList *) ((u8 *) sPrepareThread + 0x4ac), player);
+        RemoveCommandByPlayer(&sPrepareThread->mCommandList, player);
     }
     FreePlayer(player);
 }
@@ -435,8 +435,8 @@ void FreeCommandBuffer(LoadCommand *command) {
     OS_RestoreInterrupts(enabled);
 }
 
-void StrmBufferDisposeCallback(s32 memory, s32 size, NNSSndStrmPlayer *player) {
-    if (memory != (s32) player->mBuffer) {
+void StrmBufferDisposeCallback(void *memory, s32 size, NNSSndStrmPlayer *player) {
+    if (memory != player->mBuffer) {
         return;
     }
     LockMutex(&sStrmThread.mMutex);

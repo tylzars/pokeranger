@@ -65,26 +65,26 @@ s32 ReadAtFilePosition(FSFile *file) {
     FSArchive *arc;
     u32 position;
     u32 len;
-    u32 dst;
+    void *dst;
     position = file->mPosition;
     len = file->mArg.w.mUnk_08;
     arc = file->mArc;
-    dst = file->mArg.w.mUnk_00;
+    dst = file->mArg.p.mUnk_00;
     file->mPosition = position + len;
-    return arc->mRead(arc, (void *) dst, position, len);
+    return arc->mRead(arc, dst, position, len);
 }
 
 s32 WriteAtFilePosition(FSFile *file) {
     FSArchive *arc;
     u32 position;
     u32 len;
-    u32 src;
+    const void *src;
     position = file->mPosition;
     len = file->mArg.w.mUnk_08;
     arc = file->mArc;
-    src = file->mArg.w.mUnk_00;
+    src = file->mArg.p.mUnk_00;
     file->mPosition = position + len;
-    return arc->mWrite(arc, (const void *) src, position, len);
+    return arc->mWrite(arc, src, position, len);
 }
 
 s32 SetFileDirectory(FSFile *file) {
@@ -234,7 +234,7 @@ s32 BuildFullPath(FSFile *file) {
 
     arc = file->mArc;
     arg = &file->mArg;
-    InitFile((FSFile *) &dirFile);
+    InitFile(&dirFile);
     dirFile.mArc = file->mArc;
     if (((file->mStat & 0x20) ? 1 : 0) != 0) {
         dirId = file->mProp.h.mOwnId;
@@ -248,19 +248,19 @@ s32 BuildFullPath(FSFile *file) {
             dirCountOrLen = 0;
             dirId = 0x10000;
             do {
-                SetFileDirectoryByNumber((FSFile *) &dirFile, k);
+                SetFileDirectoryByNumber(&dirFile, k);
                 if (k == 0) {
                     dirCountOrLen = dirFile.mPosition;
                 }
                 dirFile.mArg.e.mEntry = &entry;
                 dirFile.mArg.e.mSkipString = 1;
-                if (TranslateCommand((FSFile *) &dirFile, 3) == 0) {
+                if (TranslateCommand(&dirFile, 3) == 0) {
                     do {
                         if (entry.mUnk_0c == 0 && entry.mUnk_00.w.mUnk_04 == fileIdOrLen) {
                             dirId = dirFile.mProp.h.mOwnId;
                             break;
                         }
-                    } while (TranslateCommand((FSFile *) &dirFile, 3) == 0);
+                    } while (TranslateCommand(&dirFile, 3) == 0);
                 }
                 if (dirId != 0x10000) {
                     break;
@@ -288,18 +288,18 @@ s32 BuildFullPath(FSFile *file) {
         }
         k = dirId;
         if (dirId != 0) {
-            SetFileDirectoryByNumber((FSFile *) &dirFile, dirId);
+            SetFileDirectoryByNumber(&dirFile, dirId);
             do {
-                SetFileDirectoryByNumber((FSFile *) &dirFile, dirFile.mPosition);
+                SetFileDirectoryByNumber(&dirFile, dirFile.mPosition);
                 dirFile.mArg.e.mEntry = &entry;
                 dirFile.mArg.e.mSkipString = 1;
-                if (TranslateCommand((FSFile *) &dirFile, 3) == 0) {
+                if (TranslateCommand(&dirFile, 3) == 0) {
                     do {
                         if (entry.mUnk_0c != 0 && entry.mUnk_00.h.mOwnId == k) {
                             dirCountOrLen += entry.mUnk_10 + 1;
                             break;
                         }
-                    } while (TranslateCommand((FSFile *) &dirFile, 3) == 0);
+                    } while (TranslateCommand(&dirFile, 3) == 0);
                 }
                 k = dirFile.mProp.h.mOwnId;
             } while (k != 0);
@@ -326,16 +326,16 @@ s32 BuildFullPath(FSFile *file) {
     MI_CpuCopy8(arc, buf, nameLen);
     offset += nameLen;
     MI_CpuCopy8(":/", buf + offset, 2);
-    SetFileDirectoryByNumber((FSFile *) &dirFile, dirId);
+    SetFileDirectoryByNumber(&dirFile, dirId);
     if (fileIdOrLen != 0x10000) {
         dirFile.mArg.e.mEntry = &entry;
         dirFile.mArg.e.mSkipString = 0;
-        if (TranslateCommand((FSFile *) &dirFile, 3) == 0) {
+        if (TranslateCommand(&dirFile, 3) == 0) {
             do {
                 if (entry.mUnk_0c == 0 && entry.mUnk_00.w.mUnk_04 == fileIdOrLen) {
                     break;
                 }
-            } while (TranslateCommand((FSFile *) &dirFile, 3) == 0);
+            } while (TranslateCommand(&dirFile, 3) == 0);
         }
         fileIdOrLen = entry.mUnk_10 + 1;
         MI_CpuCopy8(entry.mUnk_14, buf + pos - fileIdOrLen, fileIdOrLen);
@@ -346,12 +346,12 @@ s32 BuildFullPath(FSFile *file) {
     }
     if (dirId != 0) {
         do {
-            SetFileDirectoryByNumber((FSFile *) &dirFile, dirFile.mPosition);
+            SetFileDirectoryByNumber(&dirFile, dirFile.mPosition);
             dirFile.mArg.e.mEntry = &entry;
             dirFile.mArg.e.mSkipString = 0;
             *(buf + pos - 1) = 0x2f;
             pos -= 1;
-            if (TranslateCommand((FSFile *) &dirFile, 3) == 0) {
+            if (TranslateCommand(&dirFile, 3) == 0) {
                 do {
                     if (entry.mUnk_0c != 0 && entry.mUnk_00.h.mOwnId == dirId) {
                         nameLen = entry.mUnk_10;
@@ -359,7 +359,7 @@ s32 BuildFullPath(FSFile *file) {
                         pos -= nameLen;
                         break;
                     }
-                } while (TranslateCommand((FSFile *) &dirFile, 3) == 0);
+                } while (TranslateCommand(&dirFile, 3) == 0);
             }
             dirId = dirFile.mProp.h.mOwnId;
         } while (dirId != 0);
@@ -416,6 +416,6 @@ void FSi_ReleaseCommand(FSFile *file, s32 result) {
     file->mLink.mNext = file->mLink.mPrev;
     file->mStat &= ~FILE_STATUS_BIT_COMMAND_MASK;
     file->mError = result;
-    WakeupThread((u16 *) &file->mQueue);
+    WakeupThread(&file->mQueue);
     OS_RestoreInterrupts(enabled);
 }

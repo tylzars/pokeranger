@@ -19,7 +19,7 @@ typedef struct OSThreadInfo {
 } OSThreadInfo;
 
 typedef struct CARDRomRegion {
-    /* 00 */ u8 *mOffset;
+    /* 00 */ u32 mOffset;
     /* 04 */ u32 mLength;
 } CARDRomRegion;
 
@@ -30,7 +30,8 @@ typedef struct RomHeaderStart {
     /* 28 */ u32 mMainRamAddress;
     /* 2c */ u32 mMainSize;
     /* 30 */ u32 mSubRomOffset;
-    /* 34 */ u8 mUnk_34[0x8];
+    /* 34 */ u8 mUnk_34[0x4];
+    /* 38 */ u32 mSubRamAddress;
     /* 3c */ u32 mSubSize;
     union {
         struct {
@@ -203,7 +204,8 @@ typedef struct OSSystemWork {
     /* 014 */ u16 mUnk_014;
     /* 016 */ u8 mUnk_016[0xa];
     /* 020 */ u32 mUnk_020;
-    /* 024 */ u8 mUnk_024[0xc];
+    /* 024 */ u8 mUnk_024[8];
+    /* 02c */ u32 mUnk_02c;
     /* 030 */ CTRDGModuleInfo mCartridgeModuleInfo;
     /* 03c */ vu32 mVblankCount;
     /* 040 */ BootInfo mWmBootBuf;

@@ -6,6 +6,7 @@
 #include "sound_command_alarm_and_bank_data.h"
 #include "sleep_callback_list_registration.h"
 #include "interrupt_and_copy_declarations.h"
+#include "integer_multiply_and_divide.h"
 
 static s32 sStrmListInitialized;
 static NNSFndList sStrmList;
@@ -166,8 +167,6 @@ void ShutdownStrm(NNSSndStrm *stream) {
 void StrmAlarmCallback(NNSSndStrm *stream) {
     FillStrmBuffer(stream, STRM_STATUS_INTERRUPT);
 }
-
-s32 _u32_div_f(s32 a, s32 b);
 
 // Has the stream callback fill the next block and steps the block index.
 void FillStrmBuffer(NNSSndStrm *stream, s32 status) {

@@ -3,14 +3,9 @@
 #include "arm_fifo_messaging.h"
 #include "card_locks_init_and_backup_identify.h"
 #include "card_removal_handling.h"
-
-void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
-void OS_SpinWait(u32 a);
-void DC_FlushRange(const void *a, u32 b);
-void DC_InvalidateRange(void *startAddr, u32 nBytes);
-void DC_WaitWriteBufferEmpty(void);
-u32 OS_DisableInterrupts(void);
-u32 OS_RestoreInterrupts(u32 a);
+#include "processor_copy_and_fill_loops.h"
+#include "processor_interrupt_flags_and_halt.h"
+#include "cache_flush_and_invalidate.h"
 
 void OnFifoRecv(u32 tag, u32 data, u32 err) {
     CARDiCommon *common;
@@ -86,12 +81,12 @@ u32 RequestCardCommand(CARDiCommon *common, u32 reqType, s32 retryCount) {
 
 u32 ReadFromCache(RomStat *romStat) {
     CARDiCommon *common = &gAccessState;
-    u32 page = (u32) common->mSrc & -512;
+    u32 page = common->mSrc & -512;
     u32 size;
     u32 offset;
 
     if (page == romStat->mCachePage) {
-        offset = (u32) common->mSrc - page;
+        offset = common->mSrc - page;
         size = 512 - offset;
         if (size > common->mLen) {
             size = common->mLen;

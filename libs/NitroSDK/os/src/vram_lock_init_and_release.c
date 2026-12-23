@@ -1,9 +1,9 @@
 #include "vram_lock_init_and_release.h"
 #include "interrupt_and_copy_declarations.h"
+#include "leading_zero_bit_count.h"
 
 static u32 gVramLockedBanks;
 static u16 OSi_vramLockId[9];
-s32 OsCountZeroBits(u32 a);
 
 void OSi_InitVramExclusive(void) {
     s32 bankIndex;

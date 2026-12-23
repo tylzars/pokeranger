@@ -2,9 +2,9 @@
 #include "blocking_message_queue.h"
 #include "lock_word_and_bus_ownership.h"
 #include "interrupt_and_copy_declarations.h"
+#include "lock_id_and_cartridge_unlock.h"
 
 static u32 OSi_ConsoleTypeCache = -1;
-s32 OS_GetLockID(void);
 
 u32 OS_GetConsoleType(void) {
     u32 deviceType;
@@ -21,7 +21,7 @@ u32 OS_GetConsoleType(void) {
         } else {
             consoleType = deviceType | 0x80000000;
         }
-        OSi_ConsoleTypeCache = consoleType | ((OSSystemWork *) 0x027ffc00)->mMmemCheckerSub;
+        OSi_ConsoleTypeCache = consoleType | SYSTEM_WORK_PTR->mMmemCheckerSub;
     }
     return OSi_ConsoleTypeCache;
 }

@@ -6,11 +6,11 @@
 #include "card_locks_init_and_backup_identify.h"
 #include "dma_and_halfword_copy_and_fill.h"
 #include "dma_transfer_start_and_card_reboot.h"
+#include "processor_copy_and_fill_loops.h"
+#include "lock_id_and_cartridge_unlock.h"
 
-void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
 vu16 OSi_IsResetOccurred;
 static u16 OSi_IsInitReset;
-s32 OS_GetLockID(void);
 
 // Copies the 6-byte MAC address from the fixed system block into macAddress.
 void OS_GetMacAddress(void *macAddress) {

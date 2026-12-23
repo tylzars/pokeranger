@@ -2,12 +2,12 @@
 #include "sound_command_alarm_and_bank_data.h"
 #include "reentrant_thread_mutex.h"
 
-void OS_SpinWait(u32 a);
 static u32 sSndInitialized;
 #include "reentrant_thread_mutex.h"
 #include "blocking_message_queue.h"
 #include "arm_fifo_messaging.h"
 #include "interrupt_and_copy_declarations.h"
+#include "processor_interrupt_flags_and_halt.h"
 
 OSMutex sSndMutex;
 

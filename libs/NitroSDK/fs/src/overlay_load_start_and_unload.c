@@ -4,8 +4,10 @@
 #include "processor_copy_and_fill_loops.h"
 #include "file_open_read_and_seek.h"
 #include "global_object_destructor_registration.h"
-
-void IC_InvalidateRange(void *startAddr, u32 nBytes);
+#include "keyed_message_digest.h"
+#include "terminate_by_endless_halt.h"
+#include "Runtime/backward_decompress_and_autoload.h"
+#include "processor_interrupt_flags_and_halt.h"
 
 s32 FSi_GetOverlayBinarySize(FSOverlayInfo *info) {
     if (info->mCompressedSizeAndFlags.bytes[3] & 1) {
@@ -38,7 +40,7 @@ void FS_GetOverlayFileID(FSFileID *fileID, FSOverlayInfo *info) {
 
 u32 LoadOverlayInfoCore(FSOverlayInfo *info, u32 selector, u32 index, FSArchive *arc, u32 ovt9Offset, u32 ovt9Length,
                         u32 ovt7Offset, u32 ovt7Length) {
-    u32 file[17];
+    FSFile file;
     FSFileID id;
     u32 off;
     u32 v0;
@@ -55,32 +57,32 @@ u32 LoadOverlayInfoCore(FSOverlayInfo *info, u32 selector, u32 index, FSArchive 
     if (off >= v1) {
         return 0;
     }
-    InitFile((FSFile *) file);
-    if (OpenFileDirect((FSFile *) file, arc, v0 + off, v0 + v1, -1) == 0) {
+    InitFile(&file);
+    if (OpenFileDirect(&file, arc, v0 + off, v0 + v1, -1) == 0) {
         return 0;
     }
-    if (ReadFile((FSFile *) file, info, 0x20) != 0x20) {
-        FS_CloseFile((FSFile *) file);
+    if (ReadFile(&file, info, 0x20) != 0x20) {
+        FS_CloseFile(&file);
         return 0;
     }
-    FS_CloseFile((FSFile *) file);
+    FS_CloseFile(&file);
     info->mTarget = selector;
     FS_GetOverlayFileID(&id, info);
-    if (OpenFileFast((FSFile *) file, id) == 0) {
+    if (OpenFileFast(&file, id) == 0) {
         return 0;
     }
-    info->mFileOffset = ((FSFile *) file)->mProp.w.mUnk_04;
-    info->mFileLength = ((FSFile *) file)->mProp.w.mUnk_08 - ((FSFile *) file)->mProp.w.mUnk_04;
-    FS_CloseFile((FSFile *) file);
+    info->mFileOffset = file.mProp.w.mUnk_04;
+    info->mFileLength = file.mProp.w.mUnk_08 - file.mProp.w.mUnk_04;
+    FS_CloseFile(&file);
     return 1;
 }
 
 u32 LoadOverlayInfo(FSOverlayInfo *info, u32 selector, u32 index) {
-    u32 file[17];
+    FSFile file;
     FSFileID id;
     OverlayTableImage *table;
-    const CARDRomRegion *ovt9Region = &((OSSystemWork *) 0x027ffc00)->mRomHeader.mHead.mOverlayTable0;
-    const CARDRomRegion *ovt7Region = &((OSSystemWork *) 0x027ffc00)->mRomHeader.mHead.mOverlayTable1;
+    const CARDRomRegion *ovt9Region = &SYSTEM_WORK_PTR->mRomHeader.mHead.mOverlayTable0;
+    const CARDRomRegion *ovt7Region = &SYSTEM_WORK_PTR->mRomHeader.mHead.mOverlayTable1;
 
     if (selector == 0) {
         table = &fsi_ovt9;
@@ -93,48 +95,43 @@ u32 LoadOverlayInfo(FSOverlayInfo *info, u32 selector, u32 index) {
         }
         MI_CpuCopy8((u8 *) table->mData + (index << 5), info, 0x20);
         info->mTarget = selector;
-        InitFile((FSFile *) file);
+        InitFile(&file);
         FS_GetOverlayFileID(&id, info);
-        if (OpenFileFast((FSFile *) file, id) == 0) {
+        if (OpenFileFast(&file, id) == 0) {
             return 0;
         }
-        info->mFileOffset = ((FSFile *) file)->mProp.w.mUnk_04;
-        info->mFileLength = ((FSFile *) file)->mProp.w.mUnk_08 - ((FSFile *) file)->mProp.w.mUnk_04;
-        FS_CloseFile((FSFile *) file);
+        info->mFileOffset = file.mProp.w.mUnk_04;
+        info->mFileLength = file.mProp.w.mUnk_08 - file.mProp.w.mUnk_04;
+        FS_CloseFile(&file);
         return 1;
     } else {
-        return LoadOverlayInfoCore(info, selector, index, &fsi_arc_rom, (u32) ovt9Region->mOffset, ovt9Region->mLength,
-                                   (u32) ovt7Region->mOffset, ovt7Region->mLength);
+        return LoadOverlayInfoCore(info, selector, index, &fsi_arc_rom, ovt9Region->mOffset, ovt9Region->mLength,
+                                   ovt7Region->mOffset, ovt7Region->mLength);
     }
 }
 
 u32 LoadOverlayImage(FSOverlayInfo *info) {
     FSFileID fileId;
-    u32 file[17];
+    FSFile file;
     s32 binarySize;
 
-    InitFile((FSFile *) file);
+    InitFile(&file);
     FS_GetOverlayFileID(&fileId, info);
-    if (OpenFileFast((FSFile *) file, fileId) == 0) {
+    if (OpenFileFast(&file, fileId) == 0) {
         return 0;
     }
     binarySize = FSi_GetOverlayBinarySize(info);
     FS_ClearOverlayImage(info);
-    if (binarySize != ReadFile((FSFile *) file, info->mRamAddress, binarySize)) {
-        FS_CloseFile((FSFile *) file);
+    if (binarySize != ReadFile(&file, info->mRamAddress, binarySize)) {
+        FS_CloseFile(&file);
         return 0;
     }
-    FS_CloseFile((FSFile *) file);
+    FS_CloseFile(&file);
     return 1;
 }
 
-void DGT_Hash2CalcHmac(u8 *digest, const u8 *binPtr, u32 binLen, const u8 *keyPtr, s32 keyLen);
-void OS_Terminate(void);
 extern OverlayDigest SDK_OVERLAY_DIGEST_END;
 extern OverlayDigest gOverlayDigests[];
-void MIi_UncompressBackward(u8 *a);
-u32 OS_RestoreInterrupts(u32 a);
-u32 OS_DisableInterrupts(void);
 
 static const u8 gOverlayDigestKey[0x40] = {0x21, 0x06, 0xc0, 0xde, 0xba, 0x98, 0xce, 0x3f, 0xa6, 0x92, 0xe3, 0x9d, 0x46,
                                            0xf2, 0xed, 0x01, 0x76, 0xe3, 0xcc, 0x08, 0x56, 0x23, 0x63, 0xfa, 0xca, 0xd4,
@@ -172,7 +169,7 @@ void FS_StartOverlay(FSOverlayInfo *info) {
     void (**initEnd)(void);
 
     binarySize = FSi_GetOverlayBinarySize(info);
-    if (((OSSystemWork *) 0x027ffc00)->mWmBootBuf.mBootType == 2) {
+    if (SYSTEM_WORK_PTR->mWmBootBuf.mBootType == 2) {
         isValid = 0;
         if (info->mCompressedSizeAndFlags.bytes[3] & 2) {
             if (info->mId < (&SDK_OVERLAY_DIGEST_END - gOverlayDigests)) {

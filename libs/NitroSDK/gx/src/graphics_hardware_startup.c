@@ -3,9 +3,8 @@
 #include "display_mode_and_brightness.h"
 #include "vram_bank_assign_reset_and_disable.h"
 #include "terminate_by_endless_halt.h"
-
-s32 OS_GetLockID(void);
-void FillWords(u32 data, void *destp, u32 size);
+#include "processor_copy_and_fill_loops.h"
+#include "lock_id_and_cartridge_unlock.h"
 
 void GX_InitGXState(void) {
     gVramBankMasks.mLcdc = 0;

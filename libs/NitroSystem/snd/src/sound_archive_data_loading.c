@@ -12,6 +12,7 @@
 #include "interrupt_and_copy_declarations.h"
 #include "frame_heap_create_allocate_and_free.h"
 #include "linked_list_add_remove_and_walk.h"
+#include "cache_flush_and_invalidate.h"
 
 BOOL NNS_SndArcLoadGroup(s32 groupNo, NNSSndHeap *heap) {
     return NNSi_SndArcLoadGroup(groupNo, heap) == 0;
@@ -28,8 +29,6 @@ BOOL ArcLoadSeqArc(s32 seqArcNo, NNSSndHeap *heap) {
 BOOL ArcLoadBank(s32 bankNo, NNSSndHeap *heap) {
     return NNSi_SndArcLoadBank(bankNo, 255, heap, 1, 0) == 0;
 }
-
-void DC_StoreRange(const void *startAddr, u32 nBytes);
 
 NNSSndArcLoadResult NNSi_SndArcLoadGroup(s32 groupNo, NNSSndHeap *heap) {
     NNSSndArcGroupInfo *info;

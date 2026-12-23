@@ -204,8 +204,8 @@ void InitCommon(void) {
     common->mCmd = &gCardCommandBlock;
     MIi_CpuClearFast(zero, &gCardCommandBlock, 0x40);
     DC_FlushRange(&gCardCommandBlock, 0x40);
-    if (((OSSystemWork *) 0x027ffc00)->mWmBootBuf.mBootType != 2) {
-        MI_CpuCopy8((void *) 0x027ffe00, (void *) 0x027ffa80, 0x160);
+    if (SYSTEM_WORK_PTR->mWmBootBuf.mBootType != 2) {
+        MI_CpuCopy8(&SYSTEM_WORK_PTR->mRomHeader, HW_CARD_ROM_HEADER, 0x160);
     }
     common->mLockQueue = 0;
     common->mBusyQ = 0;
@@ -214,7 +214,7 @@ void InitCommon(void) {
                  common->mPriority);
     OS_WakeupThreadDirect(&common->mThread);
     PXI_SetFifoRecvCallback(11, (void (*)(u32 zero, u32 b)) OnFifoRecv);
-    if (((OSSystemWork *) 0x027ffc00)->mWmBootBuf.mBootType != 2) {
+    if (SYSTEM_WORK_PTR->mWmBootBuf.mBootType != 2) {
         EnableCard(1);
     }
 }

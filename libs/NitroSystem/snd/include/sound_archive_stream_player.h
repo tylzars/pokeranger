@@ -112,7 +112,7 @@ void RemoveCommandByPlayer(NNSFndList *commandList, NNSSndStrmPlayer *player);
 void ExecLoadCommand(LoadCommand *command);
 void SwitchToNextStrm(NNSSndStrmPlayer *player);
 void QueueLoadCommand(s32 status, s32 channelCount, void **buffers, s32 length, s32 format, NNSSndStrmPlayer *player);
-void StrmBufferDisposeCallback(s32 memory, s32 size, NNSSndStrmPlayer *player);
+void StrmBufferDisposeCallback(void *memory, s32 size, NNSSndStrmPlayer *player);
 LoadCommand *PopLoadCommand(NNSFndList *list);
 LoadCommand *AllocLoadCommand(void);
 void StartStrmThread(StrmThread *worker, u32 priority);

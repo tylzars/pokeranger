@@ -3,6 +3,7 @@
 #include "touch_panel_calibration_and_sampling.h"
 #include "terminate_by_endless_halt.h"
 #include "processor_fifo_link_init.h"
+#include "console_type_detection.h"
 
 static u16 gTouchPanelInitialized;
 
@@ -30,9 +31,9 @@ void TPi_TpCallback(u32 tag, u32 data, u32 err) {
         if (gTouchPanelState.mSampleIndex >= gTouchPanelState.mBufferSize) {
             gTouchPanelState.mSampleIndex = 0;
         }
-        touchData.halfs[0] = *(u16 *) 0x027fffaa;
+        touchData.halfs[0] = SYSTEM_WORK_PTR->mTouchPanel[0];
         i = &gTouchPanelState.mSamplingBuffer[gTouchPanelState.mSampleIndex];
-        touchData.halfs[1] = *(u16 *) 0x027fffac;
+        touchData.halfs[1] = SYSTEM_WORK_PTR->mTouchPanel[1];
         i->mX = touchData.e.mX;
         i->mY = touchData.e.mY;
         i->mTouch = (u8) touchData.e.mTouch;
@@ -49,8 +50,8 @@ void TPi_TpCallback(u32 tag, u32 data, u32 err) {
         case 0:
             switch (command) {
                 case 0:
-                    bufferedData.halfs[0] = *(u16 *) 0x027fffaa;
-                    bufferedData.halfs[1] = *(u16 *) 0x027fffac;
+                    bufferedData.halfs[0] = SYSTEM_WORK_PTR->mTouchPanel[0];
+                    bufferedData.halfs[1] = SYSTEM_WORK_PTR->mTouchPanel[1];
                     gTouchPanelState.mUnk_32 = 0;
                     gTouchPanelState.mX = bufferedData.e.mX;
                     gTouchPanelState.mY = bufferedData.e.mY;

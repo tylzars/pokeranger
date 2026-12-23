@@ -6,7 +6,7 @@
 void InitFile(FSFile *file) {
     file->mLink.mPrev = 0;
     file->mLink.mNext = file->mLink.mPrev;
-    *(u16 *) &file->mQueue = 0;
+    file->mQueue = 0;
     file->mArc = 0;
     file->mCommand = 14;
     file->mStat = 0;
@@ -64,10 +64,10 @@ u32 FindPath(FSFile *file, const u8 *path, void *result, void *dir) {
 
 s32 ReadFileCore(FSFile *file, void *dst, s32 len, u32 isAsync) {
     s32 requestedLen = len;
-    u32 startPos = file->mPosition;
-    u32 endPos = file->mProp.p.mUnk_08;
-    file->mArg.w.mUnk_00 = (u32) dst;
-    if (len > (s32) (endPos - startPos)) {
+    s32 startPos = file->mPosition;
+    s32 endPos = file->mProp.p.mUnk_08;
+    file->mArg.p.mUnk_00 = dst;
+    if (len > endPos - startPos) {
         len = endPos - startPos;
     }
     if (len < 0) {
@@ -90,10 +90,10 @@ s32 ReadFileCore(FSFile *file, void *dst, s32 len, u32 isAsync) {
 }
 
 u32 ConvertPathToFileID(FSFileID *fileId, const u8 *path) {
-    u32 file[17];
+    FSFile file;
 
-    InitFile((FSFile *) file);
-    return FindPath((FSFile *) file, path, fileId, 0) != 0;
+    InitFile(&file);
+    return FindPath(&file, path, fileId, 0) != 0;
 }
 
 u32 OpenFileDirect(FSFile *file, FSArchive *arc, u32 start, u32 end, u32 fileId) {
@@ -157,11 +157,11 @@ u32 FS_WaitAsync(FSFile *file) {
         if (needsRun) {
             file->mStat |= FILE_STATUS_BIT_SYNC;
             do {
-                SleepThread((u16 *) &file->mQueue);
+                SleepThread(&file->mQueue);
             } while ((file->mStat & FILE_STATUS_BIT_STARTED) == 0);
         } else {
             do {
-                SleepThread((u16 *) &file->mQueue);
+                SleepThread(&file->mQueue);
             } while (((file->mStat & FILE_STATUS_BIT_BUSY) ? 1 : 0) != 0);
         }
     }
@@ -180,7 +180,7 @@ void CancelFile(FSFile *file) {
     isBusy = (file->mStat & 1) != 0;
     if (isBusy != 0) {
         file->mStat |= 2;
-        *(u32 *) ((u8 *) file->mArc + 0x10) |= 0x20;
+        file->mArc->mFlag |= 0x20;
     }
     OS_RestoreInterrupts(enabled);
 }
@@ -192,7 +192,7 @@ s32 ReadFile(FSFile *file, void *buffer, s32 length) {
 u32 SeekFile(FSFile *file, s32 offset, s32 mode) {
     switch (mode) {
         case 0:
-            offset += (s32) file->mProp.p.mUnk_04;
+            offset += file->mProp.p.mUnk_04;
             break;
         case 1:
             offset += file->mPosition;
@@ -203,8 +203,8 @@ u32 SeekFile(FSFile *file, s32 offset, s32 mode) {
         default:
             return 0;
     }
-    if (offset < (s32) file->mProp.p.mUnk_04) {
-        offset = (s32) file->mProp.p.mUnk_04;
+    if (offset < file->mProp.p.mUnk_04) {
+        offset = file->mProp.p.mUnk_04;
     }
     if (offset > file->mProp.p.mUnk_08) {
         offset = file->mProp.p.mUnk_08;

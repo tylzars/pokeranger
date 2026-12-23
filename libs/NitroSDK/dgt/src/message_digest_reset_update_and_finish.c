@@ -1,5 +1,6 @@
 #include "message_digest_reset_update_and_finish.h"
 #include "digest_hash_block.h"
+#include "processor_copy_and_fill_loops.h"
 
 void DGT_Hash2Reset(DGTHash2Context *ctx) {
     ctx->mWords[0] = 0x67452301u;
@@ -12,13 +13,11 @@ void DGT_Hash2Reset(DGTHash2Context *ctx) {
     ctx->mBufferLen = 0x0u;
 }
 
-void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
-void FillWords(u32 data, void *destp, u32 size);
 static void (*gHash2BlockFunc)(DGTHash2Context *ctx, const void *block, u32 size) = DGTi_hash2_arm4_small;
 
 void DGT_Hash2SetSource(DGTHash2Context *ctx, const u8 *input, u32 length) {
     u8 *buf;
-    u32 chunkLen;
+    s32 chunkLen;
     u32 total;
     u32 prev;
 
@@ -59,7 +58,7 @@ void DGT_Hash2SetSource(DGTHash2Context *ctx, const u8 *input, u32 length) {
                 input += 0x40;
                 gHash2BlockFunc(ctx, buf, 0x40);
                 chunkLen -= 0x40;
-            } while ((s32) chunkLen > 0);
+            } while (chunkLen > 0);
         }
     }
     ctx->mBufferLen = length;
@@ -71,14 +70,14 @@ void DGT_Hash2SetSource(DGTHash2Context *ctx, const u8 *input, u32 length) {
 void Hash2GetDigest(DGTHash2Context *ctx, u8 *digest, ...) {
     u32 *words;
     u8 *buf;
-    u32 len;
+    s32 len;
     s32 i;
     u32 value;
     volatile u32 zero;
 
     len = ctx->mBufferLen;
     words = (u32 *) ctx->mMessageBlock;
-    i = (s32) len >> 2;
+    i = len >> 2;
     if ((len & 3) == 0) {
         words[i] = 0;
     }

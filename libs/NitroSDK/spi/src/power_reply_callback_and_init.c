@@ -32,7 +32,7 @@ void InitPower(void) {
         PMi_RegisterBuffer[i].mFlag = 0;
     }
     InitMutex(&gPowerMutex);
-    PMi_LCDCount = ((OSSystemWork *) 0x027ffc00)->mVblankCount;
+    PMi_LCDCount = SYSTEM_WORK_PTR->mVblankCount;
 }
 
 // Receive handler of the tag-8 channel. An error finishes the command with 2. Replies 0x70-0x73 store their byte

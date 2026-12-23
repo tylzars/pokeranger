@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "lock_id_and_cartridge_unlock.h"
 #include "Memory/initialize_class_and_arena_heap.h"
 #include "console_type_detection.h"
 #include "real_time_clock_requests.h"
@@ -17,10 +18,6 @@ struct CallQueue;
 class TextureVramMgr;
 class FileSystem;
 class Microphone;
-
-extern "C" {
-u32 OS_GetLockID();
-}
 
 extern CallQueue *gCallQueue;
 

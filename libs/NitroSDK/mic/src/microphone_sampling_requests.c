@@ -3,6 +3,7 @@
 #include "microphone_result_store_callback.h"
 #include "processor_fifo_link_init.h"
 #include "interrupt_and_copy_declarations.h"
+#include "microphone_request_wait.h"
 
 static u16 micInitialized;
 
@@ -18,11 +19,9 @@ void MIC_Init(void) {
     InitFifoLink();
     while (PXI_IsCallbackReady(9, 1) == 0) {
     }
-    ((OSSystemWork *) 0x027ffc00)->mMicLastAddress = 0;
+    SYSTEM_WORK_PTR->mMicLastAddress = 0;
     PXI_SetFifoRecvCallback(9, (void (*)(u32 a, u32 b))MicCommonCallback);
 }
-
-void WaitMicRequestDone(void);
 
 s32 StartMicSample(s32 samplingType, void *dstBuf, void (*callback)(u32, u32), u32 callbackArg) {
     u32 typeCode;
@@ -122,7 +121,7 @@ void MicCommonCallback(u32 tag, u32 data, u32 err) {
     }
     if (command == 0x40) {
         if (micWork.mDstBuf != 0) {
-            *micWork.mDstBuf = ((OSSystemWork *) 0x027ffc00)->mMicSamplingData;
+            *micWork.mDstBuf = SYSTEM_WORK_PTR->mMicSamplingData;
         }
     }
     if (micWork.mLock != 0) {

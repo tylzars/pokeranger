@@ -4,8 +4,6 @@
 #include "interrupt_and_copy_declarations.h"
 #include "processor_copy_and_fill_loops.h"
 
-void DC_StoreRange(const void *startAddr, u32 nBytes);
-
 s32 MeasureChannel(WirelessMessageCallback callback, u16 b, u16 c, u16 channel, u16 e) {
     WMArm9Buf *work;
     u16 *request;
@@ -17,7 +15,7 @@ s32 MeasureChannel(WirelessMessageCallback callback, u16 b, u16 c, u16 channel, 
         return result;
     }
     WMi_SetCallbackTable(30, (void (*)(void *)) callback);
-    request = (u16 *) work->mRequestArea;
+    request = work->mRequestArea;
     request[0] = 30;
     request[1] = b;
     request[2] = c;
@@ -103,7 +101,7 @@ s32 SetMPDataToPortEx(WirelessMessageCallback callback, void *b, void *data, u16
         return 7;
     }
     DC_InvalidateRange(&status->mUnk_50, 2);
-    if ((u32) data == status->mUnk_50) {
+    if (data == status->mUnk_50) {
         return 6;
     }
     if (size + (v7 != 0 ? 4 : 2) > v6) {

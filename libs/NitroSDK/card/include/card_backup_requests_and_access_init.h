@@ -32,7 +32,7 @@ typedef struct CARDiCommon {
     /* 010 */ u16 mLockQueue;
     /* 012 */ u8 mUnk_012[2];
     /* 014 */ u32 mLockTarget;
-    /* 018 */ u8 *mSrc;
+    /* 018 */ u32 mSrc;
     /* 01c */ u8 *mDst;
     /* 020 */ u32 mLen;
     /* 024 */ u32 mDma;
@@ -59,7 +59,7 @@ typedef struct CARDiCommon {
 #define ROM_CARD_LAST_DMA_CHANNEL 3
 
 typedef struct RomStat {
-    /* 00 */ s32 mReadFunc;
+    /* 00 */ void (*mReadFunc)(struct RomStat *);
     /* 04 */ s32 mCtrl;
     /* 08 */ u32 mCachePage;
     /* 0c */ u8 mUnk_0c[0x14];

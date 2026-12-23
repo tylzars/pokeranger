@@ -5,8 +5,7 @@
 #include "linked_list_add_remove_and_walk.h"
 #include "sound_command_requests.h"
 #include "sound_archive_open_and_lookup.h"
-
-void DC_StoreRange(const void *startAddr, u32 nBytes);
+#include "cache_flush_and_invalidate.h"
 
 NNSSndHeap *NNS_SndHeapCreate(void *startAddress, u32 size) {
     NNSSndHeap *heap;

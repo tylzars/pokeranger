@@ -69,7 +69,8 @@ struct FSFile {
     /* 0c */ volatile u32 mStat;
     /* 10 */ u32 mCommand;
     /* 14 */ s32 mError;
-    /* 18 */ u32 mQueue;
+    /* 18 */ u16 mQueue;
+    /* 1a */ u16 mUnk_1a;
     /* 1c */ FileCommandData mProp;
     union {
         /* 28 */ u32 mPosition;

@@ -1,9 +1,7 @@
 #include "memory_arena_bounds_and_init.h"
 #include "console_type_detection.h"
 #include "interrupt_callbacks_and_enable_mask.h"
-
-void OS_SetProtectionRegion1(u32 a);
-void OS_SetProtectionRegion2(u32 a);
+#include "exception_handler_and_memory_protection.h"
 
 u32 OSi_MainExArenaEnabled;
 u32 OSi_Initialized;

@@ -16,7 +16,7 @@ typedef struct WMStatus {
     /* 40 */ u8 mUnk_40[6];
     /* 46 */ u16 mUnk_46;
     /* 48 */ u8 mUnk_48[8];
-    /* 50 */ u32 mUnk_50;
+    /* 50 */ void *mUnk_50;
     /* 54 */ u8 mUnk_54[0x1e];
     /* 72 */ u16 mUnk_72;
     /* 74 */ u8 mUnk_74[8];
@@ -57,7 +57,7 @@ typedef struct WMStatus {
 typedef void (*WirelessPortCallback)(void *portMessage);
 
 typedef struct WMArm9Buf {
-    /* 000 */ void *mWM7;
+    /* 000 */ u8 *mWM7;
     /* 004 */ WMStatus *mStatusArea;
     /* 008 */ u32 mIndBuf;
     // Set once at initialization, after mStatusArea; only used to place mMessageArea.

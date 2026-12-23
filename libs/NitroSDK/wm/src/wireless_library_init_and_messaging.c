@@ -8,6 +8,7 @@
 #include "processor_fifo_link_init.h"
 #include "cache_flush_and_invalidate.h"
 #include "terminate_by_endless_halt.h"
+#include "processor_copy_and_fill_loops.h"
 
 static u32 tgid_bak = 0x10000;
 static u16 wmInitialized;
@@ -71,8 +72,6 @@ s32 WM_Init(void *wmSysBuf, u16 dmaNo) {
     return result;
 }
 
-void DC_StoreRange(const void *startAddr, u32 nBytes);
-
 s32 InitWirelessCore(WMArm9Buf *wmSysBuf, u16 dmaNo, u32 size) {
     s32 port;
     s32 slot;
@@ -103,7 +102,7 @@ s32 InitWirelessCore(WMArm9Buf *wmSysBuf, u16 dmaNo, u32 size) {
     MI_DmaFill32(dmaNo, wmSysBuf, 0, size);
     wm9buf = wmSysBuf;
     wmSysBuf->mWM7 = (u8 *) wmSysBuf + 0x200;
-    wm9buf->mStatusArea = (WMStatus *) ((u8 *) wm9buf->mWM7 + 0x300);
+    wm9buf->mStatusArea = (WMStatus *) (wm9buf->mWM7 + 0x300);
     wm9buf->mRequestArea = (u8 *) wm9buf->mStatusArea + 0x800;
     wm9buf->mMessageArea = (WirelessMessage *) ((u8 *) wm9buf->mRequestArea + 0x100);
     WmClearFifoRecvFlag();
@@ -217,7 +216,7 @@ s32 WMi_CheckStateEx(s32 paramNum, ...) {
         return result;
     }
     DC_InvalidateRange(wm9buf->mStatusArea, 2);
-    state = *((u16 *) wm9buf->mStatusArea);
+    state = wm9buf->mStatusArea->mState;
     args = (char *) (((u32) (&paramNum) & ~3) + 4);
     result = 3;
     if (paramNum == 0) {
@@ -232,8 +231,6 @@ s32 WMi_CheckStateEx(s32 paramNum, ...) {
 done:
     return result;
 }
-
-void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
 
 void ReceiveWirelessFifo(u32 tag, WirelessMessage *message, s32 error) {
     void (*callback)(void *tag);
@@ -300,8 +297,8 @@ void ReceiveWirelessFifo(u32 tag, WirelessMessage *message, s32 error) {
         }
         if (message->mCommand == 8 || message->mCommand == 12) {
             if (message->mCommand == 8) {
-                peerBytes = (u8 *) message + 10;
-                ssid = (u8 *) message + 20;
+                peerBytes = message->mMacAddress;
+                ssid = message->mPeerBytes;
                 state = message->mReplyState;
                 aid = message->mLength;
                 i = 0;
@@ -310,7 +307,7 @@ void ReceiveWirelessFifo(u32 tag, WirelessMessage *message, s32 error) {
                 state = message->mReplyState;
                 i = message->mLength;
                 ssid = (u8 *) aid;
-                peerBytes = (u8 *) message + 10;
+                peerBytes = message->mMacAddress;
             }
             if (state == 7 || state == 9) {
                 gWirelessPortEvent.mCommand = 0x82;

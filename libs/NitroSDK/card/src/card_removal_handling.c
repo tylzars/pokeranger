@@ -3,6 +3,7 @@
 #include "processor_fifo_link_init.h"
 #include "terminate_by_endless_halt.h"
 #include "power_management_commands.h"
+#include "main/bios_calls.h"
 
 static CARDPulledOutCallback gRemovalCallback;
 static u32 gRemovalSeen;
@@ -35,10 +36,8 @@ void CARDi_PulledOutCallback(u32 tag, u32 data) {
     }
 }
 
-void WaitByLoop(s32 a);
-
 void CARD_TerminateForPulledOut(void) {
-    if (((s32) (*HW_BUTTON_XY_BUF & PAD_DETECT_FOLD_MASK)) >> 15 != 0) {
+    if ((*HW_BUTTON_XY_BUF & PAD_DETECT_FOLD_MASK) >> 15 != 0) {
         PM_ForceToPowerOff();
     }
     CARDi_SendtoPxi(1, 1);

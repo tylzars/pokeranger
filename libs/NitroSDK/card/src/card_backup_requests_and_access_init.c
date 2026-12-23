@@ -9,8 +9,6 @@
 #include "interrupt_and_copy_declarations.h"
 #include "cache_flush_and_invalidate.h"
 
-void DC_WaitWriteBufferEmpty(void);
-
 s32 gCardRomBase __attribute__((aligned(32)));
 RomStat gCardRomStat __attribute__((aligned(32)));
 
@@ -20,13 +18,13 @@ void InitCardAccess(void) {
         return;
     }
     common->mFlag = 1;
-    common->mSrc = common->mDst = (u8 *) (common->mLen = 0);
+    common->mSrc = (u32) (common->mDst = (u8 *) (common->mLen = 0));
     common->mDma = -1;
     common->mCallback = 0;
     common->mCallbackArg = 0;
     gCardRomBase = 0;
     InitCommon();
-    gCardRomStat.mReadFunc = (s32) GetCardReadFunc();
+    gCardRomStat.mReadFunc = GetCardReadFunc();
     CARD_InitPulledOutCallback();
 }
 
@@ -56,7 +54,7 @@ void RunCardBackupRequest(void *arg) {
     reqMode = common->mReqMode;
     reqRetry = common->mReqRetry;
     KeepStringReferenced(BuildInfo.mBackup);
-    pageBuf = (u8 *) common + 0x100;
+    pageBuf = common->mBackupCachePageBuf;
     maxLength = 0x100;
     secondReqType = 9;
     secondReqRetry = 1;
@@ -71,11 +69,11 @@ void RunCardBackupRequest(void *arg) {
             common->mCmd->mUnk_0c = (u8 *) common->mSrc;
             common->mCmd->mUnk_10 = pageBuf;
         } else {
-            MI_CpuCopy8((void *) common->mSrc, (u8 *) common + 0x100, i);
+            MI_CpuCopy8((void *) common->mSrc, common->mBackupCachePageBuf, i);
             DC_FlushRange(common->mBackupCachePageBuf, i);
             DC_WaitWriteBufferEmpty();
             common->mCmd->mUnk_0c = pageBuf;
-            common->mCmd->mUnk_10 = (u8 *) common->mDst;
+            common->mCmd->mUnk_10 = common->mDst;
         }
         if (RequestCardCommand(common, reqType, reqRetry) == 0) {
             break;
@@ -85,7 +83,7 @@ void RunCardBackupRequest(void *arg) {
                 break;
             }
         } else if (reqMode == 0) {
-            MI_CpuCopy8(common->mBackupCachePageBuf, (void *) common->mDst, i);
+            MI_CpuCopy8(common->mBackupCachePageBuf, common->mDst, i);
         }
         common->mSrc += (s32) i;
         common->mDst += i;
@@ -119,7 +117,7 @@ u32 StartCardBackupRequest(u32 src, u32 dst, u32 size, void (*callback)(void *),
     common->mCallback = callback;
     common->mCallbackArg = callbackArg;
     OS_RestoreInterrupts(enabled);
-    common->mSrc = (u8 *) src;
+    common->mSrc = src;
     common->mDst = (u8 *) dst;
     common->mLen = size;
     common->mReqType = reqType;

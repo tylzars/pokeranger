@@ -1,6 +1,7 @@
 #include "arm_fifo_messaging.h"
 #include "interrupt_callbacks_and_enable_mask.h"
 #include "interrupt_and_copy_declarations.h"
+#include "console_type_detection.h"
 
 static u16 FifoCtrlInit;
 
@@ -12,7 +13,7 @@ void PXI_InitFifo(void) {
     s32 pollsRemaining;
     u32 k;
     s32 j;
-    OSSystemWork *systemWork = (OSSystemWork *) 0x027ffc00;
+    OSSystemWork *systemWork = SYSTEM_WORK_PTR;
 
     enabled = OS_DisableInterrupts();
     if (FifoCtrlInit == 0) {
@@ -48,7 +49,7 @@ void PXI_InitFifo(void) {
 
 void PXI_SetFifoRecvCallback(s32 fifotag, void (*callback)(u32 fifotag, u32 callback)) {
     u32 enabled = OS_DisableInterrupts();
-    OSSystemWork *systemWork = (OSSystemWork *) 0x027ffc00;
+    OSSystemWork *systemWork = SYSTEM_WORK_PTR;
 
     FifoRecvCallbackTable[fifotag] = (void (*)(u32, u32, u32)) callback;
     if (callback != 0) {

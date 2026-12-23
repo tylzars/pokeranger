@@ -28,12 +28,12 @@ u32 FSi_GetPackedName(const u8 *name, s32 nameLen) {
 }
 
 s32 ReadMemCallback(FSArchive *archive, void *dst, u32 pos, u32 size) {
-    MI_CpuCopy8((const void *) (archive->mBase + pos), dst, size);
+    MI_CpuCopy8(archive->mBase + pos, dst, size);
     return ARCHIVE_COMMAND_RESULT_SUCCESS;
 }
 
 s32 WriteMemCallback(FSArchive *archive, const void *src, u32 pos, u32 size) {
-    MI_CpuCopy8(src, (void *) (archive->mBase + pos), size);
+    MI_CpuCopy8(src, archive->mBase + pos, size);
     return ARCHIVE_COMMAND_RESULT_SUCCESS;
 }
 
@@ -45,7 +45,7 @@ s32 FSi_ReadMemoryCore(FSArchive *archive, void *dst, u32 pos, u32 size) {
 FSFile *NextCommand(FSArchive *archive) {
     FSFile *file;
     FSFile *nextFile;
-    u32 tempFile[17];
+    FSFile tempFile;
     u32 enabled;
     u32 isFirstRun;
 
@@ -83,7 +83,7 @@ FSFile *NextCommand(FSArchive *archive) {
             enabled = OS_DisableInterrupts();
             file->mStat |= FILE_STAT_STARTED;
             if ((file->mStat & FILE_STAT_SYNC) ? 1 : 0) {
-                WakeupThread((u16 *) &file->mQueue);
+                WakeupThread(&file->mQueue);
                 OS_RestoreInterrupts(enabled);
                 return NULL;
             }
@@ -94,9 +94,9 @@ FSFile *NextCommand(FSArchive *archive) {
     if (archive->mFlag & ARCHIVE_FLAG_RUNNING) {
         archive->mFlag &= ~ARCHIVE_FLAG_RUNNING;
         if (archive->mProcFlag & 0x400) {
-            InitFile((FSFile *) tempFile);
-            ((FSFile *) tempFile)->mArc = archive;
-            archive->mProc((FSFile *) tempFile, ARCHIVE_COMMAND_STOP_RUN);
+            InitFile(&tempFile);
+            tempFile.mArc = archive;
+            archive->mProc(&tempFile, ARCHIVE_COMMAND_STOP_RUN);
         }
     }
     if (archive->mFlag & FS_ARCHIVE_STOP_REQUESTED) {
@@ -122,7 +122,7 @@ void FSi_ExecuteAsyncCommand(FSFile *file) {
         savedInterrupts = OS_DisableInterrupts();
         file->mStat |= FILE_STATUS_BIT_STARTED;
         if (((file->mStat & FILE_STATUS_BIT_SYNC) ? 1 : 0) != 0) {
-            WakeupThread((u16 *) &file->mQueue);
+            WakeupThread(&file->mQueue);
             OS_RestoreInterrupts(savedInterrupts);
             return;
         }
@@ -210,7 +210,7 @@ u32 SendArchiveCommand(FSFile *file, u32 command) {
             return 1;
         }
         do {
-            SleepThread((u16 *) &file->mQueue);
+            SleepThread(&file->mQueue);
         } while ((file->mStat & 0x40) == 0);
         OS_RestoreInterrupts(enabled);
     }

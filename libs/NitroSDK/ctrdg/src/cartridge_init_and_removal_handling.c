@@ -7,9 +7,8 @@
 #include "cache_flush_and_invalidate.h"
 #include "processor_fifo_link_init.h"
 #include "terminate_by_endless_halt.h"
-
-void DC_FlushAll(void);
-void WaitByLoop(s32 a);
+#include "main/bios_calls.h"
+#include "lock_id_and_cartridge_unlock.h"
 
 static s32 gCartridgeInfoLoaded;
 u16 CTRDGi_Work[2];
@@ -62,7 +61,7 @@ void InitModuleInfo(void) {
     CTRDGi_RestoreAccessCycle(&savedCycle);
     CTRDGi_UnlockByProcessor(CTRDGi_Work[1], &lock);
     headerBuffer = &gCartridgeHeaderBuffer;
-    moduleInfo = &((OSSystemWork *) 0x027ffc00)->mCartridgeModuleInfo;
+    moduleInfo = &SYSTEM_WORK_PTR->mCartridgeModuleInfo;
     moduleInfo->mIdHalfword = headerBuffer->mIdHalfword;
     for (i = 0; i < 3; i++) {
         moduleInfo->mExLsiId[i] = headerBuffer->mExLsiId[i];
@@ -103,9 +102,6 @@ void PulledOutCallback(u32 tag, u32 data) {
         OS_Terminate();
     }
 }
-
-s32 OS_GetLockID(void);
-void CpuSet(void *a, void *b, u32 c);
 
 s32 (*gCartridgePulledOutCallback)(void);
 

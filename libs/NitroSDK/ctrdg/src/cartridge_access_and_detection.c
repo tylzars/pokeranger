@@ -6,6 +6,8 @@
 #include "dma_and_halfword_copy_and_fill.h"
 #include "cpu_copy_fill.h"
 #include "cache_flush_and_invalidate.h"
+#include "main/bios_calls.h"
+#include "lock_id_and_cartridge_unlock.h"
 
 s32 IsAgbCartridgeExisting(void) {
     if (CTRDG_IsExisting() != 0) {
@@ -19,7 +21,7 @@ s32 IsAgbCartridgeExisting(void) {
 BOOL CTRDGi_IsAgbCartridgeAtInit(void) {
     CTRDGModuleInfo *moduleInfo;
 
-    moduleInfo = &((OSSystemWork *) 0x027ffc00)->mCartridgeModuleInfo;
+    moduleInfo = &SYSTEM_WORK_PTR->mCartridgeModuleInfo;
     return moduleInfo->mIsAgbCartridge;
 }
 
@@ -38,7 +40,7 @@ u32 ReadAgbIdWord(void) {
     CTRDGModuleInfo *moduleInfo;
 
     idWord = 0;
-    moduleInfo = &((OSSystemWork *) 0x027ffc00)->mCartridgeModuleInfo;
+    moduleInfo = &SYSTEM_WORK_PTR->mCartridgeModuleInfo;
     if (CTRDGi_IsAgbCartridgeAtInit() != 0) {
         idWord = moduleInfo->mIdWord;
     }
@@ -60,25 +62,22 @@ u16 ReadAgbMakerCode(void) {
     CTRDGModuleInfo *moduleInfo;
 
     makerCode = 0;
-    moduleInfo = &((OSSystemWork *) 0x027ffc00)->mCartridgeModuleInfo;
+    moduleInfo = &SYSTEM_WORK_PTR->mCartridgeModuleInfo;
     if (CTRDGi_IsAgbCartridgeAtInit() != 0) {
         makerCode = moduleInfo->mMakerCode;
     }
     return makerCode;
 }
 
-void WaitByLoop(s32 a);
-s32 OS_UnLockCartridge(u16 a);
-
 s32 CTRDG_IsExisting(void) {
     CTRDGLockByProc lock;
     CTRDGLockByProc savedCycle;
     s32 result;
-    u8 *cartridge;
+    CartridgeHeaderBuffer *cartridge;
     CTRDGModuleInfo *moduleInfo;
 
     result = 1;
-    moduleInfo = &((OSSystemWork *) 0x027ffc00)->mCartridgeModuleInfo;
+    moduleInfo = &SYSTEM_WORK_PTR->mCartridgeModuleInfo;
     if (moduleInfo->mIdHalfword == 0xffff) {
         return 0;
     }
@@ -87,14 +86,14 @@ s32 CTRDG_IsExisting(void) {
     }
     CTRDGi_LockByProcessor(CTRDGi_Work[1], &lock);
     CTRDGi_ChangeLatestAccessCycle(&savedCycle);
-    cartridge = (u8 *) 0x08000000;
-    if (cartridge[0xb2] == 0x96 && moduleInfo->mIdHalfword != *(u16 *) (cartridge + 0xbe)) {
+    cartridge = (CartridgeHeaderBuffer *) 0x08000000;
+    if (cartridge->mUnk_b2[0] == 0x96 && moduleInfo->mIdHalfword != cartridge->mIdHalfword) {
         goto bad;
     }
-    if (cartridge[0xb2] != 0x96 && moduleInfo->mIdHalfword != *(u16 *) 0x0801fffe) {
+    if (cartridge->mUnk_b2[0] != 0x96 && moduleInfo->mIdHalfword != *(u16 *) 0x0801fffe) {
         goto bad;
     }
-    if (moduleInfo->mIdWord != *(u32 *) (cartridge + 0xac) && moduleInfo->mIsAgbCartridge != 0) {
+    if (moduleInfo->mIdWord != cartridge->mIdWord && moduleInfo->mIsAgbCartridge != 0) {
     bad:
         result = 0;
         moduleInfo->mDetectPullOut = 1;
@@ -175,8 +174,8 @@ s32 CopyCartridge(u32 dmaNo, void *src, void *dst, u32 size, u32 mode) {
             MIi_CpuCopy32(src, dst, size);
             break;
         case 1:
-            srcByte = (u8 *) src;
-            dstByte = (u8 *) dst;
+            srcByte = src;
+            dstByte = dst;
             for (i = 0; i < size; i++) {
                 *dstByte++ = *srcByte++;
             }

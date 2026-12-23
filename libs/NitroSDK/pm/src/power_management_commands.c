@@ -5,6 +5,7 @@
 #include "arm_fifo_messaging.h"
 #include "cartridge_access_and_detection.h"
 #include "interrupt_and_copy_declarations.h"
+#include "processor_interrupt_flags_and_halt.h"
 
 extern volatile s32 PMi_SleepEndFlag;
 extern volatile s32 PMi_SyncFlag;
@@ -219,8 +220,6 @@ u32 GetAmplifier(u32 *status) {
     return result;
 }
 
-void OS_SpinWait(u32 a);
-void OS_Halt(void);
 extern PMSleepCallbackInfo *PMi_PreSleepCallbackList;
 extern PMSleepCallbackInfo *PMi_PostSleepCallbackList;
 extern u32 PMi_LCDCount;
@@ -314,7 +313,7 @@ u32 PMi_SetLCDPower(u32 sw, u32 led, u32 skip, u32 isSync) {
     switch (sw) {
         case 1:
             if (skip == 0) {
-                if (((OSSystemWork *) 0x027ffc00)->mVblankCount - PMi_LCDCount <= 7) {
+                if (SYSTEM_WORK_PTR->mVblankCount - PMi_LCDCount <= 7) {
                     return 0;
                 }
             }
@@ -329,7 +328,7 @@ u32 PMi_SetLCDPower(u32 sw, u32 led, u32 skip, u32 isSync) {
             break;
         case 0:
             reg_GX_POWCNT &= ~1;
-            PMi_LCDCount = ((OSSystemWork *) 0x027ffc00)->mVblankCount;
+            PMi_LCDCount = SYSTEM_WORK_PTR->mVblankCount;
             if (led != 0) {
                 if (isSync != 0) {
                     PMi_SetLED(led);

@@ -1,12 +1,9 @@
 #include "dma_transfer_start_and_card_reboot.h"
 #include "reset_request_and_mac_address.h"
 #include "interrupt_and_copy_declarations.h"
-
-void OSi_DoBoot(void);
-void DC_StoreAll(void);
-void DC_WaitWriteBufferEmpty(void);
-void IC_InvalidateAll(void);
-void InvalidateEntireDataCache(void);
+#include "boot_memory_clear_and_jump.h"
+#include "cache_flush_and_invalidate.h"
+#include "console_type_detection.h"
 
 void StartDmaTransfer(u32 channelIndex, u8 *source, u32 destination, u32 control) {
     u32 enabled;
@@ -73,16 +70,16 @@ void ReadHeaderAndTwoRegionsFromCard(void) {
     u32 secondSize;
     u32 enabled;
     u32 i;
-    romBase = *((u32 *) 0x027ffc2c);
+    romBase = SYSTEM_WORK_PTR->mUnk_02c;
     if (romBase >= 0x8000) {
-        ReadCardBlocksToBuffer(romBase, (u8 *) 0x027ffe00, 0x160);
+        ReadCardBlocksToBuffer(romBase, 0x027ffe00, 0x160);
     }
-    firstSrc = *((u32 *) 0x027ffe20);
-    firstDst = *((u32 *) 0x027ffe28);
-    firstSize = *((u32 *) 0x027ffe2c);
-    secondSrc = *((u32 *) 0x027ffe30);
-    secondDst = *((u32 *) 0x027ffe38);
-    secondSize = *((u32 *) 0x027ffe3c);
+    firstSrc = SYSTEM_WORK_PTR->mRomHeader.mHead.mMainRomOffset;
+    firstDst = SYSTEM_WORK_PTR->mRomHeader.mHead.mMainRamAddress;
+    firstSize = SYSTEM_WORK_PTR->mRomHeader.mHead.mMainSize;
+    secondSrc = SYSTEM_WORK_PTR->mRomHeader.mHead.mSubRomOffset;
+    secondDst = SYSTEM_WORK_PTR->mRomHeader.mHead.mSubRamAddress;
+    secondSize = SYSTEM_WORK_PTR->mRomHeader.mHead.mSubSize;
     enabled = OS_DisableInterrupts();
     DC_StoreAll();
     InvalidateEntireDataCache();
@@ -97,17 +94,17 @@ void ReadHeaderAndTwoRegionsFromCard(void) {
         firstSize -= i;
         firstSrc = 0x8000;
     }
-    ReadCardBlocksToBuffer(firstSrc, (u8 *) firstDst, firstSize);
-    ReadCardBlocksToBuffer(secondSrc, (u8 *) secondDst, secondSize);
+    ReadCardBlocksToBuffer(firstSrc, firstDst, firstSize);
+    ReadCardBlocksToBuffer(secondSrc, secondDst, secondSize);
 }
 
-void ReadCardBlocksToBuffer(u32 src, u8 *dst, s32 size) {
+void ReadCardBlocksToBuffer(u32 src, u32 dst, s32 size) {
     u32 cardControl;
     s32 offset;
     u32 cardStatus;
     u32 word;
 
-    cardControl = (*(u32 *) 0x027ffe60 & ~0x07000000) | 0xa1000000;
+    cardControl = (SYSTEM_WORK_PTR->mRomHeader.mRomCtrl & ~0x07000000) | 0xa1000000;
     offset = -(src & 0x1ff);
     while (reg_MI_MCCNT1 & 0x80000000) {
     }

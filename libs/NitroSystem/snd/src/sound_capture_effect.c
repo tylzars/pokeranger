@@ -7,6 +7,7 @@
 #include "blocking_message_queue.h"
 #include "sound_sequence_players.h"
 #include "cache_flush_and_invalidate.h"
+#include "processor_copy_and_fill_loops.h"
 
 static s32 sCaptureClearedWord;
 static OSMessageQueue sMesgQ;
@@ -16,8 +17,6 @@ void InitCaptureState(void) {
     sCaptureClearedWord = 0;
     sCapParam.mActiveFlag = 0;
 }
-
-void FillWords(u32 data, void *destp, u32 size);
 
 // For a reverb capture steps the fader, stops the capture when the fade out has finished and otherwise sets the
 // volume of the playback channels from the fader.
