@@ -63,11 +63,11 @@ void ResetEffectSequence(EffectSequence *sequence) {
 #define EFFECT_SEQ_IN_LOOP 0x10
 #define EFFECT_SEQ_HAS_VELOCITY 0x20
 #define EFFECT_SEQ_USE_OWNER_POSITION 0x40
-void SetSequenceWait(EffectSequence *sequence, u8 *command) {
-    sequence->mWaitTimer = (s8) command[1];
+void SetSequenceWait(EffectSequence *sequence, s8 *command) {
+    sequence->mWaitTimer = command[1];
 }
 
-void SetSequencePosition(EffectSequence *sequence, u8 *command) {
+void SetSequencePosition(EffectSequence *sequence, s8 *command) {
     Vec3 origin;
     if (gMapMgr != NULL && gMapMgr->mCurrentMap != NULL) {
         origin = *gMapMgr->mCurrentMap->GetHomeLookAt();
@@ -76,13 +76,13 @@ void SetSequencePosition(EffectSequence *sequence, u8 *command) {
         origin.y = 0;
         origin.x = 0;
     }
-    sequence->mPosition.x = origin.x + ((s8) command[1] << 11);
-    sequence->mPosition.y = origin.y + ((s8) command[2] << 11);
-    sequence->mPosition.z = origin.z + ((s8) command[3] << 11);
+    sequence->mPosition.x = origin.x + (command[1] << 11);
+    sequence->mPosition.y = origin.y + (command[2] << 11);
+    sequence->mPosition.z = origin.z + (command[3] << 11);
 }
 
-void SetSequenceEffectId(EffectSequence *sequence, u8 *command) {
-    sequence->mEffectId = (s8) command[1] + ((s8) command[2] << 7);
+void SetSequenceEffectId(EffectSequence *sequence, s8 *command) {
+    sequence->mEffectId = command[1] + (command[2] << 7);
 }
 
 void SpawnSequenceEffect(EffectSequence *sequence, EffectMgr *system) {
@@ -115,7 +115,7 @@ void SpawnSequenceEffect(EffectSequence *sequence, EffectMgr *system) {
     }
 }
 
-void EndSequenceLoop(EffectSequence *sequence, u8 *command) {
+void EndSequenceLoop(EffectSequence *sequence, s8 *command) {
     if ((sequence->mFlags & EFFECT_SEQ_IN_LOOP) != 0) {
         if (sequence->mLoopsRemaining == 1) {
             sequence->mFlags &= ~EFFECT_SEQ_IN_LOOP;
@@ -128,7 +128,7 @@ void EndSequenceLoop(EffectSequence *sequence, u8 *command) {
         sequence->mCommandIndex = sequence->mLoopStartIndex;
     } else {
         sequence->mFlags |= EFFECT_SEQ_IN_LOOP;
-        sequence->mLoopsRemaining = (s8) command[1];
+        sequence->mLoopsRemaining = command[1];
         sequence->mCommandIndex = sequence->mLoopStartIndex;
     }
 }
@@ -143,17 +143,17 @@ void EndSequence(EffectSequence *sequence) {
     SetEffectScript(&sequence->mScript, NULL);
 }
 
-void SetSequenceVelocity(EffectSequence *sequence, u8 *command) {
+void SetSequenceVelocity(EffectSequence *sequence, s8 *command) {
     sequence->mFlags |= EFFECT_SEQ_HAS_VELOCITY;
-    sequence->mVelocity.x = (s8) command[1] << 9;
-    sequence->mVelocity.y = (s8) command[2] << 9;
-    sequence->mVelocity.z = (s8) command[3] << 9;
+    sequence->mVelocity.x = command[1] << 9;
+    sequence->mVelocity.y = command[2] << 9;
+    sequence->mVelocity.z = command[3] << 9;
 }
 
-void SetSequenceEffectAngle(EffectSequence *sequence, u8 *command, EffectMgr *system) {
-    s32 angle = (s8) command[1] << 1;
-    if ((s8) command[2] != 0) {
-        angle += RandomSigned(system->mRandom, (s8) command[2]) << 1;
+void SetSequenceEffectAngle(EffectSequence *sequence, s8 *command, EffectMgr *system) {
+    s32 angle = command[1] << 1;
+    if (command[2] != 0) {
+        angle += RandomSigned(system->mRandom, command[2]) << 1;
     }
     if (RandomBelow(system->mRandom, 2) != 0) {
         angle = -angle;
@@ -161,19 +161,19 @@ void SetSequenceEffectAngle(EffectSequence *sequence, u8 *command, EffectMgr *sy
     sequence->mEffectAngle = angle;
 }
 
-void StartSequenceShake(EffectSequence *sequence, u8 *command) {
+void StartSequenceShake(EffectSequence *sequence, s8 *command) {
     if (gMapMgr != NULL && gMapMgr->mCurrentMap != NULL) {
-        StartShakePattern(&gMapMgr->mCurrentMap->mScreenShake, (s8) command[1]);
+        StartShakePattern(&gMapMgr->mCurrentMap->mScreenShake, command[1]);
     }
 }
 
-void QueueSequenceSound(EffectSequence *sequence, u8 *command) {
-    QueueEffectSound(gEffectSoundQueue, (s8) command[1] + ((s8) command[2] << 7));
+void QueueSequenceSound(EffectSequence *sequence, s8 *command) {
+    QueueEffectSound(gEffectSoundQueue, command[1] + (command[2] << 7));
 }
 
 // Runs a sequence's script until it has to wait or the sequence ends.
 void AdvanceEffectSequence(EffectSequence *sequence, EffectMgr *system) {
-    u8 *command;
+    s8 *command;
     u8 *flags;
     if (sequence->mScript == NULL) {
         return;
@@ -188,7 +188,7 @@ void AdvanceEffectSequence(EffectSequence *sequence, EffectMgr *system) {
             return;
         }
         command = sequence->mScript + sequence->mCommandIndex * 4;
-        switch (command[0]) {
+        switch ((u8) command[0]) {
             case EFFECT_SEQ_CMD_WAIT:
                 SetSequenceWait(sequence, command);
                 break;
@@ -208,7 +208,7 @@ void AdvanceEffectSequence(EffectSequence *sequence, EffectMgr *system) {
                 EndSequenceLoop(sequence, command);
                 break;
             case EFFECT_SEQ_CMD_JUMP:
-                sequence->mCommandIndex = (s8) command[1];
+                sequence->mCommandIndex = command[1];
                 sequence->mFlags |= EFFECT_SEQ_JUMPED;
                 break;
             case EFFECT_SEQ_CMD_END:
@@ -248,7 +248,7 @@ void AdvanceEffectSequence(EffectSequence *sequence, EffectMgr *system) {
     }
 }
 
-void SetEffectScript(u8 **slot, u8 *script) {
+void SetEffectScript(s8 **slot, s8 *script) {
     *slot = script;
 }
 
@@ -294,14 +294,14 @@ void AdvanceEffectSequences(EffectSequencePool *pool, EffectMgr *system) {
 EffectSequence *StartEffectSequence(EffectSequencePool *pool, u32 scriptId, u8 hitMask, u8 hitStrength,
                                     Character *owner) {
     u32 i;
-    u8 *script;
+    s8 *script;
     EffectSequence *sequence;
     EffectSequence *sequences;
     sequences = pool->mSequences;
     i = 0;
     while (i < EFFECT_SEQUENCE_COUNT) {
         if (sequences[i].mScript == NULL) {
-            script = GetDataFileEntry(pool->mScriptTable, scriptId);
+            script = (s8 *) GetDataFileEntry(pool->mScriptTable, scriptId);
             sequence = &sequences[i];
             sequence->mHitTargetMask = hitMask;
             sequence->mHitStrength = hitStrength;

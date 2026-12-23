@@ -7,7 +7,7 @@
 struct EffectSequence {
     EffectSequence();
 
-    /* 00 */ u8 *mScript;
+    /* 00 */ s8 *mScript;
     /* 04 */ u16 mCommandIndex;
     /* 06 */ u16 mWaitTimer;
     /* 08 */ u16 mLoopsRemaining;

@@ -6795,11 +6795,10 @@ void MenuPokemon::LoadBgs() {
 void MenuPokemon::PrintProfile() {
     u16 *textBuffer = (u16 *) AllocBlock(200);
     s32 entryIndex = FindZukanPokemonEntry(&mZukanList, mSpeciesNo);
-    u32 *pixels;
     u16 *text;
     s32 unused;
     FontHolder *holder;
-    SetTextBuffer(&mTextPrinter, 16, 2, &mTextPixels);
+    SetTextBuffer(&mTextPrinter, 16, 2, mTextPixels);
     holder = LoadFont(0);
     SetTextFont(&mTextPrinter, holder->mFont);
     SetTextColors(&mTextPrinter, 2, 3, 1);
@@ -6813,8 +6812,7 @@ void MenuPokemon::PrintProfile() {
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, mTextPrinter.mPixels, 0xfa0,
                                    mTextPrinter.mPixelsSize);
-    pixels = &mTextPixels;
-    SetTextBuffer(&mTextPrinter, 16, 2, pixels + 0x100);
+    SetTextBuffer(&mTextPrinter, 16, 2, GetTextPixels() + 0x100);
     ClearTextBuffer(&mTextPrinter);
     text = GetKindText(gMessageTextMgr, 22, 0xd40079);
     PrintText(&mTextPrinter, text);
@@ -6832,8 +6830,7 @@ void MenuPokemon::PrintProfile() {
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, mTextPrinter.mPixels, 0x13a0,
                                    mTextPrinter.mPixelsSize);
-    pixels = &mTextPixels;
-    SetTextBuffer(&mTextPrinter, 16, 2, pixels + 0x200);
+    SetTextBuffer(&mTextPrinter, 16, 2, GetTextPixels() + 0x200);
     ClearTextBuffer(&mTextPrinter);
     text = GetKindText(gMessageTextMgr, 22, 0xd40075);
     PrintText(&mTextPrinter, text);
@@ -6851,8 +6848,7 @@ void MenuPokemon::PrintProfile() {
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, mTextPrinter.mPixels, 0x17a0,
                                    mTextPrinter.mPixelsSize);
-    pixels = &mTextPixels;
-    SetTextBuffer(&mTextPrinter, 16, 2, pixels + 0x300);
+    SetTextBuffer(&mTextPrinter, 16, 2, GetTextPixels() + 0x300);
     ClearTextBuffer(&mTextPrinter);
     text = GetKindText(gMessageTextMgr, 22, 0xd40076);
     PrintText(&mTextPrinter, text);
@@ -6871,8 +6867,7 @@ void MenuPokemon::PrintProfile() {
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, mTextPrinter.mPixels, 0x1ba0,
                                    mTextPrinter.mPixelsSize);
-    pixels = &mTextPixels;
-    SetTextBuffer(&mTextPrinter, 10, 2, pixels + 0x400);
+    SetTextBuffer(&mTextPrinter, 10, 2, GetTextPixels() + 0x400);
     if (mParams.mDetailsHidden == 0) {
         text = GetPokemonName(gMessageTextMgr, (u16) mSpeciesNo, 0);
     } else {
@@ -7369,14 +7364,13 @@ void MenuPokemonTap::LoadBgs() {
 
 // Like the Pokemon menu's page, but the number is withheld too when details are hidden.
 void MenuPokemonTap::PrintProfile() {
-    u32 *buf;
     u16 *textBuffer = (u16 *) AllocBlock(200);
     s32 entryIndex = FindZukanPokemonEntry(&mZukanList, mSpeciesNo);
     FontHolder *holder;
     EnumInt species;
     u16 *text;
     s32 length;
-    SetTextBuffer(&mTextPrinter, 16, 2, &mTextPixels);
+    SetTextBuffer(&mTextPrinter, 16, 2, mTextPixels);
     holder = LoadFont(0);
     SetTextFont(&mTextPrinter, holder->mFont);
     SetTextColors(&mTextPrinter, 2, 3, 1);
@@ -7394,8 +7388,7 @@ void MenuPokemonTap::PrintProfile() {
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, mTextPrinter.mPixels, 0xfa0,
                                    mTextPrinter.mPixelsSize);
-    buf = &mTextPixels;
-    SetTextBuffer(&mTextPrinter, 16, 2, buf + 0x100);
+    SetTextBuffer(&mTextPrinter, 16, 2, GetTextPixels() + 0x100);
     ClearTextBuffer(&mTextPrinter);
     PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 22, 0xd40079));
     mTextPrinter.mPenX = 75;
@@ -7411,8 +7404,7 @@ void MenuPokemonTap::PrintProfile() {
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, mTextPrinter.mPixels, 0x13a0,
                                    mTextPrinter.mPixelsSize);
-    buf = &mTextPixels;
-    SetTextBuffer(&mTextPrinter, 16, 2, buf + 0x200);
+    SetTextBuffer(&mTextPrinter, 16, 2, GetTextPixels() + 0x200);
     ClearTextBuffer(&mTextPrinter);
     PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 22, 0xd40075));
     if (IsZukanEntrySeenOnly(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mSpeciesNo) == TRUE ||
@@ -7429,8 +7421,7 @@ void MenuPokemonTap::PrintProfile() {
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, mTextPrinter.mPixels, 0x17a0,
                                    mTextPrinter.mPixelsSize);
-    buf = &mTextPixels;
-    SetTextBuffer(&mTextPrinter, 16, 2, buf + 0x300);
+    SetTextBuffer(&mTextPrinter, 16, 2, GetTextPixels() + 0x300);
     ClearTextBuffer(&mTextPrinter);
     PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 22, 0xd40076));
     mTextPrinter.mPenX = 75;
@@ -7447,8 +7438,7 @@ void MenuPokemonTap::PrintProfile() {
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, mTextPrinter.mPixels, 0x1ba0,
                                    mTextPrinter.mPixelsSize);
-    buf = &mTextPixels;
-    SetTextBuffer(&mTextPrinter, 10, 2, buf + 0x400);
+    SetTextBuffer(&mTextPrinter, 10, 2, GetTextPixels() + 0x400);
     if (mParams.mDetailsHidden == 0) {
         text = GetPokemonName(gMessageTextMgr, (u16) mSpeciesNo, 0);
     } else {
@@ -7748,7 +7738,7 @@ void MenuPokemonNewEntry::PrintProfile() {
     u16 *textBuffer = (u16 *) AllocBlock(200);
     s32 entryIndex = FindZukanPokemonEntry(&mZukanList, mParams.mNoInKind);
     FontHolder *holder;
-    SetTextBuffer(&mTextPrinter, 16, 2, &mTextPixels);
+    SetTextBuffer(&mTextPrinter, 16, 2, mTextPixels);
     holder = LoadFont(0);
     SetTextFont(&mTextPrinter, holder->mFont);
     SetTextColors(&mTextPrinter, 2, 3, 1);
@@ -7762,7 +7752,7 @@ void MenuPokemonNewEntry::PrintProfile() {
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, mTextPrinter.mPixels, 0xfa0,
                                    mTextPrinter.mPixelsSize);
-    SetTextBuffer(&mTextPrinter, 16, 2, (u32 *) &mTextPixels + 0x100);
+    SetTextBuffer(&mTextPrinter, 16, 2, GetTextPixels() + 0x100);
     ClearTextBuffer(&mTextPrinter);
     PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 22, 0xd40079));
     mTextPrinter.mPenX = 75;
@@ -7775,7 +7765,7 @@ void MenuPokemonNewEntry::PrintProfile() {
                                    mTextPrinter.mPixelsSize);
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextColors(&mTextPrinter, 2, 3, 1);
-    SetTextBuffer(&mTextPrinter, 16, 2, (u32 *) &mTextPixels + 0x200);
+    SetTextBuffer(&mTextPrinter, 16, 2, GetTextPixels() + 0x200);
     ClearTextBuffer(&mTextPrinter);
     PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 22, 0xd40075));
     EnumInt wazaSpecies = (EnumInt) mParams.mSpecies;
@@ -7786,7 +7776,7 @@ void MenuPokemonNewEntry::PrintProfile() {
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, mTextPrinter.mPixels, 0x17a0,
                                    mTextPrinter.mPixelsSize);
-    SetTextBuffer(&mTextPrinter, 16, 2, (u32 *) &mTextPixels + 0x300);
+    SetTextBuffer(&mTextPrinter, 16, 2, GetTextPixels() + 0x300);
     ClearTextBuffer(&mTextPrinter);
     PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 22, 0xd40076));
     EnumInt lineTypeSpecies = (EnumInt) mParams.mSpecies;
@@ -7798,7 +7788,7 @@ void MenuPokemonNewEntry::PrintProfile() {
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, mTextPrinter.mPixels, 0x1ba0,
                                    mTextPrinter.mPixelsSize);
-    SetTextBuffer(&mTextPrinter, 10, 2, (u32 *) &mTextPixels + 0x400);
+    SetTextBuffer(&mTextPrinter, 10, 2, GetTextPixels() + 0x400);
     ClearTextBuffer(&mTextPrinter);
     PrintTextCentered(&mTextPrinter, GetPokemonName(gMessageTextMgr, mParams.mNoInKind, 0));
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
@@ -8011,9 +8001,8 @@ void MenuYakumono::LoadBgs() {
 }
 
 void MenuYakumono::PrintProfile() {
-    u32 *buf;
     FontHolder *holder;
-    SetTextBuffer(&mTextPrinter, 14, 4, &mTextPixels);
+    SetTextBuffer(&mTextPrinter, 14, 4, mTextPixels);
     holder = LoadFont(0);
     SetTextFont(&mTextPrinter, holder->mFont);
     SetTextColors(&mTextPrinter, 1, 14, 15);
@@ -8028,8 +8017,7 @@ void MenuYakumono::PrintProfile() {
     EnumInt labelSize = (EnumInt) mTextPrinter.mPixelsSize;
     u32 labelDest = GetBlockOffset(GetBgCharsBlock(&mListBg)) + 0x1560;
     gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, mTextPrinter.mPixels, labelDest, labelSize);
-    buf = &mTextPixels;
-    SetTextBuffer(&mTextPrinter, 13, 2, buf + 0x1c0);
+    SetTextBuffer(&mTextPrinter, 13, 2, GetTextPixels() + 0x1c0);
     holder = LoadFont(0);
     SetTextFont(&mTextPrinter, holder->mFont);
     SetTextColors(&mTextPrinter, 2, 3, 1);

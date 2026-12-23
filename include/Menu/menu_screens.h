@@ -1502,10 +1502,12 @@ public:
     virtual void UpdateObjPositions() = 0;
     virtual void SetupWazaIcons() = 0;
     virtual void ShowPicture() = 0;
+    u32 *GetTextPixels() {
+        return mTextPixels;
+    }
 
     /* 0042 */ u8 pad_0042[0x2];
-    /* 0044 */ u32 mTextPixels;
-    /* 0048 */ u8 pad_0048[0x127c];
+    /* 0044 */ u32 mTextPixels[0x4a0];
     /* 12c4 */ u32 mDescriptionTextPixels[0x550];
     /* 2804 */ TextPrinter mTextPrinter;
     /* 2828 */ u8 pad_2828[0x800];

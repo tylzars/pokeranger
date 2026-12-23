@@ -133,7 +133,11 @@
 #define QUEUED_CALL_FUNCTION_FOUR_ARGS 151
 typedef struct QueuedCall {
     /* 00 */ s32 mCode;
-    /* 04 */ s32 mArg;
+    // The source of an upload, or a call's first value.
+    union {
+        /* 04 */ s32 mArg;
+        /* 04 */ const void *mSource;
+    };
     /* 08 */ s32 mArgTwo;
     /* 0c */ s32 mArgThree;
     /* 10 */ s32 mArgFour;

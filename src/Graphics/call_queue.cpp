@@ -192,52 +192,52 @@ void CallQueue::RunQueuedCall(QueuedCall *call) {
             return;
         // Palette, object, map and tile data uploads for the main screen.
         case QUEUED_CALL_UPLOAD_MAIN_BG_PALETTE:
-            GX_LoadBGPltt((const void *) call->mArg, call->mArgTwo, call->mArgThree);
+            GX_LoadBGPltt(call->mSource, call->mArgTwo, call->mArgThree);
             return;
         case QUEUED_CALL_UPLOAD_MAIN_OBJ_PALETTE:
-            GX_LoadOBJPltt((const void *) call->mArg, call->mArgTwo, call->mArgThree);
+            GX_LoadOBJPltt(call->mSource, call->mArgTwo, call->mArgThree);
             return;
         case QUEUED_CALL_UPLOAD_MAIN_OAM:
-            GX_LoadOAM((const void *) call->mArg, call->mArgTwo, call->mArgThree);
+            GX_LoadOAM(call->mSource, call->mArgTwo, call->mArgThree);
             return;
         case QUEUED_CALL_UPLOAD_MAIN_OBJ_CHARS:
-            GX_LoadOBJ((const void *) call->mArg, call->mArgTwo, call->mArgThree);
+            GX_LoadOBJ(call->mSource, call->mArgTwo, call->mArgThree);
             return;
         case QUEUED_CALL_UPLOAD_MAIN_BG0_SCREEN_MAP:
-            LoadBG0Scr((const void *) call->mArg, call->mArgTwo, call->mArgThree);
+            LoadBG0Scr(call->mSource, call->mArgTwo, call->mArgThree);
             return;
         case QUEUED_CALL_UPLOAD_MAIN_BG1_SCREEN_MAP:
-            LoadBG1Scr((const void *) call->mArg, call->mArgTwo, call->mArgThree);
+            LoadBG1Scr(call->mSource, call->mArgTwo, call->mArgThree);
             return;
         case QUEUED_CALL_UPLOAD_MAIN_BG2_SCREEN_MAP:
-            LoadBG2Scr((const void *) call->mArg, call->mArgTwo, call->mArgThree);
+            LoadBG2Scr(call->mSource, call->mArgTwo, call->mArgThree);
             return;
         case QUEUED_CALL_UPLOAD_MAIN_BG3_SCREEN_MAP:
-            LoadBG3Scr((const void *) call->mArg, call->mArgTwo, call->mArgThree);
+            LoadBG3Scr(call->mSource, call->mArgTwo, call->mArgThree);
             return;
         case 60:
-            LoadBG2Scr((const void *) call->mArg, call->mArgTwo, call->mArgThree);
+            LoadBG2Scr(call->mSource, call->mArgTwo, call->mArgThree);
             return;
         case 61:
-            LoadBG3Scr((const void *) call->mArg, call->mArgTwo, call->mArgThree);
+            LoadBG3Scr(call->mSource, call->mArgTwo, call->mArgThree);
             return;
         case QUEUED_CALL_UPLOAD_MAIN_BG0_CHARS:
-            LoadBG0Char((const void *) call->mArg, call->mArgTwo, call->mArgThree);
+            LoadBG0Char(call->mSource, call->mArgTwo, call->mArgThree);
             return;
         case QUEUED_CALL_UPLOAD_MAIN_BG1_CHARS:
-            LoadBG1Char((const void *) call->mArg, call->mArgTwo, call->mArgThree);
+            LoadBG1Char(call->mSource, call->mArgTwo, call->mArgThree);
             return;
         case QUEUED_CALL_UPLOAD_MAIN_BG2_CHARS:
-            LoadBG2Char((const void *) call->mArg, call->mArgTwo, call->mArgThree);
+            LoadBG2Char(call->mSource, call->mArgTwo, call->mArgThree);
             return;
         case QUEUED_CALL_UPLOAD_MAIN_BG3_CHARS:
-            LoadBG3Char((const void *) call->mArg, call->mArgTwo, call->mArgThree);
+            LoadBG3Char(call->mSource, call->mArgTwo, call->mArgThree);
             return;
         case QUEUED_CALL_START_MAIN_BG_EXT_PALETTE_UPLOAD:
             GX_BeginLoadBGExtPltt();
             return;
         case QUEUED_CALL_UPLOAD_MAIN_BG_EXT_PALETTE:
-            GX_LoadBGExtPltt((const void *) call->mArg, call->mArgTwo, call->mArgThree);
+            GX_LoadBGExtPltt(call->mSource, call->mArgTwo, call->mArgThree);
             return;
         case QUEUED_CALL_FINISH_MAIN_BG_EXT_PALETTE_UPLOAD:
             GX_EndLoadBGExtPltt();
@@ -246,7 +246,7 @@ void CallQueue::RunQueuedCall(QueuedCall *call) {
             GX_BeginLoadOBJExtPltt();
             return;
         case QUEUED_CALL_UPLOAD_MAIN_OBJ_EXT_PALETTE:
-            LoadOBJExtPltt((const void *) call->mArg, call->mArgTwo, call->mArgThree);
+            LoadOBJExtPltt(call->mSource, call->mArgTwo, call->mArgThree);
             return;
         case QUEUED_CALL_FINISH_MAIN_OBJ_EXT_PALETTE_UPLOAD:
             EndLoadOBJExtPltt();
@@ -383,52 +383,52 @@ void CallQueue::RunQueuedCall(QueuedCall *call) {
             return;
         // The same uploads and layer settings for the sub screen.
         case QUEUED_CALL_UPLOAD_SUB_BG_PALETTE:
-            GXS_LoadBGPltt((const void *) call->mArg, call->mArgTwo, call->mArgThree);
+            GXS_LoadBGPltt(call->mSource, call->mArgTwo, call->mArgThree);
             return;
         case QUEUED_CALL_UPLOAD_SUB_OBJ_PALETTE:
-            GXS_LoadOBJPltt((const void *) call->mArg, call->mArgTwo, call->mArgThree);
+            GXS_LoadOBJPltt(call->mSource, call->mArgTwo, call->mArgThree);
             return;
         case QUEUED_CALL_UPLOAD_SUB_OAM:
-            GXS_LoadOAM((const void *) call->mArg, call->mArgTwo, call->mArgThree);
+            GXS_LoadOAM(call->mSource, call->mArgTwo, call->mArgThree);
             return;
         case QUEUED_CALL_UPLOAD_SUB_OBJ_CHARS:
-            GXS_LoadOBJ((const void *) call->mArg, call->mArgTwo, call->mArgThree);
+            GXS_LoadOBJ(call->mSource, call->mArgTwo, call->mArgThree);
             return;
         case QUEUED_CALL_UPLOAD_SUB_BG0_SCREEN_MAP:
-            LoadBG0ScrSub((const void *) call->mArg, call->mArgTwo, call->mArgThree);
+            LoadBG0ScrSub(call->mSource, call->mArgTwo, call->mArgThree);
             return;
         case QUEUED_CALL_UPLOAD_SUB_BG1_SCREEN_MAP:
-            LoadBG1ScrSub((const void *) call->mArg, call->mArgTwo, call->mArgThree);
+            LoadBG1ScrSub(call->mSource, call->mArgTwo, call->mArgThree);
             return;
         case QUEUED_CALL_UPLOAD_SUB_BG2_SCREEN_MAP:
-            LoadBG2ScrSub((const void *) call->mArg, call->mArgTwo, call->mArgThree);
+            LoadBG2ScrSub(call->mSource, call->mArgTwo, call->mArgThree);
             return;
         case QUEUED_CALL_UPLOAD_SUB_BG3_SCREEN_MAP:
-            LoadBG3ScrSub((const void *) call->mArg, call->mArgTwo, call->mArgThree);
+            LoadBG3ScrSub(call->mSource, call->mArgTwo, call->mArgThree);
             return;
         case 109:
-            LoadBG2ScrSub((const void *) call->mArg, call->mArgTwo, call->mArgThree);
+            LoadBG2ScrSub(call->mSource, call->mArgTwo, call->mArgThree);
             return;
         case 110:
-            LoadBG3ScrSub((const void *) call->mArg, call->mArgTwo, call->mArgThree);
+            LoadBG3ScrSub(call->mSource, call->mArgTwo, call->mArgThree);
             return;
         case QUEUED_CALL_UPLOAD_SUB_BG0_CHARS:
-            LoadBG0CharSub((const void *) call->mArg, call->mArgTwo, call->mArgThree);
+            LoadBG0CharSub(call->mSource, call->mArgTwo, call->mArgThree);
             return;
         case QUEUED_CALL_UPLOAD_SUB_BG1_CHARS:
-            LoadBG1CharSub((const void *) call->mArg, call->mArgTwo, call->mArgThree);
+            LoadBG1CharSub(call->mSource, call->mArgTwo, call->mArgThree);
             return;
         case QUEUED_CALL_UPLOAD_SUB_BG2_CHARS:
-            LoadBG2CharSub((const void *) call->mArg, call->mArgTwo, call->mArgThree);
+            LoadBG2CharSub(call->mSource, call->mArgTwo, call->mArgThree);
             return;
         case QUEUED_CALL_UPLOAD_SUB_BG3_CHARS:
-            LoadBG3CharSub((const void *) call->mArg, call->mArgTwo, call->mArgThree);
+            LoadBG3CharSub(call->mSource, call->mArgTwo, call->mArgThree);
             return;
         case QUEUED_CALL_START_SUB_BG_EXT_PALETTE_UPLOAD:
             BeginLoadBGExtPltt();
             return;
         case QUEUED_CALL_UPLOAD_SUB_BG_EXT_PALETTE:
-            GXS_LoadBGExtPltt((const void *) call->mArg, call->mArgTwo, call->mArgThree);
+            GXS_LoadBGExtPltt(call->mSource, call->mArgTwo, call->mArgThree);
             return;
         case QUEUED_CALL_FINISH_SUB_BG_EXT_PALETTE_UPLOAD:
             EndLoadBGExtPltt();
@@ -437,7 +437,7 @@ void CallQueue::RunQueuedCall(QueuedCall *call) {
             BeginLoadOBJExtPltt();
             return;
         case QUEUED_CALL_UPLOAD_SUB_OBJ_EXT_PALETTE:
-            GXS_LoadOBJExtPltt((const void *) call->mArg, call->mArgTwo, call->mArgThree);
+            GXS_LoadOBJExtPltt(call->mSource, call->mArgTwo, call->mArgThree);
             return;
         case QUEUED_CALL_FINISH_SUB_OBJ_EXT_PALETTE_UPLOAD:
             EndLoadOBJExtPlttSub();
@@ -493,7 +493,7 @@ void CallQueue::RunQueuedCall(QueuedCall *call) {
             GX_BeginLoadTex();
             return;
         case QUEUED_CALL_UPLOAD_TEXTURE:
-            GX_LoadTex((const void *) call->mArg, call->mArgTwo, call->mArgThree);
+            GX_LoadTex(call->mSource, call->mArgTwo, call->mArgThree);
             return;
         case QUEUED_CALL_FINISH_TEXTURE_UPLOAD:
             GX_EndLoadTex();
@@ -505,7 +505,7 @@ void CallQueue::RunQueuedCall(QueuedCall *call) {
             GX_BeginLoadTexPltt();
             return;
         case QUEUED_CALL_UPLOAD_TEXTURE_PALETTE:
-            LoadTexPltt((const void *) call->mArg, call->mArgTwo, call->mArgThree);
+            LoadTexPltt(call->mSource, call->mArgTwo, call->mArgThree);
             return;
         case QUEUED_CALL_FINISH_TEXTURE_PALETTE_UPLOAD:
             EndLoadTexPltt();
@@ -517,10 +517,10 @@ void CallQueue::RunQueuedCall(QueuedCall *call) {
             GX_BeginLoadClearImage();
             return;
         case QUEUED_CALL_UPLOAD_CLEAR_IMAGE_COLOR:
-            GX_LoadClearImageColor((const void *) call->mArg, call->mArgTwo);
+            GX_LoadClearImageColor(call->mSource, call->mArgTwo);
             return;
         case QUEUED_CALL_UPLOAD_CLEAR_IMAGE_DEPTH:
-            GX_LoadClearImageDepth((const void *) call->mArg, call->mArgTwo);
+            GX_LoadClearImageDepth(call->mSource, call->mArgTwo);
             return;
         case QUEUED_CALL_FINISH_CLEAR_IMAGE_UPLOAD:
             EndLoadClearImage();

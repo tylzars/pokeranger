@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-void SetEffectScript(u8 **slot, u8 *script);
+void SetEffectScript(s8 **slot, s8 *script);
