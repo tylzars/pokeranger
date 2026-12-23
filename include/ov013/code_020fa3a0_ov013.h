@@ -13,10 +13,10 @@ public:
     class CommuCursor;
     class CommuCursorSub;
 
-    CommuSetString(u8 a);
+    CommuSetString(u8 maxLength);
     ~CommuSetString();
     void Draw();
-    BOOL Update(u16 *a, s32 b, s32 c);
+    BOOL Update(u16 *text, s32 scrollY, s32 scrollX);
     void Reset();
 
     /* 00 */ HSN::FgmHandle mFgmHandle;
@@ -38,7 +38,7 @@ public:
     static void *operator new(unsigned long size) {
         return ::operator new(size);
     }
-    CommuCursorSub(u8 *a);
+    CommuCursorSub(u8 *desc);
     virtual ~CommuCursorSub();
 };
 
@@ -54,11 +54,11 @@ public:
     static void *operator new(unsigned long size) {
         return ::operator new(size);
     }
-    CommuCursor(ObjDescEntry *a);
+    CommuCursor(ObjDescEntry *desc);
     virtual ~CommuCursor();
-    void Place(u8 a, s32 b, s32 c, s32 d, s8 e);
+    void Place(u8 animId, s32 b, s32 c, s32 d, s8 frames);
     void DrawWithAlpha();
-    void Update(s32 a);
+    void Update(s32 scrollY);
 
     /* 2b0 */ s16 mX;
     /* 2b2 */ s16 mY;
@@ -82,7 +82,7 @@ public:
         mVisible = 0;
     }
     virtual ~CommuAntennaObj() {}
-    void SetVisible(u8 a);
+    void SetVisible(u8 visible);
     virtual void UpdateObj();
 
     /* 4c */ u8 mKind;
@@ -123,11 +123,12 @@ public:
 
     CommuCharCtrl();
     ~CommuCharCtrl();
-    void SetAllStates(s32 a);
-    BOOL DoPathsCross(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h);
-    void SetState(s32 a, s32 b);
+    void SetAllStates(s32 state);
+    BOOL DoPathsCross(s32 fromX, s32 fromY, s32 toX, s32 toY, s32 otherFromX, s32 otherFromY, s32 otherToX,
+                      s32 otherToY);
+    void SetState(s32 state, s32 index);
     void Draw();
-    void Update(s32 a, s32 b);
+    void Update(s32 touchX, s32 touchY);
 
     /* 00 */ RandomState *mRandom;
     /* 04 */ CommuChar *mCommuChars[2];
@@ -138,17 +139,17 @@ public:
 // a character of the delivery screen: it walks in, wanders and reacts
 class CommuCharCtrl::CommuChar : public Billboard {
 public:
-    CommuChar(s32 a);
+    CommuChar(s32 charIndex);
     virtual ~CommuChar();
-    void SetMirrored(s32 a);
-    void SetDesc(s8 a);
+    void SetMirrored(s32 mirrored);
+    void SetDesc(s8 descIndex);
     static void *operator new(unsigned long size) {
         return ::operator new(size);
     }
     void DrawWithMaterial();
     void Update();
-    BOOL IsTapped(s32 a, s32 b);
-    void StartMove(s32 b, s32 c, s32 d);
+    BOOL IsTapped(s32 touchX, s32 touchY);
+    void StartMove(s32 endX, s32 endY, s32 speed);
 
     /* 2b0 */ void *mFile;
     /* 2b4 */ ObjDescEntry *mDescs[9];
@@ -167,11 +168,11 @@ public:
     // one of the two machine sprites
     class CommuMachine : public Billboard {
     public:
-        CommuMachine(s32 a);
+        CommuMachine(s32 machineKind);
         virtual ~CommuMachine();
-        void SetDescAndLevel(s32 a, s32 b);
-        void StartMove(s32 a);
-        void SetDesc(s8 a);
+        void SetDescAndLevel(s32 descIndex, s32 level);
+        void StartMove(s32 endY);
+        void SetDesc(s8 descIndex);
         void DrawWithMaterial();
         void Update();
 
@@ -184,8 +185,8 @@ public:
     };
 
     CommuMachineCtrl();
-    void SetMachineDesc(s32 a);
-    void Lower(BOOL a);
+    void SetMachineDesc(s32 descIndex);
+    void Lower(BOOL atOnce);
     void Draw();
     void Update();
 
@@ -213,7 +214,7 @@ public:
         /* 70 */ s32 mShowTimer;
     };
 
-    CommuScrollBarCtrl(s32 a);
+    CommuScrollBarCtrl(s32 pageRows);
     ~CommuScrollBarCtrl();
     virtual void InitArrows();
     virtual void SetParked(BOOL parked);
@@ -275,12 +276,12 @@ public:
 
     CommuEggCtrl();
     ~CommuEggCtrl();
-    void ResetPosition(s32 a);
-    void SetAllScripts(s32 a);
-    void SetState(s32 a, s32 b);
+    void ResetPosition(s32 index);
+    void SetAllScripts(s32 scriptIndex);
+    void SetState(s32 state, s32 index);
     void Draw();
     void Update();
-    void SetAllStates(s32 b);
+    void SetAllStates(s32 state);
 
     /* 00 */ void *mFile;
     /* 04 */ ObjDescEntry *mDescs[2];
@@ -299,19 +300,19 @@ struct EggCommand {
 // an egg that runs a table of scale, fade, turn, effect and sound commands
 class CommuEggCtrl::CommuEgg : public Billboard {
 public:
-    CommuEgg(u8 a);
+    CommuEgg(u8 eggIndex);
     virtual ~CommuEgg() {}
     void ExecScript();
-    void SetScript(s32 a);
-    void StartMove(s32 a);
-    void SetDesc(ObjDescEntry *a);
+    void SetScript(s32 scriptIndex);
+    void StartMove(s32 endY);
+    void SetDesc(ObjDescEntry *desc);
     void Update();
     static void *operator new(unsigned long size) {
         return ::operator new(size);
     }
-    void StartAngle(s32 a, s32 b);
-    void StartScale(s32 a, s32 b, s32 c);
-    void StartAlpha(s32 a, s32 b);
+    void StartAngle(s32 angle, s32 frames);
+    void StartScale(s32 scaleX, s32 scaleY, s32 frames);
+    void StartAlpha(s32 alpha, s32 frames);
     void DrawWithAlpha();
 
     /* 2b0 */ EggCommand *mScript;
@@ -403,28 +404,28 @@ public:
     virtual ~ModeCommu();
     virtual FactoryBase *UpdateMode();
     virtual void DrawMode();
-    void RequestSeq(s32 a, s32 b);
-    void CopyDeliveryText(DeliveryMissionFile *a);
-    s32 ParseDeliveryIndex(u8 *a);
-    BOOL IsLeapYear(s32 a);
-    s32 CountDaysInMonths(s32 a, s32 b, s32 c);
-    void SetBeaconStatus(s32 a);
+    void RequestSeq(s32 seqId, s32 fadeFrames);
+    void CopyDeliveryText(DeliveryMissionFile *entry);
+    s32 ParseDeliveryIndex(u8 *text);
+    BOOL IsLeapYear(s32 year);
+    s32 CountDaysInMonths(s32 year, s32 month, s32 endMonth);
+    void SetBeaconStatus(s32 event);
     void PlaceCharacterObj();
     BOOL UpdatePrompt();
-    void ShowTextWindow(BOOL a, s32 b, s32 c, s32 d, s32 e);
+    void ShowTextWindow(BOOL showButtons, s32 left, s32 top, s32 right, s32 bottom);
     void HideTextWindow();
     void SetSaveErrorState();
-    void SetErrorState(u8 a);
-    void SetState(u8 a);
-    BOOL IsBackPressed(s32 a, s32 b);
-    void PrintGuideText(u16 *a);
-    void PrintMessageText(u16 *a);
+    void SetErrorState(u8 errorIndex);
+    void SetState(u8 state);
+    BOOL IsBackPressed(s32 touchX, s32 touchY);
+    void PrintGuideText(u16 *text);
+    void PrintMessageText(u16 *text);
     void PrintDayCountText();
     void PrintStartButtonText();
-    void PrintConfirmButtonText(u32 a);
-    void PrintListButtonText(u32 a, u16 *b);
-    void PrintMenuButtonText(u32 a, u16 *b, BOOL c);
-    void PrintBackButtonText(u32 a);
+    void PrintConfirmButtonText(u32 textId);
+    void PrintListButtonText(u32 index, u16 *text);
+    void PrintMenuButtonText(u32 index, u16 *text, BOOL oneLine);
+    void PrintBackButtonText(u32 textId);
     void ReleaseRnet9UpObj();
     void ReleaseDayCountObj();
     void ReleaseStartButton();
@@ -432,46 +433,46 @@ public:
     void ReleaseListButtons();
     void ReleaseMenuButtons();
     void InitListButtons();
-    void LoadSubBg0And1(s32 a);
-    void LoadMainBg1(const char *a, s16 b, s32 c);
+    void LoadSubBg0And1(s32 index);
+    void LoadMainBg1(const char *path, s16 scrollY, s32 charCount);
     void SetupWireless();
     s32 CountDaysSinceStoredDate();
-    void ShowCharacterObj(s32 b);
-    void UpdateList(s32 b, s32 c, u16 **d);
-    void SetupList(u32 b, u16 **c);
+    void ShowCharacterObj(s32 deliveryIndex);
+    void UpdateList(s32 touchX, s32 touchY, u16 **names);
+    void SetupList(u32 count, u16 **names);
     void ReturnToTopMenu();
-    FactoryBase *UpdatePasswordSaveState(s32 b, s32 c);
-    FactoryBase *UpdatePasswordAcceptState(s32 b, s32 c);
-    FactoryBase *UpdatePasswordEntryState(s32 b, s32 c);
-    FactoryBase *UpdatePeerSendState(s32 b, s32 c);
-    FactoryBase *UpdatePeerConfirmState(s32 b, s32 c);
-    FactoryBase *UpdatePeerListState(s32 b, s32 c);
-    FactoryBase *UpdatePeerSearchState(s32 b, s32 c);
-    FactoryBase *UpdateEggReportState(s32 b, s32 c);
-    FactoryBase *UpdateSaveErrorState(s32 b, s32 c);
-    FactoryBase *UpdateErrorState(s32 b, s32 c);
-    FactoryBase *UpdateWeakLinkState(s32 b, s32 c);
-    FactoryBase *UpdateDeliverySaveState(s32 b, s32 c);
-    FactoryBase *UpdateCartridgeGaugeState(s32 b, s32 c);
-    FactoryBase *UpdateCartridgeReadState(s32 b, s32 c);
-    FactoryBase *UpdateDownloadState(s32 b, s32 c);
-    FactoryBase *UpdateBeaconInfoState(s32 b, s32 c);
-    FactoryBase *UpdateBeaconSearchState(s32 b, s32 c);
-    FactoryBase *UpdateDeliveryListState(s32 b, s32 c);
-    FactoryBase *UpdateTopMenuState(s32 b, s32 c);
+    FactoryBase *UpdatePasswordSaveState(s32 touchX, s32 touchY);
+    FactoryBase *UpdatePasswordAcceptState(s32 touchX, s32 touchY);
+    FactoryBase *UpdatePasswordEntryState(s32 touchX, s32 touchY);
+    FactoryBase *UpdatePeerSendState(s32 touchX, s32 touchY);
+    FactoryBase *UpdatePeerConfirmState(s32 touchX, s32 touchY);
+    FactoryBase *UpdatePeerListState(s32 touchX, s32 touchY);
+    FactoryBase *UpdatePeerSearchState(s32 touchX, s32 touchY);
+    FactoryBase *UpdateEggReportState(s32 touchX, s32 touchY);
+    FactoryBase *UpdateSaveErrorState(s32 touchX, s32 touchY);
+    FactoryBase *UpdateErrorState(s32 touchX, s32 touchY);
+    FactoryBase *UpdateWeakLinkState(s32 touchX, s32 touchY);
+    FactoryBase *UpdateDeliverySaveState(s32 touchX, s32 touchY);
+    FactoryBase *UpdateCartridgeGaugeState(s32 touchX, s32 touchY);
+    FactoryBase *UpdateCartridgeReadState(s32 touchX, s32 touchY);
+    FactoryBase *UpdateDownloadState(s32 touchX, s32 touchY);
+    FactoryBase *UpdateBeaconInfoState(s32 touchX, s32 touchY);
+    FactoryBase *UpdateBeaconSearchState(s32 touchX, s32 touchY);
+    FactoryBase *UpdateDeliveryListState(s32 touchX, s32 touchY);
+    FactoryBase *UpdateTopMenuState(s32 touchX, s32 touchY);
     void UpdateSubBlend();
     void UpdateSubScroll();
     void UpdateMainScroll();
-    s32 GetTouchedListButton(s32 b, s32 c);
-    s32 GetTouchedMenuButton(s32 b, s32 c);
+    s32 GetTouchedListButton(s32 touchX, s32 touchY);
+    s32 GetTouchedMenuButton(s32 touchX, s32 touchY);
     void PrintPasswordTitle();
-    void PrintPeerSendText(s32 b);
-    void PrintTitleAndBody(s32 b, s32 c);
-    void PrintDeliveryDetail(s32 b);
-    void PrintTitleText(u16 *b);
-    void PrintPeerInfoText(s32 b);
-    void PrintStatusText(u16 *b);
-    void PrintPasswordText(u16 *b);
+    void PrintPeerSendText(s32 peer);
+    void PrintTitleAndBody(s32 pairIndex, s32 number);
+    void PrintDeliveryDetail(s32 deliveryIndex);
+    void PrintTitleText(u16 *text);
+    void PrintPeerInfoText(s32 peer);
+    void PrintStatusText(u16 *text);
+    void PrintPasswordText(u16 *text);
     void PrintYesNoText();
     void PlaceAntennaIcon();
     void PlaceRnet9UpObj();
@@ -481,15 +482,15 @@ public:
     void InitRnet9UpObj();
     void InitDayCountObj();
     void InitStartButton();
-    void InitConfirmButton(u32 b, s32 c, s32 d, u32 e);
+    void InitConfirmButton(u32 textId, s32 c, s32 d, u32 priority);
     void InitEggMenuButtons();
     void InitMenuButtons();
     void InitIcons();
-    void QueueSubBgPalettes(s32 b);
+    void QueueSubBgPalettes(s32 row);
     void LoadSubBgPalettes();
     void LoadSubBg2And3();
-    void LoadMainBg3(const char *b);
-    void LoadMainBg2(u32 b);
+    void LoadMainBg3(const char *path);
+    void LoadMainBg2(u32 guideTextId);
 
     /* 0034 */ DataFileCache mDataFileCache;
     /* 003c */ BgMgr mBgMgr;

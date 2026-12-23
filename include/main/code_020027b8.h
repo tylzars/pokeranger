@@ -11,9 +11,9 @@ class MapFgmHandle : public HSN::FgmHandle {
 public:
     MapFgmHandle();
     virtual ~MapFgmHandle();
-    virtual BOOL Play(s32 a);
-    virtual BOOL Replay(s32 a);
-    virtual void SetVolume(s32 a);
+    virtual BOOL Play(s32 soundId);
+    virtual BOOL Replay(s32 soundId);
+    virtual void SetVolume(s32 volume);
 
     /* 10 */ MapFgmList *mList;
     /* 14 */ MapFgmHandle *mPrevHandle;

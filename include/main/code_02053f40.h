@@ -19,15 +19,15 @@ class MapCamera {
 public:
     MapCamera();
     ~MapCamera();
-    void FollowCharacter(Character *a, s32 b);
-    void FollowParty(s32 a, s32 b);
-    void FollowPoint(Vec3 *a, s32 b);
-    void LookAtPoint(Vec3 *a, s32 b);
-    void FollowLocalParty(s32 a);
+    void FollowCharacter(Character *character, s32 frameCount);
+    void FollowParty(s32 partyIndex, s32 frameCount);
+    void FollowPoint(Vec3 *point, s32 frameCount);
+    void LookAtPoint(Vec3 *point, s32 frameCount);
+    void FollowLocalParty(s32 frameCount);
     void ReleaseMapView();
-    BOOL SetupMapView(Map *a);
+    BOOL SetupMapView(Map *map);
     void AdvanceLookAt();
-    void PlaceInMap(Map *a);
+    void PlaceInMap(Map *map);
     void ResetMapCamera();
 
     /* 00 */ ZSortCamera mCamera;

@@ -17,7 +17,7 @@ struct RegionBlock;
 struct BgDesc;
 
 struct Bg {
-    Bg(u16 b);
+    Bg(u16 flags);
     virtual ~Bg();
     virtual void func_v2();
     virtual void func_v3();

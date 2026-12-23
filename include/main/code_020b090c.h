@@ -4,7 +4,7 @@
 
 class MessageTextReader {
 public:
-    MessageTextReader(s32 a);
+    MessageTextReader(s32 bufferSize);
     ~MessageTextReader();
 
     /* 000 */ u8 pad_000[0x40];

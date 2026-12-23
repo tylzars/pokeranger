@@ -13,7 +13,7 @@ public:
     static void *operator new(unsigned long size) {
         return ::operator new(size);
     }
-    EffectControl(EffectMgr *a);
+    EffectControl(EffectMgr *system);
     virtual ~EffectControl();
 
     /* 2b6 */ u16 mEffectId;

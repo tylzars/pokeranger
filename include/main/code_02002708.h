@@ -15,8 +15,8 @@ public:
     virtual BOOL IsDone();
     virtual u8 IsInUse();
     virtual s32 GetScriptControlId();
-    virtual void SaveState(ScriptControlState *a);
-    virtual void RestoreState(ScriptControlState *a);
+    virtual void SaveState(ScriptControlState *state);
+    virtual void RestoreState(ScriptControlState *state);
     Control() {
         mInUse = 1;
     }

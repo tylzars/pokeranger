@@ -63,14 +63,14 @@ void RefreshMissionProgress(MapSpawnMgr *mgr);
 #define ITEM_STATE_FLY_TO_COLLECTOR 2
 class Item : public Character {
 public:
-    Item(MapObjectSpawnParams *b, Map *c, Character *d);
+    Item(MapObjectSpawnParams *spawn, Map *map, Character *collector);
     virtual ~Item();
     virtual s32 GetCharacterKind();
     virtual s32 GetCharacterId();
     virtual s32 GetNoInKind();
     virtual s32 GetSpawnId();
     virtual s32 GetNameNo();
-    virtual BOOL TryStartTalkOrScript(s32 a);
+    virtual BOOL TryStartTalkOrScript(s32 playerIndex);
     virtual void UpdateCurrentState();
     virtual ObjDescEntry **GetObjDescs();
     virtual void UpdateMoveInput();

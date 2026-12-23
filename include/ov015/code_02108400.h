@@ -209,7 +209,7 @@ struct WirelessTag {
 };
 
 struct WirelessPacket {
-    void BuildPacket(void *param_2, u32 param_3, u32 param_4, u32 param_5);
+    void BuildPacket(void *data, u32 size, u32 resend, u32 transferId);
     WirelessTag mLinkTag;
     WirelessTag mGameTag;
     u8 mTransferId;

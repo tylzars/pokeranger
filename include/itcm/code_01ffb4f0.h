@@ -16,7 +16,7 @@ extern "C" {
 void AdvanceMapBgScroll(MapBg *mapBg);
 void AdvanceMapBgAnims(MapBg *mapBg);
 BOOL IsProbeFreeAt(MapColl &probe, Vec3 *position, s32 radius);
-HitNormal GetHitNormal(MapColl &a);
+HitNormal GetHitNormal(MapColl &probe);
 BOOL MoveAndSlideAlongWalls(MapColl &probe, Vec3 *start, Vec3 *target, Vec3 *result);
 BOOL MoveAndSidestepAtWalls(MapColl &probe, Vec3 *start, Vec3 *target, Vec3 *result);
 }

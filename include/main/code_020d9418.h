@@ -20,7 +20,7 @@ typedef struct ListedType {
     /* 04 */ u32 mBaseOffset;
 } ListedType;
 
-extern "C" void ReadFrameHeader(ThrowState *a, UnwindInfo *b);
+extern "C" void ReadFrameHeader(ThrowState *state, UnwindInfo *info);
 extern "C" void RestoreSavedRegistersAndJump(ThrowState *a, UnwindInfo *b, u32 c);
 
 void DispatchThrow(ThrowState *state);

@@ -22,10 +22,12 @@ enum WarningTitleTexFormat {
 };
 
 struct WarningTitleBillboard {
-    void DrawScaled(s32 b, s32 c, s32 d, s32 e);
+    void DrawScaled(s32 b, s32 c, s32 d, s32 scale);
     void Draw(s32 b, s32 c, s32 d);
-    WarningTitleBillboard *Load(WarningTitleTexFormat b, const char *c, s32 d, s32 e, const char *f, s32 g);
-    WarningTitleBillboard *Upload(WarningTitleTexFormat b, const void *c, s32 d, s32 e, const void *f, s32 g);
+    WarningTitleBillboard *Load(WarningTitleTexFormat format, const char *texPath, s32 width, s32 height,
+                                const char *plttPath, s32 plttSize);
+    WarningTitleBillboard *Upload(WarningTitleTexFormat format, const void *texels, s32 width, s32 height,
+                                  const void *palette, s32 paletteSize);
 
     /* 00 */ WarningTitleTexFormat mFormat;
     /* 04 */ u32 mWidth;
@@ -42,8 +44,8 @@ class WarningTitleIntro {
 public:
     WarningTitleIntro();
     ~WarningTitleIntro();
-    void DrawStar(s32 b, s32 c, s32 d, s32 e, s32 f);
-    void Draw(s32 b);
+    void DrawStar(s32 kind, s32 c, s32 d, s32 depth, s32 scale);
+    void Draw(s32 frame);
 
     /* 00 */ s32 mNextTexOffset;
     /* 04 */ s32 mNextPlttOffset;
@@ -57,7 +59,7 @@ class Back2 {
 public:
     Back2();
     virtual void DrawScenery(u32 a) = 0;
-    void Draw(s32 b);
+    void Draw(s32 frame);
 
     /* 04 */ WarningTitleBillboard mRangerLogo;
     /* 18 */ WarningTitleBillboard mRangerLogoBack;
@@ -70,9 +72,9 @@ public:
 class Land2 : public Back2 {
 public:
     Land2();
-    virtual void DrawScenery(u32 b);
-    void DrawOnidrill(s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
-    void DrawCloud(s32 b, s16 c, s16 d);
+    virtual void DrawScenery(u32 frame);
+    void DrawOnidrill(s32 frame, s32 c, s32 d, s32 e, s32 scale, s32 angle);
+    void DrawCloud(s32 kind, s16 offsetX, s16 phase);
 
     /* 7c */ WarningTitleBillboard mPokemonA;
     /* 90 */ WarningTitleBillboard mCloudA;
@@ -86,9 +88,9 @@ public:
 class Sea2 : public Back2 {
 public:
     Sea2();
-    virtual void DrawScenery(u32 b);
-    void DrawMantainOrLovecass(s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
-    void DrawBubble(s32 b, s32 c, s32 d, s32 e);
+    virtual void DrawScenery(u32 frame);
+    void DrawMantainOrLovecass(s32 kind, s32 c, s32 d, s32 depth, s32 scale, s32 angle);
+    void DrawBubble(s32 b, s32 c, s32 phase, s32 size);
 
     /* 7c */ WarningTitleBillboard mPokemonB;
     /* 90 */ WarningTitleBillboard mLight;
@@ -101,9 +103,9 @@ public:
 class Forest2 : public Back2 {
 public:
     Forest2();
-    virtual void DrawScenery(u32 b);
-    void DrawManky(s16 b, s16 c, s32 d, s16 e, s16 f, u8 g);
-    void DrawLeaf(s16 b, s16 c, s32 d, s32 e);
+    virtual void DrawScenery(u32 frame);
+    void DrawManky(s16 b, s16 c, s32 depth, s16 scale, s16 hopFrame, u8 isFlipped);
+    void DrawLeaf(s16 b, s16 c, s32 scale, s32 angle);
 
     /* 7c */ WarningTitleBillboard mPokemonC;
     /* 90 */ WarningTitleBillboard mSunLight;

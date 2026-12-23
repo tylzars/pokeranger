@@ -27,10 +27,10 @@ ObjEntry *TakeObjOamEntry(Obj *obj);
 
 class ObjBase : public Obj {
 public:
-    ObjBase(u16 a, u32 b);
+    ObjBase(u16 flags, u32 size);
     virtual ~ObjBase();
-    u8 *FindDesc(const char *a);
-    void LoadDataFile(const char *a);
+    u8 *FindDesc(const char *name);
+    void LoadDataFile(const char *path);
 
     /* 4c */ CachedDataFileRef *mDataFile;
 };

@@ -132,7 +132,7 @@ public:
     virtual BOOL IsControlDone();
     virtual s32 ReturnCharacterZero();
     virtual s32 ReturnCharacterOne();
-    virtual void SetAnimUpdatesEnabled(s32 a);
+    virtual void SetAnimUpdatesEnabled(s32 isSet);
     virtual void SetHelpDoneScriptId(s32 scriptId);
     virtual s32 GetHelpDoneScriptId();
     virtual ObjDescEntry **GetObjDescs();
@@ -159,10 +159,10 @@ public:
     virtual void Draw();
     virtual BOOL TryTouch(s32 playerIndex, s32 mode);
     virtual Vec3 GetEffectOffset();
-    virtual void SetPosition(Vec3 *a);
-    virtual void SetPositionCoords(s32 a, s32 b, s32 c);
+    virtual void SetPosition(Vec3 *position);
+    virtual void SetPositionCoords(s32 posX, s32 posY, s32 posZ);
     virtual Vec3 *GetPosition();
-    virtual void SetHeading(s32 a);
+    virtual void SetHeading(s32 heading);
     virtual s32 GetHeading();
     virtual s32 GetShapeExtent();
     virtual Vec3 *GetShapePosition();
@@ -185,11 +185,11 @@ public:
     virtual void StartCaptureReaction();
     virtual void StopCaptureReaction(s32 captureResult);
     virtual s32 GetMemberIndex();
-    virtual void SetMemberIndex(s32 a);
-    virtual Vec3 GetCellRectCorner(s32 a);
+    virtual void SetMemberIndex(s32 memberIndex);
+    virtual Vec3 GetCellRectCorner(s32 index);
     virtual BOOL IsBusy();
     void ClearPaletteAnim();
-    void SetDamageFlash(s32 b);
+    void SetDamageFlash(s32 isOn);
     s32 GetMoveInputHeading();
 
     /* 370 */ Vec3 mCollisionPush;

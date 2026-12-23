@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-extern "C" u8 *__clear(void *a, u32 b);
+extern "C" u8 *__clear(void *dest, u32 size);

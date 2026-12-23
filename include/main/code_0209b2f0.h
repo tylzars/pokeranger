@@ -53,7 +53,7 @@ struct ScriptThread;
 #define SCRIPT_OPCODE_COMMAND 0x9a
 
 typedef void (ScriptThread::*ScriptOpcodeFunc)();
-typedef s32 (ScriptThread::*ScriptStepFunc)(s32 a);
+typedef s32 (ScriptThread::*ScriptStepFunc)(s32 step);
 
 extern ScriptOpcodeFunc gScriptOpcodeTable[32];
 extern ScriptStepFunc gScriptCommandTable[234];

@@ -31,7 +31,7 @@ struct TravelTitleVramOffsets {
 // A textured quad whose texels, and palette if it has one, are in VRAM
 class TravelTitleBillboard {
 public:
-    void SetTexture(u32 a, u32 b, u32 c);
+    void SetTexture(u32 field29, u32 lowWrapBits, u32 highWrapBits);
     void Draw(s32 a, s32 b, s32 c);
 
     /* 00 */ s32 mFormat;
@@ -44,13 +44,15 @@ public:
 // Billboard loaded from texel and palette files
 class TravelTitleLoadedBillboard : public TravelTitleBillboard {
 public:
-    TravelTitleLoadedBillboard(s32 a, const char *b, s32 c, s32 d, const char *e, s32 f);
+    TravelTitleLoadedBillboard(s32 format, const char *texPath, s32 width, s32 height, const char *plttPath,
+                               s32 plttSize);
 };
 
 // Billboard made from texels and a palette already in memory
 class TravelTitleUploadedBillboard : public TravelTitleBillboard {
 public:
-    TravelTitleUploadedBillboard(s32 a, const u8 *b, s32 c, s32 d, const u16 *e, s32 f);
+    TravelTitleUploadedBillboard(s32 format, const u8 *texels, s32 width, s32 height, const u16 *palette,
+                                 s32 paletteSize);
 };
 
 class ModeTravelInit : public Mode {

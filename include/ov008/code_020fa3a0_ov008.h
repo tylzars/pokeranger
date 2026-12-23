@@ -57,7 +57,8 @@ class ModeStaffroll;
 void ModeStaffrollVBlank();
 
 struct OamEntry {
-    void SetOamEntry(s16 b, s16 c, u32 d, u32 e, u32 f, u32 g, u32 h, u32 i, u32 j, u32 k, u32 l);
+    void SetOamEntry(s16 b, s16 c, u32 attr2Bits, u32 attr0Bits, u32 flag2Set, u32 attrBits, u32 sizeBits,
+                     u32 flag13Set, u32 tile, u32 palette, u32 matrixIndex);
     /* 00 */ u32 mAttrs;
     /* 04 */ u16 mTileAndPalette;
     /* 06 */ s16 mAffineParam;

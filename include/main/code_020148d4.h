@@ -37,7 +37,7 @@ struct StoredStatusValues {
 typedef struct PokemonDataTable {
     PokemonDataTable();
     ~PokemonDataTable();
-    PokemonRecord *GetPokemonRecord(s32 b);
+    PokemonRecord *GetPokemonRecord(s32 pokemonId);
     BOOL IsExcludedSpecies(s32 species);
     /* 00 */ PokemonDataEntry *mEntries;
     /* 04 */ void *mPokemonCsv;
@@ -166,14 +166,14 @@ struct PartyMember {
 };
 
 struct Party {
-    void SkipMemberAhead(s32 b);
-    Vec3 GetMemberSkipPosition(s32 b);
-    BOOL CanMemberSkipAhead(s32 b);
-    BOOL IsMemberTrailClear(s32 b);
-    BOOL GetFlyingTrailPosition(s32 b, Vec3 *c);
-    BOOL GetGroundTrailPosition(s32 b, Vec3 *c);
+    void SkipMemberAhead(s32 member);
+    Vec3 GetMemberSkipPosition(s32 member);
+    BOOL CanMemberSkipAhead(s32 member);
+    BOOL IsMemberTrailClear(s32 member);
+    BOOL GetFlyingTrailPosition(s32 member, Vec3 *output);
+    BOOL GetGroundTrailPosition(s32 member, Vec3 *output);
     void CutTrailLoops();
-    s32 InsertPlayerMember(PlayerMemberRecord *b, u16 c, s32 d);
+    s32 InsertPlayerMember(PlayerMemberRecord *source, u16 tag, s32 index);
     void AssignMemberIndices();
     /* 0x00 */ u32 mPlayerIndex;
     /* 0x04 */ Vec3 mPosition;
@@ -362,8 +362,8 @@ struct PlayerRecord {
         }
     }
     void UpdateZukanAllCapturedFlag();
-    u32 GetItemFlag(u32 b);
-    void SetItemFlag(u32 b, u32 c);
+    u32 GetItemFlag(u32 item);
+    void SetItemFlag(u32 item, u32 flag);
     /* 0x000 */ u8 mPlayerKind;
     /* 0x001 */ u8 pad_001[0x1];
     /* 0x002 */ u16 mName[16];
@@ -801,8 +801,8 @@ typedef struct GameData : CommonData {
     GameData();
     ~GameData();
     void AddPendingCountToStat();
-    void SetupForMission(s32 b);
-    void ClearDeliveryMission(s32 b);
+    void SetupForMission(s32 missionId);
+    void ClearDeliveryMission(s32 missionId);
     void SetupNewGame();
     /* 260c */ SaveData mSaveData;
     /* 56e0 */ u8 mUnk_56e0;

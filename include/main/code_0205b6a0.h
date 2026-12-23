@@ -53,10 +53,10 @@ public:
     static void *operator new(unsigned long a) {
         return ::operator new(a);
     }
-    MapSpecialFgmPoint(Map *a, MapFgmPointParams *b, s32 c);
+    MapSpecialFgmPoint(Map *map, MapFgmPointParams *params, s32 count);
     virtual ~MapSpecialFgmPoint();
     void Update();
-    void SetVolumeScale(s32 a);
+    void SetVolumeScale(s32 scale);
 
     /* 04 */ Map *mMap;
     /* 08 */ MapFgmHandle *mFgmHandles;
@@ -71,10 +71,10 @@ public:
     static void *operator new(unsigned long a) {
         return ::operator new(a);
     }
-    MapSpecial(Map *a);
+    MapSpecial(Map *map);
     virtual ~MapSpecial();
-    virtual void SaveState(StoredMapSpecial *a);
-    virtual void RestoreState(StoredMapSpecial *a);
+    virtual void SaveState(StoredMapSpecial *saved);
+    virtual void RestoreState(StoredMapSpecial *saved);
     virtual void Update();
     virtual void UpdateWeather() {}
     virtual void SetDisabled(s32 a) {
@@ -120,7 +120,7 @@ public:
     virtual void SetFlowKindSpeed(s32 a, s32 b) {
         mFlowKinds[a].mSpeed = b;
     }
-    virtual void ResetFlowKindSpeed(s32 a);
+    virtual void ResetFlowKindSpeed(s32 kind);
     virtual s32 GetFlowKindMode(s32 a) {
         return mFlowKinds[a].mMode;
     }
@@ -152,8 +152,8 @@ public:
     virtual void ShowKiriBlack(s32 a) {}
     virtual void HideKiriBlack(s32 a) {}
     void UpdateScriptFgm();
-    void StopScriptFgm(s32 a, s32 b);
-    void AddScriptFgm(s32 a);
+    void StopScriptFgm(s32 fgmId, s32 fadeFrames);
+    void AddScriptFgm(s32 fgmId);
 
     /* 04 */ u8 mDisabled;
     /* 05 */ u8 mPaused;
@@ -172,13 +172,13 @@ public:
 
 class MapSpecialDragonWind : public MapSpecial {
 public:
-    MapSpecialDragonWind(Map *a);
+    MapSpecialDragonWind(Map *map);
     virtual ~MapSpecialDragonWind();
-    virtual void SaveState(StoredMapSpecial *a);
-    virtual void RestoreState(StoredMapSpecial *a);
+    virtual void SaveState(StoredMapSpecial *saved);
+    virtual void RestoreState(StoredMapSpecial *saved);
     virtual void Update();
     virtual void UpdateWeather();
-    virtual Vec3 GetBaseFlowVelocity(const Vec3 *a);
+    virtual Vec3 GetBaseFlowVelocity(const Vec3 *position);
     void ResetWind();
 
     /* 80 */ s32 mState;
@@ -189,11 +189,11 @@ public:
 
 class MapSpecialDragonFire : public MapSpecial {
 public:
-    MapSpecialDragonFire(Map *a, const DragonFireEntry *b, s32 c);
+    MapSpecialDragonFire(Map *map, const DragonFireEntry *entries, s32 count);
     virtual ~MapSpecialDragonFire();
-    void ApplyFireState(s32 a);
-    virtual void SaveState(StoredMapSpecial *a);
-    virtual void RestoreState(StoredMapSpecial *a);
+    void ApplyFireState(s32 fire);
+    virtual void SaveState(StoredMapSpecial *saved);
+    virtual void RestoreState(StoredMapSpecial *saved);
     virtual void Update();
     virtual void UpdateWeather();
 
@@ -213,7 +213,7 @@ struct SunlightSpot {
 
 class MapSpecialForestSunlight : public MapSpecial {
 public:
-    MapSpecialForestSunlight(Map *a);
+    MapSpecialForestSunlight(Map *map);
     virtual ~MapSpecialForestSunlight();
     virtual void Update();
     virtual void UpdateWeather();
@@ -224,12 +224,12 @@ public:
 
 class MapSpecialForest2 : public MapSpecial {
 public:
-    MapSpecialForest2(Map *a);
+    MapSpecialForest2(Map *map);
     virtual ~MapSpecialForest2();
     virtual void Update();
     virtual void UpdateWeather();
-    virtual void ShowKiriBlack(s32 a);
-    virtual void HideKiriBlack(s32 a);
+    virtual void ShowKiriBlack(s32 frames);
+    virtual void HideKiriBlack(s32 frames);
 
     /* 80 */ s32 mState;
     /* 84 */ u16 mFadeFrames;
@@ -238,12 +238,12 @@ public:
 
 class MapSpecialMountain : public MapSpecial {
 public:
-    MapSpecialMountain(Map *a);
+    MapSpecialMountain(Map *map);
     virtual ~MapSpecialMountain();
     virtual void Update();
     virtual void UpdateWeather();
-    virtual void ShowKiriWhite(s32 a);
-    virtual void HideKiriWhite(s32 a);
+    virtual void ShowKiriWhite(s32 frames);
+    virtual void HideKiriWhite(s32 frames);
 
     /* 80 */ s32 mState;
     /* 84 */ u16 mFadeFrames;
@@ -253,19 +253,19 @@ public:
 // No map uses it.
 class MapSpecialUnused : public MapSpecial {
 public:
-    MapSpecialUnused(Map *a);
+    MapSpecialUnused(Map *map);
     virtual ~MapSpecialUnused();
     virtual void NopMapSpecialUnused();
 };
 
 class MapSpecialEnemybaseSensor : public MapSpecial {
 public:
-    MapSpecialEnemybaseSensor(Map *a);
+    MapSpecialEnemybaseSensor(Map *map);
     virtual ~MapSpecialEnemybaseSensor() {}
-    void ApplySensorState(s32 a, s32 b);
-    Yakumono *RespawnSensor(Yakumono *a, s32 b);
-    virtual void SaveState(StoredMapSpecial *a);
-    virtual void RestoreState(StoredMapSpecial *a);
+    void ApplySensorState(s32 sensor, s32 state);
+    Yakumono *RespawnSensor(Yakumono *object, s32 yakumonoId);
+    virtual void SaveState(StoredMapSpecial *saved);
+    virtual void RestoreState(StoredMapSpecial *saved);
     virtual void Update();
     virtual void UpdateWeather() {}
 
@@ -283,12 +283,12 @@ struct SeaTidePoint {
 
 class MapSpecialSeaTide : public MapSpecial {
 public:
-    MapSpecialSeaTide(Map *a);
+    MapSpecialSeaTide(Map *map);
     virtual ~MapSpecialSeaTide();
-    s32 FindTidePoint(const Vec3 *a);
+    s32 FindTidePoint(const Vec3 *position);
     virtual void Update();
     virtual void UpdateWeather();
-    virtual Vec3 GetTidePoint(const Vec3 *a);
+    virtual Vec3 GetTidePoint(const Vec3 *position);
     virtual BOOL IsTideKind0() {
         if (mTideKind == 0) {
             return TRUE;
@@ -321,7 +321,7 @@ public:
 
 class MapSpecialZero1 : public MapSpecial {
 public:
-    MapSpecialZero1(Map *a);
+    MapSpecialZero1(Map *map);
     virtual ~MapSpecialZero1() {}
     virtual Character *FindOrSpawnYakumono();
 
@@ -330,30 +330,30 @@ public:
 
 class MapSpecialHarbor : public MapSpecial, public MapSpecialLaplace {
 public:
-    MapSpecialHarbor(Map *a);
+    MapSpecialHarbor(Map *map);
     virtual ~MapSpecialHarbor() {}
     virtual void Update();
 };
 
 class MapSpecialSouth : public MapSpecialZero1, public MapSpecialLaplace {
 public:
-    MapSpecialSouth(Map *a);
+    MapSpecialSouth(Map *map);
     virtual ~MapSpecialSouth() {}
 };
 
 class MapSpecialScroll : public MapSpecial {
 public:
-    MapSpecialScroll(Map *a, s32 b, s32 c);
+    MapSpecialScroll(Map *map, s32 rootIndex, s32 speed);
     virtual ~MapSpecialScroll();
     void UpdatePathPosition();
-    void StartPath(s32 a);
-    virtual void SaveState(StoredMapSpecial *a);
-    virtual void RestoreState(StoredMapSpecial *a);
+    void StartPath(s32 rootIndex);
+    virtual void SaveState(StoredMapSpecial *saved);
+    virtual void RestoreState(StoredMapSpecial *saved);
     virtual void Update();
     virtual void UpdateWeather();
-    virtual BOOL TryFollowWithCamera(MapCamera *a, s32 b);
-    virtual void SpeedUpScroll(s32 a);
-    virtual void SlowDownScroll(s32 a);
+    virtual BOOL TryFollowWithCamera(MapCamera *camera, s32 frames);
+    virtual void SpeedUpScroll(s32 steps);
+    virtual void SlowDownScroll(s32 steps);
 
     /* 80 */ u8 mScrolling;
     /* 81 */ u8 pad_81[0x3];
@@ -365,10 +365,10 @@ public:
 
 class MapSpecialSubmarine : public MapSpecialScroll {
 public:
-    MapSpecialSubmarine(Map *a, s32 b, s32 c, u8 d);
+    MapSpecialSubmarine(Map *map, s32 rootIndex, s32 speed, u8 kiriOn);
     virtual ~MapSpecialSubmarine() {}
-    virtual void SaveState(StoredMapSpecial *a);
-    virtual void RestoreState(StoredMapSpecial *a);
+    virtual void SaveState(StoredMapSpecial *saved);
+    virtual void RestoreState(StoredMapSpecial *saved);
     virtual void Update();
     virtual void UpdateWeather();
 

@@ -39,7 +39,7 @@ struct SegmentChainData {
 #define SEGMENT_CHAIN_OLD_END_EXTENDED 0x80
 // Chain of billboard segments placed along a ring of past positions.
 struct SegmentChain {
-    SegmentChain(Pokemon *b, s32 c);
+    SegmentChain(Pokemon *character, s32 kind);
     ~SegmentChain();
     static void *operator new(unsigned long size) {
         return AllocSegmentChain(size);

@@ -28,7 +28,7 @@ public:
     Controller() : mKeys(0) {}
     virtual void ReadKeys();
     virtual u16 GetKeys();
-    virtual u16 GetKeyBits(u16 b, ...);
+    virtual u16 GetKeyBits(u16 mask, ...);
 
     /* 04 */ u16 mKeys;
 };
@@ -46,7 +46,7 @@ class ControllerStd : public Singleton<ControllerStd> {
 public:
     ControllerStd();
     virtual void UpdateController();
-    void UpdateKeys(u16 b);
+    void UpdateKeys(u16 keys);
 
     /* 04 */ s32 mRepeatInterval;
     /* 08 */ s32 mRepeatDelay;

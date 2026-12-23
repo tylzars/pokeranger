@@ -29,7 +29,7 @@ public:
 
 class MenuFileSelect : private MenuBase {
 public:
-    MenuFileSelect(const MenuParams &a, s32 b);
+    MenuFileSelect(const MenuParams &params, s32 isFirstMenu);
     virtual ~MenuFileSelect();
     virtual s32 UpdateMenu();
     virtual void DrawMenu();
@@ -39,15 +39,15 @@ public:
     virtual s32 GetMenuExitChoice();
     virtual s32 GetMenuPick(s32 a, s32 b);
 
-    void SetSaveSelectIconParked(BOOL b);
-    void SetSaveIconParked(BOOL b);
-    void SetCommuIconsParked(BOOL b);
-    void SetRankIconsParked(BOOL b);
+    void SetSaveSelectIconParked(BOOL parked);
+    void SetSaveIconParked(BOOL parked);
+    void SetCommuIconsParked(BOOL parked);
+    void SetRankIconsParked(BOOL parked);
     void PrintMenuHeader();
     void LoadIcons();
     void LoadMenuSaveBg();
-    void LoadMenuSaveFrontBg(BOOL a);
-    void SetupItemWindow(s32 a, BOOL b);
+    void LoadMenuSaveFrontBg(BOOL useSave2);
+    void SetupItemWindow(s32 item, BOOL isPicked);
 
     /* 0042 */ u8 pad_0042[0x2];
     /* 0044 */ u32 mTextPixels;
@@ -120,8 +120,8 @@ public:
     virtual FactoryBase *UpdateMode();
     virtual void DrawMode();
     void UpdateVolumeFade();
-    void FadeVolume(s32 a, s32 b);
-    void SetMenu(s32 a, BOOL b);
+    void FadeVolume(s32 volume, s32 frames);
+    void SetMenu(s32 menu, BOOL isFirstMenu);
 
     /* 034 */ DataFileCache mDataFileCache;
     /* 03c */ BgMgr mBgMgr;

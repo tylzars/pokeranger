@@ -57,7 +57,7 @@ struct CharacterSpawnFormat2 {
 struct MissionData {
     MissionData();
     ~MissionData();
-    s32 GetMapMissionId(s32 b);
+    s32 GetMapMissionId(s32 missionId);
     BOOL IsMissionNonFreeBySecondFlag();
     BOOL IsMissionNonFreeByIdOrFirstFlag();
 

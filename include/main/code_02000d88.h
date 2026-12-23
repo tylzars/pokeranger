@@ -12,7 +12,7 @@ namespace HSN {
 class HeapBase : public ObjLinkM<HeapBase> {
 public:
     HeapBase() {}
-    HeapBase(u32 *a, s32 b);
+    HeapBase(u32 *buffer, s32 size);
     virtual s32 GetStart() {
         return 0;
     }

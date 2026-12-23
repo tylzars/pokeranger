@@ -82,7 +82,7 @@ struct ObjDescFrameView {
 };
 
 struct Obj {
-    Obj(u32 a);
+    Obj(u32 flags);
     Obj(Obj &source);
     virtual ~Obj();
     virtual void UpdateObj();

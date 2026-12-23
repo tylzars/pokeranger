@@ -95,7 +95,7 @@ public:
     static void *operator new(unsigned long size) {
         return ::operator new(size);
     }
-    MapBg(MapBgParams *b);
+    MapBg(MapBgParams *params);
     virtual ~MapBg();
     virtual void vfunc_2();
     virtual void ReleaseBg();

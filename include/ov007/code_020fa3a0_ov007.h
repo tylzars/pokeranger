@@ -37,14 +37,14 @@ void ModeDistselectVBlank();
 
 class DistselectPlayer : public EffectFadeBase {
 public:
-    DistselectPlayer(s32 b);
+    DistselectPlayer(s32 isHeroine);
     virtual ~DistselectPlayer();
     virtual void Update();
     virtual void DrawEffect();
     void UpdateColorFade();
     void StartShrink();
     void UpdateShrink();
-    void StartMove(s32 b);
+    void StartMove(s32 moveKind);
     void UpdateMove();
 
     /* 2bb */ u8 pad_2bb[0x1];

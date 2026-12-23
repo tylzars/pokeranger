@@ -11,22 +11,22 @@ class ModeSoundLoad {
 public:
     virtual ~ModeSoundLoad();
     BOOL IsModeSoundSeqPlaying();
-    s32 StopModeSoundSeq(s32 b);
-    void StartSoundSeqWithGroup(s32 b, s32 c, s32 d);
-    void LoadKind3SoundGroup(s32 b);
-    void LoadKind2SoundGroup(s32 b);
-    void LoadKind1SoundGroup(s32 b);
-    void LoadKind0SoundGroup(s32 b);
-    BOOL SetSoundGroup(s32 b, s32 c);
-    BOOL AddSoundGroup(s32 b, s32 c);
-    void ReloadSoundGroupsBeforeKind(s32 b);
+    s32 StopModeSoundSeq(s32 fadeFrames);
+    void StartSoundSeqWithGroup(s32 groupNo, s32 seqNo, s32 fadeFrames);
+    void LoadKind3SoundGroup(s32 groupNo);
+    void LoadKind2SoundGroup(s32 groupNo);
+    void LoadKind1SoundGroup(s32 groupNo);
+    void LoadKind0SoundGroup(s32 groupNo);
+    BOOL SetSoundGroup(s32 kind, s32 groupNo);
+    BOOL AddSoundGroup(s32 kind, s32 groupNo);
+    void ReloadSoundGroupsBeforeKind(s32 kind);
     void UnloadSoundGroupsFromKind2();
     void UnloadSoundGroupsFromKind1();
-    void UnloadSoundGroupsFromKind(s32 b);
+    void UnloadSoundGroupsFromKind(s32 kind);
     void ResetSoundGroups();
-    BOOL IsSoundGroupLoaded(s32 b);
-    BOOL IsSoundGroupLoadedAsKind(s32 b, s32 c);
-    BOOL IsSoundGroupLoadedBelowKind3(s32 b);
+    BOOL IsSoundGroupLoaded(s32 groupNo);
+    BOOL IsSoundGroupLoadedAsKind(s32 kind, s32 groupNo);
+    BOOL IsSoundGroupLoadedBelowKind3(s32 groupNo);
 
     /* 04 */ s32 mPendingHeapState;
     /* 08 */ s32 mGroupCount;

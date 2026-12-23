@@ -56,5 +56,5 @@ extern VtablePrefix gVmiClassVtable;
 extern VtablePrefix gSiClassVtable;
 extern VtablePrefix gClassVtable;
 
-extern "C" u8 *__dynamic_cast(u8 **a, std::type_info *b, std::type_info *c);
+extern "C" u8 *__dynamic_cast(u8 **object, std::type_info *sourceType, std::type_info *targetType);
 void SearchCastBases(u8 *object, ClassTypeView *classType, CastSearch *search);

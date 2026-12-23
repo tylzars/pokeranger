@@ -779,7 +779,7 @@ public:
     virtual void PrintSummary();
     virtual s32 PrintList(BOOL forced);
     void ReleaseRadarAnim();
-    void StartRadarAnim(s32 a);
+    void StartRadarAnim(s32 row);
 
     /* 59b2 */ u8 pad_59b2[0x2];
     /* 59b4 */ void *mRadarIconFile;
@@ -797,7 +797,7 @@ public:
     virtual s32 PrintList(BOOL forced);
 };
 
-s32 GetMiniMapFirstIconInput(MenuMiniMapFirst *a, s32 b, s32 c);
+s32 GetMiniMapFirstIconInput(MenuMiniMapFirst *menu, s32 b, s32 c);
 
 class MenuPlayerSub : public MenuBase {
 public:
@@ -823,9 +823,9 @@ public:
     /* 4515 */ u8 mCompleteShown;
 };
 
-s32 GetMiniMapIconInput(MenuMiniMapBase *a, s32 b, s32 c);
-void LoadMiniMapIcons(MenuMiniMapBase *a);
-void LoadMiniMapWazaIcons(MenuMiniMapBase *a);
+s32 GetMiniMapIconInput(MenuMiniMapBase *menu, s32 b, s32 c);
+void LoadMiniMapIcons(MenuMiniMapBase *owner);
+void LoadMiniMapWazaIcons(MenuMiniMapBase *owner);
 void UpdateMiniMap(MenuMiniMapBase *menu);
 
 class MenuPlayer : public MenuPlayerSub {
@@ -1098,7 +1098,7 @@ public:
     void UpdateClientPicturePosition();
     void LoadClientPicture();
     void UpdatePageScroll();
-    void CopyDetailText(u16 *a, const u16 *b);
+    void CopyDetailText(u16 *dest, const u16 *source);
 
     /* 0042 */ u8 pad_0042[0x2];
     /* 0044 */ u32 mTextPixels[0x820];

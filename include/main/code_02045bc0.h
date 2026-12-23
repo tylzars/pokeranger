@@ -83,20 +83,20 @@ public:
     TPTargetMgr();
     virtual ~TPTargetMgr();
     virtual void StartDrag(s32 index);
-    virtual void SetHoldAfterDrag(s32 a, u8 b);
+    virtual void SetHoldAfterDrag(s32 playerIndex, u8 holdAfterDrag);
     virtual void StopDrag(s32 playerIndex);
     virtual void FinishDrag(s32 playerIndex);
     virtual void SetDragLocked(s32 playerIndex, u8 isLocked);
     virtual void SetDragStartPoint(s32 playerIndex, Vec3 *point);
     virtual void SetDragEndPoint(s32 playerIndex, Vec3 *point);
     virtual void DrawDrag(s32 playerIndex);
-    virtual void NopAfterPlayerTouch(s32 a);
+    virtual void NopAfterPlayerTouch(s32 playerIndex);
     virtual void SetDragHidden(s32 playerIndex, u8 isHidden);
     virtual s32 OnTouchPressed(s32 player, ScreenPoint *point, TPTarget *target);
     virtual s32 OnTouchReleased(s32 player, TPTarget *target);
     virtual s32 OnTouchDown(s32 player, TPTarget *target);
 
-    void UpdatePlayerTouch(s32 a);
+    void UpdatePlayerTouch(s32 player);
 
     /* 04 */ TPTarget *mHead;
     /* 08 */ PlayerTouchState mPlayerStates[1];

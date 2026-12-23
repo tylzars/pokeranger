@@ -28,11 +28,11 @@ typedef struct SaveFileMgr {
     SaveFileMgr();
     ~SaveFileMgr();
 
-    s32 QueueSaveIfBusy(void *b, u32 c, const char *d, s32 e);
-    s32 WriteExistingSaveFile(void *b, u32 c, const char *d, u8 e);
+    s32 QueueSaveIfBusy(void *data, u32 size, const char *name, s32 kind);
+    s32 WriteExistingSaveFile(void *data, u32 size, const char *name, u8 holdTail);
     s32 OpenSaveForWrite();
     SaveRequest *FindSaveRequest();
-    BOOL AddSaveRequest(void *b, u32 c, const char *d, s32 e);
+    BOOL AddSaveRequest(void *data, u32 size, const char *name, s32 kind);
     void ClearSaveRequests();
     s32 OpenSaveStore();
     s32 FormatSaveStoreIfNeeded();

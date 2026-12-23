@@ -30,7 +30,7 @@ class Telop {
 public:
     Telop(s32 rowId);
     ~Telop();
-    void Start(s32 a);
+    void Start(s32 rowId);
     void StartEx(s32 rowId, s32 variant);
     void Draw();
     void Update();

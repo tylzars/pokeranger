@@ -15,7 +15,7 @@ struct SeededRandomState;
 
 class EffectMgr {
 public:
-    EffectMgr(s32 a, s32 b, s32 c, HitAreaPool *d);
+    EffectMgr(s32 effectCount, s32 emitterCount, s32 fileCacheSize, HitAreaPool *hitAreas);
     ~EffectMgr();
 
     /* 0000 */ HitAreaPool *mHitAreas;

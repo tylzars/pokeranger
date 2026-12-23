@@ -129,10 +129,10 @@ struct MapCaptureRecord;
 
 class MapData {
 public:
-    MapData(s32 a);
-    inline void LocateGraphicsBlocks(const u8 *q, const u8 *w, const u8 *r);
+    MapData(s32 mapId);
+    inline void LocateGraphicsBlocks(const u8 *charFile, const u8 *screenFile, const u8 *paletteFile);
     virtual ~MapData();
-    MapCollEntry *GetMapCollEntry(s32 a);
+    MapCollEntry *GetMapCollEntry(s32 entryIndex);
     s32 LookupMapRecordIndex();
     s32 FindMapRecordIndex(const char *name);
     MapRecord *GetMapRecord(s32 index);
@@ -175,7 +175,7 @@ struct WipeFileBuffer {
 
 class MapWeatherLayers {
 public:
-    inline MapWeatherLayers(Map *a);
+    inline MapWeatherLayers(Map *map);
     inline ~MapWeatherLayers();
 
     /* 0000 */ s32 mFileCount;
@@ -202,7 +202,7 @@ public:
 
 class MapWeatherSet : public MapWeatherLayers {
 public:
-    MapWeatherSet(Map *a);
+    MapWeatherSet(Map *map);
     ~MapWeatherSet();
 
     /* 0244 */ MapWeatherSmokeWhite mWhiteSmoke;
@@ -281,7 +281,7 @@ public:
     virtual PokemonList *GetPokemonList();
     virtual PokemonList *GetLineupList();
     virtual BOOL TryMapFollowWithCamera(MapCamera *camera, s32 frames);
-    virtual BOOL ContainsPoint(const Vec3 *a);
+    virtual BOOL ContainsPoint(const Vec3 *point);
     virtual void SetLookAt(const Vec3 &lookAt);
     virtual Vec3 *GetLookAt();
     virtual void SetLookAtInMap(Vec3 *lookAtInMap);
@@ -357,7 +357,7 @@ public:
         return ::operator new(size);
     }
     Map(MapLoadParams *loadParams, SaveData *reloadState, s32 effectCount, s32 emitterCount, s32 fileCacheSize);
-    Vec3 FindRecordPosBelow(Vec3 *b);
+    Vec3 FindRecordPosBelow(Vec3 *pos);
     void SetSecondMapBgScroll(s32 scrollX, s32 scrollY);
     void SetFirstMapBgScroll(s32 scrollX, s32 scrollY);
     BOOL DrawCoverPolygon();
@@ -369,8 +369,8 @@ public:
     MapItemList *GetItemList();
     CharacterList *GetCharacterList();
     u8 GetMapStatIndex();
-    void SetMapSpecialPaused(BOOL b);
-    void SetMapSunlightPaused(BOOL b);
+    void SetMapSpecialPaused(BOOL paused);
+    void SetMapSunlightPaused(BOOL paused);
     MapYakumonoList *GetYakumonoList();
     EffectMgr *GetEffectMgr();
     s32 GetMapRecordHeading(MapRecord *mapRecord);

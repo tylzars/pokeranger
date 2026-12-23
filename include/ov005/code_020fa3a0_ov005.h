@@ -19,7 +19,7 @@
 
 class NameselectPlayer : public Billboard {
 public:
-    NameselectPlayer(u8 a);
+    NameselectPlayer(u8 playerKind);
     static void *operator new(unsigned long size) {
         return ::operator new(size);
     }
@@ -48,7 +48,7 @@ public:
         virtual ~SubEffect() {}
     };
 
-    NameselectPlayerS(u8 a);
+    NameselectPlayerS(u8 playerKind);
     static void *operator new(unsigned long size) {
         return ::operator new(size);
     }
@@ -83,9 +83,9 @@ public:
         static void operator delete(void *block) {
             ::operator delete(block);
         }
-        NameselectCursor(ObjDescEntry *b);
+        NameselectCursor(ObjDescEntry *desc);
         virtual ~NameselectCursor();
-        void Place(s8 a, s32 b, s32 c, s32 d, s8 e);
+        void Place(s8 animId, s32 b, s32 c, s32 d, s8 frames);
         void DrawWithAlpha();
         void Update();
 
@@ -94,9 +94,9 @@ public:
         /* 2b2 */ u8 mAlpha;
     };
 
-    NameselectSetString(s32 a);
+    NameselectSetString(s32 maxLength);
     ~NameselectSetString();
-    void Reset(s32 a);
+    void Reset(s32 maxLength);
 
     /* 00 */ HSN::FgmHandle mFgm;
     /* 10 */ NameselectCursor *mKeyCursor;
@@ -134,7 +134,7 @@ public:
     virtual ~ModeNameselect();
     virtual FactoryBase *UpdateMode();
     virtual void DrawMode();
-    void ChangeMenu(s32 a);
+    void ChangeMenu(s32 menuId);
 
     /* 034 */ DataFileCache mDataFileCache;
     /* 03c */ BgMgr mBgMgr;
@@ -160,7 +160,7 @@ public:
     static void *operator new(unsigned long size) {
         return ::operator new(size);
     }
-    MenuNameselectBase(const MenuParams &a);
+    MenuNameselectBase(const MenuParams &params);
     virtual ~MenuNameselectBase();
     virtual s32 UpdateMenu();
     virtual void DrawMenu();
@@ -212,7 +212,7 @@ public:
 
 class MenuNameselectInput : public MenuBase {
 public:
-    MenuNameselectInput(const MenuParams &a);
+    MenuNameselectInput(const MenuParams &params);
     virtual ~MenuNameselectInput();
     virtual s32 UpdateMenu();
     virtual void DrawMenu();
@@ -220,7 +220,7 @@ public:
     virtual BOOL IsMenuCloseDone();
     virtual s32 GetMenuId();
 
-    void LoadBgs(s32 a);
+    void LoadBgs(s32 page);
 
     /* 0042 */ u8 pad_0042[0x1002];
     /* 1044 */ void *mToumeiFile;
@@ -239,7 +239,7 @@ public:
 
 class MenuNameselectConfirm : public MenuBase {
 public:
-    MenuNameselectConfirm(const MenuParams &a);
+    MenuNameselectConfirm(const MenuParams &params);
     virtual ~MenuNameselectConfirm();
     virtual s32 UpdateMenu();
     virtual void DrawMenu();
@@ -265,7 +265,7 @@ public:
 
 class MenuNameselectFinish : public MenuNameselectBase {
 public:
-    MenuNameselectFinish(const MenuParams &a);
+    MenuNameselectFinish(const MenuParams &params);
     virtual ~MenuNameselectFinish();
     virtual void StartMenuClose();
     virtual BOOL IsMenuCloseDone();
