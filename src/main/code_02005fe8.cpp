@@ -236,14 +236,14 @@ ControlMove::~ControlMove() {
     if (mProbeFrames == 0x5b && mSavedProbeDisabled == 0) {
         Unk02003260A *p = IsCharacterHandleValid(&mOwnerHandle) ? mOwnerHandle.mCharacter : NULL;
         if (p != NULL) {
-            p->mUnk_2fc.mDisabled = 0;
+            p->mProbe.mDisabled = 0;
         }
     }
 }
 
 void ControlMove::PlayMoveFgm(Unk02003260A *character) {
-    if (character != NULL && (character->vfunc_08() == 3 || character->vfunc_08() == 4) &&
-        character->vfunc_10() == 0x38 && character->mUnk_3f8 == 1) {
+    if (character != NULL && (character->GetCharacterKind() == 3 || character->GetCharacterKind() == 4) &&
+        character->GetCharacterId() == 0x38 && character->mUnk_3f8 == 1) {
         s32 prevCommandPos = mPrevCommandPos;
         s32 commandPos = character->mUnk_2ac;
         if ((prevCommandPos != commandPos && commandPos == 1) || (prevCommandPos != commandPos && commandPos == 5)) {
@@ -307,9 +307,9 @@ void ControlMove::func_v2(Unk02003260A *owner) {
         if (mProbeFrames < 0x5a) {
             mProbeFrames++;
         } else if (mProbeFrames == 0x5a) {
-            mSavedProbeDisabled = owner->mUnk_2fc.mDisabled;
+            mSavedProbeDisabled = owner->mProbe.mDisabled;
             if (mSavedProbeDisabled == 0) {
-                owner->mUnk_2fc.mDisabled = 1;
+                owner->mProbe.mDisabled = 1;
             }
             mProbeFrames = 0x5b;
         }

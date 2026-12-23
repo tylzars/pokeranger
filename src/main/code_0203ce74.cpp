@@ -198,7 +198,7 @@ int UpdateTimersAndFollow(Pokemon *object) {
 
 // Picks the member's follow point around the player, stepping outward until it is blocked.
 void UpdateFollowPoint(Pokemon *object) {
-    s32 player = object->func_020022f4();
+    s32 player = object->GetCharacterPartyIndex();
     s32 member = object->func_020024ec();
     Vec3 *point = &object->mFollowPoint;
     s32 count = GetPartyMemberCount(player);
@@ -278,7 +278,7 @@ void UpdateFollowPoint(Pokemon *object) {
 int TryWarpOffView(Pokemon *object) {
     s32 range;
     if (object->func_020043d8() == 0) {
-        int player = object->func_020022f4();
+        int player = object->GetCharacterPartyIndex();
         s32 member = object->func_020024ec();
         if (gGameData->mParties[player].CanMemberSkipAhead(member) != 0) {
             Vec3 point = gGameData->mParties[player].GetMemberSkipPosition(member);

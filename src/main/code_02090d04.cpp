@@ -82,7 +82,7 @@ Vec3 InitYakumonoAbility(Yakumono *yakumono, Pokemon *pokemon) {
     Vec3 scale;
     Billboard *billboard;
     s32 i;
-    yakumono->mUnk_69c = pokemon->func_020022a4();
+    yakumono->mUnk_69c = pokemon->GetCharacterId();
     for (i = 0; i < 8; i++) {
         yakumono->mAbilityObjDescs[i] = pokemon->func_02005400(gCharacterObjDescNames[i]);
     }
@@ -194,7 +194,7 @@ Vec3 Yakumono::func_02002434() {
     return offset;
 }
 
-ObjDescEntry **Yakumono::func_020023fc() {
+ObjDescEntry **Yakumono::GetObjDescs() {
     return (ObjDescEntry **) mObjDescs;
 }
 

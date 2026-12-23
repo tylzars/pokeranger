@@ -59,9 +59,9 @@ void SetCharacterKindOutline(CharacterHandle *handle, s32 enable) {
     if (IsCharacterHandleValid(handle) != 0) {
         Unk02003260A *character = handle->mCharacter;
         if (enable != 0) {
-            character->mUnk_418 |= 0x20;
+            character->mCharacterFlags |= 0x20;
         } else {
-            character->mUnk_418 &= ~0x20;
+            character->mCharacterFlags &= ~0x20;
         }
     }
 }
@@ -70,9 +70,9 @@ void SetCharacterCyanOutline(CharacterHandle *handle, s32 enable) {
     if (IsCharacterHandleValid(handle) != 0) {
         Unk02003260A *character = handle->mCharacter;
         if (enable != 0) {
-            character->mUnk_418 |= 0x40;
+            character->mCharacterFlags |= 0x40;
         } else {
-            character->mUnk_418 &= ~0x40;
+            character->mCharacterFlags &= ~0x40;
         }
     }
 }
@@ -81,9 +81,9 @@ void SetCharacterOrangeOutline(CharacterHandle *handle, s32 enable) {
     if (IsCharacterHandleValid(handle) != 0) {
         Unk02003260A *character = handle->mCharacter;
         if (enable != 0) {
-            character->mUnk_418 |= 0x80;
+            character->mCharacterFlags |= 0x80;
         } else {
-            character->mUnk_418 &= ~0x80;
+            character->mCharacterFlags &= ~0x80;
         }
     }
 }
@@ -96,7 +96,7 @@ void func_02007634(CharacterHandle *handle, s32 b) {
 
 // An invalid handle counts as done
 BOOL IsCharacterControlDone(CharacterHandle *handle) {
-    if (IsCharacterHandleValid(handle) == 0 || handle->mCharacter->vfunc_b0() != 0) {
+    if (IsCharacterHandleValid(handle) == 0 || handle->mCharacter->IsControlDone() != 0) {
         return TRUE;
     }
     return FALSE;

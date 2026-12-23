@@ -29,7 +29,7 @@ s32 func_02003e48(Unk02003260A *character) {
             return 0;
         }
     }
-    if ((character->mUnk_418 & 0x200000) == 0) {
+    if ((character->mCharacterFlags & 0x200000) == 0) {
         return 1;
     }
     return 0;
@@ -55,19 +55,19 @@ s32 Character::func_02003d78() {
             if ((f & 0x20000000) != 0) {
                 return 5;
             }
-            if (func_02002290() == 1) {
+            if (GetCharacterKind() == 1) {
                 return 1;
             }
-            if (func_02002290() == 2) {
+            if (GetCharacterKind() == 2) {
                 return 2;
             }
-            if (func_02002290() == 4) {
+            if (GetCharacterKind() == 4) {
                 return 4;
             }
-            if (func_02002290() == 3) {
+            if (GetCharacterKind() == 3) {
                 return 3;
             }
-            if (func_02002290() == 5) {
+            if (GetCharacterKind() == 5) {
                 return 5;
             }
         }
@@ -77,15 +77,15 @@ s32 Character::func_02003d78() {
 
 void func_02003d4c(Unk02003260A *character, s32 paused) {
     if (paused != 0) {
-        character->mUnk_418 &= ~0x400;
+        character->mCharacterFlags &= ~0x400;
     } else {
-        character->mUnk_418 |= 0x400;
+        character->mCharacterFlags |= 0x400;
     }
 }
 
 s32 func_02003d04(Unk02003260A *character, u32 b, s32 force) {
-    if ((character->mUnk_418 & 0x800) != 0 || force != 0) {
-        SetAnim(character->mUnk_2a8, character->mUnk_38, b);
+    if ((character->mCharacterFlags & 0x800) != 0 || force != 0) {
+        SetAnim(character->mAnim, character->mData, b);
         character->mUnk_3f4 = b;
         character->mUnk_3f0 = 1;
     }
@@ -106,7 +106,7 @@ s32 GetCharacterControlScriptId(Unk02003260A *character) {
 Unk02003260A *func_02003ca8(Unk02003260A *a) {
     *(const void **) a = data_020e45c4;
     a->mUnk_08 = (u32) data_020e4768;
-    a->mUnk_2b8 = (u32) data_020e4780;
+    a->mCollCommon = (u32) data_020e4780;
     a->mUnk_344 = (u32) data_020e47a8;
     func_0200568c(a);
     return a;
@@ -251,7 +251,7 @@ void UpdateCharacters(CharacterMgr *mgr, MapCamera *views, s32 viewCount) {
     updated = mgr->mUnk_1c;
     while (updated != NULL) {
         Unk02003260A *next = updated->mUnk_37c;
-        if ((updated->mUnk_418 & 4) != 0 && updated != NULL) {
+        if ((updated->mCharacterFlags & 4) != 0 && updated != NULL) {
             updated->vfunc_04();
         }
         updated = next;
@@ -269,9 +269,9 @@ void UpdateCharacters(CharacterMgr *mgr, MapCamera *views, s32 viewCount) {
             }
         }
         if (near != FALSE) {
-            checked->mUnk_418 |= 1;
+            checked->mCharacterFlags |= 1;
         } else {
-            checked->mUnk_418 &= ~1;
+            checked->mCharacterFlags &= ~1;
         }
         checked = next;
     }
@@ -451,7 +451,7 @@ s32 FindKind2Character(CharacterMgr *mgr, u32 characterId) {
         characters = mgr->mUnk_08;
         for (j = 0; j < mgr->mUnk_04; j++) {
             character = &characters[j];
-            if (character->mUnk_04 != 0 && character->vfunc_08() == 2 && spawnId == character->mUnk_478) {
+            if (character->mUnk_04 != 0 && character->GetCharacterKind() == 2 && spawnId == character->mUnk_478) {
                 return FindOrAddCharacterHandle(mgr, character);
             }
         }
@@ -466,7 +466,8 @@ s32 FindKind2Character(CharacterMgr *mgr, u32 characterId) {
         characters = mgr->mUnk_08;
         for (j = 0; j < mgr->mUnk_04; j++) {
             character = &characters[j];
-            if (character->mUnk_04 != 0 && character->vfunc_08() == 2 && characterId == (u32) character->vfunc_10()) {
+            if (character->mUnk_04 != 0 && character->GetCharacterKind() == 2 &&
+                characterId == (u32) character->GetCharacterId()) {
                 return FindOrAddCharacterHandle(mgr, character);
             }
         }
@@ -493,7 +494,7 @@ s32 FindYakumono(CharacterMgr *mgr, u32 characterId) {
         characters = mgr->mUnk_08;
         for (j = 0; j < mgr->mUnk_04; j++) {
             character = &characters[j];
-            if (character->mUnk_04 != 0 && character->vfunc_08() == 5 && spawnId == character->mUnk_478) {
+            if (character->mUnk_04 != 0 && character->GetCharacterKind() == 5 && spawnId == character->mUnk_478) {
                 return FindOrAddCharacterHandle(mgr, character);
             }
         }
@@ -508,7 +509,8 @@ s32 FindYakumono(CharacterMgr *mgr, u32 characterId) {
         characters = mgr->mUnk_08;
         for (j = 0; j < mgr->mUnk_04; j++) {
             character = &characters[j];
-            if (character->mUnk_04 != 0 && character->vfunc_08() == 5 && characterId == (u32) character->vfunc_10()) {
+            if (character->mUnk_04 != 0 && character->GetCharacterKind() == 5 &&
+                characterId == (u32) character->GetCharacterId()) {
                 return FindOrAddCharacterHandle(mgr, character);
             }
         }
@@ -542,7 +544,7 @@ s32 FindNearbyYakumono(CharacterMgr *mgr, u32 characterId, Vec3 *center, s32 rad
         characters = mgr->mUnk_08;
         for (j = 0; j < mgr->mUnk_04; j++) {
             character = &characters[j];
-            if (character->mUnk_04 != 0 && character->vfunc_08() == 5 && spawnId == character->mUnk_478) {
+            if (character->mUnk_04 != 0 && character->GetCharacterKind() == 5 && spawnId == character->mUnk_478) {
                 Vec3 offset;
                 Vec3 origin;
                 offset = *character->vfunc_130();
@@ -577,7 +579,8 @@ s32 FindNearbyYakumono(CharacterMgr *mgr, u32 characterId, Vec3 *center, s32 rad
         characters = mgr->mUnk_08;
         for (j = 0; j < mgr->mUnk_04; j++) {
             character = &characters[j];
-            if (character->mUnk_04 != 0 && character->vfunc_08() == 5 && characterId == (u32) character->vfunc_10()) {
+            if (character->mUnk_04 != 0 && character->GetCharacterKind() == 5 &&
+                characterId == (u32) character->GetCharacterId()) {
                 Vec3 offset;
                 Vec3 origin;
                 offset = *character->vfunc_130();

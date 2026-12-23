@@ -1045,14 +1045,14 @@ void ModeField::DrawMode() {
 
 s32 func_ov002_0210a7d4(UnkStruct_02007bc4 *character) {
     PokemonDataTable *pokemonDataTable;
-    if (character != 0 && (character->mUnk_418 & 0x1000000) == 0) {
-        if (character->vfunc_08() == 3) {
+    if (character != 0 && (character->mCharacterFlags & 0x1000000) == 0) {
+        if (character->GetCharacterKind() == 3) {
             pokemonDataTable = gPokemonDataTable;
-            if (IsAllowedSpecies(pokemonDataTable, character->vfunc_10()) != 0) {
+            if (IsAllowedSpecies(pokemonDataTable, character->GetCharacterId()) != 0) {
                 return 1;
             }
-        } else if (character->vfunc_08() == 4) {
-            return IsRemovableCharacter(&gGameData->mParties[character->vfunc_34()], character);
+        } else if (character->GetCharacterKind() == 4) {
+            return IsRemovableCharacter(&gGameData->mParties[character->GetCharacterPartyIndex()], character);
         }
     }
     return 0;
@@ -1157,7 +1157,7 @@ s32 ModeField::SetPlayerPriorityLimit(s32 b, s32 c) {
 
 static inline s32 func_ov002_02109f14_inline(UnkStruct_02007bc4 *character) {
     if (character != 0) {
-        s32 t = character->vfunc_08();
+        s32 t = character->GetCharacterKind();
         if (t == 5 || t == 3 || (t == 2 && character->vfunc_18c() == 255)) {
             return 0;
         }
@@ -1169,7 +1169,7 @@ static inline s32 func_ov002_02109f14_inlineB(Unk02003260A *character) {
     if (character == 0) {
         return 0;
     }
-    if (character->vfunc_08() != 4) {
+    if (character->GetCharacterKind() != 4) {
         return 0;
     }
     if (character->vfunc_d4() != 0) {
@@ -1239,14 +1239,14 @@ static inline Map *func_ov002_02109f14_inlineF(MapMgr *mapMgr) {
 
 static inline s32 func_ov002_02109f14_inlineG(UnkStruct_02007bc4 *x) {
     UnkStruct_020f18c8 *o = gModeMgr;
-    s32 m = x->vfunc_34();
+    s32 m = x->GetCharacterPartyIndex();
     s32 n = x->vfunc_18c();
     return o->vfunc_11(m, n, 1);
 }
 
 static inline s32 func_ov002_02109f14_inlineH(UnkStruct_02007bc4 *x) {
     UnkStruct_020f18c8 *o = gModeMgr;
-    s32 m = x->vfunc_34();
+    s32 m = x->GetCharacterPartyIndex();
     s32 n = x->vfunc_18c();
     return o->vfunc_12(m, n);
 }
@@ -1336,18 +1336,18 @@ s32 ModeField::StartTouchState1(s32 playerIndex, Unk020346f0D *touchPos, Unk0210
             } else {
                 e = 0;
             }
-            if (touchedCharacter->vfunc_08() == 4) {
+            if (touchedCharacter->GetCharacterKind() == 4) {
                 if (func_ov002_02109f14_inlineB(touchedCharacter) != 0) {
                     AddStat(gPlayStats, 0x1100000d, 1);
                     k = touchedCharacter->vfunc_44();
-                    if (k > 32 && k < 36 && playerIndex == touchedCharacter->vfunc_34() &&
+                    if (k > 32 && k < 36 && playerIndex == touchedCharacter->GetCharacterPartyIndex() &&
                         (func_ov002_0210a7d4(touchedCharacter) != 0 || GetVariable(gMissionState, 0x10007b) != 0) &&
                         func_ov002_02109f14_inlineG(touchedCharacter) != 0) {
                         g1 = 0;
                         g2 = 0;
                     } else {
                         if (func_ov002_02109f14_inlineC(touchedCharacter->vfunc_44()) != 0 &&
-                            playerIndex == touchedCharacter->vfunc_34() &&
+                            playerIndex == touchedCharacter->GetCharacterPartyIndex() &&
                             (func_ov002_0210a7d4(touchedCharacter) != 0 || GetVariable(gMissionState, 0x10007b) != 0) &&
                             func_ov002_02109f14_inlineH(touchedCharacter) != 0) {
                             g1 = 0;
@@ -1372,7 +1372,7 @@ s32 ModeField::StartTouchState1(s32 playerIndex, Unk020346f0D *touchPos, Unk0210
                 } else {
                     t = 0;
                 }
-            } else if (touchedCharacter->vfunc_08() == 5) {
+            } else if (touchedCharacter->GetCharacterKind() == 5) {
                 AddStat(gPlayStats, 0x1100000e, 1);
                 g1 = touchedCharacter;
                 g2 = touchedCharacter;
@@ -1380,14 +1380,14 @@ s32 ModeField::StartTouchState1(s32 playerIndex, Unk020346f0D *touchPos, Unk0210
                 q = 1;
                 OFFSET_PTR(Unk021098f0A, player, 0x468)->vfunc_08(33);
                 t = 1;
-            } else if (touchedCharacter->vfunc_08() == 3) {
+            } else if (touchedCharacter->GetCharacterKind() == 3) {
                 AddStat(gPlayStats, 0x1100000c, 1);
                 g1 = touchedCharacter;
                 g2 = touchedCharacter;
                 q = 1;
                 OFFSET_PTR(Unk021098f0A, player, 0x468)->vfunc_08(34);
                 t = 1;
-            } else if (touchedCharacter->vfunc_08() == 1) {
+            } else if (touchedCharacter->GetCharacterKind() == 1) {
                 if (e != 0) {
                     g1 = 0;
                     g2 = 0;
@@ -1396,7 +1396,7 @@ s32 ModeField::StartTouchState1(s32 playerIndex, Unk020346f0D *touchPos, Unk0210
                     g2 = touchedCharacter;
                 }
                 t = 1;
-            } else if (touchedCharacter->vfunc_08() == 2) {
+            } else if (touchedCharacter->GetCharacterKind() == 2) {
                 if (e != 0) {
                     AddStat(gPlayStats, 0x1100000b, 1);
                 }
@@ -1465,7 +1465,7 @@ s32 ModeField::StartTouchState1(s32 playerIndex, Unk020346f0D *touchPos, Unk0210
 
 static inline s32 func_ov002_021098f0_inline(UnkStruct_02007bc4 *character) {
     if (character != 0) {
-        s32 t = character->vfunc_08();
+        s32 t = character->GetCharacterKind();
         if (t == 5 || t == 3 || (t == 2 && character->vfunc_18c() == 255)) {
             return 0;
         }
@@ -1475,7 +1475,7 @@ static inline s32 func_ov002_021098f0_inline(UnkStruct_02007bc4 *character) {
 
 static inline s32 func_ov002_021098f0_inlineB(Unk02003260A *character) {
     if (character != 0) {
-        if (character->vfunc_08() != 4) {
+        if (character->GetCharacterKind() != 4) {
             return 0;
         }
         if (character->vfunc_d4() != 0) {
@@ -1597,7 +1597,7 @@ s32 ModeField::UpdateTouchState1(s32 playerIndex, Unk02108820B *touched) {
         } else if (x != 0 && x == y) {
         } else {
             g4 = 0;
-            if (x->vfunc_08() == 4) {
+            if (x->GetCharacterKind() == 4) {
                 g2 = 0;
                 if (func_ov002_021098f0_inlineB(x) == 0) {
                     TPTargetMgr::mPlayerStates[*(&gGameData->mPlayerInputIndices + playerIndex)].mUnk_03 = 1;
@@ -1613,7 +1613,7 @@ s32 ModeField::UpdateTouchState1(s32 playerIndex, Unk02108820B *touched) {
                             g4 = y;
                             h = 1;
                         }
-                    } else if (y->vfunc_08() == 5) {
+                    } else if (y->GetCharacterKind() == 5) {
                         if (func_ov002_021098f0_inlineD(x->vfunc_44()) != 0) {
                             k = x->vfunc_44();
                             w = x->vfunc_48();
@@ -1628,23 +1628,23 @@ s32 ModeField::UpdateTouchState1(s32 playerIndex, Unk02108820B *touched) {
                         }
                     }
                 }
-            } else if (x->vfunc_08() == 5) {
+            } else if (x->GetCharacterKind() == 5) {
                 g3 = 0;
                 if (x == y) {
                     g2 = y;
                     g4 = y;
                 }
-            } else if (x->vfunc_08() == 3) {
+            } else if (x->GetCharacterKind() == 3) {
                 if (x == y) {
                     g2 = y;
                     g4 = y;
                 }
-            } else if (x->vfunc_08() == 1) {
+            } else if (x->GetCharacterKind() == 1) {
                 if (x == y) {
                     g2 = y;
                     g4 = y;
                 }
-            } else if (x->vfunc_08() == 2) {
+            } else if (x->GetCharacterKind() == 2) {
                 if (x == y) {
                     g2 = y;
                     g4 = y;
@@ -1657,11 +1657,11 @@ s32 ModeField::UpdateTouchState1(s32 playerIndex, Unk02108820B *touched) {
                 result = 0;
             } else if (x == 0) {
                 result = 0;
-            } else if (x->vfunc_08() == 5) {
+            } else if (x->GetCharacterKind() == 5) {
                 result = 0;
-            } else if (x->vfunc_08() == 3 || x->vfunc_08() == 1 || x->vfunc_08() == 2) {
+            } else if (x->GetCharacterKind() == 3 || x->GetCharacterKind() == 1 || x->GetCharacterKind() == 2) {
                 result = 0;
-            } else if (x->vfunc_08() == 4) {
+            } else if (x->GetCharacterKind() == 4) {
                 if (func_ov002_0210a7d4((UnkStruct_02007bc4 *) x) == 0 && GetVariable(gMissionState, 0x10007b) == 0) {
                     result = 0;
                 } else {
@@ -1765,7 +1765,7 @@ s32 ModeField::StopTouchState1(s32 playerIndex, Unk02108820B *touched) {
         releasedCharacter = touched != 0 ? touched->vfunc_0c() : 0;
         if (pressedCharacter != 0) {
             if (releasedCharacter == 0) {
-                if (pressedCharacter->vfunc_08() == 4) {
+                if (pressedCharacter->GetCharacterKind() == 4) {
                     if ((IsCharacterHandleValid(&player->mUnk_444) ? player->mUnk_444.mCharacter : 0) ==
                         releasedCharacter) {
                         if (player->func_ov002_020fc784(releasedCharacter) != -1) {
@@ -1773,7 +1773,7 @@ s32 ModeField::StopTouchState1(s32 playerIndex, Unk02108820B *touched) {
                         }
                     }
                 }
-            } else if (releasedCharacter->vfunc_08() == 4) {
+            } else if (releasedCharacter->GetCharacterKind() == 4) {
                 if (pressedCharacter == releasedCharacter) {
                     p1 = releasedCharacter;
                     p2 = 0;
@@ -1784,22 +1784,22 @@ s32 ModeField::StopTouchState1(s32 playerIndex, Unk02108820B *touched) {
                         result = 1;
                     }
                 }
-            } else if (releasedCharacter->vfunc_08() == 3) {
+            } else if (releasedCharacter->GetCharacterKind() == 3) {
                 if (pressedCharacter == releasedCharacter) {
                     p1 = releasedCharacter;
                     p2 = 0;
                 }
-            } else if (releasedCharacter->vfunc_08() == 1) {
+            } else if (releasedCharacter->GetCharacterKind() == 1) {
                 if (pressedCharacter == releasedCharacter) {
                     p1 = releasedCharacter;
                     p2 = 0;
                 }
-            } else if (releasedCharacter->vfunc_08() == 2) {
+            } else if (releasedCharacter->GetCharacterKind() == 2) {
                 if (pressedCharacter == releasedCharacter) {
                     p1 = releasedCharacter;
                     p2 = 0;
                 }
-            } else if (releasedCharacter->vfunc_08() == 5) {
+            } else if (releasedCharacter->GetCharacterKind() == 5) {
                 if (pressedCharacter == releasedCharacter) {
                     p1 = releasedCharacter;
                     p2 = 0;
@@ -1840,7 +1840,7 @@ s32 ModeField::func_ov002_0210955c(s32 playerIndex, Unk02108820B *touched) {
         touchedCharacter = touched != 0 ? touched->vfunc_0c() : 0;
         if (touchedCharacter == 0) {
             player->func_ov002_02108e14(0);
-        } else if (touchedCharacter->vfunc_08() == 4) {
+        } else if (touchedCharacter->GetCharacterKind() == 4) {
             if (player->func_ov002_020fc6e8(touchedCharacter) != 0) {
                 if (player->func_ov002_020fc6e4(touchedCharacter) != 0) {
                     touchedCharacter->vfunc_54();
@@ -2183,7 +2183,7 @@ void RunPlayerTo(s32 playerIndex, Vec3 *pos) {
 }
 
 void SetPlayerProbeDisabled(s32 playerIndex, u8 disabled) {
-    GetPlayerCharacter(&gGameData->mParties[playerIndex])->mUnk_2fc.mDisabled = disabled;
+    GetPlayerCharacter(&gGameData->mParties[playerIndex])->mProbe.mDisabled = disabled;
 }
 
 void WalkPlayerForward(s32 playerIndex) {
@@ -2231,7 +2231,7 @@ void RunPlayerInCurve(s32 playerIndex, Vec3 *b) {
 }
 
 s32 IsPlayerControlDone(s32 playerIndex) {
-    return GetPlayerCharacter(&gGameData->mParties[playerIndex])->vfunc_b0();
+    return GetPlayerCharacter(&gGameData->mParties[playerIndex])->IsControlDone();
 }
 
 void func_ov002_021089dc(s32 playerIndex, Unk02003260A *character) {
@@ -2245,12 +2245,12 @@ void func_ov002_021089dc(s32 playerIndex, Unk02003260A *character) {
     memberCount = gGameData->mParties[playerIndex].mMemberCount;
     for (memberIndex = 0; memberIndex < memberCount; memberIndex++) {
         UnkStruct_02007bc4 *o = GetMemberCharacter(&gGameData->mParties[playerIndex], memberIndex);
-        if (o->vfunc_08() == 1) {
+        if (o->GetCharacterKind() == 1) {
             o->func_02008618(character);
         }
     }
     p = &gGameData->mParties[playerIndex];
-    v = character->vfunc_10();
+    v = character->GetCharacterId();
     if (v == 0x38) {
         k = 1;
     } else if (v == 0x39) {
@@ -2279,7 +2279,7 @@ UnkStruct_02007bc4 *func_ov002_0210893c(Map *map) {
     UnkStruct_02007bc4 *p = (UnkStruct_02007bc4 *) map->vfunc_10()->mFirst;
     s32 k;
     while (p != 0) {
-        s32 v = p->vfunc_10();
+        s32 v = p->GetCharacterId();
         if (v == 0x38) {
             k = 1;
         } else if (v == 0x39) {
@@ -2408,10 +2408,10 @@ s32 ModeField::PlacePartyOnMap(s32 playerIndex, MapRecord *c, Map *map, s32 e, s
             for (memberIndex = 0; memberIndex < memberCount; memberIndex++) {
                 memberCharacter = GetMemberCharacter(&gGameData->mParties[playerIndex], memberIndex);
                 if (memberCharacter != 0) {
-                    if (memberCharacter->vfunc_08() == 1) {
+                    if (memberCharacter->GetCharacterKind() == 1) {
                         EnterState61(memberCharacter, 0, 0);
-                    } else if (memberCharacter->vfunc_08() != 2) {
-                        memberCharacter->vfunc_08();
+                    } else if (memberCharacter->GetCharacterKind() != 2) {
+                        memberCharacter->GetCharacterKind();
                     }
                 }
             }
@@ -2421,10 +2421,10 @@ s32 ModeField::PlacePartyOnMap(s32 playerIndex, MapRecord *c, Map *map, s32 e, s
             for (memberIndex = 0; memberIndex < memberCount; memberIndex++) {
                 memberCharacter = GetMemberCharacter(&gGameData->mParties[playerIndex], memberIndex);
                 if (memberCharacter != 0) {
-                    if (memberCharacter->vfunc_08() == 1) {
+                    if (memberCharacter->GetCharacterKind() == 1) {
                         EnterState61(memberCharacter, 18, 200);
-                    } else if (memberCharacter->vfunc_08() != 2) {
-                        memberCharacter->vfunc_08();
+                    } else if (memberCharacter->GetCharacterKind() != 2) {
+                        memberCharacter->GetCharacterKind();
                     }
                 }
             }
@@ -2435,13 +2435,13 @@ s32 ModeField::PlacePartyOnMap(s32 playerIndex, MapRecord *c, Map *map, s32 e, s
                 memberCharacter = GetMemberCharacter(&gGameData->mParties[playerIndex], memberIndex);
                 if (memberCharacter != 0) {
                     v = *memberCharacter->vfunc_130();
-                    if (memberCharacter->vfunc_08() == 1 || memberCharacter->vfunc_08() == 2) {
+                    if (memberCharacter->GetCharacterKind() == 1 || memberCharacter->GetCharacterKind() == 2) {
                         v.y += (memberIndex * 40 + 92) << 9;
                         ReturnRecalledMember(GetPartyMember(&gGameData->mParties[playerIndex], memberIndex), &v);
                         memberCharacter->vfunc_128(&v);
                         memberCharacter->vfunc_3c(44);
                     } else {
-                        memberCharacter->vfunc_08();
+                        memberCharacter->GetCharacterKind();
                     }
                 }
             }
@@ -2452,12 +2452,12 @@ s32 ModeField::PlacePartyOnMap(s32 playerIndex, MapRecord *c, Map *map, s32 e, s
                 memberCharacter = GetMemberCharacter(&gGameData->mParties[playerIndex], memberIndex);
                 if (memberCharacter != 0) {
                     v = *memberCharacter->vfunc_130();
-                    if (memberCharacter->vfunc_08() == 1 || memberCharacter->vfunc_08() == 2) {
+                    if (memberCharacter->GetCharacterKind() == 1 || memberCharacter->GetCharacterKind() == 2) {
                         v.y += (memberIndex * 40 + 92) << 9;
                         memberCharacter->vfunc_128(&v);
                         memberCharacter->vfunc_3c(42);
                     } else {
-                        memberCharacter->vfunc_08();
+                        memberCharacter->GetCharacterKind();
                     }
                 }
             }
@@ -2467,10 +2467,10 @@ s32 ModeField::PlacePartyOnMap(s32 playerIndex, MapRecord *c, Map *map, s32 e, s
             for (memberIndex = 0; memberIndex < memberCount; memberIndex++) {
                 memberCharacter = GetMemberCharacter(&gGameData->mParties[playerIndex], memberIndex);
                 if (memberCharacter != 0) {
-                    if (memberCharacter->vfunc_08() == 1) {
+                    if (memberCharacter->GetCharacterKind() == 1) {
                         memberCharacter->vfunc_3c(55);
-                    } else if (memberCharacter->vfunc_08() != 2) {
-                        memberCharacter->vfunc_08();
+                    } else if (memberCharacter->GetCharacterKind() != 2) {
+                        memberCharacter->GetCharacterKind();
                     }
                 }
             }
@@ -2480,10 +2480,10 @@ s32 ModeField::PlacePartyOnMap(s32 playerIndex, MapRecord *c, Map *map, s32 e, s
             for (memberIndex = 0; memberIndex < memberCount; memberIndex++) {
                 memberCharacter = GetMemberCharacter(&gGameData->mParties[playerIndex], memberIndex);
                 if (memberCharacter != 0) {
-                    if (memberCharacter->vfunc_08() == 1) {
+                    if (memberCharacter->GetCharacterKind() == 1) {
                         memberCharacter->vfunc_3c(57);
-                    } else if (memberCharacter->vfunc_08() != 2) {
-                        memberCharacter->vfunc_08();
+                    } else if (memberCharacter->GetCharacterKind() != 2) {
+                        memberCharacter->GetCharacterKind();
                     }
                 }
             }
@@ -2491,10 +2491,10 @@ s32 ModeField::PlacePartyOnMap(s32 playerIndex, MapRecord *c, Map *map, s32 e, s
             for (memberIndex = 0; memberIndex < memberCount; memberIndex++) {
                 memberCharacter = GetMemberCharacter(&gGameData->mParties[playerIndex], memberIndex);
                 if (memberCharacter != 0) {
-                    if (memberCharacter->vfunc_08() == 1) {
+                    if (memberCharacter->GetCharacterKind() == 1) {
                         memberCharacter->vfunc_3c(58);
-                    } else if (memberCharacter->vfunc_08() != 2) {
-                        memberCharacter->vfunc_08();
+                    } else if (memberCharacter->GetCharacterKind() != 2) {
+                        memberCharacter->GetCharacterKind();
                     }
                 }
             }
@@ -2504,10 +2504,10 @@ s32 ModeField::PlacePartyOnMap(s32 playerIndex, MapRecord *c, Map *map, s32 e, s
             for (memberIndex = 0; memberIndex < memberCount; memberIndex++) {
                 memberCharacter = GetMemberCharacter(&gGameData->mParties[playerIndex], memberIndex);
                 if (memberCharacter != 0) {
-                    if (memberCharacter->vfunc_08() == 1) {
+                    if (memberCharacter->GetCharacterKind() == 1) {
                         memberCharacter->vfunc_3c(53);
-                    } else if (memberCharacter->vfunc_08() != 2) {
-                        memberCharacter->vfunc_08();
+                    } else if (memberCharacter->GetCharacterKind() != 2) {
+                        memberCharacter->GetCharacterKind();
                     }
                 }
             }
@@ -2528,7 +2528,7 @@ s32 ModeField::PlacePartyOnMap(s32 playerIndex, MapRecord *c, Map *map, s32 e, s
         for (memberIndex = 0; memberIndex < memberCount; memberIndex++) {
             memberCharacter = GetMemberCharacter(&gGameData->mParties[playerIndex], memberIndex);
             if (memberCharacter != 0) {
-                if (memberCharacter->vfunc_08() == 1 || memberCharacter->vfunc_08() == 2) {
+                if (memberCharacter->GetCharacterKind() == 1 || memberCharacter->GetCharacterKind() == 2) {
                     memberCharacter->vfunc_3c(52);
                 }
             }
@@ -2773,7 +2773,7 @@ s32 ModeField::func_v78(s32 playerIndex, Pokemon *b) {
         if (player->mState == 16 || player->mState == 71) {
             if (playerIndex == gGameData->mLocalPlayerIndex) {
                 u = b->func_020022cc();
-                w = b->func_020022a4();
+                w = b->GetCharacterId();
                 x = mMenuMgr->mUnk_09c;
                 if (x != 0) {
                     x->func_v21(w, u);
@@ -3832,7 +3832,7 @@ Party *GetPartyAt(Party *parties, s32 b) {
 }
 
 void func_ov002_021061d0(Unk02003260A *a, u8 b) {
-    a->mUnk_617 = b;
+    a->mHitDisabled = b;
 }
 
 Unk020519ccH *Map::func_ov002_021061c4() {
@@ -3975,9 +3975,9 @@ Pokemon *Unk020519ccK::func_ov002_02106024() {
 
 void func_ov002_02105ff8(Unk02003260A *a, s32 b) {
     if (b != 0) {
-        a->mUnk_418 |= 0x10000;
+        a->mCharacterFlags |= 0x10000;
     } else {
-        a->mUnk_418 &= ~0x10000;
+        a->mCharacterFlags &= ~0x10000;
     }
 }
 
@@ -4126,7 +4126,7 @@ inline s32 func_ov002_021001a4_inline21(CharacterHandle *a) {
     if (p == 0) {
         return 0;
     }
-    if (p->vfunc_08() != 4) {
+    if (p->GetCharacterKind() != 4) {
         return 0;
     }
     if (p->vfunc_d4() != 0) {
@@ -4377,7 +4377,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                         q = 0;
                     }
                     RemoveActionControl(gCharacterMgr, q);
-                    q->mUnk_418 |= 2;
+                    q->mCharacterFlags |= 2;
                     q->vfunc_f8(p);
                 }
                 a->mState = 53;
@@ -4414,7 +4414,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                         for (h = 0; h < func_ov002_021001a4_inline(gGameData, a->mPlayerIndex)->mMemberCount; h++) {
                             UnkStruct_02007bc4 *q =
                                 GetMemberCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex), h);
-                            if (q != 0 && q->vfunc_08() == 4 && func_ov002_0210a7d4(q) != 0) {
+                            if (q != 0 && q->GetCharacterKind() == 4 && func_ov002_0210a7d4(q) != 0) {
                                 RemoveMemberCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex), q);
                                 h = -1;
                             }
@@ -4448,7 +4448,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                                 GetMemberCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex), i);
                             if (p != 0) {
                                 p->vfunc_130();
-                                if (p->vfunc_08() == 1) {
+                                if (p->GetCharacterKind() == 1) {
                                     p->vfunc_3c(56);
                                 }
                             }
@@ -4460,7 +4460,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                                 GetMemberCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex), i);
                             if (p != 0) {
                                 p->vfunc_130();
-                                if (p->vfunc_08() == 1) {
+                                if (p->GetCharacterKind() == 1) {
                                     p->vfunc_3c(59);
                                 }
                             }
@@ -4492,7 +4492,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                                 GetMemberCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex), i);
                             if (p != 0) {
                                 p->vfunc_130();
-                                p->vfunc_08();
+                                p->GetCharacterKind();
                             }
                         }
                     } else if (IsCharacterHandleValid(&a->mUnk_88B) == 0) {
@@ -4501,7 +4501,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                                 GetMemberCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex), i);
                             if (p != 0) {
                                 p->vfunc_130();
-                                if (p->vfunc_08() == 1) {
+                                if (p->GetCharacterKind() == 1) {
                                     p->vfunc_3c(62);
                                 }
                             }
@@ -4519,7 +4519,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                         Pokemon *p =
                             (Pokemon *) ((Unk020fb90c *) a->mUnk_1c->func_ov002_021061b8())->func_ov002_021061b4();
                         while (p != 0) {
-                            if (p->func_020022a4() == 130) {
+                            if (p->GetCharacterId() == 130) {
                                 StartYakumonoAnim((Yakumono *) p, 16);
                                 break;
                             }
@@ -4578,7 +4578,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                     q = GetPlayerCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex));
                     SetCharacterHandle(&a->mUnk_b8B, q);
                     if (q != 0) {
-                        if (p->vfunc_08() != 4) {
+                        if (p->GetCharacterKind() != 4) {
                             SetKeepTurnedControl(gCharacterMgr, p, q, 0x6488);
                         }
                         SetKeepTurnedControl(gCharacterMgr, q, p, 0x6488);
@@ -4622,7 +4622,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                     }
                     if (q == 0) {
                         h = 0;
-                    } else if (q->vfunc_08() != 4) {
+                    } else if (q->GetCharacterKind() != 4) {
                         h = 0;
                     } else if (q->vfunc_d4() != 0) {
                         h = 0;
@@ -5113,7 +5113,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                             func_ov002_02108994(a->mPlayerIndex, *v, 0, 0);
                         }
                         q->vfunc_3c(1);
-                        q->mUnk_418 |= 0x80000;
+                        q->mCharacterFlags |= 0x80000;
                     }
                 }
                 IncrementPendingCount(gGameData);
@@ -5174,7 +5174,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 for (i = 0; i < h; i++) {
                     UnkStruct_02007bc4 *p =
                         GetMemberCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex), i);
-                    if (p != 0 && p->vfunc_08() == 1) {
+                    if (p != 0 && p->GetCharacterKind() == 1) {
                         EnterState60(p, &a->mUnk_90B, 0, 0, 0);
                     }
                 }
@@ -5183,7 +5183,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 for (i = 0; i < h; i++) {
                     UnkStruct_02007bc4 *p =
                         GetMemberCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex), i);
-                    if (p != 0 && p->vfunc_08() == 1) {
+                    if (p != 0 && p->GetCharacterKind() == 1) {
                         EnterState60(p, &a->mUnk_90B, 8, 175, 60);
                     }
                 }
@@ -5201,14 +5201,14 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                     RunPlayerToOffsetZ(a->mPlayerIndex, p->vfunc_130());
                     a->mUnk_08 = 90;
                 }
-                GetPlayerCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex))->mUnk_2fc.mDisabled = 1;
+                GetPlayerCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex))->mProbe.mDisabled = 1;
             }
             if (a->mUnk_80 != 0) {
                 StartMapBgAnim(a->mUnk_1c->mUnk_19dc, a->mUnk_80);
             } else if (a->mUnk_84 == 2) {
                 Pokemon *p = (Pokemon *) ((Unk020fb90c *) a->mUnk_1c->func_ov002_021061b8())->func_ov002_021061b4();
                 while (p != 0) {
-                    if (p->func_020022a4() == 130) {
+                    if (p->GetCharacterId() == 130) {
                         StartYakumonoAnim((Yakumono *) p, 16);
                         break;
                     }
@@ -5369,7 +5369,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 } else if (record->mUnk_0e == 2) {
                     Pokemon *p = (Pokemon *) ((Unk020fb90c *) a->mUnk_1c->func_ov002_021061b8())->func_ov002_021061b4();
                     while (p != 0) {
-                        if (p->func_020022a4() == 130) {
+                        if (p->GetCharacterId() == 130) {
                             StartYakumonoAnim((Yakumono *) p, 16);
                             break;
                         }
@@ -5428,7 +5428,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 break;
             }
             p = GetPlayerCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex));
-            if (p != 0 && p->vfunc_08() == 1) {
+            if (p != 0 && p->GetCharacterKind() == 1) {
                 func_02012c44(p);
             }
             a->mUnk_11 = 0;
@@ -5501,7 +5501,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 break;
             }
             p = GetMemberCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex), 0);
-            if (p != 0 && p->vfunc_198() != 0) {
+            if (p != 0 && p->IsBusy() != 0) {
                 break;
             }
             if (GetPartyRideKind(GetPartyAt(GetParties(GetGameData()), a->mPlayerIndex)) == 0 && a->mUnk_ab != 0) {
@@ -5533,15 +5533,16 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             } else {
                 q = 0;
             }
-            if ((p != 0 && p->vfunc_b0() == 0 && p->vfunc_08() != 3) || (q != 0 && q->vfunc_b0() == 0)) {
+            if ((p != 0 && p->IsControlDone() == 0 && p->GetCharacterKind() != 3) ||
+                (q != 0 && q->IsControlDone() == 0)) {
                 a->mUnk_08 = a->mUnk_08 + 1;
                 if (a->mUnk_08 <= 200) {
                     break;
                 }
             }
             if (p != 0) {
-                p->mUnk_418 &= 0xfffffc1f;
-                p->mUnk_418 |= 0x100;
+                p->mCharacterFlags &= 0xfffffc1f;
+                p->mCharacterFlags |= 0x100;
                 ShowCharacterMessage(6, FindOrAddCharacterHandle(gCharacterMgr, p), a->mUnk_ac);
             } else {
                 ShowMessageWithArgs(6, a->mUnk_ac, 0, 0, 0, 0);
@@ -5626,7 +5627,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 CloseMessageWindow(3);
                 p = GetPlayerCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex));
                 q = GetMemberCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex), a->mUnk_5f4);
-                if (p != 0 && p->vfunc_08() == 1 && q != 0 && q->vfunc_08() == 4) {
+                if (p != 0 && p->GetCharacterKind() == 1 && q != 0 && q->GetCharacterKind() == 4) {
                     func_ov002_021089dc(a->mPlayerIndex, q);
                 }
                 a->mUnk_08 = 120;
@@ -5799,7 +5800,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                     }
                     if (q == 0) {
                         h = 0;
-                    } else if (q->vfunc_08() != 4) {
+                    } else if (q->GetCharacterKind() != 4) {
                         h = 0;
                     } else if (q->vfunc_d4() != 0) {
                         h = 0;
@@ -6652,7 +6653,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             }
             a->func_ov002_020fe4ec(1);
             p = GetMemberCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex), 0);
-            if (p != 0 && p->vfunc_198() != 0) {
+            if (p != 0 && p->IsBusy() != 0) {
                 break;
             }
             a->mModeField->StartScreenTelop(1, 0);
@@ -6831,7 +6832,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 a->mUnk_08 = 0x200;
                 break;
             }
-            if (p != 0 && p->vfunc_b0() == 0) {
+            if (p != 0 && p->IsControlDone() == 0) {
                 break;
             }
             a->mModeField->SetFreezeFlag8(0, 0);
@@ -6913,13 +6914,13 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                     k.mUnk_04.z = v.z;
                     k.mUnk_10 = 0;
                     k.mUnk_12 = 0;
-                    a->mUnk_630 = new (TakeFreeCharacter(gCharacterMgr)) Item(&k, p->mUnk_2f8, p);
+                    a->mUnk_630 = new (TakeFreeCharacter(gCharacterMgr)) Item(&k, p->mMap, p);
                 }
                 a->mUnk_08 = 1;
                 break;
             }
             if (j == 1) {
-                if (p != 0 && p->vfunc_b0() == 0) {
+                if (p != 0 && p->IsControlDone() == 0) {
                     break;
                 }
                 a->mUnk_08 = 2;
@@ -6939,7 +6940,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             if (j != 3) {
                 break;
             }
-            if (p != 0 && p->vfunc_b0() == 0) {
+            if (p != 0 && p->IsControlDone() == 0) {
                 break;
             }
             a->mModeField->SetFreezeFlag8(0, 0);
@@ -7496,7 +7497,7 @@ static inline s32 func_ov002_020fffac_inline(Pokemon *x) {
     if (x == 0) {
         return 0;
     }
-    if (x->func_02002290() != 4) {
+    if (x->GetCharacterKind() != 4) {
         return 0;
     }
     if (x->func_02002408() != 0) {
@@ -7742,7 +7743,7 @@ void Unk020fb90c::func_ov002_020ff9c8() {
             x = t;
         }
         if (x != 0) {
-            x->mUnk_418 |= 0x100000;
+            x->mCharacterFlags |= 0x100000;
         }
     }
 }
@@ -7765,7 +7766,7 @@ void Unk020fb90c::func_ov002_020ff938() {
             o = z;
         }
         if (o != 0) {
-            o->mUnk_418 &= 0xffefffff;
+            o->mCharacterFlags &= 0xffefffff;
         }
     }
 }
@@ -7808,7 +7809,7 @@ void func_ov002_020ff76c(s32 a) {
         s32 r5;
         for (r5 = 0; r5 < r7; r5++) {
             r6 = GetMemberCharacter(&gGameData->mParties[a], r5);
-            if (r6 != 0 && r6->vfunc_08() == 4 && func_ov002_0210a7d4(r6) != 0) {
+            if (r6 != 0 && r6->GetCharacterKind() == 4 && func_ov002_0210a7d4(r6) != 0) {
                 break;
             }
         }
@@ -7936,7 +7937,7 @@ void Unk020fb90c::func_ov002_020ff090() {
                             s.mSpawnMapId = mUnk_1c->mUnk_04;
                             if (r4 != 0) {
                                 s.mPosition.mVec = *r4->vfunc_130();
-                                s.mHeading = (s32) r4->mUnk_6b8.mDataTable;
+                                s.mHeading = (s32) r4->mRideAnimator.mDataTable;
                                 s.mSpawnId = (mUnk_1c->mUnk_19e4 != 0) ? (FindSpawnId(mUnk_1c->mUnk_19e4, r4)) : (-1);
                                 r6 = r4->mUnk_478;
                             } else {
@@ -8084,7 +8085,7 @@ Map *Unk020fb90c::func_ov002_020fed34() {
         s32 n = p->mMemberCount;
         for (s32 i = 0; i < n; i++) {
             UnkStruct_02007bc4 *memberCharacter = GetMemberCharacter(p, i);
-            if (memberCharacter != 0 && memberCharacter->vfunc_08() == 4) {
+            if (memberCharacter != 0 && memberCharacter->GetCharacterKind() == 4) {
                 if (IsPartnerMember(&gGameData->mParties[mPlayerIndex], i) != 0) {
                     s.mUnk_134[s.mUnk_30].mUnk_00 = ((Unk02012ef4B *) memberCharacter)->vfunc_14();
                     s.mUnk_134[s.mUnk_30].mUnk_04 = 1;
@@ -8152,10 +8153,10 @@ Map *Unk020fb90c::func_ov002_020fed34() {
 s32 Unk020fb90c::func_ov002_020feca0(u32 memberIndex, s32 b) {
     if (b != 0) {
         UnkStruct_02007bc4 *r6 = GetMemberCharacter(&gGameData->mParties[mPlayerIndex], memberIndex);
-        if (r6 != 0 && r6->vfunc_08() == 4) {
+        if (r6 != 0 && r6->GetCharacterKind() == 4) {
             s32 t = r6->vfunc_44();
             if (t > 32 && t < 36 && mState == 1 && func_ov002_020fd938() == 0 &&
-                GetPlayerCharacter(&gGameData->mParties[mPlayerIndex])->mUnk_750 == 0) {
+                GetPlayerCharacter(&gGameData->mParties[mPlayerIndex])->mRideKind == 0) {
                 mUnk_5f2 = 1;
                 mUnk_5f4 = memberIndex;
                 return 1;
@@ -8167,7 +8168,7 @@ s32 Unk020fb90c::func_ov002_020feca0(u32 memberIndex, s32 b) {
 
 s32 Unk020fb90c::func_ov002_020febf0(u32 memberIndex) {
     UnkStruct_02007bc4 *r4 = GetMemberCharacter(&gGameData->mParties[mPlayerIndex], memberIndex);
-    if (r4 != 0 && r4->vfunc_08() == 4) {
+    if (r4 != 0 && r4->GetCharacterKind() == 4) {
         s32 r;
         s32 t = r4->vfunc_44();
         if (t == 23) {
@@ -8620,9 +8621,9 @@ s32 Unk020fb90c::func_ov002_020fe284(MapRecord *a, MapSnatch *mapSnatch) {
         s48.mUnk_2c = 0;
         s48.mUnk_2a = 0;
         Unk02003260A *o = (Unk02003260A *) new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&s48, mUnk_1c);
-        o->mUnk_418 |= 0x80000;
-        o->mUnk_418 |= 0x200000;
-        o->mUnk_418 |= 2;
+        o->mCharacterFlags |= 0x80000;
+        o->mCharacterFlags |= 0x200000;
+        o->mCharacterFlags |= 2;
         o->vfunc_fc(r6, &s0);
         r6->vfunc_160();
         r6->vfunc_128(&s12);
@@ -8786,8 +8787,8 @@ void func_ov002_020fdcb4(void *a, Unk02003260A *b, Unk02003260A *c) {
         v = *b->vfunc_130();
         u = v;
         AddToVec(&u, &w);
-        s = b->mUnk_2fc;
-        if (SetProbeMap(&s, b->mUnk_2f8) != 0) {
+        s = b->mProbe;
+        if (SetProbeMap(&s, b->mMap) != 0) {
             for (i = 0; i < n; i++) {
                 if (SweepProbeAgainstWalls(&s, &v, &u) != 0) {
                     Vec3 t4 = s.mHitPos;
@@ -8806,7 +8807,7 @@ void func_ov002_020fdcb4(void *a, Unk02003260A *b, Unk02003260A *c) {
 
 void func_ov002_020fdc80(void *a, Unk02003260A *b, Unk02003260A *c) {
     CharacterMgr *d;
-    b->mUnk_2fc.mDisabled = 1;
+    b->mProbe.mDisabled = 1;
     d = gCharacterMgr;
     SetRunControl(d, b, c->vfunc_130());
 }
@@ -9024,7 +9025,7 @@ void Unk020fb90c::func_ov002_020fc814() {
         }
         q = GetPlayerCharacter(&gGameData->mParties[mPlayerIndex]);
         if (q != 0) {
-            q->mUnk_617 = 1;
+            q->mHitDisabled = 1;
         }
         mUnk_4d4 = 1;
     }
@@ -9657,9 +9658,9 @@ void Unk020fb90c::func_ov002_020fc654(s32 b) {
             }
             if (x != 0) {
                 if (b != 0) {
-                    x->mUnk_418 |= 0x40;
+                    x->mCharacterFlags |= 0x40;
                 } else {
-                    x->mUnk_418 &= ~0x40;
+                    x->mCharacterFlags &= ~0x40;
                 }
             }
         }
@@ -9699,7 +9700,7 @@ s32 Unk020fb90c::func_ov002_020fc544(u32 b, s32 c) {
             }
             if (p != 0) {
                 RemoveActionControl(gCharacterMgr, p);
-                p->mUnk_2fc.mDisabled = 1;
+                p->mProbe.mDisabled = 1;
                 if (c != 0) {
                     p->vfunc_74();
                 } else {
@@ -9795,7 +9796,7 @@ s32 Unk020fb90c::func_ov002_020fc264(s32 *b, s32 c) {
         for (i = 0; (u32) i < func_ov002_020fc264_inline(mPlayerIndex)->mMemberCount; i++) {
             memberCharacter = GetMemberCharacter(func_ov002_020fc264_inline(mPlayerIndex), i);
             if (memberCharacter != 0) {
-                if (memberCharacter->vfunc_08() == 4) {
+                if (memberCharacter->GetCharacterKind() == 4) {
                     d = gGameData->mParties;
                     Party *g = &d[mPlayerIndex];
                     s32 f = 0;
@@ -9884,8 +9885,8 @@ void Unk020fb90c::func_ov002_020fc014(s32 b, Unk02003260A *c, Unk02003260A *d, s
     Unk02003260A *q;
     if (b != 0) {
         gShadowMgr->mHidden = 1;
-        for (p = (Unk02003260A *) mUnk_1c->mUnk_1920.mUnk_00; p != 0; p = p->mUnk_484) {
-            if (e != 0 || p->vfunc_08() == 2) {
+        for (p = (Unk02003260A *) mUnk_1c->mUnk_1920.mUnk_00; p != 0; p = p->mNextCharacter) {
+            if (e != 0 || p->GetCharacterKind() == 2) {
                 SetCharacterHidden((Character *) p, 1);
             }
         }
@@ -9901,12 +9902,12 @@ void Unk020fb90c::func_ov002_020fc014(s32 b, Unk02003260A *c, Unk02003260A *d, s
                 SetCharacterHidden((Character *) p, 1);
             }
         }
-        for (p = mUnk_1c->mUnk_19a4.mUnk_0000; p != 0; p = p->mUnk_484) {
+        for (p = mUnk_1c->mUnk_19a4.mUnk_0000; p != 0; p = p->mNextCharacter) {
             SetCharacterHidden((Character *) p, 1);
         }
     } else {
         gShadowMgr->mHidden = 0;
-        for (p = (Unk02003260A *) mUnk_1c->mUnk_1920.mUnk_00; p != 0; p = p->mUnk_484) {
+        for (p = (Unk02003260A *) mUnk_1c->mUnk_1920.mUnk_00; p != 0; p = p->mNextCharacter) {
             SetCharacterHidden((Character *) p, 0);
         }
         for (q = (Unk02003260A *) mUnk_1c->vfunc_10()->mFirst; q != 0; q = (Unk02003260A *) q->mUnk_490) {
@@ -9915,7 +9916,7 @@ void Unk020fb90c::func_ov002_020fc014(s32 b, Unk02003260A *c, Unk02003260A *d, s
         for (p = (Unk02003260A *) mUnk_1c->mUnk_19a0.mUnk_0000; p != 0; p = p->mUnk_488) {
             SetCharacterHidden((Character *) p, 0);
         }
-        for (p = mUnk_1c->mUnk_19a4.mUnk_0000; p != 0; p = p->mUnk_484) {
+        for (p = mUnk_1c->mUnk_19a4.mUnk_0000; p != 0; p = p->mNextCharacter) {
             SetCharacterHidden((Character *) p, 0);
         }
     }
@@ -10063,7 +10064,7 @@ s32 Unk020fb90c::func_ov002_020fbca0() {
     if (mUnk_188 > 0) {
         playerCharacter = GetPlayerCharacter(&gGameData->mParties[mPlayerIndex]);
         if (playerCharacter != 0) {
-            if (playerCharacter->mUnk_464 == 0 && playerCharacter->mUnk_474 == 0 && playerCharacter->mUnk_468 == 0) {
+            if (playerCharacter->mControl == 0 && playerCharacter->mUnk_474 == 0 && playerCharacter->mUnk_468 == 0) {
                 if (GetCharacterMoveX(playerCharacter) == 0 && GetCharacterMoveY(playerCharacter) == 0) {
                     if (mUnk_190 != 0) {
                         mUnk_190--;
@@ -10409,16 +10410,16 @@ void CharacterJump::Update() {
     } else {
         r6 = 0;
     }
-    if (mJumpFrames == 1 && r4->vfunc_08() == 1) {
+    if (mJumpFrames == 1 && r4->GetCharacterKind() == 1) {
         r4->func_0200828c();
     }
     r4->vfunc_128(&v0);
     r4->vfunc_134(r6);
-    r4->mUnk_2fc.mDisabled = 1;
+    r4->mProbe.mDisabled = 1;
     if (mJumpFrames >= 45 && mHeight == 0) {
-        r4->mUnk_2fc.mDisabled = 0;
+        r4->mProbe.mDisabled = 0;
         mDone = 1;
-        if (r4->vfunc_08() == 1) {
+        if (r4->GetCharacterKind() == 1) {
             r4->func_0200827c();
         }
     }
@@ -10527,7 +10528,7 @@ void Unk020fb90c::func_ov002_020fb14c() {
     for (i = 0; i < n; i++) {
         UnkStruct_02007bc4 *memberCharacter = GetMemberCharacter(p, i);
         if (memberCharacter != NULL) {
-            if (memberCharacter->vfunc_08() == 4) {
+            if (memberCharacter->GetCharacterKind() == 4) {
                 if (IsPartnerMember(&gGameData->mParties[mPlayerIndex], i) == 0) {
                     if (IsExtraPokemonMember(&gGameData->mParties[mPlayerIndex], i) == 0) {
                         b.mUnk_134[b.mUnk_30].mUnk_00 = ((Unk02012ef4B *) memberCharacter)->vfunc_14();

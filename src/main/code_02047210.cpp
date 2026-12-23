@@ -1390,7 +1390,7 @@ void func_0204f8cc(Map *a, s32 b) {
 
 void func_0204f818(Map *a, Unk02003260A *b) {
     if (a->mUnk_1a38 != 0) {
-        if (b->vfunc_08() == 3) {
+        if (b->GetCharacterKind() == 3) {
             if (a->mUnk_19e4 != 0) {
                 SetSpawnCaptured(a->mUnk_19e4, b, FindSpawnId(a->mUnk_19e4, b));
             }
@@ -1440,7 +1440,7 @@ void func_0204f6b0(Map *a, s32 b) {
 }
 
 s32 func_0204f5ec(Map *a, Unk02003260A *b) {
-    if (b->vfunc_08() != 5) {
+    if (b->GetCharacterKind() != 5) {
         return 0;
     }
     if (a->mUnk_1a74 == 0) {
@@ -1450,7 +1450,7 @@ s32 func_0204f5ec(Map *a, Unk02003260A *b) {
     s32 i = 0;
     while (i < a->mUnk_1a74) {
         if (p->mUnk_06 != 0 || p->mUnk_08 != 0) {
-            if (p->mUnk_06 == 0 || p->mUnk_06 == b->vfunc_10()) {
+            if (p->mUnk_06 == 0 || p->mUnk_06 == b->GetCharacterId()) {
                 if (p->mUnk_08 == 0 || p->mUnk_08 == b->mUnk_478) {
                     return p->mUnk_00;
                 }
@@ -3574,7 +3574,7 @@ int func_0204a378(MapSnatch *a, s32 b) {
         r4 = 0xd60000;
         v = p->func_02002340();
         if (a->mUnk_1cbc[a->mUnk_1cb0].mUnk_12 != 0) {
-            v = p->func_020022a4();
+            v = p->GetCharacterId();
             if (data_020f4724->mUnk_0b4.mPartnerGauge < 1) {
                 if (v == 191) {
                     r4 = 0xd6001e;
@@ -3688,7 +3688,7 @@ s32 MapSnatch::vfunc_21(Pokemon *a) {
                         a->mCharacterFlags |= 0x200;
                         mUnk_1cb0 = i;
                         UnkStruct_020f18c8 *o = gModeMgr;
-                        x = a->func_020022a4();
+                        x = a->GetCharacterId();
                         y = a->func_020022cc();
                         o->vfunc_113(2, x, y, 0);
                     }
@@ -3738,7 +3738,7 @@ s32 MapSnatch::vfunc_21(Pokemon *a) {
                     mUnk_1af4 = a->func_020022f0();
                     if (mUnk_1cb0 != k) {
                         UnkStruct_020f18c8 *o = gModeMgr;
-                        l = a->func_020022a4();
+                        l = a->GetCharacterId();
                         m = a->func_020022cc();
                         o->vfunc_113(2, l, m, 0);
                     }
@@ -3748,7 +3748,7 @@ s32 MapSnatch::vfunc_21(Pokemon *a) {
                     a->mCharacterFlags |= 0x200;
                     if (mUnk_1cb0 != k) {
                         UnkStruct_020f18c8 *o = gModeMgr;
-                        l = a->func_020022a4();
+                        l = a->GetCharacterId();
                         m = a->func_020022cc();
                         o->vfunc_113(2, l, m, 0);
                     }
@@ -4086,7 +4086,7 @@ s32 MapSnatch::vfunc_81(Pokemon *a) {
         if (mUnk_1fbc < 8) {
             mUnk_1fc0[mUnk_1fbc].mUnk_00 = a;
             mUnk_1fc0[mUnk_1fbc].mUnk_04 = j;
-            mUnk_1fc0[mUnk_1fbc].mUnk_08 = a->func_020022a4();
+            mUnk_1fc0[mUnk_1fbc].mUnk_08 = a->GetCharacterId();
             mUnk_1fbc++;
         }
     } else {
@@ -4094,7 +4094,7 @@ s32 MapSnatch::vfunc_81(Pokemon *a) {
         if (mUnk_1fbc < 8) {
             mUnk_1fc0[mUnk_1fbc].mUnk_00 = 0;
             mUnk_1fc0[mUnk_1fbc].mUnk_04 = -1;
-            mUnk_1fc0[mUnk_1fbc].mUnk_08 = a->func_020022a4();
+            mUnk_1fc0[mUnk_1fbc].mUnk_08 = a->GetCharacterId();
             mUnk_1fbc++;
         }
     }

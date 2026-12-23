@@ -162,7 +162,7 @@ void Pokemon::UpdateRecordEffectState(Vec3 *move) {
                         IsCharacterHandleValid(&mApproachTarget) != 0) {
                         value = func_02002300();
                         secondValue = func_02002304();
-                        thirdValue = func_020022f4();
+                        thirdValue = GetCharacterPartyIndex();
                         func_02007748(&mApproachTarget, value, secondValue, thirdValue);
                     }
                     value = GetNoActionTime();

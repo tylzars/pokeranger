@@ -2,9 +2,9 @@
 
 void RemoveActionControl(void *mgr, Unk02003260A *character) {
     if (character != NULL) {
-        if (character->mUnk_464 != NULL) {
-            character->mUnk_464->~Control();
+        if (character->mControl != NULL) {
+            character->mControl->~Control();
         }
-        character->mUnk_464 = NULL;
+        character->mControl = NULL;
     }
 }

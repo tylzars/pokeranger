@@ -97,13 +97,13 @@ u32 Character::func_02002300() {
     return 0;
 }
 
-s32 Character::func_020022fc(s32 a) {
+s32 Character::TryEnterState(s32 a) {
     return 0;
 }
 
-void Character::func_020022f8(s32 a) {}
+void Character::SetCharacterPartyIndex(s32 a) {}
 
-s32 Character::func_020022f4() {
+s32 Character::GetCharacterPartyIndex() {
     return 1;
 }
 
@@ -115,7 +115,7 @@ s32 Character::func_020022ec() {
     return 0;
 }
 
-s32 Character::func_020022e4() {
+s32 Character::GetSpawnId() {
     return -1;
 }
 
@@ -132,22 +132,22 @@ s32 Character::func_020022cc() {
 }
 
 s32 Character::func_020022bc() {
-    return func_020022a4();
+    return GetCharacterId();
 }
 
 s32 Character::func_020022ac() {
-    return func_020022a4();
+    return GetCharacterId();
 }
 
-s32 Character::func_020022a4() {
+s32 Character::GetCharacterId() {
     return -1;
 }
 
 s32 Character::func_02002294() {
-    return func_02002290();
+    return GetCharacterKind();
 }
 
-s32 Character::func_02002290() {
+s32 Character::GetCharacterKind() {
     return 0;
 }
 

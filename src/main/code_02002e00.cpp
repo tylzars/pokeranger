@@ -7,7 +7,7 @@ void SetWaitControl(void *mgr, Unk02003260A *character) {
     if (character != NULL) {
         RemoveActionControl(mgr, character);
         control = new (gCharacterMgr) ControlWait;
-        character->mUnk_464 = control;
-        character->mUnk_418 &= ~2;
+        character->mControl = control;
+        character->mCharacterFlags &= ~2;
     }
 }

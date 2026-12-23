@@ -28,7 +28,7 @@ int Pokemon::TryPickRandomTarget() {
 int Pokemon::TryStartActionState() {
     s32 state = 0;
     u32 action = GetCaptureAction();
-    switch (func_020022a4()) {
+    switch (GetCharacterId()) {
         case 8:
             if (mCaptureCount != 0 || mState == 0x5c) {
                 SetPokemonSpecies(this, 6);
@@ -148,7 +148,7 @@ int Pokemon::TryStartActionState() {
                 break;
         }
     }
-    if (state == 0 && func_020022a4() == 0xce && mUnk_00->mUnk_0374.mPulseKiriOn == 0) {
+    if (state == 0 && GetCharacterId() == 0xce && mUnk_00->mUnk_0374.mPulseKiriOn == 0) {
         SetPokemonSpecies(this, 0xcf);
         mSpeciesTimer = 0x30c;
         state = 0x2f;

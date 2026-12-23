@@ -38,14 +38,14 @@ s32 Yakumono::func_02002294() {
     if (mListEntry != 0 && mListEntry->mSpecies != 0) {
         return 3;
     }
-    return func_02002290();
+    return GetCharacterKind();
 }
 
 s32 Yakumono::func_020022bc() {
     if (mListEntry != 0 && mListEntry->mSpecies != 0) {
         return mListEntry->mSpecies;
     }
-    return func_020022a4();
+    return GetCharacterId();
 }
 
 s32 Yakumono::func_020022d0() {

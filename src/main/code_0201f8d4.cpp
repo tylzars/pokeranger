@@ -414,7 +414,7 @@ void DrawIrisFade(void *fade, s32 screen) {
             chosenCenter.mCoords[1] = 0x60;
             player = GetPlayerCharacter(&gGameData->mParties[gIrisPlayerIndex]);
             if (player != NULL) {
-                map = player->mUnk_2f8;
+                map = player->mMap;
                 if (map != NULL) {
                     playerPos = player->vfunc_130();
                     x = ((playerPos->z - map->mUnk_1a10.z - map->mUnk_19ec.z) >> 9) -

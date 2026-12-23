@@ -96,7 +96,7 @@ void PlayerPad::func_v2(Unk02003260A *a) {
         held = 0;
     }
     if ((held & 0x4000) != 0) {
-        map = p->mUnk_2f8;
+        map = p->mMap;
         if (map != NULL) {
             Vec3 *r = p->vfunc_130();
             screenY = r->z - map->mUnk_1a10.z - map->mUnk_19ec.z >> 9;
@@ -181,8 +181,8 @@ void SteerToFollowPosition(PlayerPad *control, UnkStruct_02007bc4 *follower, s32
         needsFallback = FALSE;
     }
     gGameData->mParties[partyIndex].GetFlyingTrailPosition(memberIndex, &control->mUnk_30);
-    if (needsFallback != 0 || IsProbePointFree(&follower->mUnk_2fc, &control->mUnk_30) == 0) {
-        gGameData->mParties[follower->vfunc_34()].GetFlyingTrailPosition(memberIndex, &control->mUnk_30);
+    if (needsFallback != 0 || IsProbePointFree(&follower->mProbe, &control->mUnk_30) == 0) {
+        gGameData->mParties[follower->GetCharacterPartyIndex()].GetFlyingTrailPosition(memberIndex, &control->mUnk_30);
     }
     control->mUnk_3c = spacing;
     control->mUnk_2c = FALSE;

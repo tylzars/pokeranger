@@ -177,7 +177,7 @@ EffectControl *SpawnEmitterEffect(Unk0206a944 *manager, EffectEmitter *emitter) 
             } else if (IsCharacterHandleValid(&emitter->mOwner) != 0) {
                 Unk02003260A *character =
                     IsCharacterHandleValid(&emitter->mOwner) != 0 ? emitter->mOwner.mCharacter : 0;
-                SetEffectAnimByOwnerAnim(effect, character->mUnk_2a8[1], character->mUnk_404);
+                SetEffectAnimByOwnerAnim(effect, character->mAnim[1], character->mUnk_404);
             }
             if (emitter->mHidden != 0) {
                 effect->mDrawFlags |= 1;

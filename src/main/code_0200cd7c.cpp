@@ -12,30 +12,30 @@ void UnkStruct_02007bc4::UpdateNpcCollision() {
     s32 d;
     Vec3 movement;
     Vec3 current;
-    if (mUnk_48c == 2) {
-        if (mUnk_418 & 0x80000) {
-            mUnk_2bc[1] = 1;
+    if (mKind == 2) {
+        if (mCharacterFlags & 0x80000) {
+            mKindAndTargetBits[1] = 1;
         } else {
-            mUnk_2bc[1] = 32;
+            mKindAndTargetBits[1] = 32;
         }
         if (mUnk_2bf & COLLISION_FLAG_ENABLED) {
             wasEnabled = 1;
         } else {
             wasEnabled = 0;
         }
-        if (mUnk_418 & 0x40000000) {
+        if (mCharacterFlags & 0x40000000) {
             enable = 0;
         } else if (vfunc_18c() != 255) {
             enable = 0;
         } else {
-            Vec3 *lastPosition = &mUnk_390;
+            Vec3 *lastPosition = &mPrevPos;
             movement = *lastPosition;
             current = *vfunc_130();
             SubtractFromVec(&movement, &current);
             enable = GetVecLengthXZ(&movement) < 512;
         }
         if (enable != 0) {
-            if (wasEnabled == 0 && mUnk_464 == 0) {
+            if (wasEnabled == 0 && mControl == 0) {
                 mUnk_2bf = mUnk_2bf | COLLISION_FLAG_ENABLED;
             }
         } else if (wasEnabled != 0) {
@@ -55,13 +55,13 @@ s32 PlayerPad::func_v4() {
 void UnkStruct_02007bc4::func_0200cedc() {
     s32 x;
     s32 y;
-    if (mUnk_750 == 4) {
+    if (mRideKind == 4) {
         SetCharacterTurnEnabled(this, FALSE);
     }
-    if (mUnk_48c == 1) {
+    if (mKind == 1) {
         s32 memberIndex = vfunc_18c();
         if (memberIndex == 0) {
-            if (mUnk_750 == 4) {
+            if (mRideKind == 4) {
                 y = 0;
                 x = 0;
             } else {
@@ -69,7 +69,7 @@ void UnkStruct_02007bc4::func_0200cedc() {
                 x = ((PlayerPad *) &mUnk_490)->func_v3();
                 y = ((PlayerPad *) &mUnk_490)->func_v4();
             }
-            if (mUnk_5fa != 0) {
+            if (mCondition4Timer != 0) {
                 if (mUnk_6e6 == 0) {
                     x = ((PlayerPad *) &mUnk_490)->func_v4();
                     y = -((PlayerPad *) &mUnk_490)->func_v3();
@@ -87,11 +87,11 @@ void UnkStruct_02007bc4::func_0200cedc() {
             mUnk_3fc = 0;
             mUnk_400 = 0;
         } else {
-            SteerToFollowPosition(((PlayerPad *) &mUnk_490), this, mUnk_558, memberIndex);
+            SteerToFollowPosition(((PlayerPad *) &mUnk_490), this, mPartyIndex, memberIndex);
             mUnk_3fc = ((PlayerPad *) &mUnk_490)->func_v3();
             mUnk_400 = ((PlayerPad *) &mUnk_490)->func_v4();
         }
-    } else if (mUnk_48c == 2 && mUnk_558 != -1) {
+    } else if (mKind == 2 && mPartyIndex != -1) {
         s32 memberIndex = vfunc_18c();
         if (memberIndex == 0) {
             mUnk_3fc = 0;
@@ -100,7 +100,7 @@ void UnkStruct_02007bc4::func_0200cedc() {
             mUnk_3fc = 0;
             mUnk_400 = 0;
         } else {
-            SteerToFollowPosition(((PlayerPad *) &mUnk_490), this, mUnk_558, memberIndex);
+            SteerToFollowPosition(((PlayerPad *) &mUnk_490), this, mPartyIndex, memberIndex);
             mUnk_3fc = ((PlayerPad *) &mUnk_490)->func_v3();
             mUnk_400 = ((PlayerPad *) &mUnk_490)->func_v4();
         }
@@ -115,11 +115,11 @@ void UnkStruct_02007bc4::func_0200cedc() {
 void UpdateNpcWallPass(UnkStruct_02007bc4 *npc) {
     Vec3 movement;
     Vec3 last;
-    if (npc->vfunc_18c() != 255 && npc->mUnk_48c == 2) {
+    if (npc->vfunc_18c() != 255 && npc->mKind == 2) {
         if (npc->mUnk_564 == 0) {
-            u8 blocked = npc->mUnk_612;
+            u8 blocked = npc->mHit;
             movement = *npc->vfunc_130();
-            Vec3 *lastPosition = &npc->mUnk_390;
+            Vec3 *lastPosition = &npc->mPrevPos;
             last = *lastPosition;
             SubtractFromVec(&movement, &last);
             if (GetVecLengthXZ(&movement) > 1024) {
@@ -145,7 +145,7 @@ void UpdateNpcWallPass(UnkStruct_02007bc4 *npc) {
                 npc->mUnk_566 = npc->mUnk_566 - 1;
             }
             if (npc->mUnk_566 == 0) {
-                if (IsProbeAreaFree(&npc->mUnk_2fc, npc->vfunc_130()) != 0) {
+                if (IsProbeAreaFree(&npc->mProbe, npc->vfunc_130()) != 0) {
                     npc->mUnk_564 = FALSE;
                     npc->mUnk_565 = 0;
                     npc->mUnk_566 = 0;

@@ -56,7 +56,7 @@ static inline int CanCountSelfSpawnTimer(const Yakumono *yakumono) {
     if (yakumono == 0) {
         return 0;
     }
-    if (yakumono->mUnk_464 != 0) {
+    if (yakumono->mControl != 0) {
         return 0;
     }
     if (!IsSelfSpawningConst(yakumono)) {
@@ -69,7 +69,7 @@ static inline int CanCountSelfSpawnTimer(const Yakumono *yakumono) {
 }
 
 void Yakumono::func_020023b8() {
-    int isControlled = mUnk_464 != 0;
+    int isControlled = mControl != 0;
     if (mSpawnsChosen == 0) {
         InitYakumonoSpawns(this);
     }

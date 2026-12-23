@@ -112,16 +112,16 @@ void UpdateCharacterSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, Map *map
                 }
                 if (character != NULL) {
                     if ((slot->mCharacterSpawn->mFlags & 2) != 0) {
-                        character->mUnk_418 |= 0x80000;
+                        character->mCharacterFlags |= 0x80000;
                     }
                     if ((slot->mCharacterSpawn->mFlags & 8) != 0) {
-                        character->mUnk_418 |= 0x1000000;
+                        character->mCharacterFlags |= 0x1000000;
                     }
                     if ((slot->mCharacterSpawn->mFlags & 4) != 0) {
-                        character->mUnk_2fc.mDisabled = 1;
+                        character->mProbe.mDisabled = 1;
                     }
                     if ((slot->mCharacterSpawn->mFlags & 0x100) != 0) {
-                        character->mUnk_418 |= 0x200000;
+                        character->mCharacterFlags |= 0x200000;
                     }
                     u16 spawnFlags = slot->mCharacterSpawn->mFlags;
                     if ((spawnFlags & SPAWN_FLAG_KEEPS_HOME_AREA) != 0) {

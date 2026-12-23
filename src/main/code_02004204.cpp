@@ -7,9 +7,9 @@
 
 void UnkStruct_02007bc4::func_02004204(s32 hidden) {
     if (hidden != 0) {
-        mUnk_418 |= 0x2000;
+        mCharacterFlags |= 0x2000;
     } else {
-        mUnk_418 &= ~0x2000;
+        mCharacterFlags &= ~0x2000;
     }
     RefreshCharacterTouchable((Character *) this);
 }

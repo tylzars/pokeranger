@@ -33,7 +33,7 @@ u16 Pokemon::AdvanceSteadyHeightMove(Vec3 *move, s32 speed) {
             case 101:
                 break;
             default:
-                switch (func_020022a4()) {
+                switch (GetCharacterId()) {
                     case 8:
                         mTargetHeight = GetRandomHeight();
                         break;

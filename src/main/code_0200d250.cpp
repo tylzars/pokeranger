@@ -8,21 +8,21 @@
 
 enum SoundVolumeScale { SOUND_VOLUME_SCALE = 10000 };
 
-static inline s32 PassesFrame(s32 prevFrame, s32 frame, s32 playRate, s32 mark) {
-    s32 passed;
+static inline BOOL PassesFrame(s32 prevFrame, s32 frame, s32 playRate, s32 mark) {
+    BOOL passed;
     if (playRate == 0) {
-        passed = 0;
+        passed = FALSE;
     } else if (playRate > 0) {
         if (prevFrame <= frame) {
             passed = prevFrame < mark && frame + playRate > mark;
         } else {
-            passed = 0;
+            passed = FALSE;
         }
     } else {
         if (prevFrame >= frame) {
             passed = prevFrame > mark && frame + playRate < mark;
         } else {
-            passed = 0;
+            passed = FALSE;
         }
     }
     return passed;
@@ -46,7 +46,7 @@ static inline Vec3 GetFacingVector(s32 angle) {
 }
 
 void UnkStruct_02007bc4::UpdateSounds() {
-    Unk02040018F screenPos = GetMapScreenPosition(&mUnk_2f8, vfunc_130());
+    Unk02040018F screenPos = GetMapScreenPosition(&mMap, vfunc_130());
     s32 dist = screenPos.mUnk_00 - 128;
     if (dist < 0) {
         dist = -dist;
@@ -70,52 +70,52 @@ void UnkStruct_02007bc4::UpdateSounds() {
     s32 angle;
     s32 i;
     for (i = 0; i < 2; i++) {
-        mUnk_508[i].SetVolume(volume);
+        mFgmHandles[i].SetVolume(volume);
     }
     if (volume == 0) {
         return;
     }
-    if ((mUnk_418 & 0xe000) != 0) {
+    if ((mCharacterFlags & 0xe000) != 0) {
         return;
     }
-    if (mUnk_48c != 1) {
-        if (mUnk_48c != 2) {
+    if (mKind != 1) {
+        if (mKind != 2) {
             return;
         }
-        if (mUnk_464 == 0) {
+        if (mControl == 0) {
             return;
         }
     }
-    if (mUnk_600 == 0) {
+    if (mTerrainEnabled == 0) {
         return;
     }
-    s32 ground = GetProbeTerrainAt(&mUnk_2fc, vfunc_130());
-    if (mUnk_750 == 0 || mUnk_6b8.mBillboard == 0) {
+    s32 ground = GetProbeTerrainAt(&mProbe, vfunc_130());
+    if (mRideKind == 0 || mRideAnimator.mBillboard == 0) {
         s32 soundId;
-        s32 playStep;
+        BOOL playStep;
         soundId = playStep = 0;
-        if (mUnk_5f0 != 62) {
-            s32 prevFrame = mUnk_68c.mPrevFrameIndex << 12;
-            s32 frame = mUnk_68c.mFrameIndex << 12;
-            s32 motion = mUnk_67c;
-            s32 playRate = mUnk_68c.mPlayRate;
+        if (mState != 62) {
+            s32 prevFrame = mAnimator.mPrevFrameIndex << 12;
+            s32 frame = mAnimator.mFrameIndex << 12;
+            s32 motion = mMotion;
+            s32 playRate = mAnimator.mPlayRate;
             if (motion == PLAYER_MOTION_WALK) {
                 if (PassesFrame(prevFrame, frame, playRate, 0x9000) != 0 ||
                     PassesFrame(prevFrame, frame, playRate, 0x1d000) != 0) {
-                    playStep = 1;
+                    playStep = TRUE;
                 }
             } else if (motion == PLAYER_MOTION_RUN) {
                 if (PassesFrame(prevFrame, frame, playRate, 0xc000) != 0 ||
                     PassesFrame(prevFrame, frame, playRate, 0x20000) != 0) {
-                    playStep = 1;
+                    playStep = TRUE;
                 }
             } else if (motion == PLAYER_MOTION_RIDE_WALK) {
-                switch (*(s32 *) &mUnk_750) {
+                switch (*(s32 *) &mRideKind) {
                     case 1:
                     case 2:
                         if (PassesFrame(prevFrame, frame, playRate, 0xa000) != 0 ||
                             PassesFrame(prevFrame, frame, playRate, 0x18000) != 0) {
-                            playStep = 1;
+                            playStep = TRUE;
                             soundId = GetStepFgm(ground);
                         }
                 }
@@ -124,7 +124,7 @@ void UnkStruct_02007bc4::UpdateSounds() {
                     PassesFrame(prevFrame, frame, playRate, 0x19000) != 0) {
                     soundId = GetLadderStepFgm(ground);
                     if (soundId != 0) {
-                        playStep = 1;
+                        playStep = TRUE;
                     }
                 }
             }
@@ -134,56 +134,56 @@ void UnkStruct_02007bc4::UpdateSounds() {
                 soundId = GetStepFgm(ground);
             }
             if (soundId != 0) {
-                mUnk_508[0].Play(soundId);
+                mFgmHandles[0].Play(soundId);
             }
         }
     }
-    MapFgmHandle *n = &mUnk_508[1];
-    if (mUnk_5f0 == 63) {
-        if (n->IsNotPlayingNumber(97) != 0) {
-            n->Stop(0);
-            n->Play(97);
-            mUnk_54c = 97;
+    MapFgmHandle *stateFgmHandle = &mFgmHandles[1];
+    if (mState == 63) {
+        if (stateFgmHandle->IsNotPlayingNumber(97) != 0) {
+            stateFgmHandle->Stop(0);
+            stateFgmHandle->Play(97);
+            mStateFgmId = 97;
         }
-    } else if ((u32) (mUnk_5f0 - 3) <= 3) {
+    } else if ((u32) (mState - 3) <= 3) {
         if ((ground & 0x3800) != 0) {
             Vec3 facing;
             Vec3 move;
             angle = vfunc_138();
             facing = GetFacingVector(angle);
-            move = mUnk_650;
+            move = mVelocity;
             if (GetVecLengthXZ(&move) > 0) {
                 move.y = 0;
                 NormalizeVec(&move);
                 if (VEC_DotProduct(&facing, &move) < 0) {
-                    if (n->IsNotPlayingNumber(99) != 0) {
-                        n->Stop(0);
-                        n->Play(99);
-                        mUnk_54c = 99;
+                    if (stateFgmHandle->IsNotPlayingNumber(99) != 0) {
+                        stateFgmHandle->Stop(0);
+                        stateFgmHandle->Play(99);
+                        mStateFgmId = 99;
                     }
-                } else if (n->IsPlaying() != 0) {
-                    n->Stop(0);
-                    mUnk_54c = 0;
+                } else if (stateFgmHandle->IsPlaying() != 0) {
+                    stateFgmHandle->Stop(0);
+                    mStateFgmId = 0;
                 }
             }
         }
-    } else if (n->IsPlaying() != 0) {
-        n->Stop(0);
-        mUnk_54c = 0;
+    } else if (stateFgmHandle->IsPlaying() != 0) {
+        stateFgmHandle->Stop(0);
+        mStateFgmId = 0;
     }
-    if (mUnk_750 == 4) {
-        MapFgmHandle *loopSound = &mUnk_508[1];
-        if (mUnk_54c == 0) {
-            mUnk_54c = 71;
-            loopSound->Play(mUnk_54c);
-            mUnk_548 = 0;
-        } else if (loopSound->IsPlayingNumber(mUnk_54c) == 0) {
-            loopSound->Play(mUnk_54c);
-            mUnk_548 = 0;
+    if (mRideKind == 4) {
+        MapFgmHandle *loopSound = &mFgmHandles[1];
+        if (mStateFgmId == 0) {
+            mStateFgmId = 71;
+            loopSound->Play(mStateFgmId);
+            mRideFgmFrames = 0;
+        } else if (loopSound->IsPlayingNumber(mStateFgmId) == 0) {
+            loopSound->Play(mStateFgmId);
+            mRideFgmFrames = 0;
         }
-        if (mUnk_548++ == 300) {
-            mUnk_508[0].Play(72);
-            mUnk_548 = 0;
+        if (mRideFgmFrames++ == 300) {
+            mFgmHandles[0].Play(72);
+            mRideFgmFrames = 0;
         }
     }
 }

@@ -165,7 +165,7 @@ Pokemon *Pokemon::FindNearestFollower() {
     while (other != NULL) {
         if (other != this && (other->mCharacterFlags & 0x10) != 0 && other->mKind == 1) {
             void *table = gPokemonDataTable;
-            if (IsExcludedSpecies(table, other->func_020022a4()) == 0) {
+            if (IsExcludedSpecies(table, other->GetCharacterId()) == 0) {
                 Vec3 *v1 = vfunc_08();
                 Vec3 *v2 = other->vfunc_08();
                 Vec3 *v3 = vfunc_08();

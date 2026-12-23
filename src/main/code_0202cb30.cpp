@@ -413,7 +413,7 @@ Pokemon::Pokemon(Unk02040018S *spawn, Map *map)
     self->mUnk_3d0 = self->GetWalkSpeed();
     self->mUnk_3d4 = 0x7fffffff;
     self->mUnk_3d8 = 204;
-    self->mUnk_3dc = 0x860;
+    self->mTurnPerFrame = 0x860;
     self->func_02002494(spawn->mUnk_18);
     SetCharacterObjDesc(self, 0);
     SetTouchListed(&(TPTarget &) *self, 1);
@@ -459,7 +459,7 @@ Pokemon::Pokemon(Unk02040018S *spawn, Map *map)
     if (self->func_020024ec() != 255) {
         self->mUnk_4b0 = spawn->mUnk_28;
     }
-    switch (self->func_020022a4()) {
+    switch (self->GetCharacterId()) {
         case 0x88:
         case 0x8b:
         case 0x8e:
@@ -507,12 +507,12 @@ void SetPokemonSpecies(Pokemon *pokemon, s32 species) {
     if (pokemon->mUnk_49c <= 0 && pokemon->mUnk_49c >= 236) {
         pokemon->mUnk_49c = 19;
     }
-    const void *filePath = gPokemonDataTable->mEntries[pokemon->func_020022a4()].mDataFilePath;
-    ObjDescEntry **animSlots = pokemon->func_020023fc();
+    const void *filePath = gPokemonDataTable->mEntries[pokemon->GetCharacterId()].mDataFilePath;
+    ObjDescEntry **animSlots = pokemon->GetObjDescs();
     Billboard *billboard = pokemon;
     LoadBillboardObjDescs((CachedDataFileRef *) &pokemon->mUnk_45c, billboard, filePath, gPokemonObjDescNames, 16,
                           animSlots, 1);
-    pokemon->mRecord = (Unk0203f27cB *) gPokemonDataTable->mEntries[pokemon->func_020022a4()].mRecord;
+    pokemon->mRecord = (Unk0203f27cB *) gPokemonDataTable->mEntries[pokemon->GetCharacterId()].mRecord;
     SetShadowSize(&pokemon->mShadow, (pokemon->mRecord->mUnk_24->mUnk_02 << 9) / 2);
     pokemon->mBodyRadius = pokemon->mRecord->mBodyRadius << 9;
     pokemon->mBaseFallAccel = ComputeFallAccel(pokemon, pokemon->mRecord->mUnk_0e);
@@ -560,7 +560,7 @@ void SetPokemonSpecies(Pokemon *pokemon, s32 species) {
             }
             break;
     }
-    if (HasSegmentChain(pokemon->func_020022a4()) != 0) {
+    if (HasSegmentChain(pokemon->GetCharacterId()) != 0) {
         if (pokemon->mSegmentChain == NULL) {
             newChain = new SegmentChain(pokemon, 0);
             pokemon->mSegmentChain = newChain;

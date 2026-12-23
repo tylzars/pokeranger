@@ -240,7 +240,7 @@ void Pokemon::UpdateGroupLeadership() {
     leader = NULL;
     for (other = mList->mFirst; other != NULL; other = other->mNext) {
         if (other != this && (other->mCharacterFlags & 0x10) != 0 && other->mLeadsGroup != 0 &&
-            func_020022a4() == other->func_020022a4()) {
+            GetCharacterId() == other->GetCharacterId()) {
             position = other->vfunc_08();
             x = position->x;
             z = position->z;
@@ -257,7 +257,7 @@ void Pokemon::UpdateGroupLeadership() {
     mLeadsGroup = 1;
     for (other = mList->mFirst; other != NULL; other = other->mNext) {
         if (other != this && (other->mCharacterFlags & 0x10) != 0 && (other->mKind == 0 || other->mKind == 2) &&
-            func_020022a4() == other->func_020022a4()) {
+            GetCharacterId() == other->GetCharacterId()) {
             position = other->vfunc_08();
             x = position->x;
             z = position->z;
@@ -283,7 +283,7 @@ void Pokemon::UpdateState28(Vec3 *velocity) {
             follower = StateFindNearestFollower();
             if (follower != NULL) {
                 follower->StartHopThenRemove();
-                RemovePartyCharacter(follower->func_020022f4(), follower);
+                RemovePartyCharacter(follower->GetCharacterPartyIndex(), follower);
             }
         }
     }

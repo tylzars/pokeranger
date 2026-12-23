@@ -33,9 +33,9 @@ struct Unk01ff97a8A : Vec3 {
 
 static inline Unk01ff97a8A GetDrawOffset(UnkStruct_02007bc4 *a) {
     Unk01ff97a8A x;
-    x.x = a->mUnk_670;
+    x.x = a->mDrawOffsetX;
     x.y = a->mUnk_674;
-    x.z = a->mUnk_678;
+    x.z = a->mDrawOffsetZ;
     return x;
 }
 
@@ -52,23 +52,23 @@ extern "C" void func_01ff97a8(UnkStruct_02007bc4 *player) {
     if (ShouldSkipUpdate(player) != 0) {
         return;
     }
-    if ((player->mUnk_418 & 0xe000) != 0) {
+    if ((player->mCharacterFlags & 0xe000) != 0) {
         return;
     }
     paletteWord = player->mUnk_40c;
     player->mUnk_94.mWhiteWeights = paletteWord;
     player->mUnk_8c |= 0x100;
-    secondBillboard = player->mUnk_6e0;
+    secondBillboard = player->mExtraBillboard;
     if (secondBillboard != NULL) {
         secondBillboard->mPaletteBlend.mWhiteWeights = paletteWord;
         secondBillboard->mDrawFlags |= 0x100;
     }
     billboardColor = player->mUnk_40e;
     SetBillboardColor(&player->mUnk_08, billboardColor);
-    if (player->mUnk_6e0 != NULL) {
-        SetBillboardColor(player->mUnk_6e0, billboardColor);
+    if (player->mExtraBillboard != NULL) {
+        SetBillboardColor(player->mExtraBillboard, billboardColor);
     }
-    b = player->mUnk_702;
+    b = player->mColorBlend;
     blendColor = player->mUnk_410;
     blendStrength = player->mUnk_412;
     if (b != 0) {
@@ -107,14 +107,14 @@ extern "C" void func_01ff97a8(UnkStruct_02007bc4 *player) {
     player->mUnk_94.mTintColor = blendColor;
     player->mUnk_94.mTintWeight = blendStrength;
     player->mUnk_8c |= 0x100;
-    secondBillboard = player->mUnk_6e0;
+    secondBillboard = player->mExtraBillboard;
     if (secondBillboard != NULL) {
         secondBillboard->mPaletteBlend.mTintColor = blendColor;
         secondBillboard->mPaletteBlend.mTintWeight = blendStrength;
         secondBillboard->mDrawFlags |= 0x100;
     }
     drawPos = *player->vfunc_130();
-    if ((GetProbeNonFlowCollisionAt(&player->mUnk_2fc, player->vfunc_130()) & 8) != 0) {
+    if ((GetProbeNonFlowCollisionAt(&player->mProbe, player->vfunc_130()) & 8) != 0) {
         if ((drawPos.z / 0x1000 & 1) > 0) {
             drawPos.y += 0x400;
         }
@@ -124,18 +124,18 @@ extern "C" void func_01ff97a8(UnkStruct_02007bc4 *player) {
     s32 drawAlpha = GetCharacterDrawAlpha(player);
     s32 useDepth = 1;
     s32 atFullHeight = 0;
-    if (player->mUnk_750 == 3) {
+    if (player->mRideKind == 3) {
         useDepth = atFullHeight;
     }
-    i = GetRampedTerrainHeight(&player->mUnk_2fc, &drawPos);
-    j = GetProbeTerrainDepth(&player->mUnk_2fc, &drawPos);
+    i = GetRampedTerrainHeight(&player->mProbe, &drawPos);
+    j = GetProbeTerrainDepth(&player->mProbe, &drawPos);
     k = drawPos.y >> 9;
     l = i - k;
     if (l > 0) {
         player->mUnk_8c |= 2;
         player->mUnk_8a = l;
         player->mUnk_507 = 1;
-        if (IsAtFullTerrainHeight(&player->mUnk_2fc, &drawPos) != 0) {
+        if (IsAtFullTerrainHeight(&player->mProbe, &drawPos) != 0) {
             atFullHeight = 1;
         }
     } else if (useDepth != 0 && (m = j - k) > 0) {
@@ -145,13 +145,13 @@ extern "C" void func_01ff97a8(UnkStruct_02007bc4 *player) {
         player->mUnk_507 = 1;
     } else {
         player->mUnk_8c &= ~2;
-        l = player->mUnk_5f0;
+        l = player->mState;
         if (l == 7) {
             player->mUnk_507 = 1;
         } else if (l == 45) {
             player->mUnk_507 = 1;
         } else if (l == 29) {
-            if ((player->mUnk_604 & 6) != 0) {
+            if ((player->mCollisionBits & 6) != 0) {
                 player->mUnk_507 = 1;
             } else {
                 player->mUnk_507 = 0;
@@ -162,7 +162,7 @@ extern "C" void func_01ff97a8(UnkStruct_02007bc4 *player) {
     }
     if (atFullHeight != 0) {
         if (IsEffectAlive(&player->mUnk_7e8) == 0) {
-            SpawnSurfaceEffect(&terrainEffect, player, i, player->mUnk_750 != 0);
+            SpawnSurfaceEffect(&terrainEffect, player, i, player->mRideKind != 0);
             player->mUnk_7e8.mUnk_00 = terrainEffect.mUnk_00;
             player->mUnk_7e8.mUnk_04 = terrainEffect.mUnk_04;
         }
@@ -171,20 +171,20 @@ extern "C" void func_01ff97a8(UnkStruct_02007bc4 *player) {
             StopEffect(&player->mUnk_7e8);
         }
     }
-    if (player->mUnk_750 != 0 && player->mUnk_6b8.mBillboard != NULL) {
+    if (player->mRideKind != 0 && player->mRideAnimator.mBillboard != NULL) {
         k = secondPos.y >> 9;
         l = i - k;
         if (l > 0) {
-            player->mUnk_6e0->mDrawFlags |= 2;
-            player->mUnk_6e0->mClipHeight = l;
+            player->mExtraBillboard->mDrawFlags |= 2;
+            player->mExtraBillboard->mClipHeight = l;
             player->mUnk_507 = 1;
         } else if (useDepth != 0 && (j -= k) > 0) {
-            player->mUnk_6e0->mDrawFlags |= 2;
-            player->mUnk_6e0->mClipHeight = j;
+            player->mExtraBillboard->mDrawFlags |= 2;
+            player->mExtraBillboard->mClipHeight = j;
             secondPos.y = -(j << 9);
             player->mUnk_507 = 1;
         } else {
-            player->mUnk_6e0->mDrawFlags &= ~2;
+            player->mExtraBillboard->mDrawFlags &= ~2;
         }
     }
     b = GetShadowFullAlpha(&player->mUnk_4d4) * drawAlpha >> 5;
@@ -195,7 +195,7 @@ extern "C" void func_01ff97a8(UnkStruct_02007bc4 *player) {
     }
     player->mUnk_505 = b;
     SetBillboardPosition(&player->mUnk_08, (Vec3 *) &(const Vec3 &) FloorVecToPixel(&drawPos));
-    if (player->mUnk_614 != 0) {
+    if (player->mToonShaded != 0) {
         reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcffd) | 2;
         G3X_SetToonTable(GetToonTable());
         SetZSortPolygonAttr((ZSort *) &player->mUnk_08, 0, 2, 3, 21, drawAlpha, 0);
@@ -203,15 +203,15 @@ extern "C" void func_01ff97a8(UnkStruct_02007bc4 *player) {
         SetZSortPolygonAttr((ZSort *) &player->mUnk_08, 0, 0, 3, 21, drawAlpha, 0);
     }
     DrawOrAddZSort(&player->mUnk_08, drawPos.z, 3);
-    if (player->mUnk_6e0 != NULL) {
-        SetBillboardPosition(player->mUnk_6e0, (Vec3 *) &(const Vec3 &) FloorVecToPixel(&secondPos));
-        if (player->mUnk_614 != 0) {
+    if (player->mExtraBillboard != NULL) {
+        SetBillboardPosition(player->mExtraBillboard, (Vec3 *) &(const Vec3 &) FloorVecToPixel(&secondPos));
+        if (player->mToonShaded != 0) {
             reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcffd) | 2;
             G3X_SetToonTable(GetToonTable());
-            SetZSortPolygonAttr(player->mUnk_6e0, 0, 2, 3, 21, drawAlpha, 0);
+            SetZSortPolygonAttr(player->mExtraBillboard, 0, 2, 3, 21, drawAlpha, 0);
         } else {
-            SetZSortPolygonAttr(player->mUnk_6e0, 0, 0, 3, 21, drawAlpha, 0);
+            SetZSortPolygonAttr(player->mExtraBillboard, 0, 0, 3, 21, drawAlpha, 0);
         }
-        DrawOrAddZSort(player->mUnk_6e0, player->vfunc_130()->z - 10, 3);
+        DrawOrAddZSort(player->mExtraBillboard, player->vfunc_130()->z - 10, 3);
     }
 }

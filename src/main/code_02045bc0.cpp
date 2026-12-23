@@ -199,13 +199,13 @@ BOOL GetScreenPointAhead(s32 partyIndex, Unk020346f0D *outPoint, s32 distance) {
     if (character == NULL) {
         return FALSE;
     }
-    if (character->vfunc_08() != 1) {
+    if (character->GetCharacterKind() != 1) {
         return FALSE;
     }
-    if (character->mUnk_464 != NULL) {
+    if (character->mControl != NULL) {
         return FALSE;
     }
-    map = character->mUnk_2f8;
+    map = character->mMap;
     if (map == NULL) {
         return FALSE;
     }

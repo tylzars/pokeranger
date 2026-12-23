@@ -239,8 +239,8 @@ public:
     Pokemon(Unk02040018S *b, Map *c);
     virtual ~Pokemon();
     virtual void func_v2(CollCommon *a);
-    virtual s32 func_02002290();
-    virtual s32 func_020022a4();
+    virtual s32 GetCharacterKind();
+    virtual s32 GetCharacterId();
     virtual s32 func_0200231c();
     virtual s32 func_0200232c();
     virtual u32 func_02002340();
@@ -255,10 +255,10 @@ public:
     virtual void func_020024e8(s32 a);
     virtual s32 func_020022ac();
     virtual s32 func_020022cc();
-    virtual s32 func_020022e4();
+    virtual s32 GetSpawnId();
     virtual s32 func_020022ec();
     virtual s32 func_020022f0();
-    virtual s32 func_020022f4();
+    virtual s32 GetCharacterPartyIndex();
     virtual u32 func_02002300();
     virtual s32 func_02002304();
     virtual s32 func_02002308();
@@ -288,7 +288,7 @@ public:
     virtual void func_020024b0();
     virtual s32 func_020024b4(s32 a);
     virtual s32 func_02003e88(s32 a);
-    virtual ObjDescEntry **func_020023fc();
+    virtual ObjDescEntry **GetObjDescs();
     virtual void func_02002494(s32 a);
     virtual s32 func_020024a0();
     virtual void func_0200465c();

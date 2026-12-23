@@ -20,7 +20,7 @@ int Pokemon::PickOtherInSightState() {
     for (Pokemon *other = mList->mFirst; other != NULL; other = other->mNext) {
         if (other != this && (other->mCharacterFlags & 0x10) && other->mKind == 2 && other->mHiddenInObject == 0 &&
             other->mUnk_633 == 0) {
-            if (func_020022a4() != other->func_020022a4()) {
+            if (GetCharacterId() != other->GetCharacterId()) {
                 Vec3 *ownPos = vfunc_08();
                 Vec3 *otherPos = other->vfunc_08();
                 s32 deltaX = ownPos->x - otherPos->x;

@@ -52,7 +52,7 @@ SegmentChain::SegmentChain(Pokemon *character, s32 kind)
     u32 j;
     Vec3 scale;
     if (kind == 0) {
-        kind = character->func_020022a4();
+        kind = character->GetCharacterId();
     }
     mData = GetSegmentChainData(kind);
     mFlags = mData->mFlags;

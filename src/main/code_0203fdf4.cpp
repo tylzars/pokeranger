@@ -19,7 +19,7 @@ void Pokemon::PlayFgmByKind() {
 }
 
 int Pokemon::IsSpecies230To235() {
-    switch (func_020022a4()) {
+    switch (GetCharacterId()) {
         case 230:
         case 231:
         case 232:

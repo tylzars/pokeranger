@@ -627,7 +627,7 @@ void Pokemon::UpdateSpinState(Vec3 *velocity) {
             mUnk_640 = 2;
             StopEffects();
             {
-                s32 c = func_020022a4();
+                s32 c = GetCharacterId();
                 if (c != 140 && c != 141) {
                     StopRecordEffect();
                 }

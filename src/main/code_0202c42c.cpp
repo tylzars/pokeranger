@@ -57,7 +57,7 @@ u32 Pokemon::func_02002300() {
 }
 
 void Pokemon::func_02002494(s32 heading) {
-    mUnk_3cc = heading;
+    mCharacterHeading = heading;
     mHeading = heading;
 }
 
@@ -65,7 +65,7 @@ s32 Pokemon::func_020024a0() {
     return mHeading;
 }
 
-ObjDescEntry **Pokemon::func_020023fc() {
+ObjDescEntry **Pokemon::GetObjDescs() {
     return (ObjDescEntry **) &mUnk_4bc;
 }
 
@@ -73,11 +73,11 @@ s32 Pokemon::func_020022ec() {
     return mSpawnMapId;
 }
 
-s32 Pokemon::func_020022e4() {
+s32 Pokemon::GetSpawnId() {
     return mSpawnId;
 }
 
-s32 Pokemon::func_020022f4() {
+s32 Pokemon::GetCharacterPartyIndex() {
     return mUnk_4b0;
 }
 
@@ -95,7 +95,7 @@ s32 Pokemon::func_020022cc() {
     return 0;
 }
 
-s32 Pokemon::func_02002290() {
+s32 Pokemon::GetCharacterKind() {
     if (mKind == 0) {
         return 3;
     }

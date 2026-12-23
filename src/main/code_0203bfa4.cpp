@@ -206,7 +206,7 @@ void UpdateAfterState(Pokemon *pokemon) {
             *flag = FALSE;
         }
     }
-    if (pokemon->func_020022a4() == 139 && pokemon->mKind == 2) {
+    if (pokemon->GetCharacterId() == 139 && pokemon->mKind == 2) {
         pokemon->StartOthersCaptureReaction();
     }
 }
@@ -219,12 +219,12 @@ void UpdateSteeredState(Pokemon *pokemon, Vec3 *velocity) {
     s32 pressed = 0;
     s32 inputY;
     s32 direction;
-    if (gGameData->mUnk_7450.mUnk_18 == 0 && pokemon->mUnk_464 == 0 && pokemon->mUnk_474 == 0 &&
+    if (gGameData->mUnk_7450.mUnk_18 == 0 && pokemon->mControl == 0 && pokemon->mUnk_474 == 0 &&
         pokemon->mUnk_468 == 0) {
         pokemon->SetState(2);
         return;
     }
-    if (pokemon->mUnk_464 != 0 || pokemon->mUnk_474 != 0 || pokemon->mUnk_468 != 0) {
+    if (pokemon->mControl != 0 || pokemon->mUnk_474 != 0 || pokemon->mUnk_468 != 0) {
         func_02004768((UnkStruct_02007bc4 *) pokemon);
         inputX = GetCharacterMoveX((UnkStruct_02007bc4 *) pokemon);
         inputY = GetCharacterMoveY((UnkStruct_02007bc4 *) pokemon);
@@ -369,7 +369,7 @@ void SetupInitialState(Pokemon *pokemon) {
             if (pokemon->mKind == 2) {
                 pokemon->mSpeciesTimer = 1;
             }
-            if (pokemon->func_020022a4() == 7) {
+            if (pokemon->GetCharacterId() == 7) {
                 pokemon->mSpeciesTimerExpired = TRUE;
             }
             break;
@@ -382,7 +382,7 @@ void SetupInitialState(Pokemon *pokemon) {
         case 0x81:
             if (pokemon->mKind == 2) {
                 pokemon->mSpeciesTimer = MapRandomBelow(300) + 0x2d0;
-                if (pokemon->func_020022a4() == 0x88) {
+                if (pokemon->GetCharacterId() == 0x88) {
                     u16 *timerField = &pokemon->mUnk_706;
                     *timerField = 0;
                     pokemon->mUnk_704 = *timerField;
@@ -393,7 +393,7 @@ void SetupInitialState(Pokemon *pokemon) {
             break;
         case 0x82:
             if (pokemon->mKind == 2) {
-                switch (pokemon->func_020022a4()) {
+                switch (pokemon->GetCharacterId()) {
                     case 0x8b:
                         pokemon->SetState(0x61);
                         break;
@@ -405,7 +405,7 @@ void SetupInitialState(Pokemon *pokemon) {
             break;
         case 0xd5:
             if (pokemon->mKind == 2) {
-                if (pokemon->func_020022a4() == 0xe5) {
+                if (pokemon->GetCharacterId() == 0xe5) {
                     pokemon->mStateValue = 0;
                     pokemon->SetState(0x5e);
                 } else {
@@ -476,7 +476,7 @@ void UpdateDecideState(Pokemon *pokemon) {
     if (TryStartSpeciesState(pokemon) != 0) {
         return;
     }
-    if (gGameData->mUnk_7450.mUnk_18 != 0 || pokemon->mUnk_464 != 0 || pokemon->mUnk_474 != 0 ||
+    if (gGameData->mUnk_7450.mUnk_18 != 0 || pokemon->mControl != 0 || pokemon->mUnk_474 != 0 ||
         pokemon->mUnk_468 != 0) {
         if (pokemon->mState != 1) {
             pokemon->SetState(1);
@@ -518,7 +518,7 @@ void UpdateDecideState(Pokemon *pokemon) {
 BOOL TryStartSpeciesState(Pokemon *pokemon) {
     if (pokemon->mSpeciesTimerExpired != 0) {
         pokemon->mSpeciesTimerExpired = FALSE;
-        switch (pokemon->func_020022a4()) {
+        switch (pokemon->GetCharacterId()) {
             case 6:
                 RequestEffectFinishByOwner(&pokemon->mUnk_00->mUnk_19b0, (s32) pokemon);
                 SetPokemonSpecies(pokemon, 8);
@@ -602,7 +602,7 @@ BOOL TryStartSpeciesState(Pokemon *pokemon) {
         return TRUE;
     }
     if (pokemon->mKind == 2) {
-        switch (pokemon->func_020022a4()) {
+        switch (pokemon->GetCharacterId()) {
             case 0xce: {
                 MapWeatherLayers *weather = &pokemon->mUnk_00->mUnk_0374;
                 if (weather->mPulseKiriOn != 0) {

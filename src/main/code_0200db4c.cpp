@@ -9,9 +9,9 @@
 
 inline void SubtractStoredLookAt(Vec3 *vector, UnkStruct_02007bc4 *character) {
     Vec3 lookAt;
-    lookAt.x = character->mUnk_7f0;
-    lookAt.y = character->mUnk_7f4;
-    lookAt.z = character->mUnk_7f8;
+    lookAt.x = character->mCameraLookAtX;
+    lookAt.y = character->mCameraLookAtY;
+    lookAt.z = character->mCameraLookAtZ;
     SubtractFromVec(vector, &lookAt);
 }
 
@@ -33,30 +33,30 @@ static inline Vec3 GetStepHeadingVector(s32 heading) {
 }
 
 void UnkStruct_02007bc4::UpdateNoHitTimers() {
-    if (mUnk_618 != 0) {
-        mUnk_615 = TRUE;
-        if (mUnk_616 == 0) {
-            mUnk_618 = mUnk_618 - 1;
+    if (mInvincibleTimer != 0) {
+        mInvincible = TRUE;
+        if (mInvincibleTimerPaused == 0) {
+            mInvincibleTimer = mInvincibleTimer - 1;
         }
     } else {
-        mUnk_615 = FALSE;
+        mInvincible = FALSE;
     }
-    if (mUnk_61a != 0) {
-        mUnk_61a = mUnk_61a - 1;
+    if (mNoHitTimer != 0) {
+        mNoHitTimer = mNoHitTimer - 1;
     }
 }
 
 void UnkStruct_02007bc4::ClearToonShaded() {
-    mUnk_614 = 0;
+    mToonShaded = 0;
 }
 
 // Counts down the hold timer; the rest of the character's update is skipped while it runs.
 void UnkStruct_02007bc4::UpdateHoldTimer() {
-    if (mUnk_610 != 0) {
-        mUnk_60e = TRUE;
-        mUnk_610 = mUnk_610 - 1;
+    if (mUpdateHoldTimer != 0) {
+        mUpdateHeld = TRUE;
+        mUpdateHoldTimer = mUpdateHoldTimer - 1;
     } else {
-        mUnk_60e = FALSE;
+        mUpdateHeld = FALSE;
     }
 }
 
@@ -86,7 +86,7 @@ void NopSpawnLandingEffects(Map *map, Vec3 *position) {}
 
 // Spawns the surface effect of the terrain under a character.
 void SpawnSurfaceEffect(Unk0206a318C *handle, UnkStruct_02007bc4 *character, s32 height, s32 isRiding) {
-    Map *map = character->mUnk_2f8;
+    Map *map = character->mMap;
     Vec3 offset;
     SetVec(&offset, 0, height << 9, 1);
     SetEffectHandle(handle, SpawnEffect(&map->mUnk_19b0, func_0204fc68(map, isRiding), (Pokemon *) character, 0, 0,
@@ -95,9 +95,9 @@ void SpawnSurfaceEffect(Unk0206a318C *handle, UnkStruct_02007bc4 *character, s32
 
 // Heading of the camera movement since the stored look-at position; FALSE when there is none.
 BOOL UnkStruct_02007bc4::TryGetCameraMoveHeading(s32 *heading) {
-    if (mUnk_7fc != 0) {
+    if (mCameraLookAtSet != 0) {
         Vec3 movement;
-        const Vec3 &lookAt = GetCameraLookAtInMap(gModeMgr->vfunc_94(mUnk_558), mUnk_2f8);
+        const Vec3 &lookAt = GetCameraLookAtInMap(gModeMgr->vfunc_94(mPartyIndex), mMap);
         movement = lookAt;
         SubtractStoredLookAt(&movement, this);
         if (GetVecLengthXZ(&movement) > 0) {
@@ -113,32 +113,32 @@ BOOL UnkStruct_02007bc4::TryGetCameraMoveHeading(s32 *heading) {
 void UnkStruct_02007bc4::NopPlayerRide() {}
 
 // TRUE near the screen edge or outside it, else whether the last move hit a wall.
-s32 UnkStruct_02007bc4::IsAtScreenEdgeOrHit() {
-    Unk02040018F screenPos = GetMapScreenPosition(&mUnk_2f8, vfunc_130());
+BOOL UnkStruct_02007bc4::IsAtScreenEdgeOrHit() {
+    Unk02040018F screenPos = GetMapScreenPosition(&mMap, vfunc_130());
     if (screenPos.mUnk_00 < 8 || screenPos.mUnk_04 < 8 || screenPos.mUnk_00 > 248 || screenPos.mUnk_04 > 184) {
-        return 1;
+        return TRUE;
     }
-    return mUnk_612;
+    return mHit;
 }
 
-s32 Player::func_02002524() {
-    s32 r = mUnk_5f0;
-    if (r == 0x34 || r == 0x35 || r == 0x2c || r == 0x2a || r == 0x37 || r == 0x39 || r == 0x3b || r == 0x3d ||
-        (u32) (r - 13) <= 3) {
+s32 Player::IsBusy() {
+    s32 state = mState;
+    if (state == 0x34 || state == 0x35 || state == 0x2c || state == 0x2a || state == 0x37 || state == 0x39 ||
+        state == 0x3b || state == 0x3d || (u32) (state - 13) <= 3) {
         return 1;
     }
     return 0;
 }
 
 void UnkStruct_02007bc4::ClearVelocity() {
-    mUnk_650.z = 0;
-    mUnk_650.y = mUnk_650.z;
-    mUnk_650.x = mUnk_650.y;
+    mVelocity.z = 0;
+    mVelocity.y = mVelocity.z;
+    mVelocity.x = mVelocity.y;
 }
 
 s32 UnkStruct_02007bc4::GetStepFgm(s32 terrain) {
-    s32 fgm = GetTerrainStepFgm(&mUnk_2f8, terrain);
-    switch (mUnk_750) {
+    s32 fgm = GetTerrainStepFgm(&mMap, terrain);
+    switch (mRideKind) {
         case 1:
         case 2:
             if (fgm != 0x40) {
@@ -148,40 +148,40 @@ s32 UnkStruct_02007bc4::GetStepFgm(s32 terrain) {
     return fgm;
 }
 
-s32 Player::func_02005668() {
-    if (mUnk_5f0 == 9) {
+s32 Player::IsControlDone() {
+    if (mState == 9) {
         return 0;
     }
-    if (mUnk_5f0 == 10) {
+    if (mState == 10) {
         return 0;
     }
-    return Character::func_02005668();
+    return Character::IsControlDone();
 }
 
 void UnkStruct_02007bc4::StopCondition4Timer() {
-    mUnk_5fa = 0;
+    mCondition4Timer = 0;
     SetCondition4Effect(this, FALSE);
 }
 
 void UnkStruct_02007bc4::StopSlowTimer() {
-    mUnk_5fc = 0;
+    mSlowTimer = 0;
     SetCondition8Effect(this, FALSE);
 }
 
 void UnkStruct_02007bc4::UpdateStatusTimers() {
-    if (mUnk_5fa != 0) {
-        mUnk_5fa = mUnk_5fa - 1;
-        if (mUnk_5fa == 0) {
+    if (mCondition4Timer != 0) {
+        mCondition4Timer = mCondition4Timer - 1;
+        if (mCondition4Timer == 0) {
             StopCondition4Timer();
-        } else if (mUnk_6e4 != 0) {
-            mUnk_6e4 = mUnk_6e4 - 1;
+        } else if (mInputRotationTimer != 0) {
+            mInputRotationTimer = mInputRotationTimer - 1;
         } else {
             func_02010b58();
         }
     }
-    if (mUnk_5fc != 0) {
-        mUnk_5fc = mUnk_5fc - 1;
-        if (mUnk_5fc == 0) {
+    if (mSlowTimer != 0) {
+        mSlowTimer = mSlowTimer - 1;
+        if (mSlowTimer == 0) {
             StopSlowTimer();
         }
     }

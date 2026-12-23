@@ -432,7 +432,7 @@ void RequestStopFollowing(Pokemon *a) {
 }
 
 int IsSpecies231Or233Or235Captured(Pokemon *a) {
-    int v = a->func_020022a4();
+    int v = a->GetCharacterId();
     if (v == 0xe7 || v == 0xe9 || v == 0xeb) {
         if (a->mCaptureOrder != 0) {
             if (a->GetCapturePercent() >= 100) {
@@ -467,7 +467,7 @@ Unk02040018G *SpawnYakumonoFromCharacter(Pokemon *character, int yakumonoId, Vec
     params.mUnk_04.y = position->y;
     params.mUnk_04.z = position->z;
     params.mUnk_10 = character->func_020022ec();
-    params.mUnk_12 = character->func_020022e4();
+    params.mUnk_12 = character->GetSpawnId();
     Unk02040018G *yakumono =
         (Unk02040018G *) new (TakeFreeCharacter(gCharacterMgr)) Yakumono(&params, character->mUnk_00);
     SetSpawnSlotCharacter(character->mUnk_00->mUnk_19e4, (Unk02003260A *) yakumono, character->mSpawnId);

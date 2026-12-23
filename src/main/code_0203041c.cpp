@@ -30,7 +30,7 @@ Pokemon *Pokemon::StateFindNearestFollower() {
     for (object = mList->mFirst; object != NULL; object = object->mNext) {
         if (object != this && (object->mCharacterFlags & 0x10) && object->mKind == 1) {
             void *speciesTable = gPokemonDataTable;
-            if (IsExcludedSpecies(speciesTable, object->func_020022a4()) == 0) {
+            if (IsExcludedSpecies(speciesTable, object->GetCharacterId()) == 0) {
                 Vec3 *pos = vfunc_08();
                 Vec3 *otherPos = object->vfunc_08();
                 Vec3 *pos2 = vfunc_08();
@@ -544,7 +544,7 @@ void Pokemon::UpdateFollowerTargetState(Vec3 *velocity) {
                 if (AdvanceMove(velocity, GetRunSpeed())) {
                     Pokemon *follower = IsCharacterHandleValid(&mOtherObject) ? mOtherObject : NULL;
                     UnkStruct_020f18c8 *modeMgr = gModeMgr;
-                    modeMgr->vfunc_31(func_020022f4(), this, follower);
+                    modeMgr->vfunc_31(GetCharacterPartyIndex(), this, follower);
                     PlayWazaSound(gWazaSound, 0x2056);
                     (IsCharacterHandleValid(&mOtherObject) ? mOtherObject : NULL)->DismissFollower(0);
                     SetCharacterHandle((CharacterHandle *) &mOtherObject, 0);

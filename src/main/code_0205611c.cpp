@@ -344,7 +344,7 @@ BOOL CanPickGeneListItem(GeneConditions *geneState, s32 index) {
 }
 
 void AddGeneConditionHits(GeneConditions *geneState, Unk02003260A *object, s32 row) {
-    s32 kind = object->vfunc_10();
+    s32 kind = object->GetCharacterId();
     u32 geneId = gGeneList->mGeneTable[row].mGeneId;
     s32 i;
     for (i = 0; i < GENE_ENTRY_COUNT; i++) {

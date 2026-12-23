@@ -47,7 +47,8 @@ s32 Character::func_02003e88(s32 playerIndex) {
     Map *map;
     MapSpawnMgr *spawns;
     s32 mapScript;
-    if ((mCharacterFlags & 0xe000) != 0 || ((func_02002290() == 3 || func_02002290() == 4) && func_02002408() != 0)) {
+    if ((mCharacterFlags & 0xe000) != 0 ||
+        ((GetCharacterKind() == 3 || GetCharacterKind() == 4) && func_02002408() != 0)) {
         return 0;
     }
     if (mUnk_46c != 0) {

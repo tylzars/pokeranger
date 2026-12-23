@@ -49,7 +49,7 @@ void DrawSegmentChain(SegmentChain *chain) {
             billboard->mPaletteBlend.mTintColor = chain->mOwner->mUnk_410;
             billboard->mPaletteBlend.mTintWeight = alpha;
             billboard->mDrawFlags |= 0x100;
-            if (chain->mOwner->func_02002290() != 5 && chain->mOwner->func_02002290() != 3 &&
+            if (chain->mOwner->GetCharacterKind() != 5 && chain->mOwner->GetCharacterKind() != 3 &&
                 chain->mOwner->mToonShaded != 0) {
                 reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcffd) | 2;
                 G3X_SetToonTable(GetToonTable());

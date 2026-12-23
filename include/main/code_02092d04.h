@@ -194,13 +194,13 @@ struct YakumonoCommandRunner {
 struct Yakumono : public Character {
     Yakumono(Unk02040018R *b, Map *c);
     virtual ~Yakumono();
-    virtual s32 func_02002290();
+    virtual s32 GetCharacterKind();
     virtual s32 func_02002294();
-    virtual s32 func_020022a4();
+    virtual s32 GetCharacterId();
     virtual s32 func_020022bc();
     virtual s32 func_020022cc();
     virtual s32 func_020022d0();
-    virtual s32 func_020022e4();
+    virtual s32 GetSpawnId();
     virtual s32 func_020022f0();
     virtual s32 func_02003e88(s32 a);
     virtual s32 func_02002314();
@@ -216,7 +216,7 @@ struct Yakumono : public Character {
     virtual Vec3 func_02002398();
     virtual void func_020023b8();
     virtual void func_020023f4(s32 a);
-    virtual ObjDescEntry **func_020023fc();
+    virtual ObjDescEntry **GetObjDescs();
     virtual s32 func_02003d78();
     virtual s32 func_0200240c();
     virtual void func_02002430();

@@ -117,8 +117,8 @@ Item::Item(Unk02040018R *spawn, Map *map, Unk02003260A *collector) : Character(m
         FS_CloseFile(&file);
     }
     if (path != NULL) {
-        if (LoadObjDescEntries((CachedDataFileRef *) &mUnk_45c, path, gItemObjDescNames, 2, func_020023fc()) != 0) {
-            billboardFiles = func_020023fc();
+        if (LoadObjDescEntries((CachedDataFileRef *) &mUnk_45c, path, gItemObjDescNames, 2, GetObjDescs()) != 0) {
+            billboardFiles = GetObjDescs();
             AllocBillboardDescTexture(this, billboardFiles, 2, 1);
         } else {
             goto l1;
@@ -133,7 +133,7 @@ Item::Item(Unk02040018R *spawn, Map *map, Unk02003260A *collector) : Character(m
     if (mDesc != NULL && mDesc->mUnk_04 != 0) {
         mPaletteRow = mDesc->mUnk_04;
     }
-    mUnk_3dc = 0x3244;
+    mTurnPerFrame = 0x3244;
     SetVec(&scale, 0x10000, 0x10000, 0x1000);
     mScale.x = scale.x;
     mScale.y = scale.y;
@@ -202,7 +202,7 @@ Item::Item(Unk02040018R *spawn, Map *map, Unk02003260A *collector) : Character(m
 Item::~Item() {
     if (mList != NULL) {
         if (mPrev != NULL) {
-            mPrev->mUnk_484 = mNext;
+            mPrev->mNextCharacter = mNext;
         }
         if (mNext != NULL) {
             mNext->mUnk_488 = mPrev;
@@ -452,9 +452,9 @@ void GiveItemToPlayer(Item *item, UnkStruct_02007bc4 *player) {
     s32 healAmount;
     PlayerRecord *record;
     PlayerRecord *healedRecord;
-    playerIndex = player->vfunc_34();
+    playerIndex = player->GetCharacterPartyIndex();
     record = &gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[playerIndex]];
-    SetItemObtained(record, item->func_020022a4());
+    SetItemObtained(record, item->GetCharacterId());
     if (item->mParam->mUnk_22 == 1) {
         healAmount = item->mParam->mUnk_24;
         GetPlayerCharacter(&gGameData->mParties[playerIndex])->vfunc_130();
@@ -489,8 +489,8 @@ void PickUpItem(Item *item, UnkStruct_02007bc4 *player) {
         item->mState = 4;
         item->mStateFrames = 0;
         mode = gModeMgr;
-        playerIndex = player->vfunc_34();
-        mode->vfunc_61(playerIndex, item->func_020022a4());
+        playerIndex = player->GetCharacterPartyIndex();
+        mode->vfunc_61(playerIndex, item->GetCharacterId());
         item->mCharacterFlags |= 4;
     }
 }
@@ -512,10 +512,10 @@ Unk020519ccG::~Unk020519ccG() {
 
 void UpdateAllItems(Unk020519ccG *list) {
     Unk02003260A *item;
-    for (item = list->mUnk_0000; item != NULL; item = item->mUnk_484) {
+    for (item = list->mUnk_0000; item != NULL; item = item->mNextCharacter) {
         item->vfunc_ac();
     }
-    for (item = list->mUnk_0000; item != NULL; item = item->mUnk_484) {
+    for (item = list->mUnk_0000; item != NULL; item = item->mNextCharacter) {
         item->vfunc_108();
     }
 }
@@ -523,14 +523,14 @@ void UpdateAllItems(Unk020519ccG *list) {
 void func_020afacc(Unk020519ccG *list) {
     Unk02003260A *item;
     UpdateItemFlash(list);
-    for (item = list->mUnk_0000; item != NULL; item = item->mUnk_484) {
+    for (item = list->mUnk_0000; item != NULL; item = item->mNextCharacter) {
         item->vfunc_114();
     }
 }
 
 void DrawAllItems(Unk020519ccG *list) {
     Unk02003260A *item;
-    for (item = list->mUnk_0000; item != NULL; item = item->mUnk_484) {
+    for (item = list->mUnk_0000; item != NULL; item = item->mNextCharacter) {
         item->vfunc_118();
     }
 }
@@ -550,7 +550,7 @@ void UpdateItemFlash(Unk020519ccG *list) {
     list->mUnk_0008 = 2;
 }
 
-ObjDescEntry **Item::func_020023fc() {
+ObjDescEntry **Item::GetObjDescs() {
     return mBillboardFiles;
 }
 
@@ -564,7 +564,7 @@ s32 Item::func_020022cc() {
     return mItemId;
 }
 
-s32 Item::func_020022a4() {
+s32 Item::GetCharacterId() {
     return mItemId;
 }
 

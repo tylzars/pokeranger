@@ -39,11 +39,11 @@ inline TPTargetCharacter::TPTargetCharacter() {
 Character::Character(Map *b) : CollCommon(0, (s32) this), MapAccess(b), MapColl(0x1000) {
     mUnk_37c = 0;
     mUnk_380 = 0;
-    mUnk_3cc = 0;
+    mCharacterHeading = 0;
     mUnk_3d0 = 0;
     mUnk_3d4 = 0x7fffffff;
     mUnk_3d8 = 0;
-    mUnk_3dc = 0;
+    mTurnPerFrame = 0;
     mUnk_3e0 = 0x1000;
     mUnk_3e4 = 0x1000;
     mBodyRadius = 0x1000;
@@ -72,14 +72,14 @@ Character::Character(Map *b) : CollCommon(0, (s32) this), MapAccess(b), MapColl(
     mUnk_454.mUnk_00 = 0;
     mUnk_454.mUnk_04 = 0;
     mUnk_45c = 0;
-    mUnk_464 = 0;
+    mControl = 0;
     mUnk_468 = 0;
     mUnk_46c = 0;
     mUnk_470 = 0;
     mUnk_474 = 0;
     mUnk_478 = 0;
     AddActiveCharacter(gCharacterMgr, (Unk02003260A *) this);
-    mUnk_384.x = mUnk_384.y = mUnk_384.z = 0;
+    mPos.x = mPos.y = mPos.z = 0;
     mUnk_390.x = mUnk_390.y = mUnk_390.z = 0;
     mUnk_39c.x = mUnk_39c.y = mUnk_39c.z = 0;
     mBodyOffsetX = mBodyOffsetY = mBodyOffsetZ = 0;

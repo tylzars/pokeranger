@@ -73,7 +73,7 @@ void Pokemon::UpdateJumpSpinState(Vec3 *velocity) {
         case 2:
             if (mStateTimer == 0) {
                 mStateTimer = 120;
-                PlaySharedStream(&mStreamSoundOwner, func_020022a4(), 0);
+                PlaySharedStream(&mStreamSoundOwner, GetCharacterId(), 0);
             }
             if (IsCharacterHandleValid(&mOtherObject) != 0) {
                 SetAnimation(0);
@@ -201,7 +201,7 @@ void Pokemon::UpdateRiseAwayState(Vec3 *velocity) {
         SetState(115);
         if (IsCharacterHandleValid(&mOtherObject) != 0) {
             released = IsCharacterHandleValid(&mOtherObject) != 0 ? mOtherObject : NULL;
-            released->func_020024bc(func_020022e4());
+            released->RequestSpawnMapChange(GetSpawnId());
         }
         SetCharacterHandle((CharacterHandle *) &mOtherObject, NULL);
     }
@@ -284,7 +284,7 @@ void Pokemon::UpdateSinkState(Vec3 *velocity) {
         case 1:
             velocity->y = -0x200;
             if (velocity->y + vfunc_08()->y < -0x8000) {
-                func_02002458(vfunc_08()->x, 0, vfunc_08()->z);
+                SetPositionCoords(vfunc_08()->x, 0, vfunc_08()->z);
                 mHidden = 1;
                 mDrawFlags &= ~2;
                 SetState(3);
@@ -305,7 +305,7 @@ void Pokemon::UpdateEmergeState(Vec3 *velocity) {
             SpawnEffectPairBelow();
             SetAnimation(11);
             mVelocityY = GetJumpVelocity();
-            func_02002458(vfunc_08()->x, -0x8000, vfunc_08()->z);
+            SetPositionCoords(vfunc_08()->x, -0x8000, vfunc_08()->z);
             mStep = 1;
             break;
         case 1:
@@ -354,7 +354,7 @@ void Pokemon::UpdateLeapOutState(Vec3 *velocity) {
             SetGroundEffect(0);
             SpawnEffectPairBelow();
             mVelocityY = GetJumpVelocity();
-            func_02002458(vfunc_08()->x, -0x8000, vfunc_08()->z);
+            SetPositionCoords(vfunc_08()->x, -0x8000, vfunc_08()->z);
             PickMoveTarget(this);
             mTurnHeading = mHeading;
             FaceHeading();

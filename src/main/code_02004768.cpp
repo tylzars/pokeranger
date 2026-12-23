@@ -63,12 +63,12 @@ void func_02004a24(UnkStruct_02007bc4 *a) {
     UpdateCharacterInView((Character *) a);
     a->mUnk_40c = 0;
     a->mUnk_40e = 0x7fff;
-    if ((a->mUnk_418 & 0x10000) == 0) {
-        n = GetMapTintColor0(&a->mUnk_2f8);
+    if ((a->mCharacterFlags & 0x10000) == 0) {
+        n = GetMapTintColor0(&a->mMap);
         a->mUnk_40e = func_02004a24_inline(a->mUnk_40e, n);
     }
-    if ((a->mUnk_418 & 0x20000) == 0) {
-        n = GetMapTintColor3(&a->mUnk_2f8);
+    if ((a->mCharacterFlags & 0x20000) == 0) {
+        n = GetMapTintColor3(&a->mMap);
         a->mUnk_40e = func_02004a24_inline(a->mUnk_40e, n);
     }
     a->mUnk_410 = 0;
@@ -116,7 +116,7 @@ void func_02004a24(UnkStruct_02007bc4 *a) {
         c = a->vfunc_124();
         d = *a->vfunc_130();
         AddToVec(&d, &c);
-        SetEffectHandle(&g, SpawnEffect(&a->mUnk_2f8->mUnk_19b0, 0x7d, (Pokemon *) a, &d, 0, 0, 0xffff, 0, 0, 6));
+        SetEffectHandle(&g, SpawnEffect(&a->mMap->mUnk_19b0, 0x7d, (Pokemon *) a, &d, 0, 0, 0xffff, 0, 0, 6));
         a->mUnk_44c.mUnk_00 = g.mUnk_00;
         a->mUnk_44c.mUnk_04 = g.mUnk_04;
     }
@@ -134,8 +134,7 @@ void func_02004a24(UnkStruct_02007bc4 *a) {
             if (a->mUnk_44b == 0) {
                 e = a->vfunc_124();
                 f = *a->vfunc_130();
-                SetEffectHandle(&h,
-                                SpawnEffect(&a->mUnk_2f8->mUnk_19b0, 0x7e, (Pokemon *) a, &f, 0, &e, 0xffff, 0, 0, 6));
+                SetEffectHandle(&h, SpawnEffect(&a->mMap->mUnk_19b0, 0x7e, (Pokemon *) a, &f, 0, &e, 0xffff, 0, 0, 6));
                 a->mUnk_454.mUnk_00 = h.mUnk_00;
                 a->mUnk_454.mUnk_04 = h.mUnk_04;
             }
@@ -159,8 +158,8 @@ void func_02004a24(UnkStruct_02007bc4 *a) {
             a->mUnk_412 = a->mUnk_434.mAlpha;
         }
     }
-    if (a->mUnk_44b != ((a->mUnk_418 & 0xe000) != 0)) {
-        a->mUnk_44b = (a->mUnk_418 & 0xe000) != 0;
+    if (a->mUnk_44b != ((a->mCharacterFlags & 0xe000) != 0)) {
+        a->mUnk_44b = (a->mCharacterFlags & 0xe000) != 0;
         q = a->mUnk_44b;
         SetEffectHidden(&a->mUnk_44c, q);
         SetEffectHidden(&a->mUnk_454, q);
@@ -172,10 +171,10 @@ void func_02004768(UnkStruct_02007bc4 *a) {
     s32 c;
     s32 d;
     a->mUnk_3b4.x = a->mUnk_3b4.y = a->mUnk_3b4.z = 0;
-    if (*(s32 *) &a->mUnk_464 != 0) {
-        a->mUnk_464->func_v2(a);
-        a->mUnk_3fc = a->mUnk_464->func_v3();
-        a->mUnk_400 = a->mUnk_464->func_v4();
+    if (*(s32 *) &a->mControl != 0) {
+        a->mControl->func_v2(a);
+        a->mUnk_3fc = a->mControl->func_v3();
+        a->mUnk_400 = a->mControl->func_v4();
     } else if (a->vfunc_18c() == 0xff && (*(s32 *) &a->mUnk_474 != 0 || a->mUnk_468 != 0)) {
         if (a->mUnk_474 != 0) {
             SetThreadOwnerAndExec(a->mUnk_474, a);
@@ -192,11 +191,11 @@ void func_02004768(UnkStruct_02007bc4 *a) {
         a->vfunc_100();
     }
     if (a->mUnk_3fc != 0 || a->mUnk_400 != 0) {
-        if ((a->mUnk_418 & 0x1000) != 0) {
+        if ((a->mCharacterFlags & 0x1000) != 0) {
             TurnCharacterTowardHeading(a, a->func_020051a8());
         }
         b = (s32) (((s64) a->mUnk_3d0 * a->mUnk_3e0 + 0x800) >> 12);
-        d = a->mUnk_3cc;
+        d = a->mCharacterHeading;
         if (d >= 0) {
             c = gSinCosTable[(((d << 16) / 0x6488 & 0xffff) >> 4) * 2];
         } else {
@@ -205,7 +204,7 @@ void func_02004768(UnkStruct_02007bc4 *a) {
         a->mUnk_3b4.x = -(c * b) >> 12;
         a->mUnk_3b4.y = 0;
         b = (s32) (((s64) a->mUnk_3d0 * a->mUnk_3e0 + 0x800) >> 12);
-        d = a->mUnk_3cc;
+        d = a->mCharacterHeading;
         if (d < 0) {
             d = -d;
         }

@@ -179,7 +179,7 @@ MapSpawnMgr *DestructMapSpawnMgr(MapSpawnMgr *mgr) {
 }
 
 static inline Unk02003260E func_0205978c_inline(Unk02003260A *character) {
-    return *(Unk02003260E *) &character->mUnk_5f4;
+    return *(Unk02003260E *) &character->mSleepStatus;
 }
 
 s32 TrySaveCharacter(MapSpawnMgr *mgr, Unk020519ccB *saved, u32 entryIndex, MapSpawnSlot *slot,
@@ -210,7 +210,7 @@ s32 TrySaveCharacter(MapSpawnMgr *mgr, Unk020519ccB *saved, u32 entryIndex, MapS
             needsSave = TRUE;
         }
     }
-    kind = character->vfunc_08();
+    kind = character->GetCharacterKind();
     if (kind == 2) {
         needsSave = TRUE;
         saved->mUnk_1e60[entryIndex].mUnk_3c = func_0205978c_inline(character);
@@ -236,7 +236,7 @@ s32 TrySaveCharacter(MapSpawnMgr *mgr, Unk020519ccB *saved, u32 entryIndex, MapS
     }
     if (needsSave != 0) {
         saved->mUnk_1e60[entryIndex].mUnk_00 = spawnId;
-        saved->mUnk_1e60[entryIndex].mUnk_04 = character->vfunc_10();
+        saved->mUnk_1e60[entryIndex].mUnk_04 = character->GetCharacterId();
         position = character->vfunc_130();
         saved->mUnk_1e60[entryIndex].mUnk_08.x = position->x;
         saved->mUnk_1e60[entryIndex].mUnk_08.y = position->y;
@@ -244,7 +244,7 @@ s32 TrySaveCharacter(MapSpawnMgr *mgr, Unk020519ccB *saved, u32 entryIndex, MapS
         saved->mUnk_1e60[entryIndex].mUnk_14 = character->vfunc_138();
         saved->mUnk_1e60[entryIndex].mUnk_18 = kind;
         saved->mUnk_1e60[entryIndex].mUnk_1a = character->mUnk_478;
-        saved->mUnk_1e60[entryIndex].mUnk_1c = character->mUnk_418 & 0x1de9e01f;
+        saved->mUnk_1e60[entryIndex].mUnk_1c = character->mCharacterFlags & 0x1de9e01f;
         saved->mUnk_1e60[entryIndex].mUnk_24 = character->mUnk_46c;
         saved->mUnk_1e60[entryIndex].mUnk_28 = GetCharacterControlScriptId(character);
         saved->mUnk_1e60[entryIndex].mUnk_20 = character->mUnk_470;
@@ -256,19 +256,19 @@ s32 TrySaveCharacter(MapSpawnMgr *mgr, Unk020519ccB *saved, u32 entryIndex, MapS
     return FALSE;
 }
 
-s32 Yakumono::func_020022e4() {
+s32 Yakumono::GetSpawnId() {
     return mSpawnId;
 }
 
-s32 Yakumono::func_02002290() {
+s32 Yakumono::GetCharacterKind() {
     return 5;
 }
 
-s32 Item::func_020022e4() {
+s32 Item::GetSpawnId() {
     return mSpawnId;
 }
 
-s32 Item::func_02002290() {
+s32 Item::GetCharacterKind() {
     return 6;
 }
 
@@ -311,8 +311,9 @@ void SaveMapCharacters(MapSpawnMgr *mgr, Unk020519ccB *saved, Map *map) {
             }
         }
     }
-    for (character = (Unk02003260A *) map->mUnk_1920.mUnk_00; character != NULL; character = character->mUnk_484) {
-        if (character->vfunc_28() == -1 && character->vfunc_08() == 2) {
+    for (character = (Unk02003260A *) map->mUnk_1920.mUnk_00; character != NULL;
+         character = character->mNextCharacter) {
+        if (character->GetSpawnId() == -1 && character->GetCharacterKind() == 2) {
             if (TrySaveCharacter(mgr, saved, count, NULL, character) != 0) {
                 count++;
             }
@@ -320,12 +321,12 @@ void SaveMapCharacters(MapSpawnMgr *mgr, Unk020519ccB *saved, Map *map) {
     }
     for (character = (Unk02003260A *) map->mUnk_1924.mUnk_00; character != NULL;
          character = (Unk02003260A *) character->mUnk_490) {
-        if (character->vfunc_28() == -1) {
-            if (character->vfunc_08() == 3) {
+        if (character->GetSpawnId() == -1) {
+            if (character->GetCharacterKind() == 3) {
                 if (TrySaveCharacter(mgr, saved, count, NULL, character) != 0) {
                     count++;
                 }
-            } else if (character->vfunc_08() == 4) {
+            } else if (character->GetCharacterKind() == 4) {
                 if (((UnkStruct_02007bc4 *) character)->vfunc_18c() == 255) {
                     if (TrySaveCharacter(mgr, saved, count, NULL, character) != 0) {
                         count++;
@@ -335,14 +336,14 @@ void SaveMapCharacters(MapSpawnMgr *mgr, Unk020519ccB *saved, Map *map) {
         }
     }
     for (character = *(Unk02003260A **) &map->mUnk_19a0; character != NULL; character = character->mUnk_488) {
-        if (character->vfunc_28() == -1 && character->vfunc_08() == 5) {
+        if (character->GetSpawnId() == -1 && character->GetCharacterKind() == 5) {
             if (TrySaveCharacter(mgr, saved, count, NULL, character) != 0) {
                 count++;
             }
         }
     }
-    for (character = map->mUnk_19a4.mUnk_0000; character != NULL; character = character->mUnk_484) {
-        if (character->vfunc_28() == -1 && character->vfunc_08() == 6) {
+    for (character = map->mUnk_19a4.mUnk_0000; character != NULL; character = character->mNextCharacter) {
+        if (character->GetSpawnId() == -1 && character->GetCharacterKind() == 6) {
             if (TrySaveCharacter(mgr, saved, count, NULL, character) != 0) {
                 count++;
             }
@@ -354,7 +355,7 @@ void SaveMapCharacters(MapSpawnMgr *mgr, Unk020519ccB *saved, Map *map) {
 void RestoreCharacter(Unk020519ccB *saved, u32 entryIndex, Unk02003260A *character) {
     u32 kind = saved->mUnk_1e60[entryIndex].mUnk_18;
     BOOL hadBit9;
-    if (kind != character->vfunc_08()) {
+    if (kind != character->GetCharacterKind()) {
         return;
     }
     hadBit9 = FALSE;
@@ -385,7 +386,7 @@ void RestoreCharacter(Unk020519ccB *saved, u32 entryIndex, Unk02003260A *charact
     if ((saved->mUnk_1e60[entryIndex].mUnk_1c & 0x4000) != 0 || hadBit9 != 0) {
         SetCharacterScriptHidden((Character *) character, 1);
     }
-    character->mUnk_418 = (character->mUnk_418 & 0xe2161fe0) | saved->mUnk_1e60[entryIndex].mUnk_1c;
+    character->mCharacterFlags = (character->mCharacterFlags & 0xe2161fe0) | saved->mUnk_1e60[entryIndex].mUnk_1c;
     character->mUnk_46c = saved->mUnk_1e60[entryIndex].mUnk_24;
     if (saved->mUnk_1e60[entryIndex].mUnk_28 != 0) {
         SetCharacterScript(gCharacterMgr, character, saved->mUnk_1e60[entryIndex].mUnk_28);

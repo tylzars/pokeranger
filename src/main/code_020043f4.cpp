@@ -15,24 +15,24 @@
 #pragma thumb on
 
 void Character::func_02004718() {
-    mUnk_39c.x = mUnk_384.x + mBodyOffsetX;
-    mUnk_39c.y = mUnk_384.y + mBodyOffsetY;
-    mUnk_39c.z = mUnk_384.z + mBodyOffsetZ;
+    mUnk_39c.x = mPos.x + mBodyOffsetX;
+    mUnk_39c.y = mPos.y + mBodyOffsetY;
+    mUnk_39c.z = mPos.z + mBodyOffsetZ;
 }
 
 void Character::func_0200465c() {
-    mUnk_390.x = mUnk_384.x;
-    mUnk_390.y = mUnk_384.y;
-    mUnk_390.z = mUnk_384.z;
+    mUnk_390.x = mPos.x;
+    mUnk_390.y = mPos.y;
+    mUnk_390.z = mPos.z;
     mUnk_3b4.x += mUnk_3c0;
     mUnk_3b4.y += mUnk_3c4;
     mUnk_3b4.z += mUnk_3c8;
     mUnk_3c8 = 0;
     mUnk_3c4 = mUnk_3c8;
     mUnk_3c0 = mUnk_3c4;
-    mUnk_384.x += mUnk_3b4.x;
-    mUnk_384.y += mUnk_3b4.y;
-    mUnk_384.z += mUnk_3b4.z;
+    mPos.x += mUnk_3b4.x;
+    mPos.y += mUnk_3b4.y;
+    mPos.z += mUnk_3b4.z;
 }
 
 void Character::func_020045d4() {
@@ -40,7 +40,7 @@ void Character::func_020045d4() {
     s32 animIndex;
     u32 prevAnimIndex;
     if ((mCharacterFlags & 0x400) != 0) {
-        if (func_02002290() != 3 && func_02002290() != 4 && mUnk_3f0 == 0) {
+        if (GetCharacterKind() != 3 && GetCharacterKind() != 4 && mUnk_3f0 == 0) {
             prevAnimIndex = mFacing;
             animIndex = GetDirectionAnimIndex(prevAnimIndex, func_020024a0(), mUnk_404);
             if (animIndex != mFacing) {
@@ -54,7 +54,7 @@ void Character::func_020045d4() {
 }
 
 void Character::func_020045c0() {
-    SetBillboardPosition((u8 *) this + 8, &mUnk_384);
+    SetBillboardPosition((u8 *) this + 8, &mPos);
 }
 
 void Character::func_0200455c() {

@@ -16,6 +16,8 @@
 #include "main/code_0200cd7c.h"
 #include "main/code_0205611c.h"
 
+// Input length that separates no movement from movement.
+#define PLAYER_INPUT_MIN_LENGTH 0x2aa
 #pragma thumb off
 
 struct PlayerVec3 : public Vec3 {
@@ -44,7 +46,7 @@ static inline Vec3 ComputeSteeredVelocity(UnkStruct_02007bc4 *character, Vec3 *d
             brake = 1;
         }
     }
-    CopyPlayerVelocity(&velocity, &character->mUnk_650);
+    CopyPlayerVelocity(&velocity, &character->mVelocity);
     s32 alongSpeed = GetPlayerVecDotProduct(&velocity, direction);
     CopyPlayerMoveVec(&axis, direction);
     SetScaledPlayerVec(&forward, &axis, alongSpeed);
@@ -116,7 +118,7 @@ static inline Vec3 GetStateHeadingVector(s32 heading) {
     return direction;
 }
 
-void UnkStruct_02007bc4::func_0200a0d8() {
+void UnkStruct_02007bc4::UpdateCurrentState() {
     s32 rideRate;
     s32 value;
     Vec3 input;
@@ -124,25 +126,25 @@ void UnkStruct_02007bc4::func_0200a0d8() {
     s32 heading;
     s32 playRate;
     s32 decelOrSpeed;
-    if (mUnk_48c == 1) {
+    if (mKind == 1) {
         NopPlayerUpdate();
     }
-    if (mUnk_464 != 0) {
+    if (mControl != 0) {
         mUnk_4a9 = 1;
     }
-    if (mUnk_464 != 0 && mUnk_48c == 1) {
+    if (mControl != 0 && mKind == 1) {
         gModeMgr->vfunc_104(0);
     }
     if (ShouldSkipUpdate(this) != 0) {
         return;
     }
     func_02004a24(this);
-    mUnk_608 = mUnk_608 + 1;
+    mUpdateFrames = mUpdateFrames + 1;
     UpdateNpcCollision();
     UpdateNoHitTimers();
     ClearToonShaded();
     UpdateHoldTimer();
-    if (mUnk_60e != 0) {
+    if (mUpdateHeld != 0) {
         return;
     }
     UpdateOccasionalMotion();
@@ -150,74 +152,74 @@ void UnkStruct_02007bc4::func_0200a0d8() {
     mUnk_374 = mUnk_378;
     mUnk_370 = mUnk_374;
     vfunc_138();
-    mUnk_604 = GetProbeNonFlowCollisionAt(&mUnk_2fc, vfunc_130());
+    mCollisionBits = GetProbeNonFlowCollisionAt(&mProbe, vfunc_130());
     func_02004768(this);
     s32 moveX = GetCharacterMoveX(this);
     SetVec(&input, moveX, 0, -GetCharacterMoveY(this));
     inputLength = GetVecLengthXZ(&input);
     Vec3 direction;
     direction.x = direction.y = direction.z = 0;
-    if (inputLength < 0x2aa) {
+    if (inputLength < PLAYER_INPUT_MIN_LENGTH) {
         direction.x = direction.y = direction.z = 0;
     } else {
         CopyVec(&direction, &input);
         NormalizeVecXZ(&direction);
     }
-    if (mUnk_48c == 1) {
-        mUnk_2bc[0] = 1;
-    } else if (mUnk_48c == 2 && mUnk_558 != -1) {
-        mUnk_2bc[0] = 4;
+    if (mKind == 1) {
+        mKindAndTargetBits[0] = 1;
+    } else if (mKind == 2 && mPartyIndex != -1) {
+        mKindAndTargetBits[0] = 4;
     } else {
-        mUnk_2bc[0] = 2;
+        mKindAndTargetBits[0] = 2;
     }
-    if (mUnk_750 == 4) {
+    if (mRideKind == 4) {
         s32 moveHeading;
         if (TryGetCameraMoveHeading(&moveHeading) == 0) {
             moveHeading = func_020051a8();
         }
         TurnCharacterTowardHeading(this, moveHeading);
     }
-    heading = mUnk_3cc;
+    heading = mCharacterHeading;
     SetCharacterHeading(this, heading);
-    if (mUnk_750 != 0 && mUnk_6b8.mBillboard != 0) {
+    if (mRideKind != 0 && mRideAnimator.mBillboard != 0) {
         SetRideHeading(heading);
     }
-    if (mUnk_464 != 0 && inputLength < 0x2aa) {
+    if (mControl != 0 && inputLength < PLAYER_INPUT_MIN_LENGTH) {
         ClearVelocity();
     }
-    if ((mUnk_418 & 0x800) == 0 && inputLength > 0x2aa) {
-        mUnk_3dc = 0x6488;
+    if ((mCharacterFlags & 0x800) == 0 && inputLength > PLAYER_INPUT_MIN_LENGTH) {
+        mTurnPerFrame = 0x6488;
         TurnCharacterTowardHeading(this, func_020051a8());
-        mUnk_3dc = mUnk_630;
+        mTurnPerFrame = mBaseTurnPerFrame;
     }
     playRate = 0x1000;
     rideRate = playRate;
-    if (mUnk_750 == 0 || mUnk_6b8.mBillboard == 0) {
+    if (mRideKind == 0 || mRideAnimator.mBillboard == 0) {
         if (TryStartJump() == 0 && TryJumpDown() == 0 && TryStartFall() == 0 && TryUseLadder() == 0) {
             TryEnterState63();
         }
     }
-    mUnk_60d = 0;
-    s32 terrain = GetProbeTerrainAt(&mUnk_2fc, vfunc_130());
-    s32 accelScale = GetTerrainAccelScale(&mUnk_2f8, terrain);
-    decelOrSpeed = GetTerrainDecelScale(&mUnk_2f8, terrain);
-    s32 prevState = mUnk_5f0;
+    mSpawnedOnLadder = FALSE;
+    s32 terrain = GetProbeTerrainAt(&mProbe, vfunc_130());
+    s32 accelScale = GetTerrainAccelScale(&mMap, terrain);
+    decelOrSpeed = GetTerrainDecelScale(&mMap, terrain);
+    s32 prevState = mState;
     switch (prevState) {
         case 0:
-            mUnk_600 = TRUE;
-            mUnk_65c = 0;
+            mTerrainEnabled = TRUE;
+            mVerticalVelocity = 0;
             ClearVelocity();
             break;
         case 1:
         case 2:
             SetCharacterTurnEnabled(this, TRUE);
-            mUnk_600 = TRUE;
-            mUnk_65c = 0;
-            value = VEC_Mag(&mUnk_650);
+            mTerrainEnabled = TRUE;
+            mVerticalVelocity = 0;
+            value = VEC_Mag(&mVelocity);
             if (value > 0) {
-                s32 decelAmount = (mUnk_63c * decelOrSpeed) >> 12;
+                s32 decelAmount = (mWalkDecel * decelOrSpeed) >> 12;
                 if (decelAmount <= 0) {
-                    if (mUnk_63c <= 0 || decelOrSpeed <= 0) {
+                    if (mWalkDecel <= 0 || decelOrSpeed <= 0) {
                         decelAmount = 0;
                     } else {
                         decelAmount = 1;
@@ -227,24 +229,24 @@ void UnkStruct_02007bc4::func_0200a0d8() {
                 if (value < 0) {
                     value = 0;
                 }
-                ResizeVec(&mUnk_650, value);
+                ResizeVec(&mVelocity, value);
             }
-            if (mUnk_750 != 0) {
+            if (mRideKind != 0) {
                 EnterState20();
-            } else if (mUnk_5f4 != 0) {
+            } else if (mSleepStatus != 0) {
                 EnterState26();
-            } else if (inputLength > 0x2aa) {
+            } else if (inputLength > PLAYER_INPUT_MIN_LENGTH) {
                 EnterState3();
             }
             break;
         case 3:
-            mUnk_600 = TRUE;
-            mUnk_65c = 0;
-            value = VEC_Mag(&mUnk_650);
+            mTerrainEnabled = TRUE;
+            mVerticalVelocity = 0;
+            value = VEC_Mag(&mVelocity);
             if (value > 0) {
-                s32 decelAmount = (mUnk_63c * decelOrSpeed) >> 12;
+                s32 decelAmount = (mWalkDecel * decelOrSpeed) >> 12;
                 if (decelAmount <= 0) {
-                    if (mUnk_63c <= 0 || decelOrSpeed <= 0) {
+                    if (mWalkDecel <= 0 || decelOrSpeed <= 0) {
                         decelAmount = 0;
                     } else {
                         decelAmount = 1;
@@ -254,13 +256,13 @@ void UnkStruct_02007bc4::func_0200a0d8() {
                 if (value < 0) {
                     value = 0;
                 }
-                ResizeVec(&mUnk_650, value);
+                ResizeVec(&mVelocity, value);
             }
-            if (mUnk_750 != 0) {
+            if (mRideKind != 0) {
                 EnterState20();
-            } else if (mUnk_5f4 != 0) {
+            } else if (mSleepStatus != 0) {
                 EnterState26();
-            } else if (inputLength <= 0x2aa) {
+            } else if (inputLength <= PLAYER_INPUT_MIN_LENGTH) {
                 EnterRestState();
             } else {
                 value = vfunc_138();
@@ -270,56 +272,56 @@ void UnkStruct_02007bc4::func_0200a0d8() {
             }
             break;
         case 4:
-            mUnk_600 = TRUE;
-            mUnk_65c = 0;
-            CopyPlayerVecValue(&mUnk_650,
-                               ComputeSteeredVelocity(this, &direction, mUnk_638, mUnk_63c, accelScale, decelOrSpeed));
-            decelOrSpeed = VEC_Mag(&mUnk_650);
-            if (decelOrSpeed > 0 && decelOrSpeed > mUnk_640) {
-                decelOrSpeed = mUnk_640;
-                ResizeVec(&mUnk_650, decelOrSpeed);
+            mTerrainEnabled = TRUE;
+            mVerticalVelocity = 0;
+            CopyPlayerVecValue(
+                &mVelocity, ComputeSteeredVelocity(this, &direction, mWalkAccel, mWalkDecel, accelScale, decelOrSpeed));
+            decelOrSpeed = VEC_Mag(&mVelocity);
+            if (decelOrSpeed > 0 && decelOrSpeed > mWalkSpeedMax) {
+                decelOrSpeed = mWalkSpeedMax;
+                ResizeVec(&mVelocity, decelOrSpeed);
             }
-            if (mUnk_750 != 0) {
+            if (mRideKind != 0) {
                 EnterState21();
-            } else if (inputLength <= 0x2aa || mUnk_5f4 != 0) {
+            } else if (inputLength <= PLAYER_INPUT_MIN_LENGTH || mSleepStatus != 0) {
                 EnterRestState();
-            } else if (inputLength >= 0x1000 && decelOrSpeed == mUnk_640) {
+            } else if (inputLength >= 0x1000 && decelOrSpeed == mWalkSpeedMax) {
                 EnterState5();
             }
             break;
         case 5:
-            mUnk_600 = TRUE;
-            mUnk_65c = 0;
-            if ((mUnk_60a & 15) == 0 && (mUnk_418 & 0xe000) == 0) {
-                Map *map = mUnk_2f8;
+            mTerrainEnabled = TRUE;
+            mVerticalVelocity = 0;
+            if ((mStateFrames & 15) == 0 && (mCharacterFlags & 0xe000) == 0) {
+                Map *map = mMap;
                 Vec3 *position = vfunc_130();
                 SpawnStepEffects(map, position, vfunc_138());
             }
-            CopyPlayerVecValue(&mUnk_650,
-                               ComputeSteeredVelocity(this, &direction, mUnk_644, mUnk_648, accelScale, decelOrSpeed));
-            if (mUnk_750 != 0) {
+            CopyPlayerVecValue(
+                &mVelocity, ComputeSteeredVelocity(this, &direction, mRunAccel, mRunDecel, accelScale, decelOrSpeed));
+            if (mRideKind != 0) {
                 EnterState21();
-            } else if (inputLength < 0x1000 || mUnk_5f4 != 0) {
+            } else if (inputLength < 0x1000 || mSleepStatus != 0) {
                 EnterState6();
             } else {
-                value = VEC_Mag(&mUnk_650);
+                value = VEC_Mag(&mVelocity);
                 if (value > 0) {
-                    s32 speedCap = (s32) (((s64) mUnk_64c * inputLength + 0x800) >> 12);
+                    s32 speedCap = (s32) (((s64) mRunSpeedMax * inputLength + 0x800) >> 12);
                     if (value > speedCap) {
-                        ResizeVec(&mUnk_650, speedCap);
+                        ResizeVec(&mVelocity, speedCap);
                     }
                 }
             }
             break;
         case 6:
-            mUnk_600 = TRUE;
-            mUnk_65c = 0;
-            if (inputLength < 0x1000 || mUnk_5f4 != 0) {
-                value = VEC_Mag(&mUnk_650);
+            mTerrainEnabled = TRUE;
+            mVerticalVelocity = 0;
+            if (inputLength < 0x1000 || mSleepStatus != 0) {
+                value = VEC_Mag(&mVelocity);
                 if (value > 0) {
-                    s32 decelAmount = (mUnk_648 * decelOrSpeed) >> 12;
+                    s32 decelAmount = (mRunDecel * decelOrSpeed) >> 12;
                     if (decelAmount <= 0) {
-                        if (mUnk_648 <= 0 || decelOrSpeed <= 0) {
+                        if (mRunDecel <= 0 || decelOrSpeed <= 0) {
                             decelAmount = 0;
                         } else {
                             decelAmount = 1;
@@ -329,9 +331,9 @@ void UnkStruct_02007bc4::func_0200a0d8() {
                     if (value < 0) {
                         value = 0;
                     }
-                    ResizeVec(&mUnk_650, value);
+                    ResizeVec(&mVelocity, value);
                 }
-                if (value <= mUnk_640) {
+                if (value <= mWalkSpeedMax) {
                     EnterWalkState();
                 }
             } else {
@@ -339,9 +341,9 @@ void UnkStruct_02007bc4::func_0200a0d8() {
             }
             break;
         case 7:
-            mUnk_600 = TRUE;
-            mUnk_65c = 0;
-            if (mUnk_5f4 != 0) {
+            mTerrainEnabled = TRUE;
+            mVerticalVelocity = 0;
+            if (mSleepStatus != 0) {
                 break;
             }
             if (IsAtLadderTop() != 0) {
@@ -351,75 +353,75 @@ void UnkStruct_02007bc4::func_0200a0d8() {
             }
             if (IsOffLadder(this) != 0) {
                 ClearVelocity();
-                if (mUnk_390.z < vfunc_130()->z) {
+                if (mPrevPos.z < vfunc_130()->z) {
                     SetCharacterHeading(this, 0);
                 }
-                if (mUnk_48c == 1) {
-                    ReturnRecalledFollowers(&gGameData->mParties[mUnk_558]);
+                if (mKind == 1) {
+                    ReturnRecalledFollowers(&gGameData->mParties[mPartyIndex]);
                 }
                 EnterRestState();
                 break;
             }
-            if (inputLength <= 0x2aa) {
+            if (inputLength <= PLAYER_INPUT_MIN_LENGTH) {
                 ClearVelocity();
                 playRate = 0;
                 break;
             }
-            value = (mUnk_62c->mUnk_84 << 9) / 60;
-            CopyPlayerVecValue(&mUnk_650, *ScalePlayerVecValue(input, value));
+            value = (mPlayerParams->mUnk_84 << 9) / 60;
+            CopyPlayerVecValue(&mVelocity, *ScalePlayerVecValue(input, value));
             SetCharacterHeading(this, FX_Atan2(-input.x, -input.z));
             if (input.z > 0) {
-                playRate = -((mUnk_62c->mUnk_86 << 12) / 100);
+                playRate = -((mPlayerParams->mUnk_86 << 12) / 100);
             } else {
-                playRate = (mUnk_62c->mUnk_86 << 12) / 100;
+                playRate = (mPlayerParams->mUnk_86 << 12) / 100;
             }
             break;
         case 34:
-            mUnk_600 = TRUE;
-            mUnk_65c = 0;
+            mTerrainEnabled = TRUE;
+            mVerticalVelocity = 0;
             ClearVelocity();
-            if (IsAnimEnding(mUnk_2a8, mUnk_38) != 0) {
-                mUnk_384 = mUnk_738.x;
-                mUnk_388 = mUnk_738.y;
-                mUnk_38c = mUnk_738.z;
-                if (mUnk_48c == 1) {
-                    ReturnRecalledFollowers(&gGameData->mParties[mUnk_558]);
+            if (IsAnimEnding(mAnim, mData) != 0) {
+                mPosX = mLadderEndPos.x;
+                mPosY = mLadderEndPos.y;
+                mPosZ = mLadderEndPos.z;
+                if (mKind == 1) {
+                    ReturnRecalledFollowers(&gGameData->mParties[mPartyIndex]);
                 }
                 EnterRestState();
             }
             break;
         case 35:
-            mUnk_600 = TRUE;
-            mUnk_65c = 0;
+            mTerrainEnabled = TRUE;
+            mVerticalVelocity = 0;
             ClearVelocity();
-            if (IsAnimEnding(mUnk_2a8, mUnk_38) != 0) {
-                mUnk_384 = mUnk_738.x;
-                mUnk_388 = mUnk_738.y;
-                mUnk_38c = mUnk_738.z;
+            if (IsAnimEnding(mAnim, mData) != 0) {
+                mPosX = mLadderEndPos.x;
+                mPosY = mLadderEndPos.y;
+                mPosZ = mLadderEndPos.z;
                 EnterLadderState();
-                mUnk_508[0].Play(GetLadderStepFgm(GetProbeTerrainAt(&mUnk_2fc, vfunc_130())));
+                mFgmHandles[0].Play(GetLadderStepFgm(GetProbeTerrainAt(&mProbe, vfunc_130())));
             }
             break;
         case 30:
         case 31:
-            mUnk_600 = TRUE;
-            mUnk_65c = 0;
+            mTerrainEnabled = TRUE;
+            mVerticalVelocity = 0;
             ClearVelocity();
             break;
         case 38:
-            mUnk_600 = TRUE;
-            mUnk_65c = 0;
+            mTerrainEnabled = TRUE;
+            mVerticalVelocity = 0;
             ClearVelocity();
-            if (mUnk_60a > *(u16 *) ((u8 *) mUnk_62c + mUnk_704 * 12 + 0x66)) {
-                mUnk_710 = 0;
-                StartJumpFgm(mUnk_508);
+            if (mStateFrames > *(u16 *) ((u8 *) mPlayerParams + mJumpKind * 12 + 0x66)) {
+                mJumpHeight = 0;
+                StartJumpFgm(mFgmHandles);
                 EnterState39();
             }
             break;
         case 39:
-            mUnk_600 = FALSE;
+            mTerrainEnabled = FALSE;
             if (UpdateJump() != 0) {
-                u32 waitFrames = *(u16 *) ((u8 *) mUnk_62c + mUnk_704 * 12 + 0x6c);
+                u32 waitFrames = *(u16 *) ((u8 *) mPlayerParams + mJumpKind * 12 + 0x6c);
                 if ((s32) waitFrames > 0) {
                     EnterStandLandingState(waitFrames);
                 } else {
@@ -429,55 +431,55 @@ void UnkStruct_02007bc4::func_0200a0d8() {
             break;
         case 41:
         case 42:
-            mUnk_600 = FALSE;
+            mTerrainEnabled = FALSE;
             ClearVelocity();
-            value = mUnk_65c + vfunc_130()->y;
+            value = mVerticalVelocity + vfunc_130()->y;
             if (value > 0) {
-                mUnk_65c = mUnk_65c - mUnk_70c;
+                mVerticalVelocity = mVerticalVelocity - mJumpGravity;
                 break;
             }
-            mUnk_65c = 0;
-            mUnk_384 = mUnk_724;
-            mUnk_388 = mUnk_728;
-            mUnk_38c = mUnk_72c;
-            EnterLandingState(mUnk_62c->mUnk_68[1].mUnk_0a);
+            mVerticalVelocity = 0;
+            mPosX = mLandingX;
+            mPosY = mLandingY;
+            mPosZ = mLandingZ;
+            EnterLandingState(mPlayerParams->mUnk_68[1].mUnk_0a);
             break;
         case 43:
         case 44:
         case 45:
         case 47:
-            mUnk_600 = FALSE;
+            mTerrainEnabled = FALSE;
             ClearVelocity();
-            if (IsAnimEnding(mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(mAnim, mData) != 0) {
                 SetMotion(PLAYER_MOTION_FLY);
             }
-            value = mUnk_65c + vfunc_130()->y;
+            value = mVerticalVelocity + vfunc_130()->y;
             if (value > 0) {
-                mUnk_65c = mUnk_65c - mUnk_70c;
+                mVerticalVelocity = mVerticalVelocity - mJumpGravity;
                 break;
             }
-            mUnk_65c = 0;
-            if (mUnk_5f0 == 45) {
+            mVerticalVelocity = 0;
+            if (mState == 45) {
                 break;
             }
-            mUnk_384 = mUnk_724;
-            mUnk_388 = mUnk_728;
-            mUnk_38c = mUnk_72c;
-            if (mUnk_5f0 == 47 && mUnk_48c == 1) {
-                ReturnRecalledFollowers(&gGameData->mParties[mUnk_558]);
+            mPosX = mLandingX;
+            mPosY = mLandingY;
+            mPosZ = mLandingZ;
+            if (mState == 47 && mKind == 1) {
+                ReturnRecalledFollowers(&gGameData->mParties[mPartyIndex]);
             }
-            EnterLandingState(mUnk_62c->mUnk_68[1].mUnk_0a);
+            EnterLandingState(mPlayerParams->mUnk_68[1].mUnk_0a);
             break;
         case 40:
-            mUnk_600 = TRUE;
-            mUnk_65c = 0;
+            mTerrainEnabled = TRUE;
+            mVerticalVelocity = 0;
             ClearVelocity();
-            if (mUnk_60a == 1 && (mUnk_418 & 0xe000) == 0) {
-                StartLandingFgm(mUnk_508);
-                Map *map = mUnk_2f8;
+            if (mStateFrames == 1 && (mCharacterFlags & 0xe000) == 0) {
+                StartLandingFgm(mFgmHandles);
+                Map *map = mMap;
                 NopSpawnLandingEffects(map, vfunc_130());
             }
-            if ((u32) mUnk_60a >= mUnk_730) {
+            if ((u32) mStateFrames >= mLandingFrameCount) {
                 EnterRestState();
             }
             break;
@@ -486,25 +488,25 @@ void UnkStruct_02007bc4::func_0200a0d8() {
         case 48:
         case 49:
         case 50:
-            mUnk_600 = FALSE;
-            mUnk_624 = mUnk_624 - mUnk_61c;
-            mUnk_65c = mUnk_624;
-            mUnk_650.x = mUnk_620;
-            mUnk_650.y = 0;
-            mUnk_650.z = mUnk_628;
-            value = mUnk_604 & 0xf6;
-            if (mUnk_65c + vfunc_130()->y > 0 && value == 0) {
+            mTerrainEnabled = FALSE;
+            mPushVelocityY = mPushVelocityY - mPushGravity;
+            mVerticalVelocity = mPushVelocityY;
+            mVelocity.x = mPushVelocityX;
+            mVelocity.y = 0;
+            mVelocity.z = mPushVelocityZ;
+            value = mCollisionBits & 0xf6;
+            if (mVerticalVelocity + vfunc_130()->y > 0 && value == 0) {
                 break;
             }
             SetCharacterTurnEnabled(this, TRUE);
             ClearVelocity();
-            mUnk_65c = 0;
+            mVerticalVelocity = 0;
             {
                 Vec3 ground = *vfunc_130();
                 ground.y = 0;
-                mUnk_384 = ground.x;
-                mUnk_388 = ground.y;
-                mUnk_38c = ground.z;
+                mPosX = ground.x;
+                mPosY = ground.y;
+                mPosZ = ground.z;
             }
             if (value != 0) {
                 if ((value & 64) != 0) {
@@ -514,108 +516,108 @@ void UnkStruct_02007bc4::func_0200a0d8() {
                     SetupFallPastCells();
                     EnterState47();
                 }
-            } else if (mUnk_5f0 == 50) {
+            } else if (mState == 50) {
                 EnterState51();
             } else {
                 EnterRestState();
             }
             break;
         case 51:
-            mUnk_600 = TRUE;
-            mUnk_65c = 0;
+            mTerrainEnabled = TRUE;
+            mVerticalVelocity = 0;
             ClearVelocity();
-            if (mUnk_60a > 60) {
+            if (mStateFrames > 60) {
                 EnterRestState();
             }
             break;
         case 18: {
-            mUnk_600 = TRUE;
-            mUnk_65c = 0;
+            mTerrainEnabled = TRUE;
+            mVerticalVelocity = 0;
             ClearVelocity();
-            Unk02003260A *ridden = IsCharacterHandleValid(&mUnk_754) != 0 ? mUnk_754.mCharacter : NULL;
-            if (ridden != NULL && ridden->vfunc_b0() == 0 && mUnk_60a <= 300) {
+            Unk02003260A *ridden = IsCharacterHandleValid(&mRideHandle) != 0 ? mRideHandle.mCharacter : NULL;
+            if (ridden != NULL && ridden->IsControlDone() == 0 && mStateFrames <= 300) {
                 break;
             }
             if (ridden != NULL) {
                 ridden->vfunc_cc();
-                ridden->mUnk_418 = ridden->mUnk_418 | 0x200000;
+                ridden->mCharacterFlags = ridden->mCharacterFlags | 0x200000;
             }
             EnterState19();
             break;
         }
         case 24:
-            mUnk_600 = FALSE;
+            mTerrainEnabled = FALSE;
             if (UpdateJump() != 0) {
-                Unk02003260A *ridden = IsCharacterHandleValid(&mUnk_754) != 0 ? mUnk_754.mCharacter : NULL;
+                Unk02003260A *ridden = IsCharacterHandleValid(&mRideHandle) != 0 ? mRideHandle.mCharacter : NULL;
                 if (ridden != NULL) {
                     ridden->vfunc_cc();
-                    ridden->mUnk_418 = ridden->mUnk_418 | 0x200000;
+                    ridden->mCharacterFlags = ridden->mCharacterFlags | 0x200000;
                 }
                 EnterState19();
             }
             break;
         case 19:
-            mUnk_600 = TRUE;
-            mUnk_65c = 0;
+            mTerrainEnabled = TRUE;
+            mVerticalVelocity = 0;
             ClearVelocity();
-            if (IsAnimEnding(mUnk_2a8, mUnk_38) == 0 && mUnk_68c.mAnimId != 1) {
+            if (IsAnimEnding(mAnim, mData) == 0 && mAnimator.mAnimId != 1) {
                 break;
             }
             SetCharacterTurnEnabled(this, TRUE);
-            if (mUnk_760 != NULL) {
-                ReleaseDataFileRef(mUnk_760);
-                mUnk_760 = NULL;
+            if (mRideDataFile != NULL) {
+                ReleaseDataFileRef(mRideDataFile);
+                mRideDataFile = NULL;
             }
-            if (mUnk_6e0 != NULL) {
-                FreeBillboard(gBillboardPool, mUnk_6e0);
-                mUnk_6e0 = NULL;
+            if (mExtraBillboard != NULL) {
+                FreeBillboard(gBillboardPool, mExtraBillboard);
+                mExtraBillboard = NULL;
             }
-            ResetBillboardAnimator(&mUnk_6b8);
+            ResetBillboardAnimator(&mRideAnimator);
             EnterState20();
             break;
         case 22:
-            mUnk_600 = TRUE;
+            mTerrainEnabled = TRUE;
             if (UpdateJump() != 0) {
                 EnterRestState();
             }
             break;
         case 25:
-            mUnk_600 = TRUE;
+            mTerrainEnabled = TRUE;
             if (UpdateJump() != 0) {
                 SetCharacterTurnEnabled(this, TRUE);
                 EnterRestState();
             }
             break;
         case 20:
-            mUnk_600 = TRUE;
-            mUnk_65c = 0;
+            mTerrainEnabled = TRUE;
+            mVerticalVelocity = 0;
             playRate = 0x1000;
             rideRate = 0x1000;
-            if (mUnk_750 == 4) {
+            if (mRideKind == 4) {
                 if (IsAtScreenEdgeOrHit() != 0) {
                     EnterState28();
-                    MapSpecial *special = mUnk_2f8->mUnk_1ae0;
+                    MapSpecial *special = mMap->mUnk_1ae0;
                     if (special != NULL) {
                         special->SlowDownScroll(1);
                     }
                 } else {
-                    Unk02003260P *link = mUnk_2f8->mUnk_1a68;
-                    s32 linkActive;
+                    Unk02003260P *link = mMap->mUnk_1a68;
+                    BOOL linkActive;
                     if (link != NULL) {
-                        linkActive = link->mUnk_16 != 0 ? 1 : 0;
+                        linkActive = link->mUnk_16 != 0 ? TRUE : FALSE;
                     } else {
-                        linkActive = 0;
+                        linkActive = FALSE;
                     }
                     if (linkActive != 0) {
                         NopPlayerRide();
                     }
                 }
             }
-            value = VEC_Mag(&mUnk_650);
+            value = VEC_Mag(&mVelocity);
             if (value > 0) {
-                s32 decelAmount = (mUnk_63c * decelOrSpeed) >> 12;
+                s32 decelAmount = (mWalkDecel * decelOrSpeed) >> 12;
                 if (decelAmount <= 0) {
-                    if (mUnk_63c <= 0 || decelOrSpeed <= 0) {
+                    if (mWalkDecel <= 0 || decelOrSpeed <= 0) {
                         decelAmount = 0;
                     } else {
                         decelAmount = 1;
@@ -625,34 +627,34 @@ void UnkStruct_02007bc4::func_0200a0d8() {
                 if (value < 0) {
                     value = 0;
                 }
-                ResizeVec(&mUnk_650, value);
+                ResizeVec(&mVelocity, value);
             }
-            if (inputLength > 0x2aa) {
+            if (inputLength > PLAYER_INPUT_MIN_LENGTH) {
                 EnterState21();
             }
             break;
         case 21:
-            mUnk_600 = TRUE;
-            mUnk_65c = 0;
+            mTerrainEnabled = TRUE;
+            mVerticalVelocity = 0;
             playRate = 0x1000;
             rideRate = 0x1000;
-            if ((mUnk_60a & 15) == 0 && (mUnk_418 & 0xe000) == 0) {
-                Map *map = mUnk_2f8;
+            if ((mStateFrames & 15) == 0 && (mCharacterFlags & 0xe000) == 0) {
+                Map *map = mMap;
                 Vec3 *position = vfunc_130();
                 SpawnStepEffects(map, position, vfunc_138());
             }
-            CopyPlayerVecValue(&mUnk_650,
-                               ComputeSteeredVelocity(this, &direction, mUnk_644, mUnk_648, accelScale, decelOrSpeed));
-            if (mUnk_750 == 4) {
+            CopyPlayerVecValue(
+                &mVelocity, ComputeSteeredVelocity(this, &direction, mRunAccel, mRunDecel, accelScale, decelOrSpeed));
+            if (mRideKind == 4) {
                 if (IsAtScreenEdgeOrHit() != 0) {
                     EnterState28();
                 } else {
-                    Unk02003260P *link = mUnk_2f8->mUnk_1a68;
-                    s32 linkActive;
+                    Unk02003260P *link = mMap->mUnk_1a68;
+                    BOOL linkActive;
                     if (link != NULL) {
-                        linkActive = link->mUnk_16 != 0 ? 1 : 0;
+                        linkActive = link->mUnk_16 != 0 ? TRUE : FALSE;
                     } else {
-                        linkActive = 0;
+                        linkActive = FALSE;
                     }
                     if (linkActive != 0) {
                         NopPlayerRide();
@@ -660,21 +662,21 @@ void UnkStruct_02007bc4::func_0200a0d8() {
                 }
             }
             if (inputLength >= 0x1000) {
-                value = VEC_Mag(&mUnk_650);
+                value = VEC_Mag(&mVelocity);
                 if (value > 0) {
-                    s32 speedCap = (s32) (((s64) mUnk_64c * inputLength + 0x800) >> 12);
+                    s32 speedCap = (s32) (((s64) mRunSpeedMax * inputLength + 0x800) >> 12);
                     if (value > speedCap) {
-                        ResizeVec(&mUnk_650, speedCap);
-                        ResizeVec(&mUnk_650, speedCap);
+                        ResizeVec(&mVelocity, speedCap);
+                        ResizeVec(&mVelocity, speedCap);
                     }
                 }
-            } else if (inputLength > 0x2aa) {
-                value = VEC_Mag(&mUnk_650);
+            } else if (inputLength > PLAYER_INPUT_MIN_LENGTH) {
+                value = VEC_Mag(&mVelocity);
                 if (value > 0) {
-                    s32 walkCap = mUnk_640;
+                    s32 walkCap = mWalkSpeedMax;
                     if (value > walkCap) {
-                        ResizeVec(&mUnk_650, walkCap);
-                        ResizeVec(&mUnk_650, walkCap);
+                        ResizeVec(&mVelocity, walkCap);
+                        ResizeVec(&mVelocity, walkCap);
                     }
                 }
             } else {
@@ -682,8 +684,8 @@ void UnkStruct_02007bc4::func_0200a0d8() {
             }
             break;
         case 28:
-            mUnk_600 = TRUE;
-            mUnk_65c = 0;
+            mTerrainEnabled = TRUE;
+            mVerticalVelocity = 0;
             value = vfunc_138() + 0x359;
             if (value > 0x3244) {
                 value = value - ((value + 0x3244) / 0x6488) * 0x6488;
@@ -691,69 +693,69 @@ void UnkStruct_02007bc4::func_0200a0d8() {
                 value = ((((value < 0) ? -value : value) + 0x3244) / 0x6488) * 0x6488 + value;
             }
             SetCharacterHeading(this, value);
-            if (mUnk_7fc != 0) {
-                value = 120 - mUnk_60a;
+            if (mCameraLookAtSet != 0) {
+                value = 120 - mStateFrames;
                 if (value < 1) {
                     EnterState20();
                     break;
                 }
                 Vec3 toGoal;
-                toGoal.x = mUnk_7f0;
-                toGoal.y = mUnk_7f4;
-                toGoal.z = mUnk_7f8;
+                toGoal.x = mCameraLookAtX;
+                toGoal.y = mCameraLookAtY;
+                toGoal.z = mCameraLookAtZ;
                 SubtractPlayerVecValue(&toGoal, *vfunc_130());
                 toGoal.x = toGoal.x / value;
                 toGoal.y = toGoal.y / value;
                 toGoal.z = toGoal.z / value;
-                CopyVec(&mUnk_650, &toGoal);
+                CopyVec(&mVelocity, &toGoal);
             } else {
                 ClearVelocity();
             }
             break;
         case 26:
-            mUnk_600 = TRUE;
-            mUnk_65c = 0;
+            mTerrainEnabled = TRUE;
+            mVerticalVelocity = 0;
             ClearVelocity();
-            if (mUnk_5f4 == 0) {
+            if (mSleepStatus == 0) {
                 EnterRestState();
             }
             break;
         case 9:
-            mUnk_600 = TRUE;
-            mUnk_65c = 0;
+            mTerrainEnabled = TRUE;
+            mVerticalVelocity = 0;
             ClearVelocity();
-            if (IsAnimEnding(mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(mAnim, mData) != 0) {
                 func_020082d4();
             }
             break;
         case 10:
-            mUnk_600 = TRUE;
-            mUnk_65c = 0;
+            mTerrainEnabled = TRUE;
+            mVerticalVelocity = 0;
             ClearVelocity();
-            if (IsAnimEnding(mUnk_2a8, mUnk_38) != 0) {
-                mUnk_2b7 = mUnk_2b7 | ANIM_FLAG_PAUSED;
+            if (IsAnimEnding(mAnim, mData) != 0) {
+                mAnimFlags = mAnimFlags | ANIM_FLAG_PAUSED;
             }
             break;
         case 52:
-            mUnk_600 = TRUE;
-            mUnk_65c = 0;
+            mTerrainEnabled = TRUE;
+            mVerticalVelocity = 0;
             ClearVelocity();
-            if ((mUnk_604 & 6) != 0) {
+            if ((mCollisionBits & 6) != 0) {
                 StartFallPastCells();
                 SetCharacterTurnEnabled(this, TRUE);
                 EnterState43();
-            } else if (mUnk_60a > 5) {
+            } else if (mStateFrames > 5) {
                 SetCharacterTurnEnabled(this, TRUE);
                 EnterRestState();
             }
             break;
         case 53: {
-            mUnk_600 = TRUE;
-            mUnk_65c = 0;
+            mTerrainEnabled = TRUE;
+            mVerticalVelocity = 0;
             value = vfunc_138();
-            CopyVec(&mUnk_650, &PlayerVec3(GetStateHeadingVector(value)));
-            ScaleVec(&mUnk_650, 0x222);
-            if (mUnk_60a > 60 || mUnk_5f4 != 0) {
+            CopyVec(&mVelocity, &PlayerVec3(GetStateHeadingVector(value)));
+            ScaleVec(&mVelocity, 0x222);
+            if (mStateFrames > 60 || mSleepStatus != 0) {
                 SetCharacterTurnEnabled(this, TRUE);
                 ClearVelocity();
                 EnterState6();
@@ -761,86 +763,86 @@ void UnkStruct_02007bc4::func_0200a0d8() {
             break;
         }
         case 55:
-            mUnk_600 = TRUE;
-            mUnk_65c = 0;
+            mTerrainEnabled = TRUE;
+            mVerticalVelocity = 0;
             ClearVelocity();
-            if (mUnk_60a < 30) {
+            if (mStateFrames < 30) {
                 func_02004204(TRUE);
             } else {
                 func_02004204(FALSE);
-                mUnk_734 -= 0x155;
-                if (mUnk_734 < 0) {
-                    mUnk_734 = 0;
+                mRiseOffset -= 0x155;
+                if (mRiseOffset < 0) {
+                    mRiseOffset = 0;
                 }
-                mUnk_678 = -mUnk_734;
+                mDrawOffsetZ = -mRiseOffset;
             }
-            if (mUnk_734 == 0) {
+            if (mRiseOffset == 0) {
                 SetCharacterTurnEnabled(this, TRUE);
                 EnterState6();
             }
             break;
         case 56:
-            mUnk_600 = TRUE;
-            mUnk_65c = 0;
+            mTerrainEnabled = TRUE;
+            mVerticalVelocity = 0;
             ClearVelocity();
-            if (mUnk_60a >= 0 && mUnk_60a <= 20) {
-                mUnk_702 = (((mUnk_60a << 12) / 20) * 30) >> 12;
+            if (mStateFrames >= 0 && mStateFrames <= 20) {
+                mColorBlend = (((mStateFrames << 12) / 20) * 30) >> 12;
             }
-            if (mUnk_60a >= 20 && mUnk_60a <= 40) {
-                value = ((0x1000 - (((mUnk_60a - 20) << 12) / 20)) * 30) >> 12;
+            if (mStateFrames >= 20 && mStateFrames <= 40) {
+                value = ((0x1000 - (((mStateFrames - 20) << 12) / 20)) * 30) >> 12;
                 if (value > 0) {
-                    mUnk_41f = value;
+                    mAlpha = value;
                 } else {
                     func_02004204(TRUE);
                 }
             }
             break;
         case 57:
-            mUnk_600 = TRUE;
-            mUnk_65c = 0;
+            mTerrainEnabled = TRUE;
+            mVerticalVelocity = 0;
             ClearVelocity();
-            if (mUnk_60a < 30) {
+            if (mStateFrames < 30) {
                 func_02004204(TRUE);
             } else {
                 func_02004204(FALSE);
-                if (mUnk_60a >= 50 && mUnk_60a <= 70) {
-                    mUnk_702 = ((0x1000 - (((mUnk_60a - 50) << 12) / 20)) * 30) >> 12;
+                if (mStateFrames >= 50 && mStateFrames <= 70) {
+                    mColorBlend = ((0x1000 - (((mStateFrames - 50) << 12) / 20)) * 30) >> 12;
                 }
-                if (mUnk_60a >= 30 && mUnk_60a <= 50) {
-                    value = ((((mUnk_60a - 30) << 12) / 20) * 30) >> 12;
+                if (mStateFrames >= 30 && mStateFrames <= 50) {
+                    value = ((((mStateFrames - 30) << 12) / 20) * 30) >> 12;
                     if (value > 0) {
-                        mUnk_41f = value;
+                        mAlpha = value;
                         func_02004204(FALSE);
                     } else {
                         func_02004204(TRUE);
                     }
                 }
             }
-            if (mUnk_60a > 70) {
+            if (mStateFrames > 70) {
                 SetMotion(PLAYER_MOTION_WALK);
-                mUnk_734 -= 0x155;
-                if (mUnk_734 < 0) {
-                    mUnk_734 = 0;
+                mRiseOffset -= 0x155;
+                if (mRiseOffset < 0) {
+                    mRiseOffset = 0;
                 }
             }
-            mUnk_678 = -mUnk_734;
-            if (mUnk_734 == 0) {
+            mDrawOffsetZ = -mRiseOffset;
+            if (mRiseOffset == 0) {
                 SetCharacterTurnEnabled(this, TRUE);
                 EnterState6();
             }
             break;
         case 58:
-            mUnk_600 = TRUE;
-            mUnk_65c = 0;
+            mTerrainEnabled = TRUE;
+            mVerticalVelocity = 0;
             ClearVelocity();
-            if (mUnk_60a < 120) {
-                value = (s32) (((s64) DivideFixed(mUnk_60a, 120) * -1287 + 0x800) >> 12) + 0x6b3;
+            if (mStateFrames < 120) {
+                value = (s32) (((s64) DivideFixed(mStateFrames, 120) * -1287 + 0x800) >> 12) + 0x6b3;
             } else {
                 value = 428;
             }
             heading = heading - value;
             SetCharacterHeading(this, heading);
-            if (mUnk_60a > 120) {
+            if (mStateFrames > 120) {
                 value = heading - 0x3244;
                 if (value > 0x3244) {
                     value = value - ((value + 0x3244) / 0x6488) * 0x6488;
@@ -858,87 +860,87 @@ void UnkStruct_02007bc4::func_0200a0d8() {
             }
             break;
         case 59: {
-            mUnk_600 = TRUE;
-            mUnk_65c = 0;
+            mTerrainEnabled = TRUE;
+            mVerticalVelocity = 0;
             ClearVelocity();
-            if (mUnk_60a < 60) {
-                value = (s32) (((s64) DivideFixed(mUnk_60a, 60) * 0x507 + 0x800) >> 12) + 428;
+            if (mStateFrames < 60) {
+                value = (s32) (((s64) DivideFixed(mStateFrames, 60) * 0x507 + 0x800) >> 12) + 428;
             } else {
                 value = 0x6b3;
             }
             SetCharacterHeading(this, heading - value);
-            PlayerVec3 toTide(GetTidePointOrSame(mUnk_2f8, *vfunc_130()));
+            PlayerVec3 toTide(GetTidePointOrSame(mMap, *vfunc_130()));
             SubtractPlayerVecValue(&toTide, *vfunc_130());
             if (GetVecLengthXZ(&toTide) > 0) {
                 toTide.y = 0;
                 ResizeVec(&toTide, 136);
-                CopyVec(&mUnk_650, &toTide);
+                CopyVec(&mVelocity, &toTide);
             }
             break;
         }
         case 60:
-            mUnk_600 = TRUE;
-            mUnk_65c = 0;
+            mTerrainEnabled = TRUE;
+            mVerticalVelocity = 0;
             ClearVelocity();
             SetCharacterHeading(this, 0);
-            value = (mUnk_6fc << 9) + 10240;
-            if (mUnk_6fe != 0) {
-                mUnk_6fe = mUnk_6fe - 1;
-                if (mUnk_6fe == 0) {
+            value = (mRiseHeight << 9) + 10240;
+            if (mRiseOrEndDelayTimer != 0) {
+                mRiseOrEndDelayTimer = mRiseOrEndDelayTimer - 1;
+                if (mRiseOrEndDelayTimer == 0) {
                     SetMotion(PLAYER_MOTION_WALK);
                 }
-                mUnk_60a = 0;
-            } else if (mUnk_734 < value) {
-                mUnk_734 = mUnk_734 + 0x155;
-                if (mUnk_734 >= value) {
+                mStateFrames = 0;
+            } else if (mRiseOffset < value) {
+                mRiseOffset = mRiseOffset + 0x155;
+                if (mRiseOffset >= value) {
                     SetMotion(PLAYER_MOTION_STAND);
                 }
             }
-            if (mUnk_60a == mUnk_700 + 56) {
+            if (mStateFrames == mHideOrStartDelay + 56) {
                 func_02004204(TRUE);
             }
-            mUnk_678 = -mUnk_734;
-            value = mUnk_6f0 - vfunc_130()->x;
-            if (value > mUnk_734) {
-                mUnk_670 = mUnk_734;
-            } else if (value < -mUnk_734) {
-                mUnk_670 = -mUnk_734;
+            mDrawOffsetZ = -mRiseOffset;
+            value = mTargetX - vfunc_130()->x;
+            if (value > mRiseOffset) {
+                mDrawOffsetX = mRiseOffset;
+            } else if (value < -mRiseOffset) {
+                mDrawOffsetX = -mRiseOffset;
             } else {
-                mUnk_670 = value;
+                mDrawOffsetX = value;
             }
             break;
         case 61:
-            mUnk_600 = TRUE;
-            mUnk_65c = 0;
+            mTerrainEnabled = TRUE;
+            mVerticalVelocity = 0;
             ClearVelocity();
-            if (mUnk_700 != 0) {
-                mUnk_700 = mUnk_700 - 1;
-                mUnk_60a = 0;
+            if (mHideOrStartDelay != 0) {
+                mHideOrStartDelay = mHideOrStartDelay - 1;
+                mStateFrames = 0;
             }
-            if (mUnk_60a < 81) {
+            if (mStateFrames < 81) {
                 func_02004204(TRUE);
             } else {
                 func_02004204(FALSE);
-                mUnk_734 -= 0x155;
-                if (mUnk_734 < 0) {
-                    mUnk_734 = 0;
+                mRiseOffset -= 0x155;
+                if (mRiseOffset < 0) {
+                    mRiseOffset = 0;
                 }
-                mUnk_678 = -mUnk_734;
+                mDrawOffsetZ = -mRiseOffset;
             }
-            if (mUnk_734 == 0) {
+            if (mRiseOffset == 0) {
                 SetMotion(PLAYER_MOTION_STAND);
-                if (mUnk_6fe != 0) {
-                    mUnk_6fe = mUnk_6fe - 1;
+                if (mRiseOrEndDelayTimer != 0) {
+                    mRiseOrEndDelayTimer = mRiseOrEndDelayTimer - 1;
                 } else {
                     SetCharacterTurnEnabled(this, TRUE);
                     EnterState6();
                 }
             }
-            mUnk_678 = -mUnk_734;
+            mDrawOffsetZ = -mRiseOffset;
             break;
         case 63: {
-            mUnk_600 = TRUE;
-            mUnk_65c = 0;
+            mTerrainEnabled = TRUE;
+            mVerticalVelocity = 0;
             playRate = 0x2000;
             value = vfunc_138();
             if (value > 0) {
@@ -948,7 +950,7 @@ void UnkStruct_02007bc4::func_0200a0d8() {
             } else if (value > -0x1c47) {
                 value = -0x1c47;
             }
-            if (inputLength < 0x2aa) {
+            if (inputLength < PLAYER_INPUT_MIN_LENGTH) {
                 if (value > 0) {
                     value = value + 214;
                 } else {
@@ -961,180 +963,180 @@ void UnkStruct_02007bc4::func_0200a0d8() {
                 }
             }
             SetCharacterHeading(this, value);
-            CopyVec(&mUnk_650, &PlayerVec3(GetStateHeadingVector(value)));
-            ScaleVec(&mUnk_650, (mUnk_62c->mUnk_0e << 9) / 60);
-            mUnk_660 = mUnk_660 + 142;
-            if (mUnk_660 > 1280) {
-                mUnk_660 = 1280;
+            CopyVec(&mVelocity, &PlayerVec3(GetStateHeadingVector(value)));
+            ScaleVec(&mVelocity, (mPlayerParams->mUnk_0e << 9) / 60);
+            mState63VelocityZ = mState63VelocityZ + 142;
+            if (mState63VelocityZ > 1280) {
+                mState63VelocityZ = 1280;
             }
-            mUnk_650.z = mUnk_660;
+            mVelocity.z = mState63VelocityZ;
             break;
         }
         case 17:
-            mUnk_600 = TRUE;
-            mUnk_65c = 0;
+            mTerrainEnabled = TRUE;
+            mVerticalVelocity = 0;
             ClearVelocity();
-            if (mUnk_60a == 30) {
+            if (mStateFrames == 30) {
                 func_02004204(TRUE);
             }
             break;
         case 37:
-            mUnk_600 = FALSE;
-            mUnk_664 = mUnk_664 - (mUnk_62c->mUnk_be << 9) / 3600;
-            if (mUnk_664 > 0) {
-                CopyPlayerVecValue(&mUnk_650, *(Vec3 *) &mUnk_724);
-                SubtractPlayerVecValue(&mUnk_650, *vfunc_130());
-                mUnk_650.y = 0;
-                ResizeVec(&mUnk_650, mUnk_664);
-                if (mUnk_708 > 0) {
-                    s32 leftRatio = DivideFixed(mUnk_664, (mUnk_62c->mUnk_be << 9) / 3600);
-                    s32 riseRatio = DivideFixed(mUnk_708, mUnk_70c);
+            mTerrainEnabled = FALSE;
+            mJumpMoveSpeed = mJumpMoveSpeed - (mPlayerParams->mUnk_be << 9) / 3600;
+            if (mJumpMoveSpeed > 0) {
+                CopyPlayerVecValue(&mVelocity, *(Vec3 *) &mLandingX);
+                SubtractPlayerVecValue(&mVelocity, *vfunc_130());
+                mVelocity.y = 0;
+                ResizeVec(&mVelocity, mJumpMoveSpeed);
+                if (mJumpRiseSpeed > 0) {
+                    s32 leftRatio = DivideFixed(mJumpMoveSpeed, (mPlayerParams->mUnk_be << 9) / 3600);
+                    s32 riseRatio = DivideFixed(mJumpRiseSpeed, mJumpGravity);
                     s32 lead = leftRatio - riseRatio;
                     if (lead < 0) {
-                        mUnk_708 = mUnk_708 - mUnk_70c;
+                        mJumpRiseSpeed = mJumpRiseSpeed - mJumpGravity;
                         SetMotion(PLAYER_MOTION_FALL);
                     } else {
-                        s32 gravity = mUnk_70c;
+                        s32 gravity = mJumpGravity;
                         s32 halfGravity = gravity / 2;
-                        s32 halfRise = mUnk_708 / 2;
+                        s32 halfRise = mJumpRiseSpeed / 2;
                         s32 leadSquared = (s32) (((s64) lead * lead + 0x800) >> 12);
                         s32 fallDrop = (s32) (((s64) halfGravity * leadSquared + 0x800) >> 12);
                         s32 riseGain = (s32) (((s64) halfRise * riseRatio + 0x800) >> 12);
-                        if (fallDrop <= mUnk_710 + riseGain) {
-                            mUnk_708 = mUnk_708 - gravity;
+                        if (fallDrop <= mJumpHeight + riseGain) {
+                            mJumpRiseSpeed = mJumpRiseSpeed - gravity;
                         }
                     }
-                    if (mUnk_710 > 40960) {
+                    if (mJumpHeight > 40960) {
                         SetMotion(PLAYER_MOTION_FALL);
                     }
                 } else {
-                    mUnk_708 = mUnk_708 - mUnk_70c;
-                    if (mUnk_67c == PLAYER_MOTION_FALL) {
+                    mJumpRiseSpeed = mJumpRiseSpeed - mJumpGravity;
+                    if (mMotion == PLAYER_MOTION_FALL) {
                         SetMotion(PLAYER_MOTION_FLY);
                     }
                 }
-                mUnk_710 = mUnk_710 + mUnk_708;
-                if (mUnk_710 < 0) {
-                    mUnk_710 = 0;
+                mJumpHeight = mJumpHeight + mJumpRiseSpeed;
+                if (mJumpHeight < 0) {
+                    mJumpHeight = 0;
                 }
-                mUnk_65c = mUnk_710 - vfunc_130()->y;
+                mVerticalVelocity = mJumpHeight - vfunc_130()->y;
                 Vec3 travel;
-                travel.x = mUnk_650.x;
-                travel.y = mUnk_650.y;
-                travel.z = mUnk_650.z;
+                travel.x = mVelocity.x;
+                travel.y = mVelocity.y;
+                travel.z = mVelocity.z;
                 if (VEC_Mag(&travel) > 0) {
                     NormalizeVec(&travel);
-                    if (mUnk_67c == PLAYER_MOTION_DAMAGE) {
+                    if (mMotion == PLAYER_MOTION_DAMAGE) {
                         vfunc_134(FX_Atan2(travel.x, travel.z));
                     } else {
                         vfunc_134(FX_Atan2(-travel.x, -travel.z));
                     }
                 }
             } else {
-                mUnk_65c = 0;
+                mVerticalVelocity = 0;
                 ClearVelocity();
-                mUnk_384 = mUnk_724;
-                mUnk_388 = mUnk_728;
-                mUnk_38c = mUnk_72c;
-                s32 noHitFrames = mUnk_62c->mUnk_c6;
-                mUnk_618 = noHitFrames;
+                mPosX = mLandingX;
+                mPosY = mLandingY;
+                mPosZ = mLandingZ;
+                s32 noHitFrames = mPlayerParams->mUnk_c6;
+                mInvincibleTimer = noHitFrames;
                 if (noHitFrames > 0) {
-                    mUnk_615 = TRUE;
+                    mInvincible = TRUE;
                 } else {
-                    mUnk_615 = FALSE;
+                    mInvincible = FALSE;
                 }
-                EnterLandingState(mUnk_62c->mUnk_68[1].mUnk_0a);
+                EnterLandingState(mPlayerParams->mUnk_68[1].mUnk_0a);
             }
             break;
         case 12:
-            mUnk_600 = FALSE;
-            mUnk_65c = 0;
+            mTerrainEnabled = FALSE;
+            mVerticalVelocity = 0;
             ClearVelocity();
             break;
         case 11:
         case 13:
-            mUnk_600 = FALSE;
-            mUnk_65c = 0;
+            mTerrainEnabled = FALSE;
+            mVerticalVelocity = 0;
             ClearVelocity();
             break;
         case 14:
-            mUnk_600 = FALSE;
-            mUnk_65c = 0;
+            mTerrainEnabled = FALSE;
+            mVerticalVelocity = 0;
             ClearVelocity();
             if (vfunc_130()->y > 0) {
                 EnterState15();
             }
             break;
         case 15:
-            mUnk_600 = FALSE;
-            value = mUnk_65c + vfunc_130()->y;
+            mTerrainEnabled = FALSE;
+            value = mVerticalVelocity + vfunc_130()->y;
             if (value > 0) {
-                mUnk_65c = mUnk_65c - (mUnk_62c->mUnk_68[1].mUnk_08 << 9) / 3600;
+                mVerticalVelocity = mVerticalVelocity - (mPlayerParams->mUnk_68[1].mUnk_08 << 9) / 3600;
                 break;
             }
-            mUnk_65c = 0;
+            mVerticalVelocity = 0;
             {
                 Vec3 ground = *vfunc_130();
                 ground.y = 0;
-                mUnk_384 = ground.x;
-                mUnk_388 = ground.y;
-                mUnk_38c = ground.z;
+                mPosX = ground.x;
+                mPosY = ground.y;
+                mPosZ = ground.z;
             }
-            EnterState16(mUnk_62c->mUnk_68[1].mUnk_0a);
+            EnterState16(mPlayerParams->mUnk_68[1].mUnk_0a);
             break;
         case 16:
-            mUnk_600 = TRUE;
-            mUnk_65c = 0;
+            mTerrainEnabled = TRUE;
+            mVerticalVelocity = 0;
             ClearVelocity();
-            if (mUnk_60a == 1 && (mUnk_418 & 0xe000) == 0) {
-                StartLandingFgm(mUnk_508);
-                Map *map = mUnk_2f8;
+            if (mStateFrames == 1 && (mCharacterFlags & 0xe000) == 0) {
+                StartLandingFgm(mFgmHandles);
+                Map *map = mMap;
                 NopSpawnLandingEffects(map, vfunc_130());
             }
-            if ((u32) mUnk_60a >= mUnk_730) {
+            if ((u32) mStateFrames >= mLandingFrameCount) {
                 EnterState14();
             }
             break;
         case 32:
-            mUnk_600 = FALSE;
-            mUnk_65c = 0;
+            mTerrainEnabled = FALSE;
+            mVerticalVelocity = 0;
             ClearVelocity();
             break;
     }
-    mUnk_60a = mUnk_60a + 1;
-    decelOrSpeed = VEC_Mag(&mUnk_650);
-    if (mUnk_600 != 0) {
-        value = GetTerrainSpeedScale(&mUnk_2f8, terrain);
-        if (mUnk_5fc != 0) {
+    mStateFrames = mStateFrames + 1;
+    decelOrSpeed = VEC_Mag(&mVelocity);
+    if (mTerrainEnabled != 0) {
+        value = GetTerrainSpeedScale(&mMap, terrain);
+        if (mSlowTimer != 0) {
             value = (value * 25) / 100;
         }
-        if (value == 0x1000 && mUnk_668 == 0) {
-            mUnk_66c = decelOrSpeed;
+        if (value == 0x1000 && mMoveSpeedEasing == 0) {
+            mMoveSpeed = decelOrSpeed;
         } else if (decelOrSpeed > 0) {
             s32 scaled = (s32) (((s64) decelOrSpeed * value + 0x800) >> 12);
-            if (scaled < mUnk_634) {
-                mUnk_66c = scaled;
+            if (scaled < mSpeedEaseLimit) {
+                mMoveSpeed = scaled;
             }
-            s32 change = scaled - mUnk_66c;
+            s32 change = scaled - mMoveSpeed;
             if (change > 85) {
-                mUnk_66c = mUnk_66c + 85;
-                mUnk_668 = TRUE;
+                mMoveSpeed = mMoveSpeed + 85;
+                mMoveSpeedEasing = TRUE;
             } else if (change < -85) {
-                mUnk_66c = mUnk_66c - 85;
-                mUnk_668 = TRUE;
+                mMoveSpeed = mMoveSpeed - 85;
+                mMoveSpeedEasing = TRUE;
             } else {
-                mUnk_66c = scaled;
-                mUnk_668 = FALSE;
+                mMoveSpeed = scaled;
+                mMoveSpeedEasing = FALSE;
             }
         } else {
-            mUnk_66c = 0;
+            mMoveSpeed = 0;
         }
     } else {
-        mUnk_66c = decelOrSpeed;
+        mMoveSpeed = decelOrSpeed;
     }
-    mUnk_68c.mPlayRate = playRate;
-    if (mUnk_750 != 0 && mUnk_6b8.mBillboard != 0) {
-        mUnk_6b8.mPlayRate = rideRate;
+    mAnimator.mPlayRate = playRate;
+    if (mRideKind != 0 && mRideAnimator.mBillboard != 0) {
+        mRideAnimator.mPlayRate = rideRate;
     }
     UpdateSounds();
     UpdateStatusTimers();
@@ -1145,16 +1147,16 @@ void UnkStruct_02007bc4::func_0200a0d8() {
     if (GetMemberCharacter(&gGameData->mParties[value], 0) != this) {
         return;
     }
-    s32 isJumping = 1;
-    if (gPlayerStateFlags[mUnk_5f0].mFlags[12] == 0 && gPlayerStateFlags[prevState].mFlags[12] == 0) {
-        isJumping = 0;
+    BOOL isJumping = TRUE;
+    if (gPlayerStateFlags[mState].mFlags[12] == 0 && gPlayerStateFlags[prevState].mFlags[12] == 0) {
+        isJumping = FALSE;
     }
-    s32 isOnLadder = 1;
-    if (gPlayerStateFlags[(u32) mUnk_5f0].mFlags[13] == 0 && gPlayerStateFlags[prevState].mFlags[13] == 0) {
-        isOnLadder = 0;
+    BOOL isOnLadder = TRUE;
+    if (gPlayerStateFlags[(u32) mState].mFlags[13] == 0 && gPlayerStateFlags[prevState].mFlags[13] == 0) {
+        isOnLadder = FALSE;
     }
     Vec3 trailPosition = *vfunc_130();
-    if (mUnk_5f0 == 41 || mUnk_5f0 == 47) {
+    if (mState == 41 || mState == 47) {
         if (trailPosition.y > 0) {
             trailPosition.z = trailPosition.z - trailPosition.y;
         }

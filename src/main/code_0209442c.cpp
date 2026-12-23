@@ -186,11 +186,10 @@ Yakumono::Yakumono(Unk02040018R *b, Map *c)
         }
     }
     if (d != 0) {
-        if (LoadObjDescEntries((CachedDataFileRef *) &mUnk_45c, d, gYakumonoObjDescNames, 19, func_020023fc()) == 0) {
-            LoadObjDescEntries((CachedDataFileRef *) &mUnk_45c, "kanban.dat", gYakumonoObjDescNames, 19,
-                               func_020023fc());
+        if (LoadObjDescEntries((CachedDataFileRef *) &mUnk_45c, d, gYakumonoObjDescNames, 19, GetObjDescs()) == 0) {
+            LoadObjDescEntries((CachedDataFileRef *) &mUnk_45c, "kanban.dat", gYakumonoObjDescNames, 19, GetObjDescs());
         }
-        ObjDescEntry **q = func_020023fc();
+        ObjDescEntry **q = GetObjDescs();
         AllocBillboardDescTexture(this, q, 19, 1);
     } else {
         for (int i = 0; i < 19; i++) {
@@ -231,7 +230,7 @@ Yakumono::Yakumono(Unk02040018R *b, Map *c)
         }
     }
     func_02002494(0x3244);
-    mUnk_3dc = 0x6488;
+    mTurnPerFrame = 0x6488;
     InitYakumonoSegmentChain(this);
     mCharacterFlags = mCharacterFlags | 0x10;
     CollCommon::mFlags &= ~COLLISION_FLAG_ENABLED;
@@ -318,7 +317,7 @@ Yakumono::~Yakumono() {
     r4 = mListHead;
     if (k != 0 && k->mUnk_04 == 0) {
         s32 t = k->mYakumonoId;
-        if (t == func_020022a4() && mObjectData->mSpawnSlotId == -1) {
+        if (t == GetCharacterId() && mObjectData->mSpawnSlotId == -1) {
             RemoveMapObjectData(gMapObjectRecords, mObjectData);
         }
     }
@@ -370,7 +369,7 @@ s32 Yakumono::func_020043f4(Vec3 *a, s32 b) {
 
 Vec3 *GetYakumonoMovePosition(Yakumono *yakumono) {
     if (HasYakumonoSegmentChain(yakumono) == 0) {
-        return &yakumono->mUnk_384;
+        return &yakumono->mPos;
     }
     return GetOldestTrailPoint(yakumono->mSegmentChain);
 }

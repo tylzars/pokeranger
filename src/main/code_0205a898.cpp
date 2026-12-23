@@ -280,16 +280,16 @@ MapSpawnSlot *InitCharacterSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, C
                                          slotId, (spawn->mFlags & 1) != 0 ? 1 : 0, 0);
                 if (character != NULL) {
                     if ((spawn->mFlags & 2) != 0) {
-                        character->mUnk_418 |= 0x80000;
+                        character->mCharacterFlags |= 0x80000;
                     }
                     if ((spawn->mFlags & 8) != 0) {
-                        character->mUnk_418 |= 0x1000000;
+                        character->mCharacterFlags |= 0x1000000;
                     }
                     if ((spawn->mFlags & 4) != 0) {
-                        character->mUnk_2fc.mDisabled = 1;
+                        character->mProbe.mDisabled = 1;
                     }
                     if ((spawn->mFlags & 0x100) != 0) {
-                        character->mUnk_418 |= 0x200000;
+                        character->mCharacterFlags |= 0x200000;
                     }
                     if ((spawn->mFlags & SPAWN_FLAG_KEEPS_HOME_AREA) != 0) {
                         ((Pokemon *) character)->SetIgnoresHomeArea(0);
@@ -665,10 +665,10 @@ Unk02003260A *UpdatePlayerSpawnSlot(MapSpawnSlot *slot, Map *map, s32 slotId) {
                 SetCharacterScript(gCharacterMgr, character, value);
             }
             if ((firstMetOrFlags & 4) != 0) {
-                character->mUnk_2fc.mDisabled = 1;
+                character->mProbe.mDisabled = 1;
             }
             if ((firstMetOrFlags & 0x100) != 0) {
-                character->mUnk_418 |= 0x200000;
+                character->mCharacterFlags |= 0x200000;
             }
             if ((firstMetOrFlags & 0x40) != 0) {
                 ((UnkStruct_02007bc4 *) character)->func_0200820c(0);
@@ -682,7 +682,7 @@ Unk02003260A *UpdatePlayerSpawnSlot(MapSpawnSlot *slot, Map *map, s32 slotId) {
     } else if (allMet == 0) {
         if (IsCharacterHandleValid(&slot->mCharacter) != 0) {
             character = IsCharacterHandleValid(&slot->mCharacter) != 0 ? slot->mCharacter.mCharacter : NULL;
-            if (character->vfunc_34() == -1) {
+            if (character->GetCharacterPartyIndex() == -1) {
                 character = IsCharacterHandleValid(&slot->mCharacter) != 0 ? slot->mCharacter.mCharacter : NULL;
                 if (character != NULL) {
                     character->vfunc_04();

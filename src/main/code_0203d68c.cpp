@@ -119,7 +119,7 @@ void Pokemon::UpdateTerrainAndKindEffects(Vec3 *velocity) {
         Unk0206a318C effect;
         SpawnPlainEffect(&effect, this, 0x148, &position, 0, &effectOffset, 0xffff);
     }
-    if (mKind == 2 && func_020022a4() == 137) {
+    if (mKind == 2 && GetCharacterId() == 137) {
         if (mUnk_706 != 0) {
             mUnk_706--;
             if (mUnk_706 == 0) {

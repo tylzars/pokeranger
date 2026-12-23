@@ -54,7 +54,7 @@ public:
     virtual void vfunc_160();
     virtual void vfunc_164();
     virtual void vfunc_168();
-    virtual void vfunc_16c();
+    virtual void EndStateHold();
     virtual s32 vfunc_170(UnkStruct_02007bc4 *a);
     virtual void vfunc_174();
     virtual void vfunc_178();
@@ -65,7 +65,7 @@ public:
     virtual s32 vfunc_18c();
     virtual void vfunc_190(s32 a);
     virtual void vfunc_194();
-    virtual s32 vfunc_198();
+    virtual s32 IsBusy();
 
     void func_02008194();
     s32 func_0200820c(s32 param_1);
@@ -73,7 +73,7 @@ public:
     s32 func_0200828c();
     void func_02008298(s32 param_1);
     void func_020082d4();
-    void func_0200a0d8();
+    void UpdateCurrentState();
     void func_020090d8();
     void func_0200a03c();
     void func_02008308(s32 param_1);
@@ -83,12 +83,12 @@ public:
     s32 func_02008744(Vec3 *param_1);
     s32 func_02008878();
     BOOL IsStateHoldOver();
-    s32 func_020088c0(Unk02003260A *a);
-    s32 func_020088f4();
-    s32 func_02008918();
+    s32 EndStateHoldAndRemove(Unk02003260A *a);
+    s32 StopAndEnterState14();
+    s32 HoldInState13();
     s32 HoldInState12();
-    s32 func_02008968(s32 a);
-    s32 func_02008ac0();
+    s32 RequestSpawnMapChange(s32 a);
+    s32 StopAndEnterState11();
     void CollideWithHitAreas();
     void func_02004204(s32 b);
     void func_02004ed4(s32 b);
@@ -103,13 +103,13 @@ public:
     void StopCondition4Timer();
     s32 GetStepFgm(s32 b);
     void ClearVelocity();
-    s32 IsAtScreenEdgeOrHit();
+    BOOL IsAtScreenEdgeOrHit();
     void NopPlayerRide();
     BOOL TryGetCameraMoveHeading(s32 *b);
     void UpdateHoldTimer();
     void ClearToonShaded();
     void UpdateNoHitTimers();
-    s32 func_0200e164(s32 b);
+    s32 TryEnterState(s32 b);
     s32 EnterState32();
     void EnterState29();
     void EnterState28();

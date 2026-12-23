@@ -19,7 +19,7 @@ void SetCharacterScriptHidden(Character *character, s32 hidden) {
     } else {
         character->mCharacterFlags &= 0xffffbfff;
     }
-    if (character->func_02002290() == 3 || character->func_02002290() == 4) {
+    if (character->GetCharacterKind() == 3 || character->GetCharacterKind() == 4) {
         s32 isHidden;
         if ((character->mCharacterFlags & 0xe000) != 0) {
             isHidden = 1;

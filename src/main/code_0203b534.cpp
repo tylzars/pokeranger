@@ -165,7 +165,7 @@ int Pokemon::TryKind1Follow(int turnToPlayer) {
     s32 followZ;
     Vec3 *posForX;
     Vec3 *posForZ;
-    if (gGameData->mUnk_7450.mUnk_18 != 0 || mUnk_464 != 0 || mUnk_474 != 0 || mUnk_468 != 0) {
+    if (gGameData->mUnk_7450.mUnk_18 != 0 || mControl != 0 || mUnk_474 != 0 || mUnk_468 != 0) {
         if (mFlying != 0 || vfunc_08()->y <= 0) {
             if (mState != 1) {
                 ResetActionFields();
@@ -213,7 +213,7 @@ int Pokemon::TryKind2Reaction(int turnToPlayer) {
     if (IsFlyingOrGrounded(this) == 0) {
         return FALSE;
     }
-    if (func_020022a4() == 0x8e && mHiddenInObject == 0) {
+    if (GetCharacterId() == 0x8e && mHiddenInObject == 0) {
         if (TryGroupReaction() != 0) {
             return TRUE;
         }

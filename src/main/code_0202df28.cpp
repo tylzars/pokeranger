@@ -128,7 +128,7 @@ void ApplyPokemonHitArea(Pokemon *pokemon, HitArea *area) {
 }
 
 void RunTowardHitSource(Pokemon *pokemon, Unk020655e0 *area, Pokemon *source) {
-    if (source->func_02002290() == 1) {
+    if (source->GetCharacterKind() == 1) {
         if (GetHitEffectId(area) == 29) {
             pokemon->func_020426a4();
             Vec3 *sourcePos = source->vfunc_08();

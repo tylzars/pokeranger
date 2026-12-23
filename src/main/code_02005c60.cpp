@@ -70,7 +70,7 @@ UnkStruct_02003c88::~UnkStruct_02003c88() {}
 Unk02003260A *DestructCharacterClear(Unk02003260A *character) {
     *(void **) character = data_020e45c4;
     character->mUnk_08 = (u32) data_020e4768;
-    character->mUnk_2b8 = (u32) data_020e4780;
+    character->mCollCommon = (u32) data_020e4780;
     character->mUnk_344 = (u32) data_020e47a8;
     func_0200568c(character);
     return character;

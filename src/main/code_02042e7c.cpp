@@ -108,6 +108,6 @@ int Pokemon::IsOutOfPlay() {
 
 void Pokemon::PlaySpeciesStreamSound() {
     if (func_020043d8()) {
-        PlaySharedStream(&mStreamSoundOwner, func_020022a4(), 0);
+        PlaySharedStream(&mStreamSoundOwner, GetCharacterId(), 0);
     }
 }

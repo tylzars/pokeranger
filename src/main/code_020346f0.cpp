@@ -54,7 +54,7 @@ void Pokemon::UpdateFlyAwayState(Vec3 *velocity) {
             break;
         case 10: {
             UnkStruct_020f18c8 *o = gModeMgr;
-            o->vfunc_78(func_020022f4(), this);
+            o->vfunc_78(GetCharacterPartyIndex(), this);
             mHidden = 1;
             mDrawFlags = mDrawFlags | 1;
             mShadow.mHidden = 1;
@@ -141,7 +141,7 @@ void Pokemon::UpdateCarryAwayState(Vec3 *velocity) {
             break;
         case 1:
             if (AdvanceMove(velocity, 0x600)) {
-                (IsCharacterHandleValid(&mOtherObject) ? mOtherObject : 0)->func_020024c0();
+                (IsCharacterHandleValid(&mOtherObject) ? mOtherObject : 0)->HoldInState13();
                 Vec3 *r = GetPlayerPosition();
                 v.x = r->x;
                 v.y = r->y;
@@ -157,7 +157,7 @@ void Pokemon::UpdateCarryAwayState(Vec3 *velocity) {
             break;
         case 2:
             if (AdvanceMove(velocity, 0x600) || !func_020043d8()) {
-                (IsCharacterHandleValid(&mOtherObject) ? mOtherObject : 0)->func_020024cc(this);
+                (IsCharacterHandleValid(&mOtherObject) ? mOtherObject : 0)->EndStateHold(this);
                 mCharacterFlags &= ~0x10;
                 SetState(115);
             } else {
@@ -184,7 +184,7 @@ void Pokemon::UpdateDeliverState(Vec3 *velocity) {
             break;
         case 1:
             if (AdvanceMove(velocity, 0x600)) {
-                (IsCharacterHandleValid(&mOtherObject) ? mOtherObject : 0)->func_020024c4();
+                (IsCharacterHandleValid(&mOtherObject) ? mOtherObject : 0)->StopAndEnterState14();
                 Vec3 *r = GetPlayerPosition();
                 v.x = r->x;
                 v.y = r->y;
@@ -205,7 +205,7 @@ void Pokemon::UpdateDeliverState(Vec3 *velocity) {
             break;
         case 2:
             if (AdvanceMove(velocity, 0x600) || !func_020043d8()) {
-                (IsCharacterHandleValid(&mOtherObject) ? mOtherObject : 0)->func_020024c8(this);
+                (IsCharacterHandleValid(&mOtherObject) ? mOtherObject : 0)->EndStateHoldAndRemove(this);
                 mCharacterFlags &= ~0x10;
                 SetState(115);
             }

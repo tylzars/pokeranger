@@ -14,31 +14,31 @@
 
 // Reports each overlap with an enabled hit area of another owner that targets this character.
 void UnkStruct_02007bc4::CollideWithHitAreas() {
-    if (mUnk_601 == 0) {
+    if (mHitAreaEnabled == 0) {
         return;
     }
-    if (mUnk_615 != 0) {
+    if (mInvincible != 0) {
         return;
     }
-    if (mUnk_617 != 0) {
+    if (mHitDisabled != 0) {
         return;
     }
-    if (mUnk_61a != 0) {
+    if (mNoHitTimer != 0) {
         return;
     }
     HitAreaList *hitAreas = &gMapMgr->mUnk_6f2c->mUnk_0798.mActiveList;
     if (hitAreas == NULL) {
         return;
     }
-    if (mUnk_48c == 1) {
+    if (mKind == 1) {
         HitArea *area;
         for (area = hitAreas->mHead; area != NULL; area = GetNextHitArea(area)) {
             if ((area->mFlags & 1) != 0) {
                 Unk02003260A *owner = IsCharacterHandleValid(&area->mOwner) ? area->mOwner.mCharacter : NULL;
                 if (owner != this) {
                     if ((area->mTargetMask & 0x10) != 0) {
-                        RefreshCollisionShape((CollCommon *) &mUnk_2b8);
-                        if (DoShapesOverlap(area, mUnk_2c0) != 0) {
+                        RefreshCollisionShape((CollCommon *) &mCollCommon);
+                        if (DoShapesOverlap(area, mShape) != 0) {
                             CallOwnerOnHit(area, this);
                             vfunc_14c(area);
                         }
@@ -46,15 +46,15 @@ void UnkStruct_02007bc4::CollideWithHitAreas() {
                 }
             }
         }
-    } else if (mUnk_48c == 2) {
+    } else if (mKind == 2) {
         HitArea *area;
         for (area = hitAreas->mHead; area != NULL; area = GetNextHitArea(area)) {
             if ((area->mFlags & 1) != 0) {
                 Unk02003260A *owner = IsCharacterHandleValid(&area->mOwner) ? area->mOwner.mCharacter : NULL;
                 if (owner != this) {
                     if ((area->mTargetMask & 0x20) != 0) {
-                        RefreshCollisionShape((CollCommon *) &mUnk_2b8);
-                        if (DoShapesOverlap(area, mUnk_2c0) != 0) {
+                        RefreshCollisionShape((CollCommon *) &mCollCommon);
+                        if (DoShapesOverlap(area, mShape) != 0) {
                             CallOwnerOnHit(area, this);
                             vfunc_14c(area);
                         }
@@ -65,8 +65,8 @@ void UnkStruct_02007bc4::CollideWithHitAreas() {
     }
 }
 
-s32 UnkStruct_02007bc4::func_02008ac0() {
-    mUnk_65c = 0;
+s32 UnkStruct_02007bc4::StopAndEnterState11() {
+    mVerticalVelocity = 0;
     ClearVelocity();
     EnterState11();
     return 1;
@@ -94,20 +94,20 @@ s32 ModeMgr::RequestIndexedMapChange(s32 playerIndex, s32 mapIndex, u8 recordInd
     return mCurrentMode->RequestIndexedMapChange(playerIndex, mapIndex, recordIndex, usesRecord);
 }
 
-s32 UnkStruct_02007bc4::func_02008968(s32 spawnId) {
-    Map *map = mUnk_2f8;
+s32 UnkStruct_02007bc4::RequestSpawnMapChange(s32 spawnId) {
+    Map *map = mMap;
     s32 requested = 0;
     if (spawnId != -1) {
         MapChangeSpawnView *spawn = (MapChangeSpawnView *) GetObjectSpawn(map->mUnk_19e4, spawnId);
         if (spawn != NULL) {
             MapChangeOption *option = spawn->mOption;
             if (option != NULL && option->mMapId != 0 && option->mRecordName != 0) {
-                requested = gModeMgr->vfunc_17(mUnk_558, option->mMapId, option->mRecordName, 1);
+                requested = gModeMgr->vfunc_17(mPartyIndex, option->mMapId, option->mRecordName, 1);
             }
         }
     }
     if (requested == 0) {
-        requested = gModeMgr->vfunc_16(mUnk_558, map->mUnk_04, 1, 0);
+        requested = gModeMgr->vfunc_16(mPartyIndex, map->mUnk_04, 1, 0);
     }
     if (requested != 0) {
         StartMainFadeToBlack(gModeMgr, 10);
@@ -117,41 +117,41 @@ s32 UnkStruct_02007bc4::func_02008968(s32 spawnId) {
 
 // Stops and holds in state 12 until a later call ends the hold.
 s32 UnkStruct_02007bc4::HoldInState12() {
-    mUnk_65c = 0;
+    mVerticalVelocity = 0;
     ClearVelocity();
     EnterState12();
-    mUnk_703 = TRUE;
+    mStateHeld = TRUE;
     return 1;
 }
 
-s32 UnkStruct_02007bc4::func_02008918() {
-    mUnk_65c = 0;
+s32 UnkStruct_02007bc4::HoldInState13() {
+    mVerticalVelocity = 0;
     ClearVelocity();
     EnterState13();
-    mUnk_703 = TRUE;
+    mStateHeld = TRUE;
     return 1;
 }
 
-s32 UnkStruct_02007bc4::func_020088f4() {
-    mUnk_65c = 0;
+s32 UnkStruct_02007bc4::StopAndEnterState14() {
+    mVerticalVelocity = 0;
     ClearVelocity();
     EnterState14();
     return 1;
 }
 
-s32 UnkStruct_02007bc4::func_020088c0(Unk02003260A *character) {
+s32 UnkStruct_02007bc4::EndStateHoldAndRemove(Unk02003260A *character) {
     EnterRestState();
-    character->mUnk_418 |= 4;
-    mUnk_703 = FALSE;
+    character->mCharacterFlags |= 4;
+    mStateHeld = FALSE;
     return 1;
 }
 
-s32 Player::func_020024cc(Character *a) {
-    mUnk_703 = FALSE;
+s32 Player::EndStateHold(Character *a) {
+    mStateHeld = FALSE;
     return 1;
 }
 
 // TRUE once the hold of state 12 or 13 has ended.
 BOOL UnkStruct_02007bc4::IsStateHoldOver() {
-    return mUnk_703 == 0 ? TRUE : FALSE;
+    return mStateHeld == 0 ? TRUE : FALSE;
 }

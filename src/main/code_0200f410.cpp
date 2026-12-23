@@ -172,38 +172,38 @@ struct Unk0200fe80A {
 static inline void RemoveCharacterFromList(Unk02003260A *character) {
     if (character->mUnk_480 != NULL) {
         if (character->mUnk_488 != NULL) {
-            character->mUnk_488->mUnk_484 = character->mUnk_484;
+            character->mUnk_488->mNextCharacter = character->mNextCharacter;
         }
-        if (character->mUnk_484 != NULL) {
-            character->mUnk_484->mUnk_488 = character->mUnk_488;
+        if (character->mNextCharacter != NULL) {
+            character->mNextCharacter->mUnk_488 = character->mUnk_488;
         }
         if (character->mUnk_480->mCharacter == character) {
-            character->mUnk_480->mCharacter = character->mUnk_484;
+            character->mUnk_480->mCharacter = character->mNextCharacter;
         }
         character->mUnk_480 = NULL;
     }
 }
 
 void SetCharacterHeading(Unk02003260A *character, s32 heading) {
-    character->mUnk_3cc = heading;
-    if (character->mUnk_418 & 0x800) {
-        character->mUnk_68c.mAngle = heading;
-        character->mUnk_68c.mIsDirectionSet = 0;
+    character->mCharacterHeading = heading;
+    if (character->mCharacterFlags & 0x800) {
+        character->mAnimator.mAngle = heading;
+        character->mAnimator.mIsDirectionSet = 0;
     }
 }
 
 void UnkStruct_02007bc4::SetRideHeading(s32 heading) {
-    if (mUnk_418 & 0x800) {
-        mUnk_6b8.mAngle = heading;
-        mUnk_6b8.mIsDirectionSet = 0;
+    if (mCharacterFlags & 0x800) {
+        mRideAnimator.mAngle = heading;
+        mRideAnimator.mIsDirectionSet = 0;
     }
 }
 
 s32 func_02014038(UnkStruct_02007bc4 *a) {
     Unk02003260P *record;
     s32 isBlocked;
-    if (a->mUnk_2f8 != NULL) {
-        record = a->mUnk_2f8->mUnk_1a68;
+    if (a->mMap != NULL) {
+        record = a->mMap->mUnk_1a68;
         if (record != NULL) {
             isBlocked = record->mUnk_10 != 0;
         } else {
@@ -214,15 +214,15 @@ s32 func_02014038(UnkStruct_02007bc4 *a) {
         }
     }
     enum Unk02014038A { Unk02014038A_0 };
-    Unk02014038A state = (Unk02014038A) a->mUnk_5f0;
+    Unk02014038A state = (Unk02014038A) a->mState;
     return gPlayerStateFlags[state].mFlags[0];
 }
 
 s32 func_02013fdc(UnkStruct_02007bc4 *a) {
     Unk02003260P *record;
     s32 isBlocked;
-    if (a->mUnk_2f8 != NULL) {
-        record = a->mUnk_2f8->mUnk_1a68;
+    if (a->mMap != NULL) {
+        record = a->mMap->mUnk_1a68;
         if (record != NULL) {
             isBlocked = record->mUnk_10 != 0;
         } else {
@@ -233,25 +233,25 @@ s32 func_02013fdc(UnkStruct_02007bc4 *a) {
         }
     }
     enum Unk02013fdcA { Unk02013fdcA_0 };
-    Unk02013fdcA state = (Unk02013fdcA) a->mUnk_5f0;
+    Unk02013fdcA state = (Unk02013fdcA) a->mState;
     return gPlayerStateFlags[state].mFlags[1];
 }
 
 s32 func_02013f80(UnkStruct_02007bc4 *character) {
     Unk02003260P *record;
-    if (character->mUnk_2f8 != NULL) {
-        record = character->mUnk_2f8->mUnk_1a68;
+    if (character->mMap != NULL) {
+        record = character->mMap->mUnk_1a68;
         if ((record != NULL ? record->mUnk_10 != 0 : 0) != 0) {
             return 0;
         }
     }
     enum Unk02013f80A { Unk02013f80A_0 };
-    Unk02013f80A state = (Unk02013f80A) character->mUnk_5f0;
+    Unk02013f80A state = (Unk02013f80A) character->mState;
     return gPlayerStateFlags[state].mFlags[15];
 }
 
 BOOL func_02013f6c(UnkStruct_02007bc4 *character) {
-    return (character->mUnk_604 & 0x80) != 0;
+    return (character->mCollisionBits & 0x80) != 0;
 }
 
 s32 UnkStruct_02007bc4::GetOccasionalMotion(s32 motion) {
@@ -260,20 +260,20 @@ s32 UnkStruct_02007bc4::GetOccasionalMotion(s32 motion) {
 
 BOOL UnkStruct_02007bc4::IsOccasionalMotionAllowed() {
     s32 nextMotion;
-    if (mUnk_464 != NULL) {
+    if (mControl != NULL) {
         return FALSE;
     }
     if (mUnk_684 != 0) {
         return FALSE;
     }
-    nextMotion = GetOccasionalMotion(mUnk_67c);
+    nextMotion = GetOccasionalMotion(mMotion);
     if (nextMotion == 0) {
         return FALSE;
     }
-    if (nextMotion == mUnk_67c) {
+    if (nextMotion == mMotion) {
         return FALSE;
     }
-    return mUnk_574[nextMotion] != 0;
+    return mObjDescs[nextMotion] != 0;
 }
 
 void UnkStruct_02007bc4::SetupBodyRadius() {
@@ -282,87 +282,87 @@ void UnkStruct_02007bc4::SetupBodyRadius() {
 
 void UnkStruct_02007bc4::SetupProbeRadius() {
     s32 radius = mUnk_550->mUnk_0f[1] << 9;
-    mUnk_2fc.mUnk_04 = radius;
-    mUnk_2fc.mRadius = AdjustProbeRadius(&mUnk_2fc, radius);
+    mProbe.mUnk_04 = radius;
+    mProbe.mRadius = AdjustProbeRadius(&mProbe, radius);
 }
 
 void UnkStruct_02007bc4::SetupMoveParams() {
-    s32 rideKind = mUnk_750;
+    s32 rideKind = mRideKind;
     s32 radius;
-    mUnk_2fc.mCollisionMask.mCollision = 6;
+    mProbe.mCollisionMask.mCollision = 6;
     if (rideKind == 1) {
-        mUnk_630 = (mUnk_62c->mUnk_14 * 0x6488 / 0x168) / 0x3c;
-        mUnk_634 = (mUnk_62c->mUnk_16 << 9) / 0x3c;
-        mUnk_638 = (mUnk_62c->mUnk_18 << 9) / 0xe10;
-        mUnk_63c = (mUnk_62c->mUnk_1a << 9) / 0xe10;
-        mUnk_640 = (mUnk_62c->mUnk_1c << 9) / 0x3c;
-        mUnk_644 = (mUnk_62c->mUnk_1e << 9) / 0xe10;
-        mUnk_648 = (mUnk_62c->mUnk_20 << 9) / 0xe10;
-        mUnk_64c = (mUnk_62c->mUnk_22 << 9) / 0x3c;
-        mUnk_2fc.mCollisionMask.mTerrain = 4;
-        radius = mUnk_62c->mUnk_24 << 9;
-        mUnk_2fc.mUnk_04 = radius;
-        mUnk_2fc.mRadius = AdjustProbeRadius(&mUnk_2fc, radius);
-        mUnk_3e8 = mUnk_62c->mUnk_26 << 9;
+        mBaseTurnPerFrame = (mPlayerParams->mUnk_14 * 0x6488 / 0x168) / 0x3c;
+        mSpeedEaseLimit = (mPlayerParams->mUnk_16 << 9) / 0x3c;
+        mWalkAccel = (mPlayerParams->mUnk_18 << 9) / 0xe10;
+        mWalkDecel = (mPlayerParams->mUnk_1a << 9) / 0xe10;
+        mWalkSpeedMax = (mPlayerParams->mUnk_1c << 9) / 0x3c;
+        mRunAccel = (mPlayerParams->mUnk_1e << 9) / 0xe10;
+        mRunDecel = (mPlayerParams->mUnk_20 << 9) / 0xe10;
+        mRunSpeedMax = (mPlayerParams->mUnk_22 << 9) / 0x3c;
+        mProbe.mCollisionMask.mTerrain = 4;
+        radius = mPlayerParams->mUnk_24 << 9;
+        mProbe.mUnk_04 = radius;
+        mProbe.mRadius = AdjustProbeRadius(&mProbe, radius);
+        mUnk_3e8 = mPlayerParams->mUnk_26 << 9;
     } else if (rideKind == 2) {
-        mUnk_630 = (mUnk_62c->mUnk_28 * 0x6488 / 0x168) / 0x3c;
-        mUnk_634 = (mUnk_62c->mUnk_2a << 9) / 0x3c;
-        mUnk_638 = (mUnk_62c->mUnk_2c << 9) / 0xe10;
-        mUnk_63c = (mUnk_62c->mUnk_2e << 9) / 0xe10;
-        mUnk_640 = (mUnk_62c->mUnk_30 << 9) / 0x3c;
-        mUnk_644 = (mUnk_62c->mUnk_32 << 9) / 0xe10;
-        mUnk_648 = (mUnk_62c->mUnk_34 << 9) / 0xe10;
-        mUnk_64c = (mUnk_62c->mUnk_36 << 9) / 0x3c;
-        mUnk_2fc.mCollisionMask.mTerrain = 4;
-        radius = mUnk_62c->mUnk_38 << 9;
-        mUnk_2fc.mUnk_04 = radius;
-        mUnk_2fc.mRadius = AdjustProbeRadius(&mUnk_2fc, radius);
-        mUnk_3e8 = mUnk_62c->mUnk_3a << 9;
+        mBaseTurnPerFrame = (mPlayerParams->mUnk_28 * 0x6488 / 0x168) / 0x3c;
+        mSpeedEaseLimit = (mPlayerParams->mUnk_2a << 9) / 0x3c;
+        mWalkAccel = (mPlayerParams->mUnk_2c << 9) / 0xe10;
+        mWalkDecel = (mPlayerParams->mUnk_2e << 9) / 0xe10;
+        mWalkSpeedMax = (mPlayerParams->mUnk_30 << 9) / 0x3c;
+        mRunAccel = (mPlayerParams->mUnk_32 << 9) / 0xe10;
+        mRunDecel = (mPlayerParams->mUnk_34 << 9) / 0xe10;
+        mRunSpeedMax = (mPlayerParams->mUnk_36 << 9) / 0x3c;
+        mProbe.mCollisionMask.mTerrain = 4;
+        radius = mPlayerParams->mUnk_38 << 9;
+        mProbe.mUnk_04 = radius;
+        mProbe.mRadius = AdjustProbeRadius(&mProbe, radius);
+        mUnk_3e8 = mPlayerParams->mUnk_3a << 9;
     } else if (rideKind == 3) {
-        mUnk_630 = (mUnk_62c->mUnk_3c * 0x6488 / 0x168) / 0x3c;
-        mUnk_634 = (mUnk_62c->mUnk_3e << 9) / 0x3c;
-        mUnk_638 = (mUnk_62c->mUnk_40 << 9) / 0xe10;
-        mUnk_63c = (mUnk_62c->mUnk_42 << 9) / 0xe10;
-        mUnk_640 = (mUnk_62c->mUnk_44 << 9) / 0x3c;
-        mUnk_644 = (mUnk_62c->mUnk_46 << 9) / 0xe10;
-        mUnk_648 = (mUnk_62c->mUnk_48 << 9) / 0xe10;
-        mUnk_64c = (mUnk_62c->mUnk_4a << 9) / 0x3c;
-        mUnk_2fc.mCollisionMask.mTerrain = -21;
-        radius = mUnk_62c->mUnk_4c << 9;
-        mUnk_2fc.mUnk_04 = radius;
-        mUnk_2fc.mRadius = AdjustProbeRadius(&mUnk_2fc, radius);
-        mUnk_3e8 = mUnk_62c->mUnk_4e << 9;
+        mBaseTurnPerFrame = (mPlayerParams->mUnk_3c * 0x6488 / 0x168) / 0x3c;
+        mSpeedEaseLimit = (mPlayerParams->mUnk_3e << 9) / 0x3c;
+        mWalkAccel = (mPlayerParams->mUnk_40 << 9) / 0xe10;
+        mWalkDecel = (mPlayerParams->mUnk_42 << 9) / 0xe10;
+        mWalkSpeedMax = (mPlayerParams->mUnk_44 << 9) / 0x3c;
+        mRunAccel = (mPlayerParams->mUnk_46 << 9) / 0xe10;
+        mRunDecel = (mPlayerParams->mUnk_48 << 9) / 0xe10;
+        mRunSpeedMax = (mPlayerParams->mUnk_4a << 9) / 0x3c;
+        mProbe.mCollisionMask.mTerrain = -21;
+        radius = mPlayerParams->mUnk_4c << 9;
+        mProbe.mUnk_04 = radius;
+        mProbe.mRadius = AdjustProbeRadius(&mProbe, radius);
+        mUnk_3e8 = mPlayerParams->mUnk_4e << 9;
     } else if (rideKind == 4) {
-        mUnk_630 = 0xd6;
-        mUnk_634 = (mUnk_62c->mUnk_52 << 9) / 0x3c;
-        mUnk_638 = (mUnk_62c->mUnk_54 << 9) / 0xe10;
-        mUnk_63c = (mUnk_62c->mUnk_56 << 9) / 0xe10;
-        mUnk_640 = (mUnk_62c->mUnk_58 << 9) / 0x3c;
-        mUnk_644 = (mUnk_62c->mUnk_5a << 9) / 0xe10;
-        mUnk_648 = (mUnk_62c->mUnk_5c << 9) / 0xe10;
-        mUnk_64c = (mUnk_62c->mUnk_5e << 9) / 0x3c;
-        mUnk_2fc.mCollisionMask.mTerrain = 4;
-        radius = mUnk_62c->mUnk_60 << 9;
-        mUnk_2fc.mUnk_04 = radius;
-        mUnk_2fc.mRadius = AdjustProbeRadius(&mUnk_2fc, radius);
-        mUnk_3e8 = mUnk_62c->mUnk_62 << 9;
+        mBaseTurnPerFrame = 0xd6;
+        mSpeedEaseLimit = (mPlayerParams->mUnk_52 << 9) / 0x3c;
+        mWalkAccel = (mPlayerParams->mUnk_54 << 9) / 0xe10;
+        mWalkDecel = (mPlayerParams->mUnk_56 << 9) / 0xe10;
+        mWalkSpeedMax = (mPlayerParams->mUnk_58 << 9) / 0x3c;
+        mRunAccel = (mPlayerParams->mUnk_5a << 9) / 0xe10;
+        mRunDecel = (mPlayerParams->mUnk_5c << 9) / 0xe10;
+        mRunSpeedMax = (mPlayerParams->mUnk_5e << 9) / 0x3c;
+        mProbe.mCollisionMask.mTerrain = 4;
+        radius = mPlayerParams->mUnk_60 << 9;
+        mProbe.mUnk_04 = radius;
+        mProbe.mRadius = AdjustProbeRadius(&mProbe, radius);
+        mUnk_3e8 = mPlayerParams->mUnk_62 << 9;
     } else {
-        mUnk_630 = (mUnk_62c->mUnk_00 * 0x6488 / 0x168) / 0x3c;
-        mUnk_634 = (mUnk_62c->mUnk_02 << 9) / 0x3c;
-        mUnk_638 = (mUnk_62c->mUnk_04 << 9) / 0xe10;
-        mUnk_63c = (mUnk_62c->mUnk_06 << 9) / 0xe10;
-        mUnk_640 = (mUnk_62c->mUnk_08 << 9) / 0x3c;
-        mUnk_644 = (mUnk_62c->mUnk_0a << 9) / 0xe10;
-        mUnk_648 = (mUnk_62c->mUnk_0c << 9) / 0xe10;
-        mUnk_64c = (mUnk_62c->mUnk_0e << 9) / 0x3c;
-        mUnk_2fc.mCollisionMask.mTerrain = 4;
+        mBaseTurnPerFrame = (mPlayerParams->mUnk_00 * 0x6488 / 0x168) / 0x3c;
+        mSpeedEaseLimit = (mPlayerParams->mUnk_02 << 9) / 0x3c;
+        mWalkAccel = (mPlayerParams->mUnk_04 << 9) / 0xe10;
+        mWalkDecel = (mPlayerParams->mUnk_06 << 9) / 0xe10;
+        mWalkSpeedMax = (mPlayerParams->mUnk_08 << 9) / 0x3c;
+        mRunAccel = (mPlayerParams->mUnk_0a << 9) / 0xe10;
+        mRunDecel = (mPlayerParams->mUnk_0c << 9) / 0xe10;
+        mRunSpeedMax = (mPlayerParams->mUnk_0e << 9) / 0x3c;
+        mProbe.mCollisionMask.mTerrain = 4;
         SetupProbeRadius();
         SetupBodyRadius();
     }
-    mUnk_3dc = mUnk_630;
-    if (mUnk_48c == 2 && vfunc_18c() != 0xff && mUnk_554 != NULL) {
-        mUnk_640 = (mUnk_554->mUnk_10 << 9) / 0x3c;
-        mUnk_64c = mUnk_640 << 1;
+    mTurnPerFrame = mBaseTurnPerFrame;
+    if (mKind == 2 && vfunc_18c() != 0xff && mPlayerIdOrData != NULL) {
+        mWalkSpeedMax = (mPlayerIdOrData->mUnk_10 << 9) / 0x3c;
+        mRunSpeedMax = mWalkSpeedMax << 1;
     }
 }
 
@@ -386,9 +386,9 @@ inline Unk02012ef4E::Unk02012ef4E() {
 }
 
 Player::Player(Unk02003260D *spawn, Map *map)
-    : Character(map), mUnk_480(NULL), mUnk_484(NULL), mUnk_488(NULL), mUnk_54c(0), mUnk_600(1), mUnk_601(0),
+    : Character(map), mUnk_480(NULL), mNextCharacter(NULL), mUnk_488(NULL), mUnk_54c(0), mUnk_600(1), mUnk_601(0),
       mUnk_604(0), mUnk_608(0), mUnk_60c(0), mUnk_60d(0), mUnk_60e(0), mUnk_610(0), mUnk_612(0), mUnk_613(0),
-      mUnk_614(0), mUnk_615(0), mUnk_616(0), mUnk_617(0), mUnk_618(0), mUnk_61a(0), mUnk_67c(0), mUnk_680(0),
+      mUnk_614(0), mUnk_615(0), mUnk_616(0), mUnk_617(0), mUnk_618(0), mNoHitTimer(0), mUnk_67c(0), mUnk_680(0),
       mUnk_684(0), mUnk_688(0) {
     UnkStruct_02007bc4 *a = (UnkStruct_02007bc4 *) this;
     Vec3 v;
@@ -398,32 +398,32 @@ Player::Player(Unk02003260D *spawn, Map *map)
     s32 h;
     u32 d;
     u32 k;
-    a->mUnk_6e0 = NULL;
-    a->mUnk_702 = 0;
-    a->mUnk_703 = 0;
-    a->mUnk_738.x = a->mUnk_738.y = a->mUnk_738.z = 0;
+    a->mExtraBillboard = NULL;
+    a->mColorBlend = 0;
+    a->mStateHeld = 0;
+    a->mLadderEndPos.x = a->mLadderEndPos.y = a->mLadderEndPos.z = 0;
     a->mUnk_744.x = a->mUnk_744.y = a->mUnk_744.z = 0;
-    a->mUnk_750 = 0;
-    a->mUnk_754.mCharacter = NULL;
-    a->mUnk_760 = NULL;
+    a->mRideKind = 0;
+    a->mRideHandle.mCharacter = NULL;
+    a->mRideDataFile = NULL;
     a->mUnk_7e8.mUnk_00 = 0;
     a->mUnk_7e8.mUnk_04 = 0;
-    a->mUnk_7fc = 0;
+    a->mCameraLookAtSet = 0;
     if (map != NULL) {
         CharacterHandle *g = (CharacterHandle *) &map->mUnk_1920;
         if (a->mUnk_480 != NULL) {
             if (a->mUnk_488 != NULL) {
-                a->mUnk_488->mUnk_484 = a->mUnk_484;
+                a->mUnk_488->mNextCharacter = a->mNextCharacter;
             }
-            if (a->mUnk_484 != NULL) {
-                a->mUnk_484->mUnk_488 = a->mUnk_488;
+            if (a->mNextCharacter != NULL) {
+                a->mNextCharacter->mUnk_488 = a->mUnk_488;
             }
             if (a->mUnk_480->mCharacter == a) {
-                a->mUnk_480->mCharacter = a->mUnk_484;
+                a->mUnk_480->mCharacter = a->mNextCharacter;
             }
             a->mUnk_480 = NULL;
         }
-        a->mUnk_484 = g->mCharacter;
+        a->mNextCharacter = g->mCharacter;
         a->mUnk_488 = NULL;
         if (g->mCharacter != NULL) {
             g->mCharacter->mUnk_488 = a;
@@ -432,24 +432,24 @@ Player::Player(Unk02003260D *spawn, Map *map)
         a->mUnk_480 = g;
     }
     if (spawn != NULL) {
-        a->mUnk_62c = gPlayerData->mPlayerParams;
-        a->mUnk_48c = spawn->mUnk_04;
-        a->mUnk_5f4 = spawn->mUnk_0c.mUnk_00;
+        a->mPlayerParams = gPlayerData->mPlayerParams;
+        a->mKind = spawn->mUnk_04;
+        a->mSleepStatus = spawn->mUnk_0c.mUnk_00;
         a->mUnk_5f6 = spawn->mUnk_0c.mUnk_02;
         a->mUnk_5f8 = spawn->mUnk_0c.mUnk_04;
-        a->mUnk_5fa = spawn->mUnk_0c.mUnk_06;
-        a->mUnk_5fc = spawn->mUnk_0c.mUnk_08;
-        a->mUnk_5fe = spawn->mUnk_0c.mUnk_0a;
+        a->mCondition4Timer = spawn->mUnk_0c.mUnk_06;
+        a->mSlowTimer = spawn->mUnk_0c.mUnk_08;
+        a->mStatusFlags = spawn->mUnk_0c.mUnk_0a;
         characterIndex = 0;
         rideKind = spawn->mUnk_08;
         if (rideKind == 4) {
             rideKind = characterIndex;
         }
-        if (a->mUnk_48c == 1) {
-            a->mUnk_554 = *(Unk02003260M **) &spawn->mUnk_28;
+        if (a->mKind == 1) {
+            a->mPlayerIdOrData = *(Unk02003260M **) &spawn->mUnk_28;
             h = 0;
-            a->mUnk_558 = (signed char) spawn->mUnk_00;
-            *(u8 *) &a->mUnk_55a = 0;
+            a->mPartyIndex = (signed char) spawn->mUnk_00;
+            *(u8 *) &a->mCharacterId = 0;
             Unk02003260P *n;
             if (map == NULL) {
                 goto else_h;
@@ -470,23 +470,23 @@ Player::Player(Unk02003260D *spawn, Map *map)
             } else {
             else_h:
                 if (spawn->mUnk_08 == 4) {
-                    ClearPartyRide(&gGameData->mParties[a->mUnk_558]);
+                    ClearPartyRide(&gGameData->mParties[a->mPartyIndex]);
                 }
                 for (i = 0; i < 3; i++) {
-                    if ((s32) a->mUnk_554 == gPlayerIdCharacters[i].mPlayerId) {
+                    if ((s32) a->mPlayerIdOrData == gPlayerIdCharacters[i].mPlayerId) {
                         characterIndex = gPlayerIdCharacters[i].mCharacterIndex;
                         break;
                     }
                 }
             }
             a->mUnk_4a0 = spawn->mUnk_00;
-            a->mUnk_418 |= 0x10000;
-            a->mUnk_418 |= 0x20000;
-        } else if (a->mUnk_48c == 2) {
+            a->mCharacterFlags |= 0x10000;
+            a->mCharacterFlags |= 0x20000;
+        } else if (a->mKind == 2) {
             if (gMissionData != NULL) {
-                a->mUnk_55a = spawn->mUnk_28;
+                a->mCharacterId = spawn->mUnk_28;
                 a->mUnk_55c = spawn->mUnk_2a;
-                a->mUnk_558 = spawn->mUnk_00;
+                a->mPartyIndex = spawn->mUnk_00;
                 Unk02003260M *m = NULL;
                 if (spawn->mUnk_28 != -1) {
                     Unk020f18b4B *t = gMissionData->mLoadedData;
@@ -494,15 +494,15 @@ Player::Player(Unk02003260D *spawn, Map *map)
                         m = &t->mUnk_20[spawn->mUnk_28];
                     }
                 }
-                a->mUnk_554 = m;
+                a->mPlayerIdOrData = m;
                 a->mUnk_55e = MEMBER_RECALL_DELAY_FRAMES;
                 a->mUnk_564 = 0;
                 a->mUnk_565 = 0;
                 a->mUnk_566 = 0;
-                if (a->mUnk_554 != NULL) {
-                    a->mUnk_8f = a->mUnk_554->mUnk_06;
+                if (a->mPlayerIdOrData != NULL) {
+                    a->mUnk_8f = a->mPlayerIdOrData->mUnk_06;
                 }
-                a->mUnk_560 = spawn->mUnk_2c;
+                a->mSpawnId = spawn->mUnk_2c;
                 if (spawn->mUnk_2c >= 0x1000) {
                     s32 k = spawn->mUnk_2c - 0x1000;
                     s32 n = 0;
@@ -519,17 +519,17 @@ Player::Player(Unk02003260D *spawn, Map *map)
                         SetCharacterScript(gCharacterMgr, a, n);
                     }
                 }
-                a->mUnk_63c = 0x58e;
-                a->mUnk_648 = 0x58e;
-                if (a->mUnk_554 != NULL) {
-                    characterIndex = a->mUnk_554->mUnk_04;
+                a->mWalkDecel = 0x58e;
+                a->mRunDecel = 0x58e;
+                if (a->mPlayerIdOrData != NULL) {
+                    characterIndex = a->mPlayerIdOrData->mUnk_04;
                 } else {
                     characterIndex = a->mUnk_55c;
                 }
             } else {
                 characterIndex = 0;
-                a->mUnk_55a = -1;
-                a->mUnk_554 = NULL;
+                a->mCharacterId = -1;
+                a->mPlayerIdOrData = NULL;
             }
         }
         a->mUnk_550 = (Unk02003260O *) gPlayerData->mCharacterTable + characterIndex;
@@ -558,11 +558,11 @@ Player::Player(Unk02003260D *spawn, Map *map)
                 path = "player/heroine_noride";
             }
         }
-        LoadBillboardObjDescs(&a->mUnk_45c, this, path, gPlayerObjDescNames, 31, a->mUnk_574, 1);
+        LoadBillboardObjDescs(&a->mUnk_45c, this, path, gPlayerObjDescNames, 31, a->mObjDescs, 1);
         Billboard *z = this;
-        ResetBillboardAnimator(&a->mUnk_68c);
-        a->mUnk_68c.mBillboard = z;
-        a->mUnk_68c.mDataTable = a->mUnk_574;
+        ResetBillboardAnimator(&a->mAnimator);
+        a->mAnimator.mBillboard = z;
+        a->mAnimator.mDataTable = a->mObjDescs;
         SetVec(&v, 0x10000, 0x10000, 0x1000);
         a->mUnk_78 = v.x;
         a->mUnk_7c = v.y;
@@ -571,10 +571,10 @@ Player::Player(Unk02003260D *spawn, Map *map)
         if (rideKind != 0) {
             a->SetupRide(rideKind, FALSE);
         }
-        a->mUnk_418 |= 0x10;
+        a->mCharacterFlags |= 0x10;
         ((Unk02012ef4B *) &a->mUnk_344)->vfunc_08(a);
         a->mUnk_358 = 4;
-        if (a->mUnk_48c == 1) {
+        if (a->mKind == 1) {
             SetTouchListed((TPTarget *) &a->mUnk_344, 0);
             a->mUnk_350 &= ~2;
         } else if (a->mUnk_550->mUnk_08 == 0) {
@@ -595,44 +595,44 @@ Player::Player(Unk02003260D *spawn, Map *map)
             *(u16 *) &a->mUnk_368 = d;
             *(u16 *) ((u8 *) a + 0x36a) = k;
         }
-        a->mUnk_61c = 0;
-        a->mUnk_65c = 0;
+        a->mPushGravity = 0;
+        a->mVerticalVelocity = 0;
         a->ClearVelocity();
-        a->mUnk_620 = a->mUnk_624 = a->mUnk_628 = 0;
-        a->mUnk_670 = a->mUnk_674 = a->mUnk_678 = 0;
+        a->mPushVelocityX = a->mPushVelocityY = a->mPushVelocityZ = 0;
+        a->mDrawOffsetX = a->mUnk_674 = a->mDrawOffsetZ = 0;
         SetCharacterHeading(a, spawn->mUnk_24);
         Vec3 w = spawn->mUnk_18;
         a->vfunc_128(&w);
-        a->mUnk_390.x = w.x;
-        a->mUnk_390.y = w.y;
-        a->mUnk_390.z = w.z;
+        a->mPrevPos.x = w.x;
+        a->mPrevPos.y = w.y;
+        a->mPrevPos.z = w.z;
         SetBillboardPosition(&a->mUnk_08, &w);
         a->mUnk_3d0 = 0;
-        a->mUnk_3dc = a->mUnk_630;
+        a->mTurnPerFrame = a->mBaseTurnPerFrame;
         Vec3 x;
         SetVec(&x, 0, 0, -(a->mUnk_550->mUnk_0e << 9));
         a->mUnk_3a8 = x.x;
         a->mUnk_3ac = x.y;
         a->mUnk_3b0 = x.z;
         a->SetupBodyRadius();
-        if (a->mUnk_48c == 1) {
-            a->mUnk_2bc[0] = 1;
+        if (a->mKind == 1) {
+            a->mKindAndTargetBits[0] = 1;
             a->mUnk_2bf |= COLLISION_FLAG_ENABLED;
         } else {
-            a->mUnk_2bc[0] = 2;
+            a->mKindAndTargetBits[0] = 2;
             a->mUnk_2bf &= ~COLLISION_FLAG_ENABLED;
         }
         a->mUnk_370 = a->mUnk_374 = a->mUnk_378 = 0;
         a->SetupProbeRadius();
-        a->mUnk_66c = 0;
-        a->mUnk_668 = 0;
-        if (a->mUnk_48c == 2) {
-            a->mUnk_2fc.mCollisionMask.mCollision |= 0x40;
+        a->mMoveSpeed = 0;
+        a->mMoveSpeedEasing = 0;
+        if (a->mKind == 2) {
+            a->mProbe.mCollisionMask.mCollision |= 0x40;
         }
         SetShadowSize((Shadow *) &a->mUnk_4d4, a->mUnk_550->mUnk_07 << 9);
         a->SetupMoveParams();
         a->EnterRestState();
-        if (a->mUnk_5fc != 0) {
+        if (a->mSlowTimer != 0) {
             SetCondition8EffectHold(a, 1);
         }
         if (a->mUnk_5f6 != 0) {
@@ -641,17 +641,17 @@ Player::Player(Unk02003260D *spawn, Map *map)
         if (a->mUnk_5f8 != 0) {
             a->func_02004fb0(1);
         }
-        if (a->mUnk_5fa != 0) {
+        if (a->mCondition4Timer != 0) {
             SetCondition4Effect(a, 1);
             a->func_02010b58();
         }
-        if ((a->mUnk_5fe & 1) > 0) {
+        if ((a->mStatusFlags & 1) > 0) {
             a->func_0200820c(0);
         }
-        if (a->mUnk_48c == 2) {
-            a->mUnk_418 |= 0x80000;
+        if (a->mKind == 2) {
+            a->mCharacterFlags |= 0x80000;
         }
-        a->mUnk_60d = (GetProbeNonFlowCollisionAt(&a->mUnk_2fc, a->vfunc_130()) & 0x90) ? 1 : 0;
+        a->mSpawnedOnLadder = (GetProbeNonFlowCollisionAt(&a->mProbe, a->vfunc_130()) & 0x90) ? 1 : 0;
         a->vfunc_114();
     }
 }
@@ -665,14 +665,14 @@ Player::~Player() {
         RemoveCharacterFromList(a);
     }
     for (i = 0; i < 2; i++) {
-        a->mUnk_508[i].Stop(0);
+        a->mFgmHandles[i].Stop(0);
     }
-    if (a->mUnk_760 != NULL) {
-        ReleaseDataFileRef(a->mUnk_760);
-        a->mUnk_760 = NULL;
+    if (a->mRideDataFile != NULL) {
+        ReleaseDataFileRef(a->mRideDataFile);
+        a->mRideDataFile = NULL;
     }
-    if (a->mUnk_6e0 != NULL) {
-        FreeBillboard(gBillboardPool, a->mUnk_6e0);
+    if (a->mExtraBillboard != NULL) {
+        FreeBillboard(gBillboardPool, a->mExtraBillboard);
     }
 }
 
@@ -689,10 +689,10 @@ void func_02012c44(UnkStruct_02007bc4 *character) {
 s32 Player::func_020022e0() {
     s32 b;
     Unk02003260M *c;
-    if (mUnk_48c == 1) {
-        return gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[mUnk_558]].mPlayerKind;
-    } else if (mUnk_48c == 2) {
-        b = func_020022a4();
+    if (mKind == 1) {
+        return gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[mPartyIndex]].mPlayerKind;
+    } else if (mKind == 2) {
+        b = GetCharacterId();
         if (b < 0) {
             return 2;
         }
@@ -721,17 +721,17 @@ void Player::func_020024f8(s32 memberIndex) {
 }
 
 BOOL ShouldSkipUpdate(UnkStruct_02007bc4 *character) {
-    if (character->mUnk_5f0 == 37) {
+    if (character->mState == 37) {
         return FALSE;
     }
-    if (character->mUnk_5f0 == 36) {
+    if (character->mState == 36) {
         return FALSE;
     }
-    if (character->mUnk_418 & 3) {
+    if (character->mCharacterFlags & 3) {
         return FALSE;
     }
-    if (character->mUnk_464 != NULL) {
-        if (character->vfunc_b0() == 0) {
+    if (character->mControl != NULL) {
+        if (character->IsControlDone() == 0) {
             return FALSE;
         }
     }
@@ -742,10 +742,10 @@ BOOL ShouldSkipUpdate(UnkStruct_02007bc4 *character) {
 }
 
 void UnkStruct_02007bc4::func_02012a88(Vec3 *position) {
-    mUnk_384 = position->x;
-    mUnk_388 = position->y;
-    mUnk_38c = position->z;
-    if (mUnk_5f0 > 33) {
+    mPosX = position->x;
+    mPosY = position->y;
+    mPosZ = position->z;
+    if (mState > 33) {
         EnterRestState();
     }
 }
@@ -757,11 +757,11 @@ BOOL UnkStruct_02007bc4::ApplyMotion(s32 motion) {
     s32 rideDescIndex;
     applied = 0;
     descIndex = gPlayerMotions[motion].mDescIndex;
-    if (mUnk_750 != 0) {
+    if (mRideKind != 0) {
         descIndex = gPlayerMotions[motion].mRidingDescIndex;
     }
     if (descIndex == 14) {
-        switch (mUnk_750) {
+        switch (mRideKind) {
             case 1:
                 descIndex = 24;
                 break;
@@ -776,7 +776,7 @@ BOOL UnkStruct_02007bc4::ApplyMotion(s32 motion) {
                 break;
         }
     } else if (descIndex == 15) {
-        switch (mUnk_750) {
+        switch (mRideKind) {
             case 1:
                 descIndex = 25;
                 break;
@@ -791,7 +791,7 @@ BOOL UnkStruct_02007bc4::ApplyMotion(s32 motion) {
                 break;
         }
     } else if (descIndex == 16) {
-        switch (mUnk_750) {
+        switch (mRideKind) {
             case 1:
                 descIndex = 26;
                 break;
@@ -806,39 +806,39 @@ BOOL UnkStruct_02007bc4::ApplyMotion(s32 motion) {
                 break;
         }
     }
-    objDesc = mUnk_574[descIndex];
+    objDesc = mObjDescs[descIndex];
     if (objDesc == 0 && descIndex != gPlayerMotions[motion].mFallbackMotion) {
         applied = ApplyMotion(gPlayerMotions[motion].mFallbackMotion);
     } else {
         if (objDesc != 0) {
-            if (mUnk_68c.mDirectionMode != gPlayerMotions[descIndex].mDirectionModes[mUnk_550->mUnk_04]) {
-                mUnk_68c.mDirectionMode = gPlayerMotions[descIndex].mDirectionModes[mUnk_550->mUnk_04];
-                mUnk_68c.mIsDirectionSet = 0;
+            if (mAnimator.mDirectionMode != gPlayerMotions[descIndex].mDirectionModes[mUnk_550->mUnk_04]) {
+                mAnimator.mDirectionMode = gPlayerMotions[descIndex].mDirectionModes[mUnk_550->mUnk_04];
+                mAnimator.mIsDirectionSet = 0;
             }
             mUnk_404 = gPlayerMotions[descIndex].mDirectionModes[mUnk_550->mUnk_04];
-            if (mUnk_68c.mBillboard != NULL && mUnk_68c.mDataTable[descIndex] != 0) {
-                SetBillboardDataAndRestart(mUnk_68c.mBillboard, mUnk_68c.mDataTable[descIndex]);
-                mUnk_68c.mAnimId = descIndex;
-                mUnk_68c.mPrevFrameIndex = -1;
-                mUnk_68c.mFrameIndex = 0;
-                mUnk_68c.mFrameFraction = 0;
-                UpdateBillboardDirection(&mUnk_68c);
+            if (mAnimator.mBillboard != NULL && mAnimator.mDataTable[descIndex] != 0) {
+                SetBillboardDataAndRestart(mAnimator.mBillboard, mAnimator.mDataTable[descIndex]);
+                mAnimator.mAnimId = descIndex;
+                mAnimator.mPrevFrameIndex = -1;
+                mAnimator.mFrameIndex = 0;
+                mAnimator.mFrameFraction = 0;
+                UpdateBillboardDirection(&mAnimator);
             }
             applied = 1;
         }
-        if (mUnk_750 != 0 && mUnk_6b8.mBillboard != 0) {
+        if (mRideKind != 0 && mRideAnimator.mBillboard != 0) {
             rideDescIndex = gPlayerMotions[motion].mRidePokemonDescIndex;
-            if (mUnk_6b8.mDirectionMode != gPlayerMotions[rideDescIndex].mRidePokemonDirectionMode) {
-                mUnk_6b8.mDirectionMode = gPlayerMotions[rideDescIndex].mRidePokemonDirectionMode;
-                mUnk_6b8.mIsDirectionSet = 0;
+            if (mRideAnimator.mDirectionMode != gPlayerMotions[rideDescIndex].mRidePokemonDirectionMode) {
+                mRideAnimator.mDirectionMode = gPlayerMotions[rideDescIndex].mRidePokemonDirectionMode;
+                mRideAnimator.mIsDirectionSet = 0;
             }
-            if (mUnk_6b8.mBillboard != 0 && mUnk_6b8.mDataTable[rideDescIndex] != 0) {
-                SetBillboardDataAndRestart(mUnk_6b8.mBillboard, mUnk_6b8.mDataTable[rideDescIndex]);
-                mUnk_6b8.mAnimId = rideDescIndex;
-                mUnk_6b8.mPrevFrameIndex = -1;
-                mUnk_6b8.mFrameIndex = 0;
-                mUnk_6b8.mFrameFraction = 0;
-                UpdateBillboardDirection(&mUnk_6b8);
+            if (mRideAnimator.mBillboard != 0 && mRideAnimator.mDataTable[rideDescIndex] != 0) {
+                SetBillboardDataAndRestart(mRideAnimator.mBillboard, mRideAnimator.mDataTable[rideDescIndex]);
+                mRideAnimator.mAnimId = rideDescIndex;
+                mRideAnimator.mPrevFrameIndex = -1;
+                mRideAnimator.mFrameIndex = 0;
+                mRideAnimator.mFrameFraction = 0;
+                UpdateBillboardDirection(&mRideAnimator);
             }
         }
     }
@@ -846,11 +846,11 @@ BOOL UnkStruct_02007bc4::ApplyMotion(s32 motion) {
 }
 
 void UnkStruct_02007bc4::SetMotion(s32 motion) {
-    if (mUnk_67c != motion) {
+    if (mMotion != motion) {
         if (ApplyMotion(motion) != 0) {
             ResetOccasionalMotionTimer(motion);
         }
-        mUnk_67c = motion;
+        mMotion = motion;
     }
 }
 
@@ -858,7 +858,8 @@ void UnkStruct_02007bc4::ResetOccasionalMotionTimer(s32 motion) {
     if (GetOccasionalMotion(motion) == 0) {
         mUnk_688 = 0;
     } else {
-        mUnk_688 = mUnk_62c->mUnk_c8 + RandomBelow(&gMapMgr->mUnk_04, mUnk_62c->mUnk_ca - mUnk_62c->mUnk_c8);
+        mUnk_688 =
+            mPlayerParams->mUnk_c8 + RandomBelow(&gMapMgr->mUnk_04, mPlayerParams->mUnk_ca - mPlayerParams->mUnk_c8);
     }
     mUnk_684 = 0;
 }
@@ -866,15 +867,15 @@ void UnkStruct_02007bc4::ResetOccasionalMotionTimer(s32 motion) {
 void UnkStruct_02007bc4::UpdateOccasionalMotion() {
     s32 b;
     if (mUnk_684 != 0) {
-        if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
-            ApplyMotion(mUnk_67c);
-            ResetOccasionalMotionTimer(mUnk_67c);
+        if (IsAnimEnding(&mAnim, mData) != 0) {
+            ApplyMotion(mMotion);
+            ResetOccasionalMotionTimer(mMotion);
         }
     } else if (mUnk_688 != 0) {
         if (IsOccasionalMotionAllowed() != 0) {
             mUnk_688 = mUnk_688 - 1;
             if (mUnk_688 == 0) {
-                b = GetOccasionalMotion(mUnk_67c);
+                b = GetOccasionalMotion(mMotion);
                 if (ApplyMotion(b) != 0) {
                     mUnk_684 = b;
                 }
@@ -884,17 +885,17 @@ void UnkStruct_02007bc4::UpdateOccasionalMotion() {
 }
 
 void UnkStruct_02007bc4::func_02012630(s32 enabled) {
-    if (enabled == ((mUnk_418 & 0x800) != 0)) {
+    if (enabled == ((mCharacterFlags & 0x800) != 0)) {
         return;
     }
     if (enabled != 0) {
-        mUnk_418 = mUnk_418 | 0x800;
+        mCharacterFlags = mCharacterFlags | 0x800;
     } else {
-        mUnk_418 = mUnk_418 & ~0x800;
+        mCharacterFlags = mCharacterFlags & ~0x800;
     }
     if (enabled != 0) {
         SetCharacterHeading(this, mUnk_6b4);
-        if (mUnk_750 != 0 && mUnk_6b8.mBillboard != 0) {
+        if (mRideKind != 0 && mRideAnimator.mBillboard != 0) {
             SetRideHeading(mUnk_6b4);
         }
     } else {
@@ -911,12 +912,12 @@ void UnkStruct_02007bc4::func_02012574() {
         v.y = p->y;
         v.z = p->z;
         v.z = v.z - (i << 9);
-        if (GetProbeNonFlowCollisionBitsAt(&mUnk_2fc, &v, 6) != 0) {
+        if (GetProbeNonFlowCollisionBitsAt(&mProbe, &v, 6) != 0) {
             break;
         }
     }
     v.z = v.z - 0x800;
-    mUnk_734 = vfunc_130()->z - v.z;
+    mRiseOffset = vfunc_130()->z - v.z;
 }
 
 BOOL UnkStruct_02007bc4::SetupFallPastCells() {
@@ -937,19 +938,19 @@ BOOL UnkStruct_02007bc4::SetupFallPastCells() {
     r.y = q.y;
     r.z = q.z + 0x1000;
     for (i = 0; i < 72; i++) {
-        if (GetProbeNonFlowCollisionBitsAt(&mUnk_2fc, &r, 246) == 0) {
+        if (GetProbeNonFlowCollisionBitsAt(&mProbe, &r, 246) == 0) {
             break;
         }
         CopyVec(&q, &r);
         r.z = r.z + 0x1000;
     }
     if (i == 72) {
-        mUnk_724 = v.x;
-        mUnk_728 = v.y;
-        mUnk_72c = v.z;
+        mLandingX = v.x;
+        mLandingY = v.y;
+        mLandingZ = v.z;
         return FALSE;
     }
-    s = mUnk_2fc;
+    s = mProbe;
     s.mUnk_04 = s.mUnk_04 + 0x400;
     s.mRadius = AdjustProbeRadius(&s, s.mUnk_04);
     s.mCollisionMask.mCollision = 246;
@@ -959,14 +960,14 @@ BOOL UnkStruct_02007bc4::SetupFallPastCells() {
         }
         q.z = q.z + 0x200;
     }
-    mUnk_724 = q.x;
-    mUnk_728 = q.y;
-    mUnk_72c = q.z;
-    q.y = v.y + (mUnk_72c - v.z);
-    mUnk_384 = q.x;
-    mUnk_388 = q.y;
-    mUnk_38c = q.z;
-    mUnk_70c = (mUnk_62c->mUnk_ac << 9) / 3600;
+    mLandingX = q.x;
+    mLandingY = q.y;
+    mLandingZ = q.z;
+    q.y = v.y + (mLandingZ - v.z);
+    mPosX = q.x;
+    mPosY = q.y;
+    mPosZ = q.z;
+    mJumpGravity = (mPlayerParams->mUnk_ac << 9) / 3600;
     return TRUE;
 }
 
@@ -977,7 +978,7 @@ BOOL UnkStruct_02007bc4::StartFallPastCells() {
 }
 
 BOOL UnkStruct_02007bc4::SetupJump(s32 cellsX, s32 cellsZ, s32 jumpKind) {
-    mUnk_704 = jumpKind;
+    mJumpKind = jumpKind;
     s32 stepX = (cellsX << 12) / 2;
     s32 stepZ = (cellsZ << 12) / 2;
     Vec3 step;
@@ -991,21 +992,21 @@ BOOL UnkStruct_02007bc4::SetupJump(s32 cellsX, s32 cellsZ, s32 jumpKind) {
     target.x = mUnk_718;
     target.y = mUnk_71c;
     target.z = mUnk_720;
-    target.x += (cellsX * mUnk_62c->mUnk_68[mUnk_704].mDistanceCells) << 12;
-    target.z += (cellsZ * mUnk_62c->mUnk_68[mUnk_704].mDistanceCells) << 12;
+    target.x += (cellsX * mPlayerParams->mUnk_68[mJumpKind].mDistanceCells) << 12;
+    target.z += (cellsZ * mPlayerParams->mUnk_68[mJumpKind].mDistanceCells) << 12;
     spot.x = spot.y = spot.z = 0;
     s32 i;
     for (i = 0; i < 24; i++) {
         CopyVec(&spot, &target);
-        if (IsProbeAreaFree(&mUnk_2fc, &spot) != 0) {
+        if (IsProbeAreaFree(&mProbe, &spot) != 0) {
             break;
         }
-        spot.z += mUnk_62c->mUnk_68[mUnk_704].mShiftCellsZ << 12;
-        if (IsProbeAreaFree(&mUnk_2fc, &spot) != 0) {
+        spot.z += mPlayerParams->mUnk_68[mJumpKind].mShiftCellsZ << 12;
+        if (IsProbeAreaFree(&mProbe, &spot) != 0) {
             break;
         }
-        spot.z += mUnk_62c->mUnk_68[mUnk_704].mShiftCellsZ << 13;
-        if (IsProbeAreaFree(&mUnk_2fc, &spot) != 0) {
+        spot.z += mPlayerParams->mUnk_68[mJumpKind].mShiftCellsZ << 13;
+        if (IsProbeAreaFree(&mProbe, &spot) != 0) {
             break;
         }
         AddToVec(&target, &step);
@@ -1013,13 +1014,13 @@ BOOL UnkStruct_02007bc4::SetupJump(s32 cellsX, s32 cellsZ, s32 jumpKind) {
     if (i == 24) {
         return FALSE;
     }
-    mUnk_724 = spot.x;
-    mUnk_728 = spot.y;
-    mUnk_72c = spot.z;
-    mUnk_708 = (mUnk_62c->mUnk_68[mUnk_704].mRiseSpeed << 9) / 60;
-    mUnk_70c = (mUnk_62c->mUnk_68[mUnk_704].mGravity << 9) / 3600;
-    mUnk_714 = DivideFixed(mUnk_708, mUnk_70c) << 1;
-    mUnk_710 = 0;
+    mLandingX = spot.x;
+    mLandingY = spot.y;
+    mLandingZ = spot.z;
+    mJumpRiseSpeed = (mPlayerParams->mUnk_68[mJumpKind].mRiseSpeed << 9) / 60;
+    mJumpGravity = (mPlayerParams->mUnk_68[mJumpKind].mGravity << 9) / 3600;
+    mUnk_714 = DivideFixed(mJumpRiseSpeed, mJumpGravity) << 1;
+    mJumpHeight = 0;
     SetCharacterTurnEnabled(this, 0);
     return TRUE;
 }
@@ -1036,7 +1037,7 @@ BOOL UnkStruct_02007bc4::SetupJumpDown() {
     s32 i;
     for (i = 0; i < 72; i++) {
         CopyVec(&v3, &v2);
-        if (IsProbeAreaFree(&mUnk_2fc, &v3) != 0) {
+        if (IsProbeAreaFree(&mProbe, &v3) != 0) {
             break;
         }
         AddToVec(&v2, &v0);
@@ -1044,16 +1045,16 @@ BOOL UnkStruct_02007bc4::SetupJumpDown() {
     if (i == 72) {
         return FALSE;
     }
-    mUnk_724 = v3.x;
-    mUnk_728 = v3.y;
-    mUnk_72c = v3.z;
-    v3.y = mUnk_72c - v1.z;
-    mUnk_384 = v3.x;
-    mUnk_388 = v3.y;
-    mUnk_38c = v3.z;
-    mUnk_708 = 0;
-    mUnk_70c = (mUnk_62c->mUnk_68[1].mUnk_08 << 9) / 3600;
-    mUnk_710 = 0;
+    mLandingX = v3.x;
+    mLandingY = v3.y;
+    mLandingZ = v3.z;
+    v3.y = mLandingZ - v1.z;
+    mPosX = v3.x;
+    mPosY = v3.y;
+    mPosZ = v3.z;
+    mJumpRiseSpeed = 0;
+    mJumpGravity = (mPlayerParams->mUnk_68[1].mUnk_08 << 9) / 3600;
+    mJumpHeight = 0;
     SetCharacterTurnEnabled(this, 0);
     return TRUE;
 }
@@ -1063,20 +1064,20 @@ BOOL UnkStruct_02007bc4::SetupJumpTo(Vec3 *goal) {
     mUnk_718 = p->x;
     mUnk_71c = p->y;
     mUnk_720 = p->z;
-    mUnk_724 = goal->x;
-    mUnk_728 = goal->y;
-    mUnk_72c = goal->z;
-    mUnk_708 = 0;
-    mUnk_708 = (mUnk_62c->mUnk_68[1].mRiseSpeed << 9) / 60;
-    mUnk_70c = (mUnk_62c->mUnk_68[1].mGravity << 9) / 3600;
-    mUnk_714 = DivideFixed(mUnk_708, mUnk_70c) << 1;
-    mUnk_710 = 0;
+    mLandingX = goal->x;
+    mLandingY = goal->y;
+    mLandingZ = goal->z;
+    mJumpRiseSpeed = 0;
+    mJumpRiseSpeed = (mPlayerParams->mUnk_68[1].mRiseSpeed << 9) / 60;
+    mJumpGravity = (mPlayerParams->mUnk_68[1].mGravity << 9) / 3600;
+    mUnk_714 = DivideFixed(mJumpRiseSpeed, mJumpGravity) << 1;
+    mJumpHeight = 0;
     SetCharacterTurnEnabled(this, 0);
     return TRUE;
 }
 
 BOOL UnkStruct_02007bc4::UpdateJump() {
-    if (mUnk_60a < (mUnk_714 >> 12)) {
+    if (mStateFrames < (mUnk_714 >> 12)) {
         s32 angle;
         s32 speed;
         Vec3 toGoal;
@@ -1088,9 +1089,9 @@ BOOL UnkStruct_02007bc4::UpdateJump() {
         Vec3 v14;
         Vec3 v13;
         Vec3 v12;
-        toGoal.x = mUnk_724;
-        toGoal.y = mUnk_728;
-        toGoal.z = mUnk_72c;
+        toGoal.x = mLandingX;
+        toGoal.y = mLandingY;
+        toGoal.z = mLandingZ;
         start.x = mUnk_718;
         start.y = mUnk_71c;
         start.z = mUnk_720;
@@ -1101,13 +1102,13 @@ BOOL UnkStruct_02007bc4::UpdateJump() {
         *(Unk02040480A *) &flatPosition = *(Unk02040480A *) vfunc_130();
         flatPosition.y = 0;
         remaining.x = remaining.y = remaining.z = 0;
-        v10.x = mUnk_724;
-        v10.y = mUnk_728;
-        v10.z = mUnk_72c;
+        v10.x = mLandingX;
+        v10.y = mLandingY;
+        v10.z = mLandingZ;
         CopyVec(&remaining, &v10);
         v11 = flatPosition;
         SubtractFromVec(&remaining, &v11);
-        speed = DivideFixed(VEC_Mag(&remaining), mUnk_714 - (mUnk_60a << 12));
+        speed = DivideFixed(VEC_Mag(&remaining), mUnk_714 - (mStateFrames << 12));
         angle = vfunc_138();
         s32 sine;
         if (angle >= 0) {
@@ -1123,18 +1124,18 @@ BOOL UnkStruct_02007bc4::UpdateJump() {
         v12.z = -gSinCosTable[((((angle << 16) / 0x6488) & 0xffff) >> 4 << 1) + 1];
         *(Unk02040480A *) &v13 = *(Unk02040480A *) &v12;
         v14 = v13;
-        CopyVec(&mUnk_650, &v14);
-        ScaleVec(&mUnk_650, speed);
-        mUnk_708 = mUnk_708 - mUnk_70c;
-        mUnk_710 = mUnk_710 + mUnk_708;
-        mUnk_65c = mUnk_710 - vfunc_130()->y;
+        CopyVec(&mVelocity, &v14);
+        ScaleVec(&mVelocity, speed);
+        mJumpRiseSpeed = mJumpRiseSpeed - mJumpGravity;
+        mJumpHeight = mJumpHeight + mJumpRiseSpeed;
+        mVerticalVelocity = mJumpHeight - vfunc_130()->y;
         return FALSE;
     }
-    mUnk_65c = 0;
+    mVerticalVelocity = 0;
     ClearVelocity();
-    mUnk_384 = mUnk_724;
-    mUnk_388 = mUnk_728;
-    mUnk_38c = mUnk_72c;
+    mPosX = mLandingX;
+    mPosY = mLandingY;
+    mPosZ = mLandingZ;
     return TRUE;
 }
 
@@ -1154,7 +1155,7 @@ BOOL UnkStruct_02007bc4::SetupFall() {
     s32 i;
     for (i = 1; i < 8; i++) {
         v1.x -= 0x600;
-        if (GetProbeNonFlowCollisionBitsAt(&mUnk_2fc, &v1, 64) == 0) {
+        if (GetProbeNonFlowCollisionBitsAt(&mProbe, &v1, 64) == 0) {
             v1.x += 0x600;
             break;
         }
@@ -1165,7 +1166,7 @@ BOOL UnkStruct_02007bc4::SetupFall() {
     v2.z = v0.z;
     for (i = 1; i < 8; i++) {
         v2.x += 0x600;
-        if (GetProbeNonFlowCollisionBitsAt(&mUnk_2fc, &v2, 64) == 0) {
+        if (GetProbeNonFlowCollisionBitsAt(&mProbe, &v2, 64) == 0) {
             v2.x -= 0x600;
             break;
         }
@@ -1178,7 +1179,7 @@ BOOL UnkStruct_02007bc4::SetupFall() {
     s32 f = 1;
     for (i = 1; i < 3; i++) {
         v3.z += 0x1000;
-        if (GetProbeNonFlowCollisionBitsAt(&mUnk_2fc, &v3, 64) == 0) {
+        if (GetProbeNonFlowCollisionBitsAt(&mProbe, &v3, 64) == 0) {
             f = 0;
             break;
         }
@@ -1204,9 +1205,9 @@ BOOL UnkStruct_02007bc4::SetupFall() {
             v7.y = v5.y;
             v7.z = v5.z;
             v7.x -= 0x1000;
-            if (GetProbeNonFlowCollisionBitsAt(&mUnk_2fc, &v5, 64) == 0 ||
-                GetProbeNonFlowCollisionBitsAt(&mUnk_2fc, &v6, 64) == 0 ||
-                GetProbeNonFlowCollisionBitsAt(&mUnk_2fc, &v7, 64) == 0) {
+            if (GetProbeNonFlowCollisionBitsAt(&mProbe, &v5, 64) == 0 ||
+                GetProbeNonFlowCollisionBitsAt(&mProbe, &v6, 64) == 0 ||
+                GetProbeNonFlowCollisionBitsAt(&mProbe, &v7, 64) == 0) {
                 v5.z -= 0x1000;
             }
         }
@@ -1216,29 +1217,29 @@ BOOL UnkStruct_02007bc4::SetupFall() {
             v5.z = v4.z;
         }
         Vec3 *r = CopyVec(&v0, &v5);
-        mUnk_724 = r->x;
-        mUnk_728 = r->y;
-        mUnk_72c = r->z;
+        mLandingX = r->x;
+        mLandingY = r->y;
+        mLandingZ = r->z;
     } else {
         b = (Vec3 *) (&v4);
-        mUnk_724 = b->x;
-        mUnk_728 = v4.y;
-        mUnk_72c = v4.z;
+        mLandingX = b->x;
+        mLandingY = v4.y;
+        mLandingZ = v4.z;
     }
-    v0.y = mUnk_72c - v4.z;
-    mUnk_384 = v0.x;
-    mUnk_388 = v0.y;
-    mUnk_38c = v0.z;
-    mUnk_708 = 0;
-    mUnk_70c = (mUnk_62c->mUnk_68[1].mUnk_08 << 9) / 3600;
-    mUnk_710 = 0;
+    v0.y = mLandingZ - v4.z;
+    mPosX = v0.x;
+    mPosY = v0.y;
+    mPosZ = v0.z;
+    mJumpRiseSpeed = 0;
+    mJumpGravity = (mPlayerParams->mUnk_68[1].mUnk_08 << 9) / 3600;
+    mJumpHeight = 0;
     SetCharacterTurnEnabled(this, 0);
     return TRUE;
 }
 
 BOOL UnkStruct_02007bc4::FindFreeSpotBelow(Vec3 *spot) {
     s32 i;
-    s32 mask = mUnk_2fc.mCollisionMask.mCollision | 0x10000010;
+    s32 mask = mProbe.mCollisionMask.mCollision | 0x10000010;
     Vec3 step;
     SetVec(&step, 0, 0, 0x400);
     Vec3 *p = vfunc_130();
@@ -1252,7 +1253,7 @@ BOOL UnkStruct_02007bc4::FindFreeSpotBelow(Vec3 *spot) {
     probeSpot.z = clearSpot.z;
     probeSpot.z = clearSpot.z + 0x1000;
     for (i = 0; i < 72; i++) {
-        if (GetProbeNonFlowCollisionBitsAt(&mUnk_2fc, &probeSpot, mask) == 0) {
+        if (GetProbeNonFlowCollisionBitsAt(&mProbe, &probeSpot, mask) == 0) {
             break;
         }
         CopyVec(&clearSpot, &probeSpot);
@@ -1262,7 +1263,7 @@ BOOL UnkStruct_02007bc4::FindFreeSpotBelow(Vec3 *spot) {
         return FALSE;
     }
     while (clearSpot.z < probeSpot.z) {
-        if (GetProbeNonFlowCollisionBitsAt(&mUnk_2fc, &clearSpot, mask) == 0) {
+        if (GetProbeNonFlowCollisionBitsAt(&mProbe, &clearSpot, mask) == 0) {
             break;
         }
         clearSpot.z += 0x80;
@@ -1282,15 +1283,15 @@ s32 UnkStruct_02007bc4::func_020117f4() {
 s32 UnkStruct_02007bc4::func_020117bc() {
     vfunc_134(0x3244);
     SetCharacterTurnEnabled(this, 1);
-    mUnk_660 = 0;
+    mState63VelocityZ = 0;
     return TRUE;
 }
 
 BOOL UnkStruct_02007bc4::TryStartJump() {
     s32 angleDiff;
     s32 cellFlags;
-    if (mUnk_600 != 0 && mUnk_5f0 != 0x26 && mUnk_5f0 != 0x28) {
-        cellFlags = mUnk_604;
+    if (mTerrainEnabled != 0 && mState != 0x26 && mState != 0x28) {
+        cellFlags = mCollisionBits;
         if (cellFlags & 0x100) {
             angleDiff = 0x3244 - vfunc_138();
             if (angleDiff > 0x3244) {
@@ -1301,7 +1302,7 @@ BOOL UnkStruct_02007bc4::TryStartJump() {
             if (angleDiff < 0) {
                 angleDiff = -angleDiff;
             }
-            if (angleDiff < mUnk_62c->mUnk_64 * 7 && GetCharacterMoveY(this) < -0x2aa && SetupJump(0, 1, 0) != 0) {
+            if (angleDiff < mPlayerParams->mUnk_64 * 7 && GetCharacterMoveY(this) < -0x2aa && SetupJump(0, 1, 0) != 0) {
                 vfunc_134(0x3244);
                 EnterState38();
                 return TRUE;
@@ -1316,7 +1317,7 @@ BOOL UnkStruct_02007bc4::TryStartJump() {
             if (angleDiff < 0) {
                 angleDiff = -angleDiff;
             }
-            if (angleDiff < mUnk_62c->mUnk_64 * 7 && GetCharacterMoveX(this) > 0x2aa && SetupJump(1, 0, 0) != 0) {
+            if (angleDiff < mPlayerParams->mUnk_64 * 7 && GetCharacterMoveX(this) > 0x2aa && SetupJump(1, 0, 0) != 0) {
                 vfunc_134(-0x1922);
                 EnterState38();
                 return TRUE;
@@ -1331,7 +1332,8 @@ BOOL UnkStruct_02007bc4::TryStartJump() {
             if (angleDiff < 0) {
                 angleDiff = -angleDiff;
             }
-            if (angleDiff < mUnk_62c->mUnk_64 * 7 && GetCharacterMoveX(this) < -0x2aa && SetupJump(-1, 0, 0) != 0) {
+            if (angleDiff < mPlayerParams->mUnk_64 * 7 && GetCharacterMoveX(this) < -0x2aa &&
+                SetupJump(-1, 0, 0) != 0) {
                 vfunc_134(0x1922);
                 EnterState38();
                 return TRUE;
@@ -1346,7 +1348,7 @@ BOOL UnkStruct_02007bc4::TryStartJump() {
             if (angleDiff < 0) {
                 angleDiff = -angleDiff;
             }
-            if (angleDiff < mUnk_62c->mUnk_68[0].mUnk_08 * 7 && GetCharacterMoveY(this) < -0x2aa &&
+            if (angleDiff < mPlayerParams->mUnk_68[0].mUnk_08 * 7 && GetCharacterMoveY(this) < -0x2aa &&
                 SetupJump(0, 1, 1) != 0) {
                 vfunc_134(0x3244);
                 EnterState38();
@@ -1362,7 +1364,7 @@ BOOL UnkStruct_02007bc4::TryStartJump() {
             if (angleDiff < 0) {
                 angleDiff = -angleDiff;
             }
-            if (angleDiff < mUnk_62c->mUnk_68[0].mUnk_08 * 7 && GetCharacterMoveX(this) > 0x2aa &&
+            if (angleDiff < mPlayerParams->mUnk_68[0].mUnk_08 * 7 && GetCharacterMoveX(this) > 0x2aa &&
                 SetupJump(1, 0, 1) != 0) {
                 vfunc_134(-0x1922);
                 EnterState38();
@@ -1378,7 +1380,7 @@ BOOL UnkStruct_02007bc4::TryStartJump() {
             if (angleDiff < 0) {
                 angleDiff = -angleDiff;
             }
-            if (angleDiff < mUnk_62c->mUnk_68[0].mUnk_08 * 7 && GetCharacterMoveX(this) < -0x2aa &&
+            if (angleDiff < mPlayerParams->mUnk_68[0].mUnk_08 * 7 && GetCharacterMoveX(this) < -0x2aa &&
                 SetupJump(-1, 0, 1) != 0) {
                 vfunc_134(0x1922);
                 EnterState38();
@@ -1390,7 +1392,7 @@ BOOL UnkStruct_02007bc4::TryStartJump() {
 }
 
 BOOL UnkStruct_02007bc4::TryJumpDown() {
-    if (mUnk_600 != 0 && mUnk_5f0 != 40 && (mUnk_604 & 0x20)) {
+    if (mTerrainEnabled != 0 && mState != 40 && (mCollisionBits & 0x20)) {
         s32 b = 0x3244 - vfunc_138();
         if (b > 0x3244) {
             b -= ((b + 0x3244) / 0x6488) * 0x6488;
@@ -1416,13 +1418,13 @@ BOOL UnkStruct_02007bc4::TryJumpDown() {
 }
 
 BOOL UnkStruct_02007bc4::TryStartFall() {
-    if (mUnk_48c != 1) {
+    if (mKind != 1) {
         return FALSE;
     }
     if (mUnk_60c != 0) {
         return FALSE;
     }
-    if (mUnk_600 != 0 && mUnk_5f0 != 40 && (mUnk_604 & 0x40) && SetupFall() != 0) {
+    if (mTerrainEnabled != 0 && mState != 40 && (mCollisionBits & 0x40) && SetupFall() != 0) {
         EnterState45();
         return TRUE;
     }
@@ -1432,8 +1434,8 @@ BOOL UnkStruct_02007bc4::TryStartFall() {
 BOOL UnkStruct_02007bc4::IsAtLadderTop() {
     Vec3 v = *vfunc_130();
     v.z -= 0x4000;
-    if ((GetProbeNonFlowCollisionAt(&mUnk_2fc, &v) & 0x90) == 0) {
-        if (IsProbeAreaFree(&mUnk_2fc, &v) != 0) {
+    if ((GetProbeNonFlowCollisionAt(&mProbe, &v) & 0x90) == 0) {
+        if (IsProbeAreaFree(&mProbe, &v) != 0) {
             return TRUE;
         }
     }
@@ -1441,7 +1443,7 @@ BOOL UnkStruct_02007bc4::IsAtLadderTop() {
 }
 
 BOOL IsOffLadder(Unk02003260A *character) {
-    return (character->mUnk_604 & 0x90) == 0;
+    return (character->mCollisionBits & 0x90) == 0;
 }
 
 s32 GetLadderStepFgm(s32 terrain) {
@@ -1477,12 +1479,12 @@ s32 ModeMgr::IsDraggingOrHelping() {
 }
 
 BOOL UnkStruct_02007bc4::TryUseLadder() {
-    if (mUnk_600 != 0 && mUnk_5f0 != 7 && mUnk_5f0 != 34 && mUnk_5f0 != 35 && mUnk_5f0 != 30 && mUnk_5f0 != 31) {
-        if (mUnk_604 & 4) {
+    if (mTerrainEnabled != 0 && mState != 7 && mState != 34 && mState != 35 && mState != 30 && mState != 31) {
+        if (mCollisionBits & 4) {
             return FALSE;
         }
         if (IsOffLadder(this) == 0) {
-            if (mUnk_60d != 0) {
+            if (mSpawnedOnLadder != 0) {
                 func_020117f4();
                 EnterLadderState();
                 return TRUE;
@@ -1493,21 +1495,21 @@ BOOL UnkStruct_02007bc4::TryUseLadder() {
             v.x = p->x;
             v.y = p->y;
             v.z = p->z;
-            Vec3 *q = &mUnk_390;
+            Vec3 *q = &mPrevPos;
             w.x = q->x;
             w.y = q->y;
             w.z = q->z;
             SubtractFromVec(&v, &w);
             v.y = 0;
-            if (mUnk_48c == 1 && (mUnk_604 & 0x80)) {
+            if (mKind == 1 && (mCollisionBits & 0x80)) {
                 if (v.z > 0) {
-                    gModeMgr->vfunc_115(mUnk_558);
+                    gModeMgr->vfunc_115(mPartyIndex);
                     EnterState31();
                 } else {
                     if (gModeMgr->vfunc_66() != 0) {
                         return FALSE;
                     }
-                    gModeMgr->vfunc_115(mUnk_558);
+                    gModeMgr->vfunc_115(mPartyIndex);
                     EnterState30();
                 }
                 return TRUE;
@@ -1518,8 +1520,8 @@ BOOL UnkStruct_02007bc4::TryUseLadder() {
             } else {
                 func_020117f4();
                 EnterLadderState();
-                s32 r = GetProbeTerrainAt(&mUnk_2fc, vfunc_130());
-                mUnk_508[0].Play(GetLadderStepFgm(r));
+                s32 r = GetProbeTerrainAt(&mProbe, vfunc_130());
+                mFgmHandles[0].Play(GetLadderStepFgm(r));
             }
             return TRUE;
         }
@@ -1528,8 +1530,8 @@ BOOL UnkStruct_02007bc4::TryUseLadder() {
 }
 
 BOOL UnkStruct_02007bc4::TryEnterState63() {
-    if (mUnk_2f8 != NULL && mUnk_2f8->mUnk_04 == 61 && mUnk_600 != 0 &&
-        (mUnk_5f0 == 1 || ((u32) (mUnk_5f0 - 3) <= 3)) && func_020117bc() != 0) {
+    if (mMap != NULL && mMap->mUnk_04 == 61 && mTerrainEnabled != 0 && (mState == 1 || ((u32) (mState - 3) <= 3)) &&
+        func_020117bc() != 0) {
         EnterState63();
         return TRUE;
     }
@@ -1541,7 +1543,7 @@ s32 UnkStruct_02007bc4::IsFreeAtOffset(Vec3 *position, s32 offsetX, s32 offsetZ)
     spot.x = position->x + (offsetX << 9);
     spot.y = position->y;
     spot.z = position->z + (offsetZ << 9);
-    return IsProbeAreaFree(&mUnk_2fc, &spot);
+    return IsProbeAreaFree(&mProbe, &spot);
 }
 
 s32 FindFreeSide(UnkStruct_02007bc4 *a, Vec3 *b, Vec3 *c) {
@@ -1563,35 +1565,35 @@ s32 FindFreeSide(UnkStruct_02007bc4 *a, Vec3 *b, Vec3 *c) {
 }
 
 void UnkStruct_02007bc4::SetStatusValues(Unk02003260E status) {
-    u16 prevFlags = mUnk_5fe;
-    mUnk_5f4 = status.mUnk_00;
+    u16 prevFlags = mStatusFlags;
+    mSleepStatus = status.mUnk_00;
     mUnk_5f6 = status.mUnk_02;
     mUnk_5f8 = status.mUnk_04;
-    mUnk_5fa = status.mUnk_06;
-    mUnk_5fc = status.mUnk_08;
-    mUnk_5fe = status.mUnk_0a;
-    if ((prevFlags & 1) == 0 && (mUnk_5fe & 1) != 0) {
+    mCondition4Timer = status.mUnk_06;
+    mSlowTimer = status.mUnk_08;
+    mStatusFlags = status.mUnk_0a;
+    if ((prevFlags & 1) == 0 && (mStatusFlags & 1) != 0) {
         func_0200820c(0);
     }
 }
 
 void UnkStruct_02007bc4::func_02010ba4() {
     u16 b = RandomBelow(&gMapMgr->mUnk_04, 360) + 600;
-    if (mUnk_5fa < b) {
-        mUnk_5fa = b;
+    if (mCondition4Timer < b) {
+        mCondition4Timer = b;
     }
     func_02010b58();
 }
 
 void UnkStruct_02007bc4::func_02010b58() {
-    mUnk_6e4 = RandomBelow(&gMapMgr->mUnk_04, 360) + 120;
+    mInputRotationTimer = RandomBelow(&gMapMgr->mUnk_04, 360) + 120;
     mUnk_6e6 = RandomBelow(&gMapMgr->mUnk_04, 3);
 }
 
 void UnkStruct_02007bc4::StartSlowTimer() {
     u16 b = RandomBelow(&gMapMgr->mUnk_04, 1200) + 1200;
-    if (mUnk_5fc < b) {
-        mUnk_5fc = b;
+    if (mSlowTimer < b) {
+        mSlowTimer = b;
     }
 }
 
@@ -1600,13 +1602,13 @@ void UnkStruct_02007bc4::vfunc_14c(HitArea *area) {
     s32 statused;
     s32 pushedBack;
     s32 typeBits = area->mKindBits;
-    if (mUnk_615 != 0) {
+    if (mInvincible != 0) {
         return;
     }
-    if (mUnk_617 != 0) {
+    if (mHitDisabled != 0) {
         return;
     }
-    if (mUnk_61a != 0) {
+    if (mNoHitTimer != 0) {
         return;
     }
     pushedBack = statused = knockedBack = 0;
@@ -1638,40 +1640,40 @@ void UnkStruct_02007bc4::vfunc_14c(HitArea *area) {
     SubtractFromVec(&v, &w);
     if (knockedBack != 0) {
         if (IsZeroVec(&v) == 0) {
-            ResizeVec(&v, (mUnk_62c->mUnk_a8 << 12) / 100);
+            ResizeVec(&v, (mPlayerParams->mUnk_a8 << 12) / 100);
         }
-        v.y = (mUnk_62c->mUnk_aa << 9) / 60;
-        if (mUnk_750 != 0) {
-            EnterRideDamageState(&v, (mUnk_62c->mUnk_ac << 9) / 3600);
+        v.y = (mPlayerParams->mUnk_aa << 9) / 60;
+        if (mRideKind != 0) {
+            EnterRideDamageState(&v, (mPlayerParams->mUnk_ac << 9) / 3600);
         } else {
-            EnterDamageState(&v, (mUnk_62c->mUnk_ac << 9) / 3600);
+            EnterDamageState(&v, (mPlayerParams->mUnk_ac << 9) / 3600);
         }
         func_02004ed4(1);
-        mUnk_610 = mUnk_62c->mUnk_a4;
-        s32 g = mUnk_62c->mUnk_ae;
-        mUnk_618 = g;
+        mUpdateHoldTimer = mPlayerParams->mUnk_a4;
+        s32 g = mPlayerParams->mUnk_ae;
+        mInvincibleTimer = g;
         if (g > 0) {
-            mUnk_615 = 1;
+            mInvincible = 1;
         } else {
-            mUnk_615 = 0;
+            mInvincible = 0;
         }
     } else if (statused != 0) {
         if (IsZeroVec(&v) == 0) {
-            ResizeVec(&v, (mUnk_62c->mUnk_b4 << 12) / 100);
+            ResizeVec(&v, (mPlayerParams->mUnk_b4 << 12) / 100);
         }
-        v.y = (mUnk_62c->mUnk_b6 << 9) / 60;
-        if (mUnk_750 != 0) {
-            EnterRideDamageState(&v, (mUnk_62c->mUnk_b8 << 9) / 3600);
+        v.y = (mPlayerParams->mUnk_b6 << 9) / 60;
+        if (mRideKind != 0) {
+            EnterRideDamageState(&v, (mPlayerParams->mUnk_b8 << 9) / 3600);
         } else {
-            EnterDamageState(&v, (mUnk_62c->mUnk_b8 << 9) / 3600);
+            EnterDamageState(&v, (mPlayerParams->mUnk_b8 << 9) / 3600);
         }
-        mUnk_610 = mUnk_62c->mUnk_b0;
-        s32 g = mUnk_62c->mUnk_ba;
-        mUnk_618 = g;
+        mUpdateHoldTimer = mPlayerParams->mUnk_b0;
+        s32 g = mPlayerParams->mUnk_ba;
+        mInvincibleTimer = g;
         if (g > 0) {
-            mUnk_615 = 1;
+            mInvincible = 1;
         } else {
-            mUnk_615 = 0;
+            mInvincible = 0;
         }
     } else if (pushedBack != 0) {
         if (IsZeroVec(&v) == 0) {
@@ -1688,35 +1690,35 @@ Vec3 Player::func_02002434() {
     Vec3 v;
     Vec3 w;
     SetVec(&v, mUnk_550->mUnk_0c << 9, mUnk_550->mUnk_0d << 9, 0);
-    w.x = mUnk_670;
+    w.x = mDrawOffsetX;
     w.y = mUnk_674;
-    w.z = mUnk_678;
+    w.z = mDrawOffsetZ;
     AddToVec(&v, &w);
     return v;
 }
 
 void Player::func_020024e4() {
-    mUnk_61a = 60;
+    mNoHitTimer = 60;
 }
 
 void UnkStruct_02007bc4::func_02010718(s32 damageKind) {
     func_02012c44(this);
     if (damageKind == 3 || damageKind == 4 || damageKind == 1) {
-        s32 c = mUnk_62c->mUnk_96;
-        mUnk_618 = c;
+        s32 c = mPlayerParams->mUnk_96;
+        mInvincibleTimer = c;
         if (c > 0) {
-            mUnk_615 = 1;
+            mInvincible = 1;
         } else {
-            mUnk_615 = 0;
+            mInvincible = 0;
         }
         func_02012c44(this);
     } else if (damageKind == 2) {
-        s32 c = mUnk_62c->mUnk_a2;
-        mUnk_618 = c;
+        s32 c = mPlayerParams->mUnk_a2;
+        mInvincibleTimer = c;
         if (c > 0) {
-            mUnk_615 = 1;
+            mInvincible = 1;
         } else {
-            mUnk_615 = 0;
+            mInvincible = 0;
         }
         func_02012c44(this);
     }
@@ -1731,7 +1733,7 @@ s32 UnkStruct_02007bc4::func_020105f4(s32 b) {
     MapSpawnMgr *d;
     s32 e;
     s32 f;
-    if (mUnk_48c == 2) {
+    if (mKind == 2) {
         if (IsCharacterOnScreen((Character *) this) == 0) {
             return 0;
         }
@@ -1739,12 +1741,12 @@ s32 UnkStruct_02007bc4::func_020105f4(s32 b) {
     if (((Character *) this)->Character::func_02003e88(b) != 0) {
         return 1;
     }
-    if (mUnk_48c != 1 && mUnk_48c == 2) {
-        if (mUnk_560 != -1) {
-            d = mUnk_2f8->mUnk_19e4;
+    if (mKind != 1 && mKind == 2) {
+        if (mSpawnId != -1) {
+            d = mMap->mUnk_19e4;
             if (d != NULL) {
-                e = GetSpawnTalkScriptId(d, mUnk_560);
-                f = GetSpawnTalkMessageId(d, mUnk_560);
+                e = GetSpawnTalkScriptId(d, mSpawnId);
+                f = GetSpawnTalkMessageId(d, mSpawnId);
                 if (e != 0) {
                     gModeMgr->vfunc_112(b, e, this, 0);
                     return 1;
@@ -1761,11 +1763,11 @@ s32 UnkStruct_02007bc4::func_020105f4(s32 b) {
 
 void Player::UpdateTouchArea() {
     UnkStruct_02007bc4 *a = (UnkStruct_02007bc4 *) this;
-    if (a->mUnk_2f8 != NULL) {
-        Unk02040018F q = GetMapScreenPosition(&a->mUnk_2f8, a->vfunc_130());
+    if (a->mMap != NULL) {
+        Unk02040018F q = GetMapScreenPosition(&a->mMap, a->vfunc_130());
         s32 x = q.mUnk_00;
         s32 y = q.mUnk_04;
-        if (a->mUnk_48c == 1) {
+        if (a->mKind == 1) {
             a->mUnk_35c = x;
             a->mUnk_360 = *(s32 *) &q.mUnk_04 - 20;
         } else {
@@ -1778,7 +1780,7 @@ void Player::UpdateTouchArea() {
 }
 
 s32 UnkStruct_02007bc4::GetPartyIndex() {
-    return mUnk_558;
+    return mPartyIndex;
 }
 
 void UnkStruct_02007bc4::NopPlayerUpdate() {}
@@ -1797,95 +1799,95 @@ void StartLandingFgm(MapFgmHandle *handles) {
 }
 
 void UnkStruct_02007bc4::ReleaseRide() {
-    if (mUnk_750 != 0) {
-        if (mUnk_760 != NULL) {
-            ReleaseDataFileRef(mUnk_760);
-            mUnk_760 = NULL;
+    if (mRideKind != 0) {
+        if (mRideDataFile != NULL) {
+            ReleaseDataFileRef(mRideDataFile);
+            mRideDataFile = NULL;
         }
-        if (mUnk_6e0 != NULL) {
-            FreeBillboard(gBillboardPool, mUnk_6e0);
-            mUnk_6e0 = NULL;
+        if (mExtraBillboard != NULL) {
+            FreeBillboard(gBillboardPool, mExtraBillboard);
+            mExtraBillboard = NULL;
         }
-        ResetBillboardAnimator(&mUnk_6b8);
+        ResetBillboardAnimator(&mRideAnimator);
         if (mUnk_550->mUnk_05 != 0) {
             mUnk_8c |= 4;
         } else {
             mUnk_8c &= ~4;
         }
     }
-    mUnk_750 = 0;
+    mRideKind = 0;
     SetupMoveParams();
 }
 
 void UnkStruct_02007bc4::SetupRide(s32 rideKind, s32 loadFile) {
     Vec3 v;
     if (loadFile != 0) {
-        if (mUnk_750 != 0) {
+        if (mRideKind != 0) {
             ReleaseRide();
         }
         if (rideKind != 0) {
-            mUnk_6e0 = AllocBillboard(gBillboardPool);
-            if (mUnk_6e0 != NULL) {
+            mExtraBillboard = AllocBillboard(gBillboardPool);
+            if (mExtraBillboard != NULL) {
                 const RideData *e = &gRideData[rideKind];
                 const void *d = e->mPath;
-                if (mUnk_760 == NULL) {
-                    mUnk_760 = new (&mUnk_764) CachedDataFileRef;
+                if (mRideDataFile == NULL) {
+                    mRideDataFile = new (&mUnk_764) CachedDataFileRef;
                 }
-                LoadBillboardObjDescs(mUnk_760, mUnk_6e0, d, gPlayerObjDescNames, 31, mUnk_76c, 1);
+                LoadBillboardObjDescs(mRideDataFile, mExtraBillboard, d, gPlayerObjDescNames, 31, mUnk_76c, 1);
                 SetVec(&v, 0x10000, 0x10000, 0x1000);
-                Billboard *q = mUnk_6e0;
+                Billboard *q = mExtraBillboard;
                 q->mScale.x = v.x;
                 q->mScale.y = v.y;
                 q->mScale.z = v.z;
-                SetZSortPolygonAttr(mUnk_6e0, 0, 0, 3, 21, 30, 0);
-                Billboard *p = mUnk_6e0;
-                ResetBillboardAnimator(&mUnk_6b8);
-                mUnk_6b8.mBillboard = p;
-                mUnk_6b8.mDataTable = mUnk_76c;
+                SetZSortPolygonAttr(mExtraBillboard, 0, 0, 3, 21, 30, 0);
+                Billboard *p = mExtraBillboard;
+                ResetBillboardAnimator(&mRideAnimator);
+                mRideAnimator.mBillboard = p;
+                mRideAnimator.mDataTable = mUnk_76c;
             }
         }
     }
-    mUnk_750 = rideKind;
+    mRideKind = rideKind;
     mUnk_8c |= 4;
     SetupMoveParams();
 }
 
 void UnkStruct_02007bc4::ReleaseExtraBillboard() {
-    if (mUnk_6e0 != NULL) {
-        FreeBillboard(gBillboardPool, mUnk_6e0);
-        mUnk_6e0 = NULL;
+    if (mExtraBillboard != NULL) {
+        FreeBillboard(gBillboardPool, mExtraBillboard);
+        mExtraBillboard = NULL;
     }
-    ResetBillboardAnimator(&mUnk_6b8);
+    ResetBillboardAnimator(&mRideAnimator);
 }
 
 void UnkStruct_02007bc4::CreatePoseKoBillboard() {
     Vec3 v;
-    if (mUnk_6e0 != NULL) {
+    if (mExtraBillboard != NULL) {
         ReleaseExtraBillboard();
     }
-    if (mUnk_574[19] != 0) {
-        mUnk_6e0 = AllocBillboard(gBillboardPool);
-        if (mUnk_6e0 != NULL) {
-            AllocBillboardDescTexture(mUnk_6e0, mUnk_574, 31, 1);
+    if (mObjDescs[19] != 0) {
+        mExtraBillboard = AllocBillboard(gBillboardPool);
+        if (mExtraBillboard != NULL) {
+            AllocBillboardDescTexture(mExtraBillboard, mObjDescs, 31, 1);
             SetVec(&v, 0x10000, 0x10000, 0x1000);
-            Billboard *q = mUnk_6e0;
+            Billboard *q = mExtraBillboard;
             q->mScale.x = v.x;
             q->mScale.y = v.y;
             q->mScale.z = v.z;
-            SetZSortPolygonAttr(mUnk_6e0, 0, 0, 3, 21, 30, 0);
-            Billboard *p = mUnk_6e0;
-            ResetBillboardAnimator(&mUnk_6b8);
-            mUnk_6b8.mBillboard = p;
-            mUnk_6b8.mDataTable = mUnk_574;
-            if (mUnk_6b8.mBillboard != 0) {
-                ObjDescEntry *r = mUnk_6b8.mDataTable[19];
+            SetZSortPolygonAttr(mExtraBillboard, 0, 0, 3, 21, 30, 0);
+            Billboard *p = mExtraBillboard;
+            ResetBillboardAnimator(&mRideAnimator);
+            mRideAnimator.mBillboard = p;
+            mRideAnimator.mDataTable = mObjDescs;
+            if (mRideAnimator.mBillboard != 0) {
+                ObjDescEntry *r = mRideAnimator.mDataTable[19];
                 if (r != NULL) {
-                    SetBillboardDataAndRestart(mUnk_6b8.mBillboard, r);
-                    mUnk_6b8.mAnimId = 19;
-                    mUnk_6b8.mPrevFrameIndex = -1;
-                    mUnk_6b8.mFrameIndex = 0;
-                    mUnk_6b8.mFrameFraction = 0;
-                    UpdateBillboardDirection(&mUnk_6b8);
+                    SetBillboardDataAndRestart(mRideAnimator.mBillboard, r);
+                    mRideAnimator.mAnimId = 19;
+                    mRideAnimator.mPrevFrameIndex = -1;
+                    mRideAnimator.mFrameIndex = 0;
+                    mRideAnimator.mFrameFraction = 0;
+                    UpdateBillboardDirection(&mRideAnimator);
                 }
             }
         }
@@ -1893,413 +1895,413 @@ void UnkStruct_02007bc4::CreatePoseKoBillboard() {
 }
 
 void UnkStruct_02007bc4::ResetStateFields() {
-    mUnk_600 = 0;
-    mUnk_616 = 0;
-    mUnk_670 = mUnk_674 = mUnk_678 = 0;
-    mUnk_702 = 0;
-    mUnk_41f = 30;
-    mUnk_3d0 = mUnk_640;
+    mTerrainEnabled = 0;
+    mInvincibleTimerPaused = 0;
+    mDrawOffsetX = mUnk_674 = mDrawOffsetZ = 0;
+    mColorBlend = 0;
+    mAlpha = 30;
+    mUnk_3d0 = mWalkSpeedMax;
 }
 
 void UnkStruct_02007bc4::EnterRestState() {
-    mUnk_5f0 = 1;
-    mUnk_60a = 0;
+    mState = 1;
+    mStateFrames = 0;
     SetMotion(1);
     ResetStateFields();
-    mUnk_601 = 1;
-    mUnk_600 = 1;
+    mHitAreaEnabled = 1;
+    mTerrainEnabled = 1;
 }
 
 void UnkStruct_02007bc4::EnterState2() {
-    mUnk_5f0 = 2;
-    mUnk_60a = 0;
+    mState = 2;
+    mStateFrames = 0;
     SetMotion(20);
     ResetStateFields();
-    mUnk_601 = 1;
-    mUnk_600 = 1;
+    mHitAreaEnabled = 1;
+    mTerrainEnabled = 1;
 }
 
 void UnkStruct_02007bc4::EnterState3() {
-    mUnk_5f0 = 3;
-    mUnk_60a = 0;
+    mState = 3;
+    mStateFrames = 0;
     SetMotion(1);
     ResetStateFields();
-    mUnk_601 = 1;
-    mUnk_600 = 1;
+    mHitAreaEnabled = 1;
+    mTerrainEnabled = 1;
 }
 
 void UnkStruct_02007bc4::EnterWalkState() {
-    mUnk_5f0 = 4;
-    mUnk_60a = 0;
+    mState = 4;
+    mStateFrames = 0;
     SetMotion(3);
     ResetStateFields();
-    mUnk_601 = 1;
-    mUnk_600 = 1;
+    mHitAreaEnabled = 1;
+    mTerrainEnabled = 1;
 }
 
 void UnkStruct_02007bc4::EnterState5() {
-    mUnk_5f0 = 5;
-    mUnk_60a = 0;
+    mState = 5;
+    mStateFrames = 0;
     SetMotion(3);
     ResetStateFields();
-    mUnk_601 = 1;
-    mUnk_600 = 1;
-    mUnk_3d0 = mUnk_64c;
+    mHitAreaEnabled = 1;
+    mTerrainEnabled = 1;
+    mUnk_3d0 = mRunSpeedMax;
 }
 
 void UnkStruct_02007bc4::EnterState6() {
-    mUnk_5f0 = 6;
-    mUnk_60a = 0;
+    mState = 6;
+    mStateFrames = 0;
     SetMotion(3);
     ResetStateFields();
-    mUnk_601 = 1;
-    mUnk_600 = 1;
-    mUnk_3d0 = mUnk_64c;
+    mHitAreaEnabled = 1;
+    mTerrainEnabled = 1;
+    mUnk_3d0 = mRunSpeedMax;
 }
 
 void UnkStruct_02007bc4::EnterLadderState() {
-    mUnk_5f0 = 7;
-    mUnk_60a = 0;
+    mState = 7;
+    mStateFrames = 0;
     SetMotion(8);
     ResetStateFields();
-    mUnk_601 = 1;
-    mUnk_600 = 1;
+    mHitAreaEnabled = 1;
+    mTerrainEnabled = 1;
 }
 
 void UnkStruct_02007bc4::EnterLadderUpState() {
     Unk0200fe80A v;
     Vec3 w;
     Vec3 x;
-    mUnk_5f0 = 34;
-    mUnk_60a = 0;
+    mState = 34;
+    mStateFrames = 0;
     SetMotion(9);
     ResetStateFields();
-    mUnk_601 = 1;
-    mUnk_600 = 1;
+    mHitAreaEnabled = 1;
+    mTerrainEnabled = 1;
     w = *vfunc_130();
-    CopyVec(&mUnk_738, &w);
-    mUnk_738.z = mUnk_738.z - 0x4000;
+    CopyVec(&mLadderEndPos, &w);
+    mLadderEndPos.z = mLadderEndPos.z - 0x4000;
     x = *vfunc_130();
     CopyVec(&mUnk_744, &x);
-    SubtractFromVec(&mUnk_744, &mUnk_738);
+    SubtractFromVec(&mUnk_744, &mLadderEndPos);
     v = *(Unk0200fe80A *) vfunc_130();
     v.m.z = v.m.z - 0x3000;
-    mUnk_384 = v.m.x;
-    mUnk_388 = v.m.y;
-    mUnk_38c = v.m.z;
+    mPosX = v.m.x;
+    mPosY = v.m.y;
+    mPosZ = v.m.z;
 }
 
 void UnkStruct_02007bc4::EnterLadderDownState() {
     Vec3 v;
     Vec3 w;
-    mUnk_5f0 = 35;
-    mUnk_60a = 0;
+    mState = 35;
+    mStateFrames = 0;
     SetMotion(10);
     ResetStateFields();
-    mUnk_601 = 1;
-    mUnk_600 = 1;
+    mHitAreaEnabled = 1;
+    mTerrainEnabled = 1;
     v = *vfunc_130();
-    CopyVec(&mUnk_738, &v);
-    mUnk_738.z = mUnk_738.z + 0x4000;
+    CopyVec(&mLadderEndPos, &v);
+    mLadderEndPos.z = mLadderEndPos.z + 0x4000;
     w = *vfunc_130();
     CopyVec(&mUnk_744, &w);
-    SubtractFromVec(&mUnk_744, &mUnk_738);
+    SubtractFromVec(&mUnk_744, &mLadderEndPos);
 }
 
 void UnkStruct_02007bc4::EnterState30() {
-    mUnk_5f0 = 30;
-    mUnk_60a = 0;
+    mState = 30;
+    mStateFrames = 0;
     SetMotion(1);
     ResetStateFields();
-    mUnk_601 = 1;
-    mUnk_600 = 1;
+    mHitAreaEnabled = 1;
+    mTerrainEnabled = 1;
     SetCharacterHeading(this, 0);
     SetCharacterTurnEnabled(this, 0);
 }
 
 void UnkStruct_02007bc4::EnterState31() {
-    mUnk_5f0 = 31;
-    mUnk_60a = 0;
+    mState = 31;
+    mStateFrames = 0;
     SetMotion(1);
     ResetStateFields();
-    mUnk_601 = 1;
-    mUnk_600 = 1;
+    mHitAreaEnabled = 1;
+    mTerrainEnabled = 1;
     SetCharacterHeading(this, 0x3244);
     SetCharacterTurnEnabled(this, 0);
 }
 
 void UnkStruct_02007bc4::EnterState38() {
-    mUnk_5f0 = 38;
-    mUnk_60a = 0;
+    mState = 38;
+    mStateFrames = 0;
     SetMotion(1);
     ResetStateFields();
-    mUnk_601 = 0;
-    mUnk_600 = 1;
+    mHitAreaEnabled = 0;
+    mTerrainEnabled = 1;
 }
 
 void UnkStruct_02007bc4::EnterState39() {
-    mUnk_5f0 = 39;
-    mUnk_60a = 0;
+    mState = 39;
+    mStateFrames = 0;
     SetMotion(3);
     ResetStateFields();
-    mUnk_601 = 0;
+    mHitAreaEnabled = 0;
 }
 
 void UnkStruct_02007bc4::EnterState41() {
-    mUnk_5f0 = 41;
-    mUnk_60a = 0;
+    mState = 41;
+    mStateFrames = 0;
     SetMotion(7);
     ResetStateFields();
-    mUnk_601 = 0;
+    mHitAreaEnabled = 0;
 }
 
 void UnkStruct_02007bc4::EnterState42() {
-    mUnk_5f0 = 42;
-    mUnk_60a = 0;
+    mState = 42;
+    mStateFrames = 0;
     SetMotion(7);
     ResetStateFields();
-    mUnk_601 = 0;
+    mHitAreaEnabled = 0;
 }
 
 void UnkStruct_02007bc4::EnterState43() {
-    mUnk_5f0 = 43;
-    mUnk_60a = 0;
+    mState = 43;
+    mStateFrames = 0;
     SetMotion(6);
     ResetStateFields();
-    mUnk_601 = 0;
+    mHitAreaEnabled = 0;
 }
 
 void UnkStruct_02007bc4::EnterState44() {
-    mUnk_5f0 = 44;
-    mUnk_60a = 0;
+    mState = 44;
+    mStateFrames = 0;
     SetMotion(6);
     ResetStateFields();
 }
 
 void UnkStruct_02007bc4::EnterState45() {
-    mUnk_5f0 = 45;
-    mUnk_60a = 0;
+    mState = 45;
+    mStateFrames = 0;
     SetMotion(6);
     ResetStateFields();
-    mUnk_601 = 0;
-    StartFallFgm(mUnk_508);
+    mHitAreaEnabled = 0;
+    StartFallFgm(mFgmHandles);
 }
 
 void UnkStruct_02007bc4::EnterLandingState(u32 frames) {
-    mUnk_5f0 = 40;
-    mUnk_60a = 0;
+    mState = 40;
+    mStateFrames = 0;
     SetMotion(11);
     ResetStateFields();
-    mUnk_600 = 1;
-    mUnk_730 = frames;
+    mTerrainEnabled = 1;
+    mLandingFrameCount = frames;
 }
 
 void UnkStruct_02007bc4::EnterStandLandingState(u32 frames) {
-    mUnk_5f0 = 40;
-    mUnk_60a = 0;
+    mState = 40;
+    mStateFrames = 0;
     SetMotion(1);
     ResetStateFields();
-    mUnk_601 = 1;
-    mUnk_600 = 1;
-    mUnk_730 = frames;
+    mHitAreaEnabled = 1;
+    mTerrainEnabled = 1;
+    mLandingFrameCount = frames;
 }
 
 void UnkStruct_02007bc4::EnterDamageStateStill() {
-    mUnk_5f0 = 46;
-    mUnk_60a = 0;
+    mState = 46;
+    mStateFrames = 0;
     SetMotion(5);
     ResetStateFields();
-    mUnk_601 = 0;
-    mUnk_616 = 1;
-    mUnk_620 = mUnk_624 = mUnk_628 = 0;
-    mUnk_61c = 0;
+    mHitAreaEnabled = 0;
+    mInvincibleTimerPaused = 1;
+    mPushVelocityX = mPushVelocityY = mPushVelocityZ = 0;
+    mPushGravity = 0;
 }
 
 void UnkStruct_02007bc4::EnterDamageState(Vec3 *push, s32 gravity) {
-    mUnk_5f0 = 46;
-    mUnk_60a = 0;
+    mState = 46;
+    mStateFrames = 0;
     SetMotion(5);
     ResetStateFields();
-    mUnk_601 = 0;
-    mUnk_620 = push->x;
-    mUnk_624 = push->y;
-    mUnk_628 = push->z;
-    mUnk_61c = gravity;
+    mHitAreaEnabled = 0;
+    mPushVelocityX = push->x;
+    mPushVelocityY = push->y;
+    mPushVelocityZ = push->z;
+    mPushGravity = gravity;
     if (VEC_Mag(push) > 0) {
         SetCharacterHeading(this, FX_Atan2(push->x, push->z));
     }
     SetCharacterTurnEnabled(this, 0);
-    mUnk_616 = 1;
+    mInvincibleTimerPaused = 1;
 }
 
 void UnkStruct_02007bc4::EnterRideDamageStateStill() {
-    mUnk_5f0 = 23;
-    mUnk_60a = 0;
+    mState = 23;
+    mStateFrames = 0;
     SetMotion(16);
     ResetStateFields();
-    mUnk_601 = 0;
-    mUnk_616 = 1;
-    mUnk_620 = mUnk_624 = mUnk_628 = 0;
-    mUnk_61c = 0;
+    mHitAreaEnabled = 0;
+    mInvincibleTimerPaused = 1;
+    mPushVelocityX = mPushVelocityY = mPushVelocityZ = 0;
+    mPushGravity = 0;
 }
 
 void UnkStruct_02007bc4::EnterRideDamageState(Vec3 *push, s32 gravity) {
-    mUnk_5f0 = 23;
-    mUnk_60a = 0;
+    mState = 23;
+    mStateFrames = 0;
     SetMotion(16);
     ResetStateFields();
-    mUnk_601 = 0;
-    mUnk_620 = push->x;
-    mUnk_624 = push->y;
-    mUnk_628 = push->z;
-    mUnk_61c = gravity;
+    mHitAreaEnabled = 0;
+    mPushVelocityX = push->x;
+    mPushVelocityY = push->y;
+    mPushVelocityZ = push->z;
+    mPushGravity = gravity;
     if (VEC_Mag(push) > 0) {
         SetCharacterHeading(this, FX_Atan2(push->x, push->z));
     }
-    mUnk_616 = 1;
+    mInvincibleTimerPaused = 1;
 }
 
 void UnkStruct_02007bc4::EnterState47() {
-    mUnk_5f0 = 47;
-    mUnk_60a = 0;
+    mState = 47;
+    mStateFrames = 0;
     SetMotion(6);
     ResetStateFields();
-    mUnk_601 = 0;
-    mUnk_616 = 1;
+    mHitAreaEnabled = 0;
+    mInvincibleTimerPaused = 1;
 }
 
 void UnkStruct_02007bc4::EnterState48(Vec3 *push) {
-    mUnk_5f0 = 48;
-    mUnk_60a = 0;
+    mState = 48;
+    mStateFrames = 0;
     SetMotion(7);
     ResetStateFields();
-    mUnk_601 = 0;
-    mUnk_620 = push->x;
-    mUnk_624 = push->y;
-    mUnk_628 = push->z;
-    mUnk_61c = (mUnk_62c->mUnk_ac << 9) / 3600;
+    mHitAreaEnabled = 0;
+    mPushVelocityX = push->x;
+    mPushVelocityY = push->y;
+    mPushVelocityZ = push->z;
+    mPushGravity = (mPlayerParams->mUnk_ac << 9) / 3600;
     if (VEC_Mag(push) > 0) {
         SetCharacterHeading(this, FX_Atan2(push->x, push->z));
     }
     SetCharacterTurnEnabled(this, 0);
-    mUnk_610 = mUnk_62c->mUnk_8c;
-    s32 c = mUnk_62c->mUnk_96;
-    mUnk_618 = c;
+    mUpdateHoldTimer = mPlayerParams->mUnk_8c;
+    s32 c = mPlayerParams->mUnk_96;
+    mInvincibleTimer = c;
     if (c > 0) {
-        mUnk_615 = 1;
+        mInvincible = 1;
     } else {
-        mUnk_615 = 0;
+        mInvincible = 0;
     }
 }
 
 void UnkStruct_02007bc4::EnterState49(Vec3 *push) {
-    mUnk_5f0 = 49;
-    mUnk_60a = 0;
+    mState = 49;
+    mStateFrames = 0;
     SetMotion(5);
     ResetStateFields();
-    mUnk_601 = 0;
-    mUnk_620 = push->x;
-    mUnk_624 = push->y;
-    mUnk_628 = push->z;
-    mUnk_61c = (mUnk_62c->mUnk_ac << 9) / 3600;
+    mHitAreaEnabled = 0;
+    mPushVelocityX = push->x;
+    mPushVelocityY = push->y;
+    mPushVelocityZ = push->z;
+    mPushGravity = (mPlayerParams->mUnk_ac << 9) / 3600;
     if (VEC_Mag(push) > 0) {
         SetCharacterHeading(this, FX_Atan2(push->x, push->z));
     }
     SetCharacterTurnEnabled(this, 0);
     func_02004ed4(1);
-    mUnk_610 = mUnk_62c->mUnk_98;
-    s32 c = mUnk_62c->mUnk_a2;
-    mUnk_618 = c;
+    mUpdateHoldTimer = mPlayerParams->mUnk_98;
+    s32 c = mPlayerParams->mUnk_a2;
+    mInvincibleTimer = c;
     if (c > 0) {
-        mUnk_615 = 1;
+        mInvincible = 1;
     } else {
-        mUnk_615 = 0;
+        mInvincible = 0;
     }
 }
 
 void UnkStruct_02007bc4::EnterState50(Vec3 *push) {
-    mUnk_5f0 = 50;
-    mUnk_60a = 0;
+    mState = 50;
+    mStateFrames = 0;
     SetMotion(6);
     ResetStateFields();
-    mUnk_601 = 0;
-    mUnk_620 = push->x;
-    mUnk_624 = push->y;
-    mUnk_628 = push->z;
-    mUnk_61c = (mUnk_62c->mUnk_ac << 9) / 3600;
+    mHitAreaEnabled = 0;
+    mPushVelocityX = push->x;
+    mPushVelocityY = push->y;
+    mPushVelocityZ = push->z;
+    mPushGravity = (mPlayerParams->mUnk_ac << 9) / 3600;
     if (VEC_Mag(push) > 0) {
         SetCharacterHeading(this, FX_Atan2(push->x, push->z));
     }
     SetCharacterTurnEnabled(this, 0);
     func_02004ed4(1);
-    mUnk_610 = 0;
-    mUnk_618 = 60;
-    mUnk_615 = 1;
-    mUnk_616 = 1;
+    mUpdateHoldTimer = 0;
+    mInvincibleTimer = 60;
+    mInvincible = 1;
+    mInvincibleTimerPaused = 1;
 }
 
 void UnkStruct_02007bc4::EnterState51() {
-    mUnk_5f0 = 51;
-    mUnk_60a = 0;
+    mState = 51;
+    mStateFrames = 0;
     SetMotion(1);
     ResetStateFields();
-    mUnk_601 = 0;
-    mUnk_600 = 1;
+    mHitAreaEnabled = 0;
+    mTerrainEnabled = 1;
     SetCharacterTurnEnabled(this, 0);
     func_02004ed4(1);
 }
 
 void UnkStruct_02007bc4::EnterState20() {
-    mUnk_5f0 = 20;
-    mUnk_60a = 0;
+    mState = 20;
+    mStateFrames = 0;
     SetMotion(14);
     ResetStateFields();
-    mUnk_601 = 0;
-    mUnk_600 = 1;
+    mHitAreaEnabled = 0;
+    mTerrainEnabled = 1;
 }
 
 void UnkStruct_02007bc4::EnterState21() {
-    mUnk_5f0 = 21;
-    mUnk_60a = 0;
+    mState = 21;
+    mStateFrames = 0;
     SetMotion(15);
     ResetStateFields();
-    mUnk_601 = 0;
-    mUnk_600 = 1;
-    mUnk_3d0 = mUnk_64c;
+    mHitAreaEnabled = 0;
+    mTerrainEnabled = 1;
+    mUnk_3d0 = mRunSpeedMax;
 }
 
 void UnkStruct_02007bc4::EnterState18() {
-    mUnk_5f0 = 18;
-    mUnk_60a = 0;
+    mState = 18;
+    mStateFrames = 0;
     SetMotion(1);
     ResetStateFields();
-    mUnk_601 = 0;
-    mUnk_600 = 1;
+    mHitAreaEnabled = 0;
+    mTerrainEnabled = 1;
 }
 
 void UnkStruct_02007bc4::EnterState19() {
-    mUnk_5f0 = 19;
-    mUnk_60a = 0;
+    mState = 19;
+    mStateFrames = 0;
     SetMotion(12);
     ResetStateFields();
-    mUnk_601 = 0;
-    mUnk_600 = 1;
+    mHitAreaEnabled = 0;
+    mTerrainEnabled = 1;
 }
 
 void UnkStruct_02007bc4::EnterState22() {
     ReleaseRide();
-    mUnk_5f0 = 22;
-    mUnk_60a = 0;
+    mState = 22;
+    mStateFrames = 0;
     SetMotion(7);
     ResetStateFields();
-    mUnk_601 = 0;
-    mUnk_600 = 1;
+    mHitAreaEnabled = 0;
+    mTerrainEnabled = 1;
     Unk02003260A *b = func_02008488();
     if (b != NULL) {
         if (mUnk_75c != 0) {
             b->vfunc_70();
         } else {
-            RemoveMemberCharacter(&gGameData->mParties[mUnk_558], b);
+            RemoveMemberCharacter(&gGameData->mParties[mPartyIndex], b);
         }
     }
     SetupJumpTo(vfunc_130());

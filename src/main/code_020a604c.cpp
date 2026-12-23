@@ -504,14 +504,14 @@ void RemoveInactiveCharacters(Trial *trial) {
     Unk02003260A *next;
     while (character != NULL) {
         next = (Unk02003260A *) character->mUnk_490;
-        if ((character->mUnk_418 & 0x10) == 0 && character->mUnk_4a0 != 3) {
+        if ((character->mCharacterFlags & 0x10) == 0 && character->mUnk_4a0 != 3) {
             if (character->vfunc_90() != 0) {
                 AddRemovedRecord(trial, character, TRUE);
                 trial->mUnk_36c++;
                 trial->mUnk_308++;
                 trial->mUnk_370++;
                 if (trial->mKeepsBestResults != 0 && character->vfunc_44() == 7) {
-                    s32 points = character->mUnk_728 - 1;
+                    s32 points = character->mLandingY - 1;
                     if (points > 0) {
                         if (points > 10) {
                             points = 10;
@@ -544,7 +544,7 @@ void ClearRemovedRecords(Trial *trial) {
 }
 
 void AddRemovedRecord(Trial *trial, Unk02003260A *character, u8 flag) {
-    trial->mRemovedRecords[trial->mRemovedIndex].mUnk_00 = character->vfunc_10();
+    trial->mRemovedRecords[trial->mRemovedIndex].mUnk_00 = character->GetCharacterId();
     trial->mRemovedRecords[trial->mRemovedIndex].mSpeciesNo = character->vfunc_1c();
     trial->mRemovedRecords[trial->mRemovedIndex].mUnk_08 = flag;
     trial->mRemovedIndex++;

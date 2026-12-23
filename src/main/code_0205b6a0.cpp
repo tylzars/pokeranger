@@ -1205,7 +1205,7 @@ void MapSpecialEnemybaseSensor::ApplySensorState(s32 sensor, s32 state) {
                 yakumonoId = SENSOR_YAKUMONO_OFF;
                 anim = 6;
             }
-            if (yakumonoId != object->func_020022a4()) {
+            if (yakumonoId != object->GetCharacterId()) {
                 object = RespawnSensor(object, yakumonoId);
             }
             if (anim != 0) {
@@ -1216,7 +1216,7 @@ void MapSpecialEnemybaseSensor::ApplySensorState(s32 sensor, s32 state) {
     }
 }
 
-s32 Yakumono::func_020022a4() {
+s32 Yakumono::GetCharacterId() {
     return mYakumonoId;
 }
 
@@ -1234,7 +1234,7 @@ void MapSpecialEnemybaseSensor::Update() {
     }
     if (triggered != NULL) {
         if (GetVariable(gMissionState, VARIABLE_ENEMYBASE_SENSOR_STATE) == 0) {
-            if (triggered->func_020022a4() == SENSOR_YAKUMONO_ON) {
+            if (triggered->GetCharacterId() == SENSOR_YAKUMONO_ON) {
                 triggered = RespawnSensor(triggered, SENSOR_YAKUMONO_OFF);
             }
         }
@@ -1278,7 +1278,7 @@ void MapSpecialEnemybaseSensor::Update() {
                     characterId = gEnemybaseSensorTable[sensor].mCharacterId;
                     Yakumono *object = *listHead;
                     while (object != NULL) {
-                        if (characterId == object->mUnk_478 && object->func_020022a4() == SENSOR_YAKUMONO_ON) {
+                        if (characterId == object->mUnk_478 && object->GetCharacterId() == SENSOR_YAKUMONO_ON) {
                             Vec3 *view = object->vfunc_08();
                             s32 deltaX = playerPos.x - view->x;
                             s32 deltaZ = playerZ - view->z;
@@ -1466,7 +1466,7 @@ Pokemon *SpawnOrMoveLaplace(Map *map, Vec3 *position) {
     Pokemon *laplace = NULL;
     Pokemon *object;
     for (object = map->vfunc_10()->mFirst; object != NULL; object = object->mNext) {
-        if (object->func_020022a4() == 90) {
+        if (object->GetCharacterId() == 90) {
             laplace = object;
             break;
         }

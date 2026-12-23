@@ -34,7 +34,7 @@ void Pokemon::EndCapturedState() {
         }
     }
     if (IsSpecies230To235() != 0 && b >= 100) {
-        int c = func_020022a4();
+        int c = GetCharacterId();
         if (c == 231 || c == 233 || c == 235) {
             mUnk_00->vfunc_51();
             SetState(115);

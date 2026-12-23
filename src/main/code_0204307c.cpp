@@ -187,7 +187,7 @@ void Pokemon::ApplyPokemonFlags(u32 flags) {
 }
 
 int Pokemon::GetSpeciesIdWrapper() {
-    return func_020022a4();
+    return GetCharacterId();
 }
 
 s32 Pokemon::IsCapturableNow() {
@@ -304,7 +304,7 @@ void Pokemon::SetCaptureCount(s32 loopCount, s32 loopCharacterCount) {
         }
         mOrbitEffectCount--;
         if (mOrbitEffectCount == 0) {
-            if (func_020022a4() == 0x8c) {
+            if (GetCharacterId() == 0x8c) {
                 mSpeciesTimer = 1;
                 SetPokemonSpecies(this, 0x8d);
             }
@@ -337,7 +337,7 @@ void Pokemon::ReactToLineBreak() {
     if (mCaptureCount == 0) {
         return;
     }
-    switch (func_020022a4()) {
+    switch (GetCharacterId()) {
         case 8:
             if (mState == 0x5f) {
                 return;
@@ -533,7 +533,7 @@ void Pokemon::RequestLineHitReaction() {
         case 0x62:
             return;
     }
-    if (func_020022a4() == 0xdb) {
+    if (GetCharacterId() == 0xdb) {
         if (vfunc_08()->y == 0) {
             return;
         }
@@ -659,7 +659,7 @@ int Pokemon::StartFollowerJumpSpin(Unk02003260A *target) {
 
 int Pokemon::DismissFollower(s32 unused) {
     if (mKind == 1) {
-        RemovePartyCharacter(func_020022f4(), this);
+        RemovePartyCharacter(GetCharacterPartyIndex(), this);
         SetCollisionEnabled(0);
         SetState(0x1f);
         return TRUE;
@@ -744,7 +744,7 @@ void Pokemon::RequestOtherKind2Leave() {
     Pokemon *other;
     for (other = mList->mFirst; other != NULL; other = other->mNext) {
         if (other != this && (other->mCharacterFlags & 0x10) != 0 && other->mKind == 2) {
-            if (func_020022a4() == 0x52) {
+            if (GetCharacterId() == 0x52) {
                 SetPokemonSpecies(this, 0x51);
             }
             other->mLeaveRequested = 1;
@@ -763,7 +763,7 @@ int Pokemon::StartRiseAwayState(Unk02003260A *target) {
 int Pokemon::SetState76Step2(Unk02003260A *target) {
     if (mState == 0x4c && mStep == 1) {
         SetCharacterHandle((CharacterHandle *) &mOtherObject, target);
-        mTarget = GetMapRecordOrCenter(&mUnk_00, func_020022e4());
+        mTarget = GetMapRecordOrCenter(&mUnk_00, GetSpawnId());
         mUnk_06 = 0;
         if (mAnimData10 != 0) {
             SetAnimation(10);

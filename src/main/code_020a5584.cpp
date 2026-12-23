@@ -312,8 +312,8 @@ void ScriptControlRandomWalk::func_v2(Unk02003260A *ownerAddress) {
         u32 span;
         mPickTimer = RandomBelow(&gMapMgr->mUnk_04, 0x12c) + 0x12c;
         range = 0x4000;
-        if (character->vfunc_08() == 2) {
-            s32 i = character->vfunc_10();
+        if (character->GetCharacterKind() == 2) {
+            s32 i = character->GetCharacterId();
             Unk020f18b4B *table = gMissionData->mLoadedData;
             Unk02003260M *record;
             if (table != NULL) {

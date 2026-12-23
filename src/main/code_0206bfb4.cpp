@@ -71,8 +71,8 @@ void DrawEffect(EffectControl *effect, s32 tint) {
     ownerRef.mSerial = effect->mUnk_350;
     owner = IsCharacterHandleValid(ownerRefPtr) != 0 ? ownerRefPtr->mCharacter : 0;
     if (owner != 0) {
-        if ((u32) (owner->vfunc_08() - 3) <= 1) {
-            ownerNumber = owner->vfunc_10();
+        if ((u32) (owner->GetCharacterKind() - 3) <= 1) {
+            ownerNumber = owner->GetCharacterId();
             if (ownerNumber == 30 || ownerNumber == 31 || ownerNumber == 178) {
                 if (effect->mUnk_2b6 == 101 && (owner->mUnk_8c & 0x200) != 0) {
                     return;

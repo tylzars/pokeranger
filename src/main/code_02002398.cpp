@@ -15,10 +15,10 @@ void func_020026c0(CharacterMgr *mgr, s32 marked) {
     Unk02003260A *character = mgr->mUnk_1c;
     while (character != NULL) {
         if (marked != 0) {
-            character->mUnk_418 &= 0xfffffc1f;
-            character->mUnk_418 |= 0x100;
+            character->mCharacterFlags &= 0xfffffc1f;
+            character->mCharacterFlags |= 0x100;
         } else {
-            character->mUnk_418 &= 0xfffffeff;
+            character->mCharacterFlags &= 0xfffffeff;
         }
         character = character->mUnk_37c;
     }
@@ -27,10 +27,10 @@ void func_020026c0(CharacterMgr *mgr, s32 marked) {
 void func_0200267c(CharacterMgr *mgr) {
     Unk02003260A *character = mgr->mUnk_1c;
     while (character != NULL) {
-        character->mUnk_418 &= ~0x20;
-        character->mUnk_418 &= ~0x40;
-        character->mUnk_418 &= ~0x80;
-        character->mUnk_418 &= 0xfffffeff;
+        character->mCharacterFlags &= ~0x20;
+        character->mCharacterFlags &= ~0x40;
+        character->mCharacterFlags &= ~0x80;
+        character->mCharacterFlags &= 0xfffffeff;
         character = character->mUnk_37c;
     }
 }
@@ -84,7 +84,7 @@ s32 Character::vfunc_6() {
 }
 
 Vec3 *Character::vfunc_08() {
-    return &mUnk_384;
+    return &mPos;
 }
 
 s32 GetDefaultCollisionScale() {
@@ -109,7 +109,7 @@ void TPTargetCharacter::func_v2(s32 a) {
     mTouchOwner = a;
 }
 
-s32 Character::func_02002524() {
+s32 Character::IsBusy() {
     return 0;
 }
 
@@ -149,27 +149,27 @@ s32 Character::func_020024d0(s32 a) {
     return 0;
 }
 
-s32 Character::func_020024cc(Character *a) {
+s32 Character::EndStateHold(Character *a) {
     return 0;
 }
 
-s32 Character::func_020024c8(Character *a) {
+s32 Character::EndStateHoldAndRemove(Character *a) {
     return 0;
 }
 
-s32 Character::func_020024c4() {
+s32 Character::StopAndEnterState14() {
     return 0;
 }
 
-s32 Character::func_020024c0() {
+s32 Character::HoldInState13() {
     return 0;
 }
 
-s32 Character::func_020024bc(s32 a) {
+s32 Character::RequestSpawnMapChange(s32 a) {
     return 0;
 }
 
-s32 Character::func_020024b8(s32 a, s32 b) {
+s32 Character::StopAndEnterState11(s32 a, s32 b) {
     return 0;
 }
 
@@ -182,23 +182,23 @@ void Character::func_020024b0() {}
 void Character::func_020024ac(HitArea *a) {}
 
 s32 Character::func_020024a0() {
-    return mUnk_3cc;
+    return mCharacterHeading;
 }
 
 void Character::func_02002494(s32 heading) {
-    mUnk_3cc = heading;
+    mCharacterHeading = heading;
 }
 
 void Character::func_02002474(Vec3 *position) {
-    mUnk_384.x = position->x;
-    mUnk_384.y = position->y;
-    mUnk_384.z = position->z;
+    mPos.x = position->x;
+    mPos.y = position->y;
+    mPos.z = position->z;
 }
 
-void Character::func_02002458(s32 posX, s32 posY, s32 posZ) {
-    mUnk_384.x = posX;
-    mUnk_384.y = posY;
-    mUnk_384.z = posZ;
+void Character::SetPositionCoords(s32 posX, s32 posY, s32 posZ) {
+    mPos.x = posX;
+    mPos.y = posY;
+    mPos.z = posZ;
 }
 
 Vec3 Character::func_02002434() {
@@ -241,7 +241,7 @@ void Character::func_02002404() {}
 
 void Character::func_02002400() {}
 
-ObjDescEntry **Character::func_020023fc() {
+ObjDescEntry **Character::GetObjDescs() {
     return NULL;
 }
 

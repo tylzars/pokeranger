@@ -36,7 +36,7 @@ s32 FindPokemonIndex(CharacterMgr *mgr, u32 characterId) {
         for (j = 0; j < mgr->mUnk_04; j++) {
             character = &characters[j];
             if (character->mUnk_04 != 0) {
-                if (character->vfunc_08() == 3 || character->vfunc_08() == 4) {
+                if (character->GetCharacterKind() == 3 || character->GetCharacterKind() == 4) {
                     if (tag == character->mUnk_478) {
                         return FindOrAddCharacterHandle(mgr, character);
                     }
@@ -58,8 +58,8 @@ s32 FindPokemonIndex(CharacterMgr *mgr, u32 characterId) {
         for (j = 0; j < mgr->mUnk_04; j++) {
             character = &characters[j];
             if (character->mUnk_04 != 0) {
-                if (character->vfunc_08() == 3 || character->vfunc_08() == 4) {
-                    if (characterId == character->vfunc_10()) {
+                if (character->GetCharacterKind() == 3 || character->GetCharacterKind() == 4) {
+                    if (characterId == character->GetCharacterId()) {
                         return FindOrAddCharacterHandle(mgr, character);
                     }
                 }

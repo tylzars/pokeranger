@@ -6,90 +6,90 @@
 // Per-frame passes over the characters of a list.
 void UpdateMapCharacters(CharacterHandle *list) {
     Unk02003260A *character;
-    for (character = list->mCharacter; character != NULL; character = character->mUnk_484) {
+    for (character = list->mCharacter; character != NULL; character = character->mNextCharacter) {
         character->vfunc_ac();
     }
-    for (character = list->mCharacter; character != NULL; character = character->mUnk_484) {
+    for (character = list->mCharacter; character != NULL; character = character->mNextCharacter) {
         ((UnkStruct_02007bc4 *) character)->CollideWithHitAreas();
     }
-    for (character = list->mCharacter; character != NULL; character = character->mUnk_484) {
+    for (character = list->mCharacter; character != NULL; character = character->mNextCharacter) {
         character->vfunc_108();
     }
 }
 
 void MoveMapCharacters(CharacterHandle *list) {
     Unk02003260A *character;
-    for (character = list->mCharacter; character != NULL; character = character->mUnk_484) {
+    for (character = list->mCharacter; character != NULL; character = character->mNextCharacter) {
         character->vfunc_10c();
     }
 }
 
 void UpdateMapCharactersAfterMove(CharacterHandle *list) {
     Unk02003260A *character;
-    for (character = list->mCharacter; character != NULL; character = character->mUnk_484) {
+    for (character = list->mCharacter; character != NULL; character = character->mNextCharacter) {
         UpdateCharacterAfterMove(character);
     }
 }
 
 void AnimateMapCharacters(CharacterHandle *list) {
     Unk02003260A *character;
-    for (character = list->mCharacter; character != NULL; character = character->mUnk_484) {
+    for (character = list->mCharacter; character != NULL; character = character->mNextCharacter) {
         character->vfunc_114();
     }
 }
 
 void DrawMapCharacters(CharacterHandle *list) {
     Unk02003260A *character;
-    for (character = list->mCharacter; character != NULL; character = character->mUnk_484) {
+    for (character = list->mCharacter; character != NULL; character = character->mNextCharacter) {
         character->vfunc_118();
     }
 }
 
 void DrawMapCharacterShadows(CharacterHandle *list) {
     Unk02003260A *character;
-    for (character = list->mCharacter; character != NULL; character = character->mUnk_484) {
+    for (character = list->mCharacter; character != NULL; character = character->mNextCharacter) {
         DrawCharacterShadow(character);
     }
 }
 
-ObjDescEntry **Player::func_020023fc() {
-    return mUnk_574;
+ObjDescEntry **Player::GetObjDescs() {
+    return mObjDescs;
 }
 
-void Player::func_02002458(s32 a, s32 b, s32 c) {
-    Vec3 v;
-    v.x = a;
-    v.y = b;
-    v.z = c;
-    func_02002474(&v);
+void Player::SetPositionCoords(s32 x, s32 y, s32 z) {
+    Vec3 position;
+    position.x = x;
+    position.y = y;
+    position.z = z;
+    func_02002474(&position);
 }
 
-void Player::func_020022f8(s32 a) {
-    if (mUnk_48c != 1) {
-        mUnk_558 = a;
+void Player::SetCharacterPartyIndex(s32 partyIndex) {
+    if (mKind != 1) {
+        mPartyIndex = partyIndex;
     }
 }
 
-s32 Player::func_020022f4() {
-    return mUnk_558;
+s32 Player::GetCharacterPartyIndex() {
+    return mPartyIndex;
 }
 
 s32 Player::func_020022f0() {
     return 0;
 }
 
-s32 Player::func_020022e4() {
-    return mUnk_48c == 2 ? mUnk_560 : -1;
+s32 Player::GetSpawnId() {
+    return mKind == 2 ? mSpawnId : -1;
 }
 
 s32 Player::func_020022cc() {
     return 0;
 }
 
-s32 Player::func_020022a4() {
-    return mUnk_48c == 1 ? (s32) mUnk_554 : mUnk_55a;
+s32 Player::GetCharacterId() {
+    return mKind == 1 ? (s32) mPlayerIdOrData : mCharacterId;
 }
 
-s32 Player::func_02002290() {
-    return mUnk_48c == 1 ? 1 : 2;
+s32 Player::GetCharacterKind() {
+    return mKind == 1 ? 1 : 2;
 }

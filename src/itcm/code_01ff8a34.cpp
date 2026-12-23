@@ -47,13 +47,13 @@ void DrawCharacterShadow(Unk02003260A *character) {
     if (ShouldSkipUpdate((UnkStruct_02007bc4 *) character) != 0) {
         return;
     }
-    if ((character->mUnk_418 & 0xe000) != 0) {
+    if ((character->mCharacterFlags & 0xe000) != 0) {
         return;
     }
     position.z = 0;
     position.y = 0;
     position.x = 0;
-    if (character->mUnk_5f0 == 7) {
+    if (character->mState == 7) {
         if (((UnkStruct_02007bc4 *) character)->FindFreeSpotBelow(&freePos) != 0) {
             freePosCopy = freePos;
             CopyVec(&position, &freePosCopy);
@@ -65,9 +65,9 @@ void DrawCharacterShadow(Unk02003260A *character) {
     } else {
         ownPos = *character->vfunc_130();
         CopyVec(&position, &ownPos);
-        offset.x = character->mUnk_670;
+        offset.x = character->mDrawOffsetX;
         offset.y = character->mUnk_674;
-        offset.z = character->mUnk_678;
+        offset.z = character->mDrawOffsetZ;
         AddToVec(&position, &offset);
         position.y = 0;
     }
@@ -105,23 +105,23 @@ Vec3 ComputeCharacterNextPos(Unk02003260A *character) {
     Unk02003260P *mapParam;
 
     position = *character->vfunc_130();
-    speed = character->mUnk_66c;
-    velocity = character->mUnk_650;
+    speed = character->mMoveSpeed;
+    velocity = character->mVelocity;
     if (VEC_Mag(&velocity) > 0) {
         ResizeVec(&velocity, speed);
     }
-    if (character->mUnk_750 == 4) {
-        mapParam = (character->mUnk_2f8)->mUnk_1a68;
+    if (character->mRideKind == 4) {
+        mapParam = (character->mMap)->mUnk_1a68;
         mapParamFlag = mapParam != NULL ? mapParam->mUnk_16 != 0 : FALSE;
         if (mapParamFlag != 0) {
-            camera = gModeMgr->vfunc_94(character->mUnk_558);
-            if (character->mUnk_7fc == 0) {
-                Vec3Result firstViewPos = GetCameraLookAtInMap(camera, character->mUnk_2f8);
-                character->mUnk_7f0 = firstViewPos.x;
-                character->mUnk_7f4 = firstViewPos.y;
-                character->mUnk_7f8 = firstViewPos.z;
+            camera = gModeMgr->vfunc_94(character->mPartyIndex);
+            if (character->mCameraLookAtSet == 0) {
+                Vec3Result firstViewPos = GetCameraLookAtInMap(camera, character->mMap);
+                character->mCameraLookAtX = firstViewPos.x;
+                character->mCameraLookAtY = firstViewPos.y;
+                character->mCameraLookAtZ = firstViewPos.z;
             }
-            Vec3Result viewPos = GetCameraLookAtInMap(camera, character->mUnk_2f8);
+            Vec3Result viewPos = GetCameraLookAtInMap(camera, character->mMap);
             velocity.z = 0;
             velocity.y = 0;
             velocity.x = 0;
@@ -132,25 +132,25 @@ Vec3 ComputeCharacterNextPos(Unk02003260A *character) {
             Vec3Result cameraTargetResult = GetCameraLookAt(camera);
             cameraTarget = cameraTargetResult;
             CopyVec(&position, &cameraTarget);
-            character->mUnk_7f0 = pointX;
-            character->mUnk_7f4 = pointY;
-            character->mUnk_7f8 = pointZ;
-            character->mUnk_7fc = 1;
+            character->mCameraLookAtX = pointX;
+            character->mCameraLookAtY = pointY;
+            character->mCameraLookAtZ = pointZ;
+            character->mCameraLookAtSet = 1;
         }
     }
-    if ((character->mUnk_464 == 0 || (character->mUnk_418 & 0x40000) != 0) && character->mUnk_48c == 1) {
-        Vec3Result flowPush = GetFlowPushAt(&character->mUnk_2fc, character->vfunc_130(), character->mUnk_600);
+    if ((character->mControl == 0 || (character->mCharacterFlags & 0x40000) != 0) && character->mKind == 1) {
+        Vec3Result flowPush = GetFlowPushAt(&character->mProbe, character->vfunc_130(), character->mTerrainEnabled);
         push = flowPush;
         pushLength = VEC_Mag(&push);
         flowLocked = PROBE_FLAG_OFF;
         onFlow = PROBE_FLAG_OFF;
         if (pushLength > 0) {
-            if (GetCharacterFlowCollisionBitsAt(&character->mUnk_2fc, &position) & MAP_ATTR_FLOW) {
+            if (GetCharacterFlowCollisionBitsAt(&character->mProbe, &position) & MAP_ATTR_FLOW) {
                 onFlow = PROBE_FLAG_ON;
             }
         }
         if (onFlow != 0) {
-            if (IsFlowLockedAt(&character->mUnk_2fc, &position) != 0) {
+            if (IsFlowLockedAt(&character->mProbe, &position) != 0) {
                 flowLocked = PROBE_FLAG_ON;
             }
         }
@@ -187,18 +187,18 @@ Vec3 ComputeCharacterNextPos(Unk02003260A *character) {
         }
     }
     AddToVec(&position, &velocity);
-    position.y = position.y + character->mUnk_65c;
+    position.y = position.y + character->mVerticalVelocity;
     if (position.y < 0) {
         position.y = 0;
     }
-    if (character->mUnk_2f8 != NULL) {
-        const Vec3 &mapOrigin = GetMapOrigin(&character->mUnk_2f8);
+    if (character->mMap != NULL) {
+        const Vec3 &mapOrigin = GetMapOrigin(&character->mMap);
         pointX = mapOrigin.x;
         MapHeightValue originY = (MapHeightValue) mapOrigin.y;
         pointZ = mapOrigin.z;
         Vec3 corner;
         Vec3 mapSize;
-        mapSize = GetMapSize(&character->mUnk_2f8);
+        mapSize = GetMapSize(&character->mMap);
         corner.x = pointX;
         corner.y = originY;
         corner.z = pointZ;

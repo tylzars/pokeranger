@@ -66,7 +66,7 @@ void Pokemon::UpdateSpawnPairState(Vec3 *velocity) {
             if (mStateTimer == 0) {
                 func_02002474(&PickWanderPoint(this));
                 for (i = 0; i < 2; i++) {
-                    species = func_020022a4();
+                    species = GetCharacterId();
                     if (species == 142) {
                         species = 143;
                     }
@@ -248,7 +248,7 @@ void Pokemon::UpdateTransformState(Vec3 *velocity) {
             if (IsAnimEnding(&mAnim, mData) != 0) {
                 if (IsCharacterHandleValid(&mOtherObject) != 0) {
                     SetPokemonSpecies(
-                        this, (IsCharacterHandleValid(&mOtherObject) != 0 ? mOtherObject : NULL)->func_020022a4());
+                        this, (IsCharacterHandleValid(&mOtherObject) != 0 ? mOtherObject : NULL)->GetCharacterId());
                     SetAnimation(0);
                     mUnk_633 = 1;
                     time = mNoActionTimer;
@@ -585,7 +585,7 @@ void Pokemon::UpdateNewSpeciesState(Vec3 *velocity) {
         case 2:
             if (mStateTimer == 0) {
                 SetMoveAnimation();
-                species = func_020022a4();
+                species = GetCharacterId();
                 if (mStateValue == 0) {
                     switch (species) {
                         case 229:
@@ -635,7 +635,7 @@ void Pokemon::UpdateNewSpeciesState(Vec3 *velocity) {
         case 3:
             if (mStateTimer == 0) {
                 mSpeciesTimerExpired = 0;
-                if (func_020022a4() == 229) {
+                if (GetCharacterId() == 229) {
                     mSpeciesTimer = MapRandomBelow(60) + 600;
                 } else {
                     mSpeciesTimer = MapRandomBelow(120) + 1320;
@@ -696,7 +696,7 @@ void Pokemon::UpdateRandomEffectState(Vec3 *velocity) {
                     }
                 }
                 mUnk_6f2 = choice;
-                if (func_020022a4() == 7) {
+                if (GetCharacterId() == 7) {
                     mSpeciesTimer = MapRandomBelow(60) + 600;
                     switch (choice) {
                         case 0:
@@ -710,7 +710,7 @@ void Pokemon::UpdateRandomEffectState(Vec3 *velocity) {
                             break;
                     }
                 } else {
-                    if (func_020022a4() == 8) {
+                    if (GetCharacterId() == 8) {
                         mSpeciesTimer = MapRandomBelow(60) + 3600;
                     } else {
                         mSpeciesTimer = MapRandomBelow(120) + 840;
@@ -818,7 +818,7 @@ void Pokemon::UpdateAimedEffectState(Vec3 *velocity) {
             func_020426a4();
             direction = GetAngleVector(mHeading);
             Vec3 facingPos = GetFacingPointPosition(GetFacing());
-            if (func_020022a4() == 141) {
+            if (GetCharacterId() == 141) {
                 switch (MapRandomBelow(3)) {
                     case 0:
                         effectId = 403;
@@ -851,7 +851,7 @@ void Pokemon::UpdateAimedEffectState(Vec3 *velocity) {
             break;
         case 1:
             if (IsAnimEnding(&mAnim, mData) != 0) {
-                if (func_020022a4() == 141) {
+                if (GetCharacterId() == 141) {
                     mSpeciesTimer = 420;
                 } else {
                     mSpeciesTimer = 480;

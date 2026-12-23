@@ -2767,7 +2767,7 @@ void func_0208b920(MenuMiniMapBase *a) {
         SetObjAnim(a->mUnk_58b4[0], ((0x388c - GetPlayerCharacter(gGameData->mParties)->vfunc_138()) / 0xc91 & 7) + 5);
         SetObjParked(a->mUnk_58b4[0], func_02003e48(GetPlayerCharacter(gGameData->mParties)) == 0);
         n = 0;
-        o = GetPlayerCharacter(gGameData->mParties)->mUnk_2f8;
+        o = GetPlayerCharacter(gGameData->mParties)->mMap;
         m = o->mUnk_0360;
         for (i = 1; i < m; i++) {
             if (func_020502bc(o, i) != 0) {

@@ -79,7 +79,7 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
             if (IsCaptureRollWon() != 0) {
                 mCaptureSucceeded = 1;
                 c = 120;
-                if (func_020022a4() == 139) {
+                if (GetCharacterId() == 139) {
                     RequestOtherKind2Leave();
                 }
             }
@@ -296,7 +296,7 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
         }
         case 60:
             SetAnimation(0);
-            d = func_020022a4();
+            d = GetCharacterId();
             if (d != 8) {
                 if (d == 207) {
                     SetPokemonSpecies(this, 206);

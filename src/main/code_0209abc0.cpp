@@ -63,7 +63,7 @@ MessageWindow *ShowCharacterMessage(u8 kind, s32 speakerId, s32 textId) {
     Unk02003260A *speaker = FindCharacter(gCharacterMgr, speakerId);
     MessageWindow *window = SetupMessageWindow(kind);
     if (speaker != NULL) {
-        if (speaker->vfunc_08() == 3 || speaker->vfunc_08() == 4) {
+        if (speaker->GetCharacterKind() == 3 || speaker->GetCharacterKind() == 4) {
             window->func_02099bd8(2);
         } else if (speaker->vfunc_24() == 0) {
             window->func_02099bd8(0);

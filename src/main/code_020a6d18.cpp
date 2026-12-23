@@ -443,7 +443,7 @@ BOOL UpdateTrialConditions(Trial *trial) {
             case 12:
                 count = 0;
                 for (yakumono = trial->mMap->mUnk_19a0; yakumono != NULL; yakumono = yakumono->mNext) {
-                    indexOrSpecies = yakumono->func_020022a4();
+                    indexOrSpecies = yakumono->GetCharacterId();
                     if (indexOrSpecies == GetSpeciesOrPartnerSpecies(trial, condition->mCommand.mArg1)) {
                         count++;
                     }
