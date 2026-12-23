@@ -100,8 +100,7 @@
 <rect class="todo gap" x="192.1" y="271.3" width="44.3" height="53.6" stroke-width="2"/>
 <rect class="linked" x="192.1" y="272.3" width="44.32" height="51.6"/>
 <rect class="todo gap" x="192.1" y="324.9" width="44.3" height="28.1" stroke-width="2"/>
-<rect class="linked" x="192.1" y="325.9" width="44.10" height="26.1"/>
-<rect class="matched" x="236.2" y="325.9" width="0.22" height="26.1"/>
+<rect class="linked" x="192.1" y="325.9" width="44.32" height="26.1"/>
 <rect class="todo gap" x="192.1" y="353.0" width="44.3" height="49.0" stroke-width="2"/>
 <rect class="linked" x="192.1" y="354.0" width="43.02" height="47.0"/>
 <rect class="matched" x="235.1" y="354.0" width="1.30" height="47.0"/>
