@@ -329,42 +329,42 @@ SaveRequest *SaveFileMgr::FindSaveRequest() {
 }
 
 u32 GetTouchSubstituteKeyMask(Unk02001af4 *a) {
-    if (gGameData->mUnk_0001 == 1) {
+    if (gGameData->mKeyLayout == 1) {
         return 1;
     }
     return 0;
 }
 
 s32 GetTouchOrKeyMask(Unk02001af4 *a) {
-    if (gGameData->mUnk_0001 == 1) {
+    if (gGameData->mKeyLayout == 1) {
         return 0x4001;
     }
     return 0x4000;
 }
 
 s32 GetUpKeyMask(Unk02001af4 *a) {
-    if (gGameData->mUnk_0001 == 1) {
+    if (gGameData->mKeyLayout == 1) {
         return 0x40;
     }
     return 0x400;
 }
 
 s32 GetDownKeyMask(Unk02001af4 *a) {
-    if (gGameData->mUnk_0001 == 1) {
+    if (gGameData->mKeyLayout == 1) {
         return 0x80;
     }
     return 2;
 }
 
 s32 GetLeftKeyMask(Unk02001af4 *a) {
-    if (gGameData->mUnk_0001 == 1) {
+    if (gGameData->mKeyLayout == 1) {
         return 0x20;
     }
     return 0x800;
 }
 
 s32 GetRightKeyMask(Unk02001af4 *a) {
-    if (gGameData->mUnk_0001 == 1) {
+    if (gGameData->mKeyLayout == 1) {
         return 0x10;
     }
     return 1;
@@ -375,7 +375,7 @@ u32 GetBit3KeyMask(Unk02001af4 *a) {
 }
 
 s32 func_02001afc(Unk02001af4 *a) {
-    if (gGameData->mUnk_0001 == 1) {
+    if (gGameData->mKeyLayout == 1) {
         return 0xc00;
     }
     return 0x50;

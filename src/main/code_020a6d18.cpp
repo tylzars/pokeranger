@@ -186,7 +186,8 @@ s32 PickTrialSpawns(Trial *trial, u16 variant, s32 spawnId, TrialSpawnPick *pick
     // 236 is the partner's species, other ids below 1000 are one species, from 1000 on a weighted group
     if (spawnId == 236) {
         for (i = 0; i < count; i++) {
-            picks[i].mSpecies = func_020194f4(gGameData->mPlayerRecords + gGameData->mUnk_56e6[trial->mPlayerIndex]);
+            picks[i].mSpecies =
+                func_020194f4(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[trial->mPlayerIndex]);
             picks[i].mUnk_04 = 0;
             picks[i].mUnk_08 = 0;
         }

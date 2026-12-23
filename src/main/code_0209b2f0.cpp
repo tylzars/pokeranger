@@ -274,17 +274,22 @@ s32 ScriptThread::func_0209c824(s32 b) {
 s32 ScriptThread::func_0209c508(s32) {
     switch (mUnk_34[mStackTop--]) {
         case 0:
-            mUnk_34[++mStackTop] = func_020190bc(gGameData->mPlayerRecords + gGameData->mUnk_56e6[mPartyIndex]);
+            mUnk_34[++mStackTop] =
+                func_020190bc(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex]);
             break;
         case 1: {
             s32 k = mStackTop;
             mStackTop--;
             mUnk_34[++mStackTop] =
-                gGameData->mPlayerRecords[gGameData->mUnk_56e6[mPartyIndex]].mUnk_610[mUnk_34[k]] != 0 ? 1 : 0;
+                gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[mPartyIndex]].mTrialClearFlags[mUnk_34[k]] !=
+                        0
+                    ? 1
+                    : 0;
             break;
         }
         case 2:
-            mUnk_34[++mStackTop] = func_020190ac(gGameData->mPlayerRecords + gGameData->mUnk_56e6[mPartyIndex]);
+            mUnk_34[++mStackTop] =
+                func_020190ac(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex]);
             break;
         case 4:
             mUnk_34[++mStackTop] = data_020f18c8->vfunc_65(mPartyIndex);
@@ -514,7 +519,8 @@ s32 ScriptThread::func_0209c094(s32) {
             mUnk_34[++mStackTop] = i;
             break;
         case 1: {
-            s32 r4 = CountObtainedItemsOfKind(gGameData->mPlayerRecords + gGameData->mUnk_56e6[mPartyIndex], 3);
+            s32 r4 =
+                CountObtainedItemsOfKind(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex], 3);
             for (i = 0x200015; i < 0x200033; i++) {
                 if (GetVariable(gMissionState, i) == 2) {
                     r4++;
@@ -638,7 +644,7 @@ s32 ScriptThread::func_0209bc7c(s32) {
                 mUnk_34[++mStackTop] = 0;
                 break;
             case 11:
-                if (func_02015c08(&gGameData->mParties[mPartyIndex]) == 0) {
+                if (AreFollowerControlsDone(&gGameData->mParties[mPartyIndex]) == 0) {
                     return 1;
                 }
                 mUnk_34[++mStackTop] = 0;

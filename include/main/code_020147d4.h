@@ -2,6 +2,11 @@
 
 #include "types.h"
 #include "main/code_020148d4.h"
+// bits of the game's unlock flags
+#define UNLOCK_FLAG_RENGER_NET 1
+#define UNLOCK_FLAG_PASSWORD 2
+// number of delivery mission slots
+#define DELIVERY_MISSION_COUNT 7
 
 struct Unk02003260L;
 
@@ -12,4 +17,4 @@ typedef struct PlayerData {
     /* 0c */ Unk02003260L *mPlayerParams;
 } PlayerData;
 
-PlayerData *LoadPlayerData(PlayerData *a);
+PlayerData *LoadPlayerData(PlayerData *data);

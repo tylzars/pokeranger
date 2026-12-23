@@ -547,7 +547,7 @@ u16 *ExpandMessageTags(MessageArgs *args, u16 *source, u16 *dest) {
                     inTag = 0;
                     break;
                 case MESSAGE_TAG_NAME:
-                    entry = gGameData->mPlayerRecords + gGameData->mUnk_56e6[0];
+                    entry = gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0];
                     dest = ExpandMessageTags(args, &entry->mName, dest);
                     break;
                 case MESSAGE_TAG_POKEMON_1:

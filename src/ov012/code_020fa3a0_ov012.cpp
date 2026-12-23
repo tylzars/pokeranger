@@ -254,7 +254,7 @@ FactoryBase *ModeCheckSystem::func_v118() {
             break;
         }
         case CHECK_STATE_READ_DATA1:
-            gGameData->mUnk_7440 = 0;
+            gGameData->mSaveDataLoaded = 0;
             mSaveResult = ReadSaveFile(gSaveFileMgr, &mSaveData1, 0x30d4, 1);
             switch (mSaveResult) {
                 case 0:
@@ -279,7 +279,7 @@ FactoryBase *ModeCheckSystem::func_v118() {
             switch (mSaveResult) {
                 case 0:
                     ApplySaveData(gGameData, &mSaveData1);
-                    gGameData->mUnk_7440 = 1;
+                    gGameData->mSaveDataLoaded = 1;
                     mState = CHECK_STATE_LEAVE;
                     break;
                 case 3:

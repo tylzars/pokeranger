@@ -1481,7 +1481,7 @@ void func_0204f5b4(Map *a) {
 
 s32 func_0204f568(s32 a) {
     GameData *g = gGameData;
-    u16 t = g->mPlayerRecords[g->mUnk_56e6[a]].mUnk_9ee;
+    u16 t = g->mPlayerRecords[g->mPlayerRecordIndices[a]].mUnk_9ee;
     return CountPokemonTowardLimit(&g->mParties[a]) - t;
 }
 
@@ -1530,7 +1530,7 @@ MapSnatch::MapSnatch(Unk0204efa8A *a)
         func_0204fad4(this, 1, 0, 0xffff);
     }
     if (a->mUnk_2c == 0) {
-        s32 h = gGameData->mPlayerRecords[gGameData->mUnk_56e6[a->mUnk_14]].mUnk_9e8;
+        s32 h = gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[a->mUnk_14]].mLineLengthLimit;
         mUnk_19e8 = func_0204ea54(this);
         mUnk_19e8->mUnk_1010 = h;
         mUnk_19e8->mUnk_4da8 = a->mUnk_24;
@@ -2596,7 +2596,7 @@ s32 func_0204ccf4() {
 }
 
 static inline PlayerRecord *func_0204ac68_inline(s16 a) {
-    return gGameData->mPlayerRecords + gGameData->mUnk_56e6[a];
+    return gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[a];
 }
 
 s32 MapSnatch::vfunc_2() {
@@ -4113,20 +4113,20 @@ s32 MapSnatch::vfunc_81(Pokemon *a) {
         s32 t = a->GetGrantedExperience();
         PlayerRecord *q;
         u32 c;
-        AddExperience(&gGameData->mPlayerRecords[gGameData->mUnk_56e6[mUnk_1af0]], t);
+        AddExperience(&gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[mUnk_1af0]], t);
         mUnk_1b98 += t;
-        q = &gGameData->mPlayerRecords[gGameData->mUnk_56e6[mUnk_1af0]];
+        q = &gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[mUnk_1af0]];
         {
             u16 h = q->mLevel;
             if (h == GetLevelCap(q)) {
                 return 0;
             }
         }
-        c = GetNextLevelExperience(&gGameData->mPlayerRecords[gGameData->mUnk_56e6[mUnk_1af0]]);
+        c = GetNextLevelExperience(&gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[mUnk_1af0]]);
         if (c == 0) {
             return 0;
         }
-        if (gGameData->mPlayerRecords[gGameData->mUnk_56e6[mUnk_1af0]].mExperience >= c) {
+        if (gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[mUnk_1af0]].mExperience >= c) {
             r = 1;
         }
     }
@@ -4715,7 +4715,7 @@ s32 func_0204790c(MapMgr *a, s32 b, s32 c) {
 }
 
 void func_02047900(MapMgr *a, SaveData *b) {
-    b->mUnk_0cb8 = a->mUnk_04.mValue;
+    b->mMapRandomValue = a->mUnk_04.mValue;
 }
 
 Map *func_02047814(MapMgr *a, Unk0204efa8A *b, Unk020519ccB *c) {

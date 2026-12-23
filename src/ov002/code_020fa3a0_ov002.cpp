@@ -364,17 +364,17 @@ void ModeField::func_v98(SaveData *b) {
         v = d->mScenarioList[i].mUnk_24;
     }
     if (v > 0) {
-        b->mUnk_0004 = v;
-        b->mUnk_0008 = 0;
+        b->mScenarioNameId = v;
+        b->mMapNameId = 0;
     } else {
-        b->mUnk_0004 = 0;
-        b->mUnk_0008 = p->mUnk_1c->mUnk_1a68->mUnk_04;
+        b->mScenarioNameId = 0;
+        b->mMapNameId = p->mUnk_1c->mUnk_1a68->mUnk_04;
     }
-    b->mUnk_150c.mUnk_00 = 1;
-    b->mUnk_150c.mUnk_04 = mUnk_b980;
-    b->mUnk_150c.mUnk_08 = mUnk_b984;
-    b->mUnk_150c.mUnk_0c = mUnk_b988;
-    b->mUnk_150c.mUnk_01 = mUnk_b99a;
+    b->mSoundSeqs.mIsWritten = 1;
+    b->mSoundSeqs.mSoundSeqId = mUnk_b980;
+    b->mSoundSeqs.mBaseSoundSeqId = mUnk_b984;
+    b->mSoundSeqs.mOverrideSoundSeqId = mUnk_b988;
+    b->mSoundSeqs.mUnk_01 = mUnk_b99a;
     mUnk_bfa4[0]->func_ov002_021067f8((Unk020519ccB *) b);
     if (mUnk_00d0 != 0) {
         SaveMissionState(mUnk_00d0, b);
@@ -392,10 +392,10 @@ void ModeField::func_v2(s32 b, s32 c) {
     s.mUnk_0d = 0;
     s.mUnk_0c = 0;
     p = gGameData;
-    p->mUnk_741c = b;
-    p->mUnk_7420 = c;
-    p->mUnk_7424 = s.mUnk_08;
-    p->mUnk_7428 = s.mUnk_0c;
+    p->mNextMissionId = b;
+    p->mNextMissionInfoIndex = c;
+    p->mNextMapId = s.mUnk_08;
+    p->mNextIsFreeMode = s.mUnk_0c;
     p->mUnk_7429 = s.mUnk_0d;
     mUnk_bf90 = 1;
 }
@@ -434,11 +434,11 @@ void ModeField::func_v3() {
     n = gGameData->mLocalPlayerIndex;
     mUnk_b988 = -0x10000;
     func_ov002_0210b7a8(n);
-    q = &gGameData->mPlayerRecords[gGameData->mUnk_56e6[n]];
+    q = &gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[n]];
     if (v > 0x1000) {
         q->mMissionRecords[v - 0x1000].mUnk_00 = 5;
         if (v > 0x1000) {
-            q->mMissionRecords[v - 0x1000].mUnk_01 = 1;
+            q->mMissionRecords[v - 0x1000].mIsCompleted = 1;
             SetProgressVariable(q);
         }
         SetProgressVariable(q);
@@ -476,11 +476,11 @@ void ModeField::func_v6() {
         v = 0;
     }
     if (v >= DELIVERY_MISSION_FIRST_ID && v <= DELIVERY_MISSION_LAST_ID) {
-        q = func_ov002_0210b5e0_inline(gGameData->mUnk_56e6[n]);
+        q = func_ov002_0210b5e0_inline(gGameData->mPlayerRecordIndices[n]);
         if (v > 0x1000) {
             q->mMissionRecords[v - 0x1000].mUnk_00 = 5;
             if (v > 0x1000) {
-                q->mMissionRecords[v - 0x1000].mUnk_01 = 1;
+                q->mMissionRecords[v - 0x1000].mIsCompleted = 1;
                 SetProgressVariable(q);
             }
             SetProgressVariable(q);
@@ -618,7 +618,7 @@ void func_ov002_0210b2c0() {
     s32 n = gGameData->mPlayerCount;
     s32 i;
     for (i = 0; i < n; i++) {
-        func_02018280(&gGameData->mParties[i]);
+        DetachPartyFromSpawns(&gGameData->mParties[i]);
     }
 }
 
@@ -736,7 +736,7 @@ FactoryBase *ModeField::func_v118() {
         MissionState *p;
         r4 = GetSaveData(gGameData);
         g = gGameData;
-        g->mPlayerRecords[g->mUnk_56e6[g->mLocalPlayerIndex]].mVariables[202] = 0;
+        g->mPlayerRecords[g->mPlayerRecordIndices[g->mLocalPlayerIndex]].mVariables[202] = 0;
         p = mUnk_00d0;
         if (p != 0) {
             if (p != 0) {
@@ -750,12 +750,12 @@ FactoryBase *ModeField::func_v118() {
         FreeAllReleasedVramRefs(gTextureVramMgr);
         func_ov002_0210b2c0();
         r6 = 0;
-        if (r4->mUnk_150c.mUnk_00 != 0) {
-            mUnk_b980 = r4->mUnk_150c.mUnk_raw[1];
-            mUnk_b984 = r4->mUnk_150c.mUnk_raw[2];
-            mUnk_b988 = r4->mUnk_150c.mUnk_raw[3];
+        if (r4->mSoundSeqs.mIsWritten != 0) {
+            mUnk_b980 = r4->mSoundSeqs.mUnk_raw[1];
+            mUnk_b984 = r4->mSoundSeqs.mUnk_raw[2];
+            mUnk_b988 = r4->mSoundSeqs.mUnk_raw[3];
             r6 = 1;
-            mUnk_b99a = r4->mUnk_150c.mUnk_01;
+            mUnk_b99a = r4->mSoundSeqs.mUnk_01;
         }
         func_ov002_0210b598();
         func_ov002_0210b7a8(gGameData->mLocalPlayerIndex);
@@ -779,7 +779,7 @@ FactoryBase *ModeField::func_v118() {
             mUnk_00d0 = p;
             CopyInMapObjectRecords(&mUnk_00e4, r4);
             func_ov002_0210b55c(r4);
-            if (r4->mUnk_150c.mUnk_00 != 0) {
+            if (r4->mSoundSeqs.mIsWritten != 0) {
                 UnkStruct_02007bc4 *q = GetPlayerCharacter(&gGameData->mParties[gGameData->mLocalPlayerIndex]);
                 if (q != 0) {
                     func_02012c50(q);
@@ -830,7 +830,7 @@ FactoryBase *ModeField::func_v118() {
         GameData *g;
         func_ov002_0210b7a8(gGameData->mLocalPlayerIndex);
         g = gGameData;
-        g->mPlayerRecords[g->mUnk_56e6[g->mLocalPlayerIndex]].mVariables[202] = 1;
+        g->mPlayerRecords[g->mPlayerRecordIndices[g->mLocalPlayerIndex]].mVariables[202] = 1;
         p = mUnk_00d0;
         if (p != 0) {
             if (p != 0) {
@@ -911,7 +911,7 @@ FactoryBase *ModeField::func_v118() {
         } else if (s == 100) {
             DeleteDeliveryMission((MissionData *) gMissionData);
             mUnk_b9ac = ::operator new(0x260c);
-            func_0201579c(gGameData, (GameData *) mUnk_b9ac);
+            BuildCommonData(gGameData, (GameData *) mUnk_b9ac);
             DC_FlushRange(mUnk_b9ac, 0x260c);
             if (WriteSaveFile(gSaveFileMgr, mUnk_b9ac, 0x260c, 0, 0) == 0) {
                 mUnk_b9a7 = 160;
@@ -996,7 +996,7 @@ FactoryBase *ModeField::func_v118() {
         func_02098b48(&mUnk_b320);
         func_02096e24(&mUnk_7ce0);
     }
-    func_02018260(gGameData->mParties);
+    UpdatePartyAndPlayFrames(gGameData->mParties);
     return 0;
 }
 
@@ -1279,21 +1279,21 @@ s32 ModeField::func_ov002_02109f14(s32 b, Unk020346f0D *c, Unk02108820B *d) {
         }
         if (x == 0) {
             if (d == 0 && u == 0) {
-                if (IsPriorityAllowed(*this, *(&gGameData->mUnk_56e8 + p->mUnk_0c), 5) != 0 && s == 0) {
+                if (IsPriorityAllowed(*this, *(&gGameData->mPlayerInputIndices + p->mUnk_0c), 5) != 0 && s == 0) {
                     w = gMapMgr;
                     if (w->mUnk_6f18 != 0) {
                         f = func_ov002_02109f14_inlineF(w);
                         if (f != 0) {
                             Vec3 v4 = func_ov002_02109f14_inlineE(f, c);
                             if (func_0201bc7c(gMissionState, b, f, &v4) != 0) {
-                                UpdateInputStateEmpty(&gInputMgr->mUnk_8c[*(&gGameData->mUnk_56e8 + b)]);
+                                UpdateInputStateEmpty(&gInputMgr->mUnk_8c[*(&gGameData->mPlayerInputIndices + b)]);
                                 t = 1;
                             }
                         }
                     }
                 }
             }
-            if (IsPriorityAllowed(*this, *(&gGameData->mUnk_56e8 + p->mUnk_0c), 5) != 0) {
+            if (IsPriorityAllowed(*this, *(&gGameData->mPlayerInputIndices + p->mUnk_0c), 5) != 0) {
                 p->func_ov002_02108e14(0);
             }
             g3 = 0;
@@ -1380,7 +1380,7 @@ s32 ModeField::func_ov002_02109f14(s32 b, Unk020346f0D *c, Unk02108820B *d) {
                 }
                 t = 1;
             }
-            UpdateInputStateEmpty(&gInputMgr->mUnk_8c[*(&gGameData->mUnk_56e8 + b)]);
+            UpdateInputStateEmpty(&gInputMgr->mUnk_8c[*(&gGameData->mPlayerInputIndices + b)]);
         }
         if (IsCharacterHandleValid(&p->mUnk_43c) != 0) {
             y = p->mUnk_43c.mCharacter;
@@ -1427,7 +1427,7 @@ s32 ModeField::func_ov002_02109f14(s32 b, Unk020346f0D *c, Unk02108820B *d) {
     }
     if (r != 0) {
         p->mUnk_0e = 1;
-        UpdateInputStateEmpty(&gInputMgr->mUnk_8c[*(&gGameData->mUnk_56e8 + b)]);
+        UpdateInputStateEmpty(&gInputMgr->mUnk_8c[*(&gGameData->mPlayerInputIndices + b)]);
     }
     return r | (t != 0 ? 2 : 0);
 }
@@ -1569,7 +1569,7 @@ s32 ModeField::func_ov002_021098f0(s32 b, Unk02108820B *c) {
             if (x->vfunc_08() == 4) {
                 g2 = 0;
                 if (func_ov002_021098f0_inlineB(x) == 0) {
-                    TPTargetMgr::mPlayerStates[*(&gGameData->mUnk_56e8 + b)].mUnk_03 = 1;
+                    TPTargetMgr::mPlayerStates[*(&gGameData->mPlayerInputIndices + b)].mUnk_03 = 1;
                     x = 0;
                     g1 = 0;
                     g3 = 0;
@@ -1687,7 +1687,7 @@ s32 ModeField::func_ov002_021098f0(s32 b, Unk02108820B *c) {
             SetCharacterHandle(&p->mUnk_444, g4);
         }
         SetCharacterKindOutline(&p->mUnk_444, 1);
-        w = *(&gGameData->mUnk_56e8 + p->mUnk_0c);
+        w = *(&gGameData->mPlayerInputIndices + p->mUnk_0c);
         if (IsCharacterHandleValid(&p->mUnk_444) != 0 || h != 0) {
             vfunc_3(w, 1);
             SetCharacterOrangeOutline(&p->mUnk_44c, 1);
@@ -1771,7 +1771,7 @@ s32 ModeField::func_ov002_02109684(s32 b, Unk02108820B *c) {
                     p1 = y;
                     p2 = 0;
                 } else if ((IsCharacterHandleValid(&o->mUnk_444) ? o->mUnk_444.mCharacter : 0) == y) {
-                    SetDragLocked((gGameData->mUnk_56e6 + 1)[o->mUnk_0c], 1);
+                    SetDragLocked((gGameData->mPlayerRecordIndices + 1)[o->mUnk_0c], 1);
                     r = 1;
                 }
             } else {
@@ -1965,7 +1965,7 @@ s32 ModeField::OnTouchPressed(s32 b, Unk020346f0D *c, TPTarget *d0) {
     i = r;
     n = e->mPlayerCount;
     for (; i < n; i++) {
-        if (b == (e->mUnk_56e6 + 1)[i]) {
+        if (b == (e->mPlayerRecordIndices + 1)[i]) {
             goto found;
         }
     }
@@ -1988,7 +1988,7 @@ found:
         }
     }
     if (r & 1) {
-        UpdateInputStateEmpty(&gInputMgr->mUnk_8c[(gGameData->mUnk_56e6 + 1)[i]]);
+        UpdateInputStateEmpty(&gInputMgr->mUnk_8c[(gGameData->mPlayerRecordIndices + 1)[i]]);
     }
     return r;
 }
@@ -2004,7 +2004,7 @@ s32 ModeField::OnTouchDown(s32 b, TPTarget *c0) {
     i = r;
     n = d->mPlayerCount;
     for (; i < n; i++) {
-        if (b == (d->mUnk_56e6 + 1)[i]) {
+        if (b == (d->mPlayerRecordIndices + 1)[i]) {
             goto found;
         }
     }
@@ -2024,7 +2024,7 @@ found:
             r = func_ov002_02109314(i, c);
         }
         if (IsCharacterHandleValid(&o->mUnk_43c) != 0) {
-            UpdateInputStateEmpty(&gInputMgr->mUnk_8c[(gGameData->mUnk_56e6 + 1)[i]]);
+            UpdateInputStateEmpty(&gInputMgr->mUnk_8c[(gGameData->mPlayerRecordIndices + 1)[i]]);
         }
     }
     return r;
@@ -2041,7 +2041,7 @@ s32 ModeField::OnTouchReleased(s32 b, TPTarget *c0) {
     i = r;
     n = d->mPlayerCount;
     for (; i < n; i++) {
-        if (b == (d->mUnk_56e6 + 1)[i]) {
+        if (b == (d->mPlayerRecordIndices + 1)[i]) {
             goto found;
         }
     }
@@ -2276,7 +2276,7 @@ void func_ov002_021088dc(s32 a) {
 
 s32 func_ov002_02108898(s32 a) {
     GameData *d = gGameData;
-    s32 t = d->mPlayerRecords[d->mUnk_56e6[a]].mUnk_9ee;
+    s32 t = d->mPlayerRecords[d->mPlayerRecordIndices[a]].mUnk_9ee;
     return CountPokemonTowardLimit(&d->mParties[a]) - t;
 }
 
@@ -2858,7 +2858,7 @@ found:
     r.mUnk_14 = 0;
     r.mUnk_18 = 0;
     r.mUnk_1c = 0;
-    if (gGameData->mPlayerRecords[gGameData->mUnk_56e6[r.mPartyIndex]].mPlayerKind == 0) {
+    if (gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[r.mPartyIndex]].mPlayerKind == 0) {
         r.mUnk_24 = 0;
     } else {
         r.mUnk_24 = 1;
@@ -3134,7 +3134,7 @@ s32 ModeField::func_v37(s32 a) {
 
 s32 ModeField::func_v38(s32 a, Pokemon *b) {
     if (a == gGameData->mLocalPlayerIndex) {
-        if (IsItemObtained(&gGameData->mPlayerRecords[gGameData->mUnk_56e6[a]], 12) != 0 && b != 0) {
+        if (IsItemObtained(&gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[a]], 12) != 0 && b != 0) {
             s32 f0 = 0;
             s32 f1 = 0;
             s32 f2 = 0;
@@ -3152,20 +3152,20 @@ s32 ModeField::func_v38(s32 a, Pokemon *b) {
                     f0 = 1;
                     x = b->func_020022bc();
                     y = b->func_020022d0();
-                    func_020192c0(&gGameData->mPlayerRecords[gGameData->mUnk_56e6[a]], y);
+                    func_020192c0(&gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[a]], y);
                 }
             } else if (t == 4) {
                 if (b->func_020024ec() != 255) {
                     f2 = 1;
                     x = b->func_020022bc();
                     y = b->func_020022d0();
-                    func_020192c0(&gGameData->mPlayerRecords[gGameData->mUnk_56e6[a]], y);
+                    func_020192c0(&gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[a]], y);
                 }
             } else if (t == 5) {
                 f3 = 1;
                 x = b->func_020022bc();
                 y = b->func_020022d0();
-                func_02019214(&gGameData->mPlayerRecords[gGameData->mUnk_56e6[a]], y);
+                func_02019214(&gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[a]], y);
             }
             if (x != 0 && y != 0) {
                 if (f0 != 0) {
@@ -3302,7 +3302,7 @@ s32 ModeField::func_v88(s32 a, u32 b) {
 
 void ModeField::func_ov002_02107048(u8 b, s32 c) {
     if (func_ov002_02106fc8(b) == 0) {
-        SetItemObtained(&gGameData->mPlayerRecords[gGameData->mUnk_56e6[b]], 12);
+        SetItemObtained(&gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[b]], 12);
         if (GetPlayerCharacter(&gGameData->mParties[b]) != 0) {
             if (c != 0) {
                 func_v113(11, 0, 0, 0);
@@ -3327,7 +3327,7 @@ void ModeField::func_ov002_02107020(u8 b) {
 
 s32 ModeField::func_ov002_02106fc8(u8 b) {
     if (mUnk_bfa4[b] != 0) {
-        if (IsItemObtained(&gGameData->mPlayerRecords[gGameData->mUnk_56e6[b]], 12) != 0) {
+        if (IsItemObtained(&gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[b]], 12) != 0) {
             return func_02070920(mUnk_bfa8);
         }
     }
@@ -3419,7 +3419,7 @@ void ModeField::func_ov002_02106d2c() {
     } else {
         t = 0;
     }
-    if (IsItemObtained(&g->mPlayerRecords[g->mUnk_56e6[i]], 12) == 0) {
+    if (IsItemObtained(&g->mPlayerRecords[g->mPlayerRecordIndices[i]], 12) == 0) {
         t = 1;
     }
     if (mUnk_b99c != 0) {
@@ -3632,7 +3632,7 @@ void func_ov002_021065e0(Unk020fb90c *a, Unk020519ccB *b) {
     a->func_ov002_02106d04(0);
     func_02047c6c(gMapMgr, a->mUnk_0c, a->mUnk_1c, 0);
     a->mUnk_00->func_ov002_0210727c(a->mUnk_0c, a->mUnk_1c);
-    SetDragEnabled(*a->mUnk_00, (&gGameData->mUnk_56e8)[a->mUnk_0c], 1);
+    SetDragEnabled(*a->mUnk_00, (&gGameData->mPlayerInputIndices)[a->mUnk_0c], 1);
     a->func_ov002_02106748(b);
     a->mUnk_04 = 1;
     a->mUnk_08 = 90;
@@ -3701,7 +3701,7 @@ void Unk020fb90c::func_ov002_021063cc() {
         mUnk_00->func_v92(0, 0);
         func_0204ff28(mUnk_1cC, 0x7fff, 10);
         mUnk_00->func_ov002_021080ac(0, 0);
-        mUnk_00->func_v0((&gGameData->mUnk_56e8)[mUnk_0c], 1);
+        mUnk_00->func_v0((&gGameData->mPlayerInputIndices)[mUnk_0c], 1);
         func_ov002_020fe4a4(1);
         data_020f18c8->mUnk_08.func_0201e754();
         data_020f18c8->mUnk_08.func_0201e590(3);
@@ -3762,7 +3762,7 @@ void Unk020fb90c::func_ov002_02106240() {
                 }
             }
         }
-        SetHp(&gGameData->mPlayerRecords[gGameData->mUnk_56e6[mUnk_0c]], data_020f4724->mUnk_204);
+        SetHp(&gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[mUnk_0c]], data_020f4724->mUnk_204);
     }
 }
 
@@ -3775,7 +3775,7 @@ GameData *func_ov002_02106230() {
 }
 
 PlayerRecord *func_ov002_02106210(GameData *a, s32 b) {
-    return &a->mPlayerRecords[a->mUnk_56e6[b]];
+    return &a->mPlayerRecords[a->mPlayerRecordIndices[b]];
 }
 
 InputMgr *func_ov002_02106204() {
@@ -3783,7 +3783,7 @@ InputMgr *func_ov002_02106204() {
 }
 
 u16 func_ov002_021061f4(GameData *a, s32 b) {
-    return (&a->mUnk_56e8)[b];
+    return (&a->mPlayerInputIndices)[b];
 }
 
 Party *func_ov002_021061e8(GameData *a) {
@@ -3988,11 +3988,11 @@ inline void func_ov002_021001a4_inline2(Unk02001af4 *a, s32 b) {
 }
 
 inline s32 func_ov002_021001a4_inline3(const PlayerRecord *p) {
-    return p->mUnk_9e2;
+    return p->mReviveCount;
 }
 
 inline PlayerRecord *func_ov002_021001a4_inline4(GameData *p, s32 i) {
-    return &p->mPlayerRecords[p->mUnk_56e6[i]];
+    return &p->mPlayerRecords[p->mPlayerRecordIndices[i]];
 }
 
 inline Unk02003260P *func_ov002_021001a4_inline5(MapMgr *a, s32 b) {
@@ -4025,7 +4025,7 @@ inline Unk020f4fbcB *func_ov002_021001a4_inline9(Unk020f4fbc *a, s32 b) {
 }
 
 inline void func_ov002_021001a4_inline10(PlayerRecord *a, s32 b, s32 c) {
-    a->mUnk_610[b] = c;
+    a->mTrialClearFlags[b] = c;
 }
 
 inline void func_ov002_021001a4_inline11(MenuMgr *a, s32 b) {
@@ -4145,7 +4145,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
         a->mUnk_619 = 0;
         a->func_ov002_02108e14(0);
         a->mUnk_00->func_ov002_021080ac(1, 1);
-        a->mUnk_00->func_v0((&gGameData->mUnk_56e8)[a->mUnk_0c], 0);
+        a->mUnk_00->func_v0((&gGameData->mPlayerInputIndices)[a->mUnk_0c], 0);
         a->func_ov002_020fe4a4(0);
         a->mUnk_11 = 0;
         a->mUnk_10 = a->mUnk_11;
@@ -4162,7 +4162,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             if (a->func_ov002_020fe5a0() != 0) {
                 a->mUnk_00->func_v83(a->mUnk_00->func_v87(), 0);
             }
-            a->mUnk_00->func_v0(((&gGameData->mUnk_56e8)[a->mUnk_0c]), 1);
+            a->mUnk_00->func_v0(((&gGameData->mPlayerInputIndices)[a->mUnk_0c]), 1);
             a->mUnk_04 = 1;
         case 1:
             if (a->func_ov002_02100084() != 0 || (a->mUnk_00->mUnk_b9a6 & 4) > 0) {
@@ -4192,7 +4192,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             }
             if (a->mUnk_5f0 != 0) {
                 a->mUnk_00->func_ov002_02107f2c(1);
-                a->mUnk_00->func_v0(((&gGameData->mUnk_56e8)[a->mUnk_0c]), 0);
+                a->mUnk_00->func_v0(((&gGameData->mPlayerInputIndices)[a->mUnk_0c]), 0);
                 a->func_ov002_020fe4a4(0);
                 a->func_ov002_02108e14(0);
                 a->mUnk_11 = 0;
@@ -4205,7 +4205,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             }
             if (a->mUnk_5f1 != 0) {
                 a->mUnk_00->func_ov002_02107f2c(1);
-                a->mUnk_00->func_v0(((&gGameData->mUnk_56e8)[a->mUnk_0c]), 0);
+                a->mUnk_00->func_v0(((&gGameData->mPlayerInputIndices)[a->mUnk_0c]), 0);
                 a->func_ov002_020fe4a4(0);
                 a->func_ov002_02108e14(0);
                 a->mUnk_11 = 0;
@@ -4218,7 +4218,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             }
             if (a->mUnk_5ec != 0) {
                 a->mUnk_00->func_ov002_02107f2c(1);
-                a->mUnk_00->func_v0(((&gGameData->mUnk_56e8)[a->mUnk_0c]), 0);
+                a->mUnk_00->func_v0(((&gGameData->mPlayerInputIndices)[a->mUnk_0c]), 0);
                 a->func_ov002_020fe4a4(0);
                 a->func_ov002_02108e14(0);
                 a->mUnk_11 = 0;
@@ -4232,7 +4232,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             }
             if (g != 0 && a->mUnk_c0 > 0) {
                 a->mUnk_00->func_ov002_021080ac(1, 0);
-                a->mUnk_00->func_v0(((&gGameData->mUnk_56e8)[a->mUnk_0c]), 0);
+                a->mUnk_00->func_v0(((&gGameData->mPlayerInputIndices)[a->mUnk_0c]), 0);
                 a->func_ov002_020fe510(0);
                 a->func_ov002_02108e14(0);
                 SetCharacterHandle(&a->mUnk_5f8B, 0);
@@ -4243,7 +4243,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             if (g != 0 && func_ov002_02108898(a->mUnk_0c) > 0) {
                 FadeInMainScreen(a->mUnk_00, 30);
                 a->mUnk_00->func_ov002_02107f2c(1);
-                a->mUnk_00->func_v0(((&gGameData->mUnk_56e8)[a->mUnk_0c]), 0);
+                a->mUnk_00->func_v0(((&gGameData->mPlayerInputIndices)[a->mUnk_0c]), 0);
                 a->func_ov002_020fe4a4(0);
                 a->func_ov002_02108e14(0);
                 a->mUnk_11 = 0;
@@ -4270,7 +4270,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             if (a->mUnk_14 != 0) {
                 a->func_ov002_02108e14(0);
                 a->mUnk_00->func_ov002_02107f2c(1);
-                a->mUnk_00->func_v0(((&gGameData->mUnk_56e8)[a->mUnk_0c]), 0);
+                a->mUnk_00->func_v0(((&gGameData->mPlayerInputIndices)[a->mUnk_0c]), 0);
                 a->func_ov002_020fe4a4(0);
                 a->mUnk_11 = 0;
                 a->mUnk_10 = a->mUnk_11;
@@ -4281,7 +4281,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 a->mUnk_618 = 0;
                 a->mUnk_00->func_ov002_021080ac(1, 1);
                 a->func_ov002_020fb74c();
-                a->mUnk_00->func_v0(((&gGameData->mUnk_56e8)[a->mUnk_0c]), 0);
+                a->mUnk_00->func_v0(((&gGameData->mPlayerInputIndices)[a->mUnk_0c]), 0);
                 a->func_ov002_020fe4a4(0);
                 a->func_ov002_02108e14(0);
                 SetCharacterHandle(&a->mUnk_5f8B, 0);
@@ -4294,7 +4294,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             if (a->mUnk_61a != 0) {
                 a->mUnk_61a = 0;
                 a->mUnk_00->func_ov002_021080ac(1, 1);
-                a->mUnk_00->func_v0(((&gGameData->mUnk_56e8)[a->mUnk_0c]), 0);
+                a->mUnk_00->func_v0(((&gGameData->mPlayerInputIndices)[a->mUnk_0c]), 0);
                 a->func_ov002_020fe4a4(0);
                 a->func_ov002_02108e14(0);
                 SetCharacterHandle(&a->mUnk_5f8B, 0);
@@ -4307,7 +4307,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             if (a->mUnk_61b != 0) {
                 a->mUnk_61b = 0;
                 a->mUnk_00->func_ov002_021080ac(1, 1);
-                a->mUnk_00->func_v0(((&gGameData->mUnk_56e8)[a->mUnk_0c]), 0);
+                a->mUnk_00->func_v0(((&gGameData->mPlayerInputIndices)[a->mUnk_0c]), 0);
                 a->func_ov002_020fe4a4(0);
                 a->func_ov002_02108e14(0);
                 SetCharacterHandle(&a->mUnk_5f8B, 0);
@@ -4322,7 +4322,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 SetCharacterHandle(&a->mUnk_b0B, 0);
                 func_0205e7f0(a->mUnk_1c->mUnk_0364, 1);
                 a->mUnk_00->func_ov002_021080ac(1, 1);
-                a->mUnk_00->func_v0(((&gGameData->mUnk_56e8)[a->mUnk_0c]), 0);
+                a->mUnk_00->func_v0(((&gGameData->mPlayerInputIndices)[a->mUnk_0c]), 0);
                 a->mUnk_00->func_v41(a->mUnk_0c);
                 {
                     UnkStruct_02007bc4 *p = GetPlayerCharacter(func_ov002_021001a4_inline(gGameData, a->mUnk_0c));
@@ -4355,7 +4355,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 SetCharacterHandle(&a->mUnk_b0B, 0);
                 func_0205e7f0(a->mUnk_1c->mUnk_0364, 1);
                 a->mUnk_00->func_ov002_021080ac(1, 1);
-                a->mUnk_00->func_v0(((&gGameData->mUnk_56e8)[a->mUnk_0c]), 0);
+                a->mUnk_00->func_v0(((&gGameData->mPlayerInputIndices)[a->mUnk_0c]), 0);
                 a->mUnk_00->func_v41(a->mUnk_0c);
                 a->mUnk_a8 = 1;
                 a->mUnk_a9 = 1;
@@ -4511,7 +4511,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 a->mUnk_08 = 20;
                 func_0205e7f0(a->mUnk_1c->mUnk_0364, 1);
                 a->mUnk_00->func_ov002_021080ac(1, 1);
-                a->mUnk_00->func_v0(((&gGameData->mUnk_56e8)[a->mUnk_0c]), 0);
+                a->mUnk_00->func_v0(((&gGameData->mPlayerInputIndices)[a->mUnk_0c]), 0);
                 a->mUnk_00->func_v41(a->mUnk_0c);
                 a->mUnk_04 = 44;
                 a->mUnk_11 = 0;
@@ -4526,7 +4526,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 UnkStruct_02007bc4 *p;
                 UnkStruct_02007bc4 *q;
                 a->mUnk_00->func_ov002_021080ac(1, 0);
-                a->mUnk_00->func_v0(((&gGameData->mUnk_56e8)[a->mUnk_0c]), 0);
+                a->mUnk_00->func_v0(((&gGameData->mPlayerInputIndices)[a->mUnk_0c]), 0);
                 a->func_ov002_020fe510(0);
                 p = GetPlayerCharacter(func_ov002_021061dc(func_ov002_021061e8(func_ov002_02106230()), a->mUnk_0c));
                 if (p != 0) {
@@ -4558,7 +4558,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             if (a->mUnk_5f2 != 0) {
                 if (GetMemberCharacter(func_ov002_021001a4_inline(gGameData, a->mUnk_0c), a->mUnk_5f4) != 0) {
                     a->mUnk_00->func_ov002_021080ac(1, 1);
-                    a->mUnk_00->func_v0(((&gGameData->mUnk_56e8)[a->mUnk_0c]), 0);
+                    a->mUnk_00->func_v0(((&gGameData->mPlayerInputIndices)[a->mUnk_0c]), 0);
                     a->func_ov002_020fe510(0);
                     a->func_ov002_02108e14(0);
                     SetCharacterHandle(&a->mUnk_5f8B, 0);
@@ -4600,7 +4600,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                     if (h != 0) {
                         SetCharacterOrangeOutline(&a->mUnk_5f8B, 1);
                         a->mUnk_00->func_ov002_021080ac(1, 1);
-                        a->mUnk_00->func_v0(((&gGameData->mUnk_56e8)[a->mUnk_0c]), 0);
+                        a->mUnk_00->func_v0(((&gGameData->mPlayerInputIndices)[a->mUnk_0c]), 0);
                         a->func_ov002_020fe510(0);
                         a->mUnk_11 = 0;
                         a->mUnk_10 = a->mUnk_11;
@@ -4625,7 +4625,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 }
                 if (h != 0) {
                     a->mUnk_00->func_ov002_02107f2c(1);
-                    a->mUnk_00->func_v0(((&gGameData->mUnk_56e8)[a->mUnk_0c]), 0);
+                    a->mUnk_00->func_v0(((&gGameData->mPlayerInputIndices)[a->mUnk_0c]), 0);
                     func_0204ff28(a->mUnk_1cC, 0x5294, 10);
                     func_ov002_021001a4_inline22(a->mUnk_1c, 2, 10);
                     a->func_ov002_02108e14(0);
@@ -4647,7 +4647,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             }
             if (a->mUnk_588 != -1) {
                 a->mUnk_00->func_ov002_02107f2c(1);
-                a->mUnk_00->func_v0(((&gGameData->mUnk_56e8)[a->mUnk_0c]), 0);
+                a->mUnk_00->func_v0(((&gGameData->mPlayerInputIndices)[a->mUnk_0c]), 0);
                 a->func_ov002_020fe4a4(0);
                 a->mUnk_11 = 0;
                 a->mUnk_10 = a->mUnk_11;
@@ -4659,7 +4659,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             }
             if (a->mUnk_10 != 0 && a->func_ov002_02100084() == 0 && (a->mUnk_0d == 0 || a->mUnk_11 != 0)) {
                 UnkStruct_02007bc4 *p;
-                SetDragEnabled(*a->mUnk_00, ((&gGameData->mUnk_56e8)[a->mUnk_0c]), 0);
+                SetDragEnabled(*a->mUnk_00, ((&gGameData->mPlayerInputIndices)[a->mUnk_0c]), 0);
                 a->func_ov002_020fb854(1);
                 a->func_ov002_02108e14(0);
                 SetCharacterHandle(&a->mUnk_5f8B, 0);
@@ -4702,7 +4702,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             if (a->mUnk_00->mUnk_b9a6 == 0 && a->func_ov002_02100084() == 0 && a->func_ov002_02106558() != 0) {
                 a->func_ov002_02108e14(0);
                 a->mUnk_00->func_ov002_021080ac(1, 1);
-                a->mUnk_00->func_v0(((&gGameData->mUnk_56e8)[a->mUnk_0c]), 0);
+                a->mUnk_00->func_v0(((&gGameData->mPlayerInputIndices)[a->mUnk_0c]), 0);
                 func_ov002_021001a4_inline14(a->mUnk_1c, 1);
                 a->func_ov002_020fe4a4(0);
                 a->mUnk_11 = 0;
@@ -4791,8 +4791,8 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             s32 j = a->mUnk_00->mUnk_bfa8->mUnk_0b4.func_ov002_02106134();
             if (a->mUnk_1ec.mUnk_2a != 0 && h <= 0) {
                 if (func_ov002_021001a4_inline3(func_ov002_021001a4_inline4(gGameData, a->mUnk_0c)) > 0) {
-                    func_02019940(func_ov002_021001a4_inline4(gGameData, a->mUnk_0c),
-                                  func_ov002_021001a4_inline3(func_ov002_021001a4_inline4(gGameData, a->mUnk_0c)) - 1);
+                    SetReviveCount(func_ov002_021001a4_inline4(gGameData, a->mUnk_0c),
+                                   func_ov002_021001a4_inline3(func_ov002_021001a4_inline4(gGameData, a->mUnk_0c)) - 1);
                     h = func_ov002_021001a4_inline4(gGameData, a->mUnk_0c)->mHpMax;
                     func_02070884(a->mUnk_00->mUnk_bfa8, h);
                     func_02070878(a->mUnk_00->mUnk_bfa8, func_ov002_021001a4_inline4(gGameData, a->mUnk_0c)->mHpMax);
@@ -4813,8 +4813,8 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 }
                 a->mUnk_1d8->vfunc_35();
                 if (a->mUnk_00->mUnk_bfa8->mUnk_204 <= 0) {
-                    func_02019940(func_ov002_021001a4_inline4(gGameData, a->mUnk_0c),
-                                  func_ov002_021001a4_inline3(func_ov002_021001a4_inline4(gGameData, a->mUnk_0c)) - 1);
+                    SetReviveCount(func_ov002_021001a4_inline4(gGameData, a->mUnk_0c),
+                                   func_ov002_021001a4_inline3(func_ov002_021001a4_inline4(gGameData, a->mUnk_0c)) - 1);
                     SetHp(func_ov002_021001a4_inline4(gGameData, a->mUnk_0c),
                           func_ov002_021001a4_inline4(gGameData, a->mUnk_0c)->mHpMax);
                 }
@@ -5042,7 +5042,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             a->mUnk_11 = 0;
             a->mUnk_10 = a->mUnk_11;
             func_ov002_021001a4_inline15(&func_ov002_02106204()->mUnk_54);
-            SetDragEnabled(*a->mUnk_00, ((&gGameData->mUnk_56e8)[a->mUnk_0c]), 1);
+            SetDragEnabled(*a->mUnk_00, ((&gGameData->mPlayerInputIndices)[a->mUnk_0c]), 1);
             data_020f18c8->mUnk_08.func_0201e6f0();
             data_020f18c8->mUnk_08.func_0201e584(6);
             data_020f18c8->vfunc_85(0);
@@ -5055,7 +5055,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 if (a->mUnk_608 != 0) {
                     SetHp(func_ov002_021001a4_inline4(gGameData, a->mUnk_0c),
                           func_ov002_021001a4_inline4(gGameData, a->mUnk_0c)->mHpMax);
-                    func_02019940(func_ov002_021001a4_inline4(gGameData, a->mUnk_0c), 1);
+                    SetReviveCount(func_ov002_021001a4_inline4(gGameData, a->mUnk_0c), 1);
                     a->mUnk_60e = 1;
                     data_020f18c8->vfunc_111(a->mUnk_0c, a->mUnk_608, 0);
                     a->mUnk_608 = 0;
@@ -5130,7 +5130,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
         case 43: {
             s32 h;
             s32 i;
-            if (func_02015c08(func_ov002_021001a4_inline(gGameData, a->mUnk_0c)) == 0) {
+            if (AreFollowerControlsDone(func_ov002_021001a4_inline(gGameData, a->mUnk_0c)) == 0) {
                 break;
             }
             RecallFollowers(func_ov002_021001a4_inline(gGameData, a->mUnk_0c), 0);
@@ -5521,7 +5521,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             a->mUnk_ac = 0;
             SetCharacterHandle(&a->mUnk_b0B, 0);
             a->mUnk_00->func_ov002_021080ac(0, 0);
-            a->mUnk_00->func_v0(((&gGameData->mUnk_56e8)[a->mUnk_0c]), 1);
+            a->mUnk_00->func_v0(((&gGameData->mPlayerInputIndices)[a->mUnk_0c]), 1);
             a->func_ov002_020fe510(1);
             a->mUnk_04 = 2;
             break;
@@ -5550,7 +5550,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             }
             CloseMessageWindow(3);
             a->mUnk_00->func_ov002_021080ac(0, 0);
-            a->mUnk_00->func_v0(((&gGameData->mUnk_56e8)[a->mUnk_0c]), 1);
+            a->mUnk_00->func_v0(((&gGameData->mPlayerInputIndices)[a->mUnk_0c]), 1);
             a->func_ov002_020fe510(1);
             a->mUnk_04 = 2;
             break;
@@ -5601,7 +5601,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             }
             CloseMessageWindow(3);
             a->mUnk_00->func_ov002_021080ac(0, 0);
-            a->mUnk_00->func_v0(((&gGameData->mUnk_56e8)[a->mUnk_0c]), 1);
+            a->mUnk_00->func_v0(((&gGameData->mPlayerInputIndices)[a->mUnk_0c]), 1);
             a->func_ov002_020fe510(1);
             a->mUnk_04 = 2;
             break;
@@ -5612,7 +5612,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 break;
             }
             a->mUnk_00->func_ov002_021080ac(0, 0);
-            a->mUnk_00->func_v0(((&gGameData->mUnk_56e8)[a->mUnk_0c]), 1);
+            a->mUnk_00->func_v0(((&gGameData->mPlayerInputIndices)[a->mUnk_0c]), 1);
             a->func_ov002_020fe510(1);
             a->mUnk_04 = 2;
             break;
@@ -5630,7 +5630,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 SetCharacterOrangeOutline(&a->mUnk_5f8B, 0);
                 a->mUnk_00->func_ov002_02106e8c(0);
                 a->mUnk_00->func_ov002_021080ac(0, 0);
-                a->mUnk_00->func_v0(((&gGameData->mUnk_56e8)[a->mUnk_0c]), 1);
+                a->mUnk_00->func_v0(((&gGameData->mPlayerInputIndices)[a->mUnk_0c]), 1);
                 a->func_ov002_020fe510(1);
                 a->mUnk_1c->func_ov002_02106180(0);
                 a->mUnk_1c->func_ov002_02106164(0);
@@ -5835,7 +5835,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             SetCharacterOrangeOutline(&a->mUnk_5f8B, 0);
             a->mUnk_00->func_ov002_02106e8c(0);
             a->mUnk_00->func_ov002_021080ac(0, 0);
-            a->mUnk_00->func_v0(((&gGameData->mUnk_56e8)[a->mUnk_0c]), 1);
+            a->mUnk_00->func_v0(((&gGameData->mPlayerInputIndices)[a->mUnk_0c]), 1);
             a->func_ov002_020fe510(1);
             a->mUnk_1c->func_ov002_02106180(0);
             a->mUnk_1c->func_ov002_02106164(0);
@@ -5923,7 +5923,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             a->mUnk_1c->func_ov002_02106164(0);
             a->mUnk_00->func_ov002_02106e8c(0);
             a->mUnk_00->func_ov002_021080ac(0, 0);
-            a->mUnk_00->func_v0(((&gGameData->mUnk_56e8)[a->mUnk_0c]), 1);
+            a->mUnk_00->func_v0(((&gGameData->mPlayerInputIndices)[a->mUnk_0c]), 1);
             a->func_ov002_020fe510(1);
             SetCharacterHandle(&a->mUnk_5f8B, 0);
             a->mUnk_04 = 2;
@@ -5988,7 +5988,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 func_0204ff28(a->mUnk_1cC, 0x7fff, 10);
                 func_ov002_021001a4_inline22(a->mUnk_1c, 1, 10);
                 a->mUnk_00->func_ov002_02107f2c(0);
-                a->mUnk_00->func_v0(((&gGameData->mUnk_56e8)[a->mUnk_0c]), 1);
+                a->mUnk_00->func_v0(((&gGameData->mPlayerInputIndices)[a->mUnk_0c]), 1);
                 a->func_ov002_020fe4a4(1);
                 if (a->mUnk_634 > 0) {
                     data_020f18c8->vfunc_111(a->mUnk_0c, a->mUnk_634, 0);
@@ -6012,7 +6012,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             func_ov002_021001a4_inline22(a->mUnk_1c, 1, 10);
             a->mUnk_00->func_ov002_02107020(a->mUnk_0c);
             a->mUnk_00->func_ov002_02107f2c(0);
-            a->mUnk_00->func_v0(((&gGameData->mUnk_56e8)[a->mUnk_0c]), 1);
+            a->mUnk_00->func_v0(((&gGameData->mPlayerInputIndices)[a->mUnk_0c]), 1);
             a->func_ov002_020fe4a4(1);
             if (a->mUnk_634 > 0) {
                 data_020f18c8->vfunc_111(a->mUnk_0c, a->mUnk_634, 0);
@@ -6025,7 +6025,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 break;
             }
             a->mUnk_00->func_ov002_02107f2c(0);
-            a->mUnk_00->func_v0(((&gGameData->mUnk_56e8)[a->mUnk_0c]), 1);
+            a->mUnk_00->func_v0(((&gGameData->mPlayerInputIndices)[a->mUnk_0c]), 1);
             a->func_ov002_020fe4a4(1);
             a->mUnk_04 = 2;
             break;
@@ -6041,7 +6041,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             break;
         case 5:
             a->mUnk_00->func_ov002_02107f2c(0);
-            a->mUnk_00->func_v0(((&gGameData->mUnk_56e8)[a->mUnk_0c]), 1);
+            a->mUnk_00->func_v0(((&gGameData->mPlayerInputIndices)[a->mUnk_0c]), 1);
             a->func_ov002_020fe4a4(1);
             if (a->mUnk_634 > 0) {
                 data_020f18c8->vfunc_111(a->mUnk_0c, a->mUnk_634, 0);
@@ -6061,7 +6061,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 break;
             }
             a->mUnk_00->func_ov002_02107f2c(0);
-            a->mUnk_00->func_v0(((&gGameData->mUnk_56e8)[a->mUnk_0c]), 1);
+            a->mUnk_00->func_v0(((&gGameData->mPlayerInputIndices)[a->mUnk_0c]), 1);
             a->func_ov002_020fe4a4(1);
             if (a->mUnk_1d0 != 0) {
                 data_020f18c8->vfunc_111(a->mUnk_0c, a->mUnk_1d0, 0);
@@ -6165,7 +6165,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 break;
             }
             a->mUnk_00->func_ov002_021080ac(0, 0);
-            a->mUnk_00->func_v0(((&gGameData->mUnk_56e8)[a->mUnk_0c]), 1);
+            a->mUnk_00->func_v0(((&gGameData->mPlayerInputIndices)[a->mUnk_0c]), 1);
             a->func_ov002_020fe4ec(1);
             a->mUnk_68 = 0;
             SetCharacterHandle(&a->mUnk_88B, 0);
@@ -6432,7 +6432,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 delete a->mUnk_1e8;
                 a->mUnk_1e8 = 0;
                 a->mUnk_1d4 = 0;
-                a->mUnk_430 = GetPriorityLimit(*a->mUnk_00, ((&gGameData->mUnk_56e8)[a->mUnk_0c]));
+                a->mUnk_430 = GetPriorityLimit(*a->mUnk_00, ((&gGameData->mPlayerInputIndices)[a->mUnk_0c]));
                 a->mUnk_04 = 71;
             } else {
                 if (IsSubScreenFadedOut(a->mUnk_00) != 0) {
@@ -6476,7 +6476,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 a->mUnk_428->mQuitState = QUIT_STATE_REQUESTED;
             }
             g = UpdateTrial(a->mUnk_428);
-            SetPriorityLimit(*a->mUnk_00, ((&gGameData->mUnk_56e8)[a->mUnk_0c]), 7);
+            SetPriorityLimit(*a->mUnk_00, ((&gGameData->mPlayerInputIndices)[a->mUnk_0c]), 7);
             if (a->mUnk_416 != 0) {
                 a->mUnk_418 = a->mUnk_428->mScore;
                 a->mUnk_41c = a->mUnk_428->mUnk_308;
@@ -6560,7 +6560,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 b = 1;
                 break;
             }
-            SetPriorityLimit(*a->mUnk_00, ((&gGameData->mUnk_56e8)[a->mUnk_0c]), a->mUnk_430);
+            SetPriorityLimit(*a->mUnk_00, ((&gGameData->mPlayerInputIndices)[a->mUnk_0c]), a->mUnk_430);
             if (a->mUnk_414 != 0) {
                 func_ov002_021001a4_inline10(func_ov002_02106210(func_ov002_02106230(), a->mUnk_0c),
                                              a->mUnk_3f4.mUnk_04, 1);
@@ -6596,7 +6596,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             a->mUnk_00->func_ov002_02106eb0();
             SetDemoPenEnabled(gInputMgr, 0);
             a->mUnk_3f0 = 0;
-            SetDragEnabled(*a->mUnk_00, ((&gGameData->mUnk_56e8)[a->mUnk_0c]), 1);
+            SetDragEnabled(*a->mUnk_00, ((&gGameData->mPlayerInputIndices)[a->mUnk_0c]), 1);
             func_0201ff94(data_020f18c8, 127);
             data_020f18c8->mUnk_08.func_0201e6f0();
             data_020f18c8->mUnk_08.func_0201e584(6);
@@ -6729,7 +6729,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 func_0204ff28(a->mUnk_1cC, 0x7fff, 10);
                 func_ov002_021001a4_inline22(a->mUnk_1c, 1, 10);
                 a->mUnk_00->func_ov002_02107f2c(0);
-                a->mUnk_00->func_v0(((&gGameData->mUnk_56e8)[a->mUnk_0c]), 1);
+                a->mUnk_00->func_v0(((&gGameData->mPlayerInputIndices)[a->mUnk_0c]), 1);
                 a->func_ov002_020fe4a4(1);
                 a->mUnk_12 = 0;
                 a->mUnk_04 = 2;
@@ -6758,7 +6758,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             SetVariable(gMissionState, 0x1000cc, k);
             data_020f18c8->vfunc_111(a->mUnk_0c, a->mUnk_608, 0);
             a->mUnk_608 = 0;
-            a->mUnk_00->func_v0(((&gGameData->mUnk_56e8)[a->mUnk_0c]), 1);
+            a->mUnk_00->func_v0(((&gGameData->mPlayerInputIndices)[a->mUnk_0c]), 1);
             a->func_ov002_020fe4a4(1);
             a->mUnk_12 = 0;
             a->mUnk_04 = 1;
@@ -6801,7 +6801,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 break;
             }
             a->mUnk_00->func_ov002_021080ac(0, 0);
-            a->mUnk_00->func_v0(((&gGameData->mUnk_56e8)[a->mUnk_0c]), 1);
+            a->mUnk_00->func_v0(((&gGameData->mPlayerInputIndices)[a->mUnk_0c]), 1);
             a->func_ov002_020fe4a4(1);
             a->mUnk_04 = 2;
             break;
@@ -6856,7 +6856,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 break;
             }
             a->mUnk_00->func_ov002_021080ac(0, 0);
-            a->mUnk_00->func_v0(((&gGameData->mUnk_56e8)[a->mUnk_0c]), 1);
+            a->mUnk_00->func_v0(((&gGameData->mPlayerInputIndices)[a->mUnk_0c]), 1);
             a->func_ov002_020fe4a4(1);
             a->mUnk_04 = 2;
             break;
@@ -6909,7 +6909,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 break;
             }
             a->mUnk_00->func_ov002_021080ac(0, 0);
-            a->mUnk_00->func_v0(((&gGameData->mUnk_56e8)[a->mUnk_0c]), 1);
+            a->mUnk_00->func_v0(((&gGameData->mPlayerInputIndices)[a->mUnk_0c]), 1);
             a->func_ov002_020fe4a4(1);
             a->mUnk_04 = 2;
             break;
@@ -6919,7 +6919,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 break;
             }
             a->mUnk_00->func_ov002_021080ac(0, 0);
-            a->mUnk_00->func_v0(((&gGameData->mUnk_56e8)[a->mUnk_0c]), 1);
+            a->mUnk_00->func_v0(((&gGameData->mPlayerInputIndices)[a->mUnk_0c]), 1);
             a->func_ov002_020fe4a4(1);
             a->mUnk_04 = 2;
             break;
@@ -6940,7 +6940,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             a->mUnk_64c = a->mUnk_00->mUnk_b980;
             a->mUnk_00->ModeBase::func_v84(0x31104f, 0);
             a->mUnk_00->func_ov002_021080ac(1, 1);
-            a->mUnk_00->func_v0(((&gGameData->mUnk_56e8)[a->mUnk_0c]), 0);
+            a->mUnk_00->func_v0(((&gGameData->mPlayerInputIndices)[a->mUnk_0c]), 0);
             a->func_ov002_020fe4a4(0);
             p = GetPlayerCharacter(func_ov002_021061dc(func_ov002_021061e8(func_ov002_02106230()), a->mUnk_0c));
             if (p != 0) {
@@ -6957,7 +6957,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             }
             a->mUnk_650 = (GameData *) ::operator new(0x260c);
             a->mUnk_654 = new SaveData;
-            func_0201579c(gGameData, a->mUnk_650);
+            BuildCommonData(gGameData, a->mUnk_650);
             BuildSaveData(gGameData, a->mUnk_654);
             ResetPendingCount(gGameData);
             if (a->mUnk_644 == 0) {
@@ -7016,7 +7016,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 }
                 a->mUnk_00->ModeBase::func_v84(a->mUnk_64c, 120);
                 a->mUnk_00->func_ov002_021080ac(0, 0);
-                a->mUnk_00->func_v0(((&gGameData->mUnk_56e8)[a->mUnk_0c]), 1);
+                a->mUnk_00->func_v0(((&gGameData->mPlayerInputIndices)[a->mUnk_0c]), 1);
                 a->func_ov002_020fe4a4(1);
                 a->mUnk_08 = 0;
                 if (a->mUnk_12 != 0) {
@@ -7117,7 +7117,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 }
                 a->mUnk_650 = (GameData *) ::operator new(0x260c);
                 a->mUnk_654 = new SaveData;
-                func_0201579c(gGameData, a->mUnk_650);
+                BuildCommonData(gGameData, a->mUnk_650);
                 BuildSaveData(gGameData, a->mUnk_654);
                 ResetPendingCount(gGameData);
                 a->mUnk_654B->func_ov002_0210b130(0x101f);
@@ -7138,7 +7138,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
         }
         case 88:
             a->mUnk_00->func_ov002_021080ac(1, 0);
-            a->mUnk_00->func_v0(((&gGameData->mUnk_56e8)[a->mUnk_0c]), 0);
+            a->mUnk_00->func_v0(((&gGameData->mPlayerInputIndices)[a->mUnk_0c]), 0);
             a->func_ov002_020fe4a4(0);
             a->mUnk_08 = 30;
             a->mUnk_04 = 89;
@@ -7152,7 +7152,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             }
             k = (GameData *) ::operator new(0x260c);
             l = new SaveData;
-            func_0201579c(gGameData, k);
+            BuildCommonData(gGameData, k);
             BuildSaveData(gGameData, l);
             SetCommonData(gGameData, k);
             ApplySaveData(gGameData, l);
@@ -7221,7 +7221,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 AddStat(func_ov002_0210614c(), 0x11000013, 1);
                 SetVariable(gMissionState, 0x1000d7, 0);
                 ResetPendingCount(gGameData);
-                func_0201579c(gGameData, a->mUnk_650);
+                BuildCommonData(gGameData, a->mUnk_650);
                 if (ReadSaveFile(gSaveFileMgr, a->mUnk_654, sizeof(SaveData), 1) != 0) {
                     ::operator delete(a->mUnk_650);
                     a->mUnk_650 = 0;
@@ -7340,7 +7340,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 func_ov002_021001a4_inline22(a->mUnk_1c, 1, 20);
                 FadeInMainScreen(a->mUnk_00, 20);
                 a->mUnk_00->func_ov002_02107f2c(0);
-                a->mUnk_00->func_v0(((&gGameData->mUnk_56e8)[a->mUnk_0c]), 1);
+                a->mUnk_00->func_v0(((&gGameData->mPlayerInputIndices)[a->mUnk_0c]), 1);
                 a->func_ov002_020fe4a4(1);
                 a->mUnk_08 = 0;
                 a->mUnk_04 = 2;
@@ -7356,7 +7356,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 a->mUnk_08 = 1;
                 break;
             }
-            if (func_02015c08(func_ov002_021001a4_inline(gGameData, a->mUnk_0c)) == 0) {
+            if (AreFollowerControlsDone(func_ov002_021001a4_inline(gGameData, a->mUnk_0c)) == 0) {
                 break;
             }
             RecallFollowers(func_ov002_021001a4_inline(gGameData, a->mUnk_0c), 0);
@@ -7745,12 +7745,12 @@ void Unk020fb90c::func_ov002_020ff7ec() {
         Unk020f398cC *c = gPokemonDataTable->mEntries[v].mRecord;
         if (c != 0) {
             GameData *d = gGameData;
-            func_020192c0(&d->mPlayerRecords[d->mUnk_56e6[mUnk_0c]], c->mSpeciesNo);
+            func_020192c0(&d->mPlayerRecords[d->mPlayerRecordIndices[mUnk_0c]], c->mSpeciesNo);
         }
     }
     mUnk_34c = 0;
     mUnk_1d4 = 0;
-    func_02070798(mUnk_00->mUnk_bfa8, gGameData->mUnk_0001);
+    func_02070798(mUnk_00->mUnk_bfa8, gGameData->mKeyLayout);
     func_020707e8(mUnk_00->mUnk_bfa8);
     mUnk_00->mUnk_bfa8->mUnk_0b4.mUnk_130 = 3;
     if (mUnk_00->mUnk_bfa8->mUnk_208.mUnk_60 != -1) {
@@ -7795,8 +7795,8 @@ s32 Unk020fb90c::func_ov002_020ff694() {
         for (i = 0; i < n; i++) {
             s32 v = p[i].mUnk_08;
             u32 t = gPokemonDataTable->mEntries[v].mRecord->mSpeciesNo;
-            if (func_02019218(&gGameData->mPlayerRecords[gGameData->mUnk_56e6[mUnk_0c]], t) == 0) {
-                func_02019288(&gGameData->mPlayerRecords[gGameData->mUnk_56e6[mUnk_0c]], t);
+            if (func_02019218(&gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[mUnk_0c]], t) == 0) {
+                func_02019288(&gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[mUnk_0c]], t);
                 mUnk_350[mUnk_34e++] = v;
             }
         }
@@ -8068,7 +8068,7 @@ Map *Unk020fb90c::func_ov002_020fed34() {
     }
     if (mUnk_1ec.mPokemonCount == 0) {
         s.mUnk_2e = 1;
-        s.mUnk_34[0].mUnk_00 = gGameData->mUnk_7470;
+        s.mUnk_34[0].mUnk_00 = gGameData->mDefaultSpecies;
         s.mUnk_34[0].mUnk_04 = 0;
         s.mUnk_34[0].mUnk_08 = 0;
         s.mUnk_34[0].mUnk_0c = 0;
@@ -8358,7 +8358,7 @@ s32 Unk020fb90c::func_ov002_020fe764() {
     mUnk_aa = 0;
     mUnk_608 = 0;
     GameData *d = gGameData;
-    PlayerRecord *p = &d->mPlayerRecords[d->mUnk_56e6[mUnk_0c]];
+    PlayerRecord *p = &d->mPlayerRecords[d->mPlayerRecordIndices[mUnk_0c]];
     SetHp(p, p->mHpMax);
     return 1;
 }
@@ -8693,7 +8693,7 @@ s32 Unk020fb90c::func_ov002_020fdeb4() {
             SetEffectHandle(&w, SpawnEffect(&mUnk_1cC->mUnk_19b0, 0x10c, 0, &t, 0, 0, 0xffff, 0, 0, 6));
         } else if (mUnk_08 == 90) {
             GameData *d = gGameData;
-            PlayerRecord *p = &d->mPlayerRecords[d->mUnk_56e6[mUnk_0c]];
+            PlayerRecord *p = &d->mPlayerRecords[d->mPlayerRecordIndices[mUnk_0c]];
             u16 s = p->mHpMax;
             SetHp(p, s);
             func_02070884(mUnk_00->mUnk_bfa8, s);
@@ -8708,7 +8708,7 @@ s32 Unk020fb90c::func_ov002_020fdeb4() {
             }
         } else {
             GameData *d = gGameData;
-            SetHp(&d->mPlayerRecords[d->mUnk_56e6[mUnk_0c]], data_020f4724->mUnk_204);
+            SetHp(&d->mPlayerRecords[d->mPlayerRecordIndices[mUnk_0c]], data_020f4724->mUnk_204);
             return 0;
         }
     } else if (r4 == 49) {
@@ -9960,7 +9960,7 @@ s32 Unk020fb90c::func_ov002_020fbdac() {
     if (func_ov002_020fff98() == 0) {
         return 0;
     }
-    if (IsPriorityAllowed(*mUnk_00, (&gGameData->mUnk_56e8)[mUnk_0c], 5) == 0) {
+    if (IsPriorityAllowed(*mUnk_00, (&gGameData->mPlayerInputIndices)[mUnk_0c], 5) == 0) {
         return 0;
     }
     if (func_ov002_020fd938() != 0 || mUnk_04 != 1) {
@@ -10049,7 +10049,7 @@ s32 Unk020fb90c::func_ov002_020fbca0() {
 
 s32 Unk020fb90c::func_ov002_020fbc38() {
     if (func_ov002_0210009c() != 0 && mUnk_488 != 0) {
-        if (IsPriorityAllowed(*mUnk_00, (&gGameData->mUnk_56e8)[mUnk_0c], 5) != 0) {
+        if (IsPriorityAllowed(*mUnk_00, (&gGameData->mPlayerInputIndices)[mUnk_0c], 5) != 0) {
             if (func_ov002_020fd938() == 0) {
                 mUnk_488 -= 1;
                 if (mUnk_488 == 0) {
@@ -10100,7 +10100,7 @@ void Unk020fb90c::func_ov002_020fbaf8(s32 b) {
             break;
     }
     func_02070750(data_020f4724);
-    p = &gGameData->mPlayerRecords[gGameData->mUnk_56e6[mUnk_0c]];
+    p = &gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[mUnk_0c]];
     SetHp(p, p->mHpMax);
 }
 
@@ -10413,7 +10413,7 @@ void Unk020fb90c::func_ov002_020fb350() {
     if (gTrialData->mUnk_0c[r6].mUnk_0a != 0) {
         switch (gTrialData->mUnk_0c[r6].mUnk_0a) {
             case 1:
-                if (gGameData->mPlayerRecords[gGameData->mUnk_56e6[mUnk_0c]].mPlayerKind == 0) {
+                if (gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[mUnk_0c]].mPlayerKind == 0) {
                     a.mUnk_00 = 0;
                 } else {
                     a.mUnk_00 = 1;
@@ -10513,7 +10513,7 @@ void Unk020fb90c::func_ov002_020fb14c() {
     u.x = u.x + 0x11000;
     u.z = u.z + 0xc800;
     o->func_02053adc(&u, 0);
-    s32 l = gGameData->mPlayerRecords[gGameData->mUnk_56e6[mUnk_0c]].mUnk_9ee;
+    s32 l = gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[mUnk_0c]].mUnk_9ee;
     mUnk_5e0 = l < CountPokemonTowardLimit(&gGameData->mParties[mUnk_0c]) ? 1 : 0;
 }
 

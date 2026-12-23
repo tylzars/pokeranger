@@ -2472,7 +2472,7 @@ s32 func_0208c744(MenuMiniMapFirst *a, s32 b, s32 c) {
                 return r;
             }
         }
-        if (data_020e50e0 == 1) {
+        if (gMenuKeysEnabled == 1) {
             if (a->mUnk_0870.mUnk_6c == 0) {
                 if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 1) != 0) {
                     return 14;
@@ -2930,7 +2930,7 @@ s32 MenuMiniMapBase::func_v9(s32 a, s32 b) {
             return r;
         }
     }
-    if (data_020e50e0 == 1 && mUnk_592c.mUnk_6c == 0) {
+    if (gMenuKeysEnabled == 1 && mUnk_592c.mUnk_6c == 0) {
         if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 2) != 0) {
             return 32;
         }
@@ -2947,7 +2947,7 @@ s32 func_0208b610(MenuMiniMapBase *a, s32 b, s32 c) {
                 return r;
             }
         }
-        if (data_020e50e0 == 1 && a->mUnk_592c.mUnk_6c == 0) {
+        if (gMenuKeysEnabled == 1 && a->mUnk_592c.mUnk_6c == 0) {
             if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 1) != 0) {
                 return 14;
             }
@@ -3184,7 +3184,7 @@ s32 MenuMiniMapNormal::func_v29(s32 b) {
     } else {
         a1 = 0;
     }
-    if (a1 == func_020194f4(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0])) {
+    if (a1 == func_020194f4(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0])) {
         func_0208c9d4(this, 1);
     }
     for (i = 0; i < mUnk_59ac; i++) {
@@ -3640,7 +3640,7 @@ MenuPlayerSub::~MenuPlayerSub() {
 void func_0208a04c(MenuPlayerSub *a) {
     if (a->mUnk_4514 != 0) {
         if (a->mUnk_4515 == 0) {
-            if (func_02019164(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0]) != 0) {
+            if (func_02019164(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0]) != 0) {
                 SetObjParked(a->mUnk_36b8, 0);
                 a->mUnk_4515 = 1;
             }
@@ -3674,7 +3674,7 @@ void func_02089e3c(MenuPlayerSub *a) {
     InitBg(&a->mUnk_3630, 5, 0x3800, 0x60, 0x800);
     b->mChars->mSize = 0x1600;
     SetupBg(&a->mUnk_3630, b, 5, 0, 0);
-    if (gGameData->mPlayerRecords[gGameData->mUnk_56e6[0]].mPlayerKind == 1) {
+    if (gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mPlayerKind == 1) {
         QueueBgPaletteWrapper(&a->mUnk_3630, 5, b->mPalette->mData + 32, 32);
     }
     OpenCompressibleFile(&f, "menubg/menu_back.dat");
@@ -3724,12 +3724,12 @@ void func_02089abc(MenuPlayerSub *a) {
             SetObjPosition(a->mUnk_368c[i], i * 25 + 15, 180);
         }
     }
-    Unk02089abcA g2 = (Unk02089abcA) gGameData->mPlayerRecords[gGameData->mUnk_56e6[0]].mRank;
+    Unk02089abcA g2 = (Unk02089abcA) gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mRank;
     n = (u16) g2;
     for (i = 0; i < n; i++) {
         SetObjParked(a->mUnk_368c[i], 0);
     }
-    if (gGameData->mPlayerRecords[gGameData->mUnk_56e6[0]].mPlayerKind == 0) {
+    if (gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mPlayerKind == 0) {
         OpenCompressibleFile(&f, "menu/icon_hero.dat");
     } else {
         OpenCompressibleFile(&f, "menu/icon_heroine.dat");
@@ -3743,13 +3743,13 @@ void func_02089abc(MenuPlayerSub *a) {
     SetObjDesc(a->mUnk_36b4, (s32) p, 1, 1);
     func_02029ee4(a->mUnk_36b4, 0);
     SetObjParked(a->mUnk_36b4, 0);
-    if (gGameData->mPlayerRecords[gGameData->mUnk_56e6[0]].mPlayerKind == 0) {
+    if (gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mPlayerKind == 0) {
         SetObjPosition(a->mUnk_36b4, 188, 52);
     } else {
         SetObjPosition(a->mUnk_36b4, 185, 52);
     }
     SetObjReverseParts(a->mUnk_36b4, 1);
-    if (gGameData->mPlayerRecords[gGameData->mUnk_56e6[0]].mPlayerKind == 0) {
+    if (gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mPlayerKind == 0) {
         OpenCompressibleFile(&f, "menu/icon_complete.dat");
     } else {
         OpenCompressibleFile(&f, "menu/icon_complete2.dat");
@@ -3764,7 +3764,7 @@ void func_02089abc(MenuPlayerSub *a) {
     func_02029ee4(a->mUnk_36b8, 1);
     SetObjPosition(a->mUnk_36b8, 234, 46);
     SetObjReverseParts(a->mUnk_36b8, 1);
-    if (func_02019164(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0]) != 0) {
+    if (func_02019164(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0]) != 0) {
         SetObjParked(a->mUnk_36b8, 0);
         a->mUnk_4515 = 1;
     } else {
@@ -3808,7 +3808,7 @@ static inline s32 func_020893d8_inline(CompressibleFile *f) {
 
 void func_020893d8(MenuPlayerSub *a) {
     u16 *r6 = (u16 *) AllocBlock(200);
-    u32 d = gGameData->mUnk_0010;
+    u32 d = gGameData->mRandomPlayerId;
     u32 q = d / 10000;
     u32 m = d % 10000;
     u32 r4;
@@ -3883,7 +3883,7 @@ void func_020893d8(MenuPlayerSub *a) {
     ClearTextBuffer(&a->mUnk_1e04);
     t = GetKindText(gMessageTextMgr, 22, 0xd40023);
     PrintText(&a->mUnk_1e04, t);
-    func_0209026c(0, r6, (u16 *) (gGameData->mPlayerRecords + gGameData->mUnk_56e6[0]) + 1, 1);
+    func_0209026c(0, r6, (u16 *) (gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0]) + 1, 1);
     a->mUnk_1e04.mPenX = 100;
     PrintText(&a->mUnk_1e04, r6);
     DC_FlushRange(a->mUnk_1e04.mPixels, a->mUnk_1e04.mPixelsSize);
@@ -3897,7 +3897,7 @@ void func_020893d8(MenuPlayerSub *a) {
     t = GetKindText(gMessageTextMgr, 22, 0xd4001f);
     PrintText(&a->mUnk_1e04, t);
     a->mUnk_1e04.mPenX = 100;
-    if (func_02018fcc(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0]) == 0x1000) {
+    if (func_02018fcc(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0]) == 0x1000) {
         t = GetKindText(gMessageTextMgr, 22, 0xd40020);
         PrintText(&a->mUnk_1e04, t);
     } else {
@@ -3913,16 +3913,17 @@ void func_020893d8(MenuPlayerSub *a) {
     ClearTextBuffer(&a->mUnk_1e04);
     t = GetKindText(gMessageTextMgr, 22, 0xd40024);
     PrintText(&a->mUnk_1e04, t);
-    func_020900d4(0, r6, gGameData->mPlayerRecords[gGameData->mUnk_56e6[0]].mLevel, 1);
+    func_020900d4(0, r6, gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mLevel, 1);
     a->mUnk_1e04.mPenX = 100;
     PrintText(&a->mUnk_1e04, r6);
     DC_FlushRange(a->mUnk_1e04.mPixels, a->mUnk_1e04.mPixelsSize);
     z = a->mUnk_1e04.mPixelsSize;
     q2 = GetBlockOffset(GetBgCharsBlock(&a->mUnk_3630)) + 0x2580;
     QueueCallThreeArgs(gCallQueue, 0x70, (s32) a->mUnk_1e04.mPixels, q2, z);
-    k = GetLevelExperience(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0]);
-    r4 = ((PlayerRecord *) ((u8 *) gGameData + 0x56ec + gGameData->mUnk_56e6[0] * 0x9f0))->mExperience;
-    l = GetNextLevelExperience((PlayerRecord *) ((u8 *) gGameData + 0x56ec + gGameData->mUnk_56e6[0] * 0x9f0));
+    k = GetLevelExperience(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0]);
+    r4 = ((PlayerRecord *) ((u8 *) gGameData + 0x56ec + gGameData->mPlayerRecordIndices[0] * 0x9f0))->mExperience;
+    l = GetNextLevelExperience(
+        (PlayerRecord *) ((u8 *) gGameData + 0x56ec + gGameData->mPlayerRecordIndices[0] * 0x9f0));
     if (l != 0) {
         if (r4 >= k) {
             r4 -= k;
@@ -3945,7 +3946,7 @@ void func_020893d8(MenuPlayerSub *a) {
     }
     p = a->mUnk_0044;
     SetTextBuffer(&a->mUnk_1e04, 19, 2, p + 0x510);
-    if ((s32) gGameData->mPlayerRecords[gGameData->mUnk_56e6[0]].mLevel < 20) {
+    if ((s32) gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mLevel < 20) {
         func_020901d4(func_02090248(func_020901d4(0, r6, r4, 8, 0, 0), r6, 0xd40025, 0), r6, l, 5, 0, 1);
         t = r6;
     } else {
@@ -3963,7 +3964,7 @@ void func_020893d8(MenuPlayerSub *a) {
     ClearTextBuffer(&a->mUnk_1e04);
     t = GetKindText(gMessageTextMgr, 22, 0xd40026);
     PrintText(&a->mUnk_1e04, t);
-    func_020901d4(0, r6, gGameData->mPlayerRecords[gGameData->mUnk_56e6[0]].mUnk_9e6, 3, 0, 1);
+    func_020901d4(0, r6, gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mUnk_9e6, 3, 0, 1);
     a->mUnk_1e04.mPenX = 100;
     PrintText(&a->mUnk_1e04, r6);
     DC_FlushRange(a->mUnk_1e04.mPixels, a->mUnk_1e04.mPixelsSize);
@@ -4242,14 +4243,14 @@ void func_02088a1c(MenuPlayer *a) {
     if (GetVariable(gMissionState, 0x10006a) != 2) {
         if (data_020f18c8->vfunc_107() == 0) {
             g = gGameData;
-            if (func_02018fcc(g->mPlayerRecords + g->mUnk_56e6[0]) == 0x1000) {
+            if (func_02018fcc(g->mPlayerRecords + g->mPlayerRecordIndices[0]) == 0x1000) {
                 func_0208ee58(&a->mUnk_4d4c, 1, a->mUnk_0014.mUnk_04, a->mUnk_0014.mUnk_06, 0, r4);
             } else {
                 func_0208ee58(&a->mUnk_4d4c, 2, a->mUnk_0014.mUnk_04, a->mUnk_0014.mUnk_06, 0, r4);
             }
         } else {
             g = gGameData;
-            if (func_02018fcc(g->mPlayerRecords + g->mUnk_56e6[0]) == 0x1000) {
+            if (func_02018fcc(g->mPlayerRecords + g->mPlayerRecordIndices[0]) == 0x1000) {
                 func_0208ee58(&a->mUnk_4d4c, 3, a->mUnk_0014.mUnk_04, a->mUnk_0014.mUnk_06, 0, r4);
             } else {
                 func_0208ee58(&a->mUnk_4d4c, 4, a->mUnk_0014.mUnk_04, a->mUnk_0014.mUnk_06, 0, r4);
@@ -4258,14 +4259,14 @@ void func_02088a1c(MenuPlayer *a) {
     } else {
         if (data_020f18c8->vfunc_107() == 0) {
             g = gGameData;
-            if (func_02018fcc(g->mPlayerRecords + g->mUnk_56e6[0]) == 0x1000) {
+            if (func_02018fcc(g->mPlayerRecords + g->mPlayerRecordIndices[0]) == 0x1000) {
                 func_0208ee58(&a->mUnk_4d4c, 5, a->mUnk_0014.mUnk_04, a->mUnk_0014.mUnk_06, 0, r4);
             } else {
                 func_0208ee58(&a->mUnk_4d4c, 6, a->mUnk_0014.mUnk_04, a->mUnk_0014.mUnk_06, 0, r4);
             }
         } else {
             g = gGameData;
-            if (func_02018fcc(g->mPlayerRecords + g->mUnk_56e6[0]) == 0x1000) {
+            if (func_02018fcc(g->mPlayerRecords + g->mPlayerRecordIndices[0]) == 0x1000) {
                 func_0208ee58(&a->mUnk_4d4c, 7, a->mUnk_0014.mUnk_04, a->mUnk_0014.mUnk_06, 0, r4);
             } else {
                 func_0208ee58(&a->mUnk_4d4c, 8, a->mUnk_0014.mUnk_04, a->mUnk_0014.mUnk_06, 0, r4);
@@ -4283,7 +4284,7 @@ u8 func_02088990(MenuPlayer *a, s32 b, s32 c) {
                 return r;
             }
         }
-        if (data_020e50e0 == 1) {
+        if (gMenuKeysEnabled == 1) {
             if (a->mUnk_4d4c.mUnk_6c == 0) {
                 if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 1) != 0) {
                     return 14;
@@ -4400,7 +4401,7 @@ MenuNoteBase::MenuNoteBase(const Unk020737c8D &a) : MenuBase(a), mUnk_0404(), mU
         mUnk_1c88[i] = new Obj(*mUnk_1c88[0]);
         if (i == 21) {
             GameData *g = gGameData;
-            if (g->mPlayerRecords[g->mUnk_56e6[0]].mPlayerKind == 0) {
+            if (g->mPlayerRecords[g->mPlayerRecordIndices[0]].mPlayerKind == 0) {
                 SetObjAnim(mUnk_1c88[i], 21);
             } else {
                 SetObjAnim(mUnk_1c88[i], 22);
@@ -4820,10 +4821,10 @@ void MenuMissionQuestBase::func_v29() {
     d = (u16 *) AllocBlock(0x28);
     e = (u16 *) AllocBlock(0x200);
     if (mUnk_54d0 >= DELIVERY_MISSION_FIRST_ID && mUnk_54d0 < 0x1040) {
-        func_020872ec(b, func_02015408(gGameData, mUnk_54d0));
-        func_020872ec(c, GetKindText(gMessageTextMgr, 5, func_02015348(gGameData, mUnk_54d0)));
-        func_020872ec(d, func_02015380(gGameData, mUnk_54d0));
-        func_020872ec(e, func_020153c4(gGameData, mUnk_54d0));
+        func_020872ec(b, GetDeliveryMissionTitle(gGameData, mUnk_54d0));
+        func_020872ec(c, GetKindText(gMessageTextMgr, 5, GetDeliveryMissionPlaceId(gGameData, mUnk_54d0)));
+        func_020872ec(d, GetDeliveryMissionClient(gGameData, mUnk_54d0));
+        func_020872ec(e, GetDeliveryMissionText(gGameData, mUnk_54d0));
         func_02090248(0, a, 0xd40003, 1);
         f = a;
     } else {
@@ -5062,7 +5063,7 @@ s32 MenuMissionQuestBase::func_02086aec(u16 a, u16 b) {
                 return r;
             }
         }
-        if (data_020e50e0 == 1) {
+        if (gMenuKeysEnabled == 1) {
             if (mUnk_4798.mUnk_6c == 0) {
                 if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 1) != 0) {
                     return 14;
@@ -5249,7 +5250,7 @@ void MenuMission::func_v27(s32 a) {
 }
 
 s32 MenuMission::func_v28() {
-    return func_02018fcc(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0]) != 0x1000;
+    return func_02018fcc(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0]) != 0x1000;
 }
 
 MenuRangerTest::MenuRangerTest(const Unk020737c8D &param_1) : MenuMissionQuestBase(param_1) {
@@ -5655,7 +5656,7 @@ s32 MenuRankingBase::func_020858b8(u16 a, u16 b) {
                 return r;
             }
         }
-        if (data_020e50e0 == 1) {
+        if (gMenuKeysEnabled == 1) {
             if (mUnk_4798.mUnk_6c == 0) {
                 if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 1) != 0) {
                     return 14;
@@ -5798,8 +5799,8 @@ s32 MenuSetUpBase::func_02084ec4() {
     switch (mUnk_705c) {
         case 0:
             if (IsMainScreenFadeDone(this) != 0 && IsSubScreenFadeDone(this) != 0) {
-                a = gGameData->mUnk_0000;
-                b = gGameData->mUnk_0002;
+                a = gGameData->mTextSpeed;
+                b = gGameData->mMessageWindowStyle;
                 c = 5;
                 if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0) {
                     c = func_v9(gInputMgr->mUnk_1c.mTouchX, gInputMgr->mUnk_1c.mTouchY);
@@ -5814,7 +5815,7 @@ s32 MenuSetUpBase::func_02084ec4() {
                     case 1:
                     case 2:
                         if (a != c) {
-                            gGameData->mUnk_0000 = c;
+                            gGameData->mTextSpeed = c;
                             mUnk_0004.func_v2(33);
                             func_020845ac(this, a, 0);
                             func_020845ac(this, c, 1);
@@ -5878,7 +5879,7 @@ void MenuSetUpBase::func_02084e0c() {
 }
 
 void MenuSetUpBase::func_02084df8(u8 a) {
-    gGameData->mUnk_0002 = a;
+    gGameData->mMessageWindowStyle = a;
     func_02084e0c();
 }
 
@@ -5926,7 +5927,7 @@ void MenuSetUpBase::func_02084888() {
     u16 k = 0;
     u16 j = 0;
     u16 *e = (u16 *) AllocBlock(200);
-    s8 v = gGameData->mUnk_0002;
+    s8 v = gGameData->mMessageWindowStyle;
     s32 i = 0;
     s32 m = 0;
     s32 n = 0;
@@ -6056,7 +6057,7 @@ void MenuSetUpBase::func_020845f4() {
             FS_CloseFile(&d);
         }
     }
-    v = gGameData->mUnk_0000;
+    v = gGameData->mTextSpeed;
     for (i = 0; i < 5; i++) {
         if (i == v) {
             func_020845ac(this, i, 1);
@@ -6259,10 +6260,12 @@ BOOL func_02083c0c(Unk02083c0c *a, s32 b) {
             a->mUnk_0c = 0;
             a->mUnk_10 = 0;
             for (i = 1; i < 214; i++) {
-                if (func_02019250(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0], a->mUnk_04[i].mUnk_02) == 1) {
+                if (func_02019250(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0],
+                                  a->mUnk_04[i].mUnk_02) == 1) {
                     a->mUnk_0c++;
                 }
-                if (func_02019218(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0], a->mUnk_04[i].mUnk_02) == 1) {
+                if (func_02019218(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0],
+                                  a->mUnk_04[i].mUnk_02) == 1) {
                     a->mUnk_10++;
                     a->mUnk_0c++;
                 }
@@ -6284,10 +6287,12 @@ BOOL func_02083c0c(Unk02083c0c *a, s32 b) {
             a->mUnk_0c = 0;
             a->mUnk_10 = 0;
             for (i = 1; i < 47; i++) {
-                if (func_0201920c(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0], a->mUnk_08[i].mUnk_00) == 1) {
+                if (func_0201920c(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0],
+                                  a->mUnk_08[i].mUnk_00) == 1) {
                     a->mUnk_0c++;
                 }
-                if (func_02019208(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0], a->mUnk_08[i].mUnk_00) == 1) {
+                if (func_02019208(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0],
+                                  a->mUnk_08[i].mUnk_00) == 1) {
                     a->mUnk_10++;
                 }
             }
@@ -6770,7 +6775,8 @@ void MenuPokemon::func_v28() {
     t = GetKindText(gMessageTextMgr, 22, 0xd40079);
     PrintText(&mUnk_2804, t);
     mUnk_2804.mPenX = 75;
-    if (func_02019218(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0], mUnk_60d8) == 1 && mUnk_0014.mUnk_20 == 0) {
+    if (func_02019218(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mUnk_60d8) == 1 &&
+        mUnk_0014.mUnk_20 == 0) {
         Unk0208339cA k1 = (Unk0208339cA) mUnk_60dc;
         t = GetKindText(gMessageTextMgr, 22, data_020e94d0[gPokemonDataTable->mEntries[(s32) k1].mRecord->mUnk_02]);
         PrintText(&mUnk_2804, t);
@@ -6785,7 +6791,8 @@ void MenuPokemon::func_v28() {
     ClearTextBuffer(&mUnk_2804);
     t = GetKindText(gMessageTextMgr, 22, 0xd40075);
     PrintText(&mUnk_2804, t);
-    if (func_02019250(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0], mUnk_60d8) == 1 || mUnk_0014.mUnk_20 == 1) {
+    if (func_02019250(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mUnk_60d8) == 1 ||
+        mUnk_0014.mUnk_20 == 1) {
         mUnk_2804.mPenX = 75;
         t = GetKindText(gMessageTextMgr, 22, 0xd40070);
         PrintText(&mUnk_2804, t);
@@ -6802,7 +6809,8 @@ void MenuPokemon::func_v28() {
     t = GetKindText(gMessageTextMgr, 22, 0xd40076);
     PrintText(&mUnk_2804, t);
     mUnk_2804.mPenX = 75;
-    if (func_02019218(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0], mUnk_60d8) == 1 && mUnk_0014.mUnk_20 == 0) {
+    if (func_02019218(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mUnk_60d8) == 1 &&
+        mUnk_0014.mUnk_20 == 0) {
         Unk0208339cB k2 = (Unk0208339cB) mUnk_60dc;
         func_02090248(0, b, data_020e9560[gPokemonDataTable->mEntries[(s32) k2].mRecord->mUnk_30->mUnk_0c], 1);
         PrintText(&mUnk_2804, b);
@@ -6883,7 +6891,8 @@ void MenuPokemon::func_v29() {
     SetTextFont(&mUnk_2804, g->mUnk_00);
     SetTextColors(&mUnk_2804, 2, 3, 1);
     mUnk_2804.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
-    if (func_02019218(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0], mUnk_60d8) == 1 && mUnk_0014.mUnk_20 == 0) {
+    if (func_02019218(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mUnk_60d8) == 1 &&
+        mUnk_0014.mUnk_20 == 0) {
         t = GetKindText(gMessageTextMgr, 20, mUnk_60d8);
     } else {
         t = GetKindText(gMessageTextMgr, 22, 0xd40070);
@@ -6954,7 +6963,7 @@ void MenuPokemon::func_v31() {
         r = func_0208cc4c(this, gPokemonDataTable->mEntries[mUnk_60dc].mRecord->mWazaData->mWazaKind);
     }
     if (r != -1 && mUnk_0014.mUnk_20 == 0 &&
-        func_02019218(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0], mUnk_60d8) == 1) {
+        func_02019218(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mUnk_60d8) == 1) {
         n = GetWazaIconCount(gPokemonDataTable, mUnk_60dc);
         k = 0;
         for (j = 0; j < 3; j++) {
@@ -7216,7 +7225,7 @@ s32 func_02081b3c(MenuPokemon *a, s32 b, s32 c) {
                 return r;
             }
         }
-        if (data_020e50e0 == 1 && a->mUnk_5ff0.mUnk_6c == 0) {
+        if (gMenuKeysEnabled == 1 && a->mUnk_5ff0.mUnk_6c == 0) {
             if (GetPressedKeys(&gInputMgr->mUnk_1c) & 1) {
                 return 14;
             }
@@ -7427,7 +7436,8 @@ void MenuPokemonTap::func_v28() {
     ClearTextBuffer(&mUnk_2804);
     PrintText(&mUnk_2804, GetKindText(gMessageTextMgr, 22, 0xd40079));
     mUnk_2804.mPenX = 75;
-    if (func_02019218(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0], mUnk_5fdc) == 1 && mUnk_0014.mUnk_20 == 0) {
+    if (func_02019218(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mUnk_5fdc) == 1 &&
+        mUnk_0014.mUnk_20 == 0) {
         k = (Unk02081964B) mUnk_5fe0;
         PrintText(&mUnk_2804,
                   GetKindText(gMessageTextMgr, 22, data_020e94d0[gPokemonDataTable->mEntries[k].mRecord->mUnk_02]));
@@ -7440,7 +7450,8 @@ void MenuPokemonTap::func_v28() {
     SetTextBuffer(&mUnk_2804, 16, 2, buf + 0x200);
     ClearTextBuffer(&mUnk_2804);
     PrintText(&mUnk_2804, GetKindText(gMessageTextMgr, 22, 0xd40075));
-    if (func_02019250(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0], mUnk_5fdc) == 1 || mUnk_0014.mUnk_20 == 1) {
+    if (func_02019250(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mUnk_5fdc) == 1 ||
+        mUnk_0014.mUnk_20 == 1) {
         mUnk_2804.mPenX = 75;
         PrintText(&mUnk_2804, GetKindText(gMessageTextMgr, 22, 0xd40070));
     } else {
@@ -7457,7 +7468,8 @@ void MenuPokemonTap::func_v28() {
     ClearTextBuffer(&mUnk_2804);
     PrintText(&mUnk_2804, GetKindText(gMessageTextMgr, 22, 0xd40076));
     mUnk_2804.mPenX = 75;
-    if (func_02019218(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0], mUnk_5fdc) == 1 && mUnk_0014.mUnk_20 == 0) {
+    if (func_02019218(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mUnk_5fdc) == 1 &&
+        mUnk_0014.mUnk_20 == 0) {
         k = (Unk02081964B) mUnk_5fe0;
         func_02090248(0, r, data_020e9560[gPokemonDataTable->mEntries[k].mRecord->mUnk_30->mUnk_0c], 1);
         PrintText(&mUnk_2804, r);
@@ -7507,7 +7519,8 @@ void MenuPokemonTap::func_v29() {
     SetTextFont(&mUnk_2804, g->mUnk_00);
     SetTextColors(&mUnk_2804, 2, 3, 1);
     mUnk_2804.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
-    if (func_02019218(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0], mUnk_5fdc) == 1 && mUnk_0014.mUnk_20 == 0) {
+    if (func_02019218(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mUnk_5fdc) == 1 &&
+        mUnk_0014.mUnk_20 == 0) {
         t = GetKindText(gMessageTextMgr, 20, mUnk_5fdc);
     } else {
         t = GetKindText(gMessageTextMgr, 22, 0xd40070);
@@ -7561,7 +7574,7 @@ void MenuPokemonTap::func_v31() {
     Unk02081964A h = (Unk02081964A) mUnk_5fe0;
     e = func_0208cc4c(this, gPokemonDataTable->mEntries[h].mRecord->mWazaData->mWazaKind);
     if (e != -1 && mUnk_0014.mUnk_20 == 0 &&
-        func_02019218(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0], mUnk_5fdc) == 1) {
+        func_02019218(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mUnk_5fdc) == 1) {
         n = GetWazaIconCount(gPokemonDataTable, mUnk_5fe0);
         for (i = 0; i < 3; i++) {
             if (i < n) {
@@ -7728,7 +7741,7 @@ s32 func_020807f4(MenuPokemonTap *a, s32 b, s32 c) {
                 return r;
             }
         }
-        if (data_020e50e0 == 1 && a->mUnk_50d8.mUnk_6c == 0) {
+        if (gMenuKeysEnabled == 1 && a->mUnk_50d8.mUnk_6c == 0) {
             if (GetPressedKeys(&gInputMgr->mUnk_1c) & 1) {
                 return 14;
             }
@@ -8297,7 +8310,7 @@ s32 func_0207efd0(MenuPokemonBase *a, u16 b, u16 c) {
                 return r;
             }
         }
-        if (data_020e50e0 == 1) {
+        if (gMenuKeysEnabled == 1) {
             if (a->mUnk_50d8.mUnk_6c == 0) {
                 if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 1) != 0) {
                     return 14;
@@ -11075,7 +11088,7 @@ void MenuFile::func_0207a074() {
 
 s32 MenuFile::func_0207a018(s32 a) {
     Unk0207e554C v = mUnk_7150.mUnk_04[a];
-    if (func_02019250(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0], v.mUnk_02) == 1) {
+    if (func_02019250(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], v.mUnk_02) == 1) {
         return 1;
     }
     return 0;
@@ -11083,7 +11096,7 @@ s32 MenuFile::func_0207a018(s32 a) {
 
 s32 MenuFile::func_02079fbc(s32 a) {
     Unk0207e554C v = mUnk_7150.mUnk_04[a];
-    if (func_02019218(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0], v.mUnk_02) == 1) {
+    if (func_02019218(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], v.mUnk_02) == 1) {
         return 1;
     }
     return 0;
@@ -11091,7 +11104,7 @@ s32 MenuFile::func_02079fbc(s32 a) {
 
 s32 MenuFile::func_02079f60(s32 a) {
     Unk0207e554B v = mUnk_7150.mUnk_08[a];
-    if (func_0201920c(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0], v.mUnk_00) == 1) {
+    if (func_0201920c(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], v.mUnk_00) == 1) {
         return 1;
     }
     return 0;
@@ -11099,7 +11112,7 @@ s32 MenuFile::func_02079f60(s32 a) {
 
 s32 MenuFile::func_02079f04(s32 a) {
     Unk0207e554B v = mUnk_7150.mUnk_08[a];
-    if (func_02019208(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0], v.mUnk_00) == 1) {
+    if (func_02019208(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], v.mUnk_00) == 1) {
         return 1;
     }
     return 0;
@@ -12228,7 +12241,7 @@ s32 MenuCapture::func_v2() {
         case 0:
             func_02076984(this);
             func_0207675c(this);
-            if (IsItemObtained(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0], 12) == 0) {
+            if (IsItemObtained(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], 12) == 0) {
                 mUnk_0014.mUnk_1f = 0;
             }
             func_0208cc78(this, 10);
@@ -12350,7 +12363,7 @@ static inline Unk020f4fd0 *func_02075fcc_inline3() {
 
 void MenuCapture::func_v4() {
     func_0208cca4(this, 0, 1, 16, 0);
-    if (IsItemObtained(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0], 12) == 0) {
+    if (IsItemObtained(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], 12) == 0) {
         mUnk_0014.mUnk_08 = 24;
         mUnk_0014.mUnk_0a = -32;
     }
@@ -12390,7 +12403,7 @@ void MenuCapture::func_v10(s32 a) {
     switch (a) {
         case 16:
             if (data_020f18c8->vfunc_21(0) == 0) {
-                if (gGameData->mPlayerRecords[gGameData->mUnk_56e6[0]].mPlayerKind == 0) {
+                if (gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mPlayerKind == 0) {
                     func_0208ee40(&t->mUnk_3cd8, 16, 0);
                 } else {
                     func_0208ee40(&t->mUnk_3cd8, 17, 0);
@@ -13030,7 +13043,7 @@ s32 func_02075eac(MenuContest *a, s32 b, s32 c) {
                 return r;
             }
         }
-        if (data_020e50e0 == 1 && a->mUnk_13c4.mUnk_6c == 0) {
+        if (gMenuKeysEnabled == 1 && a->mUnk_13c4.mUnk_6c == 0) {
             if (GetPressedKeys(&gInputMgr->mUnk_1c) & 1) {
                 return 14;
             }
@@ -13808,7 +13821,7 @@ void func_02073eb8(MenuClearChecker *a, int b, signed char c) {
     u32 n;
     u32 n2;
     if (c == 9) {
-        if (gGameData->mPlayerRecords[gGameData->mUnk_56e6[0]].mPlayerKind == 0) {
+        if (gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mPlayerKind == 0) {
             gMessageTextMgr->mPokemonId1 = 180;
         } else {
             gMessageTextMgr->mPokemonId1 = 179;
@@ -13840,7 +13853,7 @@ void func_02073eb8(MenuClearChecker *a, int b, signed char c) {
                 break;
 
             case 9:
-                if (gGameData->mPlayerRecords[gGameData->mUnk_56e6[0]].mPlayerKind == 0) {
+                if (gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mPlayerKind == 0) {
                     v = GetStatEntry(gPlayStats, 0x21000000, 18);
                 } else {
                     v = GetStatEntry(gPlayStats, 0x21000000, 17);
@@ -13848,7 +13861,7 @@ void func_02073eb8(MenuClearChecker *a, int b, signed char c) {
                 break;
 
             case 12:
-                v = gGameData->mPlayerRecords[gGameData->mUnk_56e6[0]].mExperience;
+                v = gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mExperience;
                 break;
         }
     }
@@ -13951,8 +13964,8 @@ MenuDictionary::MenuDictionary(const Unk020737c8D &a)
     i = 1;
     p = &mUnk_7640;
     for (; i < 0x50; i++) {
-        if (func_02019100(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0], i) != 0 ||
-            func_020190dc(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0], i) != 0) {
+        if (func_02019100(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], i) != 0 ||
+            func_020190dc(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], i) != 0) {
             u8 t = mUnk_7640;
             *p = *p + 1;
             mUnk_75f0[t] = i;
@@ -14814,7 +14827,7 @@ s32 MenuDictionary::func_020717f8(u16 a, u16 b) {
                 func_020721ec(this, m, GetKindText(gMessageTextMgr, 18, mUnk_75ec[mUnk_75f0[mUnk_764d + i]].mUnk_02));
                 func_0208e020(mUnk_7570[m], 0);
                 func_0208e140(mUnk_7570[m], GetObjX(mUnk_7570[0]), i * 30 + 49);
-                SetObjParked(mUnk_7588[m], func_02019100(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0],
+                SetObjParked(mUnk_7588[m], func_02019100(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0],
                                                          mUnk_75f0[mUnk_764d + i]) == 0);
                 func_0208e448(mUnk_7570[m], mUnk_7588[m], -93, 0);
             }
@@ -14869,16 +14882,16 @@ s32 MenuDictionary::func_020717f8(u16 a, u16 b) {
                                 func_0208e020(mUnk_7570[m], 0);
                                 func_0208e140(mUnk_7570[m], GetObjX(mUnk_7570[0]), i * 30 + 49);
                                 func_0208e468(mUnk_7570[m], GetObjX(mUnk_7570[i]), (i - 1) * 30 + 49, 0, 10);
-                                SetObjParked(mUnk_7588[m],
-                                             func_02019100(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0],
-                                                           mUnk_75f0[mUnk_764d + i]) == 0);
+                                SetObjParked(mUnk_7588[m], func_02019100(gGameData->mPlayerRecords +
+                                                                             gGameData->mPlayerRecordIndices[0],
+                                                                         mUnk_75f0[mUnk_764d + i]) == 0);
                                 func_0208e448(mUnk_7570[m], mUnk_7588[m], -93, 0);
                             }
                         } else {
                             func_020721ec(this, n,
                                           GetKindText(gMessageTextMgr, 18, mUnk_75ec[mUnk_75f0[v6 + 5]].mUnk_02));
                             SetObjParked(mUnk_7588[n],
-                                         func_02019100(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0],
+                                         func_02019100(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0],
                                                        mUnk_75f0[mUnk_764d + 5]) == 0);
                             func_0208e140(mUnk_7570[n], (s16) GetObjX(mUnk_7570[0]), 199);
                             for (i = 0; i < 6; i++) {
@@ -14887,9 +14900,9 @@ s32 MenuDictionary::func_020717f8(u16 a, u16 b) {
                                               10);
                                 func_0208e020(mUnk_7570[m], 0);
                                 if (n != m) {
-                                    SetObjParked(mUnk_7588[m],
-                                                 func_02019100(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0],
-                                                               mUnk_75f0[mUnk_764d + i]) == 0);
+                                    SetObjParked(mUnk_7588[m], func_02019100(gGameData->mPlayerRecords +
+                                                                                 gGameData->mPlayerRecordIndices[0],
+                                                                             mUnk_75f0[mUnk_764d + i]) == 0);
                                     func_0208e448(mUnk_7570[m], mUnk_7588[m], -93, 0);
                                 }
                             }
@@ -14906,9 +14919,9 @@ s32 MenuDictionary::func_020717f8(u16 a, u16 b) {
                                 func_0208e020(mUnk_7570[m], 0);
                                 func_0208e140(mUnk_7570[m], GetObjX(mUnk_7570[0]), (i - 1) * 30 + 49);
                                 func_0208e468(mUnk_7570[m], GetObjX(mUnk_7570[i]), i * 30 + 49, 0, 10);
-                                SetObjParked(mUnk_7588[m],
-                                             func_02019100(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0],
-                                                           mUnk_75f0[mUnk_764d + i]) == 0);
+                                SetObjParked(mUnk_7588[m], func_02019100(gGameData->mPlayerRecords +
+                                                                             gGameData->mPlayerRecordIndices[0],
+                                                                         mUnk_75f0[mUnk_764d + i]) == 0);
                                 func_0208e448(mUnk_7570[m], mUnk_7588[m], -93, 0);
                             }
                         } else {
@@ -14916,7 +14929,7 @@ s32 MenuDictionary::func_020717f8(u16 a, u16 b) {
                                           GetKindText(gMessageTextMgr, 18, mUnk_75ec[mUnk_75f0[v6 - 1]].mUnk_02));
                             func_0208e140(mUnk_7570[n], (s16) func_020717f8_inline(mUnk_7570[0]), 19);
                             SetObjParked(mUnk_7588[n],
-                                         func_02019100(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0],
+                                         func_02019100(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0],
                                                        mUnk_75f0[mUnk_764d - 1]) == 0
                                              ? 1
                                              : 0);
@@ -14926,9 +14939,9 @@ s32 MenuDictionary::func_020717f8(u16 a, u16 b) {
                                               0, 10);
                                 func_0208e020(mUnk_7570[m], 0);
                                 if (n != m) {
-                                    SetObjParked(mUnk_7588[m],
-                                                 func_02019100(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0],
-                                                               mUnk_75f0[mUnk_764d + i]) == 0);
+                                    SetObjParked(mUnk_7588[m], func_02019100(gGameData->mPlayerRecords +
+                                                                                 gGameData->mPlayerRecordIndices[0],
+                                                                             mUnk_75f0[mUnk_764d + i]) == 0);
                                     func_0208e448(mUnk_7570[m], mUnk_7588[m], -93, 0);
                                 }
                             }
@@ -14946,7 +14959,7 @@ s32 MenuDictionary::func_020717f8(u16 a, u16 b) {
             if (mUnk_7644 != -1) {
                 mUnk_764c = mUnk_764d + mUnk_7644;
                 mUnk_764b = mUnk_75f0[mUnk_764c];
-                func_02019124(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0], mUnk_75f0[mUnk_764c]);
+                func_02019124(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mUnk_75f0[mUnk_764c]);
                 func_0208df44(mUnk_7570[mUnk_764c % 6], 0, 0, 1, 0, 0);
                 mUnk_0050.func_v2(29);
                 mUnk_764a = 3;
@@ -15075,7 +15088,7 @@ s32 func_0207152c(MenuDictionary *a, u16 b, u16 c) {
         case 4:
             if (IsMainScreenFadeDone(a) != 0) {
                 if (IsSubScreenFadeDone(a) != 0) {
-                    func_02019124(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0], a->mUnk_764b);
+                    func_02019124(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], a->mUnk_764b);
                     func_02072b10(a);
                     func_020714f8(a, a->mUnk_75ec[a->mUnk_764b].mUnk_00);
                 }
@@ -15196,7 +15209,7 @@ void func_0207107c(MenuMgr *a, s32 b) {
         a->mUnk_09c->func_v4();
     }
     if (b == 1 || b == 2) {
-        if (IsItemObtained(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0], 12) == 0) {
+        if (IsItemObtained(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], 12) == 0) {
             a->mUnk_0a4 = 1;
         } else {
             a->mUnk_0a4 = 2;

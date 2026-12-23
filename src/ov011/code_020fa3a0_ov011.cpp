@@ -198,7 +198,7 @@ ModeTravel::ModeTravel()
       mPokemonA(4, "/title/pokemonA_t.dat", 256, 0xc0, "/title/pokemonA_p.dat", 0x200), mPlayerObj(0, 0),
       mSparkObj(0, 0), mElapsedFrames(0) {
     ResetVramHeap((BlockHeap *) ((u8 *) gObjMainMgr + 0x418), 0x8000);
-    if (gGameData->mPlayerRecords[gGameData->mUnk_56e6[0]].mPlayerKind == 0) {
+    if (gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mPlayerKind == 0) {
         mPlayerObj.LoadDataFile("/travel/hero.dat");
     } else {
         mPlayerObj.LoadDataFile("/travel/heroine.dat");

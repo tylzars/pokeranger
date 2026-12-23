@@ -712,7 +712,7 @@ s32 Player::func_020022e0() {
     s32 b;
     Unk02003260M *c;
     if (mUnk_48c == 1) {
-        return gGameData->mPlayerRecords[gGameData->mUnk_56e6[mUnk_558]].mPlayerKind;
+        return gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[mUnk_558]].mPlayerKind;
     } else if (mUnk_48c == 2) {
         b = func_020022a4();
         if (b < 0) {

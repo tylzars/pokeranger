@@ -5,7 +5,7 @@
 
 struct Unk02003260A;
 struct SaveData;
-struct Unk02014c24M;
+struct StoredPlayStats;
 struct PlayStats;
 struct MissionData;
 struct Yakumono;
@@ -61,7 +61,7 @@ struct MapEventEntry {
 
 void LoadPlayStats(PlayStats *stats, SaveData *save);
 void SavePlayStats(PlayStats *stats, SaveData *save);
-void ClearStoredPlayStats(Unk02014c24M *stored);
+void ClearStoredPlayStats(StoredPlayStats *stored);
 s32 func_0201a764(s64 value);
 s32 func_0201a788(s64 value);
 s32 func_0201a7b0(s64 value);

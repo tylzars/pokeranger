@@ -248,7 +248,7 @@ MessageWindow::MessageWindow(s32 b, s32 c, s32 d, s32 e, s32 f) {
     Unk0209a610B u = data_020df16c;
     s.mUnk_20 = u;
     s.mUnk_2c = 0;
-    s.mUnk_30 = gGameData->mUnk_0002;
+    s.mUnk_30 = gGameData->mMessageWindowStyle;
     func_0209a3a8(&s);
 }
 
@@ -308,7 +308,7 @@ void MessageWindow::func_0209a3a8(Unk0209a3a8 *b) {
     mUnk_e8 = 0;
     mUnk_88 = 0;
     mUnk_8c = 0;
-    mUnk_8e = 3 - gGameData->mUnk_0000;
+    mUnk_8e = 3 - gGameData->mTextSpeed;
     mUnk_90 = 7;
     mUnk_92 = 0;
     mUnk_94.mUnk_00 = b->mUnk_14.mUnk_00;
@@ -763,7 +763,7 @@ void MessageWindow::func_02099404() {
     s32 b;
     s32 h;
     Unk02001af4 *p;
-    if (mUnk_8e == (u16) (3 - gGameData->mUnk_0000) &&
+    if (mUnk_8e == (u16) (3 - gGameData->mTextSpeed) &&
         (p = &gInputMgr->mUnk_38, (GetHeldKeys(p) & GetTouchOrKeyMask(p)) != 0)) {
         if (mUnk_5b != 0 && mUnk_5a < 250) {
             mUnk_5a++;
@@ -859,7 +859,7 @@ void MessageWindow::func_02099404() {
                 mUnk_8c = 1;
                 break;
             case 0xff0b:
-                mUnk_8e = 3 - gGameData->mUnk_0000;
+                mUnk_8e = 3 - gGameData->mTextSpeed;
                 break;
             case 0xff0c:
                 mUnk_88 = mUnk_88 + 1;
@@ -946,7 +946,7 @@ void MessageWindow::func_02099404() {
                 break;
             case 0xfff4:
                 mUnk_88 = mUnk_88 + 1;
-                func_02019144(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0], *mUnk_88);
+                func_02019144(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], *mUnk_88);
                 break;
             case 0xfff5: {
                 u32 h;

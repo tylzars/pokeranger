@@ -60,29 +60,31 @@ s32 ScriptThread::func_0209cfd4(s32 b) {
             break;
         }
         case 3: {
-            s32 t = gGameData->mPlayerRecords[gGameData->mUnk_56e6[mPartyIndex]].mRank;
+            s32 t = gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[mPartyIndex]].mRank;
             mUnk_34[++mStackTop] = t;
             break;
         }
         case 4: {
-            s32 v = gGameData->mPlayerRecords[gGameData->mUnk_56e6[mPartyIndex]].mRank;
+            s32 v = gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[mPartyIndex]].mRank;
             s32 x = mUnk_34[mStackTop--];
-            PlayerRecord *r = gGameData->mPlayerRecords + gGameData->mUnk_56e6[mPartyIndex];
+            PlayerRecord *r = gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex];
             r->mRank = x;
             RefreshLevelStats(r);
             SyncStatusVariables(r);
-            func_02070878(data_020f4724, gGameData->mPlayerRecords[gGameData->mUnk_56e6[mPartyIndex]].mHpMax);
+            func_02070878(data_020f4724,
+                          gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[mPartyIndex]].mHpMax);
             mUnk_34[++mStackTop] = v;
             break;
         }
         case 5: {
-            s32 v = gGameData->mPlayerRecords[gGameData->mUnk_56e6[mPartyIndex]].mRank;
+            s32 v = gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[mPartyIndex]].mRank;
             s32 n = v + mUnk_34[mStackTop--];
-            PlayerRecord *r = gGameData->mPlayerRecords + gGameData->mUnk_56e6[mPartyIndex];
+            PlayerRecord *r = gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex];
             r->mRank = n;
             RefreshLevelStats(r);
             SyncStatusVariables(r);
-            func_02070878(data_020f4724, gGameData->mPlayerRecords[gGameData->mUnk_56e6[mPartyIndex]].mHpMax);
+            func_02070878(data_020f4724,
+                          gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[mPartyIndex]].mHpMax);
             mUnk_34[++mStackTop] = n;
             break;
         }
@@ -179,13 +181,13 @@ s32 ScriptThread::func_0209cfd4(s32 b) {
             break;
         }
         case 18: {
-            s32 t = gGameData->mPlayerRecords[gGameData->mUnk_56e6[mPartyIndex]].mLevel;
+            s32 t = gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[mPartyIndex]].mLevel;
             mUnk_34[++mStackTop] = t;
             break;
         }
         case 19: {
             s32 x = mStackTop--;
-            PlayerRecord *r = gGameData->mPlayerRecords + gGameData->mUnk_56e6[mPartyIndex];
+            PlayerRecord *r = gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex];
             r->mLevel = mUnk_34[x];
             RefreshLevelStats(r);
             SyncStatusVariables(r);
@@ -193,13 +195,13 @@ s32 ScriptThread::func_0209cfd4(s32 b) {
             break;
         }
         case 20: {
-            s32 t = gGameData->mPlayerRecords[gGameData->mUnk_56e6[mPartyIndex]].mExperience;
+            s32 t = gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[mPartyIndex]].mExperience;
             mUnk_34[++mStackTop] = t;
             break;
         }
         case 21:
             mUnk_34[++mStackTop] =
-                GetNextLevelExperience(gGameData->mPlayerRecords + gGameData->mUnk_56e6[mPartyIndex]);
+                GetNextLevelExperience(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex]);
             break;
         case 22: {
             s32 x = mUnk_34[mStackTop--];
@@ -232,7 +234,7 @@ s32 ScriptThread::func_0209cfd4(s32 b) {
             s32 x = mUnk_34[mStackTop--];
             s32 y = mUnk_34[mStackTop--];
             if (y == -1) {
-                y = gGameData->mPlayerRecords[gGameData->mUnk_56e6[mPartyIndex]].mHpMax;
+                y = gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[mPartyIndex]].mHpMax;
             }
             data_020f18c8->vfunc_108(mPartyIndex, y, x != 0 ? 1 : 0);
             mUnk_34[++mStackTop] = 0;

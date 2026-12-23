@@ -311,12 +311,12 @@ MenuFileSelect::MenuFileSelect(const Unk020737c8D &a, s32 b)
         mUnk_6fcc[i] = 0;
     }
     g = GetSaveData(gGameData);
-    mUnk_700d = g->mUnk_0641;
-    mUnk_7010 = *(u64 *) &g->mUnk_07bc.mUnk_004 / 60;
+    mUnk_700d = g->mRank;
+    mUnk_7010 = *(u64 *) &g->mPlayStats.mUnk_004 / 60;
     MI_CpuFill8(&mUnk_7018, 0, 0x38);
     for (i = 0; i < 27; i++) {
         if (i < 16) {
-            u16 c = g->mUnk_000e.mUnk_00[i];
+            u16 c = g->mName.mChars[i];
             if (c == 0 && i < 27) {
                 mUnk_7018[i] = 32;
             } else {
@@ -326,14 +326,14 @@ MenuFileSelect::MenuFileSelect(const Unk020737c8D &a, s32 b)
             mUnk_7018[i] = 32;
         }
     }
-    if (func_02015338(gGameData) == 0) {
-        if (g->mUnk_07bc.mUnk_000 != 0) {
+    if (IsRengerNetUnlocked(gGameData) == 0) {
+        if (g->mPlayStats.mIsWritten != 0) {
             mUnk_700a = 3;
         } else {
             mUnk_700a = 2;
         }
     } else {
-        if (g->mUnk_07bc.mUnk_000 != 0) {
+        if (g->mPlayStats.mIsWritten != 0) {
             mUnk_700a = 1;
         } else {
             mUnk_700a = 0;
@@ -363,7 +363,7 @@ MenuFileSelect::MenuFileSelect(const Unk020737c8D &a, s32 b)
     Unk0209a610B t2 = data_ov000_02100fb8;
     t.mUnk_20 = t2;
     t.mUnk_2c = 0;
-    t.mUnk_30 = gGameData->mUnk_0002;
+    t.mUnk_30 = gGameData->mMessageWindowStyle;
     p = data_ov000_02101104[mUnk_700a];
     for (i = 0; i < 4; i++) {
         row = &p[i];
@@ -875,7 +875,7 @@ s32 MenuFileSelect::func_v2() {
             FadeInMainScreen(this, 30);
             FadeInSubScreen(this, 30);
             func_020200cc(this, 1);
-            if (func_02015338(gGameData) != 0) {
+            if (IsRengerNetUnlocked(gGameData) != 0) {
                 mUnk_185c = ShowMessageWithArgs(6, 0x00d4008d, 0, 0, 0, 0);
             } else {
                 mUnk_185c = ShowMessageWithArgs(6, 0x00d4008b, 0, 0, 0, 0);
@@ -974,7 +974,7 @@ s32 MenuFileSelect::func_v9(s32 a, s32 b) {
                 return r;
             }
         }
-        if (data_020e50e0 == 1 && mUnk_1860.mUnk_6c == 0) {
+        if (gMenuKeysEnabled == 1 && mUnk_1860.mUnk_6c == 0) {
             if (GetPressedKeys(&gInputMgr->mUnk_1c) & 1) {
                 return 14;
             }

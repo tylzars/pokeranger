@@ -138,7 +138,7 @@ void func_020759fc(MenuContest *a);
 void func_02075bf4(MenuContest *a);
 s32 func_02075eac(MenuContest *a, s32 b, s32 c);
 
-extern s32 data_020e50e0;
+extern s32 gMenuKeysEnabled;
 
 struct Obj;
 

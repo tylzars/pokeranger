@@ -377,9 +377,9 @@ BOOL func_0201a8a8(Unk020f18b4 *data, s32 b, s32 c, s32 d) {
 
 // The seven delivery entries go into scenario list slots 57 to 63
 void CopyDeliveriesToScenarioList(Unk020f18b4 *data) {
-    DeliveryMission *deliveries = gGameData->mDeliveryMissions.mUnk_00;
+    DeliveryMission *deliveries = gGameData->mDeliveryMissions.mEntries;
     s32 i;
-    for (i = 0; i < 7; i++) {
+    for (i = 0; i < DELIVERY_MISSION_COUNT; i++) {
         data->mScenarioList[i + 57] = *(ScenarioListEntry *) &deliveries[i];
     }
 }
@@ -404,26 +404,26 @@ s32 func_0201a764(s64 value) {
     return (u64) ((value >> 12) * 62) / 0xa00;
 }
 
-void ClearStoredPlayStats(Unk02014c24M *stored) {
+void ClearStoredPlayStats(StoredPlayStats *stored) {
     MI_CpuFill8(stored, 0, 0x4fc);
-    stored->mUnk_000 = 0;
+    stored->mIsWritten = 0;
 }
 
 void SavePlayStats(PlayStats *stats, SaveData *save) {
     RefreshAllTotalStats(stats);
-    save->mUnk_07bc.mUnk_000 = 1;
-    MI_CpuCopy8(stats, &save->mUnk_07bc.mUnk_004, 0xac);
-    MI_CpuCopy8(stats->mUnk_ac, &save->mUnk_07bc.mUnk_0b0, 0x4c);
-    MI_CpuCopy8(stats->mUnk_f8, &save->mUnk_07bc.mUnk_0fc, 0x358);
-    MI_CpuCopy8(stats->mUnk_450, &save->mUnk_07bc.mUnk_454, 0x74);
-    MI_CpuCopy8(stats->mUnk_4c4, &save->mUnk_07bc.mUnk_4c8, 0x31);
+    save->mPlayStats.mIsWritten = 1;
+    MI_CpuCopy8(stats, &save->mPlayStats.mUnk_004, 0xac);
+    MI_CpuCopy8(stats->mUnk_ac, &save->mPlayStats.mUnk_0b0, 0x4c);
+    MI_CpuCopy8(stats->mUnk_f8, &save->mPlayStats.mZukanStats, 0x358);
+    MI_CpuCopy8(stats->mUnk_450, &save->mPlayStats.mUnk_454, 0x74);
+    MI_CpuCopy8(stats->mUnk_4c4, &save->mPlayStats.mUnk_4c8, 0x31);
 }
 
 void LoadPlayStats(PlayStats *stats, SaveData *save) {
-    MI_CpuCopy8(&save->mUnk_07bc.mUnk_004, stats, 0xac);
-    MI_CpuCopy8(&save->mUnk_07bc.mUnk_0b0, stats->mUnk_ac, 0x4c);
-    MI_CpuCopy8(&save->mUnk_07bc.mUnk_0fc, stats->mUnk_f8, 0x358);
-    MI_CpuCopy8(&save->mUnk_07bc.mUnk_454, stats->mUnk_450, 0x74);
-    MI_CpuCopy8(&save->mUnk_07bc.mUnk_4c8, stats->mUnk_4c4, 0x31);
+    MI_CpuCopy8(&save->mPlayStats.mUnk_004, stats, 0xac);
+    MI_CpuCopy8(&save->mPlayStats.mUnk_0b0, stats->mUnk_ac, 0x4c);
+    MI_CpuCopy8(&save->mPlayStats.mZukanStats, stats->mUnk_f8, 0x358);
+    MI_CpuCopy8(&save->mPlayStats.mUnk_454, stats->mUnk_450, 0x74);
+    MI_CpuCopy8(&save->mPlayStats.mUnk_4c8, stats->mUnk_4c4, 0x31);
     RefreshAllTotalStats(stats);
 }

@@ -330,7 +330,7 @@ void RemoveDepartedCharacters(Trial *trial) {
 
 u32 GetSpeciesOrPartnerSpecies(Trial *trial, s32 speciesId) {
     if (speciesId == PARTNER_SPECIES_ID) {
-        return func_020194f4(gGameData->mPlayerRecords + gGameData->mUnk_56e6[trial->mPlayerIndex]);
+        return func_020194f4(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[trial->mPlayerIndex]);
     }
     return speciesId;
 }

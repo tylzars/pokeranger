@@ -411,7 +411,7 @@ void ModeMgr::func_0201e8d0() {
 
 s32 ModeMgr::func_v0(s32 a, u8 b) {
     if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v0((&gGameData->mUnk_56e8)[a], b);
+        mUnk_00064->func_v0((&gGameData->mPlayerInputIndices)[a], b);
         return b;
     }
     return 0;
@@ -419,7 +419,7 @@ s32 ModeMgr::func_v0(s32 a, u8 b) {
 
 s32 ModeMgr::func_0201e868(s32 a, s32 b) {
     if (mUnk_00064 != NULL) {
-        s32 t = (&gGameData->mUnk_56e8)[a];
+        s32 t = (&gGameData->mPlayerInputIndices)[a];
         if (b != 0) {
             mUnk_00064->func_v1(t, 7);
         } else {
@@ -441,7 +441,7 @@ s32 ModeMgr::func_0201e834(s32 a) {
 
 s32 ModeMgr::func_0201e7f8(s32 a, s32 b) {
     if (mUnk_00064 != NULL) {
-        s32 t = (&gGameData->mUnk_56e8)[a];
+        s32 t = (&gGameData->mPlayerInputIndices)[a];
         if (b != 0) {
             mUnk_00064->func_v1(t, 7);
         } else {
@@ -657,7 +657,7 @@ void ModeBase::func_v2(s32 a, s32 b) {
     s32 i;
     gGameData->SetupNewGame();
     InitParty(gGameData->mParties, 0);
-    p = gGameData->mPlayerRecords + gGameData->mUnk_56e6[0];
+    p = gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0];
     if (a > 0x1000) {
         p->mMissionRecords[a - 0x1000].mUnk_00 = 2;
         SetProgressVariable(p);
@@ -665,7 +665,7 @@ void ModeBase::func_v2(s32 a, s32 b) {
     for (i = 0; i < gGameData->mPlayerCount; i++) {
         SetupStartMembers((*(GameData **) &gGameData)->mParties + i, 1);
     }
-    func_02018864(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0], a);
+    func_02018864(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], a);
     if (a >= DELIVERY_MISSION_FIRST_ID && a <= DELIVERY_MISSION_LAST_ID) {
         gGameData->SetupForMission(a);
     }
@@ -674,10 +674,10 @@ void ModeBase::func_v2(s32 a, s32 b) {
     t.mUnk_0d = 0;
     t.mUnk_0c = 0;
     q = gGameData;
-    q->mUnk_741c = a;
-    q->mUnk_7420 = b;
-    q->mUnk_7424 = t.mUnk_08;
-    q->mUnk_7428 = t.mUnk_0c;
+    q->mNextMissionId = a;
+    q->mNextMissionInfoIndex = b;
+    q->mNextMapId = t.mUnk_08;
+    q->mNextIsFreeMode = t.mUnk_0c;
     q->mUnk_7429 = t.mUnk_0d;
 }
 

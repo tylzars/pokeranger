@@ -84,13 +84,13 @@ void RemoveMapObjectData(MapObjectRecord *record, YakumonoObjectData *data) {
 }
 
 void CopyOutMapObjectRecords(MapObjectRecordView *records, SaveData *copy) {
-    copy->mUnk_1644.mUnk_000 = TRUE;
+    copy->mMapObjectRecords.mHasRecords = TRUE;
     for (s32 i = 0; i < 128; i++) {
-        copy->mUnk_1644.mUnk_004[i].mYakumonoStatus = records->mYakumonoStatus;
-        copy->mUnk_1644.mUnk_004[i].mYakumonoId = records->mYakumonoId;
-        copy->mUnk_1644.mUnk_004[i].mSpawnId = records->mSpawnId;
-        copy->mUnk_1644.mUnk_004[i].mMapId = records->mMapId;
-        copy->mUnk_1644.mUnk_004[i].mIndex = records->mIndex;
+        copy->mMapObjectRecords.mUnk_004[i].mYakumonoStatus = records->mYakumonoStatus;
+        copy->mMapObjectRecords.mUnk_004[i].mYakumonoId = records->mYakumonoId;
+        copy->mMapObjectRecords.mUnk_004[i].mSpawnId = records->mSpawnId;
+        copy->mMapObjectRecords.mUnk_004[i].mMapId = records->mMapId;
+        copy->mMapObjectRecords.mUnk_004[i].mIndex = records->mIndex;
         records++;
     }
 }
@@ -104,16 +104,16 @@ void ResetMapObjectRecords(MapObjectRecordView *record) {
 }
 
 void CopyInMapObjectRecords(MapObjectRecordView *records, SaveData *copy) {
-    if (copy->mUnk_1644.mUnk_000 != 0) {
+    if (copy->mMapObjectRecords.mHasRecords != 0) {
         for (s32 i = 0; i < 128; i++) {
-            s16 spawnIndex = copy->mUnk_1644.mUnk_004[i].mSpawnId;
-            s32 status = copy->mUnk_1644.mUnk_004[i].mYakumonoStatus;
-            s32 yakumonoId = copy->mUnk_1644.mUnk_004[i].mYakumonoId;
+            s16 spawnIndex = copy->mMapObjectRecords.mUnk_004[i].mSpawnId;
+            s32 status = copy->mMapObjectRecords.mUnk_004[i].mYakumonoStatus;
+            s32 yakumonoId = copy->mMapObjectRecords.mUnk_004[i].mYakumonoId;
             records->mYakumonoId = yakumonoId;
             records->mYakumonoStatus = status;
             records->mSpawnId = spawnIndex;
-            records->mMapId = copy->mUnk_1644.mUnk_004[i].mMapId;
-            records->mIndex = copy->mUnk_1644.mUnk_004[i].mIndex;
+            records->mMapId = copy->mMapObjectRecords.mUnk_004[i].mMapId;
+            records->mIndex = copy->mMapObjectRecords.mUnk_004[i].mIndex;
             records++;
         }
     } else {

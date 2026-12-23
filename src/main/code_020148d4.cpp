@@ -70,38 +70,40 @@
 #include "file_archive_access_7.h"
 #include "main/code_02097f4c.h"
 
-static s32 data_020f18a8;
+static s32 gInitialPlayerKind;
 
 const u32 gExcludedVariableIds[4] = {0x78, 0x7b, 0xd1, 0xd5};
 
-static u8 data_020f18a0;
-static u8 data_020f18a4;
-static u8 data_020f189c;
+static u8 gPokemonMaxBonus;
+// Never written: the three global bonuses stay 0.
+static u8 gReviveMaxBonus;
+static u8 gHpMaxBonus;
 GameData *gGameData;
-static u8 data_020e50dc = 1;
-static u8 data_020e50d8 = 1;
-s32 data_020e50e0 = 1;
-static char data_020e5138[] = "mission/set_delivery002.dat";
-static char data_020e5170[] = "mission/set_delivery004.dat";
-static char data_020e518c[] = "mission/set_delivery005.dat";
-static char data_020e50e4[] = "mission/set_delivery007.dat";
-static char data_020e5100[] = "mission/set_delivery001.dat";
-static char data_020e5154[] = "mission/set_delivery003.dat";
-static char data_020e51a8[] = "mission/set_delivery006.dat";
-static char data_020e511c[] = "mission/set_delivery008.dat";
-const Unk020dd264 gDeliveryMissionPaths = {{data_020e5100, data_020e5138, data_020e5154, data_020e5170, data_020e518c,
-                                            data_020e51a8, data_020e50e4, data_020e511c}};
-static const Unk020dd284 gMissionProgressTable[13] = {
+static u8 gInitialLevel = 1;
+static u8 gInitialRank = 1;
+s32 gMenuKeysEnabled = 1;
+static char gSetDelivery002DatName[] = "mission/set_delivery002.dat";
+static char gSetDelivery004DatName[] = "mission/set_delivery004.dat";
+static char gSetDelivery005DatName[] = "mission/set_delivery005.dat";
+static char gSetDelivery007DatName[] = "mission/set_delivery007.dat";
+static char gSetDelivery001DatName[] = "mission/set_delivery001.dat";
+static char gSetDelivery003DatName[] = "mission/set_delivery003.dat";
+static char gSetDelivery006DatName[] = "mission/set_delivery006.dat";
+static char gSetDelivery008DatName[] = "mission/set_delivery008.dat";
+const DeliveryMissionPaths gDeliveryMissionPaths = {
+    {gSetDelivery001DatName, gSetDelivery002DatName, gSetDelivery003DatName, gSetDelivery004DatName,
+     gSetDelivery005DatName, gSetDelivery006DatName, gSetDelivery007DatName, gSetDelivery008DatName}};
+static const MissionProgressRow gMissionProgressTable[13] = {
     {13, 0x100e}, {12, 0x100d}, {11, 0x100c}, {10, 0x100b}, {9, 0x100a}, {8, 0x1007}, {7, 0x1006},
     {6, 0x1005},  {5, 0x1004},  {4, 0x1003},  {3, 0x1002},  {1, 0x1001}, {0, 0},
 };
 
-static inline s32 func_02019ff8_inline(CompressibleFile *f) {
-    return (f->mStat & 0x10) != 0 ? 1 : 0;
+static inline BOOL IsDeliveryMissionFileOpen(CompressibleFile *file) {
+    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 
-static inline u32 func_02019ff8_inline2(CompressibleFile *f, s32 n) {
-    return GetFileDataSize(f) * n;
+static inline u32 GetDeliveryMissionFileBytes(CompressibleFile *file, s32 count) {
+    return GetFileDataSize(file) * count;
 }
 
 void RefreshAllTotalStats(PlayStats *stats) {
@@ -110,19 +112,19 @@ void RefreshAllTotalStats(PlayStats *stats) {
 }
 
 void LoadDeliveryMissions() {
-    Unk020dd264 paths = gDeliveryMissionPaths;
+    DeliveryMissionPaths paths = gDeliveryMissionPaths;
     s32 i;
     for (i = 0; i < 8; i++) {
         CompressibleFile f;
         InitFile(&f);
-        if (OpenCompressibleFile(&f, paths.mUnk_00[i])) {
-            Unk020155c8 *data = (Unk020155c8 *) AllocBlock(func_02019ff8_inline2(&f, 1));
+        if (OpenCompressibleFile(&f, paths.mPaths[i])) {
+            DeliveryMissionFile *data = (DeliveryMissionFile *) AllocBlock(GetDeliveryMissionFileBytes(&f, 1));
             ReadFileData(&f, data, 0);
             DC_FlushRange(data, GetFileDataSize(&f));
             RegisterDeliveryMission(gGameData, data);
             FreeBlock(data);
         }
-        if (func_02019ff8_inline(&f)) {
+        if (IsDeliveryMissionFileOpen(&f)) {
             FS_CloseFile(&f);
         }
     }
@@ -130,13 +132,13 @@ void LoadDeliveryMissions() {
 
 void InitCommonData(GameData *game) {
     MI_CpuFill8(game, 0, 0x260c);
-    game->mUnk_0000 = 1;
-    game->mUnk_0001 = 1;
-    game->mUnk_0002 = 1;
+    game->mTextSpeed = 1;
+    game->mKeyLayout = 1;
+    game->mMessageWindowStyle = 1;
     game->mUnk_0003 = 2;
     game->mUnk_0008 = 0;
     game->mDeliveryFlags = 0;
-    game->mUnk_0010 = ComputeRandomFromMacAndTime();
+    game->mRandomPlayerId = ComputeRandomFromMacAndTime();
 }
 
 void InitSaveData(SaveData *save) {
@@ -146,54 +148,54 @@ void InitSaveData(SaveData *save) {
     MI_CpuFill8(save, 0, 0x30d4);
     save->mUnk_0001 = 0;
     save->mUnk_0003 = 0;
-    save->mUnk_000e.mUnk_00[0] = 0;
-    save->mUnk_000c = data_020f18a8;
+    save->mName.mChars[0] = 0;
+    save->mPlayerKind = gInitialPlayerKind;
     for (i = 0; i < 0x100; i++) {
-        save->mUnk_0030.mUnk_00[i] = 0;
+        save->mVariables.mValues[i] = 0;
     }
     for (i = 0; i < 0x7b; i++) {
         ItemTable *d = data_020f4fc8;
-        save->mUnk_0430.mUnk_00[i] = i != 0 ? d->mFlagData[i & 0xffff].mUnk_04 : 0;
+        save->mSecondaryVariables.mValues[i] = i != 0 ? d->mFlagData[i & 0xffff].mUnk_04 : 0;
     }
     for (i = 0; i < 0x25; i++) {
-        save->mUnk_061c.mUnk_00[i] = 0;
+        save->mTrialClearFlags.mFlags[i] = 0;
     }
-    save->mUnk_0030.mUnk_00[0x69] = 1;
-    save->mUnk_0030.mUnk_00[0xcd] = 0xdac;
-    save->mUnk_0030.mUnk_00[0xcf] = 0x1388;
-    save->mUnk_0030.mUnk_00[0x7e] = 0xc350;
+    save->mVariables.mValues[0x69] = 1;
+    save->mVariables.mValues[0xcd] = 0xdac;
+    save->mVariables.mValues[0xcf] = 0x1388;
+    save->mVariables.mValues[0x7e] = 0xc350;
     for (j = 0; j < 0xd6; j++) {
-        save->mUnk_0654.mUnk_00[j] = 0;
+        save->mZukanStates.mStates[j] = 0;
     }
     for (i = 0; i < 0x90; i++) {
         if (i > 18) {
-            save->mUnk_072a.mUnk_00[i] = 0;
+            save->mDictionaryStates.mStates[i] = 0;
         } else {
-            save->mUnk_072a.mUnk_00[i] = 1;
+            save->mDictionaryStates.mStates[i] = 1;
         }
     }
-    ClearStoredPlayStats(&save->mUnk_07bc);
-    save->mUnk_0641 = data_020e50d8;
-    save->mUnk_0642 = data_020e50dc;
-    save->mUnk_0644 = 999;
-    save->mUnk_0646 = 999;
-    save->mUnk_0648 = 0;
-    save->mUnk_0649 = 0;
-    save->mUnk_064a = 0;
-    save->mUnk_064b = 0;
-    save->mUnk_064c = 0;
+    ClearStoredPlayStats(&save->mPlayStats);
+    save->mRank = gInitialRank;
+    save->mLevel = gInitialLevel;
+    save->mReviveCount = 999;
+    save->mHp = 999;
+    save->mPartnerGauge = 0;
+    save->mPartnerGaugeFraction = 0;
+    save->mReviveMaxBonus = 0;
+    save->mHpMaxBonus = 0;
+    save->mPokemonMaxBonus = 0;
     s32 tick = OS_GetTick();
-    save->mUnk_0cb8 = tick | 1;
+    save->mMapRandomValue = tick | 1;
     for (i = 0; i < 0x41; i++) {
-        save->mUnk_0cbc.mUnk_000[i].mUnk_00 = 0;
-        save->mUnk_0cbc.mUnk_000[i].mUnk_01 = 0;
-        save->mUnk_0cbc.mUnk_000[i].mUnk_04 = 0x14996ff;
+        save->mMissionRecords.mRecords[i].mUnk_00 = 0;
+        save->mMissionRecords.mRecords[i].mUnk_01 = 0;
+        save->mMissionRecords.mRecords[i].mUnk_04 = 0x14996ff;
     }
-    save->mUnk_0ec4.mUnk_000 = 0;
+    save->mParty.mIsWritten = 0;
     save->mUnk_14e0.mUnk_00 = 0;
-    save->mUnk_151c.mUnk_00 = 0;
-    save->mUnk_1644.mUnk_000 = 0;
-    save->mUnk_1e48.mUnk_0000 = 0;
+    save->mMissionState.mIsWritten = 0;
+    save->mMapObjectRecords.mHasRecords = 0;
+    save->mMapState.mIsWritten = 0;
 }
 
 void GameData::SetupNewGame() {
@@ -208,16 +210,16 @@ void ApplySaveData(GameData *game, SaveData *save) {
     MI_CpuCopy8(save, &game->mUnk_260c, 0x30d4);
     game->mLocalPlayerIndex = 0;
     SetLocalRecordIndex(game);
-    game->mUnk_56e8 = 0;
+    game->mPlayerInputIndices = 0;
     game->mPlayerCount = 1;
     LoadPlayerRecord(game->mPlayerRecords, save);
-    if (save->mUnk_151c.mUnk_00 != 0) {
-        gMissionData->mUnk_002 = save->mUnk_151c.mUnk_04;
-        game->mUnk_741c = save->mUnk_151c.mUnk_04;
-        game->mUnk_7420 = save->mUnk_151c.mUnk_08;
-        game->mUnk_7424 = save->mUnk_151c.mUnk_0c;
-        game->mUnk_7428 = save->mUnk_151c.mUnk_10;
-        game->mUnk_7429 = save->mUnk_151c.mUnk_11;
+    if (save->mMissionState.mIsWritten != 0) {
+        gMissionData->mUnk_002 = save->mMissionState.mMissionId;
+        game->mNextMissionId = save->mMissionState.mMissionId;
+        game->mNextMissionInfoIndex = save->mMissionState.mMissionInfoIndex;
+        game->mNextMapId = save->mMissionState.mMapId;
+        game->mNextIsFreeMode = save->mMissionState.mIsFreeMode;
+        game->mUnk_7429 = save->mMissionState.mUnk_11;
     }
     gGameData->AddPendingCountToStat();
 }
@@ -238,46 +240,46 @@ u32 GetPlayerType(PlayerRecord *record) {
 }
 
 void LoadPlayerRecord(PlayerRecord *record, SaveData *save) {
-    u16 *name = save->mUnk_000e.mUnk_00;
+    u16 *name = save->mName.mChars;
     s32 i;
     for (i = 0; i < 16; i++) {
         (&record->mName)[i] = *name++;
     }
     record->mUnk_004[14] = 0;
-    record->mPlayerKind = save->mUnk_000c;
+    record->mPlayerKind = save->mPlayerKind;
     for (i = 0; i < 0x100; i++) {
-        record->mVariables[i] = save->mUnk_0030.mUnk_00[i];
+        record->mVariables[i] = save->mVariables.mValues[i];
     }
     for (i = 0; i < 0x7b; i++) {
-        record->mUnk_424[i] = save->mUnk_0430.mUnk_00[i];
+        record->mUnk_424[i] = save->mSecondaryVariables.mValues[i];
     }
     for (i = 0; i < 0xd6; i++) {
-        if (save->mUnk_0654.mUnk_00[i] == 1) {
+        if (save->mZukanStates.mStates[i] == 1) {
             record->mUnk_635[i] = 1;
-        } else if (save->mUnk_0654.mUnk_00[i] == 2) {
+        } else if (save->mZukanStates.mStates[i] == 2) {
             record->mUnk_635[i] = 2;
         } else {
             record->mUnk_635[i] = 0;
         }
     }
     for (i = 0; i < 0x90; i++) {
-        record->mUnk_73c[i] = save->mUnk_072a.mUnk_00[i];
+        record->mUnk_73c[i] = save->mDictionaryStates.mStates[i];
     }
     for (i = 0; i < 0x41; i++) {
-        record->mMissionRecords[i].mUnk_00 = save->mUnk_0cbc.mUnk_000[i].mUnk_00;
-        record->mMissionRecords[i].mUnk_01 = save->mUnk_0cbc.mUnk_000[i].mUnk_01;
-        record->mMissionRecords[i].mUnk_04 = save->mUnk_0cbc.mUnk_000[i].mUnk_04;
+        record->mMissionRecords[i].mUnk_00 = save->mMissionRecords.mRecords[i].mUnk_00;
+        record->mMissionRecords[i].mIsCompleted = save->mMissionRecords.mRecords[i].mUnk_01;
+        record->mMissionRecords[i].mUnk_04 = save->mMissionRecords.mRecords[i].mUnk_04;
     }
-    record->mRank = save->mUnk_0641;
-    record->mLevel = save->mUnk_0642;
-    record->mExperience = save->mUnk_0650;
-    record->mUnk_9e2 = save->mUnk_0644;
-    record->mHp = save->mUnk_0646;
-    record->mPartnerGauge = save->mUnk_0648;
-    record->mPartnerGaugeFraction = save->mUnk_0649;
-    record->mUnk_9de = save->mUnk_064a;
-    record->mUnk_9df = save->mUnk_064b;
-    record->mUnk_9e0 = save->mUnk_064c;
+    record->mRank = save->mRank;
+    record->mLevel = save->mLevel;
+    record->mExperience = save->mExperience;
+    record->mReviveCount = save->mReviveCount;
+    record->mHp = save->mHp;
+    record->mPartnerGauge = save->mPartnerGauge;
+    record->mPartnerGaugeFraction = save->mPartnerGaugeFraction;
+    record->mReviveMaxBonus = save->mReviveMaxBonus;
+    record->mUnk_9df = save->mHpMaxBonus;
+    record->mUnk_9e0 = save->mPokemonMaxBonus;
     RefreshLevelStats(record);
     SyncStatusVariables(record);
     SetProgressVariable(record);
@@ -298,51 +300,51 @@ void SavePlayerRecord(PlayerRecord *record, SaveData *save) {
     u16 *name = &record->mName;
     s32 i;
     for (i = 0; i < 16; i++) {
-        save->mUnk_000e.mUnk_00[i] = name[i];
+        save->mName.mChars[i] = name[i];
     }
-    save->mUnk_000c = record->mPlayerKind;
+    save->mPlayerKind = record->mPlayerKind;
     for (i = 0; i < 0x100; i++) {
-        save->mUnk_0030.mUnk_00[i] = record->mVariables[i];
+        save->mVariables.mValues[i] = record->mVariables[i];
     }
     for (i = 0; i < 0x7b; i++) {
-        save->mUnk_0430.mUnk_00[i] = record->mUnk_424[i];
+        save->mSecondaryVariables.mValues[i] = record->mUnk_424[i];
     }
     for (i = 0; i < 0xd6; i++) {
         if (func_02019250(record, i) != 0) {
-            save->mUnk_0654.mUnk_00[i] = 1;
+            save->mZukanStates.mStates[i] = 1;
         } else if (func_02019218(record, i) != 0) {
-            save->mUnk_0654.mUnk_00[i] = 2;
+            save->mZukanStates.mStates[i] = 2;
         } else {
-            save->mUnk_0654.mUnk_00[i] = 0;
+            save->mZukanStates.mStates[i] = 0;
         }
     }
     for (i = 0; i < 0x90; i++) {
-        save->mUnk_072a.mUnk_00[i] = record->mUnk_73c[i];
+        save->mDictionaryStates.mStates[i] = record->mUnk_73c[i];
     }
     for (i = 0; i < 0x41; i++) {
-        save->mUnk_0cbc.mUnk_000[i].mUnk_00 = record->mMissionRecords[i].mUnk_00;
-        save->mUnk_0cbc.mUnk_000[i].mUnk_01 = record->mMissionRecords[i].mUnk_01;
-        save->mUnk_0cbc.mUnk_000[i].mUnk_04 = record->mMissionRecords[i].mUnk_04;
+        save->mMissionRecords.mRecords[i].mUnk_00 = record->mMissionRecords[i].mUnk_00;
+        save->mMissionRecords.mRecords[i].mUnk_01 = record->mMissionRecords[i].mIsCompleted;
+        save->mMissionRecords.mRecords[i].mUnk_04 = record->mMissionRecords[i].mUnk_04;
     }
-    save->mUnk_0641 = record->mRank;
-    save->mUnk_0642 = record->mLevel;
-    save->mUnk_0650 = record->mExperience;
-    save->mUnk_0644 = record->mUnk_9e2;
-    save->mUnk_0646 = record->mHp;
-    save->mUnk_0648 = record->mPartnerGauge;
-    save->mUnk_0649 = record->mPartnerGaugeFraction;
-    save->mUnk_064a = record->mUnk_9de;
-    save->mUnk_064b = record->mUnk_9df;
-    save->mUnk_064c = record->mUnk_9e0;
+    save->mRank = record->mRank;
+    save->mLevel = record->mLevel;
+    save->mExperience = record->mExperience;
+    save->mReviveCount = record->mReviveCount;
+    save->mHp = record->mHp;
+    save->mPartnerGauge = record->mPartnerGauge;
+    save->mPartnerGaugeFraction = record->mPartnerGaugeFraction;
+    save->mReviveMaxBonus = record->mReviveMaxBonus;
+    save->mHpMaxBonus = record->mUnk_9df;
+    save->mPokemonMaxBonus = record->mUnk_9e0;
 }
 
-void func_02019940(PlayerRecord *record, s32 value) {
+void SetReviveCount(PlayerRecord *record, s32 value) {
     if (value < 0) {
         value = 0;
-    } else if (value > record->mUnk_9ea) {
-        value = record->mUnk_9ea;
+    } else if (value > record->mReviveMax) {
+        value = record->mReviveMax;
     }
-    record->mUnk_9e2 = value;
+    record->mReviveCount = value;
 }
 
 void SetHp(PlayerRecord *record, s32 value) {
@@ -379,16 +381,18 @@ void SetPartnerGaugeFraction(PlayerRecord *record, s32 hundredths) {
     record->mPartnerGaugeFraction = hundredths;
 }
 
-static inline s32 func_0201984c_inline2(PlayerRecord *a, s32 i, const Unk020dd284 *const p) {
-    return (p[i].mUnk_04 > 0x1000) ? (a->mMissionRecords[p[i].mUnk_04 - 0x1000].mUnk_01 != 0) : 0;
+static inline BOOL IsRowMissionCompleted(PlayerRecord *record, s32 row, const MissionProgressRow *const table) {
+    return (table[row].mMissionId > 0x1000)
+               ? (record->mMissionRecords[table[row].mMissionId - 0x1000].mIsCompleted != 0)
+               : 0;
 }
 
 u32 GetMissionProgress(PlayerRecord *record) {
     u32 progress = 0;
     s32 i;
     for (i = 0; i < 13; i++) {
-        if (func_0201984c_inline2(record, i, gMissionProgressTable) != 0) {
-            progress = gMissionProgressTable[i].mUnk_00;
+        if (IsRowMissionCompleted(record, i, gMissionProgressTable) != 0) {
+            progress = gMissionProgressTable[i].mProgress;
             break;
         }
     }
@@ -534,13 +538,13 @@ void RefreshLevelStats(PlayerRecord *record) {
         level = game->mLevelMax;
     }
     levelRow = game->mLevelTable + level - 1;
-    record->mUnk_9ea = data_020f18a4 + (rankRow[2] + record->mUnk_9de);
-    record->mUnk_9ee = data_020f18a0 + (rankRow[3] + record->mUnk_9e0);
+    record->mReviveMax = gReviveMaxBonus + (rankRow[2] + record->mReviveMaxBonus);
+    record->mUnk_9ee = gPokemonMaxBonus + (rankRow[3] + record->mUnk_9e0);
     record->mPartnerGaugeMax = rankRow[4];
-    record->mHpMax = data_020f189c + (levelRow->mHpMax + record->mUnk_9df);
-    record->mUnk_9e8 = func_02014908(levelRow);
+    record->mHpMax = gHpMaxBonus + (levelRow->mHpMax + record->mUnk_9df);
+    record->mLineLengthLimit = ComputeLineLengthLimit(levelRow);
     record->mUnk_9e6 = levelRow->mUnk_08;
-    func_02019940(record, record->mUnk_9e2);
+    SetReviveCount(record, record->mReviveCount);
     SetHp(record, record->mHp);
     SetPartnerGaugeFraction(record, record->mPartnerGaugeFraction);
 }
@@ -676,21 +680,21 @@ void func_02019288(PlayerRecord *record, s32 entry) {
     record->func_0201931c();
 }
 
-s32 func_02019250(PlayerRecord *a, u32 b) {
-    if (a->mUnk_635[b] != 1) {
+s32 func_02019250(PlayerRecord *record, u32 pokemonNumber) {
+    if (record->mUnk_635[pokemonNumber] != 1) {
         return FALSE;
     }
-    if (GetStatEntry(gPlayStats, 0x31000000, b) == 1) {
+    if (GetStatEntry(gPlayStats, 0x31000000, pokemonNumber) == 1) {
         return TRUE;
     }
     return FALSE;
 }
 
-s32 func_02019218(PlayerRecord *a, u32 b) {
-    if (a->mUnk_635[b] != 2) {
+s32 func_02019218(PlayerRecord *record, u32 pokemonNumber) {
+    if (record->mUnk_635[pokemonNumber] != 2) {
         return FALSE;
     }
-    if (GetStatEntry(gPlayStats, 0x31000000, b) == 1) {
+    if (GetStatEntry(gPlayStats, 0x31000000, pokemonNumber) == 1) {
         return TRUE;
     }
     return FALSE;
@@ -774,7 +778,7 @@ s32 func_020190dc(PlayerRecord *a, s32 b) {
 s32 func_020190bc(PlayerRecord *a) {
     s32 i;
     for (i = 1; i < 37; i++) {
-        if (a->mUnk_610[i] == 0) {
+        if (a->mTrialClearFlags[i] == 0) {
             return i;
         }
     }
@@ -822,153 +826,153 @@ void func_02018864(PlayerRecord *a, s32 b) {
     switch (b) {
         default:
             a->mMissionRecords[14].mUnk_00 = 5;
-            a->mMissionRecords[14].mUnk_01 = 1;
+            a->mMissionRecords[14].mIsCompleted = 1;
             SetProgressVariable(a);
             SetProgressVariable(a);
         case 0xd:
         case 0x100e:
             a->mMissionRecords[30].mUnk_00 = 5;
-            a->mMissionRecords[30].mUnk_01 = 1;
+            a->mMissionRecords[30].mIsCompleted = 1;
             SetProgressVariable(a);
             SetProgressVariable(a);
         case 0x101e:
             a->mMissionRecords[13].mUnk_00 = 5;
-            a->mMissionRecords[13].mUnk_01 = 1;
+            a->mMissionRecords[13].mIsCompleted = 1;
             SetProgressVariable(a);
             SetProgressVariable(a);
         case 0xc:
         case 0x100d:
             a->mMissionRecords[29].mUnk_00 = 5;
-            a->mMissionRecords[29].mUnk_01 = 1;
+            a->mMissionRecords[29].mIsCompleted = 1;
             SetProgressVariable(a);
             SetProgressVariable(a);
         case 0x101d:
             a->mMissionRecords[12].mUnk_00 = 5;
-            a->mMissionRecords[12].mUnk_01 = 1;
+            a->mMissionRecords[12].mIsCompleted = 1;
             SetProgressVariable(a);
             SetProgressVariable(a);
         case 0xb:
         case 0x100c:
             a->mMissionRecords[28].mUnk_00 = 5;
-            a->mMissionRecords[28].mUnk_01 = 1;
+            a->mMissionRecords[28].mIsCompleted = 1;
             SetProgressVariable(a);
             SetProgressVariable(a);
         case 0x101c:
             a->mMissionRecords[11].mUnk_00 = 5;
-            a->mMissionRecords[11].mUnk_01 = 1;
+            a->mMissionRecords[11].mIsCompleted = 1;
             SetProgressVariable(a);
             SetProgressVariable(a);
         case 0xa:
         case 0x100b:
             a->mMissionRecords[27].mUnk_00 = 5;
-            a->mMissionRecords[27].mUnk_01 = 1;
+            a->mMissionRecords[27].mIsCompleted = 1;
             SetProgressVariable(a);
             SetProgressVariable(a);
         case 0x101b:
             a->mMissionRecords[10].mUnk_00 = 5;
-            a->mMissionRecords[10].mUnk_01 = 1;
+            a->mMissionRecords[10].mIsCompleted = 1;
             SetProgressVariable(a);
             SetProgressVariable(a);
         case 0x9:
         case 0x100a:
         case 0x101a:
             a->mMissionRecords[9].mUnk_00 = 5;
-            a->mMissionRecords[9].mUnk_01 = 1;
+            a->mMissionRecords[9].mIsCompleted = 1;
             SetProgressVariable(a);
             SetProgressVariable(a);
         case 0x1009:
             a->mMissionRecords[8].mUnk_00 = 5;
-            a->mMissionRecords[8].mUnk_01 = 1;
+            a->mMissionRecords[8].mIsCompleted = 1;
             SetProgressVariable(a);
             SetProgressVariable(a);
         case 0x1008:
             a->mMissionRecords[25].mUnk_00 = 5;
-            a->mMissionRecords[25].mUnk_01 = 1;
+            a->mMissionRecords[25].mIsCompleted = 1;
             SetProgressVariable(a);
             SetProgressVariable(a);
         case 0x1019:
             a->mMissionRecords[7].mUnk_00 = 5;
-            a->mMissionRecords[7].mUnk_01 = 1;
+            a->mMissionRecords[7].mIsCompleted = 1;
             SetProgressVariable(a);
             SetProgressVariable(a);
         case 0x8:
         case 0x1007:
             a->mMissionRecords[24].mUnk_00 = 5;
-            a->mMissionRecords[24].mUnk_01 = 1;
+            a->mMissionRecords[24].mIsCompleted = 1;
             SetProgressVariable(a);
             SetProgressVariable(a);
         case 0x1018:
             a->mMissionRecords[6].mUnk_00 = 5;
-            a->mMissionRecords[6].mUnk_01 = 1;
+            a->mMissionRecords[6].mIsCompleted = 1;
             SetProgressVariable(a);
             SetProgressVariable(a);
         case 0x7:
         case 0x1006:
             a->mMissionRecords[23].mUnk_00 = 5;
-            a->mMissionRecords[23].mUnk_01 = 1;
+            a->mMissionRecords[23].mIsCompleted = 1;
             SetProgressVariable(a);
             SetProgressVariable(a);
         case 0x1017:
             a->mMissionRecords[5].mUnk_00 = 5;
-            a->mMissionRecords[5].mUnk_01 = 1;
+            a->mMissionRecords[5].mIsCompleted = 1;
             SetProgressVariable(a);
             SetProgressVariable(a);
         case 0x6:
         case 0x1005:
             a->mMissionRecords[22].mUnk_00 = 5;
-            a->mMissionRecords[22].mUnk_01 = 1;
+            a->mMissionRecords[22].mIsCompleted = 1;
             SetProgressVariable(a);
             SetProgressVariable(a);
         case 0x1016:
             a->mMissionRecords[4].mUnk_00 = 5;
-            a->mMissionRecords[4].mUnk_01 = 1;
+            a->mMissionRecords[4].mIsCompleted = 1;
             SetProgressVariable(a);
             SetProgressVariable(a);
         case 0x5:
         case 0x1004:
             a->mMissionRecords[21].mUnk_00 = 5;
-            a->mMissionRecords[21].mUnk_01 = 1;
+            a->mMissionRecords[21].mIsCompleted = 1;
             SetProgressVariable(a);
             SetProgressVariable(a);
         case 0x1015:
             a->mMissionRecords[3].mUnk_00 = 5;
-            a->mMissionRecords[3].mUnk_01 = 1;
+            a->mMissionRecords[3].mIsCompleted = 1;
             SetProgressVariable(a);
             SetProgressVariable(a);
         case 0x4:
         case 0x1003:
             a->mMissionRecords[20].mUnk_00 = 5;
-            a->mMissionRecords[20].mUnk_01 = 1;
+            a->mMissionRecords[20].mIsCompleted = 1;
             SetProgressVariable(a);
             SetProgressVariable(a);
         case 0x1014:
             a->mMissionRecords[2].mUnk_00 = 5;
-            a->mMissionRecords[2].mUnk_01 = 1;
+            a->mMissionRecords[2].mIsCompleted = 1;
             SetProgressVariable(a);
             SetProgressVariable(a);
         case 0x3:
         case 0x1002:
             a->mMissionRecords[19].mUnk_00 = 5;
-            a->mMissionRecords[19].mUnk_01 = 1;
+            a->mMissionRecords[19].mIsCompleted = 1;
             SetProgressVariable(a);
             SetProgressVariable(a);
         case 0x1013:
             a->mMissionRecords[1].mUnk_00 = 5;
-            a->mMissionRecords[1].mUnk_01 = 1;
+            a->mMissionRecords[1].mIsCompleted = 1;
             SetProgressVariable(a);
             SetProgressVariable(a);
         case 0x1:
         case 0x1001:
             a->mMissionRecords[16].mUnk_00 = 5;
-            a->mMissionRecords[16].mUnk_01 = 1;
+            a->mMissionRecords[16].mIsCompleted = 1;
             SetProgressVariable(a);
             SetProgressVariable(a);
             a->mMissionRecords[17].mUnk_00 = 5;
-            a->mMissionRecords[17].mUnk_01 = 1;
+            a->mMissionRecords[17].mIsCompleted = 1;
             SetProgressVariable(a);
             SetProgressVariable(a);
             a->mMissionRecords[18].mUnk_00 = 5;
-            a->mMissionRecords[18].mUnk_01 = 1;
+            a->mMissionRecords[18].mIsCompleted = 1;
             SetProgressVariable(a);
             SetProgressVariable(a);
         case 0x1010:
@@ -979,34 +983,34 @@ void func_02018864(PlayerRecord *a, s32 b) {
     }
     switch (b) {
         default:
-            gGameData->mPlayerRecords[gGameData->mUnk_56e6[0]].mVariables[103] = 1;
+            gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mVariables[103] = 1;
             SetStat(gPlayStats, 0x1100001c, 1);
             SetVariable(gMissionState, 0x10006a, 2);
         case 0xd:
         case 0x100e:
         case 0x101e:
-            gGameData->mPlayerRecords[gGameData->mUnk_56e6[0]].mVariables[118] = 1;
+            gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mVariables[118] = 1;
         case 0xb:
         case 0xc:
         case 0x100c:
         case 0x100d:
         case 0x101d:
-            gGameData->mPlayerRecords[gGameData->mUnk_56e6[0]].mVariables[2] = 1;
+            gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mVariables[2] = 1;
         case 0xa:
         case 0x100b:
         case 0x101b:
         case 0x101c:
-            gGameData->mPlayerRecords[gGameData->mUnk_56e6[0]].mVariables[111] = 1;
-            gGameData->mPlayerRecords[gGameData->mUnk_56e6[0]].mVariables[113] = 1;
-            gGameData->mPlayerRecords[gGameData->mUnk_56e6[0]].mVariables[114] = 1;
-            gGameData->mPlayerRecords[gGameData->mUnk_56e6[0]].mVariables[121] = 1;
+            gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mVariables[111] = 1;
+            gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mVariables[113] = 1;
+            gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mVariables[114] = 1;
+            gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mVariables[121] = 1;
         case 0x9:
         case 0x1009:
         case 0x100a:
         case 0x101a:
-            gGameData->mPlayerRecords[gGameData->mUnk_56e6[0]].mVariables[1] = 1;
+            gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mVariables[1] = 1;
         case 0x1008:
-            gGameData->mPlayerRecords[gGameData->mUnk_56e6[0]].mVariables[119] = 1;
+            gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mVariables[119] = 1;
         case 0x6:
         case 0x7:
         case 0x8:
@@ -1016,12 +1020,12 @@ void func_02018864(PlayerRecord *a, s32 b) {
         case 0x1017:
         case 0x1018:
         case 0x1019:
-            gGameData->mPlayerRecords[gGameData->mUnk_56e6[0]].mVariables[0] = 1;
+            gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mVariables[0] = 1;
         case 0x5:
         case 0x1004:
         case 0x1015:
         case 0x1016:
-            gGameData->mPlayerRecords[gGameData->mUnk_56e6[0]].mVariables[105] = 1;
+            gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mVariables[105] = 1;
         case 0x1:
         case 0x3:
         case 0x4:
@@ -1068,7 +1072,7 @@ void SetupStartMembers(Party *party, s32 withPartner) {
     party->mMembers[0].mData.mRecord.mUnk_00B.mPosition.mVec.z = party->mPosition.z;
     party->mMembers[0].mData.mRecord.mUnk_00B.mHeading = 0;
     party->mMembers[0].mData.mRecord.mUnk_00B.mIds.mPlayerType =
-        GetPlayerType(gGameData->mPlayerRecords + gGameData->mUnk_56e6[party->mPlayerIndex]);
+        GetPlayerType(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[party->mPlayerIndex]);
     party->mMembers[0].mTalkScriptId = 0;
     party->mMembers[0].mUnk_10 = 0;
     party->mMembers[0].mRecalled = 0;
@@ -1076,7 +1080,7 @@ void SetupStartMembers(Party *party, s32 withPartner) {
         party->mMemberCount = 2;
         party->mMembers[PARTY_MEMBER_POKEMON].mKind = 1;
         party->mMembers[1].mData.mRecord.mPokemon.mSpecies =
-            func_020194f4(gGameData->mPlayerRecords + gGameData->mUnk_56e6[party->mPlayerIndex]);
+            func_020194f4(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[party->mPlayerIndex]);
         party->mMembers[1].mData.mRecord.mPokemon.mKind = 1;
         party->mMembers[1].mData.mRecord.mPokemon.mPokemonFlags = 0;
         party->mMembers[1].mData.mRecord.mPokemon.mPosition.mVec.x = party->mPosition.x;
@@ -1101,49 +1105,49 @@ enum Unk020184c8A { Unk020184c8A_0 };
 
 void SaveParty(Party *party, SaveData *save) {
     u32 i;
-    save->mUnk_0ec4.mUnk_000 = 1;
-    save->mUnk_0ec4.mUnk_002 = party->mMemberCount;
-    save->mUnk_0ec4.mUnk_004[0] = party->mPosition.x;
-    save->mUnk_0ec4.mUnk_004[1] = party->mPosition.y;
-    save->mUnk_0ec4.mUnk_004[2] = party->mPosition.z;
-    save->mUnk_0ec4.mUnk_004[3] = party->mCameraGoal.x;
-    save->mUnk_0ec4.mUnk_004[4] = party->mCameraGoal.y;
-    save->mUnk_0ec4.mUnk_004[5] = party->mCameraGoal.z;
+    save->mParty.mIsWritten = 1;
+    save->mParty.mMemberCount = party->mMemberCount;
+    save->mParty.mUnk_004[0] = party->mPosition.x;
+    save->mParty.mUnk_004[1] = party->mPosition.y;
+    save->mParty.mUnk_004[2] = party->mPosition.z;
+    save->mParty.mUnk_004[3] = party->mCameraGoal.x;
+    save->mParty.mUnk_004[4] = party->mCameraGoal.y;
+    save->mParty.mUnk_004[5] = party->mCameraGoal.z;
     for (i = 0; i < party->mMemberCount; i++) {
         SaveMemberState(&party->mMembers[i]);
         if (party->mMembers[i].mKind == PARTY_MEMBER_PLAYER) {
-            save->mUnk_0ec4.mUnk_rows[i].mUnk_00 = 1;
-            save->mUnk_0ec4.mUnk_rows[i].mUnk_04 = party->mMembers[i].mData.mRecord.mUnk_00B.mPlayerIndex;
-            save->mUnk_0ec4.mUnk_rows[i].mUnk_08 = party->mMembers[i].mData.mRecord.mUnk_00B.mPlayerKind;
-            save->mUnk_0ec4.mUnk_rows[i].mUnk_0c = party->mMembers[i].mData.mRecord.mUnk_00B.mRideKind;
-            save->mUnk_0ec4.mUnk_rows[i].mUnk_10 = party->mMembers[i].mData.mRecord.mUnk_00B.mUnk_0c;
-            save->mUnk_0ec4.mUnk_rows[i].mUnk_1c = party->mMembers[i].mData.mRecord.mUnk_00B.mPosition;
-            save->mUnk_0ec4.mUnk_rows[i].mUnk_28 = party->mMembers[i].mData.mRecord.mUnk_00B.mHeading;
+            save->mParty.mUnk_rows[i].mUnk_00 = 1;
+            save->mParty.mUnk_rows[i].mUnk_04 = party->mMembers[i].mData.mRecord.mUnk_00B.mPlayerIndex;
+            save->mParty.mUnk_rows[i].mUnk_08 = party->mMembers[i].mData.mRecord.mUnk_00B.mPlayerKind;
+            save->mParty.mUnk_rows[i].mUnk_0c = party->mMembers[i].mData.mRecord.mUnk_00B.mRideKind;
+            save->mParty.mUnk_rows[i].mUnk_10 = party->mMembers[i].mData.mRecord.mUnk_00B.mUnk_0c;
+            save->mParty.mUnk_rows[i].mUnk_1c = party->mMembers[i].mData.mRecord.mUnk_00B.mPosition;
+            save->mParty.mUnk_rows[i].mUnk_28 = party->mMembers[i].mData.mRecord.mUnk_00B.mHeading;
             Unk020184c8A x = (Unk020184c8A) party->mMembers[i].mData.mRecord.mUnk_00B.mIds.mPlayerType;
             u32 y = party->mMembers[i].mData.mRecord.mUnk_00B.mIds.mSpawnId;
-            save->mUnk_0ec4.mUnk_rows[i].mUnk_2c = x;
-            save->mUnk_0ec4.mUnk_rows[i].mUnk_30 = y;
+            save->mParty.mUnk_rows[i].mUnk_2c = x;
+            save->mParty.mUnk_rows[i].mUnk_30 = y;
         } else if (party->mMembers[i].mKind == PARTY_MEMBER_POKEMON) {
-            save->mUnk_0ec4.mUnk_rows[i].mUnk_00 = 0;
-            save->mUnk_0ec4.mUnk_rows[i].mUnk_04w = party->mMembers[i].mData.mRecord.mPokemon.mSpecies;
-            save->mUnk_0ec4.mUnk_rows[i].mUnk_08 = party->mMembers[i].mData.mRecord.mPokemon.mKind;
-            save->mUnk_0ec4.mUnk_rows[i].mUnk_0c = party->mMembers[i].mData.mRecord.mPokemon.mPokemonFlags;
-            save->mUnk_0ec4.mUnk_rows[i].mUnk_10D = party->mMembers[i].mData.mRecord.mPokemon.mPosition;
-            save->mUnk_0ec4.mUnk_rows[i].mUnk_1c.mVec.x = party->mMembers[i].mData.mRecord.mPokemon.mHeading;
-            save->mUnk_0ec4.mUnk_rows[i].mUnk_1c.mVec.y = party->mMembers[i].mData.mRecord.mPokemon.mUnk_1c;
-            save->mUnk_0ec4.mUnk_rows[i].mUnk_1c.mVec.z = party->mMembers[i].mData.mRecord.mPokemon.mUnk_20;
-            save->mUnk_0ec4.mUnk_rows[i].mUnk_28b.mSpawnMapId = party->mMembers[i].mData.mRecord.mPokemon.mSpawnMapId;
-            save->mUnk_0ec4.mUnk_rows[i].mUnk_28b.mSpawnId = party->mMembers[i].mData.mRecord.mPokemon.mSpawnId;
-            save->mUnk_0ec4.mUnk_rows[i].mUnk_2cb.mPlayerIndex = party->mMembers[i].mData.mRecord.mPokemon.mPlayerIndex;
-            save->mUnk_0ec4.mUnk_rows[i].mUnk_2cb.mUnk_02 = party->mMembers[i].mData.mRecord.mPokemon.mUnk_2a;
-            save->mUnk_0ec4.mUnk_rows[i].mUnk_30 = party->mMembers[i].mData.mRecord.mPokemon.mUnk_2c;
-            save->mUnk_0ec4.mUnk_rows[i].mUnk_34 = party->mMembers[i].mData.mRidden;
-            save->mUnk_0ec4.mUnk_rows[i].mUnk_35 = party->mMembers[i].mData.mNotRemovable;
+            save->mParty.mUnk_rows[i].mUnk_00 = 0;
+            save->mParty.mUnk_rows[i].mUnk_04w = party->mMembers[i].mData.mRecord.mPokemon.mSpecies;
+            save->mParty.mUnk_rows[i].mUnk_08 = party->mMembers[i].mData.mRecord.mPokemon.mKind;
+            save->mParty.mUnk_rows[i].mUnk_0c = party->mMembers[i].mData.mRecord.mPokemon.mPokemonFlags;
+            save->mParty.mUnk_rows[i].mUnk_10D = party->mMembers[i].mData.mRecord.mPokemon.mPosition;
+            save->mParty.mUnk_rows[i].mUnk_1c.mVec.x = party->mMembers[i].mData.mRecord.mPokemon.mHeading;
+            save->mParty.mUnk_rows[i].mUnk_1c.mVec.y = party->mMembers[i].mData.mRecord.mPokemon.mUnk_1c;
+            save->mParty.mUnk_rows[i].mUnk_1c.mVec.z = party->mMembers[i].mData.mRecord.mPokemon.mUnk_20;
+            save->mParty.mUnk_rows[i].mUnk_28b.mSpawnMapId = party->mMembers[i].mData.mRecord.mPokemon.mSpawnMapId;
+            save->mParty.mUnk_rows[i].mUnk_28b.mSpawnId = party->mMembers[i].mData.mRecord.mPokemon.mSpawnId;
+            save->mParty.mUnk_rows[i].mUnk_2cb.mPlayerIndex = party->mMembers[i].mData.mRecord.mPokemon.mPlayerIndex;
+            save->mParty.mUnk_rows[i].mUnk_2cb.mUnk_02 = party->mMembers[i].mData.mRecord.mPokemon.mUnk_2a;
+            save->mParty.mUnk_rows[i].mUnk_30 = party->mMembers[i].mData.mRecord.mPokemon.mUnk_2c;
+            save->mParty.mUnk_rows[i].mUnk_34 = party->mMembers[i].mData.mRidden;
+            save->mParty.mUnk_rows[i].mUnk_35 = party->mMembers[i].mData.mNotRemovable;
         }
-        save->mUnk_0ec4.mUnk_rows[i].mUnk_38 = party->mMembers[i].mTalkScriptId;
-        save->mUnk_0ec4.mUnk_rows[i].mUnk_3a = party->mMembers[i].mCharacterId;
-        save->mUnk_0ec4.mUnk_rows[i].mUnk_3c = party->mMembers[i].mUnk_10;
-        save->mUnk_0ec4.mUnk_rows[i].mUnk_01 = party->mMembers[i].mRecalled;
+        save->mParty.mUnk_rows[i].mUnk_38 = party->mMembers[i].mTalkScriptId;
+        save->mParty.mUnk_rows[i].mUnk_3a = party->mMembers[i].mCharacterId;
+        save->mParty.mUnk_rows[i].mUnk_3c = party->mMembers[i].mUnk_10;
+        save->mParty.mUnk_rows[i].mUnk_01 = party->mMembers[i].mRecalled;
     }
 }
 
@@ -1201,13 +1205,13 @@ void CopyPartyFromSaveData(Party *party, SaveData *save) {
     }
 }
 
-void func_02018280(Party *party) {
+void DetachPartyFromSpawns(Party *party) {
     u32 i;
     for (i = 0; i < party->mMemberCount; i++) {
         if (party->mMembers[i].mKind == PARTY_MEMBER_PLAYER) {
             if (party->mMembers[i].mData.mRecord.mUnk_00B.mPlayerKind == 2) {
                 RemoveMemberAt(party, i);
-                func_02018280(party);
+                DetachPartyFromSpawns(party);
                 return;
             }
         } else if (party->mMembers[i].mKind == PARTY_MEMBER_POKEMON) {
@@ -1217,66 +1221,66 @@ void func_02018280(Party *party) {
     }
 }
 
-void func_02018260(Party *party) {
+void UpdatePartyAndPlayFrames(Party *party) {
     AddStat64(gPlayStats, 0x13000000, 1);
     UpdateParty(party);
 }
 
-void func_02018188(GameData *a) {
-    Unk0201800cD v;
-    ClearItemObtained(a->mPlayerRecords + a->mLocalPlayerIndex, 12);
-    InitParty(&a->mParties[0], 0);
-    SetupStartMembers(&a->mParties[a->mLocalPlayerIndex], 0);
+void func_02018188(GameData *game) {
+    Unk0201800cD nextMission;
+    ClearItemObtained(game->mPlayerRecords + game->mLocalPlayerIndex, 12);
+    InitParty(&game->mParties[0], 0);
+    SetupStartMembers(&game->mParties[game->mLocalPlayerIndex], FALSE);
     gMissionData->mUnk_002 = 0x1010;
     data_020f18c8->mUnk_08.func_0201e754();
     data_020f18c8->mUnk_08.func_0201e590(3);
     data_020f18c8->mUnk_08.func_0201e590(2);
     data_020f18c8->mUnk_08.func_0201e584(6);
     data_020f18c8->mUnk_08.func_0201e578(32);
-    v.mUnk_08 = 0;
-    v.mUnk_0d = 0;
-    v.mUnk_0c = 0;
-    a->mUnk_741c = 0x1010;
-    a->mUnk_7420 = 0;
-    a->mUnk_7424 = v.mUnk_08;
-    a->mUnk_7428 = v.mUnk_0c;
-    a->mUnk_7429 = v.mUnk_0d;
+    nextMission.mUnk_08 = 0;
+    nextMission.mUnk_0d = 0;
+    nextMission.mUnk_0c = 0;
+    game->mNextMissionId = 0x1010;
+    game->mNextMissionInfoIndex = 0;
+    game->mNextMapId = nextMission.mUnk_08;
+    game->mNextIsFreeMode = nextMission.mUnk_0c;
+    game->mUnk_7429 = nextMission.mUnk_0d;
 }
 
-void func_020180f0(GameData *a) {
-    Unk0201800cD v;
-    ClearItemObtained(a->mPlayerRecords + a->mLocalPlayerIndex, 12);
-    InitParty(&a->mParties[0], 0);
-    SetupStartMembers(&a->mParties[a->mLocalPlayerIndex], 1);
+void func_020180f0(GameData *game) {
+    Unk0201800cD nextMission;
+    ClearItemObtained(game->mPlayerRecords + game->mLocalPlayerIndex, 12);
+    InitParty(&game->mParties[0], 0);
+    SetupStartMembers(&game->mParties[game->mLocalPlayerIndex], TRUE);
     gMissionData->mUnk_002 = 0x1011;
-    v.mUnk_08 = 0;
-    v.mUnk_0d = 0;
-    v.mUnk_0c = 0;
-    a->mUnk_741c = 0x1011;
-    a->mUnk_7420 = 0;
-    a->mUnk_7424 = v.mUnk_08;
-    a->mUnk_7428 = v.mUnk_0c;
-    a->mUnk_7429 = v.mUnk_0d;
+    nextMission.mUnk_08 = 0;
+    nextMission.mUnk_0d = 0;
+    nextMission.mUnk_0c = 0;
+    game->mNextMissionId = 0x1011;
+    game->mNextMissionInfoIndex = 0;
+    game->mNextMapId = nextMission.mUnk_08;
+    game->mNextIsFreeMode = nextMission.mUnk_0c;
+    game->mUnk_7429 = nextMission.mUnk_0d;
 }
 
-void func_02018058(GameData *a) {
-    Unk0201800cD v;
-    ClearItemObtained(a->mPlayerRecords + a->mLocalPlayerIndex, 12);
-    InitParty(&a->mParties[0], 0);
-    SetupStartMembers(&a->mParties[a->mLocalPlayerIndex], 1);
+void func_02018058(GameData *game) {
+    Unk0201800cD nextMission;
+    ClearItemObtained(game->mPlayerRecords + game->mLocalPlayerIndex, 12);
+    InitParty(&game->mParties[0], 0);
+    SetupStartMembers(&game->mParties[game->mLocalPlayerIndex], TRUE);
     gMissionData->mUnk_002 = 0x1012;
-    v.mUnk_08 = 0;
-    v.mUnk_0d = 0;
-    v.mUnk_0c = 0;
-    a->mUnk_741c = 0x1012;
-    a->mUnk_7420 = 0;
-    a->mUnk_7424 = v.mUnk_08;
-    a->mUnk_7428 = v.mUnk_0c;
-    a->mUnk_7429 = v.mUnk_0d;
+    nextMission.mUnk_08 = 0;
+    nextMission.mUnk_0d = 0;
+    nextMission.mUnk_0c = 0;
+    game->mNextMissionId = 0x1012;
+    game->mNextMissionInfoIndex = 0;
+    game->mNextMapId = nextMission.mUnk_08;
+    game->mNextIsFreeMode = nextMission.mUnk_0c;
+    game->mUnk_7429 = nextMission.mUnk_0d;
 }
 
-void func_0201802c(u8 *a) {
-    Unk0201802cA *p = (Unk0201802cA *) a;
+void InitTuningValues(u8 *a) {
+    TuningValues *p = (TuningValues *) a;
     p->mUnk_00 = 60;
     p->mUnk_04 = 1;
     p->mUnk_08 = 254;
@@ -1285,16 +1289,16 @@ void func_0201802c(u8 *a) {
     p->mUnk_14 = 5;
     p->mUnk_18 = 0;
     p->mUnk_1c = 1;
-    p->mUnk_20 = 19;
+    p->mDefaultSpecies = 19;
     p->mUnk_24 = 0;
-    p->mUnk_28 = 4096;
+    p->mSpeedRate = 4096;
 }
 
 void SetLocalRecordIndex(GameData *game) {
     if (game->mLocalPlayerIndex == 0) {
-        game->mUnk_56e6[0] = 0;
+        game->mPlayerRecordIndices[0] = 0;
     } else {
-        game->mUnk_56e6[0] = 1;
+        game->mPlayerRecordIndices[0] = 1;
     }
 }
 
@@ -1634,7 +1638,7 @@ s32 func_020179d8(Party *party) {
 
 s32 GetPokemonMemberLimit(Party *party) {
     GameData *game = gGameData;
-    s32 limit = (game->mPlayerRecords + game->mUnk_56e6[party->mPlayerIndex])->mUnk_9ee;
+    s32 limit = (game->mPlayerRecords + game->mPlayerRecordIndices[party->mPlayerIndex])->mUnk_9ee;
     if (FindPartnerIndex(party) != -1) {
         limit++;
     }
@@ -2774,15 +2778,15 @@ void UpdateFollowSpacing(Party *party) {
     }
 }
 
-static inline u32 func_020147d4_inline(CompressibleFile *f, s32 n) {
+static inline u32 GetGameDataFileBytes(CompressibleFile *f, s32 n) {
     return GetFileDataSize(f) * n;
 }
 
-static inline s32 func_020147d4_inline2(CompressibleFile *f) {
+static inline BOOL IsGameDataFileOpen(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-s32 func_02015c08(Party *party) {
+s32 AreFollowerControlsDone(Party *party) {
     enum Unk02015c08A { Unk02015c08A_0 };
     Vec3 origin = party->mPosition;
     s32 count = party->mMemberCount;
@@ -2976,17 +2980,19 @@ void UpdateParty(Party *party) {
 
 void SetMenuStatus(Party *party) {
     GameData *game = gGameData;
-    func_02070884(data_020f4724, (game->mPlayerRecords + game->mUnk_56e6[party->mPlayerIndex])->mHp);
+    func_02070884(data_020f4724, (game->mPlayerRecords + game->mPlayerRecordIndices[party->mPlayerIndex])->mHp);
     game = gGameData;
-    func_02070878(data_020f4724, (game->mPlayerRecords + game->mUnk_56e6[party->mPlayerIndex])->mHpMax);
+    func_02070878(data_020f4724, (game->mPlayerRecords + game->mPlayerRecordIndices[party->mPlayerIndex])->mHpMax);
     if (FindPartnerIndex(party) != -1) {
         game = gGameData;
-        func_0207082c(data_020f4724, (game->mPlayerRecords + game->mUnk_56e6[party->mPlayerIndex])->mPartnerGauge);
+        func_0207082c(data_020f4724,
+                      (game->mPlayerRecords + game->mPlayerRecordIndices[party->mPlayerIndex])->mPartnerGauge);
         game = gGameData;
         func_02070820(data_020f4724,
-                      (game->mPlayerRecords + game->mUnk_56e6[party->mPlayerIndex])->mPartnerGaugeFraction);
+                      (game->mPlayerRecords + game->mPlayerRecordIndices[party->mPlayerIndex])->mPartnerGaugeFraction);
         game = gGameData;
-        func_02070814(data_020f4724, (game->mPlayerRecords + game->mUnk_56e6[party->mPlayerIndex])->mPartnerGaugeMax);
+        func_02070814(data_020f4724,
+                      (game->mPlayerRecords + game->mPlayerRecordIndices[party->mPlayerIndex])->mPartnerGaugeMax);
     } else {
         func_0207082c(data_020f4724, 0);
         func_02070820(data_020f4724, 0);
@@ -3011,35 +3017,35 @@ void BuildSaveData(GameData *game, SaveData *save) {
     SavePlayStats(gPlayStats, save);
 }
 
-void func_0201579c(GameData *game, GameData *destination) {
+void BuildCommonData(GameData *game, GameData *destination) {
     MI_CpuCopy8(game, destination, 0x260c);
     destination->mUnk_0004 = func_02000ec0();
 }
 
 void SetCommonData(GameData *game, GameData *source) {
-    game->mUnk_0000 = source->mUnk_0000;
-    game->mUnk_0001 = source->mUnk_0001;
-    game->mUnk_0002 = source->mUnk_0002;
+    game->mTextSpeed = source->mTextSpeed;
+    game->mKeyLayout = source->mKeyLayout;
+    game->mMessageWindowStyle = source->mMessageWindowStyle;
     game->mUnk_0003 = source->mUnk_0003;
     game->mUnk_0004 = source->mUnk_0004;
     game->mUnk_0008 = source->mUnk_0008;
-    game->mUnk_0009 = source->mUnk_0009;
+    game->mUnlockFlags = source->mUnlockFlags;
     game->mDeliveryFlags = source->mDeliveryFlags;
-    game->mUnk_000c = source->mUnk_000c;
-    game->mUnk_000d = source->mUnk_000d;
-    game->mUnk_000e = source->mUnk_000e;
-    game->mUnk_000f = source->mUnk_000f;
-    game->mUnk_0010 = source->mUnk_0010;
+    game->mStampYear = source->mStampYear;
+    game->mStampMonth = source->mStampMonth;
+    game->mStampDay = source->mStampDay;
+    game->mStampWeekday = source->mStampWeekday;
+    game->mRandomPlayerId = source->mRandomPlayerId;
     game->mUnk_0014 = source->mUnk_0014;
     game->mDeliveryMissions = source->mDeliveryMissions;
     LoadDeliveryMissions();
     CopyDeliveriesToScenarioList(gMissionData);
 }
 
-s32 RegisterDeliveryMission(GameData *game, Unk020155c8 *file) {
-    u8 *p = (u8 *) file + file->mUnk_10;
-    u32 n = file->mUnk_14;
-    TextFile *q = (TextFile *) ((u8 *) file + file->mUnk_18);
+s32 RegisterDeliveryMission(GameData *game, DeliveryMissionFile *file) {
+    u8 *p = (u8 *) file + file->mDataOffset;
+    u32 n = file->mDataSize;
+    TextFile *q = (TextFile *) ((u8 *) file + file->mTextsOffset);
     DataFile d;
     DeliveryMission *v1;
     DeliveryMission *entry;
@@ -3062,17 +3068,17 @@ s32 RegisterDeliveryMission(GameData *game, Unk020155c8 *file) {
         number = number * 10 + (c - 48);
     }
     if (number - 1 >= 0 && number - 1 < 7) {
-        entry = &game->mDeliveryMissions.mUnk_00[number - 1];
-        if (entry->mUnk_000 != 0) {
+        entry = &game->mDeliveryMissions.mEntries[number - 1];
+        if (entry->mName != 0) {
             wasUsed = 1;
         } else {
             wasUsed = 0;
         }
         MI_CpuCopy8(v1, entry, 100);
-        r = entry->mUnk_06c;
-        if (v1->mUnk_050 != 0) {
-            entry->mUnk_064 = r - entry->mUnk_06c;
-            s = GetTextFileEntry(gMessageTextMgr, q, v1->mUnk_050);
+        r = entry->mTextBuffer;
+        if (v1->mTitleId != 0) {
+            entry->mTitleOffset = r - entry->mTextBuffer;
+            s = GetTextFileEntry(gMessageTextMgr, q, v1->mTitleId);
             while (1) {
                 *r = *s;
                 if (*r == 0) {
@@ -3083,11 +3089,11 @@ s32 RegisterDeliveryMission(GameData *game, Unk020155c8 *file) {
             }
             r++;
         } else {
-            entry->mUnk_064 = 0;
+            entry->mTitleOffset = 0;
         }
-        if (v1->mUnk_054 != 0) {
-            entry->mUnk_066 = r - entry->mUnk_06c;
-            s = GetTextFileEntry(gMessageTextMgr, q, v1->mUnk_054);
+        if (v1->mTextId != 0) {
+            entry->mTextOffset = r - entry->mTextBuffer;
+            s = GetTextFileEntry(gMessageTextMgr, q, v1->mTextId);
             while (1) {
                 *r = *s;
                 if (*r == 0) {
@@ -3098,11 +3104,11 @@ s32 RegisterDeliveryMission(GameData *game, Unk020155c8 *file) {
             }
             r++;
         } else {
-            entry->mUnk_066 = 0;
+            entry->mTextOffset = 0;
         }
-        if (v1->mUnk_060 != 0) {
-            entry->mUnk_068 = r - entry->mUnk_06c;
-            s = GetTextFileEntry(gMessageTextMgr, q, v1->mUnk_060);
+        if (v1->mClientId != 0) {
+            entry->mClientOffset = r - entry->mTextBuffer;
+            s = GetTextFileEntry(gMessageTextMgr, q, v1->mClientId);
             while (1) {
                 *r = *s;
                 if (*r == 0) {
@@ -3113,7 +3119,7 @@ s32 RegisterDeliveryMission(GameData *game, Unk020155c8 *file) {
             }
             r++;
         } else {
-            entry->mUnk_068 = 0;
+            entry->mClientOffset = 0;
         }
         if (wasUsed == 0) {
             SetDeliveryMissionNew(game, number + 0x1038, 1);
@@ -3131,7 +3137,7 @@ void GameData::ClearDeliveryMission(s32 missionId) {
     if (isDelivery != 0) {
         s32 slot = missionId - DELIVERY_MISSION_FIRST_ID;
         if (slot < 7) {
-            MI_CpuFill8(&mDeliveryMissions.mUnk_00[slot], 0, 0x56c);
+            MI_CpuFill8(&mDeliveryMissions.mEntries[slot], 0, 0x56c);
         }
     }
 }
@@ -3222,7 +3228,7 @@ void UnlockDeliveryMission(GameData *game, s32 missionId) {
     }
 }
 
-u16 *func_02015408(GameData *a, s32 b) {
+u16 *GetDeliveryMissionTitle(GameData *a, s32 b) {
     s32 d;
     if (IsDeliveryMissionUnlocked(a, b) == 0) {
         return NULL;
@@ -3231,10 +3237,10 @@ u16 *func_02015408(GameData *a, s32 b) {
     if (d < 0 || d >= 7) {
         return NULL;
     }
-    return &a->mDeliveryMissions.mUnk_00[d].mUnk_06c[a->mDeliveryMissions.mUnk_00[d].mUnk_064];
+    return &a->mDeliveryMissions.mEntries[d].mTextBuffer[a->mDeliveryMissions.mEntries[d].mTitleOffset];
 }
 
-u16 *func_020153c4(GameData *a, s32 b) {
+u16 *GetDeliveryMissionText(GameData *a, s32 b) {
     s32 d;
     if (IsDeliveryMissionUnlocked(a, b) == 0) {
         return NULL;
@@ -3243,10 +3249,10 @@ u16 *func_020153c4(GameData *a, s32 b) {
     if (d < 0 || d >= 7) {
         return NULL;
     }
-    return &a->mDeliveryMissions.mUnk_00[d].mUnk_06c[a->mDeliveryMissions.mUnk_00[d].mUnk_066];
+    return &a->mDeliveryMissions.mEntries[d].mTextBuffer[a->mDeliveryMissions.mEntries[d].mTextOffset];
 }
 
-u16 *func_02015380(GameData *a, s32 b) {
+u16 *GetDeliveryMissionClient(GameData *a, s32 b) {
     s32 d;
     if (IsDeliveryMissionUnlocked(a, b) == 0) {
         return NULL;
@@ -3255,10 +3261,10 @@ u16 *func_02015380(GameData *a, s32 b) {
     if (d < 0 || d >= 7) {
         return NULL;
     }
-    return &a->mDeliveryMissions.mUnk_00[d].mUnk_06c[a->mDeliveryMissions.mUnk_00[d].mUnk_068];
+    return &a->mDeliveryMissions.mEntries[d].mTextBuffer[a->mDeliveryMissions.mEntries[d].mClientOffset];
 }
 
-u32 func_02015348(GameData *a, s32 b) {
+u32 GetDeliveryMissionPlaceId(GameData *a, s32 b) {
     s32 d;
     if (IsDeliveryMissionUnlocked(a, b) == 0) {
         return 0;
@@ -3267,41 +3273,41 @@ u32 func_02015348(GameData *a, s32 b) {
     if (d < 0 || d >= 7) {
         return 0;
     }
-    return a->mDeliveryMissions.mUnk_00[d].mUnk_058;
+    return a->mDeliveryMissions.mEntries[d].mPlaceId;
 }
 
-s32 func_02015338(GameData *a) {
-    return (a->mUnk_0009 & 1) > 0 ? TRUE : FALSE;
+s32 IsRengerNetUnlocked(GameData *a) {
+    return (a->mUnlockFlags & 1) > 0 ? TRUE : FALSE;
 }
 
-void func_02015320(GameData *a, s32 b) {
+void SetRengerNetUnlocked(GameData *a, s32 b) {
     if (b != 0) {
-        a->mUnk_0009 |= 1;
+        a->mUnlockFlags |= 1;
     } else {
-        a->mUnk_0009 &= ~1;
+        a->mUnlockFlags &= ~1;
     }
 }
 
-s32 func_0201530c(GameData *a) {
-    if ((a->mUnk_0009 & 2) > 0) {
+s32 IsPasswordUnlocked(GameData *a) {
+    if ((a->mUnlockFlags & 2) > 0) {
         return TRUE;
     }
     return FALSE;
 }
 
-void func_020152f4(GameData *a, s32 b) {
+void SetPasswordUnlocked(GameData *a, s32 b) {
     if (b != 0) {
-        a->mUnk_0009 |= 2;
+        a->mUnlockFlags |= 2;
     } else {
-        a->mUnk_0009 &= ~2;
+        a->mUnlockFlags &= ~2;
     }
 }
 
-void func_020152dc(GameData *a, u32 *b, s32 *c, u32 *d, s32 *e) {
-    *b = a->mUnk_000c;
-    *c = a->mUnk_000d;
-    *d = a->mUnk_000e;
-    *e = a->mUnk_000f;
+void GetStampDate(GameData *a, u32 *b, s32 *c, u32 *d, s32 *e) {
+    *b = a->mStampYear;
+    *c = a->mStampMonth;
+    *d = a->mStampDay;
+    *e = a->mStampWeekday;
 }
 
 void func_020152d4(GameData *a) {
@@ -3312,15 +3318,15 @@ void func_0201529c(GameData *a) {
     s32 v[4];
     a->mUnk_0008 = 1;
     if (GetDate(v) == 0) {
-        a->mUnk_000c = v[0];
-        a->mUnk_000d = v[1];
-        a->mUnk_000e = v[2];
-        a->mUnk_000f = v[3];
+        a->mStampYear = v[0];
+        a->mStampMonth = v[1];
+        a->mStampDay = v[2];
+        a->mStampWeekday = v[3];
     } else {
-        a->mUnk_000c = 0;
-        a->mUnk_000d = 1;
-        a->mUnk_000e = 1;
-        a->mUnk_000f = 0;
+        a->mStampYear = 0;
+        a->mStampMonth = 1;
+        a->mStampDay = 1;
+        a->mStampWeekday = 0;
     }
 }
 
@@ -3374,110 +3380,110 @@ void GameData::SetupForMission(s32 missionId) {
     save->mUnk_0001 = current->mUnk_0001;
     save->mUnk_0002 = current->mUnk_0002;
     save->mUnk_0003 = current->mUnk_0003;
-    save->mUnk_0004 = current->mUnk_0004;
-    save->mUnk_0008 = current->mUnk_0008;
-    save->mUnk_000c = current->mUnk_000c;
-    save->mUnk_000e = current->mUnk_000e;
-    save->mUnk_0030 = current->mUnk_0030;
-    save->mUnk_0430 = current->mUnk_0430;
-    save->mUnk_061c = current->mUnk_061c;
-    save->mUnk_0641 = current->mUnk_0641;
-    save->mUnk_0642 = current->mUnk_0642;
-    save->mUnk_0644 = current->mUnk_0644;
-    save->mUnk_0646 = current->mUnk_0646;
-    save->mUnk_0648 = current->mUnk_0648;
-    save->mUnk_0649 = current->mUnk_0649;
-    save->mUnk_064a = current->mUnk_064a;
-    save->mUnk_064b = current->mUnk_064b;
-    save->mUnk_064c = current->mUnk_064c;
-    save->mUnk_0650 = current->mUnk_0650;
-    save->mUnk_0654 = current->mUnk_0654;
-    save->mUnk_072a = current->mUnk_072a;
-    save->mUnk_07bc = current->mUnk_07bc;
-    save->mUnk_0cb8 = current->mUnk_0cb8;
-    save->mUnk_0cbc = current->mUnk_0cbc;
-    save->mUnk_0ec4 = current->mUnk_0ec4;
+    save->mScenarioNameId = current->mScenarioNameId;
+    save->mMapNameId = current->mMapNameId;
+    save->mPlayerKind = current->mPlayerKind;
+    save->mName = current->mName;
+    save->mVariables = current->mVariables;
+    save->mSecondaryVariables = current->mSecondaryVariables;
+    save->mTrialClearFlags = current->mTrialClearFlags;
+    save->mRank = current->mRank;
+    save->mLevel = current->mLevel;
+    save->mReviveCount = current->mReviveCount;
+    save->mHp = current->mHp;
+    save->mPartnerGauge = current->mPartnerGauge;
+    save->mPartnerGaugeFraction = current->mPartnerGaugeFraction;
+    save->mReviveMaxBonus = current->mReviveMaxBonus;
+    save->mHpMaxBonus = current->mHpMaxBonus;
+    save->mPokemonMaxBonus = current->mPokemonMaxBonus;
+    save->mExperience = current->mExperience;
+    save->mZukanStates = current->mZukanStates;
+    save->mDictionaryStates = current->mDictionaryStates;
+    save->mPlayStats = current->mPlayStats;
+    save->mMapRandomValue = current->mMapRandomValue;
+    save->mMissionRecords = current->mMissionRecords;
+    save->mParty = current->mParty;
     save->mUnk_14e0 = current->mUnk_14e0;
-    save->mUnk_150c = current->mUnk_150c;
-    save->mUnk_151c = current->mUnk_151c;
-    save->mUnk_1644 = current->mUnk_1644;
-    save->mUnk_1e48 = current->mUnk_1e48;
+    save->mSoundSeqs = current->mSoundSeqs;
+    save->mMissionState = current->mMissionState;
+    save->mMapObjectRecords = current->mMapObjectRecords;
+    save->mMapState = current->mMapState;
     save->mUnk_14e0.mUnk_00 = 0;
-    save->mUnk_150c.mUnk_00 = 0;
-    save->mUnk_1644.mUnk_000 = 0;
-    save->mUnk_1e48.mUnk_0000 = 0;
-    save->mUnk_0646 = 999;
-    save->mUnk_0648 = 0;
-    save->mUnk_0649 = 0;
+    save->mSoundSeqs.mIsWritten = 0;
+    save->mMapObjectRecords.mHasRecords = 0;
+    save->mMapState.mIsWritten = 0;
+    save->mHp = 999;
+    save->mPartnerGauge = 0;
+    save->mPartnerGaugeFraction = 0;
     __clear(&blank, 12);
-    save->mUnk_0ec4.mUnk_000 = 1;
-    save->mUnk_0ec4.mUnk_002 = 1;
-    save->mUnk_0ec4.mUnk_01c = 1;
-    save->mUnk_0ec4.mUnk_01d = 0;
-    save->mUnk_0ec4.mUnk_054 = 0;
-    save->mUnk_0ec4.mUnk_056 = 0;
-    save->mUnk_0ec4.mUnk_058 = 0;
-    save->mUnk_0ec4.mUnk_024 = 1;
-    save->mUnk_0ec4.mUnk_028 = 0;
+    save->mParty.mIsWritten = 1;
+    save->mParty.mMemberCount = 1;
+    save->mParty.mUnk_01c = 1;
+    save->mParty.mUnk_01d = 0;
+    save->mParty.mUnk_054 = 0;
+    save->mParty.mUnk_056 = 0;
+    save->mParty.mUnk_058 = 0;
+    save->mParty.mUnk_024 = 1;
+    save->mParty.mUnk_028 = 0;
     __clear(blank.mUnk_0c, 12);
-    save->mUnk_0ec4.mUnk_02c = blank.mUnk_0c[0];
-    save->mUnk_0ec4.mUnk_02e = blank.mUnk_0c[1];
-    save->mUnk_0ec4.mUnk_030 = blank.mUnk_0c[2];
-    save->mUnk_0ec4.mUnk_032 = blank.mUnk_0c[3];
-    save->mUnk_0ec4.mUnk_034 = blank.mUnk_0c[4];
-    save->mUnk_0ec4.mUnk_036 = blank.mUnk_0c[5];
-    save->mUnk_0ec4.mUnk_020 = 0;
-    save->mUnk_0ec4.mUnk_038 = blank.mUnk_00;
-    save->mUnk_0ec4.mUnk_03c = blank.mUnk_04;
-    save->mUnk_0ec4.mUnk_040 = blank.mUnk_08;
-    save->mUnk_0ec4.mUnk_044 = 0;
-    save->mUnk_0ec4.mUnk_048 = save->mUnk_000c == 0 ? 1 : 2;
-    save->mUnk_0ec4.mUnk_002++;
-    save->mUnk_0ec4.mUnk_05c = 0;
-    save->mUnk_0ec4.mUnk_05d = 0;
-    save->mUnk_0ec4.mUnk_094 = 0;
-    save->mUnk_0ec4.mUnk_096 = 0xff00;
-    save->mUnk_0ec4.mUnk_098 = 0;
-    save->mUnk_0ec4.mUnk_090 = 0;
-    save->mUnk_0ec4.mUnk_091 = 0;
+    save->mParty.mUnk_02c = blank.mUnk_0c[0];
+    save->mParty.mUnk_02e = blank.mUnk_0c[1];
+    save->mParty.mUnk_030 = blank.mUnk_0c[2];
+    save->mParty.mUnk_032 = blank.mUnk_0c[3];
+    save->mParty.mUnk_034 = blank.mUnk_0c[4];
+    save->mParty.mUnk_036 = blank.mUnk_0c[5];
+    save->mParty.mUnk_020 = 0;
+    save->mParty.mUnk_038 = blank.mUnk_00;
+    save->mParty.mUnk_03c = blank.mUnk_04;
+    save->mParty.mUnk_040 = blank.mUnk_08;
+    save->mParty.mUnk_044 = 0;
+    save->mParty.mUnk_048 = save->mPlayerKind == 0 ? 1 : 2;
+    save->mParty.mMemberCount++;
+    save->mParty.mUnk_05c = 0;
+    save->mParty.mUnk_05d = 0;
+    save->mParty.mUnk_094 = 0;
+    save->mParty.mUnk_096 = 0xff00;
+    save->mParty.mUnk_098 = 0;
+    save->mParty.mUnk_090 = 0;
+    save->mParty.mUnk_091 = 0;
     {
         s32 v = 0;
-        if (save->mUnk_000c == 0) {
+        if (save->mPlayerKind == 0) {
             v = 0xc1;
-        } else if (save->mUnk_000c == 1) {
+        } else if (save->mPlayerKind == 1) {
             v = 0xbf;
         }
-        save->mUnk_0ec4.mUnk_060 = v;
+        save->mParty.mUnk_060 = v;
     }
-    save->mUnk_0ec4.mUnk_064 = 1;
-    save->mUnk_0ec4.mUnk_068 = 0;
-    save->mUnk_0ec4.mUnk_06c = blank.mUnk_00;
-    save->mUnk_0ec4.mUnk_070 = blank.mUnk_04;
-    save->mUnk_0ec4.mUnk_074 = blank.mUnk_08;
-    save->mUnk_0ec4.mUnk_078 = 0;
-    save->mUnk_0ec4.mUnk_07c = 0;
-    save->mUnk_0ec4.mUnk_080 = 0;
-    save->mUnk_0ec4.mUnk_084 = -1;
-    save->mUnk_0ec4.mUnk_086 = -1;
-    save->mUnk_0ec4.mUnk_088 = 0;
-    save->mUnk_0ec4.mUnk_08c = 0;
-    save->mUnk_151c.mUnk_00 = 1;
-    save->mUnk_151c.mUnk_04 = missionId;
-    save->mUnk_151c.mUnk_08 = 0;
-    save->mUnk_151c.mUnk_10 = 0;
-    save->mUnk_151c.mUnk_11 = 0;
-    save->mUnk_151c.mUnk_0c = 0;
-    save->mUnk_151c.mUnk_14 = 0;
-    save->mUnk_151c.mUnk_18 = 0;
-    save->mUnk_151c.mUnk_1c = 0;
-    save->mUnk_151c.mUnk_20 = 0;
-    save->mUnk_151c.mUnk_24 = 0;
+    save->mParty.mUnk_064 = 1;
+    save->mParty.mUnk_068 = 0;
+    save->mParty.mUnk_06c = blank.mUnk_00;
+    save->mParty.mUnk_070 = blank.mUnk_04;
+    save->mParty.mUnk_074 = blank.mUnk_08;
+    save->mParty.mUnk_078 = 0;
+    save->mParty.mUnk_07c = 0;
+    save->mParty.mUnk_080 = 0;
+    save->mParty.mUnk_084 = -1;
+    save->mParty.mUnk_086 = -1;
+    save->mParty.mUnk_088 = 0;
+    save->mParty.mUnk_08c = 0;
+    save->mMissionState.mIsWritten = 1;
+    save->mMissionState.mMissionId = missionId;
+    save->mMissionState.mMissionInfoIndex = 0;
+    save->mMissionState.mIsFreeMode = 0;
+    save->mMissionState.mUnk_11 = 0;
+    save->mMissionState.mMapId = 0;
+    save->mMissionState.mUnk_14 = 0;
+    save->mMissionState.mUnk_18 = 0;
+    save->mMissionState.mUnk_1c = 0;
+    save->mMissionState.mRestartScriptId = 0;
+    save->mMissionState.mRestartMessageId = 0;
     j = 0;
     for (i = 0; i < 32; i++) {
-        save->mUnk_151c.mUnk_28[i] = j;
+        save->mMissionState.mVariables[i] = j;
     }
     for (j = 0; j < 32; j++) {
-        save->mUnk_151c.mUnk_a8[j] = 0;
+        save->mMissionState.mUnk_a8[j] = 0;
     }
     ApplySaveData(this, save);
     ::operator delete(save);
@@ -3500,38 +3506,38 @@ void CopyProgressToSaveData(GameData *game, SaveData *save) {
     BuildSaveData(game, built);
     for (i = 0; i < 0x100; i++) {
         if (IsExcludedVariable(i) == 0) {
-            save->mUnk_0030.mUnk_00[i] = built->mUnk_0030.mUnk_00[i];
+            save->mVariables.mValues[i] = built->mVariables.mValues[i];
         }
     }
     for (i = 0; i < 0x7b; i++) {
-        save->mUnk_0430.mUnk_00[i] = built->mUnk_0430.mUnk_00[i];
+        save->mSecondaryVariables.mValues[i] = built->mSecondaryVariables.mValues[i];
     }
     for (j = 0; j < 0x25; j++) {
-        save->mUnk_061c.mUnk_00[j] = built->mUnk_061c.mUnk_00[j];
+        save->mTrialClearFlags.mFlags[j] = built->mTrialClearFlags.mFlags[j];
     }
-    save->mUnk_0641 = built->mUnk_0641;
-    save->mUnk_0642 = built->mUnk_0642;
-    save->mUnk_0644 = built->mUnk_0644;
-    save->mUnk_064a = built->mUnk_064a;
-    save->mUnk_064b = built->mUnk_064b;
-    save->mUnk_064c = built->mUnk_064c;
-    save->mUnk_0650 = built->mUnk_0650;
+    save->mRank = built->mRank;
+    save->mLevel = built->mLevel;
+    save->mReviveCount = built->mReviveCount;
+    save->mReviveMaxBonus = built->mReviveMaxBonus;
+    save->mHpMaxBonus = built->mHpMaxBonus;
+    save->mPokemonMaxBonus = built->mPokemonMaxBonus;
+    save->mExperience = built->mExperience;
     for (j = 0; j < 0xd6; j++) {
-        save->mUnk_0654.mUnk_00[j] = built->mUnk_0654.mUnk_00[j];
+        save->mZukanStates.mStates[j] = built->mZukanStates.mStates[j];
     }
     for (j = 0; j < 0x90; j++) {
-        save->mUnk_072a.mUnk_00[j] = built->mUnk_072a.mUnk_00[j];
+        save->mDictionaryStates.mStates[j] = built->mDictionaryStates.mStates[j];
     }
-    save->mUnk_07bc.mUnk_000 = built->mUnk_07bc.mUnk_000;
-    save->mUnk_07bc.mUnk_004 = built->mUnk_07bc.mUnk_004;
-    save->mUnk_07bc.mUnk_0b0 = built->mUnk_07bc.mUnk_0b0;
-    save->mUnk_07bc.mUnk_0fc = built->mUnk_07bc.mUnk_0fc;
-    save->mUnk_07bc.mUnk_454 = built->mUnk_07bc.mUnk_454;
-    save->mUnk_07bc.mUnk_4c8 = built->mUnk_07bc.mUnk_4c8;
+    save->mPlayStats.mIsWritten = built->mPlayStats.mIsWritten;
+    save->mPlayStats.mUnk_004 = built->mPlayStats.mUnk_004;
+    save->mPlayStats.mUnk_0b0 = built->mPlayStats.mUnk_0b0;
+    save->mPlayStats.mZukanStats = built->mPlayStats.mZukanStats;
+    save->mPlayStats.mUnk_454 = built->mPlayStats.mUnk_454;
+    save->mPlayStats.mUnk_4c8 = built->mPlayStats.mUnk_4c8;
     for (i = 0; i < 65; i++) {
-        save->mUnk_0cbc.mUnk_000[i].mUnk_00 = built->mUnk_0cbc.mUnk_000[i].mUnk_00;
-        save->mUnk_0cbc.mUnk_000[i].mUnk_01 = built->mUnk_0cbc.mUnk_000[i].mUnk_01;
-        save->mUnk_0cbc.mUnk_000[i].mUnk_04 = built->mUnk_0cbc.mUnk_000[i].mUnk_04;
+        save->mMissionRecords.mRecords[i].mUnk_00 = built->mMissionRecords.mRecords[i].mUnk_00;
+        save->mMissionRecords.mRecords[i].mUnk_01 = built->mMissionRecords.mRecords[i].mUnk_01;
+        save->mMissionRecords.mRecords[i].mUnk_04 = built->mMissionRecords.mRecords[i].mUnk_04;
     }
     ::operator delete(built);
 }
@@ -3585,11 +3591,11 @@ GameData *GameData::Init() {
     p->mExperience = 0;
     p->mRank = 1;
     p->mLevel = 1;
-    p->mUnk_9e2 = 1;
+    p->mReviveCount = 1;
     p->mHp = 1;
     p->mUnk_9e6 = 100;
-    p->mUnk_9e8 = 100;
-    p->mUnk_9ea = 1;
+    p->mLineLengthLimit = 100;
+    p->mReviveMax = 1;
     p->mHpMax = 1;
     p->mUnk_9ee = 2;
     p->mName = 0;
@@ -3600,7 +3606,7 @@ GameData *GameData::Init() {
         p->mUnk_424[j] = 0;
     }
     for (k = 0; k < 0x25; k++) {
-        p->mUnk_610[k] = 0;
+        p->mTrialClearFlags[k] = 0;
     }
     for (j = 0; j < 0xd6; j++) {
         p->mUnk_635[j] = 0;
@@ -3611,12 +3617,12 @@ GameData *GameData::Init() {
     q = mParties;
     __cxa_vec_ctor((u8 *) q, 1, 0x1340, (void (*)(void *)) ConstructParty, (void (*)(void *)) DestructParty);
     InitParty(q, 0);
-    func_0201802c(mUnk_7450);
+    InitTuningValues(mUnk_7450);
     gGameData = this;
-    mUnk_7440 = 0;
+    mSaveDataLoaded = 0;
     mUnk_56e1 = 2;
     InitAndOpenFile(&f, "player/global_csv.dat");
-    mGlobalFile = AllocBlock(func_020147d4_inline(&f, 1));
+    mGlobalFile = AllocBlock(GetGameDataFileBytes(&f, 1));
     ReadFileData(&f, mGlobalFile, 0);
     DC_FlushRange(mGlobalFile, GetFileDataSize(&f));
     s = GetFileDataSize(&f);
@@ -3627,7 +3633,7 @@ GameData *GameData::Init() {
     mRankMax = *(u16 *) FindDataFileEntry(&d, "rankdatamax");
     mLevelTable = (LevelRow *) FindDataFileEntry(&d, "leveldata");
     mLevelMax = *(u16 *) FindDataFileEntry(&d, "leveldatamax");
-    if (func_020147d4_inline2(&f)) {
+    if (IsGameDataFileOpen(&f)) {
         FS_CloseFile(&f);
     }
     ResetPendingCount(this);
@@ -3650,12 +3656,12 @@ Party *DestructParty(Party *party) {
     return party;
 }
 
-s32 func_02014908(LevelRow *a) {
-    return a->mUnk_06 * 43 / 100;
+s32 ComputeLineLengthLimit(LevelRow *a) {
+    return a->mLineLength * 43 / 100;
 }
 
 s32 GameData::func_020148d4() {
-    if (mUnk_7440 == 0) {
+    if (mSaveDataLoaded == 0) {
         return FALSE;
     }
     if (GetStat(gPlayStats, 0x11000013) == 0) {

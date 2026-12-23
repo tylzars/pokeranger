@@ -108,7 +108,7 @@ TrialCommand *ExecTrialCommand(Trial *trial, TrialCommand *command) {
                 trial->mUseHp = TRUE;
                 value = command->mArg1;
                 if (value <= 0) {
-                    value = gGameData->mPlayerRecords[gGameData->mUnk_56e6[trial->mPlayerIndex]].mHpMax;
+                    value = gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[trial->mPlayerIndex]].mHpMax;
                 }
                 func_02070884(data_020f4724, value);
                 func_02070878(data_020f4724, value);
@@ -117,13 +117,13 @@ TrialCommand *ExecTrialCommand(Trial *trial, TrialCommand *command) {
             } else if (command->mVariant == 91) {
                 value = command->mArg1;
                 if (value == 0) {
-                    value = gGameData->mPlayerRecords[gGameData->mUnk_56e6[0]].mHpMax;
+                    value = gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mHpMax;
                 }
                 func_02070878(data_020f4724, value);
             } else if (command->mVariant == 76) {
                 value = command->mArg1;
                 if (value == 0) {
-                    value = gGameData->mPlayerRecords[gGameData->mUnk_56e6[0]].mHp;
+                    value = gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mHp;
                 }
                 func_02070884(data_020f4724, value);
             }

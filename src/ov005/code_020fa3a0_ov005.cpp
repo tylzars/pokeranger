@@ -576,7 +576,7 @@ ModeNameselect::ModeNameselect()
     SetBgScreenMap(&mUnk_11c4, mUnk_194 + 0x800);
     InitBg(&mUnk_11c4, 7, 0x8000, 0xc0, 0x400);
     SetupBg(&mUnk_11c4, x, 7, 0, 0);
-    if (gGameData->mPlayerRecords[gGameData->mUnk_56e6[0]].mPlayerKind == 0) {
+    if (gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mPlayerKind == 0) {
         OpenCompressibleFile(&f, "mainmenu/icon_hero2.dat");
     } else {
         OpenCompressibleFile(&f, "mainmenu/icon_heroine2.dat");
@@ -853,7 +853,7 @@ void MenuNameselectBase::func_ov005_020fb75c() {
     SetTextStart(&mUnk_05c4, 2, 0);
     SetTextSpacing(&mUnk_05c4, 0, 3);
     ClearTextBuffer(&mUnk_05c4);
-    PrintText(&mUnk_05c4, (u16 *) &gGameData->mPlayerRecords[gGameData->mUnk_56e6[0]] + 1);
+    PrintText(&mUnk_05c4, (u16 *) &gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]] + 1);
     DC_FlushRange(mUnk_05c4.mPixels, mUnk_05c4.mPixelsSize);
     {
         u32 *w = mUnk_05c4.mPixels;
@@ -934,7 +934,7 @@ MenuNameselectInput::MenuNameselectInput(const Unk020737c8D &a)
     x.z = w.z;
     CopyVec(&mUnk_10c8.mUnk_10, &x);
     SetVec(&y, -0x800, 0x400, 0x400);
-    mUnk_1128 = new NameselectPlayerS(gGameData->mPlayerRecords[gGameData->mUnk_56e6[0]].mPlayerKind);
+    mUnk_1128 = new NameselectPlayerS(gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mPlayerKind);
     mUnk_1128->mUnk_84 &= ~1;
     SetBillboardPosition(mUnk_1128, &y);
     mUnk_1128->mAnim.mFlags &= ~ANIM_FLAG_PAUSED;
@@ -1001,7 +1001,7 @@ s32 MenuNameselectInput::func_v2() {
                 if (mUnk_112e[0] == 0) {
                     u16 *p;
                     s32 i;
-                    if (gGameData->mPlayerRecords[gGameData->mUnk_56e6[0]].mPlayerKind == 0) {
+                    if (gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mPlayerKind == 0) {
                         p = GetKindText(gMessageTextMgr, 21, 0xce0011);
                     } else {
                         p = GetKindText(gMessageTextMgr, 21, 0xce0012);
@@ -1013,7 +1013,7 @@ s32 MenuNameselectInput::func_v2() {
                 }
                 s32 j;
                 u16 *q = mUnk_112e;
-                PlayerRecord *e = &gGameData->mPlayerRecords[gGameData->mUnk_56e6[0]];
+                PlayerRecord *e = &gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]];
                 for (j = 0; j < 16; j++) {
                     (&e->mName)[j] = *q++;
                 }
@@ -1105,7 +1105,7 @@ void MenuNameselectInput::func_ov005_020fadd4(s32 a) {
     SetBgScreenMap(&mUnk_1074, pad_0042 + 0x800);
     InitBg(&mUnk_1074, 3, 0x8000, 128, 0x400);
     SetupBg(&mUnk_1074, q, 3, 0, 0);
-    if (gGameData->mPlayerRecords[gGameData->mUnk_56e6[0]].mPlayerKind == 1) {
+    if (gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mPlayerKind == 1) {
         s32 t = (s32) q->mPalette->mData;
         QueueCallThreeArgs(gCallQueue, 54, t + 32, (*GetBgPaletteBlock(&mUnk_1074))->mStart, 32);
     }
@@ -1136,7 +1136,7 @@ MenuNameselectConfirm::MenuNameselectConfirm(const Unk020737c8D &a)
     x.y = w.y;
     x.z = w.z;
     CopyVec(&mUnk_1110.mUnk_10, &x);
-    mUnk_1170 = new NameselectPlayer(gGameData->mPlayerRecords[gGameData->mUnk_56e6[0]].mPlayerKind);
+    mUnk_1170 = new NameselectPlayer(gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mPlayerKind);
     SetVec(&y, 0, -0x3e0, 0x400);
     SetBillboardPosition(mUnk_1170, &y);
     FadeInMainScreen(this, 10);
@@ -1283,7 +1283,7 @@ s32 MenuNameselectConfirm::func_ov005_020fa66c(s32 a, s32 b) {
                 return r;
             }
         }
-        if (data_020e50e0 == 1 && mUnk_10a0.mUnk_6c == 0) {
+        if (gMenuKeysEnabled == 1 && mUnk_10a0.mUnk_6c == 0) {
             if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 1) != 0) {
                 return 14;
             }

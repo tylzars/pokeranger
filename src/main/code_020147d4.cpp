@@ -43,49 +43,49 @@ PlayerData *gPlayerData;
 
 #pragma thumb on
 
-static inline u32 func_020147d4_inline(CompressibleFile *f, s32 n) {
-    return GetFileDataSize(f) * n;
+static inline u32 GetGameDataFileBytes(CompressibleFile *file, s32 count) {
+    return GetFileDataSize(file) * count;
 }
 
-static inline s32 func_020147d4_inline2(CompressibleFile *f) {
-    return (f->mStat & 0x10) != 0 ? 1 : 0;
+static inline BOOL IsGameDataFileOpen(CompressibleFile *file) {
+    return (file->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-PlayerData *LoadPlayerData(PlayerData *a) {
-    CompressibleFile f;
-    DataFile d;
-    CompressibleFile h;
-    DataFile g;
-    gPlayerData = a;
-    InitAndOpenFile(&f, "player/player_csv");
-    a->mPlayerFile = AllocBlock(func_020147d4_inline(&f, 1));
-    ReadFileData(&f, a->mPlayerFile, 0);
-    DC_FlushRange(a->mPlayerFile, GetFileDataSize(&f));
+PlayerData *LoadPlayerData(PlayerData *data) {
+    CompressibleFile playerFile;
+    DataFile playerArchive;
+    CompressibleFile myCharFile;
+    DataFile myCharArchive;
+    gPlayerData = data;
+    InitAndOpenFile(&playerFile, "player/player_csv");
+    data->mPlayerFile = AllocBlock(GetGameDataFileBytes(&playerFile, 1));
+    ReadFileData(&playerFile, data->mPlayerFile, 0);
+    DC_FlushRange(data->mPlayerFile, GetFileDataSize(&playerFile));
     {
-        u32 s = GetFileDataSize(&f);
-        void *p = a->mPlayerFile;
-        ClearDataFile(&d);
-        LoadDataFileData(&d, p, s);
+        u32 s = GetFileDataSize(&playerFile);
+        void *p = data->mPlayerFile;
+        ClearDataFile(&playerArchive);
+        LoadDataFileData(&playerArchive, p, s);
     }
-    a->mCharacterTable = FindDataFileEntry(&d, "character");
-    if (func_020147d4_inline2(&f)) {
-        FS_CloseFile(&f);
+    data->mCharacterTable = FindDataFileEntry(&playerArchive, "character");
+    if (IsGameDataFileOpen(&playerFile)) {
+        FS_CloseFile(&playerFile);
     }
-    InitAndOpenFile(&h, "player/mychar_csv");
-    a->mMyCharFile = AllocBlock(func_020147d4_inline(&h, 1));
-    ReadFileData(&h, a->mMyCharFile, 0);
-    DC_FlushRange(a->mMyCharFile, GetFileDataSize(&h));
+    InitAndOpenFile(&myCharFile, "player/mychar_csv");
+    data->mMyCharFile = AllocBlock(GetGameDataFileBytes(&myCharFile, 1));
+    ReadFileData(&myCharFile, data->mMyCharFile, 0);
+    DC_FlushRange(data->mMyCharFile, GetFileDataSize(&myCharFile));
     {
-        u32 s = GetFileDataSize(&h);
-        void *p = a->mMyCharFile;
-        ClearDataFile(&g);
-        LoadDataFileData(&g, p, s);
+        u32 s = GetFileDataSize(&myCharFile);
+        void *p = data->mMyCharFile;
+        ClearDataFile(&myCharArchive);
+        LoadDataFileData(&myCharArchive, p, s);
     }
-    a->mPlayerParams = (Unk02003260L *) FindDataFileEntry(&g, "playerparam");
-    if (func_020147d4_inline2(&h)) {
-        FS_CloseFile(&h);
+    data->mPlayerParams = (Unk02003260L *) FindDataFileEntry(&myCharArchive, "playerparam");
+    if (IsGameDataFileOpen(&myCharFile)) {
+        FS_CloseFile(&myCharFile);
     }
-    return a;
+    return data;
 }
 
 #pragma thumb off

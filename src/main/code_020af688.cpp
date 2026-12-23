@@ -453,16 +453,16 @@ void func_020afc34(Item *a, UnkStruct_02007bc4 *b) {
     PlayerRecord *m;
     PlayerRecord *n;
     i = b->vfunc_34();
-    m = &gGameData->mPlayerRecords[gGameData->mUnk_56e6[i]];
+    m = &gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[i]];
     SetItemObtained(m, a->func_020022a4());
     if (a->mParam->mUnk_22 == 1) {
         e = a->mParam->mUnk_24;
         GetPlayerCharacter(&gGameData->mParties[i])->vfunc_130();
         HSN::FgmHandle o;
         o.HSN::FgmHandle::func_v2(0x38);
-        n = &gGameData->mPlayerRecords[gGameData->mUnk_56e6[i]];
+        n = &gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[i]];
         SetHp(n, n->mHp + e);
-        func_02070884(data_020f4724, gGameData->mPlayerRecords[gGameData->mUnk_56e6[i]].mHp);
+        func_02070884(data_020f4724, gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[i]].mHp);
     }
 }
 

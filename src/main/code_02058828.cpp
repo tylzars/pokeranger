@@ -29,7 +29,7 @@
 void RefreshMissionProgress(MapSpawnMgr *mgr) {
     GameData *gameData = gGameData;
     mgr->mMissionProgress =
-        GetMissionProgress(&gameData->mPlayerRecords[gameData->mUnk_56e6[gameData->mLocalPlayerIndex]]);
+        GetMissionProgress(&gameData->mPlayerRecords[gameData->mPlayerRecordIndices[gameData->mLocalPlayerIndex]]);
 }
 
 MapSpawnMgr *ConstructMapSpawnMgr(MapSpawnMgr *mgr, Map *map, MapObjectSpawnList *objectSpawns, Unk020519ccB *saved) {
@@ -711,7 +711,7 @@ s32 GetSpawnTalkMessageId(MapSpawnMgr *mgr, s32 spawnId) {
     spawns = mgr->mCharacterSpawns;
     if (spawns != NULL) {
         gameData = gGameData;
-        if (gameData->mPlayerRecords[gameData->mUnk_56e6[gameData->mLocalPlayerIndex]].mPlayerKind == 0 &&
+        if (gameData->mPlayerRecords[gameData->mPlayerRecordIndices[gameData->mLocalPlayerIndex]].mPlayerKind == 0 &&
                 spawns[i].mTalkMessageId != 0 ||
             spawns[i].mAltTalkMessageId == 0) {
             return spawns[i].mTalkMessageId;

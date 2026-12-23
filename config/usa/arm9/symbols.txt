@@ -731,7 +731,7 @@ _Z13func_020147b0v kind:function(thumb,size=0x4) addr:0x020147b0
 _Z13func_020147b4P12Unk020147b4A kind:function(thumb,size=0x20) addr:0x020147b4
 _Z14LoadPlayerDataP10PlayerData kind:function(thumb,size=0x100) addr:0x020147d4
 _ZN8GameData13func_020148d4Ev kind:function(thumb,size=0x34) addr:0x020148d4
-_Z13func_02014908P8LevelRow kind:function(thumb,size=0x10) addr:0x02014908
+_Z22ComputeLineLengthLimitP8LevelRow kind:function(thumb,size=0x10) addr:0x02014908
 _Z13DestructPartyP5Party kind:function(thumb,size=0x20) addr:0x02014918
 _Z23NopTrailPointDestructorPv kind:function(thumb,size=0x2) addr:0x02014938
 _ZN8GameData7ReleaseEv kind:function(thumb,size=0x38) addr:0x0201493c
@@ -752,24 +752,24 @@ _Z13func_02015280P8GameData kind:function(thumb,size=0x12) addr:0x02015280
 _Z13func_02015294P8GameData kind:function(thumb,size=0x6) addr:0x02015294
 _Z13func_0201529cP8GameData kind:function(thumb,size=0x36) addr:0x0201529c
 _Z13func_020152d4P8GameData kind:function(thumb,size=0x6) addr:0x020152d4
-_Z13func_020152dcP8GameDataPjPiS1_S2_ kind:function(thumb,size=0x16) addr:0x020152dc
-_Z13func_020152f4P8GameDatai kind:function(thumb,size=0x18) addr:0x020152f4
-_Z13func_0201530cP8GameData kind:function(thumb,size=0x12) addr:0x0201530c
-_Z13func_02015320P8GameDatai kind:function(thumb,size=0x18) addr:0x02015320
-_Z13func_02015338P8GameData kind:function(thumb,size=0xe) addr:0x02015338
-_Z13func_02015348P8GameDatai kind:function(thumb,size=0x38) addr:0x02015348
-_Z13func_02015380P8GameDatai kind:function(thumb,size=0x44) addr:0x02015380
-_Z13func_020153c4P8GameDatai kind:function(thumb,size=0x44) addr:0x020153c4
-_Z13func_02015408P8GameDatai kind:function(thumb,size=0x44) addr:0x02015408
+_Z12GetStampDateP8GameDataPjPiS1_S2_ kind:function(thumb,size=0x16) addr:0x020152dc
+_Z19SetPasswordUnlockedP8GameDatai kind:function(thumb,size=0x18) addr:0x020152f4
+_Z18IsPasswordUnlockedP8GameData kind:function(thumb,size=0x12) addr:0x0201530c
+_Z20SetRengerNetUnlockedP8GameDatai kind:function(thumb,size=0x18) addr:0x02015320
+_Z19IsRengerNetUnlockedP8GameData kind:function(thumb,size=0xe) addr:0x02015338
+_Z25GetDeliveryMissionPlaceIdP8GameDatai kind:function(thumb,size=0x38) addr:0x02015348
+_Z24GetDeliveryMissionClientP8GameDatai kind:function(thumb,size=0x44) addr:0x02015380
+_Z22GetDeliveryMissionTextP8GameDatai kind:function(thumb,size=0x44) addr:0x020153c4
+_Z23GetDeliveryMissionTitleP8GameDatai kind:function(thumb,size=0x44) addr:0x02015408
 _Z21UnlockDeliveryMissionP8GameDatai kind:function(thumb,size=0x34) addr:0x0201544c
 _Z20HasDeliveryUnlockBitP8GameDatai kind:function(thumb,size=0x3c) addr:0x02015480
 _Z21SetDeliveryMissionNewP8GameDataii kind:function(thumb,size=0x44) addr:0x020154bc
 _Z20IsDeliveryMissionNewP8GameDatai kind:function(thumb,size=0x50) addr:0x02015500
 _Z25IsDeliveryMissionUnlockedP8GameDatai kind:function(thumb,size=0x38) addr:0x02015550
 _ZN8GameData20ClearDeliveryMissionEi kind:function(thumb,size=0x40) addr:0x02015588
-_Z23RegisterDeliveryMissionP8GameDataP11Unk020155c8 kind:function(thumb,size=0x168) addr:0x020155c8
+_Z23RegisterDeliveryMissionP8GameDataP19DeliveryMissionFile kind:function(thumb,size=0x168) addr:0x020155c8
 _Z13SetCommonDataP8GameDataS0_ kind:function(thumb,size=0x6c) addr:0x02015730
-_Z13func_0201579cP8GameDataS0_ kind:function(thumb,size=0x18) addr:0x0201579c
+_Z15BuildCommonDataP8GameDataS0_ kind:function(thumb,size=0x18) addr:0x0201579c
 _Z13BuildSaveDataP8GameDataP8SaveData kind:function(thumb,size=0x60) addr:0x020157b4
 _ZN7ModeMgr8func_v98EP8SaveData kind:function(thumb,size=0x1c) addr:0x02015814
 _ZN8ModeBase8func_v98EP8SaveData kind:function(thumb,size=0x2) addr:0x02015830
@@ -778,7 +778,7 @@ _Z11UpdatePartyP5Party kind:function(thumb,size=0xe0) addr:0x0201592c
 _Z23ReturnRecalledFollowersP5Party kind:function(thumb,size=0x84) addr:0x02015a0c
 _Z27StartFollowerRunsToPositionP5Partyi kind:function(thumb,size=0xe0) addr:0x02015a90
 _Z15RecallFollowersP5Partyi kind:function(thumb,size=0x98) addr:0x02015b70
-_Z13func_02015c08P5Party kind:function(thumb,size=0xac) addr:0x02015c08
+_Z23AreFollowerControlsDoneP5Party kind:function(thumb,size=0xac) addr:0x02015c08
 _Z19UpdateFollowSpacingP5Party kind:function(thumb,size=0xb8) addr:0x02015cb4
 _Z18UpdateTrailTargetsP5Party kind:function(thumb,size=0x2dc) addr:0x02015d6c
 _ZN5Party15SkipMemberAheadEi kind:function(thumb,size=0x78) addr:0x02016048
@@ -832,12 +832,12 @@ _Z14NopPartyMemberP11PartyMember kind:function(thumb,size=0x2) addr:0x02017e9c
 _Z20SpawnMemberCharacterP11PartyMemberP3Map kind:function(thumb,size=0x130) addr:0x02017ea0
 _Z16ResetPartyMemberP11Unk02017fd0 kind:function(thumb,size=0x3a) addr:0x02017fd0
 _Z19SetLocalRecordIndexP8GameData kind:function(thumb,size=0x20) addr:0x0201800c
-_Z13func_0201802cPh kind:function(thumb,size=0x2c) addr:0x0201802c
+_Z16InitTuningValuesPh kind:function(thumb,size=0x2c) addr:0x0201802c
 _Z13func_02018058P8GameData kind:function(thumb,size=0x98) addr:0x02018058
 _Z13func_020180f0P8GameData kind:function(thumb,size=0x98) addr:0x020180f0
 _Z13func_02018188P8GameData kind:function(thumb,size=0xd8) addr:0x02018188
-_Z13func_02018260P5Party kind:function(thumb,size=0x20) addr:0x02018260
-_Z13func_02018280P5Party kind:function(thumb,size=0x46) addr:0x02018280
+_Z24UpdatePartyAndPlayFramesP5Party kind:function(thumb,size=0x20) addr:0x02018260
+_Z21DetachPartyFromSpawnsP5Party kind:function(thumb,size=0x46) addr:0x02018280
 _Z21CopyPartyFromSaveDataP5PartyP8SaveData kind:function(thumb,size=0x200) addr:0x020182c8
 _Z9SavePartyP5PartyP8SaveData kind:function(thumb,size=0x214) addr:0x020184c8
 _Z17SetupStartMembersP5Partyi kind:function(thumb,size=0x154) addr:0x020186dc
@@ -882,7 +882,7 @@ _Z18GetMissionProgressP12PlayerRecord kind:function(thumb,size=0x54) addr:0x0201
 _Z23SetPartnerGaugeFractionP12PlayerRecordi kind:function(thumb,size=0x4c) addr:0x020198a0
 _Z15SetPartnerGaugeP12PlayerRecordi kind:function(thumb,size=0x34) addr:0x020198ec
 _Z5SetHpP12PlayerRecordi kind:function(thumb,size=0x20) addr:0x02019920
-_Z13func_02019940P12PlayerRecordi kind:function(thumb,size=0x20) addr:0x02019940
+_Z14SetReviveCountP12PlayerRecordi kind:function(thumb,size=0x20) addr:0x02019940
 _Z16SavePlayerRecordP12PlayerRecordP8SaveData kind:function(thumb,size=0x194) addr:0x02019960
 _Z16LoadPlayerRecordP12PlayerRecordP8SaveData kind:function(thumb,size=0x1f4) addr:0x02019af4
 _Z13GetPlayerTypeP12PlayerRecord kind:function(thumb,size=0xe) addr:0x02019ce8
@@ -909,7 +909,7 @@ _Z12GetStatEntryP9PlayStatsjj kind:function(thumb,size=0x64) addr:0x0201a5c8
 _Z7GetStatP9PlayStatsj kind:function(thumb,size=0x28) addr:0x0201a62c
 _Z13LoadPlayStatsP9PlayStatsP8SaveData kind:function(thumb,size=0x78) addr:0x0201a654
 _Z13SavePlayStatsP9PlayStatsP8SaveData kind:function(thumb,size=0x80) addr:0x0201a6cc
-_Z20ClearStoredPlayStatsP12Unk02014c24M kind:function(thumb,size=0x18) addr:0x0201a74c
+_Z20ClearStoredPlayStatsP15StoredPlayStats kind:function(thumb,size=0x18) addr:0x0201a74c
 _Z13func_0201a764x kind:function(thumb,size=0x24) addr:0x0201a764
 _Z13func_0201a788x kind:function(thumb,size=0x28) addr:0x0201a788
 _Z13func_0201a7b0x kind:function(thumb,size=0x28) addr:0x0201a7b0
@@ -6579,17 +6579,17 @@ data_020e5070 kind:data(any) addr:0x020e5070
 @5948 kind:data(any) addr:0x020e50ac local
 @5949 kind:data(any) addr:0x020e50b8 local
 @5950 kind:data(any) addr:0x020e50cc local
-data_020e50d8 kind:data(any) addr:0x020e50d8 local
-data_020e50dc kind:data(any) addr:0x020e50dc local
-data_020e50e0 kind:data(any) addr:0x020e50e0
-data_020e50e4 kind:data(any) addr:0x020e50e4 local
-data_020e5100 kind:data(any) addr:0x020e5100 local
-data_020e511c kind:data(any) addr:0x020e511c local
-data_020e5138 kind:data(any) addr:0x020e5138 local
-data_020e5154 kind:data(any) addr:0x020e5154 local
-data_020e5170 kind:data(any) addr:0x020e5170 local
-data_020e518c kind:data(any) addr:0x020e518c local
-data_020e51a8 kind:data(any) addr:0x020e51a8 local
+gInitialRank kind:data(any) addr:0x020e50d8 local
+gInitialLevel kind:data(any) addr:0x020e50dc local
+gMenuKeysEnabled kind:data(any) addr:0x020e50e0
+gSetDelivery007DatName kind:data(any) addr:0x020e50e4 local
+gSetDelivery001DatName kind:data(any) addr:0x020e5100 local
+gSetDelivery008DatName kind:data(any) addr:0x020e511c local
+gSetDelivery002DatName kind:data(any) addr:0x020e5138 local
+gSetDelivery003DatName kind:data(any) addr:0x020e5154 local
+gSetDelivery004DatName kind:data(any) addr:0x020e5170 local
+gSetDelivery005DatName kind:data(any) addr:0x020e518c local
+gSetDelivery006DatName kind:data(any) addr:0x020e51a8 local
 @8909 kind:data(any) addr:0x020e51c4 local
 @8910 kind:data(any) addr:0x020e51dc local
 @8911 kind:data(any) addr:0x020e51e8 local
@@ -8610,10 +8610,10 @@ gZSortMaxX kind:bss addr:0x020f188c
 gZSortMinX kind:bss addr:0x020f1890
 gZSortHead kind:bss addr:0x020f1894
 gPlayerData kind:bss addr:0x020f1898
-data_020f189c kind:bss addr:0x020f189c local
-data_020f18a0 kind:bss addr:0x020f18a0 local
-data_020f18a4 kind:bss addr:0x020f18a4 local
-data_020f18a8 kind:bss addr:0x020f18a8 local
+gHpMaxBonus kind:bss addr:0x020f189c local
+gPokemonMaxBonus kind:bss addr:0x020f18a0 local
+gReviveMaxBonus kind:bss addr:0x020f18a4 local
+gInitialPlayerKind kind:bss addr:0x020f18a8 local
 gGameData kind:bss addr:0x020f18ac
 gPlayStats kind:bss addr:0x020f18b0
 gMissionData kind:bss addr:0x020f18b4

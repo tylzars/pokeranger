@@ -66,12 +66,12 @@ MissionState *InitMissionState(MissionState *state, MissionState *request, SaveD
         }
         state->mUnk_14 = t;
     }
-    if (save != 0 && save->mUnk_151c.mUnk_00 != 0) {
-        state->mUnk_18 = save->mUnk_151c.mUnk_14;
-        state->mUnk_1c = save->mUnk_151c.mUnk_18;
-        state->mUnk_20 = save->mUnk_151c.mUnk_1c;
-        state->mUnk_24 = save->mUnk_151c.mUnk_20;
-        state->mUnk_28 = save->mUnk_151c.mUnk_24;
+    if (save != 0 && save->mMissionState.mIsWritten != 0) {
+        state->mUnk_18 = save->mMissionState.mUnk_14;
+        state->mUnk_1c = save->mMissionState.mUnk_18;
+        state->mUnk_20 = save->mMissionState.mUnk_1c;
+        state->mUnk_24 = save->mMissionState.mRestartScriptId;
+        state->mUnk_28 = save->mMissionState.mRestartMessageId;
         CopyMissionVariablesFromSaveData((MissionData *) gMissionData, (Unk0201b854A *) save);
     } else if (state->mUnk_0c == 0) {
         ClearMissionVariables((MissionData *) gMissionData);
@@ -140,22 +140,22 @@ MissionState *ReleaseMissionState(MissionState *state) {
 
 void SaveMissionState(MissionState *state, SaveData *save) {
     s32 i;
-    save->mUnk_151c.mUnk_00 = 1;
-    save->mUnk_151c.mUnk_04 = state->mMissionId;
-    save->mUnk_151c.mUnk_08 = state->mUnk_04;
-    save->mUnk_151c.mUnk_0c = state->mUnk_08;
-    save->mUnk_151c.mUnk_10 = state->mUnk_0c;
-    save->mUnk_151c.mUnk_11 = state->mUnk_0d;
-    save->mUnk_151c.mUnk_14 = state->mUnk_18;
-    save->mUnk_151c.mUnk_18 = state->mUnk_1c;
-    save->mUnk_151c.mUnk_1c = state->mUnk_20;
-    save->mUnk_151c.mUnk_20 = state->mUnk_24;
-    save->mUnk_151c.mUnk_24 = state->mUnk_28;
+    save->mMissionState.mIsWritten = 1;
+    save->mMissionState.mMissionId = state->mMissionId;
+    save->mMissionState.mMissionInfoIndex = state->mUnk_04;
+    save->mMissionState.mMapId = state->mUnk_08;
+    save->mMissionState.mIsFreeMode = state->mUnk_0c;
+    save->mMissionState.mUnk_11 = state->mUnk_0d;
+    save->mMissionState.mUnk_14 = state->mUnk_18;
+    save->mMissionState.mUnk_18 = state->mUnk_1c;
+    save->mMissionState.mUnk_1c = state->mUnk_20;
+    save->mMissionState.mRestartScriptId = state->mUnk_24;
+    save->mMissionState.mRestartMessageId = state->mUnk_28;
     for (i = 0; i < 32; i++) {
-        save->mUnk_151c.mUnk_28[i] = gMissionData->mUnk_004[i & 0xffff];
+        save->mMissionState.mVariables[i] = gMissionData->mUnk_004[i & 0xffff];
     }
     for (i = 0; i < 32; i++) {
-        save->mUnk_151c.mUnk_a8[i] = gMissionData->mUnk_084[0][i & 0xffff];
+        save->mMissionState.mUnk_a8[i] = gMissionData->mUnk_084[0][i & 0xffff];
     }
 }
 

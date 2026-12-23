@@ -118,25 +118,25 @@ s32 ScriptThread::ScriptGetPlayerHpOrRevives(s32) {
         case 0:
             break;
         case SCRIPT_PLAYER_VALUE_HP:
-            value = (gGameData->mPlayerRecords + gGameData->mUnk_56e6[mPartyIndex])->mHp;
+            value = (gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex])->mHp;
             break;
         case SCRIPT_PLAYER_VALUE_HP_MAX:
-            value = (gGameData->mPlayerRecords + gGameData->mUnk_56e6[mPartyIndex])->mHpMax;
+            value = (gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex])->mHpMax;
             break;
         case SCRIPT_PLAYER_VALUE_HP_LOST: {
-            PlayerRecord *record = gGameData->mPlayerRecords + gGameData->mUnk_56e6[mPartyIndex];
+            PlayerRecord *record = gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex];
             value = record->mHpMax - record->mHp;
             break;
         }
         case SCRIPT_PLAYER_VALUE_REVIVES:
-            value = (gGameData->mPlayerRecords + gGameData->mUnk_56e6[mPartyIndex])->mUnk_9e2;
+            value = (gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex])->mReviveCount;
             break;
         case SCRIPT_PLAYER_VALUE_REVIVES_MAX:
-            value = (gGameData->mPlayerRecords + gGameData->mUnk_56e6[mPartyIndex])->mUnk_9ea;
+            value = (gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex])->mReviveMax;
             break;
         case SCRIPT_PLAYER_VALUE_REVIVES_USED: {
-            PlayerRecord *record = gGameData->mPlayerRecords + gGameData->mUnk_56e6[mPartyIndex];
-            value = record->mUnk_9ea - record->mUnk_9e2;
+            PlayerRecord *record = gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex];
+            value = record->mReviveMax - record->mReviveCount;
             break;
         }
     }
@@ -156,26 +156,26 @@ s32 ScriptThread::ScriptSetPlayerHpOrRevives(s32) {
         case SCRIPT_PLAYER_VALUE_HP: {
             if (value == -1) {
                 GameData *game = gGameData;
-                PlayerRecord *record = game->mPlayerRecords + game->mUnk_56e6[mPartyIndex];
+                PlayerRecord *record = game->mPlayerRecords + game->mPlayerRecordIndices[mPartyIndex];
                 SetHp(record, record->mHpMax);
             } else {
                 GameData *game = gGameData;
-                SetHp(game->mPlayerRecords + game->mUnk_56e6[mPartyIndex], value);
+                SetHp(game->mPlayerRecords + game->mPlayerRecordIndices[mPartyIndex], value);
             }
             GameData *game = gGameData;
-            func_02070884(data_020f4724, (game->mPlayerRecords + game->mUnk_56e6[mPartyIndex])->mHp);
+            func_02070884(data_020f4724, (game->mPlayerRecords + game->mPlayerRecordIndices[mPartyIndex])->mHp);
             game = gGameData;
-            func_02070878(data_020f4724, (game->mPlayerRecords + game->mUnk_56e6[mPartyIndex])->mHpMax);
+            func_02070878(data_020f4724, (game->mPlayerRecords + game->mPlayerRecordIndices[mPartyIndex])->mHpMax);
             break;
         }
         case SCRIPT_PLAYER_VALUE_REVIVES: {
             if (value == -1) {
                 GameData *game = gGameData;
-                PlayerRecord *record = game->mPlayerRecords + game->mUnk_56e6[mPartyIndex];
-                func_02019940(record, record->mUnk_9ea);
+                PlayerRecord *record = game->mPlayerRecords + game->mPlayerRecordIndices[mPartyIndex];
+                SetReviveCount(record, record->mReviveMax);
             } else {
                 GameData *game = gGameData;
-                func_02019940(game->mPlayerRecords + game->mUnk_56e6[mPartyIndex], value);
+                SetReviveCount(game->mPlayerRecords + game->mPlayerRecordIndices[mPartyIndex], value);
             }
             break;
         }
@@ -231,7 +231,7 @@ s32 ScriptThread::ScriptSpawnPokemonWithId(s32) {
 
 s32 ScriptThread::ScriptGetPartnerSpecies(s32) {
     GameData *game = gGameData;
-    mUnk_34[++mStackTop] = func_020194f4(game->mPlayerRecords + game->mUnk_56e6[mPartyIndex]);
+    mUnk_34[++mStackTop] = func_020194f4(game->mPlayerRecords + game->mPlayerRecordIndices[mPartyIndex]);
     return 3;
 }
 

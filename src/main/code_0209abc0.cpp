@@ -45,7 +45,7 @@ MessageWindow *SetupMessageWindow(u8 kind) {
             window->mUnk_8e = hasDelay;
         }
         if (kind != 7) {
-            func_02099104(window, gGameData->mUnk_0002);
+            func_02099104(window, gGameData->mMessageWindowStyle);
         } else {
             func_02099104(window, preset->mStyle);
         }

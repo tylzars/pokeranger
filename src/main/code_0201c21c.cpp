@@ -26,10 +26,10 @@ void SetVariable(void *a, u32 variableId, u32 value) {
         Unk0201c324A k = (Unk0201c324A) ((index & 0xffff) * 4);
         *(u32 *) ((s32) k + (u32) gMissionData + 0x84) = value;
     } else if (scope == 0x00100000) {
-        gGameData->mPlayerRecords[gGameData->mUnk_56e6[gGameData->mLocalPlayerIndex]].mVariables[index & 0xffff] =
-            value;
+        gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[gGameData->mLocalPlayerIndex]]
+            .mVariables[index & 0xffff] = value;
     } else if (scope == 0x00200000) {
-        (gGameData->mPlayerRecords + gGameData->mUnk_56e6[gGameData->mLocalPlayerIndex])
+        (gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[gGameData->mLocalPlayerIndex])
             ->SetItemFlag(variableId, value);
     }
 }
@@ -56,10 +56,11 @@ s32 GetVariable(void *a, u32 variableId) {
         return 0;
     }
     if (scope == 0x00100000) {
-        return gGameData->mPlayerRecords[gGameData->mUnk_56e6[gGameData->mLocalPlayerIndex]].mVariables[index & 0xffff];
+        return gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[gGameData->mLocalPlayerIndex]]
+            .mVariables[index & 0xffff];
     }
     if (scope == 0x00200000) {
-        return (gGameData->mPlayerRecords + gGameData->mUnk_56e6[gGameData->mLocalPlayerIndex])
+        return (gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[gGameData->mLocalPlayerIndex])
             ->GetItemFlag(variableId);
     }
     return 0;

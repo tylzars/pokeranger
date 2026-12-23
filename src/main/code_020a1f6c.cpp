@@ -43,7 +43,7 @@ s32 ScriptThread::func_020a2f00(s32) {
                 mUnk_34[++mStackTop] = o->vfunc_10();
                 break;
             case 2: {
-                s32 v = gGameData->mPlayerRecords[gGameData->mUnk_56e6[mPartyIndex]].mUnk_9ee;
+                s32 v = gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[mPartyIndex]].mUnk_9ee;
                 mUnk_34[++mStackTop] = v;
                 break;
             }

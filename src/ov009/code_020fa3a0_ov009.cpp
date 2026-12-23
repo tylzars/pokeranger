@@ -169,7 +169,7 @@ s32 Saving::func_v2() {
 }
 
 s32 func_ov009_020facec() {
-    if (gGameData->mUnk_7440 == 0) {
+    if (gGameData->mSaveDataLoaded == 0) {
         return 0;
     }
     if (GetStat(gPlayStats, 0x11000013) <= 1) {
@@ -218,10 +218,10 @@ inline SaveDialog0::SaveDialog0(s32 a) : SaveDialog(a) {}
 FactoryBase *ModeSaveComplete::func_v118() {
     func_02098b48(data_020f4754);
     if (mUnk_e4B == 0) {
-        if (func_02015338(gGameData) == 0) {
+        if (IsRengerNetUnlocked(gGameData) == 0) {
             mUnk_e4B = new RengerNet();
             UnlockDeliveryMission(gGameData, 0x103a);
-            func_02015320(gGameData, 1);
+            SetRengerNetUnlocked(gGameData, 1);
             GameData *s = gGameData;
             GameData *d = mUnk_3c;
             *(Unk020fb044B *) d = *(Unk020fb044B *) s;

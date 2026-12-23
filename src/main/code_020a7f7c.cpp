@@ -166,7 +166,8 @@ TrialCommand *ExecTrialMapCommands(Trial *trial, TrialCommand *command) {
                 if (command->mVariant == 70) {
                     maxLineLength = command->mArg1;
                     if (maxLineLength == 0) {
-                        maxLineLength = gGameData->mPlayerRecords[gGameData->mUnk_56e6[trial->mPlayerIndex]].mUnk_9e8;
+                        maxLineLength = gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[trial->mPlayerIndex]]
+                                            .mLineLengthLimit;
                     }
                     trial->mMap->func_v46(maxLineLength);
                 } else if (command->mVariant == 74) {
