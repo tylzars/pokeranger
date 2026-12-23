@@ -372,7 +372,7 @@ void MessageWindow::LoadStyle() {
             mBorderCharsBlock = AllocBgCharsBlock(mBgNumber, size);
         }
         bgNum = mBgNumber;
-        gMessageBgLoadFuncs[bgNum][1]((s32) mBorderCharsFile, GetBlockOffset(mBorderCharsBlock), size);
+        gMessageBgLoadFuncs[bgNum][1](mBorderCharsFile, GetBlockOffset(mBorderCharsBlock), size);
     }
     // The style picks one palette row of each of the two files.
     if (OpenCompressibleFile(&file, gMessageWindowStyles[mStyle].mFirstPaletteFileName)) {
@@ -1003,10 +1003,10 @@ void UploadMessageChars(MessageWindow *window) {
     u8 bgNum;
     DC_FlushRange(window->mBlankChar, 32);
     bgNum = window->mBgNumber;
-    gMessageBgLoadFuncs[bgNum][1]((s32) window->mBlankChar, GetBlockOffset(window->mBlankCharBlock), 32);
+    gMessageBgLoadFuncs[bgNum][1](window->mBlankChar, GetBlockOffset(window->mBlankCharBlock), 32);
     DC_FlushRange(pixels, size);
     bgNum = window->mBgNumber;
-    gMessageBgLoadFuncs[bgNum][1]((s32) pixels, GetBlockOffset(window->mTextCharsBlock), size);
+    gMessageBgLoadFuncs[bgNum][1](pixels, GetBlockOffset(window->mTextCharsBlock), size);
 }
 
 void WriteMessageTextCells(MessageWindow *window, u16 *screenMap) {
@@ -1200,7 +1200,7 @@ void UploadNonBlankCells(MessageWindowMgr *mgr, s32 bgNum, u32 blankTile) {
                 runStart = pos;
             }
         } else if (blankTile == screenMap[pos]) {
-            (*loadFunc)((s32) (screenMap + runStart), runStart * 2, runLength * 2);
+            (*loadFunc)(screenMap + runStart, runStart * 2, runLength * 2);
             inRun = FALSE;
         } else {
             runLength++;
@@ -1246,7 +1246,7 @@ void UpdateMessageWindows(MessageWindowMgr *mgr) {
         }
         DC_FlushRange(mgr->mScreenMap, 0x800);
         if (mgr->mUploadNonBlankOnly == 0) {
-            gMessageBgLoadFuncs[bgNum][0]((s32) mgr->mScreenMap, 0, 0x800);
+            gMessageBgLoadFuncs[bgNum][0](mgr->mScreenMap, 0, 0x800);
         } else {
             blankTile = (GetBlockOffset((*windowSlot)->mBlankCharBlock) << 11) >> 16;
             UploadNonBlankCells(mgr, bgNum, blankTile);

@@ -316,11 +316,11 @@ MapSpecial::MapSpecial(Map *map)
         s32 sine;
         Vec3 direction;
         if (angle < 0) {
-            angle += 0x6488;
-        } else if (angle > 0x6488) {
-            angle -= 0x6488;
+            angle += RADIANS_FULL_TURN;
+        } else if (angle > RADIANS_FULL_TURN) {
+            angle -= RADIANS_FULL_TURN;
         }
-        cosine = gSinCosTable[((((angle < 0 ? -angle : angle) << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
+        cosine = gSinCosTable[RADIANS_SIN_COS_INDEX(angle < 0 ? -angle : angle) + 1];
         sine = LookupSin(angle);
         SetVec(&direction, -sine, 0, -cosine);
         SetBaseFlowDirection(&direction);
@@ -1473,7 +1473,7 @@ Pokemon *SpawnOrMoveLaplace(Map *map, Vec3 *position) {
         spawn.mPosition.x = position->x;
         spawn.mPosition.y = position->y;
         spawn.mPosition.z = position->z;
-        spawn.mHeading = 0x3244;
+        spawn.mHeading = RADIANS_HALF_TURN;
         spawn.mUnk_1c = 0;
         spawn.mUnk_20 = 1;
         spawn.mSpawnMapId = map->mMapId;

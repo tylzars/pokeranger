@@ -3,18 +3,18 @@
 #include "types.h"
 #include "main/code_020621d8.h"
 
-void QueueBg0CharsUpload(s32 source, s32 offset, s32 size);
-void QueueBg1CharsUpload(s32 source, s32 offset, s32 size);
-void QueueSubBg0CharsUpload(s32 source, s32 offset, s32 size);
-void QueueSubBg1CharsUpload(s32 source, s32 offset, s32 size);
-void QueueSubBg2CharsUpload(s32 source, s32 offset, s32 size);
-void QueueSubBg3CharsUpload(s32 source, s32 offset, s32 size);
-void QueueBg0ScreenUpload(s32 source, s32 offset, s32 size);
-void QueueBg1ScreenUpload(s32 source, s32 offset, s32 size);
-void QueueSubBg0ScreenUpload(s32 source, s32 offset, s32 size);
-void QueueSubBg1ScreenUpload(s32 source, s32 offset, s32 size);
-void QueueSubBg2ScreenUpload(s32 source, s32 offset, s32 size);
-void QueueSubBg3ScreenUpload(s32 source, s32 offset, s32 size);
+void QueueBg0CharsUpload(const void *source, s32 offset, s32 size);
+void QueueBg1CharsUpload(const void *source, s32 offset, s32 size);
+void QueueSubBg0CharsUpload(const void *source, s32 offset, s32 size);
+void QueueSubBg1CharsUpload(const void *source, s32 offset, s32 size);
+void QueueSubBg2CharsUpload(const void *source, s32 offset, s32 size);
+void QueueSubBg3CharsUpload(const void *source, s32 offset, s32 size);
+void QueueBg0ScreenUpload(const void *source, s32 offset, s32 size);
+void QueueBg1ScreenUpload(const void *source, s32 offset, s32 size);
+void QueueSubBg0ScreenUpload(const void *source, s32 offset, s32 size);
+void QueueSubBg1ScreenUpload(const void *source, s32 offset, s32 size);
+void QueueSubBg2ScreenUpload(const void *source, s32 offset, s32 size);
+void QueueSubBg3ScreenUpload(const void *source, s32 offset, s32 size);
 
 #include "main/code_02096248.h"
 #include "main/code_0206fd84.h"
@@ -84,8 +84,8 @@ public:
     /* a5e */ u8 mKeyWaitPending;
     /* a5f */ u8 pad_a5f[0x1];
     /* a60 */ s32 mKeyDownFrames;
-    /* a64 */ void (*mUploadScreenMapFunc)(s32 source, s32 offset, s32 size);
-    /* a68 */ void (*mUploadCharsFunc)(s32 source, s32 offset, s32 size);
+    /* a64 */ void (*mUploadScreenMapFunc)(const void *source, s32 offset, s32 size);
+    /* a68 */ void (*mUploadCharsFunc)(const void *source, s32 offset, s32 size);
 };
 
 u32 GetMsgWindowFirstTile(MsgWindow *win);

@@ -80,10 +80,10 @@ public:
     virtual void SetDisabled(s32 a) {
         mDisabled = a;
     }
-    virtual void SetPaused(s32 a) {
+    virtual void SetPaused(BOOL a) {
         mPaused = a;
     }
-    virtual void SetSunlightPaused(s32 a) {
+    virtual void SetSunlightPaused(BOOL a) {
         mSunlightPaused = a;
     }
     virtual BOOL TryFollowWithCamera(MapCamera *a, s32 b) {

@@ -105,7 +105,7 @@ void UploadMsgWindow(MsgWindow *msgWindow) {
     if (msgWindow->mCharsPending != 0) {
         DC_FlushRange(msgWindow->mTextPrinter.mPixels, msgWindow->mTextPrinter.mPixelsSize);
         u32 *pixels = msgWindow->mTextPrinter.mPixels;
-        msgWindow->mUploadCharsFunc((s32) pixels, GetMsgWindowCharsOffset(msgWindow),
+        msgWindow->mUploadCharsFunc(pixels, GetMsgWindowCharsOffset(msgWindow),
                                     msgWindow->mTextPrinter.mPixelsSize);
         msgWindow->mCharsPending = FALSE;
     }
@@ -113,7 +113,7 @@ void UploadMsgWindow(MsgWindow *msgWindow) {
         s32 i;
         DC_FlushRange(msgWindow->mScreenMap, GetMsgWindowScreenMapSize(msgWindow));
         for (i = 0; i < msgWindow->mHeight; i++) {
-            msgWindow->mUploadScreenMapFunc((s32) &msgWindow->mScreenMap[msgWindow->mWidth * i],
+            msgWindow->mUploadScreenMapFunc(&msgWindow->mScreenMap[msgWindow->mWidth * i],
                                             i * 64 + GetMsgWindowScreenOffset(msgWindow), msgWindow->mWidth * 2);
         }
         msgWindow->mScreenMapPending = FALSE;
@@ -413,51 +413,51 @@ void LoadMsgWindowKind(MsgWindowMgr *mgr, s32 kind) {
 
 #pragma thumb off
 
-inline void QueueSubBg3ScreenUpload(s32 source, s32 offset, s32 size) {
+inline void QueueSubBg3ScreenUpload(const void *source, s32 offset, s32 size) {
     gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG3_SCREEN_MAP, source, offset, size);
 }
 
-inline void QueueSubBg2ScreenUpload(s32 source, s32 offset, s32 size) {
+inline void QueueSubBg2ScreenUpload(const void *source, s32 offset, s32 size) {
     gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG2_SCREEN_MAP, source, offset, size);
 }
 
-inline void QueueSubBg1ScreenUpload(s32 source, s32 offset, s32 size) {
+inline void QueueSubBg1ScreenUpload(const void *source, s32 offset, s32 size) {
     gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG1_SCREEN_MAP, source, offset, size);
 }
 
-inline void QueueSubBg0ScreenUpload(s32 source, s32 offset, s32 size) {
+inline void QueueSubBg0ScreenUpload(const void *source, s32 offset, s32 size) {
     gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG0_SCREEN_MAP, source, offset, size);
 }
 
-inline void QueueBg1ScreenUpload(s32 source, s32 offset, s32 size) {
+inline void QueueBg1ScreenUpload(const void *source, s32 offset, s32 size) {
     gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_MAIN_BG1_SCREEN_MAP, source, offset, size);
 }
 
-inline void QueueBg0ScreenUpload(s32 source, s32 offset, s32 size) {
+inline void QueueBg0ScreenUpload(const void *source, s32 offset, s32 size) {
     gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_MAIN_BG0_SCREEN_MAP, source, offset, size);
 }
 
-inline void QueueSubBg3CharsUpload(s32 source, s32 offset, s32 size) {
+inline void QueueSubBg3CharsUpload(const void *source, s32 offset, s32 size) {
     gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG3_CHARS, source, offset, size);
 }
 
-inline void QueueSubBg2CharsUpload(s32 source, s32 offset, s32 size) {
+inline void QueueSubBg2CharsUpload(const void *source, s32 offset, s32 size) {
     gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG2_CHARS, source, offset, size);
 }
 
-inline void QueueSubBg1CharsUpload(s32 source, s32 offset, s32 size) {
+inline void QueueSubBg1CharsUpload(const void *source, s32 offset, s32 size) {
     gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, source, offset, size);
 }
 
-inline void QueueSubBg0CharsUpload(s32 source, s32 offset, s32 size) {
+inline void QueueSubBg0CharsUpload(const void *source, s32 offset, s32 size) {
     gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG0_CHARS, source, offset, size);
 }
 
-inline void QueueBg1CharsUpload(s32 source, s32 offset, s32 size) {
+inline void QueueBg1CharsUpload(const void *source, s32 offset, s32 size) {
     gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_MAIN_BG1_CHARS, source, offset, size);
 }
 
-inline void QueueBg0CharsUpload(s32 source, s32 offset, s32 size) {
+inline void QueueBg0CharsUpload(const void *source, s32 offset, s32 size) {
     gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_MAIN_BG0_CHARS, source, offset, size);
 }
 
@@ -481,7 +481,7 @@ void InitMsgWindow(MsgWindowMgr *mgr, MsgWindow *win, s32 bgNumber, s32 width, s
         mgr->mCharsBlock = AllocBgCharsBlock(bgNumber, 0x120);
         mgr->mPaletteBlock = AllocInRange(gRangeAllocator, 0x20, IsMainScreenBg(bgNumber));
         DC_FlushRange(mgr->mBorderChars, 0x120);
-        charsFuncs[bgNumber]((s32) mgr->mBorderChars, GetBlockOffset(mgr->mCharsBlock), 0x120);
+        charsFuncs[bgNumber](mgr->mBorderChars, GetBlockOffset(mgr->mCharsBlock), 0x120);
         DC_FlushRange(mgr->mPalette, 0x20);
         gCallQueue->QueueCallThreeArgs(bgNumber < 4 ? QUEUED_CALL_UPLOAD_MAIN_BG_PALETTE
                                                     : QUEUED_CALL_UPLOAD_SUB_BG_PALETTE,
@@ -661,7 +661,7 @@ void ObjOpenWin::UpdateObj() {
             }
         } else if (mTimer <= 0) {
             mIsBusy = FALSE;
-            SetObjAnimPaused(this, 1);
+            SetObjAnimPaused(this, TRUE);
         }
     }
 }

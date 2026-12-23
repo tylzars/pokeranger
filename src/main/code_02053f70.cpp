@@ -306,7 +306,7 @@ BOOL QueuePlainMapBgChars(MapBg *mapBg) {
 
 // Queues the tiles of the map cells in the window into video memory, all or only changed slots.
 BOOL QueueCellMapBgChars(MapBg *mapBg, BOOL uploadAll) {
-    void (*queueChars)(s32, s32, s32);
+    void (*queueChars)(const void *, s32, s32);
     s32 bgNumber = mapBg->mBgNumber;
     s32 i;
     s32 cellBytes;
@@ -339,10 +339,10 @@ BOOL QueueCellMapBgChars(MapBg *mapBg, BOOL uploadAll) {
         return FALSE;
     }
     vramOffset = GetBlockOffset(mapBg->mCharsBlock);
-    queueChars((s32) mapBg->mBlankTile, 0, 64);
+    queueChars(mapBg->mBlankTile, 0, 64);
     if (uploadAll != 0) {
         for (i = 0; i < slotCount; i++) {
-            s32 x = (s32) mapBg->mParams.mChars + cellBytes * mapBg->mSlotCells[i];
+            const u8 *x = mapBg->mParams.mChars + cellBytes * mapBg->mSlotCells[i];
             s32 y = vramOffset + 64 + i * cellBytes;
             s32 z = cellBytes;
             j = i;
@@ -357,7 +357,7 @@ BOOL QueueCellMapBgChars(MapBg *mapBg, BOOL uploadAll) {
     } else {
         for (slot = 0; slot < slotCount; slot++) {
             if (mapBg->mSlotCells[slot] != -1 && mapBg->mUploadedSlotCells[slot] != mapBg->mSlotCells[slot]) {
-                s32 x = (s32) mapBg->mParams.mChars + cellBytes * mapBg->mSlotCells[slot];
+                const u8 *x = mapBg->mParams.mChars + cellBytes * mapBg->mSlotCells[slot];
                 s32 y = vramOffset + 64 + slot * cellBytes;
                 s32 z = cellBytes;
                 runEnd = slot;
@@ -384,16 +384,16 @@ BOOL QueueCellMapBgChars(MapBg *mapBg, BOOL uploadAll) {
     return TRUE;
 }
 
-void QueueBg2CharsUpload(s32 src, s32 destOffset, s32 size) {
+void QueueBg2CharsUpload(const void *src, s32 destOffset, s32 size) {
     gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_MAIN_BG2_CHARS, src, destOffset, size);
 }
 
-void QueueBg3CharsUpload(s32 src, s32 destOffset, s32 size) {
+void QueueBg3CharsUpload(const void *src, s32 destOffset, s32 size) {
     gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_MAIN_BG3_CHARS, src, destOffset, size);
 }
 
 BOOL QueueBlankMapBgChars(MapBg *mapBg) {
-    void (*queueChars)(s32, s32, s32);
+    void (*queueChars)(const void *, s32, s32);
     if (mapBg->mBgNumber == 2) {
         queueChars = QueueBg2CharsUpload;
     } else if (mapBg->mBgNumber == 3) {
@@ -401,7 +401,7 @@ BOOL QueueBlankMapBgChars(MapBg *mapBg) {
     } else {
         return FALSE;
     }
-    queueChars((s32) mapBg->mBlankTile, 0, 0x40);
+    queueChars(mapBg->mBlankTile, 0, 0x40);
     return TRUE;
 }
 
@@ -686,16 +686,16 @@ void QueueCellMapBgScreenMap(MapBg *mapBg, s32 scrollX, s32 scrollY) {
     }
 }
 
-void QueueBg2ScreenUpload(s32 src, s32 destOffset, s32 size) {
+void QueueBg2ScreenUpload(const void *src, s32 destOffset, s32 size) {
     gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_MAIN_BG2_SCREEN_MAP, src, destOffset, size);
 }
 
-void QueueBg3ScreenUpload(s32 src, s32 destOffset, s32 size) {
+void QueueBg3ScreenUpload(const void *src, s32 destOffset, s32 size) {
     gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_MAIN_BG3_SCREEN_MAP, src, destOffset, size);
 }
 
 void QueueBlankMapBgScreenMap(MapBg *mapBg, s32 scrollX, s32 scrollY) {
-    void (*queueScreenMap)(s32, s32, s32);
+    void (*queueScreenMap)(const void *, s32, s32);
     s32 i;
     mapBg->mLoadedScrollX = (scrollX / 8) << 3;
     mapBg->mLoadedScrollY = (scrollY / 8) << 3;
@@ -711,7 +711,7 @@ void QueueBlankMapBgScreenMap(MapBg *mapBg, s32 scrollX, s32 scrollY) {
         return;
     }
     for (i = 0; i < 24; i++) {
-        queueScreenMap((s32) mapBg->mCurrentScreenMap, i << 7, 128);
+        queueScreenMap(mapBg->mCurrentScreenMap, i << 7, 128);
     }
 }
 

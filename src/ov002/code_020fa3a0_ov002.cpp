@@ -2689,7 +2689,7 @@ BOOL ModeField::SetFreezeFlag4(BOOL enable) {
             if (mPlayers[0] != 0) {
                 MapSpecial *mapSpecial = mPlayers[0]->mMap->mSpecial;
                 if (mapSpecial != NULL) {
-                    mapSpecial->SetPaused(1);
+                    mapSpecial->SetPaused(TRUE);
                 }
             }
         }
@@ -2709,7 +2709,7 @@ BOOL ModeField::SetFreezeFlag4(BOOL enable) {
             if (mPlayers[0] != 0) {
                 MapSpecial *mapSpecial = mPlayers[0]->mMap->mSpecial;
                 if (mapSpecial != NULL) {
-                    mapSpecial->SetPaused(0);
+                    mapSpecial->SetPaused(FALSE);
                 }
             }
         }
@@ -2797,7 +2797,7 @@ BOOL ModeField::SetFreezeFlag16(BOOL enable) {
                 (*playerSlot)->mMap->mWeather.mUpdateDisabled = 1;
                 mapSpecial = (*playerSlot)->mMap->mSpecial;
                 if (mapSpecial != NULL) {
-                    mapSpecial->SetPaused(1);
+                    mapSpecial->SetPaused(TRUE);
                 }
             }
         }
@@ -2812,7 +2812,7 @@ BOOL ModeField::SetFreezeFlag16(BOOL enable) {
                 (*playerSlot)->mMap->mWeather.mUpdateDisabled = 0;
                 mapSpecial = (*playerSlot)->mMap->mSpecial;
                 if (mapSpecial != NULL) {
-                    mapSpecial->SetPaused(0);
+                    mapSpecial->SetPaused(FALSE);
                 }
             }
         }
@@ -4926,7 +4926,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 if (fieldPlayer->StartCapturePokemon() != FALSE) {
                     fieldPlayer->StartEncountWipe();
                     if (fieldPlayer->mMap->mSpecial != NULL) {
-                        fieldPlayer->mMap->mSpecial->SetPaused(1);
+                        fieldPlayer->mMap->mSpecial->SetPaused(TRUE);
                     }
                     fieldPlayer->mState = FIELD_PLAYER_STATE_ENCOUNT_WIPE;
                     break;
@@ -5301,7 +5301,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 fieldPlayer->mModeField->FadeInMainScreen(30);
             }
             if (fieldPlayer->mMap->mSpecial != NULL) {
-                fieldPlayer->mMap->mSpecial->SetPaused(0);
+                fieldPlayer->mMap->mSpecial->SetPaused(FALSE);
             }
             character = GetPlayerCharacter(GetPartyAt(GetParties(GetGameData()), fieldPlayer->mPlayerIndex));
             if (character != NULL) {
@@ -9107,10 +9107,10 @@ void FieldPlayer::UpdateHelpers() {
         }
         mModeField->SetHpGaugeHideRequested(1);
         if (mMap->mSpecial != NULL) {
-            mMap->mSpecial->SetSunlightPaused(1);
+            mMap->mSpecial->SetSunlightPaused(TRUE);
         }
         if (mMap->mSpecial != NULL) {
-            mMap->mSpecial->SetPaused(1);
+            mMap->mSpecial->SetPaused(TRUE);
         }
         character = GetPlayerCharacter(&gGameData->mParties[mPlayerIndex]);
         if (character != NULL) {
@@ -9229,10 +9229,10 @@ void FieldPlayer::UpdateHelpers() {
             }
             mModeField->SetHpGaugeHideRequested(0);
             if (mMap->mSpecial != NULL) {
-                mMap->mSpecial->SetSunlightPaused(0);
+                mMap->mSpecial->SetSunlightPaused(FALSE);
             }
             if (mMap->mSpecial != NULL) {
-                mMap->mSpecial->SetPaused(0);
+                mMap->mSpecial->SetPaused(FALSE);
             }
             ClearSelections(0);
             mHelpFrames = 0;
@@ -9546,10 +9546,10 @@ void FieldPlayer::UpdateHelpers() {
         SetOtherCharactersHidden(FALSE, 0, 0, 0, FALSE);
         mMap->mWeather.mLayersHidden = 0;
         if (mMap->mSpecial != NULL) {
-            mMap->mSpecial->SetSunlightPaused(0);
+            mMap->mSpecial->SetSunlightPaused(FALSE);
         }
         if (mMap->mSpecial != NULL) {
-            mMap->mSpecial->SetPaused(0);
+            mMap->mSpecial->SetPaused(FALSE);
         }
         if (mCameraMoved != 0) {
             ResetCameraToPlayer(20);
