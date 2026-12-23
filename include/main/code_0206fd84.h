@@ -214,6 +214,9 @@ struct HeapBlock;
 class MessageWindow;
 
 typedef struct MessageWindowMgr : MessageArgs {
+    MessageWindowMgr();
+    ~MessageWindowMgr();
+
     /* 2c */ u16 *mScreenMap;
     /* 30 */ u16 mUploadNonBlankOnly;
     /* 32 */ u8 pad_32[0x2];
@@ -226,14 +229,13 @@ typedef struct MessageWindowMgr : MessageArgs {
     /* 68 */ void *mFontBPalette;
 } MessageWindowMgr;
 
-struct Unk020f4754B : public MessageWindowMgr {
-    Unk020f4754B() {
-        InitMessageWindowMgr(this);
-    }
-    ~Unk020f4754B() {
-        ReleaseMessageWindowMgr(this);
-    }
-};
+inline MessageWindowMgr::MessageWindowMgr() {
+    InitMessageWindowMgr(this);
+}
+
+inline MessageWindowMgr::~MessageWindowMgr() {
+    ReleaseMessageWindowMgr(this);
+}
 
 class MenuPlayerSub;
 
@@ -498,6 +500,9 @@ void func_0208dc20(ScrollBarBase *a, s32 b, s32 c);
 
 class UnkStruct_0208e818 {
 public:
+    static void *operator new(unsigned long a) {
+        return ::operator new(a);
+    }
     UnkStruct_0208e818() : mUnk_0e00(0x20) {
         mUnk_0e4c = 0;
         mUnk_0e50 = 0;
@@ -1031,12 +1036,6 @@ struct UnkStruct_020ea990 {
     /* 17 */ u8 mUnk_17;
 };
 
-class UnkStruct_0202c2e0 : public Bg {
-public:
-    UnkStruct_0202c2e0();
-    ~UnkStruct_0202c2e0();
-};
-
 class MenuNoteBase : public MenuBase {
 public:
     MenuNoteBase(const Unk020737c8D &a);
@@ -1067,7 +1066,7 @@ public:
     virtual s32 func_v6();
 
     /* 24e4 */ void *mUnk_24e4;
-    /* 24e8 */ UnkStruct_0202c2e0 mUnk_24e8;
+    /* 24e8 */ Bg mUnk_24e8;
     /* 2510 */ UnkStruct_0208e818 mTitleIcon;
 };
 
@@ -1081,7 +1080,7 @@ public:
     virtual s32 func_v6();
 
     /* 24e4 */ void *mToumeiFile;
-    /* 24e8 */ UnkStruct_0202c2e0 mToumeiBg;
+    /* 24e8 */ Bg mToumeiBg;
     /* 2510 */ UnkStruct_0208eebc mMenuIcons;
     /* 2580 */ UnkStruct_0208e818 mTitleIcon;
     /* 33d8 */ UnkStruct_0208fbf8 mUnk_33d8;

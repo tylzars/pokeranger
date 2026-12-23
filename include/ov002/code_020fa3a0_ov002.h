@@ -29,22 +29,6 @@ void SetPlayerProbeDisabled(s32 playerIndex, u8 disabled);
 void RunPlayerTo(s32 playerIndex, Vec3 *pos);
 void TurnPlayerTo(s32 playerIndex, Character *character);
 
-class Unk02108820B {
-public:
-    virtual void vfunc_00();
-    virtual void vfunc_04();
-    virtual void vfunc_08();
-    virtual class Player *vfunc_0c();
-};
-
-class Unk02108820B;
-
-class Unk021098f0A {
-public:
-    virtual void vfunc_00();
-    virtual void vfunc_04();
-    virtual void vfunc_08(s32 a);
-};
 
 struct Unk0210a8c0B {
     /* 00 */ s32 mUnk_00[4];
@@ -122,11 +106,9 @@ struct Unk0210b9d8D {
     /* 09 */ u8 mUnk_09;
 };
 
-struct ClearedCharacterHandle : CharacterHandle {
-    ClearedCharacterHandle() {
-        mCharacter = 0;
-    }
-};
+inline ClearedCharacterHandle::ClearedCharacterHandle() {
+    mCharacter = 0;
+}
 
 class CharacterJump : public ClearedCharacterHandle {
 public:
@@ -653,30 +635,6 @@ public:
     virtual ~ModeFieldInit() {}
 };
 
-struct Unk0210b9d8I : public CharacterHandle {
-    Unk0210b9d8I() {
-        mCharacter = 0;
-    }
-};
-
-struct Unk0210b9d8G : public PlayerData {
-    Unk0210b9d8G() {
-        LoadPlayerData(this);
-    }
-    ~Unk0210b9d8G() {
-        DestructPlayerData(this);
-    }
-};
-
-struct Unk0210b9d8H : public MapObjectRecordView {
-    Unk0210b9d8H() {
-        InitMapObjectRecords((u8 *) this);
-    }
-    ~Unk0210b9d8H() {
-        ReleaseMapObjectRecords((u8 *) this);
-    }
-};
-
 class ModeField : public ModeFieldInit, public TPTargetMgr {
 public:
     class TPTargetHpgauge : public TPTarget {
@@ -846,31 +804,31 @@ public:
     void RequestMissionReload(s32 b, s32 c);
     s32 IsMenuRequestDone();
     void UpdateMenuRequest();
-    s32 StartTouchState9(s32 b, Unk02108820B *c);
-    s32 UpdateTouchState71(s32 b, Unk02108820B *c);
-    s32 StopTouchState71(s32 b, Unk02108820B *c);
-    s32 StartTouchState71(s32 b, Unk02108820B *c);
-    s32 StopTouchState16(s32 b, Unk02108820B *c);
-    s32 UpdateTouchState16(s32 b, Unk02108820B *c);
-    s32 StartTouchState16(s32 b, Unk02108820B *c);
-    s32 StopTouchWhileHelping(s32 b, Unk02108820B *c);
-    s32 UpdateTouchWhileHelping(s32 b, Unk02108820B *c);
-    s32 StartTouchWhileHelping(s32 b, Unk02108820B *c);
-    s32 StopTouchState1(s32 b, Unk02108820B *c);
-    s32 UpdateTouchState1(s32 b, Unk02108820B *c);
-    s32 StartTouchState1(s32 b, Unk020346f0D *c, Unk02108820B *d);
+    s32 StartTouchState9(s32 b, TPTarget *c);
+    s32 UpdateTouchState71(s32 b, TPTarget *c);
+    s32 StopTouchState71(s32 b, TPTarget *c);
+    s32 StartTouchState71(s32 b, TPTarget *c);
+    s32 StopTouchState16(s32 b, TPTarget *c);
+    s32 UpdateTouchState16(s32 b, TPTarget *c);
+    s32 StartTouchState16(s32 b, TPTarget *c);
+    s32 StopTouchWhileHelping(s32 b, TPTarget *c);
+    s32 UpdateTouchWhileHelping(s32 b, TPTarget *c);
+    s32 StartTouchWhileHelping(s32 b, TPTarget *c);
+    s32 StopTouchState1(s32 b, TPTarget *c);
+    s32 UpdateTouchState1(s32 b, TPTarget *c);
+    s32 StartTouchState1(s32 b, Unk020346f0D *c, TPTarget *d);
 
     /* 00c8 */ DataFileCache mDataFileCache;
     /* 00d0 */ MissionState *mUnk_00d0;
-    /* 00d4 */ Unk0210b9d8G mPlayerData;
-    /* 00e4 */ Unk0210b9d8H mMapObjectRecords;
+    /* 00d4 */ PlayerData mPlayerData;
+    /* 00e4 */ MapObjectRecordView mMapObjectRecords;
     /* 00f4 */ u8 pad_00f4[0x7f0];
     /* 08e4 */ EffectCsvTables mEffectCsvTables;
     /* 0910 */ MapMgr mMapMgr;
     /* 7ce0 */ MsgWindowMgr mMsgWindowMgr;
     /* b2c4 */ ModeMessageArgs mMessageArgs;
     /* b2f0 */ MessageTextMgr mMessages;
-    /* b320 */ Unk020f4754B mWindowMgr;
+    /* b320 */ MessageWindowMgr mWindowMgr;
     /* b38c */ Telop mTelop;
     /* b974 */ s32 mUnk_b974;
     /* b978 */ s32 mReloadPlayer;
@@ -882,7 +840,7 @@ public:
     /* b98d */ u8 mUnk_b98d;
     /* b98e */ u8 mUnk_b98e;
     /* b98f */ u8 mExitRequested;
-    /* b990 */ Unk0210b9d8I mMessageCharacter;
+    /* b990 */ ClearedCharacterHandle mMessageCharacter;
     /* b998 */ u8 mMessagesDisabled;
     /* b999 */ u8 mTouchDragDisabled;
     /* b99a */ u8 mMenuSaveEnabled;

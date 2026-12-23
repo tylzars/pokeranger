@@ -128,7 +128,7 @@ public:
     /* 03c */ BgMgr mBgMgr;
     /* 08c */ FontHolder mFont;
     /* 090 */ MessageTextMgr mMessages;
-    /* 0c0 */ Unk020f4754B mWindowMgr;
+    /* 0c0 */ MessageWindowMgr mWindowMgr;
     /* 12c */ TitleAnimation mAnimation;
     /* 15c */ HSN::HeapExpBuf mUnk_15c;
     /* 194 */ MenuBase *mMenu;

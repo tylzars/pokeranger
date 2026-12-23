@@ -11,6 +11,9 @@
 struct PlayerParams;
 
 typedef struct PlayerData {
+    PlayerData();
+    ~PlayerData();
+
     /* 00 */ void *mPlayerFile;
     /* 04 */ void *mMyCharFile;
     /* 08 */ void *mCharacterTable;
@@ -18,3 +21,12 @@ typedef struct PlayerData {
 } PlayerData;
 
 PlayerData *LoadPlayerData(PlayerData *data);
+PlayerData *DestructPlayerData(PlayerData *a);
+
+inline PlayerData::PlayerData() {
+    LoadPlayerData(this);
+}
+
+inline PlayerData::~PlayerData() {
+    DestructPlayerData(this);
+}

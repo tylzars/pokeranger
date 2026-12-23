@@ -37,7 +37,7 @@ struct MapArrows {
     /* 05 */ u8 mAnyShown;
     /* 06 */ u16 mScrollFrames;
     /* 08 */ s32 mScrollOffset;
-    /* 0c */ Unk020b63a0 mTexture;
+    /* 0c */ TextureVram mTexture;
     /* 18 */ s32 mArrowCount;
     /* 1c */ MapArrow *mArrows;
 };

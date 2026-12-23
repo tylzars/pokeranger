@@ -79,7 +79,7 @@ public:
     /* 31d0 */ FontHolder mFont;
     /* 31d4 */ ModeMessageArgs mUnk_31d4;
     /* 3200 */ MessageTextMgr mMessages;
-    /* 3230 */ Unk020f4754B mWindowMgr;
+    /* 3230 */ MessageWindowMgr mWindowMgr;
     /* 329c */ MessageWindow *mMessageWindow;
     /* 32a0 */ u8 mScreenMap[0x800];
     /* 3aa0 */ void *mCharmakeBackFile;

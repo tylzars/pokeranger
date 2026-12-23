@@ -650,7 +650,7 @@ FactoryBase *ModeNameselect::UpdateMode() {
     UpdateMessageWindows(&mMessageWindowMgr);
     heap = &mHeap;
     previousHeap = ExchangeWord(&gHeapMgr->mCurrentHeap, &heap);
-    menuId = mMenu->func_v2();
+    menuId = mMenu->UpdateMenu();
     restoredHeap = previousHeap;
     ExchangeWord(&gHeapMgr->mCurrentHeap, &restoredHeap);
     if (menuId != mMenu->func_v6()) {
@@ -664,7 +664,7 @@ FactoryBase *ModeNameselect::UpdateMode() {
 }
 
 void ModeNameselect::DrawMode() {
-    mMenu->func_v3();
+    mMenu->DrawMenu();
 }
 
 void ModeNameselect::ChangeMenu(s32 menuId) {
@@ -678,16 +678,16 @@ void ModeNameselect::ChangeMenu(s32 menuId) {
         Unk020aef18E heapScope(&mHeap);
         switch (menuId) {
             case 31:
-                mMenu = (UnkStruct_020fbf4cC *) new MenuNameselectFirst(params);
+                mMenu = new MenuNameselectFirst(params);
                 break;
             case 32:
-                mMenu = (UnkStruct_020fbf4cC *) new MenuNameselectInput(params);
+                mMenu = new MenuNameselectInput(params);
                 break;
             case 33:
-                mMenu = (UnkStruct_020fbf4cC *) new MenuNameselectConfirm(params);
+                mMenu = new MenuNameselectConfirm(params);
                 break;
             case 34:
-                mMenu = (UnkStruct_020fbf4cC *) new MenuNameselectFinish(params);
+                mMenu = new MenuNameselectFinish(params);
                 break;
         }
     }

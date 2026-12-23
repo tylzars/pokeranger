@@ -40,12 +40,12 @@ BOOL UnkStruct_0206fb6c::func_0206fc5c() {
     e = a.y = d * ((c * (mUnk_30.y - mUnk_24.y)) >> 5);
     f = a.z = d * ((c * (mUnk_30.z - mUnk_24.z)) >> 5);
     if (c < 32) {
-        if (IsEffectAlive(&mUnk_00_b)) {
+        if (IsEffectAlive(&mUnk_00)) {
             Vec3 b = mUnk_24;
             b.x += FX_DivS32(a.x + (0x1080 - mUnk_18) * (mUnk_18 * mUnk_08), 0x1080);
             b.y += FX_DivS32(e + (0x1080 - mUnk_18) * (mUnk_18 * mUnk_0c), 0x1080);
             b.z += FX_DivS32(f + (0x1080 - mUnk_18) * (mUnk_18 * mUnk_10), 0x1080);
-            SetEffectPos(&mUnk_00_b, &b);
+            SetEffectPos(&mUnk_00, &b);
         }
         mUnk_14 = mUnk_14 + 1;
         mUnk_18 = mUnk_18 + (mUnk_14 << 3);
@@ -85,14 +85,14 @@ void UnkStruct_0206fb6c::func_0206fb6c(void *a, Vec3 *b, Vec3 *c) {
     SetEffectHandle(&d, SpawnEffect(mUnk_20, 0x145, 0, 0, 0, 0, 0xffff, 0, 0, 6));
     mUnk_00.mUnk_00 = d.mUnk_00;
     mUnk_00.mUnk_04 = d.mUnk_04;
-    if (IsEffectAlive(&mUnk_00_b)) {
-        SetEffectPos(&mUnk_00_b, &mUnk_24);
+    if (IsEffectAlive(&mUnk_00)) {
+        SetEffectPos(&mUnk_00, &mUnk_24);
     }
     mUnk_3c = 1;
 }
 
 void UnkStruct_0206fb6c::func_0206fb58() {
-    if (IsEffectAlive(&mUnk_00_b)) {
+    if (IsEffectAlive(&mUnk_00)) {
         StopEffect(&mUnk_00);
     }
 }

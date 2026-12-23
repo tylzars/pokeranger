@@ -34,7 +34,7 @@ struct Billboard : public ZSort {
     /* 0x030 */ ObjDescEntry *mData;
     /* 0x034 */ TexturePiece *mTexturePieces;
     /* 0x038 */ TexturePiece *mCells;
-    /* 0x03c */ Unk020b60f8 mTexture;
+    /* 0x03c */ TextureVram mTexture;
     /* 0x048 */ s32 mPaletteOverride;
     /* 0x04c */ Vec3 mBillboardPos;
     /* 0x058 */ u32 mOffsetVelocityX;

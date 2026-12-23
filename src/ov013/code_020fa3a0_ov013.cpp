@@ -3567,7 +3567,7 @@ FactoryBase *ModeCommu::func_ov013_020feab8(s32 b, s32 c) {
             s32 f = -0x56;
             s32 g = 0;
             if (mUnk_b5b0 == 0) {
-                mUnk_b5b0 = new UnkStruct_0208e818B;
+                mUnk_b5b0 = new UnkStruct_0208e818;
                 func_0208e818(mUnk_b5b0, "mainmenu/icon_haishin.dat");
                 SetObjPosition(&mUnk_b5b0->mUnk_0e00, 24, -0x20);
                 SetObjParked(&mUnk_b5b0->mUnk_0e00, 0);

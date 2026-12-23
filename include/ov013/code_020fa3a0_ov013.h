@@ -191,13 +191,6 @@ struct Unk0210922c {
 
 void func_ov013_02106f20(u32 a);
 
-class UnkStruct_0208e818B : public UnkStruct_0208e818 {
-public:
-    static void *operator new(unsigned long a) {
-        return ::operator new(a);
-    }
-};
-
 struct Unk021075d0 {
     /* 00 */ u32 mUnk_00;
     /* 04 */ u32 mUnk_04;
@@ -371,15 +364,6 @@ class UnkStruct_0208e818;
 struct Unk020fa500B;
 class CommuAntennaObj;
 
-struct Unk020f1898B : public PlayerData {
-    Unk020f1898B() {
-        LoadPlayerData(this);
-    }
-    ~Unk020f1898B() {
-        DestructPlayerData(this);
-    }
-};
-
 class ModeCommu : public ModeCommuInit {
 public:
     static void *operator new(unsigned long a) {
@@ -488,12 +472,12 @@ public:
     /* 01ac */ EffectSequenceMgr mUnk_01ac;
     /* 0294 */ EffectSoundQueue mUnk_0294;
     /* 02a0 */ PolygonEffectMgr mUnk_02a0;
-    /* 1228 */ Unk020f1898B mUnk_1228;
+    /* 1228 */ PlayerData mUnk_1228;
     /* 1238 */ u32 mUnk_1238[0x13e0];
     /* 61b8 */ TextPrinter mUnk_61b8;
     /* 61dc */ FontHolder mUnk_61dc;
     /* 61e0 */ MessageTextMgr mUnk_61e0;
-    /* 6210 */ Unk020f4754B mUnk_6210;
+    /* 6210 */ MessageWindowMgr mUnk_6210;
     /* 627c */ MessageWindow *mUnk_627c;
     /* 6280 */ u16 mUnk_6280[5][12];
     /* 62f8 */ u8 pad_62f8[0x108];

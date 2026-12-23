@@ -2,7 +2,7 @@
 
 #pragma thumb off
 
-void LinkObjAtHead(Unk0202a3f0 *obj, Unk0202a3f0 **head, Unk0202a3f0 **tail) {
+void LinkObjAtHead(Obj *obj, Obj **head, Obj **tail) {
     if (*head != NULL) {
         (*head)->mPrev = obj;
         obj->mNext = *head;
@@ -16,7 +16,7 @@ void LinkObjAtHead(Unk0202a3f0 *obj, Unk0202a3f0 **head, Unk0202a3f0 **tail) {
     }
 }
 
-void LinkObjAtTail(Unk0202a3f0 *obj, Unk0202a3f0 **head, Unk0202a3f0 **tail) {
+void LinkObjAtTail(Obj *obj, Obj **head, Obj **tail) {
     if (*tail != NULL) {
         (*tail)->mNext = obj;
         obj->mPrev = *tail;

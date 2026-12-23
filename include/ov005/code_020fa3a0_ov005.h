@@ -128,18 +128,6 @@ struct Unk020737c8D;
 
 void ModeNameselectVBlank();
 
-class UnkStruct_020fbf4cC {
-public:
-    virtual ~UnkStruct_020fbf4cC();
-    virtual s32 func_v2();
-    virtual void func_v3();
-    virtual void func_v4();
-    virtual s32 func_v5();
-    virtual s32 func_v6();
-    virtual s32 func_v7();
-    virtual s32 func_v8(Unk020737c8D *a);
-};
-
 class ModeNameselect : public ModeNameselectInit {
 public:
     ModeNameselect();
@@ -153,9 +141,9 @@ public:
     /* 08c */ FontHolder mFont;
     /* 090 */ ModeMessageArgs mMessageArgs;
     /* 0bc */ MessageTextMgr mMessageTextMgr;
-    /* 0ec */ Unk020f4754B mMessageWindowMgr;
+    /* 0ec */ MessageWindowMgr mMessageWindowMgr;
     /* 158 */ HSN::HeapExpBuf mHeap;
-    /* 190 */ UnkStruct_020fbf4cC *mMenu;
+    /* 190 */ MenuBase *mMenu;
     /* 194 */ u8 mScreenMaps[0x1000];
     /* 1194 */ void *mSyoumei2File;
     /* 1198 */ void *mSyoumei1File;

@@ -12,8 +12,6 @@ struct TexturePiece {
 
 struct VramRef;
 
-struct Unk020b60f8 : TextureVram {};
-
 extern u32 GXi_DmaId;
 
 void UploadOrQueueTexture(TextureVram *handle, VramRef *ref, s32 format, const void *texels, u32 size,

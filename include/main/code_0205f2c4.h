@@ -31,7 +31,7 @@ struct MapWeatherKomorebi {
     ~MapWeatherKomorebi();
 
     /* 00 */ Map *mMap;
-    /* 04 */ Unk020b63a0 mKomorebiDat;
+    /* 04 */ TextureVram mKomorebiDat;
     /* 10 */ u8 mLoaded;
     /* 11 */ u8 pad_11[0x3];
     /* 14 */ s32 mLevel;
@@ -46,7 +46,7 @@ struct MapWeatherKiri3 {
     ~MapWeatherKiri3();
 
     /* 00 */ Map *mMap;
-    /* 04 */ Unk020b63a0 mKiri3Dat;
+    /* 04 */ TextureVram mKiri3Dat;
     /* 10 */ u8 mLoaded;
     /* 11 */ u8 pad_11[0x3];
     /* 14 */ s32 mFadeLevel;
@@ -63,8 +63,8 @@ struct MapWeatherKiri {
     ~MapWeatherKiri();
 
     /* 00 */ Map *mMap;
-    /* 04 */ Unk020b63a0 mKiri3Dat;
-    /* 10 */ Unk020b63a0 mKiriZentaiDat;
+    /* 04 */ TextureVram mKiri3Dat;
+    /* 10 */ TextureVram mKiriZentaiDat;
     /* 1c */ u8 mLoaded;
     /* 1d */ u8 mVisible;
     /* 1e */ u8 pad_1e[0x2];
@@ -107,8 +107,8 @@ struct MapWeatherKaze {
     /* 22 */ u8 pad_22[0x2];
     /* 24 */ RandomState mRandom;
     /* 2c */ WindStreak mStreaks[KAZE_STREAK_COUNT];
-    /* a4 */ Unk020b63a0 mKaze4Dat;
-    /* b0 */ Unk020b63a0 mKazeBgDat;
+    /* a4 */ TextureVram mKaze4Dat;
+    /* b0 */ TextureVram mKazeBgDat;
 };
 
 struct MapWeatherSandstorm {
@@ -129,7 +129,7 @@ struct MapWeatherSandstorm {
     /* 24 */ u16 mStrength;
     /* 26 */ u8 pad_26[0x2];
     /* 28 */ RandomState mRandom;
-    /* 30 */ Unk020b63a0 mSandstormDat;
+    /* 30 */ TextureVram mSandstormDat;
 };
 
 struct MapWeatherWCircle;

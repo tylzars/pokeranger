@@ -107,7 +107,7 @@ void AdvancePaletteAnim(Character *character) {
 
             case 5: {
                 Billboard &billboard = *character;
-                Unk020b60f8 *billboardTexture = GetBillboardTexture(billboard);
+                TextureVram *billboardTexture = GetBillboardTexture(billboard);
                 ObjDescEntry *data = character->Billboard::mData;
                 u16 *destColors = data->mPalette->mColors + command->mValue * 16;
                 u32 colorIndex;

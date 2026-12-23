@@ -61,7 +61,7 @@ void DrawQueuedShadows(Unk020f4730 *mgr) {
 
 void SetupShadowTexture(Unk020f4730 *mgr, ShadowFile *file, s32 sizeClass) {
     ShadowHeader *header;
-    Unk020b63a0 *texture;
+    TextureVram *texture;
     header = file->mHeader->mRef->mHeader;
     texture = &mgr->mUnk_04[sizeClass];
     UploadVramTexture(texture, 3, file->mImage->mData->mData, file->mImage->mByteCount, file->mImage->mData, 0);

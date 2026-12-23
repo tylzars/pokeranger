@@ -29,8 +29,5 @@ struct Unk0206a944;
 
 class EffectControl;
 
-typedef struct Unk020655e0C : Unk0206a318C {
-} Unk020655e0C;
-
 u8 IsHitEffectKept(HitArea *area);
 u32 GetHitEffectBonus(HitArea *area);

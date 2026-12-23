@@ -9,6 +9,6 @@ struct CharacterHandle {
     /* 0x4 */ u32 mSerial;
 };
 
-struct Unk02003ca0 : public CharacterHandle {
-    Unk02003ca0();
+struct ClearedCharacterHandle : CharacterHandle {
+    ClearedCharacterHandle();
 };

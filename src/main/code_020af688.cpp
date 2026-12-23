@@ -583,7 +583,7 @@ void UpdateEffectOrbit(Unk020af558A *orbit) {
     s32 characterX;
     s32 characterZ;
     s32 framesLeft;
-    Unk020655e0C *effect;
+    Unk0206a318C *effect;
     u32 orbitEnd;
     s32 tableIndex;
     s32 growAngle;
@@ -593,7 +593,7 @@ void UpdateEffectOrbit(Unk020af558A *orbit) {
     u32 spiralEnd;
     s32 blend;
     for (i = 0; i < orbit->mCount; i++) {
-        effect = &orbit->mSlots[i].mUnk_00_b;
+        effect = &orbit->mSlots[i].mEffect;
         if (IsEffectAlive(effect) != 0 && frame >= 0) {
             effectObj = FindFirstEffectBySerial(&GetCharacterHandleMap(&orbit->mCharacter)->mEffectMgr, effect);
             if (effectObj == NULL) {
@@ -661,7 +661,7 @@ void UpdateEffectOrbit(Unk020af558A *orbit) {
             }
             SetEffectPos(effect, &position);
             SetEffectUniformScale(effect, scale);
-            SetEffectAlphaMax(&orbit->mSlots[i].mUnk_00_b, alpha);
+            SetEffectAlphaMax(&orbit->mSlots[i].mEffect, alpha);
             effectObj->mAngle = rotation;
             if (frame == orbit->mSpiralEndFrame + 100) {
                 StopEffect(effect);
@@ -702,9 +702,9 @@ void StartEffectOrbit(Unk020af558A *orbit, Character *character, u32 count) {
         SetEffectHandle(&effect, spawned);
         slot = &orbit->mSlots[i];
         slot->mEffect = effect;
-        SetEffectViewCull(&slot->mUnk_00_b, viewCull);
-        SetEffectAlphaMax(&slot->mUnk_00_b, alphaMax);
-        SetEffectViewCull(&slot->mUnk_00_b, viewCullAgain);
+        SetEffectViewCull(&slot->mEffect, viewCull);
+        SetEffectAlphaMax(&slot->mEffect, alphaMax);
+        SetEffectViewCull(&slot->mEffect, viewCullAgain);
     }
 }
 
@@ -734,7 +734,7 @@ void StopEffectOrbit(Unk020af558A *orbit) {
     EffectOrbitSlot *slot;
     for (i = 0; i < 20; i++) {
         slot = &orbit->mSlots[i];
-        if (IsEffectAlive(&slot->mUnk_00_b)) {
+        if (IsEffectAlive(&slot->mEffect)) {
             StopEffect(&slot->mEffect);
         }
     }

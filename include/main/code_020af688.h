@@ -25,10 +25,7 @@ struct EffectOrbitSlot {
         mEffect.mUnk_04 = 0;
     }
 
-    union {
-        /* 00 */ Unk0206a318C mEffect;
-        /* 00 */ Unk020655e0C mUnk_00_b;
-    };
+    /* 00 */ Unk0206a318C mEffect;
 };
 
 struct EffectOrbitCharacterHandle : public CharacterHandle {

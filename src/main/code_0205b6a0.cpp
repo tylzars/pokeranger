@@ -705,7 +705,7 @@ MapSpecialDragonFire::MapSpecialDragonFire(Map *map, const DragonFireEntry *entr
     }
     mEntryCount = count;
     mEntries = entries;
-    mEntryHandles = new Unk02003ca0[mEntryCount];
+    mEntryHandles = new ClearedCharacterHandle[mEntryCount];
     for (i = 0; i < mEntryCount; i++) {
         SetCharacterHandle(&mEntryHandles[i], FindCharacter(gCharacterMgr, mEntries[i].mCharacterId));
     }

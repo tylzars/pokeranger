@@ -63,7 +63,6 @@ ModeSaveCompleteInit::ModeSaveCompleteInit() {
 ModeSaveComplete::ModeSaveComplete() : mUnk_34(0), mUnk_38(0) {
     GameData *d;
     GameData *e;
-    InitMessageWindowMgr(&mWindowMgr);
     mCurrentStateWord = 0;
     mSaveBuffer = (GameData *) ::operator new((sizeof(GameDataCopy) + sizeof(SaveDataCopy)));
     d = mSaveBuffer;
@@ -80,7 +79,6 @@ ModeSaveComplete::ModeSaveComplete() : mUnk_34(0), mUnk_38(0) {
 ModeSaveComplete::~ModeSaveComplete() {
     SetIntrHandler(1, NULL);
     ::operator delete(mSaveBuffer);
-    ReleaseMessageWindowMgr(&mWindowMgr);
 }
 
 s32 ConfirmPrompt::UpdateConfirmPrompt() {

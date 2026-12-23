@@ -31,7 +31,7 @@ public:
     virtual void StartFadeIn(s32 frames);
     virtual void StartFadeOut(s32 frames);
 
-    /* 04 */ Unk020b63a0 mKiri3Dat;
+    /* 04 */ TextureVram mKiri3Dat;
     /* 10 */ u8 mLoaded;
     /* 11 */ u8 pad_11;
     /* 12 */ u16 mPulseAngle;
@@ -94,7 +94,7 @@ struct MapWeatherPulseKiri {
     ~MapWeatherPulseKiri();
 
     /* 00 */ Map *mMap;
-    /* 04 */ Unk020b63a0 mKiri3Dat;
+    /* 04 */ TextureVram mKiri3Dat;
     /* 10 */ u8 mLoaded;
     /* 11 */ u8 mFastScroll;
     /* 12 */ u8 pad_12[2];
@@ -140,7 +140,7 @@ struct KomorebiBeam {
     /* 0c */ s32 mFullLevel;
 };
 
-void DrawKiriQuad(Map *map, Unk020b63a0 *texture, u32 color, s32 level, s32 maxAlpha, s32 offsetX, s32 offsetY);
+void DrawKiriQuad(Map *map, TextureVram *texture, u32 color, s32 level, s32 maxAlpha, s32 offsetX, s32 offsetY);
 void AnimateMapWeatherKiri3(MapWeatherKiri3 *kiri);
 void UpdateMapWeatherKiri3(MapWeatherKiri3 *kiri);
 void FadeOutMapWeatherKiri3(MapWeatherKiri3 *kiri, s32 frames);
@@ -151,7 +151,7 @@ void ScrollMapWeatherKiri(MapWeatherKiri *kiri);
 void DrawMapWeatherKomorebi(MapWeatherKomorebi *layer);
 void AnimateMapWeatherKomorebi(MapWeatherKomorebi *komorebi);
 void NopMapWeatherKomorebi(MapWeatherKomorebi *komorebi);
-void LoadWipeTexture(MapWeatherSet *set, Unk020b63a0 *texture, const char *path, s32 format);
+void LoadWipeTexture(MapWeatherSet *set, TextureVram *texture, const char *path, s32 format);
 void UpdateWipeFileBuffers(MapWeatherSet *set);
 void *FindOrAddWipeFileBuffer(MapWeatherSet *set, const char *name, u32 size);
 
@@ -171,7 +171,7 @@ struct MapWeatherWCircle {
     ~MapWeatherWCircle();
 
     /* 00 */ Map *mMap;
-    /* 04 */ Unk020b63a0 mWCircleDat;
+    /* 04 */ TextureVram mWCircleDat;
     /* 10 */ u8 mLoaded;
     /* 11 */ u8 mFadeToBlack;
     /* 12 */ u16 mFrames;
@@ -184,7 +184,7 @@ struct MapWeatherNoise {
     ~MapWeatherNoise();
 
     /* 00 */ Map *mMap;
-    /* 04 */ Unk020b63a0 mNoiseDat;
+    /* 04 */ TextureVram mNoiseDat;
     /* 10 */ RandomState mRandom;
     /* 18 */ u8 mLoaded;
     /* 19 */ u8 mVisible;
@@ -204,7 +204,7 @@ struct MapWeatherKiriZentai {
     ~MapWeatherKiriZentai();
 
     /* 00 */ Map *mMap;
-    /* 04 */ Unk020b63a0 mKiriZentaiDat;
+    /* 04 */ TextureVram mKiriZentaiDat;
     /* 10 */ u8 mVisible;
     /* 11 */ u8 mLoaded;
     /* 12 */ u8 pad_12[0x2];

@@ -19,6 +19,9 @@ typedef struct MapObjectRecord {
 YakumonoObjectData *FindMapObjectData(MapObjectRecord *record, s32 mapId, s32 index);
 
 struct MapObjectRecordView {
+    MapObjectRecordView();
+    ~MapObjectRecordView();
+
     /* 00 */ s16 mMapId;
     /* 02 */ s16 mIndex;
     /* 04 */ s32 mYakumonoId;
@@ -46,3 +49,11 @@ void NopMapObjectRecord(void *mem);
 u8 *ReleaseMapObjectRecords(u8 *table);
 u8 *InitMapObjectRecords(u8 *table);
 void InitMapObjectRecord(void *mem);
+
+inline MapObjectRecordView::MapObjectRecordView() {
+    InitMapObjectRecords((u8 *) this);
+}
+
+inline MapObjectRecordView::~MapObjectRecordView() {
+    ReleaseMapObjectRecords((u8 *) this);
+}

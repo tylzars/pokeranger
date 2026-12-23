@@ -21,6 +21,7 @@
 #include "main/code_020070c8.h"
 #include "main/code_020b44a0.h"
 #include "main/code_02047210.h"
+#include "main/code_0203f27c.h"
 
 #pragma thumb on
 
@@ -466,7 +467,7 @@ s32 AdvanceOkScale(CaptureNumberMgr *mgr, CaptureNumber *number) {
 }
 
 u8 func_0202817c(Unk0202817c *a) {
-    return a->mRecord->mUnk_30->mLineType;
+    return a->mRecord->mCaptureParams->mLineType;
 }
 
 void AdvanceCaptureNumberColor(CaptureNumberMgr *mgr, CaptureNumber *number) {

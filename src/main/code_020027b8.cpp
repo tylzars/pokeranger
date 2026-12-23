@@ -26,17 +26,16 @@ inline void *ScriptControlRandomWalk::operator new(unsigned long a) {
     return FindFreeControl(gCharacterMgr);
 }
 
-inline ScriptControlRandomWalk::ScriptControlRandomWalk(Unk020067acB *a)
-    : ControlWalk(a, CONTROL_WALK_ARRIVE_DISTANCE) {
+inline ScriptControlRandomWalk::ScriptControlRandomWalk(Vec3 *a) : ControlWalk(a, CONTROL_WALK_ARRIVE_DISTANCE) {
     mHomePending = 1;
     mDone = 1;
 }
 
-inline ControlWalk::ControlWalk(Unk020067acB *a, s32 b) : ControlMove(a, b) {}
+inline ControlWalk::ControlWalk(Vec3 *a, s32 b) : ControlMove(a, b) {}
 
 Control *CreateScriptControl(CharacterMgr *characterMgr, s32 scriptId) {
     ScriptControlRandomWalk *walk;
-    Unk020067acB zero;
+    Vec3 zero;
     if (scriptId == CHARACTER_SCRIPT_WAIT) {
         return new (gCharacterMgr) ScriptControlWait;
     } else if (scriptId == CHARACTER_SCRIPT_RANDOM_DIR) {

@@ -24,5 +24,3 @@ public:
 class Control;
 
 Control *CreateScriptControl(CharacterMgr *characterMgr, s32 scriptId);
-
-typedef Vec3 Unk020067acB;

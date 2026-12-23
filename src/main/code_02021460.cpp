@@ -24,7 +24,7 @@ void CaptureLine::DrawLoops() {
 void NopCaptureLine() {}
 
 void SetupLineDraw(CaptureLine *line) {
-    Unk020b63a0 *texture;
+    TextureVram *texture;
     s32 type;
     s32 enabled = line->mUnk_e3c0 != 0;
     if (enabled != 0) {

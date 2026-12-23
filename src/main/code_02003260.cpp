@@ -113,7 +113,7 @@ Character *DeleteCharacterClear(Character *character) {
     return character;
 }
 
-Unk02003ca0::Unk02003ca0() {
+ClearedCharacterHandle::ClearedCharacterHandle() {
     mCharacter = 0;
 }
 
@@ -144,8 +144,8 @@ CharacterMgr::CharacterMgr(u32 b) : mCharacterCount(b), mUsedHead(0), mFreeHead(
         new (p) UnkStruct_02003ca8(e);
         delete p;
     }
-    mCharacterHandles = new Unk02003ca0[mCharacterCount];
-    mIdCacheHandles = new Unk02003ca0[8];
+    mCharacterHandles = new ClearedCharacterHandle[mCharacterCount];
+    mIdCacheHandles = new ClearedCharacterHandle[8];
     mIdCacheIndex = 0;
     mControls = (Unk02003260B *) AllocBlock(mCharacterCount * 0x74);
     s = mControls;

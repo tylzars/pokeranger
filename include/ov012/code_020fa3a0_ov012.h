@@ -34,7 +34,7 @@ public:
     /* 5718 */ BgMgr mBgMgr;
     /* 5768 */ FontHolder mFont;
     /* 576c */ MessageTextMgr mMessages;
-    /* 579c */ Unk020f4754B mWindowMgr;
+    /* 579c */ MessageWindowMgr mWindowMgr;
     /* 5808 */ MessageWindow *mMessageWindow;
     /* 580c */ u8 mScreenMap[0x800];
     /* 600c */ void *mSaveBlackFile;

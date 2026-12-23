@@ -4520,7 +4520,8 @@ static inline u32 GetNoteBufferSize(CompressibleFile *file, s32 count) {
     return (((GetFileDataSize(file) >> 2) + 1) << 2) * count;
 }
 
-MenuNote::MenuNote(const Unk020737c8D &param_1) : MenuNoteBase(param_1), mToumeiFile(0), mMenuIcons(0, 3) {
+MenuNote::MenuNote(const Unk020737c8D &param_1) : MenuNoteBase(param_1), mToumeiFile(0), mToumeiBg(0),
+                                                    mMenuIcons(0, 3) {
     DataFile a;
     CompressibleFile f;
     BgDesc *b;
@@ -4667,7 +4668,7 @@ s32 MenuNote::IsMenuCloseDone() {
     return 0;
 }
 
-MenuNoteTap::MenuNoteTap(const Unk020737c8D &a) : MenuNoteBase(a), mUnk_24e4(0) {
+MenuNoteTap::MenuNoteTap(const Unk020737c8D &a) : MenuNoteBase(a), mUnk_24e4(0), mUnk_24e8(0) {
     func_0208e818(&mTitleIcon, data_020ea990[1].mUnk_00);
     SetObjPosition(&mTitleIcon.mUnk_0e00, 24, -32);
     SetObjParked(&mTitleIcon.mUnk_0e00, 0);
@@ -6819,7 +6820,8 @@ void MenuPokemon::PrintProfile() {
     if (IsZukanEntryCaptured(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mSpeciesNo) == 1 &&
         mUnk_0014.mDetailsHidden == 0) {
         Unk0208339cB k2 = (Unk0208339cB) mSpecies;
-        AppendMenuMessageAt(0, b, data_020e9560[gPokemonDataTable->mEntries[(s32) k2].mRecord->mCaptureParams->mUnk_0c], 1);
+        AppendMenuMessageAt(0, b,
+                            data_020e9560[gPokemonDataTable->mEntries[(s32) k2].mRecord->mCaptureParams->mLineType], 1);
         PrintText(&mTextPrinter, b);
     } else {
         t = GetKindText(gMessageTextMgr, 22, 0xd40070);
@@ -7478,7 +7480,7 @@ void MenuPokemonTap::PrintProfile() {
     if (IsZukanEntryCaptured(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mSpeciesNo) == 1 &&
         mUnk_0014.mDetailsHidden == 0) {
         k = (Unk02081964B) mSpecies;
-        AppendMenuMessageAt(0, r, data_020e9560[gPokemonDataTable->mEntries[k].mRecord->mCaptureParams->mUnk_0c], 1);
+        AppendMenuMessageAt(0, r, data_020e9560[gPokemonDataTable->mEntries[k].mRecord->mCaptureParams->mLineType], 1);
         PrintText(&mTextPrinter, r);
     } else {
         PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 22, 0xd40070));
@@ -7876,7 +7878,7 @@ void MenuPokemonNewEntry::PrintProfile() {
     ClearTextBuffer(&mTextPrinter);
     PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 22, 0xd40076));
     Unk0207f60cA n = (Unk0207f60cA) mUnk_0014.mSpecies;
-    AppendMenuMessageAt(0, r, data_020e9560[gPokemonDataTable->mEntries[n].mRecord->mCaptureParams->mUnk_0c], 1);
+    AppendMenuMessageAt(0, r, data_020e9560[gPokemonDataTable->mEntries[n].mRecord->mCaptureParams->mLineType], 1);
     mTextPrinter.mPenX = 75;
     PrintText(&mTextPrinter, r);
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
@@ -10807,7 +10809,8 @@ void MenuFile::BuildListKind6() {
             while (k < 213) {
                 k = k + 1;
                 PokemonZukanEntry v = mListData.mPokemonEntries[k];
-                if (v.mSpecies != 0 && t == gPokemonDataTable->mEntries[v.mSpecies].mRecord->mCaptureParams->mUnk_0c &&
+                if (v.mSpecies != 0 &&
+                    t == gPokemonDataTable->mEntries[v.mSpecies].mRecord->mCaptureParams->mLineType &&
                     IsFilePokemonCaptured(k) != 0) {
                     mListEntries[j] = k;
                     mListCount = mListCount + 1;
@@ -11378,8 +11381,8 @@ void MenuFile::PrintFilePokemonDetail(s32 a) {
         if (IsFilePokemonCaptured(a) == 0) {
             AppendMenuMessageAt(0, r, 0xd40070, 1);
         } else if (v.mSpecies != 0) {
-            AppendMenuMessageAt(0, r, data_020e9560[gPokemonDataTable->mEntries[v.mSpecies].mRecord->mCaptureParams->mUnk_0c],
-                                1);
+            AppendMenuMessageAt(
+                0, r, data_020e9560[gPokemonDataTable->mEntries[v.mSpecies].mRecord->mCaptureParams->mLineType], 1);
         } else {
             AppendTextAt(0, r, data_020e8548, 1);
         }
@@ -12609,7 +12612,7 @@ void ShowCapturePokemon(MenuCapture *a, u16 b, u16 c, u8 d) {
             }
         }
         Unk02076dd0A f = (Unk02076dd0A) t->mShownPokemonId;
-        e = gPokemonDataTable->mEntries[f].mRecord->mCaptureParams->mUnk_0c;
+        e = gPokemonDataTable->mEntries[f].mRecord->mCaptureParams->mLineType;
         t->mNameWindow.func_020786ec(80, 20, 32, d);
         t->mTimeWindow.func_02078238(200, 127, 16, e, d);
         t->mExpWindow.func_02077f08(200, 47, 10, e, d);

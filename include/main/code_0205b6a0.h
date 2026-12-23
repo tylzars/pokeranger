@@ -199,7 +199,7 @@ public:
 
     /* 80 */ s32 mEntryCount;
     /* 84 */ const DragonFireEntry *mEntries;
-    /* 88 */ Unk02003ca0 *mEntryHandles;
+    /* 88 */ ClearedCharacterHandle *mEntryHandles;
     /* 8c */ MapSpecialTimedState mFires[9];
 };
 

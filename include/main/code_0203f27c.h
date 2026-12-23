@@ -89,7 +89,7 @@ struct PokemonCaptureParams {
     /* 0x06 */ s16 mIdleActionValue;
     /* 0x08 */ u16 mCaptureAction;
     /* 0x0a */ s16 mCaptureActionTime;
-    /* 0x0c */ u8 mUnk_0c;
+    /* 0x0c */ u8 mLineType;
     /* 0x0d */ u8 mLineTypeValue;
     /* 0x0e */ u8 mLineTypeExtraValue;
     /* 0x0f */ u8 mWanderAreaKind;

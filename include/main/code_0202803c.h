@@ -61,19 +61,9 @@ struct CaptureNumberMgr {
     /* 0x20 */ CaptureNumber mNumbers[8];
 };
 
-struct Unk0202817cC {
-    /* 0x00 */ u8 pad_00[0xc];
-    /* 0x0c */ u8 mLineType;
-};
-
-struct Unk0202817cB {
-    /* 0x00 */ u8 pad_00[0x30];
-    /* 0x30 */ Unk0202817cC *mUnk_30;
-};
-
 struct Unk0202817c {
     /* 0x000 */ u8 pad_000[0x4b8];
-    /* 0x4b8 */ Unk0202817cB *mRecord;
+    /* 0x4b8 */ PokemonRecord *mRecord;
 };
 
 void ResetCaptureNumbers(CaptureNumberMgr *mgr);

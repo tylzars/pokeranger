@@ -2,7 +2,7 @@
 
 #pragma thumb off
 
-BOOL ListHasSameChars(Unk0202a3f0 *obj, Unk0202a3f0 *other) {
+BOOL ListHasSameChars(Obj *obj, Obj *other) {
     for (; other != NULL; other = other->mNext) {
         if (other != obj && other->mCharsVram == obj->mCharsVram) {
             break;
@@ -14,7 +14,7 @@ BOOL ListHasSameChars(Unk0202a3f0 *obj, Unk0202a3f0 *other) {
     return TRUE;
 }
 
-BOOL ListHasSamePalette(Unk0202a3f0 *obj, Unk0202a3f0 *other) {
+BOOL ListHasSamePalette(Obj *obj, Obj *other) {
     for (; other != NULL; other = other->mNext) {
         if (other != obj && other->mPaletteVram == obj->mPaletteVram) {
             break;

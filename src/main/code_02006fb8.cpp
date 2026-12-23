@@ -3,6 +3,6 @@
 
 #pragma thumb off
 
-Unk020b60f8 *GetBillboardTexture(Billboard &billboard) {
+TextureVram *GetBillboardTexture(Billboard &billboard) {
     return &billboard.mTexture;
 }

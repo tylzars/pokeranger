@@ -17,7 +17,7 @@ typedef struct ShadowSizeClass {
 typedef struct Unk020f4730 {
     /* 00 */ u8 mHidden;
     /* 01 */ u8 pad_01[0x3];
-    /* 04 */ Unk020b63a0 mUnk_04[4];
+    /* 04 */ TextureVram mUnk_04[4];
     /* 34 */ ShadowSizeClass mSizeClasses[4];
     /* 84 */ void *mUnk_84[4];
     /* 94 */ struct Shadow *mUnk_94;

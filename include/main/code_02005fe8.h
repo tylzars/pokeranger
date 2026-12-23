@@ -90,7 +90,7 @@ public:
         mProbeFrames = 0;
         mDistanceCount = 0;
     }
-    ControlMove(Unk020067acB *a, s32 b)
+    ControlMove(Vec3 *a, s32 b)
         : mMoveX(0), mMoveY(0), mArriveDistance(b), mMoveFrames(0), mTargetPosition(*a), mFgmHandle() {
         mPrevCommandPos = 0;
         mOwnerHandle.mCharacter = 0;
@@ -105,7 +105,7 @@ public:
     /* 0c */ s32 mMoveY;
     /* 10 */ s32 mArriveDistance;
     /* 14 */ u32 mMoveFrames;
-    /* 18 */ Unk020067acB mTargetPosition;
+    /* 18 */ Vec3 mTargetPosition;
     /* 24 */ MapFgmHandle mFgmHandle;
     /* 44 */ s32 mPrevCommandPos;
     /* 48 */ CharacterHandle mOwnerHandle;
@@ -121,7 +121,7 @@ public:
     ControlWalk();
     virtual ~ControlWalk() {}
     virtual void func_v2(Character *a);
-    ControlWalk(Unk020067acB *a, s32 b);
+    ControlWalk(Vec3 *a, s32 b);
 };
 
 class ControlWalkPoints : public ControlMove {
@@ -136,7 +136,7 @@ public:
 
 class ControlRun : public ControlMove {
 public:
-    ControlRun(Unk020067acB *a, s32 b, s32 c) : ControlMove(a, b), mRunSpeed(c) {}
+    ControlRun(Vec3 *a, s32 b, s32 c) : ControlMove(a, b), mRunSpeed(c) {}
     virtual ~ControlRun() {}
     virtual void func_v2(Character *a);
 

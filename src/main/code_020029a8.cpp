@@ -61,7 +61,7 @@ void SetTurnToCharacterControl(CharacterMgr *mgr, Character *character, Characte
     }
 }
 
-inline ControlWalk::ControlWalk(Unk020067acB *a, s32 b) : ControlMove(a, b) {}
+inline ControlWalk::ControlWalk(Vec3 *a, s32 b) : ControlMove(a, b) {}
 
 void SetWalkControl(CharacterMgr *mgr, Character *character, Vec3 *goal) {
     ControlMove *control;

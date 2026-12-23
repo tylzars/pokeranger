@@ -135,7 +135,7 @@ void UpdateWipeFileBuffers(MapWeatherSet *set) {
     }
 }
 
-void LoadWipeTexture(MapWeatherSet *set, Unk020b63a0 *texture, const char *path, s32 format) {
+void LoadWipeTexture(MapWeatherSet *set, TextureVram *texture, const char *path, s32 format) {
     CompressibleFile file;
     DataFile archive;
     void *data;
@@ -586,7 +586,7 @@ void AnimateMapWeatherKiri3(MapWeatherKiri3 *kiri) {
     }
 }
 
-void DrawKiriQuad(Map *map, Unk020b63a0 *texture, u32 color, s32 level, s32 maxAlpha, s32 offsetX, s32 offsetY) {
+void DrawKiriQuad(Map *map, TextureVram *texture, u32 color, s32 level, s32 maxAlpha, s32 offsetX, s32 offsetY) {
     u32 texels;
     u32 palette;
     s32 alpha;

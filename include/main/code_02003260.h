@@ -293,19 +293,6 @@ struct CharacterTableRow {
     /* 0x11 */ u8 pad_11[0x3];
 };
 
-struct Unk02012ef4B {
-    virtual void vfunc_00();
-    virtual void vfunc_04();
-    virtual void vfunc_08(Character *a);
-    virtual s32 vfunc_0c();
-    virtual s32 vfunc_10();
-    virtual s32 vfunc_14();
-    virtual void vfunc_18();
-    virtual void vfunc_1c();
-    virtual void vfunc_20(u8 *a);
-    virtual void vfunc_24(u8 *a);
-};
-
 class Pokemon;
 
 struct Unk0201233cB {
@@ -636,8 +623,8 @@ struct CharacterMgr {
     /* 0x0004 */ u32 mCharacterCount;
     /* 0x0008 */ Player *mCharacters;
     /* 0x000c */ Unk02003260B *mControls;
-    /* 0x0010 */ Unk02003ca0 *mCharacterHandles;
-    /* 0x0014 */ Unk02003ca0 *mIdCacheHandles;
+    /* 0x0010 */ ClearedCharacterHandle *mCharacterHandles;
+    /* 0x0014 */ ClearedCharacterHandle *mIdCacheHandles;
     /* 0x0018 */ s32 mIdCacheIndex;
     /* 0x001c */ Character *mUsedHead;
     /* 0x0020 */ Character *mFreeHead;
@@ -645,7 +632,7 @@ struct CharacterMgr {
     /* 0x0028 */ s32 mUnk_28;
     /* 0x002c */ u32 mUnk_2c;
     /* 0x0030 */ Unk02092d04D mOutlineFades[5];
-    /* 0x0094 */ Unk020b63a0 mOutlinePaletteVram[5];
+    /* 0x0094 */ TextureVram mOutlinePaletteVram[5];
     /* 0x00d0 */ u16 mOutlinePaletteColors[5][64];
 };
 
