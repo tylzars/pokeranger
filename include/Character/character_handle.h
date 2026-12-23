@@ -27,7 +27,7 @@ s32 GetCharacterWazaLevel(CharacterHandle *handle);
 s32 GetCharacterWazaKind(CharacterHandle *handle);
 
 void SetCharacterHandle(CharacterHandle *handle, Character *object);
-BOOL IsCharacterHandleValid(void *self);
+BOOL IsCharacterHandleValid(CharacterHandle *handle);
 
 Vec3 *GetCharacterHandlePosition(CharacterHandle *handle);
 

@@ -433,7 +433,7 @@ void RemoveLineCharacter(CaptureLine *line, Character *character) {
 
     for (i = 0; i < 10; i++) {
         entry = &line->mLoopedCharacters[i];
-        if (IsCharacterHandleValid(entry) != FALSE) {
+        if (IsCharacterHandleValid(&entry->mCharacter) != FALSE) {
             Character *current;
             current = entry->mCharacter.GetCharacter();
             if (character == current) {
@@ -443,7 +443,7 @@ void RemoveLineCharacter(CaptureLine *line, Character *character) {
     }
     for (j = 0; j < 10; j++) {
         repeatEntry = &line->mRepeatLoopCharacters[j];
-        if (IsCharacterHandleValid(repeatEntry) != FALSE) {
+        if (IsCharacterHandleValid(&repeatEntry->mCharacter) != FALSE) {
             Character *repeatCurrent;
             repeatCurrent = repeatEntry->mCharacter.GetCharacter();
             if (character == repeatCurrent) {
@@ -462,7 +462,7 @@ void RemoveAllLineCharacters(CaptureLine *line) {
     LineCharacter *repeatEntry;
     for (i = 0; i < 10; i++) {
         entry = &line->mLoopedCharacters[i];
-        if (IsCharacterHandleValid(entry) != FALSE) {
+        if (IsCharacterHandleValid(&entry->mCharacter) != FALSE) {
             Pokemon *character;
             character = entry->mCharacter.GetPokemon();
             character->ResetCaptureCount();
@@ -471,7 +471,7 @@ void RemoveAllLineCharacters(CaptureLine *line) {
     }
     for (j = 0; j < 10; j++) {
         repeatEntry = &line->mRepeatLoopCharacters[j];
-        if (IsCharacterHandleValid(repeatEntry) != FALSE) {
+        if (IsCharacterHandleValid(&repeatEntry->mCharacter) != FALSE) {
             SetCharacterHandle(&repeatEntry->mCharacter, emptyRepeat);
         }
     }
@@ -847,7 +847,7 @@ void BreakCaptureLine(CaptureLine *line) {
     SpawnBrokenLineParticles(line);
     for (j = 0; j < 10; j++) {
         entry = &line->mLoopedCharacters[j];
-        if (IsCharacterHandleValid(entry) != FALSE) {
+        if (IsCharacterHandleValid(&entry->mCharacter) != FALSE) {
             Pokemon *character;
             character = entry->mCharacter.GetPokemon();
             character->ReactToLineBreak();
@@ -857,7 +857,7 @@ void BreakCaptureLine(CaptureLine *line) {
     }
     for (k = 0; k < 10; k++) {
         otherEntry = &line->mRepeatLoopCharacters[k];
-        if (IsCharacterHandleValid(otherEntry) != FALSE) {
+        if (IsCharacterHandleValid(&otherEntry->mCharacter) != FALSE) {
             SetCharacterHandle(&otherEntry->mCharacter, NULL);
         }
     }
@@ -2211,7 +2211,7 @@ void FinishLineCaptures(CaptureLine *line) {
     s32 index;
     for (i = 0; i < 10; i++) {
         LineCharacter *entry = &line->mLoopedCharacters[i];
-        if (IsCharacterHandleValid(entry) != FALSE) {
+        if (IsCharacterHandleValid(&entry->mCharacter) != FALSE) {
             character = entry->mCharacter.GetPokemon();
             if ((character->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) && (character->mFlags & COLLISION_FLAG_ENABLED) &&
                 character->mCaptureStarted == 0 && character->mCaptureOrder == 0 && character->mCaptureCount != 0 &&

@@ -1428,7 +1428,8 @@ void ReleasePartyCharacter(Party *party, u32 index) {
 }
 
 Player *GetMemberCharacter(Party *party, u32 index) {
-    if (IsCharacterHandleValid((u8 *) &party->mMembers[index] + 4)) {
+    PartyMember *member = &party->mMembers[index];
+    if (IsCharacterHandleValid(&member->mCharacter)) {
         return (Player *) party->mMembers[index].mCharacter.mCharacter;
     }
     return NULL;
@@ -1439,7 +1440,8 @@ Player *GetPlayerCharacter(Party *party) {
     u32 count = party->mMemberCount;
     for (; i < count; i++) {
         if (party->mMembers[i].mKind == PARTY_MEMBER_PLAYER) {
-            if (IsCharacterHandleValid((u8 *) &party->mMembers[i] + 4)) {
+            PartyMember *member = &party->mMembers[i];
+            if (IsCharacterHandleValid(&member->mCharacter)) {
                 return (Player *) party->mMembers[i].mCharacter.mCharacter;
             }
             return NULL;
@@ -1449,7 +1451,8 @@ Player *GetPlayerCharacter(Party *party) {
 }
 
 static inline Character *GetMemberCharacterInline(Party *party, u32 memberIndex) {
-    if (IsCharacterHandleValid((u8 *) &party->mMembers[memberIndex] + 4)) {
+    PartyMember *member = &party->mMembers[memberIndex];
+    if (IsCharacterHandleValid(&member->mCharacter)) {
         return party->mMembers[memberIndex].mCharacter.mCharacter;
     }
     return NULL;
@@ -1564,13 +1567,14 @@ s32 CountPokemonTowardLimit(Party *party) {
     for (i = 0; i < party->mMemberCount; i++) {
         if (party->mMembers[i].mKind == PARTY_MEMBER_POKEMON) {
             u16 tag;
-            if (IsCharacterHandleValid((u8 *) &party->mMembers[i] + 4)) {
+            PartyMember *member = &party->mMembers[i];
+            if (IsCharacterHandleValid(&member->mCharacter)) {
                 tag = GetMemberCharacterInline(party, i)->mSpawnCharacterId;
             } else {
                 tag = party->mMembers[i].mSpawnCharacterId;
             }
             if (tag != SPAWN_CHARACTER_ID_PARTNER) {
-                if (IsCharacterHandleValid((u8 *) &party->mMembers[i] + 4)) {
+                if (IsCharacterHandleValid(&member->mCharacter)) {
                     tag = GetMemberCharacterInline(party, i)->mSpawnCharacterId;
                 } else {
                     tag = party->mMembers[i].mSpawnCharacterId;
@@ -2634,9 +2638,9 @@ void UpdateFollowSpacing(Party *party) {
     Character *noCharacter = 0;
     for (u32 i = 0; i < party->mMemberCount; i++) {
         if (party->mMembers[i].mKind == PARTY_MEMBER_POKEMON) {
-            Character *character = IsCharacterHandleValid((u8 *) &party->mMembers[i] + 4)
-                                       ? party->mMembers[i].mCharacter.mCharacter
-                                       : noCharacter;
+            PartyMember *member = &party->mMembers[i];
+            Character *character =
+                IsCharacterHandleValid(&member->mCharacter) ? party->mMembers[i].mCharacter.mCharacter : noCharacter;
             if (character) {
                 Map *map = character->mAccessMap;
                 if (map) {

@@ -1888,7 +1888,7 @@ s32 MapSnatch::CountTargets() {
     s32 count = 0;
     s32 i = 0;
     for (; i < 8; i++) {
-        if (IsCharacterHandleValid(&mTargets[i])) {
+        if (IsCharacterHandleValid(&mTargets[i].mCharacter)) {
             if (mTargets[i].mFinished == 0) {
                 count++;
             }
@@ -1901,7 +1901,7 @@ s32 MapSnatch::CountPendingScores() {
     s32 count = 0;
     s32 i = 0;
     for (; i < 8; i++) {
-        if (IsCharacterHandleValid(&mPendingScores[i])) {
+        if (IsCharacterHandleValid(&mPendingScores[i].mCharacter)) {
             count++;
         }
     }
@@ -1949,7 +1949,7 @@ void MoveDoneTargetToLineup(MapSnatch *mapSnatch) {
     s32 i;
     MapCreateParams params;
     for (i = 0; i < 8; i++) {
-        if (IsCharacterHandleValid(&mapSnatch->mTargets[i])) {
+        if (IsCharacterHandleValid(&mapSnatch->mTargets[i].mCharacter)) {
             if (mapSnatch->mTargets[i].mFinished == 0) {
                 Pokemon *pokemon = mapSnatch->mTargets[i].mCharacter.GetPokemon();
                 if (pokemon->IsCaptured() != FALSE) {
@@ -2133,7 +2133,7 @@ void DismissUnlinedPokemon(MapSnatch *mapSnatch) {
     s32 i;
     Pokemon *pokemon;
     for (i = 0; i < 8; i++) {
-        if (IsCharacterHandleValid(&mapSnatch->mTargets[i])) {
+        if (IsCharacterHandleValid(&mapSnatch->mTargets[i].mCharacter)) {
             pokemon = mapSnatch->mTargets[i].mCharacter.GetPokemon();
             if (pokemon != NULL) {
                 if ((pokemon->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) != 0) {
@@ -2841,7 +2841,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
                 }
             } else {
                 for (s32 i = 0; i < 8; i++) {
-                    if (IsCharacterHandleValid(&mTargets[i]) != FALSE) {
+                    if (IsCharacterHandleValid(&mTargets[i].mCharacter) != FALSE) {
                         pokemon = mTargets[i].mCharacter.GetPokemon();
                         if (pokemon != NULL) {
                             if ((pokemon->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) != 0) {
@@ -3260,7 +3260,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
     UpdateWhiteFlash(this);
     UpdateCaptureClock(this);
     for (s32 i = 0; i < 8; i++) {
-        if (IsCharacterHandleValid(&mPendingScores[i]) != FALSE) {
+        if (IsCharacterHandleValid(&mPendingScores[i].mCharacter) != FALSE) {
             Pokemon *scoredPokemon = mPendingScores[i].mCharacter.GetPokemon();
             // A finished capture adds to the clock and score; extra loops add time, joint ones score.
             if (scoredPokemon->mCaptureFinished != 0) {
@@ -3806,7 +3806,7 @@ void MapSnatch::AddCaptureSpawns(MapCreateParams *params) {
             pokemon = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&spawnParams, this);
             pokemon->SetFallState();
             for (j = 0; j < 8; j++) {
-                if (IsCharacterHandleValid(&mTargets[j]) == FALSE) {
+                if (IsCharacterHandleValid(&mTargets[j].mCharacter) == FALSE) {
                     SetCharacterHandle(&mTargets[j].mCharacter, pokemon);
                     mTargets[j].mScore = params->mSpawns[spawnIndex].mScore;
                     mTargets[j].mTimeBonus = params->mSpawns[spawnIndex].mTimeBonus;
@@ -3852,7 +3852,7 @@ void MapSnatch::DeleteTargetsOfSpecies(s32 species) {
     s32 i;
     Pokemon *pokemon;
     for (i = 0; i < 8; i++) {
-        if (IsCharacterHandleValid(&mTargets[i])) {
+        if (IsCharacterHandleValid(&mTargets[i].mCharacter)) {
             pokemon = mTargets[i].mCharacter.GetPokemon();
             if (species == pokemon->GetSpeciesId()) {
                 if ((pokemon->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) != 0) {
@@ -3870,7 +3870,7 @@ void MapSnatch::DeleteAllTargets() {
     s32 i;
     Pokemon *pokemon;
     for (i = 0; i < 8; i++) {
-        if (IsCharacterHandleValid(&mTargets[i])) {
+        if (IsCharacterHandleValid(&mTargets[i].mCharacter)) {
             pokemon = mTargets[i].mCharacter.GetPokemon();
             delete pokemon;
             SetCharacterHandle(&mTargets[i].mCharacter, 0);
@@ -3936,7 +3936,7 @@ void MapSnatch::AddCapture(Character *character, s32 capturedCount) {
             timeBonus = 0;
         }
         for (j = 0; j < 8; j++) {
-            if (IsCharacterHandleValid(&mPendingScores[j]) == FALSE) {
+            if (IsCharacterHandleValid(&mPendingScores[j].mCharacter) == FALSE) {
                 SetCharacterHandle(&mPendingScores[j].mCharacter, character);
                 mPendingScores[j].mScore = score;
                 mPendingScores[j].mTimeBonus = timeBonus;
@@ -4024,7 +4024,7 @@ BOOL MapSnatch::RecordCapture(Pokemon *pokemon) {
     leveledUp = FALSE;
     targetIndex = -1;
     for (i = 0; i < 8; i++) {
-        if (IsCharacterHandleValid(&mTargets[i])) {
+        if (IsCharacterHandleValid(&mTargets[i].mCharacter)) {
             if (mTargets[i].mCharacter.GetPokemon() == pokemon) {
                 targetIndex = i;
                 break;
@@ -4770,7 +4770,7 @@ void MapSnatch::SetLineTypeTimerEnabled(BOOL enabled) {
 }
 
 Character *MapSnatch::GetTarget(s32 targetIndex) {
-    if (IsCharacterHandleValid(&mTargets[targetIndex])) {
+    if (IsCharacterHandleValid(&mTargets[targetIndex].mCharacter)) {
         return mTargets[targetIndex].mCharacter.mCharacter;
     }
     return NULL;

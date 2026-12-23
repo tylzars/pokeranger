@@ -7535,7 +7535,7 @@ s32 FieldPlayer::GetHelpActionKind() {
     s32 i;
     for (i = 0; i < FIELD_HELPER_MAX; i++) {
         HelperSlot *slot = &mHelpers[i];
-        if (IsCharacterHandleValid(slot) != FALSE) {
+        if (IsCharacterHandleValid(&slot->mCharacter) != FALSE) {
             return GetCharacterWazaKind(&slot->mCharacter);
         }
     }
@@ -7559,7 +7559,7 @@ static inline BOOL IsReadyHelper(Pokemon *x) {
 }
 
 static inline Pokemon *GetHelperCharacter(FieldPlayer *fieldPlayer, s32 i, HelperSlot *slot) {
-    if (IsCharacterHandleValid(slot) != FALSE) {
+    if (IsCharacterHandleValid(&slot->mCharacter) != FALSE) {
         return (Pokemon *) fieldPlayer->mHelpers[i].mCharacter.mCharacter;
     }
     return NULL;
@@ -7570,7 +7570,7 @@ BOOL FieldPlayer::AreHelpersReady() {
     s32 i;
     for (i = 0; i < FIELD_HELPER_MAX; i++) {
         HelperSlot *slot = &mHelpers[i];
-        if (IsCharacterHandleValid(slot) != FALSE) {
+        if (IsCharacterHandleValid(&slot->mCharacter) != FALSE) {
             if (IsReadyHelper(GetHelperCharacter(this, i, slot)) != FALSE) {
                 result = TRUE;
             } else {
@@ -9481,7 +9481,7 @@ s32 FieldPlayer::AddHelper(Character *character) {
         helpState == FIELD_HELP_ACTING) {
         for (i = 0; i < FIELD_HELPER_MAX; i++) {
             HelperSlot *slot = &mHelpers[i];
-            if (IsCharacterHandleValid(slot) == FALSE) {
+            if (IsCharacterHandleValid(&slot->mCharacter) == FALSE) {
                 SetCharacterHandle(&slot->mCharacter, character);
                 mHelpers[i].mStartDelay = 20;
                 if (mHelpState == FIELD_HELP_ACTING) {
@@ -9502,7 +9502,7 @@ void FieldPlayer::RemoveHelper(Character *character) {
     for (i = 0; i < FIELD_HELPER_MAX; i++) {
         HelperSlot *slot = &mHelpers[i];
         Character *x;
-        if (IsCharacterHandleValid(slot) != FALSE) {
+        if (IsCharacterHandleValid(&slot->mCharacter) != FALSE) {
             x = mHelpers[i].mCharacter.mCharacter;
         } else {
             x = noCharacter;
@@ -9519,9 +9519,9 @@ BOOL FieldPlayer::IsHelper(Character *character) {
     Character *noCharacter = NULL;
     for (i = 0; i < FIELD_HELPER_MAX; i++) {
         HelperSlot *slot = &mHelpers[i];
-        if (IsCharacterHandleValid(slot) != FALSE) {
+        if (IsCharacterHandleValid(&slot->mCharacter) != FALSE) {
             Character *x;
-            if (IsCharacterHandleValid(slot) != FALSE) {
+            if (IsCharacterHandleValid(&slot->mCharacter) != FALSE) {
                 x = mHelpers[i].mCharacter.mCharacter;
             } else {
                 x = noCharacter;

@@ -7,8 +7,7 @@ void SetCharacterHandle(CharacterHandle *handle, Character *object) {
     }
 }
 
-BOOL IsCharacterHandleValid(void *self) {
-    CharacterHandle *handle = (CharacterHandle *) self;
+BOOL IsCharacterHandleValid(CharacterHandle *handle) {
     BOOL valid = FALSE;
     if (handle->mCharacter != NULL) {
         if (handle->mSerial == handle->mCharacter->CharacterHandleKey::mSerial) {

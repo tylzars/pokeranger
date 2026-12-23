@@ -4,8 +4,9 @@
 
 class Character;
 class Pokemon;
+struct CharacterHandle;
 
-BOOL IsCharacterHandleValid(void *self);
+BOOL IsCharacterHandleValid(CharacterHandle *handle);
 
 struct CharacterHandle {
     Character *GetCharacter() {

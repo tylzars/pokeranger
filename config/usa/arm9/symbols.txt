@@ -476,7 +476,7 @@ _Z34GetCharacterHandleSpawnCharacterIdP15CharacterHandle kind:function(thumb,siz
 _Z24GetCharacterHandleTypeIdP15CharacterHandle kind:function(thumb,size=0x10) addr:0x020077ec
 _Z22GetCharacterHandleKindP15CharacterHandle kind:function(thumb,size=0x10) addr:0x020077fc
 _Z21GetCharacterHandleMapP15CharacterHandle kind:function(thumb,size=0xc) addr:0x0200780c
-_Z22IsCharacterHandleValidPv kind:function(thumb,size=0x16) addr:0x02007818
+_Z22IsCharacterHandleValidP15CharacterHandle kind:function(thumb,size=0x16) addr:0x02007818
 _Z18SetCharacterHandleP15CharacterHandleP9Character kind:function(thumb,size=0xc) addr:0x02007830
 _Z24AdvanceBillboardAnimatorP17BillboardAnimator kind:function(thumb,size=0x124) addr:0x0200783c
 _Z24UpdateBillboardDirectionP17BillboardAnimator kind:function(thumb,size=0x50) addr:0x02007960
