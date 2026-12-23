@@ -8,7 +8,7 @@ u8 *FindActiveCatch(Unk020da588D *state, Unk020da588B *info) {
     Unk020da588E walk;
     s32 offset;
     u8 *record;
-    u32 *words;
+    CatchRecord *words;
     u8 code;
 
     walk.mUnk_00 = *info;
@@ -46,15 +46,15 @@ u8 *FindActiveCatch(Unk020da588D *state, Unk020da588B *info) {
 done:
     ReadPackedSigned(walk.mUnk_00.mUnk_08 + 1, &offset);
     record = walk.mUnk_18.mUnk_18 + offset;
-    words = (u32 *) record;
-    state->mUnk_00 = words[1];
-    state->mUnk_04 = words[0];
+    words = (CatchRecord *) record;
+    state->mUnk_00 = words->mTypeName;
+    state->mUnk_04 = words->mObject;
     state->mUnk_08 = 0;
     state->mUnk_0c = (u32) record;
     return record;
 }
 
-BOOL IsTypeListed(u32 typeName, ExceptionSpec *spec) {
+BOOL IsTypeListed(const u8 *typeName, ExceptionSpec *spec) {
     ListedType entry;
     u8 *cursor;
     u32 i;
@@ -62,7 +62,7 @@ BOOL IsTypeListed(u32 typeName, ExceptionSpec *spec) {
     cursor = spec->mTypes;
     for (i = 0; i < spec->mTypeCount; i++) {
         entry.mName = cursor[0] | cursor[1] << 8 | cursor[2] << 16 | cursor[3] << 24;
-        if (DoesCatchTypeMatch((const u8 *) typeName, (const u8 *) entry.mName, &entry.mBaseOffset) != 0) {
+        if (DoesCatchTypeMatch(typeName, (const u8 *) entry.mName, &entry.mBaseOffset) != 0) {
             return TRUE;
         }
         cursor += 4;
@@ -71,14 +71,14 @@ BOOL IsTypeListed(u32 typeName, ExceptionSpec *spec) {
 }
 
 void EnterUnexpectedBlock(Unk020da588D *state, Unk020da588B *info, ExceptionSpec *spec, u8 *action) {
-    u32 *record;
+    CatchRecord *record;
 
     RunUnwindActions(state, info, action);
-    record = (u32 *) (state->mUnk_18 + spec->mRecordOffset);
-    record[0] = state->mUnk_04;
-    record[1] = state->mUnk_00;
-    record[2] = state->mUnk_08;
-    record[5] = (u32) action;
+    record = (CatchRecord *) (state->mUnk_18 + spec->mRecordOffset);
+    record->mObject = state->mUnk_04;
+    record->mTypeName = state->mUnk_00;
+    record->mDestructor = state->mUnk_08;
+    record->mUnk_14 = (u32) action;
     RestoreSavedRegistersAndJump(state, info, info->mUnk_00 + spec->mCodeOffset);
 }
 
@@ -98,7 +98,7 @@ u8 *FindMatchingCatch(Unk020da588D *state, Unk020da588B *info, u32 *baseOffset) 
                 cursor = walk.mUnk_00.mUnk_08;
                 catchBlock.mUnk_00 = cursor[1] | cursor[2] << 8 | cursor[3] << 16 | cursor[4] << 24;
                 ReadPackedSigned(ReadPackedUnsigned(cursor + 5, &catchBlock.mUnk_04), (s32 *) &catchBlock.mUnk_08);
-                if (DoesCatchTypeMatch((const u8 *) state->mUnk_00, (const u8 *) catchBlock.mUnk_00, baseOffset) == 0) {
+                if (DoesCatchTypeMatch(state->mUnk_00, (const u8 *) catchBlock.mUnk_00, baseOffset) == 0) {
                     break;
                 }
                 goto done;
@@ -142,19 +142,19 @@ done:
 
 void StoreCaughtException(Unk020da588D *state, s32 recordOffset, u32 baseOffset) {
     u8 *frame;
-    u32 *record;
+    CatchRecord *record;
 
     frame = state->mUnk_18;
-    record = (u32 *) (frame + recordOffset);
-    record[0] = state->mUnk_04;
-    record[1] = state->mUnk_00;
-    record[2] = state->mUnk_08;
-    if (*(u8 *) state->mUnk_00 != '*') {
-        record[3] = state->mUnk_04 + baseOffset;
+    record = (CatchRecord *) (frame + recordOffset);
+    record->mObject = state->mUnk_04;
+    record->mTypeName = state->mUnk_00;
+    record->mDestructor = state->mUnk_08;
+    if (*state->mUnk_00 != '*') {
+        record->mUnk_0c = state->mUnk_04 + baseOffset;
         return;
     }
-    record[3] = (u32) (record + 4);
-    record[4] = *(u32 *) state->mUnk_04 + baseOffset;
+    record->mUnk_0c = (u32) &record->mUnk_10;
+    record->mUnk_10 = *(u32 *) state->mUnk_04 + baseOffset;
 }
 
 // Finds the catch for a throw, unwinds to it and jumps to its code

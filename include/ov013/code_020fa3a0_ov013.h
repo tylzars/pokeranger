@@ -385,7 +385,7 @@ struct Unk020f1898B : public PlayerData {
         LoadPlayerData(this);
     }
     ~Unk020f1898B() {
-        DestructPlayerData((Unk020147b4A *) this);
+        DestructPlayerData(this);
     }
 };
 

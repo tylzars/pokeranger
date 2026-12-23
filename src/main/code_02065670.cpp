@@ -3,9 +3,9 @@
 
 #pragma thumb off
 
-u16 GetHitEffectAliveFrames(Unk020655e0 *area) {
-    if (area->mUnk_34 != NULL) {
-        return area->mUnk_34->mAliveFrames;
+u16 GetHitEffectAliveFrames(HitArea *area) {
+    if (area->mEffect != NULL) {
+        return area->mEffect->mAliveFrames;
     }
     return 0;
 }

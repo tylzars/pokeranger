@@ -28,33 +28,33 @@ void Character::Draw() {
             p = &mBillboardPos;
             Vec3 v = *p;
             Vec3 w = v;
-            h = GetBillboardColor(&(Billboard &) *this);
-            SetBillboardColor(&(Billboard &) *this, 0x7fff);
+            h = GetBillboardColor(*this);
+            SetBillboardColor(*this, 0x7fff);
             mOutlineOffset = gCharacterMgr->mUnk_2c;
             w.x = w.x + mOutlineOffset;
-            SetBillboardPosition(&(Billboard &) *this, &w);
+            SetBillboardPosition(*this, w);
             Billboard::Draw();
             w.x = v.x;
             w.y = v.y;
             w.z = v.z;
             w.y = w.y + mOutlineOffset;
-            SetBillboardPosition(&(Billboard &) *this, &w);
+            SetBillboardPosition(*this, w);
             Billboard::Draw();
             w.x = v.x;
             w.y = v.y;
             w.z = v.z;
             w.x = w.x - mOutlineOffset;
-            SetBillboardPosition(&(Billboard &) *this, &w);
+            SetBillboardPosition(*this, w);
             Billboard::Draw();
             w.x = v.x;
             w.y = v.y;
             w.z = v.z;
             w.y = w.y - mOutlineOffset;
-            SetBillboardPosition(&(Billboard &) *this, &w);
+            SetBillboardPosition(*this, w);
             Billboard::Draw();
-            SetBillboardColor(&(Billboard &) *this, h);
+            SetBillboardColor(*this, h);
             mPaletteOverride = 0;
-            SetBillboardPosition(&(Billboard &) *this, &v);
+            SetBillboardPosition(*this, v);
         }
     }
 }

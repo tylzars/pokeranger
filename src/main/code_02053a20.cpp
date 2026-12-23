@@ -67,7 +67,7 @@ Vec3Result GetCameraLookAtInMap(MapCamera *camera, Map *map) {
     if (map) {
         CopyBoundsPoint(&low, map->mOrigin);
         CopyBoundsPoint(&high, map->mSize);
-        AddToVec(&high, &low);
+        AddToVec(&high, low);
         low.x += 0x10000;
         low.z += 0xc000;
         high.x -= 0x10000;
@@ -167,13 +167,13 @@ void MapCamera::AdvanceLookAt() {
         start.x = mStartLookAtX.x;
         start.y = mStartLookAtX.y;
         start.z = mStartLookAtX.z;
-        SubtractFromVec(&blended, &start);
+        SubtractFromVec(&blended, start);
         ScaleVec(&blended, weight);
         Vec3 startCopy;
         startCopy.x = mStartLookAtX.x;
         startCopy.y = mStartLookAtX.y;
         startCopy.z = mStartLookAtX.z;
-        AddToVec(&blended, &startCopy);
+        AddToVec(&blended, startCopy);
         x = blended.x;
         y = blended.y;
         z = blended.z;
@@ -263,7 +263,7 @@ void MapCamera::FollowParty(s32 partyIndex, s32 frameCount) {
     }
 }
 
-void MapCamera::FollowCharacter(Unk02003260A *character, s32 frameCount) {
+void MapCamera::FollowCharacter(Character *character, s32 frameCount) {
     mGoalKind = CAMERA_GOAL_CHARACTER;
     SetCharacterHandle(&mGoalCharacter, character);
     mStartLookAtX.x = mLookAtX.x;

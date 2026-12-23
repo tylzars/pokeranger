@@ -23,7 +23,7 @@ void SetupBgScreenMap(Bg *background) {
             background->mScreenMap = NULL;
         }
         if (background->mScreenMap == NULL) {
-            background->mScreenMap = AllocBlock(count * 2);
+            background->mScreenMap = (u16 *) AllocBlock(count * 2);
         }
         background->mScreenEntryCount = count;
     }

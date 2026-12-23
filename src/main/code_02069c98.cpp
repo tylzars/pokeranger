@@ -56,9 +56,9 @@ void AdvanceEffectEmitters(void *mgrPtr) {
                     StopEffectSound(gEffectSoundQueue, emitter->mPlayingSoundId, z1);
                 }
             } else if (polygon->mKind == POLYGON_EFFECT_JAGGED_BEAM) {
-                polygon->mParams = emitter->mPos.x;
-                polygon->mUnk_40 = emitter->mPos.y;
-                polygon->mUnk_44 = emitter->mPos.z;
+                polygon->mParams.mStart.x = emitter->mPos.x;
+                polygon->mParams.mStart.y = emitter->mPos.y;
+                polygon->mParams.mStart.z = emitter->mPos.z;
             }
         } else {
             if (emitter->mIntervalTimer != 0) {
@@ -214,7 +214,7 @@ void EmitFallingEffects(Unk0206a944 *manager, EffectEmitter *emitter) {
         position.z += RandomSigned(manager->mRandom, 0x1000) << 4;
         position.y += 0x18000;
         if (effect != NULL) {
-            SetBillboardPosition(effect, &position);
+            SetBillboardPosition(*effect, position);
             effect->mVelocity.x = zero;
             effect->mVelocity.y = velocityY;
             effect->mVelocity.z = zero;

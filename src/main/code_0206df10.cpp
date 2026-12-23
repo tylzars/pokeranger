@@ -11,8 +11,8 @@
 
 #pragma thumb off
 
-void SetEffectHitCallback(EffectControl *effect, void (*callback)(Unk02024a4c *, Unk020655e0 *)) {
-    HitAreaView *area;
+void SetEffectHitCallback(EffectControl *effect, void (*callback)(HitArea *, HitArea *)) {
+    HitArea *area;
     if (effect->mTargetMask == 0) {
         return;
     }
@@ -102,7 +102,7 @@ void AdvanceEffectSteering(EffectControl *effect) {
                 if (crossOrDist < invLenOrRate) {
                     pos.x = effect->mSteerDirection.x;
                     pos.z = effect->mSteerDirection.z;
-                    SetBillboardPosition(effect, &pos);
+                    SetBillboardPosition(*effect, pos);
                     effect->mVelocity.z = 0;
                     effect->mVelocity.x = effect->mVelocity.z;
                     effect->mTurnPerFrame = 0;

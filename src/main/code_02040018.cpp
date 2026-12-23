@@ -460,7 +460,7 @@ Pokemon *SpawnPokemonFromCharacter(Pokemon *character, int species, Vec3 *positi
     return new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&params, character->mUnk_00);
 }
 
-Unk02040018G *SpawnYakumonoFromCharacter(Pokemon *character, int yakumonoId, Vec3 *position) {
+Yakumono *SpawnYakumonoFromCharacter(Pokemon *character, int yakumonoId, Vec3 *position) {
     MapObjectSpawnParams params;
     params.mObjectId = yakumonoId;
     params.mPosition.x = position->x;
@@ -468,9 +468,8 @@ Unk02040018G *SpawnYakumonoFromCharacter(Pokemon *character, int yakumonoId, Vec
     params.mPosition.z = position->z;
     params.mSpawnMapId = character->GetSpawnMapId();
     params.mSpawnId = character->GetSpawnId();
-    Unk02040018G *yakumono =
-        (Unk02040018G *) new (TakeFreeCharacter(gCharacterMgr)) Yakumono(&params, character->mUnk_00);
-    SetSpawnSlotCharacter(character->mUnk_00->mSpawnMgr, (Unk02003260A *) yakumono, character->mSpawnId);
+    Yakumono *yakumono = new (TakeFreeCharacter(gCharacterMgr)) Yakumono(&params, character->mUnk_00);
+    SetSpawnSlotCharacter(character->mUnk_00->mSpawnMgr, (Character *) yakumono, character->mSpawnId);
     yakumono->mSpawnCharacterId = character->mSpawnCharacterId;
     return yakumono;
 }

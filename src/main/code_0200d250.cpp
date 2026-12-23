@@ -45,8 +45,8 @@ static inline Vec3 GetFacingVector(s32 angle) {
     return direction;
 }
 
-void UnkStruct_02007bc4::UpdateSounds() {
-    Unk02040018F screenPos = GetMapScreenPosition(&mMap, vfunc_130());
+void Player::UpdateSounds() {
+    Unk02040018F screenPos = GetMapScreenPosition(&mUnk_00, vfunc_08());
     s32 dist = screenPos.mX - 128;
     if (dist < 0) {
         dist = -dist;
@@ -89,7 +89,7 @@ void UnkStruct_02007bc4::UpdateSounds() {
     if (mTerrainEnabled == 0) {
         return;
     }
-    s32 ground = GetProbeTerrainAt(&mProbe, vfunc_130());
+    s32 ground = GetProbeTerrainAt(*this, vfunc_08());
     if (mRideKind == 0 || mRideAnimator.mBillboard == 0) {
         s32 soundId;
         BOOL playStep;
@@ -149,7 +149,7 @@ void UnkStruct_02007bc4::UpdateSounds() {
         if ((ground & 0x3800) != 0) {
             Vec3 facing;
             Vec3 move;
-            angle = vfunc_138();
+            angle = GetHeading();
             facing = GetFacingVector(angle);
             move = mVelocity;
             if (GetVecLengthXZ(&move) > 0) {

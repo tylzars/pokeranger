@@ -2,19 +2,19 @@
 
 #pragma thumb off
 
-HeapView *FindContainingHeap(void *mgr, u32 address, u32 size, HeapView *heap) {
+HSN::HeapBase *FindContainingHeap(void *mgr, u32 address, u32 size, HSN::HeapBase *heap) {
     if (heap->GetStart() <= address) {
         u32 start = heap->GetStart();
         u32 length = heap->GetSize();
         if (address + size <= start + length) {
-            HeapView *child = heap->mFirstChild;
+            HSN::HeapBase *child = static_cast<HSN::HeapBase *>(heap->mUnk_10.mUnk_08);
             if (child != NULL) {
                 do {
-                    HeapView *found = FindContainingHeap(mgr, address, size, child);
+                    HSN::HeapBase *found = FindContainingHeap(mgr, address, size, child);
                     if (found != NULL) {
                         return found;
                     }
-                    child = child->GetNextHeap();
+                    child = static_cast<HSN::HeapBase *>(child->GetNextLink());
                 } while (child != NULL);
             }
             return heap;
@@ -24,6 +24,6 @@ HeapView *FindContainingHeap(void *mgr, u32 address, u32 size, HeapView *heap) {
 }
 
 void *AllocFromCurrentHeap(HeapMgr *mgr, u32 size) {
-    HeapView *heap = mgr->mCurrentHeap;
+    HSN::HeapExpBase *heap = mgr->mCurrentHeap;
     return heap->AllocBytes(size);
 }

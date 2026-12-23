@@ -21,21 +21,21 @@
 static TPTargetMgr *gTPTargetList;
 
 TPTarget::~TPTarget() {
-    SetTouchListed(this, 0);
+    SetTouchListed(*this, 0);
 }
 
-void SetTouchListed(TPTarget *object, int listed) {
-    if ((object->mTouchFlags & 1) > 0) {
+void SetTouchListed(TPTarget &object, int listed) {
+    if ((object.mTouchFlags & 1) > 0) {
         if (listed == 0) {
-            UnlinkTPTarget(gTPTargetList, object);
+            UnlinkTPTarget(gTPTargetList, &object);
         }
     } else if (listed != 0) {
-        LinkTPTarget(gTPTargetList, object);
+        LinkTPTarget(gTPTargetList, &object);
     }
     if (listed != 0) {
-        object->mTouchFlags |= 1;
+        object.mTouchFlags |= 1;
     } else {
-        object->mTouchFlags &= ~1;
+        object.mTouchFlags &= ~1;
     }
 }
 
@@ -79,6 +79,16 @@ TPTargetMgr::~TPTargetMgr() {
     gTPTargetList = NULL;
 }
 
+static inline s32 func_020468f0_inline(GameData *gameData, s32 player) {
+    s32 i;
+    for (i = 0; i < gameData->mPlayerCount; i++) {
+        if (player == gameData->mPlayerInputIndices[i]) {
+            return i;
+        }
+    }
+    return 1;
+}
+
 TPTarget *FindTouchedObject(TPTargetMgr *mgr, Unk020346f0D *point, s32 mode, s32 player, u8 ignorePoint,
                             u8 aheadSearch) {
     TPTarget *candidates[16];
@@ -91,13 +101,7 @@ TPTarget *FindTouchedObject(TPTargetMgr *mgr, Unk020346f0D *point, s32 mode, s32
     s32 best;
     s32 priority;
     s32 bestPriority;
-    for (i = 0; i < gGameData->mPlayerCount; i++) {
-        if (player == (gGameData->mPlayerRecordIndices + 1)[i]) {
-            goto found;
-        }
-    }
-    i = 1;
-found:
+    i = func_020468f0_inline(gGameData, player);
     for (object = mgr->mHead, count = 0; object != NULL; object = object->mNextTPTarget) {
         if ((object->mTouchFlags & 2) > 0) {
             if (IsPriorityAllowed(*mgr, player, object->mTouchPriority)) {
@@ -105,41 +109,39 @@ found:
                     if ((object->mTouchFlags & 4) <= 0) {
                         continue;
                     }
-                    goto add;
-                }
-                if (aheadSearch != 0 && (object->mTouchFlags & 8) <= 0) {
-                    continue;
-                }
-                if (object->mTouchShape == 0) {
-                    if ((object->mScreenX - point->mX) * (object->mScreenX - point->mX) +
-                            (object->mScreenY - point->mY) * (object->mScreenY - point->mY) >
-                        object->mUnk_24_w * object->mUnk_24_w) {
+                } else {
+                    if (aheadSearch != 0 && (object->mTouchFlags & 8) <= 0) {
                         continue;
                     }
-                    goto add;
-                } else if (object->mTouchShape == 1) {
-                    s32 offsetX = object->mScreenX - point->mX;
-                    s32 offsetY = object->mScreenY - point->mY;
-                    if (offsetX < 0) {
-                        offsetX = -offsetX;
-                    }
-                    if (offsetX > object->mTouchExtentX) {
+                    if (object->mTouchShape == 0) {
+                        if ((object->mScreenX - point->mX) * (object->mScreenX - point->mX) +
+                                (object->mScreenY - point->mY) * (object->mScreenY - point->mY) >
+                            object->mUnk_24_w * object->mUnk_24_w) {
+                            continue;
+                        }
+                    } else if (object->mTouchShape == 1) {
+                        s32 offsetX = object->mScreenX - point->mX;
+                        s32 offsetY = object->mScreenY - point->mY;
+                        if (offsetX < 0) {
+                            offsetX = -offsetX;
+                        }
+                        if (offsetX > object->mTouchExtentX) {
+                            continue;
+                        }
+                        if (offsetY < 0) {
+                            offsetY = -offsetY;
+                        }
+                        if (offsetY > object->mTouchExtentY) {
+                            continue;
+                        }
+                    } else if (object->mTouchShape == 2) {
+                        if (!object->func_v4(point->mX, point->mY)) {
+                            continue;
+                        }
+                    } else {
                         continue;
-                    }
-                    if (offsetY < 0) {
-                        offsetY = -offsetY;
-                    }
-                    if (offsetY > object->mTouchExtentY) {
-                        continue;
-                    }
-                    goto add;
-                } else if (object->mTouchShape == 2) {
-                    if (object->func_v4(point->mX, point->mY)) {
-                        goto add;
                     }
                 }
-                continue;
-            add:
                 candidates[count++] = object;
                 if (count == 16) {
                     break;
@@ -193,7 +195,7 @@ static inline Unk020346f0D MakeScreenPoint(s32 x, Unk02046638A y) {
 BOOL GetScreenPointAhead(s32 partyIndex, Unk020346f0D *outPoint, s32 distance) {
     s32 heading;
     s32 snapped;
-    UnkStruct_02007bc4 *character = GetMemberCharacter(&gGameData->mParties[partyIndex], 0);
+    Player *character = GetMemberCharacter(&gGameData->mParties[partyIndex], 0);
     Map *map;
     s32 sine;
     if (character == NULL) {
@@ -205,11 +207,11 @@ BOOL GetScreenPointAhead(s32 partyIndex, Unk020346f0D *outPoint, s32 distance) {
     if (character->mControl != NULL) {
         return FALSE;
     }
-    map = character->mMap;
+    map = character->mUnk_00;
     if (map == NULL) {
         return FALSE;
     }
-    heading = character->vfunc_138();
+    heading = character->GetHeading();
     if (heading < 0) {
         heading += 0x6488;
     }
@@ -232,7 +234,7 @@ BOOL GetScreenPointAhead(s32 partyIndex, Unk020346f0D *outPoint, s32 distance) {
     } else {
         snapped = 0;
     }
-    Vec3 aheadPos = *character->vfunc_130();
+    Vec3 aheadPos = *character->vfunc_08();
     sine = -LookupSin(snapped);
     aheadPos.x += distance * sine >> 12;
     if (snapped < 0) {
@@ -250,15 +252,9 @@ BOOL GetScreenPointAhead(s32 partyIndex, Unk020346f0D *outPoint, s32 distance) {
 
 BOOL func_020465b4(TPTargetMgr *mgr, s32 player) {
     GameData *gameData = gGameData;
-    UnkStruct_02007bc4 *character;
+    Player *character;
     s32 i;
-    for (i = 0; i < gameData->mPlayerCount; i++) {
-        if (player == (gameData->mPlayerRecordIndices + 1)[i]) {
-            goto found;
-        }
-    }
-    i = 1;
-found:
+    i = func_020468f0_inline(gameData, player);
     character = GetPlayerCharacter(&gameData->mParties[i]);
     if (character != NULL) {
         if (func_02014038(character) != 0) {
@@ -270,19 +266,13 @@ found:
 
 BOOL func_02046518(TPTargetMgr *mgr, s32 player) {
     GameData *gameData;
-    UnkStruct_02007bc4 *character;
+    Player *character;
     s32 i;
     if (mgr->mPlayerStates[player].mTouchBlockLatch != 0) {
         return FALSE;
     }
     gameData = gGameData;
-    for (i = 0; i < gameData->mPlayerCount; i++) {
-        if (player == (gameData->mPlayerRecordIndices + 1)[i]) {
-            goto found;
-        }
-    }
-    i = 1;
-found:
+    i = func_020468f0_inline(gameData, player);
     character = GetPlayerCharacter(&gameData->mParties[i]);
     if (character != NULL) {
         if (func_02013fdc(character) != 0) {
@@ -319,7 +309,7 @@ int DispatchTouch(TPTargetMgr *mgr, s32 player, Unk020346f0D *point, u32 pressed
             Vec3 pressPos;
             mgr->mPlayerStates[player].mUnk_74 = pressedHit;
             if (pressedHit != NULL) {
-                SetCharacterHandle(&mgr->mPlayerStates[player].mUnk_78, (Unk02003260A *) pressedHit->func_v3());
+                SetCharacterHandle(&mgr->mPlayerStates[player].mUnk_78, (Character *) pressedHit->func_v3());
                 objectPoint.mX = pressedHit->mScreenX;
                 objectPoint.mY = pressedHit->mScreenY;
                 pointCopy = objectPoint;
@@ -350,10 +340,10 @@ int DispatchTouch(TPTargetMgr *mgr, s32 player, Unk020346f0D *point, u32 pressed
             }
             CharacterHandle *handle = &mgr->mPlayerStates[player].mUnk_78;
             if (IsCharacterHandleValid(handle) != 0) {
-                Unk02003260A *pressedObject = IsCharacterHandleValid(handle) != 0 ? handle->mCharacter : NULL;
+                Character *pressedObject = IsCharacterHandleValid(handle) != 0 ? handle->mCharacter : NULL;
                 Vec3 objectPos;
-                originPoint.mX = pressedObject->mUnk_35c;
-                originPoint.mY = pressedObject->mUnk_360;
+                originPoint.mX = pressedObject->mScreenX;
+                originPoint.mY = pressedObject->mScreenY;
                 originCopy = originPoint;
                 SetVec(&objectPos, originCopy.mX << 12, originCopy.mY << 12, 0);
                 mgr->SetDragStartPoint(player, &objectPos);
@@ -382,18 +372,22 @@ int DispatchTouch(TPTargetMgr *mgr, s32 player, Unk020346f0D *point, u32 pressed
     }
     return handled;
 }
+static inline s32 func_02045bc0_inline(s32 player) {
+    s32 i;
+    for (i = 0; i < (*(GameData **) &gGameData)->mPlayerCount; i++) {
+        if (player == ((*(GameData **) &gGameData)->mPlayerRecordIndices + 1)[i]) {
+            return i;
+        }
+    }
+    return 1;
+}
+
 void TPTargetMgr::UpdatePlayerTouch(s32 player) {
     u32 pressed;
     u32 released;
     u32 down;
     s32 i;
-    for (i = 0; i < (*(GameData **) &gGameData)->mPlayerCount; i++) {
-        if (player == ((*(GameData **) &gGameData)->mPlayerRecordIndices + 1)[i]) {
-            goto found;
-        }
-    }
-    i = 1;
-found:
+    i = func_02045bc0_inline(player);
     if (i < 1) {
         pressed = GetPressedKeys(&gInputMgr->mPlayerTouchInputs[(gGameData->mPlayerRecordIndices + 1)[i]]) & 0x4000;
         released = GetReleasedKeys(&gInputMgr->mPlayerTouchInputs[(gGameData->mPlayerRecordIndices + 1)[i]]) & 0x4000;

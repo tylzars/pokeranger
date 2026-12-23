@@ -27,7 +27,7 @@ s32 UnkStruct_02003c88::func_v3() {
     return 0;
 }
 
-void UnkStruct_02003c88::func_v2(Unk02003260A *a) {}
+void UnkStruct_02003c88::func_v2(Character *a) {}
 
 s32 GetCharacterClearObjDescs() {
     return 0;
@@ -41,7 +41,7 @@ s32 ScriptControlWait::func_v3() {
     return 0;
 }
 
-void ScriptControlWait::func_v2(Unk02003260A *a) {}
+void ScriptControlWait::func_v2(Character *a) {}
 
 s32 ScriptControlWait::GetScriptControlId() {
     return 0x8000;
@@ -55,7 +55,7 @@ s32 ControlWait::func_v3() {
     return 0;
 }
 
-void ControlWait::func_v2(Unk02003260A *a) {}
+void ControlWait::func_v2(Character *a) {}
 
 CharacterHandleKey::~CharacterHandleKey() {
     mSerial = 0;
@@ -67,11 +67,11 @@ s32 TPTarget::TryTouch(s32 a, s32 b) {
 
 UnkStruct_02003c88::~UnkStruct_02003c88() {}
 
-Unk02003260A *DestructCharacterClear(Unk02003260A *character) {
+Character *DestructCharacterClear(Character *character) {
     *(void **) character = data_020e45c4;
-    character->mUnk_08 = (u32) data_020e4768;
-    character->mCollCommon = (u32) data_020e4780;
-    character->mUnk_344 = (u32) data_020e47a8;
+    *(const void **) &(Billboard &) *character = data_020e4768;
+    *(const void **) &(CollCommon &) *character = data_020e4780;
+    *(const void **) &(TPTarget &) *character = data_020e47a8;
     func_0200568c(character);
     return character;
 }

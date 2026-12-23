@@ -14,6 +14,6 @@ typedef struct Unk020698d4_R : public PolygonEffectRef {
 
 BOOL StopLowPriorityEffect(EffectMgr *manager, u32 priority);
 void StopOwnerEffectsByIds(EffectMgr *manager, s32 id0, s32 id1, s32 id2, s32 id3, s32 id4, s32 owner);
-BOOL CreateJaggedBeamEffect(EffectMgr *manager, s32 effectId, Unk02003260A *owner, Vec3 *position, Vec3 *direction,
+BOOL CreateJaggedBeamEffect(EffectMgr *manager, s32 effectId, Character *owner, Vec3 *position, Vec3 *direction,
                             s32 lifetime, u16 hitTargets, EffectEmitter *emitter, EffectReqCsvRow *request);
 s16 GetBeamWidthByKind(s32 kind);

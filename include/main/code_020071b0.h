@@ -43,7 +43,7 @@ struct ZSort {
 
 void RemoveZSort(ZSort *entry);
 
-void SetZSortPolygonAttr(ZSort *entry, s32 light, s32 polygonMode, s32 cullMode, s32 polygonId, s32 alpha,
+void SetZSortPolygonAttr(ZSort &entry, s32 light, s32 polygonMode, s32 cullMode, s32 polygonId, s32 alpha,
                          s32 miscFlags);
 void AddZSort(ZSort *entry);
 
@@ -52,7 +52,7 @@ extern s32 gZSortMaxX;
 extern s32 gZSortMinX;
 
 // Draws at once when alpha is 31 or 0, else lists the object by its sort key.
-void DrawOrAddZSort(void *self, s32 sortKey, s32 unused);
+void DrawOrAddZSort(ZSort &entry, s32 sortKey, s32 unused);
 
 void ResetZSort(ZSort *entry);
 

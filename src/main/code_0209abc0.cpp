@@ -60,12 +60,12 @@ MessageWindow *SetupMessageWindow(u8 kind) {
 }
 
 MessageWindow *ShowCharacterMessage(u8 kind, s32 speakerId, s32 textId) {
-    Unk02003260A *speaker = FindCharacter(gCharacterMgr, speakerId);
+    Character *speaker = FindCharacter(gCharacterMgr, speakerId);
     MessageWindow *window = SetupMessageWindow(kind);
     if (speaker != NULL) {
         if (speaker->GetCharacterKind() == 3 || speaker->GetCharacterKind() == 4) {
             window->SetHighlightColors(2);
-        } else if (speaker->vfunc_24() == 0) {
+        } else if (speaker->GetPlayerKind() == 0) {
             window->SetHighlightColors(0);
         } else {
             window->SetHighlightColors(1);

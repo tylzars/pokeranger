@@ -8,12 +8,12 @@
 #pragma thumb off
 
 static inline void WriteParticleVertex(s16 x, s16 y, s16 z) {
-    reg_G3_VTX_16 = (u16) x | ((u16) y << 16);
-    reg_G3_VTX_16 = (u16) z;
+    reg_G3_VTX_16 = PACK_HALFWORDS_S16(x, y);
+    reg_G3_VTX_16 = z;
 }
 
 static inline void WriteParticleVertexXY(s16 x, s16 y) {
-    reg_G3_VTX_XY = (u16) x | ((u16) y << 16);
+    reg_G3_VTX_XY = PACK_HALFWORDS_S16(x, y);
 }
 
 static inline void WriteParticleTranslate(s32 x, s32 y, s32 z) {
@@ -37,20 +37,20 @@ void UpdatePolygonEffect(PolygonEffect *effect) {
         case POLYGON_EFFECT_WHITE_QUAD:
             break;
         case POLYGON_EFFECT_CURVE_BEAM:
-            UpdateCurveBeamEffect((Unk02068fa4_H *) effect);
-            UpdatePolygonEffectLifeTimer((Unk02068fa4 *) effect);
+            UpdateCurveBeamEffect(effect);
+            UpdatePolygonEffectLifeTimer(effect);
             break;
         case POLYGON_EFFECT_PARTICLES:
-            UpdateParticleEffect((Unk02068fa4_F *) effect);
-            UpdatePolygonEffectLifeTimer((Unk02068fa4 *) effect);
+            UpdateParticleEffect(effect);
+            UpdatePolygonEffectLifeTimer(effect);
             break;
         case POLYGON_EFFECT_PARTICLE_REPEATER:
-            UpdateRepeatingParticleEffect((Unk020691fc *) effect);
-            UpdatePolygonEffectLifeTimer((Unk02068fa4 *) effect);
+            UpdateRepeatingParticleEffect(effect);
+            UpdatePolygonEffectLifeTimer(effect);
             break;
         case POLYGON_EFFECT_JAGGED_BEAM:
-            UpdateJaggedBeamEffect((Unk02068fa4 *) effect);
-            UpdatePolygonEffectLifeTimer((Unk02068fa4 *) effect);
+            UpdateJaggedBeamEffect(effect);
+            UpdatePolygonEffectLifeTimer(effect);
             break;
     }
 }
@@ -91,12 +91,12 @@ void DrawCurveBeamEffect(PolygonEffect *effect) {
     reg_G3_TEXIMAGE_PARAM = 0x0c0f0000 | (texAddress >> 3);
     reg_G3_TEXPLTT_BASE = plttAddress >> 4;
     reg_G3_POLYGON_ATTR = 0x141e00d0;
-    params = OFFSET_PTR(CurveBeamParams, effect, 0x3c);
-    deltaY = params->mEndY;
-    deltaZ = params->mEndZ - params->mStartZ;
-    deltaY -= params->mStartY;
+    params = &effect->mUnk_3c_b;
+    deltaY = params->mEnd.y;
+    deltaZ = params->mEnd.z - params->mStart.z;
+    deltaY -= params->mStart.y;
     deltaY = -deltaY;
-    deltaX = params->mEndX - params->mStartX;
+    deltaX = params->mEnd.x - params->mStart.x;
     direction.y = deltaY;
     direction.x = deltaX;
     direction.z = deltaZ;
@@ -112,8 +112,8 @@ void DrawCurveBeamEffect(PolygonEffect *effect) {
     matrix.mElements[2] = zero;
     matrix.mElements[1] = zero;
     reg_G3_MTX_PUSH = zero;
-    deltaZ = params->mStartZ - params->mStartY;
-    reg_G3_MTX_TRANS = params->mStartX;
+    deltaZ = params->mStart.z - params->mStart.y;
+    reg_G3_MTX_TRANS = params->mStart.x;
     reg_G3_MTX_TRANS = zero;
     reg_G3_MTX_TRANS = deltaZ;
     reg_G3_MTX_SCALE = 0x4000;
@@ -162,7 +162,7 @@ void DrawParticleEffect(PolygonEffect *effect) {
     s16 quarterSin;
     s16 outline2;
     s16 outline1;
-    Unk02003260A *target;
+    Character *target;
     s16 brightness;
     u16 color;
     u32 red;
@@ -171,7 +171,7 @@ void DrawParticleEffect(PolygonEffect *effect) {
 
     reg_G3_TEXIMAGE_PARAM = 0;
     reg_G3_POLYGON_ATTR = 0x141e00d0;
-    params = OFFSET_PTR(ParticleEffectParams, effect, 0x3c);
+    params = &effect->mUnk_3c_c;
     cosTilt2 = gSinCosTable[(params->mSecondTiltAngle >> 4) * 2 + 1];
     sinTilt1 = gSinCosTable[(params->mFirstTiltAngle >> 4) * 2];
     cosSpin = gSinCosTable[(params->mSpinAngle >> 4) * 2 + 1];
@@ -184,7 +184,7 @@ void DrawParticleEffect(PolygonEffect *effect) {
     for (index = 0; index < EFFECT_PARTICLE_COUNT; index++) {
         reg_G3_MTX_PUSH = 0;
         target = IsCharacterHandleValid(&effect->mCharacter) ? effect->mCharacter.mCharacter : NULL;
-        Vec3 v = *target->vfunc_130();
+        Vec3 v = *target->vfunc_08();
         WriteParticleTranslate(v.x + (params->mParticles[index].mOffsetX << 4),
                                v.y + (params->mParticles[index].mOffsetY << 4), v.z + 1);
         WriteParticleScale(params->mParticles[index].mScale, params->mParticles[index].mScale,

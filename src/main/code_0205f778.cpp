@@ -67,7 +67,7 @@ void *FindOrAddWipeFileBuffer(MapWeatherSet *set, const char *name, u32 size) {
     s32 count;
     s32 j;
     HeapByteSwap swap;
-    HeapView *heap;
+    HSN::HeapExpBase *heap;
 
     if ((size & 3) != 0) {
         size += 4 - (size & 3);
@@ -594,7 +594,7 @@ void UpdateMapWeatherKiri3(MapWeatherKiri3 *kiri) {
             start = kiri->mFadeStartLevel;
             ratio = (kiri->mFadeFrames << 12) / kiri->mFadeFrameCount;
             delta = kiri->mFadeTargetLevel - start;
-            kiri->mFadeLevel = start + (s32) ((delta * ratio + 0x800) >> 12);
+            kiri->mFadeLevel = start + MUL_FIXED12_ROUNDED(delta, ratio);
             if (kiri->mFadeLevel > 0x1000) {
                 kiri->mFadeLevel = 0x1000;
             } else if (kiri->mFadeLevel < 0) {
@@ -740,13 +740,13 @@ void FadeOutMapWeatherPulseKiri(MapWeatherPulseKiri *view, s32 frames) {
 }
 
 static inline void WriteCircleTexCoord(s16 texS, s16 texT) {
-    reg_G3_TEXCOORD = (u16) texS | (u16) texT << 16;
+    reg_G3_TEXCOORD = PACK_HALFWORDS_S16(texS, texT);
 }
 static inline void WriteCircleVtxXY(s16 x, s16 y) {
-    reg_G3_VTX_XY = (u16) x | (u16) y << 16;
+    reg_G3_VTX_XY = PACK_HALFWORDS_S16(x, y);
 }
 static inline void WriteCircleVtx(s16 x, s16 y, s16 z) {
-    reg_G3_VTX_16 = (u16) x | (u16) y << 16;
+    reg_G3_VTX_16 = PACK_HALFWORDS_S16(x, y);
     reg_G3_VTX_16 = z;
 }
 // The fast scroll does not run: mFastScroll is only ever set to FALSE.
@@ -1150,7 +1150,7 @@ MapWeatherKaze *InitMapWeatherKaze(MapWeatherKaze *kaze, Map *map) {
     for (i = 0; i < KAZE_STREAK_COUNT; i++) {
         Unk02060a94A offset = (Unk02060a94A) (i * 12);
         s16 startX = RandomSigned(&kaze->mRandom, 0x1680);
-        slot = (MapWeatherKaze *) ((u8 *) kaze + (s32) offset);
+        slot = (MapWeatherKaze *) ((u8 *) kaze + offset);
         slot->mStreaks[0].mX = startX;
         slot->mStreaks[0].mY = RandomSigned(&kaze->mRandom, 0xc00);
         slot->mStreaks[0].mTravel = RandomBelow(&kaze->mRandom, 0x78) << 12;
@@ -1210,7 +1210,7 @@ void UpdateMapWeatherKaze(MapWeatherKaze *kaze) {
 static inline void SubtractSmokePosition(MapWeatherSmokeWhite *smoke, Vec3 *vector) {
     Vec3 position;
     position = smoke->mPosition;
-    SubtractFromVec(vector, &position);
+    SubtractFromVec(vector, position);
 }
 
 void AnimateMapWeatherKaze(MapWeatherKaze *kaze) {
@@ -1960,13 +1960,13 @@ MapWeatherSet::~MapWeatherSet() {
 }
 
 static inline void WriteZentaiTexCoord(s16 coordS, s16 coordT) {
-    reg_G3_TEXCOORD = (u16) coordS | (u16) coordT << 16;
+    reg_G3_TEXCOORD = PACK_HALFWORDS_S16(coordS, coordT);
 }
 static inline void WriteZentaiVtxXY(s16 x, s16 y) {
-    reg_G3_VTX_XY = (u16) x | (u16) y << 16;
+    reg_G3_VTX_XY = PACK_HALFWORDS_S16(x, y);
 }
 static inline void WriteZentaiVtx(s16 x, s16 y, s16 z) {
-    reg_G3_VTX_16 = (u16) x | (u16) y << 16;
+    reg_G3_VTX_16 = PACK_HALFWORDS_S16(x, y);
     reg_G3_VTX_16 = z;
 }
 void SetMapWeatherKomorebiLevel(MapWeatherLayers *view, s32 level) {

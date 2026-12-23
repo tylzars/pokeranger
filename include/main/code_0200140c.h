@@ -12,14 +12,14 @@ template <class T> T ExchangeWord(T *current, T *value) {
 
 class Unk020aef18E {
 public:
-    Unk020aef18E(void *a) {
-        HeapView *l = (HeapView *) a;
+    Unk020aef18E(HSN::HeapExpBase *a) {
+        HSN::HeapExpBase *l = a;
         mSavedHeap = ExchangeWord(&gHeapMgr->mCurrentHeap, &l);
     }
     ~Unk020aef18E() {
-        HeapView *k = mSavedHeap;
+        HSN::HeapExpBase *k = mSavedHeap;
         ExchangeWord(&gHeapMgr->mCurrentHeap, &k);
     }
 
-    /* 00 */ HeapView *mSavedHeap;
+    /* 00 */ HSN::HeapExpBase *mSavedHeap;
 };

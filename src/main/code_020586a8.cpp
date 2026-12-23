@@ -6,42 +6,42 @@
 
 #pragma thumb off
 
-s32 SetProbeMap(MapColl *probe, Map *map) {
-    probe->mMap = map;
-    return probe->mMap->mCollHeader != NULL;
+s32 SetProbeMap(MapColl &probe, Map *map) {
+    probe.mMap = map;
+    return probe.mMap->mCollHeader != NULL;
 }
 
-BOOL SetProbeCurrentMap(MapColl *probe) {
+BOOL SetProbeCurrentMap(MapColl &probe) {
     return SetProbeMap(probe, gMapMgr->mCurrentMap);
 }
 
-void NopMapCollProbe(MapColl *probe) {}
+void NopMapCollProbe(MapColl &probe) {}
 
-s32 IsProbePointFree(MapColl *probe, Vec3 *pos) {
+s32 IsProbePointFree(MapColl &probe, Vec3 *pos) {
     return IsProbeFreeAt(probe, pos, 0);
 }
 
-s32 IsProbeAreaFree(MapColl *probe, Vec3 *pos) {
-    return IsProbeFreeAt(probe, pos, probe->mRadius);
+s32 IsProbeAreaFree(MapColl &probe, Vec3 *pos) {
+    return IsProbeFreeAt(probe, pos, probe.mRadius);
 }
 
-MapCellAttr MaskCellAttr(MapColl *probe, MapCellAttr attr) {
+MapCellAttr MaskCellAttr(MapColl &probe, MapCellAttr attr) {
     MapCellAttr masked;
     s32 collision = attr.mCollision;
     if ((collision & 0x80000000) != 0) {
         collision = 0;
     }
-    masked.mCollision = collision & probe->mCollisionMask.mCollision;
-    masked.mTerrain = attr.mTerrain & probe->mCollisionMask.mTerrain;
+    masked.mCollision = collision & probe.mCollisionMask.mCollision;
+    masked.mTerrain = attr.mTerrain & probe.mCollisionMask.mTerrain;
     if (masked.mTerrain != 0) {
         masked.mCollision = masked.mCollision | 0x94;
     }
     return masked;
 }
 
-MapCellAttr GetMaskedCellAttr(MapColl *probe, s32 column, s32 row) {
+MapCellAttr GetMaskedCellAttr(MapColl &probe, s32 column, s32 row) {
     MapCellAttr none;
-    Map *map = probe->mMap;
+    Map *map = probe.mMap;
     if (map != NULL) {
         MapCollHeader *header = map->mCollHeader;
         MapCellAttr *attr;

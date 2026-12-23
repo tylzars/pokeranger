@@ -38,10 +38,10 @@ s32 IsPointInTrigger(MissionState *p0, AreaTrigger *trigger, Vec3 *origin, Vec3 
     c.y = origin->y;
     c.z = origin->z + (trigger->mCorners[3] << 9);
     g1 = c;
-    f1 = *SubtractFromVec(&g1, &e);
+    f1 = *SubtractFromVec(&g1, e);
     CopyVec(&a, &f1);
     i1 = *point;
-    h1 = *SubtractFromVec(&i1, &e);
+    h1 = *SubtractFromVec(&i1, e);
     CopyVec(&b, &h1);
     VEC_CrossProduct(&b, &a, &b);
     if (b.y < 0) {
@@ -51,10 +51,10 @@ s32 IsPointInTrigger(MissionState *p0, AreaTrigger *trigger, Vec3 *origin, Vec3 
     d.y = origin->y;
     d.z = origin->z + (trigger->mCorners[5] << 9);
     g2 = d;
-    f2 = *SubtractFromVec(&g2, &c);
+    f2 = *SubtractFromVec(&g2, c);
     CopyVec(&a, &f2);
     i2 = *point;
-    h2 = *SubtractFromVec(&i2, &c);
+    h2 = *SubtractFromVec(&i2, c);
     CopyVec(&b, &h2);
     VEC_CrossProduct(&b, &a, &b);
     if (b.y < 0) {
@@ -64,20 +64,20 @@ s32 IsPointInTrigger(MissionState *p0, AreaTrigger *trigger, Vec3 *origin, Vec3 
     c.y = origin->y;
     c.z = origin->z + (trigger->mCorners[7] << 9);
     g3 = c;
-    f3 = *SubtractFromVec(&g3, &d);
+    f3 = *SubtractFromVec(&g3, d);
     CopyVec(&a, &f3);
     i3 = *point;
-    h3 = *SubtractFromVec(&i3, &d);
+    h3 = *SubtractFromVec(&i3, d);
     CopyVec(&b, &h3);
     VEC_CrossProduct(&b, &a, &b);
     if (b.y < 0) {
         return FALSE;
     }
     g4 = e;
-    f4 = *SubtractFromVec(&g4, &c);
+    f4 = *SubtractFromVec(&g4, c);
     CopyVec(&a, &f4);
     i4 = *point;
-    h4 = *SubtractFromVec(&i4, &c);
+    h4 = *SubtractFromVec(&i4, c);
     CopyVec(&b, &h4);
     VEC_CrossProduct(&b, &a, &b);
     if (b.y < 0) {

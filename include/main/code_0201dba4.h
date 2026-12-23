@@ -47,7 +47,7 @@ extern "C" char SDK_OVERLAY_OV002_ID[];
 
 extern "C" char SDK_OVERLAY_OV000_ID[];
 
-struct Unk02003260A;
+class Character;
 struct SaveData;
 struct TrialParams;
 class Unk0210b404B;
@@ -99,6 +99,7 @@ typedef struct TrialData {
 class ModeBase {
 public:
     ModeBase();
+    s32 NopModeBaseIndexedMapChange();
     virtual s32 SetPlayerDragVisible(s32 b, u8 c);
     virtual s32 SetPlayerPriorityLimit(s32 b, s32 c);
     virtual void RequestMission(s32 b, s32 c);
@@ -129,7 +130,7 @@ public:
     virtual s32 GetTrialRemovedCount(s32 a);
     virtual s32 GetPlayerTrialTime(s32 a);
     virtual void NopModeBase(s32 a, s32 b);
-    virtual s32 StartTalk(s32 a, s32 b, Unk02003260A *c);
+    virtual s32 StartTalk(s32 a, s32 b, Character *c);
     virtual s32 AddMessagePair(s32 a, Pokemon *b, Pokemon *c);
     virtual s32 SetHelpMessage(s32 a, s32 b, Pokemon *c, Pokemon *d, Pokemon *e);
     virtual s32 SetHelpDoneScript(s32 a, s32 b);
@@ -202,7 +203,7 @@ public:
     virtual void SetMenuOpenMode(s32 a);
     virtual void SetTouchDragDisabled(u8 a);
     virtual void SetMessagesDisabled(u8 a);
-    virtual void SetMessageCharacter(Unk02003260A *a);
+    virtual void SetMessageCharacter(Character *a);
     virtual void SetHpGaugeEnabled(u8 a);
     virtual void SetHpGaugeShowNowRequested(u8 a);
     virtual void SetMenuSaveEnabled(u8 a);
@@ -210,8 +211,8 @@ public:
     virtual void AddHealAmount(s32 a, s32 b, u8 c);
     virtual BOOL IsHealDone(s32 a);
     virtual void SetRestartScript(s32 a);
-    virtual void StartScriptThread(s32 b, s32 c, Unk02003260A *d);
-    virtual void func_v112(s32 b, s32 c, Unk02003260A *d, u8 e);
+    virtual void StartScriptThread(s32 b, s32 c, Character *d);
+    virtual void func_v112(s32 b, s32 c, Character *d, u8 e);
     virtual s32 RequestMenu(s32 b, s32 c, s32 d, s32 e);
     virtual s32 GetReleaseCount(s32 b);
     virtual void RequestRecall(s32 b);
@@ -424,7 +425,7 @@ public:
     virtual s32 GetTrialRemovedCount(s32 a);
     virtual s32 GetPlayerTrialTime(s32 a);
     virtual void NopModeBase(s32 a, s32 b);
-    virtual s32 StartTalk(s32 a, s32 b, Unk02003260A *c);
+    virtual s32 StartTalk(s32 a, s32 b, Character *c);
     virtual s32 AddMessagePair(s32 a, Pokemon *b, Pokemon *c);
     virtual s32 SetHelpMessage(s32 a, s32 b, Pokemon *c, Pokemon *d, Pokemon *e);
     virtual s32 SetHelpDoneScript(s32 a, s32 b);
@@ -497,7 +498,7 @@ public:
     virtual void SetMenuOpenMode(s32 a);
     virtual void SetTouchDragDisabled(u8 a);
     virtual void SetMessagesDisabled(u8 a);
-    virtual void SetMessageCharacter(Unk02003260A *a);
+    virtual void SetMessageCharacter(Character *a);
     virtual void SetHpGaugeEnabled(u8 a);
     virtual void SetHpGaugeShowNowRequested(u8 a);
     virtual void SetMenuSaveEnabled(u8 a);
@@ -505,8 +506,8 @@ public:
     virtual void AddHealAmount(s32 a, s32 b, u8 c);
     virtual BOOL IsHealDone(s32 a);
     virtual void SetRestartScript(s32 a);
-    virtual void StartScriptThread(s32 b, s32 c, Unk02003260A *d);
-    virtual void func_v112(s32 b, s32 c, Unk02003260A *d, u8 e);
+    virtual void StartScriptThread(s32 b, s32 c, Character *d);
+    virtual void func_v112(s32 b, s32 c, Character *d, u8 e);
     virtual s32 RequestMenu(s32 b, s32 c, s32 d, s32 e);
     virtual s32 GetReleaseCount(s32 b);
     virtual void RequestRecall(s32 b);

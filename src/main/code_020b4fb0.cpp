@@ -10,7 +10,7 @@ u8 *FindDataFileEntry(DataFile *dataFile, const char *name, ...) {
         return NULL;
     }
     for (index = 0; index < dataFile->mEntryCount; index++) {
-        if (func_020d580c((const char *) dataFile->mNames + dataFile->mEntries[index].mNameOffset, name) == 0) {
+        if (func_020d580c(dataFile->mNames + dataFile->mEntries[index].mNameOffset, name) == 0) {
             return dataFile->mData + dataFile->mEntries[index].mOffset;
         }
     }

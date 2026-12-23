@@ -130,14 +130,14 @@ template <class T> inline HSN::ObjLink<T>::~ObjLink() {
     func_v8();
 }
 
-HSN::ObjLink<Pokemon> *gLastPokemonLink;
 s32 gPokemonLinkCount;
 HSN::ObjLink<Pokemon> *gFirstPokemonLink;
+HSN::ObjLink<Pokemon> *gLastPokemonLink;
 
 #pragma thumb on
 
-static char gFlyObjDescName[] = "flyObjDesc";
 static char gRunObjDescName[] = "runObjDesc";
+static char gFlyObjDescName[] = "flyObjDesc";
 static char gWalkObjDescName[] = "walkObjDesc";
 static char gHoverObjDescName[] = "hoverObjDesc";
 static char gPokemonStandObjDescName[] = "standObjDesc";
@@ -366,7 +366,7 @@ Pokemon::Pokemon(PokemonSpawnParams *spawn, Map *map)
         }
     }
     self->SetPosition(&position);
-    SetBillboardPosition(&(Billboard &) *self, &position);
+    SetBillboardPosition(*self, position);
     self->mSpawnHeading = spawn->mHeading;
     self->mHomePosition.x = position.x;
     self->mHomePosition.y = position.y;
@@ -416,7 +416,7 @@ Pokemon::Pokemon(PokemonSpawnParams *spawn, Map *map)
     self->mTurnPerFrame = 0x860;
     self->SetHeading(spawn->mHeading);
     SetCharacterObjDesc(self, 0);
-    SetTouchListed(&(TPTarget &) *self, 1);
+    SetTouchListed(*self, 1);
     self->mTouchPriority = 4;
     ((TPTarget &) *self).func_v2((s32) self);
     self->SetTouchable(1);
@@ -507,12 +507,12 @@ void SetPokemonSpecies(Pokemon *pokemon, s32 species) {
     if (pokemon->mSpecies <= 0 && pokemon->mSpecies >= 236) {
         pokemon->mSpecies = 19;
     }
-    const void *filePath = gPokemonDataTable->mEntries[pokemon->GetCharacterId()].mDataFilePath;
+    const char *filePath = gPokemonDataTable->mEntries[pokemon->GetCharacterId()].mDataFilePath;
     ObjDescEntry **animSlots = pokemon->GetObjDescs();
     Billboard *billboard = pokemon;
     LoadBillboardObjDescs((CachedDataFileRef *) &pokemon->mUnk_45c, billboard, filePath, gPokemonObjDescNames, 16,
                           animSlots, 1);
-    pokemon->mRecord = (PokemonRecord *) gPokemonDataTable->mEntries[pokemon->GetCharacterId()].mRecord;
+    pokemon->mRecord = gPokemonDataTable->mEntries[pokemon->GetCharacterId()].mRecord;
     SetShadowSize(&pokemon->mShadow, (pokemon->mRecord->mDrawParams->mShadowSize << 9) / 2);
     pokemon->mBodyRadius = pokemon->mRecord->mBodyRadius << 9;
     pokemon->mBaseFallAccel = ComputeFallAccel(pokemon, pokemon->mRecord->mFallAccelFactor);
@@ -585,7 +585,8 @@ void SetPokemonSpecies(Pokemon *pokemon, s32 species) {
         }
     }
     SetCharacterObjDesc(pokemon, pokemon->mAnimation);
-    ResetBillboardAnim((Billboard *) ((u8 *) pokemon + 8));
+    Billboard &base = *pokemon;
+    ResetBillboardAnim(&base);
     pokemon->mFacing = 0;
     pokemon->FaceHeading();
 }
@@ -616,7 +617,7 @@ void DrawPokemon(Pokemon *pokemon) {
     blue *= (color & 0x7c00) >> 10;
     scaledGreen = GetDivideQuotient();
     s32 scaledBlue = FX_DivS32(blue, 31);
-    SetBillboardColor((u8 *) pokemon + 8, (u16) ((scaledBlue << 10) | (scaledRed | (scaledGreen << 5))));
+    SetBillboardColor(*pokemon, (u16) ((scaledBlue << 10) | (scaledRed | (scaledGreen << 5))));
     pokemon->mPaletteBlend.mWhiteWeights = pokemon->mUnk_40c;
     pokemon->mDrawFlags |= 0x100;
     u8 t = pokemon->mTintAlpha;
@@ -626,11 +627,11 @@ void DrawPokemon(Pokemon *pokemon) {
     if (pokemon->mToonShaded != 0) {
         reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcffd) | 2;
         G3X_SetToonTable(GetToonTable());
-        SetZSortPolygonAttr((ZSort *) ((u8 *) pokemon + 8), 0, 2, 3, 16, pokemon->mAlpha, 0);
+        SetZSortPolygonAttr(*pokemon, 0, 2, 3, 16, pokemon->mAlpha, 0);
     } else {
-        SetZSortPolygonAttr((ZSort *) ((u8 *) pokemon + 8), 0, 0, 3, 16, pokemon->mAlpha, 0);
+        SetZSortPolygonAttr(*pokemon, 0, 0, 3, 16, pokemon->mAlpha, 0);
     }
-    DrawOrAddZSort((u8 *) pokemon + 8, pokemon->vfunc_08()->z, 3);
+    DrawOrAddZSort(*pokemon, pokemon->vfunc_08()->z, 3);
 }
 
 void DrawPokemonTrailImage(Pokemon *pokemon, s32 framesAgo, s32 alpha) {
@@ -648,9 +649,9 @@ void DrawPokemonTrailImage(Pokemon *pokemon, s32 framesAgo, s32 alpha) {
     }
     Vec3 pastPosition = pokemon->mPositionHistory[historyIndex];
     Vec3 position = *pokemon->vfunc_08();
-    SetBillboardPosition((u8 *) pokemon + 8, &pastPosition);
-    ((Billboard *) ((u8 *) pokemon + 8))->Billboard::Draw();
-    SetBillboardPosition((u8 *) pokemon + 8, &position);
+    SetBillboardPosition(*pokemon, pastPosition);
+    pokemon->Billboard::Draw();
+    SetBillboardPosition(*pokemon, position);
 }
 
 #pragma thumb off

@@ -2,9 +2,9 @@
 
 #include "types.h"
 
-struct Unk02003260A;
+class Character;
 struct StreamSound;
-class UnkStruct_0204774c;
+class Map;
 struct Trial;
 #define ACTION_SUCCEED 9
 #define ACTION_FAIL 10
@@ -29,9 +29,9 @@ StreamSound *InitStreamSound(StreamSound *stream);
 void StopSharedStream(void *owner, s32 fadeFrames);
 s32 IsSharedStreamPlaying(void *owner);
 void PlaySharedStream(void *owner, s32 number, s32 isStreamNo);
-UnkStruct_0204774c *GetTrialMap(Trial *trial);
+Map *GetTrialMap(Trial *trial);
 void UpdateHpRecovery(Trial *trial);
-void AddRemovedRecord(Trial *trial, Unk02003260A *character, u8 flag);
+void AddRemovedRecord(Trial *trial, Pokemon *character, u8 flag);
 void ClearRemovedRecords(Trial *trial);
 void RemoveInactiveCharacters(Trial *trial);
 void DrawTrialArrow(Trial *trial);
@@ -40,7 +40,7 @@ u8 UpdateQuitPrompt(Trial *trial);
 s32 UpdateTrialEnd(Trial *trial);
 void StartTrialFailure(Trial *trial);
 void StartTrialSuccess(Trial *trial);
-s32 func_020a693c(Trial *trial);
+void func_020a693c(Trial *trial);
 s32 func_020a6954(Trial *trial, Pokemon *b);
 s32 GetTrialTime(Trial *trial);
 u8 IsTrialTimed(Trial *trial);

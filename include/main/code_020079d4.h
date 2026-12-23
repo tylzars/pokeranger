@@ -5,9 +5,9 @@
 #include "main/code_01ff8000.h"
 #include "main/code_02008c90.h"
 
-void DrawMapCharacterShadows(CharacterHandle *list);
-void DrawMapCharacters(CharacterHandle *list);
-void AnimateMapCharacters(CharacterHandle *list);
-void UpdateMapCharactersAfterMove(CharacterHandle *list);
-void MoveMapCharacters(CharacterHandle *list);
-void UpdateMapCharacters(CharacterHandle *list);
+void DrawMapCharacterShadows(Unk020519ccK *list);
+void DrawMapCharacters(Unk020519ccK *list);
+void AnimateMapCharacters(Unk020519ccK *list);
+void UpdateMapCharactersAfterMove(Unk020519ccK *list);
+void MoveMapCharacters(Unk020519ccK *list);
+void UpdateMapCharacters(Unk020519ccK *list);

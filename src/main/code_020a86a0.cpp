@@ -17,7 +17,7 @@
 TrialCommand *ExecTrialCommand(Trial *trial, TrialCommand *command) {
     s32 value;
     s32 slot;
-    UnkStruct_0204774c *map;
+    Map *map;
     InputMgr *input;
     Unk02001af4 *keys;
     Unk02001af4 *onKeys;
@@ -89,16 +89,16 @@ TrialCommand *ExecTrialCommand(Trial *trial, TrialCommand *command) {
             if (command->mVariant == 16) {
                 trial->mUseTimer = TRUE;
                 trial->mUnk_2ec = 0;
-                trial->mMap->func_v31(command->mArg1 * 60);
-                trial->mMap->func_v27(0);
+                trial->mMap->SetTimeLimit(command->mArg1 * 60);
+                trial->mMap->SetTimeCountsUp(0);
             } else if (command->mVariant == 17) {
                 trial->mUseTimer = FALSE;
                 trial->mUnk_2ec = 0;
             } else if (command->mVariant == 62) {
                 trial->mUseTimer = FALSE;
                 trial->mUnk_2ec = 1;
-                trial->mMap->func_v31(command->mArg1 * 60);
-                trial->mMap->func_v27(1);
+                trial->mMap->SetTimeLimit(command->mArg1 * 60);
+                trial->mMap->SetTimeCountsUp(1);
             }
             command++;
             break;
@@ -134,15 +134,15 @@ TrialCommand *ExecTrialCommand(Trial *trial, TrialCommand *command) {
                 if (command->mVariant == 22) {
                     ShowMessageWithArgs(6, command->mArg1, 0, 0, 0, 0);
                     map = trial->mMap;
-                    map->mUnk_1a1c = 3;
-                    map->mUnk_1a20 = 30;
+                    map->mFgmFadeState = 3;
+                    map->mFgmFadeTimer = 30;
                     gModeMgr->vfunc_43(trial->mPlayerIndex, 0);
                     gModeMgr->vfunc_44(trial->mPlayerIndex, 0);
                 } else if (command->mVariant == 23) {
                     CloseMessageWindow(6);
                     map = trial->mMap;
-                    map->mUnk_1a1c = 1;
-                    map->mUnk_1a20 = 30;
+                    map->mFgmFadeState = 1;
+                    map->mFgmFadeTimer = 30;
                     gModeMgr->vfunc_43(trial->mPlayerIndex, 1);
                     gModeMgr->vfunc_44(trial->mPlayerIndex, 1);
                 }
@@ -226,18 +226,18 @@ TrialCommand *ExecTrialCommand(Trial *trial, TrialCommand *command) {
 
         case 31:
             if (command->mVariant == 16) {
-                trial->mMap->func_v72(0);
+                trial->mMap->SetPickMessageHidden(0);
             } else if (command->mVariant == 17) {
-                trial->mMap->func_v72(1);
+                trial->mMap->SetPickMessageHidden(1);
             }
             command++;
             break;
 
         case 32:
             if (command->mVariant == 16) {
-                trial->mMap->func_v76(1);
+                trial->mMap->SetLineTypeTimerEnabled(1);
             } else if (command->mVariant == 17) {
-                trial->mMap->func_v76(0);
+                trial->mMap->SetLineTypeTimerEnabled(0);
             }
             command++;
             break;

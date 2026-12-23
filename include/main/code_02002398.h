@@ -11,7 +11,7 @@
 #include "main/code_0206a318.h"
 
 struct PaletteAnim;
-struct Unk02003260A;
+class Character;
 class Control;
 struct ScriptThread;
 struct ObjDescEntry;
@@ -29,7 +29,7 @@ inline MapColl::MapColl(s32 a) {
     mDisabled = 0;
     mMap = 0;
     mUnroundedRadius = a;
-    mRadius = AdjustProbeRadius(this, a);
+    mRadius = AdjustProbeRadius(*this, a);
     mCollisionMask.mCollision = 6;
     mCollisionMask.mTerrain = 0;
     mHit = 0;
@@ -65,8 +65,8 @@ public:
     virtual s32 TryStartTalkOrScript(s32 a);
     virtual u32 GetWazaKind();
     virtual s32 GetWazaLevel();
-    virtual s32 func_02002308();
-    virtual s32 func_0200230c(s32 a, s32 b);
+    virtual s32 func_02002308(Character *a, s32 b);
+    virtual s32 func_0200230c();
     virtual s32 func_02002310();
     virtual s32 func_02002314();
     virtual s32 IsTriggeredByPlayer();
@@ -77,7 +77,7 @@ public:
     virtual s32 func_0200232c();
     virtual s32 func_02002330();
     virtual s32 func_02002334();
-    virtual s32 func_02002338(s32 a, s32 b);
+    virtual s32 func_02002338(Character *a);
     virtual s32 GetReactionValue(s32 a);
     virtual u32 GetLineType();
     virtual s32 GetLineTypeValue();
@@ -85,7 +85,7 @@ public:
     virtual s32 IsCaptured();
     int func_020043d8();
     virtual s32 IsPointInView(Vec3 *a, s32 b);
-    virtual void func_02002350();
+    virtual void func_02002350(Vec3 *a, s32 *b);
     virtual Vec3 GetReactionPoint(s32 a);
     virtual Vec3 GetReactionPointOffset(s32 a);
     virtual s32 func_02002394();
@@ -96,7 +96,7 @@ public:
     virtual s32 func_020023c4();
     virtual void SetAnimUpdatesEnabled(s32 a);
     virtual void SetHelpDoneScriptId(s32 a);
-    virtual s32 GetHelpDoneScriptId(s32 a, s32 b, s32 c);
+    virtual s32 GetHelpDoneScriptId();
     virtual ObjDescEntry **GetObjDescs();
     virtual void func_02002400();
     virtual void func_02002404();
@@ -104,13 +104,13 @@ public:
     virtual s32 GetMapIconKind();
     virtual s32 HasMapIcon();
     virtual s32 func_02002410();
-    virtual void func_02002414(s32 a, s32 b, s32 c);
-    virtual s32 func_02002418(s32 a, s32 b, s32 c);
-    virtual void func_0200241c(s32 a, s32 b);
-    virtual void func_02002420(s32 a, s32 b, s32 c);
+    virtual void func_02002414(Vec3 *a, s32 b);
+    virtual s32 func_02002418();
+    virtual void func_0200241c();
+    virtual void func_02002420();
     virtual void func_02002424();
-    virtual void func_02002428();
-    virtual void func_0200242c();
+    virtual void func_02002428(Character *a);
+    virtual void func_0200242c(Character *a, Vec3 *b);
     virtual void UpdateMoveInput();
     virtual void func_v63(s32 a, s32 b);
     virtual void UpdateCollisionPosition();
@@ -131,15 +131,15 @@ public:
     virtual Vec3 *GetShapeVelocity();
     virtual void func_v2(CollCommon *a);
     virtual void ApplyHitArea(HitArea *a);
-    virtual void func_020024b0();
-    virtual s32 func_020024b4(s32 a);
-    virtual s32 StopAndEnterState11(s32 a, s32 b);
+    virtual void func_020024b0(HitArea *a, Character *b);
+    virtual s32 func_020024b4(Character *a);
+    virtual s32 StopAndEnterState11();
     virtual s32 RequestSpawnMapChange(s32 a);
     virtual s32 HoldInState13();
     virtual s32 StopAndEnterState14();
     virtual s32 EndStateHoldAndRemove(Character *a);
     virtual s32 EndStateHold(Character *a);
-    virtual s32 func_020024d0(s32 a);
+    virtual s32 func_020024d0(Character *a);
     virtual s32 StopAndEnterState17();
     virtual s32 StartLaunchToward(Vec3 *a);
     virtual s32 func_020024dc();
@@ -151,12 +151,14 @@ public:
     virtual Vec3 GetCellRectCorner(s32 a);
     virtual s32 IsBusy();
     void ClearPaletteAnim();
+    void SetDamageFlash(s32 b);
+    s32 func_020051a8();
 
     /* 370 */ Vec3 mCollisionPush;
-    /* 37c */ Unk02003260A *mMgrNext;
-    /* 380 */ Unk02003260A *mMgrPrev;
+    /* 37c */ Character *mMgrNext;
+    /* 380 */ Character *mMgrPrev;
     /* 384 */ Vec3 mPos;
-    /* 390 */ Vec3 mUnk_390;
+    /* 390 */ Vec3 mPrevPos;
     /* 39c */ Vec3 mCollisionPos;
     /* 3a8 */ s32 mBodyOffsetX;
     /* 3ac */ s32 mBodyOffsetY;
@@ -203,7 +205,7 @@ public:
     /* 45c */ s32 mUnk_45c;
     /* 460 */ u8 mUnk_460[0x4];
     /* 464 */ Control *mControl;
-    /* 468 */ Unk02003260A *mScriptControl;
+    /* 468 */ Control *mScriptControl;
     /* 46c */ s32 mTalkScriptId;
     /* 470 */ s32 mTalkMessageId;
     /* 474 */ ScriptThread *mScriptThread;

@@ -25,7 +25,7 @@ struct Yakumono;
 struct MapObjectSpawnParams;
 
 struct YakumonoDrawDesc {
-    /* 00 */ void *mFileName;
+    /* 00 */ const char *mFileName;
     /* 04 */ u16 mScalePercent;
     /* 06 */ s16 mAngleDegrees;
     /* 08 */ s16 mOffsetX;
@@ -131,13 +131,6 @@ struct YakumonoEffect : Unk0206a318C {
     }
 
     /* 08 */ s32 mEffectId;
-};
-
-struct Unk02092d04D : public ColorFade {
-    Unk02092d04D() {
-        ConstructColorFade(this);
-    }
-    ~Unk02092d04D() {}
 };
 
 struct YakumonoCommandRunner {

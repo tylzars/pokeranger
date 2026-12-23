@@ -28,7 +28,7 @@
 #include "main/code_02057214.h"
 #include "main/code_020b44a0.h"
 
-Unk020f18b4 *gMissionData;
+MissionData *gMissionData;
 
 BOOL AreTriggerConditionsMet(void *missionState, AreaTrigger *trigger) {
     if (CheckCondition(missionState, &trigger->mFirstCondition) &&
@@ -52,7 +52,7 @@ s32 CheckMoveTriggers(MissionState *missionState, s32 playerIndex, Map *map, Vec
     if (missionState->mMoveEventId > 0) {
         offset = missionState->mMoveStartPosition;
         position = *newPos;
-        SubtractFromVec(&offset, &position);
+        SubtractFromVec(&offset, position);
         if (missionState->mMoveEventDistance == 0) {
             if (oldPos->x != newPos->x || oldPos->z != newPos->z) {
                 if (fire != 0) {
@@ -225,7 +225,7 @@ void ClearMissionVariables(MissionData *missionData) {
         missionData->mVariables[i] = 0;
     }
     for (i = 0; i < 32; i++) {
-        missionData->mPlayerVariables[i] = 0;
+        missionData->mPlayerVariables[0][i] = 0;
     }
 }
 
@@ -235,7 +235,7 @@ void CopyMissionVariablesFromSaveData(MissionData *missionData, SaveData *save) 
         missionData->mVariables[i] = save->mMissionState.mVariables[i];
     }
     for (i = 0; i < 32; i++) {
-        missionData->mPlayerVariables[i] = save->mMissionState.mPlayerVariables[i];
+        missionData->mPlayerVariables[0][i] = save->mMissionState.mPlayerVariables[i];
     }
 }
 
@@ -266,7 +266,7 @@ MissionData *InitMissionData(MissionData *missionData) {
     missionData->mScriptDataSize = 0;
     missionData->mParamDataSize = 0;
     missionData->mUnk_160 = 0;
-    gMissionData = (Unk020f18b4 *) missionData;
+    gMissionData = missionData;
     InitFile(&f);
     if (OpenCompressibleFile(&f, "scenario/scenario_csv.dat") != 0) {
         missionData->mScenarioFile = (u8 *) AllocBlock(func_0201b944_inline2(&f, 1));
@@ -276,7 +276,7 @@ MissionData *InitMissionData(MissionData *missionData) {
         bytes = missionData->mScenarioFile;
         ClearDataFile(&g);
         LoadDataFileData(&g, bytes, size);
-        missionData->mScenarioList = FindDataFileEntry(&g, "scenariolist");
+        missionData->mScenarioList = (ScenarioListEntry *) FindDataFileEntry(&g, "scenariolist");
         maximum = (u32 *) FindDataFileEntry(&g, "max");
         if (maximum != 0) {
             missionData->mMissionMax = *maximum - 0x1000;

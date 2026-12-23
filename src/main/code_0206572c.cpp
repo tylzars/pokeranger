@@ -4,7 +4,7 @@
 #pragma thumb off
 
 HitArea *InitHitArea(HitArea *area) {
-    InitCollisionShape((CollisionShape *) area);
+    InitCollisionShape(area);
     area->mOwner.mCharacter = NULL;
     area->mEffect = NULL;
     area->mPrev = NULL;

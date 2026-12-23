@@ -14,9 +14,8 @@ s32 RecordTrailPoint(SegmentChain *chain, Vec3 *position) {
     }
     Vec3 delta;
     VEC_Subtract(position, GetTrailPoint(chain, 0), &delta);
-    s32 length = FX_Sqrt(
-        ((s32) (((s64) delta.z * delta.z + 0x800) >> 12)) +
-        (((s32) (((s64) delta.x * delta.x + 0x800) >> 12)) + ((s32) (((s64) delta.y * delta.y + 0x800) >> 12))));
+    s32 length = FX_Sqrt(MUL_FIXED12_ROUNDED(delta.z, delta.z) +
+                         (MUL_FIXED12_ROUNDED(delta.x, delta.x) + MUL_FIXED12_ROUNDED(delta.y, delta.y)));
     if (length > 0x800) {
         PushTrailPoint(chain, position);
         length -= 0x800;
@@ -34,9 +33,8 @@ void ExtendTrailTo(SegmentChain *chain, Vec3 *goal) {
     Vec3 step;
     Vec3 point = *GetTrailPoint(chain, 0);
     VEC_Subtract(goal, &point, &step);
-    s32 length =
-        FX_Sqrt(((s32) (((s64) step.z * step.z + 0x800) >> 12)) +
-                (((s32) (((s64) step.x * step.x + 0x800) >> 12)) + ((s32) (((s64) step.y * step.y + 0x800) >> 12))));
+    s32 length = FX_Sqrt(MUL_FIXED12_ROUNDED(step.z, step.z) +
+                         (MUL_FIXED12_ROUNDED(step.x, step.x) + MUL_FIXED12_ROUNDED(step.y, step.y)));
     if (length != 0 && length != 0) {
         u32 stepCount = length / 0x800;
         u32 i;

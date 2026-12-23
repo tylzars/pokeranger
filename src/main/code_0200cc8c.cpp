@@ -33,7 +33,7 @@ void SetScaledPlayerVec(Vec3 *dest, Vec3 *source, s32 scale) {
 
 // dest = from - amount; from is changed as well.
 void SetPlayerVecDifference(Vec3 *dest, Vec3 *from, Vec3 *amount) {
-    *dest = *SubtractFromVec(from, amount);
+    *dest = *SubtractFromVec(from, *amount);
 }
 
 s32 GetPlayerVecLength(Vec3 *vector) {

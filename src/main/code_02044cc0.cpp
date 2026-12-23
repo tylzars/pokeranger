@@ -42,9 +42,9 @@ void UpdateSegmentHitAreas(SegmentChain *chain) {
                     }
                 }
                 area->mStrength = strength;
-                area->mPosX = position.x;
-                area->mPosY = position.y;
-                area->mPosZ = position.z;
+                area->mPos.x = position.x;
+                area->mPos.y = position.y;
+                area->mPos.z = position.z;
                 area->mFlags |= 1;
                 area->mKindBits = chain->mHitTypeBits;
                 area->mTargetMask = chain->mHitTargetMask;

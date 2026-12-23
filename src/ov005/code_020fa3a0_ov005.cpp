@@ -125,7 +125,7 @@ inline Billboard::Billboard(ObjDescEntry *b) {
     InitPaletteBlend(&mPaletteBlend);
     InitAnimPlayer(&mAnim);
     InitBillboard(this);
-    SetBillboardDataAndRestart(this, b);
+    SetBillboardDataAndRestart(*this, b);
 }
 
 inline NameselectPlayerS::SubEffect::SubEffect(ObjDescEntry *a) : Billboard(a) {}
@@ -144,7 +144,7 @@ NameselectPlayer::NameselectPlayer(u8 a) : mFile(NULL) {
     ReadFileData(&f, mFile, 0);
     DC_FlushRange(mFile, GetFileDataSize(&f));
     LoadDataFileData(&u, mFile, GetFileDataSize(&f));
-    SetBillboardDataAndRestart(this, (ObjDescEntry *) FindDataFileEntry(&u, "standObjDesc"));
+    SetBillboardDataAndRestart(*this, (ObjDescEntry *) FindDataFileEntry(&u, "standObjDesc"));
     if (IsNameselectFileOpen(&f) != 0) {
         FS_CloseFile(&f);
     }
@@ -232,7 +232,7 @@ void DrawNameselectPlayerS(NameselectPlayerS *player) {
 void SetNameselectPlayerSDesc(NameselectPlayerS *player, s32 descIndex) {
     NameselectPlayerS::SubEffect *effect;
     player->mDescIndex = descIndex;
-    SetBillboardDataAndRestart(player, player->mDescs[player->mDescIndex]);
+    SetBillboardDataAndRestart(*player, player->mDescs[player->mDescIndex]);
     if (descIndex == NAMESELECT_PLAYER_DESC_POSE) {
         if (player->mPlayerKind == 0) {
             player->mFgmTimer = 150;
@@ -242,7 +242,7 @@ void SetNameselectPlayerSDesc(NameselectPlayerS *player, s32 descIndex) {
         if (player->mDescs[NAMESELECT_PLAYER_DESC_POSE_KO] != NULL) {
             effect = new NameselectPlayerS::SubEffect(player->mDescs[NAMESELECT_PLAYER_DESC_POSE_KO]);
             player->mEffect = effect;
-            SetBillboardPosition(player->mEffect, player->vfunc_08());
+            SetBillboardPosition(*player->mEffect, *player->vfunc_08());
         }
     }
 }
@@ -458,7 +458,7 @@ void DrawNameselectSetString(NameselectSetString *keys) {
 NameselectSetString::NameselectCursor::NameselectCursor(ObjDescEntry *b) {
     mAnimId = 0;
     mAlpha = 15;
-    SetBillboardDataAndRestart(this, b);
+    SetBillboardDataAndRestart(*this, b);
     SetAnim(&mAnim, mData, mAnimId);
     mDrawFlags |= 1;
 }
@@ -476,8 +476,8 @@ void NameselectSetString::NameselectCursor::Update() {
 
 void NameselectSetString::NameselectCursor::DrawWithAlpha() {
     if (mAlpha != 0) {
-        SetZSortPolygonAttr(this, 0, 0, 3, 21, mAlpha, 0);
-        DrawOrAddZSort(this, vfunc_08()->z, 3);
+        SetZSortPolygonAttr(*this, 0, 0, 3, 21, mAlpha, 0);
+        DrawOrAddZSort(*this, vfunc_08()->z, 3);
     }
 }
 
@@ -492,7 +492,7 @@ void NameselectSetString::NameselectCursor::Place(s8 animId, s32 x, s32 y, s32 z
         mDrawFlags &= ~1;
     }
     SetVec(&position, (x - 128) << 5, (y - 96) << 5, z);
-    SetBillboardPosition(this, &position);
+    SetBillboardPosition(*this, position);
 }
 
 void ModeNameselectVBlank() {
@@ -643,12 +643,12 @@ ModeNameselect::~ModeNameselect() {
 }
 
 FactoryBase *ModeNameselect::UpdateMode() {
-    HeapView *volatile previousHeap;
-    HeapView *heap;
-    HeapView *restoredHeap;
+    HSN::HeapExpBase *volatile previousHeap;
+    HSN::HeapExpBase *heap;
+    HSN::HeapExpBase *restoredHeap;
     s32 menuId;
     UpdateMessageWindows(&mMessageWindowMgr);
-    heap = (HeapView *) &mHeap;
+    heap = &mHeap;
     previousHeap = ExchangeWord(&gHeapMgr->mCurrentHeap, &heap);
     menuId = mMenu->func_v2();
     restoredHeap = previousHeap;
@@ -942,7 +942,7 @@ MenuNameselectInput::MenuNameselectInput(const Unk020737c8D &a)
     SetVec(&y, -0x800, 0x400, 0x400);
     mPlayer = new NameselectPlayerS(gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mPlayerKind);
     mPlayer->mDrawFlags &= ~1;
-    SetBillboardPosition(mPlayer, &y);
+    SetBillboardPosition(*mPlayer, y);
     mPlayer->mAnim.mFlags &= ~ANIM_FLAG_PAUSED;
     SetNameselectPlayerSDesc(mPlayer, NAMESELECT_PLAYER_DESC_STAND);
     FadeInMainScreen(this, 10);
@@ -1144,7 +1144,7 @@ MenuNameselectConfirm::MenuNameselectConfirm(const Unk020737c8D &a)
     CopyVec(&mCamera.mLookAt, &x);
     mPlayer = new NameselectPlayer(gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mPlayerKind);
     SetVec(&y, 0, -0x3e0, 0x400);
-    SetBillboardPosition(mPlayer, &y);
+    SetBillboardPosition(*mPlayer, y);
     FadeInMainScreen(this, 10);
 }
 

@@ -1,8 +1,11 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_020a5584.h"
+#include "main/code_0205dbd4.h"
 
-struct Unk02003260A;
+class Pokemon;
+class Character;
 struct PokemonMemberRecord;
 struct PlayerMemberRecord;
 struct Party;
@@ -10,25 +13,25 @@ struct PokemonDataEntry;
 
 class Map;
 
-void MoveMemberToIndex(Party *party, Unk02003260A *character, s32 targetIndex);
-void RemoveMemberCharacter(Party *party, Unk02003260A *character);
+void MoveMemberToIndex(Party *party, Character *character, s32 targetIndex);
+void RemoveMemberCharacter(Party *party, Character *character);
 void RemoveMemberAt(Party *party, u32 index);
-s32 AddPlayerCharacter(Party *party, Unk02003260A *character, s32 index);
+s32 AddPlayerCharacter(Party *party, Character *character, s32 index);
 s32 InsertPokemonMember(Party *party, PokemonMemberRecord *source, u16 tag, s32 index);
 s32 CountRemovableMembers(Party *party);
-void SetCharacterRemovable(Party *party, Unk02003260A *character, s32 enabled);
+void SetCharacterRemovable(Party *party, Character *character, s32 enabled);
 void SetMemberRemovable(Party *party, s32 index, s32 removable);
-s32 IsRemovableCharacter(Party *party, Unk02003260A *character);
+s32 IsRemovableCharacter(Party *party, Character *character);
 s32 IsRemovableMember(Party *party, u32 index);
-s32 GetPokemonSpeciesId(Unk02003260A *pokemon);
+s32 GetPokemonSpeciesId(Pokemon *pokemon);
 s32 CountPokemonTowardLimit(Party *party);
 s32 CountPokemonMembers(Party *party);
 s32 GetPokemonMemberLimit(Party *party);
 
-struct Unk020f398cC;
+struct PokemonRecord;
 
 typedef struct PokemonDataTable {
-    Unk020f398cC *GetPokemonRecord(s32 b);
+    PokemonRecord *GetPokemonRecord(s32 b);
     /* 00 */ PokemonDataEntry *mEntries;
     /* 04 */ void *mPokemonCsv;
     /* 08 */ u8 *mTypeLines;
@@ -37,7 +40,7 @@ typedef struct PokemonDataTable {
 
 extern PokemonDataTable *gPokemonDataTable;
 
-class UnkStruct_02007bc4;
+class Player;
 
 // mKind values of a party member
 #define PARTY_MEMBER_POKEMON 1
@@ -128,7 +131,7 @@ union MemberRecord {
 };
 
 struct PartyCharacterHandle {
-    /* 0x00 */ UnkStruct_02007bc4 *mObject;
+    /* 0x00 */ Player *mObject;
     /* 0x04 */ u32 mSerial;
 };
 
@@ -211,22 +214,22 @@ s32 FindPartnerIndex(Party *party);
 
 void ClampStillFrames(Party *party);
 
-s32 FindMemberIndex(Party *party, Unk02003260A *character);
+s32 FindMemberIndex(Party *party, Character *character);
 
-UnkStruct_02007bc4 *GetPlayerCharacter(Party *party);
-UnkStruct_02007bc4 *GetMemberCharacter(Party *party, u32 index);
+Player *GetPlayerCharacter(Party *party);
+Player *GetMemberCharacter(Party *party, u32 index);
 
 #include "main/code_02040018.h"
 
 void ReleasePartyCharacter(Party *party, u32 index);
-Unk02003260A *SpawnPartyCharacter(Party *party, s32 index, Map *map);
+Character *SpawnPartyCharacter(Party *party, s32 index, Map *map);
 void SetPartyPosition(Party *party, Vec3 *position, s32 angle);
 void ReturnRecalledMember(PartyMember *member, Vec3 *position);
 void RecallMember(PartyMember *member);
 void ReleaseMemberCharacter(PartyMember *member);
 void SaveMemberState(PartyMember *member);
 void NopPartyMember(PartyMember *member);
-UnkStruct_02007bc4 *SpawnMemberCharacter(PartyMember *member, Map *map);
+Player *SpawnMemberCharacter(PartyMember *member, Map *map);
 
 #include "main/code_02003260.h"
 
@@ -547,6 +550,19 @@ struct StoredScriptFields {
         u32 mUnk_raw[0xb];
         struct {
             /* 0x00 */ u8 mIsWritten;
+            /* 0x01 */ u8 pad_01[0x3];
+            /* 0x04 */ s32 mIdleScriptTimer;
+            /* 0x08 */ s32 mIdleScriptDelay;
+            /* 0x0c */ s32 mIdleScriptId;
+            /* 0x10 */ u8 mCancelsIdleScript;
+            /* 0x11 */ u8 pad_11[0x3];
+            /* 0x14 */ s32 mDelayedScriptTimer;
+            /* 0x18 */ s32 mDelayedScriptId;
+            /* 0x1c */ u8 mKeepsCaptureEndScript;
+            /* 0x1d */ u8 pad_1d[0x3];
+            /* 0x20 */ s32 mCaptureEndScriptId;
+            /* 0x24 */ s32 mCaptureBlockScriptId;
+            /* 0x28 */ s32 mHelpDoneScriptId;
         };
     };
 };
@@ -599,11 +615,36 @@ struct StoredMapObjectRecords {
     };
 };
 
+struct StoredMapCharacter {
+    /* 00 */ s32 mSpawnId;
+    /* 04 */ s32 mCharacterId;
+    /* 08 */ Vec3 mPosition;
+    /* 14 */ s32 mHeading;
+    /* 18 */ u16 mKind;
+    /* 1a */ u16 mSpawnCharacterId;
+    /* 1c */ u32 mCharacterFlags;
+    /* 20 */ s32 mTalkMessageId;
+    /* 24 */ s32 mTalkScriptId;
+    /* 28 */ s32 mScriptId;
+    /* 2c */ Unk020067acC mScriptControlState;
+    /* 3c */ StatusValues mKindValue;
+};
+
 struct StoredMapState {
     union {
         u32 mUnk_raw[0x4a3];
         struct {
             /* 0x0000 */ u8 mIsWritten;
+            /* 0x0001 */ u8 mUnk_0001;
+            /* 0x0002 */ u8 pad_0002[0x2];
+            /* 0x0004 */ s32 mUnk_0004;
+            /* 0x0008 */ s32 mUnk_0008;
+            /* 0x000c */ u16 mUnk_000c;
+            /* 0x000e */ u8 pad_000e[0x2];
+            /* 0x0010 */ s32 mUnk_0010;
+            /* 0x0014 */ u32 mUnk_0014;
+            /* 0x0018 */ StoredMapCharacter mUnk_0018[64];
+            /* 0x1218 */ StoredMapSpecial mUnk_1218;
         };
     };
 };
@@ -653,11 +694,6 @@ struct Unk02014de0A {
     /* 0x04 */ u32 mPositionY;
     /* 0x08 */ u32 mPositionZ;
     /* 0x0c */ u16 mStatusValues[6];
-};
-
-struct Unk02014908 {
-    /* 0x00 */ u8 pad_00[0x6];
-    /* 0x06 */ u16 mLineLength;
 };
 
 struct DeliveryMissionFile {
@@ -726,8 +762,7 @@ typedef struct GameData {
     /* 56e2 */ u16 mPlayerCount;
     /* 56e4 */ u16 mLocalPlayerIndex;
     /* 56e6 */ u16 mPlayerRecordIndices[1];
-    /* 56e8 */ u16 mPlayerInputIndices;
-    /* 56ea */ u8 pad_56ea[0x2];
+    /* 56e8 */ u16 mPlayerInputIndices[2];
     /* 56ec */ PlayerRecord mPlayerRecords[1];
     /* 60dc */ Party mParties[1];
     /* 741c */ s32 mNextMissionId;
@@ -806,11 +841,6 @@ void NopRecordYakumonoReaction(PlayerRecord *record, s32 yakumonoId);
 void NopRecordYakumonoSeen(PlayerRecord *record, s32 yakumonoId);
 
 #include "main/code_0201a5c8.h"
-
-struct Unk02019218 {
-    /* 0x000 */ u8 pad_000[0x635];
-    /* 0x635 */ u8 mZukanStates[1];
-};
 
 extern PlayStats *gPlayStats;
 

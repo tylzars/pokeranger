@@ -3,9 +3,9 @@
 
 #pragma thumb off
 
-void StopHitEffect(Unk020655e0 *area) {
-    if (area->mUnk_34 != NULL) {
-        StopActiveEffect(area->mUnk_34);
-        area->mUnk_34 = NULL;
+void StopHitEffect(HitArea *area) {
+    if (area->mEffect != NULL) {
+        StopActiveEffect(area->mEffect);
+        area->mEffect = NULL;
     }
 }

@@ -9,9 +9,9 @@
 
 #pragma thumb off
 
-static inline s32 LookupProbeTerrainHeight(MapColl *probe, u32 terrain) {
-    if (probe->mMap != NULL) {
-        return GetMapTerrainHeight(probe->mMap, terrain);
+static inline s32 LookupProbeTerrainHeight(MapColl &probe, u32 terrain) {
+    if (probe.mMap != NULL) {
+        return GetMapTerrainHeight(probe.mMap, terrain);
     }
     if (gMapMgr->mCurrentMap == NULL) {
         return 0;
@@ -19,18 +19,18 @@ static inline s32 LookupProbeTerrainHeight(MapColl *probe, u32 terrain) {
     return GetMapTerrainHeight(gMapMgr->mCurrentMap, terrain);
 }
 
-s32 GetProbeTerrainAt(MapColl *probe, Vec3 *pos) {
-    if (probe->mMap != NULL) {
+s32 GetProbeTerrainAt(MapColl &probe, Vec3 *pos) {
+    if (probe.mMap != NULL) {
         MapCellAttr cell;
         MapCellAttr result;
-        ComputeMapCellPos(&result, probe->mMap, pos);
+        ComputeMapCellPos(&result, probe.mMap, pos);
         cell = result;
         return GetCellTerrain(probe, &cell);
     }
     return GetMapTerrainAt(pos);
 }
 
-s32 GetProbeTerrainBitsAt(MapColl *probe, Vec3 *pos, s32 mask) {
+s32 GetProbeTerrainBitsAt(MapColl &probe, Vec3 *pos, s32 mask) {
     return mask & GetProbeTerrainAt(probe, pos);
 }
 
@@ -40,11 +40,11 @@ static inline MapCellAttr GetProbeCellPos(Map *map, Vec3 *pos) {
     return cell;
 }
 
-s32 IsProbeCellOverridden(MapColl *probe, Vec3 *pos) {
-    if (probe->mMap != NULL) {
-        MapCellAttr cell = GetProbeCellPos(probe->mMap, pos);
+s32 IsProbeCellOverridden(MapColl &probe, Vec3 *pos) {
+    if (probe.mMap != NULL) {
+        MapCellAttr cell = GetProbeCellPos(probe.mMap, pos);
         MapCollHeader *header;
-        header = probe->mMap->mCollHeader;
+        header = probe.mMap->mCollHeader;
         if (header != NULL) {
             u16 *row = header->mCells + header->mWidth * cell.mTerrain;
             return (row[cell.mCollision] & MAP_CELL_OVERRIDE) > 0;
@@ -105,14 +105,14 @@ s32 RestoreMapCell(void *probe, Map *map, MapCellAttr *cell, MapCellOverride *ov
     return FALSE;
 }
 
-s32 GetRampedTerrainHeight(MapColl *probe, Vec3 *pos) {
+s32 GetRampedTerrainHeight(MapColl &probe, Vec3 *pos) {
     s32 maxHeight;
     s32 height = 0;
     u32 terrain = GetProbeTerrainAt(probe, pos);
     s32 i;
     s32 steps;
-    if (probe->mMap != NULL) {
-        maxHeight = GetMapTerrainHeight(probe->mMap, terrain);
+    if (probe.mMap != NULL) {
+        maxHeight = GetMapTerrainHeight(probe.mMap, terrain);
     } else if (gMapMgr->mCurrentMap == NULL) {
         maxHeight = 0;
     } else {
@@ -139,12 +139,12 @@ s32 GetRampedTerrainHeight(MapColl *probe, Vec3 *pos) {
     return height;
 }
 
-s32 GetProbeTerrainHeight(MapColl *probe, Vec3 *pos) {
+s32 GetProbeTerrainHeight(MapColl &probe, Vec3 *pos) {
     u32 terrain = GetProbeTerrainAt(probe, pos);
     return LookupProbeTerrainHeight(probe, terrain);
 }
 
-s32 IsAtFullTerrainHeight(MapColl *probe, Vec3 *pos) {
+s32 IsAtFullTerrainHeight(MapColl &probe, Vec3 *pos) {
     s32 height = GetProbeTerrainHeight(probe, pos);
     if (height == 0) {
         return FALSE;
@@ -152,10 +152,10 @@ s32 IsAtFullTerrainHeight(MapColl *probe, Vec3 *pos) {
     return height == GetRampedTerrainHeight(probe, pos);
 }
 
-s32 GetProbeTerrainDepth(MapColl *probe, Vec3 *pos) {
+s32 GetProbeTerrainDepth(MapColl &probe, Vec3 *pos) {
     u32 terrain = GetProbeTerrainAt(probe, pos);
-    if (probe->mMap != NULL) {
-        return GetMapTerrainDepth(probe->mMap, terrain);
+    if (probe.mMap != NULL) {
+        return GetMapTerrainDepth(probe.mMap, terrain);
     }
     if (gMapMgr->mCurrentMap == NULL) {
         return 0;

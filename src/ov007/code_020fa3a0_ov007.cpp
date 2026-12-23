@@ -113,9 +113,9 @@ DistselectPlayer::DistselectPlayer(s32 isHeroine) {
         LoadEffectBaseFile(this, "mainmenu/icon_heroine.dat");
     }
     mStandDesc = FindEffectBaseEntry(this, "standObjDesc");
-    SetBillboardDataAndRestart(this, mStandDesc);
+    SetBillboardDataAndRestart(*this, mStandDesc);
     mDrawFlags &= ~1;
-    SetBillboardPosition(this, gDistselectIconPositions[mIsHeroine]);
+    SetBillboardPosition(*this, *gDistselectIconPositions[mIsHeroine]);
     mDrawFlags |= 4;
 }
 
@@ -130,8 +130,8 @@ void DistselectPlayer::DrawEffect() {
     s32 alpha = GetEffectBaseAlpha(this);
     s8 polygonId = GetEffectBasePolygonId(this);
     if (alpha != 0) {
-        SetZSortPolygonAttr(this, 0, 0, 3, polygonId, alpha, 0);
-        DrawOrAddZSort(this, vfunc_08()->z, 3);
+        SetZSortPolygonAttr(*this, 0, 0, 3, polygonId, alpha, 0);
+        DrawOrAddZSort(*this, vfunc_08()->z, 3);
     }
 }
 
@@ -153,7 +153,7 @@ void DistselectPlayer::UpdateMove() {
             v.y -= (v.y - mTargetPos.y) / mMoveTimer;
         }
         mMoveTimer--;
-        SetBillboardPosition(this, &v);
+        SetBillboardPosition(*this, v);
     }
 }
 
@@ -190,7 +190,7 @@ void DistselectPlayer::StartMove(s32 moveKind) {
             y = positions[0];
             CopyVec(&mTargetPos, &y);
             position.z = 0x800;
-            SetBillboardPosition(this, &position);
+            SetBillboardPosition(*this, position);
             frames = mMoveTimer;
             mFadeTimer = frames;
             mFadeFrameCount = frames;
@@ -200,7 +200,7 @@ void DistselectPlayer::StartMove(s32 moveKind) {
             z = positions[1];
             CopyVec(&mTargetPos, &z);
             position.z = 0x400;
-            SetBillboardPosition(this, &position);
+            SetBillboardPosition(*this, position);
             break;
     }
 }

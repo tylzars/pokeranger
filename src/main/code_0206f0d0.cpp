@@ -7,7 +7,6 @@
 #include "main/code_020b4f84.h"
 #include "main/code_020b20b0.h"
 #include "main/code_020b20e8.h"
-#include "main/code_020dac8c.h"
 #include "fixed_vector_math.h"
 #include "file_archive_access_7.h"
 #include "main/code_020b44a0.h"
@@ -42,13 +41,12 @@ static inline s32 IsEffectAnimFileOpen(CompressibleFile *file) {
     return (file->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-EffectColorAnim *InitEffectColorAnim(EffectColorAnim *anim) {
-    anim->mScript = NULL;
-    anim->mNext = NULL;
-    anim->mPrev = NULL;
-    PushEffectColorAnim(anim, &gEffectColorAnimPool->mFreeList);
-    ResetEffectColorAnim(anim);
-    return anim;
+EffectColorAnim::EffectColorAnim() {
+    mScript = NULL;
+    mNext = NULL;
+    mPrev = NULL;
+    PushEffectColorAnim(this, &gEffectColorAnimPool->mFreeList);
+    ResetEffectColorAnim(this);
 }
 
 void ResetEffectColorAnim(EffectColorAnim *anim) {
@@ -219,8 +217,7 @@ EffectColorAnimMgr::EffectColorAnimMgr() {
         LoadDataFileData(table, data, fileSize);
     }
     mScriptTable = table;
-    mAnims =
-        (EffectColorAnim *) __cxa_vec_new(48, sizeof(EffectColorAnim), 0, (void (*)(void *)) InitEffectColorAnim, 0);
+    mAnims = new EffectColorAnim[48];
     if (IsEffectAnimFileOpen(&file)) {
         FS_CloseFile(&file);
     }

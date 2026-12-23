@@ -69,7 +69,7 @@ void Pokemon::func_v2(CollCommon *other) {
         case 64:
             push = *other->GetShapePosition();
             position = *GetShapePosition();
-            difference = *SubtractFromVec(&position, &push);
+            difference = *SubtractFromVec(&position, push);
             CopyVec(&push, &difference);
             if (IsZeroVec(&push) == 0) {
                 NormalizeVec(&push);
@@ -110,10 +110,10 @@ s32 CollidePokemonWithHitAreas(Pokemon *pokemon) {
                               : (notOwner);
                 targetMask = area->mTargetMask;
                 if (isOwner != 0 && (targetMask & 2) != 0 || isOwner == 0 && (targetMask & 4) != 0) {
-                    RefreshCollisionShape((CollCommon *) ((u32 *) ((u8 *) pokemon + 0x2b8)));
+                    RefreshCollisionShape(*pokemon);
                     count++;
-                    if (DoShapesOverlap(area, (u8 *) pokemon + 0x2c0) != 0) {
-                        CallOwnerOnHit(area, (UnkStruct_02007bc4 *) pokemon);
+                    if (DoShapesOverlap(area, &pokemon->CollCommon::mShape) != 0) {
+                        CallOwnerOnHit(area, pokemon);
                         pokemon->ApplyHitArea(area);
                     }
                 }
@@ -124,10 +124,10 @@ s32 CollidePokemonWithHitAreas(Pokemon *pokemon) {
 }
 
 void ApplyPokemonHitArea(Pokemon *pokemon, HitArea *area) {
-    pokemon->ApplyHit(area->mKindBits, (Unk020655e0 *) area);
+    pokemon->ApplyHit(area->mKindBits, area);
 }
 
-void RunTowardHitSource(Pokemon *pokemon, Unk020655e0 *area, Pokemon *source) {
+void RunTowardHitSource(Pokemon *pokemon, HitArea *area, Pokemon *source) {
     if (source->GetCharacterKind() == 1) {
         if (GetHitEffectId(area) == 29) {
             pokemon->func_020426a4();

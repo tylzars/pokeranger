@@ -7,10 +7,9 @@
 #include "main/code_02065328.h"
 #include "main/code_0206df10.h"
 
-struct Unk02024a4c;
+struct HitArea;
 
-void SetEffectHitCallbackBySerial(EffectMgr *manager, Unk0206a318C *handle,
-                                  void (*callback)(Unk02024a4c *, Unk020655e0 *));
+void SetEffectHitCallbackBySerial(EffectMgr *manager, Unk0206a318C *handle, void (*callback)(HitArea *, HitArea *));
 void SetEffectViewCullBySerial(EffectMgr *manager, Unk0206a318C *handle, s32 cull);
 EffectControl *FindFirstEffectBySerial(EffectMgr *manager, Unk0206a318C *handle);
 void AddEffectHitArea(Unk0206a944 *manager, EffectEmitter *emitter, EffectControl *effect);

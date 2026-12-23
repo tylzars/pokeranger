@@ -3,6 +3,6 @@
 
 #pragma thumb off
 
-u16 GetBillboardColor(Billboard *billboard) {
-    return billboard->mColor;
+u16 GetBillboardColor(Billboard &billboard) {
+    return billboard.mColor;
 }

@@ -119,9 +119,9 @@ void QueueBgScreenRect(Bg *background, u32 bgNumber, s32 tileX, s32 tileY, u16 *
     for (i = 0; i < rowCount; i++) {
         screenOffset = GetBgScreenOffset(background, bgNumber, tileX + colSpans[0], tileY + i);
         if (bgWidth == 64) {
-            rowMap = (u16 *) GetBgWideScreenRow((Unk0202b990 *) background, i);
+            rowMap = GetBgWideScreenRow(background, i);
         } else {
-            rowMap = (u16 *) GetBgScreenRow((Unk0202b990 *) background, i);
+            rowMap = GetBgScreenRow(background, i);
         }
         for (j = 0; j < width; j++) {
             paletteOffset = (*background->mPaletteBlock)->mStart;

@@ -5,6 +5,7 @@
 #include "main/code_0201f8d4.h"
 #include "main/code_0200db4c.h"
 #include "main/code_02047210.h"
+#include "main/code_0201dba4.h"
 #include "main/code_02059db8.h"
 #include "main/code_020651f8.h"
 #include "main/code_0200568c.h"
@@ -13,7 +14,7 @@
 #pragma thumb off
 
 // Reports each overlap with an enabled hit area of another owner that targets this character.
-void UnkStruct_02007bc4::CollideWithHitAreas() {
+void Player::CollideWithHitAreas() {
     if (mHitAreaEnabled == 0) {
         return;
     }
@@ -34,13 +35,13 @@ void UnkStruct_02007bc4::CollideWithHitAreas() {
         HitArea *area;
         for (area = hitAreas->mHead; area != NULL; area = GetNextHitArea(area)) {
             if ((area->mFlags & 1) != 0) {
-                Unk02003260A *owner = IsCharacterHandleValid(&area->mOwner) ? area->mOwner.mCharacter : NULL;
+                Character *owner = IsCharacterHandleValid(&area->mOwner) ? area->mOwner.mCharacter : NULL;
                 if (owner != this) {
                     if ((area->mTargetMask & 0x10) != 0) {
-                        RefreshCollisionShape((CollCommon *) &mCollCommon);
-                        if (DoShapesOverlap(area, mShape) != 0) {
+                        RefreshCollisionShape(*this);
+                        if (DoShapesOverlap(area, &mShape) != 0) {
                             CallOwnerOnHit(area, this);
-                            vfunc_14c(area);
+                            ApplyHitArea(area);
                         }
                     }
                 }
@@ -50,13 +51,13 @@ void UnkStruct_02007bc4::CollideWithHitAreas() {
         HitArea *area;
         for (area = hitAreas->mHead; area != NULL; area = GetNextHitArea(area)) {
             if ((area->mFlags & 1) != 0) {
-                Unk02003260A *owner = IsCharacterHandleValid(&area->mOwner) ? area->mOwner.mCharacter : NULL;
+                Character *owner = IsCharacterHandleValid(&area->mOwner) ? area->mOwner.mCharacter : NULL;
                 if (owner != this) {
                     if ((area->mTargetMask & 0x20) != 0) {
-                        RefreshCollisionShape((CollCommon *) &mCollCommon);
-                        if (DoShapesOverlap(area, mShape) != 0) {
+                        RefreshCollisionShape(*this);
+                        if (DoShapesOverlap(area, &mShape) != 0) {
                             CallOwnerOnHit(area, this);
-                            vfunc_14c(area);
+                            ApplyHitArea(area);
                         }
                     }
                 }
@@ -65,7 +66,7 @@ void UnkStruct_02007bc4::CollideWithHitAreas() {
     }
 }
 
-s32 UnkStruct_02007bc4::StopAndEnterState11() {
+s32 Player::StopAndEnterState11() {
     mVerticalVelocity = 0;
     ClearVelocity();
     EnterState11();
@@ -94,8 +95,8 @@ s32 ModeMgr::RequestIndexedMapChange(s32 playerIndex, s32 mapIndex, u8 recordInd
     return mCurrentMode->RequestIndexedMapChange(playerIndex, mapIndex, recordIndex, usesRecord);
 }
 
-s32 UnkStruct_02007bc4::RequestSpawnMapChange(s32 spawnId) {
-    Map *map = mMap;
+s32 Player::RequestSpawnMapChange(s32 spawnId) {
+    Map *map = mUnk_00;
     s32 requested = 0;
     if (spawnId != -1) {
         MapChangeSpawnView *spawn = (MapChangeSpawnView *) GetObjectSpawn(map->mSpawnMgr, spawnId);
@@ -116,7 +117,7 @@ s32 UnkStruct_02007bc4::RequestSpawnMapChange(s32 spawnId) {
 }
 
 // Stops and holds in state 12 until a later call ends the hold.
-s32 UnkStruct_02007bc4::HoldInState12() {
+s32 Player::HoldInState12() {
     mVerticalVelocity = 0;
     ClearVelocity();
     EnterState12();
@@ -124,7 +125,7 @@ s32 UnkStruct_02007bc4::HoldInState12() {
     return 1;
 }
 
-s32 UnkStruct_02007bc4::HoldInState13() {
+s32 Player::HoldInState13() {
     mVerticalVelocity = 0;
     ClearVelocity();
     EnterState13();
@@ -132,14 +133,14 @@ s32 UnkStruct_02007bc4::HoldInState13() {
     return 1;
 }
 
-s32 UnkStruct_02007bc4::StopAndEnterState14() {
+s32 Player::StopAndEnterState14() {
     mVerticalVelocity = 0;
     ClearVelocity();
     EnterState14();
     return 1;
 }
 
-s32 UnkStruct_02007bc4::EndStateHoldAndRemove(Unk02003260A *character) {
+s32 Player::EndStateHoldAndRemove(Character *character) {
     EnterRestState();
     character->mCharacterFlags |= 4;
     mStateHeld = FALSE;
@@ -152,6 +153,6 @@ s32 Player::EndStateHold(Character *a) {
 }
 
 // TRUE once the hold of state 12 or 13 has ended.
-BOOL UnkStruct_02007bc4::IsStateHoldOver() {
+BOOL Player::IsStateHoldOver() {
     return mStateHeld == 0 ? TRUE : FALSE;
 }

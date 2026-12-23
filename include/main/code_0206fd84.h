@@ -34,7 +34,7 @@ void func_020707c8(MenuMgr *a);
 typedef struct YakumonoRow {
     /* 00 */ s32 mSecondYakumonoId;
     /* 04 */ s32 mNameTextId;
-    /* 08 */ void **mPictureFileName;
+    /* 08 */ const char **mPictureFileName;
     /* 0c */ u8 pad_0c[0x4];
     /* 10 */ struct YakumonoDrawDesc *mDrawDesc;
     /* 14 */ u16 mPaletteRow;
@@ -2015,6 +2015,6 @@ public:
         mUnk_00->mReuseFreed = mUnk_04;
     }
 
-    /* 0x00 */ HeapView *mUnk_00;
+    /* 0x00 */ HSN::HeapExpBase *mUnk_00;
     /* 0x04 */ u8 mUnk_04;
 };

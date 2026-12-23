@@ -2,12 +2,12 @@
 
 #include "types.h"
 
-class UnkStruct_02007bc4;
+class Player;
 
-struct Unk020f18b4;
+struct MissionData;
 class UnkStruct_020f18c8;
 class MapCamera;
-struct Unk02003260A;
+class Character;
 struct SaveData;
 
-extern Unk020f18b4 *gMissionData;
+extern MissionData *gMissionData;

@@ -35,7 +35,7 @@ void UpdateHitAreas(HitAreaPool *pool) {
     while (current != NULL) {
         next = current->mNext;
         if ((current->mFlags & 4) != 0) {
-            RequestHitEffectFinish((Unk020655e0 *) current);
+            RequestHitEffectFinish(current);
             UnlinkHitArea(current, &pool->mActiveList);
             LinkHitArea(current, &pool->mFreeList);
         }

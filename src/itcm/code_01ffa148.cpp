@@ -84,11 +84,11 @@ extern "C" void DrawPokemonDisc(Pokemon *pokemon) {
             reg_G3_VTX_16 = 0;
             reg_G3_COLOR = color;
             angle += 0x800;
-            reg_G3_VTX_XY = (u16) (negRadius * gSinCosTable[tableIndex] * 16 >> 16) |
-                            ((u16) (radius * gSinCosTable[tableIndex + 1] * 16 >> 16) << 16);
+            reg_G3_VTX_XY = PACK_HALFWORDS(negRadius * gSinCosTable[tableIndex] * 16 >> 16,
+                                           radius * gSinCosTable[tableIndex + 1] * 16 >> 16);
             tableIndex = ((angle & 0xffff) >> 4) * 2;
-            reg_G3_VTX_XY = (u16) (negRadius * gSinCosTable[tableIndex] * 16 >> 16) |
-                            ((u16) (radius * gSinCosTable[tableIndex + 1] * 16 >> 16) << 16);
+            reg_G3_VTX_XY = PACK_HALFWORDS(negRadius * gSinCosTable[tableIndex] * 16 >> 16,
+                                           radius * gSinCosTable[tableIndex + 1] * 16 >> 16);
         }
         reg_G3_END_VTXS = 0;
         reg_G3_MTX_POP = 1;
@@ -526,7 +526,7 @@ extern "C" s32 ComputeLineCrossPoint(s32 startX, s32 startY, s32 endX, s32 endY,
     }
     q = n << 12;
     r = m << 12;
-    t = FX_Sqrt((s32) (((s64) r * r + 0x800) >> 12) + (s32) (((s64) q * q + 0x800) >> 12));
+    t = FX_Sqrt(MUL_FIXED12_ROUNDED(r, r) + MUL_FIXED12_ROUNDED(q, q));
     r = DivideFixed(r, t);
     q = DivideFixed(q, t);
     t = DivideFixed(MUL_FIXED12_ROUNDED(l << 12, o << 12) - MUL_FIXED12_ROUNDED(k << 12, p << 12),

@@ -4,8 +4,8 @@
 
 #pragma thumb off
 
-static inline Vec3 GetPushHeadingVector(UnkStruct_02007bc4 *character) {
-    s32 heading = character->vfunc_138();
+static inline Vec3 GetPushHeadingVector(Player *character) {
+    s32 heading = character->GetHeading();
     s32 sine;
     if (heading >= 0) {
         sine = gSinCosTable[(((heading << 16) / 0x6488 & 0xffff) >> 4) * 2];
@@ -22,7 +22,7 @@ static inline Vec3 GetPushHeadingVector(UnkStruct_02007bc4 *character) {
     return direction;
 }
 
-s32 UnkStruct_02007bc4::TryEnterState(s32 state) {
+s32 Player::TryEnterState(s32 state) {
     BOOL accepted = FALSE;
     switch (state) {
         case 1:
@@ -35,16 +35,16 @@ s32 UnkStruct_02007bc4::TryEnterState(s32 state) {
             break;
         case 41:
         case 42: {
-            Vec3 position = *vfunc_130();
+            Vec3 position = *vfunc_08();
             SetupJumpDown();
             if (state == 41) {
                 EnterState41();
             } else if (state == 42) {
                 EnterState42();
             }
-            mPosX = position.x;
-            mPosY = position.y;
-            mPosZ = position.z;
+            mPos.x = position.x;
+            mPos.y = position.y;
+            mPos.z = position.z;
             position.y = 0;
             mLandingPos.x = position.x;
             mLandingPos.y = position.y;
@@ -55,7 +55,7 @@ s32 UnkStruct_02007bc4::TryEnterState(s32 state) {
         case 43:
         case 44:
         case 45: {
-            Vec3 position = *vfunc_130();
+            Vec3 position = *vfunc_08();
             SetupFall();
             SetCharacterHeading(this, 0x3244);
             if (state == 43) {
@@ -65,9 +65,9 @@ s32 UnkStruct_02007bc4::TryEnterState(s32 state) {
             } else if (state == 45) {
                 EnterState45();
             }
-            mPosX = position.x;
-            mPosY = position.y;
-            mPosZ = position.z;
+            mPos.x = position.x;
+            mPos.y = position.y;
+            mPos.z = position.z;
             position.y = 0;
             mLandingPos.x = position.x;
             mLandingPos.y = position.y;
@@ -148,7 +148,7 @@ s32 UnkStruct_02007bc4::TryEnterState(s32 state) {
             accepted = TRUE;
             break;
         case 60:
-            EnterState60(this, vfunc_130(), 0, 0, 0);
+            EnterState60(this, vfunc_08(), 0, 0, 0);
             accepted = TRUE;
             break;
         case 59:

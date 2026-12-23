@@ -18,5 +18,5 @@
 #define EFFECT_EMIT_FAN_WIDE 9
 #define EFFECT_EMIT_SINGLE_10 10
 #define EFFECT_EMIT_FALLING 11
-void InitEffectEmitter(EffectMgr *manager, u32 effectId, Unk02003260A *owner, u16 targetMask, u16 strength,
+void InitEffectEmitter(EffectMgr *manager, u32 effectId, Character *owner, u16 targetMask, u16 strength,
                        EffectEmitter *emitter, EffectReqCsvRow *request);

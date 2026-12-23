@@ -225,9 +225,9 @@ void UpdateSteeredState(Pokemon *pokemon, Vec3 *velocity) {
         return;
     }
     if (pokemon->mControl != 0 || pokemon->mScriptThread != 0 || pokemon->mScriptControl != 0) {
-        UpdateCharacterVelocity((UnkStruct_02007bc4 *) pokemon);
-        inputX = GetCharacterMoveX((UnkStruct_02007bc4 *) pokemon);
-        inputY = GetCharacterMoveY((UnkStruct_02007bc4 *) pokemon);
+        UpdateCharacterVelocity(pokemon);
+        inputX = GetCharacterMoveX(pokemon);
+        inputY = GetCharacterMoveY(pokemon);
         if (inputX >= 227) {
             directionBits |= 1;
         } else if (inputX <= -227) {
@@ -261,33 +261,33 @@ void UpdateSteeredState(Pokemon *pokemon, Vec3 *velocity) {
             if (strength <= 0) {
                 if (pokemon->mFlying != 0 && pokemon->vfunc_08()->y > 0) {
                     if (pokemon->GetAnimation() != 12) {
-                        SetCharacterObjDesc((Character *) pokemon, 12);
+                        SetCharacterObjDesc(pokemon, 12);
                     }
                 } else {
                     if (pokemon->GetAnimation() != 0) {
-                        SetCharacterObjDesc((Character *) pokemon, 0);
+                        SetCharacterObjDesc(pokemon, 0);
                     }
                 }
             } else if (strength < 0x1000) {
                 if (pokemon->mFlying != 0) {
                     if (pokemon->GetAnimation() != 13) {
-                        SetCharacterObjDesc((Character *) pokemon, 13);
+                        SetCharacterObjDesc(pokemon, 13);
                     }
                 } else {
                     if (pokemon->GetAnimation() != 1) {
-                        SetCharacterObjDesc((Character *) pokemon, 1);
+                        SetCharacterObjDesc(pokemon, 1);
                     }
                 }
             } else {
                 if (pokemon->GetAnimation() != 2) {
-                    if (SetCharacterObjDesc((Character *) pokemon, 2) == 0) {
+                    if (SetCharacterObjDesc(pokemon, 2) == 0) {
                         if (pokemon->mFlying != 0) {
                             if (pokemon->GetAnimation() != 13) {
-                                SetCharacterObjDesc((Character *) pokemon, 13);
+                                SetCharacterObjDesc(pokemon, 13);
                             }
                         } else {
                             if (pokemon->GetAnimation() != 1) {
-                                SetCharacterObjDesc((Character *) pokemon, 1);
+                                SetCharacterObjDesc(pokemon, 1);
                             }
                         }
                     }
@@ -344,12 +344,12 @@ void UpdateSteeredState(Pokemon *pokemon, Vec3 *velocity) {
                 case 14:
                 case 15:
                     if (pokemon->mHoverDesc != 0) {
-                        SetCharacterObjDesc((Character *) pokemon, 12);
+                        SetCharacterObjDesc(pokemon, 12);
                     }
                     break;
                 default:
                     if (pokemon->mStandDesc != 0) {
-                        SetCharacterObjDesc((Character *) pokemon, 0);
+                        SetCharacterObjDesc(pokemon, 0);
                     }
                     break;
             }

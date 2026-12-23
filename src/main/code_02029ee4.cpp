@@ -28,8 +28,8 @@ void SetObjPositionVec(Obj *obj, Vec3 *pos) {
     obj->mY = pos->y;
 }
 
-s32 GetObjX(void *self) {
-    return ((Obj *) self)->mX;
+s32 GetObjX(Obj *obj) {
+    return obj->mX;
 }
 
 s32 GetObjY(Obj *obj) {

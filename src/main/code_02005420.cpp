@@ -2,7 +2,7 @@
 
 #pragma thumb on
 
-BOOL LoadBillboardObjDescs(CachedDataFileRef *fileRef, Billboard *billboard, const void *fileName,
+BOOL LoadBillboardObjDescs(CachedDataFileRef *fileRef, Billboard *billboard, const char *fileName,
                            const ObjDescName *entryNames, s32 count, ObjDescEntry **entries, u8 streamed) {
     if (LoadObjDescEntries(fileRef, fileName, entryNames, count, entries) != 0) {
         AllocBillboardDescTexture(billboard, entries, count, streamed);

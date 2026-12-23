@@ -3,9 +3,9 @@
 
 #pragma thumb off
 
-u16 GetHitEffectId(Unk020655e0 *area) {
-    if (area->mUnk_34 != NULL) {
-        return area->mUnk_34->mEffectId;
+u16 GetHitEffectId(HitArea *area) {
+    if (area->mEffect != NULL) {
+        return area->mEffect->mEffectId;
     }
     return 0;
 }

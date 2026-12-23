@@ -3,4 +3,4 @@
 #include "types.h"
 #include "main/code_02007048.h"
 
-void SetBillboardDataAndRestart(Billboard *billboard, ObjDescEntry *data);
+void SetBillboardDataAndRestart(Billboard &billboard, ObjDescEntry *data);

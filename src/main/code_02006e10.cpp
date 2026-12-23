@@ -11,7 +11,7 @@ inline Billboard::Billboard(ObjDescEntry *data) {
     InitPaletteBlend(&mPaletteBlend);
     InitAnimPlayer(&mAnim);
     InitBillboard(this);
-    SetBillboardDataAndRestart(this, data);
+    SetBillboardDataAndRestart(*this, data);
 }
 
 Billboard *CreateBillboard(BillboardPool *pool, ObjDescEntry *data) {

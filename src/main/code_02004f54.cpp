@@ -4,14 +4,14 @@
 
 #pragma thumb on
 
-void SetCondition4EffectHold(Unk02003260A *character, int enabled) {
+void SetCondition4EffectHold(Character *character, int enabled) {
     if (enabled) {
-        if ((character->mUnk_41c & 0x200) == 0) {
-            character->mUnk_41c |= 0x200;
+        if ((character->mConditionFlags & 0x200) == 0) {
+            character->mConditionFlags |= 0x200;
             character->mUnk_449 = 0;
         }
     } else {
-        character->mUnk_41c &= ~0x300;
+        character->mConditionFlags &= ~0x300;
         if (IsEffectAlive(&character->mUnk_454) != 0) {
             StopEffect(&character->mUnk_454);
         }

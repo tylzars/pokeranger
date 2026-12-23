@@ -3,22 +3,12 @@
 #include "types.h"
 #define HIT_AREA_COUNT 56
 #include "main/code_02003260.h"
+#include "main/code_020651f8.h"
 
 // A placed ring-shaped area that characters, the capture line and other areas test against.
-typedef struct HitArea {
-    /* 00 */ s32 mPosX;
-    /* 04 */ s32 mPosY;
-    /* 08 */ s32 mPosZ;
-    /* 0c */ s32 mVelocityX;
-    /* 10 */ s32 mVelocityY;
-    /* 14 */ s32 mVelocityZ;
-    /* 18 */ s32 mExtent;
-    /* 1c */ s32 mHoleExtent;
-    /* 20 */ s32 mScale;
-    /* 24 */ s32 mScaledExtent;
-    /* 28 */ s32 mScaledHoleExtent;
+typedef struct HitArea : CollisionShape {
     /* 2c */ CharacterHandle mOwner;
-    /* 34 */ void *mEffect;
+    /* 34 */ class EffectControl *mEffect;
     /* 38 */ struct HitArea *mPrev;
     /* 3c */ struct HitArea *mNext;
     /* 40 */ void (*mHitCallback)(struct HitArea *, struct HitArea *);

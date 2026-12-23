@@ -37,12 +37,12 @@ EffectControl *SpawnEmitterEffect(Unk0206a944 *manager, EffectEmitter *emitter) 
             row = GetEffectCsvRow(gEffectCsvTables, emitter->mEffectId);
             StartDivide(row->mHitExtentPercent << 12, 100);
             if (emitter->mEffectId == 0x12a || emitter->mEffectId == 300) {
-                GetBillboardTexture(effect)->mFlags |= 0x20;
+                GetBillboardTexture(*effect)->mFlags |= 0x20;
             }
             SetBillboardData(effect, data);
             ResetBillboardAnim(effect);
             effect->mDrawFlags &= ~1;
-            SetBillboardPosition(effect, &emitter->mPos);
+            SetBillboardPosition(*effect, emitter->mPos);
             effect->mTintColor = 0x7fff;
             effect->mAngle = 0;
             effect->mEffectId = emitter->mEffectId;
@@ -175,9 +175,8 @@ EffectControl *SpawnEmitterEffect(Unk0206a944 *manager, EffectEmitter *emitter) 
             if (emitter->mUseAngle != 0) {
                 SetEffectAnimByHeading(effect, emitter->mAngle);
             } else if (IsCharacterHandleValid(&emitter->mOwner) != 0) {
-                Unk02003260A *character =
-                    IsCharacterHandleValid(&emitter->mOwner) != 0 ? emitter->mOwner.mCharacter : 0;
-                SetEffectAnimByOwnerAnim(effect, character->mAnim[1], character->mUnk_404);
+                Character *character = IsCharacterHandleValid(&emitter->mOwner) != 0 ? emitter->mOwner.mCharacter : 0;
+                SetEffectAnimByOwnerAnim(effect, character->mAnim.mAnimIndex, character->mFacingMode);
             }
             if (emitter->mHidden != 0) {
                 effect->mDrawFlags |= 1;

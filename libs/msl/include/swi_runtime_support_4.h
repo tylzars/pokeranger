@@ -29,9 +29,9 @@ typedef struct Unk020da588C {
 } Unk020da588C;
 
 typedef struct Unk020da588D {
-    /* 00 */ u32 mUnk_00;
+    /* 00 */ const u8 *mUnk_00;
     /* 04 */ u32 mUnk_04;
-    /* 08 */ u32 mUnk_08;
+    /* 08 */ void (*mUnk_08)(s32, s32);
     /* 0c */ u32 mUnk_0c;
     /* 10 */ u32 mUnk_10;
     /* 14 */ u8 *mUnk_14;

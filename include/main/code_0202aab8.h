@@ -45,13 +45,8 @@ public:
 
 class ObjMgrBase {
 public:
-    ObjMgrBase(s32 b) {
-        mEntryCount = -1;
-        mObjHead = 0;
-        mParkedObjHead = 0;
-        mObjTail = 0;
-        mParkedObjTail = 0;
-        InitObjCharsVramMgr(&mCharsVramMgr, b);
+    ObjMgrBase(s32 b)
+        : mEntryCount(-1), mObjHead(0), mParkedObjHead(0), mObjTail(0), mParkedObjTail(0), mCharsVramMgr(b) {
         ClearBitMask(&mUsedMatrixMask);
     }
     virtual ~ObjMgrBase() {}

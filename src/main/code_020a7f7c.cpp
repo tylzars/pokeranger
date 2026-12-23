@@ -8,31 +8,32 @@
 #include "main/code_020148d4.h"
 #include "main/code_0206fd84.h"
 #include "main/code_0201dba4.h"
+#include "main/code_02047210.h"
 #include "main/code_02001afc.h"
 
 #pragma thumb on
 
 TrialCommand *ExecTrialMapCommands(Trial *trial, TrialCommand *command) {
-    TrialMapParams params;
+    MapCreateParams params;
     TrialSpawnPick picks[32];
     s32 running;
     s32 pickCount;
     s32 j;
-    s32 effect;
+    s16 effect;
     s32 secondCount;
     s32 maxLineLength;
 
     running = TRUE;
     params.mSpawnCount = 0;
     params.mSecondSpawnCount = 0;
-    params.mUnk_020[0] = running;
-    params.mUnk_020[4] = 0;
-    params.mUnk_020[8] = 0;
-    params.mUnk_020[7] = 0;
-    params.mUnk_020[9] = 0;
-    params.mUnk_020[10] = 0;
-    params.mUnk_018 = 0;
-    params.mUnk_020[12] = 0;
+    params.mUsesSmallEffectStore = running;
+    params.mNeedsAllAtOnce = 0;
+    params.mStartsDarkTinted = 0;
+    params.mStartsGrayTinted = 0;
+    params.mAddsTargetsToLineup = 0;
+    params.mExperienceEnabled = 0;
+    params.mClearMessageId = 0;
+    params.mIsReleaseMap = 0;
     while (running) {
         switch (command->mKind) {
             case 12:
@@ -41,14 +42,14 @@ TrialCommand *ExecTrialMapCommands(Trial *trial, TrialCommand *command) {
                     for (j = 0; j < pickCount; j++) {
                         if (params.mSpawnCount < 8) {
                             params.mSpawns[params.mSpawnCount].mSpecies = picks[j].mSpecies;
-                            params.mSpawns[params.mSpawnCount].mUnk_18 = picks[j].mUnk_04;
-                            params.mSpawns[params.mSpawnCount].mUnk_1a = picks[j].mUnk_08 * 60;
-                            params.mSpawns[params.mSpawnCount].mUnk_04 = 0;
+                            params.mSpawns[params.mSpawnCount].mScore = picks[j].mUnk_04;
+                            params.mSpawns[params.mSpawnCount].mTimeBonus = picks[j].mUnk_08 * 60;
+                            params.mSpawns[params.mSpawnCount].mPokemonFlags = 0;
                             params.mSpawns[params.mSpawnCount].mPosX = RandomSigned(&trial->mRandom, 96) << 9;
                             params.mSpawns[params.mSpawnCount].mPosY = 0;
                             params.mSpawns[params.mSpawnCount].mPosZ = RandomSigned(&trial->mRandom, 64) << 9;
-                            params.mSpawns[params.mSpawnCount].mUnk_14 = 0x3244;
-                            params.mSpawns[params.mSpawnCount].mUnk_1c = 0;
+                            params.mSpawns[params.mSpawnCount].mHeading = 0x3244;
+                            params.mSpawns[params.mSpawnCount].mStaysCounted = 0;
                             params.mSpawnCount++;
                         }
                     }
@@ -75,7 +76,7 @@ TrialCommand *ExecTrialMapCommands(Trial *trial, TrialCommand *command) {
                             params.mSecondSpawns[params.mSecondSpawnCount].mSpecies = picks[j].mSpecies;
                             params.mSecondSpawns[params.mSecondSpawnCount].mIsPartner =
                                 command->mArg1 == PARTNER_SPECIES_ID ? 1 : 0;
-                            params.mSecondSpawns[params.mSecondSpawnCount].mUnk_06 = -1;
+                            params.mSecondSpawns[params.mSecondSpawnCount].mMemberIndex = -1;
                             params.mSecondSpawnCount++;
                         }
                     }
@@ -93,9 +94,9 @@ TrialCommand *ExecTrialMapCommands(Trial *trial, TrialCommand *command) {
                     trial->mUnk_370 = 0;
                 } else if (command->mVariant == 34) {
                     if (command->mArg1 == 0) {
-                        trial->mMap->func_v20();
+                        trial->mMap->DeleteAllTargets();
                     } else {
-                        trial->mMap->func_v19(command->mArg1);
+                        trial->mMap->DeleteTargetsOfSpecies(command->mArg1);
                     }
                 } else if (command->mVariant == 38) {
                     trial->mSpawnLimit = command->mArg1;
@@ -104,10 +105,10 @@ TrialCommand *ExecTrialMapCommands(Trial *trial, TrialCommand *command) {
                 break;
             case 22:
                 if (command->mVariant == 62) {
-                    Vec3 upPos = trial->mMap->mUnk_19ec;
+                    Vec3 upPos = trial->mMap->mOrigin;
                     upPos.x += (command->mArg1 + 128) << 9;
                     upPos.z += (96 - command->mArg2) << 9;
-                    SetBillboardPosition(&trial->mArrow, &upPos);
+                    SetBillboardPosition(trial->mArrow, upPos);
                     trial->mArrow.mAngle = 0;
                     trial->mArrow.mDrawFlags &= ~1;
                     RestartBillboardAnim(&trial->mArrow);
@@ -115,10 +116,10 @@ TrialCommand *ExecTrialMapCommands(Trial *trial, TrialCommand *command) {
                     trial->mArrow.mAnim.mFlags &= ~ANIM_FLAG_PAUSED;
                     trial->mUnk_2d8 = 60;
                 } else if (command->mVariant == 63) {
-                    Vec3 downPos = trial->mMap->mUnk_19ec;
+                    Vec3 downPos = trial->mMap->mOrigin;
                     downPos.x += (command->mArg1 + 128) << 9;
                     downPos.z += (96 - command->mArg2) << 9;
-                    SetBillboardPosition(&trial->mArrow, &downPos);
+                    SetBillboardPosition(trial->mArrow, downPos);
                     trial->mArrow.mAngle = -0x8000;
                     trial->mArrow.mDrawFlags &= ~1;
                     RestartBillboardAnim(&trial->mArrow);
@@ -126,10 +127,10 @@ TrialCommand *ExecTrialMapCommands(Trial *trial, TrialCommand *command) {
                     trial->mArrow.mAnim.mFlags &= ~ANIM_FLAG_PAUSED;
                     trial->mUnk_2d8 = 60;
                 } else if (command->mVariant == 64) {
-                    Vec3 rightPos = trial->mMap->mUnk_19ec;
+                    Vec3 rightPos = trial->mMap->mOrigin;
                     rightPos.x += (command->mArg1 + 128) << 9;
                     rightPos.z += (96 - command->mArg2) << 9;
-                    SetBillboardPosition(&trial->mArrow, &rightPos);
+                    SetBillboardPosition(trial->mArrow, rightPos);
                     trial->mArrow.mAngle = 0x4000;
                     trial->mArrow.mDrawFlags &= ~1;
                     RestartBillboardAnim(&trial->mArrow);
@@ -137,10 +138,10 @@ TrialCommand *ExecTrialMapCommands(Trial *trial, TrialCommand *command) {
                     trial->mArrow.mAnim.mFlags &= ~ANIM_FLAG_PAUSED;
                     trial->mUnk_2d8 = 60;
                 } else if (command->mVariant == 65) {
-                    Vec3 leftPos = trial->mMap->mUnk_19ec;
+                    Vec3 leftPos = trial->mMap->mOrigin;
                     leftPos.x += (command->mArg1 + 128) << 9;
                     leftPos.z += (96 - command->mArg2) << 9;
-                    SetBillboardPosition(&trial->mArrow, &leftPos);
+                    SetBillboardPosition(trial->mArrow, leftPos);
                     trial->mArrow.mAngle = -0x4000;
                     trial->mArrow.mDrawFlags &= ~1;
                     RestartBillboardAnim(&trial->mArrow);
@@ -154,11 +155,11 @@ TrialCommand *ExecTrialMapCommands(Trial *trial, TrialCommand *command) {
                 break;
             case 17:
                 if (command->mVariant == 16) {
-                    trial->mMap->func_v45(1);
-                    trial->mMap->func_v54(0);
+                    trial->mMap->SetMapIcon18Allowed(1);
+                    trial->mMap->SetMapIcon18Locked(0);
                 } else if (command->mVariant == 17) {
-                    trial->mMap->func_v45(0);
-                    trial->mMap->func_v54(1);
+                    trial->mMap->SetMapIcon18Allowed(0);
+                    trial->mMap->SetMapIcon18Locked(1);
                 }
                 command++;
                 break;
@@ -169,11 +170,11 @@ TrialCommand *ExecTrialMapCommands(Trial *trial, TrialCommand *command) {
                         maxLineLength = gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[trial->mPlayerIndex]]
                                             .mLineLengthLimit;
                     }
-                    trial->mMap->func_v46(maxLineLength);
+                    trial->mMap->SetLineLengthLimit(maxLineLength);
                 } else if (command->mVariant == 74) {
-                    trial->mMap->func_v49(1);
+                    trial->mMap->SetLineNeedsAllAtOnce(1);
                 } else if (command->mVariant == 75) {
-                    trial->mMap->func_v49(0);
+                    trial->mMap->SetLineNeedsAllAtOnce(0);
                 } else if (command->mVariant == 71) {
                     func_0207082c(data_020f4724, command->mArg1);
                     func_02070820(data_020f4724, command->mArg2);
@@ -184,19 +185,19 @@ TrialCommand *ExecTrialMapCommands(Trial *trial, TrialCommand *command) {
                 break;
             case 26:
                 if (command->mVariant == 53) {
-                    trial->mMap->func_v47(0);
+                    trial->mMap->SetTimePenaltyEnabled(0);
                 } else if (command->mVariant == 52) {
-                    trial->mMap->func_v47(1);
+                    trial->mMap->SetTimePenaltyEnabled(1);
                 }
                 command++;
                 break;
             case 30:
                 if (command->mVariant == 81) {
                     if (trial->mMapActionRunning == 0) {
-                        trial->mMap->func_v65();
+                        trial->mMap->RequestShakeEvent();
                         trial->mMapActionRunning = TRUE;
                         running = FALSE;
-                    } else if (trial->mMap->func_v66() != 0) {
+                    } else if (trial->mMap->IsShakeEventActive() != 0) {
                         trial->mCommandTimer = 1;
                         running = FALSE;
                     } else {
@@ -210,10 +211,10 @@ TrialCommand *ExecTrialMapCommands(Trial *trial, TrialCommand *command) {
                         } else if (command->mVariant == 82) {
                             effect = 14;
                         }
-                        trial->mMap->func_v67(effect);
+                        trial->mMap->RequestTelopEnd(effect);
                         trial->mMapActionRunning = TRUE;
                         running = FALSE;
-                    } else if (trial->mMap->func_v68() != 0) {
+                    } else if (trial->mMap->IsTelopEndActive() != 0) {
                         trial->mCommandTimer = 1;
                         running = FALSE;
                     } else {
@@ -228,7 +229,7 @@ TrialCommand *ExecTrialMapCommands(Trial *trial, TrialCommand *command) {
         }
     }
     if (params.mSpawnCount != 0 || params.mSecondSpawnCount != 0) {
-        trial->mMap->func_v43(&params);
+        trial->mMap->AddCaptureSpawns(&params);
         trial->mSpawnCount += params.mSpawnCount;
     }
     return command;

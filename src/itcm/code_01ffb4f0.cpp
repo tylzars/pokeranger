@@ -28,11 +28,11 @@ static inline s32 GetBgCellTiles(const MapBgParams *info) {
     return info->mCellTiles;
 }
 
-extern "C" HitNormal GetHitNormal(MapColl *probe) {
+extern "C" HitNormal GetHitNormal(MapColl &probe) {
     Vec3 normal;
     s32 length;
     s32 scale;
-    VEC_Subtract(&probe->mHitPos, &probe->mContactPos, &normal);
+    VEC_Subtract(&probe.mHitPos, &probe.mContactPos, &normal);
     length = VEC_Mag(&normal);
     if (length == 0) {
         normal.x = normal.y = normal.z = 0;
@@ -83,13 +83,13 @@ static inline Vec3 GetProbeMapOrigin(Map *map) {
     return map->mOrigin;
 }
 
-extern "C" s32 IsProbeFreeAt(MapColl *probe, Vec3 *position, s32 radius) {
+extern "C" s32 IsProbeFreeAt(MapColl &probe, Vec3 *position, s32 radius) {
     s32 localPos[2];
     s32 cell[2];
-    Map *map = probe->mMap;
+    Map *map = probe.mMap;
     if (map == NULL) {
-        probe->mMap = FindProbeMapContaining(gMapMgr, position);
-        map = probe->mMap;
+        probe.mMap = FindProbeMapContaining(gMapMgr, position);
+        map = probe.mMap;
     }
     if (map == NULL) {
         return FALSE;
@@ -147,7 +147,7 @@ extern "C" s32 IsProbeFreeAt(MapColl *probe, Vec3 *position, s32 radius) {
 }
 
 // Like MoveAndSlideAlongWalls, but a head-on hit steers diagonally ahead when a cell there is free.
-extern "C" s32 MoveAndSidestepAtWalls(MapColl *probe, Vec3 *start, Vec3 *target, Vec3 *result) {
+extern "C" s32 MoveAndSidestepAtWalls(MapColl &probe, Vec3 *start, Vec3 *target, Vec3 *result) {
     Vec3 from = *start;
     Vec3 wanted;
     Vec3 normal;
@@ -178,20 +178,20 @@ extern "C" s32 MoveAndSidestepAtWalls(MapColl *probe, Vec3 *start, Vec3 *target,
             }
             if (sidestepped != 0) {
                 Vec3 hitCopy;
-                Vec3 hitPos = probe->mHitPos;
+                Vec3 hitPos = probe.mHitPos;
                 hitCopy = hitPos;
                 CopyVec(&wanted, &hitCopy);
                 break;
             }
-            Vec3 nextFrom = probe->mHitPos;
+            Vec3 nextFrom = probe.mHitPos;
             from = nextFrom;
             HitNormal hitNormal = GetHitNormal(probe);
             normal = hitNormal;
-            Vec3 slidePos = probe->mReflectPos;
+            Vec3 slidePos = probe.mReflectPos;
             slide = slidePos;
             Vec3 fromCopy;
             fromCopy = from;
-            SubtractFromVec(&slide, &fromCopy);
+            SubtractFromVec(&slide, fromCopy);
             length = VEC_Mag(&slide);
             if (length == 0) {
                 Vec3 stopPos;
@@ -215,7 +215,7 @@ extern "C" s32 MoveAndSidestepAtWalls(MapColl *probe, Vec3 *start, Vec3 *target,
                     sideDir = slide;
                     sideStep = *ScaleVec(&sideDir, length);
                     sideBase = from;
-                    sidePos = *AddToVec(&sideBase, &sideStep);
+                    sidePos = *AddToVec(&sideBase, sideStep);
                     CopyVec(&wanted, &sidePos);
                 } else {
                     Vec3 fromStop;
@@ -239,7 +239,7 @@ extern "C" s32 MoveAndSidestepAtWalls(MapColl *probe, Vec3 *start, Vec3 *target,
                 slideUnit = slide;
                 slideStep = *ScaleVec(&slideUnit, length);
                 slideBase = from;
-                slideEnd = *AddToVec(&slideBase, &slideStep);
+                slideEnd = *AddToVec(&slideBase, slideStep);
                 CopyVec(&wanted, &slideEnd);
                 sidestepped = TRUE;
             }
@@ -252,7 +252,7 @@ extern "C" s32 MoveAndSidestepAtWalls(MapColl *probe, Vec3 *start, Vec3 *target,
     return hit;
 }
 
-extern "C" s32 MoveAndSlideAlongWalls(MapColl *probe, Vec3 *start, Vec3 *target, Vec3 *result) {
+extern "C" s32 MoveAndSlideAlongWalls(MapColl &probe, Vec3 *start, Vec3 *target, Vec3 *result) {
     Vec3 from = *start;
     Vec3 wanted;
     Vec3 normal;
@@ -281,20 +281,20 @@ extern "C" s32 MoveAndSlideAlongWalls(MapColl *probe, Vec3 *start, Vec3 *target,
             }
             if (slid != 0) {
                 Vec3 hitCopy;
-                Vec3 hitPos = probe->mHitPos;
+                Vec3 hitPos = probe.mHitPos;
                 hitCopy = hitPos;
                 CopyVec(&wanted, &hitCopy);
                 break;
             }
-            Vec3 nextFrom = probe->mHitPos;
+            Vec3 nextFrom = probe.mHitPos;
             from = nextFrom;
             HitNormal hitNormal = GetHitNormal(probe);
             normal = hitNormal;
-            Vec3 slidePos = probe->mReflectPos;
+            Vec3 slidePos = probe.mReflectPos;
             slide = slidePos;
             Vec3 fromCopy;
             fromCopy = from;
-            SubtractFromVec(&slide, &fromCopy);
+            SubtractFromVec(&slide, fromCopy);
             length = VEC_Mag(&slide);
             if (length == 0) {
                 Vec3 stopPos;
@@ -324,7 +324,7 @@ extern "C" s32 MoveAndSlideAlongWalls(MapColl *probe, Vec3 *start, Vec3 *target,
             Vec3 slideUnit;
             fromBase = from;
             wantedCopy = wanted;
-            move = *SubtractFromVec(&wantedCopy, &fromBase);
+            move = *SubtractFromVec(&wantedCopy, fromBase);
             NormalizeVec(&cross);
             crossCopy = cross;
             VEC_CrossProduct(&crossCopy, &normal, &crossCopy);
@@ -335,7 +335,7 @@ extern "C" s32 MoveAndSlideAlongWalls(MapColl *probe, Vec3 *start, Vec3 *target,
             slideUnit = slide;
             slideStep = *ScaleVec(&slideUnit, along);
             slideBase = from;
-            slideEnd = *AddToVec(&slideBase, &slideStep);
+            slideEnd = *AddToVec(&slideBase, slideStep);
             CopyVec(&wanted, &slideEnd);
             slid = TRUE;
             tries++;
@@ -417,7 +417,7 @@ extern "C" void AdvanceMapBgScroll(MapBg *mapBg) {
     }
     if (IsMapBgFullUploadPending(mapBg)) {
         if (mapBg->mIsActivated == 0) {
-            ActivateBgHandle(mapBg);
+            ActivateBgHandle(*mapBg);
             mapBg->mIsActivated = TRUE;
         }
         if ((mapBg->mIsRegistered != 0) ? mapBg->mIsSetUp : 0) {

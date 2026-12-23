@@ -23,24 +23,14 @@
 #define EFFECT_STATE_ACTIVE 1
 #define EFFECT_STATE_ENDED 2
 #define EFFECT_FINISH_REQUESTED 2
-struct Unk020655e0;
 class EffectMgr;
 
 struct Unk0206a944;
 
 class EffectControl;
 
-typedef struct Unk020655e0 {
-    /* 00 */ Vec3 mUnk_00;
-    /* 0c */ EffectControl *mUnk_0c;
-    /* 10 */ u8 pad_10[0x34 - 0x10];
-    /* 34 */ EffectControl *mUnk_34;
-    /* 38 */ u8 mUnk_38[0xe];
-    /* 46 */ u8 mUnk_46;
-} Unk020655e0;
-
 typedef struct Unk020655e0C : Unk0206a318C {
 } Unk020655e0C;
 
-u8 IsHitEffectKept(Unk020655e0 *area);
-u32 GetHitEffectBonus(Unk020655e0 *area);
+u8 IsHitEffectKept(HitArea *area);
+u32 GetHitEffectBonus(HitArea *area);

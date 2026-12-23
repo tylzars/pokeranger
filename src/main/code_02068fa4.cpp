@@ -35,7 +35,7 @@ void ComputeCurveBeamPoint(s32 progress, s32 fraction, Vec3 *point) {
         index = ((along << 6 & 0xffff) >> 4) * 2;
         firstCosine = gSinCosTable[index + 1];
         firstSine = gSinCosTable[index];
-        point->x = firstSine * radius + 0x800 >> 12;
+        point->x = MUL_FIXED12_ROUNDED(firstSine, radius);
         point->y = MUL_FIXED12_ROUNDED(firstCosine, radius);
         point->z = along;
         return;
@@ -65,7 +65,7 @@ void ComputeCurveBeamPoint(s32 progress, s32 fraction, Vec3 *point) {
     }
 }
 
-void UpdatePolygonEffectLifeTimer(Unk02068fa4 *effect) {
+void UpdatePolygonEffectLifeTimer(PolygonEffect *effect) {
     if (effect->mLifeTimer != 0) {
         effect->mLifeTimer -= 1;
         if (effect->mLifeTimer == 0) {
@@ -74,9 +74,9 @@ void UpdatePolygonEffectLifeTimer(Unk02068fa4 *effect) {
     }
 }
 
-void UpdateCurveBeamEffect(Unk02068fa4_H *effect) {
-    Unk02068fa4_G *params;
-    Unk02068fa4_G *hitParams;
+void UpdateCurveBeamEffect(PolygonEffect *effect) {
+    CurveBeamParams *params;
+    CurveBeamParams *hitParams;
     MtxFx33 matrix;
     Vec3 flatDirection;
     Vec3 point;
@@ -87,11 +87,11 @@ void UpdateCurveBeamEffect(Unk02068fa4_H *effect) {
     s32 negatedY;
     s32 i;
 
-    u32 frames = effect->mParams.mElapsedFrames;
+    u32 frames = effect->mUnk_3c_b.mElapsedFrames;
     if (frames < CURVE_BEAM_FRAME_COUNT) {
-        effect->mParams.mElapsedFrames = frames + 1;
+        effect->mUnk_3c_b.mElapsedFrames = frames + 1;
     }
-    params = &effect->mParams;
+    params = &effect->mUnk_3c_b;
     y = params->mEnd.y - params->mStart.y;
     z = params->mEnd.z - params->mStart.z;
     negatedY = -y;
@@ -110,30 +110,30 @@ void UpdateCurveBeamEffect(Unk02068fa4_H *effect) {
     matrix.mElements[2] = 0;
     matrix.mElements[1] = 0;
     matrix.mElements[5] = 0x1000;
-    ComputeCurveBeamPoint(_u32_div_f(effect->mParams.mElapsedFrames << 12, 69), 0x1000, &point);
+    ComputeCurveBeamPoint(_u32_div_f(effect->mUnk_3c_b.mElapsedFrames << 12, 69), 0x1000, &point);
     MTX_MultVec33(&point, &matrix, &point);
     VEC_Add(&point, &params->mStart, &point);
     SetEffectPos(&effect->mEffectHandle, &point);
-    hitParams = &effect->mParams;
+    hitParams = &effect->mUnk_3c_b;
     if (hitParams->mUseHitAreas != 0 && gMapMgr->mCurrentMap != NULL) {
         for (i = 0; i < POLYGON_EFFECT_HIT_AREA_COUNT; i++) {
             HitArea *area = FindHitArea(&gMapMgr->mCurrentMap->mHitAreas.mActiveList, hitParams->mHitAreaIds[i]);
             if (area != NULL) {
                 area->mFlags |= 1;
                 VEC_Subtract(&point, &params->mStart, &areaPosition);
-                VEC_MultAdd((((i << 12) / POLYGON_EFFECT_HIT_AREA_COUNT) + (effect->mParams.mElapsedFrames << 8)) &
+                VEC_MultAdd((((i << 12) / POLYGON_EFFECT_HIT_AREA_COUNT) + (effect->mUnk_3c_b.mElapsedFrames << 8)) &
                                 0xfff,
                             &areaPosition, &params->mStart, &areaPosition);
-                area->mPosX = areaPosition.x;
-                area->mPosY = areaPosition.y;
-                area->mPosZ = areaPosition.z;
+                area->mPos.x = areaPosition.x;
+                area->mPos.y = areaPosition.y;
+                area->mPos.z = areaPosition.z;
             }
         }
     }
 }
 
-void UpdateParticleEffect(Unk02068fa4_F *effect) {
-    Unk02068fa4_C *params = &effect->mParams;
+void UpdateParticleEffect(PolygonEffect *effect) {
+    ParticleEffectParams *params = &effect->mUnk_3c_c;
     s32 i;
     RandomState *random = &gMapMgr->mRandom;
     s32 sway;
@@ -144,22 +144,22 @@ void UpdateParticleEffect(Unk02068fa4_F *effect) {
     params->mSwayAngle += RandomBelow(random, 0x300) + 0x500;
     params->mSecondTiltAngle += RandomBelow(random, 0x400) + 0x700;
     for (i = 0; i < EFFECT_PARTICLE_COUNT; i++) {
-        params->mUnk_14[i].mOffsetX += params->mUnk_14[i].mVelocityX;
-        params->mUnk_14[i].mOffsetY -= params->mUnk_14[i].mVelocityY;
-        if (params->mUnk_14[i].mShape != 0) {
-            if (params->mUnk_14[i].mShape == 1) {
-                params->mUnk_14[i].mOffsetY -= 16;
+        params->mParticles[i].mOffsetX += params->mParticles[i].mVelocityX;
+        params->mParticles[i].mOffsetY -= params->mParticles[i].mVelocityY;
+        if (params->mParticles[i].mShape != 0) {
+            if (params->mParticles[i].mShape == 1) {
+                params->mParticles[i].mOffsetY -= 16;
             }
         } else {
             sway = gSinCosTable[(params->mSwayAngle >> 4) * 2];
-            params->mUnk_14[i].mOffsetX += sway >> 8;
+            params->mParticles[i].mOffsetX += sway >> 8;
             fall = gSinCosTable[(params->mSecondTiltAngle >> 4) * 2 + 1];
-            params->mUnk_14[i].mOffsetY -= ((fall + 0x1800 + RandomSigned(random, 0x800)) << 8) >> 16;
+            params->mParticles[i].mOffsetY -= ((fall + 0x1800 + RandomSigned(random, 0x800)) << 8) >> 16;
         }
     }
 }
 
-void UpdateRepeatingParticleEffect(Unk020691fc *effect) {
+void UpdateRepeatingParticleEffect(PolygonEffect *effect) {
     PolygonEffectRef ref;
     u16 *frames = &effect->mRepeatFrames;
 
@@ -171,7 +171,7 @@ void UpdateRepeatingParticleEffect(Unk020691fc *effect) {
     }
 }
 
-void TurnJaggedBeam(Unk02068fa4 *effect) {
+void TurnJaggedBeam(PolygonEffect *effect) {
     JaggedBeamParams *params = &effect->mParams;
     if (params->mHeadingPerFrame == 0) {
         return;
@@ -181,7 +181,7 @@ void TurnJaggedBeam(Unk02068fa4 *effect) {
     }
 }
 
-void UpdateJaggedBeamEffect(Unk02068fa4 *effect) {
+void UpdateJaggedBeamEffect(PolygonEffect *effect) {
     JaggedBeamParams *params = &effect->mParams;
     RandomState *random = &gMapMgr->mRandom;
     u16 framesRemaining;
@@ -223,17 +223,17 @@ void UpdateJaggedBeamEffect(Unk02068fa4 *effect) {
                     area->mFlags &= ~1;
                 } else {
                     area->mFlags |= 1;
-                    s32 x = params->mStartX;
-                    s32 y = params->mStartY;
-                    s32 z = params->mStartZ;
+                    s32 x = params->mStart.x;
+                    s32 y = params->mStart.y;
+                    s32 z = params->mStart.z;
                     s32 tableIndex = (params->mHeading >> 4) * 2;
                     s32 cosine = gSinCosTable[tableIndex + 1];
                     s32 sine = gSinCosTable[tableIndex];
                     x += MUL_FIXED12_ROUNDED(cosine, distance);
                     z += MUL_FIXED12_ROUNDED(sine, distance);
-                    area->mPosX = x;
-                    area->mPosY = y;
-                    area->mPosZ = z;
+                    area->mPos.x = x;
+                    area->mPos.y = y;
+                    area->mPos.z = z;
                     distance += 0x8000;
                 }
             }

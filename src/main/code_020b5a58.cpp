@@ -24,27 +24,11 @@ VramRef *DestructVramRef(VramRef *ref) {
     return ref;
 }
 
-TextureVramMgr::TextureVramMgr() {
+TextureVramMgr::TextureVramMgr()
+    : mTextureRefs(0), mPaletteRefs(0), mFreeRefs(NULL), mReleasedRefs(NULL), mFreePendingRefs(NULL) {
     VramRef *q;
     HeapBlock *p;
     s32 i;
-    mTextureRefs = 0;
-    mPaletteRefs = 0;
-    mFreeRefs = NULL;
-    mReleasedRefs = NULL;
-    mFreePendingRefs = NULL;
-    mFreeNodeHeap.mStart = 0;
-    mFreeNodeHeap.mEnd = 0;
-    mFreeNodeHeap.mHead = NULL;
-    mFreeNodeHeap.mTail = NULL;
-    mTextureHeap.mStart = 0;
-    mTextureHeap.mEnd = 0;
-    mTextureHeap.mHead = NULL;
-    mTextureHeap.mTail = NULL;
-    mPaletteHeap.mStart = 0;
-    mPaletteHeap.mEnd = 0;
-    mPaletteHeap.mHead = NULL;
-    mPaletteHeap.mTail = NULL;
     gTextureVramMgr = this;
     if (mFreeNodeHeap.mHead != NULL) {
         NopBlockHeap(&mFreeNodeHeap);

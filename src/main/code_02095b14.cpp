@@ -21,29 +21,20 @@ static inline void InitBlockHeap(BlockHeap *heap, u32 size) {
     heap->mEnd = size;
 }
 
-ObjCharsVramMgr *InitObjCharsVramMgr(ObjCharsVramMgr *mgr, u32 vramSize) {
-    mgr->mVramHeap.mStart = 0;
-    mgr->mVramHeap.mEnd = 0;
-    mgr->mVramHeap.mHead = NULL;
-    mgr->mVramHeap.mTail = NULL;
-    mgr->mNodeHeap.mStart = 0;
-    mgr->mNodeHeap.mEnd = 0;
-    mgr->mNodeHeap.mHead = NULL;
-    mgr->mNodeHeap.mTail = NULL;
-    InitBlockHeap(&mgr->mVramHeap, vramSize);
-    InitBlockHeap(&mgr->mNodeHeap, CHARS_VRAM_BLOCK_COUNT);
-    HeapBlock *node = mgr->mNodes;
+ObjCharsVramMgr::ObjCharsVramMgr(u32 vramSize) {
+    InitBlockHeap(&mVramHeap, vramSize);
+    InitBlockHeap(&mNodeHeap, CHARS_VRAM_BLOCK_COUNT);
+    HeapBlock *node = mNodes;
     for (s32 i = 0; i < CHARS_VRAM_BLOCK_COUNT; i++, node++) {
-        AllocHeapBlockFromStart(&mgr->mNodeHeap, node, 1, 1);
+        AllocHeapBlockFromStart(&mNodeHeap, node, 1, 1);
     }
-    CharsVramRef *ref = mgr->mRefs;
+    CharsVramRef *ref = mRefs;
     for (s32 i = 0; i < CHARS_VRAM_BLOCK_COUNT; i++, ref++) {
         if (ref != NULL) {
             ref->mBlock = NULL;
-            ref->mMgr = mgr;
+            ref->mMgr = this;
         }
     }
-    return mgr;
 }
 #pragma thumb on
 

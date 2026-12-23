@@ -376,7 +376,7 @@ int Pokemon::FindSidePointNearPlayer(Vec3 *b, s32 c) {
                     }
                     break;
             }
-            AddToVec(&v1[i], b);
+            AddToVec(&v1[i], *b);
             switch (k) {
                 case 0:
                     v1[i].x = v1[i].x & 0xfffff000;

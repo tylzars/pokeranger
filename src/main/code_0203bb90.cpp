@@ -130,7 +130,7 @@ u16 Pokemon::PickKind2IdleState() {
                         }
                         break;
                     case 9:
-                        if (*(u16 *) &mActionEffectTimer == 0 && IsFullyInView(this) != 0) {
+                        if (mActionEffectTimer == 0 && IsFullyInView(this) != 0) {
                             return 35;
                         }
                         break;

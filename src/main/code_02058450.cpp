@@ -4,8 +4,8 @@
 
 #pragma thumb off
 
-s32 GetCellTerrain(MapColl *probe, MapCellAttr *cell) {
-    Map *map = probe->mMap;
+s32 GetCellTerrain(MapColl &probe, MapCellAttr *cell) {
+    Map *map = probe.mMap;
     s32 terrain;
     if (map != NULL) {
         MapCollHeader *header = map->mCollHeader;

@@ -17,14 +17,14 @@ inline MapFgmHandle::MapFgmHandle() {
 }
 
 void SetAllWaitControls(CharacterMgr *mgr, u32 flags) {
-    Unk02003260A *characters = mgr->mCharacters;
+    Player *characters = mgr->mCharacters;
     u32 i = 0;
     s32 skipKind4 = flags & WAIT_CONTROLS_SKIP_KIND4;
     s32 skipControlled = flags & WAIT_CONTROLS_SKIP_CONTROLLED;
-    Unk02003260A *character;
+    Character *character;
     for (; i < mgr->mCharacterCount; i++) {
         character = &characters[i];
-        if (character->mUnk_04 != 0) {
+        if (character->CharacterHandleKey::mSerial != 0) {
             if (skipKind4 != 0) {
                 if (character->GetCharacterKind() == 4) {
                     continue;
@@ -40,21 +40,21 @@ void SetAllWaitControls(CharacterMgr *mgr, u32 flags) {
     }
 }
 
-void SetTurnControl(CharacterMgr *mgr, Unk02003260A *character, s32 heading, s32 turnPerFrame) {
+void SetTurnControl(CharacterMgr *mgr, Character *character, s32 heading, s32 turnPerFrame) {
     if (character != NULL) {
         RemoveActionControl(mgr, character);
         character->mControl = new (gCharacterMgr) ControlTurn(heading, turnPerFrame);
     }
 }
 
-void SetKeepTurnedControl(CharacterMgr *mgr, Unk02003260A *character, Unk02003260A *target, s32 turnPerFrame) {
+void SetKeepTurnedControl(CharacterMgr *mgr, Character *character, Character *target, s32 turnPerFrame) {
     if (character != NULL) {
         RemoveActionControl(mgr, character);
         character->mControl = new (gCharacterMgr) ControlTurnChar(target, turnPerFrame, 0);
     }
 }
 
-void SetTurnToCharacterControl(CharacterMgr *mgr, Unk02003260A *character, Unk02003260A *target, s32 turnPerFrame) {
+void SetTurnToCharacterControl(CharacterMgr *mgr, Character *character, Character *target, s32 turnPerFrame) {
     if (character != NULL) {
         RemoveActionControl(mgr, character);
         character->mControl = new (gCharacterMgr) ControlTurnChar(target, turnPerFrame, 1);
@@ -63,7 +63,7 @@ void SetTurnToCharacterControl(CharacterMgr *mgr, Unk02003260A *character, Unk02
 
 inline ControlWalk::ControlWalk(Unk020067acB *a, s32 b) : ControlMove(a, b) {}
 
-void SetWalkControl(CharacterMgr *mgr, Unk02003260A *character, Vec3 *goal) {
+void SetWalkControl(CharacterMgr *mgr, Character *character, Vec3 *goal) {
     ControlMove *control;
     if (character != NULL) {
         RemoveActionControl(mgr, character);
@@ -72,7 +72,7 @@ void SetWalkControl(CharacterMgr *mgr, Unk02003260A *character, Vec3 *goal) {
     }
 }
 
-void SetWalkPointsControl(CharacterMgr *mgr, Unk02003260A *character, s32 firstPoint, s32 endPoint) {
+void SetWalkPointsControl(CharacterMgr *mgr, Character *character, s32 firstPoint, s32 endPoint) {
     Control *control;
     if (character != NULL) {
         RemoveActionControl(mgr, character);
@@ -81,7 +81,7 @@ void SetWalkPointsControl(CharacterMgr *mgr, Unk02003260A *character, s32 firstP
     }
 }
 
-void SetRunControl(CharacterMgr *mgr, Unk02003260A *character, Vec3 *goal) {
+void SetRunControl(CharacterMgr *mgr, Character *character, Vec3 *goal) {
     ControlRun *control;
     if (character != NULL) {
         RemoveActionControl(mgr, character);
@@ -90,7 +90,7 @@ void SetRunControl(CharacterMgr *mgr, Unk02003260A *character, Vec3 *goal) {
     }
 }
 
-void SetRunSpeedControl(CharacterMgr *mgr, Unk02003260A *character, Vec3 *goal, s32 runSpeed) {
+void SetRunSpeedControl(CharacterMgr *mgr, Character *character, Vec3 *goal, s32 runSpeed) {
     ControlRun *control;
     if (character != NULL) {
         RemoveActionControl(mgr, character);
@@ -99,7 +99,7 @@ void SetRunSpeedControl(CharacterMgr *mgr, Unk02003260A *character, Vec3 *goal, 
     }
 }
 
-void SetRunPointsControl(CharacterMgr *mgr, Unk02003260A *character, s32 firstPoint, s32 endPoint) {
+void SetRunPointsControl(CharacterMgr *mgr, Character *character, s32 firstPoint, s32 endPoint) {
     Control *control;
     if (character != NULL) {
         RemoveActionControl(mgr, character);
@@ -108,7 +108,7 @@ void SetRunPointsControl(CharacterMgr *mgr, Unk02003260A *character, s32 firstPo
     }
 }
 
-void SetRunCurveControl(CharacterMgr *mgr, Unk02003260A *character, s32 heading, s32 endHeading, s32 curveDelay) {
+void SetRunCurveControl(CharacterMgr *mgr, Character *character, s32 heading, s32 endHeading, s32 curveDelay) {
     if (character != NULL) {
         RemoveActionControl(mgr, character);
         character->mControl = new (gCharacterMgr) ControlRunCurve(heading, endHeading, curveDelay);

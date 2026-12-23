@@ -171,10 +171,10 @@ Yakumono::Yakumono(MapObjectSpawnParams *b, Map *c)
         mDrawDesc = 0;
     }
     if (mDrawDesc != 0 && mDrawDesc->mUnk_1e != 0) {
-        GetBillboardTexture(&(Billboard &) *this)->mFlags |= 0x20;
+        GetBillboardTexture(*this)->mFlags |= 0x20;
     }
     YakumonoListEntry *i2 = gYakumonoCsv->mYakumonoList[mYakumonoId].mEntry;
-    const void *d;
+    const char *d;
     if (i2 == 0) {
         d = 0;
     } else {
@@ -196,7 +196,7 @@ Yakumono::Yakumono(MapObjectSpawnParams *b, Map *c)
             mObjDescs[i] = 0;
         }
     }
-    SetBillboardColor(&(Billboard &) *this, 0x7fff);
+    SetBillboardColor(*this, 0x7fff);
     if (mDrawDesc != 0) {
         if (mDrawDesc->mAlpha != 31) {
             mAlpha = mDrawDesc->mAlpha;
@@ -221,9 +221,9 @@ Yakumono::Yakumono(MapObjectSpawnParams *b, Map *c)
     Billboard::mScale.z = v.z;
     Vec3 w = b->mPosition;
     SetPosition(&w);
-    mUnk_390.x = w.x;
-    mUnk_390.y = w.y;
-    mUnk_390.z = w.z;
+    mPrevPos.x = w.x;
+    mPrevPos.y = w.y;
+    mPrevPos.z = w.z;
     if (mDrawDesc != 0) {
         if (mDrawDesc->mAngleDegrees != 0) {
             mAngle = -((mDrawDesc->mAngleDegrees << 16) / 360);
@@ -274,19 +274,19 @@ Yakumono::Yakumono(MapObjectSpawnParams *b, Map *c)
         switch (mDrawDesc->mTouchShape) {
             case YAKUMONO_TOUCH_NONE:
             default:
-                SetTouchListed(&(TPTarget &) *this, 0);
+                SetTouchListed(*this, 0);
                 TPTarget::mTouchFlags = TPTarget::mTouchFlags & ~2;
                 break;
             case YAKUMONO_TOUCH_CIRCLE: {
-                SetTouchListed(&(TPTarget &) *this, 1);
+                SetTouchListed(*this, 1);
                 TPTarget::mTouchFlags = TPTarget::mTouchFlags | 2;
                 u32 e = mDrawDesc->mTouchWidth;
                 TPTarget::mTouchShape = 0;
-                *(s32 *) &this->TPTarget::mTouchExtentX = e >> 1;
+                TPTarget::mUnk_24_w = e >> 1;
                 break;
             }
             case YAKUMONO_TOUCH_RECT: {
-                SetTouchListed(&(TPTarget &) *this, 1);
+                SetTouchListed(*this, 1);
                 TPTarget::mTouchFlags = TPTarget::mTouchFlags | 2;
                 u32 e = (u32) mDrawDesc->mTouchHeight >> 1;
                 u32 f = (u32) mDrawDesc->mTouchWidth >> 1;
@@ -297,7 +297,7 @@ Yakumono::Yakumono(MapObjectSpawnParams *b, Map *c)
             }
         }
     } else {
-        SetTouchListed(&(TPTarget &) *this, 0);
+        SetTouchListed(*this, 0);
         TPTarget::mTouchFlags = TPTarget::mTouchFlags & ~2;
     }
     ClearYakumonoTotals(this);

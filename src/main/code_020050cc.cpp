@@ -8,26 +8,26 @@
 
 #pragma thumb on
 
-void SetCondition8EffectHold(Unk02003260A *character, int enabled) {
+void SetCondition8EffectHold(Character *character, int enabled) {
     if (enabled) {
-        if ((character->mUnk_41c & 8) == 0) {
+        if ((character->mConditionFlags & 8) == 0) {
             Vec3 offset;
             Vec3 position;
             Vec3 *characterPosition;
             Unk0206a318C effectHandle;
-            character->mUnk_41c |= 8;
-            character->mUnk_448 = 0;
-            offset = character->vfunc_124();
-            characterPosition = character->vfunc_130();
+            character->mConditionFlags |= 8;
+            character->mConditionFrames = 0;
+            offset = character->func_02002434();
+            characterPosition = character->vfunc_08();
             position = *characterPosition;
-            AddToVec(&position, &offset);
-            SetEffectHandle(&effectHandle, SpawnEffect(&character->mMap->mEffectMgr, 0x7d, (Pokemon *) character,
+            AddToVec(&position, offset);
+            SetEffectHandle(&effectHandle, SpawnEffect(&character->mUnk_00->mEffectMgr, 0x7d, (Pokemon *) character,
                                                        &position, 0, 0, 0xffff, 0, 0, 6));
             character->mUnk_44c.mUnk_00 = effectHandle.mUnk_00;
             character->mUnk_44c.mUnk_04 = effectHandle.mUnk_04;
         }
     } else {
-        character->mUnk_41c &= ~0xc;
+        character->mConditionFlags &= ~0xc;
         if (IsEffectAlive(&character->mUnk_44c) != 0) {
             StopEffect(&character->mUnk_44c);
         }

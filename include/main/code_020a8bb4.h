@@ -5,17 +5,16 @@
 #include "main/code_02066774.h"
 #include "main/code_02066e28.h"
 
-class UnkStruct_0204774c;
+class Map;
 struct Trial;
 
 u32 GetSpeciesOrPartnerSpecies(Trial *trial, s32 speciesId);
 void RemoveDepartedCharacters(Trial *trial);
-BOOL IsNoCharacterLeaving(Trial *trial, UnkStruct_0204774c *map);
-void StartCharacterLeaving(Trial *trial, UnkStruct_0204774c *map, s32 slot, s32 stateValue);
-void UnpinCharacter(Trial *trial, UnkStruct_0204774c *map, s32 slot);
-void MoveTrialCharacterToPoint(Trial *trial, UnkStruct_0204774c *map, s32 slot, s32 offsetX, s32 offsetY,
-                               s32 commandArg3);
-void PinCharacter(Trial *trial, UnkStruct_0204774c *map, s32 slot);
+BOOL IsNoCharacterLeaving(Trial *trial, Map *map);
+void StartCharacterLeaving(Trial *trial, Map *map, s32 slot, s32 stateValue);
+void UnpinCharacter(Trial *trial, Map *map, s32 slot);
+void MoveTrialCharacterToPoint(Trial *trial, Map *map, s32 slot, s32 offsetX, s32 offsetY, s32 commandArg3);
+void PinCharacter(Trial *trial, Map *map, s32 slot);
 void UpdatePinnedCharacters(Trial *trial);
 void InitTrialFields(Trial *trial);
 

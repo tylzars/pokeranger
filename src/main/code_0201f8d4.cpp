@@ -64,7 +64,7 @@ void StartScreenFade(void *fade, s32 screen, s32 state, s32 frames, s32 delay) {
     gScreenFades[screen].mFadeFrameCount = frames;
     gScreenFades[screen].mDelayTimer += delay;
     if (frames == 0 && delay == 0) {
-        ((void (*)(void *)) UpdateScreenFades)(fade);
+        UpdateScreenFades(fade);
     }
 }
 
@@ -200,7 +200,7 @@ void SetSubVisiblePlanes(void *fade, s32 planes) {
     QueueCallOneArg(gCallQueue, 0x2c, planes);
 }
 
-void UpdateScreenFades() {
+void UpdateScreenFades(void *unused) {
     s32 i;
     s32 levelZero;
     s32 levelMin;
@@ -323,7 +323,7 @@ void ApplyFadeVolume(void *fade) {
 }
 
 void UpdateScreenFadesAndVolume(void *fade) {
-    UpdateScreenFades();
+    UpdateScreenFades(fade);
     ApplyFadeVolume(fade);
 }
 
@@ -386,7 +386,7 @@ void DrawIrisFade(void *fade, s32 screen) {
     u32 topCenter;
     u32 bottomY;
     Vec3 *playerPos;
-    UnkStruct_02007bc4 *player;
+    Player *player;
     Map *map;
     if (screen == 0) {
         level = gScreenFades[screen].mLevel;
@@ -414,9 +414,9 @@ void DrawIrisFade(void *fade, s32 screen) {
             chosenCenter.mCoords[1] = 0x60;
             player = GetPlayerCharacter(&gGameData->mParties[gIrisPlayerIndex]);
             if (player != NULL) {
-                map = player->mMap;
+                map = player->mUnk_00;
                 if (map != NULL) {
-                    playerPos = player->vfunc_130();
+                    playerPos = player->vfunc_08();
                     x = ((playerPos->z - map->mLookAtInMap.z - map->mOrigin.z) >> 9) -
                         ((playerPos->y - map->mLookAtInMap.y - map->mOrigin.y) >> 9);
                     y = ((playerPos->x - map->mLookAtInMap.x - map->mOrigin.x) >> 9) + 0x80;

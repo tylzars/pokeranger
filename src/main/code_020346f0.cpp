@@ -307,7 +307,7 @@ int Pokemon::GetCirclingHeading() {
     w.x = mTarget.x;
     w.y = mTarget.y;
     w.z = mTarget.z;
-    Vec3 *r = AddToVec(&w, &v);
+    Vec3 *r = AddToVec(&w, v);
     s32 x = r->x;
     s32 y = r->y;
     s32 z = r->z;
@@ -319,7 +319,7 @@ int Pokemon::GetCirclingHeading() {
     u.x = mTarget.x;
     u.y = mTarget.y;
     u.z = mTarget.z;
-    r = SubtractFromVec(&u, &v);
+    r = SubtractFromVec(&u, v);
     s32 x2 = r->x;
     s32 y2 = r->y;
     s32 z2 = r->z;

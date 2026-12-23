@@ -136,7 +136,7 @@ CaptureRequest::CaptureRequest(const CaptureRequest &a) {
         mPokemon.mEntries[i].mHasCharacter = a.mPokemon.mEntries[i].mHasCharacter;
         Unk0201f3d0C t = (Unk0201f3d0C) a.mPokemon.mEntries[i].mHandle.mCharacter;
         Unk0201f3d0D u = (Unk0201f3d0D) a.mPokemon.mEntries[i].mHandle.mSerial;
-        mPokemon.mEntries[i].mHandle.mCharacter = (Unk02003260A *) t;
+        mPokemon.mEntries[i].mHandle.mCharacter = (Character *) t;
         mPokemon.mEntries[i].mHandle.mSerial = u;
     }
 }
@@ -407,7 +407,7 @@ void ModeMgr::Update() {
 
 s32 ModeMgr::SetPlayerDragVisible(s32 player, u8 visible) {
     if (mCurrentMode != NULL) {
-        mCurrentMode->SetPlayerDragVisible((&gGameData->mPlayerInputIndices)[player], visible);
+        mCurrentMode->SetPlayerDragVisible(gGameData->mPlayerInputIndices[player], visible);
         return visible;
     }
     return 0;
@@ -415,7 +415,7 @@ s32 ModeMgr::SetPlayerDragVisible(s32 player, u8 visible) {
 
 s32 ModeMgr::SetPlayerPriorityLimitRaised(s32 player, s32 raised) {
     if (mCurrentMode != NULL) {
-        s32 inputIndex = (&gGameData->mPlayerInputIndices)[player];
+        s32 inputIndex = gGameData->mPlayerInputIndices[player];
         if (raised != 0) {
             mCurrentMode->SetPlayerPriorityLimit(inputIndex, 7);
         } else {
@@ -437,7 +437,7 @@ s32 ModeMgr::SetAllPriorityLimitsRaised(s32 raised) {
 
 s32 ModeMgr::SetMenuPriorityLimitRaised(s32 player, s32 raised) {
     if (mCurrentMode != NULL) {
-        s32 inputIndex = (&gGameData->mPlayerInputIndices)[player];
+        s32 inputIndex = gGameData->mPlayerInputIndices[player];
         if (raised != 0) {
             mCurrentMode->SetPlayerPriorityLimit(inputIndex, 7);
         } else {
@@ -740,7 +740,7 @@ void ModeMgr::SetHpGaugeShowNowRequested(u8 requested) {
     }
 }
 
-void ModeMgr::SetMessageCharacter(Unk02003260A *character) {
+void ModeMgr::SetMessageCharacter(Character *character) {
     if (mCurrentMode != NULL) {
         mCurrentMode->SetMessageCharacter(character);
     }
@@ -1378,7 +1378,7 @@ void ModeBase::SetMenuSaveEnabled(u8 value) {}
 
 void ModeBase::SetHpGaugeShowNowRequested(u8 requested) {}
 
-void ModeBase::SetMessageCharacter(Unk02003260A *character) {}
+void ModeBase::SetMessageCharacter(Character *character) {}
 
 void ModeBase::SetMessagesDisabled(u8 disabled) {}
 

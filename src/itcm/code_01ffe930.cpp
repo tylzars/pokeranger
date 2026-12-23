@@ -71,9 +71,7 @@ extern "C" s32 TryGetShapeOffset(CollisionShape *first, Vec3 *offset, CollisionS
     return TRUE;
 }
 
-extern "C" s32 DoShapesOverlap(void *firstArg, void *secondArg) {
-    CollisionShape *shape = (CollisionShape *) firstArg;
-    CollisionShape *other = (CollisionShape *) secondArg;
+extern "C" s32 DoShapesOverlap(CollisionShape *shape, CollisionShape *other) {
     Vec3 offset;
     s32 reach = shape->mScaledExtent + other->mScaledExtent;
     if (TryGetShapeOffset(shape, &offset, other, reach) == 0) {

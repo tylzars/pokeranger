@@ -6,13 +6,13 @@
 #pragma thumb on
 
 // Ids from 0x8000 pick a built-in control, lower ids start a script.
-void SetCharacterScript(CharacterMgr *manager, Unk02003260A *character, s32 scriptId) {
+void SetCharacterScript(CharacterMgr *manager, Character *character, s32 scriptId) {
     RemoveCharacterScript(manager, character);
     if (scriptId < CHARACTER_SCRIPT_FIRST_BUILTIN) {
         if (gScriptMgr != NULL) {
-            character->mUnk_474 = StartScriptThread(gScriptMgr, scriptId, character, 0);
+            character->mScriptThread = StartScriptThread(gScriptMgr, scriptId, character, 0);
         }
     } else {
-        character->mUnk_468 = CreateScriptControl(manager, scriptId);
+        character->mScriptControl = CreateScriptControl(manager, scriptId);
     }
 }

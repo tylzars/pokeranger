@@ -7,11 +7,11 @@
 #include "main/code_02098a3c.h"
 #include "code_020d339c.h"
 
-struct Unk02003260A;
+class Character;
 struct ScriptMgr;
 struct ScriptThread;
 
-s32 StartPartyScriptThread(ScriptMgr *mgr, s32 scriptId, s32 partyIndex, Unk02003260A *owner);
+s32 StartPartyScriptThread(ScriptMgr *mgr, s32 scriptId, s32 partyIndex, Character *owner);
 void ExecNewScriptThreads(ScriptMgr *mgr);
 void ExecScriptThreads(ScriptMgr *mgr);
 ScriptMgr *ReleaseScriptMgr(ScriptMgr *mgr);
@@ -19,7 +19,7 @@ ScriptMgr *InitScriptMgr(ScriptMgr *a, s32 b, s32 c);
 void JumpThreadToScript(ScriptThread *thread, s32 scriptId);
 BOOL IsThreadAtScriptEnd(ScriptThread *thread);
 BOOL IsThreadAtScriptStart(ScriptThread *thread);
-void SetThreadOwnerAndExec(ScriptThread *thread, Unk02003260A *owner);
+void SetThreadOwnerAndExec(ScriptThread *thread, Character *owner);
 void ExecScriptMgrThread(ScriptThread *thread);
 
 s32 GetEightWayHeading(s32 direction);

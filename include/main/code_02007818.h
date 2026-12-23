@@ -2,5 +2,5 @@
 
 #include "types.h"
 #include "main/code_02003260.h"
-void SetCharacterHandle(CharacterHandle *handle, Unk02003260A *object);
+void SetCharacterHandle(CharacterHandle *handle, Character *object);
 BOOL IsCharacterHandleValid(void *self);

@@ -619,7 +619,7 @@ void ObjOpenWin::UpdateObj() {
     if (mIsBusy != 0) {
         mTimer = mTimer - 1;
         if (mTimer > 10) {
-            AddToVec(&mPos, &mVelocity);
+            AddToVec(&mPos, mVelocity);
             SetObjPositionVec(this, &mPos);
             mUnk_70 = mScale;
             mUnk_74 = 0;

@@ -3,4 +3,4 @@
 #include "types.h"
 #include "main/code_02003260.h"
 
-void SetCondition8EffectHold(Unk02003260A *character, int enabled);
+void SetCondition8EffectHold(Character *character, int enabled);

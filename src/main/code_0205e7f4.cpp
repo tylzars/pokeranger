@@ -122,9 +122,48 @@ void BuildMapArrows(MapArrows *arrows) {
     }
 }
 
+static inline s32 func_0205eab0_inline(MapArrow *arrow, s32 heading, s32 angleZero, s32 turnedAway, s32 noAngle) {
+    s32 delta;
+    s32 angle;
+    switch (arrow->mDirection) {
+        case MAP_ARROW_NEG_Z:
+            angle = angleZero;
+            break;
+
+        case MAP_ARROW_POS_Z:
+            angle = -0x3244;
+            break;
+
+        case MAP_ARROW_NEG_X:
+            angle = -0x1922;
+            break;
+
+        case MAP_ARROW_POS_X:
+            angle = 0x1922;
+            break;
+
+        default:
+            return noAngle;
+    }
+
+    delta = angle - heading;
+    if (delta > 0x3244) {
+        delta -= (delta + 0x3244) / 0x6488 * 0x6488;
+    } else if (delta < -0x3244) {
+        delta += (((delta < 0) ? (-delta) : (delta)) + 0x3244) / 0x6488 * 0x6488;
+    }
+    if (delta < 0) {
+        delta = -delta;
+    }
+    if (delta < 0xc91) {
+        return 1;
+    }
+    return turnedAway;
+}
+
 void UpdateMapArrowFacing(MapArrows *arrows) {
-    UnkStruct_02007bc4 *actor = GetPlayerCharacter(&gGameData->mParties[gGameData->mLocalPlayerIndex]);
-    Vec3 actorPos = *actor->vfunc_130();
+    Player *actor = GetPlayerCharacter(&gGameData->mParties[gGameData->mLocalPlayerIndex]);
+    Vec3 actorPos = *actor->vfunc_08();
     s32 i = 0;
     s32 angleZero = 0;
     s32 turnedAway = 0;
@@ -134,52 +173,14 @@ void UpdateMapArrowFacing(MapArrows *arrows) {
     for (i = 0; i < arrows->mArrowCount; i++) {
         MapArrow *arrow = &arrows->mArrows[i];
         s32 heading;
-        s32 delta;
-        s32 angle;
         s32 facing;
         if (arrow->mEnabled == 0) {
             continue;
         }
         if (arrow->mMinX <= actorPos.x && arrow->mMaxX >= actorPos.x && arrow->mMinZ <= (actorZ = actorPos.z) &&
             arrow->mMaxZ >= actorZ) {
-            heading = actor->vfunc_138();
-            switch (arrow->mDirection) {
-                case MAP_ARROW_NEG_Z:
-                    angle = angleZero;
-                    break;
-
-                case MAP_ARROW_POS_Z:
-                    angle = -0x3244;
-                    break;
-
-                case MAP_ARROW_NEG_X:
-                    angle = -0x1922;
-                    break;
-
-                case MAP_ARROW_POS_X:
-                    angle = 0x1922;
-                    break;
-
-                default:
-                    facing = noAngle;
-                    goto done;
-            }
-
-            delta = angle - heading;
-            if (delta > 0x3244) {
-                delta -= (delta + 0x3244) / 0x6488 * 0x6488;
-            } else if (delta < -0x3244) {
-                delta += (((delta < 0) ? (-delta) : (delta)) + 0x3244) / 0x6488 * 0x6488;
-            }
-            if (delta < 0) {
-                delta = -delta;
-            }
-            if (delta < 0xc91) {
-                facing = 1;
-            } else {
-                facing = turnedAway;
-            }
-        done:
+            heading = actor->GetHeading();
+            facing = func_0205eab0_inline(arrow, heading, angleZero, turnedAway, noAngle);
             if (facing != 0) {
                 arrow->mFacing = TRUE;
                 continue;

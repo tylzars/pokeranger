@@ -24,9 +24,6 @@ public:
     }
     virtual ~ModeTitleMsgWindow() {}
     BOOL ContainsPoint(s32 a, s32 b);
-
-    /* 108 */ u8 mChoice;
-    /* 109 */ u8 mTouchDisabled;
 };
 
 class MenuFileSelect : private MenuBase {

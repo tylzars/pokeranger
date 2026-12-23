@@ -90,6 +90,7 @@ public:
 #include "main/code_020b7ac8.h"
 #include "main/code_020346f0.h"
 
+struct Unk0201c46cA;
 struct MapCreateParams;
 class EffectControl;
 struct Unk0206e77c;
@@ -106,84 +107,9 @@ struct MapRecord;
 struct MapSpawnMgr;
 struct MapArrows;
 
-struct StoredMapCharacter {
-    /* 00 */ s32 mSpawnId;
-    /* 04 */ s32 mCharacterId;
-    /* 08 */ Vec3 mPosition;
-    /* 14 */ s32 mHeading;
-    /* 18 */ u16 mKind;
-    /* 1a */ u16 mSpawnCharacterId;
-    /* 1c */ u32 mCharacterFlags;
-    /* 20 */ s32 mTalkMessageId;
-    /* 24 */ s32 mTalkScriptId;
-    /* 28 */ s32 mScriptId;
-    /* 2c */ Unk020067acC mScriptControlState;
-    /* 3c */ StatusValues mKindValue;
-};
-
-struct MapSpecialTimedState {
-    /* 00 */ s32 mState;
-    /* 04 */ s32 mTimer;
-};
-
-struct Unk0205dbd4C {
-    /* 00 */ s32 mSpeed;
-    /* 04 */ s32 mMode;
-    /* 08 */ u8 mLock;
-    /* 09 */ u8 mCentering;
-    /* 0a */ u8 pad_0a[0x2];
-};
-
-struct StoredMapSpecial {
-    /* 00 */ u8 mPaused;
-    /* 01 */ u8 mDisabled;
-    /* 02 */ u8 mSunlightPaused;
-    /* 03 */ u8 pad_03[0x1];
-    /* 04 */ s32 mScriptFgmId;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mBaseFlowX;
-    /* 10 */ s32 mBaseFlowY;
-    /* 14 */ s32 mBaseFlowZ;
-    /* 18 */ s32 mBaseFlowSpeed;
-    /* 1c */ s32 mBaseFlowMode;
-    /* 20 */ Unk0205dbd4C mFlowKinds[4];
-    /* 50 */ s16 mKindValue;
-    /* 52 */ u8 mKindSecondValue;
-    /* 53 */ u8 pad_53[0x1];
-    /* 54 */ MapSpecialTimedState mKindData[4];
-};
+#include "main/code_0205dbd4.h"
 
 struct MapRecord;
-
-struct Unk020519ccB {
-    /* 0000 */ u8 pad_0000[0x14e0];
-    /* 14e0 */ u8 mIsFieldPlayerWritten;
-    /* 14e1 */ u8 pad_14e1[0x3];
-    /* 14e4 */ s32 mIdleScriptTimer;
-    /* 14e8 */ s32 mIdleScriptDelay;
-    /* 14ec */ s32 mIdleScriptId;
-    /* 14f0 */ u8 mCancelsIdleScript;
-    /* 14f1 */ u8 pad_14f1[0x3];
-    /* 14f4 */ s32 mDelayedScriptTimer;
-    /* 14f8 */ s32 mDelayedScriptId;
-    /* 14fc */ u8 mKeepsCaptureEndScript;
-    /* 14fd */ u8 pad_14fd[0x3];
-    /* 1500 */ s32 mCaptureEndScriptId;
-    /* 1504 */ s32 mCaptureBlockScriptId;
-    /* 1508 */ s32 mHelpDoneScriptId;
-    /* 150c */ u8 pad_150c[0x93c];
-    /* 1e48 */ u8 mIsMapStateWritten;
-    /* 1e49 */ u8 mGrayTintOn;
-    /* 1e4a */ u8 pad_1e4a[0x2];
-    /* 1e4c */ s32 mMapId;
-    /* 1e50 */ s32 mShakePatternId;
-    /* 1e54 */ u16 mGrayTintColor;
-    /* 1e56 */ u8 pad_1e56[0x2];
-    /* 1e58 */ s32 mRandomValue;
-    /* 1e5c */ u32 mCharacterCount;
-    /* 1e60 */ StoredMapCharacter mCharacters[64];
-    /* 3060 */ StoredMapSpecial mSpecialState;
-};
 
 struct MapFgmStep {
     /* 00 */ u16 mTimer;
@@ -371,6 +297,8 @@ public:
 
 struct Yakumono;
 
+class Item;
+
 class MapYakumonoList {
 public:
     MapYakumonoList();
@@ -383,9 +311,9 @@ class MapItemList {
 public:
     MapItemList();
     ~MapItemList();
-    Unk02003260A *GetFirstItem();
+    Character *GetFirstItem();
 
-    /* 0000 */ Unk02003260A *mHead;
+    /* 0000 */ Item *mHead;
     /* 0004 */ u16 mFlashColor;
     /* 0006 */ u8 mFlashBlend;
     /* 0007 */ u8 pad_0007[0x1];
@@ -408,7 +336,7 @@ public:
     virtual PokemonList *GetLineupList();
     virtual s32 TryMapFollowWithCamera(MapCamera *a, s32 b);
     virtual s32 ContainsPoint(const Vec3 *a);
-    virtual void SetLookAt(const Vec3 *a);
+    virtual void SetLookAt(const Vec3 &a);
     virtual Vec3 *GetLookAt();
     virtual void SetLookAtInMap(Vec3 *a);
     virtual Vec3 *GetHomeLookAt();
@@ -444,7 +372,7 @@ public:
     virtual void SetTimePenaltyEnabled(u8 a);
     virtual void SetScoringEnabled(u8 a);
     virtual void SetLineNeedsAllAtOnce(u8 a);
-    virtual void AddCapture(Unk02003260A *a, s32 b);
+    virtual void AddCapture(Character *a, s32 b);
     virtual void RequestStopCapture();
     virtual void SetMapIcon19Locked(s32 a);
     virtual s32 IsMapIcon19Locked();
@@ -465,7 +393,7 @@ public:
     virtual s32 IsTelopEndActive();
     virtual s64 GetTotalLineLength();
     virtual void StartDamageEffect(s32 a);
-    virtual Unk02003260A *GetTarget(s32 a);
+    virtual Character *GetTarget(s32 a);
     virtual void SetPickMessageHidden(s32 a);
     virtual void StartReleaseSelection();
     virtual s32 IsReleaseSelectionDone();
@@ -482,7 +410,7 @@ public:
     static void *operator new(unsigned long a) {
         return ::operator new(a);
     }
-    Map(MapCreateParams *a, Unk020519ccB *b, s32 c, s32 d, s32 e);
+    Map(Unk0201c46cA *a, SaveData *b, s32 c, s32 d, s32 e);
     Vec3 FindRecordPosBelow(Vec3 *b);
     void SetSecondMapBgScroll(s32 a, s32 b);
     void SetFirstMapBgScroll(s32 a, s32 b);
@@ -491,7 +419,7 @@ public:
     s32 UsesBlackDim();
     s32 GetFgmVolume();
     void UpdateMosaicShake();
-    void SaveMapState(Unk020519ccB *a);
+    void SaveMapState(SaveData *a);
     MapItemList *GetItemList();
     Unk020519ccK *GetCharacterList();
     u8 GetMapStatIndex();
@@ -634,7 +562,7 @@ public:
     virtual void SetTimePenaltyEnabled(u8 a);
     virtual void SetScoringEnabled(u8 a);
     virtual void SetLineNeedsAllAtOnce(u8 a);
-    virtual void AddCapture(Unk02003260A *a, s32 b);
+    virtual void AddCapture(Character *a, s32 b);
     virtual void RequestStopCapture();
     virtual void SetMapIcon19Locked(s32 a);
     virtual s32 IsMapIcon19Locked();
@@ -655,7 +583,7 @@ public:
     virtual s32 IsTelopEndActive();
     virtual s64 GetTotalLineLength();
     virtual void StartDamageEffect(s32 a);
-    virtual Unk02003260A *GetTarget(s32 a);
+    virtual Character *GetTarget(s32 a);
     virtual void SetPickMessageHidden(s32 a);
     virtual void StartReleaseSelection();
     virtual s32 IsReleaseSelectionDone();
@@ -828,7 +756,7 @@ void ArrangeLineup(MapSnatch *mapSnatch);
 
 #include "main/code_02021cc0.h"
 
-Unk02003260A *CreateLineupPokemon(MapSnatch *mapSnatch, s32 b, Vec3 *c, Unk02003260A *d);
+Character *CreateLineupPokemon(MapSnatch *mapSnatch, s32 b, Vec3 *c, Character *d);
 CaptureLine *CreateMapCaptureLine(MapSnatch *mapSnatch);
 void ClearLineupPick(MapSnatch *mapSnatch);
 void RequestCaptureSizedInstantMessage(MapSnatch *mapSnatch, s32 messageId, s32 messageArg);
@@ -839,7 +767,7 @@ int IsCaptureMessageBusy(MapSnatch *mapSnatch);
 void CloseCaptureMessage(MapSnatch *mapSnatch);
 void UpdateCaptureMessage(MapSnatch *mapSnatch);
 
-struct Unk0204efa8D {
+struct TrialSpawnEntry {
     /* 00 */ s32 mSpecies;
     /* 04 */ s32 mPokemonFlags;
     /* 08 */ s32 mPosX;
@@ -852,14 +780,14 @@ struct Unk0204efa8D {
     /* 1d */ u8 pad_1d[0x3];
 };
 
-struct Unk0204efa8C {
-    /* 00 */ s32 mSpecies;
-    /* 04 */ u8 mIsPartner;
-    /* 05 */ u8 pad_05;
-    /* 06 */ s16 mMemberIndex;
+struct TrialSecondSpawn {
+    /* 0 */ s32 mSpecies;
+    /* 4 */ u8 mIsPartner;
+    /* 5 */ u8 pad_5;
+    /* 6 */ s16 mMemberIndex;
 };
 
-struct Unk0204efa8E {
+struct Unk0201c46cA {
     /* 00 */ s32 mMapId;
     /* 04 */ s16 mMapMissionId;
     /* 06 */ u8 pad_06[0x2];
@@ -872,17 +800,7 @@ struct Unk0204efa8E {
     /* 11 */ u8 pad_11[0x3];
 };
 
-struct MapCreateParams {
-    /* 000 */ s32 mMapId;
-    /* 004 */ s16 mMapMissionId;
-    /* 006 */ u8 pad_006[0x2];
-    /* 008 */ s32 mUpdateMode;
-    /* 00c */ u8 mReusesLoadedMap;
-    /* 00d */ u8 mIsFreeMode;
-    /* 00e */ u8 mUnk_0e;
-    /* 00f */ u8 mIsCompe;
-    /* 010 */ u8 mUsesCommonEntry;
-    /* 011 */ u8 pad_011[0x3];
+struct MapCreateParams : Unk0201c46cA {
     /* 014 */ u16 mPlayerIndex;
     /* 016 */ u8 pad_016[0x2];
     /* 018 */ s32 mClearMessageId;
@@ -904,8 +822,8 @@ struct MapCreateParams {
     /* 02e */ u16 mSpawnCount;
     /* 030 */ u16 mSecondSpawnCount;
     /* 032 */ u8 pad_032[0x2];
-    /* 034 */ Unk0204efa8D mSpawns[8];
-    /* 134 */ Unk0204efa8C mSecondSpawns[32];
+    /* 034 */ TrialSpawnEntry mSpawns[8];
+    /* 134 */ TrialSecondSpawn mSecondSpawns[32];
 };
 
 MapCreateParams MakeCaptureMapParams(s16 a, Map *map, Vec3 *pos);
@@ -913,7 +831,7 @@ void ForceMapSpawns(MapMgr *mapMgr);
 s32 AreMapsInSameGroup(MapMgr *mapMgr, s32 b, s32 c);
 struct SaveData;
 void SaveMapRandomValue(MapMgr *mapMgr, SaveData *saveData);
-Map *LoadFieldMap(MapMgr *mapMgr, MapCreateParams *params, Unk020519ccB *reloadState);
+Map *LoadFieldMap(MapMgr *mapMgr, Unk0201c46cA *params, SaveData *reloadState);
 Map *LoadCaptureMap(MapMgr *mapMgr, MapCreateParams *params);
 void ReleaseLoadedMap(MapMgr *mapMgr, Map *map);
 s32 GetMapSoundSeqId(MapMgr *mapMgr, s32 missionId, Map *map);
@@ -961,11 +879,11 @@ struct MapFgmSequenceParams {
 
 s32 GetPartyExcessCount(s32 playerIndex);
 void LoadMapSoundGroup(Map *map);
-s32 FindMapYakumonoMessage(Map *map, Unk02003260A *character);
+s32 FindMapYakumonoMessage(Map *map, Character *character);
 void StartMapSecondFgmSequence(Map *map, s32 sequenceId);
 void StartMapFgmSequence(Map *map, s32 sequenceId);
 s32 NopMapScriptQuery(Map *map, s32 b);
-void CountMapSpeciesCapture(Map *map, Unk02003260A *character);
+void CountMapSpeciesCapture(Map *map, Character *character);
 void StopMapAnimByIndex(Map *map, s32 index);
 void StartMapAnimByIndex(Map *map, s32 index);
 void SetMapBlackCover(Map *map, s32 enabled, s32 frames);

@@ -75,4 +75,4 @@ struct Unk02058450E {
     /* 50 */ FlowKind mUnk_50[1];
 };
 
-s32 GetCellTerrain(MapColl *probe, MapCellAttr *cell);
+s32 GetCellTerrain(MapColl &probe, MapCellAttr *cell);

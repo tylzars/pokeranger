@@ -5,27 +5,28 @@
 #pragma optimize_for_size off
 #pragma exceptions on
 
-extern "C" void __cxa_vec_ctor(u8 *array, u32 count, u32 size, void (*constructor)(void *),
+extern "C" void __cxa_vec_ctor(void *array, u32 count, u32 size, void (*constructor)(void *),
                                void (*destructor)(void *)) {
     if (constructor == NULL) {
         return;
     }
+    u8 *first = (u8 *) array;
     if (destructor != NULL) {
         u8 *element;
         try {
-            element = array;
+            element = first;
             for (; count != 0; count--) {
                 constructor(element);
                 element += size;
             }
         } catch (...) {
-            DestroyElementsDownTo(array, element, size, destructor);
+            DestroyElementsDownTo(first, element, size, destructor);
             throw;
         }
     } else {
         for (; count != 0; count--) {
-            constructor(array);
-            array += size;
+            constructor(first);
+            first += size;
         }
     }
 }

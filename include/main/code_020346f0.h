@@ -43,12 +43,6 @@ struct Unk020346f0D {
     /* 0x04 */ s32 mY;
 };
 
-struct Unk020346f0E {
-    /* 0x00 */ u8 pad_00[0x30];
-    /* 0x30 */ s32 mUnk_30;
-    /* 0x34 */ u8 mUnk_34;
-};
-
 struct PokemonList {
     PokemonList(Pokemon *a)
         : mFirst(a), mUnk_04(0), mUpdateCount(0), mDiscLatch(0), mDiscHoldTimer(0), mPrevMemberCount(0),
@@ -121,7 +115,7 @@ public:
     virtual s32 vfunc_12(s32 a, s32 b);
     virtual s32 vfunc_13(s32 a, s32 b, s32 c);
     virtual s32 vfunc_14(s32 a, s32 b, s32 c, s32 d);
-    virtual s32 vfunc_15(s32 a, s32 b, Unk02003260A *c, s32 d, s32 e);
+    virtual s32 vfunc_15(s32 a, s32 b, Character *c, s32 d, s32 e);
     virtual s32 vfunc_16(s32 a, s32 b, s32 c, s32 d);
     virtual s32 vfunc_17(s32 a, s32 b, s32 c, s32 d);
     virtual s32 vfunc_18(s32 a, s32 b, s32 c);
@@ -157,8 +151,8 @@ public:
     virtual void vfunc_48();
     virtual void vfunc_49(s32 a);
     virtual CaptureRequest vfunc_50(const Vec3 *a, void *b);
-    virtual void vfunc_51(s16 a, Vec3 *b, Unk02003260A *c);
-    virtual void vfunc_52(s16 a, Vec3 *b, Unk02003260A *c);
+    virtual void vfunc_51(s16 a, Vec3 *b, Character *c);
+    virtual void vfunc_52(s16 a, Vec3 *b, Character *c);
     virtual void vfunc_53(CaptureRequest *a);
     virtual CaptureResults *vfunc_54(s32 a);
     virtual s32 vfunc_55(Unk020346f0G *a);
@@ -209,7 +203,7 @@ public:
     virtual void vfunc_100(s32 a);
     virtual void vfunc_101(s32 a);
     virtual void vfunc_102(s32 a);
-    virtual void vfunc_103(Unk02003260A *a);
+    virtual void vfunc_103(Character *a);
     virtual void vfunc_104(s32 a);
     virtual void vfunc_105(s32 a);
     virtual void vfunc_106(s32 a);
@@ -251,7 +245,7 @@ public:
     virtual void DrawCharacter();
     virtual Vec3 func_02002434();
     virtual void ApplyHitArea(HitArea *a);
-    virtual s32 func_020024d0(s32 a);
+    virtual s32 func_020024d0(Character *a);
     virtual void StartCaptureReaction();
     virtual void StopCaptureReaction(s32 a);
     virtual s32 GetSpeciesId();
@@ -262,32 +256,32 @@ public:
     virtual s32 GetCharacterPartyIndex();
     virtual u32 GetWazaKind();
     virtual s32 GetWazaLevel();
-    virtual s32 func_02002308();
-    virtual s32 func_0200230c(s32 a, s32 b);
+    virtual s32 func_02002308(Character *a, s32 b);
+    virtual s32 func_0200230c();
     virtual s32 func_02002310();
     virtual s32 func_02002314();
     virtual s32 func_02002320();
     virtual s32 func_02002330();
     virtual s32 func_02002334();
-    virtual s32 func_02002338(s32 a, s32 b);
+    virtual s32 func_02002338(Character *a);
     virtual s32 GetLineTypeValue();
     virtual s32 GetLineTypeExtraValue();
     virtual s32 IsCaptured();
-    virtual void func_02002350();
+    virtual void func_02002350(Vec3 *a, s32 *b);
     virtual void func_02002404();
     virtual s32 HasEnteredState115();
     virtual s32 HasMapIcon();
-    virtual void func_02002414(s32 a, s32 b, s32 c);
-    virtual s32 func_02002418(s32 a, s32 b, s32 c);
-    virtual void func_0200241c(s32 a, s32 b);
-    virtual void func_02002420(s32 a, s32 b, s32 c);
+    virtual void func_02002414(Vec3 *a, s32 b);
+    virtual s32 func_02002418();
+    virtual void func_0200241c();
+    virtual void func_02002420();
     virtual void func_02002424();
-    virtual void func_02002428();
-    virtual void func_0200242c();
+    virtual void func_02002428(Character *a);
+    virtual void func_0200242c(Character *a, Vec3 *b);
     virtual void func_v63(s32 a, s32 b);
     virtual s32 TryTouch(s32 a, s32 b);
-    virtual void func_020024b0();
-    virtual s32 func_020024b4(s32 a);
+    virtual void func_020024b0(HitArea *a, Character *b);
+    virtual s32 func_020024b4(Character *a);
     virtual s32 TryStartTalkOrScript(s32 a);
     virtual ObjDescEntry **GetObjDescs();
     virtual void SetHeading(s32 a);
@@ -671,12 +665,12 @@ public:
     int CancelApproach();
     int StartApproachAction();
     u8 HasFinishedApproach();
-    int StartApproach(Unk02003260A *b, u8 c);
+    int StartApproach(Character *b, u8 c);
     int IsFollower();
     void StartHopHitState(s32 b);
     void SetState93();
-    void SetState103WithTarget(Unk02003260A *b, Vec3 *c);
-    void SetState102AtObject(Unk02003260A *b);
+    void SetState103WithTarget(Character *b, Vec3 *c);
+    void SetState102AtObject(Character *b);
     s32 GetPercentAgainstKind(s32 b);
     s32 GetBestPercentAgainstSelf();
     void SetState107();
@@ -733,7 +727,7 @@ public:
     void SpawnMoveKind9Effect(Vec3 *b, int c);
     void RemoveFromPlay();
     void StopEffects();
-    void ApplyHit(u32 b, Unk020655e0 *c);
+    void ApplyHit(u32 b, HitArea *c);
     u32 GetHitRate(u32 b);
     int TryStartActionState();
     int TryPickRandomTarget();
@@ -835,17 +829,17 @@ public:
     void SetState21WithBit6();
     void SetState21WithAngle(s32 b);
     void SetState21();
-    int SetState76Step2(Unk02003260A *b);
-    int StartRiseAwayState(Unk02003260A *b);
+    int SetState76Step2(Character *b);
+    int StartRiseAwayState(Character *b);
     void RequestOtherKind2Leave();
     void StartFadeOut();
     void StartState22(Vec3 *b);
     void StartTurnToFocusState();
     void SetState42();
-    void FollowGroupLeader(Unk02003260A *b);
+    void FollowGroupLeader(Character *b);
     void ClearFollowerTarget();
     int DismissFollower(s32 b);
-    int StartFollowerJumpSpin(Unk02003260A *b);
+    int StartFollowerJumpSpin(Character *b);
     int GetExperienceReward();
     int GetGrantedExperience();
     void StopFacingPlayer();
@@ -887,16 +881,16 @@ inline PokemonList::~PokemonList() {
 
 class Unk020519ccK {
 public:
-    Unk020519ccK(Pokemon *a) : mFirst(a) {}
+    Unk020519ccK(Player *a) : mFirst(a) {}
     ~Unk020519ccK() {
         while (mFirst != 0) {
             delete mFirst;
         }
     }
 
-    Pokemon *GetFirstCharacter();
+    Player *GetFirstCharacter();
 
-    /* 00 */ Pokemon *mFirst;
+    /* 00 */ Player *mFirst;
 };
 
 extern UnkStruct_020f18c8 *gModeMgr;

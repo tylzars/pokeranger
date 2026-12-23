@@ -125,12 +125,12 @@ void Pokemon::UpdateHealState(Vec3 *velocity) {
                     mStateCounter = 0;
                 }
                 if (mStateCounter <= 0) {
-                    SetHpGaugeEffectVisible(OFFSET_PTR(InfoHpGauge, data_020f4724, 0xb4), 0);
+                    SetHpGaugeEffectVisible(&data_020f4724->mUnk_0b4, 0);
                     mStep = 14;
                 } else {
                     if (mStateValue == 0) {
                         mStateValue = 1;
-                        SetHpGaugeEffectVisible(OFFSET_PTR(InfoHpGauge, data_020f4724, 0xb4), 1);
+                        SetHpGaugeEffectVisible(&data_020f4724->mUnk_0b4, 1);
                     }
                     mStateTimer = 10;
                 }

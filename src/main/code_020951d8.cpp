@@ -218,10 +218,10 @@ void ExecYakumonoCommands(YakumonoCommandRunner *commands, AnimChannel *channel,
                 SetYakumonoAction(yakumono, channel->mCommand->mArg1);
                 break;
             case 21:
-                func_02003d4c((Unk02003260A *) yakumono, 1);
+                func_02003d4c(yakumono, 1);
                 break;
             case 22:
-                func_02003d4c((Unk02003260A *) yakumono, 0);
+                func_02003d4c(yakumono, 0);
                 break;
             case 26:
                 if (channel->mCommand->mArg1 == 0) {

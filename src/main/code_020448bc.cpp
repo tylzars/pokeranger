@@ -18,7 +18,7 @@ void StartMapShake(s32 pattern) {
 }
 
 void RemovePartyCharacter(s32 party, Pokemon *character) {
-    RemoveMemberCharacter(&gGameData->mParties[party], (Unk02003260A *) character);
+    RemoveMemberCharacter(&gGameData->mParties[party], character);
 }
 
 s32 GetPartyMemberCount(s32 party) {

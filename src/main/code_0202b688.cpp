@@ -8,5 +8,5 @@ void SetBgScreenMap(Bg *background, void *screenMap) {
         FreeBlock(background->mScreenMap);
     }
     background->mFlags |= BG_FLAG_EXTERNAL_SCREEN_MAP;
-    background->mScreenMap = screenMap;
+    background->mScreenMap = (u16 *) screenMap;
 }

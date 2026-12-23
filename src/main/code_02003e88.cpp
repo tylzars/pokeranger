@@ -22,19 +22,19 @@ s32 Pokemon::HasEnteredState115() {
     return 0;
 }
 
-void ModeBase::func_v112(s32 b, s32 c, Unk02003260A *d, u8 e) {}
+void ModeBase::func_v112(s32 b, s32 c, Character *d, u8 e) {}
 
-void ModeMgr::func_v112(s32 b, s32 c, Unk02003260A *d, u8 e) {
+void ModeMgr::func_v112(s32 b, s32 c, Character *d, u8 e) {
     if (mCurrentMode != 0) {
         mCurrentMode->func_v112(b, c, d, e);
     }
 }
 
-s32 ModeBase::StartTalk(s32 a, s32 b, Unk02003260A *c) {
+s32 ModeBase::StartTalk(s32 a, s32 b, Character *c) {
     return 0;
 }
 
-s32 ModeMgr::StartTalk(s32 a, s32 b, Unk02003260A *c) {
+s32 ModeMgr::StartTalk(s32 a, s32 b, Character *c) {
     if (mCurrentMode != NULL) {
         return mCurrentMode->StartTalk(a, b, c);
     }
@@ -77,8 +77,8 @@ s32 Character::TryStartTalkOrScript(s32 playerIndex) {
     if (map != NULL) {
         spawns = map->mSpawnMgr;
         if (spawns != NULL) {
-            scriptId = GetCharacterTalkScriptId(spawns, (Unk02003260A *) this);
-            talkScriptId = GetCharacterTalkMessageId(spawns, (Unk02003260A *) this);
+            scriptId = GetCharacterTalkScriptId(spawns, this);
+            talkScriptId = GetCharacterTalkMessageId(spawns, this);
             if (scriptId != 0) {
                 gModeMgr->vfunc_112(playerIndex, scriptId, this, 1);
                 return 1;
@@ -88,7 +88,7 @@ s32 Character::TryStartTalkOrScript(s32 playerIndex) {
                 return 1;
             }
         }
-        mapScript = FindMapYakumonoMessage(map, (Unk02003260A *) this);
+        mapScript = FindMapYakumonoMessage(map, this);
         if (mapScript != 0) {
             gModeMgr->vfunc_30(playerIndex, mapScript, this);
             return 1;

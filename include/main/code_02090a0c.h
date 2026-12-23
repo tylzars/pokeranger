@@ -38,6 +38,6 @@ void SetShadowSize(Shadow *shadow, s32 size);
 
 void SetShadowAlphaRate(Shadow *shadow, s32 rate);
 
-s32 GetShadowFullAlpha(void *shadow);
+s32 GetShadowFullAlpha(Shadow *shadow);
 
 Shadow *InitShadow(Shadow *shadow, s32 size);

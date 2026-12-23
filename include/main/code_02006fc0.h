@@ -5,4 +5,4 @@
 
 struct Billboard;
 
-u16 GetBillboardColor(Billboard *billboard);
+u16 GetBillboardColor(Billboard &billboard);

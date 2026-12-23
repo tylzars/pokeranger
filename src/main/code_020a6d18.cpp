@@ -23,6 +23,7 @@
 #include "main/code_02001afc.h"
 #include "main/code_0209abc0.h"
 #include "main/code_020a604c.h"
+#include "main/code_0203f27c.h"
 
 #pragma thumb on
 
@@ -51,7 +52,7 @@ void StartTrial(Trial *trial) {
 
 void ResetTrial(Trial *trial) {
     if (trial->mMap != NULL) {
-        ReleaseLoadedMap(gMapMgr, (Map *) trial->mMap);
+        ReleaseLoadedMap(gMapMgr, trial->mMap);
         trial->mMap = NULL;
     }
     trial->mNextCommand = trial->mCommands;
@@ -207,16 +208,16 @@ s32 PickTrialSpawns(Trial *trial, u16 variant, s32 spawnId, TrialSpawnPick *pick
 
 void UpdateTrialSpawns(Trial *trial) {
     TrialSpawnPick pick;
-    TrialMapParams params;
+    MapCreateParams params;
     s32 number;
     s32 n;
     if (trial->mSpawnGroup == NULL) {
         return;
     }
-    if (trial->mMap->func_v77() == 0) {
+    if (trial->mMap->IsTimerRunning() == 0) {
         return;
     }
-    number = trial->mMap->func_v41();
+    number = trial->mMap->CountTargets();
     if (number == 0) {
         trial->mSpawnTimer = 0;
     }
@@ -239,20 +240,20 @@ void UpdateTrialSpawns(Trial *trial) {
             if (number > 0) {
                 params.mSpawnCount = 0;
                 params.mSecondSpawnCount = 0;
-                params.mUnk_020[8] = 0;
-                params.mUnk_020[7] = 0;
-                params.mUnk_020[9] = 0;
-                params.mUnk_020[10] = 0;
+                params.mStartsDarkTinted = 0;
+                params.mStartsGrayTinted = 0;
+                params.mAddsTargetsToLineup = 0;
+                params.mExperienceEnabled = 0;
                 params.mSpawns[params.mSpawnCount].mSpecies = pick.mSpecies;
-                params.mSpawns[params.mSpawnCount].mUnk_18 = pick.mUnk_04;
-                params.mSpawns[params.mSpawnCount].mUnk_1a = pick.mUnk_08 * 60;
-                params.mSpawns[params.mSpawnCount].mUnk_04 = 0;
+                params.mSpawns[params.mSpawnCount].mScore = pick.mUnk_04;
+                params.mSpawns[params.mSpawnCount].mTimeBonus = pick.mUnk_08 * 60;
+                params.mSpawns[params.mSpawnCount].mPokemonFlags = 0;
                 params.mSpawns[params.mSpawnCount].mPosX = RandomSigned(&trial->mRandom, 96) << 9;
                 params.mSpawns[params.mSpawnCount].mPosY = 0;
                 params.mSpawns[params.mSpawnCount].mPosZ = RandomSigned(&trial->mRandom, 64) << 9;
-                params.mSpawns[params.mSpawnCount].mUnk_14 = 0x3244;
+                params.mSpawns[params.mSpawnCount].mHeading = 0x3244;
                 params.mSpawnCount++;
-                trial->mMap->func_v43(&params);
+                trial->mMap->AddCaptureSpawns(&params);
                 trial->mSpawnCount += params.mSpawnCount;
             }
         }
@@ -343,7 +344,7 @@ BOOL UpdateTrialConditions(Trial *trial) {
             case 1:
                 otherSpecies = gPokemonDataTable->mEntries[GetSpeciesOrPartnerSpecies(trial, condition->mCommand.mArg1)]
                                    .mRecord->mSpeciesNo;
-                character = (Pokemon *) *trial->mMap->func_v10();
+                character = trial->mMap->GetPokemonList()->mFirst;
                 for (; character != NULL; character = character->mNext) {
                     if (character->mKind != 3 && otherSpecies == character->GetNoInKind()) {
                         met = (character->mCharacterFlags & 0x10) == 0 && character->mCaptureStarted != 0 ? 1 : 0;
@@ -366,7 +367,7 @@ BOOL UpdateTrialConditions(Trial *trial) {
                 break;
             case 3:
                 count = 0;
-                character = (Pokemon *) *trial->mMap->func_v10();
+                character = trial->mMap->GetPokemonList()->mFirst;
                 for (; character != NULL; character = character->mNext) {
                     if (character->mKind != 3 && character->mCaptureStarted != 0) {
                         count++;
@@ -397,7 +398,7 @@ BOOL UpdateTrialConditions(Trial *trial) {
                 break;
             case 8:
                 count = 0;
-                character = (Pokemon *) *trial->mMap->func_v10();
+                character = trial->mMap->GetPokemonList()->mFirst;
                 for (; character != NULL; character = character->mNext) {
                     if (character->mKind != 3 && (character->mCharacterFlags & 0x10) != 0) {
                         count++;
@@ -414,7 +415,7 @@ BOOL UpdateTrialConditions(Trial *trial) {
                 activeCount = 0;
                 species = gPokemonDataTable->mEntries[GetSpeciesOrPartnerSpecies(trial, condition->mCommand.mArg1)]
                               .mRecord->mSpeciesNo;
-                character = (Pokemon *) *trial->mMap->func_v10();
+                character = trial->mMap->GetPokemonList()->mFirst;
                 for (; character != NULL; character = character->mNext) {
                     if (character->mKind != 3 && (character->mCharacterFlags & 0x10) != 0 &&
                         species == character->GetNoInKind()) {
@@ -430,7 +431,7 @@ BOOL UpdateTrialConditions(Trial *trial) {
                 break;
             case 11:
                 count = 0;
-                for (yakumono = trial->mMap->mUnk_19a0; yakumono != NULL; yakumono = yakumono->mNext) {
+                for (yakumono = trial->mMap->mYakumonoList.mHead; yakumono != NULL; yakumono = yakumono->mNext) {
                     count++;
                 }
                 met = count >= condition->mCommand.mArg1 ? 1 : 0;
@@ -442,7 +443,7 @@ BOOL UpdateTrialConditions(Trial *trial) {
                 break;
             case 12:
                 count = 0;
-                for (yakumono = trial->mMap->mUnk_19a0; yakumono != NULL; yakumono = yakumono->mNext) {
+                for (yakumono = trial->mMap->mYakumonoList.mHead; yakumono != NULL; yakumono = yakumono->mNext) {
                     indexOrSpecies = yakumono->GetCharacterId();
                     if (indexOrSpecies == GetSpeciesOrPartnerSpecies(trial, condition->mCommand.mArg1)) {
                         count++;
@@ -456,7 +457,7 @@ BOOL UpdateTrialConditions(Trial *trial) {
                 }
                 break;
             case 13:
-                if (trial->mMap->func_v40() == 0) {
+                if (trial->mMap->CountPendingScores() == 0) {
                     if (negated == 0) {
                         if (GetTrialTime(trial) >= condition->mCommand.mArg1 * 60) {
                             newlyMet = TRUE;

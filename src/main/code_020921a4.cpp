@@ -60,9 +60,9 @@ void CheckYakumonoHits(Yakumono *yakumono) {
                 if (((IsCharacterHandleValid(&area->mOwner) != FALSE) ? ((Yakumono *) area->mOwner.mCharacter)
                                                                       : (none)) != yakumono) {
                     CollCommon &coll = *yakumono;
-                    RefreshCollisionShape(&coll);
+                    RefreshCollisionShape(coll);
                     if (DoShapesOverlap(area, &yakumono->CollCommon::mShape) != FALSE) {
-                        CallOwnerOnHit(area, (UnkStruct_02007bc4 *) yakumono);
+                        CallOwnerOnHit(area, yakumono);
                         yakumono->ApplyHitArea(area);
                     }
                 }
@@ -163,7 +163,7 @@ void Yakumono::DrawCharacter() {
     s32 alpha;
     u32 i;
     if (func_020043d8() == FALSE) {
-        SetBillboardPosition(&(Billboard &) *this, vfunc_08());
+        SetBillboardPosition(*this, *vfunc_08());
         return;
     }
     if ((mCharacterFlags & 0xe000) == 0) {
@@ -183,9 +183,9 @@ void Yakumono::DrawCharacter() {
             s32 vertexBase = mVertexColor;
             s32 vertexTint = mCommandRunner.mMultiplyColorFade.mColor;
             vertexColor = MultiplyYakumonoColors(vertexBase, vertexTint);
-            SetBillboardColor(&(Billboard &) *this, vertexColor);
+            SetBillboardColor(*this, vertexColor);
             if (mSecondBillboard != NULL) {
-                SetBillboardColor(mSecondBillboard, vertexColor);
+                SetBillboardColor(*mSecondBillboard, vertexColor);
             }
             color = mTintColor;
             value = mTintAlpha;
@@ -210,9 +210,9 @@ void Yakumono::DrawCharacter() {
             pos.z += mShakeZ;
             pos.x += mCommandRunner.mOffsetX << 9;
             pos.y += (mCommandRunner.mOffsetY - clipHeight) << 9;
-            SetBillboardPosition(&(Billboard &) *this, &pos);
+            SetBillboardPosition(*this, pos);
             if (mSecondBillboard != NULL) {
-                SetBillboardPosition(mSecondBillboard, &pos);
+                SetBillboardPosition(*mSecondBillboard, pos);
             }
             alpha = mAlpha;
             if (mSegmentChain != NULL) {
@@ -221,24 +221,24 @@ void Yakumono::DrawCharacter() {
                 }
             }
             if (alpha > 0) {
-                SetZSortPolygonAttr(&(Billboard &) *this, 0, 0, 3, 1, alpha, 0);
+                SetZSortPolygonAttr(*this, 0, 0, 3, 1, alpha, 0);
                 if (mSecondBillboard != NULL) {
-                    SetZSortPolygonAttr(mSecondBillboard, 0, 0, 3, 1, alpha, 0);
+                    SetZSortPolygonAttr(*mSecondBillboard, 0, 0, 3, 1, alpha, 0);
                 }
                 if (mDrawDesc->mSortMode == YAKUMONO_SORT_BY_Z) {
-                    DrawOrAddZSort(&(Billboard &) *this, pos.z, 3);
+                    DrawOrAddZSort(*this, pos.z, 3);
                     if (mSecondBillboard != NULL) {
-                        DrawOrAddZSort(mSecondBillboard, pos.z, 3);
+                        DrawOrAddZSort(*mSecondBillboard, pos.z, 3);
                     }
                 } else if (mDrawDesc->mSortMode == YAKUMONO_SORT_Z_MINUS) {
-                    DrawOrAddZSort(&(Billboard &) *this, pos.z - 0x1f4000, 3);
+                    DrawOrAddZSort(*this, pos.z - 0x1f4000, 3);
                     if (mSecondBillboard != NULL) {
-                        DrawOrAddZSort(mSecondBillboard, pos.z - 0x1f4000, 3);
+                        DrawOrAddZSort(*mSecondBillboard, pos.z - 0x1f4000, 3);
                     }
                 } else if (mDrawDesc->mSortMode == YAKUMONO_SORT_Z_PLUS) {
-                    DrawOrAddZSort(&(Billboard &) *this, pos.z + 0x1f4000, 3);
+                    DrawOrAddZSort(*this, pos.z + 0x1f4000, 3);
                     if (mSecondBillboard != NULL) {
-                        DrawOrAddZSort(mSecondBillboard, pos.z + 0x1f4000, 3);
+                        DrawOrAddZSort(*mSecondBillboard, pos.z + 0x1f4000, 3);
                     }
                 }
             }
@@ -275,32 +275,32 @@ void DrawBillboardOutline(Billboard *billboard, s32 outlinePalette, s32 offset) 
     billboard->mPaletteOverride = outlinePalette;
     Vec3 center = billboard->mBillboardPos;
     Vec3 shifted = center;
-    oldColor = GetBillboardColor(billboard);
-    SetBillboardColor(billboard, COLOR15_WHITE);
+    oldColor = GetBillboardColor(*billboard);
+    SetBillboardColor(*billboard, COLOR15_WHITE);
     shifted.x += offset;
-    SetBillboardPosition(billboard, &shifted);
+    SetBillboardPosition(*billboard, shifted);
     billboard->Billboard::Draw();
     shifted.x = center.x;
     shifted.y = center.y;
     shifted.z = center.z;
     shifted.y += offset;
-    SetBillboardPosition(billboard, &shifted);
+    SetBillboardPosition(*billboard, shifted);
     billboard->Billboard::Draw();
     shifted.x = center.x;
     shifted.y = center.y;
     shifted.z = center.z;
     shifted.x -= offset;
-    SetBillboardPosition(billboard, &shifted);
+    SetBillboardPosition(*billboard, shifted);
     billboard->Billboard::Draw();
     shifted.x = center.x;
     shifted.y = center.y;
     shifted.z = center.z;
     shifted.y -= offset;
-    SetBillboardPosition(billboard, &shifted);
+    SetBillboardPosition(*billboard, shifted);
     billboard->Billboard::Draw();
-    SetBillboardColor(billboard, oldColor);
+    SetBillboardColor(*billboard, oldColor);
     billboard->mPaletteOverride = 0;
-    SetBillboardPosition(billboard, &center);
+    SetBillboardPosition(*billboard, center);
 }
 
 void Yakumono::Draw() {

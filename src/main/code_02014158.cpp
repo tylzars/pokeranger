@@ -15,7 +15,7 @@ inline Control::~Control() {
     mInUse = 0;
 }
 
-Unk020147b4A *DestructPlayerData(Unk020147b4A *data) {
+PlayerData *DestructPlayerData(PlayerData *data) {
     FreeBlock(data->mPlayerFile);
     FreeBlock(data->mMyCharFile);
     gPlayerData = NULL;
@@ -28,12 +28,12 @@ BOOL IsFastWalkEnabled() {
 }
 
 static inline Unk02001af4 *GetPlayerKeyState(PlayerPad *pad) {
-    return &gInputMgr->mPlayerPadInputs[0] + (&gGameData->mPlayerInputIndices)[pad->mPlayerIndex];
+    return &gInputMgr->mPlayerPadInputs[gGameData->mPlayerInputIndices[pad->mPlayerIndex]];
 }
 
 // Turns the pad keys or the stylus position into this call's move.
-void PlayerPad::func_v2(Unk02003260A *a) {
-    Unk02003260A *p = a;
+void PlayerPad::func_v2(Character *a) {
+    Character *p = a;
     Unk0201233cB screenPosCopy;
     Unk0201233cB screenPos;
     Vec3 direction;
@@ -96,9 +96,9 @@ void PlayerPad::func_v2(Unk02003260A *a) {
         held = 0;
     }
     if ((held & 0x4000) != 0) {
-        map = p->mMap;
+        map = p->mUnk_00;
         if (map != NULL) {
-            Vec3 *r = p->vfunc_130();
+            Vec3 *r = p->vfunc_08();
             screenY = r->z - map->mLookAtInMap.z - map->mOrigin.z >> 9;
             screenX = r->y - map->mLookAtInMap.y - map->mOrigin.y >> 9;
             screenY = screenY - screenX;
@@ -160,7 +160,7 @@ void PlayerPad::func_v2(Unk02003260A *a) {
 }
 
 // Sets the move of a party member that walks to its follow position.
-void SteerToFollowPosition(PlayerPad *control, UnkStruct_02007bc4 *follower, s32 partyIndex, s32 order) {
+void SteerToFollowPosition(PlayerPad *control, Player *follower, s32 partyIndex, s32 order) {
     BOOL needsFallback;
     s32 memberIndex;
     s32 distance;
@@ -171,17 +171,17 @@ void SteerToFollowPosition(PlayerPad *control, UnkStruct_02007bc4 *follower, s32
     if (spacing < 0) {
         spacing = 0;
     }
-    Vec3 followerPos = *follower->vfunc_130();
+    Vec3 followerPos = *follower->vfunc_08();
     Vec3 toTarget;
     Vec3 followerPosCopy;
-    memberIndex = follower->vfunc_18c();
+    memberIndex = follower->GetMemberIndex();
     if (gGameData->mParties[partyIndex].IsMemberTrailClear(memberIndex) == 0) {
         needsFallback = TRUE;
     } else {
         needsFallback = FALSE;
     }
     gGameData->mParties[partyIndex].GetFlyingTrailPosition(memberIndex, &control->mFollowPoint);
-    if (needsFallback != 0 || IsProbePointFree(&follower->mProbe, &control->mFollowPoint) == 0) {
+    if (needsFallback != 0 || IsProbePointFree(*follower, &control->mFollowPoint) == 0) {
         gGameData->mParties[follower->GetCharacterPartyIndex()].GetFlyingTrailPosition(memberIndex,
                                                                                        &control->mFollowPoint);
     }
@@ -195,7 +195,7 @@ void SteerToFollowPosition(PlayerPad *control, UnkStruct_02007bc4 *follower, s32
     followerPosCopy.x = followerPos.x;
     followerPosCopy.y = followerPos.y;
     followerPosCopy.z = followerPos.z;
-    SubtractFromVec(&toTarget, &followerPosCopy);
+    SubtractFromVec(&toTarget, followerPosCopy);
     distance = VEC_Mag(&toTarget);
     if (control->mFollowMoving != 0) {
         if (distance < 0x800) {
@@ -206,7 +206,7 @@ void SteerToFollowPosition(PlayerPad *control, UnkStruct_02007bc4 *follower, s32
         control->mUnk_2b = TRUE;
     }
     heading = FX_Atan2(-toTarget.x, -toTarget.z);
-    turn = heading - follower->vfunc_138();
+    turn = heading - follower->GetHeading();
     if (turn > 0x3244) {
         turn = turn - 0x6488;
     } else if (turn < -0x3244) {

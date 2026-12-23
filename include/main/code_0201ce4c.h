@@ -4,6 +4,4 @@
 
 struct RegionAllocator;
 
-void NopRegionBlockDestructor();
-
 extern RegionAllocator *gRegionAllocator;

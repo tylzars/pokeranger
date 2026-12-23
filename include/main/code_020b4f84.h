@@ -21,7 +21,7 @@ struct DataFileHeader {
 struct DataFile : DataFileHeader {
     /* 0x20 */ DataFileHeader *mHeader;
     /* 0x24 */ u8 *mData;
-    /* 0x28 */ u8 *mNames;
+    /* 0x28 */ const char *mNames;
     /* 0x2c */ u32 mUnk_2c;
     /* 0x30 */ u32 *mRelocOffsets;
     /* 0x34 */ DataFileEntry *mEntries;

@@ -11,7 +11,7 @@
 #pragma thumb off
 
 void UpdateEffectHitArea(EffectControl *effect) {
-    HitAreaView *area;
+    HitArea *area;
     s32 extent;
     s32 holeExtent;
     s32 scale;
@@ -82,7 +82,7 @@ void AdvanceEffectStraight(EffectControl *effect) {
     pos.x += effect->mVelocity.x;
     pos.y += effect->mVelocity.y;
     pos.z += effect->mVelocity.z;
-    SetBillboardPosition(effect, &pos);
+    SetBillboardPosition(*effect, pos);
 }
 
 void AdvanceEffectArcPos(EffectControl *effect, s32 isUp) {
@@ -94,7 +94,7 @@ void AdvanceEffectArcPos(EffectControl *effect, s32 isUp) {
     } else {
         pos.y -= effect->mUnk_340;
     }
-    SetBillboardPosition(effect, &pos);
+    SetBillboardPosition(*effect, pos);
 }
 
 void AdvanceEffectArcUp(EffectControl *effect) {
@@ -112,7 +112,7 @@ void AdvanceEffectOutAndBack(EffectControl *effect) {
     pos.x += effect->mVelocity.x;
     pos.y += effect->mVelocity.y;
     pos.z += effect->mVelocity.z;
-    SetBillboardPosition(effect, &pos);
+    SetBillboardPosition(*effect, pos);
     if (effect->mLifeTimer == effect->mHalfLifeFrameCount) {
         effect->mVelocity.x = effect->mUnk_340;
         effect->mVelocity.y = effect->mUnk_344;
@@ -196,7 +196,7 @@ void AdvanceEffectFollowOwner(EffectControl *effect) {
         pos.y += effect->mOffset.y;
         pos.z += effect->mOffset.z;
         AddEffectAnimOffset(effect, owner, &pos);
-        SetBillboardPosition(effect, &pos);
+        SetBillboardPosition(*effect, pos);
         SetEffectAnimByOwnerAnim(effect, owner->mAnim.mAnimIndex, owner->mFacingMode);
     }
 }
@@ -210,7 +210,7 @@ void AdvanceEffectFollowOwnerXz(EffectControl *effect) {
         target.y = pos.y;
         target.z += effect->mOffset.z;
         AddEffectAnimOffset(effect, NULL, &target);
-        SetBillboardPosition(effect, &target);
+        SetBillboardPosition(*effect, target);
         SetEffectAnimByOwnerAnim(effect, owner->mAnim.mAnimIndex, owner->mFacingMode);
     }
 }

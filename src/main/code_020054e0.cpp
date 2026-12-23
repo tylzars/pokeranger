@@ -20,7 +20,7 @@ s32 Character::IsControlDone() {
     return 1;
 }
 
-void TurnCharacterTowardHeading(Unk02003260A *character, s32 targetHeading) {
+void TurnCharacterTowardHeading(Character *character, s32 targetHeading) {
     s32 turnStep = character->mTurnPerFrame;
     s32 heading = character->mCharacterHeading;
     s32 difference = targetHeading - heading;
@@ -46,12 +46,12 @@ void TurnCharacterTowardHeading(Unk02003260A *character, s32 targetHeading) {
     character->mCharacterHeading = heading;
 }
 
-void SetCharacterTurnEnabled(Unk02003260A *character, s32 enabled) {
+void SetCharacterTurnEnabled(Character *character, s32 enabled) {
     if (enabled) {
         if ((character->mCharacterFlags & 0x1000) == 0) {
             character->mCharacterFlags |= 0x1000;
             func_02003d04(character,
-                          GetDirectionAnimIndex(character->mUnk_3f4, character->mCharacterHeading, character->mUnk_404),
+                          GetDirectionAnimIndex(character->mFacing, character->mCharacterHeading, character->mFacingMode),
                           0);
         }
     } else {
@@ -61,7 +61,7 @@ void SetCharacterTurnEnabled(Unk02003260A *character, s32 enabled) {
     }
 }
 
-BOOL LoadObjDescEntries(CachedDataFileRef *fileRef, const void *fileName, const ObjDescName *entryNames, s32 count,
+BOOL LoadObjDescEntries(CachedDataFileRef *fileRef, const char *fileName, const ObjDescName *entryNames, s32 count,
                         ObjDescEntry **entries) {
     s32 entryIndex;
     if (fileRef != NULL) {

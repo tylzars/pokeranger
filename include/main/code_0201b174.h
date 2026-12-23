@@ -2,25 +2,9 @@
 
 #include "types.h"
 
-struct Unk0201b174B {
-    /* 00 */ u16 mPlayerId;
-    /* 02 */ u16 mPokemonId;
-    /* 04 */ u16 mYakumonoId;
-    /* 06 */ u16 mItemId;
-    /* 08 */ u16 mCharacterId;
-    /* 0a */ u16 mMapId;
-    /* 0c */ u16 mX;
-    /* 0e */ u16 mZ;
-    /* 10 */ s16 mDirectionDegrees;
-    /* 12 */ u16 mFlags;
-    /* 14 */ u32 mTalkMessageId;
-    /* 18 */ u32 mAltTalkMessageId;
-    /* 1c */ u32 mUnk_1c;
-    /* 20 */ u32 mUnk_20;
-    /* 24 */ u32 mTalkScriptId;
-    /* 28 */ u32 mScriptId;
-    /* 2c */ u32 mConditionWords[4][3];
-};
+struct ScenarioListEntry;
+struct Unk020f18b4B;
+struct CharacterSpawn;
 
 struct CharacterSpawnFormat0 {
     /* 00 */ u32 mPlayerId;
@@ -71,10 +55,14 @@ struct CharacterSpawnFormat2 {
 };
 
 struct MissionData {
+    s32 GetMapMissionId(s32 b);
+    s32 IsMissionNonFreeBySecondFlag();
+    s32 IsMissionNonFreeByIdOrFirstFlag();
+
     /* 000 */ s16 mMissionId;
     /* 002 */ s16 mRequestedId;
     /* 004 */ u32 mVariables[32];
-    /* 084 */ u32 mPlayerVariables[32];
+    /* 084 */ u32 mPlayerVariables[1][32];
     /* 104 */ u8 *mMissionInfo;
     /* 108 */ u8 *mMapEvents;
     /* 10c */ u8 *mYakuMessages;
@@ -90,11 +78,11 @@ struct MissionData {
     /* 12e */ u16 mMapEventCount;
     /* 130 */ u16 mYakuMessageCount;
     /* 132 */ u16 mNpcCount;
-    /* 134 */ u8 **mLoadedData;
+    /* 134 */ Unk020f18b4B *mLoadedData;
     /* 138 */ u8 *mMissionFile;
-    /* 13c */ Unk0201b174B *mConvertedNpcList;
+    /* 13c */ CharacterSpawn *mConvertedNpcList;
     /* 140 */ u8 *mScenarioFile;
-    /* 144 */ u8 *mScenarioList;
+    /* 144 */ ScenarioListEntry *mScenarioList;
     /* 148 */ s32 mMissionMax;
     /* 14c */ u8 *mScriptData;
     /* 150 */ u8 *mParamData;
@@ -102,10 +90,8 @@ struct MissionData {
     /* 158 */ u32 mScriptDataSize;
     /* 15c */ u32 mParamDataSize;
     /* 160 */ u32 mUnk_160;
-    /* 164 */ char mFilePath[1];
-    /* 165 */ u8 mUnk_165[0x3f];
-    /* 1a4 */ char mScriptFilePath[1];
-    /* 1a5 */ u8 mUnk_1a5[0x3f];
+    /* 164 */ char mFilePath[0x40];
+    /* 1a4 */ char mScriptFilePath[0x40];
     /* 1e4 */ char mParamFilePath[1];
 };
 

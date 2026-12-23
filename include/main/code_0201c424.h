@@ -25,18 +25,6 @@ struct MissionState {
     /* 34 */ Vec3 mMoveStartPosition;
 };
 
-struct Unk0201c46cA {
-    /* 00 */ s32 mMapId;
-    /* 04 */ u16 mMapMissionId;
-    /* 06 */ u8 pad_06[0x2];
-    /* 08 */ s32 mUpdateMode;
-    /* 0c */ u8 mReusesLoadedMap;
-    /* 0d */ u8 mIsFreeMode;
-    /* 0e */ u8 mUnk_0e;
-    /* 0f */ u8 mIsCompe;
-    /* 10 */ u8 mUsesCommonEntry;
-};
-
 class Map;
 
 MissionState *InitMissionState(MissionState *state, MissionState *request, SaveData *save);

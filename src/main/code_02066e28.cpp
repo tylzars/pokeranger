@@ -68,7 +68,7 @@ static inline void SetPolygonEffectEmitterHandle(Unk0206a318C *handle, EffectEmi
 }
 
 // Starts an effect that spawns particles round the character at intervals
-void SpawnRepeatingParticleEffect(PolygonEffectRef *ref, PolygonEffectMgr *mgr, Unk02003260A *character, s32 lifetime) {
+void SpawnRepeatingParticleEffect(PolygonEffectRef *ref, PolygonEffectMgr *mgr, Character *character, s32 lifetime) {
     PolygonEffect *effect;
 
     effect = FindFreePolygonEffect(mgr->mEffects);
@@ -85,15 +85,14 @@ void SpawnRepeatingParticleEffect(PolygonEffectRef *ref, PolygonEffectMgr *mgr, 
         SetPolygonEffectEmitterHandle(&effect->mEffectHandle, NULL);
         SetCharacterHandle(&effect->mCharacter, NULL);
         SetCharacterHandle(&effect->mCharacter, character);
-        ((RepeatingParticleParams *) &effect->mParams)->mRepeatFrames = 0;
+        effect->mRepeatFrames = 0;
     }
     SetPolygonEffectRef(ref, effect);
 }
 
-void SpawnParticleEffect(PolygonEffectRef *ref, PolygonEffectMgr *mgr, Unk02003260A *character, s32 lifetime) {
+void SpawnParticleEffect(PolygonEffectRef *ref, PolygonEffectMgr *mgr, Character *character, s32 lifetime) {
     PolygonEffect *effect;
     s32 index;
-    Unk02066ea4D *view;
     RandomState *random = &gMapMgr->mRandom;
     effect = FindFreePolygonEffect(mgr->mEffects);
     if (effect != NULL) {
@@ -108,60 +107,59 @@ void SpawnParticleEffect(PolygonEffectRef *ref, PolygonEffectMgr *mgr, Unk020032
         effect->mLifeTimer = lifetime;
         SetPolygonEffectEmitterHandle(&effect->mEffectHandle, NULL);
         SetCharacterHandle(&effect->mCharacter, NULL);
-        view = (Unk02066ea4D *) effect;
         for (index = 0; index < EFFECT_PARTICLE_COUNT; index++) {
-            view->mParticles[index].mOffsetX = RandomSigned(random, 64) << 6;
-            view->mParticles[index].mOffsetY = (RandomSigned(random, 64) << 4) + 3584;
-            view->mParticles[index].mVelocityX = RandomSigned(random, 16);
-            view->mParticles[index].mVelocityY = RandomSigned(random, 24) + 16;
-            view->mParticles[index].mScale = RandomBelow(random, 0x1000) + 2048;
+            effect->mUnk_3c_c.mParticles[index].mOffsetX = RandomSigned(random, 64) << 6;
+            effect->mUnk_3c_c.mParticles[index].mOffsetY = (RandomSigned(random, 64) << 4) + 3584;
+            effect->mUnk_3c_c.mParticles[index].mVelocityX = RandomSigned(random, 16);
+            effect->mUnk_3c_c.mParticles[index].mVelocityY = RandomSigned(random, 24) + 16;
+            effect->mUnk_3c_c.mParticles[index].mScale = RandomBelow(random, 0x1000) + 2048;
             switch (RandomBelow(random, 6)) {
                 case 0:
-                    view->mParticles[index].mColor = 31;
+                    effect->mUnk_3c_c.mParticles[index].mColor = 31;
                     break;
 
                 case 1:
-                    view->mParticles[index].mColor = 992;
+                    effect->mUnk_3c_c.mParticles[index].mColor = 992;
                     break;
 
                 case 2:
-                    view->mParticles[index].mColor = 31744;
+                    effect->mUnk_3c_c.mParticles[index].mColor = 31744;
                     break;
 
                 case 3:
-                    view->mParticles[index].mColor = 0x3ff;
+                    effect->mUnk_3c_c.mParticles[index].mColor = 0x3ff;
                     break;
 
                 case 4:
-                    view->mParticles[index].mColor = 0x7fe0;
+                    effect->mUnk_3c_c.mParticles[index].mColor = 0x7fe0;
                     break;
 
                 case 5:
-                    view->mParticles[index].mColor = 0x7c1f;
+                    effect->mUnk_3c_c.mParticles[index].mColor = 0x7c1f;
                     break;
 
                 default:
-                    view->mParticles[index].mColor = 0x7fff;
+                    effect->mUnk_3c_c.mParticles[index].mColor = 0x7fff;
                     break;
             }
 
-            view->mParticles[index].mShape = 0;
+            effect->mUnk_3c_c.mParticles[index].mShape = 0;
         }
 
-        view->mAngles[0] = NextRandom(random);
-        view->mAngles[1] = NextRandom(random);
-        view->mAngles[2] = NextRandom(random);
-        view->mAngles[3] = NextRandom(random);
+        effect->mUnk_3c_c.mSpinAngle = NextRandom(random);
+        effect->mUnk_3c_c.mFirstTiltAngle = NextRandom(random);
+        effect->mUnk_3c_c.mSwayAngle = NextRandom(random);
+        effect->mUnk_3c_c.mSecondTiltAngle = NextRandom(random);
         SetCharacterHandle(&effect->mCharacter, character);
     }
     SetPolygonEffectRef(ref, effect);
 }
 
 void SpawnJaggedBeamEffect(PolygonEffectRef *ref, PolygonEffectMgr *mgr, Vec3 *position, Vec3 *direction,
-                           u8 textureKind, s16 widthScale, Unk02003260A *owner, s32 typeBits, u16 hitMask,
-                           s32 depthLayer, s32 extent, s32 lifetime, s32 strength) {
+                           u8 textureKind, s16 widthScale, Character *owner, s32 typeBits, u16 hitMask, s32 depthLayer,
+                           s32 extent, s32 lifetime, s32 strength) {
     PolygonEffect *effect;
-    Unk02066ea4B *params;
+    JaggedBeamParams *params;
     Vec3 *noVector = NULL;
     s32 index;
     u32 mask;
@@ -179,7 +177,7 @@ void SpawnJaggedBeamEffect(PolygonEffectRef *ref, PolygonEffectMgr *mgr, Vec3 *p
         SetPolygonEffectEmitterHandle(&effect->mEffectHandle, NULL);
         SetCharacterHandle(&effect->mCharacter, NULL);
         SetCharacterHandle(&effect->mCharacter, owner);
-        params = (Unk02066ea4B *) &effect->mParams;
+        params = &effect->mParams;
         effect->mDepthLayer = depthLayer;
         params->mTextureKind = textureKind;
         params->mElapsedFrames = 0;
@@ -188,9 +186,9 @@ void SpawnJaggedBeamEffect(PolygonEffectRef *ref, PolygonEffectMgr *mgr, Vec3 *p
         params->mHeading = FX_Atan2Idx(direction->z, direction->x);
         params->mLengthPerFrame =
             FX_Sqrt(MUL_FIXED12_ROUNDED(direction->x, direction->x) + MUL_FIXED12_ROUNDED(direction->z, direction->z));
-        params->mStartX = position->x;
-        params->mStartY = position->y;
-        params->mStartZ = position->z;
+        params->mStart.x = position->x;
+        params->mStart.y = position->y;
+        params->mStart.z = position->z;
         params->mWidthScale = widthScale;
         params->mHeadingPerFrame = 0;
         if (hitMask != 0 && gMapMgr->mCurrentMap != NULL) {
@@ -213,11 +211,11 @@ void SpawnJaggedBeamEffect(PolygonEffectRef *ref, PolygonEffectMgr *mgr, Vec3 *p
 Vec3 *PolygonEffect::vfunc_08() {
     switch (mKind) {
         case POLYGON_EFFECT_CURVE_BEAM:
-            return &mSortPosition;
+            return &mUnk_3c_b.mSortPosition;
         case POLYGON_EFFECT_JAGGED_BEAM:
-            return (Vec3 *) &mParams;
+            return &mParams.mStart;
         default:
-            return (Vec3 *) &mParams;
+            return &mParams.mStart;
     }
 }
 
@@ -292,10 +290,10 @@ void FindOrLoadEffectTexture(PolygonEffectMgr *mgr, s32 textureIndex, u32 *texAd
 void InitFlashPalettes(PolygonEffectMgr *mgr) {
     vu32 white = 0x7fff7fff;
     MIi_CpuClearFast(white, mgr->mWhitePaletteData, 32);
-    mgr->mWhitePlttAddress = UploadVramPalette((TextureVram *) mgr->mFlashVram, mgr->mWhitePaletteData, 32);
+    mgr->mWhitePlttAddress = UploadVramPalette(mgr->mFlashVram, mgr->mWhitePaletteData, 32);
     vu32 red = 0x00570057;
     MIi_CpuClearFast(red, mgr->mRedPaletteData, 32);
-    mgr->mRedPlttAddress = UploadVramPalette((TextureVram *) (mgr->mFlashVram + 0xc), mgr->mRedPaletteData, 32);
+    mgr->mRedPlttAddress = UploadVramPalette(&mgr->mFlashVram[1], mgr->mRedPaletteData, 32);
 }
 
 u32 GetFlashPlttAddress(PolygonEffectMgr *mgr, s32 index) {
@@ -315,7 +313,7 @@ PolygonEffect *FindPolygonEffectById(PolygonEffect *effects, s32 effectId) {
 void RemoveAllPolygonEffects(PolygonEffectMgr *mgr) {
     for (u32 i = 0; i < POLYGON_EFFECT_COUNT; i++) {
         if (mgr->mEffects[i].mPresent != 0) {
-            RemovePolygonEffect((Unk02068fa4 *) &mgr->mEffects[i]);
+            RemovePolygonEffect(&mgr->mEffects[i]);
         }
     }
 }

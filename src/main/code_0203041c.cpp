@@ -516,8 +516,7 @@ void Pokemon::UpdateFollowerTargetState(Vec3 *velocity) {
             mTarget.y = followerPosition->y;
             mTarget.z = followerPosition->z;
             if (GetTargetDistance() < (mRecord->mBodyRadius << 9) + 0x1000) {
-                (IsCharacterHandleValid(&mOtherObject) ? mOtherObject : NULL)
-                    ->StartFollowerJumpSpin((Unk02003260A *) this);
+                (IsCharacterHandleValid(&mOtherObject) ? mOtherObject : NULL)->StartFollowerJumpSpin(this);
                 SetAnimation(3);
                 PlaySpeciesStreamSound();
                 mStateTimer = 300;

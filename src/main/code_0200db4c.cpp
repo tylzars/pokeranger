@@ -7,12 +7,12 @@
 
 #pragma thumb off
 
-inline void SubtractStoredLookAt(Vec3 *vector, UnkStruct_02007bc4 *character) {
+inline void SubtractStoredLookAt(Vec3 *vector, Player *character) {
     Vec3 lookAt;
     lookAt.x = character->mCameraLookAtX;
     lookAt.y = character->mCameraLookAtY;
     lookAt.z = character->mCameraLookAtZ;
-    SubtractFromVec(vector, &lookAt);
+    SubtractFromVec(vector, lookAt);
 }
 
 static inline Vec3 GetStepHeadingVector(s32 heading) {
@@ -32,7 +32,7 @@ static inline Vec3 GetStepHeadingVector(s32 heading) {
     return direction;
 }
 
-void UnkStruct_02007bc4::UpdateNoHitTimers() {
+void Player::UpdateNoHitTimers() {
     if (mInvincibleTimer != 0) {
         mInvincible = TRUE;
         if (mInvincibleTimerPaused == 0) {
@@ -46,12 +46,12 @@ void UnkStruct_02007bc4::UpdateNoHitTimers() {
     }
 }
 
-void UnkStruct_02007bc4::ClearToonShaded() {
+void Player::ClearToonShaded() {
     mToonShaded = 0;
 }
 
 // Counts down the hold timer; the rest of the character's update is skipped while it runs.
-void UnkStruct_02007bc4::UpdateHoldTimer() {
+void Player::UpdateHoldTimer() {
     if (mUpdateHoldTimer != 0) {
         mUpdateHeld = TRUE;
         mUpdateHoldTimer = mUpdateHoldTimer - 1;
@@ -85,8 +85,8 @@ void SpawnStepEffects(Map *map, Vec3 *position, s32 heading) {
 void NopSpawnLandingEffects(Map *map, Vec3 *position) {}
 
 // Spawns the surface effect of the terrain under a character.
-void SpawnSurfaceEffect(Unk0206a318C *handle, UnkStruct_02007bc4 *character, s32 height, s32 isRiding) {
-    Map *map = character->mMap;
+void SpawnSurfaceEffect(Unk0206a318C *handle, Player *character, s32 height, s32 isRiding) {
+    Map *map = character->mUnk_00;
     Vec3 offset;
     SetVec(&offset, 0, height << 9, 1);
     SetEffectHandle(handle, SpawnEffect(&map->mEffectMgr, GetMapSurfaceEffectId(map, isRiding), (Pokemon *) character,
@@ -94,10 +94,10 @@ void SpawnSurfaceEffect(Unk0206a318C *handle, UnkStruct_02007bc4 *character, s32
 }
 
 // Heading of the camera movement since the stored look-at position; FALSE when there is none.
-BOOL UnkStruct_02007bc4::TryGetCameraMoveHeading(s32 *heading) {
+BOOL Player::TryGetCameraMoveHeading(s32 *heading) {
     if (mCameraLookAtSet != 0) {
         Vec3 movement;
-        const Vec3 &lookAt = GetCameraLookAtInMap(gModeMgr->vfunc_94(mPartyIndex), mMap);
+        const Vec3 &lookAt = GetCameraLookAtInMap(gModeMgr->vfunc_94(mPartyIndex), mUnk_00);
         movement = lookAt;
         SubtractStoredLookAt(&movement, this);
         if (GetVecLengthXZ(&movement) > 0) {
@@ -110,11 +110,11 @@ BOOL UnkStruct_02007bc4::TryGetCameraMoveHeading(s32 *heading) {
     return FALSE;
 }
 
-void UnkStruct_02007bc4::NopPlayerRide() {}
+void Player::NopPlayerRide() {}
 
 // TRUE near the screen edge or outside it, else whether the last move hit a wall.
-BOOL UnkStruct_02007bc4::IsAtScreenEdgeOrHit() {
-    Unk02040018F screenPos = GetMapScreenPosition(&mMap, vfunc_130());
+BOOL Player::IsAtScreenEdgeOrHit() {
+    Unk02040018F screenPos = GetMapScreenPosition(&mUnk_00, vfunc_08());
     if (screenPos.mX < 8 || screenPos.mY < 8 || screenPos.mX > 248 || screenPos.mY > 184) {
         return TRUE;
     }
@@ -130,14 +130,14 @@ s32 Player::IsBusy() {
     return 0;
 }
 
-void UnkStruct_02007bc4::ClearVelocity() {
+void Player::ClearVelocity() {
     mVelocity.z = 0;
     mVelocity.y = mVelocity.z;
     mVelocity.x = mVelocity.y;
 }
 
-s32 UnkStruct_02007bc4::GetStepFgm(s32 terrain) {
-    s32 fgm = GetTerrainStepFgm(&mMap, terrain);
+s32 Player::GetStepFgm(s32 terrain) {
+    s32 fgm = GetTerrainStepFgm(&mUnk_00, terrain);
     switch (mRideKind) {
         case 1:
         case 2:
@@ -158,17 +158,17 @@ s32 Player::IsControlDone() {
     return Character::IsControlDone();
 }
 
-void UnkStruct_02007bc4::StopCondition4Timer() {
+void Player::StopCondition4Timer() {
     mCondition4Timer = 0;
     SetCondition4Effect(this, FALSE);
 }
 
-void UnkStruct_02007bc4::StopSlowTimer() {
+void Player::StopSlowTimer() {
     mSlowTimer = 0;
     SetCondition8Effect(this, FALSE);
 }
 
-void UnkStruct_02007bc4::UpdateStatusTimers() {
+void Player::UpdateStatusTimers() {
     if (mCondition4Timer != 0) {
         mCondition4Timer = mCondition4Timer - 1;
         if (mCondition4Timer == 0) {

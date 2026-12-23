@@ -16,11 +16,11 @@ MapFgmList *GetMapFgmList();
 s32 GetMapFgmVolume(MapFgmHandle *handle);
 void RefreshMapFgmVolume(MapFgmHandle *handle);
 
-struct Unk02003260A;
+class Character;
 struct MapObjectSpawnParams;
 struct ObjDescEntry;
 class Map;
-struct Unk020519ccB;
+struct SaveData;
 class MapItemList;
 struct MapSpawnSlot;
 struct MapObjectSpawn;
@@ -32,35 +32,34 @@ struct Unk020f4fc8D;
 #define SPAWN_ID_CHARACTER_BASE 0x1000
 s32 GetMapFgmScaledVolume(MapFgmHandle *handle);
 u8 func_020589d4(MapSpawnMgr *mgr, s32 spawnId);
-void SetSpawnCaptured(MapSpawnMgr *mgr, Unk02003260A *character, s32 spawnId);
-s32 GetCharacterTalkScriptId(MapSpawnMgr *mgr, Unk02003260A *character);
+void SetSpawnCaptured(MapSpawnMgr *mgr, Character *character, s32 spawnId);
+s32 GetCharacterTalkScriptId(MapSpawnMgr *mgr, Character *character);
 s32 GetSpawnTalkScriptId(MapSpawnMgr *mgr, s32 spawnId);
-s32 GetCharacterTalkMessageId(MapSpawnMgr *mgr, Unk02003260A *character);
+s32 GetCharacterTalkMessageId(MapSpawnMgr *mgr, Character *character);
 s32 GetSpawnTalkMessageId(MapSpawnMgr *mgr, s32 spawnId);
 s32 FindSpawnTypeId(MapSpawnMgr *mgr, u32 characterId);
-void SetSpawnSlotCharacter(MapSpawnMgr *mgr, Unk02003260A *character, s32 spawnId);
-Unk02003260A *GetSpawnedCharacter(MapSpawnMgr *mgr, s32 spawnId);
-s32 FindSpawnId(MapSpawnMgr *mgr, Unk02003260A *character);
+void SetSpawnSlotCharacter(MapSpawnMgr *mgr, Character *character, s32 spawnId);
+Character *GetSpawnedCharacter(MapSpawnMgr *mgr, s32 spawnId);
+s32 FindSpawnId(MapSpawnMgr *mgr, Character *character);
 s32 EnableObjectSpawnSlot(MapSpawnMgr *mgr, u32 slotIndex);
 s32 TakeObjectSpawnSlot(MapSpawnMgr *mgr);
 BOOL IsYakumonoSpawn(MapSpawnMgr *mgr, s32 spawnId);
 MapObjectSpawn *GetObjectSpawn(MapSpawnMgr *mgr, s32 spawnId);
 void UpdateSpawnSlots(MapSpawnMgr *mgr, Map *map, s32 ignoreScreen);
 void AdvanceSpawnGeneConditions(MapSpawnMgr *mgr, Map *map);
-void RestoreMapCharacters(MapSpawnMgr *mgr, Unk020519ccB *saved, Map *map);
-Unk02003260A *CreateSavedCharacter(MapSpawnMgr *mgr, Unk020519ccB *saved, u32 entryIndex, Map *map, s32 spawnId);
-void RestoreSlotCharacter(MapSpawnSlot *slot, Unk020519ccB *saved, u32 entryIndex, Map *map);
-void RestoreCharacter(Unk020519ccB *saved, u32 entryIndex, Unk02003260A *character);
-void SaveMapCharacters(MapSpawnMgr *mgr, Unk020519ccB *saved, Map *map);
-s32 TrySaveCharacter(MapSpawnMgr *mgr, Unk020519ccB *saved, u32 entryIndex, MapSpawnSlot *slot,
-                     Unk02003260A *character);
+void RestoreMapCharacters(MapSpawnMgr *mgr, SaveData *saved, Map *map);
+Character *CreateSavedCharacter(MapSpawnMgr *mgr, SaveData *saved, u32 entryIndex, Map *map, s32 spawnId);
+void RestoreSlotCharacter(MapSpawnSlot *slot, SaveData *saved, u32 entryIndex, Map *map);
+void RestoreCharacter(SaveData *saved, u32 entryIndex, Character *character);
+void SaveMapCharacters(MapSpawnMgr *mgr, SaveData *saved, Map *map);
+s32 TrySaveCharacter(MapSpawnMgr *mgr, SaveData *saved, u32 entryIndex, MapSpawnSlot *slot, Character *character);
 MapSpawnMgr *DestructMapSpawnMgr(MapSpawnMgr *mgr);
-MapSpawnMgr *ConstructMapSpawnMgr(MapSpawnMgr *mgr, Map *map, MapObjectSpawnList *objectSpawns, Unk020519ccB *saved);
+MapSpawnMgr *ConstructMapSpawnMgr(MapSpawnMgr *mgr, Map *map, MapObjectSpawnList *objectSpawns, SaveData *saved);
 void RefreshMissionProgress(MapSpawnMgr *mgr);
 
 class Item : public Character {
 public:
-    Item(MapObjectSpawnParams *b, Map *c, Unk02003260A *d);
+    Item(MapObjectSpawnParams *b, Map *c, Character *d);
     virtual ~Item();
     virtual s32 GetCharacterKind();
     virtual s32 GetCharacterId();
@@ -78,8 +77,8 @@ public:
     virtual void func_v2(CollCommon *b);
 
     /* 480 */ MapItemList *mList;
-    /* 484 */ Unk02003260A *mNext;
-    /* 488 */ Unk02003260A *mPrev;
+    /* 484 */ Item *mNext;
+    /* 488 */ Item *mPrev;
     /* 48c */ s32 mItemId;
     /* 490 */ s32 mState;
     /* 494 */ ItemParam *mParam;

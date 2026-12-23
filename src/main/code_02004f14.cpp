@@ -9,11 +9,11 @@ struct Unk02004f14A {
     ~Unk02004f14A() {}
 };
 
-void SetCondition4Effect(Unk02003260A *character, int enabled) {
+void SetCondition4Effect(Character *character, int enabled) {
     Unk02004f14A unused;
     if (enabled) {
-        if ((*(const u16 *) &character->mUnk_41c & 0x300) <= 0) {
-            character->mUnk_41c |= 0x100;
+        if ((*(const u16 *) &character->mConditionFlags & 0x300) <= 0) {
+            character->mConditionFlags |= 0x100;
             character->mUnk_449 = 0;
         }
     } else {

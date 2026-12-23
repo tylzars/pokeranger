@@ -4,7 +4,7 @@
 #include "main/code_0206f9a0.h"
 #include "main/code_020b4f84.h"
 
-struct Unk02003260A;
+class Character;
 
 #define EFFECT_SEQUENCE_COUNT 4
 struct EffectSequencePool {
@@ -14,4 +14,4 @@ struct EffectSequencePool {
 };
 
 EffectSequence *StartEffectSequence(EffectSequencePool *pool, u32 scriptId, u8 hitMask, u8 hitStrength,
-                                    Unk02003260A *owner);
+                                    Character *owner);

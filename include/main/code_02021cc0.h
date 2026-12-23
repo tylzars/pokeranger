@@ -45,9 +45,13 @@ Vec3 GetLineTouchMapPos(CaptureLine *line);
 BOOL GetLineTailScreenPos(CaptureLine *line, s32 *screenPos);
 BOOL GetLineHeadScreenPos(CaptureLine *line, s32 *screenPos);
 
-struct Unk02024a4c;
+struct HitArea;
 
 struct Unk02022808D {
+    /* 0x0 */ s32 mUnk_00[4];
+};
+
+struct QueuedLineType {
     /* 0x0 */ s32 mUnk_00[4];
 };
 
@@ -189,7 +193,7 @@ struct CaptureLine {
     /* 0x004c */ ObjDescEntry *mTypeDescs[18];
     /* 0x0094 */ Unk020b63a0C mTextures[19];
     /* 0x0178 */ MapFgmHandle mFgmHandles[4];
-    /* 0x01f8 */ UnkStruct_0206facc mFlyingEffects;
+    /* 0x01f8 */ FlyingEffectSet mFlyingEffects;
     /* 0x0400 */ LinePoint mPoints[128];
     /* 0x1000 */ s32 mHeadIndex;
     /* 0x1004 */ s32 mPrevHeadIndex;
@@ -255,7 +259,7 @@ struct CaptureLine {
     /* 0xe1fc */ s32 mTypeDuration;
     /* 0xe200 */ u32 mTypeTimer;
     /* 0xe204 */ s32 mUnk_e204;
-    /* 0xe208 */ Unk02022808D mQueuedTypes[10];
+    /* 0xe208 */ QueuedLineType mQueuedTypes[10];
     /* 0xe2a8 */ s32 mQueuedTypeCount;
     /* 0xe2ac */ u8 mTypeTimerEnabled;
     /* 0xe2ad */ u8 pad_e2ad[3];
@@ -288,7 +292,7 @@ void FinishLineCaptures(CaptureLine *line);
 void UpdateLineTouch(CaptureLine *line);
 void UpdateLineMosaic(CaptureLine *line);
 
-void func_02023634(CaptureLine *a, Unk02003260A *b, s32 c, Vec3 *d, s32 e, s32 f);
+void func_02023634(CaptureLine *a, Character *b, s32 c, Vec3 *d, s32 e, s32 f);
 void func_0202360c(CaptureLine *a);
 void func_02023590(CaptureLine *a);
 void func_020232e0(CaptureLine *a, s32 b, s32 c, s32 d);
@@ -310,14 +314,9 @@ void IncrementAgedEffectFrames(CaptureLine *line, AgedEffect *effects, s32 count
 void SpawnAgedEffect(Unk0206a318C *handle, CaptureLine *line, s32 effectId, Vec3 *pos, AgedEffect *effects, s32 count,
                      Vec3 *direction, u16 targetMask);
 
-struct Unk02024a4c {
-    /* 0x00 */ u8 pad_00[0xc];
-    /* 0x0c */ Vec3 mVelocity;
-};
-
 void ReadLineTouchInput(CaptureLine *line);
 void UpdateLineLoops(CaptureLine *line);
-void BounceMizuEffect(Unk02024a4c *area, Unk020655e0 *other);
+void BounceMizuEffect(HitArea *area, HitArea *other);
 void UpdateMizuLine(CaptureLine *line);
 void SpawnMizuBurst(CaptureLine *line, Vec3 *pos, Vec3 *velocity);
 void UpdateIwaLine(CaptureLine *line);
@@ -340,4 +339,4 @@ void UpdateLineParticles(LineParticle *particles, s32 count);
 s32 GetLineLengthLimit(CaptureLine *line);
 void RemoveAllLineCharacters(CaptureLine *line);
 
-void SpawnCaptureLineTypeEffect(CaptureLine *captureLine, Unk02003260A *character, Vec3 *position, s32 type, s32 e);
+void SpawnCaptureLineTypeEffect(CaptureLine *captureLine, Character *character, Vec3 *position, s32 type, s32 e);

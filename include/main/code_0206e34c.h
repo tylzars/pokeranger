@@ -7,24 +7,6 @@
 #include "main/code_02066774.h"
 #include "main/code_02066e28.h"
 
-struct HitAreaView {
-    /* 00 */ Vec3 mPos;
-    /* 0c */ Vec3 mVelocity;
-    /* 18 */ s32 mExtent;
-    /* 1c */ s32 mHoleExtent;
-    /* 20 */ s32 mScale;
-    /* 24 */ s32 mScaledExtent;
-    /* 28 */ s32 mScaledHoleExtent;
-    /* 2c */ u8 pad_2c[0x8];
-    /* 34 */ EffectControl *mEffect;
-    /* 38 */ u8 pad_38[0x8];
-    /* 40 */ void (*mHitCallback)(struct Unk02024a4c *, struct Unk020655e0 *);
-    /* 44 */ u8 pad_44;
-    /* 45 */ u8 mTargetMask;
-    /* 46 */ u8 pad_46[0x2];
-    /* 48 */ s32 mKindBits;
-};
-
 class EffectControl : public EffectBase {
 public:
     static void *operator new(unsigned long a) {
@@ -113,7 +95,7 @@ public:
 
 void RemoveEffectFromList(EffectControl *effect, EffectControl **head);
 void AddEffectToList(EffectControl *effect, EffectControl **head);
-HitAreaView *GetEffectHitArea(EffectControl *effect);
+HitArea *GetEffectHitArea(EffectControl *effect);
 void AimEmitterAtPoint(EffectEmitter *emitter, Vec3 *point);
 void GetQuadrantDirection(Vec3 *direction, s32 quadrant);
 u8 GetHeadingQuadrant(s32 heading);

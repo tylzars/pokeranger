@@ -3,7 +3,6 @@
 #include "types.h"
 
 struct HitArea;
-struct Unk020655e0;
 class Pokemon;
 
 class Unk0202e094B {
@@ -19,4 +18,4 @@ public:
 
 s32 CollidePokemonWithHitAreas(Pokemon *pokemon);
 void ApplyPokemonHitArea(Pokemon *pokemon, HitArea *area);
-void RunTowardHitSource(Pokemon *pokemon, Unk020655e0 *area, Pokemon *source);
+void RunTowardHitSource(Pokemon *pokemon, HitArea *area, Pokemon *source);

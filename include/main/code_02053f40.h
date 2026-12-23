@@ -5,7 +5,7 @@
 #include "main/code_02003260G.h"
 #include "main/code_020071b0.h"
 
-struct Unk02003260A;
+class Character;
 class Map;
 
 // A map camera: eases its look-at toward a party, a point or a character.
@@ -19,7 +19,7 @@ class MapCamera {
 public:
     MapCamera();
     ~MapCamera();
-    void FollowCharacter(Unk02003260A *a, s32 b);
+    void FollowCharacter(Character *a, s32 b);
     void FollowParty(s32 a, s32 b);
     void FollowPoint(s32 a, s32 b);
     void LookAtPoint(Vec3 *a, s32 b);

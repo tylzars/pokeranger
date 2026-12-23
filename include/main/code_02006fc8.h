@@ -2,9 +2,6 @@
 
 #include "types.h"
 
-struct Unk02006fc8 {
-    /* 0x00 */ u8 pad_00[0x88];
-    /* 0x88 */ u16 mColor;
-};
+struct Billboard;
 
-void SetBillboardColor(void *billboard, u16 color);
+void SetBillboardColor(Billboard &billboard, u16 color);

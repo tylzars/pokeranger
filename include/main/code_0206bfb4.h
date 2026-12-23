@@ -16,7 +16,6 @@ void InitEffectSlowing(EffectControl *effect);
 void InitEffectMotion(EffectControl *effect);
 void SetEffectAnimByHeading(EffectControl *effect, s32 heading);
 void SetEffectAnimByOwnerAnim(EffectControl *effect, s32 ownerAnimIndex, s32 directionMode);
-void ConstructEffectEmitter(Unk0206e77c *emitter);
 void UpdateEffectMgr(EffectMgr *mgr);
 void AdvanceAllEffectsAtPlayRate(EffectMgr *mgr);
 void DrawAllEffects(EffectMgr *mgr, s32 tint);

@@ -3,8 +3,8 @@
 
 #pragma thumb off
 
-void RequestHitEffectFinish(Unk020655e0 *area) {
-    if (area->mUnk_34 != NULL) {
-        area->mUnk_34->mFinishRequested = EFFECT_FINISH_REQUESTED;
+void RequestHitEffectFinish(HitArea *area) {
+    if (area->mEffect != NULL) {
+        area->mEffect->mFinishRequested = EFFECT_FINISH_REQUESTED;
     }
 }

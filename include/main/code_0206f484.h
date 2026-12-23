@@ -4,6 +4,8 @@
 
 // A running effect color script.
 typedef struct EffectColorAnim {
+    EffectColorAnim();
+
     /* 00 */ u8 *mScript;
     /* 04 */ struct EffectColorAnim *mNext;
     /* 08 */ struct EffectColorAnim *mPrev;

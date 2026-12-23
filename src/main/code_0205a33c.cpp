@@ -38,8 +38,8 @@ static inline s32 IsGeneListSpawnNearPlayer(Map *map, MapObjectSpawn *spawn) {
     return FALSE;
 }
 void UpdateObjectSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, MapObjectSpawn *spawn, Map *map, s32 force) {
-    Unk02003260A *object;
-    Unk02003260A *character;
+    Character *object;
+    Character *character;
     s32 progress;
     s32 value;
     MapObjectSpawnOption *option;
@@ -101,8 +101,8 @@ void UpdateObjectSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, MapObjectSp
                     character =
                         SpawnState18Pokemon(slot, pokemonId, spawn->mX, spawn->mZ, map, slot->mSpawnId, directionIndex);
                     if (force != 0 && character != NULL) {
-                        character->vfunc_cc();
-                        character->vfunc_d0();
+                        character->func_02002400();
+                        character->func_02002404();
                     }
                 } else {
                     SpawnPokemon(slot, pokemonId, spawn->mX, spawn->mZ, 0, map, slot->mSpawnId, startMode,
@@ -124,13 +124,13 @@ void UpdateObjectSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, MapObjectSp
             return;
         }
         if (spawn->mCharacterId != 0) {
-            object->mUnk_478 = spawn->mCharacterId;
+            object->mSpawnCharacterId = spawn->mCharacterId;
         }
         value = FindYakuScriptId(gMissionData, object);
         if (value > 0) {
             SetCharacterScript(gCharacterMgr, object, value);
         }
-        slot->mCharacterId = object->mUnk_478;
+        slot->mCharacterId = object->mSpawnCharacterId;
         slot->mScriptId = value;
     } else {
         if (spawn->mKind == 0 || spawn->mKind == 5) {
@@ -148,9 +148,7 @@ void UpdateObjectSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, MapObjectSp
             return;
         }
         object = IsCharacterHandleValid(&slot->mCharacter) != 0 ? slot->mCharacter.mCharacter : NULL;
-        if (object != NULL) {
-            object->vfunc_04();
-        }
+        delete object;
         SetCharacterHandle(&slot->mCharacter, NULL);
         slot->mRespawnTimer = 0;
     }

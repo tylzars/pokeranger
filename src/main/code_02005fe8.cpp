@@ -44,10 +44,10 @@ static inline s32 WrapHeading(s32 heading) {
     return heading;
 }
 
-inline void func_v2_inline(Vec3 *vec, Unk02003260A *character) {
+inline void func_v2_inline(Vec3 *vec, Character *character) {
     Vec3 position;
-    position = *character->vfunc_130();
-    SubtractFromVec(vec, &position);
+    position = *character->vfunc_08();
+    SubtractFromVec(vec, position);
 }
 
 // Steps the palette command list and copies 16-colour rows.
@@ -107,7 +107,7 @@ void AdvancePaletteAnim(Character *character) {
 
             case 5: {
                 Billboard &billboard = *character;
-                Unk020b60f8 *billboardTexture = GetBillboardTexture(&billboard);
+                Unk020b60f8 *billboardTexture = GetBillboardTexture(billboard);
                 ObjDescEntry *data = character->Billboard::mData;
                 u16 *destColors = data->mPalette->mColors + command->mValue * 16;
                 u32 colorIndex;
@@ -141,10 +141,10 @@ void AdvancePaletteAnim(Character *character) {
     }
 }
 
-void ControlTurn::func_v2(Unk02003260A *owner) {
+void ControlTurn::func_v2(Character *owner) {
     s32 angle;
     if (mStartPending != 0) {
-        mHeading = owner->vfunc_138();
+        mHeading = owner->GetHeading();
         mStartPending = 0;
         angle = mTargetHeading;
         angle = WrapHeading(angle);
@@ -169,10 +169,10 @@ void ControlTurn::func_v2(Unk02003260A *owner) {
         }
         mTargetHeading = angle;
     }
-    angle = mTargetHeading - owner->vfunc_138();
+    angle = mTargetHeading - owner->GetHeading();
     angle = WrapHeading(angle);
     s32 doneRanges[7] = {0x324e, 0x652, 0xc9b, 0xc9b, 0xc9b, 0x192c, 0x324e};
-    s32 directionMode = owner->mUnk_404;
+    s32 directionMode = owner->mFacingMode;
     if (angle < 0) {
         angle = -angle;
     }
@@ -201,22 +201,22 @@ void ControlTurn::func_v2(Unk02003260A *owner) {
     } else {
         trig = -gSinCosTable[(((-heading << 16) / 0x6488 & 0xffff) >> 4) * 2];
     }
-    mMoveX = -(s32) (((s64) trig * 0x155 + 0x800) >> 12);
+    mMoveX = -MUL_FIXED12_ROUNDED(trig, 0x155);
     heading = mHeading;
     if (heading < 0) {
         heading = -heading;
     }
     trig = gSinCosTable[((((heading << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1)];
-    mMoveY = (s32) (((s64) trig * 0x155 + 0x800) >> 12);
+    mMoveY = MUL_FIXED12_ROUNDED(trig, 0x155);
 }
 
-void ControlTurnChar::func_v2(Unk02003260A *owner) {
+void ControlTurnChar::func_v2(Character *owner) {
     Vec3 position;
     Vec3 toTarget;
     if (IsCharacterHandleValid(&mTargetHandle) != 0) {
-        position = *owner->vfunc_130();
+        position = *owner->vfunc_08();
         toTarget = *GetCharacterHandlePosition(&mTargetHandle);
-        SubtractFromVec(&toTarget, &position);
+        SubtractFromVec(&toTarget, position);
         if (IsZeroVec(&toTarget) == 0) {
             NormalizeVec(&toTarget);
             mTargetHeading = FX_Atan2(-toTarget.x, -toTarget.z);
@@ -234,18 +234,18 @@ void ControlTurnChar::func_v2(Unk02003260A *owner) {
 
 ControlMove::~ControlMove() {
     if (mProbeFrames == 0x5b && mSavedProbeDisabled == 0) {
-        Unk02003260A *p = IsCharacterHandleValid(&mOwnerHandle) ? mOwnerHandle.mCharacter : NULL;
+        Character *p = IsCharacterHandleValid(&mOwnerHandle) ? mOwnerHandle.mCharacter : NULL;
         if (p != NULL) {
-            p->mProbe.mDisabled = 0;
+            p->mDisabled = 0;
         }
     }
 }
 
-void ControlMove::PlayMoveFgm(Unk02003260A *character) {
+void ControlMove::PlayMoveFgm(Character *character) {
     if (character != NULL && (character->GetCharacterKind() == 3 || character->GetCharacterKind() == 4) &&
-        character->GetCharacterId() == 0x38 && character->mUnk_3f8 == 1) {
+        character->GetCharacterId() == 0x38 && character->mAnimation == 1) {
         s32 prevCommandPos = mPrevCommandPos;
-        s32 commandPos = character->mUnk_2ac;
+        s32 commandPos = character->mAnim.mCommandPos;
         if ((prevCommandPos != commandPos && commandPos == 1) || (prevCommandPos != commandPos && commandPos == 5)) {
             mFgmHandle.Play(0x51);
         }
@@ -255,7 +255,7 @@ void ControlMove::PlayMoveFgm(Unk02003260A *character) {
     }
 }
 
-void ControlMove::func_v2(Unk02003260A *owner) {
+void ControlMove::func_v2(Character *owner) {
     Vec3 toTarget;
     s32 distance;
     if (owner != NULL) {
@@ -284,7 +284,7 @@ void ControlMove::func_v2(Unk02003260A *owner) {
         }
     }
     s32 timedOut = 0;
-    if ((u32) mMoveFrames > 0x708) {
+    if (mMoveFrames > 0x708) {
         timedOut = 1;
     } else {
         mMoveFrames = mMoveFrames + 1;
@@ -294,8 +294,8 @@ void ControlMove::func_v2(Unk02003260A *owner) {
         mMoveY = 0;
         if (mDone == 0) {
             Vec3 endPosition = mTargetPosition;
-            endPosition.y = owner->vfunc_130()->y;
-            owner->vfunc_128(&endPosition);
+            endPosition.y = owner->vfunc_08()->y;
+            owner->SetPosition(&endPosition);
         }
         mDone = 1;
     } else {
@@ -307,9 +307,9 @@ void ControlMove::func_v2(Unk02003260A *owner) {
         if (mProbeFrames < 0x5a) {
             mProbeFrames++;
         } else if (mProbeFrames == 0x5a) {
-            mSavedProbeDisabled = owner->mProbe.mDisabled;
+            mSavedProbeDisabled = owner->mDisabled;
             if (mSavedProbeDisabled == 0) {
-                owner->mProbe.mDisabled = 1;
+                owner->mDisabled = 1;
             }
             mProbeFrames = 0x5b;
         }
@@ -324,23 +324,23 @@ inline MapFgmHandle::MapFgmHandle() {
     mVolume = 0x7f;
 }
 
-void ControlWalk::func_v2(Unk02003260A *owner) {
+void ControlWalk::func_v2(Character *owner) {
     ControlMove::func_v2(owner);
     s64 scaled = (s64) mMoveX * 0x955 + 0x800;
-    mMoveX = (s32) (scaled >> 12);
+    mMoveX = scaled >> 12;
     scaled = (s64) mMoveY * 0x955 + 0x800;
-    mMoveY = (s32) (scaled >> 12);
+    mMoveY = scaled >> 12;
 }
 
-void ControlRun::func_v2(Unk02003260A *owner) {
+void ControlRun::func_v2(Character *owner) {
     ControlMove::func_v2(owner);
     mMoveX = (s32) ((((s64) mMoveX << 12) + 0x800) >> 12);
     mMoveY = (s32) ((((s64) mMoveY << 12) + 0x800) >> 12);
-    if (mRunSpeed != 0 && owner->mUnk_3d0 != 0) {
-        s32 scale = (s32) (((s64) DivideFixed(mRunSpeed, owner->mUnk_3d0) * 0xd56 + 0x800) >> 12) + 0x2aa;
+    if (mRunSpeed != 0 && owner->mCharacterSpeed != 0) {
+        s32 scale = MUL_FIXED12_ROUNDED(DivideFixed(mRunSpeed, owner->mCharacterSpeed), 0xd56) + 0x2aa;
         s32 factor = (scale << 12) / 0x1000;
-        mMoveX = (s32) (((s64) mMoveX * factor + 0x800) >> 12);
-        mMoveY = (s32) (((s64) mMoveY * factor + 0x800) >> 12);
+        mMoveX = MUL_FIXED12_ROUNDED(mMoveX, factor);
+        mMoveY = MUL_FIXED12_ROUNDED(mMoveY, factor);
     }
 }
 
@@ -348,7 +348,7 @@ ControlWalkPoints::ControlWalkPoints(s32 a, s32 b, s32 c) : ControlMove(0, c), m
     mTargetPosition = GetMapMgrPointPosition(gMapMgr, mPointIndex);
 }
 
-void ControlWalkPoints::func_v2(Unk02003260A *owner) {
+void ControlWalkPoints::func_v2(Character *owner) {
     while (1) {
         ControlMove::func_v2(owner);
         if (mDone == 0) {
@@ -365,8 +365,8 @@ void ControlWalkPoints::func_v2(Unk02003260A *owner) {
         }
         mTargetPosition = GetMapMgrPointPosition(gMapMgr, mPointIndex);
     }
-    mMoveX = (s32) (((s64) mMoveX * 0x955 + 0x800) >> 12);
-    mMoveY = (s32) (((s64) mMoveY * 0x955 + 0x800) >> 12);
+    mMoveX = MUL_FIXED12_ROUNDED(mMoveX, 0x955);
+    mMoveY = MUL_FIXED12_ROUNDED(mMoveY, 0x955);
 }
 
 ControlRunPoints::ControlRunPoints(s32 a, s32 b, s32 c, s32 d)
@@ -374,7 +374,7 @@ ControlRunPoints::ControlRunPoints(s32 a, s32 b, s32 c, s32 d)
     mTargetPosition = GetMapMgrPointPosition(gMapMgr, mPointIndex);
 }
 
-void ControlRunPoints::func_v2(Unk02003260A *owner) {
+void ControlRunPoints::func_v2(Character *owner) {
     s32 speedRatio;
     while (1) {
         ControlMove::func_v2(owner);
@@ -392,16 +392,16 @@ void ControlRunPoints::func_v2(Unk02003260A *owner) {
         }
         mTargetPosition = GetMapMgrPointPosition(gMapMgr, mPointIndex);
     }
-    mMoveX = (s32) (((s64) mMoveX * 0x955 + 0x800) >> 12);
-    mMoveY = (s32) (((s64) mMoveY * 0x955 + 0x800) >> 12);
-    if (mRunSpeed != 0 && owner->mUnk_3d0 != 0) {
-        speedRatio = DivideFixed(mRunSpeed, owner->mUnk_3d0);
-        mMoveX = (s32) (((s64) mMoveX * speedRatio + 0x800) >> 12);
-        mMoveY = (s32) (((s64) mMoveY * speedRatio + 0x800) >> 12);
+    mMoveX = MUL_FIXED12_ROUNDED(mMoveX, 0x955);
+    mMoveY = MUL_FIXED12_ROUNDED(mMoveY, 0x955);
+    if (mRunSpeed != 0 && owner->mCharacterSpeed != 0) {
+        speedRatio = DivideFixed(mRunSpeed, owner->mCharacterSpeed);
+        mMoveX = MUL_FIXED12_ROUNDED(mMoveX, speedRatio);
+        mMoveY = MUL_FIXED12_ROUNDED(mMoveY, speedRatio);
     }
 }
 
-void ControlRunCurve::func_v2(Unk02003260A *owner) {
+void ControlRunCurve::func_v2(Character *owner) {
     if (mCurveDelayTimer > 0) {
         mCurveDelayTimer--;
     } else {
@@ -416,8 +416,8 @@ void ControlRunCurve::func_v2(Unk02003260A *owner) {
         }
     }
     ControlTurn::func_v2(owner);
-    mMoveX = (s32) (((s64) mMoveX * 0xcc33 + 0x800) >> 12);
-    mMoveY = (s32) (((s64) mMoveY * 0xcc33 + 0x800) >> 12);
+    mMoveX = MUL_FIXED12_ROUNDED(mMoveX, 0xcc33);
+    mMoveY = MUL_FIXED12_ROUNDED(mMoveY, 0xcc33);
 }
 
 s32 ControlTurn::func_v5() {

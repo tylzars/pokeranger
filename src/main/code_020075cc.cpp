@@ -1,9 +1,8 @@
 #include "main/code_020075cc.h"
 #include "main/code_02003260.h"
 
-ColorFade *ConstructColorFade(ColorFade *fade) {
-    SetColorFadeValue(fade, 0x7fff, 31);
-    return fade;
+Unk02092d04D::Unk02092d04D() {
+    SetColorFadeValue(this, 0x7fff, 31);
 }
 
 ColorFade *ConstructColorFadeEx(ColorFade *fade, u32 color, u32 alpha) {

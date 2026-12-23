@@ -213,7 +213,7 @@ void UpdateScreenShake(MapScreenShake *shake) {
                 break;
         }
         SetVec(&patternOffset, shake->mPatternOffsetX << 9, 0, shake->mPatternOffsetZ << 9);
-        AddToVec(&patternOffset, &shake->mDriveOffset);
+        AddToVec(&patternOffset, shake->mDriveOffset);
         view = gMapMgr->mMainCamera;
         if (view != 0) {
             view->mOffsetX.x = patternOffset.x;
@@ -221,11 +221,11 @@ void UpdateScreenShake(MapScreenShake *shake) {
             view->mOffsetX.z = patternOffset.z;
         }
         if (data_020f4724 != 0) {
-            SetHpGaugeShakeOffset(OFFSET_PTR(InfoHpGauge, data_020f4724, 0xb4), &patternOffset);
+            SetHpGaugeShakeOffset(&data_020f4724->mUnk_0b4, &patternOffset);
         }
     } else {
         SetVec(&noPatternOffset, 0, 0, 0);
-        AddToVec(&noPatternOffset, &shake->mDriveOffset);
+        AddToVec(&noPatternOffset, shake->mDriveOffset);
         view = gMapMgr->mMainCamera;
         if (view != 0) {
             view->mOffsetX.x = noPatternOffset.x;
@@ -233,7 +233,7 @@ void UpdateScreenShake(MapScreenShake *shake) {
             view->mOffsetX.z = noPatternOffset.z;
         }
         if (data_020f4724 != 0) {
-            ClearHpGaugeShakeOffset(OFFSET_PTR(InfoHpGauge, data_020f4724, 0xb4));
+            ClearHpGaugeShakeOffset(&data_020f4724->mUnk_0b4);
         }
     }
     if (shake->mDriveEnabled != 0) {
@@ -254,10 +254,10 @@ void UpdateScreenShake(MapScreenShake *shake) {
             shake->mDriveOffset.z = 0;
             shake->mDriveOffset.x = shake->mDriveOffset.z;
         } else {
-            AddToVec(&shake->mDriveOffset, &shake->mDriveVelocity);
+            AddToVec(&shake->mDriveOffset, shake->mDriveVelocity);
             SetVec(&pull, -shake->mDriveOffset.x, 0, -shake->mDriveOffset.z);
             ResizeVec(&pull, 0x1000);
-            AddToVec(&shake->mDriveVelocity, &pull);
+            AddToVec(&shake->mDriveVelocity, pull);
         }
     }
 }

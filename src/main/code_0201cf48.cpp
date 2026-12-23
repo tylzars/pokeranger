@@ -1,7 +1,7 @@
-#include "main/code_0201cf48.h"
+#include "main/code_0201c9c4.h"
 
 #pragma thumb on
 
-void ConstructRegionBlock(u32 *block) {
-    *block = 0;
+RegionBlock::RegionBlock() {
+    mNode = 0;
 }

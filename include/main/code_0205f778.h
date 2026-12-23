@@ -5,7 +5,9 @@
 #include "main/code_0205f2c4.h"
 #include "main/code_020b62ac.h"
 
-class HeapView;
+namespace HSN {
+class HeapExpBase;
+}
 class MapWeatherLayers;
 // Fade length used when a caller passes -1.
 #define MAP_WEATHER_DEFAULT_FADE_FRAMES 0x78
@@ -128,7 +130,7 @@ struct HeapByteSwap {
     /* 00 */ u8 mSecondByte;
     /* 01 */ u8 mFirstByte;
     /* 02 */ u8 pad_02[0x2];
-    /* 04 */ HeapView *mHeap;
+    /* 04 */ HSN::HeapExpBase *mHeap;
     /* 08 */ u8 mOldFirstByte;
     /* 09 */ u8 mOldSecondByte;
 };

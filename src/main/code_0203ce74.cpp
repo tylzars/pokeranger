@@ -91,14 +91,14 @@ int UpdateTimersAndFollow(Pokemon *object) {
         if (timeLeft == 0) {
             if (*(s32 *) &object->mPokemonFlags & 8) {
                 object->mPokemonFlags &= ~8;
-                SetCondition8Effect((Unk02003260A *) object, 0);
+                SetCondition8Effect(object, 0);
             }
             if (*(s32 *) &object->mPokemonFlags & 2) {
                 object->mPokemonFlags &= ~2;
             }
             if (*(s32 *) &object->mPokemonFlags & 4) {
                 object->mPokemonFlags &= ~4;
-                SetCondition4Effect((Unk02003260A *) object, 0);
+                SetCondition4Effect(object, 0);
             }
             if (*(s32 *) &object->mPokemonFlags & 0x800) {
                 object->mPokemonFlags &= 0xfffff7ff;
@@ -290,7 +290,7 @@ int TryWarpOffView(Pokemon *object) {
             range += halfSize;
             if (IsPointNearView(&point, range) == 0) {
                 object->SetPosition(&point);
-                SetBillboardPosition(&(Billboard &) *object, &point);
+                SetBillboardPosition(*object, point);
                 gGameData->mParties[player].SkipMemberAhead(member);
                 return TRUE;
             }

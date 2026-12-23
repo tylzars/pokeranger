@@ -44,7 +44,7 @@ public:
         return func_02001418_inline();
     }
     virtual ObjLinkM *func_v3();
-    virtual ObjLinkM *func_v4();
+    virtual ObjLinkM *GetNextLink();
     virtual void func_v5(Mgr *a);
     virtual void func_v6(Mgr *a);
     virtual void func_v7(Mgr *a);
@@ -65,7 +65,7 @@ template <class T> ObjLinkM<T> *ObjLinkM<T>::func_v3() {
     return mUnk_08;
 }
 
-template <class T> ObjLinkM<T> *ObjLinkM<T>::func_v4() {
+template <class T> ObjLinkM<T> *ObjLinkM<T>::GetNextLink() {
     return mUnk_0c;
 }
 

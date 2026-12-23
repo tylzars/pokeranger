@@ -213,7 +213,7 @@ static const Unk020df260 gReaderTextFileTable[] = {
 
 // Reads one message of a text file into the buffer of the reader and returns the buffer
 u8 *ReadBufferedMessageText(MessageTextReader *reader, s32 textId, s32 fileId) {
-    Unk020f18b4 *missionData;
+    MissionData *missionData;
     char path[64];
     CompressibleFile file;
     Unk020af688A header;
@@ -224,7 +224,7 @@ u8 *ReadBufferedMessageText(MessageTextReader *reader, s32 textId, s32 fileId) {
     if (fileId == -1) {
         fileId = textId >> 16;
         if (fileId == 0) {
-            Unk020f18b4 *const r = gMissionData;
+            MissionData *const r = gMissionData;
             missionData = r;
             fileId = missionData->mMissionId;
             if (fileId >= 0x1000) {
@@ -238,9 +238,9 @@ u8 *ReadBufferedMessageText(MessageTextReader *reader, s32 textId, s32 fileId) {
     }
     __clear(path, 0x40);
     if (fileId >= 1 && fileId <= 20) {
-        sprintf((char *) path, "mission/message_mission%03d.dat", fileId);
+        sprintf(path, "mission/message_mission%03d.dat", fileId);
     } else if (fileId >= 0x385 && fileId < 0x3d3) {
-        sprintf((char *) path, "mission/message_quest%03d.dat", fileId - 0x384);
+        sprintf(path, "mission/message_quest%03d.dat", fileId - 0x384);
     } else {
         for (j = 0; gReaderTextFileTable[j].mFileId != 0; j++) {
             if (fileId == gReaderTextFileTable[j].mFileId) {

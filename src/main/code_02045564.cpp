@@ -6,12 +6,6 @@
 
 #pragma thumb on
 
-struct OwnerBillboardView {
-    u8 pad_00[0x2a2];
-    s16 mFrameTimer;
-    s16 mCommandPos;
-};
-
 void AnimateSegmentChain(SegmentChain *chain, s32 animKind) {
     u8 flags = chain->mFlags;
     BOOL enabled;
@@ -46,8 +40,8 @@ void AnimateSegmentChain(SegmentChain *chain, s32 animKind) {
             chain->mLastOwnerPos = position;
             if (chain->mOwner->GetCharacterKind() != 5 && chain->mOwner->GetNoInKind() == 0x52) {
                 chain->mOwnerAnimStepCount = chain->mOwnerAnimStepCount + chain->mOwner->mAnim.mStepsPerCall;
-                OwnerBillboardView *ownerBillboard = (OwnerBillboardView *) ((u8 *) chain->mOwner + 8);
-                if (ownerBillboard->mCommandPos == 0 && ownerBillboard->mFrameTimer == 10) {
+                Billboard &ownerBillboard = *chain->mOwner;
+                if (ownerBillboard.mAnim.mCommandPos == 0 && ownerBillboard.mAnim.mFrameTimer == 10) {
                     chain->mOwnerAnimStepCount = 0;
                 }
             }

@@ -78,11 +78,11 @@ void AimEmitterAtPoint(EffectEmitter *emitter, Vec3 *point) {
     }
 }
 
-HitAreaView *GetEffectHitArea(EffectControl *effect) {
+HitArea *GetEffectHitArea(EffectControl *effect) {
     if (effect->mMgr->mHitAreas == NULL) {
         return NULL;
     }
-    return (HitAreaView *) FindHitArea(effect->mMgr->mHitAreas, effect->mHitAreaSerial);
+    return FindHitArea(effect->mMgr->mHitAreas, effect->mHitAreaSerial);
 }
 
 void AddEffectToList(EffectControl *effect, EffectControl **head) {

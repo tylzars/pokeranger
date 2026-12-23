@@ -18,7 +18,7 @@ void ComputeMapCellPos(MapCellAttr *cell, Map *map, Vec3 *pos) {
     Vec3 origin = map->mOrigin;
     originCopy = origin;
 
-    SubtractFromVec(&relative, &originCopy);
+    SubtractFromVec(&relative, originCopy);
     s32 g = relative.x >> 12;
     s32 h = relative.z >> 12;
     w.g = g;

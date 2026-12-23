@@ -94,6 +94,8 @@ typedef s32 BOOL;
 #define LENGTH_SQUARED(v) ((s64) (v).x * (v).x + (s64) (v).y * (v).y + (s64) (v).z * (v).z)
 #define HORIZONTAL_LENGTH_SQUARED(v) ((s64) (v).x * (v).x + (s64) (v).z * (v).z)
 #define LENGTH_SQUARED_Z_FIRST(v) ((s64) (v).z * (v).z + SQUARE_SUM2((v).x, (v).y))
+#define PACK_HALFWORDS_S16(low, high) ((u16) (s16) (low) | (u16) (s16) (high) << 16)
+#define PACK_HALFWORDS(low, high) ((u16) (low) | (u16) (high) << 16)
 #define BIT_IS_SET(v, n) (((v) & (1 << (n))) != 0)
 #define BIT_SET(v, n) ((v) |= 1 << (n))
 #define BIT_CLEAR(v, n) ((v) &= ~(1 << (n)))

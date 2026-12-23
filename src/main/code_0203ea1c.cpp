@@ -15,7 +15,7 @@
 #include "main/code_0206e34c.h"
 
 // Applies the flags of an object that hit this one and enters the matching state.
-void Pokemon::ApplyHit(u32 flags, Unk020655e0 *source) {
+void Pokemon::ApplyHit(u32 flags, HitArea *source) {
     u8 ignoreHits = mIgnoresHits;
     s32 time = 0;
     u16 state = mState;
@@ -73,7 +73,7 @@ void Pokemon::ApplyHit(u32 flags, Unk020655e0 *source) {
                 RequestHitEffectFinish(source);
             }
             mHitKind = 0;
-            StartHopHitState(source->mUnk_46);
+            StartHopHitState(source->mStrength);
             break;
         }
 
@@ -100,7 +100,7 @@ void Pokemon::ApplyHit(u32 flags, Unk020655e0 *source) {
             }
             mStateValue = time12;
             if (source != NULL) {
-                effectPositionE0 = source->mUnk_00;
+                effectPositionE0 = source->mPos;
                 SpawnEffecte0At(&effectPositionE0);
             }
             if (source != NULL && IsHitEffectKept(source) == 0) {
@@ -134,7 +134,7 @@ void Pokemon::ApplyHit(u32 flags, Unk020655e0 *source) {
             }
             mStateValue = time3;
             if (source != NULL) {
-                effectPositionD7 = source->mUnk_00;
+                effectPositionD7 = source->mPos;
                 SpawnEffectd7At(&effectPositionD7);
             }
             if (source != NULL && IsHitEffectKept(source) == 0) {
@@ -192,7 +192,7 @@ void Pokemon::ApplyHit(u32 flags, Unk020655e0 *source) {
                 RequestHitEffectFinish(source);
             }
             if (source != NULL) {
-                velocityPointer = (Vec3 *) (&source->mUnk_0c);
+                velocityPointer = &source->mVelocity;
                 areaVelocity = *velocityPointer;
                 CopyVec(&mHitVelocity, &areaVelocity);
                 mHitKind = 0;
@@ -215,7 +215,7 @@ void Pokemon::ApplyHit(u32 flags, Unk020655e0 *source) {
             if (state == 67 || state == 69) {
                 break;
             }
-            mStateExtraValue = source->mUnk_34->mEffectScaleX;
+            mStateExtraValue = source->mEffect->mEffectScaleX;
             if (mStateExtraValue >= 0x1000) {
                 StopEffects();
                 mStateValue = time10 + GetHitEffectBonus(source) / 10;
@@ -241,7 +241,7 @@ void Pokemon::ApplyHit(u32 flags, Unk020655e0 *source) {
             if (IsHitEffectKept(source) == 0) {
                 RequestHitEffectFinish(source);
             }
-            velocityPointer = (Vec3 *) (&source->mUnk_0c);
+            velocityPointer = &source->mVelocity;
             velocityCopy = *velocityPointer;
             scaledVelocity = velocityCopy;
             pushVelocity = *DivideVec(&scaledVelocity, 0x4000);
@@ -303,7 +303,7 @@ void Pokemon::ApplyHit(u32 flags, Unk020655e0 *source) {
             }
             mStateValue = time2;
             if (source != NULL) {
-                effectPosition152 = source->mUnk_00;
+                effectPosition152 = source->mPos;
                 SpawnEffect152At(&effectPosition152);
             }
             if (source != NULL && IsHitEffectKept(source) == 0) {

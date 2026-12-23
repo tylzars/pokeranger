@@ -7,7 +7,7 @@
 
 class TPTarget;
 
-void SetTouchListed(TPTarget *object, int listed);
+void SetTouchListed(TPTarget &object, int listed);
 
 // An object the stylus can touch.
 class TPTarget {
@@ -49,7 +49,7 @@ public:
 };
 
 struct Unk020346f0D;
-struct Unk02003260A;
+class Character;
 
 class PlayerTouchState {
 public:

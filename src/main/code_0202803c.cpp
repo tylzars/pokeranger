@@ -58,13 +58,13 @@ void LoadNumberData(const char *path, void **outFile, ObjDescEntry **outData) {
     CompressibleFile file;
     DataFile dataFile;
     u32 size;
-    u8 *bytes;
+    const void *bytes;
     InitAndOpenFile(&file, path);
     *outFile = AllocBlock(((GetFileDataSize(&file) >> 2) + 1) << 2);
     ReadFileData(&file, *outFile, 0);
     DC_FlushRange(*outFile, GetFileDataSize(&file));
     size = GetFileDataSize(&file);
-    bytes = (u8 *) *outFile;
+    bytes = *outFile;
     ClearDataFile(&dataFile);
     LoadDataFileData(&dataFile, bytes, size);
     *outData = (ObjDescEntry *) GetDataFileEntry(&dataFile, 0);
@@ -167,14 +167,14 @@ void StartCaptureNumber(CaptureNumberMgr *mgr, CaptureNumber *number, Pokemon *c
     u32 i;
     number->mFlags |= CAPTURE_NUMBER_VISIBLE;
     for (i = 0; i < 4; i++) {
-        SetBillboardDataAndRestart(&number->mDigits[i], mgr->mCurrentDigitData);
+        SetBillboardDataAndRestart(number->mDigits[i], mgr->mCurrentDigitData);
     }
-    SetBillboardDataAndRestart(&number->mOkBillboard, mgr->mOkData);
+    SetBillboardDataAndRestart(number->mOkBillboard, mgr->mOkData);
     number->mOkBillboard.mAngle = -0x8000;
     number->mOkBillboard.mScale.x = -0x1000;
     number->mOkBillboard.mScale.y = 0x1000;
     number->mOkBillboard.mScale.z = 0x1000;
-    SetBillboardDataAndRestart(&number->mMark, mgr->mMarkData);
+    SetBillboardDataAndRestart(number->mMark, mgr->mMarkData);
     number->mMark.mAngle = -0x8000;
     number->mShowTimer = frames;
     number->mFlashTimer = 7;
@@ -251,14 +251,14 @@ void PlaceCaptureDigits(CaptureNumberMgr *mgr, CaptureNumber *number, Vec3 *cent
     if (hasMark) {
         i = 1;
         pos.x = center->x + ComputeDigitOffsetX(lastIndex, 0);
-        SetBillboardPosition(&number->mMark, &pos);
+        SetBillboardPosition(number->mMark, pos);
     } else {
         i = 0;
         lastIndex--;
     }
     for (; i <= lastIndex; i++) {
         pos.x = center->x + ComputeDigitOffsetX(lastIndex, i);
-        SetBillboardPosition(&number->mDigits[digit--], &pos);
+        SetBillboardPosition(number->mDigits[digit--], pos);
     }
 }
 
@@ -330,7 +330,7 @@ void AdvanceCaptureOk(CaptureNumberMgr *mgr, CaptureNumber *number) {
     pos.x = posX;
     pos.y = posY - AdvanceNumberBounce(mgr, number);
     pos.z = posZ;
-    SetBillboardPosition(&number->mOkBillboard, &pos);
+    SetBillboardPosition(number->mOkBillboard, pos);
     scale = AdvanceOkScale(mgr, number);
     number->mOkBillboard.mScale.x = -scale;
     number->mOkBillboard.mScale.y = scale;
@@ -503,9 +503,9 @@ void StartNumberBounce(CaptureNumberMgr *mgr, CaptureNumber *number) {
 void SetCaptureNumberColor(CaptureNumberMgr *mgr, CaptureNumber *number, u16 color) {
     u32 i;
     for (i = 0; i < 4; i++) {
-        SetBillboardColor(&number->mDigits[i], color);
+        SetBillboardColor(number->mDigits[i], color);
     }
-    SetBillboardColor(&number->mMark, color);
+    SetBillboardColor(number->mMark, color);
 }
 
 void ResetCaptureNumber(CaptureNumberMgr *mgr, CaptureNumber *number) {

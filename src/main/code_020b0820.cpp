@@ -24,7 +24,7 @@ ItemTable *InitItemTable(ItemTable *itemTable) {
     CompressibleFile file;
     s32 i;
     s32 size;
-    u8 *bytes;
+    const void *bytes;
     itemTable->mParams = 0;
     gItemTable = itemTable;
     InitAndOpenFile(&file, "item/item_csv.dat");
@@ -32,7 +32,7 @@ ItemTable *InitItemTable(ItemTable *itemTable) {
     ReadFileData(&file, itemTable->mFile, 0);
     DC_FlushRange(itemTable->mFile, GetFileDataSize(&file));
     size = GetFileDataSize(&file);
-    bytes = (u8 *) itemTable->mFile;
+    bytes = itemTable->mFile;
     ClearDataFile(&dataFile);
     LoadDataFileData(&dataFile, bytes, size);
     itemTable->mFlagData = (Unk020f4fc8C *) FindDataFileEntry(&dataFile, "itemflag");

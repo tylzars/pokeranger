@@ -18,7 +18,6 @@
 #include "main/code_020b20e8.h"
 #include "main/code_020daa10.h"
 #include "main/code_020dab14.h"
-#include "main/code_020dac8c.h"
 #include "fixed_vector_math_4.h"
 #include "code_020c1734.h"
 #include "code_020c1b28.h"
@@ -127,7 +126,7 @@ static inline s32 func_0205e488_inline(Map *map) {
     return FALSE;
 }
 
-MapSpecial *CreateMapSpecial(Map *map, Unk020519ccB *savedMap) {
+MapSpecial *CreateMapSpecial(Map *map, SaveData *savedMap) {
     MapSpecial *mapSpecial = NULL;
     switch (map->mMapId) {
         case 80:
@@ -176,9 +175,9 @@ MapSpecial *CreateMapSpecial(Map *map, Unk020519ccB *savedMap) {
             }
             break;
     }
-    if (mapSpecial != NULL && savedMap != NULL && savedMap->mIsMapStateWritten != 0 &&
-        savedMap->mMapId == map->mMapId) {
-        mapSpecial->RestoreState(&savedMap->mSpecialState);
+    if (mapSpecial != NULL && savedMap != NULL && savedMap->mMapState.mIsWritten != 0 &&
+        savedMap->mMapState.mUnk_0004 == map->mMapId) {
+        mapSpecial->RestoreState(&savedMap->mMapState.mUnk_1218);
     }
     return mapSpecial;
 }
@@ -597,7 +596,7 @@ void MapSpecialDragonWind::Update() {
                 break;
         }
         if (mWindLevel > 0) {
-            s32 speed = ((s64) mWindLevel * 0x133 + 0x800) >> 12;
+            s32 speed = MUL_FIXED12_ROUNDED(mWindLevel, 0x133);
             if (mMap->mSpecial != NULL) {
                 mMap->mSpecial->SetBaseFlowSpeed(speed);
             }
@@ -700,12 +699,12 @@ Vec3 MapSpecialDragonWind::GetBaseFlowVelocity(const Vec3 *position) {
 }
 
 MapSpecialDragonFire::MapSpecialDragonFire(Map *map, const DragonFireEntry *entries, s32 count) : MapSpecial(map) {
-    Unk020f18b4 *mission;
+    MissionData *mission;
     s32 i;
     s32 recordIndex;
     s32 missionId;
     SetDisabled(TRUE);
-    Unk020f18b4 *const missionData = gMissionData;
+    MissionData *const missionData = gMissionData;
     mission = missionData;
     missionId = mission->mMissionId;
     if (missionId >= 0x1000) {
@@ -720,8 +719,7 @@ MapSpecialDragonFire::MapSpecialDragonFire(Map *map, const DragonFireEntry *entr
     }
     mEntryCount = count;
     mEntries = entries;
-    mEntryHandles =
-        (CharacterHandle *) __cxa_vec_new(mEntryCount, 8, 0, (void (*)(void *)) ConstructCharacterHandle, NULL);
+    mEntryHandles = new Unk02003ca0[mEntryCount];
     for (i = 0; i < mEntryCount; i++) {
         SetCharacterHandle(&mEntryHandles[i], FindCharacter(gCharacterMgr, mEntries[i].mCharacterId));
     }
@@ -759,7 +757,7 @@ void MapSpecialDragonFire::RestoreState(StoredMapSpecial *saved) {
 
 void MapSpecialDragonFire::ApplyFireState(s32 fire) {
     s32 anim = 0;
-    Unk02003260A *noObject = NULL;
+    Character *noObject = NULL;
     s32 i;
     if (mFires[fire].mState == 1) {
         anim = 2;
@@ -775,7 +773,7 @@ void MapSpecialDragonFire::ApplyFireState(s32 fire) {
             if (fire == mEntries[i].mGroup) {
                 if (IsCharacterHandleValid(&mEntryHandles[i]) != 0) {
                     CharacterHandle *handle = &mEntryHandles[i];
-                    Unk02003260A *object = IsCharacterHandleValid(handle) != 0 ? handle->mCharacter : noObject;
+                    Character *object = IsCharacterHandleValid(handle) != 0 ? handle->mCharacter : noObject;
                     TryStartYakumonoAnim((Yakumono *) object, 1, anim);
                 }
             }
@@ -832,7 +830,7 @@ s32 ComputeSunlightLevel(Vec3 *position, SunlightSpot *spots, s32 count, Vec3 *o
         from.x = position->x;
         from.y = position->y;
         from.z = position->z;
-        SubtractFromVec(&toCenter, &from);
+        SubtractFromVec(&toCenter, from);
         distance = VEC_Mag(&toCenter);
         if (distance < outer) {
             if (distance < inner) {
@@ -907,7 +905,7 @@ MapSpecialForestSunlight::MapSpecialForestSunlight(Map *map) : MapSpecial(map) {
             other.x = otherCenter[0];
             other.y = otherCenter[1];
             other.z = otherCenter[2];
-            SubtractFromVec(&delta, &other);
+            SubtractFromVec(&delta, other);
             gap = VEC_Mag(&delta) - 0x1000;
             if (gap < mSpots[first].mOuterExtent + mSpots[j].mOuterExtent) {
                 value = gap / 2;
@@ -1024,7 +1022,7 @@ void MapSpecialMountain::UpdateWeather() {
         } else {
             level = 0x1000;
         }
-        SetMapWeatherKiriWhiteLevel(&mMap->mWeather, ((s64) level * 0x1000 + 0x800) >> 12);
+        SetMapWeatherKiriWhiteLevel(&mMap->mWeather, MUL_FIXED12_ROUNDED(level, 0x1000));
     }
 }
 
@@ -1102,7 +1100,7 @@ void MapSpecialForest2::UpdateWeather() {
         } else {
             level = 0x1000;
         }
-        SetMapWeatherKiriBlackLevel(&mMap->mWeather, ((s64) level * 0x1000 + 0x800) >> 12);
+        SetMapWeatherKiriBlackLevel(&mMap->mWeather, MUL_FIXED12_ROUNDED(level, 0x1000));
     }
 }
 
@@ -1164,7 +1162,7 @@ Yakumono *MapSpecialEnemybaseSensor::RespawnSensor(Yakumono *object, s32 yakumon
     spawn.mPosition.y = position->y;
     spawn.mPosition.z = position->z;
     spawn.mSpawnMapId = mMap->mMapId;
-    spawn.mSpawnId = FindSpawnId(spawnMgr, (Unk02003260A *) object);
+    spawn.mSpawnId = FindSpawnId(spawnMgr, object);
     objectData = FindMapObjectData(gMapObjectRecords, spawn.mSpawnMapId, spawn.mSpawnId);
     if (objectData != NULL && yakumonoId != objectData->mYakumonoId) {
         objectData->mYakumonoId = yakumonoId;
@@ -1172,7 +1170,7 @@ Yakumono *MapSpecialEnemybaseSensor::RespawnSensor(Yakumono *object, s32 yakumon
     delete object;
     created = ::new (TakeFreeCharacter(gCharacterMgr)) Yakumono(&spawn, mMap);
     created->mSpawnCharacterId = characterId;
-    SetSpawnSlotCharacter(spawnMgr, (Unk02003260A *) created, spawn.mSpawnId);
+    SetSpawnSlotCharacter(spawnMgr, created, spawn.mSpawnId);
     return created;
 }
 
@@ -1299,7 +1297,7 @@ void MapSpecialEnemybaseSensor::Update() {
                                     sameSensor = TRUE;
                                     break;
                                 }
-                                mTriggeredSpawnId = FindSpawnId(spawnMgr, (Unk02003260A *) object);
+                                mTriggeredSpawnId = FindSpawnId(spawnMgr, object);
                                 break;
                             }
                         }
@@ -1443,9 +1441,9 @@ void MapSpecialSeaTide::UpdateWeather() {
         Vec3 offsetCopy;
         s32 distance;
         s32 level;
-        SubtractFromVec(&delta, &origin);
+        SubtractFromVec(&delta, origin);
         offsetCopy = offset;
-        SubtractFromVec(&delta, &offsetCopy);
+        SubtractFromVec(&delta, offsetCopy);
         distance = GetVecLengthXZ(&delta);
         if (distance < 0x8000) {
             level = 0x1000;
@@ -1453,7 +1451,7 @@ void MapSpecialSeaTide::UpdateWeather() {
             level = 0;
         } else {
             level = 0x1000 - DivideFixed(distance - 0x8000, 0x38000);
-            level = ((s64) level * 0x1000 + 0x800) >> 12;
+            level = MUL_FIXED12_ROUNDED(level, 0x1000);
             if (level > 0x1000) {
                 level = 0x1000;
             } else if (level < 0) {
@@ -1496,7 +1494,7 @@ Pokemon *SpawnOrMoveLaplace(Map *map, Vec3 *position) {
     laplace->mDisabled = TRUE;
     laplace->mCharacterFlags |= 0x80000;
     laplace->mTalkMessageId = 0x12e0025;
-    SetCharacterScript(gCharacterMgr, (Unk02003260A *) laplace, CHARACTER_SCRIPT_RANDOM_DIR);
+    SetCharacterScript(gCharacterMgr, laplace, CHARACTER_SCRIPT_RANDOM_DIR);
     return laplace;
 }
 
@@ -1522,7 +1520,7 @@ Yakumono *SpawnZero1Yakumono(Map *map, Vec3 *position) {
     object->mCharacterFlags |= 0x80000;
     object->mCharacterFlags |= 0x200000;
     object->mTalkMessageId = 0x12e002b;
-    SetCharacterScript(gCharacterMgr, (Unk02003260A *) object, CHARACTER_SCRIPT_RANDOM_DIR);
+    SetCharacterScript(gCharacterMgr, object, CHARACTER_SCRIPT_RANDOM_DIR);
     return object;
 }
 
@@ -1537,7 +1535,7 @@ static inline BOOL func_0205bd74_inline() {
     return GetVariable(gMissionState, 0x100002) > 0;
 }
 
-Unk02003260A *MapSpecialZero1::FindOrSpawnYakumono() {
+Character *MapSpecialZero1::FindOrSpawnYakumono() {
     if (IsCharacterHandleValid(&mYakumonoHandle) != 0) {
         if (IsCharacterHandleValid(&mYakumonoHandle) != 0) {
             return mYakumonoHandle.mCharacter;
@@ -1550,7 +1548,7 @@ Unk02003260A *MapSpecialZero1::FindOrSpawnYakumono() {
         place.x = origin.x;
         place.y = origin.y;
         place.z = origin.z;
-        Unk02003260A *object;
+        Character *object;
         if (mMap->mMapId == 100) {
             place.x += 0x44000;
             place.z += 0x75000;
@@ -1563,7 +1561,7 @@ Unk02003260A *MapSpecialZero1::FindOrSpawnYakumono() {
         } else {
             return NULL;
         }
-        object = (Unk02003260A *) SpawnZero1Yakumono(mMap, &place);
+        object = SpawnZero1Yakumono(mMap, &place);
         SetCharacterHandle(&mYakumonoHandle, object);
         return object;
     }
@@ -1672,7 +1670,7 @@ void MapSpecialScroll::UpdatePathPosition() {
     originCopy.x = origin.x;
     originCopy.y = origin.y;
     originCopy.z = origin.z;
-    SubtractFromVec(&focus, &originCopy);
+    SubtractFromVec(&focus, originCopy);
     SetScrollPathFocus(mPath, &focus);
 }
 
@@ -1773,7 +1771,7 @@ void MapSpecial::HideKiriWhite(s32 a) {}
 
 void MapSpecial::ShowKiriWhite(s32 a) {}
 
-Unk02003260A *MapSpecial::FindOrSpawnYakumono() {
+Character *MapSpecial::FindOrSpawnYakumono() {
     return NULL;
 }
 

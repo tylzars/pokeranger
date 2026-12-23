@@ -380,4 +380,4 @@ s32 GetScriptParam(ScriptMgr *mgr, s32 index);
 s32 IsScriptThreadFinished(ScriptMgr *mgr, s32 threadNo);
 
 void StopScriptThread(ScriptMgr *mgr, ListNode *thread);
-ScriptThread *StartScriptThread(ScriptMgr *mgr, s32 scriptId, Unk02003260A *owner, u32 runByMgr);
+ScriptThread *StartScriptThread(ScriptMgr *mgr, s32 scriptId, Character *owner, u32 runByMgr);

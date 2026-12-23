@@ -37,18 +37,6 @@ PaletteVramRef *FreePaletteVramRef(PaletteVramRef *ref) {
 #pragma thumb off
 
 ObjPlttVramMgrBase::ObjPlttVramMgrBase() {
-    mVramHeap.mStart = 0;
-    mVramHeap.mEnd = 0;
-    mVramHeap.mHead = NULL;
-    mVramHeap.mTail = NULL;
-    mExtVramHeap.mStart = 0;
-    mExtVramHeap.mEnd = 0;
-    mExtVramHeap.mHead = NULL;
-    mExtVramHeap.mTail = NULL;
-    mNodeHeap.mStart = 0;
-    mNodeHeap.mEnd = 0;
-    mNodeHeap.mHead = NULL;
-    mNodeHeap.mTail = NULL;
     if (mVramHeap.mHead != NULL) {
         NopBlockHeap(&mVramHeap);
     }

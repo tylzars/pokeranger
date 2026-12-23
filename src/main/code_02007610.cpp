@@ -4,60 +4,60 @@
 #pragma thumb on
 
 s32 func_020077b8(CharacterHandle *handle) {
-    return handle->mCharacter->vfunc_44();
+    return handle->mCharacter->GetWazaKind();
 }
 
 s32 func_020077a8(CharacterHandle *handle) {
-    return handle->mCharacter->vfunc_48();
+    return handle->mCharacter->GetWazaLevel();
 }
 
 void func_02007794(CharacterHandle *handle) {
-    handle->mCharacter->vfunc_84();
+    handle->mCharacter->GetLineType();
 }
 
-void StartCharacterApproach(CharacterHandle *handle, s32 b, s32 c) {
-    handle->mCharacter->vfunc_4c(b, c);
+void StartCharacterApproach(CharacterHandle *handle, Character *b, s32 c) {
+    handle->mCharacter->func_02002308(b, c);
 }
 
 s32 HasCharacterFinishedApproach(CharacterHandle *handle) {
-    return handle->mCharacter->vfunc_50();
+    return handle->mCharacter->func_0200230c();
 }
 
 void CancelCharacterApproach(CharacterHandle *handle) {
-    handle->mCharacter->vfunc_54();
+    handle->mCharacter->func_02002310();
 }
 
 void StartCharacterApproachAction(CharacterHandle *handle) {
-    handle->mCharacter->vfunc_58();
+    handle->mCharacter->func_02002314();
 }
 
 void func_02007748(CharacterHandle *handle, s32 b, s32 c, s32 d) {
-    handle->mCharacter->vfunc_6c(b, c, d);
+    handle->mCharacter->TryStartReaction(b, c, d);
 }
 
 s32 HasCharacterFinishedApproachAction(CharacterHandle *handle) {
-    return handle->mCharacter->vfunc_60();
+    return handle->mCharacter->func_0200231c();
 }
 
 s32 func_02007728(CharacterHandle *handle) {
-    return handle->mCharacter->vfunc_64();
+    return handle->mCharacter->func_02002320();
 }
 
 void StartCharacterForcedLeave(CharacterHandle *handle) {
-    handle->mCharacter->vfunc_70();
+    handle->mCharacter->func_0200232c();
 }
 
 s32 HasCharacterFinishedForcedLeave(CharacterHandle *handle) {
-    return handle->mCharacter->vfunc_78();
+    return handle->mCharacter->func_02002334();
 }
 
 s32 GetCharacterSpeciesNo(CharacterHandle *handle) {
-    return handle->mCharacter->vfunc_30();
+    return handle->mCharacter->GetSpeciesNo();
 }
 
 void SetCharacterKindOutline(CharacterHandle *handle, s32 enable) {
     if (IsCharacterHandleValid(handle) != 0) {
-        Unk02003260A *character = handle->mCharacter;
+        Character *character = handle->mCharacter;
         if (enable != 0) {
             character->mCharacterFlags |= 0x20;
         } else {
@@ -68,7 +68,7 @@ void SetCharacterKindOutline(CharacterHandle *handle, s32 enable) {
 
 void SetCharacterCyanOutline(CharacterHandle *handle, s32 enable) {
     if (IsCharacterHandleValid(handle) != 0) {
-        Unk02003260A *character = handle->mCharacter;
+        Character *character = handle->mCharacter;
         if (enable != 0) {
             character->mCharacterFlags |= 0x40;
         } else {
@@ -79,7 +79,7 @@ void SetCharacterCyanOutline(CharacterHandle *handle, s32 enable) {
 
 void SetCharacterOrangeOutline(CharacterHandle *handle, s32 enable) {
     if (IsCharacterHandleValid(handle) != 0) {
-        Unk02003260A *character = handle->mCharacter;
+        Character *character = handle->mCharacter;
         if (enable != 0) {
             character->mCharacterFlags |= 0x80;
         } else {
@@ -90,7 +90,7 @@ void SetCharacterOrangeOutline(CharacterHandle *handle, s32 enable) {
 
 void func_02007634(CharacterHandle *handle, s32 b) {
     if (IsCharacterHandleValid(handle) != 0) {
-        handle->mCharacter->mUnk_34 = b;
+        handle->mCharacter->mPolygonId = b;
     }
 }
 

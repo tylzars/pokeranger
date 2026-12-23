@@ -12,7 +12,7 @@
 #pragma thumb on
 
 void SetAllCharacterGreenOutlines(CharacterMgr *mgr, s32 marked) {
-    Unk02003260A *character = mgr->mUsedHead;
+    Character *character = mgr->mUsedHead;
     while (character != NULL) {
         if (marked != 0) {
             character->mCharacterFlags &= 0xfffffc1f;
@@ -20,18 +20,18 @@ void SetAllCharacterGreenOutlines(CharacterMgr *mgr, s32 marked) {
         } else {
             character->mCharacterFlags &= 0xfffffeff;
         }
-        character = character->mUnk_37c;
+        character = character->mMgrNext;
     }
 }
 
 void ClearAllCharacterOutlines(CharacterMgr *mgr) {
-    Unk02003260A *character = mgr->mUsedHead;
+    Character *character = mgr->mUsedHead;
     while (character != NULL) {
         character->mCharacterFlags &= ~0x20;
         character->mCharacterFlags &= ~0x40;
         character->mCharacterFlags &= ~0x80;
         character->mCharacterFlags &= 0xfffffeff;
-        character = character->mUnk_37c;
+        character = character->mMgrNext;
     }
 }
 
@@ -82,7 +82,7 @@ Vec3 *Character::GetShapeVelocity() {
 }
 
 s32 Character::GetShapeExtent() {
-    return (s32) (((s64) mBodyRadius * (s64) mBodyRadiusScale + 0x800) >> 12);
+    return MUL_FIXED12_ROUNDED_S64(mBodyRadius, mBodyRadiusScale);
 }
 
 Vec3 *Character::vfunc_08() {
@@ -147,7 +147,7 @@ s32 Character::StopAndEnterState17() {
     return 0;
 }
 
-s32 Character::func_020024d0(s32 a) {
+s32 Character::func_020024d0(Character *a) {
     return 0;
 }
 
@@ -171,15 +171,15 @@ s32 Character::RequestSpawnMapChange(s32 a) {
     return 0;
 }
 
-s32 Character::StopAndEnterState11(s32 a, s32 b) {
+s32 Character::StopAndEnterState11() {
     return 0;
 }
 
-s32 Character::func_020024b4(s32 a) {
+s32 Character::func_020024b4(Character *a) {
     return 0;
 }
 
-void Character::func_020024b0() {}
+void Character::func_020024b0(HitArea *a, Character *b) {}
 
 void Character::ApplyHitArea(HitArea *a) {}
 
@@ -211,21 +211,21 @@ Vec3 Character::func_02002434() {
 
 void Character::UpdateMoveInput() {}
 
-void Character::func_0200242c() {}
+void Character::func_0200242c(Character *a, Vec3 *b) {}
 
-void Character::func_02002428() {}
+void Character::func_02002428(Character *a) {}
 
 void Character::func_02002424() {}
 
-void Character::func_02002420(s32 a, s32 b, s32 c) {}
+void Character::func_02002420() {}
 
-void Character::func_0200241c(s32 a, s32 b) {}
+void Character::func_0200241c() {}
 
-s32 Character::func_02002418(s32 a, s32 b, s32 c) {
+s32 Character::func_02002418() {
     return 0;
 }
 
-void Character::func_02002414(s32 a, s32 b, s32 c) {}
+void Character::func_02002414(Vec3 *a, s32 b) {}
 
 s32 Character::func_02002410() {
     return 0;
@@ -247,7 +247,7 @@ ObjDescEntry **Character::GetObjDescs() {
     return NULL;
 }
 
-s32 Character::GetHelpDoneScriptId(s32 a, s32 b, s32 c) {
+s32 Character::GetHelpDoneScriptId() {
     return 0;
 }
 
@@ -270,7 +270,7 @@ s32 Character::func_020023c0() {
 }
 
 void Character::func_020023b8() {
-    UpdateCharacterTintAndEffects((UnkStruct_02007bc4 *) this);
+    UpdateCharacterTintAndEffects(this);
 }
 
 Vec3 Character::GetTargetPoint() {

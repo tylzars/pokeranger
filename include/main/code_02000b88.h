@@ -6,7 +6,11 @@
 #pragma push
 #pragma thumb off
 
-struct HeapMgr;
+class HeapMgr;
+
+namespace HSN {
+class HeapExpBase;
+}
 
 struct InitializeParams {
     /* 00 */ s32 mExtraHeapCount;
@@ -31,7 +35,7 @@ public:
         gHeapMgr = 0;
     }
 
-    /* 00 */ s32 mCurrentHeap;
+    /* 00 */ HSN::HeapExpBase *mCurrentHeap;
 };
 
 #pragma pop

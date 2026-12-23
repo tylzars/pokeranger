@@ -10,7 +10,7 @@ struct ObjDescName {
     /* 0x04 */ char *mName;
 };
 
-BOOL LoadObjDescEntries(CachedDataFileRef *fileRef, const void *fileName, const ObjDescName *entryNames, s32 count,
+BOOL LoadObjDescEntries(CachedDataFileRef *fileRef, const char *fileName, const ObjDescName *entryNames, s32 count,
                         ObjDescEntry **entries);
-void TurnCharacterTowardHeading(Unk02003260A *character, s32 targetHeading);
-void SetCharacterTurnEnabled(Unk02003260A *character, s32 enabled);
+void TurnCharacterTowardHeading(Character *character, s32 targetHeading);
+void SetCharacterTurnEnabled(Character *character, s32 enabled);

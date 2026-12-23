@@ -21,9 +21,9 @@ void Character::UpdateCollisionPosition() {
 }
 
 void Character::func_0200465c() {
-    mUnk_390.x = mPos.x;
-    mUnk_390.y = mPos.y;
-    mUnk_390.z = mPos.z;
+    mPrevPos.x = mPos.x;
+    mPrevPos.y = mPos.y;
+    mPrevPos.z = mPos.z;
     mCharacterVelocity.x += mAddedVelocityX;
     mCharacterVelocity.y += mAddedVelocityY;
     mCharacterVelocity.z += mAddedVelocityZ;
@@ -44,7 +44,7 @@ void Character::UpdateAnim() {
             prevAnimIndex = mFacing;
             animIndex = GetDirectionAnimIndex(prevAnimIndex, GetHeading(), mFacingMode);
             if (animIndex != mFacing) {
-                func_02003d04((Unk02003260A *) this, animIndex, 0);
+                func_02003d04(this, animIndex, 0);
             }
         }
         billboard = &(Billboard &) *this;
@@ -54,14 +54,14 @@ void Character::UpdateAnim() {
 }
 
 void Character::UpdateBillboardPosition() {
-    SetBillboardPosition(&(Billboard &) *this, &mPos);
+    SetBillboardPosition(*this, mPos);
 }
 
 void Character::DrawCharacter() {
     if ((mCharacterFlags & 0xe000) == 0) {
-        SetZSortPolygonAttr(&(ZSort &) *this, 0, 0, 3, 0, mAlpha, 0);
-        SetBillboardColor(&(Billboard &) *this, 0x7fff);
-        DrawOrAddZSort(&(Billboard &) *this, vfunc_08()->z, 3);
+        SetZSortPolygonAttr(*this, 0, 0, 3, 0, mAlpha, 0);
+        SetBillboardColor(*this, 0x7fff);
+        DrawOrAddZSort(*this, vfunc_08()->z, 3);
     }
 }
 

@@ -15,6 +15,10 @@ struct ColorFade {
     /* 0x10 */ u32 mFadeFrameCount;
 };
 
+struct Unk02092d04D : public ColorFade {
+    Unk02092d04D();
+    ~Unk02092d04D() {}
+};
+
 void StartColorFade(ColorFade *fade, u32 color, u32 alpha, u32 frames);
 ColorFade *ConstructColorFadeEx(ColorFade *fade, u32 color, u32 alpha);
-ColorFade *ConstructColorFade(ColorFade *fade);

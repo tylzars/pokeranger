@@ -4,7 +4,7 @@
 
 #pragma thumb off
 
-s32 AdjustProbeRadius(MapColl *probe, s32 value) {
+s32 AdjustProbeRadius(MapColl &probe, s32 value) {
     s32 fraction = value - (value & -0x1000);
     u32 snapped;
     if (((fraction < 0) ? (-fraction) : (fraction)) < 0x200) {
@@ -20,8 +20,8 @@ s32 AdjustProbeRadius(MapColl *probe, s32 value) {
     return value;
 }
 
-s32 GetCellCollision(MapColl *probe, MapCellAttr *cell) {
-    Map *map = probe->mMap;
+s32 GetCellCollision(MapColl &probe, MapCellAttr *cell) {
+    Map *map = probe.mMap;
     s32 collision;
     if (map != NULL) {
         MapCollHeader *header = map->mCollHeader;

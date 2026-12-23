@@ -902,7 +902,7 @@ void Pokemon::UpdateTouchArea() {
             t = 16;
         }
         TPTarget::mTouchShape = 0;
-        *(s32 *) &this->TPTarget::mTouchExtentX = t;
+        TPTarget::mUnk_24_w = t;
     } else {
         s32 p = mRecord->mTouchOffsetX;
         s32 q = mRecord->mTouchOffsetY;
@@ -916,11 +916,11 @@ void Pokemon::UpdateTouchArea() {
         z <<= 9;
         t = mRecord->mSize;
         TPTarget::mTouchShape = 0;
-        *(s32 *) &this->TPTarget::mTouchExtentX = t;
+        TPTarget::mUnk_24_w = t;
     }
     SetVec(&v, x, y, z);
     w = *vfunc_08();
-    AddToVec(&v, &w);
+    AddToVec(&v, w);
     Unk02040018F r = GetMapScreenPosition(&this->MapAccess::mUnk_00, &v);
     TPTarget::mScreenX = r.mX;
     TPTarget::mScreenY = r.mY;

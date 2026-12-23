@@ -26,9 +26,9 @@ void PlaceFollowEffect(Unk0206a318C *handle, Vec3 *position) {
     }
 }
 
-void SetEffectOffset(Unk0206a318C *handle, const Vec3 *offset) {
-    SetEmitterOffset(handle, offset);
+void SetEffectOffset(Unk0206a318C *handle, const Vec3 &offset) {
+    SetEmitterOffset(handle, &offset);
     if (handle->mUnk_00 != NULL) {
-        SetEffectOffsetBySerial(handle->mUnk_00->mManager, handle, offset);
+        SetEffectOffsetBySerial(handle->mUnk_00->mManager, handle, &offset);
     }
 }

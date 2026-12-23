@@ -17,6 +17,6 @@ void SetBgHandleBg(BgHandle &handle, int bgNumber) {
     SetBgHandleRegistered(&handle, TRUE);
 }
 
-void ActivateBgHandle(BgHandle *handle) {
-    ActivateBgHandleInTable(gBgHandleEntries, handle);
+void ActivateBgHandle(BgHandle &handle) {
+    ActivateBgHandleInTable(gBgHandleEntries, &handle);
 }

@@ -182,7 +182,7 @@ Vec3 Yakumono::GetReactionPoint(s32 listId) {
     position.y = origin->y;
     position.z = origin->z;
     offset = GetReactionPointOffset(listId);
-    AddToVec(&position, &offset);
+    AddToVec(&position, offset);
     return position;
 }
 
@@ -272,13 +272,13 @@ void SetupYakumonoSecondBillboard(Yakumono *yakumono, s32 descIndex) {
     }
     if (yakumono->mUnk_69c != 0) {
         if (yakumono->mAbilityObjDescs[descIndex] != NULL) {
-            SetBillboardDataAndRestart(yakumono->mSecondBillboard, yakumono->mAbilityObjDescs[descIndex]);
+            SetBillboardDataAndRestart(*yakumono->mSecondBillboard, yakumono->mAbilityObjDescs[descIndex]);
         }
     }
     if (yakumono->mSecondBillboard != NULL) {
         Vec3 scale;
         s32 scaleFactor;
-        SetBillboardColor(yakumono->mSecondBillboard, 0x7fff);
+        SetBillboardColor(*yakumono->mSecondBillboard, 0x7fff);
         scaleFactor = yakumono->mDrawDesc->mScalePercent;
         if (scaleFactor == 100) {
             scaleFactor = 0x1000;
@@ -290,7 +290,7 @@ void SetupYakumonoSecondBillboard(Yakumono *yakumono, s32 descIndex) {
         billboard->mScale.x = scale.x;
         billboard->mScale.y = scale.y;
         billboard->mScale.z = scale.z;
-        SetBillboardPosition(yakumono->mSecondBillboard, yakumono->vfunc_08());
+        SetBillboardPosition(*yakumono->mSecondBillboard, *yakumono->vfunc_08());
         yakumono->mSecondBillboard->mPaletteRow = yakumono->mPaletteRow;
     }
 }
@@ -445,6 +445,18 @@ BOOL IsYakumonoAnimFinished(Yakumono *yakumono) {
     return FALSE;
 }
 
+static inline Map *func_02091280_inline(Yakumono *yakumono) {
+    MapMgr *mapMgr = gMapMgr;
+    Vec3 *position = yakumono->vfunc_08();
+    s32 i;
+    for (i = 0; i < 4; i++) {
+        if (mapMgr->mMaps[i] != NULL && mapMgr->mMaps[i]->ContainsPoint(position) != 0) {
+            return mapMgr->mMaps[i];
+        }
+    }
+    return NULL;
+}
+
 // Overrides the map cells the object covers.
 BOOL OverrideYakumonoCells(Yakumono *yakumono) {
     Map *map;
@@ -457,20 +469,8 @@ BOOL OverrideYakumonoCells(Yakumono *yakumono) {
     if (yakumono->mListEntry != NULL && yakumono->mListEntry->mCellRectKind == 1) {
         map = yakumono->MapAccess::mUnk_00;
         if (map == NULL) {
-            MapMgr *mapMgr = gMapMgr;
-            Vec3 *position = yakumono->vfunc_08();
-            s32 i;
-            for (i = 0; i < 4; i++) {
-                if (mapMgr->mMaps[i] != NULL) {
-                    if (mapMgr->mMaps[i]->ContainsPoint(position) != 0) {
-                        map = mapMgr->mMaps[i];
-                        goto found;
-                    }
-                }
-            }
-            map = NULL;
+            map = func_02091280_inline(yakumono);
         }
-    found:
         if (yakumono->mCellOverrides == NULL) {
             Vec3 center = *yakumono->vfunc_08();
             MapCellOverride *cellOverride;

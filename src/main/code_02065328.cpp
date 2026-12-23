@@ -12,30 +12,30 @@ s32 AddHitArea(HitAreaList *list, void *owner, Vec3 *position, Vec3 *velocity, s
     if (area != NULL) {
         UnlinkHitArea(area, &list[1]);
         LinkHitArea(area, list);
-        SetCharacterHandle(&area->mOwner, (Unk02003260A *) owner);
+        SetCharacterHandle(&area->mOwner, (Character *) owner);
         area->mEffect = NULL;
         area->mHitCallback = NULL;
         if (position != NULL) {
-            area->mPosX = position->x;
-            area->mPosY = position->y;
-            area->mPosZ = position->z;
+            area->mPos.x = position->x;
+            area->mPos.y = position->y;
+            area->mPos.z = position->z;
         } else {
             Vec3 zero;
             __clear(&zero, 12);
-            area->mPosX = zero.x;
-            area->mPosY = zero.y;
-            area->mPosZ = zero.z;
+            area->mPos.x = zero.x;
+            area->mPos.y = zero.y;
+            area->mPos.z = zero.z;
         }
         if (velocity != NULL) {
-            area->mVelocityX = velocity->x;
-            area->mVelocityY = velocity->y;
-            area->mVelocityZ = velocity->z;
+            area->mVelocity.x = velocity->x;
+            area->mVelocity.y = velocity->y;
+            area->mVelocity.z = velocity->z;
         } else {
             Vec3 zero;
             __clear(&zero, 12);
-            area->mVelocityX = zero.x;
-            area->mVelocityY = zero.y;
-            area->mVelocityZ = zero.z;
+            area->mVelocity.x = zero.x;
+            area->mVelocity.y = zero.y;
+            area->mVelocity.z = zero.z;
         }
         area->mStrength = strength;
         area->mExtent = extent;

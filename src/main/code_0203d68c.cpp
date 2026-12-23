@@ -60,7 +60,7 @@ void Pokemon::UpdateMoveEffects(Vec3 *velocity) {
 void Pokemon::UpdateTerrainAndKindEffects(Vec3 *velocity) {
     s32 onClipTerrain = 0;
     s32 skipKindEffect = 0;
-    s32 terrain = GetProbeTerrainAt(&(MapColl &) *this, vfunc_08());
+    s32 terrain = GetProbeTerrainAt(*this, vfunc_08());
     switch (terrain) {
         case 0x100:
             if (vfunc_08()->y == 0) {
@@ -295,7 +295,7 @@ void Pokemon::UpdateClipAndShadow(int onClipTerrain) {
         if (hidden != 0) {
             mDrawFlags |= 1;
         } else if (mRecord->mClipsAtTerrainHeight == 1) {
-            s32 terrainHeight = GetRampedTerrainHeight(&(MapColl &) *this, vfunc_08());
+            s32 terrainHeight = GetRampedTerrainHeight(*this, vfunc_08());
             s32 clipHeight = terrainHeight - (vfunc_08()->y >> 9);
             if (clipHeight > 0) {
                 mClipHeight = clipHeight;
@@ -326,7 +326,7 @@ void Pokemon::UpdateClipAndShadow(int onClipTerrain) {
         if (IsEffectAlive(&mClipEffect) != 0) {
             Vec3 offset;
             SetVec(&offset, 0, mClipHeight << 9, 0);
-            SetEffectOffset(&mClipEffect, &offset);
+            SetEffectOffset(&mClipEffect, offset);
         }
     } else if (IsEffectAlive(&mClipEffect) != 0) {
         StopEffectBySerial(&mUnk_00->mEffectMgr, &mClipEffect);

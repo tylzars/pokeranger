@@ -97,12 +97,12 @@ void UnkStruct_0206fb6c::func_0206fb58() {
     }
 }
 
-UnkStruct_0206facc::UnkStruct_0206facc() : mUnk_00(0), mUnk_04(0) {}
+FlyingEffectSet::FlyingEffectSet() : mUnk_00(0), mArrivedCount(0) {}
 
-UnkStruct_0206facc::~UnkStruct_0206facc() {}
+FlyingEffectSet::~FlyingEffectSet() {}
 
-void UnkStruct_0206facc::func_0206facc(Vec3 *a, Vec3 *b) {
-    mUnk_08[mUnk_00].func_0206fb6c(&gMapMgr->mCurrentMap->mEffectMgr, a, b);
+void FlyingEffectSet::func_0206facc(Vec3 *a, Vec3 *b) {
+    mEffects[mUnk_00].func_0206fb6c(&gMapMgr->mCurrentMap->mEffectMgr, a, b);
     mUnk_00 = mUnk_00 + 1;
     if (mUnk_00 >= 8) {
         mUnk_00 = 0;

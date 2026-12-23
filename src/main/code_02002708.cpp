@@ -9,11 +9,11 @@ inline Control::~Control() {
     mInUse = 0;
 }
 
-void RemoveCharacterScript(CharacterMgr *manager, Unk02003260A *character) {
+void RemoveCharacterScript(CharacterMgr *manager, Character *character) {
     BOOL active = TRUE;
-    ListNode *thread = (ListNode *) character->mUnk_474;
+    ListNode *thread = (ListNode *) character->mScriptThread;
     if (thread == NULL) {
-        if (character->mUnk_468 == NULL) {
+        if (character->mScriptControl == NULL) {
             active = FALSE;
         }
     }
@@ -22,13 +22,13 @@ void RemoveCharacterScript(CharacterMgr *manager, Unk02003260A *character) {
             if (gScriptMgr != NULL) {
                 StopScriptThread(gScriptMgr, thread);
             }
-            character->mUnk_474 = NULL;
+            character->mScriptThread = NULL;
         }
-        if (character->mUnk_468 != NULL) {
-            if (character->mUnk_468 != NULL) {
-                character->mUnk_468->~Control();
+        if (character->mScriptControl != NULL) {
+            if (character->mScriptControl != NULL) {
+                character->mScriptControl->~Control();
             }
-            character->mUnk_468 = NULL;
+            character->mScriptControl = NULL;
         }
     }
 }

@@ -71,7 +71,8 @@ struct CharacterSpawn {
     /* 12 */ u16 mFlags;
     /* 14 */ s32 mTalkMessageId;
     /* 18 */ s32 mAltTalkMessageId;
-    /* 1c */ u8 pad_1c[0x8];
+    /* 1c */ s32 mUnk_1c;
+    /* 20 */ s32 mUnk_20;
     /* 24 */ s32 mTalkScriptId;
     /* 28 */ s32 mScriptId;
     /* 2c */ Condition mFirstCondition;
@@ -81,6 +82,9 @@ struct CharacterSpawn {
 };
 
 struct MapSpawnSlot {
+    MapSpawnSlot();
+    ~MapSpawnSlot();
+
     /* 00 */ PlayerSpawn *mPlayerSpawn;
     /* 04 */ CharacterSpawn *mCharacterSpawn;
     /* 08 */ u8 pad_08[0x4];
@@ -156,7 +160,7 @@ static inline void SubtractVec(Vec3 *vec, const Vec3 *subtracted) {
     copy.x = subtracted->x;
     copy.y = subtracted->y;
     copy.z = subtracted->z;
-    SubtractFromVec(vec, &copy);
+    SubtractFromVec(vec, copy);
 }
 
 static inline s32 IsNearAnyPlayer(const Vec3 *pos) {

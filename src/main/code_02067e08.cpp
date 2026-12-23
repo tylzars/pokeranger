@@ -20,7 +20,7 @@ void PolygonEffect::Draw() {
         case POLYGON_EFFECT_PARTICLE_REPEATER:
             break;
         case POLYGON_EFFECT_JAGGED_BEAM:
-            DrawJaggedBeamEffect((Unk02068fa4 *) this);
+            DrawJaggedBeamEffect(this);
             break;
     }
 }
@@ -36,8 +36,8 @@ void AddPolygonEffectToZSort(PolygonEffect *effect) {
     } else {
         depth = 0;
     }
-    SetZSortPolygonAttr(effect, 0, 0, 3, 0, 30, 0);
-    DrawOrAddZSort(effect, depth, 3);
+    SetZSortPolygonAttr(*effect, 0, 0, 3, 0, 30, 0);
+    DrawOrAddZSort(*effect, depth, 3);
 }
 
 void DrawPolygonEffectIfParticles(PolygonEffect *effect) {

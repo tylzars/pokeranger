@@ -59,7 +59,7 @@ static inline s32 func_020b0838_inline(CompressibleFile *f) {
 }
 
 enum Unk020b0364A { Unk020b0364A_0 };
-Item::Item(MapObjectSpawnParams *spawn, Map *map, Unk02003260A *collector) : Character(map) {
+Item::Item(MapObjectSpawnParams *spawn, Map *map, Character *collector) : Character(map) {
     MapItemList *list;
     ItemTable *table;
     ItemParam *entry;
@@ -87,11 +87,11 @@ Item::Item(MapObjectSpawnParams *spawn, Map *map, Unk02003260A *collector) : Cha
         list = &(map)->mItemList;
         mNext = list->mHead;
         if (mNext != NULL) {
-            mNext->mUnk_488 = (Unk02003260A *) this;
+            mNext->mPrev = this;
         }
         mPrev = NULL;
         mList = list;
-        list->mHead = (Unk02003260A *) this;
+        list->mHead = this;
     }
     itemId = mItemId;
     table = gItemTable;
@@ -103,7 +103,7 @@ Item::Item(MapObjectSpawnParams *spawn, Map *map, Unk02003260A *collector) : Cha
     mParam = entry;
     mDesc = mParam->mDesc;
     Unk020b0364A dataIndex = (Unk020b0364A) mItemId;
-    data = gItemTable->mParams[(s32) dataIndex - 1].mDesc;
+    data = gItemTable->mParams[dataIndex - 1].mDesc;
     if (data != NULL) {
         path = data->mDataFileName;
     } else {
@@ -116,20 +116,16 @@ Item::Item(MapObjectSpawnParams *spawn, Map *map, Unk02003260A *collector) : Cha
     if (func_020b0838_inline(&file) != 0) {
         FS_CloseFile(&file);
     }
-    if (path != NULL) {
-        if (LoadObjDescEntries((CachedDataFileRef *) &mUnk_45c, path, gItemObjDescNames, 2, GetObjDescs()) != 0) {
-            billboardFiles = GetObjDescs();
-            AllocBillboardDescTexture(this, billboardFiles, 2, 1);
-        } else {
-            goto l1;
-        }
+    if (path != NULL &&
+        LoadObjDescEntries((CachedDataFileRef *) &mUnk_45c, path, gItemObjDescNames, 2, GetObjDescs()) != 0) {
+        billboardFiles = GetObjDescs();
+        AllocBillboardDescTexture(this, billboardFiles, 2, 1);
     } else {
-    l1:
         for (i = 0; i < 2; i++) {
             mBillboardFiles[i] = NULL;
         }
     }
-    SetBillboardColor(((u8 *) this + 8), 0x7fff);
+    SetBillboardColor(*this, 0x7fff);
     if (mDesc != NULL && mDesc->mUnk_04 != 0) {
         mPaletteRow = mDesc->mUnk_04;
     }
@@ -139,9 +135,9 @@ Item::Item(MapObjectSpawnParams *spawn, Map *map, Unk02003260A *collector) : Cha
     mScale.y = scale.y;
     mScale.z = scale.z;
     SetPosition(&spawn->mPosition);
-    mUnk_390.x = spawn->mPosition.x;
-    mUnk_390.y = spawn->mPosition.y;
-    mUnk_390.z = spawn->mPosition.z;
+    mPrevPos.x = spawn->mPosition.x;
+    mPrevPos.y = spawn->mPosition.y;
+    mPrevPos.z = spawn->mPosition.z;
     mFacingMode = 0;
     SetCharacterObjDesc(this, 0);
     mCharacterFlags |= 0x10;
@@ -153,26 +149,27 @@ Item::Item(MapObjectSpawnParams *spawn, Map *map, Unk02003260A *collector) : Cha
     } else {
         mFlags &= ~COLLISION_FLAG_ENABLED;
     }
-    ((TPTarget *) ((u8 *) this + 0x344))->func_v2((s32) this);
+    TPTarget &base = *this;
+    base.func_v2((s32) this);
     TPTarget::mTouchPriority = 4;
     if (mDesc != NULL) {
         switch (mDesc->mTouchShape) {
             case 0:
             default:
-                SetTouchListed(&(TPTarget &) *this, 0);
+                SetTouchListed(*this, 0);
                 TPTarget::mTouchFlags &= ~2;
                 break;
             case 1:
-                SetTouchListed(&(TPTarget &) *this, 1);
+                SetTouchListed(*this, 1);
                 TPTarget::mTouchFlags |= 2;
                 {
                     s32 x = (u32) mDesc->mTouchWidth >> 1;
                     TPTarget::mTouchShape = 0;
-                    *(s32 *) &this->TPTarget::mTouchExtentX = x;
+                    TPTarget::mUnk_24_w = x;
                 }
                 break;
             case 2:
-                SetTouchListed(&(TPTarget &) *this, 1);
+                SetTouchListed(*this, 1);
                 TPTarget::mTouchFlags |= 2;
                 {
                     s32 y = (u32) mDesc->mTouchHeight >> 1;
@@ -184,7 +181,7 @@ Item::Item(MapObjectSpawnParams *spawn, Map *map, Unk02003260A *collector) : Cha
                 break;
         }
     } else {
-        SetTouchListed(&(TPTarget &) *this, 0);
+        SetTouchListed(*this, 0);
         TPTarget::mTouchFlags &= ~2;
     }
     if (collector != NULL) {
@@ -202,12 +199,12 @@ Item::Item(MapObjectSpawnParams *spawn, Map *map, Unk02003260A *collector) : Cha
 Item::~Item() {
     if (mList != NULL) {
         if (mPrev != NULL) {
-            mPrev->mNextCharacter = mNext;
+            mPrev->mNext = mNext;
         }
         if (mNext != NULL) {
-            mNext->mUnk_488 = mPrev;
+            mNext->mPrev = mPrev;
         }
-        if (mList->mHead == (Unk02003260A *) this) {
+        if (mList->mHead == this) {
             mList->mHead = mNext;
         }
         mList = NULL;
@@ -246,8 +243,8 @@ void Item::func_020023b8() {
             }
         }
     }
-    UpdateCharacterTintAndEffects((UnkStruct_02007bc4 *) this);
-    UpdateCharacterVelocity((UnkStruct_02007bc4 *) this);
+    UpdateCharacterTintAndEffects(this);
+    UpdateCharacterVelocity(this);
     switch (mState) {
         case 1: {
             if (mStateFrames < 60 && IsCharacterHandleValid(&mCollector) != 0) {
@@ -262,13 +259,13 @@ void Item::func_020023b8() {
                 flyFrom.x = position->x;
                 flyFrom.y = position->y;
                 flyFrom.z = position->z;
-                SubtractFromVec(&flyPos, &flyFrom);
+                SubtractFromVec(&flyPos, flyFrom);
                 DivideVec(&flyPos, 0x2000);
                 position = vfunc_08();
                 flyBase.x = position->x;
                 flyBase.y = position->y;
                 flyBase.z = position->z;
-                AddToVec(&flyPos, &flyBase);
+                AddToVec(&flyPos, flyBase);
                 SetPosition(&flyPos);
             } else {
                 mCharacterFlags |= 4;
@@ -289,13 +286,13 @@ void Item::func_020023b8() {
                 homeFrom.x = position->x;
                 homeFrom.y = position->y;
                 homeFrom.z = position->z;
-                SubtractFromVec(&homePos, &homeFrom);
+                SubtractFromVec(&homePos, homeFrom);
                 DivideVec(&homePos, divisor);
                 position = vfunc_08();
                 homeBase.x = position->x;
                 homeBase.y = position->y;
                 homeBase.z = position->z;
-                AddToVec(&homePos, &homeBase);
+                AddToVec(&homePos, homeBase);
                 SetPosition(&homePos);
             } else {
                 mState = 4;
@@ -346,7 +343,7 @@ void Item::DrawCharacter() {
     }
     mPaletteBlend.mWhiteWeights = mUnk_40c;
     mDrawFlags |= 0x100;
-    SetBillboardColor(((u8 *) this + 8), mVertexColor);
+    SetBillboardColor(*this, mVertexColor);
     if (mParam != NULL && mParam->mUseTint == 1) {
         color = mTintColor;
         blend = mTintAlpha;
@@ -405,20 +402,20 @@ void Item::DrawCharacter() {
     position = vfunc_08();
     Vec3 drawPos = *position;
     drawPos.y += mRiseOffset;
-    SetBillboardPosition(((u8 *) this + 8), &drawPos);
-    SetZSortPolygonAttr((ZSort *) ((u8 *) this + 8), 0, 0, 3, 1, mAlpha, 0);
+    SetBillboardPosition(*this, drawPos);
+    SetZSortPolygonAttr(*this, 0, 0, 3, 1, mAlpha, 0);
     if (mState != 0) {
-        DrawOrAddZSort(((u8 *) this + 8), drawPos.z, 3);
+        DrawOrAddZSort(*this, drawPos.z, 3);
     } else if (mDesc->mDepthMode == 1) {
-        DrawOrAddZSort(((u8 *) this + 8), drawPos.z, 3);
+        DrawOrAddZSort(*this, drawPos.z, 3);
     } else if (mDesc->mDepthMode == 0) {
-        DrawOrAddZSort(((u8 *) this + 8), drawPos.z - 0x1f4000, 3);
+        DrawOrAddZSort(*this, drawPos.z - 0x1f4000, 3);
     }
 }
 
 void Item::func_v2(CollCommon *b) {
     if (b->mKindBits == 1) {
-        PickUpItem(this, (UnkStruct_02007bc4 *) b->mOwner);
+        PickUpItem(this, (Player *) b->mOwner);
     }
 }
 
@@ -447,7 +444,7 @@ void Item::UpdateTouchArea() {
     }
 }
 
-void GiveItemToPlayer(Item *item, UnkStruct_02007bc4 *player) {
+void GiveItemToPlayer(Item *item, Player *player) {
     s32 playerIndex;
     s32 healAmount;
     PlayerRecord *record;
@@ -457,7 +454,7 @@ void GiveItemToPlayer(Item *item, UnkStruct_02007bc4 *player) {
     SetItemObtained(record, item->GetCharacterId());
     if (item->mParam->mRestoresHp == 1) {
         healAmount = item->mParam->mHealAmount;
-        GetPlayerCharacter(&gGameData->mParties[playerIndex])->vfunc_130();
+        GetPlayerCharacter(&gGameData->mParties[playerIndex])->vfunc_08();
         HSN::FgmHandle handle;
         handle.HSN::FgmHandle::Play(0x38);
         healedRecord = &gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[playerIndex]];
@@ -466,7 +463,7 @@ void GiveItemToPlayer(Item *item, UnkStruct_02007bc4 *player) {
     }
 }
 
-void PickUpItem(Item *item, UnkStruct_02007bc4 *player) {
+void PickUpItem(Item *item, Player *player) {
     s32 pickupKind;
     s32 playerIndex;
     UnkStruct_020f18c8 *mode;
@@ -504,34 +501,32 @@ MapItemList::MapItemList() {
 
 MapItemList::~MapItemList() {
     while (mHead != NULL) {
-        if (mHead != NULL) {
-            mHead->vfunc_04();
-        }
+        delete mHead;
     }
 }
 
 void UpdateAllItems(MapItemList *list) {
-    Unk02003260A *item;
-    for (item = list->mHead; item != NULL; item = item->mNextCharacter) {
-        item->vfunc_ac();
+    Item *item;
+    for (item = list->mHead; item != NULL; item = item->mNext) {
+        item->func_020023b8();
     }
-    for (item = list->mHead; item != NULL; item = item->mNextCharacter) {
-        item->vfunc_108();
+    for (item = list->mHead; item != NULL; item = item->mNext) {
+        item->UpdateCollisionPosition();
     }
 }
 
 void func_020afacc(MapItemList *list) {
-    Unk02003260A *item;
+    Item *item;
     UpdateItemFlash(list);
-    for (item = list->mHead; item != NULL; item = item->mNextCharacter) {
-        item->vfunc_114();
+    for (item = list->mHead; item != NULL; item = item->mNext) {
+        item->UpdateAnim();
     }
 }
 
 void DrawAllItems(MapItemList *list) {
-    Unk02003260A *item;
-    for (item = list->mHead; item != NULL; item = item->mNextCharacter) {
-        item->vfunc_118();
+    Item *item;
+    for (item = list->mHead; item != NULL; item = item->mNext) {
+        item->DrawCharacter();
     }
 }
 
@@ -623,10 +618,9 @@ void UpdateEffectOrbit(Unk020af558A *orbit) {
                 remaining = 30 - frame;
                 angle += ((u32) (remaining * remaining) << 20) >> 16;
                 tableIndex = (angle >> 4) << 1;
-                position.x +=
-                    MUL_FIXED12_ROUNDED_S64(gSinCosTable[tableIndex], ((s64) (remaining * remaining * 0x40 + 0x8000)));
-                position.z -= MUL_FIXED12_ROUNDED_S64(gSinCosTable[tableIndex + 1],
-                                                      ((s64) (remaining * remaining * 0x40 + 0x8000)));
+                position.x += MUL_FIXED12_ROUNDED_S64(gSinCosTable[tableIndex], remaining * remaining * 0x40 + 0x8000);
+                position.z -=
+                    MUL_FIXED12_ROUNDED_S64(gSinCosTable[tableIndex + 1], remaining * remaining * 0x40 + 0x8000);
                 alpha = (u16) ((frame * 30) / 30);
                 rotation = ((u32) remaining << 27) >> 16;
                 orbit->mSpiralEndFrame = orbit->mOrbitFrames + 1;
@@ -635,7 +629,7 @@ void UpdateEffectOrbit(Unk020af558A *orbit) {
                 }
             } else {
                 spiralEnd = orbit->mSpiralEndFrame;
-                if ((u32) frame < spiralEnd + 50) {
+                if (frame < spiralEnd + 50) {
                     tableIndex = (angle >> 4) << 1;
                     position.x += (s32) ((((s64) gSinCosTable[tableIndex] << 15) + 0x800) >> 12);
                     position.z -= (s32) ((((s64) gSinCosTable[tableIndex + 1] << 15) + 0x800) >> 12);
@@ -643,7 +637,7 @@ void UpdateEffectOrbit(Unk020af558A *orbit) {
                 } else {
                     orbitEnd = spiralEnd;
                     orbitEnd += 60;
-                    if ((u32) frame < orbitEnd) {
+                    if (frame < orbitEnd) {
                         tableIndex = (angle >> 4) << 1;
                         position.x += (s32) ((((s64) gSinCosTable[tableIndex] << 15) + 0x800) >> 12);
                         position.z -= (s32) ((((s64) gSinCosTable[tableIndex + 1] << 15) + 0x800) >> 12);
@@ -652,7 +646,7 @@ void UpdateEffectOrbit(Unk020af558A *orbit) {
                         scale = 0x1000;
                         scale += gSinCosTable[growAngle * 2];
                         rotation = (u16) (rotation - 0x800);
-                    } else if ((u32) frame < spiralEnd + 100) {
+                    } else if (frame < spiralEnd + 100) {
                         framesLeft = (spiralEnd + 100) - frame;
                         tableIndex = (angle >> 4) << 1;
                         position.x += (s32) ((((s64) gSinCosTable[tableIndex] << 15) + 0x800) >> 12);
@@ -679,7 +673,7 @@ void UpdateEffectOrbit(Unk020af558A *orbit) {
     orbit->mOrbitFrames = orbit->mOrbitFrames + 1;
 }
 
-void StartEffectOrbit(Unk020af558A *orbit, Unk02003260A *character, u32 count) {
+void StartEffectOrbit(Unk020af558A *orbit, Character *character, u32 count) {
     u32 i;
     s32 spawnArg;
     Unk0206a318C effect;

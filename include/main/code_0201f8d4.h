@@ -56,7 +56,7 @@ struct ScreenFade {
     /* 0x14 */ s16 mDelayTimer;
 };
 
-void UpdateScreenFades();
+void UpdateScreenFades(void *fade);
 
 struct Unk020b63a0C;
 struct StreamSound;

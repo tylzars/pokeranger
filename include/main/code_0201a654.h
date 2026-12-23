@@ -2,12 +2,12 @@
 
 #include "types.h"
 #include "main/code_0201c184.h"
+#include "main/code_0201b174.h"
 
-struct Unk02003260A;
+class Character;
 struct SaveData;
 struct StoredPlayStats;
 struct PlayStats;
-struct MissionData;
 struct Yakumono;
 struct Unk020f18b4B;
 class Character;
@@ -66,35 +66,14 @@ s32 func_0201a764(s64 value);
 s32 func_0201a788(s64 value);
 s32 func_0201a7b0(s64 value);
 
-typedef struct Unk020f18b4 {
-    s32 GetMapMissionId(s32 b);
-    s32 IsMissionNonFreeBySecondFlag();
-    s32 IsMissionNonFreeByIdOrFirstFlag();
-    /* 000 */ s16 mMissionId;
-    /* 002 */ s16 mRequestedId;
-    /* 004 */ u32 mVariables[1];
-    /* 008 */ u8 pad_008[0x7c];
-    /* 084 */ u32 mPlayerVariables[1][32];
-    /* 104 */ u8 pad_104[0x30];
-    /* 134 */ Unk020f18b4B *mLoadedData;
-    /* 138 */ u8 pad_138[0xc];
-    /* 144 */ ScenarioListEntry *mScenarioList;
-    /* 148 */ u8 pad_148[0x4];
-    /* 14c */ void *mScriptData;
-    /* 150 */ void *mParamData;
-    /* 154 */ void *mMessages;
-    /* 158 */ u32 mScriptDataSize;
-    /* 15c */ u32 mParamDataSize;
-} Unk020f18b4;
-
-void CopyDeliveriesToScenarioList(Unk020f18b4 *data);
-BOOL func_0201a8a8(Unk020f18b4 *data, s32 b, s32 c, s32 d);
-s32 func_0201a904(Unk020f18b4 *data, s32 b, s32 c, char *path, char *scriptPath, char *paramPath);
-s32 FindYakuHelpDoneScriptId(Unk020f18b4 *data, Yakumono *yakumono);
-s32 FindYakuQueuedScriptId(Unk020f18b4 *data, Character *character);
-s32 FindYakuMessageId(Unk020f18b4 *data, Character *character);
-s32 FindYakuScriptId(Unk020f18b4 *data, Unk02003260A *character);
-BOOL func_0201ae9c(Unk020f18b4 *data, s32 b, s32 c, u32 *d, u8 *e);
-BOOL func_0201af48(Unk020f18b4 *data, s32 b, s32 c, u32 *d);
+void CopyDeliveriesToScenarioList(MissionData *data);
+BOOL func_0201a8a8(MissionData *data, s32 b, s32 c, s32 d);
+s32 func_0201a904(MissionData *data, s32 b, s32 c, char *path, char *scriptPath, char *paramPath);
+s32 FindYakuHelpDoneScriptId(MissionData *data, Yakumono *yakumono);
+s32 FindYakuQueuedScriptId(MissionData *data, Character *character);
+s32 FindYakuMessageId(MissionData *data, Character *character);
+s32 FindYakuScriptId(MissionData *data, Character *character);
+BOOL func_0201ae9c(MissionData *data, s32 b, s32 c, u32 *d, u8 *e);
+BOOL func_0201af48(MissionData *data, s32 b, s32 c, u32 *d);
 void func_0201afe4(MissionData *data, s32 b, s32 c);
 s32 func_0201b088(MissionData *data);

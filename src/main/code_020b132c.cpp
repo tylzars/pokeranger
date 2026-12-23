@@ -17,13 +17,13 @@ Vec3 *CopyVec(Vec3 *vec, const Vec3 *source) {
     return vec;
 }
 
-Vec3 *AddToVec(Vec3 *vec, Vec3 *other) {
-    VEC_Add(vec, other, vec);
+Vec3 *AddToVec(Vec3 *vec, const Vec3 &other) {
+    VEC_Add(vec, &other, vec);
     return vec;
 }
 
-Vec3 *SubtractFromVec(Vec3 *vec, const Vec3 *other) {
-    VEC_Subtract(vec, other, vec);
+Vec3 *SubtractFromVec(Vec3 *vec, const Vec3 &other) {
+    VEC_Subtract(vec, &other, vec);
     return vec;
 }
 

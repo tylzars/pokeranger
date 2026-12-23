@@ -230,7 +230,7 @@ s32 FindNearestPlayerIndex(Vec3 *position, s32 range) {
         point.x = position->x;
         point.y = position->y;
         point.z = position->z;
-        SubtractFromVec(&delta, &point);
+        SubtractFromVec(&delta, point);
         distance = GetVecLengthXZ(&delta);
         if (range > distance) {
             range = distance;
@@ -240,13 +240,13 @@ s32 FindNearestPlayerIndex(Vec3 *position, s32 range) {
     return nearestIndex;
 }
 
-void ScriptControlRandomDir::func_v2(Unk02003260A *ownerAddress) {
-    Unk02003260A *character = ownerAddress;
+void ScriptControlRandomDir::func_v2(Character *ownerAddress) {
+    Character *character = ownerAddress;
     if (mPickTimer > 0) {
         mPickTimer--;
     } else {
         if (mFirstPick != 0) {
-            s32 heading = character->vfunc_138();
+            s32 heading = character->GetHeading();
             mStartPending = 1;
             mDone = 0;
             mAtTargetFrames = 0;
@@ -269,17 +269,17 @@ void ScriptControlRandomDir::func_v2(Unk02003260A *ownerAddress) {
     }
 }
 
-void ScriptControlLookPlayer::func_v2(Unk02003260A *ownerAddress) {
-    Unk02003260A *character = ownerAddress;
+void ScriptControlLookPlayer::func_v2(Character *ownerAddress) {
+    Character *character = ownerAddress;
     mCallCount = mCallCount + 1;
     if ((mCallCount & 1) != 0) {
         mMoveX = 0;
         mMoveY = 0;
         mUnk_29 = 0;
     } else {
-        s32 i = FindNearestPlayerIndex(character->vfunc_130(), 0x8000);
+        s32 i = FindNearestPlayerIndex(character->vfunc_08(), 0x8000);
         if (i != 1) {
-            SetCharacterHandle(&mTargetHandle, (Unk02003260A *) GetPlayerCharacter(&gGameData->mParties[i]));
+            SetCharacterHandle(&mTargetHandle, GetPlayerCharacter(&gGameData->mParties[i]));
             ControlTurnChar::func_v2(ownerAddress);
             mUnk_29 = 1;
         } else {
@@ -290,11 +290,11 @@ void ScriptControlLookPlayer::func_v2(Unk02003260A *ownerAddress) {
     }
 }
 
-void ScriptControlRandomWalk::func_v2(Unk02003260A *ownerAddress) {
-    Unk02003260A *character = ownerAddress;
+void ScriptControlRandomWalk::func_v2(Character *ownerAddress) {
+    Character *character = ownerAddress;
     if (mHomePending != 0) {
         mHomePending = FALSE;
-        Vec3 *position = character->vfunc_130();
+        Vec3 *position = character->vfunc_08();
         mHomeX = position->x;
         mHomeY = position->y;
         mHomeZ = position->z;

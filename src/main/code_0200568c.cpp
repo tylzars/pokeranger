@@ -27,9 +27,9 @@ Character::~Character() {
     if (MapAccess::mUnk_00) {
         StopAllEffectsByOwner(&(MapAccess::mUnk_00)->mEffectMgr, (s32) this);
     }
-    RemoveActionControl(gCharacterMgr, (Unk02003260A *) this);
-    RemoveCharacterScript(gCharacterMgr, (Unk02003260A *) this);
-    UnlinkCharacter(gCharacterMgr, (Unk02003260A *) this);
-    AddFreeCharacter(gCharacterMgr, (Unk02003260A *) this);
+    RemoveActionControl(gCharacterMgr, this);
+    RemoveCharacterScript(gCharacterMgr, this);
+    UnlinkCharacter(gCharacterMgr, this);
+    AddFreeCharacter(gCharacterMgr, this);
     ReleaseDataFileRef((CachedDataFileRef *) &mUnk_45c);
 }

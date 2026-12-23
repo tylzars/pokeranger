@@ -185,7 +185,7 @@ void FinishEffect(EffectControl *effect) {
 }
 
 void ShiftEffectHitArea(EffectControl *effect) {
-    HitAreaView *area;
+    HitArea *area;
     if (effect->mTargetMask != 0 && effect->mHitAreaFollowsAnim != 0) {
         area = GetEffectHitArea(effect);
         if (area != NULL) {

@@ -48,10 +48,10 @@ EffectEmitter *SpawnEffect(void *managerPtr, u32 effectId, Pokemon *owner, Vec3 
     }
     emitter = AllocEffectEmitter((Unk0206a318 *) managerPtr);
     if (emitter != NULL) {
-        InitEffectEmitter(manager, effectId, (Unk02003260A *) owner, targetMask, strength, emitter, request);
+        InitEffectEmitter(manager, effectId, owner, targetMask, strength, emitter, request);
         if (isSequence != 0) {
-            if (StartEffectSequenceById(managerPtr, effectId, (Unk02003260A *) owner, targetMask,
-                                        (SequenceEmitterView *) emitter) != 0) {
+            if (StartEffectSequenceById(managerPtr, effectId, owner, targetMask, (SequenceEmitterView *) emitter) !=
+                0) {
                 return emitter;
             }
             emitter->mEffectId = 0;
@@ -97,8 +97,8 @@ EffectEmitter *SpawnEffect(void *managerPtr, u32 effectId, Pokemon *owner, Vec3 
             direction = &scaled;
         }
         if (IsPolygonEffectId((u32) (u16) effectId) != 0) {
-            if (CreateJaggedBeamEffect(manager, effectId, (Unk02003260A *) owner, pos, direction, emitFrames,
-                                       targetMask, emitter, request) != 0) {
+            if (CreateJaggedBeamEffect(manager, effectId, owner, pos, direction, emitFrames, targetMask, emitter,
+                                       request) != 0) {
                 if (request->mChildEffectId != 0) {
                     SetEffectHandle(&childHandle, SpawnEffect(managerPtr, request->mChildEffectId, owner, pos,
                                                               rawDirection, NULL, 0xffff, 0, 0, 6));

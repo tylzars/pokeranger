@@ -3,11 +3,12 @@
 #include "types.h"
 #include "main/code_0206f064.h"
 
-struct Unk02024a4c;
-struct Unk020655e0;
+struct HitArea;
 class EffectControl;
 
 struct Unk0206e77c {
+    Unk0206e77c();
+
     /* 0x00 */ u16 mEffectId;
     /* 0x02 */ u8 pad_02[2];
     /* 0x04 */ u8 **mSequence;
@@ -23,7 +24,7 @@ struct Unk0206e77c {
     /* 0x4c */ s32 mSerial;
     /* 0x50 */ s32 mOwner;
     /* 0x54 */ u8 mUnk_54[0x8];
-    /* 0x5c */ void (*mHitCallback)(Unk02024a4c *, Unk020655e0 *);
+    /* 0x5c */ void (*mHitCallback)(HitArea *, HitArea *);
 };
 
 class HitAreaPool;

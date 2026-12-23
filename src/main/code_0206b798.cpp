@@ -22,7 +22,7 @@ void PlaceFollowEffectBySerial(EffectMgr *manager, Unk0206a318C *handle, Vec3 *a
             pos.x += anchor->x;
             pos.y += anchor->y;
             pos.z += anchor->z;
-            SetBillboardPosition(effect, &pos);
+            SetBillboardPosition(*effect, pos);
         }
         effect = effect->mNextEffect;
     }

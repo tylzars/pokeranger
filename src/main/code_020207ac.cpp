@@ -159,9 +159,9 @@ s32 CollideLineWithHitAreas(CaptureLine *line) {
     for (area = areas->mHead; area != NULL; area = GetNextHitArea(area)) {
         if ((area->mFlags & 1) != 0 && (area->mTargetMask & 1) != 0) {
             s32 strength;
-            worldPos.x = area->mPosX;
-            worldPos.y = area->mPosY;
-            worldPos.z = area->mPosZ;
+            worldPos.x = area->mPos.x;
+            worldPos.y = area->mPos.y;
+            worldPos.z = area->mPos.z;
             SetVec(&screenPos, (worldPos.x - x - 0x1000) >> 9, 0, (worldPos.z - worldPos.y - z - 0x600) >> 9);
             if (DoesCircleTouchLine(screenPos.x, screenPos.z, area->mScaledExtent >> 9, line->mPoints,
                                     line->mHeadIndex) != 0) {
@@ -178,7 +178,7 @@ s32 CollideLineWithHitAreas(CaptureLine *line) {
                     }
                     hit = TRUE;
                 }
-                if (IsHitEffectKept((Unk020655e0 *) area) == 0) {
+                if (IsHitEffectKept(area) == 0) {
                     RequestHitAreaRemoval(areas, area);
                 }
             }

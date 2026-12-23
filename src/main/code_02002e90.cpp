@@ -15,10 +15,10 @@
 s32 FindPokemonIndex(CharacterMgr *mgr, u32 characterId) {
     CharacterHandle *handle;
     u32 i;
-    Unk02003260A *characters;
+    Player *characters;
     u32 j;
     u32 tag;
-    Unk02003260A *character;
+    Character *character;
 
     if (characterId >= 0x4000) {
         tag = (u16) characterId;
@@ -35,9 +35,9 @@ s32 FindPokemonIndex(CharacterMgr *mgr, u32 characterId) {
         characters = mgr->mCharacters;
         for (j = 0; j < mgr->mCharacterCount; j++) {
             character = &characters[j];
-            if (character->mUnk_04 != 0) {
+            if (character->CharacterHandleKey::mSerial != 0) {
                 if (character->GetCharacterKind() == 3 || character->GetCharacterKind() == 4) {
-                    if (tag == character->mUnk_478) {
+                    if (tag == character->mSpawnCharacterId) {
                         return FindOrAddCharacterHandle(mgr, character);
                     }
                 }
@@ -57,7 +57,7 @@ s32 FindPokemonIndex(CharacterMgr *mgr, u32 characterId) {
         characters = mgr->mCharacters;
         for (j = 0; j < mgr->mCharacterCount; j++) {
             character = &characters[j];
-            if (character->mUnk_04 != 0) {
+            if (character->CharacterHandleKey::mSerial != 0) {
                 if (character->GetCharacterKind() == 3 || character->GetCharacterKind() == 4) {
                     if (characterId == character->GetCharacterId()) {
                         return FindOrAddCharacterHandle(mgr, character);
@@ -88,7 +88,7 @@ s32 SpawnPokemonAtPoint(CharacterMgr *mgr, u32 characterId, Vec3 *point) {
     Map *map;
     PokemonSpawnParams init;
     u16 tag;
-    Unk02003260A *pokemon;
+    Character *pokemon;
 
     map = FindPokemonSpawnMap(point);
     if (map != NULL) {
@@ -110,9 +110,9 @@ s32 SpawnPokemonAtPoint(CharacterMgr *mgr, u32 characterId, Vec3 *point) {
             init.mPartyIndex = 1;
             init.mUnk_2c = 0;
             init.mUnk_2a = 0;
-            pokemon = (Unk02003260A *) new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&init, map);
+            pokemon = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&init, map);
             if (tag != 0) {
-                pokemon->mUnk_478 = tag;
+                pokemon->mSpawnCharacterId = tag;
             }
             return FindOrAddCharacterHandle(mgr, pokemon);
         }
@@ -139,8 +139,8 @@ s32 SpawnYakumonoAtPoint(CharacterMgr *mgr, u32 characterId, Vec3 *point) {
     Map *map;
     MapObjectSpawnParams init;
     u16 tag;
-    Unk02003260A *unused;
-    Unk02003260A *yakumono;
+    Character *unused;
+    Character *yakumono;
 
     map = FindYakumonoSpawnMap(point);
     if (map != NULL) {
@@ -156,9 +156,9 @@ s32 SpawnYakumonoAtPoint(CharacterMgr *mgr, u32 characterId, Vec3 *point) {
             init.mPosition.z = point->z;
             init.mSpawnMapId = 0;
             init.mSpawnId = -1;
-            yakumono = (Unk02003260A *) new (TakeFreeCharacter(gCharacterMgr)) Yakumono(&init, map);
+            yakumono = new (TakeFreeCharacter(gCharacterMgr)) Yakumono(&init, map);
             if (tag != 0) {
-                yakumono->mUnk_478 = tag;
+                yakumono->mSpawnCharacterId = tag;
             }
             return FindOrAddCharacterHandle(mgr, yakumono);
         }
@@ -195,7 +195,7 @@ s32 SpawnItemAtPoint(CharacterMgr *mgr, u32 characterId, Vec3 *point) {
     Map *map;
     MapObjectSpawnParams init;
     u16 tag;
-    Unk02003260A *item;
+    Character *item;
 
     map = FindItemSpawnMap(point);
     if (map != NULL) {
@@ -211,9 +211,9 @@ s32 SpawnItemAtPoint(CharacterMgr *mgr, u32 characterId, Vec3 *point) {
             init.mPosition.z = point->z;
             init.mSpawnMapId = 0;
             init.mSpawnId = -1;
-            item = (Unk02003260A *) new (TakeFreeCharacter(gCharacterMgr)) Item(&init, map, NULL);
+            item = new (TakeFreeCharacter(gCharacterMgr)) Item(&init, map, NULL);
             if (tag != 0) {
-                item->mUnk_478 = tag;
+                item->mSpawnCharacterId = tag;
             }
             return FindOrAddCharacterHandle(mgr, item);
         }

@@ -1,5 +1,5 @@
-#include "main/code_0201ce48.h"
+#include "main/code_0201c9c4.h"
 
 #pragma thumb off
 
-void NopRangeDestructor() {}
+Range::~Range() {}

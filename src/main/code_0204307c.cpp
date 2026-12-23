@@ -646,7 +646,7 @@ int Pokemon::GetExperienceReward() {
     return mTargetCountExperienceBonus + (mRecord->mBaseExperience + mSurplusExperienceBonus);
 }
 
-int Pokemon::StartFollowerJumpSpin(Unk02003260A *target) {
+int Pokemon::StartFollowerJumpSpin(Character *target) {
     if (mKind == 1) {
         SetCharacterHandle((CharacterHandle *) &mOtherObject, target);
         SetTouchable(0);
@@ -673,7 +673,7 @@ void Pokemon::ClearFollowerTarget() {
     }
 }
 
-void Pokemon::FollowGroupLeader(Unk02003260A *leader) {
+void Pokemon::FollowGroupLeader(Character *leader) {
     if (mKind != 1) {
         mLeadsGroup = 0;
         SetCharacterHandle((CharacterHandle *) &mOtherObject, leader);
@@ -752,7 +752,7 @@ void Pokemon::RequestOtherKind2Leave() {
     }
 }
 
-int Pokemon::StartRiseAwayState(Unk02003260A *target) {
+int Pokemon::StartRiseAwayState(Character *target) {
     SetCharacterHandle((CharacterHandle *) &mOtherObject, target);
     mHitKind = 0;
     SetAnimation(5);
@@ -760,7 +760,7 @@ int Pokemon::StartRiseAwayState(Unk02003260A *target) {
     return TRUE;
 }
 
-int Pokemon::SetState76Step2(Unk02003260A *target) {
+int Pokemon::SetState76Step2(Character *target) {
     if (mState == 0x4c && mStep == 1) {
         SetCharacterHandle((CharacterHandle *) &mOtherObject, target);
         mTarget = GetMapRecordOrCenter(&mUnk_00, GetSpawnId());
@@ -1109,7 +1109,7 @@ s32 Pokemon::GetPercentAgainstKind(s32 kind) {
     return result;
 }
 
-void Pokemon::SetState102AtObject(Unk02003260A *object) {
+void Pokemon::SetState102AtObject(Character *object) {
     Vec3 *position;
     if (mState != 0x66) {
         SetCharacterHandle((CharacterHandle *) &mOtherObject, object);
@@ -1124,7 +1124,7 @@ void Pokemon::SetState102AtObject(Unk02003260A *object) {
     }
 }
 
-void Pokemon::SetState103WithTarget(Unk02003260A *object, Vec3 *position) {
+void Pokemon::SetState103WithTarget(Character *object, Vec3 *position) {
     if (mState != 0x67) {
         SetCharacterHandle((CharacterHandle *) &mOtherObject, object);
         mTarget.x = position->x;
@@ -1154,7 +1154,7 @@ void Pokemon::ApplyCondition8() {
     }
     SetAnimation(0);
     mPokemonFlags |= 8;
-    SetCondition8Effect((Unk02003260A *) this, 1);
+    SetCondition8Effect(this, 1);
     frames = (mRecord->mHitRates->mHitType2Rate * 240) / 100;
     if (mConditionTimer < frames) {
         mConditionTimer = frames;
@@ -1166,7 +1166,7 @@ void Pokemon::ApplyCondition4() {
     s32 frames;
     SetAnimation(0);
     mPokemonFlags |= 4;
-    SetCondition4Effect((Unk02003260A *) this, 1);
+    SetCondition4Effect(this, 1);
     frames = (mRecord->mHitRates->mCondition4TimeRate * 300) / 100;
     if (mConditionTimer < frames) {
         mConditionTimer = frames;

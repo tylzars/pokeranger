@@ -57,7 +57,7 @@ void SetSequenceEffectId(EffectSequence *sequence, u8 *command) {
 }
 
 void SpawnSequenceEffect(EffectSequence *sequence, EffectMgr *system) {
-    Unk02003260A *owner;
+    Character *owner;
     EffectEmitter *emitter;
     Vec3 ownerPosition;
     Vec3 *position;
@@ -67,7 +67,7 @@ void SpawnSequenceEffect(EffectSequence *sequence, EffectMgr *system) {
         owner = NULL;
     }
     if ((sequence->mFlags & EFFECT_SEQ_USE_OWNER_POSITION) != 0 && owner != NULL) {
-        *(Unk02040480A *) &ownerPosition = *(Unk02040480A *) owner->vfunc_130();
+        *(Unk02040480A *) &ownerPosition = *(Unk02040480A *) owner->vfunc_08();
         position = &ownerPosition;
     } else {
         position = &sequence->mPosition;
@@ -85,7 +85,7 @@ void SpawnSequenceEffect(EffectSequence *sequence, EffectMgr *system) {
             PolygonEffect *polygon = FindPolygonEffectById(gPolygonEffectMgr->mEffects, emitter->mOffset.x);
             s16 angle = sequence->mEffectAngle;
             if (polygon->mKind == POLYGON_EFFECT_JAGGED_BEAM) {
-                polygon->mUnk_48_h[1] = angle;
+                polygon->mParams.mHeadingPerFrame = angle;
             }
         }
     }

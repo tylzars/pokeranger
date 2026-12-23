@@ -38,10 +38,10 @@ public:
 
 } // namespace HSN
 
-class UnkStruct_02000e10 : public UnkStruct_02000e10B {
+class HeapMgr : public UnkStruct_02000e10B {
 public:
-    UnkStruct_02000e10() {}
-    ~UnkStruct_02000e10() {}
+    HeapMgr() {}
+    ~HeapMgr() {}
 
     /* 04 */ HSN::HeapBase mRootHeap;
 };
@@ -67,10 +67,10 @@ public:
     virtual s32 IsAddressInUse(u32 address) {
         return IsInUsedBlock(&mTwoEndHeap, address);
     }
-    virtual s32 func_v9() {
+    virtual s32 GetStart() {
         return mStart;
     }
-    virtual s32 func_v10() {
+    virtual s32 GetSize() {
         return mSize;
     }
     virtual s32 func_v11() {
@@ -79,10 +79,10 @@ public:
     virtual s32 func_v12() {
         return GetTwoEndFreeSize(&mTwoEndHeap, mAlignment);
     }
-    virtual u32 *func_v13(s32 size) {
+    virtual u32 *AllocBytes(s32 size) {
         return AllocTwoEndBlock(&mTwoEndHeap, size, mAllocFromLow, mAlignment, mReuseFreed, mMarkBlocks);
     }
-    virtual void func_v14(u32 *block) {
+    virtual void FreeBytes(u32 *block) {
         FreeTwoEndBlock(&mTwoEndHeap, block);
     }
     virtual void func_v15() {

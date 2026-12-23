@@ -2,7 +2,6 @@
 #include "main/code_02006e80.h"
 #include "main/code_0200f410.h"
 #include "main/code_020d93b4.h"
-#include "main/code_020dac8c.h"
 #include "main/code_02002770.h"
 #include "main/code_0200405c.h"
 #include "main/code_0202cb30.h"
@@ -24,7 +23,6 @@
 #include "main/code_02007bc4.h"
 #include "main/code_02003e88.h"
 #include "main/code_020af688.h"
-#include "main/code_020da9a4.h"
 
 void RefreshMissionProgress(MapSpawnMgr *mgr) {
     GameData *gameData = gGameData;
@@ -32,7 +30,7 @@ void RefreshMissionProgress(MapSpawnMgr *mgr) {
         GetMissionProgress(&gameData->mPlayerRecords[gameData->mPlayerRecordIndices[gameData->mLocalPlayerIndex]]);
 }
 
-MapSpawnMgr *ConstructMapSpawnMgr(MapSpawnMgr *mgr, Map *map, MapObjectSpawnList *objectSpawns, Unk020519ccB *saved) {
+MapSpawnMgr *ConstructMapSpawnMgr(MapSpawnMgr *mgr, Map *map, MapObjectSpawnList *objectSpawns, SaveData *saved) {
     u32 i;
     u32 emptyIndex;
     s32 j;
@@ -57,7 +55,7 @@ MapSpawnMgr *ConstructMapSpawnMgr(MapSpawnMgr *mgr, Map *map, MapObjectSpawnList
     mgr->mUsedObjectSlotCount = mgr->mObjectSpawnCount;
     mgr->mObjectSlotCount = mgr->mObjectSpawnCount + 32;
     if (map != NULL && map->mMapId == 29) {
-        Unk020f18b4 *missionData = gMissionData;
+        MissionData *missionData = gMissionData;
         if (missionData != NULL) {
             s32 missionId = missionData->mMissionId;
             if (missionId >= 0x1000) {
@@ -74,8 +72,8 @@ MapSpawnMgr *ConstructMapSpawnMgr(MapSpawnMgr *mgr, Map *map, MapObjectSpawnList
             }
         }
     }
-    if (saved != NULL && saved->mIsMapStateWritten != 0) {
-        mgr->mGeneListSeed = saved->mRandomValue;
+    if (saved != NULL && saved->mMapState.mIsWritten != 0) {
+        mgr->mGeneListSeed = saved->mMapState.mUnk_0010;
     } else {
         mgr->mGeneListSeed = gMapMgr->mRandom.mValue;
     }
@@ -85,8 +83,7 @@ MapSpawnMgr *ConstructMapSpawnMgr(MapSpawnMgr *mgr, Map *map, MapObjectSpawnList
         geneList->mRandom.mSeed = geneList->mRandom.mValue;
     }
     if (mgr->mObjectSlotCount != 0) {
-        mgr->mObjectSlots = (MapSpawnSlot *) __cxa_vec_new(
-            mgr->mObjectSlotCount, 36, 8, (void (*)(void *)) ConstructSpawnSlot, (void (*)(void *)) DestructSpawnSlot);
+        mgr->mObjectSlots = new MapSpawnSlot[mgr->mObjectSlotCount];
         for (i = 0; i < mgr->mObjectSpawnCount; i++) {
             if (&mgr->mObjectSlots[i] != NULL) {
                 InitObjectSpawnSlot(&mgr->mObjectSlots[i], mgr, &mgr->mObjectSpawns[i], map, i);
@@ -132,9 +129,7 @@ MapSpawnMgr *ConstructMapSpawnMgr(MapSpawnMgr *mgr, Map *map, MapObjectSpawnList
         }
     }
     if (mgr->mCharacterSlotCount != 0) {
-        mgr->mCharacterSlots =
-            (MapSpawnSlot *) __cxa_vec_new(mgr->mCharacterSlotCount, 36, 8, (void (*)(void *)) ConstructSpawnSlot,
-                                           (void (*)(void *)) DestructSpawnSlot);
+        mgr->mCharacterSlots = new MapSpawnSlot[mgr->mCharacterSlotCount];
         if (usesPlayerSpawns != 0) {
             charSlotIndex = 0;
             for (j = 0; j < mgr->mPlayerSpawnCount; j++) {
@@ -161,7 +156,7 @@ MapSpawnMgr *ConstructMapSpawnMgr(MapSpawnMgr *mgr, Map *map, MapObjectSpawnList
             }
         }
     }
-    if (saved != NULL && saved->mIsMapStateWritten != 0 && saved->mMapId == map->mMapId) {
+    if (saved != NULL && saved->mMapState.mIsWritten != 0 && saved->mMapState.mUnk_0004 == map->mMapId) {
         RestoreMapCharacters(mgr, saved, map);
     }
     return mgr;
@@ -169,21 +164,20 @@ MapSpawnMgr *ConstructMapSpawnMgr(MapSpawnMgr *mgr, Map *map, MapObjectSpawnList
 
 MapSpawnMgr *DestructMapSpawnMgr(MapSpawnMgr *mgr) {
     if (mgr->mObjectSlots != NULL) {
-        __cxa_vec_delete(mgr->mObjectSlots, 36, 8, (void (*)(void *)) DestructSpawnSlot);
+        delete[] mgr->mObjectSlots;
     }
     if (mgr->mCharacterSlots != NULL) {
-        __cxa_vec_delete(mgr->mCharacterSlots, 36, 8, (void (*)(void *)) DestructSpawnSlot);
+        delete[] mgr->mCharacterSlots;
     }
     NopGeneConditions(&mgr->mGeneConditions);
     return mgr;
 }
 
-static inline StatusValues func_0205978c_inline(Unk02003260A *character) {
+static inline StatusValues func_0205978c_inline(Player *character) {
     return *(StatusValues *) &character->mSleepStatus;
 }
 
-s32 TrySaveCharacter(MapSpawnMgr *mgr, Unk020519ccB *saved, u32 entryIndex, MapSpawnSlot *slot,
-                     Unk02003260A *character) {
+s32 TrySaveCharacter(MapSpawnMgr *mgr, SaveData *saved, u32 entryIndex, MapSpawnSlot *slot, Character *character) {
     BOOL needsSave;
     s32 spawnId;
     s32 kind;
@@ -191,7 +185,7 @@ s32 TrySaveCharacter(MapSpawnMgr *mgr, Unk020519ccB *saved, u32 entryIndex, MapS
     if (character == NULL) {
         return FALSE;
     }
-    if (((UnkStruct_02007bc4 *) character)->vfunc_18c() != 255) {
+    if (character->GetMemberIndex() != 255) {
         return FALSE;
     }
     needsSave = FALSE;
@@ -199,7 +193,7 @@ s32 TrySaveCharacter(MapSpawnMgr *mgr, Unk020519ccB *saved, u32 entryIndex, MapS
         needsSave = TRUE;
         spawnId = -1;
     } else {
-        if (slot->mCharacterId != character->mUnk_478) {
+        if (slot->mCharacterId != character->mSpawnCharacterId) {
             needsSave = TRUE;
         }
         if (slot->mScriptId != GetCharacterControlScriptId(character)) {
@@ -213,43 +207,44 @@ s32 TrySaveCharacter(MapSpawnMgr *mgr, Unk020519ccB *saved, u32 entryIndex, MapS
     kind = character->GetCharacterKind();
     if (kind == 2) {
         needsSave = TRUE;
-        saved->mCharacters[entryIndex].mKindValue = func_0205978c_inline(character);
+        saved->mMapState.mUnk_0018[entryIndex].mKindValue = func_0205978c_inline((Player *) character);
     } else if (kind == 3) {
-        if ((*(u32 *) &character->mUnk_4a8 & 0x20) == 0) {
+        Pokemon *p = (Pokemon *) character;
+        if ((p->mPokemonFlags & 0x20) == 0) {
             needsSave = TRUE;
-            *(u32 *) &saved->mCharacters[entryIndex].mKindValue = *(u32 *) &character->mUnk_4a8;
+            *(u32 *) &saved->mMapState.mUnk_0018[entryIndex].mKindValue = p->mPokemonFlags;
         }
     } else if (kind == 4) {
         needsSave = TRUE;
-        *(u32 *) &saved->mCharacters[entryIndex].mKindValue = *(u32 *) &character->mUnk_4a8;
+        *(u32 *) &saved->mMapState.mUnk_0018[entryIndex].mKindValue = ((Pokemon *) character)->mPokemonFlags;
     } else if (kind == 5) {
-        if (character->vfunc_c4() != 0) {
+        if (character->GetHelpDoneScriptId() != 0) {
             needsSave = TRUE;
         }
-        *(u32 *) &saved->mCharacters[entryIndex].mKindValue = character->vfunc_c4();
+        *(u32 *) &saved->mMapState.mUnk_0018[entryIndex].mKindValue = character->GetHelpDoneScriptId();
     }
-    if (character->mUnk_46c > 0) {
+    if (character->mTalkScriptId > 0) {
         needsSave = TRUE;
     }
-    if (character->mUnk_470 > 0) {
+    if (character->mTalkMessageId > 0) {
         needsSave = TRUE;
     }
     if (needsSave != 0) {
-        saved->mCharacters[entryIndex].mSpawnId = spawnId;
-        saved->mCharacters[entryIndex].mCharacterId = character->GetCharacterId();
-        position = character->vfunc_130();
-        saved->mCharacters[entryIndex].mPosition.x = position->x;
-        saved->mCharacters[entryIndex].mPosition.y = position->y;
-        saved->mCharacters[entryIndex].mPosition.z = position->z;
-        saved->mCharacters[entryIndex].mHeading = character->vfunc_138();
-        saved->mCharacters[entryIndex].mKind = kind;
-        saved->mCharacters[entryIndex].mSpawnCharacterId = character->mUnk_478;
-        saved->mCharacters[entryIndex].mCharacterFlags = character->mCharacterFlags & 0x1de9e01f;
-        saved->mCharacters[entryIndex].mTalkScriptId = character->mUnk_46c;
-        saved->mCharacters[entryIndex].mScriptId = GetCharacterControlScriptId(character);
-        saved->mCharacters[entryIndex].mTalkMessageId = character->mUnk_470;
-        if (character->mUnk_468 != NULL) {
-            character->mUnk_468->func_v8(&saved->mCharacters[entryIndex].mScriptControlState);
+        saved->mMapState.mUnk_0018[entryIndex].mSpawnId = spawnId;
+        saved->mMapState.mUnk_0018[entryIndex].mCharacterId = character->GetCharacterId();
+        position = character->vfunc_08();
+        saved->mMapState.mUnk_0018[entryIndex].mPosition.x = position->x;
+        saved->mMapState.mUnk_0018[entryIndex].mPosition.y = position->y;
+        saved->mMapState.mUnk_0018[entryIndex].mPosition.z = position->z;
+        saved->mMapState.mUnk_0018[entryIndex].mHeading = character->GetHeading();
+        saved->mMapState.mUnk_0018[entryIndex].mKind = kind;
+        saved->mMapState.mUnk_0018[entryIndex].mSpawnCharacterId = character->mSpawnCharacterId;
+        saved->mMapState.mUnk_0018[entryIndex].mCharacterFlags = character->mCharacterFlags & 0x1de9e01f;
+        saved->mMapState.mUnk_0018[entryIndex].mTalkScriptId = character->mTalkScriptId;
+        saved->mMapState.mUnk_0018[entryIndex].mScriptId = GetCharacterControlScriptId(character);
+        saved->mMapState.mUnk_0018[entryIndex].mTalkMessageId = character->mTalkMessageId;
+        if (character->mScriptControl != NULL) {
+            character->mScriptControl->func_v8(&saved->mMapState.mUnk_0018[entryIndex].mScriptControlState);
         }
         return TRUE;
     }
@@ -272,15 +267,19 @@ s32 Item::GetCharacterKind() {
     return 6;
 }
 
-void SaveMapCharacters(MapSpawnMgr *mgr, Unk020519ccB *saved, Map *map) {
+void SaveMapCharacters(MapSpawnMgr *mgr, SaveData *saved, Map *map) {
     u32 count = 0;
     u32 j;
     u32 k;
     s32 charIndex;
-    Unk02003260A *character;
-    Unk02003260A *noObject = NULL;
-    Unk02003260A *noCharacter = NULL;
-    saved->mRandomValue = mgr->mGeneListSeed;
+    Character *character;
+    Player *player;
+    Pokemon *pokemon;
+    Yakumono *yakumono;
+    Item *item;
+    Character *noObject = NULL;
+    Character *noCharacter = NULL;
+    saved->mMapState.mUnk_0010 = mgr->mGeneListSeed;
     for (j = 0; j < mgr->mObjectSpawnCount; j++) {
         MapSpawnSlot *slot = &mgr->mObjectSlots[j];
         if (slot->mEnabled != 0) {
@@ -311,123 +310,123 @@ void SaveMapCharacters(MapSpawnMgr *mgr, Unk020519ccB *saved, Map *map) {
             }
         }
     }
-    for (character = (Unk02003260A *) map->mCharacterList.mFirst; character != NULL;
-         character = character->mNextCharacter) {
-        if (character->GetSpawnId() == -1 && character->GetCharacterKind() == 2) {
-            if (TrySaveCharacter(mgr, saved, count, NULL, character) != 0) {
+    for (player = map->mCharacterList.mFirst; player != NULL; player = player->mNextCharacter) {
+        if (player->GetSpawnId() == -1 && player->GetCharacterKind() == 2) {
+            if (TrySaveCharacter(mgr, saved, count, NULL, player) != 0) {
                 count++;
             }
         }
     }
-    for (character = (Unk02003260A *) map->mPokemonList.mFirst; character != NULL;
-         character = (Unk02003260A *) character->mUnk_490) {
-        if (character->GetSpawnId() == -1) {
-            if (character->GetCharacterKind() == 3) {
-                if (TrySaveCharacter(mgr, saved, count, NULL, character) != 0) {
+    for (pokemon = map->mPokemonList.mFirst; pokemon != NULL; pokemon = pokemon->mNext) {
+        if (pokemon->GetSpawnId() == -1) {
+            if (pokemon->GetCharacterKind() == 3) {
+                if (TrySaveCharacter(mgr, saved, count, NULL, pokemon) != 0) {
                     count++;
                 }
-            } else if (character->GetCharacterKind() == 4) {
-                if (((UnkStruct_02007bc4 *) character)->vfunc_18c() == 255) {
-                    if (TrySaveCharacter(mgr, saved, count, NULL, character) != 0) {
+            } else if (pokemon->GetCharacterKind() == 4) {
+                if (pokemon->GetMemberIndex() == 255) {
+                    if (TrySaveCharacter(mgr, saved, count, NULL, pokemon) != 0) {
                         count++;
                     }
                 }
             }
         }
     }
-    for (character = *(Unk02003260A **) &map->mYakumonoList; character != NULL; character = character->mUnk_488) {
-        if (character->GetSpawnId() == -1 && character->GetCharacterKind() == 5) {
-            if (TrySaveCharacter(mgr, saved, count, NULL, character) != 0) {
+    for (yakumono = map->mYakumonoList.mHead; yakumono != NULL; yakumono = yakumono->mNext) {
+        if (yakumono->GetSpawnId() == -1 && yakumono->GetCharacterKind() == 5) {
+            if (TrySaveCharacter(mgr, saved, count, NULL, yakumono) != 0) {
                 count++;
             }
         }
     }
-    for (character = map->mItemList.mHead; character != NULL; character = character->mNextCharacter) {
-        if (character->GetSpawnId() == -1 && character->GetCharacterKind() == 6) {
-            if (TrySaveCharacter(mgr, saved, count, NULL, character) != 0) {
+    for (item = map->mItemList.mHead; item != NULL; item = item->mNext) {
+        if (item->GetSpawnId() == -1 && item->GetCharacterKind() == 6) {
+            if (TrySaveCharacter(mgr, saved, count, NULL, item) != 0) {
                 count++;
             }
         }
     }
-    saved->mCharacterCount = count;
+    saved->mMapState.mUnk_0014 = count;
 }
 
-void RestoreCharacter(Unk020519ccB *saved, u32 entryIndex, Unk02003260A *character) {
-    u32 kind = saved->mCharacters[entryIndex].mKind;
+void RestoreCharacter(SaveData *saved, u32 entryIndex, Character *character) {
+    u32 kind = saved->mMapState.mUnk_0018[entryIndex].mKind;
     BOOL hadBit9;
     if (kind != character->GetCharacterKind()) {
         return;
     }
     hadBit9 = FALSE;
     if (kind == 2) {
-        ((UnkStruct_02007bc4 *) character)->SetStatusValues(saved->mCharacters[entryIndex].mKindValue);
+        ((Player *) character)->SetStatusValues(saved->mMapState.mUnk_0018[entryIndex].mKindValue);
     } else if (kind == 3) {
-        u32 flags = *(u32 *) &saved->mCharacters[entryIndex].mKindValue;
+        u32 flags = *(u32 *) &saved->mMapState.mUnk_0018[entryIndex].mKindValue;
         if ((flags & 0x200) != 0) {
             flags &= ~0x200;
             hadBit9 = TRUE;
         }
-        *(u32 *) &character->mUnk_4a8 = flags;
-        ((Pokemon *) character)->ApplyPokemonFlags(*(u32 *) &character->mUnk_4a8);
+        Pokemon *p = (Pokemon *) character;
+        p->mPokemonFlags = flags;
+        p->ApplyPokemonFlags(p->mPokemonFlags);
     } else if (kind == 4) {
-        u32 flags = *(u32 *) &saved->mCharacters[entryIndex].mKindValue;
+        u32 flags = *(u32 *) &saved->mMapState.mUnk_0018[entryIndex].mKindValue;
         if ((flags & 0x200) != 0) {
             flags &= ~0x200;
             hadBit9 = TRUE;
         }
-        *(u32 *) &character->mUnk_4a8 = flags;
-        ((Pokemon *) character)->ApplyPokemonFlags(*(u32 *) &character->mUnk_4a8);
+        Pokemon *p = (Pokemon *) character;
+        p->mPokemonFlags = flags;
+        p->ApplyPokemonFlags(p->mPokemonFlags);
     } else if (kind == 5) {
-        character->vfunc_c0(*(u32 *) &saved->mCharacters[entryIndex].mKindValue);
+        character->SetHelpDoneScriptId(*(u32 *) &saved->mMapState.mUnk_0018[entryIndex].mKindValue);
     }
-    character->vfunc_128(&saved->mCharacters[entryIndex].mPosition);
-    character->vfunc_134(saved->mCharacters[entryIndex].mHeading);
-    character->mUnk_478 = saved->mCharacters[entryIndex].mSpawnCharacterId;
-    if ((saved->mCharacters[entryIndex].mCharacterFlags & 0x4000) != 0 || hadBit9 != 0) {
-        SetCharacterScriptHidden((Character *) character, 1);
+    character->SetPosition(&saved->mMapState.mUnk_0018[entryIndex].mPosition);
+    character->SetHeading(saved->mMapState.mUnk_0018[entryIndex].mHeading);
+    character->mSpawnCharacterId = saved->mMapState.mUnk_0018[entryIndex].mSpawnCharacterId;
+    if ((saved->mMapState.mUnk_0018[entryIndex].mCharacterFlags & 0x4000) != 0 || hadBit9 != 0) {
+        SetCharacterScriptHidden(character, 1);
     }
     character->mCharacterFlags =
-        (character->mCharacterFlags & 0xe2161fe0) | saved->mCharacters[entryIndex].mCharacterFlags;
-    character->mUnk_46c = saved->mCharacters[entryIndex].mTalkScriptId;
-    if (saved->mCharacters[entryIndex].mScriptId != 0) {
-        SetCharacterScript(gCharacterMgr, character, saved->mCharacters[entryIndex].mScriptId);
-        character->mUnk_468->func_v9(&saved->mCharacters[entryIndex].mScriptControlState);
+        (character->mCharacterFlags & 0xe2161fe0) | saved->mMapState.mUnk_0018[entryIndex].mCharacterFlags;
+    character->mTalkScriptId = saved->mMapState.mUnk_0018[entryIndex].mTalkScriptId;
+    if (saved->mMapState.mUnk_0018[entryIndex].mScriptId != 0) {
+        SetCharacterScript(gCharacterMgr, character, saved->mMapState.mUnk_0018[entryIndex].mScriptId);
+        character->mScriptControl->func_v9(&saved->mMapState.mUnk_0018[entryIndex].mScriptControlState);
     }
-    character->mUnk_470 = saved->mCharacters[entryIndex].mTalkMessageId;
+    character->mTalkMessageId = saved->mMapState.mUnk_0018[entryIndex].mTalkMessageId;
 }
 
-void RestoreSlotCharacter(MapSpawnSlot *slot, Unk020519ccB *saved, u32 entryIndex, Map *map) {
-    Unk02003260A *character = IsCharacterHandleValid(&slot->mCharacter) != 0 ? slot->mCharacter.mCharacter : NULL;
+void RestoreSlotCharacter(MapSpawnSlot *slot, SaveData *saved, u32 entryIndex, Map *map) {
+    Character *character = IsCharacterHandleValid(&slot->mCharacter) != 0 ? slot->mCharacter.mCharacter : NULL;
     if (character != NULL) {
         RestoreCharacter(saved, entryIndex, character);
     }
 }
 
-Unk02003260A *CreateSavedCharacter(MapSpawnMgr *mgr, Unk020519ccB *saved, u32 entryIndex, Map *map, s32 spawnId) {
-    Unk02003260A *character;
+Character *CreateSavedCharacter(MapSpawnMgr *mgr, SaveData *saved, u32 entryIndex, Map *map, s32 spawnId) {
+    Character *character;
     s32 mapId = spawnId != -1 ? map->mMapId : 0;
-    if (saved->mCharacters[entryIndex].mKind == 2) {
+    if (saved->mMapState.mUnk_0018[entryIndex].mKind == 2) {
         Unk02003260D params;
         params.mPlayerKind = 2;
         params.mRideKind = 0;
         __clear(&params.mClearedStatusValues, 12);
         params.mStatusValues = params.mClearedStatusValues;
         params.mPlayerIndex = -1;
-        params.mHeading = saved->mCharacters[entryIndex].mHeading;
-        params.mPosition.x = saved->mCharacters[entryIndex].mPosition.x;
-        params.mPosition.y = saved->mCharacters[entryIndex].mPosition.y;
-        params.mPosition.z = saved->mCharacters[entryIndex].mPosition.z;
+        params.mHeading = saved->mMapState.mUnk_0018[entryIndex].mHeading;
+        params.mPosition.x = saved->mMapState.mUnk_0018[entryIndex].mPosition.x;
+        params.mPosition.y = saved->mMapState.mUnk_0018[entryIndex].mPosition.y;
+        params.mPosition.z = saved->mMapState.mUnk_0018[entryIndex].mPosition.z;
         params.mCharacterIndex = -1;
         params.mSpawnId = -1;
-        params.mPlayerIdOrDataIndex = saved->mCharacters[entryIndex].mCharacterId;
-        character = (Unk02003260A *) new (TakeFreeCharacter(gCharacterMgr)) Player(&params, map);
-    } else if (saved->mCharacters[entryIndex].mKind == 3) {
+        params.mPlayerIdOrDataIndex = saved->mMapState.mUnk_0018[entryIndex].mCharacterId;
+        character = new (TakeFreeCharacter(gCharacterMgr)) Player(&params, map);
+    } else if (saved->mMapState.mUnk_0018[entryIndex].mKind == 3) {
         PokemonSpawnParams params;
-        params.mSpecies = saved->mCharacters[entryIndex].mCharacterId;
+        params.mSpecies = saved->mMapState.mUnk_0018[entryIndex].mCharacterId;
         params.mKind = 0;
         params.mPokemonFlags = 0;
-        params.mPosition = saved->mCharacters[entryIndex].mPosition;
-        params.mHeading = saved->mCharacters[entryIndex].mHeading;
+        params.mPosition = saved->mMapState.mUnk_0018[entryIndex].mPosition;
+        params.mHeading = saved->mMapState.mUnk_0018[entryIndex].mHeading;
         params.mUnk_1c = 0;
         params.mUnk_20 = 1;
         params.mSpawnMapId = mapId;
@@ -435,14 +434,14 @@ Unk02003260A *CreateSavedCharacter(MapSpawnMgr *mgr, Unk020519ccB *saved, u32 en
         params.mPartyIndex = 1;
         params.mUnk_2c = 0;
         params.mUnk_2a = 0;
-        character = (Unk02003260A *) new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&params, map);
-    } else if (saved->mCharacters[entryIndex].mKind == 4) {
+        character = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&params, map);
+    } else if (saved->mMapState.mUnk_0018[entryIndex].mKind == 4) {
         PokemonSpawnParams params;
-        params.mSpecies = saved->mCharacters[entryIndex].mCharacterId;
+        params.mSpecies = saved->mMapState.mUnk_0018[entryIndex].mCharacterId;
         params.mKind = 1;
         params.mPokemonFlags = 0;
-        params.mPosition = saved->mCharacters[entryIndex].mPosition;
-        params.mHeading = saved->mCharacters[entryIndex].mHeading;
+        params.mPosition = saved->mMapState.mUnk_0018[entryIndex].mPosition;
+        params.mHeading = saved->mMapState.mUnk_0018[entryIndex].mHeading;
         params.mUnk_1c = 0;
         params.mUnk_20 = 1;
         params.mSpawnMapId = 0;
@@ -450,39 +449,39 @@ Unk02003260A *CreateSavedCharacter(MapSpawnMgr *mgr, Unk020519ccB *saved, u32 en
         params.mPartyIndex = 0;
         params.mUnk_2c = 0;
         params.mUnk_2a = 0;
-        character = (Unk02003260A *) new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&params, map);
-    } else if (saved->mCharacters[entryIndex].mKind == 5) {
+        character = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&params, map);
+    } else if (saved->mMapState.mUnk_0018[entryIndex].mKind == 5) {
         MapObjectSpawnParams params;
-        params.mObjectId = saved->mCharacters[entryIndex].mCharacterId;
-        params.mPosition.x = saved->mCharacters[entryIndex].mPosition.x;
-        params.mPosition.y = saved->mCharacters[entryIndex].mPosition.y;
-        params.mPosition.z = saved->mCharacters[entryIndex].mPosition.z;
+        params.mObjectId = saved->mMapState.mUnk_0018[entryIndex].mCharacterId;
+        params.mPosition.x = saved->mMapState.mUnk_0018[entryIndex].mPosition.x;
+        params.mPosition.y = saved->mMapState.mUnk_0018[entryIndex].mPosition.y;
+        params.mPosition.z = saved->mMapState.mUnk_0018[entryIndex].mPosition.z;
         params.mSpawnMapId = 0;
         params.mSpawnId = -1;
-        character = (Unk02003260A *) new (TakeFreeCharacter(gCharacterMgr)) Yakumono(&params, map);
-    } else if (saved->mCharacters[entryIndex].mKind == 6) {
+        character = new (TakeFreeCharacter(gCharacterMgr)) Yakumono(&params, map);
+    } else if (saved->mMapState.mUnk_0018[entryIndex].mKind == 6) {
         MapObjectSpawnParams params;
-        params.mObjectId = saved->mCharacters[entryIndex].mCharacterId;
-        params.mPosition.x = saved->mCharacters[entryIndex].mPosition.x;
-        params.mPosition.y = saved->mCharacters[entryIndex].mPosition.y;
-        params.mPosition.z = saved->mCharacters[entryIndex].mPosition.z;
+        params.mObjectId = saved->mMapState.mUnk_0018[entryIndex].mCharacterId;
+        params.mPosition.x = saved->mMapState.mUnk_0018[entryIndex].mPosition.x;
+        params.mPosition.y = saved->mMapState.mUnk_0018[entryIndex].mPosition.y;
+        params.mPosition.z = saved->mMapState.mUnk_0018[entryIndex].mPosition.z;
         params.mSpawnMapId = 0;
         params.mSpawnId = -1;
-        character = (Unk02003260A *) new (TakeFreeCharacter(gCharacterMgr)) Item(&params, map, NULL);
+        character = new (TakeFreeCharacter(gCharacterMgr)) Item(&params, map, NULL);
     }
     RestoreCharacter(saved, entryIndex, character);
     return character;
 }
 
-void RestoreMapCharacters(MapSpawnMgr *mgr, Unk020519ccB *saved, Map *map) {
+void RestoreMapCharacters(MapSpawnMgr *mgr, SaveData *saved, Map *map) {
     u32 i;
     s32 j;
     s32 spawnId;
-    Unk02003260A *character;
+    Character *character;
     MapSpawnSlot *slot;
-    Unk02003260A *noCharacter = NULL;
-    for (i = 0; i < saved->mCharacterCount; i++) {
-        spawnId = saved->mCharacters[i].mSpawnId;
+    Character *noCharacter = NULL;
+    for (i = 0; i < saved->mMapState.mUnk_0014; i++) {
+        spawnId = saved->mMapState.mUnk_0018[i].mSpawnId;
         if (spawnId == -1) {
             CreateSavedCharacter(mgr, saved, i, map, -1);
         } else if (spawnId < SPAWN_ID_CHARACTER_BASE) {
@@ -490,9 +489,7 @@ void RestoreMapCharacters(MapSpawnMgr *mgr, Unk020519ccB *saved, Map *map) {
                 slot = &mgr->mObjectSlots[spawnId];
                 character = IsCharacterHandleValid(&slot->mCharacter) != 0 ? slot->mCharacter.mCharacter : noCharacter;
                 if (character != NULL) {
-                    if (character != NULL) {
-                        character->vfunc_04();
-                    }
+                    delete character;
                 }
                 UpdateObjectSpawnSlot(&mgr->mObjectSlots[spawnId], mgr, &mgr->mObjectSpawns[spawnId], map, 1);
                 RestoreSlotCharacter(&mgr->mObjectSlots[spawnId], saved, i, map);
@@ -506,9 +503,7 @@ void RestoreMapCharacters(MapSpawnMgr *mgr, Unk020519ccB *saved, Map *map) {
                     character =
                         IsCharacterHandleValid(&slot->mCharacter) != 0 ? slot->mCharacter.mCharacter : noCharacter;
                     if (character != NULL) {
-                        if (character != NULL) {
-                            character->vfunc_04();
-                        }
+                        delete character;
                     }
                     UpdateCharacterSpawnSlot(&mgr->mCharacterSlots[j], mgr, map, 0, 1);
                     RestoreSlotCharacter(&mgr->mCharacterSlots[j], saved, i, map);
@@ -584,13 +579,13 @@ s32 EnableObjectSpawnSlot(MapSpawnMgr *mgr, u32 slotIndex) {
     return -1;
 }
 
-s32 FindSpawnId(MapSpawnMgr *mgr, Unk02003260A *character) {
+s32 FindSpawnId(MapSpawnMgr *mgr, Character *character) {
     u32 i;
     s32 j;
-    Unk02003260A *noCharacter = NULL;
+    Character *noCharacter = NULL;
     for (i = 0; i < mgr->mUsedObjectSlotCount; i++) {
         MapSpawnSlot *objectSlot = &mgr->mObjectSlots[i];
-        Unk02003260A *held =
+        Character *held =
             IsCharacterHandleValid(&objectSlot->mCharacter) != 0 ? objectSlot->mCharacter.mCharacter : noCharacter;
         if (character == held) {
             return i;
@@ -598,9 +593,8 @@ s32 FindSpawnId(MapSpawnMgr *mgr, Unk02003260A *character) {
     }
     for (j = 0; j < mgr->mCharacterSlotCount; j++) {
         MapSpawnSlot *characterSlot = &mgr->mCharacterSlots[j];
-        Unk02003260A *held = IsCharacterHandleValid(&characterSlot->mCharacter) != 0
-                                 ? characterSlot->mCharacter.mCharacter
-                                 : noCharacter;
+        Character *held = IsCharacterHandleValid(&characterSlot->mCharacter) != 0 ? characterSlot->mCharacter.mCharacter
+                                                                                  : noCharacter;
         if (character == held) {
             MapSpawnSlot *found = &mgr->mCharacterSlots[j];
             PlayerSpawn *playerSpawn = mgr->mCharacterSlots[j].mPlayerSpawn;
@@ -617,8 +611,8 @@ s32 FindSpawnId(MapSpawnMgr *mgr, Unk02003260A *character) {
     return -1;
 }
 
-Unk02003260A *GetSpawnedCharacter(MapSpawnMgr *mgr, s32 spawnId) {
-    Unk02003260A *character;
+Character *GetSpawnedCharacter(MapSpawnMgr *mgr, s32 spawnId) {
+    Character *character;
     s32 i;
     s32 count;
     if (spawnId < 0) {
@@ -646,7 +640,7 @@ Unk02003260A *GetSpawnedCharacter(MapSpawnMgr *mgr, s32 spawnId) {
     return character;
 }
 
-void SetSpawnSlotCharacter(MapSpawnMgr *mgr, Unk02003260A *character, s32 spawnId) {
+void SetSpawnSlotCharacter(MapSpawnMgr *mgr, Character *character, s32 spawnId) {
     s32 i;
     if (spawnId >= 0) {
         if (spawnId < SPAWN_ID_CHARACTER_BASE) {
@@ -723,7 +717,7 @@ s32 GetSpawnTalkMessageId(MapSpawnMgr *mgr, s32 spawnId) {
     return messageId;
 }
 
-s32 GetCharacterTalkMessageId(MapSpawnMgr *mgr, Unk02003260A *character) {
+s32 GetCharacterTalkMessageId(MapSpawnMgr *mgr, Character *character) {
     return GetSpawnTalkMessageId(mgr, FindSpawnId(mgr, character));
 }
 
@@ -746,12 +740,12 @@ s32 GetSpawnTalkScriptId(MapSpawnMgr *mgr, s32 spawnId) {
     return scriptId;
 }
 
-s32 GetCharacterTalkScriptId(MapSpawnMgr *mgr, Unk02003260A *character) {
+s32 GetCharacterTalkScriptId(MapSpawnMgr *mgr, Character *character) {
     return GetSpawnTalkScriptId(mgr, FindSpawnId(mgr, character));
 }
 
 // Marks the slot so a gene list spawn draws a new Pokemon, and counts the capture for the gene conditions
-void SetSpawnCaptured(MapSpawnMgr *mgr, Unk02003260A *character, s32 spawnId) {
+void SetSpawnCaptured(MapSpawnMgr *mgr, Character *character, s32 spawnId) {
     s32 geneRow = 0;
     if (spawnId >= 0) {
         if (spawnId < SPAWN_ID_CHARACTER_BASE) {

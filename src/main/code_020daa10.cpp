@@ -5,14 +5,14 @@
 #pragma optimize_for_size off
 #pragma exceptions on
 
-extern "C" void __cxa_vec_cleanup(u8 *array, u32 count, u32 size, void (*destructor)(void *)) {
+extern "C" void __cxa_vec_cleanup(void *array, u32 count, u32 size, void (*destructor)(void *)) {
     u8 *element;
 
     if (destructor == NULL) {
         return;
     }
     try {
-        element = array + count * size;
+        element = (u8 *) array + count * size;
         for (; count != 0; count--) {
             element -= size;
             destructor(element);

@@ -35,7 +35,7 @@ struct PolygonEffectMgr {
     /* 0f64 */ void *mRedPaletteData;
     /* 0f68 */ u32 mWhitePlttAddress;
     /* 0f6c */ u32 mRedPlttAddress;
-    /* 0f70 */ u8 mFlashVram[0x18];
+    /* 0f70 */ TextureVram mFlashVram[2];
 };
 
 void SetCurveBeamStart(PolygonEffectRef *ref, Vec3 *start);

@@ -18,11 +18,11 @@
 #pragma thumb on
 
 void SetupTrialMap(Trial *trial) {
-    TrialMapParams params;
+    MapCreateParams params;
     TrialSpawnPick picks[32];
     TrialSpawnPick secondPicks[32];
     TrialCommand *command;
-    Unk02003260A *character;
+    Pokemon *character;
     TrialCommand *next;
     Unk02001af4 *input;
     InputMgr *inputMgr;
@@ -39,32 +39,32 @@ void SetupTrialMap(Trial *trial) {
         trial->mCharacters[i].mPinned = FALSE;
     }
 
-    params.mUnk_000 = 2;
-    params.mUnk_008 = 2;
-    params.mUnk_00c[0] = 0;
-    params.mUnk_00c[1] = 0;
-    params.mUnk_00c[2] = 0;
-    params.mUnk_00c[3] = 0;
+    params.mMapId = 2;
+    params.mUpdateMode = 2;
+    params.mReusesLoadedMap = 0;
+    params.mIsFreeMode = 0;
+    params.mUnk_0e = 0;
+    params.mIsCompe = 0;
     params.mTime = 60;
-    params.mUnk_014 = trial->mPlayerIndex;
+    params.mPlayerIndex = trial->mPlayerIndex;
     params.mSpawnCount = 0;
     params.mSecondSpawnCount = 0;
-    params.mUnk_020[1] = 0;
-    params.mUnk_020[2] = 0;
-    params.mUnk_020[3] = 0;
-    params.mUnk_020[4] = 0;
-    params.mUnk_020[5] = 0;
-    params.mUnk_020[6] = 0;
-    params.mUnk_020[7] = 0;
-    params.mUnk_020[8] = 0;
-    params.mUnk_020[9] = 0;
-    params.mUnk_020[10] = 0;
-    params.mUnk_020[11] = 1;
-    params.mUnk_020[13] = trial->mKeepsStats;
-    params.mUnk_018 = 0;
-    params.mUnk_020[12] = 0;
+    params.mTimeCountsUp = 0;
+    params.mTimePenaltyEnabled = 0;
+    params.mScoringEnabled = 0;
+    params.mNeedsAllAtOnce = 0;
+    params.mIcon18Allowed = 0;
+    params.mIcon19Allowed = 0;
+    params.mStartsGrayTinted = 0;
+    params.mStartsDarkTinted = 0;
+    params.mAddsTargetsToLineup = 0;
+    params.mExperienceEnabled = 0;
+    params.mEndCheckDisabled = 1;
+    params.mCountsLoopStat = trial->mKeepsStats;
+    params.mClearMessageId = 0;
+    params.mIsReleaseMap = 0;
     if (trial->mTrialId == 20 || trial->mTrialId == 21 || trial->mTrialId == 23) {
-        params.mUnk_020[10] = 1;
+        params.mExperienceEnabled = 1;
     }
     func_02070884(data_020f4724, gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[trial->mPlayerIndex]].mHp);
     func_02070878(data_020f4724, gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[trial->mPlayerIndex]].mHp);
@@ -76,7 +76,7 @@ void SetupTrialMap(Trial *trial) {
         // runs the set-up commands up to the start command, then creates the map
         switch (command->mKind) {
             case 1:
-                params.mUnk_000 = command->mArg1;
+                params.mMapId = command->mArg1;
                 command++;
                 break;
 
@@ -121,16 +121,16 @@ void SetupTrialMap(Trial *trial) {
                     trial->mUseTimer = TRUE;
                     trial->mUnk_2ec = TRUE;
                     params.mTime = command->mArg1 * 60;
-                    params.mUnk_020[1] = 1;
+                    params.mTimeCountsUp = 1;
                 }
                 command++;
                 break;
 
             case 27:
                 if (command->mVariant == 16) {
-                    params.mUnk_020[3] = 1;
+                    params.mScoringEnabled = 1;
                 } else {
-                    params.mUnk_020[3] = 0;
+                    params.mScoringEnabled = 0;
                 }
                 command++;
                 break;
@@ -163,10 +163,10 @@ void SetupTrialMap(Trial *trial) {
 
             case 16:
                 if (command->mVariant == 16) {
-                    params.mUnk_020[6] = 1;
+                    params.mIcon19Allowed = 1;
                     trial->mUnk_2ee = TRUE;
                 } else if (command->mVariant == 17) {
-                    params.mUnk_020[6] = 0;
+                    params.mIcon19Allowed = 0;
                     trial->mUnk_2ee = FALSE;
                 }
                 command++;
@@ -178,14 +178,14 @@ void SetupTrialMap(Trial *trial) {
                     for (j = 0; j < pickCount; j++) {
                         if (params.mSpawnCount < 8) {
                             params.mSpawns[params.mSpawnCount].mSpecies = picks[j].mSpecies;
-                            params.mSpawns[params.mSpawnCount].mUnk_18 = picks[j].mUnk_04;
-                            params.mSpawns[params.mSpawnCount].mUnk_1a = picks[j].mUnk_08 * 60;
-                            params.mSpawns[params.mSpawnCount].mUnk_04 = 0;
+                            params.mSpawns[params.mSpawnCount].mScore = picks[j].mUnk_04;
+                            params.mSpawns[params.mSpawnCount].mTimeBonus = picks[j].mUnk_08 * 60;
+                            params.mSpawns[params.mSpawnCount].mPokemonFlags = 0;
                             params.mSpawns[params.mSpawnCount].mPosX = RandomSigned(&trial->mRandom, 96) << 9;
                             params.mSpawns[params.mSpawnCount].mPosY = 0;
                             params.mSpawns[params.mSpawnCount].mPosZ = RandomSigned(&trial->mRandom, 64) << 9;
-                            params.mSpawns[params.mSpawnCount].mUnk_14 = 0x3244;
-                            params.mSpawns[params.mSpawnCount].mUnk_1c = 0;
+                            params.mSpawns[params.mSpawnCount].mHeading = 0x3244;
+                            params.mSpawns[params.mSpawnCount].mStaysCounted = 0;
                             params.mSpawnCount++;
                         }
                     }
@@ -214,7 +214,7 @@ void SetupTrialMap(Trial *trial) {
                             params.mSecondSpawns[params.mSecondSpawnCount].mSpecies = secondPicks[j].mSpecies;
                             params.mSecondSpawns[params.mSecondSpawnCount].mIsPartner =
                                 (command->mArg1 == PARTNER_SPECIES_ID) ? (1) : (0);
-                            params.mSecondSpawns[params.mSecondSpawnCount].mUnk_06 = -1;
+                            params.mSecondSpawns[params.mSecondSpawnCount].mMemberIndex = -1;
                             params.mSecondSpawnCount++;
                         }
                     }
@@ -239,9 +239,9 @@ void SetupTrialMap(Trial *trial) {
 
             case 17:
                 if (command->mVariant == 16) {
-                    params.mUnk_020[5] = 1;
+                    params.mIcon18Allowed = 1;
                 } else if (command->mVariant == 17) {
-                    params.mUnk_020[5] = 0;
+                    params.mIcon18Allowed = 0;
                 }
                 command++;
                 break;
@@ -252,9 +252,9 @@ void SetupTrialMap(Trial *trial) {
                         lineParam = command->mArg1;
                     }
                 } else if (command->mVariant == 74) {
-                    params.mUnk_020[4] = 1;
+                    params.mNeedsAllAtOnce = 1;
                 } else if (command->mVariant == 75) {
-                    params.mUnk_020[4] = 0;
+                    params.mNeedsAllAtOnce = 0;
                 } else if (command->mVariant == 71) {
                     func_0207082c(data_020f4724, command->mArg1);
                     func_02070820(data_020f4724, command->mArg2);
@@ -266,9 +266,9 @@ void SetupTrialMap(Trial *trial) {
 
             case 26:
                 if (command->mVariant == 53) {
-                    params.mUnk_020[2] = 0;
+                    params.mTimePenaltyEnabled = 0;
                 } else if (command->mArg1 == 52) {
-                    params.mUnk_020[2] = 1;
+                    params.mTimePenaltyEnabled = 1;
                 }
                 command++;
                 break;
@@ -306,22 +306,22 @@ void SetupTrialMap(Trial *trial) {
     if (trial->mStartTime != -1) {
         params.mTime = trial->mStartTime;
     }
-    trial->mMap = (UnkStruct_0204774c *) LoadCaptureMap(gMapMgr, (MapCreateParams *) &params);
-    trial->mMap->func_v46(lineParam);
+    trial->mMap = LoadCaptureMap(gMapMgr, &params);
+    trial->mMap->SetLineLengthLimit(lineParam);
     trial->mCharacterCount = params.mSpawnCount;
     j = 0;
-    character = *trial->mMap->func_v10();
+    character = trial->mMap->GetPokemonList()->mFirst;
     while (character != NULL) {
         k = trial->mCharacterCount - j - 1;
         SetCharacterHandle(&trial->mCharacters[k].mRef, character);
         trial->mCharacters[k].mLeaving = FALSE;
         if (trial->mCharacters[k].mPinned != 0) {
             SetWaitControl(gCharacterMgr, character);
-            trial->mCharacters[k].mPinX = character->vfunc_130()->x;
-            trial->mCharacters[k].mPinZ = character->vfunc_130()->z;
+            trial->mCharacters[k].mPinX = character->vfunc_08()->x;
+            trial->mCharacters[k].mPinZ = character->vfunc_08()->z;
         }
         j++;
-        character = character->mUnk_490B;
+        character = character->mNext;
     }
 
     trial->mUnk_2f5 = TRUE;

@@ -7,7 +7,7 @@
 #pragma thumb on
 
 // takes a free thread, gives it the owner and script and moves it to the running list
-ScriptThread *StartScriptThread(ScriptMgr *mgr, s32 scriptId, Unk02003260A *owner, u32 runByMgr) {
+ScriptThread *StartScriptThread(ScriptMgr *mgr, s32 scriptId, Character *owner, u32 runByMgr) {
     ScriptThread *thread = (ScriptThread *) RemoveLastListNode(mgr, &mgr->mFreeThreads);
     if (thread != NULL) {
         SetCharacterHandle(&thread->mOwner, owner);

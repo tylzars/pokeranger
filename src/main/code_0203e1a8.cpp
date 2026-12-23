@@ -15,10 +15,10 @@ void Pokemon::UpdateCurrentState() {
     mCharacterVelocity.x = mCharacterVelocity.y = mCharacterVelocity.z = 0;
     if (mCharacterFlags & 0x10) {
         if (mKind == 0 && (mCharacterFlags & 3) == 0) {
-            UpdateCharacterInView((Character *) this);
+            UpdateCharacterInView(this);
             return;
         }
-        UpdateCharacterTintAndEffects((UnkStruct_02007bc4 *) this);
+        UpdateCharacterTintAndEffects(this);
         if (mOrbitEffectCount != 0) {
             SpawnOrbitEffects();
         }

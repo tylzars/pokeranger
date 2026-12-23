@@ -156,13 +156,13 @@ void Billboard::Draw() {
         WriteBillboardTranslation(-16, 16, 0);
         WriteBillboardScale(mScale.x, mScale.y, mScale.z);
         reg_G3_BEGIN_VTXS = 1;
-        reg_G3_TEXCOORD = (u16) nearS | ((u16) topT << 16);
+        reg_G3_TEXCOORD = PACK_HALFWORDS(nearS, topT);
         reg_G3_VTX_10 = 0;
-        reg_G3_TEXCOORD = (u16) nearS | ((u16) bottomT << 16);
+        reg_G3_TEXCOORD = PACK_HALFWORDS(nearS, bottomT);
         reg_G3_VTX_XY = (u16) bottomY << 16;
-        reg_G3_TEXCOORD = (u16) farS | ((u16) bottomT << 16);
-        reg_G3_VTX_XY = (u16) quadWidth | ((u16) bottomY << 16);
-        reg_G3_TEXCOORD = (u16) farS | ((u16) topT << 16);
+        reg_G3_TEXCOORD = PACK_HALFWORDS(farS, bottomT);
+        reg_G3_VTX_XY = PACK_HALFWORDS(quadWidth, bottomY);
+        reg_G3_TEXCOORD = PACK_HALFWORDS(farS, topT);
         reg_G3_VTX_XY = (u16) quadWidth;
         reg_G3_END_VTXS = 0;
         reg_G3_MTX_POP = 1;

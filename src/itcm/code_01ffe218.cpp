@@ -4,11 +4,11 @@
 #pragma thumb off
 
 // Retries with a smaller radius until the overlapped sides leave a way to push out.
-extern "C" s32 GetProbePushSides(MapColl *probe, s32 *pos, s32 *bounds, s32 *cell) {
-    s32 sides = GetWallOverlapSides(probe, pos, bounds, cell, probe->mRadius);
+extern "C" s32 GetProbePushSides(MapColl &probe, s32 *pos, s32 *bounds, s32 *cell) {
+    s32 sides = GetWallOverlapSides(probe, pos, bounds, cell, probe.mRadius);
     if (sides != 0) {
         s32 count = 0;
-        s32 radius = probe->mRadius;
+        s32 radius = probe.mRadius;
         do {
             if (sides & WALL_SIDE_POS_Z) {
                 if (sides & WALL_SIDE_NEG_Z) {

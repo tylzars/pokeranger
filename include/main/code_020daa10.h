@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-extern "C" void __cxa_vec_cleanup(u8 *a, u32 b, u32 c, void (*d)(void *));
+extern "C" void __cxa_vec_cleanup(void *a, u32 b, u32 c, void (*d)(void *));

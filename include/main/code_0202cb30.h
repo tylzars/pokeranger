@@ -10,7 +10,7 @@ void SetPokemonSpecies(Pokemon *pokemon, s32 species);
 void DrawPokemon(Pokemon *pokemon);
 void DrawPokemonTrailImage(Pokemon *pokemon, s32 framesAgo, s32 alpha);
 
-struct Unk02003260A;
+class Character;
 class Map;
 struct PokemonSpawnParams;
 

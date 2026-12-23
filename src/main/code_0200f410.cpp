@@ -169,22 +169,22 @@ struct Unk0200fe80A {
     Vec3 m;
 };
 
-static inline void RemoveCharacterFromList(Unk02003260A *character) {
-    if (character->mUnk_480 != NULL) {
-        if (character->mUnk_488 != NULL) {
-            character->mUnk_488->mNextCharacter = character->mNextCharacter;
+static inline void RemoveCharacterFromList(Player *character) {
+    if (character->mListHead != NULL) {
+        if (character->mPrevCharacter != NULL) {
+            character->mPrevCharacter->mNextCharacter = character->mNextCharacter;
         }
         if (character->mNextCharacter != NULL) {
-            character->mNextCharacter->mUnk_488 = character->mUnk_488;
+            character->mNextCharacter->mPrevCharacter = character->mPrevCharacter;
         }
-        if (character->mUnk_480->mCharacter == character) {
-            character->mUnk_480->mCharacter = character->mNextCharacter;
+        if (character->mListHead->mFirst == character) {
+            character->mListHead->mFirst = character->mNextCharacter;
         }
-        character->mUnk_480 = NULL;
+        character->mListHead = NULL;
     }
 }
 
-void SetCharacterHeading(Unk02003260A *character, s32 heading) {
+void SetCharacterHeading(Player *character, s32 heading) {
     character->mCharacterHeading = heading;
     if (character->mCharacterFlags & 0x800) {
         character->mAnimator.mAngle = heading;
@@ -192,18 +192,18 @@ void SetCharacterHeading(Unk02003260A *character, s32 heading) {
     }
 }
 
-void UnkStruct_02007bc4::SetRideHeading(s32 heading) {
+void Player::SetRideHeading(s32 heading) {
     if (mCharacterFlags & 0x800) {
         mRideAnimator.mAngle = heading;
         mRideAnimator.mIsDirectionSet = 0;
     }
 }
 
-s32 func_02014038(UnkStruct_02007bc4 *a) {
+s32 func_02014038(Player *a) {
     MapParams *record;
     s32 isBlocked;
-    if (a->mMap != NULL) {
-        record = a->mMap->mParams;
+    if (a->mUnk_00 != NULL) {
+        record = a->mUnk_00->mParams;
         if (record != NULL) {
             isBlocked = record->mPlayerActionsDisabled != 0;
         } else {
@@ -218,11 +218,11 @@ s32 func_02014038(UnkStruct_02007bc4 *a) {
     return gPlayerStateFlags[state].mFlags[0];
 }
 
-s32 func_02013fdc(UnkStruct_02007bc4 *a) {
+s32 func_02013fdc(Player *a) {
     MapParams *record;
     s32 isBlocked;
-    if (a->mMap != NULL) {
-        record = a->mMap->mParams;
+    if (a->mUnk_00 != NULL) {
+        record = a->mUnk_00->mParams;
         if (record != NULL) {
             isBlocked = record->mPlayerActionsDisabled != 0;
         } else {
@@ -237,10 +237,10 @@ s32 func_02013fdc(UnkStruct_02007bc4 *a) {
     return gPlayerStateFlags[state].mFlags[1];
 }
 
-s32 func_02013f80(UnkStruct_02007bc4 *character) {
+s32 func_02013f80(Player *character) {
     MapParams *record;
-    if (character->mMap != NULL) {
-        record = character->mMap->mParams;
+    if (character->mUnk_00 != NULL) {
+        record = character->mUnk_00->mParams;
         if ((record != NULL ? record->mPlayerActionsDisabled != 0 : 0) != 0) {
             return 0;
         }
@@ -250,15 +250,15 @@ s32 func_02013f80(UnkStruct_02007bc4 *character) {
     return gPlayerStateFlags[state].mFlags[15];
 }
 
-BOOL func_02013f6c(UnkStruct_02007bc4 *character) {
+BOOL func_02013f6c(Player *character) {
     return (character->mCollisionBits & 0x80) != 0;
 }
 
-s32 UnkStruct_02007bc4::GetOccasionalMotion(s32 motion) {
+s32 Player::GetOccasionalMotion(s32 motion) {
     return gPlayerMotions[motion].mOccasionalMotion;
 }
 
-BOOL UnkStruct_02007bc4::IsOccasionalMotionAllowed() {
+BOOL Player::IsOccasionalMotionAllowed() {
     s32 nextMotion;
     if (mControl != NULL) {
         return FALSE;
@@ -276,20 +276,20 @@ BOOL UnkStruct_02007bc4::IsOccasionalMotionAllowed() {
     return mObjDescs[nextMotion] != 0;
 }
 
-void UnkStruct_02007bc4::SetupBodyRadius() {
-    mUnk_3e8 = mUnk_550->mUnk_0f[0] << 9;
+void Player::SetupBodyRadius() {
+    mBodyRadius = mCharacterData->mUnk_0f[0] << 9;
 }
 
-void UnkStruct_02007bc4::SetupProbeRadius() {
-    s32 radius = mUnk_550->mUnk_0f[1] << 9;
-    mProbe.mUnroundedRadius = radius;
-    mProbe.mRadius = AdjustProbeRadius(&mProbe, radius);
+void Player::SetupProbeRadius() {
+    s32 radius = mCharacterData->mUnk_0f[1] << 9;
+    MapColl::mUnroundedRadius = radius;
+    mRadius = AdjustProbeRadius(*this, radius);
 }
 
-void UnkStruct_02007bc4::SetupMoveParams() {
+void Player::SetupMoveParams() {
     s32 rideKind = mRideKind;
     s32 radius;
-    mProbe.mCollisionMask.mCollision = 6;
+    mCollisionMask.mCollision = 6;
     if (rideKind == 1) {
         mBaseTurnPerFrame = (mPlayerParams->mDodoTurnDegrees * 0x6488 / 0x168) / 0x3c;
         mSpeedEaseLimit = (mPlayerParams->mDodoSpeedEaseLimit << 9) / 0x3c;
@@ -299,11 +299,11 @@ void UnkStruct_02007bc4::SetupMoveParams() {
         mRunAccel = (mPlayerParams->mDodoRunAccel << 9) / 0xe10;
         mRunDecel = (mPlayerParams->mDodoRunDecel << 9) / 0xe10;
         mRunSpeedMax = (mPlayerParams->mDodoRunSpeedMax << 9) / 0x3c;
-        mProbe.mCollisionMask.mTerrain = 4;
+        mCollisionMask.mTerrain = 4;
         radius = mPlayerParams->mDodoProbeRadius << 9;
-        mProbe.mUnroundedRadius = radius;
-        mProbe.mRadius = AdjustProbeRadius(&mProbe, radius);
-        mUnk_3e8 = mPlayerParams->mDodoBodyRadius << 9;
+        MapColl::mUnroundedRadius = radius;
+        mRadius = AdjustProbeRadius(*this, radius);
+        mBodyRadius = mPlayerParams->mDodoBodyRadius << 9;
     } else if (rideKind == 2) {
         mBaseTurnPerFrame = (mPlayerParams->mDodorioTurnDegrees * 0x6488 / 0x168) / 0x3c;
         mSpeedEaseLimit = (mPlayerParams->mDodorioSpeedEaseLimit << 9) / 0x3c;
@@ -313,11 +313,11 @@ void UnkStruct_02007bc4::SetupMoveParams() {
         mRunAccel = (mPlayerParams->mDodorioRunAccel << 9) / 0xe10;
         mRunDecel = (mPlayerParams->mDodorioRunDecel << 9) / 0xe10;
         mRunSpeedMax = (mPlayerParams->mDodorioRunSpeedMax << 9) / 0x3c;
-        mProbe.mCollisionMask.mTerrain = 4;
+        mCollisionMask.mTerrain = 4;
         radius = mPlayerParams->mDodorioProbeRadius << 9;
-        mProbe.mUnroundedRadius = radius;
-        mProbe.mRadius = AdjustProbeRadius(&mProbe, radius);
-        mUnk_3e8 = mPlayerParams->mDodorioBodyRadius << 9;
+        MapColl::mUnroundedRadius = radius;
+        mRadius = AdjustProbeRadius(*this, radius);
+        mBodyRadius = mPlayerParams->mDodorioBodyRadius << 9;
     } else if (rideKind == 3) {
         mBaseTurnPerFrame = (mPlayerParams->mLaplaceTurnDegrees * 0x6488 / 0x168) / 0x3c;
         mSpeedEaseLimit = (mPlayerParams->mLaplaceSpeedEaseLimit << 9) / 0x3c;
@@ -327,11 +327,11 @@ void UnkStruct_02007bc4::SetupMoveParams() {
         mRunAccel = (mPlayerParams->mLaplaceRunAccel << 9) / 0xe10;
         mRunDecel = (mPlayerParams->mLaplaceRunDecel << 9) / 0xe10;
         mRunSpeedMax = (mPlayerParams->mLaplaceRunSpeedMax << 9) / 0x3c;
-        mProbe.mCollisionMask.mTerrain = -21;
+        mCollisionMask.mTerrain = -21;
         radius = mPlayerParams->mLaplaceProbeRadius << 9;
-        mProbe.mUnroundedRadius = radius;
-        mProbe.mRadius = AdjustProbeRadius(&mProbe, radius);
-        mUnk_3e8 = mPlayerParams->mLaplaceBodyRadius << 9;
+        MapColl::mUnroundedRadius = radius;
+        mRadius = AdjustProbeRadius(*this, radius);
+        mBodyRadius = mPlayerParams->mLaplaceBodyRadius << 9;
     } else if (rideKind == 4) {
         mBaseTurnPerFrame = 0xd6;
         mSpeedEaseLimit = (mPlayerParams->mRide4SpeedEaseLimit << 9) / 0x3c;
@@ -341,11 +341,11 @@ void UnkStruct_02007bc4::SetupMoveParams() {
         mRunAccel = (mPlayerParams->mRide4RunAccel << 9) / 0xe10;
         mRunDecel = (mPlayerParams->mRide4RunDecel << 9) / 0xe10;
         mRunSpeedMax = (mPlayerParams->mRide4RunSpeedMax << 9) / 0x3c;
-        mProbe.mCollisionMask.mTerrain = 4;
+        mCollisionMask.mTerrain = 4;
         radius = mPlayerParams->mRide4ProbeRadius << 9;
-        mProbe.mUnroundedRadius = radius;
-        mProbe.mRadius = AdjustProbeRadius(&mProbe, radius);
-        mUnk_3e8 = mPlayerParams->mRide4BodyRadius << 9;
+        MapColl::mUnroundedRadius = radius;
+        mRadius = AdjustProbeRadius(*this, radius);
+        mBodyRadius = mPlayerParams->mRide4BodyRadius << 9;
     } else {
         mBaseTurnPerFrame = (mPlayerParams->mTurnDegrees * 0x6488 / 0x168) / 0x3c;
         mSpeedEaseLimit = (mPlayerParams->mSpeedEaseLimit << 9) / 0x3c;
@@ -355,12 +355,12 @@ void UnkStruct_02007bc4::SetupMoveParams() {
         mRunAccel = (mPlayerParams->mRunAccel << 9) / 0xe10;
         mRunDecel = (mPlayerParams->mRunDecel << 9) / 0xe10;
         mRunSpeedMax = (mPlayerParams->mRunSpeedMax << 9) / 0x3c;
-        mProbe.mCollisionMask.mTerrain = 4;
+        mCollisionMask.mTerrain = 4;
         SetupProbeRadius();
         SetupBodyRadius();
     }
     mTurnPerFrame = mBaseTurnPerFrame;
-    if (mKind == 2 && vfunc_18c() != 0xff && mPlayerIdOrData != NULL) {
+    if (mKind == 2 && GetMemberIndex() != 0xff && mPlayerIdOrData != NULL) {
         mWalkSpeedMax = (mPlayerIdOrData->mWalkSpeedMax << 9) / 0x3c;
         mRunSpeedMax = mWalkSpeedMax << 1;
     }
@@ -381,21 +381,29 @@ inline PlayerPad::~PlayerPad() {}
 
 #pragma thumb on
 
-inline Unk02012ef4E::Unk02012ef4E() {
-    InitShadow((Shadow *) this, 0);
+inline Shadow::Shadow(s32 a) {
+    InitShadow(this, a);
+}
+
+static inline s32 func_02012ef4_inline(Map *map) {
+    s32 h = 0;
+    MapParams *n = map->mParams;
+    if (n != NULL && n->mUseRide4 != 0) {
+        h = 1;
+    }
+    return h;
 }
 
 Player::Player(Unk02003260D *spawn, Map *map)
-    : Character(map), mListHead(NULL), mNextCharacter(NULL), mPrevCharacter(NULL), mUnk_54c(0), mUnk_600(1),
-      mUnk_601(0), mUnk_604(0), mUnk_608(0), mUnk_60c(0), mUnk_60d(0), mUnk_60e(0), mUnk_610(0), mUnk_612(0),
-      mUnk_613(0), mUnk_614(0), mUnk_615(0), mUnk_616(0), mUnk_617(0), mUnk_618(0), mNoHitTimer(0), mUnk_67c(0),
+    : Character(map), mListHead(NULL), mNextCharacter(NULL), mPrevCharacter(NULL), mShadow(0), mStateFgmId(0), mTerrainEnabled(1),
+      mHitAreaEnabled(0), mCollisionBits(0), mUpdateFrames(0), mUnk_60c(0), mSpawnedOnLadder(0), mUpdateHeld(0), mUpdateHoldTimer(0), mHit(0),
+      mUnk_613(0), mToonShaded(0), mInvincible(0), mInvincibleTimerPaused(0), mHitDisabled(0), mInvincibleTimer(0), mNoHitTimer(0), mMotion(0),
       mUnk_680(0), mUnk_684(0), mUnk_688(0) {
-    UnkStruct_02007bc4 *a = (UnkStruct_02007bc4 *) this;
+    Player *a = this;
     Vec3 v;
     s32 characterIndex;
     s32 rideKind;
     s32 i;
-    s32 h;
     u32 d;
     u32 k;
     a->mExtraBillboard = NULL;
@@ -410,26 +418,26 @@ Player::Player(Unk02003260D *spawn, Map *map)
     a->mUnk_7e8.mUnk_04 = 0;
     a->mCameraLookAtSet = 0;
     if (map != NULL) {
-        CharacterHandle *g = (CharacterHandle *) &map->mCharacterList;
-        if (a->mUnk_480 != NULL) {
-            if (a->mUnk_488 != NULL) {
-                a->mUnk_488->mNextCharacter = a->mNextCharacter;
+        Unk020519ccK *g = &map->mCharacterList;
+        if (a->mListHead != NULL) {
+            if (a->mPrevCharacter != NULL) {
+                a->mPrevCharacter->mNextCharacter = a->mNextCharacter;
             }
             if (a->mNextCharacter != NULL) {
-                a->mNextCharacter->mUnk_488 = a->mUnk_488;
+                a->mNextCharacter->mPrevCharacter = a->mPrevCharacter;
             }
-            if (a->mUnk_480->mCharacter == a) {
-                a->mUnk_480->mCharacter = a->mNextCharacter;
+            if (a->mListHead->mFirst == a) {
+                a->mListHead->mFirst = a->mNextCharacter;
             }
-            a->mUnk_480 = NULL;
+            a->mListHead = NULL;
         }
-        a->mNextCharacter = g->mCharacter;
-        a->mUnk_488 = NULL;
-        if (g->mCharacter != NULL) {
-            g->mCharacter->mUnk_488 = a;
+        a->mNextCharacter = g->mFirst;
+        a->mPrevCharacter = NULL;
+        if (g->mFirst != NULL) {
+            g->mFirst->mPrevCharacter = a;
         }
-        g->mCharacter = a;
-        a->mUnk_480 = g;
+        g->mFirst = a;
+        a->mListHead = g;
     }
     if (spawn != NULL) {
         a->mPlayerParams = gPlayerData->mPlayerParams;
@@ -447,28 +455,18 @@ Player::Player(Unk02003260D *spawn, Map *map)
         }
         if (a->mKind == 1) {
             a->mPlayerIdOrData = *(NpcParams **) &spawn->mPlayerIdOrDataIndex;
-            h = 0;
             a->mPartyIndex = (signed char) spawn->mPlayerIndex;
             *(u8 *) &a->mCharacterId = 0;
-            MapParams *n;
-            if (map == NULL) {
-                goto else_h;
-            }
-            n = map->mParams;
-            if (n != NULL && n->mUseRide4 != 0) {
-                h = 1;
-            }
-            if (h != 0) {
+            if (map != NULL && func_02012ef4_inline(map)) {
                 a->SetupRide(4, FALSE);
-                if (a->vfunc_24() == 0) {
+                if (a->GetPlayerKind() == 0) {
                     characterIndex = 45;
-                } else if (a->vfunc_24() == 1) {
+                } else if (a->GetPlayerKind() == 1) {
                     characterIndex = 46;
                 } else {
                     characterIndex = 45;
                 }
             } else {
-            else_h:
                 if (spawn->mRideKind == 4) {
                     ClearPartyRide(&gGameData->mParties[a->mPartyIndex]);
                 }
@@ -479,7 +477,7 @@ Player::Player(Unk02003260D *spawn, Map *map)
                     }
                 }
             }
-            a->mUnk_4a0 = spawn->mPlayerIndex;
+            a->mPlayerPad.mPlayerIndex = spawn->mPlayerIndex;
             a->mCharacterFlags |= 0x10000;
             a->mCharacterFlags |= 0x20000;
         } else if (a->mKind == 2) {
@@ -500,7 +498,7 @@ Player::Player(Unk02003260D *spawn, Map *map)
                 a->mUnk_565 = 0;
                 a->mUnk_566 = 0;
                 if (a->mPlayerIdOrData != NULL) {
-                    a->mUnk_8f = a->mPlayerIdOrData->mPaletteRow;
+                    a->mPaletteRow = a->mPlayerIdOrData->mPaletteRow;
                 }
                 a->mSpawnId = spawn->mSpawnId;
                 if (spawn->mSpawnId >= 0x1000) {
@@ -532,24 +530,24 @@ Player::Player(Unk02003260D *spawn, Map *map)
                 a->mPlayerIdOrData = NULL;
             }
         }
-        a->mUnk_550 = (CharacterTableRow *) gPlayerData->mCharacterTable + characterIndex;
-        if (a->mUnk_550->mDrawsPartsReversed != 0) {
-            a->mUnk_8c |= 4;
+        a->mCharacterData = (CharacterTableRow *) gPlayerData->mCharacterTable + characterIndex;
+        if (a->mCharacterData->mDrawsPartsReversed != 0) {
+            a->mDrawFlags |= 4;
         } else {
-            a->mUnk_8c &= ~4;
+            a->mDrawFlags &= ~4;
         }
-        if (a->mUnk_550->mDirectionModeIndex == 0) {
-            a->mUnk_404 = 1;
-        } else if (a->mUnk_550->mDirectionModeIndex == 1) {
-            a->mUnk_404 = 3;
-        } else if (a->mUnk_550->mDirectionModeIndex == 2) {
-            a->mUnk_404 = 4;
-        } else if (a->mUnk_550->mDirectionModeIndex == 3) {
-            a->mUnk_404 = 2;
-        } else if (a->mUnk_550->mDirectionModeIndex == 4) {
-            a->mUnk_404 = 2;
+        if (a->mCharacterData->mDirectionModeIndex == 0) {
+            a->mFacingMode = 1;
+        } else if (a->mCharacterData->mDirectionModeIndex == 1) {
+            a->mFacingMode = 3;
+        } else if (a->mCharacterData->mDirectionModeIndex == 2) {
+            a->mFacingMode = 4;
+        } else if (a->mCharacterData->mDirectionModeIndex == 3) {
+            a->mFacingMode = 2;
+        } else if (a->mCharacterData->mDirectionModeIndex == 4) {
+            a->mFacingMode = 2;
         }
-        const void *path = a->mUnk_550->mPath;
+        const char *path = a->mCharacterData->mPath;
         if (map != NULL && map->mMapId != 45 && map->mMapId != 100 && map->mMapId != 127 && map->mMapId != 0x102 &&
             map->mMapId != 0x103 && map->mMapId != 0x109 && map->mMapId != 37 && map->mMapId != 203) {
             if (characterIndex == 0) {
@@ -558,78 +556,78 @@ Player::Player(Unk02003260D *spawn, Map *map)
                 path = "player/heroine_noride";
             }
         }
-        LoadBillboardObjDescs(&a->mUnk_45c, this, path, gPlayerObjDescNames, 31, a->mObjDescs, 1);
+        LoadBillboardObjDescs((CachedDataFileRef *) &a->mUnk_45c, this, path, gPlayerObjDescNames, 31, a->mObjDescs, 1);
         Billboard *z = this;
         ResetBillboardAnimator(&a->mAnimator);
         a->mAnimator.mBillboard = z;
         a->mAnimator.mDataTable = a->mObjDescs;
         SetVec(&v, 0x10000, 0x10000, 0x1000);
-        a->mUnk_78 = v.x;
-        a->mUnk_7c = v.y;
-        a->mUnk_80 = v.z;
-        SetZSortPolygonAttr((ZSort *) &a->mUnk_08, 0, 0, 3, 21, 30, 0);
+        a->mScale.x = v.x;
+        a->mScale.y = v.y;
+        a->mScale.z = v.z;
+        SetZSortPolygonAttr(*a, 0, 0, 3, 21, 30, 0);
         if (rideKind != 0) {
             a->SetupRide(rideKind, FALSE);
         }
         a->mCharacterFlags |= 0x10;
-        ((Unk02012ef4B *) &a->mUnk_344)->vfunc_08(a);
-        a->mUnk_358 = 4;
+        ((Unk02012ef4B *) &(TPTarget &) *a)->vfunc_08(a);
+        a->mTouchPriority = 4;
         if (a->mKind == 1) {
-            SetTouchListed((TPTarget *) &a->mUnk_344, 0);
-            a->mUnk_350 &= ~2;
-        } else if (a->mUnk_550->mTouchShapeKind == 0) {
-            SetTouchListed((TPTarget *) &a->mUnk_344, 0);
-            a->mUnk_350 &= ~2;
-        } else if (a->mUnk_550->mTouchShapeKind == 1) {
-            SetTouchListed((TPTarget *) &a->mUnk_344, 1);
-            a->mUnk_350 |= 2;
-            d = (u32) a->mUnk_550->mTouchWidth >> 1;
-            a->mUnk_354 = 0;
-            a->mUnk_368 = d;
-        } else if (a->mUnk_550->mTouchShapeKind == 2) {
-            SetTouchListed((TPTarget *) &a->mUnk_344, 1);
-            a->mUnk_350 |= 2;
-            k = (u32) a->mUnk_550->mTouchHeight >> 1;
-            d = (u32) a->mUnk_550->mTouchWidth >> 1;
-            a->mUnk_354 = 1;
-            *(u16 *) &a->mUnk_368 = d;
-            *(u16 *) ((u8 *) a + 0x36a) = k;
+            SetTouchListed(*a, 0);
+            a->mTouchFlags &= ~2;
+        } else if (a->mCharacterData->mTouchShapeKind == 0) {
+            SetTouchListed(*a, 0);
+            a->mTouchFlags &= ~2;
+        } else if (a->mCharacterData->mTouchShapeKind == 1) {
+            SetTouchListed(*a, 1);
+            a->mTouchFlags |= 2;
+            d = (u32) a->mCharacterData->mTouchWidth >> 1;
+            a->mTouchShape = 0;
+            a->mUnk_24_w = d;
+        } else if (a->mCharacterData->mTouchShapeKind == 2) {
+            SetTouchListed(*a, 1);
+            a->mTouchFlags |= 2;
+            k = (u32) a->mCharacterData->mTouchHeight >> 1;
+            d = (u32) a->mCharacterData->mTouchWidth >> 1;
+            a->mTouchShape = 1;
+            a->mTouchExtentX = d;
+            a->mTouchExtentY = k;
         }
         a->mPushGravity = 0;
         a->mVerticalVelocity = 0;
         a->ClearVelocity();
         a->mPushVelocityX = a->mPushVelocityY = a->mPushVelocityZ = 0;
-        a->mDrawOffsetX = a->mUnk_674 = a->mDrawOffsetZ = 0;
+        a->mDrawOffsetX = a->mDrawOffsetY = a->mDrawOffsetZ = 0;
         SetCharacterHeading(a, spawn->mHeading);
         Vec3 w = spawn->mPosition;
-        a->vfunc_128(&w);
+        a->SetPosition(&w);
         a->mPrevPos.x = w.x;
         a->mPrevPos.y = w.y;
         a->mPrevPos.z = w.z;
-        SetBillboardPosition(&a->mUnk_08, &w);
-        a->mUnk_3d0 = 0;
+        SetBillboardPosition(*a, w);
+        a->mCharacterSpeed = 0;
         a->mTurnPerFrame = a->mBaseTurnPerFrame;
         Vec3 x;
-        SetVec(&x, 0, 0, -(a->mUnk_550->mBodyOffsetZ << 9));
-        a->mUnk_3a8 = x.x;
-        a->mUnk_3ac = x.y;
-        a->mUnk_3b0 = x.z;
+        SetVec(&x, 0, 0, -(a->mCharacterData->mBodyOffsetZ << 9));
+        a->mBodyOffsetX = x.x;
+        a->mBodyOffsetY = x.y;
+        a->mBodyOffsetZ = x.z;
         a->SetupBodyRadius();
         if (a->mKind == 1) {
-            a->mKindAndTargetBits[0] = 1;
-            a->mUnk_2bf |= COLLISION_FLAG_ENABLED;
+            a->mKindBits = 1;
+            a->mFlags |= COLLISION_FLAG_ENABLED;
         } else {
-            a->mKindAndTargetBits[0] = 2;
-            a->mUnk_2bf &= ~COLLISION_FLAG_ENABLED;
+            a->mKindBits = 2;
+            a->mFlags &= ~COLLISION_FLAG_ENABLED;
         }
-        a->mUnk_370 = a->mUnk_374 = a->mUnk_378 = 0;
+        a->mCollisionPush.x = a->mCollisionPush.y = a->mCollisionPush.z = 0;
         a->SetupProbeRadius();
         a->mMoveSpeed = 0;
         a->mMoveSpeedEasing = 0;
         if (a->mKind == 2) {
-            a->mProbe.mCollisionMask.mCollision |= 0x40;
+            a->mCollisionMask.mCollision |= 0x40;
         }
-        SetShadowSize((Shadow *) &a->mUnk_4d4, a->mUnk_550->mShadowSize << 9);
+        SetShadowSize(&a->mShadow, a->mCharacterData->mShadowSize << 9);
         a->SetupMoveParams();
         a->EnterRestState();
         if (a->mSlowTimer != 0) {
@@ -651,17 +649,17 @@ Player::Player(Unk02003260D *spawn, Map *map)
         if (a->mKind == 2) {
             a->mCharacterFlags |= 0x80000;
         }
-        a->mSpawnedOnLadder = (GetProbeNonFlowCollisionAt(&a->mProbe, a->vfunc_130()) & 0x90) ? 1 : 0;
-        a->vfunc_114();
+        a->mSpawnedOnLadder = (GetProbeNonFlowCollisionAt(*a, a->vfunc_08()) & 0x90) ? 1 : 0;
+        a->UpdateAnim();
     }
 }
 
 #pragma thumb off
 
 Player::~Player() {
-    Unk02003260A *a = (Unk02003260A *) this;
+    Player *a = this;
     s32 i;
-    if (a->mUnk_480 != NULL) {
+    if (a->mListHead != NULL) {
         RemoveCharacterFromList(a);
     }
     for (i = 0; i < 2; i++) {
@@ -676,14 +674,14 @@ Player::~Player() {
     }
 }
 
-void IgnorePlayerHeldInput(UnkStruct_02007bc4 *character) {
-    character->mUnk_4aa = 1;
-    character->mUnk_4a9 = character->mUnk_4aa;
-    character->mUnk_4a4 = 0;
+void IgnorePlayerHeldInput(Player *character) {
+    character->mPlayerPad.mIgnoresHeldDirections = 1;
+    character->mPlayerPad.mHeldInputIgnored = character->mPlayerPad.mIgnoresHeldDirections;
+    character->mPlayerPad.mPrevHeldKeys = 0;
 }
 
-void KeepPlayerHeldInput(UnkStruct_02007bc4 *character) {
-    character->mUnk_4ab = 1;
+void KeepPlayerHeldInput(Player *character) {
+    character->mPlayerPad.mKeepHeldInput = 1;
 }
 
 s32 Player::GetPlayerKind() {
@@ -720,7 +718,7 @@ void Player::SetMemberIndex(s32 memberIndex) {
     }
 }
 
-BOOL ShouldSkipUpdate(UnkStruct_02007bc4 *character) {
+BOOL ShouldSkipUpdate(Player *character) {
     if (character->mState == 37) {
         return FALSE;
     }
@@ -735,22 +733,22 @@ BOOL ShouldSkipUpdate(UnkStruct_02007bc4 *character) {
             return FALSE;
         }
     }
-    if (character->mUnk_474 != NULL || character->mUnk_468 != NULL) {
+    if (character->mScriptThread != NULL || character->mScriptControl != NULL) {
         return FALSE;
     }
-    return character->vfunc_18c() == 255;
+    return character->GetMemberIndex() == 255;
 }
 
-void UnkStruct_02007bc4::func_02012a88(Vec3 *position) {
-    mPosX = position->x;
-    mPosY = position->y;
-    mPosZ = position->z;
+void Player::SetPosition(Vec3 *position) {
+    mPos.x = position->x;
+    mPos.y = position->y;
+    mPos.z = position->z;
     if (mState > 33) {
         EnterRestState();
     }
 }
 
-BOOL UnkStruct_02007bc4::ApplyMotion(s32 motion) {
+BOOL Player::ApplyMotion(s32 motion) {
     s32 applied;
     s32 descIndex;
     ObjDescEntry *objDesc;
@@ -811,13 +809,13 @@ BOOL UnkStruct_02007bc4::ApplyMotion(s32 motion) {
         applied = ApplyMotion(gPlayerMotions[motion].mFallbackMotion);
     } else {
         if (objDesc != 0) {
-            if (mAnimator.mDirectionMode != gPlayerMotions[descIndex].mDirectionModes[mUnk_550->mDirectionModeIndex]) {
-                mAnimator.mDirectionMode = gPlayerMotions[descIndex].mDirectionModes[mUnk_550->mDirectionModeIndex];
+            if (mAnimator.mDirectionMode != gPlayerMotions[descIndex].mDirectionModes[mCharacterData->mDirectionModeIndex]) {
+                mAnimator.mDirectionMode = gPlayerMotions[descIndex].mDirectionModes[mCharacterData->mDirectionModeIndex];
                 mAnimator.mIsDirectionSet = 0;
             }
-            mUnk_404 = gPlayerMotions[descIndex].mDirectionModes[mUnk_550->mDirectionModeIndex];
+            mFacingMode = gPlayerMotions[descIndex].mDirectionModes[mCharacterData->mDirectionModeIndex];
             if (mAnimator.mBillboard != NULL && mAnimator.mDataTable[descIndex] != 0) {
-                SetBillboardDataAndRestart(mAnimator.mBillboard, mAnimator.mDataTable[descIndex]);
+                SetBillboardDataAndRestart(*mAnimator.mBillboard, mAnimator.mDataTable[descIndex]);
                 mAnimator.mAnimId = descIndex;
                 mAnimator.mPrevFrameIndex = -1;
                 mAnimator.mFrameIndex = 0;
@@ -833,7 +831,7 @@ BOOL UnkStruct_02007bc4::ApplyMotion(s32 motion) {
                 mRideAnimator.mIsDirectionSet = 0;
             }
             if (mRideAnimator.mBillboard != 0 && mRideAnimator.mDataTable[rideDescIndex] != 0) {
-                SetBillboardDataAndRestart(mRideAnimator.mBillboard, mRideAnimator.mDataTable[rideDescIndex]);
+                SetBillboardDataAndRestart(*mRideAnimator.mBillboard, mRideAnimator.mDataTable[rideDescIndex]);
                 mRideAnimator.mAnimId = rideDescIndex;
                 mRideAnimator.mPrevFrameIndex = -1;
                 mRideAnimator.mFrameIndex = 0;
@@ -845,7 +843,7 @@ BOOL UnkStruct_02007bc4::ApplyMotion(s32 motion) {
     return applied;
 }
 
-void UnkStruct_02007bc4::SetMotion(s32 motion) {
+void Player::SetMotion(s32 motion) {
     if (mMotion != motion) {
         if (ApplyMotion(motion) != 0) {
             ResetOccasionalMotionTimer(motion);
@@ -854,7 +852,7 @@ void UnkStruct_02007bc4::SetMotion(s32 motion) {
     }
 }
 
-void UnkStruct_02007bc4::ResetOccasionalMotionTimer(s32 motion) {
+void Player::ResetOccasionalMotionTimer(s32 motion) {
     if (GetOccasionalMotion(motion) == 0) {
         mUnk_688 = 0;
     } else {
@@ -865,7 +863,7 @@ void UnkStruct_02007bc4::ResetOccasionalMotionTimer(s32 motion) {
     mUnk_684 = 0;
 }
 
-void UnkStruct_02007bc4::UpdateOccasionalMotion() {
+void Player::UpdateOccasionalMotion() {
     s32 b;
     if (mUnk_684 != 0) {
         if (IsAnimEnding(&mAnim, mData) != 0) {
@@ -885,7 +883,7 @@ void UnkStruct_02007bc4::UpdateOccasionalMotion() {
     }
 }
 
-void UnkStruct_02007bc4::func_02012630(s32 enabled) {
+void Player::SetAnimUpdatesEnabled(s32 enabled) {
     if (enabled == ((mCharacterFlags & 0x800) != 0)) {
         return;
     }
@@ -900,29 +898,29 @@ void UnkStruct_02007bc4::func_02012630(s32 enabled) {
             SetRideHeading(mUnk_6b4);
         }
     } else {
-        mUnk_6b4 = vfunc_138();
+        mUnk_6b4 = GetHeading();
     }
 }
 
-void UnkStruct_02007bc4::func_02012574() {
-    Vec3 v = *vfunc_130();
+void Player::func_02012574() {
+    Vec3 v = *vfunc_08();
     s32 i;
     for (i = 0; i < 96; i++) {
-        Vec3 *p = vfunc_130();
+        Vec3 *p = vfunc_08();
         v.x = p->x;
         v.y = p->y;
         v.z = p->z;
         v.z = v.z - (i << 9);
-        if (GetProbeNonFlowCollisionBitsAt(&mProbe, &v, 6) != 0) {
+        if (GetProbeNonFlowCollisionBitsAt(*this, &v, 6) != 0) {
             break;
         }
     }
     v.z = v.z - 0x800;
-    mRiseOffset = vfunc_130()->z - v.z;
+    mRiseOffset = vfunc_08()->z - v.z;
 }
 
-BOOL UnkStruct_02007bc4::SetupFallPastCells() {
-    Vec3 v = *vfunc_130();
+BOOL Player::SetupFallPastCells() {
+    Vec3 v = *vfunc_08();
     Vec3 w;
     Vec3 q;
     Vec3 r;
@@ -930,7 +928,7 @@ BOOL UnkStruct_02007bc4::SetupFallPastCells() {
     s32 i;
     s32 j;
     SetVec(&w, 0, 0, 0x400);
-    Vec3 *p = vfunc_130();
+    Vec3 *p = vfunc_08();
     q.x = p->x;
     q.y = p->y;
     q.z = p->z;
@@ -939,7 +937,7 @@ BOOL UnkStruct_02007bc4::SetupFallPastCells() {
     r.y = q.y;
     r.z = q.z + 0x1000;
     for (i = 0; i < 72; i++) {
-        if (GetProbeNonFlowCollisionBitsAt(&mProbe, &r, 246) == 0) {
+        if (GetProbeNonFlowCollisionBitsAt(*this, &r, 246) == 0) {
             break;
         }
         CopyVec(&q, &r);
@@ -951,12 +949,12 @@ BOOL UnkStruct_02007bc4::SetupFallPastCells() {
         mLandingPos.z = v.z;
         return FALSE;
     }
-    s = mProbe;
+    s = *this;
     s.mUnroundedRadius = s.mUnroundedRadius + 0x400;
-    s.mRadius = AdjustProbeRadius(&s, s.mUnroundedRadius);
+    s.mRadius = AdjustProbeRadius(s, s.mUnroundedRadius);
     s.mCollisionMask.mCollision = 246;
     for (j = 0; j < 20; j++) {
-        if (IsProbeAreaFree(&s, &q) != 0) {
+        if (IsProbeAreaFree(s, &q) != 0) {
             break;
         }
         q.z = q.z + 0x200;
@@ -965,26 +963,26 @@ BOOL UnkStruct_02007bc4::SetupFallPastCells() {
     mLandingPos.y = q.y;
     mLandingPos.z = q.z;
     q.y = v.y + (mLandingPos.z - v.z);
-    mPosX = q.x;
-    mPosY = q.y;
-    mPosZ = q.z;
+    mPos.x = q.x;
+    mPos.y = q.y;
+    mPos.z = q.z;
     mJumpGravity = (mPlayerParams->mKnockbackGravity << 9) / 3600;
     return TRUE;
 }
 
-BOOL UnkStruct_02007bc4::StartFallPastCells() {
+BOOL Player::StartFallPastCells() {
     s32 r = SetupFallPastCells();
     SetCharacterTurnEnabled(this, 0);
     return r;
 }
 
-BOOL UnkStruct_02007bc4::SetupJump(s32 cellsX, s32 cellsZ, s32 jumpKind) {
+BOOL Player::SetupJump(s32 cellsX, s32 cellsZ, s32 jumpKind) {
     mJumpKind = jumpKind;
     s32 stepX = (cellsX << 12) / 2;
     s32 stepZ = (cellsZ << 12) / 2;
     Vec3 step;
     SetVec(&step, stepX, 0, stepZ);
-    Vec3 *p = vfunc_130();
+    Vec3 *p = vfunc_08();
     mUnk_718 = p->x;
     mUnk_71c = p->y;
     mUnk_720 = p->z;
@@ -999,18 +997,18 @@ BOOL UnkStruct_02007bc4::SetupJump(s32 cellsX, s32 cellsZ, s32 jumpKind) {
     s32 i;
     for (i = 0; i < 24; i++) {
         CopyVec(&spot, &target);
-        if (IsProbeAreaFree(&mProbe, &spot) != 0) {
+        if (IsProbeAreaFree(*this, &spot) != 0) {
             break;
         }
         spot.z += mPlayerParams->mUnk_68[mJumpKind].mShiftCellsZ << 12;
-        if (IsProbeAreaFree(&mProbe, &spot) != 0) {
+        if (IsProbeAreaFree(*this, &spot) != 0) {
             break;
         }
         spot.z += mPlayerParams->mUnk_68[mJumpKind].mShiftCellsZ << 13;
-        if (IsProbeAreaFree(&mProbe, &spot) != 0) {
+        if (IsProbeAreaFree(*this, &spot) != 0) {
             break;
         }
-        AddToVec(&target, &step);
+        AddToVec(&target, step);
     }
     if (i == 24) {
         return FALSE;
@@ -1026,10 +1024,10 @@ BOOL UnkStruct_02007bc4::SetupJump(s32 cellsX, s32 cellsZ, s32 jumpKind) {
     return TRUE;
 }
 
-BOOL UnkStruct_02007bc4::SetupJumpDown() {
+BOOL Player::SetupJumpDown() {
     Vec3 v0;
     SetVec(&v0, 0, 0, 0x800);
-    Vec3 v1 = *vfunc_130();
+    Vec3 v1 = *vfunc_08();
     Vec3 v2;
     Vec3 v3;
     v2 = v1;
@@ -1038,10 +1036,10 @@ BOOL UnkStruct_02007bc4::SetupJumpDown() {
     s32 i;
     for (i = 0; i < 72; i++) {
         CopyVec(&v3, &v2);
-        if (IsProbeAreaFree(&mProbe, &v3) != 0) {
+        if (IsProbeAreaFree(*this, &v3) != 0) {
             break;
         }
-        AddToVec(&v2, &v0);
+        AddToVec(&v2, v0);
     }
     if (i == 72) {
         return FALSE;
@@ -1050,9 +1048,9 @@ BOOL UnkStruct_02007bc4::SetupJumpDown() {
     mLandingPos.y = v3.y;
     mLandingPos.z = v3.z;
     v3.y = mLandingPos.z - v1.z;
-    mPosX = v3.x;
-    mPosY = v3.y;
-    mPosZ = v3.z;
+    mPos.x = v3.x;
+    mPos.y = v3.y;
+    mPos.z = v3.z;
     mJumpRiseSpeed = 0;
     mJumpGravity = (mPlayerParams->mUnk_68[1].mUnk_08 << 9) / 3600;
     mJumpHeight = 0;
@@ -1060,8 +1058,8 @@ BOOL UnkStruct_02007bc4::SetupJumpDown() {
     return TRUE;
 }
 
-BOOL UnkStruct_02007bc4::SetupJumpTo(Vec3 *goal) {
-    Vec3 *p = vfunc_130();
+BOOL Player::SetupJumpTo(Vec3 *goal) {
+    Vec3 *p = vfunc_08();
     mUnk_718 = p->x;
     mUnk_71c = p->y;
     mUnk_720 = p->z;
@@ -1077,7 +1075,7 @@ BOOL UnkStruct_02007bc4::SetupJumpTo(Vec3 *goal) {
     return TRUE;
 }
 
-BOOL UnkStruct_02007bc4::UpdateJump() {
+BOOL Player::UpdateJump() {
     if (mStateFrames < (mUnk_714 >> 12)) {
         s32 angle;
         s32 speed;
@@ -1096,11 +1094,11 @@ BOOL UnkStruct_02007bc4::UpdateJump() {
         start.x = mUnk_718;
         start.y = mUnk_71c;
         start.z = mUnk_720;
-        SubtractFromVec(&toGoal, &start);
+        SubtractFromVec(&toGoal, start);
         if (GetVecLengthXZ(&toGoal) > 0) {
             SetCharacterHeading(this, FX_Atan2(-toGoal.x, -toGoal.z));
         }
-        *(Unk02040480A *) &flatPosition = *(Unk02040480A *) vfunc_130();
+        *(Unk02040480A *) &flatPosition = *(Unk02040480A *) vfunc_08();
         flatPosition.y = 0;
         remaining.x = remaining.y = remaining.z = 0;
         v10.x = mLandingPos.x;
@@ -1108,9 +1106,9 @@ BOOL UnkStruct_02007bc4::UpdateJump() {
         v10.z = mLandingPos.z;
         CopyVec(&remaining, &v10);
         v11 = flatPosition;
-        SubtractFromVec(&remaining, &v11);
+        SubtractFromVec(&remaining, v11);
         speed = DivideFixed(VEC_Mag(&remaining), mUnk_714 - (mStateFrames << 12));
-        angle = vfunc_138();
+        angle = GetHeading();
         s32 sine;
         if (angle >= 0) {
             sine = gSinCosTable[(((angle << 16) / 0x6488) & 0xffff) >> 4 << 1];
@@ -1129,23 +1127,23 @@ BOOL UnkStruct_02007bc4::UpdateJump() {
         ScaleVec(&mVelocity, speed);
         mJumpRiseSpeed = mJumpRiseSpeed - mJumpGravity;
         mJumpHeight = mJumpHeight + mJumpRiseSpeed;
-        mVerticalVelocity = mJumpHeight - vfunc_130()->y;
+        mVerticalVelocity = mJumpHeight - vfunc_08()->y;
         return FALSE;
     }
     mVerticalVelocity = 0;
     ClearVelocity();
-    mPosX = mLandingPos.x;
-    mPosY = mLandingPos.y;
-    mPosZ = mLandingPos.z;
+    mPos.x = mLandingPos.x;
+    mPos.y = mLandingPos.y;
+    mPos.z = mLandingPos.z;
     return TRUE;
 }
 
-BOOL UnkStruct_02007bc4::SetupFall() {
+BOOL Player::SetupFall() {
     Vec3 v0;
     Vec3 v1;
     Vec3 v2;
     Vec3 v3;
-    Vec3 *p = vfunc_130();
+    Vec3 *p = vfunc_08();
     Vec3 *b;
     v0.x = p->x;
     v0.y = p->y;
@@ -1156,7 +1154,7 @@ BOOL UnkStruct_02007bc4::SetupFall() {
     s32 i;
     for (i = 1; i < 8; i++) {
         v1.x -= 0x600;
-        if (GetProbeNonFlowCollisionBitsAt(&mProbe, &v1, 64) == 0) {
+        if (GetProbeNonFlowCollisionBitsAt(*this, &v1, 64) == 0) {
             v1.x += 0x600;
             break;
         }
@@ -1167,7 +1165,7 @@ BOOL UnkStruct_02007bc4::SetupFall() {
     v2.z = v0.z;
     for (i = 1; i < 8; i++) {
         v2.x += 0x600;
-        if (GetProbeNonFlowCollisionBitsAt(&mProbe, &v2, 64) == 0) {
+        if (GetProbeNonFlowCollisionBitsAt(*this, &v2, 64) == 0) {
             v2.x -= 0x600;
             break;
         }
@@ -1180,7 +1178,7 @@ BOOL UnkStruct_02007bc4::SetupFall() {
     s32 f = 1;
     for (i = 1; i < 3; i++) {
         v3.z += 0x1000;
-        if (GetProbeNonFlowCollisionBitsAt(&mProbe, &v3, 64) == 0) {
+        if (GetProbeNonFlowCollisionBitsAt(*this, &v3, 64) == 0) {
             f = 0;
             break;
         }
@@ -1206,9 +1204,9 @@ BOOL UnkStruct_02007bc4::SetupFall() {
             v7.y = v5.y;
             v7.z = v5.z;
             v7.x -= 0x1000;
-            if (GetProbeNonFlowCollisionBitsAt(&mProbe, &v5, 64) == 0 ||
-                GetProbeNonFlowCollisionBitsAt(&mProbe, &v6, 64) == 0 ||
-                GetProbeNonFlowCollisionBitsAt(&mProbe, &v7, 64) == 0) {
+            if (GetProbeNonFlowCollisionBitsAt(*this, &v5, 64) == 0 ||
+                GetProbeNonFlowCollisionBitsAt(*this, &v6, 64) == 0 ||
+                GetProbeNonFlowCollisionBitsAt(*this, &v7, 64) == 0) {
                 v5.z -= 0x1000;
             }
         }
@@ -1228,9 +1226,9 @@ BOOL UnkStruct_02007bc4::SetupFall() {
         mLandingPos.z = v4.z;
     }
     v0.y = mLandingPos.z - v4.z;
-    mPosX = v0.x;
-    mPosY = v0.y;
-    mPosZ = v0.z;
+    mPos.x = v0.x;
+    mPos.y = v0.y;
+    mPos.z = v0.z;
     mJumpRiseSpeed = 0;
     mJumpGravity = (mPlayerParams->mUnk_68[1].mUnk_08 << 9) / 3600;
     mJumpHeight = 0;
@@ -1238,12 +1236,12 @@ BOOL UnkStruct_02007bc4::SetupFall() {
     return TRUE;
 }
 
-BOOL UnkStruct_02007bc4::FindFreeSpotBelow(Vec3 *spot) {
+BOOL Player::FindFreeSpotBelow(Vec3 *spot) {
     s32 i;
-    s32 mask = mProbe.mCollisionMask.mCollision | 0x10000010;
+    s32 mask = mCollisionMask.mCollision | 0x10000010;
     Vec3 step;
     SetVec(&step, 0, 0, 0x400);
-    Vec3 *p = vfunc_130();
+    Vec3 *p = vfunc_08();
     Vec3 clearSpot;
     clearSpot.x = p->x;
     clearSpot.y = p->y;
@@ -1254,7 +1252,7 @@ BOOL UnkStruct_02007bc4::FindFreeSpotBelow(Vec3 *spot) {
     probeSpot.z = clearSpot.z;
     probeSpot.z = clearSpot.z + 0x1000;
     for (i = 0; i < 72; i++) {
-        if (GetProbeNonFlowCollisionBitsAt(&mProbe, &probeSpot, mask) == 0) {
+        if (GetProbeNonFlowCollisionBitsAt(*this, &probeSpot, mask) == 0) {
             break;
         }
         CopyVec(&clearSpot, &probeSpot);
@@ -1264,7 +1262,7 @@ BOOL UnkStruct_02007bc4::FindFreeSpotBelow(Vec3 *spot) {
         return FALSE;
     }
     while (clearSpot.z < probeSpot.z) {
-        if (GetProbeNonFlowCollisionBitsAt(&mProbe, &clearSpot, mask) == 0) {
+        if (GetProbeNonFlowCollisionBitsAt(*this, &clearSpot, mask) == 0) {
             break;
         }
         clearSpot.z += 0x80;
@@ -1275,26 +1273,26 @@ BOOL UnkStruct_02007bc4::FindFreeSpotBelow(Vec3 *spot) {
     return TRUE;
 }
 
-s32 UnkStruct_02007bc4::func_020117f4() {
-    vfunc_134(0x3244);
+s32 Player::func_020117f4() {
+    SetHeading(0x3244);
     SetCharacterTurnEnabled(this, 0);
     return TRUE;
 }
 
-s32 UnkStruct_02007bc4::func_020117bc() {
-    vfunc_134(0x3244);
+s32 Player::func_020117bc() {
+    SetHeading(0x3244);
     SetCharacterTurnEnabled(this, 1);
     mState63VelocityZ = 0;
     return TRUE;
 }
 
-BOOL UnkStruct_02007bc4::TryStartJump() {
+BOOL Player::TryStartJump() {
     s32 angleDiff;
     s32 cellFlags;
     if (mTerrainEnabled != 0 && mState != 0x26 && mState != 0x28) {
         cellFlags = mCollisionBits;
         if (cellFlags & 0x100) {
-            angleDiff = 0x3244 - vfunc_138();
+            angleDiff = 0x3244 - GetHeading();
             if (angleDiff > 0x3244) {
                 angleDiff = angleDiff - ((angleDiff + 0x3244) / 0x6488) * 0x6488;
             } else if (angleDiff < -0x3244) {
@@ -1304,12 +1302,12 @@ BOOL UnkStruct_02007bc4::TryStartJump() {
                 angleDiff = -angleDiff;
             }
             if (angleDiff < mPlayerParams->mUnk_64 * 7 && GetCharacterMoveY(this) < -0x2aa && SetupJump(0, 1, 0) != 0) {
-                vfunc_134(0x3244);
+                SetHeading(0x3244);
                 EnterState38();
                 return TRUE;
             }
         } else if (cellFlags & 0x400) {
-            angleDiff = -0x1922 - vfunc_138();
+            angleDiff = -0x1922 - GetHeading();
             if (angleDiff > 0x3244) {
                 angleDiff = angleDiff - ((angleDiff + 0x3244) / 0x6488) * 0x6488;
             } else if (angleDiff < -0x3244) {
@@ -1319,12 +1317,12 @@ BOOL UnkStruct_02007bc4::TryStartJump() {
                 angleDiff = -angleDiff;
             }
             if (angleDiff < mPlayerParams->mUnk_64 * 7 && GetCharacterMoveX(this) > 0x2aa && SetupJump(1, 0, 0) != 0) {
-                vfunc_134(-0x1922);
+                SetHeading(-0x1922);
                 EnterState38();
                 return TRUE;
             }
         } else if (cellFlags & 0x200) {
-            angleDiff = 0x1922 - vfunc_138();
+            angleDiff = 0x1922 - GetHeading();
             if (angleDiff > 0x3244) {
                 angleDiff = angleDiff - ((angleDiff + 0x3244) / 0x6488) * 0x6488;
             } else if (angleDiff < -0x3244) {
@@ -1335,12 +1333,12 @@ BOOL UnkStruct_02007bc4::TryStartJump() {
             }
             if (angleDiff < mPlayerParams->mUnk_64 * 7 && GetCharacterMoveX(this) < -0x2aa &&
                 SetupJump(-1, 0, 0) != 0) {
-                vfunc_134(0x1922);
+                SetHeading(0x1922);
                 EnterState38();
                 return TRUE;
             }
         } else if (cellFlags & 0x800) {
-            angleDiff = 0x3244 - vfunc_138();
+            angleDiff = 0x3244 - GetHeading();
             if (angleDiff > 0x3244) {
                 angleDiff = angleDiff - ((angleDiff + 0x3244) / 0x6488) * 0x6488;
             } else if (angleDiff < -0x3244) {
@@ -1351,12 +1349,12 @@ BOOL UnkStruct_02007bc4::TryStartJump() {
             }
             if (angleDiff < mPlayerParams->mUnk_68[0].mUnk_08 * 7 && GetCharacterMoveY(this) < -0x2aa &&
                 SetupJump(0, 1, 1) != 0) {
-                vfunc_134(0x3244);
+                SetHeading(0x3244);
                 EnterState38();
                 return TRUE;
             }
         } else if (cellFlags & 0x2000) {
-            angleDiff = -0x1922 - vfunc_138();
+            angleDiff = -0x1922 - GetHeading();
             if (angleDiff > 0x3244) {
                 angleDiff = angleDiff - ((angleDiff + 0x3244) / 0x6488) * 0x6488;
             } else if (angleDiff < -0x3244) {
@@ -1367,12 +1365,12 @@ BOOL UnkStruct_02007bc4::TryStartJump() {
             }
             if (angleDiff < mPlayerParams->mUnk_68[0].mUnk_08 * 7 && GetCharacterMoveX(this) > 0x2aa &&
                 SetupJump(1, 0, 1) != 0) {
-                vfunc_134(-0x1922);
+                SetHeading(-0x1922);
                 EnterState38();
                 return TRUE;
             }
         } else if (cellFlags & 0x1000) {
-            angleDiff = 0x1922 - vfunc_138();
+            angleDiff = 0x1922 - GetHeading();
             if (angleDiff > 0x3244) {
                 angleDiff = angleDiff - ((angleDiff + 0x3244) / 0x6488) * 0x6488;
             } else if (angleDiff < -0x3244) {
@@ -1383,7 +1381,7 @@ BOOL UnkStruct_02007bc4::TryStartJump() {
             }
             if (angleDiff < mPlayerParams->mUnk_68[0].mUnk_08 * 7 && GetCharacterMoveX(this) < -0x2aa &&
                 SetupJump(-1, 0, 1) != 0) {
-                vfunc_134(0x1922);
+                SetHeading(0x1922);
                 EnterState38();
                 return TRUE;
             }
@@ -1392,9 +1390,9 @@ BOOL UnkStruct_02007bc4::TryStartJump() {
     return FALSE;
 }
 
-BOOL UnkStruct_02007bc4::TryJumpDown() {
+BOOL Player::TryJumpDown() {
     if (mTerrainEnabled != 0 && mState != 40 && (mCollisionBits & 0x20)) {
-        s32 b = 0x3244 - vfunc_138();
+        s32 b = 0x3244 - GetHeading();
         if (b > 0x3244) {
             b -= ((b + 0x3244) / 0x6488) * 0x6488;
         } else if (b < -0x3244) {
@@ -1410,7 +1408,7 @@ BOOL UnkStruct_02007bc4::TryJumpDown() {
             b = -b;
         }
         if (b < 210 && GetCharacterMoveY(this) < -682 && SetupJumpDown() != 0) {
-            vfunc_134(0x3244);
+            SetHeading(0x3244);
             EnterState41();
             return TRUE;
         }
@@ -1418,7 +1416,7 @@ BOOL UnkStruct_02007bc4::TryJumpDown() {
     return FALSE;
 }
 
-BOOL UnkStruct_02007bc4::TryStartFall() {
+BOOL Player::TryStartFall() {
     if (mKind != 1) {
         return FALSE;
     }
@@ -1432,18 +1430,18 @@ BOOL UnkStruct_02007bc4::TryStartFall() {
     return FALSE;
 }
 
-BOOL UnkStruct_02007bc4::IsAtLadderTop() {
-    Vec3 v = *vfunc_130();
+BOOL Player::IsAtLadderTop() {
+    Vec3 v = *vfunc_08();
     v.z -= 0x4000;
-    if ((GetProbeNonFlowCollisionAt(&mProbe, &v) & 0x90) == 0) {
-        if (IsProbeAreaFree(&mProbe, &v) != 0) {
+    if ((GetProbeNonFlowCollisionAt(*this, &v) & 0x90) == 0) {
+        if (IsProbeAreaFree(*this, &v) != 0) {
             return TRUE;
         }
     }
     return FALSE;
 }
 
-BOOL IsOffLadder(Unk02003260A *character) {
+BOOL IsOffLadder(Player *character) {
     return (character->mCollisionBits & 0x90) == 0;
 }
 
@@ -1479,7 +1477,7 @@ s32 ModeMgr::IsDraggingOrHelping() {
     return mCurrentMode->IsDraggingOrHelping();
 }
 
-BOOL UnkStruct_02007bc4::TryUseLadder() {
+BOOL Player::TryUseLadder() {
     if (mTerrainEnabled != 0 && mState != 7 && mState != 34 && mState != 35 && mState != 30 && mState != 31) {
         if (mCollisionBits & 4) {
             return FALSE;
@@ -1492,7 +1490,7 @@ BOOL UnkStruct_02007bc4::TryUseLadder() {
             }
             Vec3 v;
             Vec3 w;
-            Vec3 *p = vfunc_130();
+            Vec3 *p = vfunc_08();
             v.x = p->x;
             v.y = p->y;
             v.z = p->z;
@@ -1500,7 +1498,7 @@ BOOL UnkStruct_02007bc4::TryUseLadder() {
             w.x = q->x;
             w.y = q->y;
             w.z = q->z;
-            SubtractFromVec(&v, &w);
+            SubtractFromVec(&v, w);
             v.y = 0;
             if (mKind == 1 && (mCollisionBits & 0x80)) {
                 if (v.z > 0) {
@@ -1521,7 +1519,7 @@ BOOL UnkStruct_02007bc4::TryUseLadder() {
             } else {
                 func_020117f4();
                 EnterLadderState();
-                s32 r = GetProbeTerrainAt(&mProbe, vfunc_130());
+                s32 r = GetProbeTerrainAt(*this, vfunc_08());
                 mFgmHandles[0].Play(GetLadderStepFgm(r));
             }
             return TRUE;
@@ -1530,24 +1528,24 @@ BOOL UnkStruct_02007bc4::TryUseLadder() {
     return FALSE;
 }
 
-BOOL UnkStruct_02007bc4::TryEnterState63() {
-    if (mMap != NULL && mMap->mMapId == 61 && mTerrainEnabled != 0 && (mState == 1 || ((u32) (mState - 3) <= 3)) &&
-        func_020117bc() != 0) {
+BOOL Player::TryEnterState63() {
+    if (mUnk_00 != NULL && mUnk_00->mMapId == 61 && mTerrainEnabled != 0 &&
+        (mState == 1 || ((u32) (mState - 3) <= 3)) && func_020117bc() != 0) {
         EnterState63();
         return TRUE;
     }
     return FALSE;
 }
 
-s32 UnkStruct_02007bc4::IsFreeAtOffset(Vec3 *position, s32 offsetX, s32 offsetZ) {
+s32 Player::IsFreeAtOffset(Vec3 *position, s32 offsetX, s32 offsetZ) {
     Vec3 spot;
     spot.x = position->x + (offsetX << 9);
     spot.y = position->y;
     spot.z = position->z + (offsetZ << 9);
-    return IsProbeAreaFree(&mProbe, &spot);
+    return IsProbeAreaFree(*this, &spot);
 }
 
-s32 FindFreeSide(UnkStruct_02007bc4 *a, Vec3 *b, Vec3 *c) {
+s32 FindFreeSide(Player *a, Vec3 *b, Vec3 *c) {
     s32 i = 1;
     s32 j = 1;
     s32 k = 1;
@@ -1565,7 +1563,7 @@ s32 FindFreeSide(UnkStruct_02007bc4 *a, Vec3 *b, Vec3 *c) {
     return 0;
 }
 
-void UnkStruct_02007bc4::SetStatusValues(StatusValues status) {
+void Player::SetStatusValues(StatusValues status) {
     u16 prevFlags = mStatusFlags;
     mSleepStatus = status.mSleepStatus;
     mUnk_5f6 = status.mUnk_02;
@@ -1578,7 +1576,7 @@ void UnkStruct_02007bc4::SetStatusValues(StatusValues status) {
     }
 }
 
-void UnkStruct_02007bc4::func_02010ba4() {
+void Player::func_02010ba4() {
     u16 b = RandomBelow(&gMapMgr->mRandom, 360) + 600;
     if (mCondition4Timer < b) {
         mCondition4Timer = b;
@@ -1586,19 +1584,19 @@ void UnkStruct_02007bc4::func_02010ba4() {
     func_02010b58();
 }
 
-void UnkStruct_02007bc4::func_02010b58() {
+void Player::func_02010b58() {
     mInputRotationTimer = RandomBelow(&gMapMgr->mRandom, 360) + 120;
     mUnk_6e6 = RandomBelow(&gMapMgr->mRandom, 3);
 }
 
-void UnkStruct_02007bc4::StartSlowTimer() {
+void Player::StartSlowTimer() {
     u16 b = RandomBelow(&gMapMgr->mRandom, 1200) + 1200;
     if (mSlowTimer < b) {
         mSlowTimer = b;
     }
 }
 
-void UnkStruct_02007bc4::vfunc_14c(HitArea *area) {
+void Player::ApplyHitArea(HitArea *area) {
     s32 knockedBack;
     s32 statused;
     s32 pushedBack;
@@ -1631,14 +1629,14 @@ void UnkStruct_02007bc4::vfunc_14c(HitArea *area) {
     }
     Vec3 v;
     Vec3 w;
-    Vec3 *p = vfunc_130();
+    Vec3 *p = vfunc_08();
     v.x = p->x;
     v.y = p->y;
     v.z = p->z;
-    w.x = area->mPosX;
-    w.y = area->mPosY;
-    w.z = area->mPosZ;
-    SubtractFromVec(&v, &w);
+    w.x = area->mPos.x;
+    w.y = area->mPos.y;
+    w.z = area->mPos.z;
+    SubtractFromVec(&v, w);
     if (knockedBack != 0) {
         if (IsZeroVec(&v) == 0) {
             ResizeVec(&v, (mPlayerParams->mKnockbackSpeed << 12) / 100);
@@ -1685,7 +1683,7 @@ void UnkStruct_02007bc4::vfunc_14c(HitArea *area) {
     }
 }
 
-void Player::func_020024b0() {}
+void Player::func_020024b0(HitArea *a, Character *b) {}
 
 Vec3 Player::func_02002434() {
     Vec3 v;
@@ -1694,7 +1692,7 @@ Vec3 Player::func_02002434() {
     w.x = mDrawOffsetX;
     w.y = mDrawOffsetY;
     w.z = mDrawOffsetZ;
-    AddToVec(&v, &w);
+    AddToVec(&v, w);
     return v;
 }
 
@@ -1702,7 +1700,7 @@ void Player::StartCaptureReaction() {
     mNoHitTimer = 60;
 }
 
-void UnkStruct_02007bc4::func_02010718(s32 damageKind) {
+void Player::StopCaptureReaction(s32 damageKind) {
     KeepPlayerHeldInput(this);
     if (damageKind == 3 || damageKind == 4 || damageKind == 1) {
         s32 c = mPlayerParams->mState48InvincibleFrameCount;
@@ -1730,21 +1728,21 @@ s32 Player::TryTouch(s32 b, s32 c) {
     return 1;
 }
 
-s32 UnkStruct_02007bc4::func_020105f4(s32 b) {
+s32 Player::TryStartTalkOrScript(s32 b) {
     MapSpawnMgr *d;
     s32 e;
     s32 f;
     if (mKind == 2) {
-        if (IsCharacterOnScreen((Character *) this) == 0) {
+        if (IsCharacterOnScreen(this) == 0) {
             return 0;
         }
     }
-    if (((Character *) this)->Character::TryStartTalkOrScript(b) != 0) {
+    if ((this)->Character::TryStartTalkOrScript(b) != 0) {
         return 1;
     }
     if (mKind != 1 && mKind == 2) {
         if (mSpawnId != -1) {
-            d = mMap->mSpawnMgr;
+            d = mUnk_00->mSpawnMgr;
             if (d != NULL) {
                 e = GetSpawnTalkScriptId(d, mSpawnId);
                 f = GetSpawnTalkMessageId(d, mSpawnId);
@@ -1763,28 +1761,28 @@ s32 UnkStruct_02007bc4::func_020105f4(s32 b) {
 }
 
 void Player::UpdateTouchArea() {
-    UnkStruct_02007bc4 *a = (UnkStruct_02007bc4 *) this;
-    if (a->mMap != NULL) {
-        Unk02040018F q = GetMapScreenPosition(&a->mMap, a->vfunc_130());
+    Player *a = this;
+    if (a->mUnk_00 != NULL) {
+        Unk02040018F q = GetMapScreenPosition(&a->mUnk_00, a->vfunc_08());
         s32 x = q.mX;
         s32 y = q.mY;
         if (a->mKind == 1) {
-            a->mUnk_35c = x;
-            a->mUnk_360 = *(s32 *) &q.mY - 20;
+            a->mScreenX = x;
+            a->mScreenY = *(s32 *) &q.mY - 20;
         } else {
-            s32 t = a->mUnk_550->mTouchOffsetY;
-            a->mUnk_35c = x;
-            a->mUnk_360 = y - t;
+            s32 t = a->mCharacterData->mTouchOffsetY;
+            a->mScreenX = x;
+            a->mScreenY = y - t;
         }
-        a->mUnk_364 = a->vfunc_130()->z;
+        a->mTouchDepth = a->vfunc_08()->z;
     }
 }
 
-s32 UnkStruct_02007bc4::GetPartyIndex() {
+s32 Player::GetPartyIndex() {
     return mPartyIndex;
 }
 
-void UnkStruct_02007bc4::NopPlayerUpdate() {}
+void Player::NopPlayerUpdate() {}
 
 void StartJumpFgm(MapFgmHandle *handles) {
     handles->Play(47);
@@ -1799,7 +1797,7 @@ void StartLandingFgm(MapFgmHandle *handles) {
     (handles + 1)->Stop(0);
 }
 
-void UnkStruct_02007bc4::ReleaseRide() {
+void Player::ReleaseRide() {
     if (mRideKind != 0) {
         if (mRideDataFile != NULL) {
             ReleaseDataFileRef(mRideDataFile);
@@ -1810,17 +1808,17 @@ void UnkStruct_02007bc4::ReleaseRide() {
             mExtraBillboard = NULL;
         }
         ResetBillboardAnimator(&mRideAnimator);
-        if (mUnk_550->mDrawsPartsReversed != 0) {
-            mUnk_8c |= 4;
+        if (mCharacterData->mDrawsPartsReversed != 0) {
+            mDrawFlags |= 4;
         } else {
-            mUnk_8c &= ~4;
+            mDrawFlags &= ~4;
         }
     }
     mRideKind = 0;
     SetupMoveParams();
 }
 
-void UnkStruct_02007bc4::SetupRide(s32 rideKind, s32 loadFile) {
+void Player::SetupRide(s32 rideKind, s32 loadFile) {
     Vec3 v;
     if (loadFile != 0) {
         if (mRideKind != 0) {
@@ -1830,7 +1828,7 @@ void UnkStruct_02007bc4::SetupRide(s32 rideKind, s32 loadFile) {
             mExtraBillboard = AllocBillboard(gBillboardPool);
             if (mExtraBillboard != NULL) {
                 const RideData *e = &gRideData[rideKind];
-                const void *d = e->mPath;
+                const char *d = e->mPath;
                 if (mRideDataFile == NULL) {
                     mRideDataFile = new (&mUnk_764) CachedDataFileRef;
                 }
@@ -1840,7 +1838,7 @@ void UnkStruct_02007bc4::SetupRide(s32 rideKind, s32 loadFile) {
                 q->mScale.x = v.x;
                 q->mScale.y = v.y;
                 q->mScale.z = v.z;
-                SetZSortPolygonAttr(mExtraBillboard, 0, 0, 3, 21, 30, 0);
+                SetZSortPolygonAttr(*mExtraBillboard, 0, 0, 3, 21, 30, 0);
                 Billboard *p = mExtraBillboard;
                 ResetBillboardAnimator(&mRideAnimator);
                 mRideAnimator.mBillboard = p;
@@ -1849,11 +1847,11 @@ void UnkStruct_02007bc4::SetupRide(s32 rideKind, s32 loadFile) {
         }
     }
     mRideKind = rideKind;
-    mUnk_8c |= 4;
+    mDrawFlags |= 4;
     SetupMoveParams();
 }
 
-void UnkStruct_02007bc4::ReleaseExtraBillboard() {
+void Player::ReleaseExtraBillboard() {
     if (mExtraBillboard != NULL) {
         FreeBillboard(gBillboardPool, mExtraBillboard);
         mExtraBillboard = NULL;
@@ -1861,7 +1859,7 @@ void UnkStruct_02007bc4::ReleaseExtraBillboard() {
     ResetBillboardAnimator(&mRideAnimator);
 }
 
-void UnkStruct_02007bc4::CreatePoseKoBillboard() {
+void Player::CreatePoseKoBillboard() {
     Vec3 v;
     if (mExtraBillboard != NULL) {
         ReleaseExtraBillboard();
@@ -1875,7 +1873,7 @@ void UnkStruct_02007bc4::CreatePoseKoBillboard() {
             q->mScale.x = v.x;
             q->mScale.y = v.y;
             q->mScale.z = v.z;
-            SetZSortPolygonAttr(mExtraBillboard, 0, 0, 3, 21, 30, 0);
+            SetZSortPolygonAttr(*mExtraBillboard, 0, 0, 3, 21, 30, 0);
             Billboard *p = mExtraBillboard;
             ResetBillboardAnimator(&mRideAnimator);
             mRideAnimator.mBillboard = p;
@@ -1883,7 +1881,7 @@ void UnkStruct_02007bc4::CreatePoseKoBillboard() {
             if (mRideAnimator.mBillboard != 0) {
                 ObjDescEntry *r = mRideAnimator.mDataTable[19];
                 if (r != NULL) {
-                    SetBillboardDataAndRestart(mRideAnimator.mBillboard, r);
+                    SetBillboardDataAndRestart(*mRideAnimator.mBillboard, r);
                     mRideAnimator.mAnimId = 19;
                     mRideAnimator.mPrevFrameIndex = -1;
                     mRideAnimator.mFrameIndex = 0;
@@ -1895,16 +1893,16 @@ void UnkStruct_02007bc4::CreatePoseKoBillboard() {
     }
 }
 
-void UnkStruct_02007bc4::ResetStateFields() {
+void Player::ResetStateFields() {
     mTerrainEnabled = 0;
     mInvincibleTimerPaused = 0;
-    mDrawOffsetX = mUnk_674 = mDrawOffsetZ = 0;
+    mDrawOffsetX = mDrawOffsetY = mDrawOffsetZ = 0;
     mColorBlend = 0;
     mAlpha = 30;
-    mUnk_3d0 = mWalkSpeedMax;
+    mCharacterSpeed = mWalkSpeedMax;
 }
 
-void UnkStruct_02007bc4::EnterRestState() {
+void Player::EnterRestState() {
     mState = 1;
     mStateFrames = 0;
     SetMotion(1);
@@ -1913,7 +1911,7 @@ void UnkStruct_02007bc4::EnterRestState() {
     mTerrainEnabled = 1;
 }
 
-void UnkStruct_02007bc4::EnterState2() {
+void Player::EnterState2() {
     mState = 2;
     mStateFrames = 0;
     SetMotion(20);
@@ -1922,7 +1920,7 @@ void UnkStruct_02007bc4::EnterState2() {
     mTerrainEnabled = 1;
 }
 
-void UnkStruct_02007bc4::EnterState3() {
+void Player::EnterState3() {
     mState = 3;
     mStateFrames = 0;
     SetMotion(1);
@@ -1931,7 +1929,7 @@ void UnkStruct_02007bc4::EnterState3() {
     mTerrainEnabled = 1;
 }
 
-void UnkStruct_02007bc4::EnterWalkState() {
+void Player::EnterWalkState() {
     mState = 4;
     mStateFrames = 0;
     SetMotion(3);
@@ -1940,27 +1938,27 @@ void UnkStruct_02007bc4::EnterWalkState() {
     mTerrainEnabled = 1;
 }
 
-void UnkStruct_02007bc4::EnterState5() {
+void Player::EnterState5() {
     mState = 5;
     mStateFrames = 0;
     SetMotion(3);
     ResetStateFields();
     mHitAreaEnabled = 1;
     mTerrainEnabled = 1;
-    mUnk_3d0 = mRunSpeedMax;
+    mCharacterSpeed = mRunSpeedMax;
 }
 
-void UnkStruct_02007bc4::EnterState6() {
+void Player::EnterState6() {
     mState = 6;
     mStateFrames = 0;
     SetMotion(3);
     ResetStateFields();
     mHitAreaEnabled = 1;
     mTerrainEnabled = 1;
-    mUnk_3d0 = mRunSpeedMax;
+    mCharacterSpeed = mRunSpeedMax;
 }
 
-void UnkStruct_02007bc4::EnterLadderState() {
+void Player::EnterLadderState() {
     mState = 7;
     mStateFrames = 0;
     SetMotion(8);
@@ -1969,7 +1967,7 @@ void UnkStruct_02007bc4::EnterLadderState() {
     mTerrainEnabled = 1;
 }
 
-void UnkStruct_02007bc4::EnterLadderUpState() {
+void Player::EnterLadderUpState() {
     Unk0200fe80A v;
     Vec3 w;
     Vec3 x;
@@ -1979,20 +1977,20 @@ void UnkStruct_02007bc4::EnterLadderUpState() {
     ResetStateFields();
     mHitAreaEnabled = 1;
     mTerrainEnabled = 1;
-    w = *vfunc_130();
+    w = *vfunc_08();
     CopyVec(&mLadderEndPos, &w);
     mLadderEndPos.z = mLadderEndPos.z - 0x4000;
-    x = *vfunc_130();
+    x = *vfunc_08();
     CopyVec(&mUnk_744, &x);
-    SubtractFromVec(&mUnk_744, &mLadderEndPos);
-    v = *(Unk0200fe80A *) vfunc_130();
+    SubtractFromVec(&mUnk_744, mLadderEndPos);
+    v = *(Unk0200fe80A *) vfunc_08();
     v.m.z = v.m.z - 0x3000;
-    mPosX = v.m.x;
-    mPosY = v.m.y;
-    mPosZ = v.m.z;
+    mPos.x = v.m.x;
+    mPos.y = v.m.y;
+    mPos.z = v.m.z;
 }
 
-void UnkStruct_02007bc4::EnterLadderDownState() {
+void Player::EnterLadderDownState() {
     Vec3 v;
     Vec3 w;
     mState = 35;
@@ -2001,15 +1999,15 @@ void UnkStruct_02007bc4::EnterLadderDownState() {
     ResetStateFields();
     mHitAreaEnabled = 1;
     mTerrainEnabled = 1;
-    v = *vfunc_130();
+    v = *vfunc_08();
     CopyVec(&mLadderEndPos, &v);
     mLadderEndPos.z = mLadderEndPos.z + 0x4000;
-    w = *vfunc_130();
+    w = *vfunc_08();
     CopyVec(&mUnk_744, &w);
-    SubtractFromVec(&mUnk_744, &mLadderEndPos);
+    SubtractFromVec(&mUnk_744, mLadderEndPos);
 }
 
-void UnkStruct_02007bc4::EnterState30() {
+void Player::EnterState30() {
     mState = 30;
     mStateFrames = 0;
     SetMotion(1);
@@ -2020,7 +2018,7 @@ void UnkStruct_02007bc4::EnterState30() {
     SetCharacterTurnEnabled(this, 0);
 }
 
-void UnkStruct_02007bc4::EnterState31() {
+void Player::EnterState31() {
     mState = 31;
     mStateFrames = 0;
     SetMotion(1);
@@ -2031,7 +2029,7 @@ void UnkStruct_02007bc4::EnterState31() {
     SetCharacterTurnEnabled(this, 0);
 }
 
-void UnkStruct_02007bc4::EnterState38() {
+void Player::EnterState38() {
     mState = 38;
     mStateFrames = 0;
     SetMotion(1);
@@ -2040,7 +2038,7 @@ void UnkStruct_02007bc4::EnterState38() {
     mTerrainEnabled = 1;
 }
 
-void UnkStruct_02007bc4::EnterState39() {
+void Player::EnterState39() {
     mState = 39;
     mStateFrames = 0;
     SetMotion(3);
@@ -2048,7 +2046,7 @@ void UnkStruct_02007bc4::EnterState39() {
     mHitAreaEnabled = 0;
 }
 
-void UnkStruct_02007bc4::EnterState41() {
+void Player::EnterState41() {
     mState = 41;
     mStateFrames = 0;
     SetMotion(7);
@@ -2056,7 +2054,7 @@ void UnkStruct_02007bc4::EnterState41() {
     mHitAreaEnabled = 0;
 }
 
-void UnkStruct_02007bc4::EnterState42() {
+void Player::EnterState42() {
     mState = 42;
     mStateFrames = 0;
     SetMotion(7);
@@ -2064,7 +2062,7 @@ void UnkStruct_02007bc4::EnterState42() {
     mHitAreaEnabled = 0;
 }
 
-void UnkStruct_02007bc4::EnterState43() {
+void Player::EnterState43() {
     mState = 43;
     mStateFrames = 0;
     SetMotion(6);
@@ -2072,14 +2070,14 @@ void UnkStruct_02007bc4::EnterState43() {
     mHitAreaEnabled = 0;
 }
 
-void UnkStruct_02007bc4::EnterState44() {
+void Player::EnterState44() {
     mState = 44;
     mStateFrames = 0;
     SetMotion(6);
     ResetStateFields();
 }
 
-void UnkStruct_02007bc4::EnterState45() {
+void Player::EnterState45() {
     mState = 45;
     mStateFrames = 0;
     SetMotion(6);
@@ -2088,7 +2086,7 @@ void UnkStruct_02007bc4::EnterState45() {
     StartFallFgm(mFgmHandles);
 }
 
-void UnkStruct_02007bc4::EnterLandingState(u32 frames) {
+void Player::EnterLandingState(u32 frames) {
     mState = 40;
     mStateFrames = 0;
     SetMotion(11);
@@ -2097,7 +2095,7 @@ void UnkStruct_02007bc4::EnterLandingState(u32 frames) {
     mLandingFrameCount = frames;
 }
 
-void UnkStruct_02007bc4::EnterStandLandingState(u32 frames) {
+void Player::EnterStandLandingState(u32 frames) {
     mState = 40;
     mStateFrames = 0;
     SetMotion(1);
@@ -2107,7 +2105,7 @@ void UnkStruct_02007bc4::EnterStandLandingState(u32 frames) {
     mLandingFrameCount = frames;
 }
 
-void UnkStruct_02007bc4::EnterDamageStateStill() {
+void Player::EnterDamageStateStill() {
     mState = 46;
     mStateFrames = 0;
     SetMotion(5);
@@ -2118,7 +2116,7 @@ void UnkStruct_02007bc4::EnterDamageStateStill() {
     mPushGravity = 0;
 }
 
-void UnkStruct_02007bc4::EnterDamageState(Vec3 *push, s32 gravity) {
+void Player::EnterDamageState(Vec3 *push, s32 gravity) {
     mState = 46;
     mStateFrames = 0;
     SetMotion(5);
@@ -2135,7 +2133,7 @@ void UnkStruct_02007bc4::EnterDamageState(Vec3 *push, s32 gravity) {
     mInvincibleTimerPaused = 1;
 }
 
-void UnkStruct_02007bc4::EnterRideDamageStateStill() {
+void Player::EnterRideDamageStateStill() {
     mState = 23;
     mStateFrames = 0;
     SetMotion(16);
@@ -2146,7 +2144,7 @@ void UnkStruct_02007bc4::EnterRideDamageStateStill() {
     mPushGravity = 0;
 }
 
-void UnkStruct_02007bc4::EnterRideDamageState(Vec3 *push, s32 gravity) {
+void Player::EnterRideDamageState(Vec3 *push, s32 gravity) {
     mState = 23;
     mStateFrames = 0;
     SetMotion(16);
@@ -2162,7 +2160,7 @@ void UnkStruct_02007bc4::EnterRideDamageState(Vec3 *push, s32 gravity) {
     mInvincibleTimerPaused = 1;
 }
 
-void UnkStruct_02007bc4::EnterState47() {
+void Player::EnterState47() {
     mState = 47;
     mStateFrames = 0;
     SetMotion(6);
@@ -2171,7 +2169,7 @@ void UnkStruct_02007bc4::EnterState47() {
     mInvincibleTimerPaused = 1;
 }
 
-void UnkStruct_02007bc4::EnterState48(Vec3 *push) {
+void Player::EnterState48(Vec3 *push) {
     mState = 48;
     mStateFrames = 0;
     SetMotion(7);
@@ -2195,7 +2193,7 @@ void UnkStruct_02007bc4::EnterState48(Vec3 *push) {
     }
 }
 
-void UnkStruct_02007bc4::EnterState49(Vec3 *push) {
+void Player::EnterState49(Vec3 *push) {
     mState = 49;
     mStateFrames = 0;
     SetMotion(5);
@@ -2220,7 +2218,7 @@ void UnkStruct_02007bc4::EnterState49(Vec3 *push) {
     }
 }
 
-void UnkStruct_02007bc4::EnterState50(Vec3 *push) {
+void Player::EnterState50(Vec3 *push) {
     mState = 50;
     mStateFrames = 0;
     SetMotion(6);
@@ -2241,7 +2239,7 @@ void UnkStruct_02007bc4::EnterState50(Vec3 *push) {
     mInvincibleTimerPaused = 1;
 }
 
-void UnkStruct_02007bc4::EnterState51() {
+void Player::EnterState51() {
     mState = 51;
     mStateFrames = 0;
     SetMotion(1);
@@ -2252,7 +2250,7 @@ void UnkStruct_02007bc4::EnterState51() {
     SetDamageFlash(1);
 }
 
-void UnkStruct_02007bc4::EnterState20() {
+void Player::EnterState20() {
     mState = 20;
     mStateFrames = 0;
     SetMotion(14);
@@ -2261,17 +2259,17 @@ void UnkStruct_02007bc4::EnterState20() {
     mTerrainEnabled = 1;
 }
 
-void UnkStruct_02007bc4::EnterState21() {
+void Player::EnterState21() {
     mState = 21;
     mStateFrames = 0;
     SetMotion(15);
     ResetStateFields();
     mHitAreaEnabled = 0;
     mTerrainEnabled = 1;
-    mUnk_3d0 = mRunSpeedMax;
+    mCharacterSpeed = mRunSpeedMax;
 }
 
-void UnkStruct_02007bc4::EnterState18() {
+void Player::EnterState18() {
     mState = 18;
     mStateFrames = 0;
     SetMotion(1);
@@ -2280,7 +2278,7 @@ void UnkStruct_02007bc4::EnterState18() {
     mTerrainEnabled = 1;
 }
 
-void UnkStruct_02007bc4::EnterState19() {
+void Player::EnterState19() {
     mState = 19;
     mStateFrames = 0;
     SetMotion(12);
@@ -2289,7 +2287,7 @@ void UnkStruct_02007bc4::EnterState19() {
     mTerrainEnabled = 1;
 }
 
-void UnkStruct_02007bc4::EnterState22() {
+void Player::EnterState22() {
     ReleaseRide();
     mState = 22;
     mStateFrames = 0;
@@ -2297,13 +2295,13 @@ void UnkStruct_02007bc4::EnterState22() {
     ResetStateFields();
     mHitAreaEnabled = 0;
     mTerrainEnabled = 1;
-    Unk02003260A *b = PlaceRidePokemon();
+    Character *b = PlaceRidePokemon();
     if (b != NULL) {
         if (mUnk_75c != 0) {
-            b->vfunc_70();
+            b->func_0200232c();
         } else {
             RemoveMemberCharacter(&gGameData->mParties[mPartyIndex], b);
         }
     }
-    SetupJumpTo(vfunc_130());
+    SetupJumpTo(vfunc_08());
 }

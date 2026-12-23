@@ -78,9 +78,9 @@ Character::Character(Map *b) : CollCommon(0, this), MapAccess(b), MapColl(0x1000
     mTalkMessageId = 0;
     mScriptThread = 0;
     mSpawnCharacterId = 0;
-    AddActiveCharacter(gCharacterMgr, (Unk02003260A *) this);
+    AddActiveCharacter(gCharacterMgr, this);
     mPos.x = mPos.y = mPos.z = 0;
-    mUnk_390.x = mUnk_390.y = mUnk_390.z = 0;
+    mPrevPos.x = mPrevPos.y = mPrevPos.z = 0;
     mCollisionPos.x = mCollisionPos.y = mCollisionPos.z = 0;
     mBodyOffsetX = mBodyOffsetY = mBodyOffsetZ = 0;
     mCharacterVelocity.x = mCharacterVelocity.y = mCharacterVelocity.z = 0;

@@ -177,7 +177,7 @@ void Pokemon::UpdateKnockbackState(Vec3 *move) {
     scaled = *ScaleVec(&copy, 0xf31);
     CopyVec(&velocity, &scaled);
     CopyVec(&mHitVelocity, &velocity);
-    AddToVec(move, &velocity);
+    AddToVec(move, velocity);
     switch (mStep) {
         case 0:
             ClearCaptureBlockedFlag();
@@ -291,7 +291,7 @@ void Pokemon::UpdatePushSpinState(Vec3 *move) {
             mStateTimer = 3;
             mStep = 1;
         case 1:
-            AddToVec(move, &mHitVelocity);
+            AddToVec(move, mHitVelocity);
             if (mStateTimer == 0) {
                 mTurnHeading = MapRandomSigned(0x3244);
                 mStateTimer = 120;

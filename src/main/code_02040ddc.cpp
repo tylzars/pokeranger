@@ -16,7 +16,7 @@ void Pokemon::ResetGrowth() {
 }
 
 int Pokemon::IsBlockedPosition(Vec3 *position) {
-    s32 flags = GetProbeNonFlowCollisionAt(&(MapColl &) *this, position);
+    s32 flags = GetProbeNonFlowCollisionAt(*this, position);
     s32 mask = 6;
     if (mKind == 0 || mKind == 2) {
         mask |= 0x20000000;
@@ -28,7 +28,7 @@ int Pokemon::IsBlockedPosition(Vec3 *position) {
 }
 
 int Pokemon::IsNoRestPosition(Vec3 *position) {
-    if ((GetProbeNonFlowCollisionAt(&(MapColl &) *this, position) & 0x10000000) != 0) {
+    if ((GetProbeNonFlowCollisionAt(*this, position) & 0x10000000) != 0) {
         return TRUE;
     }
     return FALSE;

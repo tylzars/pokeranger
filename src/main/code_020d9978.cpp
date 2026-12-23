@@ -240,7 +240,7 @@ void RunUnwindActions(Unk020da588D *state, Unk020da588B *info, u8 *target) {
                 if (record->mDestructor != NULL) {
                     value = record->mObject;
                     if (state->mUnk_04 == value) {
-                        state->mUnk_08 = (u32) record->mDestructor;
+                        state->mUnk_08 = record->mDestructor;
                     } else {
                         record->mDestructor(value, dtorArg);
                     }

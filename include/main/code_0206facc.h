@@ -30,13 +30,14 @@ public:
     /* 3d */ u8 pad_3d[0x3];
 };
 
-class UnkStruct_0206facc {
+// The eight flying effects and the count of arrivals not yet taken.
+class FlyingEffectSet {
 public:
-    UnkStruct_0206facc();
-    ~UnkStruct_0206facc();
+    FlyingEffectSet();
+    ~FlyingEffectSet();
     void func_0206facc(Vec3 *a, Vec3 *b);
 
     /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ UnkStruct_0206fb6c mUnk_08[8];
+    /* 04 */ s32 mArrivedCount;
+    /* 08 */ UnkStruct_0206fb6c mEffects[8];
 };

@@ -21,5 +21,5 @@
 #define CELL_EDGE_MASK 0xf00000
 
 extern "C" {
-s32 GetWallOverlapSides(MapColl *probe, s32 *pos, s32 *bounds, s32 *cell, s32 radius);
+s32 GetWallOverlapSides(MapColl &probe, s32 *pos, s32 *bounds, s32 *cell, s32 radius);
 }

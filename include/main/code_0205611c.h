@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct Unk02003260A;
+class Character;
 class Map;
 struct GeneList;
 #define GENE_CAPTURES_TOTAL 1
@@ -10,7 +10,7 @@ struct GeneList;
 struct GeneConditions;
 class Map;
 
-void AddGeneConditionHits(GeneConditions *geneState, Unk02003260A *object, s32 row);
+void AddGeneConditionHits(GeneConditions *geneState, Character *object, s32 row);
 BOOL CanPickGeneListItem(GeneConditions *geneState, s32 index);
 void AdvanceGeneConditions(GeneConditions *geneState, Map *map);
 s32 NopIsTideKind0();

@@ -8,6 +8,6 @@
 void RemovePolygonEffectByRef(PolygonEffectRef *ref) {
     PolygonEffect *effect = FindPolygonEffectById(gPolygonEffectMgr->mEffects, ref->mId);
     if (effect != NULL) {
-        RemovePolygonEffect((Unk02068fa4 *) effect);
+        RemovePolygonEffect(effect);
     }
 }

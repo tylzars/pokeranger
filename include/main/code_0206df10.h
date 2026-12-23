@@ -11,4 +11,4 @@
 void AdvanceEffectSteering(EffectControl *effect);
 void SetEffectSteerDirection(EffectControl *effect, Vec3 *direction, s32 turns);
 void ClearEffectSteering(EffectControl *effect);
-void SetEffectHitCallback(EffectControl *effect, void (*callback)(Unk02024a4c *, Unk020655e0 *));
+void SetEffectHitCallback(EffectControl *effect, void (*callback)(HitArea *, HitArea *));

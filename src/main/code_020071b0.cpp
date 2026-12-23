@@ -20,13 +20,12 @@ void ResetZSort(ZSort *entry) {
     entry->mNext = entry->mPrev;
 }
 
-void DrawOrAddZSort(void *self, s32 sortKey, s32 unused) {
-    ZSort *entry = (ZSort *) self;
-    if (entry->mAttr.mAlpha == 31 || entry->mAttr.mAlpha == 0) {
-        entry->Draw();
+void DrawOrAddZSort(ZSort &entry, s32 sortKey, s32 unused) {
+    if (entry.mAttr.mAlpha == 31 || entry.mAttr.mAlpha == 0) {
+        entry.Draw();
     } else {
-        entry->mSortKey = sortKey;
-        AddZSort(entry);
+        entry.mSortKey = sortKey;
+        AddZSort(&entry);
     }
 }
 
@@ -114,15 +113,15 @@ void WritePolygonAttr(PolygonAttr *current, PolygonAttr *attr, u32 polygonId) {
     }
 }
 
-void SetZSortPolygonAttr(ZSort *entry, s32 light, s32 polygonMode, s32 cullMode, s32 polygonId, s32 alpha,
+void SetZSortPolygonAttr(ZSort &entry, s32 light, s32 polygonMode, s32 cullMode, s32 polygonId, s32 alpha,
                          s32 miscFlags) {
-    entry->mAttr.mLight = light;
-    entry->mAttr.mPolygonMode = polygonMode;
-    entry->mAttr.mCullMode = cullMode;
-    entry->mAttr.mPolygonId = polygonId;
-    entry->mAttr.mAlpha = alpha;
-    entry->mAttr.mMiscFlags = miscFlags;
-    entry->mAttr.mIsSet = TRUE;
+    entry.mAttr.mLight = light;
+    entry.mAttr.mPolygonMode = polygonMode;
+    entry.mAttr.mCullMode = cullMode;
+    entry.mAttr.mPolygonId = polygonId;
+    entry.mAttr.mAlpha = alpha;
+    entry.mAttr.mMiscFlags = miscFlags;
+    entry.mAttr.mIsSet = TRUE;
 }
 
 // Sets up the camera and, if that succeeds, empties the sorted list.

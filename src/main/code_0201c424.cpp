@@ -43,7 +43,7 @@ MissionState *InitMissionState(MissionState *state, MissionState *request, SaveD
     state->mIsFreeMode = request->mIsFreeMode;
     state->mUnk_0d = request->mUnk_0d;
     if (request->mMissionId >= 0x1000) {
-        Unk020f18b4 *d = gMissionData;
+        MissionData *d = gMissionData;
         s32 t = request->mMissionId - 0x1000;
         ScenarioListEntry *e;
         if (t < 0) {
@@ -71,9 +71,9 @@ MissionState *InitMissionState(MissionState *state, MissionState *request, SaveD
         state->mUnk_20 = save->mMissionState.mUnk_1c;
         state->mRestartScriptId = save->mMissionState.mRestartScriptId;
         state->mRestartMessageId = save->mMissionState.mRestartMessageId;
-        CopyMissionVariablesFromSaveData((MissionData *) gMissionData, save);
+        CopyMissionVariablesFromSaveData(gMissionData, save);
     } else if (state->mIsFreeMode == 0) {
-        ClearMissionVariables((MissionData *) gMissionData);
+        ClearMissionVariables(gMissionData);
     }
     u32 t = request->mMissionId;
     switch (request->mMissionId) {
@@ -169,9 +169,9 @@ s32 DirectionToAngle(s32 direction) {
     return direction;
 }
 
-void ModeBase::StartScriptThread(s32 b, s32 c, Unk02003260A *d) {}
+void ModeBase::StartScriptThread(s32 b, s32 c, Character *d) {}
 
-void ModeMgr::StartScriptThread(s32 b, s32 c, Unk02003260A *d) {
+void ModeMgr::StartScriptThread(s32 b, s32 c, Character *d) {
     if (mCurrentMode != 0) {
         mCurrentMode->StartScriptThread(b, c, d);
     }
@@ -185,7 +185,7 @@ Map *CreateMissionMap(MissionState *state) {
     MissionInfo *info;
     s32 player;
     s32 entry = state->mMissionInfoIndex;
-    Unk020f18b4 *missionData = gMissionData;
+    MissionData *missionData = gMissionData;
     s32 hasInfo = 0;
     if (missionData->mLoadedData != NULL) {
         hasInfo = missionData->mLoadedData->mMissionInfo != 0;
@@ -224,7 +224,7 @@ Map *CreateMissionMap(MissionState *state) {
         params.mMapMissionId = number;
         params.mUsesCommonEntry = 0;
     }
-    map = LoadFieldMap(gMapMgr, (MapCreateParams *) &params, 0);
+    map = LoadFieldMap(gMapMgr, &params, 0);
     zero.x = 0;
     zero.y = 0;
     zero.z = 0;

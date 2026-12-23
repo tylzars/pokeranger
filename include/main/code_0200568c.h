@@ -3,9 +3,9 @@
 #include "types.h"
 #include "main/code_020651f8.h"
 
-struct Unk02003260A;
+class Character;
 
-Unk02003260A *func_0200568c(Unk02003260A *a);
+Character *func_0200568c(Character *a);
 
 extern u8 data_020e434c[];
 extern u8 data_020e44f0[];

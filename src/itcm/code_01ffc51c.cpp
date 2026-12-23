@@ -33,8 +33,8 @@
 
 #pragma thumb off
 
-static inline void ClampCellToMap(MapColl *probe, s32 *x, s32 *z) {
-    MapCollHeader *header = probe->mMap->mCollHeader;
+static inline void ClampCellToMap(MapColl &probe, s32 *x, s32 *z) {
+    MapCollHeader *header = probe.mMap->mCollHeader;
     if (header != NULL) {
         if (*x < 0) {
             *x = 0;
@@ -49,8 +49,8 @@ static inline void ClampCellToMap(MapColl *probe, s32 *x, s32 *z) {
     }
 }
 
-static inline MapCellAttr *GetProbeCellAttr(MapColl *probe, s32 x, s32 z) {
-    Map *map = probe->mMap;
+static inline MapCellAttr *GetProbeCellAttr(MapColl &probe, s32 x, s32 z) {
+    Map *map = probe.mMap;
     MapCollHeader *header = map->mCollHeader;
     if (header != NULL && x >= 0 && x < header->mWidth && z >= 0 && z < header->mHeight) {
         u16 *cells = header->mCells + header->mWidth * z;
@@ -149,10 +149,10 @@ static inline void SubtractCopyFromVec(Vec3 *target, Vec3 *source) {
     copy.x = source->x;
     copy.y = source->y;
     copy.z = source->z;
-    SubtractFromVec(target, &copy);
+    SubtractFromVec(target, copy);
 }
 
-extern "C" s32 SweepProbeAgainstWalls(MapColl *probe, Vec3 *start, Vec3 *target) {
+extern "C" s32 SweepProbeAgainstWalls(MapColl &probe, Vec3 *start, Vec3 *target) {
     Vec3 delta;
     VecXz startLocal;
     VecXz move;
@@ -173,15 +173,15 @@ extern "C" s32 SweepProbeAgainstWalls(MapColl *probe, Vec3 *start, Vec3 *target)
     delta.z = start->z;
     SubtractCopyFromVec(&delta, target);
     GetVecLengthXZ(&delta);
-    probe->mHit = FALSE;
-    probe->mStuck = FALSE;
-    probe->mHitCollision.mCollision = 0;
-    probe->mHitCollision.mTerrain = 0;
-    if (probe->mDisabled != 0) {
+    probe.mHit = FALSE;
+    probe.mStuck = FALSE;
+    probe.mHitCollision.mCollision = 0;
+    probe.mHitCollision.mTerrain = 0;
+    if (probe.mDisabled != 0) {
         return FALSE;
     }
-    radius = probe->mRadius;
-    Vec3 origin = probe->mMap->mOrigin;
+    radius = probe.mRadius;
+    Vec3 origin = probe.mMap->mOrigin;
     s32 bounds[4];
     startLocal.mX = start->x - origin.x;
     startLocal.mZ = start->z - origin.z;
@@ -193,7 +193,7 @@ extern "C" s32 SweepProbeAgainstWalls(MapColl *probe, Vec3 *start, Vec3 *target)
     s32 minZ = startLocal.mZ;
     s32 maxX = startLocal.mX;
     s32 maxZ = startLocal.mZ;
-    s32 margin = probe->mRadius + 0x800;
+    s32 margin = probe.mRadius + 0x800;
     SetCellFromPos(startCell, startLocal);
     minX -= margin;
     minZ -= margin;
@@ -204,14 +204,14 @@ extern "C" s32 SweepProbeAgainstWalls(MapColl *probe, Vec3 *start, Vec3 *target)
     ClampCellToMap(probe, &bounds[2], &bounds[3]);
     pushSides = GetProbePushSides(probe, &startLocal.mX, bounds, startCell);
     if (pushSides == WALL_SIDES_STUCK) {
-        probe->mContactPos = probe->mReflectPos = probe->mHitPos = *start;
-        probe->mHit = TRUE;
-        probe->mStuck = TRUE;
+        probe.mContactPos = probe.mReflectPos = probe.mHitPos = *start;
+        probe.mHit = TRUE;
+        probe.mStuck = TRUE;
         return TRUE;
     }
     if (pushSides != 0) {
         move = GetPushDirection(pushSides);
-        endLocal = AddVecXz(startLocal, ScaleVecXz(move, probe->mRadius));
+        endLocal = AddVecXz(startLocal, ScaleVecXz(move, probe.mRadius));
     }
     if (move.mX == 0) {
         if (move.mZ < 0) {
@@ -244,7 +244,7 @@ extern "C" s32 SweepProbeAgainstWalls(MapColl *probe, Vec3 *start, Vec3 *target)
     s32 highX, highZ, sweepMargin, probeRadius, lowX, lowZ;
     highZ = startLocal.mZ;
     highX = startLocal.mX;
-    probeRadius = probe->mRadius;
+    probeRadius = probe.mRadius;
     if (highX < endLocal.mX) {
         lowX = highX;
         highX = endLocal.mX;
@@ -317,14 +317,14 @@ extern "C" s32 SweepProbeAgainstWalls(MapColl *probe, Vec3 *start, Vec3 *target)
                         }
                         if (startLocal.mX < cellMinX) {
                             s32 sideGap = cellMinX - startLocal.mX;
-                            chordOffset = FX_Sqrt(radiusSquared - (s32) (((s64) sideGap * sideGap + 0x800) >> 12));
+                            chordOffset = FX_Sqrt(radiusSquared - MUL_FIXED12_ROUNDED(sideGap, sideGap));
                             if (chordOffset == 0) {
                                 continue;
                             }
                             hitKind = WALL_HIT_CORNER_MIN_X_MAX_Z;
                         } else if (cellMaxX < startLocal.mX) {
                             s32 sideGap = startLocal.mX - cellMaxX;
-                            chordOffset = FX_Sqrt(radiusSquared - (s32) (((s64) sideGap * sideGap + 0x800) >> 12));
+                            chordOffset = FX_Sqrt(radiusSquared - MUL_FIXED12_ROUNDED(sideGap, sideGap));
                             if (chordOffset == 0) {
                                 continue;
                             }
@@ -353,14 +353,14 @@ extern "C" s32 SweepProbeAgainstWalls(MapColl *probe, Vec3 *start, Vec3 *target)
                         }
                         if (startLocal.mX < cellMinX) {
                             s32 sideGap = cellMinX - startLocal.mX;
-                            chordOffset = FX_Sqrt(radiusSquared - (s32) (((s64) sideGap * sideGap + 0x800) >> 12));
+                            chordOffset = FX_Sqrt(radiusSquared - MUL_FIXED12_ROUNDED(sideGap, sideGap));
                             if (chordOffset == 0) {
                                 continue;
                             }
                             hitKind = WALL_HIT_CORNER_MIN_X_MIN_Z;
                         } else if (cellMaxX < startLocal.mX) {
                             s32 sideGap = startLocal.mX - cellMaxX;
-                            chordOffset = FX_Sqrt(radiusSquared - (s32) (((s64) sideGap * sideGap + 0x800) >> 12));
+                            chordOffset = FX_Sqrt(radiusSquared - MUL_FIXED12_ROUNDED(sideGap, sideGap));
                             if (chordOffset == 0) {
                                 continue;
                             }
@@ -389,14 +389,14 @@ extern "C" s32 SweepProbeAgainstWalls(MapColl *probe, Vec3 *start, Vec3 *target)
                         }
                         if (startLocal.mZ < cellMinZ) {
                             s32 sideGap = cellMinZ - startLocal.mZ;
-                            chordOffset = FX_Sqrt(radiusSquared - (s32) (((s64) sideGap * sideGap + 0x800) >> 12));
+                            chordOffset = FX_Sqrt(radiusSquared - MUL_FIXED12_ROUNDED(sideGap, sideGap));
                             if (chordOffset == 0) {
                                 continue;
                             }
                             hitKind = WALL_HIT_CORNER_MAX_X_MIN_Z;
                         } else if (cellMaxZ < startLocal.mZ) {
                             s32 sideGap = startLocal.mZ - cellMaxZ;
-                            chordOffset = FX_Sqrt(radiusSquared - (s32) (((s64) sideGap * sideGap + 0x800) >> 12));
+                            chordOffset = FX_Sqrt(radiusSquared - MUL_FIXED12_ROUNDED(sideGap, sideGap));
                             if (chordOffset == 0) {
                                 continue;
                             }
@@ -425,14 +425,14 @@ extern "C" s32 SweepProbeAgainstWalls(MapColl *probe, Vec3 *start, Vec3 *target)
                         }
                         if (startLocal.mZ < cellMinZ) {
                             s32 sideGap = cellMinZ - startLocal.mZ;
-                            chordOffset = FX_Sqrt(radiusSquared - (s32) (((s64) sideGap * sideGap + 0x800) >> 12));
+                            chordOffset = FX_Sqrt(radiusSquared - MUL_FIXED12_ROUNDED(sideGap, sideGap));
                             if (chordOffset == 0) {
                                 continue;
                             }
                             hitKind = WALL_HIT_CORNER_MIN_X_MIN_Z;
                         } else if (cellMaxZ < startLocal.mZ) {
                             s32 sideGap = startLocal.mZ - cellMaxZ;
-                            chordOffset = FX_Sqrt(radiusSquared - (s32) (((s64) sideGap * sideGap + 0x800) >> 12));
+                            chordOffset = FX_Sqrt(radiusSquared - MUL_FIXED12_ROUNDED(sideGap, sideGap));
                             if (chordOffset == 0) {
                                 continue;
                             }
@@ -666,13 +666,13 @@ extern "C" s32 SweepProbeAgainstWalls(MapColl *probe, Vec3 *start, Vec3 *target)
         stopPos.x = origin.x + ((endLocal.mX << 6) >> 6);
         stopPos.y = target->y;
         stopPos.z = origin.z + ((endLocal.mZ << 6) >> 6);
-        probe->mContactPos = probe->mHitPos = probe->mReflectPos = stopPos;
+        probe.mContactPos = probe.mHitPos = probe.mReflectPos = stopPos;
         hitCol = stopPos.x >> 12;
         hitRow = stopPos.z >> 12;
         hitAttr = GetProbeCellAttr(probe, hitCol, hitRow);
-        probe->mHitCollision.mCollision = hitAttr->mCollision;
-        probe->mHitCollision.mTerrain = hitAttr->mTerrain;
-        probe->mHit = TRUE;
+        probe.mHitCollision.mCollision = hitAttr->mCollision;
+        probe.mHitCollision.mTerrain = hitAttr->mTerrain;
+        probe.mHit = TRUE;
     } else {
         if ((moveOctant == MOVE_DIR_NEG_X && bestKind == WALL_HIT_EDGE_MAX_X) ||
             (moveOctant == MOVE_DIR_POS_X && bestKind == WALL_HIT_EDGE_MIN_X)) {
@@ -731,8 +731,7 @@ extern "C" s32 SweepProbeAgainstWalls(MapColl *probe, Vec3 *start, Vec3 *target)
             while (1) {
                 gapX = hitX - contactX;
                 gapZ = hitZ - contactZ;
-                gapLength =
-                    FX_Sqrt((s32) (((s64) gapX * gapX + 0x800) >> 12) + (s32) (((s64) gapZ * gapZ + 0x800) >> 12));
+                gapLength = FX_Sqrt(MUL_FIXED12_ROUNDED(gapX, gapX) + MUL_FIXED12_ROUNDED(gapZ, gapZ));
                 if (gapLength > sweepRadius) {
                     break;
                 }
@@ -750,8 +749,7 @@ extern "C" s32 SweepProbeAgainstWalls(MapColl *probe, Vec3 *start, Vec3 *target)
             normalZ = DivideFixed(gapZ << 6, gapLength);
             alongX = MUL_FIXED12_ROUNDED(restX, normalX) >> 6;
             alongZ = MUL_FIXED12_ROUNDED(restZ, normalZ) >> 6;
-            alongLength =
-                FX_Sqrt((s32) (((s64) alongX * alongX + 0x800) >> 12) + (s32) (((s64) alongZ * alongZ + 0x800) >> 12));
+            alongLength = FX_Sqrt(MUL_FIXED12_ROUNDED(alongX, alongX) + MUL_FIXED12_ROUNDED(alongZ, alongZ));
             if (alongLength < 64) {
                 slideX = hitX + restX;
                 slideZ = hitZ + restZ;
@@ -761,19 +759,19 @@ extern "C" s32 SweepProbeAgainstWalls(MapColl *probe, Vec3 *start, Vec3 *target)
                 slideZ = hitZ + restZ + (MUL_FIXED12_ROUNDED(normalZ, pushLength) >> 6);
             }
         }
-        probe->mContactPos.x = origin.x + (contactX >> 6);
-        probe->mContactPos.y = start->y;
-        probe->mContactPos.z = origin.z + (contactZ >> 6);
-        probe->mHitPos.x = origin.x + (hitX >> 6);
-        probe->mHitPos.y = start->y;
-        probe->mHitPos.z = origin.z + (hitZ >> 6);
-        probe->mReflectPos.x = origin.x + (slideX >> 6);
-        probe->mReflectPos.y = start->y;
-        probe->mReflectPos.z = origin.z + (slideZ >> 6);
+        probe.mContactPos.x = origin.x + (contactX >> 6);
+        probe.mContactPos.y = start->y;
+        probe.mContactPos.z = origin.z + (contactZ >> 6);
+        probe.mHitPos.x = origin.x + (hitX >> 6);
+        probe.mHitPos.y = start->y;
+        probe.mHitPos.z = origin.z + (hitZ >> 6);
+        probe.mReflectPos.x = origin.x + (slideX >> 6);
+        probe.mReflectPos.y = start->y;
+        probe.mReflectPos.z = origin.z + (slideZ >> 6);
         hitAttr = GetProbeCellAttr(probe, hitCol, hitRow);
-        probe->mHitCollision.mCollision = hitAttr->mCollision;
-        probe->mHitCollision.mTerrain = hitAttr->mTerrain;
-        probe->mHit = TRUE;
+        probe.mHitCollision.mCollision = hitAttr->mCollision;
+        probe.mHitCollision.mTerrain = hitAttr->mTerrain;
+        probe.mHit = TRUE;
     }
     return TRUE;
 }

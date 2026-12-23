@@ -28,4 +28,4 @@ struct Unk020021e8 {
     /* 0x00 */ AnimList *mAnimList;
 };
 
-BOOL SetAnim(void *player, ObjDescEntry *source, s32 animIndex);
+BOOL SetAnim(AnimPlayer *player, ObjDescEntry *source, s32 animIndex);

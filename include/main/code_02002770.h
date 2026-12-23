@@ -10,4 +10,4 @@
 
 struct CharacterMgr;
 
-void SetCharacterScript(CharacterMgr *manager, Unk02003260A *character, s32 scriptId);
+void SetCharacterScript(CharacterMgr *manager, Character *character, s32 scriptId);

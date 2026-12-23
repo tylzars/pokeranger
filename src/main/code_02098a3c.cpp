@@ -885,7 +885,7 @@ void MessageWindow::ExecCodes() {
                 break;
             case MSG_CODE_STREAM_SOUND:
                 mNextCode = mNextCode + 1;
-                PlaySharedStream((u8 *) this + 0x108, *mNextCode, 0);
+                PlaySharedStream(&mChoice, *mNextCode, 0);
                 break;
             case MSG_CODE_SOUND:
             case MSG_CODE_SOUND_FF08:
@@ -939,17 +939,16 @@ void MessageWindow::ExecCodes() {
                 mNextCode = mNextCode + 1;
                 y = mPenY;
                 x = mPenX;
-                mSavedPenPositions[*mNextCode * 2] = x;
-                savedPos = &mSavedPenPositions[*mNextCode * 2];
+                mSavedPenPositions[*mNextCode][0] = x;
+                savedPos = mSavedPenPositions[*mNextCode];
                 savedPos[1] = y;
                 break;
             }
             case MSG_CODE_RESTORE_PEN:
                 mNextCode = mNextCode + 1;
                 {
-                    u8 *savedPos = (u8 *) this + *mNextCode * 2;
-                    y = savedPos[0xf1];
-                    x = savedPos[0xf0];
+                    y = mSavedPenPositions[*mNextCode][1];
+                    x = mSavedPenPositions[*mNextCode][0];
                     mPenX = x;
                     mPenY = y;
                 }

@@ -36,9 +36,9 @@
 inline DemoArrow::DemoArrow() : EffectBase("demo/arrow.dat") {
     Vec3 position;
     mStandDesc = FindEffectBaseEntry(this, "standObjDesc");
-    SetBillboardDataAndRestart(this, mStandDesc);
+    SetBillboardDataAndRestart(*this, mStandDesc);
     SetVec(&position, 0, 0, 0x800);
-    SetBillboardPosition(this, &position);
+    SetBillboardPosition(*this, position);
     SetEffectBasePolygonId(this, 21);
 }
 
@@ -144,7 +144,7 @@ Trial::~Trial() {
     t->mValue = mSavedMapSeed;
     a->mSeed = t->mValue;
     if (mMap != NULL) {
-        ReleaseLoadedMap(gMapMgr, (Map *) mMap);
+        ReleaseLoadedMap(gMapMgr, mMap);
     }
     ResetTrial(this);
     gModeMgr->vfunc_92(0, 0);
@@ -157,59 +157,58 @@ Trial::~Trial() {
 void UpdatePinnedCharacters(Trial *trial) {
     s32 i;
     for (i = 0; i < trial->mCharacterCount; i++) {
-        Unk02003260A *character =
+        Character *character =
             IsCharacterHandleValid(&trial->mCharacters[i]) != 0 ? trial->mCharacters[i].mRef.mCharacter : NULL;
         if (character != NULL && trial->mCharacters[i].mPinned != 0) {
-            Vec3 position = *character->vfunc_130();
+            Vec3 position = *character->vfunc_08();
             position.x = trial->mCharacters[i].mPinX;
             position.z = trial->mCharacters[i].mPinZ;
-            character->vfunc_128(&position);
+            character->SetPosition(&position);
         }
     }
 }
 
-void PinCharacter(Trial *trial, UnkStruct_0204774c *map, s32 slot) {
+void PinCharacter(Trial *trial, Map *map, s32 slot) {
     TrialCharacter *entry = &trial->mCharacters[slot - 1];
-    Unk02003260A *character = IsCharacterHandleValid(entry) != 0 ? entry->mRef.mCharacter : NULL;
+    Character *character = IsCharacterHandleValid(entry) != 0 ? entry->mRef.mCharacter : NULL;
     if (character != NULL) {
         SetWaitControl(gCharacterMgr, character);
         trial->mCharacters[slot - 1].mPinned = TRUE;
-        trial->mCharacters[slot - 1].mPinX = character->vfunc_130()->x;
-        trial->mCharacters[slot - 1].mPinZ = character->vfunc_130()->z;
+        trial->mCharacters[slot - 1].mPinX = character->vfunc_08()->x;
+        trial->mCharacters[slot - 1].mPinZ = character->vfunc_08()->z;
     }
 }
 
-void MoveTrialCharacterToPoint(Trial *trial, UnkStruct_0204774c *map, s32 slot, s32 offsetX, s32 offsetY,
-                               s32 commandArg3) {
+void MoveTrialCharacterToPoint(Trial *trial, Map *map, s32 slot, s32 offsetX, s32 offsetY, s32 commandArg3) {
     TrialCharacter *entry = &trial->mCharacters[slot - 1];
-    Unk02003260A *character = IsCharacterHandleValid(entry) != 0 ? entry->mRef.mCharacter : NULL;
+    Character *character = IsCharacterHandleValid(entry) != 0 ? entry->mRef.mCharacter : NULL;
     if (character != NULL) {
         Vec3 position;
-        Vec3 origin = map->mUnk_19ec;
+        Vec3 origin = map->mOrigin;
         position.x = origin.x;
         position.y = origin.y;
         position.z = origin.z;
         position.x += (offsetX + 128) << 9;
         position.z += (96 - offsetY) << 9;
         RemoveActionControl(gCharacterMgr, character);
-        character->vfunc_e4(&position, commandArg3);
+        character->func_02002414(&position, commandArg3);
         trial->mCharacters[slot - 1].mPinned = FALSE;
     }
 }
 
-void UnpinCharacter(Trial *trial, UnkStruct_0204774c *map, s32 slot) {
+void UnpinCharacter(Trial *trial, Map *map, s32 slot) {
     TrialCharacter *entry = &trial->mCharacters[slot - 1];
-    Unk02003260A *character = IsCharacterHandleValid(entry) != 0 ? entry->mRef.mCharacter : NULL;
+    Character *character = IsCharacterHandleValid(entry) != 0 ? entry->mRef.mCharacter : NULL;
     if (character != NULL) {
         RemoveActionControl(gCharacterMgr, character);
-        character->vfunc_ec();
+        character->func_0200241c();
         trial->mCharacters[slot - 1].mPinned = FALSE;
     }
 }
 
-void StartCharacterLeaving(Trial *trial, UnkStruct_0204774c *map, s32 slot, s32 stateValue) {
+void StartCharacterLeaving(Trial *trial, Map *map, s32 slot, s32 stateValue) {
     TrialCharacter *entry = &trial->mCharacters[slot - 1];
-    Unk02003260A *character = IsCharacterHandleValid(entry) != 0 ? entry->mRef.mCharacter : NULL;
+    Character *character = IsCharacterHandleValid(entry) != 0 ? entry->mRef.mCharacter : NULL;
     if (character != NULL) {
         RemoveActionControl(gCharacterMgr, character);
         ((Pokemon *) character)->SetState110WithValue(stateValue);
@@ -218,7 +217,7 @@ void StartCharacterLeaving(Trial *trial, UnkStruct_0204774c *map, s32 slot, s32 
     }
 }
 
-BOOL IsNoCharacterLeaving(Trial *trial, UnkStruct_0204774c *map) {
+BOOL IsNoCharacterLeaving(Trial *trial, Map *map) {
     s32 i;
     for (i = 0; i < trial->mCharacterCount; i++) {
         if (IsCharacterHandleValid(&trial->mCharacters[i]) != 0 && trial->mCharacters[i].mLeaving != 0) {
@@ -233,13 +232,11 @@ void RemoveDepartedCharacters(Trial *trial) {
     s32 i;
     for (i = 0; i < trial->mCharacterCount; i++) {
         TrialCharacter *entry = &trial->mCharacters[i];
-        Unk02003260A *character = IsCharacterHandleValid(entry) != 0 ? trial->mCharacters[i].mRef.mCharacter : NULL;
+        Character *character = IsCharacterHandleValid(entry) != 0 ? trial->mCharacters[i].mRef.mCharacter : NULL;
         if (character != NULL && trial->mCharacters[i].mLeaving != 0 &&
             ((Pokemon *) character)->IsNotInState110() != 0) {
             trial->mCharacters[i].mLeaving = FALSE;
-            if (character != NULL) {
-                character->vfunc_04();
-            }
+            delete character;
             SetCharacterHandle(&entry->mRef, NULL);
         }
     }

@@ -10,5 +10,5 @@ struct VecXz {
 };
 
 extern "C" {
-s32 SweepProbeAgainstWalls(MapColl *probe, Vec3 *start, Vec3 *target);
+s32 SweepProbeAgainstWalls(MapColl &probe, Vec3 *start, Vec3 *target);
 }

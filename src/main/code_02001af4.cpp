@@ -5,5 +5,5 @@ u16 GetHeldKeys(Unk02001af4 *state) {
 }
 
 u32 GetPressedKeys(Unk02001af4 *state) {
-    return ((Unk02001af4 *) &state->mDisabled)->mPressedKeys;
+    return state->mPressedKeys;
 }

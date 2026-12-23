@@ -3,7 +3,7 @@
 #pragma thumb on
 
 Map *GetCharacterHandleMap(CharacterHandle *handle) {
-    return handle->mCharacter->mMap;
+    return handle->mCharacter->mUnk_00;
 }
 
 s32 GetCharacterHandleKind(CharacterHandle *handle) {
@@ -15,5 +15,5 @@ s32 GetCharacterHandleTypeId(CharacterHandle *handle) {
 }
 
 u16 GetCharacterHandleCharacterId(CharacterHandle *handle) {
-    return handle->mCharacter->mUnk_478;
+    return handle->mCharacter->mSpawnCharacterId;
 }

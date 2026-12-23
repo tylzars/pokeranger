@@ -4,8 +4,8 @@
 
 #pragma thumb on
 
-CachedDataFileRef *LoadDataFileRef(CachedDataFileRef *ref, const void *path) {
-    ref->mFile = FindOrLoadDataFile(GetDataFileCache(), (const char *) path);
+CachedDataFileRef *LoadDataFileRef(CachedDataFileRef *ref, const char *path) {
+    ref->mFile = FindOrLoadDataFile(GetDataFileCache(), path);
     return ref;
 }
 

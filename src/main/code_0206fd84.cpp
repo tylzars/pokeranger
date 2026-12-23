@@ -2174,10 +2174,10 @@ void MenuCompeTimer::func_v2() {
 }
 
 void func_0208ce24(MenuCompeTimer *a) {
-    HeapView *v[3];
+    HSN::HeapExpBase *v[3];
     DataFile f;
     CompressibleFile g;
-    v[1] = OFFSET_PTR(HeapView, a, 4);
+    v[1] = &a->mUnk_04;
     v[0] = ExchangeWord(&gHeapMgr->mCurrentHeap, &v[1]);
     if (a->mUnk_3c == 0) {
         ClearDataFile(&f);
@@ -2197,10 +2197,10 @@ void func_0208ce24(MenuCompeTimer *a) {
 }
 
 void func_0208cd80(MenuCompeTimer *a, s32 b) {
-    HeapView *v[3];
+    HSN::HeapExpBase *v[3];
     s32 i;
     a->mUnk_60 = b;
-    v[1] = OFFSET_PTR(HeapView, a, 4);
+    v[1] = &a->mUnk_04;
     v[0] = ExchangeWord(&gHeapMgr->mCurrentHeap, &v[1]);
     if (a->mUnk_44[0] == 0) {
         a->mUnk_44[0] = new Obj(0);
@@ -2758,17 +2758,17 @@ void UpdateMiniMap(MenuMiniMapBase *a) {
     s32 x1;
     s32 y0;
     s32 y1;
-    Vec3 v = *GetPlayerCharacter(gGameData->mParties)->vfunc_130();
+    Vec3 v = *GetPlayerCharacter(gGameData->mParties)->vfunc_08();
     Vec3 b;
     v2 = (u32) v.x << 7 >> 16;
     v3 = (u32) v.z << 7 >> 16;
     QueueCallTwoArgs(gCallQueue, 129, (u16) (v2 >> 2 & 255), (u16) (v3 >> 2 & 255));
     if (a->mMapIconFile != 0) {
         SetObjAnim(a->mMapIconObjs[0],
-                   ((0x388c - GetPlayerCharacter(gGameData->mParties)->vfunc_138()) / 0xc91 & 7) + 5);
+                   ((0x388c - GetPlayerCharacter(gGameData->mParties)->GetHeading()) / 0xc91 & 7) + 5);
         SetObjParked(a->mMapIconObjs[0], IsCharacterShownOnMap(GetPlayerCharacter(gGameData->mParties)) == 0);
         n = 0;
-        o = GetPlayerCharacter(gGameData->mParties)->mMap;
+        o = GetPlayerCharacter(gGameData->mParties)->mUnk_00;
         m = o->mCollEntryCount;
         for (i = 1; i < m; i++) {
             if (IsMapCollEntryEnabled(o, i) != 0) {
@@ -3242,7 +3242,7 @@ s32 MenuMiniMapNormal::PrintList(s32 b) {
             } else {
                 a1 = 0;
             }
-            p = LookupWazaKindAnim(this, gPokemonDataTable->mEntries[a1].mRecord->mWazaData->mWazaKind);
+            p = LookupWazaKindAnim(this, gPokemonDataTable->mEntries[a1].mRecord->mFieldParams->mWazaKind);
             if (p != ~0) {
                 for (j = 0; j < 3; j++) {
                     if (CountPokemonMembers(gGameData->mParties) != 0) {
@@ -4805,7 +4805,7 @@ void MenuMissionQuestBase::PrintDetail() {
     u16 *c;
     u16 *d;
     u16 *e;
-    Unk020f18b4 *w;
+    MissionData *w;
     FontHolder *g;
     MenuFontRow *h;
     MenuFontRow *j;
@@ -5025,7 +5025,7 @@ void MenuMissionQuestBase::LoadClientPicture() {
         if (v >= DELIVERY_MISSION_FIRST_ID && v < 0x1040) {
             h = *OFFSET_PTR(u16, OFFSET_PTR(u8, gGameData, (v - DELIVERY_MISSION_FIRST_ID) * 0x56c), 0x74);
         } else {
-            Unk020f18b4 *g = gMissionData;
+            MissionData *g = gMissionData;
             s32 k = v - 0x1000;
             if (k < 0) {
                 k = 0;
@@ -6178,7 +6178,7 @@ void MenuSetUp::LoadSetUpBgs() {
     SetBgScreenMap(&mSampleBg, mSampleScreenMap);
     InitBg(&mSampleBg, mSampleBgIndex, 0x1000, 32, 0x400);
     SetupBg(&mSampleBg, mSampleBgDesc, mSampleBgIndex, 0, 0);
-    ActivateBgHandle(&(BgHandle &) *this);
+    ActivateBgHandle(*this);
     QueueMessageWindowStyleSample();
     CreateButtons();
     if (IsSetUpFileOpen(&d) != 0) {
@@ -6785,7 +6785,7 @@ void MenuPokemon::PrintProfile() {
     if (IsZukanEntryCaptured(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mSpeciesNo) == 1 &&
         mUnk_0014.mDetailsHidden == 0) {
         Unk0208339cA k1 = (Unk0208339cA) mSpecies;
-        t = GetKindText(gMessageTextMgr, 22, data_020e94d0[gPokemonDataTable->mEntries[(s32) k1].mRecord->mUnk_02]);
+        t = GetKindText(gMessageTextMgr, 22, data_020e94d0[gPokemonDataTable->mEntries[(s32) k1].mRecord->mTypeIndex]);
         PrintText(&mTextPrinter, t);
     } else {
         t = GetKindText(gMessageTextMgr, 22, 0xd40070);
@@ -6803,7 +6803,7 @@ void MenuPokemon::PrintProfile() {
         mTextPrinter.mPenX = 75;
         t = GetKindText(gMessageTextMgr, 22, 0xd40070);
         PrintText(&mTextPrinter, t);
-    } else if (mSpecies != 0 && gPokemonDataTable->mEntries[mSpecies].mRecord->mWazaData->mWazaKind == 0) {
+    } else if (mSpecies != 0 && gPokemonDataTable->mEntries[mSpecies].mRecord->mFieldParams->mWazaKind == 0) {
         mTextPrinter.mPenX = 75;
         t = GetKindText(gMessageTextMgr, 22, 0xd40056);
         PrintText(&mTextPrinter, t);
@@ -6819,7 +6819,7 @@ void MenuPokemon::PrintProfile() {
     if (IsZukanEntryCaptured(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mSpeciesNo) == 1 &&
         mUnk_0014.mDetailsHidden == 0) {
         Unk0208339cB k2 = (Unk0208339cB) mSpecies;
-        AppendMenuMessageAt(0, b, data_020e9560[gPokemonDataTable->mEntries[(s32) k2].mRecord->mUnk_30->mUnk_0c], 1);
+        AppendMenuMessageAt(0, b, data_020e9560[gPokemonDataTable->mEntries[(s32) k2].mRecord->mCaptureParams->mUnk_0c], 1);
         PrintText(&mTextPrinter, b);
     } else {
         t = GetKindText(gMessageTextMgr, 22, 0xd40070);
@@ -6967,7 +6967,7 @@ void MenuPokemon::SetupWazaIcons() {
     }
     r = -1;
     if (mSpecies != 0) {
-        r = LookupWazaKindAnim(this, gPokemonDataTable->mEntries[mSpecies].mRecord->mWazaData->mWazaKind);
+        r = LookupWazaKindAnim(this, gPokemonDataTable->mEntries[mSpecies].mRecord->mFieldParams->mWazaKind);
     }
     if (r != -1 && mUnk_0014.mDetailsHidden == 0 &&
         IsZukanEntryCaptured(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mSpeciesNo) == 1) {
@@ -7447,7 +7447,7 @@ void MenuPokemonTap::PrintProfile() {
         mUnk_0014.mDetailsHidden == 0) {
         k = (Unk02081964B) mSpecies;
         PrintText(&mTextPrinter,
-                  GetKindText(gMessageTextMgr, 22, data_020e94d0[gPokemonDataTable->mEntries[k].mRecord->mUnk_02]));
+                  GetKindText(gMessageTextMgr, 22, data_020e94d0[gPokemonDataTable->mEntries[k].mRecord->mTypeIndex]));
     } else {
         PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 22, 0xd40070));
     }
@@ -7463,7 +7463,7 @@ void MenuPokemonTap::PrintProfile() {
         PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 22, 0xd40070));
     } else {
         k = (Unk02081964B) mSpecies;
-        if (gPokemonDataTable->mEntries[k].mRecord->mWazaData->mWazaKind == 0) {
+        if (gPokemonDataTable->mEntries[k].mRecord->mFieldParams->mWazaKind == 0) {
             mTextPrinter.mPenX = 75;
             PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 22, 0xd40056));
         }
@@ -7478,7 +7478,7 @@ void MenuPokemonTap::PrintProfile() {
     if (IsZukanEntryCaptured(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mSpeciesNo) == 1 &&
         mUnk_0014.mDetailsHidden == 0) {
         k = (Unk02081964B) mSpecies;
-        AppendMenuMessageAt(0, r, data_020e9560[gPokemonDataTable->mEntries[k].mRecord->mUnk_30->mUnk_0c], 1);
+        AppendMenuMessageAt(0, r, data_020e9560[gPokemonDataTable->mEntries[k].mRecord->mCaptureParams->mUnk_0c], 1);
         PrintText(&mTextPrinter, r);
     } else {
         PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 22, 0xd40070));
@@ -7579,7 +7579,7 @@ void MenuPokemonTap::SetupWazaIcons() {
         }
     }
     Unk02081964A h = (Unk02081964A) mSpecies;
-    e = LookupWazaKindAnim(this, gPokemonDataTable->mEntries[h].mRecord->mWazaData->mWazaKind);
+    e = LookupWazaKindAnim(this, gPokemonDataTable->mEntries[h].mRecord->mFieldParams->mWazaKind);
     if (e != -1 && mUnk_0014.mDetailsHidden == 0 &&
         IsZukanEntryCaptured(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mSpeciesNo) == 1) {
         n = GetWazaIconCount(gPokemonDataTable, mSpecies);
@@ -7857,7 +7857,7 @@ void MenuPokemonNewEntry::PrintProfile() {
     mTextPrinter.mPenX = 75;
     Unk0207f60cA l = (Unk0207f60cA) mUnk_0014.mSpecies;
     PrintText(&mTextPrinter,
-              GetKindText(gMessageTextMgr, 22, data_020e94d0[gPokemonDataTable->mEntries[l].mRecord->mUnk_02]));
+              GetKindText(gMessageTextMgr, 22, data_020e94d0[gPokemonDataTable->mEntries[l].mRecord->mTypeIndex]));
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     QueueCallThreeArgs(gCallQueue, 112, (s32) mTextPrinter.mPixels, 0x13a0, mTextPrinter.mPixelsSize);
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
@@ -7866,7 +7866,7 @@ void MenuPokemonNewEntry::PrintProfile() {
     ClearTextBuffer(&mTextPrinter);
     PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 22, 0xd40075));
     Unk0207f60cA m = (Unk0207f60cA) mUnk_0014.mSpecies;
-    if (gPokemonDataTable->mEntries[m].mRecord->mWazaData->mWazaKind == 0) {
+    if (gPokemonDataTable->mEntries[m].mRecord->mFieldParams->mWazaKind == 0) {
         mTextPrinter.mPenX = 75;
         PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 22, 0xd40056));
     }
@@ -7876,7 +7876,7 @@ void MenuPokemonNewEntry::PrintProfile() {
     ClearTextBuffer(&mTextPrinter);
     PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 22, 0xd40076));
     Unk0207f60cA n = (Unk0207f60cA) mUnk_0014.mSpecies;
-    AppendMenuMessageAt(0, r, data_020e9560[gPokemonDataTable->mEntries[n].mRecord->mUnk_30->mUnk_0c], 1);
+    AppendMenuMessageAt(0, r, data_020e9560[gPokemonDataTable->mEntries[n].mRecord->mCaptureParams->mUnk_0c], 1);
     mTextPrinter.mPenX = 75;
     PrintText(&mTextPrinter, r);
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
@@ -7972,7 +7972,7 @@ void MenuPokemonNewEntry::SetupWazaIcons() {
         }
     }
     Unk020806b0A k = (Unk020806b0A) mUnk_0014.mSpecies;
-    e = LookupWazaKindAnim(this, gPokemonDataTable->mEntries[(s32) k].mRecord->mWazaData->mWazaKind);
+    e = LookupWazaKindAnim(this, gPokemonDataTable->mEntries[(s32) k].mRecord->mFieldParams->mWazaKind);
     i = 0;
     if (e != -1) {
         n = GetWazaIconCount(gPokemonDataTable, mUnk_0014.mSpecies);
@@ -8718,7 +8718,7 @@ void MenuFile::LoadFileScreen() {
     InitBg(&mPageBg, 1, 0x2c00, 0x20, 0x400);
     SetupBg(&mPageBg, b, 1, 0, 0);
     QueueCallOneArg(gCallQueue, 86, 1);
-    ActivateBgHandle(&(BgHandle &) *this);
+    ActivateBgHandle(*this);
     OpenCompressibleFile(&f, "menu/icon_zukanmoji.dat");
     mLabelFile = AllocBlock(GetFileScreenBufferSize(&f, 1));
     ReadFileData(&f, mLabelFile, 0);
@@ -10807,7 +10807,7 @@ void MenuFile::BuildListKind6() {
             while (k < 213) {
                 k = k + 1;
                 PokemonZukanEntry v = mListData.mPokemonEntries[k];
-                if (v.mSpecies != 0 && t == gPokemonDataTable->mEntries[v.mSpecies].mRecord->mUnk_30->mUnk_0c &&
+                if (v.mSpecies != 0 && t == gPokemonDataTable->mEntries[v.mSpecies].mRecord->mCaptureParams->mUnk_0c &&
                     IsFilePokemonCaptured(k) != 0) {
                     mListEntries[j] = k;
                     mListCount = mListCount + 1;
@@ -10882,7 +10882,7 @@ void MenuFile::BuildListKind7() {
         while (k < 213) {
             k = k + 1;
             PokemonZukanEntry v = mListData.mPokemonEntries[k];
-            if (v.mSpecies != 0 && t == gPokemonDataTable->mEntries[v.mSpecies].mRecord->mWazaData->mWazaKind &&
+            if (v.mSpecies != 0 && t == gPokemonDataTable->mEntries[v.mSpecies].mRecord->mFieldParams->mWazaKind &&
                 IsFilePokemonCaptured(k) != 0) {
                 mListEntries[j] = k;
                 mListCount = mListCount + 1;
@@ -11351,7 +11351,7 @@ void MenuFile::PrintFilePokemonDetail(s32 a) {
             PrintText(&mTextPrinter, p);
         } else {
             p = GetKindText(gMessageTextMgr, 22,
-                            data_020e94d0[gPokemonDataTable->mEntries[v.mSpecies].mRecord->mUnk_02]);
+                            data_020e94d0[gPokemonDataTable->mEntries[v.mSpecies].mRecord->mTypeIndex]);
             PrintText(&mTextPrinter, p);
         }
         DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
@@ -11364,7 +11364,7 @@ void MenuFile::PrintFilePokemonDetail(s32 a) {
             mTextPrinter.mPenX = 75;
             p = GetKindText(gMessageTextMgr, 22, 0xd40070);
             PrintText(&mTextPrinter, p);
-        } else if (gPokemonDataTable->mEntries[v.mSpecies].mRecord->mWazaData->mWazaKind == 0) {
+        } else if (gPokemonDataTable->mEntries[v.mSpecies].mRecord->mFieldParams->mWazaKind == 0) {
             mTextPrinter.mPenX = 75;
             p = GetKindText(gMessageTextMgr, 22, 0xd40056);
             PrintText(&mTextPrinter, p);
@@ -11378,7 +11378,7 @@ void MenuFile::PrintFilePokemonDetail(s32 a) {
         if (IsFilePokemonCaptured(a) == 0) {
             AppendMenuMessageAt(0, r, 0xd40070, 1);
         } else if (v.mSpecies != 0) {
-            AppendMenuMessageAt(0, r, data_020e9560[gPokemonDataTable->mEntries[v.mSpecies].mRecord->mUnk_30->mUnk_0c],
+            AppendMenuMessageAt(0, r, data_020e9560[gPokemonDataTable->mEntries[v.mSpecies].mRecord->mCaptureParams->mUnk_0c],
                                 1);
         } else {
             AppendTextAt(0, r, data_020e8548, 1);
@@ -11662,7 +11662,7 @@ void MenuFile::ShowSelectedWazaIcons() {
             SetObjParked(mWazaIconObjs[i], 1);
         }
         if (mDetailPage == 0 && b != 0) {
-            c = LookupWazaKindAnim(this, gPokemonDataTable->mEntries[b].mRecord->mWazaData->mWazaKind);
+            c = LookupWazaKindAnim(this, gPokemonDataTable->mEntries[b].mRecord->mFieldParams->mWazaKind);
             d = GetWazaIconCount(gPokemonDataTable, b);
             if (c != -1) {
                 if (IsFilePokemonCaptured(a) == 1) {
@@ -12609,7 +12609,7 @@ void ShowCapturePokemon(MenuCapture *a, u16 b, u16 c, u8 d) {
             }
         }
         Unk02076dd0A f = (Unk02076dd0A) t->mShownPokemonId;
-        e = gPokemonDataTable->mEntries[f].mRecord->mUnk_30->mUnk_0c;
+        e = gPokemonDataTable->mEntries[f].mRecord->mCaptureParams->mUnk_0c;
         t->mNameWindow.func_020786ec(80, 20, 32, d);
         t->mTimeWindow.func_02078238(200, 127, 16, e, d);
         t->mExpWindow.func_02077f08(200, 47, 10, e, d);
@@ -13797,7 +13797,7 @@ void LoadClearCheckerBg(MenuClearChecker *a) {
     SetupBg(&a->mRecord1Bg, b, 1, 0, 0);
     QueueCallOneArg(gCallQueue, 86, 0);
     PrintClearCheckerTitle(a);
-    ActivateBgHandle(&(BgHandle &) *a);
+    ActivateBgHandle(*a);
     if (IsClearCheckerFileOpen(&f) != 0) {
         FS_CloseFile(&f);
     }
@@ -14183,7 +14183,7 @@ void LoadDictionaryBgs(MenuDictionary *a) {
         LoadDataFileData(&u, a->mEntryBgFile, GetFileDataSize(&f));
         a->mEntryBgDesc = FindDataFileEntry(&u, "menu_rangerdict3Desc");
     }
-    ActivateBgHandle(OFFSET_PTR(BgHandle, a, 0x44));
+    ActivateBgHandle(*OFFSET_PTR(BgHandle, a, 0x44));
     if (IsDictionaryFileOpen(&f) != 0) {
         FS_CloseFile(&f);
     }
@@ -14828,7 +14828,7 @@ s32 GetDictionaryArrowInput(MenuDictionary *a, u16 b, u16 c) {
     return d;
 }
 
-static inline s32 GetDictionaryRowButtonX(CursorObjBase *rowButton) {
+static inline s32 GetDictionaryRowButtonX(Obj *rowButton) {
     return GetObjX(rowButton);
 }
 
@@ -15146,9 +15146,9 @@ void SetDictionaryView(MenuDictionary *a, s32 b) {
 
 MenuMgr::MenuMgr()
     : mUnk_004(0x22500), mUnk_09c(0), mUnk_0a0(0), mUnk_0a4(0), mUnk_0a8(0), mUnk_0ac(0), mUnk_0b0(0), mUnk_204(0) {
-    HeapView *volatile f;
-    HeapView *e;
-    HeapView *g;
+    HSN::HeapExpBase *volatile f;
+    HSN::HeapExpBase *e;
+    HSN::HeapExpBase *g;
     mUnk_2d0 = 0;
     mListKind = 1;
     mListFilter = 46;
@@ -15163,7 +15163,7 @@ MenuMgr::MenuMgr()
     func_02070750(this);
     ClearMenuParams(&mParams);
     mParams.mUnk_1f = 1;
-    e = (HeapView *) &mUnk_004;
+    e = &mUnk_004;
     f = ExchangeWord(&gHeapMgr->mCurrentHeap, &e);
     if (mUnk_0a8 == 0) {
         mUnk_0a8 = new SubTextureObj();
@@ -15191,12 +15191,12 @@ MenuMgr::~MenuMgr() {
 }
 
 void func_02071104(MenuMgr *a) {
-    HeapView *volatile c;
-    HeapView *b;
-    HeapView *d;
+    HSN::HeapExpBase *volatile c;
+    HSN::HeapExpBase *b;
+    HSN::HeapExpBase *d;
     UpdateHpGauge(&a->mUnk_0b4);
     a->mUnk_208.func_v2();
-    b = OFFSET_PTR(HeapView, a, 4);
+    b = &a->mUnk_004;
     c = ExchangeWord(&gHeapMgr->mCurrentHeap, &b);
     if (a->mUnk_09c != 0) {
         s32 e = a->mUnk_09c->UpdateMenu();
@@ -15600,7 +15600,7 @@ void func_020707c8(MenuMgr *a) {
     ReleaseHpGaugeObjs(&a->mUnk_0b4);
 }
 
-static inline void *GetMenuYakumonoPictureFileName(YakumonoCsv *csv, s32 yakumonoIndex) {
+static inline const char *GetMenuYakumonoPictureFileName(YakumonoCsv *csv, s32 yakumonoIndex) {
     if (csv->mYakumono[yakumonoIndex].mPictureFileName != 0) {
         return *csv->mYakumono[yakumonoIndex].mPictureFileName;
     } else if (csv->mYakumono[yakumonoIndex].mDrawDesc != 0) {
@@ -15783,8 +15783,8 @@ void func_02070208(MenuMgr *a, s32 b, s32 c) {
         } else if (a->mParams.mEntryNo == 46) {
             func_0208de18(a->mUnk_0a8, "pz/haganeil_z.dat", 1);
         } else {
-            void *f = GetMenuYakumonoPictureFileName(gYakumonoCsv, b);
-            func_0208dea0(a->mUnk_0a8, (const char *) f, "standObjDesc", 3);
+            const char *f = GetMenuYakumonoPictureFileName(gYakumonoCsv, b);
+            func_0208dea0(a->mUnk_0a8, f, "standObjDesc", 3);
         }
         SetObjPosition(a->mUnk_0a8, -40, 220);
         RewindObjAnim(a->mUnk_0a8);

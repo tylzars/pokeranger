@@ -8,6 +8,6 @@ void FreeInOwningHeap(void *mgr, u32 address) {
     if (address == 0) {
         return;
     }
-    HeapView *heap = FindContainingHeap(mgr, address, 0, &gHeapMgr->mRootHeap);
-    heap->FreeBytes(address);
+    HSN::HeapBase *heap = FindContainingHeap(mgr, address, 0, &gHeapMgr->mRootHeap);
+    heap->FreeBytes((u32 *) address);
 }

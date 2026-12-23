@@ -36,7 +36,7 @@ static inline void InitSegmentAnimator(BillboardAnimator *animator, Billboard *b
 
 static inline void StartSegmentAnimator(BillboardAnimator *animator) {
     if (animator->mBillboard != NULL && *animator->mDataTable != NULL) {
-        SetBillboardDataAndRestart(animator->mBillboard, *animator->mDataTable);
+        SetBillboardDataAndRestart(*animator->mBillboard, *animator->mDataTable);
         animator->mAnimId = 0;
         animator->mPrevFrameIndex = -1;
         animator->mFrameIndex = 0;

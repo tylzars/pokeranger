@@ -3,8 +3,7 @@
 
 #pragma thumb off
 
-void SetEffectHitCallbackBySerial(EffectMgr *manager, Unk0206a318C *handle,
-                                  void (*callback)(Unk02024a4c *, Unk020655e0 *)) {
+void SetEffectHitCallbackBySerial(EffectMgr *manager, Unk0206a318C *handle, void (*callback)(HitArea *, HitArea *)) {
     EffectControl *effect;
     u32 i;
     for (effect = manager->mActiveList; effect != NULL; effect = effect->mNextEffect) {
@@ -55,7 +54,7 @@ void AddEffectHitArea(Unk0206a944 *manager, EffectEmitter *emitter, EffectContro
     HitArea *area;
     effect->mTargetMask = emitter->mTargetMask;
     if (emitter->mTargetMask != 0 && manager->mHitAreas != NULL) {
-        Unk02003260A *character = IsCharacterHandleValid(&emitter->mOwner) != 0 ? emitter->mOwner.mCharacter : 0;
+        Character *character = IsCharacterHandleValid(&emitter->mOwner) != 0 ? emitter->mOwner.mCharacter : 0;
         s32 extent;
         s32 holeExtent;
         s32 size;
@@ -65,9 +64,9 @@ void AddEffectHitArea(Unk0206a944 *manager, EffectEmitter *emitter, EffectContro
         if (area != NULL) {
             area->mKindBits = effect->mHitKindBits;
             area->mTargetMask = emitter->mTargetMask;
-            area->mPosX = emitter->mPos.x;
-            area->mPosY = emitter->mPos.y;
-            area->mPosZ = emitter->mPos.z;
+            area->mPos.x = emitter->mPos.x;
+            area->mPos.y = emitter->mPos.y;
+            area->mPos.z = emitter->mPos.z;
             if (effect->mHitAreaDisabled != 0) {
                 area->mFlags &= ~1;
             }
@@ -82,9 +81,9 @@ void AddEffectHitArea(Unk0206a944 *manager, EffectEmitter *emitter, EffectContro
             area->mHoleExtent = holeExtent;
             area->mScaledExtent = MUL_FIXED12_ROUNDED(area->mScale, area->mExtent);
             area->mScaledHoleExtent = MUL_FIXED12_ROUNDED(area->mScale, area->mHoleExtent);
-            area->mVelocityX = emitter->mVelocity.x;
-            area->mVelocityY = emitter->mVelocity.y;
-            area->mVelocityZ = emitter->mVelocity.z;
+            area->mVelocity.x = emitter->mVelocity.x;
+            area->mVelocity.y = emitter->mVelocity.y;
+            area->mVelocity.z = emitter->mVelocity.z;
             area->mEffect = effect;
             if (emitter->mHitCallback != NULL) {
                 area->mHitCallback = emitter->mHitCallback;

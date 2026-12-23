@@ -7,7 +7,16 @@
 #define REGION_COUNT 8
 #define SUB_REGION_FIRST 4
 #define REGION_BLOCK_COUNT 128
+
+struct Range : public BlockHeap {
+    Range();
+    ~Range();
+};
+
 struct RegionBlock {
+    RegionBlock();
+    ~RegionBlock();
+
     /* 0x00 */ HeapBlock *mNode;
     /* 0x04 */ u32 mOffset;
 };
@@ -19,7 +28,7 @@ struct RegionAllocator {
     /* 0x000 */ u32 mRegionStarts[REGION_COUNT];
     /* 0x020 */ signed char mRegionRanges[REGION_COUNT];
     /* 0x028 */ u8 mRegionFromStart[REGION_COUNT];
-    /* 0x030 */ BlockHeap mRanges[REGION_COUNT];
+    /* 0x030 */ Range mRanges[REGION_COUNT];
     /* 0x0b0 */ HeapBlock mNodes[REGION_BLOCK_COUNT];
     /* 0xab0 */ BlockHeap mFreeNodes;
     /* 0xac0 */ RegionBlock mBlocks[REGION_BLOCK_COUNT];

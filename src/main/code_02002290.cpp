@@ -15,7 +15,7 @@ Vec3 Character::GetReactionPoint(s32 a) {
     return *vfunc_08();
 }
 
-void Character::func_02002350() {}
+void Character::func_02002350(Vec3 *a, s32 *b) {}
 
 s32 Character::IsCaptured() {
     return 0;
@@ -37,7 +37,7 @@ s32 Character::GetReactionValue(s32 a) {
     return 0;
 }
 
-s32 Character::func_02002338(s32 a, s32 b) {
+s32 Character::func_02002338(Character *a) {
     return 1;
 }
 
@@ -81,11 +81,11 @@ s32 Character::func_02002310() {
     return 1;
 }
 
-s32 Character::func_0200230c(s32 a, s32 b) {
+s32 Character::func_0200230c() {
     return 1;
 }
 
-s32 Character::func_02002308() {
+s32 Character::func_02002308(Character *a, s32 b) {
     return 0;
 }
 

@@ -1,26 +1,25 @@
 #pragma once
 
 class Map;
-class UnkStruct_0204774c;
 struct MapRecord;
 
 #include "types.h"
 
 class ModeField;
 
-struct Unk02003260A;
+class Character;
 struct FieldPlayer;
 struct MapRecord;
 struct MissionState;
-class UnkStruct_02007bc4;
+class Player;
 class Pokemon;
 
 s32 RemapMapId(s32 mapId);
 s32 GetPokemonCountOverLimit(s32 playerIndex);
 void SetPartnerState107(s32 playerIndex);
-UnkStruct_02007bc4 *FindRidePokemon(Map *map);
+Player *FindRidePokemon(Map *map);
 void StopPartyRide(s32 playerIndex, Vec3 pos, u8 isAnimated, u8 keepsPokemon);
-void StartPartyRide(s32 playerIndex, Unk02003260A *character);
+void StartPartyRide(s32 playerIndex, Character *character);
 s32 IsPlayerControlDone(s32 playerIndex);
 void RunPlayerInCurve(s32 playerIndex, Vec3 *b);
 void RunPlayerToOffsetZ(s32 playerIndex, Vec3 *pos);
@@ -28,14 +27,14 @@ void RunPlayerToOffsetX(s32 playerIndex, Vec3 *pos);
 void WalkPlayerForward(s32 playerIndex);
 void SetPlayerProbeDisabled(s32 playerIndex, u8 disabled);
 void RunPlayerTo(s32 playerIndex, Vec3 *pos);
-void TurnPlayerTo(s32 playerIndex, Unk02003260A *character);
+void TurnPlayerTo(s32 playerIndex, Character *character);
 
 class Unk02108820B {
 public:
     virtual void vfunc_00();
     virtual void vfunc_04();
     virtual void vfunc_08();
-    virtual class UnkStruct_02007bc4 *vfunc_0c();
+    virtual class Player *vfunc_0c();
 };
 
 class Unk02108820B;
@@ -106,9 +105,9 @@ struct SaveDataView {
 
 struct Billboard;
 class Item;
-class HeapView;
-
-struct Unk020519ccB;
+namespace HSN {
+class HeapExpBase;
+}
 
 struct EncountWipeNames {
     /* 00 */ const char *mUnk_00[3];
@@ -118,7 +117,7 @@ struct Unk0210b9d8D {
     /* 00 */ u8 mUnk_00;
     /* 01 */ u8 mUnk_01;
     /* 02 */ u8 pad_02[0x2];
-    /* 04 */ HeapView *mUnk_04;
+    /* 04 */ HSN::HeapExpBase *mUnk_04;
     /* 08 */ u8 mUnk_08;
     /* 09 */ u8 mUnk_09;
 };
@@ -134,7 +133,7 @@ public:
     CharacterJump();
     ~CharacterJump();
     void Update();
-    void Start(Unk02003260A *a, Vec3 *b, s16 c);
+    void Start(Character *a, Vec3 *b, s16 c);
 
     /* 08 */ u8 mDone;
     /* 09 */ u8 pad_09;
@@ -151,7 +150,7 @@ public:
 struct EncountWipeParams {
     /* 00 */ s32 mKind;
     /* 04 */ Map *mMap;
-    /* 08 */ UnkStruct_0204774c *mCaptureMap;
+    /* 08 */ Map *mCaptureMap;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mPosX;
     /* 14 */ s32 mPosY;
@@ -229,8 +228,6 @@ struct MessagePair {
     /* 04 */ s32 mSecondNameId;
 };
 
-class Unk020fdeb4B;
-
 class Unk0210b9d8C {
 public:
     virtual void func_v0();
@@ -257,7 +254,7 @@ struct QueuedScript {
     /* 00 */ u8 mLowPriority;
     /* 01 */ u8 pad_01[0x3];
     /* 04 */ s32 mScript;
-    /* 08 */ Unk02003260A *mOwner;
+    /* 08 */ Character *mOwner;
 };
 
 struct FieldPlayer {
@@ -277,7 +274,7 @@ struct FieldPlayer {
     BOOL StartQueuedScripts();
     BOOL HasQueuedScript();
     void ClearQueuedScripts(BOOL a);
-    void QueueScript(s32 a, Unk02003260A *b, u8 c);
+    void QueueScript(s32 a, Character *b, u8 c);
     s32 UpdateSoloAction();
     s32 SpawnCarriedPokemon(MapRecord *a, MapSnatch *b);
     s32 SetEnabledFlag16(s32 a);
@@ -297,7 +294,7 @@ struct FieldPlayer {
     s32 SetHelpDoneScript(s32 a);
     s32 SetHelpMessage(s32 a, Pokemon *b, Pokemon *c, Pokemon *d);
     s32 AddMessagePair(Pokemon *a, Pokemon *b);
-    s32 StartTalk(s32 a, Unk02003260A *b);
+    s32 StartTalk(s32 a, Character *b);
     BOOL IsCompeRunning();
     s32 CancelCompe();
     s32 RequestCompe(s32 a);
@@ -328,8 +325,8 @@ struct FieldPlayer {
     s32 UpdateSelectionTimer();
     s32 UpdateDelayedScripts();
     s32 TryStartMemberAction();
-    Unk02003260A *FindActionObject(s32 b, s32 c);
-    void SetOtherCharactersHidden(s32 b, Unk02003260A *c, Unk02003260A *d, s32 f, s32 e);
+    Character *FindActionObject(s32 b, s32 c);
+    void SetOtherCharactersHidden(s32 b, Character *c, Character *d, s32 f, s32 e);
     s32 SetMenuItem18Enabled(s32 b);
     s32 SetMenuItem19Enabled(s32 b);
     s32 PickRandomMember(s32 *b, s32 c);
@@ -337,10 +334,10 @@ struct FieldPlayer {
     s32 TryRemoveMember(u32 b, s32 c);
     s32 RequestRemoveMember(u32 b);
     void SetPartyCyanOutline(s32 b);
-    BOOL CanRemoveHelper(Unk02003260A *b);
-    BOOL IsHelper(Unk02003260A *b);
-    void RemoveHelper(Unk02003260A *b);
-    s32 AddHelper(Unk02003260A *b);
+    BOOL CanRemoveHelper(Character *b);
+    BOOL IsHelper(Character *b);
+    void RemoveHelper(Character *b);
+    s32 AddHelper(Character *b);
     BOOL CanAddHelper();
     BOOL IsNotHelping();
     BOOL IsHelpRunning();
@@ -366,8 +363,8 @@ struct FieldPlayer {
     BOOL IsMosaicShakeRequested();
     void RequestMapLoad();
     void ReleaseMap();
-    void LoadScriptFields(Unk020519ccB *b);
-    void StoreScriptFields(Unk020519ccB *b);
+    void LoadScriptFields(SaveData *b);
+    void StoreScriptFields(SaveData *b);
     s32 ResetCameraToPlayer(s32 b);
     void ClearSelectionsIfIdle(s32 b);
     void ClearSelections(u32 b);
@@ -430,7 +427,7 @@ struct FieldPlayer {
     /* 0a2 */ s16 mArrivalKind;
     union {
         /* 0a4 */ s32 mCarriedPokemonId;
-        /* 0a4 */ Unk02003260A *mUnk_a4B;
+        /* 0a4 */ Character *mUnk_a4B;
     };
     /* 0a8 */ u8 mUsesArrivalRecord;
     /* 0a9 */ u8 mRunsEntryScript;
@@ -460,10 +457,7 @@ struct FieldPlayer {
     /* 1d0 */ s32 mCaptureEndScriptId;
     /* 1d4 */ u8 mEndRequested;
     /* 1d5 */ u8 pad_1d5[0x3];
-    union {
-        /* 1d8 */ Map *mCaptureMap;
-        /* 1d8 */ UnkStruct_0204774c *mUnk_1d8B;
-    };
+    /* 1d8 */ Map *mCaptureMap;
     /* 1dc */ u8 pad_1dc[0xc];
     /* 1e8 */ EncountWipe *mEncountWipe;
     /* 1ec */ CaptureRequest mCaptureOwner;
@@ -544,7 +538,7 @@ struct FieldPlayer {
         /* 5f8 */ s32 mSoloMember;
         /* 5f8 */ CharacterHandle mUnk_5f8B;
     };
-    /* 600 */ HSN::FgmHandle *mSoloActionObject;
+    /* 600 */ Yakumono *mSoloActionObject;
     /* 604 */ s32 mCompeTimer;
     /* 608 */ s32 mCompeScriptId;
     /* 60c */ u8 mCompeTimeUp;
@@ -594,93 +588,8 @@ Vec3 FindFreePosBeside(Map *map, Vec3 *from, Vec3 *center);
 void FinishFieldYakumonoAbility(Yakumono *yakumono, Character *character);
 s32 IsFieldYakumonoAbilityDone(Yakumono *yakumono);
 void StartFieldYakumonoAbility(Yakumono *yakumono, Character *character);
-void MoveCharacterTo(void *unused, Unk02003260A *character, Unk02003260A *anchor);
-void MoveCharacterNear(void *unused, Unk02003260A *character, Unk02003260A *anchor);
-
-class Unk020fdeb4B {
-public:
-    virtual void vfunc_0();
-    virtual void vfunc_1();
-    virtual void vfunc_2();
-    virtual void vfunc_3();
-    virtual void vfunc_4();
-    virtual void vfunc_5();
-    virtual void vfunc_6();
-    virtual s32 vfunc_7();
-    virtual void vfunc_8();
-    virtual void vfunc_9();
-    virtual void vfunc_10();
-    virtual void vfunc_11();
-    virtual void vfunc_12();
-    virtual void vfunc_13();
-    virtual void vfunc_14();
-    virtual void vfunc_15();
-    virtual void vfunc_16();
-    virtual void vfunc_17();
-    virtual void vfunc_18();
-    virtual void vfunc_19();
-    virtual void vfunc_20();
-    virtual s32 vfunc_21(s32 a);
-    virtual void vfunc_22();
-    virtual s32 vfunc_23();
-    virtual s32 vfunc_24();
-    virtual s32 vfunc_25();
-    virtual void vfunc_26(s32 a);
-    virtual void vfunc_27();
-    virtual void vfunc_28();
-    virtual s32 vfunc_29();
-    virtual void vfunc_30();
-    virtual void vfunc_31();
-    virtual s32 vfunc_32();
-    virtual void vfunc_33();
-    virtual void vfunc_34();
-    virtual void vfunc_35();
-    virtual s32 vfunc_36();
-    virtual void vfunc_37();
-    virtual void vfunc_38();
-    virtual void vfunc_39();
-    virtual void vfunc_40();
-    virtual void vfunc_41();
-    virtual void vfunc_42();
-    virtual void vfunc_43();
-    virtual void vfunc_44();
-    virtual void vfunc_45();
-    virtual void vfunc_46();
-    virtual void vfunc_47();
-    virtual void vfunc_48();
-    virtual void vfunc_49();
-    virtual void vfunc_50();
-    virtual void vfunc_51();
-    virtual void vfunc_52();
-    virtual void vfunc_53();
-    virtual void vfunc_54();
-    virtual void vfunc_55();
-    virtual void vfunc_56();
-    virtual void vfunc_57();
-    virtual void vfunc_58();
-    virtual void vfunc_59();
-    virtual void vfunc_60();
-    virtual void vfunc_61();
-    virtual void vfunc_62();
-    virtual void vfunc_63();
-    virtual void vfunc_64();
-    virtual void vfunc_65();
-    virtual void vfunc_66();
-    virtual void vfunc_67();
-    virtual void vfunc_68();
-    virtual void vfunc_69();
-    virtual void vfunc_70();
-    virtual void vfunc_71();
-    virtual void vfunc_72();
-    virtual void vfunc_73();
-    virtual void vfunc_74();
-    virtual void vfunc_75();
-    virtual void vfunc_76();
-    virtual void vfunc_77();
-    virtual void vfunc_78();
-    virtual void vfunc_79();
-    virtual s32 vfunc_80(Vec3 **a);
-};
+void MoveCharacterTo(void *unused, Character *character, Character *anchor);
+void MoveCharacterNear(void *unused, Character *character, Character *anchor);
 
 void MakeRoomInParty(s32 playerIndex);
 
@@ -694,7 +603,7 @@ struct Unk020ff9c8K {
     /* 00 */ u8 mUnk_00;
     /* 01 */ u8 mUnk_01;
     /* 02 */ u8 pad_02[0x2];
-    /* 04 */ u8 *mUnk_04;
+    /* 04 */ HSN::HeapExpBase *mUnk_04;
     /* 08 */ u8 mUnk_08;
     /* 09 */ u8 mUnk_09;
 };
@@ -721,7 +630,7 @@ class MapItemList;
 class EffectMgr;
 class Unk020519ccK;
 struct InfoHpGauge;
-struct Unk020f18b4;
+struct MissionData;
 struct MenuMgr;
 struct StreamSound;
 struct TrialData;
@@ -730,25 +639,25 @@ class UnkStruct_020f18c8;
 
 StreamSound *GetStreamSound();
 UnkStruct_020f18c8 *GetModeMgr();
-void SetMapTint0Disabled(Unk02003260A *character, s32 enabled);
+void SetMapTint0Disabled(Character *character, s32 enabled);
 void SetWeatherLayersHidden(Map *character, u8 value);
 MenuMgr *GetMenuMgr();
 MapMgr *GetMapMgr();
-Unk020f18b4 *GetMissionData();
+MissionData *GetMissionData();
 MissionState *GetMissionState();
 PlayStats *GetPlayStats();
 TrialData *GetTrialData();
-void SetHitDisabled(Unk02003260A *character, u8 value);
+void SetHitDisabled(Player *character, u8 value);
 Party *GetPartyAt(Party *parties, s32 playerIndex);
 Party *GetParties(GameData *gameData);
 u16 GetPlayerInputIndex(GameData *gameData, s32 playerIndex);
 InputMgr *GetInputMgr();
 PlayerRecord *GetPlayerRecord(GameData *gameData, s32 playerIndex);
 GameData *GetGameData();
-void LoadPlayerMap(FieldPlayer *fieldPlayer, Unk020519ccB *saveData);
+void LoadPlayerMap(FieldPlayer *fieldPlayer, SaveData *saveData);
 
-BOOL IsTouchPathBlocked(s32 playerIndex, Unk020346f0D *touchPos, Unk02003260A *character);
-s32 IsAllowedCharacter(UnkStruct_02007bc4 *character);
+BOOL IsTouchPathBlocked(s32 playerIndex, Unk020346f0D *touchPos, Character *character);
+s32 IsAllowedCharacter(Player *character);
 
 #include "main/code_02003260.h"
 #include "main/code_02014158.h"
@@ -817,7 +726,7 @@ struct Unk0210b9d8G : public PlayerData {
         LoadPlayerData(this);
     }
     ~Unk0210b9d8G() {
-        DestructPlayerData((Unk020147b4A *) this);
+        DestructPlayerData(this);
     }
 };
 
@@ -872,7 +781,7 @@ public:
     virtual s32 GetTrialRemovedCount(s32 a);
     virtual s32 GetPlayerTrialTime(s32 a);
     virtual void NopModeBase(s32 a, s32 b);
-    virtual s32 StartTalk(s32 a, s32 b, Unk02003260A *c);
+    virtual s32 StartTalk(s32 a, s32 b, Character *c);
     virtual s32 AddMessagePair(s32 a, Pokemon *b, Pokemon *c);
     virtual s32 SetHelpMessage(s32 a, s32 b, Pokemon *c, Pokemon *d, Pokemon *e);
     virtual s32 SetHelpDoneScript(s32 a, s32 b);
@@ -945,7 +854,7 @@ public:
     virtual void SetMenuOpenMode(s32 a);
     virtual void SetTouchDragDisabled(u8 a);
     virtual void SetMessagesDisabled(u8 a);
-    virtual void SetMessageCharacter(Unk02003260A *a);
+    virtual void SetMessageCharacter(Character *a);
     virtual void SetHpGaugeEnabled(u8 a);
     virtual void SetHpGaugeShowNowRequested(u8 a);
     virtual void SetMenuSaveEnabled(u8 a);
@@ -953,8 +862,8 @@ public:
     virtual void AddHealAmount(s32 a, s32 b, u8 c);
     virtual BOOL IsHealDone(s32 a);
     virtual void SetRestartScript(s32 a);
-    virtual void StartScriptThread(s32 b, s32 c, Unk02003260A *d);
-    virtual void func_v112(s32 b, s32 c, Unk02003260A *d, u8 e);
+    virtual void StartScriptThread(s32 b, s32 c, Character *d);
+    virtual void func_v112(s32 b, s32 c, Character *d, u8 e);
     virtual s32 RequestMenu(s32 b, s32 c, s32 d, s32 e);
     virtual s32 GetReleaseCount(s32 b);
     virtual void RequestRecall(s32 b);

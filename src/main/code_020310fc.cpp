@@ -252,7 +252,7 @@ void Pokemon::UpdateGroupLeadership() {
         }
     }
     if (leader != NULL) {
-        FollowGroupLeader((Unk02003260A *) leader);
+        FollowGroupLeader(leader);
         return;
     }
     mLeadsGroup = 1;
@@ -263,7 +263,7 @@ void Pokemon::UpdateGroupLeadership() {
             x = position->x;
             z = position->z;
             if (ComputeLength2D(vfunc_08()->x - x, vfunc_08()->z - z) < 0xc000) {
-                other->FollowGroupLeader((Unk02003260A *) this);
+                other->FollowGroupLeader(this);
             }
         }
     }

@@ -24,7 +24,7 @@ void DrawSegmentChain(SegmentChain *chain) {
         reg_G3_POLYGON_ATTR = 0x101e00c0;
         reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcfff) | 8;
         Vec3 lastPosition = *chain->mOwner->vfunc_08();
-        color = GetBillboardColor((Billboard *) ((u8 *) chain->mOwner + 8));
+        color = GetBillboardColor(*chain->mOwner);
         toonAttr = plainAttr = fallbackHidden = hiddenDefault = i = 0;
         for (; i < chain->mData->mSegmentCount; i++) {
             if (chain->mData != NULL && i <= chain->mData->mSegmentCount) {
@@ -40,7 +40,7 @@ void DrawSegmentChain(SegmentChain *chain) {
                 continue;
             }
             lastPosition = position;
-            SetBillboardColor(chain->mSegments[i].mBillboard, color);
+            SetBillboardColor(*chain->mSegments[i].mBillboard, color);
             Billboard *billboard = chain->mSegments[i].mBillboard;
             billboard->mPaletteBlend.mWhiteWeights = chain->mOwner->mUnk_40c;
             billboard->mDrawFlags |= 0x100;
@@ -53,13 +53,14 @@ void DrawSegmentChain(SegmentChain *chain) {
                 chain->mOwner->mToonShaded != 0) {
                 reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcffd) | 2;
                 G3X_SetToonTable(GetToonTable());
-                SetZSortPolygonAttr(chain->mSegments[i].mBillboard, toonAttr, 2, 3, 16, chain->mOwner->mAlpha,
+                SetZSortPolygonAttr(*chain->mSegments[i].mBillboard, toonAttr, 2, 3, 16, chain->mOwner->mAlpha,
                                     toonAttr);
             } else {
-                SetZSortPolygonAttr(chain->mSegments[i].mBillboard, plainAttr, plainAttr, 3, 16, chain->mOwner->mAlpha,
+                SetZSortPolygonAttr(*chain->mSegments[i].mBillboard, plainAttr, plainAttr, 3, 16, chain->mOwner->mAlpha,
                                     plainAttr);
             }
-            DrawOrAddZSort(chain->mSegments[i].mBillboard, position.z + (i - chain->mData->mSegmentCount - 1) * 100, 3);
+            DrawOrAddZSort(*chain->mSegments[i].mBillboard, position.z + (i - chain->mData->mSegmentCount - 1) * 100,
+                           3);
         }
     }
 }

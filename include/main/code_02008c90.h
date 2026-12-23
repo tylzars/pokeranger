@@ -21,10 +21,10 @@ struct RecentPosition {
     /* 0x04 */ s32 mZ;
 };
 
-BOOL TryPassTriggersAndMapEntries(UnkStruct_02007bc4 *character, Vec3 *oldPos, Vec3 *newPos);
-BOOL PushPlayerOutOfCharacters(UnkStruct_02007bc4 *character, Vec3 *newPosition, Vec3 *pushedPosition);
-BOOL PopRecentPosition(UnkStruct_02007bc4 *character, Vec3 *position);
-void PushRecentPosition(UnkStruct_02007bc4 *character, Vec3 *position);
-BOOL MoveAndSlideToFreeSide(UnkStruct_02007bc4 *character, Vec3 pos, Vec3 target, Vec3 *result);
-s32 GetCharacterDrawAlpha(Unk02003260A *character);
-void UpdateCharacterAfterMove(Unk02003260A *character);
+BOOL TryPassTriggersAndMapEntries(Player *character, Vec3 *oldPos, Vec3 *newPos);
+BOOL PushPlayerOutOfCharacters(Player *character, Vec3 *newPosition, Vec3 *pushedPosition);
+BOOL PopRecentPosition(Player *character, Vec3 *position);
+void PushRecentPosition(Player *character, Vec3 *position);
+BOOL MoveAndSlideToFreeSide(Player *character, Vec3 pos, Vec3 target, Vec3 *result);
+s32 GetCharacterDrawAlpha(Player *character);
+void UpdateCharacterAfterMove(Player *character);

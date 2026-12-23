@@ -86,7 +86,7 @@ void LoadOrthoProjection(HSN::CameraStd *camera, s32 top, s32 bottom, s32 left, 
     invWidth = FX_GetDivResult();
     reg_CP_DIV_NUMER = (u64) 0x1000 << 32;
     reg_CP_DIV_DENOM = (u32) (top - bottom);
-    scaleX = (invWidth * 0x2000 + 0x800) >> 12;
+    scaleX = MUL_FIXED12_ROUNDED(invWidth, 0x2000);
     reg_G3_MTX_LOAD_4x4 = scaleX;
     reg_G3_MTX_LOAD_4x4 = 0;
     reg_G3_MTX_LOAD_4x4 = 0;
@@ -98,7 +98,7 @@ void LoadOrthoProjection(HSN::CameraStd *camera, s32 top, s32 bottom, s32 left, 
     invHeight = FX_GetDivResult();
     reg_CP_DIV_NUMER = (u64) 0x1000 << 32;
     reg_CP_DIV_DENOM = (u32) (near - far);
-    scaleY = (invHeight * 0x2000 + 0x800) >> 12;
+    scaleY = MUL_FIXED12_ROUNDED(invHeight, 0x2000);
     reg_G3_MTX_LOAD_4x4 = scaleY;
     reg_G3_MTX_LOAD_4x4 = 0;
     reg_G3_MTX_LOAD_4x4 = 0;
@@ -108,7 +108,7 @@ void LoadOrthoProjection(HSN::CameraStd *camera, s32 top, s32 bottom, s32 left, 
     reg_G3_MTX_LOAD_4x4 = 0;
     reg_G3_MTX_LOAD_4x4 = 0;
     invDepth = FX_GetDivResult();
-    scaleZ = (invDepth * 0x2000 + 0x800) >> 12;
+    scaleZ = MUL_FIXED12_ROUNDED(invDepth, 0x2000);
     reg_G3_MTX_LOAD_4x4 = scaleZ;
     reg_G3_MTX_LOAD_4x4 = 0;
     if (outMatrix != NULL) {

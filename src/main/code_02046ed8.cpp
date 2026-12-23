@@ -15,13 +15,13 @@ static const Vec4 data_020dd980 = {-0xc00, 0xc00, 0x1000, -0x1000};
 
 TouchLine::TouchLine() : mHidden(0), mDragging(0), mHoldAfterDrag(0), mDragLocked(0), mHoldTimer(16), mDotPhase(0) {
     LoadEffectBaseFile(&mTopBillboard, "fieldline/top.dat");
-    SetBillboardDataAndRestart(&mTopBillboard, GetEffectBaseEntry(&mTopBillboard, 1));
+    SetBillboardDataAndRestart(mTopBillboard, GetEffectBaseEntry(&mTopBillboard, 1));
     SetEffectBaseAlpha(&mTopBillboard, 30);
     mTopBillboard.mScale.x = 0x1000;
     mTopBillboard.mScale.y = 0x1000;
     mTopBillboard.mScale.z = 0x1000;
     LoadEffectBaseFile(&mBodyBillboard, "fieldline/body.dat");
-    SetBillboardDataAndRestart(&mBodyBillboard, GetEffectBaseEntry(&mBodyBillboard, 0));
+    SetBillboardDataAndRestart(mBodyBillboard, GetEffectBaseEntry(&mBodyBillboard, 0));
     SetEffectBaseAlpha(&mBodyBillboard, 30);
     mBodyBillboard.mScale.x = 0x1000;
     mBodyBillboard.mScale.y = 0x1000;
@@ -90,7 +90,7 @@ void TouchLine::Draw() {
     lengthSquaredOrDirX = MUL_FIXED12_ROUNDED(deltaX, deltaX) + MUL_FIXED12_ROUNDED(deltaY, deltaY);
     if (lengthSquaredOrDirX > 40) {
         AdvanceEffectBase(&mTopBillboard);
-        SetBillboardPosition(&mTopBillboard, &endDrawPos);
+        SetBillboardPosition(mTopBillboard, endDrawPos);
         mTopBillboard.Billboard::Draw();
     }
     Vec3 dotPos;
@@ -124,7 +124,7 @@ void TouchLine::Draw() {
             dotPos.z = 0;
             dotX -= stepX;
             dotY -= stepY;
-            SetBillboardPosition(&mBodyBillboard, &dotPos);
+            SetBillboardPosition(mBodyBillboard, dotPos);
             mBodyBillboard.Billboard::Draw();
         }
         mDotPhase += 4;

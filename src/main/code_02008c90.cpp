@@ -126,16 +126,16 @@ static inline Party *GetCharacterPlayerParty(s32 index) {
 static inline void AddCharacterVecCopy(Vec3 *vec, const Vec3 &value) {
     Vec3 copy;
     copy = value;
-    AddToVec(vec, &copy);
+    AddToVec(vec, copy);
 }
 
 static inline void SubtractCharacterVecCopy(Vec3 *vec, const Vec3 &value) {
     Vec3 copy;
     copy = value;
-    SubtractFromVec(vec, &copy);
+    SubtractFromVec(vec, copy);
 }
 
-static inline void SetFlooredPartyCameraGoal(Unk02003260A *character, const Vec3 &position) {
+static inline void SetFlooredPartyCameraGoal(Player *character, const Vec3 &position) {
     SetPartyCameraGoal(&gGameData->mParties[character->mPartyIndex], FloorCharacterVecToPixel(position));
 }
 
@@ -145,7 +145,7 @@ static inline PartyMember *GetCharacterPartyMember(Party *party, s32 index) {
 
 enum Unk02009b68E { Unk02009b68E_0 };
 
-void UnkStruct_02007bc4::func_0200a03c() {
+void Player::UpdateAnim() {
     UpdateBillboardDirection(&mAnimator);
     if (mRideAnimator.mBillboard != NULL) {
         UpdateBillboardDirection(&mRideAnimator);
@@ -153,7 +153,7 @@ void UnkStruct_02007bc4::func_0200a03c() {
     if (mUpdateHeld != 0) {
         return;
     }
-    if (mKind == 2 && mState == 1 && ((Pokemon *) this)->func_020043d8() == 0) {
+    if (mKind == 2 && mState == 1 && func_020043d8() == 0) {
         return;
     }
     AdvanceBillboardAnimator(&mAnimator);
@@ -165,28 +165,28 @@ void UnkStruct_02007bc4::func_0200a03c() {
 
 // Step after movement: a player's position and distance go to the party and play stats; a follower is recalled when
 // due.
-void UpdateCharacterAfterMove(Unk02003260A *character) {
+void UpdateCharacterAfterMove(Player *character) {
     Vec3 position;
-    UnkStruct_02007bc4 *actor;
-    actor = (UnkStruct_02007bc4 *) character;
+    Player *actor;
+    actor = character;
     if (ShouldSkipUpdate(actor) != 0) {
         return;
     }
-    ((Character *) character)->Character::UpdateBillboardPosition();
+    (character)->Character::UpdateBillboardPosition();
     if (character->mUpdateHeld != 0) {
         return;
     }
     if (character->mKind == 1) {
-        position = *character->vfunc_130();
+        position = *character->vfunc_08();
         SetPartyPositionFromVec(&gGameData->mParties[character->mPartyIndex], position);
         s32 state = character->mState;
         if (state != 11 && state != 13 && state != 62) {
             if (state == 41 || state == 43 || state == 45 || state == 47 || state == 46 || state == 37) {
                 position.z = position.z - position.y;
                 position.y = 0;
-                Vec3 origin = GetMapOrigin(&character->mMap);
+                Vec3 origin = GetMapOrigin(&character->mUnk_00);
                 Vec3 mapEnd;
-                mapEnd = GetMapSize(&character->mMap);
+                mapEnd = GetMapSize(&character->mUnk_00);
                 AddCharacterVecCopy(&mapEnd, origin);
                 if (position.z < origin.z + 0x800) {
                     position.z = origin.z + 0x800;
@@ -206,7 +206,7 @@ void UpdateCharacterAfterMove(Unk02003260A *character) {
                 }
                 ResizeVec(&character->mUnk_744, newLength);
                 if (newLength > 0) {
-                    AddToVec(&position, &character->mUnk_744);
+                    AddToVec(&position, character->mUnk_744);
                 }
             }
             SetFlooredPartyCameraGoal(character, position);
@@ -217,7 +217,7 @@ void UpdateCharacterAfterMove(Unk02003260A *character) {
         Vec3 *previous = &character->mPrevPos;
         Vec3 moved;
         moved = *previous;
-        SubtractCharacterVecCopy(&moved, *character->vfunc_130());
+        SubtractCharacterVecCopy(&moved, *character->vfunc_08());
         s32 distance = GetVecLengthXZ(&moved);
         if (distance <= 0) {
             return;
@@ -229,7 +229,7 @@ void UpdateCharacterAfterMove(Unk02003260A *character) {
                 AddSignedStat64(gPlayStats, 0x14000002, (s64) distance);
                 break;
             case 0: {
-                u8 hasFlag = character->mUnk_4a8;
+                u8 hasFlag = character->mPlayerPad.mSteeredByTouch;
                 AddSignedStat64(gPlayStats, 0x14000000, (s64) distance);
                 if (hasFlag != 0) {
                     AddSignedStat64(gPlayStats, 0x14000001, (s64) distance);
@@ -238,7 +238,7 @@ void UpdateCharacterAfterMove(Unk02003260A *character) {
             }
         }
     } else if (character->mKind == 2) {
-        if (actor->vfunc_18c() == 255 || character->mControl != NULL || ((Pokemon *) character)->func_020043d8() != 0) {
+        if (actor->GetMemberIndex() == 255 || character->mControl != NULL || character->func_020043d8() != 0) {
             character->mUnk_55e = MEMBER_RECALL_DELAY_FRAMES;
             return;
         }
@@ -252,24 +252,24 @@ void UpdateCharacterAfterMove(Unk02003260A *character) {
         if (gPlayerStateFlags[stateId].mFlags[14] == 0) {
             return;
         }
-        UnkStruct_02007bc4 *player = GetPlayerCharacter(&gGameData->mParties[character->mPartyIndex]);
+        Player *player = GetPlayerCharacter(&gGameData->mParties[character->mPartyIndex]);
         if (player == NULL) {
             return;
         }
         if (func_02013f80(player) == 0) {
             return;
         }
-        s32 recalledIndex = actor->vfunc_18c();
+        s32 recalledIndex = actor->GetMemberIndex();
         RecallMember(&GetCharacterPlayerParty(character->mPartyIndex)->mMembers[recalledIndex]);
-        s32 returnedIndex = actor->vfunc_18c();
+        s32 returnedIndex = actor->GetMemberIndex();
         ReturnRecalledMember(GetCharacterPartyMember(GetCharacterPlayerParty(character->mPartyIndex), returnedIndex),
-                             player->vfunc_130());
+                             player->vfunc_08());
         character->mUnk_55e = MEMBER_RECALL_DELAY_FRAMES;
     }
 }
 
 // Draw alpha, 0..30: cut to a third while hits are ignored, flickering back to full as that time runs out.
-s32 GetCharacterDrawAlpha(Unk02003260A *character) {
+s32 GetCharacterDrawAlpha(Player *character) {
     s32 alpha;
     BOOL isDimmed;
     u16 timer;
@@ -310,7 +310,7 @@ s32 ModeMgr::GetCamera(s32 a) {
 }
 
 // Sweeps a move against walls, shifting to the free side of a wall that faces -z. TRUE when it hit.
-BOOL MoveAndSlideToFreeSide(UnkStruct_02007bc4 *character, Vec3 pos, Vec3 target, Vec3 *result) {
+BOOL MoveAndSlideToFreeSide(Player *character, Vec3 pos, Vec3 target, Vec3 *result) {
     Vec3 start = pos;
     Vec3 sweepEnd;
     Vec3 normal;
@@ -324,9 +324,9 @@ BOOL MoveAndSlideToFreeSide(UnkStruct_02007bc4 *character, Vec3 pos, Vec3 target
     sweepEnd = target;
     height = sweepEnd.y;
     blocked = FALSE;
-    if (SetProbeCurrentMap(&character->mProbe) != 0) {
+    if (SetProbeCurrentMap(*character) != 0) {
         tries = blocked;
-        while (SweepProbeAgainstWalls(&character->mProbe, &start, &sweepEnd) != 0) {
+        while (SweepProbeAgainstWalls(*character, &start, &sweepEnd) != 0) {
             blocked = TRUE;
             if (tries > 20) {
                 Vec3 startCopy;
@@ -334,15 +334,15 @@ BOOL MoveAndSlideToFreeSide(UnkStruct_02007bc4 *character, Vec3 pos, Vec3 target
                 CopyVec(&sweepEnd, &startCopy);
                 break;
             }
-            Vec3 hitPos = character->mProbe.mHitPos;
+            Vec3 hitPos = character->mHitPos;
             start = hitPos;
-            HitNormal hitNormal = GetHitNormal(&character->mProbe);
+            HitNormal hitNormal = GetHitNormal(*character);
             normal = hitNormal;
-            Vec3 reflectPos = character->mProbe.mReflectPos;
+            Vec3 reflectPos = character->mReflectPos;
             direction = reflectPos;
             Vec3 fromCopy;
             fromCopy = start;
-            SubtractFromVec(&direction, &fromCopy);
+            SubtractFromVec(&direction, fromCopy);
             distance = VEC_Mag(&direction);
             if (distance == 0) {
                 Vec3 stuckPos;
@@ -369,11 +369,11 @@ BOOL MoveAndSlideToFreeSide(UnkStruct_02007bc4 *character, Vec3 pos, Vec3 target
                     Vec3 shiftPos;
                     shiftPos = start;
                     CopyVec(&sweepEnd, &shiftPos);
-                    sweepEnd.x = start.x + (s32) (((s64) j * distance + 0x800) >> 12);
+                    sweepEnd.x = start.x + MUL_FIXED12_ROUNDED(j, distance);
                 }
             } else {
                 if (j == 0) {
-                    if (FindSidestepDirection(&character->mProbe, &start, &direction, &direction) != 0) {
+                    if (FindSidestepDirection(*character, &start, &direction, &direction) != 0) {
                         Vec3 sideResult;
                         Vec3 sideStart;
                         Vec3 sideStep;
@@ -381,7 +381,7 @@ BOOL MoveAndSlideToFreeSide(UnkStruct_02007bc4 *character, Vec3 pos, Vec3 target
                         sideDirection = direction;
                         sideStep = *ScaleVec(&sideDirection, distance);
                         sideStart = start;
-                        sideResult = *AddToVec(&sideStart, &sideStep);
+                        sideResult = *AddToVec(&sideStart, sideStep);
                         CopyVec(&sweepEnd, &sideResult);
                     } else {
                         Vec3 lastPos;
@@ -405,13 +405,13 @@ BOOL MoveAndSlideToFreeSide(UnkStruct_02007bc4 *character, Vec3 pos, Vec3 target
                     slideDirection = direction;
                     slideStep = *ScaleVec(&slideDirection, distance);
                     slideStart = start;
-                    slideResult = *AddToVec(&slideStart, &slideStep);
+                    slideResult = *AddToVec(&slideStart, slideStep);
                     CopyVec(&sweepEnd, &slideResult);
                 }
             }
             tries++;
         }
-        NopMapCollProbe(&character->mProbe);
+        NopMapCollProbe(*character);
     }
     sweepEnd.y = height;
     *result = sweepEnd;
@@ -419,7 +419,7 @@ BOOL MoveAndSlideToFreeSide(UnkStruct_02007bc4 *character, Vec3 pos, Vec3 target
 }
 
 // Keeps the last three positions, dropping the oldest.
-void PushRecentPosition(UnkStruct_02007bc4 *character, Vec3 *position) {
+void PushRecentPosition(Player *character, Vec3 *position) {
     s32 i;
     u8 count;
     if (character->mKind != 1) {
@@ -446,7 +446,7 @@ void PushRecentPosition(UnkStruct_02007bc4 *character, Vec3 *position) {
     ((RecentPosition *) ((u8 *) character + 0x55c))[2].mZ = position->z;
 }
 
-BOOL PopRecentPosition(UnkStruct_02007bc4 *character, Vec3 *position) {
+BOOL PopRecentPosition(Player *character, Vec3 *position) {
     if (*(u8 *) &character->mCharacterId == 0) {
         return FALSE;
     }
@@ -457,16 +457,16 @@ BOOL PopRecentPosition(UnkStruct_02007bc4 *character, Vec3 *position) {
     return TRUE;
 }
 
-BOOL PushPlayerOutOfCharacters(UnkStruct_02007bc4 *character, Vec3 *newPosition, Vec3 *pushedPosition) {
+BOOL PushPlayerOutOfCharacters(Player *character, Vec3 *newPosition, Vec3 *pushedPosition) {
     if (character->mKind == 1) {
-        if (PushOutOfCharacters((CollCommon *) &character->mCollCommon, newPosition, pushedPosition) != 0) {
+        if (PushOutOfCharacters(*character, newPosition, pushedPosition) != 0) {
             return TRUE;
         }
     }
     return FALSE;
 }
 
-void UnkStruct_02007bc4::func_020090d8() {
+void Player::func_0200465c() {
     BOOL flag;
     s32 state;
     s32 collision;
@@ -486,11 +486,11 @@ void UnkStruct_02007bc4::func_020090d8() {
     if (mUpdateHeld != 0) {
         return;
     }
-    position = vfunc_130();
+    position = vfunc_08();
     mPrevPos.x = position->x;
     mPrevPos.y = position->y;
     mPrevPos.z = position->z;
-    Vec3 oldPos = *vfunc_130();
+    Vec3 oldPos = *vfunc_08();
     Vec3 nextPos = ComputeCharacterNextPos(this);
     Vec3 wantedPos = nextPos;
     Vec3 resultPos;
@@ -503,7 +503,7 @@ void UnkStruct_02007bc4::func_020090d8() {
         isStill = FALSE;
         isSameXz = FALSE;
         check = FALSE;
-        isMember = vfunc_18c() != 255 ? TRUE : FALSE;
+        isMember = GetMemberIndex() != 255 ? TRUE : FALSE;
         if (isMember == 0) {
             if (oldPos.x == wantedPos.x) {
                 check = TRUE;
@@ -521,7 +521,7 @@ void UnkStruct_02007bc4::func_020090d8() {
         }
         if (isStill == 0) {
             check = FALSE;
-            isMember = vfunc_18c() != 255 ? TRUE : FALSE;
+            isMember = GetMemberIndex() != 255 ? TRUE : FALSE;
             if (isMember != 0) {
                 if (mUnk_564 != 0) {
                     check = TRUE;
@@ -536,25 +536,25 @@ void UnkStruct_02007bc4::func_020090d8() {
         }
     }
     if (flag != 0) {
-        MoveWithoutCollision(&mProbe, &oldPos, &wantedPos, &resultPos);
+        MoveWithoutCollision(*this, &oldPos, &wantedPos, &resultPos);
     } else {
         state = mState;
         if (state == 1 || state == 3 || state == 4 || state == 5 || state == 6 || state == 7 || state == 8 ||
             state == 0x34 || state == 0x35 || state == 0x36 || state == 0x37 || (u32) (state - 19) <= 2) {
             collision =
-                GetProbeCollisionBitsAt(&mProbe, &oldPos, (MAP_ATTR_FLOW | MAP_ATTR_FLOW_KIND | MAP_ATTR_FLOW_DIR));
+                GetProbeCollisionBitsAt(*this, &oldPos, (MAP_ATTR_FLOW | MAP_ATTR_FLOW_KIND | MAP_ATTR_FLOW_DIR));
             collision = (collision & MAP_ATTR_FLOW) != 0 ? collision : 0;
             if ((collision & MAP_ATTR_FLOW) != 0) {
-                mHit = MoveAndSlideAlongWalls(&mProbe, &oldPos, &wantedPos, &resultPos);
+                mHit = MoveAndSlideAlongWalls(*this, &oldPos, &wantedPos, &resultPos);
             } else {
-                mHit = MoveAndSidestepAtWalls(&mProbe, &oldPos, &wantedPos, &resultPos);
+                mHit = MoveAndSidestepAtWalls(*this, &oldPos, &wantedPos, &resultPos);
             }
         } else if (state == 46 || state == 23 || (u32) (state - 48) <= 2) {
-            mHit = MoveAndStopAtHit(&mProbe, &oldPos, &wantedPos, &resultPos);
+            mHit = MoveAndStopAtHit(*this, &oldPos, &wantedPos, &resultPos);
         } else if (state == 63) {
             mHit = MoveAndSlideToFreeSide(this, oldPos, wantedPos, &resultPos);
         } else {
-            MoveWithoutCollision(&mProbe, &oldPos, &wantedPos, &resultPos);
+            MoveWithoutCollision(*this, &oldPos, &wantedPos, &resultPos);
         }
     }
     flag = PushPlayerOutOfCharacters(this, &oldPos, &pushedPos);
@@ -580,9 +580,9 @@ void UnkStruct_02007bc4::func_020090d8() {
             resultPos.z = oldPos.z;
         }
     }
-    mPosX = resultPos.x;
-    mPosY = resultPos.y;
-    mPosZ = resultPos.z;
+    mPos.x = resultPos.x;
+    mPos.y = resultPos.y;
+    mPos.z = resultPos.z;
 }
 
 s32 ModeBase::RequestMapChangeByEntry(s32 a, s32 b, s32 c) {
@@ -597,7 +597,7 @@ s32 ModeMgr::RequestMapChangeByEntry(s32 a, s32 b, s32 c) {
 }
 
 // Runs move triggers and map entries for a player's move; FALSE when one of them stops the move.
-BOOL TryPassTriggersAndMapEntries(UnkStruct_02007bc4 *character, Vec3 *oldPos, Vec3 *newPos) {
+BOOL TryPassTriggersAndMapEntries(Player *character, Vec3 *oldPos, Vec3 *newPos) {
     s32 moveY;
     s32 moveX;
     Map *map;
@@ -608,7 +608,7 @@ BOOL TryPassTriggersAndMapEntries(UnkStruct_02007bc4 *character, Vec3 *oldPos, V
     MapCollEntry *entry;
     s32 heading;
     BOOL isEntryDirection;
-    map = character->mMap;
+    map = character->mUnk_00;
     if (character->mKind != 1) {
         return TRUE;
     }
@@ -622,14 +622,14 @@ BOOL TryPassTriggersAndMapEntries(UnkStruct_02007bc4 *character, Vec3 *oldPos, V
         return FALSE;
     }
     if (map != NULL) {
-        if (IsProbeCellOverridden(&character->mProbe, oldPos) == 0) {
+        if (IsProbeCellOverridden(*character, oldPos) == 0) {
             entryIndex = GetMapCollEntryIndexAt(oldPos);
             if (entryIndex != 0) {
                 entry = map->GetMapCollEntry(entryIndex);
                 if (entry->mKind != 0x69 && entry->mVariant != 0x69) {
                     moveY = GetCharacterMoveY(character);
                     moveX = GetCharacterMoveX(character);
-                    heading = character->vfunc_138();
+                    heading = character->GetHeading();
                     isEntryDirection = IsMovingInEntryDirection(entry->mDirection, moveY, moveX, heading);
                     if (isEntryDirection != 0) {
                         if (mayChangeMap == 0) {
@@ -640,7 +640,7 @@ BOOL TryPassTriggersAndMapEntries(UnkStruct_02007bc4 *character, Vec3 *oldPos, V
                 }
             }
         }
-        if (IsProbeCellOverridden(&character->mProbe, newPos) == 0) {
+        if (IsProbeCellOverridden(*character, newPos) == 0) {
             entryIndex = GetMapCollEntryIndexAt(newPos);
             if (entryIndex != 0) {
                 entry = map->GetMapCollEntry(entryIndex);

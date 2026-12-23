@@ -16,7 +16,7 @@ int Pokemon::IsFollower() {
     return FALSE;
 }
 
-int Pokemon::StartApproach(Unk02003260A *target, u8 slotIndex) {
+int Pokemon::StartApproach(Character *target, u8 slotIndex) {
     SetCharacterHandle(&mApproachTarget, target);
     mUnk_645 = slotIndex;
     mApproachCancelled = 0;

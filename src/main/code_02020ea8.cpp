@@ -15,7 +15,7 @@ void AddCharacterLoop(CaptureLine *line, s32 isDrawnLoop, Pokemon *character, s3
     s32 i;
     s32 j;
     s32 noCharacter = 0;
-    Unk02003260A *cleared = 0;
+    Character *cleared = 0;
     LineCharacter *entry;
     LineCharacter *freeEntry;
     s32 value;
@@ -55,7 +55,7 @@ void AddCharacterLoop(CaptureLine *line, s32 isDrawnLoop, Pokemon *character, s3
         for (j = 0; j < 10; j++) {
             freeEntry = &line->mLoopedCharacters[j];
             if (IsCharacterHandleValid(freeEntry) == 0) {
-                SetCharacterHandle(&freeEntry->mCharacter, (Unk02003260A *) character);
+                SetCharacterHandle(&freeEntry->mCharacter, character);
                 if (ignored == 0) {
                     line->mLoopedCharacters[j].mLoopCountOrTimer = 1;
                 } else {
@@ -90,7 +90,7 @@ void AddCharacterLoop(CaptureLine *line, s32 isDrawnLoop, Pokemon *character, s3
             ShowCaptureOk(&line->mNumberMgr, character);
             character->mJointCaptureCount = 1;
             Map *map = gMapMgr->mCurrentMap;
-            map->AddCapture((Unk02003260A *) character, 1);
+            map->AddCapture(character, 1);
             SetCharacterHandle(&line->mLoopedCharacters[slot].mCharacter, cleared);
             value = 53;
         }
@@ -134,7 +134,7 @@ void UpdateRepeatLoops(CaptureLine *line) {
     s32 looped = 0;
     s32 i;
     s32 noCharacter = 0;
-    Unk02003260A *cleared = 0;
+    Character *cleared = 0;
     s32 isDrawnLoop = 0;
     s32 one = 1;
     s32 loopFgm = -1;
@@ -187,7 +187,7 @@ void AddRepeatLoops(CaptureLine *line, Pokemon *character, s32 loopCharacterCoun
             s32 totalLoops = (typeLines + type)[20];
             s32 hitRate = character->GetHitRate(1);
             if (totalLoops >= 2 && hitRate >= 100) {
-                SetCharacterHandle(&entry->mCharacter, (Unk02003260A *) character);
+                SetCharacterHandle(&entry->mCharacter, character);
                 line->mRepeatLoopCharacters[i].mLoopCountOrTimer = 15;
                 line->mRepeatLoopCharacters[i].mRepeatsRemaining = totalLoops - 1;
                 line->mRepeatLoopCharacters[i].mLoopCharacterCount = loopCharacterCount;

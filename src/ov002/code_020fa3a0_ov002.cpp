@@ -135,6 +135,7 @@
 #include "main/code_020b5148.h"
 #include "code_020cbe2c.h"
 #include "main/code_0200568c.h"
+#include "main/code_0203f27c.h"
 
 // ModeField.mState: build the field from the save data or a new mission
 #define MODE_FIELD_STATE_LOAD 1
@@ -400,7 +401,7 @@ ModeField::~ModeField() {
             ::operator delete(p);
         }
     }
-    UnloadMissionFile((MissionData *) gMissionData);
+    UnloadMissionFile(gMissionData);
     ReleasePlayers();
     RemoveUnusedDataFiles(GetDataFileCache());
     FreeAllReleasedVramRefs(gTextureVramMgr);
@@ -414,10 +415,10 @@ TouchLine::~TouchLine() {}
 void ModeField::FillSaveData(SaveData *saveData) {
     FieldPlayer *player = mPlayers[gGameData->mLocalPlayerIndex];
     s16 w;
-    Unk020f18b4 *d;
+    MissionData *d;
     s32 v = 0;
     saveData->mUnk_0003 = 0;
-    d = *((Unk020f18b4 *volatile *) (&gMissionData));
+    d = *((MissionData *volatile *) (&gMissionData));
     w = d->mMissionId;
     if (w >= 0x1000) {
         s32 i = w - 0x1000;
@@ -438,7 +439,7 @@ void ModeField::FillSaveData(SaveData *saveData) {
     saveData->mSoundSeqs.mBaseSoundSeqId = mUnk_b984;
     saveData->mSoundSeqs.mOverrideSoundSeqId = mUnk_b988;
     saveData->mSoundSeqs.mMenuSaveEnabled = mMenuSaveEnabled;
-    mPlayers[0]->StoreScriptFields((Unk020519ccB *) saveData);
+    mPlayers[0]->StoreScriptFields(saveData);
     if (mUnk_00d0 != 0) {
         SaveMissionState(mUnk_00d0, saveData);
     }
@@ -473,7 +474,7 @@ void ModeField::RequestMissionReload(s32 player, s32 mapId) {
 void ModeField::ResetPlayerValues(s32 playerIndex) {
     s32 memberCount;
     s32 memberIndex;
-    UnkStruct_02007bc4 *memberCharacter;
+    Player *memberCharacter;
     SetCaptureEndScript(playerIndex, 0, 0);
     SetIdleScript(playerIndex, 0, 0, 0);
     SetDelayedScript(playerIndex, 0, 0);
@@ -483,7 +484,7 @@ void ModeField::ResetPlayerValues(s32 playerIndex) {
     for (memberIndex = 0; memberIndex < memberCount; memberIndex++) {
         memberCharacter = GetMemberCharacter(&gGameData->mParties[playerIndex], memberIndex);
         if (memberCharacter != 0) {
-            memberCharacter->mUnk_46c = 0;
+            memberCharacter->mTalkScriptId = 0;
         }
     }
 }
@@ -568,7 +569,7 @@ void ModeField::ApplyPlayerSaveData(SaveData *saveData) {
     s32 playerIndex;
     for (playerIndex = 0; playerIndex < gGameData->mPlayerCount; playerIndex++) {
         if (mPlayers[playerIndex] != 0) {
-            LoadPlayerMap(mPlayers[playerIndex], (Unk020519ccB *) saveData);
+            LoadPlayerMap(mPlayers[playerIndex], saveData);
         }
     }
 }
@@ -654,11 +655,11 @@ s32 ModeField::RequestTrial(TrialParams *b) {
     return 0;
 }
 
-void ModeField::StartScriptThread(s32 playerIndex, s32 script, Unk02003260A *owner) {
+void ModeField::StartScriptThread(s32 playerIndex, s32 script, Character *owner) {
     StartPartyScriptThread(gScriptMgr, script, playerIndex, owner);
 }
 
-void ModeField::func_v112(s32 playerIndex, s32 script, Unk02003260A *owner, u8 lowPriority) {
+void ModeField::func_v112(s32 playerIndex, s32 script, Character *owner, u8 lowPriority) {
     FieldPlayer *player = mPlayers[playerIndex];
     if (player != 0) {
         player->QueueScript(script, owner, lowPriority);
@@ -748,7 +749,7 @@ void SaveDataView::ResetForNextMission(s32 missionId) {
 
 enum Unk0210a8c0C { Unk0210a8c0C_0 };
 
-static inline s32 IsNonFreeByIdOrFirstFlag(Unk020f18b4 *missionData) {
+static inline s32 IsNonFreeByIdOrFirstFlag(MissionData *missionData) {
     s32 result = 0;
     s32 missionId = missionData->mMissionId;
     if (missionId != 0) {
@@ -766,7 +767,7 @@ static inline s32 IsNonFreeByIdOrFirstFlag(Unk020f18b4 *missionData) {
     return result;
 }
 
-static inline s32 IsNonFreeBySecondFlag(const Unk020f18b4 *missionData) {
+static inline s32 IsNonFreeBySecondFlag(const MissionData *missionData) {
     s32 result = 0;
     s32 missionId = missionData->mMissionId;
     if (missionId != 0 && missionId > 20 && missionId >= 0x1000) {
@@ -780,7 +781,7 @@ static inline s32 IsNonFreeBySecondFlag(const Unk020f18b4 *missionData) {
     return result;
 }
 
-static inline s32 IsNonFreeModeMission(Unk020f18b4 *missionData) {
+static inline s32 IsNonFreeModeMission(MissionData *missionData) {
     s32 result = IsNonFreeByIdOrFirstFlag(missionData);
     if (!result) {
         result = IsNonFreeBySecondFlag(missionData);
@@ -811,7 +812,7 @@ FactoryBase *ModeField::UpdateMode() {
                 ::operator delete(p);
             }
         }
-        UnloadMissionFile((MissionData *) gMissionData);
+        UnloadMissionFile(gMissionData);
         ReleasePlayers();
         RemoveUnusedDataFiles(GetDataFileCache());
         FreeAllReleasedVramRefs(gTextureVramMgr);
@@ -826,7 +827,7 @@ FactoryBase *ModeField::UpdateMode() {
         }
         CreatePlayers();
         ResetPlayerValues(gGameData->mLocalPlayerIndex);
-        mLoadResult = func_0201b088((MissionData *) gMissionData);
+        mLoadResult = func_0201b088(gMissionData);
         if (mLoadResult != 1 && mLoadResult != 0) {
             mSaveStep = 0;
             mState = MODE_FIELD_STATE_LOAD_ERROR;
@@ -834,7 +835,7 @@ FactoryBase *ModeField::UpdateMode() {
         } else {
             l = *OFFSET_PTR(Unk0210a8c0B, gGameData, 0x741c);
             {
-                Unk020f18b4 *h = gMissionData;
+                MissionData *h = gMissionData;
                 if (!IsNonFreeModeMission(h)) {
                     *OFFSET_PTR(u8, &l, 12) = 1;
                 }
@@ -847,7 +848,7 @@ FactoryBase *ModeField::UpdateMode() {
             CopyInMapObjectRecords(&mMapObjectRecords, saveData);
             ApplyPlayerSaveData(saveData);
             if (saveData->mSoundSeqs.mIsWritten != 0) {
-                UnkStruct_02007bc4 *q = GetPlayerCharacter(&gGameData->mParties[gGameData->mLocalPlayerIndex]);
+                Player *q = GetPlayerCharacter(&gGameData->mParties[gGameData->mLocalPlayerIndex]);
                 if (q != 0) {
                     IgnorePlayerHeldInput(q);
                 }
@@ -905,10 +906,10 @@ FactoryBase *ModeField::UpdateMode() {
                 ::operator delete(p);
             }
         }
-        func_0201afe4((MissionData *) gMissionData, mReloadPlayer, mReloadMapId);
+        func_0201afe4(gMissionData, mReloadPlayer, mReloadMapId);
         l = *OFFSET_PTR(Unk0210a8c0B, gGameData, 0x741c);
         {
-            const Unk020f18b4 *h = gMissionData;
+            const MissionData *h = gMissionData;
             s32 z = IsNonFreeByIdOrFirstFlag(gMissionData);
             if (!z) {
                 z = IsNonFreeBySecondFlag(h);
@@ -976,7 +977,7 @@ FactoryBase *ModeField::UpdateMode() {
         } else if (s >= 2 && s < MODE_FIELD_SAVE_STEP_WRITE) {
             mSaveStep = s + 1;
         } else if (s == MODE_FIELD_SAVE_STEP_WRITE) {
-            DeleteDeliveryMission((MissionData *) gMissionData);
+            DeleteDeliveryMission(gMissionData);
             mSaveBuffer = ::operator new(0x260c);
             BuildCommonData(gGameData, (GameData *) mSaveBuffer);
             DC_FlushRange(mSaveBuffer, 0x260c);
@@ -1083,7 +1084,7 @@ void ModeField::DrawMode() {
     mTelop.Draw();
 }
 
-s32 IsAllowedCharacter(UnkStruct_02007bc4 *character) {
+s32 IsAllowedCharacter(Player *character) {
     PokemonDataTable *pokemonDataTable;
     if (character != 0 && (character->mCharacterFlags & 0x1000000) == 0) {
         if (character->GetCharacterKind() == 3) {
@@ -1105,7 +1106,7 @@ static inline void CopyWordsToVec(Vec3 *dest, const Unk020ffd24A &words) {
 }
 
 // TRUE when a wall lies between the player and the touched point or character.
-BOOL IsTouchPathBlocked(s32 playerIndex, Unk020346f0D *touchPos, Unk02003260A *character) {
+BOOL IsTouchPathBlocked(s32 playerIndex, Unk020346f0D *touchPos, Character *character) {
     MapMgr *mapMgr = gMapMgr;
     Map *map;
     Vec3 v;
@@ -1135,7 +1136,7 @@ BOOL IsTouchPathBlocked(s32 playerIndex, Unk020346f0D *touchPos, Unk02003260A *c
     found:
         if (map != 0) {
             if (character != 0) {
-                v = *character->vfunc_130();
+                v = *character->vfunc_08();
             } else {
                 t.x = map->mOrigin.x + (map->mLookAtInMap.x + ((touchPos->mX - 0x80) << 9));
                 t.y = 0;
@@ -1145,10 +1146,10 @@ BOOL IsTouchPathBlocked(s32 playerIndex, Unk020346f0D *touchPos, Unk02003260A *c
                 v.y = v1.mUnk_00[1];
                 v.z = v1.mUnk_00[2];
             }
-            playerPos = *(Unk020ffd24A *) GetPlayerCharacter(&gGameData->mParties[playerIndex])->vfunc_130();
+            playerPos = *(Unk020ffd24A *) GetPlayerCharacter(&gGameData->mParties[playerIndex])->vfunc_08();
             e = v;
             CopyWordsToVec(&u, playerPos);
-            SubtractFromVec(&e, &u);
+            SubtractFromVec(&e, u);
             e.y = 0;
             distance = GetVecLengthXZ(&e);
             if (distance > 0x800) {
@@ -1161,7 +1162,7 @@ BOOL IsTouchPathBlocked(s32 playerIndex, Unk020346f0D *touchPos, Unk02003260A *c
                     if (k < distance) {
                         g1 = e;
                         g = *ScaleVec(&g1, k);
-                        AddToVec(&s, &g);
+                        AddToVec(&s, g);
                     } else {
                         g2 = v;
                         CopyVec(&s, &g2);
@@ -1195,24 +1196,24 @@ s32 ModeField::SetPlayerPriorityLimit(s32 b, s32 c) {
     return 1;
 }
 
-static inline s32 IsTouchableInDarkTint(UnkStruct_02007bc4 *character) {
+static inline s32 IsTouchableInDarkTint(Player *character) {
     if (character != 0) {
         s32 kind = character->GetCharacterKind();
-        if (kind == 5 || kind == 3 || (kind == 2 && character->vfunc_18c() == 255)) {
+        if (kind == 5 || kind == 3 || (kind == 2 && character->GetMemberIndex() == 255)) {
             return 0;
         }
     }
     return 1;
 }
 
-static inline s32 IsTouchablePokemon(Unk02003260A *character) {
+static inline s32 IsTouchablePokemon(Character *character) {
     if (character == 0) {
         return 0;
     }
     if (character->GetCharacterKind() != 4) {
         return 0;
     }
-    if (character->vfunc_d4() != 0) {
+    if (character->HasEnteredState115() != 0) {
         return 0;
     }
     if (*OFFSET_PTR(u8, character, 0x65c) != 0) {
@@ -1277,17 +1278,17 @@ static inline Map *FindMapAtLookAt(MapMgr *mapMgr) {
     return 0;
 }
 
-static inline s32 RequestCharacterMemberAsk(UnkStruct_02007bc4 *character) {
+static inline s32 RequestCharacterMemberAsk(Player *character) {
     UnkStruct_020f18c8 *modeMgr = gModeMgr;
     s32 player = character->GetCharacterPartyIndex();
-    s32 memberIndex = character->vfunc_18c();
+    s32 memberIndex = character->GetMemberIndex();
     return modeMgr->vfunc_11(player, memberIndex, 1);
 }
 
-static inline s32 StartCharacterSoloAction(UnkStruct_02007bc4 *character) {
+static inline s32 StartCharacterSoloAction(Player *character) {
     UnkStruct_020f18c8 *modeMgr = gModeMgr;
     s32 player = character->GetCharacterPartyIndex();
-    s32 memberIndex = character->vfunc_18c();
+    s32 memberIndex = character->GetMemberIndex();
     return modeMgr->vfunc_12(player, memberIndex);
 }
 
@@ -1300,11 +1301,11 @@ s32 ModeField::StartTouchState1(s32 playerIndex, Unk020346f0D *touchPos, Unk0210
     s32 e;
     s32 u;
     s32 k;
-    Unk02003260A *g1;
-    Unk02003260A *g2;
-    Unk02003260A *g3;
-    Unk02003260A *y;
-    UnkStruct_02007bc4 *touchedCharacter;
+    Character *g1;
+    Character *g2;
+    Character *g3;
+    Character *y;
+    Player *touchedCharacter;
     MapMgr *w;
     Map *f;
     r = 0;
@@ -1347,8 +1348,7 @@ s32 ModeField::StartTouchState1(s32 playerIndex, Unk020346f0D *touchPos, Unk0210
         }
         if (touchedCharacter == 0) {
             if (touched == 0 && u == 0) {
-                if (IsPriorityAllowed(*this, *(&gGameData->mPlayerInputIndices + player->mPlayerIndex), 5) != 0 &&
-                    s == 0) {
+                if (IsPriorityAllowed(*this, gGameData->mPlayerInputIndices[player->mPlayerIndex], 5) != 0 && s == 0) {
                     w = gMapMgr;
                     if (w->mMainCamera != 0) {
                         f = FindMapAtLookAt(w);
@@ -1356,14 +1356,14 @@ s32 ModeField::StartTouchState1(s32 playerIndex, Unk020346f0D *touchPos, Unk0210
                             Vec3 v4 = GetMapTouchPosition(f, touchPos);
                             if (CheckTouchTriggers(gMissionState, playerIndex, f, &v4) != 0) {
                                 UpdateInputStateEmpty(
-                                    &gInputMgr->mPlayerPadInputs[*(&gGameData->mPlayerInputIndices + playerIndex)]);
+                                    &gInputMgr->mPlayerPadInputs[gGameData->mPlayerInputIndices[playerIndex]]);
                                 t = 1;
                             }
                         }
                     }
                 }
             }
-            if (IsPriorityAllowed(*this, *(&gGameData->mPlayerInputIndices + player->mPlayerIndex), 5) != 0) {
+            if (IsPriorityAllowed(*this, gGameData->mPlayerInputIndices[player->mPlayerIndex], 5) != 0) {
                 player->ClearSelectionsIfIdle(0);
             }
             g3 = 0;
@@ -1371,7 +1371,7 @@ s32 ModeField::StartTouchState1(s32 playerIndex, Unk020346f0D *touchPos, Unk0210
             g1 = 0;
 
         } else {
-            if (u == 0 && touchedCharacter->vfunc_40(playerIndex) != 0) {
+            if (u == 0 && touchedCharacter->TryStartTalkOrScript(playerIndex) != 0) {
                 e = 1;
             } else {
                 e = 0;
@@ -1379,14 +1379,14 @@ s32 ModeField::StartTouchState1(s32 playerIndex, Unk020346f0D *touchPos, Unk0210
             if (touchedCharacter->GetCharacterKind() == 4) {
                 if (IsTouchablePokemon(touchedCharacter) != 0) {
                     AddStat(gPlayStats, 0x1100000d, 1);
-                    k = touchedCharacter->vfunc_44();
+                    k = touchedCharacter->GetWazaKind();
                     if (k > 32 && k < 36 && playerIndex == touchedCharacter->GetCharacterPartyIndex() &&
                         (IsAllowedCharacter(touchedCharacter) != 0 || GetVariable(gMissionState, 0x10007b) != 0) &&
                         RequestCharacterMemberAsk(touchedCharacter) != 0) {
                         g1 = 0;
                         g2 = 0;
                     } else {
-                        if (IsSoloWazaKind(touchedCharacter->vfunc_44()) != 0 &&
+                        if (IsSoloWazaKind(touchedCharacter->GetWazaKind()) != 0 &&
                             playerIndex == touchedCharacter->GetCharacterPartyIndex() &&
                             (IsAllowedCharacter(touchedCharacter) != 0 || GetVariable(gMissionState, 0x10007b) != 0) &&
                             StartCharacterSoloAction(touchedCharacter) != 0) {
@@ -1394,7 +1394,7 @@ s32 ModeField::StartTouchState1(s32 playerIndex, Unk020346f0D *touchPos, Unk0210
                             g2 = 0;
                             q = 1;
                         } else {
-                            if (IsYakumonoWazaKind(touchedCharacter->vfunc_44()) == 0) {
+                            if (IsYakumonoWazaKind(touchedCharacter->GetWazaKind()) == 0) {
                                 g1 = touchedCharacter;
                                 g3 = touchedCharacter;
                                 r = 0;
@@ -1451,7 +1451,7 @@ s32 ModeField::StartTouchState1(s32 playerIndex, Unk020346f0D *touchPos, Unk0210
                 }
                 t = 1;
             }
-            UpdateInputStateEmpty(&gInputMgr->mPlayerPadInputs[*(&gGameData->mPlayerInputIndices + playerIndex)]);
+            UpdateInputStateEmpty(&gInputMgr->mPlayerPadInputs[gGameData->mPlayerInputIndices[playerIndex]]);
         }
         if (IsCharacterHandleValid(&player->mPressedCharacter) != 0) {
             y = player->mPressedCharacter.mCharacter;
@@ -1498,27 +1498,27 @@ s32 ModeField::StartTouchState1(s32 playerIndex, Unk020346f0D *touchPos, Unk0210
     }
     if (r != 0) {
         player->mDraggingMember = 1;
-        UpdateInputStateEmpty(&gInputMgr->mPlayerPadInputs[*(&gGameData->mPlayerInputIndices + playerIndex)]);
+        UpdateInputStateEmpty(&gInputMgr->mPlayerPadInputs[gGameData->mPlayerInputIndices[playerIndex]]);
     }
     return r | (t != 0 ? 2 : 0);
 }
 
-static inline s32 IsHeldTouchableInDarkTint(UnkStruct_02007bc4 *character) {
+static inline s32 IsHeldTouchableInDarkTint(Player *character) {
     if (character != 0) {
         s32 kind = character->GetCharacterKind();
-        if (kind == 5 || kind == 3 || (kind == 2 && character->vfunc_18c() == 255)) {
+        if (kind == 5 || kind == 3 || (kind == 2 && character->GetMemberIndex() == 255)) {
             return 0;
         }
     }
     return 1;
 }
 
-static inline s32 IsHeldTouchablePokemon(Unk02003260A *character) {
+static inline s32 IsHeldTouchablePokemon(Character *character) {
     if (character != 0) {
         if (character->GetCharacterKind() != 4) {
             return 0;
         }
-        if (character->vfunc_d4() != 0) {
+        if (character->HasEnteredState115() != 0) {
             return 0;
         }
         if (*OFFSET_PTR(u8, character, 0x65c) != 0) {
@@ -1572,13 +1572,13 @@ s32 ModeField::UpdateTouchState1(s32 playerIndex, Unk02108820B *touched) {
     s32 h;
     s32 result;
     s32 s;
-    Unk02003260A *g1;
-    Unk02003260A *g2;
-    Unk02003260A *g3;
-    Unk02003260A *g4;
+    Character *g1;
+    Character *g2;
+    Character *g3;
+    Character *g4;
     CharacterHandle v1;
-    Unk02003260A *x;
-    UnkStruct_02007bc4 *y;
+    Character *x;
+    Player *y;
     s32 k;
     s32 w;
     s32 m;
@@ -1640,25 +1640,24 @@ s32 ModeField::UpdateTouchState1(s32 playerIndex, Unk02108820B *touched) {
             if (x->GetCharacterKind() == 4) {
                 g2 = 0;
                 if (IsHeldTouchablePokemon(x) == 0) {
-                    TPTargetMgr::mPlayerStates[*(&gGameData->mPlayerInputIndices + playerIndex)].mUnk_03 = 1;
+                    TPTargetMgr::mPlayerStates[gGameData->mPlayerInputIndices[playerIndex]].mUnk_03 = 1;
                     x = 0;
                     g1 = 0;
                     g3 = 0;
                     g2 = 0;
-                } else if (IsAllowedCharacter((UnkStruct_02007bc4 *) x) != 0 ||
-                           GetVariable(gMissionState, 0x10007b) != 0) {
+                } else if (IsAllowedCharacter((Player *) x) != 0 || GetVariable(gMissionState, 0x10007b) != 0) {
                     if (y == 0) {
-                        if (IsHeldSoloWazaKind(x->vfunc_44()) != 0) {
+                        if (IsHeldSoloWazaKind(x->GetWazaKind()) != 0) {
                             g2 = y;
                             g4 = y;
                             h = 1;
                         }
                     } else if (y->GetCharacterKind() == 5) {
-                        if (IsHeldYakumonoWazaKind(x->vfunc_44()) != 0) {
-                            k = x->vfunc_44();
-                            w = x->vfunc_48();
-                            if (y->vfunc_68(k, w, 1) != -1) {
-                                if (x->vfunc_7c(y) != 0) {
+                        if (IsHeldYakumonoWazaKind(x->GetWazaKind()) != 0) {
+                            k = x->GetWazaKind();
+                            w = x->GetWazaLevel();
+                            if (y->CheckRequirement(k, w, 1) != -1) {
+                                if (x->func_02002338(y) != 0) {
                                     g2 = y;
                                     g4 = y;
                                     RemoveActionControl(gCharacterMgr, x);
@@ -1702,12 +1701,12 @@ s32 ModeField::UpdateTouchState1(s32 playerIndex, Unk02108820B *touched) {
             } else if (x->GetCharacterKind() == 3 || x->GetCharacterKind() == 1 || x->GetCharacterKind() == 2) {
                 result = 0;
             } else if (x->GetCharacterKind() == 4) {
-                if (IsAllowedCharacter((UnkStruct_02007bc4 *) x) == 0 && GetVariable(gMissionState, 0x10007b) == 0) {
+                if (IsAllowedCharacter((Player *) x) == 0 && GetVariable(gMissionState, 0x10007b) == 0) {
                     result = 0;
                 } else {
-                    k = x->vfunc_44();
-                    if (((m = x->vfunc_44()) > 22 && m < 26) || ((m = x->vfunc_44()) > 27 && m < 31) ||
-                        ((m = x->vfunc_44()) > 32 && m < 36)) {
+                    k = x->GetWazaKind();
+                    if (((m = x->GetWazaKind()) > 22 && m < 26) || ((m = x->GetWazaKind()) > 27 && m < 31) ||
+                        ((m = x->GetWazaKind()) > 32 && m < 36)) {
                         result = 0;
                     }
                     if (IsHeldYakumonoWazaKind(k) == 0) {
@@ -1758,7 +1757,7 @@ s32 ModeField::UpdateTouchState1(s32 playerIndex, Unk02108820B *touched) {
             SetCharacterHandle(&player->mPointedCharacter, g4);
         }
         SetCharacterKindOutline(&player->mPointedCharacter, 1);
-        w = *(&gGameData->mPlayerInputIndices + player->mPlayerIndex);
+        w = gGameData->mPlayerInputIndices[player->mPlayerIndex];
         if (IsCharacterHandleValid(&player->mPointedCharacter) != 0 || h != 0) {
             SetHoldAfterDrag(w, 1);
             SetCharacterOrangeOutline(&player->mSelectedMember, 1);
@@ -1794,10 +1793,10 @@ s32 ModeField::UpdateTouchState1(s32 playerIndex, Unk02108820B *touched) {
 s32 ModeField::StopTouchState1(s32 playerIndex, Unk02108820B *touched) {
     s32 result = 0;
     FieldPlayer *player = mPlayers[playerIndex];
-    Unk02003260A *p1;
-    Unk02003260A *p2;
-    Unk02003260A *pressedCharacter;
-    Unk02003260A *releasedCharacter;
+    Character *p1;
+    Character *p2;
+    Character *pressedCharacter;
+    Character *releasedCharacter;
     if (player->IsHelpIdle() != 0) {
         p1 = IsCharacterHandleValid(&player->mActionObject) ? player->mActionObject.mCharacter : 0;
         p2 = IsCharacterHandleValid(&player->mSelectedMember) ? player->mSelectedMember.mCharacter : 0;
@@ -1875,7 +1874,7 @@ s32 ModeField::StopTouchState1(s32 playerIndex, Unk02108820B *touched) {
 
 s32 ModeField::StartTouchWhileHelping(s32 playerIndex, Unk02108820B *touched) {
     FieldPlayer *player = mPlayers[playerIndex];
-    Unk02003260A *touchedCharacter;
+    Character *touchedCharacter;
     if (player->IsHelpIdle() != 0) {
         player->mSelectionTimer = 0xf0;
         touchedCharacter = touched != 0 ? touched->vfunc_0c() : 0;
@@ -1884,12 +1883,12 @@ s32 ModeField::StartTouchWhileHelping(s32 playerIndex, Unk02108820B *touched) {
         } else if (touchedCharacter->GetCharacterKind() == 4) {
             if (player->IsHelper(touchedCharacter) != 0) {
                 if (player->CanRemoveHelper(touchedCharacter) != 0) {
-                    touchedCharacter->vfunc_54();
+                    touchedCharacter->func_02002310();
                     player->RemoveHelper(touchedCharacter);
                     player->mFgmHandle.Play(9);
                 }
             } else if (player->CanAddHelper() != 0) {
-                if (player->GetHelpActionKind() == touchedCharacter->vfunc_44()) {
+                if (player->GetHelpActionKind() == touchedCharacter->GetWazaKind()) {
                     RemoveActionControl(gCharacterMgr, touchedCharacter);
                     player->AddHelper(touchedCharacter);
                     player->mFgmHandle.Play(0x22);
@@ -1931,7 +1930,7 @@ s32 ModeField::StopTouchWhileHelping(s32 playerIndex, Unk02108820B *target) {
 s32 ModeField::StartTouchState16(s32 playerIndex, Unk02108820B *touched) {
     s32 result = 0;
     FieldPlayer *player = mPlayers[playerIndex];
-    Unk02003260A *touchedCharacter;
+    Character *touchedCharacter;
     if (player->IsHelpIdle() != 0) {
         player->mSelectionTimer = 0xf0;
         touchedCharacter = touched != 0 ? touched->vfunc_0c() : 0;
@@ -1941,7 +1940,7 @@ s32 ModeField::StartTouchState16(s32 playerIndex, Unk02108820B *touched) {
                 result = 1;
             }
         } else {
-            if (touchedCharacter->vfunc_40(playerIndex) != 0) {
+            if (touchedCharacter->TryStartTalkOrScript(playerIndex) != 0) {
                 player->mFgmHandle.Play(0x22);
             } else {
                 touchedCharacter = 0;
@@ -1971,16 +1970,16 @@ s32 ModeField::StopTouchState16(s32 playerIndex, Unk02108820B *c) {
 s32 ModeField::StartTouchState71(s32 playerIndex, Unk02108820B *touched) {
     s32 result = 0;
     FieldPlayer *player = mPlayers[playerIndex];
-    Unk02003260A *touchedCharacter;
+    Character *touchedCharacter;
     if (player != 0 && player->mTrial->mHasMap != 0) {
         touchedCharacter = touched != 0 ? touched->vfunc_0c() : 0;
         if (touchedCharacter == 0) {
             if (GetTrialMap(player->mTrial) != 0) {
-                GetTrialMap(player->mTrial)->func_v21(0);
+                GetTrialMap(player->mTrial)->PickPokemon(0);
                 result = 1;
             }
         } else {
-            if (touchedCharacter->vfunc_40(playerIndex) != 0) {
+            if (touchedCharacter->TryStartTalkOrScript(playerIndex) != 0) {
                 player->mFgmHandle.Play(0x22);
             } else {
                 touchedCharacter = 0;
@@ -2007,7 +2006,7 @@ s32 ModeField::StartTouchState9(s32 playerIndex, Unk02108820B *touched) {
     s32 result = 0;
     s32 v;
     if (player != 0) {
-        Unk02003260A *touchedCharacter = touched != 0 ? touched->vfunc_0c() : 0;
+        Character *touchedCharacter = touched != 0 ? touched->vfunc_0c() : 0;
         if (touchedCharacter != 0) {
             v = player->mPartyMap->PickPokemon((Pokemon *) touchedCharacter);
             if (v == 3 || v == 4) {
@@ -2195,16 +2194,16 @@ void FieldPlayer::ClearSelectionsIfIdle(s32 mode) {
     }
 }
 
-void TurnPlayerTo(s32 playerIndex, Unk02003260A *character) {
+void TurnPlayerTo(s32 playerIndex, Character *character) {
     Vec3 s;
     Vec3 t;
-    UnkStruct_02007bc4 *playerCharacter = GetPlayerCharacter(&gGameData->mParties[playerIndex]);
-    s = *playerCharacter->vfunc_130();
-    t = *character->vfunc_130();
-    SubtractFromVec(&t, &s);
+    Player *playerCharacter = GetPlayerCharacter(&gGameData->mParties[playerIndex]);
+    s = *playerCharacter->vfunc_08();
+    t = *character->vfunc_08();
+    SubtractFromVec(&t, s);
     if (IsZeroVec(&t) == 0) {
         NormalizeVec(&t);
-        playerCharacter->vfunc_134(FX_Atan2(-t.x, -t.z));
+        playerCharacter->SetHeading(FX_Atan2(-t.x, -t.z));
     }
     SetKeepTurnedControl(gCharacterMgr, playerCharacter, character, 0x3244);
 }
@@ -2212,31 +2211,31 @@ void TurnPlayerTo(s32 playerIndex, Unk02003260A *character) {
 void RunPlayerTo(s32 playerIndex, Vec3 *pos) {
     Vec3 s;
     Vec3 t;
-    UnkStruct_02007bc4 *playerCharacter = GetPlayerCharacter(&gGameData->mParties[playerIndex]);
-    s = *playerCharacter->vfunc_130();
+    Player *playerCharacter = GetPlayerCharacter(&gGameData->mParties[playerIndex]);
+    s = *playerCharacter->vfunc_08();
     t = *pos;
-    SubtractFromVec(&t, &s);
+    SubtractFromVec(&t, s);
     if (IsZeroVec(&t) == 0) {
         NormalizeVec(&t);
-        playerCharacter->vfunc_134(FX_Atan2(-t.x, -t.z));
+        playerCharacter->SetHeading(FX_Atan2(-t.x, -t.z));
     }
     SetRunControl(gCharacterMgr, playerCharacter, pos);
 }
 
 void SetPlayerProbeDisabled(s32 playerIndex, u8 disabled) {
-    GetPlayerCharacter(&gGameData->mParties[playerIndex])->mProbe.mDisabled = disabled;
+    GetPlayerCharacter(&gGameData->mParties[playerIndex])->mDisabled = disabled;
 }
 
 void WalkPlayerForward(s32 playerIndex) {
     Vec3 v;
     Vec3 t;
     s32 r;
-    UnkStruct_02007bc4 *playerCharacter;
+    Player *playerCharacter;
     playerCharacter = GetPlayerCharacter(&gGameData->mParties[playerIndex]);
     v.z = 0;
     v.y = 0;
     v.x = 0;
-    r = playerCharacter->vfunc_138();
+    r = playerCharacter->GetHeading();
     v.x = r >= 0 ? gSinCosTable[(((r << 16) / 0x6488 & 0xffff) >> 4) * 2]
                  : -gSinCosTable[(((-r << 16) / 0x6488 & 0xffff) >> 4) * 2];
     v.y = 0;
@@ -2248,20 +2247,20 @@ void WalkPlayerForward(s32 playerIndex) {
     if (v.x != 0 || v.z != 0) {
         ResizeVec(&v, 0x4000);
     }
-    t = *playerCharacter->vfunc_130();
-    AddToVec(&v, &t);
+    t = *playerCharacter->vfunc_08();
+    AddToVec(&v, t);
     SetWalkControl(gCharacterMgr, playerCharacter, &v);
 }
 
 void RunPlayerToOffsetX(s32 playerIndex, Vec3 *pos) {
-    UnkStruct_02007bc4 *playerCharacter = GetPlayerCharacter(&gGameData->mParties[playerIndex]);
+    Player *playerCharacter = GetPlayerCharacter(&gGameData->mParties[playerIndex]);
     Vec3 v = *pos;
     v.x += 0x14000;
     SetRunControl(gCharacterMgr, playerCharacter, &v);
 }
 
 void RunPlayerToOffsetZ(s32 playerIndex, Vec3 *pos) {
-    UnkStruct_02007bc4 *playerCharacter = GetPlayerCharacter(&gGameData->mParties[playerIndex]);
+    Player *playerCharacter = GetPlayerCharacter(&gGameData->mParties[playerIndex]);
     Vec3 v = *pos;
     v.z += 0x14000;
     SetRunControl(gCharacterMgr, playerCharacter, &v);
@@ -2275,17 +2274,17 @@ s32 IsPlayerControlDone(s32 playerIndex) {
     return GetPlayerCharacter(&gGameData->mParties[playerIndex])->IsControlDone();
 }
 
-void StartPartyRide(s32 playerIndex, Unk02003260A *character) {
+void StartPartyRide(s32 playerIndex, Character *character) {
     s32 memberCount;
     s32 memberIndex;
     s32 rideKind;
     s32 species;
     s32 r;
     Party *party;
-    character->mUnk_2bf &= ~COLLISION_FLAG_SOLID;
+    character->mFlags &= ~COLLISION_FLAG_SOLID;
     memberCount = gGameData->mParties[playerIndex].mMemberCount;
     for (memberIndex = 0; memberIndex < memberCount; memberIndex++) {
-        UnkStruct_02007bc4 *member = GetMemberCharacter(&gGameData->mParties[playerIndex], memberIndex);
+        Player *member = GetMemberCharacter(&gGameData->mParties[playerIndex], memberIndex);
         if (member->GetCharacterKind() == 1) {
             member->StartRide(character);
         }
@@ -2316,11 +2315,11 @@ void StopPartyRide(s32 playerIndex, Vec3 pos, u8 isAnimated, u8 keepsPokemon) {
     ClearPartyRide(&gGameData->mParties[playerIndex]);
 }
 
-UnkStruct_02007bc4 *FindRidePokemon(Map *map) {
-    UnkStruct_02007bc4 *pokemon = (UnkStruct_02007bc4 *) map->GetPokemonList()->mFirst;
+Player *FindRidePokemon(Map *map) {
+    Pokemon *q = map->GetPokemonList()->mFirst;
     s32 rideKind;
-    while (pokemon != 0) {
-        s32 species = pokemon->GetCharacterId();
+    while (q != 0) {
+        s32 species = q->GetCharacterId();
         if (species == 0x38) {
             rideKind = 1;
         } else if (species == 0x39) {
@@ -2330,10 +2329,10 @@ UnkStruct_02007bc4 *FindRidePokemon(Map *map) {
         } else {
             rideKind = 0;
         }
-        if (rideKind != 0 && pokemon->mUnk_4a0 == 0) {
-            return pokemon;
+        if (rideKind != 0 && q->mKind == 0) {
+            return (Player *) q;
         }
-        pokemon = pokemon->mUnk_490B;
+        q = q->mNext;
     }
     return 0;
 }
@@ -2343,9 +2342,9 @@ void SetPartnerState107(s32 playerIndex) {
     s32 memberCount = gGameData->mParties[playerIndex].mMemberCount;
     s32 memberIndex;
     for (memberIndex = 0; memberIndex < memberCount; memberIndex++) {
-        UnkStruct_02007bc4 *memberCharacter = GetMemberCharacter(&gGameData->mParties[playerIndex], memberIndex);
-        if (memberCharacter != 0 && memberCharacter->mUnk_478 == 0xff00) {
-            memberCharacter->vfunc_f4();
+        Player *memberCharacter = GetMemberCharacter(&gGameData->mParties[playerIndex], memberIndex);
+        if (memberCharacter != 0 && memberCharacter->mSpawnCharacterId == 0xff00) {
+            memberCharacter->func_02002424();
         }
     }
 }
@@ -2414,7 +2413,7 @@ s32 ModeField::PlacePartyOnMap(s32 playerIndex, MapRecord *c, Map *map, s32 e, s
     s32 memberCount;
     s32 r;
     s32 k;
-    UnkStruct_02007bc4 *memberCharacter;
+    Player *memberCharacter;
     r = 0;
     k = 0;
     memberCount = gGameData->mParties[playerIndex].mMemberCount;
@@ -2430,7 +2429,7 @@ s32 ModeField::PlacePartyOnMap(s32 playerIndex, MapRecord *c, Map *map, s32 e, s
             if (IsPartnerMember(&gGameData->mParties[playerIndex], memberIndex) != 0) {
                 memberCharacter = GetMemberCharacter(&gGameData->mParties[playerIndex], memberIndex);
                 if (memberCharacter != 0) {
-                    memberCharacter->vfunc_cc();
+                    memberCharacter->func_02002400();
                 }
             }
         }
@@ -2476,12 +2475,12 @@ s32 ModeField::PlacePartyOnMap(s32 playerIndex, MapRecord *c, Map *map, s32 e, s
             for (memberIndex = 0; memberIndex < memberCount; memberIndex++) {
                 memberCharacter = GetMemberCharacter(&gGameData->mParties[playerIndex], memberIndex);
                 if (memberCharacter != 0) {
-                    v = *memberCharacter->vfunc_130();
+                    v = *memberCharacter->vfunc_08();
                     if (memberCharacter->GetCharacterKind() == 1 || memberCharacter->GetCharacterKind() == 2) {
                         v.y += (memberIndex * 40 + 92) << 9;
                         ReturnRecalledMember(GetPartyMember(&gGameData->mParties[playerIndex], memberIndex), &v);
-                        memberCharacter->vfunc_128(&v);
-                        memberCharacter->vfunc_3c(44);
+                        memberCharacter->SetPosition(&v);
+                        memberCharacter->TryEnterState(44);
                     } else {
                         memberCharacter->GetCharacterKind();
                     }
@@ -2493,11 +2492,11 @@ s32 ModeField::PlacePartyOnMap(s32 playerIndex, MapRecord *c, Map *map, s32 e, s
             for (memberIndex = 0; memberIndex < memberCount; memberIndex++) {
                 memberCharacter = GetMemberCharacter(&gGameData->mParties[playerIndex], memberIndex);
                 if (memberCharacter != 0) {
-                    v = *memberCharacter->vfunc_130();
+                    v = *memberCharacter->vfunc_08();
                     if (memberCharacter->GetCharacterKind() == 1 || memberCharacter->GetCharacterKind() == 2) {
                         v.y += (memberIndex * 40 + 92) << 9;
-                        memberCharacter->vfunc_128(&v);
-                        memberCharacter->vfunc_3c(42);
+                        memberCharacter->SetPosition(&v);
+                        memberCharacter->TryEnterState(42);
                     } else {
                         memberCharacter->GetCharacterKind();
                     }
@@ -2510,7 +2509,7 @@ s32 ModeField::PlacePartyOnMap(s32 playerIndex, MapRecord *c, Map *map, s32 e, s
                 memberCharacter = GetMemberCharacter(&gGameData->mParties[playerIndex], memberIndex);
                 if (memberCharacter != 0) {
                     if (memberCharacter->GetCharacterKind() == 1) {
-                        memberCharacter->vfunc_3c(55);
+                        memberCharacter->TryEnterState(55);
                     } else if (memberCharacter->GetCharacterKind() != 2) {
                         memberCharacter->GetCharacterKind();
                     }
@@ -2523,7 +2522,7 @@ s32 ModeField::PlacePartyOnMap(s32 playerIndex, MapRecord *c, Map *map, s32 e, s
                 memberCharacter = GetMemberCharacter(&gGameData->mParties[playerIndex], memberIndex);
                 if (memberCharacter != 0) {
                     if (memberCharacter->GetCharacterKind() == 1) {
-                        memberCharacter->vfunc_3c(57);
+                        memberCharacter->TryEnterState(57);
                     } else if (memberCharacter->GetCharacterKind() != 2) {
                         memberCharacter->GetCharacterKind();
                     }
@@ -2534,7 +2533,7 @@ s32 ModeField::PlacePartyOnMap(s32 playerIndex, MapRecord *c, Map *map, s32 e, s
                 memberCharacter = GetMemberCharacter(&gGameData->mParties[playerIndex], memberIndex);
                 if (memberCharacter != 0) {
                     if (memberCharacter->GetCharacterKind() == 1) {
-                        memberCharacter->vfunc_3c(58);
+                        memberCharacter->TryEnterState(58);
                     } else if (memberCharacter->GetCharacterKind() != 2) {
                         memberCharacter->GetCharacterKind();
                     }
@@ -2547,7 +2546,7 @@ s32 ModeField::PlacePartyOnMap(s32 playerIndex, MapRecord *c, Map *map, s32 e, s
                 memberCharacter = GetMemberCharacter(&gGameData->mParties[playerIndex], memberIndex);
                 if (memberCharacter != 0) {
                     if (memberCharacter->GetCharacterKind() == 1) {
-                        memberCharacter->vfunc_3c(53);
+                        memberCharacter->TryEnterState(53);
                     } else if (memberCharacter->GetCharacterKind() != 2) {
                         memberCharacter->GetCharacterKind();
                     }
@@ -2571,7 +2570,7 @@ s32 ModeField::PlacePartyOnMap(s32 playerIndex, MapRecord *c, Map *map, s32 e, s
             memberCharacter = GetMemberCharacter(&gGameData->mParties[playerIndex], memberIndex);
             if (memberCharacter != 0) {
                 if (memberCharacter->GetCharacterKind() == 1 || memberCharacter->GetCharacterKind() == 2) {
-                    memberCharacter->vfunc_3c(52);
+                    memberCharacter->TryEnterState(52);
                 }
             }
         }
@@ -2756,7 +2755,7 @@ s32 ModeField::AddUsedPokemon(s32 playerIndex, Pokemon *pokemon, s32 entryKind) 
     FieldPlayer *player = mPlayers[playerIndex];
     Party *party;
     PartyMember *member;
-    UnkStruct_02007bc4 *character;
+    Player *character;
     u32 i;
     s32 j;
     s32 count;
@@ -2909,7 +2908,6 @@ CaptureRequest ModeField::MakeCaptureRequest(Vec3 *center, Pokemon *character) {
     Pokemon *other;
     Vec3 d;
     Vec3 e;
-    Unk020fdeb4B *o;
     s32 mapIndex;
     s32 foundCount;
     s32 f;
@@ -2955,7 +2953,7 @@ found:
     if (character != 0) {
         result.mPokemon.mEntries[0].mSpecies = character->GetSpeciesId();
         result.mPokemon.mEntries[0].mHasCharacter = 1;
-        SetCharacterHandle(&result.mPokemon.mEntries[0].mHandle, (Unk02003260A *) character);
+        SetCharacterHandle(&result.mPokemon.mEntries[0].mHandle, character);
         h = character != 0 ? character->GetHeading() : foundCount;
         if (ABS(h) < 0x1922) {
             h = 0x3244;
@@ -2971,16 +2969,16 @@ found:
                 if (IsNotInHiddenWait(other) != 0) {
                     d = *other->GetShapePosition();
                     e = *center;
-                    SubtractFromVec(&d, &e);
-                    o = (Unk020fdeb4B *) &(CollCommon &) *other;
-                    f = o->vfunc_7();
+                    SubtractFromVec(&d, e);
+                    CollCommon &coll = *other;
+                    f = coll.vfunc_7();
                     g = other->GetShapeExtent();
                     distance = GetVecLengthXZ(&d);
                     z = distance < MUL_FIXED12_ROUNDED(g, f) + 0x8000 ? 1 : 0;
                     if (z != 0) {
                         result.mPokemon.mEntries[foundCount].mSpecies = other->GetSpeciesId();
                         result.mPokemon.mEntries[foundCount].mHasCharacter = 1;
-                        SetCharacterHandle(&result.mPokemon.mEntries[foundCount].mHandle, (Unk02003260A *) other);
+                        SetCharacterHandle(&result.mPokemon.mEntries[foundCount].mHandle, other);
                         result.mPokemon.mEntries[foundCount].mHeading = other->mHeading;
                         result.mPokemon.mEntries[foundCount].mNotRemovable =
                             (other->mCharacterFlags & 0x1000000) != 0 ? 1 : 0;
@@ -3148,7 +3146,7 @@ void ModeField::NopModeBase(s32 playerIndex, s32 b) {
     }
 }
 
-s32 ModeField::StartTalk(s32 playerIndex, s32 b, Unk02003260A *c) {
+s32 ModeField::StartTalk(s32 playerIndex, s32 b, Character *c) {
     FieldPlayer *player = mPlayers[playerIndex];
     if (player != 0) {
         return player->StartTalk(b, c);
@@ -3641,39 +3639,39 @@ FieldPlayer::~FieldPlayer() {
 
 CharacterJump::~CharacterJump() {}
 
-void FieldPlayer::StoreScriptFields(Unk020519ccB *saveData) {
+void FieldPlayer::StoreScriptFields(SaveData *saveData) {
     if (mUnk_1cC != 0) {
         mUnk_1cC->SaveMapState(saveData);
     }
-    saveData->mIsFieldPlayerWritten = 1;
-    saveData->mIdleScriptTimer = mIdleScriptTimer;
-    saveData->mIdleScriptDelay = mIdleScriptDelay;
-    saveData->mIdleScriptId = mIdleScriptId;
-    saveData->mCancelsIdleScript = mCancelsIdleScript;
-    saveData->mDelayedScriptTimer = mDelayedScriptTimer;
-    saveData->mDelayedScriptId = mDelayedScriptId;
-    saveData->mKeepsCaptureEndScript = mKeepsCaptureEndScript;
-    saveData->mCaptureEndScriptId = mCaptureEndScriptId;
-    saveData->mCaptureBlockScriptId = mCaptureBlockScriptId;
-    saveData->mHelpDoneScriptId = mHelpDoneScriptId;
+    saveData->mUnk_14e0.mIsWritten = 1;
+    saveData->mUnk_14e0.mIdleScriptTimer = mIdleScriptTimer;
+    saveData->mUnk_14e0.mIdleScriptDelay = mIdleScriptDelay;
+    saveData->mUnk_14e0.mIdleScriptId = mIdleScriptId;
+    saveData->mUnk_14e0.mCancelsIdleScript = mCancelsIdleScript;
+    saveData->mUnk_14e0.mDelayedScriptTimer = mDelayedScriptTimer;
+    saveData->mUnk_14e0.mDelayedScriptId = mDelayedScriptId;
+    saveData->mUnk_14e0.mKeepsCaptureEndScript = mKeepsCaptureEndScript;
+    saveData->mUnk_14e0.mCaptureEndScriptId = mCaptureEndScriptId;
+    saveData->mUnk_14e0.mCaptureBlockScriptId = mCaptureBlockScriptId;
+    saveData->mUnk_14e0.mHelpDoneScriptId = mHelpDoneScriptId;
 }
 
-void FieldPlayer::LoadScriptFields(Unk020519ccB *saveData) {
-    if (saveData->mIsFieldPlayerWritten != 0) {
-        mIdleScriptTimer = saveData->mIdleScriptTimer;
-        mIdleScriptDelay = saveData->mIdleScriptDelay;
-        mIdleScriptId = saveData->mIdleScriptId;
-        mCancelsIdleScript = saveData->mCancelsIdleScript;
-        mDelayedScriptTimer = saveData->mDelayedScriptTimer;
-        mDelayedScriptId = saveData->mDelayedScriptId;
-        mKeepsCaptureEndScript = saveData->mKeepsCaptureEndScript;
-        mCaptureEndScriptId = saveData->mCaptureEndScriptId;
-        mCaptureBlockScriptId = saveData->mCaptureBlockScriptId;
-        mHelpDoneScriptId = saveData->mHelpDoneScriptId;
+void FieldPlayer::LoadScriptFields(SaveData *saveData) {
+    if (saveData->mUnk_14e0.mIsWritten != 0) {
+        mIdleScriptTimer = saveData->mUnk_14e0.mIdleScriptTimer;
+        mIdleScriptDelay = saveData->mUnk_14e0.mIdleScriptDelay;
+        mIdleScriptId = saveData->mUnk_14e0.mIdleScriptId;
+        mCancelsIdleScript = saveData->mUnk_14e0.mCancelsIdleScript;
+        mDelayedScriptTimer = saveData->mUnk_14e0.mDelayedScriptTimer;
+        mDelayedScriptId = saveData->mUnk_14e0.mDelayedScriptId;
+        mKeepsCaptureEndScript = saveData->mUnk_14e0.mKeepsCaptureEndScript;
+        mCaptureEndScriptId = saveData->mUnk_14e0.mCaptureEndScriptId;
+        mCaptureBlockScriptId = saveData->mUnk_14e0.mCaptureBlockScriptId;
+        mHelpDoneScriptId = saveData->mUnk_14e0.mHelpDoneScriptId;
     }
 }
 
-inline s32 GetScenarioMapMissionId(const Unk020f18b4 *missionData, s32 missionId) {
+inline s32 GetScenarioMapMissionId(const MissionData *missionData, s32 missionId) {
     s32 k;
     if (missionId < 0x1000) {
         return missionId;
@@ -3685,18 +3683,18 @@ inline s32 GetScenarioMapMissionId(const Unk020f18b4 *missionData, s32 missionId
     return missionData->mScenarioList[k].mMapMissionId;
 }
 
-inline s32 GetCurrentMapMissionId(const Unk020f18b4 *missionData) {
+inline s32 GetCurrentMapMissionId(const MissionData *missionData) {
     return GetScenarioMapMissionId(missionData, missionData->mMissionId);
 }
 
 // Loads the party from the save and creates the map the player starts on.
-void LoadPlayerMap(FieldPlayer *fieldPlayer, Unk020519ccB *saveData) {
+void LoadPlayerMap(FieldPlayer *fieldPlayer, SaveData *saveData) {
     fieldPlayer->ClearQueuedScripts(0);
     ResetTrail(&gGameData->mParties[fieldPlayer->mPlayerIndex]);
     CopyPartyFromSaveData(&gGameData->mParties[fieldPlayer->mPlayerIndex], (SaveData *) saveData);
-    if (saveData != 0 && saveData->mIsMapStateWritten != 0) {
+    if (saveData != 0 && saveData->mMapState.mIsWritten != 0) {
         Unk0201c46cA mapParams;
-        mapParams.mMapId = saveData->mMapId;
+        mapParams.mMapId = saveData->mMapState.mUnk_0004;
         mapParams.mMapMissionId = GetCurrentMapMissionId(gMissionData);
         mapParams.mUpdateMode = 2;
         mapParams.mReusesLoadedMap = 0;
@@ -3704,7 +3702,7 @@ void LoadPlayerMap(FieldPlayer *fieldPlayer, Unk020519ccB *saveData) {
         mapParams.mIsCompe = 0;
         mapParams.mUnk_0e = 0;
         mapParams.mUsesCommonEntry = 0;
-        fieldPlayer->mMap = LoadFieldMap(gMapMgr, (MapCreateParams *) &mapParams, saveData);
+        fieldPlayer->mMap = LoadFieldMap(gMapMgr, &mapParams, saveData);
     } else {
         fieldPlayer->mUnk_1cC = (MapSnatch *) CreateMissionMap(gMissionState);
         AddStatEntry(gPlayStats, 0x41000000, fieldPlayer->mUnk_1cC->mParams->mStatIndex, 1);
@@ -3718,7 +3716,7 @@ void LoadPlayerMap(FieldPlayer *fieldPlayer, Unk020519ccB *saveData) {
     fieldPlayer->ResetCameraToPlayer(0);
     SpawnMapPartyCharacters(gMapMgr, fieldPlayer->mPlayerIndex, fieldPlayer->mMap, 0);
     fieldPlayer->mModeField->OpenMenuMiniMap(fieldPlayer->mPlayerIndex, fieldPlayer->mMap);
-    SetDragEnabled(*fieldPlayer->mModeField, (&gGameData->mPlayerInputIndices)[fieldPlayer->mPlayerIndex], 1);
+    SetDragEnabled(*fieldPlayer->mModeField, gGameData->mPlayerInputIndices[fieldPlayer->mPlayerIndex], 1);
     fieldPlayer->LoadScriptFields(saveData);
     fieldPlayer->mState = 1;
     fieldPlayer->mStep = 90;
@@ -3788,7 +3786,7 @@ void FieldPlayer::UpdateTelop() {
         mModeField->StartScreenTelop(0, 0);
         StartMapExtraTint(mUnk_1cC, 0x7fff, 10);
         mModeField->SetFreezeFlag8(0, 0);
-        mModeField->SetPlayerDragVisible((&gGameData->mPlayerInputIndices)[mPlayerIndex], 1);
+        mModeField->SetPlayerDragVisible(gGameData->mPlayerInputIndices[mPlayerIndex], 1);
         SetEnabledFlag16(1);
         gModeMgr->mSoundLoad.ResetSoundGroups();
         gModeMgr->mSoundLoad.LoadKind0SoundGroup(3);
@@ -3871,7 +3869,7 @@ InputMgr *GetInputMgr() {
 }
 
 u16 GetPlayerInputIndex(GameData *gameData, s32 playerIndex) {
-    return (&gameData->mPlayerInputIndices)[playerIndex];
+    return gameData->mPlayerInputIndices[playerIndex];
 }
 
 Party *GetParties(GameData *gameData) {
@@ -3882,7 +3880,7 @@ Party *GetPartyAt(Party *parties, s32 playerIndex) {
     return &parties[playerIndex];
 }
 
-void SetHitDisabled(Unk02003260A *character, u8 value) {
+void SetHitDisabled(Player *character, u8 value) {
     character->mHitDisabled = value;
 }
 
@@ -3934,7 +3932,7 @@ s16 InfoHpGauge::GetPartnerGaugeFraction() {
     return mPartnerGaugeFraction;
 }
 
-Unk020f398cC *PokemonDataTable::GetPokemonRecord(s32 pokemonId) {
+PokemonRecord *PokemonDataTable::GetPokemonRecord(s32 pokemonId) {
     return mEntries[pokemonId].mRecord;
 }
 
@@ -3942,11 +3940,11 @@ MissionState *GetMissionState() {
     return gMissionState;
 }
 
-Unk020f18b4 *GetMissionData() {
+MissionData *GetMissionData() {
     return gMissionData;
 }
 
-s32 Unk020f18b4::IsMissionNonFreeByIdOrFirstFlag() {
+s32 MissionData::IsMissionNonFreeByIdOrFirstFlag() {
     s32 result = 0;
     s32 missionId = mMissionId;
     if (missionId != 0) {
@@ -3967,7 +3965,7 @@ s32 Unk020f18b4::IsMissionNonFreeByIdOrFirstFlag() {
     return result;
 }
 
-s32 Unk020f18b4::IsMissionNonFreeBySecondFlag() {
+s32 MissionData::IsMissionNonFreeBySecondFlag() {
     s32 result = 0;
     s32 missionId = mMissionId;
     if (missionId != 0 && missionId > 20 && missionId >= 0x1000) {
@@ -3984,7 +3982,7 @@ s32 Unk020f18b4::IsMissionNonFreeBySecondFlag() {
     return result;
 }
 
-s32 Unk020f18b4::GetMapMissionId(s32 missionId) {
+s32 MissionData::GetMapMissionId(s32 missionId) {
     s32 k;
     if (missionId < 0x1000) {
         return missionId;
@@ -4020,11 +4018,11 @@ Unk020519ccK *Map::GetCharacterList() {
     return &mCharacterList;
 }
 
-Pokemon *Unk020519ccK::GetFirstCharacter() {
+Player *Unk020519ccK::GetFirstCharacter() {
     return mFirst;
 }
 
-void SetMapTint0Disabled(Unk02003260A *character, s32 enabled) {
+void SetMapTint0Disabled(Character *character, s32 enabled) {
     if (enabled != 0) {
         character->mCharacterFlags |= 0x10000;
     } else {
@@ -4048,7 +4046,7 @@ MapItemList *Map::GetItemList() {
     return &mItemList;
 }
 
-Unk02003260A *MapItemList::GetFirstItem() {
+Character *MapItemList::GetFirstItem() {
     return mHead;
 }
 
@@ -4126,7 +4124,7 @@ inline Unk021001a4A func_ov002_021001a4_inline12(Map *p) {
     return (Unk021001a4A) p->mMapId;
 }
 
-inline Unk021001a4A func_ov002_021001a4_inline13(Unk020f398cC *a) {
+inline Unk021001a4A func_ov002_021001a4_inline13(PokemonRecord *a) {
     return (Unk021001a4A) a->mSpeciesNo;
 }
 
@@ -4139,8 +4137,8 @@ inline void func_ov002_021001a4_inline15(Unk02001af4 *a) {
     a->mKeysDisabled = a->mDisabled = 0;
 }
 
-inline void func_ov002_021001a4_inline16(PlayStats *playStats, UnkStruct_0204774c *c) {
-    AddSignedStat64(playStats, 0x14000003, c->func_v69());
+inline void func_ov002_021001a4_inline16(PlayStats *playStats, Map *c) {
+    AddSignedStat64(playStats, 0x14000003, c->GetTotalLineLength());
 }
 
 inline s32 func_ov002_021001a4_inline17(Unk02001af4 *keyState) {
@@ -4158,7 +4156,7 @@ static inline void func_ov002_021001a4_inline19(Vec3 *vec, const Vec3 &q) {
     t.x = p.x;
     t.y = p.y;
     t.z = p.z;
-    AddToVec(vec, &t);
+    AddToVec(vec, t);
 }
 
 static inline void func_ov002_021001a4_inline20(Vec3 &v, const Vec3Result &a) {
@@ -4168,9 +4166,9 @@ static inline void func_ov002_021001a4_inline20(Vec3 &v, const Vec3Result &a) {
 }
 
 inline s32 func_ov002_021001a4_inline21(CharacterHandle *a) {
-    UnkStruct_02007bc4 *p;
+    Player *p;
     if (IsCharacterHandleValid(a) != 0) {
-        p = (UnkStruct_02007bc4 *) a->mCharacter;
+        p = (Player *) a->mCharacter;
     } else {
         p = 0;
     }
@@ -4180,7 +4178,7 @@ inline s32 func_ov002_021001a4_inline21(CharacterHandle *a) {
     if (p->GetCharacterKind() != 4) {
         return 0;
     }
-    if (p->vfunc_d4() != 0) {
+    if (p->HasEnteredState115() != 0) {
         return 0;
     }
     if (((Pokemon *) p)->IsClaimed() != 0) {
@@ -4233,7 +4231,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
         a->mTelopRequested = 0;
         a->ClearSelectionsIfIdle(0);
         a->mModeField->SetFreezeFlag8(1, 1);
-        a->mModeField->SetPlayerDragVisible((&gGameData->mPlayerInputIndices)[a->mPlayerIndex], 0);
+        a->mModeField->SetPlayerDragVisible(gGameData->mPlayerInputIndices[a->mPlayerIndex], 0);
         a->SetEnabledFlag16(0);
         a->mCaptureForced = 0;
         a->mCaptureRequested = a->mCaptureForced;
@@ -4250,16 +4248,16 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             if (a->IsTelopDone() != 0) {
                 a->mModeField->SetBaseSoundSeq(a->mModeField->GetBaseSoundSeqId(), 0);
             }
-            a->mModeField->SetPlayerDragVisible(((&gGameData->mPlayerInputIndices)[a->mPlayerIndex]), 1);
+            a->mModeField->SetPlayerDragVisible(gGameData->mPlayerInputIndices[a->mPlayerIndex], 1);
             a->mState = 1;
         case 1:
             if (a->IsDraggingOrHelping() != 0 || (a->mModeField->mFreezeFlags & 4) > 0) {
-                UnkStruct_02007bc4 *p = GetPlayerCharacter(GetPartyAt(GetParties(GetGameData()), a->mPlayerIndex));
+                Player *p = GetPlayerCharacter(GetPartyAt(GetParties(GetGameData()), a->mPlayerIndex));
                 if (p != 0) {
                     SetHitDisabled(p, 1);
                 }
             } else {
-                UnkStruct_02007bc4 *p = GetPlayerCharacter(GetPartyAt(GetParties(GetGameData()), a->mPlayerIndex));
+                Player *p = GetPlayerCharacter(GetPartyAt(GetParties(GetGameData()), a->mPlayerIndex));
                 if (p != 0) {
                     SetHitDisabled(p, 0);
                 }
@@ -4278,7 +4276,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             }
             if (a->mUnk_5f0 != 0) {
                 a->mModeField->SetFreezeFlag16(1);
-                a->mModeField->SetPlayerDragVisible(((&gGameData->mPlayerInputIndices)[a->mPlayerIndex]), 0);
+                a->mModeField->SetPlayerDragVisible(gGameData->mPlayerInputIndices[a->mPlayerIndex], 0);
                 a->SetEnabledFlag16(0);
                 a->ClearSelectionsIfIdle(0);
                 a->mCaptureForced = 0;
@@ -4291,7 +4289,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             }
             if (a->mUnk_5f1 != 0) {
                 a->mModeField->SetFreezeFlag16(1);
-                a->mModeField->SetPlayerDragVisible(((&gGameData->mPlayerInputIndices)[a->mPlayerIndex]), 0);
+                a->mModeField->SetPlayerDragVisible(gGameData->mPlayerInputIndices[a->mPlayerIndex], 0);
                 a->SetEnabledFlag16(0);
                 a->ClearSelectionsIfIdle(0);
                 a->mCaptureForced = 0;
@@ -4304,7 +4302,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             }
             if (a->mRestartScriptId != 0) {
                 a->mModeField->SetFreezeFlag16(1);
-                a->mModeField->SetPlayerDragVisible(((&gGameData->mPlayerInputIndices)[a->mPlayerIndex]), 0);
+                a->mModeField->SetPlayerDragVisible(gGameData->mPlayerInputIndices[a->mPlayerIndex], 0);
                 a->SetEnabledFlag16(0);
                 a->ClearSelectionsIfIdle(0);
                 a->mCaptureForced = 0;
@@ -4318,7 +4316,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             }
             if (g != 0 && a->mMessagePairCount > 0) {
                 a->mModeField->SetFreezeFlag8(1, 0);
-                a->mModeField->SetPlayerDragVisible(((&gGameData->mPlayerInputIndices)[a->mPlayerIndex]), 0);
+                a->mModeField->SetPlayerDragVisible(gGameData->mPlayerInputIndices[a->mPlayerIndex], 0);
                 a->SetEnabledFlag2(0);
                 a->ClearSelectionsIfIdle(0);
                 SetCharacterHandle(&a->mUnk_5f8B, 0);
@@ -4329,7 +4327,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             if (g != 0 && GetPokemonCountOverLimit(a->mPlayerIndex) > 0) {
                 FadeInMainScreen(a->mModeField, 30);
                 a->mModeField->SetFreezeFlag16(1);
-                a->mModeField->SetPlayerDragVisible(((&gGameData->mPlayerInputIndices)[a->mPlayerIndex]), 0);
+                a->mModeField->SetPlayerDragVisible(gGameData->mPlayerInputIndices[a->mPlayerIndex], 0);
                 a->SetEnabledFlag16(0);
                 a->ClearSelectionsIfIdle(0);
                 a->mCaptureForced = 0;
@@ -4356,7 +4354,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             if (a->mReloadRequested != 0) {
                 a->ClearSelectionsIfIdle(0);
                 a->mModeField->SetFreezeFlag16(1);
-                a->mModeField->SetPlayerDragVisible(((&gGameData->mPlayerInputIndices)[a->mPlayerIndex]), 0);
+                a->mModeField->SetPlayerDragVisible(gGameData->mPlayerInputIndices[a->mPlayerIndex], 0);
                 a->SetEnabledFlag16(0);
                 a->mCaptureForced = 0;
                 a->mCaptureRequested = a->mCaptureForced;
@@ -4367,7 +4365,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 a->mMissionClearTelopRequested = 0;
                 a->mModeField->SetFreezeFlag8(1, 1);
                 a->RequestAllStopFollowing();
-                a->mModeField->SetPlayerDragVisible(((&gGameData->mPlayerInputIndices)[a->mPlayerIndex]), 0);
+                a->mModeField->SetPlayerDragVisible(gGameData->mPlayerInputIndices[a->mPlayerIndex], 0);
                 a->SetEnabledFlag16(0);
                 a->ClearSelectionsIfIdle(0);
                 SetCharacterHandle(&a->mUnk_5f8B, 0);
@@ -4380,7 +4378,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             if (a->mItemRequested != 0) {
                 a->mItemRequested = 0;
                 a->mModeField->SetFreezeFlag8(1, 1);
-                a->mModeField->SetPlayerDragVisible(((&gGameData->mPlayerInputIndices)[a->mPlayerIndex]), 0);
+                a->mModeField->SetPlayerDragVisible(gGameData->mPlayerInputIndices[a->mPlayerIndex], 0);
                 a->SetEnabledFlag16(0);
                 a->ClearSelectionsIfIdle(0);
                 SetCharacterHandle(&a->mUnk_5f8B, 0);
@@ -4393,7 +4391,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             if (a->mEffectRequested != 0) {
                 a->mEffectRequested = 0;
                 a->mModeField->SetFreezeFlag8(1, 1);
-                a->mModeField->SetPlayerDragVisible(((&gGameData->mPlayerInputIndices)[a->mPlayerIndex]), 0);
+                a->mModeField->SetPlayerDragVisible(gGameData->mPlayerInputIndices[a->mPlayerIndex], 0);
                 a->SetEnabledFlag16(0);
                 a->ClearSelectionsIfIdle(0);
                 SetCharacterHandle(&a->mUnk_5f8B, 0);
@@ -4408,28 +4406,27 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 SetCharacterHandle(&a->mUnk_b0B, 0);
                 SetMapArrowsHidden(a->mMap->mArrows, 1);
                 a->mModeField->SetFreezeFlag8(1, 1);
-                a->mModeField->SetPlayerDragVisible(((&gGameData->mPlayerInputIndices)[a->mPlayerIndex]), 0);
+                a->mModeField->SetPlayerDragVisible(gGameData->mPlayerInputIndices[a->mPlayerIndex], 0);
                 a->mModeField->CloseLocalMenu(a->mPlayerIndex);
                 {
-                    UnkStruct_02007bc4 *p = GetPlayerCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex));
+                    Player *p = GetPlayerCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex));
                     if (GetPartyRideKind(GetPartyAt(GetParties(GetGameData()), a->mPlayerIndex)) != 0) {
-                        Vec3 *v = p->vfunc_130();
+                        Vec3 *v = p->vfunc_08();
                         StopPartyRide(a->mPlayerIndex, *v, 1, 0);
                     }
                 }
                 {
-                    UnkStruct_02007bc4 *p =
-                        GetMemberCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex), 0);
-                    UnkStruct_02007bc4 *q;
+                    Player *p = GetMemberCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex), 0);
+                    Player *q;
                     p->HoldInState12();
                     if (IsCharacterHandleValid(&a->mUnk_88B) != 0) {
-                        q = (UnkStruct_02007bc4 *) a->mUnk_88B.mCharacter;
+                        q = (Player *) a->mUnk_88B.mCharacter;
                     } else {
                         q = 0;
                     }
                     RemoveActionControl(gCharacterMgr, q);
                     q->mCharacterFlags |= 2;
-                    q->vfunc_f8(p);
+                    q->func_02002428(p);
                 }
                 a->mState = 53;
                 break;
@@ -4441,7 +4438,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 SetCharacterHandle(&a->mUnk_b0B, 0);
                 SetMapArrowsHidden(a->mMap->mArrows, 1);
                 a->mModeField->SetFreezeFlag8(1, 1);
-                a->mModeField->SetPlayerDragVisible(((&gGameData->mPlayerInputIndices)[a->mPlayerIndex]), 0);
+                a->mModeField->SetPlayerDragVisible(gGameData->mPlayerInputIndices[a->mPlayerIndex], 0);
                 a->mModeField->CloseLocalMenu(a->mPlayerIndex);
                 a->mUsesArrivalRecord = 1;
                 a->mRunsEntryScript = 1;
@@ -4452,9 +4449,9 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 SetCharacterHandle(&a->mUnk_5f8B, 0);
                 a->SetEnabledFlag4(0);
                 if (IsCharacterHandleValid(&a->mUnk_88B) != 0) {
-                    UnkStruct_02007bc4 *p;
+                    Player *p;
                     if (IsCharacterHandleValid(&a->mUnk_88B) != 0) {
-                        p = (UnkStruct_02007bc4 *) a->mUnk_88B.mCharacter;
+                        p = (Player *) a->mUnk_88B.mCharacter;
                     } else {
                         p = 0;
                     }
@@ -4463,8 +4460,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                         CountRemovableMembers(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex)) != 0) {
                         u32 h;
                         for (h = 0; h < func_ov002_021001a4_inline(gGameData, a->mPlayerIndex)->mMemberCount; h++) {
-                            UnkStruct_02007bc4 *q =
-                                GetMemberCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex), h);
+                            Player *q = GetMemberCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex), h);
                             if (q != 0 && q->GetCharacterKind() == 4 && IsAllowedCharacter(q) != 0) {
                                 RemoveMemberCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex), q);
                                 h = -1;
@@ -4474,12 +4470,12 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 }
                 if (AreMapsInSameGroup(gMapMgr, a->mMap->mMapId, a->mNextMapId) == 0 &&
                     CountRemovableMembers(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex)) != 0) {
-                    UnkStruct_02007bc4 *p;
+                    Player *p;
                     a->mModeField->SetFreezeFlag8(1, 1);
                     p = GetPlayerCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex));
                     if (p != 0) {
-                        Vec3 v1 = *p->vfunc_130();
-                        Vec3 v2 = p->vfunc_124();
+                        Vec3 v1 = *p->vfunc_08();
+                        Vec3 v2 = p->func_02002434();
                         func_ov002_021001a4_inline18(
                             SpawnEffect(a->mMap->GetEffectMgr(), 119, (Pokemon *) p, &v1, 0, &v2, 0xffff, 0, 0, 6));
                     }
@@ -4495,24 +4491,22 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                     s32 i;
                     if (a->mMapExitKind == 103) {
                         for (i = 0; i < h; i++) {
-                            UnkStruct_02007bc4 *p =
-                                GetMemberCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex), i);
+                            Player *p = GetMemberCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex), i);
                             if (p != 0) {
-                                p->vfunc_130();
+                                p->vfunc_08();
                                 if (p->GetCharacterKind() == 1) {
-                                    p->vfunc_3c(56);
+                                    p->TryEnterState(56);
                                 }
                             }
                         }
                         a->mStep = 40;
                     } else if (a->mMapExitKind == 104 || a->mExitKind == 104) {
                         for (i = 0; i < h; i++) {
-                            UnkStruct_02007bc4 *p =
-                                GetMemberCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex), i);
+                            Player *p = GetMemberCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex), i);
                             if (p != 0) {
-                                p->vfunc_130();
+                                p->vfunc_08();
                                 if (p->GetCharacterKind() == 1) {
-                                    p->vfunc_3c(59);
+                                    p->TryEnterState(59);
                                 }
                             }
                         }
@@ -4539,27 +4533,25 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                         }
                     } else if (a->mMapExitKind == 100) {
                         for (i = 0; i < h; i++) {
-                            UnkStruct_02007bc4 *p =
-                                GetMemberCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex), i);
+                            Player *p = GetMemberCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex), i);
                             if (p != 0) {
-                                p->vfunc_130();
+                                p->vfunc_08();
                                 p->GetCharacterKind();
                             }
                         }
                     } else if (IsCharacterHandleValid(&a->mUnk_88B) == 0) {
                         for (i = 0; i < h; i++) {
-                            UnkStruct_02007bc4 *p =
-                                GetMemberCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex), i);
+                            Player *p = GetMemberCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex), i);
                             if (p != 0) {
-                                p->vfunc_130();
+                                p->vfunc_08();
                                 if (p->GetCharacterKind() == 1) {
-                                    p->vfunc_3c(62);
+                                    p->TryEnterState(62);
                                 }
                             }
                         }
                     }
                 }
-                GetPlayerCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex))->mUnk_2bf &=
+                GetPlayerCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex))->mFlags &=
                     ~COLLISION_FLAG_SOLID;
                 if (d != 0) {
                     StartFollowerRunsToPosition(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex), 0);
@@ -4596,7 +4588,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 a->mStep = 20;
                 SetMapArrowsHidden(a->mMap->mArrows, 1);
                 a->mModeField->SetFreezeFlag8(1, 1);
-                a->mModeField->SetPlayerDragVisible(((&gGameData->mPlayerInputIndices)[a->mPlayerIndex]), 0);
+                a->mModeField->SetPlayerDragVisible(gGameData->mPlayerInputIndices[a->mPlayerIndex], 0);
                 a->mModeField->CloseLocalMenu(a->mPlayerIndex);
                 a->mState = 44;
                 a->mCaptureForced = 0;
@@ -4608,10 +4600,10 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 break;
             }
             if (f != 0 && a->mTalkMessageId != 0) {
-                UnkStruct_02007bc4 *p;
-                UnkStruct_02007bc4 *q;
+                Player *p;
+                Player *q;
                 a->mModeField->SetFreezeFlag8(1, 0);
-                a->mModeField->SetPlayerDragVisible(((&gGameData->mPlayerInputIndices)[a->mPlayerIndex]), 0);
+                a->mModeField->SetPlayerDragVisible(gGameData->mPlayerInputIndices[a->mPlayerIndex], 0);
                 a->SetEnabledFlag2(0);
                 p = GetPlayerCharacter(GetPartyAt(GetParties(GetGameData()), a->mPlayerIndex));
                 if (p != 0) {
@@ -4620,7 +4612,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 a->ClearSelections(1);
                 SetCharacterHandle(&a->mUnk_5f8B, 0);
                 if (IsCharacterHandleValid(&a->mUnk_b0B) != 0) {
-                    p = (UnkStruct_02007bc4 *) a->mUnk_b0B.mCharacter;
+                    p = (Player *) a->mUnk_b0B.mCharacter;
                 } else {
                     p = 0;
                 }
@@ -4644,7 +4636,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 if (GetMemberCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex), a->mAskedMemberIndex) !=
                     0) {
                     a->mModeField->SetFreezeFlag8(1, 1);
-                    a->mModeField->SetPlayerDragVisible(((&gGameData->mPlayerInputIndices)[a->mPlayerIndex]), 0);
+                    a->mModeField->SetPlayerDragVisible(gGameData->mPlayerInputIndices[a->mPlayerIndex], 0);
                     a->SetEnabledFlag2(0);
                     a->ClearSelectionsIfIdle(0);
                     SetCharacterHandle(&a->mUnk_5f8B, 0);
@@ -4657,7 +4649,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 break;
             }
             if (IsCharacterHandleValid(&a->mUnk_5f8B) != 0) {
-                UnkStruct_02007bc4 *p = GetPlayerCharacter(GetPartyAt(GetParties(GetGameData()), a->mPlayerIndex));
+                Player *p = GetPlayerCharacter(GetPartyAt(GetParties(GetGameData()), a->mPlayerIndex));
                 s32 h;
                 if (p == 0) {
                     h = 0;
@@ -4665,9 +4657,9 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                     h = func_02013fdc(p);
                 }
                 if (h != 0) {
-                    UnkStruct_02007bc4 *q;
+                    Player *q;
                     if (IsCharacterHandleValid(&a->mUnk_5f8B) != 0) {
-                        q = (UnkStruct_02007bc4 *) a->mUnk_5f8B.mCharacter;
+                        q = (Player *) a->mUnk_5f8B.mCharacter;
                     } else {
                         q = 0;
                     }
@@ -4675,7 +4667,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                         h = 0;
                     } else if (q->GetCharacterKind() != 4) {
                         h = 0;
-                    } else if (q->vfunc_d4() != 0) {
+                    } else if (q->HasEnteredState115() != 0) {
                         h = 0;
                     } else if (((Pokemon *) q)->IsClaimed() != 0) {
                         h = 0;
@@ -4685,7 +4677,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                     if (h != 0) {
                         SetCharacterOrangeOutline(&a->mUnk_5f8B, 1);
                         a->mModeField->SetFreezeFlag8(1, 1);
-                        a->mModeField->SetPlayerDragVisible(((&gGameData->mPlayerInputIndices)[a->mPlayerIndex]), 0);
+                        a->mModeField->SetPlayerDragVisible(gGameData->mPlayerInputIndices[a->mPlayerIndex], 0);
                         a->SetEnabledFlag2(0);
                         a->mCaptureForced = 0;
                         a->mCaptureRequested = a->mCaptureForced;
@@ -4700,7 +4692,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 break;
             }
             if (a->mMenuOpenRequested != 0) {
-                UnkStruct_02007bc4 *p = GetPlayerCharacter(GetPartyAt(GetParties(GetGameData()), a->mPlayerIndex));
+                Player *p = GetPlayerCharacter(GetPartyAt(GetParties(GetGameData()), a->mPlayerIndex));
                 s32 h;
                 if (p == 0) {
                     h = 0;
@@ -4709,7 +4701,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 }
                 if (h != 0) {
                     a->mModeField->SetFreezeFlag16(1);
-                    a->mModeField->SetPlayerDragVisible(((&gGameData->mPlayerInputIndices)[a->mPlayerIndex]), 0);
+                    a->mModeField->SetPlayerDragVisible(gGameData->mPlayerInputIndices[a->mPlayerIndex], 0);
                     StartMapExtraTint(a->mUnk_1cC, 0x5294, 10);
                     func_ov002_021001a4_inline22(a->mMap, 2, 10);
                     a->ClearSelectionsIfIdle(0);
@@ -4731,7 +4723,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             }
             if (a->mRemoveMemberIndex != -1) {
                 a->mModeField->SetFreezeFlag16(1);
-                a->mModeField->SetPlayerDragVisible(((&gGameData->mPlayerInputIndices)[a->mPlayerIndex]), 0);
+                a->mModeField->SetPlayerDragVisible(gGameData->mPlayerInputIndices[a->mPlayerIndex], 0);
                 a->SetEnabledFlag16(0);
                 a->mCaptureForced = 0;
                 a->mCaptureRequested = a->mCaptureForced;
@@ -4743,8 +4735,8 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             }
             if (a->mCaptureRequested != 0 && a->IsDraggingOrHelping() == 0 &&
                 (a->mDisabledFlags == 0 || a->mCaptureForced != 0)) {
-                UnkStruct_02007bc4 *p;
-                SetDragEnabled(*a->mModeField, ((&gGameData->mPlayerInputIndices)[a->mPlayerIndex]), 0);
+                Player *p;
+                SetDragEnabled(*a->mModeField, gGameData->mPlayerInputIndices[a->mPlayerIndex], 0);
                 a->ClearQueuedScripts(1);
                 a->ClearSelectionsIfIdle(0);
                 SetCharacterHandle(&a->mUnk_5f8B, 0);
@@ -4787,7 +4779,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             if (a->mModeField->mFreezeFlags == 0 && a->IsDraggingOrHelping() == 0 && a->IsMosaicShakeRequested() != 0) {
                 a->ClearSelectionsIfIdle(0);
                 a->mModeField->SetFreezeFlag8(1, 1);
-                a->mModeField->SetPlayerDragVisible(((&gGameData->mPlayerInputIndices)[a->mPlayerIndex]), 0);
+                a->mModeField->SetPlayerDragVisible(gGameData->mPlayerInputIndices[a->mPlayerIndex], 0);
                 SetMapMosaicShake(a->mMap, 1);
                 a->SetEnabledFlag16(0);
                 a->mCaptureForced = 0;
@@ -4823,7 +4815,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 break;
             }
             if (IsMainScreenFadedIn(a->mModeField) != 0) {
-                UnkStruct_02007bc4 *p;
+                Player *p;
                 if (a->StartCapturePokemon() != 0) {
                     a->StartEncountWipe();
                     if (a->mMap->mSpecial != 0) {
@@ -4845,7 +4837,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 break;
             }
             {
-                UnkStruct_02007bc4 *p = GetPlayerCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex));
+                Player *p = GetPlayerCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex));
                 if (p != 0) {
                     RemoveActionControl(gCharacterMgr, p);
                 }
@@ -5130,7 +5122,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             a->mCaptureForced = 0;
             a->mCaptureRequested = a->mCaptureForced;
             func_ov002_021001a4_inline15(&GetInputMgr()->mCaptureLineInput);
-            SetDragEnabled(*a->mModeField, ((&gGameData->mPlayerInputIndices)[a->mPlayerIndex]), 1);
+            SetDragEnabled(*a->mModeField, gGameData->mPlayerInputIndices[a->mPlayerIndex], 1);
             gModeMgr->mSoundLoad.UnloadSoundGroupsFromKind1();
             gModeMgr->mSoundLoad.LoadKind1SoundGroup(6);
             gModeMgr->vfunc_85(0);
@@ -5157,14 +5149,14 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 FadeInMainScreen(a->mModeField, 240);
                 a->mStep = 0;
                 {
-                    UnkStruct_02007bc4 *q = GetPlayerCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex));
+                    Player *q = GetPlayerCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex));
                     if (q != 0) {
                         if (GetPartyRideKind(GetPartyAt(GetParties(GetGameData()), a->mPlayerIndex)) != 0 &&
                             GetPartyRideKind(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex)) != 3) {
-                            Vec3 *v = q->vfunc_130();
+                            Vec3 *v = q->vfunc_08();
                             StopPartyRide(a->mPlayerIndex, *v, 0, 0);
                         }
-                        q->vfunc_3c(1);
+                        q->TryEnterState(1);
                         q->mCharacterFlags |= 0x80000;
                     }
                 }
@@ -5173,16 +5165,16 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 break;
             }
             if (a->mCaptureOwner.mForcedCapture != 0 && (u32) (a->mUnk_2bcB - 1) <= 2) {
-                UnkStruct_02007bc4 *q;
+                Player *q;
                 if (IsCharacterHandleValid(&a->mResults[0].mUnk_08B) != 0) {
-                    q = (UnkStruct_02007bc4 *) a->mResults[0].mUnk_08B.mCharacter;
+                    q = (Player *) a->mResults[0].mUnk_08B.mCharacter;
                 } else {
                     q = 0;
                 }
                 if (q != 0) {
-                    UnkStruct_02007bc4 *r = GetPlayerCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex));
-                    if (q->vfunc_154(r) != 0) {
-                        r->vfunc_158();
+                    Player *r = GetPlayerCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex));
+                    if (q->func_020024b4(r) != 0) {
+                        r->StopAndEnterState11();
                     }
                 }
             }
@@ -5195,7 +5187,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             break;
         }
         case 31: {
-            UnkStruct_02007bc4 *p;
+            Player *p;
             if (a->mCaptureEndScriptId != 0) {
                 gModeMgr->vfunc_111(a->mPlayerIndex, a->mCaptureEndScriptId, 0);
             } else {
@@ -5224,8 +5216,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             h = func_ov002_021001a4_inline(gGameData, a->mPlayerIndex)->mMemberCount;
             if (a->mExitKind == 1) {
                 for (i = 0; i < h; i++) {
-                    UnkStruct_02007bc4 *p =
-                        GetMemberCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex), i);
+                    Player *p = GetMemberCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex), i);
                     if (p != 0 && p->GetCharacterKind() == 1) {
                         EnterState60(p, &a->mUnk_90B, 0, 0, 0);
                     }
@@ -5233,27 +5224,26 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 a->mStep = 60;
             } else if (a->mExitKind == 2) {
                 for (i = 0; i < h; i++) {
-                    UnkStruct_02007bc4 *p =
-                        GetMemberCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex), i);
+                    Player *p = GetMemberCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex), i);
                     if (p != 0 && p->GetCharacterKind() == 1) {
                         EnterState60(p, &a->mUnk_90B, 8, 175, 60);
                     }
                 }
                 a->mStep = 300;
             } else if (a->mMapExitKind == 105 || a->mExitKind == 105) {
-                UnkStruct_02007bc4 *p = FindRidePokemon(a->mMap);
+                Player *p = FindRidePokemon(a->mMap);
                 StartPartyRide(a->mPlayerIndex, p);
                 if (func_ov002_021001a4_inline12(a->mMap) == 45) {
-                    RunPlayerInCurve(a->mPlayerIndex, p->vfunc_130());
+                    RunPlayerInCurve(a->mPlayerIndex, p->vfunc_08());
                     a->mStep = 100;
                 } else if (a->mMapExitKind == 2) {
-                    RunPlayerToOffsetX(a->mPlayerIndex, p->vfunc_130());
+                    RunPlayerToOffsetX(a->mPlayerIndex, p->vfunc_08());
                     a->mStep = 90;
                 } else if (a->mMapExitKind == 4) {
-                    RunPlayerToOffsetZ(a->mPlayerIndex, p->vfunc_130());
+                    RunPlayerToOffsetZ(a->mPlayerIndex, p->vfunc_08());
                     a->mStep = 90;
                 }
-                GetPlayerCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex))->mProbe.mDisabled = 1;
+                GetPlayerCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex))->mDisabled = 1;
             }
             if (a->mUnk_80 != 0) {
                 StartMapBgAnim(a->mMap->mMapBg, a->mUnk_80);
@@ -5359,7 +5349,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 GetMissionState()->mMoveEventId = 0;
                 a->mCaptureBlockScriptId = 0;
                 if (GetMissionState()->mUnk_0d == 0) {
-                    Unk020f18b4 *x = GetMissionData();
+                    MissionData *x = GetMissionData();
                     if (x->IsMissionNonFreeByIdOrFirstFlag() == 0 && x->IsMissionNonFreeBySecondFlag() == 0 &&
                         func_0201a8a8(gMissionData, a->mPlayerIndex, h, g) != 0) {
                         a->mModeField->RequestMissionReload(a->mPlayerIndex, g);
@@ -5376,7 +5366,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
         block_46:
         case 46: {
             s32 n;
-            Unk0204efa8E v4;
+            Unk0201c46cA v4;
             MapRecord *rec;
             a->ClearQueuedScripts(0);
             n = gMissionState->mMissionId;
@@ -5393,7 +5383,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             if (a->mNextMapId != 0) {
                 v4.mMapId = RemapMapId(a->mNextMapId);
                 if (a->mMap == 0) {
-                    a->mMap = LoadFieldMap(gMapMgr, (MapCreateParams *) &v4, 0);
+                    a->mMap = LoadFieldMap(gMapMgr, &v4, 0);
                 }
                 if (a->mCarriedPokemonId != 0) {
                     a->mNextRecordIndex = a->mMap->LookupMapRecordIndex();
@@ -5404,7 +5394,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             } else if (a->mNextRecordIndex != -1) {
                 v4.mMapId = RemapMapId(a->mUnk_9cB);
                 if (a->mMap == 0) {
-                    a->mMap = LoadFieldMap(gMapMgr, (MapCreateParams *) &v4, 0);
+                    a->mMap = LoadFieldMap(gMapMgr, &v4, 0);
                 }
                 record = a->mMap->GetMapRecord(a->mNextRecordIndex);
             }
@@ -5457,7 +5447,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             a->mState = 47;
         }
         case 47: {
-            UnkStruct_02007bc4 *p;
+            Player *p;
             if (a->mStep > 0) {
                 a->mStep = a->mStep - 1;
                 if (a->mStep != 0) {
@@ -5515,7 +5505,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             }
             if (func_ov002_021001a4_inline12(a->mMap) == 127) {
                 Vec3 v = GetMapRecordPosition(a->mMap, a->mMap->GetMapRecord(a->mNextRecordIndex));
-                UnkStruct_02007bc4 *q = GetMemberCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex), 0);
+                Player *q = GetMemberCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex), 0);
                 if (a->mNextRecordIndex == 2) {
                     v.x += 0xa0000;
                     v.z -= 0xa0000;
@@ -5545,7 +5535,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             break;
         }
         case 48: {
-            UnkStruct_02007bc4 *p;
+            Player *p;
             if (a->mModeField->mUnk_b98c != 0 && GetMainScreenFadeRemaining(a->mModeField) < 15) {
                 a->mModeField->mUnk_b98c = 0;
                 if (a->IsTelopDone() != 0) {
@@ -5573,19 +5563,19 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             break;
         }
         case 54: {
-            UnkStruct_02007bc4 *p;
-            UnkStruct_02007bc4 *q;
+            Player *p;
+            Player *q;
             if (a->mStep < 10) {
                 a->mStep = a->mStep + 1;
                 break;
             }
             if (IsCharacterHandleValid(&a->mUnk_b0B) != 0) {
-                p = (UnkStruct_02007bc4 *) a->mUnk_b0B.mCharacter;
+                p = (Player *) a->mUnk_b0B.mCharacter;
             } else {
                 p = 0;
             }
             if (IsCharacterHandleValid(&a->mUnk_b8B) != 0) {
-                q = (UnkStruct_02007bc4 *) a->mUnk_b8B.mCharacter;
+                q = (Player *) a->mUnk_b8B.mCharacter;
             } else {
                 q = 0;
             }
@@ -5615,7 +5605,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             a->mTalkMessageId = 0;
             SetCharacterHandle(&a->mUnk_b0B, 0);
             a->mModeField->SetFreezeFlag8(0, 0);
-            a->mModeField->SetPlayerDragVisible(((&gGameData->mPlayerInputIndices)[a->mPlayerIndex]), 1);
+            a->mModeField->SetPlayerDragVisible(gGameData->mPlayerInputIndices[a->mPlayerIndex], 1);
             a->SetEnabledFlag2(1);
             a->mState = 2;
             break;
@@ -5644,7 +5634,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             }
             CloseMessageWindow(3);
             a->mModeField->SetFreezeFlag8(0, 0);
-            a->mModeField->SetPlayerDragVisible(((&gGameData->mPlayerInputIndices)[a->mPlayerIndex]), 1);
+            a->mModeField->SetPlayerDragVisible(gGameData->mPlayerInputIndices[a->mPlayerIndex], 1);
             a->SetEnabledFlag2(1);
             a->mState = 2;
             break;
@@ -5658,7 +5648,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 ShowMessageWithArgs(
                     3, 0x12e0052,
                     GetMemberCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex), a->mAskedMemberIndex)
-                        ->vfunc_30(),
+                        ->GetSpeciesNo(),
                     0, 0, 0);
                 break;
             }
@@ -5679,8 +5669,8 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 j = -1;
             }
             if (j == 0) {
-                UnkStruct_02007bc4 *p;
-                UnkStruct_02007bc4 *q;
+                Player *p;
+                Player *q;
                 CloseMessageWindow(3);
                 p = GetPlayerCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex));
                 q = GetMemberCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex), a->mAskedMemberIndex);
@@ -5696,7 +5686,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             }
             CloseMessageWindow(3);
             a->mModeField->SetFreezeFlag8(0, 0);
-            a->mModeField->SetPlayerDragVisible(((&gGameData->mPlayerInputIndices)[a->mPlayerIndex]), 1);
+            a->mModeField->SetPlayerDragVisible(gGameData->mPlayerInputIndices[a->mPlayerIndex], 1);
             a->SetEnabledFlag2(1);
             a->mState = 2;
             break;
@@ -5707,12 +5697,12 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 break;
             }
             a->mModeField->SetFreezeFlag8(0, 0);
-            a->mModeField->SetPlayerDragVisible(((&gGameData->mPlayerInputIndices)[a->mPlayerIndex]), 1);
+            a->mModeField->SetPlayerDragVisible(gGameData->mPlayerInputIndices[a->mPlayerIndex], 1);
             a->SetEnabledFlag2(1);
             a->mState = 2;
             break;
         case 61: {
-            UnkStruct_02007bc4 *p = GetPlayerCharacter(GetPartyAt(GetParties(GetGameData()), a->mPlayerIndex));
+            Player *p = GetPlayerCharacter(GetPartyAt(GetParties(GetGameData()), a->mPlayerIndex));
             s32 h;
             if (p == 0) {
                 h = 0;
@@ -5724,7 +5714,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 SetCharacterOrangeOutline(&a->mUnk_5f8B, 0);
                 a->mModeField->SetHpGaugeShowRequested(0);
                 a->mModeField->SetFreezeFlag8(0, 0);
-                a->mModeField->SetPlayerDragVisible(((&gGameData->mPlayerInputIndices)[a->mPlayerIndex]), 1);
+                a->mModeField->SetPlayerDragVisible(gGameData->mPlayerInputIndices[a->mPlayerIndex], 1);
                 a->SetEnabledFlag2(1);
                 a->mMap->SetMapSunlightPaused(0);
                 a->mMap->SetMapSpecialPaused(0);
@@ -5793,7 +5783,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
         case 62: {
             s32 j;
             if (a->mStep == 0) {
-                UnkStruct_02007bc4 *p = GetPlayerCharacter(GetPartyAt(GetParties(GetGameData()), a->mPlayerIndex));
+                Player *p = GetPlayerCharacter(GetPartyAt(GetParties(GetGameData()), a->mPlayerIndex));
                 s32 h;
                 s32 k;
                 if (p == 0) {
@@ -5840,7 +5830,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 s32 k;
                 Vec3 v;
                 MapObjectSpawnParams v4;
-                UnkStruct_02007bc4 *p;
+                Player *p;
                 if (j != 0x424) {
                     a->mStep = j + 1;
                     break;
@@ -5849,9 +5839,9 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                     break;
                 }
                 {
-                    UnkStruct_02007bc4 *q;
+                    Player *q;
                     if (IsCharacterHandleValid(&a->mUnk_5f8B) != 0) {
-                        q = (UnkStruct_02007bc4 *) a->mUnk_5f8B.mCharacter;
+                        q = (Player *) a->mUnk_5f8B.mCharacter;
                     } else {
                         q = 0;
                     }
@@ -5859,7 +5849,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                         h = 0;
                     } else if (q->GetCharacterKind() != 4) {
                         h = 0;
-                    } else if (q->vfunc_d4() != 0) {
+                    } else if (q->HasEnteredState115() != 0) {
                         h = 0;
                     } else if (((Pokemon *) q)->IsClaimed() != 0) {
                         h = 0;
@@ -5888,22 +5878,21 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 v4.mSpawnMapId = 0;
                 v4.mSpawnId = -1;
                 {
-                    HSN::FgmHandle *w =
-                        (HSN::FgmHandle *) new (TakeFreeCharacter(gCharacterMgr)) Yakumono(&v4, a->mMap);
+                    Yakumono *w = new (TakeFreeCharacter(gCharacterMgr)) Yakumono(&v4, a->mMap);
                     a->mSoloActionObject = w;
                 }
-                StartCharacterApproach(&a->mUnk_5f8B, (s32) a->mSoloActionObject, 0);
+                StartCharacterApproach(&a->mUnk_5f8B, a->mSoloActionObject, 0);
                 SetMapDim(a->mMap, 1, 0);
                 if (k == 30) {
                     if (IsCharacterHandleValid(&a->mUnk_5f8B) != 0) {
-                        p = (UnkStruct_02007bc4 *) a->mUnk_5f8B.mCharacter;
+                        p = (Player *) a->mUnk_5f8B.mCharacter;
                     } else {
                         p = 0;
                     }
                     a->SetOtherCharactersHidden(1, 0, p, 0, 0);
                 } else {
                     if (IsCharacterHandleValid(&a->mUnk_5f8B) != 0) {
-                        p = (UnkStruct_02007bc4 *) a->mUnk_5f8B.mCharacter;
+                        p = (Player *) a->mUnk_5f8B.mCharacter;
                     } else {
                         p = 0;
                     }
@@ -5929,7 +5918,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             SetCharacterOrangeOutline(&a->mUnk_5f8B, 0);
             a->mModeField->SetHpGaugeShowRequested(0);
             a->mModeField->SetFreezeFlag8(0, 0);
-            a->mModeField->SetPlayerDragVisible(((&gGameData->mPlayerInputIndices)[a->mPlayerIndex]), 1);
+            a->mModeField->SetPlayerDragVisible(gGameData->mPlayerInputIndices[a->mPlayerIndex], 1);
             a->SetEnabledFlag2(1);
             a->mMap->SetMapSunlightPaused(0);
             a->mMap->SetMapSpecialPaused(0);
@@ -5969,7 +5958,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             a->mState = 65;
             break;
         case 65: {
-            UnkStruct_02007bc4 *p;
+            Player *p;
             if (a->mUnk_20C->mBlendFrames != a->mUnk_20C->mBlendFrameCount) {
                 break;
             }
@@ -5979,7 +5968,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             StartCharacterForcedLeave(&a->mUnk_5f8B);
             AddStat(GetPlayStats(), 0x11000011, 1);
             if (IsCharacterHandleValid(&a->mUnk_5f8B) != 0) {
-                p = (UnkStruct_02007bc4 *) a->mUnk_5f8B.mCharacter;
+                p = (Player *) a->mUnk_5f8B.mCharacter;
             } else {
                 p = 0;
             }
@@ -5989,25 +5978,23 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             break;
         }
         case 66: {
-            UnkStruct_02007bc4 *p;
-            UnkStruct_02007bc4 *q;
+            Player *p;
+            Player *q;
             if (HasCharacterFinishedForcedLeave(&a->mUnk_5f8B) == 0) {
                 break;
             }
             if (IsCharacterHandleValid(&a->mUnk_5f8B) != 0) {
-                p = (UnkStruct_02007bc4 *) a->mUnk_5f8B.mCharacter;
+                p = (Player *) a->mUnk_5f8B.mCharacter;
             } else {
                 p = 0;
             }
             RemoveMemberCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex), p);
             if (IsCharacterHandleValid(&a->mUnk_5f8B) != 0) {
-                q = (UnkStruct_02007bc4 *) a->mUnk_5f8B.mCharacter;
+                q = (Player *) a->mUnk_5f8B.mCharacter;
             } else {
                 q = 0;
             }
-            if (q != 0) {
-                q->vfunc_04();
-            }
+            delete q;
             delete a->mSoloActionObject;
             a->mSoloActionObject = 0;
             if (IsMessageWindowClosed(3) == 0) {
@@ -6017,27 +6004,27 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             a->mMap->SetMapSpecialPaused(0);
             a->mModeField->SetHpGaugeShowRequested(0);
             a->mModeField->SetFreezeFlag8(0, 0);
-            a->mModeField->SetPlayerDragVisible(((&gGameData->mPlayerInputIndices)[a->mPlayerIndex]), 1);
+            a->mModeField->SetPlayerDragVisible(gGameData->mPlayerInputIndices[a->mPlayerIndex], 1);
             a->SetEnabledFlag2(1);
             SetCharacterHandle(&a->mUnk_5f8B, 0);
             a->mState = 2;
             break;
         }
         case 67: {
-            UnkStruct_02007bc4 *p = GetPlayerCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex));
-            UnkStruct_02007bc4 *q;
+            Player *p = GetPlayerCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex));
+            Player *q;
             if (GetPartyRideKind(GetPartyAt(GetParties(GetGameData()), a->mPlayerIndex)) != 0) {
-                Vec3 *v = p->vfunc_130();
+                Vec3 *v = p->vfunc_08();
                 StopPartyRide(a->mPlayerIndex, *v, 1, 0);
             }
             p->HoldInState12();
             if (IsCharacterHandleValid(&a->mUnk_5f8B) != 0) {
-                q = (UnkStruct_02007bc4 *) a->mUnk_5f8B.mCharacter;
+                q = (Player *) a->mUnk_5f8B.mCharacter;
             } else {
                 q = 0;
             }
             RemoveActionControl(gCharacterMgr, q);
-            q->vfunc_f8(p);
+            q->func_02002428(p);
             SetMapDim(a->mMap, 1, 0);
             a->SetOtherCharactersHidden(1, 0, q, 0, 0);
             SetWeatherLayersHidden(a->mMap, 1);
@@ -6058,7 +6045,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             a->mState = 2;
             break;
         case 57: {
-            UnkStruct_02007bc4 *p = GetPlayerCharacter(GetPartyAt(GetParties(GetGameData()), a->mPlayerIndex));
+            Player *p = GetPlayerCharacter(GetPartyAt(GetParties(GetGameData()), a->mPlayerIndex));
             s32 h;
             if (p != 0) {
                 SetHitDisabled(p, 1);
@@ -6081,7 +6068,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 StartMapExtraTint(a->mUnk_1cC, 0x7fff, 10);
                 func_ov002_021001a4_inline22(a->mMap, 1, 10);
                 a->mModeField->SetFreezeFlag16(0);
-                a->mModeField->SetPlayerDragVisible(((&gGameData->mPlayerInputIndices)[a->mPlayerIndex]), 1);
+                a->mModeField->SetPlayerDragVisible(gGameData->mPlayerInputIndices[a->mPlayerIndex], 1);
                 a->SetEnabledFlag16(1);
                 if (a->mMenuCloseScriptId > 0) {
                     gModeMgr->vfunc_111(a->mPlayerIndex, a->mMenuCloseScriptId, 0);
@@ -6105,7 +6092,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             func_ov002_021001a4_inline22(a->mMap, 1, 10);
             a->mModeField->ClosePlayerMenu(a->mPlayerIndex);
             a->mModeField->SetFreezeFlag16(0);
-            a->mModeField->SetPlayerDragVisible(((&gGameData->mPlayerInputIndices)[a->mPlayerIndex]), 1);
+            a->mModeField->SetPlayerDragVisible(gGameData->mPlayerInputIndices[a->mPlayerIndex], 1);
             a->SetEnabledFlag16(1);
             if (a->mMenuCloseScriptId > 0) {
                 gModeMgr->vfunc_111(a->mPlayerIndex, a->mMenuCloseScriptId, 0);
@@ -6118,7 +6105,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 break;
             }
             a->mModeField->SetFreezeFlag16(0);
-            a->mModeField->SetPlayerDragVisible(((&gGameData->mPlayerInputIndices)[a->mPlayerIndex]), 1);
+            a->mModeField->SetPlayerDragVisible(gGameData->mPlayerInputIndices[a->mPlayerIndex], 1);
             a->SetEnabledFlag16(1);
             a->mState = 2;
             break;
@@ -6134,7 +6121,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             break;
         case 5:
             a->mModeField->SetFreezeFlag16(0);
-            a->mModeField->SetPlayerDragVisible(((&gGameData->mPlayerInputIndices)[a->mPlayerIndex]), 1);
+            a->mModeField->SetPlayerDragVisible(gGameData->mPlayerInputIndices[a->mPlayerIndex], 1);
             a->SetEnabledFlag16(1);
             if (a->mMenuCloseScriptId > 0) {
                 gModeMgr->vfunc_111(a->mPlayerIndex, a->mMenuCloseScriptId, 0);
@@ -6154,7 +6141,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 break;
             }
             a->mModeField->SetFreezeFlag16(0);
-            a->mModeField->SetPlayerDragVisible(((&gGameData->mPlayerInputIndices)[a->mPlayerIndex]), 1);
+            a->mModeField->SetPlayerDragVisible(gGameData->mPlayerInputIndices[a->mPlayerIndex], 1);
             a->SetEnabledFlag16(1);
             if (a->mCaptureEndScriptId != 0) {
                 gModeMgr->vfunc_111(a->mPlayerIndex, a->mCaptureEndScriptId, 0);
@@ -6258,7 +6245,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 break;
             }
             a->mModeField->SetFreezeFlag8(0, 0);
-            a->mModeField->SetPlayerDragVisible(((&gGameData->mPlayerInputIndices)[a->mPlayerIndex]), 1);
+            a->mModeField->SetPlayerDragVisible(gGameData->mPlayerInputIndices[a->mPlayerIndex], 1);
             a->SetEnabledFlag4(1);
             a->mNextMapId = 0;
             SetCharacterHandle(&a->mUnk_88B, 0);
@@ -6274,9 +6261,9 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             if (j < 30) {
                 a->mStep = j + 1;
             } else if (j == 30) {
-                UnkStruct_02007bc4 *p = GetPlayerCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex));
+                Player *p = GetPlayerCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex));
                 if (p != 0) {
-                    p->vfunc_3c(27);
+                    p->TryEnterState(27);
                 }
                 a->mStep = a->mStep + 1;
                 a->mRemoveMemberTimer = 0;
@@ -6480,19 +6467,20 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 }
                 ShowMessageWithArgs(3, j, 0, 0, 0, 0);
                 p = a->mMap;
-                for (q = p->GetCharacterList()->GetFirstCharacter(); q != 0; q = (Pokemon *) q->GetNextCharacter()) {
-                    SetMapTint0Disabled((Unk02003260A *) q, 0);
+                for (q = (Pokemon *) p->GetCharacterList()->GetFirstCharacter(); q != 0;
+                     q = (Pokemon *) q->GetNextCharacter()) {
+                    SetMapTint0Disabled(q, 0);
                 }
                 for (q = p->GetPokemonList()->GetFirstMapPokemon(); q != 0; q = q->GetNextMapPokemon()) {
-                    SetMapTint0Disabled((Unk02003260A *) q, 0);
+                    SetMapTint0Disabled(q, 0);
                 }
                 for (q = (Pokemon *) ((FieldPlayer *) p->GetYakumonoList())->func_ov002_021061b4(); q != 0;
                      q = q->func_ov002_021061a8()) {
-                    SetMapTint0Disabled((Unk02003260A *) q, 0);
+                    SetMapTint0Disabled(q, 0);
                 }
                 for (q = (Pokemon *) p->GetItemList()->GetFirstItem(); q != 0;
                      q = (Pokemon *) q->func_ov002_02105fc0()) {
-                    SetMapTint0Disabled((Unk02003260A *) q, 0);
+                    SetMapTint0Disabled(q, 0);
                 }
                 SetMapBlackCover(a->mMap, 1, 120);
                 StartSubFadeToBlack(a->mModeField, 120);
@@ -6524,7 +6512,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 delete a->mEncountWipe;
                 a->mEncountWipe = 0;
                 a->mEndRequested = 0;
-                a->mUnk_430 = GetPriorityLimit(*a->mModeField, ((&gGameData->mPlayerInputIndices)[a->mPlayerIndex]));
+                a->mUnk_430 = GetPriorityLimit(*a->mModeField, gGameData->mPlayerInputIndices[a->mPlayerIndex]);
                 a->mState = 71;
             } else {
                 if (IsSubScreenFadedOut(a->mModeField) != 0) {
@@ -6538,11 +6526,11 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                         a->mModeField->StartSoundSeqById(a->mUnk_42c, 0);
                     }
                     {
-                        UnkStruct_0204774c *p = GetTrialMap(a->mTrial);
+                        Map *p = GetTrialMap(a->mTrial);
                         MapCamera *q = gMapMgr->mMainCamera;
                         Vec3 m;
                         SetVec(&m, 0x11000, 0, 0xc800);
-                        func_ov002_021001a4_inline19(&m, p->mUnk_19ec);
+                        func_ov002_021001a4_inline19(&m, p->mOrigin);
                         q->LookAtPoint(&m, 0);
                     }
                     FadeInMainScreen(a->mModeField, 30);
@@ -6568,7 +6556,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 a->mTrial->mQuitState = QUIT_STATE_REQUESTED;
             }
             g = UpdateTrial(a->mTrial);
-            SetPriorityLimit(*a->mModeField, ((&gGameData->mPlayerInputIndices)[a->mPlayerIndex]), 7);
+            SetPriorityLimit(*a->mModeField, gGameData->mPlayerInputIndices[a->mPlayerIndex], 7);
             if (a->mKeepsBestResults != 0) {
                 a->mScore = a->mTrial->mScore;
                 a->mUnk_41c = a->mTrial->mUnk_308;
@@ -6615,7 +6603,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             c = 1;
             break;
         case 72: {
-            UnkStruct_0204774c *q;
+            Map *q;
             a->SetMenuItem19Enabled(0);
             a->SetMenuItem18Enabled(0);
             if (IsMainScreenFadeDone(a->mModeField) == 0) {
@@ -6652,7 +6640,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 b = 1;
                 break;
             }
-            SetPriorityLimit(*a->mModeField, ((&gGameData->mPlayerInputIndices)[a->mPlayerIndex]), a->mUnk_430);
+            SetPriorityLimit(*a->mModeField, gGameData->mPlayerInputIndices[a->mPlayerIndex], a->mUnk_430);
             if (a->mCleared != 0) {
                 func_ov002_021001a4_inline10(GetPlayerRecord(GetGameData(), a->mPlayerIndex), a->mTrialParams.mTrialId,
                                              1);
@@ -6668,7 +6656,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 a->mUnk_417 = GetStat(gPlayStats, 0x11200014) < a->mScore ? 1 : 0;
             }
             if (a->mTrial->mUsedDemoPen == 0) {
-                UnkStruct_0204774c *q = GetTrialMap(a->mTrial);
+                Map *q = GetTrialMap(a->mTrial);
                 func_ov002_021001a4_inline16(gPlayStats, q);
             }
             delete a->mTrial;
@@ -6688,7 +6676,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             a->mModeField->ClearHpGaugeHidden();
             SetDemoPenEnabled(gInputMgr, 0);
             a->mTrialRequested = 0;
-            SetDragEnabled(*a->mModeField, ((&gGameData->mPlayerInputIndices)[a->mPlayerIndex]), 1);
+            SetDragEnabled(*a->mModeField, gGameData->mPlayerInputIndices[a->mPlayerIndex], 1);
             SetVolumeLimit(gModeMgr, 127);
             gModeMgr->mSoundLoad.UnloadSoundGroupsFromKind1();
             gModeMgr->mSoundLoad.LoadKind1SoundGroup(6);
@@ -6704,7 +6692,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             break;
         }
         case 74: {
-            UnkStruct_02007bc4 *p;
+            Player *p;
             if (IsMainScreenFadeDone(a->mModeField) == 0) {
                 break;
             }
@@ -6821,7 +6809,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 StartMapExtraTint(a->mUnk_1cC, 0x7fff, 10);
                 func_ov002_021001a4_inline22(a->mMap, 1, 10);
                 a->mModeField->SetFreezeFlag16(0);
-                a->mModeField->SetPlayerDragVisible(((&gGameData->mPlayerInputIndices)[a->mPlayerIndex]), 1);
+                a->mModeField->SetPlayerDragVisible(gGameData->mPlayerInputIndices[a->mPlayerIndex], 1);
                 a->SetEnabledFlag16(1);
                 a->mMenuOpenRequested = 0;
                 a->mState = 2;
@@ -6850,18 +6838,18 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             SetVariable(gMissionState, 0x1000cc, k);
             gModeMgr->vfunc_111(a->mPlayerIndex, a->mCompeScriptId, 0);
             a->mCompeScriptId = 0;
-            a->mModeField->SetPlayerDragVisible(((&gGameData->mPlayerInputIndices)[a->mPlayerIndex]), 1);
+            a->mModeField->SetPlayerDragVisible(gGameData->mPlayerInputIndices[a->mPlayerIndex], 1);
             a->SetEnabledFlag16(1);
             a->mMenuOpenRequested = 0;
             a->mState = 1;
             break;
         }
         case 78: {
-            UnkStruct_02007bc4 *p = GetPlayerCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex));
+            Player *p = GetPlayerCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex));
             s32 j = a->mStep;
             if (j == 0) {
                 if (p != 0) {
-                    a->mPrevHeading = p->vfunc_138();
+                    a->mPrevHeading = p->GetHeading();
                     SetTurnControl(gCharacterMgr, p, 0x3244, 0x3244);
                     p->StartPose(1);
                 }
@@ -6893,13 +6881,13 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 break;
             }
             a->mModeField->SetFreezeFlag8(0, 0);
-            a->mModeField->SetPlayerDragVisible(((&gGameData->mPlayerInputIndices)[a->mPlayerIndex]), 1);
+            a->mModeField->SetPlayerDragVisible(gGameData->mPlayerInputIndices[a->mPlayerIndex], 1);
             a->SetEnabledFlag16(1);
             a->mState = 2;
             break;
         }
         case 79: {
-            UnkStruct_02007bc4 *p = GetPlayerCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex));
+            Player *p = GetPlayerCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex));
             s32 j = a->mStep;
             if (j == 0) {
                 Unk020af558A *q;
@@ -6948,20 +6936,20 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 break;
             }
             a->mModeField->SetFreezeFlag8(0, 0);
-            a->mModeField->SetPlayerDragVisible(((&gGameData->mPlayerInputIndices)[a->mPlayerIndex]), 1);
+            a->mModeField->SetPlayerDragVisible(gGameData->mPlayerInputIndices[a->mPlayerIndex], 1);
             a->SetEnabledFlag16(1);
             a->mState = 2;
             break;
         }
         case 81: {
-            UnkStruct_02007bc4 *p = GetPlayerCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex));
+            Player *p = GetPlayerCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex));
             s32 j = a->mStep;
             if (j == 0) {
                 if (p != 0) {
                     p->StartPose(0);
-                    a->mPrevHeading = p->vfunc_138();
+                    a->mPrevHeading = p->GetHeading();
                     SetTurnControl(gCharacterMgr, p, 0x3244, 0x3244);
-                    Vec3 v = *p->vfunc_130();
+                    Vec3 v = *p->vfunc_08();
                     MapObjectSpawnParams k;
                     v.y += 0x3000;
                     v.z += 0x200;
@@ -6971,7 +6959,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                     k.mPosition.z = v.z;
                     k.mSpawnMapId = 0;
                     k.mSpawnId = 0;
-                    a->mItem = new (TakeFreeCharacter(gCharacterMgr)) Item(&k, p->mMap, p);
+                    a->mItem = new (TakeFreeCharacter(gCharacterMgr)) Item(&k, p->mUnk_00, p);
                 }
                 a->mStep = 1;
                 break;
@@ -7001,7 +6989,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 break;
             }
             a->mModeField->SetFreezeFlag8(0, 0);
-            a->mModeField->SetPlayerDragVisible(((&gGameData->mPlayerInputIndices)[a->mPlayerIndex]), 1);
+            a->mModeField->SetPlayerDragVisible(gGameData->mPlayerInputIndices[a->mPlayerIndex], 1);
             a->SetEnabledFlag16(1);
             a->mState = 2;
             break;
@@ -7011,12 +6999,12 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 break;
             }
             a->mModeField->SetFreezeFlag8(0, 0);
-            a->mModeField->SetPlayerDragVisible(((&gGameData->mPlayerInputIndices)[a->mPlayerIndex]), 1);
+            a->mModeField->SetPlayerDragVisible(gGameData->mPlayerInputIndices[a->mPlayerIndex], 1);
             a->SetEnabledFlag16(1);
             a->mState = 2;
             break;
         case 82: {
-            UnkStruct_02007bc4 *p = GetPlayerCharacter(GetPartyAt(GetParties(GetGameData()), a->mPlayerIndex));
+            Player *p = GetPlayerCharacter(GetPartyAt(GetParties(GetGameData()), a->mPlayerIndex));
             s32 j = (p == 0) ? 0 : func_02014038(p);
             if (j == 0 && a->mMenuOpenRequested != 0) {
                 a->mMenuOpenRequested = 0;
@@ -7031,7 +7019,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             a->mUnk_64c = a->mModeField->mUnk_b980;
             a->mModeField->ModeBase::StartSoundSeqById(0x31104f, 0);
             a->mModeField->SetFreezeFlag8(1, 1);
-            a->mModeField->SetPlayerDragVisible(((&gGameData->mPlayerInputIndices)[a->mPlayerIndex]), 0);
+            a->mModeField->SetPlayerDragVisible(gGameData->mPlayerInputIndices[a->mPlayerIndex], 0);
             a->SetEnabledFlag16(0);
             p = GetPlayerCharacter(GetPartyAt(GetParties(GetGameData()), a->mPlayerIndex));
             if (p != 0) {
@@ -7107,7 +7095,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 }
                 a->mModeField->ModeBase::StartSoundSeqById(a->mUnk_64c, 120);
                 a->mModeField->SetFreezeFlag8(0, 0);
-                a->mModeField->SetPlayerDragVisible(((&gGameData->mPlayerInputIndices)[a->mPlayerIndex]), 1);
+                a->mModeField->SetPlayerDragVisible(gGameData->mPlayerInputIndices[a->mPlayerIndex], 1);
                 a->SetEnabledFlag16(1);
                 a->mStep = 0;
                 if (a->mMenuOpenRequested != 0) {
@@ -7229,7 +7217,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
         }
         case 88:
             a->mModeField->SetFreezeFlag8(1, 0);
-            a->mModeField->SetPlayerDragVisible(((&gGameData->mPlayerInputIndices)[a->mPlayerIndex]), 0);
+            a->mModeField->SetPlayerDragVisible(gGameData->mPlayerInputIndices[a->mPlayerIndex], 0);
             a->SetEnabledFlag16(0);
             a->mStep = 30;
             a->mState = 89;
@@ -7431,7 +7419,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 func_ov002_021001a4_inline22(a->mMap, 1, 20);
                 FadeInMainScreen(a->mModeField, 20);
                 a->mModeField->SetFreezeFlag16(0);
-                a->mModeField->SetPlayerDragVisible(((&gGameData->mPlayerInputIndices)[a->mPlayerIndex]), 1);
+                a->mModeField->SetPlayerDragVisible(gGameData->mPlayerInputIndices[a->mPlayerIndex], 1);
                 a->SetEnabledFlag16(1);
                 a->mStep = 0;
                 a->mState = 2;
@@ -7665,12 +7653,12 @@ void FieldPlayer::RequestCapture(CaptureRequest *request, u8 forced) {
 s32 FieldPlayer::StartCapturePokemon() {
     s32 i;
     s32 j;
-    UnkStruct_02007bc4 *nullCharacter = 0;
+    Player *nullCharacter = 0;
     for (i = 0; i < mCaptureOwner.mPokemonCount; i++) {
         if (mCaptureOwner.mPokemon.mEntries[i].mHasCharacter != 0) {
-            UnkStruct_02007bc4 *x;
+            Player *x;
             if (IsCharacterHandleValid(&mCaptureOwner.mPokemon.mEntries[i].mHandle) != 0) {
-                x = (UnkStruct_02007bc4 *) mCaptureOwner.mPokemon.mEntries[i].mHandle.mCharacter;
+                x = (Player *) mCaptureOwner.mPokemon.mEntries[i].mHandle.mCharacter;
             } else {
                 x = nullCharacter;
             }
@@ -7690,23 +7678,23 @@ s32 FieldPlayer::StartCapturePokemon() {
         return 0;
     }
     {
-        UnkStruct_02007bc4 *noCharacter = 0;
+        Player *noCharacter = 0;
         for (i = 0; i < mCaptureOwner.mPokemonCount; i++) {
-            UnkStruct_02007bc4 *x;
+            Player *x;
             if (IsCharacterHandleValid(&mCaptureOwner.mPokemon.mEntries[i].mHandle) != 0) {
-                x = (UnkStruct_02007bc4 *) mCaptureOwner.mPokemon.mEntries[i].mHandle.mCharacter;
+                x = (Player *) mCaptureOwner.mPokemon.mEntries[i].mHandle.mCharacter;
             } else {
                 x = noCharacter;
             }
             if (x != 0) {
-                x->vfunc_184();
+                x->StartCaptureReaction();
             }
         }
     }
     {
-        UnkStruct_02007bc4 *playerCharacter = GetPlayerCharacter(&gGameData->mParties[mCaptureOwner.mPartyIndex]);
+        Player *playerCharacter = GetPlayerCharacter(&gGameData->mParties[mCaptureOwner.mPartyIndex]);
         if (playerCharacter != 0) {
-            playerCharacter->vfunc_184();
+            playerCharacter->StartCaptureReaction();
             SetWaitControl(gCharacterMgr, playerCharacter);
         }
     }
@@ -7715,22 +7703,22 @@ s32 FieldPlayer::StartCapturePokemon() {
 
 void FieldPlayer::EndCapturePokemon(s32 b) {
     s32 i;
-    UnkStruct_02007bc4 *noCharacter = 0;
+    Player *noCharacter = 0;
     for (i = 0; i < mCaptureOwner.mPokemonCount; i++) {
-        UnkStruct_02007bc4 *x;
+        Player *x;
         if (IsCharacterHandleValid(&mCaptureOwner.mPokemon.mEntries[i].mHandle) != 0) {
-            x = (UnkStruct_02007bc4 *) mCaptureOwner.mPokemon.mEntries[i].mHandle.mCharacter;
+            x = (Player *) mCaptureOwner.mPokemon.mEntries[i].mHandle.mCharacter;
         } else {
             x = noCharacter;
         }
         if (x != 0) {
-            x->vfunc_188(b);
+            x->StopCaptureReaction(b);
         }
     }
     {
-        UnkStruct_02007bc4 *playerCharacter = GetPlayerCharacter(&gGameData->mParties[mCaptureOwner.mPartyIndex]);
+        Player *playerCharacter = GetPlayerCharacter(&gGameData->mParties[mCaptureOwner.mPartyIndex]);
         if (playerCharacter != 0) {
-            playerCharacter->vfunc_188(b);
+            playerCharacter->StopCaptureReaction(b);
             RemoveActionControl(gCharacterMgr, playerCharacter);
         }
     }
@@ -7740,9 +7728,9 @@ void FieldPlayer::StartEncountWipe() {
     Unk020ff9c8K k;
     EncountWipeParams wipeParams;
     EncountWipe *wipe;
-    u8 *heap;
+    HSN::HeapExpBase *heap;
     s32 i;
-    Unk02003260A *nullCharacter = 0;
+    Character *nullCharacter = 0;
     SetDeleteOnRelease(GetDataFileCache(), 1);
     mCaptureMap = CreateCaptureMap();
     switch (mCaptureOwner.mEncountKind) {
@@ -7757,7 +7745,7 @@ void FieldPlayer::StartEncountWipe() {
             break;
     }
     wipeParams.mMap = mMap;
-    wipeParams.mCaptureMap = mUnk_1d8B;
+    wipeParams.mCaptureMap = mCaptureMap;
     wipeParams.mUnk_0c = mCaptureOwner.mCaptureSeqId;
     wipeParams.mPosX = mCaptureOwner.mPosX.x;
     wipeParams.mPosY = mCaptureOwner.mPosX.y;
@@ -7765,14 +7753,14 @@ void FieldPlayer::StartEncountWipe() {
     if (mCaptureOwner.mEncountPokemonId != 0) {
         wipeParams.mPokemonId = mCaptureOwner.mEncountPokemonId;
     } else {
-        Unk02003260A *x;
+        Character *x;
         if (IsCharacterHandleValid(&mCaptureOwner.mPokemon.mEntries[0].mHandle) != 0) {
             x = mCaptureOwner.mPokemon.mEntries[0].mHandle.mCharacter;
         } else {
             x = 0;
         }
         if (x != 0) {
-            wipeParams.mPokemonId = x->vfunc_30();
+            wipeParams.mPokemonId = x->GetSpeciesNo();
         } else {
             wipeParams.mPokemonId = 0;
         }
@@ -7785,17 +7773,17 @@ void FieldPlayer::StartEncountWipe() {
         wipeParams.mTextId = 0x012e004a;
     }
     k.mUnk_00 = 0;
-    heap = (u8 *) gHeapMgr->mCurrentHeap;
+    heap = gHeapMgr->mCurrentHeap;
     k.mUnk_04 = heap;
     k.mUnk_01 = 4;
-    k.mUnk_08 = ExchangeFirstByte(heap + 32, &k.mUnk_01);
-    k.mUnk_09 = ExchangeSecondByte(heap + 34, &k.mUnk_00);
+    k.mUnk_08 = ExchangeFirstByte(&heap->mAlignment, &k.mUnk_01);
+    k.mUnk_09 = ExchangeSecondByte(&heap->mAllocFromLow, &k.mUnk_00);
     wipe = new EncountWipe(&wipeParams);
-    k.mUnk_04[34] = k.mUnk_09;
-    k.mUnk_04[32] = k.mUnk_08;
+    k.mUnk_04->mAllocFromLow = k.mUnk_09;
+    k.mUnk_04->mAlignment = k.mUnk_08;
     mEncountWipe = wipe;
     for (i = 0; i < mCaptureOwner.mPokemonCount; i++) {
-        Unk02003260A *x;
+        Character *x;
         if (IsCharacterHandleValid(&mCaptureOwner.mPokemon.mEntries[i].mHandle) != 0) {
             x = mCaptureOwner.mPokemon.mEntries[i].mHandle.mCharacter;
         } else {
@@ -7816,9 +7804,9 @@ void FieldPlayer::EndEncountWipe() {
     delete mEncountWipe;
     mEncountWipe = 0;
     s32 i = 0;
-    Unk02003260A *z = 0;
+    Character *z = 0;
     for (; i < mCaptureOwner.mPokemonCount; i++) {
-        Unk02003260A *character;
+        Character *character;
         if (IsCharacterHandleValid(&mCaptureOwner.mPokemon.mEntries[i].mHandle) != 0) {
             character = mCaptureOwner.mPokemon.mEntries[i].mHandle.mCharacter;
         } else {
@@ -7836,7 +7824,7 @@ void FieldPlayer::StartCapture() {
     for (i = 0; i < mCaptureOwner.mPokemonCount; i++) {
         enum Unk020ff7ecB { Unk020ff7ecB_0 };
         Unk020ff7ecB pokemonId = (Unk020ff7ecB) mCaptureOwner.mPokemon.mEntries[i].mSpecies;
-        Unk020f398cC *record = gPokemonDataTable->mEntries[pokemonId].mRecord;
+        PokemonRecord *record = gPokemonDataTable->mEntries[pokemonId].mRecord;
         if (record != 0) {
             GameData *gameData = gGameData;
             SetZukanEntrySeen(&gameData->mPlayerRecords[gameData->mPlayerRecordIndices[mPlayerIndex]],
@@ -7866,7 +7854,7 @@ void FieldPlayer::StartCapture() {
 void MakeRoomInParty(s32 playerIndex) {
     s32 memberCount = gGameData->mParties[playerIndex].mMemberCount;
     if (memberCount == 24) {
-        UnkStruct_02007bc4 *character = 0;
+        Player *character = 0;
         s32 memberIndex;
         for (memberIndex = 0; memberIndex < memberCount; memberIndex++) {
             character = GetMemberCharacter(&gGameData->mParties[playerIndex], memberIndex);
@@ -7875,9 +7863,7 @@ void MakeRoomInParty(s32 playerIndex) {
             }
         }
         RemoveMemberAt(&gGameData->mParties[playerIndex], memberIndex);
-        if (character != 0) {
-            character->vfunc_04();
-        }
+        delete character;
     }
 }
 
@@ -7924,13 +7910,13 @@ void FieldPlayer::ApplyCaptureResult() {
     s32 usedSpeciesNo;
     s32 j;
     s32 pokemonId;
-    Unk02003260A *character;
+    Character *character;
     u16 insertTag;
     u8 b;
     MapCaptureRecord *capturedEntries;
     PokemonMemberRecord newMember;
     CharacterHandle doomed[24];
-    Unk02003260A *usedCharacters[24];
+    Character *usedCharacters[24];
     CharacterHandle *clearSlot;
     Map *map;
     Party *party;
@@ -7938,7 +7924,7 @@ void FieldPlayer::ApplyCaptureResult() {
     doomedCount = 0;
     clearSlot = doomed;
     do {
-        clearSlot->mCharacter = (Unk02003260A *) doomedCount;
+        clearSlot->mCharacter = (Character *) doomedCount;
         clearSlot++;
     } while (clearSlot != &doomed[24]);
     mUnk_2c4 = mCaptureMap->GetTimeLimit();
@@ -8000,11 +7986,11 @@ void FieldPlayer::ApplyCaptureResult() {
                             newMember.mPokemonFlags = 0;
                             newMember.mSpawnMapId = mMap->mMapId;
                             if (character != 0) {
-                                newMember.mPosition.mVec = *character->vfunc_130();
-                                newMember.mHeading = (s32) character->mRideAnimator.mDataTable;
+                                newMember.mPosition.mVec = *character->vfunc_08();
+                                newMember.mHeading = ((Pokemon *) character)->mHeading;
                                 newMember.mSpawnId =
                                     (mMap->mSpawnMgr != 0) ? (FindSpawnId(mMap->mSpawnMgr, character)) : (-1);
-                                insertTag = character->mUnk_478;
+                                insertTag = character->mSpawnCharacterId;
                             } else {
                                 newMember.mPosition.mVec.x = mCaptureOwner.mPosX.x;
                                 newMember.mPosition.mVec.y = mCaptureOwner.mPosX.y;
@@ -8082,7 +8068,7 @@ void FieldPlayer::ApplyCaptureResult() {
     j = 0;
     for (k = 0; k < mUsedPokemonCount; k++) {
         if (mUsedPokemon[k].mMemberIndex != -1) {
-            Unk02003260A *usedCharacter =
+            Character *usedCharacter =
                 GetMemberCharacter(&gGameData->mParties[mPlayerIndex], mUsedPokemon[k].mMemberIndex);
             if (usedCharacter != 0) {
                 usedCharacters[j++] = usedCharacter;
@@ -8093,23 +8079,19 @@ void FieldPlayer::ApplyCaptureResult() {
     for (k = 0; k < j; k++) {
         character = usedCharacters[k];
         RemoveMemberCharacter(&gGameData->mParties[mPlayerIndex], character);
-        if (character != 0) {
-            character->vfunc_04();
-        }
+        delete character;
     }
 
     for (k = 0; k < doomedCount; k++) {
         CharacterHandle *slot = &doomed[k];
         if (IsCharacterHandleValid(slot) != 0) {
-            Unk02003260A *doomedCharacter;
+            Character *doomedCharacter;
             if (IsCharacterHandleValid(slot) != 0) {
                 doomedCharacter = slot->mCharacter;
             } else {
                 doomedCharacter = 0;
             }
-            if (doomedCharacter != 0) {
-                doomedCharacter->vfunc_04();
-            }
+            delete doomedCharacter;
         }
     }
 
@@ -8152,7 +8134,7 @@ Map *FieldPlayer::CreateCaptureMap() {
         Party *party = &gGameData->mParties[mPlayerIndex];
         s32 memberCount = party->mMemberCount;
         for (s32 i = 0; i < memberCount; i++) {
-            UnkStruct_02007bc4 *memberCharacter = GetMemberCharacter(party, i);
+            Player *memberCharacter = GetMemberCharacter(party, i);
             if (memberCharacter != 0 && memberCharacter->GetCharacterKind() == 4) {
                 if (IsPartnerMember(&gGameData->mParties[mPlayerIndex], i) != 0) {
                     mapParams.mSecondSpawns[mapParams.mSecondSpawnCount].mSpecies =
@@ -8160,8 +8142,8 @@ Map *FieldPlayer::CreateCaptureMap() {
                     mapParams.mSecondSpawns[mapParams.mSecondSpawnCount].mIsPartner = 1;
                     mapParams.mSecondSpawns[mapParams.mSecondSpawnCount].mMemberIndex = i;
                     mapParams.mSecondSpawnCount++;
-                } else if (memberCharacter->vfunc_84() != 0 && memberCharacter->vfunc_84() != 17 &&
-                           memberCharacter->vfunc_84() != 18 && IsAllowedCharacter(memberCharacter) != 0) {
+                } else if (memberCharacter->GetLineType() != 0 && memberCharacter->GetLineType() != 17 &&
+                           memberCharacter->GetLineType() != 18 && IsAllowedCharacter(memberCharacter) != 0) {
                     mapParams.mSecondSpawns[mapParams.mSecondSpawnCount].mSpecies =
                         ((Unk02012ef4B *) memberCharacter)->vfunc_14();
                     mapParams.mSecondSpawns[mapParams.mSecondSpawnCount].mIsPartner = 0;
@@ -8222,9 +8204,9 @@ Map *FieldPlayer::CreateCaptureMap() {
 
 s32 FieldPlayer::RequestMemberAsk(u32 memberIndex, s32 enabled) {
     if (enabled != 0) {
-        UnkStruct_02007bc4 *character = GetMemberCharacter(&gGameData->mParties[mPlayerIndex], memberIndex);
+        Player *character = GetMemberCharacter(&gGameData->mParties[mPlayerIndex], memberIndex);
         if (character != 0 && character->GetCharacterKind() == 4) {
-            s32 actionKind = character->vfunc_44();
+            s32 actionKind = character->GetWazaKind();
             if (actionKind > 32 && actionKind < 36 && mState == 1 && IsHelpRunning() == 0 &&
                 GetPlayerCharacter(&gGameData->mParties[mPlayerIndex])->mRideKind == 0) {
                 mMemberAskRequested = 1;
@@ -8237,10 +8219,10 @@ s32 FieldPlayer::RequestMemberAsk(u32 memberIndex, s32 enabled) {
 }
 
 s32 FieldPlayer::StartSoloAction(u32 memberIndex) {
-    UnkStruct_02007bc4 *character = GetMemberCharacter(&gGameData->mParties[mPlayerIndex], memberIndex);
+    Player *character = GetMemberCharacter(&gGameData->mParties[mPlayerIndex], memberIndex);
     if (character != 0 && character->GetCharacterKind() == 4) {
         s32 canAct;
-        s32 actionKind = character->vfunc_44();
+        s32 actionKind = character->GetWazaKind();
         if (actionKind == 23) {
             canAct = 1;
         } else if (actionKind == 24) {
@@ -8388,7 +8370,7 @@ s32 FieldPlayer::RequestMapChangeWithCharacter(s32 mapId, Pokemon *character, u8
         }
         if (setsFlag != 0) {
             SetMapDim(mUnk_1cC, 1, 0);
-            SetOtherCharactersHidden(1, 0, (Unk02003260A *) character, 0, 0);
+            SetOtherCharactersHidden(1, 0, character, 0, 0);
         }
         mNextMapId = mapId;
         ClearNextRecordName();
@@ -8397,7 +8379,7 @@ s32 FieldPlayer::RequestMapChangeWithCharacter(s32 mapId, Pokemon *character, u8
         mExitKind = 0;
         mUnk_80 = 0;
         mNextArrivalKind = 0;
-        SetCharacterHandle(&mUnk_88B, (Unk02003260A *) character);
+        SetCharacterHandle(&mUnk_88B, character);
         mUnk_7f = fades;
         mFadesOnExit = fades;
     }
@@ -8480,7 +8462,7 @@ BOOL FieldPlayer::IsCompeRunning() {
     return FALSE;
 }
 
-s32 FieldPlayer::StartTalk(s32 messageId, Unk02003260A *character) {
+s32 FieldPlayer::StartTalk(s32 messageId, Character *character) {
     if (mTalkMessageId == 0) {
         mTalkMessageId = messageId;
         SetCharacterHandle(&mUnk_b0B, character);
@@ -8648,7 +8630,7 @@ static inline void SetPartySecondPosition(Party *party, const Vec3 &pos) {
 
 s32 FieldPlayer::SpawnCarriedPokemon(MapRecord *recordIndex, MapSnatch *mapSnatch) {
     if (mUnk_a4B != 0) {
-        UnkStruct_02007bc4 *leader = GetMemberCharacter(&gGameData->mParties[mPlayerIndex], 0);
+        Player *leader = GetMemberCharacter(&gGameData->mParties[mPlayerIndex], 0);
         if (leader == 0) {
             leader = GetPlayerCharacter(&gGameData->mParties[mPlayerIndex]);
         }
@@ -8666,7 +8648,7 @@ s32 FieldPlayer::SpawnCarriedPokemon(MapRecord *recordIndex, MapSnatch *mapSnatc
         CopyMapBounds(&mapMin, mapSnatch->mOrigin);
         Vec3 mapMax;
         CopyMapBounds(&mapMax, mapSnatch->mSize);
-        AddToVec(&mapMax, &mapMin);
+        AddToVec(&mapMax, mapMin);
         if (startPos.x <= mapMin.x) {
             startPos.x = mapMin.x + 0x200;
         }
@@ -8692,13 +8674,13 @@ s32 FieldPlayer::SpawnCarriedPokemon(MapRecord *recordIndex, MapSnatch *mapSnatc
         pokemonParams.mPartyIndex = 1;
         pokemonParams.mUnk_2c = 0;
         pokemonParams.mUnk_2a = 0;
-        Unk02003260A *pokemon = (Unk02003260A *) new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&pokemonParams, mMap);
+        Character *pokemon = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&pokemonParams, mMap);
         pokemon->mCharacterFlags |= 0x80000;
         pokemon->mCharacterFlags |= 0x200000;
         pokemon->mCharacterFlags |= 2;
-        pokemon->vfunc_fc(leader, &spawnPos);
-        leader->vfunc_160();
-        leader->vfunc_128(&startPos);
+        pokemon->func_0200242c(leader, &spawnPos);
+        leader->HoldInState13();
+        leader->SetPosition(&startPos);
         RecallFollowers(&gGameData->mParties[mPlayerIndex], 0);
         mFollowersRecalled = 1;
         return 1;
@@ -8797,7 +8779,7 @@ s32 FieldPlayer::UpdateSoloAction() {
         }
     } else if (actionCode == 30) {
         if (mStep == 60) {
-            Vec3 playerPos = *GetPlayerCharacter(&gGameData->mParties[mPlayerIndex])->vfunc_130();
+            Vec3 playerPos = *GetPlayerCharacter(&gGameData->mParties[mPlayerIndex])->vfunc_08();
             Unk0206a318C effect;
             SetEffectHandle(&effect, SpawnEffect(&mUnk_1cC->mEffectMgr, 0x10c, 0, &playerPos, 0, 0, 0xffff, 0, 0, 6));
         } else if (mStep == 90) {
@@ -8834,7 +8816,7 @@ s32 FieldPlayer::UpdateSoloAction() {
 }
 
 // Sends a character toward another, stopping short of it or at a wall.
-void MoveCharacterNear(void *unused, Unk02003260A *character, Unk02003260A *anchor) {
+void MoveCharacterNear(void *unused, Character *character, Character *anchor) {
     Vec3 destination;
     Vec3 offset;
     Vec3 sweepStart;
@@ -8845,46 +8827,46 @@ void MoveCharacterNear(void *unused, Unk02003260A *character, Unk02003260A *anch
     MapColl probe;
     s32 stepCount;
     s32 i;
-    offset = *character->vfunc_130();
-    anchorPos = *anchor->vfunc_130();
-    SubtractFromVec(&offset, &anchorPos);
+    offset = *character->vfunc_08();
+    anchorPos = *anchor->vfunc_08();
+    SubtractFromVec(&offset, anchorPos);
     if (GetVecLengthXZ(&offset) < 0x4000) {
-        destination = *character->vfunc_130();
+        destination = *character->vfunc_08();
     } else {
         ResizeVec(&offset, 0x4000);
-        anchorPos2 = *anchor->vfunc_130();
-        AddToVec(&offset, &anchorPos2);
+        anchorPos2 = *anchor->vfunc_08();
+        AddToVec(&offset, anchorPos2);
         destination = offset;
-        startPos = *character->vfunc_130();
-        SubtractFromVec(&offset, &startPos);
+        startPos = *character->vfunc_08();
+        SubtractFromVec(&offset, startPos);
         stepCount = GetVecLengthXZ(&offset) / 0x2000 + 1;
         DivideVec(&offset, stepCount << 12);
-        sweepStart = *character->vfunc_130();
+        sweepStart = *character->vfunc_08();
         sweepEnd = sweepStart;
-        AddToVec(&sweepEnd, &offset);
-        probe = character->mProbe;
-        if (SetProbeMap(&probe, character->mMap) != 0) {
+        AddToVec(&sweepEnd, offset);
+        probe = *character;
+        if (SetProbeMap(probe, character->mUnk_00) != 0) {
             for (i = 0; i < stepCount; i++) {
-                if (SweepProbeAgainstWalls(&probe, &sweepStart, &sweepEnd) != 0) {
+                if (SweepProbeAgainstWalls(probe, &sweepStart, &sweepEnd) != 0) {
                     Vec3 hitPos = probe.mHitPos;
                     destination = hitPos;
                     break;
                 } else {
                     CopyVec(&sweepStart, &sweepEnd);
-                    AddToVec(&sweepEnd, &offset);
+                    AddToVec(&sweepEnd, offset);
                 }
             }
-            NopMapCollProbe(&probe);
+            NopMapCollProbe(probe);
         }
     }
     SetRunControl(gCharacterMgr, character, &destination);
 }
 
-void MoveCharacterTo(void *unused, Unk02003260A *character, Unk02003260A *anchor) {
+void MoveCharacterTo(void *unused, Character *character, Character *anchor) {
     CharacterMgr *characterMgr;
-    character->mProbe.mDisabled = 1;
+    character->mDisabled = 1;
     characterMgr = gCharacterMgr;
-    SetRunControl(characterMgr, character, anchor->vfunc_130());
+    SetRunControl(characterMgr, character, anchor->vfunc_08());
 }
 
 // Position of the map record closest below the given one.
@@ -8966,7 +8948,7 @@ Vec3 FindFreePosBeside(Map *map, Vec3 *from, Vec3 *center) {
     probe.mDisabled = 0;
     probe.mMap = 0;
     probe.mUnroundedRadius = 0x800;
-    probe.mRadius = AdjustProbeRadius(&probe, 0x800);
+    probe.mRadius = AdjustProbeRadius(probe, 0x800);
     probe.mCollisionMask.mCollision = 6;
     probe.mCollisionMask.mTerrain = 0;
     probe.mHit = 0;
@@ -8979,7 +8961,7 @@ Vec3 FindFreePosBeside(Map *map, Vec3 *from, Vec3 *center) {
     fromPos.x = from->x;
     fromPos.y = from->y;
     fromPos.z = from->z;
-    SubtractFromVec(&offset, &fromPos);
+    SubtractFromVec(&offset, fromPos);
     offset.y = 0;
     if (GetVecLengthXZ(&offset) > 0) {
         NormalizeVec(&offset);
@@ -8987,7 +8969,7 @@ Vec3 FindFreePosBeside(Map *map, Vec3 *from, Vec3 *center) {
     result.z = 0;
     result.y = 0;
     result.x = 0;
-    SetProbeMap(&probe, map);
+    SetProbeMap(probe, map);
     absZ = offset.z < 0 ? -offset.z : offset.z;
     absX = offset.x < 0 ? -offset.x : offset.x;
     if (absX > absZ) {
@@ -8995,14 +8977,14 @@ Vec3 FindFreePosBeside(Map *map, Vec3 *from, Vec3 *center) {
             posPlusX = *center;
             CopyVec(&result, &posPlusX);
             result.x += 0x2000;
-            if (IsProbeAreaFree(&probe, &result) != 0) {
+            if (IsProbeAreaFree(probe, &result) != 0) {
                 goto done;
             }
         } else {
             posMinusX = *center;
             CopyVec(&result, &posMinusX);
             result.x -= 0x2000;
-            if (IsProbeAreaFree(&probe, &result) != 0) {
+            if (IsProbeAreaFree(probe, &result) != 0) {
                 goto done;
             }
         }
@@ -9010,14 +8992,14 @@ Vec3 FindFreePosBeside(Map *map, Vec3 *from, Vec3 *center) {
             posPlusZ = *center;
             CopyVec(&result, &posPlusZ);
             result.z += 0x2000;
-            if (IsProbeAreaFree(&probe, &result) != 0) {
+            if (IsProbeAreaFree(probe, &result) != 0) {
                 goto done;
             }
         } else {
             posMinusZ = *center;
             CopyVec(&result, &posMinusZ);
             result.z -= 0x2000;
-            if (IsProbeAreaFree(&probe, &result) != 0) {
+            if (IsProbeAreaFree(probe, &result) != 0) {
                 goto done;
             }
         }
@@ -9026,14 +9008,14 @@ Vec3 FindFreePosBeside(Map *map, Vec3 *from, Vec3 *center) {
             posPlusZ2 = *center;
             CopyVec(&result, &posPlusZ2);
             result.z += 0x2000;
-            if (IsProbeAreaFree(&probe, &result) != 0) {
+            if (IsProbeAreaFree(probe, &result) != 0) {
                 goto done;
             }
         } else {
             posMinusZ2 = *center;
             CopyVec(&result, &posMinusZ2);
             result.z -= 0x2000;
-            if (IsProbeAreaFree(&probe, &result) != 0) {
+            if (IsProbeAreaFree(probe, &result) != 0) {
                 goto done;
             }
         }
@@ -9041,14 +9023,14 @@ Vec3 FindFreePosBeside(Map *map, Vec3 *from, Vec3 *center) {
             posPlusX2 = *center;
             CopyVec(&result, &posPlusX2);
             result.x += 0x2000;
-            if (IsProbeAreaFree(&probe, &result) != 0) {
+            if (IsProbeAreaFree(probe, &result) != 0) {
                 goto done;
             }
         } else {
             posMinusX2 = *center;
             CopyVec(&result, &posMinusX2);
             result.x -= 0x2000;
-            if (IsProbeAreaFree(&probe, &result) != 0) {
+            if (IsProbeAreaFree(probe, &result) != 0) {
                 goto done;
             }
         }
@@ -9056,7 +9038,7 @@ Vec3 FindFreePosBeside(Map *map, Vec3 *from, Vec3 *center) {
     centerPos = *center;
     CopyVec(&result, &centerPos);
 done:
-    NopMapCollProbe(&probe);
+    NopMapCollProbe(probe);
     return result;
 }
 
@@ -9080,9 +9062,9 @@ BOOL FieldPlayer::CanAddHelper() {
 
 // Runs the help action of the helpers gathered on an object.
 void FieldPlayer::UpdateHelpers() {
-    Unk02003260A *noCharacter;
-    Unk02003260A *x;
-    UnkStruct_02007bc4 *character;
+    Character *noCharacter;
+    Character *x;
+    Player *character;
     s32 i;
     s32 helperCount;
     s32 allDone;
@@ -9167,8 +9149,8 @@ void FieldPlayer::UpdateHelpers() {
                 mActionYakumono =
                     IsCharacterHandleValid(&mActionObject) != 0 ? (Yakumono *) mActionObject.mCharacter : 0;
                 if (GetHelpActionKind() == 14) {
-                    Unk02003260A *object;
-                    Unk02003260A *member;
+                    Character *object;
+                    Character *member;
                     if (IsCharacterHandleValid(&mActionObject) != 0) {
                         object = mActionObject.mCharacter;
                     } else {
@@ -9196,8 +9178,8 @@ void FieldPlayer::UpdateHelpers() {
                     mHelpSucceeded = 1;
                     mHelpState = FIELD_HELP_JUMP_TWO_APPROACH;
                 } else if (GetHelpActionKind() == 13) {
-                    Unk02003260A *object;
-                    Unk02003260A *member;
+                    Character *object;
+                    Character *member;
                     if (IsCharacterHandleValid(&mActionObject) != 0) {
                         object = mActionObject.mCharacter;
                     } else {
@@ -9233,7 +9215,7 @@ void FieldPlayer::UpdateHelpers() {
                             } else {
                                 x = 0;
                             }
-                            StartCharacterApproach(&mHelpers[i].mUnk_00, (s32) x, i);
+                            StartCharacterApproach(&mHelpers[i].mUnk_00, x, i);
                         }
                     }
                     if (IsCharacterHandleValid(&mActionObject) != 0) {
@@ -9399,7 +9381,7 @@ void FieldPlayer::UpdateHelpers() {
         } else {
             x = 0;
         }
-        StartCharacterApproach(&mSelectedMember, (s32) x, 0);
+        StartCharacterApproach(&mSelectedMember, x, 0);
         StartCharacterApproachAction(&mSelectedMember);
         character = GetPlayerCharacter(&gGameData->mParties[mPlayerIndex]);
         if (character != 0) {
@@ -9412,8 +9394,7 @@ void FieldPlayer::UpdateHelpers() {
         mHelpState = FIELD_HELP_JUMP_TWO_WAIT;
     }
     if (mHelpState == FIELD_HELP_JUMP_ONE_WAIT_PLAYER && IsPlayerControlDone(mPlayerIndex) != 0) {
-        StartFieldYakumonoAbility(mActionYakumono,
-                                  (Character *) GetPlayerCharacter(&gGameData->mParties[mPlayerIndex]));
+        StartFieldYakumonoAbility(mActionYakumono, GetPlayerCharacter(&gGameData->mParties[mPlayerIndex]));
         mHelpState = FIELD_HELP_JUMP_ONE_WAIT_OBJECT;
     }
     if (mHelpState == FIELD_HELP_JUMP_TWO_WAIT && HasCharacterFinishedApproachAction(&mSelectedMember) != 0 &&
@@ -9435,8 +9416,7 @@ void FieldPlayer::UpdateHelpers() {
     }
     if (mHelpState == FIELD_HELP_JUMP_ONE_WAIT_OBJECT && IsFieldYakumonoAbilityDone(mActionYakumono) != 0) {
         mJumpEndPos = (mMap)->FindRecordPosBelow(GetCharacterHandlePosition(&mActionObject));
-        FinishFieldYakumonoAbility(mActionYakumono,
-                                   (Character *) GetPlayerCharacter(&gGameData->mParties[mPlayerIndex]));
+        FinishFieldYakumonoAbility(mActionYakumono, GetPlayerCharacter(&gGameData->mParties[mPlayerIndex]));
         mJumps[0].Start(GetPlayerCharacter(&gGameData->mParties[mPlayerIndex]), &mJumpEndPos, 0);
         mHelpState = FIELD_HELP_JUMP_ONE;
     }
@@ -9448,10 +9428,10 @@ void FieldPlayer::UpdateHelpers() {
             memberCount = gGameData->mParties[mPlayerIndex].mMemberCount;
             for (i = 0; i < memberCount; i++) {
                 character = GetMemberCharacter(&gGameData->mParties[mPlayerIndex], i);
-                Vec3 memberPos = *character->vfunc_130();
+                Vec3 memberPos = *character->vfunc_08();
                 memberPos.x = mJumpEndPos.x;
                 memberPos.z = mJumpEndPos.z;
-                character->vfunc_128(&memberPos);
+                character->SetPosition(&memberPos);
             }
             character = GetPlayerCharacter(&gGameData->mParties[mPlayerIndex]);
             if (character != 0) {
@@ -9487,10 +9467,10 @@ void FieldPlayer::UpdateHelpers() {
                     x = 0;
                 }
                 if (character != x) {
-                    Vec3 memberPos = *character->vfunc_130();
+                    Vec3 memberPos = *character->vfunc_08();
                     memberPos.x = mJumpEndPos.x;
                     memberPos.z = mJumpEndPos.z;
-                    character->vfunc_128(&memberPos);
+                    character->SetPosition(&memberPos);
                 }
             }
             character = GetPlayerCharacter(&gGameData->mParties[mPlayerIndex]);
@@ -9548,7 +9528,7 @@ void FieldPlayer::UpdateHelpers() {
                 }
                 if (IsCharacterHandleValid(&mModeField->mMessageCharacter) != 0) {
                     CharacterHandle *k = &mModeField->mMessageCharacter;
-                    Unk02003260A *o;
+                    Character *o;
                     if (IsCharacterHandleValid(k) != 0) {
                         o = k->mCharacter;
                     } else {
@@ -9590,9 +9570,7 @@ void FieldPlayer::UpdateHelpers() {
                         } else {
                             x = 0;
                         }
-                        if (x != 0) {
-                            x->vfunc_04();
-                        }
+                        delete x;
                     }
                     allDone = 0;
                 }
@@ -9658,7 +9636,7 @@ void FieldPlayer::UpdateHelpers() {
     }
 }
 
-s32 FieldPlayer::AddHelper(Unk02003260A *character) {
+s32 FieldPlayer::AddHelper(Character *character) {
     s32 i;
     s32 helpState = mHelpState;
     if (helpState == FIELD_HELP_IDLE || helpState == FIELD_HELP_PREPARE || helpState == FIELD_HELP_ASK ||
@@ -9669,13 +9647,13 @@ s32 FieldPlayer::AddHelper(Unk02003260A *character) {
                 SetCharacterHandle(&slot->mUnk_00, character);
                 mHelpers[i].mStartDelay = 20;
                 if (mHelpState == FIELD_HELP_ACTING) {
-                    Unk02003260A *x;
+                    Character *x;
                     if (IsCharacterHandleValid(&mActionObject) != 0) {
                         x = mActionObject.mCharacter;
                     } else {
                         x = 0;
                     }
-                    character->vfunc_4c((s32) x, i);
+                    character->func_02002308(x, i);
                 }
                 return i;
             }
@@ -9684,12 +9662,12 @@ s32 FieldPlayer::AddHelper(Unk02003260A *character) {
     return -1;
 }
 
-void FieldPlayer::RemoveHelper(Unk02003260A *character) {
+void FieldPlayer::RemoveHelper(Character *character) {
     s32 i;
-    Unk02003260A *noCharacter = 0;
+    Character *noCharacter = 0;
     for (i = 0; i < 6; i++) {
         HelperSlot *slot = &mHelpers[i];
-        Unk02003260A *x;
+        Character *x;
         if (IsCharacterHandleValid(slot) != 0) {
             x = mHelpers[i].mUnk_00.mCharacter;
         } else {
@@ -9702,13 +9680,13 @@ void FieldPlayer::RemoveHelper(Unk02003260A *character) {
     }
 }
 
-BOOL FieldPlayer::IsHelper(Unk02003260A *character) {
+BOOL FieldPlayer::IsHelper(Character *character) {
     s32 i;
-    Unk02003260A *noCharacter = 0;
+    Character *noCharacter = 0;
     for (i = 0; i < 6; i++) {
         HelperSlot *slot = &mHelpers[i];
         if (IsCharacterHandleValid(slot) != 0) {
-            Unk02003260A *x;
+            Character *x;
             if (IsCharacterHandleValid(slot) != 0) {
                 x = mHelpers[i].mUnk_00.mCharacter;
             } else {
@@ -9722,20 +9700,20 @@ BOOL FieldPlayer::IsHelper(Unk02003260A *character) {
     return FALSE;
 }
 
-BOOL FieldPlayer::CanRemoveHelper(Unk02003260A *character) {
+BOOL FieldPlayer::CanRemoveHelper(Character *character) {
     return 0;
 }
 
 void FieldPlayer::SetPartyCyanOutline(s32 set) {
     s32 i;
     s32 memberCount = gGameData->mParties[mPlayerIndex].mMemberCount;
-    Unk02003260A *noCharacter = 0;
+    Character *noCharacter = 0;
     for (i = 0; i < memberCount; i++) {
         Party *party = &gGameData->mParties[mPlayerIndex];
         PartyMember *members = party->mMembers;
         PartyMember *member = &members[i];
         if (members[i].mKind == 1) {
-            Unk02003260A *pokemon;
+            Character *pokemon;
             if (IsCharacterHandleValid(&member->mCharacter) != 0) {
                 pokemon = member->mCharacter.mObject;
             } else {
@@ -9777,7 +9755,7 @@ s32 FieldPlayer::TryRemoveMember(u32 memberIndex, s32 c) {
         PartyMember *members = party->mMembers;
         PartyMember *member = &members[memberIndex];
         if (members[memberIndex].mKind == 1) {
-            UnkStruct_02007bc4 *character;
+            Player *character;
             if (IsCharacterHandleValid(&member->mCharacter) != 0) {
                 character = member->mCharacter.mObject;
             } else {
@@ -9785,11 +9763,11 @@ s32 FieldPlayer::TryRemoveMember(u32 memberIndex, s32 c) {
             }
             if (character != 0) {
                 RemoveActionControl(gCharacterMgr, character);
-                character->mProbe.mDisabled = 1;
+                character->mDisabled = 1;
                 if (c != 0) {
-                    character->vfunc_74();
+                    character->func_02002330();
                 } else {
-                    character->vfunc_70();
+                    character->func_0200232c();
                 }
                 AddStat(gPlayStats, 0x11000011, 1);
                 return 1;
@@ -9802,7 +9780,7 @@ s32 FieldPlayer::TryRemoveMember(u32 memberIndex, s32 c) {
 void FieldPlayer::AddLeavingMember(u32 memberIndex) {
     s32 i;
     CharacterHandle *slot;
-    UnkStruct_02007bc4 *noCharacter = 0;
+    Player *noCharacter = 0;
     for (i = 0; i < 8; i++) {
         if (IsCharacterHandleValid(&mLeavingCharacters[i]) == 0) {
             break;
@@ -9820,11 +9798,11 @@ void FieldPlayer::AddLeavingMember(u32 memberIndex) {
             }
         }
         if (f != 0) {
-            StopPartyRide(mPlayerIndex, *GetPlayerCharacter(party)->vfunc_130(), 1, 1);
+            StopPartyRide(mPlayerIndex, *GetPlayerCharacter(party)->vfunc_08(), 1, 1);
         } else {
             TryRemoveMember(memberIndex, 0);
             if (IsCharacterHandleValid(slot) != 0) {
-                Unk02003260A *x;
+                Character *x;
                 if (IsCharacterHandleValid(slot) != 0) {
                     x = slot->mCharacter;
                 } else {
@@ -9846,19 +9824,17 @@ s32 FieldPlayer::UpdateLeavingCharacters() {
     for (; i < 8; i++) {
         slot = &mLeavingCharacters[i];
         if (IsCharacterHandleValid(slot) != 0) {
-            Unk02003260A *x;
+            Character *x;
             if (IsCharacterHandleValid(slot) != 0) {
                 x = mLeavingCharacters[i].mCharacter;
             } else {
-                x = (Unk02003260A *) zeroCharacter;
+                x = (Character *) zeroCharacter;
             }
-            if (x->vfunc_d4() == 0) {
-                if (x->vfunc_78() != 0 || ++mLeavingFrames[i] > 400) {
+            if (x->HasEnteredState115() == 0) {
+                if (x->func_02002334() != 0 || ++mLeavingFrames[i] > 400) {
                     RemoveMemberCharacter(&gGameData->mParties[mPlayerIndex], x);
-                    if (x != 0) {
-                        x->vfunc_04();
-                    }
-                    SetCharacterHandle(slot, (Unk02003260A *) noCharacter);
+                    delete x;
+                    SetCharacterHandle(slot, (Character *) noCharacter);
                 }
             }
             result = stillWalking;
@@ -9875,7 +9851,7 @@ s32 FieldPlayer::PickRandomMember(s32 *removedIndex, s32 c) {
     s32 candidateCount = 0;
     s32 i;
     s32 candidates[24];
-    UnkStruct_02007bc4 *memberCharacter;
+    Player *memberCharacter;
     Party *parties;
     if (CountRemovableMembers(GetRemovalPlayerParty(mPlayerIndex)) != 0) {
         for (i = 0; (u32) i < GetRemovalPlayerParty(mPlayerIndex)->mMemberCount; i++) {
@@ -9892,14 +9868,14 @@ s32 FieldPlayer::PickRandomMember(s32 *removedIndex, s32 c) {
                     }
                     if (f != 0) {
                         parties = gGameData->mParties;
-                        StopPartyRide(mPlayerIndex, *GetPlayerCharacter(&parties[mPlayerIndex])->vfunc_130(), 1, 0);
+                        StopPartyRide(mPlayerIndex, *GetPlayerCharacter(&parties[mPlayerIndex])->vfunc_08(), 1, 0);
                     } else if (IsAllowedCharacter(memberCharacter) != 0) {
                         if (GetRemovalPlayerParty(mPlayerIndex)->mMembers[i].mRecalled != 0) {
                             ReturnRecalledMember(&GetRemovalPlayerParty(mPlayerIndex)->mMembers[i],
                                                  &GetRemovalPlayerParty(mPlayerIndex)->mPosition);
                         } else {
-                            if (memberCharacter->vfunc_d4() != 0) {
-                                memberCharacter->vfunc_d0();
+                            if (memberCharacter->HasEnteredState115() != 0) {
+                                memberCharacter->func_02002404();
                             }
                         }
                         candidates[candidateCount++] = i;
@@ -9965,47 +9941,47 @@ s32 FieldPlayer::SetMenuItem18Enabled(s32 enabled) {
     return 0;
 }
 
-void FieldPlayer::SetOtherCharactersHidden(s32 set, Unk02003260A *keptObject, Unk02003260A *keptCharacter, s32 unused,
+void FieldPlayer::SetOtherCharactersHidden(s32 set, Character *keptObject, Character *keptCharacter, s32 unused,
                                            s32 includesAllKinds) {
-    Unk02003260A *object;
-    Unk02003260A *character;
+    Player *object;
+    Pokemon *character;
+    Yakumono *y;
+    Item *t;
     if (set != 0) {
         gShadowMgr->mHidden = 1;
-        for (object = (Unk02003260A *) mMap->mCharacterList.mFirst; object != 0; object = object->mNextCharacter) {
+        for (object = mMap->mCharacterList.mFirst; object != 0; object = object->mNextCharacter) {
             if (includesAllKinds != 0 || object->GetCharacterKind() == 2) {
-                SetCharacterHidden((Character *) object, 1);
+                SetCharacterHidden(object, 1);
             }
         }
-        for (character = (Unk02003260A *) mMap->GetPokemonList()->mFirst; character != 0;
-             character = (Unk02003260A *) character->mUnk_490) {
+        for (character = mMap->GetPokemonList()->mFirst; character != 0; character = character->mNext) {
             if (character != keptCharacter) {
                 if (IsHelper(character) == 0) {
-                    character->mUnk_8c |= 0x200;
+                    character->mDrawFlags |= 0x200;
                 }
             }
         }
-        for (object = (Unk02003260A *) mMap->mYakumonoList.mHead; object != 0; object = object->mUnk_488) {
-            if (object != keptObject) {
-                SetCharacterHidden((Character *) object, 1);
+        for (y = mMap->mYakumonoList.mHead; y != 0; y = y->mNext) {
+            if (y != keptObject) {
+                SetCharacterHidden(y, 1);
             }
         }
-        for (object = mMap->mItemList.mHead; object != 0; object = object->mNextCharacter) {
-            SetCharacterHidden((Character *) object, 1);
+        for (t = mMap->mItemList.mHead; t != 0; t = t->mNext) {
+            SetCharacterHidden(t, 1);
         }
     } else {
         gShadowMgr->mHidden = 0;
-        for (object = (Unk02003260A *) mMap->mCharacterList.mFirst; object != 0; object = object->mNextCharacter) {
-            SetCharacterHidden((Character *) object, 0);
+        for (object = mMap->mCharacterList.mFirst; object != 0; object = object->mNextCharacter) {
+            SetCharacterHidden(object, 0);
         }
-        for (character = (Unk02003260A *) mMap->GetPokemonList()->mFirst; character != 0;
-             character = (Unk02003260A *) character->mUnk_490) {
-            character->mUnk_8c &= ~0x200;
+        for (character = mMap->GetPokemonList()->mFirst; character != 0; character = character->mNext) {
+            character->mDrawFlags &= ~0x200;
         }
-        for (object = (Unk02003260A *) mMap->mYakumonoList.mHead; object != 0; object = object->mUnk_488) {
-            SetCharacterHidden((Character *) object, 0);
+        for (y = mMap->mYakumonoList.mHead; y != 0; y = y->mNext) {
+            SetCharacterHidden(y, 0);
         }
-        for (object = mMap->mItemList.mHead; object != 0; object = object->mNextCharacter) {
-            SetCharacterHidden((Character *) object, 0);
+        for (t = mMap->mItemList.mHead; t != 0; t = t->mNext) {
+            SetCharacterHidden(t, 0);
         }
     }
 }
@@ -10018,10 +9994,10 @@ struct Unk020fbf24A : Vec3 {
     }
 };
 
-Unk02003260A *FieldPlayer::FindActionObject(s32 actionKind, s32 actionParam) {
+Character *FieldPlayer::FindActionObject(s32 actionKind, s32 actionParam) {
     s32 nearestDistance;
-    Unk02003260A *nearest;
-    Unk02003260A *object;
+    Character *nearest;
+    Yakumono *object;
     s32 originX;
     s32 originY;
     s32 originZ;
@@ -10034,17 +10010,17 @@ Unk02003260A *FieldPlayer::FindActionObject(s32 actionKind, s32 actionParam) {
     Vec3 origin = GetCameraLookAt(gMapMgr->mMainCamera);
     nearestDistance = 0x7fffffff;
     nearest = 0;
-    object = (Unk02003260A *) mMap->mYakumonoList.mHead;
+    object = mMap->mYakumonoList.mHead;
     originX = origin.x;
     originY = origin.y;
     originZ = origin.z;
-    for (; object != 0; object = object->mUnk_488) {
-        if (((Pokemon *) object)->func_020043d8() != 0) {
+    for (; object != 0; object = object->mNext) {
+        if (object->func_020043d8() != 0) {
             Vec3 offset;
             s32 x;
             s32 z;
-            offset = *object->vfunc_130();
-            SubtractFromVec(&offset, (Vec3 *) &(const Unk020fbf24A &) Unk020fbf24A(originX, originY, originZ));
+            offset = *object->vfunc_08();
+            SubtractFromVec(&offset, Unk020fbf24A(originX, originY, originZ));
             x = offset.x;
             if (x < 0) {
                 x = -x;
@@ -10055,7 +10031,7 @@ Unk02003260A *FieldPlayer::FindActionObject(s32 actionKind, s32 actionParam) {
                     z = -z;
                 }
                 if (z < 0xb000) {
-                    if (object->vfunc_68(actionKind, actionParam, 1) == 1) {
+                    if (object->CheckRequirement(actionKind, actionParam, 1) == 1) {
                         s32 distance = GetVecLengthXZ(&offset);
                         if (nearestDistance > distance) {
                             nearestDistance = distance;
@@ -10074,8 +10050,8 @@ s32 FieldPlayer::TryStartMemberAction() {
     s32 memberCount;
     s32 actionKind;
     s32 canAct;
-    UnkStruct_02007bc4 *memberCharacter;
-    Unk02003260A *object;
+    Player *memberCharacter;
+    Character *object;
     if (IsAutoMode() == 0) {
         return 0;
     }
@@ -10085,7 +10061,7 @@ s32 FieldPlayer::TryStartMemberAction() {
     if (IsHelpIdle() == 0) {
         return 0;
     }
-    if (IsPriorityAllowed(*mModeField, (&gGameData->mPlayerInputIndices)[mPlayerIndex], 5) == 0) {
+    if (IsPriorityAllowed(*mModeField, gGameData->mPlayerInputIndices[mPlayerIndex], 5) == 0) {
         return 0;
     }
     if (IsHelpRunning() != 0 || mState != 1) {
@@ -10097,8 +10073,8 @@ s32 FieldPlayer::TryStartMemberAction() {
             memberCharacter = GetMemberCharacter(&gGameData->mParties[mPlayerIndex], i);
             if (memberCharacter != 0) {
                 s32 actionParam;
-                actionKind = memberCharacter->vfunc_44();
-                actionParam = memberCharacter->vfunc_48();
+                actionKind = memberCharacter->GetWazaKind();
+                actionParam = memberCharacter->GetWazaLevel();
                 if (actionKind == 23) {
                     canAct = 1;
                 } else if (actionKind == 24) {
@@ -10139,7 +10115,7 @@ s32 FieldPlayer::TryStartMemberAction() {
 
 // Runs the delayed script, or the idle script once the player stands still.
 s32 FieldPlayer::UpdateDelayedScripts() {
-    UnkStruct_02007bc4 *playerCharacter;
+    Player *playerCharacter;
     s32 scriptId = mDelayedScriptId;
     if (scriptId > 0) {
         if (mDelayedScriptTimer != 0) {
@@ -10153,7 +10129,7 @@ s32 FieldPlayer::UpdateDelayedScripts() {
     if (mIdleScriptId > 0) {
         playerCharacter = GetPlayerCharacter(&gGameData->mParties[mPlayerIndex]);
         if (playerCharacter != 0) {
-            if (playerCharacter->mControl == 0 && playerCharacter->mUnk_474 == 0 && playerCharacter->mUnk_468 == 0) {
+            if (playerCharacter->mControl == 0 && playerCharacter->mScriptThread == 0 && playerCharacter->mScriptControl == 0) {
                 if (GetCharacterMoveX(playerCharacter) == 0 && GetCharacterMoveY(playerCharacter) == 0) {
                     if (mIdleScriptTimer != 0) {
                         mIdleScriptTimer--;
@@ -10175,7 +10151,7 @@ s32 FieldPlayer::UpdateDelayedScripts() {
 
 s32 FieldPlayer::UpdateSelectionTimer() {
     if (IsIdle() != 0 && mSelectionTimer != 0) {
-        if (IsPriorityAllowed(*mModeField, (&gGameData->mPlayerInputIndices)[mPlayerIndex], 5) != 0) {
+        if (IsPriorityAllowed(*mModeField, gGameData->mPlayerInputIndices[mPlayerIndex], 5) != 0) {
             if (IsHelpRunning() == 0) {
                 mSelectionTimer -= 1;
                 if (mSelectionTimer == 0) {
@@ -10323,7 +10299,7 @@ void FieldPlayer::SetRestartScript() {
     mRestartScriptId = gMissionState->mRestartScriptId;
 }
 
-void FieldPlayer::QueueScript(s32 script, Unk02003260A *owner, u8 lowPriority) {
+void FieldPlayer::QueueScript(s32 script, Character *owner, u8 lowPriority) {
     s32 i;
     s32 j;
     for (i = 0; i < 4; i++) {
@@ -10373,7 +10349,7 @@ BOOL FieldPlayer::StartQueuedScripts() {
             StartPartyScriptThread(gScriptMgr, mQueuedScripts[i].mScript, mPlayerIndex, mQueuedScripts[i].mOwner);
             ran = TRUE;
             mQueuedScripts[i].mScript = z;
-            mQueuedScripts[i].mOwner = (Unk02003260A *) z;
+            mQueuedScripts[i].mOwner = (Character *) z;
             mQueuedScripts[i].mLowPriority = z;
         }
     }
@@ -10389,7 +10365,7 @@ BOOL FieldPlayer::StartQueuedScripts() {
             StartPartyScriptThread(gScriptMgr, mQueuedScripts[j].mScript, mPlayerIndex, mQueuedScripts[j].mOwner);
             ran = TRUE;
             mQueuedScripts[j].mScript = y;
-            mQueuedScripts[j].mOwner = (Unk02003260A *) y;
+            mQueuedScripts[j].mOwner = (Character *) y;
             mQueuedScripts[j].mLowPriority = y;
         }
     }
@@ -10412,13 +10388,13 @@ void FieldPlayer::RequestAllStopFollowing() {
     }
 }
 
-void CharacterJump::Start(Unk02003260A *character, Vec3 *endPos, s16 jumpIndex) {
+void CharacterJump::Start(Character *character, Vec3 *endPos, s16 jumpIndex) {
     Vec3 *position;
     SetCharacterHandle(this, character);
     mDone = 0;
     mJumpIndex = jumpIndex;
     mJumpFrames = -(jumpIndex * 10);
-    position = character->vfunc_130();
+    position = character->vfunc_08();
     mStartPos.x = position->x;
     mStartPos.y = position->y;
     mStartPos.z = position->z;
@@ -10431,7 +10407,7 @@ void CharacterJump::Start(Unk02003260A *character, Vec3 *endPos, s16 jumpIndex) 
 
 // Moves the jumping character one frame along its arc.
 void CharacterJump::Update() {
-    UnkStruct_02007bc4 *character;
+    Player *character;
     Vec3 pos;
     Vec3 offset;
     Vec3 startPos;
@@ -10446,7 +10422,7 @@ void CharacterJump::Update() {
         return;
     }
     if (IsCharacterHandleValid(this) != 0) {
-        character = (UnkStruct_02007bc4 *) mCharacter;
+        character = (Player *) mCharacter;
     } else {
         character = NULL;
     }
@@ -10466,7 +10442,7 @@ void CharacterJump::Update() {
     startPos.x = mStartPos.x;
     startPos.y = mStartPos.y;
     startPos.z = mStartPos.z;
-    SubtractFromVec(&offset, &startPos);
+    SubtractFromVec(&offset, startPos);
     if (mJumpFrames < 45) {
         if (VEC_Mag(&offset) > 0) {
             CopyVec(&pos, &offset);
@@ -10474,7 +10450,7 @@ void CharacterJump::Update() {
             startPos2.x = mStartPos.x;
             startPos2.y = mStartPos.y;
             startPos2.z = mStartPos.z;
-            AddToVec(&pos, &startPos2);
+            AddToVec(&pos, startPos2);
         } else {
             endPos.x = mEndPos.x;
             endPos.y = mEndPos.y;
@@ -10503,11 +10479,11 @@ void CharacterJump::Update() {
     if (mJumpFrames == 1 && character->GetCharacterKind() == 1) {
         character->StartCharacterJump();
     }
-    character->vfunc_128(&pos);
-    character->vfunc_134(angle);
-    character->mProbe.mDisabled = 1;
+    character->SetPosition(&pos);
+    character->SetHeading(angle);
+    character->mDisabled = 1;
     if (mJumpFrames >= 45 && mHeight == 0) {
-        character->mProbe.mDisabled = 0;
+        character->mDisabled = 0;
         mDone = 1;
         if (character->GetCharacterKind() == 1) {
             character->StopCharacterJump();
@@ -10566,7 +10542,7 @@ void FieldPlayer::CreateTrial() {
         }
         wipeParams.mPokemonId = 0;
         {
-            Pokemon *object = (Pokemon *) *wipeParams.mCaptureMap->func_v10();
+            Pokemon *object = wipeParams.mCaptureMap->GetPokemonList()->mFirst;
             while (object != NULL) {
                 if (object->mKind != 3) {
                     wipeParams.mPokemonId = object->GetSpeciesNo();
@@ -10577,7 +10553,7 @@ void FieldPlayer::CreateTrial() {
         }
         wipeParams.mTextId = gTrialData->mTable[entryOffset].mUnk_0c;
         heapState.mUnk_00 = 0;
-        HeapView *heap = gHeapMgr->mCurrentHeap;
+        HSN::HeapExpBase *heap = gHeapMgr->mCurrentHeap;
         heapState.mUnk_04 = heap;
         heapState.mUnk_01 = 4;
         heapState.mUnk_08 = ExchangeFirstByte(&heap->mAlignment, &heapState.mUnk_01);
@@ -10618,7 +10594,7 @@ void FieldPlayer::CreatePartyMap() {
     party = &gGameData->mParties[mPlayerIndex];
     memberCount = party->mMemberCount;
     for (i = 0; i < memberCount; i++) {
-        UnkStruct_02007bc4 *memberCharacter = GetMemberCharacter(party, i);
+        Player *memberCharacter = GetMemberCharacter(party, i);
         if (memberCharacter != NULL) {
             if (memberCharacter->GetCharacterKind() == 4) {
                 if (IsPartnerMember(&gGameData->mParties[mPlayerIndex], i) == 0) {
@@ -10675,7 +10651,7 @@ EncountWipe::EncountWipe(EncountWipeParams *a)
     StopStream(gStreamSound, 0);
     SetVolumeLimit(gModeMgr, 0);
     gModeMgr->vfunc_84(0x51009, 0);
-    mCaptureMap->mUnk_1a31 = 1;
+    mCaptureMap->mUpdateDisabled = 1;
     const char *wipePath = "wipe/captureon.dat";
     paths = gEncountWipeNames;
     data = (u8 *) paths.mUnk_00[mKind];
@@ -10798,7 +10774,7 @@ void EncountWipe::Update() {
     }
     if (mWipeFrames == 60) {
         Vec3 pos;
-        Vec3 mapOrigin = mCaptureMap->mUnk_19ec;
+        Vec3 mapOrigin = mCaptureMap->mOrigin;
         pos.x = mapOrigin.x;
         pos.y = mapOrigin.y;
         pos.z = mapOrigin.z;
@@ -10915,7 +10891,7 @@ void EncountWipe::Draw() {
 }
 
 ModeField::TPTargetHpgauge::TPTargetHpgauge() {
-    SetTouchListed(this, 1);
+    SetTouchListed(*this, 1);
     mTouchFlags |= 2;
     mTouchPriority = 1;
     mTouchFlags |= 4;
@@ -10931,7 +10907,7 @@ s32 ModeField::TPTargetHpgauge::func_v4(s32 a, s32 b) {
 s32 ModeField::TPTargetHpgauge::TryTouch(s32 playerIndex, s32 b) {
     if (b == 0) {
         s32 result;
-        UnkStruct_02007bc4 *playerCharacter = GetPlayerCharacter(&gGameData->mParties[playerIndex]);
+        Player *playerCharacter = GetPlayerCharacter(&gGameData->mParties[playerIndex]);
         if (playerCharacter == NULL) {
             result = 0;
         } else {
@@ -11026,7 +11002,7 @@ void ModeField::SetMenuSaveEnabled(u8 enabled) {
     mMenuSaveEnabled = enabled;
 }
 
-void ModeField::SetMessageCharacter(Unk02003260A *character) {
+void ModeField::SetMessageCharacter(Character *character) {
     SetCharacterHandle(&mMessageCharacter, character);
 }
 

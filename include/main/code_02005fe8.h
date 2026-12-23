@@ -9,9 +9,8 @@
 // How close to its point a walking or running control has to get
 #define CONTROL_WALK_ARRIVE_DISTANCE 0x100
 #define CONTROL_RUN_ARRIVE_DISTANCE 0x200
-struct Unk02003260A;
-struct Unk020067acC;
 class Character;
+struct Unk020067acC;
 
 struct PaletteAnimCommand {
     /* 00 */ u8 mCode;
@@ -44,7 +43,7 @@ public:
         mTargetHeading = a;
     }
     virtual ~ControlTurn() {}
-    virtual void func_v2(Unk02003260A *a);
+    virtual void func_v2(Character *a);
     virtual s32 func_v3();
     virtual s32 func_v4();
     virtual s32 func_v5();
@@ -62,13 +61,13 @@ public:
 
 class ControlTurnChar : public ControlTurn {
 public:
-    ControlTurnChar(Unk02003260A *a, s32 b, u8 c) : ControlTurn(0, b) {
+    ControlTurnChar(Character *a, s32 b, u8 c) : ControlTurn(0, b) {
         mTargetHandle.mCharacter = 0;
         mTurnsOnce = c;
         SetCharacterHandle(&mTargetHandle, a);
     }
     virtual ~ControlTurnChar() {}
-    virtual void func_v2(Unk02003260A *a);
+    virtual void func_v2(Character *a);
 
     /* 20 */ CharacterHandle mTargetHandle;
     /* 28 */ u8 mTurnsOnce;
@@ -78,11 +77,11 @@ class ControlMove : public Control {
 public:
     ControlMove();
     virtual ~ControlMove();
-    virtual void func_v2(Unk02003260A *a);
+    virtual void func_v2(Character *a);
     virtual s32 func_v3();
     virtual s32 func_v4();
     virtual s32 func_v5();
-    void PlayMoveFgm(Unk02003260A *a);
+    void PlayMoveFgm(Character *a);
     ControlMove(s32 a, s32 b) : mMoveX(0), mMoveY(0), mArriveDistance(b), mMoveFrames(0), mFgmHandle() {
         mPrevCommandPos = 0;
         mOwnerHandle.mCharacter = 0;
@@ -105,7 +104,7 @@ public:
     /* 08 */ s32 mMoveX;
     /* 0c */ s32 mMoveY;
     /* 10 */ s32 mArriveDistance;
-    /* 14 */ s32 mMoveFrames;
+    /* 14 */ u32 mMoveFrames;
     /* 18 */ Unk020067acB mTargetPosition;
     /* 24 */ MapFgmHandle mFgmHandle;
     /* 44 */ s32 mPrevCommandPos;
@@ -121,7 +120,7 @@ class ControlWalk : public ControlMove {
 public:
     ControlWalk();
     virtual ~ControlWalk() {}
-    virtual void func_v2(Unk02003260A *a);
+    virtual void func_v2(Character *a);
     ControlWalk(Unk020067acB *a, s32 b);
 };
 
@@ -129,7 +128,7 @@ class ControlWalkPoints : public ControlMove {
 public:
     ControlWalkPoints(s32 a, s32 b, s32 c);
     virtual ~ControlWalkPoints() {}
-    virtual void func_v2(Unk02003260A *a);
+    virtual void func_v2(Character *a);
 
     /* 5c */ s32 mPointIndex;
     /* 60 */ s32 mEndPointIndex;
@@ -139,7 +138,7 @@ class ControlRun : public ControlMove {
 public:
     ControlRun(Unk020067acB *a, s32 b, s32 c) : ControlMove(a, b), mRunSpeed(c) {}
     virtual ~ControlRun() {}
-    virtual void func_v2(Unk02003260A *a);
+    virtual void func_v2(Character *a);
 
     /* 5c */ s32 mRunSpeed;
 };
@@ -148,7 +147,7 @@ class ControlRunPoints : public ControlMove {
 public:
     ControlRunPoints(s32 a, s32 b, s32 c, s32 d);
     virtual ~ControlRunPoints() {}
-    virtual void func_v2(Unk02003260A *a);
+    virtual void func_v2(Character *a);
 
     /* 5c */ s32 mRunSpeed;
     /* 60 */ s32 mPointIndex;
@@ -159,7 +158,7 @@ class ControlRunCurve : public ControlTurn {
 public:
     ControlRunCurve(s32 a, s32 b, s32 c) : ControlTurn(a, 0x3244), mEndHeading(b), mCurveDelayTimer(c) {}
     virtual ~ControlRunCurve() {}
-    virtual void func_v2(Unk02003260A *a);
+    virtual void func_v2(Character *a);
 
     /* 20 */ s32 mEndHeading;
     /* 24 */ s32 mCurveDelayTimer;

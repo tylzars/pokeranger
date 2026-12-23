@@ -9,7 +9,7 @@ static inline s32 ComputeDistanceSquared(s32 pointX, s32 centerX, s32 pointZ, s3
     return MUL_FIXED12_ROUNDED(deltaX, deltaX) + MUL_FIXED12_ROUNDED(deltaZ, deltaZ);
 }
 
-extern "C" s32 GetWallOverlapSides(MapColl *probe, s32 *pos, s32 *bounds, s32 *cell, s32 radius) {
+extern "C" s32 GetWallOverlapSides(MapColl &probe, s32 *pos, s32 *bounds, s32 *cell, s32 radius) {
     s32 maxZ, minZ, maxX, minX;
     s32 sides, row, col, radiusSquared, centerX, centerZ;
 

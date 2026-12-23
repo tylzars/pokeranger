@@ -4,7 +4,7 @@
 #include "main/code_0201c184.h"
 
 struct MissionState;
-struct Unk02003260A;
+class Character;
 struct MissionData;
 struct SaveData;
 class Map;

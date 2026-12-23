@@ -63,7 +63,7 @@ public:
     virtual s32 IsTideKind0();
     virtual s32 IsTideKind1();
     virtual s32 IsTideKind2();
-    virtual Unk02003260A *FindOrSpawnYakumono();
+    virtual Character *FindOrSpawnYakumono();
     virtual void SpeedUpScroll(s32 a) {}
     virtual void SlowDownScroll(s32 a);
     virtual void ShowKiriWhite(s32 a);
@@ -89,7 +89,7 @@ public:
     /* 50 */ Unk0205dbd4C mFlowKinds[4];
 };
 
-MapSpecial *CreateMapSpecial(Map *map, Unk020519ccB *savedMap);
+MapSpecial *CreateMapSpecial(Map *map, SaveData *savedMap);
 
 class MapSpecialLaplace {
 public:
@@ -185,7 +185,7 @@ class MapSpecialZero1 : public MapSpecial {
 public:
     MapSpecialZero1(Map *a);
     virtual ~MapSpecialZero1() {}
-    virtual Unk02003260A *FindOrSpawnYakumono();
+    virtual Character *FindOrSpawnYakumono();
 
     /* 80 */ CharacterHandle mYakumonoHandle;
 };
@@ -202,7 +202,7 @@ public:
 
     /* 80 */ s32 mEntryCount;
     /* 84 */ const DragonFireEntry *mEntries;
-    /* 88 */ CharacterHandle *mEntryHandles;
+    /* 88 */ Unk02003ca0 *mEntryHandles;
     /* 8c */ MapSpecialTimedState mFires[9];
 };
 

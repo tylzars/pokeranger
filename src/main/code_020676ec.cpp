@@ -16,12 +16,12 @@
 void SpawnCurveBeamEffect(PolygonEffectRef *ref, PolygonEffectMgr *mgr, Vec3 *start, Vec3 *end, Pokemon *owner,
                           s32 typeBits, u16 hitMask, s32 lifetime, s32 strength) {
     PolygonEffect *effect;
+    CurveBeamParams *words;
     EffectEmitter *emitter;
     Vec3 direction;
     Unk0206a318C handle;
     HitArea *area;
     HitAreaList *areas;
-    s32 *words;
     s32 index;
     s32 sixth;
 
@@ -44,40 +44,40 @@ void SpawnCurveBeamEffect(PolygonEffectRef *ref, PolygonEffectMgr *mgr, Vec3 *st
             effect->mEffectHandle.mUnk_04 = 0;
         }
         SetCharacterHandle(&effect->mCharacter, NULL);
-        effect->mCurveStart.x = start->x;
-        effect->mCurveStart.y = start->y;
-        effect->mCurveStart.z = start->z;
-        effect->mCurveEnd.x = end->x;
-        effect->mCurveEnd.y = end->y;
-        effect->mCurveEnd.z = end->z;
-        effect->mUnk_5c.x = start->x + ((end->x - start->x) >> 1);
-        effect->mUnk_5c.y = start->y + ((end->y - start->y) >> 1);
-        effect->mUnk_5c.z = start->z + ((end->z - start->z) >> 1);
-        effect->mParams = 0;
-        effect->mSortPosition.x = start->x;
-        effect->mSortPosition.y = start->y;
-        effect->mSortPosition.z = start->z;
-        effect->mUnk_8c.x = effect->mSortPosition.x;
-        effect->mUnk_8c.y = effect->mSortPosition.y;
-        effect->mUnk_8c.z = effect->mSortPosition.z;
-        effect->mAttachedEffectPosition.x = effect->mSortPosition.x;
-        effect->mAttachedEffectPosition.y = effect->mSortPosition.y;
-        effect->mAttachedEffectPosition.z = effect->mSortPosition.z;
+        effect->mUnk_3c_b.mStart.x = start->x;
+        effect->mUnk_3c_b.mStart.y = start->y;
+        effect->mUnk_3c_b.mStart.z = start->z;
+        effect->mUnk_3c_b.mEnd.x = end->x;
+        effect->mUnk_3c_b.mEnd.y = end->y;
+        effect->mUnk_3c_b.mEnd.z = end->z;
+        effect->mUnk_3c_b.mUnk_20.x = start->x + ((end->x - start->x) >> 1);
+        effect->mUnk_3c_b.mUnk_20.y = start->y + ((end->y - start->y) >> 1);
+        effect->mUnk_3c_b.mUnk_20.z = start->z + ((end->z - start->z) >> 1);
+        effect->mUnk_3c_b.mElapsedFrames = 0;
+        effect->mUnk_3c_b.mSortPosition.x = start->x;
+        effect->mUnk_3c_b.mSortPosition.y = start->y;
+        effect->mUnk_3c_b.mSortPosition.z = start->z;
+        effect->mUnk_3c_b.mUnk_50.x = effect->mUnk_3c_b.mSortPosition.x;
+        effect->mUnk_3c_b.mUnk_50.y = effect->mUnk_3c_b.mSortPosition.y;
+        effect->mUnk_3c_b.mUnk_50.z = effect->mUnk_3c_b.mSortPosition.z;
+        effect->mUnk_3c_b.mAttachedEffectPosition.x = effect->mUnk_3c_b.mSortPosition.x;
+        effect->mUnk_3c_b.mAttachedEffectPosition.y = effect->mUnk_3c_b.mSortPosition.y;
+        effect->mUnk_3c_b.mAttachedEffectPosition.z = effect->mUnk_3c_b.mSortPosition.z;
         VEC_Subtract(start, end, &direction);
         VEC_Normalize(&direction, &direction);
-        effect->mUnk_44 = direction.x << 1;
-        effect->mUnk_48 = 0;
-        effect->mUnk_4c = MUL_FIXED12_ROUNDED(direction.z << 1, direction.x < 0 ? -direction.x : direction.x);
+        effect->mUnk_3c_b.mUnk_08 = direction.x << 1;
+        effect->mUnk_3c_b.mUnk_0c = 0;
+        effect->mUnk_3c_b.mUnk_10 = MUL_FIXED12_ROUNDED(direction.z << 1, direction.x < 0 ? -direction.x : direction.x);
         sixth = direction.x / 6;
-        effect->mUnk_40 = sixth < 0 ? -sixth : sixth;
-        words = (s32 *) &effect->mParams;
-        effect->mUseHitAreas = hitMask;
+        effect->mUnk_3c_b.mUnk_04 = sixth < 0 ? -sixth : sixth;
+        words = &effect->mUnk_3c_b;
+        effect->mUnk_3c_b.mUseHitAreas = hitMask;
         if (hitMask != 0 && gMapMgr->mCurrentMap != NULL) {
             for (index = 0; index < POLYGON_EFFECT_HIT_AREA_COUNT; index++) {
                 areas = &gMapMgr->mCurrentMap->mHitAreas.mActiveList;
-                (words + 30)[index] = AddHitArea(areas, owner, NULL, NULL, 0x1000, 0x1000, strength);
-                if ((words + 30)[index] != 0) {
-                    area = FindHitArea(areas, (words + 30)[index]);
+                words->mHitAreaIds[index] = AddHitArea(areas, owner, NULL, NULL, 0x1000, 0x1000, strength);
+                if (words->mHitAreaIds[index] != 0) {
+                    area = FindHitArea(areas, words->mHitAreaIds[index]);
                     if (area != NULL) {
                         area->mKindBits = typeBits;
                         area->mTargetMask = hitMask;
@@ -85,9 +85,9 @@ void SpawnCurveBeamEffect(PolygonEffectRef *ref, PolygonEffectMgr *mgr, Vec3 *st
                 }
             }
         }
-        SetEffectHandle(&handle,
-                        SpawnEffect(&gMapMgr->mCurrentMap->mEffectMgr, 0x105, owner, &effect->mAttachedEffectPosition,
-                                    0, 0, 0, hitMask, 0, EFFECT_END_ANIM_LOOPS));
+        SetEffectHandle(&handle, SpawnEffect(&gMapMgr->mCurrentMap->mEffectMgr, 0x105, owner,
+                                             &effect->mUnk_3c_b.mAttachedEffectPosition, 0, 0, 0, hitMask, 0,
+                                             EFFECT_END_ANIM_LOOPS));
         effect->mEffectHandle.mUnk_00 = handle.mUnk_00;
         effect->mEffectHandle.mUnk_04 = handle.mUnk_04;
         UpdatePolygonEffect(effect);

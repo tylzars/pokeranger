@@ -4,50 +4,50 @@
 #pragma thumb off
 
 // Per-frame passes over the characters of a list.
-void UpdateMapCharacters(CharacterHandle *list) {
-    Unk02003260A *character;
-    for (character = list->mCharacter; character != NULL; character = character->mNextCharacter) {
-        character->vfunc_ac();
+void UpdateMapCharacters(Unk020519ccK *list) {
+    Player *character;
+    for (character = list->mFirst; character != NULL; character = character->mNextCharacter) {
+        character->func_020023b8();
     }
-    for (character = list->mCharacter; character != NULL; character = character->mNextCharacter) {
-        ((UnkStruct_02007bc4 *) character)->CollideWithHitAreas();
+    for (character = list->mFirst; character != NULL; character = character->mNextCharacter) {
+        character->CollideWithHitAreas();
     }
-    for (character = list->mCharacter; character != NULL; character = character->mNextCharacter) {
-        character->vfunc_108();
-    }
-}
-
-void MoveMapCharacters(CharacterHandle *list) {
-    Unk02003260A *character;
-    for (character = list->mCharacter; character != NULL; character = character->mNextCharacter) {
-        character->vfunc_10c();
+    for (character = list->mFirst; character != NULL; character = character->mNextCharacter) {
+        character->UpdateCollisionPosition();
     }
 }
 
-void UpdateMapCharactersAfterMove(CharacterHandle *list) {
-    Unk02003260A *character;
-    for (character = list->mCharacter; character != NULL; character = character->mNextCharacter) {
+void MoveMapCharacters(Unk020519ccK *list) {
+    Player *character;
+    for (character = list->mFirst; character != NULL; character = character->mNextCharacter) {
+        character->func_0200465c();
+    }
+}
+
+void UpdateMapCharactersAfterMove(Unk020519ccK *list) {
+    Player *character;
+    for (character = list->mFirst; character != NULL; character = character->mNextCharacter) {
         UpdateCharacterAfterMove(character);
     }
 }
 
-void AnimateMapCharacters(CharacterHandle *list) {
-    Unk02003260A *character;
-    for (character = list->mCharacter; character != NULL; character = character->mNextCharacter) {
-        character->vfunc_114();
+void AnimateMapCharacters(Unk020519ccK *list) {
+    Player *character;
+    for (character = list->mFirst; character != NULL; character = character->mNextCharacter) {
+        character->UpdateAnim();
     }
 }
 
-void DrawMapCharacters(CharacterHandle *list) {
-    Unk02003260A *character;
-    for (character = list->mCharacter; character != NULL; character = character->mNextCharacter) {
-        character->vfunc_118();
+void DrawMapCharacters(Unk020519ccK *list) {
+    Player *character;
+    for (character = list->mFirst; character != NULL; character = character->mNextCharacter) {
+        character->DrawCharacter();
     }
 }
 
-void DrawMapCharacterShadows(CharacterHandle *list) {
-    Unk02003260A *character;
-    for (character = list->mCharacter; character != NULL; character = character->mNextCharacter) {
+void DrawMapCharacterShadows(Unk020519ccK *list) {
+    Player *character;
+    for (character = list->mFirst; character != NULL; character = character->mNextCharacter) {
         DrawCharacterShadow(character);
     }
 }

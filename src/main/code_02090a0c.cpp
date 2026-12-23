@@ -22,7 +22,7 @@ Shadow *InitShadow(Shadow *shadow, s32 size) {
 
 #pragma thumb off
 
-s32 GetShadowFullAlpha(void *shadow) {
+s32 GetShadowFullAlpha(Shadow *shadow) {
     return SHADOW_FULL_ALPHA;
 }
 #pragma thumb on

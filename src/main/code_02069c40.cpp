@@ -3,7 +3,7 @@
 
 #pragma thumb off
 
-int StartEffectSequenceById(void *manager, u32 effectId, Unk02003260A *owner, u8 hitTargets,
+int StartEffectSequenceById(void *manager, u32 effectId, Character *owner, u8 hitTargets,
                             SequenceEmitterView *emitter) {
     EffectSequence *sequence =
         StartEffectSequence(gEffectSequencePool, effectId - 0x18d, hitTargets, emitter->mStrength, owner);

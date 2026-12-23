@@ -31,15 +31,15 @@ void Pokemon::func_0200465c() {
         pokemon->mCollisionMask.mCollision = 0x20000096;
     }
     pos = pokemon->vfunc_08();
-    pokemon->mUnk_390.x = pos->x;
-    pokemon->mUnk_390.y = pos->y;
-    pokemon->mUnk_390.z = pos->z;
+    pokemon->mPrevPos.x = pos->x;
+    pokemon->mPrevPos.y = pos->y;
+    pokemon->mPrevPos.z = pos->z;
     Vec3 current = *pokemon->vfunc_08();
     Vec3 next;
     VEC_Add(&current, &pokemon->mCharacterVelocity, &next);
     VEC_Add(&next, &pokemon->mCollisionPush, &next);
     pokemon->mCollisionPush.x = pokemon->mCollisionPush.y = pokemon->mCollisionPush.z = 0;
-    pokemon->mHitWall = MoveAndSlideAlongWalls(&(MapColl &) *pokemon, &current, &next, &next);
+    pokemon->mHitWall = MoveAndSlideAlongWalls(*pokemon, &current, &next, &next);
     pokemon->SetPosition(&next);
 }
 

@@ -9,4 +9,4 @@
 #include "main/code_020586a8.h"
 #include "main/code_02014158.h"
 
-void UpdateNpcWallPass(UnkStruct_02007bc4 *npc);
+void UpdateNpcWallPass(Player *npc);

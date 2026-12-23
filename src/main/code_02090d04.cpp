@@ -23,30 +23,30 @@
 
 #pragma thumb off
 
+static inline Map *func_02091160_inline(Yakumono *yakumono) {
+    MapMgr *mapMgr = gMapMgr;
+    Vec3 *position = yakumono->vfunc_08();
+    s32 i;
+    for (i = 0; i < 4; i++) {
+        if (mapMgr->mMaps[i] != NULL && mapMgr->mMaps[i]->ContainsPoint(position) != 0) {
+            return mapMgr->mMaps[i];
+        }
+    }
+    return NULL;
+}
+
 BOOL RestoreYakumonoCells(Yakumono *yakumono) {
     Map *map;
     MapCellAttr cell;
-    MapMgr *mapMgr;
     MapCellOverride *cellOverride;
-    Vec3 *position;
-    s32 i;
     if (yakumono->mListHead == NULL) {
         return FALSE;
     }
     if (yakumono->mListEntry != NULL && yakumono->mListEntry->mCellRectKind == 1 && yakumono->mCellOverrides != NULL) {
         map = yakumono->MapAccess::mUnk_00;
         if (map == NULL) {
-            mapMgr = gMapMgr;
-            position = yakumono->vfunc_08();
-            for (i = 0; i < 4; i++) {
-                if (mapMgr->mMaps[i] != NULL && mapMgr->mMaps[i]->ContainsPoint(position) != 0) {
-                    map = mapMgr->mMaps[i];
-                    goto found;
-                }
-            }
-            map = NULL;
+            map = func_02091160_inline(yakumono);
         }
-    found:
         for (cellOverride = yakumono->mCellOverrides; cellOverride != NULL; cellOverride = cellOverride->mNext) {
             cell.mCollision = cellOverride->mCol;
             cell.mTerrain = cellOverride->mRow;
@@ -87,13 +87,13 @@ Vec3 InitYakumonoAbility(Yakumono *yakumono, Pokemon *pokemon) {
         yakumono->mAbilityObjDescs[i] = pokemon->func_02005400(gCharacterObjDescNames[i]);
     }
     yakumono->mSecondBillboard = CreateBillboard(gBillboardPool, yakumono->mAbilityObjDescs[0]);
-    SetBillboardColor(yakumono->mSecondBillboard, 0x7fff);
+    SetBillboardColor(*yakumono->mSecondBillboard, 0x7fff);
     SetVec(&scale, 0x10000, 0x10000, 0x1000);
     billboard = yakumono->mSecondBillboard;
     billboard->mScale.x = scale.x;
     billboard->mScale.y = scale.y;
     billboard->mScale.z = scale.z;
-    SetBillboardPosition(yakumono->mSecondBillboard, yakumono->vfunc_08());
+    SetBillboardPosition(*yakumono->mSecondBillboard, *yakumono->vfunc_08());
     yakumono->mSecondBillboard->mPaletteRow = pokemon->mPaletteRow;
     Vec3 userPosition = *yakumono->vfunc_08();
     if (yakumono->mUnk_69c == 47 || yakumono->mUnk_69c == 48) {

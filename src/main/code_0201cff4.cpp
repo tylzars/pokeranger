@@ -1,34 +1,18 @@
 #include "main/code_0201cff4.h"
 #include "main/code_020b51f8.h"
-#include "main/code_020daa10.h"
-#include "main/code_020dab14.h"
 #include "main/code_0201cf54.h"
 
 RangeAllocator *gRangeAllocator;
 
 #pragma thumb on
 
-void ConstructBlockSlot(u32 *slot) {
-    *slot = 0;
+BlockSlot::BlockSlot() {
+    mUnk_00 = 0;
 }
 
 RangeAllocator::RangeAllocator() {
     s32 i;
     HeapBlock *node;
-    mFirstRange.mStart = 0;
-    mFirstRange.mEnd = 0;
-    mFirstRange.mHead = NULL;
-    mFirstRange.mTail = 0;
-    mSecondRange.mStart = NULL;
-    mSecondRange.mEnd = 0;
-    mSecondRange.mHead = NULL;
-    mSecondRange.mTail = 0;
-    mFreeNodes.mStart = 0;
-    mFreeNodes.mEnd = NULL;
-    mFreeNodes.mHead = NULL;
-    mFreeNodes.mTail = 0;
-    __cxa_vec_ctor((u8 *) mBlocks, RANGE_BLOCK_COUNT, 4, (void (*)(void *)) ConstructBlockSlot,
-                   (void (*)(void *)) NopBlockSlotDestructor);
     gRangeAllocator = this;
     if (mFreeNodes.mHead != NULL) {
         NopBlockHeap(&mFreeNodes);
@@ -44,10 +28,9 @@ RangeAllocator::RangeAllocator() {
 
 RangeAllocator::~RangeAllocator() {
     gRangeAllocator = NULL;
-    __cxa_vec_cleanup((u8 *) mBlocks, RANGE_BLOCK_COUNT, 4, (void (*)(void *)) NopBlockSlotDestructor);
 }
 
-void NopBlockSlotDestructor() {}
+BlockSlot::~BlockSlot() {}
 
 void ResetRanges(RangeAllocator *allocator) {
     if (allocator->mFirstRange.mHead != NULL) {

@@ -131,7 +131,7 @@ void Pokemon::SpawnTerrainEffect() {
     Unk0206a318C secondHandle;
     Unk0206a318C thirdHandle;
     SetVec(&position, forX->x, 0, forZ->z + 0x200);
-    u32 terrain = GetProbeTerrainAt(&(MapColl &) *this, vfunc_08());
+    u32 terrain = GetProbeTerrainAt(*this, vfunc_08());
     switch (terrain) {
         case 8:
         case 0x10:

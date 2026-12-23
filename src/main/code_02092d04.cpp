@@ -80,8 +80,8 @@ void Yakumono::func_020023b8() {
             return;
         }
     }
-    UpdateCharacterTintAndEffects((UnkStruct_02007bc4 *) this);
-    UpdateCharacterVelocity((UnkStruct_02007bc4 *) this);
+    UpdateCharacterTintAndEffects(this);
+    UpdateCharacterVelocity(this);
     if ((mCharacterFlags & 0xe000) == 0) {
         AdvanceYakumonoCommands(&mCommandRunner, this, isControlled);
     }
@@ -140,7 +140,7 @@ void Yakumono::func_020023b8() {
                 }
             }
             Yakumono *newYakumono = 0;
-            Unk02003260A *newPokemon = 0;
+            Pokemon *newPokemon = 0;
             int pokemonId = 0;
             if (mPlayerIndex != -1) {
                 func_02093704(this, mPlayerIndex);
@@ -230,14 +230,13 @@ void Yakumono::func_020023b8() {
                     v3.mPartyIndex = 1;
                     v3.mUnk_2c = 0;
                     v3.mUnk_2a = 0;
-                    newPokemon =
-                        (Unk02003260A *) new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&v3, MapAccess::mUnk_00);
+                    newPokemon = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&v3, MapAccess::mUnk_00);
                     if (IsSelfSpawning(this)) {
-                        ((Pokemon *) newPokemon)->SetState42();
+                        newPokemon->SetState42();
                     } else if (mUnk_5d4[i].mUnk_1a == 1) {
-                        ((Pokemon *) newPokemon)->StartState18WithAngle(GetDirectionAngle(mUnk_5d4[i].mUnk_18));
+                        newPokemon->StartState18WithAngle(GetDirectionAngle(mUnk_5d4[i].mUnk_18));
                     } else if (mUnk_5d4[i].mUnk_1a == 2) {
-                        ((Pokemon *) newPokemon)->StartState15Ahead(GetDirectionAngle(mUnk_5d4[i].mUnk_18));
+                        newPokemon->StartState15Ahead(GetDirectionAngle(mUnk_5d4[i].mUnk_18));
                     }
                     if (IsTriggeredByPlayer() != 0) {
                         if (mReaction->mUnk_1f != 0) {
@@ -247,27 +246,26 @@ void Yakumono::func_020023b8() {
                             if (e.mPokemonCount < 7) {
                                 e.mPokemon.mEntries[e.mPokemonCount].mSpecies = pokemonId;
                                 SetCharacterHandle(&e.mPokemon.mEntries[e.mPokemonCount].mHandle, newPokemon);
-                                e.mPokemon.mEntries[e.mPokemonCount].mHeading = newPokemon->vfunc_138();
+                                e.mPokemon.mEntries[e.mPokemonCount].mHeading = newPokemon->GetHeading();
                                 e.mPokemon.mEntries[e.mPokemonCount].mNotRemovable = 0;
                                 e.mPokemonCount = e.mPokemonCount + 1;
                             } else {
                                 e.mPokemon.mEntries[0].mSpecies = pokemonId;
                                 SetCharacterHandle(&e.mPokemon.mEntries[0].mHandle, newPokemon);
-                                e.mPokemon.mEntries[0].mHeading = newPokemon->vfunc_138();
+                                e.mPokemon.mEntries[0].mHeading = newPokemon->GetHeading();
                                 e.mPokemon.mEntries[0].mNotRemovable = 0;
                             }
                             gModeMgr->vfunc_53(&e);
                         }
                     }
                 }
-                Unk02040018G *spawned =
-                    (Unk02040018G *) (newYakumono != 0 ? (void *) newYakumono : (void *) newPokemon);
+                Character *spawned = newYakumono != 0 ? (Character *) newYakumono : newPokemon;
                 if (spawned != 0) {
                     if (spawnManager != 0) {
                         if ((mCharacterFlags & 4) != 0) {
-                            int r2 = FindSpawnId(spawnManager, (Unk02003260A *) this);
+                            int r2 = FindSpawnId(spawnManager, this);
                             if (r2 != -1) {
-                                SetSpawnSlotCharacter(spawnManager, (Unk02003260A *) spawned, r2);
+                                SetSpawnSlotCharacter(spawnManager, (Character *) spawned, r2);
                             }
                             if (mSpawnCharacterId != 0) {
                                 spawned->mSpawnCharacterId = mSpawnCharacterId;
@@ -278,7 +276,7 @@ void Yakumono::func_020023b8() {
                                 r2 = mObjectData->mSpawnSlotId;
                             }
                             if (r2 != -1) {
-                                SetSpawnSlotCharacter(spawnManager, (Unk02003260A *) spawned, r2);
+                                SetSpawnSlotCharacter(spawnManager, (Character *) spawned, r2);
                             }
                         }
                     }

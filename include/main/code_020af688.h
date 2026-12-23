@@ -8,14 +8,14 @@
 #include "main/code_02003260G.h"
 #include "main/code_020b7ac8.h"
 
-struct Unk02003260A;
+class Character;
 class Map;
 struct ObjDescEntry;
 struct ObjDescName;
 struct MapObjectSpawnParams;
 class MapItemList;
 struct ItemTable;
-class UnkStruct_02007bc4;
+class Player;
 class Item;
 class UnkStruct_B;
 
@@ -54,14 +54,14 @@ struct Unk020af558A {
 void StopEffectOrbit(Unk020af558A *orbit);
 BOOL IsEffectOrbitPast60Frames(Unk020af558A *orbit);
 BOOL IsEffectOrbitFinished(Unk020af558A *orbit);
-void StartEffectOrbit(Unk020af558A *orbit, Unk02003260A *character, u32 count);
+void StartEffectOrbit(Unk020af558A *orbit, Character *character, u32 count);
 void UpdateEffectOrbit(Unk020af558A *orbit);
 void UpdateItemFlash(MapItemList *list);
 void DrawAllItems(MapItemList *list);
 void func_020afacc(MapItemList *list);
 void UpdateAllItems(MapItemList *list);
-void PickUpItem(Item *item, UnkStruct_02007bc4 *player);
-void GiveItemToPlayer(Item *item, UnkStruct_02007bc4 *player);
+void PickUpItem(Item *item, Player *player);
+void GiveItemToPlayer(Item *item, Player *player);
 s32 GetItemCollisionRadius(Item *item);
 
 typedef struct Unk020f4fc8D {

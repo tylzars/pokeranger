@@ -10,6 +10,6 @@ Vec3 Pokemon::GetFacingPointPosition(int facing) {
     position = *vfunc_08();
     offset = GetFacingPointOffset(facing);
     offsetCopy = offset;
-    AddToVec(&position, &offsetCopy);
+    AddToVec(&position, offsetCopy);
     return position;
 }

@@ -331,7 +331,7 @@ void PlaceHpGaugeOffScreen(InfoHpGauge *gauge) {
 }
 
 struct Unk02062ea0A {
-    HeapView *v;
+    HSN::HeapExpBase *v;
     Unk02062ea0A() {}
     ~Unk02062ea0A() {}
 };
@@ -357,9 +357,9 @@ static signed char data_020e7d3c[15] = {1, 1, 1, 1, 2, 2, 2, 3, 3, 3, 3, 3, 4, 4
 
 void SetupHpGaugeObjs(InfoHpGauge *gauge) {
     Unk02062ea0A previousHeap;
-    HeapView *heapWord = (HeapView *) gauge;
+    HSN::HeapExpBase *heapWord = &gauge->mHeap;
     previousHeap.v = ExchangeWord(&gHeapMgr->mCurrentHeap, &heapWord);
-    HeapView *restoreHeap;
+    HSN::HeapExpBase *restoreHeap;
     u32 i;
     if (gauge->mPointBaseObjs[0] == NULL) {
         gauge->mPointBaseObjs[0] = new InfoHpGaugeObj(0);

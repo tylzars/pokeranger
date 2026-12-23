@@ -51,14 +51,14 @@ TrialData *LoadTrialData(TrialData *data) {
     s32 i;
     s32 j;
     s32 fileSize;
-    u8 *fileData;
+    const void *fileData;
     gTrialData = data;
     InitAndOpenFile(&file, "trial/trial_csv.dat");
     data->mFile = AllocBlock(GetTrialFileBytes(&file, 1));
     ReadFileData(&file, data->mFile, 0);
     DC_FlushRange(data->mFile, GetFileDataSize(&file));
     fileSize = GetFileDataSize(&file);
-    fileData = (u8 *) data->mFile;
+    fileData = data->mFile;
     ClearDataFile(&dataFile);
     LoadDataFileData(&dataFile, fileData, fileSize);
     data->mTable = dataFile.func_020a92d8_inline4();

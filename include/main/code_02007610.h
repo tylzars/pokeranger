@@ -17,7 +17,7 @@ void func_02007748(CharacterHandle *handle, s32 b, s32 c, s32 d);
 void StartCharacterApproachAction(CharacterHandle *handle);
 void CancelCharacterApproach(CharacterHandle *handle);
 s32 HasCharacterFinishedApproach(CharacterHandle *handle);
-void StartCharacterApproach(CharacterHandle *handle, s32 b, s32 c);
+void StartCharacterApproach(CharacterHandle *handle, Character *b, s32 c);
 void func_02007794(CharacterHandle *handle);
 s32 func_020077a8(CharacterHandle *handle);
 s32 func_020077b8(CharacterHandle *handle);

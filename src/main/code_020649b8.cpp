@@ -8,7 +8,7 @@ void UpdateCollisions(CollisionList *list) {
     CollCommon *object;
     for (object = list->mHead; object != NULL; object = object->mNext) {
         if ((object->mFlags & COLLISION_FLAG_ENABLED) != 0) {
-            RefreshCollisionShape(object);
+            RefreshCollisionShape(*object);
         }
     }
     for (object = list->mHead; object != NULL; object = object->mNext) {

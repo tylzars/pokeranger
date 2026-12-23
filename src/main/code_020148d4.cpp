@@ -211,7 +211,7 @@ void ApplySaveData(GameData *game, SaveData *save) {
     MI_CpuCopy8(save, &game->mSaveData, 0x30d4);
     game->mLocalPlayerIndex = 0;
     SetLocalRecordIndex(game);
-    game->mPlayerInputIndices = 0;
+    game->mPlayerInputIndices[0] = 0;
     game->mPlayerCount = 1;
     LoadPlayerRecord(game->mPlayerRecords, save);
     if (save->mMissionState.mIsWritten != 0) {
@@ -1320,51 +1320,46 @@ void ResetPartyMember(PartyMember *member) {
     member->mRecalled = FALSE;
 }
 
-UnkStruct_02007bc4 *SpawnMemberCharacter(PartyMember *member, Map *map) {
-    UnkStruct_02007bc4 *character = NULL;
+Player *SpawnMemberCharacter(PartyMember *member, Map *map) {
+    Player *character = NULL;
     if (member->mKind == 2) {
         MapSpawnMgr *spawns;
-        character = (UnkStruct_02007bc4 *) new (TakeFreeCharacter(gCharacterMgr))
-            Player((Unk02003260D *) &member->mData.mRecord, map);
+        character = new (TakeFreeCharacter(gCharacterMgr)) Player((Unk02003260D *) &member->mData.mRecord, map);
         if (member->mData.mRecord.mUnk_00B.mPlayerKind == 2 && member->mData.mRecord.mUnk_00B.mIds.mSpawnId != -1) {
             spawns = map->mSpawnMgr;
             if (spawns != NULL) {
-                Unk02003260A *oldCharacter = GetSpawnedCharacter(spawns, member->mData.mRecord.mUnk_00B.mIds.mSpawnId);
+                Character *oldCharacter = GetSpawnedCharacter(spawns, member->mData.mRecord.mUnk_00B.mIds.mSpawnId);
                 if (oldCharacter != NULL) {
-                    if (oldCharacter != NULL) {
-                        oldCharacter->vfunc_04();
-                    }
+                    delete oldCharacter;
                 }
                 SetSpawnSlotCharacter(spawns, character, member->mData.mRecord.mUnk_00B.mIds.mSpawnId);
             }
         }
     } else if (member->mKind == 1) {
         MapSpawnMgr *spawns;
-        character = (UnkStruct_02007bc4 *) new (TakeFreeCharacter(gCharacterMgr))
+        character = (Player *) new (TakeFreeCharacter(gCharacterMgr))
             Pokemon((PokemonSpawnParams *) &member->mData.mRecord, map);
         if (member->mData.mRecord.mPokemon.mSpawnMapId == map->mMapId &&
             member->mData.mRecord.mPokemon.mSpawnId != -1) {
             spawns = map->mSpawnMgr;
             if (spawns != NULL) {
-                Unk02003260A *oldCharacter = GetSpawnedCharacter(spawns, member->mData.mRecord.mPokemon.mSpawnId);
+                Character *oldCharacter = GetSpawnedCharacter(spawns, member->mData.mRecord.mPokemon.mSpawnId);
                 if (oldCharacter != NULL) {
-                    if (oldCharacter != NULL) {
-                        oldCharacter->vfunc_04();
-                    }
+                    delete oldCharacter;
                 }
                 SetSpawnSlotCharacter(spawns, character, member->mData.mRecord.mPokemon.mSpawnId);
             }
         }
         if (member->mData.mRidden != 0) {
-            character->vfunc_cc();
+            character->func_02002400();
         }
         if (member->mData.mNotRemovable != 0) {
             character->mCharacterFlags |= 0x01000000;
         }
     }
     SetCharacterHandle((CharacterHandle *) &member->mCharacter, character);
-    character->mUnk_46c = member->mTalkScriptId;
-    character->mUnk_478 = member->mCharacterId;
+    character->mTalkScriptId = member->mTalkScriptId;
+    character->mSpawnCharacterId = member->mCharacterId;
     if (member->mRecalled != 0) {
         member->mRecalled = 0;
         RecallMember(member);
@@ -1377,7 +1372,7 @@ void NopPartyMember(PartyMember *member) {}
 // Keeps the live character's position and direction in the member record.
 void SaveMemberState(PartyMember *member) {
     if (IsCharacterHandleValid(&member->mCharacter)) {
-        UnkStruct_02007bc4 *character;
+        Player *character;
         if (IsCharacterHandleValid(&member->mCharacter)) {
             character = member->mCharacter.mObject;
         } else {
@@ -1385,12 +1380,12 @@ void SaveMemberState(PartyMember *member) {
         }
         if (character != NULL) {
             if (member->mKind == 2) {
-                Vec3 *position = character->vfunc_130();
+                Vec3 *position = character->vfunc_08();
                 Unk020175a8B copy;
                 member->mData.mRecord.mUnk_00B.mPosition.mVec.x = position->x;
                 member->mData.mRecord.mUnk_00B.mPosition.mVec.y = position->y;
                 member->mData.mRecord.mUnk_00B.mPosition.mVec.z = position->z;
-                member->mData.mRecord.mUnk_00B.mHeading = character->vfunc_138();
+                member->mData.mRecord.mUnk_00B.mHeading = character->GetHeading();
                 member->mData.mRecord.mUnk_00B.mRideKind = character->mRideKind;
                 copy = *(Unk020175a8B *) &character->mSleepStatus;
                 member->mData.mRecord.mUnk_00B.mStatusValues.mValues[0] = copy.mValues[0];
@@ -1400,16 +1395,16 @@ void SaveMemberState(PartyMember *member) {
                 member->mData.mRecord.mUnk_00B.mStatusValues.mValues[4] = copy.mValues[4];
                 member->mData.mRecord.mUnk_00B.mStatusValues.mValues[5] = copy.mValues[5];
             } else if (member->mKind == 1) {
-                Vec3 *position = character->vfunc_130();
+                Vec3 *position = character->vfunc_08();
                 member->mData.mRecord.mPokemon.mPosition.mVec.x = position->x;
                 member->mData.mRecord.mPokemon.mPosition.mVec.y = position->y;
                 member->mData.mRecord.mPokemon.mPosition.mVec.z = position->z;
-                member->mData.mRecord.mPokemon.mHeading = character->vfunc_138();
-                member->mData.mRecord.mPokemon.mPokemonFlags = *(s32 *) &character->mUnk_4a8;
+                member->mData.mRecord.mPokemon.mHeading = character->GetHeading();
+                member->mData.mRecord.mPokemon.mPokemonFlags = ((Pokemon *) character)->mPokemonFlags;
                 member->mData.mNotRemovable = (character->mCharacterFlags & 0x01000000) != 0 ? 1 : 0;
             }
-            member->mTalkScriptId = character->mUnk_46c;
-            member->mCharacterId = character->mUnk_478;
+            member->mTalkScriptId = character->mTalkScriptId;
+            member->mCharacterId = character->mSpawnCharacterId;
         }
     }
 }
@@ -1417,16 +1412,14 @@ void SaveMemberState(PartyMember *member) {
 void ReleaseMemberCharacter(PartyMember *member) {
     SaveMemberState(member);
     if (IsCharacterHandleValid(&member->mCharacter)) {
-        UnkStruct_02007bc4 *character;
+        Player *character;
         if (IsCharacterHandleValid(&member->mCharacter)) {
             character = member->mCharacter.mObject;
         } else {
             character = NULL;
         }
         if (character != NULL) {
-            if (character != NULL) {
-                character->vfunc_04();
-            }
+            delete character;
         }
         SetCharacterHandle((CharacterHandle *) &member->mCharacter, NULL);
     }
@@ -1435,7 +1428,7 @@ void ReleaseMemberCharacter(PartyMember *member) {
 // Withdraws the member's character until it is returned.
 void RecallMember(PartyMember *member) {
     if (member->mRecalled == 0) {
-        UnkStruct_02007bc4 *character;
+        Player *character;
         if (IsCharacterHandleValid(&member->mCharacter)) {
             character = member->mCharacter.mObject;
         } else {
@@ -1443,17 +1436,13 @@ void RecallMember(PartyMember *member) {
         }
         if (character != NULL) {
             if (member->mKind == 1) {
-                if (member->mKind == 1) {
-                    if (member->mData.mRidden != 0) {
-                        goto L1;
-                    }
+                if (!(member->mKind == 1 && member->mData.mRidden != 0)) {
+                    character->func_02002400();
                 }
-                character->vfunc_cc();
             } else if (member->mKind == 2) {
-                SetCharacterHidden((Character *) character, 1);
+                SetCharacterHidden(character, 1);
             }
         }
-    L1:
         member->mTrailTarget.mPoint = 0;
         member->mTrailTarget.mHasPosition = 0;
         member->mTrailTarget.mHeadDistance = 0;
@@ -1464,7 +1453,7 @@ void RecallMember(PartyMember *member) {
 
 void ReturnRecalledMember(PartyMember *member, Vec3 *position) {
     if (member->mRecalled != 0) {
-        UnkStruct_02007bc4 *character;
+        Player *character;
         if (IsCharacterHandleValid(&member->mCharacter)) {
             character = member->mCharacter.mObject;
         } else {
@@ -1472,23 +1461,17 @@ void ReturnRecalledMember(PartyMember *member, Vec3 *position) {
         }
         if (character != NULL) {
             if (member->mKind == 1) {
-                if (member->mKind == 1) {
-                    if (member->mData.mRidden != 0) {
-                        goto L1;
-                    }
-                }
-                {
+                if (!(member->mKind == 1 && member->mData.mRidden != 0)) {
                     MemberPosition shifted;
-                    character->vfunc_d0();
+                    character->func_02002404();
                     shifted = *(MemberPosition *) position;
                     shifted.mVec.z -= 0x200;
-                    character->vfunc_128(&shifted.mVec);
+                    character->SetPosition(&shifted.mVec);
                 }
             } else if (member->mKind == 2) {
-                SetCharacterHidden((Character *) character, 0);
-                character->vfunc_128(position);
+                SetCharacterHidden(character, 0);
+                character->SetPosition(position);
             }
-        L1:
             RemoveActionControl(gCharacterMgr, character);
         }
         member->mTrailTarget.mPoint = 0;
@@ -1520,10 +1503,10 @@ void SetPartyPosition(Party *party, Vec3 *position, s32 angle) {
     }
 }
 
-Unk02003260A *SpawnPartyCharacter(Party *party, s32 index, Map *map) {
-    UnkStruct_02007bc4 *character = SpawnMemberCharacter(&party->mMembers[index], map);
+Character *SpawnPartyCharacter(Party *party, s32 index, Map *map) {
+    Player *character = SpawnMemberCharacter(&party->mMembers[index], map);
     if (character != NULL) {
-        character->vfunc_190(index);
+        character->SetMemberIndex(index);
     }
     return character;
 }
@@ -1532,14 +1515,14 @@ void ReleasePartyCharacter(Party *party, u32 index) {
     ReleaseMemberCharacter(&party->mMembers[index]);
 }
 
-UnkStruct_02007bc4 *GetMemberCharacter(Party *party, u32 index) {
+Player *GetMemberCharacter(Party *party, u32 index) {
     if (IsCharacterHandleValid((u8 *) &party->mMembers[index] + 4)) {
         return party->mMembers[index].mCharacter.mObject;
     }
     return NULL;
 }
 
-UnkStruct_02007bc4 *GetPlayerCharacter(Party *party) {
+Player *GetPlayerCharacter(Party *party) {
     u32 i = 0;
     u32 count = party->mMemberCount;
     for (; i < count; i++) {
@@ -1553,14 +1536,14 @@ UnkStruct_02007bc4 *GetPlayerCharacter(Party *party) {
     return NULL;
 }
 
-static inline UnkStruct_02007bc4 *GetMemberCharacterInline(Party *party, u32 b) {
+static inline Player *GetMemberCharacterInline(Party *party, u32 b) {
     if (IsCharacterHandleValid((u8 *) &party->mMembers[b] + 4)) {
         return party->mMembers[b].mCharacter.mObject;
     }
     return NULL;
 }
 
-s32 FindMemberIndex(Party *party, Unk02003260A *character) {
+s32 FindMemberIndex(Party *party, Character *character) {
     u32 i;
     for (i = 0; i < party->mMemberCount; i++) {
         if (GetMemberCharacterInline(party, i) == character) {
@@ -1580,10 +1563,10 @@ void Party::AssignMemberIndices() {
     u32 i;
     BOOL changed = FALSE;
     for (i = 0; i < mMemberCount; i++) {
-        UnkStruct_02007bc4 *memberCharacter = GetMemberCharacter(this, i);
+        Player *memberCharacter = GetMemberCharacter(this, i);
         if (memberCharacter != NULL) {
-            if (i != memberCharacter->vfunc_18c()) {
-                memberCharacter->vfunc_190(i);
+            if (i != memberCharacter->GetMemberIndex()) {
+                memberCharacter->SetMemberIndex(i);
                 changed = TRUE;
             }
         }
@@ -1670,13 +1653,13 @@ s32 CountPokemonTowardLimit(Party *party) {
         if (party->mMembers[i].mKind == PARTY_MEMBER_POKEMON) {
             u16 tag;
             if (IsCharacterHandleValid((u8 *) &party->mMembers[i] + 4)) {
-                tag = GetMemberCharacterInline(party, i)->mUnk_478;
+                tag = GetMemberCharacterInline(party, i)->mSpawnCharacterId;
             } else {
                 tag = party->mMembers[i].mCharacterId;
             }
             if (tag != 0xff00) {
                 if (IsCharacterHandleValid((u8 *) &party->mMembers[i] + 4)) {
-                    tag = GetMemberCharacterInline(party, i)->mUnk_478;
+                    tag = GetMemberCharacterInline(party, i)->mSpawnCharacterId;
                 } else {
                     tag = party->mMembers[i].mCharacterId;
                 }
@@ -1689,8 +1672,8 @@ s32 CountPokemonTowardLimit(Party *party) {
     return count;
 }
 
-s32 GetPokemonSpeciesId(Unk02003260A *pokemon) {
-    return pokemon->mUnk_49c;
+s32 GetPokemonSpeciesId(Pokemon *pokemon) {
+    return pokemon->mSpecies;
 }
 
 enum Unk020177fcA { Unk020177fcA_0, Unk020177fcA_1 };
@@ -1709,7 +1692,7 @@ s32 IsRemovableMember(Party *party, u32 index) {
     if (kind == PARTY_MEMBER_POKEMON) {
         BOOL isPartner;
         BOOL isCandidate;
-        UnkStruct_02007bc4 *character;
+        Player *character;
         PokemonDataTable *pokemonDataTable;
         MemberRecord saved;
         isPartner = IsPokemonMemberWithId(party, index, 0xff00);
@@ -1743,7 +1726,7 @@ s32 IsRemovableMember(Party *party, u32 index) {
     return FALSE;
 }
 
-s32 IsRemovableCharacter(Party *party, Unk02003260A *character) {
+s32 IsRemovableCharacter(Party *party, Character *character) {
     s32 memberIndex = FindMemberIndex(party, character);
     if (memberIndex != -1) {
         return IsRemovableMember(party, memberIndex);
@@ -1765,8 +1748,8 @@ s32 IsRemovableCharacter(Party *party, Unk02003260A *character) {
 void SetMemberRemovable(Party *party, s32 index, s32 removable) {
     if (party->mMembers[index].mKind == PARTY_MEMBER_POKEMON) {
         BOOL isExcluded;
-        UnkStruct_02007bc4 *character;
-        UnkStruct_02007bc4 **handle;
+        Player *character;
+        Player **handle;
         if (removable == 0) {
             isExcluded = TRUE;
         } else {
@@ -1785,7 +1768,7 @@ void SetMemberRemovable(Party *party, s32 index, s32 removable) {
     }
 }
 
-void SetCharacterRemovable(Party *party, Unk02003260A *character, s32 enabled) {
+void SetCharacterRemovable(Party *party, Character *character, s32 enabled) {
     s32 index = FindMemberIndex(party, character);
     if (index != -1) {
         SetMemberRemovable(party, index, enabled);
@@ -1871,7 +1854,7 @@ s32 InsertPokemonMember(Party *party, PokemonMemberRecord *source, u16 tag, s32 
     return index;
 }
 
-s32 AddPlayerCharacter(Party *party, Unk02003260A *character, s32 index) {
+s32 AddPlayerCharacter(Party *party, Character *character, s32 index) {
     PlayerMemberRecord entry;
     u16 zeroes[6];
     s32 i;
@@ -1880,7 +1863,8 @@ s32 AddPlayerCharacter(Party *party, Unk02003260A *character, s32 index) {
     MapSpawnMgr *spawnMgr;
     s32 kind = character->GetCharacterKind();
     if (kind != 1 && kind == 2) {
-        spawnMgr = character->mMap->mSpawnMgr;
+        Player *player = (Player *) character;
+        spawnMgr = character->mUnk_00->mSpawnMgr;
         entry.mPlayerKind = 2;
         entry.mRideKind = 0;
         __clear(zeroes, 12);
@@ -1894,8 +1878,8 @@ s32 AddPlayerCharacter(Party *party, Unk02003260A *character, s32 index) {
         entry.mIds.mUnk_00s[0] = character->GetCharacterId();
         typeId = character->GetCharacterId();
         x = -1;
-        if (typeId == x && character->mKind == 2) {
-            x = character->mUnk_55c;
+        if (typeId == x && player->mKind == 2) {
+            x = player->mUnk_55c;
         }
         entry.mIds.mUnk_00s[1] = x;
         entry.mIds.mSpawnId = FindSpawnId(spawnMgr, character);
@@ -1903,9 +1887,9 @@ s32 AddPlayerCharacter(Party *party, Unk02003260A *character, s32 index) {
         entry.mPosition.mVec.y = 0;
         entry.mPosition.mVec.z = 0;
         entry.mHeading = 0;
-        i = party->InsertPlayerMember(&entry, character->mUnk_478, index);
+        i = party->InsertPlayerMember(&entry, character->mSpawnCharacterId, index);
         SetCharacterHandle((CharacterHandle *) &party->mMembers[i].mCharacter, character);
-        ((UnkStruct_02007bc4 *) character)->vfunc_190(i);
+        character->SetMemberIndex(i);
         character->SetCharacterPartyIndex(party->mPlayerIndex);
         return i;
     }
@@ -1921,21 +1905,21 @@ void RemoveMemberAt(Party *party, u32 index) {
     party->AssignMemberIndices();
 }
 
-void RemoveMemberCharacter(Party *party, Unk02003260A *character) {
+void RemoveMemberCharacter(Party *party, Character *character) {
     u32 i;
     for (i = 0; i < party->mMemberCount; i++) {
         if (GetMemberCharacterInline(party, i) == character) {
             RemoveMemberAt(party, i);
             if (character->GetCharacterKind() == 2) {
                 character->SetCharacterPartyIndex(-1);
-                ((UnkStruct_02007bc4 *) character)->vfunc_190(0xff);
+                character->SetMemberIndex(0xff);
             }
             return;
         }
     }
 }
 
-void MoveMemberToIndex(Party *party, Unk02003260A *character, s32 targetIndex) {
+void MoveMemberToIndex(Party *party, Character *character, s32 targetIndex) {
     u32 i;
     PartyMember swapped;
     if (targetIndex < 0 && (u32) targetIndex >= party->mMemberCount) {
@@ -2075,11 +2059,11 @@ void Party::CutTrailLoops() {
         TrailPoint *slotPoint = &mTrail[slot];
         position = &slotPoint->mPosition;
         first = *position;
-        AddToVec(&middle, &first);
+        AddToVec(&middle, first);
         TrailPoint *linkPoint = &mTrail[linkSlot];
         position = &linkPoint->mPosition;
         second = *position;
-        AddToVec(&middle, &second);
+        AddToVec(&middle, second);
         middle.x >>= 1;
         middle.y >>= 1;
         middle.z >>= 1;
@@ -2232,7 +2216,7 @@ void AddTrailPoint(Party *party, Vec3 *position, s32 jumping, s32 onLadder, u8 e
         Vec3 *newestPosition = &newest->mPosition;
         delta = *newestPosition;
         newPosition = *position;
-        SubtractFromVec(&delta, &newPosition);
+        SubtractFromVec(&delta, newPosition);
         moved = VEC_Mag(&delta);
         if (moved < 0x200) {
             return;
@@ -2253,7 +2237,7 @@ void AddTrailPoint(Party *party, Vec3 *position, s32 jumping, s32 onLadder, u8 e
             } else {
                 previousDelta = *GetTrailPointPosition(previous);
                 positionCopy = *position;
-                SubtractFromVec(&previousDelta, &positionCopy);
+                SubtractFromVec(&previousDelta, positionCopy);
                 moved = VEC_Mag(&previousDelta);
                 addPoint = 0;
             }
@@ -2317,7 +2301,7 @@ void AddTrailPoint(Party *party, Vec3 *position, s32 jumping, s32 onLadder, u8 e
                             linkPosition = &candidate->mPosition;
                             linkDelta = *linkPosition;
                             currentPosition = *position;
-                            SubtractFromVec(&linkDelta, &currentPosition);
+                            SubtractFromVec(&linkDelta, currentPosition);
                             s32 gap = GetVecLengthXZ(&linkDelta);
                             if (bestLength > gap) {
                                 bestLength = gap;
@@ -2381,13 +2365,13 @@ void ResetTrail(Party *party) {
 static inline void SubtractTrailVecCopy(Vec3 *vec, const Vec3 &other) {
     Vec3 copy;
     copy = other;
-    SubtractFromVec(vec, &copy);
+    SubtractFromVec(vec, copy);
 }
 
 static inline void AddTrailVecCopy(Vec3 *vec, const Vec3 &other) {
     Vec3 copy;
     copy = other;
-    AddToVec(vec, &copy);
+    AddToVec(vec, copy);
 }
 
 static inline Vec3 *GetPartyPositionPtr(Party *party) {
@@ -2565,9 +2549,9 @@ BOOL Party::CanMemberSkipAhead(s32 member) {
                 if ((flags & TRAIL_POINT_JUMP) == 0 && (flags & TRAIL_POINT_LADDER) == 0) {
                     canSkip = 1;
                     PartyCharacterHandle *handle = &mMembers[member].mCharacter;
-                    Unk02003260A *character = IsCharacterHandleValid(handle) ? handle->mObject : 0;
+                    Character *character = IsCharacterHandleValid(handle) ? handle->mObject : 0;
                     if (character != 0) {
-                        if (character->vfunc_94(&point->mPosition, character->mUnk_3ec)) {
+                        if (character->IsPointInView(&point->mPosition, character->mViewExtent)) {
                             canSkip = 0;
                         }
                     }
@@ -2665,13 +2649,13 @@ void UpdateTrailTargets(Party *party) {
                     Vec3 *position = &point->mPosition;
                     delta = *position;
                     current = *characterPosition;
-                    SubtractFromVec(&delta, &current);
+                    SubtractFromVec(&delta, current);
                     distance = GetVecLengthXZ(&delta);
                     position = &newer->mPosition;
                     newerPosition = *position;
                     CopyVec(&delta, &newerPosition);
                     currentCopy = *characterPosition;
-                    SubtractFromVec(&delta, &currentCopy);
+                    SubtractFromVec(&delta, currentCopy);
                     s32 newerDistance = GetVecLengthXZ(&delta);
                     s32 isPokemon = member->mKind == PARTY_MEMBER_POKEMON ? one : 0;
                     flags = &point->mFlags;
@@ -2755,18 +2739,18 @@ void UpdateFollowSpacing(Party *party) {
     }
     s32 offscreenIndex = 0;
     s32 offscreenRadius = 0;
-    Unk02003260A *noCharacter = 0;
+    Character *noCharacter = 0;
     for (u32 i = 0; i < party->mMemberCount; i++) {
         if (party->mMembers[i].mKind == 1) {
-            Unk02003260A *character = IsCharacterHandleValid((u8 *) &party->mMembers[i] + 4)
-                                          ? party->mMembers[i].mCharacter.mObject
-                                          : noCharacter;
+            Character *character = IsCharacterHandleValid((u8 *) &party->mMembers[i] + 4)
+                                       ? party->mMembers[i].mCharacter.mObject
+                                       : noCharacter;
             if (character) {
-                Map *map = character->mMap;
+                Map *map = character->mUnk_00;
                 if (map) {
-                    s32 radius = character->mUnk_3ec + 8;
+                    s32 radius = character->mViewExtent + 8;
                     s32 margin = -radius;
-                    if (IsBoxInMapView(map, character->vfunc_130(), margin, margin) == 0) {
+                    if (IsBoxInMapView(map, character->vfunc_08(), margin, margin) == 0) {
                         offscreenIndex = i;
                         offscreenRadius = radius;
                     }
@@ -2800,7 +2784,7 @@ s32 AreFollowerControlsDone(Party *party) {
     Unk02015c08A v3 = (Unk02015c08A) origin.z;
     for (; i < count; i++) {
         if (party->mMembers[i].mRecalled == 0) {
-            UnkStruct_02007bc4 *o = GetMemberCharacter(party, i);
+            Player *o = GetMemberCharacter(party, i);
             if (o != 0) {
                 Vec3 w;
                 Vec3 q;
@@ -2808,11 +2792,11 @@ s32 AreFollowerControlsDone(Party *party) {
                 w.x = (s32) v1;
                 w.y = (s32) v2;
                 w.z = (s32) v3;
-                p = o->vfunc_130();
+                p = o->vfunc_08();
                 q.x = p->x;
                 q.y = p->y;
                 q.z = p->z;
-                SubtractFromVec(&w, &q);
+                SubtractFromVec(&w, q);
                 if (GetVecLengthXZ(&w) >= 0x1000) {
                     if (o->mControl == 0) {
                         return TRUE;
@@ -2831,24 +2815,19 @@ void RecallFollowers(Party *party, s32 plainOnly) {
     u32 i;
     if (plainOnly != 0) {
         for (i = 1; i < party->mMemberCount; i++) {
-            s32 r = 0;
-            u32 k = i * 0x68;
-            u8 *e = (u8 *) party + k;
-            s32 s = *(s32 *) (e + 0x24);
-            if (s == 1 && *(u16 *) (e + 0x32) == 0xff00) {
-                r = 1;
-            }
+            Unk020177fcA r = IsPokemonMemberWithId(party, i, 0xff00);
+            s32 s = party->mMembers[i].mKind;
             if (r != 0) {
                 s = 0;
-            } else if (s == 1 && *(u16 *) (e + 0x32) == 0xff02) {
+            } else if (s == PARTY_MEMBER_POKEMON && party->mMembers[i].mCharacterId == 0xff02) {
                 s = 0;
-            } else if (s == 1 && *(e + 0x89) == 0) {
+            } else if (s == PARTY_MEMBER_POKEMON && party->mMembers[i].mData.mNotRemovable == 0) {
                 s = 1;
             } else {
                 s = 0;
             }
             if (s != 0) {
-                RecallMember((PartyMember *) ((u8 *) party + 0x24 + k));
+                RecallMember(&party->mMembers[i]);
             }
         }
     } else {
@@ -2864,7 +2843,7 @@ void StartFollowerRunsToPosition(Party *party, s32 paceByDistance) {
     if (paceByDistance != 0) {
         for (i = 1; i < party->mMemberCount; i++) {
             if (party->mMembers[i].mRecalled == 0) {
-                UnkStruct_02007bc4 *memberCharacter = GetMemberCharacter(party, i);
+                Player *memberCharacter = GetMemberCharacter(party, i);
                 if (memberCharacter != 0) {
                     Vec3 w;
                     Vec3 q;
@@ -2873,11 +2852,11 @@ void StartFollowerRunsToPosition(Party *party, s32 paceByDistance) {
                     w.x = target.x;
                     w.y = target.y;
                     w.z = target.z;
-                    p = memberCharacter->vfunc_130();
+                    p = memberCharacter->vfunc_08();
                     q.x = p->x;
                     q.y = p->y;
                     q.z = p->z;
-                    SubtractFromVec(&w, &q);
+                    SubtractFromVec(&w, q);
                     w.y = 0;
                     if (GetVecLengthXZ(&w) < 0x2000) {
                         t = 0;
@@ -2891,7 +2870,7 @@ void StartFollowerRunsToPosition(Party *party, s32 paceByDistance) {
     } else {
         for (i = 1; i < party->mMemberCount; i++) {
             if (party->mMembers[i].mRecalled == 0) {
-                UnkStruct_02007bc4 *memberCharacter = GetMemberCharacter(party, i);
+                Player *memberCharacter = GetMemberCharacter(party, i);
                 if (memberCharacter != 0) {
                     SetRunControl(gCharacterMgr, memberCharacter, &target);
                 }
@@ -2904,10 +2883,10 @@ void ReturnRecalledFollowers(Party *party) {
     s32 anyReturned = 0;
     Vec3 leaderPos;
     u32 i;
-    UnkStruct_02007bc4 *leader = GetMemberCharacter(party, 0);
+    Player *leader = GetMemberCharacter(party, 0);
     Vec3 *p;
     if (leader != 0) {
-        p = leader->vfunc_130();
+        p = leader->vfunc_08();
         leaderPos.x = p->x;
         leaderPos.y = p->y;
         leaderPos.z = p->z;
@@ -3576,7 +3555,7 @@ Party *ConstructParty(Party *party) {
         ResetPartyMember(member);
         member++;
     } while (member != &party->mMembers[24]);
-    __cxa_vec_ctor((u8 *) party->mTrail, 0x40, 0x24, NopTrailPointConstructor, NopTrailPointDestructor);
+    __cxa_vec_ctor(party->mTrail, 0x40, 0x24, NopTrailPointConstructor, NopTrailPointDestructor);
     return party;
 }
 
@@ -3620,7 +3599,7 @@ GameData *GameData::Init() {
         p->mUnk_70b[k] = 0;
     }
     q = mParties;
-    __cxa_vec_ctor((u8 *) q, 1, 0x1340, (void (*)(void *)) ConstructParty, (void (*)(void *)) DestructParty);
+    __cxa_vec_ctor(q, 1, 0x1340, (void (*)(void *)) ConstructParty, (void (*)(void *)) DestructParty);
     InitParty(q, 0);
     InitTuningValues(&mUnk_7450);
     gGameData = this;
@@ -3650,14 +3629,14 @@ GameData *GameData::Init() {
 GameData *GameData::Release() {
     gGameData = NULL;
     ::operator delete(mGlobalFile);
-    __cxa_vec_cleanup((u8 *) mParties, 1, 0x1340, (void (*)(void *)) DestructParty);
+    __cxa_vec_cleanup(mParties, 1, 0x1340, (void (*)(void *)) DestructParty);
     return this;
 }
 
 void NopTrailPointDestructor(void *a) {}
 
 Party *DestructParty(Party *party) {
-    __cxa_vec_cleanup((u8 *) party->mTrail, 0x40, 0x24, NopTrailPointDestructor);
+    __cxa_vec_cleanup(party->mTrail, 0x40, 0x24, NopTrailPointDestructor);
     return party;
 }
 

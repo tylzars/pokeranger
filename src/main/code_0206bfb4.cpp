@@ -47,7 +47,7 @@ enum Unk0206c838A { Unk0206c838A_0 };
 void DrawEffect(EffectControl *effect, s32 tint) {
     CharacterHandle ownerRef;
     CharacterHandle *ownerRefPtr;
-    Unk02003260A *owner;
+    Character *owner;
     s32 alpha;
     s32 depth;
     s32 ownerNumber;
@@ -67,34 +67,34 @@ void DrawEffect(EffectControl *effect, s32 tint) {
         return;
     }
     ownerRefPtr = &ownerRef;
-    ownerRef.mCharacter = (Unk02003260A *) effect->mOwner;
+    ownerRef.mCharacter = (Character *) effect->mOwner;
     ownerRef.mSerial = effect->mOwnerSerial;
     owner = IsCharacterHandleValid(ownerRefPtr) != 0 ? ownerRefPtr->mCharacter : 0;
     if (owner != 0) {
         if ((u32) (owner->GetCharacterKind() - 3) <= 1) {
             ownerNumber = owner->GetCharacterId();
             if (ownerNumber == 30 || ownerNumber == 31 || ownerNumber == 178) {
-                if (effect->mEffectId == 101 && (owner->mUnk_8c & 0x200) != 0) {
+                if (effect->mEffectId == 101 && (owner->mDrawFlags & 0x200) != 0) {
                     return;
                 }
             }
             if (ownerNumber == 58) {
-                if (effect->mEffectId == 100 && (owner->mUnk_8c & 0x200) != 0) {
+                if (effect->mEffectId == 100 && (owner->mDrawFlags & 0x200) != 0) {
                     return;
                 }
             }
             if (ownerNumber == 59) {
-                if (effect->mEffectId == 0x176 && (owner->mUnk_8c & 0x200) != 0) {
+                if (effect->mEffectId == 0x176 && (owner->mDrawFlags & 0x200) != 0) {
                     return;
                 }
             }
             if (ownerNumber == 124) {
-                if (effect->mEffectId == 0x13f && (owner->mUnk_8c & 0x200) != 0) {
+                if (effect->mEffectId == 0x13f && (owner->mDrawFlags & 0x200) != 0) {
                     return;
                 }
             }
             if (ownerNumber == 125) {
-                if (effect->mEffectId == 0x179 && (owner->mUnk_8c & 0x200) != 0) {
+                if (effect->mEffectId == 0x179 && (owner->mDrawFlags & 0x200) != 0) {
                     return;
                 }
             }
@@ -113,9 +113,9 @@ void DrawEffect(EffectControl *effect, s32 tint) {
     blue = ((tint & 0x7c00) >> 10) * ((color & 0x7c00) >> 10);
     green = GetDivideQuotient();
     blue = FX_DivS32(blue, 31);
-    SetBillboardColor(effect, red | (green << 5) | (blue << 10));
-    SetZSortPolygonAttr(effect, 0, 0, 3, 0, (u8) alpha, 0);
-    DrawOrAddZSort(effect, depth, 3);
+    SetBillboardColor(*effect, red | (green << 5) | (blue << 10));
+    SetZSortPolygonAttr(*effect, 0, 0, 3, 0, (u8) alpha, 0);
+    DrawOrAddZSort(*effect, depth, 3);
 }
 
 void AdvanceEffectAtPlayRate(EffectControl *effect) {
@@ -329,8 +329,8 @@ void SetEffectAnimByOwnerAnim(EffectControl *effect, s32 ownerAnimIndex, s32 dir
     }
 }
 
-void ConstructEffectEmitter(Unk0206e77c *emitter) {
-    emitter->mOwner = 0;
+Unk0206e77c::Unk0206e77c() {
+    mOwner = 0;
 }
 
 EffectMgr::EffectMgr(s32 effectCount, s32 emitterCount, s32 fileCacheSize, HitAreaPool *hitAreas)
@@ -341,7 +341,7 @@ EffectMgr::EffectMgr(s32 effectCount, s32 emitterCount, s32 fileCacheSize, HitAr
     for (i = 0; i < mEffectCount; i++) {
         new EffectControl(this);
     }
-    mEmitters = (Unk0206e77c *) __cxa_vec_new(mEmitterCount, 0x60, 0, (void (*)(void *)) ConstructEffectEmitter, 0);
+    mEmitters = new Unk0206e77c[mEmitterCount];
     for (j = 0; j < mEmitterCount; j++) {
         mEmitters[j].mEffectId = 0;
     }

@@ -1,3 +1,4 @@
+#include "main/code_020346f0.h"
 #include "main/code_020a604c.h"
 #include "main/code_020a5c54.h"
 #include "main/code_020a6d18.h"
@@ -149,7 +150,7 @@ BOOL IsTrialQuitAllowed(Trial *trial) {
     if (trial->mMap == NULL) {
         return FALSE;
     }
-    if (trial->mMap->func_v78() == 0) {
+    if (trial->mMap->IsCapturePlaying() == 0) {
         return FALSE;
     }
     if (trial->mMapActionRunning != 0) {
@@ -180,8 +181,8 @@ BOOL UpdateTrialStart(Trial *trial) {
     if (trial->mStartPending != 0) {
         if (trial->mStartEffect != 0) {
             func_020707c8(data_020f4724);
-            trial->mMap->func_v52(1);
-            trial->mMap->func_v54(1);
+            trial->mMap->SetMapIcon19Locked(1);
+            trial->mMap->SetMapIcon18Locked(1);
             gModeMgr->vfunc_92(trial->mStartEffect, trial->mStartEffectArg);
             trial->mStartEffectRunning = TRUE;
             trial->mStartTimer = 10;
@@ -205,7 +206,7 @@ BOOL UpdateTrialStart(Trial *trial) {
     }
     if (started != 0 && trial->mHasMap != 0) {
         if (trial->mUseTimer != 0) {
-            trial->mMap->func_v26(1);
+            trial->mMap->SetTimerEnabled(1);
         }
         if (trial->mStarted == 0) {
             if (trial->mUseHp != 0) {
@@ -214,7 +215,7 @@ BOOL UpdateTrialStart(Trial *trial) {
             gModeMgr->vfunc_42(trial->mPlayerIndex);
             trial->mStarted = TRUE;
         }
-        trial->mMap->func_v33();
+        trial->mMap->StartCapture();
     }
     if (trial->mStartEffectRunning != 0 || trial->mStartTimer != 0) {
         return TRUE;
@@ -231,17 +232,17 @@ s32 GetTrialTime(Trial *trial) {
         return 0;
     }
     if (trial->mHasMap != 0) {
-        return trial->mMap->func_v29();
+        return trial->mMap->GetClockFrames();
     }
     return 0;
 }
 
 s32 func_020a6954(Trial *trial, Pokemon *b) {
-    return trial->mMap->func_v21(b);
+    return trial->mMap->PickPokemon(b);
 }
 
-s32 func_020a693c(Trial *trial) {
-    return trial->mMap->func_v22();
+void func_020a693c(Trial *trial) {
+    trial->mMap->RequestLineupToggle();
 }
 
 void StartTrialSuccess(Trial *trial) {
@@ -259,7 +260,7 @@ void StartTrialSuccess(Trial *trial) {
         trial->mEndEffectTimer = 30;
         trial->mEndTimer = 30;
     }
-    trial->mMap->func_v79();
+    trial->mMap->RemoveMapLineCharacters();
     gInputMgr->mInput.mKeysDisabled = 1;
     gInputMgr->mCaptureLineInput.mKeysDisabled = 1;
 }
@@ -279,7 +280,7 @@ void StartTrialFailure(Trial *trial) {
         trial->mEndTimer = 30;
     }
     if (GetMetConditionKind(trial) == MET_HP) {
-        trial->mMap->func_v44();
+        trial->mMap->StartSlowMotion();
     }
 }
 
@@ -311,7 +312,7 @@ u8 UpdateQuitPrompt(Trial *trial) {
                 trial->mQuitState = QUIT_STATE_NONE;
                 break;
             }
-            trial->mMap->func_v79();
+            trial->mMap->RemoveMapLineCharacters();
             result = QUIT_PROMPT_OPENING;
             gInputMgr->mCaptureLineInput.mKeysDisabled = TRUE;
             trial->mQuitStateFrames = 0;
@@ -422,7 +423,7 @@ s32 UpdateTrial(Trial *trial) {
     }
     if (prompting == 0) {
         if (UpdateTrialConditions(trial) != 0 && ApplyTrialConditions(trial) != 0 && trial->mHasMap != 0) {
-            trial->mMap->func_v35();
+            trial->mMap->StopCapture();
         }
         if (trial->mEndDone == 0 && trial->mEnding == 0) {
             if (trial->mSucceeded != 0) {
@@ -489,9 +490,9 @@ void DrawTrialArrow(Trial *trial) {
     if (trial->mMap != NULL) {
         MapCamera *camera = gMapMgr->mMainCamera;
         if (camera != NULL) {
-            if (camera->SetupMapView((Map *) trial->mMap) != 0) {
+            if (camera->SetupMapView(trial->mMap) != 0) {
                 Vec3 *position = trial->mArrow.vfunc_08();
-                DrawOrAddZSort(&trial->mArrow, position->z, 3);
+                DrawOrAddZSort(trial->mArrow, position->z, 3);
                 camera->ReleaseMapView();
             }
         }
@@ -500,18 +501,18 @@ void DrawTrialArrow(Trial *trial) {
 
 // Records and deletes every character that is no longer active, except kind 3.
 void RemoveInactiveCharacters(Trial *trial) {
-    Unk02003260A *character = *trial->mMap->func_v10();
-    Unk02003260A *next;
+    Pokemon *character = trial->mMap->GetPokemonList()->mFirst;
+    Pokemon *next;
     while (character != NULL) {
-        next = (Unk02003260A *) character->mUnk_490;
-        if ((character->mCharacterFlags & 0x10) == 0 && character->mUnk_4a0 != 3) {
-            if (character->vfunc_90() != 0) {
+        next = character->mNext;
+        if ((character->mCharacterFlags & 0x10) == 0 && character->mKind != 3) {
+            if (character->IsCaptured() != 0) {
                 AddRemovedRecord(trial, character, TRUE);
                 trial->mUnk_36c++;
                 trial->mUnk_308++;
                 trial->mUnk_370++;
-                if (trial->mKeepsBestResults != 0 && character->vfunc_44() == 7) {
-                    s32 points = character->mLandingPos.y - 1;
+                if (trial->mKeepsBestResults != 0 && character->GetWazaKind() == 7) {
+                    s32 points = character->mExtraLoopCount - 1;
                     if (points > 0) {
                         if (points > 10) {
                             points = 10;
@@ -523,12 +524,10 @@ void RemoveInactiveCharacters(Trial *trial) {
                 AddRemovedRecord(trial, character, FALSE);
             }
             if (trial->mKeepsStats != 0) {
-                AddStat(gPlayStats, 0x11000006, character->mUnk_71c);
+                AddStat(gPlayStats, 0x11000006, character->mTotalLoopCount);
             }
-            trial->mMap->func_v81(character);
-            if (character != NULL) {
-                character->vfunc_04();
-            }
+            trial->mMap->RecordCapture(character);
+            delete character;
         }
         character = next;
     }
@@ -543,9 +542,9 @@ void ClearRemovedRecords(Trial *trial) {
     }
 }
 
-void AddRemovedRecord(Trial *trial, Unk02003260A *character, u8 flag) {
+void AddRemovedRecord(Trial *trial, Pokemon *character, u8 flag) {
     trial->mRemovedRecords[trial->mRemovedIndex].mUnk_00 = character->GetCharacterId();
-    trial->mRemovedRecords[trial->mRemovedIndex].mSpeciesNo = character->vfunc_1c();
+    trial->mRemovedRecords[trial->mRemovedIndex].mSpeciesNo = character->GetNoInKind();
     trial->mRemovedRecords[trial->mRemovedIndex].mUnk_08 = flag;
     trial->mRemovedIndex++;
     if (trial->mRemovedIndex == 32) {
@@ -576,17 +575,17 @@ void UpdateHpRecovery(Trial *trial) {
     if (changed != 0) {
         if (trial->mPendingHp > 0) {
             if (trial->mHpEffectOn == 0) {
-                SetHpGaugeEffectVisible(OFFSET_PTR(InfoHpGauge, data_020f4724, 0xb4), 1);
+                SetHpGaugeEffectVisible(&data_020f4724->mUnk_0b4, 1);
                 trial->mHpEffectOn = TRUE;
             }
         } else if (trial->mHpEffectOn != 0) {
-            SetHpGaugeEffectVisible(OFFSET_PTR(InfoHpGauge, data_020f4724, 0xb4), 0);
+            SetHpGaugeEffectVisible(&data_020f4724->mUnk_0b4, 0);
             trial->mHpEffectOn = FALSE;
         }
     }
 }
 
-UnkStruct_0204774c *GetTrialMap(Trial *trial) {
+Map *GetTrialMap(Trial *trial) {
     return trial->mMap;
 }
 

@@ -17,6 +17,8 @@ struct CharsVramRef {
 };
 
 struct ObjCharsVramMgr {
+    ObjCharsVramMgr(u32 vramSize);
+
     /* 0x0000 */ BlockHeap mVramHeap;
     /* 0x0010 */ BlockHeap mNodeHeap;
     /* 0x0020 */ HeapBlock mNodes[CHARS_VRAM_BLOCK_COUNT];
@@ -25,7 +27,5 @@ struct ObjCharsVramMgr {
 
 void FreeCharsVramBlock(ObjCharsVramMgr *mgr, HeapBlock **block);
 CharsVramRef *AllocCharsVram(ObjCharsVramMgr *mgr, u32 size, u32 alignment);
-
-ObjCharsVramMgr *InitObjCharsVramMgr(ObjCharsVramMgr *mgr, u32 vramSize);
 
 CharsVramRef *FreeCharsVramRef(CharsVramRef *ref);

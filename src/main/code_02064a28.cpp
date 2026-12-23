@@ -16,37 +16,37 @@
 
 GlobalCollisionList *gCollisionListPointer;
 
-void RefreshCollisionShape(CollCommon *object) {
+void RefreshCollisionShape(CollCommon &object) {
     BOOL changed;
     s32 value;
     Vec3 *vector;
-    if ((object->mFlags & COLLISION_FLAG_REFRESHED) != 0) {
+    if ((object.mFlags & COLLISION_FLAG_REFRESHED) != 0) {
         return;
     }
-    vector = object->GetShapePosition();
-    object->mShape.mPos.x = vector->x;
-    object->mShape.mPos.y = vector->y;
-    object->mShape.mPos.z = vector->z;
-    vector = object->GetShapeVelocity();
-    object->mShape.mVelocity.x = vector->x;
-    object->mShape.mVelocity.y = vector->y;
-    object->mShape.mVelocity.z = vector->z;
+    vector = object.GetShapePosition();
+    object.mShape.mPos.x = vector->x;
+    object.mShape.mPos.y = vector->y;
+    object.mShape.mPos.z = vector->z;
+    vector = object.GetShapeVelocity();
+    object.mShape.mVelocity.x = vector->x;
+    object.mShape.mVelocity.y = vector->y;
+    object.mShape.mVelocity.z = vector->z;
     changed = FALSE;
-    value = object->GetShapeExtent();
-    if (value != object->mShape.mExtent) {
-        object->mShape.mExtent = value;
+    value = object.GetShapeExtent();
+    if (value != object.mShape.mExtent) {
+        object.mShape.mExtent = value;
         changed = TRUE;
     }
-    value = object->vfunc_7();
-    if (value != object->mShape.mScale) {
+    value = object.vfunc_7();
+    if (value != object.mShape.mScale) {
         changed = TRUE;
-        object->mShape.mScale = value;
+        object.mShape.mScale = value;
     }
     if (changed != 0) {
-        object->mShape.mScaledExtent = MUL_FIXED12_ROUNDED(object->mShape.mScale, object->mShape.mExtent);
-        object->mShape.mScaledHoleExtent = MUL_FIXED12_ROUNDED(object->mShape.mScale, object->mShape.mHoleExtent);
+        object.mShape.mScaledExtent = MUL_FIXED12_ROUNDED(object.mShape.mScale, object.mShape.mExtent);
+        object.mShape.mScaledHoleExtent = MUL_FIXED12_ROUNDED(object.mShape.mScale, object.mShape.mHoleExtent);
     }
-    object->mFlags |= COLLISION_FLAG_REFRESHED;
+    object.mFlags |= COLLISION_FLAG_REFRESHED;
 }
 
 void CollideWithFollowing(CollCommon *object) {
@@ -95,24 +95,24 @@ void CollideWithFollowing(CollCommon *object) {
     }
 }
 
-s32 PushOutOfCharacters(CollCommon *object, Vec3 *newPosition, Vec3 *pushedPosition) {
+s32 PushOutOfCharacters(CollCommon &object, Vec3 *newPosition, Vec3 *pushedPosition) {
     s32 pushX[2];
     s32 pushZ[2];
     s32 i;
     CollCommon *other;
-    if ((object->mFlags & COLLISION_FLAG_ENABLED) == 0) {
+    if ((object.mFlags & COLLISION_FLAG_ENABLED) == 0) {
         return FALSE;
     }
-    if ((object->mFlags & COLLISION_FLAG_SOLID) == 0) {
+    if ((object.mFlags & COLLISION_FLAG_SOLID) == 0) {
         return FALSE;
     }
-    Vec3 savedPosition = object->mShape.mPos;
+    Vec3 savedPosition = object.mShape.mPos;
     i = 0;
-    object->mShape.mPos = *newPosition;
+    object.mShape.mPos = *newPosition;
     for (other = gCollisionListPointer->mHead; other != NULL; other = other->mNext) {
         Pokemon *owner;
         s32 distance;
-        if (other == object) {
+        if (other == &object) {
             continue;
         }
         if ((other->mFlags & COLLISION_FLAG_ENABLED) == 0) {
@@ -143,7 +143,7 @@ s32 PushOutOfCharacters(CollCommon *object, Vec3 *newPosition, Vec3 *pushedPosit
             }
         }
         Vec3 ownerPosition = *owner->vfunc_08();
-        Vec3 ownerPrevPosition = owner->mUnk_390;
+        Vec3 ownerPrevPosition = owner->mPrevPos;
         Vec3 toNew;
         Vec3 otherPosition;
         if (ownerPosition.x - ownerPrevPosition.x != 0) {
@@ -152,20 +152,20 @@ s32 PushOutOfCharacters(CollCommon *object, Vec3 *newPosition, Vec3 *pushedPosit
         if (ownerPosition.z - ownerPrevPosition.z != 0) {
             continue;
         }
-        if (IsOverlappingFlat(&object->mShape, &other->mShape) == 0) {
+        if (IsOverlappingFlat(&object.mShape, &other->mShape) == 0) {
             continue;
         }
         toNew = *newPosition;
         Vec3 *otherShapePosition = &other->mShape.mPos;
         otherPosition = *otherShapePosition;
-        SubtractFromVec(&toNew, &otherPosition);
+        SubtractFromVec(&toNew, otherPosition);
         toNew.y = 0;
         distance = GetVecLengthXZ(&toNew);
         if (distance <= 0) {
             continue;
         }
         NormalizeVecXZ(&toNew);
-        distance = object->mShape.mScaledExtent + other->mShape.mScaledExtent - distance;
+        distance = object.mShape.mScaledExtent + other->mShape.mScaledExtent - distance;
         pushX[i] = toNew.x * distance >> 12;
         pushZ[i] = toNew.z * distance >> 12;
         i++;
@@ -173,7 +173,7 @@ s32 PushOutOfCharacters(CollCommon *object, Vec3 *newPosition, Vec3 *pushedPosit
             break;
         }
     }
-    object->mShape.mPos = savedPosition;
+    object.mShape.mPos = savedPosition;
     if (i == 1) {
         pushedPosition->x = newPosition->x + pushX[0];
         pushedPosition->y = newPosition->y;

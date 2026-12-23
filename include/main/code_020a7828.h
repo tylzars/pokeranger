@@ -7,12 +7,13 @@
 #include "main/code_020b7ac8.h"
 
 struct Yakumono;
+class Map;
 
-struct Unk02003260A;
+class Character;
 struct TrialGroup;
 class Pokemon;
 
-struct TrialMapParams;
+struct MapCreateParams;
 
 struct TrialCommand {
     /* 00 */ u16 mKind;
@@ -30,140 +31,6 @@ struct TrialSpawnPick {
     /* 00 */ s32 mSpecies;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
-};
-
-struct TrialSpawnEntry {
-    /* 00 */ s32 mSpecies;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mPosX;
-    /* 0c */ s32 mPosY;
-    /* 10 */ s32 mPosZ;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u16 mUnk_18;
-    /* 1a */ u16 mUnk_1a;
-    /* 1c */ u8 mUnk_1c;
-    /* 1d */ u8 pad_1d[0x3];
-};
-
-struct TrialSecondSpawn {
-    /* 0 */ s32 mSpecies;
-    /* 4 */ u8 mIsPartner;
-    /* 5 */ u8 pad_5;
-    /* 6 */ s16 mUnk_06;
-};
-
-struct TrialMapParams {
-    /* 000 */ s32 mUnk_000;
-    /* 004 */ s32 mUnk_004;
-    /* 008 */ s32 mUnk_008;
-    /* 00c */ u8 mUnk_00c[4];
-    /* 010 */ u8 pad_010[0x4];
-    /* 014 */ u16 mUnk_014;
-    /* 016 */ u8 pad_016[0x2];
-    /* 018 */ s32 mUnk_018;
-    /* 01c */ s32 mTime;
-    /* 020 */ u8 mUnk_020[14];
-    /* 02e */ u16 mSpawnCount;
-    /* 030 */ u16 mSecondSpawnCount;
-    /* 032 */ u8 pad_032[0x2];
-    /* 034 */ TrialSpawnEntry mSpawns[8];
-    /* 134 */ TrialSecondSpawn mSecondSpawns[32];
-};
-
-class UnkStruct_0204774c {
-public:
-    virtual void func_v0();
-    virtual void func_v1();
-    virtual void func_v2();
-    virtual void func_v3();
-    virtual void func_v4();
-    virtual void func_v5();
-    virtual void func_v6();
-    virtual void func_v7();
-    virtual void func_v8();
-    virtual void func_v9();
-    virtual Unk02003260A **func_v10();
-    virtual void func_v11();
-    virtual void func_v12();
-    virtual void func_v13();
-    virtual void func_v14();
-    virtual void func_v15();
-    virtual void func_v16();
-    virtual void func_v17();
-    virtual void func_v18();
-    virtual void func_v19(s32 a);
-    virtual void func_v20();
-    virtual s32 func_v21(Pokemon *a);
-    virtual s32 func_v22();
-    virtual void func_v23();
-    virtual void func_v24();
-    virtual void func_v25();
-    virtual void func_v26(s32 a);
-    virtual void func_v27(s32 a);
-    virtual void func_v28();
-    virtual s32 func_v29();
-    virtual void func_v30();
-    virtual void func_v31(s32 a);
-    virtual void func_v32();
-    virtual void func_v33();
-    virtual void func_v34();
-    virtual void func_v35();
-    virtual void func_v36();
-    virtual void func_v37();
-    virtual void func_v38();
-    virtual void func_v39();
-    virtual s32 func_v40();
-    virtual s32 func_v41();
-    virtual void func_v42();
-    virtual void func_v43(TrialMapParams *a);
-    virtual void func_v44();
-    virtual void func_v45(s32 a);
-    virtual void func_v46(s32 a);
-    virtual void func_v47(s32 a);
-    virtual void func_v48();
-    virtual void func_v49(s32 a);
-    virtual void func_v50();
-    virtual void func_v51();
-    virtual void func_v52(s32 a);
-    virtual void func_v53();
-    virtual void func_v54(s32 a);
-    virtual void func_v55();
-    virtual void func_v56();
-    virtual void func_v57();
-    virtual void func_v58();
-    virtual void func_v59();
-    virtual void func_v60();
-    virtual void func_v61();
-    virtual void func_v62();
-    virtual void func_v63();
-    virtual void func_v64();
-    virtual void func_v65();
-    virtual s32 func_v66();
-    virtual void func_v67(s32 a);
-    virtual s32 func_v68();
-    virtual u64 func_v69();
-    virtual void func_v70();
-    virtual void func_v71();
-    virtual void func_v72(s32 a);
-    virtual void func_v73();
-    virtual void func_v74();
-    virtual void func_v75();
-    virtual void func_v76(s32 a);
-    virtual s32 func_v77();
-    virtual s32 func_v78();
-    virtual void func_v79();
-    virtual void func_v80();
-    virtual void func_v81(Unk02003260A *a);
-
-    /* 0004 */ u8 pad_0004[0x199c];
-    /* 19a0 */ Yakumono *mUnk_19a0;
-    /* 19a4 */ u8 pad_19a4[0x48];
-    /* 19ec */ Vec3 mUnk_19ec;
-    /* 19f8 */ u8 pad_19f8[0x24];
-    /* 1a1c */ s32 mUnk_1a1c;
-    /* 1a20 */ u16 mUnk_1a20;
-    /* 1a22 */ u8 mUnk_1a22[0xf];
-    /* 1a31 */ u8 mUnk_1a31;
 };
 
 struct TrialCharacter {
@@ -251,7 +118,7 @@ struct Trial {
     /* 30e */ s16 mEndEffectTimer;
     /* 310 */ s32 mEndEffect;
     /* 314 */ s32 mScore;
-    /* 318 */ UnkStruct_0204774c *mMap;
+    /* 318 */ Map *mMap;
     /* 31c */ u8 pad_31c[0x8];
     /* 324 */ u16 mStartEffectArg;
     /* 326 */ u16 mStartEffectRunning;

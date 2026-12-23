@@ -12,6 +12,7 @@
 #include "main/code_020b44a0.h"
 #include "main/code_020147d4.h"
 #include "main/code_020148d4.h"
+#include "main/code_02059db8.h"
 
 #pragma thumb on
 
@@ -172,7 +173,7 @@ s32 LoadMissionFile(MissionData *missionData) {
                 } else if (fitsStride50 && fitsStride5c) {
                     format = 3;
                     for (i = 0; i < listCount; i++) {
-                        if (((Unk0201b174B *) list)[i].mX == 0 || ((Unk0201b174B *) list)[i].mZ == 0) {
+                        if (((CharacterSpawn *) list)[i].mX == 0 || ((CharacterSpawn *) list)[i].mZ == 0) {
                             format = 1;
                             break;
                         }
@@ -180,7 +181,7 @@ s32 LoadMissionFile(MissionData *missionData) {
                 } else if (fitsStride54 && fitsStride5c) {
                     format = 3;
                     for (i = 0; i < listCount; i++) {
-                        if (((Unk0201b174B *) list)[i].mX == 0 || ((Unk0201b174B *) list)[i].mZ == 0) {
+                        if (((CharacterSpawn *) list)[i].mX == 0 || ((CharacterSpawn *) list)[i].mZ == 0) {
                             format = 2;
                             break;
                         }
@@ -190,9 +191,9 @@ s32 LoadMissionFile(MissionData *missionData) {
             if (format == 0) {
                 zero0 = 0;
                 count0 = (u32) listBytes / 0x50;
-                missionData->mConvertedNpcList = (Unk0201b174B *) AllocBlock(count0 * 0x5c);
+                missionData->mConvertedNpcList = (CharacterSpawn *) AllocBlock(count0 * 0x5c);
                 {
-                    Unk0201b174B *w = missionData->mConvertedNpcList;
+                    CharacterSpawn *w = missionData->mConvertedNpcList;
                     CharacterSpawnFormat0 *x = (CharacterSpawnFormat0 *) list;
                     s32 i;
                     for (i = 0; i < count0; i++, w++, x++) {
@@ -204,16 +205,16 @@ s32 LoadMissionFile(MissionData *missionData) {
                         w->mMapId = x->mMapId;
                         w->mX = x->mX;
                         w->mZ = x->mZ;
-                        w->mDirectionDegrees = x->mDirectionDegrees;
+                        w->mHeadingDegrees = x->mDirectionDegrees;
                         w->mFlags = zero0;
                         w->mTalkMessageId = x->mTalkMessageId;
                         w->mAltTalkMessageId = zero0;
                         w->mTalkScriptId = zero0;
                         w->mScriptId = x->mScriptId;
                         for (j1 = zero0; j1 < 4; j1++) {
-                            w->mConditionWords[j1][0] = x->mConditionWords[j1][0];
-                            w->mConditionWords[j1][1] = x->mConditionWords[j1][1];
-                            w->mConditionWords[j1][2] = x->mConditionWords[j1][2];
+                            (&w->mFirstCondition)[j1].mVariableId = x->mConditionWords[j1][0];
+                            (&w->mFirstCondition)[j1].mOperator = x->mConditionWords[j1][1];
+                            (&w->mFirstCondition)[j1].mValue = x->mConditionWords[j1][2];
                         }
                     }
                 }
@@ -222,9 +223,9 @@ s32 LoadMissionFile(MissionData *missionData) {
             } else if (format == 1) {
                 zero1 = 0;
                 count1 = (u32) listBytes / 0x50;
-                missionData->mConvertedNpcList = (Unk0201b174B *) AllocBlock(count1 * 0x5c);
+                missionData->mConvertedNpcList = (CharacterSpawn *) AllocBlock(count1 * 0x5c);
                 {
-                    Unk0201b174B *w = missionData->mConvertedNpcList;
+                    CharacterSpawn *w = missionData->mConvertedNpcList;
                     CharacterSpawnFormat1 *x = (CharacterSpawnFormat1 *) list;
                     s32 i;
                     s32 j2;
@@ -237,16 +238,16 @@ s32 LoadMissionFile(MissionData *missionData) {
                         w->mMapId = x->mMapId;
                         w->mX = x->mX;
                         w->mZ = x->mZ;
-                        w->mDirectionDegrees = x->mDirectionDegrees;
+                        w->mHeadingDegrees = x->mDirectionDegrees;
                         w->mFlags = x->mFlags;
                         w->mTalkMessageId = x->mTalkMessageId;
                         w->mAltTalkMessageId = zero1;
                         w->mTalkScriptId = x->mTalkScriptId;
                         w->mScriptId = x->mScriptId;
                         for (j2 = zero1; j2 < 4; j2++) {
-                            w->mConditionWords[j2][0] = x->mConditionWords[j2][0];
-                            w->mConditionWords[j2][1] = x->mConditionWords[j2][1];
-                            w->mConditionWords[j2][2] = x->mConditionWords[j2][2];
+                            (&w->mFirstCondition)[j2].mVariableId = x->mConditionWords[j2][0];
+                            (&w->mFirstCondition)[j2].mOperator = x->mConditionWords[j2][1];
+                            (&w->mFirstCondition)[j2].mValue = x->mConditionWords[j2][2];
                         }
                     }
                 }
@@ -255,9 +256,9 @@ s32 LoadMissionFile(MissionData *missionData) {
             } else if (format == 2) {
                 zero2 = 0;
                 count2 = (u32) listBytes / 0x54;
-                missionData->mConvertedNpcList = (Unk0201b174B *) AllocBlock(count2 * 0x5c);
+                missionData->mConvertedNpcList = (CharacterSpawn *) AllocBlock(count2 * 0x5c);
                 {
-                    Unk0201b174B *w = missionData->mConvertedNpcList;
+                    CharacterSpawn *w = missionData->mConvertedNpcList;
                     CharacterSpawnFormat2 *x = (CharacterSpawnFormat2 *) list;
                     s32 i;
                     for (i = 0; i < count2; i++, w++, x++) {
@@ -270,7 +271,7 @@ s32 LoadMissionFile(MissionData *missionData) {
                         w->mMapId = x->mMapId;
                         w->mX = x->mX;
                         w->mZ = x->mZ;
-                        w->mDirectionDegrees = x->mDirectionDegrees;
+                        w->mHeadingDegrees = x->mDirectionDegrees;
                         w->mFlags = x->mFlags;
                         w->mTalkMessageId = x->mTalkMessageId;
                         w->mAltTalkMessageId = x->mAltTalkMessageId;
@@ -279,9 +280,9 @@ s32 LoadMissionFile(MissionData *missionData) {
                         w->mTalkScriptId = x->mTalkScriptId;
                         w->mScriptId = x->mScriptId;
                         for (j3 = zero2; j3 < 4; j3++) {
-                            w->mConditionWords[j3][0] = x->mConditionWords[j3][0];
-                            w->mConditionWords[j3][1] = x->mConditionWords[j3][1];
-                            w->mConditionWords[j3][2] = x->mConditionWords[j3][2];
+                            (&w->mFirstCondition)[j3].mVariableId = x->mConditionWords[j3][0];
+                            (&w->mFirstCondition)[j3].mOperator = x->mConditionWords[j3][1];
+                            (&w->mFirstCondition)[j3].mValue = x->mConditionWords[j3][2];
                         }
                     }
                 }
@@ -302,7 +303,7 @@ s32 LoadMissionFile(MissionData *missionData) {
         missionData->mYakuMessages = FindDataFileEntry(&dataFile, "yakumsg");
         listEnd = FindDataFileEntry(&dataFile, "yakumsgend");
         missionData->mYakuMessageCount = listEnd != 0 ? (listEnd - missionData->mYakuMessages) / 0x40 : 0;
-        missionData->mLoadedData = &missionData->mMissionInfo;
+        missionData->mLoadedData = (Unk020f18b4B *) &missionData->mMissionInfo;
     }
     return result;
 }

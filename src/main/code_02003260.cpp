@@ -23,7 +23,7 @@ const OutlineColorPulse data_020dc6ac[5] = {
     {0x7fff, 0x001f, 60}, {0x7fff, 0x7fe0, 60}, {0x7fff, 0x027f, 30}, {0x7fff, 0x03e0, 60}, {0x280a, 0x7fff, 30},
 };
 
-s32 IsCharacterShownOnMap(Unk02003260A *character) {
+s32 IsCharacterShownOnMap(Character *character) {
     if (gMissionState != NULL) {
         if (GetVariable(gMissionState, 0x1000d6) == 1) {
             return 0;
@@ -37,7 +37,7 @@ s32 IsCharacterShownOnMap(Unk02003260A *character) {
 
 s32 Character::GetMapIconKind() {
     u32 f;
-    if (IsCharacterShownOnMap((Unk02003260A *) this) != 0) {
+    if (IsCharacterShownOnMap(this) != 0) {
         if ((mCharacterFlags & 0x400000) != 0) {
             return 7;
         }
@@ -75,7 +75,7 @@ s32 Character::GetMapIconKind() {
     return 0;
 }
 
-void func_02003d4c(Unk02003260A *character, s32 paused) {
+void func_02003d4c(Character *character, s32 paused) {
     if (paused != 0) {
         character->mCharacterFlags &= ~0x400;
     } else {
@@ -83,11 +83,11 @@ void func_02003d4c(Unk02003260A *character, s32 paused) {
     }
 }
 
-s32 func_02003d04(Unk02003260A *character, u32 b, s32 force) {
+s32 func_02003d04(Character *character, u32 b, s32 force) {
     if ((character->mCharacterFlags & 0x800) != 0 || force != 0) {
-        SetAnim(character->mAnim, character->mData, b);
-        character->mUnk_3f4 = b;
-        character->mUnk_3f0 = 1;
+        SetAnim(&character->mAnim, character->mData, b);
+        character->mFacing = b;
+        character->mAnimWritten = 1;
     }
     return 1;
 }
@@ -96,24 +96,24 @@ s32 Control::GetScriptControlId() {
     return 0;
 }
 
-s32 GetCharacterControlScriptId(Unk02003260A *character) {
-    if (character->mUnk_468 != NULL) {
-        return character->mUnk_468->GetScriptControlId();
+s32 GetCharacterControlScriptId(Character *character) {
+    if (character->mScriptControl != NULL) {
+        return character->mScriptControl->GetScriptControlId();
     }
     return 0;
 }
 
-Unk02003260A *DeleteCharacterClear(Unk02003260A *character) {
+Character *DeleteCharacterClear(Character *character) {
     *(const void **) character = data_020e45c4;
-    character->mUnk_08 = (u32) data_020e4768;
-    character->mCollCommon = (u32) data_020e4780;
-    character->mUnk_344 = (u32) data_020e47a8;
+    *(const void **) &(Billboard &) *character = data_020e4768;
+    *(const void **) &(CollCommon &) *character = data_020e4780;
+    *(const void **) &(TPTarget &) *character = data_020e47a8;
     func_0200568c(character);
     return character;
 }
 
-void ConstructCharacterHandle(u32 *handle) {
-    *handle = 0;
+Unk02003ca0::Unk02003ca0() {
+    mCharacter = 0;
 }
 
 void DeleteControlClear(Unk02003260B *control) {
@@ -122,38 +122,29 @@ void DeleteControlClear(Unk02003260B *control) {
     control->mInUse = 0;
 }
 
-CharacterMgr::CharacterMgr(u32 b) {
+CharacterMgr::CharacterMgr(u32 b) : mCharacterCount(b), mUsedHead(0), mFreeHead(0), mUnk_24(0), mUnk_28(-1) {
     u32 i;
     u32 j;
-    Unk02003260A *p;
-    Unk02003260A *q;
+    Player *p;
+    Player *q;
     Unk02003260B *r;
     Unk02003260B *s;
     s32 k;
     Map *e;
 
-    mCharacterCount = b;
-    mUsedHead = NULL;
-    mFreeHead = NULL;
-    mUnk_24 = 0;
-    mUnk_28 = -1;
-    __cxa_vec_ctor((u8 *) mOutlineFades, 5, 20, (void (*)(void *)) ConstructColorFade, NopCharacterColorFadeDestructor);
-    __cxa_vec_ctor((u8 *) mOutlinePaletteVram, 5, 12, (void (*)(void *)) ConstructTextureVram,
+    __cxa_vec_ctor(mOutlinePaletteVram, 5, 12, (void (*)(void *)) ConstructTextureVram,
                    (void (*)(void *)) DestructTextureVram);
     gCharacterMgr = this;
-    mCharacters = (Unk02003260A *) AllocBlock(mCharacterCount * 0x920);
+    mCharacters = (Player *) AllocBlock(mCharacterCount * 0x920);
     q = mCharacters;
     e = NULL;
     for (i = 0; i < mCharacterCount; i++) {
         p = q + i;
         new (p) UnkStruct_02003ca8(e);
-        if (p != NULL) {
-            p->vfunc_04();
-        }
+        delete p;
     }
-    mCharacterHandles =
-        (CharacterHandle *) __cxa_vec_new(mCharacterCount, 8, 0, (void (*)(void *)) ConstructCharacterHandle, NULL);
-    mIdCacheHandles = (CharacterHandle *) __cxa_vec_new(8, 8, 0, (void (*)(void *)) ConstructCharacterHandle, NULL);
+    mCharacterHandles = new Unk02003ca0[mCharacterCount];
+    mIdCacheHandles = new Unk02003ca0[8];
     mIdCacheIndex = 0;
     mControls = (Unk02003260B *) AllocBlock(mCharacterCount * 0x74);
     s = mControls;
@@ -175,55 +166,52 @@ CharacterMgr::~CharacterMgr() {
     FreeBlock(mIdCacheHandles);
     FreeBlock(mCharacterHandles);
     FreeBlock(mControls);
-    __cxa_vec_cleanup((u8 *) mOutlinePaletteVram, 5, 12, (void (*)(void *)) DestructTextureVram);
-    __cxa_vec_cleanup((u8 *) mOutlineFades, 5, 20, NopCharacterColorFadeDestructor);
+    __cxa_vec_cleanup(mOutlinePaletteVram, 5, 12, (void (*)(void *)) DestructTextureVram);
 }
 
-void NopCharacterColorFadeDestructor(void *a) {}
-
-void AddActiveCharacter(CharacterMgr *mgr, Unk02003260A *character) {
-    character->mUnk_380 = NULL;
+void AddActiveCharacter(CharacterMgr *mgr, Character *character) {
+    character->mMgrPrev = NULL;
     if (mgr->mUsedHead == NULL) {
-        character->mUnk_37c = NULL;
+        character->mMgrNext = NULL;
     } else {
-        character->mUnk_37c = mgr->mUsedHead;
-        mgr->mUsedHead->mUnk_380 = character;
+        character->mMgrNext = mgr->mUsedHead;
+        mgr->mUsedHead->mMgrPrev = character;
     }
     mgr->mUsedHead = character;
 }
 
-void AddFreeCharacter(CharacterMgr *mgr, Unk02003260A *character) {
-    character->mUnk_380 = NULL;
+void AddFreeCharacter(CharacterMgr *mgr, Character *character) {
+    character->mMgrPrev = NULL;
     if (mgr->mFreeHead == NULL) {
-        character->mUnk_37c = NULL;
+        character->mMgrNext = NULL;
     } else {
-        character->mUnk_37c = mgr->mFreeHead;
-        mgr->mFreeHead->mUnk_380 = character;
+        character->mMgrNext = mgr->mFreeHead;
+        mgr->mFreeHead->mMgrPrev = character;
     }
     mgr->mFreeHead = character;
 }
 
-void UnlinkCharacter(CharacterMgr *mgr, Unk02003260A *character) {
+void UnlinkCharacter(CharacterMgr *mgr, Character *character) {
     if (mgr->mUsedHead == character) {
-        mgr->mUsedHead = character->mUnk_37c;
+        mgr->mUsedHead = character->mMgrNext;
     }
     if (mgr->mFreeHead == character) {
-        mgr->mFreeHead = character->mUnk_37c;
+        mgr->mFreeHead = character->mMgrNext;
     }
-    if (character->mUnk_380 != NULL) {
-        character->mUnk_380->mUnk_37c = character->mUnk_37c;
+    if (character->mMgrPrev != NULL) {
+        character->mMgrPrev->mMgrNext = character->mMgrNext;
     }
-    if (character->mUnk_37c != NULL) {
-        character->mUnk_37c->mUnk_380 = character->mUnk_380;
+    if (character->mMgrNext != NULL) {
+        character->mMgrNext->mMgrPrev = character->mMgrPrev;
     }
 }
 
-static inline BOOL IsCharacterNearView(Unk02003260A *character, MapCamera *view) {
+static inline BOOL IsCharacterNearView(Character *character, MapCamera *view) {
     Vec3 offset;
     Vec3 center;
     Vec3 *position;
 
-    position = character->vfunc_130();
+    position = character->vfunc_08();
     offset = *position;
     if (view->mEnabled == 0) {
         return FALSE;
@@ -231,7 +219,7 @@ static inline BOOL IsCharacterNearView(Unk02003260A *character, MapCamera *view)
     offset.y = 0;
     const Vec3 &focus = GetCameraLookAt(view);
     center = focus;
-    SubtractFromVec(&offset, &center);
+    SubtractFromVec(&offset, center);
     if ((offset.x < 0 ? -offset.x : offset.x) < 0x1f400 && (offset.z < 0 ? -offset.z : offset.z) < 0x1f400) {
         return TRUE;
     }
@@ -239,8 +227,8 @@ static inline BOOL IsCharacterNearView(Unk02003260A *character, MapCamera *view)
 }
 
 void UpdateCharacters(CharacterMgr *mgr, MapCamera *views, s32 viewCount) {
-    Unk02003260A *updated;
-    Unk02003260A *checked;
+    Character *updated;
+    Character *checked;
     s32 i;
     BOOL near;
 
@@ -251,15 +239,15 @@ void UpdateCharacters(CharacterMgr *mgr, MapCamera *views, s32 viewCount) {
     UpdateOutlinePalettes(mgr);
     updated = mgr->mUsedHead;
     while (updated != NULL) {
-        Unk02003260A *next = updated->mUnk_37c;
-        if ((updated->mCharacterFlags & 4) != 0 && updated != NULL) {
-            updated->vfunc_04();
+        Character *next = updated->mMgrNext;
+        if ((updated->mCharacterFlags & 4) != 0) {
+            delete updated;
         }
         updated = next;
     }
     checked = mgr->mUsedHead;
     while (checked != NULL) {
-        Unk02003260A *next = checked->mUnk_37c;
+        Character *next = checked->mMgrNext;
         near = FALSE;
         for (i = 0; i < viewCount; i++) {
             if (views[i].mEnabled != 0) {
@@ -278,8 +266,8 @@ void UpdateCharacters(CharacterMgr *mgr, MapCamera *views, s32 viewCount) {
     }
 }
 
-Unk02003260A *TakeFreeCharacter(CharacterMgr *mgr) {
-    Unk02003260A *character;
+Character *TakeFreeCharacter(CharacterMgr *mgr) {
+    Character *character;
 
     character = mgr->mFreeHead;
     if (character != NULL) {
@@ -308,11 +296,11 @@ Unk02003260B *FindFreeControl(CharacterMgr *mgr) {
     return NULL;
 }
 
-s32 FindOrAddCharacterHandle(CharacterMgr *mgr, Unk02003260A *character) {
+s32 FindOrAddCharacterHandle(CharacterMgr *mgr, Character *character) {
     CharacterHandle *handle;
     u32 i;
     s32 freeIndex;
-    Unk02003260A *none;
+    Character *none;
     s32 zero;
 
     handle = mgr->mCharacterHandles;
@@ -322,7 +310,7 @@ s32 FindOrAddCharacterHandle(CharacterMgr *mgr, Unk02003260A *character) {
     zero = 0;
     for (; i < mgr->mCharacterCount; i++, handle++) {
         if (IsCharacterHandleValid(handle) != 0) {
-            Unk02003260A *other;
+            Character *other;
             if (IsCharacterHandleValid(handle) != 0) {
                 other = handle->mCharacter;
             } else {
@@ -342,10 +330,10 @@ s32 FindOrAddCharacterHandle(CharacterMgr *mgr, Unk02003260A *character) {
     return -1;
 }
 
-Unk02003260A *FindCharacter(CharacterMgr *mgr, s32 characterId) {
+Character *FindCharacter(CharacterMgr *mgr, s32 characterId) {
     CharacterHandle *handle;
     s32 i;
-    Unk02003260A *character;
+    Character *character;
 
     if (characterId == -1) {
         return NULL;
@@ -353,15 +341,15 @@ Unk02003260A *FindCharacter(CharacterMgr *mgr, s32 characterId) {
     if ((u32) characterId >= 0x4000) {
         handle = mgr->mIdCacheHandles;
         for (i = 0; i < 8; i++) {
-            if (IsCharacterHandleValid(handle) != 0 && (u32) characterId == GetCharacterHandleCharacterId(handle)) {
+            if (IsCharacterHandleValid(handle) != 0 && characterId == GetCharacterHandleCharacterId(handle)) {
                 if (IsCharacterHandleValid(handle) != 0) {
                     return handle->mCharacter;
                 }
                 return NULL;
             }
         }
-        for (character = mgr->mUsedHead; character != 0; character = character->mUnk_37c) {
-            if ((u32) characterId == character->mUnk_478) {
+        for (character = mgr->mUsedHead; character != 0; character = character->mMgrNext) {
+            if (characterId == character->mSpawnCharacterId) {
                 break;
             }
         }
@@ -403,13 +391,13 @@ s32 SpawnKind2Character(CharacterMgr *mgr, u32 characterId, Vec3 *position) {
     Map *map;
     Unk02003260D params;
     u16 spawnId;
-    Unk02003260A *character;
+    Character *character;
 
     map = FindMapAtPosition(position);
     if (map != NULL) {
         spawnId = 0;
         if (characterId >= 0x4000) {
-            spawnId = (u16) characterId;
+            spawnId = characterId;
             characterId = FindMapSpawnTypeId(map, characterId);
         }
         if (characterId != 0) {
@@ -423,9 +411,9 @@ s32 SpawnKind2Character(CharacterMgr *mgr, u32 characterId, Vec3 *position) {
             params.mSpawnId = -1;
             params.mPosition = *position;
             params.mHeading = 0;
-            character = (Unk02003260A *) new (TakeFreeCharacter(gCharacterMgr)) Player(&params, map);
+            character = new (TakeFreeCharacter(gCharacterMgr)) Player(&params, map);
             if (spawnId != 0) {
-                character->mUnk_478 = spawnId;
+                character->mSpawnCharacterId = spawnId;
             }
             return FindOrAddCharacterHandle(mgr, character);
         }
@@ -436,9 +424,9 @@ s32 SpawnKind2Character(CharacterMgr *mgr, u32 characterId, Vec3 *position) {
 s32 FindKind2Character(CharacterMgr *mgr, u32 characterId) {
     CharacterHandle *handle;
     u32 i;
-    Unk02003260A *character;
+    Character *character;
     u32 j;
-    Unk02003260A *characters;
+    Player *characters;
 
     if (characterId >= 0x4000) {
         u32 spawnId = (u16) characterId;
@@ -452,7 +440,8 @@ s32 FindKind2Character(CharacterMgr *mgr, u32 characterId) {
         characters = mgr->mCharacters;
         for (j = 0; j < mgr->mCharacterCount; j++) {
             character = &characters[j];
-            if (character->mUnk_04 != 0 && character->GetCharacterKind() == 2 && spawnId == character->mUnk_478) {
+            if (character->CharacterHandleKey::mSerial != 0 && character->GetCharacterKind() == 2 &&
+                spawnId == character->mSpawnCharacterId) {
                 return FindOrAddCharacterHandle(mgr, character);
             }
         }
@@ -467,8 +456,8 @@ s32 FindKind2Character(CharacterMgr *mgr, u32 characterId) {
         characters = mgr->mCharacters;
         for (j = 0; j < mgr->mCharacterCount; j++) {
             character = &characters[j];
-            if (character->mUnk_04 != 0 && character->GetCharacterKind() == 2 &&
-                characterId == (u32) character->GetCharacterId()) {
+            if (character->CharacterHandleKey::mSerial != 0 && character->GetCharacterKind() == 2 &&
+                characterId == character->GetCharacterId()) {
                 return FindOrAddCharacterHandle(mgr, character);
             }
         }
@@ -479,9 +468,9 @@ s32 FindKind2Character(CharacterMgr *mgr, u32 characterId) {
 s32 FindYakumono(CharacterMgr *mgr, u32 characterId) {
     CharacterHandle *handle;
     u32 i;
-    Unk02003260A *character;
+    Character *character;
     u32 j;
-    Unk02003260A *characters;
+    Player *characters;
 
     if (characterId >= 0x4000) {
         u32 spawnId = (u16) characterId;
@@ -495,7 +484,8 @@ s32 FindYakumono(CharacterMgr *mgr, u32 characterId) {
         characters = mgr->mCharacters;
         for (j = 0; j < mgr->mCharacterCount; j++) {
             character = &characters[j];
-            if (character->mUnk_04 != 0 && character->GetCharacterKind() == 5 && spawnId == character->mUnk_478) {
+            if (character->CharacterHandleKey::mSerial != 0 && character->GetCharacterKind() == 5 &&
+                spawnId == character->mSpawnCharacterId) {
                 return FindOrAddCharacterHandle(mgr, character);
             }
         }
@@ -510,8 +500,8 @@ s32 FindYakumono(CharacterMgr *mgr, u32 characterId) {
         characters = mgr->mCharacters;
         for (j = 0; j < mgr->mCharacterCount; j++) {
             character = &characters[j];
-            if (character->mUnk_04 != 0 && character->GetCharacterKind() == 5 &&
-                characterId == (u32) character->GetCharacterId()) {
+            if (character->CharacterHandleKey::mSerial != 0 && character->GetCharacterKind() == 5 &&
+                characterId == character->GetCharacterId()) {
                 return FindOrAddCharacterHandle(mgr, character);
             }
         }
@@ -525,9 +515,9 @@ s32 FindNearbyYakumono(CharacterMgr *mgr, u32 characterId, Vec3 *center, s32 rad
         s32 limit = radius << 9;
         CharacterHandle *handle = mgr->mCharacterHandles;
         u32 i;
-        Unk02003260A *characters;
+        Player *characters;
         u32 j;
-        Unk02003260A *character;
+        Character *character;
 
         for (i = 0; i < mgr->mCharacterCount; i++, handle++) {
             if (IsCharacterHandleValid(handle) != 0 && GetCharacterHandleKind(handle) == 5 &&
@@ -536,7 +526,7 @@ s32 FindNearbyYakumono(CharacterMgr *mgr, u32 characterId, Vec3 *center, s32 rad
                 Vec3 origin;
                 offset = *GetCharacterHandlePosition(handle);
                 origin = *center;
-                SubtractFromVec(&offset, &origin);
+                SubtractFromVec(&offset, origin);
                 if (VEC_Mag(&offset) < limit) {
                     return i;
                 }
@@ -545,12 +535,13 @@ s32 FindNearbyYakumono(CharacterMgr *mgr, u32 characterId, Vec3 *center, s32 rad
         characters = mgr->mCharacters;
         for (j = 0; j < mgr->mCharacterCount; j++) {
             character = &characters[j];
-            if (character->mUnk_04 != 0 && character->GetCharacterKind() == 5 && spawnId == character->mUnk_478) {
+            if (character->CharacterHandleKey::mSerial != 0 && character->GetCharacterKind() == 5 &&
+                spawnId == character->mSpawnCharacterId) {
                 Vec3 offset;
                 Vec3 origin;
-                offset = *character->vfunc_130();
+                offset = *character->vfunc_08();
                 origin = *center;
-                SubtractFromVec(&offset, &origin);
+                SubtractFromVec(&offset, origin);
                 if (VEC_Mag(&offset) < limit) {
                     return FindOrAddCharacterHandle(mgr, character);
                 }
@@ -560,9 +551,9 @@ s32 FindNearbyYakumono(CharacterMgr *mgr, u32 characterId, Vec3 *center, s32 rad
         s32 limit = radius << 9;
         CharacterHandle *handle = mgr->mCharacterHandles;
         u32 i;
-        Unk02003260A *characters;
+        Player *characters;
         u32 j;
-        Unk02003260A *character;
+        Character *character;
 
         for (i = 0; i < mgr->mCharacterCount; i++, handle++) {
             if (IsCharacterHandleValid(handle) != 0 && GetCharacterHandleKind(handle) == 5 &&
@@ -571,7 +562,7 @@ s32 FindNearbyYakumono(CharacterMgr *mgr, u32 characterId, Vec3 *center, s32 rad
                 Vec3 origin;
                 offset = *GetCharacterHandlePosition(handle);
                 origin = *center;
-                SubtractFromVec(&offset, &origin);
+                SubtractFromVec(&offset, origin);
                 if (VEC_Mag(&offset) < limit) {
                     return i;
                 }
@@ -580,13 +571,13 @@ s32 FindNearbyYakumono(CharacterMgr *mgr, u32 characterId, Vec3 *center, s32 rad
         characters = mgr->mCharacters;
         for (j = 0; j < mgr->mCharacterCount; j++) {
             character = &characters[j];
-            if (character->mUnk_04 != 0 && character->GetCharacterKind() == 5 &&
-                characterId == (u32) character->GetCharacterId()) {
+            if (character->CharacterHandleKey::mSerial != 0 && character->GetCharacterKind() == 5 &&
+                characterId == character->GetCharacterId()) {
                 Vec3 offset;
                 Vec3 origin;
-                offset = *character->vfunc_130();
+                offset = *character->vfunc_08();
                 origin = *center;
-                SubtractFromVec(&offset, &origin);
+                SubtractFromVec(&offset, origin);
                 if (VEC_Mag(&offset) < limit) {
                     return FindOrAddCharacterHandle(mgr, character);
                 }

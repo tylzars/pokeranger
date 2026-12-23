@@ -2,9 +2,13 @@
 
 #include "types.h"
 
-struct Unk02003260A;
+class Character;
 
 struct CharacterHandle {
-    /* 0x0 */ struct Unk02003260A *mCharacter;
+    /* 0x0 */ Character *mCharacter;
     /* 0x4 */ u32 mSerial;
+};
+
+struct Unk02003ca0 : public CharacterHandle {
+    Unk02003ca0();
 };

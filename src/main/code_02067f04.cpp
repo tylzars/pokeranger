@@ -12,16 +12,16 @@ static const s16 gBeamJitterByVariant[8] = {
 };
 
 static inline void WriteBeamTexCoord(s32 texS, s32 texT) {
-    reg_G3_TEXCOORD = (u16) (s16) (texS >> 8) | ((u16) (s16) (texT >> 8) << 16);
+    reg_G3_TEXCOORD = PACK_HALFWORDS_S16(texS >> 8, texT >> 8);
 }
 
 static inline void WriteBeamVertex(s16 x, s16 y, s16 z) {
-    reg_G3_VTX_16 = (u16) x | ((u16) y << 16);
+    reg_G3_VTX_16 = PACK_HALFWORDS_S16(x, y);
     reg_G3_VTX_16 = (u16) z;
 }
 
 static inline void WriteBeamVertexXZ(s16 x, s16 z) {
-    reg_G3_VTX_XZ = (u16) x | ((u16) z << 16);
+    reg_G3_VTX_XZ = PACK_HALFWORDS_S16(x, z);
 }
 
 static inline void WriteBeamTranslate(s32 x, s32 y, s32 z) {
@@ -58,7 +58,7 @@ static inline void WriteBeamMatrixPop(s32 count) {
     reg_G3_MTX_POP = count;
 }
 
-void DrawJaggedBeamEffect(Unk02068fa4 *effect) {
+void DrawJaggedBeamEffect(PolygonEffect *effect) {
     JaggedBeamParams *params = &effect->mParams;
     RandomState random(params->mRandomSeed);
     u32 texAddress;
@@ -150,8 +150,8 @@ void DrawJaggedBeamEffect(Unk02068fa4 *effect) {
     s32 stepLength;
     s16 jitterZ;
     s16 jitterX;
-    posX = params->mStartX;
-    posZ = params->mStartZ;
+    posX = params->mStart.x;
+    posZ = params->mStart.z;
     jitterX = 0;
     jitterZ = 0;
     width = params->mHalfWidth;
@@ -164,7 +164,7 @@ void DrawJaggedBeamEffect(Unk02068fa4 *effect) {
     texT = (texHeight << 12) + 0x800;
     WriteBeamMatrixPush();
     WriteBeamBeginVertices(1);
-    WriteBeamTranslate(posX, params->mStartY, posZ);
+    WriteBeamTranslate(posX, params->mStart.y, posZ);
     WriteBeamTexCoord(texS, -0x800);
     s32 edgeX = sideX;
     s32 edgeZ = sideZ;
@@ -189,7 +189,7 @@ void DrawJaggedBeamEffect(Unk02068fa4 *effect) {
         stepZ = MultiplyBeamFixed(GetBeamSin(params->mHeading), stepLength);
         WriteBeamMatrixPush();
         WriteBeamBeginVertices(1);
-        WriteBeamTranslate(posX, params->mStartY, segmentZ);
+        WriteBeamTranslate(posX, params->mStart.y, segmentZ);
         WriteBeamTexCoord(texS, -0x800);
         WriteBeamVertex(sideX + jitterX, 0, sideZ + jitterZ);
         WriteBeamTexCoord(texS, texT);
@@ -214,7 +214,7 @@ void DrawJaggedBeamEffect(Unk02068fa4 *effect) {
         stepZ = MultiplyBeamFixed(GetBeamSin(angle), rest);
         WriteBeamMatrixPush();
         WriteBeamBeginVertices(1);
-        WriteBeamTranslate(posX, params->mStartY, segmentZ);
+        WriteBeamTranslate(posX, params->mStart.y, segmentZ);
         WriteBeamTexCoord(texS, -0x800);
         WriteBeamVertex(sideX + jitterX, 0, sideZ + jitterZ);
         WriteBeamTexCoord(texS, texT);

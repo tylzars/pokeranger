@@ -92,7 +92,7 @@ inline void Anchor::LoadNormalAnchor(s32 a) {
         file->mFlags &= ~1;
     }
     mStandDesc = FindEffectBaseEntry(this, "standObjDesc");
-    SetBillboardDataAndRestart(this, mStandDesc);
+    SetBillboardDataAndRestart(*this, mStandDesc);
 }
 
 static char *gLineDescNames[18] = {
@@ -112,24 +112,24 @@ static inline void CopyVecByValue(Vec3 *dest, Vec3 *source) {
 
 inline Anchor::Anchor() : EffectBase(0x898, 0) {
     Vec3 v0;
-    AllocTextureVram(GetBillboardTexture(this), 0x2800, 0x200);
+    AllocTextureVram(GetBillboardTexture(*this), 0x2800, 0x200);
     SetEffectBasePolygonId(this, 0x15);
     SetEffectBaseAlpha(this, 0x1e);
     LoadNormalAnchor(0);
     SetVec(&v0, 0, 0, 0x800);
-    SetBillboardPosition(this, &v0);
+    SetBillboardPosition(*this, v0);
 }
 
 inline LineFlash::LineFlash() : EffectBase("flash.dat") {
     Vec3 v1;
-    GetBillboardTexture(this)->mFlags |= 0x20;
+    GetBillboardTexture(*this)->mFlags |= 0x20;
     SetEffectBasePolygonId(this, 0x15);
     SetEffectBaseAlpha(this, 0x1e);
     mStandDesc = FindEffectBaseEntry(this, "standObjDesc");
     mHideDesc = FindEffectBaseEntry(this, "hideObjDesc");
-    SetBillboardDataAndRestart(this, mStandDesc);
+    SetBillboardDataAndRestart(*this, mStandDesc);
     SetVec(&v1, 0, 0, 0x800);
-    SetBillboardPosition(this, &v1);
+    SetBillboardPosition(*this, v1);
 }
 
 CaptureLine::CaptureLine()
@@ -255,8 +255,8 @@ BOOL GetLineHeadScreenPos(CaptureLine *line, s32 *screenPos) {
         top = (line->mCamera.mProjectionMode == CAMERA_PROJECTION_ORTHO) ? line->mCamera.mAspectOrTop : 0;
         bottom = (line->mCamera.mProjectionMode == CAMERA_PROJECTION_ORTHO) ? line->mCamera.mBottom : 0;
         height = top - bottom;
-        pointX = (s16) line->mPoints[line->mHeadIndex].mX;
-        pointY = (s16) line->mPoints[line->mHeadIndex].mY;
+        pointX = line->mPoints[line->mHeadIndex].mSignedX;
+        pointY = line->mPoints[line->mHeadIndex].mSignedY;
         pointX = (pointX - 128) << 5;
         pointY = (96 - pointY) << 5;
         screenPos[0] = FX_DivS32((pointX + (width >> 1)) << 8, width);
@@ -279,8 +279,8 @@ BOOL GetLineTailScreenPos(CaptureLine *line, s32 *screenPos) {
         top = (line->mCamera.mProjectionMode == CAMERA_PROJECTION_ORTHO) ? line->mCamera.mAspectOrTop : 0;
         bottom = (line->mCamera.mProjectionMode == CAMERA_PROJECTION_ORTHO) ? line->mCamera.mBottom : 0;
         height = top - bottom;
-        pointX = (s16) line->mPoints[0].mX;
-        pointY = (s16) line->mPoints[0].mY;
+        pointX = line->mPoints[0].mSignedX;
+        pointY = line->mPoints[0].mSignedY;
         pointX = (pointX - 128) << 5;
         pointY = (96 - pointY) << 5;
         screenPos[0] = FX_DivS32((pointX + (width >> 1)) << 8, width);
@@ -387,8 +387,8 @@ void SpawnYellowLineParticles(CaptureLine *line, Vec3 *mapPos) {
     s32 zero = 0;
     s32 i;
     origin = GetMapViewOrigin(gMapMgr->mCurrentMap);
-    screenX = (s16) ((((mapPos->x - origin.x - 0x1000) >> 9) - 128) << 5);
-    screenY = (s16) ((((mapPos->z - mapPos->y - origin.z - 0x600) >> 9) - 96) << 5);
+    screenX = (((mapPos->x - origin.x - 0x1000) >> 9) - 128) << 5;
+    screenY = (((mapPos->z - mapPos->y - origin.z - 0x600) >> 9) - 96) << 5;
     for (i = 0; i < 24; i++) {
         s32 sine;
         s32 velocityX;
@@ -410,7 +410,7 @@ void SpawnYellowLineParticles(CaptureLine *line, Vec3 *mapPos) {
         velocityY = RandomBelow(yRandom, 20);
         velocityY =
             (gSinCosTable[(((yAngle << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * AddBaseSpeed(velocityY) << 4) >> 16;
-        if (SpawnLineParticle(line, 10, screenX, screenY, (s16) (velocityX * 2), (s16) (velocityY * 2), 60) == ~zero) {
+        if (SpawnLineParticle(line, 10, screenX, screenY, velocityX * 2, velocityY * 2, 60) == ~zero) {
             break;
         }
     }
@@ -423,8 +423,8 @@ void SpawnCyanLineParticles(CaptureLine *line, Vec3 *mapPos) {
     s32 zero = 0;
     s32 i;
     origin = GetMapViewOrigin(gMapMgr->mCurrentMap);
-    screenX = (s16) ((mapPos->x - origin.x - 0x1000 >> 9) - 128 << 5);
-    screenY = (s16) ((mapPos->z - mapPos->y - origin.z - 0x600 >> 9) - 96 << 5);
+    screenX = (mapPos->x - origin.x - 0x1000 >> 9) - 128 << 5;
+    screenY = (mapPos->z - mapPos->y - origin.z - 0x600 >> 9) - 96 << 5;
     for (i = 0; i < 24; i++) {
         s32 sine;
         s16 velocityX;
@@ -454,7 +454,7 @@ void SpawnCyanLineParticles(CaptureLine *line, Vec3 *mapPos) {
 }
 
 // Spawns the effect of a capture line mode number; numbers without one spawn nothing
-void SpawnCaptureLineTypeEffect(CaptureLine *captureLine, Unk02003260A *character, Vec3 *position, s32 type, s32 e) {
+void SpawnCaptureLineTypeEffect(CaptureLine *captureLine, Character *character, Vec3 *position, s32 type, s32 e) {
     s32 effectId = 0;
     switch (type) {
         case 2:
@@ -500,9 +500,9 @@ void RemoveLineCharacter(CaptureLine *line, void *character) {
     s32 i;
     s32 j;
     s32 noLooped = 0;
-    Unk02003260A *emptyLooped = NULL;
+    Character *emptyLooped = NULL;
     s32 noRepeat = 0;
-    Unk02003260A *emptyRepeat = NULL;
+    Character *emptyRepeat = NULL;
     LineCharacter *entry;
     LineCharacter *repeatEntry;
 
@@ -540,8 +540,8 @@ void RemoveAllLineCharacters(CaptureLine *line) {
     s32 i;
     s32 j;
     Pokemon *noCharacter = NULL;
-    Unk02003260A *emptyLooped = NULL;
-    Unk02003260A *emptyRepeat = NULL;
+    Character *emptyLooped = NULL;
+    Character *emptyRepeat = NULL;
     LineCharacter *entry;
     LineCharacter *repeatEntry;
     for (i = 0; i < 10; i++) {
@@ -713,10 +713,10 @@ void DrawLineParticles(LineParticle *particles, s32 count, s32 frame) {
                 reg_G3_POLYGON_ATTR = 0x031e00c0;
                 reg_G3_COLOR = color;
                 reg_G3_BEGIN_VTXS = 0;
-                reg_G3_VTX_16 = (u16) posX | (u16) (s16) (posY - size) << 16;
+                reg_G3_VTX_16 = PACK_HALFWORDS(posX, (s16) (posY - size));
                 reg_G3_VTX_16 = 0xfc00;
-                reg_G3_VTX_XY = (u16) (s16) (posX - size) | (u16) (s16) (posY + size) << 16;
-                reg_G3_VTX_XY = (u16) (s16) (posX + size) | (u16) (s16) (posY + size) << 16;
+                reg_G3_VTX_XY = PACK_HALFWORDS_S16(posX - size, posY + size);
+                reg_G3_VTX_XY = PACK_HALFWORDS_S16(posX + size, posY + size);
                 reg_G3_END_VTXS = 0;
                 break;
             case 1:
@@ -728,13 +728,10 @@ void DrawLineParticles(LineParticle *particles, s32 count, s32 frame) {
                 reg_G3_POLYGON_ATTR = 0x031e00c0;
                 reg_G3_COLOR = color;
                 reg_G3_BEGIN_VTXS = 0;
-                reg_G3_VTX_16 =
-                    (u16) (s16) (posX + (s16) (l * size >> 12)) | (u16) (s16) (posY + (s16) (k * size >> 12)) << 16;
+                reg_G3_VTX_16 = PACK_HALFWORDS_S16(posX + (s16) (l * size >> 12), posY + (s16) (k * size >> 12));
                 reg_G3_VTX_16 = 0xfc00;
-                reg_G3_VTX_XY =
-                    (u16) (s16) (posX + (s16) (q * size >> 12)) | (u16) (s16) (posY + (s16) (p * size >> 12)) << 16;
-                reg_G3_VTX_XY =
-                    (u16) (s16) (posX + (s16) (s * size >> 12)) | (u16) (s16) (posY + (s16) (r * size >> 12)) << 16;
+                reg_G3_VTX_XY = PACK_HALFWORDS_S16(posX + (s16) (q * size >> 12), posY + (s16) (p * size >> 12));
+                reg_G3_VTX_XY = PACK_HALFWORDS_S16(posX + (s16) (s * size >> 12), posY + (s16) (r * size >> 12));
                 reg_G3_END_VTXS = 0;
                 break;
             case 10:
@@ -753,9 +750,9 @@ void DrawLineParticles(LineParticle *particles, s32 count, s32 frame) {
                 reg_G3_BEGIN_VTXS = 0;
                 reg_G3_VTX_16 = (u16) (s16) -size << 16;
                 reg_G3_VTX_16 = 0;
-                reg_G3_VTX_XY = (u16) (s16) -size | (u16) size << 16;
+                reg_G3_VTX_XY = PACK_HALFWORDS((s16) -size, size);
                 reg_G3_COLOR = 0x7fff;
-                reg_G3_VTX_XY = (u16) size | (u16) size << 16;
+                reg_G3_VTX_XY = PACK_HALFWORDS(size, size);
                 reg_G3_END_VTXS = 0;
                 reg_G3_MTX_POP = 1;
                 break;
@@ -1165,10 +1162,10 @@ void UpdateLineLoops(CaptureLine *line) {
 }
 
 // Mizu: water. After 60 frames the effect turns back when it meets effect 138.
-void BounceMizuEffect(Unk02024a4c *area, Unk020655e0 *other) {
+void BounceMizuEffect(HitArea *area, HitArea *other) {
     Vec3 reversed;
     Vec3 *velocity;
-    if (GetHitEffectAliveFrames((Unk020655e0 *) area) >= 60) {
+    if (GetHitEffectAliveFrames(area) >= 60) {
         if (GetHitEffectId(other) == 138) {
             velocity = &area->mVelocity;
             SetVec(&reversed, -velocity->x, -velocity->y, -velocity->z);
@@ -1950,7 +1947,7 @@ void UpdateLineTypeEffects(CaptureLine *line) {
     }
 }
 
-void func_02023634(CaptureLine *a, Unk02003260A *b, s32 c, Vec3 *d, s32 e, s32 f) {
+void func_02023634(CaptureLine *a, Character *b, s32 c, Vec3 *d, s32 e, s32 f) {
     Vec3 v = *d;
     Unk0206a318C t;
     s32 i;
@@ -2037,18 +2034,18 @@ void func_02023168(CaptureLine *a) {
             a->mTailPos.x = (x - 128) << 5;
             a->mTailPos.y = (y - 96) << 5;
             a->mAnchor.mDrawFlags &= ~1;
-            SetBillboardPosition(&a->mAnchor, &a->mTailPos);
-            SetBillboardDataAndRestart(&a->mAnchor, a->mAnchor.mStandDesc);
+            SetBillboardPosition(a->mAnchor, a->mTailPos);
+            SetBillboardDataAndRestart(a->mAnchor, a->mAnchor.mStandDesc);
             a->mAnchor.mAngle = -0x8000;
             a->mLineFlash.mDrawFlags &= ~1;
-            SetBillboardPosition(&a->mLineFlash, &a->mTailPos);
-            SetBillboardDataAndRestart(&a->mLineFlash, a->mLineFlash.mStandDesc);
+            SetBillboardPosition(a->mLineFlash, a->mTailPos);
+            SetBillboardDataAndRestart(a->mLineFlash, a->mLineFlash.mStandDesc);
             a->mLineFlash.mAngle = -0x8000;
         }
         Vec3 w;
         SetVec(&w, (x - 128) << 5, (y - 96) << 5, 0x400);
-        SetBillboardPosition(&a->mAnchor, &w);
-        SetBillboardPosition(&a->mLineFlash, &a->mTailPos);
+        SetBillboardPosition(a->mAnchor, w);
+        SetBillboardPosition(a->mLineFlash, a->mTailPos);
     } else if (a->mTouchReleased != 0) {
         a->mAnchor.mDrawFlags |= 1;
         a->mLineFlash.mDrawFlags |= 1;
@@ -2268,7 +2265,7 @@ void TrimLineToLimit(CaptureLine *line) {
         line->mPoints[0].mLength = 0;
         line->mTailPos.x = (s16) line->mPoints[0].mX - 128 << 5;
         line->mTailPos.y = (s16) line->mPoints[0].mY - 96 << 5;
-        SetBillboardPosition(&line->mLineFlash, &line->mTailPos);
+        SetBillboardPosition(line->mLineFlash, line->mTailPos);
         line->mHeadIndex--;
     } else {
         dropCount = 0;
@@ -2294,7 +2291,7 @@ void TrimLineToLimit(CaptureLine *line) {
         line->mPoints[0].mLength = 0;
         line->mTailPos.x = (s16) line->mPoints[0].mX - 128 << 5;
         line->mTailPos.y = (s16) line->mPoints[0].mY - 96 << 5;
-        SetBillboardPosition(&line->mLineFlash, &line->mTailPos);
+        SetBillboardPosition(line->mLineFlash, line->mTailPos);
         line->mHeadIndex -= dropCount;
     }
 }
@@ -2306,7 +2303,7 @@ void FinishLineCaptures(CaptureLine *line) {
     s32 failed = 0;
     s32 i = 0;
     Pokemon *noCharacter = 0;
-    Unk02003260A *clearedHandle = 0;
+    Character *clearedHandle = 0;
     s32 one = 1;
     s32 rollRange = 100;
     s32 neededCount;
@@ -2389,7 +2386,7 @@ void FinishLineCaptures(CaptureLine *line) {
             character = looped[index];
             if (character->IsCaptureRollWon() != 0) {
                 character->mJointCaptureCount = capturedCount;
-                gMapMgr->mCurrentMap->AddCapture((Unk02003260A *) character, capturedCount);
+                gMapMgr->mCurrentMap->AddCapture(character, capturedCount);
             }
         }
     }
@@ -2458,8 +2455,8 @@ void UpdateCaptureLine(CaptureLine *line) {
     UpdateLineTouch(line);
     UpdateLineParticles(line->mParticles, 0x80);
     UpdateLineMosaic(line);
-    UpdateFlyingEffects((FlyingEffectSet *) &line->mFlyingEffects);
-    if (TryTakeArrivedEffect((FlyingEffectSet *) &line->mFlyingEffects) != 0) {
+    UpdateFlyingEffects(&line->mFlyingEffects);
+    if (TryTakeArrivedEffect(&line->mFlyingEffects) != 0) {
         func_02070808(data_020f4724, 5);
     }
     MenuBase *menu = data_020f4724->mUnk_09c;

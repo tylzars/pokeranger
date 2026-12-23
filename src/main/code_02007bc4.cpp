@@ -1,5 +1,6 @@
 #include "main/code_02007bc4.h"
 #include "main/code_0200f410.h"
+#include "main/code_0201dba4.h"
 #include "code_020c1504.h"
 #include "fixed_vector_math_4.h"
 #include "main/code_0202cb30.h"
@@ -17,14 +18,14 @@
 
 #pragma thumb off
 
-s32 UnkStruct_02007bc4::func_02008878() {
+s32 Player::StopAndEnterState17() {
     mVerticalVelocity = 0;
     ClearVelocity();
     EnterState17();
     return 1;
 }
 
-s32 UnkStruct_02007bc4::func_02008744(Vec3 *goal) {
+s32 Player::StartLaunchToward(Vec3 *goal) {
     mVerticalVelocity = 0;
     ClearVelocity();
     Vec3 offset;
@@ -32,16 +33,15 @@ s32 UnkStruct_02007bc4::func_02008744(Vec3 *goal) {
     offset.y = goal->y;
     offset.z = goal->z;
     Vec3 position;
-    Vec3 *current = vfunc_130();
+    Vec3 *current = vfunc_08();
     position.x = current->x;
     position.y = current->y;
     position.z = current->z;
-    SubtractFromVec(&offset, &position);
+    SubtractFromVec(&offset, position);
     offset.y = 0;
     s32 distance = VEC_Mag(&offset);
     s32 deceleration = (mPlayerParams->mJumpMoveDecel << 9) / 3600;
-    s64 speedSquared = (s64) (distance << 1) * deceleration;
-    mJumpMoveSpeed = FX_Sqrt(speedSquared + 0x800 >> 12);
+    mJumpMoveSpeed = FX_Sqrt(MUL_FIXED12_ROUNDED(distance << 1, deceleration));
     mLandingPos.x = goal->x;
     mLandingPos.y = goal->y;
     mLandingPos.z = goal->z;
@@ -60,7 +60,7 @@ s32 UnkStruct_02007bc4::func_02008744(Vec3 *goal) {
     return 1;
 }
 
-BOOL UnkStruct_02007bc4::StartRide(Unk02003260A *pokemon) {
+BOOL Player::StartRide(Character *pokemon) {
     s32 rideKind;
     s32 pokemonId = pokemon->GetCharacterId();
     if (pokemonId == 56) {
@@ -74,11 +74,11 @@ BOOL UnkStruct_02007bc4::StartRide(Unk02003260A *pokemon) {
     }
     SetCharacterHandle(&mRideHandle, pokemon);
     if (rideKind != 3) {
-        Vec3 position = *vfunc_130();
+        Vec3 position = *vfunc_08();
         position.z -= 0x200;
         SetRunControl(gCharacterMgr, pokemon, &position);
-        pokemon->mProbe.mDisabled = 1;
-        pokemon->mUnk_2bf &= ~COLLISION_FLAG_SOLID;
+        pokemon->mDisabled = 1;
+        pokemon->mFlags &= ~COLLISION_FLAG_SOLID;
     }
     mVerticalVelocity = 0;
     ClearVelocity();
@@ -99,8 +99,8 @@ BOOL UnkStruct_02007bc4::StartRide(Unk02003260A *pokemon) {
     return TRUE;
 }
 
-Unk02003260A *UnkStruct_02007bc4::PlaceRidePokemon() {
-    Unk02003260A *pokemon;
+Character *Player::PlaceRidePokemon() {
+    Character *pokemon;
     if (IsCharacterHandleValid(&mRideHandle) != 0) {
         pokemon = mRideHandle.mCharacter;
     } else {
@@ -112,8 +112,8 @@ Unk02003260A *UnkStruct_02007bc4::PlaceRidePokemon() {
         if (party->mMembers[index].mKind == 1) {
             party->mMembers[index].mData.mRidden = 0;
         }
-        pokemon->vfunc_d0();
-        pokemon->vfunc_128(vfunc_130());
+        pokemon->func_02002404();
+        pokemon->SetPosition(vfunc_08());
     } else {
         PokemonSpawnParams spawn;
         switch (mRideKind) {
@@ -126,14 +126,14 @@ Unk02003260A *UnkStruct_02007bc4::PlaceRidePokemon() {
         }
         spawn.mKind = 0;
         spawn.mPokemonFlags = 0;
-        spawn.mPosition = *vfunc_130();
+        spawn.mPosition = *vfunc_08();
         spawn.mPosition.z += 0x200;
         spawn.mHeading = 0;
         spawn.mSpawnMapId = 0;
         spawn.mSpawnId = -1;
         spawn.mPartyIndex = 0;
         spawn.mUnk_2c = 0;
-        pokemon = (Unk02003260A *) new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&spawn, mMap);
+        pokemon = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&spawn, mUnk_00);
         SetWaitControl(gCharacterMgr, pokemon);
     }
     return pokemon;
@@ -149,7 +149,7 @@ static inline Unk02008364A func_02008364_inline(Party *party, s32 index) {
     return found;
 }
 
-BOOL UnkStruct_02007bc4::StopRide(Vec3 *goal, s32 isAnimated, s32 param_3) {
+BOOL Player::StopRide(Vec3 *goal, s32 isAnimated, s32 param_3) {
     mUnk_75c = param_3;
     SetCharacterHandle(&mRideHandle, NULL);
     if (mKind == 1) {
@@ -177,40 +177,40 @@ BOOL UnkStruct_02007bc4::StopRide(Vec3 *goal, s32 isAnimated, s32 param_3) {
     return TRUE;
 }
 
-void UnkStruct_02007bc4::StartPose(s32 isHeld) {
+void Player::StartPose(s32 isHeld) {
     enum Unk02008308A { Unk02008308A_0 };
     Unk02008308A state = (Unk02008308A) mState;
     if (gPlayerStateFlags[state].mFlags[11] != 0) {
         if (isHeld) {
-            vfunc_3c(10);
+            TryEnterState(10);
         } else {
-            vfunc_3c(9);
+            TryEnterState(9);
         }
     }
 }
 
-void UnkStruct_02007bc4::StopPose() {
+void Player::StopPose() {
     if ((u32) (mState - 9) > 1) {
         return;
     }
     ReleaseExtraBillboard();
-    mAnimFlags &= ~ANIM_FLAG_PAUSED;
+    mAnim.mFlags &= ~ANIM_FLAG_PAUSED;
     EnterRestState();
 }
 
-void UnkStruct_02007bc4::SetSecondPose(s32 isOn) {
+void Player::SetSecondPose(s32 isOn) {
     if (isOn) {
-        vfunc_3c(2);
+        TryEnterState(2);
     } else {
-        vfunc_3c(1);
+        TryEnterState(1);
     }
 }
 
-s32 UnkStruct_02007bc4::StartCharacterJump() {
+s32 Player::StartCharacterJump() {
     return EnterState32();
 }
 
-void UnkStruct_02007bc4::StopCharacterJump() {
+void Player::StopCharacterJump() {
     EnterLandingState(10);
 }
 
@@ -226,7 +226,7 @@ s32 Player::HasMapIcon() {
     return 0;
 }
 
-BOOL UnkStruct_02007bc4::StartHover(s32 param_1) {
+BOOL Player::StartHover(s32 param_1) {
     if (param_1 == 0) {
         param_1 = 0x2000;
     }
@@ -235,13 +235,13 @@ BOOL UnkStruct_02007bc4::StartHover(s32 param_1) {
     return TRUE;
 }
 
-void UnkStruct_02007bc4::StartPendingLadderClimb() {
+void Player::StartPendingLadderClimb() {
     enum Unk02008194A { Unk02008194A_0 };
     Unk02008194A state = (Unk02008194A) mState;
     if (state == 30) {
         func_020117f4();
         EnterLadderState();
-        mFgmHandles[0].Play(GetLadderStepFgm(GetProbeTerrainAt(&mProbe, vfunc_130())));
+        mFgmHandles[0].Play(GetLadderStepFgm(GetProbeTerrainAt(*this, vfunc_08())));
     } else if (state == 31) {
         func_020117f4();
         EnterLadderDownState();
@@ -273,7 +273,7 @@ s32 ModeMgr::ForceCaptureAt(s32 player, Vec3 *position, Unk0210b404B *character)
 enum Unk02007bc4A { Unk02007bc4A_0 };
 
 void Player::func_v2(CollCommon *other) {
-    UnkStruct_02007bc4 *self = (UnkStruct_02007bc4 *) this;
+    Player *self = this;
     UnkStruct_B *hit = (UnkStruct_B *) other;
     u8 type = hit->mKindBits;
     s32 a;
@@ -303,10 +303,10 @@ void Player::func_v2(CollCommon *other) {
         if (hit->vfunc_3() == 0) {
             return;
         }
-        if (self->mMap == NULL) {
+        if (self->mUnk_00 == NULL) {
             return;
         }
-        MapParams *mapRecord = self->mMap->mParams;
+        MapParams *mapRecord = self->mUnk_00->mParams;
         s32 isHitIgnored;
         if (mapRecord) {
             isHitIgnored = mapRecord->mPlayerActionsDisabled != 0;
@@ -317,7 +317,7 @@ void Player::func_v2(CollCommon *other) {
             return;
         }
         u8 hitKind = hit->mHitKind;
-        UnkStruct_02007bc4 *source = hit->mOwner;
+        Player *source = hit->mOwner;
         if (hitKind == 1) {
             Unk02007bc4A i = (Unk02007bc4A) self->mState;
             if (gPlayerStateFlags[i].mFlags[7] == 0) {
@@ -341,10 +341,10 @@ void Player::func_v2(CollCommon *other) {
             push.y = 0;
             push.x = 0;
             if (source) {
-                source->vfunc_98(&push, &a);
-                a = (s32) (((s64) a * ((self->mPlayerParams->mKnockbackScalePercent << 12) / 100) + 0x800) >> 12);
+                source->func_02002350(&push, &a);
+                a = MUL_FIXED12_ROUNDED(a, (self->mPlayerParams->mKnockbackScalePercent << 12) / 100);
             } else {
-                Vec3 *w = self->vfunc_140();
+                Vec3 *w = self->GetShapePosition();
                 selfPos.x = w->x;
                 selfPos.y = w->y;
                 selfPos.z = w->z;
@@ -353,7 +353,7 @@ void Player::func_v2(CollCommon *other) {
                 hitPos.x = u->x;
                 hitPos.y = u->y;
                 hitPos.z = u->z;
-                SubtractFromVec(&push, &hitPos);
+                SubtractFromVec(&push, hitPos);
                 push.y = 0;
                 a = (self->mPlayerParams->mKnockbackSpeed << 12) / 100;
             }
@@ -389,7 +389,7 @@ void Player::func_v2(CollCommon *other) {
             if (source == NULL) {
                 return;
             }
-            Vec3 *w = self->vfunc_140();
+            Vec3 *w = self->GetShapePosition();
             midpoint.x = w->x;
             midpoint.y = w->y;
             midpoint.z = w->z;
@@ -397,7 +397,7 @@ void Player::func_v2(CollCommon *other) {
             hitPos2.x = u->x;
             hitPos2.y = u->y;
             hitPos2.z = u->z;
-            AddToVec(&midpoint, &hitPos2);
+            AddToVec(&midpoint, hitPos2);
             ScaleVec(&midpoint, 0x800);
             gModeMgr->vfunc_52(self->mPartyIndex, &midpoint, source);
             self->mNoHitTimer = 3;
@@ -409,8 +409,8 @@ void Player::func_v2(CollCommon *other) {
             if (source == NULL) {
                 return;
             }
-            if (source->vfunc_170(self) != 0) {
-                self->vfunc_174();
+            if (source->func_020024d0(self) != 0) {
+                self->StopAndEnterState17();
             }
         }
     } else if (self->mKind == 2) {
@@ -433,7 +433,7 @@ void Player::func_v2(CollCommon *other) {
             return;
         }
         u8 hitKind = hit->mHitKind;
-        UnkStruct_02007bc4 *source = hit->mOwner;
+        Player *source = hit->mOwner;
         if (hitKind != 1) {
             if (hitKind != 2) {
                 return;
@@ -443,7 +443,7 @@ void Player::func_v2(CollCommon *other) {
             Unk02007bc4A i4 = (Unk02007bc4A) self->mState;
             if (gPlayerStateFlags[i4].mFlags[7] != 0) {
                 UnkStruct_020f18c8 *g = gModeMgr;
-                g->vfunc_51(self->mPartyIndex, self->vfunc_130(), source);
+                g->vfunc_51(self->mPartyIndex, self->vfunc_08(), source);
             }
         }
     }

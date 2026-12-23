@@ -23,7 +23,7 @@ void AllocBillboardDescTexture(Billboard *billboard, ObjDescEntry **entries, s32
                 }
             }
         }
-        AllocTextureVram(GetBillboardTexture(billboard), textureSize, paletteSize);
+        AllocTextureVram(GetBillboardTexture(*billboard), textureSize, paletteSize);
         billboard->mDrawFlags |= 0x10;
     } else {
         for (entryIndex = 0; entryIndex < count; entryIndex++) {
@@ -39,6 +39,6 @@ void AllocBillboardDescTexture(Billboard *billboard, ObjDescEntry **entries, s32
                 }
             }
         }
-        AllocTextureVram(GetBillboardTexture(billboard), textureSize, paletteSize);
+        AllocTextureVram(GetBillboardTexture(*billboard), textureSize, paletteSize);
     }
 }

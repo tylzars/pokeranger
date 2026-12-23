@@ -8,7 +8,7 @@
 
 #pragma thumb off
 
-void RemovePolygonEffect(Unk02068fa4 *effect) {
+void RemovePolygonEffect(PolygonEffect *effect) {
     s32 i;
 
     if (effect->mKind != POLYGON_EFFECT_CURVE_BEAM) {
@@ -23,12 +23,12 @@ void RemovePolygonEffect(Unk02068fa4 *effect) {
             }
         }
     } else {
-        if (effect->mUseHitAreas != 0) {
+        if (effect->mUnk_3c_b.mUseHitAreas != 0) {
             if (gMapMgr->mCurrentMap != NULL) {
                 for (i = 0; i < POLYGON_EFFECT_HIT_AREA_COUNT; i++) {
-                    if (effect->mHitAreaIds[i] != 0) {
+                    if (effect->mUnk_3c_b.mHitAreaIds[i] != 0) {
                         RequestHitAreaRemovalBySerial(&gMapMgr->mCurrentMap->mHitAreas.mActiveList,
-                                                      effect->mHitAreaIds[i]);
+                                                      effect->mUnk_3c_b.mHitAreaIds[i]);
                     }
                 }
             }

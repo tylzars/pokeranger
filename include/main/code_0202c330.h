@@ -25,7 +25,7 @@ struct Bg {
     /* 0x04 */ BgDesc *mDesc;
     /* 0x08 */ RegionBlock *mCharsBlock;
     /* 0x0c */ HeapBlock **mPaletteBlock;
-    /* 0x10 */ void *mScreenMap;
+    /* 0x10 */ u16 *mScreenMap;
     /* 0x14 */ u16 mFlags;
     /* 0x16 */ u16 mBgNumber;
     /* 0x18 */ u16 mScreenEntryCount;

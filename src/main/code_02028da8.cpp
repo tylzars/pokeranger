@@ -52,13 +52,13 @@ void BillboardRef::DrawRefBillboard() {
 
 void BillboardRef::SetRefPosition(Vec3 *pos) {
     if (mBillboard != NULL) {
-        SetBillboardPosition(mBillboard, pos);
+        SetBillboardPosition(*mBillboard, *pos);
     }
 }
 
 void BillboardRef::SetRefData(ObjDescEntry *data) {
     if (mBillboard != NULL) {
-        SetBillboardDataAndRestart(mBillboard, data);
+        SetBillboardDataAndRestart(*mBillboard, data);
     }
 }
 

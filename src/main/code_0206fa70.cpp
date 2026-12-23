@@ -18,7 +18,7 @@ s32 TryTakeArrivedEffect(FlyingEffectSet *flyingEffects) {
 void UpdateFlyingEffects(FlyingEffectSet *flyingEffects) {
     s32 i;
     for (i = 0; i < 8; i++) {
-        if (func_0206fc5c(&flyingEffects->mEffects[i]) != 0) {
+        if (flyingEffects->mEffects[i].func_0206fc5c() != 0) {
             flyingEffects->mArrivedCount = flyingEffects->mArrivedCount + 1;
         }
     }

@@ -30,8 +30,8 @@ static inline s32 IsCharacterPointNearPlayer(Map *map, s32 offsetX, s32 offsetZ)
 }
 void UpdateCharacterSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, Map *map, s32 ignoreScreen, u8 force) {
     CharacterSpawn *spawn;
-    Unk02003260A *character;
-    Unk02003260A *object;
+    Pokemon *character;
+    Character *object;
     s32 kind;
     BOOL fourthMet;
     BOOL thirdMet;
@@ -118,16 +118,16 @@ void UpdateCharacterSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, Map *map
                         character->mCharacterFlags |= 0x1000000;
                     }
                     if ((slot->mCharacterSpawn->mFlags & 4) != 0) {
-                        character->mProbe.mDisabled = 1;
+                        character->mDisabled = 1;
                     }
                     if ((slot->mCharacterSpawn->mFlags & 0x100) != 0) {
                         character->mCharacterFlags |= 0x200000;
                     }
                     u16 spawnFlags = slot->mCharacterSpawn->mFlags;
                     if ((spawnFlags & SPAWN_FLAG_KEEPS_HOME_AREA) != 0) {
-                        ((Pokemon *) character)->SetIgnoresHomeArea(0);
+                        character->SetIgnoresHomeArea(0);
                     } else if ((spawnFlags & SPAWN_FLAG_IGNORES_HOME_AREA) != 0) {
-                        ((Pokemon *) character)->SetIgnoresHomeArea(1);
+                        character->SetIgnoresHomeArea(1);
                     }
                 }
                 slot->mRespawnTimer = SPAWN_RESPAWN_FRAMES;
@@ -142,7 +142,7 @@ void UpdateCharacterSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, Map *map
             return;
         }
         if (slot->mCharacterSpawn->mCharacterId != 0) {
-            object->mUnk_478 = slot->mCharacterSpawn->mCharacterId;
+            object->mSpawnCharacterId = slot->mCharacterSpawn->mCharacterId;
         }
         scriptId = FindYakuScriptId(gMissionData, object);
         if (scriptId == 0) {
@@ -151,7 +151,7 @@ void UpdateCharacterSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, Map *map
         if (scriptId > 0) {
             SetCharacterScript(gCharacterMgr, object, scriptId);
         }
-        slot->mCharacterId = object->mUnk_478;
+        slot->mCharacterId = object->mSpawnCharacterId;
         slot->mScriptId = scriptId;
         FindOrAddCharacterHandle(gCharacterMgr, object);
     } else if (fourthMet == 0) {
@@ -159,9 +159,7 @@ void UpdateCharacterSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, Map *map
             return;
         }
         object = IsCharacterHandleValid(&slot->mCharacter) != 0 ? slot->mCharacter.mCharacter : NULL;
-        if (object != NULL) {
-            object->vfunc_04();
-        }
+        delete object;
         SetCharacterHandle(&slot->mCharacter, NULL);
         slot->mRespawnTimer = 0;
     } else {
@@ -183,9 +181,7 @@ void UpdateCharacterSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, Map *map
             return;
         }
         object = IsCharacterHandleValid(&slot->mCharacter) != 0 ? slot->mCharacter.mCharacter : NULL;
-        if (object != NULL) {
-            object->vfunc_04();
-        }
+        delete object;
         SetCharacterHandle(&slot->mCharacter, NULL);
         slot->mRespawnTimer = 0;
     }

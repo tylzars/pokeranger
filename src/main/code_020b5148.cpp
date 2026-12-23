@@ -29,7 +29,7 @@ void LoadDataFileData(DataFile *dataFile, const void *data, u32 size) {
         offset += dataFile->mClearedChainCount << 3;
     }
     if (offset < dataFile->mFileSize) {
-        dataFile->mNames = (u8 *) data + offset;
+        dataFile->mNames = (const char *) data + offset;
     }
     RelocateDataFile(dataFile);
 }

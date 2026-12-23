@@ -4,5 +4,5 @@
 #include "main/code_02007048.h"
 #include "main/code_020054e0.h"
 
-BOOL LoadBillboardObjDescs(CachedDataFileRef *fileRef, Billboard *billboard, const void *fileName,
+BOOL LoadBillboardObjDescs(CachedDataFileRef *fileRef, Billboard *billboard, const char *fileName,
                            const ObjDescName *entryNames, s32 count, ObjDescEntry **entries, u8 streamed);

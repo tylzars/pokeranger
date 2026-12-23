@@ -203,10 +203,12 @@ public:
     /* e4 */ s32 mBlinkY;
     /* e8 */ MessageWindowObject *mObjects;
     /* ec */ MessageWindowObject *mSourceObject;
-    /* f0 */ u8 mSavedPenPositions[0x4];
+    /* f0 */ u8 mSavedPenPositions[2][2];
     /* f4 */ u16 mKeyWaitFgmNumber;
     /* f6 */ u16 mEndFgmNumber;
     /* f8 */ HSN::FgmHandle mFgmHandle;
+    /* 108 */ u8 mChoice;
+    /* 109 */ u8 mTouchDisabled;
 };
 
 extern const MessageColors gMessageColorsFF01;

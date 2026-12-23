@@ -151,9 +151,9 @@ s32 func_02000ec0() {
 }
 
 void main() {
-    HeapView *previousHeap;
-    HeapView *newHeap;
-    HeapView *previousHeapCopy;
+    HSN::HeapExpBase *volatile previousHeap;
+    HSN::HeapExpBase *newHeap;
+    HSN::HeapExpBase *previousHeapCopy;
     InitializeParams params;
     params.mExtraHeapCount = 2;
     params.mGxDmaNo = 3;
@@ -162,13 +162,13 @@ void main() {
     static HSN::InitializeStd initialize(&params);
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     u32 *buffer = AllocMainArenaRegion(gArenaHeaps, 0);
-    static UnkStruct_02000e10 heapMgr;
+    static HeapMgr heapMgr;
     static HSN::HeapExp gameHeap(buffer, GetAllocSize(0, buffer));
-    newHeap = (HeapView *) &gameHeap;
+    newHeap = &gameHeap;
     previousHeap = ExchangeWord(&gHeapMgr->mCurrentHeap, &newHeap);
     static SaveFileMgr saveFileMgr;
     static GameMainLoop *mainLoop = new GameMainLoop;
     mainLoop->RunGameMainLoop();
-    previousHeapCopy = *(HeapView **) &previousHeap;
+    previousHeapCopy = previousHeap;
     ExchangeWord(&gHeapMgr->mCurrentHeap, &previousHeapCopy);
 }

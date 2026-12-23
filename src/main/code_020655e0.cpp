@@ -3,16 +3,16 @@
 
 #pragma thumb off
 
-u32 GetHitEffectBonus(Unk020655e0 *area) {
-    if (area->mUnk_34 != NULL) {
-        return area->mUnk_34->mHitBonus;
+u32 GetHitEffectBonus(HitArea *area) {
+    if (area->mEffect != NULL) {
+        return area->mEffect->mHitBonus;
     }
     return 0;
 }
 
-u8 IsHitEffectKept(Unk020655e0 *area) {
-    if (area->mUnk_34 != NULL) {
-        return area->mUnk_34->mKeptOnHit;
+u8 IsHitEffectKept(HitArea *area) {
+    if (area->mEffect != NULL) {
+        return area->mEffect->mKeptOnHit;
     }
     return 0;
 }

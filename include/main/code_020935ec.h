@@ -4,7 +4,6 @@
 #include "main/code_02092d04.h"
 
 struct Yakumono;
-struct Unk020f398cD;
 
 struct YakumonoSpawnEntry {
     /* 00 */ u16 mPokemonId;
@@ -41,21 +40,6 @@ void func_02093704(Yakumono *yakumono, s32 partyIndex);
 void func_020936cc(Yakumono *yakumono, s32 number);
 void func_02093698(Yakumono *yakumono, s32 fadeFrames);
 void SetYakumonoVolumeByDistance(Yakumono *yakumono);
-
-typedef struct Unk020f398cE {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ u8 mUnk_0c;
-} Unk020f398cE;
-
-typedef struct Unk020f398cC {
-    /* 00 */ u8 pad_00[0x2];
-    /* 02 */ u8 mUnk_02;
-    /* 03 */ u8 pad_03[0x1f];
-    /* 22 */ u16 mSpeciesNo;
-    /* 24 */ u8 pad_24[0x8];
-    /* 2c */ Unk020f398cD *mWazaData;
-    /* 30 */ Unk020f398cE *mUnk_30;
-} Unk020f398cC;
 
 typedef struct Unk020942a0 {
     /* 000 */ u8 pad_000[0x4f8];

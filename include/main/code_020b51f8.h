@@ -18,6 +18,8 @@ struct HeapBlock {
 
 // First-fit allocator over an address range.
 struct BlockHeap {
+    BlockHeap() : mStart(0), mEnd(0), mHead(0), mTail(0) {}
+
     /* 0x00 */ u32 mStart;
     /* 0x04 */ u32 mEnd;
     /* 0x08 */ HeapBlock *mHead;

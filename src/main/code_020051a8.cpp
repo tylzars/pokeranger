@@ -4,17 +4,17 @@
 
 #pragma thumb on
 
-s32 GetCharacterMoveX(UnkStruct_02007bc4 *character) {
-    return character->mUnk_3fc;
+s32 GetCharacterMoveX(Character *character) {
+    return character->mMoveInputX;
 }
 
-s32 GetCharacterMoveY(UnkStruct_02007bc4 *character) {
-    return character->mUnk_400;
+s32 GetCharacterMoveY(Character *character) {
+    return character->mMoveInputY;
 }
 
-s32 UnkStruct_02007bc4::func_020051a8() {
-    s32 moveX = mUnk_3fc;
-    s32 moveY = mUnk_400;
+s32 Character::func_020051a8() {
+    s32 moveX = mMoveInputX;
+    s32 moveY = mMoveInputY;
     s32 i;
     if (moveX != 0 && moveY != 0) {
         for (i = 0; i < 10 && (moveX < 0 ? -moveX : moveX) < 0x1000 && (moveY < 0 ? -moveY : moveY) < 0x1000; i++) {

@@ -31,6 +31,7 @@
 #include "main/code_02001afc.h"
 #include "main/code_020a604c.h"
 #include "main/code_02047210.h"
+#include "main/code_0203f27c.h"
 
 #pragma thumb off
 
@@ -56,7 +57,7 @@ s32 Yakumono::GetZukanNo() {
 }
 
 s32 Yakumono::GetMapIconKind() {
-    if (IsCharacterShownOnMap((Unk02003260A *) this) != 0 && mListEntry != 0) {
+    if (IsCharacterShownOnMap(this) != 0 && mListEntry != 0) {
         switch (mListEntry->mUnk_1a) {
             case 1:
                 if (mListEntry->mSpecies != 0) {
@@ -232,7 +233,7 @@ void InitYakumonoSpawns(Yakumono *yakumono) {
                     }
                 }
                 if (yakumono->mUnk_5d4[i].mUnk_10 != 0) {
-                    Unk020f398cC *record = gPokemonDataTable->mEntries[yakumono->mUnk_5d4[i].mUnk_10].mRecord;
+                    PokemonRecord *record = gPokemonDataTable->mEntries[yakumono->mUnk_5d4[i].mUnk_10].mRecord;
                     if (yakumono->MapAccess::mUnk_00 != 0) {
                         u16 speciesNo = record->mSpeciesNo;
                         u8 *speciesCounts = yakumono->MapAccess::mUnk_00->mSpeciesCaptureCounts;
@@ -317,7 +318,7 @@ BOOL TryStartNearbyYakumonoAction(Yakumono *yakumono) {
                 position.x = source->x;
                 position.y = source->y;
                 position.z = source->z;
-                SubtractFromVec(&offset, &position);
+                SubtractFromVec(&offset, position);
                 if (VEC_Mag(&offset) < yakumono->mUnk_5d4[i].mUnk_14) {
                     YakumonoReaction *action = &yakumono->mListEntry->mReactions[i];
                     ClearYakumonoTotals(yakumono);
@@ -351,7 +352,7 @@ void AdvanceYakumonoExtraSpawn(Yakumono *yakumono) {
                     s32 percent;
                     s32 scale;
                     Vec3 scaleVec;
-                    SetBillboardColor(billboard, 0x7fff);
+                    SetBillboardColor(*billboard, 0x7fff);
                     percent = yakumono->mDrawDesc->mScalePercent;
                     if (percent == 100) {
                         scale = 0x1000;
@@ -365,7 +366,7 @@ void AdvanceYakumonoExtraSpawn(Yakumono *yakumono) {
                     Vec3 position = *yakumono->vfunc_08();
                     position.x += NextRandomBelow(&gMapMgr->mRandom, 0x7fff) - 0x3fff;
                     position.z += NextRandomBelow(&gMapMgr->mRandom, 0x7fff) - 0x3fff;
-                    SetBillboardPosition(billboard, &position);
+                    SetBillboardPosition(*billboard, position);
                     billboard->mPaletteRow = yakumono->mPaletteRow;
                 }
             }
@@ -385,7 +386,7 @@ void AdvanceYakumonoExtras(Yakumono *yakumono) {
                     Vec3 position = *yakumono->vfunc_08();
                     position.x += NextRandomBelow(&gMapMgr->mRandom, 0x3fff) - 0x1fff;
                     position.z += NextRandomBelow(&gMapMgr->mRandom, 0x3fff) - 0x1fff;
-                    SetBillboardPosition(billboard, &position);
+                    SetBillboardPosition(*billboard, position);
                 }
             }
         }
@@ -425,14 +426,14 @@ void func_02093704(Yakumono *yakumono, s32 partyIndex) {
 
 void func_020936cc(Yakumono *yakumono, s32 number) {
     if (number < 200) {
-        ((HSN::FgmHandle *) &yakumono->mUnk_4d0)->Play(number);
+        (&yakumono->mUnk_4d0)->Play(number);
     } else {
         PlaySharedStream(&yakumono->mUnk_4f0, number, 1);
     }
 }
 
 void func_02093698(Yakumono *yakumono, s32 fadeFrames) {
-    ((HSN::FgmHandle *) &yakumono->mUnk_4d0)->Stop(fadeFrames);
+    (&yakumono->mUnk_4d0)->Stop(fadeFrames);
     StopSharedStream(&yakumono->mUnk_4f0, fadeFrames);
 }
 
@@ -461,6 +462,6 @@ void SetYakumonoVolumeByDistance(Yakumono *yakumono) {
         Unk020935ecA scale = Unk020935ecA_0;
         x = (x - 200) * 127 * scale / -1200000;
     }
-    ((HSN::FgmHandle *) &yakumono->mUnk_4d0)->SetVolume(x);
+    (&yakumono->mUnk_4d0)->SetVolume(x);
 }
 #pragma thumb on

@@ -132,11 +132,11 @@ Telop::Telop(s32 rowId)
     lookAtCopy.z = lookAt.z;
     CopyVec(&mCamera.mLookAt, &lookAtCopy);
     SetVec(&billboardPosition, 0, 0, 0x800);
-    SetBillboardPosition(&mBillboard, &billboardPosition);
+    SetBillboardPosition(mBillboard, billboardPosition);
     SetVec(&secondPosition, 0, 0, 0x800);
-    SetBillboardPosition(&mSecondBillboard, &secondPosition);
-    GetBillboardTexture(&mBillboard)->mFlags |= 0x20;
-    GetBillboardTexture(&mSecondBillboard)->mFlags |= TEXTURE_VRAM_LARGE_PALETTE;
+    SetBillboardPosition(mSecondBillboard, secondPosition);
+    GetBillboardTexture(mBillboard)->mFlags |= 0x20;
+    GetBillboardTexture(mSecondBillboard)->mFlags |= TEXTURE_VRAM_LARGE_PALETTE;
     Start(rowId);
 }
 
@@ -158,8 +158,8 @@ void Telop::ReleaseData() {
 }
 
 void Telop::ReleaseVram() {
-    ReleaseTextureVram(GetBillboardTexture(&mBillboard));
-    ReleaseTextureVram(GetBillboardTexture(&mSecondBillboard));
+    ReleaseTextureVram(GetBillboardTexture(mBillboard));
+    ReleaseTextureVram(GetBillboardTexture(mSecondBillboard));
 }
 
 BOOL Telop::IsDone() {
@@ -186,8 +186,8 @@ void Telop::Update() {
             }
             Vec3 position = mPosition;
             position.y = position.y + mOffsetY;
-            SetBillboardPosition(&mBillboard, &position);
-            SetBillboardPosition(&mSecondBillboard, &position);
+            SetBillboardPosition(mBillboard, position);
+            SetBillboardPosition(mSecondBillboard, position);
             if (mAlpha < TELOP_ALPHA_MAX) {
                 mAlpha = mAlpha + 0x1e00;
             }
@@ -282,19 +282,19 @@ void Telop::StartEx(s32 rowId, s32 variant) {
         func_020d59ac(descName, gTelopTable[rowId].mDescPrefix);
         func_020d5918(descName, "ObjDesc");
         objDesc = (ObjDescEntry *) FindDataFileEntry(mDataFile, descName);
-        SetBillboardDataAndRestart(&mBillboard, objDesc);
+        SetBillboardDataAndRestart(mBillboard, objDesc);
         SetVec(&position, 0, gTelopTable[rowId].mPositionY << 9, 0x800);
         mPosition.x = position.x;
         mPosition.y = position.y;
         mPosition.z = position.z;
         mPosition.y += 0x100;
-        SetBillboardPosition(&mBillboard, &mPosition);
+        SetBillboardPosition(mBillboard, mPosition);
         SetAnim(&mBillboard.mAnim, mBillboard.mData, gTelopTable[rowId].mAnimId);
         AdvanceBillboardAnim(&mBillboard);
         s32 secondIndex = gTelopTable[rowId].mSecondAnimId;
         if (secondIndex != -1) {
-            SetBillboardDataAndRestart(&mSecondBillboard, objDesc);
-            SetBillboardPosition(&mSecondBillboard, &mPosition);
+            SetBillboardDataAndRestart(mSecondBillboard, objDesc);
+            SetBillboardPosition(mSecondBillboard, mPosition);
             SetAnim(&mSecondBillboard.mAnim, mSecondBillboard.mData, variant + secondIndex);
             AdvanceBillboardAnim(&mSecondBillboard);
             mSecondBillboardVisible = TRUE;

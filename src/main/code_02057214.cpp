@@ -10,7 +10,7 @@
 
 #pragma thumb off
 
-static inline s32 GetProbeFlowBits(MapColl *probe, Vec3 *pos) {
+static inline s32 GetProbeFlowBits(MapColl &probe, Vec3 *pos) {
     s32 collision = GetProbeCollisionBitsAt(probe, pos, (MAP_ATTR_FLOW | MAP_ATTR_FLOW_KIND | MAP_ATTR_FLOW_DIR));
     if ((collision & MAP_ATTR_FLOW) == 0) {
         collision = 0;
@@ -105,7 +105,7 @@ static inline void SubtractFlowVecCopy(Vec3 *vec, Vec3 *subtracted) {
     copy.x = subtracted->x;
     copy.y = subtracted->y;
     copy.z = subtracted->z;
-    SubtractFromVec(vec, &copy);
+    SubtractFromVec(vec, copy);
 }
 
 s32 GetMapNonFlowCollisionAt(Vec3 *pos) {
@@ -152,7 +152,7 @@ s32 IsMapCellOverridden(Vec3 *pos) {
     return FALSE;
 }
 
-BOOL IsAreaFreeAtCellOffset(MapColl *probe, Vec3 *pos, s32 cellsX, s32 cellsZ) {
+BOOL IsAreaFreeAtCellOffset(MapColl &probe, Vec3 *pos, s32 cellsX, s32 cellsZ) {
     Vec3 target;
     target.x = pos->x + (cellsX << 12);
     target.y = pos->y;
@@ -160,144 +160,145 @@ BOOL IsAreaFreeAtCellOffset(MapColl *probe, Vec3 *pos, s32 cellsX, s32 cellsZ) {
     return IsProbeAreaFree(probe, &target);
 }
 
-s32 FindSidestepDirection(MapColl *probe, Vec3 *pos, Vec3 *move, Vec3 *direction) {
+s32 FindSidestepDirection(MapColl &probe, Vec3 *pos, Vec3 *move, Vec3 *direction) {
     s32 stepX;
     s32 stepZ;
     Vec3 dir;
-    if (move->x > 0x800) {
-        if (IsAreaFreeAtCellOffset(probe, pos, 1, 1) != 0) {
-            stepX = 1;
-            stepZ = 1;
-            goto found;
+    do {
+        if (move->x > 0x800) {
+            if (IsAreaFreeAtCellOffset(probe, pos, 1, 1) != 0) {
+                stepX = 1;
+                stepZ = 1;
+                break;
+            }
+            if (IsAreaFreeAtCellOffset(probe, pos, 1, -1) != 0) {
+                stepX = 1;
+                stepZ = -1;
+                break;
+            }
+            if (IsAreaFreeAtCellOffset(probe, pos, 1, 2) != 0) {
+                stepX = 1;
+                stepZ = 1;
+                break;
+            }
+            if (IsAreaFreeAtCellOffset(probe, pos, 1, -2) != 0) {
+                stepX = 1;
+                stepZ = -1;
+                break;
+            }
+            if (IsAreaFreeAtCellOffset(probe, pos, 1, 3) != 0) {
+                stepX = 1;
+                stepZ = 1;
+                break;
+            }
+            if (IsAreaFreeAtCellOffset(probe, pos, 1, -3) != 0) {
+                stepX = 1;
+                stepZ = -1;
+                break;
+            }
+        } else if (move->x < -0x800) {
+            if (IsAreaFreeAtCellOffset(probe, pos, -1, 1) != 0) {
+                stepX = -1;
+                stepZ = 1;
+                break;
+            }
+            if (IsAreaFreeAtCellOffset(probe, pos, -1, -1) != 0) {
+                stepX = -1;
+                stepZ = -1;
+                break;
+            }
+            if (IsAreaFreeAtCellOffset(probe, pos, -1, 2) != 0) {
+                stepX = -1;
+                stepZ = 1;
+                break;
+            }
+            if (IsAreaFreeAtCellOffset(probe, pos, -1, -2) != 0) {
+                stepX = -1;
+                stepZ = -1;
+                break;
+            }
+            if (IsAreaFreeAtCellOffset(probe, pos, -1, 3) != 0) {
+                stepX = -1;
+                stepZ = 1;
+                break;
+            }
+            if (IsAreaFreeAtCellOffset(probe, pos, -1, -3) != 0) {
+                stepX = -1;
+                stepZ = -1;
+                break;
+            }
+        } else if (move->z > 0x800) {
+            if (IsAreaFreeAtCellOffset(probe, pos, 1, 1) != 0) {
+                stepX = 1;
+                stepZ = 1;
+                break;
+            }
+            if (IsAreaFreeAtCellOffset(probe, pos, -1, 1) != 0) {
+                stepX = -1;
+                stepZ = 1;
+                break;
+            }
+            if (IsAreaFreeAtCellOffset(probe, pos, 2, 1) != 0) {
+                stepX = 1;
+                stepZ = 1;
+                break;
+            }
+            if (IsAreaFreeAtCellOffset(probe, pos, -2, 1) != 0) {
+                stepX = -1;
+                stepZ = 1;
+                break;
+            }
+            if (IsAreaFreeAtCellOffset(probe, pos, 3, 1) != 0) {
+                stepX = 1;
+                stepZ = 1;
+                break;
+            }
+            if (IsAreaFreeAtCellOffset(probe, pos, -3, 1) != 0) {
+                stepX = -1;
+                stepZ = 1;
+                break;
+            }
+        } else if (move->z < -0x800) {
+            if (IsAreaFreeAtCellOffset(probe, pos, 1, -1) != 0) {
+                stepX = 1;
+                stepZ = -1;
+                break;
+            }
+            if (IsAreaFreeAtCellOffset(probe, pos, -1, -1) != 0) {
+                stepX = -1;
+                stepZ = -1;
+                break;
+            }
+            if (IsAreaFreeAtCellOffset(probe, pos, 2, -1) != 0) {
+                stepX = 1;
+                stepZ = -1;
+                break;
+            }
+            if (IsAreaFreeAtCellOffset(probe, pos, -2, -1) != 0) {
+                stepX = -1;
+                stepZ = -1;
+                break;
+            }
+            if (IsAreaFreeAtCellOffset(probe, pos, 3, -1) != 0) {
+                stepX = 1;
+                stepZ = -1;
+                break;
+            }
+            if (IsAreaFreeAtCellOffset(probe, pos, -3, -1) != 0) {
+                stepX = -1;
+                stepZ = -1;
+                break;
+            }
         }
-        if (IsAreaFreeAtCellOffset(probe, pos, 1, -1) != 0) {
-            stepX = 1;
-            stepZ = -1;
-            goto found;
-        }
-        if (IsAreaFreeAtCellOffset(probe, pos, 1, 2) != 0) {
-            stepX = 1;
-            stepZ = 1;
-            goto found;
-        }
-        if (IsAreaFreeAtCellOffset(probe, pos, 1, -2) != 0) {
-            stepX = 1;
-            stepZ = -1;
-            goto found;
-        }
-        if (IsAreaFreeAtCellOffset(probe, pos, 1, 3) != 0) {
-            stepX = 1;
-            stepZ = 1;
-            goto found;
-        }
-        if (IsAreaFreeAtCellOffset(probe, pos, 1, -3) != 0) {
-            stepX = 1;
-            stepZ = -1;
-            goto found;
-        }
-    } else if (move->x < -0x800) {
-        if (IsAreaFreeAtCellOffset(probe, pos, -1, 1) != 0) {
-            stepX = -1;
-            stepZ = 1;
-            goto found;
-        }
-        if (IsAreaFreeAtCellOffset(probe, pos, -1, -1) != 0) {
-            stepX = -1;
-            stepZ = -1;
-            goto found;
-        }
-        if (IsAreaFreeAtCellOffset(probe, pos, -1, 2) != 0) {
-            stepX = -1;
-            stepZ = 1;
-            goto found;
-        }
-        if (IsAreaFreeAtCellOffset(probe, pos, -1, -2) != 0) {
-            stepX = -1;
-            stepZ = -1;
-            goto found;
-        }
-        if (IsAreaFreeAtCellOffset(probe, pos, -1, 3) != 0) {
-            stepX = -1;
-            stepZ = 1;
-            goto found;
-        }
-        if (IsAreaFreeAtCellOffset(probe, pos, -1, -3) != 0) {
-            stepX = -1;
-            stepZ = -1;
-            goto found;
-        }
-    } else if (move->z > 0x800) {
-        if (IsAreaFreeAtCellOffset(probe, pos, 1, 1) != 0) {
-            stepX = 1;
-            stepZ = 1;
-            goto found;
-        }
-        if (IsAreaFreeAtCellOffset(probe, pos, -1, 1) != 0) {
-            stepX = -1;
-            stepZ = 1;
-            goto found;
-        }
-        if (IsAreaFreeAtCellOffset(probe, pos, 2, 1) != 0) {
-            stepX = 1;
-            stepZ = 1;
-            goto found;
-        }
-        if (IsAreaFreeAtCellOffset(probe, pos, -2, 1) != 0) {
-            stepX = -1;
-            stepZ = 1;
-            goto found;
-        }
-        if (IsAreaFreeAtCellOffset(probe, pos, 3, 1) != 0) {
-            stepX = 1;
-            stepZ = 1;
-            goto found;
-        }
-        if (IsAreaFreeAtCellOffset(probe, pos, -3, 1) != 0) {
-            stepX = -1;
-            stepZ = 1;
-            goto found;
-        }
-    } else if (move->z < -0x800) {
-        if (IsAreaFreeAtCellOffset(probe, pos, 1, -1) != 0) {
-            stepX = 1;
-            stepZ = -1;
-            goto found;
-        }
-        if (IsAreaFreeAtCellOffset(probe, pos, -1, -1) != 0) {
-            stepX = -1;
-            stepZ = -1;
-            goto found;
-        }
-        if (IsAreaFreeAtCellOffset(probe, pos, 2, -1) != 0) {
-            stepX = 1;
-            stepZ = -1;
-            goto found;
-        }
-        if (IsAreaFreeAtCellOffset(probe, pos, -2, -1) != 0) {
-            stepX = -1;
-            stepZ = -1;
-            goto found;
-        }
-        if (IsAreaFreeAtCellOffset(probe, pos, 3, -1) != 0) {
-            stepX = 1;
-            stepZ = -1;
-            goto found;
-        }
-        if (IsAreaFreeAtCellOffset(probe, pos, -3, -1) != 0) {
-            stepX = -1;
-            stepZ = -1;
-            goto found;
-        }
-    }
-    return FALSE;
-found:
+        return FALSE;
+    } while (0);
     SetVec(&dir, stepX << 12, 0, stepZ << 12);
     NormalizeVec(&dir);
     *direction = dir;
     return TRUE;
 }
 
-s32 MoveWithoutCollision(MapColl *probe, Vec3 *pos, Vec3 *target, Vec3 *result) {
+s32 MoveWithoutCollision(MapColl &probe, Vec3 *pos, Vec3 *target, Vec3 *result) {
     if (SetProbeCurrentMap(probe) != 0) {
         NopMapCollProbe(probe);
     }
@@ -305,13 +306,13 @@ s32 MoveWithoutCollision(MapColl *probe, Vec3 *pos, Vec3 *target, Vec3 *result) 
     return FALSE;
 }
 
-s32 MoveAndStopAtHit(MapColl *probe, Vec3 *pos, Vec3 *target, Vec3 *result) {
+s32 MoveAndStopAtHit(MapColl &probe, Vec3 *pos, Vec3 *target, Vec3 *result) {
     Vec3 moved = *target;
     s32 height = moved.y;
     BOOL blocked = FALSE;
     if (SetProbeCurrentMap(probe) != 0) {
         if (SweepProbeAgainstWalls(probe, pos, &moved) != 0) {
-            Vec3 hitPos = probe->mHitPos;
+            Vec3 hitPos = probe.mHitPos;
             moved = hitPos;
             blocked = TRUE;
         }
@@ -347,14 +348,14 @@ u8 GetFlowKindCentering(Unk02058450E *mapSpecial, s32 kind) {
     return mapSpecial->mUnk_50[kind].mCentering;
 }
 
-Vec3Result GetFlowPushAt(MapColl *probe, Vec3 *pos, s32 applyAll) {
+Vec3Result GetFlowPushAt(MapColl &probe, Vec3 *pos, s32 applyAll) {
     Vec3 push;
     Vec3 cellPush;
     Vec3 center;
     Vec3 basePush;
     SetVec(&push, 0, 0, 0);
-    if (probe->mMap != NULL) {
-        MapSpecial *mapSpecial = probe->mMap->mSpecial;
+    if (probe.mMap != NULL) {
+        MapSpecial *mapSpecial = probe.mMap->mSpecial;
         s32 mode;
         s32 attr;
         s32 kind;
@@ -366,72 +367,67 @@ Vec3Result GetFlowPushAt(MapColl *probe, Vec3 *pos, s32 applyAll) {
             mode = mapSpecial->GetBaseFlowMode();
         }
         if (applyAll != 0 || (mode == 1 && applyAll == 0) || mode == 3) {
-            mapSpecial = probe->mMap->mSpecial;
+            mapSpecial = probe.mMap->mSpecial;
             basePush = GetMapSpecialBaseFlow(mapSpecial, pos);
-            AddToVec(&push, &basePush);
+            AddToVec(&push, basePush);
         }
-        if ((GetProbeFlowBits(probe, pos) & 0x80000000) == 0) {
-            goto end;
-        }
-        attr = GetProbeFlowBits(probe, pos);
-        kind = attr & 3;
-        direction = attr & 0x30;
-        mapSpecial = probe->mMap->mSpecial;
-        if (mapSpecial == NULL) {
-            mode = 0;
-        } else {
-            mode = mapSpecial->GetFlowKindMode(kind);
-        }
-        if (applyAll != 0 || (mode == 1 && applyAll == 0) || mode == 3) {
-        } else {
-            goto end;
-        }
-        mapSpecial = probe->mMap->mSpecial;
-        if (mapSpecial == NULL) {
-            value = 0;
-        } else {
-            value = mapSpecial->GetFlowKindSpeed(kind);
-        }
-        if (value == 0) {
-            goto end;
-        }
-        cellPush.z = 0;
-        cellPush.y = 0;
-        cellPush.x = 0;
-        if (direction == FLOW_DIR_NEG_Z) {
-            cellPush.z = -value;
-        } else if (direction == FLOW_DIR_POS_Z) {
-            cellPush.z = value;
-        } else if (direction == FLOW_DIR_NEG_X) {
-            cellPush.x = -value;
-        } else if (direction == FLOW_DIR_POS_X) {
-            cellPush.x = value;
-        }
-        mapSpecial = probe->mMap->mSpecial;
-        if (mapSpecial == NULL) {
-            value = 0;
-        } else {
-            value = mapSpecial->GetFlowKindCentering(kind);
-        }
-        if (value != 0) {
-            center = *pos;
-            if (direction == FLOW_DIR_NEG_Z || direction == FLOW_DIR_POS_Z) {
-                center.x = (center.x / 0x2000) << 13;
-                center.x += 0x1000;
-            } else if (direction == FLOW_DIR_NEG_X || direction == FLOW_DIR_POS_X) {
-                center.z = (center.z / 0x2000) << 13;
-                center.z += 0x1000;
+        if ((GetProbeFlowBits(probe, pos) & 0x80000000) != 0) {
+            attr = GetProbeFlowBits(probe, pos);
+            kind = attr & 3;
+            direction = attr & 0x30;
+            mapSpecial = probe.mMap->mSpecial;
+            if (mapSpecial == NULL) {
+                mode = 0;
+            } else {
+                mode = mapSpecial->GetFlowKindMode(kind);
             }
-            SubtractFlowVecCopy(&center, pos);
-            center.y = 0;
-            if (GetVecLengthXZ(&center) > 0x200) {
-                ResizeVec(&center, 0x200);
+            if (applyAll != 0 || (mode == 1 && applyAll == 0) || mode == 3) {
+                mapSpecial = probe.mMap->mSpecial;
+                if (mapSpecial == NULL) {
+                    value = 0;
+                } else {
+                    value = mapSpecial->GetFlowKindSpeed(kind);
+                }
+                if (value != 0) {
+                    cellPush.z = 0;
+                    cellPush.y = 0;
+                    cellPush.x = 0;
+                    if (direction == FLOW_DIR_NEG_Z) {
+                        cellPush.z = -value;
+                    } else if (direction == FLOW_DIR_POS_Z) {
+                        cellPush.z = value;
+                    } else if (direction == FLOW_DIR_NEG_X) {
+                        cellPush.x = -value;
+                    } else if (direction == FLOW_DIR_POS_X) {
+                        cellPush.x = value;
+                    }
+                    mapSpecial = probe.mMap->mSpecial;
+                    if (mapSpecial == NULL) {
+                        value = 0;
+                    } else {
+                        value = mapSpecial->GetFlowKindCentering(kind);
+                    }
+                    if (value != 0) {
+                        center = *pos;
+                        if (direction == FLOW_DIR_NEG_Z || direction == FLOW_DIR_POS_Z) {
+                            center.x = (center.x / 0x2000) << 13;
+                            center.x += 0x1000;
+                        } else if (direction == FLOW_DIR_NEG_X || direction == FLOW_DIR_POS_X) {
+                            center.z = (center.z / 0x2000) << 13;
+                            center.z += 0x1000;
+                        }
+                        SubtractFlowVecCopy(&center, pos);
+                        center.y = 0;
+                        if (GetVecLengthXZ(&center) > 0x200) {
+                            ResizeVec(&center, 0x200);
+                        }
+                        AddToVec(&cellPush, center);
+                    }
+                    AddToVec(&push, cellPush);
+                }
             }
-            AddToVec(&cellPush, &center);
         }
-        AddToVec(&push, &cellPush);
     }
-end:
     return (Vec3Result &) push;
 }
 
@@ -439,13 +435,13 @@ u8 GetFlowKindLock(Unk02058450E *mapSpecial, s32 kind) {
     return mapSpecial->mUnk_50[kind].mLock;
 }
 
-s32 IsFlowLockedAt(MapColl *probe, Vec3 *pos) {
+s32 IsFlowLockedAt(MapColl &probe, Vec3 *pos) {
     s32 kind;
     s32 locked;
     Map *map;
     if ((GetProbeFlowBits(probe, pos) & 0x80000000) != 0) {
         kind = GetProbeFlowBits(probe, pos) & 3;
-        map = probe->mMap;
+        map = probe.mMap;
         if (map != NULL) {
             map = FindCollMapAtPosition(pos);
         }
