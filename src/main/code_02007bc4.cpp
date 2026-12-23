@@ -77,7 +77,7 @@ s32 UnkStruct_02007bc4::func_02008618(Unk02003260A *param_1) {
         t.z -= 0x200;
         SetRunControl(data_020f1884, param_1, &t);
         param_1->mUnk_2fc.mDisabled = 1;
-        param_1->mUnk_2bf &= ~0x20;
+        param_1->mUnk_2bf &= ~COLLISION_FLAG_SOLID;
     }
     mUnk_65c = 0;
     ClearVelocity();

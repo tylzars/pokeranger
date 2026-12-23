@@ -6,6 +6,7 @@
 #include "registers.h"
 #include "main/code_0206fd84.h"
 #include "main/code_02047210.h"
+#include "main/code_0200568c.h"
 
 #pragma thumb off
 
@@ -177,8 +178,8 @@ s32 AddLoopAroundCharacters(CaptureLine *line, Unk02022808B *points, s32 pointCo
     insideCount = 0;
     for (character = ((const MapMgr *) data_020f44bc)->mUnk_6f2c->vfunc_10()->mFirst; character != 0;
          character = character->mNext) {
-        if ((character->mCharacterFlags & 16) != 0 && (character->mFlags & 1) != 0 && character->mCaptureStarted == 0 &&
-            character->mCaptureOrder == 0 && character->IsCapturableNow() != 0) {
+        if ((character->mCharacterFlags & 16) != 0 && (character->mFlags & COLLISION_FLAG_ENABLED) != 0 &&
+            character->mCaptureStarted == 0 && character->mCaptureOrder == 0 && character->IsCapturableNow() != 0) {
             Vec3 *worldPos = character->vfunc_4();
             s32 x = worldPos->x - viewOrigin.x - 0x1000 >> 9;
             s32 z = worldPos->z - worldPos->y - viewOrigin.z - 0x600 >> 9;

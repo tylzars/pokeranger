@@ -19,28 +19,28 @@ static inline u32 func_020b0838_inline2(CompressibleFile *f, s32 n) {
     return GetFileDataSize(f) * n;
 }
 
-Unk020f4fc8 *func_020b0838(Unk020f4fc8 *a) {
+ItemTable *func_020b0838(ItemTable *a) {
     DataFile u;
     CompressibleFile f;
     s32 i;
     s32 n;
     u8 *p;
-    a->mUnk_10 = 0;
+    a->mParams = 0;
     data_020f4fc8 = a;
     InitAndOpenFile(&f, "item/item_csv.dat");
-    a->mUnk_08 = AllocBlock(func_020b0838_inline2(&f, 1));
-    ReadFileData(&f, a->mUnk_08, 0);
-    DC_FlushRange(a->mUnk_08, GetFileDataSize(&f));
+    a->mFile = AllocBlock(func_020b0838_inline2(&f, 1));
+    ReadFileData(&f, a->mFile, 0);
+    DC_FlushRange(a->mFile, GetFileDataSize(&f));
     n = GetFileDataSize(&f);
-    p = (u8 *) a->mUnk_08;
+    p = (u8 *) a->mFile;
     ClearDataFile(&u);
     LoadDataFileData(&u, p, n);
-    a->mUnk_0c = (Unk020f4fc8C *) FindDataFileEntry(&u, "itemflag");
-    a->mUnk_10 = (Unk020f4fc8B *) FindDataFileEntry(&u, "param");
-    a->mUnk_00 = *(s32 *) FindDataFileEntry(&u, "max");
+    a->mFlagData = (Unk020f4fc8C *) FindDataFileEntry(&u, "itemflag");
+    a->mParams = (ItemParam *) FindDataFileEntry(&u, "param");
+    a->mIdLimit = *(s32 *) FindDataFileEntry(&u, "max");
     a->mUnk_04 = 0;
-    for (i = 1; i < a->mUnk_00; i++) {
-        if (a->mUnk_10[i].mUnk_13 != 0) {
+    for (i = 1; i < a->mIdLimit; i++) {
+        if (a->mParams[i].mUnk_13 != 0) {
             a->mUnk_04++;
         }
     }
@@ -50,10 +50,10 @@ Unk020f4fc8 *func_020b0838(Unk020f4fc8 *a) {
     return a;
 }
 
-Unk020f4fc8 *data_020f4fc8;
+ItemTable *data_020f4fc8;
 
-Unk020f4fc8 *func_020b0820(Unk020f4fc8 *a) {
+ItemTable *func_020b0820(ItemTable *a) {
     data_020f4fc8 = 0;
-    FreeBlock(a->mUnk_08);
+    FreeBlock(a->mFile);
     return a;
 }

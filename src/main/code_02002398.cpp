@@ -11,60 +11,60 @@
 
 #pragma thumb on
 
-void func_020026c0(CharacterMgr *a, s32 b) {
-    Unk02003260A *p = a->mUnk_1c;
-    while (p != 0) {
-        if (b != 0) {
-            p->mUnk_418 &= 0xfffffc1f;
-            p->mUnk_418 |= 0x100;
+void func_020026c0(CharacterMgr *mgr, s32 marked) {
+    Unk02003260A *character = mgr->mUnk_1c;
+    while (character != NULL) {
+        if (marked != 0) {
+            character->mUnk_418 &= 0xfffffc1f;
+            character->mUnk_418 |= 0x100;
         } else {
-            p->mUnk_418 &= 0xfffffeff;
+            character->mUnk_418 &= 0xfffffeff;
         }
-        p = p->mUnk_37c;
+        character = character->mUnk_37c;
     }
 }
 
-void func_0200267c(CharacterMgr *a) {
-    Unk02003260A *p = a->mUnk_1c;
-    while (p != 0) {
-        p->mUnk_418 &= ~0x20;
-        p->mUnk_418 &= ~0x40;
-        p->mUnk_418 &= ~0x80;
-        p->mUnk_418 &= 0xfffffeff;
-        p = p->mUnk_37c;
+void func_0200267c(CharacterMgr *mgr) {
+    Unk02003260A *character = mgr->mUnk_1c;
+    while (character != NULL) {
+        character->mUnk_418 &= ~0x20;
+        character->mUnk_418 &= ~0x40;
+        character->mUnk_418 &= ~0x80;
+        character->mUnk_418 &= 0xfffffeff;
+        character = character->mUnk_37c;
     }
 }
 
-void func_020025a0(CharacterMgr *a) {
+void UpdateOutlinePalettes(CharacterMgr *mgr) {
     s32 i;
-    u16 *q;
+    u16 *dest;
     s32 j;
-    u16 c;
-    u16 d;
-    a->mUnk_2c = 0x600;
+    u16 oldColor;
+    u16 newColor;
+    mgr->mUnk_2c = 0x600;
     for (i = 0; i < 5; i++) {
-        if (a->mUnk_30[i].mFadeTimer == 0) {
-            if (data_020dc6ac[i].mUnk_00 == a->mUnk_30[i].mEndColor) {
-                StartColorFade(&a->mUnk_30[i], data_020dc6ac[i].mUnk_02, 30, data_020dc6ac[i].mUnk_04);
+        if (mgr->mUnk_30[i].mFadeTimer == 0) {
+            if (data_020dc6ac[i].mUnk_00 == mgr->mUnk_30[i].mEndColor) {
+                StartColorFade(&mgr->mUnk_30[i], data_020dc6ac[i].mUnk_02, 30, data_020dc6ac[i].mUnk_04);
             } else {
-                StartColorFade(&a->mUnk_30[i], data_020dc6ac[i].mUnk_00, 30, data_020dc6ac[i].mUnk_04);
+                StartColorFade(&mgr->mUnk_30[i], data_020dc6ac[i].mUnk_00, 30, data_020dc6ac[i].mUnk_04);
             }
         }
     }
     for (i = 0; i < 5; i++) {
-        c = a->mUnk_30[i].mColor;
-        AdvanceColorFade(&a->mUnk_30[i]);
-        d = a->mUnk_30[i].mColor;
-        if (GetVramPaletteOffset(&a->mUnk_94[i]) == 0) {
-            AllocTextureVram(&a->mUnk_94[i], 0, 128);
+        oldColor = mgr->mUnk_30[i].mColor;
+        AdvanceColorFade(&mgr->mUnk_30[i]);
+        newColor = mgr->mUnk_30[i].mColor;
+        if (GetVramPaletteOffset(&mgr->mUnk_94[i]) == 0) {
+            AllocTextureVram(&mgr->mUnk_94[i], 0, 128);
         }
-        if (GetVramPaletteOffset(&a->mUnk_94[i]) != 0 && c != d) {
-            q = a->mUnk_d0[i];
+        if (GetVramPaletteOffset(&mgr->mUnk_94[i]) != 0 && oldColor != newColor) {
+            dest = mgr->mUnk_d0[i];
             for (j = 0; j < 64; j++) {
-                *q++ = d;
+                *dest++ = newColor;
             }
-            DC_FlushRange(a->mUnk_d0[i], 128);
-            func_020b5f7c(&a->mUnk_94[i], a->mUnk_d0[i], 128);
+            DC_FlushRange(mgr->mUnk_d0[i], 128);
+            func_020b5f7c(&mgr->mUnk_94[i], mgr->mUnk_d0[i], 128);
         }
     }
 }
@@ -87,7 +87,7 @@ Vec3 *Character::vfunc_08() {
     return &mUnk_384;
 }
 
-s32 func_0200253c() {
+s32 GetDefaultCollisionScale() {
     return 0x1000;
 }
 
@@ -113,10 +113,10 @@ s32 Character::func_02002524() {
     return 0;
 }
 
-Vec3 Character::func_02002504(s32 a) {
-    Vec3 v;
-    SetVec(&v, 0, 0, 0);
-    return v;
+Vec3 Character::func_02002504(s32 index) {
+    Vec3 zero;
+    SetVec(&zero, 0, 0, 0);
+    return zero;
 }
 
 void Character::func_020024f8(s32 a) {
@@ -185,26 +185,26 @@ s32 Character::func_020024a0() {
     return mUnk_3cc;
 }
 
-void Character::func_02002494(s32 a) {
-    mUnk_3cc = a;
+void Character::func_02002494(s32 heading) {
+    mUnk_3cc = heading;
 }
 
-void Character::func_02002474(Vec3 *a) {
-    mUnk_384.x = a->x;
-    mUnk_384.y = a->y;
-    mUnk_384.z = a->z;
+void Character::func_02002474(Vec3 *position) {
+    mUnk_384.x = position->x;
+    mUnk_384.y = position->y;
+    mUnk_384.z = position->z;
 }
 
-void Character::func_02002458(s32 a, s32 b, s32 c) {
-    mUnk_384.x = a;
-    mUnk_384.y = b;
-    mUnk_384.z = c;
+void Character::func_02002458(s32 posX, s32 posY, s32 posZ) {
+    mUnk_384.x = posX;
+    mUnk_384.y = posY;
+    mUnk_384.z = posZ;
 }
 
 Vec3 Character::func_02002434() {
-    Vec3 v;
-    SetVec(&v, 0, 0x4000, 0);
-    return v;
+    Vec3 offset;
+    SetVec(&offset, 0, 0x4000, 0);
+    return offset;
 }
 
 void Character::func_02002430() {}
@@ -242,7 +242,7 @@ void Character::func_02002404() {}
 void Character::func_02002400() {}
 
 Unk02007048B **Character::func_020023fc() {
-    return 0;
+    return NULL;
 }
 
 s32 Character::func_020023f8(s32 a, s32 b, s32 c) {
@@ -251,8 +251,8 @@ s32 Character::func_020023f8(s32 a, s32 b, s32 c) {
 
 void Character::func_020023f4(s32 a) {}
 
-void Character::func_020023c8(s32 a) {
-    if (a != 0) {
+void Character::func_020023c8(s32 isSet) {
+    if (isSet != 0) {
         mCharacterFlags |= 0x800;
     } else {
         mCharacterFlags &= ~0x800;

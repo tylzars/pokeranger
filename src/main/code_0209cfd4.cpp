@@ -207,9 +207,9 @@ s32 ScriptThread::func_0209cfd4(s32 b) {
                 Unk02003260A *o = func_02003758(data_020f1884, x);
                 if (o != 0) {
                     if (mUnk_34[mStackTop--] != 0) {
-                        o->mUnk_2bf = o->mUnk_2bf | 0x20;
+                        o->mUnk_2bf = o->mUnk_2bf | COLLISION_FLAG_SOLID;
                     } else {
-                        o->mUnk_2bf = o->mUnk_2bf & ~0x20;
+                        o->mUnk_2bf = o->mUnk_2bf & ~COLLISION_FLAG_SOLID;
                     }
                 }
             } else {

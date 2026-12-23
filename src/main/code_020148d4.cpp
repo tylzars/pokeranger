@@ -152,8 +152,8 @@ void InitSaveData(SaveData *save) {
         save->mUnk_0030.mUnk_00[i] = 0;
     }
     for (i = 0; i < 0x7b; i++) {
-        Unk020f4fc8 *d = data_020f4fc8;
-        save->mUnk_0430.mUnk_00[i] = i != 0 ? d->mUnk_0c[i & 0xffff].mUnk_04 : 0;
+        ItemTable *d = data_020f4fc8;
+        save->mUnk_0430.mUnk_00[i] = i != 0 ? d->mFlagData[i & 0xffff].mUnk_04 : 0;
     }
     for (i = 0; i < 0x25; i++) {
         save->mUnk_061c.mUnk_00[i] = 0;
@@ -585,32 +585,32 @@ u32 PlayerRecord::GetItemFlag(u32 b) {
     return 0;
 }
 
-static inline Unk020f4fc8B *func_020193c8_inline(s32 b) {
-    Unk020f4fc8 *d = data_020f4fc8;
-    return b > 0 && b < d->mUnk_00 ? &d->mUnk_10[b - 1] : 0;
+static inline ItemParam *GetItemParam(s32 itemId) {
+    ItemTable *table = data_020f4fc8;
+    return itemId > 0 && itemId < table->mIdLimit ? &table->mParams[itemId - 1] : NULL;
 }
 
-void func_0201947c(PlayerRecord *a, s32 b) {
-    Unk020f4fc8B *e = func_020193c8_inline(b);
-    a->SetItemFlag(e != 0 ? e->mUnk_14 : 0, 0);
+void ClearItemObtained(PlayerRecord *record, s32 itemId) {
+    ItemParam *param = GetItemParam(itemId);
+    record->SetItemFlag(param != NULL ? param->mSecondaryVariableId : 0, 0);
 }
 
-void func_02019448(PlayerRecord *a, s32 b) {
-    Unk020f4fc8B *e = func_020193c8_inline(b);
-    a->SetItemFlag(e != 0 ? e->mUnk_14 : 0, 1);
+void SetItemObtained(PlayerRecord *record, s32 itemId) {
+    ItemParam *param = GetItemParam(itemId);
+    record->SetItemFlag(param != NULL ? param->mSecondaryVariableId : 0, 1);
 }
 
-int func_02019408(PlayerRecord *a, s32 b) {
-    Unk020f4fc8B *e = func_020193c8_inline(b);
-    if (a->GetItemFlag(e != 0 ? e->mUnk_14 : 0) == 0) {
+BOOL IsItemUnobtained(PlayerRecord *record, s32 itemId) {
+    ItemParam *param = GetItemParam(itemId);
+    if (record->GetItemFlag(param != NULL ? param->mSecondaryVariableId : 0) == 0) {
         return TRUE;
     }
     return FALSE;
 }
 
-int func_020193c8(PlayerRecord *a, s32 b) {
-    Unk020f4fc8B *e = func_020193c8_inline(b);
-    if (a->GetItemFlag(e != 0 ? e->mUnk_14 : 0) == 1) {
+BOOL IsItemObtained(PlayerRecord *record, s32 itemId) {
+    ItemParam *param = GetItemParam(itemId);
+    if (record->GetItemFlag(param != NULL ? param->mSecondaryVariableId : 0) == 1) {
         return TRUE;
     }
     return FALSE;
@@ -618,36 +618,36 @@ int func_020193c8(PlayerRecord *a, s32 b) {
 
 enum Unk0201936cA { Unk0201936cA_0, Unk0201936cA_1 };
 
-static inline Unk0201936cA func_0201936c_inline(Unk020f4fc8 *a, s32 b) {
-    Unk0201936cA c = Unk0201936cA_0;
-    if (b > 0 && b < a->mUnk_00) {
-        c = Unk0201936cA_1;
+static inline Unk0201936cA IsValidItemId(ItemTable *table, s32 itemId) {
+    Unk0201936cA valid = Unk0201936cA_0;
+    if (itemId > 0 && itemId < table->mIdLimit) {
+        valid = Unk0201936cA_1;
     }
-    return c;
+    return valid;
 }
 
-static inline Unk020f4fc8B *func_0201936c_inline2(Unk020f4fc8 *a, s32 b) {
-    return func_0201936c_inline(a, b) ? &a->mUnk_10[b - 1] : 0;
+static inline ItemParam *GetTableItemParam(ItemTable *table, s32 itemId) {
+    return IsValidItemId(table, itemId) ? &table->mParams[itemId - 1] : NULL;
 }
 
-s32 func_0201936c(PlayerRecord *a, s32 b) {
-    s32 c = 0;
+s32 CountObtainedItemsOfKind(PlayerRecord *record, s32 kind) {
+    s32 count = 0;
     for (s32 i = 0; i < 0x7e; i++) {
-        Unk020f4fc8B *d = func_0201936c_inline2(data_020f4fc8, i);
-        if (d != 0 && d->mUnk_04 == b) {
-            if (func_020193c8(a, i) != 0) {
-                c++;
+        ItemParam *param = GetTableItemParam(data_020f4fc8, i);
+        if (param != NULL && param->mKind == kind) {
+            if (IsItemObtained(record, i) != 0) {
+                count++;
             }
         }
     }
-    return c;
+    return count;
 }
 
 void PlayerRecord::func_0201931c() {
     s32 i;
     for (i = 1; i < 0xd6; i++) {
-        s32 f = i == 0x5b ? 1 : i == 0xd5 ? 1 : i == 0x87 ? 1 : 0;
-        if (f == 0) {
+        s32 skipped = i == 0x5b ? 1 : i == 0xd5 ? 1 : i == 0x87 ? 1 : 0;
+        if (skipped == 0) {
             if (mUnk_635[i] != 2) {
                 return;
             }
@@ -656,24 +656,24 @@ void PlayerRecord::func_0201931c() {
     mVariables[0x65] = 1;
 }
 
-void func_020192f4(PlayerRecord *a, s32 b) {
-    a->mUnk_635[b] = 0;
-    SetStatEntry(gPlayStats, 0x31000000, b, 0);
+void func_020192f4(PlayerRecord *record, s32 entry) {
+    record->mUnk_635[entry] = 0;
+    SetStatEntry(gPlayStats, 0x31000000, entry, 0);
 }
 
-void func_020192c0(PlayerRecord *a, s32 b) {
-    if (a->mUnk_635[b] < 1) {
-        a->mUnk_635[b] = 1;
+void func_020192c0(PlayerRecord *record, s32 entry) {
+    if (record->mUnk_635[entry] < 1) {
+        record->mUnk_635[entry] = 1;
     }
-    SetStatEntry(gPlayStats, 0x31000000, b, 1);
+    SetStatEntry(gPlayStats, 0x31000000, entry, 1);
 }
 
-void func_02019288(PlayerRecord *a, s32 b) {
-    if (a->mUnk_635[b] < 2) {
-        a->mUnk_635[b] = 2;
+void func_02019288(PlayerRecord *record, s32 entry) {
+    if (record->mUnk_635[entry] < 2) {
+        record->mUnk_635[entry] = 2;
     }
-    SetStatEntry(gPlayStats, 0x31000000, b, 1);
-    a->func_0201931c();
+    SetStatEntry(gPlayStats, 0x31000000, entry, 1);
+    record->func_0201931c();
 }
 
 s32 func_02019250(PlayerRecord *a, u32 b) {
@@ -1224,7 +1224,7 @@ void func_02018260(Party *party) {
 
 void func_02018188(GameData *a) {
     Unk0201800cD v;
-    func_0201947c(a->mPlayerRecords + a->mLocalPlayerIndex, 12);
+    ClearItemObtained(a->mPlayerRecords + a->mLocalPlayerIndex, 12);
     InitParty(&a->mParties[0], 0);
     SetupStartMembers(&a->mParties[a->mLocalPlayerIndex], 0);
     gMissionData->mUnk_002 = 0x1010;
@@ -1245,7 +1245,7 @@ void func_02018188(GameData *a) {
 
 void func_020180f0(GameData *a) {
     Unk0201800cD v;
-    func_0201947c(a->mPlayerRecords + a->mLocalPlayerIndex, 12);
+    ClearItemObtained(a->mPlayerRecords + a->mLocalPlayerIndex, 12);
     InitParty(&a->mParties[0], 0);
     SetupStartMembers(&a->mParties[a->mLocalPlayerIndex], 1);
     gMissionData->mUnk_002 = 0x1011;
@@ -1261,7 +1261,7 @@ void func_020180f0(GameData *a) {
 
 void func_02018058(GameData *a) {
     Unk0201800cD v;
-    func_0201947c(a->mPlayerRecords + a->mLocalPlayerIndex, 12);
+    ClearItemObtained(a->mPlayerRecords + a->mLocalPlayerIndex, 12);
     InitParty(&a->mParties[0], 0);
     SetupStartMembers(&a->mParties[a->mLocalPlayerIndex], 1);
     gMissionData->mUnk_002 = 0x1012;

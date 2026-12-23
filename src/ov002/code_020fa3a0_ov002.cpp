@@ -136,6 +136,7 @@
 #include "main/code_020b45b8.h"
 #include "main/code_020b5148.h"
 #include "code_020cbe2c.h"
+#include "main/code_0200568c.h"
 
 static const u8 data_ov002_0210c4e0[4] = {0, 0, 0, 0};
 static s32 data_ov002_0210c528 = 10;
@@ -725,7 +726,7 @@ FactoryBase *ModeField::func_v118() {
     s32 f = 0;
     SaveData *r4;
     s32 r6;
-    func_02045b7c(*this);
+    UpdateTouch(*this);
     if (mUnk_bf90 == 0) {
         return 0;
     }
@@ -1011,7 +1012,7 @@ void ModeField::func_v119() {
     if (*p != 0) {
         (*p)->func_ov002_021000ac();
     }
-    func_02045b4c(*this);
+    DrawTouchDrag(*this);
     mUnk_b38c.func_02063f3c();
 }
 
@@ -1117,12 +1118,12 @@ s32 func_ov002_0210a5e8(s32 a, Unk020346f0D *b, Unk02003260A *c) {
 }
 
 s32 ModeField::func_v0(s32 b, u8 c) {
-    func_02045af8(*this, b, c);
+    SetDragVisible(*this, b, c);
     return 1;
 }
 
 s32 ModeField::func_v1(s32 b, s32 c) {
-    func_02045ae8(*this, b, c);
+    SetPriorityLimit(*this, b, c);
     return 1;
 }
 
@@ -1278,7 +1279,7 @@ s32 ModeField::func_ov002_02109f14(s32 b, Unk020346f0D *c, Unk02108820B *d) {
         }
         if (x == 0) {
             if (d == 0 && u == 0) {
-                if (func_02045a9c(*this, *(&gGameData->mUnk_56e8 + p->mUnk_0c), 5) != 0 && s == 0) {
+                if (IsPriorityAllowed(*this, *(&gGameData->mUnk_56e8 + p->mUnk_0c), 5) != 0 && s == 0) {
                     w = data_020f44bc;
                     if (w->mUnk_6f18 != 0) {
                         f = func_ov002_02109f14_inlineF(w);
@@ -1292,7 +1293,7 @@ s32 ModeField::func_ov002_02109f14(s32 b, Unk020346f0D *c, Unk02108820B *d) {
                     }
                 }
             }
-            if (func_02045a9c(*this, *(&gGameData->mUnk_56e8 + p->mUnk_0c), 5) != 0) {
+            if (IsPriorityAllowed(*this, *(&gGameData->mUnk_56e8 + p->mUnk_0c), 5) != 0) {
                 p->func_ov002_02108e14(0);
             }
             g3 = 0;
@@ -1568,7 +1569,7 @@ s32 ModeField::func_ov002_021098f0(s32 b, Unk02108820B *c) {
             if (x->vfunc_08() == 4) {
                 g2 = 0;
                 if (func_ov002_021098f0_inlineB(x) == 0) {
-                    TPTargetMgr::mUnk_08[*(&gGameData->mUnk_56e8 + b)].mUnk_03 = 1;
+                    TPTargetMgr::mPlayerStates[*(&gGameData->mUnk_56e8 + b)].mUnk_03 = 1;
                     x = 0;
                     g1 = 0;
                     g3 = 0;
@@ -1691,9 +1692,9 @@ s32 ModeField::func_ov002_021098f0(s32 b, Unk02108820B *c) {
             vfunc_3(w, 1);
             func_02007650(&p->mUnk_44c, 1);
             func_02007650(&p->mUnk_454, 1);
-            vfunc_2(w);
-            vfunc_6(w, 1);
-            vfunc_4(w);
+            StartDrag(w);
+            SetDragLocked(w, 1);
+            StopDrag(w);
             r = 0;
         } else {
             vfunc_3(w, 0);
@@ -1770,7 +1771,7 @@ s32 ModeField::func_ov002_02109684(s32 b, Unk02108820B *c) {
                     p1 = y;
                     p2 = 0;
                 } else if ((IsCharacterHandleValid(&o->mUnk_444) ? o->mUnk_444.mCharacter : 0) == y) {
-                    vfunc_6((gGameData->mUnk_56e6 + 1)[o->mUnk_0c], 1);
+                    SetDragLocked((gGameData->mUnk_56e6 + 1)[o->mUnk_0c], 1);
                     r = 1;
                 }
             } else {
@@ -1946,7 +1947,7 @@ s32 ModeField::func_ov002_021092a0(s32 b, Unk02108820B *c) {
     return r != 0 ? 2 : 0;
 }
 
-s32 ModeField::vfunc_12(s32 b, Unk020346f0D *c, TPTarget *d0) {
+s32 ModeField::OnTouchPressed(s32 b, Unk020346f0D *c, TPTarget *d0) {
     Unk02108820B *d = (Unk02108820B *) d0;
     s32 r;
     s32 i;
@@ -1992,7 +1993,7 @@ found:
     return r;
 }
 
-s32 ModeField::vfunc_14(s32 b, TPTarget *c0) {
+s32 ModeField::OnTouchDown(s32 b, TPTarget *c0) {
     Unk02108820B *c = (Unk02108820B *) c0;
     s32 r = 0;
     s32 i;
@@ -2029,7 +2030,7 @@ found:
     return r;
 }
 
-s32 ModeField::vfunc_13(s32 b, TPTarget *c0) {
+s32 ModeField::OnTouchReleased(s32 b, TPTarget *c0) {
     Unk02108820B *c = (Unk02108820B *) c0;
     s32 r = 0;
     GameData *d;
@@ -2206,7 +2207,7 @@ void func_ov002_021089dc(s32 a, Unk02003260A *b) {
     s32 v;
     s32 r;
     Party *p;
-    b->mUnk_2bf &= ~0x20;
+    b->mUnk_2bf &= ~COLLISION_FLAG_SOLID;
     n = gGameData->mParties[a].mMemberCount;
     for (i = 0; i < n; i++) {
         UnkStruct_02007bc4 *o = GetMemberCharacter(&gGameData->mParties[a], i);
@@ -3133,7 +3134,7 @@ s32 ModeField::func_v37(s32 a) {
 
 s32 ModeField::func_v38(s32 a, Pokemon *b) {
     if (a == gGameData->mLocalPlayerIndex) {
-        if (func_020193c8(&gGameData->mPlayerRecords[gGameData->mUnk_56e6[a]], 12) != 0 && b != 0) {
+        if (IsItemObtained(&gGameData->mPlayerRecords[gGameData->mUnk_56e6[a]], 12) != 0 && b != 0) {
             s32 f0 = 0;
             s32 f1 = 0;
             s32 f2 = 0;
@@ -3301,7 +3302,7 @@ s32 ModeField::func_v88(s32 a, u32 b) {
 
 void ModeField::func_ov002_02107048(u8 b, s32 c) {
     if (func_ov002_02106fc8(b) == 0) {
-        func_02019448(&gGameData->mPlayerRecords[gGameData->mUnk_56e6[b]], 12);
+        SetItemObtained(&gGameData->mPlayerRecords[gGameData->mUnk_56e6[b]], 12);
         if (GetPlayerCharacter(&gGameData->mParties[b]) != 0) {
             if (c != 0) {
                 func_v113(11, 0, 0, 0);
@@ -3326,7 +3327,7 @@ void ModeField::func_ov002_02107020(u8 b) {
 
 s32 ModeField::func_ov002_02106fc8(u8 b) {
     if (mUnk_bfa4[b] != 0) {
-        if (func_020193c8(&gGameData->mPlayerRecords[gGameData->mUnk_56e6[b]], 12) != 0) {
+        if (IsItemObtained(&gGameData->mPlayerRecords[gGameData->mUnk_56e6[b]], 12) != 0) {
             return func_02070920(mUnk_bfa8);
         }
     }
@@ -3418,7 +3419,7 @@ void ModeField::func_ov002_02106d2c() {
     } else {
         t = 0;
     }
-    if (func_020193c8(&g->mPlayerRecords[g->mUnk_56e6[i]], 12) == 0) {
+    if (IsItemObtained(&g->mPlayerRecords[g->mUnk_56e6[i]], 12) == 0) {
         t = 1;
     }
     if (mUnk_b99c != 0) {
@@ -3631,7 +3632,7 @@ void func_ov002_021065e0(Unk020fb90c *a, Unk020519ccB *b) {
     a->func_ov002_02106d04(0);
     func_02047c6c(data_020f44bc, a->mUnk_0c, a->mUnk_1c, 0);
     a->mUnk_00->func_ov002_0210727c(a->mUnk_0c, a->mUnk_1c);
-    func_02045b18(*a->mUnk_00, (&gGameData->mUnk_56e8)[a->mUnk_0c], 1);
+    SetDragEnabled(*a->mUnk_00, (&gGameData->mUnk_56e8)[a->mUnk_0c], 1);
     a->func_ov002_02106748(b);
     a->mUnk_04 = 1;
     a->mUnk_08 = 90;
@@ -4128,7 +4129,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             a->mUnk_00->func_ov002_02107fe4(0);
         }
     }
-    if (func_020193c8(func_ov002_02106210(func_ov002_02106230(), a->mUnk_0c), 12) != 0) {
+    if (IsItemObtained(func_ov002_02106210(func_ov002_02106230(), a->mUnk_0c), 12) != 0) {
         if (func_ov002_021001a4_inline17(
                 &func_ov002_02106204()->mUnk_70[func_ov002_021061f4(func_ov002_02106230(), a->mUnk_0c)]) != 0) {
             a->func_ov002_020fc654(1);
@@ -4472,7 +4473,8 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                         }
                     }
                 }
-                GetPlayerCharacter(func_ov002_021001a4_inline(gGameData, a->mUnk_0c))->mUnk_2bf &= ~0x20;
+                GetPlayerCharacter(func_ov002_021001a4_inline(gGameData, a->mUnk_0c))->mUnk_2bf &=
+                    ~COLLISION_FLAG_SOLID;
                 if (d != 0) {
                     StartFollowerRunsToPosition(func_ov002_021001a4_inline(gGameData, a->mUnk_0c), 0);
                 } else {
@@ -4657,7 +4659,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             }
             if (a->mUnk_10 != 0 && a->func_ov002_02100084() == 0 && (a->mUnk_0d == 0 || a->mUnk_11 != 0)) {
                 UnkStruct_02007bc4 *p;
-                func_02045b18(*a->mUnk_00, ((&gGameData->mUnk_56e8)[a->mUnk_0c]), 0);
+                SetDragEnabled(*a->mUnk_00, ((&gGameData->mUnk_56e8)[a->mUnk_0c]), 0);
                 a->func_ov002_020fb854(1);
                 a->func_ov002_02108e14(0);
                 SetCharacterHandle(&a->mUnk_5f8B, 0);
@@ -5040,7 +5042,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             a->mUnk_11 = 0;
             a->mUnk_10 = a->mUnk_11;
             func_ov002_021001a4_inline15(&func_ov002_02106204()->mUnk_54);
-            func_02045b18(*a->mUnk_00, ((&gGameData->mUnk_56e8)[a->mUnk_0c]), 1);
+            SetDragEnabled(*a->mUnk_00, ((&gGameData->mUnk_56e8)[a->mUnk_0c]), 1);
             data_020f18c8->mUnk_08.func_0201e6f0();
             data_020f18c8->mUnk_08.func_0201e584(6);
             data_020f18c8->vfunc_85(0);
@@ -6430,7 +6432,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 delete a->mUnk_1e8;
                 a->mUnk_1e8 = 0;
                 a->mUnk_1d4 = 0;
-                a->mUnk_430 = func_02045ad8(*a->mUnk_00, ((&gGameData->mUnk_56e8)[a->mUnk_0c]));
+                a->mUnk_430 = GetPriorityLimit(*a->mUnk_00, ((&gGameData->mUnk_56e8)[a->mUnk_0c]));
                 a->mUnk_04 = 71;
             } else {
                 if (IsSubScreenFadedOut(a->mUnk_00) != 0) {
@@ -6474,7 +6476,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 a->mUnk_428->mQuitState = 1;
             }
             g = UpdateTrial(a->mUnk_428);
-            func_02045ae8(*a->mUnk_00, ((&gGameData->mUnk_56e8)[a->mUnk_0c]), 7);
+            SetPriorityLimit(*a->mUnk_00, ((&gGameData->mUnk_56e8)[a->mUnk_0c]), 7);
             if (a->mUnk_416 != 0) {
                 a->mUnk_418 = a->mUnk_428->mScore;
                 a->mUnk_41c = a->mUnk_428->mUnk_308;
@@ -6558,7 +6560,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 b = 1;
                 break;
             }
-            func_02045ae8(*a->mUnk_00, ((&gGameData->mUnk_56e8)[a->mUnk_0c]), a->mUnk_430);
+            SetPriorityLimit(*a->mUnk_00, ((&gGameData->mUnk_56e8)[a->mUnk_0c]), a->mUnk_430);
             if (a->mUnk_414 != 0) {
                 func_ov002_021001a4_inline10(func_ov002_02106210(func_ov002_02106230(), a->mUnk_0c),
                                              a->mUnk_3f4.mUnk_04, 1);
@@ -6594,7 +6596,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             a->mUnk_00->func_ov002_02106eb0();
             SetDemoPenEnabled(gInputMgr, 0);
             a->mUnk_3f0 = 0;
-            func_02045b18(*a->mUnk_00, ((&gGameData->mUnk_56e8)[a->mUnk_0c]), 1);
+            SetDragEnabled(*a->mUnk_00, ((&gGameData->mUnk_56e8)[a->mUnk_0c]), 1);
             func_0201ff94(data_020f18c8, 127);
             data_020f18c8->mUnk_08.func_0201e6f0();
             data_020f18c8->mUnk_08.func_0201e584(6);
@@ -9958,7 +9960,7 @@ s32 Unk020fb90c::func_ov002_020fbdac() {
     if (func_ov002_020fff98() == 0) {
         return 0;
     }
-    if (func_02045a9c(*mUnk_00, (&gGameData->mUnk_56e8)[mUnk_0c], 5) == 0) {
+    if (IsPriorityAllowed(*mUnk_00, (&gGameData->mUnk_56e8)[mUnk_0c], 5) == 0) {
         return 0;
     }
     if (func_ov002_020fd938() != 0 || mUnk_04 != 1) {
@@ -10047,7 +10049,7 @@ s32 Unk020fb90c::func_ov002_020fbca0() {
 
 s32 Unk020fb90c::func_ov002_020fbc38() {
     if (func_ov002_0210009c() != 0 && mUnk_488 != 0) {
-        if (func_02045a9c(*mUnk_00, (&gGameData->mUnk_56e8)[mUnk_0c], 5) != 0) {
+        if (IsPriorityAllowed(*mUnk_00, (&gGameData->mUnk_56e8)[mUnk_0c], 5) != 0) {
             if (func_ov002_020fd938() == 0) {
                 mUnk_488 -= 1;
                 if (mUnk_488 == 0) {
@@ -10781,7 +10783,7 @@ void UnkStruct_020fae10::func_ov002_020fa95c() {
 }
 
 ModeField::TPTargetHpgauge::TPTargetHpgauge() {
-    func_02046d9c((Unk02045a44B *) this, 1);
+    SetTouchListed((Unk02045a44B *) this, 1);
     mUnk_0c |= 2;
     mUnk_14 = 1;
     mUnk_0c |= 4;
@@ -10811,7 +10813,7 @@ s32 ModeField::TPTargetHpgauge::func_v70(s32 a, s32 b) {
     return 0;
 }
 
-void ModeField::vfunc_2(s32 a) {
+void ModeField::StartDrag(s32 a) {
     mUnk_b9b8[a].mDragging = 1;
     mUnk_b9b8[a].mDragLocked = 0;
     mUnk_b9b8[a].mHoldTimer = 16;
@@ -10821,19 +10823,19 @@ void ModeField::vfunc_3(s32 a, u8 b) {
     mUnk_b9b8[a].mHoldAfterDrag = b;
 }
 
-void ModeField::vfunc_4(s32 a) {
+void ModeField::StopDrag(s32 a) {
     mUnk_b9b8[a].mDragging = 0;
 }
 
-void ModeField::vfunc_5(s32 a) {
+void ModeField::FinishDrag(s32 a) {
     mUnk_b9b8[a].mDragging = 0;
 }
 
-void ModeField::vfunc_6(s32 a, u8 b) {
+void ModeField::SetDragLocked(s32 a, u8 b) {
     mUnk_b9b8[a].mDragLocked = b;
 }
 
-void ModeField::vfunc_7(s32 a, Vec3 *b) {
+void ModeField::SetDragStartPoint(s32 a, Vec3 *b) {
     if (mUnk_b9b8[a].mDragLocked == 0) {
         mUnk_b9b8[a].mStartPos.x = b->x;
         mUnk_b9b8[a].mStartPos.y = b->y;
@@ -10841,7 +10843,7 @@ void ModeField::vfunc_7(s32 a, Vec3 *b) {
     }
 }
 
-void ModeField::vfunc_8(s32 a, Vec3 *b) {
+void ModeField::SetDragEndPoint(s32 a, Vec3 *b) {
     if (mUnk_b9b8[a].mDragLocked == 0) {
         mUnk_b9b8[a].mEndPos.x = b->x;
         mUnk_b9b8[a].mEndPos.y = b->y;
@@ -10849,13 +10851,13 @@ void ModeField::vfunc_8(s32 a, Vec3 *b) {
     }
 }
 
-void ModeField::vfunc_9(s32 a) {
+void ModeField::DrawDrag(s32 a) {
     mUnk_b9b8[a].Draw();
 }
 
 void ModeField::vfunc_10(s32 a) {}
 
-void ModeField::vfunc_11(s32 a, u8 b) {
+void ModeField::SetDragHidden(s32 a, u8 b) {
     mUnk_b9b8[a].mHidden = b;
 }
 

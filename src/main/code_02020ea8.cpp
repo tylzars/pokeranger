@@ -156,7 +156,7 @@ void UpdateRepeatLoops(CaptureLine *line) {
                     } else {
                         character = (Pokemon *) noCharacter;
                     }
-                    if ((character->mCharacterFlags & 16) != 0 && (character->mFlags & 1) != 0 &&
+                    if ((character->mCharacterFlags & 16) != 0 && (character->mFlags & COLLISION_FLAG_ENABLED) != 0 &&
                         character->mCaptureStarted == 0 && character->IsCapturableNow() != 0) {
                         AddCharacterLoop(line, isDrawnLoop, character, &loopFgm, entry[0x4d3a]);
                         looped = one;

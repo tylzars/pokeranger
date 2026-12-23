@@ -4,7 +4,7 @@
 #include "main/code_02045a44.h"
 #include "main/code_02003260G.h"
 
-void func_02046d9c(Unk02045a44B *a, int b);
+void SetTouchListed(Unk02045a44B *object, int listed);
 
 class TPTarget {
 public:
@@ -40,20 +40,20 @@ struct Unk020346f0D;
 struct Unk02003260A;
 struct Unk02045a44A;
 
-class UnkStruct_02046c30 {
+class PlayerTouchState {
 public:
-    UnkStruct_02046c30();
-    ~UnkStruct_02046c30();
+    PlayerTouchState();
+    ~PlayerTouchState();
 
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 mUnk_02;
+    /* 00 */ u8 mKeyTouchLatch;
+    /* 01 */ u8 mDragStarted;
+    /* 02 */ u8 mTouchBlockLatch;
     /* 03 */ u8 mUnk_03;
-    /* 04 */ u8 mUnk_04;
-    /* 05 */ u8 mUnk_05;
-    /* 06 */ u8 mUnk_06[7];
+    /* 04 */ u8 mDragEnabled;
+    /* 05 */ u8 mDragVisible;
+    /* 06 */ u8 mPriorityEnabled[7];
     /* 0d */ u8 pad_0d[3];
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ s32 mPriorityLimit;
     /* 14 */ u8 mUnk_14;
     /* 15 */ u8 mUnk_15;
     /* 16 */ u8 mUnk_16;
@@ -72,28 +72,30 @@ class TPTargetMgr {
 public:
     TPTargetMgr();
     virtual ~TPTargetMgr();
-    virtual void vfunc_2(s32 a);
+    virtual void StartDrag(s32 a);
     virtual void vfunc_3(s32 a, u8 b);
-    virtual void vfunc_4(s32 a);
-    virtual void vfunc_5(s32 a);
-    virtual void vfunc_6(s32 a, u8 b);
-    virtual void vfunc_7(s32 a, Vec3 *b);
-    virtual void vfunc_8(s32 a, Vec3 *b);
-    virtual void vfunc_9(s32 a);
+    virtual void StopDrag(s32 a);
+    virtual void FinishDrag(s32 a);
+    virtual void SetDragLocked(s32 a, u8 b);
+    virtual void SetDragStartPoint(s32 a, Vec3 *b);
+    virtual void SetDragEndPoint(s32 a, Vec3 *b);
+    virtual void DrawDrag(s32 a);
     virtual void vfunc_10(s32 a);
-    virtual void vfunc_11(s32 a, u8 b);
-    virtual s32 vfunc_12(s32 a, Unk020346f0D *b, TPTarget *c);
-    virtual s32 vfunc_13(s32 a, TPTarget *b);
-    virtual s32 vfunc_14(s32 a, TPTarget *b);
+    virtual void SetDragHidden(s32 a, u8 b);
+    virtual s32 OnTouchPressed(s32 a, Unk020346f0D *b, TPTarget *c);
+    virtual s32 OnTouchReleased(s32 a, TPTarget *b);
+    virtual s32 OnTouchDown(s32 a, TPTarget *b);
 
-    void func_02045bc0(s32 a);
+    void UpdatePlayerTouch(s32 a);
 
-    /* 04 */ TPTarget *mUnk_04;
-    /* 08 */ UnkStruct_02046c30 mUnk_08[1];
+    /* 04 */ TPTarget *mHead;
+    /* 08 */ PlayerTouchState mPlayerStates[1];
 };
 
-int func_020460e4(TPTargetMgr *a, s32 b, Unk020346f0D *c, u32 d, u32 e, u32 f, u8 g, u8 h);
-int func_02046518(TPTargetMgr *a, s32 b);
-int func_020465b4(TPTargetMgr *a, s32 b);
-int func_02046638(s32 a, Unk020346f0D *b, s32 c);
-TPTarget *func_020468f0(TPTargetMgr *a, Unk020346f0D *b, s32 c, s32 d, u8 e, u8 f);
+int DispatchTouch(TPTargetMgr *mgr, s32 player, Unk020346f0D *point, u32 pressed, u32 down, u32 released,
+                  u8 ignorePoint, u8 aheadSearch);
+BOOL func_02046518(TPTargetMgr *mgr, s32 player);
+BOOL func_020465b4(TPTargetMgr *mgr, s32 player);
+BOOL GetScreenPointAhead(s32 partyIndex, Unk020346f0D *outPoint, s32 distance);
+TPTarget *FindTouchedObject(TPTargetMgr *mgr, Unk020346f0D *point, s32 mode, s32 player, u8 ignorePoint,
+                            u8 aheadSearch);

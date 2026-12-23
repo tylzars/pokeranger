@@ -61,8 +61,8 @@ static inline s32 func_020b0838_inline(CompressibleFile *f) {
 enum Unk020b0364A { Unk020b0364A_0 };
 Item::Item(Unk02040018R *b, Map *c, Unk02003260A *d) : Character(c) {
     Unk020519ccG *g;
-    Unk020f4fc8 *t;
-    Unk020f4fc8B *e;
+    ItemTable *t;
+    ItemParam *e;
     Unk020f4fc8D *h;
     const char *s;
     CompressibleFile f;
@@ -95,15 +95,15 @@ Item::Item(Unk02040018R *b, Map *c, Unk02003260A *d) : Character(c) {
     }
     k = mItemId;
     t = data_020f4fc8;
-    if (k > 0 && k < t->mUnk_00) {
-        e = &t->mUnk_10[k - 1];
+    if (k > 0 && k < t->mIdLimit) {
+        e = &t->mParams[k - 1];
     } else {
         e = 0;
     }
     mParam = e;
     mDesc = mParam->mUnk_0c;
     Unk020b0364A g2 = (Unk020b0364A) mItemId;
-    h = data_020f4fc8->mUnk_10[(s32) g2 - 1].mUnk_0c;
+    h = data_020f4fc8->mParams[(s32) g2 - 1].mUnk_0c;
     if (h != 0) {
         s = h->mUnk_00;
     } else {
@@ -149,9 +149,9 @@ Item::Item(Unk02040018R *b, Map *c, Unk02003260A *d) : Character(c) {
         mUnk_3e4 = 0x1000;
         mBodyRadius = func_020b024c(this) << 9;
         mTargetMask = 1;
-        mFlags |= 1;
+        mFlags |= COLLISION_FLAG_ENABLED;
     } else {
-        mFlags &= ~1;
+        mFlags &= ~COLLISION_FLAG_ENABLED;
     }
     ((Unk02045a44B *) ((u8 *) this + 0x344))->vfunc_2(this);
     TPTarget::mUnk_14 = 4;
@@ -159,11 +159,11 @@ Item::Item(Unk02040018R *b, Map *c, Unk02003260A *d) : Character(c) {
         switch (mDesc->mUnk_11) {
             case 0:
             default:
-                func_02046d9c((Unk02045a44B *) ((u8 *) this + 0x344), 0);
+                SetTouchListed((Unk02045a44B *) ((u8 *) this + 0x344), 0);
                 TPTarget::mUnk_0c &= ~2;
                 break;
             case 1:
-                func_02046d9c((Unk02045a44B *) ((u8 *) this + 0x344), 1);
+                SetTouchListed((Unk02045a44B *) ((u8 *) this + 0x344), 1);
                 TPTarget::mUnk_0c |= 2;
                 {
                     s32 x = (u32) mDesc->mUnk_12 >> 1;
@@ -172,7 +172,7 @@ Item::Item(Unk02040018R *b, Map *c, Unk02003260A *d) : Character(c) {
                 }
                 break;
             case 2:
-                func_02046d9c((Unk02045a44B *) ((u8 *) this + 0x344), 1);
+                SetTouchListed((Unk02045a44B *) ((u8 *) this + 0x344), 1);
                 TPTarget::mUnk_0c |= 2;
                 {
                     s32 y = (u32) mDesc->mUnk_13 >> 1;
@@ -184,7 +184,7 @@ Item::Item(Unk02040018R *b, Map *c, Unk02003260A *d) : Character(c) {
                 break;
         }
     } else {
-        func_02046d9c((Unk02045a44B *) ((u8 *) this + 0x344), 0);
+        SetTouchListed((Unk02045a44B *) ((u8 *) this + 0x344), 0);
         TPTarget::mUnk_0c &= ~2;
     }
     if (d != 0) {
@@ -193,7 +193,7 @@ Item::Item(Unk02040018R *b, Map *c, Unk02003260A *d) : Character(c) {
         mRiseVelocity = 0x200;
         mRiseOffset = 0;
         TPTarget::mUnk_0c &= ~2;
-        mFlags &= ~1;
+        mFlags &= ~COLLISION_FLAG_ENABLED;
         mFlashes = 0;
         mState = 2;
     }
@@ -236,13 +236,13 @@ void Item::func_020023b8() {
     s32 t;
     if (mMadeForCollector == 0 && MapAccess::mUnk_00 != 0) {
         if (MapAccess::mUnk_00->mUnk_1a2d != 0) {
-            mFlags &= ~1;
+            mFlags &= ~COLLISION_FLAG_ENABLED;
         } else {
             t = func_020b024c(this) > 0 ? 1 : 0;
             if (t != 0) {
-                mFlags |= 1;
+                mFlags |= COLLISION_FLAG_ENABLED;
             } else {
-                mFlags &= ~1;
+                mFlags &= ~COLLISION_FLAG_ENABLED;
             }
         }
     }
@@ -454,7 +454,7 @@ void func_020afc34(Item *a, UnkStruct_02007bc4 *b) {
     PlayerRecord *n;
     i = b->vfunc_34();
     m = &gGameData->mPlayerRecords[gGameData->mUnk_56e6[i]];
-    func_02019448(m, a->func_020022a4());
+    SetItemObtained(m, a->func_020022a4());
     if (a->mParam->mUnk_22 == 1) {
         e = a->mParam->mUnk_24;
         GetPlayerCharacter(&gGameData->mParties[i])->vfunc_130();
@@ -470,7 +470,7 @@ void func_020afb60(Item *a, UnkStruct_02007bc4 *b) {
     s32 v;
     s32 x;
     UnkStruct_020f18c8 *l;
-    a->mFlags &= ~1;
+    a->mFlags &= ~COLLISION_FLAG_ENABLED;
     v = a->mParam->mUnk_20;
     if (v == 0) {
         func_020afc34(a, b);

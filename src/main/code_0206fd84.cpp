@@ -12225,7 +12225,7 @@ s32 MenuCapture::func_v2() {
         case 0:
             func_02076984(this);
             func_0207675c(this);
-            if (func_020193c8(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0], 12) == 0) {
+            if (IsItemObtained(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0], 12) == 0) {
                 mUnk_0014.mUnk_1f = 0;
             }
             func_0208cc78(this, 10);
@@ -12347,7 +12347,7 @@ static inline Unk020f4fd0 *func_02075fcc_inline3() {
 
 void MenuCapture::func_v4() {
     func_0208cca4(this, 0, 1, 16, 0);
-    if (func_020193c8(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0], 12) == 0) {
+    if (IsItemObtained(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0], 12) == 0) {
         mUnk_0014.mUnk_08 = 24;
         mUnk_0014.mUnk_0a = -32;
     }
@@ -15193,7 +15193,7 @@ void func_0207107c(MenuMgr *a, s32 b) {
         a->mUnk_09c->func_v4();
     }
     if (b == 1 || b == 2) {
-        if (func_020193c8(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0], 12) == 0) {
+        if (IsItemObtained(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0], 12) == 0) {
             a->mUnk_0a4 = 1;
         } else {
             a->mUnk_0a4 = 2;

@@ -597,19 +597,19 @@ Player::Player(Unk02003260D *spawn, Map *map) : Character(map), mUnk_480(NULL), 
         ((Unk02012ef4B *) &a->mUnk_344)->vfunc_08(a);
         a->mUnk_358 = 4;
         if (a->mUnk_48c == 1) {
-            func_02046d9c((Unk02045a44B *) &a->mUnk_344, 0);
+            SetTouchListed((Unk02045a44B *) &a->mUnk_344, 0);
             a->mUnk_350 &= ~2;
         } else if (a->mUnk_550->mUnk_08 == 0) {
-            func_02046d9c((Unk02045a44B *) &a->mUnk_344, 0);
+            SetTouchListed((Unk02045a44B *) &a->mUnk_344, 0);
             a->mUnk_350 &= ~2;
         } else if (a->mUnk_550->mUnk_08 == 1) {
-            func_02046d9c((Unk02045a44B *) &a->mUnk_344, 1);
+            SetTouchListed((Unk02045a44B *) &a->mUnk_344, 1);
             a->mUnk_350 |= 2;
             d = (u32) a->mUnk_550->mUnk_0a >> 1;
             a->mUnk_354 = 0;
             a->mUnk_368 = d;
         } else if (a->mUnk_550->mUnk_08 == 2) {
-            func_02046d9c((Unk02045a44B *) &a->mUnk_344, 1);
+            SetTouchListed((Unk02045a44B *) &a->mUnk_344, 1);
             a->mUnk_350 |= 2;
             k = (u32) a->mUnk_550->mUnk_0b >> 1;
             d = (u32) a->mUnk_550->mUnk_0a >> 1;
@@ -639,10 +639,10 @@ Player::Player(Unk02003260D *spawn, Map *map) : Character(map), mUnk_480(NULL), 
         a->SetupBodyRadius();
         if (a->mUnk_48c == 1) {
             a->mUnk_2bc[0] = 1;
-            a->mUnk_2bf |= 1;
+            a->mUnk_2bf |= COLLISION_FLAG_ENABLED;
         } else {
             a->mUnk_2bc[0] = 2;
-            a->mUnk_2bf &= ~1;
+            a->mUnk_2bf &= ~COLLISION_FLAG_ENABLED;
         }
         a->mUnk_370 = a->mUnk_374 = a->mUnk_378 = 0;
         a->SetupProbeRadius();

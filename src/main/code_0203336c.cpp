@@ -38,6 +38,7 @@
 #include "main/code_0206fd84.h"
 #include "main/code_020147d4.h"
 #include "main/code_020148d4.h"
+#include "main/code_0200568c.h"
 
 #pragma thumb on
 // State 111: restores HP one point at a time.
@@ -385,8 +386,8 @@ void Pokemon::UpdateHoldOthersState(Vec3 *velocity) {
         case 20: {
             Pokemon *other;
             for (other = mList->mFirst; other != NULL; other = other->mNext) {
-                if (other != this && (other->mCharacterFlags & 0x10) && other->mKind == 2 && (other->mFlags & 1) &&
-                    other->mCaptureOrder == 0) {
+                if (other != this && (other->mCharacterFlags & 0x10) && other->mKind == 2 &&
+                    (other->mFlags & COLLISION_FLAG_ENABLED) && other->mCaptureOrder == 0) {
                     other->ApplyHit(0x400, NULL);
                 }
             }

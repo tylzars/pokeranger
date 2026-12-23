@@ -611,7 +611,7 @@ public:
     /* 0ce6c */ u8 pad_0ce6c[0x30];
     /* 0ce9c */ PokemonDataTable mUnk_0ce9c;
     /* 0ceac */ YakumonoCsv mUnk_0ceac;
-    /* 0cec0 */ Unk020f4fc8 mUnk_0cec0;
+    /* 0cec0 */ ItemTable mUnk_0cec0;
     /* 0ced4 */ Unk020f4fbc mUnk_0ced4;
     /* 0ceec */ LineScrollMgr mUnk_0ceec;
     /* 0cf14 */ Unk020f4fb0 mUnk_0cf14;

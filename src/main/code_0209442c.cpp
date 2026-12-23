@@ -229,14 +229,14 @@ Yakumono::Yakumono(Unk02040018R *b, Map *c)
     mUnk_3dc = 0x6488;
     func_02094104(this);
     mCharacterFlags = mCharacterFlags | 0x10;
-    CollCommon::mFlags &= ~1;
+    CollCommon::mFlags &= ~COLLISION_FLAG_ENABLED;
     mHitEnabled = 0;
     if (mListEntry != 0 && mListEntry->mUnk_21 != 0) {
         mUnk_3e4 = 0x1000;
         mBodyRadius = mListEntry->mUnk_21 << 9;
         if (mListEntry->mUnk_22 != 0) {
             CollCommon::mTargetMask = 1;
-            CollCommon::mFlags |= 1;
+            CollCommon::mFlags |= COLLISION_FLAG_ENABLED;
         }
         u32 *p = mListEntry->mHitTypes;
         if (p != 0) {
@@ -270,11 +270,11 @@ Yakumono::Yakumono(Unk02040018R *b, Map *c)
         switch (mDrawDesc->mTouchShape) {
             case YAKUMONO_TOUCH_NONE:
             default:
-                func_02046d9c((Unk02045a44B *) ((u8 *) this + 0x344), 0);
+                SetTouchListed((Unk02045a44B *) ((u8 *) this + 0x344), 0);
                 TPTarget::mUnk_0c = TPTarget::mUnk_0c & ~2;
                 break;
             case YAKUMONO_TOUCH_CIRCLE: {
-                func_02046d9c((Unk02045a44B *) ((u8 *) this + 0x344), 1);
+                SetTouchListed((Unk02045a44B *) ((u8 *) this + 0x344), 1);
                 TPTarget::mUnk_0c = TPTarget::mUnk_0c | 2;
                 u32 e = mDrawDesc->mTouchWidth;
                 TPTarget::mUnk_10 = 0;
@@ -282,7 +282,7 @@ Yakumono::Yakumono(Unk02040018R *b, Map *c)
                 break;
             }
             case YAKUMONO_TOUCH_RECT: {
-                func_02046d9c((Unk02045a44B *) ((u8 *) this + 0x344), 1);
+                SetTouchListed((Unk02045a44B *) ((u8 *) this + 0x344), 1);
                 TPTarget::mUnk_0c = TPTarget::mUnk_0c | 2;
                 u32 e = (u32) mDrawDesc->mTouchHeight >> 1;
                 u32 f = (u32) mDrawDesc->mTouchWidth >> 1;
@@ -293,7 +293,7 @@ Yakumono::Yakumono(Unk02040018R *b, Map *c)
             }
         }
     } else {
-        func_02046d9c((Unk02045a44B *) ((u8 *) this + 0x344), 0);
+        SetTouchListed((Unk02045a44B *) ((u8 *) this + 0x344), 0);
         TPTarget::mUnk_0c = TPTarget::mUnk_0c & ~2;
     }
     ClearYakumonoTotals(this);

@@ -14,6 +14,7 @@
 #include "main/code_02026f58.h"
 #include "main/code_02007818.h"
 #include "main/code_02047210.h"
+#include "main/code_0200568c.h"
 
 #pragma thumb off
 
@@ -112,8 +113,9 @@ void FinishLineCaptures(CaptureLine *line) {
             } else {
                 character = noCharacter;
             }
-            if ((character->mCharacterFlags & 0x10) && (character->mFlags & 1) && character->mCaptureStarted == 0 &&
-                character->mCaptureOrder == 0 && character->mCaptureCount != 0 && character->IsIgnoringHits() == 0) {
+            if ((character->mCharacterFlags & 0x10) && (character->mFlags & COLLISION_FLAG_ENABLED) &&
+                character->mCaptureStarted == 0 && character->mCaptureOrder == 0 && character->mCaptureCount != 0 &&
+                character->IsIgnoringHits() == 0) {
                 looped[loopedCount] = character;
                 loopedCount++;
                 character->SetCaptureRoll(RandomBelow(&data_020f44bc->mUnk_04, rollRange));

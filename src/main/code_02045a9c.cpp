@@ -5,53 +5,53 @@
 
 #pragma thumb off
 
-void func_02045b7c(TPTargetMgr &a) {
-    TPTarget *p;
-    for (p = a.mUnk_04; p != 0; p = p->mUnk_04) {
-        p->vfunc_14();
+void UpdateTouch(TPTargetMgr &mgr) {
+    TPTarget *object;
+    for (object = mgr.mHead; object != NULL; object = object->mUnk_04) {
+        object->vfunc_14();
     }
-    a.func_02045bc0(0);
+    mgr.UpdatePlayerTouch(0);
 }
 
-void func_02045b4c(TPTargetMgr &a) {
-    if (func_02045ac8(&a, 0) != 0) {
-        a.vfunc_9(0);
+void DrawTouchDrag(TPTargetMgr &mgr) {
+    if (IsDragVisible(&mgr, 0) != 0) {
+        mgr.DrawDrag(0);
     }
 }
 
-void func_02045b18(TPTargetMgr &a, s32 b, u8 c) {
-    a.mUnk_08[b].mUnk_04 = c;
-    a.vfunc_11(b, c == 0);
+void SetDragEnabled(TPTargetMgr &mgr, s32 player, u8 enabled) {
+    mgr.mPlayerStates[player].mDragEnabled = enabled;
+    mgr.SetDragHidden(player, enabled == 0);
 }
 
-u8 func_02045b08(TPTargetMgr *a, s32 b) {
-    return a->mUnk_08[b].mUnk_04;
+u8 IsDragEnabled(TPTargetMgr *mgr, s32 player) {
+    return mgr->mPlayerStates[player].mDragEnabled;
 }
 
-void func_02045af8(TPTargetMgr &a, s32 b, u8 c) {
-    a.mUnk_08[b].mUnk_05 = c;
+void SetDragVisible(TPTargetMgr &mgr, s32 player, u8 visible) {
+    mgr.mPlayerStates[player].mDragVisible = visible;
 }
 
-void func_02045ae8(TPTargetMgr &a, s32 b, s32 c) {
-    a.mUnk_08[b].mUnk_10 = c;
+void SetPriorityLimit(TPTargetMgr &mgr, s32 player, s32 limit) {
+    mgr.mPlayerStates[player].mPriorityLimit = limit;
 }
 
-s32 func_02045ad8(TPTargetMgr &a, s32 b) {
-    return a.mUnk_08[b].mUnk_10;
+s32 GetPriorityLimit(TPTargetMgr &mgr, s32 player) {
+    return mgr.mPlayerStates[player].mPriorityLimit;
 }
 
-u8 func_02045ac8(TPTargetMgr *a, s32 b) {
-    return a->mUnk_08[b].mUnk_05;
+u8 IsDragVisible(TPTargetMgr *mgr, s32 player) {
+    return mgr->mPlayerStates[player].mDragVisible;
 }
 
-int func_02045a9c(TPTargetMgr &a, s32 b, s32 c) {
-    u8 t = a.mUnk_08[b].mUnk_06[c];
-    s32 r = 0;
-    if (t == 0) {
+BOOL IsPriorityAllowed(TPTargetMgr &mgr, s32 player, s32 priority) {
+    u8 enabled = mgr.mPlayerStates[player].mPriorityEnabled[priority];
+    BOOL allowed = FALSE;
+    if (enabled == 0) {
     } else {
-        if (c <= a.mUnk_08[b].mUnk_10) {
-            r = 1;
+        if (priority <= mgr.mPlayerStates[player].mPriorityLimit) {
+            allowed = TRUE;
         }
     }
-    return r;
+    return allowed;
 }

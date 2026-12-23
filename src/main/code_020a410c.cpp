@@ -137,9 +137,9 @@ void func_020a5320(s32 a, s32 b) {
         Unk02003260A *o = GetMemberCharacter(&gGameData->mParties[a], i);
         if (o != 0 && o->vfunc_08() == 2 && o->vfunc_08() == 1 && o->vfunc_08() == 4) {
             if (b != 0) {
-                o->mUnk_2bf |= 0x20;
+                o->mUnk_2bf |= COLLISION_FLAG_SOLID;
             } else {
-                o->mUnk_2bf &= ~0x20;
+                o->mUnk_2bf &= ~COLLISION_FLAG_SOLID;
             }
         }
     }

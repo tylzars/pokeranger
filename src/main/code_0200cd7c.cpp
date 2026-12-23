@@ -1,6 +1,7 @@
 #include "main/code_0200cd7c.h"
 #include "main/code_02014158.h"
 #include "main/code_02002e6c.h"
+#include "main/code_0200568c.h"
 
 #pragma thumb off
 
@@ -17,7 +18,7 @@ void UnkStruct_02007bc4::UpdateNpcCollision() {
         } else {
             mUnk_2bc[1] = 32;
         }
-        if (mUnk_2bf & 1) {
+        if (mUnk_2bf & COLLISION_FLAG_ENABLED) {
             wasEnabled = 1;
         } else {
             wasEnabled = 0;
@@ -35,10 +36,10 @@ void UnkStruct_02007bc4::UpdateNpcCollision() {
         }
         if (enable != 0) {
             if (wasEnabled == 0 && mUnk_464 == 0) {
-                mUnk_2bf = mUnk_2bf | 1;
+                mUnk_2bf = mUnk_2bf | COLLISION_FLAG_ENABLED;
             }
         } else if (wasEnabled != 0) {
-            mUnk_2bf = mUnk_2bf & ~1;
+            mUnk_2bf = mUnk_2bf & ~COLLISION_FLAG_ENABLED;
         }
     }
 }

@@ -18,6 +18,7 @@
 #include "main/code_02056854.h"
 #include "main/code_020b132c.h"
 #include "code_020c80ec.h"
+#include "main/code_0200568c.h"
 
 static const s32 data_020df228[10] = {
     0x0, 0x77, 0x78, 0x79, 0x148, 0x7b, 0x7c, 0x7d, 0x7e, 0x7f,
@@ -93,7 +94,7 @@ s32 ScriptThread::func_020a3a50(s32) {
 s32 ScriptThread::func_020a3a18(s32) {
     Unk02003260A *u = func_02003758(data_020f1884, mUnk_34[mStackTop--]);
     if (u != 0) {
-        u->mUnk_2bf = u->mUnk_2bf & ~1;
+        u->mUnk_2bf = u->mUnk_2bf & ~COLLISION_FLAG_ENABLED;
     }
     return 3;
 }
@@ -101,7 +102,7 @@ s32 ScriptThread::func_020a3a18(s32) {
 s32 ScriptThread::func_020a39e0(s32) {
     Unk02003260A *u = func_02003758(data_020f1884, mUnk_34[mStackTop--]);
     if (u != 0) {
-        u->mUnk_2bf = u->mUnk_2bf | 1;
+        u->mUnk_2bf = u->mUnk_2bf | COLLISION_FLAG_ENABLED;
     }
     return 3;
 }
@@ -109,7 +110,7 @@ s32 ScriptThread::func_020a39e0(s32) {
 s32 ScriptThread::func_020a3988(s32) {
     Unk02003260A *u = func_02003758(data_020f1884, mUnk_34[mStackTop--]);
     if (u != 0) {
-        s32 v = (u->mUnk_2bf & 1) ? 1 : 0;
+        s32 v = (u->mUnk_2bf & COLLISION_FLAG_ENABLED) ? 1 : 0;
         mStackTop = mStackTop + 1;
         mUnk_34[mStackTop] = v;
     } else {

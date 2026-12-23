@@ -18,10 +18,10 @@ struct HitArea;
 class Map;
 struct CharacterMgr;
 
-void func_020026c0(CharacterMgr *a, s32 b);
-void func_0200267c(CharacterMgr *a);
-void func_020025a0(CharacterMgr *a);
-s32 func_0200253c();
+void func_020026c0(CharacterMgr *mgr, s32 marked);
+void func_0200267c(CharacterMgr *mgr);
+void UpdateOutlinePalettes(CharacterMgr *mgr);
+s32 GetDefaultCollisionScale();
 s32 func_02002538();
 
 class MapAccess {

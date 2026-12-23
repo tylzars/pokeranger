@@ -17,10 +17,10 @@
 Unk020f4584 *gCollisionListPointer;
 
 void RefreshCollisionShape(CollCommon *object) {
-    s32 changed;
+    BOOL changed;
     s32 value;
     Vec3 *vector;
-    if ((object->mFlags & 2) != 0) {
+    if ((object->mFlags & COLLISION_FLAG_REFRESHED) != 0) {
         return;
     }
     vector = object->vfunc_4();
@@ -31,38 +31,38 @@ void RefreshCollisionShape(CollCommon *object) {
     object->mShape.mVelocity.x = vector->x;
     object->mShape.mVelocity.y = vector->y;
     object->mShape.mVelocity.z = vector->z;
-    changed = 0;
+    changed = FALSE;
     value = object->vfunc_6();
     if (value != object->mShape.mExtent) {
         object->mShape.mExtent = value;
-        changed = 1;
+        changed = TRUE;
     }
     value = object->vfunc_7();
     if (value != object->mShape.mScale) {
-        changed = 1;
+        changed = TRUE;
         object->mShape.mScale = value;
     }
     if (changed != 0) {
         object->mShape.mScaledExtent = MUL_FIXED12_ROUNDED(object->mShape.mScale, object->mShape.mExtent);
         object->mShape.mScaledHoleExtent = MUL_FIXED12_ROUNDED(object->mShape.mScale, object->mShape.mHoleExtent);
     }
-    object->mFlags |= 2;
+    object->mFlags |= COLLISION_FLAG_REFRESHED;
 }
 
 void CollideWithFollowing(CollCommon *object) {
     CollCommon *other;
     CollisionShape *shape;
-    if ((object->mFlags & 1) == 0) {
+    if ((object->mFlags & COLLISION_FLAG_ENABLED) == 0) {
         return;
     }
     shape = &object->mShape;
     for (other = object->mNext; other != NULL; other = other->mNext) {
-        if ((other->mFlags & 1) == 0) {
+        if ((other->mFlags & COLLISION_FLAG_ENABLED) == 0) {
             continue;
         }
         s32 typeBits = object->mKindBits | other->mKindBits;
         if (typeBits == 0x21) {
-            if (IsOverlappingWithHeightSlack(shape, &other->mShape, 0x1400) == 0) {
+            if (IsOverlappingWithHeightSlack(shape, &other->mShape, COLLISION_HEIGHT_SLACK) == 0) {
                 continue;
             }
             if ((other->mKindBits & object->mTargetMask) != 0) {
@@ -72,7 +72,7 @@ void CollideWithFollowing(CollCommon *object) {
                 other->func_v2(object);
             }
         } else if (typeBits == 0x24) {
-            if (IsOverlappingWithHeightSlack(shape, &other->mShape, 0x1400) == 0) {
+            if (IsOverlappingWithHeightSlack(shape, &other->mShape, COLLISION_HEIGHT_SLACK) == 0) {
                 continue;
             }
             if ((other->mKindBits & object->mTargetMask) != 0) {
@@ -100,10 +100,10 @@ s32 PushOutOfCharacters(CollCommon *object, Vec3 *newPosition, Vec3 *pushedPosit
     s32 pushZ[2];
     s32 i;
     CollCommon *other;
-    if ((object->mFlags & 1) == 0) {
+    if ((object->mFlags & COLLISION_FLAG_ENABLED) == 0) {
         return FALSE;
     }
-    if ((object->mFlags & 0x20) == 0) {
+    if ((object->mFlags & COLLISION_FLAG_SOLID) == 0) {
         return FALSE;
     }
     Vec3 savedPosition = object->mShape.mPos;
@@ -115,10 +115,10 @@ s32 PushOutOfCharacters(CollCommon *object, Vec3 *newPosition, Vec3 *pushedPosit
         if (other == object) {
             continue;
         }
-        if ((other->mFlags & 1) == 0) {
+        if ((other->mFlags & COLLISION_FLAG_ENABLED) == 0) {
             continue;
         }
-        if ((other->mFlags & 0x20) == 0) {
+        if ((other->mFlags & COLLISION_FLAG_SOLID) == 0) {
             continue;
         }
         owner = (Pokemon *) other->mOwner;

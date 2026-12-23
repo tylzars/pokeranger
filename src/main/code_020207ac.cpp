@@ -59,8 +59,8 @@ s32 CollideLineWithCharacters(CaptureLine *line) {
         s32 deltaZ;
         s32 angle;
         s32 sine;
-        if ((character->mCharacterFlags & 16) != 0 && (character->mFlags & 1) != 0 && character->mCaptureStarted == 0 &&
-            character->IsCapturableNow() != 0) {
+        if ((character->mCharacterFlags & 16) != 0 && (character->mFlags & COLLISION_FLAG_ENABLED) != 0 &&
+            character->mCaptureStarted == 0 && character->IsCapturableNow() != 0) {
             worldPos = character->vfunc_4();
             SetVec(&charPos, (worldPos->x - viewOrigin.x - 0x1000) >> 9, 0,
                    (worldPos->z - worldPos->y - viewOrigin.z - 0x600) >> 9);

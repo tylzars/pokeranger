@@ -10,7 +10,7 @@ struct Unk020054e0B;
 struct Unk02040018R;
 class Unk020519ccG;
 struct Unk020af558A;
-struct Unk020f4fc8;
+struct ItemTable;
 class UnkStruct_02007bc4;
 class Item;
 class UnkStruct_B;

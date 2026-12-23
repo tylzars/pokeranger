@@ -26,7 +26,7 @@ struct MapSpawnSlot;
 struct MapObjectSpawn;
 struct MapSpawnMgr;
 struct MapObjectSpawnList;
-struct Unk020f4fc8B;
+struct ItemParam;
 struct Unk020f4fc8D;
 // spawn ids from this value up are character or player spawns, lower ones are object spawns
 #define SPAWN_ID_CHARACTER_BASE 0x1000
@@ -82,7 +82,7 @@ public:
     /* 488 */ Unk02003260A *mPrev;
     /* 48c */ s32 mItemId;
     /* 490 */ s32 mState;
-    /* 494 */ Unk020f4fc8B *mParam;
+    /* 494 */ ItemParam *mParam;
     /* 498 */ Unk020f4fc8D *mDesc;
     /* 49c */ u16 mMapId;
     /* 49e */ s16 mSpawnId;

@@ -15,6 +15,14 @@ extern u8 data_020e48fc[];
 extern u8 data_020e4b90[];
 extern u8 data_020e48ec[];
 
+// CollCommon::mFlags bit: takes part in collisions.
+#define COLLISION_FLAG_ENABLED 1
+// CollCommon::mFlags bit: the shape was refreshed in this pass.
+#define COLLISION_FLAG_REFRESHED 2
+// CollCommon::mFlags bit: pushes characters and is pushed by them.
+#define COLLISION_FLAG_SOLID 0x20
+// Height slack used for the two kind pairs tested with it.
+#define COLLISION_HEIGHT_SLACK 0x1400
 class CollCommon {
 public:
     CollCommon();

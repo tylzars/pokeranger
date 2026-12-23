@@ -20,7 +20,7 @@
 void Pokemon::func_0200465c() {
     Pokemon *pokemon = this;
     Vec3 *pos;
-    if ((pokemon->mFlags & 1) == 0) {
+    if ((pokemon->mFlags & COLLISION_FLAG_ENABLED) == 0) {
         Character::func_0200465c();
         pokemon->mUnk_627 = 0;
         return;

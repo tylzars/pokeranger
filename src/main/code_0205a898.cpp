@@ -527,7 +527,7 @@ Unk02003260A *SpawnState18Pokemon(MapSpawnSlot *slot, s32 pokemonId, s32 x, s32 
 Unk02003260A *SpawnItem(MapSpawnSlot *slot, s32 itemId, s32 x, s32 z, Map *map, s32 slotId) {
     Unk02040018R params;
     Unk02003260A *item;
-    if (func_02019408(&gGameData->mPlayerRecords[gGameData->mUnk_56e6[gGameData->mLocalPlayerIndex]], itemId) == 0) {
+    if (IsItemUnobtained(&gGameData->mPlayerRecords[gGameData->mUnk_56e6[gGameData->mLocalPlayerIndex]], itemId) == 0) {
         return NULL;
     }
     params.mUnk_00 = itemId;

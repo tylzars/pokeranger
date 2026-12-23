@@ -247,7 +247,7 @@ void func_020038c8(CharacterMgr *a, UnkStruct_02053f40 *b, s32 c) {
     if (data_020f1880 > 0x9b) {
         data_020f1880 = 0;
     }
-    func_020025a0(a);
+    UpdateOutlinePalettes(a);
     p = a->mUnk_1c;
     while (p != 0) {
         Unk02003260A *n = p->mUnk_37c;

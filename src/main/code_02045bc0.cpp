@@ -21,47 +21,47 @@
 static Unk02045a44A *data_020f44b4;
 
 TPTarget::~TPTarget() {
-    func_02046d9c((Unk02045a44B *) this, 0);
+    SetTouchListed((Unk02045a44B *) this, 0);
 }
 
-void func_02046d9c(Unk02045a44B *a, int b) {
-    if ((a->mFlags & 1) > 0) {
-        if (b == 0) {
-            UnlinkTPTarget(data_020f44b4, a);
+void SetTouchListed(Unk02045a44B *object, int listed) {
+    if ((object->mFlags & 1) > 0) {
+        if (listed == 0) {
+            UnlinkTPTarget(data_020f44b4, object);
         }
-    } else if (b != 0) {
-        LinkTPTarget(data_020f44b4, a);
+    } else if (listed != 0) {
+        LinkTPTarget(data_020f44b4, object);
     }
-    if (b != 0) {
-        a->mFlags |= 1;
+    if (listed != 0) {
+        object->mFlags |= 1;
     } else {
-        a->mFlags &= ~1;
+        object->mFlags &= ~1;
     }
 }
 
 static const Vec4 data_020dd95c = {-0x1000, 0x1000, 0x1000, -0x1000};
 
-static const s32 data_020dd96c[5] = {0x2000, 0x3000, 0x4000, 0x5000, 0x6000};
+static const s32 gAheadDistances[5] = {0x2000, 0x3000, 0x4000, 0x5000, 0x6000};
 
-inline UnkStruct_02046c30::~UnkStruct_02046c30() {}
+inline PlayerTouchState::~PlayerTouchState() {}
 
-TPTargetMgr::TPTargetMgr() : mUnk_04(0) {
+TPTargetMgr::TPTargetMgr() : mHead(NULL) {
     s32 i;
     data_020f44b4 = (Unk02045a44A *) this;
-    mUnk_08[0].mUnk_00 = 0;
-    mUnk_08[0].mUnk_01 = 1;
-    mUnk_08[0].mUnk_05 = 1;
-    mUnk_08[0].mUnk_04 = 0;
-    mUnk_08[0].mUnk_02 = 0;
-    mUnk_08[0].mUnk_03 = 0;
-    mUnk_08[0].mUnk_10 = 6;
+    mPlayerStates[0].mKeyTouchLatch = FALSE;
+    mPlayerStates[0].mDragStarted = TRUE;
+    mPlayerStates[0].mDragVisible = TRUE;
+    mPlayerStates[0].mDragEnabled = FALSE;
+    mPlayerStates[0].mTouchBlockLatch = FALSE;
+    mPlayerStates[0].mUnk_03 = 0;
+    mPlayerStates[0].mPriorityLimit = 6;
     for (i = 0; i < 7; i++) {
-        mUnk_08[0].mUnk_06[i] = 1;
+        mPlayerStates[0].mPriorityEnabled[i] = TRUE;
     }
-    vfunc_11(0, mUnk_08[0].mUnk_04 == 0);
+    SetDragHidden(0, mPlayerStates[0].mDragEnabled == 0);
 }
 
-UnkStruct_02046c30::UnkStruct_02046c30() : mUnk_14(0), mUnk_15(0), mUnk_16(0) {
+PlayerTouchState::PlayerTouchState() : mUnk_14(0), mUnk_15(0), mUnk_16(0) {
     Vec3 v = {0, 0, 0};
     mUnk_68 = v;
     Vec3 *t = &mUnk_68;
@@ -76,383 +76,386 @@ UnkStruct_02046c30::UnkStruct_02046c30() : mUnk_14(0), mUnk_15(0), mUnk_16(0) {
 }
 
 TPTargetMgr::~TPTargetMgr() {
-    data_020f44b4 = 0;
+    data_020f44b4 = NULL;
 }
 
-TPTarget *func_020468f0(TPTargetMgr *a, Unk020346f0D *b, s32 c, s32 d, u8 e, u8 f) {
-    TPTarget *v1[16];
-    TPTarget *q;
+TPTarget *FindTouchedObject(TPTargetMgr *mgr, Unk020346f0D *point, s32 mode, s32 player, u8 ignorePoint,
+                            u8 aheadSearch) {
+    TPTarget *candidates[16];
+    TPTarget *candidate;
     s32 i;
-    s32 n;
-    TPTarget *p;
-    s32 m;
+    s32 count;
+    TPTarget *object;
+    s32 remaining;
     s32 j;
-    s32 v2;
-    s32 k;
-    s32 t;
+    s32 best;
+    s32 priority;
+    s32 bestPriority;
     for (i = 0; i < gGameData->mPlayerCount; i++) {
-        if (d == (gGameData->mUnk_56e6 + 1)[i]) {
+        if (player == (gGameData->mUnk_56e6 + 1)[i]) {
             goto found;
         }
     }
     i = 1;
 found:
-    for (p = a->mUnk_04, n = 0; p != 0; p = p->mUnk_04) {
-        if ((p->mUnk_0c & 2) > 0) {
-            if (func_02045a9c(*a, d, p->mUnk_14)) {
-                if (e != 0) {
-                    if ((p->mUnk_0c & 4) <= 0) {
+    for (object = mgr->mHead, count = 0; object != NULL; object = object->mUnk_04) {
+        if ((object->mUnk_0c & 2) > 0) {
+            if (IsPriorityAllowed(*mgr, player, object->mUnk_14)) {
+                if (ignorePoint != 0) {
+                    if ((object->mUnk_0c & 4) <= 0) {
                         continue;
                     }
                     goto add;
                 }
-                if (f != 0 && (p->mUnk_0c & 8) <= 0) {
+                if (aheadSearch != 0 && (object->mUnk_0c & 8) <= 0) {
                     continue;
                 }
-                if (p->mUnk_10 == 0) {
-                    if ((p->mUnk_18 - b->mUnk_00) * (p->mUnk_18 - b->mUnk_00) +
-                            (p->mUnk_1c - b->mUnk_04) * (p->mUnk_1c - b->mUnk_04) >
-                        *(s32 *) &p->mUnk_24 * *(s32 *) &p->mUnk_24) {
+                if (object->mUnk_10 == 0) {
+                    if ((object->mUnk_18 - point->mUnk_00) * (object->mUnk_18 - point->mUnk_00) +
+                            (object->mUnk_1c - point->mUnk_04) * (object->mUnk_1c - point->mUnk_04) >
+                        *(s32 *) &object->mUnk_24 * *(s32 *) &object->mUnk_24) {
                         continue;
                     }
                     goto add;
-                } else if (p->mUnk_10 == 1) {
-                    s32 v3 = p->mUnk_18 - b->mUnk_00;
-                    s32 v4 = p->mUnk_1c - b->mUnk_04;
-                    if (v3 < 0) {
-                        v3 = -v3;
+                } else if (object->mUnk_10 == 1) {
+                    s32 offsetX = object->mUnk_18 - point->mUnk_00;
+                    s32 offsetY = object->mUnk_1c - point->mUnk_04;
+                    if (offsetX < 0) {
+                        offsetX = -offsetX;
                     }
-                    if (v3 > p->mUnk_24) {
+                    if (offsetX > object->mUnk_24) {
                         continue;
                     }
-                    if (v4 < 0) {
-                        v4 = -v4;
+                    if (offsetY < 0) {
+                        offsetY = -offsetY;
                     }
-                    if (v4 > p->mUnk_26) {
+                    if (offsetY > object->mUnk_26) {
                         continue;
                     }
                     goto add;
-                } else if (p->mUnk_10 == 2) {
-                    if (p->func_v4(b->mUnk_00, b->mUnk_04)) {
+                } else if (object->mUnk_10 == 2) {
+                    if (object->func_v4(point->mUnk_00, point->mUnk_04)) {
                         goto add;
                     }
                 }
                 continue;
             add:
-                v1[n++] = p;
-                if (n == 16) {
+                candidates[count++] = object;
+                if (count == 16) {
                     break;
                 }
             }
         }
     }
-    if (n > 0) {
-        for (m = n; m > 0;) {
-            v2 = -1;
-            for (j = 0; j < n; j++) {
-                q = v1[j];
-                if (q != 0) {
-                    if (v2 == -1 || (t = v1[v2]->mUnk_14) > (k = q->mUnk_14) ||
-                        (t == k && v1[v2]->mUnk_20 < q->mUnk_20)) {
-                        v2 = j;
+    if (count > 0) {
+        for (remaining = count; remaining > 0;) {
+            best = -1;
+            for (j = 0; j < count; j++) {
+                candidate = candidates[j];
+                if (candidate != NULL) {
+                    if (best == -1 || (bestPriority = candidates[best]->mUnk_14) > (priority = candidate->mUnk_14) ||
+                        (bestPriority == priority && candidates[best]->mUnk_20 < candidate->mUnk_20)) {
+                        best = j;
                     }
                 }
             }
-            if (v2 == -1) {
+            if (best == -1) {
                 break;
             }
-            q = v1[v2];
-            if (q->func_v70(i, c)) {
-                return q;
+            candidate = candidates[best];
+            if (candidate->func_v70(i, mode)) {
+                return candidate;
             }
-            v1[v2] = 0;
-            m--;
+            candidates[best] = NULL;
+            remaining--;
         }
     }
-    return 0;
+    return NULL;
 }
 
-static inline s32 func_02046638_inline(s32 r) {
-    if (r >= 0) {
-        return gSinCosTable[((((r << 16) / 0x6488) & 0xffff) >> 4) << 1];
+static inline s32 LookupSin(s32 angle) {
+    if (angle >= 0) {
+        return gSinCosTable[((((angle << 16) / 0x6488) & 0xffff) >> 4) << 1];
     }
-    return -gSinCosTable[((((-r << 16) / 0x6488) & 0xffff) >> 4) << 1];
+    return -gSinCosTable[((((-angle << 16) / 0x6488) & 0xffff) >> 4) << 1];
 }
 
 enum Unk02046638A { Unk02046638A_0, Unk02046638A_1, Unk02046638A_2 };
 
-static inline Unk020346f0D func_02046638_inline2(s32 x, Unk02046638A y) {
-    Unk020346f0D t;
-    t.mUnk_00 = x;
-    t.mUnk_04 = y;
-    return t;
+static inline Unk020346f0D MakeScreenPoint(s32 x, Unk02046638A y) {
+    Unk020346f0D point;
+    point.mUnk_00 = x;
+    point.mUnk_04 = y;
+    return point;
 }
 
-int func_02046638(s32 a, Unk020346f0D *b, s32 c) {
-    s32 d;
-    s32 r;
-    UnkStruct_02007bc4 *p = GetMemberCharacter(&gGameData->mParties[a], 0);
-    Map *q;
-    s32 s;
-    if (p == 0) {
-        return 0;
+BOOL GetScreenPointAhead(s32 partyIndex, Unk020346f0D *outPoint, s32 distance) {
+    s32 heading;
+    s32 snapped;
+    UnkStruct_02007bc4 *character = GetMemberCharacter(&gGameData->mParties[partyIndex], 0);
+    Map *map;
+    s32 sine;
+    if (character == NULL) {
+        return FALSE;
     }
-    if (p->vfunc_08() != 1) {
-        return 0;
+    if (character->vfunc_08() != 1) {
+        return FALSE;
     }
-    if (p->mUnk_464 != 0) {
-        return 0;
+    if (character->mUnk_464 != NULL) {
+        return FALSE;
     }
-    q = p->mUnk_2f8;
-    if (q == 0) {
-        return 0;
+    map = character->mUnk_2f8;
+    if (map == NULL) {
+        return FALSE;
     }
-    d = p->vfunc_138();
-    if (d < 0) {
-        d += 0x6488;
+    heading = character->vfunc_138();
+    if (heading < 0) {
+        heading += 0x6488;
     }
-    if (d < 0x648) {
-        r = 0;
-    } else if (d < 0x12d9) {
-        r = 0xc91;
-    } else if (d < 0x1f6a) {
-        r = 0x1922;
-    } else if (d < 0x2bfb) {
-        r = 0x25b3;
-    } else if (d < 0x388c) {
-        r = 0x3244;
-    } else if (d < 0x451d) {
-        r = 0x3ed5;
-    } else if (d < 0x51ae) {
-        r = 0x4b66;
-    } else if (d < 0x5e3f) {
-        r = 0x57f7;
+    if (heading < 0x648) {
+        snapped = 0;
+    } else if (heading < 0x12d9) {
+        snapped = 0xc91;
+    } else if (heading < 0x1f6a) {
+        snapped = 0x1922;
+    } else if (heading < 0x2bfb) {
+        snapped = 0x25b3;
+    } else if (heading < 0x388c) {
+        snapped = 0x3244;
+    } else if (heading < 0x451d) {
+        snapped = 0x3ed5;
+    } else if (heading < 0x51ae) {
+        snapped = 0x4b66;
+    } else if (heading < 0x5e3f) {
+        snapped = 0x57f7;
     } else {
-        r = 0;
+        snapped = 0;
     }
-    Vec3 w = *p->vfunc_130();
-    s = -func_02046638_inline(r);
-    w.x += c * s >> 12;
-    if (r < 0) {
-        r = -r;
+    Vec3 aheadPos = *character->vfunc_130();
+    sine = -LookupSin(snapped);
+    aheadPos.x += distance * sine >> 12;
+    if (snapped < 0) {
+        snapped = -snapped;
     }
-    w.z += c * -gSinCosTable[(((r << 16) / 0x6488 & 0xffff) >> 4 << 1) + 1] >> 12;
-    Unk020346f0D u = func_02046638_inline2((w.x - q->mUnk_1a10.x - q->mUnk_19ec.x >> 9) + 128,
-                                           (Unk02046638A) ((w.z - q->mUnk_1a10.z - q->mUnk_19ec.z >> 9) -
-                                                           (w.y - q->mUnk_1a10.y - q->mUnk_19ec.y >> 9) + 96));
-    *b = u;
-    b->mUnk_04 -= 12;
-    return 1;
+    aheadPos.z += distance * -gSinCosTable[(((snapped << 16) / 0x6488 & 0xffff) >> 4 << 1) + 1] >> 12;
+    Unk020346f0D screenPoint =
+        MakeScreenPoint((aheadPos.x - map->mUnk_1a10.x - map->mUnk_19ec.x >> 9) + 128,
+                        (Unk02046638A) ((aheadPos.z - map->mUnk_1a10.z - map->mUnk_19ec.z >> 9) -
+                                        (aheadPos.y - map->mUnk_1a10.y - map->mUnk_19ec.y >> 9) + 96));
+    *outPoint = screenPoint;
+    outPoint->mUnk_04 -= 12;
+    return TRUE;
 }
 
-int func_020465b4(TPTargetMgr *a, s32 b) {
-    GameData *g = gGameData;
-    UnkStruct_02007bc4 *p;
+BOOL func_020465b4(TPTargetMgr *mgr, s32 player) {
+    GameData *gameData = gGameData;
+    UnkStruct_02007bc4 *character;
     s32 i;
-    for (i = 0; i < g->mPlayerCount; i++) {
-        if (b == (g->mUnk_56e6 + 1)[i]) {
+    for (i = 0; i < gameData->mPlayerCount; i++) {
+        if (player == (gameData->mUnk_56e6 + 1)[i]) {
             goto found;
         }
     }
     i = 1;
 found:
-    p = GetPlayerCharacter(&g->mParties[i]);
-    if (p != 0) {
-        if (func_02014038(p) != 0) {
-            return 1;
+    character = GetPlayerCharacter(&gameData->mParties[i]);
+    if (character != NULL) {
+        if (func_02014038(character) != 0) {
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-int func_02046518(TPTargetMgr *a, s32 b) {
-    GameData *g;
-    UnkStruct_02007bc4 *p;
+BOOL func_02046518(TPTargetMgr *mgr, s32 player) {
+    GameData *gameData;
+    UnkStruct_02007bc4 *character;
     s32 i;
-    if (a->mUnk_08[b].mUnk_02 != 0) {
-        return 0;
+    if (mgr->mPlayerStates[player].mTouchBlockLatch != 0) {
+        return FALSE;
     }
-    g = gGameData;
-    for (i = 0; i < g->mPlayerCount; i++) {
-        if (b == (g->mUnk_56e6 + 1)[i]) {
+    gameData = gGameData;
+    for (i = 0; i < gameData->mPlayerCount; i++) {
+        if (player == (gameData->mUnk_56e6 + 1)[i]) {
             goto found;
         }
     }
     i = 1;
 found:
-    p = GetPlayerCharacter(&g->mParties[i]);
-    if (p != 0) {
-        if (func_02013fdc(p) != 0) {
-            return 1;
+    character = GetPlayerCharacter(&gameData->mParties[i]);
+    if (character != NULL) {
+        if (func_02013fdc(character) != 0) {
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 struct Unk020460e4W : Unk020346f0D {
     Unk020460e4W() {}
     ~Unk020460e4W() {}
 };
 
-int func_020460e4(TPTargetMgr *a, s32 b, Unk020346f0D *c, u32 d, u32 e, u32 f, u8 g, u8 h) {
-    s32 r4 = 0;
-    Unk020460e4W s2;
-    Unk020460e4W t2;
-    Unk020460e4W s1;
-    Unk020460e4W t1;
-    GameData *p = gGameData;
+int DispatchTouch(TPTargetMgr *mgr, s32 player, Unk020346f0D *point, u32 pressed, u32 down, u32 released,
+                  u8 ignorePoint, u8 aheadSearch) {
+    s32 handled = 0;
+    Unk020460e4W originCopy;
+    Unk020460e4W pointCopy;
+    Unk020460e4W originPoint;
+    Unk020460e4W objectPoint;
+    GameData *gameData = gGameData;
     s32 i = 0;
-    s32 n = p->mPlayerCount;
+    s32 n = gameData->mPlayerCount;
     for (; i < n; i++) {
-        if (b == (p->mUnk_56e6 + 1)[i]) {
+        if (player == (gameData->mUnk_56e6 + 1)[i]) {
             break;
         }
     }
-    if (d != 0) {
-        TPTarget *x = func_020468f0(a, c, 0, b, g, h);
-        s32 t = a->vfunc_12(b, c, x);
-        r4 = (t & 2) != 0;
-        if ((t & 1) != 0 && func_02045b08(a, b) != 0) {
-            Vec3 v;
-            a->mUnk_08[b].mUnk_74 = x;
-            if (x != 0) {
-                SetCharacterHandle(&a->mUnk_08[b].mUnk_78, (Unk02003260A *) x->func_v3());
-                t1.mUnk_00 = x->mUnk_18;
-                t1.mUnk_04 = x->mUnk_1c;
-                t2 = t1;
-                c->mUnk_00 = t2.mUnk_00;
-                c->mUnk_04 = t2.mUnk_04;
+    if (pressed != 0) {
+        TPTarget *pressedHit = FindTouchedObject(mgr, point, 0, player, ignorePoint, aheadSearch);
+        s32 result = mgr->OnTouchPressed(player, point, pressedHit);
+        handled = (result & 2) != 0;
+        if ((result & 1) != 0 && IsDragEnabled(mgr, player) != 0) {
+            Vec3 pressPos;
+            mgr->mPlayerStates[player].mUnk_74 = pressedHit;
+            if (pressedHit != NULL) {
+                SetCharacterHandle(&mgr->mPlayerStates[player].mUnk_78, (Unk02003260A *) pressedHit->func_v3());
+                objectPoint.mUnk_00 = pressedHit->mUnk_18;
+                objectPoint.mUnk_04 = pressedHit->mUnk_1c;
+                pointCopy = objectPoint;
+                point->mUnk_00 = pointCopy.mUnk_00;
+                point->mUnk_04 = pointCopy.mUnk_04;
             }
-            SetVec(&v, c->mUnk_00 << 12, c->mUnk_04 << 12, 0);
-            a->vfunc_6(b, 0);
-            a->vfunc_7(b, &v);
-            a->vfunc_8(b, &v);
-            a->mUnk_08[b].mUnk_01 = 0;
+            SetVec(&pressPos, point->mUnk_00 << 12, point->mUnk_04 << 12, 0);
+            mgr->SetDragLocked(player, FALSE);
+            mgr->SetDragStartPoint(player, &pressPos);
+            mgr->SetDragEndPoint(player, &pressPos);
+            mgr->mPlayerStates[player].mDragStarted = FALSE;
         }
-    } else if (e != 0) {
-        TPTarget *x = func_020468f0(a, c, 2, b, g, h);
-        s32 t;
-        Vec3 w;
-        r4 = x != 0;
-        SetVec(&w, c->mUnk_00 << 12, c->mUnk_04 << 12, 0);
-        a->vfunc_8(b, &w);
-        t = a->vfunc_14(b, x);
-        if (func_02045b08(a, b) != 0) {
-            if (t != 0 && x != a->mUnk_08[b].mUnk_74) {
-                u8 *q = &a->mUnk_08[b].mUnk_01;
-                if (*q == 0) {
-                    a->vfunc_2(b);
-                    *q = 1;
+    } else if (down != 0) {
+        TPTarget *downHit = FindTouchedObject(mgr, point, 2, player, ignorePoint, aheadSearch);
+        s32 accepted;
+        Vec3 dragPos;
+        handled = downHit != 0;
+        SetVec(&dragPos, point->mUnk_00 << 12, point->mUnk_04 << 12, 0);
+        mgr->SetDragEndPoint(player, &dragPos);
+        accepted = mgr->OnTouchDown(player, downHit);
+        if (IsDragEnabled(mgr, player) != 0) {
+            if (accepted != 0 && downHit != mgr->mPlayerStates[player].mUnk_74) {
+                u8 *startedFlag = &mgr->mPlayerStates[player].mDragStarted;
+                if (*startedFlag == 0) {
+                    mgr->StartDrag(player);
+                    *startedFlag = TRUE;
                 }
             }
-            CharacterHandle *v1 = &a->mUnk_08[b].mUnk_78;
-            if (IsCharacterHandleValid(v1) != 0) {
-                Unk02003260A *y = IsCharacterHandleValid(v1) != 0 ? v1->mCharacter : 0;
-                Vec3 v;
-                s1.mUnk_00 = y->mUnk_35c;
-                s1.mUnk_04 = y->mUnk_360;
-                s2 = s1;
-                SetVec(&v, s2.mUnk_00 << 12, s2.mUnk_04 << 12, 0);
-                a->vfunc_7(b, &v);
+            CharacterHandle *handle = &mgr->mPlayerStates[player].mUnk_78;
+            if (IsCharacterHandleValid(handle) != 0) {
+                Unk02003260A *pressedObject = IsCharacterHandleValid(handle) != 0 ? handle->mCharacter : NULL;
+                Vec3 objectPos;
+                originPoint.mUnk_00 = pressedObject->mUnk_35c;
+                originPoint.mUnk_04 = pressedObject->mUnk_360;
+                originCopy = originPoint;
+                SetVec(&objectPos, originCopy.mUnk_00 << 12, originCopy.mUnk_04 << 12, 0);
+                mgr->SetDragStartPoint(player, &objectPos);
             }
         }
-        if (t == 0) {
-            u8 *q = &a->mUnk_08[b].mUnk_01;
-            if (*q != 0) {
-                *q = 0;
-                a->vfunc_4(b);
+        if (accepted == 0) {
+            u8 *startedFlag = &mgr->mPlayerStates[player].mDragStarted;
+            if (*startedFlag != 0) {
+                *startedFlag = FALSE;
+                mgr->StopDrag(player);
             }
         }
-    } else if (f != 0) {
-        TPTarget *x = func_020468f0(a, c, 1, b, g, h);
-        r4 = x != 0;
-        if (a->vfunc_13(b, x) != 0) {
-            if (func_02045b08(a, b) != 0 && a->mUnk_08[b].mUnk_01 != 0) {
-                a->vfunc_5(b);
+    } else if (released != 0) {
+        TPTarget *releasedHit = FindTouchedObject(mgr, point, 1, player, ignorePoint, aheadSearch);
+        handled = releasedHit != 0;
+        if (mgr->OnTouchReleased(player, releasedHit) != 0) {
+            if (IsDragEnabled(mgr, player) != 0 && mgr->mPlayerStates[player].mDragStarted != 0) {
+                mgr->FinishDrag(player);
             }
         } else {
-            if (func_02045b08(a, b) != 0 && a->mUnk_08[b].mUnk_01 != 0) {
-                a->vfunc_4(b);
+            if (IsDragEnabled(mgr, player) != 0 && mgr->mPlayerStates[player].mDragStarted != 0) {
+                mgr->StopDrag(player);
             }
         }
-        SetCharacterHandle(&a->mUnk_08[b].mUnk_78, 0);
+        SetCharacterHandle(&mgr->mPlayerStates[player].mUnk_78, 0);
     }
-    return r4;
+    return handled;
 }
-void TPTargetMgr::func_02045bc0(s32 a) {
-    u32 r8;
-    u32 r7;
-    u32 r6;
+void TPTargetMgr::UpdatePlayerTouch(s32 player) {
+    u32 pressed;
+    u32 released;
+    u32 down;
     s32 i;
     for (i = 0; i < (*(GameData **) &gGameData)->mPlayerCount; i++) {
-        if (a == ((*(GameData **) &gGameData)->mUnk_56e6 + 1)[i]) {
+        if (player == ((*(GameData **) &gGameData)->mUnk_56e6 + 1)[i]) {
             goto found;
         }
     }
     i = 1;
 found:
     if (i < 1) {
-        r8 = GetPressedKeys(&gInputMgr->mUnk_70[(gGameData->mUnk_56e6 + 1)[i]]) & 0x4000;
-        r7 = GetReleasedKeys(&gInputMgr->mUnk_70[(gGameData->mUnk_56e6 + 1)[i]]) & 0x4000;
-        r6 = GetHeldKeys(&gInputMgr->mUnk_70[(gGameData->mUnk_56e6 + 1)[i]]) & 0x4000;
-        Unk020346f0D v = gInputMgr->mUnk_70[(gGameData->mUnk_56e6 + 1)[i]].mTouchPos;
-        Unk020346f0D w;
-        u32 f = func_02046518(this, a) == 0;
-        s32 v1 = a * 0x8c;
-        if (mUnk_08[a].mUnk_02 == 0) {
-            if (f) {
-                mUnk_08[a].mUnk_02 = 1;
-                mUnk_08[a].mUnk_88 = r6;
+        pressed = GetPressedKeys(&gInputMgr->mUnk_70[(gGameData->mUnk_56e6 + 1)[i]]) & 0x4000;
+        released = GetReleasedKeys(&gInputMgr->mUnk_70[(gGameData->mUnk_56e6 + 1)[i]]) & 0x4000;
+        down = GetHeldKeys(&gInputMgr->mUnk_70[(gGameData->mUnk_56e6 + 1)[i]]) & 0x4000;
+        Unk020346f0D touchPos = gInputMgr->mUnk_70[(gGameData->mUnk_56e6 + 1)[i]].mTouchPos;
+        Unk020346f0D aheadPos;
+        u32 blocked = func_02046518(this, player) == 0;
+        s32 recordOffset = player * 0x8c;
+        if (mPlayerStates[player].mTouchBlockLatch == 0) {
+            if (blocked) {
+                mPlayerStates[player].mTouchBlockLatch = TRUE;
+                mPlayerStates[player].mUnk_88 = down;
             }
-        } else if (mUnk_08[a].mUnk_88 != 0) {
-            mUnk_08[a].mUnk_88 = 0;
-        } else if (r8 == 0 && r6 == 0 && r7 == 0) {
-            mUnk_08[a].mUnk_02 = 0;
+        } else if (mPlayerStates[player].mUnk_88 != 0) {
+            mPlayerStates[player].mUnk_88 = 0;
+        } else if (pressed == 0 && down == 0 && released == 0) {
+            mPlayerStates[player].mTouchBlockLatch = FALSE;
         }
-        if (mUnk_08[a].mUnk_02 != 0) {
-            r8 = 0;
-            r6 = r8;
-            r7 = mUnk_08[a].mUnk_88;
-        } else if (f) {
-            r8 = 0;
-            r7 = r8;
-            r6 = r8;
+        if (mPlayerStates[player].mTouchBlockLatch != 0) {
+            pressed = 0;
+            down = pressed;
+            released = mPlayerStates[player].mUnk_88;
+        } else if (blocked) {
+            pressed = 0;
+            released = pressed;
+            down = pressed;
         }
-        if (mUnk_08[a].mUnk_00 != 0) {
-            Unk02001af4 *o = &gInputMgr->mUnk_70[(gGameData->mUnk_56e6 + 1)[i]];
-            u32 t = GetHeldKeys(o);
-            if (t & GetTouchSubstituteKeyMask(o)) {
-                r6 |= 0x4000;
+        if (mPlayerStates[player].mKeyTouchLatch != 0) {
+            Unk02001af4 *input = &gInputMgr->mUnk_70[(gGameData->mUnk_56e6 + 1)[i]];
+            u32 downKeys = GetHeldKeys(input);
+            if (downKeys & GetTouchSubstituteKeyMask(input)) {
+                down |= 0x4000;
             } else {
-                Unk02001af4 *o = &gInputMgr->mUnk_70[(gGameData->mUnk_56e6 + 1)[i]];
-                if (GetReleasedKeys(o) & GetTouchSubstituteKeyMask(o)) {
-                    mUnk_08[a].mUnk_00 = 0;
-                    r7 |= 0x4000;
+                Unk02001af4 *releaseInput = &gInputMgr->mUnk_70[(gGameData->mUnk_56e6 + 1)[i]];
+                if (GetReleasedKeys(releaseInput) & GetTouchSubstituteKeyMask(releaseInput)) {
+                    mPlayerStates[player].mKeyTouchLatch = FALSE;
+                    released |= 0x4000;
                 }
             }
-            v.mUnk_00 = mUnk_08[a].mUnk_80;
-            v.mUnk_04 = mUnk_08[a].mUnk_84;
-            func_020460e4(this, a, &v, r8, r6, r7, 0, 0);
-        } else if (func_02045a9c(*this, a, 4)) {
-            if ((r8 | r7 | r6) & 0x4000) {
-                func_020460e4(this, a, &v, r8, r6, r7, 0, 0);
+            touchPos.mUnk_00 = mPlayerStates[player].mUnk_80;
+            touchPos.mUnk_04 = mPlayerStates[player].mUnk_84;
+            DispatchTouch(this, player, &touchPos, pressed, down, released, FALSE, FALSE);
+        } else if (IsPriorityAllowed(*this, player, 4)) {
+            if ((pressed | released | down) & 0x4000) {
+                DispatchTouch(this, player, &touchPos, pressed, down, released, FALSE, FALSE);
             } else if (IsBit3KeyPressed(&gInputMgr->mUnk_70[(gGameData->mUnk_56e6 + 1)[i]])) {
-                if (func_020193c8(gGameData->mPlayerRecords + gGameData->mUnk_56e6[i], 12)) {
+                if (IsItemObtained(gGameData->mPlayerRecords + gGameData->mUnk_56e6[i], 12)) {
                     if (func_020465b4(this, i)) {
-                        func_020460e4(this, a, &v, r8 | 0x4000, r6, r7, 1, 0);
+                        DispatchTouch(this, player, &touchPos, pressed | 0x4000, down, released, TRUE, FALSE);
                     }
                 }
             } else {
-                Unk02001af4 *o = &gInputMgr->mUnk_70[(gGameData->mUnk_56e6 + 1)[i]];
-                u32 t = GetPressedKeys(o);
-                if ((t & GetTouchSubstituteKeyMask(o)) && f == 0) {
-                    u32 k;
-                    for (k = 0; k < 5; k++) {
-                        if (func_02046638(i, &w, data_020dd96c[k])) {
-                            r8 |= 0x4000;
-                            if (func_020460e4(this, a, &w, r8, r6, r7, 0, 1)) {
-                                mUnk_08[a].mUnk_00 = 1;
-                                mUnk_08[a].mUnk_80 = w.mUnk_00;
-                                mUnk_08[a].mUnk_84 = w.mUnk_04;
+                Unk02001af4 *pressInput = &gInputMgr->mUnk_70[(gGameData->mUnk_56e6 + 1)[i]];
+                u32 pressedKeys = GetPressedKeys(pressInput);
+                if ((pressedKeys & GetTouchSubstituteKeyMask(pressInput)) && blocked == 0) {
+                    u32 attempt;
+                    for (attempt = 0; attempt < 5; attempt++) {
+                        if (GetScreenPointAhead(i, &aheadPos, gAheadDistances[attempt])) {
+                            pressed |= 0x4000;
+                            if (DispatchTouch(this, player, &aheadPos, pressed, down, released, FALSE, TRUE)) {
+                                mPlayerStates[player].mKeyTouchLatch = TRUE;
+                                mPlayerStates[player].mUnk_80 = aheadPos.mUnk_00;
+                                mPlayerStates[player].mUnk_84 = aheadPos.mUnk_04;
                                 break;
                             }
                         }
@@ -460,9 +463,9 @@ found:
                 }
             }
         } else {
-            func_020460e4(this, a, &v, 0, 0,
-                          GetReleasedKeys(&gInputMgr->mUnk_70[(gGameData->mUnk_56e6 + 1)[i]]) & 0x4000, 0, 0);
+            DispatchTouch(this, player, &touchPos, 0, 0,
+                          GetReleasedKeys(&gInputMgr->mUnk_70[(gGameData->mUnk_56e6 + 1)[i]]) & 0x4000, FALSE, FALSE);
         }
     }
-    vfunc_10(a);
+    vfunc_10(player);
 }

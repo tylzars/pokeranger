@@ -341,39 +341,39 @@ struct PlayerRecord;
 struct Unk020f4fc8C;
 struct Unk020f4fc8D;
 
-void func_02019288(PlayerRecord *a, s32 b);
-void func_020192c0(PlayerRecord *a, s32 b);
-void func_020192f4(PlayerRecord *a, s32 b);
-s32 func_0201936c(PlayerRecord *a, s32 b);
-int func_020193c8(PlayerRecord *a, s32 b);
-int func_02019408(PlayerRecord *a, s32 b);
-void func_02019448(PlayerRecord *a, s32 b);
-void func_0201947c(PlayerRecord *a, s32 b);
+void func_02019288(PlayerRecord *record, s32 entry);
+void func_020192c0(PlayerRecord *record, s32 entry);
+void func_020192f4(PlayerRecord *record, s32 entry);
+s32 CountObtainedItemsOfKind(PlayerRecord *record, s32 kind);
+BOOL IsItemObtained(PlayerRecord *record, s32 itemId);
+BOOL IsItemUnobtained(PlayerRecord *record, s32 itemId);
+void SetItemObtained(PlayerRecord *record, s32 itemId);
+void ClearItemObtained(PlayerRecord *record, s32 itemId);
 
-typedef struct Unk020f4fc8B {
+typedef struct ItemParam {
     /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
+    /* 04 */ s32 mKind;
     /* 08 */ s32 mUnk_08;
     /* 0c */ Unk020f4fc8D *mUnk_0c;
     /* 10 */ u8 pad_10[0x2];
     /* 12 */ u8 mUnk_12;
     /* 13 */ u8 mUnk_13;
-    /* 14 */ u32 mUnk_14;
+    /* 14 */ u32 mSecondaryVariableId;
     /* 18 */ s32 mUnk_18;
     /* 1c */ u8 pad_1c[0x4];
     /* 20 */ u16 mUnk_20;
     /* 22 */ u16 mUnk_22;
     /* 24 */ s32 mUnk_24;
     /* 28 */ u8 pad_28[0x4];
-} Unk020f4fc8B;
+} ItemParam;
 
-typedef struct Unk020f4fc8 {
-    /* 00 */ s32 mUnk_00;
+typedef struct ItemTable {
+    /* 00 */ s32 mIdLimit;
     /* 04 */ s32 mUnk_04;
-    /* 08 */ void *mUnk_08;
-    /* 0c */ Unk020f4fc8C *mUnk_0c;
-    /* 10 */ Unk020f4fc8B *mUnk_10;
-} Unk020f4fc8;
+    /* 08 */ void *mFile;
+    /* 0c */ Unk020f4fc8C *mFlagData;
+    /* 10 */ ItemParam *mParams;
+} ItemTable;
 
 struct Unk020194b0B {
     /* 0x0 */ u8 mUnk_00;

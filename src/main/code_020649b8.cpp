@@ -7,13 +7,13 @@
 void UpdateCollisions(CollisionList *list) {
     CollCommon *object;
     for (object = list->mHead; object != NULL; object = object->mNext) {
-        if ((object->mFlags & 1) != 0) {
+        if ((object->mFlags & COLLISION_FLAG_ENABLED) != 0) {
             RefreshCollisionShape(object);
         }
     }
     for (object = list->mHead; object != NULL; object = object->mNext) {
         CollideWithFollowing(object);
-        object->mFlags &= ~2;
+        object->mFlags &= ~COLLISION_FLAG_REFRESHED;
     }
 }
 

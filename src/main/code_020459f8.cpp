@@ -2,37 +2,37 @@
 
 #pragma thumb off
 
-s32 TPTargetMgr::vfunc_14(s32 a, TPTarget *b) {
+s32 TPTargetMgr::OnTouchDown(s32 a, TPTarget *b) {
     return 1;
 }
 
-s32 TPTargetMgr::vfunc_13(s32 a, TPTarget *b) {
+s32 TPTargetMgr::OnTouchReleased(s32 a, TPTarget *b) {
     return 1;
 }
 
-s32 TPTargetMgr::vfunc_12(s32 a, Unk020346f0D *b, TPTarget *c) {
+s32 TPTargetMgr::OnTouchPressed(s32 a, Unk020346f0D *b, TPTarget *c) {
     return 1;
 }
 
-void TPTargetMgr::vfunc_11(s32 a, u8 b) {}
+void TPTargetMgr::SetDragHidden(s32 a, u8 b) {}
 
 void TPTargetMgr::vfunc_10(s32 a) {}
 
-void TPTargetMgr::vfunc_9(s32 a) {}
+void TPTargetMgr::DrawDrag(s32 a) {}
 
-void TPTargetMgr::vfunc_8(s32 a, Vec3 *b) {}
+void TPTargetMgr::SetDragEndPoint(s32 a, Vec3 *b) {}
 
-void TPTargetMgr::vfunc_7(s32 a, Vec3 *b) {}
+void TPTargetMgr::SetDragStartPoint(s32 a, Vec3 *b) {}
 
-void TPTargetMgr::vfunc_6(s32 a, u8 b) {}
+void TPTargetMgr::SetDragLocked(s32 a, u8 b) {}
 
-void TPTargetMgr::vfunc_5(s32 a) {}
+void TPTargetMgr::FinishDrag(s32 a) {}
 
-void TPTargetMgr::vfunc_4(s32 a) {}
+void TPTargetMgr::StopDrag(s32 a) {}
 
 void TPTargetMgr::vfunc_3(s32 a, u8 b) {}
 
-void TPTargetMgr::vfunc_2(s32 a) {}
+void TPTargetMgr::StartDrag(s32 a) {}
 
 s32 TPTarget::func_v3() {
     return 0;

@@ -9,7 +9,7 @@ CollCommon::CollCommon(u8 b, s32 c) {
     mKindBits = b;
     mTargetMask = 0xff;
     mUnk_06 = 0;
-    mFlags = 0x21;
+    mFlags = (COLLISION_FLAG_ENABLED | COLLISION_FLAG_SOLID);
     InitCollisionShape(&mShape);
     mOwner = c;
     CollCommon *d = gCollisionListPointer->mHead;

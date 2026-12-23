@@ -89,7 +89,7 @@ s32 CollidePokemonWithHitAreas(Pokemon *pokemon) {
     Pokemon *noOwner;
     s32 notOwner;
     u8 targetMask;
-    if ((pokemon->mFlags & 1) == 0) {
+    if ((pokemon->mFlags & COLLISION_FLAG_ENABLED) == 0) {
         return 0;
     }
     if (pokemon->mCaptureOrder != 0) {

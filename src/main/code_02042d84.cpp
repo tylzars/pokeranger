@@ -1,12 +1,13 @@
 #include "main/code_02042d84.h"
+#include "main/code_0200568c.h"
 
 void Pokemon::SetCollisionEnabled(int enable) {
     if (mKind == 1) {
-        mFlags &= ~1;
+        mFlags &= ~COLLISION_FLAG_ENABLED;
     } else if (enable != 0) {
-        mFlags |= 1;
+        mFlags |= COLLISION_FLAG_ENABLED;
     } else {
-        mFlags &= ~1;
+        mFlags &= ~COLLISION_FLAG_ENABLED;
     }
 }
 

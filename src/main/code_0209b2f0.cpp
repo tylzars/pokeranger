@@ -514,7 +514,7 @@ s32 ScriptThread::func_0209c094(s32) {
             mUnk_34[++mStackTop] = i;
             break;
         case 1: {
-            s32 r4 = func_0201936c(gGameData->mPlayerRecords + gGameData->mUnk_56e6[mPartyIndex], 3);
+            s32 r4 = CountObtainedItemsOfKind(gGameData->mPlayerRecords + gGameData->mUnk_56e6[mPartyIndex], 3);
             for (i = 0x200015; i < 0x200033; i++) {
                 if (GetVariable(gMissionState, i) == 2) {
                     r4++;

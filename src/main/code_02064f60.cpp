@@ -8,10 +8,10 @@ CollCommon::~CollCommon() {
     if (gCollisionListPointer->mHead == this) {
         gCollisionListPointer->mHead = mNext;
     } else {
-        if (mPrev != 0) {
+        if (mPrev != NULL) {
             mPrev->mNext = mNext;
         }
-        if (mNext != 0) {
+        if (mNext != NULL) {
             mNext->mPrev = mPrev;
         }
     }
