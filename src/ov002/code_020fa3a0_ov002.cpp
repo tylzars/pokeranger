@@ -4213,11 +4213,11 @@ s32 MissionState::func_ov002_02106034() {
     return mMissionId;
 }
 
-Unk020519ccK *Map::GetCharacterList() {
+CharacterList *Map::GetCharacterList() {
     return &mCharacterList;
 }
 
-Player *Unk020519ccK::GetFirstCharacter() {
+Player *CharacterList::GetFirstCharacter() {
     return mFirst;
 }
 

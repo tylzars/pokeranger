@@ -414,7 +414,7 @@ void Player::func_020023b8() {
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
             ClearVelocity();
-            if (mStateFrames > mPlayerParams->mUnk_64[mJumpKind].mUnk_02) {
+            if (mStateFrames > mPlayerParams->mJumpData[mJumpKind].mStartDelayFrameCount) {
                 mJumpHeight = 0;
                 StartJumpFgm(mFgmHandles);
                 EnterState39();
@@ -423,7 +423,7 @@ void Player::func_020023b8() {
         case 39:
             mTerrainEnabled = FALSE;
             if (UpdateJump() != 0) {
-                s32 waitFrames = mPlayerParams->mUnk_64[mJumpKind].mUnk_08;
+                s32 waitFrames = mPlayerParams->mJumpData[mJumpKind].mUnk_08;
                 if (waitFrames > 0) {
                     EnterStandLandingState(waitFrames);
                 } else {
@@ -1073,7 +1073,7 @@ void Player::func_020023b8() {
             mTerrainEnabled = FALSE;
             value = mVerticalVelocity + GetPosition()->y;
             if (value > 0) {
-                mVerticalVelocity = mVerticalVelocity - (mPlayerParams->mUnk_7c << 9) / 3600;
+                mVerticalVelocity = mVerticalVelocity - (mPlayerParams->mGravity << 9) / 3600;
                 break;
             }
             mVerticalVelocity = 0;

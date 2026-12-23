@@ -395,7 +395,7 @@ public:
     void UpdateMosaicShake();
     void SaveMapState(SaveData *a);
     MapItemList *GetItemList();
-    Unk020519ccK *GetCharacterList();
+    CharacterList *GetCharacterList();
     u8 GetMapStatIndex();
     void SetMapSpecialPaused(s32 b);
     void SetMapSunlightPaused(s32 b);
@@ -405,7 +405,7 @@ public:
     /* 036c */ MapFgmList mFgmList;
     /* 0374 */ MapWeatherSet mWeather;
     /* 0798 */ HitAreaPool mHitAreas;
-    /* 1920 */ Unk020519ccK mCharacterList;
+    /* 1920 */ CharacterList mCharacterList;
     /* 1924 */ PokemonList mPokemonList;
     /* 1948 */ MapScreenShake mScreenShake;
     /* 19a0 */ MapYakumonoList mYakumonoList;

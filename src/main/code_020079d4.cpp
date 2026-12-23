@@ -4,7 +4,7 @@
 #pragma thumb off
 
 // Per-frame passes over the characters of a list.
-void UpdateMapCharacters(Unk020519ccK *list) {
+void UpdateMapCharacters(CharacterList *list) {
     Player *character;
     for (character = list->mFirst; character != NULL; character = character->mNextCharacter) {
         character->func_020023b8();
@@ -17,35 +17,35 @@ void UpdateMapCharacters(Unk020519ccK *list) {
     }
 }
 
-void MoveMapCharacters(Unk020519ccK *list) {
+void MoveMapCharacters(CharacterList *list) {
     Player *character;
     for (character = list->mFirst; character != NULL; character = character->mNextCharacter) {
         character->UpdateMovement();
     }
 }
 
-void UpdateMapCharactersAfterMove(Unk020519ccK *list) {
+void UpdateMapCharactersAfterMove(CharacterList *list) {
     Player *character;
     for (character = list->mFirst; character != NULL; character = character->mNextCharacter) {
         UpdateCharacterAfterMove(character);
     }
 }
 
-void AnimateMapCharacters(Unk020519ccK *list) {
+void AnimateMapCharacters(CharacterList *list) {
     Player *character;
     for (character = list->mFirst; character != NULL; character = character->mNextCharacter) {
         character->UpdateAnim();
     }
 }
 
-void DrawMapCharacters(Unk020519ccK *list) {
+void DrawMapCharacters(CharacterList *list) {
     Player *character;
     for (character = list->mFirst; character != NULL; character = character->mNextCharacter) {
         character->DrawCharacter();
     }
 }
 
-void DrawMapCharacterShadows(Unk020519ccK *list) {
+void DrawMapCharacterShadows(CharacterList *list) {
     Player *character;
     for (character = list->mFirst; character != NULL; character = character->mNextCharacter) {
         DrawCharacterShadow(character);

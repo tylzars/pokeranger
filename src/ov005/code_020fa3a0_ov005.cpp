@@ -562,7 +562,7 @@ ModeNameselect::ModeNameselect()
     BgDesc *x;
     u8 *y;
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffffe0ff) | 0x1a00;
-    Unk020aef18E l(&mHeap);
+    HeapSwap l(&mHeap);
     ClearDataFile(&u);
     InitFile(&f);
     OpenCompressibleFile(&f, "mainmenu/menu_syoumei2.dat");
@@ -678,7 +678,7 @@ void ModeNameselect::ChangeMenu(s32 menuId) {
         delete mMenu;
     }
     {
-        Unk020aef18E heapScope(&mHeap);
+        HeapSwap heapScope(&mHeap);
         switch (menuId) {
             case 31:
                 mMenu = new MenuNameselectFirst(params);

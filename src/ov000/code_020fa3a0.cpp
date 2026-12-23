@@ -222,7 +222,7 @@ FactoryBase *ModeTitle::UpdateMode() {
     mAnimation.Update();
     UpdateMessageWindows(&mWindowMgr);
     {
-        Unk020aef18E heapScope(&mHeap);
+        HeapSwap heapScope(&mHeap);
         nextMenu = mMenu->UpdateMenu();
     }
     menu = mMenu->func_v6();
@@ -259,7 +259,7 @@ void ModeTitle::SetMenu(s32 menu, s32 isFirstMenu) {
         delete mMenu;
     }
     {
-        Unk020aef18E heapScope(&mHeap);
+        HeapSwap heapScope(&mHeap);
         switch (menu) {
             case 21:
                 mMenu = new MenuSetUpSub(carried);

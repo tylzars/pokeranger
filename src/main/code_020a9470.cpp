@@ -224,7 +224,7 @@ void DemoPenScript::UpdateDemoPenScript() {
 void DemoPenScript::StartDemoPenScript(s32 demoId) {
     func_020aecec(mCommands.func_020aed20(), mCommands.func_020aed14(), ComDeleter());
     mCommands.func_020aef80_inline();
-    Unk020aef18E heapScope(&mHeap);
+    HeapSwap heapScope(&mHeap);
     mCommandFrames = 0;
     mScriptFrames = mCommandFrames;
     mCurrentCommand.mUnk_00 = mCommands.mUnk_00;

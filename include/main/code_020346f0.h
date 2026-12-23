@@ -757,10 +757,10 @@ inline PokemonList::~PokemonList() {
     }
 }
 
-class Unk020519ccK {
+class CharacterList {
 public:
-    Unk020519ccK(Player *a) : mFirst(a) {}
-    ~Unk020519ccK() {
+    CharacterList(Player *a) : mFirst(a) {}
+    ~CharacterList() {
         while (mFirst != 0) {
             delete mFirst;
         }

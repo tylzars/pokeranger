@@ -313,7 +313,7 @@ void ScriptControlRandomWalk::func_v2(Character *ownerAddress) {
         range = 0x4000;
         if (character->GetCharacterKind() == 2) {
             s32 i = character->GetCharacterId();
-            Unk020f18b4B *table = gMissionData->mLoadedData;
+            MissionDataView *table = gMissionData->mLoadedData;
             NpcParams *record;
             if (table != NULL) {
                 record = &table->mNpcParams[i];
@@ -333,14 +333,14 @@ void ScriptControlRandomWalk::func_v2(Character *ownerAddress) {
     ControlWalk::func_v2(ownerAddress);
 }
 
-void ScriptControlRandomWalk::SaveState(Unk020067acC *state) {
+void ScriptControlRandomWalk::SaveState(ScriptControlState *state) {
     state->mHomePending = mHomePending;
     state->mHomeX = mHomeX;
     state->mHomeY = mHomeY;
     state->mHomeZ = mHomeZ;
 }
 
-void ScriptControlRandomWalk::RestoreState(Unk020067acC *state) {
+void ScriptControlRandomWalk::RestoreState(ScriptControlState *state) {
     mHomePending = state->mHomePending;
     if (mHomePending == 0) {
         mHomeX = state->mHomeX;

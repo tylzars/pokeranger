@@ -38,7 +38,7 @@ public:
 
 } // namespace HSN
 
-class HeapMgr : public UnkStruct_02000e10B {
+class HeapMgr : public HeapMgrBase {
 public:
     HeapMgr() {}
     ~HeapMgr() {}

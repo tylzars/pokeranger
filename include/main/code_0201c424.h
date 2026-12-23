@@ -4,7 +4,7 @@
 
 struct SaveData;
 struct ScriptMgr;
-struct Unk020f18b4B;
+struct MissionDataView;
 
 struct MissionState {
     s32 func_ov002_02106034();
@@ -15,7 +15,7 @@ struct MissionState {
     /* 0c */ u8 mIsFreeMode;
     /* 0d */ u8 mUnk_0d;
     /* 0e */ u8 pad_0e[0x2];
-    /* 10 */ Unk020f18b4B *mLoadedData;
+    /* 10 */ MissionDataView *mLoadedData;
     /* 14 */ ScriptMgr *mScriptMgr;
     /* 18 */ s32 mUnk_18;
     /* 1c */ s32 mUnk_1c;

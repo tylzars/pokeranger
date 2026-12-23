@@ -10,7 +10,7 @@
 #define CONTROL_WALK_ARRIVE_DISTANCE 0x100
 #define CONTROL_RUN_ARRIVE_DISTANCE 0x200
 class Character;
-struct Unk020067acC;
+struct ScriptControlState;
 
 struct PaletteAnimCommand {
     /* 00 */ u8 mCode;

@@ -632,7 +632,7 @@ struct StoredMapCharacter {
     /* 20 */ s32 mTalkMessageId;
     /* 24 */ s32 mTalkScriptId;
     /* 28 */ s32 mScriptId;
-    /* 2c */ Unk020067acC mScriptControlState;
+    /* 2c */ ScriptControlState mScriptControlState;
     /* 3c */ StatusValues mKindValue;
 };
 

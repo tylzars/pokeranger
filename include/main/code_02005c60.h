@@ -6,10 +6,10 @@
 class Character;
 
 extern const u16 gToonTable[32];
-extern u8 data_020e45c4[];
-extern u8 data_020e4768[];
-extern u8 data_020e4780[];
-extern u8 data_020e47a8[];
+extern u8 gCharacterClearVtable[];
+extern u8 gCharacterClearBillboardVtable[];
+extern u8 gCharacterClearCollCommonVtable[];
+extern u8 gCharacterClearTPTargetVtable[];
 
 const u16 *GetToonTable();
 Character *DestructCharacterClear(Character *character);
@@ -23,9 +23,9 @@ public:
     /* 04 */ s32 mSerial;
 };
 
-class UnkStruct_02003c88 : public Control {
+class ControlClear : public Control {
 public:
-    virtual ~UnkStruct_02003c88();
+    virtual ~ControlClear();
     virtual void func_v2(Character *a);
     virtual s32 func_v3();
     virtual s32 func_v4();

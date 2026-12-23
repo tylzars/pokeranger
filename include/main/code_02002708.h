@@ -3,7 +3,7 @@
 #include "types.h"
 
 class Character;
-struct Unk020067acC;
+struct ScriptControlState;
 struct CharacterMgr;
 
 class Control {
@@ -15,8 +15,8 @@ public:
     virtual BOOL IsDone();
     virtual u8 IsInUse();
     virtual s32 GetScriptControlId();
-    virtual void SaveState(Unk020067acC *a);
-    virtual void RestoreState(Unk020067acC *a);
+    virtual void SaveState(ScriptControlState *a);
+    virtual void RestoreState(ScriptControlState *a);
     Control() {
         mInUse = 1;
     }

@@ -10,7 +10,7 @@
 #define MESSAGE_SOUND_KIND_WAZA 0x2000
 #include "main/code_02005fe8.h"
 
-struct Unk020067acC {
+struct ScriptControlState {
     /* 00 */ u8 mHomePending;
     /* 01 */ u8 pad_01[0x3];
     /* 04 */ s32 mHomeX;
@@ -54,8 +54,8 @@ public:
     virtual ~ScriptControlRandomWalk() {}
     virtual void func_v2(Character *a);
     virtual s32 GetScriptControlId();
-    virtual void SaveState(Unk020067acC *a);
-    virtual void RestoreState(Unk020067acC *a);
+    virtual void SaveState(ScriptControlState *a);
+    virtual void RestoreState(ScriptControlState *a);
 
     /* 5c */ u8 mHomePending;
     /* 5d */ u8 pad_5d[0x3];

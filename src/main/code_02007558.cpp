@@ -2,7 +2,7 @@
 
 #pragma thumb off
 
-void ResetPaletteBlend(Unk02007558 *blend) {
+void ResetPaletteBlend(PaletteBlend *blend) {
     blend->mWhiteWeights = 0;
     blend->mTintColor = 0;
     blend->mTintWeight = 0;

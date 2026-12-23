@@ -4599,7 +4599,7 @@ static inline Map *func_02047acc_inline(MapMgr *mapMgr, s32 mapId) {
 Vec3 GetMapMgrPointPosition(MapMgr *mapMgr, u32 pointId) {
     Vec3 position;
     SetVec(&position, 0, 0, 0);
-    Unk020f18b4B *loadedData = gMissionData->mLoadedData;
+    MissionDataView *loadedData = gMissionData->mLoadedData;
     MissionPoint *points = loadedData ? loadedData->mPointList : 0;
     if (points) {
         Map *map;

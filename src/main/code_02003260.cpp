@@ -105,10 +105,10 @@ s32 GetCharacterControlScriptId(Character *character) {
 }
 
 Character *DeleteCharacterClear(Character *character) {
-    *(const void **) character = data_020e45c4;
-    *(const void **) &(Billboard &) *character = data_020e4768;
-    *(const void **) &(CollCommon &) *character = data_020e4780;
-    *(const void **) &(TPTarget &) *character = data_020e47a8;
+    *(const void **) character = gCharacterClearVtable;
+    *(const void **) &(Billboard &) *character = gCharacterClearBillboardVtable;
+    *(const void **) &(CollCommon &) *character = gCharacterClearCollCommonVtable;
+    *(const void **) &(TPTarget &) *character = gCharacterClearTPTargetVtable;
     DestructCharacter(character);
     return character;
 }
@@ -118,8 +118,8 @@ ClearedCharacterHandle::ClearedCharacterHandle() {
 }
 
 void DeleteControlClear(Unk02003260B *control) {
-    *(const void **) control = data_020e4554;
-    *(const void **) control = data_020e48a8;
+    *(const void **) control = gControlClearVtable;
+    *(const void **) control = gControlVtable;
     control->mInUse = 0;
 }
 
@@ -151,7 +151,7 @@ CharacterMgr::CharacterMgr(u32 b) : mCharacterCount(b), mUsedHead(0), mFreeHead(
     s = mControls;
     for (j = 0; j < mCharacterCount; j++) {
         r = s + j;
-        new (r) UnkStruct_02003c88;
+        new (r) ControlClear;
         if (r != NULL) {
             r->vfunc_04();
         }

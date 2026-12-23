@@ -25,13 +25,13 @@ void main();
 
 extern HeapMgr *gHeapMgr;
 
-class UnkStruct_02000e10B {
+class HeapMgrBase {
 public:
-    UnkStruct_02000e10B() {
+    HeapMgrBase() {
         gHeapMgr = (HeapMgr *) this;
         mCurrentHeap = 0;
     }
-    ~UnkStruct_02000e10B() {
+    ~HeapMgrBase() {
         gHeapMgr = 0;
     }
 

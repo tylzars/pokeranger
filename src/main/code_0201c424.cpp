@@ -262,7 +262,7 @@ Map *CreateMissionMap(MissionState *state) {
 s32 func_0201c43c(MissionState *state) {
     MissionInfo *info;
     s32 i = state->mMissionInfoIndex;
-    Unk020f18b4B *loadedData = gMissionData->mLoadedData;
+    MissionDataView *loadedData = gMissionData->mLoadedData;
     if (loadedData != 0 && loadedData->mMissionInfo != 0) {
         info = &loadedData->mMissionInfo[i];
     } else {

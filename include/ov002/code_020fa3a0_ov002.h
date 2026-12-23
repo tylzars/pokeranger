@@ -540,7 +540,7 @@ struct PlayStats;
 class MapYakumonoList;
 class MapItemList;
 class EffectMgr;
-class Unk020519ccK;
+class CharacterList;
 struct InfoHpGauge;
 struct MissionData;
 struct MenuMgr;

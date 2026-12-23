@@ -95,11 +95,11 @@ MapSpawnMgr::MapSpawnMgr(Map *map, MapObjectSpawnList *objectSpawns, SaveData *s
         }
     }
     {
-        Unk020f18b4B *loadedData = gMissionData->mLoadedData;
+        MissionDataView *loadedData = gMissionData->mLoadedData;
         mCharacterSpawns = loadedData != NULL ? loadedData->mNpcList : NULL;
     }
     {
-        Unk020f18b4B *loadedData = gMissionData->mLoadedData;
+        MissionDataView *loadedData = gMissionData->mLoadedData;
         mCharacterSpawnCount = loadedData != NULL ? loadedData->mNpcCount : 0;
     }
     if (mCharacterSpawns != NULL && mCharacterSpawns->mX != 0 && mCharacterSpawns->mZ != 0) {

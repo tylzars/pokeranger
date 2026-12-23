@@ -15,19 +15,19 @@ inline Control::~Control() {
     mInUse = 0;
 }
 
-void Control::RestoreState(Unk020067acC *state) {}
+void Control::RestoreState(ScriptControlState *state) {}
 
-void Control::SaveState(Unk020067acC *state) {}
+void Control::SaveState(ScriptControlState *state) {}
 
-s32 UnkStruct_02003c88::func_v4() {
+s32 ControlClear::func_v4() {
     return 0;
 }
 
-s32 UnkStruct_02003c88::func_v3() {
+s32 ControlClear::func_v3() {
     return 0;
 }
 
-void UnkStruct_02003c88::func_v2(Character *a) {}
+void ControlClear::func_v2(Character *a) {}
 
 s32 GetCharacterClearObjDescs() {
     return 0;
@@ -65,13 +65,13 @@ s32 TPTarget::TryTouch(s32 a, s32 b) {
     return 0;
 }
 
-UnkStruct_02003c88::~UnkStruct_02003c88() {}
+ControlClear::~ControlClear() {}
 
 Character *DestructCharacterClear(Character *character) {
-    *(void **) character = data_020e45c4;
-    *(const void **) &(Billboard &) *character = data_020e4768;
-    *(const void **) &(CollCommon &) *character = data_020e4780;
-    *(const void **) &(TPTarget &) *character = data_020e47a8;
+    *(void **) character = gCharacterClearVtable;
+    *(const void **) &(Billboard &) *character = gCharacterClearBillboardVtable;
+    *(const void **) &(CollCommon &) *character = gCharacterClearCollCommonVtable;
+    *(const void **) &(TPTarget &) *character = gCharacterClearTPTargetVtable;
     DestructCharacter(character);
     return character;
 }

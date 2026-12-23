@@ -313,7 +313,7 @@ s32 LoadMissionFile(MissionData *missionData) {
         missionData->mYakuMessages = FindDataFileEntry(&dataFile, "yakumsg");
         listEnd = FindDataFileEntry(&dataFile, "yakumsgend");
         missionData->mYakuMessageCount = listEnd != 0 ? (listEnd - missionData->mYakuMessages) / 0x40 : 0;
-        missionData->mLoadedData = (Unk020f18b4B *) &missionData->mMissionInfo;
+        missionData->mLoadedData = (MissionDataView *) &missionData->mMissionInfo;
     }
     return result;
 }

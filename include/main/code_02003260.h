@@ -29,7 +29,7 @@ class Player;
 struct MapSpawnMgr;
 struct Billboard;
 struct ObjDescEntry;
-struct Unk020f18b4B;
+struct MissionDataView;
 class Control;
 struct CachedDataFileRef;
 struct ScriptThread;
@@ -41,8 +41,8 @@ struct RecentPosition {
 };
 
 struct PlayerJumpData {
-    /* 0x00 */ u16 mUnk_00;
-    /* 0x02 */ u16 mUnk_02;
+    /* 0x00 */ u16 mAngleLimit;
+    /* 0x02 */ u16 mStartDelayFrameCount;
     /* 0x04 */ u16 mRiseSpeed;
     /* 0x06 */ u16 mGravity;
     /* 0x08 */ u16 mUnk_08;
@@ -100,8 +100,8 @@ struct PlayerParams {
     /* 0x5e */ u16 mRide4RunSpeedMax;
     /* 0x60 */ u16 mRide4ProbeRadius;
     /* 0x62 */ u16 mRide4BodyRadius;
-    /* 0x64 */ PlayerJumpData mUnk_64[2];
-    /* 0x7c */ u16 mUnk_7c;
+    /* 0x64 */ PlayerJumpData mJumpData[2];
+    /* 0x7c */ u16 mGravity;
     /* 0x7e */ u16 mLandingFrameCount;
     /* 0x80 */ u8 mUnk_80[0x4];
     /* 0x84 */ u16 mLadderSpeed;
@@ -153,8 +153,8 @@ struct NpcParams {
 
 struct StatusValues {
     /* 0x00 */ u16 mSleepStatus;
-    /* 0x02 */ u16 mUnk_02;
-    /* 0x04 */ u16 mUnk_04;
+    /* 0x02 */ u16 mConditionFlag20Status;
+    /* 0x04 */ u16 mConditionFlag80Status;
     /* 0x06 */ u16 mCondition4Timer;
     /* 0x08 */ u16 mSlowTimer;
     /* 0x0a */ u16 mStatusFlags;
@@ -173,8 +173,8 @@ struct CharacterTableRow {
     /* 0x0c */ signed char mEffectOffsetX;
     /* 0x0d */ signed char mEffectOffsetY;
     /* 0x0e */ signed char mBodyOffsetZ;
-    /* 0x0f */ u8 mUnk_0f;
-    /* 0x10 */ u8 mUnk_10;
+    /* 0x0f */ u8 mBodyRadius;
+    /* 0x10 */ u8 mProbeRadius;
     /* 0x11 */ u8 pad_11[0x3];
 };
 
@@ -185,7 +185,7 @@ class Pokemon;
 #include "main/code_02090a0c.h"
 
 struct PlayerMemberRecord;
-class Unk020519ccK;
+class CharacterList;
 
 struct Unk02012ef4F : public Vec3 {
     Unk02012ef4F() {
@@ -368,7 +368,7 @@ public:
     s32 GetOccasionalMotion(s32 b);
     void SetRideHeading(s32 b);
 
-    /* 480 */ Unk020519ccK *mListHead;
+    /* 480 */ CharacterList *mListHead;
     /* 484 */ Player *mNextCharacter;
     /* 488 */ Player *mPrevCharacter;
     /* 48c */ s32 mKind;
@@ -623,12 +623,12 @@ extern CharacterMgr *gCharacterMgr;
 extern u16 gConditionTintPhase;
 extern MapMgr *gMapMgr;
 extern MissionState *gMissionState;
-extern u8 data_020e4554[];
-extern u8 data_020e45c4[];
-extern u8 data_020e4768[];
-extern u8 data_020e4780[];
-extern u8 data_020e47a8[];
-extern u8 data_020e48a8[];
+extern u8 gControlClearVtable[];
+extern u8 gCharacterClearVtable[];
+extern u8 gCharacterClearBillboardVtable[];
+extern u8 gCharacterClearCollCommonVtable[];
+extern u8 gCharacterClearTPTargetVtable[];
+extern u8 gControlVtable[];
 extern const OutlineColorPulse gOutlinePulseColors[5];
 
 s32 FindNearbyYakumono(CharacterMgr *mgr, u32 characterId, Vec3 *center, s32 radius);

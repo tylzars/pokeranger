@@ -3,7 +3,7 @@
 
 #pragma thumb off
 
-Unk02007558 *InitPaletteBlend(Unk02007558 *handle) {
+PaletteBlend *InitPaletteBlend(PaletteBlend *handle) {
     ConstructTextureVram(handle);
     ResetPaletteBlend(handle);
     return handle;

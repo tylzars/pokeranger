@@ -18,7 +18,7 @@ struct MissionInfo;
 
 extern PlayerData *gPlayerData;
 
-typedef struct Unk020f18b4B {
+typedef struct MissionDataView {
     /* 00 */ MissionInfo *mMissionInfo;
     /* 04 */ MapEventEntry *mMapEvents;
     /* 08 */ YakuMessageEntry *mYakuMessages;
@@ -32,7 +32,7 @@ typedef struct Unk020f18b4B {
     /* 2a */ u16 mMapEventCount;
     /* 2c */ u16 mYakuMessageCount;
     /* 2e */ u16 mNpcCount;
-} Unk020f18b4B;
+} MissionDataView;
 
 struct PlayerMotion {
     /* 0x00 */ s32 mDescIndex;

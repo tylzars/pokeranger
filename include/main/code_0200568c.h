@@ -7,13 +7,6 @@ class Character;
 
 Character *DestructCharacter(Character *a);
 
-extern u8 data_020e434c[];
-extern u8 data_020e44f0[];
-extern u8 data_020e4508[];
-extern u8 data_020e4530[];
-extern u8 data_020e48fc[];
-extern u8 data_020e4b90[];
-extern u8 data_020e48ec[];
 
 // CollCommon::mFlags bit: takes part in collisions.
 #define COLLISION_FLAG_ENABLED 1

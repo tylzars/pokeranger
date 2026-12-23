@@ -3,7 +3,7 @@
 #include "types.h"
 
 struct ScenarioListEntry;
-struct Unk020f18b4B;
+struct MissionDataView;
 struct CharacterSpawn;
 
 struct CharacterSpawnFormat0 {
@@ -80,7 +80,7 @@ struct MissionData {
     /* 12e */ u16 mMapEventCount;
     /* 130 */ u16 mYakuMessageCount;
     /* 132 */ u16 mNpcCount;
-    /* 134 */ Unk020f18b4B *mLoadedData;
+    /* 134 */ MissionDataView *mLoadedData;
     /* 138 */ u8 *mMissionFile;
     /* 13c */ CharacterSpawn *mConvertedNpcList;
     /* 140 */ u8 *mScenarioFile;

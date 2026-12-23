@@ -11,7 +11,7 @@ struct SaveData;
 struct StoredPlayStats;
 struct PlayStats;
 struct Yakumono;
-struct Unk020f18b4B;
+struct MissionDataView;
 class Character;
 
 struct ScenarioListEntry {

@@ -9,9 +9,6 @@ struct CharacterMgr;
 // SetAllWaitControls flag: leaves characters that have a control alone.
 #define WAIT_CONTROLS_SKIP_CONTROLLED 2
 
-extern u8 data_020e4a10[];
-extern u8 data_020e4aa0[];
-extern u8 data_020e4ad0[];
 
 void SetRunCurveControl(CharacterMgr *mgr, Character *character, s32 heading, s32 endHeading, s32 curveDelay);
 void SetRunPointsControl(CharacterMgr *mgr, Character *character, s32 firstPoint, s32 endPoint);

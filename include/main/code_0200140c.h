@@ -10,13 +10,13 @@ template <class T> T ExchangeWord(T *current, T *value) {
     return previous;
 }
 
-class Unk020aef18E {
+class HeapSwap {
 public:
-    Unk020aef18E(HSN::HeapExpBase *a) {
+    HeapSwap(HSN::HeapExpBase *a) {
         HSN::HeapExpBase *l = a;
         mSavedHeap = ExchangeWord(&gHeapMgr->mCurrentHeap, &l);
     }
-    ~Unk020aef18E() {
+    ~HeapSwap() {
         HSN::HeapExpBase *k = mSavedHeap;
         ExchangeWord(&gHeapMgr->mCurrentHeap, &k);
     }
