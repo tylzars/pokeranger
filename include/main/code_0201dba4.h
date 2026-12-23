@@ -197,8 +197,8 @@ public:
     virtual s32 GetBaseSoundSeqId();
     virtual s32 RequestRemoveMember(s32 a, u32 b);
     virtual s32 GetCaptureTime(s32 a);
-    virtual s32 IsCaptureTimed(s32 a);
-    virtual s32 IsPointOnCaptureMenu(s32 a, s32 b);
+    virtual BOOL IsCaptureTimed(s32 a);
+    virtual BOOL IsPointOnCaptureMenu(s32 a, s32 b);
     virtual void StartScreenTelop(s32 a, s32 b);
     virtual BOOL IsScreenTelopDone();
     virtual MapCamera *GetCamera(s32 playerIndex);
@@ -494,8 +494,8 @@ public:
     virtual s32 GetBaseSoundSeqId();
     virtual s32 RequestRemoveMember(s32 a, u32 b);
     virtual s32 GetCaptureTime(s32 a);
-    virtual s32 IsCaptureTimed(s32 a);
-    virtual s32 IsPointOnCaptureMenu(s32 a, s32 b);
+    virtual BOOL IsCaptureTimed(s32 a);
+    virtual BOOL IsPointOnCaptureMenu(s32 a, s32 b);
     virtual void StartScreenTelop(s32 a, s32 b);
     virtual BOOL IsScreenTelopDone();
     virtual MapCamera *GetCamera(s32 playerIndex);

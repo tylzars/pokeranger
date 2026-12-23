@@ -11,7 +11,7 @@ void SetCharacterKindOutline(CharacterHandle *handle, s32 enable);
 s32 GetCharacterNameNo(CharacterHandle *handle);
 BOOL HasCharacterFinishedForcedLeave(CharacterHandle *handle);
 void StartCharacterForcedLeave(CharacterHandle *handle);
-s32 IsCharacterStillBusy(CharacterHandle *handle);
+BOOL IsCharacterStillBusy(CharacterHandle *handle);
 BOOL HasCharacterFinishedApproachAction(CharacterHandle *handle);
 void TryStartCharacterReaction(CharacterHandle *handle, s32 listId, s32 amount, s32 playerIndex);
 void StartCharacterApproachAction(CharacterHandle *handle);

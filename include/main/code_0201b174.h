@@ -58,8 +58,8 @@ struct MissionData {
     MissionData();
     ~MissionData();
     s32 GetMapMissionId(s32 b);
-    s32 IsMissionNonFreeBySecondFlag();
-    s32 IsMissionNonFreeByIdOrFirstFlag();
+    BOOL IsMissionNonFreeBySecondFlag();
+    BOOL IsMissionNonFreeByIdOrFirstFlag();
 
     /* 000 */ s16 mMissionId;
     /* 002 */ s16 mRequestedId;

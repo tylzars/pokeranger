@@ -869,7 +869,7 @@ s32 GetMapTerrainDepth(void *map, u32 terrain);
 s32 GetMapTerrainHeight(void *map, u32 terrain);
 s32 GetMapRecordHeading(void *map, MapRecord *mapRecord);
 Vec3 GetMapRecordPosition(Map *map, MapRecord *mapRecord);
-s32 IsMapCollEntryEnabled(Map *map, s32 entryIndex);
+BOOL IsMapCollEntryEnabled(Map *map, s32 entryIndex);
 void SetMapCollEntryEnabled(Map *map, s32 entryIndex, s32 enabled);
 Vec3 GetMapCollEntryCenter(Map *map, s32 entryIndex);
 void SetMapFgmPointVolumeScale(Map *map, s32 volume);

@@ -970,7 +970,7 @@ s32 MenuNameselectInput::UpdateMenu() {
     s32 isDecided = UpdateNameselectSetString(&mKeys, mName);
     switch (mState) {
         case NAMESELECT_INPUT_STATE_FADE_IN:
-            if (IsMainScreenFadeDone(this) != 0) {
+            if (IsMainScreenFadeDone(this) != FALSE) {
                 mKeys.mEnabled = TRUE;
                 mState = NAMESELECT_INPUT_STATE_TYPE;
             }
@@ -1151,7 +1151,7 @@ s32 MenuNameselectConfirm::UpdateMenu() {
     UpdateMenuIcons(&mPromptButtons);
     switch (mState) {
         case NAMESELECT_CONFIRM_STATE_FADE_IN:
-            if (IsMainScreenFadeDone(this) != 0) {
+            if (IsMainScreenFadeDone(this) != FALSE) {
                 mMessageWindow = ShowMessageWithArgs(6, 0xce0003, 0, 0, 0, 0);
                 SetupMessageWindowBg(mMessageWindow, 2);
                 MessageWindow *window = mMessageWindow;
@@ -1343,8 +1343,8 @@ s32 MenuNameselectFinish::UpdateNameselectMenu() {
 }
 
 BOOL MenuNameselectFinish::IsMenuCloseDone() {
-    if (IsMainScreenFadeDone(this) != 0) {
-        if (IsSubScreenFadeDone(this) != 0) {
+    if (IsMainScreenFadeDone(this) != FALSE) {
+        if (IsSubScreenFadeDone(this) != FALSE) {
             return TRUE;
         }
     }

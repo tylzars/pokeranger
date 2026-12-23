@@ -20,7 +20,7 @@ void SetPartnerState107(s32 playerIndex);
 Pokemon *FindRidePokemon(Map *map);
 void StopPartyRide(s32 playerIndex, Vec3 pos, u8 isAnimated, u8 ridePokemonLeaves);
 void StartPartyRide(s32 playerIndex, Character *character);
-s32 IsPlayerControlDone(s32 playerIndex);
+BOOL IsPlayerControlDone(s32 playerIndex);
 void RunPlayerInCurve(s32 playerIndex, Vec3 *unusedPos);
 void RunPlayerToOffsetZ(s32 playerIndex, Vec3 *pos);
 void RunPlayerToOffsetX(s32 playerIndex, Vec3 *pos);
@@ -606,7 +606,7 @@ public:
         TPTargetHpgauge();
         virtual ~TPTargetHpgauge();
         virtual s32 func_v4(s32 touchX, s32 touchY);
-        virtual s32 TryTouch(s32 playerIndex, s32 mode);
+        virtual BOOL TryTouch(s32 playerIndex, s32 mode);
     };
 
     ModeField();
@@ -703,8 +703,8 @@ public:
     virtual s32 GetBaseSoundSeqId();
     virtual s32 RequestRemoveMember(s32 playerIndex, u32 memberIndex);
     virtual s32 GetCaptureTime(s32 a);
-    virtual s32 IsCaptureTimed(s32 a);
-    virtual s32 IsPointOnCaptureMenu(s32 x, s32 y);
+    virtual BOOL IsCaptureTimed(s32 a);
+    virtual BOOL IsPointOnCaptureMenu(s32 x, s32 y);
     virtual void StartScreenTelop(s32 rowId, s32 variant);
     virtual BOOL IsScreenTelopDone();
     virtual MapCamera *GetCamera(s32 a);
@@ -749,8 +749,8 @@ public:
     void SetHpGaugeHideRequestedByFreeze(u8 b);
     void SetHpGaugeHideRequested(u8 b);
     void ClearHpGaugeHidden();
-    s32 IsFieldDetailMenuOpen(u8 b);
-    s32 IsPlayerMenuOpen(u8 b);
+    BOOL IsFieldDetailMenuOpen(u8 b);
+    BOOL IsPlayerMenuOpen(u8 b);
     void ClosePlayerMenu(u8 b);
     void OpenPlayerMenu(u8 b, s32 c);
     s32 OpenMenuMiniMap(s32 b, Map *c);

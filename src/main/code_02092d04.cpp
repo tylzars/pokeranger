@@ -30,7 +30,7 @@
 
 #pragma thumb off
 
-static inline int IsSelfSpawning(Yakumono *yakumono) {
+static inline BOOL IsSelfSpawning(Yakumono *yakumono) {
     int result = 0;
     YakumonoListEntry *info = yakumono->mListEntry;
     if (info != 0) {
@@ -41,7 +41,7 @@ static inline int IsSelfSpawning(Yakumono *yakumono) {
     return result;
 }
 
-static inline int IsSelfSpawningConst(const Yakumono *yakumono) {
+static inline BOOL IsSelfSpawningConst(const Yakumono *yakumono) {
     int result = 0;
     YakumonoListEntry *info = yakumono->mListEntry;
     if (info != 0) {

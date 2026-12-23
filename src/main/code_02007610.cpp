@@ -39,7 +39,7 @@ BOOL HasCharacterFinishedApproachAction(CharacterHandle *handle) {
     return handle->mCharacter->HasFinishedApproachAction();
 }
 
-s32 IsCharacterStillBusy(CharacterHandle *handle) {
+BOOL IsCharacterStillBusy(CharacterHandle *handle) {
     return handle->mCharacter->IsActionPending();
 }
 
@@ -96,7 +96,7 @@ void SetCharacterPolygonId(CharacterHandle *handle, s32 polygonId) {
 
 // An invalid handle counts as done
 BOOL IsCharacterControlDone(CharacterHandle *handle) {
-    if (IsCharacterHandleValid(handle) == FALSE || handle->mCharacter->IsControlDone() != 0) {
+    if (IsCharacterHandleValid(handle) == FALSE || handle->mCharacter->IsControlDone() != FALSE) {
         return TRUE;
     }
     return FALSE;

@@ -258,10 +258,10 @@ public:
     virtual s32 GetNameNo();
     virtual s32 GetCharacterPartyIndex();
     virtual void SetCharacterPartyIndex(s32 a);
-    virtual s32 TryEnterState(s32 a);
+    virtual BOOL TryEnterState(s32 a);
     virtual BOOL TryStartTalkOrScript(s32 playerIndex);
     virtual void UpdateCurrentState();
-    virtual s32 IsControlDone();
+    virtual BOOL IsControlDone();
     virtual void SetAnimUpdatesEnabled(s32 a);
     virtual ObjDescEntry **GetObjDescs();
     virtual BOOL HasMapIcon();
@@ -393,7 +393,7 @@ public:
     void SetRandomInputRotation();
     void StartCondition4Timer();
     void SetStatusValues(StatusValues b);
-    s32 IsFreeAtOffset(Vec3 *b, s32 c, s32 d);
+    BOOL IsFreeAtOffset(Vec3 *b, s32 c, s32 d);
     BOOL TryEnterAutoRunState();
     BOOL TryUseLadder();
     BOOL IsAtLadderTop();

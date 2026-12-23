@@ -69,7 +69,7 @@ extern "C" void DrawPokemonDisc(Pokemon *pokemon) {
         reg_G3_POLYGON_ATTR = 0x120000c0 | ((gDiscAlphaCycle[pokemon->mUpdateFrames & 15] * 2 + 4) << 16);
         radius = (pokemon->mRecord->mDrawParams->mRingRadius << 9) * pokemon->mRingScale >> 12;
         angle = 0;
-        if (pokemon->IsCaptured() != 0) {
+        if (pokemon->IsCaptured() != FALSE) {
             color = 0x421f;
         } else if (pokemon->mShrinkRingVisible == 0) {
             color = 0x3ff;

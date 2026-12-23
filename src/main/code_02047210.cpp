@@ -1007,7 +1007,7 @@ void SetMapCollEntryEnabled(Map *map, s32 entryIndex, s32 enabled) {
     }
 }
 
-s32 IsMapCollEntryEnabled(Map *map, s32 entryIndex) {
+BOOL IsMapCollEntryEnabled(Map *map, s32 entryIndex) {
     s32 isEnabled;
     if (gMissionState == 0 || GetVariable(gMissionState, 0x1000d6) != 1) {
         if (map->mCollEntryEnabled != 0) {
@@ -1749,7 +1749,7 @@ BOOL MapSnatch::AreAllPokemonCaptured() {
     Pokemon *pokemon = GetPokemonList()->mFirst;
     while (pokemon != NULL) {
         if (pokemon->mKind != 3) {
-            if (pokemon->IsCaptured() == 0 || (pokemon->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) != 0) {
+            if (pokemon->IsCaptured() == FALSE || (pokemon->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) != 0) {
                 return FALSE;
             }
         }
@@ -2047,7 +2047,7 @@ void MoveDoneTargetToLineup(MapSnatch *mapSnatch) {
                 Pokemon *pokemon = IsCharacterHandleValid(&mapSnatch->mTargets[i])
                                        ? (Pokemon *) mapSnatch->mTargets[i].mCharacter.mCharacter
                                        : 0;
-                if (pokemon->IsCaptured() != 0) {
+                if (pokemon->IsCaptured() != FALSE) {
                     if ((pokemon->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) == 0) {
                         if (mapSnatch->mTargets[i].mStaysCounted == 0) {
                             if (mapSnatch->mTargets[i].mCaptureRecorded != 0) {
@@ -2235,7 +2235,7 @@ void DismissUnlinedPokemon(MapSnatch *mapSnatch) {
             if (pokemon != NULL) {
                 if ((pokemon->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) != 0) {
                     if (pokemon->mCaptureStarted == 0) {
-                        if (pokemon->IsCaptured() == 0) {
+                        if (pokemon->IsCaptured() == FALSE) {
                             pokemon->StartForcedLeaveWithEffect();
                         }
                     }
@@ -2385,7 +2385,7 @@ void UpdateCaptureMenuButtons(MapSnatch *mapSnatch) {
             if (pokemon->mCaptureStarted != 0 && pokemon->IsCaptureRollWon() != FALSE) {
                 continue;
             }
-            if (pokemon->IsCaptured() != 0) {
+            if (pokemon->IsCaptured() != FALSE) {
                 continue;
             }
             if (pokemon->mCaptureFinished != 0) {
@@ -2533,14 +2533,14 @@ void UpdateWhiteFlash(MapSnatch *mapSnatch) {
         mapSnatch->mFlashState = WHITE_FLASH_STATE_HOLD;
         mapSnatch->mFlashStateFrames = 0;
     } else if (mapSnatch->mFlashState == WHITE_FLASH_STATE_HOLD) {
-        if (IsMainScreenFadeDone(gModeMgr) != 0) {
+        if (IsMainScreenFadeDone(gModeMgr) != FALSE) {
             if (mapSnatch->mFlashStateFrames > 70) {
                 FadeInMainScreen(gModeMgr, 20);
                 mapSnatch->mFlashState = WHITE_FLASH_STATE_FADE_IN;
             }
         }
     } else if (mapSnatch->mFlashState == WHITE_FLASH_STATE_FADE_IN) {
-        if (IsMainScreenFadeDone(gModeMgr) != 0) {
+        if (IsMainScreenFadeDone(gModeMgr) != FALSE) {
             gStreamSoundVolumeFollowsFade = 1;
             gWazaVolumeFollowsFade = 1;
             mapSnatch->mFlashState = WHITE_FLASH_STATE_NONE;
@@ -2653,7 +2653,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
         case MAP_SNATCH_STATE_RESUME:
             flag = 0;
             mIsPlayingState = 0;
-            if (IsMainScreenFadeDone(gModeMgr) != 0) {
+            if (IsMainScreenFadeDone(gModeMgr) != FALSE) {
                 gStreamSoundVolumeFollowsFade = 1;
                 gWazaVolumeFollowsFade = 1;
                 FadeInMainScreen(gModeMgr, 10);
@@ -2730,7 +2730,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
         // Fading out: once dark, stop the music and show the lineup.
         case MAP_SNATCH_STATE_LINEUP_OPEN:
             mIsPlayingState = 0;
-            if (IsMainScreenFadeDone(gModeMgr) != 0) {
+            if (IsMainScreenFadeDone(gModeMgr) != FALSE) {
                 StopStream(gStreamSound, 0);
                 gStreamSoundVolumeFollowsFade = 1;
                 gWazaVolumeFollowsFade = 0;
@@ -2819,7 +2819,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
         // After the confirmation closes, send the picked Pokemon out as an assist.
         case MAP_SNATCH_STATE_LINEUP_USE:
             mIsPlayingState = 0;
-            if (IsMenuMgrChoiceOpen(gMenuMgr) == 0) {
+            if (IsMenuMgrChoiceOpen(gMenuMgr) == FALSE) {
                 pickedPokemon = mLineup[mPickedIndex].mPokemon;
                 gWazaSound->mUseFullVolume = 1;
                 SetCharacterHandle(&mFlyingPokemon, pickedPokemon);
@@ -2943,7 +2943,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
                         if (pokemon != 0) {
                             if ((pokemon->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) != 0) {
                                 if (pokemon->mCaptureStarted == 0) {
-                                    if (pokemon->IsCaptured() == 0) {
+                                    if (pokemon->IsCaptured() == FALSE) {
                                         if (pokemon->HasFinishedForcedLeave() == FALSE) {
                                             pokemon->StartForcedLeaveWithEffect();
                                         }
@@ -3173,7 +3173,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
             if (mWaitTimer != 0) {
                 mWaitTimer = mWaitTimer - 1;
             } else if (IsMainScreenFadedIn(gModeMgr) != FALSE) {
-                if (IsMenuMgrChoiceOpen(gMenuMgr) == 0) {
+                if (IsMenuMgrChoiceOpen(gMenuMgr) == FALSE) {
                     ShowMapIcon12(this);
                     CloseCaptureMessage(this);
                     RequestCaptureSizedInstantMessage(this, 0x12e0004, 0);
@@ -3246,7 +3246,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
             // Once the confirmation closes, send every marked Pokemon away; the message names it if there is only one.
             if (mWaitTimer != 0) {
                 mWaitTimer = mWaitTimer - 1;
-            } else if (IsMenuMgrChoiceOpen(gMenuMgr) == 0) {
+            } else if (IsMenuMgrChoiceOpen(gMenuMgr) == FALSE) {
                 if (gMenuMgr->mMenu != 0) {
                     gMenuMgr->mMenu->CloseMenuIconSet(12);
                 }
@@ -3953,7 +3953,7 @@ void MapSnatch::DeleteTargetsOfSpecies(s32 species) {
             pokemon = (Pokemon *) mTargets[i].mCharacter.GetCharacter();
             if (species == pokemon->GetSpeciesId()) {
                 if ((pokemon->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) != 0) {
-                    if (pokemon->IsCaptured() == 0) {
+                    if (pokemon->IsCaptured() == FALSE) {
                         delete pokemon;
                         SetCharacterHandle(&mTargets[i].mCharacter, 0);
                     }
@@ -4182,7 +4182,7 @@ int RecordFreshCaptures(MapSnatch *mapSnatch) {
     s32 leveledUp = 0;
     Pokemon *pokemon = mapSnatch->GetPokemonList()->mFirst;
     while (pokemon != 0) {
-        if (pokemon->IsCaptured() != 0) {
+        if (pokemon->IsCaptured() != FALSE) {
             u32 flags = pokemon->mCharacterFlags;
             if ((flags & CHARACTER_FLAG_IN_PLAY) == 0 && (flags & CHARACTER_FLAG_DELETE_REQUESTED) == 0) {
                 if (mapSnatch->RecordCapture(pokemon) != 0) {

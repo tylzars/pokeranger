@@ -13,11 +13,11 @@ BOOL Control::IsDone() {
     return TRUE;
 }
 
-s32 Character::IsControlDone() {
+BOOL Character::IsControlDone() {
     if (mControl != NULL) {
         return mControl->IsDone();
     }
-    return 1;
+    return TRUE;
 }
 
 void TurnCharacterTowardHeading(Character *character, s32 targetHeading) {

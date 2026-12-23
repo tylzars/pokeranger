@@ -134,12 +134,12 @@ s32 Player::GetStepFgm(s32 terrain) {
     return fgm;
 }
 
-s32 Player::IsControlDone() {
+BOOL Player::IsControlDone() {
     if (mState == PLAYER_STATE_POSE) {
-        return 0;
+        return FALSE;
     }
     if (mState == PLAYER_STATE_HELD_POSE) {
-        return 0;
+        return FALSE;
     }
     return Character::IsControlDone();
 }

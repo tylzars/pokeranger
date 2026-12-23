@@ -211,7 +211,7 @@ void DecrementMenuHpGaugeHp(MenuMgr *mgr);
 void SetMenuHpGaugeHpMax(MenuMgr *mgr, s32 hpMax);
 void SetMenuHpGaugeHp(MenuMgr *mgr, s32 hitPoints);
 void SetMenuHpGaugeHpNow(MenuMgr *mgr, s32 hitPoints, s32 hpMax);
-int IsMenuMgrChoiceOpen(MenuMgr *mgr);
+BOOL IsMenuMgrChoiceOpen(MenuMgr *mgr);
 BOOL IsPointOnMenu(MenuMgr *mgr, s32 x, s32 y);
 BOOL IsDetailMenuOpen(MenuMgr *mgr);
 BOOL IsNonDetailMenuOpen(MenuMgr *mgr);
@@ -665,8 +665,8 @@ public:
     virtual void ShowMenuEscapeIcons() {}
     virtual void SetMenuShownTime(s32 shownTime) {}
     virtual void SetMenuIconKindParked(s32 iconKind, s32 parked) {}
-    virtual s32 IsMenuChoiceOpen() {
-        return 0;
+    virtual BOOL IsMenuChoiceOpen() {
+        return FALSE;
     }
     virtual s32 GetMenuChoice() {
         return -1;
@@ -698,7 +698,7 @@ public:
     }
     virtual s32 GetMenuPick(s32 x, s32 y);
     virtual void OpenMenuIconSet(s32 setIndex);
-    virtual s32 IsMenuChoiceOpen() {
+    virtual BOOL IsMenuChoiceOpen() {
         return IsAnyMenuIconUsed(&mMenuIcons);
     }
     virtual s32 GetMenuChoice() {
@@ -732,7 +732,7 @@ public:
     }
     virtual s32 GetMenuPick(s32 x, s32 y);
     virtual void OpenMenuIconSet(s32 setIndex);
-    virtual s32 IsMenuChoiceOpen() {
+    virtual BOOL IsMenuChoiceOpen() {
         return IsAnyMenuIconUsed(&mMenuIcons);
     }
     virtual s32 GetMenuChoice() {
@@ -1233,7 +1233,7 @@ public:
     /* 4812 */ u8 pad_4812[2];
 };
 
-s32 IsMenuPictureAnimDone(MenuMgr *mgr);
+BOOL IsMenuPictureAnimDone(MenuMgr *mgr);
 
 class MenuRangerTestRanking : public MenuRankingBase {
 public:
@@ -1369,7 +1369,7 @@ public:
     virtual s32 GetMenuChoice() {
         return mChoice;
     }
-    virtual s32 IsMenuChoiceOpen() {
+    virtual BOOL IsMenuChoiceOpen() {
         return mChoiceOpen;
     }
     virtual s32 UpdateScreen() = 0;
@@ -1911,7 +1911,7 @@ public:
     virtual void ShowMenuEscapeIcons();
     virtual void SetMenuShownTime(s32 shownTime);
     virtual void SetMenuIconKindParked(s32 iconKind, s32 parked);
-    virtual s32 IsMenuChoiceOpen() {
+    virtual BOOL IsMenuChoiceOpen() {
         return IsAnyMenuIconUsed(&mYesNoIcons);
     }
     virtual s32 GetMenuChoice() {
@@ -1987,7 +1987,7 @@ public:
     virtual void SlideOutMenuIcon(s32 iconKind);
     virtual void SlideOutMenuEscapeIcons();
     virtual void ShowMenuEscapeIcons() {}
-    virtual s32 IsMenuChoiceOpen() {
+    virtual BOOL IsMenuChoiceOpen() {
         return IsAnyMenuIconUsed(&mYesNoIcons);
     }
     virtual s32 GetMenuChoice() {
@@ -2162,8 +2162,8 @@ public:
 };
 
 extern InputMgr *gInputMgr;
-int IsMainScreenFadeDone(void *fade);
-int IsSubScreenFadeDone(void *fade);
+BOOL IsMainScreenFadeDone(void *fade);
+BOOL IsSubScreenFadeDone(void *fade);
 void FadeInMenuScreens(MenuBase *menu, int frames);
 void operator delete(void *block);
 void DeactivateBgHandle(BgHandle &handle);

@@ -93,8 +93,8 @@ s32 CollCommon::GetShapeScale() {
     return 0x1000;
 }
 
-s32 CollCommon::CanCollideWithPlayer() {
-    return 1;
+BOOL CollCommon::CanCollideWithPlayer() {
+    return TRUE;
 }
 
 void TPTarget::UpdateTouchArea() {}

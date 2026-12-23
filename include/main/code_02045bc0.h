@@ -19,7 +19,7 @@ public:
     virtual Character *func_v3();
     virtual s32 func_v4(s32 touchX, s32 touchY);
     virtual void UpdateTouchArea();
-    virtual s32 TryTouch(s32 playerIndex, s32 mode);
+    virtual BOOL TryTouch(s32 playerIndex, s32 mode);
 
     /* 04 */ TPTarget *mNextTPTarget;
     /* 08 */ TPTarget *mPrevTPTarget;

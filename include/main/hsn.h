@@ -40,7 +40,7 @@ public:
     virtual ~ObjLinkM() {
         RemoveFromList();
     }
-    virtual s32 IsLinked() {
+    virtual BOOL IsLinked() {
         return IsObjLinkLinked();
     }
     virtual ObjLinkM *GetPrevLink();

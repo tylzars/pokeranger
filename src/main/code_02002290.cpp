@@ -17,8 +17,8 @@ Vec3 Character::GetReactionPoint(s32 listId) {
 
 void Character::GetStoredOrPlayerDirection(Vec3 *direction, s32 *scale) {}
 
-s32 Character::IsCaptured() {
-    return 0;
+BOOL Character::IsCaptured() {
+    return FALSE;
 }
 
 s32 Character::GetLineTypeExtraValue() {
@@ -61,8 +61,8 @@ s32 Character::CheckRequirement(s32 entryId, u32 amount, s32 includeSingle) {
     return 0;
 }
 
-s32 Character::IsActionPending() {
-    return 0;
+BOOL Character::IsActionPending() {
+    return FALSE;
 }
 
 BOOL Character::HasFinishedApproachAction() {
@@ -97,8 +97,8 @@ u32 Character::GetWazaKind() {
     return 0;
 }
 
-s32 Character::TryEnterState(s32 state) {
-    return 0;
+BOOL Character::TryEnterState(s32 state) {
+    return FALSE;
 }
 
 void Character::SetCharacterPartyIndex(s32 partyIndex) {}

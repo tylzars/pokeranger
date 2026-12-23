@@ -727,8 +727,8 @@ FactoryBase *ModeDictionary::UpdateList(s32 touchX, s32 touchY) {
             mStep = DICTIONARY_STEP_FADE_IN;
             break;
         case DICTIONARY_STEP_FADE_IN:
-            if (IsMainScreenFadeDone(this) != 0) {
-                if (IsSubScreenFadeDone(this) != 0) {
+            if (IsMainScreenFadeDone(this) != FALSE) {
+                if (IsSubScreenFadeDone(this) != FALSE) {
                     mStep = DICTIONARY_STEP_INPUT;
                 }
             }
@@ -876,8 +876,8 @@ FactoryBase *ModeDictionary::UpdateList(s32 touchX, s32 touchY) {
             }
             break;
         case DICTIONARY_STEP_TO_DETAIL:
-            if (IsMainScreenFadeDone(this) != 0) {
-                if (IsSubScreenFadeDone(this) != 0) {
+            if (IsMainScreenFadeDone(this) != FALSE) {
+                if (IsSubScreenFadeDone(this) != FALSE) {
                     for (i = 0; i < DICTIONARY_ROW_COUNT; i++) {
                         SetCursorObjParked(mRowButtons[i], TRUE);
                         SetObjParked(mUnreadMarks[i], TRUE);
@@ -896,8 +896,8 @@ FactoryBase *ModeDictionary::UpdateList(s32 touchX, s32 touchY) {
             }
             break;
         case DICTIONARY_STEP_WAIT_LEAVE:
-            if (IsMainScreenFadeDone(this) != 0) {
-                if (IsSubScreenFadeDone(this) != 0) {
+            if (IsMainScreenFadeDone(this) != FALSE) {
+                if (IsSubScreenFadeDone(this) != FALSE) {
                     return gFactoryModeField;
                 }
             }
@@ -925,8 +925,8 @@ FactoryBase *ModeDictionary::UpdateDetailState1() {
             mStep = DICTIONARY_STEP_FADE_IN;
             break;
         case DICTIONARY_STEP_FADE_IN:
-            if (IsMainScreenFadeDone(this) != 0) {
-                if (IsSubScreenFadeDone(this) != 0) {
+            if (IsMainScreenFadeDone(this) != FALSE) {
+                if (IsSubScreenFadeDone(this) != FALSE) {
                     mStep = DICTIONARY_STEP_INPUT;
                 }
             }
@@ -946,8 +946,8 @@ FactoryBase *ModeDictionary::UpdateDetailState1() {
             }
             break;
         case DICTIONARY_STEP_WAIT_LEAVE:
-            if (IsMainScreenFadeDone(this) != 0) {
-                if (IsSubScreenFadeDone(this) != 0) {
+            if (IsMainScreenFadeDone(this) != FALSE) {
+                if (IsSubScreenFadeDone(this) != FALSE) {
                     SetState(DICTIONARY_STATE_LIST);
                 }
             }
@@ -970,8 +970,8 @@ FactoryBase *ModeDictionary::UpdateDetailState2() {
             mStep = DICTIONARY_STEP_FADE_IN;
             break;
         case DICTIONARY_STEP_FADE_IN:
-            if (IsMainScreenFadeDone(this) != 0) {
-                if (IsSubScreenFadeDone(this) != 0) {
+            if (IsMainScreenFadeDone(this) != FALSE) {
+                if (IsSubScreenFadeDone(this) != FALSE) {
                     mStep = DICTIONARY_STEP_INPUT;
                 }
             }
@@ -991,8 +991,8 @@ FactoryBase *ModeDictionary::UpdateDetailState2() {
             }
             break;
         case DICTIONARY_STEP_WAIT_LEAVE:
-            if (IsMainScreenFadeDone(this) != 0) {
-                if (IsSubScreenFadeDone(this) != 0) {
+            if (IsMainScreenFadeDone(this) != FALSE) {
+                if (IsSubScreenFadeDone(this) != FALSE) {
                     SetState(DICTIONARY_STATE_LIST);
                 }
             }
@@ -1017,8 +1017,8 @@ FactoryBase *ModeDictionary::UpdateDetailState3() {
             SetObjParked(mZitenICNObj, FALSE);
             break;
         case DICTIONARY_STEP_FADE_IN:
-            if (IsMainScreenFadeDone(this) != 0) {
-                if (IsSubScreenFadeDone(this) != 0) {
+            if (IsMainScreenFadeDone(this) != FALSE) {
+                if (IsSubScreenFadeDone(this) != FALSE) {
                     mStep = DICTIONARY_STEP_INPUT;
                 }
             }
@@ -1038,8 +1038,8 @@ FactoryBase *ModeDictionary::UpdateDetailState3() {
             }
             break;
         case DICTIONARY_STEP_WAIT_LEAVE:
-            if (IsMainScreenFadeDone(this) != 0) {
-                if (IsSubScreenFadeDone(this) != 0) {
+            if (IsMainScreenFadeDone(this) != FALSE) {
+                if (IsSubScreenFadeDone(this) != FALSE) {
                     SetObjParked(mZitenFrameObj, TRUE);
                     SetObjParked(mZitenICNObj, TRUE);
                     SetState(DICTIONARY_STATE_LIST);

@@ -61,7 +61,7 @@ BOOL IsTypeListed(const u8 *typeName, ExceptionSpec *spec) {
     cursor = spec->mTypes;
     for (i = 0; i < spec->mTypeCount; i++) {
         entry.mName = cursor[0] | cursor[1] << 8 | cursor[2] << 16 | cursor[3] << 24;
-        if (DoesCatchTypeMatch(typeName, (const u8 *) entry.mName, &entry.mBaseOffset) != 0) {
+        if (DoesCatchTypeMatch(typeName, (const u8 *) entry.mName, &entry.mBaseOffset) != FALSE) {
             return TRUE;
         }
         cursor += 4;
@@ -98,7 +98,7 @@ u8 *FindMatchingCatch(Unk020da588D *state, Unk020da588B *info, u32 *baseOffset) 
                 cursor = walk.mUnk_00.mUnk_08;
                 catchBlock.mUnk_00 = cursor[1] | cursor[2] << 8 | cursor[3] << 16 | cursor[4] << 24;
                 ReadPackedSigned(ReadPackedUnsigned(cursor + 5, &catchBlock.mUnk_04), (s32 *) &catchBlock.mUnk_08);
-                if (DoesCatchTypeMatch(state->mUnk_00, (const u8 *) catchBlock.mUnk_00, baseOffset) == 0) {
+                if (DoesCatchTypeMatch(state->mUnk_00, (const u8 *) catchBlock.mUnk_00, baseOffset) == FALSE) {
                     break;
                 }
                 goto done;

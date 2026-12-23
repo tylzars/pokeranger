@@ -135,7 +135,7 @@ Character *Player::PlaceRidePokemon() {
     return pokemon;
 }
 
-static inline s32 IsMemberRidden(Party *party, s32 index) {
+static inline BOOL IsMemberRidden(Party *party, s32 index) {
     s32 found = 0;
     if (party->mMembers[index].mKind == 1 && party->mMembers[index].mData.mRidden != 0) {
         found = 1;
@@ -284,14 +284,14 @@ void Player::func_v2(CollCommon *other) {
         }
         // Only an attack shape that is allowed to hit players counts.
         if (type == 2) {
-            if (other->CanCollideWithPlayer() != 0) {
+            if (other->CanCollideWithPlayer() != FALSE) {
                 return;
             }
         }
         if (type != 32) {
             return;
         }
-        if (other->CanCollideWithPlayer() == 0) {
+        if (other->CanCollideWithPlayer() == FALSE) {
             return;
         }
         if (self->mAccessMap == NULL) {
@@ -425,7 +425,7 @@ void Player::func_v2(CollCommon *other) {
         if (type != 32) {
             return;
         }
-        if (other->CanCollideWithPlayer() == 0) {
+        if (other->CanCollideWithPlayer() == FALSE) {
             return;
         }
         u8 hitKind = other->mHitKind;

@@ -2751,7 +2751,7 @@ BOOL AreFollowerControlsDone(Party *party) {
                     if (follower->mControl == 0) {
                         return TRUE;
                     }
-                    if (follower->IsControlDone() == 0) {
+                    if (follower->IsControlDone() == FALSE) {
                         return FALSE;
                     }
                 }

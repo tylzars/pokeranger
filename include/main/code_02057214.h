@@ -7,7 +7,7 @@
 #include "main/code_02048acc.h"
 #include "main/code_02053a20.h"
 
-s32 IsFlowLockedAt(MapColl &probe, Vec3 *pos);
+BOOL IsFlowLockedAt(MapColl &probe, Vec3 *pos);
 Vec3Result GetFlowPushAt(MapColl &probe, Vec3 *pos, s32 applyAll);
 BOOL MoveAndStopAtHit(MapColl &probe, Vec3 *pos, Vec3 *target, Vec3 *result);
 BOOL MoveWithoutCollision(MapColl &probe, Vec3 *pos, Vec3 *target, Vec3 *result);

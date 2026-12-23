@@ -192,7 +192,7 @@ FactoryBase *ModeCheckSystem::UpdateMode() {
             }
             break;
         case CHECK_STATE_SHOW_ERROR0:
-            if (IsMainScreenFadeDone(this) != 0) {
+            if (IsMainScreenFadeDone(this) != FALSE) {
                 switch (mSaveResult) {
                     case 3:
                     case 5:
@@ -298,7 +298,7 @@ FactoryBase *ModeCheckSystem::UpdateMode() {
             }
             break;
         case CHECK_STATE_SHOW_ERROR1:
-            if (IsMainScreenFadeDone(this) != 0) {
+            if (IsMainScreenFadeDone(this) != FALSE) {
                 switch (mSaveResult) {
                     case 3:
                     case 5:
@@ -372,7 +372,7 @@ FactoryBase *ModeCheckSystem::UpdateMode() {
             break;
         // A cartridge with data on it leads to the connection screen instead of the usual start.
         case CHECK_STATE_LEAVE:
-            if (IsMainScreenFadeDone(this) != 0) {
+            if (IsMainScreenFadeDone(this) != FALSE) {
                 if (GetCartridgeDataSize() != 0) {
                     return gFactoryModeCommu;
                 }

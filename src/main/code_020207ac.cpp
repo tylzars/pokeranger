@@ -53,7 +53,7 @@ BOOL CollideLineWithCharacters(CaptureLine *line) {
         s32 sine;
         if ((character->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) != 0 &&
             (character->mFlags & COLLISION_FLAG_ENABLED) != 0 && character->mCaptureStarted == 0 &&
-            character->IsCapturableNow() != 0) {
+            character->IsCapturableNow() != FALSE) {
             worldPos = character->GetShapePosition();
             SetVec(&charPos, (worldPos->x - viewOrigin.x - 0x1000) >> 9, 0,
                    (worldPos->z - worldPos->y - viewOrigin.z - 0x600) >> 9);

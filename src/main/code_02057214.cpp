@@ -396,7 +396,7 @@ Vec3Result GetFlowPushAt(MapColl &probe, Vec3 *pos, s32 applyAll) {
     return (Vec3Result &) push;
 }
 
-s32 IsFlowLockedAt(MapColl &probe, Vec3 *pos) {
+BOOL IsFlowLockedAt(MapColl &probe, Vec3 *pos) {
     s32 kind;
     s32 locked;
     Map *map;

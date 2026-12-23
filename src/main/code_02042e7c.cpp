@@ -45,8 +45,8 @@ BOOL Pokemon::HasFinishedApproachAction() {
     return mApproachActionDone;
 }
 
-s32 Pokemon::IsActionPending() {
-    return 0;
+BOOL Pokemon::IsActionPending() {
+    return FALSE;
 }
 
 BOOL Pokemon::StartForcedLeave() {

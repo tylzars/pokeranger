@@ -97,7 +97,7 @@ BOOL HasYakumonoSegmentChain(Yakumono *yakumono) {
 
 #pragma thumb off
 
-static inline int HasYakumonoExtras(Yakumono *yakumono) {
+static inline BOOL HasYakumonoExtras(Yakumono *yakumono) {
     int result = 0;
     YakumonoListEntry *info = yakumono->mListEntry;
     if (info != 0) {
@@ -108,7 +108,7 @@ static inline int HasYakumonoExtras(Yakumono *yakumono) {
     return result;
 }
 
-static inline int IsStartSelfSpawning(Yakumono *yakumono) {
+static inline BOOL IsStartSelfSpawning(Yakumono *yakumono) {
     int result = 0;
     YakumonoListEntry *info = *(YakumonoListEntry *const *) &yakumono->mListEntry;
     if (info != 0) {
@@ -245,7 +245,7 @@ void Yakumono::UpdateMoveInput() {
 void StartYakumonoSpawnAction(Yakumono *yakumono) {
     s32 i;
     if (yakumono->mState == YAKUMONO_STATE_REST && yakumono->mListEntry != 0 && yakumono->mYakumonoData != 0) {
-        if (IsStartSelfSpawning(yakumono) != 0) {
+        if (IsStartSelfSpawning(yakumono) != FALSE) {
             for (i = 0; i < 4; i++) {
                 YakumonoReaction *action = &yakumono->mListEntry->mReactions[i];
                 if (action->mSpecies != 0) {
@@ -326,7 +326,7 @@ BOOL TryStartNearbyYakumonoAction(Yakumono *yakumono) {
 void AdvanceYakumonoExtraSpawn(Yakumono *yakumono) {
     s32 i;
     Billboard *billboard;
-    if (HasYakumonoExtras(yakumono) != 0) {
+    if (HasYakumonoExtras(yakumono) != FALSE) {
         yakumono->mScatterFrames++;
         if (yakumono->mScatterFrames > 60) {
             for (i = 0; i < 3; i++) {
@@ -366,7 +366,7 @@ void AdvanceYakumonoExtraSpawn(Yakumono *yakumono) {
 
 void AdvanceYakumonoExtras(Yakumono *yakumono) {
     s32 i;
-    if (HasYakumonoExtras(yakumono) != 0 && (yakumono->mCharacterFlags & CHARACTER_FLAG_ANIM_ADVANCES) != 0) {
+    if (HasYakumonoExtras(yakumono) != FALSE && (yakumono->mCharacterFlags & CHARACTER_FLAG_ANIM_ADVANCES) != 0) {
         for (i = 0; i < 3; i++) {
             Billboard *billboard = yakumono->mScatterBillboards[i];
             if (billboard != 0) {
@@ -388,7 +388,7 @@ void AdvanceYakumonoExtras(Yakumono *yakumono) {
 
 void DrawYakumonoExtras(Yakumono *yakumono) {
     s32 i;
-    if (HasYakumonoExtras(yakumono) != 0) {
+    if (HasYakumonoExtras(yakumono) != FALSE) {
         for (i = 0; i < 3; i++) {
             if (yakumono->mScatterBillboards[i] != 0) {
                 yakumono->mScatterBillboards[i]->Billboard::Draw();

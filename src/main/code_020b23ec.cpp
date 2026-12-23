@@ -75,7 +75,7 @@ BOOL HasBlockOfSpan(TwoEndHeap *heap, u32 span) {
     return FALSE;
 }
 
-s32 IsEndBlock(TwoEndHeap *heap, u32 *block) {
+BOOL IsEndBlock(TwoEndHeap *heap, u32 *block) {
     s32 result = TRUE;
     u32 *header = block - 1;
     if (*heap->mLowEnd != (u32) header) {

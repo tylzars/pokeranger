@@ -94,7 +94,7 @@ public:
     virtual s32 GetNameNo();
     virtual s32 GetCharacterPartyIndex();
     virtual void SetCharacterPartyIndex(s32 partyIndex);
-    virtual s32 TryEnterState(s32 state);
+    virtual BOOL TryEnterState(s32 state);
     virtual BOOL TryStartTalkOrScript(s32 playerIndex);
     virtual u32 GetWazaKind();
     virtual s32 GetWazaLevel();
@@ -104,7 +104,7 @@ public:
     virtual BOOL StartApproachAction();
     virtual BOOL IsTriggeredByPlayer();
     virtual BOOL HasFinishedApproachAction();
-    virtual s32 IsActionPending();
+    virtual BOOL IsActionPending();
     virtual s32 CheckRequirement(s32 entryId, u32 amount, s32 includeSingle);
     virtual BOOL TryStartReaction(s32 listId, s32 amount, s32 playerIndex);
     virtual BOOL StartForcedLeave();
@@ -115,7 +115,7 @@ public:
     virtual u32 GetLineType();
     virtual s32 GetLineTypeValue();
     virtual s32 GetLineTypeExtraValue();
-    virtual s32 IsCaptured();
+    virtual BOOL IsCaptured();
     BOOL IsInView();
     virtual BOOL IsPointInView(Vec3 *position, s32 radius);
     virtual void GetStoredOrPlayerDirection(Vec3 *direction, s32 *scale);
@@ -124,7 +124,7 @@ public:
     virtual BOOL HasTargetPoint();
     virtual Vec3 GetTargetPoint();
     virtual void UpdateCurrentState();
-    virtual s32 IsControlDone();
+    virtual BOOL IsControlDone();
     virtual s32 ReturnCharacterZero();
     virtual s32 ReturnCharacterOne();
     virtual void SetAnimUpdatesEnabled(s32 a);

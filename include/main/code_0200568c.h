@@ -24,7 +24,7 @@ public:
     CollCommon(u8 kindBits, Character *owner);
     virtual ~CollCommon();
     virtual void func_v2(CollCommon *a);
-    virtual s32 CanCollideWithPlayer();
+    virtual BOOL CanCollideWithPlayer();
     virtual Vec3 *GetShapePosition() = 0;
     virtual Vec3 *GetShapeVelocity() = 0;
     virtual s32 GetShapeExtent();

@@ -884,7 +884,7 @@ BOOL Pokemon::TryTouch(s32 playerIndex, s32 mode) {
     if (mKind == 2) {
         return FALSE;
     }
-    if (Character::TryTouch(playerIndex, mode) != 0) {
+    if (Character::TryTouch(playerIndex, mode) != FALSE) {
         return TRUE;
     }
     switch (mState) {

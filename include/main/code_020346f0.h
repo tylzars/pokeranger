@@ -264,13 +264,13 @@ public:
     virtual BOOL HasFinishedApproach();
     virtual BOOL CancelApproach();
     virtual BOOL StartApproachAction();
-    virtual s32 IsActionPending();
+    virtual BOOL IsActionPending();
     virtual BOOL StartForcedLeaveWithEffect();
     virtual BOOL HasFinishedForcedLeave();
     virtual BOOL ShouldDoFieldAction(Character *target);
     virtual s32 GetLineTypeValue();
     virtual s32 GetLineTypeExtraValue();
-    virtual s32 IsCaptured();
+    virtual BOOL IsCaptured();
     virtual void GetStoredOrPlayerDirection(Vec3 *direction, s32 *scale);
     virtual void LeaveOutOfPlayState();
     virtual BOOL IsHiddenOutOfPlay();
@@ -290,7 +290,7 @@ public:
     virtual void SetHeading(s32 a);
     virtual s32 GetHeading();
     virtual void UpdateMovement();
-    virtual s32 CanCollideWithPlayer();
+    virtual BOOL CanCollideWithPlayer();
     virtual s32 GetShapeScale();
     virtual void UpdateTouchArea();
 
@@ -827,7 +827,7 @@ public:
     s32 GetRecordCaptureCountNeeded();
     int GetCapturePercent();
     BOOL IsCapturedInstantly();
-    s32 IsIgnoringHits();
+    BOOL IsIgnoringHits();
     s32 IgnoresLoops();
     BOOL IsInSteeredState();
     BOOL IsNotInFallOrJumpState();
@@ -836,7 +836,7 @@ public:
     void ReactToLineBreak();
     void ResetCaptureCount();
     void SetCaptureCount(s32 b, s32 c);
-    s32 IsCapturableNow();
+    BOOL IsCapturableNow();
     void ApplyPokemonFlags(u32 b);
     void GetMemberFollowPosition(s32 b, s32 c, Vec3 *d);
 };

@@ -736,7 +736,7 @@ BOOL ShouldSkipUpdate(Player *character) {
         return FALSE;
     }
     if (character->mControl != NULL) {
-        if (character->IsControlDone() == 0) {
+        if (character->IsControlDone() == FALSE) {
             return FALSE;
         }
     }
@@ -1533,7 +1533,7 @@ BOOL Player::TryEnterAutoRunState() {
     return FALSE;
 }
 
-s32 Player::IsFreeAtOffset(Vec3 *position, s32 offsetX, s32 offsetZ) {
+BOOL Player::IsFreeAtOffset(Vec3 *position, s32 offsetX, s32 offsetZ) {
     Vec3 spot;
     spot.x = position->x + (offsetX << 9);
     spot.y = position->y;

@@ -521,7 +521,7 @@ s32 MenuFileSelect::UpdateMenu() {
             break;
         // A failed load gets its own screen with an error message.
         case FILE_SELECT_STATE_ERROR_FADE:
-            if (IsSubScreenFadeDone(this) == 0) {
+            if (IsSubScreenFadeDone(this) == FALSE) {
                 break;
             }
             gModeTitle->FadeVolume(0, 0x2d);
@@ -536,10 +536,10 @@ s32 MenuFileSelect::UpdateMenu() {
             FadeInSubScreen(this, 30);
             break;
         case FILE_SELECT_STATE_ERROR_SHOW:
-            if (IsMainScreenFadeDone(this) == 0) {
+            if (IsMainScreenFadeDone(this) == FALSE) {
                 break;
             }
-            if (IsSubScreenFadeDone(this) == 0) {
+            if (IsSubScreenFadeDone(this) == FALSE) {
                 break;
             }
             if (mSaveResult == 4) {
@@ -583,7 +583,7 @@ s32 MenuFileSelect::UpdateMenu() {
         }
         case FILE_SELECT_STATE_ENTER:
             if (mShowsTitleFirst != 0) {
-                if (IsSubScreenFadeDone(this) != 0) {
+                if (IsSubScreenFadeDone(this) != FALSE) {
                     LoadMenuSaveFrontBg(0);
                     SetSaveIconParked(FALSE);
                     SetSaveSelectIconParked(FALSE);
@@ -639,10 +639,10 @@ s32 MenuFileSelect::UpdateMenu() {
             }
             break;
         case FILE_SELECT_STATE_MENU_OPEN:
-            if (IsMainScreenFadeDone(this) == 0) {
+            if (IsMainScreenFadeDone(this) == FALSE) {
                 break;
             }
-            if (IsSubScreenFadeDone(this) == 0) {
+            if (IsSubScreenFadeDone(this) == FALSE) {
                 break;
             }
             LoadMenuSaveFrontBg(1);
@@ -660,10 +660,10 @@ s32 MenuFileSelect::UpdateMenu() {
             SetSubVisiblePlanes(this, 30);
             break;
         case FILE_SELECT_STATE_MENU: {
-            if (IsMainScreenFadeDone(this) == 0) {
+            if (IsMainScreenFadeDone(this) == FALSE) {
                 break;
             }
-            if (IsSubScreenFadeDone(this) == 0) {
+            if (IsSubScreenFadeDone(this) == FALSE) {
                 break;
             }
             if (mInputDelayTimer != 0) {
@@ -727,10 +727,10 @@ s32 MenuFileSelect::UpdateMenu() {
             break;
         }
         case FILE_SELECT_STATE_MENU_CLOSE:
-            if (IsMainScreenFadeDone(this) == 0) {
+            if (IsMainScreenFadeDone(this) == FALSE) {
                 break;
             }
-            if (IsSubScreenFadeDone(this) == 0) {
+            if (IsSubScreenFadeDone(this) == FALSE) {
                 break;
             }
             LoadMenuSaveFrontBg(0);
@@ -746,7 +746,7 @@ s32 MenuFileSelect::UpdateMenu() {
             mInputDelayTimer = 30;
             break;
         case FILE_SELECT_STATE_LEAVE:
-            if (IsSubScreenFadeDone(this) == 0) {
+            if (IsSubScreenFadeDone(this) == FALSE) {
                 break;
             }
             if (mChoice == FILE_CHOICE_SET_UP) {
@@ -754,10 +754,10 @@ s32 MenuFileSelect::UpdateMenu() {
             }
             return 26;
         case FILE_SELECT_STATE_RESUME_FADE:
-            if (IsMainScreenFadeDone(this) == 0) {
+            if (IsMainScreenFadeDone(this) == FALSE) {
                 break;
             }
-            if (IsSubScreenFadeDone(this) == 0) {
+            if (IsSubScreenFadeDone(this) == FALSE) {
                 break;
             }
             SetSubVisiblePlanes(this, 19);
@@ -771,10 +771,10 @@ s32 MenuFileSelect::UpdateMenu() {
             break;
         // Resume question, then its yes or no answer.
         case FILE_SELECT_STATE_RESUME_ASK:
-            if (IsMainScreenFadeDone(this) == 0) {
+            if (IsMainScreenFadeDone(this) == FALSE) {
                 break;
             }
-            if (IsSubScreenFadeDone(this) == 0) {
+            if (IsSubScreenFadeDone(this) == FALSE) {
                 break;
             }
             if (IsAnyMenuIconUsed(&mPromptButtons) != FALSE) {
@@ -834,10 +834,10 @@ s32 MenuFileSelect::UpdateMenu() {
             mState = FILE_SELECT_STATE_RESUME_LOAD;
             break;
         case FILE_SELECT_STATE_RESUME_LOAD:
-            if (IsMainScreenFadeDone(this) == 0) {
+            if (IsMainScreenFadeDone(this) == FALSE) {
                 break;
             }
-            if (IsSubScreenFadeDone(this) == 0) {
+            if (IsSubScreenFadeDone(this) == FALSE) {
                 break;
             }
             // Resume: apply the suspend data and erase it, so it can be used only once.
@@ -908,10 +908,10 @@ s32 MenuFileSelect::UpdateMenu() {
             break;
         // Warning before a new game, then wait for a press.
         case FILE_SELECT_STATE_NEW_GAME_FADE:
-            if (IsMainScreenFadeDone(this) == 0) {
+            if (IsMainScreenFadeDone(this) == FALSE) {
                 break;
             }
-            if (IsSubScreenFadeDone(this) == 0) {
+            if (IsSubScreenFadeDone(this) == FALSE) {
                 break;
             }
             mState = FILE_SELECT_STATE_NEW_GAME_FADE_IN;
@@ -926,7 +926,7 @@ s32 MenuFileSelect::UpdateMenu() {
             SetupMessageWindowBg(mMessageWindow, 4);
             break;
         case FILE_SELECT_STATE_NEW_GAME_FADE_IN:
-            if (IsMainScreenFadeDone(this) != 0 && IsSubScreenFadeDone(this) != 0) {
+            if (IsMainScreenFadeDone(this) != FALSE && IsSubScreenFadeDone(this) != FALSE) {
                 mState = FILE_SELECT_STATE_NEW_GAME_WARNING;
             }
         case FILE_SELECT_STATE_NEW_GAME_WARNING:

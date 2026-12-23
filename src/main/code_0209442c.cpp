@@ -103,7 +103,7 @@ inline YakumonoCommandRunner::YakumonoCommandRunner() {
     ResetYakumonoCommands(this);
 }
 
-static inline int IsInitSelfSpawning(const Yakumono *yakumono) {
+static inline BOOL IsInitSelfSpawning(const Yakumono *yakumono) {
     int result = 0;
     YakumonoListEntry *info = yakumono->mListEntry;
     if (info != 0) {

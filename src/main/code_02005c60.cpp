@@ -61,8 +61,8 @@ CharacterHandleKey::~CharacterHandleKey() {
     mSerial = 0;
 }
 
-s32 TPTarget::TryTouch(s32 playerIndex, s32 mode) {
-    return 0;
+BOOL TPTarget::TryTouch(s32 playerIndex, s32 mode) {
+    return FALSE;
 }
 
 ControlClear::~ControlClear() {}

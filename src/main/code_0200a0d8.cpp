@@ -546,7 +546,7 @@ void Player::UpdateCurrentState() {
             mVerticalVelocity = 0;
             ClearVelocity();
             Character *ridden = mRideHandle.GetCharacter();
-            if (ridden != NULL && ridden->IsControlDone() == 0 && mStateFrames <= 300) {
+            if (ridden != NULL && ridden->IsControlDone() == FALSE && mStateFrames <= 300) {
                 break;
             }
             if (ridden != NULL) {

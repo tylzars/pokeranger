@@ -1324,7 +1324,7 @@ s32 ScriptThread::ScriptWalkCharacterAhead(s32) {
 s32 ScriptThread::ScriptWaitCharacterControl(s32) {
     Character *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
     if (character != 0) {
-        if (character->IsControlDone() == 0) {
+        if (character->IsControlDone() == FALSE) {
             return 1;
         }
     }
@@ -1780,7 +1780,7 @@ s32 ScriptThread::ScriptGetPlayerIdOrPokemonLimit(s32) {
 s32 ScriptThread::ScriptWaitPlayerControl(s32) {
     Character *player = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
     if (player != NULL) {
-        if (player->IsControlDone() == 0) {
+        if (player->IsControlDone() == FALSE) {
             return 1;
         }
     }
@@ -2318,7 +2318,7 @@ s32 ScriptThread::ScriptWaitApproachAction(s32) {
 
 s32 ScriptThread::ScriptWaitActionControl(s32) {
     Character *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
-    if (character != NULL && character->IsControlDone() == 0) {
+    if (character != NULL && character->IsControlDone() == FALSE) {
         return 1;
     }
     return 3;
@@ -2756,11 +2756,11 @@ s32 ScriptThread::ScriptTurnToEachOther(s32) {
 s32 ScriptThread::ScriptWaitBothCharacterControls(s32) {
     s32 secondId = mStack[mStackTop--];
     Character *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
-    if (character != NULL && character->IsControlDone() == 0) {
+    if (character != NULL && character->IsControlDone() == FALSE) {
         return 1;
     }
     character = FindCharacter(gCharacterMgr, secondId);
-    if (character != NULL && character->IsControlDone() == 0) {
+    if (character != NULL && character->IsControlDone() == FALSE) {
         return 1;
     }
     return 3;
@@ -4803,7 +4803,7 @@ s32 ScriptThread::ScriptProcessMessage(s32 isWaiting) {
             return 3;
         }
         case 3:
-            if (IsMenuMgrChoiceOpen(gMenuMgr) == 1) {
+            if (IsMenuMgrChoiceOpen(gMenuMgr) == TRUE) {
                 return 1;
             }
             break;

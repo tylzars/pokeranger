@@ -2278,7 +2278,7 @@ void FinishLineCaptures(CaptureLine *line) {
             character = (Pokemon *) entry->mCharacter.GetCharacter();
             if ((character->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) && (character->mFlags & COLLISION_FLAG_ENABLED) &&
                 character->mCaptureStarted == 0 && character->mCaptureOrder == 0 && character->mCaptureCount != 0 &&
-                character->IsIgnoringHits() == 0) {
+                character->IsIgnoringHits() == FALSE) {
                 looped[loopedCount] = character;
                 loopedCount++;
                 character->SetCaptureRoll(RandomBelow(&gMapMgr->mRandom, rollRange));

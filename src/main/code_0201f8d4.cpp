@@ -123,14 +123,14 @@ void FadeInSubScreen(void *fade, s32 frames) {
     StartScreenFade(fade, 1, SCREEN_FADE_IN, frames, 0);
 }
 
-int IsMainScreenFadeDone(void *fade) {
+BOOL IsMainScreenFadeDone(void *fade) {
     if (gScreenFades[0].mFadeFrames == gScreenFades[0].mFadeFrameCount) {
         return TRUE;
     }
     return FALSE;
 }
 
-int IsSubScreenFadeDone(void *fade) {
+BOOL IsSubScreenFadeDone(void *fade) {
     if (gScreenFades[1].mFadeFrames == gScreenFades[1].mFadeFrameCount) {
         return TRUE;
     }
@@ -138,7 +138,7 @@ int IsSubScreenFadeDone(void *fade) {
 }
 
 s32 GetMainScreenFadeRemaining(void *fade) {
-    if (IsMainScreenFadeDone(fade) != 0) {
+    if (IsMainScreenFadeDone(fade) != FALSE) {
         return 0;
     }
     return gScreenFades[0].mFadeFrameCount - gScreenFades[0].mFadeFrames;

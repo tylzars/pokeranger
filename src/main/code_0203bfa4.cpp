@@ -187,7 +187,7 @@ void UpdateAfterState(Pokemon *pokemon) {
                 pokemon->StartFadeOut();
             }
         }
-        if (pokemon->IsCaptured() == 0) {
+        if (pokemon->IsCaptured() == FALSE) {
             pokemon->mUnk_724 = pokemon->mUnk_724 + 1;
         }
     } else {

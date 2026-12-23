@@ -336,7 +336,7 @@ void AdvanceCaptureOk(CaptureNumberMgr *mgr, CaptureNumber *number) {
     }
 }
 
-s32 Pokemon::IsCaptured() {
+BOOL Pokemon::IsCaptured() {
     return mCaptured;
 }
 
@@ -346,7 +346,7 @@ void AdvanceCaptureCountNumber(CaptureNumberMgr *mgr, CaptureNumber *number) {
     s32 remaining;
     s32 timer;
     Pokemon *owner = number->mOwner;
-    if (owner->mCaptureCount == 0 || owner->IsCaptured() != 0) {
+    if (owner->mCaptureCount == 0 || owner->IsCaptured() != FALSE) {
         ResetCaptureNumber(mgr, number);
         return;
     }

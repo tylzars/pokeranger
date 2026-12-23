@@ -20,8 +20,8 @@ PokemonDataTable *gPokemonDataTable;
 
 #pragma thumb on
 
-s32 Pokemon::CanCollideWithPlayer() {
-    return 1;
+BOOL Pokemon::CanCollideWithPlayer() {
+    return TRUE;
 }
 
 s32 Pokemon::GetShapeScale() {

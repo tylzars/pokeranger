@@ -155,7 +155,7 @@ Vec3 ComputeCharacterNextPos(Player *character) {
         }
         // A locked flow takes away the character's own movement.
         if (onFlow != 0) {
-            if (IsFlowLockedAt(*character, &position) != 0) {
+            if (IsFlowLockedAt(*character, &position) != FALSE) {
                 flowLocked = PROBE_FLAG_ON;
             }
         }

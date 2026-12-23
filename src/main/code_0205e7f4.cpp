@@ -121,7 +121,7 @@ void BuildMapArrows(MapArrows *arrows) {
     }
 }
 
-static inline s32 IsHeadingAlongArrow(MapArrow *arrow, s32 heading, s32 angleZero, s32 turnedAway, s32 noAngle) {
+static inline BOOL IsHeadingAlongArrow(MapArrow *arrow, s32 heading, s32 angleZero, s32 turnedAway, s32 noAngle) {
     s32 delta;
     s32 angle;
     switch (arrow->mDirection) {
@@ -155,7 +155,7 @@ static inline s32 IsHeadingAlongArrow(MapArrow *arrow, s32 heading, s32 angleZer
         delta = -delta;
     }
     if (delta < 0xc91) {
-        return 1;
+        return TRUE;
     }
     return turnedAway;
 }

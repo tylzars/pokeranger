@@ -773,11 +773,11 @@ void ModeMgr::ResetCameraToPlayer(s32 player, s32 frames) {
     }
 }
 
-s32 ModeMgr::IsPointOnCaptureMenu(s32 x, s32 y) {
+BOOL ModeMgr::IsPointOnCaptureMenu(s32 x, s32 y) {
     if (mCurrentMode != NULL) {
         return mCurrentMode->IsPointOnCaptureMenu(x, y);
     }
-    return 0;
+    return FALSE;
 }
 
 BOOL ModeMgr::IsScreenTelopDone() {
@@ -793,11 +793,11 @@ void ModeMgr::StartScreenTelop(s32 rowId, s32 variant) {
     }
 }
 
-s32 ModeMgr::IsCaptureTimed(s32 player) {
+BOOL ModeMgr::IsCaptureTimed(s32 player) {
     if (mCurrentMode != NULL) {
         return mCurrentMode->IsCaptureTimed(player);
     }
-    return 0;
+    return FALSE;
 }
 
 s32 ModeMgr::GetCaptureTime(s32 player) {
@@ -1388,12 +1388,12 @@ BOOL ModeBase::IsScreenTelopDone() {
 
 void ModeBase::StartScreenTelop(s32 rowId, s32 variant) {}
 
-s32 ModeBase::IsPointOnCaptureMenu(s32 x, s32 y) {
-    return 0;
+BOOL ModeBase::IsPointOnCaptureMenu(s32 x, s32 y) {
+    return FALSE;
 }
 
-s32 ModeBase::IsCaptureTimed(s32 player) {
-    return 0;
+BOOL ModeBase::IsCaptureTimed(s32 player) {
+    return FALSE;
 }
 
 s32 ModeBase::GetCaptureTime(s32 player) {

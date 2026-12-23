@@ -186,9 +186,9 @@ s32 Pokemon::GetSpeciesId() {
     return GetCharacterId();
 }
 
-s32 Pokemon::IsCapturableNow() {
+BOOL Pokemon::IsCapturableNow() {
     if (mCanHide != 0 && mHidden != 0) {
-        return 0;
+        return FALSE;
     }
     return mCapturable;
 }
@@ -415,7 +415,7 @@ s32 Pokemon::IgnoresLoops() {
     return mIgnoresHits;
 }
 
-s32 Pokemon::IsIgnoringHits() {
+BOOL Pokemon::IsIgnoringHits() {
     return mIgnoresHits;
 }
 // Always false.
@@ -476,7 +476,7 @@ void Pokemon::RequestLineHitReaction() {
     if (mIgnoresHits != 0) {
         return;
     }
-    if (IsActionEffectActive(this) != 0) {
+    if (IsActionEffectActive(this) != FALSE) {
         return;
     }
     switch (mState) {

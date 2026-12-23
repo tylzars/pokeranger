@@ -350,8 +350,8 @@ FactoryBase *ModeDistselect::UpdateMode() {
             mState = DISTSELECT_STATE_FADE_IN;
             break;
         case DISTSELECT_STATE_FADE_IN:
-            if (IsSubScreenFadeDone(this) != 0) {
-                if (IsMainScreenFadeDone(this) != 0) {
+            if (IsSubScreenFadeDone(this) != FALSE) {
+                if (IsMainScreenFadeDone(this) != FALSE) {
                     MessageWindow *window;
                     mMessageWindow = ShowMessageWithArgs(6, 0xce0001, 0, 0, 0, 0);
                     window = mMessageWindow;
@@ -457,7 +457,7 @@ FactoryBase *ModeDistselect::UpdateMode() {
             }
             break;
         case DISTSELECT_STATE_LEAVE:
-            if (IsMainScreenFadeDone(this) != 0) {
+            if (IsMainScreenFadeDone(this) != FALSE) {
                 ApplySaveData(gGameData, &mSaveData);
                 SetupStartAtMission1010(gGameData);
                 return gFactoryModeField;
