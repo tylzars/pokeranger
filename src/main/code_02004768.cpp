@@ -199,19 +199,11 @@ void Character::UpdateVelocity() {
         }
         speed = MUL_FIXED12_ROUNDED(mCharacterSpeed, mSpeedScale);
         heading = mCharacterHeading;
-        if (heading >= 0) {
-            value = gSinCosTable[(((heading << 16) / 0x6488 & 0xffff) >> 4) * 2];
-        } else {
-            value = -gSinCosTable[(((-heading << 16) / 0x6488 & 0xffff) >> 4) * 2];
-        }
+        value = LookupSin(heading);
         mCharacterVelocity.x = -(value * speed) >> 12;
         mCharacterVelocity.y = 0;
         speed = MUL_FIXED12_ROUNDED(mCharacterSpeed, mSpeedScale);
-        heading = mCharacterHeading;
-        if (heading < 0) {
-            heading = -heading;
-        }
-        value = gSinCosTable[(((heading << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
+        value = LookupCos(mCharacterHeading);
         mCharacterVelocity.z = -(value * speed) >> 12;
     }
     value = VEC_Mag(&mCharacterVelocity);

@@ -314,11 +314,7 @@ MapSpecial::MapSpecial(Map *map)
             angle -= 0x6488;
         }
         cosine = gSinCosTable[((((angle < 0 ? -angle : angle) << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
-        if (angle >= 0) {
-            sine = gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
-        } else {
-            sine = -gSinCosTable[(((-angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
-        }
+        sine = LookupSin(angle);
         SetVec(&direction, -sine, 0, -cosine);
         SetBaseFlowDirection(&direction);
         SetBaseFlowSpeed((record->mBaseFlowSpeed << 9) / 60);
@@ -615,12 +611,8 @@ void MapSpecialDragonWind::Update() {
             x = GetBaseFlowDirection()->x;
             angle = FX_Atan2(GetBaseFlowDirection()->z, x);
             weather->mKaze.mAngle = angle;
-            weather->mKaze.mSin = angle >= 0 ? gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2]
-                                             : -gSinCosTable[(((-angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
-            if (angle < 0) {
-                angle = -angle;
-            }
-            weather->mKaze.mCos = gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
+            weather->mKaze.mSin = LookupSin(angle);
+            weather->mKaze.mCos = LookupCos(angle);
         } else {
             if (weather->mKazeOn != 0) {
                 SetMapWeatherKaze(weather, FALSE, 0);

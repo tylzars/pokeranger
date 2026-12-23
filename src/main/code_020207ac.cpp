@@ -82,16 +82,9 @@ BOOL CollideLineWithCharacters(CaptureLine *line) {
                 if (DoesCircleTouchLine(charPos.x, charPos.z, radius, line->mPoints, line->mHeadIndex) != 0) {
                     if (line->mType == 15) {
                         angle = FX_Atan2(deltaX << 12, deltaZ << 12);
-                        if (angle >= 0) {
-                            sine = gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
-                        } else {
-                            sine = -gSinCosTable[(((-angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
-                        }
+                        sine = LookupSin(angle);
                         sine = (s16) - (sine << 2 >> 2);
-                        if (angle < 0) {
-                            angle = -angle;
-                        }
-                        angle = gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
+                        angle = LookupCos(angle);
                         SetVec(&push, sine, 0, (s16) - (angle << 2 >> 2));
                         character->StartState70WithVelocity(&push);
                         worldPos = character->GetShapePosition();

@@ -398,11 +398,7 @@ void SpawnYellowLineParticles(CaptureLine *line, Vec3 *mapPos) {
         RandomState *random = &gMapMgr->mRandom;
         s32 xAngle = RandomBelow(random, 0x6488);
         RandomState *yRandom;
-        if (xAngle >= 0) {
-            sine = gSinCosTable[(((xAngle << 16) / 0x6488 & 0xffff) >> 4) * 2];
-        } else {
-            sine = -gSinCosTable[(((-xAngle << 16) / 0x6488 & 0xffff) >> 4) * 2];
-        }
+        sine = LookupSin(xAngle);
         sine *= RandomBelow(random, 20) + 20;
         velocityX = (sine << 4) >> 16;
         yRandom = &gMapMgr->mRandom;
@@ -434,11 +430,7 @@ void SpawnCyanLineParticles(CaptureLine *line, Vec3 *mapPos) {
         RandomState *random = &gMapMgr->mRandom;
         s32 xAngle = RandomBelow(random, 0x6488);
         RandomState *yRandom;
-        if (xAngle >= 0) {
-            sine = gSinCosTable[(((xAngle << 16) / 0x6488 & 0xffff) >> 4) * 2];
-        } else {
-            sine = -gSinCosTable[(((-xAngle << 16) / 0x6488 & 0xffff) >> 4) * 2];
-        }
+        sine = LookupSin(xAngle);
         sine *= RandomBelow(random, 20) + 20;
         velocityX = sine >> 12;
         yRandom = &gMapMgr->mRandom;
@@ -978,11 +970,7 @@ void SpawnLineHitParticles(CaptureLine *line) {
         RandomState *random = &gMapMgr->mRandom;
         s32 angle = RandomBelow(random, 0x6488);
         RandomState *otherRandom;
-        if (angle >= 0) {
-            velocity = gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
-        } else {
-            velocity = -gSinCosTable[(((-angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
-        }
+        velocity = LookupSin(angle);
         velocity *= RandomBelow(random, 20) + 20;
         velocityX = velocity >> 12;
         otherRandom = &gMapMgr->mRandom;
@@ -1013,11 +1001,7 @@ void SpawnBrokenLineParticles(CaptureLine *line) {
             s32 endY = (s16) ((line->mPoints[i].mSignedY - 96) << 5);
             s32 angle = FX_Atan2(startX - endX, startY - endY);
             s32 sine;
-            if (angle >= 0) {
-                sine = gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
-            } else {
-                sine = -gSinCosTable[(((-angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
-            }
+            sine = LookupSin(angle);
             s32 incrementX = -(sine << 5);
             s32 incrementY =
                 -(gSinCosTable[((((angle < 0 ? -angle : angle) << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] << 5);
@@ -1034,16 +1018,9 @@ void SpawnBrokenLineParticles(CaptureLine *line) {
                 angle += 0x6488;
             }
             s32 sideSine;
-            if (angle >= 0) {
-                sideSine = gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
-            } else {
-                sideSine = -gSinCosTable[(((-angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
-            }
+            sideSine = LookupSin(angle);
             s32 offsetX = -(sideSine << 14) >> 12;
-            if (angle < 0) {
-                angle = -angle;
-            }
-            s32 offsetY = -(gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] << 14) >> 12;
+            s32 offsetY = -(LookupCos(angle) << 14) >> 12;
             s32 kind = 1;
             if (line->mHitStrength > 0) {
                 if (line->mHitStrength <= 4) {
@@ -1445,16 +1422,9 @@ void UpdateGhostLine(CaptureLine *line) {
                     }
                     angle = FX_Atan2(pos.x - line->mGhostEffects[i].mWanderPos.x,
                                      pos.z - line->mGhostEffects[i].mWanderPos.z);
-                    if (angle >= 0) {
-                        value = gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
-                    } else {
-                        value = -gSinCosTable[(((-angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
-                    }
+                    value = LookupSin(angle);
                     pos.x += -(value << 8) >> 12;
-                    if (angle < 0) {
-                        angle = -angle;
-                    }
-                    pos.z += -(gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] << 8) >> 12;
+                    pos.z += -(LookupCos(angle) << 8) >> 12;
                     SetEffectPos(&line->mGhostEffects[i].mEffect, &pos);
                 }
             }
@@ -1885,11 +1855,7 @@ void UpdateLineTypeEffects(CaptureLine *line) {
             }
             case 1: {
                 s32 sine;
-                if (angle >= 0) {
-                    sine = gSinCosTable[((((angle << 16) / 0x6488) & 0xffff) >> 4) * 2];
-                } else {
-                    sine = -gSinCosTable[((((-angle << 16) / 0x6488) & 0xffff) >> 4) * 2];
-                }
+                sine = LookupSin(angle);
                 s32 deltaX = -(sine << 9) >> 12;
                 s32 deltaZ =
                     -(gSinCosTable[((((angle < 0 ? -angle : angle) << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] << 9) >> 12;

@@ -27,16 +27,9 @@ Vec3 GetPointPastFocus(Pokemon *pokemon) {
     s32 heading = GetPokemonPointHeading(pokemon, point);
     distance = 0x80 - distance;
     s32 sine;
-    if (heading >= 0) {
-        sine = gSinCosTable[(((heading << 16) / 0x6488 & 0xffff) >> 4) * 2];
-    } else {
-        sine = -gSinCosTable[(((-heading << 16) / 0x6488 & 0xffff) >> 4) * 2];
-    }
+    sine = LookupSin(heading);
     point.x = point.x + distance * -(sine >> 3);
-    if (heading < 0) {
-        heading = -heading;
-    }
-    s32 k = gSinCosTable[(((heading << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
+    s32 k = LookupCos(heading);
     point.z = point.z + distance * -(k >> 3);
     return point;
 }
@@ -257,16 +250,9 @@ void PickMoveTarget(Pokemon *pokemon) {
                     s32 heading = pokemon->GetTargetHeading();
                     aheadPos = *pokemon->GetPosition();
                     s32 sine;
-                    if (heading >= 0) {
-                        sine = gSinCosTable[(((heading << 16) / 0x6488 & 0xffff) >> 4) * 2];
-                    } else {
-                        sine = -gSinCosTable[(((-heading << 16) / 0x6488 & 0xffff) >> 4) * 2];
-                    }
+                    sine = LookupSin(heading);
                     aheadPos.x = aheadPos.x - sine;
-                    if (heading < 0) {
-                        heading = -heading;
-                    }
-                    aheadPos.z = aheadPos.z - gSinCosTable[(((heading << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
+                    aheadPos.z = aheadPos.z - LookupCos(heading);
                     if (pokemon->IsBlockedPosition(&aheadPos) == 0) {
                         break;
                     }

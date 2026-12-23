@@ -4,11 +4,7 @@ void Pokemon::AddHeadingStep(Vec3 *move, int length, int angle) {
     s32 trig;
     s32 index;
 
-    if (angle >= 0) {
-        trig = gSinCosTable[((((angle << 16) / 0x6488) & 0xffff) >> 4) << 1];
-    } else {
-        trig = -gSinCosTable[((((-angle << 16) / 0x6488) & 0xffff) >> 4) << 1];
-    }
+    trig = LookupSin(angle);
     if (angle < 0) {
         angle = -angle;
     }

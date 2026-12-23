@@ -2369,13 +2369,9 @@ void WalkPlayerForward(s32 playerIndex) {
     goal.y = 0;
     goal.x = 0;
     heading = playerCharacter->GetHeading();
-    goal.x = heading >= 0 ? gSinCosTable[(((heading << 16) / 0x6488 & 0xffff) >> 4) * 2]
-                          : -gSinCosTable[(((-heading << 16) / 0x6488 & 0xffff) >> 4) * 2];
+    goal.x = LookupSin(heading);
     goal.y = 0;
-    if (heading < 0) {
-        heading = -heading;
-    }
-    goal.z = gSinCosTable[(((heading << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
+    goal.z = LookupCos(heading);
     goal.y = 0;
     if (goal.x != 0 || goal.z != 0) {
         ResizeVec(&goal, 0x4000);

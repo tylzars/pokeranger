@@ -88,17 +88,9 @@ void Pokemon::UpdateRetreatState(Vec3 *move) {
                     target = &mTarget;
                     goal = *target;
                     length = (GetFarDistance() >> 9) * 2 / 8;
-                    if (heading >= 0) {
-                        sine = gSinCosTable[(((heading << 16) / 0x6488 & 0xffff) >> 4) * 2];
-                    } else {
-                        sine = -gSinCosTable[(((-heading << 16) / 0x6488 & 0xffff) >> 4) * 2];
-                    }
+                    sine = LookupSin(heading);
                     goal.x = goal.x - length * sine;
-                    angle = heading;
-                    if (angle < 0) {
-                        angle = -angle;
-                    }
-                    goal.z = goal.z - length * gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
+                    goal.z = goal.z - length * LookupCos(heading);
                     mTarget.x = goal.x;
                     mTarget.y = goal.y;
                     mTarget.z = goal.z;

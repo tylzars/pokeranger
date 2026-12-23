@@ -746,11 +746,7 @@ void Pokemon::UpdateOrbitingEffectState(Vec3 *velocity) {
             } else {
                 s32 angle = mStateExtraValue;
                 s32 sine;
-                if (angle >= 0) {
-                    sine = gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
-                } else {
-                    sine = -gSinCosTable[(((-angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
-                }
+                sine = LookupSin(angle);
                 effectPosition.x += -(sine * 0x3000) >> 12;
                 s32 absAngle = angle < 0 ? -angle : angle;
                 effectPosition.z += -(gSinCosTable[(((absAngle << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * 0x1800) >> 12;

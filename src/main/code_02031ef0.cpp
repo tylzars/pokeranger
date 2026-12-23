@@ -319,17 +319,9 @@ void Pokemon::UpdatePushSpinState(Vec3 *move) {
             }
             mTurnHeading += 0x1ac;
             mTurnHeading = WrapRadians(mTurnHeading);
-            if (mTurnHeading >= 0) {
-                value = gSinCosTable[(((mTurnHeading << 16) / 0x6488 & 0xffff) >> 4) * 2];
-            } else {
-                value = -gSinCosTable[(((-mTurnHeading << 16) / 0x6488 & 0xffff) >> 4) * 2];
-            }
+            value = LookupSin(mTurnHeading);
             move->x += value >> 5;
-            value = mTurnHeading;
-            if (value < 0) {
-                value = -value;
-            }
-            move->z += gSinCosTable[(((value << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] >> 5;
+            move->z += LookupCos(mTurnHeading) >> 5;
             return;
     }
 }
@@ -725,17 +717,9 @@ void Pokemon::UpdateRunPastState(Vec3 *move) {
                 heading = WrapRadians(FX_Atan2(value, deltaZ));
                 playerPos = *GetPlayerPosition();
                 CopyVec(&goal, &playerPos);
-                if (heading >= 0) {
-                    sineOrAngle = gSinCosTable[(((heading << 16) / 0x6488 & 0xffff) >> 4) * 2];
-                } else {
-                    sineOrAngle = -gSinCosTable[(((-heading << 16) / 0x6488 & 0xffff) >> 4) * 2];
-                }
+                sineOrAngle = LookupSin(heading);
                 goal.x = goal.x - sineOrAngle * 4;
-                sineOrAngle = heading;
-                if (sineOrAngle < 0) {
-                    sineOrAngle = -sineOrAngle;
-                }
-                goal.z = goal.z - gSinCosTable[(((sineOrAngle << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * 4;
+                goal.z = goal.z - LookupCos(heading) * 4;
                 mTarget.x = goal.x;
                 mTarget.y = goal.y;
                 mTarget.z = goal.z;
@@ -807,17 +791,9 @@ void Pokemon::UpdateRunPastState(Vec3 *move) {
                     heading = WrapRadians(FX_Atan2(value, deltaZ));
                 }
                 CopyVec(&goal, &targetPos);
-                if (heading >= 0) {
-                    sineOrAngle = gSinCosTable[(((heading << 16) / 0x6488 & 0xffff) >> 4) * 2];
-                } else {
-                    sineOrAngle = -gSinCosTable[(((-heading << 16) / 0x6488 & 0xffff) >> 4) * 2];
-                }
+                sineOrAngle = LookupSin(heading);
                 goal.x = goal.x - sineOrAngle * 4;
-                sineOrAngle = heading;
-                if (sineOrAngle < 0) {
-                    sineOrAngle = -sineOrAngle;
-                }
-                goal.z = goal.z - gSinCosTable[(((sineOrAngle << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * 4;
+                goal.z = goal.z - LookupCos(heading) * 4;
                 mTarget.x = goal.x;
                 mTarget.y = goal.y;
                 mTarget.z = goal.z;

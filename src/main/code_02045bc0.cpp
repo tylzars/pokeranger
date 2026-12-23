@@ -176,13 +176,6 @@ TPTarget *FindTouchedObject(TPTargetMgr *mgr, Unk020346f0D *point, s32 mode, s32
     return NULL;
 }
 
-static inline s32 LookupSin(s32 angle) {
-    if (angle >= 0) {
-        return gSinCosTable[((((angle << 16) / 0x6488) & 0xffff) >> 4) << 1];
-    }
-    return -gSinCosTable[((((-angle << 16) / 0x6488) & 0xffff) >> 4) << 1];
-}
-
 enum Unk02046638A { Unk02046638A_0, Unk02046638A_1, Unk02046638A_2 };
 
 static inline Unk020346f0D MakeScreenPoint(s32 x, Unk02046638A y) {
@@ -237,10 +230,7 @@ BOOL GetScreenPointAhead(s32 partyIndex, Unk020346f0D *outPoint, s32 distance) {
     Vec3 aheadPos = *character->GetPosition();
     sine = -LookupSin(snapped);
     aheadPos.x += distance * sine >> 12;
-    if (snapped < 0) {
-        snapped = -snapped;
-    }
-    aheadPos.z += distance * -gSinCosTable[(((snapped << 16) / 0x6488 & 0xffff) >> 4 << 1) + 1] >> 12;
+    aheadPos.z += distance * -LookupCos(snapped) >> 12;
     Unk020346f0D screenPoint =
         MakeScreenPoint((aheadPos.x - map->mLookAtInMap.x - map->mOrigin.x >> 9) + 128,
                         (Unk02046638A) ((aheadPos.z - map->mLookAtInMap.z - map->mOrigin.z >> 9) -

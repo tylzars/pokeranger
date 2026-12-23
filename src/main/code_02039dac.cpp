@@ -31,11 +31,7 @@ u16 Pokemon::AdvanceWeaveMove(Vec3 *move, int speed) {
         }
         mMoveValues[0] += value ? 107 : -107;
         value = mMoveValues[0];
-        if (value >= 0) {
-            sine = gSinCosTable[(((value << 16) / 0x6488 & 0xffff) >> 4) * 2];
-        } else {
-            sine = -gSinCosTable[(((-value << 16) / 0x6488 & 0xffff) >> 4) * 2];
-        }
+        sine = LookupSin(value);
         AddHeadingStep(move, speed, WrapRadians(heading + sine));
         if (distance < speed * 16) {
             nextState = GetRestState();

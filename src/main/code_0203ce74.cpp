@@ -240,11 +240,7 @@ void UpdateFollowPoint(Pokemon *object) {
     } else {
         angle = WrapRadians(0x6488 / (count - 1) * (member - 1));
     }
-    if (angle >= 0) {
-        sine = gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
-    } else {
-        sine = -gSinCosTable[(((-angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
-    }
+    sine = LookupSin(angle);
     point->x += sine * 0x1400 >> 12;
     point->z +=
         gSinCosTable[(((((angle < 0) ? (-angle) : (angle)) << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * 0x1400 >> 12;

@@ -153,16 +153,9 @@ u16 Pokemon::PickKind2IdleState() {
                             s32 pointZ = position->z;
                             s32 reach = GetIdleActionValue() << 9;
                             s32 sine;
-                            if (heading >= 0) {
-                                sine = gSinCosTable[(((heading << 16) / 0x6488 & 0xffff) >> 4) << 1];
-                            } else {
-                                sine = -gSinCosTable[(((-heading << 16) / 0x6488 & 0xffff) >> 4) << 1];
-                            }
+                            sine = LookupSin(heading);
                             pointX += -(reach * sine) >> 12;
-                            if (heading < 0) {
-                                heading = -heading;
-                            }
-                            reach *= gSinCosTable[((((heading << 16) / 0x6488 & 0xffff) >> 4) << 1) + 1];
+                            reach *= LookupCos(heading);
                             pointZ += -reach >> 12;
                             mTarget.x = pointX;
                             mTarget.y = pointY;

@@ -7,18 +7,11 @@
 static inline Vec3 GetPushHeadingVector(Player *character) {
     s32 heading = character->GetHeading();
     s32 sine;
-    if (heading >= 0) {
-        sine = gSinCosTable[(((heading << 16) / 0x6488 & 0xffff) >> 4) * 2];
-    } else {
-        sine = -gSinCosTable[(((-heading << 16) / 0x6488 & 0xffff) >> 4) * 2];
-    }
+    sine = LookupSin(heading);
     Vec3 direction;
     direction.x = -sine;
     direction.y = 0;
-    if (heading < 0) {
-        heading = -heading;
-    }
-    direction.z = -gSinCosTable[(((heading << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
+    direction.z = -LookupCos(heading);
     return direction;
 }
 

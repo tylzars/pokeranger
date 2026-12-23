@@ -105,18 +105,11 @@ static inline Vec3 GetTidePointOrSame(Map *map, const Vec3 &position) {
 
 static inline Vec3 GetStateHeadingVector(s32 heading) {
     s32 sine;
-    if (heading >= 0) {
-        sine = gSinCosTable[(((heading << 16) / 0x6488) & 0xffff) >> 4 << 1];
-    } else {
-        sine = -gSinCosTable[(((-heading << 16) / 0x6488) & 0xffff) >> 4 << 1];
-    }
+    sine = LookupSin(heading);
     Vec3 direction;
     direction.x = -sine;
     direction.y = 0;
-    if (heading < 0) {
-        heading = -heading;
-    }
-    direction.z = -gSinCosTable[((((heading << 16) / 0x6488) & 0xffff) >> 4 << 1) + 1];
+    direction.z = -LookupCos(heading);
     return direction;
 }
 
@@ -688,12 +681,7 @@ void Player::UpdateCurrentState() {
         case 28:
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
-            value = GetHeading() + 0x359;
-            if (value > 0x3244) {
-                value = value - ((value + 0x3244) / 0x6488) * 0x6488;
-            } else if (value < -0x3244) {
-                value = ((((value < 0) ? -value : value) + 0x3244) / 0x6488) * 0x6488 + value;
-            }
+            value = WrapPlayerHeading(GetHeading() + 0x359);
             SetCharacterHeading(this, value);
             if (mCameraLookAtSet != 0) {
                 value = 120 - mStateFrames;
@@ -845,12 +833,7 @@ void Player::UpdateCurrentState() {
             heading = heading - value;
             SetCharacterHeading(this, heading);
             if (mStateFrames > 120) {
-                value = heading - 0x3244;
-                if (value > 0x3244) {
-                    value = value - ((value + 0x3244) / 0x6488) * 0x6488;
-                } else if (value < -0x3244) {
-                    value = ((((value < 0) ? -value : value) + 0x3244) / 0x6488) * 0x6488 + value;
-                }
+                value = WrapPlayerHeading(heading - 0x3244);
                 if (value < 0) {
                     value = -value;
                 }

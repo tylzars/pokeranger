@@ -34,15 +34,8 @@ void RotateVecY(Vec3 *vec, s32 angle) {
     s32 cosVal;
     s32 x;
     s32 z;
-    if (angle >= 0) {
-        sinVal = gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
-    } else {
-        sinVal = -gSinCosTable[(((-angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
-    }
-    if (angle < 0) {
-        angle = -angle;
-    }
-    cosVal = gSinCosTable[((((angle << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1)];
+    sinVal = LookupSin(angle);
+    cosVal = LookupCos(angle);
     x = vec->x;
     z = vec->z;
     vec->x = MUL_FIXED12_ROUNDED(x, cosVal) + MUL_FIXED12_ROUNDED(z, sinVal);
@@ -54,15 +47,8 @@ void RotateVecZ(Vec3 *vec, s32 angle) {
     s32 cosVal;
     s32 x;
     s32 y;
-    if (angle >= 0) {
-        sinVal = gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
-    } else {
-        sinVal = -gSinCosTable[(((-angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
-    }
-    if (angle < 0) {
-        angle = -angle;
-    }
-    cosVal = gSinCosTable[((((angle << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1)];
+    sinVal = LookupSin(angle);
+    cosVal = LookupCos(angle);
     y = vec->y;
     x = vec->x;
     vec->x = MUL_FIXED12_ROUNDED(x, cosVal) - MUL_FIXED12_ROUNDED(y, sinVal);

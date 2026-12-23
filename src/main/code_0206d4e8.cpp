@@ -136,15 +136,9 @@ void AdvanceEffectWave(EffectControl *effect) {
     s32 offsetY;
     s32 phase;
     if (effect->mEffectId != 0x127) {
-        phase = effect->mUnk_348;
-        if (phase < 0) {
-            phase = -phase;
-        }
-        wave = gSinCosTable[((((phase << 16) / 0x6488) & 0xffff) >> 4) * 2 + 1];
-    } else if (effect->mUnk_348 >= 0) {
-        wave = gSinCosTable[((((effect->mUnk_348 << 16) / 0x6488) & 0xffff) >> 4) * 2];
+        wave = LookupCos(effect->mUnk_348);
     } else {
-        wave = -gSinCosTable[((((-effect->mUnk_348 << 16) / 0x6488) & 0xffff) >> 4) * 2];
+        wave = LookupSin(effect->mUnk_348);
     }
     offsetY = MUL_FIXED12_ROUNDED(wave, effect->mUnk_340);
     effect->mUnk_348 = effect->mUnk_348 + effect->mUnk_344;

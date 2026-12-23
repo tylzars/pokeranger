@@ -196,17 +196,9 @@ void ControlTurn::func_v2(Character *owner) {
     }
     s32 heading = mHeading;
     s32 trig;
-    if (heading >= 0) {
-        trig = gSinCosTable[(((heading << 16) / 0x6488 & 0xffff) >> 4) * 2];
-    } else {
-        trig = -gSinCosTable[(((-heading << 16) / 0x6488 & 0xffff) >> 4) * 2];
-    }
+    trig = LookupSin(heading);
     mMoveX = -MUL_FIXED12_ROUNDED(trig, 0x155);
-    heading = mHeading;
-    if (heading < 0) {
-        heading = -heading;
-    }
-    trig = gSinCosTable[((((heading << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1)];
+    trig = LookupCos(mHeading);
     mMoveY = MUL_FIXED12_ROUNDED(trig, 0x155);
 }
 

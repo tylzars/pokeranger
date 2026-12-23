@@ -1117,17 +1117,10 @@ BOOL Player::UpdateJump() {
         speed = DivideFixed(VEC_Mag(&remaining), mJumpFrameCount - (mStateFrames << 12));
         angle = GetHeading();
         s32 sine;
-        if (angle >= 0) {
-            sine = gSinCosTable[(((angle << 16) / 0x6488) & 0xffff) >> 4 << 1];
-        } else {
-            sine = -gSinCosTable[(((-angle << 16) / 0x6488) & 0xffff) >> 4 << 1];
-        }
+        sine = LookupSin(angle);
         direction.x = -sine;
         direction.y = 0;
-        if (angle < 0) {
-            angle = -angle;
-        }
-        direction.z = -gSinCosTable[((((angle << 16) / 0x6488) & 0xffff) >> 4 << 1) + 1];
+        direction.z = -LookupCos(angle);
         *(Unk02040480A *) &directionCopy = *(Unk02040480A *) &direction;
         velocityCopy = directionCopy;
         CopyVec(&mVelocity, &velocityCopy);
@@ -1300,12 +1293,7 @@ BOOL Player::TryStartJump() {
     if (mTerrainEnabled != 0 && mState != 0x26 && mState != 0x28) {
         cellFlags = mCollisionBits;
         if (cellFlags & 0x100) {
-            angleDiff = 0x3244 - GetHeading();
-            if (angleDiff > 0x3244) {
-                angleDiff = angleDiff - ((angleDiff + 0x3244) / 0x6488) * 0x6488;
-            } else if (angleDiff < -0x3244) {
-                angleDiff = angleDiff + (((angleDiff < 0) ? -angleDiff : angleDiff) + 0x3244) / 0x6488 * 0x6488;
-            }
+            angleDiff = WrapPlayerHeading(0x3244 - GetHeading());
             if (angleDiff < 0) {
                 angleDiff = -angleDiff;
             }
@@ -1316,12 +1304,7 @@ BOOL Player::TryStartJump() {
                 return TRUE;
             }
         } else if (cellFlags & 0x400) {
-            angleDiff = -0x1922 - GetHeading();
-            if (angleDiff > 0x3244) {
-                angleDiff = angleDiff - ((angleDiff + 0x3244) / 0x6488) * 0x6488;
-            } else if (angleDiff < -0x3244) {
-                angleDiff = angleDiff + (((angleDiff < 0) ? -angleDiff : angleDiff) + 0x3244) / 0x6488 * 0x6488;
-            }
+            angleDiff = WrapPlayerHeading(-0x1922 - GetHeading());
             if (angleDiff < 0) {
                 angleDiff = -angleDiff;
             }
@@ -1332,12 +1315,7 @@ BOOL Player::TryStartJump() {
                 return TRUE;
             }
         } else if (cellFlags & 0x200) {
-            angleDiff = 0x1922 - GetHeading();
-            if (angleDiff > 0x3244) {
-                angleDiff = angleDiff - ((angleDiff + 0x3244) / 0x6488) * 0x6488;
-            } else if (angleDiff < -0x3244) {
-                angleDiff = angleDiff + (((angleDiff < 0) ? -angleDiff : angleDiff) + 0x3244) / 0x6488 * 0x6488;
-            }
+            angleDiff = WrapPlayerHeading(0x1922 - GetHeading());
             if (angleDiff < 0) {
                 angleDiff = -angleDiff;
             }
@@ -1348,12 +1326,7 @@ BOOL Player::TryStartJump() {
                 return TRUE;
             }
         } else if (cellFlags & 0x800) {
-            angleDiff = 0x3244 - GetHeading();
-            if (angleDiff > 0x3244) {
-                angleDiff = angleDiff - ((angleDiff + 0x3244) / 0x6488) * 0x6488;
-            } else if (angleDiff < -0x3244) {
-                angleDiff = angleDiff + (((angleDiff < 0) ? -angleDiff : angleDiff) + 0x3244) / 0x6488 * 0x6488;
-            }
+            angleDiff = WrapPlayerHeading(0x3244 - GetHeading());
             if (angleDiff < 0) {
                 angleDiff = -angleDiff;
             }
@@ -1364,12 +1337,7 @@ BOOL Player::TryStartJump() {
                 return TRUE;
             }
         } else if (cellFlags & 0x2000) {
-            angleDiff = -0x1922 - GetHeading();
-            if (angleDiff > 0x3244) {
-                angleDiff = angleDiff - ((angleDiff + 0x3244) / 0x6488) * 0x6488;
-            } else if (angleDiff < -0x3244) {
-                angleDiff = angleDiff + (((angleDiff < 0) ? -angleDiff : angleDiff) + 0x3244) / 0x6488 * 0x6488;
-            }
+            angleDiff = WrapPlayerHeading(-0x1922 - GetHeading());
             if (angleDiff < 0) {
                 angleDiff = -angleDiff;
             }
@@ -1380,12 +1348,7 @@ BOOL Player::TryStartJump() {
                 return TRUE;
             }
         } else if (cellFlags & 0x1000) {
-            angleDiff = 0x1922 - GetHeading();
-            if (angleDiff > 0x3244) {
-                angleDiff = angleDiff - ((angleDiff + 0x3244) / 0x6488) * 0x6488;
-            } else if (angleDiff < -0x3244) {
-                angleDiff = angleDiff + (((angleDiff < 0) ? -angleDiff : angleDiff) + 0x3244) / 0x6488 * 0x6488;
-            }
+            angleDiff = WrapPlayerHeading(0x1922 - GetHeading());
             if (angleDiff < 0) {
                 angleDiff = -angleDiff;
             }

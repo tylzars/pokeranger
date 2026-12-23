@@ -28,11 +28,7 @@ static inline void RestAddHeadingStep(Vec3 *position, int step, int heading) {
     s32 trig;
     s32 index;
 
-    if (heading >= 0) {
-        trig = gSinCosTable[((((heading << 16) / 0x6488) & 0xffff) >> 4) << 1];
-    } else {
-        trig = -gSinCosTable[((((-heading << 16) / 0x6488) & 0xffff) >> 4) << 1];
-    }
+    trig = LookupSin(heading);
     position->x = position->x + (-(step * trig) >> 12);
     if (heading < 0) {
         heading = -heading;

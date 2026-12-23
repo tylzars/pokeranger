@@ -4,9 +4,9 @@
 #include "main/code_020b7ac8.h"
 #include "code_020c1718.h"
 #include "code_020c1734.h"
+#include "main/sin_cos.h"
 
 extern "C" void VBlankIntrWait();
-extern s16 gSinCosTable[];
 
 void DrawWarningTitleFade(s32 isBlack, s16 strength);
 

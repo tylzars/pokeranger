@@ -72,11 +72,7 @@ Vec3 GetAngleVector(s32 angle) {
     s32 cosine;
 
     cosine = gSinCosTable[((((((angle < 0) ? -angle : angle) << 16) / 0x6488) & 0xffff) >> 4 << 1) + 1];
-    if (angle >= 0) {
-        sine = gSinCosTable[(((angle << 16) / 0x6488) & 0xffff) >> 4 << 1];
-    } else {
-        sine = -gSinCosTable[(((-angle << 16) / 0x6488) & 0xffff) >> 4 << 1];
-    }
+    sine = LookupSin(angle);
     SetVec(&direction, -sine, 0, -cosine);
     return direction;
 }
@@ -828,11 +824,7 @@ void Pokemon::StartState18Ahead(s32 angle) {
     aheadY = position->y;
     selfZ = position->z;
     angle = WrapRadians(angle);
-    if (angle >= 0) {
-        sine = gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
-    } else {
-        sine = -gSinCosTable[(((-angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
-    }
+    sine = LookupSin(angle);
     aheadX -= sine;
     if (angle < 0) {
         angle = -angle;

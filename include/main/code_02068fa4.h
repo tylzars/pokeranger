@@ -5,8 +5,7 @@
 #include "main/code_0206b4ac.h"
 #include "main/code_02007818.h"
 #include "main/code_02066e28.h"
-
-extern s16 gSinCosTable[];
+#include "main/sin_cos.h"
 
 void ComputeCurveBeamPoint(s32 progress, s32 fraction, Vec3 *point);
 void UpdateJaggedBeamEffect(PolygonEffect *effect);

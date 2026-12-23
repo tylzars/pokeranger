@@ -289,11 +289,7 @@ s32 Pokemon::AdvanceBobMove(Vec3 *move, int speed) {
             mMoveValues[0]++;
             move->y = mVelocityY + bobOffset;
             heading = mHeading;
-            if (value >= 0) {
-                sine = gSinCosTable[(((value << 16) / 0x6488 & 0xffff) >> 4) * 2];
-            } else {
-                sine = -gSinCosTable[(((-value << 16) / 0x6488 & 0xffff) >> 4) * 2];
-            }
+            sine = LookupSin(value);
             AddHeadingStep(move, speed, heading + sine);
             break;
         case 18:
@@ -301,11 +297,7 @@ s32 Pokemon::AdvanceBobMove(Vec3 *move, int speed) {
             mMoveValues[0]++;
             move->y = mVelocityY + bobOffset;
             heading = mHeading;
-            if (value >= 0) {
-                sine = gSinCosTable[(((value << 16) / 0x6488 & 0xffff) >> 4) * 2];
-            } else {
-                sine = -gSinCosTable[(((-value << 16) / 0x6488 & 0xffff) >> 4) * 2];
-            }
+            sine = LookupSin(value);
             AddHeadingStep(move, speed, heading + sine);
             break;
         case 15:

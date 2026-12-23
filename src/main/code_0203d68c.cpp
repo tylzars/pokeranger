@@ -194,16 +194,9 @@ void Pokemon::SpawnMoveKind11Effect(Vec3 *velocity) {
                     position.y = source->y;
                     position.z = source->z;
                     s32 sine;
-                    if (angle >= 0) {
-                        sine = gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
-                    } else {
-                        sine = -gSinCosTable[(((-angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
-                    }
+                    sine = LookupSin(angle);
                     position.x += -(distance * sine) >> 12;
-                    if (angle < 0) {
-                        angle = -angle;
-                    }
-                    position.z += -(distance * gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1]) >> 12;
+                    position.z += -(distance * LookupCos(angle)) >> 12;
                     Unk0206a318C effect;
                     SpawnKindFlagEffect(&effect, this, effectId, &position, 0, 0xffff);
                 }
@@ -251,16 +244,9 @@ void Pokemon::SpawnMoveKind9Effect(Vec3 *velocity, int frames) {
             position.y = source->y;
             position.z = source->z;
             s32 sine;
-            if (angle >= 0) {
-                sine = gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
-            } else {
-                sine = -gSinCosTable[(((-angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
-            }
+            sine = LookupSin(angle);
             position.x += -(distance * sine) >> 12;
-            if (angle < 0) {
-                angle = -angle;
-            }
-            position.z += -(distance * gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1]) >> 12;
+            position.z += -(distance * LookupCos(angle)) >> 12;
             Unk0206a318C effect;
             SpawnPlainEffect(&effect, this, 0x65, &position, 0, 0, 0xffff);
         }
@@ -378,16 +364,9 @@ void Pokemon::UpdateOrbitEffects() {
             position.z = posZ;
             angle = WrapRadians(mOrbitAngle + slot * (0x6488 / mOrbitEffectCount));
             s32 sine;
-            if (angle >= 0) {
-                sine = gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
-            } else {
-                sine = -gSinCosTable[(((-angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
-            }
+            sine = LookupSin(angle);
             position.x += -(sine * 0x3000) >> 12;
-            if (angle < 0) {
-                angle = -angle;
-            }
-            position.z += -(gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * 0x1800) >> 12;
+            position.z += -(LookupCos(angle) * 0x1800) >> 12;
             Unk0206a318C *effect = (Unk0206a318C *) ((u8 *) mOrbitEffects + slot * 8);
             position.y = GetEffectPos(effect)->y;
             SetEffectPos(effect, &position);

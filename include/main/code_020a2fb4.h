@@ -4,5 +4,4 @@
 #include "main/code_02003260.h"
 #include "main/code_02003260G.h"
 #include "main/code_0209b0fc.h"
-
-extern s16 gSinCosTable[];
+#include "main/sin_cos.h"

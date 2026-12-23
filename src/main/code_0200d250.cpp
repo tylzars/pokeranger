@@ -30,18 +30,11 @@ static inline BOOL PassesFrame(s32 prevFrame, s32 frame, s32 playRate, s32 mark)
 
 static inline Vec3 GetFacingVector(s32 angle) {
     s32 sine;
-    if (angle >= 0) {
-        sine = gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
-    } else {
-        sine = -gSinCosTable[(((-angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
-    }
+    sine = LookupSin(angle);
     Vec3 direction;
     direction.x = -sine;
     direction.y = 0;
-    if (angle < 0) {
-        angle = -angle;
-    }
-    direction.z = -gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
+    direction.z = -LookupCos(angle);
     return direction;
 }
 

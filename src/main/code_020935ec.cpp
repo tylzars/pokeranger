@@ -153,11 +153,7 @@ void InitYakumonoSegmentChain(Yakumono *yakumono) {
                 for (j = 3; j >= 0; j--) {
                     s32 angle = j * 0x1922;
                     s32 sine;
-                    if (angle >= 0) {
-                        sine = gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
-                    } else {
-                        sine = -gSinCosTable[(((-angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
-                    }
+                    sine = LookupSin(angle);
                     point.x = start.x + MUL_FIXED12_ROUNDED(sine, 0x800);
                     point.z = z - (j + (i << 2)) * 0x1800;
                     ExtendTrailTo(yakumono->mSegmentChain, &point);

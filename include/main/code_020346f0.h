@@ -27,6 +27,7 @@
 #include "main/hsn.h"
 #include "main/code_02002398.h"
 #include "main/code_0202cb30.h"
+#include "main/sin_cos.h"
 
 struct SaveData;
 struct PokemonSpawnParams;
@@ -746,8 +747,6 @@ public:
 
     /* 00 */ Player *mFirst;
 };
-
-extern s16 gSinCosTable[];
 
 static inline int GetPokemonPointHeading(Pokemon *pokemon, const Vec3 &point) {
     Vec3 copy;

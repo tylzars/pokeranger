@@ -21,11 +21,7 @@ static inline void SightAddHeadingStep(Vec3 *move, int length, int angle) {
     s32 trig;
     s32 index;
 
-    if (angle >= 0) {
-        trig = gSinCosTable[((((angle << 16) / 0x6488) & 0xffff) >> 4) << 1];
-    } else {
-        trig = -gSinCosTable[((((-angle << 16) / 0x6488) & 0xffff) >> 4) << 1];
-    }
+    trig = LookupSin(angle);
     move->x = move->x + (-(length * trig) >> 12);
     if (angle < 0) {
         angle = -angle;

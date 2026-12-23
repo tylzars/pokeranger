@@ -296,11 +296,7 @@ int Pokemon::GetCirclingHeading() {
     s32 absAngle = angle < 0 ? -angle : angle;
     s16 cosine = gSinCosTable[(((absAngle << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
     s32 sine;
-    if (angle >= 0) {
-        sine = gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
-    } else {
-        sine = -gSinCosTable[(((-angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
-    }
+    sine = LookupSin(angle);
     Vec3 offset;
     SetVec(&offset, -sine, 0, -cosine);
     ScaleVec(&offset, GetCircleRadius() << 9);

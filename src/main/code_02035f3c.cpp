@@ -75,13 +75,8 @@ void Pokemon::UpdateHiddenWaitState(Vec3 *velocity) {
             } else {
                 s32 angle = WrapRadians(GetPlayerHeading() + 0x3244);
                 Vec3 targetPoint = *GetPosition();
-                targetPoint.x =
-                    targetPoint.x - (angle >= 0 ? gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2]
-                                                : -gSinCosTable[(((-angle << 16) / 0x6488 & 0xffff) >> 4) * 2]);
-                if (angle < 0) {
-                    angle = -angle;
-                }
-                targetPoint.z = targetPoint.z - gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
+                targetPoint.x = targetPoint.x - LookupSin(angle);
+                targetPoint.z = targetPoint.z - LookupCos(angle);
                 mTarget.x = targetPoint.x;
                 mTarget.y = targetPoint.y;
                 mTarget.z = targetPoint.z;
@@ -95,12 +90,8 @@ void Pokemon::UpdateHiddenWaitState(Vec3 *velocity) {
             Vec3 targetPoint = *GetPosition();
             mHeading = mSpawnHeading;
             s32 angle = mHeading;
-            targetPoint.x = targetPoint.x - (angle >= 0 ? gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2]
-                                                        : -gSinCosTable[(((-angle << 16) / 0x6488 & 0xffff) >> 4) * 2]);
-            if (angle < 0) {
-                angle = -angle;
-            }
-            targetPoint.z = targetPoint.z - gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
+            targetPoint.x = targetPoint.x - LookupSin(angle);
+            targetPoint.z = targetPoint.z - LookupCos(angle);
             mTarget.x = targetPoint.x;
             mTarget.y = targetPoint.y;
             mTarget.z = targetPoint.z;
@@ -425,13 +416,8 @@ BOOL Pokemon::FindSidePointNearPlayer(Vec3 *point, s32 flags) {
             deltaX = candidates[i].x - GetPosition()->x;
             deltaZ = candidates[i].z - GetPosition()->z;
             angle = WrapRadians(FX_Atan2(deltaX, deltaZ));
-            deltaX = (-(angle >= 0 ? gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2]
-                                   : -gSinCosTable[(((-angle << 16) / 0x6488 & 0xffff) >> 4) * 2])) /
-                     2;
-            if (angle < 0) {
-                angle = -angle;
-            }
-            deltaZ = (-gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1]) / 2;
+            deltaX = (-LookupSin(angle)) / 2;
+            deltaZ = (-LookupCos(angle)) / 2;
             probePoint.x = candidates[i].x;
             probePoint.y = candidates[i].y;
             probePoint.z = candidates[i].z;
