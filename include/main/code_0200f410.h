@@ -12,7 +12,7 @@ struct MapEventEntry;
 struct CharacterSpawn;
 struct PlayerData;
 struct AreaTrigger;
-struct Unk020f18b4C;
+struct MissionPoint;
 struct MissionInfo;
 
 struct Unk02012ef4E {
@@ -33,7 +33,7 @@ typedef struct Unk020f18b4B {
     /* 04 */ MapEventEntry *mMapEvents;
     /* 08 */ YakuMessageEntry *mYakuMessages;
     /* 0c */ u8 pad_0c[0x8];
-    /* 14 */ Unk020f18b4C *mPointList;
+    /* 14 */ MissionPoint *mPointList;
     /* 18 */ AreaTrigger *mEventList;
     /* 1c */ CharacterSpawn *mNpcList;
     /* 20 */ NpcParams *mNpcParams;

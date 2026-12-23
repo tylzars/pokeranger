@@ -2799,7 +2799,7 @@ void UpdateMiniMap(MenuMiniMapBase *a) {
             n++;
         }
 
-        for (yakumono = o->mYakumonoList.mUnk_0000; yakumono != 0; yakumono = yakumono->mNext) {
+        for (yakumono = o->mYakumonoList.mHead; yakumono != 0; yakumono = yakumono->mNext) {
             e = yakumono->GetMapIconKind();
             if (e == 3) {
                 t[n].mUnk_00 = 2;

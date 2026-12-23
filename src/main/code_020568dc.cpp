@@ -249,12 +249,12 @@ MapData::MapData(s32 mapId) {
     }
     MapCollEntry *entry;
     MapCollHeader *header = mCollHeader;
-    if (header == NULL || header->mUnk_10 == NULL) {
+    if (header == NULL || header->mCollEntries == NULL) {
         mCollEntryCount = 0;
     } else {
-        for (entry = header->mUnk_10; entry != NULL; entry++) {
+        for (entry = header->mCollEntries; entry != NULL; entry++) {
             if (entry >= (MapCollEntry *) header->mCells) {
-                mCollEntryCount = entry - header->mUnk_10;
+                mCollEntryCount = entry - header->mCollEntries;
                 break;
             }
         }
@@ -278,7 +278,7 @@ MapData::~MapData() {
 
 MapCollEntry *MapData::GetMapCollEntry(s32 entryIndex) {
     if (mCollHeader != NULL && entryIndex > 0) {
-        return mCollHeader->mUnk_10 + entryIndex;
+        return mCollHeader->mCollEntries + entryIndex;
     }
     return NULL;
 }

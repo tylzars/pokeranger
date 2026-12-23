@@ -5,11 +5,11 @@
 
 Vec3 GetMapMgrPointPosition(MapMgr *mapMgr, u32 pointId);
 
-typedef struct Unk020f18b4C {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-} Unk020f18b4C;
+typedef struct MissionPoint {
+    /* 00 */ s32 mMapId;
+    /* 04 */ s32 mX;
+    /* 08 */ s32 mZ;
+} MissionPoint;
 
 void ReleaseMapPartyCharacters(void *a, s32 playerIndex);
 void ReleaseMapPartyCharacter(void *a, s32 playerIndex, u32 index);
@@ -37,9 +37,9 @@ inline BillboardPool::~BillboardPool() {
 }
 
 struct DamageEffectParams {
-    /* 0x00 */ u32 mUnk_00;
-    /* 0x04 */ u32 mUnk_04;
-    /* 0x08 */ u32 mUnk_08;
+    /* 0x00 */ u32 mFrameCount;
+    /* 0x04 */ u32 mMosaicFrameCount;
+    /* 0x08 */ u32 mShakePatternId;
 };
 
 void SpawnMapPartyCharacters(void *a, s32 playerIndex, Map *map, s32 leaderOnly);
@@ -121,16 +121,16 @@ struct StoredMapCharacter {
     /* 3c */ StatusValues mKindValue;
 };
 
-struct Unk0205dbd4B {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
+struct MapSpecialTimedState {
+    /* 00 */ s32 mState;
+    /* 04 */ s32 mTimer;
 };
 
 struct Unk0205dbd4C {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 mUnk_08;
-    /* 09 */ u8 mUnk_09;
+    /* 00 */ s32 mSpeed;
+    /* 04 */ s32 mMode;
+    /* 08 */ u8 mLock;
+    /* 09 */ u8 mCentering;
     /* 0a */ u8 pad_0a[0x2];
 };
 
@@ -150,7 +150,7 @@ struct StoredMapSpecial {
     /* 50 */ s16 mKindValue;
     /* 52 */ u8 mKindSecondValue;
     /* 53 */ u8 pad_53[0x1];
-    /* 54 */ Unk0205dbd4B mKindData[4];
+    /* 54 */ MapSpecialTimedState mKindData[4];
 };
 
 struct MapRecord;
@@ -185,13 +185,13 @@ struct Unk020519ccB {
     /* 3060 */ StoredMapSpecial mSpecialState;
 };
 
-struct Unk020519ccJ {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ s16 mUnk_02;
+struct MapFgmStep {
+    /* 00 */ u16 mTimer;
+    /* 02 */ s16 mFgmId;
 };
 
 struct Unk020519ccI {
-    /* 00 */ Unk020519ccJ mUnk_00[5];
+    /* 00 */ MapFgmStep mUnk_00[5];
 };
 
 struct BgAnimCommand;
@@ -224,9 +224,9 @@ struct MapBgParts {
     /* 16 */ u8 pad_16[0x2];
 };
 
-struct Unk020519ccN {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 *mUnk_04;
+struct MissionSpawnEntry {
+    /* 00 */ s32 mMissionId;
+    /* 04 */ u8 *mSpawnList;
 };
 
 class Unk020519ccL {
@@ -255,7 +255,7 @@ public:
 
 struct MapCollHeader;
 struct MapCellOverride;
-struct Unk02049e1cG;
+struct MapCaptureRecord;
 
 class MapData {
 public:
@@ -376,7 +376,7 @@ public:
     MapYakumonoList();
     ~MapYakumonoList();
 
-    /* 0000 */ Yakumono *mUnk_0000;
+    /* 0000 */ Yakumono *mHead;
 };
 
 class MapItemList {
@@ -385,11 +385,11 @@ public:
     ~MapItemList();
     Unk02003260A *GetFirstItem();
 
-    /* 0000 */ Unk02003260A *mUnk_0000;
-    /* 0004 */ u16 mUnk_0004;
-    /* 0006 */ u8 mUnk_0006;
+    /* 0000 */ Unk02003260A *mHead;
+    /* 0004 */ u16 mFlashColor;
+    /* 0006 */ u8 mFlashBlend;
     /* 0007 */ u8 pad_0007[0x1];
-    /* 0008 */ s16 mUnk_0008;
+    /* 0008 */ s16 mFlashTimer;
     /* 000a */ u8 pad_000a[0x2];
 };
 
@@ -474,7 +474,7 @@ public:
     virtual s32 IsTimerRunning();
     virtual s32 IsCapturePlaying();
     virtual void RemoveMapLineCharacters();
-    virtual s32 GetCaptureRecords(Unk02049e1cG **a);
+    virtual s32 GetCaptureRecords(MapCaptureRecord **a);
     virtual s32 RecordCapture(Pokemon *a);
     virtual s32 BindFgmList();
     virtual void UnbindFgmList();
@@ -574,16 +574,16 @@ struct MapTarget {
     /* 0f */ u8 pad_0f;
 };
 
-struct Unk02049e1cD {
-    /* 00 */ CharacterHandle mUnk_00;
-    /* 08 */ s16 mUnk_08;
-    /* 0a */ s16 mUnk_0a;
+struct MapPendingScore {
+    /* 00 */ CharacterHandle mCharacter;
+    /* 08 */ s16 mScore;
+    /* 0a */ s16 mTimeBonus;
 };
 
-struct Unk02049e1cG {
-    /* 00 */ Pokemon *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
+struct MapCaptureRecord {
+    /* 00 */ Pokemon *mPokemon;
+    /* 04 */ s32 mTargetIndex;
+    /* 08 */ s32 mSpecies;
 };
 
 struct MapLineupEntry {
@@ -673,7 +673,7 @@ public:
     virtual s32 IsTimerRunning();
     virtual s32 IsCapturePlaying();
     virtual void RemoveMapLineCharacters();
-    virtual s32 GetCaptureRecords(Unk02049e1cG **a);
+    virtual s32 GetCaptureRecords(MapCaptureRecord **a);
     virtual s32 RecordCapture(Pokemon *a);
     void NopWaveEffectPokemon();
     void NopTintEffectPokemon();
@@ -757,7 +757,7 @@ public:
     /* 1bc0 */ s32 mMosaicSize;
     /* 1bc4 */ s32 mDamageMosaicSize;
     /* 1bc8 */ MapTarget mTargets[8];
-    /* 1c48 */ Unk02049e1cD mPendingScores[8];
+    /* 1c48 */ MapPendingScore mPendingScores[8];
     /* 1ca8 */ CharacterHandle mFlyingPokemon;
     /* 1cb0 */ s16 mPickedIndex;
     /* 1cb2 */ u8 pad_1cb2[0x2];
@@ -766,7 +766,7 @@ public:
     /* 1cbc */ MapLineupEntry mLineup[1];
     /* 1cd4 */ u8 pad_1cd4[0x2e8];
     /* 1fbc */ s32 mRecordCount;
-    /* 1fc0 */ Unk02049e1cG mRecords[8];
+    /* 1fc0 */ MapCaptureRecord mRecords[8];
     /* 2020 */ u8 mMessageDelayTimer;
     /* 2021 */ u8 mMessageStyle;
     /* 2022 */ u8 mMessageNoWait;
@@ -826,11 +826,11 @@ struct LineupPlacement {
     /* 0a */ s16 mZ;
 };
 
-struct Unk0204e0a4B {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u8 mUnk_06;
-    /* 07 */ u8 mUnk_07;
+struct LineupGroup {
+    /* 00 */ u32 mLineType;
+    /* 04 */ u16 mWidth;
+    /* 06 */ u8 mFirstIndex;
+    /* 07 */ u8 mLastIndex;
 };
 
 void ArrangeLineup(MapSnatch *mapSnatch);
@@ -862,10 +862,10 @@ struct Unk0204efa8D {
 };
 
 struct Unk0204efa8C {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 mUnk_04;
+    /* 00 */ s32 mSpecies;
+    /* 04 */ u8 mIsPartner;
     /* 05 */ u8 pad_05;
-    /* 06 */ s16 mUnk_06;
+    /* 06 */ s16 mMemberIndex;
 };
 
 struct Unk0204efa8E {
@@ -963,9 +963,9 @@ void SetMapFgmPointVolumeScale(Map *map, s32 volume);
 #include "main/code_02040018.h"
 
 struct MapFgmSequenceParams {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ Unk020519ccI mUnk_02;
-    /* 16 */ Unk020519ccI mUnk_16;
+    /* 00 */ u16 mId;
+    /* 02 */ Unk020519ccI mSteps;
+    /* 16 */ Unk020519ccI mSecondSteps;
 };
 
 s32 GetPartyExcessCount(s32 playerIndex);
@@ -1043,7 +1043,7 @@ public:
     /* 0x6f34 */ void *mMapCsv;
     /* 0x6f38 */ MapParams *mMapParams;
     /* 0x6f3c */ MapTerrainRecord mAttrParams[32];
-    /* 0x73bc */ Unk02048accN *mMapEnvs;
+    /* 0x73bc */ MapEnvEntry *mMapEnvs;
     /* 0x73c0 */ s32 mEventCount;
     /* 0x73c4 */ Unk02003260Q *mEvents;
     /* 0x73c8 */ s32 mYakumonoMessageCount;

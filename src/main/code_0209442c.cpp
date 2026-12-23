@@ -136,7 +136,7 @@ Yakumono::Yakumono(MapObjectSpawnParams *b, Map *c)
         mScatterBillboards[i] = 0;
     }
     if (c != 0) {
-        Yakumono **h = &c->mYakumonoList.mUnk_0000;
+        Yakumono **h = &c->mYakumonoList.mHead;
         mNext = *h;
         if (mNext != 0) {
             mNext->mPrev = this;

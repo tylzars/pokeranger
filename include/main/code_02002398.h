@@ -28,7 +28,7 @@ s32 GetDefaultCollisionFlag();
 inline MapColl::MapColl(s32 a) {
     mDisabled = 0;
     mMap = 0;
-    mUnk_04 = a;
+    mUnroundedRadius = a;
     mRadius = AdjustProbeRadius(this, a);
     mCollisionMask.mCollision = 6;
     mCollisionMask.mTerrain = 0;

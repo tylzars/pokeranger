@@ -338,7 +338,7 @@ Vec3 GetPartyPosition(s32 party) {
 
 // Sets up a slot that draws its Pokemon from a gene list.
 void InitGeneListSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, MapObjectSpawn *spawn, Map *map, s32 slotId) {
-    manager->mUnk_08.mEntries[spawn->mId].mUsedOnMap = 1;
+    manager->mGeneConditions.mEntries[spawn->mId].mUsedOnMap = 1;
     slot->mPokemonId = PickGeneListItem(gGeneList, spawn->mId);
 }
 
@@ -351,12 +351,13 @@ Unk02003260A *SpawnGeneListPokemon(MapSpawnSlot *slot, MapSpawnMgr *manager, Map
     if (slot->mPokemonId != 0) {
         value = spawn->mId;
         ready = FALSE;
-        if (manager->mUnk_08.mEntries[value].mInEffect != 0 && manager->mUnk_08.mEntries[value].mBlocked == 0) {
+        if (manager->mGeneConditions.mEntries[value].mInEffect != 0 &&
+            manager->mGeneConditions.mEntries[value].mBlocked == 0) {
             ready = TRUE;
         }
         if (ready != 0) {
             if (slot->mNeedsRepick != 0) {
-                if (CanPickGeneListItem(&manager->mUnk_08, value) != 0) {
+                if (CanPickGeneListItem(&manager->mGeneConditions, value) != 0) {
                     slot->mPokemonId = PickGeneListItem(gGeneList, spawn->mId);
                     if (slot->mPokemonId == 0) {
                         return NULL;

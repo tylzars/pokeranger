@@ -204,8 +204,8 @@ MapSpecialFgmPoint::MapSpecialFgmPoint(Map *map, MapFgmPointParams *params, s32 
         mPoints[i].mNearVolume = param->mNearVolume;
         mPoints[i].mFarVolume = param->mFarVolume;
         mPoints[i].mFgmId = param->mFgmId;
-        mPoints[i].mFirstCondition = param->mConditions.mUnk_00[0];
-        mPoints[i].mSecondCondition = param->mConditions.mUnk_00[1];
+        mPoints[i].mFirstCondition = param->mConditions.mConditions[0];
+        mPoints[i].mSecondCondition = param->mConditions.mConditions[1];
     }
 }
 
@@ -326,37 +326,37 @@ MapSpecial::MapSpecial(Map *map)
     if (record != NULL) {
         for (i = 0; i < 4; i++) {
             if (record->mFlowKinds[i].mMode == 1) {
-                mFlowKinds[i].mUnk_04 = 2;
+                mFlowKinds[i].mMode = 2;
             } else if (record->mFlowKinds[i].mMode == 2) {
-                mFlowKinds[i].mUnk_04 = 3;
+                mFlowKinds[i].mMode = 3;
             } else {
-                mFlowKinds[i].mUnk_04 = 1;
+                mFlowKinds[i].mMode = 1;
             }
-            mFlowKinds[i].mUnk_08 = record->mFlowKinds[i].mLock != 0;
-            mFlowKinds[i].mUnk_09 = record->mFlowKinds[i].mCentering != 0;
+            mFlowKinds[i].mLock = record->mFlowKinds[i].mLock != 0;
+            mFlowKinds[i].mCentering = record->mFlowKinds[i].mCentering != 0;
             ResetFlowKindSpeed(i);
         }
     } else {
         for (i = 0; i < 4; i++) {
-            mFlowKinds[i].mUnk_04 = 2;
-            mFlowKinds[i].mUnk_08 = FALSE;
-            mFlowKinds[i].mUnk_09 = FALSE;
+            mFlowKinds[i].mMode = 2;
+            mFlowKinds[i].mLock = FALSE;
+            mFlowKinds[i].mCentering = FALSE;
             SetFlowKindSpeed(i, 0);
         }
     }
-    Unk02048accN *source = gMapMgr->mMapEnvs;
+    MapEnvEntry *source = gMapMgr->mMapEnvs;
     if (source != NULL) {
         MapFgmPointParams params[4];
-        for (i = 0; source->mUnk_00 != 0; source++) {
-            if (source->mUnk_00 == mMap->mMapId) {
-                params[i].mX = source->mUnk_04;
-                params[i].mZ = source->mUnk_06;
-                params[i].mFgmId = source->mUnk_08;
-                params[i].mNearExtent = source->mUnk_0c;
-                params[i].mFarExtent = source->mUnk_0e;
-                params[i].mNearVolume = source->mUnk_10;
-                params[i].mFarVolume = source->mUnk_12;
-                params[i].mConditions = source->mUnk_14;
+        for (i = 0; source->mMapId != 0; source++) {
+            if (source->mMapId == mMap->mMapId) {
+                params[i].mX = source->mX;
+                params[i].mZ = source->mZ;
+                params[i].mFgmId = source->mFgmId;
+                params[i].mNearExtent = source->mNearExtent;
+                params[i].mFarExtent = source->mFarExtent;
+                params[i].mNearVolume = source->mNearVolume;
+                params[i].mFarVolume = source->mFarVolume;
+                params[i].mConditions = source->mConditions;
                 i++;
                 if (i == 4) {
                     break;
@@ -403,10 +403,10 @@ void MapSpecial::SaveState(StoredMapSpecial *saved) {
     saved->mBaseFlowSpeed = mBaseFlowSpeed;
     saved->mBaseFlowMode = mBaseFlowMode;
     for (i = 0; i < 4; i++) {
-        saved->mFlowKinds[i].mUnk_00 = mFlowKinds[i].mUnk_00;
-        saved->mFlowKinds[i].mUnk_04 = mFlowKinds[i].mUnk_04;
-        saved->mFlowKinds[i].mUnk_08 = mFlowKinds[i].mUnk_08;
-        saved->mFlowKinds[i].mUnk_09 = mFlowKinds[i].mUnk_09;
+        saved->mFlowKinds[i].mSpeed = mFlowKinds[i].mSpeed;
+        saved->mFlowKinds[i].mMode = mFlowKinds[i].mMode;
+        saved->mFlowKinds[i].mLock = mFlowKinds[i].mLock;
+        saved->mFlowKinds[i].mCentering = mFlowKinds[i].mCentering;
     }
     saved->mScriptFgmId = mScriptFgms[0].mFgmId;
 }
@@ -423,10 +423,10 @@ void MapSpecial::RestoreState(StoredMapSpecial *saved) {
     mBaseFlowSpeed = saved->mBaseFlowSpeed;
     mBaseFlowMode = saved->mBaseFlowMode;
     for (i = 0; i < 4; i++) {
-        mFlowKinds[i].mUnk_00 = saved->mFlowKinds[i].mUnk_00;
-        mFlowKinds[i].mUnk_04 = saved->mFlowKinds[i].mUnk_04;
-        mFlowKinds[i].mUnk_08 = saved->mFlowKinds[i].mUnk_08;
-        mFlowKinds[i].mUnk_09 = saved->mFlowKinds[i].mUnk_09;
+        mFlowKinds[i].mSpeed = saved->mFlowKinds[i].mSpeed;
+        mFlowKinds[i].mMode = saved->mFlowKinds[i].mMode;
+        mFlowKinds[i].mLock = saved->mFlowKinds[i].mLock;
+        mFlowKinds[i].mCentering = saved->mFlowKinds[i].mCentering;
     }
     mScriptFgms[0].mFgmId = saved->mScriptFgmId;
 }
@@ -500,7 +500,7 @@ void MapSpecialDragonWind::SaveState(StoredMapSpecial *saved) {
     saved->mKindValue = mState;
     ((u16 *) saved)[0x29] = mDirectionIndex;
     ((u16 *) saved)[0x2c] = mStateFrames;
-    saved->mKindData[0].mUnk_00 = mWindLevel;
+    saved->mKindData[0].mState = mWindLevel;
 }
 
 void MapSpecialDragonWind::RestoreState(StoredMapSpecial *saved) {
@@ -508,7 +508,7 @@ void MapSpecialDragonWind::RestoreState(StoredMapSpecial *saved) {
     mState = ((u16 *) saved)[0x28];
     mDirectionIndex = ((u16 *) saved)[0x29];
     mStateFrames = ((u16 *) saved)[0x2c];
-    mWindLevel = saved->mKindData[0].mUnk_00;
+    mWindLevel = saved->mKindData[0].mState;
 }
 
 void MapSpecialDragonWind::Update() {
@@ -726,8 +726,8 @@ MapSpecialDragonFire::MapSpecialDragonFire(Map *map, const DragonFireEntry *entr
         SetCharacterHandle(&mEntryHandles[i], FindCharacter(gCharacterMgr, mEntries[i].mCharacterId));
     }
     for (i = 0; i < 9; i++) {
-        mFires[i].mUnk_04 = gDragonFireTimingTable[i].mStartDelayFrameCount;
-        mFires[i].mUnk_00 = 0;
+        mFires[i].mTimer = gDragonFireTimingTable[i].mStartDelayFrameCount;
+        mFires[i].mState = 0;
     }
 }
 
@@ -751,8 +751,8 @@ void MapSpecialDragonFire::RestoreState(StoredMapSpecial *saved) {
     MapSpecial::RestoreState(saved);
     for (i = 0; i < 9; i++) {
         u8 *slot = (u8 *) saved + i * 2;
-        mFires[i].mUnk_04 = *(u16 *) (slot + 0x50);
-        mFires[i].mUnk_00 = *(u16 *) (slot + 0x56);
+        mFires[i].mTimer = *(u16 *) (slot + 0x50);
+        mFires[i].mState = *(u16 *) (slot + 0x56);
         ApplyFireState(i);
     }
 }
@@ -761,13 +761,13 @@ void MapSpecialDragonFire::ApplyFireState(s32 fire) {
     s32 anim = 0;
     Unk02003260A *noObject = NULL;
     s32 i;
-    if (mFires[fire].mUnk_00 == 1) {
+    if (mFires[fire].mState == 1) {
         anim = 2;
-    } else if (mFires[fire].mUnk_00 == 2) {
+    } else if (mFires[fire].mState == 2) {
         anim = 3;
-    } else if (mFires[fire].mUnk_00 == 3) {
+    } else if (mFires[fire].mState == 3) {
         anim = 4;
-    } else if (mFires[fire].mUnk_00 == 4) {
+    } else if (mFires[fire].mState == 4) {
         anim = 5;
     }
     if (anim != 0) {
@@ -788,22 +788,22 @@ void MapSpecialDragonFire::Update() {
     MapSpecial::Update();
     if (mPaused == 0 && mDisabled == 0) {
         for (i = 0; i < 9; i++) {
-            if (mFires[i].mUnk_04 > 0) {
-                mFires[i].mUnk_04--;
+            if (mFires[i].mTimer > 0) {
+                mFires[i].mTimer--;
             } else {
-                s32 state = mFires[i].mUnk_00 + 1;
+                s32 state = mFires[i].mState + 1;
                 if (state == 5) {
                     state = 1;
                 }
-                mFires[i].mUnk_00 = state;
-                if (mFires[i].mUnk_00 == 1) {
-                    mFires[i].mUnk_04 = gDragonFireTimingTable[i].mState1FrameCount;
-                } else if (mFires[i].mUnk_00 == 2) {
-                    mFires[i].mUnk_04 = gDragonFireTimingTable[i].mState2FrameCount;
-                } else if (mFires[i].mUnk_00 == 3) {
-                    mFires[i].mUnk_04 = gDragonFireTimingTable[i].mState3FrameCount;
-                } else if (mFires[i].mUnk_00 == 4) {
-                    mFires[i].mUnk_04 = gDragonFireTimingTable[i].mState4FrameCount;
+                mFires[i].mState = state;
+                if (mFires[i].mState == 1) {
+                    mFires[i].mTimer = gDragonFireTimingTable[i].mState1FrameCount;
+                } else if (mFires[i].mState == 2) {
+                    mFires[i].mTimer = gDragonFireTimingTable[i].mState2FrameCount;
+                } else if (mFires[i].mState == 3) {
+                    mFires[i].mTimer = gDragonFireTimingTable[i].mState3FrameCount;
+                } else if (mFires[i].mState == 4) {
+                    mFires[i].mTimer = gDragonFireTimingTable[i].mState4FrameCount;
                 }
                 ApplyFireState(i);
             }
@@ -1117,13 +1117,13 @@ MapSpecialEnemybaseSensor::MapSpecialEnemybaseSensor(Map *map) : MapSpecial(map)
     for (i = 0; i < 4; i++) {
         const EnemybaseSensorRow *row = &gEnemybaseSensorTable[i];
         if (row->mCharacterId != 0) {
-            mSensors[i].mUnk_04 = row->mStartDelayFrameCount;
+            mSensors[i].mTimer = row->mStartDelayFrameCount;
             if (mSensorsDisabled == 0 && row->mStartsOn != 0) {
-                mSensors[i].mUnk_00 = SENSOR_STATE_ON;
+                mSensors[i].mState = SENSOR_STATE_ON;
             } else {
-                mSensors[i].mUnk_00 = SENSOR_STATE_OFF;
+                mSensors[i].mState = SENSOR_STATE_OFF;
             }
-            ApplySensorState(i, mSensors[i].mUnk_00);
+            ApplySensorState(i, mSensors[i].mState);
         }
     }
 }
@@ -1134,8 +1134,8 @@ void MapSpecialEnemybaseSensor::SaveState(StoredMapSpecial *saved) {
     saved->mKindValue = mTriggeredSpawnId;
     saved->mKindSecondValue = mSensorsDisabled;
     for (i = 0; i < 4; i++) {
-        saved->mKindData[i].mUnk_00 = mSensors[i].mUnk_00;
-        saved->mKindData[i].mUnk_04 = mSensors[i].mUnk_04;
+        saved->mKindData[i].mState = mSensors[i].mState;
+        saved->mKindData[i].mTimer = mSensors[i].mTimer;
     }
 }
 
@@ -1145,9 +1145,9 @@ void MapSpecialEnemybaseSensor::RestoreState(StoredMapSpecial *saved) {
     mTriggeredSpawnId = saved->mKindValue;
     mSensorsDisabled = saved->mKindSecondValue;
     for (i = 0; i < 4; i++) {
-        mSensors[i].mUnk_00 = saved->mKindData[i].mUnk_00;
-        mSensors[i].mUnk_04 = saved->mKindData[i].mUnk_04;
-        ApplySensorState(i, mSensors[i].mUnk_00);
+        mSensors[i].mState = saved->mKindData[i].mState;
+        mSensors[i].mTimer = saved->mKindData[i].mTimer;
+        ApplySensorState(i, mSensors[i].mState);
     }
 }
 
@@ -1186,7 +1186,7 @@ void MapSpecialEnemybaseSensor::ApplySensorState(s32 sensor, s32 state) {
     Yakumono *triggered;
     Yakumono *object;
     spawnMgr = mMap->mSpawnMgr;
-    listHead = &mMap->mYakumonoList.mUnk_0000;
+    listHead = &mMap->mYakumonoList.mHead;
     triggered = NULL;
     if (mTriggeredSpawnId != -1) {
         triggered = (Yakumono *) GetSpawnedCharacter(spawnMgr, mTriggeredSpawnId);
@@ -1244,38 +1244,38 @@ void MapSpecialEnemybaseSensor::Update() {
         s32 i;
         s32 zero = 0;
         for (i = 0; i < 4; i++) {
-            if (mSensors[i].mUnk_04 > 0) {
-                mSensors[i].mUnk_04--;
+            if (mSensors[i].mTimer > 0) {
+                mSensors[i].mTimer--;
             } else {
-                if (mSensors[i].mUnk_00 == SENSOR_STATE_OFF) {
+                if (mSensors[i].mState == SENSOR_STATE_OFF) {
                     const EnemybaseSensorRow *row = &gEnemybaseSensorTable[i];
                     u16 startingFrames = row->mStartingFrameCount;
                     if (startingFrames != 0) {
-                        mSensors[i].mUnk_00 = SENSOR_STATE_STARTING;
-                        mSensors[i].mUnk_04 = startingFrames;
+                        mSensors[i].mState = SENSOR_STATE_STARTING;
+                        mSensors[i].mTimer = startingFrames;
                     } else {
-                        mSensors[i].mUnk_00 = SENSOR_STATE_ON;
-                        mSensors[i].mUnk_04 = row->mOnFrameCount;
+                        mSensors[i].mState = SENSOR_STATE_ON;
+                        mSensors[i].mTimer = row->mOnFrameCount;
                     }
-                } else if (mSensors[i].mUnk_00 == SENSOR_STATE_STARTING) {
-                    mSensors[i].mUnk_00 = SENSOR_STATE_ON;
-                    mSensors[i].mUnk_04 = gEnemybaseSensorTable[i].mOnFrameCount;
-                } else if (mSensors[i].mUnk_00 == SENSOR_STATE_ON) {
-                    mSensors[i].mUnk_00 = zero;
-                    mSensors[i].mUnk_04 = gEnemybaseSensorTable[i].mOffFrameCount;
+                } else if (mSensors[i].mState == SENSOR_STATE_STARTING) {
+                    mSensors[i].mState = SENSOR_STATE_ON;
+                    mSensors[i].mTimer = gEnemybaseSensorTable[i].mOnFrameCount;
+                } else if (mSensors[i].mState == SENSOR_STATE_ON) {
+                    mSensors[i].mState = zero;
+                    mSensors[i].mTimer = gEnemybaseSensorTable[i].mOffFrameCount;
                 }
-                ApplySensorState(i, mSensors[i].mUnk_00);
+                ApplySensorState(i, mSensors[i].mState);
             }
         }
         if (GetVariable(gMissionState, VARIABLE_ENEMYBASE_SENSOR_STATE) == 0) {
             found = FALSE;
             sameSensor = FALSE;
             Vec3 playerPos = gGameData->mParties[gGameData->mLocalPlayerIndex].mPosition;
-            Yakumono **listHead = &mMap->mYakumonoList.mUnk_0000;
+            Yakumono **listHead = &mMap->mYakumonoList.mHead;
             s32 sensor = found;
             s32 playerZ = playerPos.z;
             for (; sensor < 4; sensor++) {
-                if (mSensors[sensor].mUnk_00 == SENSOR_STATE_ON) {
+                if (mSensors[sensor].mState == SENSOR_STATE_ON) {
                     characterId = gEnemybaseSensorTable[sensor].mCharacterId;
                     Yakumono *object = *listHead;
                     while (object != NULL) {
@@ -1600,21 +1600,21 @@ MapSpecialScroll::~MapSpecialScroll() {
 void MapSpecialScroll::SaveState(StoredMapSpecial *saved) {
     MapSpecial::SaveState(saved);
     *((u8 *) saved + 0x50) = mScrolling;
-    saved->mKindData[0].mUnk_00 = mScrollSpeed;
-    saved->mKindData[0].mUnk_04 = mScrollDistance;
-    saved->mKindData[1].mUnk_00 = mPathX;
-    saved->mKindData[1].mUnk_04 = mPathY;
-    saved->mKindData[2].mUnk_00 = mPathZ;
+    saved->mKindData[0].mState = mScrollSpeed;
+    saved->mKindData[0].mTimer = mScrollDistance;
+    saved->mKindData[1].mState = mPathX;
+    saved->mKindData[1].mTimer = mPathY;
+    saved->mKindData[2].mState = mPathZ;
 }
 
 void MapSpecialScroll::RestoreState(StoredMapSpecial *saved) {
     MapSpecial::RestoreState(saved);
     mScrolling = *((u8 *) saved + 0x50);
-    mScrollSpeed = saved->mKindData[0].mUnk_00;
-    mScrollDistance = saved->mKindData[0].mUnk_04;
-    mPathX = saved->mKindData[1].mUnk_00;
-    mPathY = saved->mKindData[1].mUnk_04;
-    mPathZ = saved->mKindData[2].mUnk_00;
+    mScrollSpeed = saved->mKindData[0].mState;
+    mScrollDistance = saved->mKindData[0].mTimer;
+    mPathX = saved->mKindData[1].mState;
+    mPathY = saved->mKindData[1].mTimer;
+    mPathZ = saved->mKindData[2].mState;
 }
 
 s32 MapSpecialScroll::TryFollowWithCamera(MapCamera *camera, s32 frames) {
@@ -1719,13 +1719,13 @@ MapSpecialSubmarine::MapSpecialSubmarine(Map *map, s32 rootIndex, s32 speed, u8 
 void MapSpecialSubmarine::SaveState(StoredMapSpecial *saved) {
     MapSpecialScroll::SaveState(saved);
     *((u8 *) saved + 0x50) = mKiriZentaiOn;
-    saved->mKindData[0].mUnk_00 = mUnk_a0;
+    saved->mKindData[0].mState = mUnk_a0;
 }
 
 void MapSpecialSubmarine::RestoreState(StoredMapSpecial *saved) {
     MapSpecialScroll::RestoreState(saved);
     mKiriZentaiOn = *((u8 *) saved + 0x50);
-    mUnk_a0 = saved->mKindData[0].mUnk_00;
+    mUnk_a0 = saved->mKindData[0].mState;
     u8 kiriOn = mKiriZentaiOn;
     MapWeatherSet *weather = &mMap->mWeather;
     weather->mKiriZentaiOn = kiriOn;

@@ -139,43 +139,43 @@ void ReleaseYakumonoAbility(Yakumono *yakumono) {
 }
 
 MapYakumonoList::MapYakumonoList() {
-    mUnk_0000 = NULL;
+    mHead = NULL;
 }
 
 MapYakumonoList::~MapYakumonoList() {
     Yakumono *p;
-    while ((p = mUnk_0000) != NULL) {
+    while ((p = mHead) != NULL) {
         delete p;
     }
 }
 
 void AdvanceAllYakumono(MapYakumonoList *list) {
     Yakumono *yakumono;
-    for (yakumono = list->mUnk_0000; yakumono != NULL; yakumono = yakumono->mNext) {
+    for (yakumono = list->mHead; yakumono != NULL; yakumono = yakumono->mNext) {
         yakumono->func_020023b8();
     }
-    for (yakumono = list->mUnk_0000; yakumono != NULL; yakumono = yakumono->mNext) {
+    for (yakumono = list->mHead; yakumono != NULL; yakumono = yakumono->mNext) {
         CheckYakumonoHits(yakumono);
     }
 }
 
 void AnimateAllYakumono(MapYakumonoList *list) {
     Yakumono *yakumono;
-    for (yakumono = list->mUnk_0000; yakumono != NULL; yakumono = yakumono->mNext) {
+    for (yakumono = list->mHead; yakumono != NULL; yakumono = yakumono->mNext) {
         yakumono->UpdateAnim();
     }
 }
 
 void DrawAllYakumono(MapYakumonoList *list) {
     Yakumono *yakumono;
-    for (yakumono = list->mUnk_0000; yakumono != NULL; yakumono = yakumono->mNext) {
+    for (yakumono = list->mHead; yakumono != NULL; yakumono = yakumono->mNext) {
         yakumono->DrawCharacter();
     }
 }
 
 void DrawAllYakumonoShadows(MapYakumonoList *list) {
     Yakumono *yakumono;
-    for (yakumono = list->mUnk_0000; yakumono != NULL; yakumono = yakumono->mNext) {
+    for (yakumono = list->mHead; yakumono != NULL; yakumono = yakumono->mNext) {
         DrawYakumonoShadow(yakumono);
     }
 }

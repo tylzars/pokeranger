@@ -24,7 +24,7 @@ u16 Pokemon::PickOtherAsTarget() {
             maxDistance = GetHomeAreaExtent();
         }
         count = 0;
-        other = mUnk_00->mYakumonoList.mUnk_0000;
+        other = mUnk_00->mYakumonoList.mHead;
         for (; other != NULL; other = other->mNext) {
             info = other->mListEntry;
             if (info != NULL) {

@@ -2444,7 +2444,7 @@ s32 ModeField::PlacePartyOnMap(s32 playerIndex, MapRecord *c, Map *map, s32 e, s
         }
     }
     if (f != 0) {
-        if (c->mUnk_0e == 1) {
+        if (c->mArrivalWalkKind == 1) {
             RecallFollowers(&gGameData->mParties[playerIndex], 0);
             r = 1;
             for (memberIndex = 0; memberIndex < memberCount; memberIndex++) {
@@ -2457,7 +2457,7 @@ s32 ModeField::PlacePartyOnMap(s32 playerIndex, MapRecord *c, Map *map, s32 e, s
                     }
                 }
             }
-        } else if (c->mUnk_0e == 2) {
+        } else if (c->mArrivalWalkKind == 2) {
             RecallFollowers(&gGameData->mParties[playerIndex], 0);
             r = 1;
             for (memberIndex = 0; memberIndex < memberCount; memberIndex++) {
@@ -2470,7 +2470,7 @@ s32 ModeField::PlacePartyOnMap(s32 playerIndex, MapRecord *c, Map *map, s32 e, s
                     }
                 }
             }
-        } else if (c->mUnk_0a == 100 || e == 1) {
+        } else if (c->mDirection == 100 || e == 1) {
             RecallFollowers(&gGameData->mParties[playerIndex], 0);
             r = 1;
             for (memberIndex = 0; memberIndex < memberCount; memberIndex++) {
@@ -2487,7 +2487,7 @@ s32 ModeField::PlacePartyOnMap(s32 playerIndex, MapRecord *c, Map *map, s32 e, s
                     }
                 }
             }
-        } else if (c->mUnk_0a == 101) {
+        } else if (c->mDirection == 101) {
             RecallFollowers(&gGameData->mParties[playerIndex], 0);
             r = 1;
             for (memberIndex = 0; memberIndex < memberCount; memberIndex++) {
@@ -2503,7 +2503,7 @@ s32 ModeField::PlacePartyOnMap(s32 playerIndex, MapRecord *c, Map *map, s32 e, s
                     }
                 }
             }
-        } else if (c->mUnk_0a == 102) {
+        } else if (c->mDirection == 102) {
             RecallFollowers(&gGameData->mParties[playerIndex], 0);
             r = 1;
             for (memberIndex = 0; memberIndex < memberCount; memberIndex++) {
@@ -2516,7 +2516,7 @@ s32 ModeField::PlacePartyOnMap(s32 playerIndex, MapRecord *c, Map *map, s32 e, s
                     }
                 }
             }
-        } else if (c->mUnk_0a == 103) {
+        } else if (c->mDirection == 103) {
             RecallFollowers(&gGameData->mParties[playerIndex], 0);
             r = 1;
             for (memberIndex = 0; memberIndex < memberCount; memberIndex++) {
@@ -2529,7 +2529,7 @@ s32 ModeField::PlacePartyOnMap(s32 playerIndex, MapRecord *c, Map *map, s32 e, s
                     }
                 }
             }
-        } else if (c->mUnk_0a == 104) {
+        } else if (c->mDirection == 104) {
             for (memberIndex = 0; memberIndex < memberCount; memberIndex++) {
                 memberCharacter = GetMemberCharacter(&gGameData->mParties[playerIndex], memberIndex);
                 if (memberCharacter != 0) {
@@ -2563,7 +2563,7 @@ s32 ModeField::PlacePartyOnMap(s32 playerIndex, MapRecord *c, Map *map, s32 e, s
             }
         }
     }
-    if (c->mUnk_0f != 0 && map->mSpecial != 0) {
+    if (c->mSpawnsYakumono != 0 && map->mSpecial != 0) {
         map->mSpecial->FindOrSpawnYakumono();
     }
     if (f == 0) {
@@ -4049,7 +4049,7 @@ MapItemList *Map::GetItemList() {
 }
 
 Unk02003260A *MapItemList::GetFirstItem() {
-    return mUnk_0000;
+    return mHead;
 }
 
 s32 Pokemon::func_ov002_02105fc0() {
@@ -5417,9 +5417,9 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             a->mModeField->SetBaseSoundSeq(GetMapSoundSeqId(gMapMgr, func_ov002_021001a4_inline12(a->mMap), a->mMap),
                                            0);
             if (a->mUsesArrivalRecord != 0) {
-                if (record->mUnk_14 != 0) {
-                    StartMapBgAnim(a->mMap->mMapBg, record->mUnk_14);
-                } else if (record->mUnk_0e == 2) {
+                if (record->mBgAnimScript != 0) {
+                    StartMapBgAnim(a->mMap->mMapBg, record->mBgAnimScript);
+                } else if (record->mArrivalWalkKind == 2) {
                     Pokemon *p = (Pokemon *) ((FieldPlayer *) a->mMap->GetYakumonoList())->func_ov002_021061b4();
                     while (p != 0) {
                         if (p->GetCharacterId() == 130) {
@@ -5429,7 +5429,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                         p = p->func_ov002_021061a8();
                     }
                 }
-                StartMapFgmSequence(a->mMap, record->mUnk_10);
+                StartMapFgmSequence(a->mMap, record->mFgmSequenceId);
             }
             a->mNextMapId = 0;
             SetCharacterHandle(&a->mUnk_88B, 0);
@@ -7884,11 +7884,11 @@ void MakeRoomInParty(s32 playerIndex) {
 s32 FieldPlayer::RecordNewPokemon() {
     mNewPokemonCount = 0;
     if (mCaptureOwner.mRecordsNewPokemon != 0) {
-        Unk02049e1cG *entries;
+        MapCaptureRecord *entries;
         s32 count = mCaptureMap->GetCaptureRecords(&entries);
         s32 i;
         for (i = 0; i < count; i++) {
-            s32 pokemonId = entries[i].mUnk_08;
+            s32 pokemonId = entries[i].mSpecies;
             u32 speciesNo = gPokemonDataTable->mEntries[pokemonId].mRecord->mSpeciesNo;
             if (IsZukanEntryCaptured(&gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[mPlayerIndex]],
                                      speciesNo) == 0) {
@@ -7927,7 +7927,7 @@ void FieldPlayer::ApplyCaptureResult() {
     Unk02003260A *character;
     u16 insertTag;
     u8 b;
-    Unk02049e1cG *capturedEntries;
+    MapCaptureRecord *capturedEntries;
     PokemonMemberRecord newMember;
     CharacterHandle doomed[24];
     Unk02003260A *usedCharacters[24];
@@ -7950,7 +7950,7 @@ void FieldPlayer::ApplyCaptureResult() {
     for (i = 0; i < mCaptureOwner.mPokemonCount; i++) {
         captured = 0;
         for (j = 0; j < capturedCount; j++) {
-            if (i == capturedEntries[j].mUnk_04) {
+            if (i == capturedEntries[j].mTargetIndex) {
                 captured = 1;
                 break;
             }
@@ -8155,17 +8155,17 @@ Map *FieldPlayer::CreateCaptureMap() {
             UnkStruct_02007bc4 *memberCharacter = GetMemberCharacter(party, i);
             if (memberCharacter != 0 && memberCharacter->GetCharacterKind() == 4) {
                 if (IsPartnerMember(&gGameData->mParties[mPlayerIndex], i) != 0) {
-                    mapParams.mSecondSpawns[mapParams.mSecondSpawnCount].mUnk_00 =
+                    mapParams.mSecondSpawns[mapParams.mSecondSpawnCount].mSpecies =
                         ((Unk02012ef4B *) memberCharacter)->vfunc_14();
-                    mapParams.mSecondSpawns[mapParams.mSecondSpawnCount].mUnk_04 = 1;
-                    mapParams.mSecondSpawns[mapParams.mSecondSpawnCount].mUnk_06 = i;
+                    mapParams.mSecondSpawns[mapParams.mSecondSpawnCount].mIsPartner = 1;
+                    mapParams.mSecondSpawns[mapParams.mSecondSpawnCount].mMemberIndex = i;
                     mapParams.mSecondSpawnCount++;
                 } else if (memberCharacter->vfunc_84() != 0 && memberCharacter->vfunc_84() != 17 &&
                            memberCharacter->vfunc_84() != 18 && IsAllowedCharacter(memberCharacter) != 0) {
-                    mapParams.mSecondSpawns[mapParams.mSecondSpawnCount].mUnk_00 =
+                    mapParams.mSecondSpawns[mapParams.mSecondSpawnCount].mSpecies =
                         ((Unk02012ef4B *) memberCharacter)->vfunc_14();
-                    mapParams.mSecondSpawns[mapParams.mSecondSpawnCount].mUnk_04 = 0;
-                    mapParams.mSecondSpawns[mapParams.mSecondSpawnCount].mUnk_06 = i;
+                    mapParams.mSecondSpawns[mapParams.mSecondSpawnCount].mIsPartner = 0;
+                    mapParams.mSecondSpawns[mapParams.mSecondSpawnCount].mMemberIndex = i;
                     mapParams.mSecondSpawnCount++;
                 }
             }
@@ -8904,7 +8904,7 @@ Vec3 Map::FindRecordPosBelow(Vec3 *pos) {
     }
     for (i = 1; i < recordCount; i++) {
         MapRecord *mapRecord = this->GetMapRecord(i);
-        if (mapRecord->mUnk_0d != 0) {
+        if (mapRecord->mIsJumpEndPoint != 0) {
             Vec3 recordPos = GetMapRecordPosition(this, mapRecord);
             distanceX = recordPos.x - pos->x;
             if (distanceX < 0) {
@@ -8965,7 +8965,7 @@ Vec3 FindFreePosBeside(Map *map, Vec3 *from, Vec3 *center) {
     s32 absZ;
     probe.mDisabled = 0;
     probe.mMap = 0;
-    probe.mUnk_04 = 0x800;
+    probe.mUnroundedRadius = 0x800;
     probe.mRadius = AdjustProbeRadius(&probe, 0x800);
     probe.mCollisionMask.mCollision = 6;
     probe.mCollisionMask.mTerrain = 0;
@@ -9984,12 +9984,12 @@ void FieldPlayer::SetOtherCharactersHidden(s32 set, Unk02003260A *keptObject, Un
                 }
             }
         }
-        for (object = (Unk02003260A *) mMap->mYakumonoList.mUnk_0000; object != 0; object = object->mUnk_488) {
+        for (object = (Unk02003260A *) mMap->mYakumonoList.mHead; object != 0; object = object->mUnk_488) {
             if (object != keptObject) {
                 SetCharacterHidden((Character *) object, 1);
             }
         }
-        for (object = mMap->mItemList.mUnk_0000; object != 0; object = object->mNextCharacter) {
+        for (object = mMap->mItemList.mHead; object != 0; object = object->mNextCharacter) {
             SetCharacterHidden((Character *) object, 1);
         }
     } else {
@@ -10001,10 +10001,10 @@ void FieldPlayer::SetOtherCharactersHidden(s32 set, Unk02003260A *keptObject, Un
              character = (Unk02003260A *) character->mUnk_490) {
             character->mUnk_8c &= ~0x200;
         }
-        for (object = (Unk02003260A *) mMap->mYakumonoList.mUnk_0000; object != 0; object = object->mUnk_488) {
+        for (object = (Unk02003260A *) mMap->mYakumonoList.mHead; object != 0; object = object->mUnk_488) {
             SetCharacterHidden((Character *) object, 0);
         }
-        for (object = mMap->mItemList.mUnk_0000; object != 0; object = object->mNextCharacter) {
+        for (object = mMap->mItemList.mHead; object != 0; object = object->mNextCharacter) {
             SetCharacterHidden((Character *) object, 0);
         }
     }
@@ -10034,7 +10034,7 @@ Unk02003260A *FieldPlayer::FindActionObject(s32 actionKind, s32 actionParam) {
     Vec3 origin = GetCameraLookAt(gMapMgr->mMainCamera);
     nearestDistance = 0x7fffffff;
     nearest = 0;
-    object = (Unk02003260A *) mMap->mYakumonoList.mUnk_0000;
+    object = (Unk02003260A *) mMap->mYakumonoList.mHead;
     originX = origin.x;
     originY = origin.y;
     originZ = origin.z;
@@ -10623,10 +10623,10 @@ void FieldPlayer::CreatePartyMap() {
             if (memberCharacter->GetCharacterKind() == 4) {
                 if (IsPartnerMember(&gGameData->mParties[mPlayerIndex], i) == 0) {
                     if (IsExtraPokemonMember(&gGameData->mParties[mPlayerIndex], i) == 0) {
-                        mapParams.mSecondSpawns[mapParams.mSecondSpawnCount].mUnk_00 =
+                        mapParams.mSecondSpawns[mapParams.mSecondSpawnCount].mSpecies =
                             ((Unk02012ef4B *) memberCharacter)->vfunc_14();
-                        mapParams.mSecondSpawns[mapParams.mSecondSpawnCount].mUnk_04 = 0;
-                        mapParams.mSecondSpawns[mapParams.mSecondSpawnCount].mUnk_06 = i;
+                        mapParams.mSecondSpawns[mapParams.mSecondSpawnCount].mIsPartner = 0;
+                        mapParams.mSecondSpawns[mapParams.mSecondSpawnCount].mMemberIndex = i;
                         mapParams.mSecondSpawnCount++;
                     }
                 }

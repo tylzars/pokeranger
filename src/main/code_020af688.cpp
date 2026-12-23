@@ -85,13 +85,13 @@ Item::Item(MapObjectSpawnParams *spawn, Map *map, Unk02003260A *collector) : Cha
     mRiseOffset = 0;
     if (map != NULL) {
         list = &(map)->mItemList;
-        mNext = list->mUnk_0000;
+        mNext = list->mHead;
         if (mNext != NULL) {
             mNext->mUnk_488 = (Unk02003260A *) this;
         }
         mPrev = NULL;
         mList = list;
-        list->mUnk_0000 = (Unk02003260A *) this;
+        list->mHead = (Unk02003260A *) this;
     }
     itemId = mItemId;
     table = gItemTable;
@@ -207,8 +207,8 @@ Item::~Item() {
         if (mNext != NULL) {
             mNext->mUnk_488 = mPrev;
         }
-        if (mList->mUnk_0000 == (Unk02003260A *) this) {
-            mList->mUnk_0000 = mNext;
+        if (mList->mHead == (Unk02003260A *) this) {
+            mList->mHead = mNext;
         }
         mList = NULL;
     }
@@ -352,12 +352,12 @@ void Item::DrawCharacter() {
         blend = mTintAlpha;
         if (mFlashes != 0 && (MapAccess::mUnk_00 != 0 ? MapAccess::mUnk_00->mDarkTintActive : 0) == 0) {
             list = mList;
-            listBlend = list->mUnk_0006;
+            listBlend = list->mFlashBlend;
             mixWeight = (listBlend << 14) / (listBlend + blend);
             red = color & 0x1f;
             green = (color & 0x3e0) >> 5;
             blue = (color & 0x7c00) >> 10;
-            listColor = list->mUnk_0004;
+            listColor = list->mFlashColor;
             redDelta = listColor;
             redDelta &= 0x1f;
             redDelta -= red;
@@ -496,26 +496,26 @@ void PickUpItem(Item *item, UnkStruct_02007bc4 *player) {
 }
 
 MapItemList::MapItemList() {
-    mUnk_0000 = NULL;
-    mUnk_0004 = 0x7fff;
-    mUnk_0006 = 0;
-    mUnk_0008 = 0;
+    mHead = NULL;
+    mFlashColor = 0x7fff;
+    mFlashBlend = 0;
+    mFlashTimer = 0;
 }
 
 MapItemList::~MapItemList() {
-    while (mUnk_0000 != NULL) {
-        if (mUnk_0000 != NULL) {
-            mUnk_0000->vfunc_04();
+    while (mHead != NULL) {
+        if (mHead != NULL) {
+            mHead->vfunc_04();
         }
     }
 }
 
 void UpdateAllItems(MapItemList *list) {
     Unk02003260A *item;
-    for (item = list->mUnk_0000; item != NULL; item = item->mNextCharacter) {
+    for (item = list->mHead; item != NULL; item = item->mNextCharacter) {
         item->vfunc_ac();
     }
-    for (item = list->mUnk_0000; item != NULL; item = item->mNextCharacter) {
+    for (item = list->mHead; item != NULL; item = item->mNextCharacter) {
         item->vfunc_108();
     }
 }
@@ -523,31 +523,31 @@ void UpdateAllItems(MapItemList *list) {
 void func_020afacc(MapItemList *list) {
     Unk02003260A *item;
     UpdateItemFlash(list);
-    for (item = list->mUnk_0000; item != NULL; item = item->mNextCharacter) {
+    for (item = list->mHead; item != NULL; item = item->mNextCharacter) {
         item->vfunc_114();
     }
 }
 
 void DrawAllItems(MapItemList *list) {
     Unk02003260A *item;
-    for (item = list->mUnk_0000; item != NULL; item = item->mNextCharacter) {
+    for (item = list->mHead; item != NULL; item = item->mNextCharacter) {
         item->vfunc_118();
     }
 }
 
 // Turns the item flash on for 3 frames after every 301 frames off.
 void UpdateItemFlash(MapItemList *list) {
-    if (list->mUnk_0008 > 0) {
-        list->mUnk_0008--;
+    if (list->mFlashTimer > 0) {
+        list->mFlashTimer--;
         return;
     }
-    if (list->mUnk_0006 != 0) {
-        list->mUnk_0006 = 0;
-        list->mUnk_0008 = 0x12c;
+    if (list->mFlashBlend != 0) {
+        list->mFlashBlend = 0;
+        list->mFlashTimer = 0x12c;
         return;
     }
-    list->mUnk_0006 = 31;
-    list->mUnk_0008 = 2;
+    list->mFlashBlend = 31;
+    list->mFlashTimer = 2;
 }
 
 ObjDescEntry **Item::GetObjDescs() {

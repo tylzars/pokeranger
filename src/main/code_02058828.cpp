@@ -39,7 +39,7 @@ MapSpawnMgr *ConstructMapSpawnMgr(MapSpawnMgr *mgr, Map *map, MapObjectSpawnList
     s32 charSlotIndex;
     BOOL usesPlayerSpawns;
     mgr->mMissionProgress = 0;
-    InitGeneConditions(&mgr->mUnk_08);
+    InitGeneConditions(&mgr->mGeneConditions);
     mgr->mObjectSpawns = NULL;
     mgr->mObjectSlots = NULL;
     mgr->mObjectSpawnCount = 0;
@@ -54,7 +54,7 @@ MapSpawnMgr *ConstructMapSpawnMgr(MapSpawnMgr *mgr, Map *map, MapObjectSpawnList
         mgr->mObjectSpawns = objectSpawns->mEntries;
         mgr->mObjectSpawnCount = objectSpawns->mCount;
     }
-    mgr->mUnk_25c = mgr->mObjectSpawnCount;
+    mgr->mUsedObjectSlotCount = mgr->mObjectSpawnCount;
     mgr->mObjectSlotCount = mgr->mObjectSpawnCount + 32;
     if (map != NULL && map->mMapId == 29) {
         Unk020f18b4 *missionData = gMissionData;
@@ -75,13 +75,13 @@ MapSpawnMgr *ConstructMapSpawnMgr(MapSpawnMgr *mgr, Map *map, MapObjectSpawnList
         }
     }
     if (saved != NULL && saved->mIsMapStateWritten != 0) {
-        mgr->mUnk_00 = saved->mRandomValue;
+        mgr->mGeneListSeed = saved->mRandomValue;
     } else {
-        mgr->mUnk_00 = gMapMgr->mRandom.mValue;
+        mgr->mGeneListSeed = gMapMgr->mRandom.mValue;
     }
     {
         GeneList *geneList = gGeneList;
-        geneList->mRandom.mValue = mgr->mUnk_00;
+        geneList->mRandom.mValue = mgr->mGeneListSeed;
         geneList->mRandom.mSeed = geneList->mRandom.mValue;
     }
     if (mgr->mObjectSlotCount != 0) {
@@ -174,7 +174,7 @@ MapSpawnMgr *DestructMapSpawnMgr(MapSpawnMgr *mgr) {
     if (mgr->mCharacterSlots != NULL) {
         __cxa_vec_delete(mgr->mCharacterSlots, 36, 8, (void (*)(void *)) DestructSpawnSlot);
     }
-    NopGeneConditions(&mgr->mUnk_08);
+    NopGeneConditions(&mgr->mGeneConditions);
     return mgr;
 }
 
@@ -280,7 +280,7 @@ void SaveMapCharacters(MapSpawnMgr *mgr, Unk020519ccB *saved, Map *map) {
     Unk02003260A *character;
     Unk02003260A *noObject = NULL;
     Unk02003260A *noCharacter = NULL;
-    saved->mRandomValue = mgr->mUnk_00;
+    saved->mRandomValue = mgr->mGeneListSeed;
     for (j = 0; j < mgr->mObjectSpawnCount; j++) {
         MapSpawnSlot *slot = &mgr->mObjectSlots[j];
         if (slot->mEnabled != 0) {
@@ -291,7 +291,7 @@ void SaveMapCharacters(MapSpawnMgr *mgr, Unk020519ccB *saved, Map *map) {
             }
         }
     }
-    for (k = mgr->mObjectSpawnCount; k < mgr->mUnk_25c; k++) {
+    for (k = mgr->mObjectSpawnCount; k < mgr->mUsedObjectSlotCount; k++) {
         MapSpawnSlot *slot = &mgr->mObjectSlots[k];
         if (slot->mEnabled != 0) {
             CharacterHandle *handle = &slot->mCharacter;
@@ -342,7 +342,7 @@ void SaveMapCharacters(MapSpawnMgr *mgr, Unk020519ccB *saved, Map *map) {
             }
         }
     }
-    for (character = map->mItemList.mUnk_0000; character != NULL; character = character->mNextCharacter) {
+    for (character = map->mItemList.mHead; character != NULL; character = character->mNextCharacter) {
         if (character->GetSpawnId() == -1 && character->GetCharacterKind() == 6) {
             if (TrySaveCharacter(mgr, saved, count, NULL, character) != 0) {
                 count++;
@@ -519,7 +519,7 @@ void RestoreMapCharacters(MapSpawnMgr *mgr, Unk020519ccB *saved, Map *map) {
 }
 
 void AdvanceSpawnGeneConditions(MapSpawnMgr *mgr, Map *map) {
-    AdvanceGeneConditions(&mgr->mUnk_08, map);
+    AdvanceGeneConditions(&mgr->mGeneConditions, map);
 }
 
 void UpdateSpawnSlots(MapSpawnMgr *mgr, Map *map, s32 ignoreScreen) {
@@ -564,10 +564,10 @@ BOOL IsYakumonoSpawn(MapSpawnMgr *mgr, s32 spawnId) {
 }
 
 s32 TakeObjectSpawnSlot(MapSpawnMgr *mgr) {
-    u32 slotIndex = mgr->mUnk_25c;
+    u32 slotIndex = mgr->mUsedObjectSlotCount;
     if (slotIndex < mgr->mObjectSlotCount) {
         mgr->mObjectSlots[slotIndex].mEnabled = 1;
-        mgr->mUnk_25c++;
+        mgr->mUsedObjectSlotCount++;
         return slotIndex;
     }
     return -1;
@@ -575,8 +575,8 @@ s32 TakeObjectSpawnSlot(MapSpawnMgr *mgr) {
 
 s32 EnableObjectSpawnSlot(MapSpawnMgr *mgr, u32 slotIndex) {
     if (slotIndex < mgr->mObjectSlotCount) {
-        if (mgr->mUnk_25c <= slotIndex) {
-            mgr->mUnk_25c = slotIndex + 1;
+        if (mgr->mUsedObjectSlotCount <= slotIndex) {
+            mgr->mUsedObjectSlotCount = slotIndex + 1;
         }
         mgr->mObjectSlots[slotIndex].mEnabled = 1;
         return slotIndex;
@@ -588,7 +588,7 @@ s32 FindSpawnId(MapSpawnMgr *mgr, Unk02003260A *character) {
     u32 i;
     s32 j;
     Unk02003260A *noCharacter = NULL;
-    for (i = 0; i < mgr->mUnk_25c; i++) {
+    for (i = 0; i < mgr->mUsedObjectSlotCount; i++) {
         MapSpawnSlot *objectSlot = &mgr->mObjectSlots[i];
         Unk02003260A *held =
             IsCharacterHandleValid(&objectSlot->mCharacter) != 0 ? objectSlot->mCharacter.mCharacter : noCharacter;
@@ -771,7 +771,7 @@ void SetSpawnCaptured(MapSpawnMgr *mgr, Unk02003260A *character, s32 spawnId) {
             }
         }
     }
-    AddGeneConditionHits(&mgr->mUnk_08, character, geneRow);
+    AddGeneConditionHits(&mgr->mGeneConditions, character, geneRow);
 }
 
 u8 func_020589d4(MapSpawnMgr *mgr, s32 spawnId) {

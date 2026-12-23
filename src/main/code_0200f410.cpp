@@ -282,7 +282,7 @@ void UnkStruct_02007bc4::SetupBodyRadius() {
 
 void UnkStruct_02007bc4::SetupProbeRadius() {
     s32 radius = mUnk_550->mUnk_0f[1] << 9;
-    mProbe.mUnk_04 = radius;
+    mProbe.mUnroundedRadius = radius;
     mProbe.mRadius = AdjustProbeRadius(&mProbe, radius);
 }
 
@@ -301,7 +301,7 @@ void UnkStruct_02007bc4::SetupMoveParams() {
         mRunSpeedMax = (mPlayerParams->mDodoRunSpeedMax << 9) / 0x3c;
         mProbe.mCollisionMask.mTerrain = 4;
         radius = mPlayerParams->mDodoProbeRadius << 9;
-        mProbe.mUnk_04 = radius;
+        mProbe.mUnroundedRadius = radius;
         mProbe.mRadius = AdjustProbeRadius(&mProbe, radius);
         mUnk_3e8 = mPlayerParams->mDodoBodyRadius << 9;
     } else if (rideKind == 2) {
@@ -315,7 +315,7 @@ void UnkStruct_02007bc4::SetupMoveParams() {
         mRunSpeedMax = (mPlayerParams->mDodorioRunSpeedMax << 9) / 0x3c;
         mProbe.mCollisionMask.mTerrain = 4;
         radius = mPlayerParams->mDodorioProbeRadius << 9;
-        mProbe.mUnk_04 = radius;
+        mProbe.mUnroundedRadius = radius;
         mProbe.mRadius = AdjustProbeRadius(&mProbe, radius);
         mUnk_3e8 = mPlayerParams->mDodorioBodyRadius << 9;
     } else if (rideKind == 3) {
@@ -329,7 +329,7 @@ void UnkStruct_02007bc4::SetupMoveParams() {
         mRunSpeedMax = (mPlayerParams->mLaplaceRunSpeedMax << 9) / 0x3c;
         mProbe.mCollisionMask.mTerrain = -21;
         radius = mPlayerParams->mLaplaceProbeRadius << 9;
-        mProbe.mUnk_04 = radius;
+        mProbe.mUnroundedRadius = radius;
         mProbe.mRadius = AdjustProbeRadius(&mProbe, radius);
         mUnk_3e8 = mPlayerParams->mLaplaceBodyRadius << 9;
     } else if (rideKind == 4) {
@@ -343,7 +343,7 @@ void UnkStruct_02007bc4::SetupMoveParams() {
         mRunSpeedMax = (mPlayerParams->mRide4RunSpeedMax << 9) / 0x3c;
         mProbe.mCollisionMask.mTerrain = 4;
         radius = mPlayerParams->mRide4ProbeRadius << 9;
-        mProbe.mUnk_04 = radius;
+        mProbe.mUnroundedRadius = radius;
         mProbe.mRadius = AdjustProbeRadius(&mProbe, radius);
         mUnk_3e8 = mPlayerParams->mRide4BodyRadius << 9;
     } else {
@@ -952,8 +952,8 @@ BOOL UnkStruct_02007bc4::SetupFallPastCells() {
         return FALSE;
     }
     s = mProbe;
-    s.mUnk_04 = s.mUnk_04 + 0x400;
-    s.mRadius = AdjustProbeRadius(&s, s.mUnk_04);
+    s.mUnroundedRadius = s.mUnroundedRadius + 0x400;
+    s.mRadius = AdjustProbeRadius(&s, s.mUnroundedRadius);
     s.mCollisionMask.mCollision = 246;
     for (j = 0; j < 20; j++) {
         if (IsProbeAreaFree(&s, &q) != 0) {

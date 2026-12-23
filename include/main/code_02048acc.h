@@ -87,7 +87,7 @@ struct EffectSoundQueue {
     EffectSoundQueue();
     ~EffectSoundQueue();
 
-    /* 0x00 */ EffectSoundRequest mUnk_00[3];
+    /* 0x00 */ EffectSoundRequest mRequests[3];
 };
 
 struct EffectSequenceMgr : public EffectSequencePool {
@@ -95,18 +95,18 @@ struct EffectSequenceMgr : public EffectSequencePool {
     ~EffectSequenceMgr();
 };
 
-struct Unk02048accO {
-    /* 00 */ Condition mUnk_00[2];
+struct MapFgmConditions {
+    /* 00 */ Condition mConditions[2];
 };
 
-struct Unk02048accN {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u16 mUnk_0e;
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u16 mUnk_12;
-    /* 14 */ Unk02048accO mUnk_14;
+struct MapEnvEntry {
+    /* 00 */ s32 mMapId;
+    /* 04 */ u16 mX;
+    /* 06 */ u16 mZ;
+    /* 08 */ s32 mFgmId;
+    /* 0c */ u16 mNearExtent;
+    /* 0e */ u16 mFarExtent;
+    /* 10 */ u16 mNearVolume;
+    /* 12 */ u16 mFarVolume;
+    /* 14 */ MapFgmConditions mConditions;
 };

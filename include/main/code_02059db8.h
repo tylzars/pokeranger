@@ -131,14 +131,14 @@ struct MapObjectSpawnList {
 };
 
 struct MapSpawnMgr {
-    /* 00 */ s32 mUnk_00;
+    /* 00 */ s32 mGeneListSeed;
     /* 04 */ u16 mMissionProgress;
     /* 06 */ u8 pad_06[0x2];
-    /* 08 */ GeneConditions mUnk_08;
+    /* 08 */ GeneConditions mGeneConditions;
     /* 250 */ MapObjectSpawn *mObjectSpawns;
     /* 254 */ MapSpawnSlot *mObjectSlots;
     /* 258 */ u32 mObjectSpawnCount;
-    /* 25c */ u32 mUnk_25c;
+    /* 25c */ u32 mUsedObjectSlotCount;
     /* 260 */ u32 mObjectSlotCount;
     /* 264 */ MapSpawnSlot *mCharacterSlots;
     /* 268 */ u16 mCharacterSlotCount;

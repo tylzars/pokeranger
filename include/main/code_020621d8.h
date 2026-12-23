@@ -49,13 +49,13 @@ void EmptyHpPoint(InfoHpGaugePointObj *point, int dropping, int gradual);
 #define HP_POINT_DROP_EMPTIED 5
 // The same bytes as InfoHpGauge, with each digit object named.
 struct Unk02063534C {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u16 mUnk_04;
+    /* 00 */ s32 mData;
+    /* 04 */ u16 mSize;
 };
 
 struct Unk02063534B {
     /* 00 */ u8 pad_00[0xc];
-    /* 0c */ Unk02063534C *mUnk_0c;
+    /* 0c */ Unk02063534C *mPalette;
 };
 
 void LoadHpGaugeFiles(InfoHpGauge *gauge);

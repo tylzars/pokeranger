@@ -8,7 +8,7 @@
 #define LINE_SCROLL_TYPE_SPLIT 2
 typedef struct LineScrollLayer {
     /* 00 */ s32 mKind;
-    /* 04 */ s32 mUnk_04;
+    /* 04 */ s32 mState;
     /* 08 */ BOOL mAffine;
     /* 0c */ s32 mOffset;
     /* 10 */ s32 mAmplitude;

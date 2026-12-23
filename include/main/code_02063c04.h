@@ -15,8 +15,8 @@ struct TelopRow {
     // Effect sound at the row's start; 0 (none) in every row of the table
     /* 08 */ s32 mStartFgmId;
     /* 0c */ s32 mShownFgmId;
-    /* 10 */ s8 mUnk_10;
-    /* 11 */ s8 mUnk_11;
+    /* 10 */ s8 mAnimId;
+    /* 11 */ s8 mSecondAnimId;
     /* 12 */ u16 mShowFrameCount;
     /* 14 */ u8 mShrinksIn;
     /* 15 */ s8 mPositionY;

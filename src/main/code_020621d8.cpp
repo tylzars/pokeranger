@@ -211,7 +211,7 @@ void LoadHpGaugeFiles(InfoHpGauge *gauge) {
     DC_FlushRange(gauge->mPointFile, GetFileDataSize(&file));
     LoadDataFileData(&dataFile, gauge->mPointFile, GetFileDataSize(&file));
     gauge->mPointDesc = (Unk02063534B *) GetDataFileEntry(&dataFile, 0);
-    gauge->mPointDesc->mUnk_0c->mUnk_04 = 0x60;
+    gauge->mPointDesc->mPalette->mSize = 0x60;
     OpenCompressibleFile(&file, "menu/boost.dat");
     gauge->mBoostFile = AllocBlock(((GetFileDataSize(&file) >> 2) + 1) << 2);
     ReadFileData(&file, gauge->mBoostFile, 0);
@@ -872,24 +872,24 @@ void UpdateHpGaugeColors(InfoHpGauge *view, s32 hitPoints, s32 copy) {
         level = GetHpGaugeLevel(view, 0);
     }
     if (level == HP_LEVEL_FIRST_BAR) {
-        paletteBase = view->mPointDesc->mUnk_0c->mUnk_00;
+        paletteBase = view->mPointDesc->mPalette->mData;
         colorSource = paletteBase + 2;
         secondSource = paletteBase + 18;
     } else if (level == 3) {
-        paletteBase = view->mPointDesc->mUnk_0c->mUnk_00;
+        paletteBase = view->mPointDesc->mPalette->mData;
         colorSource = paletteBase + 194;
         secondSource = paletteBase + 2;
     } else if (level >= 4) {
         barOffset = (level - 4) * 64;
-        paletteBase = view->mPointDesc->mUnk_0c->mUnk_00;
+        paletteBase = view->mPointDesc->mPalette->mData;
         colorSource = paletteBase + 0x102 + barOffset;
         secondSource = paletteBase + 194 + barOffset;
     } else if (level == HP_LEVEL_LOW) {
-        paletteBase = view->mPointDesc->mUnk_0c->mUnk_00;
+        paletteBase = view->mPointDesc->mPalette->mData;
         colorSource = paletteBase + 50;
         secondSource = paletteBase + 18;
     } else {
-        paletteBase = view->mPointDesc->mUnk_0c->mUnk_00;
+        paletteBase = view->mPointDesc->mPalette->mData;
         colorSource = paletteBase + 34;
         secondSource = paletteBase + 18;
     }
@@ -898,9 +898,9 @@ void UpdateHpGaugeColors(InfoHpGauge *view, s32 hitPoints, s32 copy) {
                            14);
         QueueCallThreeArgs(gCallQueue, 55, secondSource, view->mPointObjs[0]->mPaletteVram->mEntry->mBlock->mStart + 18,
                            14);
-        QueueCallThreeArgs(gCallQueue, 55, view->mPointDesc->mUnk_0c->mUnk_00 + 162,
+        QueueCallThreeArgs(gCallQueue, 55, view->mPointDesc->mPalette->mData + 162,
                            view->mPointObjs[0]->mPaletteVram->mEntry->mBlock->mStart + 34, 14);
-        QueueCallThreeArgs(gCallQueue, 55, view->mPointDesc->mUnk_0c->mUnk_00 + 242,
+        QueueCallThreeArgs(gCallQueue, 55, view->mPointDesc->mPalette->mData + 242,
                            view->mPointObjs[0]->mPaletteVram->mEntry->mBlock->mStart + 66, 14);
     }
     if (view->mDropping != FALSE) {
@@ -974,7 +974,7 @@ void RefreshHpGaugePartner(InfoHpGauge *view, u16 filledCount) {
     Unk02062280A restDest;
     Unk02062280A restSource;
     s32 filledColors = view->mPartnerGaugeFraction / 10 + 1;
-    s32 boostPalette = view->mBoostDesc->mUnk_0c->mUnk_00;
+    s32 boostPalette = view->mBoostDesc->mPalette->mData;
     destPalette = (Unk02062280A) view->mPartnerGaugeObjs[0]->mPaletteVram->mEntry->mBlock->mStart;
     s32 i = view->mPartnerGaugeMax - 1;
     filledSize = (Unk02062280A) (filledColors * 2);

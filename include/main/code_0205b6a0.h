@@ -105,7 +105,7 @@ struct MapFgmPointParams {
     /* 0a */ u16 mFarExtent;
     /* 0c */ u16 mNearVolume;
     /* 0e */ u16 mFarVolume;
-    /* 10 */ Unk02048accO mConditions;
+    /* 10 */ MapFgmConditions mConditions;
 };
 
 // Effect sounds placed on the map; volume follows the distance to the listener.
@@ -140,7 +140,7 @@ public:
     /* 80 */ s32 mTriggeredSpawnId;
     /* 84 */ u8 mSensorsDisabled;
     /* 85 */ u8 pad_85[0x3];
-    /* 88 */ Unk0205dbd4B mSensors[4];
+    /* 88 */ MapSpecialTimedState mSensors[4];
 };
 
 struct SeaTidePoint {
@@ -203,7 +203,7 @@ public:
     /* 80 */ s32 mEntryCount;
     /* 84 */ const DragonFireEntry *mEntries;
     /* 88 */ CharacterHandle *mEntryHandles;
-    /* 8c */ Unk0205dbd4B mFires[9];
+    /* 8c */ MapSpecialTimedState mFires[9];
 };
 
 class MapSpecialDragonWind : public MapSpecial {

@@ -241,7 +241,7 @@ Map *CreateMissionMap(MissionState *state) {
             if (point != 0) {
                 Vec3 startPosition = GetMapRecordPosition(map, point);
                 party = &gGameData->mParties[player];
-                SetPartyPosition(party, &startPosition, DirectionToAngle(point->mUnk_0a));
+                SetPartyPosition(party, &startPosition, DirectionToAngle(point->mDirection));
             } else {
                 Vec3 fallbackPosition = FindStartPosition(map);
                 SetPartyPosition(&gGameData->mParties[player], &fallbackPosition, zero.y);

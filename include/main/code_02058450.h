@@ -29,7 +29,7 @@ struct MapCollHeader {
     /* 04 */ u32 mWidth;
     /* 08 */ u32 mHeight;
     /* 0c */ MapCellAttr *mAttrs;
-    /* 10 */ MapCollEntry *mUnk_10;
+    /* 10 */ MapCollEntry *mCollEntries;
     /* 14 */ MapRecord *mRecords;
     /* 18 */ s32 mRecordCount;
 };
@@ -48,7 +48,7 @@ public:
     MapColl(s32 a);
 
     /* 00 */ u8 mDisabled;
-    /* 04 */ s32 mUnk_04;
+    /* 04 */ s32 mUnroundedRadius;
     /* 08 */ s32 mRadius;
     /* 0c */ MapCellAttr mCollisionMask;
     /* 14 */ u8 mHit;

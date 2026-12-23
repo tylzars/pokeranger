@@ -289,9 +289,9 @@ void Telop::StartEx(s32 rowId, s32 variant) {
         mPosition.z = position.z;
         mPosition.y += 0x100;
         SetBillboardPosition(&mBillboard, &mPosition);
-        SetAnim(&mBillboard.mAnim, mBillboard.mData, gTelopTable[rowId].mUnk_10);
+        SetAnim(&mBillboard.mAnim, mBillboard.mData, gTelopTable[rowId].mAnimId);
         AdvanceBillboardAnim(&mBillboard);
-        s32 secondIndex = gTelopTable[rowId].mUnk_11;
+        s32 secondIndex = gTelopTable[rowId].mSecondAnimId;
         if (secondIndex != -1) {
             SetBillboardDataAndRestart(&mSecondBillboard, objDesc);
             SetBillboardPosition(&mSecondBillboard, &mPosition);
