@@ -106,7 +106,7 @@ s32 UnkStruct_020346f0::AdvanceMove(Vec3 *move, s32 speed) {
             mUnk_6e0 = 3;
         }
         s32 i = GetFacing();
-        if (i != func_02044854(h)) {
+        if (i != GetPokemonHeadingQuadrant(h)) {
             if (mUnk_6e0 != 0) {
                 mUnk_6e0 = mUnk_6e0 - 1;
             }

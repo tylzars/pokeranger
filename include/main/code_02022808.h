@@ -191,8 +191,8 @@ struct CaptureLine {
     /* 0x4c9c */ s32 mUnk_4c9c;
     /* 0x4ca0 */ Unk02022808O mUnk_4ca0;
     /* 0x4cac */ Unk02022808O mUnk_4cac;
-    /* 0x4cb8 */ Unk02026ff0B mUnk_4cb8[10];
-    /* 0x4d30 */ Unk02026ff0B mUnk_4d30[10];
+    /* 0x4cb8 */ LineCharacter mUnk_4cb8[10];
+    /* 0x4d30 */ LineCharacter mUnk_4d30[10];
     /* 0x4da8 */ u8 mUnk_4da8;
     /* 0x4da9 */ u8 pad_4da9[3];
     /* 0x4dac */ s32 mUnk_4dac;

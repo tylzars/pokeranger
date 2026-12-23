@@ -283,7 +283,7 @@ void UnkStruct_020346f0::UpdateAirRestState(Vec3 *move) {
                         if (mUnk_61e > 20) {
                             if (MapRandomBelow(20) == 0) {
                                 mUnk_61e = 0;
-                                mTurnHeading = func_02044aa0(0x3244);
+                                mTurnHeading = MapRandomSigned(0x3244);
                             }
                         }
                     }

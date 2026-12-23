@@ -179,8 +179,8 @@ void UnkStruct_020346f0::UpdateFollowLeaderState(Vec3 *velocity) {
                 if (mStateTimer == 0) {
                     mStateTimer = 120;
                     Vec3 point = *GetCharacterHandlePosition((Unk02003260G *) &mOtherObject);
-                    point.x += func_02044aa0(spacing);
-                    point.z += func_02044aa0(spacing);
+                    point.x += MapRandomSigned(spacing);
+                    point.z += MapRandomSigned(spacing);
                     mTargetX = point.x;
                     mTargetY = point.y;
                     mTargetZ = point.z;
@@ -201,8 +201,8 @@ void UnkStruct_020346f0::UpdateFollowLeaderState(Vec3 *velocity) {
                 Vec3 point2 = *GetCharacterHandlePosition((Unk02003260G *) &mOtherObject);
                 position = vfunc_76();
                 if (ComputeLength2D(position->x - point2.x, vfunc_76()->z - point2.z) > spacing) {
-                    point2.x += func_02044aa0(spacing);
-                    point2.z += func_02044aa0(spacing);
+                    point2.x += MapRandomSigned(spacing);
+                    point2.z += MapRandomSigned(spacing);
                     mTargetX = point2.x;
                     mTargetY = point2.y;
                     mTargetZ = point2.z;

@@ -55,7 +55,7 @@ int func_02040868(UnkStruct_020346f0 *a, Vec3 *b, s32 *c, s32 *d) {
     Vec3 v1;
     Vec3 v2;
     s32 m = a->mUnk_675;
-    if (func_02044948(&v1) != 0) {
+    if (GetLineTailMapPos(&v1) != 0) {
         v1.z = v1.z + a->mTargetHeight;
         o1 = a->vfunc_76();
         d1 = ComputeLength2D(o1->x - v1.x, a->vfunc_76()->z - v1.z);
@@ -67,7 +67,7 @@ int func_02040868(UnkStruct_020346f0 *a, Vec3 *b, s32 *c, s32 *d) {
             }
         }
     }
-    if (func_020449f4(&v2) != 0) {
+    if (GetLineHeadMapPos(&v2) != 0) {
         v2.z = v2.z + a->mTargetHeight;
         o2 = a->vfunc_76();
         d2 = ComputeLength2D(o2->x - v2.x, a->vfunc_76()->z - v2.z);
@@ -154,8 +154,8 @@ Vec3 func_02040720(UnkStruct_020346f0 *a) {
         s32 h = g >> 3;
         s32 z = t.z;
         do {
-            r.x = t.x + (func_02044aa0(h) << 3);
-            r.z = z + (func_02044aa0(h) << 3);
+            r.x = t.x + (MapRandomSigned(h) << 3);
+            r.z = z + (MapRandomSigned(h) << 3);
         } while (a->IsBlockedPosition(&r) != 0);
     } else if (a->mKind == 1) {
         r.x = a->mFollowPoint.x;
@@ -277,8 +277,8 @@ void func_02040518(UnkStruct_020346f0 *a) {
                     v.x = g->x;
                     v.y = g->y;
                     v.z = g->z;
-                    v.x = v.x + (func_02044aa0(v6 >> 3) << 8);
-                    v.z = v.z + (func_02044aa0(v6 >> 3) << 8);
+                    v.x = v.x + (MapRandomSigned(v6 >> 3) << 8);
+                    v.z = v.z + (MapRandomSigned(v6 >> 3) << 8);
                     break;
                 }
             }

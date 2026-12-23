@@ -35,7 +35,7 @@ void UnkStruct_020346f0::SpawnRecordEffect(Unk0206a318C *handle, int value, Vec3
                 if (value == 2) {
                     value = 3;
                 }
-                mHeading = func_02044844(value);
+                mHeading = GetFacingHeading(value);
                 FaceHeading();
                 value = GetFacing();
                 break;
@@ -49,7 +49,7 @@ void UnkStruct_020346f0::SpawnRecordEffect(Unk0206a318C *handle, int value, Vec3
             value = 3;
         }
     }
-    heading = WrapRadians(func_02044844(value));
+    heading = WrapRadians(GetFacingHeading(value));
     if (value == 0 || value == 2) {
         mEffectHeading = heading - 0x429;
     } else {

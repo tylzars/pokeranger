@@ -58,86 +58,86 @@ s32 Pokemon::func_02003e88(s32 a) {
     return 0;
 }
 
-void Pokemon::func_v2(CollCommon *a) {
-    Vec3 v;
-    Vec3 u;
-    Vec3 w;
-    switch (a->mKindBits) {
+void Pokemon::func_v2(CollCommon *other) {
+    Vec3 push;
+    Vec3 difference;
+    Vec3 position;
+    switch (other->mKindBits) {
         case 1:
         case 16:
         case 32:
         case 64:
-            v = *a->vfunc_4();
-            w = *vfunc_4();
-            u = *SubtractFromVec(&w, &v);
-            CopyVec(&v, &u);
-            if (IsZeroVec(&v) == 0) {
-                NormalizeVec(&v);
-                ScaleVec(&v, 0x800);
-                mUnk_370 = v.x;
-                mUnk_374 = v.y;
-                mUnk_378 = v.z;
+            push = *other->vfunc_4();
+            position = *vfunc_4();
+            difference = *SubtractFromVec(&position, &push);
+            CopyVec(&push, &difference);
+            if (IsZeroVec(&push) == 0) {
+                NormalizeVec(&push);
+                ScaleVec(&push, 0x800);
+                mUnk_370 = push.x;
+                mUnk_374 = push.y;
+                mUnk_378 = push.z;
             }
             break;
     }
 }
 
-s32 func_0202dfa0(UnkStruct_020346f0 *a) {
-    s32 n;
-    HitArea *p;
-    s32 f;
-    UnkStruct_020346f0 *z;
-    s32 y;
-    u8 b;
-    if ((a->mUnk_2bf & 1) == 0) {
+s32 CollidePokemonWithHitAreas(UnkStruct_020346f0 *pokemon) {
+    s32 count;
+    HitArea *area;
+    s32 isOwner;
+    UnkStruct_020346f0 *noOwner;
+    s32 notOwner;
+    u8 targetMask;
+    if ((pokemon->mUnk_2bf & 1) == 0) {
         return 0;
     }
-    if (a->mUnk_639 != 0) {
+    if (pokemon->mUnk_639 != 0) {
         return 0;
     }
-    if (a->mKind == 3) {
+    if (pokemon->mKind == 3) {
         return 0;
     }
-    n = 0;
-    z = 0;
-    y = 0;
-    if (&data_020f44bc->mUnk_6f2c->mUnk_798 != 0) {
-        for (p = data_020f44bc->mUnk_6f2c->mUnk_798.mHead; p != 0; p = GetNextHitArea(p)) {
-            if ((p->mFlags & 1) != 0) {
-                f = (((IsCharacterHandleValid(&p->mOwner) != 0) ? ((UnkStruct_020346f0 *) p->mOwner.mUnk_00) : (z)) ==
-                     a)
-                        ? (1)
-                        : (y);
-                b = p->mTargetMask;
-                if (f != 0 && (b & 2) != 0 || f == 0 && (b & 4) != 0) {
-                    RefreshCollisionShape((CollCommon *) ((u32 *) ((u8 *) a + 0x2b8)));
-                    n++;
-                    if (DoShapesOverlap(p, (u8 *) a + 0x2c0) != 0) {
-                        CallOwnerOnHit(p, (UnkStruct_02007bc4 *) a);
-                        a->vfunc_83(p);
+    count = 0;
+    noOwner = NULL;
+    notOwner = 0;
+    if (&data_020f44bc->mUnk_6f2c->mUnk_798 != NULL) {
+        for (area = data_020f44bc->mUnk_6f2c->mUnk_798.mHead; area != NULL; area = GetNextHitArea(area)) {
+            if ((area->mFlags & 1) != 0) {
+                isOwner = (((IsCharacterHandleValid(&area->mOwner) != 0) ? ((UnkStruct_020346f0 *) area->mOwner.mUnk_00)
+                                                                         : (noOwner)) == pokemon)
+                              ? (1)
+                              : (notOwner);
+                targetMask = area->mTargetMask;
+                if (isOwner != 0 && (targetMask & 2) != 0 || isOwner == 0 && (targetMask & 4) != 0) {
+                    RefreshCollisionShape((CollCommon *) ((u32 *) ((u8 *) pokemon + 0x2b8)));
+                    count++;
+                    if (DoShapesOverlap(area, (u8 *) pokemon + 0x2c0) != 0) {
+                        CallOwnerOnHit(area, (UnkStruct_02007bc4 *) pokemon);
+                        pokemon->vfunc_83(area);
                     }
                 }
             }
         }
     }
-    return n;
+    return count;
 }
 
-void func_0202df94(UnkStruct_020346f0 *a, HitArea *b) {
-    a->ApplyHit(b->mKindBits, (Unk020655e0 *) b);
+void ApplyPokemonHitArea(UnkStruct_020346f0 *pokemon, HitArea *area) {
+    pokemon->ApplyHit(area->mKindBits, (Unk020655e0 *) area);
 }
 
-void func_0202df28(UnkStruct_020346f0 *a, Unk020655e0 *b, UnkStruct_020346f0 *c) {
-    if (c->vfunc_2() == 1) {
-        if (GetHitEffectId(b) == 29) {
-            a->func_020426a4();
-            Vec3 *v = c->vfunc_76();
-            a->mTargetX = v->x;
-            a->mTargetY = v->y;
-            a->mTargetZ = v->z;
-            a->mTargetSet = 1;
-            a->mRunning = 1;
-            a->SetState(3);
+void RunTowardHitSource(UnkStruct_020346f0 *pokemon, Unk020655e0 *area, UnkStruct_020346f0 *source) {
+    if (source->vfunc_2() == 1) {
+        if (GetHitEffectId(area) == 29) {
+            pokemon->func_020426a4();
+            Vec3 *sourcePos = source->vfunc_76();
+            pokemon->mTargetX = sourcePos->x;
+            pokemon->mTargetY = sourcePos->y;
+            pokemon->mTargetZ = sourcePos->z;
+            pokemon->mTargetSet = 1;
+            pokemon->mRunning = 1;
+            pokemon->SetState(3);
         }
     }
 }

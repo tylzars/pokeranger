@@ -4,6 +4,6 @@
 
 #pragma thumb on
 
-s32 func_02044aa0(s32 a) {
-    return RandomSigned(&data_020f44bc->mUnk_04, a);
+s32 MapRandomSigned(s32 limit) {
+    return RandomSigned(&data_020f44bc->mUnk_04, limit);
 }

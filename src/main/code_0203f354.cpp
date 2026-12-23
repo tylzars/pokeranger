@@ -30,7 +30,7 @@ int UnkStruct_020346f0::TryStartActionState() {
     switch (vfunc_4()) {
         case 8:
             if (mUnk_63d != 0 || mState == 0x5c) {
-                func_0202cd68(this, 6);
+                SetPokemonSpecies(this, 6);
                 state = 0x5f;
             }
             break;
@@ -44,7 +44,7 @@ int UnkStruct_020346f0::TryStartActionState() {
             mUnk_6f3 = state;
             mUnk_6f0 = MapRandomBelow(0xb4) + 0xe10;
             mUnk_704 = (mUnk_706 = state);
-            func_0202cd68(this, 0x89);
+            SetPokemonSpecies(this, 0x89);
             state = 0x60;
             break;
         case 0x89:
@@ -52,7 +52,7 @@ int UnkStruct_020346f0::TryStartActionState() {
                 mUnk_6f3 = 0;
                 mUnk_6f0 = MapRandomBelow(300) + 0x2d0;
                 mUnk_704 = (mUnk_706 = 0);
-                func_0202cd68(this, 0x88);
+                SetPokemonSpecies(this, 0x88);
             }
             break;
         case 0xe4:
@@ -148,7 +148,7 @@ int UnkStruct_020346f0::TryStartActionState() {
         }
     }
     if (state == 0 && vfunc_4() == 0xce && mUnk_2f8->mUnk_374.mPulseKiriOn == 0) {
-        func_0202cd68(this, 0xcf);
+        SetPokemonSpecies(this, 0xcf);
         mUnk_6f0 = 0x30c;
         state = 0x2f;
     }

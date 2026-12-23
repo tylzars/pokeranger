@@ -18,7 +18,7 @@ void ReleaseEffectEmitter(Unk0206e77c *emitter) {
     } else if (IsPolygonEffectId(emitter->mEffectId) != 0) {
         PolygonEffect *polygon = func_02066ea4((PolygonEffect *) data_020f46b0, emitter->mPolygonEffectId);
         if (polygon != NULL) {
-            func_02067d10((Unk02068fa4 *) polygon);
+            RemovePolygonEffect((Unk02068fa4 *) polygon);
             if (emitter->mPlayingSoundId != 0) {
                 StopEffectSound(gEffectSoundQueue, emitter->mPlayingSoundId, 0);
             }

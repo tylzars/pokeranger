@@ -48,66 +48,66 @@
 #pragma thumb off
 
 template <class T> void HSN::ObjLink<T>::func_v9(ObjLink *b) {
-    if (data_020f3994 == 0) {
+    if (gFirstPokemonLink == 0) {
         return;
     }
-    if (data_020f3994 == this) {
-        data_020f3994 = b;
+    if (gFirstPokemonLink == this) {
+        gFirstPokemonLink = b;
     } else {
         mUnk_04->mUnk_08 = b;
         b->mUnk_04 = mUnk_04;
     }
     b->mUnk_08 = this;
     mUnk_04 = b;
-    data_020f3990++;
+    gPokemonLinkCount++;
 }
 
 template <class T> void HSN::ObjLink<T>::func_v8() {
     ObjLink *p;
-    if (mUnk_04 == 0) {
+    if (mUnk_04 == NULL) {
         p = mUnk_08;
-        data_020f3994 = p;
-        if (p != 0) {
-            p->mUnk_04 = 0;
+        gFirstPokemonLink = p;
+        if (p != NULL) {
+            p->mUnk_04 = NULL;
         }
     } else {
         mUnk_04->mUnk_08 = mUnk_08;
     }
-    if (mUnk_08 == 0) {
+    if (mUnk_08 == NULL) {
         p = mUnk_04;
-        data_020f3998 = p;
-        if (p != 0) {
-            p->mUnk_08 = 0;
+        gLastPokemonLink = p;
+        if (p != NULL) {
+            p->mUnk_08 = NULL;
         }
     } else {
         mUnk_08->mUnk_04 = mUnk_04;
     }
-    mUnk_04 = mUnk_08 = 0;
-    data_020f3990--;
+    mUnk_04 = mUnk_08 = NULL;
+    gPokemonLinkCount--;
 }
 
 template <class T> void HSN::ObjLink<T>::func_v7() {
-    if (data_020f3994 == 0) {
-        data_020f3994 = this;
-        data_020f3998 = this;
+    if (gFirstPokemonLink == 0) {
+        gFirstPokemonLink = this;
+        gLastPokemonLink = this;
     } else {
-        mUnk_04 = data_020f3998;
-        data_020f3998->mUnk_08 = this;
-        data_020f3998 = this;
+        mUnk_04 = gLastPokemonLink;
+        gLastPokemonLink->mUnk_08 = this;
+        gLastPokemonLink = this;
     }
-    data_020f3990++;
+    gPokemonLinkCount++;
 }
 
 template <class T> void HSN::ObjLink<T>::func_v6() {
-    if (data_020f3994 != 0) {
-        mUnk_08 = data_020f3994;
-        data_020f3994->mUnk_04 = this;
-        data_020f3994 = this;
+    if (gFirstPokemonLink != 0) {
+        mUnk_08 = gFirstPokemonLink;
+        gFirstPokemonLink->mUnk_04 = this;
+        gFirstPokemonLink = this;
     } else {
-        data_020f3994 = this;
-        data_020f3998 = this;
+        gFirstPokemonLink = this;
+        gLastPokemonLink = this;
     }
-    data_020f3990++;
+    gPokemonLinkCount++;
 }
 
 template <class T> T *HSN::ObjLink<T>::func_v4() {
@@ -119,411 +119,414 @@ template <class T> T *HSN::ObjLink<T>::func_v3() {
 }
 
 template <class T> s32 HSN::ObjLink<T>::func_v2() {
-    if (mUnk_04 != 0 || mUnk_08 != 0 || data_020f3994 == this) {
-        return 1;
+    if (mUnk_04 != NULL || mUnk_08 != NULL || gFirstPokemonLink == this) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 template <class T> inline HSN::ObjLink<T>::~ObjLink() {
     func_v8();
 }
 
-HSN::ObjLink<Pokemon> *data_020f3998;
-s32 data_020f3990;
-HSN::ObjLink<Pokemon> *data_020f3994;
+HSN::ObjLink<Pokemon> *gLastPokemonLink;
+s32 gPokemonLinkCount;
+HSN::ObjLink<Pokemon> *gFirstPokemonLink;
 
 #pragma thumb on
 
-static char data_020e6590[] = "runObjDesc";
-static char data_020e6584[] = "flyObjDesc";
-static char data_020e659c[] = "walkObjDesc";
-static char data_020e65a8[] = "hoverObjDesc";
-static char data_020e65b8[] = "standObjDesc";
-static char data_020e65c8[] = "attack1ObjDesc";
-static char data_020e65d8[] = "attack2ObjDesc";
-static char data_020e65e8[] = "abilityObjDesc";
-static char data_020e660c[] = "stand_flyObjDesc";
-static char data_020e65f8[] = "fly_standObjDesc";
-static char data_020e6620[] = "stand_walkObjDesc";
-static char data_020e6634[] = "walk_standObjDesc";
-static char data_020e6648[] = "stand_abilityObjDesc";
-static char data_020e6660[] = "ability_standObjDesc";
-static char data_020e6678[] = "stand_attack1ObjDesc";
-static char data_020e6690[] = "attack1_standObjDesc";
-static const Unk020054e0B data_020dd80c[16] = {
-    {0, data_020e65b8},  {1, data_020e659c},  {2, data_020e6590},  {3, data_020e65c8},
-    {4, data_020e65d8},  {5, data_020e65e8},  {6, data_020e6620},  {7, data_020e6634},
-    {8, data_020e6678},  {9, data_020e6690},  {10, data_020e6648}, {11, data_020e6660},
-    {12, data_020e65a8}, {13, data_020e6584}, {14, data_020e65f8}, {15, data_020e660c},
+static char gRunObjDescName[] = "runObjDesc";
+static char gFlyObjDescName[] = "flyObjDesc";
+static char gWalkObjDescName[] = "walkObjDesc";
+static char gHoverObjDescName[] = "hoverObjDesc";
+static char gPokemonStandObjDescName[] = "standObjDesc";
+static char gAttack1ObjDescName[] = "attack1ObjDesc";
+static char gAttack2ObjDescName[] = "attack2ObjDesc";
+static char gAbilityObjDescName[] = "abilityObjDesc";
+static char gStandFlyObjDescName[] = "stand_flyObjDesc";
+static char gFlyStandObjDescName[] = "fly_standObjDesc";
+static char gStandWalkObjDescName[] = "stand_walkObjDesc";
+static char gWalkStandObjDescName[] = "walk_standObjDesc";
+static char gStandAbilityObjDescName[] = "stand_abilityObjDesc";
+static char gAbilityStandObjDescName[] = "ability_standObjDesc";
+static char gStandAttack1ObjDescName[] = "stand_attack1ObjDesc";
+static char gAttack1StandObjDescName[] = "attack1_standObjDesc";
+static const Unk020054e0B gPokemonObjDescNames[16] = {
+    {0, gPokemonStandObjDescName}, {1, gWalkObjDescName},          {2, gRunObjDescName},
+    {3, gAttack1ObjDescName},      {4, gAttack2ObjDescName},       {5, gAbilityObjDescName},
+    {6, gStandWalkObjDescName},    {7, gWalkStandObjDescName},     {8, gStandAttack1ObjDescName},
+    {9, gAttack1StandObjDescName}, {10, gStandAbilityObjDescName}, {11, gAbilityStandObjDescName},
+    {12, gHoverObjDescName},       {13, gFlyObjDescName},          {14, gFlyStandObjDescName},
+    {15, gStandFlyObjDescName},
 };
 
-Pokemon::Pokemon(Unk02040018S *b, Unk02040018E *c)
-    : Character(c), mUnk_48c(0), mUnk_490(0), mUnk_494(0), mUnk_498(0), mUnk_4a8(0), mUnk_4b0(0), mUnk_4b4(0) {
-    UnkStruct_020346f0 *a = (UnkStruct_020346f0 *) this;
+Pokemon::Pokemon(Unk02040018S *spawn, Unk02040018E *map)
+    : Character(map), mUnk_48c(0), mUnk_490(0), mUnk_494(0), mUnk_498(0), mUnk_4a8(0), mUnk_4b0(0), mUnk_4b4(0) {
+    UnkStruct_020346f0 *self = (UnkStruct_020346f0 *) this;
     s32 i;
-    PokemonList *e;
-    s32 k;
-    InitShadow(&a->mUnk_520, 0);
-    a->mUnk_554.mUnk_00 = 0;
-    a->mUnk_554.mUnk_04 = 0;
-    a->mGroundEffect.mUnk_00 = 0;
-    a->mGroundEffect.mUnk_04 = 0;
-    a->mRecordEffect.mUnk_00 = 0;
-    a->mRecordEffect.mUnk_04 = 0;
-    a->mUnk_56c.mUnk_00 = 0;
-    a->mUnk_56c.mUnk_04 = 0;
-    Unk0206a318C *n = a->mUnk_574;
+    PokemonList *list;
+    s32 species;
+    InitShadow(&self->mUnk_520, 0);
+    self->mUnk_554.mUnk_00 = 0;
+    self->mUnk_554.mUnk_04 = 0;
+    self->mGroundEffect.mUnk_00 = 0;
+    self->mGroundEffect.mUnk_04 = 0;
+    self->mRecordEffect.mUnk_00 = 0;
+    self->mRecordEffect.mUnk_04 = 0;
+    self->mUnk_56c.mUnk_00 = 0;
+    self->mUnk_56c.mUnk_04 = 0;
+    Unk0206a318C *slot = self->mUnk_574;
     do {
-        n->mUnk_00 = 0;
-        n->mUnk_04 = 0;
-        n++;
-    } while (n != a->mUnk_574 + 15);
-    a->mUnk_5ec = 0;
-    a->mUnk_5f0 = 0;
-    a->mUnk_5f4 = 0;
-    a->mBaseFallAccel = -409;
-    a->mOtherObject = 0;
-    a->mUnk_610.mEffect = 0;
-    a->mUnk_610.mId = 0;
-    a->mState = 0;
-    a->mStep = 0;
-    a->mStateTimer = 0;
-    a->mUnk_61e = 0;
-    a->mUpdateFrames = 0;
-    a->mUnk_621 = 0;
-    a->mFacesPlayer = 0;
-    a->mUnk_623 = 0;
-    a->mUnk_624 = 0;
-    a->mUnk_625 = 0;
-    a->mUnk_626 = 0;
-    a->mUnk_627 = 0;
-    a->mUnk_628 = 0;
-    a->mFootstepsEnabled = 0;
-    a->mGrown = 0;
-    a->mUnk_62b = 0;
-    a->mUnk_62c = 0;
-    a->mUnk_62e = 0x1000;
-    a->mUnk_630 = 0;
-    a->mUnk_632 = 0;
-    a->mUnk_633 = 0;
-    a->mUnk_634 = 0;
-    a->mUnk_635 = 0;
-    a->mUnk_636 = 0;
-    a->mUnk_637 = 0;
-    a->mUnk_638 = 0;
-    a->mUnk_639 = 0;
-    a->mUnk_63a = 0;
-    a->mUnk_63c = 0;
-    a->mUnk_63d = 0;
-    a->mUnk_63e = 0;
-    a->mUnk_63f = 0;
-    a->mUnk_640 = 0;
-    a->mUnk_641 = 0;
-    a->mUnk_642 = 0;
-    a->mUnk_643 = 0;
-    a->mUnk_644 = 0;
-    a->mUnk_645 = 0;
-    a->mUnk_648.mUnk_00 = 0;
-    a->mUnk_650 = 0;
-    a->mUnk_651 = 0;
-    a->mRunning = 0;
-    a->mTargetSet = 0;
-    a->mTurnOnly = 0;
-    a->mNoticedPlayer = 0;
-    a->mUnk_656 = 0;
-    a->mUnk_657 = 0;
-    a->mSlowed = 0;
-    a->mUnk_659 = 0;
-    a->mUnk_65a = 0;
-    a->mLeadsGroup = 0;
-    a->mClaimed = 0;
-    a->mHidden = 0;
-    a->mUnk_65e = 0;
-    a->mUnk_65f = 0;
-    a->mUnk_660 = 0;
-    a->mFollowSettled = 0;
-    a->mUnk_662 = 0;
-    a->mUnk_663 = 0;
-    a->mUnk_664 = 0;
-    a->mUnk_665 = 0;
-    a->mUnk_666 = 0;
-    a->mUnk_667 = 0;
-    a->mUnk_668 = 0;
-    a->mUnk_669 = 0;
-    a->mUnk_66a = 0;
-    a->mIgnoresHomeArea = 0;
-    a->mUnk_66c = 0;
-    a->mLeaveRequested = 0;
-    a->mUnk_66e = 0;
-    a->mUnk_66f = 0;
-    a->mRepeatsEffect = 0;
-    a->mHoldRest = 0;
-    a->mUnk_672 = 3;
-    a->mUnk_673 = 0;
-    a->mSmoothTurnTimer = 0;
-    a->mUnk_675 = 0;
-    a->mUnk_676 = 0;
-    a->mUnk_677 = 0;
-    a->mRestOverrideState = 0;
-    a->mRepeatRemaining = 0;
-    a->mNoticeEffectTimer = 0;
-    a->mIdleActionTimer = 0;
-    a->mUnk_67e = 0;
-    a->mUnk_680 = 0;
-    a->mNoActionTimer = 0;
-    a->mUnk_684 = 0;
-    a->mTimeLimitTimer = 0;
-    a->mUnk_6a0 = 0;
-    a->mUnk_6b0.x = a->mUnk_6b0.y = a->mUnk_6b0.z = 0;
-    a->mHeading = 0;
-    a->mTurnHeading = 0;
-    a->mTargetHeight = 0;
-    a->mVelocityY = 0;
-    a->mFallAccel = 0;
-    a->mMoveStarting = 0;
-    a->mUnk_6d1 = 0;
-    a->mUnk_6d2 = 0;
-    a->mUnk_6d3 = 0;
-    a->mUnk_6d4 = 0;
-    a->mRetargetTimer = 0;
-    a->mUnk_6d8 = 0;
-    a->mMoveEffectFrames = 0;
-    a->mTargetHeading = 0;
-    a->mUnk_6e0 = 0;
-    a->mEffectHeading = 0;
-    a->mUnk_6f0 = 0;
-    a->mUnk_6f2 = 0;
-    a->mUnk_6f3 = 0;
-    a->mUnk_6f4 = 0;
-    a->mUnk_6f5 = 0;
-    a->mUnk_6f6 = 0;
-    a->mUnk_6f8 = 0;
-    a->mBobAngle = 0;
-    a->mBobHeight = 0;
-    a->mUnk_704 = 0;
-    a->mUnk_706 = 0;
-    a->mUnk_708 = 0;
-    a->mTargetCountExperienceBonus = 0;
-    a->mSurplusExperienceBonus = 0;
-    a->mUnk_718 = 0;
-    a->mUnk_71c = 0;
-    a->mUnk_720 = 0;
-    a->mUnk_724 = 0;
-    a->mUnk_728 = 0;
-    a->mUnk_72c = 0;
-    if (c != 0) {
-        e = c->vfunc_10();
-        if (a->mUnk_48c != 0) {
-            if (a->mUnk_494 != 0) {
-                a->mUnk_494->mUnk_490 = a->mUnk_490;
+        slot->mUnk_00 = 0;
+        slot->mUnk_04 = 0;
+        slot++;
+    } while (slot != self->mUnk_574 + 15);
+    self->mUnk_5ec = 0;
+    self->mUnk_5f0 = 0;
+    self->mUnk_5f4 = 0;
+    self->mBaseFallAccel = -409;
+    self->mOtherObject = NULL;
+    self->mUnk_610.mEffect = 0;
+    self->mUnk_610.mId = 0;
+    self->mState = 0;
+    self->mStep = 0;
+    self->mStateTimer = 0;
+    self->mUnk_61e = 0;
+    self->mUpdateFrames = 0;
+    self->mUnk_621 = 0;
+    self->mFacesPlayer = 0;
+    self->mUnk_623 = 0;
+    self->mUnk_624 = 0;
+    self->mUnk_625 = 0;
+    self->mUnk_626 = 0;
+    self->mUnk_627 = 0;
+    self->mUnk_628 = 0;
+    self->mFootstepsEnabled = 0;
+    self->mGrown = 0;
+    self->mUnk_62b = 0;
+    self->mUnk_62c = 0;
+    self->mUnk_62e = 0x1000;
+    self->mUnk_630 = 0;
+    self->mUnk_632 = 0;
+    self->mUnk_633 = 0;
+    self->mUnk_634 = 0;
+    self->mUnk_635 = 0;
+    self->mUnk_636 = 0;
+    self->mUnk_637 = 0;
+    self->mUnk_638 = 0;
+    self->mUnk_639 = 0;
+    self->mUnk_63a = 0;
+    self->mUnk_63c = 0;
+    self->mUnk_63d = 0;
+    self->mUnk_63e = 0;
+    self->mUnk_63f = 0;
+    self->mUnk_640 = 0;
+    self->mUnk_641 = 0;
+    self->mUnk_642 = 0;
+    self->mUnk_643 = 0;
+    self->mUnk_644 = 0;
+    self->mUnk_645 = 0;
+    self->mUnk_648.mUnk_00 = 0;
+    self->mUnk_650 = 0;
+    self->mUnk_651 = 0;
+    self->mRunning = 0;
+    self->mTargetSet = 0;
+    self->mTurnOnly = 0;
+    self->mNoticedPlayer = 0;
+    self->mUnk_656 = 0;
+    self->mUnk_657 = 0;
+    self->mSlowed = 0;
+    self->mUnk_659 = 0;
+    self->mUnk_65a = 0;
+    self->mLeadsGroup = 0;
+    self->mClaimed = 0;
+    self->mHidden = 0;
+    self->mUnk_65e = 0;
+    self->mUnk_65f = 0;
+    self->mUnk_660 = 0;
+    self->mFollowSettled = 0;
+    self->mUnk_662 = 0;
+    self->mUnk_663 = 0;
+    self->mUnk_664 = 0;
+    self->mUnk_665 = 0;
+    self->mUnk_666 = 0;
+    self->mUnk_667 = 0;
+    self->mUnk_668 = 0;
+    self->mUnk_669 = 0;
+    self->mUnk_66a = 0;
+    self->mIgnoresHomeArea = 0;
+    self->mUnk_66c = 0;
+    self->mLeaveRequested = 0;
+    self->mUnk_66e = 0;
+    self->mUnk_66f = 0;
+    self->mRepeatsEffect = 0;
+    self->mHoldRest = 0;
+    self->mUnk_672 = 3;
+    self->mUnk_673 = 0;
+    self->mSmoothTurnTimer = 0;
+    self->mUnk_675 = 0;
+    self->mUnk_676 = 0;
+    self->mUnk_677 = 0;
+    self->mRestOverrideState = 0;
+    self->mRepeatRemaining = 0;
+    self->mNoticeEffectTimer = 0;
+    self->mIdleActionTimer = 0;
+    self->mUnk_67e = 0;
+    self->mUnk_680 = 0;
+    self->mNoActionTimer = 0;
+    self->mUnk_684 = 0;
+    self->mTimeLimitTimer = 0;
+    self->mUnk_6a0 = 0;
+    self->mUnk_6b0.x = self->mUnk_6b0.y = self->mUnk_6b0.z = 0;
+    self->mHeading = 0;
+    self->mTurnHeading = 0;
+    self->mTargetHeight = 0;
+    self->mVelocityY = 0;
+    self->mFallAccel = 0;
+    self->mMoveStarting = 0;
+    self->mUnk_6d1 = 0;
+    self->mUnk_6d2 = 0;
+    self->mUnk_6d3 = 0;
+    self->mUnk_6d4 = 0;
+    self->mRetargetTimer = 0;
+    self->mUnk_6d8 = 0;
+    self->mMoveEffectFrames = 0;
+    self->mTargetHeading = 0;
+    self->mUnk_6e0 = 0;
+    self->mEffectHeading = 0;
+    self->mUnk_6f0 = 0;
+    self->mUnk_6f2 = 0;
+    self->mUnk_6f3 = 0;
+    self->mUnk_6f4 = 0;
+    self->mUnk_6f5 = 0;
+    self->mUnk_6f6 = 0;
+    self->mUnk_6f8 = 0;
+    self->mBobAngle = 0;
+    self->mBobHeight = 0;
+    self->mUnk_704 = 0;
+    self->mUnk_706 = 0;
+    self->mUnk_708 = 0;
+    self->mTargetCountExperienceBonus = 0;
+    self->mSurplusExperienceBonus = 0;
+    self->mUnk_718 = 0;
+    self->mUnk_71c = 0;
+    self->mUnk_720 = 0;
+    self->mUnk_724 = 0;
+    self->mUnk_728 = 0;
+    self->mUnk_72c = 0;
+    if (map != NULL) {
+        list = map->vfunc_10();
+        if (self->mUnk_48c != NULL) {
+            if (self->mUnk_494 != NULL) {
+                self->mUnk_494->mUnk_490 = self->mUnk_490;
             }
-            if (a->mUnk_490 != 0) {
-                a->mUnk_490->mUnk_494 = a->mUnk_494;
+            if (self->mUnk_490 != NULL) {
+                self->mUnk_490->mUnk_494 = self->mUnk_494;
             }
-            if (a->mUnk_48c->mFirst == a) {
-                a->mUnk_48c->mFirst = a->mUnk_490;
+            if (self->mUnk_48c->mFirst == self) {
+                self->mUnk_48c->mFirst = self->mUnk_490;
             }
-            a->mUnk_48c = 0;
+            self->mUnk_48c = NULL;
         }
-        a->mUnk_490 = e->mFirst;
-        a->mUnk_494 = 0;
-        if (e->mFirst != 0) {
-            e->mFirst->mUnk_494 = a;
+        self->mUnk_490 = list->mFirst;
+        self->mUnk_494 = NULL;
+        if (list->mFirst != NULL) {
+            list->mFirst->mUnk_494 = self;
         }
-        e->mFirst = a;
-        a->mUnk_48c = e;
+        list->mFirst = self;
+        self->mUnk_48c = list;
     }
-    a->mKind = b->mUnk_04;
-    k = b->mUnk_00;
-    if (a->mKind == 2) {
-        switch (k) {
+    self->mKind = spawn->mUnk_04;
+    species = spawn->mUnk_00;
+    if (self->mKind == 2) {
+        switch (species) {
             case 0x57:
-                k = 0x59;
+                species = 0x59;
                 break;
             case 0x58:
-                k = 0x59;
+                species = 0x59;
                 break;
         }
     }
-    func_0202cd68(a, k);
-    if (a->mUnk_48c != 0) {
-        a->mUnk_4b4 = AllocStaggerNumber(a->mUnk_48c);
+    SetPokemonSpecies(self, species);
+    if (self->mUnk_48c != NULL) {
+        self->mUnk_4b4 = AllocStaggerNumber(self->mUnk_48c);
     }
-    Vec3 v = b->mUnk_0c;
-    if (a->mUnk_623 == 0) {
-        if (a->mKind == 2) {
+    Vec3 position = spawn->mUnk_0c;
+    if (self->mUnk_623 == 0) {
+        if (self->mKind == 2) {
             if (data_020f18c8->vfunc_65(0) == 0) {
-                v.y = 0;
+                position.y = 0;
             }
         }
     }
-    a->vfunc_74(v);
-    SetBillboardPosition(&a->mUnk_08, &v);
-    a->mUnk_5f4 = b->mUnk_18;
-    a->mHomePosition.x = v.x;
-    a->mHomePosition.y = v.y;
-    a->mHomePosition.z = v.z;
-    a->mSpawnId = b->mUnk_26;
-    a->mSpawnMapId = b->mUnk_24;
-    Vec3 t;
-    SetVec(&t, 0x10000, 0x10000, 0x1000);
-    a->mUnk_78.x = t.x;
-    a->mUnk_78.y = t.y;
-    a->mUnk_78.z = t.z;
-    a->mUnk_418 |= 0x10;
-    a->SetBodyOffsetAndRadius(1);
-    a->mHeading = a->mUnk_5f4;
-    a->FaceHeading();
-    if (a->mUnk_498 != 0) {
-        LayOutStartTrail(a->mUnk_498, &v);
+    self->vfunc_74(position);
+    SetBillboardPosition(&self->mUnk_08, &position);
+    self->mUnk_5f4 = spawn->mUnk_18;
+    self->mHomePosition.x = position.x;
+    self->mHomePosition.y = position.y;
+    self->mHomePosition.z = position.z;
+    self->mSpawnId = spawn->mUnk_26;
+    self->mSpawnMapId = spawn->mUnk_24;
+    Vec3 scale;
+    SetVec(&scale, 0x10000, 0x10000, 0x1000);
+    self->mUnk_78.x = scale.x;
+    self->mUnk_78.y = scale.y;
+    self->mUnk_78.z = scale.z;
+    self->mUnk_418 |= 0x10;
+    self->SetBodyOffsetAndRadius(1);
+    self->mHeading = self->mUnk_5f4;
+    self->FaceHeading();
+    if (self->mUnk_498 != NULL) {
+        LayOutStartTrail(self->mUnk_498, &position);
     }
-    switch (a->mKind) {
+    switch (self->mKind) {
         case 0:
-            a->mUnk_2bc = 32;
-            a->mUnk_2bd = 0;
-            a->mUnk_2be = 1;
+            self->mUnk_2bc = 32;
+            self->mUnk_2bd = 0;
+            self->mUnk_2be = 1;
             break;
         case 2:
-            a->mUnk_2bc = 16;
-            a->mUnk_2bd = 0;
-            a->mTimeLimitTimer = a->GetTimeLimitSeconds() * 60;
-            if (a->mTimeLimitTimer != 0) {
-                a->mTimeLimitTimer = a->mTimeLimitTimer + 600;
+            self->mUnk_2bc = 16;
+            self->mUnk_2bd = 0;
+            self->mTimeLimitTimer = self->GetTimeLimitSeconds() * 60;
+            if (self->mTimeLimitTimer != 0) {
+                self->mTimeLimitTimer = self->mTimeLimitTimer + 600;
             }
-            a->mUnk_628 = 1;
+            self->mUnk_628 = 1;
             break;
         case 1:
-            a->mUnk_2bc = 64;
-            a->mUnk_2bd = 0;
+            self->mUnk_2bc = 64;
+            self->mUnk_2bd = 0;
             break;
         case 3:
-            a->mUnk_2bc = 64;
-            a->mUnk_2bd = 0;
+            self->mUnk_2bc = 64;
+            self->mUnk_2bd = 0;
             break;
     }
-    a->mUnk_404 = 4;
-    a->mUnk_3d0 = a->GetWalkSpeed();
-    a->mUnk_3d4 = 0x7fffffff;
-    a->mUnk_3d8 = 204;
-    a->mUnk_3dc = 0x860;
-    a->vfunc_77(b->mUnk_18);
-    func_020053c8((Character *) a, 0);
-    func_02046d9c(&a->mUnk_344, 1);
-    a->mUnk_358 = 4;
-    (&a->mUnk_344)->vfunc_2(a);
-    a->SetTouchable(1);
-    switch (a->mKind) {
+    self->mUnk_404 = 4;
+    self->mUnk_3d0 = self->GetWalkSpeed();
+    self->mUnk_3d4 = 0x7fffffff;
+    self->mUnk_3d8 = 204;
+    self->mUnk_3dc = 0x860;
+    self->vfunc_77(spawn->mUnk_18);
+    func_020053c8((Character *) self, 0);
+    func_02046d9c(&self->mUnk_344, 1);
+    self->mUnk_358 = 4;
+    (&self->mUnk_344)->vfunc_2(self);
+    self->SetTouchable(1);
+    switch (self->mKind) {
         case 1:
         case 2:
         case 3:
-            a->mUnk_418 |= 0x10000;
-            a->mUnk_418 |= 0x20000;
+            self->mUnk_418 |= 0x10000;
+            self->mUnk_418 |= 0x20000;
             break;
         default:
-            a->mUnk_418 &= 0xfffeffff;
-            a->mUnk_418 &= 0xfffdffff;
+            self->mUnk_418 &= 0xfffeffff;
+            self->mUnk_418 &= 0xfffdffff;
             break;
     }
-    if (a->mKind != 1) {
-        a->mUnk_4a8 = b->mUnk_08;
+    if (self->mKind != 1) {
+        self->mUnk_4a8 = spawn->mUnk_08;
     }
     for (i = 0; i < 2; i++) {
-        a->mUnk_6e4[i] = 0;
+        self->mUnk_6e4[i] = 0;
     }
     for (i = 0; i < 2; i++) {
-        (&a->mStateValue)[i] = 0;
+        (&self->mStateValue)[i] = 0;
     }
-    a->mHistoryIndex = 0;
+    self->mHistoryIndex = 0;
     for (i = 0; i < 41; i++) {
-        a->mPositionHistory[i].x = v.x;
-        a->mPositionHistory[i].y = v.y;
-        a->mPositionHistory[i].z = v.z;
+        self->mPositionHistory[i].x = position.x;
+        self->mPositionHistory[i].y = position.y;
+        self->mPositionHistory[i].z = position.z;
     }
-    a->mTargetX = 0;
-    a->mTargetY = 0;
-    a->mTargetZ = 0;
-    Vec3 w;
-    SetVec(&w, 0, 0, 0);
+    self->mTargetX = 0;
+    self->mTargetY = 0;
+    self->mTargetZ = 0;
+    Vec3 zero;
+    SetVec(&zero, 0, 0, 0);
     {
-        Vec3 *q = CopyVec(&a->mUnk_6b0, &w);
-        a->mFollowPoint = a->mUnk_370 = a->mUnk_6a4 = *q;
+        Vec3 *cleared = CopyVec(&self->mUnk_6b0, &zero);
+        self->mFollowPoint = self->mUnk_370 = self->mUnk_6a4 = *cleared;
     }
-    if (a->vfunc_99() != 255) {
-        a->mUnk_4b0 = b->mUnk_28;
+    if (self->vfunc_99() != 255) {
+        self->mUnk_4b0 = spawn->mUnk_28;
     }
-    switch (a->vfunc_4()) {
+    switch (self->vfunc_4()) {
         case 0x88:
         case 0x8b:
         case 0x8e:
-            if (a->mUnk_48c != 0) {
-                a->mUnk_48c->mUnk_04 = 1;
+            if (self->mUnk_48c != NULL) {
+                self->mUnk_48c->mUnk_04 = 1;
             }
             break;
         case 0x8c:
-            if (a->mKind == 2) {
-                a->mUnk_5f0 = 10;
+            if (self->mKind == 2) {
+                self->mUnk_5f0 = 10;
             }
             break;
     }
-    func_0203c3c8(a);
+    func_0203c3c8(self);
 }
 
 Pokemon::~Pokemon() {
     SegmentChain *p;
-    if (mUnk_48c != 0) {
+    if (mUnk_48c != NULL) {
         FreeStaggerNumber(mUnk_48c, (u32) mUnk_4b4);
-        if (mUnk_48c != 0) {
-            if (mUnk_494 != 0) {
+        if (mUnk_48c != NULL) {
+            if (mUnk_494 != NULL) {
                 mUnk_494->mUnk_490 = mUnk_490;
             }
-            if (mUnk_490 != 0) {
+            if (mUnk_490 != NULL) {
                 mUnk_490->mUnk_494 = mUnk_494;
             }
             if ((void *) mUnk_48c->mFirst == (void *) this) {
                 mUnk_48c->mFirst = (UnkStruct_020346f0 *) mUnk_490;
             }
-            mUnk_48c = 0;
+            mUnk_48c = NULL;
         }
     }
     p = mUnk_498;
-    if (p != 0) {
-        if (p != 0) {
+    if (p != NULL) {
+        if (p != NULL) {
             ReleaseSegmentChain(p);
             FreeSegmentChain(p);
         }
     }
 }
 
-void func_0202cd68(UnkStruct_020346f0 *a, s32 b) {
+void SetPokemonSpecies(UnkStruct_020346f0 *pokemon, s32 species) {
     u32 i;
-    Unk02045748 *q;
-    a->mUnk_49c = b;
-    if (a->mUnk_49c <= 0 && a->mUnk_49c >= 236) {
-        a->mUnk_49c = 19;
+    Unk02045748 *newChain;
+    pokemon->mUnk_49c = species;
+// The range test below is never true.
+    if (pokemon->mUnk_49c <= 0 && pokemon->mUnk_49c >= 236) {
+        pokemon->mUnk_49c = 19;
     }
-    const void *t = gPokemonDataTable->mEntries[a->vfunc_4()].mDataFilePath;
-    Unk02007048B **f = a->vfunc_50();
-    Billboard *g = (Billboard *) a;
-    if (a != 0) {
-        g = (Billboard *) ((u8 *) a + 8);
+    const void *filePath = gPokemonDataTable->mEntries[pokemon->vfunc_4()].mDataFilePath;
+    Unk02007048B **animSlots = pokemon->vfunc_50();
+    Billboard *billboard = (Billboard *) pokemon;
+    if (pokemon != 0) {
+        billboard = (Billboard *) ((u8 *) pokemon + 8);
     }
-    func_02005420(&a->mUnk_45c, g, t, data_020dd80c, 16, f, 1);
-    a->mRecord = (Unk0203f27cB *) gPokemonDataTable->mEntries[a->vfunc_4()].mRecord;
-    SetShadowSize(&a->mUnk_520, (a->mRecord->mUnk_24->mUnk_02 << 9) / 2);
-    a->mUnk_3e8 = a->mRecord->mBodyRadius << 9;
-    a->mBaseFallAccel = ComputeFallAccel(a, a->mRecord->mUnk_0e);
-    a->mUnk_63e = a->mRecord->mUnk_1f;
-    if (a->mKind == 2) {
-        a->mUnk_62c = a->mRecord->mUnk_24->mUnk_09;
+    func_02005420(&pokemon->mUnk_45c, billboard, filePath, gPokemonObjDescNames, 16, animSlots, 1);
+    pokemon->mRecord = (Unk0203f27cB *) gPokemonDataTable->mEntries[pokemon->vfunc_4()].mRecord;
+    SetShadowSize(&pokemon->mUnk_520, (pokemon->mRecord->mUnk_24->mUnk_02 << 9) / 2);
+    pokemon->mUnk_3e8 = pokemon->mRecord->mBodyRadius << 9;
+    pokemon->mBaseFallAccel = ComputeFallAccel(pokemon, pokemon->mRecord->mUnk_0e);
+    pokemon->mUnk_63e = pokemon->mRecord->mUnk_1f;
+    if (pokemon->mKind == 2) {
+        pokemon->mUnk_62c = pokemon->mRecord->mUnk_24->mUnk_09;
     }
-    u8 x = a->mRecord->mSize;
-    a->mUnk_354 = 0;
-    a->mUnk_368 = x;
-    a->mMoveKind = a->mRecord->mUnk_01;
-    a->mUnk_623 = a->mUnk_625 = a->mUnk_626 = 0;
-    a->mHidden = 0;
-    switch (a->mMoveKind) {
+    u8 size = pokemon->mRecord->mSize;
+    pokemon->mUnk_354 = 0;
+    pokemon->mUnk_368 = size;
+    pokemon->mMoveKind = pokemon->mRecord->mUnk_01;
+    pokemon->mUnk_623 = pokemon->mUnk_625 = pokemon->mUnk_626 = 0;
+    pokemon->mHidden = 0;
+    switch (pokemon->mMoveKind) {
         case 2:
         case 14:
         case 15:
@@ -537,116 +540,117 @@ void func_0202cd68(UnkStruct_020346f0 *a, s32 b) {
         case 23:
         case 24:
         case 37:
-            a->mUnk_623 = 1;
+            pokemon->mUnk_623 = 1;
             break;
         case 9:
-            if (a->mKind != 1) {
-                a->mUnk_625 = 1;
+            if (pokemon->mKind != 1) {
+                pokemon->mUnk_625 = 1;
             }
             break;
         case 27:
         case 28:
         case 29:
         case 30:
-            if (a->mKind == 0 || a->mKind == 2) {
-                a->mHidden = 1;
+            if (pokemon->mKind == 0 || pokemon->mKind == 2) {
+                pokemon->mHidden = 1;
             }
-            a->mUnk_626 = 1;
-            if (a->mKind == 2) {
-                a->func_02042e3c(0);
+            pokemon->mUnk_626 = 1;
+            if (pokemon->mKind == 2) {
+                pokemon->func_02042e3c(0);
             }
             break;
     }
-    if (HasSegmentChain(a->vfunc_4()) != 0) {
-        if (a->mUnk_498 == 0) {
-            q = new Unk02045748(a, 0);
-            a->mUnk_498 = (SegmentChain *) q;
+    if (HasSegmentChain(pokemon->vfunc_4()) != 0) {
+        if (pokemon->mUnk_498 == NULL) {
+            newChain = new Unk02045748(pokemon, 0);
+            pokemon->mUnk_498 = (SegmentChain *) newChain;
         }
-        if (a->mUnk_498->mData != 0) {
-            a->mUnk_498->mFlags |= 1;
+        if (pokemon->mUnk_498->mData != NULL) {
+            pokemon->mUnk_498->mFlags |= 1;
         } else {
-            a->mUnk_498->mFlags &= ~1;
+            pokemon->mUnk_498->mFlags &= ~1;
         }
-        for (i = 0; i < ((const SegmentChain *) a->mUnk_498)->mData->mSegmentCount; i++) {
-            if (a->mMoveKind == 30) {
-                SegmentChain *m = a->mUnk_498;
-                if (m->mData != 0 && i <= m->mData->mSegmentCount) {
-                    m->mSegments[i].mBillboard->mUnk_84 |= 1;
+        for (i = 0; i < ((const SegmentChain *) pokemon->mUnk_498)->mData->mSegmentCount; i++) {
+            if (pokemon->mMoveKind == 30) {
+                SegmentChain *chain = pokemon->mUnk_498;
+                if (chain->mData != NULL && i <= chain->mData->mSegmentCount) {
+                    chain->mSegments[i].mBillboard->mUnk_84 |= 1;
                 }
             } else {
-                SegmentChain *m = a->mUnk_498;
-                if (m->mData != 0 && i <= m->mData->mSegmentCount) {
-                    m->mSegments[i].mBillboard->mUnk_84 &= ~1;
+                SegmentChain *chain = pokemon->mUnk_498;
+                if (chain->mData != NULL && i <= chain->mData->mSegmentCount) {
+                    chain->mSegments[i].mBillboard->mUnk_84 &= ~1;
                 }
             }
         }
     }
-    func_020053c8((Character *) a, a->mAnimation);
-    ResetBillboardAnim((Billboard *) ((u8 *) a + 8));
-    a->mFacing = 0;
-    a->FaceHeading();
+    func_020053c8((Character *) pokemon, pokemon->mAnimation);
+    ResetBillboardAnim((Billboard *) ((u8 *) pokemon + 8));
+    pokemon->mFacing = 0;
+    pokemon->FaceHeading();
 }
 
-void func_0202cbec(UnkStruct_020346f0 *a) {
+// Draws the Pokemon, with four fading trail images behind it while a trail spacing is set.
+void DrawPokemon(UnkStruct_020346f0 *pokemon) {
     enum Unk0202cbecA { Unk0202cbecA_0 };
-    Unk0202cbecA k;
-    u16 c;
-    s32 m;
-    s32 n;
-    s32 r;
-    s32 d;
-    if ((s32) a->mUnk_62c > 0) {
-        func_0202cb30(a, a->mUnk_62c, 16);
-        func_0202cb30(a, a->mUnk_62c << 1, 8);
-        func_0202cb30(a, a->mUnk_62c * 3, 4);
-        func_0202cb30(a, a->mUnk_62c << 2, 2);
+    Unk0202cbecA full;
+    u16 color;
+    s32 green;
+    s32 blue;
+    s32 scaledRed;
+    s32 scaledGreen;
+    if ((s32) pokemon->mUnk_62c > 0) {
+        DrawPokemonTrailImage(pokemon, pokemon->mUnk_62c, 16);
+        DrawPokemonTrailImage(pokemon, pokemon->mUnk_62c << 1, 8);
+        DrawPokemonTrailImage(pokemon, pokemon->mUnk_62c * 3, 4);
+        DrawPokemonTrailImage(pokemon, pokemon->mUnk_62c << 2, 2);
     }
-    k = (Unk0202cbecA) 31;
-    c = a->mUnk_40e;
-    StartDivide(k * (c & k), k);
-    m = 31;
-    m *= (c & 0x3e0) >> 5;
-    r = GetDivideQuotient();
-    StartDivide(m, 31);
-    n = 31;
-    n *= (c & 0x7c00) >> 10;
-    d = GetDivideQuotient();
-    s32 q = FX_DivS32(n, 31);
-    SetBillboardColor((u8 *) a + 8, (u16) ((q << 10) | (r | (d << 5))));
-    a->mUnk_a2 = a->mUnk_40c;
-    a->mUnk_8c |= 0x100;
-    u8 t = a->mUnk_412;
-    a->mUnk_a4 = a->mUnk_410;
-    a->mUnk_a0 = t;
-    a->mUnk_8c |= 0x100;
-    if (a->mUnk_62b != 0) {
+    full = (Unk0202cbecA) 31;
+    color = pokemon->mUnk_40e;
+    StartDivide(full * (color & full), full);
+    green = 31;
+    green *= (color & 0x3e0) >> 5;
+    scaledRed = GetDivideQuotient();
+    StartDivide(green, 31);
+    blue = 31;
+    blue *= (color & 0x7c00) >> 10;
+    scaledGreen = GetDivideQuotient();
+    s32 scaledBlue = FX_DivS32(blue, 31);
+    SetBillboardColor((u8 *) pokemon + 8, (u16) ((scaledBlue << 10) | (scaledRed | (scaledGreen << 5))));
+    pokemon->mUnk_a2 = pokemon->mUnk_40c;
+    pokemon->mUnk_8c |= 0x100;
+    u8 t = pokemon->mUnk_412;
+    pokemon->mUnk_a4 = pokemon->mUnk_410;
+    pokemon->mUnk_a0 = t;
+    pokemon->mUnk_8c |= 0x100;
+    if (pokemon->mUnk_62b != 0) {
         reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcffd) | 2;
         G3X_SetToonTable(func_02005c60());
-        SetZSortPolygonAttr((ZSort *) ((u8 *) a + 8), 0, 2, 3, 16, a->mAlpha, 0);
+        SetZSortPolygonAttr((ZSort *) ((u8 *) pokemon + 8), 0, 2, 3, 16, pokemon->mAlpha, 0);
     } else {
-        SetZSortPolygonAttr((ZSort *) ((u8 *) a + 8), 0, 0, 3, 16, a->mAlpha, 0);
+        SetZSortPolygonAttr((ZSort *) ((u8 *) pokemon + 8), 0, 0, 3, 16, pokemon->mAlpha, 0);
     }
-    DrawOrAddZSort((u8 *) a + 8, a->vfunc_76()->z, 3);
+    DrawOrAddZSort((u8 *) pokemon + 8, pokemon->vfunc_76()->z, 3);
 }
 
-void func_0202cb30(UnkStruct_020346f0 *a, s32 b, s32 c) {
-    s32 i;
-    if (a->mUnk_62b != 0) {
+void DrawPokemonTrailImage(UnkStruct_020346f0 *pokemon, s32 framesAgo, s32 alpha) {
+    s32 historyIndex;
+    if (pokemon->mUnk_62b != 0) {
         reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcffd) | 2;
         G3X_SetToonTable(func_02005c60());
-        reg_G3_POLYGON_ATTR = (c << 16) | 0x100000e0;
+        reg_G3_POLYGON_ATTR = (alpha << 16) | 0x100000e0;
     } else {
-        reg_G3_POLYGON_ATTR = (c << 16) | 0x100000c0;
+        reg_G3_POLYGON_ATTR = (alpha << 16) | 0x100000c0;
     }
-    i = a->mHistoryIndex - b;
-    while (i < 0) {
-        i += 41;
+    historyIndex = pokemon->mHistoryIndex - framesAgo;
+    while (historyIndex < 0) {
+        historyIndex += 41;
     }
-    Vec3 v = a->mPositionHistory[i];
-    Vec3 w = *a->vfunc_76();
-    SetBillboardPosition((u8 *) a + 8, &v);
-    DrawBillboard((Billboard *) ((u8 *) a + 8));
-    SetBillboardPosition((u8 *) a + 8, &w);
+    Vec3 pastPosition = pokemon->mPositionHistory[historyIndex];
+    Vec3 position = *pokemon->vfunc_76();
+    SetBillboardPosition((u8 *) pokemon + 8, &pastPosition);
+    DrawBillboard((Billboard *) ((u8 *) pokemon + 8));
+    SetBillboardPosition((u8 *) pokemon + 8, &position);
 }
 
 #pragma thumb off

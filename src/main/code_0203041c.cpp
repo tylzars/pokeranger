@@ -455,7 +455,7 @@ void UnkStruct_020346f0::UpdateState41(Vec3 *step) {
                 func_02042e7c();
                 mStep = 1;
             } else {
-                TurnTowardHeading(func_02044844(0));
+                TurnTowardHeading(GetFacingHeading(0));
                 SetMoveAnimation();
             }
             break;

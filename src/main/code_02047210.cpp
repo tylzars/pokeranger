@@ -4840,7 +4840,7 @@ s32 MapSnatch::vfunc_53() {
 }
 
 void MapSnatch::vfunc_79() {
-    func_02026f78(mUnk_19e8);
+    RemoveAllLineCharacters(mUnk_19e8);
 }
 
 void MapSnatch::vfunc_76(u8 a) {

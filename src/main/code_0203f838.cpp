@@ -88,7 +88,7 @@ int UnkStruct_020346f0::StartRunToViewEdge() {
     s32 side;
     if (mKind == 2) {
         if (func_02040868(this, &seenPos, &angle, &distance) != 0) {
-            side = func_02044854(angle);
+            side = GetPokemonHeadingQuadrant(angle);
             switch (side) {
                 case 0:
                     side = MapRandomBelow(2) == 0 ? 2 : 1;

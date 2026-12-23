@@ -9,10 +9,10 @@ int ComputeLength2D(int sideX, int sideZ);
 int ComputeTurnStep(int fromAngle, int toAngle, int maxStep);
 Vec3 GetAngleVector(s32 angle);
 
-extern s32 data_020e6958[];
+extern s32 gFacingHeadings[];
 
-s32 func_02044844(s32 a);
-int func_02044854(int a);
+s32 GetFacingHeading(s32 facing);
+int GetPokemonHeadingQuadrant(int heading);
 
 s32 RemapKind(s32 kind);
 

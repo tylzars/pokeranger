@@ -2,41 +2,41 @@
 #include "main/code_02022808.h"
 #include "main/code_02007818.h"
 
-void func_02026ff0(CaptureLine *a, void *b) {
+void RemoveLineCharacter(CaptureLine *line, void *character) {
     s32 i;
     s32 j;
-    s32 t = 0;
-    Unk02003260A *u = 0;
-    s32 v = 0;
-    Unk02003260A *w = 0;
-    Unk02026ff0B *p;
-    Unk02026ff0B *q;
+    s32 noLooped = 0;
+    Unk02003260A *emptyLooped = NULL;
+    s32 noRepeat = 0;
+    Unk02003260A *emptyRepeat = NULL;
+    LineCharacter *entry;
+    LineCharacter *repeatEntry;
 
     for (i = 0; i < 10; i++) {
-        p = &a->mUnk_4cb8[i];
-        if (IsCharacterHandleValid(p) != 0) {
-            s32 x;
-            if (IsCharacterHandleValid(p) != 0) {
-                x = (s32) p->mUnk_00.mUnk_00;
+        entry = &line->mUnk_4cb8[i];
+        if (IsCharacterHandleValid(entry) != 0) {
+            s32 current;
+            if (IsCharacterHandleValid(entry) != 0) {
+                current = (s32) entry->mCharacter.mUnk_00;
             } else {
-                x = t;
+                current = noLooped;
             }
-            if ((s32) b == x) {
-                SetCharacterHandle(&p->mUnk_00, u);
+            if ((s32) character == current) {
+                SetCharacterHandle(&entry->mCharacter, emptyLooped);
             }
         }
     }
     for (j = 0; j < 10; j++) {
-        q = &a->mUnk_4d30[j];
-        if (IsCharacterHandleValid(q) != 0) {
-            s32 x;
-            if (IsCharacterHandleValid(q) != 0) {
-                x = (s32) q->mUnk_00.mUnk_00;
+        repeatEntry = &line->mUnk_4d30[j];
+        if (IsCharacterHandleValid(repeatEntry) != 0) {
+            s32 repeatCurrent;
+            if (IsCharacterHandleValid(repeatEntry) != 0) {
+                repeatCurrent = (s32) repeatEntry->mCharacter.mUnk_00;
             } else {
-                x = v;
+                repeatCurrent = noRepeat;
             }
-            if ((s32) b == x) {
-                SetCharacterHandle(&q->mUnk_00, w);
+            if ((s32) character == repeatCurrent) {
+                SetCharacterHandle(&repeatEntry->mCharacter, emptyRepeat);
             }
         }
     }

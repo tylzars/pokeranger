@@ -34,7 +34,7 @@ void UnkStruct_020346f0::UpdateRetreatState(Vec3 *move) {
                     switch (i) {
                         case 0:
                             angle = GetPlayerHeading();
-                            heading = WrapRadians(angle + 0x3244 + func_02044aa0(0xc91));
+                            heading = WrapRadians(angle + 0x3244 + MapRandomSigned(0xc91));
                             break;
                         case 1:
                             heading = WrapRadians(GetPlayerHeading() + 0x4b66);
@@ -44,7 +44,7 @@ void UnkStruct_020346f0::UpdateRetreatState(Vec3 *move) {
                             break;
                         case 3:
                             angle = GetPlayerHeading();
-                            heading = WrapRadians(angle + 0x3244 + func_02044aa0(0x1922));
+                            heading = WrapRadians(angle + 0x3244 + MapRandomSigned(0x1922));
                             break;
                     }
                     goal = *GetPlayerPosition();
@@ -84,7 +84,7 @@ void UnkStruct_020346f0::UpdateRetreatState(Vec3 *move) {
                     mTargetY = targetPos.y;
                     mTargetZ = targetPos.z;
                     angle = GetTargetHeading();
-                    heading = WrapRadians(angle + 0x3244 + func_02044aa0(0xc91));
+                    heading = WrapRadians(angle + 0x3244 + MapRandomSigned(0xc91));
                     target = (Vec3 *) &mTargetX;
                     goal = *target;
                     length = (GetFarDistance() >> 9) * 2 / 8;

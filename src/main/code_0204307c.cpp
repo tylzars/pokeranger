@@ -47,23 +47,23 @@
 #include "main/code_020935ec.h"
 #include "main/code_02047210.h"
 
-s32 data_020e6958[4] = {9651, 3217, -3217, -9651};
+s32 gFacingHeadings[4] = {9651, 3217, -3217, -9651};
 
-int func_02044854(int a) {
-    if (a <= -6434) {
+int GetPokemonHeadingQuadrant(int heading) {
+    if (heading <= -6434) {
         return 3;
     }
-    if (a < 0) {
+    if (heading < 0) {
         return 2;
     }
-    if (a < 6434) {
+    if (heading < 6434) {
         return 1;
     }
     return 0;
 }
 
-s32 func_02044844(s32 a) {
-    return data_020e6958[a & 3];
+s32 GetFacingHeading(s32 facing) {
+    return gFacingHeadings[facing & 3];
 }
 
 // Unit vector (-sin, 0, -cos) of an fx32 radian angle.
@@ -307,7 +307,7 @@ void UnkStruct_020346f0::SetCaptureCount(s32 loopCount, s32 loopCharacterCount) 
         if (mUnk_5f0 == 0) {
             if (vfunc_4() == 0x8c) {
                 mUnk_6f0 = 1;
-                func_0202cd68(this, 0x8d);
+                SetPokemonSpecies(this, 0x8d);
             }
         }
     }
@@ -323,7 +323,7 @@ void UnkStruct_020346f0::ResetCaptureCount() {
     if (mKind == 2) {
         map = data_020f44bc->mUnk_6f2c;
         if (map != 0 && map->mUnk_19e8 != 0) {
-            func_02026ff0(map->mUnk_19e8, this);
+            RemoveLineCharacter(map->mUnk_19e8, this);
         }
     }
     mUnk_718 = 0;
@@ -345,7 +345,7 @@ void UnkStruct_020346f0::ReactToLineBreak() {
             }
             mUnk_640 = 0;
             StopEffects();
-            func_0202cd68(this, 6);
+            SetPokemonSpecies(this, 6);
             SetState(0x5f);
             return;
         case 0xdb:
@@ -687,7 +687,7 @@ void UnkStruct_020346f0::FollowGroupLeader(Unk02003260A *leader) {
 void UnkStruct_020346f0::SetState42() {
     if (mUnk_4e8 != 0) {
         SetFacing(0);
-        mHeading = func_02044844(GetFacing());
+        mHeading = GetFacingHeading(GetFacing());
         SetAnimation(0xb);
         func_02042e7c();
         SetState(0x2a);
@@ -746,7 +746,7 @@ void UnkStruct_020346f0::RequestOtherKind2Leave() {
     for (other = mUnk_48c->mFirst; other != NULL; other = other->mUnk_490) {
         if (other != this && (other->mUnk_418 & 0x10) != 0 && other->mKind == 2) {
             if (vfunc_4() == 0x52) {
-                func_0202cd68(this, 0x51);
+                SetPokemonSpecies(this, 0x51);
             }
             other->mLeaveRequested = 1;
         }

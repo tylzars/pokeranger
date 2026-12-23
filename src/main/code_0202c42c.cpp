@@ -20,7 +20,7 @@ PokemonDataTable *gPokemonDataTable;
 
 #pragma thumb on
 
-static inline s32 IsPokemonDataFileOpen(CompressibleFile *file) {
+static inline BOOL IsPokemonDataFileOpen(CompressibleFile *file) {
     return (file->mStat & 0x10) != 0 ? 1 : 0;
 }
 
@@ -82,14 +82,14 @@ s32 Pokemon::func_020022f4() {
 }
 
 s32 Pokemon::func_020022f0() {
-    if (mUnk_4b8 != 0) {
+    if (mUnk_4b8 != NULL) {
         return mUnk_4b8->mUnk_22;
     }
     return 1;
 }
 
 s32 Pokemon::func_020022cc() {
-    if (mUnk_4b8 != 0) {
+    if (mUnk_4b8 != NULL) {
         return mUnk_4b8->mUnk_22;
     }
     return 0;
@@ -143,15 +143,15 @@ PokemonDataTable *ReleasePokemonDataTable(PokemonDataTable *table) {
 
 BOOL IsAllowedSpecies(PokemonDataTable *table, s32 species) {
     if (IsExcludedSpecies(table, species) == 0) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 // Species 191 and 193 are left out of follower searches and member counts.
 BOOL IsExcludedSpecies(void *table, s32 species) {
     if (species == 191 || species == 193) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }

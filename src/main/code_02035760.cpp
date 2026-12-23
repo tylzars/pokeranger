@@ -172,7 +172,7 @@ void UnkStruct_020346f0::func_02035760(Vec3 *b) {
                         if (d == 2) {
                             d = 3;
                         }
-                        mHeading = func_02044844(d);
+                        mHeading = GetFacingHeading(d);
                         FaceHeading();
                         SetAnimation(6);
                     }
@@ -288,7 +288,7 @@ void UnkStruct_020346f0::func_02035760(Vec3 *b) {
             Vec3 l = *vfunc_76();
             l.z = l.z - mVelocityY;
             b->z = b->z - mVelocityY;
-            func_0203db0c(b, mUpdateFrames & 1);
+            SpawnMoveKind9Effect(b, mUpdateFrames & 1);
             b->z = b->z + mVelocityY;
             vfunc_74(l);
             break;
@@ -298,10 +298,10 @@ void UnkStruct_020346f0::func_02035760(Vec3 *b) {
             d = vfunc_4();
             if (d != 8) {
                 if (d == 207) {
-                    func_0202cd68(this, 206);
+                    SetPokemonSpecies(this, 206);
                 }
             } else {
-                func_0202cd68(this, 6);
+                SetPokemonSpecies(this, 6);
             }
             mHidden = 1;
             mUnk_8c |= 1;

@@ -7,47 +7,47 @@
 
 #pragma thumb on
 
-static inline Vec3 func_02044948_inline(UnkStruct_020f44bc_2 *q, s32 *l) {
-    Vec3 u;
-    Vec3 v;
-    if (q != 0) {
-        v.x = q->mUnk_19ec.x + (q->mUnk_1a10.x + ((l[0] - 128) << 9));
-        v.y = 0;
-        v.z = q->mUnk_19ec.y + (q->mUnk_1a10.z + ((l[1] - 96) << 9));
-        return v;
+static inline Vec3 GetMapPosAtScreen(UnkStruct_020f44bc_2 *field, s32 *screenPos) {
+    Vec3 zero;
+    Vec3 mapPos;
+    if (field != NULL) {
+        mapPos.x = field->mUnk_19ec.x + (field->mUnk_1a10.x + ((screenPos[0] - 128) << 9));
+        mapPos.y = 0;
+        mapPos.z = field->mUnk_19ec.y + (field->mUnk_1a10.z + ((screenPos[1] - 96) << 9));
+        return mapPos;
     }
-    u.z = 0;
-    u.y = 0;
-    u.x = 0;
-    return u;
+    zero.z = 0;
+    zero.y = 0;
+    zero.x = 0;
+    return zero;
 }
 
-int func_020449f4(Vec3 *a) {
-    MapMgr *p = data_020f44bc;
-    UnkStruct_020f44bc_2 *q = p->mUnk_6f2c;
-    s32 l[2];
-    Vec3 w;
-    if (q != 0 && q->mUnk_19e8 != 0 && func_02027668(q->mUnk_19e8, l) != 0) {
-        w = func_02044948_inline(p->mUnk_6f2c, l);
-        a->x = w.x;
-        a->y = w.y;
-        a->z = w.z;
-        return 1;
+BOOL GetLineHeadMapPos(Vec3 *outPos) {
+    MapMgr *map = data_020f44bc;
+    UnkStruct_020f44bc_2 *field = map->mUnk_6f2c;
+    s32 screenPos[2];
+    Vec3 mapPos;
+    if (field != NULL && field->mUnk_19e8 != NULL && func_02027668(field->mUnk_19e8, screenPos) != 0) {
+        mapPos = GetMapPosAtScreen(map->mUnk_6f2c, screenPos);
+        outPos->x = mapPos.x;
+        outPos->y = mapPos.y;
+        outPos->z = mapPos.z;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-int func_02044948(Vec3 *a) {
-    MapMgr *p = data_020f44bc;
-    UnkStruct_020f44bc_2 *q = p->mUnk_6f2c;
-    s32 l[2];
-    Vec3 w;
-    if (q != 0 && q->mUnk_19e8 != 0 && func_020275ec(q->mUnk_19e8, l) != 0) {
-        w = func_02044948_inline(p->mUnk_6f2c, l);
-        a->x = w.x;
-        a->y = w.y;
-        a->z = w.z;
-        return 1;
+BOOL GetLineTailMapPos(Vec3 *outPos) {
+    MapMgr *map = data_020f44bc;
+    UnkStruct_020f44bc_2 *field = map->mUnk_6f2c;
+    s32 screenPos[2];
+    Vec3 mapPos;
+    if (field != NULL && field->mUnk_19e8 != NULL && func_020275ec(field->mUnk_19e8, screenPos) != 0) {
+        mapPos = GetMapPosAtScreen(map->mUnk_6f2c, screenPos);
+        outPos->x = mapPos.x;
+        outPos->y = mapPos.y;
+        outPos->z = mapPos.z;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }

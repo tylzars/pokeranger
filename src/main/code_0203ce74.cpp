@@ -34,32 +34,32 @@ void DecrementActionEffectTimer(UnkStruct_020346f0 *object) {
     }
 }
 
-void StopActionEffect(UnkStruct_020346f0 *a) {
-    if (a->GetIdleAction() == 9) {
-        StopEffectByIdOwner(&a->mUnk_2f8->mUnk_19b0, a->GetIdleActionValue(), (s32) a);
+void StopActionEffect(UnkStruct_020346f0 *object) {
+    if (object->GetIdleAction() == 9) {
+        StopEffectByIdOwner(&object->mUnk_2f8->mUnk_19b0, object->GetIdleActionValue(), (s32) object);
     }
-    a->mUnk_680 = 0;
+    object->mUnk_680 = 0;
 }
 
-int IsActionEffectActive(UnkStruct_020346f0 *a) {
-    if (a->GetIdleAction() == 9 && (s32) a->mUnk_680 > 0) {
+int IsActionEffectActive(UnkStruct_020346f0 *object) {
+    if (object->GetIdleAction() == 9 && (s32) object->mUnk_680 > 0) {
         return TRUE;
     }
     return FALSE;
 }
 
 // A nonzero result skips this call's state handler.
-int UpdateBeforeState(UnkStruct_020346f0 *a) {
-    a->mUnk_65e = 0;
-    a->mUnk_621++;
-    if (a->mFacesPlayer != 0) {
-        return func_0203d4f4(a);
+int UpdateBeforeState(UnkStruct_020346f0 *object) {
+    object->mUnk_65e = 0;
+    object->mUnk_621++;
+    if (object->mFacesPlayer != 0) {
+        return UpdateFacingPlayer(object);
     }
-    return UpdateTimersAndFollow(a);
+    return UpdateTimersAndFollow(object);
 }
 
-int func_0203d4f4(UnkStruct_020346f0 *a) {
-    switch (a->mState) {
+int UpdateFacingPlayer(UnkStruct_020346f0 *object) {
+    switch (object->mState) {
         case 15:
         case 16:
         case 17:
@@ -67,130 +67,130 @@ int func_0203d4f4(UnkStruct_020346f0 *a) {
         case 75:
             return TRUE;
     }
-    if (a->mMoveKind == 26) {
-        a->SetAnimation(5);
-        a->SetState(2);
+    if (object->mMoveKind == 26) {
+        object->SetAnimation(5);
+        object->SetState(2);
     } else {
-        a->SetMoveAnimation();
-        a->SetState(2);
+        object->SetMoveAnimation();
+        object->SetState(2);
     }
-    a->mHeading = a->GetPlayerHeading();
-    a->FaceHeading();
+    object->mHeading = object->GetPlayerHeading();
+    object->FaceHeading();
     return TRUE;
 }
 
-int UpdateTimersAndFollow(UnkStruct_020346f0 *a) {
-    a->mUpdateFrames++;
-    if (a->mStateTimer != 0) {
-        a->mStateTimer--;
+int UpdateTimersAndFollow(UnkStruct_020346f0 *object) {
+    object->mUpdateFrames++;
+    if (object->mStateTimer != 0) {
+        object->mStateTimer--;
     }
-    if (a->mUnk_67e != 0) {
-        a->mUnk_67e--;
-        u32 b = a->mUnk_67e;
-        if (b == 0) {
-            if (*(s32 *) &a->mUnk_4a8 & 8) {
-                a->mUnk_4a8 &= ~8;
-                func_02005008((Unk02003260A *) a, 0);
+    if (object->mUnk_67e != 0) {
+        object->mUnk_67e--;
+        u32 timeLeft = object->mUnk_67e;
+        if (timeLeft == 0) {
+            if (*(s32 *) &object->mUnk_4a8 & 8) {
+                object->mUnk_4a8 &= ~8;
+                func_02005008((Unk02003260A *) object, 0);
             }
-            if (*(s32 *) &a->mUnk_4a8 & 2) {
-                a->mUnk_4a8 &= ~2;
+            if (*(s32 *) &object->mUnk_4a8 & 2) {
+                object->mUnk_4a8 &= ~2;
             }
-            if (*(s32 *) &a->mUnk_4a8 & 4) {
-                a->mUnk_4a8 &= ~4;
-                func_02004f14((Unk02003260A *) a, 0);
+            if (*(s32 *) &object->mUnk_4a8 & 4) {
+                object->mUnk_4a8 &= ~4;
+                func_02004f14((Unk02003260A *) object, 0);
             }
-            if (*(s32 *) &a->mUnk_4a8 & 0x800) {
-                a->mUnk_4a8 &= 0xfffff7ff;
+            if (*(s32 *) &object->mUnk_4a8 & 0x800) {
+                object->mUnk_4a8 &= 0xfffff7ff;
             }
         } else {
-            if ((a->mUnk_4a8 & 2) && (b & 31) == 0) {
-                a->func_02041ce8();
+            if ((object->mUnk_4a8 & 2) && (timeLeft & 31) == 0) {
+                object->func_02041ce8();
             }
-            if (a->mUnk_4a8 & 4) {
-                if ((s32) a->mNoActionTimer < 10) {
-                    if ((s32) * (const u16 *) &a->mNoActionTimer < 10) {
-                        a->mNoActionTimer = 10;
+            if (object->mUnk_4a8 & 4) {
+                if ((s32) object->mNoActionTimer < 10) {
+                    if ((s32) * (const u16 *) &object->mNoActionTimer < 10) {
+                        object->mNoActionTimer = 10;
                     }
                 }
             }
         }
     }
-    if (a->mUnk_6f0 != 0) {
-        a->mUnk_6f0--;
-        if (a->mUnk_6f0 == 0) {
-            a->mUnk_6f3 = 1;
+    if (object->mUnk_6f0 != 0) {
+        object->mUnk_6f0--;
+        if (object->mUnk_6f0 == 0) {
+            object->mUnk_6f3 = 1;
         }
     }
-    if (a->mSmoothTurnTimer != 0) {
-        a->mSmoothTurnTimer--;
+    if (object->mSmoothTurnTimer != 0) {
+        object->mSmoothTurnTimer--;
     }
-    a->mPositionHistory[a->mHistoryIndex] = *a->vfunc_76();
-    a->mHistoryIndex++;
-    if (a->mHistoryIndex >= 41) {
-        a->mHistoryIndex = 0;
+    object->mPositionHistory[object->mHistoryIndex] = *object->vfunc_76();
+    object->mHistoryIndex++;
+    if (object->mHistoryIndex >= 41) {
+        object->mHistoryIndex = 0;
     }
-    if (a->mUnk_6f5 == 0 && func_0203cc28(a) == 0) {
-        a->mUnk_6f5 = 1;
+    if (object->mUnk_6f5 == 0 && func_0203cc28(object) == 0) {
+        object->mUnk_6f5 = 1;
     }
-    if (a->mKind == 2) {
-        if (a->mUnk_2f8->vfunc_42() != 0) {
-            if (a->mTimeLimitTimer != 0) {
-                a->mTimeLimitTimer--;
+    if (object->mKind == 2) {
+        if (object->mUnk_2f8->vfunc_42() != 0) {
+            if (object->mTimeLimitTimer != 0) {
+                object->mTimeLimitTimer--;
             }
         }
-        if (a->mTimeLimitTimer < 0x258 && a->GetTimeLimitSeconds() != 0) {
-            switch (a->mState) {
+        if (object->mTimeLimitTimer < 0x258 && object->GetTimeLimitSeconds() != 0) {
+            switch (object->mState) {
                 case 44:
                 case 45:
                 case 54:
                 case 92:
                     break;
                 default:
-                    if ((a->mUpdateFrames & 31) == 0) {
+                    if ((object->mUpdateFrames & 31) == 0) {
                         if (data_020f18c8->vfunc_24(0) == 0) {
-                            a->SpawnTimeLimitEffect();
+                            object->SpawnTimeLimitEffect();
                         }
                     }
                     break;
             }
         }
-        if (a->mUnk_632 != 0) {
-            if (a->mUnk_630 != 0) {
-                a->mUnk_630--;
+        if (object->mUnk_632 != 0) {
+            if (object->mUnk_630 != 0) {
+                object->mUnk_630--;
             }
         }
-        if (a->mUnk_63d != 0) {
-            if (a->mUnk_63a < 0x270f) {
-                a->mUnk_63a++;
+        if (object->mUnk_63d != 0) {
+            if (object->mUnk_63a < 0x270f) {
+                object->mUnk_63a++;
             }
         } else {
-            a->mUnk_63a = 0;
+            object->mUnk_63a = 0;
         }
-        func_0203cd98(a);
-        if (a->mUnk_636 == 0) {
-            if (a->mUnk_639 != 0) {
-                a->func_0203fbd8();
-            } else if (a->mUnk_640 == 1) {
-                a->func_0203fb9c();
+        func_0203cd98(object);
+        if (object->mUnk_636 == 0) {
+            if (object->mUnk_639 != 0) {
+                object->func_0203fbd8();
+            } else if (object->mUnk_640 == 1) {
+                object->func_0203fb9c();
             }
         }
-        if (a->mUnk_676 != 0) {
-            a->mUnk_676--;
+        if (object->mUnk_676 != 0) {
+            object->mUnk_676--;
         }
-        if (a->mUnk_677 != 0) {
-            a->mUnk_677--;
+        if (object->mUnk_677 != 0) {
+            object->mUnk_677--;
         }
-        if (a->mIdleActionTimer != 0) {
-            a->mIdleActionTimer--;
+        if (object->mIdleActionTimer != 0) {
+            object->mIdleActionTimer--;
         }
-    } else if (a->mKind == 1) {
-        UpdateFollowPoint(a);
-        if (a->mUnk_66e == 0 && TryWarpOffView(a) != 0) {
+    } else if (object->mKind == 1) {
+        UpdateFollowPoint(object);
+        if (object->mUnk_66e == 0 && TryWarpOffView(object) != 0) {
             return TRUE;
         }
     }
-    if (a->mNoticeEffectTimer != 0) {
-        a->mNoticeEffectTimer--;
+    if (object->mNoticeEffectTimer != 0) {
+        object->mNoticeEffectTimer--;
     }
     return FALSE;
 }
@@ -204,7 +204,8 @@ void UpdateFollowPoint(UnkStruct_020346f0 *object) {
     s32 angle;
     s32 sine;
     if (count < 3 || func_02044920() < 45 ||
-        ((object->mUnk_2f8->mUnk_1a68 != 0) ? ((object->mUnk_2f8->mUnk_1a68->mUnk_15 != 0) ? (1) : (0)) : (0)) != 0) {
+        ((object->mUnk_2f8->mUnk_1a68 != NULL) ? ((object->mUnk_2f8->mUnk_1a68->mUnk_15 != 0) ? (1) : (0)) : (0)) !=
+            0) {
         object->mUnk_662 = 1;
         object->mUnk_663 = 0;
         object->mUnk_664 = 0;

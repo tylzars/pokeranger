@@ -25,49 +25,49 @@
 
 #pragma thumb on
 
-void UnkStruct_020346f0::func_0203e130() {
-    for (s32 b = 0; b < mUnk_5f0; b++) {
-        Vec3 *c = vfunc_80();
-        Vec3 d;
-        d.x = c->x;
-        d.y = c->y;
-        d.z = c->z;
-        if (IsEffectAlive(&mUnk_574[b]) == 0) {
-            Unk0206a318C e;
-            SpawnKindFlagEffect(&e, this, 0x127, &d, 0, 0xffff);
-            mUnk_574[b].mUnk_00 = e.mUnk_00;
-            mUnk_574[b].mUnk_04 = e.mUnk_04;
+void UnkStruct_020346f0::SpawnOrbitEffects() {
+    for (s32 slot = 0; slot < mUnk_5f0; slot++) {
+        Vec3 *source = vfunc_80();
+        Vec3 position;
+        position.x = source->x;
+        position.y = source->y;
+        position.z = source->z;
+        if (IsEffectAlive(&mUnk_574[slot]) == 0) {
+            Unk0206a318C effect;
+            SpawnKindFlagEffect(&effect, this, 0x127, &position, 0, 0xffff);
+            mUnk_574[slot].mUnk_00 = effect.mUnk_00;
+            mUnk_574[slot].mUnk_04 = effect.mUnk_04;
         }
     }
 }
 
-void UnkStruct_020346f0::func_0203e0cc(Vec3 *b) {
+void UnkStruct_020346f0::UpdateMoveEffects(Vec3 *velocity) {
     if (mUnk_418 & 0x10) {
-        func_0203d758();
+        UpdateOrbitEffects();
         if (mSlowed != 0 && (mUpdateFrames & 31) == 0) {
             SpawnSlowedEffect();
         }
         if (mUnk_626 != 0) {
-            func_0203d86c();
+            UpdateHiddenGroundEffect();
         } else {
-            func_0203dde4(b);
-            func_0203daa0();
+            UpdateTerrainAndKindEffects(velocity);
+            UpdateShadowAlpha();
         }
     }
 }
 
-void UnkStruct_020346f0::func_0203dde4(Vec3 *b) {
-    s32 c = 0;
-    s32 d = 0;
-    s32 e = GetProbeTerrainAt(&mUnk_2fc, vfunc_76());
-    switch (e) {
+void UnkStruct_020346f0::UpdateTerrainAndKindEffects(Vec3 *velocity) {
+    s32 onClipTerrain = 0;
+    s32 skipKindEffect = 0;
+    s32 terrain = GetProbeTerrainAt(&mUnk_2fc, vfunc_76());
+    switch (terrain) {
         case 0x100:
             if (vfunc_76()->y == 0) {
                 if ((mUpdateFrames & 15) == 0) {
                     func_020428ec();
                 }
-                c = 1;
-                d = c;
+                onClipTerrain = 1;
+                skipKindEffect = onClipTerrain;
             }
             break;
         case 8:
@@ -75,11 +75,11 @@ void UnkStruct_020346f0::func_0203dde4(Vec3 *b) {
             if (vfunc_76()->y == 0) {
                 if (mMoveKind != 26) {
                     if ((mUpdateFrames & 15) == 0) {
-                        if (b->x != 0 || b->z != 0) {
+                        if (velocity->x != 0 || velocity->z != 0) {
                             func_02042818();
                         }
                     }
-                    d = 1;
+                    skipKindEffect = 1;
                 }
             }
             break;
@@ -87,7 +87,7 @@ void UnkStruct_020346f0::func_0203dde4(Vec3 *b) {
             if (vfunc_76()->y == 0) {
                 if (mFootstepsEnabled != 0) {
                     if ((mUpdateFrames & 15) == 0) {
-                        if (b->x != 0 || b->z != 0) {
+                        if (velocity->x != 0 || velocity->z != 0) {
                             SpawnFootstepEffect();
                         }
                     }
@@ -95,28 +95,28 @@ void UnkStruct_020346f0::func_0203dde4(Vec3 *b) {
             }
             break;
     }
-    if (d == 0) {
+    if (skipKindEffect == 0) {
         switch (mMoveKind) {
             case 11:
                 if (mKind != 1) {
-                    func_0203dc48(b);
+                    SpawnMoveKind11Effect(velocity);
                 }
                 break;
             case 9:
-                func_0203db0c(b, mUpdateFrames);
+                SpawnMoveKind9Effect(velocity, mUpdateFrames);
                 break;
         }
     }
     if (mKind == 2 && mMoveKind == 39 && (mUpdateFrames & 31) == 0) {
-        Vec3 f;
-        SetVec(&f, 0, GetEffectHeight(), 4);
-        Vec3 *g = vfunc_76();
-        Vec3 h;
-        h.x = g->x;
-        h.y = g->y;
-        h.z = g->z;
-        Unk0206a318C i;
-        SpawnPlainEffect(&i, this, 0x148, &h, 0, &f, 0xffff);
+        Vec3 effectOffset;
+        SetVec(&effectOffset, 0, GetEffectHeight(), 4);
+        Vec3 *source = vfunc_76();
+        Vec3 position;
+        position.x = source->x;
+        position.y = source->y;
+        position.z = source->z;
+        Unk0206a318C effect;
+        SpawnPlainEffect(&effect, this, 0x148, &position, 0, &effectOffset, 0xffff);
     }
     if (mKind == 2 && vfunc_4() == 137) {
         if (mUnk_706 != 0) {
@@ -127,36 +127,36 @@ void UnkStruct_020346f0::func_0203dde4(Vec3 *b) {
                 if (mUnk_704 > 0x320) {
                     mUnk_704 = 0x320;
                 }
-                Vec3 *f = vfunc_76();
-                Vec3 g;
-                g.x = f->x;
-                g.y = f->y;
-                g.z = f->z;
-                Unk0206a318C h;
-                SpawnKindFlagEffect(&h, this, 0x11e, &g, 0, 0xffff);
-                Unk0206a318C i;
-                SpawnKindFlagEffect(&i, this, 0x187, &g, 0, 0xffff);
+                Vec3 *seriesSource = vfunc_76();
+                Vec3 seriesPos;
+                seriesPos.x = seriesSource->x;
+                seriesPos.y = seriesSource->y;
+                seriesPos.z = seriesSource->z;
+                Unk0206a318C seriesEffect;
+                SpawnKindFlagEffect(&seriesEffect, this, 0x11e, &seriesPos, 0, 0xffff);
+                Unk0206a318C secondEffect;
+                SpawnKindFlagEffect(&secondEffect, this, 0x187, &seriesPos, 0, 0xffff);
             }
         }
     }
-    func_0203d8fc(c);
+    UpdateClipAndShadow(onClipTerrain);
     if (vfunc_7() == 82) {
         if (mAnimation == 12) {
-            s32 f = -vfunc_76()->y << 7 >> 16;
-            mUnk_8a = f;
+            s32 depth = -vfunc_76()->y << 7 >> 16;
+            mUnk_8a = depth;
             mUnk_8c |= 2;
-            if (f >= -96 && (mUpdateFrames & 15) == 0) {
-                s32 g = vfunc_76()->x;
-                s32 h = vfunc_76()->z + 0x1000;
-                Vec3 i;
-                SetVec(&i, g, 0, h);
-                SpawnEffectPairAt(&i);
-                Vec3 j;
-                SetVec(&j, g - 0x2000, 0, h);
-                SpawnEffectPairAt(&j);
-                Vec3 k;
-                SetVec(&k, g + 0x2000, 0, h);
-                SpawnEffectPairAt(&k);
+            if (depth >= -96 && (mUpdateFrames & 15) == 0) {
+                s32 posX = vfunc_76()->x;
+                s32 posZ = vfunc_76()->z + 0x1000;
+                Vec3 centerPos;
+                SetVec(&centerPos, posX, 0, posZ);
+                SpawnEffectPairAt(&centerPos);
+                Vec3 leftPos;
+                SetVec(&leftPos, posX - 0x2000, 0, posZ);
+                SpawnEffectPairAt(&leftPos);
+                Vec3 rightPos;
+                SetVec(&rightPos, posX + 0x2000, 0, posZ);
+                SpawnEffectPairAt(&rightPos);
             }
         } else {
             mUnk_8c &= ~2;
@@ -164,47 +164,47 @@ void UnkStruct_020346f0::func_0203dde4(Vec3 *b) {
     }
 }
 
-void UnkStruct_020346f0::func_0203dc48(Vec3 *b) {
-    s32 c = 0;
+void UnkStruct_020346f0::SpawnMoveKind11Effect(Vec3 *velocity) {
+    s32 effectId = 0;
     switch (vfunc_7()) {
         case 55:
-            c = 100;
+            effectId = 100;
             break;
         case 56:
-            c = 0x176;
+            effectId = 0x176;
             break;
         case 117:
-            c = 0x13f;
+            effectId = 0x13f;
             break;
         case 118:
-            c = 0x179;
+            effectId = 0x179;
             break;
     }
-    if (c != 0) {
+    if (effectId != 0) {
         if ((mUpdateFrames & 31) == 0) {
-            if (b->x != 0 || b->z != 0) {
+            if (velocity->x != 0 || velocity->z != 0) {
                 if (vfunc_76()->y == 0) {
-                    s32 d = FX_Atan2(b->x, b->z);
-                    d = WrapRadians(d + (MapRandomBelow(2) != 0 ? 0x1922 : -0x1922));
-                    s32 e = MapRandomBelow(0x400);
-                    Vec3 *f = vfunc_76();
-                    Vec3 g;
-                    g.x = f->x;
-                    g.y = f->y;
-                    g.z = f->z;
-                    s32 h;
-                    if (d >= 0) {
-                        h = gSinCosTable[(((d << 16) / 0x6488 & 0xffff) >> 4) * 2];
+                    s32 angle = FX_Atan2(velocity->x, velocity->z);
+                    angle = WrapRadians(angle + (MapRandomBelow(2) != 0 ? 0x1922 : -0x1922));
+                    s32 distance = MapRandomBelow(0x400);
+                    Vec3 *source = vfunc_76();
+                    Vec3 position;
+                    position.x = source->x;
+                    position.y = source->y;
+                    position.z = source->z;
+                    s32 sine;
+                    if (angle >= 0) {
+                        sine = gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
                     } else {
-                        h = -gSinCosTable[(((-d << 16) / 0x6488 & 0xffff) >> 4) * 2];
+                        sine = -gSinCosTable[(((-angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
                     }
-                    g.x += -(e * h) >> 12;
-                    if (d < 0) {
-                        d = -d;
+                    position.x += -(distance * sine) >> 12;
+                    if (angle < 0) {
+                        angle = -angle;
                     }
-                    g.z += -(e * gSinCosTable[(((d << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1]) >> 12;
-                    Unk0206a318C i;
-                    SpawnKindFlagEffect(&i, this, c, &g, 0, 0xffff);
+                    position.z += -(distance * gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1]) >> 12;
+                    Unk0206a318C effect;
+                    SpawnKindFlagEffect(&effect, this, effectId, &position, 0, 0xffff);
                 }
             }
         }
@@ -214,7 +214,7 @@ void UnkStruct_020346f0::func_0203dc48(Vec3 *b) {
             case 73:
                 if (vfunc_76()->y == 0) {
                     if ((mUpdateFrames & 15) == 0) {
-                        if (b->x != 0 || b->z != 0) {
+                        if (velocity->x != 0 || velocity->z != 0) {
                             func_02042818();
                         }
                     }
@@ -224,80 +224,80 @@ void UnkStruct_020346f0::func_0203dc48(Vec3 *b) {
     }
 }
 
-void UnkStruct_020346f0::func_0203db0c(Vec3 *b, int c) {
-    s32 d = 0;
+void UnkStruct_020346f0::SpawnMoveKind9Effect(Vec3 *velocity, int frames) {
+    s32 scatters = 0;
     if (vfunc_76()->y == 0) {
         switch (vfunc_7()) {
             case 28:
             case 29:
-                d = 1;
+                scatters = 1;
                 break;
             default:
                 if (mKind != 1 && mHidden != 0) {
-                    d = 1;
+                    scatters = 1;
                 }
                 break;
         }
     }
-    if (d != 0 && (c & 7) == 0) {
-        if (b->x != 0 || b->z != 0) {
-            s32 f = FX_Atan2(b->x, b->z);
-            f = WrapRadians(f + (MapRandomBelow(2) != 0 ? 0x1922 : -0x1922));
-            s32 g = MapRandomBelow(0x800);
-            Vec3 *h = vfunc_76();
-            Vec3 i;
-            i.x = h->x;
-            i.y = h->y;
-            i.z = h->z;
-            s32 j;
-            if (f >= 0) {
-                j = gSinCosTable[(((f << 16) / 0x6488 & 0xffff) >> 4) * 2];
+    if (scatters != 0 && (frames & 7) == 0) {
+        if (velocity->x != 0 || velocity->z != 0) {
+            s32 angle = FX_Atan2(velocity->x, velocity->z);
+            angle = WrapRadians(angle + (MapRandomBelow(2) != 0 ? 0x1922 : -0x1922));
+            s32 distance = MapRandomBelow(0x800);
+            Vec3 *source = vfunc_76();
+            Vec3 position;
+            position.x = source->x;
+            position.y = source->y;
+            position.z = source->z;
+            s32 sine;
+            if (angle >= 0) {
+                sine = gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
             } else {
-                j = -gSinCosTable[(((-f << 16) / 0x6488 & 0xffff) >> 4) * 2];
+                sine = -gSinCosTable[(((-angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
             }
-            i.x += -(g * j) >> 12;
-            if (f < 0) {
-                f = -f;
+            position.x += -(distance * sine) >> 12;
+            if (angle < 0) {
+                angle = -angle;
             }
-            i.z += -(g * gSinCosTable[(((f << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1]) >> 12;
-            Unk0206a318C k;
-            SpawnPlainEffect(&k, this, 0x65, &i, 0, 0, 0xffff);
+            position.z += -(distance * gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1]) >> 12;
+            Unk0206a318C effect;
+            SpawnPlainEffect(&effect, this, 0x65, &position, 0, 0, 0xffff);
         }
     }
 }
 
-void UnkStruct_020346f0::func_0203daa0() {
+void UnkStruct_020346f0::UpdateShadowAlpha() {
     if (mUnk_520.mHidden == 0) {
-        s32 b = vfunc_76()->y;
+        s32 height = vfunc_76()->y;
         if (mMoveKind == 20) {
-            b = 0;
+            height = 0;
         } else if (mUnk_4a8 & 0x80) {
-            b = 0;
+            height = 0;
         }
-        s32 c = 32 - (b >> 31);
-        if (c < 0) {
-            c = 0;
+        s32 alpha = 32 - (height >> 31);
+        if (alpha < 0) {
+            alpha = 0;
         }
-        if (c > 32) {
-            c = 32;
+        if (alpha > 32) {
+            alpha = 32;
         }
-        if ((u32) c < mAlpha) {
-            SetShadowAlphaRate(&mUnk_520, c);
+        if ((u32) alpha < mAlpha) {
+            SetShadowAlphaRate(&mUnk_520, alpha);
         }
     }
 }
 
-void UnkStruct_020346f0::func_0203d8fc(int b) {
+void UnkStruct_020346f0::UpdateClipAndShadow(int onClipTerrain) {
     mUnk_665 = 0;
-    u8 c = mHidden;
-    if (c != 0 || b != 0) {
-        if (c != 0) {
+    u8 hidden = mHidden;
+    if (hidden != 0 || onClipTerrain != 0) {
+        if (hidden != 0) {
             mUnk_8c |= 1;
         } else if (mRecord->mUnk_13 == 1) {
-            s32 d = GetRampedTerrainHeight(&mUnk_2fc, vfunc_76());
-            s32 e = d - (vfunc_76()->y >> 9);
-            if (e > 0) {
-                mUnk_8a = e;
+            s32 terrainHeight = GetRampedTerrainHeight(&mUnk_2fc, vfunc_76());
+            s32 clipHeight = terrainHeight - (vfunc_76()->y >> 9);
+            if (clipHeight > 0) {
+                mUnk_8a = clipHeight;
                 mUnk_8c |= 2;
             } else {
                 mUnk_8c &= ~2;
@@ -311,8 +311,8 @@ void UnkStruct_020346f0::func_0203d8fc(int b) {
     } else {
         mUnk_8c &= ~2;
         mUnk_8c &= ~1;
-        u32 f = mState;
-        if (f == 43 || f == 52 || f == 54) {
+        u32 state = mState;
+        if (state == 43 || state == 52 || state == 54) {
             mUnk_520.mHidden = 1;
         } else {
             mUnk_520.mHidden = 0;
@@ -323,23 +323,23 @@ void UnkStruct_020346f0::func_0203d8fc(int b) {
             SpawnEffectBelow(&mUnk_554);
         }
         if (IsEffectAlive(&mUnk_554) != 0) {
-            Vec3 g;
-            SetVec(&g, 0, mUnk_8a << 9, 0);
-            SetEffectOffset(&mUnk_554, &g);
+            Vec3 offset;
+            SetVec(&offset, 0, mUnk_8a << 9, 0);
+            SetEffectOffset(&mUnk_554, &offset);
         }
     } else if (IsEffectAlive(&mUnk_554) != 0) {
         StopEffectBySerial(&mUnk_2f8->mUnk_19b0, &mUnk_554);
-        Unk0206a318B *g = 0;
-        mUnk_554.mUnk_00 = g;
-        if (g != 0) {
-            mUnk_554.mUnk_04 = g->mUnk_4c;
+        Unk0206a318B *cleared = NULL;
+        mUnk_554.mUnk_00 = cleared;
+        if (cleared != 0) {
+            mUnk_554.mUnk_04 = cleared->mUnk_4c;
         } else {
-            mUnk_554.mUnk_04 = (s32) g;
+            mUnk_554.mUnk_04 = (s32) cleared;
         }
     }
 }
 
-void UnkStruct_020346f0::func_0203d86c() {
+void UnkStruct_020346f0::UpdateHiddenGroundEffect() {
     if (mHidden != 0) {
         mUnk_8c |= 1;
         mUnk_520.mHidden = 1;
@@ -359,46 +359,46 @@ void UnkStruct_020346f0::func_0203d86c() {
     }
 }
 
-void UnkStruct_020346f0::func_0203d758() {
-    s32 d;
-    s32 e;
-    s32 f;
-    s32 h;
-    s32 b;
-    for (b = 0; b < mUnk_5f0; b++) {
-        Vec3 *c = vfunc_80();
-        d = c->x;
-        e = c->y;
-        f = c->z;
-        if (IsEffectAlive(&mUnk_574[b]) != 0) {
-            Vec3 g;
-            g.x = d;
-            g.y = e;
-            g.z = f;
-            h = WrapRadians(mUnk_5ec + b * (0x6488 / mUnk_5f0));
-            s32 i;
-            if (h >= 0) {
-                i = gSinCosTable[(((h << 16) / 0x6488 & 0xffff) >> 4) * 2];
+void UnkStruct_020346f0::UpdateOrbitEffects() {
+    s32 posX;
+    s32 posY;
+    s32 posZ;
+    s32 angle;
+    s32 slot;
+    for (slot = 0; slot < mUnk_5f0; slot++) {
+        Vec3 *source = vfunc_80();
+        posX = source->x;
+        posY = source->y;
+        posZ = source->z;
+        if (IsEffectAlive(&mUnk_574[slot]) != 0) {
+            Vec3 position;
+            position.x = posX;
+            position.y = posY;
+            position.z = posZ;
+            angle = WrapRadians(mUnk_5ec + slot * (0x6488 / mUnk_5f0));
+            s32 sine;
+            if (angle >= 0) {
+                sine = gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
             } else {
-                i = -gSinCosTable[(((-h << 16) / 0x6488 & 0xffff) >> 4) * 2];
+                sine = -gSinCosTable[(((-angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
             }
-            g.x += -(i * 0x3000) >> 12;
-            if (h < 0) {
-                h = -h;
+            position.x += -(sine * 0x3000) >> 12;
+            if (angle < 0) {
+                angle = -angle;
             }
-            g.z += -(gSinCosTable[(((h << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * 0x1800) >> 12;
-            Unk0206a318C *j = (Unk0206a318C *) ((u8 *) mUnk_574 + b * 8);
-            g.y = GetEffectPos(j)->y;
-            SetEffectPos(j, &g);
+            position.z += -(gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * 0x1800) >> 12;
+            Unk0206a318C *effect = (Unk0206a318C *) ((u8 *) mUnk_574 + slot * 8);
+            position.y = GetEffectPos(effect)->y;
+            SetEffectPos(effect, &position);
         }
     }
     mUnk_5ec = WrapRadians(mUnk_5ec + 0x8e);
 }
 
-void UnkStruct_020346f0::func_0203d708(Vec3 *b) {
+void UnkStruct_020346f0::UpdateActionEffect(Vec3 *velocity) {
     if (mUnk_680 != 0) {
         if (mMoveKind == 18) {
-            func_0203d68c();
+            UpdateAlphaFadeOutIn();
             return;
         }
         switch (GetIdleAction()) {
@@ -414,27 +414,27 @@ void UnkStruct_020346f0::func_0203d708(Vec3 *b) {
     }
 }
 
-void UnkStruct_020346f0::func_0203d68c() {
+void UnkStruct_020346f0::UpdateAlphaFadeOutIn() {
     if ((mUpdateFrames & 3) == 0) {
-        u32 b = mAlpha;
+        u32 alpha = mAlpha;
         switch (mUnk_680) {
             case 1:
-                if (b > 1) {
-                    mAlpha = b - 1;
-                    b = b - 1;
-                    SetShadowAlphaRate(&mUnk_520, b);
+                if (alpha > 1) {
+                    mAlpha = alpha - 1;
+                    alpha = alpha - 1;
+                    SetShadowAlphaRate(&mUnk_520, alpha);
                 }
-                if (b <= 1) {
+                if (alpha <= 1) {
                     mUnk_680 = 2;
                 }
                 break;
             case 2:
-                if (b < 31) {
-                    mAlpha = b + 1;
-                    b = b + 1;
-                    SetShadowAlphaRate(&mUnk_520, b);
+                if (alpha < 31) {
+                    mAlpha = alpha + 1;
+                    alpha = alpha + 1;
+                    SetShadowAlphaRate(&mUnk_520, alpha);
                 }
-                if (b >= 31) {
+                if (alpha >= 31) {
                     mAlpha = 30;
                     mUnk_680 = 0;
                 }

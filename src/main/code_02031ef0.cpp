@@ -68,7 +68,7 @@ void UnkStruct_020346f0::func_02033290(Vec3 *b) {
                     c = 0;
                 }
                 SetFacing(c);
-                mHeading = func_02044844(c);
+                mHeading = GetFacingHeading(c);
             }
             if ((mUpdateFrames & 0x1f) == 0) {
                 func_020425e0();
@@ -244,7 +244,7 @@ void UnkStruct_020346f0::func_02032e50(Vec3 *b) {
             break;
     }
     SetFacing(c);
-    mHeading = func_02044844(c);
+    mHeading = GetFacingHeading(c);
     mUnk_62b = (mUpdateFrames & 3) == 0 ? 1 : 0;
 }
 
@@ -294,7 +294,7 @@ void UnkStruct_020346f0::func_02032c20(Vec3 *b) {
         case 1:
             AddToVec(b, &mUnk_6b0);
             if (mStateTimer == 0) {
-                mTurnHeading = func_02044aa0(0x3244);
+                mTurnHeading = MapRandomSigned(0x3244);
                 mStateTimer = 120;
                 mStep = 2;
             }
@@ -449,7 +449,7 @@ void UnkStruct_020346f0::func_02032854(Vec3 *b) {
                     g = 0;
                 }
                 SetFacing(g);
-                mHeading = func_02044844(g);
+                mHeading = GetFacingHeading(g);
             }
             if ((mUpdateFrames & 0x1f) == 0) {
                 func_020425e0();

@@ -33,7 +33,7 @@ void UnkStruct_020346f0::AdvanceMoveState(Vec3 *move) {
     UpdateOvershootTargetAndClearCount();
     switch (mStep) {
         case 0:
-            mHeading = func_02044844(GetFacing());
+            mHeading = GetFacingHeading(GetFacing());
             mTurnOnly = FALSE;
             if (mState != 101) {
                 if (mKind == 1) {

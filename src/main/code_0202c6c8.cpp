@@ -52,7 +52,7 @@ void UpdatePokemonList(PokemonList *list) {
         }
     }
     for (object = list->mFirst; object != NULL; object = object->mUnk_490) {
-        func_0202dfa0(object);
+        CollidePokemonWithHitAreas(object);
     }
     for (object = list->mFirst; object != NULL; object = object->mUnk_490) {
         object->vfunc_66();

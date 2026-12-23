@@ -123,7 +123,7 @@ u16 UnkStruct_020346f0::AdvanceSwerveMove(Vec3 *move, int speed) {
         mRetargetTimer = MapRandomBelow(60) + 30;
         mTargetHeading = GetTargetHeading();
         v = mHeading;
-        mHeading = WrapRadians(v + func_02044aa0(2) * 0x1922);
+        mHeading = WrapRadians(v + MapRandomSigned(2) * 0x1922);
         if (mState == 22) {
             mTargetHeight = 0;
         } else {

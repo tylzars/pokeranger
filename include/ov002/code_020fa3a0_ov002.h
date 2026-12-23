@@ -1091,7 +1091,7 @@ public:
     /* b9ac */ void *mUnk_b9ac;
     /* b9b0 */ SaveData *mUnk_b9b0;
     /* b9b4 */ s32 mUnk_b9b4;
-    /* b9b8 */ UnkStruct_02047104 mUnk_b9b8[1];
+    /* b9b8 */ TouchLine mUnk_b9b8[1];
     /* bf90 */ s32 mUnk_bf90;
     /* bf94 */ u16 mUnk_bf94;
     /* bf96 */ u8 pad_bf96[0x2];

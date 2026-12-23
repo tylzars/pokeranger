@@ -22,8 +22,8 @@ void func_020261d0(CaptureLine *a) {
     Unk0206a318C p;
     Unk0206a318C q;
     Vec3 v;
-    Unk02026ff0B *r;
-    Unk02026ff0B *u;
+    LineCharacter *r;
+    LineCharacter *u;
     func_0202601c(a);
     if (a->mUnk_4c94 != 0) {
         v = a->mUnk_4cac;
@@ -44,19 +44,19 @@ void func_020261d0(CaptureLine *a) {
         if (IsCharacterHandleValid(r) != 0) {
             UnkStruct_020346f0 *x;
             if (IsCharacterHandleValid(r) != 0) {
-                x = (UnkStruct_020346f0 *) r->mUnk_00.mUnk_00;
+                x = (UnkStruct_020346f0 *) r->mCharacter.mUnk_00;
             } else {
                 x = 0;
             }
             x->ReactToLineBreak();
             x->ResetCaptureCount();
-            SetCharacterHandle(&r->mUnk_00, 0);
+            SetCharacterHandle(&r->mCharacter, 0);
         }
     }
     for (k = 0; k < 10; k++) {
         u = &a->mUnk_4d30[k];
         if (IsCharacterHandleValid(u) != 0) {
-            SetCharacterHandle(&u->mUnk_00, 0);
+            SetCharacterHandle(&u->mCharacter, 0);
         }
     }
     func_02020478(a);

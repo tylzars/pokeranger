@@ -20,7 +20,7 @@ void UnkStruct_020346f0::UpdateCurrentState() {
         }
         func_02004a24((UnkStruct_02007bc4 *) this);
         if (mUnk_5f0 != 0) {
-            func_0203e130();
+            SpawnOrbitEffects();
         }
         if (UpdateBeforeState(this) == 0) {
             SetVec(&velocity, 0, 0, 0);
@@ -169,13 +169,13 @@ void UnkStruct_020346f0::UpdateCurrentState() {
                     UpdateLeapOutState(&velocity);
                     break;
                 case 47:
-                    func_0202ec10(&velocity);
+                    UpdatePulseKiriOnState(&velocity);
                     break;
                 case 48:
-                    func_0202eac8(&velocity);
+                    UpdatePulseKiriOffState(&velocity);
                     break;
                 case 49:
-                    func_0202e9c4(&velocity);
+                    UpdateTurningEffectState(&velocity);
                     break;
                 case 50:
                     if (!TryReact(0)) {
@@ -186,19 +186,19 @@ void UnkStruct_020346f0::UpdateCurrentState() {
                     UpdateLandingState(&velocity);
                     break;
                 case 52:
-                    func_0202f58c(&velocity);
+                    UpdateSpawnPairState(&velocity);
                     break;
                 case 53:
-                    func_0202f314(&velocity);
+                    UpdateCirclingState(&velocity);
                     break;
                 case 54:
-                    func_0202f1f4(&velocity);
+                    UpdateHiddenRunState(&velocity);
                     break;
                 case 55:
-                    func_0202f15c(&velocity);
+                    UpdateTransformState(&velocity);
                     break;
                 case 56:
-                    func_0202effc(&velocity);
+                    UpdateOutAndBackState(&velocity);
                     break;
                 case 57:
                     func_02033ae8(&velocity);
@@ -297,10 +297,10 @@ void UnkStruct_020346f0::UpdateCurrentState() {
                     }
                     break;
                 case 87:
-                    func_0202eeec(&velocity);
+                    UpdateShakeState(&velocity);
                     break;
                 case 88:
-                    func_0202ecc8(&velocity);
+                    UpdateDropShakeState(&velocity);
                     break;
                 case 89:
                 case 90:
@@ -316,19 +316,19 @@ void UnkStruct_020346f0::UpdateCurrentState() {
                     func_020353cc(&velocity);
                     break;
                 case 94:
-                    func_0202e838(&velocity);
+                    UpdateNewSpeciesState(&velocity);
                     break;
                 case 95:
-                    func_0202e630(&velocity);
+                    UpdateRandomEffectState(&velocity);
                     break;
                 case 96:
-                    func_0202e5cc(&velocity);
+                    UpdateStartEffectSeriesState(&velocity);
                     break;
                 case 97:
-                    func_0202e480(&velocity);
+                    UpdateSpawnFlanksState(&velocity);
                     break;
                 case 98:
-                    func_0202e338(&velocity);
+                    UpdateAimedEffectState(&velocity);
                     break;
                 case 100:
                     func_0203526c(&velocity);
@@ -383,8 +383,8 @@ void UnkStruct_020346f0::UpdateCurrentState() {
             mUnk_3b4.x = x;
             mUnk_3b4.y = y;
             mUnk_3b4.z = z;
-            func_0203d708(&velocity);
-            func_0203e0cc(&velocity);
+            UpdateActionEffect(&velocity);
+            UpdateMoveEffects(&velocity);
         }
         func_0203ca1c(this);
     }

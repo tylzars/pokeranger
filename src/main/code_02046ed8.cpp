@@ -13,123 +13,123 @@
 
 static const Vec4 data_020dd980 = {-0xc00, 0xc00, 0x1000, -0x1000};
 
-UnkStruct_02047104::UnkStruct_02047104() : mUnk_00(0), mUnk_01(0), mUnk_02(0), mUnk_03(0), mUnk_04(16), mUnk_64(0) {
-    func_02066aa8(&mUnk_320, "fieldline/top.dat");
-    SetBillboardDataAndRestart(&mUnk_320, func_02066a88(&mUnk_320, 1));
-    func_020669d0(&mUnk_320, 30);
-    mUnk_320.mUnk_70 = 0x1000;
-    mUnk_320.mUnk_74 = 0x1000;
-    mUnk_320.mUnk_78 = 0x1000;
-    func_02066aa8(&mUnk_68, "fieldline/body.dat");
-    SetBillboardDataAndRestart(&mUnk_68, func_02066a88(&mUnk_68, 0));
-    func_020669d0(&mUnk_68, 30);
-    mUnk_68.mUnk_70 = 0x1000;
-    mUnk_68.mUnk_74 = 0x1000;
-    mUnk_68.mUnk_78 = 0x1000;
-    Vec3 v = {0, 0, 0};
-    mUnk_58 = v;
-    Vec3 *t = &mUnk_58;
-    mUnk_4c = *t;
-    Vec4 w = data_020dd980;
-    mUnk_08.mUnk_40 = 2;
-    mUnk_08.mUnk_30 = w.x;
-    mUnk_08.mUnk_34 = w.y;
-    mUnk_08.mUnk_38 = w.z;
-    mUnk_08.mUnk_3c = w.wComponent;
+TouchLine::TouchLine() : mHidden(0), mDragging(0), mHoldAfterDrag(0), mDragLocked(0), mHoldTimer(16), mDotPhase(0) {
+    func_02066aa8(&mTopBillboard, "fieldline/top.dat");
+    SetBillboardDataAndRestart(&mTopBillboard, func_02066a88(&mTopBillboard, 1));
+    func_020669d0(&mTopBillboard, 30);
+    mTopBillboard.mUnk_70 = 0x1000;
+    mTopBillboard.mUnk_74 = 0x1000;
+    mTopBillboard.mUnk_78 = 0x1000;
+    func_02066aa8(&mBodyBillboard, "fieldline/body.dat");
+    SetBillboardDataAndRestart(&mBodyBillboard, func_02066a88(&mBodyBillboard, 0));
+    func_020669d0(&mBodyBillboard, 30);
+    mBodyBillboard.mUnk_70 = 0x1000;
+    mBodyBillboard.mUnk_74 = 0x1000;
+    mBodyBillboard.mUnk_78 = 0x1000;
+    Vec3 zero = {0, 0, 0};
+    mEndPos = zero;
+    Vec3 *end = &mEndPos;
+    mStartPos = *end;
+    Vec4 values = data_020dd980;
+    mCamera.mUnk_40 = 2;
+    mCamera.mUnk_30 = values.x;
+    mCamera.mUnk_34 = values.y;
+    mCamera.mUnk_38 = values.z;
+    mCamera.mUnk_3c = values.wComponent;
 }
 
-void UnkStruct_02047104::func_02046ed8() {
-    s32 j;
-    s32 k;
-    s32 e;
-    s32 f;
-    s32 g;
-    s32 h;
-    s32 i;
-    s32 l;
-    s32 n;
-    s32 q;
+void TouchLine::Draw() {
+    s32 deltaX;
+    s32 deltaY;
+    s32 dirY;
+    s32 stepX;
+    s32 stepY;
+    s32 offsetX;
+    s32 offsetY;
+    s32 startY;
+    s32 phase;
+    s32 length;
     s32 m;
-    s32 o;
-    s32 p;
-    s32 t;
-    if (mUnk_01 == 0) {
-        if (mUnk_02 != 0) {
-            if (mUnk_04 != 0) {
-                mUnk_04--;
+    s32 lengthSquaredOrDirX;
+    s32 dotX;
+    s32 dotY;
+    if (mDragging == 0) {
+        if (mHoldAfterDrag != 0) {
+            if (mHoldTimer != 0) {
+                mHoldTimer--;
             }
         } else {
-            mUnk_04 = 0;
+            mHoldTimer = 0;
         }
     }
-    if (mUnk_00 != 0) {
+    if (mHidden != 0) {
         return;
     }
-    if (mUnk_04 == 0) {
+    if (mHoldTimer == 0) {
         return;
     }
-    if (((Unk02046ed8A *) &mUnk_08)->vfunc_0() == 0) {
+    if (((Unk02046ed8A *) &mCamera)->vfunc_0() == 0) {
         return;
     }
-    Vec3 a = mUnk_4c;
-    Vec3 b = mUnk_58;
-    a.x >>= 7;
-    a.y >>= 7;
-    b.x >>= 7;
-    b.y >>= 7;
-    p = a.x - 0x1000u;
-    l = ((a.y - 0xc00) << 8) / 0x100;
-    Vec3 c;
-    c.x = b.x - 0x1000;
-    c.y = ((b.y - 0xc00) << 8) / 0x100;
-    c.z = 0;
+    Vec3 start = mStartPos;
+    Vec3 end = mEndPos;
+    start.x >>= 7;
+    start.y >>= 7;
+    end.x >>= 7;
+    end.y >>= 7;
+    dotX = start.x - 0x1000u;
+    startY = ((start.y - 0xc00) << 8) / 0x100;
+    Vec3 endDrawPos;
+    endDrawPos.x = end.x - 0x1000;
+    endDrawPos.y = ((end.y - 0xc00) << 8) / 0x100;
+    endDrawPos.z = 0;
     reg_G3_TEXIMAGE_PARAM = 0x20000000;
     reg_G3_POLYGON_ATTR = 0x001e00c0;
-    j = p - c.x;
-    k = l - c.y;
-    o = (s32) (((s64) j * j + 0x800) >> 12) + (s32) (((s64) k * k + 0x800) >> 12);
-    if (o > 40) {
-        func_02066a68(&mUnk_320);
-        SetBillboardPosition(&mUnk_320, &c);
-        DrawBillboard(&mUnk_320);
+    deltaX = dotX - endDrawPos.x;
+    deltaY = startY - endDrawPos.y;
+    lengthSquaredOrDirX = (s32) (((s64) deltaX * deltaX + 0x800) >> 12) + (s32) (((s64) deltaY * deltaY + 0x800) >> 12);
+    if (lengthSquaredOrDirX > 40) {
+        func_02066a68(&mTopBillboard);
+        SetBillboardPosition(&mTopBillboard, &endDrawPos);
+        DrawBillboard(&mTopBillboard);
     }
-    Vec3 d;
-    if (o > 140) {
-        q = FX_Sqrt(o);
-        s32 r;
+    Vec3 dotPos;
+    if (lengthSquaredOrDirX > 140) {
+        length = FX_Sqrt(lengthSquaredOrDirX);
+        s32 distance;
         s32 s;
-        o = DivideFixed(j, q);
-        e = DivideFixed(k, q);
-        if (mUnk_02 != 0) {
-            if (mUnk_01 != 0) {
-                mUnk_68.mUnk_87 = 0;
+        lengthSquaredOrDirX = DivideFixed(deltaX, length);
+        dirY = DivideFixed(deltaY, length);
+        if (mHoldAfterDrag != 0) {
+            if (mDragging != 0) {
+                mBodyBillboard.mUnk_87 = 0;
             } else {
-                mUnk_68.mUnk_87 = 1;
+                mBodyBillboard.mUnk_87 = 1;
             }
         } else {
-            mUnk_68.mUnk_87 = 2;
+            mBodyBillboard.mUnk_87 = 2;
         }
-        func_02066a68(&mUnk_68);
-        r = 0x400;
-        f = DivideFixed(o, 0x8000);
-        g = DivideFixed(e, 0x8000);
-        p -= f;
-        t = l - g;
-        n = mUnk_64;
-        h = f / 32 * n;
-        i = g / 32 * n;
-        for (; r <= q; r += 0x200) {
-            d.x = p - h;
-            d.y = t - i;
-            d.z = 0;
-            p -= f;
-            t -= g;
-            SetBillboardPosition(&mUnk_68, &d);
-            DrawBillboard(&mUnk_68);
+        func_02066a68(&mBodyBillboard);
+        distance = 0x400;
+        stepX = DivideFixed(lengthSquaredOrDirX, 0x8000);
+        stepY = DivideFixed(dirY, 0x8000);
+        dotX -= stepX;
+        dotY = startY - stepY;
+        phase = mDotPhase;
+        offsetX = stepX / 32 * phase;
+        offsetY = stepY / 32 * phase;
+        for (; distance <= length; distance += 0x200) {
+            dotPos.x = dotX - offsetX;
+            dotPos.y = dotY - offsetY;
+            dotPos.z = 0;
+            dotX -= stepX;
+            dotY -= stepY;
+            SetBillboardPosition(&mBodyBillboard, &dotPos);
+            DrawBillboard(&mBodyBillboard);
         }
-        mUnk_64 += 4;
-        if (mUnk_64 > 32) {
-            mUnk_64 -= 32;
+        mDotPhase += 4;
+        if (mDotPhase > 32) {
+            mDotPhase -= 32;
         }
     }
 }

@@ -17,6 +17,6 @@ public:
     /* 04 */ u8 mUnk_04;
 };
 
-s32 func_0202dfa0(UnkStruct_020346f0 *a);
-void func_0202df94(UnkStruct_020346f0 *a, HitArea *b);
-void func_0202df28(UnkStruct_020346f0 *a, Unk020655e0 *b, UnkStruct_020346f0 *c);
+s32 CollidePokemonWithHitAreas(UnkStruct_020346f0 *pokemon);
+void ApplyPokemonHitArea(UnkStruct_020346f0 *pokemon, HitArea *area);
+void RunTowardHitSource(UnkStruct_020346f0 *pokemon, Unk020655e0 *area, UnkStruct_020346f0 *source);

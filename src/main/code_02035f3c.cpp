@@ -134,7 +134,7 @@ void UnkStruct_020346f0::func_02036e08(Vec3 *b) {
             break;
         case 1:
             SetMoveAnimation();
-            SetFacing(func_02044854(GetTargetHeading()));
+            SetFacing(GetPokemonHeadingQuadrant(GetTargetHeading()));
             mUnk_2b6 = 2;
             mStep = 2;
             break;

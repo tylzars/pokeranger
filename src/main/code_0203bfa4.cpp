@@ -352,7 +352,7 @@ void func_0203c668(UnkStruct_020346f0 *a, Vec3 *b) {
             }
         }
     }
-    a->mHeading = func_02044844(a->GetFacing());
+    a->mHeading = GetFacingHeading(a->GetFacing());
 }
 
 void func_0203c3c8(UnkStruct_020346f0 *a) {
@@ -383,7 +383,7 @@ void func_0203c3c8(UnkStruct_020346f0 *a) {
                     u16 *p = &a->mUnk_706;
                     *p = 0;
                     a->mUnk_704 = *p;
-                    func_0202cd68(a, 0x89);
+                    SetPokemonSpecies(a, 0x89);
                     a->SetState(0x60);
                 }
             }
@@ -517,7 +517,7 @@ int func_0203bfa4(UnkStruct_020346f0 *a) {
         switch (a->vfunc_4()) {
             case 6:
                 RequestEffectFinishByOwner(&a->mUnk_2f8->mUnk_19b0, (s32) a);
-                func_0202cd68(a, 8);
+                SetPokemonSpecies(a, 8);
                 a->mUnk_6f0 = MapRandomBelow(60) + 0xe10;
                 return 0;
             case 7:
@@ -527,7 +527,7 @@ int func_0203bfa4(UnkStruct_020346f0 *a) {
                 }
                 return 0;
             case 8:
-                func_0202cd68(a, 6);
+                SetPokemonSpecies(a, 6);
                 a->SetState(0x5f);
                 return 1;
             case 0xdb: {
@@ -556,7 +556,7 @@ int func_0203bfa4(UnkStruct_020346f0 *a) {
                 }
                 break;
             case 0xcf:
-                func_0202cd68(a, 0xce);
+                SetPokemonSpecies(a, 0xce);
                 if (a->mUnk_2f8->mUnk_374.mPulseKiriOn != 0) {
                     a->SetState(0x30);
                     return 1;
@@ -569,7 +569,7 @@ int func_0203bfa4(UnkStruct_020346f0 *a) {
                     q = &a->mUnk_706;
                     *q = 0;
                     a->mUnk_704 = *q;
-                    func_0202cd68(a, 0x89);
+                    SetPokemonSpecies(a, 0x89);
                     a->SetState(0x60);
                     return 1;
                 }
@@ -583,7 +583,7 @@ int func_0203bfa4(UnkStruct_020346f0 *a) {
                 q = &a->mUnk_706;
                 *q = 0;
                 a->mUnk_704 = *q;
-                func_0202cd68(a, 0x88);
+                SetPokemonSpecies(a, 0x88);
                 return 0;
             }
             case 0x8c:
@@ -608,7 +608,7 @@ int func_0203bfa4(UnkStruct_020346f0 *a) {
             }
             case 0xcf:
                 if (a->mUnk_2f8->mUnk_374.mPulseKiriOn == 0) {
-                    func_0202cd68(a, 0xce);
+                    SetPokemonSpecies(a, 0xce);
                 }
                 return 0;
         }

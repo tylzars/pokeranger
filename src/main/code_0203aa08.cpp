@@ -182,7 +182,7 @@ int UnkStruct_020346f0::TryTargetSightAction(int distance, Vec3 *targetPos, int 
                 if (func_02040288(this) != 0) {
                     mRepeatsEffect = 1;
                     mHeading = angle;
-                    SetFacing(func_02044854(angle));
+                    SetFacing(GetPokemonHeadingQuadrant(angle));
                     SetState(state);
                     return TRUE;
                 }
@@ -191,7 +191,7 @@ int UnkStruct_020346f0::TryTargetSightAction(int distance, Vec3 *targetPos, int 
         case 36:
             if (mState != 12) {
                 if (func_02040288(this) != 0) {
-                    SetFacing(func_02044854(angle));
+                    SetFacing(GetPokemonHeadingQuadrant(angle));
                     SetState(12);
                     return TRUE;
                 }
@@ -200,7 +200,7 @@ int UnkStruct_020346f0::TryTargetSightAction(int distance, Vec3 *targetPos, int 
         case 54:
             if (mState != 13) {
                 if (func_02040288(this) != 0) {
-                    SetFacing(func_02044854(angle));
+                    SetFacing(GetPokemonHeadingQuadrant(angle));
                     SetState(13);
                     return TRUE;
                 }
@@ -235,7 +235,7 @@ int UnkStruct_020346f0::TryTargetSightAction(int distance, Vec3 *targetPos, int 
                 if (mUnk_626 == 0 || mHidden == 0) {
                     mUnk_6a0 = mRecord->mUnk_28->mUnk_07;
                     mHeading = angle;
-                    SetFacing(func_02044854(angle));
+                    SetFacing(GetPokemonHeadingQuadrant(angle));
                     func_020426a4();
                     mTargetX = targetPos->x;
                     mTargetY = targetPos->y;
@@ -289,7 +289,7 @@ int UnkStruct_020346f0::TryTargetSightAction(int distance, Vec3 *targetPos, int 
             if (mState != 14) {
                 if (func_02040288(this) != 0) {
                     mHeading = angle;
-                    SetFacing(func_02044854(angle));
+                    SetFacing(GetPokemonHeadingQuadrant(angle));
                     reach = GetIdleActionValue() << 9;
                     if (distance > reach) {
                         reach = distance;

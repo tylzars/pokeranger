@@ -10,9 +10,9 @@ inline Billboard::~Billboard() {
     DestructTextureVram(&mUnk_3c);
 }
 
-Billboard *func_02027fbc(Billboard *a) {
-    *(void **) a = data_020e6338;
-    a->Billboard::~Billboard();
-    ::operator delete(a);
-    return a;
+Billboard *DeleteLineBillboard(Billboard *billboard) {
+    *(void **) billboard = data_020e6338;
+    billboard->Billboard::~Billboard();
+    ::operator delete(billboard);
+    return billboard;
 }

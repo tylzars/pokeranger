@@ -3,38 +3,38 @@
 #include "main/code_02026ff0.h"
 #include "main/code_02007818.h"
 
-void func_02026f78(CaptureLine *a) {
+void RemoveAllLineCharacters(CaptureLine *line) {
     s32 i;
     s32 j;
-    UnkStruct_020346f0 *t = 0;
-    Unk02003260A *u = 0;
-    Unk02003260A *v = 0;
-    Unk02026ff0B *p;
-    Unk02026ff0B *q;
+    UnkStruct_020346f0 *noCharacter = NULL;
+    Unk02003260A *emptyLooped = NULL;
+    Unk02003260A *emptyRepeat = NULL;
+    LineCharacter *entry;
+    LineCharacter *repeatEntry;
     for (i = 0; i < 10; i++) {
-        p = &a->mUnk_4cb8[i];
-        if (IsCharacterHandleValid(p) != 0) {
-            UnkStruct_020346f0 *x;
-            if (IsCharacterHandleValid(p) != 0) {
-                x = (UnkStruct_020346f0 *) p->mUnk_00.mUnk_00;
+        entry = &line->mUnk_4cb8[i];
+        if (IsCharacterHandleValid(entry) != 0) {
+            UnkStruct_020346f0 *character;
+            if (IsCharacterHandleValid(entry) != 0) {
+                character = (UnkStruct_020346f0 *) entry->mCharacter.mUnk_00;
             } else {
-                x = t;
+                character = noCharacter;
             }
-            x->ResetCaptureCount();
-            SetCharacterHandle(&p->mUnk_00, u);
+            character->ResetCaptureCount();
+            SetCharacterHandle(&entry->mCharacter, emptyLooped);
         }
     }
     for (j = 0; j < 10; j++) {
-        q = &a->mUnk_4d30[j];
-        if (IsCharacterHandleValid(q) != 0) {
-            SetCharacterHandle(&q->mUnk_00, v);
+        repeatEntry = &line->mUnk_4d30[j];
+        if (IsCharacterHandleValid(repeatEntry) != 0) {
+            SetCharacterHandle(&repeatEntry->mCharacter, emptyRepeat);
         }
     }
 }
 
-s32 func_02026f58(CaptureLine *a) {
-    if (a->mUnk_e1f8 == 16) {
-        return a->mUnk_1010 << 1;
+s32 GetLineLengthLimit(CaptureLine *line) {
+    if (line->mUnk_e1f8 == 16) {
+        return line->mUnk_1010 << 1;
     }
-    return a->mUnk_1010;
+    return line->mUnk_1010;
 }

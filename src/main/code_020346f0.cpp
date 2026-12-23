@@ -134,7 +134,7 @@ void UnkStruct_020346f0::func_02034f78(Vec3 *p) {
                 mTargetHeight = mTargetY;
                 ResetMoveState();
                 mHeading = GetTargetHeading();
-                SetFacing(func_02044854(mHeading));
+                SetFacing(GetPokemonHeadingQuadrant(mHeading));
                 mStep = 1;
             }
             break;
@@ -175,7 +175,7 @@ void UnkStruct_020346f0::func_02034de8(Vec3 *p) {
         case 0:
             SetAnimation(13);
             mHeading = GetTargetHeading();
-            SetFacing(func_02044854(mHeading));
+            SetFacing(GetPokemonHeadingQuadrant(mHeading));
             mTargetHeight = mTargetY;
             ResetMoveState();
             mStep = 1;
@@ -221,7 +221,7 @@ void UnkStruct_020346f0::func_02034ca0(Vec3 *p) {
             mStep = 1;
         case 1: {
             Vec3 v;
-            if (func_02044948(&v)) {
+            if (GetLineTailMapPos(&v)) {
                 mTargetX = v.x;
                 mTargetY = v.y;
                 mTargetZ = v.z;

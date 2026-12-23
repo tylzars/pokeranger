@@ -346,7 +346,7 @@ ModeField::~ModeField() {
     data_020f1904 = 0;
 }
 
-UnkStruct_02047104::~UnkStruct_02047104() {}
+TouchLine::~TouchLine() {}
 
 void ModeField::func_v98(SaveData *b) {
     Unk020fb90c *p = mUnk_bfa4[gGameData->mLocalPlayerIndex];
@@ -10821,51 +10821,51 @@ s32 ModeField::TPTargetHpgauge::func_v70(s32 a, s32 b) {
 }
 
 void ModeField::vfunc_2(s32 a) {
-    mUnk_b9b8[a].mUnk_01 = 1;
-    mUnk_b9b8[a].mUnk_03 = 0;
-    mUnk_b9b8[a].mUnk_04 = 16;
+    mUnk_b9b8[a].mDragging = 1;
+    mUnk_b9b8[a].mDragLocked = 0;
+    mUnk_b9b8[a].mHoldTimer = 16;
 }
 
 void ModeField::vfunc_3(s32 a, u8 b) {
-    mUnk_b9b8[a].mUnk_02 = b;
+    mUnk_b9b8[a].mHoldAfterDrag = b;
 }
 
 void ModeField::vfunc_4(s32 a) {
-    mUnk_b9b8[a].mUnk_01 = 0;
+    mUnk_b9b8[a].mDragging = 0;
 }
 
 void ModeField::vfunc_5(s32 a) {
-    mUnk_b9b8[a].mUnk_01 = 0;
+    mUnk_b9b8[a].mDragging = 0;
 }
 
 void ModeField::vfunc_6(s32 a, u8 b) {
-    mUnk_b9b8[a].mUnk_03 = b;
+    mUnk_b9b8[a].mDragLocked = b;
 }
 
 void ModeField::vfunc_7(s32 a, Vec3 *b) {
-    if (mUnk_b9b8[a].mUnk_03 == 0) {
-        mUnk_b9b8[a].mUnk_4c.x = b->x;
-        mUnk_b9b8[a].mUnk_4c.y = b->y;
-        mUnk_b9b8[a].mUnk_4c.z = b->z;
+    if (mUnk_b9b8[a].mDragLocked == 0) {
+        mUnk_b9b8[a].mStartPos.x = b->x;
+        mUnk_b9b8[a].mStartPos.y = b->y;
+        mUnk_b9b8[a].mStartPos.z = b->z;
     }
 }
 
 void ModeField::vfunc_8(s32 a, Vec3 *b) {
-    if (mUnk_b9b8[a].mUnk_03 == 0) {
-        mUnk_b9b8[a].mUnk_58.x = b->x;
-        mUnk_b9b8[a].mUnk_58.y = b->y;
-        mUnk_b9b8[a].mUnk_58.z = b->z;
+    if (mUnk_b9b8[a].mDragLocked == 0) {
+        mUnk_b9b8[a].mEndPos.x = b->x;
+        mUnk_b9b8[a].mEndPos.y = b->y;
+        mUnk_b9b8[a].mEndPos.z = b->z;
     }
 }
 
 void ModeField::vfunc_9(s32 a) {
-    mUnk_b9b8[a].func_02046ed8();
+    mUnk_b9b8[a].Draw();
 }
 
 void ModeField::vfunc_10(s32 a) {}
 
 void ModeField::vfunc_11(s32 a, u8 b) {
-    mUnk_b9b8[a].mUnk_00 = b;
+    mUnk_b9b8[a].mHidden = b;
 }
 
 void ModeField::func_v110(s32 a) {

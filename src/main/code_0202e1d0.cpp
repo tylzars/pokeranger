@@ -41,11 +41,11 @@
 
 #pragma thumb on
 
-void UnkStruct_020346f0::func_0202f58c(Vec3 *b) {
-    s32 k;
-    UnkStruct_020346f0 *p;
+void UnkStruct_020346f0::UpdateSpawnPairState(Vec3 *velocity) {
+    s32 time;
+    UnkStruct_020346f0 *spawned;
     s32 i;
-    s32 t;
+    s32 species;
     switch (mStep) {
         case 0:
             SetAnimation(5);
@@ -65,13 +65,13 @@ void UnkStruct_020346f0::func_0202f58c(Vec3 *b) {
             if (mStateTimer == 0) {
                 vfunc_74(func_02040720(this));
                 for (i = 0; i < 2; i++) {
-                    t = vfunc_4();
-                    if (t == 142) {
-                        t = 143;
+                    species = vfunc_4();
+                    if (species == 142) {
+                        species = 143;
                     }
-                    Vec3 w = func_02040720(this);
-                    p = func_02040140(this, t, &w, mHeading);
-                    p->func_0203f858(this);
+                    Vec3 spawnPoint = func_02040720(this);
+                    spawned = func_02040140(this, species, &spawnPoint, mHeading);
+                    spawned->func_0203f858(this);
                 }
                 mStep = 10;
             }
@@ -92,8 +92,8 @@ void UnkStruct_020346f0::func_0202f58c(Vec3 *b) {
             if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
                 SetAnimation(0);
                 func_02042e3c(1);
-                k = mNoActionTimer;
-                if (k < 480) {
+                time = mNoActionTimer;
+                if (time < 480) {
                     mNoActionTimer = 480;
                 }
                 SetState(2);
@@ -102,28 +102,28 @@ void UnkStruct_020346f0::func_0202f58c(Vec3 *b) {
     }
 }
 
-void UnkStruct_020346f0::func_0202f314(Vec3 *b) {
-    s32 k;
-    Vec3 w;
-    Vec3 t;
-    s32 m;
-    s32 e;
-    s32 c;
-    s32 *p;
+void UnkStruct_020346f0::UpdateCirclingState(Vec3 *velocity) {
+    s32 time;
+    Vec3 offset;
+    Vec3 facingOffset;
+    s32 speed;
+    s32 value;
+    s32 angle;
+    s32 *heading;
     u16 *q;
-    Vec3 *d;
+    Vec3 *offsetPtr;
     switch (mStep) {
         case 0:
             SetAnimation(8);
             func_020426a4();
             func_02042e7c();
-            const Vec3 &v = func_02040720(this);
-            mTargetX = v.x;
-            mTargetY = v.y;
-            mTargetZ = v.z;
-            p = &mTurnHeading;
-            *p = GetTargetHeading();
-            mStateValue = *p;
+            const Vec3 &point = func_02040720(this);
+            mTargetX = point.x;
+            mTargetY = point.y;
+            mTargetZ = point.z;
+            heading = &mTurnHeading;
+            *heading = GetTargetHeading();
+            mStateValue = *heading;
             mStep = 1;
             break;
 
@@ -132,41 +132,45 @@ void UnkStruct_020346f0::func_0202f314(Vec3 *b) {
                 SetAnimation(3);
                 mUnk_6a0 = mRecord->mUnk_28->mUnk_07;
                 mUnk_2be = 2;
-                t = GetFacingPointOffset(GetFacing());
-                d = &t;
-                e = d->y;
-                SetVec(&w, 0, e, 0);
-                SpawnRecordEffect(&mRecordEffect, GetFacing(), &w, 0);
+                facingOffset = GetFacingPointOffset(GetFacing());
+                offsetPtr = &facingOffset;
+                value = offsetPtr->y;
+                SetVec(&offset, 0, value, 0);
+                SpawnRecordEffect(&mRecordEffect, GetFacing(), &offset, 0);
                 mStateTimer = 180;
                 mStep = 2;
             }
             break;
 
         case 2:
-            m = GetRunSpeed();
-            p = &mStateValue;
-            *p = WrapRadians(*p - 428);
-            b->x = b->x + (-(m * ((*p >= 0) ? (gSinCosTable[(((*p << 16) / 0x6488 & 0xffff) >> 4) * 2])
-                                            : (-gSinCosTable[(((-(*p) << 16) / 0x6488 & 0xffff) >> 4) * 2]))) >>
-                           12);
-            c = mStateValue;
-            if (c < 0) {
-                c = -c;
+            speed = GetRunSpeed();
+            heading = &mStateValue;
+            *heading = WrapRadians(*heading - 428);
+            velocity->x =
+                velocity->x +
+                (-(speed * ((*heading >= 0) ? (gSinCosTable[(((*heading << 16) / 0x6488 & 0xffff) >> 4) * 2])
+                                            : (-gSinCosTable[(((-(*heading) << 16) / 0x6488 & 0xffff) >> 4) * 2]))) >>
+                 12);
+            angle = mStateValue;
+            if (angle < 0) {
+                angle = -angle;
             }
-            b->z = b->z + (-(m * gSinCosTable[(((c << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1]) >> 12);
-            c = mTurnHeading;
-            if (c >= 0) {
-                e = gSinCosTable[(((c << 16) / 0x6488 & 0xffff) >> 4) * 2];
+            velocity->z =
+                velocity->z + (-(speed * gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1]) >> 12);
+            angle = mTurnHeading;
+            if (angle >= 0) {
+                value = gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
             } else {
-                e = -gSinCosTable[(((-c << 16) / 0x6488 & 0xffff) >> 4) * 2];
+                value = -gSinCosTable[(((-angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
             }
-            m = m / 2;
-            b->x = b->x + (-(m * e) >> 12);
-            c = mTurnHeading;
-            if (c < 0) {
-                c = -c;
+            speed = speed / 2;
+            velocity->x = velocity->x + (-(speed * value) >> 12);
+            angle = mTurnHeading;
+            if (angle < 0) {
+                angle = -angle;
             }
-            b->z = b->z + (-(m * gSinCosTable[(((c << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1]) >> 12);
+            velocity->z =
+                velocity->z + (-(speed * gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1]) >> 12);
             if (mStateTimer == 0) {
                 SetAnimation(9);
                 mUnk_2be = 0;
@@ -177,8 +181,8 @@ void UnkStruct_020346f0::func_0202f314(Vec3 *b) {
         case 3:
             if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
                 StopRecordEffect();
-                k = mNoActionTimer;
-                if (k < 240) {
+                time = mNoActionTimer;
+                if (time < 240) {
                     mNoActionTimer = 240;
                 }
                 SetAnimation(0);
@@ -188,8 +192,8 @@ void UnkStruct_020346f0::func_0202f314(Vec3 *b) {
     }
 }
 
-void UnkStruct_020346f0::func_0202f1f4(Vec3 *b) {
-    s32 k;
+void UnkStruct_020346f0::UpdateHiddenRunState(Vec3 *velocity) {
+    s32 time;
     u16 *p;
     switch (mStep) {
         case 0:
@@ -201,17 +205,17 @@ void UnkStruct_020346f0::func_0202f1f4(Vec3 *b) {
             break;
         case 1:
             if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
-                const Vec3 &v = func_02040720(this);
-                mTargetX = v.x;
-                mTargetY = v.y;
-                mTargetZ = v.z;
+                const Vec3 &point = func_02040720(this);
+                mTargetX = point.x;
+                mTargetY = point.y;
+                mTargetZ = point.z;
                 ResetMoveState();
                 mHidden = 1;
                 mStep = 2;
             }
             break;
         case 2:
-            if (AdvanceMove(b, GetRunSpeed()) != 0) {
+            if (AdvanceMove(velocity, GetRunSpeed()) != 0) {
                 PlayWazaSound(gWazaSound, 0x2058);
                 SetAnimation(11);
                 mHidden = 0;
@@ -221,8 +225,8 @@ void UnkStruct_020346f0::func_0202f1f4(Vec3 *b) {
         case 3:
             if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
                 func_02042e3c(1);
-                k = mNoActionTimer;
-                if (k < 240) {
+                time = mNoActionTimer;
+                if (time < 240) {
                     mNoActionTimer = 240;
                 }
                 SetState((u16) GetRestState());
@@ -231,8 +235,8 @@ void UnkStruct_020346f0::func_0202f1f4(Vec3 *b) {
     }
 }
 
-void UnkStruct_020346f0::func_0202f15c(Vec3 *b) {
-    s32 k;
+void UnkStruct_020346f0::UpdateTransformState(Vec3 *velocity) {
+    s32 time;
     u16 *p;
     switch (mStep) {
         case 0:
@@ -242,11 +246,12 @@ void UnkStruct_020346f0::func_0202f15c(Vec3 *b) {
         case 1:
             if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
                 if (IsCharacterHandleValid(&mOtherObject) != 0) {
-                    func_0202cd68(this, (IsCharacterHandleValid(&mOtherObject) != 0 ? mOtherObject : 0)->vfunc_4());
+                    SetPokemonSpecies(this,
+                                      (IsCharacterHandleValid(&mOtherObject) != 0 ? mOtherObject : NULL)->vfunc_4());
                     SetAnimation(0);
                     mUnk_633 = 1;
-                    k = mNoActionTimer;
-                    if (k < 240) {
+                    time = mNoActionTimer;
+                    if (time < 240) {
                         mNoActionTimer = 240;
                     }
                 }
@@ -256,10 +261,10 @@ void UnkStruct_020346f0::func_0202f15c(Vec3 *b) {
     }
 }
 
-void UnkStruct_020346f0::func_0202effc(Vec3 *b) {
-    Vec3 v;
-    Vec3 w;
-    Vec3 t;
+void UnkStruct_020346f0::UpdateOutAndBackState(Vec3 *velocity) {
+    Vec3 target;
+    Vec3 homePoint;
+    Vec3 direction;
     switch (mStep) {
         case 0:
             SetAnimation(5);
@@ -270,22 +275,22 @@ void UnkStruct_020346f0::func_0202effc(Vec3 *b) {
             mStep = 1;
             break;
         case 1:
-            t = GetAngleVector(func_02044aa0(12868));
-            SetVec(&v, mStateValue + t.x * 6, 0, mUnk_714 + t.z * 6);
-            mTargetX = v.x;
-            mTargetY = v.y;
-            mTargetZ = v.z;
+            direction = GetAngleVector(MapRandomSigned(12868));
+            SetVec(&target, mStateValue + direction.x * 6, 0, mUnk_714 + direction.z * 6);
+            mTargetX = target.x;
+            mTargetY = target.y;
+            mTargetZ = target.z;
             mHeading = GetTargetHeading();
             mTargetSet = 1;
             ResetMoveState();
             mStep = 2;
             break;
         case 2:
-            if (AdvanceMove(b, 4000) != 0) {
-                SetVec(&w, mStateValue, 0, mUnk_714);
-                mTargetX = w.x;
-                mTargetY = w.y;
-                mTargetZ = w.z;
+            if (AdvanceMove(velocity, 4000) != 0) {
+                SetVec(&homePoint, mStateValue, 0, mUnk_714);
+                mTargetX = homePoint.x;
+                mTargetY = homePoint.y;
+                mTargetZ = homePoint.z;
                 mHeading = GetTargetHeading();
                 mTargetSet = 1;
                 ResetMoveState();
@@ -293,7 +298,7 @@ void UnkStruct_020346f0::func_0202effc(Vec3 *b) {
             }
             break;
         case 3:
-            if (AdvanceMove(b, 4000) != 0) {
+            if (AdvanceMove(velocity, 4000) != 0) {
                 if (mStateTimer != 0) {
                     mStep = 1;
                 } else {
@@ -304,8 +309,8 @@ void UnkStruct_020346f0::func_0202effc(Vec3 *b) {
     }
 }
 
-void UnkStruct_020346f0::func_0202eeec(Vec3 *b) {
-    s32 k;
+void UnkStruct_020346f0::UpdateShakeState(Vec3 *velocity) {
+    s32 time;
     u16 *p;
     switch (mStep) {
         case 0:
@@ -336,16 +341,16 @@ void UnkStruct_020346f0::func_0202eeec(Vec3 *b) {
         case 3:
             if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
                 SetAnimation(0);
-                k = mNoActionTimer;
-                if (k < 30) {
+                time = mNoActionTimer;
+                if (time < 30) {
                     mNoActionTimer = 30;
                 }
                 SetState(2);
                 return;
             }
             mUnk_65e = 1;
-            k = mStateTimer;
-            if (k == 0) {
+            time = mStateTimer;
+            if (time == 0) {
                 mStateTimer = 30;
                 func_02041e98();
             }
@@ -353,9 +358,9 @@ void UnkStruct_020346f0::func_0202eeec(Vec3 *b) {
     }
 }
 
-void UnkStruct_020346f0::func_0202ecc8(Vec3 *b) {
-    s32 k;
-    s32 *p;
+void UnkStruct_020346f0::UpdateDropShakeState(Vec3 *velocity) {
+    s32 time;
+    s32 *velocityY;
     u16 *q;
     switch (mStep) {
         case 0:
@@ -371,10 +376,10 @@ void UnkStruct_020346f0::func_0202ecc8(Vec3 *b) {
             }
             break;
         case 1:
-            p = &mVelocityY;
-            *p = *p + mBaseFallAccel;
-            b->y = *p;
-            if (b->y < 0) {
+            velocityY = &mVelocityY;
+            *velocityY = *velocityY + mBaseFallAccel;
+            velocity->y = *velocityY;
+            if (velocity->y < 0) {
                 func_02042e7c();
                 SetAnimation(14);
                 mStateTimer = 0;
@@ -384,11 +389,11 @@ void UnkStruct_020346f0::func_0202ecc8(Vec3 *b) {
             }
             break;
         case 2:
-            p = &mVelocityY;
-            *p = *p + mBaseFallAccel;
-            b->y = *p;
-            if (b->y + vfunc_76()->y < 0) {
-                b->y = -vfunc_76()->y;
+            velocityY = &mVelocityY;
+            *velocityY = *velocityY + mBaseFallAccel;
+            velocity->y = *velocityY;
+            if (velocity->y + vfunc_76()->y < 0) {
+                velocity->y = -vfunc_76()->y;
                 func_020448fc(1);
                 PlayWazaSound(gWazaSound, 0x202b);
                 SetAnimation(5);
@@ -408,8 +413,8 @@ void UnkStruct_020346f0::func_0202ecc8(Vec3 *b) {
             mUnk_65e = 1;
             if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
                 SetAnimation(0);
-                k = mNoActionTimer;
-                if (k < 30) {
+                time = mNoActionTimer;
+                if (time < 30) {
                     mNoActionTimer = 30;
                 }
                 mUnk_6f3 = 0;
@@ -423,8 +428,8 @@ void UnkStruct_020346f0::func_0202ecc8(Vec3 *b) {
                 if ((mUpdateFrames & 31) == 0) {
                     func_020448fc(1);
                 }
-                k = mStateTimer;
-                if (k == 0) {
+                time = mStateTimer;
+                if (time == 0) {
                     mStateTimer = 30;
                     func_02041e98();
                 }
@@ -433,11 +438,11 @@ void UnkStruct_020346f0::func_0202ecc8(Vec3 *b) {
     }
 }
 
-void UnkStruct_020346f0::func_0202ec10(Vec3 *b) {
-    s32 k;
-    Unk0206a318C r;
-    Vec3 w;
-    MapWeatherSetView *q;
+void UnkStruct_020346f0::UpdatePulseKiriOnState(Vec3 *velocity) {
+    s32 time;
+    Unk0206a318C effect;
+    Vec3 position;
+    MapWeatherSetView *weather;
     u16 *p;
     switch (mStep) {
         case 0:
@@ -447,14 +452,14 @@ void UnkStruct_020346f0::func_0202ec10(Vec3 *b) {
             break;
         case 1:
             if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
-                q = &mUnk_2f8->mUnk_374;
-                if (q->mPulseKiriOn == 0) {
-                    SetMapWeatherPulseKiri(q, 1, 60);
+                weather = &mUnk_2f8->mUnk_374;
+                if (weather->mPulseKiriOn == 0) {
+                    SetMapWeatherPulseKiri(weather, 1, 60);
                 }
-                w = *vfunc_76();
-                SpawnPlainEffect(&r, this, 52, &w, 0, 0, 0xffff);
-                k = mNoActionTimer;
-                if (k < 720) {
+                position = *vfunc_76();
+                SpawnPlainEffect(&effect, this, 52, &position, 0, 0, 0xffff);
+                time = mNoActionTimer;
+                if (time < 720) {
                     mNoActionTimer = 720;
                 }
                 SetState(3);
@@ -463,24 +468,24 @@ void UnkStruct_020346f0::func_0202ec10(Vec3 *b) {
     }
 }
 
-void UnkStruct_020346f0::func_0202eac8(Vec3 *b) {
-    Vec3 v;
-    Unk0206a318C c;
-    u32 t;
+void UnkStruct_020346f0::UpdatePulseKiriOffState(Vec3 *velocity) {
+    Vec3 origin;
+    Unk0206a318C effect;
+    u32 facing;
     u16 *p;
-    s32 k;
+    s32 time;
     switch (mStep) {
         case 0:
             SetMoveAnimation();
-            v = GetMapOrigin(&mUnk_2f8);
-            mTargetX = v.x + 0x10000;
-            mTargetY = v.y;
-            mTargetZ = v.z + 0xe000;
+            origin = GetMapOrigin(&mUnk_2f8);
+            mTargetX = origin.x + 0x10000;
+            mTargetY = origin.y;
+            mTargetZ = origin.z + 0xe000;
             mTargetSet = 1;
             mStep = 1;
             break;
         case 1:
-            if (AdvanceMove(b, GetWalkSpeed()) != 0) {
+            if (AdvanceMove(velocity, GetWalkSpeed()) != 0) {
                 SetMapWeatherPulseKiri(&mUnk_2f8->mUnk_374, 0, 60);
                 SetAnimation(3);
                 mStateTimer = 0;
@@ -491,23 +496,23 @@ void UnkStruct_020346f0::func_0202eac8(Vec3 *b) {
         case 2:
             if (mStateTimer == 0) {
                 func_02042e7c();
-                t = GetFacing();
-                c.mUnk_00 = 0;
-                c.mUnk_04 = 0;
-                SpawnRecordEffect(&c, t, 0, 0);
-                t++;
-                if (t >= 4) {
-                    t = 0;
+                facing = GetFacing();
+                effect.mUnk_00 = 0;
+                effect.mUnk_04 = 0;
+                SpawnRecordEffect(&effect, facing, 0, 0);
+                facing++;
+                if (facing >= 4) {
+                    facing = 0;
                 }
-                SetFacing(t);
-                mHeading = func_02044844(t);
+                SetFacing(facing);
+                mHeading = GetFacingHeading(facing);
                 mStateTimer = 20;
             }
             if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
                 mUnk_61e--;
                 if (mUnk_61e <= 0) {
-                    k = mNoActionTimer;
-                    if (k < 120) {
+                    time = mNoActionTimer;
+                    if (time < 120) {
                         mNoActionTimer = 120;
                     }
                     SetAnimation(0);
@@ -518,10 +523,10 @@ void UnkStruct_020346f0::func_0202eac8(Vec3 *b) {
     }
 }
 
-void UnkStruct_020346f0::func_0202e9c4(Vec3 *b) {
-    Unk0206a318C r;
-    Vec3 v;
-    u32 t;
+void UnkStruct_020346f0::UpdateTurningEffectState(Vec3 *velocity) {
+    Unk0206a318C effect;
+    Vec3 direction;
+    u32 facing;
     switch (mStep) {
         case 0:
             SetAnimation(5);
@@ -532,24 +537,24 @@ void UnkStruct_020346f0::func_0202e9c4(Vec3 *b) {
         case 1:
             if (mStateTimer == 0) {
                 func_02042e7c();
-                t = GetFacing();
-                v = GetAngleVector(mHeading);
-                Vec3 w = GetFacingPointPosition(t);
-                SpawnKindFlagEffect(&r, this, 371, &w, &v, 0xffff);
-                t++;
-                if (t >= 4) {
-                    t = 0;
+                facing = GetFacing();
+                direction = GetAngleVector(mHeading);
+                Vec3 facingPos = GetFacingPointPosition(facing);
+                SpawnKindFlagEffect(&effect, this, 371, &facingPos, &direction, 0xffff);
+                facing++;
+                if (facing >= 4) {
+                    facing = 0;
                 }
-                SetFacing(t);
-                mHeading = func_02044844(t);
+                SetFacing(facing);
+                mHeading = GetFacingHeading(facing);
                 mStateTimer = 20;
             }
             if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
                 mUnk_61e--;
                 if (mUnk_61e <= 0) {
-                    s32 k = GetNoActionTime();
-                    if (mNoActionTimer < k) {
-                        mNoActionTimer = k;
+                    s32 time = GetNoActionTime();
+                    if (mNoActionTimer < time) {
+                        mNoActionTimer = time;
                     }
                     SetAnimation(0);
                     SetState(2);
@@ -559,68 +564,68 @@ void UnkStruct_020346f0::func_0202e9c4(Vec3 *b) {
     }
 }
 
-void UnkStruct_020346f0::func_0202e838(Vec3 *b) {
-    Vec3 w;
-    Vec3 v;
-    Unk0206a318C r;
-    s32 t;
+void UnkStruct_020346f0::UpdateNewSpeciesState(Vec3 *velocity) {
+    Vec3 position;
+    Vec3 offset;
+    Unk0206a318C effect;
+    s32 species;
     switch (mStep) {
         case 0:
             ResetCaptureCount();
             mStep = 1;
             break;
         case 1:
-            w = *vfunc_80();
-            SetVec(&v, 0, 0, 1);
-            SpawnPlainEffect(&r, this, 301, &w, 0, &v, 0xffff);
+            position = *vfunc_80();
+            SetVec(&offset, 0, 0, 1);
+            SpawnPlainEffect(&effect, this, 301, &position, 0, &offset, 0xffff);
             mStateTimer = 60;
             mStep = 2;
             break;
         case 2:
             if (mStateTimer == 0) {
                 SetMoveAnimation();
-                t = vfunc_4();
+                species = vfunc_4();
                 if (mStateValue == 0) {
-                    switch (t) {
+                    switch (species) {
                         case 229:
                             switch (MapRandomBelow(3)) {
                                 case 1:
-                                    t = 230;
+                                    species = 230;
                                     break;
                                 case 2:
-                                    t = 232;
+                                    species = 232;
                                     break;
                                 default:
-                                    t = 234;
+                                    species = 234;
                                     break;
                             }
                             break;
                         case 230:
                             if (MapRandomBelow(2) == 1) {
-                                t = 232;
+                                species = 232;
                             } else {
-                                t = 234;
+                                species = 234;
                             }
                             break;
                         case 232:
                             if (MapRandomBelow(2) == 1) {
-                                t = 230;
+                                species = 230;
                             } else {
-                                t = 234;
+                                species = 234;
                             }
                             break;
                         case 234:
                             if (MapRandomBelow(2) == 1) {
-                                t = 230;
+                                species = 230;
                             } else {
-                                t = 232;
+                                species = 232;
                             }
                             break;
                     }
                 } else {
-                    t = 229;
+                    species = 229;
                 }
-                func_0202cd68(this, t);
+                SetPokemonSpecies(this, species);
                 FaceHeading();
                 mStateTimer = 120;
                 mStep = 3;
@@ -640,11 +645,11 @@ void UnkStruct_020346f0::func_0202e838(Vec3 *b) {
     }
 }
 
-void UnkStruct_020346f0::func_0202e630(Vec3 *b) {
-    Unk0206a318C c;
-    Unk0206a318C r;
-    Vec3 w;
-    u32 t;
+void UnkStruct_020346f0::UpdateRandomEffectState(Vec3 *velocity) {
+    Unk0206a318C recordEffect;
+    Unk0206a318C effect;
+    Vec3 position;
+    u32 choice;
     switch (mStep) {
         case 0:
             ResetCaptureCount();
@@ -657,7 +662,7 @@ void UnkStruct_020346f0::func_0202e630(Vec3 *b) {
             break;
         case 1:
             if (vfunc_76()->y > 0) {
-                ApplyFall(b);
+                ApplyFall(velocity);
             } else {
                 PlayWazaSound(gWazaSound, 0x203f);
                 func_020448fc(1);
@@ -673,34 +678,34 @@ void UnkStruct_020346f0::func_0202e630(Vec3 *b) {
             break;
         case 3:
             if (mStateTimer == 0) {
-                c.mUnk_00 = 0;
-                c.mUnk_04 = 0;
-                SpawnRecordEffect(&c, GetFacing(), 0, 0);
+                recordEffect.mUnk_00 = 0;
+                recordEffect.mUnk_04 = 0;
+                SpawnRecordEffect(&recordEffect, GetFacing(), 0, 0);
                 mStep = 10;
             }
             break;
         case 10:
             if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
                 mUnk_6f3 = 0;
-                t = MapRandomBelow(3);
-                if (t == mUnk_6f2) {
-                    t++;
-                    if ((s32) t >= 3) {
-                        t = 0;
+                choice = MapRandomBelow(3);
+                if (choice == mUnk_6f2) {
+                    choice++;
+                    if ((s32) choice >= 3) {
+                        choice = 0;
                     }
                 }
-                mUnk_6f2 = t;
+                mUnk_6f2 = choice;
                 if (vfunc_4() == 7) {
                     mUnk_6f0 = MapRandomBelow(60) + 600;
-                    switch (t) {
+                    switch (choice) {
                         case 0:
-                            t = 422;
+                            choice = 422;
                             break;
                         case 1:
-                            t = 423;
+                            choice = 423;
                             break;
                         default:
-                            t = 424;
+                            choice = 424;
                             break;
                     }
                 } else {
@@ -709,20 +714,20 @@ void UnkStruct_020346f0::func_0202e630(Vec3 *b) {
                     } else {
                         mUnk_6f0 = MapRandomBelow(120) + 840;
                     }
-                    switch (t) {
+                    switch (choice) {
                         case 0:
-                            t = 419;
+                            choice = 419;
                             break;
                         case 1:
-                            t = 420;
+                            choice = 420;
                             break;
                         default:
-                            t = 421;
+                            choice = 421;
                             break;
                     }
                 }
-                w = *vfunc_76();
-                SpawnKindFlagEffect(&r, this, t, &w, 0, 0xffff);
+                position = *vfunc_76();
+                SpawnKindFlagEffect(&effect, this, choice, &position, 0, 0xffff);
                 SetAnimation(0);
                 SetState(2);
             }
@@ -730,7 +735,7 @@ void UnkStruct_020346f0::func_0202e630(Vec3 *b) {
     }
 }
 
-void UnkStruct_020346f0::func_0202e5cc(Vec3 *b) {
+void UnkStruct_020346f0::UpdateStartEffectSeriesState(Vec3 *velocity) {
     switch (mStep) {
         case 0:
             SetAnimation(5);
@@ -748,16 +753,16 @@ void UnkStruct_020346f0::func_0202e5cc(Vec3 *b) {
     }
 }
 
-void UnkStruct_020346f0::func_0202e480(Vec3 *b) {
-    Vec3 v;
-    Vec3 w;
-    UnkStruct_020346f0 *p;
-    const Vec3 &u = GetFocusPosition(this);
-    s32 x = u.x;
-    x = (s64) x;
-    s32 z = u.z;
-    s32 c = mRecord->mSize;
-    c = (c + c / 2 + 128) << 9;
+void UnkStruct_020346f0::UpdateSpawnFlanksState(Vec3 *velocity) {
+    Vec3 leftPoint;
+    Vec3 rightPoint;
+    UnkStruct_020346f0 *spawned;
+    const Vec3 &focus = GetFocusPosition(this);
+    s32 focusX = focus.x;
+    focusX = (s64) focusX;
+    s32 focusZ = focus.z;
+    s32 spacing = mRecord->mSize;
+    spacing = (spacing + spacing / 2 + 128) << 9;
     switch (mStep) {
         case 0:
             func_02042e7c();
@@ -766,14 +771,14 @@ void UnkStruct_020346f0::func_0202e480(Vec3 *b) {
             break;
         case 1:
             if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
-                SetVec(&v, x - c, 0, z);
-                p = func_02040140(this, 82, &v, WrapRadians(GetPointHeading(&v) + 12868));
-                if (p != 0) {
-                    p->func_02042e7c();
+                SetVec(&leftPoint, focusX - spacing, 0, focusZ);
+                spawned = func_02040140(this, 82, &leftPoint, WrapRadians(GetPointHeading(&leftPoint) + 12868));
+                if (spawned != NULL) {
+                    spawned->func_02042e7c();
                     if ((mUnk_418 & 0x20000) != 0) {
-                        p->mUnk_418 |= 0x20000;
+                        spawned->mUnk_418 |= 0x20000;
                     } else {
-                        p->mUnk_418 &= ~0x20000;
+                        spawned->mUnk_418 &= ~0x20000;
                     }
                 }
                 SetAnimation(0);
@@ -783,14 +788,14 @@ void UnkStruct_020346f0::func_0202e480(Vec3 *b) {
             break;
         case 2:
             if (mStateTimer == 0) {
-                SetVec(&w, x + c, 0, z);
-                p = func_02040140(this, 82, &w, WrapRadians(GetPointHeading(&w) + 12868));
-                if (p != 0) {
-                    p->func_02042e7c();
+                SetVec(&rightPoint, focusX + spacing, 0, focusZ);
+                spawned = func_02040140(this, 82, &rightPoint, WrapRadians(GetPointHeading(&rightPoint) + 12868));
+                if (spawned != NULL) {
+                    spawned->func_02042e7c();
                     if ((mUnk_418 & 0x20000) != 0) {
-                        p->mUnk_418 |= 0x20000;
+                        spawned->mUnk_418 |= 0x20000;
                     } else {
-                        p->mUnk_418 &= ~0x20000;
+                        spawned->mUnk_418 &= ~0x20000;
                     }
                 }
                 SetState(2);
@@ -799,46 +804,46 @@ void UnkStruct_020346f0::func_0202e480(Vec3 *b) {
     }
 }
 
-void UnkStruct_020346f0::func_0202e338(Vec3 *b) {
-    Vec3 v;
-    Unk0206a318C r;
-    u32 t;
+void UnkStruct_020346f0::UpdateAimedEffectState(Vec3 *velocity) {
+    Vec3 direction;
+    Unk0206a318C effect;
+    u32 effectId;
     switch (mStep) {
         case 0:
             SetAnimation(5);
             func_02042e7c();
             func_020426a4();
-            v = GetAngleVector(mHeading);
-            Vec3 w = GetFacingPointPosition(GetFacing());
+            direction = GetAngleVector(mHeading);
+            Vec3 facingPos = GetFacingPointPosition(GetFacing());
             if (vfunc_4() == 141) {
                 switch (MapRandomBelow(3)) {
                     case 0:
-                        t = 403;
+                        effectId = 403;
                         break;
                     case 1:
-                        t = 404;
+                        effectId = 404;
                         break;
                     default:
-                        t = 405;
+                        effectId = 405;
                         break;
                 }
                 StopAllEffectsByOwner(&mUnk_2f8->mUnk_19b0, (s32) this);
             } else {
                 switch (MapRandomBelow(3)) {
                     case 0:
-                        t = 406;
+                        effectId = 406;
                         break;
                     case 1:
-                        t = 407;
+                        effectId = 407;
                         break;
                     default:
-                        t = 408;
+                        effectId = 408;
                         break;
                 }
             }
-            SpawnKindFlagEffect(&r, this, t, &w, &v, 0xffff);
-            mRecordEffect.mUnk_00 = r.mUnk_00;
-            mRecordEffect.mUnk_04 = r.mUnk_04;
+            SpawnKindFlagEffect(&effect, this, effectId, &facingPos, &direction, 0xffff);
+            mRecordEffect.mUnk_00 = effect.mUnk_00;
+            mRecordEffect.mUnk_04 = effect.mUnk_04;
             mStep = 1;
             break;
         case 1:
@@ -879,7 +884,7 @@ void Pokemon::vfunc_14() {
     s32 y;
     s32 z;
     s32 t;
-    if (MapAccess::mUnk_00 == 0) {
+    if (MapAccess::mUnk_00 == NULL) {
         return;
     }
     if (mUnk_626 != 0 && mUnk_65d != 0) {

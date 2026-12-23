@@ -17,8 +17,8 @@ void AddCharacterLoop(CaptureLine *line, s32 isDrawnLoop, UnkStruct_020346f0 *ch
     s32 j;
     s32 noCharacter = 0;
     Unk02003260A *cleared = 0;
-    Unk02026ff0B *entry;
-    Unk02026ff0B *freeEntry;
+    LineCharacter *entry;
+    LineCharacter *freeEntry;
     s32 value;
     if (loopCharacterCount > 1) {
         line->mUnk_5b48.mMarkedColor = 0x3e0;
@@ -39,13 +39,13 @@ void AddCharacterLoop(CaptureLine *line, s32 isDrawnLoop, UnkStruct_020346f0 *ch
         entry = &line->mUnk_4cb8[i];
         if (IsCharacterHandleValid(entry) != 0) {
             if (IsCharacterHandleValid(entry) != 0) {
-                value = (s32) entry->mUnk_00.mUnk_00;
+                value = (s32) entry->mCharacter.mUnk_00;
             } else {
                 value = noCharacter;
             }
             if ((s32) character == value) {
                 if (ignored == 0) {
-                    line->mUnk_4cb8[i].mUnk_08++;
+                    line->mUnk_4cb8[i].mLoopCountOrTimer++;
                 }
                 slot = i;
                 break;
@@ -56,11 +56,11 @@ void AddCharacterLoop(CaptureLine *line, s32 isDrawnLoop, UnkStruct_020346f0 *ch
         for (j = 0; j < 10; j++) {
             freeEntry = &line->mUnk_4cb8[j];
             if (IsCharacterHandleValid(freeEntry) == 0) {
-                SetCharacterHandle(&freeEntry->mUnk_00, (Unk02003260A *) character);
+                SetCharacterHandle(&freeEntry->mCharacter, (Unk02003260A *) character);
                 if (ignored == 0) {
-                    line->mUnk_4cb8[j].mUnk_08 = 1;
+                    line->mUnk_4cb8[j].mLoopCountOrTimer = 1;
                 } else {
-                    line->mUnk_4cb8[j].mUnk_08 = 0;
+                    line->mUnk_4cb8[j].mLoopCountOrTimer = 0;
                 }
                 slot = j;
                 break;
@@ -68,7 +68,7 @@ void AddCharacterLoop(CaptureLine *line, s32 isDrawnLoop, UnkStruct_020346f0 *ch
         }
     }
     if (slot >= 0) {
-        character->SetCaptureCount(line->mUnk_4cb8[slot].mUnk_08, loopCharacterCount);
+        character->SetCaptureCount(line->mUnk_4cb8[slot].mLoopCountOrTimer, loopCharacterCount);
         if (isDrawnLoop != 0) {
             character->CountDrawnLoop();
         }
@@ -92,7 +92,7 @@ void AddCharacterLoop(CaptureLine *line, s32 isDrawnLoop, UnkStruct_020346f0 *ch
             character->mUnk_72c = 1;
             UnkStruct_020f44bc_2 *map = data_020f44bc->mUnk_6f2c;
             map->vfunc_50(character, 1);
-            SetCharacterHandle(&line->mUnk_4cb8[slot].mUnk_00, cleared);
+            SetCharacterHandle(&line->mUnk_4cb8[slot].mCharacter, cleared);
             value = 53;
         }
         if (*loopFgm < value) {
@@ -100,10 +100,10 @@ void AddCharacterLoop(CaptureLine *line, s32 isDrawnLoop, UnkStruct_020346f0 *ch
         }
     }
     if (character->IsCapturedInstantly() != 0) {
-        Unk02026ff0B *loopedEntry = &line->mUnk_4cb8[slot];
+        LineCharacter *loopedEntry = &line->mUnk_4cb8[slot];
         if (IsCharacterHandleValid(loopedEntry) != 0) {
             character->mUnk_639 = slot + 1;
-            SetCharacterHandle(&loopedEntry->mUnk_00, cleared);
+            SetCharacterHandle(&loopedEntry->mCharacter, cleared);
             if (*loopFgm < 53) {
                 *loopFgm = 53;
             }
@@ -141,7 +141,7 @@ void UpdateRepeatLoops(CaptureLine *line) {
     s32 loopFgm = -1;
     u8 *entry;
     u8 *timer;
-    Unk02026ff0B *handle;
+    LineCharacter *handle;
     for (i = 0; i < 10; i++) {
         s32 offset = i * 12;
         handle = &line->mUnk_4d30[i];
@@ -153,7 +153,7 @@ void UpdateRepeatLoops(CaptureLine *line) {
                 if (*timer == 0) {
                     UnkStruct_020346f0 *character;
                     if (IsCharacterHandleValid(handle) != 0) {
-                        character = (UnkStruct_020346f0 *) handle->mUnk_00.mUnk_00;
+                        character = (UnkStruct_020346f0 *) handle->mCharacter.mUnk_00;
                     } else {
                         character = (UnkStruct_020346f0 *) noCharacter;
                     }
@@ -166,7 +166,7 @@ void UpdateRepeatLoops(CaptureLine *line) {
                     if (entry[0x4d39] != 0) {
                         *timer = 15;
                     } else {
-                        SetCharacterHandle(&handle->mUnk_00, cleared);
+                        SetCharacterHandle(&handle->mCharacter, cleared);
                     }
                 }
             }
@@ -180,7 +180,7 @@ void UpdateRepeatLoops(CaptureLine *line) {
 void AddRepeatLoops(CaptureLine *line, UnkStruct_020346f0 *character, s32 loopCharacterCount) {
     s32 i;
     for (i = 0; i < 10; i++) {
-        Unk02026ff0B *entry = &line->mUnk_4d30[i];
+        LineCharacter *entry = &line->mUnk_4d30[i];
         if (IsCharacterHandleValid(entry) == 0) {
             enum Unk02020ea8A { Unk02020ea8A_0 };
             Unk02020ea8A type = (Unk02020ea8A) character->mRecord->mUnk_02;
@@ -188,10 +188,10 @@ void AddRepeatLoops(CaptureLine *line, UnkStruct_020346f0 *character, s32 loopCh
             s32 totalLoops = (typeLines + type)[20];
             s32 hitRate = character->GetHitRate(1);
             if (totalLoops >= 2 && hitRate >= 100) {
-                SetCharacterHandle(&entry->mUnk_00, (Unk02003260A *) character);
-                line->mUnk_4d30[i].mUnk_08 = 15;
-                line->mUnk_4d30[i].mUnk_09 = totalLoops - 1;
-                line->mUnk_4d30[i].mUnk_0a = loopCharacterCount;
+                SetCharacterHandle(&entry->mCharacter, (Unk02003260A *) character);
+                line->mUnk_4d30[i].mLoopCountOrTimer = 15;
+                line->mUnk_4d30[i].mRepeatsRemaining = totalLoops - 1;
+                line->mUnk_4d30[i].mLoopCharacterCount = loopCharacterCount;
             }
             break;
         }

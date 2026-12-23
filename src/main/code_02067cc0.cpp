@@ -8,6 +8,6 @@
 void RemovePolygonEffectByRef(PolygonEffectRef *ref) {
     PolygonEffect *effect = func_02066ea4((PolygonEffect *) data_020f46b0, ref->mId);
     if (effect != NULL) {
-        func_02067d10((Unk02068fa4 *) effect);
+        RemovePolygonEffect((Unk02068fa4 *) effect);
     }
 }

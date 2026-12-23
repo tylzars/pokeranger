@@ -309,7 +309,7 @@ PolygonEffect *func_02066ea4(PolygonEffect *p, s32 q) {
 void func_02066e70(Unk020f46b0 *a) {
     for (u32 i = 0; i < 12; i++) {
         if (a->mUnk_0000[i].mPresent != 0) {
-            func_02067d10((Unk02068fa4 *) &a->mUnk_0000[i]);
+            RemovePolygonEffect((Unk02068fa4 *) &a->mUnk_0000[i]);
         }
     }
 }

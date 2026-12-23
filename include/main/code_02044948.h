@@ -2,5 +2,5 @@
 
 #include "types.h"
 
-int func_02044948(Vec3 *a);
-int func_020449f4(Vec3 *a);
+BOOL GetLineTailMapPos(Vec3 *outPos);
+BOOL GetLineHeadMapPos(Vec3 *outPos);

@@ -30,7 +30,7 @@ void TrimLineToLimit(CaptureLine *line) {
         return;
     }
     length = FX_DivS32(line->mUnk_1008, line->mUnk_100c);
-    limit = func_02026f58(line);
+    limit = GetLineLengthLimit(line);
     room = limit - length;
     if (room >= 0) {
         if (line->mUnk_1000 < 127) {
@@ -105,10 +105,10 @@ void FinishLineCaptures(CaptureLine *line) {
     UnkStruct_020346f0 *character;
     s32 index;
     for (i = 0; i < 10; i++) {
-        Unk02026ff0B *entry = &line->mUnk_4cb8[i];
+        LineCharacter *entry = &line->mUnk_4cb8[i];
         if (IsCharacterHandleValid(entry) != 0) {
             if (IsCharacterHandleValid(entry) != 0) {
-                character = (UnkStruct_020346f0 *) entry->mUnk_00.mUnk_00;
+                character = (UnkStruct_020346f0 *) entry->mCharacter.mUnk_00;
             } else {
                 character = noCharacter;
             }
@@ -122,7 +122,7 @@ void FinishLineCaptures(CaptureLine *line) {
                         failed = one;
                     }
                 }
-                SetCharacterHandle(&entry->mUnk_00, clearedHandle);
+                SetCharacterHandle(&entry->mCharacter, clearedHandle);
             } else {
                 character->ResetCaptureCount();
             }

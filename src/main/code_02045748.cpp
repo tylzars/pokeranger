@@ -76,7 +76,7 @@ Unk02045748::Unk02045748(UnkStruct_020346f0 *character, s32 kind)
         InitSegmentAnimator(&mSegments[i], mBillboards[i], &mAnimations[mAnimSet][mData->mSegmentDefs[i].mPart]);
         SetScaleXy(mSegments[i].mBillboard, mData->mSegmentDefs[i].mScale);
         StartSegmentAnimator(&mSegments[i]);
-        advanceCount = func_020459a4();
+        advanceCount = GetRandomAnimAdvanceCount();
         UpdateBillboardDirection((BillboardAnimator *) &mSegments[i]);
         for (step = 0; step < advanceCount; step++) {
             AdvanceBillboardAnimator((BillboardAnimator *) &mSegments[i]);

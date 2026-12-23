@@ -84,7 +84,7 @@ void UnkStruct_020346f0::func_0203431c(Vec3 *b) {
             if (r == 2) {
                 r = 3;
             }
-            mHeading = func_02044844(r);
+            mHeading = GetFacingHeading(r);
             FaceHeading();
             if (mUnk_4e4 != 0) {
                 SetAnimation(10);
@@ -579,7 +579,7 @@ void UnkStruct_020346f0::func_020337d0(Vec3 *b) {
                 mStateTimer = 30;
                 s32 c = r == 0 ? 3 : 0;
                 SetFacing(c);
-                mHeading = func_02044844(c);
+                mHeading = GetFacingHeading(c);
             }
             if ((mUpdateFrames & 0x1f) == 0) {
                 func_020425e0();
@@ -614,7 +614,7 @@ void UnkStruct_020346f0::func_02033690(Vec3 *b) {
                 mStateTimer = 30;
                 s32 c = r == 0 ? 3 : 0;
                 SetFacing(c);
-                mHeading = func_02044844(c);
+                mHeading = GetFacingHeading(c);
             }
             if ((mUpdateFrames & 0x1f) == 0) {
                 func_020425e0();
@@ -657,7 +657,7 @@ void UnkStruct_020346f0::func_020335b4(Vec3 *b) {
                 mStateTimer = 30;
                 s32 c = r == 0 ? 3 : 0;
                 SetFacing(c);
-                mHeading = func_02044844(c);
+                mHeading = GetFacingHeading(c);
             }
             if ((mUpdateFrames & 0x1f) == 0) {
                 func_020425e0();
@@ -691,7 +691,7 @@ void UnkStruct_020346f0::func_020334f8(Vec3 *b) {
                 mStateTimer = 30;
                 c = r == 0 ? 3 : 0;
                 SetFacing(c);
-                mHeading = func_02044844(c);
+                mHeading = GetFacingHeading(c);
             }
             if ((mUpdateFrames & 0x1f) == 0) {
                 func_020425e0();
@@ -724,7 +724,7 @@ void UnkStruct_020346f0::func_0203336c(Vec3 *b) {
             SpawnPlainEffect(&t, this, 0x172, &v, NULL, NULL, 0xffff);
             mUnk_56c.mUnk_00 = t.mUnk_00;
             mUnk_56c.mUnk_04 = t.mUnk_04;
-            mUnk_714 = func_02044844(mFacing);
+            mUnk_714 = GetFacingHeading(mFacing);
             mStep = 1;
             break;
         }

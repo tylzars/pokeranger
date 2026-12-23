@@ -68,7 +68,7 @@ void func_0206957c(Unk02068fa4 *p) {
     if (p->mUnk_38 != 0) {
         p->mUnk_38 -= 1;
         if (p->mUnk_38 == 0) {
-            func_02067d10(p);
+            RemovePolygonEffect(p);
         }
     }
 }

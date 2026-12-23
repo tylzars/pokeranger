@@ -3,14 +3,14 @@
 
 #pragma thumb on
 
-LineFlash *func_02028020(LineFlash *a) {
-    a->LineFlash::~LineFlash();
-    ::operator delete(a);
-    return a;
+LineFlash *DeleteLineFlash(LineFlash *flash) {
+    flash->LineFlash::~LineFlash();
+    ::operator delete(flash);
+    return flash;
 }
 
-Anchor *func_02028004(Anchor *a) {
-    a->Anchor::~Anchor();
-    ::operator delete(a);
-    return a;
+Anchor *DeleteAnchor(Anchor *anchor) {
+    anchor->Anchor::~Anchor();
+    ::operator delete(anchor);
+    return anchor;
 }

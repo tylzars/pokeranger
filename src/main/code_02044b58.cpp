@@ -19,7 +19,7 @@ void SetSegmentAnimation(SegmentChainView *chain, s32 animSet, s32 index, s32 ad
     chain->mSegments[index].mBillboard = billboard;
     chain->mSegments[index].mAnimation = animation;
     if (advance != 0) {
-        stepCount = func_020459a4();
+        stepCount = GetRandomAnimAdvanceCount();
         animator = chain->mSegments;
         animator += index;
         UpdateBillboardDirection((BillboardAnimator *) animator);

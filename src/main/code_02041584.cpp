@@ -3,7 +3,7 @@
 #include "main/code_0204307c.h"
 
 void UnkStruct_020346f0::FaceHeading() {
-    SetFacing(func_02044854(mHeading));
+    SetFacing(GetPokemonHeadingQuadrant(mHeading));
 }
 
 void UnkStruct_020346f0::SetMoveAnimation() {
