@@ -42,8 +42,6 @@ s32 GetLayerSortDepth(s32 layer) {
     return 0;
 }
 
-enum Unk0206c838A { Unk0206c838A_0 };
-
 void DrawEffect(EffectControl *effect, s32 tint) {
     CharacterHandle ownerRef;
     CharacterHandle *ownerRefPtr;
@@ -55,7 +53,7 @@ void DrawEffect(EffectControl *effect, s32 tint) {
     s32 green;
     s32 red;
     s32 blue;
-    Unk0206c838A greenProduct;
+    EnumInt greenProduct;
     if (effect->mState == EFFECT_STATE_FREE) {
         return;
     }
@@ -108,7 +106,7 @@ void DrawEffect(EffectControl *effect, s32 tint) {
     }
     color = effect->mTintColor;
     StartDivide((tint & 31) * (color & 31), 31);
-    greenProduct = (Unk0206c838A) (((tint & 0x3e0) >> 5) * ((color & 0x3e0) >> 5));
+    greenProduct = (EnumInt) (((tint & 0x3e0) >> 5) * ((color & 0x3e0) >> 5));
     red = GetDivideQuotient();
     StartDivide(greenProduct, 31);
     blue = ((tint & 0x7c00) >> 10) * ((color & 0x7c00) >> 10);

@@ -213,8 +213,7 @@ BOOL IsMenuOpenAllowed(Player *character) {
             return 0;
         }
     }
-    enum Unk02014038A { Unk02014038A_0 };
-    Unk02014038A state = (Unk02014038A) character->mState;
+    EnumInt state = (EnumInt) character->mState;
     return gPlayerStateFlags[state].mFlags[0];
 }
 
@@ -232,8 +231,7 @@ BOOL IsTouchAllowed(Player *character) {
             return 0;
         }
     }
-    enum Unk02013fdcA { Unk02013fdcA_0 };
-    Unk02013fdcA state = (Unk02013fdcA) character->mState;
+    EnumInt state = (EnumInt) character->mState;
     return gPlayerStateFlags[state].mFlags[1];
 }
 
@@ -245,8 +243,7 @@ BOOL IsMemberRecallAllowed(Player *character) {
             return 0;
         }
     }
-    enum Unk02013f80A { Unk02013f80A_0 };
-    Unk02013f80A state = (Unk02013f80A) character->mState;
+    EnumInt state = (EnumInt) character->mState;
     return gPlayerStateFlags[state].mFlags[15];
 }
 

@@ -1076,14 +1076,12 @@ s32 Pokemon::GetBestPercentAgainstSelf() {
     return best;
 }
 
-enum Unk02043270A { Unk02043270A_0 };
-
 s32 Pokemon::GetPercentAgainstKind(s32 kind) {
     s32 result = 0;
     s32 percent = 100;
     s32 remappedKind = RemapKind(kind);
-    Unk02043270A column = (Unk02043270A) mRecord->mTypeIndex;
-    Unk02043270A rowOffset = (Unk02043270A) (kind * 20);
+    EnumInt column = (EnumInt) mRecord->mTypeIndex;
+    EnumInt rowOffset = (EnumInt) (kind * 20);
     kind = rowOffset;
     u8 *table = gPokemonDataTable->mTypeLines;
     u8 value = (table + column)[kind];

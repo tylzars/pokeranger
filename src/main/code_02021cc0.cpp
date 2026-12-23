@@ -1769,12 +1769,10 @@ struct EffectScreenPoint {
     s32 mY;
 };
 
-enum Unk02023760B { Unk02023760B_0 };
-
 static inline EffectScreenPoint MapVecToScreenPoint(Map *map, Vec3 *pos) {
     EffectScreenPoint point;
-    Unk02023760B screenY = (Unk02023760B) (((pos->z - map->mLookAtInMap.z - map->mOrigin.z) >> 9) -
-                                           ((pos->y - map->mLookAtInMap.y - map->mOrigin.y) >> 9));
+    EnumInt screenY = (EnumInt) (((pos->z - map->mLookAtInMap.z - map->mOrigin.z) >> 9) -
+                                 ((pos->y - map->mLookAtInMap.y - map->mOrigin.y) >> 9));
     s32 screenX = (pos->x - map->mLookAtInMap.x - map->mOrigin.x) >> 9;
     point.mX = screenX + 128;
     point.mY = screenY + 96;

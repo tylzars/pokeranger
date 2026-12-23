@@ -114,13 +114,11 @@ static inline int IsInitSelfSpawning(const Yakumono *yakumono) {
     return result;
 }
 
-enum Unk02094888A { Unk02094888A_0 };
-
-static inline YakumonoListEntry *GetYakumonoListEntry(YakumonoCsv *csv, Unk02094888A index) {
+static inline YakumonoListEntry *GetYakumonoListEntry(YakumonoCsv *csv, EnumInt index) {
     return csv->mYakumonoList[index].mEntry;
 }
 
-static inline YakumonoRow *GetYakumonoRow(YakumonoCsv *csv, Unk02094888A index) {
+static inline YakumonoRow *GetYakumonoRow(YakumonoCsv *csv, EnumInt index) {
     return &csv->mYakumono[index];
 }
 
@@ -157,7 +155,7 @@ Yakumono::Yakumono(MapObjectSpawnParams *spawnParams, Map *map)
             mObjectData->mYakumonoStatus = 0;
         }
     }
-    mListEntry = GetYakumonoListEntry(gYakumonoCsv, (Unk02094888A) mYakumonoId);
+    mListEntry = GetYakumonoListEntry(gYakumonoCsv, (EnumInt) mYakumonoId);
     if (mListEntry != 0 && mListEntry->mYakumonoIndex != 0) {
         mYakumonoData = &gYakumonoCsv->mYakumono[mListEntry->mYakumonoIndex];
     } else {
@@ -178,7 +176,7 @@ Yakumono::Yakumono(MapObjectSpawnParams *spawnParams, Map *map)
     if (listEntry == 0) {
         fileName = 0;
     } else {
-        YakumonoDrawDesc *drawDesc = GetYakumonoRow(gYakumonoCsv, (Unk02094888A) listEntry->mYakumonoIndex)->mDrawDesc;
+        YakumonoDrawDesc *drawDesc = GetYakumonoRow(gYakumonoCsv, (EnumInt) listEntry->mYakumonoIndex)->mDrawDesc;
         fileName = drawDesc != 0 ? drawDesc->mFileName : 0;
         if (fileName == 0) {
             drawDesc = listEntry->mDrawDesc;

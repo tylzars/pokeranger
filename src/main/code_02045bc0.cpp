@@ -176,9 +176,7 @@ TPTarget *FindTouchedObject(TPTargetMgr *mgr, Unk020346f0D *point, s32 mode, s32
     return NULL;
 }
 
-enum Unk02046638A { Unk02046638A_0, Unk02046638A_1, Unk02046638A_2 };
-
-static inline Unk020346f0D MakeScreenPoint(s32 x, Unk02046638A y) {
+static inline Unk020346f0D MakeScreenPoint(s32 x, EnumInt y) {
     Unk020346f0D point;
     point.mX = x;
     point.mY = y;
@@ -233,8 +231,8 @@ BOOL GetScreenPointAhead(s32 partyIndex, Unk020346f0D *outPoint, s32 distance) {
     aheadPos.z += distance * -LookupCos(snapped) >> 12;
     Unk020346f0D screenPoint =
         MakeScreenPoint((aheadPos.x - map->mLookAtInMap.x - map->mOrigin.x >> 9) + 128,
-                        (Unk02046638A) ((aheadPos.z - map->mLookAtInMap.z - map->mOrigin.z >> 9) -
-                                        (aheadPos.y - map->mLookAtInMap.y - map->mOrigin.y >> 9) + 96));
+                        (EnumInt) ((aheadPos.z - map->mLookAtInMap.z - map->mOrigin.z >> 9) -
+                                   (aheadPos.y - map->mLookAtInMap.y - map->mOrigin.y >> 9) + 96));
     *outPoint = screenPoint;
     outPoint->mY -= 12;
     return TRUE;

@@ -6,10 +6,9 @@
 
 #pragma thumb on
 
-enum Unk0209b054C { Unk0209b054C_0 };
 #define MAP_POINT_ID_BASE 0x1000
 
-static inline Map *FindMapPointMapById(MapMgr *mapMgr, Unk0209b054C mapId) {
+static inline Map *FindMapPointMapById(MapMgr *mapMgr, s32 mapId) {
     s32 i;
     for (i = 0; i < 4; i++) {
         Map *map = mapMgr->mMaps[i];
@@ -25,7 +24,7 @@ Vec3 GetMapPointPosition(ScriptMgr *mgr, s32 pointId) {
     Map *map;
     MapMgr *mapMgr;
     MapPoint *point;
-    Unk0209b054C mapId;
+    s32 mapId;
     s32 index;
     if (pointId < MAP_POINT_ID_BASE) {
         return GetMapMgrPointPosition(gMapMgr, pointId);
@@ -34,7 +33,7 @@ Vec3 GetMapPointPosition(ScriptMgr *mgr, s32 pointId) {
     SetVec(&pos, 0, 0, 0);
     mapMgr = gMapMgr;
     point = &mgr->mPoints[index];
-    mapId = (Unk0209b054C) point->mMapId;
+    mapId = (s32) point->mMapId;
     map = FindMapPointMapById(mapMgr, mapId);
     if (map) {
         Vec3 origin;

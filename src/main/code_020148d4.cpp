@@ -621,12 +621,10 @@ BOOL IsItemObtained(PlayerRecord *record, s32 itemId) {
     return FALSE;
 }
 
-enum Unk0201936cA { Unk0201936cA_0, Unk0201936cA_1 };
-
-static inline Unk0201936cA IsValidItemId(ItemTable *table, s32 itemId) {
-    Unk0201936cA valid = Unk0201936cA_0;
+static inline EnumInt IsValidItemId(ItemTable *table, s32 itemId) {
+    EnumInt valid = ENUM_INT_ZERO;
     if (itemId > 0 && itemId < table->mIdLimit) {
-        valid = Unk0201936cA_1;
+        valid = (EnumInt) 1;
     }
     return valid;
 }
@@ -1104,8 +1102,6 @@ void SetupStartMembers(Party *party, s32 withPartner) {
     }
 }
 
-enum Unk020184c8A { Unk020184c8A_0 };
-
 void SaveParty(Party *party, SaveData *save) {
     u32 i;
     save->mParty.mIsWritten = 1;
@@ -1126,7 +1122,7 @@ void SaveParty(Party *party, SaveData *save) {
             save->mParty.mUnk_rows[i].mStatusValues = party->mMembers[i].mData.mRecord.mUnk_00B.mStatusValues;
             save->mParty.mUnk_rows[i].mPlayerPosition = party->mMembers[i].mData.mRecord.mUnk_00B.mPosition;
             save->mParty.mUnk_rows[i].mPlayerHeading = party->mMembers[i].mData.mRecord.mUnk_00B.mHeading;
-            Unk020184c8A x = (Unk020184c8A) party->mMembers[i].mData.mRecord.mUnk_00B.mIds.mPlayerType;
+            EnumInt x = (EnumInt) party->mMembers[i].mData.mRecord.mUnk_00B.mIds.mPlayerType;
             u32 y = party->mMembers[i].mData.mRecord.mUnk_00B.mIds.mSpawnId;
             save->mParty.mUnk_rows[i].mPlayerType = x;
             save->mParty.mUnk_rows[i].mPlayerSpawnId = y;
@@ -1155,10 +1151,6 @@ void SaveParty(Party *party, SaveData *save) {
     }
 }
 
-enum Unk020182c8A { Unk020182c8A_0 };
-
-enum Unk020182c8B { Unk020182c8B_0 };
-
 void CopyPartyFromSaveData(Party *party, SaveData *save) {
     u32 i;
     if (save->mParty.mIsWritten == 0) {
@@ -1180,8 +1172,8 @@ void CopyPartyFromSaveData(Party *party, SaveData *save) {
             party->mMembers[i].mData.mRecord.mUnk_00B.mStatusValues = save->mParty.mUnk_rows[i].mStatusValues;
             party->mMembers[i].mData.mRecord.mUnk_00B.mPosition = save->mParty.mUnk_rows[i].mPlayerPosition;
             party->mMembers[i].mData.mRecord.mUnk_00B.mHeading = save->mParty.mUnk_rows[i].mPlayerHeading;
-            Unk020182c8A x = (Unk020182c8A) save->mParty.mUnk_rows[i].mPlayerType;
-            Unk020182c8B y = (Unk020182c8B) save->mParty.mUnk_rows[i].mPlayerSpawnId;
+            EnumInt x = (EnumInt) save->mParty.mUnk_rows[i].mPlayerType;
+            EnumInt y = (EnumInt) save->mParty.mUnk_rows[i].mPlayerSpawnId;
             party->mMembers[i].mData.mRecord.mUnk_00B.mIds.mPlayerType = (s32) x;
             party->mMembers[i].mData.mRecord.mUnk_00B.mIds.mSpawnId = (s32) y;
         } else {
@@ -1656,13 +1648,11 @@ s32 Pokemon::GetCharacterId() {
     return mSpecies;
 }
 
-enum Unk020177fcA { Unk020177fcA_0, Unk020177fcA_1 };
-
-static inline Unk020177fcA IsPokemonMemberWithId(Party *party, u32 memberIndex, u32 spawnCharacterId) {
-    Unk020177fcA isMatch = Unk020177fcA_0;
+static inline EnumInt IsPokemonMemberWithId(Party *party, u32 memberIndex, u32 spawnCharacterId) {
+    EnumInt isMatch = ENUM_INT_ZERO;
     if (party->mMembers[memberIndex].mKind == PARTY_MEMBER_POKEMON &&
         party->mMembers[memberIndex].mSpawnCharacterId == spawnCharacterId) {
-        isMatch = Unk020177fcA_1;
+        isMatch = (EnumInt) 1;
     }
     return isMatch;
 }
@@ -1765,8 +1755,6 @@ s32 CountRemovableMembers(Party *party) {
     return count;
 }
 
-enum Unk020175a8E { Unk020175a8E_0 };
-
 s32 Party::InsertPlayerMember(PlayerMemberRecord *source, u16 tag, s32 index) {
     s32 i;
     if (index == -1) {
@@ -1786,10 +1774,10 @@ s32 Party::InsertPlayerMember(PlayerMemberRecord *source, u16 tag, s32 index) {
     mMembers[index].mData.mRecord.mUnk_00B.mStatusValues = source->mStatusValues;
     mMembers[index].mData.mRecord.mUnk_00B.mPosition = source->mPosition;
     {
-        Unk020175a8E playerType;
+        EnumInt playerType;
         s32 spawnId;
         mMembers[index].mData.mRecord.mUnk_00B.mHeading = source->mHeading;
-        playerType = (Unk020175a8E) source->mIds.mPlayerType;
+        playerType = (EnumInt) source->mIds.mPlayerType;
         spawnId = source->mIds.mSpawnId;
         mMembers[index].mData.mRecord.mUnk_00B.mIds.mPlayerType = playerType;
         mMembers[index].mData.mRecord.mUnk_00B.mIds.mSpawnId = spawnId;
@@ -2605,8 +2593,7 @@ void UpdateTrailTargets(Party *party) {
         return;
     }
     s32 one = 1;
-    enum Unk02015d6cA { Unk02015d6cA_0 };
-    Unk02015d6cA oldestValue = (Unk02015d6cA) GetTrailPointBack(party, length - 1);
+    s32 oldestValue = (s32) GetTrailPointBack(party, length - 1);
     TrailPoint *oldest = (TrailPoint *) oldestValue;
     for (i = 1; i < party->mMemberCount; i++) {
         PartyMember *member = &party->mMembers[i];
@@ -2753,13 +2740,12 @@ static inline BOOL IsGameDataFileOpen(CompressibleFile *f) {
 }
 
 BOOL AreFollowerControlsDone(Party *party) {
-    enum Unk02015c08A { Unk02015c08A_0 };
     Vec3 origin = party->mPosition;
     s32 count = party->mMemberCount;
     s32 i = 1;
-    Unk02015c08A originX = (Unk02015c08A) origin.x;
-    Unk02015c08A originY = (Unk02015c08A) origin.y;
-    Unk02015c08A originZ = (Unk02015c08A) origin.z;
+    s32 originX = origin.x;
+    s32 originY = origin.y;
+    s32 originZ = origin.z;
     for (; i < count; i++) {
         if (party->mMembers[i].mRecalled == 0) {
             Player *follower = GetMemberCharacter(party, i);
@@ -2793,7 +2779,7 @@ void RecallFollowers(Party *party, s32 plainOnly) {
     u32 i;
     if (plainOnly != 0) {
         for (i = 1; i < party->mMemberCount; i++) {
-            Unk020177fcA isPartner = IsPokemonMemberWithId(party, i, 0xff00);
+            EnumInt isPartner = IsPokemonMemberWithId(party, i, 0xff00);
             s32 kindOrRecall = party->mMembers[i].mKind;
             if (isPartner != 0) {
                 kindOrRecall = 0;

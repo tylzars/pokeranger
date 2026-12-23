@@ -28,8 +28,6 @@ CallQueue *gCallQueue;
 #pragma optimize_for_size off
 #pragma thumb off
 
-enum Unk020b6780A { Unk020b6780A_0 };
-
 void RunQueuedCall(void *queue, QueuedCall *call) {
     switch (call->mCode) {
         case 1:
@@ -180,12 +178,12 @@ void RunQueuedCall(void *queue, QueuedCall *call) {
             reg_GX_DISPCNT = (call->mArg << 24) | (reg_GX_DISPCNT & ~0x7000000);
             return;
         case 50: {
-            Unk020b6780A bits = (Unk020b6780A) call->mArg;
+            EnumInt bits = (EnumInt) call->mArg;
             reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | bits;
         }
             return;
         case 51: {
-            Unk020b6780A bits = (Unk020b6780A) call->mArg;
+            EnumInt bits = (EnumInt) call->mArg;
             reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffbfff9f) | bits;
         }
             return;
@@ -266,19 +264,19 @@ void RunQueuedCall(void *queue, QueuedCall *call) {
                             (call->mArgFour << 2) | (call->mArgTwo << 13);
             return;
         case 76: {
-            Unk020b6780A charBase = (Unk020b6780A) call->mArgFour;
+            EnumInt charBase = (EnumInt) call->mArgFour;
             reg_G2_BG2CNT = (call->mArg << 14) | (reg_G2_BG2CNT & 0x43) | (charBase << 2) | (call->mArgThree << 8) |
                             (call->mArgTwo << 13);
         }
             return;
         case 77: {
-            Unk020b6780A screenBase = (Unk020b6780A) call->mArgThree;
+            EnumInt screenBase = (EnumInt) call->mArgThree;
             reg_G2_BG2CNT =
                 (call->mArg << 14) | (reg_G2_BG2CNT & 0x43) | 128 | (screenBase << 8) | (call->mArgTwo << 13);
         }
             return;
         case 78: {
-            Unk020b6780A screenBase = (Unk020b6780A) call->mArgThree;
+            EnumInt screenBase = (EnumInt) call->mArgThree;
             reg_G2_BG2CNT =
                 (call->mArg << 14) | (reg_G2_BG2CNT & 0x43) | 132 | (screenBase << 8) | (call->mArgTwo << 13);
         }
@@ -295,19 +293,19 @@ void RunQueuedCall(void *queue, QueuedCall *call) {
                             (call->mArgFour << 2) | (call->mArgTwo << 13);
             return;
         case 82: {
-            Unk020b6780A charBase = (Unk020b6780A) call->mArgFour;
+            EnumInt charBase = (EnumInt) call->mArgFour;
             reg_G2_BG3CNT = (call->mArg << 14) | (reg_G2_BG3CNT & 0x43) | (charBase << 2) | (call->mArgThree << 8) |
                             (call->mArgTwo << 13);
         }
             return;
         case 83: {
-            Unk020b6780A screenBase = (Unk020b6780A) call->mArgThree;
+            EnumInt screenBase = (EnumInt) call->mArgThree;
             reg_G2_BG3CNT =
                 (call->mArg << 14) | (reg_G2_BG3CNT & 0x43) | 128 | (screenBase << 8) | (call->mArgTwo << 13);
         }
             return;
         case 84: {
-            Unk020b6780A screenBase = (Unk020b6780A) call->mArgThree;
+            EnumInt screenBase = (EnumInt) call->mArgThree;
             reg_G2_BG3CNT =
                 (call->mArg << 14) | (reg_G2_BG3CNT & 0x43) | 132 | (screenBase << 8) | (call->mArgTwo << 13);
         }

@@ -102,8 +102,6 @@ static const DragonFireTiming gDragonFireTimingTable[9] = {
     {220, 120, 120, 30, 60}, {250, 120, 120, 30, 60}, {280, 120, 120, 30, 60},
 };
 
-enum Unk0205dbd4F { Unk0205dbd4F_0 };
-
 inline MapFgmHandle::MapFgmHandle() {
     mList = NULL;
     mPrevHandle = 0;
@@ -297,8 +295,8 @@ MapSpecial::MapSpecial(Map *map)
     : mDisabled(0), mPaused(0), mSunlightPaused(0), mMap(map), mUnk_0c(7), mUnk_10(7), mFgmPoints(NULL) {
     s32 i;
     MapParams *record;
-    Unk0205dbd4F mapId;
-    mapId = (Unk0205dbd4F) mMap->mMapId;
+    EnumInt mapId;
+    mapId = (EnumInt) mMap->mMapId;
     record = &gMapMgr->mMapParams[mapId];
     mBaseFlowX.x = mBaseFlowX.y = mBaseFlowX.z = 0;
     mBaseFlowSpeed = 0;
@@ -380,7 +378,7 @@ void MapSpecial::Update() {
 }
 
 void MapSpecial::ResetFlowKindSpeed(s32 kind) {
-    Unk0205dbd4F mapId = (Unk0205dbd4F) mMap->mMapId;
+    EnumInt mapId = (EnumInt) mMap->mMapId;
     MapParams *record = &gMapMgr->mMapParams[mapId];
     if (record != NULL) {
         SetFlowKindSpeed(kind, (record->mFlowKinds[kind].mSpeed << 9) / 60);
@@ -1339,10 +1337,10 @@ Vec3 MapSpecialSeaTide::GetTidePoint(const Vec3 *position) {
 MapSpecialSeaTide::MapSpecialSeaTide(Map *map) : MapSpecial(map) {
     s32 freeMode = gMissionState->mIsFreeMode;
     s32 rows = 0;
-    enum Unk0205c24cA { Unk0205c24cA_0 } i;
-    enum Unk0205c24cA j;
+    EnumInt i;
+    EnumInt j;
     s32 k;
-    for (i = Unk0205c24cA_0; (u32) i < 1; i = (Unk0205c24cA) (i + 1)) {
+    for (i = ENUM_INT_ZERO; (u32) i < 1; i = (EnumInt) (i + 1)) {
         const SeaTidePointRow *row = &gSeaTidePointTable[i];
         if (row->mSkippedInFreeMode == 0 || freeMode == 0) {
             if (row->mX != 0 || row->mZ != 0) {
@@ -1354,7 +1352,7 @@ MapSpecialSeaTide::MapSpecialSeaTide(Map *map) : MapSpecial(map) {
     if (mTidePointCount > 0) {
         mTidePoints = (SeaTidePoint *) AllocBlock(mTidePointCount * 12);
         k = 0;
-        for (j = Unk0205c24cA_0; (u32) j < 1; j = (Unk0205c24cA) (j + 1)) {
+        for (j = ENUM_INT_ZERO; (u32) j < 1; j = (EnumInt) (j + 1)) {
             const SeaTidePointRow *source = &gSeaTidePointTable[j];
             if (source->mSkippedInFreeMode == 0 || freeMode == 0) {
                 s32 x = source->mX;

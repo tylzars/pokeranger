@@ -423,8 +423,6 @@ void Pokemon::UpdatePolygonEffectState(Vec3 *velocity) {
     }
 }
 
-enum Unk0203071cA { Unk0203071cA_0, Unk0203071cA_1 };
-
 void Pokemon::UpdateState40(Vec3 *velocity) {
     switch (mStep) {
         case 0:
@@ -434,7 +432,7 @@ void Pokemon::UpdateState40(Vec3 *velocity) {
             break;
         case 1:
             if (IsAnimEnding(&mAnim, mData)) {
-                Unk0203071cA enabled = Unk0203071cA_0;
+                EnumInt enabled = ENUM_INT_ZERO;
                 if (enabled) {
                     if (mSpawnsRemaining != 0) {
                         mSpawnsRemaining = mSpawnsRemaining - 1;

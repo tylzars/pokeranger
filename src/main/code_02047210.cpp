@@ -4704,8 +4704,7 @@ Map *LoadFieldMap(MapMgr *mapMgr, MapLoadParams *params, SaveData *reloadState) 
         for (i = 0; i < 4; i++) {
             Map *map = mapMgr->mMaps[i];
             if (map != 0) {
-                enum Unk02047814A { Unk02047814A_0 };
-                Unk02047814A mapId = (Unk02047814A) map->mMapId;
+                EnumInt mapId = (EnumInt) map->mMapId;
                 if (params->mMapId == mapId) {
                     map->mRefCount++;
                     return mapMgr->mMaps[i];
@@ -4728,8 +4727,7 @@ Map *LoadCaptureMap(MapMgr *mapMgr, MapCreateParams *params) {
         for (i = 0; i < 4; i++) {
             Map *map = mapMgr->mMaps[i];
             if (map != 0) {
-                enum Unk0204774cA { Unk0204774cA_0 };
-                Unk0204774cA mapId = (Unk0204774cA) map->mMapId;
+                EnumInt mapId = (EnumInt) map->mMapId;
                 if (params->mMapId == mapId) {
                     map->mRefCount++;
                     return mapMgr->mMaps[i];

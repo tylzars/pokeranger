@@ -143,8 +143,6 @@ static inline PartyMember *GetCharacterPartyMember(Party *party, s32 index) {
     return &party->mMembers[index];
 }
 
-enum Unk02009b68E { Unk02009b68E_0 };
-
 void Player::UpdateAnim() {
     UpdateBillboardDirection(&mAnimator);
     if (mRideAnimator.mBillboard != NULL) {
@@ -249,7 +247,7 @@ void UpdateCharacterAfterMove(Player *character) {
         if (character->mRecallTimer != 0) {
             return;
         }
-        Unk02009b68E stateId = (Unk02009b68E) character->mState;
+        EnumInt stateId = (EnumInt) character->mState;
         if (gPlayerStateFlags[stateId].mFlags[14] == 0) {
             return;
         }
@@ -572,8 +570,7 @@ void Player::UpdateMovement() {
     } else if (flag == 0) {
         PushRecentPosition(this, &resultPos);
     }
-    enum Unk020090d8A { Unk020090d8A_0 };
-    Unk020090d8A stateId = (Unk020090d8A) mState;
+    EnumInt stateId = (EnumInt) mState;
     if (gPlayerStateFlags[stateId].mFlags[2] != 0) {
         if (TryPassTriggersAndMapEntries(this, &oldPos, &resultPos) == 0) {
             resultPos.x = oldPos.x;

@@ -95,11 +95,6 @@ void InitTrialFields(Trial *trial) {
     trial->mNextTrialId = 0;
 }
 
-enum Unk020a8f84A { Unk020a8f84A_0 };
-enum Unk020a8f84C { Unk020a8f84C_0 };
-enum Unk020a8f84D { Unk020a8f84D_0 };
-enum Unk020a8f84E { Unk020a8f84E_0 };
-
 Trial::Trial(TrialParams *params) : mRandom(7), mArrow(), mSound() {
     TrialCharacter *character = mCharacters;
     do {
@@ -118,14 +113,14 @@ Trial::Trial(TrialParams *params) : mRandom(7), mArrow(), mSound() {
         mPlayFrames = params->mCarriedProgress.mPlayFrames;
         mCaptureCount = params->mCarriedProgress.mCaptureCount;
     }
-    Unk020a8f84A commandsIndex = (Unk020a8f84A) params->mTrialId;
+    EnumInt commandsIndex = (EnumInt) params->mTrialId;
     mCommands = gTrialData->mTable[commandsIndex].mCommands;
-    Unk020a8f84C bestResultsIndex = (Unk020a8f84C) params->mTrialId;
+    EnumInt bestResultsIndex = (EnumInt) params->mTrialId;
     mKeepsBestResults = gTrialData->mTable[bestResultsIndex].mKeepsBestResults != 0 ? 1 : 0;
-    Unk020a8f84D statsIndex = (Unk020a8f84D) params->mTrialId;
+    EnumInt statsIndex = (EnumInt) params->mTrialId;
     mKeepsStats = gTrialData->mTable[statsIndex].mKeepsStats != 0 ? 1 : 0;
     mSavedMapSeed = gMapMgr->mRandom.mValue;
-    Unk020a8f84E fixedSeedIndex = (Unk020a8f84E) params->mTrialId;
+    EnumInt fixedSeedIndex = (EnumInt) params->mTrialId;
     if (gTrialData->mTable[fixedSeedIndex].mUseFixedSeed != 0) {
         MapMgr *mapMgr = gMapMgr;
         RandomState *random = &mapMgr->mRandom;

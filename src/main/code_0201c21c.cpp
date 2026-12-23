@@ -5,8 +5,6 @@
 #include "main/code_02001afc.h"
 #include "main/code_02003e88.h"
 
-enum Unk0201c324A { Unk0201c324A_0 };
-
 void SetVariable(void *missionState, u32 variableId, u32 value) {
     u32 scope = variableId & VARIABLE_SCOPE_MASK;
     u32 index = variableId & 0xffff;
@@ -23,7 +21,7 @@ void SetVariable(void *missionState, u32 variableId, u32 value) {
     } else if (scope == VARIABLE_SCOPE_FIRST_PLAYER) {
         gMissionData->mPlayerVariables[0][index & 0xffff] = value;
     } else if (scope == 0x00080000) {
-        Unk0201c324A offset = (Unk0201c324A) ((index & 0xffff) * 4);
+        s32 offset = (s32) ((index & 0xffff) * 4);
         *(u32 *) ((s32) offset + (u32) gMissionData + 0x84) = value;
     } else if (scope == VARIABLE_SCOPE_RECORD) {
         gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[gGameData->mLocalPlayerIndex]]

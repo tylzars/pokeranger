@@ -59,7 +59,6 @@ static inline BOOL IsLocalFileOpen(CompressibleFile *file) {
     return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 
-enum Unk020b0364A { Unk020b0364A_0 };
 Item::Item(MapObjectSpawnParams *spawn, Map *map, Character *collector) : Character(map) {
     MapItemList *list;
     ItemTable *table;
@@ -103,7 +102,7 @@ Item::Item(MapObjectSpawnParams *spawn, Map *map, Character *collector) : Charac
     }
     mParam = entry;
     mDesc = mParam->mDesc;
-    Unk020b0364A dataIndex = (Unk020b0364A) mItemId;
+    EnumInt dataIndex = (EnumInt) mItemId;
     data = gItemTable->mParams[dataIndex - 1].mDesc;
     if (data != NULL) {
         path = data->mDataFileName;

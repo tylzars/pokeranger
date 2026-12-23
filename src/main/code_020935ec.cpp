@@ -433,8 +433,6 @@ void StopYakumonoSound(Yakumono *yakumono, s32 fadeFrames) {
     StopSharedStream(&yakumono->mStreamSound, fadeFrames);
 }
 
-enum Unk020935ecA { Unk020935ecA_0 = 10000 };
-
 // Volume falls off with the screen distance from the centre
 void SetYakumonoVolumeByDistance(Yakumono *yakumono) {
     ScreenPoint screenPoint = GetMapScreenPosition(&yakumono->MapAccess::mAccessMap, yakumono->GetPosition());
@@ -455,7 +453,7 @@ void SetYakumonoVolumeByDistance(Yakumono *yakumono) {
     } else if (x > 200) {
         x = 0;
     } else {
-        Unk020935ecA scale = Unk020935ecA_0;
+        EnumInt scale = (EnumInt) 10000;
         x = (x - 200) * 127 * scale / -1200000;
     }
     yakumono->mFgmHandle.SetVolume(x);

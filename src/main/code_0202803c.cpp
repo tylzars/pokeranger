@@ -185,8 +185,6 @@ void StartCaptureNumber(CaptureNumberMgr *mgr, CaptureNumber *number, Pokemon *c
     StartNumberBounce(mgr, number);
 }
 
-enum Unk020288b0A { Unk020288b0A_0 };
-
 void ShowCaptureNumber(CaptureNumberMgr *mgr, Pokemon *character) {
     u32 i;
     u32 j;
@@ -194,7 +192,7 @@ void ShowCaptureNumber(CaptureNumberMgr *mgr, Pokemon *character) {
         if (mgr->mNumbers[i].mOwner == NULL) {
             continue;
         }
-        Unk020288b0A k = (Unk020288b0A) mgr->mNumbers[i].mOwnerSerial;
+        s32 k = (s32) mgr->mNumbers[i].mOwnerSerial;
         if (k == character->CharacterHandleKey::mSerial) {
             StartCaptureNumber(mgr, &mgr->mNumbers[i], character, 0x3c);
             return;
@@ -211,8 +209,6 @@ void ShowCaptureNumber(CaptureNumberMgr *mgr, Pokemon *character) {
     }
 }
 
-enum Unk02028814A { Unk02028814A_0 };
-
 void ShowCaptureOk(CaptureNumberMgr *mgr, Pokemon *character) {
     u32 i;
     Vec3 pos;
@@ -220,7 +216,7 @@ void ShowCaptureOk(CaptureNumberMgr *mgr, Pokemon *character) {
         if (mgr->mNumbers[i].mOwner == NULL) {
             continue;
         }
-        Unk02028814A k = (Unk02028814A) mgr->mNumbers[i].mOwnerSerial;
+        s32 k = (s32) mgr->mNumbers[i].mOwnerSerial;
         if (k == character->CharacterHandleKey::mSerial) {
             mgr->mNumbers[i].mFlags = CAPTURE_NUMBER_OK;
             StartCaptureNumber(mgr, &mgr->mNumbers[i], character, 0xf0);

@@ -113,14 +113,12 @@ void Yakumono::UpdateAnim() {
     }
 }
 
-enum Unk020925bcA { Unk020925bcA_0 };
-
 static inline u16 MultiplyYakumonoColors(s32 color, s32 color2) {
     StartDivide((color & 31) * (color2 & 31), 31);
-    Unk020925bcA green = (Unk020925bcA) (((color & 0x3e0) >> 5) * ((color2 & 0x3e0) >> 5));
+    EnumInt green = (EnumInt) (((color & 0x3e0) >> 5) * ((color2 & 0x3e0) >> 5));
     s32 red = GetDivideQuotient();
     StartDivide(green, 31);
-    Unk020925bcA blue = (Unk020925bcA) (((color & 0x7c00) >> 10) * ((color2 & 0x7c00) >> 10));
+    EnumInt blue = (EnumInt) (((color & 0x7c00) >> 10) * ((color2 & 0x7c00) >> 10));
     s32 greenOut = GetDivideQuotient();
     s32 blueOut = FX_DivS32(blue, 31);
     return (blueOut << 10) | (red | greenOut << 5);

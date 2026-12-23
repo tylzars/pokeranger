@@ -952,8 +952,6 @@ void SaveDataView::ResetForNextMission(s32 missionId) {
     }
 }
 
-enum Unk0210a8c0C { Unk0210a8c0C_0 };
-
 static inline s32 IsNonFreeByIdOrFirstFlag(MissionData *missionData) {
     s32 result = 0;
     s32 missionId = missionData->mMissionId;
@@ -1064,7 +1062,7 @@ FactoryBase *ModeField::UpdateMode() {
                 StartSoundSeqById(mCurrentSoundSeqId, 0);
             } else {
                 Map *map = mPlayers[gGameData->mLocalPlayerIndex]->mMap;
-                Unk0210a8c0C mapId = (Unk0210a8c0C) map->mMapId;
+                EnumInt mapId = (EnumInt) map->mMapId;
                 s32 soundSeqId = GetMapSoundSeqId(gMapMgr, mapId, map);
                 if (mMissionState != 0) {
                     s32 missionSoundSeqId = GetMissionSoundSeqId(mMissionState);
@@ -7949,8 +7947,7 @@ void FieldPlayer::EndEncountWipe() {
 void FieldPlayer::StartCapture() {
     s32 i;
     for (i = 0; i < mCaptureOwner.mPokemonCount; i++) {
-        enum Unk020ff7ecB { Unk020ff7ecB_0 };
-        Unk020ff7ecB pokemonId = (Unk020ff7ecB) mCaptureOwner.mPokemon.mEntries[i].mSpecies;
+        EnumInt pokemonId = (EnumInt) mCaptureOwner.mPokemon.mEntries[i].mSpecies;
         PokemonRecord *record = gPokemonDataTable->mEntries[pokemonId].mRecord;
         if (record != NULL) {
             GameData *gameData = gGameData;
@@ -8423,8 +8420,7 @@ BOOL FieldPlayer::RequestMapChangeByName(s32 mapId, const char *recordName, s32 
     if (mNextMapId == 0) {
         u8 waitsScript;
         u32 scriptId;
-        enum Unk020fe9e4B { Unk020fe9e4B_0 };
-        Unk020fe9e4B currentMapId = (Unk020fe9e4B) mUnk_1cC->mMapId;
+        EnumInt currentMapId = (EnumInt) mUnk_1cC->mMapId;
         if (FindMapExitScript(gMissionData, currentMapId, 0, &scriptId, &waitsScript)) {
             if (scriptId != 0) {
                 if (waitsScript != 0) {
@@ -8467,8 +8463,7 @@ BOOL FieldPlayer::RequestMapChangeWithCharacter(s32 mapId, Character *character,
         }
         u8 waitsScript;
         u32 scriptId;
-        enum Unk020fe8b8D { Unk020fe8b8D_0 };
-        Unk020fe8b8D currentMapId = (Unk020fe8b8D) mUnk_1cC->mMapId;
+        EnumInt currentMapId = (EnumInt) mUnk_1cC->mMapId;
         if (FindMapExitScript(gMissionData, currentMapId, 0, &scriptId, &waitsScript)) {
             if (scriptId != 0) {
                 if (waitsScript != 0) {
@@ -8823,12 +8818,10 @@ void MapSnatch::NopWaveEffectPokemon() {
     }
 }
 
-enum Unk020fdeb4A { Unk020fdeb4A_0 };
-
 static inline ScreenPoint GetScreenPointOfPos(Vec3 *pos, MapSnatch *mapSnatch) {
     ScreenPoint screenPos;
-    Unk020fdeb4A y = (Unk020fdeb4A) (((pos->z - mapSnatch->mLookAtInMap.z - mapSnatch->mOrigin.z) >> 9) -
-                                     ((pos->y - mapSnatch->mLookAtInMap.y - mapSnatch->mOrigin.y) >> 9));
+    EnumInt y = (EnumInt) (((pos->z - mapSnatch->mLookAtInMap.z - mapSnatch->mOrigin.z) >> 9) -
+                           ((pos->y - mapSnatch->mLookAtInMap.y - mapSnatch->mOrigin.y) >> 9));
     screenPos.mX = ((pos->x - mapSnatch->mLookAtInMap.x - mapSnatch->mOrigin.x) >> 9) + 128;
     screenPos.mY = y + 96;
     return screenPos;

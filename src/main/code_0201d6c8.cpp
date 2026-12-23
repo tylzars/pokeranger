@@ -97,9 +97,6 @@ CaptureRequest *ConstructCaptureRequest(CaptureRequest *request) {
     return request;
 }
 
-enum Unk0201f3d0C { Unk0201f3d0C_0 };
-enum Unk0201f3d0D { Unk0201f3d0D_0 };
-
 CaptureRequest::CaptureRequest(const CaptureRequest &source) {
     s32 i;
     CaptureRequestEntry *entry = mPokemon.mEntries;
@@ -134,8 +131,8 @@ CaptureRequest::CaptureRequest(const CaptureRequest &source) {
         mPokemon.mEntries[i].mHeading = source.mPokemon.mEntries[i].mHeading;
         mPokemon.mEntries[i].mNotRemovable = source.mPokemon.mEntries[i].mNotRemovable;
         mPokemon.mEntries[i].mHasCharacter = source.mPokemon.mEntries[i].mHasCharacter;
-        Unk0201f3d0C character = (Unk0201f3d0C) source.mPokemon.mEntries[i].mHandle.mCharacter;
-        Unk0201f3d0D serial = (Unk0201f3d0D) source.mPokemon.mEntries[i].mHandle.mSerial;
+        EnumInt character = (EnumInt) source.mPokemon.mEntries[i].mHandle.mCharacter;
+        EnumInt serial = (EnumInt) source.mPokemon.mEntries[i].mHandle.mSerial;
         mPokemon.mEntries[i].mHandle.mCharacter = (Character *) character;
         mPokemon.mEntries[i].mHandle.mSerial = serial;
     }
@@ -275,19 +272,15 @@ void FillMemoryFast(void *dest, u32 value, u32 size) {
 
 #pragma thumb on
 
-enum Unk0201ef40A { Unk0201ef40A_0 };
-enum Unk0201ef40B { Unk0201ef40B_0 };
-enum Unk0201ef40C { Unk0201ef40C_0 };
-enum Unk0201ef40D { Unk0201ef40D_0 };
 // Queues the calls that clear video memory, both OAMs and both palettes.
 void QueueClearVideoMemory(ModeBank &bank) {
     QueueCallOneArg(gCallQueue, 13, 0x1ff);
-    Unk0201ef40A clearFunc = (Unk0201ef40A) (s32) ClearMemoryFast;
+    EnumInt clearFunc = (EnumInt) (s32) ClearMemoryFast;
     QueueCallThreeArgs(gCallQueue, 149, clearFunc, 0x6800000, 0xa4000);
     QueueCall(gCallQueue, 38);
-    Unk0201ef40D regionSize = (Unk0201ef40D) 0x400;
-    Unk0201ef40C oamValue = (Unk0201ef40C) 0xc0;
-    Unk0201ef40B fillFunc = (Unk0201ef40B) (s32) FillMemoryFast;
+    EnumInt regionSize = (EnumInt) 0x400;
+    EnumInt oamValue = (EnumInt) 0xc0;
+    EnumInt fillFunc = (EnumInt) (s32) FillMemoryFast;
     QueueCallFourArgs(gCallQueue, 150, fillFunc, 0x7000000, oamValue, regionSize);
     QueueCallThreeArgs(gCallQueue, 149, clearFunc, 0x5000000, regionSize);
     QueueCallFourArgs(gCallQueue, 150, fillFunc, 0x7000400, oamValue, regionSize);
@@ -484,8 +477,6 @@ void ModeSoundLoad::ResetSoundGroups() {
     }
 }
 
-enum Unk0201e6fcA { Unk0201e6fcA_0 };
-
 void ModeSoundLoad::UnloadSoundGroupsFromKind(s32 kind) {
     s32 heapState = mKindHeapStates[kind];
     if (heapState != -1) {
@@ -499,7 +490,7 @@ void ModeSoundLoad::UnloadSoundGroupsFromKind(s32 kind) {
                 break;
             }
         }
-        Unk0201e6fcA none = (Unk0201e6fcA) -1;
+        EnumInt none = (EnumInt) -1;
         for (; kind < 4; kind++) {
             mKindHeapStates[kind] = none;
         }

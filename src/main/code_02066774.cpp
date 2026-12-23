@@ -102,9 +102,7 @@ void AdvanceEffectBase(EffectBase *effect) {
     }
 }
 
-enum Unk020669e0A {};
-
-static inline void SetEffectPolygonAttr(Unk020669e0A polygonId, Unk020669e0A alpha) {
+static inline void SetEffectPolygonAttr(EnumInt polygonId, EnumInt alpha) {
     reg_G3_POLYGON_ATTR = (polygonId << 24) | 0xc0 | (alpha << 16);
 }
 
@@ -112,7 +110,7 @@ void DrawEffectBase(EffectBase *effect) {
     if (effect->mAlpha != 0) {
         reg_G3_DIF_AMB = 0x7fffffff;
         reg_G3_SPE_EMI = 0x7fff;
-        SetEffectPolygonAttr((Unk020669e0A) effect->mPolygonId, (Unk020669e0A) effect->mAlpha);
+        SetEffectPolygonAttr((EnumInt) effect->mPolygonId, (EnumInt) effect->mAlpha);
         reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 8;
         effect->Draw();
     }

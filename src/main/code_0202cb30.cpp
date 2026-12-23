@@ -595,8 +595,7 @@ void SetPokemonSpecies(Pokemon *pokemon, s32 species) {
 
 // Draws the Pokemon, with four fading trail images behind it while a trail spacing is set.
 void Pokemon::DrawCharacter() {
-    enum Unk0202cbecA { Unk0202cbecA_0 };
-    Unk0202cbecA full;
+    EnumInt full;
     u16 color;
     s32 green;
     s32 blue;
@@ -608,7 +607,7 @@ void Pokemon::DrawCharacter() {
         DrawPokemonTrailImage(this, mAfterimageSpacing * 3, 4);
         DrawPokemonTrailImage(this, mAfterimageSpacing << 2, 2);
     }
-    full = (Unk0202cbecA) 31;
+    full = (EnumInt) 31;
     color = mVertexColor;
     StartDivide(full * (color & full), full);
     green = 31;

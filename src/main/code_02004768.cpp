@@ -33,14 +33,12 @@ void Character::SetDamageFlash(s32 isOn) {
     }
 }
 
-enum Unk02004a24A { Unk02004a24A_0 };
-
 static inline u16 MultiplyColors(s32 first, s32 second) {
     StartDivide((first & 31) * (second & 31), 31);
-    Unk02004a24A greenProduct = (Unk02004a24A) (((first & 0x3e0) >> 5) * ((second & 0x3e0) >> 5));
+    EnumInt greenProduct = (EnumInt) (((first & 0x3e0) >> 5) * ((second & 0x3e0) >> 5));
     s32 red = GetDivideQuotient();
     StartDivide(greenProduct, 31);
-    Unk02004a24A blueProduct = (Unk02004a24A) (((first & 0x7c00) >> 10) * ((second & 0x7c00) >> 10));
+    EnumInt blueProduct = (EnumInt) (((first & 0x7c00) >> 10) * ((second & 0x7c00) >> 10));
     s32 green = GetDivideQuotient();
     s32 blue = FX_DivS32(blueProduct, 31);
     return (blue << 10) | (red | green << 5);

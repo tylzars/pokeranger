@@ -38,8 +38,6 @@ void SetShadowAlphaRate(Shadow *shadow, s32 rate) {
 
 #pragma thumb off
 
-enum Unk02090a4cA { Unk02090a4cA_0 };
-
 // Picks the texture by size, then sets scale, offsets and quad corners.
 void SetShadowSize(Shadow *shadow, s32 size) {
     u32 width;
@@ -55,19 +53,19 @@ void SetShadowSize(Shadow *shadow, s32 size) {
         shadow->mSizeClass = SHADOW_SIZE_L;
     }
     SetShadowScale(shadow, size);
-    Unk02090a4cA sizeClass = (Unk02090a4cA) shadow->mSizeClass;
+    EnumInt sizeClass = (EnumInt) shadow->mSizeClass;
     shadow->mTextureAddress = GetVramTextureOffset(&gShadowMgr->mUnk_04[sizeClass]);
-    sizeClass = (Unk02090a4cA) shadow->mSizeClass;
+    sizeClass = (EnumInt) shadow->mSizeClass;
     shadow->mPaletteAddress = GetVramPaletteOffset(&gShadowMgr->mUnk_04[sizeClass]);
-    sizeClass = (Unk02090a4cA) shadow->mSizeClass;
+    sizeClass = (EnumInt) shadow->mSizeClass;
     s32 x = gShadowMgr->mSizeClasses[sizeClass].mOffsetX << 5;
     shadow->mOffsetX = MUL_FIXED12_ROUNDED(x, shadow->mScaleX);
-    sizeClass = (Unk02090a4cA) shadow->mSizeClass;
+    sizeClass = (EnumInt) shadow->mSizeClass;
     s32 y = gShadowMgr->mSizeClasses[sizeClass].mOffsetY << 5;
     shadow->mOffsetY = MUL_FIXED12_ROUNDED(y, shadow->mScaleY);
-    sizeClass = (Unk02090a4cA) shadow->mSizeClass;
+    sizeClass = (EnumInt) shadow->mSizeClass;
     shadow->mSizeShiftS = gShadowMgr->mSizeClasses[sizeClass].mSizeShiftS;
-    sizeClass = (Unk02090a4cA) shadow->mSizeClass;
+    sizeClass = (EnumInt) shadow->mSizeClass;
     shadow->mSizeShiftT = gShadowMgr->mSizeClasses[sizeClass].mSizeShiftT;
     shadow->mQuadWidth = (0x1000 << shadow->mSizeShiftS) >> 4;
     shadow->mQuadHeight = -(0x1000 << shadow->mSizeShiftT) >> 4;

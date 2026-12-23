@@ -172,8 +172,7 @@ void AddRepeatLoops(CaptureLine *line, Pokemon *character, s32 loopCharacterCoun
     for (i = 0; i < 10; i++) {
         LineCharacter *entry = &line->mRepeatLoopCharacters[i];
         if (IsCharacterHandleValid(entry) == 0) {
-            enum Unk02020ea8A { Unk02020ea8A_0 };
-            Unk02020ea8A type = (Unk02020ea8A) character->mRecord->mTypeIndex;
+            EnumInt type = (EnumInt) character->mRecord->mTypeIndex;
             u8 *typeLines = gPokemonDataTable->mTypeLines;
             s32 totalLoops = (typeLines + type)[20];
             s32 hitRate = character->GetHitRate(1);

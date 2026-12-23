@@ -1261,8 +1261,6 @@ s32 ScriptThread::ScriptWalkTowardHeading(s32) {
     return 3;
 }
 
-enum Unk020a3c78B { Unk020a3c78B_0 };
-
 struct ScreenPixel {
     s32 x;
     s32 y;
@@ -1275,7 +1273,7 @@ static inline s32 SetFlagIfOnScreen(ScreenPixel pixel, s32 &flag) {
     return flag;
 }
 
-static inline ScreenPixel MakeScreenPixel(Unk020a3c78B y, s32 x) {
+static inline ScreenPixel MakeScreenPixel(EnumInt y, s32 x) {
     ScreenPixel pixel;
     pixel.x = x + 128;
     pixel.y = (s32) y + 96;
@@ -1383,8 +1381,8 @@ s32 ScriptThread::ScriptIsCharacterOnScreen(s32) {
     if (character != 0 && (character->mCharacterFlags & 0xe000) == 0) {
         Map *map = character->mAccessMap;
         Vec3 *position = character->GetPosition();
-        SetFlagIfOnScreen(MakeScreenPixel((Unk020a3c78B) (((position->z - map->mLookAtInMap.z - map->mOrigin.z) >> 9) -
-                                                          ((position->y - map->mLookAtInMap.y - map->mOrigin.y) >> 9)),
+        SetFlagIfOnScreen(MakeScreenPixel((EnumInt) (((position->z - map->mLookAtInMap.z - map->mOrigin.z) >> 9) -
+                                                     ((position->y - map->mLookAtInMap.y - map->mOrigin.y) >> 9)),
                                           ((position->x - map->mLookAtInMap.x - map->mOrigin.x) >> 9)),
                           isOnScreen);
     }

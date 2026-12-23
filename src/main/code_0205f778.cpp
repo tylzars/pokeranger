@@ -41,13 +41,7 @@ static s32 gPulseKiriAlphaMin = 30;
 static s32 gPulsePauseFrameCount = 180;
 static s32 gPulseAnglePerFrame = 364;
 
-enum Unk0206118cA { Unk0206118cA_0 };
-
-enum Unk02060df4A { Unk02060df4A_0 };
-
 static inline void SubtractSmokePosition(MapWeatherSmokeWhite *smoke, Vec3 *vector);
-
-enum Unk02060a94A { Unk02060a94A_0 };
 
 static inline void WriteZentaiTexCoord(s16 coordS, s16 coordT);
 
@@ -742,14 +736,14 @@ void UpdateMapWeatherPulseKiri(MapWeatherPulseKiri *kiri) {
 }
 
 void AnimateMapWeatherPulseKiri(MapWeatherPulseKiri *kiri) {
-    Unk0206118cA angle;
+    s32 angle;
     s32 speedX;
     s32 speedY;
     s32 extra;
 
     if (kiri->mFadeLevel != kiri->mFadeTargetLevel) {
-        angle = (Unk0206118cA) gPulseAnglePerFrame;
-        angle = (Unk0206118cA) (kiri->mPulseAngle + angle);
+        angle = (s32) gPulseAnglePerFrame;
+        angle = (s32) (kiri->mPulseAngle + angle);
         if (angle > 0xffff) {
             kiri->mPulseAngle = 0;
         } else {
@@ -762,8 +756,8 @@ void AnimateMapWeatherPulseKiri(MapWeatherPulseKiri *kiri) {
             kiri->mPulsePauseTimer--;
         }
     } else {
-        angle = (Unk0206118cA) gPulseAnglePerFrame;
-        angle = (Unk0206118cA) (kiri->mPulseAngle + angle);
+        angle = (s32) gPulseAnglePerFrame;
+        angle = (s32) (kiri->mPulseAngle + angle);
         if (angle > 0xffff) {
             kiri->mPulseAngle = 0;
             kiri->mPulsePauseTimer = gPulsePauseFrameCount;
@@ -921,11 +915,11 @@ void MapWeatherSmoke::Update() {
 }
 
 void MapWeatherSmoke::Animate() {
-    Unk02060df4A angle;
+    s32 angle;
 
     if (mFadeLevel != mFadeTargetLevel) {
-        angle = (Unk02060df4A) gPulseAnglePerFrame;
-        angle = (Unk02060df4A) (mPulseAngle + angle);
+        angle = (s32) gPulseAnglePerFrame;
+        angle = (s32) (mPulseAngle + angle);
         if (angle > 0xffff) {
             mPulseAngle = 0;
         } else {
@@ -938,8 +932,8 @@ void MapWeatherSmoke::Animate() {
             mPulsePauseTimer--;
         }
     } else {
-        angle = (Unk02060df4A) gPulseAnglePerFrame;
-        angle = (Unk02060df4A) (mPulseAngle + angle);
+        angle = (s32) gPulseAnglePerFrame;
+        angle = (s32) (mPulseAngle + angle);
         if (angle > 0xffff) {
             mPulseAngle = 0;
             mPulsePauseTimer = gPulsePauseFrameCount;
@@ -1107,7 +1101,7 @@ MapWeatherKaze::MapWeatherKaze(Map *map) {
     mSin = gSinCosTable[0];
     mCos = gSinCosTable[1];
     for (i = 0; i < KAZE_STREAK_COUNT; i++) {
-        Unk02060a94A offset = (Unk02060a94A) (i * 12);
+        EnumInt offset = (EnumInt) (i * 12);
         s16 startX = RandomSigned(&mRandom, 0x1680);
         slot = (MapWeatherKaze *) ((u8 *) this + offset);
         slot->mStreaks[0].mX = startX;

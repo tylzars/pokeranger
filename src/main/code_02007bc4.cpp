@@ -135,12 +135,10 @@ Character *Player::PlaceRidePokemon() {
     return pokemon;
 }
 
-enum Unk02008364A { Unk02008364A_0, Unk02008364A_1 };
-
-static inline Unk02008364A IsMemberRidden(Party *party, s32 index) {
-    Unk02008364A found = Unk02008364A_0;
+static inline s32 IsMemberRidden(Party *party, s32 index) {
+    s32 found = 0;
     if (party->mMembers[index].mKind == 1 && party->mMembers[index].mData.mRidden != 0) {
-        found = Unk02008364A_1;
+        found = 1;
     }
     return found;
 }
@@ -174,8 +172,7 @@ BOOL Player::StopRide(Vec3 *goal, s32 isAnimated, s32 ridePokemonLeaves) {
 }
 
 void Player::StartPose(s32 isHeld) {
-    enum Unk02008308A { Unk02008308A_0 };
-    Unk02008308A state = (Unk02008308A) mState;
+    EnumInt state = (EnumInt) mState;
     if (gPlayerStateFlags[state].mFlags[11] != 0) {
         if (isHeld) {
             TryEnterState(PLAYER_STATE_HELD_POSE);
@@ -232,8 +229,7 @@ BOOL Player::StartHover(s32 param_1) {
 }
 
 void Player::StartPendingLadderClimb() {
-    enum Unk02008194A { Unk02008194A_0 };
-    Unk02008194A state = (Unk02008194A) mState;
+    s32 state = (s32) mState;
     if (state == PLAYER_STATE_LADDER_WAIT) {
         FaceDownAndDisableTurn();
         EnterLadderState();
@@ -265,8 +261,6 @@ BOOL ModeMgr::ForceCaptureAt(s32 player, Vec3 *position, Character *character) {
     }
     return FALSE;
 }
-
-enum Unk02007bc4A { Unk02007bc4A_0 };
 
 void Player::func_v2(CollCommon *other) {
     Player *self = this;
@@ -314,7 +308,7 @@ void Player::func_v2(CollCommon *other) {
         u8 hitKind = other->mHitKind;
         Character *source = other->mOwner;
         if (hitKind == 1) {
-            Unk02007bc4A state = (Unk02007bc4A) self->mState;
+            EnumInt state = (EnumInt) self->mState;
             if (gPlayerStateFlags[state].mFlags[7] == 0) {
                 return;
             }
@@ -328,7 +322,7 @@ void Player::func_v2(CollCommon *other) {
             gModeMgr->TryRequestCaptureAt(self->mPartyIndex, &party->mCameraGoal, source);
             self->mNoHitTimer = 60;
         } else if (hitKind == 2) {
-            Unk02007bc4A state = (Unk02007bc4A) self->mState;
+            EnumInt state = (EnumInt) self->mState;
             if (gPlayerStateFlags[state].mFlags[8] == 0) {
                 return;
             }
@@ -378,7 +372,7 @@ void Player::func_v2(CollCommon *other) {
                 self->mInvincible = FALSE;
             }
         } else if (hitKind == 3) {
-            Unk02007bc4A state = (Unk02007bc4A) self->mState;
+            EnumInt state = (EnumInt) self->mState;
             if (gPlayerStateFlags[state].mFlags[9] == 0) {
                 return;
             }
@@ -398,7 +392,7 @@ void Player::func_v2(CollCommon *other) {
             gModeMgr->ForceCaptureAt(self->mPartyIndex, &midpoint, source);
             self->mNoHitTimer = 3;
         } else if (hitKind == 4) {
-            Unk02007bc4A state = (Unk02007bc4A) self->mState;
+            EnumInt state = (EnumInt) self->mState;
             if (gPlayerStateFlags[state].mFlags[10] == 0) {
                 return;
             }
@@ -436,7 +430,7 @@ void Player::func_v2(CollCommon *other) {
             }
         }
         {
-            Unk02007bc4A state = (Unk02007bc4A) self->mState;
+            EnumInt state = (EnumInt) self->mState;
             if (gPlayerStateFlags[state].mFlags[7] != 0) {
                 ModeMgr *modeMgr = gModeMgr;
                 modeMgr->TryRequestCaptureAt(self->mPartyIndex, self->GetPosition(), source);
