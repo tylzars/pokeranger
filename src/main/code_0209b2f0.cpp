@@ -1436,7 +1436,7 @@ s32 ScriptThread::ScriptSetCharacterEffect(s32) {
                                     SpawnEffect(effects, effectId, character, NULL, NULL, &point, duration, 0, 0, 6));
                 } else {
                     Vec3 position = *character->GetPosition();
-                    Vec3 offset = character->func_02002434();
+                    Vec3 offset = character->GetEffectOffset();
                     Unk0206a318C positionEffect;
                     SetEffectHandle(&positionEffect, SpawnEffect(effects, effectId, character, &position, NULL, &offset,
                                                                  duration, 0, 0, 6));
@@ -2339,15 +2339,15 @@ s32 ScriptThread::ScriptStartApproachAction(s32) {
     CharacterMgr *mgr = gCharacterMgr;
     Character *yakumono = FindCharacter(mgr, FindYakumono(mgr, yakumonoId));
     if (character != NULL) {
-        character->func_02002308(yakumono, 0);
-        character->func_02002314();
+        character->StartApproach(yakumono, 0);
+        character->StartApproachAction();
     }
     return 3;
 }
 
 s32 ScriptThread::ScriptWaitApproachAction(s32) {
     Character *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
-    if (character->func_0200231c() != 0) {
+    if (character->HasFinishedApproachAction() != 0) {
         return 3;
     }
     return 1;
@@ -3265,21 +3265,21 @@ s32 ScriptThread::ScriptProcessTargetCharacter(s32) {
         case 24:
             RemoveActionControl(gCharacterMgr, character);
             if (character->HasEnteredState115() != 0) {
-                character->func_02002404();
+                character->LeaveState115();
             }
-            character->func_0200232c();
+            character->StartForcedLeave();
             mStack[++mStackTop] = 0;
             break;
         case 25:
             RemoveActionControl(gCharacterMgr, character);
             if (character->HasEnteredState115() != 0) {
-                character->func_02002404();
+                character->LeaveState115();
             }
-            character->func_02002330();
+            character->StartForcedLeaveWithEffect();
             mStack[++mStackTop] = 0;
             break;
         case 26:
-            if (character->func_02002334() == 0) {
+            if (character->HasFinishedForcedLeave() == 0) {
                 return 1;
             }
             mStack[++mStackTop] = 1;
@@ -3302,7 +3302,7 @@ s32 ScriptThread::ScriptProcessTargetCharacter(s32) {
             break;
         }
         case 29:
-            if (character->func_02002418() == 1) {
+            if (character->IsMovingToPoint() == 1) {
                 return 1;
             }
             mStack[++mStackTop] = 0;
@@ -3342,8 +3342,8 @@ s32 ScriptThread::ScriptStartCharacterApproach(s32) {
     Character *first = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
     Character *second = FindCharacter(gCharacterMgr, secondId);
     if (first != NULL && second != NULL) {
-        first->func_02002308(second, 0);
-        first->func_02002314();
+        first->StartApproach(second, 0);
+        first->StartApproachAction();
     }
     return 3;
 }
@@ -4946,7 +4946,7 @@ s32 ScriptThread::ScriptStartMoveToMapPoint(s32) {
     position = GetMapPointPosition(gScriptMgr, pointId);
     position.y = height << 9;
     if (character != NULL) {
-        character->func_02002414(&position, callCount);
+        character->StartState101Toward(&position, callCount);
     }
     return 3;
 }
@@ -5150,11 +5150,11 @@ s32 ScriptThread::ScriptProcessCharacter(s32) {
                 mStack[++mStackTop] = 0;
                 break;
             case 2:
-                character->func_02002420();
+                character->SetState106();
                 mStack[++mStackTop] = 0;
                 break;
             case 3:
-                character->func_02002424();
+                character->SetState107();
                 mStack[++mStackTop] = 0;
                 break;
             case 4:

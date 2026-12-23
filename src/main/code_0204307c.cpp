@@ -186,7 +186,7 @@ void Pokemon::ApplyPokemonFlags(u32 flags) {
     }
 }
 
-int Pokemon::GetSpeciesIdWrapper() {
+s32 Pokemon::GetSpeciesId() {
     return GetCharacterId();
 }
 
@@ -603,7 +603,7 @@ int Pokemon::GetSightAngle() {
     return 0;
 }
 
-BOOL Pokemon::func_02043cf8() {
+BOOL Pokemon::HasMapIcon() {
     if (mState == 0 || mState == 0x15) {
         return FALSE;
     }
@@ -620,11 +620,11 @@ BOOL Pokemon::IsHidden() {
     return FALSE;
 }
 
-void Pokemon::StartFacingPlayer() {
+void Pokemon::StartCaptureReaction() {
     mFacesPlayer = 1;
 }
 
-void Pokemon::StopFacingPlayer() {
+void Pokemon::StopCaptureReaction(s32 damageKind) {
     mFacesPlayer = 0;
     s32 timer = mNoActionTimer;
     if (timer < 240) {

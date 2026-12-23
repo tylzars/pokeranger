@@ -120,7 +120,7 @@ static inline Vec3 GetStateHeadingVector(s32 heading) {
     return direction;
 }
 
-void Player::func_020023b8() {
+void Player::UpdateCurrentState() {
     s32 rideRate;
     s32 value;
     Vec3 input;
@@ -155,7 +155,7 @@ void Player::func_020023b8() {
     mCollisionPush.x = mCollisionPush.y;
     GetHeading();
     mCollisionBits = GetProbeNonFlowCollisionAt(*this, GetPosition());
-    UpdateCharacterVelocity(this);
+    Character::UpdateVelocity();
     s32 moveX = GetCharacterMoveX(this);
     SetVec(&input, moveX, 0, -GetCharacterMoveY(this));
     inputLength = GetVecLengthXZ(&input);
@@ -541,7 +541,7 @@ void Player::func_020023b8() {
                 break;
             }
             if (ridden != NULL) {
-                ridden->func_02002400();
+                ridden->EnterState115();
                 ridden->mCharacterFlags = ridden->mCharacterFlags | 0x200000;
             }
             EnterState19();
@@ -552,7 +552,7 @@ void Player::func_020023b8() {
             if (UpdateJump() != 0) {
                 Character *ridden = IsCharacterHandleValid(&mRideHandle) != 0 ? mRideHandle.mCharacter : NULL;
                 if (ridden != NULL) {
-                    ridden->func_02002400();
+                    ridden->EnterState115();
                     ridden->mCharacterFlags = ridden->mCharacterFlags | 0x200000;
                 }
                 EnterState19();

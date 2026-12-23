@@ -112,7 +112,7 @@ Character *Player::PlaceRidePokemon() {
         if (party->mMembers[index].mKind == 1) {
             party->mMembers[index].mData.mRidden = 0;
         }
-        pokemon->func_02002404();
+        pokemon->LeaveState115();
         pokemon->SetPosition(GetPosition());
     } else {
         PokemonSpawnParams spawn;
@@ -340,7 +340,7 @@ void Player::func_v2(CollCommon *other) {
             push.y = 0;
             push.x = 0;
             if (source) {
-                source->func_02002350(&push, &a);
+                source->GetStoredOrPlayerDirection(&push, &a);
                 a = MUL_FIXED12_ROUNDED(a, (self->mPlayerParams->mKnockbackScalePercent << 12) / 100);
             } else {
                 Vec3 *w = self->GetShapePosition();
@@ -408,7 +408,7 @@ void Player::func_v2(CollCommon *other) {
             if (source == NULL) {
                 return;
             }
-            if (source->func_020024d0(self) != 0) {
+            if (source->SetState76Step2(self) != 0) {
                 self->StopAndEnterState17();
             }
         }

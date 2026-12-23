@@ -191,7 +191,7 @@ void MoveTrialCharacterToPoint(Trial *trial, Map *map, s32 slot, s32 offsetX, s3
         position.x += (offsetX + 128) << 9;
         position.z += (96 - offsetY) << 9;
         RemoveActionControl(gCharacterMgr, character);
-        character->func_02002414(&position, commandArg3);
+        character->StartState101Toward(&position, commandArg3);
         trial->mCharacters[slot - 1].mPinned = FALSE;
     }
 }
@@ -201,7 +201,7 @@ void UnpinCharacter(Trial *trial, Map *map, s32 slot) {
     Character *character = IsCharacterHandleValid(entry) != 0 ? entry->mRef.mCharacter : NULL;
     if (character != NULL) {
         RemoveActionControl(gCharacterMgr, character);
-        character->func_0200241c();
+        character->SetState8();
         trial->mCharacters[slot - 1].mPinned = FALSE;
     }
 }

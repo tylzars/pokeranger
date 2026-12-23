@@ -67,7 +67,7 @@ public:
     virtual s32 GetSpawnId();
     virtual s32 GetSpeciesNo();
     virtual BOOL TryStartTalkOrScript(s32 a);
-    virtual void func_020023b8();
+    virtual void UpdateCurrentState();
     virtual ObjDescEntry **GetObjDescs();
     virtual void UpdateMoveInput();
     virtual void UpdateAnim();

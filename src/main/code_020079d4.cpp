@@ -7,7 +7,7 @@
 void UpdateMapCharacters(CharacterList *list) {
     Player *character;
     for (character = list->mFirst; character != NULL; character = character->mNextCharacter) {
-        character->func_020023b8();
+        character->UpdateCurrentState();
     }
     for (character = list->mFirst; character != NULL; character = character->mNextCharacter) {
         character->CollideWithHitAreas();

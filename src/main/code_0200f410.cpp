@@ -1694,9 +1694,9 @@ void Player::ApplyHitArea(HitArea *area) {
     }
 }
 
-void Player::func_020024b0(HitArea *a, Character *b) {}
+void Player::RunTowardHitSource(HitArea *area, Character *source) {}
 
-Vec3 Player::func_02002434() {
+Vec3 Player::GetEffectOffset() {
     Vec3 offset;
     Vec3 drawOffset;
     SetVec(&offset, mCharacterData->mEffectOffsetX << 9, mCharacterData->mEffectOffsetY << 9, 0);
@@ -2310,7 +2310,7 @@ void Player::EnterState22() {
     Character *ridePokemon = PlaceRidePokemon();
     if (ridePokemon != NULL) {
         if (mRidePokemonLeaves != 0) {
-            ridePokemon->func_0200232c();
+            ridePokemon->StartForcedLeave();
         } else {
             RemoveMemberCharacter(&gGameData->mParties[mPartyIndex], ridePokemon);
         }

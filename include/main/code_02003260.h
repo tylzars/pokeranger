@@ -206,7 +206,7 @@ public:
     virtual void SetCharacterPartyIndex(s32 a);
     virtual s32 TryEnterState(s32 a);
     virtual BOOL TryStartTalkOrScript(s32 a);
-    virtual void func_020023b8();
+    virtual void UpdateCurrentState();
     virtual s32 IsControlDone();
     virtual void SetAnimUpdatesEnabled(s32 a);
     virtual ObjDescEntry **GetObjDescs();
@@ -215,11 +215,11 @@ public:
     virtual void UpdateMovement();
     virtual void UpdateAnim();
     virtual void DrawCharacter();
-    virtual Vec3 func_02002434();
+    virtual Vec3 GetEffectOffset();
     virtual void SetPosition(Vec3 *a);
     virtual void SetPositionCoords(s32 a, s32 b, s32 c);
-    virtual void ApplyHitArea(HitArea *a);
-    virtual void func_020024b0(HitArea *a, Character *b);
+    virtual void ApplyHitArea(HitArea *area);
+    virtual void RunTowardHitSource(HitArea *area, Character *source);
     virtual s32 StopAndEnterState11();
     virtual s32 RequestSpawnMapChange(s32 a);
     virtual s32 HoldInState13();

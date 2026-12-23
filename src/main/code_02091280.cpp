@@ -105,11 +105,11 @@ BOOL Yakumono::TryStartReaction(s32 listId, s32 amount, s32 playerIndex) {
     return TRUE;
 }
 
-BOOL Yakumono::func_02002314() {
+BOOL Yakumono::StartApproachAction() {
     return TRUE;
 }
 
-BOOL Yakumono::func_0200231c() {
+BOOL Yakumono::HasFinishedApproachAction() {
     if (IsTriggeredByPlayer() != 0 || mState - YAKUMONO_STATE_REACTION_0 <= 3U) {
         return FALSE;
     }

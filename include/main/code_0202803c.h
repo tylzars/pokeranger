@@ -66,7 +66,6 @@ void ResetCaptureNumber(CaptureNumberMgr *mgr, CaptureNumber *number);
 void SetCaptureNumberColor(CaptureNumberMgr *mgr, CaptureNumber *number, u16 color);
 void StartNumberBounce(CaptureNumberMgr *mgr, CaptureNumber *number);
 void AdvanceCaptureNumberColor(CaptureNumberMgr *mgr, CaptureNumber *number);
-u8 GetPokemonLineType(Pokemon *pokemon);
 s32 AdvanceOkScale(CaptureNumberMgr *mgr, CaptureNumber *number);
 s32 AdvanceNumberBounce(CaptureNumberMgr *mgr, CaptureNumber *number);
 void DrawCaptureNumbers(CaptureNumberMgr *mgr);

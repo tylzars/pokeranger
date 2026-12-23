@@ -124,21 +124,21 @@ s32 CollidePokemonWithHitAreas(Pokemon *pokemon) {
     return count;
 }
 
-void ApplyPokemonHitArea(Pokemon *pokemon, HitArea *area) {
-    pokemon->ApplyHit(area->mKindBits, area);
+void Pokemon::ApplyHitArea(HitArea *area) {
+    ApplyHit(area->mKindBits, area);
 }
 
-void RunTowardHitSource(Pokemon *pokemon, HitArea *area, Pokemon *source) {
+void Pokemon::RunTowardHitSource(HitArea *area, Character *source) {
     if (source->GetCharacterKind() == 1) {
         if (GetHitEffectId(area) == 29) {
-            pokemon->SpawnOverheadEffect();
+            SpawnOverheadEffect();
             Vec3 *sourcePos = source->GetPosition();
-            pokemon->mTarget.x = sourcePos->x;
-            pokemon->mTarget.y = sourcePos->y;
-            pokemon->mTarget.z = sourcePos->z;
-            pokemon->mTargetSet = 1;
-            pokemon->mRunning = 1;
-            pokemon->SetState(3);
+            mTarget.x = sourcePos->x;
+            mTarget.y = sourcePos->y;
+            mTarget.z = sourcePos->z;
+            mTargetSet = 1;
+            mRunning = 1;
+            SetState(3);
         }
     }
 }

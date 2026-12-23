@@ -152,7 +152,7 @@ MapYakumonoList::~MapYakumonoList() {
 void AdvanceAllYakumono(MapYakumonoList *list) {
     Yakumono *yakumono;
     for (yakumono = list->mHead; yakumono != NULL; yakumono = yakumono->mNext) {
-        yakumono->func_020023b8();
+        yakumono->UpdateCurrentState();
     }
     for (yakumono = list->mHead; yakumono != NULL; yakumono = yakumono->mNext) {
         CheckYakumonoHits(yakumono);
@@ -188,7 +188,7 @@ void Yakumono::SetHelpDoneScriptId(s32 scriptId) {
     mHelpDoneScriptId = scriptId;
 }
 
-Vec3 Yakumono::func_02002434() {
+Vec3 Yakumono::GetEffectOffset() {
     Vec3 offset;
     SetVec(&offset, 0, 0x5000, 0);
     return offset;

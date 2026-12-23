@@ -46,7 +46,7 @@ void Pokemon::UpdateMovement() {
 void UpdatePokemonList(PokemonList *list) {
     Pokemon *object;
     for (object = list->mFirst; object != NULL; object = object->mNext) {
-        object->func_020023b8();
+        object->UpdateCurrentState();
         if (object->mSegmentChain != NULL) {
             AdvanceSegmentChain(object->mSegmentChain);
         }

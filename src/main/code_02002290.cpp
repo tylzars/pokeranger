@@ -15,7 +15,7 @@ Vec3 Character::GetReactionPoint(s32 a) {
     return *GetPosition();
 }
 
-void Character::func_02002350(Vec3 *a, s32 *b) {}
+void Character::GetStoredOrPlayerDirection(Vec3 *direction, s32 *scale) {}
 
 s32 Character::IsCaptured() {
     return 0;
@@ -37,19 +37,19 @@ s32 Character::GetReactionValue(s32 a) {
     return 0;
 }
 
-s32 Character::func_02002338(Character *target) {
+BOOL Character::ShouldDoFieldAction(Character *object) {
     return 1;
 }
 
-BOOL Character::func_02002334() {
+BOOL Character::HasFinishedForcedLeave() {
     return TRUE;
 }
 
-BOOL Character::func_02002330() {
+BOOL Character::StartForcedLeaveWithEffect() {
     return TRUE;
 }
 
-BOOL Character::func_0200232c() {
+BOOL Character::StartForcedLeave() {
     return TRUE;
 }
 
@@ -65,7 +65,7 @@ s32 Character::IsActionPending() {
     return 0;
 }
 
-BOOL Character::func_0200231c() {
+BOOL Character::HasFinishedApproachAction() {
     return TRUE;
 }
 
@@ -73,19 +73,19 @@ BOOL Character::IsTriggeredByPlayer() {
     return FALSE;
 }
 
-BOOL Character::func_02002314() {
+BOOL Character::StartApproachAction() {
     return FALSE;
 }
 
-BOOL Character::func_02002310() {
+BOOL Character::CancelApproach() {
     return TRUE;
 }
 
-BOOL Character::func_0200230c() {
+BOOL Character::HasFinishedApproach() {
     return TRUE;
 }
 
-s32 Character::func_02002308(Character *target, s32 slotIndex) {
+BOOL Character::StartApproach(Character *target, s32 slotIndex) {
     return 0;
 }
 

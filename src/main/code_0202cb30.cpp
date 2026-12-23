@@ -594,7 +594,7 @@ void SetPokemonSpecies(Pokemon *pokemon, s32 species) {
 }
 
 // Draws the Pokemon, with four fading trail images behind it while a trail spacing is set.
-void DrawPokemon(Pokemon *pokemon) {
+void Pokemon::DrawCharacter() {
     enum Unk0202cbecA { Unk0202cbecA_0 };
     Unk0202cbecA full;
     u16 color;
@@ -602,14 +602,14 @@ void DrawPokemon(Pokemon *pokemon) {
     s32 blue;
     s32 scaledRed;
     s32 scaledGreen;
-    if ((s32) pokemon->mAfterimageSpacing > 0) {
-        DrawPokemonTrailImage(pokemon, pokemon->mAfterimageSpacing, 16);
-        DrawPokemonTrailImage(pokemon, pokemon->mAfterimageSpacing << 1, 8);
-        DrawPokemonTrailImage(pokemon, pokemon->mAfterimageSpacing * 3, 4);
-        DrawPokemonTrailImage(pokemon, pokemon->mAfterimageSpacing << 2, 2);
+    if ((s32) mAfterimageSpacing > 0) {
+        DrawPokemonTrailImage(this, mAfterimageSpacing, 16);
+        DrawPokemonTrailImage(this, mAfterimageSpacing << 1, 8);
+        DrawPokemonTrailImage(this, mAfterimageSpacing * 3, 4);
+        DrawPokemonTrailImage(this, mAfterimageSpacing << 2, 2);
     }
     full = (Unk0202cbecA) 31;
-    color = pokemon->mVertexColor;
+    color = mVertexColor;
     StartDivide(full * (color & full), full);
     green = 31;
     green *= (color & 0x3e0) >> 5;
@@ -619,21 +619,21 @@ void DrawPokemon(Pokemon *pokemon) {
     blue *= (color & 0x7c00) >> 10;
     scaledGreen = GetDivideQuotient();
     s32 scaledBlue = FX_DivS32(blue, 31);
-    SetBillboardColor(*pokemon, (scaledBlue << 10) | (scaledRed | (scaledGreen << 5)));
-    pokemon->mPaletteBlend.mWhiteWeights = pokemon->mColorOffset;
-    pokemon->mDrawFlags |= 0x100;
-    u8 tintAlpha = pokemon->mTintAlpha;
-    pokemon->mPaletteBlend.mTintColor = pokemon->mTintColor;
-    pokemon->mPaletteBlend.mTintWeight = tintAlpha;
-    pokemon->mDrawFlags |= 0x100;
-    if (pokemon->mToonShaded != 0) {
+    SetBillboardColor(*this, (scaledBlue << 10) | (scaledRed | (scaledGreen << 5)));
+    mPaletteBlend.mWhiteWeights = mColorOffset;
+    mDrawFlags |= 0x100;
+    u8 tintAlpha = mTintAlpha;
+    mPaletteBlend.mTintColor = mTintColor;
+    mPaletteBlend.mTintWeight = tintAlpha;
+    mDrawFlags |= 0x100;
+    if (mToonShaded != 0) {
         reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcffd) | 2;
         G3X_SetToonTable(GetToonTable());
-        SetZSortPolygonAttr(*pokemon, 0, 2, 3, 16, pokemon->mAlpha, 0);
+        SetZSortPolygonAttr(*this, 0, 2, 3, 16, mAlpha, 0);
     } else {
-        SetZSortPolygonAttr(*pokemon, 0, 0, 3, 16, pokemon->mAlpha, 0);
+        SetZSortPolygonAttr(*this, 0, 0, 3, 16, mAlpha, 0);
     }
-    DrawOrAddZSort(*pokemon, pokemon->GetPosition()->z, 3);
+    DrawOrAddZSort(*this, GetPosition()->z, 3);
 }
 
 void DrawPokemonTrailImage(Pokemon *pokemon, s32 framesAgo, s32 alpha) {

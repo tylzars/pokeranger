@@ -29,11 +29,11 @@ void SetCharacterScriptHidden(Character *character, s32 hidden) {
         if (wasHidden != isHidden) {
             if (hidden != 0) {
                 if (character->HasEnteredState115() == 0) {
-                    character->func_02002400();
+                    character->EnterState115();
                 }
             } else {
                 if (character->HasEnteredState115() != 0) {
-                    character->func_02002404();
+                    character->LeaveState115();
                 }
             }
         }

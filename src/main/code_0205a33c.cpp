@@ -101,8 +101,8 @@ void UpdateObjectSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, MapObjectSp
                     character =
                         SpawnState18Pokemon(slot, pokemonId, spawn->mX, spawn->mZ, map, slot->mSpawnId, directionIndex);
                     if (force != 0 && character != NULL) {
-                        character->func_02002400();
-                        character->func_02002404();
+                        character->EnterState115();
+                        character->LeaveState115();
                     }
                 } else {
                     SpawnPokemon(slot, pokemonId, spawn->mX, spawn->mZ, 0, map, slot->mSpawnId, startMode,

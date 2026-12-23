@@ -225,7 +225,7 @@ void UpdateSteeredState(Pokemon *pokemon, Vec3 *velocity) {
         return;
     }
     if (pokemon->mControl != 0 || pokemon->mScriptThread != 0 || pokemon->mScriptControl != 0) {
-        UpdateCharacterVelocity(pokemon);
+        pokemon->Character::UpdateVelocity();
         inputX = GetCharacterMoveX(pokemon);
         inputY = GetCharacterMoveY(pokemon);
         if (inputX >= 227) {

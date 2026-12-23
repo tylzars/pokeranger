@@ -89,11 +89,11 @@ Vec3 *Character::GetPosition() {
     return &mPos;
 }
 
-s32 GetDefaultCollisionScale() {
+s32 CollCommon::GetShapeScale() {
     return 0x1000;
 }
 
-s32 GetDefaultCollisionFlag() {
+s32 CollCommon::CanCollideWithPlayer() {
     return 1;
 }
 
@@ -147,7 +147,7 @@ s32 Character::StopAndEnterState17() {
     return 0;
 }
 
-s32 Character::func_020024d0(Character *target) {
+BOOL Character::SetState76Step2(Character *target) {
     return 0;
 }
 
@@ -175,13 +175,13 @@ s32 Character::StopAndEnterState11() {
     return 0;
 }
 
-s32 Character::func_020024b4(Character *target) {
+BOOL Character::StartRiseAwayState(Character *target) {
     return 0;
 }
 
-void Character::func_020024b0(HitArea *a, Character *b) {}
+void Character::RunTowardHitSource(HitArea *area, Character *source) {}
 
-void Character::ApplyHitArea(HitArea *a) {}
+void Character::ApplyHitArea(HitArea *area) {}
 
 s32 Character::GetHeading() {
     return mCharacterHeading;
@@ -203,7 +203,7 @@ void Character::SetPositionCoords(s32 posX, s32 posY, s32 posZ) {
     mPos.z = posZ;
 }
 
-Vec3 Character::func_02002434() {
+Vec3 Character::GetEffectOffset() {
     Vec3 offset;
     SetVec(&offset, 0, 0x4000, 0);
     return offset;
@@ -211,23 +211,23 @@ Vec3 Character::func_02002434() {
 
 void Character::UpdateMoveInput() {}
 
-void Character::func_0200242c(Character *a, Vec3 *b) {}
+void Character::SetState103WithTarget(Character *object, Vec3 *position) {}
 
-void Character::func_02002428(Character *a) {}
+void Character::SetState102AtObject(Character *object) {}
 
-void Character::func_02002424() {}
+void Character::SetState107() {}
 
-void Character::func_02002420() {}
+void Character::SetState106() {}
 
-void Character::func_0200241c() {}
+void Character::SetState8() {}
 
-s32 Character::func_02002418() {
+BOOL Character::IsMovingToPoint() {
     return 0;
 }
 
-void Character::func_02002414(Vec3 *a, s32 b) {}
+void Character::StartState101Toward(Vec3 *position, s32 callCount) {}
 
-s32 Character::func_02002410() {
+BOOL Character::IsHidden() {
     return 0;
 }
 
@@ -239,9 +239,9 @@ BOOL Character::HasEnteredState115() {
     return FALSE;
 }
 
-void Character::func_02002404() {}
+void Character::LeaveState115() {}
 
-void Character::func_02002400() {}
+void Character::EnterState115() {}
 
 ObjDescEntry **Character::GetObjDescs() {
     return NULL;
@@ -269,7 +269,7 @@ s32 Character::func_020023c0() {
     return 0;
 }
 
-void Character::func_020023b8() {
+void Character::UpdateCurrentState() {
     UpdateCharacterTintAndEffects(this);
 }
 

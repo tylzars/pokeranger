@@ -23,7 +23,6 @@ void SetCharacterRemovable(Party *party, Character *character, s32 enabled);
 void SetMemberRemovable(Party *party, s32 index, s32 removable);
 BOOL IsRemovableCharacter(Party *party, Character *character);
 BOOL IsRemovableMember(Party *party, u32 index);
-s32 GetPokemonSpeciesId(Pokemon *pokemon);
 s32 CountPokemonTowardLimit(Party *party);
 s32 CountPokemonMembers(Party *party);
 s32 GetPokemonMemberLimit(Party *party);

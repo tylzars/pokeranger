@@ -2213,7 +2213,7 @@ void DismissUnlinedPokemon(MapSnatch *mapSnatch) {
                 if ((pokemon->mCharacterFlags & 0x10) != 0) {
                     if (pokemon->mCaptureStarted == 0) {
                         if (pokemon->IsCaptured() == 0) {
-                            pokemon->func_02002330();
+                            pokemon->StartForcedLeaveWithEffect();
                         }
                     }
                 }
@@ -2913,8 +2913,8 @@ s32 MapSnatch::UpdateEffectsAndState() {
                             if ((p->mCharacterFlags & 0x10) != 0) {
                                 if (p->mCaptureStarted == 0) {
                                     if (p->IsCaptured() == 0) {
-                                        if (p->func_02002334() == 0) {
-                                            p->func_02002330();
+                                        if (p->HasFinishedForcedLeave() == 0) {
+                                            p->StartForcedLeaveWithEffect();
                                         }
                                     }
                                 }
@@ -3230,7 +3230,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
                     if (mLineup[i].mPokemon != 0) {
                         if ((*(const u32 *) &mLineup[i].mPokemon->mCharacterFlags & 0x3e0) != 0) {
                             mLineup[i].mPokemon->mCharacterFlags &= ~0x200;
-                            mLineup[i].mPokemon->func_0200232c();
+                            mLineup[i].mPokemon->StartForcedLeave();
                             mLineup[i].mSpecies = 0;
                         }
                     }
@@ -3249,7 +3249,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
             for (s32 i = 0; i < mLineupCount; i++) {
                 if (mLineup[i].mPokemon != 0) {
                     if (mLineup[i].mSpecies == 0) {
-                        if (mLineup[i].mPokemon->func_02002334() == 0) {
+                        if (mLineup[i].mPokemon->HasFinishedForcedLeave() == 0) {
                             n = 1;
                             break;
                         }

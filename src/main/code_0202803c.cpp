@@ -344,7 +344,7 @@ void AdvanceCaptureOk(CaptureNumberMgr *mgr, CaptureNumber *number) {
     }
 }
 
-u8 Pokemon::func_020284c8() {
+s32 Pokemon::IsCaptured() {
     return mCaptured;
 }
 
@@ -467,8 +467,8 @@ s32 AdvanceOkScale(CaptureNumberMgr *mgr, CaptureNumber *number) {
     return 0x1000;
 }
 
-u8 GetPokemonLineType(Pokemon *pokemon) {
-    return pokemon->mRecord->mCaptureParams->mLineType;
+u32 Pokemon::GetLineType() {
+    return mRecord->mCaptureParams->mLineType;
 }
 
 void AdvanceCaptureNumberColor(CaptureNumberMgr *mgr, CaptureNumber *number) {

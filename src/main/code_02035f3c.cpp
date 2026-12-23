@@ -595,7 +595,7 @@ void Pokemon::UpdateHopState(Vec3 *velocity) {
             PlaySpeciesStreamSound();
             SpawnEffect77();
             if (ShouldSkipHop() != 0) {
-                func_0200232c();
+                StartForcedLeave();
             } else {
                 mVelocityY = GetJumpVelocity();
                 mFallAccel = mBaseFallAccel;
@@ -607,7 +607,7 @@ void Pokemon::UpdateHopState(Vec3 *velocity) {
             mVelocityY = mVelocityY + mFallAccel;
             if (velocity->y + GetPosition()->y < 0) {
                 velocity->y = -GetPosition()->y;
-                func_0200232c();
+                StartForcedLeave();
             }
             break;
     }

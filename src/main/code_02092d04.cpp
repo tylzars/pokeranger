@@ -68,7 +68,7 @@ static inline BOOL CanCountSelfSpawnTimer(const Yakumono *yakumono) {
     return TRUE;
 }
 
-void Yakumono::func_020023b8() {
+void Yakumono::UpdateCurrentState() {
     int isControlled = mControl != 0;
     if (mSpawnsChosen == 0) {
         InitYakumonoSpawns(this);
@@ -81,7 +81,7 @@ void Yakumono::func_020023b8() {
         }
     }
     UpdateCharacterTintAndEffects(this);
-    UpdateCharacterVelocity(this);
+    Character::UpdateVelocity();
     if ((mCharacterFlags & 0xe000) == 0) {
         AdvanceYakumonoCommands(&mCommandRunner, this, isControlled);
     }

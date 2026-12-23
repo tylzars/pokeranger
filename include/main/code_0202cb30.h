@@ -7,7 +7,6 @@
 class Pokemon;
 
 void SetPokemonSpecies(Pokemon *pokemon, s32 species);
-void DrawPokemon(Pokemon *pokemon);
 void DrawPokemonTrailImage(Pokemon *pokemon, s32 framesAgo, s32 alpha);
 
 class Character;

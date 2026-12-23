@@ -222,7 +222,7 @@ s32 GetItemCollisionRadius(Item *item) {
     return 0;
 }
 
-void Item::func_020023b8() {
+void Item::UpdateCurrentState() {
     Vec3 flyPos;
     Vec3 homePos;
     Vec3 flyFrom;
@@ -245,7 +245,7 @@ void Item::func_020023b8() {
         }
     }
     UpdateCharacterTintAndEffects(this);
-    UpdateCharacterVelocity(this);
+    Character::UpdateVelocity();
     switch (mState) {
         case 1: {
             if (mStateFrames < 60 && IsCharacterHandleValid(&mCollector) != 0) {
@@ -509,7 +509,7 @@ MapItemList::~MapItemList() {
 void UpdateAllItems(MapItemList *list) {
     Item *item;
     for (item = list->mHead; item != NULL; item = item->mNext) {
-        item->func_020023b8();
+        item->UpdateCurrentState();
     }
     for (item = list->mHead; item != NULL; item = item->mNext) {
         item->UpdateCollisionPosition();

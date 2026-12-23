@@ -114,7 +114,7 @@ void UpdateCharacterTintAndEffects(Character *character) {
     }
     if ((character->mConditionFlags & 0xc) > 0 && (character->mConditionFrames & 31) == 0 &&
         character->mEffectsHidden == 0) {
-        offset = character->func_02002434();
+        offset = character->GetEffectOffset();
         pos = *character->GetPosition();
         AddToVec(&pos, offset);
         SetEffectHandle(&handle, SpawnEffect(&character->mAccessMap->mEffectMgr, 0x7d, character, &pos, NULL, NULL,
@@ -134,7 +134,7 @@ void UpdateCharacterTintAndEffects(Character *character) {
     if ((character->mConditionFlags & 0x300) > 0) {
         if (IsEffectAlive(&character->mCondition4Effect) == 0) {
             if (character->mEffectsHidden == 0) {
-                emitOffset = character->func_02002434();
+                emitOffset = character->GetEffectOffset();
                 emitPos = *character->GetPosition();
                 SetEffectHandle(&handle2, SpawnEffect(&character->mAccessMap->mEffectMgr, 0x7e, character, &emitPos,
                                                       NULL, &emitOffset, 0xffff, 0, 0, 6));
@@ -142,7 +142,7 @@ void UpdateCharacterTintAndEffects(Character *character) {
                 character->mCondition4Effect.mUnk_04 = handle2.mUnk_04;
             }
         } else {
-            SetEffectOffset(&character->mCondition4Effect, character->func_02002434());
+            SetEffectOffset(&character->mCondition4Effect, character->GetEffectOffset());
         }
     }
     if ((character->mConditionFlags & 0x1000) != 0) {
@@ -169,60 +169,59 @@ void UpdateCharacterTintAndEffects(Character *character) {
     }
 }
 
-void UpdateCharacterVelocity(Character *character) {
+void Character::UpdateVelocity() {
     s32 speed;
     s32 value;
     s32 heading;
-    character->mCharacterVelocity.x = character->mCharacterVelocity.y = character->mCharacterVelocity.z = 0;
-    if (*(s32 *) &character->mControl != 0) {
-        character->mControl->func_v2(character);
-        character->mMoveInputX = character->mControl->func_v3();
-        character->mMoveInputY = character->mControl->func_v4();
-    } else if (character->GetMemberIndex() == 0xff &&
-               (*(s32 *) &character->mScriptThread != 0 || character->mScriptControl != 0)) {
-        if (character->mScriptThread != NULL) {
-            SetThreadOwnerAndExec(character->mScriptThread, character);
-            character->mMoveInputX = character->mScriptThread->mMoveInputX;
-            character->mMoveInputY = character->mScriptThread->mMoveInputY;
-        } else if (character->mScriptControl != NULL) {
-            character->mScriptControl->func_v2(character);
-            character->mMoveInputX = character->mScriptControl->func_v3();
-            character->mMoveInputY = character->mScriptControl->func_v4();
+    mCharacterVelocity.x = mCharacterVelocity.y = mCharacterVelocity.z = 0;
+    if (*(s32 *) &mControl != 0) {
+        mControl->func_v2(this);
+        mMoveInputX = mControl->func_v3();
+        mMoveInputY = mControl->func_v4();
+    } else if (GetMemberIndex() == 0xff && (*(s32 *) &mScriptThread != 0 || mScriptControl != 0)) {
+        if (mScriptThread != NULL) {
+            SetThreadOwnerAndExec(mScriptThread, this);
+            mMoveInputX = mScriptThread->mMoveInputX;
+            mMoveInputY = mScriptThread->mMoveInputY;
+        } else if (mScriptControl != NULL) {
+            mScriptControl->func_v2(this);
+            mMoveInputX = mScriptControl->func_v3();
+            mMoveInputY = mScriptControl->func_v4();
         } else {
-            character->mMoveInputX = character->mMoveInputY = 0;
+            mMoveInputX = mMoveInputY = 0;
         }
     } else {
-        character->UpdateMoveInput();
+        UpdateMoveInput();
     }
-    if (character->mMoveInputX != 0 || character->mMoveInputY != 0) {
-        if ((character->mCharacterFlags & 0x1000) != 0) {
-            TurnCharacterTowardHeading(character, character->GetMoveInputHeading());
+    if (mMoveInputX != 0 || mMoveInputY != 0) {
+        if ((mCharacterFlags & 0x1000) != 0) {
+            TurnCharacterTowardHeading(this, GetMoveInputHeading());
         }
-        speed = MUL_FIXED12_ROUNDED(character->mCharacterSpeed, character->mSpeedScale);
-        heading = character->mCharacterHeading;
+        speed = MUL_FIXED12_ROUNDED(mCharacterSpeed, mSpeedScale);
+        heading = mCharacterHeading;
         if (heading >= 0) {
             value = gSinCosTable[(((heading << 16) / 0x6488 & 0xffff) >> 4) * 2];
         } else {
             value = -gSinCosTable[(((-heading << 16) / 0x6488 & 0xffff) >> 4) * 2];
         }
-        character->mCharacterVelocity.x = -(value * speed) >> 12;
-        character->mCharacterVelocity.y = 0;
-        speed = MUL_FIXED12_ROUNDED(character->mCharacterSpeed, character->mSpeedScale);
-        heading = character->mCharacterHeading;
+        mCharacterVelocity.x = -(value * speed) >> 12;
+        mCharacterVelocity.y = 0;
+        speed = MUL_FIXED12_ROUNDED(mCharacterSpeed, mSpeedScale);
+        heading = mCharacterHeading;
         if (heading < 0) {
             heading = -heading;
         }
         value = gSinCosTable[(((heading << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
-        character->mCharacterVelocity.z = -(value * speed) >> 12;
+        mCharacterVelocity.z = -(value * speed) >> 12;
     }
-    value = VEC_Mag(&character->mCharacterVelocity);
-    if (value > character->mVelocityMax) {
-        VEC_Normalize(&character->mCharacterVelocity, &character->mCharacterVelocity);
-        character->mCharacterVelocity.x = MUL_FIXED12_ROUNDED(character->mCharacterVelocity.x, character->mVelocityMax);
-        character->mCharacterVelocity.y = MUL_FIXED12_ROUNDED(character->mCharacterVelocity.y, character->mVelocityMax);
-        character->mCharacterVelocity.z = MUL_FIXED12_ROUNDED(character->mCharacterVelocity.z, character->mVelocityMax);
-    } else if (value < character->mVelocityMin) {
-        character->mCharacterVelocity.x = character->mCharacterVelocity.y = character->mCharacterVelocity.z = 0;
+    value = VEC_Mag(&mCharacterVelocity);
+    if (value > mVelocityMax) {
+        VEC_Normalize(&mCharacterVelocity, &mCharacterVelocity);
+        mCharacterVelocity.x = MUL_FIXED12_ROUNDED(mCharacterVelocity.x, mVelocityMax);
+        mCharacterVelocity.y = MUL_FIXED12_ROUNDED(mCharacterVelocity.y, mVelocityMax);
+        mCharacterVelocity.z = MUL_FIXED12_ROUNDED(mCharacterVelocity.z, mVelocityMax);
+    } else if (value < mVelocityMin) {
+        mCharacterVelocity.x = mCharacterVelocity.y = mCharacterVelocity.z = 0;
     }
-    character->mAnimWritten = 0;
+    mAnimWritten = 0;
 }

@@ -9,14 +9,14 @@
 
 #pragma thumb on
 
-BOOL Pokemon::IsFollower() {
+BOOL Pokemon::ShouldDoFieldAction(Character *object) {
     if (mKind == 1) {
         return TRUE;
     }
     return FALSE;
 }
 
-BOOL Pokemon::StartApproach(Character *target, u8 slotIndex) {
+BOOL Pokemon::StartApproach(Character *target, s32 slotIndex) {
     SetCharacterHandle(&mApproachTarget, target);
     mUnk_645 = slotIndex;
     mApproachCancelled = 0;
@@ -27,7 +27,7 @@ BOOL Pokemon::StartApproach(Character *target, u8 slotIndex) {
     return TRUE;
 }
 
-u8 Pokemon::HasFinishedApproach() {
+BOOL Pokemon::HasFinishedApproach() {
     return mApproachFinished;
 }
 
@@ -41,11 +41,11 @@ BOOL Pokemon::CancelApproach() {
     return TRUE;
 }
 
-u8 Pokemon::HasFinishedApproachAction() {
+BOOL Pokemon::HasFinishedApproachAction() {
     return mApproachActionDone;
 }
 
-int IsPokemonActionPending() {
+s32 Pokemon::IsActionPending() {
     return 0;
 }
 
@@ -84,7 +84,7 @@ BOOL Pokemon::StartHopThenRemove() {
     return TRUE;
 }
 
-u8 Pokemon::HasFinishedForcedLeave() {
+BOOL Pokemon::HasFinishedForcedLeave() {
     return mForcedLeaveFinished;
 }
 

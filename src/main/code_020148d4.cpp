@@ -1351,7 +1351,7 @@ Player *SpawnMemberCharacter(PartyMember *member, Map *map) {
             }
         }
         if (member->mData.mRidden != 0) {
-            character->func_02002400();
+            character->EnterState115();
         }
         if (member->mData.mNotRemovable != 0) {
             character->mCharacterFlags |= 0x01000000;
@@ -1437,7 +1437,7 @@ void RecallMember(PartyMember *member) {
         if (character != NULL) {
             if (member->mKind == 1) {
                 if (!(member->mKind == 1 && member->mData.mRidden != 0)) {
-                    character->func_02002400();
+                    character->EnterState115();
                 }
             } else if (member->mKind == 2) {
                 SetCharacterHidden(character, 1);
@@ -1463,7 +1463,7 @@ void ReturnRecalledMember(PartyMember *member, Vec3 *position) {
             if (member->mKind == 1) {
                 if (!(member->mKind == 1 && member->mData.mRidden != 0)) {
                     MemberPosition shifted;
-                    character->func_02002404();
+                    character->LeaveState115();
                     shifted = *(MemberPosition *) position;
                     shifted.mVec.z -= 0x200;
                     character->SetPosition(&shifted.mVec);
@@ -1672,8 +1672,8 @@ s32 CountPokemonTowardLimit(Party *party) {
     return count;
 }
 
-s32 GetPokemonSpeciesId(Pokemon *pokemon) {
-    return pokemon->mSpecies;
+s32 Pokemon::GetCharacterId() {
+    return mSpecies;
 }
 
 enum Unk020177fcA { Unk020177fcA_0, Unk020177fcA_1 };

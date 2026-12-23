@@ -187,9 +187,9 @@ struct Yakumono : public Character {
     virtual s32 GetSpawnId();
     virtual s32 GetSpeciesNo();
     virtual BOOL TryStartTalkOrScript(s32 a);
-    virtual BOOL func_02002314();
+    virtual BOOL StartApproachAction();
     virtual BOOL IsTriggeredByPlayer();
-    virtual BOOL func_0200231c();
+    virtual BOOL HasFinishedApproachAction();
     virtual s32 CheckRequirement(s32 a, u32 b, s32 c);
     virtual BOOL TryStartReaction(s32 a, s32 b, s32 c);
     virtual s32 GetReactionValue(s32 a);
@@ -198,7 +198,7 @@ struct Yakumono : public Character {
     virtual Vec3 GetReactionPointOffset(s32 a);
     virtual BOOL HasTargetPoint();
     virtual Vec3 GetTargetPoint();
-    virtual void func_020023b8();
+    virtual void UpdateCurrentState();
     virtual void SetHelpDoneScriptId(s32 a);
     virtual ObjDescEntry **GetObjDescs();
     virtual s32 GetMapIconKind();
@@ -208,9 +208,9 @@ struct Yakumono : public Character {
     virtual void DrawCharacter();
     virtual void Draw();
     virtual BOOL TryTouch(s32 a, s32 b);
-    virtual Vec3 func_02002434();
+    virtual Vec3 GetEffectOffset();
     virtual void func_v2(CollCommon *a);
-    virtual void ApplyHitArea(HitArea *a);
+    virtual void ApplyHitArea(HitArea *area);
     virtual Vec3 GetCellRectCorner(s32 a);
     virtual void UpdateTouchArea();
     Yakumono *func_ov002_021061a8();

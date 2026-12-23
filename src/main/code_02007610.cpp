@@ -16,19 +16,19 @@ void GetCharacterLineType(CharacterHandle *handle) {
 }
 
 void StartCharacterApproach(CharacterHandle *handle, Character *target, s32 slotIndex) {
-    handle->mCharacter->func_02002308(target, slotIndex);
+    handle->mCharacter->StartApproach(target, slotIndex);
 }
 
 BOOL HasCharacterFinishedApproach(CharacterHandle *handle) {
-    return handle->mCharacter->func_0200230c();
+    return handle->mCharacter->HasFinishedApproach();
 }
 
 void CancelCharacterApproach(CharacterHandle *handle) {
-    handle->mCharacter->func_02002310();
+    handle->mCharacter->CancelApproach();
 }
 
 void StartCharacterApproachAction(CharacterHandle *handle) {
-    handle->mCharacter->func_02002314();
+    handle->mCharacter->StartApproachAction();
 }
 
 void TryStartCharacterReaction(CharacterHandle *handle, s32 listId, s32 amount, s32 playerIndex) {
@@ -36,7 +36,7 @@ void TryStartCharacterReaction(CharacterHandle *handle, s32 listId, s32 amount, 
 }
 
 BOOL HasCharacterFinishedApproachAction(CharacterHandle *handle) {
-    return handle->mCharacter->func_0200231c();
+    return handle->mCharacter->HasFinishedApproachAction();
 }
 
 s32 IsCharacterStillBusy(CharacterHandle *handle) {
@@ -44,11 +44,11 @@ s32 IsCharacterStillBusy(CharacterHandle *handle) {
 }
 
 void StartCharacterForcedLeave(CharacterHandle *handle) {
-    handle->mCharacter->func_0200232c();
+    handle->mCharacter->StartForcedLeave();
 }
 
 BOOL HasCharacterFinishedForcedLeave(CharacterHandle *handle) {
-    return handle->mCharacter->func_02002334();
+    return handle->mCharacter->HasFinishedForcedLeave();
 }
 
 s32 GetCharacterSpeciesNo(CharacterHandle *handle) {
