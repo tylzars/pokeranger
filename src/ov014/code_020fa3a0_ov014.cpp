@@ -110,7 +110,7 @@ static inline Unk020f4fd0 *func_ov014_020fb038_inline() {
                 break;
             }
         }
-        r = (Unk02096248B *) ::operator new(12);
+        r = new Unk02096248B;
         if (r != 0) {
             u8 b = e->mUnk_0d;
             s = e->mUnk_08;
@@ -141,13 +141,13 @@ void func_ov014_020fcd8c() {
 }
 
 ModeDictionaryInit::ModeDictionaryInit() {
-    func_0201ef40(&(ModeBank &) *this);
-    func_0201f0b4(&(ModeBank &) *this, 3);
-    func_0201f074(&(ModeBank &) *this, 4);
-    func_0201f114(&(ModeBank &) *this, 8);
-    func_0201f094(&(ModeBank &) *this, 0x10);
-    func_0201f0f4(&(ModeBank &) *this, 0x60);
-    func_0201f054(&(ModeBank &) *this, 0x100);
+    func_0201ef40(*this);
+    func_0201f0b4(*this, 3);
+    func_0201f074(*this, 4);
+    func_0201f114(*this, 8);
+    func_0201f094(*this, 0x10);
+    func_0201f0f4(*this, 0x60);
+    func_0201f054(*this, 0x100);
     func_020b6674(data_020f5008, 0x27, 1, 0, 1);
     GXS_SetGraphicsMode(0);
     reg_GX_DISPCNT = reg_GX_DISPCNT & 0xffffe0ff;
@@ -630,7 +630,7 @@ void ModeDictionary::func_ov014_020fb494(u16 *a) {
                         break;
                     }
                 }
-                r = (Unk02096248B *) ::operator new(12);
+                r = new Unk02096248B;
                 if (r != 0) {
                     u8 d = e->mUnk_0d;
                     s = e->mUnk_08;
@@ -687,7 +687,7 @@ void ModeDictionary::func_ov014_020fb494(u16 *a) {
                     break;
                 }
             }
-            r2 = (Unk02096248B *) ::operator new(12);
+            r2 = new Unk02096248B;
             if (r2 != 0) {
                 u8 d2 = e2->mUnk_0d;
                 s2 = e2->mUnk_08;

@@ -49,7 +49,7 @@ Unk0201c78c *func_0201c760(Unk0201c78c *a);
 void func_0201c69c(Unk0201c78c *a, Unk02014c24 *b);
 s32 func_0201c66c(s32 a);
 Unk02040018E *func_0201c46c(Unk0201c46c *a);
-s32 func_0201c43c(Unk0201c46c *a);
+s32 func_0201c43c(Unk0201c78c *a);
 void func_0201c424(Unk0201c78c *a);
 
 struct Unk020f18b4E {

@@ -46,6 +46,12 @@
 #define PARENT_SEARCH_SCANNING 1
 #define PARENT_SEARCH_CONNECT 2
 
+struct Unk02108400C {
+    /* 00 */ u8 pad_00[0x4];
+    /* 04 */ u8 mUnk_04[0x28];
+    /* 2c */ u16 mUnk_2c[0x1e];
+};
+
 void ReceiveEndReply(WirelessMessage *message);
 
 void ReceiveResetReply(WirelessMessage *message);
@@ -116,7 +122,7 @@ struct Unk0210922c;
 struct WirelessPacketView;
 struct WirelessPacket;
 
-u8 *func_ov015_02108400();
+Unk02108400C *func_ov015_02108400();
 u32 func_ov015_02108424();
 s32 func_ov015_0210842c();
 BOOL func_ov015_02108440();
@@ -304,7 +310,7 @@ typedef struct BeaconDownload {
         /* 0fc8 */ u16 mScanBssidHalves[3];
     };
     /* 0fce */ u8 pad_0fce[0x12];
-    /* 0fe0 */ u8 mInfoChunk[0x68];
+    /* 0fe0 */ Unk02108400C mInfoChunk;
     /* 1048 */ s32 mHasInfoChunk;
     /* 104c */ u32 mState;
     /* 1050 */ s32 mErrorCode;

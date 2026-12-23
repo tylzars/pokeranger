@@ -1608,7 +1608,7 @@ BOOL StoreBeaconChunk(UserGameInfo *info) {
     }
     u32 chunk = info->mUnk_02_h;
     if (chunk == BEACON_INFO_CHUNK) {
-        MIi_CpuCopy32(info->mUnk_08_b, gBeaconDownload->mInfoChunk, BEACON_CHUNK_SIZE);
+        MIi_CpuCopy32(info->mUnk_08_b, &gBeaconDownload->mInfoChunk, BEACON_CHUNK_SIZE);
         gBeaconDownload->mHasInfoChunk = 1;
     } else {
         gBeaconDownload->mChunkIndex = chunk;
@@ -1680,9 +1680,9 @@ u32 func_ov015_02108424() {
     return 0x1300;
 }
 
-u8 *func_ov015_02108400() {
+Unk02108400C *func_ov015_02108400() {
     if (gBeaconDownload->mHasInfoChunk != 0) {
-        return gBeaconDownload->mInfoChunk;
+        return &gBeaconDownload->mInfoChunk;
     }
     return NULL;
 }

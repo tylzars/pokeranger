@@ -180,7 +180,6 @@ struct Unk020fb90cH {
     /* 04 */ s32 mUnk_04;
     /* 08 */ u8 mUnk_08;
     /* 09 */ u8 mUnk_09;
-    /* 0a */ u8 pad_0a[0x2];
     /* 0c */ Unk02003260G mUnk_0c;
 };
 

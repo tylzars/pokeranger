@@ -164,16 +164,16 @@ void UnkStruct_020fada8::func_ov011_020facc4(s32 a, s32 b, s32 c) {
 }
 
 ModeTravelInit::ModeTravelInit() {
-    func_0201ef40(&(ModeBank &) *this);
+    func_0201ef40(*this);
     VBlankIntrWait();
-    func_0201f0b4(&(ModeBank &) *this, 3);
-    func_0201f094(&(ModeBank &) *this, 0x10);
+    func_0201f0b4(*this, 3);
+    func_0201f094(*this, 0x10);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1100;
     func_020200cc(this, 0);
     func_020b6674(data_020f5008, 0x27, 1, 4, 1);
     func_020b6714(data_020f5008, 0x55, 0);
     reg_GX_POWCNT = reg_GX_POWCNT & 0xffff7fff;
-    func_0201f0f4(&(ModeBank &) *this, 0x60);
+    func_0201f0f4(*this, 0x60);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | 0x10;
     func_020b1074(1, func_ov011_020fabc4);
     data_020f18c8->mUnk_08.func_0201e754();

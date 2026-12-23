@@ -50,6 +50,8 @@ struct PokemonList {
         : mFirst(a), mUnk_04(0), mUpdateCount(0), mDiscLatch(0), mDiscHoldTimer(0), mPrevMemberCount(0),
           mLastStaggerNumber(0), mOddStaggerCount(0), mEvenStaggerCount(0) {}
 
+    UnkStruct_020346f0 *func_ov002_02105fe8();
+
     /* 0x00 */ UnkStruct_020346f0 *mFirst;
     /* 0x04 */ s32 mUnk_04;
     /* 0x08 */ s32 mUpdateCount;
@@ -1108,6 +1110,8 @@ public:
             delete mUnk_00;
         }
     }
+
+    UnkStruct_020346f0 *func_ov002_02106024();
 
     /* 00 */ UnkStruct_020346f0 *mUnk_00;
 };

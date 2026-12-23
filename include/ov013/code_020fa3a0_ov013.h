@@ -39,6 +39,7 @@ public:
 #include "main/code_0208fc40.h"
 #include "main/code_0206fd84.h"
 #include "main/code_02007048.h"
+#include "main/code_0206a318.h"
 
 struct Unk02007048B;
 
@@ -164,6 +165,11 @@ public:
 
 struct Unk0210922c;
 
+struct Unk020fa440B {
+    /* 00 */ u16 mUnk_00[12];
+    /* 18 */ u16 mUnk_18[12];
+};
+
 struct Unk020fa500B {
     /* 00 */ u8 pad_00[0x10];
     /* 10 */ s32 mUnk_10;
@@ -283,8 +289,8 @@ public:
     void func_ov013_02105adc();
 
     /* 2b0 */ Unk0210570cB *mUnk_2b0;
-    /* 2b4 */ void *mUnk_2b4;
-    /* 2b8 */ void *mUnk_2b8;
+    /* 2b4 */ Unk0206a318B *mUnk_2b4;
+    /* 2b8 */ s32 mUnk_2b8;
     /* 2bc */ UnkStruct_020b7ac8 mUnk_2bc;
     /* 2cc */ s32 mUnk_2cc;
     /* 2d0 */ s32 mUnk_2d0;
@@ -566,8 +572,8 @@ public:
     /* bc50 */ u8 mUnk_bc50;
     /* bc51 */ u8 pad_bc51[0x3];
     /* bc54 */ void *mUnk_bc54;
-    /* bc58 */ void *mUnk_bc58;
-    /* bc5c */ void *mUnk_bc5c;
+    /* bc58 */ Unk020fa440B *mUnk_bc58;
+    /* bc5c */ Unk020fa440B *mUnk_bc5c;
     /* bc60 */ s32 mUnk_bc60;
     /* bc64 */ u8 mUnk_bc64;
     /* bc65 */ u8 pad_bc65;

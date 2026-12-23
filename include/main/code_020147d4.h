@@ -3,6 +3,7 @@
 #include "types.h"
 #include "main/code_02017a30.h"
 #include "main/code_020194b0.h"
+#include "main/code_02095958.h"
 
 struct Unk020f18ac;
 struct MenuMgr;
@@ -236,6 +237,8 @@ struct Unk02014c24U {
         u32 mUnk_raw[0x201];
         struct {
             /* 0x000 */ u8 mUnk_000;
+            /* 0x001 */ u8 pad_001[0x3];
+            /* 0x004 */ CopiedMapObjectRecord mUnk_004[128];
         };
     };
 };
@@ -377,7 +380,8 @@ typedef struct Unk020f18acC {
     /* 050 */ u32 mUnk_050;
     /* 054 */ u32 mUnk_054;
     /* 058 */ u32 mUnk_058;
-    /* 05c */ u8 pad_05c[0x4];
+    /* 05c */ u16 mUnk_05c;
+    /* 05e */ u8 pad_05e[0x2];
     /* 060 */ u32 mUnk_060;
     /* 064 */ u16 mUnk_064;
     /* 066 */ u16 mUnk_066;
@@ -413,7 +417,7 @@ typedef struct Unk020f18ac {
     /* 0010 */ u32 mUnk_0010;
     /* 0014 */ s32 mUnk_0014;
     /* 0018 */ Unk020f18acD mUnk_0018;
-    /* 260c */ u8 pad_260c[0x30d4];
+    /* 260c */ Unk02014c24 mUnk_260c;
     /* 56e0 */ u8 mUnk_56e0;
     /* 56e1 */ u8 mUnk_56e1;
     /* 56e2 */ u16 mUnk_56e2;

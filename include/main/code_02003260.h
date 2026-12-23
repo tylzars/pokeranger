@@ -356,7 +356,7 @@ struct Unk02003260C {
     virtual Unk02003260A **vfunc_28();
     virtual void vfunc_2c();
     virtual void vfunc_30();
-    virtual s32 vfunc_34(Vec3 *a);
+    virtual s32 vfunc_34(const Vec3 *a);
     virtual void vfunc_38(const Vec3 *a);
     virtual void vfunc_3c();
     virtual void vfunc_40();

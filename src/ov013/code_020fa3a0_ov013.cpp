@@ -284,7 +284,7 @@ static inline Unk020f4fd0 *func_ov013_02100398_inline() {
                 break;
             }
         }
-        r = (Unk02096248B *) ::operator new(12);
+        r = new Unk02096248B;
         if (r != 0) {
             u8 b = e->mUnk_0d;
             s = e->mUnk_08;
@@ -1121,8 +1121,8 @@ void CommuEggCtrl::CommuEgg::func_ov013_02105858() {
                 case 4:
                     if (mUnk_304 == r->mUnk_04) {
                         func_0206f048(&t, SpawnEffect(data_ov013_021083e4, r->mUnk_08, 0, 0, 0, 0, 0xffff, 0, 0, 6));
-                        OFFSET_PTR(Unk0206a318C, this, 0x2b4)->mUnk_00 = t.mUnk_00;
-                        OFFSET_PTR(Unk0206a318C, this, 0x2b4)->mUnk_04 = t.mUnk_04;
+                        mUnk_2b4 = t.mUnk_00;
+                        mUnk_2b8 = t.mUnk_04;
                     }
                     mUnk_300++;
                     break;
@@ -1722,13 +1722,13 @@ ModeCommuInit::ModeCommuInit() {
     FS_LoadOverlay(0, (s32) SDK_OVERLAY_OV015_ID);
     DC_FlushAll();
     IC_InvalidateAll();
-    func_0201ef40(&(ModeBank &) *this);
-    func_0201f0b4(&(ModeBank &) *this, 3);
-    func_0201f074(&(ModeBank &) *this, 4);
-    func_0201f114(&(ModeBank &) *this, 8);
-    func_0201f094(&(ModeBank &) *this, 0x10);
-    func_0201f0f4(&(ModeBank &) *this, 0x60);
-    func_0201f054(&(ModeBank &) *this, 0x100);
+    func_0201ef40(*this);
+    func_0201f0b4(*this, 3);
+    func_0201f074(*this, 4);
+    func_0201f114(*this, 8);
+    func_0201f094(*this, 0x10);
+    func_0201f0f4(*this, 0x60);
+    func_0201f054(*this, 0x100);
     func_020b6674(data_020f5008, 0x27, 1, 0, 1);
     GXS_SetGraphicsMode(0);
     reg_GX_DISPCNT = reg_GX_DISPCNT & 0xffffe0ff;
@@ -1914,8 +1914,8 @@ ModeCommu::ModeCommu()
         mUnk_bd6d = 5;
     } else {
         mUnk_bc54 = func_020b20e8(func_ov015_02109360());
-        mUnk_bc58 = ::operator new(0x30);
-        mUnk_bc5c = ::operator new(0x30);
+        mUnk_bc58 = new Unk020fa440B;
+        mUnk_bc5c = new Unk020fa440B;
         mUnk_bc44 = func_020b20e8(func_ov013_02103cf8_inline2(1));
         mUnk_bc48 = (u8 *) func_020b20e8(0xf000);
         if (func_02015270(data_020f18ac) != 0) {
@@ -2433,7 +2433,7 @@ void ModeCommu::func_ov013_02102570() {
     DC_FlushRange(mUnk_b5b4, 4);
     func_020b5148(&u, mUnk_b5b4, func_020b4554(&f));
     t = (s32) func_020b4f84(&u, 0);
-    p = (CursorObjBase *) new Unk0208e19c(0x800);
+    p = &(new Unk0208e19c(0x800))->mUnk_00;
     mUnk_b600 = p;
     func_0208e074(mUnk_b600, t, 0, 2, 2, 1, 1);
     func_0208e140(mUnk_b600, 210, 13);
@@ -2487,7 +2487,7 @@ void ModeCommu::func_ov013_02102570() {
 void ModeCommu::func_ov013_021023dc() {
     CursorObjBase *p;
     if (mUnk_b5d8[0] == 0) {
-        p = (CursorObjBase *) new Unk0208e19c(0x800);
+        p = &(new Unk0208e19c(0x800))->mUnk_00;
         mUnk_b5d8[0] = p;
         func_0208e074(mUnk_b5d8[0], mUnk_b630, 0, 0, 3, 1, 0);
         func_0208e140(mUnk_b5d8[0], 0xd2, 13);
@@ -2500,7 +2500,7 @@ void ModeCommu::func_ov013_021023dc() {
     }
     if (mUnk_bda2 != 0 && func_02015280(data_020f18ac) != 0 && func_02015244(data_020f18ac) == 0) {
         if (mUnk_b5d8[1] == 0) {
-            p = (CursorObjBase *) new Unk0208e19c(*mUnk_b5d8[0]);
+            p = &(new Unk0208e19c(*mUnk_b5d8[0]))->mUnk_00;
             mUnk_b5d8[1] = p;
             func_0208e140(mUnk_b5d8[1], 0, 0xe0);
             func_0208e160(mUnk_b5d8[1], 1);
@@ -2519,7 +2519,7 @@ void ModeCommu::func_ov013_021023dc() {
 void ModeCommu::func_ov013_02102278() {
     CursorObjBase *p;
     if (mUnk_b5d8[0] == 0) {
-        p = (CursorObjBase *) new Unk0208e19c(0x800);
+        p = &(new Unk0208e19c(0x800))->mUnk_00;
         mUnk_b5d8[0] = p;
         func_0208e074(mUnk_b5d8[0], mUnk_b630, 0, 0, 3, 1, 0);
         func_0208e140(mUnk_b5d8[0], 0xd2, 13);
@@ -2531,7 +2531,7 @@ void ModeCommu::func_ov013_02102278() {
         func_ov013_021016b4(0, func_02097f74(data_020f474c, 17, 0x00d50002), 0);
     }
     if (mUnk_b5d8[1] == 0) {
-        p = (CursorObjBase *) new Unk0208e19c(*mUnk_b5d8[0]);
+        p = &(new Unk0208e19c(*mUnk_b5d8[0]))->mUnk_00;
         mUnk_b5d8[1] = p;
         func_0208e140(mUnk_b5d8[1], 0, 0xe0);
         func_0208e160(mUnk_b5d8[1], 1);
@@ -2548,7 +2548,7 @@ void ModeCommu::func_ov013_0210214c() {
     s32 i;
     CursorObjBase *p;
     if (mUnk_b5e4[0] == 0) {
-        p = (CursorObjBase *) new Unk0208e19c(0x800);
+        p = &(new Unk0208e19c(0x800))->mUnk_00;
         mUnk_b5e4[0] = p;
         func_0208e074(mUnk_b5e4[0], mUnk_b634, 0, 0, 3, 1, 0);
         func_0208e140(mUnk_b5e4[0], 0xd2, 13);
@@ -2560,7 +2560,7 @@ void ModeCommu::func_ov013_0210214c() {
     }
     for (i = 1; i < 5; i++) {
         if (mUnk_b5e4[i] == 0) {
-            p = (CursorObjBase *) new Unk0208e19c(*mUnk_b5e4[0]);
+            p = &(new Unk0208e19c(*mUnk_b5e4[0]))->mUnk_00;
             mUnk_b5e4[i] = p;
             func_0208e140(mUnk_b5e4[i], 0, 0xe0);
             func_0208e160(mUnk_b5e4[i], i);
@@ -2590,7 +2590,7 @@ void ModeCommu::func_ov013_02101ff8(u32 b, s32 c, s32 d, u32 e) {
         }
     }
     if (mUnk_b5f8 == 0) {
-        p = (CursorObjBase *) new Unk0208e19c(0x800);
+        p = &(new Unk0208e19c(0x800))->mUnk_00;
         mUnk_b5f8 = p;
         func_0208e074(mUnk_b5f8, mUnk_b638, 0, 2, 2, 1, 1);
         func_0208df64(mUnk_b5f8, 2, 2, -1);
@@ -2622,7 +2622,7 @@ void ModeCommu::func_ov013_02101e78() {
         }
     }
     if (mUnk_b5fc == 0) {
-        p = (CursorObjBase *) new Unk0208e19c(0x800);
+        p = &(new Unk0208e19c(0x800))->mUnk_00;
         mUnk_b5fc = p;
         func_0208e074(mUnk_b5fc, mUnk_b63c, 0, 2, 2, 1, 1);
         func_0208df64(mUnk_b5fc, 2, 2, -1);
@@ -2846,7 +2846,7 @@ void ModeCommu::func_ov013_021019e4() {
 }
 
 void ModeCommu::func_ov013_02101878(u32 a) {
-    func_02096610(&mUnk_61b8, 8, 2, OFFSET_PTR(u32, this, 0x4638));
+    func_02096610(&mUnk_61b8, 8, 2, mUnk_1238 + 0xd00);
     func_02096468(&mUnk_61b8, func_ov013_02100398_inline()->mUnk_00);
     func_02096608(&mUnk_61b8, 1, 2, 0);
     mUnk_61b8.mUnk_00 &= ~2;
@@ -2860,9 +2860,9 @@ void ModeCommu::func_ov013_02101878(u32 a) {
 
 void ModeCommu::func_ov013_021016b4(u32 a, u16 *b, s32 c) {
     if (c != 0 && a != 0) {
-        func_02096610(&mUnk_61b8, 25, 2, OFFSET_PTR(u32, this, 0x5538) + (a - 1) * 400);
+        func_02096610(&mUnk_61b8, 25, 2, mUnk_1238 + 0x10c0 + (a - 1) * 400);
     } else {
-        func_02096610(&mUnk_61b8, 25, 4, OFFSET_PTR(u32, this, 0x48b8) + a * 800);
+        func_02096610(&mUnk_61b8, 25, 4, mUnk_1238 + 0xda0 + a * 800);
     }
     func_02096468(&mUnk_61b8, func_ov013_02100398_inline()->mUnk_00);
     func_02096608(&mUnk_61b8, 2, 3, 1);
@@ -2878,7 +2878,7 @@ void ModeCommu::func_ov013_021016b4(u32 a, u16 *b, s32 c) {
 }
 
 void ModeCommu::func_ov013_0210153c(u32 a, u16 *b) {
-    func_02096610(&mUnk_61b8, 19, 2, OFFSET_PTR(u32, this, 0x48b8) + a * 0x130);
+    func_02096610(&mUnk_61b8, 19, 2, mUnk_1238 + 0xda0 + a * 0x130);
     func_02096468(&mUnk_61b8, func_ov013_02100398_inline()->mUnk_00);
     func_02096608(&mUnk_61b8, 2, 4, 1);
     mUnk_61b8.mUnk_00 &= ~2;
@@ -2891,7 +2891,7 @@ void ModeCommu::func_ov013_0210153c(u32 a, u16 *b) {
 }
 
 void ModeCommu::func_ov013_021013d0(u32 a) {
-    func_02096610(&mUnk_61b8, 10, 2, OFFSET_PTR(u32, this, 0x48b8));
+    func_02096610(&mUnk_61b8, 10, 2, mUnk_1238 + 0xda0);
     func_02096468(&mUnk_61b8, func_ov013_02100398_inline()->mUnk_00);
     func_02096608(&mUnk_61b8, 2, 3, 0);
     mUnk_61b8.mUnk_00 &= ~2;
@@ -2904,7 +2904,7 @@ void ModeCommu::func_ov013_021013d0(u32 a) {
 }
 
 void ModeCommu::func_ov013_02101260() {
-    func_02096610(&mUnk_61b8, 8, 4, OFFSET_PTR(u32, this, 0x48b8));
+    func_02096610(&mUnk_61b8, 8, 4, mUnk_1238 + 0xda0);
     func_02096468(&mUnk_61b8, func_ov013_02100398_inline()->mUnk_00);
     func_02096608(&mUnk_61b8, 2, 3, 0);
     mUnk_61b8.mUnk_00 &= ~2;
@@ -2917,7 +2917,7 @@ void ModeCommu::func_ov013_02101260() {
 }
 
 void ModeCommu::func_ov013_02100f94() {
-    func_02096610(&mUnk_61b8, 14, 2, OFFSET_PTR(u32, this, 0x48b8));
+    func_02096610(&mUnk_61b8, 14, 2, mUnk_1238 + 0xda0);
     func_02096468(&mUnk_61b8, func_ov013_02100398_inline()->mUnk_00);
     func_02096608(&mUnk_61b8, 1, 2, 0);
     mUnk_61b8.mUnk_00 &= ~2;
@@ -2928,7 +2928,7 @@ void ModeCommu::func_ov013_02100f94() {
     func_020b6618(data_020f5008, 150, (s32) GX_LoadOBJ, (s32) mUnk_61b8.mUnk_04, mUnk_b624->mUnk_20->mBlock->mUnk_00,
                   mUnk_61b8.mUnk_08);
     data_020f474c->mUnk_18 = mUnk_bd90;
-    func_02096610(&mUnk_61b8, 7, 2, OFFSET_PTR(u32, this, 0x4c38));
+    func_02096610(&mUnk_61b8, 7, 2, mUnk_1238 + 0xe80);
     func_02096468(&mUnk_61b8, func_ov013_02100398_inline()->mUnk_00);
     if (mUnk_bd90 < 100) {
         func_02096608(&mUnk_61b8, 11, 14, 0);
@@ -2945,7 +2945,7 @@ void ModeCommu::func_ov013_02100f94() {
 }
 
 void ModeCommu::func_ov013_02100cc0() {
-    func_02096610(&mUnk_61b8, 5, 2, OFFSET_PTR(u32, this, 0x48b8));
+    func_02096610(&mUnk_61b8, 5, 2, mUnk_1238 + 0xda0);
     func_02096468(&mUnk_61b8, func_ov013_02100398_inline()->mUnk_00);
     func_02096608(&mUnk_61b8, 2, 3, 0);
     mUnk_61b8.mUnk_00 &= ~2;
@@ -2956,7 +2956,7 @@ void ModeCommu::func_ov013_02100cc0() {
     func_020b6618(data_020f5008, 150, (s32) GX_LoadOBJ, (s32) mUnk_61b8.mUnk_04,
                   mUnk_b540.mUnk_48[func_0208eac8(&mUnk_b540, 0x23)]->mUnk_0c24.mUnk_20->mBlock->mUnk_00 + 0x380,
                   mUnk_61b8.mUnk_08);
-    func_02096610(&mUnk_61b8, 5, 2, OFFSET_PTR(u32, this, 0x49f8));
+    func_02096610(&mUnk_61b8, 5, 2, mUnk_1238 + 0xdf0);
     func_02096468(&mUnk_61b8, func_ov013_02100398_inline()->mUnk_00);
     func_02096608(&mUnk_61b8, 2, 3, 0);
     mUnk_61b8.mUnk_00 &= ~2;
@@ -2974,7 +2974,7 @@ void ModeCommu::func_ov013_02100b00(u16 *b) {
     u16 d[2];
     s32 i;
     if (mUnk_bc34 != 0) {
-        func_02096610(&mUnk_61b8, 20, 2, OFFSET_PTR(u32, this, 0x48b8));
+        func_02096610(&mUnk_61b8, 20, 2, mUnk_1238 + 0xda0);
         func_02096468(&mUnk_61b8, func_ov013_02100398_inline()->mUnk_00);
         func_02096608(&mUnk_61b8, 5, 6, 0);
         mUnk_61b8.mUnk_00 &= ~2;
@@ -3001,7 +3001,7 @@ void ModeCommu::func_ov013_02100b00(u16 *b) {
 
 void ModeCommu::func_ov013_021009ac(u16 *a) {
     u32 *q;
-    func_02096610(&mUnk_61b8, 24, 8, OFFSET_PTR(u32, this, 0x1238));
+    func_02096610(&mUnk_61b8, 24, 8, mUnk_1238);
     func_02096468(&mUnk_61b8, func_ov013_02100398_inline()->mUnk_00);
     func_02096608(&mUnk_61b8, 1, 2, 3);
     mUnk_61b8.mUnk_00 &= ~2;
@@ -3038,7 +3038,7 @@ void ModeCommu::func_ov013_02100648(s32 b) {
     func_020965f8(&mUnk_61b8, 8, 0);
     func_020965e8(&mUnk_61b8, 0, 0);
     func_02096524(&mUnk_61b8);
-    data_020f474c->mUnk_20 = (u32) mUnk_bc58 + 0x18;
+    data_020f474c->mUnk_20 = (u32) mUnk_bc58->mUnk_18;
     data_020f474c->mUnk_24 = (u32) func_ov015_0210a354(func_ov015_02108e24(b));
     func_020965c8(&mUnk_61b8, func_02097f74(data_020f474c, 0x11, 0xd5003a));
     DC_FlushRange(mUnk_61b8.mUnk_04, mUnk_61b8.mUnk_08);
@@ -3072,7 +3072,7 @@ void ModeCommu::func_ov013_021004f0(u16 *b) {
 
 void ModeCommu::func_ov013_02100398(u16 *a) {
     u32 *q;
-    func_02096610(&mUnk_61b8, 25, 4, OFFSET_PTR(u32, this, 0x1238));
+    func_02096610(&mUnk_61b8, 25, 4, mUnk_1238);
     func_02096468(&mUnk_61b8, func_ov013_02100398_inline()->mUnk_00);
     func_02096608(&mUnk_61b8, 2, 3, 1);
     mUnk_61b8.mUnk_00 &= ~2;
@@ -3160,11 +3160,11 @@ void ModeCommu::func_ov013_020ffc40(s32 b) {
     func_020965e8(&mUnk_61b8, 0, 0);
     func_02096608(&mUnk_61b8, 3, 4, 0);
     func_02096524(&mUnk_61b8);
-    data_020f474c->mUnk_20 = (u32) mUnk_bc58 + 0x18;
+    data_020f474c->mUnk_20 = (u32) mUnk_bc58->mUnk_18;
     data_020f474c->mUnk_24 = (u32) func_ov015_0210a354(func_ov015_02108e24(b));
     func_020965c8(&mUnk_61b8, func_02097f74(data_020f474c, 0x11, 0xd50040));
     mUnk_61b8.mUnk_0b = 100;
-    func_020965c8(&mUnk_61b8, (u16 *) ((u8 *) mUnk_bc58 + 0x18));
+    func_020965c8(&mUnk_61b8, mUnk_bc58->mUnk_18);
     func_020964f8(&mUnk_61b8);
     func_020965c8(&mUnk_61b8, func_02097f74(data_020f474c, 0x11, 0xd5004c));
     mUnk_61b8.mUnk_0b = 100;
@@ -3832,12 +3832,12 @@ FactoryBase *ModeCommu::func_ov013_020fe7e4(s32 b, s32 c) {
 }
 
 FactoryBase *ModeCommu::func_ov013_020fe45c(s32 b, s32 c) {
-    u8 *p = func_ov015_02108400();
+    Unk02108400C *p = func_ov015_02108400();
     switch (mUnk_bd6e) {
         case 0:
             mUnk_bd6e = 4;
             func_ov013_02102ee8(data_ov013_021072a8, 0, 7);
-            func_ov013_021009ac((u16 *) (p + 0x2c));
+            func_ov013_021009ac(p->mUnk_2c);
             func_ov013_02100398(func_02097f74(data_020f474c, 17, 0x00d50008));
             reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1f00;
             func_ov013_02101ff8(0x00d50018, 0x80, 0x68, 0);
@@ -3846,7 +3846,7 @@ FactoryBase *ModeCommu::func_ov013_020fe45c(s32 b, s32 c) {
             if (func_0208e8e8(&mUnk_b540) == 0) {
                 func_ov013_02102ee8(data_ov013_021072a8, 0, 7);
                 if (p != 0) {
-                    func_ov013_021009ac((u16 *) (p + 0x2c));
+                    func_ov013_021009ac(p->mUnk_2c);
                 }
                 func_0208e020(mUnk_b5f8, 0);
                 reg_GX_DISPCNT = reg_GX_DISPCNT & 0xffff1fff;
@@ -3870,7 +3870,7 @@ FactoryBase *ModeCommu::func_ov013_020fe45c(s32 b, s32 c) {
         case 5:
             if (mUnk_b5f8->mUnk_64 == 0) {
                 func_0208e020(mUnk_b5f8, 1);
-                if (func_02015550(data_020f18ac, func_ov013_020fa55c((p + 4)) + 0x1039)) {
+                if (func_02015550(data_020f18ac, func_ov013_020fa55c(p->mUnk_04) + 0x1039)) {
                     func_ov013_02102ee8(data_ov013_021072a8, 0, 7);
                     func_ov013_021009ac(func_02097f74(data_020f474c, 17, 0x00d50013));
                     func_ov013_020fade4(1, 24, 49, 232, 134);
@@ -5223,10 +5223,10 @@ FactoryBase *ModeCommu::func_ov013_020fb840(s32 b, s32 c) {
                     g = &data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[0]];
                     p = &g->mUnk_002;
                     for (i = 0; p[i] != 0; i++) {
-                        ((u16 *) mUnk_bc5c)[i] = p[i];
+                        mUnk_bc5c->mUnk_00[i] = p[i];
                     }
                     for (i = 0; i < 8; i++) {
-                        ((u16 *) ((u8 *) mUnk_bc5c + 24))[7 - i] = n % 10 + 48;
+                        mUnk_bc5c->mUnk_18[7 - i] = n % 10 + 48;
                         n = n / 10;
                     }
                     func_ov015_02108df8(mUnk_bc5c, 4, 1);
@@ -5890,10 +5890,10 @@ void ModeCommu::func_ov013_020fa788(s32 b) {
         func_02029f5c(mUnk_b62c, 1);
         return;
     }
-    func_0208dea0(mUnk_b62c,
-                  (const char *) *OFFSET_PTR(u32, data_020f1898->mUnk_08,
-                                             *OFFSET_PTR(u16, OFFSET_PTR(u8, data_020f18ac, b * 0x56c), 0x74) * 20),
-                  data_ov013_0210711c, 1);
+    func_0208dea0(
+        mUnk_b62c,
+        (const char *) *OFFSET_PTR(u32, data_020f1898->mUnk_08, data_020f18ac->mUnk_0018.mUnk_00[b].mUnk_05c * 20),
+        data_ov013_0210711c, 1);
     func_02029eb4(mUnk_b62c);
     func_02029f5c(mUnk_b62c, 0);
     func_02029ee4(mUnk_b62c, 1);

@@ -1,4 +1,5 @@
 #include "main/code_02095958.h"
+#include "main/code_020147d4.h"
 #include "main/code_020daa10.h"
 #include "main/code_020dab14.h"
 #include "main/code_0205b6a0.h"
@@ -79,14 +80,14 @@ void func_02095a20(Unk02095a88 *record, Unk02092d04K *data) {
     }
 }
 
-void func_020959c8(Unk02095958A *records, Unk02095958 *copy) {
-    copy->mUnk_1644 = TRUE;
+void func_020959c8(Unk02095958A *records, Unk02014c24 *copy) {
+    copy->mUnk_1644.mUnk_000 = TRUE;
     for (s32 i = 0; i < 128; i++) {
-        copy->mUnk_1648[i].mYakumonoStatus = records->mUnk_08;
-        copy->mUnk_1648[i].mYakumonoId = records->mUnk_04;
-        copy->mUnk_1648[i].mUnk_0c = records->mUnk_0c;
-        copy->mUnk_1648[i].mMapId = records->mUnk_00;
-        copy->mUnk_1648[i].mIndex = records->mUnk_02;
+        copy->mUnk_1644.mUnk_004[i].mYakumonoStatus = records->mUnk_08;
+        copy->mUnk_1644.mUnk_004[i].mYakumonoId = records->mUnk_04;
+        copy->mUnk_1644.mUnk_004[i].mUnk_0c = records->mUnk_0c;
+        copy->mUnk_1644.mUnk_004[i].mMapId = records->mUnk_00;
+        copy->mUnk_1644.mUnk_004[i].mIndex = records->mUnk_02;
         records++;
     }
 }
@@ -99,17 +100,17 @@ void ResetMapObjectRecords(Unk02095958A *record) {
     }
 }
 
-void func_02095958(Unk02095958A *records, Unk02095958 *copy) {
-    if (copy->mUnk_1644 != 0) {
+void func_02095958(Unk02095958A *records, Unk02014c24 *copy) {
+    if (copy->mUnk_1644.mUnk_000 != 0) {
         for (s32 i = 0; i < 128; i++) {
-            s16 spawnIndex = copy->mUnk_1648[i].mUnk_0c;
-            s32 status = copy->mUnk_1648[i].mYakumonoStatus;
-            s32 yakumonoId = copy->mUnk_1648[i].mYakumonoId;
+            s16 spawnIndex = copy->mUnk_1644.mUnk_004[i].mUnk_0c;
+            s32 status = copy->mUnk_1644.mUnk_004[i].mYakumonoStatus;
+            s32 yakumonoId = copy->mUnk_1644.mUnk_004[i].mYakumonoId;
             records->mUnk_04 = yakumonoId;
             records->mUnk_08 = status;
             records->mUnk_0c = spawnIndex;
-            records->mUnk_00 = copy->mUnk_1648[i].mMapId;
-            records->mUnk_02 = copy->mUnk_1648[i].mIndex;
+            records->mUnk_00 = copy->mUnk_1644.mUnk_004[i].mMapId;
+            records->mUnk_02 = copy->mUnk_1644.mUnk_004[i].mIndex;
             records++;
         }
     } else {

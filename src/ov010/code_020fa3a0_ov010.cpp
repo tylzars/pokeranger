@@ -77,11 +77,11 @@ ModeCopyright::ModeCopyright() {
     reg_GXS_DB_DISPCNT &= 0xfffeffff;
     VBlankIntrWait();
     reg_GX_POWCNT = reg_GX_POWCNT & 0xffff7fff;
-    func_0201ef40(&(ModeBank &) *this);
-    func_0201f114(&(ModeBank &) *this, 1);
-    func_0201f0d4(&(ModeBank &) *this, 16);
-    func_0201f074(&(ModeBank &) *this, 4);
-    func_0201f034(&(ModeBank &) *this, 128);
+    func_0201ef40(*this);
+    func_0201f114(*this, 1);
+    func_0201f0d4(*this, 16);
+    func_0201f074(*this, 4);
+    func_0201f034(*this, 128);
     GX_SetGraphicsMode(1, 0, 0);
     reg_G2_BG0CNT = (reg_G2_BG0CNT & 0x43) | 0x84;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x194;

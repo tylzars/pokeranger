@@ -9,6 +9,7 @@ class ModeField;
 
 struct Unk02003260A;
 struct Unk020fb90c;
+struct Unk02056854B;
 class UnkStruct_02007bc4;
 class UnkStruct_020346f0;
 
@@ -35,11 +36,6 @@ public:
     virtual class UnkStruct_02007bc4 *vfunc_0c();
 };
 
-struct Unk02108820C {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 class Unk02108820B;
 
 class Unk021098f0A {
@@ -48,8 +44,6 @@ public:
     virtual void vfunc_04();
     virtual void vfunc_08(s32 a);
 };
-
-struct Unk02108820C;
 
 struct Unk0210a8c0B {
     /* 00 */ s32 mUnk_00[4];
@@ -221,20 +215,6 @@ struct Unk020fb90cB {
     /* 08 */ s32 mUnk_08;
 };
 
-struct Unk020fb90cD {
-    /* 00 */ s32 mUnk_00[5];
-};
-
-struct Unk020fb90cC {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 mUnk_08;
-    /* 09 */ u8 mUnk_09;
-    /* 0a */ u8 mUnk_0a;
-    /* 0b */ u8 pad_0b;
-    /* 0c */ Unk020fb90cD mUnk_0c;
-};
-
 struct Unk020fb90cE {
     Unk020fb90cE() {
         mUnk_08 = 0;
@@ -396,9 +376,6 @@ struct Unk020fb90c {
     void func_ov002_021000ac();
     void func_ov002_021000f0();
     void func_ov002_02100110();
-    ModeField *func_ov002_02105fcc();
-    ModeField *func_ov002_02105fe8();
-    ModeField *func_ov002_02106024();
     ModeField *func_ov002_02106034();
     ModeField *func_ov002_021061b4();
     s32 func_ov002_0210623c();
@@ -549,7 +526,7 @@ struct Unk020fb90c {
     /* 370 */ Unk020fb90cK mUnk_370[32];
     /* 3f0 */ u8 mUnk_3f0;
     /* 3f1 */ u8 pad_3f1[0x3];
-    /* 3f4 */ Unk020a8f84B mUnk_3f4;
+    /* 3f4 */ Unk020fb90cC mUnk_3f4;
     /* 414 */ u8 mUnk_414;
     /* 415 */ u8 mUnk_415;
     /* 416 */ u8 mUnk_416;
@@ -654,10 +631,6 @@ Vec3 func_ov002_020fe478(Vec3 *a);
 #include "main/code_02090d04.h"
 #include "main/code_020346f0.h"
 #include "main/code_02040018.h"
-
-struct Unk020fd920C {
-    /* 00 */ s32 mUnk_00[3];
-};
 
 Vec3 func_ov002_020fd94c(Unk02003260C *a, Vec3 *b, Vec3 *c);
 void func_ov002_020fdb80(Yakumono *a, Character *b);
@@ -818,7 +791,7 @@ Unk020194b0 *func_ov002_02106210(Unk020f18ac *a, s32 b);
 Unk020f18ac *func_ov002_02106230();
 void func_ov002_021065e0(Unk020fb90c *a, Unk020519ccB *b);
 
-s32 func_ov002_0210a5e8(s32 a, Unk02108820C *b, Unk02003260A *c);
+s32 func_ov002_0210a5e8(s32 a, Unk020346f0D *b, Unk02003260A *c);
 s32 func_ov002_0210a7d4(UnkStruct_02007bc4 *a);
 
 #include "main/code_02003260.h"
@@ -835,6 +808,7 @@ s32 func_ov002_0210a7d4(UnkStruct_02007bc4 *a);
 
 struct Unk0201c78c;
 struct Unk020fb90cC;
+struct Unk02056854B;
 
 class Unk0210b404B {
 public:
@@ -1083,7 +1057,7 @@ public:
     s32 func_ov002_0210955c(s32 b, Unk02108820B *c);
     s32 func_ov002_02109684(s32 b, Unk02108820B *c);
     s32 func_ov002_021098f0(s32 b, Unk02108820B *c);
-    s32 func_ov002_02109f14(s32 b, Unk02108820C *c, Unk02108820B *d);
+    s32 func_ov002_02109f14(s32 b, Unk020346f0D *c, Unk02108820B *d);
 
     /* 00c8 */ UnkStruct_02064648 mUnk_00c8;
     /* 00d0 */ Unk0201c78c *mUnk_00d0;

@@ -184,7 +184,7 @@ enum Unk020a8f84C { Unk020a8f84C_0 };
 enum Unk020a8f84D { Unk020a8f84D_0 };
 enum Unk020a8f84E { Unk020a8f84E_0 };
 
-UnkStruct_020a7828::UnkStruct_020a7828(Unk020a8f84B *b) : mUnk_004(7), mUnk_01c(data_020ef204), mUnk_350() {
+UnkStruct_020a7828::UnkStruct_020a7828(Unk020fb90cC *b) : mUnk_004(7), mUnk_01c(data_020ef204), mUnk_350() {
     Unk020a7828G *p = mUnk_378;
     do {
         p->mUnk_00.mUnk_00 = 0;
@@ -196,11 +196,11 @@ UnkStruct_020a7828::UnkStruct_020a7828(Unk020a8f84B *b) : mUnk_004(7), mUnk_01c(
     mUnk_2e6 = b->mUnk_08;
     mUnk_2e9 = b->mUnk_09;
     if (b->mUnk_0a != 0) {
-        mUnk_314 = b->mUnk_18;
-        mUnk_300 = b->mUnk_0c;
-        mUnk_2fc = b->mUnk_14;
-        mUnk_304 = b->mUnk_10;
-        mUnk_308 = b->mUnk_1c;
+        mUnk_314 = b->mUnk_0c.mUnk_0c;
+        mUnk_300 = b->mUnk_0c.mUnk_00;
+        mUnk_2fc = b->mUnk_0c.mUnk_08;
+        mUnk_304 = b->mUnk_0c.mUnk_04;
+        mUnk_308 = b->mUnk_0c.mUnk_10;
     }
     Unk020a8f84A i0 = (Unk020a8f84A) b->mUnk_04;
     mUnk_014 = data_020f4fbc->mUnk_0c[(s32) i0].mUnk_04;

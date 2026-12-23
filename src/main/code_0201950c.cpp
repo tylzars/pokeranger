@@ -158,7 +158,7 @@ void Unk020f18ac::func_02019de8() {
 
 void func_02019d14(Unk020f18ac *game, Unk02014c24 *save) {
     func_0201a654(data_020f18b0, save);
-    MI_CpuCopy8(save, game->pad_260c, 0x30d4);
+    MI_CpuCopy8(save, &game->mUnk_260c, 0x30d4);
     game->mUnk_56e4 = 0;
     SetLocalRecordIndex(game);
     game->mUnk_56e8 = 0;
@@ -176,11 +176,11 @@ void func_02019d14(Unk020f18ac *game, Unk02014c24 *save) {
 }
 
 Unk02014c24 *func_02019d08(Unk020f18ac *game) {
-    return (Unk02014c24 *) game->pad_260c;
+    return (Unk02014c24 *) &game->mUnk_260c;
 }
 
 void func_02019cf8(Unk020f18ac *game) {
-    func_02019e10((Unk02014c24 *) game->pad_260c);
+    func_02019e10((Unk02014c24 *) &game->mUnk_260c);
 }
 
 u32 GetPlayerType(Unk020194b0 *record) {

@@ -487,13 +487,13 @@ void func_ov005_020fc8d8() {
 }
 
 ModeNameselectInit::ModeNameselectInit() {
-    func_0201ef40(&(ModeBank &) *this);
-    func_0201f0b4(&(ModeBank &) *this, 1);
-    func_0201f114(&(ModeBank &) *this, 2);
-    func_0201f074(&(ModeBank &) *this, 4);
-    func_0201f094(&(ModeBank &) *this, 0x10);
-    func_0201f0f4(&(ModeBank &) *this, 0x60);
-    func_0201f054(&(ModeBank &) *this, 0x100);
+    func_0201ef40(*this);
+    func_0201f0b4(*this, 1);
+    func_0201f114(*this, 2);
+    func_0201f074(*this, 4);
+    func_0201f094(*this, 0x10);
+    func_0201f0f4(*this, 0x60);
+    func_0201f054(*this, 0x100);
     func_020b6674(data_020f5008, 0x27, 1, 0, 1);
     GXS_SetGraphicsMode(0);
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcffd) | 2;
@@ -783,7 +783,7 @@ void MenuNameselectBase::func_ov005_020fb75c() {
                     break;
                 }
             }
-            r = (Unk02096248B *) ::operator new(12);
+            r = new Unk02096248B;
             if (r != 0) {
                 u8 b = e->mUnk_0d;
                 s = e->mUnk_08;
@@ -830,7 +830,7 @@ void MenuNameselectBase::func_ov005_020fb75c() {
                 break;
             }
         }
-        r2 = (Unk02096248B *) ::operator new(12);
+        r2 = new Unk02096248B;
         if (r2 != 0) {
             u8 b = e2->mUnk_0d;
             s2 = e2->mUnk_08;
@@ -857,7 +857,7 @@ void MenuNameselectBase::func_ov005_020fb75c() {
     func_020965f8(&mUnk_05c4, 2, 0);
     func_020965e8(&mUnk_05c4, 0, 3);
     func_02096524(&mUnk_05c4);
-    func_020965c8(&mUnk_05c4, (u16 *) ((u8 *) &data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[0]] + 2));
+    func_020965c8(&mUnk_05c4, (u16 *) &data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[0]] + 1);
     DC_FlushRange(mUnk_05c4.mUnk_04, mUnk_05c4.mUnk_08);
     {
         u32 *w = mUnk_05c4.mUnk_04;
@@ -1021,7 +1021,7 @@ s32 MenuNameselectInput::func_v2() {
                 for (j = 0; j < 16; j++) {
                     (&e->mUnk_002)[j] = *q++;
                 }
-                *OFFSET_PTR(u16, e, 32) = 0;
+                e->mUnk_004[14] = 0;
                 func_ov005_020fd08c(mUnk_1128, 2);
                 mUnk_10a0.mUnk_23 = 0;
                 mUnk_114e = 2;

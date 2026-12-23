@@ -152,6 +152,8 @@ struct Unk0205dbd4A {
     /* 54 */ Unk0205dbd4B mUnk_54[4];
 };
 
+struct Unk02056854B;
+
 struct Unk020519ccB {
     /* 0000 */ u8 pad_0000[0x14e0];
     /* 14e0 */ u8 mUnk_14e0;
@@ -193,9 +195,11 @@ struct Unk020519ccJ {
     /* 02 */ s16 mUnk_02;
 };
 
+struct Unk02096248F;
+
 struct Unk020519ccM {
     /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
+    /* 04 */ const char *mUnk_04;
     /* 08 */ u8 mUnk_08;
     /* 09 */ u8 mUnk_09;
     /* 0a */ u8 mUnk_0a;
@@ -203,7 +207,7 @@ struct Unk020519ccM {
     /* 0c */ u8 mUnk_0c;
     /* 0d */ u8 mUnk_0d;
     /* 0e */ u8 pad_0e[0x2];
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ Unk02096248F *mUnk_10;
     /* 14 */ u16 mUnk_14;
     /* 16 */ u16 mUnk_16;
     /* 18 */ u16 mUnk_18;
@@ -376,6 +380,7 @@ class Unk020519ccG {
 public:
     Unk020519ccG();
     ~Unk020519ccG();
+    Unk02003260A *func_ov002_02105fcc();
 
     /* 0000 */ Unk02003260A *mUnk_0000;
     /* 0004 */ u16 mUnk_0004;
@@ -930,6 +935,7 @@ struct Unk0204efa8A {
 Unk0204efa8A func_020479ac(s16 a, Map *b, Vec3 *c);
 void func_02047960(MapMgr *a);
 s32 func_0204790c(MapMgr *a, s32 b, s32 c);
+struct Unk02014c24;
 void func_02047900(MapMgr *a, Unk02014c24 *b);
 Unk02003260C *func_02047814(MapMgr *a, Unk0204efa8A *b, Unk020519ccB *c);
 Unk02003260C *func_0204774c(MapMgr *a, Unk0204efa8A *b);

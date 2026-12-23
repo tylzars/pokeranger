@@ -61,7 +61,7 @@ struct Unk020f4fbcE;
 class Mode;
 class UnkStruct_0201f3d0;
 
-void func_0201ef40(ModeBank *a);
+void func_0201ef40(ModeBank &a);
 
 void func_0201eec4(ModeBank *a);
 

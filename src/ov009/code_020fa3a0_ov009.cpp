@@ -48,9 +48,9 @@ inline s32 RengerNet::func_v2() {
 }
 
 ModeSaveCompleteInit::ModeSaveCompleteInit() {
-    func_0201ef40(&(ModeBank &) *this);
-    func_0201f114(OFFSET_PTR(ModeBank, this, 8), 1);
-    func_0201f0f4(OFFSET_PTR(ModeBank, this, 8), 2);
+    func_0201ef40(*this);
+    func_0201f114(*this, 1);
+    func_0201f0f4(*this, 2);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | 0x10;
     reg_GX_DISPCNT = reg_GX_DISPCNT & 0xffffe0ff;
     func_020b6674(data_020f5008, 39, 1, 0, 1);
@@ -62,15 +62,15 @@ ModeSaveCompleteInit::ModeSaveCompleteInit() {
 }
 
 ModeSaveComplete::ModeSaveComplete() : mUnk_34(0), mUnk_38(0) {
-    void *d;
+    Unk020f18ac *d;
     Unk020f18ac *e;
     func_02098fac(&mUnk_78);
     mUnk_e4 = 0;
-    mUnk_3c = ::operator new(0x56e0);
+    mUnk_3c = (Unk020f18ac *) ::operator new(0x56e0);
     d = mUnk_3c;
     e = data_020f18ac;
     *(Unk020fb044B *) d = *(Unk020fb044B *) e;
-    *(Unk020fb044C *) OFFSET_PTR(void, d, 0x260c) = *(Unk020fb044C *) OFFSET_PTR(void, e, 0x260c);
+    *(Unk020fb044C *) &d->mUnk_260c = *(Unk020fb044C *) &e->mUnk_260c;
     DC_FlushRange(&mUnk_3c, 0x56e0);
     func_020202dc(this, 1);
     func_02020294(this, 1);
@@ -135,8 +135,8 @@ s32 Saving::func_v2() {
         DC_FlushRange(mUnk_10, 0x260c);
         if (func_02001dd8(data_020f187c, mUnk_10, 0x260c, 0, 0) == 0) {
             s32 r;
-            DC_FlushRange(OFFSET_PTR(void, mUnk_10, 0x260c), 0x30d4);
-            r = func_02001dd8(data_020f187c, OFFSET_PTR(void, mUnk_10, 0x260c), 0x30d4, 1, 0);
+            DC_FlushRange(&mUnk_10->mUnk_260c, 0x30d4);
+            r = func_02001dd8(data_020f187c, &mUnk_10->mUnk_260c, 0x30d4, 1, 0);
             if (r != 0 && r != 6) {
                 mUnk_04 = 1;
             }
@@ -196,7 +196,7 @@ static inline void func_ov009_020fa558_inline(Unk020fa3a0 *t, s32 a) {
     t->mUnk_00->mUnk_4d = t->mUnk_00->mUnk_4d & ~8;
 }
 
-inline Saving::Saving(void *a) : mUnk_04(0), mUnk_05(0), mUnk_08(0) {
+inline Saving::Saving(Unk020f18ac *a) : mUnk_04(0), mUnk_05(0), mUnk_08(0) {
     Unk020fa3a0 *t = &mUnk_0c;
     func_ov009_020fa558_inline(t, 0x012e0003);
     mUnk_10 = a;
@@ -224,9 +224,9 @@ FactoryBase *ModeSaveComplete::func_v118() {
             func_0201544c(data_020f18ac, 0x103a);
             func_02015320(data_020f18ac, 1);
             Unk020f18ac *s = data_020f18ac;
-            u8 *d = (u8 *) mUnk_3c;
+            Unk020f18ac *d = mUnk_3c;
             *(Unk020fb044B *) d = *(Unk020fb044B *) s;
-            *(Unk020fb044C *) (d + 0x260c) = *(Unk020fb044C *) s->pad_260c;
+            *(Unk020fb044C *) &d->mUnk_260c = *(Unk020fb044C *) &s->mUnk_260c;
         } else if (func_ov009_020facec() != 0) {
             mUnk_e4B = new SaveDialog0(0x012e001d);
         } else {

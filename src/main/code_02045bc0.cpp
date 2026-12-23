@@ -101,7 +101,7 @@ TPTarget *func_020468f0(TPTargetMgr *a, Unk020346f0D *b, s32 c, s32 d, u8 e, u8 
 found:
     for (p = a->mUnk_04, n = 0; p != 0; p = p->mUnk_04) {
         if ((p->mUnk_0c & 2) > 0) {
-            if (func_02045a9c(a, d, p->mUnk_14)) {
+            if (func_02045a9c(*a, d, p->mUnk_14)) {
                 if (e != 0) {
                     if ((p->mUnk_0c & 4) <= 0) {
                         continue;
@@ -434,7 +434,7 @@ found:
             v.mUnk_00 = mUnk_08[a].mUnk_80;
             v.mUnk_04 = mUnk_08[a].mUnk_84;
             func_020460e4(this, a, &v, r8, r6, r7, 0, 0);
-        } else if (func_02045a9c(this, a, 4)) {
+        } else if (func_02045a9c(*this, a, 4)) {
             if ((r8 | r7 | r6) & 0x4000) {
                 func_020460e4(this, a, &v, r8, r6, r7, 0, 0);
             } else if (func_02001a04(&data_020f1878->mUnk_70[(data_020f18ac->mUnk_56e6 + 1)[i]])) {

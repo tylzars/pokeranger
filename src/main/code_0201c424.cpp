@@ -229,7 +229,7 @@ Unk02040018E *func_0201c46c(Unk0201c46c *a) {
     z.z = 0;
     if (e != 0) {
         for (i = 0; i < data_020f18ac->mUnk_56e2; i++) {
-            Unk02056854B *q = 0;
+            Unk02056854B *q = NULL;
             s32 v = e->mUnk_0c[i];
             if (v != ~z.z) {
                 if (v == 0) {
@@ -258,7 +258,7 @@ Unk02040018E *func_0201c46c(Unk0201c46c *a) {
     return r;
 }
 
-s32 func_0201c43c(Unk0201c46c *a) {
+s32 func_0201c43c(Unk0201c78c *a) {
     Unk020f18b4E *t;
     s32 i = a->mUnk_04;
     Unk020f18b4B *u = data_020f18b4->mUnk_134;

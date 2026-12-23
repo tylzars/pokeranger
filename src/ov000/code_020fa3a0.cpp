@@ -119,11 +119,11 @@ void func_ov000_020fc9cc() {
 
 ModeTitleInit::ModeTitleInit() {
     G2x_SetBlendBrightness_(&reg_G2S_DB_BLDCNT, 0x20, -16);
-    func_0201ef40(OFFSET_PTR(ModeBank, this, 8));
-    func_0201f0b4(OFFSET_PTR(ModeBank, this, 8), 3);
-    func_0201f074(OFFSET_PTR(ModeBank, this, 8), 4);
-    func_0201f094(OFFSET_PTR(ModeBank, this, 8), 0x70);
-    func_0201f054(OFFSET_PTR(ModeBank, this, 8), 0x100);
+    func_0201ef40(*this);
+    func_0201f0b4(*this, 3);
+    func_0201f074(*this, 4);
+    func_0201f094(*this, 0x70);
+    func_0201f054(*this, 0x100);
     func_02020114(this, 0x11);
     func_020200cc(this, 0);
     func_020b6674(data_020f5008, 0x27, 1, 4, 1);
