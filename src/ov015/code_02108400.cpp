@@ -238,7 +238,7 @@ void ReceiveParentModeReply(WirelessMessage *message) {
             case 7:
                 NopChildTable(GetChildTable());
                 if (table->mParentState == 2) {
-                    Unk0210a210B *tags = (Unk0210a210B *) message->mPeerBytes;
+                    WirelessTag *tags = (WirelessTag *) message->mPeerBytes;
                     if (tags[0].mProtocolId == GetLinkTagProtocolId() && tags[0].mVersion <= GetLinkTagVersion() &&
                         tags[1].mSeedOrMatchId == GetGameTagMatchId()) {
                         ChildTable *children = GetChildTable();
@@ -325,7 +325,7 @@ BOOL CheckFoundBeacon(WirelessMessage *message) {
     DC_InvalidateRange(beacon, 0xc0);
     NopParentTable(GetParentTable());
     if (message->mGameInfoLength >= 8 && beacon->mGgid == GetWirelessGgid()) {
-        Unk0210a210B *tags = beacon->mBeaconTags;
+        WirelessTag *tags = beacon->mBeaconTags;
         if (tags[0].mProtocolId == GetLinkTagProtocolId() && tags[0].mVersion <= GetLinkTagVersion() &&
             tags[1].mSeedOrMatchId == GetGameTagMatchId()) {
             if (AddFoundParent(message, beacon)) {
@@ -706,7 +706,7 @@ BOOL MeasureWirelessChannel(u32 channel) {
 
 BOOL SetWirelessParentParameter() {
     ParentParameter *parameter = GetParentParameter();
-    Unk0210a210B *tags = GetBeaconTags();
+    WirelessTag *tags = GetBeaconTags();
     parameter->mChannel = GetChildTable()->mBestChannel;
     parameter->mUserGameInfo = (UserGameInfo *) tags;
     parameter->mUserGameInfoLength = GetBeaconGameInfoSize();
@@ -857,7 +857,7 @@ u32 GetFixedRecvBufferSize() {
     return 0x5c0;
 }
 
-u32 func_ov015_02109360() {
+u32 GetWirelessWorkSize() {
     u32 size = 0xf00;
     size += GetFixedSendBufferSize() * 2;
     size += GetFixedRecvBufferSize() * 2;
@@ -866,7 +866,7 @@ u32 func_ov015_02109360() {
 
 enum BeaconTagWord {};
 
-u16 func_ov015_0210922c(Unk0210922c *gameParameter, u32 workMemory) {
+u16 InitWireless(Unk0210922c *gameParameter, u32 workMemory) {
     u8 ownMac[8];
     GetParentParameter();
     WirelessControl *control = GetWirelessControl();
@@ -1008,7 +1008,7 @@ void UpdateWirelessParent() {
     }
 }
 
-void func_ov015_02109060() {
+void UpdateWireless() {
     if (GetWirelessState() != WIRELESS_STATE_FINISHED) {
         if (GetRequestedState() == WIRELESS_STATE_FINISHED) {
             if (GetWirelessState() == WIRELESS_STATE_SCAN_ENDED) {
@@ -1031,7 +1031,7 @@ void func_ov015_02109060() {
     }
 }
 
-void func_ov015_02109048() {
+void StartWirelessParent() {
     ClearChildTable();
     SetWirelessRole(WIRELESS_ROLE_PARENT);
     EnableWirelessIfStopped();
@@ -1122,7 +1122,7 @@ u32 GetChildPeerId(u32 index) {
     return GetChildTable()->mChildren[index].mMacTail;
 }
 
-void func_ov015_02108ec0(u32 peerId) {
+void DisconnectOtherPeers(u32 peerId) {
     ChildTable *table = GetChildTable();
     u32 i;
     u32 aidBits = 0;
@@ -1137,14 +1137,14 @@ void func_ov015_02108ec0(u32 peerId) {
     }
 }
 
-s32 func_ov015_02108ea4() {
+s32 GetLinkLevelUnlessFinished() {
     if (GetWirelessControl()->mIsFinished != 0) {
         return 0;
     }
     return GetLinkLevel();
 }
 
-BOOL func_ov015_02108e80() {
+BOOL CountPeers() {
     switch (GetWirelessRole()) {
         case WIRELESS_ROLE_CHILD:
             return CountFoundParents();
@@ -1155,7 +1155,7 @@ BOOL func_ov015_02108e80() {
     }
 }
 
-BOOL func_ov015_02108e5c() {
+BOOL CountReadyPeers() {
     switch (GetWirelessRole()) {
         case WIRELESS_ROLE_CHILD:
             return 0;
@@ -1177,11 +1177,11 @@ u32 GetPeerId(u32 index) {
     }
 }
 
-u32 func_ov015_02108e24(s32 rank) {
+u32 GetReadyPeerId(s32 rank) {
     return GetPeerId(GetReadyChildIndex(rank));
 }
 
-void func_ov015_02108df8(void *data, s32 size, s32 transferId) {
+void StartTransferSend(void *data, s32 size, s32 transferId) {
     WirelessTransfer *transfer = GetTransfer();
     if (transferId <= 240) {
         transfer->mMode = TRANSFER_MODE_SEND;
@@ -1196,7 +1196,7 @@ void func_ov015_02108df8(void *data, s32 size, s32 transferId) {
     }
 }
 
-void func_ov015_02108dc8() {
+void StartReadyReceive() {
     WirelessTransfer *transfer = GetTransfer();
     if (GetWirelessRole() == WIRELESS_ROLE_PARENT) {
         transfer->mMode = TRANSFER_MODE_RECEIVE;
@@ -1211,7 +1211,7 @@ void func_ov015_02108dc8() {
     }
 }
 
-void func_ov015_02108da0(void *buffer) {
+void StartTransferReceive(void *buffer) {
     WirelessTransfer *transfer = GetTransfer();
     transfer->mMode = TRANSFER_MODE_RECEIVE;
     transfer->mState = TRANSFER_STATE_WAITING_FIRST;
@@ -1224,7 +1224,7 @@ void func_ov015_02108da0(void *buffer) {
     transfer->mTransferId = 254;
 }
 
-BOOL func_ov015_02108d70() {
+BOOL IsTransferSendDone() {
     switch (GetWirelessRole()) {
         case WIRELESS_ROLE_CHILD:
         case WIRELESS_ROLE_PARENT:
@@ -1241,7 +1241,7 @@ BOOL func_ov015_02108d70() {
     return FALSE;
 }
 
-BOOL func_ov015_02108d40() {
+BOOL IsTransferReceiveDone() {
     switch (GetWirelessRole()) {
         case WIRELESS_ROLE_CHILD:
         case WIRELESS_ROLE_PARENT:
@@ -1258,7 +1258,7 @@ BOOL func_ov015_02108d40() {
     return FALSE;
 }
 
-BOOL func_ov015_02108d04() {
+BOOL HasConnectedPeer() {
     if (GetWirelessRole() == WIRELESS_ROLE_PARENT) {
         ChildTable *table = GetChildTable();
         s32 i;
@@ -1272,14 +1272,14 @@ BOOL func_ov015_02108d04() {
     return GetConnectedFlag();
 }
 
-BOOL func_ov015_02108cec() {
-    if (func_ov015_02108e5c()) {
+BOOL HasReadyPeer() {
+    if (CountReadyPeers()) {
         return TRUE;
     }
     return FALSE;
 }
 
-void func_ov015_02108c9c() {
+void RequestWirelessEnd() {
     SetRequestedState(WIRELESS_STATE_FINISHED);
     switch (GetWirelessState()) {
         case WIRELESS_STATE_INIT:
@@ -1298,7 +1298,7 @@ void func_ov015_02108c9c() {
     }
 }
 
-u32 func_ov015_02108c8c() {
+u32 IsWirelessFinished() {
     return GetWirelessControl()->mIsFinished;
 }
 
@@ -1430,7 +1430,7 @@ void ReceiveBeaconScanReply(WirelessMessage *message) {
                 }
                 if (StoreBeaconChunk(&message->mGameInfo.mUserGameInfo)) {
                     gBeaconDownload->mReceiveState = BEACON_RECEIVE_COMPLETE;
-                    func_ov015_02108784();
+                    StopBeaconDownload();
                     return;
                 }
             }
@@ -1532,7 +1532,7 @@ BOOL EndBeaconRadio() {
     return TRUE;
 }
 
-void func_ov015_02108784() {
+void StopBeaconDownload() {
     if (gBeaconDownload->mState == BEACON_STATE_IDLE) {
         EndBeaconRadio();
     } else {
@@ -1563,7 +1563,7 @@ void ReceiveBeaconResetReply(WirelessMessage *message) {
     }
 }
 
-BOOL func_ov015_021086a8(u8 *dataBuffer, void (*eventCallback)(u32), u32 workMemory) {
+BOOL StartBeaconDownload(u8 *dataBuffer, void (*eventCallback)(u32), u32 workMemory) {
     BeaconDownload *work = (BeaconDownload *) ((workMemory + 31) & ~31);
     gBeaconDownload = work;
     work->mState = BEACON_STATE_STOP;
@@ -1655,32 +1655,32 @@ u16 ComputeRotatingChecksum(u16 *data, u32 size) {
     return sum;
 }
 
-u16 func_ov015_021084a4() {
+u16 GetReceivedChunkCount() {
     return gBeaconDownload->mReceivedChunkCount;
 }
 
-u16 func_ov015_02108490() {
+u16 GetDownloadChunkCount() {
     return gBeaconDownload->mChunkCount;
 }
 
-u32 func_ov015_0210847c() {
+u32 GetDownloadSize() {
     return gBeaconDownload->mDataSize;
 }
 
-BOOL func_ov015_02108440() {
+BOOL IsDownloadChecksumOk() {
     u16 sum = ComputeRotatingChecksum((u16 *) gBeaconDownload->mDataBuffer, gBeaconDownload->mDataSize);
     return gBeaconDownload->mChecksum == sum;
 }
 
-s32 func_ov015_0210842c() {
+s32 GetBeaconLinkLevel() {
     return gBeaconDownload->mLinkLevel;
 }
 
-u32 func_ov015_02108424() {
+u32 GetBeaconDownloadWorkSize() {
     return 0x1300;
 }
 
-Unk02108400C *func_ov015_02108400() {
+Unk02108400C *GetBeaconInfoChunk() {
     if (gBeaconDownload->mHasInfoChunk != 0) {
         return &gBeaconDownload->mInfoChunk;
     }

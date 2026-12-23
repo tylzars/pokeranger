@@ -115,7 +115,7 @@ ModeCheckSystem::ModeCheckSystem() : mMessageWindow(0), mSaveBlackFile(0), mSave
     mState = CHECK_STATE_READ_DATA0;
     mDelayTimer = 0;
     LoadSaveBlackBg();
-    mUnk_603c = (void *) new PixelByte[func_ov015_02108424()];
+    mUnk_603c = (void *) new PixelByte[GetBeaconDownloadWorkSize()];
     mUnk_6040 = func_020b20e8(0xf000);
     data_020f18c8->mUnk_08.func_0201e754();
     data_020f18c8->mUnk_08.func_0201e584(3);
@@ -375,12 +375,12 @@ FactoryBase *ModeCheckSystem::func_v118() {
             if (mDelayTimer != 0) {
                 if (mUnk_6038 == 2) {
                     data_020f18ac->mUnk_56e0 = 1;
-                    func_ov015_02108784();
+                    StopBeaconDownload();
                     mState = 17;
                 }
                 mDelayTimer = mDelayTimer - 1;
             } else {
-                func_ov015_02108784();
+                StopBeaconDownload();
                 mState = 17;
             }
             break;

@@ -128,11 +128,11 @@ void CommuAntennaObj::vfunc_08() {
     if (mUnk_4d != 0) {
         switch (mUnk_4c) {
             case 0:
-                a = func_ov015_0210842c();
+                a = GetBeaconLinkLevel();
                 break;
             case 1:
-                if (func_ov015_02108d04() != 0) {
-                    a = func_ov015_02108ea4();
+                if (HasConnectedPeer() != 0) {
+                    a = GetLinkLevelUnlessFinished();
                 }
                 break;
         }
@@ -1783,7 +1783,7 @@ static inline void func_ov013_02103cf8_inline(Vec3 *a, Vec3 *b) {
 }
 
 static inline u32 func_ov013_02103cf8_inline2(s32 n) {
-    return func_ov015_02108424() * n;
+    return GetBeaconDownloadWorkSize() * n;
 }
 
 ModeCommu::ModeCommu()
@@ -1913,7 +1913,7 @@ ModeCommu::ModeCommu()
         mUnk_bd6c = 5;
         mUnk_bd6d = 5;
     } else {
-        mUnk_bc54 = func_020b20e8(func_ov015_02109360());
+        mUnk_bc54 = func_020b20e8(GetWirelessWorkSize());
         mUnk_bc58 = new Unk020fa440B;
         mUnk_bc5c = new Unk020fa440B;
         mUnk_bc44 = func_020b20e8(func_ov013_02103cf8_inline2(1));
@@ -2118,8 +2118,8 @@ FactoryBase *ModeCommu::func_v118() {
     func_ov013_020ff89c();
     func_ov013_020ff848();
     if (mUnk_bc64 != 0) {
-        func_ov015_02109060();
-        if (func_ov015_02108c8c() != 0) {
+        UpdateWireless();
+        if (IsWirelessFinished() != 0) {
             mUnk_bc64 = 0;
             mUnk_b618->func_ov013_02106eb8(0);
         }
@@ -3039,7 +3039,7 @@ void ModeCommu::func_ov013_02100648(s32 b) {
     SetTextSpacing(&mUnk_61b8, 0, 0);
     ClearTextBuffer(&mUnk_61b8);
     gMessageTextMgr->mText1 = (u32) mUnk_bc58->mUnk_18;
-    gMessageTextMgr->mText2 = (u32) func_ov015_0210a354(func_ov015_02108e24(b));
+    gMessageTextMgr->mText2 = (u32) BuildPeerIdText(GetReadyPeerId(b));
     PrintText(&mUnk_61b8, GetKindText(gMessageTextMgr, 0x11, 0xd5003a));
     DC_FlushRange(mUnk_61b8.mPixels, mUnk_61b8.mPixelsSize);
     q = mUnk_61b8.mPixels;
@@ -3161,14 +3161,14 @@ void ModeCommu::func_ov013_020ffc40(s32 b) {
     SetTextColors(&mUnk_61b8, 3, 4, 0);
     ClearTextBuffer(&mUnk_61b8);
     gMessageTextMgr->mText1 = (u32) mUnk_bc58->mUnk_18;
-    gMessageTextMgr->mText2 = (u32) func_ov015_0210a354(func_ov015_02108e24(b));
+    gMessageTextMgr->mText2 = (u32) BuildPeerIdText(GetReadyPeerId(b));
     PrintText(&mUnk_61b8, GetKindText(gMessageTextMgr, 0x11, 0xd50040));
     mUnk_61b8.mPenX = 100;
     PrintText(&mUnk_61b8, mUnk_bc58->mUnk_18);
     PrintTextNewline(&mUnk_61b8);
     PrintText(&mUnk_61b8, GetKindText(gMessageTextMgr, 0x11, 0xd5004c));
     mUnk_61b8.mPenX = 100;
-    PrintText(&mUnk_61b8, func_ov015_0210a354(func_ov015_02108e24(b)));
+    PrintText(&mUnk_61b8, BuildPeerIdText(GetReadyPeerId(b)));
     DC_FlushRange(mUnk_61b8.mPixels, mUnk_61b8.mPixelsSize);
     LoadBG0CharSub(mUnk_61b8.mPixels, 0x9e0, mUnk_61b8.mPixelsSize);
     SetTextBuffer(&mUnk_61b8, 28, 4, mUnk_1238);
@@ -3750,9 +3750,9 @@ FactoryBase *ModeCommu::func_ov013_020fe7e4(s32 b, s32 c) {
             mUnk_bd6e = 1;
             break;
         case 1:
-            if (func_ov015_021086a8(mUnk_bc48, func_ov013_02106f20, (u32) mUnk_bc44) == 0) {
+            if (StartBeaconDownload(mUnk_bc48, func_ov013_02106f20, (u32) mUnk_bc44) == 0) {
                 func_ov013_020faf98(0);
-                func_ov015_02108784();
+                StopBeaconDownload();
             } else {
                 mUnk_009c.func_v2(0x85);
                 func_ov013_02100398(GetKindText(gMessageTextMgr, 0x11, 0xd50006));
@@ -3777,7 +3777,7 @@ FactoryBase *ModeCommu::func_ov013_020fe7e4(s32 b, s32 c) {
                 mUnk_008c.func_v2(0x20);
             } else if (mUnk_bd60 == 0) {
                 if (mUnk_bc3c == 2 || mUnk_bc3c == 4) {
-                    if (func_ov015_02108400()) {
+                    if (GetBeaconInfoChunk()) {
                         func_ov013_02100398(GetKindText(gMessageTextMgr, 0x11, 0xd50007));
                         mUnk_b678.func_ov013_02106840(5);
                         mUnk_b688.func_ov013_02105e08(0);
@@ -3788,7 +3788,7 @@ FactoryBase *ModeCommu::func_ov013_020fe7e4(s32 b, s32 c) {
                     func_ov013_020faf98(0);
                     mUnk_b618->func_ov013_02106eb8(0);
                     mUnk_009c.func_v4(0);
-                    func_ov015_02108784();
+                    StopBeaconDownload();
                 }
             } else if ((s8) mUnk_b678.mUnk_04[0]->mUnk_2e8 == 5 && (s8) mUnk_b678.mUnk_04[1]->mUnk_2e8 == 5) {
                 mUnk_bd60--;
@@ -3814,7 +3814,7 @@ FactoryBase *ModeCommu::func_ov013_020fe7e4(s32 b, s32 c) {
                     mUnk_009c.func_v4(0);
                     mUnk_bd6e = 21;
                     mUnk_b618->func_ov013_02106eb8(0);
-                    func_ov015_02108784();
+                    StopBeaconDownload();
                 } else {
                     mUnk_bd6e = 3;
                 }
@@ -3832,7 +3832,7 @@ FactoryBase *ModeCommu::func_ov013_020fe7e4(s32 b, s32 c) {
 }
 
 FactoryBase *ModeCommu::func_ov013_020fe45c(s32 b, s32 c) {
-    Unk02108400C *p = func_ov015_02108400();
+    Unk02108400C *p = GetBeaconInfoChunk();
     switch (mUnk_bd6e) {
         case 0:
             mUnk_bd6e = 4;
@@ -3888,7 +3888,7 @@ FactoryBase *ModeCommu::func_ov013_020fe45c(s32 b, s32 c) {
                     func_v85(60);
                     mUnk_bd6e = 21;
                     mUnk_b618->func_ov013_02106eb8(0);
-                    func_ov015_02108784();
+                    StopBeaconDownload();
                 } else {
                     mUnk_bd6e = 9;
                 }
@@ -3920,7 +3920,7 @@ FactoryBase *ModeCommu::func_ov013_020fe45c(s32 b, s32 c) {
                     func_v85(60);
                     mUnk_bd6e = 21;
                     mUnk_b618->func_ov013_02106eb8(0);
-                    func_ov015_02108784();
+                    StopBeaconDownload();
                 } else {
                     mUnk_bd6e = 3;
                 }
@@ -3964,7 +3964,7 @@ FactoryBase *ModeCommu::func_ov013_020fe158(s32 b, s32 c) {
                 mUnk_bd6e = 10;
                 mUnk_008c.func_v2(0x20);
             } else {
-                s32 n = func_ov015_021084a4() * 7 / func_ov015_02108490();
+                s32 n = GetReceivedChunkCount() * 7 / GetDownloadChunkCount();
                 if (mUnk_bd60 != 0) {
                     mUnk_bd60 -= 1;
                 } else if (mUnk_bd70 < n) {
@@ -3974,24 +3974,24 @@ FactoryBase *ModeCommu::func_ov013_020fe158(s32 b, s32 c) {
                 }
                 if (mUnk_bd70 == 7 && mUnk_bc3c == 4) {
                     Unk020b0aa8A s;
-                    mUnk_bc4c = func_ov015_0210847c();
+                    mUnk_bc4c = GetDownloadSize();
                     mUnk_b618->func_ov013_02106eb8(0);
                     func_020b0bdc(&s, mUnk_bc48, mUnk_bc4c);
-                    if (func_020b0b0c(&s) && func_ov015_02108440()) {
+                    if (func_020b0b0c(&s) && IsDownloadChecksumOk()) {
                         func_ov013_020fa500((Unk020fa500B *) func_020b0b58(&s, 0));
-                        func_ov015_02108784();
+                        StopBeaconDownload();
                         func_ov013_020fafb4(7);
                     } else {
                         mUnk_009c.func_v4(0);
-                        func_ov015_02108784();
+                        StopBeaconDownload();
                         func_ov013_020faf98(1);
                     }
                 } else if (mUnk_bc3c == 5 || mUnk_bc40 == 0) {
                     func_ov013_020faf98(0);
                     mUnk_b618->func_ov013_02106eb8(0);
                     mUnk_009c.func_v4(0);
-                    func_ov015_02108784();
-                } else if (n < 7 && func_ov015_0210842c() <= 1) {
+                    StopBeaconDownload();
+                } else if (n < 7 && GetBeaconLinkLevel() <= 1) {
                     func_ov013_020fafb4(8);
                 }
             }
@@ -4013,7 +4013,7 @@ FactoryBase *ModeCommu::func_ov013_020fe158(s32 b, s32 c) {
                     func_v85(60);
                     mUnk_bd6e = 21;
                     mUnk_b618->func_ov013_02106eb8(0);
-                    func_ov015_02108784();
+                    StopBeaconDownload();
                 } else {
                     mUnk_bd6e = 3;
                 }
@@ -4362,7 +4362,7 @@ FactoryBase *ModeCommu::func_ov013_020fd61c(s32 b, s32 c) {
             mUnk_b61c->func_ov013_02106eb8(1);
             break;
         case 4:
-            if (func_ov015_021084a4() * 7 / func_ov015_02108490() == 7 || func_ov015_0210842c() > 1) {
+            if (GetReceivedChunkCount() * 7 / GetDownloadChunkCount() == 7 || GetBeaconLinkLevel() > 1) {
                 func_ov013_021009ac(GetKindText(gMessageTextMgr, 17, 0x00d50010));
                 mUnk_bd60 = 60;
                 mUnk_bd6e = 10;
@@ -4373,7 +4373,7 @@ FactoryBase *ModeCommu::func_ov013_020fd61c(s32 b, s32 c) {
                     func_ov013_020faeac();
                     mUnk_b618->func_ov013_02106eb8(0);
                     mUnk_009c.func_v4(0);
-                    func_ov015_02108784();
+                    StopBeaconDownload();
                     func_ov013_020faf98(0);
                 }
             }
@@ -4626,7 +4626,7 @@ FactoryBase *ModeCommu::func_ov013_020fcb10(s32 b, s32 c) {
                 mUnk_bd60 = 0xe10;
                 mUnk_bd6f = 1;
                 func_ov013_020fa440();
-                func_ov015_02109048();
+                StartWirelessParent();
                 func_02029f10(mUnk_b618, 0, 0xe0);
                 mUnk_b618->mUnk_4c = 1;
                 mUnk_b618->func_ov013_02106eb8(1);
@@ -4642,15 +4642,15 @@ FactoryBase *ModeCommu::func_ov013_020fcb10(s32 b, s32 c) {
                     mUnk_bd6e = 10;
                     mUnk_008c.func_v2(0x20);
                     if (mUnk_bc64 != 0) {
-                        func_ov015_02108c9c();
+                        RequestWirelessEnd();
                     }
                 }
             } else {
                 switch (mUnk_bd6f) {
                     case 1:
-                        if (func_ov015_02108e80()) {
+                        if (CountPeers()) {
                             mUnk_bd6f = 2;
-                            func_ov015_02108dc8();
+                            StartReadyReceive();
                             func_ov013_02100858(GetKindText(gMessageTextMgr, 17, 0x00d50032));
                             func_ov013_020fff18(11, 0);
                             mUnk_008c.func_v2(0x86);
@@ -4665,23 +4665,23 @@ FactoryBase *ModeCommu::func_ov013_020fcb10(s32 b, s32 c) {
                                 mUnk_bd60 = 60;
                                 mUnk_009c.func_v4(0);
                                 if (mUnk_bc64 != 0) {
-                                    func_ov015_02108c9c();
+                                    RequestWirelessEnd();
                                 }
                             }
                         }
                         break;
                     case 4:
                         mUnk_bd60 -= 1;
-                        if (mUnk_bd60 == 0 || func_ov015_02108d04() == 0) {
+                        if (mUnk_bd60 == 0 || HasConnectedPeer() == 0) {
                             func_ov013_02100398(GetKindText(gMessageTextMgr, 17, 0x00d50028));
                             func_ov013_02100858(GetKindText(gMessageTextMgr, 17, 0x00d50034));
                             mUnk_bd6f = 7;
                             mUnk_bd60 = 60;
                             mUnk_009c.func_v4(0);
                             if (mUnk_bc64 != 0) {
-                                func_ov015_02108c9c();
+                                RequestWirelessEnd();
                             }
-                        } else if (func_ov015_02108e5c()) {
+                        } else if (CountReadyPeers()) {
                             mUnk_008c.func_v2(0x39);
                             func_ov013_02100858(GetKindText(gMessageTextMgr, 17, 0x00d5004b));
                             mUnk_bd60 = 30;
@@ -4689,16 +4689,16 @@ FactoryBase *ModeCommu::func_ov013_020fcb10(s32 b, s32 c) {
                         }
                         break;
                     case 5:
-                        if (func_ov015_02108cec()) {
+                        if (HasReadyPeer()) {
                             if (mUnk_bd60 != 0) {
                                 mUnk_bd60 -= 1;
                             } else if (func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) {
                                 s32 r;
                                 mUnk_008c.func_v2(29);
-                                r = func_ov015_02108e5c();
+                                r = CountReadyPeers();
                                 if (r == 1) {
                                     mUnk_bc60 = 0;
-                                    func_ov015_02108ec0(func_ov015_02108e24(0));
+                                    DisconnectOtherPeers(GetReadyPeerId(0));
                                     mUnk_bd6e = 8;
                                 } else {
                                     mUnk_bc60 = r;
@@ -4714,7 +4714,7 @@ FactoryBase *ModeCommu::func_ov013_020fcb10(s32 b, s32 c) {
                             mUnk_bd60 = 60;
                             mUnk_009c.func_v4(0);
                             if (mUnk_bc64 != 0) {
-                                func_ov015_02108c9c();
+                                RequestWirelessEnd();
                             }
                         }
                         break;
@@ -4735,7 +4735,7 @@ FactoryBase *ModeCommu::func_ov013_020fcb10(s32 b, s32 c) {
         case 8: {
             vu16 d = 0;
             MIi_CpuClear16(d, mUnk_bc58, 4);
-            func_ov015_02108da0(mUnk_bc58);
+            StartTransferReceive(mUnk_bc58);
             mUnk_bd6e = 9;
             break;
         }
@@ -4780,7 +4780,7 @@ FactoryBase *ModeCommu::func_ov013_020fc504(s32 b, s32 c) {
     func_ov013_02101b54();
     switch (mUnk_bd6e) {
         case 0:
-            mUnk_bd78 = func_ov015_02108e5c();
+            mUnk_bd78 = CountReadyPeers();
             if (mUnk_bd78 != 0) {
                 func_ov013_021004f0(GetKindText(gMessageTextMgr, 0x11, 0xd50037));
                 func_ov013_02100398(GetKindText(gMessageTextMgr, 0x11, 0xd50038));
@@ -4794,8 +4794,8 @@ FactoryBase *ModeCommu::func_ov013_020fc504(s32 b, s32 c) {
                     mUnk_bd58 = (u32 *) func_020b20e8(mUnk_bd78 * 4);
                 }
                 for (i = 0; i < mUnk_bd78; i++) {
-                    mUnk_bd58[i] = func_ov015_02108e24(i);
-                    e = func_ov015_0210a354(mUnk_bd58[i]);
+                    mUnk_bd58[i] = GetReadyPeerId(i);
+                    e = BuildPeerIdText(mUnk_bd58[i]);
                     for (j = 0;; j++) {
                         mUnk_6280[i][j] = e[j];
                         if (mUnk_6280[i][j] == 0) {
@@ -4809,7 +4809,7 @@ FactoryBase *ModeCommu::func_ov013_020fc504(s32 b, s32 c) {
                 mUnk_bd6e = 1;
             } else {
                 if (mUnk_bc64 != 0) {
-                    func_ov015_02108c9c();
+                    RequestWirelessEnd();
                 }
                 func_ov013_02102ee8("mainmenu/menu_rnet6.dat", 0x80, 0);
                 mUnk_bd68 = 2;
@@ -4826,7 +4826,7 @@ FactoryBase *ModeCommu::func_ov013_020fc504(s32 b, s32 c) {
             func_ov013_020fa848(b, c, mUnk_bd30);
             if (mUnk_bd5c != -1) {
                 mUnk_bc60 = mUnk_bd7c + mUnk_bd5c;
-                func_ov015_02108ec0(mUnk_bd58[mUnk_bc60]);
+                DisconnectOtherPeers(mUnk_bd58[mUnk_bc60]);
                 func_0208df44(mUnk_b5e4[(mUnk_bd7c + mUnk_bd5c) % 5], 0, 2, 2, 0, 0);
                 mUnk_bd6e = 5;
                 mUnk_008c.func_v2(0x23);
@@ -4840,7 +4840,7 @@ FactoryBase *ModeCommu::func_ov013_020fc504(s32 b, s32 c) {
         case 5:
             z = 0;
             MIi_CpuClear16(z, mUnk_bc58, 4);
-            func_ov015_02108da0(mUnk_bc58);
+            StartTransferReceive(mUnk_bc58);
             mUnk_bd6e = 8;
             break;
         case 8:
@@ -4887,7 +4887,7 @@ FactoryBase *ModeCommu::func_ov013_020fc504(s32 b, s32 c) {
         case 10:
             if (mUnk_b600->mUnk_64 == 0) {
                 if (mUnk_bc64 != 0) {
-                    func_ov015_02108c9c();
+                    RequestWirelessEnd();
                 }
                 n = 4;
                 if (mUnk_bd78 < 5) {
@@ -4985,8 +4985,8 @@ FactoryBase *ModeCommu::func_ov013_020fbebc(s32 b, s32 c) {
     func_ov013_02101b54();
     switch (mUnk_bd6e) {
         case 0:
-            if (func_ov015_02108cec()) {
-                if (func_ov015_02108d40()) {
+            if (HasReadyPeer()) {
+                if (IsTransferReceiveDone()) {
                     func_ov013_02102ee8("mainmenu/menu_rnet7.dat", 0x80, 0);
                     mUnk_bd68 = 2;
                     func_ov013_02100398(GetKindText(gMessageTextMgr, 0x11, 0xd5003c));
@@ -5021,7 +5021,7 @@ FactoryBase *ModeCommu::func_ov013_020fbebc(s32 b, s32 c) {
             }
             break;
         case 4:
-            if (func_ov015_02108cec() == 0) {
+            if (HasReadyPeer() == 0) {
                 mUnk_bd68 = 1;
                 mUnk_bd6e = 18;
             } else if (func_ov013_020ff9e4(b, c)) {
@@ -5074,7 +5074,7 @@ FactoryBase *ModeCommu::func_ov013_020fbebc(s32 b, s32 c) {
                 mUnk_bd68 = 2;
                 mUnk_bd60 = 30;
                 if (mUnk_bc64 != 0) {
-                    func_ov015_02108c9c();
+                    RequestWirelessEnd();
                 }
                 mUnk_bd6e = 19;
             }
@@ -5107,7 +5107,7 @@ FactoryBase *ModeCommu::func_ov013_020fbebc(s32 b, s32 c) {
             break;
         case 8:
             if (mUnk_bd80 == -1) {
-                if (func_ov015_02108cec() == 0) {
+                if (HasReadyPeer() == 0) {
                     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffff1fff) | 0x4000;
                     G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 0x1f, 0);
                     func_0208e938(&mUnk_b540, 0, 6, 6, 2, 10, 5);
@@ -5147,7 +5147,7 @@ FactoryBase *ModeCommu::func_ov013_020fbebc(s32 b, s32 c) {
         case 10:
             if (mUnk_b600->mUnk_64 == 0 && func_0208e8e8(&mUnk_b540) == 0) {
                 if (mUnk_bc64 != 0) {
-                    func_ov015_02108c9c();
+                    RequestWirelessEnd();
                 }
                 mUnk_bd68 = 1;
                 mUnk_bd69 = 1;
@@ -5229,23 +5229,23 @@ FactoryBase *ModeCommu::func_ov013_020fb840(s32 b, s32 c) {
                         mUnk_bc5c->mUnk_18[7 - i] = n % 10 + 48;
                         n = n / 10;
                     }
-                    func_ov015_02108df8(mUnk_bc5c, 4, 1);
+                    StartTransferSend(mUnk_bc5c, 4, 1);
                     mUnk_bd60 = 0xe10;
                     mUnk_bd6e = 4;
                 }
             }
             break;
         case 4:
-            if (func_ov015_02108d70()) {
+            if (IsTransferSendDone()) {
                 mUnk_009c.func_v4(0);
                 mUnk_bc18.func_ov013_021055fc(7);
                 func_ov013_02101878(0xd50015);
                 func_02015294(data_020f18ac);
                 mUnk_bd6e = 12;
             } else {
-                if (--mUnk_bd60 == 0 || !func_ov015_02108cec()) {
+                if (--mUnk_bd60 == 0 || !HasReadyPeer()) {
                     if (mUnk_bc64 != 0) {
-                        func_ov015_02108c9c();
+                        RequestWirelessEnd();
                     }
                     mUnk_009c.func_v4(0);
                     mUnk_bd6e = 18;
@@ -5263,7 +5263,7 @@ FactoryBase *ModeCommu::func_ov013_020fb840(s32 b, s32 c) {
                 case 4:
                 case 5:
                     if (mUnk_bc64 != 0) {
-                        func_ov015_02108c9c();
+                        RequestWirelessEnd();
                     }
                     func_ov013_020faf54();
                     break;
@@ -5275,7 +5275,7 @@ FactoryBase *ModeCommu::func_ov013_020fb840(s32 b, s32 c) {
         case 14:
             switch (func_02001d0c(data_020f187c)) {
                 case 0:
-                    func_ov015_02108df8(mUnk_bc5c, 4, 2);
+                    StartTransferSend(mUnk_bc5c, 4, 2);
                     mUnk_bd6e = 15;
                     mUnk_bd60 = 0xe10;
                     break;
@@ -5283,16 +5283,16 @@ FactoryBase *ModeCommu::func_ov013_020fb840(s32 b, s32 c) {
                 case 4:
                 case 5:
                     if (mUnk_bc64 != 0) {
-                        func_ov015_02108c9c();
+                        RequestWirelessEnd();
                     }
                     func_ov013_020faf54();
                     break;
             }
             break;
         case 15:
-            if (func_ov015_02108d70()) {
+            if (IsTransferSendDone()) {
                 if (mUnk_bc64 != 0) {
-                    func_ov015_02108c9c();
+                    RequestWirelessEnd();
                 }
                 i = func_02001f54(data_020f187c, mUnk_bd98, 0);
                 switch (i) {
@@ -5315,7 +5315,7 @@ FactoryBase *ModeCommu::func_ov013_020fb840(s32 b, s32 c) {
                 if (--mUnk_bd60 == 0) {
                     mUnk_009c.func_v4(0);
                     if (mUnk_bc64 != 0) {
-                        func_ov015_02108c9c();
+                        RequestWirelessEnd();
                     }
                     q = (Unk020f18ac *) ::operator new(0x56e0);
                     if (func_02001f94(data_020f187c, q, 0x260c, 0) == 0) {
@@ -6056,7 +6056,7 @@ void ModeCommu::func_ov013_020fa440() {
     Unk0210922c e = data_ov013_0210702c;
     e.mUnk_04 = b;
     e.mUnk_08 = p;
-    func_ov015_0210922c(&e, (u32) mUnk_bc54);
+    InitWireless(&e, (u32) mUnk_bc54);
 }
 
 void ModeCommu::func_ov013_020fa420(s32 a, s32 b) {

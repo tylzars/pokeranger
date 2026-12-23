@@ -3,15 +3,15 @@
 #include "types.h"
 #include "code_020d1a1c.h"
 
-u16 *func_ov015_0210a354(u32 peerId);
+u16 *BuildPeerIdText(u32 peerId);
 void SplitPeerId(u32 peerId, u32 *lowPart, u32 *highPart);
 u32 *GetConnectSsid();
 u32 ReadMacTail(void *address);
 s16 ReadMacHead(void *address);
 
-struct Unk0210a210B;
+struct WirelessTag;
 
-Unk0210a210B *GetBeaconTags();
+WirelessTag *GetBeaconTags();
 
 u32 GetBeaconGameInfoSize();
 u16 GetGameTagMatchId();

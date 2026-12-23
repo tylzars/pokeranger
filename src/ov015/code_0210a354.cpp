@@ -134,7 +134,7 @@ u32 GetBeaconGameInfoSize() {
     return 0x38;
 }
 
-Unk0210a210B *GetBeaconTags() {
+WirelessTag *GetBeaconTags() {
     return GetWirelessControl()->mBeaconTags;
 }
 
@@ -163,7 +163,7 @@ void SplitPeerId(u32 peerId, u32 *lowPart, u32 *highPart) {
     *highPart = peerId / 10000 % 10000;
 }
 
-u16 *func_ov015_0210a354(u32 peerId) {
+u16 *BuildPeerIdText(u32 peerId) {
     u32 lowPart;
     u32 highPart;
     SplitPeerId(peerId, &lowPart, &highPart);

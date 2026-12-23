@@ -25,7 +25,7 @@ u32 XorWithRandom(u32 seed, u32 size, u32 *data) {
 }
 
 void WirelessPacket::BuildPacket(void *data, u32 size, u32 resend, u32 transferId) {
-    Unk0210a210B *tags = GetBeaconTags();
+    WirelessTag *tags = GetBeaconTags();
     mLinkTag.mProtocolId = tags[0].mProtocolId;
     mLinkTag.mVersion = tags[0].mVersion;
     mLinkTag.mEncryption = tags[0].mEncryption;

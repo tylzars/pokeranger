@@ -178,7 +178,7 @@ struct Unk020fa500B {
 };
 
 struct Unk0210922c {
-    /* 0x00 */ Unk0210a210B mUnk_00;
+    /* 0x00 */ WirelessTag mUnk_00;
     /* 0x04 */ u16 *mUnk_04;
     /* 0x08 */ u16 *mUnk_08;
 };
