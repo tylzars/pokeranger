@@ -7,11 +7,11 @@
 void SetSequenceWait(EffectSequence *sequence, u8 *command);
 void SetSequencePosition(EffectSequence *sequence, u8 *command);
 void SetSequenceEffectId(EffectSequence *sequence, u8 *command);
-void SpawnSequenceEffect(EffectSequence *sequence, Unk020519ccH *system);
+void SpawnSequenceEffect(EffectSequence *sequence, EffectMgr *system);
 void EndSequenceLoop(EffectSequence *sequence, u8 *command);
 void EndSequence(EffectSequence *sequence);
 void SetSequenceVelocity(EffectSequence *sequence, u8 *command);
-void SetSequenceEffectAngle(EffectSequence *sequence, u8 *command, Unk020519ccH *system);
+void SetSequenceEffectAngle(EffectSequence *sequence, u8 *command, EffectMgr *system);
 void StartSequenceShake(EffectSequence *sequence, u8 *command);
 void QueueSequenceSound(EffectSequence *sequence, u8 *command);
-void AdvanceEffectSequence(EffectSequence *sequence, Unk020519ccH *system);
+void AdvanceEffectSequence(EffectSequence *sequence, EffectMgr *system);

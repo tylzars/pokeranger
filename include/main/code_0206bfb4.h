@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-class Unk020519ccH;
+class EffectMgr;
 class EffectControl;
 struct Unk0206e77c;
 
@@ -17,10 +17,10 @@ void InitEffectMotion(EffectControl *effect);
 void SetEffectAnimByHeading(EffectControl *effect, s32 heading);
 void SetEffectAnimByOwnerAnim(EffectControl *effect, s32 ownerAnimIndex, s32 directionMode);
 void ConstructEffectEmitter(Unk0206e77c *emitter);
-void UpdateEffectMgr(Unk020519ccH *mgr);
-void AdvanceAllEffectsAtPlayRate(Unk020519ccH *mgr);
-void DrawAllEffects(Unk020519ccH *mgr, s32 tint);
-void DrawParticleEffects(Unk020519ccH *mgr, s32 tint);
+void UpdateEffectMgr(EffectMgr *mgr);
+void AdvanceAllEffectsAtPlayRate(EffectMgr *mgr);
+void DrawAllEffects(EffectMgr *mgr, s32 tint);
+void DrawParticleEffects(EffectMgr *mgr, s32 tint);
 
 typedef struct Unk020f46b8 {
     Unk020f46b8() {

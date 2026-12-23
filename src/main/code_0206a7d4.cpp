@@ -3,7 +3,7 @@
 
 #pragma thumb off
 
-void InitEffectEmitter(Unk020519ccH *manager, u32 effectId, Unk02003260A *owner, u16 targetMask, u16 strength,
+void InitEffectEmitter(EffectMgr *manager, u32 effectId, Unk02003260A *owner, u16 targetMask, u16 strength,
                        EffectEmitter *emitter, EffectReqCsvRow *request) {
     emitter->mEffectId = effectId;
     SetCharacterHandle(&emitter->mOwner, owner);

@@ -24,7 +24,7 @@
 #define EFFECT_STATE_ENDED 2
 #define EFFECT_FINISH_REQUESTED 2
 struct Unk020655e0;
-class Unk020519ccH;
+class EffectMgr;
 
 struct Unk0206a944;
 

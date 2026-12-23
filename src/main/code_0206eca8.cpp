@@ -19,7 +19,7 @@ int IsEffectTimerZero(Unk0206a318C *handle) {
         }
     }
     if (isSame) {
-        if (emitter->mUnk_28 == 0) {
+        if (emitter->mDurationTimer == 0) {
             return TRUE;
         }
     } else if (emitter) {

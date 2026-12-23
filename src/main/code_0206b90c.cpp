@@ -3,13 +3,13 @@
 
 #pragma thumb off
 
-BOOL IsEffectFinishingBySerial(Unk020519ccH *manager, Unk0206a318C *handle) {
+BOOL IsEffectFinishingBySerial(EffectMgr *manager, Unk0206a318C *handle) {
     EffectControl *effect = manager->mActiveList;
     while (effect != NULL) {
-        if (handle->mUnk_04 == effect->mUnk_354 && effect->mUnk_339_3 != 0) {
+        if (handle->mUnk_04 == effect->mSerial && effect->mFinishRequested != 0) {
             return TRUE;
         }
-        effect = effect->mUnk_360;
+        effect = effect->mNextEffect;
     }
     return FALSE;
 }

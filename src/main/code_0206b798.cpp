@@ -3,39 +3,39 @@
 
 #pragma thumb off
 
-Vec3 *GetEffectPosBySerial(Unk020519ccH *manager, Unk0206a318C *handle) {
+Vec3 *GetEffectPosBySerial(EffectMgr *manager, Unk0206a318C *handle) {
     EffectControl *effect = manager->mActiveList;
     while (effect != NULL) {
-        if (handle->mUnk_04 == effect->mUnk_354 && effect->mUnk_339_0 != EFFECT_STATE_FREE) {
+        if (handle->mUnk_04 == effect->mSerial && effect->mState != EFFECT_STATE_FREE) {
             return effect->vfunc_08();
         }
-        effect = effect->mUnk_360;
+        effect = effect->mNextEffect;
     }
     return NULL;
 }
 
-void PlaceFollowEffectBySerial(Unk020519ccH *manager, Unk0206a318C *handle, Vec3 *anchor) {
+void PlaceFollowEffectBySerial(EffectMgr *manager, Unk0206a318C *handle, Vec3 *anchor) {
     EffectControl *effect = manager->mActiveList;
     while (effect != NULL) {
-        if (handle->mUnk_04 == effect->mUnk_354 && effect->mUnk_337_4 == EFFECT_MOVE_FOLLOW_OWNER) {
-            Vec3 pos = effect->mUnk_2d8;
+        if (handle->mUnk_04 == effect->mSerial && effect->mMoveKind == EFFECT_MOVE_FOLLOW_OWNER) {
+            Vec3 pos = effect->mOffset;
             pos.x += anchor->x;
             pos.y += anchor->y;
             pos.z += anchor->z;
             SetBillboardPosition(effect, &pos);
         }
-        effect = effect->mUnk_360;
+        effect = effect->mNextEffect;
     }
 }
 
-void SetEffectOffsetBySerial(Unk020519ccH *manager, Unk0206a318C *handle, const Vec3 *offset) {
+void SetEffectOffsetBySerial(EffectMgr *manager, Unk0206a318C *handle, const Vec3 *offset) {
     EffectControl *effect = manager->mActiveList;
     while (effect != NULL) {
-        if (handle->mUnk_04 == effect->mUnk_354) {
-            effect->mUnk_2d8.x = offset->x;
-            effect->mUnk_2d8.y = offset->y;
-            effect->mUnk_2d8.z = offset->z;
+        if (handle->mUnk_04 == effect->mSerial) {
+            effect->mOffset.x = offset->x;
+            effect->mOffset.y = offset->y;
+            effect->mOffset.z = offset->z;
         }
-        effect = effect->mUnk_360;
+        effect = effect->mNextEffect;
     }
 }

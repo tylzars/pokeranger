@@ -498,7 +498,7 @@ public:
     void SetMapSpecialPaused(s32 b);
     void SetMapSunlightPaused(s32 b);
     MapYakumonoList *GetYakumonoList();
-    Unk020519ccH *GetEffectMgr();
+    EffectMgr *GetEffectMgr();
 
     /* 036c */ MapFgmList mFgmList;
     /* 0374 */ MapWeatherSet mWeather;
@@ -517,7 +517,7 @@ public:
     /* 1948 */ MapScreenShake mScreenShake;
     /* 19a0 */ MapYakumonoList mYakumonoList;
     /* 19a4 */ MapItemList mItemList;
-    /* 19b0 */ Unk020519ccH mEffectMgr;
+    /* 19b0 */ EffectMgr mEffectMgr;
     /* 19dc */ MapBg *mMapBg;
     /* 19e0 */ MapBg *mSecondMapBg;
     /* 19e4 */ MapSpawnMgr *mSpawnMgr;

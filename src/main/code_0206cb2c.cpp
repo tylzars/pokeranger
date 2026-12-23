@@ -17,34 +17,34 @@
 
 s32 AdvanceEffectEndCondition(EffectControl *effect, s32 animEnding) {
     BOOL isOver = FALSE;
-    switch (effect->mUnk_33a_3) {
+    switch (effect->mEndKind) {
         case EFFECT_END_LIFE:
-            if (effect->mUnk_2b8 != 0) {
-                effect->mUnk_2b8 = effect->mUnk_2b8 - 1;
-                if (effect->mUnk_2b8 == 0) {
+            if (effect->mLifeTimer != 0) {
+                effect->mLifeTimer = effect->mLifeTimer - 1;
+                if (effect->mLifeTimer == 0) {
                     isOver = TRUE;
                 }
             }
             break;
         case EFFECT_END_ANIM_LOOPS:
             if (animEnding != 0) {
-                if (effect->mUnk_2b8 != 0) {
-                    effect->mUnk_2b8 = effect->mUnk_2b8 - 1;
-                    if (effect->mUnk_2b8 == 0) {
+                if (effect->mLifeTimer != 0) {
+                    effect->mLifeTimer = effect->mLifeTimer - 1;
+                    if (effect->mLifeTimer == 0) {
                         isOver = TRUE;
                     }
                 }
             }
             break;
         case EFFECT_END_RESIZED:
-            if (effect->mUnk_33a_0 != 0) {
-                if (effect->mUnk_2f4_5 == 0) {
+            if (effect->mResizeKind != 0) {
+                if (effect->mResizeTimer == 0) {
                     isOver = TRUE;
                 }
             }
             break;
         case EFFECT_END_FADED:
-            if (effect->mUnk_2f0_0 == effect->mUnk_2f2_0) {
+            if (effect->mFadeAlpha == effect->mEndAlpha) {
                 isOver = TRUE;
             }
             break;
@@ -53,16 +53,16 @@ s32 AdvanceEffectEndCondition(EffectControl *effect, s32 animEnding) {
 }
 
 void AdvanceEffectSpin(EffectControl *effect) {
-    switch (effect->mUnk_33b_0) {
+    switch (effect->mSpinKind) {
         case 0:
             break;
         case EFFECT_SPIN_SUBTRACT:
-            effect->mUnk_2bc = effect->mUnk_2bc - effect->mUnk_2ee;
-            effect->mAngle = effect->mUnk_2bc;
+            effect->mSpinAngle = effect->mSpinAngle - effect->mSpinSpeed;
+            effect->mAngle = effect->mSpinAngle;
             break;
         case EFFECT_SPIN_ADD:
-            effect->mUnk_2bc = effect->mUnk_2bc + effect->mUnk_2ee;
-            effect->mAngle = effect->mUnk_2bc;
+            effect->mSpinAngle = effect->mSpinAngle + effect->mSpinSpeed;
+            effect->mAngle = effect->mSpinAngle;
             break;
         case 3:
             break;
@@ -70,40 +70,37 @@ void AdvanceEffectSpin(EffectControl *effect) {
 }
 
 void AdvanceEffectResize(EffectControl *effect) {
-    switch (effect->mUnk_33a_0) {
+    switch (effect->mResizeKind) {
         case 0:
             break;
         case EFFECT_RESIZE_BOTH:
-            if (effect->mUnk_2f4_5 != 0) {
-                effect->mUnk_2cc =
-                    effect->mUnk_2cc - FX_DivS32(effect->mUnk_2cc - effect->mUnk_2e4, effect->mUnk_2f4_5);
-                effect->mUnk_2d0 = effect->mUnk_2cc;
-                effect->mUnk_2f4_5--;
-                if (effect->mUnk_2f4_5 == 0) {
-                    effect->mUnk_2cc = effect->mUnk_2e4;
-                    effect->mUnk_2d0 = effect->mUnk_2e4;
+            if (effect->mResizeTimer != 0) {
+                effect->mSizeX = effect->mSizeX - FX_DivS32(effect->mSizeX - effect->mEndSize, effect->mResizeTimer);
+                effect->mSizeY = effect->mSizeX;
+                effect->mResizeTimer--;
+                if (effect->mResizeTimer == 0) {
+                    effect->mSizeX = effect->mEndSize;
+                    effect->mSizeY = effect->mEndSize;
                 }
                 RefreshEffectScale(effect);
             }
             break;
         case EFFECT_RESIZE_Y:
-            if (effect->mUnk_2f4_5 != 0) {
-                effect->mUnk_2d0 =
-                    effect->mUnk_2d0 - FX_DivS32(effect->mUnk_2d0 - effect->mUnk_2e4, effect->mUnk_2f4_5);
-                effect->mUnk_2f4_5--;
-                if (effect->mUnk_2f4_5 == 0) {
-                    effect->mUnk_2d0 = effect->mUnk_2e4;
+            if (effect->mResizeTimer != 0) {
+                effect->mSizeY = effect->mSizeY - FX_DivS32(effect->mSizeY - effect->mEndSize, effect->mResizeTimer);
+                effect->mResizeTimer--;
+                if (effect->mResizeTimer == 0) {
+                    effect->mSizeY = effect->mEndSize;
                 }
                 RefreshEffectScale(effect);
             }
             break;
         case EFFECT_RESIZE_X:
-            if (effect->mUnk_2f4_5 != 0) {
-                effect->mUnk_2cc =
-                    effect->mUnk_2cc - FX_DivS32(effect->mUnk_2cc - effect->mUnk_2e4, effect->mUnk_2f4_5);
-                effect->mUnk_2f4_5--;
-                if (effect->mUnk_2f4_5 == 0) {
-                    effect->mUnk_2cc = effect->mUnk_2e4;
+            if (effect->mResizeTimer != 0) {
+                effect->mSizeX = effect->mSizeX - FX_DivS32(effect->mSizeX - effect->mEndSize, effect->mResizeTimer);
+                effect->mResizeTimer--;
+                if (effect->mResizeTimer == 0) {
+                    effect->mSizeX = effect->mEndSize;
                 }
                 RefreshEffectScale(effect);
             }
@@ -112,44 +109,44 @@ void AdvanceEffectResize(EffectControl *effect) {
 }
 
 void AdvanceEffectAlpha(EffectControl *effect) {
-    if (effect->mUnk_2f0_5 != 0) {
-        effect->mUnk_2f0_5--;
-    } else if (effect->mUnk_2f2_5 != 0) {
-        effect->mUnk_2f0_0 =
-            (u8) (FX_DivS32((effect->mUnk_2f2_5 - 1) * (effect->mUnk_2f0_0 - effect->mUnk_2f2_0), effect->mUnk_2f2_5) +
-                  effect->mUnk_2f2_0);
-        effect->mUnk_2f2_5--;
-        if (effect->mUnk_2f2_5 == 0) {
-            effect->mUnk_2f0_0 = effect->mUnk_2f2_0;
+    if (effect->mFadeDelayTimer != 0) {
+        effect->mFadeDelayTimer--;
+    } else if (effect->mFadeTimer != 0) {
+        effect->mFadeAlpha =
+            (u8) (FX_DivS32((effect->mFadeTimer - 1) * (effect->mFadeAlpha - effect->mEndAlpha), effect->mFadeTimer) +
+                  effect->mEndAlpha);
+        effect->mFadeTimer--;
+        if (effect->mFadeTimer == 0) {
+            effect->mFadeAlpha = effect->mEndAlpha;
         }
-        if (effect->mUnk_302 != 0) {
-            if (effect->mUnk_2f0_0 <= 10) {
-                if (effect->mUnk_364->mHitAreas != NULL) {
-                    SetHitAreaEnabled(effect->mUnk_364->mHitAreas, effect->mUnk_304, 0);
+        if (effect->mTargetMask != 0) {
+            if (effect->mFadeAlpha <= 10) {
+                if (effect->mMgr->mHitAreas != NULL) {
+                    SetHitAreaEnabled(effect->mMgr->mHitAreas, effect->mHitAreaSerial, 0);
                 }
-            } else if (effect->mUnk_33b_3 == 0) {
-                if (effect->mUnk_364->mHitAreas != NULL) {
-                    SetHitAreaEnabled(effect->mUnk_364->mHitAreas, effect->mUnk_304, 1);
+            } else if (effect->mHitAreaDisabled == 0) {
+                if (effect->mMgr->mHitAreas != NULL) {
+                    SetHitAreaEnabled(effect->mMgr->mHitAreas, effect->mHitAreaSerial, 1);
                 }
             }
         }
     }
-    if (effect->mUnk_2f4_0 > effect->mUnk_2f0_0) {
-        SetEffectBaseAlpha(effect, effect->mUnk_2f0_0);
+    if (effect->mAlphaMax > effect->mFadeAlpha) {
+        SetEffectBaseAlpha(effect, effect->mFadeAlpha);
     } else {
-        SetEffectBaseAlpha(effect, effect->mUnk_2f4_0);
+        SetEffectBaseAlpha(effect, effect->mAlphaMax);
     }
 }
 
 void SpawnTrailEffect(EffectControl *effect) {
     Pokemon *owner;
-    if (effect->mUnk_2fc != 0) {
-        if (RandomBelow(effect->mUnk_364->mRandom, 6) == 0) {
+    if (effect->mTrailEffectId != 0) {
+        if (RandomBelow(effect->mMgr->mRandom, 6) == 0) {
             Vec3 pos = *effect->vfunc_08();
-            pos.x += RandomSigned(effect->mUnk_364->mRandom, 0x1000);
-            pos.z += RandomSigned(effect->mUnk_364->mRandom, 0x1000);
-            owner = (Pokemon *) (IsCharacterHandleValid(&effect->mUnk_34c) != 0 ? effect->mUnk_34c : 0);
-            SpawnEffect(effect->mUnk_364, effect->mUnk_2fc, owner, &pos, NULL, NULL, 0x14, 0, 0, 6);
+            pos.x += RandomSigned(effect->mMgr->mRandom, 0x1000);
+            pos.z += RandomSigned(effect->mMgr->mRandom, 0x1000);
+            owner = (Pokemon *) (IsCharacterHandleValid(&effect->mOwner) != 0 ? effect->mOwner : 0);
+            SpawnEffect(effect->mMgr, effect->mTrailEffectId, owner, &pos, NULL, NULL, 0x14, 0, 0, 6);
         }
     }
 }
@@ -160,15 +157,15 @@ void SpawnEffectAtObject(EffectControl *effect, u32 effectId, u16 targetMask) {
     Vec3 pos = *effect->vfunc_08();
     Vec3 direction;
     GetQuadrantDirection(&direction, effect->mAnimId);
-    owner = (Pokemon *) (IsCharacterHandleValid(&effect->mUnk_34c) != 0 ? effect->mUnk_34c : 0);
-    child = SpawnEffect(effect->mUnk_364, effectId, owner, &pos, &direction, NULL, 0xffff, targetMask, 0, 6);
+    owner = (Pokemon *) (IsCharacterHandleValid(&effect->mOwner) != 0 ? effect->mOwner : 0);
+    child = SpawnEffect(effect->mMgr, effectId, owner, &pos, &direction, NULL, 0xffff, targetMask, 0, 6);
     if (child != NULL) {
-        if (effect->mUnk_33b_4 == 1) {
-            child->mScaleX = effect->mUnk_2e8;
-            child->mScaleY = effect->mUnk_2ea;
-            child->mScaleZ = effect->mUnk_2ec;
+        if (effect->mEndEffectsScaled == 1) {
+            child->mScaleX = effect->mEffectScaleX;
+            child->mScaleY = effect->mEffectScaleY;
+            child->mScaleZ = effect->mEffectScaleZ;
         }
-        if (effect->mUnk_33b_6 == 1) {
+        if (effect->mCullDisabled == 1) {
             child->mCullDisabled = TRUE;
         }
     }
@@ -176,20 +173,20 @@ void SpawnEffectAtObject(EffectControl *effect, u32 effectId, u16 targetMask) {
 
 void FinishEffect(EffectControl *effect) {
     StopActiveEffect(effect);
-    if (effect->mUnk_330 != 0xffff) {
-        QueueEffectSound(gEffectSoundQueue, effect->mUnk_330);
+    if (effect->mEndSoundId != 0xffff) {
+        QueueEffectSound(gEffectSoundQueue, effect->mEndSoundId);
     }
-    if (effect->mUnk_2fe != 0) {
-        SpawnEffectAtObject(effect, effect->mUnk_2fe, 0);
+    if (effect->mEndEffectId != 0) {
+        SpawnEffectAtObject(effect, effect->mEndEffectId, 0);
     }
-    if (effect->mUnk_300 != 0) {
-        SpawnEffectAtObject(effect, effect->mUnk_300, effect->mUnk_302);
+    if (effect->mEndHitEffectId != 0) {
+        SpawnEffectAtObject(effect, effect->mEndHitEffectId, effect->mTargetMask);
     }
 }
 
 void ShiftEffectHitArea(EffectControl *effect) {
     HitAreaView *area;
-    if (effect->mUnk_302 != 0 && effect->mUnk_33a_6 != 0) {
+    if (effect->mTargetMask != 0 && effect->mHitAreaFollowsAnim != 0) {
         area = GetEffectHitArea(effect);
         if (area != NULL) {
             Vec3 pos = area->mPos;
@@ -206,11 +203,11 @@ void AdvanceEffectAnimAndEnd(EffectControl *effect) {
     BOOL isOver;
     effect->vfunc_08();
     isOver = FALSE;
-    if (effect->mUnk_358 != NULL) {
-        effect->mUnk_332 =
-            effect->mUnk_358->mColor[0] | (effect->mUnk_358->mColor[1] << 5) | (effect->mUnk_358->mColor[2] << 10);
-        if (AdvanceEffectColorAnim(effect->mUnk_358) == 0) {
-            effect->mUnk_358 = NULL;
+    if (effect->mColorAnim != NULL) {
+        effect->mTintColor = effect->mColorAnim->mColor[0] | (effect->mColorAnim->mColor[1] << 5) |
+                             (effect->mColorAnim->mColor[2] << 10);
+        if (AdvanceEffectColorAnim(effect->mColorAnim) == 0) {
+            effect->mColorAnim = NULL;
         }
     }
     s32 animEnding = IsAnimEnding(&effect->mAnim, effect->mData);
@@ -221,12 +218,12 @@ void AdvanceEffectAnimAndEnd(EffectControl *effect) {
     }
     if (AdvanceEffectEndCondition(effect, animEnding) != 0) {
         isOver = TRUE;
-    } else if (effect->mUnk_339_3 != 0) {
+    } else if (effect->mFinishRequested != 0) {
         isOver = TRUE;
-    } else if (effect->mUnk_33b_5 == 1) {
-        effect->mUnk_330 = 0xffff;
-        effect->mUnk_2fe = 0;
-        effect->mUnk_300 = 0;
+    } else if (effect->mCullPending == 1) {
+        effect->mEndSoundId = 0xffff;
+        effect->mEndEffectId = 0;
+        effect->mEndHitEffectId = 0;
         isOver = TRUE;
     }
     if (isOver == FALSE) {
@@ -245,13 +242,13 @@ s32 IsEffectInViewOrCull(EffectControl *effect) {
     if (gMapMgr == NULL) {
         return TRUE;
     }
-    if (effect->mUnk_33b_6 != 0) {
+    if (effect->mCullDisabled != 0) {
         return TRUE;
     }
     Map *view = gMapMgr->mViewMap;
     if (IsPointInMapView(view, effect->vfunc_08()) != 0) {
         return TRUE;
     }
-    effect->mUnk_33b_5 = TRUE;
+    effect->mCullPending = TRUE;
     return FALSE;
 }

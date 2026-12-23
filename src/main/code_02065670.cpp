@@ -5,7 +5,7 @@
 
 u16 GetHitEffectAliveFrames(Unk020655e0 *area) {
     if (area->mUnk_34 != NULL) {
-        return area->mUnk_34->mUnk_334;
+        return area->mUnk_34->mAliveFrames;
     }
     return 0;
 }

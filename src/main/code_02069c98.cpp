@@ -61,18 +61,18 @@ void AdvanceEffectEmitters(void *mgrPtr) {
                 polygon->mUnk_44 = emitter->mPos.z;
             }
         } else {
-            if (emitter->mUnk_3b != 0) {
-                emitter->mUnk_3b--;
+            if (emitter->mIntervalTimer != 0) {
+                emitter->mIntervalTimer--;
             } else {
                 EmitEffects(mgr, emitter);
-                emitter->mUnk_3b = emitter->mUnk_3c;
-                if (emitter->mUnk_3b == 0) {
+                emitter->mIntervalTimer = emitter->mInterval;
+                if (emitter->mIntervalTimer == 0) {
                     emitter->mEffectId = z3;
                 }
             }
-            if (emitter->mUnk_28 != 0) {
-                emitter->mUnk_28--;
-                if (emitter->mUnk_28 == 0) {
+            if (emitter->mDurationTimer != 0) {
+                emitter->mDurationTimer--;
+                if (emitter->mDurationTimer == 0) {
                     emitter->mEffectId = z4;
                 }
             }
@@ -92,9 +92,9 @@ void EmitEffectFan(Unk0206a944 *manager, EffectEmitter *emitter, s32 angle) {
     RotateVecY(&velocity, angle);
     effect = SpawnEmitterEffect(manager, emitter);
     if (effect != NULL) {
-        effect->mUnk_2c0.x = velocity.x;
-        effect->mUnk_2c0.y = velocity.y;
-        effect->mUnk_2c0.z = velocity.z;
+        effect->mVelocity.x = velocity.x;
+        effect->mVelocity.y = velocity.y;
+        effect->mVelocity.z = velocity.z;
     }
     velocity.x = emitter->mVelocity.x;
     velocity.y = emitter->mVelocity.y;
@@ -102,20 +102,20 @@ void EmitEffectFan(Unk0206a944 *manager, EffectEmitter *emitter, s32 angle) {
     RotateVecY(&velocity, -angle);
     effect = SpawnEmitterEffect(manager, emitter);
     if (effect != NULL) {
-        effect->mUnk_2c0.x = velocity.x;
-        effect->mUnk_2c0.y = velocity.y;
-        effect->mUnk_2c0.z = velocity.z;
+        effect->mVelocity.x = velocity.x;
+        effect->mVelocity.y = velocity.y;
+        effect->mVelocity.z = velocity.z;
     }
 }
 
 void EmitEffectRing(Unk0206a944 *manager, EffectEmitter *emitter) {
-    s32 angleStep = FX_DivS32(0x6488, emitter->mUnk_2c);
+    s32 angleStep = FX_DivS32(0x6488, emitter->mEmitCount);
     s32 angle = 0;
     s32 i = angle;
     Vec3 velocity;
     EffectControl *effect;
 
-    for (; i < emitter->mUnk_2c; i++) {
+    for (; i < emitter->mEmitCount; i++) {
         velocity.x = emitter->mVelocity.x;
         velocity.y = emitter->mVelocity.y;
         velocity.z = emitter->mVelocity.z;
@@ -126,9 +126,9 @@ void EmitEffectRing(Unk0206a944 *manager, EffectEmitter *emitter) {
             if (velocity.x != 0 || velocity.z != 0) {
                 SetEffectAnimByHeading(effect, FX_Atan2(-velocity.x, -velocity.z));
             }
-            effect->mUnk_2c0.x = velocity.x;
-            effect->mUnk_2c0.y = velocity.y;
-            effect->mUnk_2c0.z = velocity.z;
+            effect->mVelocity.x = velocity.x;
+            effect->mVelocity.y = velocity.y;
+            effect->mVelocity.z = velocity.z;
         }
     }
 }
@@ -138,16 +138,16 @@ void EmitEffectsAllAround(Unk0206a944 *manager, EffectEmitter *emitter) {
     Vec3 velocity;
     EffectControl *effect;
 
-    for (i = 0; i < emitter->mUnk_2c; i++) {
+    for (i = 0; i < emitter->mEmitCount; i++) {
         velocity.x = emitter->mVelocity.x;
         velocity.y = emitter->mVelocity.y;
         velocity.z = emitter->mVelocity.z;
         RotateVecY(&velocity, RandomSigned(manager->mRandom, 0x6488));
         effect = SpawnEmitterEffect(manager, emitter);
         if (effect != NULL) {
-            effect->mUnk_2c0.x = velocity.x;
-            effect->mUnk_2c0.y = velocity.y;
-            effect->mUnk_2c0.z = velocity.z;
+            effect->mVelocity.x = velocity.x;
+            effect->mVelocity.y = velocity.y;
+            effect->mVelocity.z = velocity.z;
         }
     }
 }
@@ -159,16 +159,16 @@ void EmitEffectsUpward(Unk0206a944 *manager, EffectEmitter *emitter) {
     Vec3 velocity;
     EffectControl *effect;
 
-    for (; i < emitter->mUnk_2c; i++) {
+    for (; i < emitter->mEmitCount; i++) {
         velocity.x = zero;
         velocity.y = speed;
         velocity.z = zero;
         RotateVecZ(&velocity, RandomSigned(manager->mRandom, 0x2ca));
         effect = SpawnEmitterEffect(manager, emitter);
         if (effect != NULL) {
-            effect->mUnk_2c0.x = velocity.x;
-            effect->mUnk_2c0.y = velocity.y;
-            effect->mUnk_2c0.z = velocity.z;
+            effect->mVelocity.x = velocity.x;
+            effect->mVelocity.y = velocity.y;
+            effect->mVelocity.z = velocity.z;
         }
     }
 }
@@ -178,16 +178,16 @@ void EmitEffectsJittered(Unk0206a944 *manager, EffectEmitter *emitter) {
     Vec3 velocity;
     EffectControl *effect;
 
-    for (i = 0; i < emitter->mUnk_2c; i++) {
+    for (i = 0; i < emitter->mEmitCount; i++) {
         velocity.x = emitter->mVelocity.x;
         velocity.y = emitter->mVelocity.y;
         velocity.z = emitter->mVelocity.z;
         RotateVecY(&velocity, RandomSigned(manager->mRandom, 0x2ca));
         effect = SpawnEmitterEffect(manager, emitter);
         if (effect != NULL) {
-            effect->mUnk_2c0.x = velocity.x;
-            effect->mUnk_2c0.y = velocity.y;
-            effect->mUnk_2c0.z = velocity.z;
+            effect->mVelocity.x = velocity.x;
+            effect->mVelocity.y = velocity.y;
+            effect->mVelocity.z = velocity.z;
         }
     }
 }
@@ -215,9 +215,9 @@ void EmitFallingEffects(Unk0206a944 *manager, EffectEmitter *emitter) {
         position.y += 0x18000;
         if (effect != NULL) {
             SetBillboardPosition(effect, &position);
-            effect->mUnk_2c0.x = zero;
-            effect->mUnk_2c0.y = velocityY;
-            effect->mUnk_2c0.z = zero;
+            effect->mVelocity.x = zero;
+            effect->mVelocity.y = velocityY;
+            effect->mVelocity.z = zero;
         }
     }
 }

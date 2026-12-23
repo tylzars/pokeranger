@@ -5,5 +5,5 @@
 
 void MarkEffectFinished(EffectControl *effect) {
     effect->mDrawFlags |= 1;
-    effect->mUnk_339_0 = EFFECT_STATE_ENDED;
+    effect->mState = EFFECT_STATE_ENDED;
 }

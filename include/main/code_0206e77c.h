@@ -29,10 +29,10 @@ struct Unk0206e77c {
 class HitAreaPool;
 struct Unk02048accH;
 
-class Unk020519ccH {
+class EffectMgr {
 public:
-    Unk020519ccH(s32 a, s32 b, s32 c, HitAreaPool *d);
-    ~Unk020519ccH();
+    EffectMgr(s32 a, s32 b, s32 c, HitAreaPool *d);
+    ~EffectMgr();
 
     /* 0000 */ HitAreaPool *mHitAreas;
     /* 0004 */ Unk0206e77c *mEmitters;

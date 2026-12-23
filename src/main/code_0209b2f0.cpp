@@ -1425,7 +1425,7 @@ s32 ScriptThread::ScriptSetCharacterEffect(s32) {
     if (character != NULL) {
         Map *map = character->mMap;
         if (map != NULL) {
-            Unk020519ccH *effects = &map->mEffectMgr;
+            EffectMgr *effects = &map->mEffectMgr;
             if (effectNumber != 0) {
                 if (pointId != -1) {
                     Vec3 point = GetMapPointPosition(gScriptMgr, pointId);

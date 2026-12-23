@@ -13,7 +13,7 @@
 
 void SetEffectHitCallback(EffectControl *effect, void (*callback)(Unk02024a4c *, Unk020655e0 *)) {
     HitAreaView *area;
-    if (effect->mUnk_302 == 0) {
+    if (effect->mTargetMask == 0) {
         return;
     }
     area = GetEffectHitArea(effect);
@@ -23,18 +23,18 @@ void SetEffectHitCallback(EffectControl *effect, void (*callback)(Unk02024a4c *,
 }
 
 void ClearEffectSteering(EffectControl *effect) {
-    effect->mUnk_339_6 = EFFECT_STEER_NONE;
-    effect->mUnk_324 = 0;
+    effect->mSteerMode = EFFECT_STEER_NONE;
+    effect->mTurnPerFrame = 0;
 }
 
 void SetEffectSteerDirection(EffectControl *effect, Vec3 *direction, s32 turns) {
-    effect->mUnk_339_6 = EFFECT_STEER_DIRECTION;
-    effect->mUnk_318.x = direction->x;
-    effect->mUnk_318.y = direction->y;
-    effect->mUnk_318.z = direction->z;
-    effect->mUnk_318.y = 0;
-    VEC_Normalize(&effect->mUnk_318, &effect->mUnk_318);
-    effect->mUnk_324 = MUL_FIXED12_ROUNDED(turns, 0x6488);
+    effect->mSteerMode = EFFECT_STEER_DIRECTION;
+    effect->mSteerDirection.x = direction->x;
+    effect->mSteerDirection.y = direction->y;
+    effect->mSteerDirection.z = direction->z;
+    effect->mSteerDirection.y = 0;
+    VEC_Normalize(&effect->mSteerDirection, &effect->mSteerDirection);
+    effect->mTurnPerFrame = MUL_FIXED12_ROUNDED(turns, 0x6488);
 }
 
 static inline s32 MulByInverseLength(s32 dot, s32 inverse) {
@@ -46,22 +46,22 @@ void AdvanceEffectSteering(EffectControl *effect) {
     s32 crossOrDist;
     s32 dot;
     s32 turnOrRatio;
-    switch (effect->mUnk_339_6) {
+    switch (effect->mSteerMode) {
         case EFFECT_STEER_NONE:
             break;
         case EFFECT_STEER_DIRECTION:
-            if (effect->mUnk_2c0.x == 0 && effect->mUnk_2c0.z == 0) {
+            if (effect->mVelocity.x == 0 && effect->mVelocity.z == 0) {
                 return;
             }
-            if (effect->mUnk_324 == 0) {
+            if (effect->mTurnPerFrame == 0) {
                 return;
             }
-            invLenOrRate = ComputeInverseSqrt(MUL_FIXED12_ROUNDED(effect->mUnk_2c0.x, effect->mUnk_2c0.x) +
-                                              MUL_FIXED12_ROUNDED(effect->mUnk_2c0.z, effect->mUnk_2c0.z));
-            crossOrDist = MUL_FIXED12_ROUNDED(effect->mUnk_318.x, effect->mUnk_2c0.z) -
-                          MUL_FIXED12_ROUNDED(effect->mUnk_318.z, effect->mUnk_2c0.x);
-            dot = MUL_FIXED12_ROUNDED(effect->mUnk_318.x, effect->mUnk_2c0.x) +
-                  MUL_FIXED12_ROUNDED(effect->mUnk_318.z, effect->mUnk_2c0.z);
+            invLenOrRate = ComputeInverseSqrt(MUL_FIXED12_ROUNDED(effect->mVelocity.x, effect->mVelocity.x) +
+                                              MUL_FIXED12_ROUNDED(effect->mVelocity.z, effect->mVelocity.z));
+            crossOrDist = MUL_FIXED12_ROUNDED(effect->mSteerDirection.x, effect->mVelocity.z) -
+                          MUL_FIXED12_ROUNDED(effect->mSteerDirection.z, effect->mVelocity.x);
+            dot = MUL_FIXED12_ROUNDED(effect->mSteerDirection.x, effect->mVelocity.x) +
+                  MUL_FIXED12_ROUNDED(effect->mSteerDirection.z, effect->mVelocity.z);
             dot = MulByInverseLength(dot, invLenOrRate);
             turnOrRatio = 0;
             if (dot >= 0) {
@@ -75,43 +75,43 @@ void AdvanceEffectSteering(EffectControl *effect) {
                     turnOrRatio = 0x3244 - LookupArcCos(-dot >> 2);
                 }
             }
-            if (turnOrRatio > effect->mUnk_324) {
-                turnOrRatio = effect->mUnk_324;
+            if (turnOrRatio > effect->mTurnPerFrame) {
+                turnOrRatio = effect->mTurnPerFrame;
             } else {
-                effect->mUnk_324 = 0;
+                effect->mTurnPerFrame = 0;
             }
             if (crossOrDist < 0) {
-                RotateVecY(&effect->mUnk_2c0, -turnOrRatio);
+                RotateVecY(&effect->mVelocity, -turnOrRatio);
             } else {
-                RotateVecY(&effect->mUnk_2c0, turnOrRatio);
+                RotateVecY(&effect->mVelocity, turnOrRatio);
             }
             break;
         case EFFECT_STEER_POINT:
-            if (effect->mUnk_2c0.x == 0 && effect->mUnk_2c0.z == 0) {
+            if (effect->mVelocity.x == 0 && effect->mVelocity.z == 0) {
                 return;
             }
-            if (effect->mUnk_324 == 0) {
+            if (effect->mTurnPerFrame == 0) {
                 return;
             }
             {
                 Vec3 pos = *effect->vfunc_08();
-                pos.x = effect->mUnk_318.x - pos.x;
-                pos.z = effect->mUnk_318.z - pos.z;
+                pos.x = effect->mSteerDirection.x - pos.x;
+                pos.z = effect->mSteerDirection.z - pos.z;
                 crossOrDist = FX_Sqrt(MUL_FIXED12_ROUNDED(pos.x, pos.x) + MUL_FIXED12_ROUNDED(pos.z, pos.z));
-                invLenOrRate = effect->mUnk_324;
+                invLenOrRate = effect->mTurnPerFrame;
                 if (crossOrDist < invLenOrRate) {
-                    pos.x = effect->mUnk_318.x;
-                    pos.z = effect->mUnk_318.z;
+                    pos.x = effect->mSteerDirection.x;
+                    pos.z = effect->mSteerDirection.z;
                     SetBillboardPosition(effect, &pos);
-                    effect->mUnk_2c0.z = 0;
-                    effect->mUnk_2c0.x = effect->mUnk_2c0.z;
-                    effect->mUnk_324 = 0;
+                    effect->mVelocity.z = 0;
+                    effect->mVelocity.x = effect->mVelocity.z;
+                    effect->mTurnPerFrame = 0;
                 } else {
                     turnOrRatio = DivideFixed(pos.x, crossOrDist);
-                    effect->mUnk_2c0.x = MUL_FIXED12_ROUNDED(turnOrRatio, invLenOrRate);
-                    invLenOrRate = effect->mUnk_324;
+                    effect->mVelocity.x = MUL_FIXED12_ROUNDED(turnOrRatio, invLenOrRate);
+                    invLenOrRate = effect->mTurnPerFrame;
                     turnOrRatio = DivideFixed(pos.z, crossOrDist);
-                    effect->mUnk_2c0.z = MUL_FIXED12_ROUNDED(turnOrRatio, invLenOrRate);
+                    effect->mVelocity.z = MUL_FIXED12_ROUNDED(turnOrRatio, invLenOrRate);
                 }
             }
             break;

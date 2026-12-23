@@ -3,12 +3,12 @@
 
 #pragma thumb off
 
-void SetEffectPosBySerial(Unk020519ccH *manager, Unk0206a318C *handle, Vec3 *pos) {
+void SetEffectPosBySerial(EffectMgr *manager, Unk0206a318C *handle, Vec3 *pos) {
     EffectControl *effect = manager->mActiveList;
     while (effect != NULL) {
-        if (handle->mUnk_04 == effect->mUnk_354) {
+        if (handle->mUnk_04 == effect->mSerial) {
             SetBillboardPosition(effect, pos);
         }
-        effect = effect->mUnk_360;
+        effect = effect->mNextEffect;
     }
 }

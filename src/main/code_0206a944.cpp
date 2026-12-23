@@ -43,117 +43,117 @@ EffectControl *SpawnEmitterEffect(Unk0206a944 *manager, EffectEmitter *emitter) 
             ResetBillboardAnim(effect);
             effect->mDrawFlags &= ~1;
             SetBillboardPosition(effect, &emitter->mPos);
-            effect->mUnk_332 = 0x7fff;
+            effect->mTintColor = 0x7fff;
             effect->mAngle = 0;
-            effect->mUnk_2b6 = emitter->mEffectId;
+            effect->mEffectId = emitter->mEffectId;
             life = emitter->mLifeFrameCount;
             if (life != 0xffff) {
-                effect->mUnk_2b8 = life;
-                effect->mUnk_2ba = life >> 1;
+                effect->mLifeTimer = life;
+                effect->mHalfLifeFrameCount = life >> 1;
             } else {
                 life = row->mLifeFrameCount;
-                effect->mUnk_2b8 = life;
-                effect->mUnk_2ba = life >> 1;
+                effect->mLifeTimer = life;
+                effect->mHalfLifeFrameCount = life >> 1;
             }
-            effect->mUnk_2bc = 0;
-            effect->mUnk_2ee = row->mSpinSpeed;
-            effect->mUnk_2c0.x = emitter->mVelocity.x;
-            effect->mUnk_2c0.y = emitter->mVelocity.y;
-            effect->mUnk_2c0.z = emitter->mVelocity.z;
-            effect->mUnk_2d8.x = emitter->mOffset.x;
-            effect->mUnk_2d8.y = emitter->mOffset.y;
-            effect->mUnk_2d8.z = emitter->mOffset.z;
-            effect->mUnk_30c = GetDivideQuotient();
+            effect->mSpinAngle = 0;
+            effect->mSpinSpeed = row->mSpinSpeed;
+            effect->mVelocity.x = emitter->mVelocity.x;
+            effect->mVelocity.y = emitter->mVelocity.y;
+            effect->mVelocity.z = emitter->mVelocity.z;
+            effect->mOffset.x = emitter->mOffset.x;
+            effect->mOffset.y = emitter->mOffset.y;
+            effect->mOffset.z = emitter->mOffset.z;
+            effect->mHitExtentScale = GetDivideQuotient();
             StartDivide(row->mHitHoleExtentPercent << 12, 100);
-            effect->mUnk_2f0_0 = row->mStartAlpha;
-            effect->mUnk_2f2_0 = row->mEndAlpha;
-            effect->mUnk_2f0_5 = row->mFadeDelayFrameCount;
-            effect->mUnk_2f2_5 = row->mFadeFrameCount;
-            effect->mUnk_2f4_0 = emitter->mAlphaMax;
-            if (effect->mUnk_2f0_0 > effect->mUnk_2f4_0) {
-                SetEffectBaseAlpha(effect, effect->mUnk_2f4_0);
+            effect->mFadeAlpha = row->mStartAlpha;
+            effect->mEndAlpha = row->mEndAlpha;
+            effect->mFadeDelayTimer = row->mFadeDelayFrameCount;
+            effect->mFadeTimer = row->mFadeFrameCount;
+            effect->mAlphaMax = emitter->mAlphaMax;
+            if (effect->mFadeAlpha > effect->mAlphaMax) {
+                SetEffectBaseAlpha(effect, effect->mAlphaMax);
             } else {
-                SetEffectBaseAlpha(effect, effect->mUnk_2f0_0);
+                SetEffectBaseAlpha(effect, effect->mFadeAlpha);
             }
             effect->mAnimId = 0;
             SetAnim(&effect->mAnim, effect->mData, effect->mAnimId);
-            effect->mUnk_310 = GetDivideQuotient();
+            effect->mHitHoleExtentScale = GetDivideQuotient();
             StartDivide(row->mStartSizePercent << 16, 100);
-            effect->mUnk_2f6_4 = row->mColorAnimId;
-            effect->mStopAnimAtEnd = row->mUnk_0c_31;
-            if (effect->mUnk_2f6_4 == 0) {
-                effect->mUnk_358 = NULL;
+            effect->mColorAnimId = row->mColorAnimId;
+            effect->mStopAnimAtEnd = row->mStopAnimAtEnd;
+            if (effect->mColorAnimId == 0) {
+                effect->mColorAnim = NULL;
             } else {
-                effect->mUnk_358 = StartEffectColorAnim(gEffectColorAnimPool, row->mColorAnimId - 1);
+                effect->mColorAnim = StartEffectColorAnim(gEffectColorAnimPool, row->mColorAnimId - 1);
             }
             effect->mEmitCount = request->mEmitCount;
             effect->mHitKindBits = request->mHitTypeBits;
-            effect->mUnk_2fc = request->mTrailEffectId;
-            effect->mUnk_2fe = request->mEndEffectId;
-            effect->mUnk_300 = request->mEndHitEffectId;
-            effect->mUnk_314 = GetDivideQuotient();
+            effect->mTrailEffectId = request->mTrailEffectId;
+            effect->mEndEffectId = request->mEndEffectId;
+            effect->mEndHitEffectId = request->mEndHitEffectId;
+            effect->mStartSize = GetDivideQuotient();
             StartDivide(row->mEndSizePercent << 16, 100);
-            effect->mUnk_2f4_5 = row->mResizeFrameCount;
-            effect->mUnk_2e8 = emitter->mScaleX;
-            effect->mUnk_2ea = emitter->mScaleY;
-            effect->mUnk_2ec = emitter->mScaleZ;
-            effect->mUnk_2d4 = effect->mUnk_314;
-            effect->mUnk_2d0 = effect->mUnk_2d4;
-            effect->mUnk_2cc = effect->mUnk_2d0;
+            effect->mResizeTimer = row->mResizeFrameCount;
+            effect->mEffectScaleX = emitter->mScaleX;
+            effect->mEffectScaleY = emitter->mScaleY;
+            effect->mEffectScaleZ = emitter->mScaleZ;
+            effect->mSizeZ = effect->mStartSize;
+            effect->mSizeY = effect->mSizeZ;
+            effect->mSizeX = effect->mSizeY;
             RefreshEffectScale(effect);
             ClearEffectSteering(effect);
-            effect->mUnk_328 = emitter->mPlayRate;
+            effect->mPlayRate = emitter->mPlayRate;
             effect->mPlayRateSum = 0;
-            effect->mUnk_32c = emitter->mPlayingSoundId;
+            effect->mPlayingSoundSerial = emitter->mPlayingSoundId;
             emitter->mPlayingSoundId = 0;
-            effect->mUnk_330 = emitter->mEndSoundId;
+            effect->mEndSoundId = emitter->mEndSoundId;
             emitter->mEndSoundId = 0xffff;
-            effect->mUnk_334 = 0;
-            effect->mUnk_336 = row->mDepthLayer;
+            effect->mAliveFrames = 0;
+            effect->mDepthLayer = row->mDepthLayer;
             effect->mUnk_337_0 = request->mUnk_00_11;
-            effect->mUnk_337_4 = request->mMoveKind;
+            effect->mMoveKind = request->mMoveKind;
             effect->mEmitPattern = request->mEmitPattern;
-            effect->mUnk_308 = request->mHitOffsetX << 9;
-            effect->mUnk_30a = -(request->mHitOffsetZ << 9);
-            effect->mUnk_339_0 = EFFECT_STATE_ACTIVE;
-            effect->mUnk_339_3 = 0;
-            effect->mUnk_33a_0 = row->mResizeKind;
-            effect->mUnk_2e4 = GetDivideQuotient();
+            effect->mHitOffsetX = request->mHitOffsetX << 9;
+            effect->mHitOffsetZ = -(request->mHitOffsetZ << 9);
+            effect->mState = EFFECT_STATE_ACTIVE;
+            effect->mFinishRequested = 0;
+            effect->mResizeKind = row->mResizeKind;
+            effect->mEndSize = GetDivideQuotient();
             endKind = emitter->mEndKind;
             if (endKind != 6) {
-                effect->mUnk_33a_3 = (u8) endKind;
+                effect->mEndKind = (u8) endKind;
             } else {
                 endKind = row->mEndKind;
-                effect->mUnk_33a_3 = (u8) endKind;
+                effect->mEndKind = (u8) endKind;
             }
-            effect->mUnk_33b_0 = row->mSpinKind;
+            effect->mSpinKind = row->mSpinKind;
             effect->mVariant = row->mBeamWidthKind;
             if ((row->mOptionBits & 1) != 0) {
-                effect->mUnk_33a_7 = TRUE;
+                effect->mUseShadow = TRUE;
             } else {
-                effect->mUnk_33a_7 = FALSE;
+                effect->mUseShadow = FALSE;
             }
             if ((row->mOptionBits & 2) != 0) {
-                effect->mUnk_33a_6 = TRUE;
+                effect->mHitAreaFollowsAnim = TRUE;
             } else {
-                effect->mUnk_33a_6 = FALSE;
+                effect->mHitAreaFollowsAnim = FALSE;
             }
             if ((row->mOptionBits & 8) != 0) {
-                effect->mUnk_33b_7 = TRUE;
+                effect->mUseAnimOffset = TRUE;
             } else {
-                effect->mUnk_33b_7 = FALSE;
+                effect->mUseAnimOffset = FALSE;
             }
             if ((row->mOptionBits & 4) != 0) {
-                effect->mUnk_33b_4 = TRUE;
+                effect->mEndEffectsScaled = TRUE;
             } else {
-                effect->mUnk_33b_4 = FALSE;
+                effect->mEndEffectsScaled = FALSE;
             }
-            effect->mUnk_33b_3 = emitter->mHitAreaDisabled;
-            effect->mUnk_33b_5 = FALSE;
+            effect->mHitAreaDisabled = emitter->mHitAreaDisabled;
+            effect->mCullPending = FALSE;
             if (emitter->mCullDisabled != 0 || row->mCullDisabled != 0) {
-                effect->mUnk_33b_6 = TRUE;
+                effect->mCullDisabled = TRUE;
             } else {
-                effect->mUnk_33b_6 = FALSE;
+                effect->mCullDisabled = FALSE;
             }
             effect->mHitBonus = emitter->mHitBonus;
             effect->mUseSoundQueue = emitter->mUseSoundQueue;
@@ -161,14 +161,14 @@ EffectControl *SpawnEmitterEffect(Unk0206a944 *manager, EffectEmitter *emitter) 
             RemoveEffectFromList(effect, &manager->mFreeList);
             AddEffectToList(effect, &manager->mActiveList);
             manager->mFreeCount--;
-            effect->mUnk_364 = manager;
+            effect->mMgr = manager;
             CharacterHandle ownerRef = emitter->mOwner;
-            effect->mUnk_34c = (s32) ownerRef.mCharacter;
-            effect->mUnk_350 = ownerRef.mSerial;
+            effect->mOwner = (s32) ownerRef.mCharacter;
+            effect->mOwnerSerial = ownerRef.mSerial;
             if (emitter != NULL) {
-                effect->mUnk_354 = emitter->mSerial;
+                effect->mSerial = emitter->mSerial;
             } else {
-                effect->mUnk_354 = 0;
+                effect->mSerial = 0;
             }
             InitEffectMotion(effect);
             AddEffectHitArea(manager, emitter, effect);

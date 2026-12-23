@@ -3,13 +3,13 @@
 
 #pragma thumb off
 
-u16 GetEffectLifeBySerial(Unk020519ccH *manager, Unk0206a318C *handle) {
+u16 GetEffectLifeBySerial(EffectMgr *manager, Unk0206a318C *handle) {
     EffectControl *effect = manager->mActiveList;
     while (effect != NULL) {
-        if (handle->mUnk_04 == effect->mUnk_354) {
-            return effect->mUnk_2b8;
+        if (handle->mUnk_04 == effect->mSerial) {
+            return effect->mLifeTimer;
         }
-        effect = effect->mUnk_360;
+        effect = effect->mNextEffect;
     }
     return 0xffff;
 }

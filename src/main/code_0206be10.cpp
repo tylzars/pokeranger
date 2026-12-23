@@ -6,12 +6,12 @@
 
 #pragma thumb off
 
-void StopAllEffectsByOwner(Unk020519ccH *manager, s32 owner) {
+void StopAllEffectsByOwner(EffectMgr *manager, s32 owner) {
     EffectControl *effect;
-    for (effect = manager->mActiveList; effect != NULL; effect = effect->mUnk_360) {
+    for (effect = manager->mActiveList; effect != NULL; effect = effect->mNextEffect) {
         s32 ownerRef;
-        if (IsCharacterHandleValid(&effect->mUnk_34c) != 0) {
-            ownerRef = effect->mUnk_34c;
+        if (IsCharacterHandleValid(&effect->mOwner) != 0) {
+            ownerRef = effect->mOwner;
         } else {
             ownerRef = 0;
         }

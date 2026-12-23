@@ -5,7 +5,7 @@
 
 u16 GetHitEffectId(Unk020655e0 *area) {
     if (area->mUnk_34 != NULL) {
-        return area->mUnk_34->mUnk_2b6;
+        return area->mUnk_34->mEffectId;
     }
     return 0;
 }

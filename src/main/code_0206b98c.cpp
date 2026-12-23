@@ -8,20 +8,20 @@
 
 #pragma thumb off
 
-void RequestEffectFinishByIdOwner(Unk020519ccH *manager, s32 effectId, s32 owner) {
+void RequestEffectFinishByIdOwner(EffectMgr *manager, s32 effectId, s32 owner) {
     EffectControl *effect = manager->mActiveList;
     while (effect != NULL) {
-        if (effect->mUnk_339_0 != EFFECT_STATE_FREE && effect->mUnk_2b6 == effectId) {
-            s32 ownerRef = IsCharacterHandleValid(&effect->mUnk_34c) != 0 ? effect->mUnk_34c : 0;
+        if (effect->mState != EFFECT_STATE_FREE && effect->mEffectId == effectId) {
+            s32 ownerRef = IsCharacterHandleValid(&effect->mOwner) != 0 ? effect->mOwner : 0;
             if (ownerRef == owner) {
-                effect->mUnk_339_3 = EFFECT_FINISH_REQUESTED;
+                effect->mFinishRequested = EFFECT_FINISH_REQUESTED;
             }
         }
-        effect = effect->mUnk_360;
+        effect = effect->mNextEffect;
     }
 }
 
-void SetEffectAlphaMaxByIdOwner(Unk020519ccH *manager, s32 effectId, Pokemon *owner, s32 alpha) {
+void SetEffectAlphaMaxByIdOwner(EffectMgr *manager, s32 effectId, Pokemon *owner, s32 alpha) {
     EffectControl *effect;
     s32 *ownerWord;
     u32 i;
@@ -38,21 +38,21 @@ void SetEffectAlphaMaxByIdOwner(Unk020519ccH *manager, s32 effectId, Pokemon *ow
             }
         }
     }
-    for (effect = manager->mActiveList; effect != NULL; effect = effect->mUnk_360) {
-        if (effect->mUnk_339_0 != EFFECT_STATE_FREE && effect->mUnk_2b6 == effectId) {
-            ownerRef = IsCharacterHandleValid(&effect->mUnk_34c) != 0 ? effect->mUnk_34c : 0;
+    for (effect = manager->mActiveList; effect != NULL; effect = effect->mNextEffect) {
+        if (effect->mState != EFFECT_STATE_FREE && effect->mEffectId == effectId) {
+            ownerRef = IsCharacterHandleValid(&effect->mOwner) != 0 ? effect->mOwner : 0;
             if (ownerRef == (s32) owner) {
-                effect->mUnk_2f4_0 = (u8) alpha;
+                effect->mAlphaMax = (u8) alpha;
             }
         }
     }
 }
 
-EffectControl *FindFirstEffectByIdOwner(Unk020519ccH *manager, s32 effectId, s32 owner) {
+EffectControl *FindFirstEffectByIdOwner(EffectMgr *manager, s32 effectId, s32 owner) {
     EffectControl *effect;
-    for (effect = manager->mActiveList; effect != NULL; effect = effect->mUnk_360) {
-        if (effect->mUnk_339_0 != EFFECT_STATE_FREE && effect->mUnk_2b6 == effectId) {
-            s32 ownerRef = IsCharacterHandleValid(&effect->mUnk_34c) != 0 ? effect->mUnk_34c : 0;
+    for (effect = manager->mActiveList; effect != NULL; effect = effect->mNextEffect) {
+        if (effect->mState != EFFECT_STATE_FREE && effect->mEffectId == effectId) {
+            s32 ownerRef = IsCharacterHandleValid(&effect->mOwner) != 0 ? effect->mOwner : 0;
             if (ownerRef == owner) {
                 manager->mFindMatchIndex = 1;
                 return effect;
@@ -62,12 +62,12 @@ EffectControl *FindFirstEffectByIdOwner(Unk020519ccH *manager, s32 effectId, s32
     return NULL;
 }
 
-EffectControl *FindNextEffectByIdOwner(Unk020519ccH *manager, s32 effectId, s32 owner) {
+EffectControl *FindNextEffectByIdOwner(EffectMgr *manager, s32 effectId, s32 owner) {
     s32 matches = 0;
     EffectControl *effect;
-    for (effect = manager->mActiveList; effect != NULL; effect = effect->mUnk_360) {
-        if (effect->mUnk_339_0 != EFFECT_STATE_FREE && effect->mUnk_2b6 == effectId) {
-            s32 ownerRef = IsCharacterHandleValid(&effect->mUnk_34c) != 0 ? effect->mUnk_34c : 0;
+    for (effect = manager->mActiveList; effect != NULL; effect = effect->mNextEffect) {
+        if (effect->mState != EFFECT_STATE_FREE && effect->mEffectId == effectId) {
+            s32 ownerRef = IsCharacterHandleValid(&effect->mOwner) != 0 ? effect->mOwner : 0;
             if (ownerRef == owner) {
                 if (matches++ == manager->mFindMatchIndex) {
                     manager->mFindMatchIndex = manager->mFindMatchIndex + 1;
@@ -80,7 +80,7 @@ EffectControl *FindNextEffectByIdOwner(Unk020519ccH *manager, s32 effectId, s32 
     return NULL;
 }
 
-s32 GetEffectBaseHitExtent(Unk020519ccH *manager, s32 effectId) {
+s32 GetEffectBaseHitExtent(EffectMgr *manager, s32 effectId) {
     EffectCsvRow *row = GetEffectCsvRow(gEffectCsvTables, effectId);
     return FX_DivS32((row->mHitExtentPercent * row->mStartSizePercent) << 12, 10000);
 }

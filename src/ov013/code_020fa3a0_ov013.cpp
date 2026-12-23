@@ -102,7 +102,7 @@
 #include "main/code_020d93b4.h"
 
 static ModeCommu *data_ov013_021083e0;
-static Unk020519ccH *data_ov013_021083e4;
+static EffectMgr *data_ov013_021083e4;
 
 inline Billboard::Billboard() {
     ConstructTextureVram(&mTexture);
@@ -1541,8 +1541,8 @@ void UnkStruct_021048b0::func_ov013_02104df8() {
     mUnk_2c = 0;
 }
 
-static inline Unk020519ccH *ConstructCommuEffects(void *memory) {
-    return new (memory) Unk020519ccH(0x2e, 14, 0x19000, 0);
+static inline EffectMgr *ConstructCommuEffects(void *memory) {
+    return new (memory) EffectMgr(0x2e, 14, 0x19000, 0);
 }
 
 s32 UnkStruct_021048b0::func_ov013_02104b70(u16 *a, s32 b, s32 c) {
@@ -1714,7 +1714,7 @@ void func_ov013_02104878() {
 }
 
 ModeCommuInit::ModeCommuInit() {
-    Unk020519ccH *p;
+    EffectMgr *p;
     FS_LoadOverlay(0, (s32) SDK_OVERLAY_OV015_ID);
     DC_FlushAll();
     IC_InvalidateAll();
@@ -1970,7 +1970,7 @@ static inline u32 GetCommuMainBgBufferSize(CompressibleFile *file, s32 count) {
 ModeCommu::~ModeCommu() {
     CursorObjBase *p;
     Obj *q;
-    Unk020519ccH *r;
+    EffectMgr *r;
     s32 i;
     if (IsMessageWindowAdded(gMessageWindowMgr, mUnk_627c) != 0) {
         delete mUnk_627c;

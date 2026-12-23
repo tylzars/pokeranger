@@ -56,7 +56,7 @@ void DrawEffect(EffectControl *effect, s32 tint) {
     s32 red;
     s32 blue;
     Unk0206c838A greenProduct;
-    if (effect->mUnk_339_0 == EFFECT_STATE_FREE) {
+    if (effect->mState == EFFECT_STATE_FREE) {
         return;
     }
     if (IsEffectInViewOrCull(effect) == 0) {
@@ -67,45 +67,45 @@ void DrawEffect(EffectControl *effect, s32 tint) {
         return;
     }
     ownerRefPtr = &ownerRef;
-    ownerRef.mCharacter = (Unk02003260A *) effect->mUnk_34c;
-    ownerRef.mSerial = effect->mUnk_350;
+    ownerRef.mCharacter = (Unk02003260A *) effect->mOwner;
+    ownerRef.mSerial = effect->mOwnerSerial;
     owner = IsCharacterHandleValid(ownerRefPtr) != 0 ? ownerRefPtr->mCharacter : 0;
     if (owner != 0) {
         if ((u32) (owner->GetCharacterKind() - 3) <= 1) {
             ownerNumber = owner->GetCharacterId();
             if (ownerNumber == 30 || ownerNumber == 31 || ownerNumber == 178) {
-                if (effect->mUnk_2b6 == 101 && (owner->mUnk_8c & 0x200) != 0) {
+                if (effect->mEffectId == 101 && (owner->mUnk_8c & 0x200) != 0) {
                     return;
                 }
             }
             if (ownerNumber == 58) {
-                if (effect->mUnk_2b6 == 100 && (owner->mUnk_8c & 0x200) != 0) {
+                if (effect->mEffectId == 100 && (owner->mUnk_8c & 0x200) != 0) {
                     return;
                 }
             }
             if (ownerNumber == 59) {
-                if (effect->mUnk_2b6 == 0x176 && (owner->mUnk_8c & 0x200) != 0) {
+                if (effect->mEffectId == 0x176 && (owner->mUnk_8c & 0x200) != 0) {
                     return;
                 }
             }
             if (ownerNumber == 124) {
-                if (effect->mUnk_2b6 == 0x13f && (owner->mUnk_8c & 0x200) != 0) {
+                if (effect->mEffectId == 0x13f && (owner->mUnk_8c & 0x200) != 0) {
                     return;
                 }
             }
             if (ownerNumber == 125) {
-                if (effect->mUnk_2b6 == 0x179 && (owner->mUnk_8c & 0x200) != 0) {
+                if (effect->mEffectId == 0x179 && (owner->mUnk_8c & 0x200) != 0) {
                     return;
                 }
             }
         }
     }
-    if (effect->mUnk_336 != 1) {
-        depth = GetLayerSortDepth(effect->mUnk_336);
+    if (effect->mDepthLayer != 1) {
+        depth = GetLayerSortDepth(effect->mDepthLayer);
     } else {
         depth = effect->vfunc_08()->z;
     }
-    color = effect->mUnk_332;
+    color = effect->mTintColor;
     StartDivide((tint & 31) * (color & 31), 31);
     greenProduct = (Unk0206c838A) (((tint & 0x3e0) >> 5) * ((color & 0x3e0) >> 5));
     red = GetDivideQuotient();
@@ -120,10 +120,10 @@ void DrawEffect(EffectControl *effect, s32 tint) {
 
 void AdvanceEffectAtPlayRate(EffectControl *effect) {
     s16 *playRateSum;
-    if (effect->mUnk_339_0 == EFFECT_STATE_FREE) {
+    if (effect->mState == EFFECT_STATE_FREE) {
         return;
     }
-    effect->mPlayRateSum = effect->mPlayRateSum + effect->mUnk_328;
+    effect->mPlayRateSum = effect->mPlayRateSum + effect->mPlayRate;
     playRateSum = &effect->mPlayRateSum;
     while (effect->mPlayRateSum >= 0x1000) {
         AdvanceEffectAnimAndEnd(effect);
@@ -198,8 +198,8 @@ void InitEffectOutAndBack(EffectControl *effect) {
 
 void SetupEffectWave(EffectControl *effect) {
     s32 amplitudeScale;
-    effect->mUnk_340 = RandomBelow(effect->mUnk_364->mRandom, 0x100) + 0x200;
-    effect->mUnk_344 = RandomBelow(effect->mUnk_364->mRandom, 0xd6) + 0x8e;
+    effect->mUnk_340 = RandomBelow(effect->mMgr->mRandom, 0x100) + 0x200;
+    effect->mUnk_344 = RandomBelow(effect->mMgr->mRandom, 0xd6) + 0x8e;
     effect->mUnk_348 = 0;
     switch (effect->mVariant) {
         case 4:
@@ -226,7 +226,7 @@ void InitEffectSlowing(EffectControl *effect) {
 }
 
 void InitEffectMotion(EffectControl *effect) {
-    switch (effect->mUnk_337_4) {
+    switch (effect->mMoveKind) {
         case EFFECT_MOVE_ARC_UP:
         case EFFECT_MOVE_ARC_DOWN:
             InitEffectArc(effect);
@@ -333,7 +333,7 @@ void ConstructEffectEmitter(Unk0206e77c *emitter) {
     emitter->mOwner = 0;
 }
 
-Unk020519ccH::Unk020519ccH(s32 effectCount, s32 emitterCount, s32 fileCacheSize, HitAreaPool *hitAreas)
+EffectMgr::EffectMgr(s32 effectCount, s32 emitterCount, s32 fileCacheSize, HitAreaPool *hitAreas)
     : mHitAreas(hitAreas), mUnk_0008(0), mActiveList(0), mLastActive(0), mFindMatchIndex(0), mEffectCount(effectCount),
       mEmitterCount(emitterCount), mSpawnRequestCount(0), mFreeCount(mEffectCount), mFileCache(fileCacheSize) {
     u32 i;
@@ -354,7 +354,7 @@ Unk020519ccH::Unk020519ccH(s32 effectCount, s32 emitterCount, s32 fileCacheSize,
     data_020f46b8.mUnk_00 = 0;
 }
 
-Unk020519ccH::~Unk020519ccH() {
+EffectMgr::~EffectMgr() {
     EffectControl *effect;
     EffectControl *next;
     if (gMapMgr == 0) {
@@ -363,16 +363,16 @@ Unk020519ccH::~Unk020519ccH() {
     RemoveAllPolygonEffects(gPolygonEffectMgr);
     FreeBlock(mEmitters);
     for (effect = mActiveList; effect != 0; effect = next) {
-        next = effect->mUnk_360;
+        next = effect->mNextEffect;
         delete effect;
     }
     for (effect = mUnk_0008; effect != 0; effect = next) {
-        next = effect->mUnk_360;
+        next = effect->mNextEffect;
         delete effect;
     }
 }
 
-void UpdateEffectMgr(Unk020519ccH *mgr) {
+void UpdateEffectMgr(EffectMgr *mgr) {
     EffectControl *effect;
     EffectControl *nextEffect;
     if (gEffectSequencePool != 0) {
@@ -383,10 +383,10 @@ void UpdateEffectMgr(Unk020519ccH *mgr) {
     }
     AdvanceEffectEmitters(mgr);
     for (effect = mgr->mActiveList; effect != 0; effect = nextEffect) {
-        nextEffect = effect->mUnk_360;
+        nextEffect = effect->mNextEffect;
         AdvanceActiveEffect(effect);
-        if (effect->mUnk_339_0 == EFFECT_STATE_ENDED) {
-            effect->mUnk_339_0 = EFFECT_STATE_FREE;
+        if (effect->mState == EFFECT_STATE_ENDED) {
+            effect->mState = EFFECT_STATE_FREE;
             RemoveEffectFromList(effect, &mgr->mActiveList);
             AddEffectToList(effect, &mgr->mUnk_0008);
             mgr->mFreeCount++;
@@ -396,19 +396,19 @@ void UpdateEffectMgr(Unk020519ccH *mgr) {
     mgr->mSpawnRequestCount = 0;
 }
 
-void AdvanceAllEffectsAtPlayRate(Unk020519ccH *mgr) {
+void AdvanceAllEffectsAtPlayRate(EffectMgr *mgr) {
     EffectControl *effect;
     EffectControl *lastEffect = 0;
-    for (effect = mgr->mActiveList; effect != 0; effect = effect->mUnk_360) {
+    for (effect = mgr->mActiveList; effect != 0; effect = effect->mNextEffect) {
         AdvanceEffectAtPlayRate(effect);
         lastEffect = effect;
     }
     mgr->mLastActive = lastEffect;
 }
 
-void DrawAllEffects(Unk020519ccH *mgr, s32 tint) {
+void DrawAllEffects(EffectMgr *mgr, s32 tint) {
     EffectControl *effect;
-    for (effect = mgr->mLastActive; effect != 0; effect = effect->mUnk_35c) {
+    for (effect = mgr->mLastActive; effect != 0; effect = effect->mPrevEffect) {
         DrawEffect(effect, tint);
     }
     if (gPolygonEffectMgr != 0) {
@@ -416,7 +416,7 @@ void DrawAllEffects(Unk020519ccH *mgr, s32 tint) {
     }
 }
 
-void DrawParticleEffects(Unk020519ccH *mgr, s32 tint) {
+void DrawParticleEffects(EffectMgr *mgr, s32 tint) {
     DrawParticlePolygonEffects(gPolygonEffectMgr);
 }
 

@@ -221,7 +221,7 @@ struct Unk021074ac {
     /* 04 */ const char *mUnk_04;
 };
 
-class Unk020519ccH;
+class EffectMgr;
 
 void func_ov013_02104878();
 void func_ov013_02104890(Obj *a, s8 b, s32 c, s32 d);

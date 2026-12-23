@@ -53,7 +53,7 @@ EffectCsvTables *ReleaseEffectCsvTables(EffectCsvTables *tables) {
 }
 
 EffectFilePath *BuildEffectReqFilePath(EffectCsvTables *tables, const EffectReqCsvRow *row) {
-    return BuildEffectFilePath(tables, row->mUnk_0c);
+    return BuildEffectFilePath(tables, row->mFileName);
 }
 
 EffectCsvRow *GetEffectCsvRow(EffectCsvTables *tables, s32 index) {

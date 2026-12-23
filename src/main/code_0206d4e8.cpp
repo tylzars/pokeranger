@@ -15,28 +15,28 @@ void UpdateEffectHitArea(EffectControl *effect) {
     s32 extent;
     s32 holeExtent;
     s32 scale;
-    if (effect->mUnk_302 != 0) {
+    if (effect->mTargetMask != 0) {
         Vec3 pos = *effect->vfunc_08();
         area = GetEffectHitArea(effect);
         if (area != NULL) {
             area->mKindBits = effect->mHitKindBits;
-            area->mTargetMask = effect->mUnk_302;
-            pos.x += effect->mUnk_308;
-            pos.z += effect->mUnk_30a;
+            area->mTargetMask = effect->mTargetMask;
+            pos.x += effect->mHitOffsetX;
+            pos.z += effect->mHitOffsetZ;
             area->mPos.x = pos.x;
             area->mPos.y = pos.y;
             area->mPos.z = pos.z;
-            holeExtent = effect->mUnk_2cc >> 4;
+            holeExtent = effect->mSizeX >> 4;
             extent = holeExtent;
-            if (effect->mUnk_30c != 0x1000) {
-                extent = MUL_FIXED12_ROUNDED(extent, effect->mUnk_30c);
+            if (effect->mHitExtentScale != 0x1000) {
+                extent = MUL_FIXED12_ROUNDED(extent, effect->mHitExtentScale);
             }
-            scale = effect->mUnk_2e8;
+            scale = effect->mEffectScaleX;
             if (scale != 0x1000) {
                 extent = MUL_FIXED12_ROUNDED(extent, scale);
             }
-            if (effect->mUnk_310 != 0x1000) {
-                holeExtent = MUL_FIXED12_ROUNDED(holeExtent, effect->mUnk_310);
+            if (effect->mHitHoleExtentScale != 0x1000) {
+                holeExtent = MUL_FIXED12_ROUNDED(holeExtent, effect->mHitHoleExtentScale);
             }
             if (scale != 0x1000) {
                 holeExtent = MUL_FIXED12_ROUNDED(holeExtent, scale);
@@ -45,7 +45,7 @@ void UpdateEffectHitArea(EffectControl *effect) {
             area->mHoleExtent = holeExtent;
             area->mScaledExtent = MUL_FIXED12_ROUNDED(area->mScale, area->mExtent);
             area->mScaledHoleExtent = MUL_FIXED12_ROUNDED(area->mScale, area->mHoleExtent);
-            s32 *velocity = &effect->mUnk_2c0.x;
+            s32 *velocity = &effect->mVelocity.x;
             area->mVelocity.x = velocity[0];
             area->mVelocity.y = velocity[1];
             area->mVelocity.z = velocity[2];
@@ -55,13 +55,13 @@ void UpdateEffectHitArea(EffectControl *effect) {
 }
 
 void AdvanceActiveEffect(EffectControl *effect) {
-    switch (effect->mUnk_339_0) {
+    switch (effect->mState) {
         case EFFECT_STATE_FREE:
             return;
         case EFFECT_STATE_ACTIVE:
             AdvanceEffectMotion(effect);
             UpdateEffectHitArea(effect);
-            effect->mUnk_334++;
+            effect->mAliveFrames++;
             break;
         case EFFECT_STATE_ENDED:
             break;
@@ -73,22 +73,22 @@ void AdvanceEffectArcSpeed(EffectControl *effect) {
     if (effect->mUnk_348 > 0) {
         effect->mUnk_340 -= effect->mUnk_344;
     } else {
-        effect->mUnk_339_3 = EFFECT_FINISH_REQUESTED;
+        effect->mFinishRequested = EFFECT_FINISH_REQUESTED;
     }
 }
 
 void AdvanceEffectStraight(EffectControl *effect) {
     Vec3 pos = *effect->vfunc_08();
-    pos.x += effect->mUnk_2c0.x;
-    pos.y += effect->mUnk_2c0.y;
-    pos.z += effect->mUnk_2c0.z;
+    pos.x += effect->mVelocity.x;
+    pos.y += effect->mVelocity.y;
+    pos.z += effect->mVelocity.z;
     SetBillboardPosition(effect, &pos);
 }
 
 void AdvanceEffectArcPos(EffectControl *effect, s32 isUp) {
     Vec3 pos = *effect->vfunc_08();
-    pos.x += effect->mUnk_2c0.x >> 1;
-    pos.z += effect->mUnk_2c0.z >> 1;
+    pos.x += effect->mVelocity.x >> 1;
+    pos.z += effect->mVelocity.z >> 1;
     if (isUp != 0) {
         pos.y += effect->mUnk_340;
     } else {
@@ -109,25 +109,25 @@ void AdvanceEffectArcDown(EffectControl *effect) {
 
 void AdvanceEffectOutAndBack(EffectControl *effect) {
     Vec3 pos = *effect->vfunc_08();
-    pos.x += effect->mUnk_2c0.x;
-    pos.y += effect->mUnk_2c0.y;
-    pos.z += effect->mUnk_2c0.z;
+    pos.x += effect->mVelocity.x;
+    pos.y += effect->mVelocity.y;
+    pos.z += effect->mVelocity.z;
     SetBillboardPosition(effect, &pos);
-    if (effect->mUnk_2b8 == effect->mUnk_2ba) {
-        effect->mUnk_2c0.x = effect->mUnk_340;
-        effect->mUnk_2c0.y = effect->mUnk_344;
-        effect->mUnk_2c0.z = effect->mUnk_348;
-    } else if (effect->mUnk_2b8 > effect->mUnk_2ba) {
-        effect->mUnk_340 = -effect->mUnk_2c0.x;
-        effect->mUnk_344 = -effect->mUnk_2c0.y;
-        effect->mUnk_348 = -effect->mUnk_2c0.z;
-        effect->mUnk_2c0.x -= FX_DivS32(effect->mUnk_2c0.x, effect->mUnk_2b8 - effect->mUnk_2ba);
-        effect->mUnk_2c0.y -= FX_DivS32(effect->mUnk_2c0.y, effect->mUnk_2b8 - effect->mUnk_2ba);
-        effect->mUnk_2c0.z -= FX_DivS32(effect->mUnk_2c0.z, effect->mUnk_2b8 - effect->mUnk_2ba);
+    if (effect->mLifeTimer == effect->mHalfLifeFrameCount) {
+        effect->mVelocity.x = effect->mUnk_340;
+        effect->mVelocity.y = effect->mUnk_344;
+        effect->mVelocity.z = effect->mUnk_348;
+    } else if (effect->mLifeTimer > effect->mHalfLifeFrameCount) {
+        effect->mUnk_340 = -effect->mVelocity.x;
+        effect->mUnk_344 = -effect->mVelocity.y;
+        effect->mUnk_348 = -effect->mVelocity.z;
+        effect->mVelocity.x -= FX_DivS32(effect->mVelocity.x, effect->mLifeTimer - effect->mHalfLifeFrameCount);
+        effect->mVelocity.y -= FX_DivS32(effect->mVelocity.y, effect->mLifeTimer - effect->mHalfLifeFrameCount);
+        effect->mVelocity.z -= FX_DivS32(effect->mVelocity.z, effect->mLifeTimer - effect->mHalfLifeFrameCount);
     } else {
-        effect->mUnk_2c0.x += effect->mUnk_340;
-        effect->mUnk_2c0.y += effect->mUnk_344;
-        effect->mUnk_2c0.z += effect->mUnk_348;
+        effect->mVelocity.x += effect->mUnk_340;
+        effect->mVelocity.y += effect->mUnk_344;
+        effect->mVelocity.z += effect->mUnk_348;
     }
 }
 
@@ -135,7 +135,7 @@ void AdvanceEffectWave(EffectControl *effect) {
     s32 wave;
     s32 offsetY;
     s32 phase;
-    if (effect->mUnk_2b6 != 0x127) {
+    if (effect->mEffectId != 0x127) {
         phase = effect->mUnk_348;
         if (phase < 0) {
             phase = -phase;
@@ -163,22 +163,22 @@ void AdvanceEffectArcToGround(EffectControl *effect) {
     if (effect->mUnk_348 > 0 || effect->mBillboardPos.y > 0) {
         effect->mUnk_340 -= effect->mUnk_344;
     } else {
-        effect->mUnk_339_3 = EFFECT_FINISH_REQUESTED;
+        effect->mFinishRequested = EFFECT_FINISH_REQUESTED;
     }
 }
 
 void AdvanceEffectSlowing(EffectControl *effect) {
     AdvanceEffectStraight(effect);
-    effect->mUnk_2c0.x -= FX_DivS32(effect->mUnk_2c0.x, effect->mUnk_340);
-    effect->mUnk_2c0.y -= FX_DivS32(effect->mUnk_2c0.y, effect->mUnk_340);
-    effect->mUnk_2c0.z -= FX_DivS32(effect->mUnk_2c0.z, effect->mUnk_340);
+    effect->mVelocity.x -= FX_DivS32(effect->mVelocity.x, effect->mUnk_340);
+    effect->mVelocity.y -= FX_DivS32(effect->mVelocity.y, effect->mUnk_340);
+    effect->mVelocity.z -= FX_DivS32(effect->mVelocity.z, effect->mUnk_340);
     if ((u32) effect->mUnk_340 > 1) {
         effect->mUnk_340--;
     }
 }
 
 void AddEffectAnimOffset(EffectControl *effect, Pokemon *owner, Vec3 *pos) {
-    if (effect->mUnk_33b_7 == 0) {
+    if (effect->mUseAnimOffset == 0) {
         return;
     }
     pos->x += (effect->mAnim.mOffsetX >> 8) << 9;
@@ -189,12 +189,12 @@ void AddEffectAnimOffset(EffectControl *effect, Pokemon *owner, Vec3 *pos) {
 }
 
 void AdvanceEffectFollowOwner(EffectControl *effect) {
-    Pokemon *owner = (Pokemon *) (IsCharacterHandleValid(&effect->mUnk_34c) != 0 ? effect->mUnk_34c : 0);
+    Pokemon *owner = (Pokemon *) (IsCharacterHandleValid(&effect->mOwner) != 0 ? effect->mOwner : 0);
     if (owner != NULL) {
         Vec3 pos = *owner->vfunc_08();
-        pos.x += effect->mUnk_2d8.x;
-        pos.y += effect->mUnk_2d8.y;
-        pos.z += effect->mUnk_2d8.z;
+        pos.x += effect->mOffset.x;
+        pos.y += effect->mOffset.y;
+        pos.z += effect->mOffset.z;
         AddEffectAnimOffset(effect, owner, &pos);
         SetBillboardPosition(effect, &pos);
         SetEffectAnimByOwnerAnim(effect, owner->mAnim.mAnimIndex, owner->mFacingMode);
@@ -202,13 +202,13 @@ void AdvanceEffectFollowOwner(EffectControl *effect) {
 }
 
 void AdvanceEffectFollowOwnerXz(EffectControl *effect) {
-    Pokemon *owner = (Pokemon *) (IsCharacterHandleValid(&effect->mUnk_34c) != 0 ? effect->mUnk_34c : 0);
+    Pokemon *owner = (Pokemon *) (IsCharacterHandleValid(&effect->mOwner) != 0 ? effect->mOwner : 0);
     if (owner != NULL) {
         Vec3 pos = *effect->vfunc_08();
         Vec3 target = *owner->vfunc_08();
-        target.x += effect->mUnk_2d8.x;
+        target.x += effect->mOffset.x;
         target.y = pos.y;
-        target.z += effect->mUnk_2d8.z;
+        target.z += effect->mOffset.z;
         AddEffectAnimOffset(effect, NULL, &target);
         SetBillboardPosition(effect, &target);
         SetEffectAnimByOwnerAnim(effect, owner->mAnim.mAnimIndex, owner->mFacingMode);
@@ -221,11 +221,11 @@ void AdvanceEffectMotion(EffectControl *effect) {
     Unk020f4730 *shadows;
     Shadow *shadow;
     AdvanceEffectSteering(effect);
-    if (effect->mUnk_33a_7 != 0 && gShadowMgr != NULL) {
+    if (effect->mUseShadow != 0 && gShadowMgr != NULL) {
         Vec3 pos = *effect->vfunc_08();
-        size = effect->mUnk_2cc >> 4;
-        if (effect->mUnk_2e8 != 0x1000) {
-            size = MUL_FIXED12_ROUNDED(size, effect->mUnk_2e8);
+        size = effect->mSizeX >> 4;
+        if (effect->mEffectScaleX != 0x1000) {
+            size = MUL_FIXED12_ROUNDED(size, effect->mEffectScaleX);
         }
         pos.y = 0;
         shadows = gShadowMgr;
@@ -243,7 +243,7 @@ void AdvanceEffectMotion(EffectControl *effect) {
             }
         }
     }
-    switch (effect->mUnk_337_4) {
+    switch (effect->mMoveKind) {
         case EFFECT_MOVE_STRAIGHT:
             AdvanceEffectStraight(effect);
             break;

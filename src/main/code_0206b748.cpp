@@ -4,13 +4,13 @@
 
 #pragma thumb off
 
-void SetEffectUniformScaleBySerial(Unk020519ccH *manager, Unk0206a318C *handle, s32 scale) {
+void SetEffectUniformScaleBySerial(EffectMgr *manager, Unk0206a318C *handle, s32 scale) {
     EffectControl *effect;
-    for (effect = manager->mActiveList; effect; effect = effect->mUnk_360) {
-        if (handle->mUnk_04 == effect->mUnk_354) {
-            effect->mUnk_2e8 = scale;
-            effect->mUnk_2ea = scale;
-            effect->mUnk_2ec = scale;
+    for (effect = manager->mActiveList; effect; effect = effect->mNextEffect) {
+        if (handle->mUnk_04 == effect->mSerial) {
+            effect->mEffectScaleX = scale;
+            effect->mEffectScaleY = scale;
+            effect->mEffectScaleZ = scale;
             RefreshEffectScale(effect);
         }
     }

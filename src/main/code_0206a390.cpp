@@ -12,7 +12,7 @@
 
 EffectEmitter *SpawnEffect(void *managerPtr, u32 effectId, Pokemon *owner, Vec3 *pos, Vec3 *direction, Vec3 *offset,
                            u16 duration, u16 targetMask, u16 strength, int endKind) {
-    Unk020519ccH *manager = (Unk020519ccH *) managerPtr;
+    EffectMgr *manager = (EffectMgr *) managerPtr;
     EffectReqCsvRow *request;
     EffectEmitter *emitter;
     u8 isSequence;
@@ -68,7 +68,7 @@ EffectEmitter *SpawnEffect(void *managerPtr, u32 effectId, Pokemon *owner, Vec3 
             emitFrames = duration;
             lifeFrames = 0xffff;
         }
-        emitter->mUnk_28 = emitFrames;
+        emitter->mDurationTimer = emitFrames;
         emitter->mLifeFrameCount = lifeFrames;
         emitter->mEndKind = (u8) endKind;
         rawDirection = direction;
@@ -111,9 +111,9 @@ EffectEmitter *SpawnEffect(void *managerPtr, u32 effectId, Pokemon *owner, Vec3 
         emitter->mPos = *pos;
         emitter->mOffset = *offset;
         emitter->mVelocity = *direction;
-        emitter->mUnk_2c = request->mEmitCount;
-        emitter->mUnk_3c = request->mInterval;
-        emitter->mUnk_3b = 0;
+        emitter->mEmitCount = request->mEmitCount;
+        emitter->mInterval = request->mInterval;
+        emitter->mIntervalTimer = 0;
         if (request->mChildEffectId != 0) {
             SetEffectHandle(&childHandle2, SpawnEffect(managerPtr, request->mChildEffectId, owner, pos, rawDirection,
                                                        NULL, 0xffff, 0, 0, 6));
@@ -124,7 +124,7 @@ EffectEmitter *SpawnEffect(void *managerPtr, u32 effectId, Pokemon *owner, Vec3 
                 PlayEmitterSound(emitter, request);
             }
         }
-        emitter->mUnk_3f = request->mPriority;
+        emitter->mPriority = request->mPriority;
         return emitter;
     }
     return NULL;

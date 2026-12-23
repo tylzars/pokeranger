@@ -56,7 +56,7 @@ void SetSequenceEffectId(EffectSequence *sequence, u8 *command) {
     sequence->mEffectId = (s8) command[1] + ((s8) command[2] << 7);
 }
 
-void SpawnSequenceEffect(EffectSequence *sequence, Unk020519ccH *system) {
+void SpawnSequenceEffect(EffectSequence *sequence, EffectMgr *system) {
     Unk02003260A *owner;
     EffectEmitter *emitter;
     Vec3 ownerPosition;
@@ -126,7 +126,7 @@ void SetSequenceVelocity(EffectSequence *sequence, u8 *command) {
     sequence->mVelocity.z = (s8) command[3] << 9;
 }
 
-void SetSequenceEffectAngle(EffectSequence *sequence, u8 *command, Unk020519ccH *system) {
+void SetSequenceEffectAngle(EffectSequence *sequence, u8 *command, EffectMgr *system) {
     s32 angle = (s8) command[1] << 1;
     if ((s8) command[2] != 0) {
         angle += RandomSigned(system->mRandom, (s8) command[2]) << 1;
@@ -147,7 +147,7 @@ void QueueSequenceSound(EffectSequence *sequence, u8 *command) {
     QueueEffectSound(gEffectSoundQueue, (s8) command[1] + ((s8) command[2] << 7));
 }
 
-void AdvanceEffectSequence(EffectSequence *sequence, Unk020519ccH *system) {
+void AdvanceEffectSequence(EffectSequence *sequence, EffectMgr *system) {
     u8 *command;
     u8 *flags;
     if (sequence->mScript == NULL) {

@@ -5,16 +5,16 @@
 
 #pragma thumb off
 
-void StopEffectByIdOwner(Unk020519ccH *manager, s16 effectId, s32 owner) {
+void StopEffectByIdOwner(EffectMgr *manager, s16 effectId, s32 owner) {
     EffectControl *effect;
-    for (effect = manager->mActiveList; effect != NULL; effect = effect->mUnk_360) {
+    for (effect = manager->mActiveList; effect != NULL; effect = effect->mNextEffect) {
         s32 ownerRef;
-        if (IsCharacterHandleValid(&effect->mUnk_34c) != 0) {
-            ownerRef = effect->mUnk_34c;
+        if (IsCharacterHandleValid(&effect->mOwner) != 0) {
+            ownerRef = effect->mOwner;
         } else {
             ownerRef = 0;
         }
-        if (ownerRef == owner && effect->mUnk_2b6 == effectId) {
+        if (ownerRef == owner && effect->mEffectId == effectId) {
             StopActiveEffect(effect);
         }
     }

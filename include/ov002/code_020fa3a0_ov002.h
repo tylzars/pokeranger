@@ -718,7 +718,7 @@ struct PlayerRecord;
 struct PlayStats;
 class MapYakumonoList;
 class MapItemList;
-class Unk020519ccH;
+class EffectMgr;
 class Unk020519ccK;
 struct InfoHpGauge;
 struct Unk020f18b4;

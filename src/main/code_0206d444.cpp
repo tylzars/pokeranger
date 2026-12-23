@@ -7,20 +7,20 @@ void RefreshEffectScale(EffectControl *effect) {
     s32 sizeX;
     s32 sizeY;
     s32 sizeZ;
-    if (effect->mUnk_2e8 == 0x1000) {
-        sizeX = effect->mUnk_2cc;
+    if (effect->mEffectScaleX == 0x1000) {
+        sizeX = effect->mSizeX;
     } else {
-        sizeX = (s32) (((s64) effect->mUnk_2cc * effect->mUnk_2e8 + 0x800) >> 12);
+        sizeX = (s32) (((s64) effect->mSizeX * effect->mEffectScaleX + 0x800) >> 12);
     }
-    if (effect->mUnk_2ea == 0x1000) {
-        sizeY = effect->mUnk_2d0;
+    if (effect->mEffectScaleY == 0x1000) {
+        sizeY = effect->mSizeY;
     } else {
-        sizeY = (s32) (((s64) effect->mUnk_2d0 * effect->mUnk_2ea + 0x800) >> 12);
+        sizeY = (s32) (((s64) effect->mSizeY * effect->mEffectScaleY + 0x800) >> 12);
     }
-    if (effect->mUnk_2ec == 0x1000) {
-        sizeZ = effect->mUnk_2d4;
+    if (effect->mEffectScaleZ == 0x1000) {
+        sizeZ = effect->mSizeZ;
     } else {
-        sizeZ = (s32) (((s64) effect->mUnk_2d4 * effect->mUnk_2ec + 0x800) >> 12);
+        sizeZ = (s32) (((s64) effect->mSizeZ * effect->mEffectScaleZ + 0x800) >> 12);
     }
     effect->mScale.x = sizeX;
     effect->mScale.y = sizeY;

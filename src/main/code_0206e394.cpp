@@ -79,43 +79,43 @@ void AimEmitterAtPoint(EffectEmitter *emitter, Vec3 *point) {
 }
 
 HitAreaView *GetEffectHitArea(EffectControl *effect) {
-    if (effect->mUnk_364->mHitAreas == NULL) {
+    if (effect->mMgr->mHitAreas == NULL) {
         return NULL;
     }
-    return (HitAreaView *) FindHitArea(effect->mUnk_364->mHitAreas, effect->mUnk_304);
+    return (HitAreaView *) FindHitArea(effect->mMgr->mHitAreas, effect->mHitAreaSerial);
 }
 
 void AddEffectToList(EffectControl *effect, EffectControl **head) {
     if (*head != NULL) {
-        (*head)->mUnk_35c = effect;
-        effect->mUnk_360 = *head;
+        (*head)->mPrevEffect = effect;
+        effect->mNextEffect = *head;
     } else {
-        effect->mUnk_360 = NULL;
+        effect->mNextEffect = NULL;
     }
-    effect->mUnk_35c = NULL;
+    effect->mPrevEffect = NULL;
     *head = effect;
 }
 
 void RemoveEffectFromList(EffectControl *effect, EffectControl **head) {
-    if (effect->mUnk_360 != NULL) {
-        effect->mUnk_360->mUnk_35c = effect->mUnk_35c;
+    if (effect->mNextEffect != NULL) {
+        effect->mNextEffect->mPrevEffect = effect->mPrevEffect;
     }
-    if (effect->mUnk_35c != NULL) {
-        effect->mUnk_35c->mUnk_360 = effect->mUnk_360;
+    if (effect->mPrevEffect != NULL) {
+        effect->mPrevEffect->mNextEffect = effect->mNextEffect;
         return;
     }
     if (*head == effect) {
-        *head = effect->mUnk_360;
+        *head = effect->mNextEffect;
     }
 }
 
-EffectControl::EffectControl(Unk020519ccH *system) {
-    mUnk_2b6 = 0;
-    mUnk_2b8 = 0;
-    mUnk_339_0 = EFFECT_STATE_FREE;
-    mUnk_34c = 0;
-    mUnk_354 = 0;
-    mUnk_358 = NULL;
-    mUnk_35c = NULL;
+EffectControl::EffectControl(EffectMgr *system) {
+    mEffectId = 0;
+    mLifeTimer = 0;
+    mState = EFFECT_STATE_FREE;
+    mOwner = 0;
+    mSerial = 0;
+    mColorAnim = NULL;
+    mPrevEffect = NULL;
     AddEffectToList(this, &system->mUnk_0008);
 }

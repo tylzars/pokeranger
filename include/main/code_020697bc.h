@@ -18,7 +18,7 @@ typedef struct EffectReqCsvRow {
     /* 04 */ s32 mHitTypeBits;
     /* 08 */ s16 mHitOffsetX;
     /* 0a */ s16 mHitOffsetZ;
-    /* 0c */ char mUnk_0c[0x20];
+    /* 0c */ char mFileName[0x20];
     /* 2c */ u8 mStrength;
     /* 2d */ u8 mEmitCount;
     /* 2e */ u8 mInterval;
@@ -62,7 +62,7 @@ typedef struct EffectCsvRow {
     /* 0c */ u32 mResizeFrameCount : 11;
     /* 0c */ u32 mHitExtentPercent : 10;
     /* 0c */ u32 mHitHoleExtentPercent : 10;
-    /* 0c */ u32 mUnk_0c_31 : 1;
+    /* 0c */ u32 mStopAnimAtEnd : 1;
     /* 10 */ s16 mSpinSpeed;
     /* 12 */ u8 mResizeKind : 4;
     /* 12 */ u8 mEndKind : 4;

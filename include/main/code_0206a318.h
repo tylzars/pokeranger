@@ -4,7 +4,7 @@
 #include "main/code_02003260G.h"
 
 struct HitArea;
-class Unk020519ccH;
+class EffectMgr;
 
 // One spawned effect id: the slot its effect objects are made from
 typedef struct EffectEmitter {
@@ -16,17 +16,17 @@ typedef struct EffectEmitter {
         /* 10 */ s32 mPolygonEffectId;
     };
     /* 1c */ Vec3 mVelocity;
-    /* 28 */ u16 mUnk_28;
+    /* 28 */ u16 mDurationTimer;
     /* 2a */ u16 mLifeFrameCount;
-    /* 2c */ u16 mUnk_2c;
+    /* 2c */ u16 mEmitCount;
     /* 2e */ u16 mTargetMask;
     /* 30 */ s32 mAngle;
     /* 34 */ s16 mScaleX;
     /* 36 */ s16 mScaleY;
     /* 38 */ s16 mScaleZ;
     /* 3a */ u8 mStrength;
-    /* 3b */ u8 mUnk_3b;
-    /* 3c */ u8 mUnk_3c;
+    /* 3b */ u8 mIntervalTimer;
+    /* 3c */ u8 mInterval;
     /* 3d */ u8 mEmitPattern : 4;
     /* 3d */ u8 mEndKind : 3;
     /* 3d */ u8 mUseAngle : 1;
@@ -34,7 +34,7 @@ typedef struct EffectEmitter {
     /* 3e */ u8 mHidden : 1;
     /* 3e */ u8 mHitAreaDisabled : 1;
     /* 3e */ u8 mCullDisabled : 1;
-    /* 3f */ u8 mUnk_3f;
+    /* 3f */ u8 mPriority;
     /* 40 */ u8 mKeptOnHit;
     /* 41 */ u8 mHitBonus : 7;
     /* 41 */ u8 mUseSoundQueue : 1;
@@ -44,7 +44,7 @@ typedef struct EffectEmitter {
     /* 48 */ s32 mPlayingSoundId;
     /* 4c */ s32 mSerial;
     /* 50 */ CharacterHandle mOwner;
-    /* 58 */ class Unk020519ccH *mManager;
+    /* 58 */ class EffectMgr *mManager;
     /* 5c */ void (*mHitCallback)(struct HitArea *, struct HitArea *);
 } EffectEmitter;
 

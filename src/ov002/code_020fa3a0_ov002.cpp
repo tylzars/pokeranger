@@ -3886,7 +3886,7 @@ void SetHitDisabled(Unk02003260A *character, u8 value) {
     character->mHitDisabled = value;
 }
 
-Unk020519ccH *Map::GetEffectMgr() {
+EffectMgr *Map::GetEffectMgr() {
     return &mEffectMgr;
 }
 

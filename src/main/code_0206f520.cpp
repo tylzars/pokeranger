@@ -51,7 +51,7 @@ EffectSequenceMgr::~EffectSequenceMgr() {
     gEffectSequencePool = NULL;
 }
 
-void AdvanceEffectSequences(EffectSequencePool *pool, Unk020519ccH *system) {
+void AdvanceEffectSequences(EffectSequencePool *pool, EffectMgr *system) {
     u32 i;
     for (i = 0; i < EFFECT_SEQUENCE_COUNT; i++) {
         AdvanceEffectSequence(&pool->mSequences[i], system);

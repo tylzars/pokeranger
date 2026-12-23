@@ -24,7 +24,7 @@ s16 GetBeamWidthByKind(s32 kind) {
     }
 }
 
-BOOL CreateJaggedBeamEffect(Unk020519ccH *manager, s32 effectId, Unk02003260A *owner, Vec3 *position, Vec3 *direction,
+BOOL CreateJaggedBeamEffect(EffectMgr *manager, s32 effectId, Unk02003260A *owner, Vec3 *position, Vec3 *direction,
                             s32 lifetime, u16 hitTargets, EffectEmitter *emitter, EffectReqCsvRow *request) {
     EffectCsvRow *row = GetEffectCsvRow(gEffectCsvTables, effectId);
     s32 textureKind;
@@ -102,32 +102,32 @@ BOOL CreateJaggedBeamEffect(Unk020519ccH *manager, s32 effectId, Unk02003260A *o
     return FALSE;
 }
 
-void StopOwnerEffectsByIds(Unk020519ccH *manager, s32 id0, s32 id1, s32 id2, s32 id3, s32 id4, s32 owner) {
+void StopOwnerEffectsByIds(EffectMgr *manager, s32 id0, s32 id1, s32 id2, s32 id3, s32 id4, s32 owner) {
     EffectControl *node = manager->mActiveList;
 
     while (node != NULL) {
-        if (node->mUnk_339_0 == EFFECT_STATE_ACTIVE) {
-            s32 nodeOwner = IsCharacterHandleValid(&node->mUnk_34c) ? node->mUnk_34c : 0;
+        if (node->mState == EFFECT_STATE_ACTIVE) {
+            s32 nodeOwner = IsCharacterHandleValid(&node->mOwner) ? node->mOwner : 0;
             if (nodeOwner == owner) {
-                s32 nodeId = node->mUnk_2b6;
+                s32 nodeId = node->mEffectId;
                 if (nodeId == id0 || nodeId == id1 || nodeId == id2 || nodeId == id3 || nodeId == id4) {
                     StopActiveEffect(node);
                 }
             }
         }
-        node = node->mUnk_360;
+        node = node->mNextEffect;
     }
 }
 
-BOOL StopLowPriorityEffect(Unk020519ccH *manager, u32 priority) {
+BOOL StopLowPriorityEffect(EffectMgr *manager, u32 priority) {
     EffectControl *node = manager->mActiveList;
 
     while (node != NULL) {
-        if (node->mUnk_339_0 == EFFECT_STATE_ACTIVE && node->mPriority >= priority) {
+        if (node->mState == EFFECT_STATE_ACTIVE && node->mPriority >= priority) {
             StopActiveEffect(node);
             return TRUE;
         }
-        node = node->mUnk_360;
+        node = node->mNextEffect;
     }
     return FALSE;
 }

@@ -1620,7 +1620,8 @@ void UpdateHikouLine(CaptureLine *line) {
                     ResizeVec(&direction, length);
                     steered = FindFirstEffectByIdOwner(&gMapMgr->mCurrentMap->mEffectMgr, 0x84, 0);
                     while (steered != NULL) {
-                        SetEffectSteerDirection(steered, &direction, 0x1000U / (((u32) steered->mUnk_334 + 1) << 4));
+                        SetEffectSteerDirection(steered, &direction,
+                                                0x1000U / (((u32) steered->mAliveFrames + 1) << 4));
                         steered = FindNextEffectByIdOwner(&gMapMgr->mCurrentMap->mEffectMgr, 0x84, 0);
                     }
                     for (i = 0; i < 6; i++) {

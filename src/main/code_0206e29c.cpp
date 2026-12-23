@@ -8,20 +8,20 @@
 #pragma thumb off
 
 void StopActiveEffect(EffectControl *effect) {
-    if (effect->mUnk_339_0 != EFFECT_STATE_ACTIVE) {
+    if (effect->mState != EFFECT_STATE_ACTIVE) {
         return;
     }
     MarkEffectFinished(effect);
-    if (effect->mUnk_32c != 0) {
-        StopEffectSound(gEffectSoundQueue, effect->mUnk_32c, 0);
+    if (effect->mPlayingSoundSerial != 0) {
+        StopEffectSound(gEffectSoundQueue, effect->mPlayingSoundSerial, 0);
     }
-    if (effect->mUnk_358 != NULL) {
-        StopEffectColorAnim(gEffectColorAnimPool, effect->mUnk_358);
-        effect->mUnk_358 = NULL;
+    if (effect->mColorAnim != NULL) {
+        StopEffectColorAnim(gEffectColorAnimPool, effect->mColorAnim);
+        effect->mColorAnim = NULL;
     }
-    if (effect->mUnk_302 != 0) {
-        if (effect->mUnk_364->mHitAreas != NULL) {
-            RequestHitAreaRemovalBySerial(effect->mUnk_364->mHitAreas, effect->mUnk_304);
+    if (effect->mTargetMask != 0) {
+        if (effect->mMgr->mHitAreas != NULL) {
+            RequestHitAreaRemovalBySerial(effect->mMgr->mHitAreas, effect->mHitAreaSerial);
         }
     }
 }
