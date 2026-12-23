@@ -238,7 +238,8 @@ void DrawMapArrows(MapArrows *arrows) {
     reg_G3_COLOR = COLOR15_WHITE;
     reg_G3_DIF_AMB = PACK_HALFWORDS(0x8000 | COLOR15_WHITE, COLOR15_WHITE);
     reg_G3_SPE_EMI = PACK_HALFWORDS(COLOR15_WHITE, COLOR15_WHITE);
-    reg_G3_TEXIMAGE_PARAM = (texture >> 3) | (TEXCOORD_SOURCE_MODEL | TEXTURE_BIT29 | TEXTURE_SHAPE(2, 2, 2));
+    reg_G3_TEXIMAGE_PARAM =
+        (texture >> 3) | (TEXCOORD_SOURCE_MODEL | TEXTURE_COLOR0_TRANSPARENT | TEXTURE_SHAPE(2, 2, 2));
     reg_G3_TEXPLTT_BASE = palette >> 3;
     for (i = 0; i < arrows->mArrowCount; i++) {
         MapArrow *arrow = &arrows->mArrows[i];

@@ -27,7 +27,7 @@ extern "C" void DrawPokemonDisc(Pokemon *pokemon) {
         reg_G3_MTX_TRANS = position->x;
         reg_G3_MTX_TRANS = discY;
         reg_G3_MTX_TRANS = posZ;
-        reg_G3_TEXIMAGE_PARAM = TEXTURE_BIT29;
+        reg_G3_TEXIMAGE_PARAM = TEXTURE_COLOR0_TRANSPARENT;
         reg_G3_POLYGON_ATTR =
             (POLYGON_ID(18) | POLYGON_FACES(3)) | POLYGON_ALPHA(gDiscAlphaCycle[pokemon->mUpdateFrames & 15] * 2 + 4);
         radius = (pokemon->mRecord->mDrawParams->mRingRadius << 9) * pokemon->mRingScale >> 12;

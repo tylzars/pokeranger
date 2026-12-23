@@ -705,7 +705,7 @@ void Map::DrawWhiteDimPolygon() {
         reg_G3_MTX_IDENTITY = 0;
         reg_G3_COLOR = color;
         reg_G3_POLYGON_ATTR = (POLYGON_ID(1) | POLYGON_FACES(3)) | POLYGON_ALPHA(alpha);
-        reg_G3_TEXIMAGE_PARAM = TEXTURE_BIT29;
+        reg_G3_TEXIMAGE_PARAM = TEXTURE_COLOR0_TRANSPARENT;
         reg_G3_BEGIN_VTXS = 1;
         reg_G3_VTX_16 = PACK_HALFWORDS(-0x1000, 0x1000);
         reg_G3_VTX_16 = 0;
@@ -731,7 +731,7 @@ BOOL Map::DrawCoverPolygon() {
         reg_G3_MTX_IDENTITY = 0;
         reg_G3_COLOR = color;
         reg_G3_POLYGON_ATTR = polygonAttr;
-        reg_G3_TEXIMAGE_PARAM = TEXTURE_BIT29;
+        reg_G3_TEXIMAGE_PARAM = TEXTURE_COLOR0_TRANSPARENT;
         reg_G3_BEGIN_VTXS = 1;
         reg_G3_VTX_16 = PACK_HALFWORDS(-0x1000, 0x1000);
         reg_G3_VTX_16 = PACK_LOW_HALFWORD_S16(-0xff6);
@@ -4172,7 +4172,7 @@ void UpdateDamageFlash(MapSnatch *mapSnatch) {
             reg_G3_MTX_MODE = 2;
             reg_G3_MTX_IDENTITY = 0;
             reg_G3_COLOR = 0x318c;
-            reg_G3_TEXIMAGE_PARAM = TEXTURE_BIT29;
+            reg_G3_TEXIMAGE_PARAM = TEXTURE_COLOR0_TRANSPARENT;
             reg_G3_POLYGON_ATTR = POLYGON_ATTRIBUTES(0, 31, 3);
             reg_G3_BEGIN_VTXS = 1;
             reg_G3_VTX_16 = PACK_HALFWORDS(-0x1000, -0x1000);

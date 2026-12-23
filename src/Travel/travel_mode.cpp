@@ -317,7 +317,7 @@ void ModeTravel::DrawMode() {
                 mRangerLogoBack.Draw(0x89000, 0x42000, -9);
                 reg_G3_END_VTXS = 0;
                 mShine.SetTexture(0, 1, 1);
-                reg_G3_POLYGON_ATTR = alphaBits | (POLYGON_BIT14 | POLYGON_FACES(3));
+                reg_G3_POLYGON_ATTR = alphaBits | (POLYGON_DEPTH_EQUAL | POLYGON_FACES(3));
                 // The shine sweeps from side to side, in one step out of every sixteen.
                 if (((logoFrames - 80) / 40) % 16 == 0) {
                     reg_G3_BEGIN_VTXS = 1;

@@ -290,7 +290,7 @@ void TitleIntro::Draw(s32 frame) {
     Vec3 position;
     G3X_InitMtxStack();
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcfff) | 8;
-    SetTitleBillboardTexture(&mStarC, TEXTURE_BIT29 | TEXTURE_WRAP(3, 3));
+    SetTitleBillboardTexture(&mStarC, TEXTURE_COLOR0_TRANSPARENT | TEXTURE_WRAP(3, 3));
     reg_G3_POLYGON_ATTR = POLYGON_ATTRIBUTES(2, 31, 3);
     burstClock = (frame + 300) * (frame + 300) * (frame + 300) / 0x493e0;
     first = (burstClock - 250) / 50;
@@ -331,7 +331,7 @@ void TitleIntro::Draw(s32 frame) {
     if (scale > 0) {
         scale = InvertFixed(scale);
     }
-    SetTitleBillboardTexture(&mPokemonD, TEXTURE_BIT29 | TEXTURE_WRAP(3, 3));
+    SetTitleBillboardTexture(&mPokemonD, TEXTURE_COLOR0_TRANSPARENT | TEXTURE_WRAP(3, 3));
     scale = Min(gIntroScaleMax, scale);
     zoom = scale - FIXED12_UNIT;
     reg_G3_MTX_SCALE = zoom / 4;
@@ -376,23 +376,23 @@ void Back::Draw(s32 frame) {
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcfff) | 8;
     reg_G3_COLOR = COLOR15_WHITE;
     DrawScenery(frame);
-    SetTitleBillboardTexture(&mCopyright, TEXTURE_BIT29 | TEXTURE_WRAP(3, 3));
+    SetTitleBillboardTexture(&mCopyright, TEXTURE_COLOR0_TRANSPARENT | TEXTURE_WRAP(3, 3));
     reg_G3_POLYGON_ATTR = POLYGON_ATTRIBUTES(0, 31, 3);
     reg_G3_BEGIN_VTXS = 1;
     mCopyright.Draw(TITLE_CENTER_X, 0xb0000, -10);
     reg_G3_END_VTXS = 0;
     reg_G3_POLYGON_ATTR = POLYGON_ATTRIBUTES(33, 31, 3);
-    SetTitleBillboardTexture(&mRangerLogoBack, TEXTURE_BIT29 | TEXTURE_WRAP(3, 3));
+    SetTitleBillboardTexture(&mRangerLogoBack, TEXTURE_COLOR0_TRANSPARENT | TEXTURE_WRAP(3, 3));
     reg_G3_BEGIN_VTXS = 1;
     mRangerLogoBack.Draw(0x89000, 0x42000, -9);
     reg_G3_END_VTXS = 0;
     reg_G3_POLYGON_ATTR = POLYGON_ATTRIBUTES(33, 31, 3);
-    SetTitleBillboardTexture(&mRangerLogo, TEXTURE_BIT29 | TEXTURE_WRAP(3, 3));
+    SetTitleBillboardTexture(&mRangerLogo, TEXTURE_COLOR0_TRANSPARENT | TEXTURE_WRAP(3, 3));
     reg_G3_BEGIN_VTXS = 1;
     mRangerLogo.Draw(0x92000, 0x44000, -10);
     reg_G3_END_VTXS = 0;
     SetTitleBillboardTexture(&mShine, TEXTURE_WRAP(1, 1));
-    reg_G3_POLYGON_ATTR = POLYGON_ATTRIBUTES(33, 31, 3) | POLYGON_BIT14;
+    reg_G3_POLYGON_ATTR = POLYGON_ATTRIBUTES(33, 31, 3) | POLYGON_DEPTH_EQUAL;
     u32 shineFrames = frame - 0x1c2;
     if (((shineFrames / 40) & 15) == 0) {
         reg_G3_BEGIN_VTXS = 1;
@@ -466,15 +466,15 @@ void Land::DrawCloud(s32 kind, s16 offsetX, s16 phase) {
     s32 perspective;
     switch (kind) {
         case 0: {
-            SetTitleBillboardTexture(&mCloudA, TEXTURE_BIT29 | TEXTURE_WRAP(3, 3));
+            SetTitleBillboardTexture(&mCloudA, TEXTURE_COLOR0_TRANSPARENT | TEXTURE_WRAP(3, 3));
             break;
         }
         case 1: {
-            SetTitleBillboardTexture(&mCloudB, TEXTURE_BIT29 | TEXTURE_WRAP(3, 3));
+            SetTitleBillboardTexture(&mCloudB, TEXTURE_COLOR0_TRANSPARENT | TEXTURE_WRAP(3, 3));
             break;
         }
         case 2: {
-            SetTitleBillboardTexture(&mCloudC, TEXTURE_BIT29 | TEXTURE_WRAP(3, 3));
+            SetTitleBillboardTexture(&mCloudC, TEXTURE_COLOR0_TRANSPARENT | TEXTURE_WRAP(3, 3));
             break;
         }
     }
@@ -492,7 +492,7 @@ void Land::DrawCloud(s32 kind, s16 offsetX, s16 phase) {
 void Land::DrawOnidrill(s32 frame, s32 x, s32 y, s32 z, s32 scale, s32 angle) {
     G3X_InitMtxStack();
     reg_G3_POLYGON_ATTR = POLYGON_ATTRIBUTES(1, 30, 3) | POLYGON_MODE(1);
-    SetTitleBillboardTexture(&mOnidrill1, TEXTURE_BIT29 | TEXTURE_WRAP(0, 3));
+    SetTitleBillboardTexture(&mOnidrill1, TEXTURE_COLOR0_TRANSPARENT | TEXTURE_WRAP(0, 3));
     reg_G3_MTX_MODE = 2;
     reg_G3_MTX_TRANS = x;
     reg_G3_MTX_TRANS = y;
@@ -562,7 +562,7 @@ void Sea::DrawScenery(u32 frame) {
         } while (column < 17);
         reg_G3_END_VTXS = bottomZ;
     }
-    SetTitleBillboardTexture(&mLight, TEXTURE_BIT29 | TEXTURE_WRAP(3, 3));
+    SetTitleBillboardTexture(&mLight, TEXTURE_COLOR0_TRANSPARENT | TEXTURE_WRAP(3, 3));
     reg_G3_POLYGON_ATTR = POLYGON_ALPHA((TitleCos(frame * 0xfa0) + FIXED12_UNIT) / 2 * 12 / FIXED12_UNIT + 19) |
                           (POLYGON_ID(1) | POLYGON_FACES(3));
     reg_G3_BEGIN_VTXS = 1;
@@ -1172,7 +1172,7 @@ void TitleAnim::Update() {
 // Covers the screen with a black or white quad of the given strength.
 void DrawTitleFade(BOOL isBlack, s16 strength) {
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcfff) | 8;
-    reg_G3_TEXIMAGE_PARAM = TEXTURE_BIT29;
+    reg_G3_TEXIMAGE_PARAM = TEXTURE_COLOR0_TRANSPARENT;
     s32 alpha = MUL_FIXED12_ROUNDED(strength, 31);
     s16 clamped = Min(gFadeAlphaMax, alpha);
     if (clamped != 0) {

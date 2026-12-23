@@ -242,7 +242,7 @@ void WarningTitleIntro::Draw(s32 frame) {
     Vec3 position;
     G3X_InitMtxStack();
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcfff) | 8;
-    SetWarningTitleBillboardTexture(&mStarC, TEXTURE_BIT29 | TEXTURE_WRAP(3, 3));
+    SetWarningTitleBillboardTexture(&mStarC, TEXTURE_COLOR0_TRANSPARENT | TEXTURE_WRAP(3, 3));
     reg_G3_POLYGON_ATTR = POLYGON_ATTRIBUTES(2, 31, 3);
     burstClock = (frame + 300) * (frame + 300) * (frame + 300) / 0x493e0;
     first = (burstClock - 250) / 50;
@@ -283,7 +283,7 @@ void WarningTitleIntro::Draw(s32 frame) {
     if (scale > 0) {
         scale = InvertFixed(scale);
     }
-    SetWarningTitleBillboardTexture(&mPokemonD, TEXTURE_BIT29 | TEXTURE_WRAP(3, 3));
+    SetWarningTitleBillboardTexture(&mPokemonD, TEXTURE_COLOR0_TRANSPARENT | TEXTURE_WRAP(3, 3));
     scale = Min(gWarningIntroScaleMax, scale);
     zoom = scale - FIXED12_UNIT;
     reg_G3_MTX_SCALE = zoom / 4;
@@ -330,23 +330,23 @@ void Back2::Draw(s32 frame) {
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcfff) | 8;
     reg_G3_COLOR = COLOR15_WHITE;
     DrawScenery(frame);
-    SetWarningTitleBillboardTexture(&mCopyright, TEXTURE_BIT29 | TEXTURE_WRAP(3, 3));
+    SetWarningTitleBillboardTexture(&mCopyright, TEXTURE_COLOR0_TRANSPARENT | TEXTURE_WRAP(3, 3));
     reg_G3_POLYGON_ATTR = POLYGON_ATTRIBUTES(0, 31, 3);
     reg_G3_BEGIN_VTXS = 1;
     mCopyright.Draw(0x80000, 0xb0000, -10);
     reg_G3_END_VTXS = 0;
     reg_G3_POLYGON_ATTR = POLYGON_ATTRIBUTES(33, 31, 3);
-    SetWarningTitleBillboardTexture(&mRangerLogoBack, TEXTURE_BIT29 | TEXTURE_WRAP(3, 3));
+    SetWarningTitleBillboardTexture(&mRangerLogoBack, TEXTURE_COLOR0_TRANSPARENT | TEXTURE_WRAP(3, 3));
     reg_G3_BEGIN_VTXS = 1;
     mRangerLogoBack.Draw(0x89000, 0x42000, -9);
     reg_G3_END_VTXS = 0;
     reg_G3_POLYGON_ATTR = POLYGON_ATTRIBUTES(33, 31, 3);
-    SetWarningTitleBillboardTexture(&mRangerLogo, TEXTURE_BIT29 | TEXTURE_WRAP(3, 3));
+    SetWarningTitleBillboardTexture(&mRangerLogo, TEXTURE_COLOR0_TRANSPARENT | TEXTURE_WRAP(3, 3));
     reg_G3_BEGIN_VTXS = 1;
     mRangerLogo.Draw(0x92000, 0x44000, -10);
     reg_G3_END_VTXS = 0;
     SetWarningTitleBillboardTexture(&mShine, TEXTURE_WRAP(1, 1));
-    reg_G3_POLYGON_ATTR = POLYGON_ATTRIBUTES(33, 31, 3) | POLYGON_BIT14;
+    reg_G3_POLYGON_ATTR = POLYGON_ATTRIBUTES(33, 31, 3) | POLYGON_DEPTH_EQUAL;
     shineTime = frame - 0x1c2;
     if (((shineTime / 40) & 15) == 0) {
         reg_G3_BEGIN_VTXS = 1;
@@ -427,13 +427,13 @@ void Land2::DrawCloud(s32 kind, s16 offsetX, s16 phase) {
     s32 perspective;
     switch (kind) {
         case 0:
-            SetWarningTitleBillboardTexture(&mCloudA, TEXTURE_BIT29 | TEXTURE_WRAP(3, 3));
+            SetWarningTitleBillboardTexture(&mCloudA, TEXTURE_COLOR0_TRANSPARENT | TEXTURE_WRAP(3, 3));
             break;
         case 1:
-            SetWarningTitleBillboardTexture(&mCloudB, TEXTURE_BIT29 | TEXTURE_WRAP(3, 3));
+            SetWarningTitleBillboardTexture(&mCloudB, TEXTURE_COLOR0_TRANSPARENT | TEXTURE_WRAP(3, 3));
             break;
         case 2:
-            SetWarningTitleBillboardTexture(&mCloudC, TEXTURE_BIT29 | TEXTURE_WRAP(3, 3));
+            SetWarningTitleBillboardTexture(&mCloudC, TEXTURE_COLOR0_TRANSPARENT | TEXTURE_WRAP(3, 3));
             break;
     }
     perspective = InvertFixed(phase * 8 + FIXED12_UNIT);
@@ -448,7 +448,7 @@ void Land2::DrawCloud(s32 kind, s16 offsetX, s16 phase) {
 void Land2::DrawOnidrill(s32 frame, s32 x, s32 y, s32 z, s32 scale, s32 angle) {
     G3X_InitMtxStack();
     reg_G3_POLYGON_ATTR = POLYGON_ATTRIBUTES(1, 30, 3) | POLYGON_MODE(1);
-    SetWarningTitleBillboardTexture(&mOnidrill1, TEXTURE_BIT29 | TEXTURE_WRAP(0, 3));
+    SetWarningTitleBillboardTexture(&mOnidrill1, TEXTURE_COLOR0_TRANSPARENT | TEXTURE_WRAP(0, 3));
     reg_G3_MTX_MODE = 2;
     reg_G3_MTX_TRANS = x;
     reg_G3_MTX_TRANS = y;
@@ -519,7 +519,7 @@ void Sea2::DrawScenery(u32 frame) {
         } while (column < 17);
         reg_G3_END_VTXS = bottomZ;
     }
-    SetWarningTitleBillboardTexture(&mLight, TEXTURE_BIT29 | TEXTURE_WRAP(3, 3));
+    SetWarningTitleBillboardTexture(&mLight, TEXTURE_COLOR0_TRANSPARENT | TEXTURE_WRAP(3, 3));
     reg_G3_POLYGON_ATTR = POLYGON_ALPHA((WarningTitleCos(frame * 0xfa0) + FIXED12_UNIT) / 2 * 12 / FIXED12_UNIT + 19) |
                           (POLYGON_ID(1) | POLYGON_FACES(3));
     reg_G3_BEGIN_VTXS = 1;
@@ -571,7 +571,7 @@ void Sea2::DrawBubble(s32 x, s32 y, s32 phase, s32 size) {
     scale = (_ll_mul(InvertFixed(phase * 8 + FIXED12_UNIT), size) + 0x800) >> 12;
     reg_G3_TEXIMAGE_PARAM = MakeWarningTitleTexParam(mBubble.mFormat, GetHighestBit(mBubble.mWidth - 1) - 2,
                                                      GetHighestBit(mBubble.mHeight - 1) - 2, mBubble.mTexOffset,
-                                                     TEXTURE_BIT29 | TEXTURE_WRAP(3, 3));
+                                                     TEXTURE_COLOR0_TRANSPARENT | TEXTURE_WRAP(3, 3));
     if (mBubble.mPlttOffset != -1) {
         reg_G3_TEXPLTT_BASE = mBubble.mPlttOffset >> (4 - (mBubble.mFormat == 2 ? 1 : 0));
     }
@@ -591,14 +591,14 @@ void Sea2::DrawMantainOrLovecass(s32 kind, s32 x, s32 y, s32 depth, s32 scale, s
     if (kind == 0) {
         reg_G3_TEXIMAGE_PARAM = MakeWarningTitleTexParam(mMantain.mFormat, GetHighestBit(mMantain.mWidth - 1) - 2,
                                                          GetHighestBit(mMantain.mHeight - 1) - 2, mMantain.mTexOffset,
-                                                         TEXTURE_BIT29 | TEXTURE_WRAP(0, 3));
+                                                         TEXTURE_COLOR0_TRANSPARENT | TEXTURE_WRAP(0, 3));
         if (mMantain.mPlttOffset != -1) {
             reg_G3_TEXPLTT_BASE = mMantain.mPlttOffset >> (4 - (mMantain.mFormat == 2 ? 1 : 0));
         }
     } else {
         reg_G3_TEXIMAGE_PARAM = MakeWarningTitleTexParam(mLovecass.mFormat, GetHighestBit(mLovecass.mWidth - 1) - 2,
                                                          GetHighestBit(mLovecass.mHeight - 1) - 2, mLovecass.mTexOffset,
-                                                         TEXTURE_BIT29 | TEXTURE_WRAP(0, 3));
+                                                         TEXTURE_COLOR0_TRANSPARENT | TEXTURE_WRAP(0, 3));
         if (mLovecass.mPlttOffset != -1) {
             reg_G3_TEXPLTT_BASE = mLovecass.mPlttOffset >> (4 - (mLovecass.mFormat == 2 ? 1 : 0));
         }
@@ -652,7 +652,7 @@ static inline void SetWarningTitleTexParamWrap(WarningTitleTexFormat format, s32
                                                u32 params) {
     reg_G3_TEXIMAGE_PARAM =
         ((sizeT << 23) | ((sizeS << 20) | ((texOffset >> 3) | (format << 26) | TEXCOORD_SOURCE_MODEL))) |
-        (params << 16) | TEXTURE_BIT29;
+        (params << 16) | TEXTURE_COLOR0_TRANSPARENT;
 }
 
 static inline void SetWarningForestTexParam(WarningTitleTexFormat format, s32 sizeS, s32 sizeT, u32 texOffset,
@@ -979,7 +979,7 @@ void Forest2::DrawLeaf(s16 x, s16 y, s32 scale, s32 angle) {
     reg_G3_MTX_TRANS = 0;
     reg_G3_TEXIMAGE_PARAM = MakeWarningTitleTexParam(mLeaf00.mFormat, GetHighestBit(mLeaf00.mWidth - 1) - 2,
                                                      GetHighestBit(mLeaf00.mHeight - 1) - 2, mLeaf00.mTexOffset,
-                                                     TEXTURE_BIT29 | TEXTURE_WRAP(3, 3));
+                                                     TEXTURE_COLOR0_TRANSPARENT | TEXTURE_WRAP(3, 3));
     if (mLeaf00.mPlttOffset != -1) {
         reg_G3_TEXPLTT_BASE = mLeaf00.mPlttOffset >> (4 - (mLeaf00.mFormat == 2 ? 1 : 0));
     }
@@ -994,7 +994,7 @@ void Forest2::DrawManky(s16 x, s16 y, s32 depth, s16 scale, s16 hopFrame, u8 isF
     hopFrame = 6 - hopFrame % 7;
     reg_G3_TEXIMAGE_PARAM = MakeWarningTitleTexParam(mManky.mFormat, GetHighestBit(mManky.mWidth - 1) - 2,
                                                      GetHighestBit(mManky.mHeight - 1) - 2, mManky.mTexOffset,
-                                                     TEXTURE_BIT29 | TEXTURE_WRAP(3, 3));
+                                                     TEXTURE_COLOR0_TRANSPARENT | TEXTURE_WRAP(3, 3));
     if (mManky.mPlttOffset != -1) {
         reg_G3_TEXPLTT_BASE = mManky.mPlttOffset >> (4 - (mManky.mFormat == 2 ? 1 : 0));
     }
@@ -1159,7 +1159,7 @@ void DrawWarningTitleFade(BOOL isBlack, s16 strength) {
     s32 alpha;
     s32 *limit;
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcfff) | 8;
-    reg_G3_TEXIMAGE_PARAM = TEXTURE_BIT29;
+    reg_G3_TEXIMAGE_PARAM = TEXTURE_COLOR0_TRANSPARENT;
     alpha = MUL_FIXED12_ROUNDED(strength, 31);
     limit = &gWarningFadeAlphaMax;
     if (*limit >= alpha) {

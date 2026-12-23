@@ -602,7 +602,7 @@ void DrawLineParticles(LineParticle *particles, s32 count, s32 frame) {
     angleIndex = (frame << 13 & 0xffff) >> 4 << 1;
     secondAngleIndex = ((frame << 13) + 0x5555 & 0xffff) >> 4 << 1;
     thirdAngleIndex = ((frame << 13) + 0xaaaa & 0xffff) >> 4 << 1;
-    reg_G3_TEXIMAGE_PARAM = TEXTURE_BIT29;
+    reg_G3_TEXIMAGE_PARAM = TEXTURE_COLOR0_TRANSPARENT;
     k = gSinCosTable[angleIndex + 1];
     firstSin = gSinCosTable[angleIndex];
     secondCos = gSinCosTable[secondAngleIndex + 1];
@@ -2404,7 +2404,7 @@ void DrawScreenFlash(CaptureLine *line) {
         } else {
             reg_G3_COLOR = 31;
         }
-        reg_G3_TEXIMAGE_PARAM = TEXTURE_BIT29;
+        reg_G3_TEXIMAGE_PARAM = TEXTURE_COLOR0_TRANSPARENT;
         reg_G3_POLYGON_ATTR = POLYGON_ATTRIBUTES(0, 31, 3);
         reg_G3_BEGIN_VTXS = 1;
         reg_G3_VTX_16 = PACK_HALFWORDS(-0x1000, -0x1000);

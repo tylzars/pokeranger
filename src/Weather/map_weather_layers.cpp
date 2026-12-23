@@ -771,7 +771,7 @@ void DrawMapWeatherPulseKiri(MapWeatherPulseKiri *kiri) {
         if (tintAlpha > 0) {
             reg_G3_COLOR = COLOR15_WHITE;
             reg_G3_POLYGON_ATTR = POLYGON_ALPHA(tintAlpha) | (POLYGON_ID(2) | POLYGON_FACES(3));
-            reg_G3_TEXIMAGE_PARAM = TEXTURE_BIT29;
+            reg_G3_TEXIMAGE_PARAM = TEXTURE_COLOR0_TRANSPARENT;
             reg_G3_BEGIN_VTXS = 1;
             reg_G3_VTX_16 = PACK_HALFWORDS(-0x1000, 0x1000);
             reg_G3_VTX_16 = 0;
@@ -955,7 +955,7 @@ void MapWeatherSmoke::Draw() {
         if (tintAlpha > 0) {
             reg_G3_COLOR = mColor;
             reg_G3_POLYGON_ATTR = POLYGON_ALPHA(tintAlpha) | (POLYGON_ID(2) | POLYGON_FACES(3));
-            reg_G3_TEXIMAGE_PARAM = TEXTURE_BIT29;
+            reg_G3_TEXIMAGE_PARAM = TEXTURE_COLOR0_TRANSPARENT;
             reg_G3_BEGIN_VTXS = 1;
             reg_G3_VTX_16 = PACK_HALFWORDS(-0x1000, 0x1000);
             reg_G3_VTX_16 = 0;
@@ -1531,7 +1531,7 @@ void DrawMapWeatherWCircle(MapWeatherWCircle *circle) {
     if (level > 0) {
         SetupWCircleDraw(circle, color);
         reg_G3_POLYGON_ATTR = POLYGON_ALPHA(level) | (POLYGON_ID(2) | POLYGON_FACES(3));
-        reg_G3_TEXIMAGE_PARAM = TEXTURE_BIT29;
+        reg_G3_TEXIMAGE_PARAM = TEXTURE_COLOR0_TRANSPARENT;
         reg_G3_BEGIN_VTXS = 1;
         reg_G3_VTX_16 = PACK_HALFWORDS(-0x1000, 0x1000);
         reg_G3_VTX_16 = 0;
