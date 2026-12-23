@@ -234,12 +234,12 @@ alias GetCellTerrain _Z14GetCellTerrainP7MapCollP11MapCellAttr 0
 alias GetCellCollision _Z16GetCellCollisionP7MapCollP11MapCellAttr 0
 alias AdjustProbeRadius _Z17AdjustProbeRadiusP7MapColli 0
 alias func_02058848 _Z13func_02058848P12Unk02058848AP12MapFgmHandle 0
-alias StartGraySmoke _Z14StartGraySmokeP19MapWeatherSmokeViewP4Vec3 0
-alias StartMagentaSmoke _Z17StartMagentaSmokeP19MapWeatherSmokeViewP4Vec3 0
-alias StartDarkGraySmoke _Z18StartDarkGraySmokeP19MapWeatherSmokeViewP4Vec3 0
-alias StartWhiteSmoke _Z15StartWhiteSmokeP19MapWeatherSmokeViewP4Vec3 0
-alias FadeOutMapWeatherPulseKiri _Z26FadeOutMapWeatherPulseKiriP13PulseKiriViewi 0
-alias FadeInMapWeatherPulseKiri _Z25FadeInMapWeatherPulseKiriP13PulseKiriViewi 0
+alias StartGraySmoke _Z14StartGraySmokeP13MapWeatherSetP4Vec3 0
+alias StartMagentaSmoke _Z17StartMagentaSmokeP13MapWeatherSetP4Vec3 0
+alias StartDarkGraySmoke _Z18StartDarkGraySmokeP13MapWeatherSetP4Vec3 0
+alias StartWhiteSmoke _Z15StartWhiteSmokeP13MapWeatherSetP4Vec3 0
+alias FadeOutMapWeatherPulseKiri _Z26FadeOutMapWeatherPulseKiriP19MapWeatherPulseKirii 0
+alias FadeInMapWeatherPulseKiri _Z25FadeInMapWeatherPulseKiriP19MapWeatherPulseKirii 0
 alias ExchangeFirstByte _Z17ExchangeFirstBytePhS_ 0
 alias ExchangeSecondByte _Z18ExchangeSecondBytePhS_ 0
 alias func_02062958 _Z13func_02062958P11Unk02063384i 0
@@ -1995,7 +1995,7 @@ alias func_0201ded0 _ZN7ModeMgr8func_v72Eiii 0
 alias func_0201deec _ZN7ModeMgr8func_v73Ei 0
 alias func_0201df0c _ZN7ModeMgr8func_v74Eii 0
 alias func_0201df24 _ZN7ModeMgr8func_v75Eii 0
-alias func_0201df3c _ZN7ModeMgr8func_v76Eii 0
+alias func_0201df3c _ZN7ModeMgr8func_v76EiP18UnkStruct_020346f0 0
 alias func_0201df94 _ZN7ModeMgr8func_v79Ei 0
 alias func_0201dfb4 _ZN7ModeMgr8func_v80Ei 0
 alias func_0201dfd0 _ZN7ModeMgr8func_v81Ei 0
@@ -2172,7 +2172,7 @@ alias func_0201d7d4 _ZN8ModeBase8func_v72Eiii 0
 alias func_0201d7d8 _ZN8ModeBase8func_v73Ei 0
 alias func_0201d7dc _ZN8ModeBase8func_v74Eii 0
 alias func_0201d7e0 _ZN8ModeBase8func_v75Eii 0
-alias func_0201d7e4 _ZN8ModeBase8func_v76Eii 0
+alias func_0201d7e4 _ZN8ModeBase8func_v76EiP18UnkStruct_020346f0 0
 alias func_0201d7e8 _ZN8ModeBase8func_v77EiP18UnkStruct_020346f0i 0
 alias func_0201d7ec _ZN8ModeBase8func_v78EiP18UnkStruct_020346f0 0
 alias func_0201d7f0 _ZN8ModeBase8func_v79Ei 0
@@ -3233,9 +3233,9 @@ alias func_0204fcc8 _Z13func_0204fcc8P3Mapi 0
 alias func_0204fd08 _Z13func_0204fd08P3Mapi 0
 alias func_0204fd28 _Z13func_0204fd28Pvj 0
 alias func_0204fd64 _Z13func_0204fd64P3Map 0
-alias func_0204ff1c _Z13func_0204ff1cP9MapSnatch 0
-alias func_0204ff28 _Z13func_0204ff28P9MapSnatchjj 0
-alias func_0204ff50 _Z13func_0204ff50P9MapSnatch 0
+alias func_0204ff1c _Z13func_0204ff1cP3Map 0
+alias func_0204ff28 _Z13func_0204ff28P3Mapjj 0
+alias func_0204ff50 _Z13func_0204ff50P3Map 0
 alias func_0204ff5c _Z13func_0204ff5cP3Mapj 0
 alias func_0204ff84 _Z13func_0204ff84Pvj 0
 alias func_02050008 _Z13func_02050008Pvj 0
@@ -3243,7 +3243,7 @@ alias func_0205008c _Z13func_0205008cPvj 0
 alias func_02050110 _Z13func_02050110Pvj 0
 alias func_0205017c _Z13func_0205017cPvj 0
 alias func_020501e4 _Z13func_020501e4PvP9MapRecord 0
-alias func_02050244 _Z13func_02050244PvP9MapRecord 0
+alias func_02050244 _Z13func_02050244P3MapP9MapRecord 0
 alias func_020502bc _Z13func_020502bcP3Mapi 0
 alias func_02050318 _Z13func_02050318P3Mapii 0
 alias func_0205032c _Z13func_0205032cP3Mapi 0
@@ -4966,7 +4966,7 @@ alias func_02094498 _ZN8Yakumono13func_020043f4EP4Vec3i 0
 alias func_02094528 _ZN8YakumonoD0Ev 0
 alias func_020946d8 _ZN8YakumonoD1Ev 0
 alias func_020950cc _Z13func_020950ccP3Mapi 0
-alias func_02095104 _Z13func_02095104Pvi 0
+alias func_02095104 _Z13func_02095104P3Mapi 0
 alias func_020951d8 _Z13func_020951d8P12Unk02092d04Bi 0
 alias func_02095240 _Z13func_02095240P12Unk02092d04BiP18AnimChannelCommandP8Yakumono 0
 alias func_02095264 _Z13func_02095264P12Unk02092d04BP8Yakumonoi 0
@@ -5029,7 +5029,7 @@ alias UpdateTrialEnd _Z14UpdateTrialEndP5Trial 0
 alias StartTrialFailure _Z17StartTrialFailureP5Trial 0
 alias StartTrialSuccess _Z17StartTrialSuccessP5Trial 0
 alias func_020a693c _Z13func_020a693cP5Trial 0
-alias func_020a6954 _Z13func_020a6954P5Triali 0
+alias func_020a6954 _Z13func_020a6954P5TrialP18UnkStruct_020346f0 0
 alias GetTrialTime _Z12GetTrialTimeP5Trial 0
 alias IsTrialTimed _Z12IsTrialTimedP5Trial 0
 alias UpdateTrialStart _Z16UpdateTrialStartP5Trial 0
@@ -6008,7 +6008,7 @@ alias func_02040254 _ZN3Map8vfunc_30Ev 0
 alias func_02049e1c _ZN9MapSnatch8vfunc_21EP18UnkStruct_020346f0 0
 alias func_0204ac68 _ZN9MapSnatch7vfunc_2Ev 0
 alias func_020569d0 _ZN7MapDataC2Ei 0
-alias func_02002f4c _ZN3Map8vfunc_13EP4Vec3 0
+alias func_02002f4c _ZN3Map8vfunc_13EPK4Vec3 0
 alias GetMapPokemonList _ZN3Map8vfunc_10Ev 0
 alias func_0202145c _ZN3Map8vfunc_50EP12Unk02003260Ai 0
 alias func_02023160 _ZN3Map8vfunc_38Ev 0

@@ -91,7 +91,7 @@ public:
     virtual void func_v18();
     virtual void func_v19(s32 a);
     virtual void func_v20();
-    virtual s32 func_v21(s32 a);
+    virtual s32 func_v21(UnkStruct_020346f0 *a);
     virtual s32 func_v22();
     virtual void func_v23();
     virtual void func_v24();

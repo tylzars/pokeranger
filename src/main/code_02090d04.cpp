@@ -52,7 +52,7 @@ BOOL RestoreYakumonoCells(Yakumono *yakumono) {
             cell.mTerrain = cellOverride->mUnk_0a;
             RestoreMapCell(&yakumono->MapColl::mDisabled, map, &cell, cellOverride);
         }
-        func_0204fbb4((Map *) yakumono->MapAccess::mUnk_00, (Unk0204fc00B *) yakumono->mUnk_644);
+        func_0204fbb4(yakumono->MapAccess::mUnk_00, (Unk0204fc00B *) yakumono->mUnk_644);
         yakumono->mUnk_644 = NULL;
         return TRUE;
     }

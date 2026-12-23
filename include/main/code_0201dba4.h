@@ -172,7 +172,7 @@ public:
     virtual s32 func_v73(s32 a);
     virtual void func_v74(s32 a, s32 b);
     virtual void func_v75(s32 a, s32 b);
-    virtual s32 func_v76(s32 a, s32 b);
+    virtual s32 func_v76(s32 a, UnkStruct_020346f0 *b);
     virtual s32 func_v77(s32 a, UnkStruct_020346f0 *b, s32 c);
     virtual s32 func_v78(s32 a, UnkStruct_020346f0 *b);
     virtual s32 func_v79(s32 a);
@@ -553,7 +553,7 @@ public:
     virtual s32 func_v73(s32 a);
     virtual void func_v74(s32 a, s32 b);
     virtual void func_v75(s32 a, s32 b);
-    virtual s32 func_v76(s32 a, s32 b);
+    virtual s32 func_v76(s32 a, UnkStruct_020346f0 *b);
     virtual s32 func_v77(s32 a, UnkStruct_020346f0 *b, s32 c);
     virtual s32 func_v78(s32 a, UnkStruct_020346f0 *b);
     virtual s32 func_v79(s32 a);

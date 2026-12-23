@@ -111,7 +111,7 @@ void UnkStruct_020346f0::SpawnRecordEffect(Unk0206a318C *handle, int value, Vec3
     switch (mState) {
         case 12:
         case 13: {
-            MapWeatherSmokeView *receiver = (MapWeatherSmokeView *) &mUnk_2f8->mUnk_0374;
+            MapWeatherSet *receiver = &mUnk_2f8->mUnk_0374;
             if (receiver != NULL) {
                 switch (value) {
                     case 51:

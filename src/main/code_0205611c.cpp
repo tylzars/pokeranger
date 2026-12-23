@@ -39,14 +39,14 @@ s32 func_020567a0(Map **a, s32 b) {
 
 u32 func_02056784(Map **a) {
     if (*a != NULL) {
-        return func_0204ff1c((MapSnatch *) *a);
+        return func_0204ff1c(*a);
     }
     return 0x7fff;
 }
 
 u32 func_02056768(Map **a) {
     if (*a != NULL) {
-        return func_0204ff50((MapSnatch *) *a);
+        return func_0204ff50(*a);
     }
     return 0x7fff;
 }

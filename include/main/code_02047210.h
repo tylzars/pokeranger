@@ -399,7 +399,7 @@ public:
     virtual PokemonList *vfunc_10();
     virtual PokemonList *vfunc_11();
     virtual s32 vfunc_12(UnkStruct_02053f40 *a, s32 b);
-    virtual s32 vfunc_13(Vec3 *a);
+    virtual s32 vfunc_13(const Vec3 *a);
     virtual void vfunc_14(const Vec3 *a);
     virtual Vec3 *vfunc_15();
     virtual void vfunc_16(Vec3 *a);
@@ -936,9 +936,9 @@ extern Unk020f4584 gCollisionList;
 
 #include "main/code_02053f70.h"
 
-u16 func_0204ff1c(MapSnatch *a);
-void func_0204ff28(MapSnatch *a, u32 b, u32 c);
-u16 func_0204ff50(MapSnatch *a);
+u16 func_0204ff1c(Map *a);
+void func_0204ff28(Map *a, u32 b, u32 c);
+u16 func_0204ff50(Map *a);
 u32 func_0204ff5c(Map *a, u32 b);
 s32 func_0204ff84(void *a, u32 b);
 s32 func_02050008(void *a, u32 b);
@@ -946,7 +946,7 @@ s32 func_0205008c(void *a, u32 b);
 s32 func_02050110(void *a, u32 b);
 s32 func_0205017c(void *a, u32 b);
 s32 func_020501e4(void *a, MapRecord *b);
-Vec3 func_02050244(void *a, MapRecord *b);
+Vec3 func_02050244(Map *a, MapRecord *b);
 s32 func_020502bc(Map *a, s32 b);
 void func_02050318(Map *a, s32 b, s32 c);
 Vec3 func_0205032c(Map *a, s32 b);

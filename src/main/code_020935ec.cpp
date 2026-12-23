@@ -169,7 +169,7 @@ void func_02094104(Yakumono *a) {
     }
 }
 
-static inline void *func_02093ec8_inline(Yakumono *a) {
+static inline Map *func_02093ec8_inline(Yakumono *a) {
     MapMgr *d = data_020f44bc;
     Vec3 *v = a->vfunc_08();
     s32 i;
@@ -189,7 +189,7 @@ void func_02093ec8(Yakumono *a) {
     s32 k;
     r9 = 0;
     if (a->mUnk_516 != -1) {
-        void *s = a->MapAccess::mUnk_00;
+        Map *s = a->MapAccess::mUnk_00;
         if (s == 0) {
             s = func_02093ec8_inline(a);
         }

@@ -236,7 +236,7 @@ s32 GetTrialTime(Trial *trial) {
     return 0;
 }
 
-s32 func_020a6954(Trial *trial, s32 b) {
+s32 func_020a6954(Trial *trial, UnkStruct_020346f0 *b) {
     return trial->mMap->func_v21(b);
 }
 

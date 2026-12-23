@@ -166,7 +166,7 @@ s32 func_02002fa4(CharacterMgr *a, u32 b, Vec3 *c) {
     return -1;
 }
 
-s32 Map::vfunc_13(Vec3 *a) {
+s32 Map::vfunc_13(const Vec3 *a) {
     Vec3 v = *a;
     v.x -= mUnk_19ec.x;
     v.z -= mUnk_19ec.z;

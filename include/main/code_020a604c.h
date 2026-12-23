@@ -6,6 +6,7 @@ struct Unk02003260A;
 struct StreamSound;
 class UnkStruct_0204774c;
 struct Trial;
+class UnkStruct_020346f0;
 
 void InitStreamHeap(StreamSound *stream);
 StreamSound *InitStreamSound(StreamSound *stream);
@@ -24,7 +25,7 @@ s32 UpdateTrialEnd(Trial *trial);
 void StartTrialFailure(Trial *trial);
 void StartTrialSuccess(Trial *trial);
 s32 func_020a693c(Trial *trial);
-s32 func_020a6954(Trial *trial, s32 b);
+s32 func_020a6954(Trial *trial, UnkStruct_020346f0 *b);
 s32 GetTrialTime(Trial *trial);
 u8 IsTrialTimed(Trial *trial);
 BOOL UpdateTrialStart(Trial *trial);

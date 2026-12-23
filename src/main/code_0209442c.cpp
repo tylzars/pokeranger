@@ -77,9 +77,9 @@ static const Unk020054e0B data_020de4b0[19] = {
     {15, data_020eb9dc}, {16, data_020eb9dc}, {17, data_020eb9ec}, {18, data_020eb9ec},
 };
 
-Unk020935ecB *func_02095104(void *a, s32 b) {
-    if (a != 0 && ((Map *) a)->mUnk_19e4 != 0) {
-        return (Unk020935ecB *) func_02058e9c(((Map *) a)->mUnk_19e4, b);
+Unk020935ecB *func_02095104(Map *a, s32 b) {
+    if (a != 0 && a->mUnk_19e4 != 0) {
+        return (Unk020935ecB *) func_02058e9c(a->mUnk_19e4, b);
     }
     return 0;
 }
@@ -131,7 +131,7 @@ Yakumono::Yakumono(Unk02040018R *b, Map *c)
         mUnk_5c4[i] = 0;
     }
     if (c != 0) {
-        Yakumono **h = (Yakumono **) &c->mUnk_19a0;
+        Yakumono **h = &c->mUnk_19a0.mUnk_0000;
         mUnk_488 = *h;
         if (mUnk_488 != 0) {
             mUnk_488->mUnk_484 = this;

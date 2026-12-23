@@ -463,7 +463,6 @@ struct Unk020fb90c {
     union {
         /* 1d8 */ Map *mUnk_1d8;
         /* 1d8 */ UnkStruct_0204774c *mUnk_1d8B;
-        /* 1d8 */ Unk020fdeb4B *mUnk_1d8C;
     };
     /* 1dc */ u8 pad_1dc[0xc];
     /* 1e8 */ UnkStruct_020fae10 *mUnk_1e8;
@@ -919,7 +918,7 @@ public:
     virtual s32 func_v73(s32 a);
     virtual void func_v74(s32 a, s32 b);
     virtual void func_v75(s32 a, s32 b);
-    virtual s32 func_v76(s32 a, s32 b);
+    virtual s32 func_v76(s32 a, UnkStruct_020346f0 *b);
     virtual s32 func_v77(s32 a, UnkStruct_020346f0 *b, s32 c);
     virtual s32 func_v78(s32 a, UnkStruct_020346f0 *b);
     virtual s32 func_v79(s32 a);

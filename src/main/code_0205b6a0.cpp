@@ -492,7 +492,7 @@ void MapSpecialDragonWind::func_v4() {
     MapSpecial::func_v4();
     if (mUnk_05 == 0 && mUnk_04 == 0) {
         r = 0;
-        p = (MapWeatherSet *) &mUnk_08->mUnk_0374;
+        p = &mUnk_08->mUnk_0374;
         mUnk_86 = mUnk_86 + 1;
         switch (mUnk_80) {
             case 0:
@@ -1556,7 +1556,7 @@ MapSpecialScroll::MapSpecialScroll(Map *a, s32 b, s32 c) : MapSpecial(a) {
     mUnk_80 = 0;
     p = (ScrollPath *) ::operator new(0x44);
     if (p != 0) {
-        p = InitScrollPath(p, (Map *) a);
+        p = InitScrollPath(p, a);
     }
     mUnk_98 = p;
     func_0205bafc(b);
@@ -1682,9 +1682,9 @@ MapSpecialSubmarine::MapSpecialSubmarine(Map *a, s32 b, s32 c, u8 d) : MapSpecia
         q->mUnk_94 = 1;
     }
     if (d != 0) {
-        MapWeatherLayers *t = &mUnk_08->mUnk_0374;
+        MapWeatherSet *t = &mUnk_08->mUnk_0374;
         t->mKiriZentaiOn = 1;
-        ShowMapWeatherKiriZentai((MapWeatherKiriZentai *) ((u8 *) t + 0x408));
+        ShowMapWeatherKiriZentai(&t->mKiriZentai);
     }
 }
 
@@ -1699,12 +1699,12 @@ void MapSpecialSubmarine::func_v3(Unk0205dbd4A *a) {
     mUnk_9c = *((u8 *) a + 0x50);
     mUnk_a0 = a->mUnk_54[0].mUnk_00;
     u8 c = mUnk_9c;
-    MapWeatherLayers *t = &mUnk_08->mUnk_0374;
+    MapWeatherSet *t = &mUnk_08->mUnk_0374;
     t->mKiriZentaiOn = c;
     if (c != 0) {
-        ShowMapWeatherKiriZentai((MapWeatherKiriZentai *) ((u8 *) t + 0x408));
+        ShowMapWeatherKiriZentai(&t->mKiriZentai);
     } else {
-        HideMapWeatherKiriZentai((MapWeatherKiriZentai *) ((u8 *) t + 0x408));
+        HideMapWeatherKiriZentai(&t->mKiriZentai);
     }
 }
 

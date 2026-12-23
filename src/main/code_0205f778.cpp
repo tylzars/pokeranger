@@ -714,7 +714,7 @@ MapWeatherPulseKiri *ReleaseMapWeatherPulseKiri(MapWeatherPulseKiri *kiri) {
     return kiri;
 }
 
-void FadeInMapWeatherPulseKiri(PulseKiriView *view, s32 frames) {
+void FadeInMapWeatherPulseKiri(MapWeatherPulseKiri *view, s32 frames) {
     if (frames == 0) {
         view->mFadeTargetLevel = 0x1000;
         view->mFadeLevel = view->mFadeTargetLevel;
@@ -727,7 +727,7 @@ void FadeInMapWeatherPulseKiri(PulseKiriView *view, s32 frames) {
     view->mFastScroll = 0;
 }
 
-void FadeOutMapWeatherPulseKiri(PulseKiriView *view, s32 frames) {
+void FadeOutMapWeatherPulseKiri(MapWeatherPulseKiri *view, s32 frames) {
     if (frames == 0) {
         view->mFadeTargetLevel = 0;
         view->mFadeLevel = view->mFadeTargetLevel;

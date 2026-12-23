@@ -2,18 +2,18 @@
 #include "main/code_02003260.h"
 #include "main/code_02047210.h"
 
-void StartWhiteSmoke(MapWeatherSmokeView *view, Vec3 *position) {
+void StartWhiteSmoke(MapWeatherSet *view, Vec3 *position) {
     if (position != 0) {
-        view->mWhiteSmokeHasPosition = 1;
-        view->mWhiteSmokeX = position->x;
-        view->mWhiteSmokeY = position->y;
-        view->mWhiteSmokeZ = position->z;
+        view->mWhiteSmoke.mHasPosition = 1;
+        view->mWhiteSmoke.mPosition.x = position->x;
+        view->mWhiteSmoke.mPosition.y = position->y;
+        view->mWhiteSmoke.mPosition.z = position->z;
     } else {
-        view->mWhiteSmokeHasPosition = 0;
+        view->mWhiteSmoke.mHasPosition = 0;
     }
-    view->mWhiteSmokePulses = 0;
-    view->mWhiteSmokeAutoFadeOut = 1;
-    view->mWhiteSmokeHoldTimer = 20;
+    view->mWhiteSmoke.mPulses = 0;
+    view->mWhiteSmoke.mAutoFadeOut = 1;
+    view->mWhiteSmoke.mHoldTimer = 20;
     view->mWhiteSmoke.StartFadeIn(120);
 }
 
@@ -27,51 +27,51 @@ static inline BOOL func_0205f5f4_inline(Unk02003260P *record) {
     return 0;
 }
 
-void StartDarkGraySmoke(MapWeatherSmokeView *view, Vec3 *position) {
+void StartDarkGraySmoke(MapWeatherSet *view, Vec3 *position) {
     if (position != 0) {
-        view->mDarkGraySmokeHasPosition = 1;
-        view->mDarkGraySmokeX = position->x;
-        view->mDarkGraySmokeY = position->y;
-        view->mDarkGraySmokeZ = position->z;
+        view->mDarkGraySmoke.mHasPosition = 1;
+        view->mDarkGraySmoke.mPosition.x = position->x;
+        view->mDarkGraySmoke.mPosition.y = position->y;
+        view->mDarkGraySmoke.mPosition.z = position->z;
     } else {
-        view->mDarkGraySmokeHasPosition = 0;
+        view->mDarkGraySmoke.mHasPosition = 0;
     }
     Unk02003260P *record = view->mMap->mUnk_1a68;
     if (func_0205f5f4_inline(record)) {
-        view->mDarkGraySmokeDrawsTint = 0;
+        view->mDarkGraySmoke.mDrawsTint = 0;
     }
-    view->mDarkGraySmokePulses = 0;
-    view->mDarkGraySmokeAutoFadeOut = 1;
-    view->mDarkGraySmokeHoldTimer = 20;
+    view->mDarkGraySmoke.mPulses = 0;
+    view->mDarkGraySmoke.mAutoFadeOut = 1;
+    view->mDarkGraySmoke.mHoldTimer = 20;
     view->mDarkGraySmoke.StartFadeIn(120);
 }
 
-void StartMagentaSmoke(MapWeatherSmokeView *view, Vec3 *position) {
+void StartMagentaSmoke(MapWeatherSet *view, Vec3 *position) {
     if (position != 0) {
-        view->mMagentaSmokeHasPosition = 1;
-        view->mMagentaSmokeX = position->x;
-        view->mMagentaSmokeY = position->y;
-        view->mMagentaSmokeZ = position->z;
+        view->mMagentaSmoke.mHasPosition = 1;
+        view->mMagentaSmoke.mPosition.x = position->x;
+        view->mMagentaSmoke.mPosition.y = position->y;
+        view->mMagentaSmoke.mPosition.z = position->z;
     } else {
-        view->mMagentaSmokeHasPosition = 0;
+        view->mMagentaSmoke.mHasPosition = 0;
     }
-    view->mMagentaSmokePulses = 0;
-    view->mMagentaSmokeAutoFadeOut = 1;
-    view->mMagentaSmokeHoldTimer = 20;
+    view->mMagentaSmoke.mPulses = 0;
+    view->mMagentaSmoke.mAutoFadeOut = 1;
+    view->mMagentaSmoke.mHoldTimer = 20;
     view->mMagentaSmoke.StartFadeIn(120);
 }
 
-void StartGraySmoke(MapWeatherSmokeView *view, Vec3 *position) {
+void StartGraySmoke(MapWeatherSet *view, Vec3 *position) {
     if (position != 0) {
-        view->mGraySmokeHasPosition = 1;
-        view->mGraySmokeX = position->x;
-        view->mGraySmokeY = position->y;
-        view->mGraySmokeZ = position->z;
+        view->mGraySmoke.mHasPosition = 1;
+        view->mGraySmoke.mPosition.x = position->x;
+        view->mGraySmoke.mPosition.y = position->y;
+        view->mGraySmoke.mPosition.z = position->z;
     } else {
-        view->mGraySmokeHasPosition = 0;
+        view->mGraySmoke.mHasPosition = 0;
     }
-    view->mGraySmokePulses = 0;
-    view->mGraySmokeAutoFadeOut = 1;
-    view->mGraySmokeHoldTimer = 20;
+    view->mGraySmoke.mPulses = 0;
+    view->mGraySmoke.mAutoFadeOut = 1;
+    view->mGraySmoke.mHoldTimer = 20;
     view->mGraySmoke.StartFadeIn(120);
 }

@@ -88,18 +88,6 @@ void DrawMapWeatherPulseKiri(MapWeatherPulseKiri *kiri);
 void AnimateMapWeatherPulseKiri(MapWeatherPulseKiri *kiri);
 void UpdateMapWeatherPulseKiri(MapWeatherPulseKiri *kiri);
 
-struct PulseKiriView {
-    /* 00 */ u8 pad_00[0x11];
-    /* 11 */ u8 mFastScroll;
-    /* 12 */ u8 pad_12[2];
-    /* 14 */ s32 mFadeLevel;
-    /* 18 */ u8 pad_18[4];
-    /* 1c */ u16 mFadeFrames;
-    /* 1e */ u16 mFadeFrameCount;
-    /* 20 */ s32 mFadeStartLevel;
-    /* 24 */ s32 mFadeTargetLevel;
-};
-
 struct MapWeatherPulseKiri {
     /* 00 */ Map *mMap;
     /* 04 */ Unk020b63a0 mKiri3Dat;
@@ -118,8 +106,8 @@ struct MapWeatherPulseKiri {
     /* 30 */ s32 mExtraScrollPerFrame;
 };
 
-void FadeOutMapWeatherPulseKiri(PulseKiriView *view, s32 frames);
-void FadeInMapWeatherPulseKiri(PulseKiriView *view, s32 frames);
+void FadeOutMapWeatherPulseKiri(MapWeatherPulseKiri *view, s32 frames);
+void FadeInMapWeatherPulseKiri(MapWeatherPulseKiri *view, s32 frames);
 
 MapWeatherPulseKiri *ReleaseMapWeatherPulseKiri(MapWeatherPulseKiri *kiri);
 MapWeatherPulseKiri *InitMapWeatherPulseKiri(MapWeatherPulseKiri *kiri, Map *map);

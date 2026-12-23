@@ -9,9 +9,9 @@ void SetMapWeatherPulseKiri(MapWeatherLayers *view, int shown, int frames) {
     }
     if (shown) {
         view->mPulseKiriOn = 1;
-        FadeInMapWeatherPulseKiri((PulseKiriView *) &view->mPulseKiri, frames);
+        FadeInMapWeatherPulseKiri(&view->mPulseKiri, frames);
     } else {
         view->mPulseKiriOn = 0;
-        FadeOutMapWeatherPulseKiri((PulseKiriView *) &view->mPulseKiri, frames);
+        FadeOutMapWeatherPulseKiri(&view->mPulseKiri, frames);
     }
 }

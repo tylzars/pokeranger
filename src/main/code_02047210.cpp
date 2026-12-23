@@ -1036,9 +1036,8 @@ s32 func_020502bc(Map *a, s32 b) {
     return r;
 }
 
-Vec3 func_02050244(void *a, MapRecord *b) {
-    Map *p = (Map *) a;
-    Vec3 v = p->mUnk_19ec;
+Vec3 func_02050244(Map *a, MapRecord *b) {
+    Vec3 v = a->mUnk_19ec;
     v.x = v.x + ((b->mUnk_08 + (b->mUnk_04 * 8 + 4)) << 9);
     v.z = v.z + ((b->mUnk_06 * 8 + 4 - b->mUnk_09) << 9);
     return v;
@@ -1135,15 +1134,15 @@ u32 func_0204ff5c(Map *a, u32 b) {
     return func_02058b8c(a->mUnk_19e4, b);
 }
 
-u16 func_0204ff50(MapSnatch *a) {
+u16 func_0204ff50(Map *a) {
     return a->mUnk_1a7c[3].mColor;
 }
 
-void func_0204ff28(MapSnatch *a, u32 b, u32 c) {
+void func_0204ff28(Map *a, u32 b, u32 c) {
     StartColorFade(&a->mUnk_1a7c[3], b, 31, c);
 }
 
-u16 func_0204ff1c(MapSnatch *a) {
+u16 func_0204ff1c(Map *a) {
     return a->mUnk_1a7c[0].mColor;
 }
 

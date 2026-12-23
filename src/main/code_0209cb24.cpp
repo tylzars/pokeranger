@@ -24,7 +24,7 @@ void func_0209cf58(s32 a, s32 b, s32 c) {
     data_020f18c8->mUnk_08.func_0201e590(3);
     data_020f18c8->mUnk_08.func_0201e590(2);
     data_020f18c8->mUnk_08.func_0201e584(6);
-    func_0204f5b4((Map *) GetMemberCharacter(&gGameData->mParties[a], 0)->mUnk_2f8);
+    func_0204f5b4(GetMemberCharacter(&gGameData->mParties[a], 0)->mUnk_2f8);
     data_020f18c8->vfunc_83(b, c);
 }
 
@@ -137,7 +137,7 @@ s32 ScriptThread::func_0209cb24(s32) {
                 x = 0;
             }
             Map *q = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_2f8;
-            func_020503b4((Map *) q, x != 100 ? x * 40 : 0x1000);
+            func_020503b4(q, x != 100 ? x * 40 : 0x1000);
             mUnk_34[++mStackTop] = 0;
             break;
         }

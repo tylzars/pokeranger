@@ -94,7 +94,7 @@ void PlayerPad::func_v2(Unk02003260A *a) {
         c = 0;
     }
     if ((c & 0x4000) != 0) {
-        q = *((Map **) ((u8 *) p + 0x2f8));
+        q = p->mUnk_2f8;
         if (q != 0) {
             Vec3 *r = p->vfunc_130();
             d = r->z - q->mUnk_1a10.z - q->mUnk_19ec.z >> 9;

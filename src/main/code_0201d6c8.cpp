@@ -903,7 +903,7 @@ s32 ModeMgr::func_v77(s32 player, UnkStruct_020346f0 *character, s32 entryKind) 
     return 0;
 }
 
-s32 ModeMgr::func_v76(s32 player, s32 character) {
+s32 ModeMgr::func_v76(s32 player, UnkStruct_020346f0 *character) {
     if (mUnk_00064 != NULL) {
         return mUnk_00064->func_v76(player, character);
     }
@@ -1445,7 +1445,7 @@ s32 ModeBase::func_v77(s32 player, UnkStruct_020346f0 *character, s32 entryKind)
     return 0;
 }
 
-s32 ModeBase::func_v76(s32 player, s32 character) {
+s32 ModeBase::func_v76(s32 player, UnkStruct_020346f0 *character) {
     return 0;
 }
 
