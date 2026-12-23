@@ -195,8 +195,8 @@ s32 Unk0209b244B::func_020a1910(s32) {
 s32 Unk0209b244B::func_020a18b8(s32) {
     Unk02040018E *k = func_02017b74(&data_020f18ac->mUnk_60dc[mUnk_160], 0)->mUnk_2f8;
     if (k != 0) {
-        Unk02065784 *q = &k->mUnk_1948;
-        if (q->mUnk_00 != 0 || q->mUnk_28 != 0) {
+        ScreenShake *q = &k->mUnk_1948;
+        if (q->mRandomShakeEnabled != 0 || q->mPatternId != 0) {
             return 1;
         }
     }

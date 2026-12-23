@@ -62,7 +62,7 @@ void func_02054d80(MapBg *a);
 u8 func_02054d8c(MapBg *a);
 u8 func_02054d94(MapBg *a);
 
-struct Unk020f458c;
+struct LineScrollMgr;
 
 extern Unk020f44cc *data_020f44cc;
 

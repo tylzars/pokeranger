@@ -14,7 +14,7 @@
 enum SweepLengthSquared { SWEEP_LENGTH_ZERO };
 
 extern "C" void ApplySplitLineScroll(s32 line, s32 layer) {
-    s32 *offset = &data_020f4590[layer].mUnk_0c;
+    s32 *offset = &gLineScrollLayers[layer].mOffset;
     s32 shift;
     if (offset[1] < 0) {
         return;
@@ -24,7 +24,7 @@ extern "C" void ApplySplitLineScroll(s32 line, s32 layer) {
     } else {
         shift = 4 - offset[0];
     }
-    if (data_020f4590[layer].mUnk_08 == 0) {
+    if (gLineScrollLayers[layer].mAffine == 0) {
         func_01ffece4(layer, 0, shift);
     }
 }
@@ -50,7 +50,7 @@ extern "C" void ApplyLineScrollsAtHBlank(u32 unused) {
     }
 }
 
-extern "C" s32 TryGetShapeOffset(Unk020651f8 *first, Vec3 *offset, Unk020651f8 *second, s32 range) {
+extern "C" s32 TryGetShapeOffset(CollisionShape *first, Vec3 *offset, CollisionShape *second, s32 range) {
     offset->x = first->mPosX - second->mPosX;
     if (offset->x > 0) {
         if (offset->x > range) {
@@ -72,8 +72,8 @@ extern "C" s32 TryGetShapeOffset(Unk020651f8 *first, Vec3 *offset, Unk020651f8 *
 }
 
 extern "C" s32 func_01ffea60(void *firstArg, void *secondArg) {
-    Unk020651f8 *shape = (Unk020651f8 *) firstArg;
-    Unk020651f8 *other = (Unk020651f8 *) secondArg;
+    CollisionShape *shape = (CollisionShape *) firstArg;
+    CollisionShape *other = (CollisionShape *) secondArg;
     Vec3 offset;
     s32 reach = shape->mScaledExtent + other->mScaledExtent;
     if (TryGetShapeOffset(shape, &offset, other, reach) == 0) {

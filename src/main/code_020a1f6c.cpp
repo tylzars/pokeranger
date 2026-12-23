@@ -216,7 +216,7 @@ s32 Unk0209b244B::func_020a29b0(s32) {
     Unk02003260A *o = (Unk02003260A *) func_02017b74(&data_020f18ac->mUnk_60dc[mUnk_160], 0);
     Unk02040018E *r = o->mUnk_2f8;
     if (r != 0) {
-        func_02065784(&r->mUnk_1948, x);
+        StartShakePattern(&r->mUnk_1948, x);
     }
     return 3;
 }
@@ -225,7 +225,7 @@ s32 Unk0209b244B::func_020a2964(s32) {
     Unk02003260A *o = (Unk02003260A *) func_02017b74(&data_020f18ac->mUnk_60dc[mUnk_160], 0);
     Unk02040018E *r = o->mUnk_2f8;
     if (r != 0) {
-        func_02065784(&r->mUnk_1948, 0);
+        StartShakePattern(&r->mUnk_1948, 0);
     }
     return 3;
 }
@@ -235,8 +235,8 @@ s32 Unk0209b244B::func_020a28fc(s32) {
     Unk02003260A *o = (Unk02003260A *) func_02017b74(&data_020f18ac->mUnk_60dc[mUnk_160], f);
     Unk02040018E *r = o->mUnk_2f8;
     if (r != 0) {
-        Unk02065784 *t = &r->mUnk_1948;
-        if (t->mUnk_00 != 0 || t->mUnk_28 != 0) {
+        ScreenShake *t = &r->mUnk_1948;
+        if (t->mRandomShakeEnabled != 0 || t->mPatternId != 0) {
             f = 1;
         }
     }

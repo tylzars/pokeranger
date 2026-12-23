@@ -842,12 +842,12 @@ public:
     virtual ~ModeFieldInit() {}
 };
 
-struct Unk0210b9d8F : public Unk020f46b4 {
+struct Unk0210b9d8F : public EffectCsvTables {
     Unk0210b9d8F() {
-        func_02069824(this);
+        LoadEffectCsvTables(this);
     }
     ~Unk0210b9d8F() {
-        func_02069804(this);
+        ReleaseEffectCsvTables(this);
     }
 
     /* 08 */ u8 pad_08[0x24];

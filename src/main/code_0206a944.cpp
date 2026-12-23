@@ -32,9 +32,9 @@ Unk020655e0B *SpawnEmitterEffect(Unk0206a944 *manager, Unk0206a318B *emitter) {
     effect = manager->mFreeList;
     if (effect != NULL) {
         request = (Unk0206a944B *) GetEffectReqCsvRow(gEffectCsvTables, emitter->mUnk_00);
-        chars =
-            func_020648bc(manager->mFileCache,
-                          BuildEffectReqFilePath((EffectPathView *) gEffectCsvTables, (const char *) request)->mText);
+        chars = FindOrLoadEffectFile(
+            manager->mFileCache,
+            BuildEffectReqFilePath((EffectPathView *) gEffectCsvTables, (const char *) request)->mText);
         if (chars != NULL) {
             row = (Unk0206a944C *) GetEffectCsvRow(gEffectCsvTables, emitter->mUnk_00);
             func_020b11e8(row->mHitExtentPercent << 12, 100);

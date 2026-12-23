@@ -1593,11 +1593,11 @@ void UnkStruct_02007bc4::func_02010b18() {
     }
 }
 
-void UnkStruct_02007bc4::vfunc_14c(Unk0206549c *b) {
+void UnkStruct_02007bc4::vfunc_14c(HitArea *b) {
     s32 c;
     s32 d;
     s32 e;
-    s32 f = b->mUnk_48;
+    s32 f = b->mKindBits;
     if (mUnk_615 != 0) {
         return;
     }
@@ -1630,9 +1630,9 @@ void UnkStruct_02007bc4::vfunc_14c(Unk0206549c *b) {
     v.x = p->x;
     v.y = p->y;
     v.z = p->z;
-    w.x = b->mUnk_00;
-    w.y = b->mUnk_04;
-    w.z = b->mUnk_08;
+    w.x = b->mPosX;
+    w.y = b->mPosY;
+    w.z = b->mPosZ;
     func_020b141c(&v, &w);
     if (c != 0) {
         if (func_020b1228(&v) == 0) {

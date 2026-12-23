@@ -115,7 +115,7 @@ inline Unk02048accH::Unk02048accH() {
 }
 
 inline Unk020f4584::~Unk020f4584() {
-    data_020f4584 = 0;
+    gCollisionListPointer = 0;
 }
 
 static const Unk02048fd0A data_020dd990[5] = {{0, 0, 0}, {4, 16, 1}, {8, 32, 1}, {12, 48, 1}, {16, 64, 1}};
@@ -130,7 +130,7 @@ static const Unk020dd9cc data_020dd9cc[7] = {
     {0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
 };
 
-Unk020f4584 data_020f44b8;
+Unk020f4584 gCollisionList;
 MapMgr *data_020f44bc = 0;
 
 inline void MapSpecial::func_v17(s32 a, s32 b) {
@@ -532,7 +532,7 @@ Map::Map(Unk0204efa8A *a, Unk020519ccB *b, s32 c, s32 d, s32 e)
         func_0204fad4(this, 1, 0, b->mUnk_1e54);
     }
     if (b != 0 && b->mUnk_1e50 != 0) {
-        func_02065784(&mUnk_1948, b->mUnk_1e50);
+        StartShakePattern(&mUnk_1948, b->mUnk_1e50);
     }
     Unk02003260P *z = mUnk_1a68;
     if (!func_020519cc_inline(z) && !func_020519cc_inline_b(z)) {
@@ -590,8 +590,8 @@ void Map::func_02051260(Unk020519ccB *a) {
     a->mUnk_1e48 = 1;
     a->mUnk_1e4c = mUnk_04;
     a->mUnk_1e50 = 0;
-    if (mUnk_1948.mUnk_00 != 0 || mUnk_1948.mUnk_28 != 0) {
-        s32 t = mUnk_1948.mUnk_28;
+    if (mUnk_1948.mRandomShakeEnabled != 0 || mUnk_1948.mPatternId != 0) {
+        s32 t = mUnk_1948.mPatternId;
         if ((u32) (t - 5) <= 3) {
             a->mUnk_1e50 = t;
         }
@@ -629,7 +629,7 @@ void Map::func_02051100() {
         }
         u8 t = mUnk_1a33;
         if (t == 0) {
-            func_0206576c(&mUnk_1948);
+            StartShakePattern3(&mUnk_1948);
         } else if (t == 50) {
             mUnk_1a2a = 1;
         } else if (t == 60) {
@@ -765,8 +765,8 @@ s32 Map::vfunc_3() {
     func_02090df4(&mUnk_19a0);
     func_020afaf4(&mUnk_19a4);
     func_0206c054(&mUnk_19b0);
-    func_02065244(&mUnk_0798);
-    func_020649c4(&data_020f44b8);
+    UpdateHitAreas(&mUnk_0798);
+    UpdateCollisions(&gCollisionList);
     func_020657c4(&mUnk_1948);
     func_02007b20((Unk02003260G *) &mUnk_1920);
     UpdatePokemonMovement((PokemonList *) &mUnk_1924);
@@ -1585,7 +1585,7 @@ MapSnatch::MapSnatch(Unk0204efa8A *a)
                 mUnk_1bc8[e].mUnk_0e = 0;
             }
         }
-        func_020648bc(mUnk_19b0.mUnk_0024.mUnk_04, "ef/dekai_kira_l.dat");
+        FindOrLoadEffectFile(mUnk_19b0.mUnk_0024.mUnk_04, "ef/dekai_kira_l.dat");
     }
     {
         Vec3 w;
@@ -2236,7 +2236,7 @@ void func_0204d780(MapSnatch *a) {
     a->mUnk_1ba2 = 0;
     a->vfunc_79();
     data_020f1878->mUnk_54.mUnk_01 = 1;
-    func_02065784(&a->mUnk_1948, 7);
+    StartShakePattern(&a->mUnk_1948, 7);
 }
 
 void func_0204d6e0(MapSnatch *a) {
@@ -3441,8 +3441,8 @@ s32 MapSnatch::vfunc_3() {
                 UpdatePokemonList(&mUnk_1b4c);
             }
             func_0206c054(&mUnk_19b0);
-            func_020649c4(&data_020f44b8);
-            func_02065244(&mUnk_0798);
+            UpdateCollisions(&gCollisionList);
+            UpdateHitAreas(&mUnk_0798);
             func_020657c4(&mUnk_1948);
             if (b != 0) {
                 UpdatePokemonMovement((PokemonList *) &mUnk_1924);
@@ -4203,7 +4203,7 @@ void MapSnatch::vfunc_70(s32 a) {
     u32 c = data_020dd990[a].mUnk_08;
     u32 d = data_020dd990[a].mUnk_00;
     u32 e = data_020dd990[a].mUnk_04;
-    func_02065784(&mUnk_1948, c);
+    StartShakePattern(&mUnk_1948, c);
     if (mUnk_1bac < a) {
         mUnk_1bac = a;
         mUnk_1bb4 = d;

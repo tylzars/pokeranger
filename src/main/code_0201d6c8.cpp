@@ -331,7 +331,7 @@ ModeMgr::ModeMgr() : mUnk_00064(NULL), mUnk_00068(0), mUnk_0006c(0) {
     func_02090c44(&mUnk_0ceac);
     func_020b0838(&mUnk_0cec0);
     func_020a92d8(&mUnk_0ced4);
-    func_020662ec(&mUnk_0ceec);
+    InitLineScroll(&mUnk_0ceec);
     func_020a5b44(&mUnk_0cf14);
     mUnk_0cf64.func_02014974();
     func_0201b944(&mUnk_143e0);
@@ -357,7 +357,7 @@ ModeMgr::~ModeMgr() {
     func_0201b900(&mUnk_143e0);
     mUnk_0cf64.func_0201493c();
     func_020a5b24(&mUnk_0cf14);
-    data_020f458c = NULL;
+    gLineScrollMgr = NULL;
     func_020a92b4(&mUnk_0ced4);
     func_020b0820(&mUnk_0cec0);
     func_02090c28(&mUnk_0ceac);
@@ -414,7 +414,7 @@ void ModeMgr::func_0201e8d0() {
     func_020292a0(&mUnk_01360.mUnk_5a78);
     func_0201ffac(this);
     func_020a5a50(&mUnk_0cf14);
-    func_02065f9c(&mUnk_0ceec);
+    UpdateLineScrolls(&mUnk_0ceec);
 }
 
 s32 ModeMgr::func_v0(s32 a, u8 b) {

@@ -62,7 +62,7 @@ void Pokemon::func_v2(CollCommon *a) {
     Vec3 v;
     Vec3 u;
     Vec3 w;
-    switch (a->mUnk_04) {
+    switch (a->mKindBits) {
         case 1:
         case 16:
         case 32:
@@ -84,7 +84,7 @@ void Pokemon::func_v2(CollCommon *a) {
 
 s32 func_0202dfa0(UnkStruct_020346f0 *a) {
     s32 n;
-    Unk0206549c *p;
+    HitArea *p;
     s32 f;
     UnkStruct_020346f0 *z;
     s32 y;
@@ -102,18 +102,18 @@ s32 func_0202dfa0(UnkStruct_020346f0 *a) {
     z = 0;
     y = 0;
     if (&data_020f44bc->mUnk_6f2c->mUnk_798 != 0) {
-        for (p = data_020f44bc->mUnk_6f2c->mUnk_798.mUnk_00; p != 0; p = func_020655d8(p)) {
-            if ((p->mUnk_44 & 1) != 0) {
-                f = (((IsCharacterHandleValid(&p->mUnk_2c) != 0) ? ((UnkStruct_020346f0 *) p->mUnk_2c.mUnk_00) : (z)) ==
+        for (p = data_020f44bc->mUnk_6f2c->mUnk_798.mHead; p != 0; p = GetNextHitArea(p)) {
+            if ((p->mFlags & 1) != 0) {
+                f = (((IsCharacterHandleValid(&p->mOwner) != 0) ? ((UnkStruct_020346f0 *) p->mOwner.mUnk_00) : (z)) ==
                      a)
                         ? (1)
                         : (y);
-                b = p->mUnk_45;
+                b = p->mTargetMask;
                 if (f != 0 && (b & 2) != 0 || f == 0 && (b & 4) != 0) {
-                    func_02064e58((CollCommon *) ((u32 *) ((u8 *) a + 0x2b8)));
+                    RefreshCollisionShape((CollCommon *) ((u32 *) ((u8 *) a + 0x2b8)));
                     n++;
                     if (func_01ffea60(p, (u8 *) a + 0x2c0) != 0) {
-                        func_02065610(p, (UnkStruct_02007bc4 *) a);
+                        CallOwnerOnHit(p, (UnkStruct_02007bc4 *) a);
                         a->vfunc_83(p);
                     }
                 }
@@ -123,13 +123,13 @@ s32 func_0202dfa0(UnkStruct_020346f0 *a) {
     return n;
 }
 
-void func_0202df94(UnkStruct_020346f0 *a, Unk0206549c *b) {
-    a->func_0203ea1c(b->mUnk_48, (Unk020655e0 *) b);
+void func_0202df94(UnkStruct_020346f0 *a, HitArea *b) {
+    a->func_0203ea1c(b->mKindBits, (Unk020655e0 *) b);
 }
 
 void func_0202df28(UnkStruct_020346f0 *a, Unk020655e0 *b, UnkStruct_020346f0 *c) {
     if (c->vfunc_2() == 1) {
-        if (func_02065658(b) == 29) {
+        if (GetHitEffectId(b) == 29) {
             a->func_020426a4();
             Vec3 *v = c->vfunc_76();
             a->mTargetX = v->x;

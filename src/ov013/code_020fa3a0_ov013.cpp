@@ -1771,7 +1771,7 @@ ModeCommuInit::ModeCommuInit() {
     func_020b1074(1, func_ov013_02104878);
     p = func_ov013_02104588_inline(::operator new(0x2c));
     data_ov013_021083e4 = p;
-    func_020648bc(p->mUnk_0024.mUnk_04, "ef/koori_pika_m.dat");
+    FindOrLoadEffectFile(p->mUnk_0024.mUnk_04, "ef/koori_pika_m.dat");
 }
 
 static inline void func_ov013_02103cf8_inline(Vec3 *a, Vec3 *b) {

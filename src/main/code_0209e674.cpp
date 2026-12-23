@@ -197,7 +197,7 @@ s32 Unk0209b244B::func_0209e674(s32 b) {
         case 22: {
             Unk02003260A *o = func_02003758(data_020f1884, mUnk_34[mUnk_28--]);
             if (o != 0) {
-                Unk02067cf4 r;
+                PolygonEffectRef r;
                 func_0206763c(&r, data_020f46b0, o, mUnk_34[mUnk_28--]);
             }
             mUnk_34[++mUnk_28] = 0;

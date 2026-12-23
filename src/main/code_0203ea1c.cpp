@@ -205,7 +205,7 @@ void UnkStruct_020346f0::func_0203ea1c(u32 b, Unk020655e0 *c) {
             if (f != 0 || h9 == 0 || c == 0) {
                 break;
             }
-            if (func_02065658(c) != 0x157) {
+            if (GetHitEffectId(c) != 0x157) {
                 if (IsHitEffectKept(c) == 0) {
                     RequestHitEffectFinish(c);
                 }

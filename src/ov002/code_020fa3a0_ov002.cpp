@@ -8673,11 +8673,11 @@ s32 Unk020fb90c::func_ov002_020fdeb4() {
         mUnk_08++;
     } else if (r4 == 18) {
         if (mUnk_08 == 0) {
-            func_02065e30(data_020f458c, 8, 32, 2, 2, 120, 127);
+            StartLineScrollWave(gLineScrollMgr, 8, 32, 2, 2, 120, 127);
         } else if (mUnk_08 == 60) {
             mUnk_1cC->func_ov002_020fe204();
         } else if (mUnk_08 == 120) {
-            func_02065bc8(data_020f458c, 255);
+            StopLineScrollWaves(gLineScrollMgr, 255);
         } else if (mUnk_08 > 120) {
             return 0;
         }

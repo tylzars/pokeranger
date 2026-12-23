@@ -2,11 +2,11 @@
 
 #pragma thumb off
 
-int func_02065300(Unk0206549cB *list, s32 areaId) {
-    Unk0206549c *area = func_0206549c(list, areaId);
+int RequestHitAreaRemovalBySerial(HitAreaList *list, s32 areaId) {
+    HitArea *area = FindHitArea(list, areaId);
     if (area) {
-        area->mUnk_44 = 4;
-        return 1;
+        area->mFlags = 4;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }

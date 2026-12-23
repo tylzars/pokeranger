@@ -14,114 +14,114 @@
 
 #pragma thumb off
 
-Unk020f4584 *data_020f4584;
+Unk020f4584 *gCollisionListPointer;
 
-void func_02064e58(CollCommon *object) {
+void RefreshCollisionShape(CollCommon *object) {
     s32 changed;
     s32 value;
     Vec3 *vector;
-    if ((object->mUnk_07 & 2) != 0) {
+    if ((object->mFlags & 2) != 0) {
         return;
     }
     vector = object->vfunc_4();
-    object->mUnk_08.mPosX = vector->x;
-    object->mUnk_08.mPosY = vector->y;
-    object->mUnk_08.mPosZ = vector->z;
+    object->mShape.mPosX = vector->x;
+    object->mShape.mPosY = vector->y;
+    object->mShape.mPosZ = vector->z;
     vector = object->vfunc_5();
-    object->mUnk_08.mVelocityX = vector->x;
-    object->mUnk_08.mVelocityY = vector->y;
-    object->mUnk_08.mVelocityZ = vector->z;
+    object->mShape.mVelocityX = vector->x;
+    object->mShape.mVelocityY = vector->y;
+    object->mShape.mVelocityZ = vector->z;
     changed = 0;
     value = object->vfunc_6();
-    if (value != object->mUnk_08.mExtent) {
-        object->mUnk_08.mExtent = value;
+    if (value != object->mShape.mExtent) {
+        object->mShape.mExtent = value;
         changed = 1;
     }
     value = object->vfunc_7();
-    if (value != object->mUnk_08.mScale) {
+    if (value != object->mShape.mScale) {
         changed = 1;
-        object->mUnk_08.mScale = value;
+        object->mShape.mScale = value;
     }
     if (changed != 0) {
-        object->mUnk_08.mScaledExtent = MUL_FIXED12_ROUNDED(object->mUnk_08.mScale, object->mUnk_08.mExtent);
-        object->mUnk_08.mScaledHoleExtent = MUL_FIXED12_ROUNDED(object->mUnk_08.mScale, object->mUnk_08.mHoleExtent);
+        object->mShape.mScaledExtent = MUL_FIXED12_ROUNDED(object->mShape.mScale, object->mShape.mExtent);
+        object->mShape.mScaledHoleExtent = MUL_FIXED12_ROUNDED(object->mShape.mScale, object->mShape.mHoleExtent);
     }
-    object->mUnk_07 |= 2;
+    object->mFlags |= 2;
 }
 
 void CollideWithFollowing(CollCommon *object) {
     CollCommon *other;
-    Unk020651f8 *shape;
-    if ((object->mUnk_07 & 1) == 0) {
+    CollisionShape *shape;
+    if ((object->mFlags & 1) == 0) {
         return;
     }
-    shape = &object->mUnk_08;
-    for (other = object->mUnk_3c; other != NULL; other = other->mUnk_3c) {
-        if ((other->mUnk_07 & 1) == 0) {
+    shape = &object->mShape;
+    for (other = object->mNext; other != NULL; other = other->mNext) {
+        if ((other->mFlags & 1) == 0) {
             continue;
         }
-        s32 typeBits = object->mUnk_04 | other->mUnk_04;
+        s32 typeBits = object->mKindBits | other->mKindBits;
         if (typeBits == 0x21) {
-            if (IsOverlappingWithHeightSlack(shape, &other->mUnk_08, 0x1400) == 0) {
+            if (IsOverlappingWithHeightSlack(shape, &other->mShape, 0x1400) == 0) {
                 continue;
             }
-            if ((other->mUnk_04 & object->mUnk_05) != 0) {
+            if ((other->mKindBits & object->mTargetMask) != 0) {
                 object->func_v2(other);
             }
-            if ((object->mUnk_04 & other->mUnk_05) != 0) {
+            if ((object->mKindBits & other->mTargetMask) != 0) {
                 other->func_v2(object);
             }
         } else if (typeBits == 0x24) {
-            if (IsOverlappingWithHeightSlack(shape, &other->mUnk_08, 0x1400) == 0) {
+            if (IsOverlappingWithHeightSlack(shape, &other->mShape, 0x1400) == 0) {
                 continue;
             }
-            if ((other->mUnk_04 & object->mUnk_05) != 0) {
+            if ((other->mKindBits & object->mTargetMask) != 0) {
                 object->func_v2(other);
             }
-            if ((object->mUnk_04 & other->mUnk_05) != 0) {
+            if ((object->mKindBits & other->mTargetMask) != 0) {
                 other->func_v2(object);
             }
         } else {
-            if (func_01ffea60(shape, &other->mUnk_08) == 0) {
+            if (func_01ffea60(shape, &other->mShape) == 0) {
                 continue;
             }
-            if ((other->mUnk_04 & object->mUnk_05) != 0) {
+            if ((other->mKindBits & object->mTargetMask) != 0) {
                 object->func_v2(other);
             }
-            if ((object->mUnk_04 & other->mUnk_05) != 0) {
+            if ((object->mKindBits & other->mTargetMask) != 0) {
                 other->func_v2(object);
             }
         }
     }
 }
 
-s32 func_02064a28(CollCommon *object, Vec3 *newPosition, Vec3 *pushedPosition) {
+s32 PushOutOfCharacters(CollCommon *object, Vec3 *newPosition, Vec3 *pushedPosition) {
     s32 pushX[2];
     s32 pushZ[2];
     s32 i;
     CollCommon *other;
-    if ((object->mUnk_07 & 1) == 0) {
-        return 0;
+    if ((object->mFlags & 1) == 0) {
+        return FALSE;
     }
-    if ((object->mUnk_07 & 0x20) == 0) {
-        return 0;
+    if ((object->mFlags & 0x20) == 0) {
+        return FALSE;
     }
-    Vec3 savedPosition = *(Vec3 *) &object->mUnk_08;
+    Vec3 savedPosition = *(Vec3 *) &object->mShape;
     i = 0;
-    *(Vec3 *) &object->mUnk_08 = *newPosition;
-    for (other = data_020f4584->mUnk_00; other != NULL; other = other->mUnk_3c) {
+    *(Vec3 *) &object->mShape = *newPosition;
+    for (other = gCollisionListPointer->mHead; other != NULL; other = other->mNext) {
         UnkStruct_020346f0 *owner;
         s32 distance;
         if (other == object) {
             continue;
         }
-        if ((other->mUnk_07 & 1) == 0) {
+        if ((other->mFlags & 1) == 0) {
             continue;
         }
-        if ((other->mUnk_07 & 0x20) == 0) {
+        if ((other->mFlags & 0x20) == 0) {
             continue;
         }
-        owner = (UnkStruct_020346f0 *) other->mUnk_34;
+        owner = (UnkStruct_020346f0 *) other->mOwner;
         if (owner == NULL) {
             continue;
         }
@@ -131,8 +131,8 @@ s32 func_02064a28(CollCommon *object, Vec3 *newPosition, Vec3 *pushedPosition) {
         if (owner->vfunc_53() != 0) {
             continue;
         }
-        if (other->mUnk_04 != 2) {
-            if (other->mUnk_04 != 0x20) {
+        if (other->mKindBits != 2) {
+            if (other->mKindBits != 0x20) {
                 continue;
             }
             if ((owner->mUnk_418 & 0x80000) == 0) {
@@ -152,11 +152,11 @@ s32 func_02064a28(CollCommon *object, Vec3 *newPosition, Vec3 *pushedPosition) {
         if (ownerPosition.z - ownerPrevPosition.z != 0) {
             continue;
         }
-        if (IsOverlappingFlat(&object->mUnk_08, &other->mUnk_08) == 0) {
+        if (IsOverlappingFlat(&object->mShape, &other->mShape) == 0) {
             continue;
         }
         toNew = *newPosition;
-        Vec3 *otherShapePosition = (Vec3 *) &other->mUnk_08;
+        Vec3 *otherShapePosition = (Vec3 *) &other->mShape;
         otherPosition = *otherShapePosition;
         func_020b141c(&toNew, &otherPosition);
         toNew.y = 0;
@@ -165,7 +165,7 @@ s32 func_02064a28(CollCommon *object, Vec3 *newPosition, Vec3 *pushedPosition) {
             continue;
         }
         func_020b12cc(&toNew);
-        distance = object->mUnk_08.mScaledExtent + other->mUnk_08.mScaledExtent - distance;
+        distance = object->mShape.mScaledExtent + other->mShape.mScaledExtent - distance;
         pushX[i] = toNew.x * distance >> 12;
         pushZ[i] = toNew.z * distance >> 12;
         i++;
@@ -173,7 +173,7 @@ s32 func_02064a28(CollCommon *object, Vec3 *newPosition, Vec3 *pushedPosition) {
             break;
         }
     }
-    *(Vec3 *) &object->mUnk_08 = savedPosition;
+    *(Vec3 *) &object->mShape = savedPosition;
     if (i == 1) {
         pushedPosition->x = newPosition->x + pushX[0];
         pushedPosition->y = newPosition->y;

@@ -51,7 +51,7 @@ typedef struct Unk0206a944C {
 } Unk0206a944C;
 
 typedef struct Unk0206a944 {
-    /* 00 */ Unk0206549cB *mHitAreas;
+    /* 00 */ HitAreaList *mHitAreas;
     /* 04 */ Unk0206a318B *mEmitters;
     /* 08 */ Unk020655e0B *mFreeList;
     /* 0c */ Unk020655e0B *mActiveList;

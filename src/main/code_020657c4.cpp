@@ -57,20 +57,20 @@ Unk020519ccE::Unk020519ccE() {
 }
 
 void func_02065ac4(Unk020519ccE *a) {
-    a->mUnk_00 = 0;
-    a->mUnk_04 = 0;
-    a->mUnk_08 = 0;
-    a->mUnk_0c = 0;
-    a->mUnk_10.z = 0;
-    a->mUnk_10.y = a->mUnk_10.z;
-    a->mUnk_10.x = a->mUnk_10.y;
-    a->mUnk_1c.x = a->mUnk_10.x;
-    a->mUnk_1c.y = a->mUnk_10.y;
-    a->mUnk_1c.z = a->mUnk_10.z;
-    a->mUnk_28 = 0;
-    a->mUnk_2e = 0;
-    a->mUnk_30 = 0;
-    a->mUnk_2c = 0;
+    a->mRandomShakeEnabled = 0;
+    a->mRandomShakeTimer = 0;
+    a->mRandomExtent = 0;
+    a->mExtentPerFrame = 0;
+    a->mRandomOffset.z = 0;
+    a->mRandomOffset.y = a->mRandomOffset.z;
+    a->mRandomOffset.x = a->mRandomOffset.y;
+    a->mPrevRandomOffset.x = a->mRandomOffset.x;
+    a->mPrevRandomOffset.y = a->mRandomOffset.y;
+    a->mPrevRandomOffset.z = a->mRandomOffset.z;
+    a->mPatternId = 0;
+    a->mPatternOffsetX = 0;
+    a->mPatternOffsetZ = 0;
+    a->mPatternIndex = 0;
     a->mUnk_0034.z = 0;
     a->mUnk_0034.y = a->mUnk_0034.z;
     a->mUnk_0034.x = a->mUnk_0034.y;
@@ -87,78 +87,78 @@ void func_020657c4(Unk020519ccE *a) {
     Vec3 w;
     Vec3 x;
     Unk020657c4C *q;
-    a->mUnk_1c.x = a->mUnk_10.x;
-    a->mUnk_1c.y = a->mUnk_10.y;
-    a->mUnk_1c.z = a->mUnk_10.z;
-    if (a->mUnk_00 != 0) {
-        if (a->mUnk_04 != 0) {
-            a->mUnk_04 = a->mUnk_04 - 1;
-            if (a->mUnk_04 == 0) {
-                a->mUnk_00 = 0;
+    a->mPrevRandomOffset.x = a->mRandomOffset.x;
+    a->mPrevRandomOffset.y = a->mRandomOffset.y;
+    a->mPrevRandomOffset.z = a->mRandomOffset.z;
+    if (a->mRandomShakeEnabled != 0) {
+        if (a->mRandomShakeTimer != 0) {
+            a->mRandomShakeTimer = a->mRandomShakeTimer - 1;
+            if (a->mRandomShakeTimer == 0) {
+                a->mRandomShakeEnabled = 0;
             }
         }
         {
             s32 r;
-            if (a->mUnk_10.x > 0) {
-                s32 h = a->mUnk_08 / 2;
+            if (a->mRandomOffset.x > 0) {
+                s32 h = a->mRandomExtent / 2;
                 s32 f = func_020b2bd4(&data_020f44bc->mUnk_04, 0x1000);
                 r = MUL_FIXED12_ROUNDED(-f, h);
             } else {
-                s32 h = a->mUnk_08 / 2;
+                s32 h = a->mRandomExtent / 2;
                 s32 f = func_020b2bd4(&data_020f44bc->mUnk_04, 0x1000);
                 r = MUL_FIXED12_ROUNDED(f, h);
             }
-            a->mUnk_10.x = r;
+            a->mRandomOffset.x = r;
         }
         {
-            s32 t = a->mUnk_08;
+            s32 t = a->mRandomExtent;
             s32 f = func_020b2bd4(&data_020f44bc->mUnk_04, 0x1000);
-            a->mUnk_10.y = MUL_FIXED12_ROUNDED(f, t) - a->mUnk_08 / 2;
+            a->mRandomOffset.y = MUL_FIXED12_ROUNDED(f, t) - a->mRandomExtent / 2;
         }
         {
-            s32 t = a->mUnk_08;
+            s32 t = a->mRandomExtent;
             s32 f = func_020b2bd4(&data_020f44bc->mUnk_04, 0x1000);
-            a->mUnk_10.z = MUL_FIXED12_ROUNDED(f, t) - a->mUnk_08 / 2;
+            a->mRandomOffset.z = MUL_FIXED12_ROUNDED(f, t) - a->mRandomExtent / 2;
         }
-        a->mUnk_08 = a->mUnk_08 + a->mUnk_0c;
-        if (a->mUnk_08 < 0) {
-            a->mUnk_08 = 0;
+        a->mRandomExtent = a->mRandomExtent + a->mExtentPerFrame;
+        if (a->mRandomExtent < 0) {
+            a->mRandomExtent = 0;
         }
     } else {
-        a->mUnk_10.z = 0;
-        a->mUnk_10.y = a->mUnk_10.z;
-        a->mUnk_10.x = a->mUnk_10.y;
-        a->mUnk_08 = 0;
+        a->mRandomOffset.z = 0;
+        a->mRandomOffset.y = a->mRandomOffset.z;
+        a->mRandomOffset.x = a->mRandomOffset.y;
+        a->mRandomExtent = 0;
     }
-    Vec3 *p = &a->mUnk_10;
+    Vec3 *p = &a->mRandomOffset;
     q = (Unk020657c4C *) data_020f44bc->mUnk_6f18;
     if (q != 0) {
         q->mUnk_7c = p->x;
         q->mUnk_80 = p->y;
         q->mUnk_84 = p->z;
     }
-    if (a->mUnk_28 != 0) {
-        const Unk020657c4B *t = data_020e822c[a->mUnk_28];
-        u16 e = t[a->mUnk_2c].mUnk_00;
-        if (e == 0x8000 && a->mUnk_01 != 0) {
+    if (a->mPatternId != 0) {
+        const Unk020657c4B *t = data_020e822c[a->mPatternId];
+        u16 e = t[a->mPatternIndex].mUnk_00;
+        if (e == 0x8000 && a->mLoopPattern != 0) {
             e = 0x9999;
         }
         switch (e) {
             case 0x8000:
-                a->mUnk_28 = 0;
-                a->mUnk_2e = 0;
-                a->mUnk_30 = 0;
-                a->mUnk_2c = 0;
+                a->mPatternId = 0;
+                a->mPatternOffsetX = 0;
+                a->mPatternOffsetZ = 0;
+                a->mPatternIndex = 0;
                 break;
             case 0x9999:
-                a->mUnk_2c = 0;
+                a->mPatternIndex = 0;
             default:
-                a->mUnk_2e = t[a->mUnk_2c].mUnk_00;
-                a->mUnk_30 = t[a->mUnk_2c].mUnk_02;
-                a->mUnk_2c = a->mUnk_2c + 1;
+                a->mPatternOffsetX = t[a->mPatternIndex].mUnk_00;
+                a->mPatternOffsetZ = t[a->mPatternIndex].mUnk_02;
+                a->mPatternIndex = a->mPatternIndex + 1;
                 break;
         }
-        func_020b1468(&v, a->mUnk_2e << 9, 0, a->mUnk_30 << 9);
+        func_020b1468(&v, a->mPatternOffsetX << 9, 0, a->mPatternOffsetZ << 9);
         func_020b1434(&v, &a->mUnk_0034);
         q = (Unk020657c4C *) data_020f44bc->mUnk_6f18;
         if (q != 0) {

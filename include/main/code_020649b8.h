@@ -4,10 +4,10 @@
 
 class CollCommon;
 
-struct Unk020649b8 {
-    /* 00 */ CollCommon *mUnk_00;
+struct CollisionList {
+    /* 00 */ CollCommon *mHead;
 };
 
 void NopCollCommon();
 s32 GetDefaultCollisionExtent();
-void func_020649c4(Unk020649b8 *list);
+void UpdateCollisions(CollisionList *list);

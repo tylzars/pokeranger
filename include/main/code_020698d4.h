@@ -39,7 +39,7 @@ typedef struct EffectEmitterView {
     /* 58 */ s32 mManager;
 } EffectEmitterView;
 
-typedef struct Unk020698d4_R : public Unk02067cf4 {
+typedef struct Unk020698d4_R : public PolygonEffectRef {
     /* 08 */ Vec3 mUnk_08;
 } Unk020698d4_R;
 

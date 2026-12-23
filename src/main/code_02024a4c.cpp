@@ -111,8 +111,8 @@ void func_02025858(CaptureLine *a) {
 void func_020257e8(Unk02024a4c *a, Unk020655e0 *b) {
     Vec3 v;
     Vec3 *p;
-    if (func_02065670((Unk020655e0 *) a) >= 60) {
-        if (func_02065658(b) == 138) {
+    if (GetHitEffectAliveFrames((Unk020655e0 *) a) >= 60) {
+        if (GetHitEffectId(b) == 138) {
             p = &a->mUnk_0c;
             func_020b1468(&v, -p->x, -p->y, -p->z);
             a->mUnk_0c.x = v.x;

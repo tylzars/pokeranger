@@ -8,7 +8,7 @@
 #pragma thumb off
 
 void PolygonEffect::vfunc_0c() {
-    switch (mUnk_35) {
+    switch (mKind) {
         case 0:
             break;
         case 1:
@@ -26,11 +26,11 @@ void PolygonEffect::vfunc_0c() {
     }
 }
 
-void func_02067e28(PolygonEffect *effect) {
+void AddPolygonEffectToZSort(PolygonEffect *effect) {
     s32 depth;
-    if (effect->mUnk_35 == 2 || effect->mUnk_35 == 5) {
-        if (effect->mUnk_36 != 1) {
-            depth = func_0206ca98(effect->mUnk_36);
+    if (effect->mKind == 2 || effect->mKind == 5) {
+        if (effect->mDepthLayer != 1) {
+            depth = func_0206ca98(effect->mDepthLayer);
         } else {
             depth = effect->vfunc_08()->z;
         }
@@ -41,8 +41,8 @@ void func_02067e28(PolygonEffect *effect) {
     DrawOrAddZSort(effect, depth, 3);
 }
 
-void func_02067e08(PolygonEffect *effect) {
-    if (effect->mUnk_35 == 3) {
+void DrawPolygonEffectIfParticles(PolygonEffect *effect) {
+    if (effect->mKind == 3) {
         DrawParticleEffect(effect);
     }
 }

@@ -2,7 +2,7 @@
 
 #pragma thumb off
 
-u16 func_02065658(Unk020655e0 *area) {
+u16 GetHitEffectId(Unk020655e0 *area) {
     if (area->mUnk_34 != NULL) {
         return area->mUnk_34->mUnk_2b6;
     }

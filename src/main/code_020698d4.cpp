@@ -28,7 +28,7 @@ BOOL CreateJaggedBeamEffect(s32 manager, s32 effectId, Unk02003260A *owner, Vec3
     EffectCsvRow *row = GetEffectCsvRow(gEffectCsvTables, effectId);
     s32 textureKind;
     s16 widthScale;
-    Unk02067cf4 ref;
+    PolygonEffectRef ref;
     s32 extent;
 
     func_020b11e8(row->mHitExtentPercent << 12, 100);
@@ -82,7 +82,7 @@ BOOL CreateJaggedBeamEffect(s32 manager, s32 effectId, Unk02003260A *owner, Vec3
     Vec3 v = *position;
     func_02067214(&ref, data_020f46b0, &v, direction, textureKind, widthScale, owner, request->mHitTypeBits, hitTargets,
                   row->mDepthLayer, extent, lifetime, emitter->mStrength);
-    s32 refId = ref.mUnk_04;
+    s32 refId = ref.mId;
     if (refId != 0) {
         emitter->mPosX = v.x;
         emitter->mPosY = v.y;

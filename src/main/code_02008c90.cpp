@@ -449,7 +449,7 @@ s32 func_02009520(UnkStruct_02007bc4 *a, Vec3 *b) {
 
 s32 func_020094ec(UnkStruct_02007bc4 *a, Vec3 *b, Vec3 *c) {
     if (a->mUnk_48c == 1) {
-        if (func_02064a28((CollCommon *) &a->mUnk_2b8, b, c) != 0) {
+        if (PushOutOfCharacters((CollCommon *) &a->mUnk_2b8, b, c) != 0) {
             return 1;
         }
     }

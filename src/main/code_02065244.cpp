@@ -4,40 +4,40 @@
 
 #pragma thumb off
 
-void RequestHitAreaRemoval(Unk0206549cB *list, Unk0206549c *area) {
-    area->mUnk_44 = 4;
+void RequestHitAreaRemoval(HitAreaList *list, HitArea *area) {
+    area->mFlags = 4;
 }
 
-void SetHitAreaEnabled(Unk0206549cB *list, s32 areaId, s32 enabled) {
-    Unk0206549c *area = func_0206549c(list, areaId);
+void SetHitAreaEnabled(HitAreaList *list, s32 areaId, s32 enabled) {
+    HitArea *area = FindHitArea(list, areaId);
     if (area == NULL) {
         return;
     }
     if (enabled != 0) {
-        area->mUnk_44 |= 1;
+        area->mFlags |= 1;
     } else {
-        area->mUnk_44 &= ~1;
+        area->mFlags &= ~1;
     }
 }
 
 // Also returns the areas flagged for removal to the free list.
-void func_02065244(Unk020519ccD *pool) {
-    Unk0206549c *area;
-    Unk0206549c *next;
-    for (area = (&pool->mUnk_0000)->mUnk_00; area != NULL; area = area->mUnk_3c) {
+void UpdateHitAreas(HitAreaPool *pool) {
+    HitArea *area;
+    HitArea *next;
+    for (area = (&pool->mActiveList)->mHead; area != NULL; area = area->mNext) {
         CollideHitAreaWithLater(area, pool);
     }
 
-    Unk0206549cB *activeList;
-    activeList = &pool->mUnk_0000;
-    Unk0206549cB *freeList = &pool->mUnk_0004;
-    Unk0206549c *current = activeList->mUnk_00;
+    HitAreaList *activeList;
+    activeList = &pool->mActiveList;
+    HitAreaList *freeList = &pool->mFreeList;
+    HitArea *current = activeList->mHead;
     while (current != NULL) {
-        next = current->mUnk_3c;
-        if ((current->mUnk_44 & 4) != 0) {
+        next = current->mNext;
+        if ((current->mFlags & 4) != 0) {
             RequestHitEffectFinish((Unk020655e0 *) current);
-            UnlinkHitArea(current, &pool->mUnk_0000);
-            LinkHitArea(current, &pool->mUnk_0004);
+            UnlinkHitArea(current, &pool->mActiveList);
+            LinkHitArea(current, &pool->mFreeList);
         }
         current = next;
     }

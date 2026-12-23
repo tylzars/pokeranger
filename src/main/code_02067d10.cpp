@@ -15,7 +15,8 @@ void func_02067d10(Unk02068fa4 *a) {
             if (a->mUnk_3c.mUnk_1b != 0) {
                 if (data_020f44bc->mUnk_6f2c != 0) {
                     for (i = 0; i < 4; i++) {
-                        func_02065300((Unk0206549cB *) &data_020f44bc->mUnk_6f2c->mUnk_798, a->mUnk_3c.mUnk_20[i]);
+                        RequestHitAreaRemovalBySerial((HitAreaList *) &data_020f44bc->mUnk_6f2c->mUnk_798,
+                                                      a->mUnk_3c.mUnk_20[i]);
                     }
                 }
             }
@@ -25,7 +26,8 @@ void func_02067d10(Unk02068fa4 *a) {
             if (data_020f44bc->mUnk_6f2c != 0) {
                 for (i = 0; i < 4; i++) {
                     if (a->mUnk_b4[i] != 0) {
-                        func_02065300((Unk0206549cB *) &data_020f44bc->mUnk_6f2c->mUnk_798, a->mUnk_b4[i]);
+                        RequestHitAreaRemovalBySerial((HitAreaList *) &data_020f44bc->mUnk_6f2c->mUnk_798,
+                                                      a->mUnk_b4[i]);
                     }
                 }
             }

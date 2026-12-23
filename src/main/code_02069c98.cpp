@@ -54,7 +54,7 @@ void AdvanceEffectEmitters(void *b) {
                 if (p->mUnk_48 != 0) {
                     StopEffectSound(gEffectSoundQueue, p->mUnk_48, z1);
                 }
-            } else if (o->mUnk_35 == 5) {
+            } else if (o->mKind == 5) {
                 o->mUnk_3c = p->mUnk_04.x;
                 o->mUnk_40 = p->mUnk_04.y;
                 o->mUnk_44 = p->mUnk_04.z;

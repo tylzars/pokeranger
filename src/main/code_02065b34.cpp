@@ -4,7 +4,7 @@
 
 #pragma thumb off
 
-void func_02065bc8(Unk020f458c *mgr, u32 layerMask) {
+void StopLineScrollWaves(LineScrollMgr *mgr, u32 layerMask) {
     u32 layer = 0;
     s32 state = 0;
     s32 amplitude = 0;
@@ -12,13 +12,13 @@ void func_02065bc8(Unk020f458c *mgr, u32 layerMask) {
         if ((layerMask & 1) != 0) {
             if (func_0206672c(layer) == 1) {
                 func_02066744(layer, state);
-                data_020f4590[layer].mUnk_10 = amplitude;
+                gLineScrollLayers[layer].mAmplitude = amplitude;
             }
         }
     }
 }
 
-void func_02065b6c(s32 mgr, u32 layerMask, s32 type) {
+void StopLineScrollsOfKind(s32 mgr, u32 layerMask, s32 type) {
     u32 layer = 0;
     s32 state = 0;
     for (; layer < 8; layer++, layerMask >>= 1) {
@@ -31,9 +31,9 @@ void func_02065b6c(s32 mgr, u32 layerMask, s32 type) {
     }
 }
 
-s32 CanStartLineScroll(Unk020f458c *mgr, s32 layer, u32 priority) {
+s32 CanStartLineScroll(LineScrollMgr *mgr, s32 layer, u32 priority) {
     if (func_0206675c(layer) == LINE_SCROLL_STATE_IDLE) {
         return TRUE;
     }
-    return mgr->mUnk_00[layer] <= priority;
+    return mgr->mLayerPriority[layer] <= priority;
 }

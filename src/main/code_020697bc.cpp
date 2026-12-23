@@ -11,7 +11,7 @@
 
 #pragma thumb on
 
-Unk020f46b4 *gEffectCsvTables;
+EffectCsvTables *gEffectCsvTables;
 
 static inline void *func_02069824_inline(FSFile *f, s32 n) {
     return func_020b20e8(func_020b4554(f) * n);
@@ -21,7 +21,7 @@ static inline BOOL func_02069824_inline2(FSFile *f) {
     return (f->mStat & FILE_STATUS_BIT_IS_FILE) ? 1 : 0;
 }
 
-Unk020f46b4 *func_02069824(Unk020f46b4 *tables) {
+EffectCsvTables *LoadEffectCsvTables(EffectCsvTables *tables) {
     FSFile csvFile;
     FSFile reqFile;
 
@@ -45,7 +45,7 @@ Unk020f46b4 *func_02069824(Unk020f46b4 *tables) {
     return tables;
 }
 
-Unk020f46b4 *func_02069804(Unk020f46b4 *tables) {
+EffectCsvTables *ReleaseEffectCsvTables(EffectCsvTables *tables) {
     func_020b20b0(tables->mEffectCsv);
     func_020b20b0(tables->mEffectReqCsv);
     gEffectCsvTables = NULL;
@@ -56,11 +56,11 @@ EffectFilePath *BuildEffectReqFilePath(EffectPathView *view, const char *row) {
     return BuildEffectFilePath(view, row + 12);
 }
 
-EffectCsvRow *GetEffectCsvRow(Unk020f46b4 *tables, s32 index) {
+EffectCsvRow *GetEffectCsvRow(EffectCsvTables *tables, s32 index) {
     return tables->mEffectCsv + index;
 }
 
-EffectReqCsvRow *GetEffectReqCsvRow(Unk020f46b4 *tables, s32 index) {
+EffectReqCsvRow *GetEffectReqCsvRow(EffectCsvTables *tables, s32 index) {
     return tables->mEffectReqCsv + index;
 }
 

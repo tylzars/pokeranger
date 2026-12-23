@@ -3,7 +3,7 @@
 #include "types.h"
 #include "main/code_02003260G.h"
 
-struct Unk0206549c;
+struct HitArea;
 struct Unk020655e0;
 struct Unk020698d4;
 
@@ -45,7 +45,7 @@ typedef struct Unk0206a318B {
         /* 58 */ struct Unk020655e0 *mUnk_58;
         /* 58 */ struct Unk020698d4 *mUnk_58_p;
     };
-    /* 5c */ void (*mUnk_5c)(struct Unk0206549c *, struct Unk0206549c *);
+    /* 5c */ void (*mUnk_5c)(struct HitArea *, struct HitArea *);
 } Unk0206a318B;
 
 typedef struct Unk0206a318 {

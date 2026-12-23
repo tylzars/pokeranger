@@ -2,7 +2,7 @@
 
 #pragma thumb off
 
-void InitCollisionShape(Unk020651f8 *shape) {
+void InitCollisionShape(CollisionShape *shape) {
     shape->mExtent = 0x1000;
     shape->mHoleExtent = 0;
     shape->mScale = 0x1000;

@@ -68,7 +68,7 @@ typedef struct EffectEmitter {
     /* 4c */ s32 mSerial;
     /* 50 */ Unk02003260G mOwner;
     /* 58 */ s32 mManager;
-    /* 5c */ void (*mHitCallback)(struct Unk0206549c *, struct Unk0206549c *);
+    /* 5c */ void (*mHitCallback)(struct HitArea *, struct HitArea *);
 } EffectEmitter;
 
 void InitEffectEmitter(s32 manager, u32 effectId, Unk02003260A *owner, u16 targetMask, u16 strength,

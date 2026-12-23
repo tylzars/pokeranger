@@ -41,4 +41,4 @@ struct CurveBeamParams {
 void DrawParticleEffect(PolygonEffect *effect);
 void DrawCurveBeamEffect(PolygonEffect *effect);
 void DrawWhiteQuadEffect(void);
-void func_02068f28(PolygonEffect *effect);
+void UpdatePolygonEffect(PolygonEffect *effect);

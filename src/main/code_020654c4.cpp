@@ -6,49 +6,49 @@
 
 #pragma thumb off
 
-Unk0206549c *func_020655d8(Unk0206549c *area) {
-    return area->mUnk_3c;
+HitArea *GetNextHitArea(HitArea *area) {
+    return area->mNext;
 }
 
-void CollideHitAreaWithLater(Unk0206549c *area, Unk020519ccD *pool) {
-    Unk0206549c *other;
-    if ((area->mUnk_45 & 0x40) == 0) {
+void CollideHitAreaWithLater(HitArea *area, HitAreaPool *pool) {
+    HitArea *other;
+    if ((area->mTargetMask & 0x40) == 0) {
         return;
     }
-    if (area->mUnk_40 == NULL) {
+    if (area->mHitCallback == NULL) {
         return;
     }
-    for (other = area->mUnk_3c; other != NULL; other = other->mUnk_3c) {
-        if ((other->mUnk_44 & 1) == 0) {
+    for (other = area->mNext; other != NULL; other = other->mNext) {
+        if ((other->mFlags & 1) == 0) {
             continue;
         }
-        if ((other->mUnk_45 & 0x40) == 0) {
+        if ((other->mTargetMask & 0x40) == 0) {
             continue;
         }
         if (func_01ffea60(other, area) == 0) {
             continue;
         }
-        if (other->mUnk_40 != NULL) {
-            other->mUnk_40(other, area);
+        if (other->mHitCallback != NULL) {
+            other->mHitCallback(other, area);
         }
-        if ((area->mUnk_44 & 1) != 0) {
-            area->mUnk_40(area, other);
+        if ((area->mFlags & 1) != 0) {
+            area->mHitCallback(area, other);
         }
     }
 }
 
-Unk020519ccD::Unk020519ccD() {
+HitAreaPool::HitAreaPool() {
     s32 i;
-    Unk0206549c *p;
-    mUnk_0000.mUnk_00 = NULL;
-    mUnk_0004.mUnk_00 = NULL;
-    p = &mUnk_0008[0];
+    HitArea *p;
+    mActiveList.mHead = NULL;
+    mFreeList.mHead = NULL;
+    p = &mAreas[0];
     do {
         InitHitArea(p);
         p++;
-    } while (p != &mUnk_0008[56]);
+    } while (p != &mAreas[HIT_AREA_COUNT]);
     gLastHitAreaId = 0;
-    for (i = 0; i < 56; i++) {
-        LinkHitArea(&mUnk_0008[i], &mUnk_0004);
+    for (i = 0; i < HIT_AREA_COUNT; i++) {
+        LinkHitArea(&mAreas[i], &mFreeList);
     }
 }

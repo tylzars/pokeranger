@@ -7,46 +7,45 @@
 
 s32 gLastHitAreaId;
 
-s32 func_02065328(Unk0206549cB *list, void *owner, Vec3 *position, Vec3 *velocity, s32 extent, s32 scale,
-                  s32 strength) {
-    Unk0206549c *area = list[1].mUnk_00;
+s32 AddHitArea(HitAreaList *list, void *owner, Vec3 *position, Vec3 *velocity, s32 extent, s32 scale, s32 strength) {
+    HitArea *area = list[1].mHead;
     if (area != NULL) {
         UnlinkHitArea(area, &list[1]);
         LinkHitArea(area, list);
-        SetCharacterHandle(&area->mUnk_2c, (Unk02003260A *) owner);
-        area->mUnk_34 = NULL;
-        area->mUnk_40 = NULL;
+        SetCharacterHandle(&area->mOwner, (Unk02003260A *) owner);
+        area->mEffect = NULL;
+        area->mHitCallback = NULL;
         if (position != NULL) {
-            area->mUnk_00 = position->x;
-            area->mUnk_04 = position->y;
-            area->mUnk_08 = position->z;
+            area->mPosX = position->x;
+            area->mPosY = position->y;
+            area->mPosZ = position->z;
         } else {
             Vec3 zero;
             __clear(&zero, 12);
-            area->mUnk_00 = zero.x;
-            area->mUnk_04 = zero.y;
-            area->mUnk_08 = zero.z;
+            area->mPosX = zero.x;
+            area->mPosY = zero.y;
+            area->mPosZ = zero.z;
         }
         if (velocity != NULL) {
-            area->mUnk_0c = velocity->x;
-            area->mUnk_10 = velocity->y;
-            area->mUnk_14 = velocity->z;
+            area->mVelocityX = velocity->x;
+            area->mVelocityY = velocity->y;
+            area->mVelocityZ = velocity->z;
         } else {
             Vec3 zero;
             __clear(&zero, 12);
-            area->mUnk_0c = zero.x;
-            area->mUnk_10 = zero.y;
-            area->mUnk_14 = zero.z;
+            area->mVelocityX = zero.x;
+            area->mVelocityY = zero.y;
+            area->mVelocityZ = zero.z;
         }
-        area->mUnk_46 = strength;
-        area->mUnk_18 = extent;
-        area->mUnk_20 = scale;
-        area->mUnk_24 = MUL_FIXED12_ROUNDED(area->mUnk_20, area->mUnk_18);
-        area->mUnk_28 = MUL_FIXED12_ROUNDED(area->mUnk_20, area->mUnk_1c);
-        area->mUnk_44 = 0x11;
+        area->mStrength = strength;
+        area->mExtent = extent;
+        area->mScale = scale;
+        area->mScaledExtent = MUL_FIXED12_ROUNDED(area->mScale, area->mExtent);
+        area->mScaledHoleExtent = MUL_FIXED12_ROUNDED(area->mScale, area->mHoleExtent);
+        area->mFlags = 0x11;
         gLastHitAreaId = gLastHitAreaId + 1;
-        area->mUnk_4c = gLastHitAreaId;
-        return area->mUnk_4c;
+        area->mSerial = gLastHitAreaId;
+        return area->mSerial;
     }
     return 0;
 }

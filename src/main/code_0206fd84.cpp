@@ -2575,7 +2575,7 @@ MenuMiniMapBase::MenuMiniMapBase(const Unk020737c8D &a)
         mUnk_59b0 = 1;
     }
     func_0208b920(this);
-    func_02065c30(data_020f458c, 16);
+    CloseLineScrollSplit(gLineScrollMgr, 16);
     func_0208cc78(this, 10);
     if (func_0208c1e0_inline2(&d)) {
         FS_CloseFile(&d);
@@ -2736,7 +2736,7 @@ s32 MenuMiniMapBase::func_v2() {
 
 void MenuMiniMapBase::func_v4() {
     func_0208cca4(this, 0, 1, 10, 0);
-    func_02065ccc(data_020f458c, 16);
+    OpenLineScrollSplit(gLineScrollMgr, 16);
     mUnk_0014.mUnk_08 = 24;
     mUnk_0014.mUnk_0a = -32;
     func_v27();
@@ -6367,7 +6367,7 @@ s32 MenuPokemonBase::func_v2() {
     if (mUnk_5fbc == 1) {
         func_v28();
         func_v29();
-        func_02065c30(data_020f458c, 16);
+        CloseLineScrollSplit(gLineScrollMgr, 16);
         mUnk_5fbc = 0;
     }
     func_0208ea0c(&mUnk_50d8);
@@ -6378,7 +6378,7 @@ s32 MenuPokemonBase::func_v2() {
 
 void MenuPokemonBase::func_v4() {
     func_0208cca4(this, 0, 1, 10, 0);
-    func_02065ccc(data_020f458c, 16);
+    OpenLineScrollSplit(gLineScrollMgr, 16);
 }
 
 s32 MenuPokemonBase::func_v5() {
@@ -6437,7 +6437,7 @@ MenuPokemon::MenuPokemon(const Unk020737c8D &a, s32 b, s32 c)
     if (mUnk_5fe8 == 16) {
         func_v10(12);
     }
-    func_02065ccc(data_020f458c, 16);
+    OpenLineScrollSplit(gLineScrollMgr, 16);
     func_0208cc78(this, 10);
     mUnk_5fbc = 0;
 }
@@ -6516,7 +6516,7 @@ MenuPokemon::~MenuPokemon() {
 
 void MenuPokemon::func_v4() {
     func_0208cca4(this, 0, 1, 20, 0);
-    func_02065ccc(data_020f458c, 16);
+    OpenLineScrollSplit(gLineScrollMgr, 16);
     if (func_0208e8e8(&mUnk_50d8)) {
         func_0208e938(&mUnk_50d8, 0, 6, 6, 2, 10, 5);
     }
@@ -6630,7 +6630,7 @@ s32 MenuPokemon::func_v26() {
                     mUnk_5164.mUnk_0e4c = 3;
                     mUnk_5164.mUnk_0e50 = 8;
                     mUnk_5164.mUnk_0e52 = 0;
-                    func_02065c30(data_020f458c, 16);
+                    CloseLineScrollSplit(gLineScrollMgr, 16);
                 }
                 mUnk_60e0 = 214;
                 mUnk_60e4 = 236;
@@ -7189,7 +7189,7 @@ void func_02081c00(MenuPokemon *a) {
                 a->mUnk_5164.mUnk_0e4c = 3;
                 a->mUnk_5164.mUnk_0e50 = 8;
                 a->mUnk_5164.mUnk_0e52 = 0;
-                func_02065c30(data_020f458c, 16);
+                CloseLineScrollSplit(gLineScrollMgr, 16);
             }
             break;
         case 4:
@@ -7220,7 +7220,7 @@ void func_02081bc8(MenuPokemon *a, s32 b) {
     a->mUnk_5164.mUnk_0e4c = 4;
     a->mUnk_5164.mUnk_0e50 = 8;
     a->mUnk_5164.mUnk_0e52 = 0;
-    func_02065ccc(data_020f458c, 16);
+    OpenLineScrollSplit(gLineScrollMgr, 16);
 }
 
 s32 func_02081b3c(MenuPokemon *a, s32 b, s32 c) {
@@ -7290,7 +7290,7 @@ MenuPokemonTap::~MenuPokemonTap() {
 
 void MenuPokemonTap::func_v4() {
     func_0208cca4(this, 0, 1, 10, 0);
-    func_02065ccc(data_020f458c, 16);
+    OpenLineScrollSplit(gLineScrollMgr, 16);
     if (func_0208e8e8(&mUnk_50d8)) {
         func_0208e938(&mUnk_50d8, 0, 6, 6, 2, 10, 5);
     }
@@ -8413,8 +8413,8 @@ MenuFile::MenuFile(const Unk020737c8D &a)
     func_0207dae0();
     ((ModeMgr *) data_020f18c8)->func_0201e7f8(0, 0);
     func_0201a3d8(data_020f18b0, 0x1100000f, 1);
-    func_02065b6c((s32) data_020f458c, 16, 2);
-    func_02065d68(data_020f458c, 16, 18, 3, 127);
+    StopLineScrollsOfKind((s32) gLineScrollMgr, 16, 2);
+    SetupLineScrollSplit(gLineScrollMgr, 16, 18, 3, 127);
     if (func_0207e270_inline2(&f) != 0) {
         FS_CloseFile(&f);
     }
@@ -8509,8 +8509,8 @@ MenuFile::~MenuFile() {
     func_020b66c8(data_020f5008, 128, 0, 0);
     func_020b66c8(data_020f5008, 129, 0, 0);
     ((ModeMgr *) data_020f18c8)->func_0201e7f8(0, 1);
-    func_02065b6c((s32) data_020f458c, 16, 2);
-    func_02065d68(data_020f458c, 16, 8, 7, 127);
+    StopLineScrollsOfKind((s32) gLineScrollMgr, 16, 2);
+    SetupLineScrollSplit(gLineScrollMgr, 16, 8, 7, 127);
 }
 
 s32 MenuFile::func_v2() {
@@ -8518,7 +8518,7 @@ s32 MenuFile::func_v2() {
     func_0207e20c();
     switch (mUnk_81a9) {
         case 0:
-            func_02065c30(data_020f458c, 16);
+            CloseLineScrollSplit(gLineScrollMgr, 16);
             func_02079d88();
             func_0207b038();
             func_0207acdc();
@@ -8545,7 +8545,7 @@ s32 MenuFile::func_v2() {
 
 void MenuFile::func_v4() {
     func_0208cca4(this, 1, 1, 10, 0);
-    func_02065ccc(data_020f458c, 16);
+    OpenLineScrollSplit(gLineScrollMgr, 16);
 }
 
 static inline Unk020f4734B *func_0207e270_inline6(Unk0207e270E n) {
@@ -9973,7 +9973,7 @@ void MenuFile::func_0207babc() {
             mUnk_8188 = mUnk_818c;
             mUnk_81ad = 1;
             func_0208cca4(this, 1, 1, 10, 0);
-            func_02065ccc(data_020f458c, 16);
+            OpenLineScrollSplit(gLineScrollMgr, 16);
         }
     }
 }
@@ -11566,7 +11566,7 @@ void MenuFile::func_02078cdc() {
             mUnk_7168.mUnk_0e4c = 3;
             mUnk_7168.mUnk_0e50 = 4;
             mUnk_7168.mUnk_0e52 = 0;
-            func_02065c30(data_020f458c, 16);
+            CloseLineScrollSplit(gLineScrollMgr, 16);
             break;
         case 2:
             mUnk_8194 -= 64;
@@ -11588,7 +11588,7 @@ void MenuFile::func_02078c98(u8 a) {
         mUnk_7168.mUnk_0e4c = 4;
         mUnk_7168.mUnk_0e50 = 4;
         mUnk_7168.mUnk_0e52 = 0;
-        func_02065ccc(data_020f458c, 16);
+        OpenLineScrollSplit(gLineScrollMgr, 16);
     }
 }
 
@@ -12186,7 +12186,7 @@ MenuCapture::MenuCapture(const Unk020737c8D &a)
         func_020765e0(this, 0);
         func_02076508(this, 0);
     }
-    func_02065b6c((s32) data_020f458c, 16, 2);
+    StopLineScrollsOfKind((s32) gLineScrollMgr, 16, 2);
     if (func_02077398_inline2(&d)) {
         FS_CloseFile(&d);
     }
@@ -12266,8 +12266,8 @@ s32 MenuCapture::func_v2() {
                         t->mUnk_3dc4 = 2;
                         func_0208cca4(this, 0, 1, 8, 0);
                         t->mUnk_3dc0 = 16;
-                        func_02065d68(data_020f458c, 16, 11, 5, 127);
-                        func_02065ccc(data_020f458c, 16);
+                        SetupLineScrollSplit(gLineScrollMgr, 16, 11, 5, 127);
+                        OpenLineScrollSplit(gLineScrollMgr, 16);
                         break;
                     case 18:
                     case 22:
@@ -12372,8 +12372,8 @@ void MenuCapture::func_v4() {
         mUnk_0014.mUnk_08 = 24;
         mUnk_0014.mUnk_0a = -32;
     }
-    func_02065d68(data_020f458c, 16, 11, 5, 127);
-    func_02065ccc(data_020f458c, 16);
+    SetupLineScrollSplit(gLineScrollMgr, 16, 11, 5, 127);
+    OpenLineScrollSplit(gLineScrollMgr, 16);
     mUnk_3dc0 = 0;
 }
 
@@ -15140,8 +15140,8 @@ MenuMgr::MenuMgr()
     mUnk_2dd = 0;
     data_020f4724 = this;
     func_020706f4(this);
-    func_02065f48(data_020f458c, 1);
-    func_02065d68(data_020f458c, 16, 8, 7, 127);
+    SetLineScrollEnabled(gLineScrollMgr, 1);
+    SetupLineScrollSplit(gLineScrollMgr, 16, 8, 7, 127);
     func_02063534(&mUnk_0b4);
     func_0208ce24(&mUnk_208);
     func_02070750(this);

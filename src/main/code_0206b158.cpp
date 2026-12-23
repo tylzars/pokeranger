@@ -51,7 +51,7 @@ Unk020655e0B *FindFirstEffectBySerial(Unk020698d4 *manager, Unk0206a318C *handle
 }
 
 void AddEffectHitArea(Unk0206a944 *manager, Unk0206a318B *emitter, Unk020655e0B *effect) {
-    Unk0206549c *area;
+    HitArea *area;
     effect->mUnk_302 = emitter->mUnk_2e;
     if (emitter->mUnk_2e != 0 && manager->mHitAreas != NULL) {
         Unk02003260A *character = IsCharacterHandleValid(&emitter->mUnk_50) != 0 ? emitter->mUnk_50.mUnk_00 : 0;
@@ -59,16 +59,16 @@ void AddEffectHitArea(Unk0206a944 *manager, Unk0206a318B *emitter, Unk020655e0B 
         s32 holeExtent;
         s32 size;
         effect->mUnk_304 =
-            func_02065328(manager->mHitAreas, character, &emitter->mUnk_04, 0, 0x1000, 0x1000, emitter->mUnk_3a);
-        area = func_0206549c(manager->mHitAreas, effect->mUnk_304);
+            AddHitArea(manager->mHitAreas, character, &emitter->mUnk_04, 0, 0x1000, 0x1000, emitter->mUnk_3a);
+        area = FindHitArea(manager->mHitAreas, effect->mUnk_304);
         if (area != NULL) {
-            area->mUnk_48 = effect->mUnk_2f8;
-            area->mUnk_45 = emitter->mUnk_2e;
-            area->mUnk_00 = emitter->mUnk_04.x;
-            area->mUnk_04 = emitter->mUnk_04.y;
-            area->mUnk_08 = emitter->mUnk_04.z;
+            area->mKindBits = effect->mUnk_2f8;
+            area->mTargetMask = emitter->mUnk_2e;
+            area->mPosX = emitter->mUnk_04.x;
+            area->mPosY = emitter->mUnk_04.y;
+            area->mPosZ = emitter->mUnk_04.z;
             if (effect->mUnk_33b_3 != 0) {
-                area->mUnk_44 &= ~1;
+                area->mFlags &= ~1;
             }
             size = effect->mUnk_314 >> 4;
             extent = MUL_FIXED12_ROUNDED(effect->mUnk_30c, size);
@@ -77,16 +77,16 @@ void AddEffectHitArea(Unk0206a944 *manager, Unk0206a318B *emitter, Unk020655e0B 
                 extent = MUL_FIXED12_ROUNDED(extent, effect->mUnk_2e8);
                 holeExtent = MUL_FIXED12_ROUNDED(holeExtent, effect->mUnk_2e8);
             }
-            area->mUnk_18 = extent;
-            area->mUnk_1c = holeExtent;
-            area->mUnk_24 = MUL_FIXED12_ROUNDED(area->mUnk_20, area->mUnk_18);
-            area->mUnk_28 = MUL_FIXED12_ROUNDED(area->mUnk_20, area->mUnk_1c);
-            area->mUnk_0c = emitter->mUnk_1c.x;
-            area->mUnk_10 = emitter->mUnk_1c.y;
-            area->mUnk_14 = emitter->mUnk_1c.z;
-            area->mUnk_34 = effect;
+            area->mExtent = extent;
+            area->mHoleExtent = holeExtent;
+            area->mScaledExtent = MUL_FIXED12_ROUNDED(area->mScale, area->mExtent);
+            area->mScaledHoleExtent = MUL_FIXED12_ROUNDED(area->mScale, area->mHoleExtent);
+            area->mVelocityX = emitter->mUnk_1c.x;
+            area->mVelocityY = emitter->mUnk_1c.y;
+            area->mVelocityZ = emitter->mUnk_1c.z;
+            area->mEffect = effect;
             if (emitter->mUnk_5c != NULL) {
-                area->mUnk_40 = emitter->mUnk_5c;
+                area->mHitCallback = emitter->mUnk_5c;
             }
         }
     }

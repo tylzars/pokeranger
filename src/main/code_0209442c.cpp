@@ -228,14 +228,14 @@ Yakumono::Yakumono(Unk02040018R *b, Unk02040018E *c)
     mUnk_3dc = 0x6488;
     func_02094104(this);
     mUnk_418 = mUnk_418 | 0x10;
-    CollCommon::mUnk_07 &= ~1;
+    CollCommon::mFlags &= ~1;
     mUnk_4f1 = 0;
     if (mUnk_494 != 0 && mUnk_494->mUnk_21 != 0) {
         mUnk_3e4 = 0x1000;
         mUnk_3e8 = mUnk_494->mUnk_21 << 9;
         if (mUnk_494->mUnk_22 != 0) {
-            CollCommon::mUnk_05 = 1;
-            CollCommon::mUnk_07 |= 1;
+            CollCommon::mTargetMask = 1;
+            CollCommon::mFlags |= 1;
         }
         u32 *p = mUnk_494->mUnk_1c;
         if (p != 0) {

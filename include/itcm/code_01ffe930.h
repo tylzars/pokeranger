@@ -6,7 +6,7 @@
 extern "C" {
 BOOL ComputeCornerHitTime(s32 pointX, s32 pointZ, s32 radius, s32 startX, s32 startZ, s32 endX, s32 endZ, s32 *time);
 s32 func_01ffea60(void *shape, void *other);
-BOOL TryGetShapeOffset(Unk020651f8 *first, Vec3 *offset, Unk020651f8 *second, s32 range);
+BOOL TryGetShapeOffset(CollisionShape *first, Vec3 *offset, CollisionShape *second, s32 range);
 void ApplyLineScrollsAtHBlank(u32 unused);
 void ApplySplitLineScroll(s32 line, s32 layer);
 }

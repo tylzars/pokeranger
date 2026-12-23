@@ -10,14 +10,14 @@
 #pragma thumb on
 
 Unk02044bd4 *func_020456cc(Unk02044bd4 *chain) {
-    Unk0206549cB *hitAreas;
+    HitAreaList *hitAreas;
     u32 i;
     if (data_020f44bc != NULL && data_020f44bc->mUnk_6f2c != NULL &&
         (hitAreas = &data_020f44bc->mUnk_6f2c->mUnk_798) != NULL) {
         for (i = 0; i < 32; i++) {
             Unk02044bd4 *entry = (Unk02044bd4 *) ((u8 *) chain + i * 4);
             if (entry->mUnk_6c[0] != 0) {
-                func_02065300(hitAreas, entry->mUnk_6c[0]);
+                RequestHitAreaRemovalBySerial(hitAreas, entry->mUnk_6c[0]);
             }
         }
     }

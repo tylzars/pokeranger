@@ -141,7 +141,7 @@ public:
     /* 4e2 */ u8 pad_4e2[0x29a];
     /* 77c */ u8 mUnk_77c;
     /* 77d */ u8 mUnk_77d[0x11cb];
-    /* 1948 */ Unk02065784 mUnk_1948;
+    /* 1948 */ ScreenShake mUnk_1948;
     /* 197c */ u8 pad_197c[0x24];
     /* 19a0 */ UnkStruct_020346f0 *mUnk_19a0;
     /* 19a4 */ u8 mUnk_19a4[0xc];

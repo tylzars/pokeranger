@@ -41,8 +41,8 @@ static inline BOOL func_02092a58_inline(s32 kind) {
 }
 
 void func_02092c24(Yakumono *yakumono) {
-    Unk0206549cB *list;
-    Unk0206549c *area;
+    HitAreaList *list;
+    HitArea *area;
     Yakumono *none;
     if ((yakumono->mUnk_418 & 3) == 0) {
         return;
@@ -55,15 +55,15 @@ void func_02092c24(Yakumono *yakumono) {
         return;
     }
     none = NULL;
-    for (area = list->mUnk_00; area != NULL; area = func_020655d8(area)) {
-        if ((area->mUnk_44 & 1) != 0) {
-            if ((area->mUnk_45 & 8) != 0) {
-                if (((IsCharacterHandleValid(&area->mUnk_2c) != 0) ? ((Yakumono *) area->mUnk_2c.mUnk_00) : (none)) !=
+    for (area = list->mHead; area != NULL; area = GetNextHitArea(area)) {
+        if ((area->mFlags & 1) != 0) {
+            if ((area->mTargetMask & 8) != 0) {
+                if (((IsCharacterHandleValid(&area->mOwner) != 0) ? ((Yakumono *) area->mOwner.mUnk_00) : (none)) !=
                     yakumono) {
                     CollCommon &coll = *yakumono;
-                    func_02064e58(&coll);
-                    if (func_01ffea60(area, &yakumono->CollCommon::mUnk_08) != 0) {
-                        func_02065610(area, (UnkStruct_02007bc4 *) yakumono);
+                    RefreshCollisionShape(&coll);
+                    if (func_01ffea60(area, &yakumono->CollCommon::mShape) != 0) {
+                        CallOwnerOnHit(area, (UnkStruct_02007bc4 *) yakumono);
                         yakumono->func_020024ac(area);
                     }
                 }

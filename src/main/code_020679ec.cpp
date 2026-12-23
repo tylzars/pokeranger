@@ -2,10 +2,10 @@
 
 #pragma thumb off
 
-PolygonEffect *func_020679ec(PolygonEffect *effects) {
+PolygonEffect *FindFreePolygonEffect(PolygonEffect *effects) {
     s32 i;
     for (i = 0; i < 12; i++) {
-        if (effects[i].mUnk_34 == 0) {
+        if (effects[i].mPresent == 0) {
             return &effects[i];
         }
     }

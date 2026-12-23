@@ -17,7 +17,7 @@ struct Unk02007048B;
 class Unk02040018E;
 struct Unk02044bd4;
 struct Unk0204fc00B;
-struct Unk0206549c;
+struct HitArea;
 struct Unk0206a318B;
 struct Unk020f4734B;
 
@@ -253,7 +253,7 @@ struct Yakumono : public Character {
     virtual s32 func_v70(s32 a, s32 b);
     virtual Vec3 func_02002434();
     virtual void func_v2(CollCommon *a);
-    virtual void func_020024ac(Unk0206549c *a);
+    virtual void func_020024ac(HitArea *a);
     virtual Vec3 func_02002504(s32 a);
     virtual void vfunc_14();
 

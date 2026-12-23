@@ -7,9 +7,9 @@
 #define LINE_SCROLL_STATE_RUNNING 2
 #define LINE_SCROLL_STATE_DONE 3
 #define LINE_SCROLL_STATE_ENDING 4
-struct Unk020f458c;
+struct LineScrollMgr;
 
-s32 CanStartLineScroll(Unk020f458c *mgr, s32 layer, u32 priority);
-void func_02065b6c(s32 mgr, u32 layerMask, s32 type);
-void func_02065bc8(Unk020f458c *mgr, u32 layerMask);
+s32 CanStartLineScroll(LineScrollMgr *mgr, s32 layer, u32 priority);
+void StopLineScrollsOfKind(s32 mgr, u32 layerMask, s32 type);
+void StopLineScrollWaves(LineScrollMgr *mgr, u32 layerMask);
 void func_02066540(s32 a);

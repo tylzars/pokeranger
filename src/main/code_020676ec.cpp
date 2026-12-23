@@ -13,29 +13,29 @@
 
 #pragma thumb off
 
-void func_020676ec(Unk02067cf4 *a, Unk020f46b0 *b, Vec3 *c, Vec3 *d, UnkStruct_020346f0 *e, s32 f, u16 g, s32 h,
+void func_020676ec(PolygonEffectRef *a, Unk020f46b0 *b, Vec3 *c, Vec3 *d, UnkStruct_020346f0 *e, s32 f, u16 g, s32 h,
                    s32 i) {
     PolygonEffect *p;
     Unk0206a318B *x;
     Vec3 v;
     Unk0206a318C t;
-    Unk0206549c *q;
-    Unk0206549cB *r;
+    HitArea *q;
+    HitAreaList *r;
     s32 *y;
     s32 k;
     s32 m;
 
-    p = func_020679ec(b->mUnk_0000);
+    p = FindFreePolygonEffect(b->mUnk_0000);
     if (p != 0) {
         data_020e826c++;
         if (data_020e826c == 0) {
             data_020e826c = 1;
         }
-        p->mUnk_30 = data_020e826c;
-        p->mUnk_34 = 1;
-        p->mUnk_35 = 2;
-        p->mUnk_36 = 1;
-        p->mUnk_38 = h;
+        p->mId = data_020e826c;
+        p->mPresent = 1;
+        p->mKind = 2;
+        p->mDepthLayer = 1;
+        p->mLifeTimer = h;
         x = 0;
         p->mUnk_130.mUnk_00 = x;
         if (x != 0) {
@@ -75,12 +75,12 @@ void func_020676ec(Unk02067cf4 *a, Unk020f46b0 *b, Vec3 *c, Vec3 *d, UnkStruct_0
         if (g != 0 && data_020f44bc->mUnk_6f2c != 0) {
             for (k = 0; k < 4; k++) {
                 r = &data_020f44bc->mUnk_6f2c->mUnk_798;
-                (y + 30)[k] = func_02065328(r, e, 0, 0, 0x1000, 0x1000, i);
+                (y + 30)[k] = AddHitArea(r, e, 0, 0, 0x1000, 0x1000, i);
                 if ((y + 30)[k] != 0) {
-                    q = func_0206549c(r, (y + 30)[k]);
+                    q = FindHitArea(r, (y + 30)[k]);
                     if (q != 0) {
-                        q->mUnk_48 = f;
-                        q->mUnk_45 = g;
+                        q->mKindBits = f;
+                        q->mTargetMask = g;
                     }
                 }
             }
@@ -88,7 +88,7 @@ void func_020676ec(Unk02067cf4 *a, Unk020f46b0 *b, Vec3 *c, Vec3 *d, UnkStruct_0
         func_0206f048(&t, SpawnEffect(&data_020f44bc->mUnk_6f2c->mUnk_19b0, 0x105, e, &p->mUnk_80, 0, 0, 0, g, 0, 1));
         p->mUnk_130.mUnk_00 = t.mUnk_00;
         p->mUnk_130.mUnk_04 = t.mUnk_04;
-        func_02068f28(p);
+        UpdatePolygonEffect(p);
     }
-    func_02067cf4(a, p);
+    SetPolygonEffectRef(a, p);
 }

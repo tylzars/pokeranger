@@ -10,15 +10,15 @@
 #pragma thumb off
 
 void func_02066714(s32 a, s32 b) {
-    data_020f4590[a].mUnk_00 = b;
+    gLineScrollLayers[a].mKind = b;
 }
 
 s32 func_020666fc(s32 a) {
-    return data_020f4590[a].mUnk_08;
+    return gLineScrollLayers[a].mAffine;
 }
 
 void func_020666e4(s32 a, s32 b) {
-    data_020f4590[a].mUnk_08 = b;
+    gLineScrollLayers[a].mAffine = b;
 }
 
 void func_020666b8(s32 a, s32 b) {
@@ -89,7 +89,7 @@ void func_02066480(s32 a, s32 b) {
 }
 
 void func_0206634c(s32 a, s32 b) {
-    s32 *p = &data_020f4590[b].mUnk_0c;
+    s32 *p = &gLineScrollLayers[b].mOffset;
     if (p[1] <= 0) {
         return;
     }

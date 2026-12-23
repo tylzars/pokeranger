@@ -2,7 +2,7 @@
 
 #pragma thumb off
 
-u16 func_02065670(Unk020655e0 *area) {
+u16 GetHitEffectAliveFrames(Unk020655e0 *area) {
     if (area->mUnk_34 != NULL) {
         return area->mUnk_34->mUnk_334;
     }

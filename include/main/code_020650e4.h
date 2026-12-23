@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct Unk020651f8;
+struct CollisionShape;
 
-s32 IsOverlappingWithHeightSlack(Unk020651f8 *shape, Unk020651f8 *other, s32 heightSlack);
-s32 IsOverlappingFlat(Unk020651f8 *shape, Unk020651f8 *other);
+s32 IsOverlappingWithHeightSlack(CollisionShape *shape, CollisionShape *other, s32 heightSlack);
+s32 IsOverlappingFlat(CollisionShape *shape, CollisionShape *other);

@@ -333,7 +333,7 @@ void func_0206c2f0(Unk0206e77c *a) {
     a->mUnk_50 = 0;
 }
 
-Unk020519ccH::Unk020519ccH(s32 a, s32 b, s32 c, Unk020519ccD *d)
+Unk020519ccH::Unk020519ccH(s32 a, s32 b, s32 c, HitAreaPool *d)
     : mUnk_0000(d), mUnk_0008(0), mUnk_000c(0), mUnk_0010(0), mUnk_0014(0), mUnk_0018(a), mUnk_001a(b), mUnk_001c(0),
       mUnk_001e(mUnk_0018), mUnk_0024(c) {
     u32 i;

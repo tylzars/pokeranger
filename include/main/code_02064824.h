@@ -24,6 +24,6 @@ EffectFileEntry *FindEffectFile(EffectFileCache *cache, const char *name);
 EffectFileEntry *TakeEffectFileEntry(EffectFileCache *cache);
 void *TakeEffectFileBytes(EffectFileCache *cache, u32 byteCount);
 void ClearEffectFileEntry(EffectFileCache *cache, EffectFileEntry *entry);
-Unk02007048B *func_020648bc(EffectFileCache *cache, const char *name);
+Unk02007048B *FindOrLoadEffectFile(EffectFileCache *cache, const char *name);
 void ResetEffectFileCache(EffectFileCache *cache);
 EffectFileCache *InitEffectFileCache(EffectFileCache *cache, EffectFileEntry *buffer, u32 size);

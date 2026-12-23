@@ -366,12 +366,12 @@ class UnkStruct_0208e818;
 struct Unk020fa500B;
 class CommuAntennaObj;
 
-struct Unk020f46b4C : public Unk020f46b4 {
+struct Unk020f46b4C : public EffectCsvTables {
     Unk020f46b4C() {
-        func_02069824(this);
+        LoadEffectCsvTables(this);
     }
     ~Unk020f46b4C() {
-        func_02069804(this);
+        ReleaseEffectCsvTables(this);
     }
 
     /* 08 */ u8 pad_08[0x24];

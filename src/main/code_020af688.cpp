@@ -151,10 +151,10 @@ Item::Item(Unk02040018R *b, Unk02003260C *c, Unk02003260A *d) : Character((Unk02
     if (func_020b024c(this) > 0) {
         mUnk_3e4 = 0x1000;
         mUnk_3e8 = func_020b024c(this) << 9;
-        mUnk_05 = 1;
-        mUnk_07 |= 1;
+        mTargetMask = 1;
+        mFlags |= 1;
     } else {
-        mUnk_07 &= ~1;
+        mFlags &= ~1;
     }
     ((Unk02045a44B *) ((u8 *) this + 0x344))->vfunc_2(this);
     TPTarget::mUnk_14 = 4;
@@ -196,7 +196,7 @@ Item::Item(Unk02040018R *b, Unk02003260C *c, Unk02003260A *d) : Character((Unk02
         mUnk_4ac = 0x200;
         mUnk_4b0 = 0;
         TPTarget::mUnk_0c &= ~2;
-        mUnk_07 &= ~1;
+        mFlags &= ~1;
         mUnk_4a2 = 0;
         mUnk_490 = 2;
     }
@@ -239,13 +239,13 @@ void Item::func_020023b8() {
     s32 t;
     if (mUnk_4a3 == 0 && MapAccess::mUnk_00 != 0) {
         if (MapAccess::mUnk_00->mUnk_1a2d != 0) {
-            mUnk_07 &= ~1;
+            mFlags &= ~1;
         } else {
             t = func_020b024c(this) > 0 ? 1 : 0;
             if (t != 0) {
-                mUnk_07 |= 1;
+                mFlags |= 1;
             } else {
-                mUnk_07 &= ~1;
+                mFlags &= ~1;
             }
         }
     }
@@ -420,8 +420,8 @@ void Item::func_0200455c() {
 }
 
 void Item::func_v2(CollCommon *b) {
-    if (b->mUnk_04 == 1) {
-        func_020afb60(this, (UnkStruct_02007bc4 *) b->mUnk_34);
+    if (b->mKindBits == 1) {
+        func_020afb60(this, (UnkStruct_02007bc4 *) b->mOwner);
     }
 }
 
@@ -473,7 +473,7 @@ void func_020afb60(Item *a, UnkStruct_02007bc4 *b) {
     s32 v;
     s32 x;
     UnkStruct_020f18c8 *l;
-    a->mUnk_07 &= ~1;
+    a->mFlags &= ~1;
     v = a->mUnk_494->mUnk_20;
     if (v == 0) {
         func_020afc34(a, b);

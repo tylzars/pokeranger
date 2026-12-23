@@ -84,7 +84,7 @@ void SpawnSequenceEffect(EffectSequence *sequence, Unk020519ccH *system) {
         if (sequence->mEffectAngle != 0 && IsPolygonEffectId((u32) (u16) sequence->mEffectId) != 0) {
             PolygonEffect *polygon = func_02066ea4(data_020f46b0->mUnk_0000, emitter->mUnk_10.x);
             s16 angle = sequence->mEffectAngle;
-            if (polygon->mUnk_35 == 5) {
+            if (polygon->mKind == 5) {
                 polygon->mUnk_48_h[1] = angle;
             }
         }
@@ -139,7 +139,7 @@ void SetSequenceEffectAngle(EffectSequence *sequence, u8 *command, Unk020519ccH 
 
 void StartSequenceShake(EffectSequence *sequence, u8 *command) {
     if (data_020f44bc != NULL && data_020f44bc->mUnk_6f2c != NULL) {
-        func_02065784(&data_020f44bc->mUnk_6f2c->mUnk_1948, (s8) command[1]);
+        StartShakePattern(&data_020f44bc->mUnk_6f2c->mUnk_1948, (s8) command[1]);
     }
 }
 

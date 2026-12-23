@@ -28,11 +28,11 @@ static inline void func_020687d0_inline4(s32 x, s32 y, s32 z) {
     reg_G3_MTX_SCALE = z;
 }
 
-void func_02068f28(PolygonEffect *effect) {
-    if (effect->mUnk_34 == 0) {
+void UpdatePolygonEffect(PolygonEffect *effect) {
+    if (effect->mPresent == 0) {
         return;
     }
-    switch (effect->mUnk_35) {
+    switch (effect->mKind) {
         case 0:
         case 1:
             break;

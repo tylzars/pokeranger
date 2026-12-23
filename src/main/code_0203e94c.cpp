@@ -17,18 +17,18 @@ void UnkStruct_020346f0::func_0203e94c() {
     PolygonEffect *q;
     Unk0206a318B *r;
     func_02042acc();
-    p = mUnk_610.mUnk_00;
-    if (!(p != NULL && mUnk_610.mUnk_04 == p->mUnk_30 && p->mUnk_34 != 0)) {
+    p = mUnk_610.mEffect;
+    if (!(p != NULL && mUnk_610.mId == p->mId && p->mPresent != 0)) {
         p = NULL;
     }
     if (p != NULL) {
-        func_02067cc0(&mUnk_610);
+        RemovePolygonEffectByRef(&mUnk_610);
         q = NULL;
-        mUnk_610.mUnk_00 = q;
+        mUnk_610.mEffect = q;
         if (q != NULL) {
-            mUnk_610.mUnk_04 = q->mUnk_30;
+            mUnk_610.mId = q->mId;
         } else {
-            mUnk_610.mUnk_04 = 0;
+            mUnk_610.mId = 0;
         }
     }
     if (func_0206efd8(&mUnk_56c) != 0) {

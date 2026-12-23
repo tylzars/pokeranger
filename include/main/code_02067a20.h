@@ -35,5 +35,5 @@ struct Unk020f46b0 {
     /* 0f70 */ u8 mUnk_0f70[0x18];
 };
 
-void func_02067c20(Unk02067cf4 *a, Vec3 *b);
-BOOL func_02067c70(Unk02067cf4 *a);
+void func_02067c20(PolygonEffectRef *a, Vec3 *b);
+BOOL func_02067c70(PolygonEffectRef *a);

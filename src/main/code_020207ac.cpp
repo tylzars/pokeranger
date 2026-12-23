@@ -141,8 +141,8 @@ s32 func_020207ac(CaptureLine *a) {
     Vec3 v;
     Vec3 t;
     Vec3 u;
-    Unk0206549cB *l;
-    Unk0206549c *e;
+    HitAreaList *l;
+    HitArea *e;
     s32 x;
     s32 z;
     if (a->mUnk_1000 < 0) {
@@ -154,20 +154,20 @@ s32 func_020207ac(CaptureLine *a) {
     x = v.x;
     z = v.z;
     l = &d->mUnk_6f2c->mUnk_798;
-    for (e = l->mUnk_00; e != NULL; e = func_020655d8(e)) {
-        if ((e->mUnk_44 & 1) != 0 && (e->mUnk_45 & 1) != 0) {
+    for (e = l->mHead; e != NULL; e = GetNextHitArea(e)) {
+        if ((e->mFlags & 1) != 0 && (e->mTargetMask & 1) != 0) {
             s32 k;
-            t.x = e->mUnk_00;
-            t.y = e->mUnk_04;
-            t.z = e->mUnk_08;
+            t.x = e->mPosX;
+            t.y = e->mPosY;
+            t.z = e->mPosZ;
             func_020b1468(&u, (t.x - x - 0x1000) >> 9, 0, (t.z - t.y - z - 0x600) >> 9);
-            if (DoesCircleTouchLine(u.x, u.z, e->mUnk_24 >> 9, a->mUnk_0400, a->mUnk_1000) != 0) {
+            if (DoesCircleTouchLine(u.x, u.z, e->mScaledExtent >> 9, a->mUnk_0400, a->mUnk_1000) != 0) {
                 if (a->mUnk_4c9c == 0) {
                     if (a->mUnk_4c94 == 0) {
                         func_020b144c(&a->mUnk_4ca0, &u);
                         func_020b144c(&a->mUnk_4cac, &t);
                     }
-                    k = FX_DivS32(e->mUnk_46, 10);
+                    k = FX_DivS32(e->mStrength, 10);
                     if (a->mUnk_4c94 < k) {
                         func_020b144c(&a->mUnk_4ca0, &u);
                         func_020b144c(&a->mUnk_4cac, &t);

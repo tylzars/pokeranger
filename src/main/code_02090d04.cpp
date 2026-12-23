@@ -61,7 +61,7 @@ s32 func_02091160(Yakumono *a) {
 
 void Yakumono::func_v2(CollCommon *a) {}
 
-void Yakumono::func_020024ac(Unk0206549c *a) {
+void Yakumono::func_020024ac(HitArea *a) {
     if (a != 0) {
         s32 f = 0;
         if (mUnk_494 != 0) {
@@ -70,7 +70,7 @@ void Yakumono::func_020024ac(Unk0206549c *a) {
             }
         }
         if (f != 0) {
-            if ((mUnk_508 & a->mUnk_48) != 0) {
+            if ((mUnk_508 & a->mKindBits) != 0) {
                 func_02093e28(this);
             }
         }

@@ -4,6 +4,6 @@
 
 class CollCommon;
 
-s32 func_02064a28(CollCommon *object, Vec3 *newPosition, Vec3 *pushedPosition);
+s32 PushOutOfCharacters(CollCommon *object, Vec3 *newPosition, Vec3 *pushedPosition);
 void CollideWithFollowing(CollCommon *object);
-void func_02064e58(CollCommon *object);
+void RefreshCollisionShape(CollCommon *object);

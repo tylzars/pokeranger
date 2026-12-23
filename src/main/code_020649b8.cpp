@@ -4,16 +4,16 @@
 
 #pragma thumb off
 
-void func_020649c4(Unk020649b8 *list) {
+void UpdateCollisions(CollisionList *list) {
     CollCommon *object;
-    for (object = list->mUnk_00; object != NULL; object = object->mUnk_3c) {
-        if ((object->mUnk_07 & 1) != 0) {
-            func_02064e58(object);
+    for (object = list->mHead; object != NULL; object = object->mNext) {
+        if ((object->mFlags & 1) != 0) {
+            RefreshCollisionShape(object);
         }
     }
-    for (object = list->mUnk_00; object != NULL; object = object->mUnk_3c) {
+    for (object = list->mHead; object != NULL; object = object->mNext) {
         CollideWithFollowing(object);
-        object->mUnk_07 &= ~2;
+        object->mFlags &= ~2;
     }
 }
 

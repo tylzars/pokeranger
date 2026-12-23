@@ -14,7 +14,7 @@ struct Unk02003260A;
 class Control;
 struct Unk0209b244B;
 struct Unk02007048B;
-struct Unk0206549c;
+struct HitArea;
 class Unk02040018E;
 struct CharacterMgr;
 
@@ -137,7 +137,7 @@ public:
     virtual Vec3 *vfunc_4();
     virtual Vec3 *vfunc_5();
     virtual void func_v2(CollCommon *a);
-    virtual void func_020024ac(Unk0206549c *a);
+    virtual void func_020024ac(HitArea *a);
     virtual void func_020024b0();
     virtual s32 func_020024b4(s32 a);
     virtual s32 func_020024b8(s32 a, s32 b);

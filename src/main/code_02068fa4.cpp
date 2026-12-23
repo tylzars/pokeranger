@@ -116,14 +116,14 @@ void func_020693b8(Unk02068fa4_H *p) {
     q2 = (Unk02068fa4_G *) &p->mUnk_3c;
     if (q2->mUnk_74 != 0 && data_020f44bc->mUnk_6f2c != 0) {
         for (i = 0; i < 4; i++) {
-            Unk0206549c *e = func_0206549c(&data_020f44bc->mUnk_6f2c->mUnk_798, q2->mUnk_78[i]);
+            HitArea *e = FindHitArea(&data_020f44bc->mUnk_6f2c->mUnk_798, q2->mUnk_78[i]);
             if (e != 0) {
-                e->mUnk_44 |= 1;
+                e->mFlags |= 1;
                 VEC_Subtract(&v30, &q->mUnk_14, &v1);
                 VEC_MultAdd((((i << 12) / 4) + (p->mUnk_3c << 8)) & 0xfff, &v1, &q->mUnk_14, &v1);
-                e->mUnk_00 = v1.x;
-                e->mUnk_04 = v1.y;
-                e->mUnk_08 = v1.z;
+                e->mPosX = v1.x;
+                e->mPosY = v1.y;
+                e->mPosZ = v1.z;
             }
         }
     }
@@ -158,7 +158,7 @@ void func_02069260(Unk02068fa4_F *p) {
 }
 
 void func_020691fc(Unk020691fc *p) {
-    Unk02067cf4 r;
+    PolygonEffectRef r;
     u16 *q = &p->mUnk_3c;
 
     p->mUnk_3c += 1;
@@ -215,12 +215,12 @@ void func_02068fa4(Unk02068fa4 *p) {
     if (q->mUnk_1b != 0 && data_020f44bc->mUnk_6f2c != 0) {
         t = (q->mUnk_0d & 7) << 12;
         for (i = 0; i < 4; i++) {
-            Unk0206549c *e = func_0206549c(&data_020f44bc->mUnk_6f2c->mUnk_798, q->mUnk_20[i]);
+            HitArea *e = FindHitArea(&data_020f44bc->mUnk_6f2c->mUnk_798, q->mUnk_20[i]);
             if (e != 0) {
                 if (t >= q->mUnk_1c) {
-                    e->mUnk_44 &= ~1;
+                    e->mFlags &= ~1;
                 } else {
-                    e->mUnk_44 |= 1;
+                    e->mFlags |= 1;
                     s32 x = q->mUnk_00;
                     s32 y = q->mUnk_04;
                     s32 z = q->mUnk_08;
@@ -229,9 +229,9 @@ void func_02068fa4(Unk02068fa4 *p) {
                     s32 d = data_020df688[k];
                     x += MUL_FIXED12_ROUNDED(c, t);
                     z += MUL_FIXED12_ROUNDED(d, t);
-                    e->mUnk_00 = x;
-                    e->mUnk_04 = y;
-                    e->mUnk_08 = z;
+                    e->mPosX = x;
+                    e->mPosY = y;
+                    e->mPosZ = z;
                     t += 0x8000;
                 }
             }

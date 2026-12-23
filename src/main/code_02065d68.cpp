@@ -11,12 +11,12 @@
 // Per background layer scrolling that changes from line to line in the H-blank interrupt.
 #pragma thumb off
 
-Unk020f458c *func_020662ec(Unk020f458c *mgr) {
+LineScrollMgr *InitLineScroll(LineScrollMgr *mgr) {
     u32 layer;
     s32 state;
     s32 type;
     s32 priority;
-    data_020f458c = mgr;
+    gLineScrollMgr = mgr;
     layer = 0;
     state = layer;
     type = layer;
@@ -24,14 +24,14 @@ Unk020f458c *func_020662ec(Unk020f458c *mgr) {
     for (; layer < 8; layer++) {
         func_02066744(layer, state);
         func_02066714(layer, type);
-        mgr->mUnk_00[layer] = priority;
+        mgr->mLayerPriority[layer] = priority;
     }
-    func_02065f48(mgr, 1);
+    SetLineScrollEnabled(mgr, 1);
     return mgr;
 }
 
-void UpdateLineScrollWave(Unk020f458c *mgr, s32 layer) {
-    u32 *params = (u32 *) &data_020f4590[layer].mUnk_0c;
+void UpdateLineScrollWave(LineScrollMgr *mgr, s32 layer) {
+    u32 *params = (u32 *) &gLineScrollLayers[layer].mOffset;
     switch (func_0206675c(layer)) {
         case LINE_SCROLL_STATE_STARTING:
             if (params[4] > 16) {
@@ -80,8 +80,8 @@ void UpdateLineScrollWave(Unk020f458c *mgr, s32 layer) {
     }
 }
 
-void UpdateLineScrollSplit(Unk020f458c *mgr, s32 layer) {
-    s32 *params = &data_020f4590[layer].mUnk_0c;
+void UpdateLineScrollSplit(LineScrollMgr *mgr, s32 layer) {
+    s32 *params = &gLineScrollLayers[layer].mOffset;
     switch (func_0206675c(layer)) {
         case LINE_SCROLL_STATE_STARTING:
             if (params[3] == 0) {
@@ -90,13 +90,13 @@ void UpdateLineScrollSplit(Unk020f458c *mgr, s32 layer) {
                 return;
             }
             params[0] = params[0] + params[2];
-            mgr->mUnk_20 = params[0] + 1;
+            mgr->mSplitOffset = params[0] + 1;
             params[3] = params[3] - 1;
             params[1] = 1;
             return;
         case LINE_SCROLL_STATE_RUNNING:
             params[1] = 1;
-            mgr->mUnk_20 = params[0];
+            mgr->mSplitOffset = params[0];
             return;
         case LINE_SCROLL_STATE_ENDING:
             if (params[3] == 0) {
@@ -105,18 +105,18 @@ void UpdateLineScrollSplit(Unk020f458c *mgr, s32 layer) {
                 return;
             }
             params[0] = params[0] - params[2];
-            mgr->mUnk_20 = params[0] - 1;
+            mgr->mSplitOffset = params[0] - 1;
             params[3] = params[3] - 1;
             params[1] = 1;
             return;
         case LINE_SCROLL_STATE_DONE:
-            mgr->mUnk_20 = params[0];
+            mgr->mSplitOffset = params[0];
             func_02066744(layer, LINE_SCROLL_STATE_IDLE);
             return;
     }
 }
 
-void func_02065f9c(Unk020f458c *mgr) {
+void UpdateLineScrolls(LineScrollMgr *mgr) {
     s32 anyRunning = 0;
     u32 layer = 0;
     s32 running = 1;
@@ -136,12 +136,12 @@ void func_02065f9c(Unk020f458c *mgr) {
                 break;
         }
     }
-    if (mgr->mUnk_24 != anyRunning) {
-        func_02065f48(mgr, anyRunning);
+    if (mgr->mHBlankEnabled != anyRunning) {
+        SetLineScrollEnabled(mgr, anyRunning);
     }
 }
 
-void func_02065f48(Unk020f458c *mgr, s32 enabled) {
+void SetLineScrollEnabled(LineScrollMgr *mgr, s32 enabled) {
     if (enabled != 0) {
         OS_EnableIrqMask(2);
         OS_SetIrqFunction(2, ApplyLineScrollsAtHBlank);
@@ -150,10 +150,10 @@ void func_02065f48(Unk020f458c *mgr, s32 enabled) {
         GX_HBlankIntr(0);
         OS_DisableIrqMask(2);
     }
-    mgr->mUnk_24 = enabled;
+    mgr->mHBlankEnabled = enabled;
 }
 
-s32 IsLineScrollLayerAffine(Unk020f458c *mgr, s32 layer) {
+s32 IsLineScrollLayerAffine(LineScrollMgr *mgr, s32 layer) {
     if (layer == 2) {
         s32 bgMode = func_02066774();
         if (bgMode != 0 && bgMode != 1 && bgMode != 3) {
@@ -168,29 +168,29 @@ s32 IsLineScrollLayerAffine(Unk020f458c *mgr, s32 layer) {
     return FALSE;
 }
 
-void func_02065e30(Unk020f458c *mgr, u32 layerMask, s32 amplitude, s32 frequencyShift, s32 speed, s32 offsetLimit,
-                   s32 priority) {
+void StartLineScrollWave(LineScrollMgr *mgr, u32 layerMask, s32 amplitude, s32 frequencyShift, s32 speed,
+                         s32 offsetLimit, s32 priority) {
     u32 layer = 0;
     for (; layer < 8; layer++, layerMask >>= 1) {
         if ((layerMask & 1) != 0) {
             if (CanStartLineScroll(mgr, layer, *(s32 *) &priority) != 0) {
                 s32 affine = IsLineScrollLayerAffine(mgr, layer);
-                mgr->mUnk_00[layer] = *(s32 *) &priority;
+                mgr->mLayerPriority[layer] = *(s32 *) &priority;
                 func_02066744(layer, LINE_SCROLL_STATE_STARTING);
                 func_02066714(layer, 1);
                 func_020666e4(layer, affine);
-                data_020f4590[layer].mUnk_0c = 0;
-                data_020f4590[layer].mUnk_10 = 0;
-                data_020f4590[layer].mUnk_14 = (s32) speed;
-                data_020f4590[layer].mUnk_18 = frequencyShift;
-                data_020f4590[layer].mUnk_1c = amplitude;
-                data_020f4590[layer].mUnk_20 = offsetLimit;
+                gLineScrollLayers[layer].mOffset = 0;
+                gLineScrollLayers[layer].mAmplitude = 0;
+                gLineScrollLayers[layer].mSpeed = (s32) speed;
+                gLineScrollLayers[layer].mShiftOrRemaining = frequencyShift;
+                gLineScrollLayers[layer].mAmplitudeMaxOrFrameCount = amplitude;
+                gLineScrollLayers[layer].mOffsetLimit = offsetLimit;
             }
         }
     }
 }
 
-void func_02065d68(Unk020f458c *mgr, u32 layerMask, s32 speed, s32 frameCount, s32 priority) {
+void SetupLineScrollSplit(LineScrollMgr *mgr, u32 layerMask, s32 speed, s32 frameCount, s32 priority) {
     u32 layer = 0;
     for (; layer < 8; layer++, layerMask >>= 1) {
         if ((layerMask & 1) != 0) {
@@ -198,15 +198,15 @@ void func_02065d68(Unk020f458c *mgr, u32 layerMask, s32 speed, s32 frameCount, s
                 s32 affine;
                 func_02066540(layer);
                 affine = IsLineScrollLayerAffine(mgr, layer);
-                mgr->mUnk_00[layer] = *(s32 *) &priority;
+                mgr->mLayerPriority[layer] = *(s32 *) &priority;
                 func_02066744(layer, LINE_SCROLL_STATE_IDLE);
                 func_02066714(layer, 2);
                 func_020666e4(layer, affine);
-                data_020f4590[layer].mUnk_0c = 0;
-                data_020f4590[layer].mUnk_10 = 0;
-                data_020f4590[layer].mUnk_14 = speed;
-                data_020f4590[layer].mUnk_18 = frameCount;
-                data_020f4590[layer].mUnk_1c = frameCount;
+                gLineScrollLayers[layer].mOffset = 0;
+                gLineScrollLayers[layer].mAmplitude = 0;
+                gLineScrollLayers[layer].mSpeed = speed;
+                gLineScrollLayers[layer].mShiftOrRemaining = frameCount;
+                gLineScrollLayers[layer].mAmplitudeMaxOrFrameCount = frameCount;
             }
         }
     }

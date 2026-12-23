@@ -150,9 +150,9 @@ struct UnkStruct_020f44bc_2 {
     virtual s32 vfunc_82();
     virtual void vfunc_83();
     /* 04 */ u8 pad_04[0x794];
-    /* 798 */ Unk0206549cB mUnk_798;
+    /* 798 */ HitAreaList mUnk_798;
     /* 79c */ u8 mUnk_79c[0x11ac];
-    /* 1948 */ Unk02065784 mUnk_1948;
+    /* 1948 */ ScreenShake mUnk_1948;
     /* 197c */ u8 pad_197c[0x34];
     /* 19b0 */ Unk020698d4 mUnk_19b0;
     /* 19cc */ u8 pad_19cc[0x1c];
@@ -413,7 +413,7 @@ public:
     virtual Vec3 *vfunc_80();
     virtual void vfunc_81();
     virtual void vfunc_82();
-    virtual void vfunc_83(struct Unk0206549c *a);
+    virtual void vfunc_83(struct HitArea *a);
     virtual void vfunc_84();
     virtual void vfunc_85();
     virtual void vfunc_86();
@@ -586,7 +586,7 @@ public:
     /* 604 */ s32 mUnk_604;
     /* 608 */ UnkStruct_020346f0 *mUnk_608;
     /* 60c */ u8 mUnk_60c[0x4];
-    /* 610 */ Unk02067cf4 mUnk_610;
+    /* 610 */ PolygonEffectRef mUnk_610;
     /* 618 */ u16 mState;
     /* 61a */ u16 mStep;
     /* 61c */ u16 mUnk_61c;

@@ -14,7 +14,7 @@ struct Unk020655e0;
 class Unk020519ccH;
 
 struct Unk020655e0D {
-    /* 00 */ Unk0206549cB *mUnk_00;
+    /* 00 */ HitAreaList *mUnk_00;
     /* 04 */ u8 pad_04[0x1c];
     /* 20 */ Unk020b2bfc *mUnk_20;
 };

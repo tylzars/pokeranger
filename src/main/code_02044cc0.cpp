@@ -23,14 +23,13 @@ void func_02044cc0(Unk02044bd4 *a) {
         r7 = 0;
     }
     for (; r6 != 0 && r6->mUnk_00 != 0; r6++, i++) {
-        Unk0206549c *p;
+        HitArea *p;
         v1 += r6->mUnk_04;
         Unk02044bd4 *v3 = (Unk02044bd4 *) ((u8 *) a + i * 4);
-        p = func_0206549c(&data_020f44bc->mUnk_6f2c->mUnk_798, v3->mUnk_6c[0]);
+        p = FindHitArea(&data_020f44bc->mUnk_6f2c->mUnk_798, v3->mUnk_6c[0]);
         if (p == 0) {
-            v3->mUnk_6c[0] =
-                func_02065328(&data_020f44bc->mUnk_6f2c->mUnk_798, a->mUnk_04, 0, 0, r6->mUnk_00, 0x1000, r7);
-            p = func_0206549c(&data_020f44bc->mUnk_6f2c->mUnk_798, v3->mUnk_6c[0]);
+            v3->mUnk_6c[0] = AddHitArea(&data_020f44bc->mUnk_6f2c->mUnk_798, a->mUnk_04, 0, 0, r6->mUnk_00, 0x1000, r7);
+            p = FindHitArea(&data_020f44bc->mUnk_6f2c->mUnk_798, v3->mUnk_6c[0]);
         }
         if (p != 0) {
             if ((a->mUnk_65 & 0x10) != 0 && v2 != 0) {
@@ -42,15 +41,15 @@ void func_02044cc0(Unk02044bd4 *a) {
                         r7 = 0;
                     }
                 }
-                p->mUnk_46 = r7;
-                p->mUnk_00 = v.x;
-                p->mUnk_04 = v.y;
-                p->mUnk_08 = v.z;
-                p->mUnk_44 |= 1;
-                p->mUnk_48 = a->mUnk_68;
-                p->mUnk_45 = a->mUnk_67;
+                p->mStrength = r7;
+                p->mPosX = v.x;
+                p->mPosY = v.y;
+                p->mPosZ = v.z;
+                p->mFlags |= 1;
+                p->mKindBits = a->mUnk_68;
+                p->mTargetMask = a->mUnk_67;
             } else {
-                p->mUnk_44 &= ~1;
+                p->mFlags &= ~1;
             }
         }
     }

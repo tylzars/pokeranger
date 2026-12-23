@@ -81,7 +81,7 @@ Unk0206e45c *GetEffectHitArea(Unk020655e0B *effect) {
     if (effect->mUnk_364->mUnk_00 == NULL) {
         return NULL;
     }
-    return (Unk0206e45c *) func_0206549c(effect->mUnk_364->mUnk_00, effect->mUnk_304);
+    return (Unk0206e45c *) FindHitArea(effect->mUnk_364->mUnk_00, effect->mUnk_304);
 }
 
 void AddEffectToList(Unk020655e0B *effect, Unk020655e0B **head) {

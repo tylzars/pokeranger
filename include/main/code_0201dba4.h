@@ -471,13 +471,13 @@ public:
     virtual void func_v119();
 };
 
-typedef struct Unk020f458c {
-    /* 00 */ u32 mUnk_00[8];
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ u8 mUnk_24;
-} Unk020f458c;
+typedef struct LineScrollMgr {
+    /* 00 */ u32 mLayerPriority[8];
+    /* 20 */ s32 mSplitOffset;
+    /* 24 */ u8 mHBlankEnabled;
+} LineScrollMgr;
 
-extern Unk020f458c *data_020f458c;
+extern LineScrollMgr *gLineScrollMgr;
 
 class ModeMgr : public ModeBase, public ModeFade, public ModeSoundLoad {
 public:
@@ -617,7 +617,7 @@ public:
     /* 0ceac */ Unk020f4734 mUnk_0ceac;
     /* 0cec0 */ Unk020f4fc8 mUnk_0cec0;
     /* 0ced4 */ Unk020f4fbc mUnk_0ced4;
-    /* 0ceec */ Unk020f458c mUnk_0ceec;
+    /* 0ceec */ LineScrollMgr mUnk_0ceec;
     /* 0cf14 */ Unk020f4fb0 mUnk_0cf14;
     /* 0cf64 */ Unk020f18ac mUnk_0cf64;
     /* 143e0 */ Unk0201b174 mUnk_143e0;

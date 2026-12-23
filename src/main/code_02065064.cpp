@@ -6,18 +6,18 @@
 #pragma thumb off
 
 CollCommon::CollCommon(u8 b, s32 c) {
-    mUnk_04 = b;
-    mUnk_05 = 0xff;
+    mKindBits = b;
+    mTargetMask = 0xff;
     mUnk_06 = 0;
-    mUnk_07 = 0x21;
-    InitCollisionShape(&mUnk_08);
-    mUnk_34 = c;
-    CollCommon *d = data_020f4584->mUnk_00;
+    mFlags = 0x21;
+    InitCollisionShape(&mShape);
+    mOwner = c;
+    CollCommon *d = gCollisionListPointer->mHead;
     if (d) {
-        d->mUnk_38 = this;
-        mUnk_3c = d;
+        d->mPrev = this;
+        mNext = d;
     } else {
-        mUnk_3c = NULL;
+        mNext = NULL;
     }
-    data_020f4584->mUnk_00 = this;
+    gCollisionListPointer->mHead = this;
 }

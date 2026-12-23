@@ -179,7 +179,7 @@ s32 Character::func_020024b4(s32 a) {
 
 void Character::func_020024b0() {}
 
-void Character::func_020024ac(Unk0206549c *a) {}
+void Character::func_020024ac(HitArea *a) {}
 
 s32 Character::func_020024a0() {
     return mUnk_3cc;

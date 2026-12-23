@@ -364,21 +364,21 @@ void UnkStruct_020346f0::UpdatePolygonEffectState(Vec3 *step) {
             }
             break;
         case 2: {
-            Unk02067cf4 o;
+            PolygonEffectRef o;
             func_02042e7c();
             func_020426a4();
             Vec3 v = GetFacingPointPosition(GetFacing());
             Vec3 w = *(Vec3 *) &mTargetX;
             Unk020f46b0 *g = data_020f46b0;
             func_020676ec(&o, g, &v, &w, this, 16, func_02040098(this), 0, 10);
-            mUnk_610.mUnk_00 = o.mUnk_00;
-            mUnk_610.mUnk_04 = o.mUnk_04;
+            mUnk_610.mEffect = o.mEffect;
+            mUnk_610.mId = o.mId;
             mStep = 3;
             break;
         }
         case 3: {
-            PolygonEffect *step = mUnk_610.mUnk_00;
-            if (!(step != NULL && mUnk_610.mUnk_04 == step->mUnk_30 && step->mUnk_34 != 0)) {
+            PolygonEffect *step = mUnk_610.mEffect;
+            if (!(step != NULL && mUnk_610.mId == step->mId && step->mPresent != 0)) {
                 step = NULL;
             }
             if (step != NULL) {
@@ -387,12 +387,12 @@ void UnkStruct_020346f0::UpdatePolygonEffectState(Vec3 *step) {
                 }
             }
             if (mKind != 1) {
-                PolygonEffect *q = mUnk_610.mUnk_00;
-                if (!(q != NULL && mUnk_610.mUnk_04 == q->mUnk_30 && q->mUnk_34 != 0)) {
+                PolygonEffect *q = mUnk_610.mEffect;
+                if (!(q != NULL && mUnk_610.mId == q->mId && q->mPresent != 0)) {
                     q = NULL;
                 }
                 if (q != NULL) {
-                    func_02067cc0(&mUnk_610);
+                    RemovePolygonEffectByRef(&mUnk_610);
                 }
             }
             if (mAttack1StandDesc) {

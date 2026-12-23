@@ -19,7 +19,7 @@ void StopActiveEffect(Unk020655e0B *effect) {
     }
     if (effect->mUnk_302 != 0) {
         if (effect->mUnk_364->mUnk_00 != NULL) {
-            func_02065300(effect->mUnk_364->mUnk_00, effect->mUnk_304);
+            RequestHitAreaRemovalBySerial(effect->mUnk_364->mUnk_00, effect->mUnk_304);
         }
     }
 }

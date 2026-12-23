@@ -3,11 +3,11 @@
 
 #pragma thumb off
 
-void func_02067cf4(Unk02067cf4 *ref, PolygonEffect *effect) {
-    ref->mUnk_00 = effect;
+void SetPolygonEffectRef(PolygonEffectRef *ref, PolygonEffect *effect) {
+    ref->mEffect = effect;
     if (effect != NULL) {
-        ref->mUnk_04 = effect->mUnk_30;
+        ref->mId = effect->mId;
     } else {
-        ref->mUnk_04 = 0;
+        ref->mId = 0;
     }
 }

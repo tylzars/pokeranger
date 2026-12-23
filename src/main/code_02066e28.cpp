@@ -66,44 +66,44 @@ static inline void func_02067214_inline(Unk0206a318C *e, Unk0206a318B *x) {
     }
 }
 
-void func_0206763c(Unk02067cf4 *a, Unk020f46b0 *b, Unk02003260A *c, s32 d) {
+void func_0206763c(PolygonEffectRef *a, Unk020f46b0 *b, Unk02003260A *c, s32 d) {
     PolygonEffect *p;
 
-    p = func_020679ec(b->mUnk_0000);
+    p = FindFreePolygonEffect(b->mUnk_0000);
     if (p != 0) {
         data_020e826c++;
         if (data_020e826c == 0) {
             data_020e826c = 1;
         }
-        p->mUnk_30 = data_020e826c;
-        p->mUnk_34 = 1;
-        p->mUnk_35 = 4;
-        p->mUnk_36 = 1;
-        p->mUnk_38 = d;
+        p->mId = data_020e826c;
+        p->mPresent = 1;
+        p->mKind = 4;
+        p->mDepthLayer = 1;
+        p->mLifeTimer = d;
         func_02067214_inline(&p->mUnk_130, 0);
         SetCharacterHandle(&p->mUnk_138, 0);
         SetCharacterHandle(&p->mUnk_138, c);
         ((Unk02066ea4C *) &p->mUnk_3c)->mUnk_00 = 0;
     }
-    func_02067cf4(a, p);
+    SetPolygonEffectRef(a, p);
 }
 
-void func_02067418(Unk02067cf4 *a, Unk020f46b0 *b, Unk02003260A *c, s32 d) {
+void func_02067418(PolygonEffectRef *a, Unk020f46b0 *b, Unk02003260A *c, s32 d) {
     PolygonEffect *p;
     s32 n;
     Unk02066ea4D *s;
     Unk020b2bfc *r = &data_020f44bc->mUnk_04;
-    p = func_020679ec(b->mUnk_0000);
+    p = FindFreePolygonEffect(b->mUnk_0000);
     if (p != 0) {
         data_020e826c++;
         if (data_020e826c == 0) {
             data_020e826c = 1;
         }
-        p->mUnk_30 = data_020e826c;
-        p->mUnk_34 = 1;
-        p->mUnk_35 = 3;
-        p->mUnk_36 = 1;
-        p->mUnk_38 = d;
+        p->mId = data_020e826c;
+        p->mPresent = 1;
+        p->mKind = 3;
+        p->mDepthLayer = 1;
+        p->mLifeTimer = d;
         func_02067214_inline(&p->mUnk_130, 0);
         SetCharacterHandle(&p->mUnk_138, 0);
         s = (Unk02066ea4D *) p;
@@ -152,32 +152,32 @@ void func_02067418(Unk02067cf4 *a, Unk020f46b0 *b, Unk02003260A *c, s32 d) {
         s->mUnk_48[3] = func_020b2bfc(r);
         SetCharacterHandle(&p->mUnk_138, c);
     }
-    func_02067cf4(a, p);
+    SetPolygonEffectRef(a, p);
 }
 
-void func_02067214(Unk02067cf4 *a, Unk020f46b0 *b, Vec3 *c, Vec3 *d, u8 e, s16 f, Unk02003260A *g, s32 h, u16 i, s32 j,
-                   s32 k, s32 l, s32 m) {
+void func_02067214(PolygonEffectRef *a, Unk020f46b0 *b, Vec3 *c, Vec3 *d, u8 e, s16 f, Unk02003260A *g, s32 h, u16 i,
+                   s32 j, s32 k, s32 l, s32 m) {
     PolygonEffect *p;
     Unk02066ea4B *s;
     Vec3 *z = 0;
     s32 n;
     u32 t;
-    p = func_020679ec(b->mUnk_0000);
+    p = FindFreePolygonEffect(b->mUnk_0000);
     if (p != 0) {
         data_020e826c++;
         if (data_020e826c == 0) {
             data_020e826c = 1;
         }
-        p->mUnk_30 = data_020e826c;
-        p->mUnk_34 = 1;
-        p->mUnk_35 = 5;
-        p->mUnk_36 = 1;
-        p->mUnk_38 = l;
+        p->mId = data_020e826c;
+        p->mPresent = 1;
+        p->mKind = 5;
+        p->mDepthLayer = 1;
+        p->mLifeTimer = l;
         func_02067214_inline(&p->mUnk_130, 0);
         SetCharacterHandle(&p->mUnk_138, 0);
         SetCharacterHandle(&p->mUnk_138, g);
         s = (Unk02066ea4B *) &p->mUnk_3c;
-        p->mUnk_36 = j;
+        p->mDepthLayer = j;
         s->mUnk_0c_0 = e;
         s->mUnk_0d = 0;
         s->mUnk_1b = i;
@@ -192,21 +192,21 @@ void func_02067214(Unk02067cf4 *a, Unk020f46b0 *b, Vec3 *c, Vec3 *d, u8 e, s16 f
         if (i != 0 && data_020f44bc->mUnk_6f2c != 0) {
             t = i;
             for (n = 0; n < 4; n++) {
-                Unk0206549cB *q = &data_020f44bc->mUnk_6f2c->mUnk_798;
-                s->mUnk_20[n] = func_02065328(q, (UnkStruct_020346f0 *) g, z, z, k, 0x1000, m);
-                Unk0206549c *r = func_0206549c(q, s->mUnk_20[n]);
+                HitAreaList *q = &data_020f44bc->mUnk_6f2c->mUnk_798;
+                s->mUnk_20[n] = AddHitArea(q, (UnkStruct_020346f0 *) g, z, z, k, 0x1000, m);
+                HitArea *r = FindHitArea(q, s->mUnk_20[n]);
                 if (r != 0) {
-                    r->mUnk_48 = h;
-                    r->mUnk_45 = t;
+                    r->mKindBits = h;
+                    r->mTargetMask = t;
                 }
             }
         }
     }
-    func_02067cf4(a, p);
+    SetPolygonEffectRef(a, p);
 }
 
 Vec3 *PolygonEffect::vfunc_08() {
-    switch (mUnk_35) {
+    switch (mKind) {
         case 2:
             return &mUnk_74;
         case 5:
@@ -218,8 +218,8 @@ Vec3 *PolygonEffect::vfunc_08() {
 
 void func_020671b0(Unk020f46b0 *a) {
     for (u32 i = 0; i < 12; i++) {
-        if (a->mUnk_0000[i].mUnk_34 != 0) {
-            func_02068f28(&a->mUnk_0000[i]);
+        if (a->mUnk_0000[i].mPresent != 0) {
+            UpdatePolygonEffect(&a->mUnk_0000[i]);
         }
     }
 }
@@ -227,8 +227,8 @@ void func_020671b0(Unk020f46b0 *a) {
 void func_02067164(Unk020f46b0 *a) {
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 8;
     for (u32 i = 0; i < 12; i++) {
-        if (a->mUnk_0000[i].mUnk_34 != 0) {
-            func_02067e28(&a->mUnk_0000[i]);
+        if (a->mUnk_0000[i].mPresent != 0) {
+            AddPolygonEffectToZSort(&a->mUnk_0000[i]);
         }
     }
 }
@@ -236,8 +236,8 @@ void func_02067164(Unk020f46b0 *a) {
 void func_02067118(Unk020f46b0 *a) {
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 8;
     for (u32 i = 0; i < 12; i++) {
-        if (a->mUnk_0000[i].mUnk_34 != 0) {
-            func_02067e08(&a->mUnk_0000[i]);
+        if (a->mUnk_0000[i].mPresent != 0) {
+            DrawPolygonEffectIfParticles(&a->mUnk_0000[i]);
         }
     }
 }
@@ -299,7 +299,7 @@ u32 func_02066ef0(Unk020f46b0 *a, s32 b) {
 PolygonEffect *func_02066ea4(PolygonEffect *p, s32 q) {
     u32 i;
     for (i = 0; i < 12; i++) {
-        if (q == p[i].mUnk_30 && p[i].mUnk_34 != 0) {
+        if (q == p[i].mId && p[i].mPresent != 0) {
             return &p[i];
         }
     }
@@ -308,7 +308,7 @@ PolygonEffect *func_02066ea4(PolygonEffect *p, s32 q) {
 
 void func_02066e70(Unk020f46b0 *a) {
     for (u32 i = 0; i < 12; i++) {
-        if (a->mUnk_0000[i].mUnk_34 != 0) {
+        if (a->mUnk_0000[i].mPresent != 0) {
             func_02067d10((Unk02068fa4 *) &a->mUnk_0000[i]);
         }
     }

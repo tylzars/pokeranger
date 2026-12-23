@@ -4,7 +4,7 @@
 #include "main/code_02003260.h"
 #include "main/code_020b132c.h"
 
-struct Unk0206549c;
+struct HitArea;
 struct Unk02007048B;
 
 class UnkStruct_02007bc4;
@@ -32,8 +32,8 @@ public:
     virtual Vec3 *vfunc_140();
     virtual void vfunc_144();
     virtual void vfunc_148();
-    virtual void vfunc_14c(struct Unk0206549c *a);
-    virtual void vfunc_150(struct Unk0206549c *a, UnkStruct_02007bc4 *b);
+    virtual void vfunc_14c(struct HitArea *a);
+    virtual void vfunc_150(struct HitArea *a, UnkStruct_02007bc4 *b);
     virtual s32 vfunc_154(UnkStruct_02007bc4 *a);
     virtual void vfunc_158();
     virtual void vfunc_15c();

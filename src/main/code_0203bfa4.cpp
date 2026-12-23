@@ -187,8 +187,8 @@ void func_0203ca1c(UnkStruct_020346f0 *a) {
         a->mUnk_8c |= 1;
         a->mUnk_520.mUnk_33 = 1;
     }
-    PolygonEffect *e = a->mUnk_610.mUnk_00;
-    if (e == 0 || a->mUnk_610.mUnk_04 != e->mUnk_30 || e->mUnk_34 == 0) {
+    PolygonEffect *e = a->mUnk_610.mEffect;
+    if (e == 0 || a->mUnk_610.mId != e->mId || e->mPresent == 0) {
         e = 0;
     }
     if (e != 0) {

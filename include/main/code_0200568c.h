@@ -27,12 +27,12 @@ public:
     virtual s32 vfunc_6();
     virtual s32 vfunc_7();
 
-    /* 04 */ u8 mUnk_04;
-    /* 05 */ u8 mUnk_05;
+    /* 04 */ u8 mKindBits;
+    /* 05 */ u8 mTargetMask;
     /* 06 */ u8 mUnk_06;
-    /* 07 */ u8 mUnk_07;
-    /* 08 */ Unk020651f8 mUnk_08;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ CollCommon *mUnk_38;
-    /* 3c */ CollCommon *mUnk_3c;
+    /* 07 */ u8 mFlags;
+    /* 08 */ CollisionShape mShape;
+    /* 34 */ s32 mOwner;
+    /* 38 */ CollCommon *mPrev;
+    /* 3c */ CollCommon *mNext;
 };

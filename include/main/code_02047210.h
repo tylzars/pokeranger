@@ -345,16 +345,16 @@ public:
     /* 0408 */ MapWeatherKiriZentai mKiriZentai;
 };
 
-class Unk020519ccD {
+class HitAreaPool {
 public:
-    Unk020519ccD();
+    HitAreaPool();
 
-    /* 0000 */ Unk0206549cB mUnk_0000;
-    /* 0004 */ Unk0206549cB mUnk_0004;
-    /* 0008 */ Unk0206549c mUnk_0008[56];
+    /* 0000 */ HitAreaList mActiveList;
+    /* 0004 */ HitAreaList mFreeList;
+    /* 0008 */ HitArea mAreas[HIT_AREA_COUNT];
 };
 
-class Unk020519ccE : public Unk02065784 {
+class Unk020519ccE : public ScreenShake {
 public:
     Unk020519ccE();
 
@@ -392,10 +392,10 @@ public:
 
 class Unk020519ccH {
 public:
-    Unk020519ccH(s32 a, s32 b, s32 c, Unk020519ccD *d);
+    Unk020519ccH(s32 a, s32 b, s32 c, HitAreaPool *d);
     ~Unk020519ccH();
 
-    /* 0000 */ Unk020519ccD *mUnk_0000;
+    /* 0000 */ HitAreaPool *mUnk_0000;
     /* 0004 */ Unk0206e77c *mUnk_0004;
     /* 0008 */ Unk020655e0B *mUnk_0008;
     /* 000c */ Unk020655e0B *mUnk_000c;
@@ -517,7 +517,7 @@ public:
 
     /* 036c */ Unk020519ccU mUnk_036c;
     /* 0374 */ MapWeatherSet mUnk_0374;
-    /* 0798 */ Unk020519ccD mUnk_0798;
+    /* 0798 */ HitAreaPool mUnk_0798;
     /* 1920 */ Unk020519ccK mUnk_1920;
     /* 1924 */ Unk020519ccK mUnk_1924;
     /* 1928 */ s32 mUnk_1928;
@@ -945,17 +945,17 @@ s32 func_0204769c(MapMgr *a, s32 b, Map *c);
 #include "main/code_020649b8.h"
 
 struct Unk020f4584;
-extern Unk020f4584 *data_020f4584;
+extern Unk020f4584 *gCollisionListPointer;
 
-typedef struct Unk020f4584 : public Unk020649b8 {
+typedef struct Unk020f4584 : public CollisionList {
     Unk020f4584() {
-        mUnk_00 = 0;
-        data_020f4584 = this;
+        mHead = 0;
+        gCollisionListPointer = this;
     }
     ~Unk020f4584();
 } Unk020f4584;
 
-extern Unk020f4584 data_020f44b8;
+extern Unk020f4584 gCollisionList;
 
 #include "main/code_02053f70.h"
 

@@ -15,12 +15,12 @@ struct PolygonEffect : public ZSort {
     virtual Vec3 *vfunc_08();
     virtual void vfunc_0c();
 
-    /* 030 */ s32 mUnk_30;
-    /* 034 */ u8 mUnk_34;
-    /* 035 */ u8 mUnk_35;
-    /* 036 */ u8 mUnk_36;
+    /* 030 */ s32 mId;
+    /* 034 */ u8 mPresent;
+    /* 035 */ u8 mKind;
+    /* 036 */ u8 mDepthLayer;
     /* 037 */ u8 pad_037;
-    /* 038 */ u16 mUnk_38;
+    /* 038 */ u16 mLifeTimer;
     /* 03a */ u8 pad_03a[2];
     /* 03c */ u32 mUnk_3c;
     /* 040 */ s32 mUnk_40;
@@ -49,7 +49,7 @@ PolygonEffect *func_02066ea4(PolygonEffect *p, s32 q);
 
 struct Unk02003260A;
 struct PolygonEffect;
-struct Unk02067cf4;
+struct PolygonEffectRef;
 
 struct Unk02066ea4B {
     /* 00 */ s32 mUnk_00;
@@ -97,10 +97,10 @@ void func_02067118(Unk020f46b0 *a);
 void func_02067164(Unk020f46b0 *a);
 void func_020671b0(Unk020f46b0 *a);
 
-void func_02067214(Unk02067cf4 *a, Unk020f46b0 *b, Vec3 *c, Vec3 *d, u8 e, s16 f, Unk02003260A *g, s32 h, u16 i, s32 j,
-                   s32 k, s32 l, s32 m);
+void func_02067214(PolygonEffectRef *a, Unk020f46b0 *b, Vec3 *c, Vec3 *d, u8 e, s16 f, Unk02003260A *g, s32 h, u16 i,
+                   s32 j, s32 k, s32 l, s32 m);
 
-void func_02067418(Unk02067cf4 *a, Unk020f46b0 *b, Unk02003260A *c, s32 d);
-void func_0206763c(Unk02067cf4 *a, Unk020f46b0 *b, Unk02003260A *c, s32 d);
+void func_02067418(PolygonEffectRef *a, Unk020f46b0 *b, Unk02003260A *c, s32 d);
+void func_0206763c(PolygonEffectRef *a, Unk020f46b0 *b, Unk02003260A *c, s32 d);
 
 extern s32 data_020e826c;

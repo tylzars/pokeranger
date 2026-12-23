@@ -27,7 +27,7 @@ void ResetEffectFileCache(EffectFileCache *cache) {
     ClearEffectFileEntry(cache, cache->mBuffer);
 }
 
-Unk02007048B *func_020648bc(EffectFileCache *cache, const char *name) {
+Unk02007048B *FindOrLoadEffectFile(EffectFileCache *cache, const char *name) {
     FSFile file;
     Unk020b4f84 archive;
     EffectFileEntry *entry = FindEffectFile(cache, name);

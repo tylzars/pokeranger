@@ -2,24 +2,24 @@
 
 #pragma thumb off
 
-void LinkHitArea(Unk0206549c *area, Unk0206549cB *list) {
-    if (list->mUnk_00 != NULL) {
-        list->mUnk_00->mUnk_38 = area;
-        area->mUnk_3c = list->mUnk_00;
+void LinkHitArea(HitArea *area, HitAreaList *list) {
+    if (list->mHead != NULL) {
+        list->mHead->mPrev = area;
+        area->mNext = list->mHead;
     } else {
-        area->mUnk_3c = NULL;
+        area->mNext = NULL;
     }
-    area->mUnk_38 = NULL;
-    list->mUnk_00 = area;
+    area->mPrev = NULL;
+    list->mHead = area;
 }
 
-void UnlinkHitArea(Unk0206549c *area, Unk0206549cB *list) {
-    if (area->mUnk_3c != NULL) {
-        area->mUnk_3c->mUnk_38 = area->mUnk_38;
+void UnlinkHitArea(HitArea *area, HitAreaList *list) {
+    if (area->mNext != NULL) {
+        area->mNext->mPrev = area->mPrev;
     }
-    if (area->mUnk_38 != NULL) {
-        area->mUnk_38->mUnk_3c = area->mUnk_3c;
-    } else if (list->mUnk_00 == area) {
-        list->mUnk_00 = area->mUnk_3c;
+    if (area->mPrev != NULL) {
+        area->mPrev->mNext = area->mNext;
+    } else if (list->mHead == area) {
+        list->mHead = area->mNext;
     }
 }

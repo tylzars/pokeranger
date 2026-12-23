@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct Unk0206549c;
+struct HitArea;
 struct Unk020655e0;
 class UnkStruct_020346f0;
 
@@ -18,5 +18,5 @@ public:
 };
 
 s32 func_0202dfa0(UnkStruct_020346f0 *a);
-void func_0202df94(UnkStruct_020346f0 *a, Unk0206549c *b);
+void func_0202df94(UnkStruct_020346f0 *a, HitArea *b);
 void func_0202df28(UnkStruct_020346f0 *a, Unk020655e0 *b, UnkStruct_020346f0 *c);

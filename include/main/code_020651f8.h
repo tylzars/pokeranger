@@ -3,7 +3,7 @@
 #include "types.h"
 
 // Position, velocity and a ring-shaped extent; the full overlap test skips a shape wholly inside the hole.
-typedef struct Unk020651f8 {
+typedef struct CollisionShape {
     /* 00 */ s32 mPosX;
     /* 04 */ s32 mPosY;
     /* 08 */ s32 mPosZ;
@@ -15,6 +15,6 @@ typedef struct Unk020651f8 {
     /* 20 */ s32 mScale;
     /* 24 */ s32 mScaledExtent;
     /* 28 */ s32 mScaledHoleExtent;
-} Unk020651f8;
+} CollisionShape;
 
-void InitCollisionShape(Unk020651f8 *shape);
+void InitCollisionShape(CollisionShape *shape);

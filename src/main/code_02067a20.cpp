@@ -12,20 +12,20 @@
 
 Unk020f46b0 *data_020f46b0;
 
-BOOL func_02067c70(Unk02067cf4 *a) {
-    PolygonEffect *p = func_02066ea4(data_020f46b0->mUnk_0000, a->mUnk_04);
-    if (p != 0 && p->mUnk_35 == 2 && p->mUnk_3c >= 70) {
+BOOL func_02067c70(PolygonEffectRef *a) {
+    PolygonEffect *p = func_02066ea4(data_020f46b0->mUnk_0000, a->mId);
+    if (p != 0 && p->mKind == 2 && p->mUnk_3c >= 70) {
         return TRUE;
     }
     return FALSE;
 }
 
-void func_02067c20(Unk02067cf4 *a, Vec3 *b) {
-    PolygonEffect *p = func_02066ea4(data_020f46b0->mUnk_0000, a->mUnk_04);
+void func_02067c20(PolygonEffectRef *a, Vec3 *b) {
+    PolygonEffect *p = func_02066ea4(data_020f46b0->mUnk_0000, a->mId);
     if (p == 0) {
         return;
     }
-    if (p->mUnk_35 != 2) {
+    if (p->mKind != 2) {
         return;
     }
     p->mUnk_50.x = b->x;
@@ -34,9 +34,9 @@ void func_02067c20(Unk02067cf4 *a, Vec3 *b) {
 }
 
 PolygonEffect::PolygonEffect() {
-    mUnk_30 = 0;
-    mUnk_34 = 0;
-    mUnk_35 = 0;
+    mId = 0;
+    mPresent = 0;
+    mKind = 0;
     mUnk_130.mUnk_00 = 0;
     mUnk_130.mUnk_04 = 0;
     mUnk_138.mUnk_00 = 0;

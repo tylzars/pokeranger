@@ -38,7 +38,7 @@ public:
     virtual s32 func_02002410();
     virtual void func_0200455c();
     virtual Vec3 func_02002434();
-    virtual void func_020024ac(Unk0206549c *a);
+    virtual void func_020024ac(HitArea *a);
     virtual s32 func_020024d0(s32 a);
     virtual void func_020024e4();
     virtual void func_020024e8(s32 a);

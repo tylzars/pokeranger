@@ -34,12 +34,12 @@ typedef struct EffectReqCsvRow {
     /* 3e */ u8 pad_3e[2];
 } EffectReqCsvRow;
 
-typedef struct Unk020f46b4 {
+typedef struct EffectCsvTables {
     /* 00 */ EffectReqCsvRow *mEffectReqCsv;
     /* 04 */ EffectCsvRow *mEffectCsv;
-} Unk020f46b4;
+} EffectCsvTables;
 
-EffectReqCsvRow *GetEffectReqCsvRow(Unk020f46b4 *tables, s32 index);
+EffectReqCsvRow *GetEffectReqCsvRow(EffectCsvTables *tables, s32 index);
 
 typedef struct EffectCsvRow {
     /* 00 */ u8 mUnk_00[8];
@@ -54,9 +54,9 @@ typedef struct EffectCsvRow {
     /* 13 */ u8 mBeamWidthKind : 4;
 } EffectCsvRow;
 
-EffectCsvRow *GetEffectCsvRow(Unk020f46b4 *tables, s32 index);
+EffectCsvRow *GetEffectCsvRow(EffectCsvTables *tables, s32 index);
 EffectFilePath *BuildEffectReqFilePath(EffectPathView *view, const char *row);
-Unk020f46b4 *func_02069804(Unk020f46b4 *tables);
-Unk020f46b4 *func_02069824(Unk020f46b4 *tables);
+EffectCsvTables *ReleaseEffectCsvTables(EffectCsvTables *tables);
+EffectCsvTables *LoadEffectCsvTables(EffectCsvTables *tables);
 
-extern Unk020f46b4 *gEffectCsvTables;
+extern EffectCsvTables *gEffectCsvTables;
