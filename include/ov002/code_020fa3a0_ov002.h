@@ -15,18 +15,18 @@ struct MissionState;
 class UnkStruct_02007bc4;
 class Pokemon;
 
-s32 func_ov002_02108820(s32 a);
-s32 func_ov002_02108898(s32 a);
-void func_ov002_021088dc(s32 a);
-UnkStruct_02007bc4 *func_ov002_0210893c(Map *a);
-void func_ov002_02108994(s32 a, Vec3 b, u8 c, u8 d);
-void func_ov002_021089dc(s32 a, Unk02003260A *b);
-s32 func_ov002_02108aac(s32 a);
-void RunPlayerInCurve(s32 a, Vec3 *b);
+s32 RemapMapId(s32 mapId);
+s32 GetPokemonCountOverLimit(s32 playerIndex);
+void func_ov002_021088dc(s32 playerIndex);
+UnkStruct_02007bc4 *func_ov002_0210893c(Map *map);
+void func_ov002_02108994(s32 playerIndex, Vec3 pos, u8 c, u8 d);
+void func_ov002_021089dc(s32 playerIndex, Unk02003260A *character);
+s32 IsPlayerControlDone(s32 playerIndex);
+void RunPlayerInCurve(s32 playerIndex, Vec3 *b);
 void RunPlayerToOffsetZ(s32 playerIndex, Vec3 *pos);
 void RunPlayerToOffsetX(s32 playerIndex, Vec3 *pos);
 void WalkPlayerForward(s32 playerIndex);
-void func_ov002_02108cb0(s32 a, u8 b);
+void SetPlayerProbeDisabled(s32 playerIndex, u8 disabled);
 void RunPlayerTo(s32 playerIndex, Vec3 *pos);
 void TurnPlayerTo(s32 playerIndex, Unk02003260A *character);
 
@@ -57,7 +57,7 @@ struct Unk0210b130C {
 
 struct Unk0210b130B {
     /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
+    /* 01 */ u8 mRecalled;
     /* 02 */ u8 pad_02[0x2];
     /* 04 */ Unk0210b130C mUnk_04;
     /* 38 */ s16 mUnk_38;
@@ -65,14 +65,14 @@ struct Unk0210b130B {
     /* 3c */ s32 mUnk_3c;
 };
 
-struct Unk0210b130A {
+struct SaveDataView {
     void func_ov002_0210b130(s32 b);
     /* 0000 */ u8 pad_0000[0xec4];
     /* 0ec4 */ u8 mUnk_0ec4;
     /* 0ec5 */ u8 pad_0ec5[0x1];
-    /* 0ec6 */ u16 mUnk_0ec6;
+    /* 0ec6 */ u16 mMemberCount;
     /* 0ec8 */ u8 pad_0ec8[0x18];
-    /* 0ee0 */ Unk0210b130B mUnk_0ee0[24];
+    /* 0ee0 */ Unk0210b130B mMembers[24];
     /* 14e0 */ u8 mUnk_14e0;
     /* 14e1 */ u8 pad_14e1[0x2b];
     /* 150c */ u8 mUnk_150c;
@@ -90,7 +90,7 @@ struct Unk0210b130A {
     /* 1538 */ s32 mUnk_1538;
     /* 153c */ s32 mUnk_153c;
     /* 1540 */ s32 mUnk_1540;
-    /* 1544 */ s32 mUnk_1544[32];
+    /* 1544 */ s32 mVariables[32];
     /* 15c4 */ s32 mUnk_15c4[32];
     /* 1644 */ u8 mUnk_1644;
     /* 1645 */ u8 pad_1645[0x803];
@@ -188,7 +188,7 @@ public:
 #include "main/code_02092d04.h"
 
 struct SaveData;
-struct Unk0210b130A;
+struct SaveDataView;
 struct GameData;
 class MapSnatch;
 
@@ -578,7 +578,7 @@ struct Unk020fb90c {
     /* 650 */ GameData *mUnk_650;
     union {
         /* 654 */ SaveData *mUnk_654;
-        /* 654 */ Unk0210b130A *mUnk_654B;
+        /* 654 */ SaveDataView *mUnk_654B;
     };
     /* 658 */ u8 pad_658[0x4];
 };
@@ -706,8 +706,8 @@ struct Unk020ffd24A {
 class Unk0210b9d8C;
 
 s32 func_ov002_021001a4(Unk020fb90c *a);
-s32 func_ov002_02108898(s32 a);
-void func_ov002_021088dc(s32 a);
+s32 GetPokemonCountOverLimit(s32 playerIndex);
+void func_ov002_021088dc(s32 playerIndex);
 void RunPlayerToOffsetZ(s32 playerIndex, Vec3 *pos);
 void RunPlayerToOffsetX(s32 playerIndex, Vec3 *pos);
 void WalkPlayerForward(s32 playerIndex);
@@ -747,8 +747,8 @@ PlayerRecord *GetPlayerRecord(GameData *gameData, s32 b);
 GameData *GetGameData();
 void func_ov002_021065e0(Unk020fb90c *a, Unk020519ccB *b);
 
-s32 func_ov002_0210a5e8(s32 a, Unk020346f0D *b, Unk02003260A *c);
-s32 func_ov002_0210a7d4(UnkStruct_02007bc4 *a);
+BOOL IsTouchPathBlocked(s32 playerIndex, Unk020346f0D *touchPos, Unk02003260A *character);
+s32 func_ov002_0210a7d4(UnkStruct_02007bc4 *character);
 
 #include "main/code_02003260.h"
 #include "main/code_02014158.h"
@@ -786,7 +786,7 @@ struct Unk0210b870B {
 };
 
 void func_ov002_0210b2c0();
-void func_ov002_0210c0a4();
+void ModeFieldVBlank();
 
 class ModeFieldInit : public Mode {
 public:
@@ -973,45 +973,45 @@ public:
     virtual s32 OnTouchPressed(s32 b, Unk020346f0D *c0, TPTarget *d0);
     virtual s32 OnTouchReleased(s32 b, TPTarget *c0);
     virtual s32 OnTouchDown(s32 b, TPTarget *c0);
-    void func_ov002_02106d2c();
-    void func_ov002_02106e8c(u8 b);
+    void UpdateHpGaugeSlide();
+    void SetHpGaugeShowRequested(u8 b);
     void func_ov002_02106e98(u8 b);
-    void func_ov002_02106ea4(u8 b);
-    void func_ov002_02106eb0();
+    void SetHpGaugeHideRequested(u8 b);
+    void ClearHpGaugeHidden();
     s32 func_ov002_02106fb8(u8 b);
-    s32 func_ov002_02106fc8(u8 b);
-    void func_ov002_02107020(u8 b);
-    void func_ov002_02107048(u8 b, s32 c);
-    s32 func_ov002_0210727c(s32 b, Map *c);
+    s32 IsPlayerMenuOpen(u8 b);
+    void ClosePlayerMenu(u8 b);
+    void OpenPlayerMenu(u8 b, s32 c);
+    s32 OpenMenuMiniMap(s32 b, Map *c);
     s32 func_ov002_0210731c(s32 b);
-    s32 func_ov002_02107f2c(s32 b);
-    s32 func_ov002_02107fe4(s32 b);
-    s32 func_ov002_02108048(s32 b);
-    s32 func_ov002_021080ac(s32 b, s32 c);
+    BOOL SetFreezeFlag16(s32 b);
+    BOOL SetFreezeFlag2(s32 b);
+    BOOL SetFreezeFlag1(s32 b);
+    BOOL SetFreezeFlag8(s32 b, s32 c);
     void ClearFreezeFlags();
-    s32 func_ov002_02108254(s32 b, MapRecord *c, Map *d, s32 e, s32 f);
-    void func_ov002_0210b4c0();
-    void func_ov002_0210b4f8();
-    void func_ov002_0210b530();
-    void func_ov002_0210b55c(SaveData *b);
-    void func_ov002_0210b598();
-    void func_ov002_0210b7a8(s32 b);
+    s32 PlacePartyOnMap(s32 b, MapRecord *c, Map *d, s32 e, s32 f);
+    void RequestPlayerMapLoads();
+    void ReleasePlayerMaps();
+    void ReleasePlayers();
+    void ApplyPlayerSaveData(SaveData *b);
+    void CreatePlayers();
+    void ResetPlayerValues(s32 b);
     void func_ov002_0210b854(s32 b, s32 c);
     s32 IsMenuRequestDone();
     void UpdateMenuRequest();
-    s32 func_ov002_021092a0(s32 b, Unk02108820B *c);
-    s32 func_ov002_02109314(s32 b, Unk02108820B *c);
-    s32 func_ov002_02109318(s32 b, Unk02108820B *c);
-    s32 func_ov002_0210931c(s32 b, Unk02108820B *c);
-    s32 func_ov002_021093d4(s32 b, Unk02108820B *c);
-    s32 func_ov002_02109408(s32 b, Unk02108820B *c);
-    s32 func_ov002_0210940c(s32 b, Unk02108820B *c);
+    s32 StartTouchState9(s32 b, Unk02108820B *c);
+    s32 UpdateTouchState71(s32 b, Unk02108820B *c);
+    s32 StopTouchState71(s32 b, Unk02108820B *c);
+    s32 StartTouchState71(s32 b, Unk02108820B *c);
+    s32 StopTouchState16(s32 b, Unk02108820B *c);
+    s32 UpdateTouchState16(s32 b, Unk02108820B *c);
+    s32 StartTouchState16(s32 b, Unk02108820B *c);
     s32 func_ov002_021094b8(s32 b, Unk02108820B *c);
     s32 func_ov002_021094d4(s32 b, Unk02108820B *c);
     s32 func_ov002_0210955c(s32 b, Unk02108820B *c);
-    s32 func_ov002_02109684(s32 b, Unk02108820B *c);
-    s32 func_ov002_021098f0(s32 b, Unk02108820B *c);
-    s32 func_ov002_02109f14(s32 b, Unk020346f0D *c, Unk02108820B *d);
+    s32 StopTouchState1(s32 b, Unk02108820B *c);
+    s32 UpdateTouchState1(s32 b, Unk02108820B *c);
+    s32 StartTouchState1(s32 b, Unk020346f0D *c, Unk02108820B *d);
 
     /* 00c8 */ DataFileCache mDataFileCache;
     /* 00d0 */ MissionState *mUnk_00d0;
@@ -1020,11 +1020,11 @@ public:
     /* 00f4 */ u8 pad_00f4[0x7f0];
     /* 08e4 */ Unk0210b9d8F mEffectCsvTables;
     /* 0910 */ MapMgr mMapMgr;
-    /* 7ce0 */ MsgWindowMgr mUnk_7ce0;
+    /* 7ce0 */ MsgWindowMgr mMsgWindowMgr;
     /* b2c4 */ ModeMessageArgs mMessageArgs;
     /* b2f0 */ MessageTextMgr mMessages;
-    /* b320 */ Unk020f4754B mUnk_b320;
-    /* b38c */ Telop mUnk_b38c;
+    /* b320 */ Unk020f4754B mWindowMgr;
+    /* b38c */ Telop mTelop;
     /* b974 */ s32 mUnk_b974;
     /* b978 */ s32 mUnk_b978;
     /* b97c */ s32 mUnk_b97c;
@@ -1035,26 +1035,26 @@ public:
     /* b98d */ u8 mUnk_b98d;
     /* b98e */ u8 mUnk_b98e;
     /* b98f */ u8 mExitRequested;
-    /* b990 */ Unk0210b9d8I mUnk_b990;
-    /* b998 */ u8 mUnk_b998;
-    /* b999 */ u8 mUnk_b999;
+    /* b990 */ Unk0210b9d8I mMessageCharacter;
+    /* b998 */ u8 mMessagesDisabled;
+    /* b999 */ u8 mTouchDragDisabled;
     /* b99a */ u8 mUnk_b99a;
-    /* b99b */ u8 mUnk_b99b;
-    /* b99c */ u8 mUnk_b99c;
+    /* b99b */ u8 mHpGaugeHidden;
+    /* b99c */ u8 mHpGaugeHideRequested;
     /* b99d */ u8 mUnk_b99d;
-    /* b99e */ u8 mUnk_b99e;
-    /* b99f */ u8 mUnk_b99f;
-    /* b9a0 */ u8 mUnk_b9a0;
+    /* b99e */ u8 mHpGaugeShowRequested;
+    /* b99f */ u8 mHpGaugeEnabled;
+    /* b9a0 */ u8 mHpGaugeShowNowRequested;
     /* b9a1 */ u8 pad_b9a1[0x1];
-    /* b9a2 */ u16 mUnk_b9a2;
-    /* b9a4 */ u16 mUnk_b9a4;
+    /* b9a2 */ u16 mHpGaugeShowTimer;
+    /* b9a4 */ u16 mHpGaugeDeleteTimer;
     /* b9a6 */ u8 mFreezeFlags;
     /* b9a7 */ u8 mSaveStep;
-    /* b9a8 */ HeapBlock **mUnk_b9a8;
+    /* b9a8 */ HeapBlock **mPaletteBlock;
     /* b9ac */ void *mSaveBuffer;
-    /* b9b0 */ SaveData *mUnk_b9b0;
-    /* b9b4 */ s32 mUnk_b9b4;
-    /* b9b8 */ TouchLine mUnk_b9b8[1];
+    /* b9b0 */ SaveData *mSaveData;
+    /* b9b4 */ s32 mLoadResult;
+    /* b9b8 */ TouchLine mTouchLines[1];
     /* bf90 */ s32 mState;
     /* bf94 */ u16 mMenuRequestTimer;
     /* bf96 */ u8 pad_bf96[0x2];
@@ -1067,7 +1067,7 @@ public:
         s32 mUnk_bfa0;
         u8 mUnk_bfa0B;
     };
-    /* bfa4 */ Unk020fb90c *mUnk_bfa4[1];
+    /* bfa4 */ Unk020fb90c *mPlayers[1];
     /* bfa8 */ MenuMgr *mMenuMgr;
     /* bfac */ TPTargetHpgauge mTPTargetHpgauge;
 };

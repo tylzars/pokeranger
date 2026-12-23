@@ -5643,7 +5643,7 @@ alias func_ov002_021068b8 _ZN13CharacterJumpD1Ev 0
 alias func_ov002_021068c8 _ZN11Unk020fb90cD1Ev 0
 alias func_ov002_021069ac _ZN11Unk020fb90cC1EiP9ModeField 0
 alias func_ov002_02106c90 _ZN13CharacterJumpC1Ev 0
-alias _Z19func_ov002_0210b7a8P9ModeFieldt _ZN9ModeField19func_ov002_0210b7a8Ei 0
+alias _Z17ResetPlayerValuesP9ModeFieldt _ZN9ModeField17ResetPlayerValuesEi 0
 alias func_ov009_020fac14 _ZN10SaveDialogC2Ei 0
 alias func_ov009_020fb130 _ZN20ModeSaveCompleteInitC2Ev 0
 alias func_ov009_020fb2a0 _ZN11SaveDialog0D1Ev 0
