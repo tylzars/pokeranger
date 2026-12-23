@@ -28,20 +28,6 @@ inline Billboard::Billboard() {
     InitBillboard(this);
 }
 
-void AdvanceTimeBonuses(TimeBonusMgr *views) {
-    s32 i;
-    for (i = 0; i < 4; i++) {
-        views->mNumbers[i].AdvanceTimeBonusNumber();
-    }
-}
-
-void DrawTimeBonuses(TimeBonusMgr *views) {
-    s32 i;
-    for (i = 0; i < 4; i++) {
-        views->mNumbers[i].DrawTimeBonusNumber();
-    }
-}
-
 void DrawNumberBillboard(Billboard *billboard) {
     reg_G3_POLYGON_ATTR = 0x151e00c0;
     billboard->Draw();

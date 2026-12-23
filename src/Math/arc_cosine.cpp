@@ -120,10 +120,6 @@ static s32 gArcCosTable[1024] = {
     0x000001df, 0x000001bb, 0x00000194, 0x0000016a, 0x00000139, 0x00000100, 0x000000b5,
 };
 
-BOOL IsZeroVec(Vec3 *vec) {
-    return ((vec->z == 0) & ((vec->x == 0) & (vec->y == 0))) != 0 ? TRUE : FALSE;
-}
-
 s32 LookupArcCos(s32 index) {
     return gArcCosTable[index];
 }

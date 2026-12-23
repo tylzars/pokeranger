@@ -169,9 +169,9 @@ OV015_DATA_START kind:data(any) addr:0x0210a680
 @7490 kind:data(any) addr:0x0210a738 local
 @7489 kind:data(any) addr:0x0210a754 local
 gBeaconStateNames kind:data(any) addr:0x0210a774 local
-@8972 kind:data(any) addr:0x0210a79c local
-@9065 kind:data(any) addr:0x0210a7bc local
-@9066 kind:data(any) addr:0x0210a7c4 local
+@8039 kind:data(any) addr:0x0210a79c local
+@8132 kind:data(any) addr:0x0210a7bc local
+@8133 kind:data(any) addr:0x0210a7c4 local
 gParentParameter kind:data(any) addr:0x0210a7e0 local
 gBeaconDownload kind:bss addr:0x0210a820 local
 gBeaconDebugPrint kind:bss addr:0x0210a824 local

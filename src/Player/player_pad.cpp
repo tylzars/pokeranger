@@ -17,12 +17,6 @@
 
 #pragma thumb on
 
-PlayerData::~PlayerData() {
-    FreeBlock(mPlayerFile);
-    FreeBlock(mMyCharFile);
-    gPlayerData = NULL;
-}
-
 // Always false, so the faster walk on a held key never runs.
 BOOL IsFastWalkEnabled() {
     return FALSE;

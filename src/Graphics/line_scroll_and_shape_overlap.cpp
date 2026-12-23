@@ -7,46 +7,9 @@
 #include "fixed_divide_and_square_root.h"
 #include "registers.h"
 
-#pragma thumb off
-
 enum SweepLengthSquared { SWEEP_LENGTH_ZERO };
 
-extern "C" void ApplySplitLineScroll(s32 line, s32 layer) {
-    s32 *offset = &gLineScrollLayers[layer].mOffset;
-    s32 shift;
-    if (offset[1] < 0) {
-        return;
-    }
-    if (line < 80 || line > 192) {
-        shift = offset[0] + 4;
-    } else {
-        shift = 4 - offset[0];
-    }
-    if (gLineScrollLayers[layer].mAffine == FALSE) {
-        WriteShiftedBgOffset(layer, 0, shift);
-    }
-}
-
-extern "C" void ApplyLineScrollsAtHBlank(u32 unused) {
-    u32 i;
-    s32 line;
-    IRQ_CHECK_FLAGS |= 2;
-    line = reg_GX_VCOUNT;
-    if (line < 192) {
-        for (i = 0; i < LINE_SCROLL_LAYER_COUNT; i++) {
-            switch (GetLineScrollLayerType(i)) {
-                case LINE_SCROLL_TYPE_NONE:
-                    break;
-                case LINE_SCROLL_TYPE_WAVE:
-                    ApplyLineScrollWave(line, i);
-                    break;
-                case LINE_SCROLL_TYPE_SPLIT:
-                    ApplySplitLineScroll(line, i);
-                    break;
-            }
-        }
-    }
-}
+#pragma thumb off
 
 extern "C" BOOL TryGetShapeOffset(CollisionShape *first, Vec3 *offset, CollisionShape *second, s32 range) {
     offset->x = first->mPos.x - second->mPos.x;

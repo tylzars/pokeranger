@@ -8,15 +8,6 @@
 
 void (*gVBlankCallback)();
 
-void GetDivideResults(u32 *quotient, u32 *remainder) {
-    while ((reg_CP_DIVCNT & 0x8000) != 0) {
-    }
-    *quotient = reg_CP_DIV_RESULT_L;
-    while ((reg_CP_DIVCNT & 0x8000) != 0) {
-    }
-    *remainder = reg_CP_DIVREM_RESULT_L;
-}
-
 void NopAfterVBlankWait() {}
 
 void NopAfterVBlankIntr() {}

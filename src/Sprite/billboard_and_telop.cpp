@@ -27,11 +27,11 @@
 static char gIconCapcountDatName[] = "menu/icon_capcount.dat";
 static char gStandDescPrefix[] = "stand";
 
-#pragma thumb on
-
 #define TELOP_COUNT 39
 // Full alpha, 30 in fx12
 #define TELOP_ALPHA_MAX 0x1e000
+
+#pragma thumb on
 static const TelopRow gTelopTable[TELOP_COUNT] = {
     {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, {0}, 0},
     {gIconCapcountDatName, gStandDescPrefix, 0, SE_ARN_COUNT, 2, -1, 60, 1, 0, 0, {0}, 2},
@@ -79,15 +79,6 @@ inline Billboard::Billboard() {
 }
 
 inline Billboard::~Billboard() {}
-
-u8 *GetDataFileRefEntryByIndex(CachedDataFileRef *ref, u32 index) {
-    CachedDataFile *file = ref->mFile;
-    GetDataFileCache();
-    if (file != NULL) {
-        return GetDataEntryByIndex(file, index);
-    }
-    return NULL;
-}
 
 // Sets up a telop with a flat camera of its own and two pictures, then starts the asked row.
 Telop::Telop(s32 rowId)

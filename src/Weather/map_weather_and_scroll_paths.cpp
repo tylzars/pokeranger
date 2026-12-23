@@ -8,10 +8,6 @@
 
 #pragma thumb on
 
-static ScrollPathNode gScrollPathNode = {gScrollPathPoints, NULL, NULL, 0};
-static ScrollPathNode *gScrollPathRoots[2] = {&gScrollPathNode, NULL};
-static ScrollPathSet gScrollPathSet = {gScrollPathRoots, NULL, 0, 0};
-
 void StartMapWeatherWCircleAt(MapWeatherSet *set, ScreenPoint *point) {
     StartMapWeatherWCircle(&set->mWCircle);
     set->mWCircle.mFadeToBlack = FALSE;
@@ -77,8 +73,4 @@ void DrawMapWeather(MapWeatherSet *set) {
         DrawMapWeatherSandstorm(&set->mSandstorm);
         DrawMapWeatherKiriZentai(&set->mKiriZentai);
     }
-}
-
-ScrollPathSet *GetScrollPathSet() {
-    return &gScrollPathSet;
 }

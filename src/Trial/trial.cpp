@@ -2105,37 +2105,3 @@ void UpdateHpRecovery(Trial *trial) {
 Map *GetTrialMap(Trial *trial) {
     return trial->mMap;
 }
-
-void PlaySharedStream(void *owner, s32 number, BOOL isStreamNo) {
-    PlayStream(gStreamSound, number, isStreamNo);
-}
-
-BOOL IsSharedStreamPlaying(void *owner) {
-    return IsStreamPlaying(gStreamSound);
-}
-
-void StopSharedStream(void *owner, s32 fadeFrames) {
-    StopStream(gStreamSound, fadeFrames);
-}
-
-StreamSound::StreamSound() {
-    CompressibleFile file;
-    InitFile(&file);
-    gStreamSound = this;
-    mSetupStatus = -1;
-    mNextPlayerIndex = 0;
-    mVolume = 0x7f;
-    mSoundHeap = NULL;
-    InitStreamHeap(this);
-    if (IsFileOpen(&file) != FALSE) {
-        FS_CloseFile(&file);
-    }
-}
-
-void InitStreamHeap(StreamSound *stream) {
-    stream->mHeapBuffer = AllocBlock(0x20e0);
-    stream->mSoundHeap = NNS_SndHeapCreate((void *) (((u32) stream->mHeapBuffer + 31) & ~31), 0x20c0);
-    InitStrmPlayers(10, stream->mSoundHeap);
-    InitStrmHandle(&stream->mStrmPlayer);
-    stream->mSetupStatus = 0;
-}

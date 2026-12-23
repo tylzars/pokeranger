@@ -24,40 +24,6 @@
 
 GeneList *gGeneList;
 
-s32 GetTerrainSpeedScale(Map **map, s32 terrain) {
-    return (*map)->GetMapTerrainSpeedScale(terrain);
-}
-
-s32 GetTerrainAccelScale(Map **map, s32 terrain) {
-    return (*map)->GetMapTerrainAccelScale(terrain);
-}
-
-s32 GetTerrainDecelScale(Map **map, s32 terrain) {
-    return (*map)->GetMapTerrainDecelScale(terrain);
-}
-
-u32 GetMapTintColor0(Map **map) {
-    if (*map != NULL) {
-        return GetMapDarkTintColor(*map);
-    }
-    return 0x7fff;
-}
-
-u32 GetMapTintColor3(Map **map) {
-    if (*map != NULL) {
-        return GetMapExtraTintColor(*map);
-    }
-    return 0x7fff;
-}
-
-Vec3 GetMapRecordOrCenter(Map **map, s32 unused) {
-    return ComputeMapRecordOrCenter(*map);
-}
-
-s32 GetTerrainStepFgm(Map **map, u32 mask) {
-    return GetMapTerrainStepFgm(*map, mask);
-}
-
 GeneList::GeneList() {
     CompressibleFile file;
     DataFile dataFile;

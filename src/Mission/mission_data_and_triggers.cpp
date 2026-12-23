@@ -113,8 +113,6 @@ BOOL IsPointInTrigger(MissionState *missionState, AreaTrigger *trigger, Vec3 *or
     return TRUE;
 }
 
-MissionData *gMissionData;
-
 BOOL MissionState::AreTriggerConditionsMet(AreaTrigger *trigger) {
     if (CheckCondition(this, &trigger->mConditions[0]) &&
         CheckCondition(this, &trigger->mConditions[1]) &&
@@ -304,106 +302,4 @@ Vec3 FindStartPosition(Map *map) {
         }
     }
     return result;
-}
-
-void ClearMissionVariables(MissionData *missionData) {
-    s32 i;
-    for (i = 0; i < 32; i++) {
-        missionData->mVariables[i] = 0;
-    }
-    for (i = 0; i < 32; i++) {
-        missionData->mPlayerVariables[0][i] = 0;
-    }
-}
-
-void CopyMissionVariablesFromSaveData(MissionData *missionData, SaveData *save) {
-    s32 i;
-    for (i = 0; i < 32; i++) {
-        missionData->mVariables[i] = save->mMissionState.mVariables[i];
-    }
-    for (i = 0; i < 32; i++) {
-        missionData->mPlayerVariables[0][i] = save->mMissionState.mPlayerVariables[i];
-    }
-}
-
-// Starts with no mission loaded and reads the table of scenarios from its file.
-MissionData::MissionData() {
-    CompressibleFile file;
-    DataFile dataFile;
-    u32 size;
-    u8 *bytes;
-    u32 *maximum;
-
-    mMissionId = -1;
-    mMissionFile = NULL;
-    mConvertedNpcList = NULL;
-    mScenarioFile = NULL;
-    mScenarioList = NULL;
-    mMissionMax = 0x41;
-    mScriptData = NULL;
-    mParamData = NULL;
-    mMessages = NULL;
-    mScriptDataSize = 0;
-    mParamDataSize = 0;
-    mUnk_160 = 0;
-    gMissionData = this;
-    InitFile(&file);
-    if (OpenCompressibleFile(&file, "scenario/scenario_csv.dat") != FALSE) {
-        mScenarioFile = (u8 *) AllocBlock(GetFileTotalSize(&file, 1));
-        ReadFileData(&file, mScenarioFile, 0);
-        DC_FlushRange(mScenarioFile, GetFileDataSize(&file));
-        size = GetFileDataSize(&file);
-        bytes = mScenarioFile;
-        ClearDataFile(&dataFile);
-        LoadDataFileData(&dataFile, bytes, size);
-        mScenarioList = (ScenarioListEntry *) FindDataFileEntry(&dataFile, "scenariolist");
-        maximum = (u32 *) FindDataFileEntry(&dataFile, "max");
-        if (maximum != NULL) {
-            mMissionMax = *maximum - 0x1000;
-        }
-    }
-    UnloadMissionFile(this);
-    ClearMissionVariables(this);
-    if (IsFileOpen(&file)) {
-        FS_CloseFile(&file);
-    }
-}
-
-MissionData::~MissionData() {
-    if (mMissionFile != NULL) {
-        FreeBlock(mMissionFile);
-    }
-    if (mConvertedNpcList != NULL) {
-        FreeBlock(mConvertedNpcList);
-    }
-    if (mScenarioFile != NULL) {
-        FreeBlock(mScenarioFile);
-    }
-    gMissionData = NULL;
-}
-
-void UnloadMissionFile(MissionData *missionData) {
-    if (missionData->mMissionFile != NULL) {
-        FreeBlock(missionData->mMissionFile);
-        missionData->mMissionFile = NULL;
-        if (missionData->mConvertedNpcList != NULL) {
-            FreeBlock(missionData->mConvertedNpcList);
-            missionData->mConvertedNpcList = NULL;
-        }
-    }
-    missionData->mMissionId = -1;
-    missionData->mLoadedData = NULL;
-}
-
-void DeleteDeliveryMission(MissionData *missionData) {
-    char name[48];
-    char *slash;
-
-    if (missionData->mMissionId >= DELIVERY_MISSION_FIRST_ID && missionData->mMissionId <= DELIVERY_MISSION_LAST_ID) {
-        slash = strchr(missionData->mFilePath, 0x2f);
-        strcpy(name, slash != NULL ? slash + 1 : missionData->mFilePath);
-        EraseSaveFile(gSaveFileMgr, name);
-        gGameData->ClearDeliveryMission(missionData->mMissionId);
-        SetDeliveryMissionNew(gGameData, missionData->mMissionId, FALSE);
-    }
 }

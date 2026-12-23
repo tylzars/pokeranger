@@ -6304,7 +6304,7 @@ gDragonFireEntriesDragonN kind:data(any) addr:0x020ddbf4
 gDragonFireEntriesVolcanoL kind:data(any) addr:0x020ddca8
 gMapArrowPalette kind:data(any) addr:0x020ddcf4 local
 gMapArrowTexels kind:data(any) addr:0x020ddcfc local
-@4866 kind:data(any) addr:0x020dddfc local
+@4858 kind:data(any) addr:0x020dddfc local
 gTelopTable kind:data(any) addr:0x020dde0c local
 gShakePattern1Steps kind:data(any) addr:0x020de250 local
 gShakePattern2Steps kind:data(any) addr:0x020de29c local
@@ -6590,8 +6590,8 @@ gSetDelivery006DatName kind:data(any) addr:0x020e51a8 local
 @11985 kind:data(any) addr:0x020e5210 local
 gEmptyPathString kind:data(any) addr:0x020e5220 local
 gMissionDir kind:data(any) addr:0x020e5224 local
-@8760 kind:data(any) addr:0x020e5230 local
-@8761 kind:data(any) addr:0x020e5240 local
+@8708 kind:data(any) addr:0x020e5230 local
+@8709 kind:data(any) addr:0x020e5240 local
 @7771 kind:data(any) addr:0x020e5250 local
 @7772 kind:data(any) addr:0x020e525c local
 @7773 kind:data(any) addr:0x020e5268 local
@@ -6607,9 +6607,9 @@ gMissionDir kind:data(any) addr:0x020e5224 local
 @7794 kind:data(any) addr:0x020e52f0 local
 @7796 kind:data(any) addr:0x020e52fc local
 @7797 kind:data(any) addr:0x020e5304 local
-@9085 kind:data(any) addr:0x020e5310 local
-@9086 kind:data(any) addr:0x020e532c local
-@9087 kind:data(any) addr:0x020e533c local
+@8872 kind:data(any) addr:0x020e5310 local
+@8873 kind:data(any) addr:0x020e532c local
+@8874 kind:data(any) addr:0x020e533c local
 _ZTI8BgHandle kind:data(any) addr:0x020e5340 weak
 _ZTS8BgHandle kind:data(any) addr:0x020e5348 weak
 _ZTV8BgHandle kind:data(any) addr:0x020e5354
@@ -6815,9 +6815,9 @@ _ZZN9LineFlashC1EvEs_0 kind:data(any) addr:0x020e63e8 weak
 _ZZN9LineFlashC1EvEs kind:data(any) addr:0x020e63f8 weak
 _ZZN6Anchor16LoadNormalAnchorEiEs_0 kind:data(any) addr:0x020e6404 weak
 _ZZN6Anchor16LoadNormalAnchorEiEs kind:data(any) addr:0x020e6414 weak
-@8260 kind:data(any) addr:0x020e642c local
-@8261 kind:data(any) addr:0x020e6434 local
-@8262 kind:data(any) addr:0x020e6440 local
+@8240 kind:data(any) addr:0x020e642c local
+@8241 kind:data(any) addr:0x020e6434 local
+@8242 kind:data(any) addr:0x020e6440 local
 @6620 kind:data(any) addr:0x020e6450 local
 gObjHeights kind:data(any) addr:0x020e6460
 gObjWidths kind:data(any) addr:0x020e646c
@@ -6940,9 +6940,9 @@ _ZTS5MapBg kind:data(any) addr:0x020e6fc8 weak
 _ZTI5MapBg kind:data(any) addr:0x020e6fd0 weak
 _ZTV5MapBg kind:data(any) addr:0x020e6fdc
 data_020e6fe4 kind:data(any) addr:0x020e6fe4
-@8117 kind:data(any) addr:0x020e6ff4 local
-@8118 kind:data(any) addr:0x020e7004 local
-@8119 kind:data(any) addr:0x020e7010 local
+@8079 kind:data(any) addr:0x020e6ff4 local
+@8080 kind:data(any) addr:0x020e7004 local
+@8081 kind:data(any) addr:0x020e7010 local
 _ZTV7MapData kind:data(any) addr:0x020e7018
 data_020e7020 kind:data(any) addr:0x020e7020
 @7037 kind:data(any) addr:0x020e7028 local
@@ -7153,7 +7153,7 @@ gStandDescPrefix kind:data(any) addr:0x020e7f44 local
 gIconCapcountDatName kind:data(any) addr:0x020e81b4 local
 @4793 kind:data(any) addr:0x020e81cc local
 @4787 kind:data(any) addr:0x020e81e4 local
-@5062 kind:data(any) addr:0x020e81fc local
+@5054 kind:data(any) addr:0x020e81fc local
 _ZTV10CollCommon kind:data(any) addr:0x020e8204
 data_020e820c kind:data(any) addr:0x020e820c
 gShakePatternTable kind:data(any) addr:0x020e822c local
@@ -8329,8 +8329,8 @@ _ZTV23ScriptControlRandomWalk kind:data(any) addr:0x020ef148
 data_020ef150 kind:data(any) addr:0x020ef150
 _ZTV23ScriptControlLookPlayer kind:data(any) addr:0x020ef178
 data_020ef180 kind:data(any) addr:0x020ef180
-@8527 kind:data(any) addr:0x020ef1a8 local
-@8573 kind:data(any) addr:0x020ef1b4 local
+@8480 kind:data(any) addr:0x020ef1a8 local
+@8526 kind:data(any) addr:0x020ef1b4 local
 _ZTV9DemoArrow kind:data(any) addr:0x020ef1c4 weak
 data_020ef1cc kind:data(any) addr:0x020ef1cc
 _ZTS9DemoArrow kind:data(any) addr:0x020ef1dc weak
@@ -8419,7 +8419,7 @@ data_020ef5b0 kind:data(any) addr:0x020ef5b0
 data_020ef754 kind:data(any) addr:0x020ef754
 data_020ef76c kind:data(any) addr:0x020ef76c
 data_020ef794 kind:data(any) addr:0x020ef794
-@9659 kind:data(any) addr:0x020ef7b4 local
+@9397 kind:data(any) addr:0x020ef7b4 local
 @3667 kind:data(any) addr:0x020ef7c4 local
 @3668 kind:data(any) addr:0x020ef7d8 local
 @3669 kind:data(any) addr:0x020ef7e4 local

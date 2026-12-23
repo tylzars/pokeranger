@@ -15,7 +15,17 @@ src/Sprite/billboard_draw.cpp:
 // provisional: file name and boundaries
 src/Sprite/character_and_billboard.cpp:
     complete
-    .text       start:0x01ff8a34 end:0x01ff97a8
+    .text       start:0x01ff8a34 end:0x01ff91f0
+
+// provisional: file name and boundaries
+src/Character/character_next_position.cpp:
+    complete
+    .text       start:0x01ff91f0 end:0x01ff9620
+
+// provisional: file name and boundaries
+src/Player/player_draw_part28.cpp:
+    complete
+    .text       start:0x01ff9620 end:0x01ff97a8
 
 // provisional: file name and boundaries
 src/Player/player_draw.cpp:
@@ -30,14 +40,34 @@ src/Capture/capture_line_edges_and_touch.cpp:
 // provisional: file name and boundaries
 src/Sprite/capture_and_obj_draw.cpp:
     complete
-    .text       start:0x01ffa148 end:0x01ffb4d0
-    .mainrodata start:0x020dd7cc end:0x020dd80c
+    .text       start:0x01ffa148 end:0x01ffa4f4
+
+// provisional: file name and boundaries
+src/Sprite/segment_crossing.cpp:
+    complete
+    .text       start:0x01ffa4f4 end:0x01ffa804
+
+// provisional: file name and boundaries
+src/Sprite/obj_frame_draw.cpp:
+    complete
+    .text       start:0x01ffa804 end:0x01ffb1d4
     .maindata   start:0x020e6460 end:0x020e6478
+
+// provisional: file name and boundaries
+src/Sprite/pokemon_disc_and_shadow_draw.cpp:
+    complete
+    .text       start:0x01ffb1d4 end:0x01ffb4d0
+    .mainrodata start:0x020dd7cc end:0x020dd80c
+
+// provisional: file name and boundaries
+src/Collision/map_bg_advance_low17.cpp:
+    complete
+    .text       start:0x01ffb4d0 end:0x01ffbab0
 
 // provisional: file name and boundaries
 src/Collision/wall_moves_and_map_bg.cpp:
     complete
-    .text       start:0x01ffb4d0 end:0x01ffc51c
+    .text       start:0x01ffbab0 end:0x01ffc51c
 
 // provisional: file name and boundaries
 src/Collision/wall_sweep.cpp:
@@ -57,12 +87,22 @@ src/Collision/wall_overlap_sides.cpp:
 // provisional: file name and boundaries
 src/Graphics/line_scroll_and_shape_overlap.cpp:
     complete
-    .text       start:0x01ffe930 end:0x01ffece4
+    .text       start:0x01ffe930 end:0x01ffebe0
+
+// provisional: file name and boundaries
+src/Graphics/line_scroll_hblank.cpp:
+    complete
+    .text       start:0x01ffebe0 end:0x01ffece4
+
+// provisional: file name and boundaries
+src/Graphics/line_scroll_hblank_low24.cpp:
+    complete
+    .text       start:0x01ffece4 end:0x01ffef2c
 
 // provisional: file name and boundaries
 src/Graphics/shadow_quad_draw.cpp:
     complete
-    .text       start:0x01ffece4 end:0x01fff170
+    .text       start:0x01ffef2c end:0x01fff170
 
 // provisional: file name and boundaries
 libs/itcm/src/interrupt_handler_and_thread_switch.s:

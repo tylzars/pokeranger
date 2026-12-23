@@ -22,71 +22,6 @@
 
 WazaSound *gWazaSound;
 
-BOOL IsSpeciesTableLoaded() {
-    if (gPokemonDataTable != NULL) {
-        return TRUE;
-    }
-    return FALSE;
-}
-
-#pragma thumb off
-#pragma thumb on
-
-#pragma thumb on
-
-// unless the last argument is set, the number names a species and its stream is played
-void PlayStream(StreamSound *stream, s32 number, BOOL isStreamNo) {
-    if (IsSpeciesTableLoaded() != FALSE) {
-        if (stream->mSetupStatus == -1) {
-            InitStreamHeap(stream);
-        }
-        if (isStreamNo == 0) {
-            number = gPokemonDataTable->mEntries[number].mRecord->mSpeciesNo - 1;
-        }
-        SetCurrentSoundArchiveWrapper(&gSound->mSoundArchive);
-        if (GetStrmInfo(number)->mPlayerNo == 2) {
-            StartStrm(&stream->mStrmPlayer, -1, -1, number, 0);
-        } else {
-            StartStrm(&stream->mStrmPlayer, stream->mNextPlayerIndex, -1, number, 0);
-            if (stream->mNextPlayerIndex == 0) {
-                stream->mNextPlayerIndex = 1;
-            } else {
-                stream->mNextPlayerIndex = 0;
-            }
-            MoveStrmVolume(&stream->mStrmPlayer, stream->mVolume, 0);
-        }
-    }
-}
-
-BOOL IsStreamPlaying(StreamSound *stream) {
-    if (stream->mSetupStatus != -1) {
-        SetCurrentSoundArchiveWrapper(&gSound->mSoundArchive);
-        if (GetStrmPlayPositionMs(&stream->mStrmPlayer) != 0) {
-            return TRUE;
-        }
-        return FALSE;
-    }
-    return FALSE;
-}
-
-void StopStream(StreamSound *stream, s32 fadeFrames) {
-    if (stream->mSetupStatus != -1) {
-        SetCurrentSoundArchiveWrapper(&gSound->mSoundArchive);
-        StopAllStrm(fadeFrames);
-    }
-}
-
-void SetStreamVolume(StreamSound *stream, s32 volume) {
-    if (volume < 0) {
-        volume = 0;
-    }
-    if (volume > 127) {
-        volume = 127;
-    }
-    stream->mVolume = volume;
-    MoveStrmVolume(&stream->mStrmPlayer, stream->mVolume, 0);
-}
-
 WazaSound::WazaSound() {
     CompressibleFile file;
     InitFile(&file);
@@ -134,8 +69,6 @@ void InitWazaSoundPlayers(WazaSound *sounds) {
     sounds->mLastSerial = 0;
 }
 
-#pragma thumb on
-
 s32 PlayWazaSoundEx(WazaSound *waza, u32 soundId, s32 volume) {
     s32 i = waza->mNextPlayerIndex;
     waza->mNextPlayerIndex = i + 1;
@@ -158,8 +91,6 @@ s32 PlayWazaSoundEx(WazaSound *waza, u32 soundId, s32 volume) {
     return waza->mLastSerial;
 }
 
-#pragma thumb on
-
 s32 PlayWazaSound(WazaSound *waza, s32 soundId) {
     if (waza->mUseFullVolume != 0) {
         return PlayWazaSoundEx(waza, soundId, 0x7f);
@@ -167,8 +98,6 @@ s32 PlayWazaSound(WazaSound *waza, s32 soundId) {
         return PlayWazaSoundEx(waza, soundId, waza->mVolume);
     }
 }
-
-#pragma thumb on
 
 void StopWazaSound(WazaSound *waza, s32 serial) {
     s32 i;
@@ -182,8 +111,6 @@ void StopWazaSound(WazaSound *waza, s32 serial) {
     }
 }
 
-#pragma thumb on
-
 void StopAllWazaSounds(WazaSound *waza, s32 fadeFrames) {
     s32 i;
     for (i = 0; i < 2; i++) {
@@ -191,8 +118,6 @@ void StopAllWazaSounds(WazaSound *waza, s32 fadeFrames) {
         NNS_SndPlayerStopSeq(&waza->mSeqPlayers[i], fadeFrames);
     }
 }
-
-#pragma thumb on
 
 BOOL HasFreeWazaPlayer(WazaSound *waza) {
     s32 i;

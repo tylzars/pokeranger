@@ -8,11 +8,8 @@
 #pragma thumb off
 #pragma optimize_for_size off
 
-static const Vec3 gCameraDefaultTarget = {0, 0, 0x1000};
 static const Vec3 gCameraDefaultUp = {0, 0x1000, 0};
-static s32 *gExceptionHandler;
-static s32 gExceptionContextWord;
-static void (*gExceptionCallback)(ExceptionContext *a);
+static const Vec3 gCameraDefaultTarget = {0, 0, 0x1000};
 
 void HSN::Camera::ReleaseView() {
     reg_G3_MTX_POP = 1;
@@ -135,30 +132,4 @@ void LoadOrthoProjection(HSN::CameraStd *camera, s32 top, s32 bottom, s32 left, 
 
 void SetCameraPosition(HSN::CameraStd *camera, Vec3 *position) {
     CopyPosition(&camera->mPosition, position);
-}
-
-void OnUserException(ExceptionContext *context) {
-    if (gExceptionContextWord != 0) {
-        context->mUnk_80 = gExceptionContextWord;
-    } else {
-        context->mUnk_80 = 0;
-    }
-    if (gExceptionCallback != NULL) {
-        gExceptionCallback(context);
-    }
-}
-
-void SetExceptionHandlerPointer(s32 *handler) {
-    gExceptionHandler = handler;
-}
-
-s32 *ClearExceptionHandlerPointer(s32 *handler) {
-    gExceptionHandler = NULL;
-    return handler;
-}
-
-void InstallExceptionHandler(s32 *handler) {
-    SetUserExceptionHandler(OnUserException, 0);
-    DC_FlushAll();
-    DC_WaitWriteBufferEmpty();
 }

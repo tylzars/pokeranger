@@ -8,14 +8,6 @@ const DragonFireEntry gDragonFireEntriesVolcanoL[19] = {{0x4000, 0}, {0x4004, 0}
 
 #pragma thumb on
 
-void SetMapArrowsHidden(MapArrows *mapArrows, u8 hidden) {
-    mapArrows->mHidden = hidden;
-}
-
-BOOL IsMapArrowsHidden(MapArrows *mapArrows) {
-    return mapArrows->mHidden;
-}
-
 const DragonFireEntry *GetDragonFireEntriesVolcanoL() {
     return gDragonFireEntriesVolcanoL;
 }
