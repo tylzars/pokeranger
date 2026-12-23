@@ -76,7 +76,7 @@ s32 ScriptThread::func_020a3a90(s32) {
     s32 n = mUnk_34[mStackTop--];
     Unk02003260A *u = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
     if (u != 0) {
-        u->vfunc_134(func_020a5304(n));
+        u->vfunc_134(GetEighthTurnHeading(n));
     }
     return 3;
 }
@@ -251,7 +251,7 @@ s32 ScriptThread::func_020a34cc(s32) {
     Unk02003260A *o = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
     if (o != 0) {
         CharacterMgr *t = gCharacterMgr;
-        SetTurnControl(t, o, func_020a5304(x), 0x6488);
+        SetTurnControl(t, o, GetEighthTurnHeading(x), 0x6488);
         o->mUnk_418 = o->mUnk_418 | 2;
     }
     return 3;
@@ -303,7 +303,7 @@ s32 ScriptThread::func_020a32f0(s32) {
     s32 x = mUnk_34[mStackTop--];
     Unk02003260A *o = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
     if (o != 0) {
-        o->vfunc_134(func_020a5304(x));
+        o->vfunc_134(GetEighthTurnHeading(x));
     }
     return 3;
 }
@@ -344,7 +344,7 @@ s32 ScriptThread::func_020a30e8(s32) {
     s32 x = mUnk_34[mStackTop--];
     Unk02003260A *o = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
     if (o != 0) {
-        s32 a = func_020a5304(x);
+        s32 a = GetEighthTurnHeading(x);
         Vec3 v;
         __clear(&v, 12);
         s32 c;

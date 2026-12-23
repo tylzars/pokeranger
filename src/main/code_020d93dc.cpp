@@ -7,9 +7,9 @@ extern "C" void __end__catch(Unk020d93dc *record) {
     void *object;
     void (*destructor)(void *, s32);
 
-    object = record->mUnk_00;
+    object = record->mObject;
     if (object != NULL) {
-        destructor = record->mUnk_08;
+        destructor = record->mDestructor;
         if (destructor != NULL) {
             destructor(object, -1);
         }

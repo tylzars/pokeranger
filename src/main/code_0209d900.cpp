@@ -164,7 +164,7 @@ s32 ScriptThread::func_0209d900(s32) {
         }
         case 19: {
             s32 x = mUnk_34[mStackTop--];
-            func_020a54ec(mPartyIndex, mUnk_34[mStackTop--], x);
+            StartPartyMapColorFade(mPartyIndex, mUnk_34[mStackTop--], x);
             mUnk_34[++mStackTop] = 0;
             break;
         }

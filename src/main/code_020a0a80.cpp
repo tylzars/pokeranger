@@ -181,7 +181,7 @@ s32 ScriptThread::ScriptKeepPlayerTurnedToCharacter(s32) {
 s32 ScriptThread::ScriptSetDirectionUnchecked(s32) {
     s32 direction = mUnk_34[mStackTop--];
     Unk02003260A *character = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
-    character->vfunc_134(func_020a5304(direction));
+    character->vfunc_134(GetEighthTurnHeading(direction));
     return 3;
 }
 

@@ -51,38 +51,38 @@ s32 ScriptThread::func_0209e674(s32 b) {
         }
         case 1: {
             s32 x = mUnk_34[mStackTop--];
-            s32 y = func_020a5570(x);
+            s32 y = GetSpeciesNo(x);
             func_020192c0(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex], y);
             func_020709e4(data_020f4724, 6, x, y, 0);
             mUnk_34[++mStackTop] = 0;
             break;
         }
         case 38: {
-            s32 v = func_020a5570(mUnk_34[mStackTop--]);
+            s32 v = GetSpeciesNo(mUnk_34[mStackTop--]);
             func_020192c0(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex], v);
             mUnk_34[++mStackTop] = 0;
             break;
         }
         case 2: {
-            s32 v = func_020a5570(mUnk_34[mStackTop--]);
+            s32 v = GetSpeciesNo(mUnk_34[mStackTop--]);
             func_02019288(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex], v);
             mUnk_34[++mStackTop] = 0;
             break;
         }
         case 36: {
-            s32 v = func_020a5570(mUnk_34[mStackTop--]);
+            s32 v = GetSpeciesNo(mUnk_34[mStackTop--]);
             func_020192f4(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex], v);
             mUnk_34[++mStackTop] = 0;
             break;
         }
         case 3: {
-            s32 v = func_020a555c(mUnk_34[mStackTop--]);
+            s32 v = GetListYakumonoIndex(mUnk_34[mStackTop--]);
             func_02019214(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex], v);
             mUnk_34[++mStackTop] = 0;
             break;
         }
         case 4: {
-            s32 v = func_020a555c(mUnk_34[mStackTop--]);
+            s32 v = GetListYakumonoIndex(mUnk_34[mStackTop--]);
             func_02019210(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex], v);
             mUnk_34[++mStackTop] = 0;
             break;
@@ -105,25 +105,25 @@ s32 ScriptThread::func_0209e674(s32 b) {
             break;
         }
         case 7: {
-            s32 v = func_020a5570(mUnk_34[mStackTop--]);
+            s32 v = GetSpeciesNo(mUnk_34[mStackTop--]);
             mUnk_34[++mStackTop] =
                 func_02019250(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex], v);
             break;
         }
         case 8: {
-            s32 v = func_020a5570(mUnk_34[mStackTop--]);
+            s32 v = GetSpeciesNo(mUnk_34[mStackTop--]);
             mUnk_34[++mStackTop] =
                 func_02019218(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex], v);
             break;
         }
         case 9: {
-            s32 v = func_020a555c(mUnk_34[mStackTop--]);
+            s32 v = GetListYakumonoIndex(mUnk_34[mStackTop--]);
             mUnk_34[++mStackTop] =
                 func_0201920c(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex], v);
             break;
         }
         case 10: {
-            s32 v = func_020a555c(mUnk_34[mStackTop--]);
+            s32 v = GetListYakumonoIndex(mUnk_34[mStackTop--]);
             mUnk_34[++mStackTop] =
                 func_02019208(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex], v);
             break;
@@ -166,7 +166,7 @@ s32 ScriptThread::func_0209e674(s32 b) {
             break;
         }
         case 16:
-            mUnk_34[++mStackTop] = func_020a53b0(mUnk_34[mStackTop--]);
+            mUnk_34[++mStackTop] = GetScriptPlayStat(mUnk_34[mStackTop--]);
             break;
         case 17:
             mUnk_164 = mUnk_34[mStackTop--];

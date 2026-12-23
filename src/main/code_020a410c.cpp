@@ -52,31 +52,31 @@
 
 #pragma thumb on
 
-s32 func_020a5570(s32 a) {
-    return gPokemonDataTable->mEntries[a].mRecord->mSpeciesNo;
+s32 GetSpeciesNo(s32 pokemonId) {
+    return gPokemonDataTable->mEntries[pokemonId].mRecord->mSpeciesNo;
 }
 
-s32 func_020a555c(s32 a) {
-    return gYakumonoCsv->mYakumonoList[a].mEntry->mYakumonoIndex;
+s32 GetListYakumonoIndex(s32 listIndex) {
+    return gYakumonoCsv->mYakumonoList[listIndex].mEntry->mYakumonoIndex;
 }
 
-void func_020a54ec(s32 a, s32 b, s32 c) {
-    Unk02003260A *o = GetMemberCharacter(&gGameData->mParties[a], 0);
-    switch (b) {
+void StartPartyMapColorFade(s32 party, s32 color, s32 frames) {
+    Unk02003260A *leader = GetMemberCharacter(&gGameData->mParties[party], 0);
+    switch (color) {
         case 0:
-            func_0204fad4(o->mUnk_2f8, 0, c, 0);
+            func_0204fad4(leader->mUnk_2f8, 0, frames, 0);
             break;
         case 1:
-            func_0204fad4(o->mUnk_2f8, 0, c, 0xffff);
+            func_0204fad4(leader->mUnk_2f8, 0, frames, 0xffff);
             break;
         case 2:
-            func_0204fad4(o->mUnk_2f8, 1, c, 0xffff);
+            func_0204fad4(leader->mUnk_2f8, 1, frames, 0xffff);
             break;
     }
 }
 
-void func_020a546c(s32 a, s32 b) {
-    switch (a) {
+void func_020a546c(s32 request, s32 party) {
+    switch (request) {
         case 0:
             func_0201f158(data_020f18c8, data_020f18d4);
             break;
@@ -90,103 +90,106 @@ void func_020a546c(s32 a, s32 b) {
             func_0201f158(data_020f18c8, data_020f18e0);
             break;
         case 4:
-            data_020f18c8->vfunc_99(b);
+            data_020f18c8->vfunc_99(party);
             break;
     }
 }
 
-s32 func_020a53b0(s32 a) {
-    s32 r;
-    switch (a) {
+s32 GetScriptPlayStat(s32 stat) {
+    s32 result;
+    switch (stat) {
         case 0:
-            r = 0;
+            result = 0;
             break;
         case 1:
-            r = (s32) (GetStat64(gPlayStats, 0x13000000) / 60);
+            result = (s32) (GetStat64(gPlayStats, 0x13000000) / 60);
             break;
         case 2: {
-            s64 t = GetSignedStat64(gPlayStats, 0x14000000);
-            r = (s32) (t / 0x4000);
-            if (t > 0 && r == 0) {
-                r = 1;
+            s64 total = GetSignedStat64(gPlayStats, 0x14000000);
+            result = (s32) (total / 0x4000);
+            if (total > 0 && result == 0) {
+                result = 1;
             }
             break;
         }
         case 3: {
-            s64 t = GetSignedStat64(gPlayStats, 0x14000001);
-            r = (s32) (t / 0x4000);
-            if (t > 0 && r == 0) {
-                r = 1;
+            s64 total = GetSignedStat64(gPlayStats, 0x14000001);
+            result = (s32) (total / 0x4000);
+            if (total > 0 && result == 0) {
+                result = 1;
             }
             break;
         }
         case 4:
-            r = GetStat(gPlayStats, 0x11200014);
+            result = GetStat(gPlayStats, 0x11200014);
             break;
         case 5:
-            r = GetStat(gPlayStats, 0x11200015);
+            result = GetStat(gPlayStats, 0x11200015);
             break;
     }
-    return r;
+    return result;
 }
 
-void func_020a5320(s32 a, s32 b) {
-    s32 n = gGameData->mParties[a].mMemberCount;
+// The three kind tests cannot all hold for one value
+void func_020a5320(s32 party, s32 enable) {
+    s32 memberCount = gGameData->mParties[party].mMemberCount;
     s32 i;
-    for (i = 0; i < n; i++) {
-        Unk02003260A *o = GetMemberCharacter(&gGameData->mParties[a], i);
-        if (o != 0 && o->vfunc_08() == 2 && o->vfunc_08() == 1 && o->vfunc_08() == 4) {
-            if (b != 0) {
-                o->mUnk_2bf |= COLLISION_FLAG_SOLID;
+    for (i = 0; i < memberCount; i++) {
+        Unk02003260A *member = GetMemberCharacter(&gGameData->mParties[party], i);
+        if (member != NULL && member->vfunc_08() == 2 && member->vfunc_08() == 1 && member->vfunc_08() == 4) {
+            if (enable != 0) {
+                member->mUnk_2bf |= COLLISION_FLAG_SOLID;
             } else {
-                o->mUnk_2bf &= ~COLLISION_FLAG_SOLID;
+                member->mUnk_2bf &= ~COLLISION_FLAG_SOLID;
             }
         }
     }
 }
 
-s32 func_020a5304(s32 a) {
-    if (a <= 4) {
-        return a * 0xc91;
+// Eighth turns 0..8 to a signed angle
+s32 GetEighthTurnHeading(s32 eighth) {
+    if (eighth <= 4) {
+        return eighth * 0xc91;
     }
-    return (8 - a) * -0xc91;
+    return (8 - eighth) * -0xc91;
 }
 
-void func_020a52fc(ScriptThread *a) {
-    func_020a5288(a);
+void ExecScriptThreadWrapper(ScriptThread *thread) {
+    ExecScriptThread(thread);
 }
 
-void func_020a5288(ScriptThread *a) {
-    s32 r = a->mUnk_10;
-    while (a->mWaitTimer == 0) {
-        u8 v1 = *a->mPc++;
-        if (v1 != 0x9a) {
-            (a->*data_020f4760[v1 - 0x80])();
+// A command that does not return 3 is rewound by its two bytes and run again on the next call
+void ExecScriptThread(ScriptThread *thread) {
+    s32 step = thread->mUnk_10;
+    while (thread->mWaitTimer == 0) {
+        u8 opcode = *thread->mPc++;
+        if (opcode != SCRIPT_OPCODE_COMMAND) {
+            (thread->*gScriptOpcodeTable[opcode - SCRIPT_OPCODE_BASE])();
         } else {
-            s32 s = a->mStackTop;
-            r = func_020a4e54(a, r);
-            if (r == 3) {
-                r = 0;
+            s32 stackTop = thread->mStackTop;
+            step = CallScriptCommand(thread, step);
+            if (step == 3) {
+                step = 0;
             } else {
-                a->mPc = a->mPc - 2;
-                a->mStackTop = s;
+                thread->mPc = thread->mPc - 2;
+                thread->mStackTop = stackTop;
                 break;
             }
         }
     }
-    a->mUnk_10 = r;
-    if (a->mWaitTimer != 0) {
-        a->mWaitTimer--;
+    thread->mUnk_10 = step;
+    if (thread->mWaitTimer != 0) {
+        thread->mWaitTimer--;
     }
 }
 
-void ScriptThread::func_020a525c() {
-    s32 t = mFrameBase;
-    mUnk_fc[++mCallStackTop] = t;
+void ScriptThread::ScriptAllocLocals() {
+    s32 frameBase = mFrameBase;
+    mUnk_fc[++mCallStackTop] = frameBase;
     mFrameBase = mFrameBase - *mPc++;
 }
 
-void ScriptThread::func_020a5204() {
+void ScriptThread::ScriptReturn() {
     mFrameBase = mUnk_fc[mCallStackTop--];
     if (mCallStackTop != -1) {
         mCodeSize = mUnk_fc[mCallStackTop--];
@@ -197,97 +200,98 @@ void ScriptThread::func_020a5204() {
     }
 }
 
-void ScriptThread::func_020a51e0() {
-    s32 v = *mPc++;
-    if (v >= 0x80) {
-        v -= 0x100;
+void ScriptThread::ScriptPushByte() {
+    s32 value = *mPc++;
+    if (value >= 0x80) {
+        value -= 0x100;
     }
-    mUnk_34[++mStackTop] = v;
+    mUnk_34[++mStackTop] = value;
 }
 
-void ScriptThread::func_020a51b4() {
-    s32 v = func_020a5128(this);
-    if (v >= 0x8000) {
-        v -= 0x10000;
+void ScriptThread::ScriptPushHalf() {
+    s32 value = ReadScriptHalf(this);
+    if (value >= 0x8000) {
+        value -= 0x10000;
     }
-    mUnk_34[++mStackTop] = v;
+    mUnk_34[++mStackTop] = value;
 }
 
-void ScriptThread::func_020a519c() {
-    s32 v = func_020a50f8(this);
-    mUnk_34[++mStackTop] = v;
+void ScriptThread::ScriptPushWord() {
+    s32 value = ReadScriptWord(this);
+    mUnk_34[++mStackTop] = value;
 }
 
-void ScriptThread::func_020a5178() {
-    s32 v = mUnk_84[mFrameBase + *mPc++];
-    mUnk_34[++mStackTop] = v;
+void ScriptThread::ScriptPushLocal() {
+    s32 value = mUnk_84[mFrameBase + *mPc++];
+    mUnk_34[++mStackTop] = value;
 }
 
-void ScriptThread::func_020a5170() {
+void ScriptThread::ScriptPop() {
     mStackTop--;
 }
 
-void ScriptThread::func_020a514c() {
-    s32 x = mUnk_34[mStackTop--];
-    mUnk_84[mFrameBase + *mPc++] = x;
+void ScriptThread::ScriptPopToLocal() {
+    s32 value = mUnk_34[mStackTop--];
+    mUnk_84[mFrameBase + *mPc++] = value;
 }
 
-u32 func_020a5140(ScriptThread *a) {
-    return *a->mPc++;
+u32 ReadScriptByte(ScriptThread *thread) {
+    return *thread->mPc++;
 }
 
-u32 func_020a5128(ScriptThread *a) {
-    u32 r = *a->mPc++;
-    r |= *a->mPc++ << 8;
-    return r;
+u32 ReadScriptHalf(ScriptThread *thread) {
+    u32 value = *thread->mPc++;
+    value |= *thread->mPc++ << 8;
+    return value;
 }
 
-u32 func_020a50f8(ScriptThread *a) {
-    u32 r = *a->mPc++;
-    r |= *a->mPc++ << 8;
-    r |= *a->mPc++ << 16;
-    r |= *a->mPc++ << 24;
-    return r;
+u32 ReadScriptWord(ScriptThread *thread) {
+    u32 value = *thread->mPc++;
+    value |= *thread->mPc++ << 8;
+    value |= *thread->mPc++ << 16;
+    value |= *thread->mPc++ << 24;
+    return value;
 }
 
-void ScriptThread::func_020a50c0() {
-    s32 x = mUnk_34[mStackTop--];
-    if (x > 0) {
+void ScriptThread::ScriptCountDownOrJump() {
+    s32 count = mUnk_34[mStackTop--];
+    if (count > 0) {
         mStackTop = mStackTop + 1;
-        mUnk_34[mStackTop] = x - 1;
+        mUnk_34[mStackTop] = count - 1;
         mPc = mPc + 4;
     } else {
-        mPc = (u8 *) func_020a50f8(this);
+        mPc = (u8 *) ReadScriptWord(this);
     }
 }
 
-void ScriptThread::func_020a50b4() {
+void ScriptThread::ScriptJumpToEnd() {
     mPc = mCode + mCodeSize - 2;
 }
 
-void ScriptThread::func_020a50a8() {
-    mPc = (u8 *) func_020a50f8(this);
+void ScriptThread::ScriptJump() {
+    mPc = (u8 *) ReadScriptWord(this);
 }
 
-void ScriptThread::func_020a5084() {
-    s32 x = mUnk_34[mStackTop--];
-    if (x == 0) {
-        mPc = (u8 *) func_020a50f8(this);
+void ScriptThread::ScriptJumpIfZero() {
+    s32 value = mUnk_34[mStackTop--];
+    if (value == 0) {
+        mPc = (u8 *) ReadScriptWord(this);
     } else {
         mPc = mPc + 4;
     }
 }
 
-void ScriptThread::func_020a5058() {
-    s32 x = mUnk_34[mStackTop--];
-    mUnk_140[++mSwitchStackTop] = x << 1;
+void ScriptThread::ScriptPushSwitch() {
+    s32 value = mUnk_34[mStackTop--];
+    mUnk_140[++mSwitchStackTop] = value << 1;
 }
 
-void ScriptThread::func_020a4fec() {
-    s32 n = func_020a5140(this);
-    s32 v = mUnk_140[mSwitchStackTop];
-    if ((v & 1) == 0) {
-        if (n == v >> 1) {
+// The switch entry is the value times 2, bit 0 set once a case matched
+void ScriptThread::ScriptCaseByte() {
+    s32 caseValue = ReadScriptByte(this);
+    s32 entry = mUnk_140[mSwitchStackTop];
+    if ((entry & 1) == 0) {
+        if (caseValue == entry >> 1) {
             mUnk_34[++mStackTop] = 1;
             mUnk_140[mSwitchStackTop] |= 1;
             return;
@@ -298,11 +302,11 @@ void ScriptThread::func_020a4fec() {
     mUnk_34[++mStackTop] = 1;
 }
 
-void ScriptThread::func_020a4f80() {
-    s32 n = func_020a5128(this);
-    s32 v = mUnk_140[mSwitchStackTop];
-    if ((v & 1) == 0) {
-        if (n == v >> 1) {
+void ScriptThread::ScriptCaseHalf() {
+    s32 caseValue = ReadScriptHalf(this);
+    s32 entry = mUnk_140[mSwitchStackTop];
+    if ((entry & 1) == 0) {
+        if (caseValue == entry >> 1) {
             mUnk_34[++mStackTop] = 1;
             mUnk_140[mSwitchStackTop] |= 1;
             return;
@@ -313,11 +317,11 @@ void ScriptThread::func_020a4f80() {
     mUnk_34[++mStackTop] = 1;
 }
 
-void ScriptThread::func_020a4f14() {
-    s32 n = func_020a50f8(this);
-    s32 v = mUnk_140[mSwitchStackTop];
-    if ((v & 1) == 0) {
-        if (n == v >> 1) {
+void ScriptThread::ScriptCaseWord() {
+    s32 caseValue = ReadScriptWord(this);
+    s32 entry = mUnk_140[mSwitchStackTop];
+    if ((entry & 1) == 0) {
+        if (caseValue == entry >> 1) {
             mUnk_34[++mStackTop] = 1;
             mUnk_140[mSwitchStackTop] |= 1;
             return;
@@ -328,217 +332,217 @@ void ScriptThread::func_020a4f14() {
     mUnk_34[++mStackTop] = 1;
 }
 
-void ScriptThread::func_020a4f04() {
+void ScriptThread::ScriptPopSwitch() {
     mSwitchStackTop--;
 }
 
-void ScriptThread::func_020a4ea8() {
-    s32 c = (s32) mPc + 4;
-    mUnk_fc[++mCallStackTop] = c;
-    s32 d = (s32) mCode;
-    mUnk_fc[++mCallStackTop] = d;
-    s32 e = mCodeSize;
-    mUnk_fc[++mCallStackTop] = e;
-    mCode = (u8 *) func_020a50f8(this);
+void ScriptThread::ScriptCall() {
+    s32 returnPos = (s32) mPc + 4;
+    mUnk_fc[++mCallStackTop] = returnPos;
+    s32 codeStart = (s32) mCode;
+    mUnk_fc[++mCallStackTop] = codeStart;
+    s32 codeSize = mCodeSize;
+    mUnk_fc[++mCallStackTop] = codeSize;
+    mCode = (u8 *) ReadScriptWord(this);
     mPc = mCode;
-    mCodeSize = func_020a50f8(this) + 4;
+    mCodeSize = ReadScriptWord(this) + 4;
 }
 
-void ScriptThread::func_020a4ea4() {}
+void ScriptThread::NopScriptOpcode8C() {}
 
-void ScriptThread::func_020a4ea0() {}
+void ScriptThread::NopScriptOpcode8F() {}
 
-void ScriptThread::func_020a4e9c() {}
+void ScriptThread::NopScriptOpcode90() {}
 
-void ScriptThread::func_020a4e98() {}
+void ScriptThread::NopScriptOpcode8E() {}
 
-void ScriptThread::func_020a4e94() {}
+void ScriptThread::NopScriptOpcode95() {}
 
-void ScriptThread::func_020a4e90() {}
+void ScriptThread::NopScriptOpcode96() {}
 
-void ScriptThread::func_020a4e8c() {}
+void ScriptThread::NopScriptOpcode97() {}
 
-void ScriptThread::func_020a4e88() {}
+void ScriptThread::NopScriptOpcode98() {}
 
-void ScriptThread::func_020a4e84() {}
+void ScriptThread::NopScriptOpcode91() {}
 
-s32 func_020a4e54(ScriptThread *a, s32 b) {
-    return (a->*data_020f4860[*a->mPc++])(b);
+s32 CallScriptCommand(ScriptThread *thread, s32 step) {
+    return (thread->*gScriptCommandTable[*thread->mPc++])(step);
 }
 
-s32 ScriptThread::func_020a4e28(s32) {
-    s32 x = mUnk_34[mStackTop--];
-    s32 y = mUnk_34[mStackTop--];
-    mUnk_34[++mStackTop] = y + x;
+s32 ScriptThread::ScriptAdd(s32) {
+    s32 second = mUnk_34[mStackTop--];
+    s32 first = mUnk_34[mStackTop--];
+    mUnk_34[++mStackTop] = first + second;
     return 3;
 }
 
-s32 ScriptThread::func_020a4dfc(s32) {
-    s32 x = mUnk_34[mStackTop--];
-    s32 y = mUnk_34[mStackTop--];
-    mUnk_34[++mStackTop] = y - x;
+s32 ScriptThread::ScriptSubtract(s32) {
+    s32 second = mUnk_34[mStackTop--];
+    s32 first = mUnk_34[mStackTop--];
+    mUnk_34[++mStackTop] = first - second;
     return 3;
 }
 
-s32 ScriptThread::func_020a4dd0(s32) {
-    s32 x = mUnk_34[mStackTop--];
-    s32 y = mUnk_34[mStackTop--];
-    mUnk_34[++mStackTop] = y * x;
+s32 ScriptThread::ScriptMultiply(s32) {
+    s32 second = mUnk_34[mStackTop--];
+    s32 first = mUnk_34[mStackTop--];
+    mUnk_34[++mStackTop] = first * second;
     return 3;
 }
 
-s32 ScriptThread::func_020a4d9c(s32) {
-    s32 x = mUnk_34[mStackTop--];
-    s32 y = mUnk_34[mStackTop--];
-    mUnk_34[++mStackTop] = y / x;
+s32 ScriptThread::ScriptDivide(s32) {
+    s32 second = mUnk_34[mStackTop--];
+    s32 first = mUnk_34[mStackTop--];
+    mUnk_34[++mStackTop] = first / second;
     return 3;
 }
 
-s32 ScriptThread::func_020a4d68(s32) {
-    s32 x = mUnk_34[mStackTop--];
-    s32 y = mUnk_34[mStackTop--];
-    mUnk_34[++mStackTop] = y % x;
+s32 ScriptThread::ScriptModulo(s32) {
+    s32 second = mUnk_34[mStackTop--];
+    s32 first = mUnk_34[mStackTop--];
+    mUnk_34[++mStackTop] = first % second;
     return 3;
 }
 
-s32 ScriptThread::func_020a4d3c(s32) {
-    s32 x = mUnk_34[mStackTop--];
-    s32 y = mUnk_34[mStackTop--];
-    mUnk_34[++mStackTop] = y & x;
+s32 ScriptThread::ScriptBitAnd(s32) {
+    s32 second = mUnk_34[mStackTop--];
+    s32 first = mUnk_34[mStackTop--];
+    mUnk_34[++mStackTop] = first & second;
     return 3;
 }
 
-s32 ScriptThread::func_020a4d10(s32) {
-    s32 x = mUnk_34[mStackTop--];
-    s32 y = mUnk_34[mStackTop--];
-    mUnk_34[++mStackTop] = y | x;
+s32 ScriptThread::ScriptBitOr(s32) {
+    s32 second = mUnk_34[mStackTop--];
+    s32 first = mUnk_34[mStackTop--];
+    mUnk_34[++mStackTop] = first | second;
     return 3;
 }
 
-s32 ScriptThread::func_020a4ce4(s32) {
-    s32 x = mUnk_34[mStackTop--];
-    s32 y = mUnk_34[mStackTop--];
-    mUnk_34[++mStackTop] = y ^ x;
+s32 ScriptThread::ScriptBitXor(s32) {
+    s32 second = mUnk_34[mStackTop--];
+    s32 first = mUnk_34[mStackTop--];
+    mUnk_34[++mStackTop] = first ^ second;
     return 3;
 }
 
-s32 ScriptThread::func_020a4cac(s32) {
-    s32 x = mUnk_34[mStackTop--];
-    s32 y = mUnk_34[mStackTop--];
-    s32 r = (y != 0 && x != 0) ? 1 : 0;
-    mUnk_34[++mStackTop] = r;
+s32 ScriptThread::ScriptLogicalAnd(s32) {
+    s32 second = mUnk_34[mStackTop--];
+    s32 first = mUnk_34[mStackTop--];
+    s32 result = (first != 0 && second != 0) ? 1 : 0;
+    mUnk_34[++mStackTop] = result;
     return 3;
 }
 
-s32 ScriptThread::func_020a4c74(s32) {
-    s32 x = mUnk_34[mStackTop--];
-    s32 y = mUnk_34[mStackTop--];
-    s32 r = (y != 0 || x != 0) ? 1 : 0;
-    mUnk_34[++mStackTop] = r;
+s32 ScriptThread::ScriptLogicalOr(s32) {
+    s32 second = mUnk_34[mStackTop--];
+    s32 first = mUnk_34[mStackTop--];
+    s32 result = (first != 0 || second != 0) ? 1 : 0;
+    mUnk_34[++mStackTop] = result;
     return 3;
 }
 
-s32 ScriptThread::func_020a4c40(s32) {
-    s32 x = mUnk_34[mStackTop--];
-    s32 y = mUnk_34[mStackTop--];
+s32 ScriptThread::ScriptGreaterOrEqual(s32) {
+    s32 second = mUnk_34[mStackTop--];
+    s32 first = mUnk_34[mStackTop--];
     mStackTop = mStackTop + 1;
-    mUnk_34[mStackTop] = y >= x ? 1 : 0;
+    mUnk_34[mStackTop] = first >= second ? 1 : 0;
     return 3;
 }
 
-s32 ScriptThread::func_020a4c0c(s32) {
-    s32 x = mUnk_34[mStackTop--];
-    s32 y = mUnk_34[mStackTop--];
+s32 ScriptThread::ScriptLessOrEqual(s32) {
+    s32 second = mUnk_34[mStackTop--];
+    s32 first = mUnk_34[mStackTop--];
     mStackTop = mStackTop + 1;
-    mUnk_34[mStackTop] = y <= x ? 1 : 0;
+    mUnk_34[mStackTop] = first <= second ? 1 : 0;
     return 3;
 }
 
-s32 ScriptThread::func_020a4bd8(s32) {
-    s32 x = mUnk_34[mStackTop--];
-    s32 y = mUnk_34[mStackTop--];
+s32 ScriptThread::ScriptEqual(s32) {
+    s32 second = mUnk_34[mStackTop--];
+    s32 first = mUnk_34[mStackTop--];
     mStackTop = mStackTop + 1;
-    mUnk_34[mStackTop] = y == x ? 1 : 0;
+    mUnk_34[mStackTop] = first == second ? 1 : 0;
     return 3;
 }
 
-s32 ScriptThread::func_020a4ba4(s32) {
-    s32 x = mUnk_34[mStackTop--];
-    s32 y = mUnk_34[mStackTop--];
+s32 ScriptThread::ScriptNotEqual(s32) {
+    s32 second = mUnk_34[mStackTop--];
+    s32 first = mUnk_34[mStackTop--];
     mStackTop = mStackTop + 1;
-    mUnk_34[mStackTop] = y != x ? 1 : 0;
+    mUnk_34[mStackTop] = first != second ? 1 : 0;
     return 3;
 }
 
-s32 ScriptThread::func_020a4b70(s32) {
-    s32 x = mUnk_34[mStackTop--];
-    s32 y = mUnk_34[mStackTop--];
+s32 ScriptThread::ScriptGreater(s32) {
+    s32 second = mUnk_34[mStackTop--];
+    s32 first = mUnk_34[mStackTop--];
     mStackTop = mStackTop + 1;
-    mUnk_34[mStackTop] = y > x ? 1 : 0;
+    mUnk_34[mStackTop] = first > second ? 1 : 0;
     return 3;
 }
 
-s32 ScriptThread::func_020a4b3c(s32) {
-    s32 x = mUnk_34[mStackTop--];
-    s32 y = mUnk_34[mStackTop--];
+s32 ScriptThread::ScriptLess(s32) {
+    s32 second = mUnk_34[mStackTop--];
+    s32 first = mUnk_34[mStackTop--];
     mStackTop = mStackTop + 1;
-    mUnk_34[mStackTop] = y < x ? 1 : 0;
+    mUnk_34[mStackTop] = first < second ? 1 : 0;
     return 3;
 }
 
-s32 ScriptThread::func_020a4b10(s32) {
-    s32 x = mUnk_34[mStackTop--];
-    s32 y = mUnk_34[mStackTop--];
-    mUnk_34[++mStackTop] = y << x;
+s32 ScriptThread::ScriptShiftLeft(s32) {
+    s32 second = mUnk_34[mStackTop--];
+    s32 first = mUnk_34[mStackTop--];
+    mUnk_34[++mStackTop] = first << second;
     return 3;
 }
 
-s32 ScriptThread::func_020a4ae4(s32) {
-    s32 x = mUnk_34[mStackTop--];
-    s32 y = mUnk_34[mStackTop--];
-    mUnk_34[++mStackTop] = y >> x;
+s32 ScriptThread::ScriptShiftRight(s32) {
+    s32 second = mUnk_34[mStackTop--];
+    s32 first = mUnk_34[mStackTop--];
+    mUnk_34[++mStackTop] = first >> second;
     return 3;
 }
 
-s32 ScriptThread::func_020a4ac4(s32) {
-    s32 x = mUnk_34[mStackTop--];
-    mUnk_34[++mStackTop] = -x;
+s32 ScriptThread::ScriptNegate(s32) {
+    s32 value = mUnk_34[mStackTop--];
+    mUnk_34[++mStackTop] = -value;
     return 3;
 }
 
-s32 ScriptThread::func_020a4a9c(s32) {
-    s32 x = mUnk_34[mStackTop--];
+s32 ScriptThread::ScriptLogicalNot(s32) {
+    s32 value = mUnk_34[mStackTop--];
     mStackTop = mStackTop + 1;
-    mUnk_34[mStackTop] = x == 0 ? 1 : 0;
+    mUnk_34[mStackTop] = value == 0 ? 1 : 0;
     return 3;
 }
 
-s32 ScriptThread::func_020a4a7c(s32) {
-    s32 x = mUnk_34[mStackTop--];
-    mUnk_34[++mStackTop] = ~x;
+s32 ScriptThread::ScriptBitNot(s32) {
+    s32 value = mUnk_34[mStackTop--];
+    mUnk_34[++mStackTop] = ~value;
     return 3;
 }
 
-s32 ScriptThread::func_020a4a60(s32) {
+s32 ScriptThread::ScriptSetThreadScript(s32) {
     JumpThreadToScript(this, mUnk_34[mStackTop--]);
     return 3;
 }
 
-s32 ScriptThread::func_020a4a10(s32) {
-    s32 x = mUnk_34[mStackTop--];
-    Unk02003260A *r = IsCharacterHandleValid(&mOwner) != 0 ? mOwner.mCharacter : 0;
-    mUnk_34[++mStackTop] = StartPartyScriptThread(mScriptMgr, x, mPartyIndex, r);
+s32 ScriptThread::ScriptStartThread(s32) {
+    s32 scriptId = mUnk_34[mStackTop--];
+    Unk02003260A *owner = IsCharacterHandleValid(&mOwner) != 0 ? mOwner.mCharacter : 0;
+    mUnk_34[++mStackTop] = StartPartyScriptThread(mScriptMgr, scriptId, mPartyIndex, owner);
     return 3;
 }
 
-s32 ScriptThread::func_020a49e8(s32) {
+s32 ScriptThread::ScriptWaitForThread(s32) {
     if (IsScriptThreadFinished(mScriptMgr, mUnk_34[mStackTop--]) != 0) {
         return 3;
     }
     return 1;
 }
 
-s32 ScriptThread::func_020a49d4(s32) {
+s32 ScriptThread::ScriptWait(s32) {
     mWaitTimer = mUnk_34[mStackTop--];
     return 3;
 }
@@ -563,61 +567,61 @@ s32 ScriptThread::func_020a496c(s32) {
     return 3;
 }
 
-s32 ScriptThread::func_020a4968(s32) {
+s32 ScriptThread::NopScriptCommand1D(s32) {
     return 3;
 }
 
-s32 ScriptThread::func_020a4964(s32) {
+s32 ScriptThread::NopScriptCommand1E(s32) {
     return 3;
 }
 
-s32 ScriptThread::func_020a4960(s32) {
+s32 ScriptThread::NopScriptCommand1F(s32) {
     return 3;
 }
 
-s32 ScriptThread::func_020a495c(s32) {
+s32 ScriptThread::NopScriptCommand20(s32) {
     return 3;
 }
 
-s32 ScriptThread::func_020a4958(s32) {
+s32 ScriptThread::NopScriptCommand21(s32) {
     return 3;
 }
 
-s32 ScriptThread::func_020a4954(s32) {
+s32 ScriptThread::NopScriptCommand22(s32) {
     return 3;
 }
 
-s32 ScriptThread::func_020a4950(s32) {
+s32 ScriptThread::NopScriptCommand23(s32) {
     return 3;
 }
 
-s32 ScriptThread::func_020a485c(s32 b) {
-    s32 x = mUnk_34[mStackTop--];
-    s32 y = mUnk_34[mStackTop--];
-    if (b == 0) {
-        Unk02003260A *o = func_02003758(gCharacterMgr, y);
-        if (o != 0) {
-            o->mUnk_418 &= 0xfffffc1f;
-            o->mUnk_418 |= 0x100;
-            MessageWindow *p = mMessageWindow;
-            if (p != 0) {
-                if (p != 0) {
-                    p->~MessageWindow();
-                    ::operator delete(p);
+s32 ScriptThread::ScriptShowSpeakerMessage(s32 step) {
+    s32 messageId = mUnk_34[mStackTop--];
+    s32 characterId = mUnk_34[mStackTop--];
+    if (step == 0) {
+        Unk02003260A *character = func_02003758(gCharacterMgr, characterId);
+        if (character != NULL) {
+            character->mUnk_418 &= 0xfffffc1f;
+            character->mUnk_418 |= 0x100;
+            MessageWindow *oldWindow = mMessageWindow;
+            if (oldWindow != NULL) {
+                if (oldWindow != NULL) {
+                    oldWindow->~MessageWindow();
+                    ::operator delete(oldWindow);
                 }
             }
-            mMessageWindow = ShowCharacterMessage(1, y, x);
-            s32 c = mUnk_19c;
-            s32 d = mUnk_198;
-            if ((d | c) != 0) {
-                mMessageWindow->func_02099b80(c, d);
+            mMessageWindow = ShowCharacterMessage(1, characterId, messageId);
+            s32 lineCount = mUnk_19c;
+            s32 windowWidth = mUnk_198;
+            if ((windowWidth | lineCount) != 0) {
+                mMessageWindow->func_02099b80(lineCount, windowWidth);
                 mUnk_198 = 0;
                 mUnk_19c = 0;
             }
             if (mUnk_194 == 0) {
-                MessageWindow *q = mMessageWindow;
-                q->mUnk_51 = 2;
-                q->mUnk_52 = 1;
+                MessageWindow *window = mMessageWindow;
+                window->mUnk_51 = 2;
+                window->mUnk_52 = 1;
             }
             mUnk_194 = 0xff;
         }
@@ -629,18 +633,18 @@ s32 ScriptThread::func_020a485c(s32 b) {
     return 3;
 }
 
-s32 ScriptThread::func_020a47f0(s32 b) {
-    MessageWindow *p = mMessageWindow;
-    if (p != 0) {
-        if (b == 0) {
-            p->mUnk_4d |= 7;
+s32 ScriptThread::ScriptCloseMessage(s32 step) {
+    MessageWindow *window = mMessageWindow;
+    if (window != NULL) {
+        if (step == 0) {
+            window->mUnk_4d |= 7;
             func_020026c0(gCharacterMgr, 0);
             return 1;
         }
         mMessageWindow = 0;
         return 3;
     }
-    if (b == 0) {
+    if (step == 0) {
         CloseMessageWindow(6);
         func_020026c0(gCharacterMgr, 0);
         return 1;
@@ -651,28 +655,28 @@ s32 ScriptThread::func_020a47f0(s32 b) {
     return 1;
 }
 
-s32 ScriptThread::func_020a4744(s32 b) {
-    s32 x = mUnk_34[mStackTop--];
-    if (b == 0) {
-        MessageWindow *p = mMessageWindow;
-        if (p != 0) {
-            if (p != 0) {
-                p->~MessageWindow();
-                ::operator delete(p);
+s32 ScriptThread::ScriptShowMessage(s32 step) {
+    s32 messageId = mUnk_34[mStackTop--];
+    if (step == 0) {
+        MessageWindow *oldWindow = mMessageWindow;
+        if (oldWindow != NULL) {
+            if (oldWindow != NULL) {
+                oldWindow->~MessageWindow();
+                ::operator delete(oldWindow);
             }
         }
-        mMessageWindow = ShowCharacterMessage(2, 0, x);
-        s32 c = mUnk_19c;
-        s32 d = mUnk_198;
-        if ((d | c) != 0) {
-            mMessageWindow->func_02099b80(c, d);
+        mMessageWindow = ShowCharacterMessage(2, 0, messageId);
+        s32 lineCount = mUnk_19c;
+        s32 windowWidth = mUnk_198;
+        if ((windowWidth | lineCount) != 0) {
+            mMessageWindow->func_02099b80(lineCount, windowWidth);
             mUnk_198 = 0;
             mUnk_19c = 0;
         }
         if (mUnk_194 == 0) {
-            MessageWindow *q = mMessageWindow;
-            q->mUnk_51 = 2;
-            q->mUnk_52 = 1;
+            MessageWindow *window = mMessageWindow;
+            window->mUnk_51 = 2;
+            window->mUnk_52 = 1;
         }
         return 1;
     }
@@ -682,8 +686,8 @@ s32 ScriptThread::func_020a4744(s32 b) {
     return 3;
 }
 
-s32 ScriptThread::func_020a4708(s32 b) {
-    if (b == 0) {
+s32 ScriptThread::ScriptCloseOwnMessage(s32 step) {
+    if (step == 0) {
         mMessageWindow->mUnk_4d |= 7;
         mMessageWindow = 0;
         func_020026c0(gCharacterMgr, 0);
@@ -692,24 +696,24 @@ s32 ScriptThread::func_020a4708(s32 b) {
     return 3;
 }
 
-s32 ScriptThread::func_020a46ac(s32 b) {
-    if (b == 0) {
+s32 ScriptThread::ScriptChooseFromMenu(s32 step) {
+    if (step == 0) {
         func_02070aac(data_020f4724, 7, 128, 96, 0);
         return 1;
     }
-    MenuBase *p = data_020f4724->mUnk_09c;
-    s32 r = p != 0 ? p->func_v19() : -1;
-    if (r == -1) {
+    MenuBase *menu = data_020f4724->mUnk_09c;
+    s32 choice = menu != NULL ? menu->func_v19() : -1;
+    if (choice == -1) {
         return 1;
     }
-    mUnk_34[++mStackTop] = r;
+    mUnk_34[++mStackTop] = choice;
     return 3;
 }
 
 s32 ScriptThread::func_020a4660(s32) {
-    s32 x = mUnk_34[mStackTop--];
-    s32 i = mStackTop--;
-    data_020f18c8->vfunc_68(mPartyIndex, mUnk_34[i], x != 0 ? 1 : 0);
+    s32 flag = mUnk_34[mStackTop--];
+    s32 valueIndex = mStackTop--;
+    data_020f18c8->vfunc_68(mPartyIndex, mUnk_34[valueIndex], flag != 0 ? 1 : 0);
     return 3;
 }
 
@@ -729,162 +733,163 @@ s32 ScriptThread::func_020a45fc(s32) {
 }
 
 s32 ScriptThread::func_020a45b4(s32) {
-    Unk020346f0H *p = data_020f18c8->vfunc_54(0);
-    s32 n = 0;
+    Unk020346f0H *entries = data_020f18c8->vfunc_54(0);
+    s32 count = 0;
     s32 i;
-    for (i = 0; i < p->mUnk_06; i++) {
-        if (p->mUnk_10[i].mUnk_04 != 0) {
-            n++;
+    for (i = 0; i < entries->mUnk_06; i++) {
+        if (entries->mUnk_10[i].mUnk_04 != 0) {
+            count++;
         }
     }
-    mUnk_34[++mStackTop] = n;
+    mUnk_34[++mStackTop] = count;
     return 3;
 }
 
 s32 ScriptThread::func_020a4558(s32) {
-    s32 x = mUnk_34[mStackTop--];
-    Unk020346f0H *p = data_020f18c8->vfunc_54(0);
-    s32 n = 0;
+    s32 entryId = mUnk_34[mStackTop--];
+    Unk020346f0H *entries = data_020f18c8->vfunc_54(0);
+    s32 count = 0;
     s32 i;
-    for (i = 0; i < p->mUnk_06; i++) {
-        if (p->mUnk_10[i].mUnk_04 != 0 && x == p->mUnk_10[i].mUnk_00) {
-            n++;
+    for (i = 0; i < entries->mUnk_06; i++) {
+        if (entries->mUnk_10[i].mUnk_04 != 0 && entryId == entries->mUnk_10[i].mUnk_00) {
+            count++;
         }
     }
-    mUnk_34[++mStackTop] = n;
+    mUnk_34[++mStackTop] = count;
     return 3;
 }
 
-s32 ScriptThread::func_020a4554(s32) {
+s32 ScriptThread::NopScriptCommand2F(s32) {
     return 3;
 }
 
-s32 ScriptThread::func_020a4550(s32) {
+s32 ScriptThread::NopScriptCommand30(s32) {
     return 3;
 }
 
-s32 ScriptThread::func_020a44e0(s32) {
-    s32 x = mUnk_34[mStackTop--];
-    Unk02003260A *o = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
-    if (o != 0) {
-        Vec3 v = GetMapPointPosition(gScriptMgr, x);
-        SetWalkControl(gCharacterMgr, o, &v);
-        o->mUnk_418 = o->mUnk_418 | 2;
+s32 ScriptThread::ScriptWalkToMapPoint(s32) {
+    s32 pointId = mUnk_34[mStackTop--];
+    Unk02003260A *character = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
+    if (character != NULL) {
+        Vec3 point = GetMapPointPosition(gScriptMgr, pointId);
+        SetWalkControl(gCharacterMgr, character, &point);
+        character->mUnk_418 = character->mUnk_418 | 2;
     }
     return 3;
 }
 
-s32 ScriptThread::func_020a4470(s32) {
-    s32 x = mUnk_34[mStackTop--];
-    Unk02003260A *o = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
-    if (o != 0) {
-        Vec3 v = GetMapPointPosition(gScriptMgr, x);
-        SetRunControl(gCharacterMgr, o, &v);
-        o->mUnk_418 = o->mUnk_418 | 2;
+s32 ScriptThread::ScriptRunToMapPoint(s32) {
+    s32 pointId = mUnk_34[mStackTop--];
+    Unk02003260A *character = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
+    if (character != NULL) {
+        Vec3 point = GetMapPointPosition(gScriptMgr, pointId);
+        SetRunControl(gCharacterMgr, character, &point);
+        character->mUnk_418 = character->mUnk_418 | 2;
     }
     return 3;
 }
 
-s32 ScriptThread::func_020a43e4(s32) {
-    Unk02003260A *o;
-    s32 x = mUnk_34[mStackTop--];
-    s32 y = mUnk_34[mStackTop--];
-    o = (Unk02003260A *) func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
-    if (o != 0) {
-        if (x == 0) {
+// A last point of 0 means the one before the next point at x 0, z 0
+s32 ScriptThread::ScriptWalkPoints(s32) {
+    Unk02003260A *character;
+    s32 last = mUnk_34[mStackTop--];
+    s32 first = mUnk_34[mStackTop--];
+    character = (Unk02003260A *) func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
+    if (character != NULL) {
+        if (last == 0) {
             s32 i;
-            for (i = y; x == 0; i++) {
-                Vec3 v;
-                v = func_02047acc(gMapMgr, i);
-                if (v.x == 0 && v.z == 0) {
-                    x = i - 1;
+            for (i = first; last == 0; i++) {
+                Vec3 point;
+                point = func_02047acc(gMapMgr, i);
+                if (point.x == 0 && point.z == 0) {
+                    last = i - 1;
                 }
             }
         }
-        SetWalkPointsControl(gCharacterMgr, o, y, x);
-        o->mUnk_418 = o->mUnk_418 | 2;
+        SetWalkPointsControl(gCharacterMgr, character, first, last);
+        character->mUnk_418 = character->mUnk_418 | 2;
     }
     return 3;
 }
 
-s32 ScriptThread::func_020a4358(s32) {
-    Unk02003260A *o;
-    s32 x = mUnk_34[mStackTop--];
-    s32 y = mUnk_34[mStackTop--];
-    o = (Unk02003260A *) func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
-    if (o != 0) {
-        if (x == 0) {
+s32 ScriptThread::ScriptRunPoints(s32) {
+    Unk02003260A *character;
+    s32 last = mUnk_34[mStackTop--];
+    s32 first = mUnk_34[mStackTop--];
+    character = (Unk02003260A *) func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
+    if (character != NULL) {
+        if (last == 0) {
             s32 i;
-            for (i = y; x == 0; i++) {
-                Vec3 v;
-                v = func_02047acc(gMapMgr, i);
-                if (v.x == 0 && v.z == 0) {
-                    x = i - 1;
+            for (i = first; last == 0; i++) {
+                Vec3 point;
+                point = func_02047acc(gMapMgr, i);
+                if (point.x == 0 && point.z == 0) {
+                    last = i - 1;
                 }
             }
         }
-        SetRunPointsControl(gCharacterMgr, o, y, x);
-        o->mUnk_418 = o->mUnk_418 | 2;
+        SetRunPointsControl(gCharacterMgr, character, first, last);
+        character->mUnk_418 = character->mUnk_418 | 2;
     }
     return 3;
 }
 
-s32 ScriptThread::func_020a42fc(s32) {
-    s32 x = mUnk_34[mStackTop--];
-    Unk02003260A *o = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
-    if (o != 0) {
-        CharacterMgr *t = gCharacterMgr;
-        SetTurnControl(t, o, func_020a5304(x), 0x6488);
-        o->mUnk_418 = o->mUnk_418 | 2;
+s32 ScriptThread::ScriptTurnToHeading(s32) {
+    s32 eighth = mUnk_34[mStackTop--];
+    Unk02003260A *character = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
+    if (character != NULL) {
+        CharacterMgr *characterMgr = gCharacterMgr;
+        SetTurnControl(characterMgr, character, GetEighthTurnHeading(eighth), 0x6488);
+        character->mUnk_418 = character->mUnk_418 | 2;
     }
     return 3;
 }
 
-s32 ScriptThread::func_020a4294(s32) {
-    s32 x = mUnk_34[mStackTop--];
-    Unk02003260A *o = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
-    Unk02003260A *u = func_02003758(gCharacterMgr, x);
-    if (o != 0 && u != 0) {
-        SetTurnToCharacterControl(gCharacterMgr, o, u, 0x6488);
-        o->mUnk_418 = o->mUnk_418 | 2;
+s32 ScriptThread::ScriptTurnToCharacter(s32) {
+    s32 targetId = mUnk_34[mStackTop--];
+    Unk02003260A *character = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
+    Unk02003260A *target = func_02003758(gCharacterMgr, targetId);
+    if (character != NULL && target != NULL) {
+        SetTurnToCharacterControl(gCharacterMgr, character, target, 0x6488);
+        character->mUnk_418 = character->mUnk_418 | 2;
     }
     return 3;
 }
 
-s32 ScriptThread::func_020a422c(s32) {
-    s32 x = mUnk_34[mStackTop--];
-    Unk02003260A *o = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
-    Unk02003260A *u = func_02003758(gCharacterMgr, x);
-    if (o != 0 && u != 0) {
-        SetKeepTurnedControl(gCharacterMgr, o, u, 0x6488);
-        o->mUnk_418 = o->mUnk_418 | 2;
+s32 ScriptThread::ScriptKeepTurnedToCharacter(s32) {
+    s32 targetId = mUnk_34[mStackTop--];
+    Unk02003260A *character = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
+    Unk02003260A *target = func_02003758(gCharacterMgr, targetId);
+    if (character != NULL && target != NULL) {
+        SetKeepTurnedControl(gCharacterMgr, character, target, 0x6488);
+        character->mUnk_418 = character->mUnk_418 | 2;
     }
     return 3;
 }
 
-s32 ScriptThread::func_020a410c(s32) {
-    s32 x = mUnk_34[mStackTop--];
-    Unk02003260A *o = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
-    if (o != 0) {
-        s32 c = func_020a5304(x);
-        Vec3 v;
-        __clear(&v, 12);
-        s32 d;
-        if (c >= 0) {
-            d = gSinCosTable[(((c << 16) / 0x6488 & 0xffff) >> 4) * 2];
+s32 ScriptThread::ScriptWalkTowardHeading(s32) {
+    s32 eighth = mUnk_34[mStackTop--];
+    Unk02003260A *character = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
+    if (character != NULL) {
+        s32 angle = GetEighthTurnHeading(eighth);
+        Vec3 offset;
+        __clear(&offset, 12);
+        s32 sine;
+        if (angle >= 0) {
+            sine = gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
         } else {
-            d = -gSinCosTable[(((-c << 16) / 0x6488 & 0xffff) >> 4) * 2];
+            sine = -gSinCosTable[(((-angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
         }
-        v.x = -d;
-        if (c < 0) {
-            c = -c;
+        offset.x = -sine;
+        if (angle < 0) {
+            angle = -angle;
         }
-        v.z = -gSinCosTable[(((c << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
-        Vec3 w = *o->vfunc_130();
-        w.x = w.x + (s32) (((s64) v.x * 0x2000 + 0x800) >> 12);
-        w.z = w.z + (s32) (((s64) v.z * 0x2000 + 0x800) >> 12);
-        SetWalkControl(gCharacterMgr, o, &w);
-        o->mUnk_418 = o->mUnk_418 | 2;
+        offset.z = -gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
+        Vec3 position = *character->vfunc_130();
+        position.x = position.x + (s32) (((s64) offset.x * 0x2000 + 0x800) >> 12);
+        position.z = position.z + (s32) (((s64) offset.z * 0x2000 + 0x800) >> 12);
+        SetWalkControl(gCharacterMgr, character, &position);
+        character->mUnk_418 = character->mUnk_418 | 2;
     }
     return 3;
 }

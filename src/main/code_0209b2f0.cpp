@@ -183,7 +183,7 @@ s32 ScriptThread::ScriptProcessMessage(s32 isWaiting) {
         case 6: {
             s32 x = mUnk_34[mStackTop--];
             s32 y = mUnk_34[mStackTop--];
-            (&gMessageTextMgr->mPokemonId1)[y] = func_020a5570(x);
+            (&gMessageTextMgr->mPokemonId1)[y] = GetSpeciesNo(x);
             break;
         }
         case 7: {
@@ -842,12 +842,12 @@ inline MapFgmHandle::~MapFgmHandle() {
 }
 
 void ExecScriptMgrThread(ScriptThread *thread) {
-    func_020a52fc(thread);
+    ExecScriptThreadWrapper(thread);
 }
 
 void SetThreadOwnerAndExec(ScriptThread *thread, Unk02003260A *owner) {
     SetCharacterHandle(&thread->mOwner, owner);
-    func_020a52fc(thread);
+    ExecScriptThreadWrapper(thread);
 }
 
 BOOL IsThreadAtScriptStart(ScriptThread *thread) {
