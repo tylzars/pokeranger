@@ -291,11 +291,11 @@ void FinishLineCaptures(CaptureLine *line);
 void UpdateLineTouch(CaptureLine *line);
 void UpdateLineMosaic(CaptureLine *line);
 
-void func_02023634(CaptureLine *a, Character *b, s32 c, Vec3 *d, s32 e, s32 f);
-void func_0202360c(CaptureLine *a);
-void func_02023590(CaptureLine *a);
-void func_020232e0(CaptureLine *a, s32 b, s32 c, s32 d);
-void func_02023168(CaptureLine *a);
+void SpawnLineTypeEffect(CaptureLine *line, Character *character, s32 effectId, Vec3 *pos, s32 lineType, s32 duration);
+void UpdateAkuLine(CaptureLine *line);
+void UpdateLineTypeTimerFgm(CaptureLine *line);
+void SpawnLineLoopTypeEffect(CaptureLine *line, s32 centerX, s32 centerY, s32 loopLength);
+void UpdateLineBillboards(CaptureLine *line);
 
 void UpdateLineTypeEffects(CaptureLine *line);
 void SpawnKooriPoints(CaptureLine *line, s32 startX, s32 startY);

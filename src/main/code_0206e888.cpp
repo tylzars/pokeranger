@@ -111,13 +111,13 @@ void SetEffectAlphaMax(Unk0206a318C *handle, s32 alpha) {
     }
 }
 
-void SetEffectHidden(Unk0206a318C *handle, s32 hidden) {
+void SetEffectHidden(Unk0206a318C *handle, BOOL hidden) {
     if (handle->mUnk_00 != NULL && handle->mUnk_00->mManager != NULL) {
         SetEffectHiddenBySerial(handle->mUnk_00->mManager, handle, hidden);
     }
 }
 
-void SetEffectViewCull(Unk0206a318C *handle, s32 canCull) {
+void SetEffectViewCull(Unk0206a318C *handle, BOOL canCull) {
     if (handle->mUnk_00 != NULL && handle->mUnk_00->mManager != NULL) {
         SetEffectViewCullBySerial(handle->mUnk_00->mManager, handle, canCull);
     }

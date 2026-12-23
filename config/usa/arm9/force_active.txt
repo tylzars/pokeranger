@@ -1,5 +1,5 @@
 # Data symbols the original link kept although nothing references them.
-_ZN18UnkStruct_0206fb6c13func_0206fc5cEv
+_ZN12FlyingEffect12UpdateFlightEv
 _ZTV13EffectControl
 _Z13NopCollCommonv
 _Z25GetDefaultCollisionExtentv

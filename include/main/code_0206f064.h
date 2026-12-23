@@ -5,7 +5,7 @@
 
 class EffectFileStore {
 public:
-    EffectFileStore(s32 a);
+    EffectFileStore(s32 size);
     ~EffectFileStore();
 
     /* 00 */ EffectFileEntry *mBuffer;

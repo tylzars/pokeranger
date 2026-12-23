@@ -15,85 +15,88 @@
 
 #pragma thumb on
 
-UnkStruct_0206fb6c::UnkStruct_0206fb6c() {
-    mUnk_00.mUnk_00 = 0;
-    mUnk_00.mUnk_04 = 0;
-    mUnk_3c = 0;
+FlyingEffect::FlyingEffect() {
+    mEffect.mUnk_00 = NULL;
+    mEffect.mUnk_04 = 0;
+    mFlying = FALSE;
 }
 
-UnkStruct_0206fb6c::~UnkStruct_0206fb6c() {
-    func_0206fb58();
+FlyingEffect::~FlyingEffect() {
+    StopFlightEffect();
 }
 
-BOOL UnkStruct_0206fb6c::func_0206fc5c() {
-    s32 c;
-    s32 d;
-    s32 e;
-    s32 f;
-    if (mUnk_3c == 0) {
-        return 0;
+BOOL FlyingEffect::UpdateFlight() {
+    s32 frames;
+    s32 progress;
+    s32 travelY;
+    s32 travelZ;
+    if (mFlying == FALSE) {
+        return FALSE;
     }
-    Vec3 a = mUnk_24;
-    c = mUnk_14;
-    d = mUnk_18;
-    a.x = d * ((c * (mUnk_30.x - mUnk_24.x)) >> 5);
-    e = a.y = d * ((c * (mUnk_30.y - mUnk_24.y)) >> 5);
-    f = a.z = d * ((c * (mUnk_30.z - mUnk_24.z)) >> 5);
-    if (c < 32) {
-        if (IsEffectAlive(&mUnk_00)) {
-            Vec3 b = mUnk_24;
-            b.x += FX_DivS32(a.x + (0x1080 - mUnk_18) * (mUnk_18 * mUnk_08), 0x1080);
-            b.y += FX_DivS32(e + (0x1080 - mUnk_18) * (mUnk_18 * mUnk_0c), 0x1080);
-            b.z += FX_DivS32(f + (0x1080 - mUnk_18) * (mUnk_18 * mUnk_10), 0x1080);
-            SetEffectPos(&mUnk_00, &b);
+    Vec3 travel = mStartPos;
+    frames = mFlightFrames;
+    progress = mProgress;
+    travel.x = progress * ((frames * (mTargetPos.x - mStartPos.x)) >> 5);
+    travelY = travel.y = progress * ((frames * (mTargetPos.y - mStartPos.y)) >> 5);
+    travelZ = travel.z = progress * ((frames * (mTargetPos.z - mStartPos.z)) >> 5);
+    if (frames < FLYING_EFFECT_FLIGHT_FRAMES) {
+        if (IsEffectAlive(&mEffect)) {
+            Vec3 pos = mStartPos;
+            pos.x += FX_DivS32(travel.x + (FLYING_EFFECT_FULL_PROGRESS - mProgress) * (mProgress * mArcX),
+                               FLYING_EFFECT_FULL_PROGRESS);
+            pos.y += FX_DivS32(travelY + (FLYING_EFFECT_FULL_PROGRESS - mProgress) * (mProgress * mArcY),
+                               FLYING_EFFECT_FULL_PROGRESS);
+            pos.z += FX_DivS32(travelZ + (FLYING_EFFECT_FULL_PROGRESS - mProgress) * (mProgress * mArcZ),
+                               FLYING_EFFECT_FULL_PROGRESS);
+            SetEffectPos(&mEffect, &pos);
         }
-        mUnk_14 = mUnk_14 + 1;
-        mUnk_18 = mUnk_18 + (mUnk_14 << 3);
-    } else if (c == 32) {
-        func_0206fb58();
-        mUnk_14 = mUnk_14 + 1;
-    } else if (c < 36) {
-        mUnk_14 = mUnk_14 + 1;
+        mFlightFrames = mFlightFrames + 1;
+        mProgress = mProgress + (mFlightFrames << 3);
+    } else if (frames == FLYING_EFFECT_FLIGHT_FRAMES) {
+        StopFlightEffect();
+        mFlightFrames = mFlightFrames + 1;
+    } else if (frames < FLYING_EFFECT_TOTAL_FRAMES) {
+        mFlightFrames = mFlightFrames + 1;
     } else {
-        mUnk_3c = 0;
-        return 1;
+        mFlying = FALSE;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-void UnkStruct_0206fb6c::func_0206fb6c(void *a, Vec3 *b, Vec3 *c) {
-    Unk0206a318C d;
-    u16 e;
-    s32 f;
-    RandomState *g;
-    mUnk_20 = a;
-    mUnk_24.x = b->x;
-    mUnk_24.y = b->y;
-    mUnk_24.z = b->z;
-    mUnk_30.x = c->x;
-    mUnk_30.y = c->y;
-    mUnk_30.z = c->z;
-    mUnk_14 = 0;
-    mUnk_18 = 0;
-    func_0206fb58();
-    g = &gMapMgr->mRandom;
-    e = NextRandom(g);
-    f = RandomBelow(g, 24) + 16;
-    mUnk_08 = MUL_FIXED12_ROUNDED(f, gSinCosTable[(e >> 4) * 2 + 1]);
-    mUnk_10 = MUL_FIXED12_ROUNDED(f, gSinCosTable[(e >> 4) * 2]);
-    mUnk_0c = 0;
-    SetEffectHandle(&d, SpawnEffect(mUnk_20, 0x145, 0, 0, 0, 0, 0xffff, 0, 0, 6));
-    mUnk_00.mUnk_00 = d.mUnk_00;
-    mUnk_00.mUnk_04 = d.mUnk_04;
-    if (IsEffectAlive(&mUnk_00)) {
-        SetEffectPos(&mUnk_00, &mUnk_24);
+void FlyingEffect::StartFlight(void *mgr, Vec3 *startPos, Vec3 *targetPos) {
+    Unk0206a318C effect;
+    u16 angle;
+    s32 arcExtent;
+    RandomState *random;
+    mEffectMgr = mgr;
+    mStartPos.x = startPos->x;
+    mStartPos.y = startPos->y;
+    mStartPos.z = startPos->z;
+    mTargetPos.x = targetPos->x;
+    mTargetPos.y = targetPos->y;
+    mTargetPos.z = targetPos->z;
+    mFlightFrames = 0;
+    mProgress = 0;
+    StopFlightEffect();
+    random = &gMapMgr->mRandom;
+    angle = NextRandom(random);
+    arcExtent = RandomBelow(random, 24) + 16;
+    mArcX = MUL_FIXED12_ROUNDED(arcExtent, gSinCosTable[(angle >> 4) * 2 + 1]);
+    mArcZ = MUL_FIXED12_ROUNDED(arcExtent, gSinCosTable[(angle >> 4) * 2]);
+    mArcY = 0;
+    SetEffectHandle(&effect, SpawnEffect(mEffectMgr, 0x145, NULL, NULL, NULL, NULL, 0xffff, 0, 0, 6));
+    mEffect.mUnk_00 = effect.mUnk_00;
+    mEffect.mUnk_04 = effect.mUnk_04;
+    if (IsEffectAlive(&mEffect)) {
+        SetEffectPos(&mEffect, &mStartPos);
     }
-    mUnk_3c = 1;
+    mFlying = TRUE;
 }
 
-void UnkStruct_0206fb6c::func_0206fb58() {
-    if (IsEffectAlive(&mUnk_00)) {
-        StopEffect(&mUnk_00);
+void FlyingEffect::StopFlightEffect() {
+    if (IsEffectAlive(&mEffect)) {
+        StopEffect(&mEffect);
     }
 }
 
@@ -101,8 +104,8 @@ FlyingEffectSet::FlyingEffectSet() : mUnk_00(0), mArrivedCount(0) {}
 
 FlyingEffectSet::~FlyingEffectSet() {}
 
-void FlyingEffectSet::func_0206facc(Vec3 *a, Vec3 *b) {
-    mEffects[mUnk_00].func_0206fb6c(&gMapMgr->mCurrentMap->mEffectMgr, a, b);
+void FlyingEffectSet::StartNextEffect(Vec3 *startPos, Vec3 *targetPos) {
+    mEffects[mUnk_00].StartFlight(&gMapMgr->mCurrentMap->mEffectMgr, startPos, targetPos);
     mUnk_00 = mUnk_00 + 1;
     if (mUnk_00 >= 8) {
         mUnk_00 = 0;

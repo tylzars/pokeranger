@@ -8,6 +8,6 @@ s32 GetEffectScaleX(Unk0206a318C *handle);
 s32 GetEffectScaleY(Unk0206a318C *handle);
 s32 GetEffectScaleZ(Unk0206a318C *handle);
 void SetEffectAlphaMax(Unk0206a318C *handle, s32 alpha);
-void SetEffectHidden(Unk0206a318C *handle, s32 hidden);
-void SetEffectViewCull(Unk0206a318C *handle, s32 canCull);
+void SetEffectHidden(Unk0206a318C *handle, BOOL hidden);
+void SetEffectViewCull(Unk0206a318C *handle, BOOL canCull);
 void RequestEffectFinish(Unk0206a318C *handle);

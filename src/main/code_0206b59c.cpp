@@ -39,11 +39,11 @@ s32 GetEffectAxisScaleBySerial(EffectMgr *manager, Unk0206a318C *handle, s32 axi
 }
 
 s32 GetEffectScaleYBySerial(EffectMgr *manager, Unk0206a318C *handle) {
-    return GetEffectAxisScaleBySerial(manager, handle, 1);
+    return GetEffectAxisScaleBySerial(manager, handle, EFFECT_AXIS_Y);
 }
 
 s32 GetEffectScaleZBySerial(EffectMgr *manager, Unk0206a318C *handle) {
-    return GetEffectAxisScaleBySerial(manager, handle, 2);
+    return GetEffectAxisScaleBySerial(manager, handle, EFFECT_AXIS_Z);
 }
 
 void SetEffectAlphaMaxBySerial(EffectMgr *manager, Unk0206a318C *handle, s32 alpha) {
@@ -57,7 +57,7 @@ void SetEffectAlphaMaxBySerial(EffectMgr *manager, Unk0206a318C *handle, s32 alp
     }
 }
 
-void SetEffectHiddenBySerial(EffectMgr *manager, Unk0206a318C *handle, s32 hidden) {
+void SetEffectHiddenBySerial(EffectMgr *manager, Unk0206a318C *handle, BOOL hidden) {
     EffectControl *effect;
     u32 i;
     for (effect = manager->mActiveList; effect != NULL; effect = effect->mNextEffect) {

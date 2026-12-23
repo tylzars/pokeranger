@@ -35,14 +35,14 @@ void OnMicBufferFull(s32 result, s8 *buffer, ...) {
 }
 
 Microphone::Microphone() {
-    u32 b;
-    mSamplingDisabled = 0;
+    u32 alignPadding;
+    mSamplingDisabled = FALSE;
     mState = MIC_STATE_OFF;
     mSkipRemaining = 0;
     gMicrophone = this;
     mBufferBlock = (u32) AllocArenaHeapBlock(gArenaHeaps, 0, 0x102);
-    b = 0x40 - (mBufferBlock & 0x3f);
-    mAlignedBuffer = mBufferBlock + b;
+    alignPadding = 0x40 - (mBufferBlock & 0x3f);
+    mAlignedBuffer = mBufferBlock + alignPadding;
     mSamplingType = 2;
     mSamplingBuffer = mAlignedBuffer;
     mSamplingBufferSize = MIC_BUFFER_SIZE;
@@ -98,7 +98,7 @@ BOOL PollMicReady(Microphone *mic) {
             return FALSE;
         case MIC_STATE_WARMING:
             elapsedMs = ((OS_GetTick() - mic->mAmpOnTick) * 64) / 0x82ea;
-            if (elapsedMs > 0x12c) {
+            if (elapsedMs > MICROPHONE_WARMUP_MS) {
                 mic->mState = MIC_STATE_READY;
                 mic->mSkipRemaining = 2;
                 return TRUE;
@@ -115,11 +115,11 @@ u32 FileSystemAllocFromIndexedHeap(u32 size, u32 heapIndex) {
     return (u32) AllocArenaHeapBlock(gArenaHeaps, heapIndex, size);
 }
 
-FileSystem::FileSystem(u32 b, ...) {
+FileSystem::FileSystem(u32 dmaNo, ...) {
     mBuffer = 0;
     gFileSystem = this;
     if (IsAvailable() == 0) {
-        FS_Init(b);
+        FS_Init(dmaNo);
     }
 }
 

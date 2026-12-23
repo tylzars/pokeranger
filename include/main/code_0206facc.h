@@ -4,26 +4,30 @@
 #include "main/code_0206a318.h"
 #include "main/code_020655e0.h"
 #include "main/code_0206b4ac.h"
+#define FLYING_EFFECT_FLIGHT_FRAMES 32
+#define FLYING_EFFECT_TOTAL_FRAMES 36
+#define FLYING_EFFECT_FULL_PROGRESS 0x1080
 
-class UnkStruct_0206fb6c {
+// An effect that flies along a curve from a start to a target position.
+class FlyingEffect {
 public:
-    UnkStruct_0206fb6c();
-    ~UnkStruct_0206fb6c();
-    void func_0206fb58();
-    void func_0206fb6c(void *a, Vec3 *b, Vec3 *c);
-    BOOL func_0206fc5c();
+    FlyingEffect();
+    ~FlyingEffect();
+    void StopFlightEffect();
+    void StartFlight(void *mgr, Vec3 *startPos, Vec3 *targetPos);
+    BOOL UpdateFlight();
 
-    /* 00 */ Unk0206a318C mUnk_00;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
+    /* 00 */ Unk0206a318C mEffect;
+    /* 08 */ s32 mArcX;
+    /* 0c */ s32 mArcY;
+    /* 10 */ s32 mArcZ;
+    /* 14 */ s32 mFlightFrames;
+    /* 18 */ s32 mProgress;
     /* 1c */ u8 pad_1c[0x4];
-    /* 20 */ void *mUnk_20;
-    /* 24 */ Vec3 mUnk_24;
-    /* 30 */ Vec3 mUnk_30;
-    /* 3c */ u8 mUnk_3c;
+    /* 20 */ void *mEffectMgr;
+    /* 24 */ Vec3 mStartPos;
+    /* 30 */ Vec3 mTargetPos;
+    /* 3c */ u8 mFlying;
     /* 3d */ u8 pad_3d[0x3];
 };
 
@@ -32,9 +36,9 @@ class FlyingEffectSet {
 public:
     FlyingEffectSet();
     ~FlyingEffectSet();
-    void func_0206facc(Vec3 *a, Vec3 *b);
+    void StartNextEffect(Vec3 *startPos, Vec3 *targetPos);
 
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mArrivedCount;
-    /* 08 */ UnkStruct_0206fb6c mEffects[8];
+    /* 08 */ FlyingEffect mEffects[8];
 };

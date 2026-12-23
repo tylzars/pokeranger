@@ -11,7 +11,7 @@
 
 #pragma thumb on
 
-static inline BOOL func_020648bc_inline(CompressibleFile *f) {
+static inline BOOL IsEffectCacheFileOpen(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 
@@ -56,12 +56,12 @@ ObjDescEntry *FindOrLoadEffectFile(EffectFileCache *cache, const char *name) {
             LoadDataFileData(&archive, fileData, size);
             entry->mData = (ObjDescEntry *) GetDataFileEntry(&archive, 0);
             data = entry->mData;
-            if (func_020648bc_inline(&file)) {
+            if (IsEffectCacheFileOpen(&file)) {
                 FS_CloseFile(&file);
             }
             return data;
         }
-        if (func_020648bc_inline(&file)) {
+        if (IsEffectCacheFileOpen(&file)) {
             FS_CloseFile(&file);
         }
     }

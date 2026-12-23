@@ -619,6 +619,6 @@ extern "C" void SpawnLoopEffects(CaptureLine *line, Pokemon *pokemon) {
         destX = originX + ((destX + 8) << 9);
         destY = originZ + ((destY + 3) << 9);
         SetVec(&destPos, destX, 0, destY);
-        line->mFlyingEffects.func_0206facc(&pokemonPos, &destPos);
+        line->mFlyingEffects.StartNextEffect(&pokemonPos, &destPos);
     }
 }

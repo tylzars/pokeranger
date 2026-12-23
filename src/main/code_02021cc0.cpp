@@ -493,7 +493,7 @@ void SpawnCaptureLineTypeEffect(CaptureLine *captureLine, Character *character, 
             break;
     }
     if (effectId != 0) {
-        func_02023634(captureLine, character, effectId, position, type, e);
+        SpawnLineTypeEffect(captureLine, character, effectId, position, type, e);
     }
 }
 
@@ -1232,7 +1232,7 @@ void UpdateMizuLine(CaptureLine *line) {
             SpawnMizuBurst(line, &effectPos, &line->mMizuVelocity);
         }
         AdvanceCaptureLineType(line);
-        func_02023590(line);
+        UpdateLineTypeTimerFgm(line);
     } else {
         SpawnMizuBurst(line, &effectPos, &line->mMizuVelocity);
     }
@@ -1314,7 +1314,7 @@ void UpdateIwaLine(CaptureLine *line) {
             line->mIwaCharge = 0;
         }
         AdvanceCaptureLineType(line);
-        func_02023590(line);
+        UpdateLineTypeTimerFgm(line);
     } else {
         line->mIwaCharge = 0;
     }
@@ -1376,7 +1376,7 @@ void UpdateMusiLine(CaptureLine *line) {
             line->mMusiCharge = 0;
         }
         AdvanceCaptureLineType(line);
-        func_02023590(line);
+        UpdateLineTypeTimerFgm(line);
     } else {
         line->mMusiCharge = 0;
     }
@@ -1462,7 +1462,7 @@ void UpdateGhostLine(CaptureLine *line) {
     }
     if (line->mType == 7) {
         AdvanceCaptureLineType(line);
-        func_02023590(line);
+        UpdateLineTypeTimerFgm(line);
     }
 }
 
@@ -1529,7 +1529,7 @@ void UpdateKusaLine(CaptureLine *line) {
             }
         }
         AdvanceCaptureLineType(line);
-        func_02023590(line);
+        UpdateLineTypeTimerFgm(line);
     }
     IncrementAgedEffectFrames(line, line->mKusaEffects, 8);
 }
@@ -1554,7 +1554,7 @@ void UpdateJimenLine(CaptureLine *line) {
             }
         }
         AdvanceCaptureLineType(line);
-        func_02023590(line);
+        UpdateLineTypeTimerFgm(line);
     }
     IncrementAgedEffectFrames(line, line->mJimenEffects, 10);
 }
@@ -1580,7 +1580,7 @@ void UpdateDokuLine(CaptureLine *line) {
             }
         }
         AdvanceCaptureLineType(line);
-        func_02023590(line);
+        UpdateLineTypeTimerFgm(line);
     }
     IncrementAgedEffectFrames(line, line->mDokuEffects, 8);
 }
@@ -1640,7 +1640,7 @@ void UpdateHikouLine(CaptureLine *line) {
             line->mHikouPointCount = 0;
         }
         AdvanceCaptureLineType(line);
-        func_02023590(line);
+        UpdateLineTypeTimerFgm(line);
     } else {
         line->mHikouPointCount = 0;
     }
@@ -1650,7 +1650,7 @@ void UpdateHikouLine(CaptureLine *line) {
 void UpdateKakutouLine(CaptureLine *line) {
     if (line->mType == 1) {
         AdvanceCaptureLineType(line);
-        func_02023590(line);
+        UpdateLineTypeTimerFgm(line);
     }
 }
 
@@ -1659,7 +1659,7 @@ void UpdateDragonLine(CaptureLine *line) {
     if (line->mType == 15) {
         line->mNoHitTimer = 10;
         AdvanceCaptureLineType(line);
-        func_02023590(line);
+        UpdateLineTypeTimerFgm(line);
     }
 }
 
@@ -1667,7 +1667,7 @@ void UpdateDragonLine(CaptureLine *line) {
 void UpdateDenkiLine(CaptureLine *line) {
     if (line->mType == 11) {
         AdvanceCaptureLineType(line);
-        func_02023590(line);
+        UpdateLineTypeTimerFgm(line);
     }
 }
 
@@ -1687,7 +1687,7 @@ void UpdateHonooLine(CaptureLine *line) {
             }
         }
         AdvanceCaptureLineType(line);
-        func_02023590(line);
+        UpdateLineTypeTimerFgm(line);
     }
     IncrementAgedEffectFrames(line, line->mHonooEffects, 10);
 }
@@ -1722,7 +1722,7 @@ void UpdateKooriLine(CaptureLine *line) {
                                                  0xffff, 0x44, 0, 6));
         }
         AdvanceCaptureLineType(line);
-        func_02023590(line);
+        UpdateLineTypeTimerFgm(line);
     }
     UpdateKooriPoints(line);
 }
@@ -1948,108 +1948,112 @@ void UpdateLineTypeEffects(CaptureLine *line) {
     }
 }
 
-void func_02023634(CaptureLine *a, Character *b, s32 c, Vec3 *d, s32 e, s32 f) {
-    Vec3 v = *d;
-    Unk0206a318C t;
+void SpawnLineTypeEffect(CaptureLine *line, Character *character, s32 effectId, Vec3 *pos, s32 lineType, s32 duration) {
+    Vec3 spawnPos = *pos;
+    Unk0206a318C effect;
     s32 i;
     for (i = 0; i < 4; i++) {
-        if (IsEffectAlive(&a->mTypeEffects[i].mEffect) == 0) {
-            SetEffectHandle(&t, SpawnEffect(&gMapMgr->mCurrentMap->mEffectMgr, c, 0, &v, 0, 0, 0xffff, 0, 0, 6));
-            if (IsEffectAlive(&t) != 0) {
-                a->mTypeEffects[i].mEffect.mUnk_00 = t.mUnk_00;
-                a->mTypeEffects[i].mEffect.mUnk_04 = t.mUnk_04;
-                a->mTypeEffects[i].mState = 0;
-                a->mTypeEffects[i].mType = e;
-                a->mTypeEffects[i].mDuration = f;
-                SetCharacterHandle(&a->mTypeEffects[i].mUnk_18, b);
-                SetEffectViewCull(&t, 0);
+        if (IsEffectAlive(&line->mTypeEffects[i].mEffect) == 0) {
+            SetEffectHandle(&effect, SpawnEffect(&gMapMgr->mCurrentMap->mEffectMgr, effectId, NULL, &spawnPos, NULL,
+                                                 NULL, 0xffff, 0, 0, 6));
+            if (IsEffectAlive(&effect) != 0) {
+                line->mTypeEffects[i].mEffect.mUnk_00 = effect.mUnk_00;
+                line->mTypeEffects[i].mEffect.mUnk_04 = effect.mUnk_04;
+                line->mTypeEffects[i].mState = 0;
+                line->mTypeEffects[i].mType = lineType;
+                line->mTypeEffects[i].mDuration = duration;
+                SetCharacterHandle(&line->mTypeEffects[i].mUnk_18, character);
+                SetEffectViewCull(&effect, FALSE);
             }
             break;
         }
     }
 }
 
-void func_0202360c(CaptureLine *a) {
-    if (a->mType == 16) {
-        AdvanceCaptureLineType(a);
-        func_02023590(a);
+// Per-frame step for the aku line type (akuObjDesc): runs its type timer and timer sounds.
+void UpdateAkuLine(CaptureLine *line) {
+    if (line->mType == 16) {
+        AdvanceCaptureLineType(line);
+        UpdateLineTypeTimerFgm(line);
     }
 }
 
-void func_02023590(CaptureLine *a) {
-    u32 v = a->mTypeTimer;
-    switch (v) {
+void UpdateLineTypeTimerFgm(CaptureLine *line) {
+    u32 typeTimer = line->mTypeTimer;
+    switch (typeTimer) {
         case 60:
         case 120:
         case 180:
-            a->mFgmHandles[1].Play(22);
+            line->mFgmHandles[1].Play(22);
             break;
         case 0:
-            a->mFgmHandles[1].Play(13);
+            line->mFgmHandles[1].Play(13);
             break;
     }
 }
 
-void func_020232e0(CaptureLine *a, s32 b, s32 c, s32 d) {
-    Vec3 v1;
-    Vec3 v;
-    Unk0206a318C t1;
-    Unk0206a318C t2;
-    Unk0206a318C t3;
-    Unk0206a318C t4;
+void SpawnLineLoopTypeEffect(CaptureLine *line, s32 centerX, s32 centerY, s32 loopLength) {
+    Vec3 effectPos;
+    Vec3 viewOrigin;
+    Unk0206a318C longLoopHonooEffect;
+    Unk0206a318C honooEffect;
+    Unk0206a318C denkiEffect;
+    Unk0206a318C kooriEffect;
     s32 i;
-    v = GetGhostViewOrigin();
-    SetVec(&v1, v.x + ((b + 8) << 9), 0, v.z + ((c + 3) << 9));
-    switch (a->mType) {
+    viewOrigin = GetGhostViewOrigin();
+    SetVec(&effectPos, viewOrigin.x + ((centerX + 8) << 9), 0, viewOrigin.z + ((centerY + 3) << 9));
+    switch (line->mType) {
         case 9:
-            if (d > 0x100000) {
-                SetEffectHandle(&t1,
-                                SpawnEffect(&gMapMgr->mCurrentMap->mEffectMgr, 0x160, 0, &v1, 0, 0, 0xffff, 4, 0, 6));
+            if (loopLength > 0x100000) {
+                SetEffectHandle(&longLoopHonooEffect, SpawnEffect(&gMapMgr->mCurrentMap->mEffectMgr, 0x160, NULL,
+                                                                  &effectPos, NULL, NULL, 0xffff, 4, 0, 6));
             } else {
-                SetEffectHandle(&t2,
-                                SpawnEffect(&gMapMgr->mCurrentMap->mEffectMgr, 0x89, 0, &v1, 0, 0, 0xffff, 4, 0, 6));
+                SetEffectHandle(&honooEffect, SpawnEffect(&gMapMgr->mCurrentMap->mEffectMgr, 0x89, NULL, &effectPos,
+                                                          NULL, NULL, 0xffff, 4, 0, 6));
             }
             break;
         case 11:
-            SetEffectHandle(&t3, SpawnEffect(&gMapMgr->mCurrentMap->mEffectMgr, 0x8b, 0, &v1, 0, 0, 0xffff, 4, 0, 6));
+            SetEffectHandle(&denkiEffect, SpawnEffect(&gMapMgr->mCurrentMap->mEffectMgr, 0x8b, NULL, &effectPos, NULL,
+                                                      NULL, 0xffff, 4, 0, 6));
             break;
         case 13:
             RequestEffectFinishByIdOwner(&gMapMgr->mCurrentMap->mEffectMgr, 0x8d, 0);
             for (i = 0; i < 10; i++) {
-                a->mKooriPoints[i].mPresent = 0;
+                line->mKooriPoints[i].mPresent = 0;
             }
-            SetEffectHandle(&t4, SpawnEffect(&gMapMgr->mCurrentMap->mEffectMgr, 0x8d, 0, &v1, 0, 0, 0xffff, 4, 0, 6));
-            SpawnKooriPoints(a, b, c);
+            SetEffectHandle(&kooriEffect, SpawnEffect(&gMapMgr->mCurrentMap->mEffectMgr, 0x8d, NULL, &effectPos, NULL,
+                                                      NULL, 0xffff, 4, 0, 6));
+            SpawnKooriPoints(line, centerX, centerY);
             break;
         case 7:
-            SpawnGhostEffect(a, &v1);
+            SpawnGhostEffect(line, &effectPos);
             break;
     }
 }
 
-void func_02023168(CaptureLine *a) {
-    s32 x = a->mTouchX;
-    s32 y = a->mTouchY;
-    if (a->mTouchDown != 0 && a->mHeadIndex >= 0) {
-        if (a->mTouchPressed != 0) {
-            a->mTailPos.x = (x - 128) << 5;
-            a->mTailPos.y = (y - 96) << 5;
-            a->mAnchor.mDrawFlags &= ~1;
-            SetBillboardPosition(a->mAnchor, a->mTailPos);
-            SetBillboardDataAndRestart(a->mAnchor, a->mAnchor.mStandDesc);
-            a->mAnchor.mAngle = -0x8000;
-            a->mLineFlash.mDrawFlags &= ~1;
-            SetBillboardPosition(a->mLineFlash, a->mTailPos);
-            SetBillboardDataAndRestart(a->mLineFlash, a->mLineFlash.mStandDesc);
-            a->mLineFlash.mAngle = -0x8000;
+void UpdateLineBillboards(CaptureLine *line) {
+    s32 x = line->mTouchX;
+    s32 y = line->mTouchY;
+    if (line->mTouchDown != 0 && line->mHeadIndex >= 0) {
+        if (line->mTouchPressed != 0) {
+            line->mTailPos.x = (x - 128) << 5;
+            line->mTailPos.y = (y - 96) << 5;
+            line->mAnchor.mDrawFlags &= ~1;
+            SetBillboardPosition(line->mAnchor, line->mTailPos);
+            SetBillboardDataAndRestart(line->mAnchor, line->mAnchor.mStandDesc);
+            line->mAnchor.mAngle = -0x8000;
+            line->mLineFlash.mDrawFlags &= ~1;
+            SetBillboardPosition(line->mLineFlash, line->mTailPos);
+            SetBillboardDataAndRestart(line->mLineFlash, line->mLineFlash.mStandDesc);
+            line->mLineFlash.mAngle = -0x8000;
         }
-        Vec3 w;
-        SetVec(&w, (x - 128) << 5, (y - 96) << 5, 0x400);
-        SetBillboardPosition(a->mAnchor, w);
-        SetBillboardPosition(a->mLineFlash, a->mTailPos);
-    } else if (a->mTouchReleased != 0) {
-        a->mAnchor.mDrawFlags |= 1;
-        a->mLineFlash.mDrawFlags |= 1;
+        Vec3 touchPos;
+        SetVec(&touchPos, (x - 128) << 5, (y - 96) << 5, 0x400);
+        SetBillboardPosition(line->mAnchor, touchPos);
+        SetBillboardPosition(line->mLineFlash, line->mTailPos);
+    } else if (line->mTouchReleased != 0) {
+        line->mAnchor.mDrawFlags |= 1;
+        line->mLineFlash.mDrawFlags |= 1;
     }
 }
 
@@ -2179,7 +2183,7 @@ void AddLineLoopAtCrossing(CaptureLine *line) {
                     perimeter += r;
                 }
                 if (pointCount > 0) {
-                    func_020232e0(line, sumX, sumY, perimeter);
+                    SpawnLineLoopTypeEffect(line, sumX, sumY, perimeter);
                 }
                 if (!AddLoopAroundCharacters(line, line->mLoopPoints[line->mLoopIndex], k + 1)) {
                     StartLinePressOrEmptyLoopFgm(line);
@@ -2445,8 +2449,8 @@ void UpdateCaptureLine(CaptureLine *line) {
     UpdateKooriLine(line);
     UpdateLineTypeEffects(line);
     UpdateLineTypeEffects(line);
-    func_0202360c(line);
-    func_02023168(line);
+    UpdateAkuLine(line);
+    UpdateLineBillboards(line);
     UpdateLineTouch(line);
     UpdateLineParticles(line->mParticles, 0x80);
     UpdateLineMosaic(line);

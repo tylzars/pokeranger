@@ -312,14 +312,14 @@ void SetYakumonoEffectsHidden(YakumonoCommandRunner *commands, s32 hidden) {
             for (s32 i = 0; i < 3; i++) {
                 YakumonoEffect *effect = &commands->mEffects[i];
                 if (IsEffectAlive(effect)) {
-                    SetEffectHidden(effect, 1);
+                    SetEffectHidden(effect, TRUE);
                 }
             }
         } else {
             for (s32 i = 0; i < 3; i++) {
                 YakumonoEffect *effect = &commands->mEffects[i];
                 if (IsEffectAlive(effect)) {
-                    SetEffectHidden(effect, 0);
+                    SetEffectHidden(effect, FALSE);
                 }
             }
         }

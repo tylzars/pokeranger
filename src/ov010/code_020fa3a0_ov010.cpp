@@ -16,10 +16,14 @@
 #include "code_020d3510.h"
 #include "file_archive_access_7.h"
 #include "registers.h"
+#define TITLE_KIND_CHARS 0
+#define TITLE_KIND_PALETTE 1
+#define TITLE_KIND_SCREEN_MAP 2
+#define TITLE_KIND_COUNT 3
 #include "main/code_0209b2f0.h"
 
 struct TitleSuffixes {
-    const char *mUnk_00[3];
+    const char *mSuffixes[3];
 };
 #define COPYRIGHT_PAGE_FRAMES 120
 #define COPYRIGHT_END_FRAMES 240
@@ -27,7 +31,7 @@ struct TitleSuffixes {
 #define COPYRIGHT_FADE_OUT_FRAME 80
 
 static inline const char *GetTitleSuffix(TitleSuffixes suffixes, s32 index) {
-    return suffixes.mUnk_00[index];
+    return suffixes.mSuffixes[index];
 }
 
 static inline BOOL IsTitleFileOpen(CompressibleFile *file) {
@@ -35,15 +39,15 @@ static inline BOOL IsTitleFileOpen(CompressibleFile *file) {
 }
 
 struct TitleStems {
-    const char *mUnk_00[4];
+    const char *mStems[4];
 };
 
 struct TitleLoaders {
-    void (*mUnk_00[4])(const void *, u32, u32);
+    void (*mUploaders[4])(const void *, u32, u32);
 };
 
 struct TitleBankFuncs {
-    void (*mUnk_00[2][2])(void);
+    void (*mBankFuncs[2][2])(void);
 };
 
 static const TitleSuffixes gTitleSuffixes = {{"c", "p", "s"}};
@@ -96,25 +100,25 @@ ModeCopyright::ModeCopyright() {
     char path[0x40];
     CompressibleFile file;
     for (; i < 4; i++) {
-        for (kind = firstKind; kind < 3; kind++) {
+        for (kind = firstKind; kind < TITLE_KIND_COUNT; kind++) {
             TitleSuffixes suffixes = gTitleSuffixes;
-            sprintf(path, "/title/%s_%s.dat", stems.mUnk_00[i], GetTitleSuffix(suffixes, kind));
+            sprintf(path, "/title/%s_%s.dat", stems.mStems[i], GetTitleSuffix(suffixes, kind));
             InitAndOpenFile(&file, path);
             size = ((GetFileDataSize(&file) >> 2) + 1) << 2;
             data = AllocBlock(size);
             ReadFileData(&file, data, readOffset);
             DC_FlushRange(data, size);
             switch (kind) {
-                case 0:
-                    charLoaders.mUnk_00[i](data, charOffset, size);
+                case TITLE_KIND_CHARS:
+                    charLoaders.mUploaders[i](data, charOffset, size);
                     break;
-                case 1:
-                    bankFuncs.mUnk_00[i & 1][0]();
-                    paletteLoaders.mUnk_00[i](data, (i >> 1) << 13, size);
-                    bankFuncs.mUnk_00[i & 1][1]();
+                case TITLE_KIND_PALETTE:
+                    bankFuncs.mBankFuncs[i & 1][0]();
+                    paletteLoaders.mUploaders[i](data, (i >> 1) << 13, size);
+                    bankFuncs.mBankFuncs[i & 1][1]();
                     break;
-                case 2:
-                    screenLoaders.mUnk_00[i](data, screenOffset, size);
+                case TITLE_KIND_SCREEN_MAP:
+                    screenLoaders.mUploaders[i](data, screenOffset, size);
                     break;
             }
             FreeBlock(data);

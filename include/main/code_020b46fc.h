@@ -2,13 +2,15 @@
 
 #include "types.h"
 #define MIC_STATE_OFF 0
+#define MICROPHONE_WARMUP_MS 0x12c
+#define MICROPHONE_WARMUP_SKIP_COUNT 2
 #define MIC_STATE_WARMING 1
 #define MIC_STATE_READY 2
 #define MIC_BUFFER_SIZE 0x100
 
 class FileSystem {
 public:
-    FileSystem(u32 b, ...);
+    FileSystem(u32 dmaNo, ...);
 
     /* 00 */ u32 mBuffer;
 };
