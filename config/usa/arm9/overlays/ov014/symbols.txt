@@ -1,42 +1,42 @@
-_ZN14ModeDictionary19func_ov014_020fa3a0Ea kind:function(thumb,size=0x20) addr:0x020fa3a0
-_ZN14ModeDictionary19func_ov014_020fa3c0Ev kind:function(thumb,size=0x14c) addr:0x020fa3c0
-_ZN14ModeDictionary19func_ov014_020fa50cEv kind:function(thumb,size=0x11c) addr:0x020fa50c
-_ZN14ModeDictionary19func_ov014_020fa628Ev kind:function(thumb,size=0x11c) addr:0x020fa628
-_ZN14ModeDictionary19func_ov014_020fa744Eii kind:function(thumb,size=0x82c) addr:0x020fa744
-_ZN14ModeDictionary19func_ov014_020faf70Eii kind:function(thumb,size=0x68) addr:0x020faf70
-_ZN14ModeDictionary19func_ov014_020fafd8Eii kind:function(thumb,size=0x60) addr:0x020fafd8
-_ZN14ModeDictionary19func_ov014_020fb038EiPt kind:function(thumb,size=0x1a0) addr:0x020fb038
-_ZN14ModeDictionary19func_ov014_020fb1d8Ev kind:function(thumb,size=0x16c) addr:0x020fb1d8
-_ZN14ModeDictionary19func_ov014_020fb344EPt kind:function(thumb,size=0x150) addr:0x020fb344
-_ZN14ModeDictionary19func_ov014_020fb494EPt kind:function(thumb,size=0x368) addr:0x020fb494
-_ZN14ModeDictionary19func_ov014_020fb7fcEv kind:function(thumb,size=0x168) addr:0x020fb7fc
-_ZN14ModeDictionary19func_ov014_020fb964Ev kind:function(thumb,size=0x1c4) addr:0x020fb964
-_ZN14ModeDictionary19func_ov014_020fbb28Ev kind:function(thumb,size=0x3e0) addr:0x020fbb28
-_ZN14ModeDictionary19func_ov014_020fbf08Ej kind:function(thumb,size=0xd8) addr:0x020fbf08
-_ZN14ModeDictionary19func_ov014_020fbfe0Ev kind:function(thumb,size=0x5c) addr:0x020fbfe0
-_ZN14ModeDictionary19func_ov014_020fc03cEv kind:function(thumb,size=0x44) addr:0x020fc03c
-_ZN14ModeDictionary19func_ov014_020fc080Ev kind:function(thumb,size=0x214) addr:0x020fc080
-_ZN14ModeDictionary19func_ov014_020fc294Ev kind:function(thumb,size=0x104) addr:0x020fc294
-_ZN14ModeDictionary19func_ov014_020fc398Ev kind:function(thumb,size=0xac) addr:0x020fc398
+_ZN14ModeDictionary8SetStateEa kind:function(thumb,size=0x20) addr:0x020fa3a0
+_ZN14ModeDictionary18UpdateDetailState3Ev kind:function(thumb,size=0x14c) addr:0x020fa3c0
+_ZN14ModeDictionary18UpdateDetailState2Ev kind:function(thumb,size=0x11c) addr:0x020fa50c
+_ZN14ModeDictionary18UpdateDetailState1Ev kind:function(thumb,size=0x11c) addr:0x020fa628
+_ZN14ModeDictionary10UpdateListEii kind:function(thumb,size=0x82c) addr:0x020fa744
+_ZN14ModeDictionary13IsBackPressedEii kind:function(thumb,size=0x68) addr:0x020faf70
+_ZN14ModeDictionary12GetTappedRowEii kind:function(thumb,size=0x60) addr:0x020fafd8
+_ZN14ModeDictionary12PrintRowNameEiPt kind:function(thumb,size=0x1a0) addr:0x020fb038
+_ZN14ModeDictionary14PrintBackLabelEv kind:function(thumb,size=0x16c) addr:0x020fb1d8
+_ZN14ModeDictionary21PrintSubScreenHeadingEPt kind:function(thumb,size=0x150) addr:0x020fb344
+_ZN14ModeDictionary9PrintBodyEPt kind:function(thumb,size=0x368) addr:0x020fb494
+_ZN14ModeDictionary10PrintTitleEv kind:function(thumb,size=0x168) addr:0x020fb7fc
+_ZN14ModeDictionary13LoadZitenObjsEv kind:function(thumb,size=0x1c4) addr:0x020fb964
+_ZN14ModeDictionary12LoadListObjsEv kind:function(thumb,size=0x3e0) addr:0x020fbb28
+_ZN14ModeDictionary16LoadSubBgByIndexEj kind:function(thumb,size=0xd8) addr:0x020fbf08
+_ZN14ModeDictionary15SetupDetailPageEv kind:function(thumb,size=0x5c) addr:0x020fbfe0
+_ZN14ModeDictionary13SetupListPageEv kind:function(thumb,size=0x44) addr:0x020fc03c
+_ZN14ModeDictionary11LoadMainBgsEv kind:function(thumb,size=0x214) addr:0x020fc080
+_ZN14ModeDictionary10LoadSubBgsEv kind:function(thumb,size=0x104) addr:0x020fc294
+_ZN14ModeDictionary10LoadParamsEv kind:function(thumb,size=0xac) addr:0x020fc398
 _ZN14ModeDictionary9func_v119Ev kind:function(thumb,size=0x2) addr:0x020fc444
 _ZN14ModeDictionary9func_v118Ev kind:function(thumb,size=0x50) addr:0x020fc448
 _ZN14ModeDictionaryD0Ev kind:function(thumb,size=0x228) addr:0x020fc498
 _ZN14ModeDictionaryD1Ev kind:function(thumb,size=0x220) addr:0x020fc6c0
 _ZN14ModeDictionaryC1Ev kind:function(thumb,size=0x224) addr:0x020fc8e0
 _ZN18ModeDictionaryInitC2Ev kind:function(thumb,size=0x288) addr:0x020fcb04
-_Z19func_ov014_020fcd8cv kind:function(thumb,size=0x18) addr:0x020fcd8c
+_Z20ModeDictionaryVBlankv kind:function(thumb,size=0x18) addr:0x020fcd8c
 _ZN18ModeDictionaryInitD1Ev kind:function(thumb,size=0x14) addr:0x020fcda4 weak
 _ZN18ModeDictionaryInitD0Ev kind:function(thumb,size=0x1c) addr:0x020fcdb8 weak
 OV014_DATA_START kind:data(any) addr:0x020fcde0
 _ZTI18ModeDictionaryInit kind:data(any) addr:0x020fcdec weak
 @5411 kind:data(any) addr:0x020fcdf8 local
 @5412 kind:data(any) addr:0x020fce08 local
-data_ov014_020fce18 kind:data(any) addr:0x020fce18 local
+gDictionaryFontTable kind:data(any) addr:0x020fce18 local
 _ZTS14ModeDictionary kind:data(any) addr:0x020fce28 weak
 _ZTS18ModeDictionaryInit kind:data(any) addr:0x020fce3c weak
 @5414 kind:data(any) addr:0x020fce54 local
 @5413 kind:data(any) addr:0x020fce6c local
-data_ov014_020fce8c kind:data(any) addr:0x020fce8c local
+gDictionarySubBgNames kind:data(any) addr:0x020fce8c local
 _ZTV14ModeDictionary kind:data(any) addr:0x020fcf94
 data_ov014_020fcf9c kind:data(any) addr:0x020fcf9c
 @7002 kind:data(any) addr:0x020fd17c local

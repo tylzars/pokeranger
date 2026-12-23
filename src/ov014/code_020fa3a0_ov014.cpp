@@ -58,85 +58,96 @@
 #include "main/code_020201a8.h"
 #include "main/code_0202025c.h"
 #include "main/code_02020294.h"
+#define DICTIONARY_STATE_LIST 0
+#define DICTIONARY_STATE_DETAIL1 1
+#define DICTIONARY_STATE_DETAIL2 2
+#define DICTIONARY_STATE_DETAIL3 3
+#define DICTIONARY_STEP_SETUP 0
+#define DICTIONARY_STEP_FADE_IN 1
+#define DICTIONARY_STEP_INPUT 2
+#define DICTIONARY_STEP_PICKED 3
+#define DICTIONARY_STEP_TO_DETAIL 4
+#define DICTIONARY_STEP_LEAVE 5
+#define DICTIONARY_STEP_WAIT_LEAVE 6
 
 inline BgMgrBase::~BgMgrBase() {}
 
 inline BgMgr::~BgMgr() {
-    data_020f3988 = 0;
+    data_020f3988 = NULL;
 }
 
-static Unk020fce18 data_ov014_020fce18[1] = {{0, "font10x11.dat", "ptbl10x11.dat", 10, 14}};
-static const char *data_ov014_020fce8c[66] = {"mainmenu/ziten_hyousi_BG.dat", "mainmenu/ziten_BG.dat"};
+static Unk020fce18 gDictionaryFontTable[1] = {{0, "font10x11.dat", "ptbl10x11.dat", 10, 14}};
+static const char *gDictionarySubBgNames[66] = {"mainmenu/ziten_hyousi_BG.dat", "mainmenu/ziten_BG.dat"};
 
 #pragma thumb on
 
-static inline s32 func_ov014_020fc080_inline(CompressibleFile *f) {
-    return (f->mStat & 0x10) != 0 ? 1 : 0;
+static inline BOOL IsBgOrParamFileOpen(CompressibleFile *file) {
+    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 
-static inline u32 func_ov014_020fc080_inline2(CompressibleFile *f, s32 n) {
-    return (((GetFileDataSize(f) >> 2) + 1) << 2) * n;
+static inline u32 GetBgOrParamBufferSize(CompressibleFile *file, s32 count) {
+    return (((GetFileDataSize(file) >> 2) + 1) << 2) * count;
 }
 
-static inline s32 func_ov014_020fbf08_inline(CompressibleFile *f) {
-    return (f->mStat & 0x10) != 0 ? 1 : 0;
+static inline BOOL IsSubBgFileOpen(CompressibleFile *file) {
+    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 
-static inline s32 func_ov014_020fb038_inline2(CompressibleFile *f) {
-    return (f->mStat & 0x10) != 0 ? 1 : 0;
+static inline BOOL IsFontOrIconFileOpen(CompressibleFile *file) {
+    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 
-static inline u32 func_ov014_020fb964_inline(CompressibleFile *f, s32 n) {
-    return (((GetFileDataSize(f) >> 2) + 1) << 2) * n;
+static inline u32 GetIconBufferSize(CompressibleFile *file, s32 count) {
+    return (((GetFileDataSize(file) >> 2) + 1) << 2) * count;
 }
 
-static inline Unk020f4fd0 *func_ov014_020fb038_inline() {
-    CompressibleFile f;
-    u32 n;
-    const char *s;
-    const char *u;
-    Unk020f4fd0 *g;
-    Unk020fce18 *e;
-    Unk020fce18 *h;
+static inline Unk020f4fd0 *LoadDictionaryFont() {
+    CompressibleFile file;
+    u32 size;
+    const char *tableName;
+    const char *fontName;
+    Unk020f4fd0 *font;
+    Unk020fce18 *fontEntry;
+    Unk020fce18 *candidate;
     s32 i;
-    FontData *r;
-    g = data_020f4fd0;
-    if (g->mUnk_00 == 0) {
-        e = data_ov014_020fce18;
+    FontData *fontData;
+    font = data_020f4fd0;
+    if (font->mUnk_00 == NULL) {
+        fontEntry = gDictionaryFontTable;
         for (i = 0; i < 1; i++) {
-            h = &data_ov014_020fce18[i];
-            if (h->mUnk_00 == 0) {
-                e = h;
+            candidate = &gDictionaryFontTable[i];
+            if (candidate->mUnk_00 == 0) {
+                fontEntry = candidate;
                 break;
             }
         }
-        r = new FontData;
-        if (r != 0) {
-            u8 b = e->mUnk_0d;
-            s = e->mUnk_08;
-            u = e->mUnk_04;
-            r->mCellWidth = e->mUnk_0c;
-            r->mGlyphHeight = b;
-            InitAndOpenFile(&f, u);
-            n = GetFileDataSize(&f);
-            r->mGlyphs = (u8 *) func_020b20e8(n);
-            ReadFileData(&f, r->mGlyphs, 0);
-            DC_FlushRange(r->mGlyphs, n);
-            OpenCompressibleFile(&f, s);
-            n = GetFileDataSize(&f);
-            r->mWidths = (u8 *) func_020b20e8(n);
-            ReadFileData(&f, r->mWidths, 0);
-            DC_FlushRange(r->mWidths, n);
-            if (func_ov014_020fb038_inline2(&f) != 0) {
-                FS_CloseFile(&f);
+        fontData = new FontData;
+        if (fontData != NULL) {
+            u8 height = fontEntry->mUnk_0d;
+            tableName = fontEntry->mUnk_08;
+            fontName = fontEntry->mUnk_04;
+            fontData->mCellWidth = fontEntry->mUnk_0c;
+            fontData->mGlyphHeight = height;
+            InitAndOpenFile(&file, fontName);
+            size = GetFileDataSize(&file);
+            fontData->mGlyphs = (u8 *) func_020b20e8(size);
+            ReadFileData(&file, fontData->mGlyphs, 0);
+            DC_FlushRange(fontData->mGlyphs, size);
+            OpenCompressibleFile(&file, tableName);
+            size = GetFileDataSize(&file);
+            fontData->mWidths = (u8 *) func_020b20e8(size);
+            ReadFileData(&file, fontData->mWidths, 0);
+            DC_FlushRange(fontData->mWidths, size);
+            if (IsFontOrIconFileOpen(&file) != 0) {
+                FS_CloseFile(&file);
             }
         }
-        g->mUnk_00 = r;
+        font->mUnk_00 = fontData;
     }
-    return g;
+    return font;
 }
 
-void func_ov014_020fcd8c() {
+void ModeDictionaryVBlank() {
     ((u32 *) data_027c0000 + 0xc00)[0x3fe] |= 1;
 }
 
@@ -183,39 +194,40 @@ ModeDictionaryInit::ModeDictionaryInit() {
     data_020f18c8->mUnk_08.func_0201e584(3);
     data_020f18c8->mUnk_08.func_0201e584(2);
     func_v84(0x281024, 30);
-    func_020b1074(1, func_ov014_020fcd8c);
+    func_020b1074(1, ModeDictionaryVBlank);
 }
 
 ModeDictionary::ModeDictionary()
-    : mUnk_9ad4(0), mUnk_9ad8(0), mUnk_9adc(0), mUnk_9ae0(0), mUnk_9ae4(0), mUnk_9ae8(0), mUnk_9b10(0), mUnk_9b38(0),
-      mUnk_9b60(0), mUnk_9b90(0), mUnk_9b94(0), mUnk_9b98(0), mUnk_9b9c(0), mUnk_9ba0(0), mUnk_9ba4(0), mUnk_9ba8(0),
-      mUnk_9bac(0), mUnk_9bb0(0), mUnk_9bb4(0), mUnk_9be8(0), mUnk_9bec(0), mUnk_9bf0(0), mUnk_9bf4(5) {
+    : mRangerDict1File(0), mRangerDict2File(0), mRangerDict3File(0), mZitenTXFile(0), mSubBgFile(0), mRangerDict1Bg(0),
+      mPageBg(0), mSubTextBg(0), mSubBg(0), mRowButtonFile(0), mUnreadMarkFile(0), mBackButtonFile(0),
+      mZitenFrameFile(0), mZitenICNFile(0), mRowButtonDesc(0), mUnreadMarkDesc(0), mBackButtonDesc(0),
+      mZitenFrameDesc(0), mZitenICNDesc(0), mBackButton(0), mZitenFrameObj(0), mZitenICNObj(0), mScrollBar(5) {
     s32 i;
-    mUnk_9c28 = 0;
-    mUnk_9c2c = 0;
-    mUnk_9c80 = 0;
-    mUnk_9c84 = -1;
-    mUnk_9c88 = 0;
-    mUnk_9c8a = 0;
-    mUnk_9c8c = 0;
-    mUnk_9c90 = 0;
-    mUnk_9c91 = 0;
-    for (i = 0; i < 6; i++) {
-        mUnk_9bb8[i] = 0;
-        mUnk_9bd0[i] = 0;
+    mParamFile = NULL;
+    mParamTable = NULL;
+    mEntryCount = 0;
+    mTappedRow = -1;
+    mState = DICTIONARY_STATE_LIST;
+    mStep = DICTIONARY_STEP_SETUP;
+    mEntryIndex = 0;
+    mScroll = 0;
+    mScrolling = FALSE;
+    for (i = 0; i < DICTIONARY_ROW_COUNT; i++) {
+        mRowButtons[i] = NULL;
+        mUnreadMarks[i] = NULL;
     }
-    MI_CpuFill8(mUnk_9c30, 0, 0x50);
+    MI_CpuFill8(mEntryIds, 0, 0x50);
     for (i = 0; i < 80; i++) {
         if (func_02019100(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0], i) != 0 ||
             func_020190dc(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0], i) != 0) {
-            mUnk_9c30[mUnk_9c80++] = i + 1;
+            mEntryIds[mEntryCount++] = i + 1;
         }
     }
-    func_ov014_020fc398();
-    func_ov014_020fc294();
-    func_ov014_020fc080();
-    func_ov014_020fbb28();
-    func_ov014_020fb964();
+    LoadParams();
+    LoadSubBgs();
+    LoadMainBgs();
+    LoadListObjs();
+    LoadZitenObjs();
 }
 
 ModeDictionary::~ModeDictionary() {
@@ -223,180 +235,180 @@ ModeDictionary::~ModeDictionary() {
     CursorObjBase *p;
     reg_GX_POWCNT = reg_GX_POWCNT & 0xffff7fff;
     reg_G2_BG2OFS = 0;
-    for (i = 0; i < 6; i++) {
-        p = mUnk_9bb8[i];
-        if (p != 0) {
-            if (p != 0) {
+    for (i = 0; i < DICTIONARY_ROW_COUNT; i++) {
+        p = mRowButtons[i];
+        if (p != NULL) {
+            if (p != NULL) {
                 func_0208e19c(p);
                 ::operator delete(p);
             }
-            mUnk_9bb8[i] = 0;
+            mRowButtons[i] = NULL;
         }
-        if (mUnk_9bd0[i] != 0) {
-            delete mUnk_9bd0[i];
-            mUnk_9bd0[i] = 0;
+        if (mUnreadMarks[i] != NULL) {
+            delete mUnreadMarks[i];
+            mUnreadMarks[i] = NULL;
         }
     }
-    p = mUnk_9be8;
-    if (p != 0) {
-        if (p != 0) {
+    p = mBackButton;
+    if (p != NULL) {
+        if (p != NULL) {
             func_0208e19c(p);
             ::operator delete(p);
         }
     }
-    if (mUnk_9bec != 0) {
-        delete mUnk_9bec;
+    if (mZitenFrameObj != NULL) {
+        delete mZitenFrameObj;
     }
-    if (mUnk_9bf0 != 0) {
-        delete mUnk_9bf0;
+    if (mZitenICNObj != NULL) {
+        delete mZitenICNObj;
     }
-    if (mUnk_9b90 != 0) {
-        func_020b20b0(mUnk_9b90);
+    if (mRowButtonFile != NULL) {
+        func_020b20b0(mRowButtonFile);
     }
-    if (mUnk_9b94 != 0) {
-        func_020b20b0(mUnk_9b94);
+    if (mUnreadMarkFile != NULL) {
+        func_020b20b0(mUnreadMarkFile);
     }
-    if (mUnk_9b98 != 0) {
-        func_020b20b0(mUnk_9b98);
+    if (mBackButtonFile != NULL) {
+        func_020b20b0(mBackButtonFile);
     }
-    if (mUnk_9b9c != 0) {
-        func_020b20b0(mUnk_9b9c);
+    if (mZitenFrameFile != NULL) {
+        func_020b20b0(mZitenFrameFile);
     }
-    if (mUnk_9ba0 != 0) {
-        func_020b20b0(mUnk_9ba0);
+    if (mZitenICNFile != NULL) {
+        func_020b20b0(mZitenICNFile);
     }
-    if (mUnk_9ad4 != 0) {
-        func_020b20b0(mUnk_9ad4);
+    if (mRangerDict1File != NULL) {
+        func_020b20b0(mRangerDict1File);
     }
-    if (mUnk_9ad8 != 0) {
-        func_020b20b0(mUnk_9ad8);
+    if (mRangerDict2File != NULL) {
+        func_020b20b0(mRangerDict2File);
     }
-    if (mUnk_9adc != 0) {
-        func_020b20b0(mUnk_9adc);
+    if (mRangerDict3File != NULL) {
+        func_020b20b0(mRangerDict3File);
     }
-    if (mUnk_9ae0 != 0) {
-        func_020b20b0(mUnk_9ae0);
+    if (mZitenTXFile != NULL) {
+        func_020b20b0(mZitenTXFile);
     }
-    if (mUnk_9ae4 != 0) {
-        func_020b20b0(mUnk_9ae4);
+    if (mSubBgFile != NULL) {
+        func_020b20b0(mSubBgFile);
     }
-    if (mUnk_9c28 != 0) {
-        func_020b20b0(mUnk_9c28);
+    if (mParamFile != NULL) {
+        func_020b20b0(mParamFile);
     }
     RemoveUnusedDataFiles(GetDataFileCache());
-    func_020b1074(1, 0);
+    func_020b1074(1, NULL);
 }
 
 FactoryBase *ModeDictionary::func_v118() {
-    u16 a = data_020f1878->mUnk_1c.mUnk_02;
-    u16 b = data_020f1878->mUnk_1c.mUnk_04;
-    switch (mUnk_9c88) {
-        case 0:
-            return func_ov014_020fa744(a, b);
-        case 1:
-            return func_ov014_020fa628();
-        case 2:
-            return func_ov014_020fa50c();
-        case 3:
-            return func_ov014_020fa3c0();
+    u16 touchX = data_020f1878->mUnk_1c.mUnk_02;
+    u16 touchY = data_020f1878->mUnk_1c.mUnk_04;
+    switch (mState) {
+        case DICTIONARY_STATE_LIST:
+            return UpdateList(touchX, touchY);
+        case DICTIONARY_STATE_DETAIL1:
+            return UpdateDetailState1();
+        case DICTIONARY_STATE_DETAIL2:
+            return UpdateDetailState2();
+        case DICTIONARY_STATE_DETAIL3:
+            return UpdateDetailState3();
         default:
-            return 0;
+            return NULL;
     }
 }
 
 void ModeDictionary::func_v119() {}
 
-void ModeDictionary::func_ov014_020fc398() {
-    DataFile u;
-    CompressibleFile f;
-    if (mUnk_9c2c == 0) {
-        ClearDataFile(&u);
-        InitFile(&f);
-        OpenCompressibleFile(&f, "mainmenu/dictionary_csv.dat");
-        if (mUnk_9c28 == 0) {
-            mUnk_9c28 = func_020b20e8(func_ov014_020fc080_inline2(&f, 1));
+void ModeDictionary::LoadParams() {
+    DataFile pack;
+    CompressibleFile file;
+    if (mParamTable == NULL) {
+        ClearDataFile(&pack);
+        InitFile(&file);
+        OpenCompressibleFile(&file, "mainmenu/dictionary_csv.dat");
+        if (mParamFile == NULL) {
+            mParamFile = func_020b20e8(GetBgOrParamBufferSize(&file, 1));
         }
-        ReadFileData(&f, mUnk_9c28, 0);
-        DC_FlushRange(mUnk_9c28, GetFileDataSize(&f));
-        LoadDataFileData(&u, mUnk_9c28, GetFileDataSize(&f));
-        mUnk_9c2c = (Unk020fc498B *) FindDataFileEntry(&u, "dictionary_param");
-        if (func_ov014_020fc080_inline(&f) != 0) {
-            FS_CloseFile(&f);
+        ReadFileData(&file, mParamFile, 0);
+        DC_FlushRange(mParamFile, GetFileDataSize(&file));
+        LoadDataFileData(&pack, mParamFile, GetFileDataSize(&file));
+        mParamTable = (DictionaryParam *) FindDataFileEntry(&pack, "dictionary_param");
+        if (IsBgOrParamFileOpen(&file) != 0) {
+            FS_CloseFile(&file);
         }
     }
 }
 
-void ModeDictionary::func_ov014_020fc294() {
-    DataFile u;
-    CompressibleFile f;
-    BgDesc *p;
-    ClearDataFile(&u);
-    InitFile(&f);
-    OpenCompressibleFile(&f, "mainmenu/ziten_TX.dat");
-    mUnk_9ae0 = func_020b20e8(func_ov014_020fc080_inline2(&f, 1));
-    ReadFileData(&f, mUnk_9ae0, 0);
-    DC_FlushRange(mUnk_9ae0, GetFileDataSize(&f));
-    LoadDataFileData(&u, mUnk_9ae0, GetFileDataSize(&f));
-    p = (BgDesc *) FindDataFileEntry(&u, "ziten_TXDesc");
-    p->mChars->mSize = 0x40;
-    SetBgScreenEntryCount(&mUnk_9b38, 0x400);
-    SetBgScreenMap(&mUnk_9b38, &mUnk_8ad4);
-    InitBg(&mUnk_9b38, 5, 0x2000, 0x20, 0x400);
-    SetupBg(&mUnk_9b38, p, 5, 0, 0);
-    func_ov014_020fbf08(0u);
+void ModeDictionary::LoadSubBgs() {
+    DataFile pack;
+    CompressibleFile file;
+    BgDesc *bgDesc;
+    ClearDataFile(&pack);
+    InitFile(&file);
+    OpenCompressibleFile(&file, "mainmenu/ziten_TX.dat");
+    mZitenTXFile = func_020b20e8(GetBgOrParamBufferSize(&file, 1));
+    ReadFileData(&file, mZitenTXFile, 0);
+    DC_FlushRange(mZitenTXFile, GetFileDataSize(&file));
+    LoadDataFileData(&pack, mZitenTXFile, GetFileDataSize(&file));
+    bgDesc = (BgDesc *) FindDataFileEntry(&pack, "ziten_TXDesc");
+    bgDesc->mChars->mSize = 0x40;
+    SetBgScreenEntryCount(&mSubTextBg, 0x400);
+    SetBgScreenMap(&mSubTextBg, &mSubTextScreenMap);
+    InitBg(&mSubTextBg, 5, 0x2000, 0x20, 0x400);
+    SetupBg(&mSubTextBg, bgDesc, 5, 0, 0);
+    LoadSubBgByIndex(0u);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffffe0ff) | 0x1600;
-    if (func_ov014_020fc080_inline(&f) != 0) {
-        FS_CloseFile(&f);
+    if (IsBgOrParamFileOpen(&file) != 0) {
+        FS_CloseFile(&file);
     }
 }
 
-void ModeDictionary::func_ov014_020fc080() {
-    DataFile u;
-    CompressibleFile f;
-    BgDesc *p;
-    ClearDataFile(&u);
-    InitFile(&f);
-    if (mUnk_9ad4 == 0) {
-        OpenCompressibleFile(&f, "mainmenu/menu_rangerdict1.dat");
-        mUnk_9ad4 = func_020b20e8(func_ov014_020fc080_inline2(&f, 1));
-        ReadFileData(&f, mUnk_9ad4, 0);
-        DC_FlushRange(mUnk_9ad4, GetFileDataSize(&f));
-        LoadDataFileData(&u, mUnk_9ad4, GetFileDataSize(&f));
-        p = (BgDesc *) FindDataFileEntry(&u, "menu_rangerdict1Desc");
-        p->mChars->mSize = 0x4c0;
-        SetBgScreenEntryCount(&mUnk_9ae8, 0x400);
-        SetBgScreenMap(&mUnk_9ae8, &mUnk_7ad4);
-        InitBg(&mUnk_9ae8, 1, 0x4000, 0x40, 0x400);
-        SetupBg(&mUnk_9ae8, p, 1, 0, 0);
-        func_ov014_020fb7fc();
+void ModeDictionary::LoadMainBgs() {
+    DataFile pack;
+    CompressibleFile file;
+    BgDesc *bgDesc;
+    ClearDataFile(&pack);
+    InitFile(&file);
+    if (mRangerDict1File == NULL) {
+        OpenCompressibleFile(&file, "mainmenu/menu_rangerdict1.dat");
+        mRangerDict1File = func_020b20e8(GetBgOrParamBufferSize(&file, 1));
+        ReadFileData(&file, mRangerDict1File, 0);
+        DC_FlushRange(mRangerDict1File, GetFileDataSize(&file));
+        LoadDataFileData(&pack, mRangerDict1File, GetFileDataSize(&file));
+        bgDesc = (BgDesc *) FindDataFileEntry(&pack, "menu_rangerdict1Desc");
+        bgDesc->mChars->mSize = 0x4c0;
+        SetBgScreenEntryCount(&mRangerDict1Bg, 0x400);
+        SetBgScreenMap(&mRangerDict1Bg, &mRangerDict1ScreenMap);
+        InitBg(&mRangerDict1Bg, 1, 0x4000, 0x40, 0x400);
+        SetupBg(&mRangerDict1Bg, bgDesc, 1, 0, 0);
+        PrintTitle();
     }
-    if (mUnk_9ad8 == 0) {
-        OpenCompressibleFile(&f, "mainmenu/menu_rangerdict2.dat");
-        mUnk_9ad8 = func_020b20e8(func_ov014_020fc080_inline2(&f, 1));
-        ReadFileData(&f, mUnk_9ad8, 0);
-        DC_FlushRange(mUnk_9ad8, GetFileDataSize(&f));
-        LoadDataFileData(&u, mUnk_9ad8, GetFileDataSize(&f));
-        mUnk_9b88 = (BgDesc *) FindDataFileEntry(&u, "menu_rangerdict2Desc");
+    if (mRangerDict2File == NULL) {
+        OpenCompressibleFile(&file, "mainmenu/menu_rangerdict2.dat");
+        mRangerDict2File = func_020b20e8(GetBgOrParamBufferSize(&file, 1));
+        ReadFileData(&file, mRangerDict2File, 0);
+        DC_FlushRange(mRangerDict2File, GetFileDataSize(&file));
+        LoadDataFileData(&pack, mRangerDict2File, GetFileDataSize(&file));
+        mListBgDesc = (BgDesc *) FindDataFileEntry(&pack, "menu_rangerdict2Desc");
     }
-    if (mUnk_9adc == 0) {
-        OpenCompressibleFile(&f, "mainmenu/menu_rangerdict3.dat");
-        mUnk_9adc = func_020b20e8(func_ov014_020fc080_inline2(&f, 1));
-        ReadFileData(&f, mUnk_9adc, 0);
-        DC_FlushRange(mUnk_9adc, GetFileDataSize(&f));
-        LoadDataFileData(&u, mUnk_9adc, GetFileDataSize(&f));
-        mUnk_9b8c = (BgDesc *) FindDataFileEntry(&u, "menu_rangerdict3Desc");
-        mUnk_9b8c->mChars->mSize = 0;
+    if (mRangerDict3File == NULL) {
+        OpenCompressibleFile(&file, "mainmenu/menu_rangerdict3.dat");
+        mRangerDict3File = func_020b20e8(GetBgOrParamBufferSize(&file, 1));
+        ReadFileData(&file, mRangerDict3File, 0);
+        DC_FlushRange(mRangerDict3File, GetFileDataSize(&file));
+        LoadDataFileData(&pack, mRangerDict3File, GetFileDataSize(&file));
+        mDetailBgDesc = (BgDesc *) FindDataFileEntry(&pack, "menu_rangerdict3Desc");
+        mDetailBgDesc->mChars->mSize = 0;
     }
-    SetBgScreenEntryCount(&mUnk_9b10, 0x400);
-    SetBgScreenMap(&mUnk_9b10, &mUnk_82d4);
-    InitBg(&mUnk_9b10, 2, 0x4000, 0x20, 0x400);
-    if (func_ov014_020fc080_inline(&f) != 0) {
-        FS_CloseFile(&f);
+    SetBgScreenEntryCount(&mPageBg, 0x400);
+    SetBgScreenMap(&mPageBg, &mPageScreenMap);
+    InitBg(&mPageBg, 2, 0x4000, 0x20, 0x400);
+    if (IsBgOrParamFileOpen(&file) != 0) {
+        FS_CloseFile(&file);
     }
 }
 
-void ModeDictionary::func_ov014_020fc03c() {
-    SetupBg(&mUnk_9b10, mUnk_9b88, 2, 0, 0);
+void ModeDictionary::SetupListPage() {
+    SetupBg(&mPageBg, mListBgDesc, 2, 0, 0);
     if (gGameData->mUnk_0001 == 0) {
         reg_G2_BG2OFS = 212;
     } else {
@@ -404,604 +416,607 @@ void ModeDictionary::func_ov014_020fc03c() {
     }
 }
 
-void ModeDictionary::func_ov014_020fbfe0() {
-    SetupBg(&mUnk_9b10, mUnk_9b8c, 2, 0, 0);
+void ModeDictionary::SetupDetailPage() {
+    SetupBg(&mPageBg, mDetailBgDesc, 2, 0, 0);
     reg_G2_BG2OFS = 0;
-    func_ov014_020fb494(GetKindText(gMessageTextMgr, 18, mUnk_9c2c[mUnk_9c8c].mUnk_04));
+    PrintBody(GetKindText(gMessageTextMgr, 18, mParamTable[mEntryIndex].mBodyId));
 }
 
-void ModeDictionary::func_ov014_020fbf08(u32 a) {
-    DataFile u;
-    CompressibleFile f;
-    BgDesc *p;
-    ClearDataFile(&u);
-    InitFile(&f);
-    if (mUnk_9ae4 == 0) {
-        mUnk_9ae4 = func_020b20e8(0x4000);
+void ModeDictionary::LoadSubBgByIndex(u32 index) {
+    DataFile pack;
+    CompressibleFile file;
+    BgDesc *bgDesc;
+    ClearDataFile(&pack);
+    InitFile(&file);
+    if (mSubBgFile == NULL) {
+        mSubBgFile = func_020b20e8(0x4000);
     }
-    OpenCompressibleFile(&f, data_ov014_020fce8c[a]);
-    ReadFileData(&f, mUnk_9ae4, 0);
-    DC_FlushRange(mUnk_9ae4, GetFileDataSize(&f));
-    LoadDataFileData(&u, mUnk_9ae4, GetFileDataSize(&f));
-    p = (BgDesc *) GetDataFileEntry(&u, 0);
-    SetBgScreenEntryCount(&mUnk_9b60, 0x400);
-    SetBgScreenMap(&mUnk_9b60, &mUnk_92d4);
-    InitBg(&mUnk_9b60, 6, 0x4000, 0x20, 0x400);
-    SetupBg(&mUnk_9b60, p, 6, 0, 0);
-    if (func_ov014_020fbf08_inline(&f) != 0) {
-        FS_CloseFile(&f);
+    OpenCompressibleFile(&file, gDictionarySubBgNames[index]);
+    ReadFileData(&file, mSubBgFile, 0);
+    DC_FlushRange(mSubBgFile, GetFileDataSize(&file));
+    LoadDataFileData(&pack, mSubBgFile, GetFileDataSize(&file));
+    bgDesc = (BgDesc *) GetDataFileEntry(&pack, 0);
+    SetBgScreenEntryCount(&mSubBg, 0x400);
+    SetBgScreenMap(&mSubBg, &mSubBgScreenMap);
+    InitBg(&mSubBg, 6, 0x4000, 0x20, 0x400);
+    SetupBg(&mSubBg, bgDesc, 6, 0, 0);
+    if (IsSubBgFileOpen(&file) != 0) {
+        FS_CloseFile(&file);
     }
 }
 
-void ModeDictionary::func_ov014_020fbb28() {
-    const char *v1;
-    DataFile u;
-    CompressibleFile f;
+void ModeDictionary::LoadListObjs() {
+    const char *descName;
+    DataFile pack;
+    CompressibleFile file;
     s32 i;
-    s32 a;
-    s32 b;
-    CursorObjBase *p;
-    Obj *q;
-    ClearDataFile(&u);
-    InitFile(&f);
+    s32 buttonX;
+    s32 markX;
+    CursorObjBase *button;
+    Obj *mark;
+    ClearDataFile(&pack);
+    InitFile(&file);
     if (gGameData->mUnk_0001 == 0) {
-        a = 142;
-        b = 22;
+        buttonX = 142;
+        markX = 22;
     } else {
-        a = 115;
-        b = 22;
+        buttonX = 115;
+        markX = 22;
     }
-    if (mUnk_9b90 == 0) {
-        OpenCompressibleFile(&f, "mainmenu/icon_rangerdict1.dat");
-        mUnk_9b90 = func_020b20e8(func_ov014_020fb964_inline(&f, 1));
-        ReadFileData(&f, mUnk_9b90, 0);
-        DC_FlushRange(mUnk_9b90, GetFileDataSize(&f));
-        LoadDataFileData(&u, mUnk_9b90, GetFileDataSize(&f));
-        mUnk_9ba4 = FindDataFileEntry(&u, v1 = "standObjDesc");
+    if (mRowButtonFile == NULL) {
+        OpenCompressibleFile(&file, "mainmenu/icon_rangerdict1.dat");
+        mRowButtonFile = func_020b20e8(GetIconBufferSize(&file, 1));
+        ReadFileData(&file, mRowButtonFile, 0);
+        DC_FlushRange(mRowButtonFile, GetFileDataSize(&file));
+        LoadDataFileData(&pack, mRowButtonFile, GetFileDataSize(&file));
+        mRowButtonDesc = FindDataFileEntry(&pack, descName = "standObjDesc");
     }
-    if (mUnk_9bb8[0] == 0) {
-        p = &(new Unk0208e19c(0x800))->mUnk_00;
-        mUnk_9bb8[0] = p;
-        func_0208e074(mUnk_9bb8[0], (s32) mUnk_9ba4, 0, 0, 2, 1, 0);
-        func_0208e140(mUnk_9bb8[0], a, 49);
-        func_0208e160(mUnk_9bb8[0], 0);
-        func_0208e114(mUnk_9bb8[0], 3, 1);
-        func_0208fdb4(mUnk_9bb8[0], 1, -100, -16, 100, 16);
-        mUnk_9bb8[0]->mUnk_69 = 1;
+    if (mRowButtons[0] == NULL) {
+        button = &(new Unk0208e19c(0x800))->mUnk_00;
+        mRowButtons[0] = button;
+        func_0208e074(mRowButtons[0], (s32) mRowButtonDesc, 0, 0, 2, 1, 0);
+        func_0208e140(mRowButtons[0], buttonX, 49);
+        func_0208e160(mRowButtons[0], 0);
+        func_0208e114(mRowButtons[0], 3, 1);
+        func_0208fdb4(mRowButtons[0], 1, -100, -16, 100, 16);
+        mRowButtons[0]->mUnk_69 = 1;
     }
-    for (i = 1; i < 6; i++) {
-        if (mUnk_9bb8[i] == 0) {
-            p = &(new Unk0208e19c(*mUnk_9bb8[0]))->mUnk_00;
-            mUnk_9bb8[i] = p;
-            func_0208e140(mUnk_9bb8[i], a, i * 30 + 49);
-            func_0208e160(mUnk_9bb8[i], i);
-            func_0208e114(mUnk_9bb8[i], 3, 1);
-            func_0208fdb4(mUnk_9bb8[i], 1, -100, -16, 100, 16);
-            mUnk_9bb8[i]->mUnk_69 = 1;
+    for (i = 1; i < DICTIONARY_ROW_COUNT; i++) {
+        if (mRowButtons[i] == NULL) {
+            button = &(new Unk0208e19c(*mRowButtons[0]))->mUnk_00;
+            mRowButtons[i] = button;
+            func_0208e140(mRowButtons[i], buttonX, i * 30 + 49);
+            func_0208e160(mRowButtons[i], i);
+            func_0208e114(mRowButtons[i], 3, 1);
+            func_0208fdb4(mRowButtons[i], 1, -100, -16, 100, 16);
+            mRowButtons[i]->mUnk_69 = 1;
         }
     }
-    if (mUnk_9b94 == 0) {
-        OpenCompressibleFile(&f, "mainmenu/icon_rangerdict4.dat");
-        mUnk_9b94 = func_020b20e8(func_ov014_020fb964_inline(&f, 1));
-        ReadFileData(&f, mUnk_9b94, 0);
-        DC_FlushRange(mUnk_9b94, GetFileDataSize(&f));
-        LoadDataFileData(&u, mUnk_9b94, GetFileDataSize(&f));
-        mUnk_9ba8 = FindDataFileEntry(&u, v1);
+    if (mUnreadMarkFile == NULL) {
+        OpenCompressibleFile(&file, "mainmenu/icon_rangerdict4.dat");
+        mUnreadMarkFile = func_020b20e8(GetIconBufferSize(&file, 1));
+        ReadFileData(&file, mUnreadMarkFile, 0);
+        DC_FlushRange(mUnreadMarkFile, GetFileDataSize(&file));
+        LoadDataFileData(&pack, mUnreadMarkFile, GetFileDataSize(&file));
+        mUnreadMarkDesc = FindDataFileEntry(&pack, descName);
     }
-    if (mUnk_9bd0[0] == 0) {
-        mUnk_9bd0[0] = new Obj(0);
-        func_0202a088(mUnk_9bd0[0], (s32) mUnk_9ba8, 1, 1);
-        func_02029f10(mUnk_9bd0[0], b, 49);
-        func_0202a148(mUnk_9bd0[0], 0);
-        func_02029ee4(mUnk_9bd0[0], 2);
-        func_02029f5c(mUnk_9bd0[0], 1);
+    if (mUnreadMarks[0] == NULL) {
+        mUnreadMarks[0] = new Obj(0);
+        func_0202a088(mUnreadMarks[0], (s32) mUnreadMarkDesc, 1, 1);
+        func_02029f10(mUnreadMarks[0], markX, 49);
+        func_0202a148(mUnreadMarks[0], 0);
+        func_02029ee4(mUnreadMarks[0], 2);
+        func_02029f5c(mUnreadMarks[0], TRUE);
     }
-    for (i = 1; i < 6; i++) {
-        if (mUnk_9bd0[i] == 0) {
-            mUnk_9bd0[i] = new Obj(*mUnk_9bd0[0]);
-            func_02029f10(mUnk_9bd0[i], b, i * 30 + 49);
+    for (i = 1; i < DICTIONARY_ROW_COUNT; i++) {
+        if (mUnreadMarks[i] == NULL) {
+            mUnreadMarks[i] = new Obj(*mUnreadMarks[0]);
+            func_02029f10(mUnreadMarks[i], markX, i * 30 + 49);
         }
     }
-    if (mUnk_9b98 == 0) {
-        OpenCompressibleFile(&f, "mainmenu/icon_rangerdict2.dat");
-        mUnk_9b98 = func_020b20e8(func_ov014_020fb964_inline(&f, 1));
-        ReadFileData(&f, mUnk_9b98, 0);
-        DC_FlushRange(mUnk_9b98, GetFileDataSize(&f));
-        LoadDataFileData(&u, mUnk_9b98, GetFileDataSize(&f));
-        mUnk_9bac = FindDataFileEntry(&u, v1);
+    if (mBackButtonFile == NULL) {
+        OpenCompressibleFile(&file, "mainmenu/icon_rangerdict2.dat");
+        mBackButtonFile = func_020b20e8(GetIconBufferSize(&file, 1));
+        ReadFileData(&file, mBackButtonFile, 0);
+        DC_FlushRange(mBackButtonFile, GetFileDataSize(&file));
+        LoadDataFileData(&pack, mBackButtonFile, GetFileDataSize(&file));
+        mBackButtonDesc = FindDataFileEntry(&pack, descName);
     }
-    if (mUnk_9be8 == 0) {
-        p = &(new Unk0208e19c(0x800))->mUnk_00;
-        mUnk_9be8 = p;
-        func_0208e074(mUnk_9be8, (s32) mUnk_9bac, 0, 2, 2, 1, 1);
-        func_0208e140(mUnk_9be8, 215, 20);
-        func_0208e160(mUnk_9be8, 0);
-        func_0208e114(mUnk_9be8, 0, 1);
-        func_0208fdb4(mUnk_9be8, 1, -40, -10, 40, 10);
-        mUnk_9be8->mUnk_69 = 1;
+    if (mBackButton == NULL) {
+        button = &(new Unk0208e19c(0x800))->mUnk_00;
+        mBackButton = button;
+        func_0208e074(mBackButton, (s32) mBackButtonDesc, 0, 2, 2, 1, 1);
+        func_0208e140(mBackButton, 215, 20);
+        func_0208e160(mBackButton, 0);
+        func_0208e114(mBackButton, 0, 1);
+        func_0208fdb4(mBackButton, 1, -40, -10, 40, 10);
+        mBackButton->mUnk_69 = 1;
     }
-    func_ov014_020fb1d8();
-    mUnk_9bf4.func_v0();
-    if (func_ov014_020fb038_inline2(&f) != 0) {
-        FS_CloseFile(&f);
-    }
-}
-
-void ModeDictionary::func_ov014_020fb964() {
-    DataFile u;
-    CompressibleFile f;
-    ClearDataFile(&u);
-    InitFile(&f);
-    if (mUnk_9b9c == 0) {
-        OpenCompressibleFile(&f, "mainmenu/ziten_ICN_frame.dat");
-        mUnk_9b9c = func_020b20e8(func_ov014_020fb964_inline(&f, 1));
-        ReadFileData(&f, mUnk_9b9c, 0);
-        DC_FlushRange(mUnk_9b9c, GetFileDataSize(&f));
-        LoadDataFileData(&u, mUnk_9b9c, GetFileDataSize(&f));
-        mUnk_9bb0 = GetDataFileEntry(&u, 0);
-    }
-    if (mUnk_9bec == 0) {
-        mUnk_9bec = new Obj(32);
-        func_0202a088(mUnk_9bec, (s32) mUnk_9bb0, 1, 1);
-        func_02029f10(mUnk_9bec, 0x80, 0x60);
-        func_0202a148(mUnk_9bec, 0);
-        func_02029ee4(mUnk_9bec, 0);
-        func_02029f5c(mUnk_9bec, 1);
-    }
-    if (mUnk_9ba0 == 0) {
-        OpenCompressibleFile(&f, "mainmenu/ziten_ICN.dat");
-        mUnk_9ba0 = func_020b20e8(func_ov014_020fb964_inline(&f, 1));
-        ReadFileData(&f, mUnk_9ba0, 0);
-        DC_FlushRange(mUnk_9ba0, GetFileDataSize(&f));
-        LoadDataFileData(&u, mUnk_9ba0, GetFileDataSize(&f));
-        mUnk_9bb4 = FindDataFileEntry(&u, "type1ObjDesc");
-    }
-    if (mUnk_9bf0 == 0) {
-        mUnk_9bf0 = new Obj(96);
-        func_0202a088(mUnk_9bf0, (s32) mUnk_9bb4, 1, 1);
-        func_02029f10(mUnk_9bf0, 0x80, 0x60);
-        func_0202a148(mUnk_9bf0, 0);
-        func_02029ee4(mUnk_9bf0, 0);
-        func_02029f5c(mUnk_9bf0, 1);
-    }
-    if (func_ov014_020fb038_inline2(&f) != 0) {
-        FS_CloseFile(&f);
+    PrintBackLabel();
+    mScrollBar.func_v0();
+    if (IsFontOrIconFileOpen(&file) != 0) {
+        FS_CloseFile(&file);
     }
 }
 
-void ModeDictionary::func_ov014_020fb7fc() {
-    Unk020f4fd0 *g;
-    u32 *q;
-    SetTextBuffer(&mUnk_449c, 15, 3, &mUnk_9c);
-    g = func_ov014_020fb038_inline();
-    SetTextFont(&mUnk_449c, g->mUnk_00);
-    SetTextColors(&mUnk_449c, 1, 3, 2);
-    mUnk_449c.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
-    SetTextStart(&mUnk_449c, 2, 6);
-    SetTextSpacing(&mUnk_449c, 0, 3);
-    ClearTextBuffer(&mUnk_449c);
-    PrintTextCentered(&mUnk_449c, GetKindText(gMessageTextMgr, 18, 0xd80001));
-    DC_FlushRange(mUnk_449c.mPixels, mUnk_449c.mPixelsSize);
-    q = mUnk_449c.mPixels;
-    LoadBG1Char(q, GetBlockOffset(GetBgCharsBlock(&mUnk_9ae8)) + 0x4c0, mUnk_449c.mPixelsSize);
+void ModeDictionary::LoadZitenObjs() {
+    DataFile pack;
+    CompressibleFile file;
+    ClearDataFile(&pack);
+    InitFile(&file);
+    if (mZitenFrameFile == NULL) {
+        OpenCompressibleFile(&file, "mainmenu/ziten_ICN_frame.dat");
+        mZitenFrameFile = func_020b20e8(GetIconBufferSize(&file, 1));
+        ReadFileData(&file, mZitenFrameFile, 0);
+        DC_FlushRange(mZitenFrameFile, GetFileDataSize(&file));
+        LoadDataFileData(&pack, mZitenFrameFile, GetFileDataSize(&file));
+        mZitenFrameDesc = GetDataFileEntry(&pack, 0);
+    }
+    if (mZitenFrameObj == NULL) {
+        mZitenFrameObj = new Obj(32);
+        func_0202a088(mZitenFrameObj, (s32) mZitenFrameDesc, 1, 1);
+        func_02029f10(mZitenFrameObj, 0x80, 0x60);
+        func_0202a148(mZitenFrameObj, 0);
+        func_02029ee4(mZitenFrameObj, 0);
+        func_02029f5c(mZitenFrameObj, TRUE);
+    }
+    if (mZitenICNFile == NULL) {
+        OpenCompressibleFile(&file, "mainmenu/ziten_ICN.dat");
+        mZitenICNFile = func_020b20e8(GetIconBufferSize(&file, 1));
+        ReadFileData(&file, mZitenICNFile, 0);
+        DC_FlushRange(mZitenICNFile, GetFileDataSize(&file));
+        LoadDataFileData(&pack, mZitenICNFile, GetFileDataSize(&file));
+        mZitenICNDesc = FindDataFileEntry(&pack, "type1ObjDesc");
+    }
+    if (mZitenICNObj == NULL) {
+        mZitenICNObj = new Obj(96);
+        func_0202a088(mZitenICNObj, (s32) mZitenICNDesc, 1, 1);
+        func_02029f10(mZitenICNObj, 0x80, 0x60);
+        func_0202a148(mZitenICNObj, 0);
+        func_02029ee4(mZitenICNObj, 0);
+        func_02029f5c(mZitenICNObj, TRUE);
+    }
+    if (IsFontOrIconFileOpen(&file) != 0) {
+        FS_CloseFile(&file);
+    }
 }
 
-void ModeDictionary::func_ov014_020fb494(u16 *a) {
-    u16 *v1;
-    s32 v2;
-    s32 v3;
-    s32 n;
-    CompressibleFile f;
-    CompressibleFile f2;
-    Unk020fce18 *e;
-    Unk020fce18 *e2;
-    Unk020fce18 *h;
-    Unk020fce18 *h2;
-    s32 m;
-    s32 m2;
-    const char *s;
-    const char *s2;
-    Unk020f4fd0 *g;
-    Unk020f4fd0 *g2;
-    u32 n1;
-    u32 n2;
-    const char *u;
-    const char *u2;
-    FontData *r;
-    FontData *r2;
-    u32 *q;
-    u32 *q2;
-    v1 = (u16 *) func_020b20e8(40);
-    v3 = 0;
-    n = 0;
-    v2 = 0;
-    while (a[v3] != 0 && v2 < 9) {
-        v1[n++] = a[v3++];
-        if (n == 19 || a[v3] == 10 || a[v3] == 0) {
-            v1[n] = 0;
-            SetTextBuffer(&mUnk_449c, 25, 2, &mUnk_9c);
-            g = data_020f4fd0;
-            if (g->mUnk_00 == 0) {
-                e = data_ov014_020fce18;
-                for (m = 0; m < 1; m++) {
-                    h = &data_ov014_020fce18[m];
-                    if (h->mUnk_00 == 0) {
-                        e = h;
+void ModeDictionary::PrintTitle() {
+    Unk020f4fd0 *font;
+    u32 *pixels;
+    SetTextBuffer(&mTextPrinter, 15, 3, &mTextPixels);
+    font = LoadDictionaryFont();
+    SetTextFont(&mTextPrinter, font->mUnk_00);
+    SetTextColors(&mTextPrinter, 1, 3, 2);
+    mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
+    SetTextStart(&mTextPrinter, 2, 6);
+    SetTextSpacing(&mTextPrinter, 0, 3);
+    ClearTextBuffer(&mTextPrinter);
+    PrintTextCentered(&mTextPrinter, GetKindText(gMessageTextMgr, 18, 0xd80001));
+    DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
+    pixels = mTextPrinter.mPixels;
+    LoadBG1Char(pixels, GetBlockOffset(GetBgCharsBlock(&mRangerDict1Bg)) + 0x4c0, mTextPrinter.mPixelsSize);
+}
+
+void ModeDictionary::PrintBody(u16 *text) {
+    u16 *lineText;
+    s32 line;
+    s32 pos;
+    s32 length;
+    CompressibleFile file;
+    CompressibleFile file2;
+    Unk020fce18 *fontEntry;
+    Unk020fce18 *fontEntry2;
+    Unk020fce18 *candidate;
+    Unk020fce18 *candidate2;
+    s32 fontIndex;
+    s32 fontIndex2;
+    const char *tableName;
+    const char *tableName2;
+    Unk020f4fd0 *font;
+    Unk020f4fd0 *font2;
+    u32 size;
+    u32 size2;
+    const char *fontName;
+    const char *fontName2;
+    FontData *fontData;
+    FontData *fontData2;
+    u32 *pixels;
+    u32 *pixels2;
+    lineText = (u16 *) func_020b20e8(40);
+    pos = 0;
+    length = 0;
+    line = 0;
+    while (text[pos] != 0 && line < 9) {
+        lineText[length++] = text[pos++];
+        if (length == 19 || text[pos] == 10 || text[pos] == 0) {
+            lineText[length] = 0;
+            SetTextBuffer(&mTextPrinter, 25, 2, &mTextPixels);
+            font = data_020f4fd0;
+            if (font->mUnk_00 == NULL) {
+                fontEntry = gDictionaryFontTable;
+                for (fontIndex = 0; fontIndex < 1; fontIndex++) {
+                    candidate = &gDictionaryFontTable[fontIndex];
+                    if (candidate->mUnk_00 == 0) {
+                        fontEntry = candidate;
                         break;
                     }
                 }
-                r = new FontData;
-                if (r != 0) {
-                    u8 d = e->mUnk_0d;
-                    s = e->mUnk_08;
-                    u = e->mUnk_04;
-                    r->mCellWidth = e->mUnk_0c;
-                    r->mGlyphHeight = d;
-                    InitAndOpenFile(&f, u);
-                    n1 = GetFileDataSize(&f);
-                    r->mGlyphs = (u8 *) func_020b20e8(n1);
-                    ReadFileData(&f, r->mGlyphs, 0);
-                    DC_FlushRange(r->mGlyphs, n1);
-                    OpenCompressibleFile(&f, s);
-                    n1 = GetFileDataSize(&f);
-                    r->mWidths = (u8 *) func_020b20e8(n1);
-                    ReadFileData(&f, r->mWidths, 0);
-                    DC_FlushRange(r->mWidths, n1);
-                    if (((f.mStat & 0x10) != 0 ? 1 : 0) != 0) {
-                        FS_CloseFile(&f);
+                fontData = new FontData;
+                if (fontData != NULL) {
+                    u8 height = fontEntry->mUnk_0d;
+                    tableName = fontEntry->mUnk_08;
+                    fontName = fontEntry->mUnk_04;
+                    fontData->mCellWidth = fontEntry->mUnk_0c;
+                    fontData->mGlyphHeight = height;
+                    InitAndOpenFile(&file, fontName);
+                    size = GetFileDataSize(&file);
+                    fontData->mGlyphs = (u8 *) func_020b20e8(size);
+                    ReadFileData(&file, fontData->mGlyphs, 0);
+                    DC_FlushRange(fontData->mGlyphs, size);
+                    OpenCompressibleFile(&file, tableName);
+                    size = GetFileDataSize(&file);
+                    fontData->mWidths = (u8 *) func_020b20e8(size);
+                    ReadFileData(&file, fontData->mWidths, 0);
+                    DC_FlushRange(fontData->mWidths, size);
+                    if (((file.mStat & 0x10) != 0 ? TRUE : FALSE) != 0) {
+                        FS_CloseFile(&file);
                     }
                 }
-                g->mUnk_00 = r;
+                font->mUnk_00 = fontData;
             }
-            SetTextFont(&mUnk_449c, g->mUnk_00);
-            if ((v2 & 1) != 0) {
-                SetTextColors(&mUnk_449c, 1, 4, 3);
+            SetTextFont(&mTextPrinter, font->mUnk_00);
+            if ((line & 1) != 0) {
+                SetTextColors(&mTextPrinter, 1, 4, 3);
             } else {
-                SetTextColors(&mUnk_449c, 1, 4, 2);
+                SetTextColors(&mTextPrinter, 1, 4, 2);
             }
-            mUnk_449c.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
-            SetTextStart(&mUnk_449c, 0, 2);
-            SetTextSpacing(&mUnk_449c, 0, 3);
-            ClearTextBuffer(&mUnk_449c);
-            PrintText(&mUnk_449c, v1);
-            DC_FlushRange(mUnk_449c.mPixels, mUnk_449c.mPixelsSize);
-            q = mUnk_449c.mPixels;
-            LoadBG2Char(q, GetBlockOffset(GetBgCharsBlock(&mUnk_9b10)) + v2 * 0x640, mUnk_449c.mPixelsSize);
-            n = 0;
-            v2++;
-            if (a[v3] == 10) {
-                v3++;
+            mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
+            SetTextStart(&mTextPrinter, 0, 2);
+            SetTextSpacing(&mTextPrinter, 0, 3);
+            ClearTextBuffer(&mTextPrinter);
+            PrintText(&mTextPrinter, lineText);
+            DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
+            pixels = mTextPrinter.mPixels;
+            LoadBG2Char(pixels, GetBlockOffset(GetBgCharsBlock(&mPageBg)) + line * 0x640, mTextPrinter.mPixelsSize);
+            length = 0;
+            line++;
+            if (text[pos] == 10) {
+                pos++;
             }
         }
     }
-    v1[0] = 0;
-    for (; v2 < 9; v2++) {
-        SetTextBuffer(&mUnk_449c, 25, 2, &mUnk_9c);
-        g2 = data_020f4fd0;
-        if (g2->mUnk_00 == 0) {
-            e2 = data_ov014_020fce18;
-            for (m2 = 0; m2 < 1; m2++) {
-                h2 = &data_ov014_020fce18[m2];
-                if (h2->mUnk_00 == 0) {
-                    e2 = h2;
+    lineText[0] = 0;
+    for (; line < 9; line++) {
+        SetTextBuffer(&mTextPrinter, 25, 2, &mTextPixels);
+        font2 = data_020f4fd0;
+        if (font2->mUnk_00 == NULL) {
+            fontEntry2 = gDictionaryFontTable;
+            for (fontIndex2 = 0; fontIndex2 < 1; fontIndex2++) {
+                candidate2 = &gDictionaryFontTable[fontIndex2];
+                if (candidate2->mUnk_00 == 0) {
+                    fontEntry2 = candidate2;
                     break;
                 }
             }
-            r2 = new FontData;
-            if (r2 != 0) {
-                u8 d2 = e2->mUnk_0d;
-                s2 = e2->mUnk_08;
-                u2 = e2->mUnk_04;
-                r2->mCellWidth = e2->mUnk_0c;
-                r2->mGlyphHeight = d2;
-                InitAndOpenFile(&f2, u2);
-                n2 = GetFileDataSize(&f2);
-                r2->mGlyphs = (u8 *) func_020b20e8(n2);
-                ReadFileData(&f2, r2->mGlyphs, 0);
-                DC_FlushRange(r2->mGlyphs, n2);
-                OpenCompressibleFile(&f2, s2);
-                n2 = GetFileDataSize(&f2);
-                r2->mWidths = (u8 *) func_020b20e8(n2);
-                ReadFileData(&f2, r2->mWidths, 0);
-                DC_FlushRange(r2->mWidths, n2);
-                if (((f2.mStat & 0x10) != 0 ? 1 : 0) != 0) {
-                    FS_CloseFile(&f2);
+            fontData2 = new FontData;
+            if (fontData2 != NULL) {
+                u8 height2 = fontEntry2->mUnk_0d;
+                tableName2 = fontEntry2->mUnk_08;
+                fontName2 = fontEntry2->mUnk_04;
+                fontData2->mCellWidth = fontEntry2->mUnk_0c;
+                fontData2->mGlyphHeight = height2;
+                InitAndOpenFile(&file2, fontName2);
+                size2 = GetFileDataSize(&file2);
+                fontData2->mGlyphs = (u8 *) func_020b20e8(size2);
+                ReadFileData(&file2, fontData2->mGlyphs, 0);
+                DC_FlushRange(fontData2->mGlyphs, size2);
+                OpenCompressibleFile(&file2, tableName2);
+                size2 = GetFileDataSize(&file2);
+                fontData2->mWidths = (u8 *) func_020b20e8(size2);
+                ReadFileData(&file2, fontData2->mWidths, 0);
+                DC_FlushRange(fontData2->mWidths, size2);
+                if (((file2.mStat & 0x10) != 0 ? TRUE : FALSE) != 0) {
+                    FS_CloseFile(&file2);
                 }
             }
-            g2->mUnk_00 = r2;
+            font2->mUnk_00 = fontData2;
         }
-        SetTextFont(&mUnk_449c, g2->mUnk_00);
-        if ((v2 & 1) != 0) {
-            SetTextColors(&mUnk_449c, 1, 4, 3);
+        SetTextFont(&mTextPrinter, font2->mUnk_00);
+        if ((line & 1) != 0) {
+            SetTextColors(&mTextPrinter, 1, 4, 3);
         } else {
-            SetTextColors(&mUnk_449c, 1, 4, 2);
+            SetTextColors(&mTextPrinter, 1, 4, 2);
         }
-        mUnk_449c.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
-        SetTextStart(&mUnk_449c, 0, 2);
-        SetTextSpacing(&mUnk_449c, 0, 3);
-        ClearTextBuffer(&mUnk_449c);
-        PrintText(&mUnk_449c, v1);
-        DC_FlushRange(mUnk_449c.mPixels, mUnk_449c.mPixelsSize);
-        q2 = mUnk_449c.mPixels;
-        LoadBG2Char(q2, GetBlockOffset(GetBgCharsBlock(&mUnk_9b10)) + v2 * 0x640, mUnk_449c.mPixelsSize);
+        mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
+        SetTextStart(&mTextPrinter, 0, 2);
+        SetTextSpacing(&mTextPrinter, 0, 3);
+        ClearTextBuffer(&mTextPrinter);
+        PrintText(&mTextPrinter, lineText);
+        DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
+        pixels2 = mTextPrinter.mPixels;
+        LoadBG2Char(pixels2, GetBlockOffset(GetBgCharsBlock(&mPageBg)) + line * 0x640, mTextPrinter.mPixelsSize);
     }
-    func_020b20b0(v1);
+    func_020b20b0(lineText);
 }
 
-void ModeDictionary::func_ov014_020fb344(u16 *a) {
-    Unk020f4fd0 *g;
-    u32 *q;
-    SetTextBuffer(&mUnk_449c, 23, 4, &mUnk_9c);
-    g = func_ov014_020fb038_inline();
-    SetTextFont(&mUnk_449c, g->mUnk_00);
-    SetTextColors(&mUnk_449c, 1, 2, 0);
-    mUnk_449c.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
-    SetTextStart(&mUnk_449c, 2, 3);
-    SetTextSpacing(&mUnk_449c, 0, 3);
-    ClearTextBuffer(&mUnk_449c);
-    PrintText(&mUnk_449c, a);
-    DC_FlushRange(mUnk_449c.mPixels, mUnk_449c.mPixelsSize);
-    q = mUnk_449c.mPixels;
-    LoadBG1CharSub(q, GetBlockOffset(GetBgCharsBlock(&mUnk_9b38)) + 0x40, mUnk_449c.mPixelsSize);
+void ModeDictionary::PrintSubScreenHeading(u16 *text) {
+    Unk020f4fd0 *font;
+    u32 *pixels;
+    SetTextBuffer(&mTextPrinter, 23, 4, &mTextPixels);
+    font = LoadDictionaryFont();
+    SetTextFont(&mTextPrinter, font->mUnk_00);
+    SetTextColors(&mTextPrinter, 1, 2, 0);
+    mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
+    SetTextStart(&mTextPrinter, 2, 3);
+    SetTextSpacing(&mTextPrinter, 0, 3);
+    ClearTextBuffer(&mTextPrinter);
+    PrintText(&mTextPrinter, text);
+    DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
+    pixels = mTextPrinter.mPixels;
+    LoadBG1CharSub(pixels, GetBlockOffset(GetBgCharsBlock(&mSubTextBg)) + 0x40, mTextPrinter.mPixelsSize);
 }
 
-void ModeDictionary::func_ov014_020fb1d8() {
-    Unk020f4fd0 *g;
-    SetTextBuffer(&mUnk_449c, 4, 2, &mUnk_211c);
-    g = func_ov014_020fb038_inline();
-    SetTextFont(&mUnk_449c, g->mUnk_00);
-    SetTextColors(&mUnk_449c, 2, 3, 0);
-    mUnk_449c.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
-    SetTextStart(&mUnk_449c, 0, 2);
-    ClearTextBuffer(&mUnk_449c);
-    PrintText(&mUnk_449c, GetKindText(gMessageTextMgr, 18, 0xd80002));
-    DC_FlushRange(mUnk_449c.mPixels, mUnk_449c.mPixelsSize);
-    QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) mUnk_449c.mPixels,
-                      mUnk_9be8->mUnk_20->mBlock->mStart + 0x400, mUnk_449c.mPixelsSize);
+void ModeDictionary::PrintBackLabel() {
+    Unk020f4fd0 *font;
+    SetTextBuffer(&mTextPrinter, 4, 2, &mBackLabelPixels);
+    font = LoadDictionaryFont();
+    SetTextFont(&mTextPrinter, font->mUnk_00);
+    SetTextColors(&mTextPrinter, 2, 3, 0);
+    mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
+    SetTextStart(&mTextPrinter, 0, 2);
+    ClearTextBuffer(&mTextPrinter);
+    PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 18, 0xd80002));
+    DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
+    QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) mTextPrinter.mPixels,
+                      mBackButton->mUnk_20->mBlock->mStart + 0x400, mTextPrinter.mPixelsSize);
 }
 
-void ModeDictionary::func_ov014_020fb038(s32 a, u16 *b) {
-    Unk020f4fd0 *g;
-    s32 x;
-    s32 t;
-    SetTextBuffer(&mUnk_449c, 23, 2, &mUnk_221c[a * 0x170]);
-    g = func_ov014_020fb038_inline();
-    SetTextFont(&mUnk_449c, g->mUnk_00);
-    if ((a & 1) != 0) {
-        SetTextColors(&mUnk_449c, 1, 4, 3);
+void ModeDictionary::PrintRowName(s32 row, u16 *name) {
+    Unk020f4fd0 *font;
+    s32 dest;
+    s32 offset;
+    SetTextBuffer(&mTextPrinter, 23, 2, &mRowTextPixels[row * 0x170]);
+    font = LoadDictionaryFont();
+    SetTextFont(&mTextPrinter, font->mUnk_00);
+    if ((row & 1) != 0) {
+        SetTextColors(&mTextPrinter, 1, 4, 3);
     } else {
-        SetTextColors(&mUnk_449c, 1, 4, 2);
+        SetTextColors(&mTextPrinter, 1, 4, 2);
     }
-    mUnk_449c.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
-    SetTextStart(&mUnk_449c, 0, 2);
-    ClearTextBuffer(&mUnk_449c);
-    PrintText(&mUnk_449c, b);
-    DC_FlushRange(mUnk_449c.mPixels, mUnk_449c.mPixelsSize);
-    if (a != 0) {
-        t = (a * 46 + 88) * 32;
-        x = t + mUnk_9bb8[0]->mUnk_20->mBlock->mStart;
+    mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
+    SetTextStart(&mTextPrinter, 0, 2);
+    ClearTextBuffer(&mTextPrinter);
+    PrintText(&mTextPrinter, name);
+    DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
+    if (row != 0) {
+        offset = (row * 46 + 88) * 32;
+        dest = offset + mRowButtons[0]->mUnk_20->mBlock->mStart;
     } else {
-        x = mUnk_9bb8[0]->mUnk_20->mBlock->mStart + 0x580;
+        dest = mRowButtons[0]->mUnk_20->mBlock->mStart + 0x580;
     }
-    QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) mUnk_449c.mPixels, x, mUnk_449c.mPixelsSize);
+    QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) mTextPrinter.mPixels, dest, mTextPrinter.mPixelsSize);
 }
 
-s32 ModeDictionary::func_ov014_020fafd8(s32 a, s32 b) {
+s32 ModeDictionary::GetTappedRow(s32 touchX, s32 touchY) {
     s32 i;
-    s32 r;
-    r = -1;
+    s32 row;
+    row = -1;
     for (i = 0; i < 5; i++) {
         if ((func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) != 0) {
-            if (func_0208fd3c(mUnk_9bb8[(mUnk_9c90 + i) % 6], a, b) != 0) {
-                r = i;
+            if (func_0208fd3c(mRowButtons[(mScroll + i) % DICTIONARY_ROW_COUNT], touchX, touchY) != 0) {
+                row = i;
             }
         }
     }
-    return r;
+    return row;
 }
 
-s32 ModeDictionary::func_ov014_020faf70(s32 a, s32 b) {
+BOOL ModeDictionary::IsBackPressed(s32 touchX, s32 touchY) {
     if ((func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) != 0) {
-        if (func_0208fd3c(mUnk_9be8, a, b) != 0) {
-            return 1;
+        if (func_0208fd3c(mBackButton, touchX, touchY) != 0) {
+            return TRUE;
         }
     } else if ((func_02001af4(&data_020f1878->mUnk_1c) & 2) != 0 || (func_02001af4(&data_020f1878->mUnk_1c) & 8) != 0) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-FactoryBase *ModeDictionary::func_ov014_020fa744(s32 a, s32 b) {
+FactoryBase *ModeDictionary::UpdateList(s32 touchX, s32 touchY) {
     s32 i;
-    s32 m;
-    s32 n;
-    s32 t;
-    u8 v5;
-    u8 v6;
-    switch (mUnk_9c8a) {
-        case 0:
-            m = mUnk_9c90 % 6;
-            for (i = 0; i < 6; i++) {
-                n = (m + i) % 6;
-                func_ov014_020fb038(n, GetKindText(gMessageTextMgr, 18, mUnk_9c2c[mUnk_9c30[mUnk_9c90 + i]].mUnk_02));
-                func_0208e020(mUnk_9bb8[n], 0);
-                func_0208e140(mUnk_9bb8[n], func_02029ef4(mUnk_9bb8[0]), i * 30 + 49);
-                func_02029f5c(mUnk_9bd0[n], func_02019100(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0],
-                                                          mUnk_9c30[mUnk_9c90 + i]) == 0
-                                                ? 1
-                                                : 0);
+    s32 rowButton;
+    s32 button;
+    s32 coord;
+    u8 newScroll;
+    u8 oldScroll;
+    switch (mStep) {
+        case DICTIONARY_STEP_SETUP:
+            rowButton = mScroll % DICTIONARY_ROW_COUNT;
+            for (i = 0; i < DICTIONARY_ROW_COUNT; i++) {
+                button = (rowButton + i) % DICTIONARY_ROW_COUNT;
+                PrintRowName(button, GetKindText(gMessageTextMgr, 18, mParamTable[mEntryIds[mScroll + i]].mNameId));
+                func_0208e020(mRowButtons[button], FALSE);
+                func_0208e140(mRowButtons[button], func_02029ef4(mRowButtons[0]), i * 30 + 49);
+                func_02029f5c(mUnreadMarks[button], func_02019100(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0],
+                                                                  mEntryIds[mScroll + i]) == 0
+                                                        ? TRUE
+                                                        : FALSE);
             }
-            if (mUnk_9c80 > 6) {
-                func_0208dc04(&mUnk_9bf4, mUnk_9c80 - 6, mUnk_9c90);
+            if (mEntryCount > DICTIONARY_ROW_COUNT) {
+                func_0208dc04(&mScrollBar, mEntryCount - DICTIONARY_ROW_COUNT, mScroll);
             } else {
-                func_0208dc04(&mUnk_9bf4, 0, 0);
+                func_0208dc04(&mScrollBar, 0, 0);
             }
-            func_ov014_020fb344(GetKindText(gMessageTextMgr, 18, mUnk_9c2c->mUnk_06));
-            func_ov014_020fc03c();
-            func_ov014_020fbf08(mUnk_9c2c->mUnk_01);
+            PrintSubScreenHeading(GetKindText(gMessageTextMgr, 18, mParamTable->mCaptionId));
+            SetupListPage();
+            LoadSubBgByIndex(mParamTable->mSubBgIndex);
             reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1600;
             func_020202dc(this, 10);
             func_02020294(this, 10);
-            mUnk_9c8a = 1;
+            mStep = DICTIONARY_STEP_FADE_IN;
             break;
-        case 1:
+        case DICTIONARY_STEP_FADE_IN:
             if (func_02020278(this) != 0) {
                 if (func_0202025c(this) != 0) {
-                    mUnk_9c8a = 2;
+                    mStep = DICTIONARY_STEP_INPUT;
                 }
             }
             break;
-        case 2:
-            func_0208dc20(&mUnk_9bf4, a, b);
-            if (mUnk_9c91 == 1) {
-                for (i = 0; i < 6; i++) {
-                    if (mUnk_9bb8[i]->mUnk_7c != 0) {
+        case DICTIONARY_STEP_INPUT:
+            func_0208dc20(&mScrollBar, touchX, touchY);
+            if (mScrolling == TRUE) {
+                for (i = 0; i < DICTIONARY_ROW_COUNT; i++) {
+                    if (mRowButtons[i]->mUnk_7c != 0) {
                         break;
                     }
-                    if (mUnk_9bb8[i]->mUnk_7b != 0) {
+                    if (mRowButtons[i]->mUnk_7b != 0) {
                         break;
                     }
                 }
-                if (i == 6) {
-                    mUnk_9c91 = 0;
+                if (i == DICTIONARY_ROW_COUNT) {
+                    mScrolling = FALSE;
                 }
             }
-            if (mUnk_9c91 == 0) {
-                v5 = mUnk_9bf4.mUnk_15;
-                v6 = mUnk_9c90;
-                if (v5 != v6) {
-                    n = (v6 + 5) % 6;
-                    if (v6 < v5) {
-                        if (v5 - v6 > 1) {
-                            mUnk_9c90 = v5 - 1;
-                            for (i = 0; i < 6; i++) {
-                                m = (mUnk_9c90 + i) % 6;
-                                func_ov014_020fb038(
-                                    m, GetKindText(gMessageTextMgr, 18, mUnk_9c2c[mUnk_9c30[mUnk_9c90 + i]].mUnk_02));
-                                func_0208e020(mUnk_9bb8[m], 0);
-                                func_0208e140(mUnk_9bb8[m], func_02029ef4(mUnk_9bb8[0]), i * 30 + 49);
-                                func_0208e468(mUnk_9bb8[m], func_02029ef4(mUnk_9bb8[i]), (i - 1) * 30 + 49, 0, 10);
-                                func_02029f5c(mUnk_9bd0[m],
+            if (mScrolling == FALSE) {
+                newScroll = mScrollBar.mUnk_15;
+                oldScroll = mScroll;
+                if (newScroll != oldScroll) {
+                    button = (oldScroll + 5) % DICTIONARY_ROW_COUNT;
+                    if (oldScroll < newScroll) {
+                        if (newScroll - oldScroll > 1) {
+                            mScroll = newScroll - 1;
+                            for (i = 0; i < DICTIONARY_ROW_COUNT; i++) {
+                                rowButton = (mScroll + i) % DICTIONARY_ROW_COUNT;
+                                PrintRowName(rowButton, GetKindText(gMessageTextMgr, 18,
+                                                                    mParamTable[mEntryIds[mScroll + i]].mNameId));
+                                func_0208e020(mRowButtons[rowButton], FALSE);
+                                func_0208e140(mRowButtons[rowButton], func_02029ef4(mRowButtons[0]), i * 30 + 49);
+                                func_0208e468(mRowButtons[rowButton], func_02029ef4(mRowButtons[i]), (i - 1) * 30 + 49,
+                                              0, 10);
+                                func_02029f5c(mUnreadMarks[rowButton],
                                               func_02019100(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0],
-                                                            mUnk_9c30[mUnk_9c90 + i]) == 0
-                                                  ? 1
-                                                  : 0);
+                                                            mEntryIds[mScroll + i]) == 0
+                                                  ? TRUE
+                                                  : FALSE);
                             }
                         } else {
-                            func_ov014_020fb038(n,
-                                                GetKindText(gMessageTextMgr, 18, mUnk_9c2c[mUnk_9c30[v6 + 5]].mUnk_02));
-                            func_02029f5c(mUnk_9bd0[n],
+                            PrintRowName(button, GetKindText(gMessageTextMgr, 18,
+                                                             mParamTable[mEntryIds[oldScroll + 5]].mNameId));
+                            func_02029f5c(mUnreadMarks[button],
                                           func_02019100(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0],
-                                                        mUnk_9c30[mUnk_9c90 + 5]) == 0);
-                            t = func_02029ef4(mUnk_9bb8[0]);
-                            func_0208e140(mUnk_9bb8[n], (s16) t, 199);
-                            for (i = 0; i < 6; i++) {
-                                m = (mUnk_9c90 + i) % 6;
-                                t = func_02029ef4(mUnk_9bb8[i]);
-                                func_0208e468(mUnk_9bb8[m], t, (i - 1) * 30 + 49, 0, 10);
-                                func_0208e020(mUnk_9bb8[m], 0);
-                                if (n != m) {
-                                    func_02029f5c(mUnk_9bd0[m],
+                                                        mEntryIds[mScroll + 5]) == 0);
+                            coord = func_02029ef4(mRowButtons[0]);
+                            func_0208e140(mRowButtons[button], (s16) coord, 199);
+                            for (i = 0; i < DICTIONARY_ROW_COUNT; i++) {
+                                rowButton = (mScroll + i) % DICTIONARY_ROW_COUNT;
+                                coord = func_02029ef4(mRowButtons[i]);
+                                func_0208e468(mRowButtons[rowButton], coord, (i - 1) * 30 + 49, 0, 10);
+                                func_0208e020(mRowButtons[rowButton], FALSE);
+                                if (button != rowButton) {
+                                    func_02029f5c(mUnreadMarks[rowButton],
                                                   func_02019100(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0],
-                                                                mUnk_9c30[mUnk_9c90 + i]) == 0
-                                                      ? 1
-                                                      : 0);
+                                                                mEntryIds[mScroll + i]) == 0
+                                                      ? TRUE
+                                                      : FALSE);
                                 }
                             }
                         }
-                        mUnk_9c90++;
+                        mScroll++;
                     } else {
-                        if (v6 - v5 > 1) {
-                            mUnk_9c90 = v5;
-                            for (i = 0; i < 6; i++) {
-                                m = (mUnk_9c90 + i) % 6;
-                                func_ov014_020fb038(
-                                    m, GetKindText(gMessageTextMgr, 18, mUnk_9c2c[mUnk_9c30[mUnk_9c90 + i]].mUnk_02));
-                                func_0208e020(mUnk_9bb8[m], 0);
-                                func_0208e140(mUnk_9bb8[m], func_02029ef4(mUnk_9bb8[0]), (i - 1) * 30 + 49);
-                                func_0208e468(mUnk_9bb8[m], func_02029ef4(mUnk_9bb8[i]), i * 30 + 49, 0, 10);
-                                func_02029f5c(mUnk_9bd0[m],
+                        if (oldScroll - newScroll > 1) {
+                            mScroll = newScroll;
+                            for (i = 0; i < DICTIONARY_ROW_COUNT; i++) {
+                                rowButton = (mScroll + i) % DICTIONARY_ROW_COUNT;
+                                PrintRowName(rowButton, GetKindText(gMessageTextMgr, 18,
+                                                                    mParamTable[mEntryIds[mScroll + i]].mNameId));
+                                func_0208e020(mRowButtons[rowButton], FALSE);
+                                func_0208e140(mRowButtons[rowButton], func_02029ef4(mRowButtons[0]), (i - 1) * 30 + 49);
+                                func_0208e468(mRowButtons[rowButton], func_02029ef4(mRowButtons[i]), i * 30 + 49, 0,
+                                              10);
+                                func_02029f5c(mUnreadMarks[rowButton],
                                               func_02019100(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0],
-                                                            mUnk_9c30[mUnk_9c90 + i]) == 0
-                                                  ? 1
-                                                  : 0);
+                                                            mEntryIds[mScroll + i]) == 0
+                                                  ? TRUE
+                                                  : FALSE);
                             }
                         } else {
-                            func_ov014_020fb038(n,
-                                                GetKindText(gMessageTextMgr, 18, mUnk_9c2c[mUnk_9c30[v6 - 1]].mUnk_02));
-                            t = func_02029ef4(mUnk_9bb8[0]);
-                            func_0208e140(mUnk_9bb8[n], (s16) t, 19);
-                            func_02029f5c(mUnk_9bd0[n],
+                            PrintRowName(button, GetKindText(gMessageTextMgr, 18,
+                                                             mParamTable[mEntryIds[oldScroll - 1]].mNameId));
+                            coord = func_02029ef4(mRowButtons[0]);
+                            func_0208e140(mRowButtons[button], (s16) coord, 19);
+                            func_02029f5c(mUnreadMarks[button],
                                           func_02019100(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0],
-                                                        mUnk_9c30[mUnk_9c90 - 1]) == 0
-                                              ? 1
-                                              : 0);
-                            for (i = 0; i < 6; i++) {
-                                m = (mUnk_9c90 + i) % 6;
-                                t = func_02029ef4(mUnk_9bb8[i]);
-                                func_0208e468(mUnk_9bb8[m], t, ((i + 1) % 6) * 30 + 49, 0, 10);
-                                func_0208e020(mUnk_9bb8[m], 0);
-                                if (n != m) {
-                                    func_02029f5c(mUnk_9bd0[m],
+                                                        mEntryIds[mScroll - 1]) == 0
+                                              ? TRUE
+                                              : FALSE);
+                            for (i = 0; i < DICTIONARY_ROW_COUNT; i++) {
+                                rowButton = (mScroll + i) % DICTIONARY_ROW_COUNT;
+                                coord = func_02029ef4(mRowButtons[i]);
+                                func_0208e468(mRowButtons[rowButton], coord, ((i + 1) % DICTIONARY_ROW_COUNT) * 30 + 49,
+                                              0, 10);
+                                func_0208e020(mRowButtons[rowButton], FALSE);
+                                if (button != rowButton) {
+                                    func_02029f5c(mUnreadMarks[rowButton],
                                                   func_02019100(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0],
-                                                                mUnk_9c30[mUnk_9c90 + i]) == 0
-                                                      ? 1
-                                                      : 0);
+                                                                mEntryIds[mScroll + i]) == 0
+                                                      ? TRUE
+                                                      : FALSE);
                                 }
                             }
-                            mUnk_9c90--;
+                            mScroll--;
                         }
                     }
-                    mUnk_9c91 = 1;
-                    if (mUnk_9bf4.mUnk_18 != 0) {
-                        mUnk_8c.func_v2(37);
+                    mScrolling = TRUE;
+                    if (mScrollBar.mUnk_18 != 0) {
+                        mSoundPlayer.func_v2(37);
                     }
                 } else {
-                    mUnk_9c84 = func_ov014_020fafd8(a, b);
+                    mTappedRow = GetTappedRow(touchX, touchY);
                 }
             }
-            if (mUnk_9c84 != -1) {
-                func_0208df44(mUnk_9bb8[(mUnk_9c90 + mUnk_9c84) % 6], 0, 0, 1, 0, 0);
-                mUnk_9c8c = mUnk_9c30[mUnk_9c90 + mUnk_9c84];
-                func_02019124(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0], mUnk_9c8c);
-                mUnk_8c.func_v2(29);
-                mUnk_9c8a = 3;
+            if (mTappedRow != -1) {
+                func_0208df44(mRowButtons[(mScroll + mTappedRow) % DICTIONARY_ROW_COUNT], 0, 0, 1, 0, 0);
+                mEntryIndex = mEntryIds[mScroll + mTappedRow];
+                func_02019124(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0], mEntryIndex);
+                mSoundPlayer.func_v2(29);
+                mStep = DICTIONARY_STEP_PICKED;
             } else {
-                if (func_ov014_020faf70(a, b) != 0) {
-                    func_0208df44(mUnk_9be8, 0, 2, 1, 0, 0);
-                    mUnk_8c.func_v2(32);
-                    mUnk_9c8a = 5;
+                if (IsBackPressed(touchX, touchY) != 0) {
+                    func_0208df44(mBackButton, 0, 2, 1, 0, 0);
+                    mSoundPlayer.func_v2(32);
+                    mStep = DICTIONARY_STEP_LEAVE;
                 }
             }
             break;
-        case 3:
-            if (mUnk_9bb8[(mUnk_9c90 + mUnk_9c84) % 6]->mUnk_64 == 0) {
+        case DICTIONARY_STEP_PICKED:
+            if (mRowButtons[(mScroll + mTappedRow) % DICTIONARY_ROW_COUNT]->mUnk_64 == 0) {
                 StartMainScreenFadeToWhite(this, 10);
                 StartSubScreenFadeToWhite(this, 10);
-                mUnk_9c8a = 4;
+                mStep = DICTIONARY_STEP_TO_DETAIL;
             }
             break;
-        case 4:
+        case DICTIONARY_STEP_TO_DETAIL:
             if (func_02020278(this) != 0) {
                 if (func_0202025c(this) != 0) {
-                    for (i = 0; i < 6; i++) {
-                        func_0208e020(mUnk_9bb8[i], 1);
-                        func_02029f5c(mUnk_9bd0[i], 1);
+                    for (i = 0; i < DICTIONARY_ROW_COUNT; i++) {
+                        func_0208e020(mRowButtons[i], TRUE);
+                        func_02029f5c(mUnreadMarks[i], TRUE);
                     }
-                    mUnk_9bf4.func_v1(1);
-                    func_ov014_020fa3a0(mUnk_9c2c[mUnk_9c8c].mUnk_00);
+                    mScrollBar.func_v1(TRUE);
+                    SetState(mParamTable[mEntryIndex].mDetailState);
                 }
             }
             break;
-        case 5:
-            if (mUnk_9be8->mUnk_64 == 0) {
+        case DICTIONARY_STEP_LEAVE:
+            if (mBackButton->mUnk_64 == 0) {
                 StartMainScreenFadeToWhite(this, 10);
                 StartSubScreenFadeToWhite(this, 10);
                 func_v85(30);
-                mUnk_9c8a = 6;
+                mStep = DICTIONARY_STEP_WAIT_LEAVE;
             }
             break;
-        case 6:
+        case DICTIONARY_STEP_WAIT_LEAVE:
             if (func_02020278(this) != 0) {
                 if (func_0202025c(this) != 0) {
                     return data_020f18f8;
@@ -1009,151 +1024,151 @@ FactoryBase *ModeDictionary::func_ov014_020fa744(s32 a, s32 b) {
             }
             break;
     }
-    for (i = 0; i < 6; i++) {
-        t = func_02029eec(mUnk_9bb8[i]);
-        func_02029f10(mUnk_9bd0[i], func_02029ef4(mUnk_9bd0[i]), t);
+    for (i = 0; i < DICTIONARY_ROW_COUNT; i++) {
+        coord = func_02029eec(mRowButtons[i]);
+        func_02029f10(mUnreadMarks[i], func_02029ef4(mUnreadMarks[i]), coord);
     }
-    return 0;
+    return NULL;
 }
 
-FactoryBase *ModeDictionary::func_ov014_020fa628() {
-    s32 p;
-    s32 q;
-    switch (mUnk_9c8a) {
-        case 0:
-            func_ov014_020fb344(GetKindText(gMessageTextMgr, 18, mUnk_9c2c[mUnk_9c8c].mUnk_06));
-            func_ov014_020fbfe0();
-            func_ov014_020fbf08(mUnk_9c2c[mUnk_9c8c].mUnk_01);
+FactoryBase *ModeDictionary::UpdateDetailState1() {
+    s32 touchX;
+    s32 touchY;
+    switch (mStep) {
+        case DICTIONARY_STEP_SETUP:
+            PrintSubScreenHeading(GetKindText(gMessageTextMgr, 18, mParamTable[mEntryIndex].mCaptionId));
+            SetupDetailPage();
+            LoadSubBgByIndex(mParamTable[mEntryIndex].mSubBgIndex);
             func_020202dc(this, 10);
             func_02020294(this, 10);
-            mUnk_9c8a = 1;
+            mStep = DICTIONARY_STEP_FADE_IN;
             break;
-        case 1:
+        case DICTIONARY_STEP_FADE_IN:
             if (func_02020278(this) != 0) {
                 if (func_0202025c(this) != 0) {
-                    mUnk_9c8a = 2;
+                    mStep = DICTIONARY_STEP_INPUT;
                 }
             }
             break;
-        case 2:
-            if (func_ov014_020faf70(p, q) != 0) {
-                func_0208df44(mUnk_9be8, 0, 2, 1, 0, 0);
-                mUnk_8c.func_v2(37);
-                mUnk_9c8a = 5;
+        case DICTIONARY_STEP_INPUT:
+            if (IsBackPressed(touchX, touchY) != 0) {
+                func_0208df44(mBackButton, 0, 2, 1, 0, 0);
+                mSoundPlayer.func_v2(37);
+                mStep = DICTIONARY_STEP_LEAVE;
             }
             break;
-        case 5:
-            if (mUnk_9be8->mUnk_64 == 0) {
+        case DICTIONARY_STEP_LEAVE:
+            if (mBackButton->mUnk_64 == 0) {
                 StartMainScreenFadeToWhite(this, 10);
                 StartSubScreenFadeToWhite(this, 10);
-                mUnk_9c8a = 6;
+                mStep = DICTIONARY_STEP_WAIT_LEAVE;
             }
             break;
-        case 6:
+        case DICTIONARY_STEP_WAIT_LEAVE:
             if (func_02020278(this) != 0) {
                 if (func_0202025c(this) != 0) {
-                    func_ov014_020fa3a0(0);
+                    SetState(DICTIONARY_STATE_LIST);
                 }
             }
             break;
     }
-    return 0;
+    return NULL;
 }
 
-FactoryBase *ModeDictionary::func_ov014_020fa50c() {
-    s32 p;
-    s32 q;
-    switch (mUnk_9c8a) {
-        case 0:
-            func_ov014_020fb344(GetKindText(gMessageTextMgr, 18, mUnk_9c2c[mUnk_9c8c].mUnk_06));
-            func_ov014_020fbfe0();
-            func_ov014_020fbf08(mUnk_9c2c[mUnk_9c8c].mUnk_01);
+FactoryBase *ModeDictionary::UpdateDetailState2() {
+    s32 touchX;
+    s32 touchY;
+    switch (mStep) {
+        case DICTIONARY_STEP_SETUP:
+            PrintSubScreenHeading(GetKindText(gMessageTextMgr, 18, mParamTable[mEntryIndex].mCaptionId));
+            SetupDetailPage();
+            LoadSubBgByIndex(mParamTable[mEntryIndex].mSubBgIndex);
             func_020202dc(this, 10);
             func_02020294(this, 10);
-            mUnk_9c8a = 1;
+            mStep = DICTIONARY_STEP_FADE_IN;
             break;
-        case 1:
+        case DICTIONARY_STEP_FADE_IN:
             if (func_02020278(this) != 0) {
                 if (func_0202025c(this) != 0) {
-                    mUnk_9c8a = 2;
+                    mStep = DICTIONARY_STEP_INPUT;
                 }
             }
             break;
-        case 2:
-            if (func_ov014_020faf70(p, q) != 0) {
-                func_0208df44(mUnk_9be8, 0, 2, 1, 0, 0);
-                mUnk_8c.func_v2(37);
-                mUnk_9c8a = 5;
+        case DICTIONARY_STEP_INPUT:
+            if (IsBackPressed(touchX, touchY) != 0) {
+                func_0208df44(mBackButton, 0, 2, 1, 0, 0);
+                mSoundPlayer.func_v2(37);
+                mStep = DICTIONARY_STEP_LEAVE;
             }
             break;
-        case 5:
-            if (mUnk_9be8->mUnk_64 == 0) {
+        case DICTIONARY_STEP_LEAVE:
+            if (mBackButton->mUnk_64 == 0) {
                 StartMainScreenFadeToWhite(this, 10);
                 StartSubScreenFadeToWhite(this, 10);
-                mUnk_9c8a = 6;
+                mStep = DICTIONARY_STEP_WAIT_LEAVE;
             }
             break;
-        case 6:
+        case DICTIONARY_STEP_WAIT_LEAVE:
             if (func_02020278(this) != 0) {
                 if (func_0202025c(this) != 0) {
-                    func_ov014_020fa3a0(0);
+                    SetState(DICTIONARY_STATE_LIST);
                 }
             }
             break;
     }
-    return 0;
+    return NULL;
 }
 
-FactoryBase *ModeDictionary::func_ov014_020fa3c0() {
-    s32 p;
-    s32 q;
-    switch (mUnk_9c8a) {
-        case 0:
-            func_ov014_020fb344(GetKindText(gMessageTextMgr, 18, mUnk_9c2c[mUnk_9c8c].mUnk_06));
-            func_ov014_020fbfe0();
-            func_ov014_020fbf08(mUnk_9c2c[mUnk_9c8c].mUnk_01);
+FactoryBase *ModeDictionary::UpdateDetailState3() {
+    s32 touchX;
+    s32 touchY;
+    switch (mStep) {
+        case DICTIONARY_STEP_SETUP:
+            PrintSubScreenHeading(GetKindText(gMessageTextMgr, 18, mParamTable[mEntryIndex].mCaptionId));
+            SetupDetailPage();
+            LoadSubBgByIndex(mParamTable[mEntryIndex].mSubBgIndex);
             func_020202dc(this, 10);
             func_02020294(this, 10);
-            mUnk_9c8a = 1;
-            func_02029f5c(mUnk_9bec, 0);
-            func_02029f5c(mUnk_9bf0, 0);
+            mStep = DICTIONARY_STEP_FADE_IN;
+            func_02029f5c(mZitenFrameObj, FALSE);
+            func_02029f5c(mZitenICNObj, FALSE);
             break;
-        case 1:
+        case DICTIONARY_STEP_FADE_IN:
             if (func_02020278(this) != 0) {
                 if (func_0202025c(this) != 0) {
-                    mUnk_9c8a = 2;
+                    mStep = DICTIONARY_STEP_INPUT;
                 }
             }
             break;
-        case 2:
-            if (func_ov014_020faf70(p, q) != 0) {
-                func_0208df44(mUnk_9be8, 0, 2, 1, 0, 0);
-                mUnk_8c.func_v2(37);
-                mUnk_9c8a = 5;
+        case DICTIONARY_STEP_INPUT:
+            if (IsBackPressed(touchX, touchY) != 0) {
+                func_0208df44(mBackButton, 0, 2, 1, 0, 0);
+                mSoundPlayer.func_v2(37);
+                mStep = DICTIONARY_STEP_LEAVE;
             }
             break;
-        case 5:
-            if (mUnk_9be8->mUnk_64 == 0) {
+        case DICTIONARY_STEP_LEAVE:
+            if (mBackButton->mUnk_64 == 0) {
                 StartMainScreenFadeToWhite(this, 10);
                 StartSubScreenFadeToWhite(this, 10);
-                mUnk_9c8a = 6;
+                mStep = DICTIONARY_STEP_WAIT_LEAVE;
             }
             break;
-        case 6:
+        case DICTIONARY_STEP_WAIT_LEAVE:
             if (func_02020278(this) != 0) {
                 if (func_0202025c(this) != 0) {
-                    func_02029f5c(mUnk_9bec, 1);
-                    func_02029f5c(mUnk_9bf0, 1);
-                    func_ov014_020fa3a0(0);
+                    func_02029f5c(mZitenFrameObj, TRUE);
+                    func_02029f5c(mZitenICNObj, TRUE);
+                    SetState(DICTIONARY_STATE_LIST);
                 }
             }
             break;
     }
-    return 0;
+    return NULL;
 }
 
-void ModeDictionary::func_ov014_020fa3a0(signed char a) {
-    mUnk_9c88 = a;
-    mUnk_9c8a = 0;
-    mUnk_9c84 = -1;
+void ModeDictionary::SetState(signed char state) {
+    mState = state;
+    mStep = DICTIONARY_STEP_SETUP;
+    mTappedRow = -1;
 }
