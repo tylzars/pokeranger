@@ -49,12 +49,12 @@ MapCellAttr GetMaskedCellAttr(MapColl *probe, s32 column, s32 row) {
             u16 *cellRow = header->mCells + header->mWidth * row;
             u16 value = cellRow[column];
             if ((value & MAP_CELL_OVERRIDE) > 0) {
-                attr = map->mCellOverrides[value & MAP_CELL_OVERRIDE_INDEX].mUnk_0c;
+                attr = map->mCellOverrides[value & MAP_CELL_OVERRIDE_INDEX].mAttr;
             } else {
                 attr = &header->mAttrs[value & MAP_CELL_ATTR_INDEX];
             }
         } else {
-            attr = &map->mUnk_0008;
+            attr = &map->mDefaultCellAttr;
         }
         if (attr != NULL) {
             return MaskCellAttr(probe, *attr);

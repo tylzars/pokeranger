@@ -32,17 +32,17 @@ s32 GetCellCollision(MapColl *probe, MapCellAttr *cell) {
             u16 *row = header->mCells + header->mWidth * y;
             u16 value = row[x];
             if ((value & MAP_CELL_OVERRIDE) > 0) {
-                attr = map->mCellOverrides[value & MAP_CELL_OVERRIDE_INDEX].mUnk_0c;
+                attr = map->mCellOverrides[value & MAP_CELL_OVERRIDE_INDEX].mAttr;
             } else {
                 attr = &header->mAttrs[value & MAP_CELL_ATTR_INDEX];
             }
         } else {
-            attr = &map->mUnk_0008;
+            attr = &map->mDefaultCellAttr;
         }
         if (attr != NULL) {
             collision = attr->mCollision;
         } else {
-            collision = map->mUnk_0008.mCollision;
+            collision = map->mDefaultCellAttr.mCollision;
         }
     } else {
         collision = 0;

@@ -46,7 +46,7 @@ MapArrows *InitMapArrows(MapArrows *arrows, Map *map) {
     arrows->mScrollOffset = 0;
     ConstructTextureVram(&arrows->mTexture);
     arrows->mArrows = NULL;
-    arrows->mArrowCount = arrows->mMap->mUnk_0358;
+    arrows->mArrowCount = arrows->mMap->mArrowCount;
     BuildMapArrows(arrows);
     return arrows;
 }
@@ -74,7 +74,7 @@ void BuildMapArrows(MapArrows *arrows) {
     }
     Map *map = arrows->mMap;
     Vec3 origin = map->mOrigin;
-    source = (MapArrowSource *) map->mUnk_0354;
+    source = (MapArrowSource *) map->mArrowSources;
     arrows->mArrows = (MapArrow *) AllocBlock(count * 28);
     arrow = arrows->mArrows;
     i = 0;
@@ -82,15 +82,15 @@ void BuildMapArrows(MapArrows *arrows) {
     zero = 0;
     disabled = 0;
     for (; i < arrows->mArrowCount; i++, source++, arrow++) {
-        Unk020519ccM *record = arrows->mMap->GetMapCollEntry(source->mMapCollEntryIndex);
-        arrow->mMinX = origin.x + (record->mUnk_14 << 12);
-        arrow->mMinZ = originZ + (record->mUnk_16 << 12);
-        arrow->mMaxX = origin.x + ((record->mUnk_18 + 1) << 12);
-        arrow->mMaxZ = originZ + ((record->mUnk_1a + 1) << 12);
+        MapCollEntry *record = arrows->mMap->GetMapCollEntry(source->mMapCollEntryIndex);
+        arrow->mMinX = origin.x + (record->mMinX << 12);
+        arrow->mMinZ = originZ + (record->mMinZ << 12);
+        arrow->mMaxX = origin.x + ((record->mMaxX + 1) << 12);
+        arrow->mMaxZ = originZ + ((record->mMaxZ + 1) << 12);
         arrow->mEnabled = TRUE;
         arrow->mFacing = zero;
         arrow->mFadeLevel = zero;
-        switch (record->mUnk_09) {
+        switch (record->mDirection) {
             case 0:
                 arrow->mDirection = MAP_ARROW_NEG_Z;
                 arrow->mMaxZ += 0x4000;

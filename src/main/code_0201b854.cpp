@@ -170,10 +170,10 @@ Vec3 FindStartPosition(Map *map) {
     Vec3 w2;
     offsetX = 0;
     offsetZ = 0;
-    if ((map->mUnk_0318[0].mUnk_0c & 1) == 0) {
+    if ((map->mBgParts[0].mMapWidth & 1) == 0) {
         offsetX = 0x800;
     }
-    if ((map->mUnk_0318[0].mUnk_0e & 1) == 0) {
+    if ((map->mBgParts[0].mMapHeight & 1) == 0) {
         offsetZ = 0x800;
     }
     result.x = areaOrigin.x + (areaSize.x >> 1) + offsetX;

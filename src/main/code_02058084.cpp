@@ -64,7 +64,7 @@ s32 GetMapCollEntryIndexAt(Vec3 *pos) {
 
 enum Unk02058298A { Unk02058298A_0 };
 
-void OverrideMapCell(void *probe, Map *map, MapCellAttr *cell, Unk0204fc00B *override) {
+void OverrideMapCell(void *probe, Map *map, MapCellAttr *cell, MapCellOverride *override) {
     MapCollHeader *header = map->mCollHeader;
     u16 *cellPtr;
     u16 *savedPtr;
@@ -81,24 +81,24 @@ void OverrideMapCell(void *probe, Map *map, MapCellAttr *cell, Unk0204fc00B *ove
         u16 value = *cellPtr;
         savedPtr = cellPtr;
         if ((value & MAP_CELL_OVERRIDE) > 0) {
-            savedPtr = &map->mCellOverrides[value & MAP_CELL_OVERRIDE_INDEX].mUnk_10;
+            savedPtr = &map->mCellOverrides[value & MAP_CELL_OVERRIDE_INDEX].mSavedCell;
         }
     } else {
         savedPtr = NULL;
     }
-    override->mUnk_10 = *savedPtr;
+    override->mSavedCell = *savedPtr;
     *cellPtr = (u16) (override - map->mCellOverrides) | MAP_CELL_OVERRIDE;
 }
 
-s32 RestoreMapCell(void *probe, Map *map, MapCellAttr *cell, Unk0204fc00B *override) {
+s32 RestoreMapCell(void *probe, Map *map, MapCellAttr *cell, MapCellOverride *override) {
     MapCollHeader *header = map->mCollHeader;
     if (header != NULL) {
-        if ((((const Unk0204fc00B *) override)->mUnk_10 & MAP_CELL_OVERRIDE) <= 0) {
+        if ((((const MapCellOverride *) override)->mSavedCell & MAP_CELL_OVERRIDE) <= 0) {
             Unk02058298A rowStart = (Unk02058298A) (header->mWidth * cell->mTerrain);
             Unk02058298A cells = (Unk02058298A) (u32) header->mCells;
             u32 address = cell->mCollision * 2;
             address += (u32) ((u16 *) (u32) cells + (s32) rowStart);
-            *(u16 *) address = override->mUnk_10;
+            *(u16 *) address = override->mSavedCell;
             return TRUE;
         }
     }

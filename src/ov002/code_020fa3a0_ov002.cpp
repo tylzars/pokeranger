@@ -3645,31 +3645,31 @@ void FieldPlayer::StoreScriptFields(Unk020519ccB *saveData) {
     if (mUnk_1cC != 0) {
         mUnk_1cC->SaveMapState(saveData);
     }
-    saveData->mUnk_14e0 = 1;
-    saveData->mUnk_14e4 = mIdleScriptTimer;
-    saveData->mUnk_14e8 = mIdleScriptDelay;
-    saveData->mUnk_14ec = mIdleScriptId;
-    saveData->mUnk_14f0 = mCancelsIdleScript;
-    saveData->mUnk_14f4 = mDelayedScriptTimer;
-    saveData->mUnk_14f8 = mDelayedScriptId;
-    saveData->mUnk_14fc = mKeepsCaptureEndScript;
-    saveData->mUnk_1500 = mCaptureEndScriptId;
-    saveData->mUnk_1504 = mCaptureBlockScriptId;
-    saveData->mUnk_1508 = mHelpDoneScriptId;
+    saveData->mIsFieldPlayerWritten = 1;
+    saveData->mIdleScriptTimer = mIdleScriptTimer;
+    saveData->mIdleScriptDelay = mIdleScriptDelay;
+    saveData->mIdleScriptId = mIdleScriptId;
+    saveData->mCancelsIdleScript = mCancelsIdleScript;
+    saveData->mDelayedScriptTimer = mDelayedScriptTimer;
+    saveData->mDelayedScriptId = mDelayedScriptId;
+    saveData->mKeepsCaptureEndScript = mKeepsCaptureEndScript;
+    saveData->mCaptureEndScriptId = mCaptureEndScriptId;
+    saveData->mCaptureBlockScriptId = mCaptureBlockScriptId;
+    saveData->mHelpDoneScriptId = mHelpDoneScriptId;
 }
 
 void FieldPlayer::LoadScriptFields(Unk020519ccB *saveData) {
-    if (saveData->mUnk_14e0 != 0) {
-        mIdleScriptTimer = saveData->mUnk_14e4;
-        mIdleScriptDelay = saveData->mUnk_14e8;
-        mIdleScriptId = saveData->mUnk_14ec;
-        mCancelsIdleScript = saveData->mUnk_14f0;
-        mDelayedScriptTimer = saveData->mUnk_14f4;
-        mDelayedScriptId = saveData->mUnk_14f8;
-        mKeepsCaptureEndScript = saveData->mUnk_14fc;
-        mCaptureEndScriptId = saveData->mUnk_1500;
-        mCaptureBlockScriptId = saveData->mUnk_1504;
-        mHelpDoneScriptId = saveData->mUnk_1508;
+    if (saveData->mIsFieldPlayerWritten != 0) {
+        mIdleScriptTimer = saveData->mIdleScriptTimer;
+        mIdleScriptDelay = saveData->mIdleScriptDelay;
+        mIdleScriptId = saveData->mIdleScriptId;
+        mCancelsIdleScript = saveData->mCancelsIdleScript;
+        mDelayedScriptTimer = saveData->mDelayedScriptTimer;
+        mDelayedScriptId = saveData->mDelayedScriptId;
+        mKeepsCaptureEndScript = saveData->mKeepsCaptureEndScript;
+        mCaptureEndScriptId = saveData->mCaptureEndScriptId;
+        mCaptureBlockScriptId = saveData->mCaptureBlockScriptId;
+        mHelpDoneScriptId = saveData->mHelpDoneScriptId;
     }
 }
 
@@ -3694,9 +3694,9 @@ void LoadPlayerMap(FieldPlayer *fieldPlayer, Unk020519ccB *saveData) {
     fieldPlayer->ClearQueuedScripts(0);
     ResetTrail(&gGameData->mParties[fieldPlayer->mPlayerIndex]);
     CopyPartyFromSaveData(&gGameData->mParties[fieldPlayer->mPlayerIndex], (SaveData *) saveData);
-    if (saveData != 0 && saveData->mUnk_1e48 != 0) {
+    if (saveData != 0 && saveData->mIsMapStateWritten != 0) {
         Unk0201c46cA mapParams;
-        mapParams.mMapId = saveData->mUnk_1e4c;
+        mapParams.mMapId = saveData->mMapId;
         mapParams.mMapMissionId = GetCurrentMapMissionId(gMissionData);
         mapParams.mUpdateMode = 2;
         mapParams.mReusesLoadedMap = 0;
@@ -5383,15 +5383,15 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             if (n >= 0x1000) {
                 n = gMissionData->GetMapMissionId(gMissionData->mMissionId);
             }
-            v4.mUnk_08 = 2;
-            v4.mUnk_0c = 1;
-            v4.mUnk_0d = gMissionState->mIsFreeMode;
-            v4.mUnk_04 = n;
+            v4.mUpdateMode = 2;
+            v4.mReusesLoadedMap = 1;
+            v4.mIsFreeMode = gMissionState->mIsFreeMode;
+            v4.mMapMissionId = n;
             v4.mUnk_0e = gMissionState->mUnk_0d;
-            v4.mUnk_0f = a->mCompeScriptId == 0 ? 0 : 1;
-            v4.mUnk_10 = n == 0 ? 1 : 0;
+            v4.mIsCompe = a->mCompeScriptId == 0 ? 0 : 1;
+            v4.mUsesCommonEntry = n == 0 ? 1 : 0;
             if (a->mNextMapId != 0) {
-                v4.mUnk_00 = RemapMapId(a->mNextMapId);
+                v4.mMapId = RemapMapId(a->mNextMapId);
                 if (a->mMap == 0) {
                     a->mMap = LoadFieldMap(gMapMgr, (MapCreateParams *) &v4, 0);
                 }
@@ -5402,7 +5402,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 }
                 record = a->mMap->GetMapRecord(a->mNextRecordIndex);
             } else if (a->mNextRecordIndex != -1) {
-                v4.mUnk_00 = RemapMapId(a->mUnk_9cB);
+                v4.mMapId = RemapMapId(a->mUnk_9cB);
                 if (a->mMap == 0) {
                     a->mMap = LoadFieldMap(gMapMgr, (MapCreateParams *) &v4, 0);
                 }
@@ -6360,7 +6360,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                         a->mStep = 3000;
                     } else {
                         FadeInMainScreen(a->mModeField, 1);
-                        a->mMap->mUnk_1a28 = 1;
+                        a->mMap->mDrawHidden = 1;
                         StartMapExtraTint(a->mUnk_1cC, 0, 0);
                         k = ShowMessageWithArgs(3, 0x12e0013, 0, 0, 0, 0);
                         k->mKeyWaitFgmNumber = 0;
@@ -6406,7 +6406,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                     } else {
                         a->mUnk_5e8B = 0;
                         FadeInMainScreen(a->mModeField, 1);
-                        a->mMap->mUnk_1a28 = 1;
+                        a->mMap->mDrawHidden = 1;
                         StartMapExtraTint(a->mUnk_1cC, 0, 0);
                         k = ShowMessageWithArgs(3, 0x12e0008, 0, 0, 0, 0);
                         k->mKeyWaitFgmNumber = 0;
@@ -7135,7 +7135,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 break;
             }
             FadeInMainScreen(a->mModeField, 1);
-            a->mMap->mUnk_1a28 = 1;
+            a->mMap->mDrawHidden = 1;
             StartMapExtraTint(a->mUnk_1cC, 0, 0);
             k = ShowMessageWithArgs(3, 0x12e002d, 0, 0, 0, 0);
             k->mKeyWaitFgmNumber = 0;
@@ -7171,7 +7171,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             MessageWindow *k;
             if (a->mStep == 0) {
                 FadeInMainScreen(a->mModeField, 1);
-                a->mMap->mUnk_1a28 = 1;
+                a->mMap->mDrawHidden = 1;
                 StartMapExtraTint(a->mUnk_1cC, 0, 0);
                 func_ov002_021001a4_inline22(a->mMap, 2, 40);
                 SetMapBlackCover(a->mMap, 1, 60);
@@ -8173,14 +8173,14 @@ Map *FieldPlayer::CreateCaptureMap() {
     }
     if (mCaptureOwner.mPokemonCount == 0) {
         mapParams.mSpawnCount = 1;
-        mapParams.mSpawns[0].mUnk_00 = gGameData->mUnk_7450.mDefaultSpecies;
-        mapParams.mSpawns[0].mUnk_04 = 0;
-        mapParams.mSpawns[0].mUnk_08 = 0;
-        mapParams.mSpawns[0].mUnk_0c = 0;
-        mapParams.mSpawns[0].mUnk_10 = 0;
-        mapParams.mSpawns[0].mUnk_14 = 0x3244;
-        mapParams.mSpawns[0].mUnk_18 = 0;
-        mapParams.mSpawns[0].mUnk_1c = 0;
+        mapParams.mSpawns[0].mSpecies = gGameData->mUnk_7450.mDefaultSpecies;
+        mapParams.mSpawns[0].mPokemonFlags = 0;
+        mapParams.mSpawns[0].mPosX = 0;
+        mapParams.mSpawns[0].mPosY = 0;
+        mapParams.mSpawns[0].mPosZ = 0;
+        mapParams.mSpawns[0].mHeading = 0x3244;
+        mapParams.mSpawns[0].mScore = 0;
+        mapParams.mSpawns[0].mStaysCounted = 0;
     } else {
         s32 unplacedCount = 0;
         mapParams.mSpawnCount = mCaptureOwner.mPokemonCount;
@@ -8192,14 +8192,14 @@ Map *FieldPlayer::CreateCaptureMap() {
             Vec3 offset;
             offset.x = offset.y = offset.z = 0;
             if (character != 0) {
-                mapParams.mSpawns[i].mUnk_00 = character->GetSpeciesId();
-                mapParams.mSpawns[i].mUnk_04 = character->mPokemonFlags;
+                mapParams.mSpawns[i].mSpecies = character->GetSpeciesId();
+                mapParams.mSpawns[i].mPokemonFlags = character->mPokemonFlags;
                 character->func_02002410();
                 CopyOffsetVec(&offset, character->vfunc_08());
                 SubtractVec(&offset, k);
             } else {
-                mapParams.mSpawns[i].mUnk_00 = shiftedThis->mCaptureOwner.mPokemon.mEntries[0].mSpecies;
-                mapParams.mSpawns[i].mUnk_04 = 0;
+                mapParams.mSpawns[i].mSpecies = shiftedThis->mCaptureOwner.mPokemon.mEntries[0].mSpecies;
+                mapParams.mSpawns[i].mPokemonFlags = 0;
                 if (unplacedCount == 0) {
                     offset.x = offset.y = offset.z = 0;
                 } else {
@@ -8209,12 +8209,12 @@ Map *FieldPlayer::CreateCaptureMap() {
                 }
                 unplacedCount++;
             }
-            mapParams.mSpawns[i].mUnk_08 = offset.x;
-            mapParams.mSpawns[i].mUnk_0c = offset.y;
-            mapParams.mSpawns[i].mUnk_10 = offset.z;
-            mapParams.mSpawns[i].mUnk_14 = mCaptureOwner.mPokemon.mEntries[i].mHeading;
-            mapParams.mSpawns[i].mUnk_18 = 0;
-            mapParams.mSpawns[i].mUnk_1c = mCaptureOwner.mPokemon.mEntries[i].mNotRemovable;
+            mapParams.mSpawns[i].mPosX = offset.x;
+            mapParams.mSpawns[i].mPosY = offset.y;
+            mapParams.mSpawns[i].mPosZ = offset.z;
+            mapParams.mSpawns[i].mHeading = mCaptureOwner.mPokemon.mEntries[i].mHeading;
+            mapParams.mSpawns[i].mScore = 0;
+            mapParams.mSpawns[i].mStaysCounted = mCaptureOwner.mPokemon.mEntries[i].mNotRemovable;
         }
     }
     return LoadCaptureMap(gMapMgr, &mapParams);
@@ -8314,9 +8314,10 @@ s32 FieldPlayer::RequestMapChangeByEntry(s32 mapId, s32 recordIndex) {
         }
         Map *map = FindLoadedMap(gMapMgr, mapId);
         if (map != 0) {
-            Unk020519ccM *record = map->GetMapCollEntry(recordIndex);
-            StoreMapChange(this, record->mUnk_00, record->mUnk_04, GetMapCollEntryCenter(map, recordIndex),
-                           record->mUnk_08, record->mUnk_0b, record->mUnk_10, record->mUnk_0d);
+            MapCollEntry *record = map->GetMapCollEntry(recordIndex);
+            StoreMapChange(this, record->mTargetMapId, record->mTargetRecordName,
+                           GetMapCollEntryCenter(map, recordIndex), record->mKind, record->mVariant, record->mBgAnim,
+                           record->mFgmSequenceId);
         }
     }
     return 1;

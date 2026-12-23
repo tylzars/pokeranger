@@ -101,12 +101,12 @@ static const ShakeStep *gShakePatternTable[10] = {
 };
 
 MapScreenShake::MapScreenShake() {
-    mUnk_0034.z = 0;
-    mUnk_0034.y = mUnk_0034.z;
-    mUnk_0034.x = mUnk_0034.y;
-    mUnk_0040.z = 0;
-    mUnk_0040.y = mUnk_0040.z;
-    mUnk_0040.x = mUnk_0040.y;
+    mDriveOffset.z = 0;
+    mDriveOffset.y = mDriveOffset.z;
+    mDriveOffset.x = mDriveOffset.y;
+    mDriveVelocity.z = 0;
+    mDriveVelocity.y = mDriveVelocity.z;
+    mDriveVelocity.x = mDriveVelocity.y;
     ResetScreenShake(this);
 }
 
@@ -125,15 +125,15 @@ void ResetScreenShake(MapScreenShake *shake) {
     shake->mPatternOffsetX = 0;
     shake->mPatternOffsetZ = 0;
     shake->mPatternIndex = 0;
-    shake->mUnk_0034.z = 0;
-    shake->mUnk_0034.y = shake->mUnk_0034.z;
-    shake->mUnk_0034.x = shake->mUnk_0034.y;
-    shake->mUnk_0040.z = 0;
-    shake->mUnk_0040.y = shake->mUnk_0040.z;
-    shake->mUnk_0040.x = shake->mUnk_0040.y;
+    shake->mDriveOffset.z = 0;
+    shake->mDriveOffset.y = shake->mDriveOffset.z;
+    shake->mDriveOffset.x = shake->mDriveOffset.y;
+    shake->mDriveVelocity.z = 0;
+    shake->mDriveVelocity.y = shake->mDriveVelocity.z;
+    shake->mDriveVelocity.x = shake->mDriveVelocity.y;
     shake->mUnk_004c = 0;
-    shake->mUnk_0050 = 0;
-    shake->mUnk_0054 = 0;
+    shake->mDriveFrames = 0;
+    shake->mDriveEnabled = 0;
 }
 
 void UpdateScreenShake(MapScreenShake *shake) {
@@ -213,7 +213,7 @@ void UpdateScreenShake(MapScreenShake *shake) {
                 break;
         }
         SetVec(&patternOffset, shake->mPatternOffsetX << 9, 0, shake->mPatternOffsetZ << 9);
-        AddToVec(&patternOffset, &shake->mUnk_0034);
+        AddToVec(&patternOffset, &shake->mDriveOffset);
         view = gMapMgr->mMainCamera;
         if (view != 0) {
             view->mOffsetX.x = patternOffset.x;
@@ -225,7 +225,7 @@ void UpdateScreenShake(MapScreenShake *shake) {
         }
     } else {
         SetVec(&noPatternOffset, 0, 0, 0);
-        AddToVec(&noPatternOffset, &shake->mUnk_0034);
+        AddToVec(&noPatternOffset, &shake->mDriveOffset);
         view = gMapMgr->mMainCamera;
         if (view != 0) {
             view->mOffsetX.x = noPatternOffset.x;
@@ -236,28 +236,28 @@ void UpdateScreenShake(MapScreenShake *shake) {
             ClearHpGaugeShakeOffset(OFFSET_PTR(InfoHpGauge, data_020f4724, 0xb4));
         }
     }
-    if (shake->mUnk_0054 != 0) {
+    if (shake->mDriveEnabled != 0) {
         s32 keepScale;
         s32 offsetLength;
         s32 pushLength;
-        if (shake->mUnk_0050 < 0x1ff) {
-            shake->mUnk_0050 = shake->mUnk_0050 + 1;
+        if (shake->mDriveFrames < 0x1ff) {
+            shake->mDriveFrames = shake->mDriveFrames + 1;
         }
-        keepScale = (0x200 - shake->mUnk_0050) * 8;
-        ScaleVec(&shake->mUnk_0034, keepScale);
-        ScaleVec(&shake->mUnk_0040, keepScale);
-        offsetLength = VEC_Mag(&shake->mUnk_0034);
-        pushLength = VEC_Mag(&shake->mUnk_0040);
+        keepScale = (0x200 - shake->mDriveFrames) * 8;
+        ScaleVec(&shake->mDriveOffset, keepScale);
+        ScaleVec(&shake->mDriveVelocity, keepScale);
+        offsetLength = VEC_Mag(&shake->mDriveOffset);
+        pushLength = VEC_Mag(&shake->mDriveVelocity);
         if (offsetLength <= 0x1000 && pushLength <= 0x1000) {
-            shake->mUnk_0040.z = 0;
-            shake->mUnk_0040.x = shake->mUnk_0040.z;
-            shake->mUnk_0034.z = 0;
-            shake->mUnk_0034.x = shake->mUnk_0034.z;
+            shake->mDriveVelocity.z = 0;
+            shake->mDriveVelocity.x = shake->mDriveVelocity.z;
+            shake->mDriveOffset.z = 0;
+            shake->mDriveOffset.x = shake->mDriveOffset.z;
         } else {
-            AddToVec(&shake->mUnk_0034, &shake->mUnk_0040);
-            SetVec(&pull, -shake->mUnk_0034.x, 0, -shake->mUnk_0034.z);
+            AddToVec(&shake->mDriveOffset, &shake->mDriveVelocity);
+            SetVec(&pull, -shake->mDriveOffset.x, 0, -shake->mDriveOffset.z);
             ResizeVec(&pull, 0x1000);
-            AddToVec(&shake->mUnk_0040, &pull);
+            AddToVec(&shake->mDriveVelocity, &pull);
         }
     }
 }

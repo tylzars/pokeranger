@@ -27,7 +27,7 @@ BOOL RestoreYakumonoCells(Yakumono *yakumono) {
     Map *map;
     MapCellAttr cell;
     MapMgr *mapMgr;
-    Unk0204fc00B *cellOverride;
+    MapCellOverride *cellOverride;
     Vec3 *position;
     s32 i;
     if (yakumono->mListHead == NULL) {
@@ -47,12 +47,12 @@ BOOL RestoreYakumonoCells(Yakumono *yakumono) {
             map = NULL;
         }
     found:
-        for (cellOverride = yakumono->mCellOverrides; cellOverride != NULL; cellOverride = cellOverride->mUnk_04) {
-            cell.mCollision = cellOverride->mUnk_08;
-            cell.mTerrain = cellOverride->mUnk_0a;
+        for (cellOverride = yakumono->mCellOverrides; cellOverride != NULL; cellOverride = cellOverride->mNext) {
+            cell.mCollision = cellOverride->mCol;
+            cell.mTerrain = cellOverride->mRow;
             RestoreMapCell(&yakumono->MapColl::mDisabled, map, &cell, cellOverride);
         }
-        FreeMapCellOverrides(yakumono->MapAccess::mUnk_00, (Unk0204fc00B *) yakumono->mCellOverrides);
+        FreeMapCellOverrides(yakumono->MapAccess::mUnk_00, (MapCellOverride *) yakumono->mCellOverrides);
         yakumono->mCellOverrides = NULL;
         return TRUE;
     }

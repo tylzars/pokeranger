@@ -46,7 +46,7 @@ u16 *FindBaseMapCell(Vec3 *pos) {
             u16 value = row[cell.mCollision];
             u16 *cellPtr = row + cell.mCollision;
             if ((value & MAP_CELL_OVERRIDE) > 0) {
-                cellPtr = &map->mCellOverrides[value & MAP_CELL_OVERRIDE_INDEX].mUnk_10;
+                cellPtr = &map->mCellOverrides[value & MAP_CELL_OVERRIDE_INDEX].mSavedCell;
             }
             return cellPtr;
         }
@@ -65,12 +65,12 @@ static inline MapCellAttr *GetMapCellAttr(Map *map, Vec3 *pos) {
         u16 *row = header->mCells + header->mWidth * cell.mTerrain;
         u16 value = row[cell.mCollision];
         if ((value & MAP_CELL_OVERRIDE) > 0) {
-            attr = map->mCellOverrides[value & MAP_CELL_OVERRIDE_INDEX].mUnk_0c;
+            attr = map->mCellOverrides[value & MAP_CELL_OVERRIDE_INDEX].mAttr;
         } else {
             attr = &header->mAttrs[value & MAP_CELL_ATTR_INDEX];
         }
     } else {
-        attr = &map->mUnk_0008;
+        attr = &map->mDefaultCellAttr;
     }
     return attr;
 }

@@ -39,8 +39,8 @@ public:
     MapSpecial();
     MapSpecial(Map *a);
     virtual ~MapSpecial();
-    virtual void SaveState(Unk0205dbd4A *a);
-    virtual void RestoreState(Unk0205dbd4A *a);
+    virtual void SaveState(StoredMapSpecial *a);
+    virtual void RestoreState(StoredMapSpecial *a);
     virtual void Update();
     virtual void UpdateWeather();
     virtual void SetDisabled(s32 a);
@@ -132,8 +132,8 @@ public:
     virtual ~MapSpecialEnemybaseSensor() {}
     void ApplySensorState(s32 a, s32 b);
     Yakumono *RespawnSensor(Yakumono *a, s32 b);
-    virtual void SaveState(Unk0205dbd4A *a);
-    virtual void RestoreState(Unk0205dbd4A *a);
+    virtual void SaveState(StoredMapSpecial *a);
+    virtual void RestoreState(StoredMapSpecial *a);
     virtual void Update();
     virtual void UpdateWeather() {}
 
@@ -195,8 +195,8 @@ public:
     MapSpecialDragonFire(Map *a, const DragonFireEntry *b, s32 c);
     virtual ~MapSpecialDragonFire();
     void ApplyFireState(s32 a);
-    virtual void SaveState(Unk0205dbd4A *a);
-    virtual void RestoreState(Unk0205dbd4A *a);
+    virtual void SaveState(StoredMapSpecial *a);
+    virtual void RestoreState(StoredMapSpecial *a);
     virtual void Update();
     virtual void UpdateWeather();
 
@@ -210,8 +210,8 @@ class MapSpecialDragonWind : public MapSpecial {
 public:
     MapSpecialDragonWind(Map *a);
     virtual ~MapSpecialDragonWind();
-    virtual void SaveState(Unk0205dbd4A *a);
-    virtual void RestoreState(Unk0205dbd4A *a);
+    virtual void SaveState(StoredMapSpecial *a);
+    virtual void RestoreState(StoredMapSpecial *a);
     virtual void Update();
     virtual void UpdateWeather();
     virtual Vec3 GetBaseFlowVelocity(const Vec3 *a);
@@ -332,8 +332,8 @@ public:
     virtual ~MapSpecialScroll();
     void UpdatePathPosition();
     void StartPath(s32 a);
-    virtual void SaveState(Unk0205dbd4A *a);
-    virtual void RestoreState(Unk0205dbd4A *a);
+    virtual void SaveState(StoredMapSpecial *a);
+    virtual void RestoreState(StoredMapSpecial *a);
     virtual void Update();
     virtual void UpdateWeather();
     virtual s32 TryFollowWithCamera(MapCamera *a, s32 b);
@@ -354,8 +354,8 @@ class MapSpecialSubmarine : public MapSpecialScroll {
 public:
     MapSpecialSubmarine(Map *a, s32 b, s32 c, u8 d);
     virtual ~MapSpecialSubmarine() {}
-    virtual void SaveState(Unk0205dbd4A *a);
-    virtual void RestoreState(Unk0205dbd4A *a);
+    virtual void SaveState(StoredMapSpecial *a);
+    virtual void RestoreState(StoredMapSpecial *a);
     virtual void Update();
     virtual void UpdateWeather();
 

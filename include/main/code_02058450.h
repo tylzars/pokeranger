@@ -14,14 +14,14 @@
 #define MAP_ATTR_FLOW_KIND 3
 #define MAP_ATTR_FLOW_DIR 0x30
 class Map;
-struct Unk0204fc00B;
+struct MapCellOverride;
 
 struct MapCellAttr {
     /* 00 */ s32 mCollision;
     /* 04 */ s32 mTerrain;
 };
 
-struct Unk020519ccM;
+struct MapCollEntry;
 struct MapRecord;
 
 struct MapCollHeader {
@@ -29,7 +29,7 @@ struct MapCollHeader {
     /* 04 */ u32 mWidth;
     /* 08 */ u32 mHeight;
     /* 0c */ MapCellAttr *mAttrs;
-    /* 10 */ Unk020519ccM *mUnk_10;
+    /* 10 */ MapCollEntry *mUnk_10;
     /* 14 */ MapRecord *mRecords;
     /* 18 */ s32 mRecordCount;
 };

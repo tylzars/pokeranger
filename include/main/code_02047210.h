@@ -106,19 +106,19 @@ struct MapRecord;
 struct MapSpawnMgr;
 struct MapArrows;
 
-struct Unk020519ccV {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ Vec3 mUnk_08;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u16 mUnk_18;
-    /* 1a */ u16 mUnk_1a;
-    /* 1c */ u32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ Unk020067acC mUnk_2c;
-    /* 3c */ StatusValues mUnk_3c;
+struct StoredMapCharacter {
+    /* 00 */ s32 mSpawnId;
+    /* 04 */ s32 mCharacterId;
+    /* 08 */ Vec3 mPosition;
+    /* 14 */ s32 mHeading;
+    /* 18 */ u16 mKind;
+    /* 1a */ u16 mSpawnCharacterId;
+    /* 1c */ u32 mCharacterFlags;
+    /* 20 */ s32 mTalkMessageId;
+    /* 24 */ s32 mTalkScriptId;
+    /* 28 */ s32 mScriptId;
+    /* 2c */ Unk020067acC mScriptControlState;
+    /* 3c */ StatusValues mKindValue;
 };
 
 struct Unk0205dbd4B {
@@ -134,55 +134,55 @@ struct Unk0205dbd4C {
     /* 0a */ u8 pad_0a[0x2];
 };
 
-struct Unk0205dbd4A {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 mUnk_02;
+struct StoredMapSpecial {
+    /* 00 */ u8 mPaused;
+    /* 01 */ u8 mDisabled;
+    /* 02 */ u8 mSunlightPaused;
     /* 03 */ u8 pad_03[0x1];
-    /* 04 */ s32 mUnk_04;
+    /* 04 */ s32 mScriptFgmId;
     /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ Unk0205dbd4C mUnk_20[4];
-    /* 50 */ s16 mUnk_50;
-    /* 52 */ u8 mUnk_52;
+    /* 0c */ s32 mBaseFlowX;
+    /* 10 */ s32 mBaseFlowY;
+    /* 14 */ s32 mBaseFlowZ;
+    /* 18 */ s32 mBaseFlowSpeed;
+    /* 1c */ s32 mBaseFlowMode;
+    /* 20 */ Unk0205dbd4C mFlowKinds[4];
+    /* 50 */ s16 mKindValue;
+    /* 52 */ u8 mKindSecondValue;
     /* 53 */ u8 pad_53[0x1];
-    /* 54 */ Unk0205dbd4B mUnk_54[4];
+    /* 54 */ Unk0205dbd4B mKindData[4];
 };
 
 struct MapRecord;
 
 struct Unk020519ccB {
     /* 0000 */ u8 pad_0000[0x14e0];
-    /* 14e0 */ u8 mUnk_14e0;
+    /* 14e0 */ u8 mIsFieldPlayerWritten;
     /* 14e1 */ u8 pad_14e1[0x3];
-    /* 14e4 */ s32 mUnk_14e4;
-    /* 14e8 */ s32 mUnk_14e8;
-    /* 14ec */ s32 mUnk_14ec;
-    /* 14f0 */ u8 mUnk_14f0;
+    /* 14e4 */ s32 mIdleScriptTimer;
+    /* 14e8 */ s32 mIdleScriptDelay;
+    /* 14ec */ s32 mIdleScriptId;
+    /* 14f0 */ u8 mCancelsIdleScript;
     /* 14f1 */ u8 pad_14f1[0x3];
-    /* 14f4 */ s32 mUnk_14f4;
-    /* 14f8 */ s32 mUnk_14f8;
-    /* 14fc */ u8 mUnk_14fc;
+    /* 14f4 */ s32 mDelayedScriptTimer;
+    /* 14f8 */ s32 mDelayedScriptId;
+    /* 14fc */ u8 mKeepsCaptureEndScript;
     /* 14fd */ u8 pad_14fd[0x3];
-    /* 1500 */ s32 mUnk_1500;
-    /* 1504 */ s32 mUnk_1504;
-    /* 1508 */ s32 mUnk_1508;
+    /* 1500 */ s32 mCaptureEndScriptId;
+    /* 1504 */ s32 mCaptureBlockScriptId;
+    /* 1508 */ s32 mHelpDoneScriptId;
     /* 150c */ u8 pad_150c[0x93c];
-    /* 1e48 */ u8 mUnk_1e48;
-    /* 1e49 */ u8 mUnk_1e49;
+    /* 1e48 */ u8 mIsMapStateWritten;
+    /* 1e49 */ u8 mGrayTintOn;
     /* 1e4a */ u8 pad_1e4a[0x2];
-    /* 1e4c */ s32 mUnk_1e4c;
-    /* 1e50 */ s32 mUnk_1e50;
-    /* 1e54 */ u16 mUnk_1e54;
+    /* 1e4c */ s32 mMapId;
+    /* 1e50 */ s32 mShakePatternId;
+    /* 1e54 */ u16 mGrayTintColor;
     /* 1e56 */ u8 pad_1e56[0x2];
-    /* 1e58 */ s32 mUnk_1e58;
-    /* 1e5c */ u32 mUnk_1e5c;
-    /* 1e60 */ Unk020519ccV mUnk_1e60[64];
-    /* 3060 */ Unk0205dbd4A mUnk_3060;
+    /* 1e58 */ s32 mRandomValue;
+    /* 1e5c */ u32 mCharacterCount;
+    /* 1e60 */ StoredMapCharacter mCharacters[64];
+    /* 3060 */ StoredMapSpecial mSpecialState;
 };
 
 struct Unk020519ccJ {
@@ -196,31 +196,31 @@ struct Unk020519ccI {
 
 struct BgAnimCommand;
 
-struct Unk020519ccM {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ const char *mUnk_04;
-    /* 08 */ u8 mUnk_08;
-    /* 09 */ u8 mUnk_09;
+struct MapCollEntry {
+    /* 00 */ s32 mTargetMapId;
+    /* 04 */ const char *mTargetRecordName;
+    /* 08 */ u8 mKind;
+    /* 09 */ u8 mDirection;
     /* 0a */ u8 mUnk_0a;
-    /* 0b */ u8 mUnk_0b;
+    /* 0b */ u8 mVariant;
     /* 0c */ u8 mUnk_0c;
-    /* 0d */ u8 mUnk_0d;
+    /* 0d */ u8 mFgmSequenceId;
     /* 0e */ u8 pad_0e[0x2];
-    /* 10 */ BgAnimCommand *mUnk_10;
-    /* 14 */ u16 mUnk_14;
-    /* 16 */ u16 mUnk_16;
-    /* 18 */ u16 mUnk_18;
-    /* 1a */ u16 mUnk_1a;
+    /* 10 */ BgAnimCommand *mBgAnim;
+    /* 14 */ u16 mMinX;
+    /* 16 */ u16 mMinZ;
+    /* 18 */ u16 mMaxX;
+    /* 1a */ u16 mMaxZ;
 };
 
-struct Unk020569d0A {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ const u8 *mUnk_08;
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u16 mUnk_0e;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ u16 mUnk_14;
+struct MapBgParts {
+    /* 00 */ s32 mScreenMap;
+    /* 04 */ s32 mChars;
+    /* 08 */ const u8 *mPalette;
+    /* 0c */ u16 mMapWidth;
+    /* 0e */ u16 mMapHeight;
+    /* 10 */ s32 mCharsSize;
+    /* 14 */ u16 mPaletteSize;
     /* 16 */ u8 pad_16[0x2];
 };
 
@@ -254,7 +254,7 @@ public:
 };
 
 struct MapCollHeader;
-struct Unk0204fc00B;
+struct MapCellOverride;
 struct Unk02049e1cG;
 
 class MapData {
@@ -262,25 +262,25 @@ public:
     MapData(s32 a);
     inline void LocateGraphicsBlocks(const u8 *q, const u8 *w, const u8 *r);
     virtual ~MapData();
-    Unk020519ccM *GetMapCollEntry(s32 a);
+    MapCollEntry *GetMapCollEntry(s32 a);
     s32 LookupMapRecordIndex();
     s32 FindMapRecordIndex(const char *name);
     MapRecord *GetMapRecord(s32 index);
 
     /* 0004 */ s32 mMapId;
-    /* 0008 */ MapCellAttr mUnk_0008;
-    /* 0010 */ MapTerrainParams mUnk_0010[32];
-    /* 0310 */ void *mUnk_0310;
+    /* 0008 */ MapCellAttr mDefaultCellAttr;
+    /* 0010 */ MapTerrainParams mTerrainParams[32];
+    /* 0310 */ void *mMapFile;
     /* 0314 */ DataFile *mData;
-    /* 0318 */ Unk020569d0A mUnk_0318[2];
-    /* 0348 */ u16 mUnk_0348;
-    /* 034a */ u16 mUnk_034a;
-    /* 034c */ u16 mUnk_034c;
+    /* 0318 */ MapBgParts mBgParts[2];
+    /* 0348 */ u16 mMapCellWidth;
+    /* 034a */ u16 mMapCellHeight;
+    /* 034c */ u16 mCellTiles;
     /* 034e */ u8 pad_034e[0x2];
     /* 0350 */ MapCollHeader *mCollHeader;
-    /* 0354 */ u8 *mUnk_0354;
-    /* 0358 */ s32 mUnk_0358;
-    /* 035c */ BgAnimCommand **mUnk_035c;
+    /* 0354 */ u8 *mArrowSources;
+    /* 0358 */ s32 mArrowCount;
+    /* 035c */ BgAnimCommand **mAnimScripts;
     /* 0360 */ s32 mCollEntryCount;
     /* 0364 */ MapArrows *mArrows;
 };
@@ -361,11 +361,11 @@ class MapScreenShake : public ScreenShake {
 public:
     MapScreenShake();
 
-    /* 0034 */ Vec3 mUnk_0034;
-    /* 0040 */ Vec3 mUnk_0040;
+    /* 0034 */ Vec3 mDriveOffset;
+    /* 0040 */ Vec3 mDriveVelocity;
     /* 004c */ s32 mUnk_004c;
-    /* 0050 */ s32 mUnk_0050;
-    /* 0054 */ u8 mUnk_0054;
+    /* 0050 */ s32 mDriveFrames;
+    /* 0054 */ u8 mDriveEnabled;
     /* 0055 */ u8 pad_0055[0x3];
 };
 
@@ -507,7 +507,7 @@ public:
     /* 1924 */ Unk020519ccK mPokemonList;
     /* 1928 */ s32 mUnk_1928;
     /* 192c */ s32 mUnk_192c;
-    /* 1930 */ u8 mUnk_1930;
+    /* 1930 */ u8 mIcon18Enabled;
     /* 1931 */ u8 pad_1931[0x3];
     /* 1934 */ s32 mUnk_1934;
     /* 1938 */ s32 mUnk_1938;
@@ -530,16 +530,16 @@ public:
     /* 1a20 */ s16 mFgmFadeTimer;
     /* 1a22 */ s16 mFgmFadeDelayTimer;
     /* 1a24 */ s32 mFgmVolume;
-    /* 1a28 */ u8 mUnk_1a28;
+    /* 1a28 */ u8 mDrawHidden;
     /* 1a29 */ u8 mMosaicShakeActive;
-    /* 1a2a */ u8 mUnk_1a2a;
+    /* 1a2a */ u8 mRevealsHiddenPokemon;
     /* 1a2b */ u8 mIsCompe;
     /* 1a2c */ u8 mDarkTintRequested;
     /* 1a2d */ u8 mDarkTintActive;
     /* 1a2e */ u8 mGrayTintOn;
     /* 1a2f */ u8 mDimRequested;
     /* 1a30 */ u8 mDimActive;
-    /* 1a31 */ u8 mUnk_1a31;
+    /* 1a31 */ u8 mUpdateDisabled;
     /* 1a32 */ u8 mRefCount;
     /* 1a33 */ u8 mMosaicShakeFrames;
     /* 1a34 */ u8 *mCollEntryEnabled;
@@ -556,21 +556,21 @@ public:
     /* 1a78 */ YakumonoMessage *mYakumonoMessages;
     /* 1a7c */ ColorFade mColorFades[5];
     /* 1ae0 */ MapSpecial *mSpecial;
-    /* 1ae4 */ Unk0204fc00B *mFreeCellOverrides;
-    /* 1ae8 */ Unk0204fc00B *mCellOverrides;
+    /* 1ae4 */ MapCellOverride *mFreeCellOverrides;
+    /* 1ae8 */ MapCellOverride *mCellOverrides;
 };
 
 extern MapFgmList *gMapFgmList;
 
 class TimeBonusMgr;
 
-struct Unk02049e1cC {
-    /* 00 */ CharacterHandle mUnk_00;
-    /* 08 */ s16 mUnk_08;
-    /* 0a */ s16 mUnk_0a;
-    /* 0c */ u8 mUnk_0c;
-    /* 0d */ u8 mUnk_0d;
-    /* 0e */ u8 mUnk_0e;
+struct MapTarget {
+    /* 00 */ CharacterHandle mCharacter;
+    /* 08 */ s16 mScore;
+    /* 0a */ s16 mTimeBonus;
+    /* 0c */ u8 mStaysCounted;
+    /* 0d */ u8 mCaptureRecorded;
+    /* 0e */ u8 mFinished;
     /* 0f */ u8 pad_0f;
 };
 
@@ -586,13 +586,13 @@ struct Unk02049e1cG {
     /* 08 */ s32 mUnk_08;
 };
 
-struct Unk02049e1cB {
-    /* 00 */ Pokemon *mUnk_00;
-    /* 04 */ Vec3 mUnk_04;
-    /* 10 */ s16 mUnk_10;
-    /* 12 */ u8 mUnk_12;
+struct MapLineupEntry {
+    /* 00 */ Pokemon *mPokemon;
+    /* 04 */ Vec3 mPosition;
+    /* 10 */ s16 mMemberIndex;
+    /* 12 */ u8 mIsPartner;
     /* 13 */ u8 pad_13[0x1];
-    /* 14 */ s32 mUnk_14;
+    /* 14 */ s32 mSpecies;
 };
 
 class MapSnatch : public Map {
@@ -683,7 +683,7 @@ public:
     /* 1af2 */ u16 mLineStopFrames;
     /* 1af4 */ s32 mRefusedName;
     /* 1af8 */ u8 mRefusedTimer;
-    /* 1af9 */ u8 mUnk_1af9;
+    /* 1af9 */ u8 mIsReleaseMap;
     /* 1afa */ u8 mIcon13Shown;
     /* 1afb */ u8 mPartyOverLimit;
     /* 1afc */ u8 mSlowMotion;
@@ -751,19 +751,19 @@ public:
     /* 1ba8 */ s32 mUnk_1ba8;
     /* 1bac */ s32 mDamageEffectLevel;
     /* 1bb0 */ u32 mDamageFlashFrames;
-    /* 1bb4 */ s32 mUnk_1bb4;
+    /* 1bb4 */ s32 mDamageEffectTimer;
     /* 1bb8 */ s32 mDamageMosaicTimer;
     /* 1bbc */ s32 mSavedVisiblePlanes;
     /* 1bc0 */ s32 mMosaicSize;
     /* 1bc4 */ s32 mDamageMosaicSize;
-    /* 1bc8 */ Unk02049e1cC mTargets[8];
+    /* 1bc8 */ MapTarget mTargets[8];
     /* 1c48 */ Unk02049e1cD mPendingScores[8];
     /* 1ca8 */ CharacterHandle mFlyingPokemon;
     /* 1cb0 */ s16 mPickedIndex;
     /* 1cb2 */ u8 pad_1cb2[0x2];
     /* 1cb4 */ s32 mAssistType;
     /* 1cb8 */ s32 mLineupCount;
-    /* 1cbc */ Unk02049e1cB mLineup[1];
+    /* 1cbc */ MapLineupEntry mLineup[1];
     /* 1cd4 */ u8 pad_1cd4[0x2e8];
     /* 1fbc */ s32 mRecordCount;
     /* 1fc0 */ Unk02049e1cG mRecords[8];
@@ -818,12 +818,12 @@ void RecreatePartnerLineupPokemon(MapSnatch *mapSnatch);
 void MoveDoneTargetToLineup(MapSnatch *mapSnatch);
 void UpdateCaptureClock(MapSnatch *mapSnatch);
 
-struct Unk0204e0a4A {
-    /* 00 */ Pokemon *mUnk_00;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ s16 mUnk_08;
-    /* 0a */ s16 mUnk_0a;
+struct LineupPlacement {
+    /* 00 */ Pokemon *mPokemon;
+    /* 04 */ u16 mExtent;
+    /* 06 */ u16 mLineupIndex;
+    /* 08 */ s16 mX;
+    /* 0a */ s16 mZ;
 };
 
 struct Unk0204e0a4B {
@@ -849,15 +849,15 @@ void CloseCaptureMessage(MapSnatch *mapSnatch);
 void UpdateCaptureMessage(MapSnatch *mapSnatch);
 
 struct Unk0204efa8D {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s16 mUnk_18;
-    /* 1a */ s16 mUnk_1a;
-    /* 1c */ u8 mUnk_1c;
+    /* 00 */ s32 mSpecies;
+    /* 04 */ s32 mPokemonFlags;
+    /* 08 */ s32 mPosX;
+    /* 0c */ s32 mPosY;
+    /* 10 */ s32 mPosZ;
+    /* 14 */ s32 mHeading;
+    /* 18 */ s16 mScore;
+    /* 1a */ s16 mTimeBonus;
+    /* 1c */ u8 mStaysCounted;
     /* 1d */ u8 pad_1d[0x3];
 };
 
@@ -869,15 +869,15 @@ struct Unk0204efa8C {
 };
 
 struct Unk0204efa8E {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s16 mUnk_04;
+    /* 00 */ s32 mMapId;
+    /* 04 */ s16 mMapMissionId;
     /* 06 */ u8 pad_06[0x2];
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u8 mUnk_0c;
-    /* 0d */ u8 mUnk_0d;
+    /* 08 */ s32 mUpdateMode;
+    /* 0c */ u8 mReusesLoadedMap;
+    /* 0d */ u8 mIsFreeMode;
     /* 0e */ u8 mUnk_0e;
-    /* 0f */ u8 mUnk_0f;
-    /* 10 */ u8 mUnk_10;
+    /* 0f */ u8 mIsCompe;
+    /* 10 */ u8 mUsesCommonEntry;
     /* 11 */ u8 pad_11[0x3];
 };
 
@@ -982,7 +982,7 @@ void SetMapWhiteCover(Map *map, s32 enabled, s32 frames);
 void SetMapDim(Map *map, s32 enabled, s32 frames);
 void SetMapGrayTint(Map *map, s32 enabled, s32 frames, s32 color);
 void SetMapDarkTint(Map *map, s32 enabled, s32 frames, s32 color);
-void FreeMapCellOverrides(Map *map, Unk0204fc00B *overrides);
+void FreeMapCellOverrides(Map *map, MapCellOverride *overrides);
 
 struct TerrainStepEffects;
 
@@ -995,17 +995,17 @@ Vec3 ComputeMapRecordOrCenter(Map *map);
 
 #include "main/code_02058450.h"
 
-struct Unk0204fc00B {
-    /* 00 */ Unk0204fc00B *mUnk_00;
-    /* 04 */ Unk0204fc00B *mUnk_04;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ MapCellAttr *mUnk_0c;
-    /* 10 */ u16 mUnk_10;
+struct MapCellOverride {
+    /* 00 */ MapCellOverride *mPrev;
+    /* 04 */ MapCellOverride *mNext;
+    /* 08 */ u16 mCol;
+    /* 0a */ u16 mRow;
+    /* 0c */ MapCellAttr *mAttr;
+    /* 10 */ u16 mSavedCell;
     /* 12 */ u8 pad_12[2];
 };
 
-Unk0204fc00B *AllocMapCellOverrides(Map *map, int count);
+MapCellOverride *AllocMapCellOverrides(Map *map, int count);
 
 int IsBoxInMapView(Map *map, Vec3 *center, int halfWidth, int halfHeight);
 

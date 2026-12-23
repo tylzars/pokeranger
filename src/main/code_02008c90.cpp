@@ -605,7 +605,7 @@ BOOL TryPassTriggersAndMapEntries(UnkStruct_02007bc4 *character, Vec3 *oldPos, V
     u8 mayChangeKind100;
     u8 fireTriggers;
     s32 entryIndex;
-    Unk020519ccM *entry;
+    MapCollEntry *entry;
     s32 heading;
     BOOL isEntryDirection;
     map = character->mMap;
@@ -626,11 +626,11 @@ BOOL TryPassTriggersAndMapEntries(UnkStruct_02007bc4 *character, Vec3 *oldPos, V
             entryIndex = GetMapCollEntryIndexAt(oldPos);
             if (entryIndex != 0) {
                 entry = map->GetMapCollEntry(entryIndex);
-                if (entry->mUnk_08 != 0x69 && entry->mUnk_0b != 0x69) {
+                if (entry->mKind != 0x69 && entry->mVariant != 0x69) {
                     moveY = GetCharacterMoveY(character);
                     moveX = GetCharacterMoveX(character);
                     heading = character->vfunc_138();
-                    isEntryDirection = IsMovingInEntryDirection(entry->mUnk_09, moveY, moveX, heading);
+                    isEntryDirection = IsMovingInEntryDirection(entry->mDirection, moveY, moveX, heading);
                     if (isEntryDirection != 0) {
                         if (mayChangeMap == 0) {
                             return FALSE;
@@ -644,15 +644,15 @@ BOOL TryPassTriggersAndMapEntries(UnkStruct_02007bc4 *character, Vec3 *oldPos, V
             entryIndex = GetMapCollEntryIndexAt(newPos);
             if (entryIndex != 0) {
                 entry = map->GetMapCollEntry(entryIndex);
-                if (entry->mUnk_08 == 0x69 || entry->mUnk_0b == 0x69) {
+                if (entry->mKind == 0x69 || entry->mVariant == 0x69) {
                     if (GetVariable(gMissionState, 0x100000) > 0) {
                         if (mayChangeMap != 0) {
                             gModeMgr->vfunc_13(character->mPartyIndex, map->mMapId, entryIndex);
                         }
                         return FALSE;
                     }
-                } else if (entry->mUnk_09 == 8) {
-                    if (mayChangeMap != 0 || (mayChangeKind100 != 0 && entry->mUnk_08 == 100)) {
+                } else if (entry->mDirection == 8) {
+                    if (mayChangeMap != 0 || (mayChangeKind100 != 0 && entry->mKind == 100)) {
                         return gModeMgr->vfunc_13(character->mPartyIndex, map->mMapId, entryIndex) != 0 ? TRUE : FALSE;
                     }
                     return FALSE;

@@ -56,11 +56,11 @@ static inline MapCellAttr *GetProbeCellAttr(MapColl *probe, s32 x, s32 z) {
         u16 *cells = header->mCells + header->mWidth * z;
         u16 cell = cells[x];
         if ((cell & MAP_CELL_OVERRIDE) > 0) {
-            return map->mCellOverrides[cell & MAP_CELL_OVERRIDE_INDEX].mUnk_0c;
+            return map->mCellOverrides[cell & MAP_CELL_OVERRIDE_INDEX].mAttr;
         }
         return &header->mAttrs[cell & MAP_CELL_ATTR_INDEX];
     }
-    return &map->mUnk_0008;
+    return &map->mDefaultCellAttr;
 }
 
 static inline VecXz GetPushDirection(s32 sides) {

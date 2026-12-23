@@ -473,7 +473,7 @@ BOOL OverrideYakumonoCells(Yakumono *yakumono) {
     found:
         if (yakumono->mCellOverrides == NULL) {
             Vec3 center = *yakumono->vfunc_08();
-            Unk0204fc00B *cellOverride;
+            MapCellOverride *cellOverride;
             s32 minCellX;
             s32 maxCellX;
             s32 minCellZ;
@@ -491,19 +491,19 @@ BOOL OverrideYakumonoCells(Yakumono *yakumono) {
             cellOverride = yakumono->mCellOverrides;
             for (cellZ = minCellZ; cellZ <= maxCellZ; cellZ++) {
                 for (cellX = minCellX; cellX <= maxCellX; cellX++) {
-                    cellOverride->mUnk_08 = cellX;
-                    cellOverride->mUnk_0a = cellZ;
-                    cellOverride->mUnk_0c = &yakumono->mCellAttr;
-                    cellOverride = cellOverride->mUnk_04;
+                    cellOverride->mCol = cellX;
+                    cellOverride->mRow = cellZ;
+                    cellOverride->mAttr = &yakumono->mCellAttr;
+                    cellOverride = cellOverride->mNext;
                 }
             }
         }
         {
-            Unk0204fc00B *entry;
+            MapCellOverride *entry;
             MapCellAttr cell;
-            for (entry = yakumono->mCellOverrides; entry != NULL; entry = entry->mUnk_04) {
-                cell.mCollision = entry->mUnk_08;
-                cell.mTerrain = entry->mUnk_0a;
+            for (entry = yakumono->mCellOverrides; entry != NULL; entry = entry->mNext) {
+                cell.mCollision = entry->mCol;
+                cell.mTerrain = entry->mRow;
                 OverrideMapCell(&yakumono->MapColl::mDisabled, map, &cell, entry);
             }
         }

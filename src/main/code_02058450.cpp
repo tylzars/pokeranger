@@ -16,17 +16,17 @@ s32 GetCellTerrain(MapColl *probe, MapCellAttr *cell) {
             u16 *row = header->mCells + header->mWidth * y;
             u16 value = row[x];
             if ((value & MAP_CELL_OVERRIDE) > 0) {
-                attr = map->mCellOverrides[value & MAP_CELL_OVERRIDE_INDEX].mUnk_0c;
+                attr = map->mCellOverrides[value & MAP_CELL_OVERRIDE_INDEX].mAttr;
             } else {
                 attr = &header->mAttrs[value & MAP_CELL_ATTR_INDEX];
             }
         } else {
-            attr = &map->mUnk_0008;
+            attr = &map->mDefaultCellAttr;
         }
         if (attr != NULL) {
             terrain = attr->mTerrain;
         } else {
-            terrain = map->mUnk_0008.mTerrain;
+            terrain = map->mDefaultCellAttr.mTerrain;
         }
     } else {
         terrain = 0;

@@ -16,7 +16,7 @@ struct Billboard;
 struct ObjDescEntry;
 class Map;
 struct SegmentChain;
-struct Unk0204fc00B;
+struct MapCellOverride;
 struct HitArea;
 struct EffectEmitter;
 struct YakumonoRow;
@@ -265,7 +265,7 @@ struct Yakumono : public Character {
     /* 5d0 */ u16 mScatterFrames;
     /* 5d2 */ u8 pad_5d2[0x2];
     /* 5d4 */ YakumonoReactionSpawn mUnk_5d4[4];
-    /* 644 */ Unk0204fc00B *mCellOverrides;
+    /* 644 */ MapCellOverride *mCellOverrides;
     /* 648 */ MapCellAttr mCellAttr;
     /* 650 */ ObjDescEntry *mObjDescs[19];
     /* 69c */ s32 mUnk_69c;
