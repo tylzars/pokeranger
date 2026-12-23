@@ -9,6 +9,8 @@
 #include "main/code_0206fd84.h"
 #include "main/code_020b44a0.h"
 
+YakumonoCsv *gYakumonoCsv;
+
 #pragma thumb on
 
 static inline s32 IsYakumonoFileOpen(CompressibleFile *file) {

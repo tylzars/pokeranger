@@ -3,6 +3,12 @@
 #include "types.h"
 #include "main/code_020b51f8.h"
 
+class ObjPlttVramMainMgr;
+class ObjPlttVramSubMgr;
+
+extern ObjPlttVramMainMgr *data_020f473c;
+extern ObjPlttVramSubMgr *data_020f4740;
+
 struct Unk02095d48;
 
 typedef struct PaletteVramEntry {

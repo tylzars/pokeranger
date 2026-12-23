@@ -70,14 +70,16 @@
 #include "file_archive_access_7.h"
 #include "main/code_02097f4c.h"
 
+static s32 data_020f18a8;
+
 const u32 gExcludedVariableIds[4] = {0x78, 0x7b, 0xd1, 0xd5};
 
+static u8 data_020f18a0;
 static u8 data_020f18a4;
 static u8 data_020f189c;
-static u8 data_020f18a0;
-static s32 data_020f18a8;
-static u8 data_020e50d8 = 1;
+GameData *gGameData;
 static u8 data_020e50dc = 1;
+static u8 data_020e50d8 = 1;
 s32 data_020e50e0 = 1;
 static char data_020e5138[] = "mission/set_delivery002.dat";
 static char data_020e5170[] = "mission/set_delivery004.dat";

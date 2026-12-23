@@ -411,7 +411,6 @@ u32 func_020194f4(PlayerRecord *a);
 #include "main/code_02095958.h"
 
 struct MenuMgr;
-class MessageTextMgr;
 
 // mission ids of the delivery missions
 #define DELIVERY_MISSION_FIRST_ID 0x1039
@@ -796,8 +795,6 @@ typedef struct GameData {
     /* 7474 */ u8 pad_7474[0x4];
     /* 7478 */ s32 mUnk_7478;
 } GameData;
-
-extern MessageTextMgr *gMessageTextMgr;
 
 s32 func_02015c08(Party *party);
 void RecallFollowers(Party *party, s32 plainOnly);

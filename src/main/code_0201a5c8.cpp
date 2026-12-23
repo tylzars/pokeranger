@@ -1,5 +1,7 @@
 #include "main/code_0201a5c8.h"
 
+PlayStats *gPlayStats;
+
 u32 GetStat(PlayStats *stats, u32 statId) {
     u32 index = statId & STAT_INDEX_MASK;
     if ((statId & STAT_TYPE_MASK) == STAT_TYPE_VALUE) {

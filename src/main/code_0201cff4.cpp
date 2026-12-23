@@ -4,6 +4,8 @@
 #include "main/code_020dab14.h"
 #include "main/code_0201cf54.h"
 
+RangeAllocator *gRangeAllocator;
+
 #pragma thumb on
 
 void ConstructBlockSlot(u32 *slot) {

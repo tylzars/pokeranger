@@ -12,6 +12,8 @@
 #include "code_020be1a8.h"
 #include "code_020bf404.h"
 
+Unk020f500c *data_020f500c;
+
 #pragma thumb on
 #pragma optimization_level 0
 

@@ -2,6 +2,8 @@
 #include "main/code_0202c330.h"
 #include "registers.h"
 
+BgMgr *data_020f3988;
+
 #pragma thumb off
 
 BgMgrBase::BgMgrBase() {

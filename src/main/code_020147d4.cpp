@@ -39,6 +39,8 @@
 #include "main/code_02001afc.h"
 #include "main/code_020b44a0.h"
 
+PlayerData *gPlayerData;
+
 #pragma thumb on
 
 static inline u32 func_020147d4_inline(CompressibleFile *f, s32 n) {

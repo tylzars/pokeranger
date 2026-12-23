@@ -5,6 +5,7 @@
 
 #pragma thumb on
 
+MessageTextMgr *gMessageTextMgr;
 MessageBitmap *gMessageBitmap;
 
 MessageBitmap::MessageBitmap() {

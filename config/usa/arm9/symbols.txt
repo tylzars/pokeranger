@@ -6942,8 +6942,8 @@ data_020e6e70 kind:data(any) addr:0x020e6e70
 @16037 kind:data(any) addr:0x020e6fb0 local
 _ZTV7MapBase kind:data(any) addr:0x020e6fb8 weak
 data_020e6fc0 kind:data(any) addr:0x020e6fc0
-_ZTS5MapBg kind:data(any) addr:0x020e6fc8
-_ZTI5MapBg kind:data(any) addr:0x020e6fd0
+_ZTS5MapBg kind:data(any) addr:0x020e6fc8 weak
+_ZTI5MapBg kind:data(any) addr:0x020e6fd0 weak
 _ZTV5MapBg kind:data(any) addr:0x020e6fdc
 data_020e6fe4 kind:data(any) addr:0x020e6fe4
 @5282 kind:data(any) addr:0x020e6ff4 local
@@ -7184,8 +7184,8 @@ data_020e8410 kind:data(any) addr:0x020e8410 local
 @3008 kind:data(any) addr:0x020e8440 local
 @3009 kind:data(any) addr:0x020e8454 local
 gNextEffectSerial kind:data(any) addr:0x020e846c local
-_ZTI13EffectControl kind:data(any) addr:0x020e8470
-_ZTS13EffectControl kind:data(any) addr:0x020e847c
+_ZTI13EffectControl kind:data(any) addr:0x020e8470 weak
+_ZTS13EffectControl kind:data(any) addr:0x020e847c weak
 _ZTV13EffectControl kind:data(any) addr:0x020e848c
 data_020e8494 kind:data(any) addr:0x020e8494
 @3076 kind:data(any) addr:0x020e84a4 local
@@ -8529,15 +8529,15 @@ sLetterSortWeights kind:data(any) addr:0x020f13a8 local
 sMonthNames kind:data(any) addr:0x020f141c local
 @503 kind:data(any) addr:0x020f14a4 local
 @504 kind:data(any) addr:0x020f14a8 local
-gUpperNegInfText kind:data(any) addr:0x020f14ac
-gLowerNegInfText kind:data(any) addr:0x020f14b4
-gUpperInfText kind:data(any) addr:0x020f14bc
-gLowerInfText kind:data(any) addr:0x020f14c0
-gUpperNegNanText kind:data(any) addr:0x020f14c4
-gLowerNegNanText kind:data(any) addr:0x020f14cc
-gUpperNanText kind:data(any) addr:0x020f14d4
-gLowerNanText kind:data(any) addr:0x020f14d8
-@472 kind:data(any) addr:0x020f14dc local
+@724 kind:data(any) addr:0x020f14ac local
+@725 kind:data(any) addr:0x020f14b4 local
+@726 kind:data(any) addr:0x020f14bc local
+@727 kind:data(any) addr:0x020f14c0 local
+@728 kind:data(any) addr:0x020f14c4 local
+@729 kind:data(any) addr:0x020f14cc local
+@730 kind:data(any) addr:0x020f14d4 local
+@731 kind:data(any) addr:0x020f14d8 local
+@892 kind:data(any) addr:0x020f14dc local
 @375 kind:data(any) addr:0x020f14e4 local
 @376 kind:data(any) addr:0x020f1514 local
 @377 kind:data(any) addr:0x020f153c local

@@ -4,6 +4,8 @@
 #include "main/code_02002274.h"
 #include "main/code_020b62ac.h"
 
+BillboardPool *data_020f1888;
+
 #pragma thumb off
 
 inline Billboard::Billboard() {

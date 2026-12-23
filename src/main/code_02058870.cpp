@@ -2,6 +2,8 @@
 #include "main/code_02058918.h"
 #include "main/code_020027b8.h"
 
+Unk020519ccU *data_020f44d4;
+
 #pragma thumb on
 
 Unk020519ccU::~Unk020519ccU() {

@@ -6,6 +6,8 @@
 #include "main/code_0205b6a0.h"
 #include "main/code_0205a898.h"
 
+MapObjectRecord *gMapObjectRecords;
+
 #pragma thumb on
 
 void InitMapObjectRecord(void *mem) {

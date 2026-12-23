@@ -136,8 +136,6 @@ typedef struct Unk020f4fd0 {
     /* 00 */ FontData *mUnk_00;
 } Unk020f4fd0;
 
-extern Unk020f4fd0 *data_020f4fd0;
-
 class MenuClearChecker;
 class MenuContest;
 
@@ -2009,6 +2007,7 @@ int func_0208f0e8(UnkStruct_0208fbf8 *a);
 
 #include "main/code_020b2690.h"
 #include "main/code_02000b88.h"
+#include "main/code_020b0be8.h"
 
 class TouchShadowObj : public Obj {
 public:

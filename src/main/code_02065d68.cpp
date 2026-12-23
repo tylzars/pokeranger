@@ -8,6 +8,8 @@
 #include "main/code_02065b34.h"
 #include "main/code_0206634c.h"
 
+LineScrollMgr *gLineScrollMgr;
+
 // Per background layer scrolling that changes from line to line in the H-blank interrupt.
 #pragma thumb off
 

@@ -16,6 +16,8 @@
 #include "main/code_0202c408.h"
 #include "main/code_020b44a0.h"
 
+Unk020f398c *data_020f398c;
+
 #pragma thumb on
 
 static inline s32 func_0202c47c_inline(CompressibleFile *f) {

@@ -20,6 +20,8 @@
 #include "main/code_02056854.h"
 #include "main/code_0209b2f0.h"
 
+MissionState *gMissionState;
+
 #pragma thumb on
 
 MissionState *InitMissionState(MissionState *state, MissionState *request, SaveData *save) {

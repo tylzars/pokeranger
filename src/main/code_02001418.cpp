@@ -18,6 +18,8 @@
 #include "main/code_0201f8d4.h"
 #include "main/code_020b7ce0.h"
 
+HSN::ControllerStd *data_020f1874;
+
 #pragma thumb on
 
 Unk020011fc::~Unk020011fc() {

@@ -23,6 +23,8 @@
 #include "main/code_020b0be8.h"
 #include "main/code_02000b88.h"
 
+CallQueue *gCallQueue;
+
 #pragma optimize_for_size off
 #pragma thumb off
 

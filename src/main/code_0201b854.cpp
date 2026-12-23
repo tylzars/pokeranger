@@ -28,6 +28,8 @@
 #include "main/code_02057214.h"
 #include "main/code_020b44a0.h"
 
+Unk020f18b4 *gMissionData;
+
 BOOL AreTriggerConditionsMet(void *a, AreaTrigger *trigger) {
     if (CheckCondition(a, &trigger->mUnk_28) && CheckCondition(a, &trigger->mUnk_34) &&
         CheckCondition(a, &trigger->mUnk_40) && CheckCondition(a, &trigger->mUnk_4c)) {

@@ -7,6 +7,8 @@
 #include "main/code_020dab14.h"
 #include "main/code_0201c9c4.h"
 
+RegionAllocator *gRegionAllocator;
+
 #pragma thumb on
 
 RegionAllocator::RegionAllocator() {

@@ -13,6 +13,8 @@
 #include "code_020c7d94.h"
 #include "cpu_copy_fill_2.h"
 
+UnkStruct_020f1878 *data_020f1878;
+
 #pragma thumb on
 
 u32 func_02001af0(Unk02001af4 *state) {
