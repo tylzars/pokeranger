@@ -218,7 +218,7 @@ public:
     ~CommuScrollBarCtrl();
     virtual void InitArrows();
     virtual void SetParked(BOOL parked);
-    virtual void UpdateParts(s32 input, s32 touchY);
+    virtual void UpdateParts(s32 input, u32 touchY);
     virtual void RefreshKnob();
     virtual s32 GetInput(s32 touchX, s32 touchY);
     virtual s32 GetDraggedScroll(u32 touchX, u32 touchY);

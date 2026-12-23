@@ -1161,7 +1161,7 @@ void Pokemon::ApplyCondition8() {
     }
     SetAnimation(POKEMON_ANIM_STAND);
     mPokemonFlags |= POKEMON_FLAG_CONDITION8;
-    SetCondition8Effect(this, 1);
+    SetCondition8Effect(this, TRUE);
     frames = (mRecord->mHitRates->mHitType2Rate * 240) / 100;
     if (mConditionTimer < frames) {
         mConditionTimer = frames;
@@ -1173,7 +1173,7 @@ void Pokemon::ApplyCondition4() {
     s32 frames;
     SetAnimation(POKEMON_ANIM_STAND);
     mPokemonFlags |= POKEMON_FLAG_CONDITION4;
-    SetCondition4Effect(this, 1);
+    SetCondition4Effect(this, TRUE);
     frames = (mRecord->mHitRates->mCondition4TimeRate * 300) / 100;
     if (mConditionTimer < frames) {
         mConditionTimer = frames;

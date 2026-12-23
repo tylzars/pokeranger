@@ -579,7 +579,7 @@ public:
     public:
         TPTargetHpgauge();
         virtual ~TPTargetHpgauge();
-        virtual s32 ContainsPoint(s32 touchX, s32 touchY);
+        virtual BOOL ContainsPoint(s32 touchX, s32 touchY);
         virtual BOOL TryTouch(s32 playerIndex, s32 mode);
     };
 

@@ -190,7 +190,7 @@ public:
     virtual BOOL IsActionPending() {
         return FALSE;
     }
-    virtual s32 CheckRequirement(s32 entryId, u32 amount, s32 includeSingle) {
+    virtual s32 CheckRequirement(s32 entryId, u32 amount, BOOL includeSingle) {
         return 0;
     }
     virtual BOOL TryStartReaction(s32 listId, s32 amount, s32 playerIndex) {
@@ -248,7 +248,7 @@ public:
     virtual s32 ReturnCharacterOne() {
         return 1;
     }
-    virtual void SetAnimUpdatesEnabled(s32 isSet) {
+    virtual void SetAnimUpdatesEnabled(BOOL isSet) {
         if (isSet != 0) {
             mCharacterFlags |= CHARACTER_FLAG_ANIM_UPDATES;
         } else {
@@ -331,32 +331,32 @@ public:
     virtual BOOL StartRiseAwayState(Character *target) {
         return FALSE;
     }
-    virtual s32 StopAndEnterState11() {
-        return 0;
+    virtual BOOL StopAndEnterState11() {
+        return FALSE;
     }
-    virtual s32 RequestSpawnMapChange(s32 spawnId) {
-        return 0;
+    virtual BOOL RequestSpawnMapChange(s32 spawnId) {
+        return FALSE;
     }
-    virtual s32 HoldInCatchState() {
-        return 0;
+    virtual BOOL HoldInCatchState() {
+        return FALSE;
     }
-    virtual s32 StopAndEnterDropWaitState() {
-        return 0;
+    virtual BOOL StopAndEnterDropWaitState() {
+        return FALSE;
     }
-    virtual s32 EndStateHoldAndRemove(Character *character) {
-        return 0;
+    virtual BOOL EndStateHoldAndRemove(Character *character) {
+        return FALSE;
     }
-    virtual s32 EndStateHold(Character *character) {
-        return 0;
+    virtual BOOL EndStateHold(Character *character) {
+        return FALSE;
     }
     virtual BOOL TryStartPlayerLaunch(Character *target) {
         return FALSE;
     }
-    virtual s32 StopAndEnterFallHideState() {
-        return 0;
+    virtual BOOL StopAndEnterFallHideState() {
+        return FALSE;
     }
-    virtual s32 StartLaunchToward(Vec3 *goal) {
-        return 0;
+    virtual BOOL StartLaunchToward(Vec3 *goal) {
+        return FALSE;
     }
     virtual s32 ReturnOneUnused() {
         return 1;
@@ -379,7 +379,7 @@ public:
         return FALSE;
     }
     void ClearPaletteAnim();
-    void SetDamageFlash(s32 isOn);
+    void SetDamageFlash(BOOL isOn);
     s32 GetMoveInputHeading();
 
     /* 370 */ Vec3 mCollisionPush;

@@ -116,7 +116,7 @@ alias ResetToDefaults _ZN10AnimPlayer15ResetToDefaultsEv 0
 alias ResetPlayback _ZN10AnimPlayer13ResetPlaybackEv 0
 alias Rewind _ZN10AnimPlayer6RewindEv 0
 alias ClearVec3Words _Z14ClearVec3WordsP4Vec3 0
-alias RemoveActionControl _Z19RemoveActionControlPvP9Character 0
+alias RemoveActionControl _Z19RemoveActionControlP12CharacterMgrP9Character 0
 alias IsInView _ZN9Character8IsInViewEv 0
 alias GetEightWayAnimIndex _Z20GetEightWayAnimIndexi 0
 alias GetFourWayAnimIndex _Z19GetFourWayAnimIndexi 0
@@ -244,7 +244,7 @@ alias GetDataFileCache _Z16GetDataFileCachev 0
 alias AddCachedDataFile _Z17AddCachedDataFileP13DataFileCacheP14CachedDataFile 0
 alias func_02064f60 _ZN10CollCommonD2Ev 0
 alias InitAnimPlayer _ZN10AnimPlayerC1Ev 0
-alias SetWaitControl _Z14SetWaitControlPvP9Character 0
+alias SetWaitControl _Z14SetWaitControlP12CharacterMgrP9Character 0
 alias func_02004058 _ZN9Character8TryTouchEii 0
 alias GetDirectionAnimIndex _Z21GetDirectionAnimIndexjij 0
 alias ResetBillboardAnim _Z18ResetBillboardAnimP9Billboard 0
@@ -3991,7 +3991,7 @@ alias func_0208d224 _ZN23DictionaryScrollBarCtrl8GetInputEii 0
 alias func_0208d328 _ZN23DictionaryScrollBarCtrl11RefreshKnobEv 0
 alias func_0208d34c _ZN23DictionaryScrollBarCtrl9SetParkedEi 0
 alias func_0208d37c _ZN23DictionaryScrollBarCtrl10InitArrowsEv 0
-alias func_0208d520 _ZN23DictionaryScrollBarCtrl11UpdatePartsEii 0
+alias func_0208d520 _ZN23DictionaryScrollBarCtrl11UpdatePartsEij 0
 alias func_0208d59c _ZN23DictionaryScrollBarCtrlD1Ev 0
 alias func_0208d5e4 _ZN23DictionaryScrollBarCtrlC1Ei 0
 alias func_0208d630 _ZN13ScrollBarCtrl16GetDraggedScrollEjj 0
@@ -4898,7 +4898,7 @@ alias func_0208d6bc _ZN13ScrollBarCtrl8GetInputEii 0
 alias func_0208d7c0 _ZN13ScrollBarCtrl11RefreshKnobEv 0
 alias func_0208d7e4 _ZN13ScrollBarCtrl9SetParkedEi 0
 alias func_0208d814 _ZN13ScrollBarCtrl10InitArrowsEv 0
-alias func_0208d9b8 _ZN13ScrollBarCtrl11UpdatePartsEii 0
+alias func_0208d9b8 _ZN13ScrollBarCtrl11UpdatePartsEij 0
 alias func_0208da60 _ZN13ScrollBarCtrlD1Ev 0
 alias func_0208daa8 _ZN13ScrollBarCtrlC1Ei 0
 alias PressScrollArrow _Z16PressScrollArrowPN13ScrollBarBase8ArrowObjEiii 0

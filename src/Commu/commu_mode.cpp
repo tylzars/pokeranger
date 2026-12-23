@@ -1272,14 +1272,14 @@ CommuScrollBarCtrl::~CommuScrollBarCtrl() {
     }
 }
 
-void CommuScrollBarCtrl::UpdateParts(s32 input, s32 touchY) {
+void CommuScrollBarCtrl::UpdateParts(s32 input, u32 touchY) {
     switch (input) {
         case SCROLL_BAR_INPUT_KNOB:
             mScroll = ComputeScrollFromTouch(this, touchY, 42, 115);
             if (mScrollMax != 0) {
-                if ((u32) touchY < 50) {
+                if (touchY < 50) {
                     SetObjPosition(mArrowObjs[0], 240, 50);
-                } else if ((u32) touchY > 123) {
+                } else if (touchY > 123) {
                     SetObjPosition(mArrowObjs[0], 240, 123);
                 } else {
                     SetObjPosition(mArrowObjs[0], 240, touchY);

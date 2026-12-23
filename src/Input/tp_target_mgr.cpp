@@ -145,7 +145,7 @@ TPTarget *FindTouchedObject(TPTargetMgr *mgr, ScreenPoint *point, s32 mode, s32 
                             continue;
                         }
                     } else if (object->mTouchShape == TOUCH_SHAPE_CUSTOM) {
-                        if (!object->ContainsPoint(point->mX, point->mY)) {
+                        if (object->ContainsPoint(point->mX, point->mY) == FALSE) {
                             continue;
                         }
                     } else {

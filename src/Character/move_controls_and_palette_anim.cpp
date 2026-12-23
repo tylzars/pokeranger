@@ -31,11 +31,11 @@ void Character::ClearPaletteAnim() {
 }
 
 static inline s32 WrapHeading(s32 heading) {
-    if (heading > 0x3244) {
-        heading = heading - FX_DivS32(heading + 0x3244, 0x6488) * 0x6488;
-    } else if (heading < -0x3244) {
+    if (heading > RADIANS_HALF_TURN) {
+        heading = heading - FX_DivS32(heading + RADIANS_HALF_TURN, RADIANS_FULL_TURN) * RADIANS_FULL_TURN;
+    } else if (heading < -RADIANS_HALF_TURN) {
         s32 magnitude = heading < 0 ? -heading : heading;
-        heading = heading + FX_DivS32(magnitude + 0x3244, 0x6488) * 0x6488;
+        heading = heading + FX_DivS32(magnitude + RADIANS_HALF_TURN, RADIANS_FULL_TURN) * RADIANS_FULL_TURN;
     }
     return heading;
 }
@@ -141,23 +141,23 @@ void ControlTurn::UpdateControl(Character *owner) {
         angle = mTargetHeading;
         angle = WrapHeading(angle);
         if (angle > 0x2bfc) {
-            angle = 0x3244;
+            angle = RADIANS_HALF_TURN;
         } else if (angle > 0x1f6b) {
             angle = 0x25b3;
         } else if (angle > 0x12da) {
-            angle = 0x1922;
+            angle = RADIANS_QUARTER_TURN;
         } else if (angle > 0x649) {
-            angle = 0xc91;
+            angle = RADIANS_EIGHTH_TURN;
         } else if (angle > -0x648) {
             angle = 0;
         } else if (angle > -0x12d9) {
-            angle = -0xc91;
+            angle = -RADIANS_EIGHTH_TURN;
         } else if (angle > -0x1f6a) {
-            angle = -0x1922;
+            angle = -RADIANS_QUARTER_TURN;
         } else if (angle > -0x2bfb) {
             angle = -0x25b3;
         } else {
-            angle = 0x3244;
+            angle = RADIANS_HALF_TURN;
         }
         mTargetHeading = angle;
     }

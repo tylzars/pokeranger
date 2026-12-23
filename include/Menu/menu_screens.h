@@ -493,7 +493,7 @@ public:
 
     virtual void InitArrows() = 0;
     virtual void SetParked(BOOL parked) = 0;
-    virtual void UpdateParts(s32 input, s32 touchY) = 0;
+    virtual void UpdateParts(s32 input, u32 touchY) = 0;
     virtual void RefreshKnob() = 0;
     virtual s32 GetInput(s32 touchX, s32 touchY) = 0;
     virtual s32 GetDraggedScroll(u32 touchX, u32 touchY) = 0;
@@ -515,7 +515,7 @@ public:
     ~ScrollBarCtrl();
     virtual void InitArrows();
     virtual void SetParked(BOOL parked);
-    virtual void UpdateParts(s32 input, s32 touchY);
+    virtual void UpdateParts(s32 input, u32 touchY);
     virtual void RefreshKnob();
     virtual s32 GetInput(s32 touchX, s32 touchY);
     virtual s32 GetDraggedScroll(u32 touchX, u32 touchY);
@@ -540,7 +540,7 @@ public:
     ~DictionaryScrollBarCtrl();
     virtual void InitArrows();
     virtual void SetParked(BOOL parked);
-    virtual void UpdateParts(s32 input, s32 touchY);
+    virtual void UpdateParts(s32 input, u32 touchY);
     virtual void RefreshKnob();
     virtual s32 GetInput(s32 touchX, s32 touchY);
     virtual s32 GetDraggedScroll(u32 touchX, u32 touchY);

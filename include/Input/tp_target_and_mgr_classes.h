@@ -27,8 +27,8 @@ public:
     virtual ~TPTarget();
     virtual void SetTouchOwner(Character *owner);
     virtual Character *GetTouchOwner();
-    virtual s32 ContainsPoint(s32 touchX, s32 touchY) {
-        return 0;
+    virtual BOOL ContainsPoint(s32 touchX, s32 touchY) {
+        return FALSE;
     }
     virtual void UpdateTouchArea() {}
     virtual BOOL TryTouch(s32 playerIndex, s32 mode) {

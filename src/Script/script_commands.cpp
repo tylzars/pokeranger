@@ -4561,7 +4561,7 @@ s32 ScriptThread::ScriptExecPlayer(BOOL isWaiting) {
         case 23: {
             Character *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
             if (character != NULL) {
-                ((Player *) character)->SetSecondPose(mStack[mStackTop--] != 0 ? 1 : 0);
+                ((Player *) character)->SetSecondPose(mStack[mStackTop--] != 0 ? TRUE : FALSE);
             } else {
                 mStackTop = mStackTop - 1;
             }

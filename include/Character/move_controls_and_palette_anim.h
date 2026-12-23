@@ -170,7 +170,7 @@ public:
 
 class ControlRunCurve : public ControlTurn {
 public:
-    ControlRunCurve(s32 a, s32 b, s32 c) : ControlTurn(a, 0x3244), mEndHeading(b), mCurveDelayTimer(c) {}
+    ControlRunCurve(s32 a, s32 b, s32 c) : ControlTurn(a, RADIANS_HALF_TURN), mEndHeading(b), mCurveDelayTimer(c) {}
     virtual ~ControlRunCurve() {}
     virtual void UpdateControl(Character *owner);
 

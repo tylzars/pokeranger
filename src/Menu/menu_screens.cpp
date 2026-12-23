@@ -2121,7 +2121,7 @@ ScrollBarCtrl::~ScrollBarCtrl() {
     }
 }
 
-void ScrollBarCtrl::UpdateParts(s32 input, s32 touchY) {
+void ScrollBarCtrl::UpdateParts(s32 input, u32 touchY) {
     switch (input) {
         case SCROLL_BAR_INPUT_KNOB:
             if ((GetHeldKeys(&gInputMgr->mInput) & KEY_TOUCH) == 0) {
@@ -2129,9 +2129,9 @@ void ScrollBarCtrl::UpdateParts(s32 input, s32 touchY) {
             } else {
                 mScroll = ComputeScrollFromTouch(this, touchY, 73, 150);
                 if (mScrollMax != 0) {
-                    if ((u32) touchY < 73) {
+                    if (touchY < 73) {
                         SetObjPosition(mArrows[0], mX, 73);
-                    } else if ((u32) touchY > 150) {
+                    } else if (touchY > 150) {
                         SetObjPosition(mArrows[0], mX, 150);
                     } else {
                         SetObjPosition(mArrows[0], mX, touchY);
@@ -2276,14 +2276,14 @@ DictionaryScrollBarCtrl::~DictionaryScrollBarCtrl() {
     }
 }
 
-void DictionaryScrollBarCtrl::UpdateParts(s32 input, s32 touchY) {
+void DictionaryScrollBarCtrl::UpdateParts(s32 input, u32 touchY) {
     switch (input) {
         case SCROLL_BAR_INPUT_KNOB:
             mScroll = ComputeScrollFromTouch(this, touchY, 65, 152);
             if (mScrollMax != 0) {
-                if ((u32) touchY < 65) {
+                if (touchY < 65) {
                     SetObjPosition(mArrows[0], mX, 65);
-                } else if ((u32) touchY > 152) {
+                } else if (touchY > 152) {
                     SetObjPosition(mArrows[0], mX, 152);
                 } else {
                     SetObjPosition(mArrows[0], mX, touchY);

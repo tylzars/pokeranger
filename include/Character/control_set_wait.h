@@ -3,4 +3,4 @@
 #include "types.h"
 #include "Character/control_remove.h"
 
-void SetWaitControl(void *mgr, Character *character);
+void SetWaitControl(CharacterMgr *mgr, Character *character);

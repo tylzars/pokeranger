@@ -116,7 +116,7 @@ _ZN18CommuScrollBarCtrl8GetInputEii kind:function(thumb,size=0x104) addr:0x02105
 _ZN18CommuScrollBarCtrl11RefreshKnobEv kind:function(thumb,size=0x22) addr:0x0210514c
 _ZN18CommuScrollBarCtrl9SetParkedEi kind:function(thumb,size=0x3a) addr:0x02105170
 _ZN18CommuScrollBarCtrl10InitArrowsEv kind:function(thumb,size=0x20c) addr:0x021051ac
-_ZN18CommuScrollBarCtrl11UpdatePartsEii kind:function(thumb,size=0x68) addr:0x021053b8
+_ZN18CommuScrollBarCtrl11UpdatePartsEij kind:function(thumb,size=0x68) addr:0x021053b8
 _ZN18CommuScrollBarCtrlD1Ev kind:function(thumb,size=0x48) addr:0x02105420
 _ZN18CommuScrollBarCtrlC1Ei kind:function(thumb,size=0x48) addr:0x02105468
 _ZN18CommuScrollBarCtrl13CommuArrowObj11ShowBrieflyEv kind:function(thumb,size=0x10) addr:0x021054b0
@@ -276,11 +276,11 @@ gEggScript2 kind:data(any) addr:0x02107c18 local
 @17749 kind:data(any) addr:0x021080c0 local
 @17750 kind:data(any) addr:0x021080e0 local
 @17973 kind:data(any) addr:0x02108100 local
-@18300 kind:data(any) addr:0x0210811c local
-@18613 kind:data(any) addr:0x02108130 local
-@18614 kind:data(any) addr:0x02108148 local
-@19413 kind:data(any) addr:0x02108168 local
-@19414 kind:data(any) addr:0x02108180 local
+@18298 kind:data(any) addr:0x0210811c local
+@18611 kind:data(any) addr:0x02108130 local
+@18612 kind:data(any) addr:0x02108148 local
+@19411 kind:data(any) addr:0x02108168 local
+@19412 kind:data(any) addr:0x02108180 local
 _ZTV13ModeCommuInit kind:data(any) addr:0x02108198 weak
 data_ov013_021081a0 kind:data(any) addr:0x021081a0
 _ZTVN12CommuEggCtrl8CommuEggE kind:data(any) addr:0x02108380 weak

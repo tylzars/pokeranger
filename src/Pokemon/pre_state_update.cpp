@@ -43,7 +43,7 @@ void StopActionEffect(Pokemon *object) {
     object->mActionEffectTimer = 0;
 }
 
-int IsActionEffectActive(Pokemon *object) {
+BOOL IsActionEffectActive(Pokemon *object) {
     if (object->GetIdleAction() == 9 && (s32) object->mActionEffectTimer > 0) {
         return TRUE;
     }
@@ -92,14 +92,14 @@ BOOL UpdateTimersAndFollow(Pokemon *object) {
         if (timeLeft == 0) {
             if (*(s32 *) &object->mPokemonFlags & POKEMON_FLAG_CONDITION8) {
                 object->mPokemonFlags &= ~POKEMON_FLAG_CONDITION8;
-                SetCondition8Effect(object, 0);
+                SetCondition8Effect(object, FALSE);
             }
             if (*(s32 *) &object->mPokemonFlags & POKEMON_FLAG_CONDITION2) {
                 object->mPokemonFlags &= ~POKEMON_FLAG_CONDITION2;
             }
             if (*(s32 *) &object->mPokemonFlags & POKEMON_FLAG_CONDITION4) {
                 object->mPokemonFlags &= ~POKEMON_FLAG_CONDITION4;
-                SetCondition4Effect(object, 0);
+                SetCondition4Effect(object, FALSE);
             }
             if (*(s32 *) &object->mPokemonFlags & 0x800) {
                 object->mPokemonFlags &= 0xfffff7ff;
@@ -187,7 +187,7 @@ BOOL UpdateTimersAndFollow(Pokemon *object) {
         }
     } else if (object->mKind == 1) {
         UpdateFollowPoint(object);
-        if (object->mViewWarpDisabled == 0 && TryWarpOffView(object) != 0) {
+        if (object->mViewWarpDisabled == 0 && TryWarpOffView(object) != FALSE) {
             return TRUE;
         }
     }
@@ -229,7 +229,7 @@ void UpdateFollowPoint(Pokemon *object) {
     if (count == 3) {
         switch (member) {
             case 1:
-                angle = 0x1922;
+                angle = RADIANS_QUARTER_TURN;
                 break;
 
             case 2:
@@ -238,21 +238,19 @@ void UpdateFollowPoint(Pokemon *object) {
         }
 
     } else {
-        angle = WrapRadians(0x6488 / (count - 1) * (member - 1));
+        angle = WrapRadians(RADIANS_FULL_TURN / (count - 1) * (member - 1));
     }
     sine = LookupSin(angle);
     point->x += sine * 0x1400 >> 12;
-    point->z +=
-        gSinCosTable[(((((angle < 0) ? (-angle) : (angle)) << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * 0x1400 >> 12;
+    point->z += gSinCosTable[RADIANS_SIN_COS_INDEX(angle < 0 ? -angle : angle) + 1] * 0x1400 >> 12;
     for (s32 step = 0; step < count; step++) {
         if (angle >= 0) {
-            sine = *((s16 *) ((u8 *) gSinCosTable + (((angle << 16) / 0x6488 & 0xffff) >> 4) * 4));
+            sine = *((s16 *) ((u8 *) gSinCosTable + (((angle << 16) / RADIANS_FULL_TURN & 0xffff) >> 4) * 4));
         } else {
-            sine = -*((s16 *) ((u8 *) gSinCosTable + (((-angle << 16) / 0x6488 & 0xffff) >> 4) * 4));
+            sine = -*((s16 *) ((u8 *) gSinCosTable + (((-angle << 16) / RADIANS_FULL_TURN & 0xffff) >> 4) * 4));
         }
         point->x += sine * 0xa00 >> 12;
-        point->z +=
-            gSinCosTable[(((((angle < 0) ? (-angle) : (angle)) << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * 0xa00 >> 12;
+        point->z += gSinCosTable[RADIANS_SIN_COS_INDEX(angle < 0 ? -angle : angle) + 1] * 0xa00 >> 12;
         if (object->IsBlockedPosition(point) != FALSE) {
             if (step <= 2) {
                 object->mFollowsAtSide = 1;
@@ -260,21 +258,19 @@ void UpdateFollowPoint(Pokemon *object) {
                 return;
             }
             if (angle >= 0) {
-                sine = *((s16 *) ((s32) gSinCosTable + (((angle << 16) / 0x6488 & 0xffff) >> 4) * 4));
+                sine = *((s16 *) ((s32) gSinCosTable + (((angle << 16) / RADIANS_FULL_TURN & 0xffff) >> 4) * 4));
             } else {
-                sine = -*((s16 *) ((s32) gSinCosTable + (((-angle << 16) / 0x6488 & 0xffff) >> 4) * 4));
+                sine = -*((s16 *) ((s32) gSinCosTable + (((-angle << 16) / RADIANS_FULL_TURN & 0xffff) >> 4) * 4));
             }
             point->x -= sine * 0xa00 >> 12;
-            point->z -=
-                gSinCosTable[(((((angle < 0) ? (-angle) : (angle)) << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * 0xa00 >>
-                12;
+            point->z -= gSinCosTable[RADIANS_SIN_COS_INDEX(angle < 0 ? -angle : angle) + 1] * 0xa00 >> 12;
             return;
         }
     }
 }
 
 // When off view and allowed to skip ahead, moves the member to its skip spot if that is off view too.
-int TryWarpOffView(Pokemon *object) {
+BOOL TryWarpOffView(Pokemon *object) {
     s32 range;
     if (object->IsInView() == FALSE) {
         int player = object->GetCharacterPartyIndex();

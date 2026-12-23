@@ -13,4 +13,4 @@ struct ObjDescName {
 BOOL LoadObjDescEntries(CachedDataFileRef *fileRef, const char *fileName, const ObjDescName *entryNames, s32 count,
                         ObjDescEntry **entries);
 void TurnCharacterTowardHeading(Character *character, s32 targetHeading);
-void SetCharacterTurnEnabled(Character *character, s32 enabled);
+void SetCharacterTurnEnabled(Character *character, BOOL enabled);

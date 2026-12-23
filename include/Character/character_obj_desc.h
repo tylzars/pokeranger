@@ -5,4 +5,4 @@
 
 class Character;
 
-BOOL SetCharacterObjDesc(Character *character, int descIndex);
+BOOL SetCharacterObjDesc(Character *character, s32 descIndex);

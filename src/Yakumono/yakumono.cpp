@@ -230,7 +230,7 @@ Yakumono::Yakumono(MapObjectSpawnParams *spawnParams, Map *map)
                                GetObjDescs());
         }
         ObjDescEntry **objDescs = GetObjDescs();
-        AllocBillboardDescTexture(this, objDescs, 19, 1);
+        AllocBillboardDescTexture(this, objDescs, 19, TRUE);
     } else {
         for (int i = 0; i < 19; i++) {
             mObjDescs[i] = 0;

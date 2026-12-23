@@ -120,7 +120,7 @@ Item::Item(MapObjectSpawnParams *spawn, Map *map, Character *collector) : Charac
     if (path != NULL &&
         LoadObjDescEntries((CachedDataFileRef *) &mDataFileRef, path, gItemObjDescNames, 2, GetObjDescs()) != FALSE) {
         billboardFiles = GetObjDescs();
-        AllocBillboardDescTexture(this, billboardFiles, 2, 1);
+        AllocBillboardDescTexture(this, billboardFiles, 2, TRUE);
     } else {
         for (i = 0; i < 2; i++) {
             mBillboardFiles[i] = NULL;

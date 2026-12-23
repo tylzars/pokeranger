@@ -211,29 +211,32 @@ void TurnCharacterTowardHeading(Character *character, s32 targetHeading) {
     s32 turnStep = character->mTurnPerFrame;
     s32 heading = character->mCharacterHeading;
     s32 difference = targetHeading - heading;
-    if (difference > 0x3244) {
-        difference -= FX_DivS32(difference + 0x3244, 0x6488) * 0x6488;
-    } else if (difference < -0x3244) {
-        difference += FX_DivS32((difference < 0 ? -difference : difference) + 0x3244, 0x6488) * 0x6488;
+    if (difference > RADIANS_HALF_TURN) {
+        difference -= FX_DivS32(difference + RADIANS_HALF_TURN, RADIANS_FULL_TURN) * RADIANS_FULL_TURN;
+    } else if (difference < -RADIANS_HALF_TURN) {
+        difference +=
+            FX_DivS32((difference < 0 ? -difference : difference) + RADIANS_HALF_TURN, RADIANS_FULL_TURN) *
+            RADIANS_FULL_TURN;
     }
     if ((difference < 0 ? -difference : difference) < turnStep) {
         heading = targetHeading;
-    } else if ((difference < 0 ? -difference : difference) == 0x3244) {
+    } else if ((difference < 0 ? -difference : difference) == RADIANS_HALF_TURN) {
         heading += turnStep;
     } else if (difference > 0) {
         heading += turnStep;
     } else if (difference < 0) {
         heading -= turnStep;
     }
-    if (heading > 0x3244) {
-        heading -= FX_DivS32(heading + 0x3244, 0x6488) * 0x6488;
-    } else if (heading < -0x3244) {
-        heading += FX_DivS32((heading < 0 ? -heading : heading) + 0x3244, 0x6488) * 0x6488;
+    if (heading > RADIANS_HALF_TURN) {
+        heading -= FX_DivS32(heading + RADIANS_HALF_TURN, RADIANS_FULL_TURN) * RADIANS_FULL_TURN;
+    } else if (heading < -RADIANS_HALF_TURN) {
+        heading +=
+            FX_DivS32((heading < 0 ? -heading : heading) + RADIANS_HALF_TURN, RADIANS_FULL_TURN) * RADIANS_FULL_TURN;
     }
     character->mCharacterHeading = heading;
 }
 
-void SetCharacterTurnEnabled(Character *character, s32 enabled) {
+void SetCharacterTurnEnabled(Character *character, BOOL enabled) {
     if (enabled) {
         if ((character->mCharacterFlags & CHARACTER_FLAG_TURN_ENABLED) == 0) {
             character->mCharacterFlags |= CHARACTER_FLAG_TURN_ENABLED;
@@ -265,11 +268,11 @@ BOOL LoadObjDescEntries(CachedDataFileRef *fileRef, const char *fileName, const 
 }
 
 // Texture memory sized for the largest of the ObjDesc entries.
-void AllocBillboardDescTexture(Billboard *billboard, ObjDescEntry **entries, s32 count, s32 streamed) {
+void AllocBillboardDescTexture(Billboard *billboard, ObjDescEntry **entries, s32 count, BOOL streamed) {
     u32 textureSize = 0;
     u32 paletteSize = 0;
     s32 entryIndex;
-    if (streamed != 0) {
+    if (streamed != FALSE) {
         for (entryIndex = 0; entryIndex < count; entryIndex++) {
             ObjDescEntry *entry = entries[entryIndex];
             if (entry != NULL) {
@@ -320,7 +323,7 @@ ObjDescEntry *Pokemon::FindPokemonDataFileRefEntry(const char *name) {
     return NULL;
 }
 
-BOOL SetCharacterObjDesc(Character *character, int descIndex) {
+BOOL SetCharacterObjDesc(Character *character, s32 descIndex) {
     ObjDescEntry **descs = character->GetObjDescs();
     if (descs != NULL && descs[descIndex] != NULL) {
         SetBillboardDataAndRestart(*character, descs[descIndex]);
@@ -332,16 +335,16 @@ BOOL SetCharacterObjDesc(Character *character, int descIndex) {
 
 // Quarter sectors; a heading exactly on an axis takes one side by the previous index.
 s32 GetFourWayAnimIndexFromPrev(u32 prevIndex, s32 heading) {
-    if (heading == 12868 || heading == -12868) {
+    if (heading == RADIANS_HALF_TURN || heading == -RADIANS_HALF_TURN) {
         if (prevIndex - 2 <= 1) {
             return 3;
         }
         return 0;
     }
-    if (heading < -6434) {
+    if (heading < -RADIANS_QUARTER_TURN) {
         return 3;
     }
-    if (heading == -6434) {
+    if (heading == -RADIANS_QUARTER_TURN) {
         if (prevIndex == 3 || prevIndex == 0) {
             return 3;
         }
@@ -356,10 +359,10 @@ s32 GetFourWayAnimIndexFromPrev(u32 prevIndex, s32 heading) {
         }
         return 1;
     }
-    if (heading < 6434) {
+    if (heading < RADIANS_QUARTER_TURN) {
         return 1;
     }
-    if (heading == 6434) {
+    if (heading == RADIANS_QUARTER_TURN) {
         if (prevIndex - 1 <= 1) {
             return 1;
         }
@@ -375,10 +378,10 @@ s32 GetSixWayAnimIndex(s32 heading) {
     if (heading < -8042) {
         return 5;
     }
-    if (heading <= -3217) {
+    if (heading <= -RADIANS_EIGHTH_TURN) {
         return 4;
     }
-    if (heading < 3217) {
+    if (heading < RADIANS_EIGHTH_TURN) {
         return 3;
     }
     if (heading < 8042) {
@@ -394,10 +397,10 @@ s32 GetFourWayAnimIndex(s32 heading) {
     if (heading < -9651) {
         return 0;
     }
-    if (heading <= -3217) {
+    if (heading <= -RADIANS_EIGHTH_TURN) {
         return 3;
     }
-    if (heading < 3217) {
+    if (heading < RADIANS_EIGHTH_TURN) {
         return 2;
     }
     if (heading <= 9651) {
@@ -407,7 +410,7 @@ s32 GetFourWayAnimIndex(s32 heading) {
 }
 
 s32 GetEightWayAnimIndex(s32 heading) {
-    return FX_DivS32(14476 - heading, 3217) & 7;
+    return FX_DivS32(14476 - heading, RADIANS_EIGHTH_TURN) & 7;
 }
 
 // Anim index for a heading under the direction mode given.
@@ -427,7 +430,7 @@ s32 GetDirectionAnimIndex(u32 prevIndex, s32 heading, u32 directionMode) {
             index = GetFourWayAnimIndexFromPrev(prevIndex, heading);
             break;
         case FACING_MODE_TWO_WAY:
-            if (heading == 0 || heading == 0x3244 || heading == -0x3244) {
+            if (heading == 0 || heading == RADIANS_HALF_TURN || heading == -RADIANS_HALF_TURN) {
                 if (prevIndex == 1) {
                     index = 1;
                 } else {
@@ -466,7 +469,7 @@ s32 Character::GetMoveInputHeading() {
 }
 
 // Turning it on checks only the hold flag; turning it off clears both flags and stops the effect.
-void SetCondition8EffectHold(Character *character, int enabled) {
+void SetCondition8EffectHold(Character *character, BOOL enabled) {
     if (enabled) {
         if ((character->mConditionFlags & CONDITION_FLAG_CONDITION8_HOLD) == 0) {
             Vec3 offset;
@@ -493,7 +496,7 @@ void SetCondition8EffectHold(Character *character, int enabled) {
 }
 
 // Turning it on does nothing while either condition 8 flag is set; turning it off clears both flags.
-void SetCondition8Effect(Character *character, int enabled) {
+void SetCondition8Effect(Character *character, BOOL enabled) {
     if (enabled) {
         if ((*(const u16 *) &character->mConditionFlags & CONDITION_FLAGS_CONDITION8) <= 0) {
             Vec3 offset;
@@ -512,11 +515,11 @@ void SetCondition8Effect(Character *character, int enabled) {
             character->mCondition8Effect.mSerial = effectHandle.mSerial;
         }
     } else {
-        SetCondition8EffectHold(character, 0);
+        SetCondition8EffectHold(character, FALSE);
     }
 }
 
-void Player::SetConditionFlag20(s32 enabled) {
+void Player::SetConditionFlag20(BOOL enabled) {
     if (enabled) {
         if ((mConditionFlags & 0x20) == 0) {
             mConditionFlags |= 0x20;
@@ -526,7 +529,7 @@ void Player::SetConditionFlag20(s32 enabled) {
     }
 }
 
-void Player::SetConditionFlag80(s32 enabled) {
+void Player::SetConditionFlag80(BOOL enabled) {
     if (enabled) {
         if ((mConditionFlags & 0x80) == 0) {
             mConditionFlags |= 0x80;
@@ -536,7 +539,7 @@ void Player::SetConditionFlag80(s32 enabled) {
     }
 }
 
-void SetCondition4EffectHold(Character *character, int enabled) {
+void SetCondition4EffectHold(Character *character, BOOL enabled) {
     if (enabled) {
         if ((character->mConditionFlags & CONDITION_FLAG_CONDITION4_HOLD) == 0) {
             character->mConditionFlags |= CONDITION_FLAG_CONDITION4_HOLD;
@@ -556,7 +559,7 @@ struct UnusedWord {
     ~UnusedWord() {}
 };
 
-void SetCondition4Effect(Character *character, int enabled) {
+void SetCondition4Effect(Character *character, BOOL enabled) {
     UnusedWord unused;
     if (enabled) {
         if ((*(const u16 *) &character->mConditionFlags & CONDITION_FLAGS_CONDITION4) <= 0) {
@@ -564,11 +567,11 @@ void SetCondition4Effect(Character *character, int enabled) {
             character->mCondition4Frames = 0;
         }
     } else {
-        SetCondition4EffectHold(character, 0);
+        SetCondition4EffectHold(character, FALSE);
     }
 }
 
-void Character::SetDamageFlash(s32 isOn) {
+void Character::SetDamageFlash(BOOL isOn) {
     if (isOn) {
         if ((mConditionFlags & CONDITION_FLAG_DAMAGE_FLASH) == 0) {
             mConditionFlags |= CONDITION_FLAG_DAMAGE_FLASH;
@@ -634,7 +637,7 @@ void UpdateCharacterTintAndEffects(Character *character) {
     } else if ((flags & CONDITION_FLAG_CONDITION8_EFFECT) != 0) {
         // This condition blinks once, for two seconds, then turns into the pulsing one above.
         if (character->mConditionFrames == 120) {
-            SetCondition8EffectHold(character, 1);
+            SetCondition8EffectHold(character, TRUE);
         } else {
             cycleFrame = character->mConditionFrames % 120;
             if (cycleFrame == 0) {
@@ -665,7 +668,7 @@ void UpdateCharacterTintAndEffects(Character *character) {
     } else if ((flags & CONDITION_FLAG_CONDITION4_EFFECT) != 0) {
         character->mCondition4Frames++;
         if (character->mCondition4Frames == 120) {
-            SetCondition4EffectHold(character, 1);
+            SetCondition4EffectHold(character, TRUE);
         }
     }
     // The other pair of conditions keeps one effect alive that follows the character.
@@ -1374,7 +1377,7 @@ Control *FindFreeControl(CharacterMgr *mgr) {
     controls = mgr->mControls;
     for (i = 0; i < mgr->mCharacterCount; i++) {
         control = (Control *) (controls + i);
-        if (control->IsInUse() == 0) {
+        if (control->IsInUse() == FALSE) {
             return control;
         }
     }
@@ -1826,7 +1829,7 @@ s32 SpawnItemAtPoint(CharacterMgr *mgr, u32 characterId, Vec3 *point) {
     return -1;
 }
 
-void RemoveActionControl(void *mgr, Character *character) {
+void RemoveActionControl(CharacterMgr *mgr, Character *character) {
     if (character != NULL) {
         if (character->mControl != NULL) {
             character->mControl->~Control();
@@ -1843,7 +1846,7 @@ void RemoveAllActionControls(CharacterMgr *manager) {
     }
 }
 
-void SetWaitControl(void *mgr, Character *character) {
+void SetWaitControl(CharacterMgr *mgr, Character *character) {
     ControlWait *control;
     if (character != NULL) {
         RemoveActionControl(mgr, character);

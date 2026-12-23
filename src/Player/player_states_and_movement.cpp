@@ -651,16 +651,16 @@ Player::Player(PlayerMemberRecord *spawn, Map *map)
         self->SetupMoveParams();
         self->EnterRestState();
         if (self->mStatusValues.mSlowTimer != 0) {
-            SetCondition8EffectHold(self, 1);
+            SetCondition8EffectHold(self, TRUE);
         }
         if (self->mStatusValues.mConditionFlag20Status != 0) {
-            self->SetConditionFlag20(1);
+            self->SetConditionFlag20(TRUE);
         }
         if (self->mStatusValues.mConditionFlag80Status != 0) {
-            self->SetConditionFlag80(1);
+            self->SetConditionFlag80(TRUE);
         }
         if (self->mStatusValues.mCondition4Timer != 0) {
-            SetCondition4Effect(self, 1);
+            SetCondition4Effect(self, TRUE);
             self->SetRandomInputRotation();
         }
         if ((self->mStatusValues.mStatusFlags & PLAYER_STATUS_FLAG_HOVERING) > 0) {
@@ -1005,7 +1005,7 @@ BOOL Player::SetupFallPastCells() {
 
 BOOL Player::StartFallPastCells() {
     s32 isSetUp = SetupFallPastCells();
-    SetCharacterTurnEnabled(this, 0);
+    SetCharacterTurnEnabled(this, FALSE);
     return isSetUp;
 }
 
@@ -1055,7 +1055,7 @@ BOOL Player::SetupJump(s32 cellsX, s32 cellsZ, s32 jumpKind) {
     mJumpGravity = (mPlayerParams->mJumpData[mJumpKind].mGravity << 9) / 3600;
     mJumpFrameCount = DivideFixed(mJumpRiseSpeed, mJumpGravity) << 1;
     mJumpHeight = 0;
-    SetCharacterTurnEnabled(this, 0);
+    SetCharacterTurnEnabled(this, FALSE);
     return TRUE;
 }
 
@@ -1089,7 +1089,7 @@ BOOL Player::SetupJumpDown() {
     mJumpRiseSpeed = 0;
     mJumpGravity = (mPlayerParams->mGravity << 9) / 3600;
     mJumpHeight = 0;
-    SetCharacterTurnEnabled(this, 0);
+    SetCharacterTurnEnabled(this, FALSE);
     return TRUE;
 }
 
@@ -1106,7 +1106,7 @@ BOOL Player::SetupJumpTo(Vec3 *goal) {
     mJumpGravity = (mPlayerParams->mJumpData[1].mGravity << 9) / 3600;
     mJumpFrameCount = DivideFixed(mJumpRiseSpeed, mJumpGravity) << 1;
     mJumpHeight = 0;
-    SetCharacterTurnEnabled(this, 0);
+    SetCharacterTurnEnabled(this, FALSE);
     return TRUE;
 }
 
@@ -1251,7 +1251,7 @@ BOOL Player::SetupFall() {
     mJumpRiseSpeed = 0;
     mJumpGravity = (mPlayerParams->mGravity << 9) / 3600;
     mJumpHeight = 0;
-    SetCharacterTurnEnabled(this, 0);
+    SetCharacterTurnEnabled(this, FALSE);
     return TRUE;
 }
 
@@ -1296,13 +1296,13 @@ BOOL Player::FindFreeSpotBelow(Vec3 *spot) {
 // Faces down the screen and stops the move input from turning the player, for a ladder.
 s32 Player::FaceDownAndDisableTurn() {
     SetHeading(RADIANS_HALF_TURN);
-    SetCharacterTurnEnabled(this, 0);
+    SetCharacterTurnEnabled(this, FALSE);
     return TRUE;
 }
 
-s32 Player::FaceDownAndEnableTurn() {
+BOOL Player::FaceDownAndEnableTurn() {
     SetHeading(RADIANS_HALF_TURN);
-    SetCharacterTurnEnabled(this, 1);
+    SetCharacterTurnEnabled(this, TRUE);
     mAutoRunVelocityZ = 0;
     return TRUE;
 }
@@ -1530,7 +1530,8 @@ BOOL Player::TryUseLadder() {
 
 BOOL Player::TryEnterAutoRunState() {
     if (mAccessMap != NULL && mAccessMap->mMapId == MAP_CAVE2_P && mTerrainEnabled != 0 &&
-        (mState == PLAYER_STATE_REST || ((u32) (mState - PLAYER_STATE_TURN) <= 3)) && FaceDownAndEnableTurn() != 0) {
+        (mState == PLAYER_STATE_REST || ((u32) (mState - PLAYER_STATE_TURN) <= 3)) &&
+            FaceDownAndEnableTurn() != FALSE) {
         EnterAutoRunState();
         return TRUE;
     }
@@ -1619,12 +1620,12 @@ void Player::ApplyHitArea(HitArea *area) {
     }
     if (typeBits & HIT_AREA_KIND_CONDITION4) {
         StartCondition4Timer();
-        SetCondition4Effect(this, 1);
+        SetCondition4Effect(this, TRUE);
         statused = 1;
     }
     if (typeBits & HIT_AREA_KIND_CONDITION8) {
         StartSlowTimer();
-        SetCondition8Effect(this, 1);
+        SetCondition8Effect(this, TRUE);
         statused = 1;
     }
     if (typeBits & HIT_AREA_KIND_PLAYER_PUSH_BACK) {
@@ -1650,7 +1651,7 @@ void Player::ApplyHitArea(HitArea *area) {
         } else {
             EnterDamageState(&push, (mPlayerParams->mKnockbackGravity << 9) / 3600);
         }
-        SetDamageFlash(1);
+        SetDamageFlash(TRUE);
         mUpdateHoldTimer = mPlayerParams->mKnockbackHoldFrameCount;
         s32 invincibleFrameCount = mPlayerParams->mKnockbackInvincibleFrameCount;
         mInvincibleTimer = invincibleFrameCount;
@@ -1824,7 +1825,7 @@ void Player::ReleaseRide() {
 
 void Player::SetupRide(s32 rideKind, BOOL loadFile) {
     Vec3 scale;
-    if (loadFile != 0) {
+    if (loadFile != FALSE) {
         if (mRideKind != PLAYER_RIDE_KIND_NONE) {
             ReleaseRide();
         }
@@ -1871,7 +1872,7 @@ void Player::CreatePoseKoBillboard() {
     if (mObjDescs[19] != 0) {
         mExtraBillboard = AllocBillboard(gBillboardPool);
         if (mExtraBillboard != NULL) {
-            AllocBillboardDescTexture(mExtraBillboard, mObjDescs, 31, 1);
+            AllocBillboardDescTexture(mExtraBillboard, mObjDescs, 31, TRUE);
             SetVec(&scale, 0x10000, 0x10000, 0x1000);
             Billboard *billboard = mExtraBillboard;
             billboard->mScale.x = scale.x;
@@ -2015,7 +2016,7 @@ void Player::EnterLadderWaitState() {
     mHitAreaEnabled = 1;
     mTerrainEnabled = 1;
     SetCharacterHeading(this, 0);
-    SetCharacterTurnEnabled(this, 0);
+    SetCharacterTurnEnabled(this, FALSE);
 }
 
 void Player::EnterLadderDownWaitState() {
@@ -2026,7 +2027,7 @@ void Player::EnterLadderDownWaitState() {
     mHitAreaEnabled = 1;
     mTerrainEnabled = 1;
     SetCharacterHeading(this, RADIANS_HALF_TURN);
-    SetCharacterTurnEnabled(this, 0);
+    SetCharacterTurnEnabled(this, FALSE);
 }
 
 void Player::EnterJumpStartState() {
@@ -2129,7 +2130,7 @@ void Player::EnterDamageState(Vec3 *push, s32 gravity) {
     if (VEC_Mag(push) > 0) {
         SetCharacterHeading(this, FX_Atan2(push->x, push->z));
     }
-    SetCharacterTurnEnabled(this, 0);
+    SetCharacterTurnEnabled(this, FALSE);
     mInvincibleTimerPaused = 1;
 }
 
@@ -2182,7 +2183,7 @@ void Player::EnterState48(Vec3 *push) {
     if (VEC_Mag(push) > 0) {
         SetCharacterHeading(this, FX_Atan2(push->x, push->z));
     }
-    SetCharacterTurnEnabled(this, 0);
+    SetCharacterTurnEnabled(this, FALSE);
     mUpdateHoldTimer = mPlayerParams->mState48HoldFrameCount;
     s32 invincibleFrameCount = mPlayerParams->mState48InvincibleFrameCount;
     mInvincibleTimer = invincibleFrameCount;
@@ -2206,8 +2207,8 @@ void Player::EnterState49(Vec3 *push) {
     if (VEC_Mag(push) > 0) {
         SetCharacterHeading(this, FX_Atan2(push->x, push->z));
     }
-    SetCharacterTurnEnabled(this, 0);
-    SetDamageFlash(1);
+    SetCharacterTurnEnabled(this, FALSE);
+    SetDamageFlash(TRUE);
     mUpdateHoldTimer = mPlayerParams->mState49HoldFrameCount;
     s32 invincibleFrameCount = mPlayerParams->mState49InvincibleFrameCount;
     mInvincibleTimer = invincibleFrameCount;
@@ -2231,8 +2232,8 @@ void Player::EnterPushBackState(Vec3 *push) {
     if (VEC_Mag(push) > 0) {
         SetCharacterHeading(this, FX_Atan2(push->x, push->z));
     }
-    SetCharacterTurnEnabled(this, 0);
-    SetDamageFlash(1);
+    SetCharacterTurnEnabled(this, FALSE);
+    SetDamageFlash(TRUE);
     mUpdateHoldTimer = 0;
     mInvincibleTimer = 60;
     mInvincible = 1;
@@ -2246,8 +2247,8 @@ void Player::EnterPushBackWaitState() {
     ResetStateFields();
     mHitAreaEnabled = 0;
     mTerrainEnabled = 1;
-    SetCharacterTurnEnabled(this, 0);
-    SetDamageFlash(1);
+    SetCharacterTurnEnabled(this, FALSE);
+    SetDamageFlash(TRUE);
 }
 
 void Player::EnterRideStandState() {
@@ -5196,11 +5197,11 @@ void Player::CollideWithHitAreas() {
     }
 }
 
-s32 Player::StopAndEnterState11() {
+BOOL Player::StopAndEnterState11() {
     mVerticalVelocity = 0;
     ClearVelocity();
     EnterState11();
-    return 1;
+    return TRUE;
 }
 
 BOOL ModeBase::RequestMapChangeWithArrival(s32 playerIndex, s32 mapId, const char *recordName, s32 arrivalKind) {
@@ -5225,9 +5226,9 @@ BOOL ModeMgr::RequestIndexedMapChange(s32 playerIndex, s32 mapIndex, s32 recordI
     return mCurrentMode->RequestIndexedMapChange(playerIndex, mapIndex, recordIndex, usesRecord);
 }
 
-s32 Player::RequestSpawnMapChange(s32 spawnId) {
+BOOL Player::RequestSpawnMapChange(s32 spawnId) {
     Map *map = mAccessMap;
-    s32 requested = 0;
+    BOOL requested = FALSE;
     if (spawnId != -1) {
         MapChangeSpawnView *spawn = (MapChangeSpawnView *) GetObjectSpawn(map->mSpawnMgr, spawnId);
         if (spawn != NULL) {
@@ -5237,10 +5238,10 @@ s32 Player::RequestSpawnMapChange(s32 spawnId) {
             }
         }
     }
-    if (requested == 0) {
+    if (requested == FALSE) {
         requested = gModeMgr->RequestIndexedMapChange(mPartyIndex, map->mMapId, 1, 0);
     }
-    if (requested != 0) {
+    if (requested != FALSE) {
         gModeMgr->StartMainFadeToBlack(10);
     }
     return requested;
@@ -5255,31 +5256,31 @@ s32 Player::HoldInStandState() {
     return 1;
 }
 
-s32 Player::HoldInCatchState() {
+BOOL Player::HoldInCatchState() {
     mVerticalVelocity = 0;
     ClearVelocity();
     EnterCatchHoldState();
     mStateHeld = TRUE;
-    return 1;
+    return TRUE;
 }
 
-s32 Player::StopAndEnterDropWaitState() {
+BOOL Player::StopAndEnterDropWaitState() {
     mVerticalVelocity = 0;
     ClearVelocity();
     EnterDropWaitState();
-    return 1;
+    return TRUE;
 }
 
-s32 Player::EndStateHoldAndRemove(Character *character) {
+BOOL Player::EndStateHoldAndRemove(Character *character) {
     EnterRestState();
     character->mCharacterFlags |= CHARACTER_FLAG_DELETE_REQUESTED;
     mStateHeld = FALSE;
-    return 1;
+    return TRUE;
 }
 
-s32 Player::EndStateHold(Character *character) {
+BOOL Player::EndStateHold(Character *character) {
     mStateHeld = FALSE;
-    return 1;
+    return TRUE;
 }
 
 // TRUE once a hold has ended.
@@ -5287,15 +5288,15 @@ BOOL Player::IsStateHoldOver() {
     return mStateHeld == 0 ? TRUE : FALSE;
 }
 
-s32 Player::StopAndEnterFallHideState() {
+BOOL Player::StopAndEnterFallHideState() {
     mVerticalVelocity = 0;
     ClearVelocity();
     EnterFallHideState();
-    return 1;
+    return TRUE;
 }
 
 // The jump gravity is capped at twice the deceleration that the move speed is derived from.
-s32 Player::StartLaunchToward(Vec3 *goal) {
+BOOL Player::StartLaunchToward(Vec3 *goal) {
     mVerticalVelocity = 0;
     ClearVelocity();
     Vec3 offset;
@@ -5322,7 +5323,7 @@ s32 Player::StartLaunchToward(Vec3 *goal) {
     mJumpHeight = 0;
     SetDamageFlash(TRUE);
     EnterLaunchState(goal);
-    return 1;
+    return TRUE;
 }
 
 BOOL Player::StartRide(Character *pokemon) {

@@ -10847,7 +10847,7 @@ ModeField::TPTargetHpgauge::TPTargetHpgauge() {
 
 ModeField::TPTargetHpgauge::~TPTargetHpgauge() {}
 
-s32 ModeField::TPTargetHpgauge::ContainsPoint(s32 touchX, s32 touchY) {
+BOOL ModeField::TPTargetHpgauge::ContainsPoint(s32 touchX, s32 touchY) {
     return IsPointOnHpGaugeDisk(&gMenuMgr->mHpGauge, touchX, touchY);
 }
 

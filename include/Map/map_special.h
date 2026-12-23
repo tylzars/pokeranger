@@ -77,7 +77,7 @@ public:
     virtual void RestoreState(StoredMapSpecial *saved);
     virtual void Update();
     virtual void UpdateWeather() {}
-    virtual void SetDisabled(s32 disabled) {
+    virtual void SetDisabled(BOOL disabled) {
         mDisabled = disabled;
     }
     virtual void SetPaused(BOOL paused) {
