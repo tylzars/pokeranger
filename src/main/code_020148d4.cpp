@@ -1327,8 +1327,7 @@ Character *SpawnMemberCharacter(PartyMember *member, Map *map) {
         }
     } else if (member->mKind == 1) {
         MapSpawnMgr *spawns;
-        character = new (TakeFreeCharacter(gCharacterMgr))
-            Pokemon((PokemonSpawnParams *) &member->mData.mRecord, map);
+        character = new (TakeFreeCharacter(gCharacterMgr)) Pokemon((PokemonSpawnParams *) &member->mData.mRecord, map);
         if (member->mData.mRecord.mPokemon.mSpawnMapId == map->mMapId &&
             member->mData.mRecord.mPokemon.mSpawnId != -1) {
             spawns = map->mSpawnMgr;

@@ -147,7 +147,7 @@ public:
 
     /* 04 */ u32 mAnsweredFrames;
     /* 08 */ SaveMessagePointer mMessage;
-    /* 0c */ ConfirmPrompt mUnk_0c;
+    /* 0c */ ConfirmPrompt mPrompt;
 };
 
 class Saving : public State {

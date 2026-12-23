@@ -488,7 +488,7 @@ public:
     /* 642 */ u8 mApproachFinished;
     /* 643 */ u8 mApproachActionRequested;
     /* 644 */ u8 mApproachActionDone;
-    /* 645 */ u8 mUnk_645;
+    /* 645 */ u8 mApproachSlotIndex;
     /* 646 */ u8 mUnk_646[0x2];
     /* 648 */ CharacterHandle mApproachTarget;
     /* 650 */ u8 mForcedLeaveFinished;
@@ -585,7 +585,7 @@ public:
     /* 718 */ s32 mLineLoopCount;
     /* 71c */ s32 mTotalLoopCount;
     /* 720 */ s32 mBestLineLoopCount;
-    /* 724 */ s32 mUnk_724;
+    /* 724 */ s32 mUncapturedFrames;
     /* 728 */ s32 mExtraLoopCount;
     /* 72c */ s32 mJointCaptureCount;
     /* 730 */ u8 mHistoryIndex;

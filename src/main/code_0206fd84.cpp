@@ -532,7 +532,7 @@ static MapIconPosition gMapIconPositions[21] = {
     {0xc5, 0x5c}, {0xc5, 0x6c}, {0xac, 0x7d}, {0xac, 0xb1}, {0x73, 0xa0}, {0x87, 0x9c}, {0x87, 0x90},
     {0x64, 0x84}, {0x64, 0x6c}, {0x64, 0x4c}, {0x68, 0x3c}, {0x6d, 0x27}, {0x62, 0x17}, {0x78, 0x17},
 };
-static u16 data_020e8548[2] = {0x20, 0};
+static u16 gMenuBlankText[2] = {0x20, 0};
 static MenuFileButtonPosition gFilePage14ButtonPositions[12] = {{8, 0x85},    {8, 0x19},    {0x60, 0x19}, {0x60, 0x34},
                                                                 {0x60, 0x4f}, {0x60, 0x6a}, {0x60, 0x85}, {0xb0, 0x19},
                                                                 {0xb0, 0x34}, {0xb0, 0x4f}, {0xb0, 0x6a}, {0xb0, 0x85}};
@@ -3575,7 +3575,7 @@ s32 MenuMiniMapNormal::PrintList(BOOL forced) {
             for (j = 0; j < 3; j++) {
                 SetObjParked(mWazaIconObjs[j + i * 3], TRUE);
             }
-            text = data_020e8548;
+            text = gMenuBlankText;
         }
         if ((i & 1) != 0) {
             SetTextColors(&mTextPrinter, 1, 9, 7);
@@ -3824,7 +3824,7 @@ s32 MenuMiniMapCapture::PrintList(BOOL forced) {
                 AppendTwoSpacePaddedNumberAt(0, buf, gMenuMgr->mCapturedScores[i], 4, 0, 1);
                 scoreText = buf;
             } else {
-                text = data_020e8548;
+                text = gMenuBlankText;
                 scoreText = text;
             }
             if ((i & 1) != 0) {
@@ -5080,7 +5080,7 @@ void MenuMissionQuestBase::PrintDetail() {
             clientLabel = labelBuffer;
         } else {
             // A mission without a client shows a single space and no label.
-            CopyDetailText(clientText, data_020e8548);
+            CopyDetailText(clientText, gMenuBlankText);
             clientLabel = clientText;
         }
         missionData = gMissionData;
@@ -10221,7 +10221,7 @@ void MenuFile::PrintFileRows() {
                         AppendMenuMessageAt(length, textBuffer, 0xd40070, 1);
                     }
                 } else {
-                    AppendTextAt(0, textBuffer, data_020e8548, 1);
+                    AppendTextAt(0, textBuffer, gMenuBlankText, 1);
                 }
             } else {
                 YakumonoZukanEntry yakumonoEntry = mListData.mYakumonoEntries[entryNo];
@@ -10232,12 +10232,12 @@ void MenuFile::PrintFileRows() {
                         GetKindText(gMessageTextMgr, 1, gYakumonoCsv->mYakumono[yakumonoEntry.mYakumonoId].mNameTextId);
                     AppendTextAt(length, textBuffer, name, 1);
                 } else {
-                    AppendTextAt(0, textBuffer, data_020e8548, 1);
+                    AppendTextAt(0, textBuffer, gMenuBlankText, 1);
                 }
             }
             rowText = textBuffer;
         } else {
-            rowText = data_020e8548;
+            rowText = gMenuBlankText;
         }
         SetTextStart(&mTextPrinter, 16, 0);
         SetTextSpacing(&mTextPrinter, 0, 3);
@@ -11032,7 +11032,7 @@ void MenuFile::PrintFilePokemonDetail(s32 entry) {
         if (IsFilePokemonCaptured(entry) == 0) {
             AppendMenuMessageAt(0, textBuffer, 0xd40070, 1);
         } else {
-            u16 totalHundredths = zukanEntry.mUnk_04;
+            u16 totalHundredths = zukanEntry.mHeight;
             fractionPos = AppendMenuMessageAt(AppendUnpaddedNumberAt(0, textBuffer, totalHundredths / 100, 0),
                                               textBuffer, 0xd40089, 0);
             AppendMenuMessageAt(AppendNumberAt(fractionPos, textBuffer, totalHundredths % 100, 2, 1, 0), textBuffer,
@@ -11050,7 +11050,7 @@ void MenuFile::PrintFilePokemonDetail(s32 entry) {
         if (IsFilePokemonCaptured(entry) == 0) {
             textPos = AppendMenuMessageAt(0, textBuffer, 0xd40070, 0);
         } else {
-            u16 totalTenths = zukanEntry.mUnk_06;
+            u16 totalTenths = zukanEntry.mWeight;
             fractionPos = AppendMenuMessageAt(AppendUnpaddedNumberAt(0, textBuffer, totalTenths / 10, 0), textBuffer,
                                               0xd4006d, 0);
             textPos = AppendNumberAt(fractionPos, textBuffer, totalTenths % 10, 1, 1, 0);
@@ -11144,7 +11144,7 @@ void MenuFile::PrintFilePokemonDetail(s32 entry) {
                 gLineTypeTextIds[gPokemonDataTable->mEntries[zukanEntry.mSpecies].mRecord->mCaptureParams->mLineType],
                 1);
         } else {
-            AppendTextAt(0, textBuffer, data_020e8548, 1);
+            AppendTextAt(0, textBuffer, gMenuBlankText, 1);
         }
         mTextPrinter.mPenX = 75;
         PrintText(&mTextPrinter, textBuffer);
@@ -11222,7 +11222,7 @@ void MenuFile::PrintFileYakumonoDetail(u16 entry) {
     SetTextStart(&mTextPrinter, 2, 0);
     SetTextSpacing(&mTextPrinter, 0, 3);
     ClearTextBuffer(&mTextPrinter);
-    PrintTextCentered(&mTextPrinter, data_020e8548);
+    PrintTextCentered(&mTextPrinter, gMenuBlankText);
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     LoadBG1CharSub(mTextPrinter.mPixels, 0x13e0, mTextPrinter.mPixelsSize);
     SetTextBuffer(&mTextPrinter, 13, 2, &mDetailTextPixels);
@@ -12397,7 +12397,7 @@ void ClearCaptureText(MenuCapture *owner) {
     SetTextStart(&menu->mTextPrinter, 2, 0);
     SetTextSpacing(&menu->mTextPrinter, 0, 3);
     ClearTextBuffer(&menu->mTextPrinter);
-    PrintText(&menu->mTextPrinter, data_020e8548);
+    PrintText(&menu->mTextPrinter, gMenuBlankText);
     DC_FlushRange(menu->mTextPrinter.mPixels, menu->mTextPrinter.mPixelsSize);
     pixels = menu->mTextPrinter.mPixels;
     LoadBG0CharSub(pixels, GetBlockOffset(GetBgCharsBlock(&menu->mCapture1Bg)) + 0x200, menu->mTextPrinter.mPixelsSize);
@@ -12417,7 +12417,7 @@ void PrintCaptureNames(MenuCapture *owner) {
     if (menu->mShownPokemonId != 0) {
         text = GetKindText(gMessageTextMgr, 22, 0xd40019);
     } else {
-        text = data_020e8548;
+        text = gMenuBlankText;
     }
     ClearTextBuffer(&menu->mTextPrinter);
     PrintTextCentered(&menu->mTextPrinter, text);
@@ -12431,7 +12431,7 @@ void PrintCaptureNames(MenuCapture *owner) {
     if (menu->mShownPokemonId != 0) {
         text = GetPokemonName(gMessageTextMgr, menu->mShownSpeciesNo, 0);
     } else {
-        text = data_020e8548;
+        text = gMenuBlankText;
     }
     ClearTextBuffer(&menu->mTextPrinter);
     PrintTextCentered(&menu->mTextPrinter, text);

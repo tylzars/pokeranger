@@ -43,7 +43,7 @@ public:
     /* 2d */ u8 mUnk_2d;
     /* 2e */ u8 pad_2e[0x2];
     /* 30 */ Vec3 mFollowPoint;
-    /* 3c */ s32 mUnk_3c;
+    /* 3c */ s32 mFollowDistanceOffset;
     /* 40 */ s32 mUnk_40;
 };
 

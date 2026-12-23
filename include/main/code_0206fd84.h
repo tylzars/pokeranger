@@ -312,8 +312,8 @@ public:
 struct PokemonZukanEntry {
     /* 00 */ u16 mSpecies;
     /* 02 */ u16 mSpeciesNo;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
+    /* 04 */ u16 mHeight;
+    /* 06 */ u16 mWeight;
     /* 08 */ u8 mTypeIndex;
     /* 09 */ u8 mSecondTypeIndex;
     /* 0a */ s16 mPictureOffsetX;

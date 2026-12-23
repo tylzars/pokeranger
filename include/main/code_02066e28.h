@@ -52,7 +52,7 @@ struct CurveBeamParams {
     /* 2c */ Vec3 mEnd;
     /* 38 */ Vec3 mSortPosition;
     /* 44 */ Vec3 mAttachedEffectPosition;
-    /* 50 */ Vec3 mUnk_50;
+    /* 50 */ Vec3 mSpawnSortPosition;
     /* 5c */ u8 pad_5c[0x18];
     /* 74 */ u8 mUseHitAreas;
     /* 75 */ u8 pad_75[3];

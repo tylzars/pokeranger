@@ -187,7 +187,7 @@ void SteerToFollowPosition(PlayerPad *control, Player *follower, s32 partyIndex,
         gGameData->mParties[follower->GetCharacterPartyIndex()].GetFlyingTrailPosition(memberIndex,
                                                                                        &control->mFollowPoint);
     }
-    control->mUnk_3c = spacing;
+    control->mFollowDistanceOffset = spacing;
     control->mUnk_2c = FALSE;
     control->mUnk_2d = FALSE;
     control->mFollowPoint.y = 0;
@@ -224,7 +224,7 @@ void SteerToFollowPosition(PlayerPad *control, Player *follower, s32 partyIndex,
             control->mMoveY = -toTarget.z;
         } else {
             if (control->mUnk_2d == 0) {
-                distance = control->mUnk_3c + distance - spacing;
+                distance = control->mFollowDistanceOffset + distance - spacing;
             }
             if (distance > 0x6000) {
                 ResizeVec(&toTarget, 0x1400);

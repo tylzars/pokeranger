@@ -57,9 +57,9 @@ void SpawnCurveBeamEffect(PolygonEffectRef *ref, PolygonEffectMgr *mgr, Vec3 *st
         effect->mCurveBeamParams.mSortPosition.x = start->x;
         effect->mCurveBeamParams.mSortPosition.y = start->y;
         effect->mCurveBeamParams.mSortPosition.z = start->z;
-        effect->mCurveBeamParams.mUnk_50.x = effect->mCurveBeamParams.mSortPosition.x;
-        effect->mCurveBeamParams.mUnk_50.y = effect->mCurveBeamParams.mSortPosition.y;
-        effect->mCurveBeamParams.mUnk_50.z = effect->mCurveBeamParams.mSortPosition.z;
+        effect->mCurveBeamParams.mSpawnSortPosition.x = effect->mCurveBeamParams.mSortPosition.x;
+        effect->mCurveBeamParams.mSpawnSortPosition.y = effect->mCurveBeamParams.mSortPosition.y;
+        effect->mCurveBeamParams.mSpawnSortPosition.z = effect->mCurveBeamParams.mSortPosition.z;
         effect->mCurveBeamParams.mAttachedEffectPosition.x = effect->mCurveBeamParams.mSortPosition.x;
         effect->mCurveBeamParams.mAttachedEffectPosition.y = effect->mCurveBeamParams.mSortPosition.y;
         effect->mCurveBeamParams.mAttachedEffectPosition.z = effect->mCurveBeamParams.mSortPosition.z;

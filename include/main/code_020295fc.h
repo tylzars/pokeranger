@@ -102,7 +102,7 @@ struct Obj {
     /* 0x2b */ signed char mMatrixIndex;
     /* 0x2c */ signed char mPriority;
     /* 0x2d */ signed char mPaletteOffset;
-    /* 0x2e */ u8 mUnk_2e;
+    /* 0x2e */ u8 mAttr0Mode;
     /* 0x2f */ u8 pad_2f;
     /* 0x30 */ s32 mAttrBits;
     /* 0x34 */ AnimPlayer mAnim;

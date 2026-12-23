@@ -22,6 +22,7 @@ namespace HSN {
 class Initialize;
 }
 extern HSN::Initialize *gInitialize;
+// points at Initialize.mUnk_20 while the Initialize object lives; nothing reads it
 extern s32 *data_020f186c;
 extern ArenaHeap *gArenaHeaps;
 
@@ -33,7 +34,7 @@ public:
         gInitialize = (Initialize *) this;
     }
     ~Singleton() {
-        gInitialize = 0;
+        gInitialize = NULL;
     }
 };
 
@@ -45,9 +46,9 @@ public:
         ::operator delete(block);
     }
     virtual ~Initialize() {
-        data_020f186c = 0;
+        data_020f186c = NULL;
         ClearExceptionHandlerPointer(&mExceptionHandler);
-        gArenaHeaps = 0;
+        gArenaHeaps = NULL;
     }
     virtual void CreateTextureVramMgr() {}
     void InitDevices();

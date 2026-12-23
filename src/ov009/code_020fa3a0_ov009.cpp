@@ -109,7 +109,7 @@ BOOL ConfirmPrompt::UpdateConfirmPrompt() {
 }
 
 BOOL SaveDialog::Update() {
-    BOOL answered = mUnk_0c.UpdateConfirmPrompt();
+    BOOL answered = mPrompt.UpdateConfirmPrompt();
     if (mAnsweredFrames == 60) {
         reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x100;
     }
@@ -245,7 +245,7 @@ FactoryBase *ModeSaveComplete::UpdateMode() {
                 mCurrentState = new Saving(mSaveBuffer);
             }
         } else if (dynamic_cast<SaveDialog0 *>(mCurrentState) != NULL) {
-            u8 confirmed = dynamic_cast<SaveDialog0 *>(mCurrentState)->mUnk_0c.mConfirmed;
+            u8 confirmed = dynamic_cast<SaveDialog0 *>(mCurrentState)->mPrompt.mConfirmed;
             delete mCurrentState;
             if (confirmed != FALSE) {
                 mCurrentState = new SaveDialog1(0x012e008e);
@@ -253,7 +253,7 @@ FactoryBase *ModeSaveComplete::UpdateMode() {
                 mCurrentState = new SaveDialog2(0x012e008f);
             }
         } else if (dynamic_cast<SaveDialog1 *>(mCurrentState) != NULL) {
-            u8 confirmed = dynamic_cast<SaveDialog1 *>(mCurrentState)->mUnk_0c.mConfirmed;
+            u8 confirmed = dynamic_cast<SaveDialog1 *>(mCurrentState)->mPrompt.mConfirmed;
             delete mCurrentState;
             if (confirmed != FALSE) {
                 mCurrentState = new Saving(mSaveBuffer);
@@ -262,7 +262,7 @@ FactoryBase *ModeSaveComplete::UpdateMode() {
             }
         } else if (dynamic_cast<SaveDialog2 *>(mCurrentState) != NULL) {
             // Every refusal leads here, which leaves for the title or starts the prompts over.
-            u8 confirmed = dynamic_cast<SaveDialog2 *>(mCurrentState)->mUnk_0c.mConfirmed;
+            u8 confirmed = dynamic_cast<SaveDialog2 *>(mCurrentState)->mPrompt.mConfirmed;
             delete mCurrentState;
             if (confirmed != FALSE) {
                 return gFactoryModeTitle;

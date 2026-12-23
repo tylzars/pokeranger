@@ -87,7 +87,7 @@ Obj::Obj(Obj &source) : mPaletteOffset(0) {
         SetObjMatrix(this, matrix);
     }
     mPriority = source.mPriority;
-    mUnk_2e = source.mUnk_2e;
+    mAttr0Mode = source.mAttr0Mode;
     mAttrBits = source.mAttrBits;
     mAnim = source.mAnim;
     isActive = mDesc != NULL && (mFlags & OBJ_FLAG_PARKED) == 0;

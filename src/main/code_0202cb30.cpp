@@ -232,7 +232,7 @@ Pokemon::Pokemon(PokemonSpawnParams *spawn, Map *map)
     self->mApproachFinished = 0;
     self->mApproachActionRequested = 0;
     self->mApproachActionDone = 0;
-    self->mUnk_645 = 0;
+    self->mApproachSlotIndex = 0;
     self->mApproachTarget.mCharacter = 0;
     self->mForcedLeaveFinished = 0;
     self->mRemoveAfterLeave = 0;
@@ -318,7 +318,7 @@ Pokemon::Pokemon(PokemonSpawnParams *spawn, Map *map)
     self->mLineLoopCount = 0;
     self->mTotalLoopCount = 0;
     self->mBestLineLoopCount = 0;
-    self->mUnk_724 = 0;
+    self->mUncapturedFrames = 0;
     self->mExtraLoopCount = 0;
     self->mJointCaptureCount = 0;
     if (map != NULL) {

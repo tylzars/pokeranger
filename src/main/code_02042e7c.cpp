@@ -18,7 +18,7 @@ BOOL Pokemon::ShouldDoFieldAction(Character *object) {
 
 BOOL Pokemon::StartApproach(Character *target, s32 slotIndex) {
     SetCharacterHandle(&mApproachTarget, target);
-    mUnk_645 = slotIndex;
+    mApproachSlotIndex = slotIndex;
     mApproachCancelled = 0;
     mApproachFinished = 0;
     mApproachActionRequested = 0;

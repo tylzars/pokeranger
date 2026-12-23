@@ -189,7 +189,7 @@ void UpdateAfterState(Pokemon *pokemon) {
             }
         }
         if (pokemon->IsCaptured() == FALSE) {
-            pokemon->mUnk_724 = pokemon->mUnk_724 + 1;
+            pokemon->mUncapturedFrames = pokemon->mUncapturedFrames + 1;
         }
     } else {
         pokemon->mDrawFlags |= BILLBOARD_FLAG_HIDDEN;

@@ -404,7 +404,7 @@ CommuCharCtrl::CommuCharCtrl() {
 CommuCharCtrl::~CommuCharCtrl() {
     s32 i;
     for (i = 0; i < 2; i++) {
-        if (mCommuChars[i] != 0) {
+        if (mCommuChars[i] != NULL) {
             delete mCommuChars[i];
         }
     }
@@ -1090,7 +1090,7 @@ CommuEggCtrl::CommuEggCtrl() {
     CompressibleFile file;
     u8 i;
     s32 j;
-    mFile = 0;
+    mFile = NULL;
     ClearDataFile(&data);
     InitFile(&file);
     OpenCompressibleFile(&file, "mainmenu/tamago.dat");
@@ -1115,7 +1115,7 @@ CommuEggCtrl::CommuEggCtrl() {
 CommuEggCtrl::~CommuEggCtrl() {
     u8 i;
     for (i = 0; i < 2; i++) {
-        if (mEggs[i] != 0) {
+        if (mEggs[i] != NULL) {
             delete mEggs[i];
         }
     }
@@ -1451,16 +1451,16 @@ CommuSetString::CommuSetString(u8 maxLength) {
 }
 
 CommuSetString::~CommuSetString() {
-    if (mKeyCursor != 0) {
+    if (mKeyCursor != NULL) {
         delete mKeyCursor;
     }
-    if (mPosCursor != 0) {
+    if (mPosCursor != NULL) {
         delete mPosCursor;
     }
-    if (mPosObj != 0) {
+    if (mPosObj != NULL) {
         delete mPosObj;
     }
-    if (mTextObj != 0) {
+    if (mTextObj != NULL) {
         delete mTextObj;
     }
     if (mCursorFile != NULL) {

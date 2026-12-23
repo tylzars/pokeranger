@@ -320,7 +320,7 @@ extern "C" void DrawObjTileParts(Obj *obj) {
         s32 partY = part->mY + obj->mY;
         s32 partX = part->mX + obj->mX;
         WriteObjTileEntry(entry, partX + (obj->mAnim.mOffsetX >> 8), partY + (obj->mAnim.mOffsetY >> 8), obj->mPriority,
-                          obj->mUnk_2e, flag2Set, attrBits, sizeBits, tile, palette, matrixIndex);
+                          obj->mAttr0Mode, flag2Set, attrBits, sizeBits, tile, palette, matrixIndex);
         if ((obj->mFlags & OBJ_FLAG_REVERSE_PARTS) == 0) {
             tileOffset += height * width;
         }
@@ -431,7 +431,7 @@ extern "C" void DrawObjAttrParts(Obj *obj) {
             entry->mAttr01 &= ~0x1000;
         }
         entry->mAttr2 = (entry->mAttr2 & ~0xc00) | (obj->mPriority << 10);
-        attr0Bits = obj->mUnk_2e;
+        attr0Bits = obj->mAttr0Mode;
         if (attr0Bits != 0) {
             entry->mAttr01 = (entry->mAttr01 & ~0xc00) | (attr0Bits << 10);
         }
