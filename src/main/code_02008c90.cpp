@@ -165,7 +165,7 @@ void func_02009b68(Unk02003260A *a) {
     Vec3 v;
     UnkStruct_02007bc4 *b;
     b = (UnkStruct_02007bc4 *) a;
-    if (func_02012ac0(b) != 0) {
+    if (ShouldSkipUpdate(b) != 0) {
         return;
     }
     ((Character *) a)->Character::func_020045c0();
@@ -245,7 +245,7 @@ void func_02009b68(Unk02003260A *a) {
             return;
         }
         Unk02009b68E n = (Unk02009b68E) a->mUnk_5f0;
-        if (data_020dcd54[n].mUnk_04[14] == 0) {
+        if (gPlayerStateFlags[n].mFlags[14] == 0) {
             return;
         }
         UnkStruct_02007bc4 *g = GetPlayerCharacter(&gGameData->mParties[a->mUnk_558]);
@@ -353,7 +353,7 @@ s32 func_02009620(UnkStruct_02007bc4 *a, Vec3 b, Vec3 c, Vec3 *d) {
             j = VEC_Mag(&o);
             ScaleVec(&m, -0x1000);
             if (l.z <= -0xf9c) {
-                j = func_02010c5c(a, &e, &m);
+                j = FindFreeSide(a, &e, &m);
                 if (j == 0) {
                     Vec3 p8;
                     p8 = e;
@@ -470,7 +470,7 @@ void UnkStruct_02007bc4::func_020090d8() {
         UpdateNpcWallPass(this);
     }
     mUnk_612 = 0;
-    if (func_02012ac0(this) != 0) {
+    if (ShouldSkipUpdate(this) != 0) {
         return;
     }
     if (mUnk_60e != 0) {
@@ -562,7 +562,7 @@ void UnkStruct_02007bc4::func_020090d8() {
     }
     enum Unk020090d8A { Unk020090d8A_0 };
     Unk020090d8A q = (Unk020090d8A) mUnk_5f0;
-    if (data_020dcd54[q].mUnk_04[2] != 0) {
+    if (gPlayerStateFlags[q].mFlags[2] != 0) {
         if (func_02008c90(this, &b, &e) == 0) {
             e.x = b.x;
             e.y = d.y;
@@ -603,9 +603,9 @@ s32 func_02008c90(UnkStruct_02007bc4 *a, Vec3 *b, Vec3 *c) {
     if (a->mUnk_464 != 0) {
         return 1;
     }
-    e = data_020dcd54[a->mUnk_5f0].mUnk_04[4];
-    f = data_020dcd54[a->mUnk_5f0].mUnk_04[5];
-    g = data_020dcd54[a->mUnk_5f0].mUnk_04[3];
+    e = gPlayerStateFlags[a->mUnk_5f0].mFlags[4];
+    f = gPlayerStateFlags[a->mUnk_5f0].mFlags[5];
+    g = gPlayerStateFlags[a->mUnk_5f0].mFlags[3];
     if (CheckMoveTriggers(gMissionState, a->mUnk_558, d, b, c, g) != 0) {
         return 0;
     }

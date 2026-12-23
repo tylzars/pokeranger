@@ -24,6 +24,6 @@ SegmentChain *ReleaseSegmentChain(SegmentChain *chain) {
     for (i = 0; i < chain->mData->mSegmentCount; i++) {
         FreeBillboard(data_020f1888, chain->mBillboards[i]);
     }
-    __cxa_vec_cleanup((u8 *) chain->mSegments, 10, 40, (void (*)(void *)) func_020138e8);
+    __cxa_vec_cleanup((u8 *) chain->mSegments, 10, 40, (void (*)(void *)) DestructSegmentAnimator);
     return chain;
 }

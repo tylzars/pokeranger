@@ -139,7 +139,7 @@ s32 UnkStruct_02007bc4::func_020088f4() {
 }
 
 s32 UnkStruct_02007bc4::func_020088c0(Unk02003260A *character) {
-    func_02010114();
+    EnterRestState();
     character->mUnk_418 |= 4;
     mUnk_703 = FALSE;
     return 1;

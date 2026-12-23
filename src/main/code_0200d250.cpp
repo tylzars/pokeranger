@@ -122,7 +122,7 @@ void UnkStruct_02007bc4::UpdateSounds() {
             } else if (motion == PLAYER_MOTION_LADDER) {
                 if (PassesFrame(prevFrame, frame, playRate, 0x8000) != 0 ||
                     PassesFrame(prevFrame, frame, playRate, 0x19000) != 0) {
-                    soundId = func_02010fdc(ground);
+                    soundId = GetLadderStepFgm(ground);
                     if (soundId != 0) {
                         playStep = 1;
                     }

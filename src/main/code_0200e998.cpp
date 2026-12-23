@@ -6,21 +6,21 @@
 void UnkStruct_02007bc4::EnterState24() {
     mUnk_5f0 = 24;
     mUnk_60a = 0;
-    func_020127d0(PLAYER_MOTION_FLY);
-    func_0201014c();
+    SetMotion(PLAYER_MOTION_FLY);
+    ResetStateFields();
     mUnk_601 = FALSE;
     mUnk_600 = TRUE;
     Vec3 position = *GetCharacterHandlePosition(&mUnk_754);
-    func_02011f04(&position);
+    SetupJumpTo(&position);
 }
 
 void UnkStruct_02007bc4::EnterState25(Vec3 *goal) {
     Vec3 start;
-    func_0201044c();
+    ReleaseRide();
     mUnk_5f0 = 25;
     mUnk_60a = 0;
-    func_020127d0(PLAYER_MOTION_FLY);
-    func_0201014c();
+    SetMotion(PLAYER_MOTION_FLY);
+    ResetStateFields();
     mUnk_601 = FALSE;
     mUnk_600 = TRUE;
     if (GetProbeTerrainBitsAt(&mUnk_2fc, vfunc_130(), 4) != 0) {
@@ -33,34 +33,34 @@ void UnkStruct_02007bc4::EnterState25(Vec3 *goal) {
         mUnk_38c = start.z;
     }
     func_0205bfa4(mUnk_2f8, &start);
-    func_02011f04(goal);
+    SetupJumpTo(goal);
 }
 
 void UnkStruct_02007bc4::EnterState9() {
     mUnk_5f0 = 9;
     mUnk_60a = 0;
-    func_020127d0(PLAYER_MOTION_POSE);
-    func_0201014c();
+    SetMotion(PLAYER_MOTION_POSE);
+    ResetStateFields();
     mUnk_601 = FALSE;
     mUnk_600 = TRUE;
-    func_02010184();
+    CreatePoseKoBillboard();
 }
 
 void UnkStruct_02007bc4::EnterState10() {
     mUnk_5f0 = 10;
     mUnk_60a = 0;
-    func_020127d0(PLAYER_MOTION_POSE);
-    func_0201014c();
+    SetMotion(PLAYER_MOTION_POSE);
+    ResetStateFields();
     mUnk_601 = FALSE;
     mUnk_600 = TRUE;
-    func_02010184();
+    CreatePoseKoBillboard();
 }
 
 void UnkStruct_02007bc4::EnterState52() {
     mUnk_5f0 = 52;
     mUnk_60a = 0;
-    func_020127d0(PLAYER_MOTION_STAND);
-    func_0201014c();
+    SetMotion(PLAYER_MOTION_STAND);
+    ResetStateFields();
     mUnk_601 = FALSE;
     mUnk_600 = TRUE;
 }
@@ -68,8 +68,8 @@ void UnkStruct_02007bc4::EnterState52() {
 void UnkStruct_02007bc4::EnterState53() {
     mUnk_5f0 = 53;
     mUnk_60a = 0;
-    func_020127d0(PLAYER_MOTION_WALK);
-    func_0201014c();
+    SetMotion(PLAYER_MOTION_WALK);
+    ResetStateFields();
     mUnk_601 = FALSE;
     func_02005530(this, FALSE);
     mUnk_600 = TRUE;
@@ -78,8 +78,8 @@ void UnkStruct_02007bc4::EnterState53() {
 void UnkStruct_02007bc4::EnterState54() {
     mUnk_5f0 = 54;
     mUnk_60a = 0;
-    func_020127d0(PLAYER_MOTION_WALK);
-    func_0201014c();
+    SetMotion(PLAYER_MOTION_WALK);
+    ResetStateFields();
     mUnk_601 = FALSE;
     func_02005530(this, FALSE);
     mUnk_600 = TRUE;
@@ -88,8 +88,8 @@ void UnkStruct_02007bc4::EnterState54() {
 void UnkStruct_02007bc4::EnterState62() {
     mUnk_5f0 = 62;
     mUnk_60a = 0;
-    func_020127d0(PLAYER_MOTION_STAND);
-    func_0201014c();
+    SetMotion(PLAYER_MOTION_STAND);
+    ResetStateFields();
     mUnk_601 = FALSE;
     mUnk_600 = TRUE;
 }
@@ -97,8 +97,8 @@ void UnkStruct_02007bc4::EnterState62() {
 void UnkStruct_02007bc4::EnterState55() {
     mUnk_5f0 = 55;
     mUnk_60a = 0;
-    func_020127d0(PLAYER_MOTION_WALK);
-    func_0201014c();
+    SetMotion(PLAYER_MOTION_WALK);
+    ResetStateFields();
     mUnk_601 = FALSE;
     func_02005530(this, FALSE);
     mUnk_600 = TRUE;
@@ -109,8 +109,8 @@ void UnkStruct_02007bc4::EnterState55() {
 void UnkStruct_02007bc4::EnterState56() {
     mUnk_5f0 = 56;
     mUnk_60a = 0;
-    func_020127d0(PLAYER_MOTION_STAND);
-    func_0201014c();
+    SetMotion(PLAYER_MOTION_STAND);
+    ResetStateFields();
     mUnk_601 = FALSE;
     mUnk_600 = TRUE;
 }
@@ -118,8 +118,8 @@ void UnkStruct_02007bc4::EnterState56() {
 void UnkStruct_02007bc4::EnterState57() {
     mUnk_5f0 = 57;
     mUnk_60a = 0;
-    func_020127d0(PLAYER_MOTION_STAND);
-    func_0201014c();
+    SetMotion(PLAYER_MOTION_STAND);
+    ResetStateFields();
     mUnk_601 = FALSE;
     func_02005530(this, FALSE);
     mUnk_600 = TRUE;
@@ -131,8 +131,8 @@ void UnkStruct_02007bc4::EnterState57() {
 void UnkStruct_02007bc4::EnterState58() {
     mUnk_5f0 = 58;
     mUnk_60a = 0;
-    func_020127d0(PLAYER_MOTION_STAND);
-    func_0201014c();
+    SetMotion(PLAYER_MOTION_STAND);
+    ResetStateFields();
     mUnk_601 = FALSE;
     func_02005530(this, FALSE);
     mUnk_600 = TRUE;
@@ -141,8 +141,8 @@ void UnkStruct_02007bc4::EnterState58() {
 void UnkStruct_02007bc4::EnterState59() {
     mUnk_5f0 = 59;
     mUnk_60a = 0;
-    func_020127d0(PLAYER_MOTION_STAND);
-    func_0201014c();
+    SetMotion(PLAYER_MOTION_STAND);
+    ResetStateFields();
     mUnk_601 = FALSE;
     func_02005530(this, FALSE);
     mUnk_600 = TRUE;
@@ -151,8 +151,8 @@ void UnkStruct_02007bc4::EnterState59() {
 void EnterState60(UnkStruct_02007bc4 *self, Vec3 *goal, s32 riseHeight, s32 startDelay, s32 hideDelay) {
     self->mUnk_5f0 = 60;
     self->mUnk_60a = 0;
-    self->func_020127d0(PLAYER_MOTION_STAND);
-    self->func_0201014c();
+    self->SetMotion(PLAYER_MOTION_STAND);
+    self->ResetStateFields();
     self->mUnk_601 = FALSE;
     func_02005530(self, FALSE);
     self->mUnk_600 = TRUE;
@@ -171,8 +171,8 @@ void EnterState60(UnkStruct_02007bc4 *self, Vec3 *goal, s32 riseHeight, s32 star
 void EnterState61(UnkStruct_02007bc4 *self, s32 startDelay, s32 endDelay) {
     self->mUnk_5f0 = 61;
     self->mUnk_60a = 0;
-    self->func_020127d0(PLAYER_MOTION_WALK);
-    self->func_0201014c();
+    self->SetMotion(PLAYER_MOTION_WALK);
+    self->ResetStateFields();
     self->mUnk_601 = FALSE;
     func_02005530(self, FALSE);
     self->mUnk_600 = TRUE;
@@ -187,8 +187,8 @@ void EnterState61(UnkStruct_02007bc4 *self, s32 startDelay, s32 endDelay) {
 void UnkStruct_02007bc4::EnterState63() {
     mUnk_5f0 = 63;
     mUnk_60a = 0;
-    func_020127d0(PLAYER_MOTION_RUN);
-    func_0201014c();
+    SetMotion(PLAYER_MOTION_RUN);
+    ResetStateFields();
     mUnk_601 = TRUE;
     mUnk_600 = TRUE;
 }
@@ -196,8 +196,8 @@ void UnkStruct_02007bc4::EnterState63() {
 void UnkStruct_02007bc4::EnterState11() {
     mUnk_5f0 = 11;
     mUnk_60a = 0;
-    func_020127d0(PLAYER_MOTION_FALL);
-    func_0201014c();
+    SetMotion(PLAYER_MOTION_FALL);
+    ResetStateFields();
     mUnk_601 = FALSE;
     mUnk_600 = FALSE;
 }
@@ -205,8 +205,8 @@ void UnkStruct_02007bc4::EnterState11() {
 void UnkStruct_02007bc4::EnterState12() {
     mUnk_5f0 = 12;
     mUnk_60a = 0;
-    func_020127d0(PLAYER_MOTION_STAND);
-    func_0201014c();
+    SetMotion(PLAYER_MOTION_STAND);
+    ResetStateFields();
     mUnk_601 = FALSE;
     func_02005530(this, FALSE);
     mUnk_600 = FALSE;
@@ -215,54 +215,54 @@ void UnkStruct_02007bc4::EnterState12() {
 void UnkStruct_02007bc4::EnterState13() {
     mUnk_5f0 = 13;
     mUnk_60a = 0;
-    func_020127d0(PLAYER_MOTION_CATCH);
-    func_0201014c();
+    SetMotion(PLAYER_MOTION_CATCH);
+    ResetStateFields();
     mUnk_601 = FALSE;
     func_02005530(this, FALSE);
     mUnk_600 = FALSE;
-    func_020140ac(this, -0x25b3);
+    SetCharacterHeading(this, -0x25b3);
 }
 
 void UnkStruct_02007bc4::EnterState14() {
     mUnk_5f0 = 14;
     mUnk_60a = 0;
-    func_020127d0(PLAYER_MOTION_STAND);
-    func_0201014c();
+    SetMotion(PLAYER_MOTION_STAND);
+    ResetStateFields();
     mUnk_601 = FALSE;
     func_02005530(this, FALSE);
     mUnk_600 = FALSE;
-    func_020140ac(this, 0x3244);
+    SetCharacterHeading(this, 0x3244);
 }
 
 void UnkStruct_02007bc4::EnterState15() {
     mUnk_5f0 = 15;
     mUnk_60a = 0;
-    func_020127d0(PLAYER_MOTION_FLY);
-    func_0201014c();
+    SetMotion(PLAYER_MOTION_FLY);
+    ResetStateFields();
     mUnk_601 = FALSE;
     func_02005530(this, FALSE);
     mUnk_600 = FALSE;
     mUnk_65c = 0;
-    func_020140ac(this, 0x3244);
+    SetCharacterHeading(this, 0x3244);
 }
 
 void UnkStruct_02007bc4::EnterState16(s32 waitFrames) {
     mUnk_5f0 = 16;
     mUnk_60a = 0;
-    func_020127d0(PLAYER_MOTION_LANDING);
-    func_0201014c();
+    SetMotion(PLAYER_MOTION_LANDING);
+    ResetStateFields();
     mUnk_601 = FALSE;
     func_02005530(this, FALSE);
     mUnk_600 = TRUE;
     mUnk_730 = waitFrames;
-    func_020140ac(this, 0x3244);
+    SetCharacterHeading(this, 0x3244);
 }
 
 void UnkStruct_02007bc4::EnterState17() {
     mUnk_5f0 = 17;
     mUnk_60a = 0;
-    func_020127d0(PLAYER_MOTION_FALL);
-    func_0201014c();
+    SetMotion(PLAYER_MOTION_FALL);
+    ResetStateFields();
     mUnk_601 = FALSE;
     mUnk_600 = FALSE;
 }
@@ -272,8 +272,8 @@ void UnkStruct_02007bc4::EnterState37(Vec3 *goal) {
     Vec3 position;
     mUnk_5f0 = 37;
     mUnk_60a = 0;
-    func_020127d0(PLAYER_MOTION_DAMAGE);
-    func_0201014c();
+    SetMotion(PLAYER_MOTION_DAMAGE);
+    ResetStateFields();
     mUnk_601 = FALSE;
     mUnk_600 = FALSE;
     func_02004204(FALSE);
@@ -281,15 +281,15 @@ void UnkStruct_02007bc4::EnterState37(Vec3 *goal) {
     position = *vfunc_130();
     SubtractFromVec(&offset, &position);
     if (VEC_Mag(&offset) > 0) {
-        func_020140ac(this, FX_Atan2(offset.x, offset.z));
+        SetCharacterHeading(this, FX_Atan2(offset.x, offset.z));
     }
 }
 
 void UnkStruct_02007bc4::EnterState26() {
     mUnk_5f0 = 26;
     mUnk_60a = 0;
-    func_020127d0(PLAYER_MOTION_SLEEP);
-    func_0201014c();
+    SetMotion(PLAYER_MOTION_SLEEP);
+    ResetStateFields();
     mUnk_601 = FALSE;
     mUnk_600 = TRUE;
     func_02005530(this, FALSE);
@@ -298,19 +298,19 @@ void UnkStruct_02007bc4::EnterState26() {
 void UnkStruct_02007bc4::EnterState27() {
     mUnk_5f0 = 27;
     mUnk_60a = 0;
-    func_020127d0(PLAYER_MOTION_STAND);
-    func_0201014c();
+    SetMotion(PLAYER_MOTION_STAND);
+    ResetStateFields();
     mUnk_601 = FALSE;
     mUnk_600 = TRUE;
     func_02005530(this, FALSE);
-    func_020140ac(this, 0x3244);
+    SetCharacterHeading(this, 0x3244);
 }
 
 void UnkStruct_02007bc4::EnterState28() {
     mUnk_5f0 = 28;
     mUnk_60a = 0;
-    func_020127d0(PLAYER_MOTION_STAND);
-    func_0201014c();
+    SetMotion(PLAYER_MOTION_STAND);
+    ResetStateFields();
     mUnk_601 = FALSE;
     mUnk_600 = TRUE;
     func_02005530(this, FALSE);
@@ -321,8 +321,8 @@ void UnkStruct_02007bc4::EnterState28() {
 void UnkStruct_02007bc4::EnterState29() {
     mUnk_5f0 = 29;
     mUnk_60a = 0;
-    func_020127d0(PLAYER_MOTION_HOVER);
-    func_0201014c();
+    SetMotion(PLAYER_MOTION_HOVER);
+    ResetStateFields();
     mUnk_601 = FALSE;
     mUnk_600 = FALSE;
     mUnk_6ec = 0;
@@ -333,8 +333,8 @@ void UnkStruct_02007bc4::EnterState29() {
 s32 UnkStruct_02007bc4::EnterState32() {
     mUnk_5f0 = 32;
     mUnk_60a = 0;
-    func_020127d0(PLAYER_MOTION_FALL);
-    func_0201014c();
+    SetMotion(PLAYER_MOTION_FALL);
+    ResetStateFields();
     mUnk_601 = FALSE;
     mUnk_600 = FALSE;
     func_02005530(this, FALSE);

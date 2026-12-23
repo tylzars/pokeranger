@@ -14,7 +14,7 @@ _ZTS15ModeCheckSystem kind:data(any) addr:0x020faf58 weak
 _ZTS19ModeCheckSystemInit kind:data(any) addr:0x020faf6c weak
 _ZTV15ModeCheckSystem kind:data(any) addr:0x020faf84
 data_ov012_020faf8c kind:data(any) addr:0x020faf8c
-@5798 kind:data(any) addr:0x020fb16c local
+@5813 kind:data(any) addr:0x020fb16c local
 _ZTV19ModeCheckSystemInit kind:data(any) addr:0x020fb188 weak
 data_ov012_020fb190 kind:data(any) addr:0x020fb190
 gModeCheckSystem kind:bss addr:0x020fb380

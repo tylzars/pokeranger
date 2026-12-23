@@ -49,7 +49,7 @@ extern "C" void func_01ff97a8(UnkStruct_02007bc4 *a) {
     s32 b;
     s32 d, g, h, i, j, k, l, m;
 
-    if (func_02012ac0(a) != 0) {
+    if (ShouldSkipUpdate(a) != 0) {
         return;
     }
     if ((a->mUnk_418 & 0xe000) != 0) {

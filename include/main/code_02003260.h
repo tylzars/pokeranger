@@ -166,12 +166,12 @@ public:
     virtual void vfunc_115(s32 a);
 };
 
-struct Unk020117bcA {
-    /* 0x00 */ u16 mUnk_00;
-    /* 0x02 */ u16 mUnk_02;
+struct PlayerJumpData {
+    /* 0x00 */ u16 mRiseSpeed;
+    /* 0x02 */ u16 mGravity;
     /* 0x04 */ u8 pad_04[0x2];
-    /* 0x06 */ u8 mUnk_06;
-    /* 0x07 */ u8 mUnk_07;
+    /* 0x06 */ u8 mShiftCellsZ;
+    /* 0x07 */ u8 mDistanceCells;
     /* 0x08 */ u16 mUnk_08;
     /* 0x0a */ u16 mUnk_0a;
 };
@@ -228,7 +228,7 @@ struct Unk02003260L {
     /* 0x62 */ u16 mUnk_62;
     /* 0x64 */ u16 mUnk_64;
     /* 0x66 */ u8 mUnk_66[0x2];
-    /* 0x68 */ Unk020117bcA mUnk_68[2];
+    /* 0x68 */ PlayerJumpData mUnk_68[2];
     /* 0x80 */ u8 mUnk_80[0x4];
     /* 0x84 */ u16 mUnk_84;
     /* 0x86 */ u16 mUnk_86;

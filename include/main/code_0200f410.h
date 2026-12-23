@@ -38,32 +38,32 @@ typedef struct Unk020f18b4B {
     /* 2e */ u16 mUnk_2e;
 } Unk020f18b4B;
 
-void func_020138e8(void);
+void DestructSegmentAnimator(void);
 
-struct Unk020dc87c {
-    /* 0x00 */ s32 mUnk_00;
-    /* 0x04 */ s32 mUnk_04;
+struct PlayerMotion {
+    /* 0x00 */ s32 mDescIndex;
+    /* 0x04 */ s32 mOccasionalMotion;
     /* 0x08 */ s32 mUnk_08;
-    /* 0x0c */ s32 mUnk_0c;
-    /* 0x10 */ s32 mUnk_10;
-    /* 0x14 */ u16 mUnk_14[6];
-    /* 0x20 */ s32 mUnk_20;
-    /* 0x24 */ u16 mUnk_24;
+    /* 0x0c */ s32 mRidingDescIndex;
+    /* 0x10 */ s32 mFallbackMotion;
+    /* 0x14 */ u16 mDirectionModes[6];
+    /* 0x20 */ s32 mRidePokemonDescIndex;
+    /* 0x24 */ u16 mRidePokemonDirectionMode;
 };
 
-struct Unk020dc730 {
+struct PlayerIdCharacter {
+    /* 0x00 */ s32 mPlayerId;
+    /* 0x04 */ s32 mCharacterIndex;
+};
+
+struct PlayerStateFlags {
     /* 0x00 */ s32 mUnk_00;
-    /* 0x04 */ s32 mUnk_04;
+    /* 0x04 */ u8 mFlags[16];
 };
 
-struct Unk020dcd54 {
-    /* 0x00 */ s32 mUnk_00;
-    /* 0x04 */ u8 mUnk_04[16];
-};
+extern const PlayerStateFlags gPlayerStateFlags[];
 
-extern const Unk020dcd54 data_020dcd54[];
-
-s32 func_02013f6c(UnkStruct_02007bc4 *a);
+BOOL func_02013f6c(UnkStruct_02007bc4 *character);
 s32 func_02013fdc(UnkStruct_02007bc4 *a);
 s32 func_02014038(UnkStruct_02007bc4 *a);
 
@@ -78,10 +78,10 @@ extern u8 data_020e4fc4[];
 extern u8 data_020e4fdc[];
 extern u8 data_020e5004[];
 
-s32 func_02012ac0(UnkStruct_02007bc4 *a);
-void func_02012c44(UnkStruct_02007bc4 *a);
-void func_02012c50(UnkStruct_02007bc4 *a);
-s32 func_02013f80(UnkStruct_02007bc4 *a);
+BOOL ShouldSkipUpdate(UnkStruct_02007bc4 *character);
+void func_02012c44(UnkStruct_02007bc4 *character);
+void func_02012c50(UnkStruct_02007bc4 *character);
+s32 func_02013f80(UnkStruct_02007bc4 *character);
 
 #include "main/code_02003260.h"
 
@@ -96,7 +96,7 @@ struct Unk020140ac {
     /* 0x6a8 */ s32 mUnk_6a8;
 };
 
-void func_020140ac(Unk02003260A *a, s32 b);
+void SetCharacterHeading(Unk02003260A *character, s32 heading);
 
 #include "main/code_02002398.h"
 
@@ -173,16 +173,16 @@ public:
 #include "fixed_vector_math_4.h"
 #include "code_020c1b28.h"
 
-struct Unk0200f410 {
+struct RideData {
     /* 0x00 */ s32 mUnk_00;
-    /* 0x04 */ const char *mUnk_04;
+    /* 0x04 */ const char *mPath;
     /* 0x08 */ u16 mUnk_08;
     /* 0x0a */ u16 mUnk_0a;
 };
 
-void func_020104e4(Unk02003260I *a);
-void func_02010514(Unk02003260I *a);
-void func_02010534(Unk02003260I *a);
+void StartLandingFgm(Unk02003260I *handles);
+void StartFallFgm(Unk02003260I *handles);
+void StartJumpFgm(Unk02003260I *handles);
 
 #include "main/code_02004f14.h"
 #include "main/code_02005008.h"
@@ -194,9 +194,9 @@ void func_02010534(Unk02003260I *a);
 #include "main/code_02058510.h"
 #include "main/code_0206549c.h"
 
-s32 func_02010c5c(UnkStruct_02007bc4 *a, Vec3 *b, Vec3 *c);
-s32 func_02010fdc(s32 a);
-s32 func_02011004(Unk02003260A *a);
+s32 FindFreeSide(UnkStruct_02007bc4 *a, Vec3 *b, Vec3 *c);
+s32 GetLadderStepFgm(s32 terrain);
+BOOL IsOffLadder(Unk02003260A *character);
 
 #include "main/code_020b126c.h"
 #include "code_020c1734.h"

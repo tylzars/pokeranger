@@ -88,13 +88,13 @@ s32 UnkStruct_02007bc4::func_02008618(Unk02003260A *param_1) {
         q = -0x25b3;
     }
     if (k != 3) {
-        func_0200f50c();
+        EnterState18();
     } else {
         EnterState24();
     }
-    func_020102f4(k, 1);
-    func_020140ac(this, q);
-    func_02014094(q);
+    SetupRide(k, 1);
+    SetCharacterHeading(this, q);
+    SetRideHeading(q);
     return 1;
 }
 
@@ -166,12 +166,12 @@ s32 UnkStruct_02007bc4::func_02008364(Vec3 *param_1, s32 param_2, s32 param_3) {
         if (mUnk_750 == 3) {
             EnterState25(param_1);
         } else {
-            func_0200f410();
+            EnterState22();
         }
     } else {
         func_02008488();
-        func_0201044c();
-        func_02010114();
+        ReleaseRide();
+        EnterRestState();
     }
     return 1;
 }
@@ -179,7 +179,7 @@ s32 UnkStruct_02007bc4::func_02008364(Vec3 *param_1, s32 param_2, s32 param_3) {
 void UnkStruct_02007bc4::func_02008308(s32 param_1) {
     enum Unk02008308A { Unk02008308A_0 };
     Unk02008308A v = (Unk02008308A) mUnk_5f0;
-    if (data_020dcd54[v].mUnk_04[11] != 0) {
+    if (gPlayerStateFlags[v].mFlags[11] != 0) {
         if (param_1) {
             vfunc_3c(10);
         } else {
@@ -192,9 +192,9 @@ void UnkStruct_02007bc4::func_020082d4() {
     if ((u32) (mUnk_5f0 - 9) > 1) {
         return;
     }
-    func_020102b4();
+    ReleaseExtraBillboard();
     mUnk_2b7 &= ~1;
-    func_02010114();
+    EnterRestState();
 }
 
 void UnkStruct_02007bc4::func_02008298(s32 param_1) {
@@ -210,7 +210,7 @@ s32 UnkStruct_02007bc4::func_0200828c() {
 }
 
 void UnkStruct_02007bc4::func_0200827c() {
-    func_0200fb18(10);
+    EnterLandingState(10);
 }
 
 s32 Player::func_0200240c() {
@@ -239,11 +239,11 @@ void UnkStruct_02007bc4::func_02008194() {
     Unk02008194A v = (Unk02008194A) mUnk_5f0;
     if (v == 30) {
         func_020117f4();
-        func_0200ff9c();
-        mUnk_508.vfunc_2(func_02010fdc(GetProbeTerrainAt(&mUnk_2fc, vfunc_130())));
+        EnterLadderState();
+        mUnk_508.vfunc_2(GetLadderStepFgm(GetProbeTerrainAt(&mUnk_2fc, vfunc_130())));
     } else if (v == 31) {
         func_020117f4();
-        func_0200fda4();
+        EnterLadderDownState();
     }
 }
 
@@ -319,7 +319,7 @@ void Player::func_v2(CollCommon *b) {
         UnkStruct_02007bc4 *v2 = param_1->mUnk_34;
         if (v1 == 1) {
             Unk02007bc4A i = (Unk02007bc4A) self->mUnk_5f0;
-            if (data_020dcd54[i].mUnk_04[7] == 0) {
+            if (gPlayerStateFlags[i].mFlags[7] == 0) {
                 return;
             }
             if (self->mUnk_418 & 0x80000) {
@@ -333,7 +333,7 @@ void Player::func_v2(CollCommon *b) {
             self->mUnk_61a = 60;
         } else if (v1 == 2) {
             Unk02007bc4A i1 = (Unk02007bc4A) self->mUnk_5f0;
-            if (data_020dcd54[i1].mUnk_04[8] == 0) {
+            if (gPlayerStateFlags[i1].mFlags[8] == 0) {
                 return;
             }
             v.z = 0;
@@ -360,15 +360,15 @@ void Player::func_v2(CollCommon *b) {
                 ResizeVec(&v, a);
                 v.y = (self->mUnk_62c->mUnk_aa << 9) / 60;
                 if (self->mUnk_750 != 0) {
-                    self->func_0200f8f8(&v, (self->mUnk_62c->mUnk_ac << 9) / 3600);
+                    self->EnterRideDamageState(&v, (self->mUnk_62c->mUnk_ac << 9) / 3600);
                 } else {
-                    self->func_0200f9dc(&v, (self->mUnk_62c->mUnk_ac << 9) / 3600);
+                    self->EnterDamageState(&v, (self->mUnk_62c->mUnk_ac << 9) / 3600);
                 }
             } else {
                 if (self->mUnk_750 != 0) {
-                    self->func_0200f984();
+                    self->EnterRideDamageStateStill();
                 } else {
-                    self->func_0200fa74();
+                    self->EnterDamageStateStill();
                 }
             }
             self->func_02004ed4(1);
@@ -382,7 +382,7 @@ void Player::func_v2(CollCommon *b) {
             }
         } else if (v1 == 3) {
             Unk02007bc4A i2 = (Unk02007bc4A) self->mUnk_5f0;
-            if (data_020dcd54[i2].mUnk_04[9] == 0) {
+            if (gPlayerStateFlags[i2].mFlags[9] == 0) {
                 return;
             }
             if (v2 == 0) {
@@ -402,7 +402,7 @@ void Player::func_v2(CollCommon *b) {
             self->mUnk_61a = 3;
         } else if (v1 == 4) {
             Unk02007bc4A i3 = (Unk02007bc4A) self->mUnk_5f0;
-            if (data_020dcd54[i3].mUnk_04[10] == 0) {
+            if (gPlayerStateFlags[i3].mFlags[10] == 0) {
                 return;
             }
             if (v2 == 0) {
@@ -440,7 +440,7 @@ void Player::func_v2(CollCommon *b) {
         }
         {
             Unk02007bc4A i4 = (Unk02007bc4A) self->mUnk_5f0;
-            if (data_020dcd54[i4].mUnk_04[7] != 0) {
+            if (gPlayerStateFlags[i4].mFlags[7] != 0) {
                 UnkStruct_020f18c8 *g = data_020f18c8;
                 g->vfunc_51(self->mUnk_558, self->vfunc_130(), v2);
             }

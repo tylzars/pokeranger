@@ -356,7 +356,7 @@ void func_020592fc(Unk020519ccB *a, u32 b, Unk02003260A *c) {
     }
     f = 0;
     if (k == 2) {
-        ((UnkStruct_02007bc4 *) c)->func_02010bec(a->mUnk_1e60[b].mUnk_3c);
+        ((UnkStruct_02007bc4 *) c)->SetStatusValues(a->mUnk_1e60[b].mUnk_3c);
     } else if (k == 3) {
         u32 g = *(u32 *) &a->mUnk_1e60[b].mUnk_3c;
         if ((g & 0x200) != 0) {

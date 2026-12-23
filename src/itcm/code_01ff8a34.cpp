@@ -44,7 +44,7 @@ void DrawCharacterShadow(Unk02003260A *character) {
     Vec3 ownPos;
     Vec3 offset;
 
-    if (func_02012ac0((UnkStruct_02007bc4 *) character) != 0) {
+    if (ShouldSkipUpdate((UnkStruct_02007bc4 *) character) != 0) {
         return;
     }
     if ((character->mUnk_418 & 0xe000) != 0) {
@@ -54,7 +54,7 @@ void DrawCharacterShadow(Unk02003260A *character) {
     position.y = 0;
     position.x = 0;
     if (character->mUnk_5f0 == 7) {
-        if (((UnkStruct_02007bc4 *) character)->func_02011824(&freePos) != 0) {
+        if (((UnkStruct_02007bc4 *) character)->FindFreeSpotBelow(&freePos) != 0) {
             freePosCopy = freePos;
             CopyVec(&position, &freePosCopy);
         } else {

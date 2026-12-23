@@ -26,21 +26,21 @@ s32 UnkStruct_02007bc4::func_0200e164(s32 state) {
     s32 accepted = 0;
     switch (state) {
         case 1:
-            func_02010114();
+            EnterRestState();
             accepted = 1;
             break;
         case 2:
-            func_020100d8();
+            EnterState2();
             accepted = 1;
             break;
         case 41:
         case 42: {
             Vec3 position = *vfunc_130();
-            func_02011fb8();
+            SetupJumpDown();
             if (state == 41) {
-                func_0200fc48();
+                EnterState41();
             } else if (state == 42) {
-                func_0200fc10();
+                EnterState42();
             }
             mUnk_384 = position.x;
             mUnk_388 = position.y;
@@ -56,14 +56,14 @@ s32 UnkStruct_02007bc4::func_0200e164(s32 state) {
         case 44:
         case 45: {
             Vec3 position = *vfunc_130();
-            func_0201194c();
-            func_020140ac(this, 0x3244);
+            SetupFall();
+            SetCharacterHeading(this, 0x3244);
             if (state == 43) {
-                func_0200fbd8();
+                EnterState43();
             } else if (state == 44) {
-                func_0200fba8();
+                EnterState44();
             } else if (state == 45) {
-                func_0200fb60();
+                EnterState45();
             }
             mUnk_384 = position.x;
             mUnk_388 = position.y;
@@ -80,7 +80,7 @@ s32 UnkStruct_02007bc4::func_0200e164(s32 state) {
             push = GetPushHeadingVector(this);
             ScaleVec(&push, -((mUnk_62c->mUnk_a8 << 12) / 100));
             push.y = (mUnk_62c->mUnk_aa << 9) / 60;
-            func_0200f9dc(&push, (mUnk_62c->mUnk_ac << 9) / 3600);
+            EnterDamageState(&push, (mUnk_62c->mUnk_ac << 9) / 3600);
             mUnk_610 = 0;
             accepted = 1;
             break;
@@ -90,7 +90,7 @@ s32 UnkStruct_02007bc4::func_0200e164(s32 state) {
             push = GetPushHeadingVector(this);
             ScaleVec(&push, -((mUnk_62c->mUnk_9c << 12) / 100));
             push.y = (mUnk_62c->mUnk_9e << 9) / 60;
-            func_0200f6fc(&push);
+            EnterState49(&push);
             mUnk_610 = 0;
             accepted = 1;
             break;
@@ -100,7 +100,7 @@ s32 UnkStruct_02007bc4::func_0200e164(s32 state) {
             push = GetPushHeadingVector(this);
             ScaleVec(&push, -((mUnk_62c->mUnk_90 << 12) / 100));
             push.y = (mUnk_62c->mUnk_92 << 9) / 60;
-            func_0200f7e0(&push);
+            EnterState48(&push);
             mUnk_610 = 0;
             accepted = 1;
             break;
@@ -110,7 +110,7 @@ s32 UnkStruct_02007bc4::func_0200e164(s32 state) {
             push = GetPushHeadingVector(this);
             ScaleVec(&push, -409);
             push.y = 0x300;
-            func_0200f628(&push);
+            EnterState50(&push);
             mUnk_610 = 0;
             accepted = 1;
             break;
