@@ -22,13 +22,13 @@ UnkStruct_02007bc4 *func_ov002_0210893c(Map *a);
 void func_ov002_02108994(s32 a, Vec3 b, u8 c, u8 d);
 void func_ov002_021089dc(s32 a, Unk02003260A *b);
 s32 func_ov002_02108aac(s32 a);
-void func_ov002_02108adc(s32 a, Vec3 *b);
-void func_ov002_02108b20(s32 a, Vec3 *b);
-void func_ov002_02108b70(s32 a, Vec3 *b);
-void func_ov002_02108bc0(s32 a);
+void RunPlayerInCurve(s32 a, Vec3 *b);
+void RunPlayerToOffsetZ(s32 playerIndex, Vec3 *pos);
+void RunPlayerToOffsetX(s32 playerIndex, Vec3 *pos);
+void WalkPlayerForward(s32 playerIndex);
 void func_ov002_02108cb0(s32 a, u8 b);
-void func_ov002_02108cdc(s32 a, Vec3 *b);
-void func_ov002_02108d70(s32 a, Unk02003260A *b);
+void RunPlayerTo(s32 playerIndex, Vec3 *pos);
+void TurnPlayerTo(s32 playerIndex, Unk02003260A *character);
 
 class Unk02108820B {
 public:
@@ -110,7 +110,7 @@ class HeapView;
 
 struct Unk020519ccB;
 
-struct Unk020fae10F {
+struct EncountWipeNames {
     /* 00 */ const char *mUnk_00[3];
 };
 
@@ -129,57 +129,57 @@ struct Unk020fb90cF : CharacterHandle {
     }
 };
 
-class UnkStruct_020fb560 : public Unk020fb90cF {
+class CharacterJump : public Unk020fb90cF {
 public:
-    UnkStruct_020fb560();
-    ~UnkStruct_020fb560();
-    void func_ov002_020fb560();
-    void func_ov002_020fb6f8(Unk02003260A *a, Vec3 *b, s16 c);
+    CharacterJump();
+    ~CharacterJump();
+    void Update();
+    void Start(Unk02003260A *a, Vec3 *b, s16 c);
 
-    /* 08 */ u8 mUnk_08;
+    /* 08 */ u8 mDone;
     /* 09 */ u8 pad_09;
-    /* 0a */ s16 mUnk_0a;
-    /* 0c */ s16 mUnk_0c;
+    /* 0a */ s16 mJumpIndex;
+    /* 0c */ s16 mJumpFrames;
     /* 0e */ u8 pad_0e[0x2];
-    /* 10 */ Vec3 mUnk_10;
-    /* 1c */ Vec3 mUnk_1c;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
+    /* 10 */ Vec3 mStartPos;
+    /* 1c */ Vec3 mEndPos;
+    /* 28 */ s32 mHeightPerFrame;
+    /* 2c */ s32 mHeight;
     /* 30 */ HSN::FgmHandle mUnk_30;
 };
 
-struct Unk020fae10B {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ Map *mUnk_04;
+struct EncountWipeParams {
+    /* 00 */ s32 mKind;
+    /* 04 */ Map *mMap;
     /* 08 */ UnkStruct_0204774c *mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
+    /* 1c */ s32 mPokemonId;
+    /* 20 */ s32 mTextId;
 };
 
-class UnkStruct_020fae10 : public Unk020fae10B {
+class EncountWipe : public EncountWipeParams {
 public:
     static void *operator new(unsigned long a) {
         return ::operator new(a);
     }
-    UnkStruct_020fae10(Unk020fae10B *a);
-    void func_ov002_020fa95c();
-    void func_ov002_020faa4c();
-    BOOL func_ov002_020fad88();
-    ~UnkStruct_020fae10();
+    EncountWipe(EncountWipeParams *a);
+    void Draw();
+    void Update();
+    BOOL IsDone();
+    ~EncountWipe();
 
-    /* 24 */ Billboard *mUnk_24;
-    /* 28 */ Billboard *mUnk_28;
+    /* 24 */ Billboard *mCharBillboard;
+    /* 28 */ Billboard *mBgBillboard;
     /* 2c */ Billboard *mUnk_2c;
-    /* 30 */ Billboard *mUnk_30;
-    /* 34 */ u8 *mUnk_34;
-    /* 38 */ u8 *mUnk_38;
-    /* 3c */ ZSortCamera mUnk_3c;
-    /* 9c */ s32 mUnk_9c;
-    /* a0 */ u8 mUnk_a0;
+    /* 30 */ Billboard *mStandBillboard;
+    /* 34 */ u8 *mEncountFile;
+    /* 38 */ u8 *mCaptureonFile;
+    /* 3c */ ZSortCamera mCamera;
+    /* 9c */ s32 mWipeFrames;
+    /* a0 */ u8 mConfirmPressed;
 };
 
 #include "main/code_0209b0fc.h"
@@ -194,7 +194,7 @@ class MapSnatch;
 
 struct Unk020af558A;
 class UnkStruct_02053f40;
-class UnkStruct_020fae10;
+class EncountWipe;
 
 struct Unk020fb90cB {
     Unk020fb90cB() {
@@ -253,11 +253,11 @@ public:
     virtual void func_v17(s32 a, s32 b);
 };
 
-struct Unk0210b9d8E {
-    /* 00 */ u8 mUnk_00;
+struct QueuedScript {
+    /* 00 */ u8 mLowPriority;
     /* 01 */ u8 pad_01[0x3];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ Unk02003260A *mUnk_08;
+    /* 04 */ s32 mScript;
+    /* 08 */ Unk02003260A *mOwner;
 };
 
 struct Unk020fb90c {
@@ -274,10 +274,10 @@ struct Unk020fb90c {
     void func_ov002_020fb350();
     void func_ov002_020fb74c();
     void func_ov002_020fb778();
-    BOOL func_ov002_020fb780();
-    BOOL func_ov002_020fb82c();
-    void func_ov002_020fb854(BOOL a);
-    void func_ov002_020fb898(s32 a, Unk02003260A *b, u8 c);
+    BOOL StartQueuedScripts();
+    BOOL HasQueuedScript();
+    void ClearQueuedScripts(BOOL a);
+    void QueueScript(s32 a, Unk02003260A *b, u8 c);
     s32 func_ov002_020fdeb4();
     s32 func_ov002_020fe284(MapRecord *a, MapSnatch *b);
     s32 func_ov002_020fe4a4(s32 a);
@@ -320,8 +320,8 @@ struct Unk020fb90c {
     s32 func_ov002_020fb99c();
     u8 func_ov002_020fb9d4();
     s32 func_ov002_020fb9f0();
-    void func_ov002_020fbaa8(s32 b);
-    void func_ov002_020fbaf8(s32 b);
+    void AddCompeScore(s32 b);
+    void InitCompe(s32 b);
     s32 func_ov002_020fbbac();
     s32 func_ov002_020fbbbc(s32 b, s32 c);
     void func_ov002_020fbbd4(Unk020fb90cC *b);
@@ -374,11 +374,11 @@ struct Unk020fb90c {
     s32 func_ov002_020fc3a8();
     void func_ov002_020fc814();
 
-    /* 000 */ ModeField *mUnk_00;
-    /* 004 */ s32 mUnk_04;
+    /* 000 */ ModeField *mModeField;
+    /* 004 */ s32 mState;
     /* 008 */ s32 mUnk_08;
-    /* 00c */ u8 mUnk_0c;
-    /* 00d */ u8 mUnk_0d;
+    /* 00c */ u8 mPlayerIndex;
+    /* 00d */ u8 mDisabledFlags;
     /* 00e */ u8 mUnk_0e;
     /* 00f */ u8 mUnk_0f;
     /* 010 */ u8 mUnk_10;
@@ -454,7 +454,7 @@ struct Unk020fb90c {
     /* 190 */ s32 mUnk_190;
     /* 194 */ s32 mUnk_194;
     /* 198 */ s32 mUnk_198;
-    /* 19c */ Unk0210b9d8E mUnk_19c[4];
+    /* 19c */ QueuedScript mQueuedScripts[4];
     /* 1cc */ u8 mUnk_1cc;
     /* 1cd */ u8 pad_1cd[0x3];
     /* 1d0 */ s32 mUnk_1d0;
@@ -465,7 +465,7 @@ struct Unk020fb90c {
         /* 1d8 */ UnkStruct_0204774c *mUnk_1d8B;
     };
     /* 1dc */ u8 pad_1dc[0xc];
-    /* 1e8 */ UnkStruct_020fae10 *mUnk_1e8;
+    /* 1e8 */ EncountWipe *mEncountWipe;
     /* 1ec */ UnkStruct_0201f3d0 mUnk_1ec;
     union {
         /* 2bc */ u8 mUnk_2bc;
@@ -517,7 +517,7 @@ struct Unk020fb90c {
     /* 4e8 */ s32 mUnk_4e8;
     /* 4ec */ s32 mUnk_4ec;
     /* 4f0 */ s32 mUnk_4f0;
-    /* 4f4 */ UnkStruct_020fb560 mUnk_4f4[2];
+    /* 4f4 */ CharacterJump mJumps[2];
     /* 574 */ Vec3 mUnk_574;
     /* 580 */ s32 mUnk_580;
     /* 584 */ s32 mUnk_584;
@@ -545,13 +545,13 @@ struct Unk020fb90c {
         /* 5f8 */ CharacterHandle mUnk_5f8B;
     };
     /* 600 */ HSN::FgmHandle *mUnk_600;
-    /* 604 */ s32 mUnk_604;
+    /* 604 */ s32 mCompeTimer;
     /* 608 */ s32 mUnk_608;
     /* 60c */ u8 mUnk_60c;
     /* 60d */ u8 mUnk_60d;
     /* 60e */ u8 mUnk_60e;
     /* 60f */ u8 pad_60f;
-    /* 610 */ s32 mUnk_610;
+    /* 610 */ s32 mCompeScore;
     /* 614 */ s32 mUnk_614;
     /* 618 */ u8 mUnk_618;
     /* 619 */ u8 mUnk_619;
@@ -584,16 +584,16 @@ struct Unk020fb90c {
 };
 
 void func_ov002_020ff76c(s32 a);
-Vec3 func_ov002_020fe478(Vec3 *a);
+Vec3 RoundDownVec(Vec3 *a);
 
 #include "main/code_02090d04.h"
 #include "main/code_020346f0.h"
 #include "main/code_02040018.h"
 
 Vec3 func_ov002_020fd94c(Map *a, Vec3 *b, Vec3 *c);
-void func_ov002_020fdb80(Yakumono *a, Character *b);
-s32 func_ov002_020fdb88(Yakumono *a);
-void func_ov002_020fdb90(Yakumono *a, Character *b);
+void func_ov002_020fdb80(Yakumono *yakumono, Character *b);
+s32 func_ov002_020fdb88(Yakumono *yakumono);
+void func_ov002_020fdb90(Yakumono *yakumono, Character *b);
 void func_ov002_020fdc80(void *a, Unk02003260A *b, Unk02003260A *c);
 void func_ov002_020fdcb4(void *a, Unk02003260A *b, Unk02003260A *c);
 
@@ -708,9 +708,9 @@ class Unk0210b9d8C;
 s32 func_ov002_021001a4(Unk020fb90c *a);
 s32 func_ov002_02108898(s32 a);
 void func_ov002_021088dc(s32 a);
-void func_ov002_02108b20(s32 a, Vec3 *b);
-void func_ov002_02108b70(s32 a, Vec3 *b);
-void func_ov002_02108bc0(s32 a);
+void RunPlayerToOffsetZ(s32 playerIndex, Vec3 *pos);
+void RunPlayerToOffsetX(s32 playerIndex, Vec3 *pos);
+void WalkPlayerForward(s32 playerIndex);
 
 class MapMgr;
 struct Party;
@@ -732,19 +732,19 @@ StreamSound *func_ov002_02105fa8();
 UnkStruct_020f18c8 *func_ov002_02105fb4();
 void func_ov002_02105ff8(Unk02003260A *a, s32 b);
 void func_ov002_02106038(Map *a, u8 b);
-MenuMgr *func_ov002_02106044();
-MapMgr *func_ov002_02106050();
+MenuMgr *GetMenuMgr();
+MapMgr *GetMapMgr();
 Unk020f18b4 *func_ov002_02106114();
 MissionState *func_ov002_02106120();
-PlayStats *func_ov002_0210614c();
+PlayStats *GetPlayStats();
 Unk020f4fbc *func_ov002_02106158();
 void func_ov002_021061d0(Unk02003260A *a, u8 b);
-Party *func_ov002_021061dc(Party *a, s32 b);
-Party *func_ov002_021061e8(GameData *a);
-u16 func_ov002_021061f4(GameData *a, s32 b);
-InputMgr *func_ov002_02106204();
-PlayerRecord *func_ov002_02106210(GameData *a, s32 b);
-GameData *func_ov002_02106230();
+Party *GetPartyAt(Party *parties, s32 b);
+Party *GetParties(GameData *gameData);
+u16 func_ov002_021061f4(GameData *gameData, s32 b);
+InputMgr *GetInputMgr();
+PlayerRecord *GetPlayerRecord(GameData *gameData, s32 b);
+GameData *GetGameData();
 void func_ov002_021065e0(Unk020fb90c *a, Unk020519ccB *b);
 
 s32 func_ov002_0210a5e8(s32 a, Unk020346f0D *b, Unk02003260A *c);
@@ -988,7 +988,7 @@ public:
     s32 func_ov002_02107fe4(s32 b);
     s32 func_ov002_02108048(s32 b);
     s32 func_ov002_021080ac(s32 b, s32 c);
-    void func_ov002_02108238();
+    void ClearFreezeFlags();
     s32 func_ov002_02108254(s32 b, MapRecord *c, Map *d, s32 e, s32 f);
     void func_ov002_0210b4c0();
     void func_ov002_0210b4f8();
@@ -997,8 +997,8 @@ public:
     void func_ov002_0210b598();
     void func_ov002_0210b7a8(s32 b);
     void func_ov002_0210b854(s32 b, s32 c);
-    s32 func_ov002_0210c0d4();
-    void func_ov002_0210c0f4();
+    s32 IsMenuRequestDone();
+    void UpdateMenuRequest();
     s32 func_ov002_021092a0(s32 b, Unk02108820B *c);
     s32 func_ov002_02109314(s32 b, Unk02108820B *c);
     s32 func_ov002_02109318(s32 b, Unk02108820B *c);
@@ -1013,16 +1013,16 @@ public:
     s32 func_ov002_021098f0(s32 b, Unk02108820B *c);
     s32 func_ov002_02109f14(s32 b, Unk020346f0D *c, Unk02108820B *d);
 
-    /* 00c8 */ DataFileCache mUnk_00c8;
+    /* 00c8 */ DataFileCache mDataFileCache;
     /* 00d0 */ MissionState *mUnk_00d0;
-    /* 00d4 */ Unk0210b9d8G mUnk_00d4;
-    /* 00e4 */ Unk0210b9d8H mUnk_00e4;
+    /* 00d4 */ Unk0210b9d8G mPlayerData;
+    /* 00e4 */ Unk0210b9d8H mMapObjectRecords;
     /* 00f4 */ u8 pad_00f4[0x7f0];
-    /* 08e4 */ Unk0210b9d8F mUnk_08e4;
-    /* 0910 */ MapMgr mUnk_0910;
+    /* 08e4 */ Unk0210b9d8F mEffectCsvTables;
+    /* 0910 */ MapMgr mMapMgr;
     /* 7ce0 */ MsgWindowMgr mUnk_7ce0;
-    /* b2c4 */ ModeMessageArgs mUnk_b2c4;
-    /* b2f0 */ MessageTextMgr mUnk_b2f0;
+    /* b2c4 */ ModeMessageArgs mMessageArgs;
+    /* b2f0 */ MessageTextMgr mMessages;
     /* b320 */ Unk020f4754B mUnk_b320;
     /* b38c */ Telop mUnk_b38c;
     /* b974 */ s32 mUnk_b974;
@@ -1034,7 +1034,7 @@ public:
     /* b98c */ u8 mUnk_b98c;
     /* b98d */ u8 mUnk_b98d;
     /* b98e */ u8 mUnk_b98e;
-    /* b98f */ u8 mUnk_b98f;
+    /* b98f */ u8 mExitRequested;
     /* b990 */ Unk0210b9d8I mUnk_b990;
     /* b998 */ u8 mUnk_b998;
     /* b999 */ u8 mUnk_b999;
@@ -1048,17 +1048,17 @@ public:
     /* b9a1 */ u8 pad_b9a1[0x1];
     /* b9a2 */ u16 mUnk_b9a2;
     /* b9a4 */ u16 mUnk_b9a4;
-    /* b9a6 */ u8 mUnk_b9a6;
-    /* b9a7 */ u8 mUnk_b9a7;
+    /* b9a6 */ u8 mFreezeFlags;
+    /* b9a7 */ u8 mSaveStep;
     /* b9a8 */ HeapBlock **mUnk_b9a8;
-    /* b9ac */ void *mUnk_b9ac;
+    /* b9ac */ void *mSaveBuffer;
     /* b9b0 */ SaveData *mUnk_b9b0;
     /* b9b4 */ s32 mUnk_b9b4;
     /* b9b8 */ TouchLine mUnk_b9b8[1];
-    /* bf90 */ s32 mUnk_bf90;
-    /* bf94 */ u16 mUnk_bf94;
+    /* bf90 */ s32 mState;
+    /* bf94 */ u16 mMenuRequestTimer;
     /* bf96 */ u8 pad_bf96[0x2];
-    /* bf98 */ s32 mUnk_bf98;
+    /* bf98 */ s32 mMenuRequest;
     /* bf9c */ union {
         s32 mUnk_bf9c;
         u16 mUnk_bf9cB[2];
@@ -1068,6 +1068,6 @@ public:
         u8 mUnk_bfa0B;
     };
     /* bfa4 */ Unk020fb90c *mUnk_bfa4[1];
-    /* bfa8 */ MenuMgr *mUnk_bfa8;
-    /* bfac */ TPTargetHpgauge mUnk_bfac;
+    /* bfa8 */ MenuMgr *mMenuMgr;
+    /* bfac */ TPTargetHpgauge mTPTargetHpgauge;
 };
