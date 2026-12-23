@@ -17,7 +17,7 @@
 
 #pragma thumb on
 
-static inline void ReactionAddHeadingStep(Vec3 *move, int length, int angle) {
+static inline void SightAddHeadingStep(Vec3 *move, int length, int angle) {
     s32 trig;
     s32 index;
 
@@ -50,10 +50,10 @@ int Pokemon::TryReactToOtherInSight() {
 }
 
 int Pokemon::TryTimedReaction(Vec3 *targetPos) {
-    switch (func_02042d08()) {
+    switch (GetCaptureAction()) {
         case 51:
             if (mState != 17) {
-                if (mUnk_63a > func_02042ce8()) {
+                if (mUnk_63a > GetCaptureActionTime()) {
                     mTarget.x = targetPos->x;
                     mTarget.y = targetPos->y;
                     mTarget.z = targetPos->z;
@@ -65,7 +65,7 @@ int Pokemon::TryTimedReaction(Vec3 *targetPos) {
             break;
         case 65:
             if (mState != 56) {
-                if (mUnk_63a > func_02042ce8()) {
+                if (mUnk_63a > GetCaptureActionTime()) {
                     mUnk_63a = 0;
                     SetState(56);
                     return TRUE;
@@ -74,7 +74,7 @@ int Pokemon::TryTimedReaction(Vec3 *targetPos) {
             break;
         case 66:
             if (mState != 49) {
-                if (mUnk_63a > func_02042ce8()) {
+                if (mUnk_63a > GetCaptureActionTime()) {
                     mUnk_63a = 0;
                     SetState(49);
                     return TRUE;
@@ -86,19 +86,19 @@ int Pokemon::TryTimedReaction(Vec3 *targetPos) {
 }
 
 // When its counter is non-zero, clears it and passes this position to the other active objects.
-void Pokemon::func_0203b3d4() {
+void Pokemon::StartOthersCaptureReaction() {
     Pokemon *other;
     Vec3 position;
-    Vec3 *p;
+    Vec3 *source;
 
     if (mUnk_63a != 0) {
         mUnk_63a = 0;
         for (other = mList->mFirst; other != NULL; other = other->mNext) {
             if (other != this && (other->mCharacterFlags & 0x10) != 0) {
-                p = vfunc_08();
-                position.x = p->x;
-                position.y = p->y;
-                position.z = p->z;
+                source = vfunc_08();
+                position.x = source->x;
+                position.y = source->y;
+                position.z = source->z;
                 other->StartState22(&position);
             }
         }
@@ -119,14 +119,14 @@ int Pokemon::TryUrgentTargetSightAction(Vec3 *targetPos) {
     switch (GetSightAction()) {
         case 44:
             if (mState != 25) {
-                mUnk_666 = 1;
+                mUnk_666 = TRUE;
                 SetState(25);
                 return TRUE;
             }
             break;
         case 45:
             if (mState != 25) {
-                mUnk_666 = 0;
+                mUnk_666 = FALSE;
                 SetState(25);
                 return TRUE;
             }
@@ -171,7 +171,7 @@ int Pokemon::TryUrgentTargetSightAction(Vec3 *targetPos) {
 
 int Pokemon::TryTargetSightAction(int distance, Vec3 *targetPos, int angle) {
     Vec3 point;
-    Vec3 *p;
+    Vec3 *source;
     s32 state;
     s32 reach;
 
@@ -180,7 +180,7 @@ int Pokemon::TryTargetSightAction(int distance, Vec3 *targetPos, int angle) {
             state = GetRecordEffectState();
             if (state != 0) {
                 if (IsFullyInView(this) != 0) {
-                    mRepeatsEffect = 1;
+                    mRepeatsEffect = TRUE;
                     mHeading = angle;
                     SetFacing(GetPokemonHeadingQuadrant(angle));
                     SetState(state);
@@ -211,7 +211,7 @@ int Pokemon::TryTargetSightAction(int distance, Vec3 *targetPos, int angle) {
                 mTarget.x = targetPos->x;
                 mTarget.y = targetPos->y;
                 mTarget.z = targetPos->z;
-                mUnk_669 = 0;
+                mUnk_669 = FALSE;
                 mStateValue = 0;
                 SetState(22);
                 return TRUE;
@@ -223,7 +223,7 @@ int Pokemon::TryTargetSightAction(int distance, Vec3 *targetPos, int angle) {
                     mTarget.x = targetPos->x;
                     mTarget.y = targetPos->y;
                     mTarget.z = targetPos->z;
-                    mUnk_669 = 1;
+                    mUnk_669 = TRUE;
                     mStateValue = GetSightActionTime();
                     SetState(22);
                     return TRUE;
@@ -264,14 +264,14 @@ int Pokemon::TryTargetSightAction(int distance, Vec3 *targetPos, int angle) {
             }
             break;
         case 42:
-            mUnk_666 = 1;
-            mUnk_667 = 1;
+            mUnk_666 = TRUE;
+            mUnk_667 = TRUE;
             mStateValue = GetSightActionTime();
             SetState(84);
             return TRUE;
         case 43:
-            mUnk_666 = 0;
-            mUnk_667 = 1;
+            mUnk_666 = FALSE;
+            mUnk_667 = TRUE;
             mStateValue = GetSightActionTime();
             SetState(84);
             return TRUE;
@@ -294,11 +294,11 @@ int Pokemon::TryTargetSightAction(int distance, Vec3 *targetPos, int angle) {
                     if (distance > reach) {
                         reach = distance;
                     }
-                    p = vfunc_08();
-                    point.x = p->x;
-                    point.y = p->y;
-                    point.z = p->z;
-                    ReactionAddHeadingStep(&point, reach, angle);
+                    source = vfunc_08();
+                    point.x = source->x;
+                    point.y = source->y;
+                    point.z = source->z;
+                    SightAddHeadingStep(&point, reach, angle);
                     mTarget.x = point.x;
                     mTarget.y = point.y;
                     mTarget.z = point.z;
@@ -321,52 +321,52 @@ int Pokemon::TryTargetSightAction(int distance, Vec3 *targetPos, int angle) {
 
 // Reacts to the player inside the sight range and angle; returns TRUE after a state change.
 int Pokemon::TryKind0Reaction(int turnToPlayer) {
-    s32 c;
-    s32 d;
-    s32 e;
+    s32 groundOrDistance;
+    s32 homeOrNear;
+    BOOL isFadedIdle;
     Vec3 position;
     Vec3 playerPos;
-    Vec3 *p;
+    Vec3 *source;
 
     mHoldRest = FALSE;
-    c = IsFlyingOrGrounded(this);
-    if (c != 0 && TryReactToFollower()) {
+    groundOrDistance = IsFlyingOrGrounded(this);
+    if (groundOrDistance != 0 && TryReactToFollower()) {
         return TRUE;
     }
-    if (c != 0 && IsHeadingInView(GetPlayerHeading()) != 0) {
-        c = GetPlayerDistance();
-        d = 1;
+    if (groundOrDistance != 0 && IsHeadingInView(GetPlayerHeading()) != 0) {
+        groundOrDistance = GetPlayerDistance();
+        homeOrNear = 1;
         if (mIgnoresHomeArea == 0) {
-            p = vfunc_08();
-            position.x = p->x;
-            position.y = p->y;
-            position.z = p->z;
+            source = vfunc_08();
+            position.x = source->x;
+            position.y = source->y;
+            position.z = source->z;
             if (IsInHomeArea(&position) == 0) {
-                d = 0;
+                homeOrNear = 0;
             }
-            p = GetPlayerPosition();
-            playerPos.x = p->x;
-            playerPos.y = p->y;
-            playerPos.z = p->z;
+            source = GetPlayerPosition();
+            playerPos.x = source->x;
+            playerPos.y = source->y;
+            playerPos.z = source->z;
             if (IsInHomeArea(&playerPos) == 0) {
-                d = 0;
+                homeOrNear = 0;
             }
         }
-        if (d != 0 && c < GetFarDistance()) {
+        if (homeOrNear != 0 && groundOrDistance < GetFarDistance()) {
             if (turnToPlayer != 0) {
                 TurnTowardPlayer();
             }
             if (GetIdleAction() == 8 && mUnk_680 == 1) {
-                e = 1;
+                isFadedIdle = TRUE;
             } else {
-                e = 0;
+                isFadedIdle = FALSE;
             }
-            if (mHidden == 0 && mNoticedPlayer == 0 && e == 0) {
+            if (mHidden == 0 && mNoticedPlayer == 0 && isFadedIdle == 0) {
                 mNoticedPlayer = TRUE;
                 SpawnNoticeEffect();
             }
-            d = GetNearDistance();
-            if (c < d) {
+            homeOrNear = GetNearDistance();
+            if (groundOrDistance < homeOrNear) {
                 if (TryUrgentSightAction()) {
                     return TRUE;
                 }
@@ -375,7 +375,7 @@ int Pokemon::TryKind0Reaction(int turnToPlayer) {
                 if (TryAnyRangeSightAction()) {
                     return TRUE;
                 }
-                if (c < d) {
+                if (groundOrDistance < homeOrNear) {
                     if (TryNearSightAction()) {
                         return TRUE;
                     }
@@ -407,19 +407,19 @@ int Pokemon::TryReactToFollower() {
 }
 
 int Pokemon::TryUrgentSightAction() {
-    Vec3 *b;
+    Vec3 *playerPos;
 
     switch (GetSightAction()) {
         case 44:
             if (mState != 25) {
-                mUnk_666 = 1;
+                mUnk_666 = TRUE;
                 SetState(25);
                 return TRUE;
             }
             break;
         case 45:
             if (mState != 25) {
-                mUnk_666 = 0;
+                mUnk_666 = FALSE;
                 SetState(25);
                 return TRUE;
             }
@@ -438,10 +438,10 @@ int Pokemon::TryUrgentSightAction() {
             break;
         case 51:
             if (mState != 17) {
-                b = GetPlayerPosition();
-                mTarget.x = b->x;
-                mTarget.y = b->y;
-                mTarget.z = b->z;
+                playerPos = GetPlayerPosition();
+                mTarget.x = playerPos->x;
+                mTarget.y = playerPos->y;
+                mTarget.z = playerPos->z;
                 SetState(17);
                 return TRUE;
             }
@@ -480,7 +480,7 @@ int Pokemon::TryNearSightAction() {
     switch (GetSightAction()) {
         case 46:
             if (mState != 22) {
-                mUnk_669 = 0;
+                mUnk_669 = FALSE;
                 mStateValue = 0;
                 SetState(22);
                 return TRUE;
@@ -488,7 +488,7 @@ int Pokemon::TryNearSightAction() {
             break;
         case 47:
             if (mState != 22) {
-                mUnk_669 = 1;
+                mUnk_669 = TRUE;
                 mStateValue = 0;
                 SetState(22);
                 return TRUE;

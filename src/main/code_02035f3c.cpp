@@ -577,7 +577,7 @@ void Pokemon::UpdateForcedLeaveState(Vec3 *velocity) {
             mCharacterFlags = mCharacterFlags & ~0x10;
             SetState(115);
             if (mRemoveAfterLeave != 0) {
-                func_0203e924();
+                RemoveFromPlay();
             }
             break;
     }

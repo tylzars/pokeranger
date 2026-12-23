@@ -26,13 +26,13 @@ void Pokemon::UpdateCurrentState() {
             SetVec(&velocity, 0, 0, 0);
             switch (mState) {
                 case 0:
-                    func_0203c3c8(this);
+                    SetupInitialState(this);
                     break;
                 case 1:
-                    func_0203c668(this, &velocity);
+                    UpdateSteeredState(this, &velocity);
                     break;
                 case 2:
-                    func_0203c23c(this);
+                    UpdateDecideState(this);
                     break;
                 case 3:
                     if (!TryReact(0)) {
@@ -386,7 +386,7 @@ void Pokemon::UpdateCurrentState() {
             UpdateActionEffect(&velocity);
             UpdateMoveEffects(&velocity);
         }
-        func_0203ca1c(this);
+        UpdateAfterState(this);
     }
 }
 #pragma thumb off

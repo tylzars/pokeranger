@@ -83,10 +83,10 @@ int Pokemon::PickKind0IdleState() {
             case 4: {
                 s32 d = GetHomeDistance();
                 if (d > GetNearDistance()) {
-                    Vec3 *e = &mHomePosition;
-                    mTarget.x = e->x;
-                    mTarget.y = e->y;
-                    mTarget.z = e->z;
+                    Vec3 *home = &mHomePosition;
+                    mTarget.x = home->x;
+                    mTarget.y = home->y;
+                    mTarget.z = home->z;
                     mTargetSet = TRUE;
                     mRunning = TRUE;
                     return 3;
@@ -115,13 +115,13 @@ int Pokemon::PickKind0IdleState() {
     }
     targetChance = GetRandomTargetChance();
     if (targetChance != 0 && MapRandomBelow(100) < targetChance) {
-        Vec3 *p = GetPlayerPosition();
-        Vec3 *q = GetPlayerPosition();
-        s32 d = ComputeLength2D(p->x - mHomePosition.x, q->z - mHomePosition.z);
+        Vec3 *playerForX = GetPlayerPosition();
+        Vec3 *playerForZ = GetPlayerPosition();
+        s32 d = ComputeLength2D(playerForX->x - mHomePosition.x, playerForZ->z - mHomePosition.z);
         if (d < GetHomeAreaExtent()) {
-            int r = TryPickRandomTarget();
-            if (r != 0) {
-                return r;
+            int state = TryPickRandomTarget();
+            if (state != 0) {
+                return state;
             }
         }
     }
@@ -160,11 +160,11 @@ int Pokemon::TryReact(int turnToPlayer) {
 }
 
 // Keeps a kind 1 object beside the player at its follow point.
-int Pokemon::TryKind1Follow(int e) {
+int Pokemon::TryKind1Follow(int turnToPlayer) {
     s32 followXOrDistance;
     s32 followZ;
-    Vec3 *p;
-    Vec3 *q;
+    Vec3 *posForX;
+    Vec3 *posForZ;
     if (gGameData->mUnk_7468 != 0 || mUnk_464 != 0 || mUnk_474 != 0 || mUnk_468 != 0) {
         if (mFlying != 0 || vfunc_08()->y <= 0) {
             if (mState != 1) {
@@ -176,9 +176,9 @@ int Pokemon::TryKind1Follow(int e) {
     }
     followXOrDistance = mFollowPoint.x;
     followZ = mFollowPoint.z;
-    p = vfunc_08();
-    q = vfunc_08();
-    followXOrDistance = ComputeLength2D(p->x - followXOrDistance, q->z - followZ);
+    posForX = vfunc_08();
+    posForZ = vfunc_08();
+    followXOrDistance = ComputeLength2D(posForX->x - followXOrDistance, posForZ->z - followZ);
     if (mFollowSettled != 0 && mUnk_662 != 0) {
         if (followXOrDistance <= GetPlayerDistance()) {
             mFollowSettled = FALSE;
@@ -203,7 +203,7 @@ int Pokemon::TryKind1Follow(int e) {
     return FALSE;
 }
 
-int Pokemon::TryKind2Reaction(int b) {
+int Pokemon::TryKind2Reaction(int turnToPlayer) {
     Vec3 targetPos;
     s32 angle;
     s32 distance;

@@ -8,7 +8,7 @@
 
 #pragma thumb on
 
-void Pokemon::func_0203e924() {
+void Pokemon::RemoveFromPlay() {
     mCharacterFlags &= ~0x10;
     SetState(0x73);
     mCharacterFlags |= 4;
@@ -21,15 +21,15 @@ int Pokemon::PickOtherInSightState() {
         if (other != this && (other->mCharacterFlags & 0x10) && other->mKind == 2 && other->mHiddenInObject == 0 &&
             other->mUnk_633 == 0) {
             if (func_020022a4() != other->func_020022a4()) {
-                Vec3 *e = vfunc_08();
-                Vec3 *f = other->vfunc_08();
-                s32 g = e->x - f->x;
-                e = vfunc_08();
-                f = other->vfunc_08();
-                s32 h = e->z - f->z;
-                s32 distance = ComputeLength2D(g, h);
+                Vec3 *ownPos = vfunc_08();
+                Vec3 *otherPos = other->vfunc_08();
+                s32 deltaX = ownPos->x - otherPos->x;
+                ownPos = vfunc_08();
+                otherPos = other->vfunc_08();
+                s32 deltaZ = ownPos->z - otherPos->z;
+                s32 distance = ComputeLength2D(deltaX, deltaZ);
                 if (distance < GetFarDistance() && distance < bestDistance) {
-                    if (IsHeadingInView(WrapRadians(FX_Atan2(g, h))) != 0) {
+                    if (IsHeadingInView(WrapRadians(FX_Atan2(deltaX, deltaZ))) != 0) {
                         best = other;
                         bestDistance = distance;
                     }

@@ -726,12 +726,12 @@ public:
     s32 AdvanceMove(Vec3 *b, s32 c);
     void AddHeadingStep(Vec3 *b, int c, int d);
     void ApplyFall(Vec3 *b);
-    void func_0203b3d4();
+    void StartOthersCaptureReaction();
     void SetKind0IdleState();
     void SetKind2IdleState();
     void AdvanceFade();
     void SpawnMoveKind9Effect(Vec3 *b, int c);
-    void func_0203e924();
+    void RemoveFromPlay();
     void StopEffects();
     void ApplyHit(u32 b, Unk020655e0 *c);
     u32 GetHitRate(u32 b);
@@ -780,7 +780,7 @@ public:
     void SetSizedEffect158(int b);
     void SetSizedEffect14e(int b);
     void SpawnCondition2Effect();
-    void func_02041d88();
+    void SpawnFadeOutEffect();
     void func_02041e98();
     void SetGroundEffect(int b);
     void SpawnEffectPairBelow();
@@ -796,8 +796,8 @@ public:
     u8 GetRandomTargetChance();
     void GetMoveDistanceRange(s32 *b, s32 *c);
     int GetRandomHeight();
-    u32 func_02042ce8();
-    int func_02042d08();
+    u32 GetCaptureActionTime();
+    int GetCaptureAction();
     s16 GetIdleActionValue();
     u8 GetIdleAction();
     int IsLargeSize();

@@ -27,7 +27,7 @@ int Pokemon::TryPickRandomTarget() {
 // Enters a state picked by group number and record action; TRUE when handled.
 int Pokemon::TryStartActionState() {
     s32 state = 0;
-    u32 action = func_02042d08();
+    u32 action = GetCaptureAction();
     switch (func_020022a4()) {
         case 8:
             if (mCaptureCount != 0 || mState == 0x5c) {
@@ -66,7 +66,7 @@ int Pokemon::TryStartActionState() {
         switch (action) {
             case 0x40:
                 mRestOverrideState = 1;
-                mStateValue = func_02042ce8();
+                mStateValue = GetCaptureActionTime();
                 state = (u16) GetRestState();
                 break;
             case 0x28:
@@ -90,13 +90,13 @@ int Pokemon::TryStartActionState() {
             case 0x2a:
                 mUnk_666 = 1;
                 mUnk_667 = 0;
-                mStateValue = func_02042ce8();
+                mStateValue = GetCaptureActionTime();
                 state = 0x54;
                 break;
             case 0x2b:
                 mUnk_666 = 0;
                 mUnk_667 = 0;
-                mStateValue = func_02042ce8();
+                mStateValue = GetCaptureActionTime();
                 state = 0x54;
                 break;
             case 0x39:

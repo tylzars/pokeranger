@@ -54,19 +54,19 @@ u16 Pokemon::PickKind2IdleState() {
                 switch (GetIdleAction()) {
                     case 1:
                         if (IsFullyInView(this) != 0) {
-                            mRepeatsEffect = 1;
+                            mRepeatsEffect = TRUE;
                             return 8;
                         }
                         break;
                     case 2:
                         if (IsFullyInView(this) != 0 && IsHeadingOutOfView(this) == 0) {
-                            mRepeatsEffect = 1;
+                            mRepeatsEffect = TRUE;
                             return 8;
                         }
                         break;
                     case 3:
                         if (IsFullyInView(this) != 0 && IsHeadingOutOfView(this) == 0) {
-                            mRepeatsEffect = 1;
+                            mRepeatsEffect = TRUE;
                             return 8;
                         }
                         return 10;
@@ -146,27 +146,27 @@ u16 Pokemon::PickKind2IdleState() {
                         break;
                     case 25:
                         if (IsFullyInView(this) != 0) {
-                            s32 d = mHeading;
-                            Vec3 *e = vfunc_08();
-                            s32 h = e->x;
-                            s32 i = e->y;
-                            s32 j = e->z;
-                            s32 f = GetIdleActionValue() << 9;
-                            s32 g;
-                            if (d >= 0) {
-                                g = gSinCosTable[(((d << 16) / 0x6488 & 0xffff) >> 4) << 1];
+                            s32 heading = mHeading;
+                            Vec3 *position = vfunc_08();
+                            s32 pointX = position->x;
+                            s32 pointY = position->y;
+                            s32 pointZ = position->z;
+                            s32 reach = GetIdleActionValue() << 9;
+                            s32 sine;
+                            if (heading >= 0) {
+                                sine = gSinCosTable[(((heading << 16) / 0x6488 & 0xffff) >> 4) << 1];
                             } else {
-                                g = -gSinCosTable[(((-d << 16) / 0x6488 & 0xffff) >> 4) << 1];
+                                sine = -gSinCosTable[(((-heading << 16) / 0x6488 & 0xffff) >> 4) << 1];
                             }
-                            h += -(f * g) >> 12;
-                            if (d < 0) {
-                                d = -d;
+                            pointX += -(reach * sine) >> 12;
+                            if (heading < 0) {
+                                heading = -heading;
                             }
-                            f *= gSinCosTable[((((d << 16) / 0x6488 & 0xffff) >> 4) << 1) + 1];
-                            j += -f >> 12;
-                            mTarget.x = h;
-                            mTarget.y = i;
-                            mTarget.z = j;
+                            reach *= gSinCosTable[((((heading << 16) / 0x6488 & 0xffff) >> 4) << 1) + 1];
+                            pointZ += -reach >> 12;
+                            mTarget.x = pointX;
+                            mTarget.y = pointY;
+                            mTarget.z = pointZ;
                             return 14;
                         }
                         break;

@@ -23,14 +23,14 @@ int Pokemon::GetSightActionTime() {
     return 0;
 }
 
-int Pokemon::func_02042d08() {
+int Pokemon::GetCaptureAction() {
     if (mKind == 2) {
         return mRecord->mUnk_30->mUnk_08;
     }
     return 0;
 }
 
-u32 Pokemon::func_02042ce8() {
+u32 Pokemon::GetCaptureActionTime() {
     if (mKind == 2) {
         return mRecord->mUnk_30->mUnk_0a;
     }

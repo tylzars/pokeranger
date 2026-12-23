@@ -42,577 +42,578 @@
 
 #pragma thumb on
 
-static const s32 data_020dd8ac[16] = {-1, 6, 2, -1, 4, 5, 3, -1, 0, 7, 1, -1, -1, -1, -1, -1};
+static const s32 gMoveDirectionByKeys[16] = {-1, 6, 2, -1, 4, 5, 3, -1, 0, 7, 1, -1, -1, -1, -1, -1};
 
-void func_0203cd98(Pokemon *a) {
-    a->mToonShaded = 0;
-    if (a->mUnk_63c != 0) {
-        a->mUnk_63c = 0;
-        a->mToonShaded = 1;
+void UpdateToonBlinkAndResetScale(Pokemon *pokemon) {
+    pokemon->mToonShaded = FALSE;
+    if (pokemon->mUnk_63c != 0) {
+        pokemon->mUnk_63c = FALSE;
+        pokemon->mToonShaded = TRUE;
         return;
     }
-    if (a->mCaptureCount != 0) {
-        s32 b = a->mCaptureCount;
-        s32 c = a->mCaptureCountNeeded;
-        if (b >= c) {
-            a->mToonShaded = 1;
-        } else if (b >= c - 1) {
-            if ((a->mUpdateFrames & 1) == 0) {
-                a->mToonShaded = 1;
+    if (pokemon->mCaptureCount != 0) {
+        s32 count = pokemon->mCaptureCount;
+        s32 limit = pokemon->mCaptureCountNeeded;
+        if (count >= limit) {
+            pokemon->mToonShaded = TRUE;
+        } else if (count >= limit - 1) {
+            if ((pokemon->mUpdateFrames & 1) == 0) {
+                pokemon->mToonShaded = TRUE;
             }
-        } else if (b >= c - 2) {
-            if ((a->mUpdateFrames & 3) == 0) {
-                a->mToonShaded = 1;
+        } else if (count >= limit - 2) {
+            if ((pokemon->mUpdateFrames & 3) == 0) {
+                pokemon->mToonShaded = TRUE;
             }
-        } else if (b >= c - 3) {
-            if ((a->mUpdateFrames & 7) == 0) {
-                a->mToonShaded = 1;
+        } else if (count >= limit - 3) {
+            if ((pokemon->mUpdateFrames & 7) == 0) {
+                pokemon->mToonShaded = TRUE;
             }
         }
-        if (a->mCaptureStarted != 0) {
-            Vec3 v;
-            SetVec(&v, 0x10000, 0x10000, 0x1000);
-            a->mUnk_70.x = v.x;
-            a->mUnk_70.y = v.y;
-            a->mUnk_70.z = v.z;
+        if (pokemon->mCaptureStarted != 0) {
+            Vec3 countScale;
+            SetVec(&countScale, 0x10000, 0x10000, 0x1000);
+            pokemon->mUnk_70.x = countScale.x;
+            pokemon->mUnk_70.y = countScale.y;
+            pokemon->mUnk_70.z = countScale.z;
         }
     } else {
-        Vec3 w;
-        SetVec(&w, 0x10000, 0x10000, 0x1000);
-        a->mUnk_70.x = w.x;
-        a->mUnk_70.y = w.y;
-        a->mUnk_70.z = w.z;
+        Vec3 restScale;
+        SetVec(&restScale, 0x10000, 0x10000, 0x1000);
+        pokemon->mUnk_70.x = restScale.x;
+        pokemon->mUnk_70.y = restScale.y;
+        pokemon->mUnk_70.z = restScale.z;
     }
 }
 
-int func_0203cc28(Pokemon *a) {
-    s32 b = 0;
-    u32 c = a->mKind;
-    if (c == 0 || c == 2) {
-        switch (a->func_020022cc()) {
+BOOL UpdateFootstepShake(Pokemon *pokemon) {
+    BOOL isFootstepFrame = FALSE;
+    u32 kind = pokemon->mKind;
+    if (kind == 0 || kind == 2) {
+        switch (pokemon->func_020022cc()) {
             case 0xd3:
-                if (a->mUnk_6f6 == 1 || a->mUnk_6f6 == 32) {
-                    b = 1;
+                if (pokemon->mUnk_6f6 == 1 || pokemon->mUnk_6f6 == 32) {
+                    isFootstepFrame = TRUE;
                 }
                 break;
             case 6:
-                if (a->mUnk_6f6 == 1 || a->mUnk_6f6 == 25) {
-                    b = 1;
+                if (pokemon->mUnk_6f6 == 1 || pokemon->mUnk_6f6 == 25) {
+                    isFootstepFrame = TRUE;
                 }
                 break;
             case 0x86:
-                if (a->mUnk_6f6 == 1 || a->mUnk_6f6 == 38) {
-                    b = 1;
+                if (pokemon->mUnk_6f6 == 1 || pokemon->mUnk_6f6 == 38) {
+                    isFootstepFrame = TRUE;
                 }
                 break;
             default:
-                return 0;
+                return FALSE;
         }
     }
-    if (a->GetAnimation() == 1) {
-        a->mUnk_6f6 = a->mUnk_6f6 + 1;
-        if (b != 0) {
-            if (a->mKind == 0) {
-                Vec3 *p = GetPlayerPosition();
-                s32 d = p->x - a->vfunc_08()->x;
-                p = GetPlayerPosition();
-                s32 e = p->z - a->vfunc_08()->z;
-                s32 f = FX_Sqrt(MUL_FIXED12_ROUNDED(d, d) + MUL_FIXED12_ROUNDED(e, e));
-                if (f < 0x50000) {
-                    s32 g = (0x50000 - f) * 127 / 0x48000;
-                    if (g > 127) {
-                        g = 127;
+    if (pokemon->GetAnimation() == 1) {
+        pokemon->mUnk_6f6 = pokemon->mUnk_6f6 + 1;
+        if (isFootstepFrame != 0) {
+            if (pokemon->mKind == 0) {
+                Vec3 *playerPos = GetPlayerPosition();
+                s32 deltaX = playerPos->x - pokemon->vfunc_08()->x;
+                playerPos = GetPlayerPosition();
+                s32 deltaZ = playerPos->z - pokemon->vfunc_08()->z;
+                s32 distance = FX_Sqrt(MUL_FIXED12_ROUNDED(deltaX, deltaX) + MUL_FIXED12_ROUNDED(deltaZ, deltaZ));
+                if (distance < 0x50000) {
+                    s32 volume = (0x50000 - distance) * 127 / 0x48000;
+                    if (volume > 127) {
+                        volume = 127;
                     }
-                    if (g > 24) {
-                        a->mFgmHandle[0].func_v2(17);
-                        a->mFgmHandle[0].func_v8(g);
+                    if (volume > 24) {
+                        pokemon->mFgmHandle[0].func_v2(17);
+                        pokemon->mFgmHandle[0].func_v8(volume);
                     }
                 }
             } else {
-                a->mFgmHandle[0].func_v2(147);
+                pokemon->mFgmHandle[0].func_v2(147);
             }
             func_020448fc(1);
         }
-        if (IsAnimEnding(&a->mAnim, a->mUnk_30) != 0) {
-            a->mUnk_6f6 = 0;
+        if (IsAnimEnding(&pokemon->mAnim, pokemon->mUnk_30) != 0) {
+            pokemon->mUnk_6f6 = 0;
         }
     } else {
-        a->mUnk_6f6 = 0;
+        pokemon->mUnk_6f6 = 0;
     }
-    return 1;
+    return TRUE;
 }
 
-void func_0203ca1c(Pokemon *a) {
-    a->mUnk_656 = 0;
-    a->mUnk_657 = 0;
-    a->mSlowed = 0;
-    a->mUnk_659 = 0;
-    switch (a->mState) {
+void UpdateAfterState(Pokemon *pokemon) {
+    pokemon->mUnk_656 = 0;
+    pokemon->mUnk_657 = 0;
+    pokemon->mSlowed = FALSE;
+    pokemon->mUnk_659 = FALSE;
+    switch (pokemon->mState) {
         case 8:
         case 9:
         case 12:
         case 13:
-            if ((s32) a->mNoActionTimer < 60) {
-                a->mNoActionTimer = 60;
+            if ((s32) pokemon->mNoActionTimer < 60) {
+                pokemon->mNoActionTimer = 60;
             }
-            if ((s32) a->mUnk_684 < 60) {
-                a->mUnk_684 = 60;
+            if ((s32) pokemon->mUnk_684 < 60) {
+                pokemon->mUnk_684 = 60;
             }
             break;
         default:
-            if ((s32) ((const Pokemon *) a)->mNoActionTimer > 0) {
-                a->mNoActionTimer--;
+            if ((s32) ((const Pokemon *) pokemon)->mNoActionTimer > 0) {
+                pokemon->mNoActionTimer--;
             }
-            if ((s32) ((const Pokemon *) a)->mUnk_684 > 0) {
-                a->mUnk_684--;
+            if ((s32) ((const Pokemon *) pokemon)->mUnk_684 > 0) {
+                pokemon->mUnk_684--;
             }
             break;
     }
-    if (a->mCanHide != 0 && a->mHidden != 0) {
-        a->mPokemonFlags |= 0x400;
-        a->SetBodyOffsetAndRadius(0);
+    if (pokemon->mCanHide != 0 && pokemon->mHidden != 0) {
+        pokemon->mPokemonFlags |= 0x400;
+        pokemon->SetBodyOffsetAndRadius(FALSE);
     } else {
-        a->mPokemonFlags &= ~0x400;
-        a->SetBodyOffsetAndRadius(1);
+        pokemon->mPokemonFlags &= ~0x400;
+        pokemon->SetBodyOffsetAndRadius(TRUE);
     }
-    if ((a->mCharacterFlags & 0x10) != 0) {
-        if (a->mHiddenInObject != 0 && a->mState != 31) {
-            if (IsCharacterHandleValid(&a->mOtherObject) == 0 ||
-                ((IsCharacterHandleValid(&a->mOtherObject) != 0 ? a->mOtherObject : 0)->mCharacterFlags & 0x10) == 0) {
-                a->StartFadeOut();
+    if ((pokemon->mCharacterFlags & 0x10) != 0) {
+        if (pokemon->mHiddenInObject != 0 && pokemon->mState != 31) {
+            if (IsCharacterHandleValid(&pokemon->mOtherObject) == 0 ||
+                ((IsCharacterHandleValid(&pokemon->mOtherObject) != 0 ? pokemon->mOtherObject : NULL)->mCharacterFlags &
+                 0x10) == 0) {
+                pokemon->StartFadeOut();
             }
         }
-        if (a->func_0200234c() == 0) {
-            a->mUnk_724 = a->mUnk_724 + 1;
+        if (pokemon->func_0200234c() == 0) {
+            pokemon->mUnk_724 = pokemon->mUnk_724 + 1;
         }
     } else {
-        a->mUnk_84 |= 1;
-        a->mShadow.mHidden = 1;
+        pokemon->mUnk_84 |= 1;
+        pokemon->mShadow.mHidden = TRUE;
     }
-    PolygonEffect *e = a->mUnk_610.mEffect;
-    if (e == 0 || a->mUnk_610.mId != e->mId || e->mPresent == 0) {
-        e = 0;
+    PolygonEffect *effect = pokemon->mUnk_610.mEffect;
+    if (effect == NULL || pokemon->mUnk_610.mId != effect->mId || effect->mPresent == 0) {
+        effect = NULL;
     }
-    if (e != 0) {
-        Vec3 v = a->GetFacingPointPosition(a->GetFacing());
-        func_02067c20(&a->mUnk_610, &v);
+    if (effect != NULL) {
+        Vec3 point = pokemon->GetFacingPointPosition(pokemon->GetFacing());
+        func_02067c20(&pokemon->mUnk_610, &point);
     }
-    a->UpdateShrinkBack();
-    u8 *p = &a->mUnk_65f;
-    if (*p != 0) {
-        u16 f = a->mState;
-        if (f != 87 && f != 88) {
-            *p = 0;
+    pokemon->UpdateShrinkBack();
+    u8 *flag = &pokemon->mUnk_65f;
+    if (*flag != 0) {
+        u16 state = pokemon->mState;
+        if (state != 87 && state != 88) {
+            *flag = FALSE;
         }
     }
-    if (a->func_020022a4() == 139 && a->mKind == 2) {
-        a->func_0203b3d4();
+    if (pokemon->func_020022a4() == 139 && pokemon->mKind == 2) {
+        pokemon->StartOthersCaptureReaction();
     }
 }
 
-void func_0203c668(Pokemon *a, Vec3 *b) {
-    s32 h = 0;
-    s32 g;
-    s32 f;
-    s32 c;
-    s32 d = 0;
-    s32 e;
-    s32 i;
-    if (gGameData->mUnk_7468 == 0 && a->mUnk_464 == 0 && a->mUnk_474 == 0 && a->mUnk_468 == 0) {
-        a->SetState(2);
+void UpdateSteeredState(Pokemon *pokemon, Vec3 *velocity) {
+    s32 directionBits = 0;
+    s32 inputX;
+    s32 facing;
+    s32 strength;
+    s32 pressed = 0;
+    s32 inputY;
+    s32 direction;
+    if (gGameData->mUnk_7468 == 0 && pokemon->mUnk_464 == 0 && pokemon->mUnk_474 == 0 && pokemon->mUnk_468 == 0) {
+        pokemon->SetState(2);
         return;
     }
-    if (a->mUnk_464 != 0 || a->mUnk_474 != 0 || a->mUnk_468 != 0) {
-        func_02004768((UnkStruct_02007bc4 *) a);
-        g = func_02005208((UnkStruct_02007bc4 *) a);
-        e = func_020051fc((UnkStruct_02007bc4 *) a);
-        if (g >= 227) {
-            h |= 1;
-        } else if (g <= -227) {
-            h |= 2;
+    if (pokemon->mUnk_464 != 0 || pokemon->mUnk_474 != 0 || pokemon->mUnk_468 != 0) {
+        func_02004768((UnkStruct_02007bc4 *) pokemon);
+        inputX = func_02005208((UnkStruct_02007bc4 *) pokemon);
+        inputY = func_020051fc((UnkStruct_02007bc4 *) pokemon);
+        if (inputX >= 227) {
+            directionBits |= 1;
+        } else if (inputX <= -227) {
+            directionBits |= 2;
         }
-        if (e <= -227) {
-            h |= 8;
-        } else if (e >= 227) {
-            h |= 4;
+        if (inputY <= -227) {
+            directionBits |= 8;
+        } else if (inputY >= 227) {
+            directionBits |= 4;
         }
-        c = FX_Sqrt(MUL_FIXED12_ROUNDED(g, g) + MUL_FIXED12_ROUNDED(e, e));
-        if (c < 0x2aa) {
-            c = 0;
+        strength = FX_Sqrt(MUL_FIXED12_ROUNDED(inputX, inputX) + MUL_FIXED12_ROUNDED(inputY, inputY));
+        if (strength < 0x2aa) {
+            strength = 0;
         }
     } else {
-        h = (GetHeldKeys(&gInputMgr->mUnk_1c) >> 4) & 15;
-        d = GetPressedKeys(&gInputMgr->mUnk_1c);
-        c = 0x955;
+        directionBits = (GetHeldKeys(&gInputMgr->mUnk_1c) >> 4) & 15;
+        pressed = GetPressedKeys(&gInputMgr->mUnk_1c);
+        strength = 0x955;
     }
-    d &= 2;
-    if (d != 0) {
-        if (a->mUnk_4c8 != 0) {
-            a->SetState(8);
+    pressed &= 2;
+    if (pressed != 0) {
+        if (pokemon->mUnk_4c8 != 0) {
+            pokemon->SetState(8);
         }
     } else {
-        f = a->mFacing;
-        i = data_020dd8ac[h];
-        if (i >= 0) {
-            s32 j;
-            s32 k;
-            if (c <= 0) {
-                if (a->mFlying != 0 && a->vfunc_08()->y > 0) {
-                    if (a->GetAnimation() != 12) {
-                        func_020053c8((Character *) a, 12);
+        facing = pokemon->mFacing;
+        direction = gMoveDirectionByKeys[directionBits];
+        if (direction >= 0) {
+            s32 speed;
+            s32 diagonalSpeed;
+            if (strength <= 0) {
+                if (pokemon->mFlying != 0 && pokemon->vfunc_08()->y > 0) {
+                    if (pokemon->GetAnimation() != 12) {
+                        func_020053c8((Character *) pokemon, 12);
                     }
                 } else {
-                    if (a->GetAnimation() != 0) {
-                        func_020053c8((Character *) a, 0);
+                    if (pokemon->GetAnimation() != 0) {
+                        func_020053c8((Character *) pokemon, 0);
                     }
                 }
-            } else if (c < 0x1000) {
-                if (a->mFlying != 0) {
-                    if (a->GetAnimation() != 13) {
-                        func_020053c8((Character *) a, 13);
+            } else if (strength < 0x1000) {
+                if (pokemon->mFlying != 0) {
+                    if (pokemon->GetAnimation() != 13) {
+                        func_020053c8((Character *) pokemon, 13);
                     }
                 } else {
-                    if (a->GetAnimation() != 1) {
-                        func_020053c8((Character *) a, 1);
+                    if (pokemon->GetAnimation() != 1) {
+                        func_020053c8((Character *) pokemon, 1);
                     }
                 }
             } else {
-                if (a->GetAnimation() != 2) {
-                    if (func_020053c8((Character *) a, 2) == 0) {
-                        if (a->mFlying != 0) {
-                            if (a->GetAnimation() != 13) {
-                                func_020053c8((Character *) a, 13);
+                if (pokemon->GetAnimation() != 2) {
+                    if (func_020053c8((Character *) pokemon, 2) == 0) {
+                        if (pokemon->mFlying != 0) {
+                            if (pokemon->GetAnimation() != 13) {
+                                func_020053c8((Character *) pokemon, 13);
                             }
                         } else {
-                            if (a->GetAnimation() != 1) {
-                                func_020053c8((Character *) a, 1);
+                            if (pokemon->GetAnimation() != 1) {
+                                func_020053c8((Character *) pokemon, 1);
                             }
                         }
                     }
                 }
             }
-            j = a->GetWalkSpeed();
-            k = j * 7 / 10;
-            switch (i) {
+            speed = pokemon->GetWalkSpeed();
+            diagonalSpeed = speed * 7 / 10;
+            switch (direction) {
                 case 0:
-                    b->z = j;
-                    a->SetFacing((f == 0 || f == 1) ? 0 : 3);
+                    velocity->z = speed;
+                    pokemon->SetFacing((facing == 0 || facing == 1) ? 0 : 3);
                     break;
                 case 1:
-                    b->x = -k;
-                    b->z = k;
-                    a->SetFacing(0);
+                    velocity->x = -diagonalSpeed;
+                    velocity->z = diagonalSpeed;
+                    pokemon->SetFacing(0);
                     break;
                 case 2:
-                    b->x = -j;
-                    a->SetFacing((f == 0 || f == 3) ? 0 : 1);
+                    velocity->x = -speed;
+                    pokemon->SetFacing((facing == 0 || facing == 3) ? 0 : 1);
                     break;
                 case 3:
-                    b->x = -k;
-                    b->z = -k;
-                    a->SetFacing(1);
+                    velocity->x = -diagonalSpeed;
+                    velocity->z = -diagonalSpeed;
+                    pokemon->SetFacing(1);
                     break;
                 case 4:
-                    b->z = -j;
-                    a->SetFacing((f == 0 || f == 1) ? 1 : 2);
+                    velocity->z = -speed;
+                    pokemon->SetFacing((facing == 0 || facing == 1) ? 1 : 2);
                     break;
                 case 5:
-                    b->x = k;
-                    b->z = -k;
-                    a->SetFacing(2);
+                    velocity->x = diagonalSpeed;
+                    velocity->z = -diagonalSpeed;
+                    pokemon->SetFacing(2);
                     break;
                 case 6:
-                    b->x = j;
-                    a->SetFacing((f == 0 || f == 3) ? 3 : 2);
+                    velocity->x = speed;
+                    pokemon->SetFacing((facing == 0 || facing == 3) ? 3 : 2);
                     break;
                 case 7:
-                    b->x = k;
-                    b->z = k;
-                    a->SetFacing(3);
+                    velocity->x = diagonalSpeed;
+                    velocity->z = diagonalSpeed;
+                    pokemon->SetFacing(3);
                     break;
             }
-            b->x = MUL_FIXED12_ROUNDED(b->x, c);
-            b->z = MUL_FIXED12_ROUNDED(b->z, c);
+            velocity->x = MUL_FIXED12_ROUNDED(velocity->x, strength);
+            velocity->z = MUL_FIXED12_ROUNDED(velocity->z, strength);
         } else {
-            switch (a->GetAnimation()) {
+            switch (pokemon->GetAnimation()) {
                 case 0:
                 case 12:
                     break;
                 case 13:
                 case 14:
                 case 15:
-                    if (a->mUnk_4ec != 0) {
-                        func_020053c8((Character *) a, 12);
+                    if (pokemon->mUnk_4ec != 0) {
+                        func_020053c8((Character *) pokemon, 12);
                     }
                     break;
                 default:
-                    if (a->mUnk_4bc != 0) {
-                        func_020053c8((Character *) a, 0);
+                    if (pokemon->mUnk_4bc != 0) {
+                        func_020053c8((Character *) pokemon, 0);
                     }
                     break;
             }
         }
     }
-    a->mHeading = GetFacingHeading(a->GetFacing());
+    pokemon->mHeading = GetFacingHeading(pokemon->GetFacing());
 }
 
-void func_0203c3c8(Pokemon *a) {
-    if (a->mCanHide != 0 && a->mHidden != 0 && a->mKind == 2) {
-        a->SetCollisionEnabled(0);
+void SetupInitialState(Pokemon *pokemon) {
+    if (pokemon->mCanHide != 0 && pokemon->mHidden != 0 && pokemon->mKind == 2) {
+        pokemon->SetCollisionEnabled(FALSE);
     } else {
-        a->SetCollisionEnabled(1);
+        pokemon->SetCollisionEnabled(TRUE);
     }
-    switch (a->func_020022cc()) {
+    switch (pokemon->func_020022cc()) {
         case 6:
-            if (a->mKind == 2) {
-                a->mSpeciesTimer = 1;
+            if (pokemon->mKind == 2) {
+                pokemon->mSpeciesTimer = 1;
             }
-            if (a->func_020022a4() == 7) {
-                a->mSpeciesTimerExpired = 1;
+            if (pokemon->func_020022a4() == 7) {
+                pokemon->mSpeciesTimerExpired = TRUE;
             }
             break;
         case 0xcb:
-            if (a->mKind == 2) {
-                a->mFlying = 0;
-                a->mSpeciesTimer = MapRandomBelow(300) + 0x708;
+            if (pokemon->mKind == 2) {
+                pokemon->mFlying = FALSE;
+                pokemon->mSpeciesTimer = MapRandomBelow(300) + 0x708;
             }
             break;
         case 0x81:
-            if (a->mKind == 2) {
-                a->mSpeciesTimer = MapRandomBelow(300) + 0x2d0;
-                if (a->func_020022a4() == 0x88) {
-                    u16 *p = &a->mUnk_706;
-                    *p = 0;
-                    a->mUnk_704 = *p;
-                    SetPokemonSpecies(a, 0x89);
-                    a->SetState(0x60);
+            if (pokemon->mKind == 2) {
+                pokemon->mSpeciesTimer = MapRandomBelow(300) + 0x2d0;
+                if (pokemon->func_020022a4() == 0x88) {
+                    u16 *timerField = &pokemon->mUnk_706;
+                    *timerField = 0;
+                    pokemon->mUnk_704 = *timerField;
+                    SetPokemonSpecies(pokemon, 0x89);
+                    pokemon->SetState(0x60);
                 }
             }
             break;
         case 0x82:
-            if (a->mKind == 2) {
-                switch (a->func_020022a4()) {
+            if (pokemon->mKind == 2) {
+                switch (pokemon->func_020022a4()) {
                     case 0x8b:
-                        a->SetState(0x61);
+                        pokemon->SetState(0x61);
                         break;
                     case 0x8c:
-                        a->SetState(0x62);
+                        pokemon->SetState(0x62);
                         break;
                 }
             }
             break;
         case 0xd5:
-            if (a->mKind == 2) {
-                if (a->func_020022a4() == 0xe5) {
-                    a->mStateValue = 0;
-                    a->SetState(0x5e);
+            if (pokemon->mKind == 2) {
+                if (pokemon->func_020022a4() == 0xe5) {
+                    pokemon->mStateValue = 0;
+                    pokemon->SetState(0x5e);
                 } else {
-                    a->mSpeciesTimer = 0x528;
+                    pokemon->mSpeciesTimer = 0x528;
                 }
             }
             break;
         default:
-            if ((s32) a->mNoActionTimer < 0) {
-                a->mNoActionTimer = 0;
+            if ((s32) pokemon->mNoActionTimer < 0) {
+                pokemon->mNoActionTimer = 0;
             }
             break;
     }
-    if (a->mMoveKind == 26) {
-        a->SetAnimation(5);
-    } else if (a->mFlying != 0 && a->vfunc_08()->y > 0) {
-        a->SetAnimation(12);
+    if (pokemon->mMoveKind == 26) {
+        pokemon->SetAnimation(5);
+    } else if (pokemon->mFlying != 0 && pokemon->vfunc_08()->y > 0) {
+        pokemon->SetAnimation(12);
     } else {
-        a->SetAnimation(0);
+        pokemon->SetAnimation(0);
     }
-    if (a->mKind == 0 || a->mKind == 2) {
-        if (a->GetIdleAction() == 8) {
-            a->mUnk_680 = 1;
-            a->mAlpha = 2;
-            a->AdvanceFade();
+    if (pokemon->mKind == 0 || pokemon->mKind == 2) {
+        if (pokemon->GetIdleAction() == 8) {
+            pokemon->mUnk_680 = 1;
+            pokemon->mAlpha = 2;
+            pokemon->AdvanceFade();
         }
     }
-    if (a->mKind == 2 && a->mMoveKind == 34) {
-        a->mUnk_6a0 = a->mRecord->mUnk_28->mUnk_07;
-        a->mUnk_06 = 2;
+    if (pokemon->mKind == 2 && pokemon->mMoveKind == 34) {
+        pokemon->mUnk_6a0 = pokemon->mRecord->mUnk_28->mUnk_07;
+        pokemon->mUnk_06 = 2;
     }
-    a->ApplyPokemonFlags(a->mPokemonFlags);
-    if (a->mState == 0) {
-        if (a->mKind == 2) {
-            switch (a->mRecord->mUnk_30->mUnk_26) {
+    pokemon->ApplyPokemonFlags(pokemon->mPokemonFlags);
+    if (pokemon->mState == 0) {
+        if (pokemon->mKind == 2) {
+            switch (pokemon->mRecord->mUnk_30->mUnk_26) {
                 case 1:
-                    a->SetState(3);
+                    pokemon->SetState(3);
                     return;
                 case 2:
-                    a->SetState((u16) a->GetRestState());
+                    pokemon->SetState((u16) pokemon->GetRestState());
                     return;
                 case 3:
-                    if (func_0203bfa4(a) == 0) {
-                        a->SetKind2IdleState();
+                    if (TryStartSpeciesState(pokemon) == 0) {
+                        pokemon->SetKind2IdleState();
                     }
                     return;
                 default:
-                    a->SetState(2);
+                    pokemon->SetState(2);
                     return;
             }
         } else {
-            a->SetState(2);
+            pokemon->SetState(2);
         }
     }
 }
 
-void func_0203c23c(Pokemon *a) {
-    if (a->mHidden != 0 && (a->mUnk_84 & 1) == 0) {
-        a->SpawnEffectPairBelow();
+void UpdateDecideState(Pokemon *pokemon) {
+    if (pokemon->mHidden != 0 && (pokemon->mUnk_84 & 1) == 0) {
+        pokemon->SpawnEffectPairBelow();
     }
-    a->ResetActionFields();
-    if (a->mKind == 2 && ShouldLeaveMap(a) != 0) {
-        a->SetCollisionEnabled(0);
-        a->ResetCaptureCount();
-        a->SetState(0x5b);
+    pokemon->ResetActionFields();
+    if (pokemon->mKind == 2 && ShouldLeaveMap(pokemon) != 0) {
+        pokemon->SetCollisionEnabled(FALSE);
+        pokemon->ResetCaptureCount();
+        pokemon->SetState(0x5b);
         return;
     }
-    if (func_0203bfa4(a) != 0) {
+    if (TryStartSpeciesState(pokemon) != 0) {
         return;
     }
-    if (gGameData->mUnk_7468 != 0 || a->mUnk_464 != 0 || a->mUnk_474 != 0 || a->mUnk_468 != 0) {
-        if (a->mState != 1) {
-            a->SetState(1);
+    if (gGameData->mUnk_7468 != 0 || pokemon->mUnk_464 != 0 || pokemon->mUnk_474 != 0 || pokemon->mUnk_468 != 0) {
+        if (pokemon->mState != 1) {
+            pokemon->SetState(1);
         }
         return;
     }
-    if (a->mHiddenInObject != 0 && a->mHiddenInObjectTimer == 0) {
-        a->StartFadeOut();
+    if (pokemon->mHiddenInObject != 0 && pokemon->mHiddenInObjectTimer == 0) {
+        pokemon->StartFadeOut();
         return;
     }
-    u32 b = a->mPokemonFlags;
-    if ((b & 2) != 0) {
-        a->ApplyCondition2();
+    u32 conditions = pokemon->mPokemonFlags;
+    if ((conditions & 2) != 0) {
+        pokemon->ApplyCondition2();
         return;
     }
-    if ((b & 0x10) != 0) {
-        a->SetState(0x20);
+    if ((conditions & 0x10) != 0) {
+        pokemon->SetState(0x20);
         return;
     }
-    if (a->mKind == 3) {
-        a->SetState(0x63);
-    } else if (a->mKind == 1) {
-        s32 c = a->mFollowPoint.x;
-        s32 d = a->mFollowPoint.z;
-        Vec3 *p = a->vfunc_08();
-        Vec3 *q = a->vfunc_08();
-        if (ComputeLength2D(p->x - c, q->z - d) < 0x2000) {
-            a->SetState((u16) a->GetRestState());
+    if (pokemon->mKind == 3) {
+        pokemon->SetState(0x63);
+    } else if (pokemon->mKind == 1) {
+        s32 followX = pokemon->mFollowPoint.x;
+        s32 followZ = pokemon->mFollowPoint.z;
+        Vec3 *posForX = pokemon->vfunc_08();
+        Vec3 *posForZ = pokemon->vfunc_08();
+        if (ComputeLength2D(posForX->x - followX, posForZ->z - followZ) < 0x2000) {
+            pokemon->SetState((u16) pokemon->GetRestState());
         } else {
-            a->SetState(3);
+            pokemon->SetState(3);
         }
-    } else if (a->mKind == 2) {
-        a->SetKind2IdleState();
-    } else if (a->mKind == 0) {
-        a->SetKind0IdleState();
+    } else if (pokemon->mKind == 2) {
+        pokemon->SetKind2IdleState();
+    } else if (pokemon->mKind == 0) {
+        pokemon->SetKind0IdleState();
     }
 }
 
-int func_0203bfa4(Pokemon *a) {
-    if (a->mSpeciesTimerExpired != 0) {
-        a->mSpeciesTimerExpired = 0;
-        switch (a->func_020022a4()) {
+BOOL TryStartSpeciesState(Pokemon *pokemon) {
+    if (pokemon->mSpeciesTimerExpired != 0) {
+        pokemon->mSpeciesTimerExpired = FALSE;
+        switch (pokemon->func_020022a4()) {
             case 6:
-                RequestEffectFinishByOwner(&a->mUnk_00->mUnk_19b0, (s32) a);
-                SetPokemonSpecies(a, 8);
-                a->mSpeciesTimer = MapRandomBelow(60) + 0xe10;
-                return 0;
+                RequestEffectFinishByOwner(&pokemon->mUnk_00->mUnk_19b0, (s32) pokemon);
+                SetPokemonSpecies(pokemon, 8);
+                pokemon->mSpeciesTimer = MapRandomBelow(60) + 0xe10;
+                return FALSE;
             case 7:
-                if (a->mKind == 2) {
-                    a->SetState(0x5f);
-                    return 1;
+                if (pokemon->mKind == 2) {
+                    pokemon->SetState(0x5f);
+                    return TRUE;
                 }
-                return 0;
+                return FALSE;
             case 8:
-                SetPokemonSpecies(a, 6);
-                a->SetState(0x5f);
-                return 1;
+                SetPokemonSpecies(pokemon, 6);
+                pokemon->SetState(0x5f);
+                return TRUE;
             case 0xdb: {
-                if (a->mFlying != 0) {
-                    if (a->mSpeciesTimer == 0) {
-                        a->mSpeciesTimer = 1;
+                if (pokemon->mFlying != 0) {
+                    if (pokemon->mSpeciesTimer == 0) {
+                        pokemon->mSpeciesTimer = 1;
                     }
-                    return 0;
+                    return FALSE;
                 }
-                a->mFlying = 1;
-                a->SetState(0x58);
-                return 1;
+                pokemon->mFlying = TRUE;
+                pokemon->SetState(0x58);
+                return TRUE;
             }
             case 0xe5:
             case 0xe6:
             case 0xe8:
             case 0xea:
-                if (a->mKind == 2) {
-                    if (a->func_020043d8() == 0) {
-                        a->mSpeciesTimer = 30;
+                if (pokemon->mKind == 2) {
+                    if (pokemon->func_020043d8() == 0) {
+                        pokemon->mSpeciesTimer = 30;
                         break;
                     }
-                    a->mStateValue = 0;
-                    a->SetState(0x5e);
-                    return 1;
+                    pokemon->mStateValue = 0;
+                    pokemon->SetState(0x5e);
+                    return TRUE;
                 }
                 break;
             case 0xcf:
-                SetPokemonSpecies(a, 0xce);
-                if (a->mUnk_00->mUnk_0374.mPulseKiriOn != 0) {
-                    a->SetState(0x30);
-                    return 1;
+                SetPokemonSpecies(pokemon, 0xce);
+                if (pokemon->mUnk_00->mUnk_0374.mPulseKiriOn != 0) {
+                    pokemon->SetState(0x30);
+                    return TRUE;
                 }
-                return 0;
+                return FALSE;
             case 0x88:
-                if (IsFullyInView(a) != 0) {
-                    u16 *q;
-                    a->mSpeciesTimer = MapRandomBelow(180) + 0xe10;
-                    q = &a->mUnk_706;
-                    *q = 0;
-                    a->mUnk_704 = *q;
-                    SetPokemonSpecies(a, 0x89);
-                    a->SetState(0x60);
-                    return 1;
+                if (IsFullyInView(pokemon) != 0) {
+                    u16 *timerField;
+                    pokemon->mSpeciesTimer = MapRandomBelow(180) + 0xe10;
+                    timerField = &pokemon->mUnk_706;
+                    *timerField = 0;
+                    pokemon->mUnk_704 = *timerField;
+                    SetPokemonSpecies(pokemon, 0x89);
+                    pokemon->SetState(0x60);
+                    return TRUE;
                 }
-                if (a->mSpeciesTimer == 0) {
-                    a->mSpeciesTimer = 1;
+                if (pokemon->mSpeciesTimer == 0) {
+                    pokemon->mSpeciesTimer = 1;
                 }
-                return 0;
+                return FALSE;
             case 0x89: {
-                u16 *q;
-                a->mSpeciesTimer = MapRandomBelow(300) + 0x2d0;
-                q = &a->mUnk_706;
-                *q = 0;
-                a->mUnk_704 = *q;
-                SetPokemonSpecies(a, 0x88);
-                return 0;
+                u16 *timerField;
+                pokemon->mSpeciesTimer = MapRandomBelow(300) + 0x2d0;
+                timerField = &pokemon->mUnk_706;
+                *timerField = 0;
+                pokemon->mUnk_704 = *timerField;
+                SetPokemonSpecies(pokemon, 0x88);
+                return FALSE;
             }
             case 0x8c:
             case 0x8d:
-                a->StopRecordEffect();
-                a->SetState(0x62);
-                return 1;
+                pokemon->StopRecordEffect();
+                pokemon->SetState(0x62);
+                return TRUE;
         }
     }
-    if (a->func_020043d8() != 0 && a->mMoveKind == 30) {
-        a->SetState(0x2e);
-        return 1;
+    if (pokemon->func_020043d8() != 0 && pokemon->mMoveKind == 30) {
+        pokemon->SetState(0x2e);
+        return TRUE;
     }
-    if (a->mKind == 2) {
-        switch (a->func_020022a4()) {
+    if (pokemon->mKind == 2) {
+        switch (pokemon->func_020022a4()) {
             case 0xce: {
-                MapWeatherLayers *q = &a->mUnk_00->mUnk_0374;
-                if (q->mPulseKiriOn != 0) {
-                    SetMapWeatherPulseKiri(q, 0, 60);
+                MapWeatherLayers *weather = &pokemon->mUnk_00->mUnk_0374;
+                if (weather->mPulseKiriOn != 0) {
+                    SetMapWeatherPulseKiri(weather, 0, 60);
                 }
-                return 0;
+                return FALSE;
             }
             case 0xcf:
-                if (a->mUnk_00->mUnk_0374.mPulseKiriOn == 0) {
-                    SetPokemonSpecies(a, 0xce);
+                if (pokemon->mUnk_00->mUnk_0374.mPulseKiriOn == 0) {
+                    SetPokemonSpecies(pokemon, 0xce);
                 }
-                return 0;
+                return FALSE;
         }
     }
-    return 0;
+    return FALSE;
 }

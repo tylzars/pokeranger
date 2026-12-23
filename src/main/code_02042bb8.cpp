@@ -3,16 +3,16 @@
 
 #pragma thumb on
 
-void Pokemon::GetMoveDistanceRange(s32 *b, s32 *c) {
+void Pokemon::GetMoveDistanceRange(s32 *minDistance, s32 *maxDistance) {
     if (mKind == 0) {
-        *b = mRecord->mUnk_2c->mMoveDistanceMin << 9;
-        *c = mRecord->mUnk_2c->mMoveDistanceMax << 9;
+        *minDistance = mRecord->mUnk_2c->mMoveDistanceMin << 9;
+        *maxDistance = mRecord->mUnk_2c->mMoveDistanceMax << 9;
     } else if (mKind == 1) {
-        *b = mRecord->mUnk_34->mMoveDistanceMin << 9;
-        *c = mRecord->mUnk_34->mMoveDistanceMax << 9;
+        *minDistance = mRecord->mUnk_34->mMoveDistanceMin << 9;
+        *maxDistance = mRecord->mUnk_34->mMoveDistanceMax << 9;
     } else if (mKind == 2) {
-        *b = mRecord->mUnk_30->mMoveDistanceMin << 9;
-        *c = mRecord->mUnk_30->mMoveDistanceMax << 9;
+        *minDistance = mRecord->mUnk_30->mMoveDistanceMin << 9;
+        *maxDistance = mRecord->mUnk_30->mMoveDistanceMax << 9;
     }
 }
 

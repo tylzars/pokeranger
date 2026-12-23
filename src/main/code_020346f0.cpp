@@ -75,7 +75,7 @@ void Pokemon::UpdateFadeOutState(Vec3 *velocity) {
             *q = c - 1;
             SetShadowAlphaRate(&mShadow, c - 1);
         } else {
-            func_0203e924();
+            RemoveFromPlay();
         }
     }
 }

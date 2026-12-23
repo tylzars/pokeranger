@@ -15,8 +15,8 @@ u16 Pokemon::PickOtherAsTarget() {
     u32 infoKind;
     YakumonoListEntry *info;
     Yakumono *other;
-    Vec3 *r;
-    Vec3 *s;
+    Vec3 *position;
+    Vec3 *posForZ;
 
     if (MapRandomBelow(100) < 50) {
         maxDistance = 9999;
@@ -33,9 +33,9 @@ u16 Pokemon::PickOtherAsTarget() {
                 infoKind = 0;
             }
             if (infoKind == 2) {
-                r = other->vfunc_08();
-                s = other->vfunc_08();
-                distance = ComputeLength2D(r->x - mHomePosition.x, s->z - mHomePosition.z);
+                position = other->vfunc_08();
+                posForZ = other->vfunc_08();
+                distance = ComputeLength2D(position->x - mHomePosition.x, posForZ->z - mHomePosition.z);
                 if (distance > GetNearDistance() && distance < maxDistance) {
                     candidates[count++] = other;
                     if (count >= 10) {
@@ -52,10 +52,10 @@ u16 Pokemon::PickOtherAsTarget() {
                 mTarget.y = target.y;
                 mTarget.z = target.z;
             } else {
-                r = other->vfunc_08();
-                mTarget.x = r->x;
-                mTarget.y = r->y;
-                mTarget.z = r->z;
+                position = other->vfunc_08();
+                mTarget.x = position->x;
+                mTarget.y = position->y;
+                mTarget.z = position->z;
             }
             mTargetSet = TRUE;
             return 3;

@@ -53,7 +53,7 @@ void Pokemon::SpawnFacingRecordEffect() {
     }
 }
 
-void Pokemon::func_02041d88() {
+void Pokemon::SpawnFadeOutEffect() {
     Vec3 *forX = vfunc_08();
     Vec3 *forY = vfunc_08();
     Vec3 *forZ = vfunc_08();

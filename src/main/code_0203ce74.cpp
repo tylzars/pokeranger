@@ -130,7 +130,7 @@ int UpdateTimersAndFollow(Pokemon *object) {
     if (object->mHistoryIndex >= 41) {
         object->mHistoryIndex = 0;
     }
-    if (object->mUnk_6f5 == 0 && func_0203cc28(object) == 0) {
+    if (object->mUnk_6f5 == 0 && UpdateFootstepShake(object) == 0) {
         object->mUnk_6f5 = 1;
     }
     if (object->mKind == 2) {
@@ -167,7 +167,7 @@ int UpdateTimersAndFollow(Pokemon *object) {
         } else {
             object->mUnk_63a = 0;
         }
-        func_0203cd98(object);
+        UpdateToonBlinkAndResetScale(object);
         if (object->mCaptureStarted == 0) {
             if (object->mCaptureOrder != 0) {
                 object->StartCapturedState();

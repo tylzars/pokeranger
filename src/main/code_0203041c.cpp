@@ -464,7 +464,7 @@ void Pokemon::UpdateState41(Vec3 *velocity) {
                 u16 yakumonoId = mRecord->mUnk_14;
                 if (yakumonoId != 0) {
                     SpawnYakumonoFromCharacter(this, yakumonoId, vfunc_08());
-                    func_0203e924();
+                    RemoveFromPlay();
                 } else {
                     SetState(6);
                 }

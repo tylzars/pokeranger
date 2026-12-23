@@ -473,7 +473,7 @@ Pokemon::Pokemon(Unk02040018S *spawn, Map *map)
             }
             break;
     }
-    func_0203c3c8(self);
+    SetupInitialState(self);
 }
 
 Pokemon::~Pokemon() {

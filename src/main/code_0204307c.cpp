@@ -232,7 +232,7 @@ void Pokemon::SetCaptureCount(s32 loopCount, s32 loopCharacterCount) {
         case 0x5a:
             break;
         default:
-            switch (func_02042d08()) {
+            switch (GetCaptureAction()) {
                 case 0x34:
                     mUnk_66c = 0;
                     SetState(0x21);
@@ -730,7 +730,7 @@ void Pokemon::StartState22(Vec3 *position) {
 void Pokemon::StartFadeOut() {
     if (mHiddenInObject != 0) {
         mHiddenInObject = 0;
-        func_02041d88();
+        SpawnFadeOutEffect();
         mAlpha = 2;
     }
     StopRecordEffect();
