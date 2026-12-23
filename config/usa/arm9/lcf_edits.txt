@@ -5930,6 +5930,8 @@ alias data_020e5070 _ZTV9PlayerPad 8
 alias data_020ef120 _ZTV22ScriptControlRandomDir 8
 alias data_020ef150 _ZTV23ScriptControlRandomWalk 8
 alias data_020ef180 _ZTV23ScriptControlLookPlayer 8
+alias data_020ef1cc _ZTV9DemoArrow 8
+alias data_020eba9c _ZTV8Yakumono 8
 alias data_ov001_020fec04 _ZTV11ModeWarning 8
 alias func_02067eb8 _ZN13PolygonEffect4DrawEv 0
 alias func_02066e28 _ZN13PolygonEffectD1Ev 0
@@ -6262,3 +6264,6 @@ alias data_020e6900 _ZTV7Pokemon 540
 alias data_020f8e60 data_020f8c80 0x1e0
 alias data_020f8e78 data_020f8c80 0x1f8
 alias data_020f54cc sPlayer 0x1c
+alias data_020ebc40 _ZTV8Yakumono 428
+alias data_020ebc58 _ZTV8Yakumono 452
+alias data_020ebc80 _ZTV8Yakumono 492

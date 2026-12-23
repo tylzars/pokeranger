@@ -52,11 +52,9 @@ inline MapFgmHandle::~MapFgmHandle() {
 }
 
 static char gYakumonoStandObjDescName[] = "standObjDesc";
-static char gYakumonoPushObjDescName[] = "pushObjDesc";
-static char gYakumonoCut2ObjDescName[] = "cut2ObjDesc";
-static char gYakumonoPukaObjDescName[] = "pukaObjDesc";
 static char gYakumonoShakeObjDescName[] = "shakeObjDesc";
-static char gYakumonoBoroObjDescName[] = "boroObjDesc";
+static char gYakumonoCut2ObjDescName[] = "cut2ObjDesc";
+static char gYakumonoPushObjDescName[] = "pushObjDesc";
 static char gYakumonoAliveObjDescName[] = "aliveObjDesc";
 static char gYakumonoCut1ObjDescName[] = "cut1ObjDesc";
 static char gYakumonoActionObjDescName[] = "actionObjDesc";
@@ -64,13 +62,12 @@ static char gYakumonoBreakObjDescName[] = "breakObjDesc";
 static char gYakumonoAttack1ObjDescName[] = "attack1ObjDesc";
 static char gYakumonoHoverObjDescName[] = "hoverObjDesc";
 static char gYakumonoSleepObjDescName[] = "sleepObjDesc";
+static char gYakumonoBoroObjDescName[] = "boroObjDesc";
+static char gYakumonoPukaObjDescName[] = "pukaObjDesc";
 static char gYakumonoDislikeObjDescName[] = "dislikeObjDesc";
 static char gYakumonoAction2ObjDescName[] = "action2ObjDesc";
 static char gYakumonoAction3ObjDescName[] = "action3ObjDesc";
 static char gYakumonoAbilityObjDescName[] = "abilityObjDesc";
-char *gCharacterObjDescNames[8] = {gYakumonoStandObjDescName,   "stand_abilityObjDesc", gYakumonoAbilityObjDescName,
-                                   gYakumonoAbilityObjDescName, "ability_standObjDesc", "stand_hoverObjDesc",
-                                   gYakumonoHoverObjDescName,   "hover_standObjDesc"};
 static const Unk020054e0B gYakumonoObjDescNames[19] = {
     {0, gYakumonoStandObjDescName},    {1, gYakumonoShakeObjDescName},    {2, gYakumonoCut1ObjDescName},
     {3, gYakumonoCut2ObjDescName},     {4, gYakumonoAliveObjDescName},    {5, gYakumonoPushObjDescName},
@@ -80,6 +77,8 @@ static const Unk020054e0B gYakumonoObjDescNames[19] = {
     {15, gYakumonoAction2ObjDescName}, {16, gYakumonoAction2ObjDescName}, {17, gYakumonoAction3ObjDescName},
     {18, gYakumonoAction3ObjDescName},
 };
+char *gCharacterObjDescNames[8] = {gYakumonoStandObjDescName,          "stand_abilityObjDesc", gYakumonoAbilityObjDescName, gYakumonoAbilityObjDescName,
+                          "ability_standObjDesc", "stand_hoverObjDesc",   gYakumonoHoverObjDescName, "hover_standObjDesc"};
 
 MapObjectSpawnView *FindMapObjectSpawn(Map *map, s32 spawnId) {
     if (map != 0 && map->mUnk_19e4 != 0) {

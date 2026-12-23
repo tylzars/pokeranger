@@ -389,7 +389,7 @@ _ZThn52_N9ModeField9StartDragEi kind:function(thumb,size=0x1c) addr:0x0210c4a8 w
 _ZThn52_N9ModeFieldD1Ev kind:function(thumb,size=0x1c) addr:0x0210c4c4 weak
 gBlackColor kind:data(any) addr:0x0210c4e0 local
 gEncountWipeNames kind:data(any) addr:0x0210c4e4 local
-@14269 kind:data(any) addr:0x0210c4f0 local
+@14016 kind:data(any) addr:0x0210c4f0 local
 data_ov002_0210c520 kind:data(any) addr:0x0210c520 local
 data_ov002_0210c524 kind:data(any) addr:0x0210c524 local
 data_ov002_0210c528 kind:data(any) addr:0x0210c528 local
@@ -398,9 +398,9 @@ _ZTIN9ModeField15TPTargetHpgaugeE kind:data(any) addr:0x0210c538 weak
 _ZTI13ModeFieldInit kind:data(any) addr:0x0210c544 weak
 gStandObjDescName kind:data(any) addr:0x0210c550 local
 _ZTS13ModeFieldInit kind:data(any) addr:0x0210c560 weak
-@7695 kind:data(any) addr:0x0210c570 local
-@7696 kind:data(any) addr:0x0210c584 local
-@7697 kind:data(any) addr:0x0210c598 local
+@7442 kind:data(any) addr:0x0210c570 local
+@7443 kind:data(any) addr:0x0210c584 local
+@7444 kind:data(any) addr:0x0210c598 local
 _ZTSN9ModeField15TPTargetHpgaugeE kind:data(any) addr:0x0210c5ac weak
 _ZTI9ModeField kind:data(any) addr:0x0210c5cc weak
 _ZTVN9ModeField15TPTargetHpgaugeE kind:data(any) addr:0x0210c5ec
@@ -408,11 +408,11 @@ data_ov002_0210c5f4 kind:data(any) addr:0x0210c5f4
 _ZTV9ModeField kind:data(any) addr:0x0210c610
 data_ov002_0210c618 kind:data(any) addr:0x0210c618
 data_ov002_0210c834 kind:data(any) addr:0x0210c834
-@15981 kind:data(any) addr:0x0210c870 local
-@15982 kind:data(any) addr:0x0210c884 local
-@15983 kind:data(any) addr:0x0210c894 local
-@22935 kind:data(any) addr:0x0210c8a4 local
-@22936 kind:data(any) addr:0x0210c8a8 local
+@15728 kind:data(any) addr:0x0210c870 local
+@15729 kind:data(any) addr:0x0210c884 local
+@15730 kind:data(any) addr:0x0210c894 local
+@22682 kind:data(any) addr:0x0210c8a4 local
+@22683 kind:data(any) addr:0x0210c8a8 local
 _ZTV13ModeFieldInit kind:data(any) addr:0x0210c8ac weak
 data_ov002_0210c8b4 kind:data(any) addr:0x0210c8b4
 _ZZN11Unk020fb90c26func_ov002_020fe8b8_inlineEvEs kind:data(any) addr:0x0210ca94 weak
