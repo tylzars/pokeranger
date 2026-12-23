@@ -269,7 +269,7 @@ _Z16UpdateCharactersP12CharacterMgrP9MapCamerai kind:function(thumb,size=0x118) 
 _Z15UnlinkCharacterP12CharacterMgrP9Character kind:function(thumb,size=0x40) addr:0x020039e0
 _Z16AddFreeCharacterP12CharacterMgrP9Character kind:function(thumb,size=0x2c) addr:0x02003a20
 _Z18AddActiveCharacterP12CharacterMgrP9Character kind:function(thumb,size=0x2c) addr:0x02003a4c
-_ZN12Unk02092d04DD1Ev kind:function(thumb,size=0x2) addr:0x02003a78
+_ZN14WhiteColorFadeD1Ev kind:function(thumb,size=0x2) addr:0x02003a78
 _ZN12CharacterMgrD0Ev kind:function(thumb,size=0x5c) addr:0x02003a7c
 _ZN12CharacterMgrD1Ev kind:function(thumb,size=0x58) addr:0x02003ad8
 _ZN12CharacterMgrC1Ej kind:function(thumb,size=0x158) addr:0x02003b30
@@ -360,12 +360,12 @@ _ZN12ControlClear7func_v3Ev kind:function(thumb,size=0x4) addr:0x02005dc4
 _ZN12ControlClear7func_v4Ev kind:function(thumb,size=0x4) addr:0x02005dc8
 _ZN7Control9SaveStateEP18ScriptControlState kind:function(thumb,size=0x2) addr:0x02005dcc
 _ZN7Control12RestoreStateEP18ScriptControlState kind:function(thumb,size=0x2) addr:0x02005dd0
-_ZThn8_N18UnkStruct_02003ca8D0Ev kind:function(thumb,size=0x1c) addr:0x02005dd4
-_ZThn8_N18UnkStruct_02003ca8D1Ev kind:function(thumb,size=0x1c) addr:0x02005df0
-_ZThn696_N18UnkStruct_02003ca8D0Ev kind:function(thumb,size=0x1c) addr:0x02005e0c
-_ZThn696_N18UnkStruct_02003ca8D1Ev kind:function(thumb,size=0x1c) addr:0x02005e28
-_ZThn836_N18UnkStruct_02003ca8D0Ev kind:function(thumb,size=0x1c) addr:0x02005e44
-_ZThn836_N18UnkStruct_02003ca8D1Ev kind:function(thumb,size=0x1c) addr:0x02005e60
+_ZThn8_N14CharacterClearD0Ev kind:function(thumb,size=0x1c) addr:0x02005dd4
+_ZThn8_N14CharacterClearD1Ev kind:function(thumb,size=0x1c) addr:0x02005df0
+_ZThn696_N14CharacterClearD0Ev kind:function(thumb,size=0x1c) addr:0x02005e0c
+_ZThn696_N14CharacterClearD1Ev kind:function(thumb,size=0x1c) addr:0x02005e28
+_ZThn836_N14CharacterClearD0Ev kind:function(thumb,size=0x1c) addr:0x02005e44
+_ZThn836_N14CharacterClearD1Ev kind:function(thumb,size=0x1c) addr:0x02005e60
 _ZThn8_N9CharacterD0Ev kind:function(thumb,size=0x1c) addr:0x02005e7c
 _ZThn8_N9CharacterD1Ev kind:function(thumb,size=0x1c) addr:0x02005e98
 _ZThn8_N9Character11GetPositionEv kind:function(thumb,size=0x1c) addr:0x02005eb4
@@ -452,7 +452,7 @@ _Z16InitPaletteBlendP12PaletteBlend kind:function(arm,size=0x1c) addr:0x02007574
 _Z17SetColorFadeValueP9ColorFadejj kind:function(arm,size=0x3c) addr:0x02007590
 _Z14StartColorFadeP9ColorFadejjj kind:function(thumb,size=0x24) addr:0x020075cc
 _Z20ConstructColorFadeExP9ColorFadejj kind:function(thumb,size=0xc) addr:0x020075f0
-_ZN12Unk02092d04DC1Ev kind:function(thumb,size=0x14) addr:0x020075fc
+_ZN14WhiteColorFadeC1Ev kind:function(thumb,size=0x14) addr:0x020075fc
 _Z22IsCharacterControlDoneP15CharacterHandle kind:function(thumb,size=0x22) addr:0x02007610
 _Z21SetCharacterPolygonIdP15CharacterHandlei kind:function(thumb,size=0x1a) addr:0x02007634
 _Z25SetCharacterOrangeOutlineP15CharacterHandlei kind:function(thumb,size=0x38) addr:0x02007650
@@ -6456,7 +6456,7 @@ data_020e4530 kind:data(any) addr:0x020e4530
 gControlClearVtable kind:data(any) addr:0x020e4554
 data_020e457c kind:data(any) addr:0x020e457c
 data_020e45b0 kind:data(any) addr:0x020e45b0
-_ZTV18UnkStruct_02003ca8 kind:data(any) addr:0x020e45bc
+_ZTV14CharacterClear kind:data(any) addr:0x020e45bc
 gCharacterClearVtable kind:data(any) addr:0x020e45c4
 gCharacterClearBillboardVtable kind:data(any) addr:0x020e4768
 gCharacterClearCollCommonVtable kind:data(any) addr:0x020e4780
@@ -8323,10 +8323,10 @@ _ZTI9DemoArrow kind:data(any) addr:0x020ef1e8 weak
 _ZZN9DemoArrowC1EvEs_0 kind:data(any) addr:0x020ef1f4 weak
 _ZZN9DemoArrowC1EvEs kind:data(any) addr:0x020ef204 weak
 @5126 kind:data(any) addr:0x020ef214 local
-_ZZN11Unk020a92d813GetTrialCountEvEs kind:data(any) addr:0x020ef228 weak
-_ZZN11Unk020a92d813GetTrialTableEvEs kind:data(any) addr:0x020ef234 weak
-_ZZN11Unk020a92d820GetTrialGroupEntriesEvEs kind:data(any) addr:0x020ef23c weak
-_ZZN11Unk020a92d820GetTrialGroupIdLimitEvEs kind:data(any) addr:0x020ef244 weak
+_ZZN13TrialDataFile13GetTrialCountEvEs kind:data(any) addr:0x020ef228 weak
+_ZZN13TrialDataFile13GetTrialTableEvEs kind:data(any) addr:0x020ef234 weak
+_ZZN13TrialDataFile20GetTrialGroupEntriesEvEs kind:data(any) addr:0x020ef23c weak
+_ZZN13TrialDataFile20GetTrialGroupIdLimitEvEs kind:data(any) addr:0x020ef244 weak
 _ZTS3Com kind:data(any) addr:0x020ef254 weak
 _ZTS6ComArc kind:data(any) addr:0x020ef25c weak
 _ZTI3Com kind:data(any) addr:0x020ef264 weak

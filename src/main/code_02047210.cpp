@@ -95,7 +95,7 @@
 #include "main/code_02003e88.h"
 #include "main/code_0200db4c.h"
 
-inline Unk02048accH::Unk02048accH() {
+inline SeededRandomState::SeededRandomState() {
     u32 seed = OS_GetTick() | 1;
     mSeed = seed;
     mValue = seed;
@@ -616,19 +616,19 @@ s32 Map::GetFgmVolume() {
 
 s32 Map::UpdateEffectsAndState() {
     if (mFgmSequenceActive != 0) {
-        if (mFgmSequence.mUnk_00[0].mTimer != 0) {
-            mFgmSequence.mUnk_00[0].mTimer = mFgmSequence.mUnk_00[0].mTimer - 1;
+        if (mFgmSequence.mSteps[0].mTimer != 0) {
+            mFgmSequence.mSteps[0].mTimer = mFgmSequence.mSteps[0].mTimer - 1;
         } else {
             mSequenceFgm.Stop(0);
-            if (mFgmSequence.mUnk_00[0].mFgmId != -1) {
-                mSequenceFgm.Play(mFgmSequence.mUnk_00[0].mFgmId);
+            if (mFgmSequence.mSteps[0].mFgmId != -1) {
+                mSequenceFgm.Play(mFgmSequence.mSteps[0].mFgmId);
                 for (s32 i = 0; i < 4; i++) {
-                    mFgmSequence.mUnk_00[i].mTimer = mFgmSequence.mUnk_00[i + 1].mTimer;
-                    mFgmSequence.mUnk_00[i].mFgmId = mFgmSequence.mUnk_00[i + 1].mFgmId;
+                    mFgmSequence.mSteps[i].mTimer = mFgmSequence.mSteps[i + 1].mTimer;
+                    mFgmSequence.mSteps[i].mFgmId = mFgmSequence.mSteps[i + 1].mFgmId;
                 }
-                mFgmSequence.mUnk_00[4].mTimer = 0;
-                mFgmSequence.mUnk_00[4].mFgmId = 0;
-                if (mFgmSequence.mUnk_00[0].mFgmId == 0) {
+                mFgmSequence.mSteps[4].mTimer = 0;
+                mFgmSequence.mSteps[4].mFgmId = 0;
+                if (mFgmSequence.mSteps[0].mFgmId == 0) {
                     mFgmSequenceActive = 0;
                 }
             } else {
@@ -1143,22 +1143,22 @@ BOOL IsBoxInMapView(Map *map, Vec3 *center, int halfWidth, int halfHeight) {
     return FALSE;
 }
 
-struct Unk0204fe18A {
+struct ProjectedPoint {
     s32 x;
     s32 y;
-    Unk0204fe18A() {}
+    ProjectedPoint() {}
 };
 
-static inline Unk0204fe18A ProjectToMapView(Vec3 *position) {
-    Unk0204fe18A point;
+static inline ProjectedPoint ProjectToMapView(Vec3 *position) {
+    ProjectedPoint point;
     point.x = position->x;
     point.y = position->z - position->y;
     return point;
 }
 
 BOOL IsSpanInMapView(Map *map, Vec3 *fromPoint, Vec3 *toPoint) {
-    Unk0204fe18A fromFlat = ProjectToMapView(fromPoint);
-    Unk0204fe18A toFlat = ProjectToMapView(toPoint);
+    ProjectedPoint fromFlat = ProjectToMapView(fromPoint);
+    ProjectedPoint toFlat = ProjectToMapView(toPoint);
     Vec3 center;
     s32 halfWidth = (fromFlat.x - toFlat.x) >> 1;
     if (halfWidth < 0) {

@@ -81,13 +81,8 @@ struct LineLoop {
     /* 0x12 */ u8 pad_12[2];
 };
 
-struct Unk02022808F {
-    virtual s32 vfunc_00();
-    virtual void vfunc_04();
-};
-
-struct Unk02022808P : EffectHandle {
-    Unk02022808P() {
+struct ClearedEffectHandle : EffectHandle {
+    ClearedEffectHandle() {
         mEmitter = 0;
         mUnk_04 = 0;
     }
@@ -240,7 +235,7 @@ struct CaptureLine {
     /* 0xdd60 */ GhostEffect mGhostEffects[4];
 // Members named after a line type: kusa grass, jimen ground, doku poison, hikou flying, musi bug, iwa rock, honoo
 // fire, mizu water, koori ice.
-    /* 0xddd0 */ Unk02022808P mMizuEffect;
+    /* 0xddd0 */ ClearedEffectHandle mMizuEffect;
     /* 0xddd8 */ LineTypeEffect mTypeEffects[4];
     /* 0xde78 */ LineSpreadPoint mKooriPoints[10];
     /* 0xdf40 */ AgedEffect mKusaEffects[8];
@@ -248,9 +243,9 @@ struct CaptureLine {
     /* 0xe018 */ AgedEffect mDokuEffects[8];
     /* 0xe078 */ AgedEffect mHonooEffects[10];
     /* 0xe0f0 */ AgedEffect mMizuBursts[6];
-    /* 0xe138 */ Unk02022808P mHikouEffects[6];
-    /* 0xe168 */ Unk02022808P mIwaEffects[6];
-    /* 0xe198 */ Unk02022808P mMusiEffects[6];
+    /* 0xe138 */ ClearedEffectHandle mHikouEffects[6];
+    /* 0xe168 */ ClearedEffectHandle mIwaEffects[6];
+    /* 0xe198 */ ClearedEffectHandle mMusiEffects[6];
     /* 0xe1c8 */ s32 mHikouPointCount;
     /* 0xe1cc */ s32 mIwaCharge;
     /* 0xe1d0 */ s32 mMusiCharge;

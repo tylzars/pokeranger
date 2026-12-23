@@ -19,7 +19,7 @@
 
 #pragma thumb off
 
-inline Unk02048accH::Unk02048accH() {
+inline SeededRandomState::SeededRandomState() {
     mSeed = 7;
     mValue = 7;
 }
@@ -350,7 +350,7 @@ EffectMgr::EffectMgr(s32 effectCount, s32 emitterCount, s32 fileCacheSize, HitAr
     if (gMapMgr != 0) {
         mRandom = &gMapMgr->mRandom;
     } else {
-        mRandom = new Unk02048accH();
+        mRandom = new SeededRandomState();
     }
     data_020f46b8.mUnk_00 = 0;
 }

@@ -187,8 +187,8 @@ class Pokemon;
 struct PlayerMemberRecord;
 class CharacterList;
 
-struct Unk02012ef4F : public Vec3 {
-    Unk02012ef4F() {
+struct ClearedVec3 : public Vec3 {
+    ClearedVec3() {
         x = y = z = 0;
     }
 };
@@ -431,7 +431,7 @@ public:
     /* 644 */ s32 mRunAccel;
     /* 648 */ s32 mRunDecel;
     /* 64c */ s32 mRunSpeedMax;
-    /* 650 */ Unk02012ef4F mVelocity;
+    /* 650 */ ClearedVec3 mVelocity;
     /* 65c */ s32 mVerticalVelocity;
     /* 660 */ s32 mState63VelocityZ;
     /* 664 */ s32 mJumpMoveSpeed;
@@ -519,7 +519,7 @@ struct CharacterMgr {
     /* 0x0024 */ s32 mUnk_24;
     /* 0x0028 */ s32 mUnk_28;
     /* 0x002c */ u32 mOutlineOffset;
-    /* 0x0030 */ Unk02092d04D mOutlineFades[5];
+    /* 0x0030 */ WhiteColorFade mOutlineFades[5];
     /* 0x0094 */ TextureVram mOutlinePaletteVram[5];
     /* 0x00d0 */ u16 mOutlinePaletteColors[5][64];
 };

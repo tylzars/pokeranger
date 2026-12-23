@@ -18,11 +18,11 @@ public:
     virtual ~MapBase();
 };
 
-struct Unk02048accH : public RandomState {
+struct SeededRandomState : public RandomState {
     static void *operator new(unsigned long a) {
         return ::operator new(a);
     }
-    Unk02048accH();
+    SeededRandomState();
 };
 
 struct GenePick {

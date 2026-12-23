@@ -177,7 +177,6 @@ void SetTouchObjArea(TouchObj *touchObj, u8 areaKind, s32 left, s32 top, s32 rig
 void SetTouchObjParked(TouchObj *touchObj, BOOL parked);
 extern MenuMgr *data_020f4724;
 
-
 void func_020701d0(MenuMgr *mgr, s32 x, s32 y);
 void func_020701e4(MenuMgr *mgr);
 void func_02070208(MenuMgr *mgr, s32 yakumonoPictureId, s32 reload);
@@ -250,12 +249,6 @@ struct Unk020737c8D {
     /* 23 */ u8 pad_23[0x1];
 };
 
-class Unk020f4724C {
-public:
-    virtual void vfunc_0();
-    virtual void vfunc_1();
-    virtual void vfunc_2();
-};
 
 void func_0207107c(MenuMgr *a, s32 b);
 void DrawMenuMgr(MenuMgr *mgr);
@@ -286,10 +279,6 @@ void LoadContestBg(MenuContest *menu);
 s32 GetContestPick(MenuContest *menu, s32 x, s32 y);
 extern s32 gMenuKeysEnabled;
 
-class Unk0207890cB {
-public:
-    virtual ~Unk0207890cB();
-};
 
 class TouchShadowObj : public Obj {
 public:

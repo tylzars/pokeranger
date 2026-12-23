@@ -31,7 +31,7 @@ struct Unk0206e77c {
 };
 
 class HitAreaPool;
-struct Unk02048accH;
+struct SeededRandomState;
 
 class EffectMgr {
 public:
@@ -48,7 +48,7 @@ public:
     /* 001a */ u16 mEmitterCount;
     /* 001c */ u16 mSpawnRequestCount;
     /* 001e */ u16 mFreeCount;
-    /* 0020 */ Unk02048accH *mRandom;
+    /* 0020 */ SeededRandomState *mRandom;
     /* 0024 */ EffectFileStore mFileCache;
 };
 

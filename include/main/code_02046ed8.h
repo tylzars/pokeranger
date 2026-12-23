@@ -23,7 +23,3 @@ public:
     /* 320 */ EffectBase mTopBillboard;
 };
 
-class Unk02046ed8A {
-public:
-    virtual s32 vfunc_0();
-};

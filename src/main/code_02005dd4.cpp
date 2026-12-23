@@ -9,4 +9,4 @@
 
 Character::~Character() {}
 
-UnkStruct_02003ca8::~UnkStruct_02003ca8() {}
+CharacterClear::~CharacterClear() {}

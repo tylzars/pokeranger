@@ -1,7 +1,7 @@
 #include "main/code_020075cc.h"
 #include "main/code_02003260.h"
 
-Unk02092d04D::Unk02092d04D() {
+WhiteColorFade::WhiteColorFade() {
     SetColorFadeValue(this, 0x7fff, 31);
 }
 

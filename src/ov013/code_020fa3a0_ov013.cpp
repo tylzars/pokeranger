@@ -163,7 +163,7 @@ static char gMenuRnet1DatName[] = "mainmenu/menu_rnet1.dat";
 
 static char *gHyoujiDescNames[] = {gCommuStandObjDescName, gSeikouObjDescName};
 
-static const Unk0210922c gWirelessGameParameter = {{0x16, 1, 0, 0x15}, 0, 0};
+static const WirelessGameParameter gWirelessGameParameter = {{0x16, 1, 0, 0x15}, 0, 0};
 
 static TitleBodyIds gTitleBodyIds[] = {
     {0x00d5001c, 0x00d5001d}, {0x00d5001c, 0x00d5001e}, {0x00d5001c, 0x00d5001f}, {0x00d5001c, 0x00d50020},
@@ -6075,9 +6075,9 @@ void ModeCommu::SetupWireless() {
         idText[j + 5] = lowGroup % 10 + 48;
         lowGroup = lowGroup / 10;
     }
-    Unk0210922c parameter = gWirelessGameParameter;
-    parameter.mUnk_04 = idText;
-    parameter.mUnk_08 = name;
+    WirelessGameParameter parameter = gWirelessGameParameter;
+    parameter.mSecondWords = idText;
+    parameter.mFirstWords = name;
     InitWireless(&parameter, (u32) mWirelessWork);
 }
 

@@ -142,7 +142,7 @@ CharacterMgr::CharacterMgr(u32 characterCount)
     map = NULL;
     for (i = 0; i < mCharacterCount; i++) {
         character = characters + i;
-        new (character) UnkStruct_02003ca8(map);
+        new (character) CharacterClear(map);
         delete character;
     }
     mCharacterHandles = new ClearedCharacterHandle[mCharacterCount];

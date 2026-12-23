@@ -70,7 +70,7 @@ struct Unk0206e77c;
 class MapBg;
 class MapSpecial;
 
-struct Unk02048accH;
+struct SeededRandomState;
 class Map;
 class Pokemon;
 class MapCamera;
@@ -89,8 +89,8 @@ struct MapFgmStep {
     /* 02 */ s16 mFgmId;
 };
 
-struct Unk020519ccI {
-    /* 00 */ MapFgmStep mUnk_00[5];
+struct MapFgmSequence {
+    /* 00 */ MapFgmStep mSteps[5];
 };
 
 struct BgAnimCommand;
@@ -202,9 +202,6 @@ struct WipeFileBuffer {
     /* 08 */ s32 mTimer;
 };
 
-struct Unk020519ccW {
-    /* 00 */ u8 pad_00[0x60];
-};
 
 class MapWeatherLayers {
 public:
@@ -440,7 +437,7 @@ public:
     /* 1a3c */ u8 mFgmSequenceActive;
     /* 1a3d */ u8 pad_1a3d[0x3];
     /* 1a40 */ HSN::FgmHandle mSequenceFgm;
-    /* 1a50 */ Unk020519ccI mFgmSequence;
+    /* 1a50 */ MapFgmSequence mFgmSequence;
     /* 1a64 */ s32 mUpdateMode;
     /* 1a68 */ MapParams *mParams;
     /* 1a6c */ s32 mEventCount;
@@ -844,8 +841,8 @@ void SetMapFgmPointVolumeScale(Map *map, s32 volume);
 
 struct MapFgmSequenceParams {
     /* 00 */ u16 mId;
-    /* 02 */ Unk020519ccI mSteps;
-    /* 16 */ Unk020519ccI mSecondSteps;
+    /* 02 */ MapFgmSequence mSteps;
+    /* 16 */ MapFgmSequence mSecondSteps;
 };
 
 s32 GetPartyExcessCount(s32 playerIndex);
@@ -905,7 +902,7 @@ public:
     void UpdateMaps(s32 updateFlags);
     void LoadMapCsv();
 
-    /* 0x0004 */ Unk02048accH mRandom;
+    /* 0x0004 */ SeededRandomState mRandom;
     /* 0x000c */ BillboardPool mBillboardPool;
     /* 0x5614 */ ShadowMgr mShadowMgr;
     /* 0x56b8 */ CharacterMgr mCharacterMgr;

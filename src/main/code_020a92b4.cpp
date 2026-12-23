@@ -24,7 +24,7 @@ static inline BOOL IsTrialFileOpen(CompressibleFile *compressibleFile) {
     return (compressibleFile->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 
-struct Unk020a92d8 : DataFile {
+struct TrialDataFile : DataFile {
     s32 GetTrialCount() {
         return *(s32 *) FindDataFileEntry(this, "trial_max");
     }
@@ -45,7 +45,7 @@ struct Unk020a92d8 : DataFile {
 TrialData *gTrialData;
 
 TrialData::TrialData() {
-    Unk020a92d8 dataFile;
+    TrialDataFile dataFile;
     CompressibleFile file;
     TrialGroupEntry *groupData;
     s32 i;

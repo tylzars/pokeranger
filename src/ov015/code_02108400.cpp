@@ -866,7 +866,7 @@ u32 GetWirelessWorkSize() {
 
 enum BeaconTagWord {};
 
-u16 InitWireless(Unk0210922c *gameParameter, u32 workMemory) {
+u16 InitWireless(WirelessGameParameter *gameParameter, u32 workMemory) {
     u8 ownMac[8];
     GetParentParameter();
     WirelessControl *control = GetWirelessControl();
@@ -901,12 +901,12 @@ u16 InitWireless(Unk0210922c *gameParameter, u32 workMemory) {
     control->mBeaconTags[0].mProtocolId = 15;
     control->mBeaconTags[0].mVersion = 1;
     control->mBeaconTags[0].mEncryption = WIRELESS_SCRAMBLED;
-    control->mBeaconTags[1].mProtocolId = gameParameter->mUnk_00.mProtocolId;
-    control->mBeaconTags[1].mVersion = gameParameter->mUnk_00.mVersion;
-    control->mBeaconTags[1].mEncryption = gameParameter->mUnk_00.mEncryption;
-    control->mBeaconTags[1].mSeedOrMatchId = gameParameter->mUnk_00.mSeedOrMatchId;
-    u16 *firstWords = gameParameter->mUnk_08;
-    u16 *secondWords = gameParameter->mUnk_04;
+    control->mBeaconTags[1].mProtocolId = gameParameter->mGameTag.mProtocolId;
+    control->mBeaconTags[1].mVersion = gameParameter->mGameTag.mVersion;
+    control->mBeaconTags[1].mEncryption = gameParameter->mGameTag.mEncryption;
+    control->mBeaconTags[1].mSeedOrMatchId = gameParameter->mGameTag.mSeedOrMatchId;
+    u16 *firstWords = gameParameter->mFirstWords;
+    u16 *secondWords = gameParameter->mSecondWords;
     u32 i = 0;
     for (; firstWords != NULL && i < 12; i++, firstWords++, secondWords++) {
         control->mFirstWords[i] = *firstWords;

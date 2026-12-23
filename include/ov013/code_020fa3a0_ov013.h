@@ -189,17 +189,17 @@ public:
 
 #include "ov015/code_02108400.h"
 
-struct Unk0210922c;
+struct WirelessGameParameter;
 
 struct PeerPlayerInfo {
     /* 00 */ u16 mName[12];
     /* 18 */ u16 mIdText[12];
 };
 
-struct Unk0210922c {
-    /* 0x00 */ WirelessTag mUnk_00;
-    /* 0x04 */ u16 *mUnk_04;
-    /* 0x08 */ u16 *mUnk_08;
+struct WirelessGameParameter {
+    /* 0x00 */ WirelessTag mGameTag;
+    /* 0x04 */ u16 *mSecondWords;
+    /* 0x08 */ u16 *mFirstWords;
 };
 
 #include "main/code_0201f150.h"

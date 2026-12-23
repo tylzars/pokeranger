@@ -119,7 +119,7 @@ struct MacHeadPair {
     u16 mHeadCopy;
 };
 
-struct Unk0210922c;
+struct WirelessGameParameter;
 struct WirelessPacketView;
 struct WirelessPacket;
 
@@ -178,7 +178,7 @@ void UpdateWirelessChild();
 void UpdateTransfer();
 void UpdateTransferReceive();
 void UpdateTransferSend();
-u16 InitWireless(Unk0210922c *gameParameter, u32 workMemory);
+u16 InitWireless(WirelessGameParameter *gameParameter, u32 workMemory);
 u32 GetWirelessWorkSize();
 u32 GetFixedRecvBufferSize();
 u32 GetFixedSendBufferSize();

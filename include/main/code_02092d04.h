@@ -140,8 +140,8 @@ struct YakumonoCommandRunner {
     /* 4e */ s16 mEffectOffsetX;
     /* 50 */ s16 mEffectOffsetY;
     /* 52 */ u8 pad_52[2];
-    /* 54 */ Unk02092d04D mMultiplyColorFade;
-    /* 68 */ Unk02092d04D mAddColorFade;
+    /* 54 */ WhiteColorFade mMultiplyColorFade;
+    /* 68 */ WhiteColorFade mAddColorFade;
     /* 7c */ u8 mAlphaLevel;
     /* 7d */ u8 mAlphaStart;
     /* 7e */ u8 mAlphaEnd;
