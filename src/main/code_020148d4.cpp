@@ -1307,7 +1307,7 @@ void SetLocalRecordIndex(GameData *game) {
 
 void ResetPartyMember(PartyMember *member) {
     member->mKind = 0;
-    SetCharacterHandle((CharacterHandle *) &member->mCharacter, NULL);
+    SetCharacterHandle(&member->mCharacter, NULL);
     member->mTalkScriptId = 0;
     member->mCharacterId = 0;
     member->mUnk_10 = 0;
@@ -1357,7 +1357,7 @@ Player *SpawnMemberCharacter(PartyMember *member, Map *map) {
             character->mCharacterFlags |= 0x01000000;
         }
     }
-    SetCharacterHandle((CharacterHandle *) &member->mCharacter, character);
+    SetCharacterHandle(&member->mCharacter, character);
     character->mTalkScriptId = member->mTalkScriptId;
     character->mSpawnCharacterId = member->mCharacterId;
     if (member->mRecalled != 0) {
@@ -1372,12 +1372,7 @@ void NopPartyMember(PartyMember *member) {}
 // Keeps the live character's position and direction in the member record.
 void SaveMemberState(PartyMember *member) {
     if (IsCharacterHandleValid(&member->mCharacter)) {
-        Player *character;
-        if (IsCharacterHandleValid(&member->mCharacter)) {
-            character = member->mCharacter.mObject;
-        } else {
-            character = NULL;
-        }
+        Player *character = (Player *) member->mCharacter.GetCharacter();
         if (character != NULL) {
             if (member->mKind == 2) {
                 Vec3 *position = character->GetPosition();
@@ -1412,28 +1407,18 @@ void SaveMemberState(PartyMember *member) {
 void ReleaseMemberCharacter(PartyMember *member) {
     SaveMemberState(member);
     if (IsCharacterHandleValid(&member->mCharacter)) {
-        Player *character;
-        if (IsCharacterHandleValid(&member->mCharacter)) {
-            character = member->mCharacter.mObject;
-        } else {
-            character = NULL;
-        }
+        Character *character = member->mCharacter.GetCharacter();
         if (character != NULL) {
             delete character;
         }
-        SetCharacterHandle((CharacterHandle *) &member->mCharacter, NULL);
+        SetCharacterHandle(&member->mCharacter, NULL);
     }
 }
 
 // Withdraws the member's character until it is returned.
 void RecallMember(PartyMember *member) {
     if (member->mRecalled == 0) {
-        Player *character;
-        if (IsCharacterHandleValid(&member->mCharacter)) {
-            character = member->mCharacter.mObject;
-        } else {
-            character = NULL;
-        }
+        Character *character = member->mCharacter.GetCharacter();
         if (character != NULL) {
             if (member->mKind == 1) {
                 if (!(member->mKind == 1 && member->mData.mRidden != 0)) {
@@ -1453,12 +1438,7 @@ void RecallMember(PartyMember *member) {
 
 void ReturnRecalledMember(PartyMember *member, Vec3 *position) {
     if (member->mRecalled != 0) {
-        Player *character;
-        if (IsCharacterHandleValid(&member->mCharacter)) {
-            character = member->mCharacter.mObject;
-        } else {
-            character = NULL;
-        }
+        Character *character = member->mCharacter.GetCharacter();
         if (character != NULL) {
             if (member->mKind == 1) {
                 if (!(member->mKind == 1 && member->mData.mRidden != 0)) {
@@ -1517,7 +1497,7 @@ void ReleasePartyCharacter(Party *party, u32 index) {
 
 Player *GetMemberCharacter(Party *party, u32 index) {
     if (IsCharacterHandleValid((u8 *) &party->mMembers[index] + 4)) {
-        return party->mMembers[index].mCharacter.mObject;
+        return (Player *) party->mMembers[index].mCharacter.mCharacter;
     }
     return NULL;
 }
@@ -1528,7 +1508,7 @@ Player *GetPlayerCharacter(Party *party) {
     for (; i < count; i++) {
         if (party->mMembers[i].mKind == PARTY_MEMBER_PLAYER) {
             if (IsCharacterHandleValid((u8 *) &party->mMembers[i] + 4)) {
-                return party->mMembers[i].mCharacter.mObject;
+                return (Player *) party->mMembers[i].mCharacter.mCharacter;
             }
             return NULL;
         }
@@ -1538,7 +1518,7 @@ Player *GetPlayerCharacter(Party *party) {
 
 static inline Player *GetMemberCharacterInline(Party *party, u32 memberIndex) {
     if (IsCharacterHandleValid((u8 *) &party->mMembers[memberIndex] + 4)) {
-        return party->mMembers[memberIndex].mCharacter.mObject;
+        return (Player *) party->mMembers[memberIndex].mCharacter.mCharacter;
     }
     return NULL;
 }
@@ -1749,16 +1729,14 @@ BOOL IsRemovableCharacter(Party *party, Character *character) {
 void SetMemberRemovable(Party *party, s32 index, s32 removable) {
     if (party->mMembers[index].mKind == PARTY_MEMBER_POKEMON) {
         BOOL isExcluded;
-        Player *character;
-        Player **handle;
+        Character *character;
         if (removable == 0) {
             isExcluded = TRUE;
         } else {
             isExcluded = FALSE;
         }
         party->mMembers[index].mData.mNotRemovable = isExcluded;
-        handle = &party->mMembers[index].mCharacter.mObject;
-        character = IsCharacterHandleValid(handle) ? *handle : NULL;
+        character = party->mMembers[index].mCharacter.GetCharacter();
         if (character != NULL) {
             if (isExcluded) {
                 character->mCharacterFlags |= 0x01000000;
@@ -1889,7 +1867,7 @@ s32 AddPlayerCharacter(Party *party, Character *character, s32 index) {
         entry.mPosition.mVec.z = 0;
         entry.mHeading = 0;
         i = party->InsertPlayerMember(&entry, character->mSpawnCharacterId, index);
-        SetCharacterHandle((CharacterHandle *) &party->mMembers[i].mCharacter, character);
+        SetCharacterHandle(&party->mMembers[i].mCharacter, character);
         character->SetMemberIndex(i);
         character->SetCharacterPartyIndex(party->mPlayerIndex);
         return i;
@@ -1929,7 +1907,7 @@ void MoveMemberToIndex(Party *party, Character *character, s32 targetIndex) {
     for (i = 0; i < party->mMemberCount; i++) {
         if (GetMemberCharacterInline(party, i) == character) {
             s32 current;
-            swapped.mCharacter.mObject = NULL;
+            swapped.mCharacter.mCharacter = NULL;
             swapped.mTrailTarget.mPoint = NULL;
             swapped.mTrailTarget.mHasPosition = FALSE;
             swapped.mTrailTarget.mHeadDistance = 0;
@@ -2473,9 +2451,9 @@ BOOL GetFollowPosition(Party *party, s32 member, Vec3 *output, u8 unused, u8 gro
     } else if (trailTarget->mHasPosition != 0) {
         *output = *GetTrailTargetPosition(trailTarget);
     } else {
-        PartyCharacterHandle *handle = &party->mMembers[member].mCharacter;
+        CharacterHandle *handle = &party->mMembers[member].mCharacter;
         if (IsCharacterHandleValid(handle)) {
-            *output = *GetCharacterHandlePosition((CharacterHandle *) handle);
+            *output = *GetCharacterHandlePosition(handle);
         } else {
             *output = *GetPartyPositionPtr(party);
         }
@@ -2549,8 +2527,7 @@ BOOL Party::CanMemberSkipAhead(s32 member) {
                 u8 flags = point->mFlags;
                 if ((flags & TRAIL_POINT_JUMP) == 0 && (flags & TRAIL_POINT_LADDER) == 0) {
                     canSkip = 1;
-                    PartyCharacterHandle *handle = &mMembers[member].mCharacter;
-                    Character *character = IsCharacterHandleValid(handle) ? handle->mObject : 0;
+                    Character *character = mMembers[member].mCharacter.GetCharacter();
                     if (character != 0) {
                         if (character->IsPointInView(&point->mPosition, character->mViewExtent)) {
                             canSkip = 0;
@@ -2646,7 +2623,7 @@ void UpdateTrailTargets(Party *party) {
             if (isValid != 0) {
                 TrailPoint *newer = point->mNewer;
                 if (point->mHeadDistance != 0) {
-                    Vec3 *characterPosition = GetCharacterHandlePosition((CharacterHandle *) &member->mCharacter);
+                    Vec3 *characterPosition = GetCharacterHandlePosition(&member->mCharacter);
                     Vec3 *position = &point->mPosition;
                     delta = *position;
                     current = *characterPosition;
@@ -2744,7 +2721,7 @@ void UpdateFollowSpacing(Party *party) {
     for (u32 i = 0; i < party->mMemberCount; i++) {
         if (party->mMembers[i].mKind == 1) {
             Character *character = IsCharacterHandleValid((u8 *) &party->mMembers[i] + 4)
-                                       ? party->mMembers[i].mCharacter.mObject
+                                       ? party->mMembers[i].mCharacter.mCharacter
                                        : noCharacter;
             if (character) {
                 Map *map = character->mAccessMap;
@@ -3549,7 +3526,7 @@ void NopTrailPointConstructor(void *point) {}
 Party *ConstructParty(Party *party) {
     PartyMember *member = party->mMembers;
     do {
-        member->mCharacter.mObject = 0;
+        member->mCharacter.mCharacter = 0;
         member->mTrailTarget.mPoint = 0;
         member->mTrailTarget.mHasPosition = 0;
         member->mTrailTarget.mHeadDistance = 0;

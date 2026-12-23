@@ -309,13 +309,8 @@ BOOL Pokemon::FindSidePointNearPlayer(Vec3 *point, s32 flags) {
     s32 isFromPoint = flags & 1;
     s32 cornerIndex;
     s32 edgeX;
-    Character *noCharacter = 0;
     s32 unusedCornerOffset;
-    Character *noCharacterMaxZ = 0;
     s32 maxZCornerIndex = 0;
-    Character *noCharacterMinX = 0;
-    Character *noCharacterMinZ = 0;
-    Character *noCharacterMaxX = 0;
     s32 unusedPointOffset;
     s32 notBlocked = 0;
     s32 j;
@@ -379,30 +374,22 @@ BOOL Pokemon::FindSidePointNearPlayer(Vec3 *point, s32 flags) {
             CopyVec(&candidates[i], point);
             switch (i & 3) {
                 case 0:
-                    maxZCorner =
-                        (IsCharacterHandleValid(&mApproachTarget) != 0 ? mApproachTarget.mCharacter : noCharacterMaxZ)
-                            ->GetCellRectCorner(maxZCornerIndex);
+                    maxZCorner = mApproachTarget.GetCharacter()->GetCellRectCorner(maxZCornerIndex);
                     candidates[i].z = candidates[i].z + maxZCorner.z;
                     candidates[i].z = (candidates[i].z + 0x1000) & 0xfffff000;
                     break;
                 case 1:
-                    minXCorner =
-                        (IsCharacterHandleValid(&mApproachTarget) != 0 ? mApproachTarget.mCharacter : noCharacterMinX)
-                            ->GetCellRectCorner(1);
+                    minXCorner = mApproachTarget.GetCharacter()->GetCellRectCorner(1);
                     candidates[i].x = candidates[i].x + minXCorner.x;
                     candidates[i].x = candidates[i].x & 0xfffff000;
                     break;
                 case 2:
-                    minZCorner =
-                        (IsCharacterHandleValid(&mApproachTarget) != 0 ? mApproachTarget.mCharacter : noCharacterMinZ)
-                            ->GetCellRectCorner(2);
+                    minZCorner = mApproachTarget.GetCharacter()->GetCellRectCorner(2);
                     candidates[i].z = candidates[i].z + minZCorner.z;
                     candidates[i].z = candidates[i].z & 0xfffff000;
                     break;
                 case 3:
-                    maxXCorner =
-                        (IsCharacterHandleValid(&mApproachTarget) != 0 ? mApproachTarget.mCharacter : noCharacterMaxX)
-                            ->GetCellRectCorner(3);
+                    maxXCorner = mApproachTarget.GetCharacter()->GetCellRectCorner(3);
                     candidates[i].x = candidates[i].x + maxXCorner.x;
                     candidates[i].x = (candidates[i].x + 0x1000) & 0xfffff000;
                     break;

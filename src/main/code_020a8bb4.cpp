@@ -157,8 +157,7 @@ Trial::~Trial() {
 void UpdatePinnedCharacters(Trial *trial) {
     s32 i;
     for (i = 0; i < trial->mCharacterCount; i++) {
-        Character *character =
-            IsCharacterHandleValid(&trial->mCharacters[i]) != 0 ? trial->mCharacters[i].mRef.mCharacter : NULL;
+        Character *character = trial->mCharacters[i].mRef.GetCharacter();
         if (character != NULL && trial->mCharacters[i].mPinned != 0) {
             Vec3 position = *character->GetPosition();
             position.x = trial->mCharacters[i].mPinX;
@@ -170,7 +169,7 @@ void UpdatePinnedCharacters(Trial *trial) {
 
 void PinCharacter(Trial *trial, Map *map, s32 slot) {
     TrialCharacter *entry = &trial->mCharacters[slot - 1];
-    Character *character = IsCharacterHandleValid(entry) != 0 ? entry->mRef.mCharacter : NULL;
+    Character *character = entry->mRef.GetCharacter();
     if (character != NULL) {
         SetWaitControl(gCharacterMgr, character);
         trial->mCharacters[slot - 1].mPinned = TRUE;
@@ -181,7 +180,7 @@ void PinCharacter(Trial *trial, Map *map, s32 slot) {
 
 void MoveTrialCharacterToPoint(Trial *trial, Map *map, s32 slot, s32 offsetX, s32 offsetY, s32 commandArg3) {
     TrialCharacter *entry = &trial->mCharacters[slot - 1];
-    Character *character = IsCharacterHandleValid(entry) != 0 ? entry->mRef.mCharacter : NULL;
+    Character *character = entry->mRef.GetCharacter();
     if (character != NULL) {
         Vec3 position;
         Vec3 origin = map->mOrigin;
@@ -198,7 +197,7 @@ void MoveTrialCharacterToPoint(Trial *trial, Map *map, s32 slot, s32 offsetX, s3
 
 void UnpinCharacter(Trial *trial, Map *map, s32 slot) {
     TrialCharacter *entry = &trial->mCharacters[slot - 1];
-    Character *character = IsCharacterHandleValid(entry) != 0 ? entry->mRef.mCharacter : NULL;
+    Character *character = entry->mRef.GetCharacter();
     if (character != NULL) {
         RemoveActionControl(gCharacterMgr, character);
         character->SetState8();
@@ -208,7 +207,7 @@ void UnpinCharacter(Trial *trial, Map *map, s32 slot) {
 
 void StartCharacterLeaving(Trial *trial, Map *map, s32 slot, s32 stateValue) {
     TrialCharacter *entry = &trial->mCharacters[slot - 1];
-    Character *character = IsCharacterHandleValid(entry) != 0 ? entry->mRef.mCharacter : NULL;
+    Character *character = entry->mRef.GetCharacter();
     if (character != NULL) {
         RemoveActionControl(gCharacterMgr, character);
         ((Pokemon *) character)->SetState110WithValue(stateValue);
@@ -232,7 +231,7 @@ void RemoveDepartedCharacters(Trial *trial) {
     s32 i;
     for (i = 0; i < trial->mCharacterCount; i++) {
         TrialCharacter *entry = &trial->mCharacters[i];
-        Character *character = IsCharacterHandleValid(entry) != 0 ? trial->mCharacters[i].mRef.mCharacter : NULL;
+        Character *character = trial->mCharacters[i].mRef.GetCharacter();
         if (character != NULL && trial->mCharacters[i].mLeaving != 0 &&
             ((Pokemon *) character)->IsNotInState110() != 0) {
             trial->mCharacters[i].mLeaving = FALSE;

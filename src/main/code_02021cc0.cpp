@@ -493,9 +493,7 @@ void SpawnCaptureLineTypeEffect(CaptureLine *captureLine, Character *character, 
 void RemoveLineCharacter(CaptureLine *line, Character *character) {
     s32 i;
     s32 j;
-    Character *noLooped = NULL;
     Character *emptyLooped = NULL;
-    Character *noRepeat = NULL;
     Character *emptyRepeat = NULL;
     LineCharacter *entry;
     LineCharacter *repeatEntry;
@@ -504,11 +502,7 @@ void RemoveLineCharacter(CaptureLine *line, Character *character) {
         entry = &line->mLoopedCharacters[i];
         if (IsCharacterHandleValid(entry) != 0) {
             Character *current;
-            if (IsCharacterHandleValid(entry) != 0) {
-                current = entry->mCharacter.mCharacter;
-            } else {
-                current = noLooped;
-            }
+            current = entry->mCharacter.GetCharacter();
             if (character == current) {
                 SetCharacterHandle(&entry->mCharacter, emptyLooped);
             }
@@ -518,11 +512,7 @@ void RemoveLineCharacter(CaptureLine *line, Character *character) {
         repeatEntry = &line->mRepeatLoopCharacters[j];
         if (IsCharacterHandleValid(repeatEntry) != 0) {
             Character *repeatCurrent;
-            if (IsCharacterHandleValid(repeatEntry) != 0) {
-                repeatCurrent = repeatEntry->mCharacter.mCharacter;
-            } else {
-                repeatCurrent = noRepeat;
-            }
+            repeatCurrent = repeatEntry->mCharacter.GetCharacter();
             if (character == repeatCurrent) {
                 SetCharacterHandle(&repeatEntry->mCharacter, emptyRepeat);
             }
@@ -533,7 +523,6 @@ void RemoveLineCharacter(CaptureLine *line, Character *character) {
 void RemoveAllLineCharacters(CaptureLine *line) {
     s32 i;
     s32 j;
-    Pokemon *noCharacter = NULL;
     Character *emptyLooped = NULL;
     Character *emptyRepeat = NULL;
     LineCharacter *entry;
@@ -542,11 +531,7 @@ void RemoveAllLineCharacters(CaptureLine *line) {
         entry = &line->mLoopedCharacters[i];
         if (IsCharacterHandleValid(entry) != 0) {
             Pokemon *character;
-            if (IsCharacterHandleValid(entry) != 0) {
-                character = (Pokemon *) entry->mCharacter.mCharacter;
-            } else {
-                character = noCharacter;
-            }
+            character = (Pokemon *) entry->mCharacter.GetCharacter();
             character->ResetCaptureCount();
             SetCharacterHandle(&entry->mCharacter, emptyLooped);
         }
@@ -925,11 +910,7 @@ void BreakCaptureLine(CaptureLine *line) {
         entry = &line->mLoopedCharacters[j];
         if (IsCharacterHandleValid(entry) != 0) {
             Pokemon *character;
-            if (IsCharacterHandleValid(entry) != 0) {
-                character = (Pokemon *) entry->mCharacter.mCharacter;
-            } else {
-                character = NULL;
-            }
+            character = (Pokemon *) entry->mCharacter.GetCharacter();
             character->ReactToLineBreak();
             character->ResetCaptureCount();
             SetCharacterHandle(&entry->mCharacter, NULL);
@@ -2281,7 +2262,6 @@ void FinishLineCaptures(CaptureLine *line) {
     s32 loopedCount = 0;
     s32 failed = 0;
     s32 i = 0;
-    Pokemon *noCharacter = 0;
     Character *clearedHandle = 0;
     s32 one = 1;
     s32 rollRange = 100;
@@ -2300,11 +2280,7 @@ void FinishLineCaptures(CaptureLine *line) {
     for (i = 0; i < 10; i++) {
         LineCharacter *entry = &line->mLoopedCharacters[i];
         if (IsCharacterHandleValid(entry) != 0) {
-            if (IsCharacterHandleValid(entry) != 0) {
-                character = (Pokemon *) entry->mCharacter.mCharacter;
-            } else {
-                character = noCharacter;
-            }
+            character = (Pokemon *) entry->mCharacter.GetCharacter();
             if ((character->mCharacterFlags & 0x10) && (character->mFlags & COLLISION_FLAG_ENABLED) &&
                 character->mCaptureStarted == 0 && character->mCaptureOrder == 0 && character->mCaptureCount != 0 &&
                 character->IsIgnoringHits() == 0) {

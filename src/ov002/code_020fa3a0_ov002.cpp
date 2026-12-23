@@ -2885,7 +2885,7 @@ BOOL ModeField::AddUsedPokemon(s32 playerIndex, Pokemon *pokemon, s32 entryKind)
     FieldPlayer *player = mPlayers[playerIndex];
     Party *party;
     PartyMember *member;
-    Player *character;
+    Character *character;
     u32 i;
     s32 j;
     s32 count;
@@ -2896,11 +2896,7 @@ BOOL ModeField::AddUsedPokemon(s32 playerIndex, Pokemon *pokemon, s32 entryKind)
                 for (i = 0; i < party->mMemberCount; i++) {
                     member = &party->mMembers[i];
                     if (member->mKind == PARTY_MEMBER_POKEMON) {
-                        if (IsCharacterHandleValid(&member->mCharacter) != 0) {
-                            character = member->mCharacter.mObject;
-                        } else {
-                            character = 0;
-                        }
+                        character = member->mCharacter.GetCharacter();
                         if (character->GetSpeciesId() == pokemon->GetSpeciesId()) {
                             if (IsAllowedCharacter(character) != 0) {
                                 j = 0;
@@ -9745,12 +9741,7 @@ void FieldPlayer::SetPartyCyanOutline(s32 set) {
         PartyMember *members = party->mMembers;
         PartyMember *member = &members[i];
         if (members[i].mKind == PARTY_MEMBER_POKEMON) {
-            Character *pokemon;
-            if (IsCharacterHandleValid(&member->mCharacter) != 0) {
-                pokemon = member->mCharacter.mObject;
-            } else {
-                pokemon = noCharacter;
-            }
+            Character *pokemon = member->mCharacter.GetCharacter();
             if (pokemon != NULL) {
                 if (set != 0) {
                     pokemon->mCharacterFlags |= 0x40;
@@ -9787,12 +9778,7 @@ BOOL FieldPlayer::TryRemoveMember(u32 memberIndex, s32 withEffect) {
         PartyMember *members = party->mMembers;
         PartyMember *member = &members[memberIndex];
         if (members[memberIndex].mKind == PARTY_MEMBER_POKEMON) {
-            Player *character;
-            if (IsCharacterHandleValid(&member->mCharacter) != 0) {
-                character = member->mCharacter.mObject;
-            } else {
-                character = NULL;
-            }
+            Character *character = member->mCharacter.GetCharacter();
             if (character != NULL) {
                 RemoveActionControl(gCharacterMgr, character);
                 character->mDisabled = 1;

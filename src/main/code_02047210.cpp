@@ -2903,11 +2903,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
             } else {
                 for (s32 i = 0; i < 8; i++) {
                     if (IsCharacterHandleValid(&mTargets[i]) != 0) {
-                        if (IsCharacterHandleValid(&mTargets[i]) != 0) {
-                            pokemon = (Pokemon *) mTargets[i].mCharacter.mCharacter;
-                        } else {
-                            pokemon = 0;
-                        }
+                        pokemon = (Pokemon *) mTargets[i].mCharacter.GetCharacter();
                         if (pokemon != 0) {
                             if ((pokemon->mCharacterFlags & 0x10) != 0) {
                                 if (pokemon->mCaptureStarted == 0) {
@@ -3311,8 +3307,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
     UpdateCaptureClock(this);
     for (s32 i = 0; i < 8; i++) {
         if (IsCharacterHandleValid(&mPendingScores[i]) != 0) {
-            Pokemon *scoredPokemon =
-                IsCharacterHandleValid(&mPendingScores[i]) ? (Pokemon *) mPendingScores[i].mCharacter.mCharacter : 0;
+            Pokemon *scoredPokemon = (Pokemon *) mPendingScores[i].mCharacter.GetCharacter();
             if (scoredPokemon->mCaptureFinished != 0) {
                 if (mScoringEnabled != 0) {
                     s32 score = mPendingScores[i].mScore;
@@ -3882,7 +3877,7 @@ void MapSnatch::DeleteTargetsOfSpecies(s32 species) {
     Pokemon *pokemon;
     for (i = 0; i < 8; i++) {
         if (IsCharacterHandleValid(&mTargets[i])) {
-            pokemon = IsCharacterHandleValid(&mTargets[i]) ? (Pokemon *) mTargets[i].mCharacter.mCharacter : 0;
+            pokemon = (Pokemon *) mTargets[i].mCharacter.GetCharacter();
             if (species == pokemon->GetSpeciesId()) {
                 if ((pokemon->mCharacterFlags & 0x10) != 0) {
                     if (pokemon->IsCaptured() == 0) {
@@ -3900,7 +3895,7 @@ void MapSnatch::DeleteAllTargets() {
     Pokemon *pokemon;
     for (i = 0; i < 8; i++) {
         if (IsCharacterHandleValid(&mTargets[i])) {
-            pokemon = IsCharacterHandleValid(&mTargets[i]) ? (Pokemon *) mTargets[i].mCharacter.mCharacter : 0;
+            pokemon = (Pokemon *) mTargets[i].mCharacter.GetCharacter();
             delete pokemon;
             SetCharacterHandle(&mTargets[i].mCharacter, 0);
         }
@@ -3950,7 +3945,7 @@ void MapSnatch::AddCapture(Character *character, s32 capturedCount) {
     s32 j;
     targetIndex = -1;
     for (i = 0; i < 8; i++) {
-        if ((IsCharacterHandleValid(&mTargets[i]) ? mTargets[i].mCharacter.mCharacter : 0) == character) {
+        if (mTargets[i].mCharacter.GetCharacter() == character) {
             targetIndex = i;
             break;
         }
@@ -4053,7 +4048,7 @@ s32 MapSnatch::RecordCapture(Pokemon *pokemon) {
     targetIndex = -1;
     for (i = 0; i < 8; i++) {
         if (IsCharacterHandleValid(&mTargets[i])) {
-            if ((IsCharacterHandleValid(&mTargets[i]) ? (Pokemon *) mTargets[i].mCharacter.mCharacter : 0) == pokemon) {
+            if (((Pokemon *) mTargets[i].mCharacter.GetCharacter()) == pokemon) {
                 targetIndex = i;
                 break;
             }

@@ -134,11 +134,6 @@ union MemberRecord {
     /* 0x00 */ PlayerMemberRecord mUnk_00B;
 };
 
-struct PartyCharacterHandle {
-    /* 0x00 */ Player *mObject;
-    /* 0x04 */ u32 mSerial;
-};
-
 struct TrailTarget {
     /* 0x00 */ TrailPoint *mPoint;
     /* 0x04 */ u32 mSerial;
@@ -157,7 +152,7 @@ struct MemberData {
 
 struct PartyMember {
     /* 0x00 */ s32 mKind;
-    /* 0x04 */ PartyCharacterHandle mCharacter;
+    /* 0x04 */ CharacterHandle mCharacter;
     /* 0x0c */ s16 mTalkScriptId;
     /* 0x0e */ u16 mCharacterId;
     /* 0x10 */ u32 mUnk_10;

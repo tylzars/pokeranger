@@ -26,10 +26,9 @@ void SetEffectAlphaMaxByIdOwner(EffectMgr *manager, s32 effectId, Character *own
     CharacterHandle *ownerWord;
     u32 i;
     Character *ownerRef;
-    Character *zero = 0;
     for (i = 0; i < manager->mEmitterCount; i++) {
         ownerWord = &manager->mEmitters[i].mOwner;
-        ownerRef = IsCharacterHandleValid(ownerWord) != 0 ? ownerWord->mCharacter : zero;
+        ownerRef = ownerWord->GetCharacter();
         if (ownerRef == owner) {
             Unk0206e77c *emitter = &manager->mEmitters[i];
             if (effectId == emitter->mEffectId) {
