@@ -165,9 +165,7 @@ struct Party {
     /* 0x24 */ PartyMember mMembers[24];
     /* 0x9e4 */ s32 mUpdateFrames;
     /* 0x9e8 */ s32 mStillFrames;
-    /* 0x9ec */ s32 mPrevPixelX;
-    /* 0x9f0 */ s32 mPrevPixelY;
-    /* 0x9f4 */ s32 mPrevPixelZ;
+    /* 0x9ec */ Vec3 mPrevPixel;
     /* 0x9f8 */ s16 mTrailHeadIndex;
     /* 0x9fa */ s16 mTrailTailIndex;
     /* 0x9fc */ s32 mTrailSerial;
@@ -663,9 +661,7 @@ struct SaveData {
 };
 
 struct BlankMemberState {
-    /* 0x00 */ u32 mPositionX;
-    /* 0x04 */ u32 mPositionY;
-    /* 0x08 */ u32 mPositionZ;
+    /* 0x00 */ Vec3 mPosition;
     /* 0x0c */ u16 mStatusValues[6];
 };
 

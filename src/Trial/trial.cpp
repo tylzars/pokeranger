@@ -497,9 +497,9 @@ TrialCommand *ExecTrialMapCommands(Trial *trial, TrialCommand *command) {
                             params.mSpawns[params.mSpawnCount].mScore = picks[j].mScore;
                             params.mSpawns[params.mSpawnCount].mTimeBonus = picks[j].mTimeBonusSeconds * 60;
                             params.mSpawns[params.mSpawnCount].mPokemonFlags = 0;
-                            params.mSpawns[params.mSpawnCount].mPosX = RandomSigned(&trial->mRandom, 96) << 9;
-                            params.mSpawns[params.mSpawnCount].mPosY = 0;
-                            params.mSpawns[params.mSpawnCount].mPosZ = RandomSigned(&trial->mRandom, 64) << 9;
+                            params.mSpawns[params.mSpawnCount].mPos.x = RandomSigned(&trial->mRandom, 96) << 9;
+                            params.mSpawns[params.mSpawnCount].mPos.y = 0;
+                            params.mSpawns[params.mSpawnCount].mPos.z = RandomSigned(&trial->mRandom, 64) << 9;
                             params.mSpawns[params.mSpawnCount].mHeading = RADIANS_HALF_TURN;
                             params.mSpawns[params.mSpawnCount].mStaysCounted = 0;
                             params.mSpawnCount++;
@@ -537,9 +537,9 @@ TrialCommand *ExecTrialMapCommands(Trial *trial, TrialCommand *command) {
                 } else if (command->mVariant == TRIAL_SPAWN_PLACE_LAST) {
                     // Move the spawn just added to a given position.
                     if (params.mSpawnCount != 0) {
-                        params.mSpawns[params.mSpawnCount - 1].mPosX = command->mArg1 << 9;
-                        params.mSpawns[params.mSpawnCount - 1].mPosY = command->mArg2 << 9;
-                        params.mSpawns[params.mSpawnCount - 1].mPosZ = -command->mArg3 << 9;
+                        params.mSpawns[params.mSpawnCount - 1].mPos.x = command->mArg1 << 9;
+                        params.mSpawns[params.mSpawnCount - 1].mPos.y = command->mArg2 << 9;
+                        params.mSpawns[params.mSpawnCount - 1].mPos.z = -command->mArg3 << 9;
                     }
                 } else if (command->mVariant == TRIAL_SPAWN_NOP) {
                 } else if (command->mVariant == TRIAL_SPAWN_SPEED_UP) {
@@ -858,9 +858,9 @@ void SetupTrialMap(Trial *trial) {
                             params.mSpawns[params.mSpawnCount].mScore = picks[j].mScore;
                             params.mSpawns[params.mSpawnCount].mTimeBonus = picks[j].mTimeBonusSeconds * 60;
                             params.mSpawns[params.mSpawnCount].mPokemonFlags = 0;
-                            params.mSpawns[params.mSpawnCount].mPosX = RandomSigned(&trial->mRandom, 96) << 9;
-                            params.mSpawns[params.mSpawnCount].mPosY = 0;
-                            params.mSpawns[params.mSpawnCount].mPosZ = RandomSigned(&trial->mRandom, 64) << 9;
+                            params.mSpawns[params.mSpawnCount].mPos.x = RandomSigned(&trial->mRandom, 96) << 9;
+                            params.mSpawns[params.mSpawnCount].mPos.y = 0;
+                            params.mSpawns[params.mSpawnCount].mPos.z = RandomSigned(&trial->mRandom, 64) << 9;
                             params.mSpawns[params.mSpawnCount].mHeading = RADIANS_HALF_TURN;
                             params.mSpawns[params.mSpawnCount].mStaysCounted = 0;
                             params.mSpawnCount++;
@@ -898,9 +898,9 @@ void SetupTrialMap(Trial *trial) {
 
                 } else if (command->mVariant == TRIAL_SPAWN_PLACE_LAST) {
                     if (params.mSpawnCount != 0) {
-                        params.mSpawns[params.mSpawnCount - 1].mPosX = command->mArg1 << 9;
-                        params.mSpawns[params.mSpawnCount - 1].mPosY = command->mArg2 << 9;
-                        params.mSpawns[params.mSpawnCount - 1].mPosZ = -command->mArg3 << 9;
+                        params.mSpawns[params.mSpawnCount - 1].mPos.x = command->mArg1 << 9;
+                        params.mSpawns[params.mSpawnCount - 1].mPos.y = command->mArg2 << 9;
+                        params.mSpawns[params.mSpawnCount - 1].mPos.z = -command->mArg3 << 9;
                     }
                 } else if (command->mVariant == TRIAL_SPAWN_NOP) {
                 } else if (command->mVariant == TRIAL_SPAWN_SPEED_UP) {
@@ -1229,9 +1229,9 @@ void UpdateTrialSpawns(Trial *trial) {
                 params.mSpawns[params.mSpawnCount].mScore = pick.mScore;
                 params.mSpawns[params.mSpawnCount].mTimeBonus = pick.mTimeBonusSeconds * 60;
                 params.mSpawns[params.mSpawnCount].mPokemonFlags = 0;
-                params.mSpawns[params.mSpawnCount].mPosX = RandomSigned(&trial->mRandom, 96) << 9;
-                params.mSpawns[params.mSpawnCount].mPosY = 0;
-                params.mSpawns[params.mSpawnCount].mPosZ = RandomSigned(&trial->mRandom, 64) << 9;
+                params.mSpawns[params.mSpawnCount].mPos.x = RandomSigned(&trial->mRandom, 96) << 9;
+                params.mSpawns[params.mSpawnCount].mPos.y = 0;
+                params.mSpawns[params.mSpawnCount].mPos.z = RandomSigned(&trial->mRandom, 64) << 9;
                 params.mSpawns[params.mSpawnCount].mHeading = RADIANS_HALF_TURN;
                 params.mSpawnCount++;
                 trial->mMap->AddCaptureSpawns(&params);

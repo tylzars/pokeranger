@@ -678,9 +678,7 @@ void UpdateCaptureMessage(MapSnatch *mapSnatch);
 struct TrialSpawnEntry {
     /* 00 */ s32 mSpecies;
     /* 04 */ s32 mPokemonFlags;
-    /* 08 */ s32 mPosX;
-    /* 0c */ s32 mPosY;
-    /* 10 */ s32 mPosZ;
+    /* 08 */ Vec3 mPos;
     /* 14 */ s32 mHeading;
     /* 18 */ s16 mScore;
     /* 1a */ s16 mTimeBonus;

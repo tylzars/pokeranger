@@ -28,11 +28,11 @@ BOOL FlyingEffect::UpdateFlight() {
     if (frames < FLYING_EFFECT_FLIGHT_FRAMES) {
         if (IsEffectAlive(&mEffect)) {
             Vec3 pos = mStartPos;
-            pos.x += FX_DivS32(travel.x + (FLYING_EFFECT_FULL_PROGRESS - mProgress) * (mProgress * mArcX),
+            pos.x += FX_DivS32(travel.x + (FLYING_EFFECT_FULL_PROGRESS - mProgress) * (mProgress * mArc.x),
                                FLYING_EFFECT_FULL_PROGRESS);
-            pos.y += FX_DivS32(travelY + (FLYING_EFFECT_FULL_PROGRESS - mProgress) * (mProgress * mArcY),
+            pos.y += FX_DivS32(travelY + (FLYING_EFFECT_FULL_PROGRESS - mProgress) * (mProgress * mArc.y),
                                FLYING_EFFECT_FULL_PROGRESS);
-            pos.z += FX_DivS32(travelZ + (FLYING_EFFECT_FULL_PROGRESS - mProgress) * (mProgress * mArcZ),
+            pos.z += FX_DivS32(travelZ + (FLYING_EFFECT_FULL_PROGRESS - mProgress) * (mProgress * mArc.z),
                                FLYING_EFFECT_FULL_PROGRESS);
             SetEffectPos(&mEffect, &pos);
         }
@@ -69,9 +69,9 @@ void FlyingEffect::StartFlight(EffectMgr *mgr, Vec3 *startPos, Vec3 *targetPos) 
     random = &gMapMgr->mRandom;
     angle = NextRandom(random);
     arcExtent = RandomBelow(random, 24) + 16;
-    mArcX = MUL_FIXED12_ROUNDED(arcExtent, COS_OF_ANGLE(angle));
-    mArcZ = MUL_FIXED12_ROUNDED(arcExtent, SIN_OF_ANGLE(angle));
-    mArcY = 0;
+    mArc.x = MUL_FIXED12_ROUNDED(arcExtent, COS_OF_ANGLE(angle));
+    mArc.z = MUL_FIXED12_ROUNDED(arcExtent, SIN_OF_ANGLE(angle));
+    mArc.y = 0;
     SetEffectHandle(&effect, SpawnEffect(mEffectMgr, 0x145, NULL, NULL, NULL, NULL, 0xffff, 0, 0, 6));
     mEffect.mEmitter = effect.mEmitter;
     mEffect.mSerial = effect.mSerial;

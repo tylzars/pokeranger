@@ -47,9 +47,7 @@ public:
     /* 2bc */ s16 mSpinAngle;
     /* 2be */ u8 pad_2be[0x2];
     /* 2c0 */ Vec3 mVelocity;
-    /* 2cc */ s32 mSizeX;
-    /* 2d0 */ s32 mSizeY;
-    /* 2d4 */ s32 mSizeZ;
+    /* 2cc */ Vec3 mSize;
     /* 2d8 */ Vec3 mOffset;
     /* 2e4 */ s32 mEndSize;
     /* 2e8 */ s16 mEffectScaleX;

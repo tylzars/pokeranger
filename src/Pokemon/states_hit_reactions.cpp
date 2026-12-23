@@ -412,7 +412,7 @@ void Pokemon::UpdateFloatState(Vec3 *move) {
                         }
                     }
                 }
-                SetVec(&effectPos, 0, mBodyOffsetY, 1);
+                SetVec(&effectPos, 0, mBodyOffset.y, 1);
                 if (IsEffectAlive(&mStateEffect) != FALSE) {
                     PlaceFollowEffect(&mStateEffect, &effectPos);
                 }

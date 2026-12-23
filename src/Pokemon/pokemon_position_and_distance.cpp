@@ -122,14 +122,10 @@ void Pokemon::SetBodyOffsetAndRadius(BOOL enable) {
             mBodyRadius = mRecord->mBodyRadius << 9;
         }
         SetVec(&offset, x, y, z);
-        mBodyOffsetX = offset.x;
-        mBodyOffsetY = offset.y;
-        mBodyOffsetZ = offset.z;
+        mBodyOffset = offset;
     } else {
         SetVec(&zero, 0, 0, 0);
-        mBodyOffsetX = zero.x;
-        mBodyOffsetY = zero.y;
-        mBodyOffsetZ = zero.z;
+        mBodyOffset = zero;
         mBodyRadius = GetSizeClassExtent();
     }
 }

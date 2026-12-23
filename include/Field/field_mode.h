@@ -122,9 +122,7 @@ struct EncountWipeParams {
     /* 04 */ Map *mMap;
     /* 08 */ Map *mCaptureMap;
     /* 0c */ s32 mSoundSeqId;
-    /* 10 */ s32 mPosX;
-    /* 14 */ s32 mPosY;
-    /* 18 */ s32 mPosZ;
+    /* 10 */ Vec3 mPos;
     /* 1c */ s32 mSpeciesNo;
     /* 20 */ s32 mTextId;
 };

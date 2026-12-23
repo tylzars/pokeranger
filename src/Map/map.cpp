@@ -1456,9 +1456,9 @@ MapSnatch::MapSnatch(MapCreateParams *params)
                 spawnParams.mSpecies = params->mSpawns[spawnIndex].mSpecies;
                 spawnParams.mKind = POKEMON_KIND_CAPTURE;
                 spawnParams.mPokemonFlags = params->mSpawns[spawnIndex].mPokemonFlags;
-                spawnParams.mPosition.mVec.x = spawnOrigin.x + params->mSpawns[spawnIndex].mPosX;
-                spawnParams.mPosition.mVec.y = spawnOrigin.y + params->mSpawns[spawnIndex].mPosY;
-                spawnParams.mPosition.mVec.z = spawnOrigin.z + params->mSpawns[spawnIndex].mPosZ;
+                spawnParams.mPosition.mVec.x = spawnOrigin.x + params->mSpawns[spawnIndex].mPos.x;
+                spawnParams.mPosition.mVec.y = spawnOrigin.y + params->mSpawns[spawnIndex].mPos.y;
+                spawnParams.mPosition.mVec.z = spawnOrigin.z + params->mSpawns[spawnIndex].mPos.z;
                 spawnParams.mHeading = params->mSpawns[spawnIndex].mHeading;
                 spawnParams.mSpawnMapId = 0;
                 spawnParams.mSpawnId = -1;
@@ -3793,10 +3793,10 @@ void MapSnatch::AddCaptureSpawns(MapCreateParams *params) {
             spawnParams.mSpecies = params->mSpawns[spawnIndex].mSpecies;
             spawnParams.mKind = POKEMON_KIND_CAPTURE;
             spawnParams.mPokemonFlags = params->mSpawns[spawnIndex].mPokemonFlags;
-            spawnParams.mPosition.mVec.x = homeLookAt.x + params->mSpawns[spawnIndex].mPosX;
+            spawnParams.mPosition.mVec.x = homeLookAt.x + params->mSpawns[spawnIndex].mPos.x;
             // They start high above the map.
             spawnParams.mPosition.mVec.y = 0x19000;
-            spawnParams.mPosition.mVec.z = homeLookAt.z + params->mSpawns[spawnIndex].mPosZ;
+            spawnParams.mPosition.mVec.z = homeLookAt.z + params->mSpawns[spawnIndex].mPos.z;
             spawnParams.mHeading = RADIANS_HALF_TURN;
             spawnParams.mSpawnMapId = 0;
             spawnParams.mSpawnId = -1;

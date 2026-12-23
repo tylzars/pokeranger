@@ -17,9 +17,7 @@ public:
     BOOL UpdateFlight();
 
     /* 00 */ EffectHandle mEffect;
-    /* 08 */ s32 mArcX;
-    /* 0c */ s32 mArcY;
-    /* 10 */ s32 mArcZ;
+    /* 08 */ Vec3 mArc;
     /* 14 */ s32 mFlightFrames;
     /* 18 */ s32 mProgress;
     /* 1c */ u8 pad_1c[0x4];

@@ -12,9 +12,7 @@
 struct ScriptControlState {
     /* 00 */ u8 mHomePending;
     /* 01 */ u8 pad_01[0x3];
-    /* 04 */ s32 mHomeX;
-    /* 08 */ s32 mHomeY;
-    /* 0c */ s32 mHomeZ;
+    /* 04 */ Vec3 mHome;
 };
 
 class ScriptControlRandomDir : public ControlTurn {
@@ -59,9 +57,7 @@ public:
     /* 5c */ u8 mHomePending;
     /* 5d */ u8 pad_5d[0x3];
     /* 60 */ s32 mPickTimer;
-    /* 64 */ s32 mHomeX;
-    /* 68 */ s32 mHomeY;
-    /* 6c */ s32 mHomeZ;
+    /* 64 */ Vec3 mHome;
 };
 
 struct WazaSound;

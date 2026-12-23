@@ -84,9 +84,9 @@ EffectControl *EmitOneEffect(EffectMgr *manager, EffectEmitter *emitter) {
             effect->mEffectScaleX = emitter->mScaleX;
             effect->mEffectScaleY = emitter->mScaleY;
             effect->mEffectScaleZ = emitter->mScaleZ;
-            effect->mSizeZ = effect->mStartSize;
-            effect->mSizeY = effect->mSizeZ;
-            effect->mSizeX = effect->mSizeY;
+            effect->mSize.z = effect->mStartSize;
+            effect->mSize.y = effect->mSize.z;
+            effect->mSize.x = effect->mSize.y;
             RefreshEffectScale(effect);
             ClearEffectSteering(effect);
             effect->mPlayRate = emitter->mPlayRate;

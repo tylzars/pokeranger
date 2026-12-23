@@ -86,13 +86,9 @@ void ScriptControlRandomWalk::UpdateControl(Character *ownerAddress) {
     if (mHomePending != 0) {
         mHomePending = FALSE;
         Vec3 *position = character->GetPosition();
-        mHomeX = position->x;
-        mHomeY = position->y;
-        mHomeZ = position->z;
+        mHome = *position;
         mPickTimer = RandomBelow(&gMapMgr->mRandom, 0x12c) + 0x12c;
-        mTargetPosition.x = mHomeX;
-        mTargetPosition.y = mHomeY;
-        mTargetPosition.z = mHomeZ;
+        mTargetPosition = mHome;
         mDone = 0;
     }
     if (mPickTimer != 0) {
@@ -115,9 +111,7 @@ void ScriptControlRandomWalk::UpdateControl(Character *ownerAddress) {
             }
             range = record->mRandomWalkExtent << 9;
         }
-        mTargetPosition.x = mHomeX;
-        mTargetPosition.y = mHomeY;
-        mTargetPosition.z = mHomeZ;
+        mTargetPosition = mHome;
         span = range * 2 - 1;
         mTargetPosition.x += NextRandomBelow(&gMapMgr->mRandom, span) - (range = range - 1u);
         mTargetPosition.z += NextRandomBelow(&gMapMgr->mRandom, span) - range;
@@ -128,17 +122,13 @@ void ScriptControlRandomWalk::UpdateControl(Character *ownerAddress) {
 
 void ScriptControlRandomWalk::SaveState(ScriptControlState *state) {
     state->mHomePending = mHomePending;
-    state->mHomeX = mHomeX;
-    state->mHomeY = mHomeY;
-    state->mHomeZ = mHomeZ;
+    state->mHome = mHome;
 }
 
 void ScriptControlRandomWalk::RestoreState(ScriptControlState *state) {
     mHomePending = state->mHomePending;
     if (mHomePending == 0) {
-        mHomeX = state->mHomeX;
-        mHomeY = state->mHomeY;
-        mHomeZ = state->mHomeZ;
+        mHome = state->mHome;
     }
     mPickTimer = 0;
 }

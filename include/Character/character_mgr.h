@@ -295,9 +295,7 @@ public:
     /* 618 */ u16 mInvincibleTimer;
     /* 61a */ u16 mNoHitTimer;
     /* 61c */ s32 mPushGravity;
-    /* 620 */ s32 mPushVelocityX;
-    /* 624 */ s32 mPushVelocityY;
-    /* 628 */ s32 mPushVelocityZ;
+    /* 620 */ Vec3 mPushVelocity;
     /* 62c */ PlayerParams *mPlayerParams;
     /* 630 */ s32 mBaseTurnPerFrame;
     /* 634 */ s32 mSpeedEaseLimit;
@@ -314,9 +312,7 @@ public:
     /* 668 */ u8 mMoveSpeedEasing;
     /* 669 */ u8 pad_669[0x3];
     /* 66c */ s32 mMoveSpeed;
-    /* 670 */ s32 mDrawOffsetX;
-    /* 674 */ s32 mDrawOffsetY;
-    /* 678 */ s32 mDrawOffsetZ;
+    /* 670 */ Vec3 mDrawOffset;
     /* 67c */ s32 mMotion;
     /* 680 */ u16 mPrevMotion;
     /* 682 */ u8 pad_682[0x2];
@@ -331,9 +327,7 @@ public:
     /* 6e6 */ u16 mInputRotation;
     /* 6e8 */ s32 mUnk_6e8;
     /* 6ec */ s32 mUnk_6ec;
-    /* 6f0 */ s32 mTargetX;
-    /* 6f4 */ s32 mTargetY;
-    /* 6f8 */ s32 mTargetZ;
+    /* 6f0 */ Vec3 mTarget;
     /* 6fc */ u16 mRiseHeight;
     /* 6fe */ u16 mRiseOrEndDelayTimer;
     /* 700 */ u16 mHideOrStartDelay;
@@ -359,9 +353,7 @@ public:
     /* 764 */ u8 mRideDataFileStorage[0x8];
     /* 76c */ ObjDescEntry *mRideObjDescs[31];
     /* 7e8 */ EffectHandle mSurfaceEffect;
-    /* 7f0 */ s32 mCameraLookAtX;
-    /* 7f4 */ s32 mCameraLookAtY;
-    /* 7f8 */ s32 mCameraLookAtZ;
+    /* 7f0 */ Vec3 mCameraLookAt;
     /* 7fc */ u8 mCameraLookAtSet;
     /* 7fd */ u8 pad_7fd[0x123];
 };

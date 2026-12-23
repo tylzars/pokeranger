@@ -15,9 +15,9 @@ static inline Vec3 FloorVecToPixel(Vec3 *position) {
 
 static inline Vec3Result GetDrawOffset(Player *character) {
     Vec3Result x;
-    x.x = character->mDrawOffsetX;
-    x.y = character->mDrawOffsetY;
-    x.z = character->mDrawOffsetZ;
+    x.x = character->mDrawOffset.x;
+    x.y = character->mDrawOffset.y;
+    x.z = character->mDrawOffset.z;
     return x;
 }
 
@@ -243,9 +243,7 @@ void DrawCharacterShadow(Player *character) {
     } else {
         ownPos = *character->GetPosition();
         CopyVec(&position, &ownPos);
-        offset.x = character->mDrawOffsetX;
-        offset.y = character->mDrawOffsetY;
-        offset.z = character->mDrawOffsetZ;
+        offset = character->mDrawOffset;
         AddToVec(&position, offset);
         position.y = 0;
     }

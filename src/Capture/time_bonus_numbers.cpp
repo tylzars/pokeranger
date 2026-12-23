@@ -81,13 +81,13 @@ BillboardRef::~BillboardRef() {
 void TimeBonusNumber::AdvanceTimeBonusNumber() {
     if (mPresent != 0) {
         if (mBounceCount < 3) {
-            mVelocityY -= 0x100;
-            mPos.x += mVelocityX;
-            mPos.y += mVelocityY;
-            mPos.z += mVelocityZ;
+            mVelocity.y -= 0x100;
+            mPos.x += mVelocity.x;
+            mPos.y += mVelocity.y;
+            mPos.z += mVelocity.z;
             if (mPos.y <= 0) {
                 mPos.y = 1;
-                mVelocityY = -(mVelocityY >> 1);
+                mVelocity.y = -(mVelocity.y >> 1);
                 mBounceCount++;
             }
         }
@@ -143,9 +143,9 @@ void TimeBonusNumber::StartTimeBonusNumber(Vec3 *pos, s32 value) {
     mPos.x = pos->x;
     mPos.y = pos->y;
     mPos.z = pos->z;
-    mVelocityX = RandomBelow(random, 0);
-    mVelocityY = RandomBelow(random, 0) + 0x1000;
-    mVelocityZ = RandomBelow(random, 0);
+    mVelocity.x = RandomBelow(random, 0);
+    mVelocity.y = RandomBelow(random, 0) + 0x1000;
+    mVelocity.z = RandomBelow(random, 0);
     mBillboards[0].SetRefAnim(value % 10);
     mBillboards[1].SetRefAnim(value / 10);
     mBillboards[2].SetRefAnim(12);

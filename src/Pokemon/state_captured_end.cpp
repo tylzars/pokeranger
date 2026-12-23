@@ -70,8 +70,8 @@ void Pokemon::UpdateWobble() {
         s32 sign = ((mStateValue >> 2 & 1) != 0) ? (1) : (-1);
         angleStep = wobbleAngle * sign;
         mAngle = angleStep + angle;
-        s32 pivotY = mBodyOffsetZ;
-        s32 pivotX = mBodyOffsetX;
+        s32 pivotY = mBodyOffset.z;
+        s32 pivotX = mBodyOffset.x;
         mPivotX = pivotX;
         mPivotY = pivotY;
         if ((mStateValue - 2) % 16 == 0) {

@@ -7698,9 +7698,7 @@ void FieldPlayer::StartEncountWipe() {
     wipeParams.mMap = mMap;
     wipeParams.mCaptureMap = mCaptureMap;
     wipeParams.mSoundSeqId = mCaptureOwner.mCaptureSeqId;
-    wipeParams.mPosX = mCaptureOwner.mPosition.x;
-    wipeParams.mPosY = mCaptureOwner.mPosition.y;
-    wipeParams.mPosZ = mCaptureOwner.mPosition.z;
+    wipeParams.mPos = mCaptureOwner.mPosition;
     if (mCaptureOwner.mEncountSpeciesNo != 0) {
         wipeParams.mSpeciesNo = mCaptureOwner.mEncountSpeciesNo;
     } else {
@@ -8093,9 +8091,9 @@ Map *FieldPlayer::CreateCaptureMap() {
         mapParams.mSpawnCount = 1;
         mapParams.mSpawns[0].mSpecies = gGameData->mTuningValues.mDefaultSpecies;
         mapParams.mSpawns[0].mPokemonFlags = 0;
-        mapParams.mSpawns[0].mPosX = 0;
-        mapParams.mSpawns[0].mPosY = 0;
-        mapParams.mSpawns[0].mPosZ = 0;
+        mapParams.mSpawns[0].mPos.x = 0;
+        mapParams.mSpawns[0].mPos.y = 0;
+        mapParams.mSpawns[0].mPos.z = 0;
         mapParams.mSpawns[0].mHeading = RADIANS_HALF_TURN;
         mapParams.mSpawns[0].mScore = 0;
         mapParams.mSpawns[0].mStaysCounted = 0;
@@ -8127,9 +8125,7 @@ Map *FieldPlayer::CreateCaptureMap() {
                 }
                 unplacedCount++;
             }
-            mapParams.mSpawns[i].mPosX = offset.x;
-            mapParams.mSpawns[i].mPosY = offset.y;
-            mapParams.mSpawns[i].mPosZ = offset.z;
+            mapParams.mSpawns[i].mPos = offset;
             mapParams.mSpawns[i].mHeading = mCaptureOwner.mPokemon.mEntries[i].mHeading;
             mapParams.mSpawns[i].mScore = 0;
             mapParams.mSpawns[i].mStaysCounted = mCaptureOwner.mPokemon.mEntries[i].mNotRemovable;
@@ -10360,9 +10356,7 @@ void FieldPlayer::CreateTrial() {
         }
         {
             Vec3 *pos = mMap->GetLookAt();
-            wipeParams.mPosX = pos->x;
-            wipeParams.mPosY = pos->y;
-            wipeParams.mPosZ = pos->z;
+            wipeParams.mPos = *pos;
         }
         wipeParams.mSpeciesNo = 0;
         {

@@ -249,7 +249,7 @@ EffectHandleResult Pokemon::SpawnSizedEffectPart(int part) {
     Vec3 offset;
     Vec3 position;
     Vec3 *source;
-    SetVec(&offset, 0, mBodyOffsetY, 1);
+    SetVec(&offset, 0, mBodyOffset.y, 1);
     source = GetPosition();
     position.x = source->x;
     position.y = source->y;

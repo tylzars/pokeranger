@@ -51,7 +51,7 @@ extern "C" void DrawShadowQuad(Shadow *shadow) {
     WriteTranslation(shadow->mPosition.x + shadow->mOffsetX, shadow->mPosition.y - shadow->mOffsetY,
                            shadow->mPosition.z);
     reg_G3_MTX_MODE = 1;
-    WriteScale(shadow->mScaleX, shadow->mScaleY, shadow->mScaleZ);
+    WriteScale(shadow->mScale.x, shadow->mScale.y, shadow->mScale.z);
     reg_G3_BEGIN_VTXS = 1;
     WriteTexCoord(texRight, texBottom);
     reg_G3_VTX_10 = 0;

@@ -13,9 +13,7 @@ struct Shadow {
 
     /* 00 */ s32 mSize;
     /* 04 */ Vec3 mPosition;
-    /* 10 */ s32 mScaleX;
-    /* 14 */ s32 mScaleY;
-    /* 18 */ s32 mScaleZ;
+    /* 10 */ Vec3 mScale;
     /* 1c */ u8 pad_1c[0x4];
     /* 20 */ u16 mTextureAddress;
     /* 22 */ u16 mPaletteAddress;

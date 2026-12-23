@@ -39,9 +39,7 @@ Vec3 ComputeCharacterNextPos(Player *character) {
             camera = gModeMgr->GetCamera(character->mPartyIndex);
             if (character->mCameraLookAtSet == 0) {
                 Vec3Result firstViewPos = GetCameraLookAtInMap(camera, character->mAccessMap);
-                character->mCameraLookAtX = firstViewPos.x;
-                character->mCameraLookAtY = firstViewPos.y;
-                character->mCameraLookAtZ = firstViewPos.z;
+                character->mCameraLookAt = firstViewPos;
             }
             Vec3Result viewPos = GetCameraLookAtInMap(camera, character->mAccessMap);
             velocity.z = 0;
@@ -54,9 +52,9 @@ Vec3 ComputeCharacterNextPos(Player *character) {
             Vec3Result cameraTargetResult = GetCameraLookAt(camera);
             cameraTarget = cameraTargetResult;
             CopyVec(&position, &cameraTarget);
-            character->mCameraLookAtX = pointX;
-            character->mCameraLookAtY = pointY;
-            character->mCameraLookAtZ = pointZ;
+            character->mCameraLookAt.x = pointX;
+            character->mCameraLookAt.y = pointY;
+            character->mCameraLookAt.z = pointZ;
             character->mCameraLookAtSet = 1;
         }
     }

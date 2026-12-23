@@ -58,10 +58,10 @@ void SetShadowSize(Shadow *shadow, s32 size) {
     shadow->mPaletteAddress = GetVramPaletteOffset(&gShadowMgr->mTextures[sizeClass]);
     sizeClass = (EnumInt) shadow->mSizeClass;
     s32 x = gShadowMgr->mSizeClasses[sizeClass].mOffsetX << 5;
-    shadow->mOffsetX = MUL_FIXED12_ROUNDED(x, shadow->mScaleX);
+    shadow->mOffsetX = MUL_FIXED12_ROUNDED(x, shadow->mScale.x);
     sizeClass = (EnumInt) shadow->mSizeClass;
     s32 y = gShadowMgr->mSizeClasses[sizeClass].mOffsetY << 5;
-    shadow->mOffsetY = MUL_FIXED12_ROUNDED(y, shadow->mScaleY);
+    shadow->mOffsetY = MUL_FIXED12_ROUNDED(y, shadow->mScale.y);
     sizeClass = (EnumInt) shadow->mSizeClass;
     shadow->mSizeShiftS = gShadowMgr->mSizeClasses[sizeClass].mSizeShiftS;
     sizeClass = (EnumInt) shadow->mSizeClass;
@@ -75,8 +75,8 @@ void SetShadowSize(Shadow *shadow, s32 size) {
 
 void SetShadowScale(Shadow *shadow, s32 size) {
     shadow->mSize = size;
-    shadow->mScaleZ = DivideFixed(shadow->mSize, gShadowSizeDivisors[shadow->mSizeClass]) << 4;
-    shadow->mScaleY = shadow->mScaleZ;
-    shadow->mScaleX = shadow->mScaleY;
+    shadow->mScale.z = DivideFixed(shadow->mSize, gShadowSizeDivisors[shadow->mSizeClass]) << 4;
+    shadow->mScale.y = shadow->mScale.z;
+    shadow->mScale.x = shadow->mScale.y;
 }
 #pragma thumb on

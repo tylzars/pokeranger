@@ -341,9 +341,7 @@ void MapSpecial::SaveState(StoredMapSpecial *saved) {
     saved->mDisabled = mDisabled;
     saved->mSunlightPaused = mSunlightPaused;
     saved->mUnk_08 = mUnk_10;
-    saved->mBaseFlowX = mBaseFlow.x;
-    saved->mBaseFlowY = mBaseFlow.y;
-    saved->mBaseFlowZ = mBaseFlow.z;
+    saved->mBaseFlow = mBaseFlow;
     saved->mBaseFlowSpeed = mBaseFlowSpeed;
     saved->mBaseFlowMode = mBaseFlowMode;
     for (i = 0; i < 4; i++) {
@@ -362,9 +360,7 @@ void MapSpecial::RestoreState(StoredMapSpecial *saved) {
     mSunlightPaused = saved->mSunlightPaused;
     mUnk_10 = saved->mUnk_08;
     mUnk_0c = mUnk_10;
-    mBaseFlow.x = saved->mBaseFlowX;
-    mBaseFlow.y = saved->mBaseFlowY;
-    mBaseFlow.z = saved->mBaseFlowZ;
+    mBaseFlow = saved->mBaseFlow;
     mBaseFlowSpeed = saved->mBaseFlowSpeed;
     mBaseFlowMode = saved->mBaseFlowMode;
     for (i = 0; i < 4; i++) {

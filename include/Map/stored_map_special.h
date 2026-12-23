@@ -22,9 +22,7 @@ struct StoredMapSpecial {
     /* 03 */ u8 pad_03[0x1];
     /* 04 */ s32 mScriptFgmId;
     /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mBaseFlowX;
-    /* 10 */ s32 mBaseFlowY;
-    /* 14 */ s32 mBaseFlowZ;
+    /* 0c */ Vec3 mBaseFlow;
     /* 18 */ s32 mBaseFlowSpeed;
     /* 1c */ s32 mBaseFlowMode;
     /* 20 */ FlowKind mFlowKinds[4];

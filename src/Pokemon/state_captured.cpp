@@ -36,8 +36,8 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
             mRingScale = 0x1000;
             mCaptureSucceeded = 0;
             mAngle = 0;
-            pivotY = mBodyOffsetZ;
-            i = mBodyOffsetX;
+            pivotY = mBodyOffset.z;
+            i = mBodyOffset.x;
             mPivotX = i;
             mPivotY = pivotY;
             mStateValue = 2;

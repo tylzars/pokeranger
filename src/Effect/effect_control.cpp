@@ -271,7 +271,7 @@ void UpdateEffectHitArea(EffectControl *effect) {
             area->mPos.x = pos.x;
             area->mPos.y = pos.y;
             area->mPos.z = pos.z;
-            holeExtent = effect->mSizeX >> 4;
+            holeExtent = effect->mSize.x >> 4;
             extent = holeExtent;
             if (effect->mHitExtentScale != 0x1000) {
                 extent = MUL_FIXED12_ROUNDED(extent, effect->mHitExtentScale);
@@ -464,7 +464,7 @@ void AdvanceEffectMotion(EffectControl *effect) {
     AdvanceEffectSteering(effect);
     if (effect->mUseShadow != 0 && gShadowMgr != NULL) {
         Vec3 pos = *effect->GetPosition();
-        size = effect->mSizeX >> 4;
+        size = effect->mSize.x >> 4;
         if (effect->mEffectScaleX != 0x1000) {
             size = MUL_FIXED12_ROUNDED(size, effect->mEffectScaleX);
         }
@@ -520,19 +520,19 @@ void RefreshEffectScale(EffectControl *effect) {
     s32 sizeY;
     s32 sizeZ;
     if (effect->mEffectScaleX == 0x1000) {
-        sizeX = effect->mSizeX;
+        sizeX = effect->mSize.x;
     } else {
-        sizeX = MUL_FIXED12_ROUNDED(effect->mSizeX, effect->mEffectScaleX);
+        sizeX = MUL_FIXED12_ROUNDED(effect->mSize.x, effect->mEffectScaleX);
     }
     if (effect->mEffectScaleY == 0x1000) {
-        sizeY = effect->mSizeY;
+        sizeY = effect->mSize.y;
     } else {
-        sizeY = MUL_FIXED12_ROUNDED(effect->mSizeY, effect->mEffectScaleY);
+        sizeY = MUL_FIXED12_ROUNDED(effect->mSize.y, effect->mEffectScaleY);
     }
     if (effect->mEffectScaleZ == 0x1000) {
-        sizeZ = effect->mSizeZ;
+        sizeZ = effect->mSize.z;
     } else {
-        sizeZ = MUL_FIXED12_ROUNDED(effect->mSizeZ, effect->mEffectScaleZ);
+        sizeZ = MUL_FIXED12_ROUNDED(effect->mSize.z, effect->mEffectScaleZ);
     }
     effect->mScale.x = sizeX;
     effect->mScale.y = sizeY;
@@ -599,32 +599,32 @@ void AdvanceEffectResize(EffectControl *effect) {
             break;
         case EFFECT_RESIZE_BOTH:
             if (effect->mResizeTimer != 0) {
-                effect->mSizeX = effect->mSizeX - FX_DivS32(effect->mSizeX - effect->mEndSize, effect->mResizeTimer);
-                effect->mSizeY = effect->mSizeX;
+                effect->mSize.x = effect->mSize.x - FX_DivS32(effect->mSize.x - effect->mEndSize, effect->mResizeTimer);
+                effect->mSize.y = effect->mSize.x;
                 effect->mResizeTimer--;
                 if (effect->mResizeTimer == 0) {
-                    effect->mSizeX = effect->mEndSize;
-                    effect->mSizeY = effect->mEndSize;
+                    effect->mSize.x = effect->mEndSize;
+                    effect->mSize.y = effect->mEndSize;
                 }
                 RefreshEffectScale(effect);
             }
             break;
         case EFFECT_RESIZE_Y:
             if (effect->mResizeTimer != 0) {
-                effect->mSizeY = effect->mSizeY - FX_DivS32(effect->mSizeY - effect->mEndSize, effect->mResizeTimer);
+                effect->mSize.y = effect->mSize.y - FX_DivS32(effect->mSize.y - effect->mEndSize, effect->mResizeTimer);
                 effect->mResizeTimer--;
                 if (effect->mResizeTimer == 0) {
-                    effect->mSizeY = effect->mEndSize;
+                    effect->mSize.y = effect->mEndSize;
                 }
                 RefreshEffectScale(effect);
             }
             break;
         case EFFECT_RESIZE_X:
             if (effect->mResizeTimer != 0) {
-                effect->mSizeX = effect->mSizeX - FX_DivS32(effect->mSizeX - effect->mEndSize, effect->mResizeTimer);
+                effect->mSize.x = effect->mSize.x - FX_DivS32(effect->mSize.x - effect->mEndSize, effect->mResizeTimer);
                 effect->mResizeTimer--;
                 if (effect->mResizeTimer == 0) {
-                    effect->mSizeX = effect->mEndSize;
+                    effect->mSize.x = effect->mEndSize;
                 }
                 RefreshEffectScale(effect);
             }

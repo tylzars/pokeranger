@@ -539,8 +539,8 @@ Player::Player(PlayerMemberRecord *spawn, Map *map)
         self->mPushGravity = 0;
         self->mVerticalVelocity = 0;
         self->ClearVelocity();
-        self->mPushVelocityX = self->mPushVelocityY = self->mPushVelocityZ = 0;
-        self->mDrawOffsetX = self->mDrawOffsetY = self->mDrawOffsetZ = 0;
+        self->mPushVelocity.x = self->mPushVelocity.y = self->mPushVelocity.z = 0;
+        self->mDrawOffset.x = self->mDrawOffset.y = self->mDrawOffset.z = 0;
         SetCharacterHeading(self, spawn->mHeading);
         Vec3 position = spawn->mPosition.mVec;
         self->SetPosition(&position);
@@ -552,9 +552,7 @@ Player::Player(PlayerMemberRecord *spawn, Map *map)
         self->mTurnPerFrame = self->mBaseTurnPerFrame;
         Vec3 bodyOffset;
         SetVec(&bodyOffset, 0, 0, -(self->mCharacterData->mBodyOffsetZ << 9));
-        self->mBodyOffsetX = bodyOffset.x;
-        self->mBodyOffsetY = bodyOffset.y;
-        self->mBodyOffsetZ = bodyOffset.z;
+        self->mBodyOffset = bodyOffset;
         self->SetupBodyRadius();
         if (self->mKind == PLAYER_CHARACTER_PLAYER) {
             self->mKindBits = COLLISION_KIND_PLAYER;
@@ -1616,9 +1614,7 @@ Vec3 Player::GetEffectOffset() {
     Vec3 offset;
     Vec3 drawOffset;
     SetVec(&offset, mCharacterData->mEffectOffsetX << 9, mCharacterData->mEffectOffsetY << 9, 0);
-    drawOffset.x = mDrawOffsetX;
-    drawOffset.y = mDrawOffsetY;
-    drawOffset.z = mDrawOffsetZ;
+    drawOffset = mDrawOffset;
     AddToVec(&offset, drawOffset);
     return offset;
 }
@@ -1824,7 +1820,7 @@ void Player::CreatePoseKoBillboard() {
 void Player::ResetStateFields() {
     mTerrainEnabled = 0;
     mInvincibleTimerPaused = 0;
-    mDrawOffsetX = mDrawOffsetY = mDrawOffsetZ = 0;
+    mDrawOffset.x = mDrawOffset.y = mDrawOffset.z = 0;
     mColorBlend = 0;
     mAlpha = 30;
     mCharacterSpeed = mWalkSpeedMax;
@@ -2036,7 +2032,7 @@ void Player::EnterDamageStateStill() {
     ResetStateFields();
     mHitAreaEnabled = 0;
     mInvincibleTimerPaused = 1;
-    mPushVelocityX = mPushVelocityY = mPushVelocityZ = 0;
+    mPushVelocity.x = mPushVelocity.y = mPushVelocity.z = 0;
     mPushGravity = 0;
 }
 
@@ -2046,9 +2042,7 @@ void Player::EnterDamageState(Vec3 *push, s32 gravity) {
     SetMotion(5);
     ResetStateFields();
     mHitAreaEnabled = 0;
-    mPushVelocityX = push->x;
-    mPushVelocityY = push->y;
-    mPushVelocityZ = push->z;
+    mPushVelocity = *push;
     mPushGravity = gravity;
     if (VEC_Mag(push) > 0) {
         SetCharacterHeading(this, FX_Atan2(push->x, push->z));
@@ -2064,7 +2058,7 @@ void Player::EnterRideDamageStateStill() {
     ResetStateFields();
     mHitAreaEnabled = 0;
     mInvincibleTimerPaused = 1;
-    mPushVelocityX = mPushVelocityY = mPushVelocityZ = 0;
+    mPushVelocity.x = mPushVelocity.y = mPushVelocity.z = 0;
     mPushGravity = 0;
 }
 
@@ -2074,9 +2068,7 @@ void Player::EnterRideDamageState(Vec3 *push, s32 gravity) {
     SetMotion(16);
     ResetStateFields();
     mHitAreaEnabled = 0;
-    mPushVelocityX = push->x;
-    mPushVelocityY = push->y;
-    mPushVelocityZ = push->z;
+    mPushVelocity = *push;
     mPushGravity = gravity;
     if (VEC_Mag(push) > 0) {
         SetCharacterHeading(this, FX_Atan2(push->x, push->z));
@@ -2099,9 +2091,7 @@ void Player::EnterState48(Vec3 *push) {
     SetMotion(7);
     ResetStateFields();
     mHitAreaEnabled = 0;
-    mPushVelocityX = push->x;
-    mPushVelocityY = push->y;
-    mPushVelocityZ = push->z;
+    mPushVelocity = *push;
     mPushGravity = (mPlayerParams->mKnockbackGravity << 9) / 3600;
     if (VEC_Mag(push) > 0) {
         SetCharacterHeading(this, FX_Atan2(push->x, push->z));
@@ -2123,9 +2113,7 @@ void Player::EnterState49(Vec3 *push) {
     SetMotion(5);
     ResetStateFields();
     mHitAreaEnabled = 0;
-    mPushVelocityX = push->x;
-    mPushVelocityY = push->y;
-    mPushVelocityZ = push->z;
+    mPushVelocity = *push;
     mPushGravity = (mPlayerParams->mKnockbackGravity << 9) / 3600;
     if (VEC_Mag(push) > 0) {
         SetCharacterHeading(this, FX_Atan2(push->x, push->z));
@@ -2148,9 +2136,7 @@ void Player::EnterPushBackState(Vec3 *push) {
     SetMotion(6);
     ResetStateFields();
     mHitAreaEnabled = 0;
-    mPushVelocityX = push->x;
-    mPushVelocityY = push->y;
-    mPushVelocityZ = push->z;
+    mPushVelocity = *push;
     mPushGravity = (mPlayerParams->mKnockbackGravity << 9) / 3600;
     if (VEC_Mag(push) > 0) {
         SetCharacterHeading(this, FX_Atan2(push->x, push->z));
@@ -2385,9 +2371,7 @@ void EnterExitWalkState(Player *self, Vec3 *goal, s32 riseHeight, s32 startDelay
     SetCharacterTurnEnabled(self, FALSE);
     self->mTerrainEnabled = TRUE;
     self->mRiseOffset = 0;
-    self->mTargetX = goal->x;
-    self->mTargetY = goal->y;
-    self->mTargetZ = goal->z;
+    self->mTarget = *goal;
     self->mRiseHeight = riseHeight;
     if (startDelay == 0) {
         startDelay = 1;
@@ -2734,9 +2718,7 @@ s32 Player::TryEnterState(s32 state) {
 
 inline void SubtractStoredLookAt(Vec3 *vector, Player *character) {
     Vec3 lookAt;
-    lookAt.x = character->mCameraLookAtX;
-    lookAt.y = character->mCameraLookAtY;
-    lookAt.z = character->mCameraLookAtZ;
+    lookAt = character->mCameraLookAt;
     SubtractFromVec(vector, lookAt);
 }
 
@@ -3731,11 +3713,11 @@ void Player::UpdateCurrentState() {
         case 49:
         case PLAYER_STATE_PUSH_BACK:
             mTerrainEnabled = FALSE;
-            mPushVelocityY = mPushVelocityY - mPushGravity;
-            mVerticalVelocity = mPushVelocityY;
-            mVelocity.x = mPushVelocityX;
+            mPushVelocity.y = mPushVelocity.y - mPushGravity;
+            mVerticalVelocity = mPushVelocity.y;
+            mVelocity.x = mPushVelocity.x;
             mVelocity.y = 0;
-            mVelocity.z = mPushVelocityZ;
+            mVelocity.z = mPushVelocity.z;
             // Keep only the collision bits that end the flight.
             value = mCollisionBits &
                     (MAP_ATTRS_BLOCKED | MAP_ATTR_LADDER | MAP_ATTR_JUMP_DOWN | MAP_ATTR_FALL | MAP_ATTR_RECALL_LADDER);
@@ -3947,9 +3929,7 @@ void Player::UpdateCurrentState() {
                     break;
                 }
                 Vec3 toGoal;
-                toGoal.x = mCameraLookAtX;
-                toGoal.y = mCameraLookAtY;
-                toGoal.z = mCameraLookAtZ;
+                toGoal = mCameraLookAt;
                 SubtractPlayerVecValue(&toGoal, *GetPosition());
                 toGoal.x = toGoal.x / value;
                 toGoal.y = toGoal.y / value;
@@ -4026,7 +4006,7 @@ void Player::UpdateCurrentState() {
                 if (mRiseOffset < 0) {
                     mRiseOffset = 0;
                 }
-                mDrawOffsetZ = -mRiseOffset;
+                mDrawOffset.z = -mRiseOffset;
             }
             if (mRiseOffset == 0) {
                 SetCharacterTurnEnabled(this, TRUE);
@@ -4079,7 +4059,7 @@ void Player::UpdateCurrentState() {
                     mRiseOffset = 0;
                 }
             }
-            mDrawOffsetZ = -mRiseOffset;
+            mDrawOffset.z = -mRiseOffset;
             if (mRiseOffset == 0) {
                 SetCharacterTurnEnabled(this, TRUE);
                 EnterRunDecelState();
@@ -4151,14 +4131,14 @@ void Player::UpdateCurrentState() {
             if (mStateFrames == mHideOrStartDelay + 56) {
                 SetHiddenByState(TRUE);
             }
-            mDrawOffsetZ = -mRiseOffset;
-            value = mTargetX - GetPosition()->x;
+            mDrawOffset.z = -mRiseOffset;
+            value = mTarget.x - GetPosition()->x;
             if (value > mRiseOffset) {
-                mDrawOffsetX = mRiseOffset;
+                mDrawOffset.x = mRiseOffset;
             } else if (value < -mRiseOffset) {
-                mDrawOffsetX = -mRiseOffset;
+                mDrawOffset.x = -mRiseOffset;
             } else {
-                mDrawOffsetX = value;
+                mDrawOffset.x = value;
             }
             break;
         // Coming back down after a delay, with another short wait before control returns.
@@ -4178,7 +4158,7 @@ void Player::UpdateCurrentState() {
                 if (mRiseOffset < 0) {
                     mRiseOffset = 0;
                 }
-                mDrawOffsetZ = -mRiseOffset;
+                mDrawOffset.z = -mRiseOffset;
             }
             if (mRiseOffset == 0) {
                 SetMotion(PLAYER_MOTION_STAND);
@@ -4189,7 +4169,7 @@ void Player::UpdateCurrentState() {
                     EnterRunDecelState();
                 }
             }
-            mDrawOffsetZ = -mRiseOffset;
+            mDrawOffset.z = -mRiseOffset;
             break;
         // Sliding: the heading is kept pointing down the screen and the slide picks up speed up to a limit.
         case PLAYER_STATE_AUTO_RUN: {

@@ -15,8 +15,8 @@ void Pokemon::UpdateShrinkRingState(Vec3 *velocity) {
             mShrinkRingVisible = 1;
             mRingScale = 0x1000;
             mAngle = 0;
-            s32 pivotY = mBodyOffsetZ;
-            mPivotX = mBodyOffsetX;
+            s32 pivotY = mBodyOffset.z;
+            mPivotX = mBodyOffset.x;
             mPivotY = pivotY;
             mStateValue = 2;
             mStateExtraValue = 0;

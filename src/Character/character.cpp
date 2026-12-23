@@ -91,9 +91,9 @@ Character::Character(Map *map) : CollCommon(0, this), MapAccess(map), MapColl(0x
     mPos.x = mPos.y = mPos.z = 0;
     mPrevPos.x = mPrevPos.y = mPrevPos.z = 0;
     mCollisionPos.x = mCollisionPos.y = mCollisionPos.z = 0;
-    mBodyOffsetX = mBodyOffsetY = mBodyOffsetZ = 0;
+    mBodyOffset.x = mBodyOffset.y = mBodyOffset.z = 0;
     mCharacterVelocity.x = mCharacterVelocity.y = mCharacterVelocity.z = 0;
-    mAddedVelocityX = mAddedVelocityY = mAddedVelocityZ = 0;
+    mAddedVelocity.x = mAddedVelocity.y = mAddedVelocity.z = 0;
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
@@ -676,21 +676,21 @@ void Character::UpdateVelocity() {
 }
 
 void Character::UpdateCollisionPosition() {
-    mCollisionPos.x = mPos.x + mBodyOffsetX;
-    mCollisionPos.y = mPos.y + mBodyOffsetY;
-    mCollisionPos.z = mPos.z + mBodyOffsetZ;
+    mCollisionPos.x = mPos.x + mBodyOffset.x;
+    mCollisionPos.y = mPos.y + mBodyOffset.y;
+    mCollisionPos.z = mPos.z + mBodyOffset.z;
 }
 
 void Character::UpdateMovement() {
     mPrevPos.x = mPos.x;
     mPrevPos.y = mPos.y;
     mPrevPos.z = mPos.z;
-    mCharacterVelocity.x += mAddedVelocityX;
-    mCharacterVelocity.y += mAddedVelocityY;
-    mCharacterVelocity.z += mAddedVelocityZ;
-    mAddedVelocityZ = 0;
-    mAddedVelocityY = mAddedVelocityZ;
-    mAddedVelocityX = mAddedVelocityY;
+    mCharacterVelocity.x += mAddedVelocity.x;
+    mCharacterVelocity.y += mAddedVelocity.y;
+    mCharacterVelocity.z += mAddedVelocity.z;
+    mAddedVelocity.z = 0;
+    mAddedVelocity.y = mAddedVelocity.z;
+    mAddedVelocity.x = mAddedVelocity.y;
     mPos.x += mCharacterVelocity.x;
     mPos.y += mCharacterVelocity.y;
     mPos.z += mCharacterVelocity.z;

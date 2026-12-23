@@ -37,9 +37,7 @@ public:
     /* 00 */ BillboardRef mBillboards[3];
     /* 0c */ ObjDescEntry *mDesc;
     /* 10 */ Vec3 mPos;
-    /* 1c */ s32 mVelocityX;
-    /* 20 */ s32 mVelocityY;
-    /* 24 */ s32 mVelocityZ;
+    /* 1c */ Vec3 mVelocity;
     /* 28 */ u16 mShownFrames;
     /* 2a */ u8 mBounceCount;
     /* 2b */ u8 mValue;

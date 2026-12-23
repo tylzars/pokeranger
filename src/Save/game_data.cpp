@@ -2238,7 +2238,7 @@ s32 GetTrailLength(Party *party) {
 
 void ResetTrail(Party *party) {
     s32 i = 0;
-    party->mPrevPixelX = party->mPrevPixelY = party->mPrevPixelZ = 0;
+    party->mPrevPixel.x = party->mPrevPixel.y = party->mPrevPixel.z = 0;
     party->mUpdateFrames = 0;
     party->mStillFrames = 0;
     party->mTrailHeadIndex = -1;
@@ -2830,10 +2830,10 @@ void UpdateParty(Party *party) {
         cellX = x >> 9;
         cellY = y >> 9;
         cellZ = z >> 9;
-        if (cellX != party->mPrevPixelX || cellY != party->mPrevPixelY || cellZ != party->mPrevPixelZ) {
-            party->mPrevPixelX = cellX;
-            party->mPrevPixelY = cellY;
-            party->mPrevPixelZ = cellZ;
+        if (cellX != party->mPrevPixel.x || cellY != party->mPrevPixel.y || cellZ != party->mPrevPixel.z) {
+            party->mPrevPixel.x = cellX;
+            party->mPrevPixel.y = cellY;
+            party->mPrevPixel.z = cellZ;
             party->mStillFrames = 0;
         } else {
             party->mStillFrames++;
@@ -3307,9 +3307,7 @@ void GameData::SetupForMission(s32 missionId) {
     save->mParty.mMembers[0].mStatusValues.mValues[4] = blank.mStatusValues[4];
     save->mParty.mMembers[0].mStatusValues.mValues[5] = blank.mStatusValues[5];
     save->mParty.mMembers[0].mPlayerIndex = 0;
-    save->mParty.mMembers[0].mPlayerPosition.mVec.x = blank.mPositionX;
-    save->mParty.mMembers[0].mPlayerPosition.mVec.y = blank.mPositionY;
-    save->mParty.mMembers[0].mPlayerPosition.mVec.z = blank.mPositionZ;
+    save->mParty.mMembers[0].mPlayerPosition.mVec = blank.mPosition;
     save->mParty.mMembers[0].mPlayerHeading = 0;
     save->mParty.mMembers[0].mPlayerId = save->mPlayerKind == 0 ? 1 : 2;
     save->mParty.mMemberCount++;
@@ -3331,9 +3329,7 @@ void GameData::SetupForMission(s32 missionId) {
     }
     save->mParty.mMembers[1].mKind = POKEMON_KIND_FOLLOWER;
     save->mParty.mMembers[1].mPokemonFlags = 0;
-    save->mParty.mMembers[1].mPokemonPosition.mVec.x = blank.mPositionX;
-    save->mParty.mMembers[1].mPokemonPosition.mVec.y = blank.mPositionY;
-    save->mParty.mMembers[1].mPokemonPosition.mVec.z = blank.mPositionZ;
+    save->mParty.mMembers[1].mPokemonPosition.mVec = blank.mPosition;
     save->mParty.mMembers[1].mPokemonHeading = 0;
     save->mParty.mMembers[1].mUnk_20 = 0;
     save->mParty.mMembers[1].mUnk_24 = 0;

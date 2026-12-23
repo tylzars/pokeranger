@@ -405,13 +405,9 @@ public:
     /* 384 */ Vec3 mPos;
     /* 390 */ Vec3 mPrevPos;
     /* 39c */ Vec3 mCollisionPos;
-    /* 3a8 */ s32 mBodyOffsetX;
-    /* 3ac */ s32 mBodyOffsetY;
-    /* 3b0 */ s32 mBodyOffsetZ;
+    /* 3a8 */ Vec3 mBodyOffset;
     /* 3b4 */ Vec3 mCharacterVelocity;
-    /* 3c0 */ s32 mAddedVelocityX;
-    /* 3c4 */ s32 mAddedVelocityY;
-    /* 3c8 */ s32 mAddedVelocityZ;
+    /* 3c0 */ Vec3 mAddedVelocity;
     /* 3cc */ s32 mCharacterHeading;
     /* 3d0 */ s32 mCharacterSpeed;
     /* 3d4 */ s32 mVelocityMax;
