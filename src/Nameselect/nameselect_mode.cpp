@@ -392,7 +392,7 @@ BOOL UpdateNameselectSetString(NameselectSetString *keys, u16 *text) {
             keyCode = *keyChar;
             keys->mKeyCursor->Place(8, x * 13 + 14, 105 - (y + 1) * 15, 0x400, 15);
             // Two special keys turn the previous character into a variant form instead of adding one.
-            if ((u16) (keyCode + 0xfebc) <= 1) {
+            if (keyCode == 0x144 || keyCode == 0x145) {
                 textPos = keys->mPos;
                 if (textPos != 0) {
                     if (textPos != keys->mMaxLength - 1 || text[textPos] == 0) {
@@ -492,7 +492,7 @@ void NameselectSetString::NameselectCursor::Place(s8 animId, s32 x, s32 y, s32 z
 }
 
 void ModeNameselectVBlank() {
-    *(u32 *) ((u8 *) &data_027c0000 + 0x3ff8) |= 1;
+    ((u32 *) data_027c0000 + 0xc00)[0x3fe] |= 1;
 }
 
 // Sets up video memory, the background layers and the VBlank handler for name selection.

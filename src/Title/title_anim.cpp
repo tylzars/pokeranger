@@ -52,8 +52,8 @@ static TitleIntro *gTitleIntro;
 
 inline TitleIntro::TitleIntro() : mNextTexOffset(0), mNextPlttOffset(0) {
     gTitleIntro = this;
-    mPokemonD.Load(1, "/title/pokemonD_t.dat", 0x80, 0x80, "/title/pokemonD_p.dat", 0x40);
-    mStarC.Load(1, "/title/starC_t.dat", 0x20, 0x20, "/title/starC_p.dat", 0x40);
+    mPokemonD.Load(TITLE_TEX_FORMAT_1, "/title/pokemonD_t.dat", 0x80, 0x80, "/title/pokemonD_p.dat", 0x40);
+    mStarC.Load(TITLE_TEX_FORMAT_1, "/title/starC_t.dat", 0x20, 0x20, "/title/starC_p.dat", 0x40);
 }
 
 inline TitleIntro::~TitleIntro() {
@@ -61,50 +61,53 @@ inline TitleIntro::~TitleIntro() {
 }
 
 inline Back::Back() {
-    mRangerLogo.Load(1, "/title/ranger_logo_final_t.dat", 0xc4, 0x66, "/title/ranger_logo_final_p.dat", 0x200);
-    mRangerLogoBack.Load(1, "/title/ranger_logo_final_back_t.dat", 0xb5, 0x73, "/title/ranger_logo_final_back_p.dat",
-                         0x200);
-    mTitleMainBack.Load(1, "/title/title_main_back_t.dat", 0x82, 0x5a, "/title/title_main_back_p.dat", 0x40);
-    mTitleMainStar.Load(6, "/title/title_main_star_t.dat", 0xfd, 0x32, "/title/title_main_star_p.dat", 0x40);
-    mShine.Upload(6, gShineTexels, 0x10, 8, gShinePalette, 0x10);
-    mCopyright.Load(3, "/title/copyright_t.dat", 0x100, 0x20, "/title/copyright_p.dat", 0x20);
+    mRangerLogo.Load(TITLE_TEX_FORMAT_1, "/title/ranger_logo_final_t.dat", 0xc4, 0x66, "/title/ranger_logo_final_p.dat",
+                     0x200);
+    mRangerLogoBack.Load(TITLE_TEX_FORMAT_1, "/title/ranger_logo_final_back_t.dat", 0xb5, 0x73,
+                         "/title/ranger_logo_final_back_p.dat", 0x200);
+    mTitleMainBack.Load(TITLE_TEX_FORMAT_1, "/title/title_main_back_t.dat", 0x82, 0x5a, "/title/title_main_back_p.dat",
+                        0x40);
+    mTitleMainStar.Load(TITLE_TEX_FORMAT_6, "/title/title_main_star_t.dat", 0xfd, 0x32, "/title/title_main_star_p.dat",
+                        0x40);
+    mShine.Upload(TITLE_TEX_FORMAT_6, gShineTexels, 0x10, 8, gShinePalette, 0x10);
+    mCopyright.Load(TITLE_TEX_FORMAT_3, "/title/copyright_t.dat", 0x100, 0x20, "/title/copyright_p.dat", 0x20);
 }
 
 inline Land::Land() {
-    mPokemonA.Load(4, "/title/pokemonA_t.dat", 0x100, 0xc0, "/title/pokemonA_p.dat", 0x200);
-    mCloudA.Load(1, "/title/cloudA_t.dat", 0x6c, 0x2f, "/title/cloudA_p.dat", 0x40);
-    mCloudB.Load(1, "/title/cloudB_t.dat", 0x6c, 0x2f, "/title/cloudB_p.dat", 0x40);
-    mCloudC.Load(1, "/title/cloudC_t.dat", 0x6c, 0x2f, "/title/cloudC_p.dat", 0x40);
-    mStarA.Load(1, "/title/starA_t.dat", 0x12, 0x17, "/title/starA_p.dat", 0x40);
-    mStarB.Load(1, "/title/starB_t.dat", 6, 7, "/title/starB_p.dat", 0x40);
-    mOnidrill1.Load(1, "/title/onidrill1_t.dat", 0x24, 0xb4, "/title/onidrill1_p.dat", 0x40);
+    mPokemonA.Load(TITLE_TEX_FORMAT_4, "/title/pokemonA_t.dat", 0x100, 0xc0, "/title/pokemonA_p.dat", 0x200);
+    mCloudA.Load(TITLE_TEX_FORMAT_1, "/title/cloudA_t.dat", 0x6c, 0x2f, "/title/cloudA_p.dat", 0x40);
+    mCloudB.Load(TITLE_TEX_FORMAT_1, "/title/cloudB_t.dat", 0x6c, 0x2f, "/title/cloudB_p.dat", 0x40);
+    mCloudC.Load(TITLE_TEX_FORMAT_1, "/title/cloudC_t.dat", 0x6c, 0x2f, "/title/cloudC_p.dat", 0x40);
+    mStarA.Load(TITLE_TEX_FORMAT_1, "/title/starA_t.dat", 0x12, 0x17, "/title/starA_p.dat", 0x40);
+    mStarB.Load(TITLE_TEX_FORMAT_1, "/title/starB_t.dat", 6, 7, "/title/starB_p.dat", 0x40);
+    mOnidrill1.Load(TITLE_TEX_FORMAT_1, "/title/onidrill1_t.dat", 0x24, 0xb4, "/title/onidrill1_p.dat", 0x40);
 }
 
 inline Sea::Sea() {
-    mPokemonB.Load(4, "/title/pokemonB_t.dat", 256, 192, "/title/pokemonB_p.dat", 512);
-    mLight.Load(6, "/title/light_t.dat", 128, 150, "/title/light_p.dat", 64);
-    mBubble.Load(1, "/title/bubble_t.dat", 32, 32, "/title/bubble_p.dat", 64);
-    mFish.Load(1, "/title/fish_t.dat", 32, 16, "/title/fish_p.dat", 64);
-    mLovecass.Load(1, "/title/lovecass_t.dat", 16, 16, "/title/lovecass_p.dat", 64);
-    mMantain.Load(1, "/title/mantain_t.dat", 32, 16, "/title/mantain_p.dat", 64);
+    mPokemonB.Load(TITLE_TEX_FORMAT_4, "/title/pokemonB_t.dat", 256, 192, "/title/pokemonB_p.dat", 512);
+    mLight.Load(TITLE_TEX_FORMAT_6, "/title/light_t.dat", 128, 150, "/title/light_p.dat", 64);
+    mBubble.Load(TITLE_TEX_FORMAT_1, "/title/bubble_t.dat", 32, 32, "/title/bubble_p.dat", 64);
+    mFish.Load(TITLE_TEX_FORMAT_1, "/title/fish_t.dat", 32, 16, "/title/fish_p.dat", 64);
+    mLovecass.Load(TITLE_TEX_FORMAT_1, "/title/lovecass_t.dat", 16, 16, "/title/lovecass_p.dat", 64);
+    mMantain.Load(TITLE_TEX_FORMAT_1, "/title/mantain_t.dat", 32, 16, "/title/mantain_p.dat", 64);
 }
 
 inline Forest::Forest() {
-    mPokemonC.Load(4, "/title/pokemonC_t.dat", 256, 192, "/title/pokemonC_p.dat", 512);
-    mSunLight.Load(6, "/title/sun_light_t.dat", 217, 160, "/title/sun_light_p.dat", 64);
-    mTreeA00.Load(3, "/title/treeA_00_t.dat", 100, 116, "/title/treeA_00_p.dat", 32);
-    mTreeA01.Load(3, "/title/treeA_01_t.dat", 108, 141, "/title/treeA_01_p.dat", 32);
-    mTreeB00.Load(3, "/title/treeB_00_t.dat", 256, 118, "/title/treeB_00_p.dat", 32);
-    mTreeC00.Load(3, "/title/treeC_00_t.dat", 57, 110, "/title/treeC_00_p.dat", 32);
-    mTreeC01.Load(3, "/title/treeC_01_t.dat", 72, 119, "/title/treeC_01_p.dat", 32);
-    mTreeD00.Load(3, "/title/treeD_00_t.dat", 155, 78, "/title/treeD_00_p.dat", 32);
-    mTreeE00.Load(3, "/title/treeE_00_t.dat", 55, 31, "/title/treeE_00_p.dat", 32);
-    mTreeE01.Load(3, "/title/treeE_01_t.dat", 45, 36, "/title/treeE_01_p.dat", 32);
-    mTreeE02.Load(3, "/title/treeE_02_t.dat", 80, 50, "/title/treeE_02_p.dat", 32);
-    mTreeE03.Load(3, "/title/treeE_03_t.dat", 74, 44, "/title/treeE_03_p.dat", 32);
-    mLeaf00.Load(3, "/title/leaf_00_t.dat", 25, 22, "/title/leaf_00_p.dat", 32);
-    mOnidrill2.Load(1, "/title/onidrill2_t.dat", 32, 32, "/title/onidrill2_p.dat", 64);
-    mManky.Load(1, "/title/manky_t.dat", 35, 189, "/title/manky_p.dat", 64);
+    mPokemonC.Load(TITLE_TEX_FORMAT_4, "/title/pokemonC_t.dat", 256, 192, "/title/pokemonC_p.dat", 512);
+    mSunLight.Load(TITLE_TEX_FORMAT_6, "/title/sun_light_t.dat", 217, 160, "/title/sun_light_p.dat", 64);
+    mTreeA00.Load(TITLE_TEX_FORMAT_3, "/title/treeA_00_t.dat", 100, 116, "/title/treeA_00_p.dat", 32);
+    mTreeA01.Load(TITLE_TEX_FORMAT_3, "/title/treeA_01_t.dat", 108, 141, "/title/treeA_01_p.dat", 32);
+    mTreeB00.Load(TITLE_TEX_FORMAT_3, "/title/treeB_00_t.dat", 256, 118, "/title/treeB_00_p.dat", 32);
+    mTreeC00.Load(TITLE_TEX_FORMAT_3, "/title/treeC_00_t.dat", 57, 110, "/title/treeC_00_p.dat", 32);
+    mTreeC01.Load(TITLE_TEX_FORMAT_3, "/title/treeC_01_t.dat", 72, 119, "/title/treeC_01_p.dat", 32);
+    mTreeD00.Load(TITLE_TEX_FORMAT_3, "/title/treeD_00_t.dat", 155, 78, "/title/treeD_00_p.dat", 32);
+    mTreeE00.Load(TITLE_TEX_FORMAT_3, "/title/treeE_00_t.dat", 55, 31, "/title/treeE_00_p.dat", 32);
+    mTreeE01.Load(TITLE_TEX_FORMAT_3, "/title/treeE_01_t.dat", 45, 36, "/title/treeE_01_p.dat", 32);
+    mTreeE02.Load(TITLE_TEX_FORMAT_3, "/title/treeE_02_t.dat", 80, 50, "/title/treeE_02_p.dat", 32);
+    mTreeE03.Load(TITLE_TEX_FORMAT_3, "/title/treeE_03_t.dat", 74, 44, "/title/treeE_03_p.dat", 32);
+    mLeaf00.Load(TITLE_TEX_FORMAT_3, "/title/leaf_00_t.dat", 25, 22, "/title/leaf_00_p.dat", 32);
+    mOnidrill2.Load(TITLE_TEX_FORMAT_1, "/title/onidrill2_t.dat", 32, 32, "/title/onidrill2_p.dat", 64);
+    mManky.Load(TITLE_TEX_FORMAT_1, "/title/manky_t.dat", 35, 189, "/title/manky_p.dat", 64);
 }
 
 #pragma thumb on
@@ -119,8 +122,8 @@ s16 TitleSin(s32 angle) {
 }
 
 // Copies texels and an optional palette in memory to the next free texture and palette VRAM.
-TitleBillboard *TitleBillboard::Upload(s32 format, const void *texels, s32 width, s32 height, const void *palette,
-                                       s32 paletteSize) {
+TitleBillboard *TitleBillboard::Upload(TitleTexFormat format, const void *texels, s32 width, s32 height,
+                                       const void *palette, s32 paletteSize) {
     u32 texSize;
     mFormat = format;
     mWidth = width;
@@ -144,8 +147,8 @@ TitleBillboard *TitleBillboard::Upload(s32 format, const void *texels, s32 width
 }
 
 // Reads a texture and an optional palette file into the next free texture and palette VRAM.
-TitleBillboard *TitleBillboard::Load(s32 format, const char *texPath, s32 width, s32 height, const char *plttPath,
-                                     s32 plttSize) {
+TitleBillboard *TitleBillboard::Load(TitleTexFormat format, const char *texPath, s32 width, s32 height,
+                                     const char *plttPath, s32 plttSize) {
     CompressibleFile texFile;
     CompressibleFile plttFile;
     void *texels;
@@ -243,7 +246,7 @@ static inline void SetTitleTexParam(TitleTexFormat format, s32 sizeS, s32 sizeT,
 }
 
 static inline void SetTitleSpriteTexture(TitleBillboard *sprite, u32 params) {
-    SetTitleTexParam((TitleTexFormat) sprite->mFormat, GetHighestBit(sprite->mWidth - 1) - 2,
+    SetTitleTexParam(sprite->mFormat, GetHighestBit(sprite->mWidth - 1) - 2,
                      GetHighestBit(sprite->mHeight - 1) - 2, sprite->mTexOffset, params);
     if (sprite->mPlttOffset != -1) {
         reg_G3_TEXPLTT_BASE = sprite->mPlttOffset >> (4 - (sprite->mFormat == 2));
@@ -627,7 +630,7 @@ void Sea::DrawScenery(u32 frame) {
 void Sea::DrawBubble(s32 x, s32 y, s32 phase, s32 size) {
     s32 perspective = InvertFixed(phase * 8 + FIXED12_UNIT);
     s32 scale = MUL_FIXED12_ROUNDED(perspective, size);
-    SetTitleTexParamWrap((TitleTexFormat) mBubble.mFormat, GetHighestBit(mBubble.mWidth - 1) - 2,
+    SetTitleTexParamWrap(mBubble.mFormat, GetHighestBit(mBubble.mWidth - 1) - 2,
                          GetHighestBit(mBubble.mHeight - 1) - 2, mBubble.mTexOffset, 0xf);
     if (mBubble.mPlttOffset != -1) {
         s32 shiftReduction = 0;
@@ -649,7 +652,7 @@ void Sea::DrawMantainOrLovecass(s32 kind, s32 x, s32 y, s32 depth, s32 scale, s3
     G3X_InitMtxStack();
     reg_G3_POLYGON_ATTR = 0x021f00c0;
     if (kind == 0) {
-        SetTitleTexParamWrap((TitleTexFormat) mMantain.mFormat, GetHighestBit(mMantain.mWidth - 1) - 2,
+        SetTitleTexParamWrap(mMantain.mFormat, GetHighestBit(mMantain.mWidth - 1) - 2,
                              GetHighestBit(mMantain.mHeight - 1) - 2, mMantain.mTexOffset, 0xc);
         if (mMantain.mPlttOffset != -1) {
             s32 shiftReduction = 0;
@@ -659,7 +662,7 @@ void Sea::DrawMantainOrLovecass(s32 kind, s32 x, s32 y, s32 depth, s32 scale, s3
             reg_G3_TEXPLTT_BASE = mMantain.mPlttOffset >> (4 - shiftReduction);
         }
     } else {
-        SetTitleTexParamWrap((TitleTexFormat) mLovecass.mFormat, GetHighestBit(mLovecass.mWidth - 1) - 2,
+        SetTitleTexParamWrap(mLovecass.mFormat, GetHighestBit(mLovecass.mWidth - 1) - 2,
                              GetHighestBit(mLovecass.mHeight - 1) - 2, mLovecass.mTexOffset, 0xc);
         if (mLovecass.mPlttOffset != -1) {
             s32 shiftReduction = 0;
@@ -730,7 +733,7 @@ static inline s32 GetForestSway(s32 angle, s32 swingAngle, s32 divisor) {
 
 // Draws a frame of the forest title scene: backdrop, flyer, trees, leaf, sunlight and Manky.
 void Forest::DrawScenery(u32 frame) {
-    SetForestTexParam((TitleTexFormat) mPokemonC.mFormat, GetHighestBit(mPokemonC.mWidth - 1) - 2,
+    SetForestTexParam(mPokemonC.mFormat, GetHighestBit(mPokemonC.mWidth - 1) - 2,
                       GetHighestBit(mPokemonC.mHeight - 1) - 2, mPokemonC.mTexOffset, 0x000f0000);
     if (mPokemonC.mPlttOffset != -1) {
         reg_G3_TEXPLTT_BASE = mPokemonC.mPlttOffset >> (4 - (mPokemonC.mFormat == 2));
@@ -754,7 +757,7 @@ void Forest::DrawScenery(u32 frame) {
     reg_G3_MTX_SCALE = FIXED12_UNIT;
     G3_RotZ(TitleSin(scaledFrame), TitleCos(scaledFrame));
 
-    SetTitleTexParamWrap((TitleTexFormat) mOnidrill2.mFormat, GetHighestBit(mOnidrill2.mWidth - 1) - 2,
+    SetTitleTexParamWrap(mOnidrill2.mFormat, GetHighestBit(mOnidrill2.mWidth - 1) - 2,
                          GetHighestBit(mOnidrill2.mHeight - 1) - 2, mOnidrill2.mTexOffset, 0xf);
     if (mOnidrill2.mPlttOffset != -1) {
         reg_G3_TEXPLTT_BASE = mOnidrill2.mPlttOffset >> (4 - (mOnidrill2.mFormat == 2));
@@ -765,7 +768,7 @@ void Forest::DrawScenery(u32 frame) {
     G3X_InitMtxStack();
     // Most trees sway, each with its own phase and speed.
     sway = GetForestSway(frame * 0x190, frame * 0x7d0, 0x3c);
-    SetTitleTexParamWrap((TitleTexFormat) mTreeA00.mFormat, GetHighestBit(mTreeA00.mWidth - 1) - 2,
+    SetTitleTexParamWrap(mTreeA00.mFormat, GetHighestBit(mTreeA00.mWidth - 1) - 2,
                          GetHighestBit(mTreeA00.mHeight - 1) - 2, mTreeA00.mTexOffset, 0xf);
     if (mTreeA00.mPlttOffset != -1) {
         reg_G3_TEXPLTT_BASE = mTreeA00.mPlttOffset >> (4 - (mTreeA00.mFormat == 2));
@@ -775,7 +778,7 @@ void Forest::DrawScenery(u32 frame) {
     reg_G3_END_VTXS = 0;
 
     sway = GetForestSway(frame * 0x190 + 100, frame * 0x9c4, 0x3c) / 2;
-    SetTitleTexParamWrap((TitleTexFormat) mTreeA01.mFormat, GetHighestBit(mTreeA01.mWidth - 1) - 2,
+    SetTitleTexParamWrap(mTreeA01.mFormat, GetHighestBit(mTreeA01.mWidth - 1) - 2,
                          GetHighestBit(mTreeA01.mHeight - 1) - 2, mTreeA01.mTexOffset, 0xf);
     if (mTreeA01.mPlttOffset != -1) {
         reg_G3_TEXPLTT_BASE = mTreeA01.mPlttOffset >> (4 - (mTreeA01.mFormat == 2));
@@ -785,7 +788,7 @@ void Forest::DrawScenery(u32 frame) {
     mTreeA01.Draw(0xca000, sway + 0x50000, -1);
     reg_G3_END_VTXS = 0;
 
-    SetTitleTexParamWrap((TitleTexFormat) mTreeB00.mFormat, GetHighestBit(mTreeB00.mWidth - 1) - 2,
+    SetTitleTexParamWrap(mTreeB00.mFormat, GetHighestBit(mTreeB00.mWidth - 1) - 2,
                          GetHighestBit(mTreeB00.mHeight - 1) - 2, mTreeB00.mTexOffset, 0xf);
     if (mTreeB00.mPlttOffset != -1) {
         reg_G3_TEXPLTT_BASE = mTreeB00.mPlttOffset >> (4 - (mTreeB00.mFormat == 2));
@@ -795,7 +798,7 @@ void Forest::DrawScenery(u32 frame) {
     reg_G3_END_VTXS = 0;
 
     sway = GetForestSway(frame * 100, frame * 0xfa0, 30) / 2;
-    SetTitleTexParamWrap((TitleTexFormat) mTreeC00.mFormat, GetHighestBit(mTreeC00.mWidth - 1) - 2,
+    SetTitleTexParamWrap(mTreeC00.mFormat, GetHighestBit(mTreeC00.mWidth - 1) - 2,
                          GetHighestBit(mTreeC00.mHeight - 1) - 2, mTreeC00.mTexOffset, 0xf);
     if (mTreeC00.mPlttOffset != -1) {
         reg_G3_TEXPLTT_BASE = mTreeC00.mPlttOffset >> (4 - (mTreeC00.mFormat == 2));
@@ -806,7 +809,7 @@ void Forest::DrawScenery(u32 frame) {
     reg_G3_END_VTXS = 0;
 
     sway = GetForestSway(frame * 100 + 25, frame * 0x1194, 30) / 2;
-    SetTitleTexParamWrap((TitleTexFormat) mTreeC01.mFormat, GetHighestBit(mTreeC01.mWidth - 1) - 2,
+    SetTitleTexParamWrap(mTreeC01.mFormat, GetHighestBit(mTreeC01.mWidth - 1) - 2,
                          GetHighestBit(mTreeC01.mHeight - 1) - 2, mTreeC01.mTexOffset, 0xf);
     if (mTreeC01.mPlttOffset != -1) {
         reg_G3_TEXPLTT_BASE = mTreeC01.mPlttOffset >> (4 - (mTreeC01.mFormat == 2));
@@ -816,7 +819,7 @@ void Forest::DrawScenery(u32 frame) {
     mTreeC01.Draw(0x24000, sway + 0x3c000, -3);
     reg_G3_END_VTXS = 0;
 
-    SetTitleTexParamWrap((TitleTexFormat) mTreeD00.mFormat, GetHighestBit(mTreeD00.mWidth - 1) - 2,
+    SetTitleTexParamWrap(mTreeD00.mFormat, GetHighestBit(mTreeD00.mWidth - 1) - 2,
                          GetHighestBit(mTreeD00.mHeight - 1) - 2, mTreeD00.mTexOffset, 0xf);
     if (mTreeD00.mPlttOffset != -1) {
         reg_G3_TEXPLTT_BASE = mTreeD00.mPlttOffset >> (4 - (mTreeD00.mFormat == 2));
@@ -897,7 +900,7 @@ void Forest::DrawScenery(u32 frame) {
     reg_G3_END_VTXS = 0;
 
     sway = GetForestSway(frame * 100 + 5, frame * 0xbb8, 80) * 30 / 2;
-    SetTitleTexParamWrap((TitleTexFormat) mTreeE00.mFormat, GetHighestBit(mTreeE00.mWidth - 1) - 2,
+    SetTitleTexParamWrap(mTreeE00.mFormat, GetHighestBit(mTreeE00.mWidth - 1) - 2,
                          GetHighestBit(mTreeE00.mHeight - 1) - 2, mTreeE00.mTexOffset, 0xf);
     if (mTreeE00.mPlttOffset != -1) {
         reg_G3_TEXPLTT_BASE = mTreeE00.mPlttOffset >> (4 - (mTreeE00.mFormat == 2));
@@ -916,7 +919,7 @@ void Forest::DrawScenery(u32 frame) {
     G3X_InitMtxStack();
 
     sway = GetForestSway(frame * 100 + 15, frame * 0xbb8, 70) * 30 / 2;
-    SetTitleTexParamWrap((TitleTexFormat) mTreeE01.mFormat, GetHighestBit(mTreeE01.mWidth - 1) - 2,
+    SetTitleTexParamWrap(mTreeE01.mFormat, GetHighestBit(mTreeE01.mWidth - 1) - 2,
                          GetHighestBit(mTreeE01.mHeight - 1) - 2, mTreeE01.mTexOffset, 0xf);
     if (mTreeE01.mPlttOffset != -1) {
         reg_G3_TEXPLTT_BASE = mTreeE01.mPlttOffset >> (4 - (mTreeE01.mFormat == 2));
@@ -935,7 +938,7 @@ void Forest::DrawScenery(u32 frame) {
     G3X_InitMtxStack();
 
     sway = GetForestSway(frame * 100, frame * 0xdac, 80) * 30 / 2;
-    SetTitleTexParamWrap((TitleTexFormat) mTreeE02.mFormat, GetHighestBit(mTreeE02.mWidth - 1) - 2,
+    SetTitleTexParamWrap(mTreeE02.mFormat, GetHighestBit(mTreeE02.mWidth - 1) - 2,
                          GetHighestBit(mTreeE02.mHeight - 1) - 2, mTreeE02.mTexOffset, 0xf);
     if (mTreeE02.mPlttOffset != -1) {
         reg_G3_TEXPLTT_BASE = mTreeE02.mPlttOffset >> (4 - (mTreeE02.mFormat == 2));
@@ -954,7 +957,7 @@ void Forest::DrawScenery(u32 frame) {
     G3X_InitMtxStack();
 
     sway = GetForestSway(frame * 100 + 25, frame * 0xaf0, 50) * 30 / 2;
-    SetTitleTexParamWrap((TitleTexFormat) mTreeE03.mFormat, GetHighestBit(mTreeE03.mWidth - 1) - 2,
+    SetTitleTexParamWrap(mTreeE03.mFormat, GetHighestBit(mTreeE03.mWidth - 1) - 2,
                          GetHighestBit(mTreeE03.mHeight - 1) - 2, mTreeE03.mTexOffset, 0xf);
     if (mTreeE03.mPlttOffset != -1) {
         reg_G3_TEXPLTT_BASE = mTreeE03.mPlttOffset >> (4 - (mTreeE03.mFormat == 2));
@@ -985,7 +988,7 @@ void Forest::DrawScenery(u32 frame) {
     leafY = leafY * 10 / 10 % 0xc0;
     DrawLeaf(leafX & 0xff, leafY, FIXED12_UNIT, (s16) (leafTime * 1000 + TitleSin(leafTime * 1000)));
 
-    SetTitleTexParamWrap((TitleTexFormat) mSunLight.mFormat, GetHighestBit(mSunLight.mWidth - 1) - 2,
+    SetTitleTexParamWrap(mSunLight.mFormat, GetHighestBit(mSunLight.mWidth - 1) - 2,
                          GetHighestBit(mSunLight.mHeight - 1) - 2, mSunLight.mTexOffset, 0xf);
     if (mSunLight.mPlttOffset != -1) {
         reg_G3_TEXPLTT_BASE = mSunLight.mPlttOffset >> (4 - (mSunLight.mFormat == 2));
@@ -1025,7 +1028,7 @@ void Forest::DrawLeaf(s16 x, s16 y, s32 scale, s32 angle) {
     reg_G3_MTX_TRANS = 0xfff30000;
     reg_G3_MTX_TRANS = 0xfff50000;
     reg_G3_MTX_TRANS = 0;
-    SetTitleTexParamWrap((TitleTexFormat) mLeaf00.mFormat, GetHighestBit(mLeaf00.mWidth - 1) - 2,
+    SetTitleTexParamWrap(mLeaf00.mFormat, GetHighestBit(mLeaf00.mWidth - 1) - 2,
                          GetHighestBit(mLeaf00.mHeight - 1) - 2, mLeaf00.mTexOffset, 0xf);
     if (mLeaf00.mPlttOffset != -1) {
         s32 shiftReduction = 0;
@@ -1043,7 +1046,7 @@ void Forest::DrawLeaf(s16 x, s16 y, s32 scale, s32 angle) {
 // One of seven manky frames, mirrored when isFlipped.
 void Forest::DrawManky(s16 x, s16 y, s32 depth, s16 scale, s16 hopFrame, u8 isFlipped) {
     hopFrame = 6 - hopFrame % 7;
-    SetTitleTexParamWrap((TitleTexFormat) mManky.mFormat, GetHighestBit(mManky.mWidth - 1) - 2,
+    SetTitleTexParamWrap(mManky.mFormat, GetHighestBit(mManky.mWidth - 1) - 2,
                          GetHighestBit(mManky.mHeight - 1) - 2, mManky.mTexOffset, 0xf);
     if (mManky.mPlttOffset != -1) {
         s32 shiftReduction = 0;

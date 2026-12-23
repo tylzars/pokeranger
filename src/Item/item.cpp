@@ -165,7 +165,7 @@ Item::Item(MapObjectSpawnParams *spawn, Map *map, Character *collector) : Charac
                 SetTouchListed(*this, TRUE);
                 TPTarget::mTouchFlags |= TOUCH_TARGET_FLAG_TOUCHABLE;
                 {
-                    s32 x = (u32) mDesc->mTouchWidth >> 1;
+                    s32 x = mDesc->mTouchWidth / 2;
                     TPTarget::mTouchShape = TOUCH_SHAPE_ROUND;
                     TPTarget::mTouchExtent = x;
                 }
@@ -174,8 +174,8 @@ Item::Item(MapObjectSpawnParams *spawn, Map *map, Character *collector) : Charac
                 SetTouchListed(*this, TRUE);
                 TPTarget::mTouchFlags |= TOUCH_TARGET_FLAG_TOUCHABLE;
                 {
-                    s32 y = (u32) mDesc->mTouchHeight >> 1;
-                    s32 x = (u32) mDesc->mTouchWidth >> 1;
+                    s32 y = mDesc->mTouchHeight / 2;
+                    s32 x = mDesc->mTouchWidth / 2;
                     TPTarget::mTouchShape = TOUCH_SHAPE_RECT;
                     TPTarget::mTouchExtentX = x;
                     TPTarget::mTouchExtentY = y;
@@ -566,8 +566,8 @@ void UpdateEffectOrbit(EffectOrbit *orbit) {
     s32 frame = orbit->mOrbitFrames;
     s32 remaining;
     s32 scale;
-    s32 alpha;
-    s32 rotation;
+    u16 alpha;
+    u16 rotation;
     EffectControl *effectObj;
     s32 i;
     s32 characterX;
@@ -603,7 +603,7 @@ void UpdateEffectOrbit(EffectOrbit *orbit) {
             }
             scale = 0x1000;
             alpha = 30;
-            rotation = (u16) effectObj->mAngle;
+            rotation = effectObj->mAngle;
             // Spiral inward while fading in.
             if (frame < 30) {
                 remaining = 30 - frame;
@@ -612,8 +612,8 @@ void UpdateEffectOrbit(EffectOrbit *orbit) {
                 position.x += MUL_FIXED12_ROUNDED_S64(gSinCosTable[tableIndex], remaining * remaining * 0x40 + 0x8000);
                 position.z -=
                     MUL_FIXED12_ROUNDED_S64(gSinCosTable[tableIndex + 1], remaining * remaining * 0x40 + 0x8000);
-                alpha = (u16) ((frame * 30) / 30);
-                rotation = ((u32) remaining << 27) >> 16;
+                alpha = (frame * 30) / 30;
+                rotation = remaining << 11;
                 orbit->mSpiralEndFrame = orbit->mOrbitFrames + 1;
                 if (frame == 29) {
                     orbit->mFgm.Play(SE_RESULT_STAR);
@@ -638,7 +638,7 @@ void UpdateEffectOrbit(EffectOrbit *orbit) {
                         growAngle = growAngle >> 4;
                         scale = 0x1000;
                         scale += gSinCosTable[growAngle * 2];
-                        rotation = (u16) (rotation - 0x800);
+                        rotation = rotation - 0x800;
                     } else if (frame < spiralEnd + 100) {
                         // Close in on the character and shrink.
                         framesLeft = (spiralEnd + 100) - frame;
@@ -649,7 +649,7 @@ void UpdateEffectOrbit(EffectOrbit *orbit) {
                         position.x = (position.x * framesLeft + characterX * blend) / 40;
                         position.z = (position.z * framesLeft + (characterZ - 0x1000) * blend) / 40;
                         scale = (framesLeft << 12) / 40;
-                        rotation = (u16) (rotation - 0x800);
+                        rotation = rotation - 0x800;
                     }
                 }
             }

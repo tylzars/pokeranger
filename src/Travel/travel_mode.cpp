@@ -58,8 +58,8 @@ inline TravelTitleVramOffsets::~TravelTitleVramOffsets() {
 }
 
 // Copies a billboard's texture and palette from memory to the next free video memory.
-TravelTitleUploadedBillboard::TravelTitleUploadedBillboard(s32 format, const u8 *texels, s32 width, s32 height,
-                                                           const u16 *palette, s32 paletteSize) {
+TravelTitleUploadedBillboard::TravelTitleUploadedBillboard(TravelTitleTexFormat format, const u8 *texels, s32 width,
+                                                           s32 height, const u16 *palette, s32 paletteSize) {
     u32 texSize;
     mFormat = format;
     mWidth = width;
@@ -83,8 +83,8 @@ TravelTitleUploadedBillboard::TravelTitleUploadedBillboard(s32 format, const u8 
 }
 
 // Loads a billboard's texture and palette files into the next free video memory.
-TravelTitleLoadedBillboard::TravelTitleLoadedBillboard(s32 format, const char *texPath, s32 width, s32 height,
-                                                       const char *plttPath, s32 plttSize) {
+TravelTitleLoadedBillboard::TravelTitleLoadedBillboard(TravelTitleTexFormat format, const char *texPath, s32 width,
+                                                       s32 height, const char *plttPath, s32 plttSize) {
     u32 texSize;
     CompressibleFile texFile;
     void *buffer;
@@ -125,8 +125,6 @@ TravelTitleLoadedBillboard::TravelTitleLoadedBillboard(s32 format, const char *t
     }
 }
 
-enum TravelTitleTexFormat {};
-
 static inline void SetTravelTitleTexParam(TravelTitleTexFormat format, u32 texOffset, u32 sizeS, u32 sizeT, u32 field29,
                                           u32 lowWrapBits, u32 highWrapBits) {
     reg_G3_TEXIMAGE_PARAM = (texOffset >> 3) | (format << 26) | 0x40000000 | (sizeS << 20) | (sizeT << 23) |
@@ -139,7 +137,7 @@ void TravelTitleBillboard::SetTexture(u32 field29, u32 lowWrapBits, u32 highWrap
     u32 texOffset = mTexOffset;
     sizeT = GetHighestBit(mHeight - 1) - 2;
     sizeS = GetHighestBit(mWidth - 1) - 2;
-    SetTravelTitleTexParam((TravelTitleTexFormat) mFormat, texOffset, sizeS, sizeT, field29, lowWrapBits, highWrapBits);
+    SetTravelTitleTexParam(mFormat, texOffset, sizeS, sizeT, field29, lowWrapBits, highWrapBits);
     if (mPlttOffset != -1) {
         u32 shiftReduction = 0;
         if (mFormat == 2) {
@@ -189,13 +187,17 @@ void ModeTravelVBlank() {
 }
 
 ModeTravel::ModeTravel()
-    : mRangerLogo(1, "/title/ranger_logo_final_t.dat", 196, 0x66, "/title/ranger_logo_final_p.dat", 0x200),
-      mRangerLogoBack(1, "/title/ranger_logo_final_back_t.dat", 181, 0x73, "/title/ranger_logo_final_back_p.dat",
-                      0x200),
-      mTitleMainBack(1, "/title/title_main_back_t.dat", 130, 0x5a, "/title/title_main_back_p.dat", 0x40),
-      mTitleMainStar(6, "/title/title_main_star_t.dat", 253, 0x32, "/title/title_main_star_p.dat", 0x40),
-      mShine(6, gTravelShineTexels, 16, 8, gTravelShinePalette, 16),
-      mPokemonA(4, "/title/pokemonA_t.dat", 256, 0xc0, "/title/pokemonA_p.dat", 0x200), mPlayerObj(0, 0),
+    : mRangerLogo(TRAVEL_TITLE_TEX_FORMAT_1, "/title/ranger_logo_final_t.dat", 196, 0x66,
+                  "/title/ranger_logo_final_p.dat", 0x200),
+      mRangerLogoBack(TRAVEL_TITLE_TEX_FORMAT_1, "/title/ranger_logo_final_back_t.dat", 181, 0x73,
+                      "/title/ranger_logo_final_back_p.dat", 0x200),
+      mTitleMainBack(TRAVEL_TITLE_TEX_FORMAT_1, "/title/title_main_back_t.dat", 130, 0x5a,
+                     "/title/title_main_back_p.dat", 0x40),
+      mTitleMainStar(TRAVEL_TITLE_TEX_FORMAT_6, "/title/title_main_star_t.dat", 253, 0x32,
+                     "/title/title_main_star_p.dat", 0x40),
+      mShine(TRAVEL_TITLE_TEX_FORMAT_6, gTravelShineTexels, 16, 8, gTravelShinePalette, 16),
+      mPokemonA(TRAVEL_TITLE_TEX_FORMAT_4, "/title/pokemonA_t.dat", 256, 0xc0, "/title/pokemonA_p.dat", 0x200),
+      mPlayerObj(0, 0),
       mSparkObj(0, 0), mElapsedFrames(0) {
     ResetVramHeap(&gObjMainMgr->mCharsVramMgr.mVramHeap, 0x8000);
     if (gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mPlayerKind == 0) {

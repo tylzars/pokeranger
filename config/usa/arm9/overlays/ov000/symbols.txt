@@ -62,8 +62,8 @@ _Z28DrawTitleBillboardPartScaledP14TitleBillboardisisiiii kind:function(thumb,si
 _Z22DrawTitleBillboardPartP14TitleBillboardiiisiii kind:function(thumb,size=0x10c) addr:0x02100a5c
 _ZN14TitleBillboard10DrawScaledEiiii kind:function(thumb,size=0x11c) addr:0x02100b68
 _ZN14TitleBillboard4DrawEiii kind:function(thumb,size=0xe4) addr:0x02100c84
-_ZN14TitleBillboard4LoadEiPKciiS1_i kind:function(thumb,size=0x154) addr:0x02100d68
-_ZN14TitleBillboard6UploadEiPKviiS1_i kind:function(thumb,size=0xb0) addr:0x02100ebc
+_ZN14TitleBillboard4LoadE14TitleTexFormatPKciiS2_i kind:function(thumb,size=0x154) addr:0x02100d68
+_ZN14TitleBillboard6UploadE14TitleTexFormatPKviiS2_i kind:function(thumb,size=0xb0) addr:0x02100ebc
 _Z8TitleSini kind:function(thumb,size=0x18) addr:0x02100f6c
 _Z8TitleCosi kind:function(thumb,size=0x1c) addr:0x02100f84
 _Z13GetHighestBitj kind:function(arm,size=0xc) addr:0x02100fa0 local

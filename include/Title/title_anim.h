@@ -20,14 +20,27 @@
 #define TITLE_SCENERY_SEA 1
 #define TITLE_SCENERY_FOREST 2
 #define TITLE_SCENERY_COUNT 3
+enum TitleTexFormat {
+    TITLE_TEX_FORMAT_0,
+    TITLE_TEX_FORMAT_1,
+    TITLE_TEX_FORMAT_2,
+    TITLE_TEX_FORMAT_3,
+    TITLE_TEX_FORMAT_4,
+    TITLE_TEX_FORMAT_5,
+    TITLE_TEX_FORMAT_6,
+    TITLE_TEX_FORMAT_7
+};
+
 // One title texture in VRAM, drawn as a textured quad.
 struct TitleBillboard {
-    TitleBillboard *Upload(s32 format, const void *texels, s32 width, s32 height, const void *palette, s32 paletteSize);
-    TitleBillboard *Load(s32 format, const char *texPath, s32 width, s32 height, const char *plttPath, s32 plttSize);
+    TitleBillboard *Upload(TitleTexFormat format, const void *texels, s32 width, s32 height, const void *palette,
+                           s32 paletteSize);
+    TitleBillboard *Load(TitleTexFormat format, const char *texPath, s32 width, s32 height, const char *plttPath,
+                         s32 plttSize);
     void Draw(s32 x, s32 y, s32 z);
     void DrawScaled(s32 x, s32 y, s32 z, s32 scale);
 
-    /* 00 */ u32 mFormat;
+    /* 00 */ TitleTexFormat mFormat;
     /* 04 */ u32 mWidth;
     /* 08 */ u32 mHeight;
     /* 0c */ u32 mTexOffset;
@@ -50,8 +63,6 @@ struct TitleIntro {
 
 #include "registers.h"
 #include "Character/character_mgr.h"
-
-enum TitleTexFormat { TITLE_TEX_FORMAT_0, TITLE_TEX_FORMAT_1, TITLE_TEX_FORMAT_2 };
 
 static inline void SetTitleTexParamWrap(TitleTexFormat format, s32 sizeS, s32 sizeT, u32 texOffset, u32 wrapBits) {
     reg_G3_TEXIMAGE_PARAM = ((sizeT << 23) | ((sizeS << 20) | ((texOffset >> 3) | (format << 26) | 0x40000000))) |

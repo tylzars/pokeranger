@@ -143,7 +143,7 @@ BOOL ModeTitleMsgWindow::ContainsPoint(s32 x, s32 y) {
 }
 
 void ModeTitleVBlank() {
-    *(u32 *) ((u8 *) &data_027c0000 + 0x3ff8) |= 1;
+    ((u32 *) data_027c0000 + 0xc00)[0x3fe] |= 1;
 }
 
 ModeTitleInit::ModeTitleInit() {
