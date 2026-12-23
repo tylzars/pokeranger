@@ -6323,14 +6323,14 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                         break;
                     }
                     if (a->mUnk_5e8B != 0) {
-                        l = ReadSaveFile(gSaveFileMgr, &a->mUnk_5e8B->mUnk_260c, 0x30d4, 1);
+                        l = ReadSaveFile(gSaveFileMgr, &a->mUnk_5e8B->mSaveData, 0x30d4, 1);
                         if (l == 0) {
-                            DC_FlushRange(&a->mUnk_5e8B->mUnk_260c, 0x30d4);
-                            ApplySaveData(gGameData, &a->mUnk_5e8B->mUnk_260c);
+                            DC_FlushRange(&a->mUnk_5e8B->mSaveData, 0x30d4);
+                            ApplySaveData(gGameData, &a->mUnk_5e8B->mSaveData);
                             ::operator delete(a->mUnk_5e8B);
                         } else if ((u32) (l - 1) <= 1) {
-                            InitSaveData(&a->mUnk_5e8B->mUnk_260c);
-                            ApplySaveData(gGameData, &a->mUnk_5e8B->mUnk_260c);
+                            InitSaveData(&a->mUnk_5e8B->mSaveData);
+                            ApplySaveData(gGameData, &a->mUnk_5e8B->mSaveData);
                             ::operator delete(a->mUnk_5e8B);
                             a->mUnk_5e8B = 0;
                         } else if ((u32) (l - 3) <= 2) {

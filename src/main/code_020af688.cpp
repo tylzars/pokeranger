@@ -101,9 +101,9 @@ Item::Item(Unk02040018R *spawn, Map *map, Unk02003260A *collector) : Character(m
         entry = NULL;
     }
     mParam = entry;
-    mDesc = mParam->mUnk_0c;
+    mDesc = mParam->mDesc;
     Unk020b0364A dataIndex = (Unk020b0364A) mItemId;
-    data = gItemTable->mParams[(s32) dataIndex - 1].mUnk_0c;
+    data = gItemTable->mParams[(s32) dataIndex - 1].mDesc;
     if (data != NULL) {
         path = data->mDataFileName;
     } else {
@@ -347,7 +347,7 @@ void Item::DrawCharacter() {
     mPaletteBlend.mWhiteWeights = mUnk_40c;
     mDrawFlags |= 0x100;
     SetBillboardColor(((u8 *) this + 8), mVertexColor);
-    if (mParam != NULL && mParam->mUnk_12 == 1) {
+    if (mParam != NULL && mParam->mUseTint == 1) {
         color = mTintColor;
         blend = mTintAlpha;
         if (mFlashes != 0 && (MapAccess::mUnk_00 != 0 ? MapAccess::mUnk_00->mDarkTintActive : 0) == 0) {
@@ -431,8 +431,8 @@ s32 Item::TryStartTalkOrScript(s32 a) {
     if (Character::TryStartTalkOrScript(a) != 0) {
         return 1;
     }
-    if (mParam->mUnk_18 != 0 && IsCharacterOnScreen(this) != 0 && gMissionState != 0) {
-        gModeMgr->vfunc_30(a, mParam->mUnk_18, this);
+    if (mParam->mTalkMessageId != 0 && IsCharacterOnScreen(this) != 0 && gMissionState != 0) {
+        gModeMgr->vfunc_30(a, mParam->mTalkMessageId, this);
         return 1;
     }
     return 0;
@@ -455,8 +455,8 @@ void GiveItemToPlayer(Item *item, UnkStruct_02007bc4 *player) {
     playerIndex = player->GetCharacterPartyIndex();
     record = &gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[playerIndex]];
     SetItemObtained(record, item->GetCharacterId());
-    if (item->mParam->mUnk_22 == 1) {
-        healAmount = item->mParam->mUnk_24;
+    if (item->mParam->mRestoresHp == 1) {
+        healAmount = item->mParam->mHealAmount;
         GetPlayerCharacter(&gGameData->mParties[playerIndex])->vfunc_130();
         HSN::FgmHandle handle;
         handle.HSN::FgmHandle::Play(0x38);
@@ -471,7 +471,7 @@ void PickUpItem(Item *item, UnkStruct_02007bc4 *player) {
     s32 playerIndex;
     UnkStruct_020f18c8 *mode;
     item->mFlags &= ~COLLISION_FLAG_ENABLED;
-    pickupKind = item->mParam->mUnk_20;
+    pickupKind = item->mParam->mPickUpKind;
     if (pickupKind == 0) {
         GiveItemToPlayer(item, player);
         item->mCharacterFlags |= 4;
@@ -557,7 +557,7 @@ ObjDescEntry **Item::GetObjDescs() {
 void Item::UpdateMoveInput() {}
 
 s32 Item::GetSpeciesNo() {
-    return mParam->mUnk_08;
+    return mParam->mNameNo;
 }
 
 s32 Item::GetNoInKind() {

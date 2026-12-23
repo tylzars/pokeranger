@@ -242,7 +242,7 @@ struct TuningValues {
     /* 0x0c */ s32 mUnk_0c;
     /* 0x10 */ s32 mUnk_10;
     /* 0x14 */ s32 mUnk_14;
-    /* 0x18 */ u8 mUnk_18;
+    /* 0x18 */ u8 mSteerPokemonByKeys;
     /* 0x1c */ s32 mUnk_1c;
     /* 0x20 */ s32 mDefaultSpecies;
     /* 0x24 */ s32 mUnk_24;
@@ -290,17 +290,17 @@ void ClearItemObtained(PlayerRecord *record, s32 itemId);
 typedef struct ItemParam {
     /* 00 */ u8 pad_00[0x4];
     /* 04 */ s32 mKind;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ Unk020f4fc8D *mUnk_0c;
+    /* 08 */ s32 mNameNo;
+    /* 0c */ Unk020f4fc8D *mDesc;
     /* 10 */ u8 pad_10[0x2];
-    /* 12 */ u8 mUnk_12;
+    /* 12 */ u8 mUseTint;
     /* 13 */ u8 mUnk_13;
     /* 14 */ u32 mSecondaryVariableId;
-    /* 18 */ s32 mUnk_18;
+    /* 18 */ s32 mTalkMessageId;
     /* 1c */ u8 pad_1c[0x4];
-    /* 20 */ u16 mUnk_20;
-    /* 22 */ u16 mUnk_22;
-    /* 24 */ s32 mUnk_24;
+    /* 20 */ u16 mPickUpKind;
+    /* 22 */ u16 mRestoresHp;
+    /* 24 */ s32 mHealAmount;
     /* 28 */ u8 pad_28[0x4];
 } ItemParam;
 
@@ -435,35 +435,48 @@ struct StoredMissionRecords {
     /* 0x000 */ Unk02014c24N mRecords[65];
 };
 
-struct Unk02014c24W {
-    /* 0x00 */ u8 mUnk_00;
-    /* 0x01 */ u8 mUnk_01;
+struct StoredPartyMember {
+    /* 0x00 */ u8 mIsPlayer;
+    /* 0x01 */ u8 mRecalled;
     /* 0x02 */ u8 pad_02[0x2];
     /* 0x04 */ union {
-        s16 mUnk_04;
+        s16 mPlayerIndex;
         s32 mUnk_04w;
     };
-    /* 0x08 */ u32 mUnk_08;
-    /* 0x0c */ u32 mUnk_0c;
+    /* 0x08 */ u32 mKind;
+    /* 0x0c */ union {
+        u32 mRideKind;
+        u32 mPokemonFlags;
+    };
     /* 0x10 */ union {
-        Unk020175a8B mUnk_10;
+        Unk020175a8B mStatusValues;
         MemberPosition mUnk_10D;
     };
-    /* 0x1c */ MemberPosition mUnk_1c;
+    /* 0x1c */ union {
+        MemberPosition mPlayerPosition;
+        struct {
+            s32 mPokemonHeading;
+            s32 mUnk_20;
+            s32 mUnk_24;
+        };
+    };
     /* 0x28 */ union {
-        u32 mUnk_28;
-        StoredSpawnIds mUnk_28b;
+        u32 mPlayerHeading;
+        StoredSpawnIds mSpawnIds;
     };
     /* 0x2c */ union {
-        u32 mUnk_2c;
-        StoredPlayerIndex mUnk_2cb;
+        u32 mPlayerType;
+        StoredPlayerIndex mPokemonPlayerIndex;
     };
-    /* 0x30 */ u32 mUnk_30;
-    /* 0x34 */ u8 mUnk_34;
-    /* 0x35 */ u8 mUnk_35;
+    /* 0x30 */ union {
+        u32 mPlayerSpawnId;
+        u32 mUnk_30;
+    };
+    /* 0x34 */ u8 mRidden;
+    /* 0x35 */ u8 mNotRemovable;
     /* 0x36 */ u8 pad_36[0x2];
-    /* 0x38 */ s16 mUnk_38;
-    /* 0x3a */ u16 mUnk_3a;
+    /* 0x38 */ s16 mTalkScriptId;
+    /* 0x3a */ u16 mCharacterId;
     /* 0x3c */ u32 mUnk_3c;
 };
 
@@ -472,7 +485,7 @@ struct StoredParty {
         u32 mUnk_raw[0x187];
         struct {
             /* 0x000 */ u8 pad_rows[0x1c];
-            /* 0x01c */ Unk02014c24W mUnk_rows[24];
+            /* 0x01c */ StoredPartyMember mUnk_rows[24];
         };
         struct {
             /* 0x000 */ u8 mIsWritten;
@@ -670,7 +683,7 @@ typedef struct DeliveryMission {
     /* 050 */ u32 mTitleId;
     /* 054 */ u32 mTextId;
     /* 058 */ u32 mPlaceId;
-    /* 05c */ u16 mUnk_05c;
+    /* 05c */ u16 mClientCharacterIndex;
     /* 05e */ u8 pad_05e[0x2];
     /* 060 */ u32 mClientId;
     /* 064 */ u16 mTitleOffset;
@@ -707,7 +720,7 @@ typedef struct GameData {
     /* 0010 */ u32 mRandomPlayerId;
     /* 0014 */ s32 mUnk_0014;
     /* 0018 */ DeliveryMissions mDeliveryMissions;
-    /* 260c */ SaveData mUnk_260c;
+    /* 260c */ SaveData mSaveData;
     /* 56e0 */ u8 mUnk_56e0;
     /* 56e1 */ u8 mUnk_56e1;
     /* 56e2 */ u16 mPlayerCount;

@@ -69,7 +69,7 @@ ModeSaveComplete::ModeSaveComplete() : mUnk_34(0), mUnk_38(0) {
     d = mSaveBuffer;
     e = gGameData;
     *(GameDataCopy *) d = *(GameDataCopy *) e;
-    *(SaveDataCopy *) &d->mUnk_260c = *(SaveDataCopy *) &e->mUnk_260c;
+    *(SaveDataCopy *) &d->mSaveData = *(SaveDataCopy *) &e->mSaveData;
     DC_FlushRange(&mSaveBuffer, (sizeof(GameDataCopy) + sizeof(SaveDataCopy)));
     FadeInMainScreen(this, 1);
     FadeInSubScreen(this, 1);
@@ -134,8 +134,8 @@ s32 Saving::Update() {
         DC_FlushRange(mSaveBuffer, sizeof(GameDataCopy));
         if (WriteSaveFile(gSaveFileMgr, mSaveBuffer, sizeof(GameDataCopy), 0, FALSE) == 0) {
             s32 result;
-            DC_FlushRange(&mSaveBuffer->mUnk_260c, sizeof(SaveDataCopy));
-            result = WriteSaveFile(gSaveFileMgr, &mSaveBuffer->mUnk_260c, sizeof(SaveDataCopy), 1, FALSE);
+            DC_FlushRange(&mSaveBuffer->mSaveData, sizeof(SaveDataCopy));
+            result = WriteSaveFile(gSaveFileMgr, &mSaveBuffer->mSaveData, sizeof(SaveDataCopy), 1, FALSE);
             if (result != 0 && result != 6) {
                 mFailed = TRUE;
             }
@@ -226,7 +226,7 @@ FactoryBase *ModeSaveComplete::UpdateMode() {
             GameData *game = gGameData;
             GameData *buffer = mSaveBuffer;
             *(GameDataCopy *) buffer = *(GameDataCopy *) game;
-            *(SaveDataCopy *) &buffer->mUnk_260c = *(SaveDataCopy *) &game->mUnk_260c;
+            *(SaveDataCopy *) &buffer->mSaveData = *(SaveDataCopy *) &game->mSaveData;
         } else if (ShouldShowSaveDialog() != FALSE) {
             mCurrentState = new SaveDialog0(0x012e001d);
         } else {

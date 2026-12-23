@@ -5888,7 +5888,7 @@ void ModeCommu::func_ov013_020fa788(s32 b) {
     }
     func_0208dea0(mUnk_b62c,
                   (const char *) *OFFSET_PTR(u32, gPlayerData->mCharacterTable,
-                                             gGameData->mDeliveryMissions.mEntries[b].mUnk_05c * 20),
+                                             gGameData->mDeliveryMissions.mEntries[b].mClientCharacterIndex * 20),
                   data_ov013_0210711c, 1);
     RewindObjAnim(mUnk_b62c);
     SetObjParked(mUnk_b62c, 0);
