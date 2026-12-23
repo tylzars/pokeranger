@@ -34,7 +34,7 @@ ShadowMgr::ShadowMgr() {
     __cxa_vec_ctor((u8 *) mUnk_04, 4, 12, (void (*)(void *)) ConstructTextureVram,
                    (void (*)(void *)) DestructTextureVram);
     gShadowMgr = this;
-    mUnk_00 = 0;
+    mHidden = 0;
     LoadShadowTextures(this);
     MI_CpuFill8(mUnk_98, 0, SHADOW_COUNT);
     mUnk_94 = (Shadow *) __cxa_vec_new(SHADOW_COUNT, sizeof(Shadow), 0, (void (*)(void *)) InitDefaultShadow, 0);
@@ -67,23 +67,23 @@ void SetupShadowTexture(Unk020f4730 *mgr, ShadowFile *file, s32 sizeClass) {
     texture = &mgr->mUnk_04[sizeClass];
     func_020b5fcc(texture, 3, file->mImage->mData->mData, file->mImage->mByteCount, file->mImage->mData, 0);
     func_020b5f7c(texture, file->mPalette->mData, file->mPalette->mByteCount);
-    mgr->mUnk_34[sizeClass].mUnk_00 = header->mOffsetX;
-    mgr->mUnk_34[sizeClass].mUnk_01 = header->mOffsetY;
-    mgr->mUnk_34[sizeClass].mUnk_02 = header->mSizeShiftS;
-    mgr->mUnk_34[sizeClass].mUnk_03 = header->mSizeShiftT;
-    mgr->mUnk_34[sizeClass].mUnk_0c = (8 << header->mSizeShiftS << 12) - 0x800;
-    mgr->mUnk_34[sizeClass].mUnk_10 = (8 << header->mSizeShiftT << 12) - 0x800;
+    mgr->mSizeClasses[sizeClass].mOffsetX = header->mOffsetX;
+    mgr->mSizeClasses[sizeClass].mOffsetY = header->mOffsetY;
+    mgr->mSizeClasses[sizeClass].mSizeShiftS = header->mSizeShiftS;
+    mgr->mSizeClasses[sizeClass].mSizeShiftT = header->mSizeShiftT;
+    mgr->mSizeClasses[sizeClass].mTexRight = (8 << header->mSizeShiftS << 12) - 0x800;
+    mgr->mSizeClasses[sizeClass].mTexBottom = (8 << header->mSizeShiftT << 12) - 0x800;
     if ((header->mFlags & SHADOW_TEX_FIRST_SPAN_S) != 0) {
-        mgr->mUnk_34[sizeClass].mUnk_04 = -0x800;
+        mgr->mSizeClasses[sizeClass].mTexLeft = -0x800;
     } else {
-        mgr->mUnk_34[sizeClass].mUnk_04 = mgr->mUnk_34[sizeClass].mUnk_0c;
-        mgr->mUnk_34[sizeClass].mUnk_0c = mgr->mUnk_34[sizeClass].mUnk_0c << 1;
+        mgr->mSizeClasses[sizeClass].mTexLeft = mgr->mSizeClasses[sizeClass].mTexRight;
+        mgr->mSizeClasses[sizeClass].mTexRight = mgr->mSizeClasses[sizeClass].mTexRight << 1;
     }
     if ((header->mFlags & SHADOW_TEX_FIRST_SPAN_T) != 0) {
-        mgr->mUnk_34[sizeClass].mUnk_08 = -0x800;
+        mgr->mSizeClasses[sizeClass].mTexTop = -0x800;
     } else {
-        mgr->mUnk_34[sizeClass].mUnk_08 = mgr->mUnk_34[sizeClass].mUnk_10;
-        mgr->mUnk_34[sizeClass].mUnk_10 = mgr->mUnk_34[sizeClass].mUnk_10 << 1;
+        mgr->mSizeClasses[sizeClass].mTexTop = mgr->mSizeClasses[sizeClass].mTexBottom;
+        mgr->mSizeClasses[sizeClass].mTexBottom = mgr->mSizeClasses[sizeClass].mTexBottom << 1;
     }
 }
 

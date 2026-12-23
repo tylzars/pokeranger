@@ -2,10 +2,14 @@
 
 #include "types.h"
 
+#define LINE_SCROLL_LAYER_COUNT 8
+#define LINE_SCROLL_TYPE_NONE 0
+#define LINE_SCROLL_TYPE_WAVE 1
+#define LINE_SCROLL_TYPE_SPLIT 2
 typedef struct LineScrollLayer {
     /* 00 */ s32 mKind;
     /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mAffine;
+    /* 08 */ BOOL mAffine;
     /* 0c */ s32 mOffset;
     /* 10 */ s32 mAmplitude;
     /* 14 */ s32 mSpeed;
@@ -16,6 +20,6 @@ typedef struct LineScrollLayer {
 
 extern LineScrollLayer gLineScrollLayers[];
 
-s32 func_0206672c(s32 p);
-void func_02066744(s32 p, s32 q);
-s32 func_0206675c(s32 p);
+s32 GetLineScrollLayerType(s32 layer);
+void SetLineScrollLayerState(s32 layer, s32 state);
+s32 GetLineScrollLayerState(s32 layer);

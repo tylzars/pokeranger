@@ -8,10 +8,10 @@ void StopLineScrollWaves(LineScrollMgr *mgr, u32 layerMask) {
     u32 layer = 0;
     s32 state = 0;
     s32 amplitude = 0;
-    for (; layer < 8; layer++, layerMask >>= 1) {
+    for (; layer < LINE_SCROLL_LAYER_COUNT; layer++, layerMask >>= 1) {
         if ((layerMask & 1) != 0) {
-            if (func_0206672c(layer) == 1) {
-                func_02066744(layer, state);
+            if (GetLineScrollLayerType(layer) == LINE_SCROLL_TYPE_WAVE) {
+                SetLineScrollLayerState(layer, state);
                 gLineScrollLayers[layer].mAmplitude = amplitude;
             }
         }
@@ -21,18 +21,18 @@ void StopLineScrollWaves(LineScrollMgr *mgr, u32 layerMask) {
 void StopLineScrollsOfKind(LineScrollMgr *mgr, u32 layerMask, s32 type) {
     u32 layer = 0;
     s32 state = 0;
-    for (; layer < 8; layer++, layerMask >>= 1) {
+    for (; layer < LINE_SCROLL_LAYER_COUNT; layer++, layerMask >>= 1) {
         if ((layerMask & 1) != 0) {
-            if (type == func_0206672c(layer)) {
-                func_02066744(layer, state);
-                func_02066540(layer);
+            if (type == GetLineScrollLayerType(layer)) {
+                SetLineScrollLayerState(layer, state);
+                ResetLineScrollBgOffset(layer);
             }
         }
     }
 }
 
 s32 CanStartLineScroll(LineScrollMgr *mgr, s32 layer, u32 priority) {
-    if (func_0206675c(layer) == LINE_SCROLL_STATE_IDLE) {
+    if (GetLineScrollLayerState(layer) == LINE_SCROLL_STATE_IDLE) {
         return TRUE;
     }
     return mgr->mLayerPriority[layer] <= priority;

@@ -1029,7 +1029,7 @@ public:
     /* 0x000c */ BillboardPool mUnk_0c;
     /* 0x5614 */ ShadowMgr mUnk_5614;
     /* 0x56b8 */ CharacterMgr mUnk_56b8;
-    /* 0x5a08 */ Unk020f44cc mUnk_5a08;
+    /* 0x5a08 */ BgAffineMgr mUnk_5a08;
     /* 0x5ac8 */ GeneList mUnk_5ac8;
     /* 0x5adc */ EffectColorAnimMgr mUnk_5adc;
     /* 0x5af0 */ EffectSoundQueue mUnk_5af0;

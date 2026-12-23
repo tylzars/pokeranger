@@ -93,7 +93,7 @@ static char data_020ed69c[] = "window/msgwin0_cg.dat";
 static char data_020ed6cc[] = "window/msgwin1_cg.dat";
 static Unk020eda40 data_020eda40[8][2] = {
     QueueBg0ScreenUpload,    QueueBg0CharsUpload,    QueueBg1ScreenUpload,    QueueBg1CharsUpload,
-    func_020546e4,           func_02055050,          func_020546b4,           func_02055020,
+    QueueBg2ScreenUpload,    QueueBg2CharsUpload,    QueueBg3ScreenUpload,    QueueBg3CharsUpload,
     QueueSubBg0ScreenUpload, QueueSubBg0CharsUpload, QueueSubBg1ScreenUpload, QueueSubBg1CharsUpload,
     QueueSubBg2ScreenUpload, QueueSubBg2CharsUpload, QueueSubBg3ScreenUpload, QueueSubBg3CharsUpload,
 };

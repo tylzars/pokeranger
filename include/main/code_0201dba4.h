@@ -217,6 +217,7 @@ public:
 };
 
 #include "main/code_0201f034.h"
+#include "main/code_0206672c.h"
 
 class ModeTitle;
 class ModeField;

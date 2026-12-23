@@ -284,8 +284,8 @@ s32 ModeField::IsMenuRequestDone() {
 }
 
 void ModeFieldVBlank() {
-    if (data_020f44cc != 0) {
-        data_020f44cc->func_02053f70();
+    if (gBgAffineMgr != 0) {
+        gBgAffineMgr->CopyNextToCurrent();
     }
     *(u32 *) ((u8 *) &data_027c0000 + 0x3ff8) |= 1;
 }
@@ -4514,7 +4514,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                     StartFollowerRunsToPosition(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex), 0);
                 } else {
                     if (a->mUnk_80 != 0) {
-                        func_02054120(a->mUnk_1c->mUnk_19dc, a->mUnk_80);
+                        StartMapBgAnim(a->mUnk_1c->mUnk_19dc, a->mUnk_80);
                     } else if (a->mUnk_84 == 2) {
                         Pokemon *p =
                             (Pokemon *) ((Unk020fb90c *) a->mUnk_1c->func_ov002_021061b8())->func_ov002_021061b4();
@@ -5204,7 +5204,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 GetPlayerCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex))->mUnk_2fc.mDisabled = 1;
             }
             if (a->mUnk_80 != 0) {
-                func_02054120(a->mUnk_1c->mUnk_19dc, a->mUnk_80);
+                StartMapBgAnim(a->mUnk_1c->mUnk_19dc, a->mUnk_80);
             } else if (a->mUnk_84 == 2) {
                 Pokemon *p = (Pokemon *) ((Unk020fb90c *) a->mUnk_1c->func_ov002_021061b8())->func_ov002_021061b4();
                 while (p != 0) {
@@ -5364,7 +5364,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             a->mModeField->func_v83(func_0204769c(gMapMgr, func_ov002_021001a4_inline12(a->mUnk_1c), a->mUnk_1c), 0);
             if (a->mUnk_a8 != 0) {
                 if (record->mUnk_14 != 0) {
-                    func_02054120(a->mUnk_1c->mUnk_19dc, record->mUnk_14);
+                    StartMapBgAnim(a->mUnk_1c->mUnk_19dc, record->mUnk_14);
                 } else if (record->mUnk_0e == 2) {
                     Pokemon *p = (Pokemon *) ((Unk020fb90c *) a->mUnk_1c->func_ov002_021061b8())->func_ov002_021061b4();
                     while (p != 0) {
@@ -9882,7 +9882,7 @@ void Unk020fb90c::func_ov002_020fc014(s32 b, Unk02003260A *c, Unk02003260A *d, s
     Unk02003260A *p;
     Unk02003260A *q;
     if (b != 0) {
-        gShadowMgr->mUnk_00 = 1;
+        gShadowMgr->mHidden = 1;
         for (p = (Unk02003260A *) mUnk_1c->mUnk_1920.mUnk_00; p != 0; p = p->mUnk_484) {
             if (e != 0 || p->vfunc_08() == 2) {
                 SetCharacterHidden((Character *) p, 1);
@@ -9904,7 +9904,7 @@ void Unk020fb90c::func_ov002_020fc014(s32 b, Unk02003260A *c, Unk02003260A *d, s
             SetCharacterHidden((Character *) p, 1);
         }
     } else {
-        gShadowMgr->mUnk_00 = 0;
+        gShadowMgr->mHidden = 0;
         for (p = (Unk02003260A *) mUnk_1c->mUnk_1920.mUnk_00; p != 0; p = p->mUnk_484) {
             SetCharacterHidden((Character *) p, 0);
         }

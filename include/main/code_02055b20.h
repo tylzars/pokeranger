@@ -58,7 +58,7 @@ struct BgAnim {
     /* 3c */ s32 mWaitTimer;
 };
 
-extern const Unk02096248D gEmptyBgAnimBounds;
+extern const BgAnimBounds gEmptyBgAnimBounds;
 
-Unk02096248D ComputeBgAnimBounds(BgAnimCommand **scripts, s32 width, u32 tileBytes);
+BgAnimBounds ComputeBgAnimBounds(BgAnimCommand **scripts, s32 width, u32 tileBytes);
 s32 AdvanceBgAnim(BgAnim *anim, s32 background, s32 vramOffset);

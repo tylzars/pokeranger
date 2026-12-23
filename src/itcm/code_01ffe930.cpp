@@ -35,14 +35,14 @@ extern "C" void ApplyLineScrollsAtHBlank(u32 unused) {
     ((u32 *) data_027c0000 + 0xc00)[0x3fe] |= 2;
     line = reg_GX_VCOUNT;
     if (line < 192) {
-        for (i = 0; i < 8; i++) {
-            switch (func_0206672c(i)) {
-                case 0:
+        for (i = 0; i < LINE_SCROLL_LAYER_COUNT; i++) {
+            switch (GetLineScrollLayerType(i)) {
+                case LINE_SCROLL_TYPE_NONE:
                     break;
-                case 1:
-                    func_0206634c(line, i);
+                case LINE_SCROLL_TYPE_WAVE:
+                    ApplyLineScrollWave(line, i);
                     break;
-                case 2:
+                case LINE_SCROLL_TYPE_SPLIT:
                     ApplySplitLineScroll(line, i);
                     break;
             }

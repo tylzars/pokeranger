@@ -60,15 +60,15 @@ void SetShadowSize(Shadow *shadow, s32 size) {
     sizeClass = (Unk02090a4cA) shadow->mSizeClass;
     shadow->mPaletteAddress = GetVramPaletteOffset(&gShadowMgr->mUnk_04[sizeClass]);
     sizeClass = (Unk02090a4cA) shadow->mSizeClass;
-    s32 x = gShadowMgr->mUnk_34[sizeClass].mUnk_00 << 5;
+    s32 x = gShadowMgr->mSizeClasses[sizeClass].mOffsetX << 5;
     shadow->mOffsetX = ((s64) x * shadow->mScaleX + 0x800) >> 12;
     sizeClass = (Unk02090a4cA) shadow->mSizeClass;
-    s32 y = gShadowMgr->mUnk_34[sizeClass].mUnk_01 << 5;
+    s32 y = gShadowMgr->mSizeClasses[sizeClass].mOffsetY << 5;
     shadow->mOffsetY = ((s64) y * shadow->mScaleY + 0x800) >> 12;
     sizeClass = (Unk02090a4cA) shadow->mSizeClass;
-    shadow->mSizeShiftS = gShadowMgr->mUnk_34[sizeClass].mUnk_02;
+    shadow->mSizeShiftS = gShadowMgr->mSizeClasses[sizeClass].mSizeShiftS;
     sizeClass = (Unk02090a4cA) shadow->mSizeClass;
-    shadow->mSizeShiftT = gShadowMgr->mUnk_34[sizeClass].mUnk_03;
+    shadow->mSizeShiftT = gShadowMgr->mSizeClasses[sizeClass].mSizeShiftT;
     shadow->mQuadWidth = (0x1000 << shadow->mSizeShiftS) >> 4;
     shadow->mQuadHeight = -(0x1000 << shadow->mSizeShiftT) >> 4;
 }

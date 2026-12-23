@@ -12,4 +12,4 @@ struct LineScrollMgr;
 s32 CanStartLineScroll(LineScrollMgr *mgr, s32 layer, u32 priority);
 void StopLineScrollsOfKind(LineScrollMgr *mgr, u32 layerMask, s32 type);
 void StopLineScrollWaves(LineScrollMgr *mgr, u32 layerMask);
-void func_02066540(s32 a);
+void ResetLineScrollBgOffset(s32 layer);

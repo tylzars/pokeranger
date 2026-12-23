@@ -2,16 +2,16 @@
 
 #include "types.h"
 
-void func_0206634c(s32 a, s32 b);
-void func_02066480(s32 a, s32 b);
-void func_020665b0(s32 a, s32 b);
-void func_020665dc(s32 a, s32 b);
-void func_02066584(s32 a, s32 b);
-void func_02066608(s32 a, s32 b);
-void func_02066634(s32 a, s32 b);
-void func_02066660(s32 a, s32 b);
-void func_0206668c(s32 a, s32 b);
-void func_020666b8(s32 a, s32 b);
-void func_020666e4(s32 a, s32 b);
-s32 func_020666fc(s32 a);
-void func_02066714(s32 a, s32 b);
+void ApplyLineScrollWave(s32 line, s32 layer);
+void WriteShiftedBgAffineX(s32 layer, s32 shift);
+void SetMainBg1Offset(s32 x, s32 y);
+void SetMainBg2Offset(s32 x, s32 y);
+void SetMainBg0Offset(s32 x, s32 y);
+void SetMainBg3Offset(s32 x, s32 y);
+void SetSubBg0Offset(s32 x, s32 y);
+void SetSubBg1Offset(s32 x, s32 y);
+void SetSubBg2Offset(s32 x, s32 y);
+void SetSubBg3Offset(s32 x, s32 y);
+void SetLineScrollLayerAffine(s32 layer, s32 affine);
+BOOL GetLineScrollLayerAffine(s32 layer);
+void SetLineScrollLayerType(s32 layer, s32 type);

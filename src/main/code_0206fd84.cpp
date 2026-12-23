@@ -109,6 +109,7 @@
 #include "main/code_0206a390.h"
 #include "main/code_020b2bd4.h"
 #include "fixed_vector_math.h"
+#include "main/code_0206672c.h"
 
 static char data_020e9094[] = "menubg/menu_capture3_nPalt.dat";
 static char data_020e8d70[] = "menu/icon_profile.dat";
@@ -8408,7 +8409,7 @@ MenuFile::MenuFile(const Unk020737c8D &a)
     func_0207dae0();
     ((ModeMgr *) data_020f18c8)->func_0201e7f8(0, 0);
     AddStat(gPlayStats, 0x1100000f, 1);
-    StopLineScrollsOfKind(gLineScrollMgr, 16, 2);
+    StopLineScrollsOfKind(gLineScrollMgr, 16, LINE_SCROLL_TYPE_SPLIT);
     SetupLineScrollSplit(gLineScrollMgr, 16, 18, 3, 127);
     if (func_0207e270_inline2(&f) != 0) {
         FS_CloseFile(&f);
@@ -8504,7 +8505,7 @@ MenuFile::~MenuFile() {
     QueueCallTwoArgs(gCallQueue, 128, 0, 0);
     QueueCallTwoArgs(gCallQueue, 129, 0, 0);
     ((ModeMgr *) data_020f18c8)->func_0201e7f8(0, 1);
-    StopLineScrollsOfKind(gLineScrollMgr, 16, 2);
+    StopLineScrollsOfKind(gLineScrollMgr, 16, LINE_SCROLL_TYPE_SPLIT);
     SetupLineScrollSplit(gLineScrollMgr, 16, 8, 7, 127);
 }
 
@@ -12184,7 +12185,7 @@ MenuCapture::MenuCapture(const Unk020737c8D &a)
         func_020765e0(this, 0);
         func_02076508(this, 0);
     }
-    StopLineScrollsOfKind(gLineScrollMgr, 16, 2);
+    StopLineScrollsOfKind(gLineScrollMgr, 16, LINE_SCROLL_TYPE_SPLIT);
     if (func_02077398_inline2(&d)) {
         FS_CloseFile(&d);
     }

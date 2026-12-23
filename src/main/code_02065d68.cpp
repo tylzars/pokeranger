@@ -23,18 +23,18 @@ LineScrollMgr *InitLineScroll(LineScrollMgr *mgr) {
     state = layer;
     type = layer;
     priority = layer;
-    for (; layer < 8; layer++) {
-        func_02066744(layer, state);
-        func_02066714(layer, type);
+    for (; layer < LINE_SCROLL_LAYER_COUNT; layer++) {
+        SetLineScrollLayerState(layer, state);
+        SetLineScrollLayerType(layer, type);
         mgr->mLayerPriority[layer] = priority;
     }
-    SetLineScrollEnabled(mgr, 1);
+    SetLineScrollEnabled(mgr, TRUE);
     return mgr;
 }
 
 void UpdateLineScrollWave(LineScrollMgr *mgr, s32 layer) {
     u32 *params = (u32 *) &gLineScrollLayers[layer].mOffset;
-    switch (func_0206675c(layer)) {
+    switch (GetLineScrollLayerState(layer)) {
         case LINE_SCROLL_STATE_STARTING:
             if (params[4] > 16) {
                 params[1] += (params[4] >> 4) + 1;
@@ -42,14 +42,14 @@ void UpdateLineScrollWave(LineScrollMgr *mgr, s32 layer) {
                 params[1] = params[1] + 1;
             }
             if (params[1] > params[4]) {
-                func_02066744(layer, LINE_SCROLL_STATE_RUNNING);
+                SetLineScrollLayerState(layer, LINE_SCROLL_STATE_RUNNING);
                 params[1] = params[4];
             }
             if (params[5] != 0) {
                 u32 oldOffset = params[0];
                 params[0] = oldOffset + 1;
                 if (oldOffset > params[5]) {
-                    func_02066744(layer, LINE_SCROLL_STATE_DONE);
+                    SetLineScrollLayerState(layer, LINE_SCROLL_STATE_DONE);
                     params[1] = 0;
                 }
             }
@@ -57,10 +57,10 @@ void UpdateLineScrollWave(LineScrollMgr *mgr, s32 layer) {
         case LINE_SCROLL_STATE_RUNNING:
             if (params[5] != 0) {
                 if (params[0] > params[5]) {
-                    func_02066744(layer, LINE_SCROLL_STATE_DONE);
+                    SetLineScrollLayerState(layer, LINE_SCROLL_STATE_DONE);
                     params[1] = 0;
                 } else if (params[0] > params[5] - 16) {
-                    func_02066744(layer, LINE_SCROLL_STATE_ENDING);
+                    SetLineScrollLayerState(layer, LINE_SCROLL_STATE_ENDING);
                 }
                 params[0] = params[0] + 1;
             }
@@ -72,22 +72,22 @@ void UpdateLineScrollWave(LineScrollMgr *mgr, s32 layer) {
                 params[1] = params[1] - 1;
             }
             if ((s32) params[1] <= 0) {
-                func_02066744(layer, LINE_SCROLL_STATE_DONE);
+                SetLineScrollLayerState(layer, LINE_SCROLL_STATE_DONE);
                 params[1] = 0;
             }
             break;
         case LINE_SCROLL_STATE_DONE:
-            func_02066744(layer, LINE_SCROLL_STATE_IDLE);
+            SetLineScrollLayerState(layer, LINE_SCROLL_STATE_IDLE);
             break;
     }
 }
 
 void UpdateLineScrollSplit(LineScrollMgr *mgr, s32 layer) {
     s32 *params = &gLineScrollLayers[layer].mOffset;
-    switch (func_0206675c(layer)) {
+    switch (GetLineScrollLayerState(layer)) {
         case LINE_SCROLL_STATE_STARTING:
             if (params[3] == 0) {
-                func_02066744(layer, LINE_SCROLL_STATE_RUNNING);
+                SetLineScrollLayerState(layer, LINE_SCROLL_STATE_RUNNING);
                 params[3] = params[4];
                 return;
             }
@@ -102,7 +102,7 @@ void UpdateLineScrollSplit(LineScrollMgr *mgr, s32 layer) {
             return;
         case LINE_SCROLL_STATE_ENDING:
             if (params[3] == 0) {
-                func_02066744(layer, LINE_SCROLL_STATE_DONE);
+                SetLineScrollLayerState(layer, LINE_SCROLL_STATE_DONE);
                 params[3] = params[4];
                 return;
             }
@@ -113,26 +113,26 @@ void UpdateLineScrollSplit(LineScrollMgr *mgr, s32 layer) {
             return;
         case LINE_SCROLL_STATE_DONE:
             mgr->mSplitOffset = params[0];
-            func_02066744(layer, LINE_SCROLL_STATE_IDLE);
+            SetLineScrollLayerState(layer, LINE_SCROLL_STATE_IDLE);
             return;
     }
 }
 
 void UpdateLineScrolls(LineScrollMgr *mgr) {
-    s32 anyRunning = 0;
+    BOOL anyRunning = FALSE;
     u32 layer = 0;
-    s32 running = 1;
-    for (; layer < 8; layer++) {
-        switch (func_0206672c(layer)) {
-            case 1:
+    BOOL running = TRUE;
+    for (; layer < LINE_SCROLL_LAYER_COUNT; layer++) {
+        switch (GetLineScrollLayerType(layer)) {
+            case LINE_SCROLL_TYPE_WAVE:
                 UpdateLineScrollWave(mgr, layer);
-                if (func_0206675c(layer) != LINE_SCROLL_STATE_IDLE) {
+                if (GetLineScrollLayerState(layer) != LINE_SCROLL_STATE_IDLE) {
                     anyRunning = running;
                 }
                 break;
-            case 2:
+            case LINE_SCROLL_TYPE_SPLIT:
                 UpdateLineScrollSplit(mgr, layer);
-                if (func_0206675c(layer) != LINE_SCROLL_STATE_IDLE) {
+                if (GetLineScrollLayerState(layer) != LINE_SCROLL_STATE_IDLE) {
                     anyRunning = running;
                 }
                 break;
@@ -173,14 +173,14 @@ s32 IsLineScrollLayerAffine(LineScrollMgr *mgr, s32 layer) {
 void StartLineScrollWave(LineScrollMgr *mgr, u32 layerMask, s32 amplitude, s32 frequencyShift, s32 speed,
                          s32 offsetLimit, s32 priority) {
     u32 layer = 0;
-    for (; layer < 8; layer++, layerMask >>= 1) {
+    for (; layer < LINE_SCROLL_LAYER_COUNT; layer++, layerMask >>= 1) {
         if ((layerMask & 1) != 0) {
             if (CanStartLineScroll(mgr, layer, *(s32 *) &priority) != 0) {
-                s32 affine = IsLineScrollLayerAffine(mgr, layer);
+                BOOL affine = IsLineScrollLayerAffine(mgr, layer);
                 mgr->mLayerPriority[layer] = *(s32 *) &priority;
-                func_02066744(layer, LINE_SCROLL_STATE_STARTING);
-                func_02066714(layer, 1);
-                func_020666e4(layer, affine);
+                SetLineScrollLayerState(layer, LINE_SCROLL_STATE_STARTING);
+                SetLineScrollLayerType(layer, LINE_SCROLL_TYPE_WAVE);
+                SetLineScrollLayerAffine(layer, affine);
                 gLineScrollLayers[layer].mOffset = 0;
                 gLineScrollLayers[layer].mAmplitude = 0;
                 gLineScrollLayers[layer].mSpeed = (s32) speed;
@@ -194,16 +194,16 @@ void StartLineScrollWave(LineScrollMgr *mgr, u32 layerMask, s32 amplitude, s32 f
 
 void SetupLineScrollSplit(LineScrollMgr *mgr, u32 layerMask, s32 speed, s32 frameCount, s32 priority) {
     u32 layer = 0;
-    for (; layer < 8; layer++, layerMask >>= 1) {
+    for (; layer < LINE_SCROLL_LAYER_COUNT; layer++, layerMask >>= 1) {
         if ((layerMask & 1) != 0) {
             if (CanStartLineScroll(mgr, layer, priority) != 0) {
-                s32 affine;
-                func_02066540(layer);
+                BOOL affine;
+                ResetLineScrollBgOffset(layer);
                 affine = IsLineScrollLayerAffine(mgr, layer);
                 mgr->mLayerPriority[layer] = *(s32 *) &priority;
-                func_02066744(layer, LINE_SCROLL_STATE_IDLE);
-                func_02066714(layer, 2);
-                func_020666e4(layer, affine);
+                SetLineScrollLayerState(layer, LINE_SCROLL_STATE_IDLE);
+                SetLineScrollLayerType(layer, LINE_SCROLL_TYPE_SPLIT);
+                SetLineScrollLayerAffine(layer, affine);
                 gLineScrollLayers[layer].mOffset = 0;
                 gLineScrollLayers[layer].mAmplitude = 0;
                 gLineScrollLayers[layer].mSpeed = speed;

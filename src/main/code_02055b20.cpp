@@ -34,34 +34,34 @@ s32 AdvanceBgAnim(BgAnim *anim, s32 background, s32 vramOffset) {
                     break;
 
                 case BG_ANIM_ROTATE_UP: {
-                    BgAnimCommand *q = anim->mCommand;
-                    u16 *p = anim->mPalette + q->mPaletteRow * 16 + q->mFirstColor;
-                    s32 n = q->mLastColor - q->mFirstColor;
-                    u16 *e = p + n;
-                    u16 t = *e;
-                    while (e > p) {
-                        *e = e[-1];
-                        e--;
+                    BgAnimCommand *command = anim->mCommand;
+                    u16 *first = anim->mPalette + command->mPaletteRow * 16 + command->mFirstColor;
+                    s32 span = command->mLastColor - command->mFirstColor;
+                    u16 *end = first + span;
+                    u16 saved = *end;
+                    while (end > first) {
+                        *end = end[-1];
+                        end--;
                     }
 
-                    *p = t;
+                    *first = saved;
                     anim->mCommand++;
                     changed = BG_ANIM_PALETTE_CHANGED;
                     break;
                 }
 
                 case BG_ANIM_ROTATE_DOWN: {
-                    BgAnimCommand *q = anim->mCommand;
-                    u16 *p = anim->mPalette + q->mPaletteRow * 16 + q->mFirstColor;
-                    s32 n = q->mLastColor - q->mFirstColor;
-                    u16 *e = p + n;
-                    u16 t = *p;
-                    while (p < e) {
-                        *p = p[1];
-                        p++;
+                    BgAnimCommand *command = anim->mCommand;
+                    u16 *first = anim->mPalette + command->mPaletteRow * 16 + command->mFirstColor;
+                    s32 span = command->mLastColor - command->mFirstColor;
+                    u16 *end = first + span;
+                    u16 saved = *first;
+                    while (first < end) {
+                        *first = first[1];
+                        first++;
                     }
 
-                    *e = t;
+                    *end = saved;
                     anim->mCommand++;
                     changed = BG_ANIM_PALETTE_CHANGED;
                     break;
@@ -69,50 +69,52 @@ s32 AdvanceBgAnim(BgAnim *anim, s32 background, s32 vramOffset) {
 
                 case BG_ANIM_COPY_TILES:
                     if (background != -1) {
-                        BgAnimCommand *q = anim->mCommand;
-                        u16 v1 = q->mRectStart;
-                        u16 v2 = q->mRectEnd;
-                        u16 v3 = q->mDestPosition;
-                        s32 e = v1 & 15;
-                        s32 g = v2 & 15;
-                        s32 h = v2 >> 4;
-                        s32 k = v3 & 15;
-                        s32 l = v3 >> 4;
-                        s32 m = e;
-                        s32 f = v1 >> 4;
-                        s32 n;
-                        u32 o;
-                        s32 v;
-                        s32 w;
-                        s32 x;
-                        s32 u;
-                        u8 *y;
-                        if (e > g) {
-                            m = g;
-                            g = e;
+                        BgAnimCommand *command = anim->mCommand;
+                        u16 rectStart = command->mRectStart;
+                        u16 rectEnd = command->mRectEnd;
+                        u16 destPosition = command->mDestPosition;
+                        s32 startCol = rectStart & 15;
+                        s32 endCol = rectEnd & 15;
+                        s32 endRow = rectEnd >> 4;
+                        s32 destCol = destPosition & 15;
+                        s32 destRow = destPosition >> 4;
+                        s32 firstCol = startCol;
+                        s32 firstRow = rectStart >> 4;
+                        s32 originX;
+                        u32 rowCount;
+                        s32 sheetWidth;
+                        s32 destOffset;
+                        s32 rowBytes;
+                        s32 row;
+                        u8 *dest;
+                        if (startCol > endCol) {
+                            firstCol = endCol;
+                            endCol = startCol;
                         }
-                        if (f > h) {
-                            s32 z = f;
-                            f = h;
-                            h = z;
+                        if (firstRow > endRow) {
+                            s32 swapRow = firstRow;
+                            firstRow = endRow;
+                            endRow = swapRow;
                         }
-                        n = anim->mOriginX;
-                        f -= anim->mOriginY;
-                        g -= n;
-                        m -= n;
-                        x = anim->mTileBytes * (g - m + 1);
-                        h -= anim->mOriginY;
-                        o = h - f + 1;
-                        v = anim->mSourceMaxX - n + 1;
-                        for (u = 0; u < o; u++) {
-                            w = anim->mTileBytes * (k + (l + u << 4));
-                            y = anim->mChars + w;
-                            MI_CpuCopy8(anim->mSourceChars + anim->mTileBytes * (v * (f + u) + m), y, x);
-                            DC_FlushRange(y, x);
+                        originX = anim->mOriginX;
+                        firstRow -= anim->mOriginY;
+                        endCol -= originX;
+                        firstCol -= originX;
+                        rowBytes = anim->mTileBytes * (endCol - firstCol + 1);
+                        endRow -= anim->mOriginY;
+                        rowCount = endRow - firstRow + 1;
+                        sheetWidth = anim->mSourceMaxX - originX + 1;
+                        for (row = 0; row < rowCount; row++) {
+                            destOffset = anim->mTileBytes * (destCol + (destRow + row << 4));
+                            dest = anim->mChars + destOffset;
+                            MI_CpuCopy8(anim->mSourceChars +
+                                            anim->mTileBytes * (sheetWidth * (firstRow + row) + firstCol),
+                                        dest, rowBytes);
+                            DC_FlushRange(dest, rowBytes);
                             if (background == 2) {
-                                QueueCallThreeArgs(gCallQueue, 64, (s32) y, vramOffset + w, x);
+                                QueueCallThreeArgs(gCallQueue, 64, (s32) dest, vramOffset + destOffset, rowBytes);
                             } else if (background == 3) {
-                                QueueCallThreeArgs(gCallQueue, 65, (s32) y, vramOffset + w, x);
+                                QueueCallThreeArgs(gCallQueue, 65, (s32) dest, vramOffset + destOffset, rowBytes);
                             }
                         }
                     }
@@ -122,56 +124,56 @@ s32 AdvanceBgAnim(BgAnim *anim, s32 background, s32 vramOffset) {
 
                 case BG_ANIM_WRITE_MAP:
                     if (background != -1) {
-                        BgAnimCommand *q;
-                        u16 v1;
-                        u16 v2;
-                        u32 k;
-                        u32 w;
-                        u16 v3;
-                        u16 v4;
-                        s32 e;
-                        s32 m;
-                        s32 f;
-                        s32 g;
-                        s32 h;
-                        u32 v;
-                        u32 u;
-                        u32 o;
-                        u16 *y;
-                        u16 *z;
-                        q = anim->mCommand;
-                        v3 = q->mDestPosition;
-                        v1 = q->mRectStart;
-                        e = v1 & 15;
-                        m = e;
-                        v2 = q->mRectEnd;
-                        g = v2 & 15;
-                        f = v1 >> 4;
-                        v4 = q[1].mOpcode;
-                        h = v2 >> 4;
-                        if (e > g) {
-                            m = g;
-                            g = e;
+                        BgAnimCommand *command;
+                        u16 rectStart;
+                        u16 rectEnd;
+                        u32 tile;
+                        u32 col;
+                        u16 destCol;
+                        u16 destRow;
+                        s32 startCol;
+                        s32 firstCol;
+                        s32 firstRow;
+                        s32 endCol;
+                        s32 endRow;
+                        u32 colCount;
+                        u32 row;
+                        u32 rowCount;
+                        u16 *dest;
+                        u16 *entry;
+                        command = anim->mCommand;
+                        destCol = command->mDestPosition;
+                        rectStart = command->mRectStart;
+                        startCol = rectStart & 15;
+                        firstCol = startCol;
+                        rectEnd = command->mRectEnd;
+                        endCol = rectEnd & 15;
+                        firstRow = rectStart >> 4;
+                        destRow = command[1].mOpcode;
+                        endRow = rectEnd >> 4;
+                        if (startCol > endCol) {
+                            firstCol = endCol;
+                            endCol = startCol;
                         }
-                        if (f > h) {
-                            s32 t = f;
-                            f = h;
-                            h = t;
+                        if (firstRow > endRow) {
+                            s32 swapRow = firstRow;
+                            firstRow = endRow;
+                            endRow = swapRow;
                         }
-                        v = g - m + 1;
-                        o = h - f + 1;
-                        for (u = 0; u < o; u++) {
-                            k = f + u;
-                            k = m + (k << 4);
-                            j = anim->mMapWidth * (v4 + u);
-                            y = anim->mScreenMap + j;
-                            y += v3;
-                            z = y;
-                            for (w = 0; w < v; w++, z++) {
-                                *z = k + w;
+                        colCount = endCol - firstCol + 1;
+                        rowCount = endRow - firstRow + 1;
+                        for (row = 0; row < rowCount; row++) {
+                            tile = firstRow + row;
+                            tile = firstCol + (tile << 4);
+                            j = anim->mMapWidth * (destRow + row);
+                            dest = anim->mScreenMap + j;
+                            dest += destCol;
+                            entry = dest;
+                            for (col = 0; col < colCount; col++, entry++) {
+                                *entry = tile + col;
                             }
 
-                            DC_FlushRange(y, v);
+                            DC_FlushRange(dest, colCount);
                         }
                     }
                     anim->mCommand += 2;
@@ -186,8 +188,8 @@ s32 AdvanceBgAnim(BgAnim *anim, s32 background, s32 vramOffset) {
 }
 
 // Color range of the rotate commands and tile rectangle of the copy commands, over scripts 1 onward.
-Unk02096248D ComputeBgAnimBounds(BgAnimCommand **scripts, s32 width, u32 tileBytes) {
-    Unk02096248D bounds = gEmptyBgAnimBounds;
+BgAnimBounds ComputeBgAnimBounds(BgAnimCommand **scripts, s32 width, u32 tileBytes) {
+    BgAnimBounds bounds = gEmptyBgAnimBounds;
     BgAnimCommand **list = scripts;
     s32 i;
     BgAnimCommand *command;
@@ -205,63 +207,63 @@ Unk02096248D ComputeBgAnimBounds(BgAnimCommand **scripts, s32 width, u32 tileByt
                         command = NULL;
                         break;
                     case BG_ANIM_ROTATE_UP: {
-                        u16 x = command->mFirstColor + (command->mPaletteRow << 4);
-                        u16 y = command->mLastColor - command->mFirstColor + x;
-                        if (bounds.mUnk_00 == -1) {
-                            bounds.mUnk_00 = x;
-                            bounds.mUnk_02 = y;
+                        u16 first = command->mFirstColor + (command->mPaletteRow << 4);
+                        u16 last = command->mLastColor - command->mFirstColor + first;
+                        if (bounds.mFirstColor == -1) {
+                            bounds.mFirstColor = first;
+                            bounds.mLastColor = last;
                         } else {
-                            if (bounds.mUnk_00 > x) {
-                                bounds.mUnk_00 = x;
+                            if (bounds.mFirstColor > first) {
+                                bounds.mFirstColor = first;
                             }
-                            if (bounds.mUnk_02 < y) {
-                                bounds.mUnk_02 = y;
+                            if (bounds.mLastColor < last) {
+                                bounds.mLastColor = last;
                             }
                         }
                         command++;
                         break;
                     }
                     case BG_ANIM_ROTATE_DOWN: {
-                        u16 x = command->mFirstColor + (command->mPaletteRow << 4);
-                        u16 y = command->mLastColor - command->mFirstColor + x;
-                        if (bounds.mUnk_00 == -1) {
-                            bounds.mUnk_00 = x;
-                            bounds.mUnk_02 = y;
+                        u16 first = command->mFirstColor + (command->mPaletteRow << 4);
+                        u16 last = command->mLastColor - command->mFirstColor + first;
+                        if (bounds.mFirstColor == -1) {
+                            bounds.mFirstColor = first;
+                            bounds.mLastColor = last;
                         } else {
-                            if (bounds.mUnk_00 > x) {
-                                bounds.mUnk_00 = x;
+                            if (bounds.mFirstColor > first) {
+                                bounds.mFirstColor = first;
                             }
-                            if (bounds.mUnk_02 < y) {
-                                bounds.mUnk_02 = y;
+                            if (bounds.mLastColor < last) {
+                                bounds.mLastColor = last;
                             }
                         }
                         command++;
                         break;
                     }
                     case BG_ANIM_COPY_TILES: {
-                        u16 x = command->mRectStart;
-                        u16 y = command->mRectEnd;
-                        s32 e = x & 15;
-                        s32 f = x >> 4;
-                        s32 g = y & 15;
-                        s32 h = y >> 4;
-                        if (bounds.mUnk_0c[0] == -1) {
-                            bounds.mUnk_0c[0] = e;
-                            bounds.mUnk_0c[1] = f;
-                            bounds.mUnk_0c[2] = g;
-                            bounds.mUnk_0c[3] = h;
+                        u16 rectStart = command->mRectStart;
+                        u16 rectEnd = command->mRectEnd;
+                        s32 left = rectStart & 15;
+                        s32 top = rectStart >> 4;
+                        s32 right = rectEnd & 15;
+                        s32 bottom = rectEnd >> 4;
+                        if (bounds.mTileRect[0] == -1) {
+                            bounds.mTileRect[0] = left;
+                            bounds.mTileRect[1] = top;
+                            bounds.mTileRect[2] = right;
+                            bounds.mTileRect[3] = bottom;
                         } else {
-                            if (bounds.mUnk_0c[0] > e) {
-                                bounds.mUnk_0c[0] = e;
+                            if (bounds.mTileRect[0] > left) {
+                                bounds.mTileRect[0] = left;
                             }
-                            if (bounds.mUnk_0c[1] > f) {
-                                bounds.mUnk_0c[1] = f;
+                            if (bounds.mTileRect[1] > top) {
+                                bounds.mTileRect[1] = top;
                             }
-                            if (bounds.mUnk_0c[2] < g) {
-                                bounds.mUnk_0c[2] = g;
+                            if (bounds.mTileRect[2] < right) {
+                                bounds.mTileRect[2] = right;
                             }
-                            if (bounds.mUnk_0c[3] < h) {
-                                bounds.mUnk_0c[3] = h;
+                            if (bounds.mTileRect[3] < bottom) {
+                                bounds.mTileRect[3] = bottom;
                             }
                         }
                         command++;
@@ -277,4 +279,4 @@ Unk02096248D ComputeBgAnimBounds(BgAnimCommand **scripts, s32 width, u32 tileByt
     return bounds;
 }
 
-const Unk02096248D gEmptyBgAnimBounds = {{{-1, -1}}, {{-1, -1, -1, -1}}, {{-1, -1, -1, -1}}};
+const BgAnimBounds gEmptyBgAnimBounds = {{{-1, -1}}, {{-1, -1, -1, -1}}, {{-1, -1, -1, -1}}};

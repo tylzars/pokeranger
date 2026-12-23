@@ -8,75 +8,76 @@
 struct BgAnimCommand;
 class MapBg;
 
-typedef struct Unk020f44ccA {
-    /* 00 */ Unk020c1404 mUnk_00[4];
-} Unk020f44ccA;
+typedef struct BgAffineMatrices {
+    /* 00 */ Unk020c1404 mMatrices[4];
+} BgAffineMatrices;
 
-typedef struct Unk020f44ccB {
-    /* 00 */ s32 mUnk_00[4];
-} Unk020f44ccB;
+typedef struct BgScrollValues {
+    /* 00 */ s32 mValues[4];
+} BgScrollValues;
 
-typedef struct Unk020f44cc {
-    Unk020f44cc();
-    ~Unk020f44cc();
-    void func_02053f70();
+// The affine matrix and scroll position of each BG, written during the frame and copied over at VBlank.
+typedef struct BgAffineMgr {
+    BgAffineMgr();
+    ~BgAffineMgr();
+    void CopyNextToCurrent();
 
-    /* 00 */ Unk020f44ccA mUnk_00;
-    /* 40 */ Unk020f44ccB mUnk_40;
-    /* 50 */ Unk020f44ccB mUnk_50;
-    /* 60 */ Unk020f44ccA mUnk_60;
-    /* a0 */ Unk020f44ccB mUnk_a0;
-    /* b0 */ Unk020f44ccB mUnk_b0;
-} Unk020f44cc;
+    /* 00 */ BgAffineMatrices mCurrentMatrices;
+    /* 40 */ BgScrollValues mCurrentScrollX;
+    /* 50 */ BgScrollValues mCurrentScrollY;
+    /* 60 */ BgAffineMatrices mNextMatrices;
+    /* a0 */ BgScrollValues mNextScrollX;
+    /* b0 */ BgScrollValues mNextScrollY;
+} BgAffineMgr;
 
-struct Unk02053f70C {
-    /* 00 */ u32 mUnk_00_0 : 3;
-    /* 00 */ u32 mUnk_00_3 : 1;
-    /* 00 */ u32 mUnk_00_4 : 4;
-    /* 00 */ u32 mUnk_00_8 : 5;
-    /* 00 */ u32 mUnk_00_13 : 19;
+struct DispCntBgBits {
+    /* 00 */ u32 mBgMode : 3;
+    /* 00 */ u32 mBg0Is3d : 1;
+    /* 00 */ u32 pad_00_4 : 4;
+    /* 00 */ u32 mVisibleLayers : 5;
+    /* 00 */ u32 pad_00_13 : 19;
 };
 
-union Unk02053f70D {
-    /* 00 */ u32 mUnk_00;
-    /* 00 */ Unk02053f70C mUnk_00C;
+union DispCntBgWord {
+    /* 00 */ u32 mRaw;
+    /* 00 */ DispCntBgBits mBits;
 };
 
-void func_02054070(MapBg *a, BgAnimCommand *b);
-void func_0205407c(MapBg *a, BgAnimCommand *b);
-s32 func_020540ec(MapBg *a, s32 b);
-s32 func_02054120(MapBg *a, BgAnimCommand *b);
-void func_02054190(MapBg *a, u8 b);
-void func_020541b8(MapBg *a, u16 b);
-void func_020541e0(MapBg *a);
-void func_020542f8(MapBg *a, s32 b, s32 c);
-void func_02054598(MapBg *a);
-s32 func_0205459c(MapBg *a, s32 b, s32 c);
-void func_020545e0(MapBg *a, s32 b, s32 c);
-void func_020546b4(s32 a, s32 b, s32 c);
-void func_020546e4(s32 a, s32 b, s32 c);
-void func_02054714(MapBg *a, s32 b, s32 c);
-void func_02054be0(MapBg *a, s32 b, s32 c);
-void func_02054d74(MapBg *a);
-void func_02054d80(MapBg *a);
-u8 func_02054d8c(MapBg *a);
-u8 func_02054d94(MapBg *a);
+void StartMapBgAnimWrapper(MapBg *mapBg, BgAnimCommand *script);
+void StopMapBgAnim(MapBg *mapBg, BgAnimCommand *script);
+s32 StartMapBgAnimByIndex(MapBg *mapBg, s32 index);
+s32 StartMapBgAnim(MapBg *mapBg, BgAnimCommand *script);
+void SetMapBgColorsInverted(MapBg *mapBg, u8 inverted);
+void SetMapBgTintColor(MapBg *mapBg, u16 tintColor);
+void BuildMapBgPalette(MapBg *mapBg);
+void SetMapBgScroll(MapBg *mapBg, s32 scrollX, s32 scrollY);
+void NopMapBg(MapBg *mapBg);
+BOOL QueueMapBgScreenMap(MapBg *mapBg, s32 scrollX, s32 scrollY);
+void QueueBlankMapBgScreenMap(MapBg *mapBg, s32 scrollX, s32 scrollY);
+void QueueBg3ScreenUpload(s32 src, s32 destOffset, s32 size);
+void QueueBg2ScreenUpload(s32 src, s32 destOffset, s32 size);
+void QueueCellMapBgScreenMap(MapBg *mapBg, s32 scrollX, s32 scrollY);
+void QueuePlainMapBgScreenMap(MapBg *mapBg, s32 scrollX, s32 scrollY);
+void ClearMapBgPaletteUploadPending(MapBg *mapBg);
+void ClearMapBgFullUploadPending(MapBg *mapBg);
+u8 IsMapBgPaletteUploadPending(MapBg *mapBg);
+u8 IsMapBgFullUploadPending(MapBg *mapBg);
 
 struct LineScrollMgr;
 
-extern Unk020f44cc *data_020f44cc;
+extern BgAffineMgr *gBgAffineMgr;
 
-s32 func_02054d9c(MapBg *a);
-void func_02054ddc(MapBg *a);
-void func_02054e6c(MapBg *a);
-void func_02054efc(MapBg *a);
-s32 func_02054f8c(MapBg *a);
-s32 func_02054fd0(MapBg *a);
-void func_02055020(s32 a, s32 b, s32 c);
-void func_02055050(s32 a, s32 b, s32 c);
-s32 func_02055080(MapBg *a, s32 b);
-s32 func_020552dc(MapBg *a);
-void func_0205539c(MapBg *a, s32 b, s32 c, s32 d, s32 e);
+BOOL QueueMapBgPalette(MapBg *mapBg);
+void QueueBlankMapBgPalette(MapBg *mapBg);
+void QueueCellMapBgPalette(MapBg *mapBg);
+void QueuePlainMapBgPalette(MapBg *mapBg);
+BOOL QueueMapBgChars(MapBg *mapBg);
+BOOL QueueBlankMapBgChars(MapBg *mapBg);
+void QueueBg3CharsUpload(s32 src, s32 destOffset, s32 size);
+void QueueBg2CharsUpload(s32 src, s32 destOffset, s32 size);
+BOOL QueueCellMapBgChars(MapBg *mapBg, s32 uploadAll);
+BOOL QueuePlainMapBgChars(MapBg *mapBg);
+void SetMapBgLayout(MapBg *mapBg, s32 bgNumber, s32 vramMapWidth, s32 vramMapHeight, s32 charsVramSize);
 
 extern "C" void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
 

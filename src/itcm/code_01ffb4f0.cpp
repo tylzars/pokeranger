@@ -24,8 +24,8 @@ static inline s32 ComputeAbs(s32 x) {
     return x < 0 ? -x : x;
 }
 
-static inline s32 GetBgCellTiles(const Unk02096248C *info) {
-    return info->mUnk_28;
+static inline s32 GetBgCellTiles(const MapBgParams *info) {
+    return info->mCellTiles;
 }
 
 extern "C" HitNormal GetHitNormal(MapColl *probe) {
@@ -60,14 +60,14 @@ struct BgAnimBoundsData {
 };
 
 struct BgAnimSlotSetup {
-    /* 00 */ const void *mUnk_00;
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ u32 mUnk_08;
+    /* 00 */ const void *mSourcePalette;
+    /* 04 */ u32 mSourceScreenMap;
+    /* 08 */ u32 mSourceChars;
     union {
-        /* 0c */ Unk02096248D mUnk_0c;
-        /* 0c */ BgAnimBoundsData mUnk_0cA;
+        /* 0c */ BgAnimBounds mBounds;
+        /* 0c */ BgAnimBoundsData mBoundsData;
     };
-    /* 20 */ Unk02096248H mUnk_20;
+    /* 20 */ BgAnimDest mDest;
 };
 
 static inline Map *FindProbeMapContaining(MapMgr *mapMgr, Vec3 *point) {
@@ -350,44 +350,44 @@ extern "C" s32 MoveAndSlideAlongWalls(MapColl *probe, Vec3 *start, Vec3 *target,
 extern "C" void AdvanceMapBgAnims(MapBg *mapBg) {
     s32 i;
     u32 changed;
-    if (mapBg->mUnk_0c != 0) {
-        for (i = 0; i < 16; i++) {
+    if (mapBg->mCharsBlock != 0) {
+        for (i = 0; i < MAP_BG_ANIM_COUNT; i++) {
             BgAnimSlotSetup setup;
-            if (mapBg->mUnk_10.mUnk_00 != 0) {
-                setup.mUnk_00 = mapBg->mUnk_10.mUnk_14;
-                setup.mUnk_04 = mapBg->mUnk_10.mUnk_1c;
-                setup.mUnk_08 = mapBg->mUnk_10.mUnk_08;
-                setup.mUnk_0c = mapBg->mUnk_e4;
-                setup.mUnk_20.mUnk_00 = mapBg->mUnk_64;
-                setup.mUnk_20.mUnk_04 = mapBg->mUnk_68;
-                setup.mUnk_20.mUnk_08 = mapBg->mUnk_60;
-                setup.mUnk_20.mUnk_0c = mapBg->mUnk_10.mUnk_20;
-                setup.mUnk_20.mUnk_0e = mapBg->mUnk_10.mUnk_10;
+            if (mapBg->mParams.mAnimsWriteCopies != 0) {
+                setup.mSourcePalette = mapBg->mParams.mPalette;
+                setup.mSourceScreenMap = mapBg->mParams.mScreenMap;
+                setup.mSourceChars = mapBg->mParams.mChars;
+                setup.mBounds = mapBg->mAnimBounds;
+                setup.mDest.mPalette = mapBg->mPaletteCopy;
+                setup.mDest.mScreenMap = mapBg->mScreenMapCopy;
+                setup.mDest.mChars = mapBg->mCharsCopy;
+                setup.mDest.mMapWidth = mapBg->mParams.mMapWidth;
+                setup.mDest.mTileBytes = mapBg->mParams.mTileBytes;
             } else {
-                setup.mUnk_00 = mapBg->mUnk_64;
-                setup.mUnk_04 = (u32) mapBg->mUnk_68;
-                setup.mUnk_08 = (u32) mapBg->mUnk_60;
-                setup.mUnk_0c = mapBg->mUnk_e4;
-                setup.mUnk_20.mUnk_00 = (void *) mapBg->mUnk_10.mUnk_14;
-                setup.mUnk_20.mUnk_04 = (void *) mapBg->mUnk_10.mUnk_1c;
-                setup.mUnk_20.mUnk_08 = (void *) mapBg->mUnk_10.mUnk_08;
-                setup.mUnk_20.mUnk_0c = mapBg->mUnk_10.mUnk_20;
-                setup.mUnk_20.mUnk_0e = mapBg->mUnk_10.mUnk_10;
+                setup.mSourcePalette = mapBg->mPaletteCopy;
+                setup.mSourceScreenMap = (u32) mapBg->mScreenMapCopy;
+                setup.mSourceChars = (u32) mapBg->mCharsCopy;
+                setup.mBounds = mapBg->mAnimBounds;
+                setup.mDest.mPalette = (void *) mapBg->mParams.mPalette;
+                setup.mDest.mScreenMap = (void *) mapBg->mParams.mScreenMap;
+                setup.mDest.mChars = (void *) mapBg->mParams.mChars;
+                setup.mDest.mMapWidth = mapBg->mParams.mMapWidth;
+                setup.mDest.mTileBytes = mapBg->mParams.mTileBytes;
             }
-            mapBg->mUnk_f8[i].mUnk_00 = setup.mUnk_00;
-            mapBg->mUnk_f8[i].mUnk_04 = setup.mUnk_04;
-            mapBg->mUnk_f8[i].mUnk_08 = setup.mUnk_08;
-            *(BgAnimBoundsData *) &mapBg->mUnk_f8[i].mUnk_0c = setup.mUnk_0cA;
-            mapBg->mUnk_f8[i].mUnk_20 = setup.mUnk_20;
-            if (!IsBgAnimAbsentOrHeld(mapBg->mUnk_f8[i].mUnk_34)) {
-                changed =
-                    AdvanceBgAnim((BgAnim *) &mapBg->mUnk_f8[(u32) i], mapBg->mUnk_46, GetBlockOffset(mapBg->mUnk_0c));
+            mapBg->mAnims[i].mSourcePalette = setup.mSourcePalette;
+            mapBg->mAnims[i].mSourceScreenMap = setup.mSourceScreenMap;
+            mapBg->mAnims[i].mSourceChars = setup.mSourceChars;
+            *(BgAnimBoundsData *) &mapBg->mAnims[i].mBounds = setup.mBoundsData;
+            mapBg->mAnims[i].mDest = setup.mDest;
+            if (!IsBgAnimAbsentOrHeld(mapBg->mAnims[i].mCommand)) {
+                changed = AdvanceBgAnim((BgAnim *) &mapBg->mAnims[(u32) i], mapBg->mBgNumber,
+                                        GetBlockOffset(mapBg->mCharsBlock));
                 if (changed & BG_ANIM_PALETTE_CHANGED) {
-                    func_020541e0(mapBg);
-                    mapBg->mUnk_42 = TRUE;
+                    BuildMapBgPalette(mapBg);
+                    mapBg->mPaletteUploadPending = TRUE;
                 }
                 if (changed & BG_ANIM_MAP_CHANGED) {
-                    mapBg->mUnk_43 = TRUE;
+                    mapBg->mScreenMapUploadPending = TRUE;
                 }
             }
         }
@@ -398,91 +398,94 @@ extern "C" void AdvanceMapBgScroll(MapBg *mapBg) {
     s32 scrollX;
     s32 scrollY;
     if ((mapBg->mIsRegistered != 0) ? mapBg->mIsSetUp : 0) {
-        Unk02053f70D dispCnt;
-        volatile Unk02053f70D dispCntRead;
-        dispCntRead.mUnk_00 = reg_GX_DISPCNT;
-        dispCnt.mUnk_00 = dispCntRead.mUnk_00;
-        if (mapBg->mUnk_46 == 2) {
-            u32 layers = dispCnt.mUnk_00C.mUnk_00_8;
+        DispCntBgWord dispCnt;
+        volatile DispCntBgWord dispCntRead;
+        dispCntRead.mRaw = reg_GX_DISPCNT;
+        dispCnt.mRaw = dispCntRead.mRaw;
+        if (mapBg->mBgNumber == 2) {
+            u32 layers = dispCnt.mBits.mVisibleLayers;
             if ((layers & 4) == 0) {
                 QueueCallOneArg(gCallQueue, 40, layers | 4);
             }
         }
     }
-    scrollX = mapBg->mUnk_50;
-    scrollY = mapBg->mUnk_52;
-    if (scrollX < 0 || scrollY < 0 || scrollX >= (mapBg->mUnk_10.mUnk_20 << 3) ||
-        scrollY >= (mapBg->mUnk_10.mUnk_22 << 3)) {
+    scrollX = mapBg->mScrollX;
+    scrollY = mapBg->mScrollY;
+    if (scrollX < 0 || scrollY < 0 || scrollX >= (mapBg->mParams.mMapWidth << 3) ||
+        scrollY >= (mapBg->mParams.mMapHeight << 3)) {
         return;
     }
-    if (func_02054d94(mapBg)) {
-        if (mapBg->mUnk_40 == 0) {
+    if (IsMapBgFullUploadPending(mapBg)) {
+        if (mapBg->mIsActivated == 0) {
             ActivateBgHandle(mapBg);
-            mapBg->mUnk_40 = TRUE;
+            mapBg->mIsActivated = TRUE;
         }
         if ((mapBg->mIsRegistered != 0) ? mapBg->mIsSetUp : 0) {
             s32 loaded = TRUE;
-            if (func_0205459c(mapBg, scrollX, scrollY) == 0) {
+            if (QueueMapBgScreenMap(mapBg, scrollX, scrollY) == 0) {
                 loaded = FALSE;
             }
-            if (func_02054f8c(mapBg) == 0) {
+            if (QueueMapBgChars(mapBg) == 0) {
                 loaded = FALSE;
             }
-            if (func_02054d9c(mapBg) == 0) {
+            if (QueueMapBgPalette(mapBg) == 0) {
                 loaded = FALSE;
             }
             if (loaded != 0) {
-                func_02054d80(mapBg);
+                ClearMapBgFullUploadPending(mapBg);
             }
         }
     } else {
-        if (func_02054d8c(mapBg)) {
-            func_02054d9c(mapBg);
-            func_02054d74(mapBg);
+        if (IsMapBgPaletteUploadPending(mapBg)) {
+            QueueMapBgPalette(mapBg);
+            ClearMapBgPaletteUploadPending(mapBg);
         }
-        mapBg->mUnk_54 = scrollX - mapBg->mUnk_58;
-        mapBg->mUnk_56 = scrollY - mapBg->mUnk_5a;
-        if (mapBg->mUnk_10.mUnk_01 != 0 || GetBgCellTiles(&mapBg->mUnk_10) == 0) {
-            if (mapBg->mUnk_43 != 0 || ComputeAbs(mapBg->mUnk_54) > (mapBg->mUnk_48 << 2) - 128 ||
-                ComputeAbs(mapBg->mUnk_56) > (mapBg->mUnk_4a << 2) - 96) {
-                func_0205459c(mapBg, scrollX, scrollY);
+        mapBg->mWindowOffsetX = scrollX - mapBg->mLoadedScrollX;
+        mapBg->mWindowOffsetY = scrollY - mapBg->mLoadedScrollY;
+        if (mapBg->mParams.mIsBlank != 0 || GetBgCellTiles(&mapBg->mParams) == 0) {
+            if (mapBg->mScreenMapUploadPending != 0 ||
+                ComputeAbs(mapBg->mWindowOffsetX) > (mapBg->mVramMapWidth << 2) - 128 ||
+                ComputeAbs(mapBg->mWindowOffsetY) > (mapBg->mVramMapHeight << 2) - 96) {
+                QueueMapBgScreenMap(mapBg, scrollX, scrollY);
             }
-        } else if (GetBgCellTiles(&mapBg->mUnk_10) > 0) {
-            if (mapBg->mUnk_43 != 0 ||
-                ComputeAbs(mapBg->mUnk_54) > ((mapBg->mUnk_84 * mapBg->mUnk_10.mUnk_28) << 2) - 128 ||
-                ComputeAbs(mapBg->mUnk_56) > ((mapBg->mUnk_86 * mapBg->mUnk_10.mUnk_28) << 2) - 96) {
-                func_0205459c(mapBg, scrollX, scrollY);
-                func_02054f8c(mapBg);
+        } else if (GetBgCellTiles(&mapBg->mParams) > 0) {
+            if (mapBg->mScreenMapUploadPending != 0 ||
+                ComputeAbs(mapBg->mWindowOffsetX) >
+                    ((mapBg->mWindowCellWidth * mapBg->mParams.mCellTiles) << 2) - 128 ||
+                ComputeAbs(mapBg->mWindowOffsetY) >
+                    ((mapBg->mWindowCellHeight * mapBg->mParams.mCellTiles) << 2) - 96) {
+                QueueMapBgScreenMap(mapBg, scrollX, scrollY);
+                QueueMapBgChars(mapBg);
             }
         }
     }
-    if (mapBg->mUnk_10.mUnk_01 != 0) {
+    if (mapBg->mParams.mIsBlank != 0) {
         scrollX = 128;
         scrollY = 96;
-    } else if (mapBg->mUnk_10.mUnk_28 == 0) {
-        scrollX = mapBg->mUnk_54 + (mapBg->mUnk_48 << 2);
-        scrollY = mapBg->mUnk_56 + (mapBg->mUnk_4a << 2);
+    } else if (mapBg->mParams.mCellTiles == 0) {
+        scrollX = mapBg->mWindowOffsetX + (mapBg->mVramMapWidth << 2);
+        scrollY = mapBg->mWindowOffsetY + (mapBg->mVramMapHeight << 2);
     } else {
-        s32 cellTiles = GetBgCellTiles(&mapBg->mUnk_10);
-        scrollX = mapBg->mUnk_54 + ((mapBg->mUnk_84 * cellTiles) << 2);
-        scrollY = mapBg->mUnk_56 + ((mapBg->mUnk_86 * cellTiles) << 2);
+        s32 cellTiles = GetBgCellTiles(&mapBg->mParams);
+        scrollX = mapBg->mWindowOffsetX + ((mapBg->mWindowCellWidth * cellTiles) << 2);
+        scrollY = mapBg->mWindowOffsetY + ((mapBg->mWindowCellHeight * cellTiles) << 2);
     }
-    if (mapBg->mUnk_46 == 2) {
-        func_020c141c(gBg2Matrix.mUnk_00, mapBg->mUnk_e0, mapBg->mUnk_e0);
+    if (mapBg->mBgNumber == 2) {
+        func_020c141c(gBg2Matrix.mUnk_00, mapBg->mScale, mapBg->mScale);
         QueueCallFiveArgs(gCallQueue, 99, (s32) &gBg2Matrix, scrollX, scrollY, scrollX - 128, scrollY - 96);
-        Unk020f44cc *bgStates = data_020f44cc;
-        bgStates->mUnk_60.mUnk_00[2] = gBg2Matrix;
-        bgStates->mUnk_a0.mUnk_00[2] = scrollX;
-        bgStates->mUnk_b0.mUnk_00[2] = scrollY;
-        QueueCallOneArg(gCallQueue, 87, mapBg->mUnk_10.mUnk_04);
-    } else if (mapBg->mUnk_46 == 3) {
-        func_020c141c(gBg3Matrix.mUnk_00, mapBg->mUnk_e0, mapBg->mUnk_e0);
+        BgAffineMgr *bgStates = gBgAffineMgr;
+        bgStates->mNextMatrices.mMatrices[2] = gBg2Matrix;
+        bgStates->mNextScrollX.mValues[2] = scrollX;
+        bgStates->mNextScrollY.mValues[2] = scrollY;
+        QueueCallOneArg(gCallQueue, 87, mapBg->mParams.mPriority);
+    } else if (mapBg->mBgNumber == 3) {
+        func_020c141c(gBg3Matrix.mUnk_00, mapBg->mScale, mapBg->mScale);
         QueueCallFiveArgs(gCallQueue, 100, (s32) &gBg3Matrix, scrollX, scrollY, scrollX - 128, scrollY - 96);
-        Unk020f44cc *bgStates = data_020f44cc;
-        bgStates->mUnk_60.mUnk_00[3] = gBg3Matrix;
-        bgStates->mUnk_a0.mUnk_00[3] = scrollX;
-        bgStates->mUnk_b0.mUnk_00[3] = scrollY;
-        QueueCallOneArg(gCallQueue, 88, mapBg->mUnk_10.mUnk_04);
+        BgAffineMgr *bgStates = gBgAffineMgr;
+        bgStates->mNextMatrices.mMatrices[3] = gBg3Matrix;
+        bgStates->mNextScrollX.mValues[3] = scrollX;
+        bgStates->mNextScrollY.mValues[3] = scrollY;
+        QueueCallOneArg(gCallQueue, 88, mapBg->mParams.mPriority);
     }
 }
 

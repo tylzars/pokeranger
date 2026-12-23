@@ -1699,14 +1699,14 @@ MapSpecialSubmarine::MapSpecialSubmarine(Map *map, s32 rootIndex, s32 speed, u8 
     firstBg = map->mUnk_19dc;
     secondBg = map->mUnk_19e0;
     if (firstBg != NULL) {
-        firstBg->mUnk_8c = 8;
-        firstBg->mUnk_90 = 2;
-        firstBg->mUnk_94 = 1;
+        firstBg->mWaveAmplitude = 8;
+        firstBg->mWaveFrequencyShift = 2;
+        firstBg->mWaveSpeed = 1;
     }
     if (secondBg != NULL) {
-        secondBg->mUnk_8c = 8;
-        secondBg->mUnk_90 = 2;
-        secondBg->mUnk_94 = 1;
+        secondBg->mWaveAmplitude = 8;
+        secondBg->mWaveFrequencyShift = 2;
+        secondBg->mWaveSpeed = 1;
     }
     if (kiriOn != 0) {
         MapWeatherSet *weather = &mMap->mUnk_0374;

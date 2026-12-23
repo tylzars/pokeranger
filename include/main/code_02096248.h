@@ -3,77 +3,80 @@
 #include "types.h"
 #include "main/code_0201d69c.h"
 
+#define MAP_BG_ANIM_COUNT 16
+// tint color that leaves the palette as it is
+#define MAP_BG_TINT_NONE 0x7fff
 struct RegionBlock;
 
 struct BgAnimCommand;
 
-struct Unk02096248C {
+struct MapBgParams {
     union {
         struct {
-            /* 00 */ u8 mUnk_00;
-            /* 01 */ u8 mUnk_01;
-            /* 02 */ s16 mUnk_02;
-            /* 04 */ s16 mUnk_04;
+            /* 00 */ u8 mAnimsWriteCopies;
+            /* 01 */ u8 mIsBlank;
+            /* 02 */ s16 mBgNumber;
+            /* 04 */ s16 mPriority;
             /* 06 */ u8 pad_06[0x2];
-            /* 08 */ s32 mUnk_08;
-            /* 0c */ s32 mUnk_0c;
-            /* 10 */ u16 mUnk_10;
+            /* 08 */ s32 mChars;
+            /* 0c */ s32 mCharsSize;
+            /* 10 */ u16 mTileBytes;
             /* 12 */ u8 pad_12[0x2];
-            /* 14 */ const u8 *mUnk_14;
-            /* 18 */ u32 mUnk_18;
-            /* 1c */ s32 mUnk_1c;
-            /* 20 */ s16 mUnk_20;
-            /* 22 */ s16 mUnk_22;
-            /* 24 */ s16 mUnk_24;
-            /* 26 */ s16 mUnk_26;
-            /* 28 */ s16 mUnk_28;
+            /* 14 */ const u8 *mPalette;
+            /* 18 */ u32 mPaletteSize;
+            /* 1c */ s32 mScreenMap;
+            /* 20 */ s16 mMapWidth;
+            /* 22 */ s16 mMapHeight;
+            /* 24 */ s16 mMapCellWidth;
+            /* 26 */ s16 mMapCellHeight;
+            /* 28 */ s16 mCellTiles;
             /* 2a */ u8 pad_2a[0x2];
-            /* 2c */ BgAnimCommand **mUnk_2c;
+            /* 2c */ BgAnimCommand **mAnimScripts;
         };
-        u32 mUnk_00x[12];
+        u32 mWords[12];
     };
 };
 
-struct Unk02096248G {
-    /* 00 */ s16 mUnk_00[4];
+struct BgAnimRect {
+    /* 00 */ s16 mEdges[4];
 };
 
-struct Unk02096248D {
+struct BgAnimBounds {
     union {
         struct {
-            /* 00 */ s16 mUnk_00;
-            /* 02 */ s16 mUnk_02;
+            /* 00 */ s16 mFirstColor;
+            /* 02 */ s16 mLastColor;
         };
-        /* 00 */ s16 mUnk_00a[2];
+        /* 00 */ s16 mColorRange[2];
     };
     union {
-        /* 04 */ s16 mUnk_04[4];
-        /* 04 */ Unk02096248G mUnk_04G;
+        /* 04 */ s16 mMapRect[4];
+        /* 04 */ BgAnimRect mMapRectBlock;
     };
     union {
-        /* 0c */ s16 mUnk_0c[4];
-        /* 0c */ Unk02096248G mUnk_0cG;
+        /* 0c */ s16 mTileRect[4];
+        /* 0c */ BgAnimRect mTileRectBlock;
     };
 };
 
-struct Unk02096248H {
-    /* 00 */ void *mUnk_00;
-    /* 04 */ void *mUnk_04;
-    /* 08 */ void *mUnk_08;
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u16 mUnk_0e;
+struct BgAnimDest {
+    /* 00 */ void *mPalette;
+    /* 04 */ void *mScreenMap;
+    /* 08 */ void *mChars;
+    /* 0c */ u16 mMapWidth;
+    /* 0e */ u16 mTileBytes;
 };
 
 struct Unk02096248E {
-    /* 00 */ const void *mUnk_00;
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ u32 mUnk_08;
-    /* 0c */ Unk02096248D mUnk_0c;
-    /* 20 */ Unk02096248H mUnk_20;
-    /* 30 */ BgAnimCommand *mUnk_30;
-    /* 34 */ BgAnimCommand *mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 mUnk_3c;
+    /* 00 */ const void *mSourcePalette;
+    /* 04 */ u32 mSourceScreenMap;
+    /* 08 */ u32 mSourceChars;
+    /* 0c */ BgAnimBounds mBounds;
+    /* 20 */ BgAnimDest mDest;
+    /* 30 */ BgAnimCommand *mScript;
+    /* 34 */ BgAnimCommand *mCommand;
+    /* 38 */ s32 mRunFrames;
+    /* 3c */ s32 mWaitTimer;
 };
 
 struct FontData {
@@ -86,57 +89,58 @@ struct FontData {
 
 void *operator new(unsigned long size);
 
+// A scrolling map background on BG2 or BG3, streamed around the scroll position, with animations and tint.
 class MapBg : public BgHandle {
 public:
     static void *operator new(unsigned long a) {
         return ::operator new(a);
     }
-    MapBg(Unk02096248C *b);
+    MapBg(MapBgParams *b);
     virtual ~MapBg();
     virtual void vfunc_2();
     virtual void ReleaseBg();
-    /* 00c */ RegionBlock *mUnk_0c;
-    /* 010 */ Unk02096248C mUnk_10;
-    /* 040 */ u8 mUnk_40;
-    /* 041 */ u8 mUnk_41;
-    /* 042 */ u8 mUnk_42;
-    /* 043 */ u8 mUnk_43;
-    /* 044 */ u8 mUnk_44;
+    /* 00c */ RegionBlock *mCharsBlock;
+    /* 010 */ MapBgParams mParams;
+    /* 040 */ u8 mIsActivated;
+    /* 041 */ u8 mFullUploadPending;
+    /* 042 */ u8 mPaletteUploadPending;
+    /* 043 */ u8 mScreenMapUploadPending;
+    /* 044 */ u8 mColorsInverted;
     /* 045 */ u8 pad_045[0x1];
-    /* 046 */ s16 mUnk_46;
-    /* 048 */ s16 mUnk_48;
-    /* 04a */ s16 mUnk_4a;
-    /* 04c */ s32 mUnk_4c;
-    /* 050 */ s16 mUnk_50;
-    /* 052 */ s16 mUnk_52;
-    /* 054 */ s16 mUnk_54;
-    /* 056 */ s16 mUnk_56;
-    /* 058 */ s16 mUnk_58;
-    /* 05a */ s16 mUnk_5a;
-    /* 05c */ s16 mUnk_5c;
-    /* 05e */ s16 mUnk_5e;
-    /* 060 */ void *mUnk_60;
-    /* 064 */ void *mUnk_64;
-    /* 068 */ s16 *mUnk_68;
-    /* 06c */ void *mUnk_6c;
-    /* 070 */ s16 *mUnk_70;
-    /* 074 */ void *mUnk_74;
-    /* 078 */ s16 *mUnk_78;
-    /* 07c */ s16 *mUnk_7c;
-    /* 080 */ s16 *mUnk_80;
-    /* 084 */ s16 mUnk_84;
-    /* 086 */ s16 mUnk_86;
-    /* 088 */ const void *mUnk_88;
-    /* 08c */ s32 mUnk_8c;
-    /* 090 */ s32 mUnk_90;
-    /* 094 */ s32 mUnk_94;
-    /* 098 */ u8 mUnk_98[0x40];
-    /* 0d8 */ u16 mUnk_d8;
+    /* 046 */ s16 mBgNumber;
+    /* 048 */ s16 mVramMapWidth;
+    /* 04a */ s16 mVramMapHeight;
+    /* 04c */ s32 mCharsVramSize;
+    /* 050 */ s16 mScrollX;
+    /* 052 */ s16 mScrollY;
+    /* 054 */ s16 mWindowOffsetX;
+    /* 056 */ s16 mWindowOffsetY;
+    /* 058 */ s16 mLoadedScrollX;
+    /* 05a */ s16 mLoadedScrollY;
+    /* 05c */ s16 mWindowCol;
+    /* 05e */ s16 mWindowRow;
+    /* 060 */ void *mCharsCopy;
+    /* 064 */ void *mPaletteCopy;
+    /* 068 */ s16 *mScreenMapCopy;
+    /* 06c */ void *mCurrentChars;
+    /* 070 */ s16 *mCurrentScreenMap;
+    /* 074 */ void *mWindowScreenMap;
+    /* 078 */ s16 *mUploadedSlotCells;
+    /* 07c */ s16 *mSlotCells;
+    /* 080 */ s16 *mCellSlots;
+    /* 084 */ s16 mWindowCellWidth;
+    /* 086 */ s16 mWindowCellHeight;
+    /* 088 */ const void *mCurrentPalette;
+    /* 08c */ s32 mWaveAmplitude;
+    /* 090 */ s32 mWaveFrequencyShift;
+    /* 094 */ s32 mWaveSpeed;
+    /* 098 */ u8 mBlankTile[0x40];
+    /* 0d8 */ u16 mTintColor;
     /* 0da */ u8 pad_0da[0x2];
-    /* 0dc */ void *mUnk_dc;
-    /* 0e0 */ s32 mUnk_e0;
-    /* 0e4 */ Unk02096248D mUnk_e4;
-    /* 0f8 */ Unk02096248E mUnk_f8[16];
+    /* 0dc */ void *mTintedPalette;
+    /* 0e0 */ s32 mScale;
+    /* 0e4 */ BgAnimBounds mAnimBounds;
+    /* 0f8 */ Unk02096248E mAnims[MAP_BG_ANIM_COUNT];
 };
 
 #define TEXT_PRINTER_NO_WRAP 1

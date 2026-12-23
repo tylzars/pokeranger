@@ -163,7 +163,7 @@ Map::Map(Unk0204efa8A *a, Unk020519ccB *b, s32 c, s32 d, s32 e)
     Unk0204fc00B *p;
     s32 g;
     s32 k;
-    Unk02096248C s;
+    MapBgParams s;
     ConstructColorFadeEx(&mUnk_1a7c[0], 0x7fff, 31);
     ConstructColorFadeEx(&mUnk_1a7c[1], 0x7fff, 31);
     ConstructColorFadeEx(&mUnk_1a7c[2], 0x7fff, 0);
@@ -226,44 +226,44 @@ Map::Map(Unk0204efa8A *a, Unk020519ccB *b, s32 c, s32 d, s32 e)
         mUnk_1ae4 = 0;
     }
     mUnk_1a68 = &gMapMgr->mUnk_6f38[a->mUnk_00];
-    s.mUnk_01 = 0;
-    s.mUnk_02 = 3;
-    s.mUnk_04 = 2;
-    s.mUnk_08 = mUnk_0318[0].mUnk_04;
-    s.mUnk_0c = mUnk_0318[0].mUnk_10;
-    s.mUnk_10 = 0x40;
-    s.mUnk_14 = mUnk_0318[0].mUnk_08;
-    s.mUnk_18 = mUnk_0318[0].mUnk_14;
-    s.mUnk_1c = mUnk_0318[0].mUnk_00;
-    s.mUnk_20 = mUnk_0318[0].mUnk_0c;
-    s.mUnk_22 = mUnk_0318[0].mUnk_0e;
-    s.mUnk_24 = mUnk_0348;
-    s.mUnk_26 = mUnk_034a;
-    s.mUnk_28 = mUnk_034c;
-    s.mUnk_2c = mUnk_035c;
+    s.mIsBlank = 0;
+    s.mBgNumber = 3;
+    s.mPriority = 2;
+    s.mChars = mUnk_0318[0].mUnk_04;
+    s.mCharsSize = mUnk_0318[0].mUnk_10;
+    s.mTileBytes = 0x40;
+    s.mPalette = mUnk_0318[0].mUnk_08;
+    s.mPaletteSize = mUnk_0318[0].mUnk_14;
+    s.mScreenMap = mUnk_0318[0].mUnk_00;
+    s.mMapWidth = mUnk_0318[0].mUnk_0c;
+    s.mMapHeight = mUnk_0318[0].mUnk_0e;
+    s.mMapCellWidth = mUnk_0348;
+    s.mMapCellHeight = mUnk_034a;
+    s.mCellTiles = mUnk_034c;
+    s.mAnimScripts = mUnk_035c;
     s32 v = gGameData->mPlayerCount;
-    s.mUnk_00 = v > 1 && a->mUnk_0c == 0;
+    s.mAnimsWriteCopies = v > 1 && a->mUnk_0c == 0;
     mUnk_19dc = new MapBg(&s);
     if (mUnk_1a68->mUnk_17 != 0 && mUnk_0318[1].mUnk_04 != 0) {
-        s.mUnk_01 = 0;
-        s.mUnk_02 = 2;
+        s.mIsBlank = 0;
+        s.mBgNumber = 2;
         if (mUnk_1a68->mUnk_17 == 1) {
-            s.mUnk_04 = 1;
+            s.mPriority = 1;
         } else {
-            s.mUnk_04 = 3;
+            s.mPriority = 3;
         }
-        s.mUnk_08 = mUnk_0318[1].mUnk_04;
-        s.mUnk_0c = mUnk_0318[1].mUnk_10;
-        s.mUnk_10 = 0x40;
-        s.mUnk_14 = mUnk_0318[1].mUnk_08;
-        s.mUnk_18 = mUnk_0318[1].mUnk_14;
-        s.mUnk_1c = mUnk_0318[1].mUnk_00;
-        s.mUnk_20 = mUnk_0318[1].mUnk_0c;
-        s.mUnk_22 = mUnk_0318[1].mUnk_0e;
+        s.mChars = mUnk_0318[1].mUnk_04;
+        s.mCharsSize = mUnk_0318[1].mUnk_10;
+        s.mTileBytes = 0x40;
+        s.mPalette = mUnk_0318[1].mUnk_08;
+        s.mPaletteSize = mUnk_0318[1].mUnk_14;
+        s.mScreenMap = mUnk_0318[1].mUnk_00;
+        s.mMapWidth = mUnk_0318[1].mUnk_0c;
+        s.mMapHeight = mUnk_0318[1].mUnk_0e;
     } else {
-        s.mUnk_01 = 1;
-        s.mUnk_02 = 2;
-        s.mUnk_04 = 3;
+        s.mIsBlank = 1;
+        s.mBgNumber = 2;
+        s.mPriority = 3;
     }
     mUnk_19e0 = new MapBg(&s);
     s32 h = 0;
@@ -284,50 +284,50 @@ Map::Map(Unk0204efa8A *a, Unk020519ccB *b, s32 c, s32 d, s32 e)
             x = FindDataFileEntry(mUnk_0314, "DEFAULT");
         }
         if (x != 0) {
-            func_02054070(mUnk_19dc, (BgAnimCommand *) x);
+            StartMapBgAnimWrapper(mUnk_19dc, (BgAnimCommand *) x);
         }
         x = FindDataFileEntry(mUnk_0314, "BgAnimDefault2");
         if (x == 0) {
             x = FindDataFileEntry(mUnk_0314, "DEFAULT2");
         }
         if (x != 0) {
-            func_02054070(mUnk_19dc, (BgAnimCommand *) x);
+            StartMapBgAnimWrapper(mUnk_19dc, (BgAnimCommand *) x);
         }
         x = FindDataFileEntry(mUnk_0314, "DEFAULT3");
         if (x != 0) {
-            func_02054070(mUnk_19dc, (BgAnimCommand *) x);
+            StartMapBgAnimWrapper(mUnk_19dc, (BgAnimCommand *) x);
         }
         x = FindDataFileEntry(mUnk_0314, "DEFAULT4");
         if (x != 0) {
-            func_02054070(mUnk_19dc, (BgAnimCommand *) x);
+            StartMapBgAnimWrapper(mUnk_19dc, (BgAnimCommand *) x);
         }
         x = FindDataFileEntry(mUnk_0314, "DEFAULT5");
         if (x != 0) {
-            func_02054070(mUnk_19dc, (BgAnimCommand *) x);
+            StartMapBgAnimWrapper(mUnk_19dc, (BgAnimCommand *) x);
         }
         x = FindDataFileEntry(mUnk_0314, "DEFAULT6");
         if (x != 0) {
-            func_02054070(mUnk_19dc, (BgAnimCommand *) x);
+            StartMapBgAnimWrapper(mUnk_19dc, (BgAnimCommand *) x);
         }
         x = FindDataFileEntry(mUnk_0314, "DEFAULT7");
         if (x != 0) {
-            func_02054070(mUnk_19dc, (BgAnimCommand *) x);
+            StartMapBgAnimWrapper(mUnk_19dc, (BgAnimCommand *) x);
         }
         x = FindDataFileEntry(mUnk_0314, "DEFAULT8");
         if (x != 0) {
-            func_02054070(mUnk_19dc, (BgAnimCommand *) x);
+            StartMapBgAnimWrapper(mUnk_19dc, (BgAnimCommand *) x);
         }
         x = FindDataFileEntry(mUnk_0314, "DEFAULT9");
         if (x != 0) {
-            func_02054070(mUnk_19dc, (BgAnimCommand *) x);
+            StartMapBgAnimWrapper(mUnk_19dc, (BgAnimCommand *) x);
         }
         x = FindDataFileEntry(mUnk_0314, "DEFAULT10");
         if (x != 0) {
-            func_02054070(mUnk_19dc, (BgAnimCommand *) x);
+            StartMapBgAnimWrapper(mUnk_19dc, (BgAnimCommand *) x);
         }
         x = FindDataFileEntry(mUnk_0314, "DEFAULT11");
         if (x != 0) {
-            func_02054070(mUnk_19dc, (BgAnimCommand *) x);
+            StartMapBgAnimWrapper(mUnk_19dc, (BgAnimCommand *) x);
         }
     }
     if (mUnk_04 == 199) {
@@ -706,10 +706,10 @@ s32 Map::vfunc_2() {
     o = FX_DivS32(i, 31);
     u16 c = m | (n << 5) | (o << 10);
     if (mUnk_19dc != 0) {
-        func_020541b8(mUnk_19dc, c);
+        SetMapBgTintColor(mUnk_19dc, c);
     }
     if (mUnk_19e0 != 0) {
-        func_020541b8(mUnk_19e0, c);
+        SetMapBgTintColor(mUnk_19e0, c);
     }
     if (mUnk_1ae0 != 0) {
         mUnk_1ae0->Update();
@@ -744,9 +744,9 @@ s32 Map::vfunc_3() {
         return r;
     }
     UpdateMapCharacters((CharacterHandle *) &mUnk_1920);
-    func_02054598(mUnk_19dc);
+    NopMapBg(mUnk_19dc);
     if (mUnk_19e0 != 0) {
-        func_02054598(mUnk_19e0);
+        NopMapBg(mUnk_19e0);
     }
     UpdatePokemonList((PokemonList *) &mUnk_1924);
     AdvanceAllYakumono(&mUnk_19a0);
@@ -837,7 +837,7 @@ s32 Map::func_02050970() {
 
 void Map::func_0205094c(s32 a, s32 b) {
     if (mUnk_19dc != 0) {
-        func_020542f8(mUnk_19dc, a, b);
+        SetMapBgScroll(mUnk_19dc, a, b);
     }
 }
 
@@ -850,12 +850,12 @@ void Map::func_0205088c(s32 a, s32 b) {
     u16 c = q->mUnk_18;
     u16 d;
     if (c == 0 || (d = q->mUnk_1a) == 0) {
-        func_020542f8(p, a, b);
+        SetMapBgScroll(p, a, b);
         return;
     }
     s32 x = ((c * 8 - 256) << 12) / (mUnk_0318[0].mUnk_0c * 8 - 256);
     s32 y = ((d * 8 - 192) << 12) / (mUnk_0318[0].mUnk_0e * 8 - 192);
-    func_020542f8(p, (((a - 128) * x) >> 12) + 128, (((b - 96) * y) >> 12) + 96);
+    SetMapBgScroll(p, (((a - 128) * x) >> 12) + 128, (((b - 96) * y) >> 12) + 96);
 }
 
 void MapSpecial::UpdateWeather() {}
@@ -1143,7 +1143,7 @@ u16 func_0204ff1c(Map *a) {
 
 void Map::vfunc_18(u8 a) {
     if (mUnk_19dc != 0) {
-        func_02054190(mUnk_19dc, a);
+        SetMapBgColorsInverted(mUnk_19dc, a);
     }
 }
 
@@ -1374,7 +1374,7 @@ void func_0204f930(Map *a, s32 b, s32 c) {
 
 void func_0204f90c(Map *a, s32 b) {
     if (a->mUnk_19dc != 0) {
-        func_020540ec(a->mUnk_19dc, b);
+        StartMapBgAnimByIndex(a->mUnk_19dc, b);
     }
 }
 
@@ -1383,7 +1383,7 @@ void func_0204f8cc(Map *a, s32 b) {
     if (p != 0) {
         BgAnimCommand *c = a->mUnk_035c != 0 ? a->mUnk_035c[b] : 0;
         if (c != 0) {
-            func_0205407c(p, c);
+            StopMapBgAnim(p, c);
         }
     }
 }
@@ -3394,9 +3394,9 @@ s32 MapSnatch::vfunc_3() {
     if (mUnk_1a31 != 0) {
         UpdateEffectMgr(&mUnk_19b0);
     } else {
-        func_02054598(mUnk_19dc);
+        NopMapBg(mUnk_19dc);
         if (mUnk_19e0 != 0) {
-            func_02054598(mUnk_19e0);
+            NopMapBg(mUnk_19e0);
         }
         if (mUnk_1b2f != 0) {
             UpdatePokemonList(&mUnk_1b4c);

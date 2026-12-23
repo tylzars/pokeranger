@@ -7,9 +7,9 @@
 
 #pragma thumb off
 
-static inline void WriteShadowTexImageParam(s32 field26, s32 field30, s32 sizeShiftS, s32 sizeShiftT, s32 field16,
+static inline void WriteShadowTexImageParam(s32 format, s32 field30, s32 sizeShiftS, s32 sizeShiftT, s32 field16,
                                             s32 field18, s32 field29, u32 address) {
-    reg_G3_TEXIMAGE_PARAM = (address >> 3) | (field26 << 26) | (field30 << 30) | (sizeShiftS << 20) |
+    reg_G3_TEXIMAGE_PARAM = (address >> 3) | (format << 26) | (field30 << 30) | (sizeShiftS << 20) |
                             (sizeShiftT << 23) | (field16 << 16) | (field18 << 18) | (field29 << 29);
 }
 
@@ -51,7 +51,7 @@ extern "C" void DrawShadowQuad(void *record) {
     if (alpha == 0) {
         return;
     }
-    if (gShadowMgr != NULL && gShadowMgr->mUnk_00 != 0) {
+    if (gShadowMgr != NULL && gShadowMgr->mHidden != 0) {
         return;
     }
     if (gLastShadowAlpha != alpha) {
@@ -63,10 +63,10 @@ extern "C" void DrawShadowQuad(void *record) {
         WriteShadowPaletteBase(shadow->mPaletteAddress);
         gLastShadowTexture = shadow->mTextureAddress;
     }
-    texLeft = gShadowMgr->mUnk_34[shadow->mSizeClass].mUnk_04 >> 8;
-    texTop = gShadowMgr->mUnk_34[shadow->mSizeClass].mUnk_08 >> 8;
-    texRight = gShadowMgr->mUnk_34[shadow->mSizeClass].mUnk_0c >> 8;
-    texBottom = gShadowMgr->mUnk_34[shadow->mSizeClass].mUnk_10 >> 8;
+    texLeft = gShadowMgr->mSizeClasses[shadow->mSizeClass].mTexLeft >> 8;
+    texTop = gShadowMgr->mSizeClasses[shadow->mSizeClass].mTexTop >> 8;
+    texRight = gShadowMgr->mSizeClasses[shadow->mSizeClass].mTexRight >> 8;
+    texBottom = gShadowMgr->mSizeClasses[shadow->mSizeClass].mTexBottom >> 8;
     reg_G3_MTX_PUSH = 0;
     reg_G3_MTX_MODE = 2;
     WriteShadowTranslation(shadow->mPosition.x + shadow->mOffsetX, shadow->mPosition.y - shadow->mOffsetY,

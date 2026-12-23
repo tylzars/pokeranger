@@ -9,109 +9,110 @@
 
 #pragma thumb off
 
-void func_02066714(s32 a, s32 b) {
-    gLineScrollLayers[a].mKind = b;
+void SetLineScrollLayerType(s32 layer, s32 type) {
+    gLineScrollLayers[layer].mKind = type;
 }
 
-s32 func_020666fc(s32 a) {
-    return gLineScrollLayers[a].mAffine;
+BOOL GetLineScrollLayerAffine(s32 layer) {
+    return gLineScrollLayers[layer].mAffine;
 }
 
-void func_020666e4(s32 a, s32 b) {
-    gLineScrollLayers[a].mAffine = b;
+void SetLineScrollLayerAffine(s32 layer, s32 affine) {
+    gLineScrollLayers[layer].mAffine = affine;
 }
 
-void func_020666b8(s32 a, s32 b) {
-    reg_G2S_DB_BG3OFS = (a & 0x1ff) | ((b << 16) & 0x1ff0000);
+void SetSubBg3Offset(s32 x, s32 y) {
+    reg_G2S_DB_BG3OFS = (x & 0x1ff) | ((y << 16) & 0x1ff0000);
 }
 
-void func_0206668c(s32 a, s32 b) {
-    reg_G2S_DB_BG2OFS = (a & 0x1ff) | ((b << 16) & 0x1ff0000);
+void SetSubBg2Offset(s32 x, s32 y) {
+    reg_G2S_DB_BG2OFS = (x & 0x1ff) | ((y << 16) & 0x1ff0000);
 }
 
-void func_02066660(s32 a, s32 b) {
-    reg_G2S_DB_BG1OFS = (a & 0x1ff) | ((b << 16) & 0x1ff0000);
+void SetSubBg1Offset(s32 x, s32 y) {
+    reg_G2S_DB_BG1OFS = (x & 0x1ff) | ((y << 16) & 0x1ff0000);
 }
 
-void func_02066634(s32 a, s32 b) {
-    reg_G2S_DB_BG0OFS = (a & 0x1ff) | ((b << 16) & 0x1ff0000);
+void SetSubBg0Offset(s32 x, s32 y) {
+    reg_G2S_DB_BG0OFS = (x & 0x1ff) | ((y << 16) & 0x1ff0000);
 }
 
-void func_02066608(s32 a, s32 b) {
-    reg_G2_BG3OFS = (a & 0x1ff) | ((b << 16) & 0x1ff0000);
+void SetMainBg3Offset(s32 x, s32 y) {
+    reg_G2_BG3OFS = (x & 0x1ff) | ((y << 16) & 0x1ff0000);
 }
 
-void func_020665dc(s32 a, s32 b) {
-    reg_G2_BG2OFS = (a & 0x1ff) | ((b << 16) & 0x1ff0000);
+void SetMainBg2Offset(s32 x, s32 y) {
+    reg_G2_BG2OFS = (x & 0x1ff) | ((y << 16) & 0x1ff0000);
 }
 
-void func_020665b0(s32 a, s32 b) {
-    reg_G2_BG1OFS = (a & 0x1ff) | ((b << 16) & 0x1ff0000);
+void SetMainBg1Offset(s32 x, s32 y) {
+    reg_G2_BG1OFS = (x & 0x1ff) | ((y << 16) & 0x1ff0000);
 }
 
-void func_02066584(s32 a, s32 b) {
-    reg_G2_BG0OFS = (a & 0x1ff) | ((b << 16) & 0x1ff0000);
+void SetMainBg0Offset(s32 x, s32 y) {
+    reg_G2_BG0OFS = (x & 0x1ff) | ((y << 16) & 0x1ff0000);
 }
 
-void func_02066540(s32 a) {
-    void (*t[8])(s32, s32) = {func_02066584, func_020665b0, func_020665dc, func_02066608,
-                              func_02066634, func_02066660, func_0206668c, func_020666b8};
-    t[a](0, 4);
+void ResetLineScrollBgOffset(s32 layer) {
+    void (*setters[LINE_SCROLL_LAYER_COUNT])(s32, s32) = {SetMainBg0Offset, SetMainBg1Offset, SetMainBg2Offset,
+                                                          SetMainBg3Offset, SetSubBg0Offset,  SetSubBg1Offset,
+                                                          SetSubBg2Offset,  SetSubBg3Offset};
+    setters[layer](0, 4);
 }
 
-void func_02066480(s32 a, s32 b) {
-    vu32 *r = &reg_G2_BG3X;
-    Unk020c1404 v;
-    s32 x;
-    switch (a) {
+void WriteShiftedBgAffineX(s32 layer, s32 shift) {
+    vu32 *reg = &reg_G2_BG3X;
+    Unk020c1404 matrix;
+    s32 refX;
+    switch (layer) {
         case 0:
         case 1:
             return;
         case 2:
-            r = &reg_G2_BG2X;
+            reg = &reg_G2_BG2X;
             break;
         case 3:
-            r = &reg_G2_BG3X;
+            reg = &reg_G2_BG3X;
             break;
         case 4:
         case 5:
             return;
         case 6:
-            r = &reg_G2S_DB_BG2X;
+            reg = &reg_G2S_DB_BG2X;
             break;
         case 7:
-            r = &reg_G2S_DB_BG3X;
+            reg = &reg_G2S_DB_BG3X;
             break;
     }
-    v = data_020f44cc->mUnk_00.mUnk_00[a];
-    x = v.mUnk_00[0] * -128 + v.mUnk_00[1] * -96 + (data_020f44cc->mUnk_40.mUnk_00[a] << 12);
-    *r = (x >> 4) + (b << 7);
+    matrix = gBgAffineMgr->mCurrentMatrices.mMatrices[layer];
+    refX = matrix.mUnk_00[0] * -128 + matrix.mUnk_00[1] * -96 + (gBgAffineMgr->mCurrentScrollX.mValues[layer] << 12);
+    *reg = (refX >> 4) + (shift << 7);
 }
 
-void func_0206634c(s32 a, s32 b) {
-    s32 *p = &gLineScrollLayers[b].mOffset;
-    if (p[1] <= 0) {
+void ApplyLineScrollWave(s32 line, s32 layer) {
+    s32 *params = &gLineScrollLayers[layer].mOffset;
+    if (params[1] <= 0) {
         return;
     }
-    if (a == 0) {
-        p[0] = p[0] + p[2];
+    if (line == 0) {
+        params[0] = params[0] + params[2];
     }
-    s32 t = (a + p[0]) << p[3];
-    while (t > 192) {
-        t -= 192;
+    s32 phase = (line + params[0]) << params[3];
+    while (phase > 192) {
+        phase -= 192;
     }
-    s32 r = (t * 0x3244) / 192;
-    s32 v = p[1] << 12;
-    s32 s;
-    if (r >= 0) {
-        s = gSinCosTable[(((r << 16) / 0x6488 & 0xffff) >> 4) * 2];
+    s32 radians = (phase * 0x3244) / 192;
+    s32 amplitude = params[1] << 12;
+    s32 sine;
+    if (radians >= 0) {
+        sine = gSinCosTable[(((radians << 16) / 0x6488 & 0xffff) >> 4) * 2];
     } else {
-        s = -gSinCosTable[(((-r << 16) / 0x6488 & 0xffff) >> 4) * 2];
+        sine = -gSinCosTable[(((-radians << 16) / 0x6488 & 0xffff) >> 4) * 2];
     }
-    s32 m = MUL_FIXED12_ROUNDED(v, s);
-    if (func_020666fc(b) == 0) {
-        WriteShiftedBgOffset(b, m >> 12, 0);
+    s32 shift = MUL_FIXED12_ROUNDED(amplitude, sine);
+    if (GetLineScrollLayerAffine(layer) == 0) {
+        WriteShiftedBgOffset(layer, shift >> 12, 0);
     } else {
-        func_02066480(b, m >> 12);
+        WriteShiftedBgAffineX(layer, shift >> 12);
     }
 }
