@@ -187,8 +187,8 @@ s32 AddLoopAroundCharacters(CaptureLine *line, Unk02022808B *points, s32 pointCo
             s32 segment;
             for (segment = 0; segment < pointCount - 1; segment++) {
                 point = &points[segment];
-                if (func_01ffa668(x, z, -100, z, (s16) point->mUnk_00, (s16) point->mUnk_02,
-                                  (s16) points[segment + 1].mUnk_00, (s16) points[segment + 1].mUnk_02)) {
+                if (DoesSegmentCross(x, z, -100, z, (s16) point->mUnk_00, (s16) point->mUnk_02,
+                                     (s16) points[segment + 1].mUnk_00, (s16) points[segment + 1].mUnk_02)) {
                     crossings++;
                 }
             }
@@ -199,8 +199,8 @@ s32 AddLoopAroundCharacters(CaptureLine *line, Unk02022808B *points, s32 pointCo
                 crossings = 0;
                 for (segment = 0; segment < pointCount - 1; segment++) {
                     point = &points[segment];
-                    if (func_01ffa668(x, z, x, -100, (s16) point->mUnk_00, (s16) point->mUnk_02,
-                                      (s16) points[segment + 1].mUnk_00, (s16) points[segment + 1].mUnk_02)) {
+                    if (DoesSegmentCross(x, z, x, -100, (s16) point->mUnk_00, (s16) point->mUnk_02,
+                                         (s16) points[segment + 1].mUnk_00, (s16) points[segment + 1].mUnk_02)) {
                         crossings++;
                     }
                 }

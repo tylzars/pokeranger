@@ -33,60 +33,62 @@
 
 #pragma thumb off
 
-const s32 data_020dd7cc[16] = {
+const s32 gDiscAlphaCycle[16] = {
     0, 1, 2, 3, 4, 5, 6, 7, 7, 6, 5, 4, 3, 2, 1, 0,
 };
-u8 data_020e6460[3][4] = {
+u8 gObjHeights[3][4] = {
     {8, 16, 32, 64},
     {8, 8, 16, 32},
     {16, 32, 32, 64},
 };
-u8 data_020e646c[3][4] = {
+u8 gObjWidths[3][4] = {
     {8, 16, 32, 64},
     {16, 32, 32, 64},
     {8, 8, 16, 32},
 };
 
-extern "C" void func_01ffb280(Pokemon *a) {
-    Vec3 *p;
-    s32 x, z, h;
-    s32 c, d, e, f, b, g;
-    s32 i;
+extern "C" void DrawPokemonDisc(Pokemon *pokemon) {
+    Vec3 *position;
+    s32 posZ, offsetY, posY;
+    s32 radius, angle, color, segment, negRadius, tableIndex;
+    s32 discY;
 
-    if (a->mCaptureRingVisible != 0 || a->mShrinkRingVisible != 0) {
+    if (pokemon->mCaptureRingVisible != 0 || pokemon->mShrinkRingVisible != 0) {
         reg_G3_MTX_PUSH = 0;
         reg_G3_MTX_MODE = 2;
-        p = a->vfunc_08();
-        x = p->z;
-        h = p->y;
-        z = a->mRecord->mUnk_24->mUnk_07;
-        i = h + (z << 9);
-        reg_G3_MTX_TRANS = p->x;
-        reg_G3_MTX_TRANS = i;
-        reg_G3_MTX_TRANS = x;
+        position = pokemon->vfunc_08();
+        posZ = position->z;
+        posY = position->y;
+        offsetY = pokemon->mRecord->mUnk_24->mUnk_07;
+        discY = posY + (offsetY << 9);
+        reg_G3_MTX_TRANS = position->x;
+        reg_G3_MTX_TRANS = discY;
+        reg_G3_MTX_TRANS = posZ;
         reg_G3_TEXIMAGE_PARAM = 0x20000000;
-        reg_G3_POLYGON_ATTR = 0x120000c0 | ((data_020dd7cc[a->mUpdateFrames & 15] * 2 + 4) << 16);
-        c = (a->mRecord->mUnk_24->mUnk_06 << 9) * a->mRingScale >> 12;
-        d = 0;
-        if (a->func_0200234c() != 0) {
-            e = 0x421f;
-        } else if (a->mShrinkRingVisible == 0) {
-            e = 0x3ff;
+        reg_G3_POLYGON_ATTR = 0x120000c0 | ((gDiscAlphaCycle[pokemon->mUpdateFrames & 15] * 2 + 4) << 16);
+        radius = (pokemon->mRecord->mUnk_24->mUnk_06 << 9) * pokemon->mRingScale >> 12;
+        angle = 0;
+        if (pokemon->func_0200234c() != 0) {
+            color = 0x421f;
+        } else if (pokemon->mShrinkRingVisible == 0) {
+            color = 0x3ff;
         } else {
-            e = 0x7e10;
+            color = 0x7e10;
         }
         reg_G3_BEGIN_VTXS = 0;
-        b = -c;
-        for (f = 0; f < 32; f++) {
+        negRadius = -radius;
+        for (segment = 0; segment < 32; segment++) {
             reg_G3_COLOR = 0x7fff;
-            g = ((d & 0xffff) >> 4) * 2;
+            tableIndex = ((angle & 0xffff) >> 4) * 2;
             reg_G3_VTX_16 = 0;
             reg_G3_VTX_16 = 0;
-            reg_G3_COLOR = e;
-            d += 0x800;
-            reg_G3_VTX_XY = (u16) (b * gSinCosTable[g] * 16 >> 16) | ((u16) (c * gSinCosTable[g + 1] * 16 >> 16) << 16);
-            g = ((d & 0xffff) >> 4) * 2;
-            reg_G3_VTX_XY = (u16) (b * gSinCosTable[g] * 16 >> 16) | ((u16) (c * gSinCosTable[g + 1] * 16 >> 16) << 16);
+            reg_G3_COLOR = color;
+            angle += 0x800;
+            reg_G3_VTX_XY = (u16) (negRadius * gSinCosTable[tableIndex] * 16 >> 16) |
+                            ((u16) (radius * gSinCosTable[tableIndex + 1] * 16 >> 16) << 16);
+            tableIndex = ((angle & 0xffff) >> 4) * 2;
+            reg_G3_VTX_XY = (u16) (negRadius * gSinCosTable[tableIndex] * 16 >> 16) |
+                            ((u16) (radius * gSinCosTable[tableIndex + 1] * 16 >> 16) << 16);
         }
         reg_G3_END_VTXS = 0;
         reg_G3_MTX_POP = 1;
@@ -96,343 +98,351 @@ extern "C" void func_01ffb280(Pokemon *a) {
 struct Unk01ffb1d4A {
     s32 mUnk_00[3];
 };
-extern "C" void func_01ffb1d4(Pokemon *a) {
-    Vec3 v;
-    s32 b, c;
+extern "C" void DrawPokemonShadow(Pokemon *pokemon) {
+    Vec3 position;
+    s32 offsetX, offsetZ;
 
-    if ((a->mCharacterFlags & 0x10) != 0 && a->mHiddenInObject == 0) {
-        *(Unk01ffb1d4A *) &v = *(Unk01ffb1d4A *) a->vfunc_08();
-        b = a->mRecord->mUnk_24->mUnk_04;
-        c = a->mRecord->mUnk_24->mUnk_05;
-        if ((u32) a->GetFacing() >= 2) {
-            b = -b;
+    if ((pokemon->mCharacterFlags & 0x10) != 0 && pokemon->mHiddenInObject == 0) {
+        *(Unk01ffb1d4A *) &position = *(Unk01ffb1d4A *) pokemon->vfunc_08();
+        offsetX = pokemon->mRecord->mUnk_24->mUnk_04;
+        offsetZ = pokemon->mRecord->mUnk_24->mUnk_05;
+        if ((u32) pokemon->GetFacing() >= 2) {
+            offsetX = -offsetX;
         }
-        b += a->mAnim.mOffsetX >> 8;
-        v.y = 0;
-        v.x += b << 9;
-        v.z += c << 9;
-        a->mShadow.mPosition = v;
-        DrawShadowQuad(&a->mShadow);
+        offsetX += pokemon->mAnim.mOffsetX >> 8;
+        position.y = 0;
+        position.x += offsetX << 9;
+        position.z += offsetZ << 9;
+        pokemon->mShadow.mPosition = position;
+        DrawShadowQuad(&pokemon->mShadow);
     }
 }
 
-extern "C" void func_01ffaf24(Obj *a, s32 b) {
-    ObjDescStreamView *p;
-    ObjStreamFrame *q;
-    ObjStreamTiles *r;
-    u32 *buf;
-    s32 n, off, i, d;
-    ObjStreamPart *e;
-    s32 x, y, j, k, idx;
-    u32 *w;
-    s32 t, m;
+extern "C" void QueueObjFrameChars(Obj *obj, s32 frameIndex) {
+    ObjDescStreamView *desc;
+    ObjStreamFrame *frame;
+    ObjStreamTiles *tiles;
+    u32 *pending;
+    s32 size, vramOffset, part, partCount;
+    ObjStreamPart *framePart;
+    s32 height, width, row, column, tileWord;
+    u32 *staging;
+    s32 rowStart, word;
 
-    p = (ObjDescStreamView *) a->mDesc;
-    buf = 0;
-    n = 0;
-    off = 0;
-    q = *p->mFrameTable + b;
-    r = *p->mTiles;
-    d = q->mCount;
-    for (i = 0; i < d; i++) {
-        e = &q->mParts[i];
-        if (e->mSizeShiftT == 3) {
-            x = 8;
-        } else if (e->mSizeShiftT != 0) {
-            x = e->mSizeShiftT << 1;
+    desc = (ObjDescStreamView *) obj->mDesc;
+    pending = NULL;
+    size = 0;
+    vramOffset = 0;
+    frame = *desc->mFrameTable + frameIndex;
+    tiles = *desc->mTiles;
+    partCount = frame->mCount;
+    for (part = 0; part < partCount; part++) {
+        framePart = &frame->mParts[part];
+        if (framePart->mSizeShiftT == 3) {
+            height = 8;
+        } else if (framePart->mSizeShiftT != 0) {
+            height = framePart->mSizeShiftT << 1;
         } else {
-            x = 1;
+            height = 1;
         }
-        if (e->mSizeShiftS == 3) {
-            y = 8;
-        } else if (e->mSizeShiftS != 0) {
-            y = e->mSizeShiftS << 1;
+        if (framePart->mSizeShiftS == 3) {
+            width = 8;
+        } else if (framePart->mSizeShiftS != 0) {
+            width = framePart->mSizeShiftS << 1;
         } else {
-            y = 1;
+            width = 1;
         }
-        for (j = 0; j < x; j++) {
-            k = 0;
-            t = y * (j * 8);
-            for (; k < y; k++) {
-                idx = k + t;
-                w = TakeStagingWords(8);
-                if (buf == 0) {
-                    buf = w;
+        for (row = 0; row < height; row++) {
+            column = 0;
+            rowStart = width * (row * 8);
+            for (; column < width; column++) {
+                tileWord = column + rowStart;
+                staging = TakeStagingWords(8);
+                if (pending == NULL) {
+                    pending = staging;
                 }
-                if (w == gStagingWords && n != 0) {
-                    n <<= 2;
-                    DC_FlushRange(buf, n);
-                    if ((a->mFlags & OBJ_FLAG_SUB_SCREEN) != 0) {
-                        QueueCallFourArgs(gCallQueue, 150, (s32) GXS_LoadOBJ, (s32) buf,
-                                          off + a->mCharsVram->mBlock->mStart, n);
+                if (staging == gStagingWords && size != 0) {
+                    size <<= 2;
+                    DC_FlushRange(pending, size);
+                    if ((obj->mFlags & OBJ_FLAG_SUB_SCREEN) != 0) {
+                        QueueCallFourArgs(gCallQueue, 150, (s32) GXS_LoadOBJ, (s32) pending,
+                                          vramOffset + obj->mCharsVram->mBlock->mStart, size);
                     } else {
-                        QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) buf,
-                                          off + a->mCharsVram->mBlock->mStart, n);
+                        QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) pending,
+                                          vramOffset + obj->mCharsVram->mBlock->mStart, size);
                     }
-                    off += n;
-                    n = 0;
-                    buf = w;
+                    vramOffset += size;
+                    size = 0;
+                    pending = staging;
                 }
-                for (m = 0; m < 8; m++) {
-                    n++;
-                    w[m] = r[e->mTileIndex].mWords[idx];
-                    idx += y;
+                for (word = 0; word < 8; word++) {
+                    size++;
+                    staging[word] = tiles[framePart->mTileIndex].mWords[tileWord];
+                    tileWord += width;
                 }
             }
         }
     }
-    n <<= 2;
-    DC_FlushRange(buf, n);
-    if ((a->mFlags & OBJ_FLAG_SUB_SCREEN) != 0) {
-        QueueCallFourArgs(gCallQueue, 150, (s32) GXS_LoadOBJ, (s32) buf, off + a->mCharsVram->mBlock->mStart, n);
+    size <<= 2;
+    DC_FlushRange(pending, size);
+    if ((obj->mFlags & OBJ_FLAG_SUB_SCREEN) != 0) {
+        QueueCallFourArgs(gCallQueue, 150, (s32) GXS_LoadOBJ, (s32) pending,
+                          vramOffset + obj->mCharsVram->mBlock->mStart, size);
     } else {
-        QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) buf, off + a->mCharsVram->mBlock->mStart, n);
+        QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) pending,
+                          vramOffset + obj->mCharsVram->mBlock->mStart, size);
     }
 }
 
-static inline void func_01ffabfc_inline(ObjEntry *o, u32 x, u32 y, u32 p, u32 m, u32 z, u32 s, u32 w, u32 u, u32 t,
-                                        u32 f) {
-    if (s == 0x100 || s == 0x300) {
-        o->mUnk_00_w = s | (w | ((f << 25) | (y & 0xff) | (m << 10) | (z << 12)) | ((x & 0x1ff) << 16));
+static inline void func_01ffabfc_inline(ObjEntry *entry, u32 x, u32 y, u32 attr2Bits, u32 attr0Bits, u32 flag2Set,
+                                        u32 attrBits, u32 sizeBits, u32 tile, u32 palette, u32 matrixIndex) {
+    if (attrBits == 0x100 || attrBits == 0x300) {
+        entry->mUnk_00_w =
+            attrBits | (sizeBits | ((matrixIndex << 25) | (y & 0xff) | (attr0Bits << 10) | (flag2Set << 12)) |
+                        ((x & 0x1ff) << 16));
     } else {
-        o->mUnk_00_w = s | (w | ((y & 0xff) | (m << 10) | (z << 12)) | ((x & 0x1ff) << 16));
+        entry->mUnk_00_w =
+            attrBits | (sizeBits | ((y & 0xff) | (attr0Bits << 10) | (flag2Set << 12)) | ((x & 0x1ff) << 16));
     }
-    o->mAttr2 = u | (p << 10) | (t << 12);
+    entry->mAttr2 = tile | (attr2Bits << 10) | (palette << 12);
 }
 
-extern "C" void func_01ffabfc(Obj *a) {
-    s32 u;
-    s32 t;
-    u32 g;
-    ObjStreamPart *e;
-    s32 f2;
-    s32 cnt;
-    ObjStreamFrame *q;
-    s32 w;
-    s32 f1;
-    s32 y;
-    s32 k;
-    s32 s;
+extern "C" void DrawObjTileParts(Obj *obj) {
+    s32 tile;
+    s32 palette;
+    u32 paletteBase;
+    ObjStreamPart *part;
+    s32 matrixIndex;
+    s32 partCount;
+    ObjStreamFrame *frame;
+    s32 sizeBits;
+    s32 flag2Set;
+    s32 width;
+    s32 tileOffset;
+    s32 attrBits;
     s32 i;
-    s32 idx;
-    s32 x;
-    ObjEntry *o;
+    s32 cellIndex;
+    s32 height;
+    ObjEntry *entry;
 
-    idx = a->mAnim.mCellIndex;
-    cnt = (*((ObjDescStreamView *) a->mDesc)->mFrameTable)[idx].mCount;
-    switch (a->mFlags & 2) {
+    cellIndex = obj->mAnim.mCellIndex;
+    partCount = (*((ObjDescStreamView *) obj->mDesc)->mFrameTable)[cellIndex].mCount;
+    switch (obj->mFlags & 2) {
         default:
-            f1 = 1;
+            flag2Set = 1;
             break;
         case 0:
-            f1 = 0;
+            flag2Set = 0;
             break;
     }
-    f2 = a->mMatrixIndex;
-    if (f2 == -1) {
-        f2 = 0;
+    matrixIndex = obj->mMatrixIndex;
+    if (matrixIndex == -1) {
+        matrixIndex = 0;
     }
-    q = &(*((ObjDescStreamView *) a->mDesc)->mFrameTable)[idx];
-    k = 0;
-    if ((a->mFlags & OBJ_FLAG_REVERSE_PARTS) != 0) {
-        for (i = 0; i < cnt; i++) {
-            e = &q->mParts[i];
-            if (e->mSizeShiftT == 3) {
-                x = 8;
-            } else if (e->mSizeShiftT != 0) {
-                x = e->mSizeShiftT << 1;
+    frame = &(*((ObjDescStreamView *) obj->mDesc)->mFrameTable)[cellIndex];
+    tileOffset = 0;
+    if ((obj->mFlags & OBJ_FLAG_REVERSE_PARTS) != 0) {
+        for (i = 0; i < partCount; i++) {
+            part = &frame->mParts[i];
+            if (part->mSizeShiftT == 3) {
+                height = 8;
+            } else if (part->mSizeShiftT != 0) {
+                height = part->mSizeShiftT << 1;
             } else {
-                x = 1;
+                height = 1;
             }
-            if (e->mSizeShiftS == 3) {
-                y = 8;
-            } else if (e->mSizeShiftS != 0) {
-                y = e->mSizeShiftS << 1;
+            if (part->mSizeShiftS == 3) {
+                width = 8;
+            } else if (part->mSizeShiftS != 0) {
+                width = part->mSizeShiftS << 1;
             } else {
-                y = 1;
+                width = 1;
             }
-            k += x * y;
+            tileOffset += height * width;
         }
     }
-    for (i = 0; i < cnt; i++) {
-        if (a->mPaletteVram == 0) {
-            g = 0;
+    for (i = 0; i < partCount; i++) {
+        if (obj->mPaletteVram == NULL) {
+            paletteBase = 0;
         } else {
-            g = (u32) a->mPaletteVram->mEntry->mBlock->mStart / (a->mPaletteVram->mEntry->mColorCount << 1);
+            paletteBase =
+                (u32) obj->mPaletteVram->mEntry->mBlock->mStart / (obj->mPaletteVram->mEntry->mColorCount << 1);
         }
-        o = TakeObjOamEntry(a);
-        if ((a->mFlags & OBJ_FLAG_REVERSE_PARTS) != 0) {
-            e = &q->mParts[cnt - 1 - i];
+        entry = TakeObjOamEntry(obj);
+        if ((obj->mFlags & OBJ_FLAG_REVERSE_PARTS) != 0) {
+            part = &frame->mParts[partCount - 1 - i];
         } else {
-            e = &q->mParts[i];
+            part = &frame->mParts[i];
         }
-        if (e->mSizeShiftT == 3) {
-            x = 8;
-        } else if (e->mSizeShiftT != 0) {
-            x = e->mSizeShiftT << 1;
+        if (part->mSizeShiftT == 3) {
+            height = 8;
+        } else if (part->mSizeShiftT != 0) {
+            height = part->mSizeShiftT << 1;
         } else {
-            x = 1;
+            height = 1;
         }
-        if (e->mSizeShiftS == 3) {
-            y = 8;
-        } else if (e->mSizeShiftS != 0) {
-            y = e->mSizeShiftS << 1;
+        if (part->mSizeShiftS == 3) {
+            width = 8;
+        } else if (part->mSizeShiftS != 0) {
+            width = part->mSizeShiftS << 1;
         } else {
-            y = 1;
+            width = 1;
         }
-        s = *(u32 *) &a->mAttrBits;
-        if (s != 0x100 && s != 0x300) {
-            switch (e->mFlipBits & 3) {
+        attrBits = *(u32 *) &obj->mAttrBits;
+        if (attrBits != 0x100 && attrBits != 0x300) {
+            switch (part->mFlipBits & 3) {
                 case 1:
-                    s = 0x10000000;
+                    attrBits = 0x10000000;
                     break;
                 case 2:
-                    s = 0x20000000;
+                    attrBits = 0x20000000;
                     break;
                 case 3:
-                    s = 0x30000000;
+                    attrBits = 0x30000000;
                     break;
                 default:
-                    s = *(u32 *) &a->mAttrBits;
+                    attrBits = *(u32 *) &obj->mAttrBits;
                     break;
             }
         } else {
-            s = a->mAttrBits;
+            attrBits = obj->mAttrBits;
         }
-        if ((a->mFlags & OBJ_FLAG_REVERSE_PARTS) != 0) {
-            k -= x * y;
+        if ((obj->mFlags & OBJ_FLAG_REVERSE_PARTS) != 0) {
+            tileOffset -= height * width;
         }
-        t = a->mPaletteOffset + (g + ((u32) e->mPaletteByteOffset >> 5));
-        u = k + ((u32) a->mCharsVram->mBlock->mStart >> 5);
-        w = GetObjSizeBits(e->mSizeShiftS, e->mSizeShiftT);
-        s32 n = e->mY + a->mY;
-        s32 p = e->mX + a->mX;
-        func_01ffabfc_inline(o, p + (a->mAnim.mOffsetX >> 8), n + (a->mAnim.mOffsetY >> 8), a->mUnk_2c, a->mUnk_2e, f1,
-                             s, w, u, t, f2);
-        if ((a->mFlags & OBJ_FLAG_REVERSE_PARTS) == 0) {
-            k += x * y;
+        palette = obj->mPaletteOffset + (paletteBase + ((u32) part->mPaletteByteOffset >> 5));
+        tile = tileOffset + ((u32) obj->mCharsVram->mBlock->mStart >> 5);
+        sizeBits = GetObjSizeBits(part->mSizeShiftS, part->mSizeShiftT);
+        s32 n = part->mY + obj->mY;
+        s32 p = part->mX + obj->mX;
+        func_01ffabfc_inline(entry, p + (obj->mAnim.mOffsetX >> 8), n + (obj->mAnim.mOffsetY >> 8), obj->mUnk_2c,
+                             obj->mUnk_2e, flag2Set, attrBits, sizeBits, tile, palette, matrixIndex);
+        if ((obj->mFlags & OBJ_FLAG_REVERSE_PARTS) == 0) {
+            tileOffset += height * width;
         }
     }
 }
 
-extern "C" void func_01ffa804(Obj *a) {
-    ObjPartAttr *e;
-    s32 n1;
-    ObjEntry *o;
+extern "C" void DrawObjAttrParts(Obj *obj) {
+    ObjPartAttr *part;
+    s32 partCount;
+    ObjEntry *entry;
     s16 x, y;
-    s32 f1, g, i, v, r, y2, x2;
-    ObjMatrix *c;
-    s32 k;
-    s32 f2;
-    u32 q1;
-    s32 s;
-    u32 w;
-    float f3, f4, z1, z2;
-    u8 b1, b2, b3;
+    s32 flag2Set, paletteBase, i, elementX, elementY, centerY, centerX;
+    ObjMatrix *matrix;
+    s32 cellIndex;
+    s32 matrixIndex;
+    u32 flags;
+    s32 attrBits;
+    u32 charsAddr;
+    float adjustX, adjustY, z1, z2;
+    u8 shape, size, attr0Bits;
 
-    q1 = a->mFlags;
-    k = a->mAnim.mCellIndex;
-    n1 = (*((ObjDescFrameView *) a->mDesc)->mFrameTable)[k].mCount;
-    switch (q1 & 2) {
+    flags = obj->mFlags;
+    cellIndex = obj->mAnim.mCellIndex;
+    partCount = (*((ObjDescFrameView *) obj->mDesc)->mFrameTable)[cellIndex].mCount;
+    switch (flags & 2) {
         default:
-            f1 = 1;
+            flag2Set = 1;
             break;
         case 0:
-            f1 = 0;
+            flag2Set = 0;
             break;
     }
-    f2 = a->mMatrixIndex;
-    if (f2 == -1) {
-        f2 = 0;
+    matrixIndex = obj->mMatrixIndex;
+    if (matrixIndex == -1) {
+        matrixIndex = 0;
     }
-    e = (*((ObjDescFrameView *) a->mDesc)->mFrameTable)[k].mParts;
-    if (a->mCharsVram != 0) {
-        w = a->mCharsVram->mBlock->mStart;
+    part = (*((ObjDescFrameView *) obj->mDesc)->mFrameTable)[cellIndex].mParts;
+    if (obj->mCharsVram != NULL) {
+        charsAddr = obj->mCharsVram->mBlock->mStart;
     } else {
-        w = 0;
+        charsAddr = 0;
     }
-    if (a->mPaletteVram == 0) {
-        g = 0;
+    if (obj->mPaletteVram == NULL) {
+        paletteBase = 0;
     } else {
-        g = (u32) a->mPaletteVram->mEntry->mBlock->mStart / (a->mPaletteVram->mEntry->mColorCount << 1);
+        paletteBase = (u32) obj->mPaletteVram->mEntry->mBlock->mStart / (obj->mPaletteVram->mEntry->mColorCount << 1);
     }
-    if ((q1 & OBJ_FLAG_REVERSE_PARTS) != 0) {
-        e = (ObjPartAttr *) ((u16 *) e + (n1 - 1) * 3);
+    if ((flags & OBJ_FLAG_REVERSE_PARTS) != 0) {
+        part = (ObjPartAttr *) ((u16 *) part + (partCount - 1) * 3);
     }
     z1 = 0;
     z2 = 0;
-    for (i = 0; i < n1; i++) {
-        o = TakeObjOamEntry(a);
+    for (i = 0; i < partCount; i++) {
+        entry = TakeObjOamEntry(obj);
         x = 0;
         y = x;
-        if (a->mMatrixIndex != -1) {
-            c = &GetObjMgr(a)->mUnk_0008[a->mMatrixIndex];
-            v = c->mEntries[0].mMatrixElement << 4;
-            r = c->mEntries[3].mMatrixElement << 4;
-            if ((e->mAttr0 & 0x80) != 0) {
-                y2 = (e->mAttr0 & 0xff) - 0x100;
+        if (obj->mMatrixIndex != -1) {
+            matrix = &GetObjMgr(obj)->mUnk_0008[obj->mMatrixIndex];
+            elementX = matrix->mEntries[0].mMatrixElement << 4;
+            elementY = matrix->mEntries[3].mMatrixElement << 4;
+            if ((part->mAttr0 & 0x80) != 0) {
+                centerY = (part->mAttr0 & 0xff) - 0x100;
             } else {
-                y2 = e->mAttr0 & 0xff;
+                centerY = part->mAttr0 & 0xff;
             }
-            if ((e->mAttr1 & 0x100) != 0) {
-                x2 = (e->mAttr1 & 0x1ff) - 0x200;
+            if ((part->mAttr1 & 0x100) != 0) {
+                centerX = (part->mAttr1 & 0x1ff) - 0x200;
             } else {
-                x2 = e->mAttr1 & 0x1ff;
+                centerX = part->mAttr1 & 0x1ff;
             }
-            b1 = (e->mAttr0 & 0xc000) >> 14;
-            b2 = (e->mAttr1 & 0xc000) >> 14;
-            x2 = x2 + (data_020e646c[b1][b2] >> 1);
-            y2 = y2 + (data_020e6460[b1][b2] >> 1);
-            if (x2 != 0) {
-                f3 = (float) (x2 * (v - 0x1000)) / (float) v;
-                if (f3 >= z1) {
-                    x = (s32) (1.0f + f3);
+            shape = (part->mAttr0 & 0xc000) >> 14;
+            size = (part->mAttr1 & 0xc000) >> 14;
+            centerX = centerX + (gObjWidths[shape][size] >> 1);
+            centerY = centerY + (gObjHeights[shape][size] >> 1);
+            if (centerX != 0) {
+                adjustX = (float) (centerX * (elementX - 0x1000)) / (float) elementX;
+                if (adjustX >= z1) {
+                    x = (s32) (1.0f + adjustX);
                 } else {
-                    x = (s32) (f3 - 1.0f);
+                    x = (s32) (adjustX - 1.0f);
                 }
             }
-            if (y2 != 0) {
-                f4 = (float) (y2 * (r - 0x1000)) / (float) r;
-                if (f4 >= z2) {
-                    y = (s32) (1.0f + f4);
+            if (centerY != 0) {
+                adjustY = (float) (centerY * (elementY - 0x1000)) / (float) elementY;
+                if (adjustY >= z2) {
+                    y = (s32) (1.0f + adjustY);
                 } else {
-                    y = (s32) (f4 - 1.0f);
+                    y = (s32) (adjustY - 1.0f);
                 }
             }
         }
-        s32 n = a->mY + ((e->mAttr0 & 0xff) - y);
-        o->mAttr0 = (e->mAttr0 & 0xff00) | ((n + (a->mAnim.mOffsetY >> 8)) & 0xff);
-        s32 p = a->mX + ((e->mAttr1 & 0x1ff) - x);
-        o->mAttr1 = (e->mAttr1 & 0xfe00) | ((p + (a->mAnim.mOffsetX >> 8)) & 0x1ff);
-        o->mAttr2 = e->mAttr2 & 0xf3ff;
-        o->mAttr2 += (w >> 5) | ((g + a->mPaletteOffset) << 12);
-        if ((a->mFlags & OBJ_FLAG_REVERSE_PARTS) != 0) {
-            e--;
+        s32 n = obj->mY + ((part->mAttr0 & 0xff) - y);
+        entry->mAttr0 = (part->mAttr0 & 0xff00) | ((n + (obj->mAnim.mOffsetY >> 8)) & 0xff);
+        s32 p = obj->mX + ((part->mAttr1 & 0x1ff) - x);
+        entry->mAttr1 = (part->mAttr1 & 0xfe00) | ((p + (obj->mAnim.mOffsetX >> 8)) & 0x1ff);
+        entry->mAttr2 = part->mAttr2 & 0xf3ff;
+        entry->mAttr2 += (charsAddr >> 5) | ((paletteBase + obj->mPaletteOffset) << 12);
+        if ((obj->mFlags & OBJ_FLAG_REVERSE_PARTS) != 0) {
+            part--;
         } else {
-            e++;
+            part++;
         }
-        if (f1 != 0) {
-            o->mUnk_00_w |= 0x1000;
+        if (flag2Set != 0) {
+            entry->mUnk_00_w |= 0x1000;
         } else {
-            o->mUnk_00_w &= ~0x1000;
+            entry->mUnk_00_w &= ~0x1000;
         }
-        o->mAttr2 = (o->mAttr2 & ~0xc00) | (a->mUnk_2c << 10);
-        b3 = a->mUnk_2e;
-        if (b3 != 0) {
-            o->mUnk_00_w = (o->mUnk_00_w & ~0xc00) | (b3 << 10);
+        entry->mAttr2 = (entry->mAttr2 & ~0xc00) | (obj->mUnk_2c << 10);
+        attr0Bits = obj->mUnk_2e;
+        if (attr0Bits != 0) {
+            entry->mUnk_00_w = (entry->mUnk_00_w & ~0xc00) | (attr0Bits << 10);
         }
-        if (*(u32 *) &a->mAttrBits == 0x100 || *(u32 *) &a->mAttrBits == 0x300) {
-            s = a->mAttrBits;
-            if (s != 0x100 && s != 0x300) {
-                o->mUnk_00_w = (o->mUnk_00_w & 0xc1fffcff) | s;
+        if (*(u32 *) &obj->mAttrBits == 0x100 || *(u32 *) &obj->mAttrBits == 0x300) {
+            attrBits = obj->mAttrBits;
+            if (attrBits != 0x100 && attrBits != 0x300) {
+                entry->mUnk_00_w = (entry->mUnk_00_w & 0xc1fffcff) | attrBits;
             } else {
-                o->mUnk_00_w = ((o->mUnk_00_w & 0xc1fffcff) | s) | (f2 << 25);
+                entry->mUnk_00_w = ((entry->mUnk_00_w & 0xc1fffcff) | attrBits) | (matrixIndex << 25);
             }
         }
     }
 }
 
-extern "C" s32 func_01ffa668(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h) {
+// Whether two segments cross; on one level or upright line, also when the second has an end inside the first.
+extern "C" s32 DoesSegmentCross(s32 startX, s32 startY, s32 endX, s32 endY, s32 otherStartX, s32 otherStartY,
+                                s32 otherEndX, s32 otherEndY) {
     s32 i;
     s32 j;
     s32 l;
@@ -443,15 +453,15 @@ extern "C" s32 func_01ffa668(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s3
     s32 p;
     s32 q;
 
-    i = c - a;
-    j = d - b;
+    i = endX - startX;
+    j = endY - startY;
     if (i == 0 && j == 0) {
-        return 0;
+        return FALSE;
     }
-    k = f - b;
-    l = e - a;
-    m = g - c;
-    n = h - d;
+    k = otherStartY - startY;
+    l = otherStartX - startX;
+    m = otherEndX - endX;
+    n = otherEndY - endY;
     o = i * k - j * l;
     p = i * n - j * m;
     p = p < 0 ? -1 : 1;
@@ -459,60 +469,61 @@ extern "C" s32 func_01ffa668(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s3
     if (q != p) {
         s32 r, t, u, v;
 
-        r = e - c;
-        t = f - d;
-        u = g - e;
-        v = h - f;
+        r = otherStartX - endX;
+        t = otherStartY - endY;
+        u = otherEndX - otherStartX;
+        v = otherEndY - otherStartY;
         if (u == 0 && v == 0) {
-            return 0;
+            return FALSE;
         }
         o = u * k - v * l;
         p = u * t - v * r;
         p = p < 0 ? -1 : 1;
         o = o < 0 ? -1 : 1;
         if (o != p) {
-            return 1;
+            return TRUE;
         }
     } else if (j == 0 && k == 0 && n == 0) {
-        if (a < c) {
-            o = a;
-            p = c;
+        if (startX < endX) {
+            o = startX;
+            p = endX;
         } else {
-            o = c;
-            p = a;
+            o = endX;
+            p = startX;
         }
-        if ((e > o && e < p) || (g > o && g < p)) {
-            return 1;
+        if ((otherStartX > o && otherStartX < p) || (otherEndX > o && otherEndX < p)) {
+            return TRUE;
         }
     } else if (i == 0 && l == 0 && m == 0) {
-        if (b < d) {
-            o = b;
-            p = d;
+        if (startY < endY) {
+            o = startY;
+            p = endY;
         } else {
-            o = d;
-            p = b;
+            o = endY;
+            p = startY;
         }
-        if ((f > o && f < p) || (h > o && h < p)) {
-            return 1;
+        if ((otherStartY > o && otherStartY < p) || (otherEndY > o && otherEndY < p)) {
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-extern "C" s32 func_01ffa4f4(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 *i, s32 *j) {
+extern "C" s32 ComputeLineCrossPoint(s32 startX, s32 startY, s32 endX, s32 endY, s32 otherStartX, s32 otherStartY,
+                                     s32 otherEndX, s32 otherEndY, s32 *outX, s32 *outY) {
     s32 k, l, m, n, o, p, q, r, t;
 
-    k = c - a;
-    l = d - b;
-    m = g - e;
-    n = h - f;
-    o = e - a;
-    p = f - b;
+    k = endX - startX;
+    l = endY - startY;
+    m = otherEndX - otherStartX;
+    n = otherEndY - otherStartY;
+    o = otherStartX - startX;
+    p = otherStartY - startY;
     if (k == 0 && l == 0) {
-        return 0;
+        return FALSE;
     }
     if (m == 0 && n == 0) {
-        return 0;
+        return FALSE;
     }
     q = n << 12;
     r = m << 12;
@@ -522,14 +533,14 @@ extern "C" s32 func_01ffa4f4(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s3
     t = DivideFixed((s32) (((s64) (l << 12) * (o << 12) + 0x800) >> 12) -
                         (s32) (((s64) (k << 12) * (p << 12) + 0x800) >> 12),
                     (s32) (((s64) (k << 12) * q + 0x800) >> 12) - (s32) (((s64) (l << 12) * r + 0x800) >> 12));
-    *i = e + ((s32) (((s64) r * t + 0x800) >> 12) >> 12);
-    *j = f + ((s32) (((s64) q * t + 0x800) >> 12) >> 12);
-    return 1;
+    *outX = otherStartX + ((s32) (((s64) r * t + 0x800) >> 12) >> 12);
+    *outY = otherStartY + ((s32) (((s64) q * t + 0x800) >> 12) >> 12);
+    return TRUE;
 }
 
-static inline Vec3 func_01ffa148_inline() {
+static inline Vec3 GetParticleViewOrigin() {
     Vec3 u;
-    if (gMapMgr->mUnk_6f2c != 0) {
+    if (gMapMgr->mUnk_6f2c != NULL) {
         return gMapMgr->mUnk_6f2c->mUnk_19ec;
     }
     u.z = 0;
@@ -538,48 +549,48 @@ static inline Vec3 func_01ffa148_inline() {
     return u;
 }
 
-extern "C" void func_01ffa148(CaptureLine *a, Pokemon *b) {
-    Vec3 w, q;
-    Vec3 *p;
-    u8 ty;
+extern "C" void SpawnLoopEffects(CaptureLine *line, Pokemon *pokemon) {
+    Vec3 pokemonPos, destPos;
+    Vec3 *worldPos;
+    u8 particleKind;
     s32 u2, u3;
     s16 cx, cy;
     s32 sx, sy;
     s32 aa;
     s32 c, d, g, j, k, l, m, n, o, r, s, t, ab;
-    s16 h, i, x, y;
-    s32 dx, dy;
-    s32 u0, u1;
-    s32 x2, y2;
+    s16 pokemonX, pokemonY, x, y;
+    s32 deltaX, deltaY;
+    s32 originX, originZ;
+    s32 destX, destY;
 
-    c = a->mUnk_4c78;
-    ty = b->IgnoresLoops() == 1 ? 8 : 7;
-    const Vec3 &v = func_01ffa148_inline();
-    u0 = v.x;
-    u1 = v.z;
-    p = b->vfunc_4();
-    w.x = p->x;
-    w.y = p->y;
-    w.z = p->z;
-    d = ((w.x - u0 - 0x1000) >> 9) - 0x80;
-    g = ((w.z - w.y - u1 - 0x600) >> 9) - 0x60;
-    h = d << 5;
-    i = g << 5;
+    c = line->mUnk_4c78;
+    particleKind = pokemon->IgnoresLoops() == 1 ? 8 : 7;
+    const Vec3 &v = GetParticleViewOrigin();
+    originX = v.x;
+    originZ = v.z;
+    worldPos = pokemon->vfunc_4();
+    pokemonPos.x = worldPos->x;
+    pokemonPos.y = worldPos->y;
+    pokemonPos.z = worldPos->z;
+    d = ((pokemonPos.x - originX - 0x1000) >> 9) - 0x80;
+    g = ((pokemonPos.z - pokemonPos.y - originZ - 0x600) >> 9) - 0x60;
+    pokemonX = d << 5;
+    pokemonY = g << 5;
     j = 0;
     l = 0x10000;
-    for (k = 1; k <= a->mUnk_4c14[c].mUnk_00; k++) {
-        m = j + a->mUnk_1014[c][k].mUnk_14;
+    for (k = 1; k <= line->mUnk_4c14[c].mUnk_00; k++) {
+        m = j + line->mUnk_1014[c][k].mUnk_14;
         if (m >= 0x10000) {
-            x = (a->mUnk_1014[c][k - 1].mUnk_00_s - 0x80) << 5;
-            y = (a->mUnk_1014[c][k - 1].mUnk_02_s - 0x60) << 5;
-            dx = x - (s16) ((a->mUnk_1014[c][k].mUnk_00_s - 0x80) << 5);
-            dy = y - (s16) ((a->mUnk_1014[c][k].mUnk_02_s - 0x60) << 5);
+            x = (line->mUnk_1014[c][k - 1].mUnk_00_s - 0x80) << 5;
+            y = (line->mUnk_1014[c][k - 1].mUnk_02_s - 0x60) << 5;
+            deltaX = x - (s16) ((line->mUnk_1014[c][k].mUnk_00_s - 0x80) << 5);
+            deltaY = y - (s16) ((line->mUnk_1014[c][k].mUnk_02_s - 0x60) << 5);
             n = j;
             j = m;
             o = l;
             r = x << 12;
             s = y << 12;
-            t = FX_Atan2Idx(dx, dy) >> 4;
+            t = FX_Atan2Idx(deltaX, deltaY) >> 4;
             u2 = -(gSinCosTable[t * 2] << 5);
             u3 = -(gSinCosTable[t * 2 + 1] << 5);
             while (n <= m) {
@@ -590,13 +601,13 @@ extern "C" void func_01ffa148(CaptureLine *a, Pokemon *b) {
                     cx = r >> 12;
                     cy = s >> 12;
                     j -= 0x10000;
-                    sx = cx - h;
-                    sy = cy - i;
+                    sx = cx - pokemonX;
+                    sy = cy - pokemonY;
                     o += 0x10000;
                     aa = (u16) (FX_Sqrt((sx * sx + sy * sy) << 2) << 4 >> 16);
                     ab = FX_Atan2Idx(sx, sy) >> 4;
-                    if (func_02026608(a, ty, cx, cy, -(gSinCosTable[ab * 2] >> 5), -(gSinCosTable[ab * 2 + 1] >> 5),
-                                      aa >> 2) == -1) {
+                    if (SpawnLineParticle(line, particleKind, cx, cy, -(gSinCosTable[ab * 2] >> 5),
+                                          -(gSinCosTable[ab * 2 + 1] >> 5), aa >> 2) == -1) {
                         break;
                     }
                 }
@@ -605,11 +616,11 @@ extern "C" void func_01ffa148(CaptureLine *a, Pokemon *b) {
             j = m;
         }
     }
-    if (b->IgnoresLoops() == 0) {
-        func_02062d74(&data_020f4724->mUnk_0b4, &x2, &y2);
-        x2 = u0 + ((x2 + 8) << 9);
-        y2 = u1 + ((y2 + 3) << 9);
-        SetVec(&q, x2, 0, y2);
-        ((UnkStruct_0206facc *) &a->mUnk_01f8)->func_0206facc(&w, &q);
+    if (pokemon->IgnoresLoops() == 0) {
+        func_02062d74(&data_020f4724->mUnk_0b4, &destX, &destY);
+        destX = originX + ((destX + 8) << 9);
+        destY = originZ + ((destY + 3) << 9);
+        SetVec(&destPos, destX, 0, destY);
+        ((UnkStruct_0206facc *) &line->mUnk_01f8)->func_0206facc(&pokemonPos, &destPos);
     }
 }

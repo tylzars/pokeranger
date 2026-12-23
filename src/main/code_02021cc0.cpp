@@ -231,7 +231,7 @@ CaptureLine::~CaptureLine() {
     if (mUnk_48) {
         ::operator delete(mUnk_48);
     }
-    func_02020550(this);
+    StopLineDrawFgm(this);
 }
 
 inline Billboard::~Billboard() {
@@ -407,7 +407,7 @@ void func_02027274(CaptureLine *a, Vec3 *b) {
         h = (h < 0) ? -h : h;
         g = RandomBelow(q, 20);
         g = (gSinCosTable[(((h << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * func_02027124_inline2(g) << 4) >> 16;
-        if (func_02026608(a, 10, c, d, (s16) (f * 2), (s16) (g * 2), 60) == ~j) {
+        if (SpawnLineParticle(a, 10, c, d, (s16) (f * 2), (s16) (g * 2), 60) == ~j) {
             break;
         }
     }
@@ -443,7 +443,7 @@ void func_02027124(CaptureLine *a, Vec3 *b) {
         g = RandomBelow(q, 20);
         g = (s16) -
             ((u32) (gSinCosTable[(((h << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * func_02027124_inline2(g)) >> 12);
-        if (func_02026608(a, 11, c, d, f, g * 3, 60) == ~j) {
+        if (SpawnLineParticle(a, 11, c, d, f, g * 3, 60) == ~j) {
             break;
         }
     }
@@ -570,101 +570,101 @@ s32 GetLineLengthLimit(CaptureLine *line) {
 
 #pragma thumb off
 
-void func_02026ca8(Unk02022808K *a, s32 b) {
+void UpdateLineParticles(Unk02022808K *particles, s32 count) {
     s32 i;
-    Unk02022808K *e;
-    for (i = 0; i < b; i++) {
-        switch (a[i].mUnk_00) {
+    Unk02022808K *particle;
+    for (i = 0; i < count; i++) {
+        switch (particles[i].mUnk_00) {
             case 1:
             case 2:
             case 3:
-                e = &a[i];
-                if (e->mUnk_01 != 0) {
-                    e->mUnk_01--;
+                particle = &particles[i];
+                if (particle->mUnk_01 != 0) {
+                    particle->mUnk_01--;
                     break;
                 }
-                e->mUnk_02 -= 12;
-                if (e->mUnk_02 < 4) {
-                    a[i].mUnk_00 = 0;
+                particle->mUnk_02 -= 12;
+                if (particle->mUnk_02 < 4) {
+                    particles[i].mUnk_00 = 0;
                     break;
                 }
-                e->mUnk_08 += e->mUnk_0c;
-                e->mUnk_0a += e->mUnk_0e;
+                particle->mUnk_08 += particle->mUnk_0c;
+                particle->mUnk_0a += particle->mUnk_0e;
                 break;
             case 4:
             case 5:
             case 6:
-                e = &a[i];
-                e->mUnk_02--;
-                if (e->mUnk_02 < 1) {
-                    a[i].mUnk_00 = 0;
+                particle = &particles[i];
+                particle->mUnk_02--;
+                if (particle->mUnk_02 < 1) {
+                    particles[i].mUnk_00 = 0;
                     break;
                 }
-                e->mUnk_08 += e->mUnk_0c;
-                e->mUnk_0a += e->mUnk_0e;
+                particle->mUnk_08 += particle->mUnk_0c;
+                particle->mUnk_0a += particle->mUnk_0e;
                 break;
             case 7:
-                e = &a[i];
-                e->mUnk_01--;
-                if (e->mUnk_01 < 1) {
-                    a[i].mUnk_00 = 0;
+                particle = &particles[i];
+                particle->mUnk_01--;
+                if (particle->mUnk_01 < 1) {
+                    particles[i].mUnk_00 = 0;
                     break;
                 }
-                e->mUnk_08 += e->mUnk_0c;
-                e->mUnk_0a += e->mUnk_0e;
+                particle->mUnk_08 += particle->mUnk_0c;
+                particle->mUnk_0a += particle->mUnk_0e;
                 break;
             case 8:
-                e = &a[i];
-                e->mUnk_01--;
-                if (e->mUnk_01 < 1) {
-                    a[i].mUnk_00 = 9;
-                    e->mUnk_0c = -e->mUnk_0c >> 1;
-                    e->mUnk_0e = -e->mUnk_0e >> 1;
+                particle = &particles[i];
+                particle->mUnk_01--;
+                if (particle->mUnk_01 < 1) {
+                    particles[i].mUnk_00 = 9;
+                    particle->mUnk_0c = -particle->mUnk_0c >> 1;
+                    particle->mUnk_0e = -particle->mUnk_0e >> 1;
                     break;
                 }
-                e->mUnk_08 += e->mUnk_0c;
-                e->mUnk_0a += e->mUnk_0e;
+                particle->mUnk_08 += particle->mUnk_0c;
+                particle->mUnk_0a += particle->mUnk_0e;
                 break;
             case 9:
-                e = &a[i];
-                e->mUnk_02 -= 8;
-                if (e->mUnk_02 < 1) {
-                    a[i].mUnk_00 = 0;
+                particle = &particles[i];
+                particle->mUnk_02 -= 8;
+                if (particle->mUnk_02 < 1) {
+                    particles[i].mUnk_00 = 0;
                     break;
                 }
-                e->mUnk_08 += e->mUnk_0c;
-                e->mUnk_0a += e->mUnk_0e;
+                particle->mUnk_08 += particle->mUnk_0c;
+                particle->mUnk_0a += particle->mUnk_0e;
                 break;
             case 10:
-                e = &a[i];
-                e->mUnk_02 -= 12;
-                if (e->mUnk_02 < 1) {
-                    a[i].mUnk_00 = 0;
+                particle = &particles[i];
+                particle->mUnk_02 -= 12;
+                if (particle->mUnk_02 < 1) {
+                    particles[i].mUnk_00 = 0;
                     break;
                 }
-                e->mUnk_06 += 0x600;
-                e->mUnk_08 += e->mUnk_0c;
-                e->mUnk_0a += e->mUnk_0e;
+                particle->mUnk_06 += 0x600;
+                particle->mUnk_08 += particle->mUnk_0c;
+                particle->mUnk_0a += particle->mUnk_0e;
                 break;
             case 11:
-                e = &a[i];
-                e->mUnk_02 -= 12;
-                if (e->mUnk_02 < 1) {
-                    a[i].mUnk_00 = 0;
+                particle = &particles[i];
+                particle->mUnk_02 -= 12;
+                if (particle->mUnk_02 < 1) {
+                    particles[i].mUnk_00 = 0;
                     break;
                 }
-                e->mUnk_06 += 0x600;
-                e->mUnk_08 += e->mUnk_0c;
-                e->mUnk_0a += e->mUnk_0e;
-                e->mUnk_0e += 8;
+                particle->mUnk_06 += 0x600;
+                particle->mUnk_08 += particle->mUnk_0c;
+                particle->mUnk_0a += particle->mUnk_0e;
+                particle->mUnk_0e += 8;
                 break;
         }
     }
 }
 
-void func_02026864(Unk02022808K *a, s32 b, s32 c) {
+void DrawLineParticles(Unk02022808K *particles, s32 count, s32 frame) {
     s32 i;
-    s32 j;
+    s32 posX;
     s32 k;
     s32 l;
     s32 m;
@@ -674,13 +674,13 @@ void func_02026864(Unk02022808K *a, s32 b, s32 c) {
     s32 q;
     s32 r;
     s32 s;
-    s32 t;
-    s32 u;
-    s32 v;
-    s32 w;
-    m = (c << 13 & 0xffff) >> 4 << 1;
-    o = ((c << 13) + 0x5555 & 0xffff) >> 4 << 1;
-    n = ((c << 13) + 0xaaaa & 0xffff) >> 4 << 1;
+    s32 posY;
+    s32 size;
+    s32 color;
+    s32 kind;
+    m = (frame << 13 & 0xffff) >> 4 << 1;
+    o = ((frame << 13) + 0x5555 & 0xffff) >> 4 << 1;
+    n = ((frame << 13) + 0xaaaa & 0xffff) >> 4 << 1;
     reg_G3_TEXIMAGE_PARAM = 0x20000000;
     k = gSinCosTable[m + 1];
     l = gSinCosTable[m];
@@ -688,31 +688,31 @@ void func_02026864(Unk02022808K *a, s32 b, s32 c) {
     q = gSinCosTable[o];
     r = gSinCosTable[n + 1];
     s = gSinCosTable[n];
-    for (i = 0; i < b; i++) {
-        Unk02022808K *e;
-        w = a[i].mUnk_00;
-        if (w == 0) {
+    for (i = 0; i < count; i++) {
+        Unk02022808K *particle;
+        kind = particles[i].mUnk_00;
+        if (kind == 0) {
             continue;
         }
-        if (w == 1 && a[i].mUnk_01 != 0) {
+        if (kind == 1 && particles[i].mUnk_01 != 0) {
             continue;
         }
-        e = &a[i];
-        j = e->mUnk_08;
-        t = e->mUnk_0a;
-        u = e->mUnk_02;
-        v = e->mUnk_04;
-        switch (w) {
+        particle = &particles[i];
+        posX = particle->mUnk_08;
+        posY = particle->mUnk_0a;
+        size = particle->mUnk_02;
+        color = particle->mUnk_04;
+        switch (kind) {
             case 4:
             case 5:
             case 6:
                 reg_G3_POLYGON_ATTR = 0x031e00c0;
-                reg_G3_COLOR = v;
+                reg_G3_COLOR = color;
                 reg_G3_BEGIN_VTXS = 0;
-                reg_G3_VTX_16 = (u16) j | (u16) (s16) (t - u) << 16;
+                reg_G3_VTX_16 = (u16) posX | (u16) (s16) (posY - size) << 16;
                 reg_G3_VTX_16 = 0xfc00;
-                reg_G3_VTX_XY = (u16) (s16) (j - u) | (u16) (s16) (t + u) << 16;
-                reg_G3_VTX_XY = (u16) (s16) (j + u) | (u16) (s16) (t + u) << 16;
+                reg_G3_VTX_XY = (u16) (s16) (posX - size) | (u16) (s16) (posY + size) << 16;
+                reg_G3_VTX_XY = (u16) (s16) (posX + size) | (u16) (s16) (posY + size) << 16;
                 reg_G3_END_VTXS = 0;
                 break;
             case 1:
@@ -722,33 +722,36 @@ void func_02026864(Unk02022808K *a, s32 b, s32 c) {
             case 8:
             case 9:
                 reg_G3_POLYGON_ATTR = 0x031e00c0;
-                reg_G3_COLOR = v;
+                reg_G3_COLOR = color;
                 reg_G3_BEGIN_VTXS = 0;
-                reg_G3_VTX_16 = (u16) (s16) (j + (s16) (l * u >> 12)) | (u16) (s16) (t + (s16) (k * u >> 12)) << 16;
+                reg_G3_VTX_16 =
+                    (u16) (s16) (posX + (s16) (l * size >> 12)) | (u16) (s16) (posY + (s16) (k * size >> 12)) << 16;
                 reg_G3_VTX_16 = 0xfc00;
-                reg_G3_VTX_XY = (u16) (s16) (j + (s16) (q * u >> 12)) | (u16) (s16) (t + (s16) (p * u >> 12)) << 16;
-                reg_G3_VTX_XY = (u16) (s16) (j + (s16) (s * u >> 12)) | (u16) (s16) (t + (s16) (r * u >> 12)) << 16;
+                reg_G3_VTX_XY =
+                    (u16) (s16) (posX + (s16) (q * size >> 12)) | (u16) (s16) (posY + (s16) (p * size >> 12)) << 16;
+                reg_G3_VTX_XY =
+                    (u16) (s16) (posX + (s16) (s * size >> 12)) | (u16) (s16) (posY + (s16) (r * size >> 12)) << 16;
                 reg_G3_END_VTXS = 0;
                 break;
             case 10:
             case 11:
-                m = (e->mUnk_06 & 0xffff) >> 4 << 1;
+                m = (particle->mUnk_06 & 0xffff) >> 4 << 1;
                 reg_G3_POLYGON_ATTR = 0x031700c0;
-                reg_G3_COLOR = v;
+                reg_G3_COLOR = color;
                 reg_G3_MTX_PUSH = 0;
-                reg_G3_MTX_TRANS = j;
-                reg_G3_MTX_TRANS = t;
+                reg_G3_MTX_TRANS = posX;
+                reg_G3_MTX_TRANS = posY;
                 reg_G3_MTX_TRANS = -1024;
                 s32 x = gSinCosTable[m + 1];
                 s32 y = gSinCosTable[m];
                 MultRotationX(y, x);
                 MultRotationY(y, x);
                 reg_G3_BEGIN_VTXS = 0;
-                reg_G3_VTX_16 = (u16) (s16) -u << 16;
+                reg_G3_VTX_16 = (u16) (s16) -size << 16;
                 reg_G3_VTX_16 = 0;
-                reg_G3_VTX_XY = (u16) (s16) -u | (u16) u << 16;
+                reg_G3_VTX_XY = (u16) (s16) -size | (u16) size << 16;
                 reg_G3_COLOR = 0x7fff;
-                reg_G3_VTX_XY = (u16) u | (u16) u << 16;
+                reg_G3_VTX_XY = (u16) size | (u16) size << 16;
                 reg_G3_END_VTXS = 0;
                 reg_G3_MTX_POP = 1;
                 break;
@@ -756,95 +759,95 @@ void func_02026864(Unk02022808K *a, s32 b, s32 c) {
     }
 }
 
-s32 func_02026608(CaptureLine *a, s32 b, s16 c, s16 d, s16 e, s16 f, u8 g) {
+s32 SpawnLineParticle(CaptureLine *line, s32 kind, s16 posX, s16 posY, s16 velocityX, s16 velocityY, u8 timer) {
     s32 i;
-    for (i = a->mUnk_4dbc; i < 128; i++) {
-        if (a->mUnk_4dc0[i].mUnk_00 == 0) {
+    for (i = line->mUnk_4dbc; i < 128; i++) {
+        if (line->mUnk_4dc0[i].mUnk_00 == 0) {
             break;
         }
     }
-    a->mUnk_4dbc = i;
+    line->mUnk_4dbc = i;
     if (i >= 128) {
         return -1;
     }
-    a->mUnk_4dc0[i].mUnk_00 = b;
-    a->mUnk_4dc0[i].mUnk_08 = c;
-    a->mUnk_4dc0[i].mUnk_0a = d;
-    a->mUnk_4dc0[i].mUnk_0c = e;
-    a->mUnk_4dc0[i].mUnk_0e = f;
-    a->mUnk_4dc0[i].mUnk_01 = g;
-    switch (b) {
+    line->mUnk_4dc0[i].mUnk_00 = kind;
+    line->mUnk_4dc0[i].mUnk_08 = posX;
+    line->mUnk_4dc0[i].mUnk_0a = posY;
+    line->mUnk_4dc0[i].mUnk_0c = velocityX;
+    line->mUnk_4dc0[i].mUnk_0e = velocityY;
+    line->mUnk_4dc0[i].mUnk_01 = timer;
+    switch (kind) {
         case 1:
         case 2:
         case 3:
-            a->mUnk_4dc0[i].mUnk_0c >>= 1;
-            a->mUnk_4dc0[i].mUnk_0e >>= 1;
-            a->mUnk_4dc0[i].mUnk_02 = 192;
-            switch (b) {
+            line->mUnk_4dc0[i].mUnk_0c >>= 1;
+            line->mUnk_4dc0[i].mUnk_0e >>= 1;
+            line->mUnk_4dc0[i].mUnk_02 = 192;
+            switch (kind) {
                 case 1:
-                    a->mUnk_4dc0[i].mUnk_04 = 0x7fff;
+                    line->mUnk_4dc0[i].mUnk_04 = 0x7fff;
                     break;
                 case 2:
-                    a->mUnk_4dc0[i].mUnk_04 = 0x3ff;
+                    line->mUnk_4dc0[i].mUnk_04 = 0x3ff;
                     break;
                 case 3:
-                    a->mUnk_4dc0[i].mUnk_04 = 0x1f;
+                    line->mUnk_4dc0[i].mUnk_04 = 0x1f;
                     break;
             }
             break;
         case 4:
         case 5:
         case 6:
-            a->mUnk_4dc0[i].mUnk_02 = 64;
-            switch (b) {
+            line->mUnk_4dc0[i].mUnk_02 = 64;
+            switch (kind) {
                 case 4:
-                    a->mUnk_4dc0[i].mUnk_04 = 0x7fff;
+                    line->mUnk_4dc0[i].mUnk_04 = 0x7fff;
                     break;
                 case 5:
-                    a->mUnk_4dc0[i].mUnk_04 = 0x3ff;
+                    line->mUnk_4dc0[i].mUnk_04 = 0x3ff;
                     break;
                 case 6:
-                    a->mUnk_4dc0[i].mUnk_04 = 0x1f;
+                    line->mUnk_4dc0[i].mUnk_04 = 0x1f;
                     break;
             }
             break;
         case 7:
         case 8:
-            a->mUnk_4dc0[i].mUnk_04 = 0x7fff;
-            a->mUnk_4dc0[i].mUnk_02 = 128;
+            line->mUnk_4dc0[i].mUnk_04 = 0x7fff;
+            line->mUnk_4dc0[i].mUnk_02 = 128;
             break;
         case 10:
         case 11:
-            a->mUnk_4dc0[i].mUnk_08 += e * RandomBelow(&gMapMgr->mUnk_04, 8);
-            a->mUnk_4dc0[i].mUnk_0a += f * RandomBelow(&gMapMgr->mUnk_04, 8);
-            a->mUnk_4dc0[i].mUnk_06 = NextRandom(&gMapMgr->mUnk_04);
-            a->mUnk_4dc0[i].mUnk_02 = RandomBelow(&gMapMgr->mUnk_04, 128) + 256;
-            if (b == 10) {
-                a->mUnk_4dc0[i].mUnk_04 = 0x3ff;
+            line->mUnk_4dc0[i].mUnk_08 += velocityX * RandomBelow(&gMapMgr->mUnk_04, 8);
+            line->mUnk_4dc0[i].mUnk_0a += velocityY * RandomBelow(&gMapMgr->mUnk_04, 8);
+            line->mUnk_4dc0[i].mUnk_06 = NextRandom(&gMapMgr->mUnk_04);
+            line->mUnk_4dc0[i].mUnk_02 = RandomBelow(&gMapMgr->mUnk_04, 128) + 256;
+            if (kind == 10) {
+                line->mUnk_4dc0[i].mUnk_04 = 0x3ff;
             } else {
-                a->mUnk_4dc0[i].mUnk_04 = 0x7fe0;
+                line->mUnk_4dc0[i].mUnk_04 = 0x7fe0;
             }
             break;
     }
     return i;
 }
 
-void func_020265c8(CaptureLine *a, Unk02022808B *b, s32 c, s32 d) {
+void RefreshLineEdgePoints(CaptureLine *line, Unk02022808B *points, s32 count, s32 halfWidth) {
     s32 i;
-    for (i = 0; i < c; i++) {
-        SetLineEdgePoints(a, b, i, d);
+    for (i = 0; i < count; i++) {
+        SetLineEdgePoints(line, points, i, halfWidth);
     }
 }
 
-void func_02026570(CaptureLine *a) {
+void RefreshLineLoopDepths(CaptureLine *line) {
     s32 i;
-    s32 j;
-    j = a->mUnk_4c78;
-    for (i = 0; i < a->mUnk_4c7c; i++) {
-        a->mUnk_4c14[j].mUnk_10 = -4096 - (i << 9);
-        j--;
-        if (j < 0) {
-            j = a->mUnk_4c7c - 1;
+    s32 loop;
+    loop = line->mUnk_4c78;
+    for (i = 0; i < line->mUnk_4c7c; i++) {
+        line->mUnk_4c14[loop].mUnk_10 = -4096 - (i << 9);
+        loop--;
+        if (loop < 0) {
+            loop = line->mUnk_4c7c - 1;
         }
     }
 }
@@ -895,186 +898,188 @@ void Map::vfunc_60() {}
 
 #pragma thumb off
 
-void func_020261d0(CaptureLine *a) {
+void BreakCaptureLine(CaptureLine *line) {
     s32 i;
     s32 j;
     s32 k;
-    Unk0206a318C p;
-    Unk0206a318C q;
-    Vec3 v;
-    LineCharacter *r;
-    LineCharacter *u;
-    func_0202601c(a);
-    if (a->mUnk_4c94 != 0) {
-        v = a->mUnk_4cac;
-        SetEffectHandle(&p, SpawnEffect(&gMapMgr->mUnk_6f2c->mUnk_19b0, 0xbb, 0, &v, 0, 0, 0xffff, 0, 0, 6));
-        SetEffectHandle(&q, SpawnEffect(&gMapMgr->mUnk_6f2c->mUnk_19b0, 0xbc, 0, &v, 0, 0, 0xffff, 0, 0, 6));
-        for (i = 0; i < a->mUnk_4c94; i++) {
+    Unk0206a318C effect;
+    Unk0206a318C secondEffect;
+    Vec3 hitPos;
+    LineCharacter *entry;
+    LineCharacter *otherEntry;
+    SpawnLineHitParticles(line);
+    if (line->mUnk_4c94 != 0) {
+        hitPos = line->mUnk_4cac;
+        SetEffectHandle(&effect,
+                        SpawnEffect(&gMapMgr->mUnk_6f2c->mUnk_19b0, 0xbb, NULL, &hitPos, NULL, NULL, 0xffff, 0, 0, 6));
+        SetEffectHandle(&secondEffect,
+                        SpawnEffect(&gMapMgr->mUnk_6f2c->mUnk_19b0, 0xbc, NULL, &hitPos, NULL, NULL, 0xffff, 0, 0, 6));
+        for (i = 0; i < line->mUnk_4c94; i++) {
             gMapMgr->mUnk_6f2c->vfunc_61();
         }
-        if (gMapMgr->mUnk_6f2c != 0) {
+        if (gMapMgr->mUnk_6f2c != NULL) {
             gMapMgr->mUnk_6f2c->vfunc_70(2);
         }
     } else {
         gMapMgr->mUnk_6f2c->vfunc_60();
     }
-    func_02025bbc(a);
+    SpawnBrokenLineParticles(line);
     for (j = 0; j < 10; j++) {
-        r = &a->mUnk_4cb8[j];
-        if (IsCharacterHandleValid(r) != 0) {
-            Pokemon *x;
-            if (IsCharacterHandleValid(r) != 0) {
-                x = (Pokemon *) r->mCharacter.mCharacter;
+        entry = &line->mUnk_4cb8[j];
+        if (IsCharacterHandleValid(entry) != 0) {
+            Pokemon *character;
+            if (IsCharacterHandleValid(entry) != 0) {
+                character = (Pokemon *) entry->mCharacter.mCharacter;
             } else {
-                x = 0;
+                character = NULL;
             }
-            x->ReactToLineBreak();
-            x->ResetCaptureCount();
-            SetCharacterHandle(&r->mCharacter, 0);
+            character->ReactToLineBreak();
+            character->ResetCaptureCount();
+            SetCharacterHandle(&entry->mCharacter, NULL);
         }
     }
     for (k = 0; k < 10; k++) {
-        u = &a->mUnk_4d30[k];
-        if (IsCharacterHandleValid(u) != 0) {
-            SetCharacterHandle(&u->mCharacter, 0);
+        otherEntry = &line->mUnk_4d30[k];
+        if (IsCharacterHandleValid(otherEntry) != 0) {
+            SetCharacterHandle(&otherEntry->mCharacter, NULL);
         }
     }
-    func_02020478(a);
-    a->mUnk_55cc.mUnk_84 |= 1;
-    a->mUnk_5888.mUnk_84 |= 1;
-    a->mUnk_1008 = 0;
-    a->mUnk_1000 = -1;
+    StartLineBreakFgm(line);
+    line->mUnk_55cc.mUnk_84 |= 1;
+    line->mUnk_5888.mUnk_84 |= 1;
+    line->mUnk_1008 = 0;
+    line->mUnk_1000 = -1;
 }
 
-void func_0202601c(CaptureLine *a) {
-    s32 j = 4;
+void SpawnLineHitParticles(CaptureLine *line) {
+    s32 kind = 4;
     s16 x;
     s16 y;
     s32 i;
-    if (a->mUnk_4c94 > 0) {
-        if (a->mUnk_4c94 <= 4) {
-            j = 5;
+    if (line->mUnk_4c94 > 0) {
+        if (line->mUnk_4c94 <= 4) {
+            kind = 5;
         } else {
-            j = 6;
+            kind = 6;
         }
     }
-    x = (s16) ((a->mUnk_4ca0.x - 128) << 5);
-    y = (s16) ((a->mUnk_4ca0.z - 96) << 5);
+    x = (s16) ((line->mUnk_4ca0.x - 128) << 5);
+    y = (s16) ((line->mUnk_4ca0.z - 96) << 5);
     for (i = 0; i < 32; i++) {
-        s32 e;
-        s16 f;
-        s32 g;
-        s32 h;
-        RandomState *p = &gMapMgr->mUnk_04;
-        s32 k = RandomBelow(p, 0x6488);
-        RandomState *q;
-        if (k >= 0) {
-            e = gSinCosTable[(((k << 16) / 0x6488 & 0xffff) >> 4) * 2];
+        s32 velocity;
+        s16 velocityX;
+        s32 speed;
+        s32 velocityY;
+        RandomState *random = &gMapMgr->mUnk_04;
+        s32 angle = RandomBelow(random, 0x6488);
+        RandomState *otherRandom;
+        if (angle >= 0) {
+            velocity = gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
         } else {
-            e = -gSinCosTable[(((-k << 16) / 0x6488 & 0xffff) >> 4) * 2];
+            velocity = -gSinCosTable[(((-angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
         }
-        e *= RandomBelow(p, 20) + 20;
-        f = (s16) (e >> 12);
-        q = &gMapMgr->mUnk_04;
-        h = RandomBelow(q, 0x6488);
-        h = (h < 0) ? -h : h;
-        g = RandomBelow(q, 20);
-        h = gSinCosTable[(((h << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
-        h *= g + 20;
-        if (func_02026608(a, j, x, y, f, (s16) (h >> 12), 0) == -1) {
+        velocity *= RandomBelow(random, 20) + 20;
+        velocityX = (s16) (velocity >> 12);
+        otherRandom = &gMapMgr->mUnk_04;
+        velocityY = RandomBelow(otherRandom, 0x6488);
+        velocityY = (velocityY < 0) ? -velocityY : velocityY;
+        speed = RandomBelow(otherRandom, 20);
+        velocityY = gSinCosTable[(((velocityY << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
+        velocityY *= speed + 20;
+        if (SpawnLineParticle(line, kind, x, y, velocityX, (s16) (velocityY >> 12), 0) == -1) {
             break;
         }
     }
 }
 
-void func_02025bbc(CaptureLine *a) {
-    s32 j = 0;
-    s32 z = 0;
+void SpawnBrokenLineParticles(CaptureLine *line) {
+    s32 walked = 0;
+    s32 side = 0;
     s32 i;
-    for (i = 1; i <= a->mUnk_1000; i++) {
-        s32 k = j + a->mUnk_0400[i].mUnk_14;
-        if (k >= 0x4000) {
-            s32 t = j;
-            j = k;
-            s32 u = 0x4000;
-            s32 l = (s16) ((a->mUnk_0400[i - 1].mUnk_00_s - 128) << 5);
-            s32 m = (s16) ((a->mUnk_0400[i - 1].mUnk_02_s - 96) << 5);
-            s32 m1 = (s16) ((a->mUnk_0400[i].mUnk_00_s - 128) << 5);
-            s32 m2 = (s16) ((a->mUnk_0400[i].mUnk_02_s - 96) << 5);
-            s32 n = FX_Atan2(l - m1, m - m2);
+    for (i = 1; i <= line->mUnk_1000; i++) {
+        s32 nextLength = walked + line->mUnk_0400[i].mUnk_14;
+        if (nextLength >= 0x4000) {
+            s32 pos = walked;
+            walked = nextLength;
+            s32 nextMark = 0x4000;
+            s32 startX = (s16) ((line->mUnk_0400[i - 1].mUnk_00_s - 128) << 5);
+            s32 startY = (s16) ((line->mUnk_0400[i - 1].mUnk_02_s - 96) << 5);
+            s32 endX = (s16) ((line->mUnk_0400[i].mUnk_00_s - 128) << 5);
+            s32 endY = (s16) ((line->mUnk_0400[i].mUnk_02_s - 96) << 5);
+            s32 angle = FX_Atan2(startX - endX, startY - endY);
             s32 o;
-            if (n >= 0) {
-                o = gSinCosTable[(((n << 16) / 0x6488 & 0xffff) >> 4) * 2];
+            if (angle >= 0) {
+                o = gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
             } else {
-                o = -gSinCosTable[(((-n << 16) / 0x6488 & 0xffff) >> 4) * 2];
+                o = -gSinCosTable[(((-angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
             }
             s32 p = -(o << 5);
-            s32 q = -(gSinCosTable[((((n < 0 ? -n : n) << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] << 5);
-            s32 x = l << 12;
-            s32 y = m << 12;
-            n += 0x1922;
-            if ((n < 0 ? -n : n) >= 0x6488) {
-                n = n % 0x6488;
+            s32 q = -(gSinCosTable[((((angle < 0 ? -angle : angle) << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] << 5);
+            s32 x = startX << 12;
+            s32 y = startY << 12;
+            angle += 0x1922;
+            if ((angle < 0 ? -angle : angle) >= 0x6488) {
+                angle = angle % 0x6488;
             }
-            if (n > 0x3244) {
-                n -= 0x6488;
+            if (angle > 0x3244) {
+                angle -= 0x6488;
             }
-            if (n <= -0x3244) {
-                n += 0x6488;
+            if (angle <= -0x3244) {
+                angle += 0x6488;
             }
             s32 f;
-            if (n >= 0) {
-                f = gSinCosTable[(((n << 16) / 0x6488 & 0xffff) >> 4) * 2];
+            if (angle >= 0) {
+                f = gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
             } else {
-                f = -gSinCosTable[(((-n << 16) / 0x6488 & 0xffff) >> 4) * 2];
+                f = -gSinCosTable[(((-angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
             }
             s32 r = -(f << 14) >> 12;
-            if (n < 0) {
-                n = -n;
+            if (angle < 0) {
+                angle = -angle;
             }
-            s32 s = -(gSinCosTable[(((n << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] << 14) >> 12;
-            s32 v = 1;
-            if (a->mUnk_4c94 > 0) {
-                if (a->mUnk_4c94 <= 4) {
-                    v = 2;
+            s32 s = -(gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] << 14) >> 12;
+            s32 kind = 1;
+            if (line->mUnk_4c94 > 0) {
+                if (line->mUnk_4c94 <= 4) {
+                    kind = 2;
                 } else {
-                    v = 3;
+                    kind = 3;
                 }
             }
             s32 c0 = s << 3 >> 12;
             s32 c1 = r << 3 >> 12;
             s32 c2 = -s << 3 >> 12;
             s32 c3 = -r << 3 >> 12;
-            while (t <= k) {
-                t += 0x1000;
+            while (pos <= nextLength) {
+                pos += 0x1000;
                 x += p;
                 y += q;
-                if (t >= u) {
-                    u += 0x4000;
-                    j -= 0x4000;
-                    s32 w = a->mUnk_4ca0.x - ((x >> 17) + 128);
-                    s32 b = a->mUnk_4ca0.z - ((y >> 17) + 96);
+                if (pos >= nextMark) {
+                    nextMark += 0x4000;
+                    walked -= 0x4000;
+                    s32 w = line->mUnk_4ca0.x - ((x >> 17) + 128);
+                    s32 b = line->mUnk_4ca0.z - ((y >> 17) + 96);
                     u8 c = (u16) (FX_Sqrt((w * w + b * b) << 12) >> 12) >> 3;
-                    if (z != 0) {
-                        if (func_02026608(a, v, (s16) (x + r >> 12), (s16) (y + s >> 12), (s16) c1, (s16) c0, c) ==
-                            -1) {
+                    if (side != 0) {
+                        if (SpawnLineParticle(line, kind, (s16) (x + r >> 12), (s16) (y + s >> 12), (s16) c1, (s16) c0,
+                                              c) == -1) {
                             break;
                         }
                     } else {
-                        if (func_02026608(a, v, (s16) (x - r >> 12), (s16) (y - s >> 12), (s16) c3, (s16) c2, c) ==
-                            -1) {
+                        if (SpawnLineParticle(line, kind, (s16) (x - r >> 12), (s16) (y - s >> 12), (s16) c3, (s16) c2,
+                                              c) == -1) {
                             break;
                         }
                     }
-                    if (z == 0) {
-                        z = 1;
+                    if (side == 0) {
+                        side = 1;
                     } else {
-                        z = 0;
+                        side = 0;
                     }
                 }
             }
         } else {
-            j = k;
+            walked = nextLength;
         }
     }
 }
@@ -1130,7 +1135,7 @@ void func_02025858(CaptureLine *a) {
                     if (a->mUnk_4c14[i].mUnk_08 >= 0xc000) {
                         a->mUnk_4c14[i].mUnk_04++;
                     }
-                    func_020265c8(a, a->mUnk_1014[i], a->mUnk_4c14[i].mUnk_00, a->mUnk_4c14[i].mUnk_08);
+                    RefreshLineEdgePoints(a, a->mUnk_1014[i], a->mUnk_4c14[i].mUnk_00, a->mUnk_4c14[i].mUnk_08);
                     a->mUnk_1014[i][a->mUnk_4c14[i].mUnk_00] = a->mUnk_1014[i][0];
                     break;
                 case 2:
@@ -1138,7 +1143,7 @@ void func_02025858(CaptureLine *a) {
                     if (a->mUnk_4c14[i].mUnk_08 <= 0x4000) {
                         a->mUnk_4c14[i].mUnk_04++;
                     }
-                    func_020265c8(a, a->mUnk_1014[i], a->mUnk_4c14[i].mUnk_00, a->mUnk_4c14[i].mUnk_08);
+                    RefreshLineEdgePoints(a, a->mUnk_1014[i], a->mUnk_4c14[i].mUnk_00, a->mUnk_4c14[i].mUnk_08);
                     a->mUnk_1014[i][a->mUnk_4c14[i].mUnk_00] = a->mUnk_1014[i][0];
                     break;
                 case 3:
@@ -2028,32 +2033,32 @@ void Map::vfunc_38() {}
 
 #pragma thumb off
 
-void func_02022ffc(CaptureLine *a) {
-    if (a->mUnk_4c80 != 0) {
-        if (a->mUnk_4c81 != 0) {
-            func_02020788(a);
-            Map *p = gMapMgr->mUnk_6f2c;
-            if (p != 0) {
-                p->vfunc_37();
+void UpdateLineTouch(CaptureLine *line) {
+    if (line->mUnk_4c80 != 0) {
+        if (line->mUnk_4c81 != 0) {
+            func_02020788(line);
+            Map *pressMap = gMapMgr->mUnk_6f2c;
+            if (pressMap != NULL) {
+                pressMap->vfunc_37();
             }
-            a->mUnk_4c88 = a->mUnk_4c84;
-            a->mUnk_4c8c = a->mUnk_4c86;
-            a->mUnk_4c90 = 0;
+            line->mUnk_4c88 = line->mUnk_4c84;
+            line->mUnk_4c8c = line->mUnk_4c86;
+            line->mUnk_4c90 = 0;
         }
-        if (a->mUnk_1000 >= 0) {
-            func_020205ac(a, a->mUnk_4c84, a->mUnk_4c86);
+        if (line->mUnk_1000 >= 0) {
+            UpdateLineDrawFgm(line, line->mUnk_4c84, line->mUnk_4c86);
         }
-    } else if (a->mUnk_4c82 != 0) {
-        Map *p = gMapMgr->mUnk_6f2c;
-        if (p != 0) {
-            p->vfunc_38();
+    } else if (line->mUnk_4c82 != 0) {
+        Map *releaseMap = gMapMgr->mUnk_6f2c;
+        if (releaseMap != NULL) {
+            releaseMap->vfunc_38();
         }
-        if (a->mUnk_4c83 != 0) {
-            func_02020764(a);
+        if (line->mUnk_4c83 != 0) {
+            StartLineReleaseFgm(line);
         }
-        func_02020550(a);
+        StopLineDrawFgm(line);
     }
-    if (a->mUnk_1000 >= 0) {
+    if (line->mUnk_1000 >= 0) {
         data_020f4724->mUnk_0b4.mUnk_130 = 2;
         if (data_020f4724->mUnk_208.mUnk_60 != -1) {
             data_020f4724->mUnk_208.mUnk_61 = 3;
@@ -2066,127 +2071,133 @@ void func_02022ffc(CaptureLine *a) {
     }
 }
 
-void func_02022f98(CaptureLine *a) {
-    if (a->mUnk_e2c0 != 0) {
-        a->mUnk_e2c0 = a->mUnk_e2c0 - 1;
-        s32 t = a->mUnk_e2c0 >> 2;
-        QueueCallTwoArgs(gCallQueue, 0x5d, t, t);
+// Fades out a mosaic; nothing sets the count above zero.
+void UpdateLineMosaic(CaptureLine *line) {
+    if (line->mUnk_e2c0 != 0) {
+        line->mUnk_e2c0 = line->mUnk_e2c0 - 1;
+        s32 level = line->mUnk_e2c0 >> 2;
+        QueueCallTwoArgs(gCallQueue, 0x5d, level, level);
     } else {
         QueueCallTwoArgs(gCallQueue, 0x5d, 0, 0);
     }
 }
 
-void func_02022808(CaptureLine *a) {
-    s32 n = a->mUnk_1000;
+// Where the line crosses itself, stores the closed part as a loop and cuts it off.
+void AddLineLoopAtCrossing(CaptureLine *line) {
+    s32 n = line->mUnk_1000;
     if (n >= 2) {
-        s32 x = a->mUnk_0400[n].mUnk_00_s;
-        s32 y = a->mUnk_0400[n].mUnk_02_s;
-        s32 p = a->mUnk_0400[n - 1].mUnk_00_s;
-        s32 q = a->mUnk_0400[n - 1].mUnk_02_s;
+        s32 x = line->mUnk_0400[n].mUnk_00_s;
+        s32 y = line->mUnk_0400[n].mUnk_02_s;
+        s32 p = line->mUnk_0400[n - 1].mUnk_00_s;
+        s32 q = line->mUnk_0400[n - 1].mUnk_02_s;
         s32 v2 = x - p;
         s32 v1 = y - q;
-        s32 d = FX_Sqrt((v2 * v2 + v1 * v1) << 12) >> 12;
+        s32 length = FX_Sqrt((v2 * v2 + v1 * v1) << 12) >> 12;
         s32 i;
-        if (d != 0) {
-            s32 u = FX_DivS32(v2 << 12, d);
-            s32 v = FX_DivS32(v1 << 12, d);
-            x += (u << 2) >> 12;
-            y += (v << 2) >> 12;
+        if (length != 0) {
+            s32 unitX = FX_DivS32(v2 << 12, length);
+            s32 unitY = FX_DivS32(v1 << 12, length);
+            x += (unitX << 2) >> 12;
+            y += (unitY << 2) >> 12;
         }
-        for (i = 0; i < a->mUnk_1000 - 2; i++) {
-            s32 b0 = a->mUnk_0400[i].mUnk_00_s;
-            s32 b1 = a->mUnk_0400[i].mUnk_02_s;
-            s32 b2 = a->mUnk_0400[i + 1].mUnk_00_s;
-            s32 b3 = a->mUnk_0400[i + 1].mUnk_02_s;
-            if (func_01ffa668(b0, b1, b2, b3, x, y, p, q)) {
-                s32 k = a->mUnk_1000 - i;
-                a->mUnk_4c14[a->mUnk_4c78].mUnk_00 = k;
-                a->mUnk_4c14[a->mUnk_4c78].mUnk_04 = 0;
-                a->mUnk_4c14[a->mUnk_4c78].mUnk_08 = 0x4000;
-                a->mUnk_4c14[a->mUnk_4c78].mUnk_0c = 0x1f0000;
-                func_02026570(a);
-                s32 s1 = 0;
-                s32 s2 = 0;
-                s32 c = 0;
+        for (i = 0; i < line->mUnk_1000 - 2; i++) {
+            s32 startX = line->mUnk_0400[i].mUnk_00_s;
+            s32 startY = line->mUnk_0400[i].mUnk_02_s;
+            s32 endX = line->mUnk_0400[i + 1].mUnk_00_s;
+            s32 endY = line->mUnk_0400[i + 1].mUnk_02_s;
+            if (DoesSegmentCross(startX, startY, endX, endY, x, y, p, q)) {
+                s32 k = line->mUnk_1000 - i;
+                line->mUnk_4c14[line->mUnk_4c78].mUnk_00 = k;
+                line->mUnk_4c14[line->mUnk_4c78].mUnk_04 = 0;
+                line->mUnk_4c14[line->mUnk_4c78].mUnk_08 = 0x4000;
+                line->mUnk_4c14[line->mUnk_4c78].mUnk_0c = 0x1f0000;
+                RefreshLineLoopDepths(line);
+                s32 sumX = 0;
+                s32 sumY = 0;
+                s32 pointCount = 0;
                 s32 j = i;
-                while (j <= a->mUnk_1000) {
-                    a->mUnk_1014[a->mUnk_4c78][c] = a->mUnk_0400[j];
-                    s1 += a->mUnk_0400[j].mUnk_00_s;
-                    s2 += a->mUnk_0400[j].mUnk_02_s;
+                while (j <= line->mUnk_1000) {
+                    line->mUnk_1014[line->mUnk_4c78][pointCount] = line->mUnk_0400[j];
+                    sumX += line->mUnk_0400[j].mUnk_00_s;
+                    sumY += line->mUnk_0400[j].mUnk_02_s;
                     j++;
-                    c++;
+                    pointCount++;
                 }
-                if (c > 0) {
-                    s1 = FX_DivS32(s1, c);
-                    s2 = FX_DivS32(s2, c);
+                if (pointCount > 0) {
+                    sumX = FX_DivS32(sumX, pointCount);
+                    sumY = FX_DivS32(sumY, pointCount);
                 }
-                s32 o1;
-                s32 o2;
+                s32 crossX;
+                s32 crossY;
                 s32 m;
-                func_01ffa4f4(b0, b1, b2, b3, x, y, p, q, &o1, &o2);
-                a->mUnk_1014[a->mUnk_4c78][k].mUnk_00 = o1;
-                a->mUnk_1014[a->mUnk_4c78][0].mUnk_00_s = a->mUnk_1014[a->mUnk_4c78][k].mUnk_00_s;
-                a->mUnk_1014[a->mUnk_4c78][k].mUnk_02 = o2;
-                a->mUnk_1014[a->mUnk_4c78][0].mUnk_02_s = a->mUnk_1014[a->mUnk_4c78][k].mUnk_02_s;
+                ComputeLineCrossPoint(startX, startY, endX, endY, x, y, p, q, &crossX, &crossY);
+                line->mUnk_1014[line->mUnk_4c78][k].mUnk_00 = crossX;
+                line->mUnk_1014[line->mUnk_4c78][0].mUnk_00_s = line->mUnk_1014[line->mUnk_4c78][k].mUnk_00_s;
+                line->mUnk_1014[line->mUnk_4c78][k].mUnk_02 = crossY;
+                line->mUnk_1014[line->mUnk_4c78][0].mUnk_02_s = line->mUnk_1014[line->mUnk_4c78][k].mUnk_02_s;
                 for (m = 0; m <= k; m++) {
-                    SetLineEdgePoints(a, a->mUnk_1014[a->mUnk_4c78], m, 0x4000);
+                    SetLineEdgePoints(line, line->mUnk_1014[line->mUnk_4c78], m, 0x4000);
                 }
-                a->mUnk_1014[a->mUnk_4c78][k] = a->mUnk_1014[a->mUnk_4c78][0];
-                s32 t = 0;
-                a->mUnk_1014[a->mUnk_4c78][0].mUnk_14 = 0;
+                line->mUnk_1014[line->mUnk_4c78][k] = line->mUnk_1014[line->mUnk_4c78][0];
+                s32 perimeter = 0;
+                line->mUnk_1014[line->mUnk_4c78][0].mUnk_14 = 0;
                 for (m = 1; m <= k; m++) {
-                    s32 v3 = a->mUnk_1014[a->mUnk_4c78][m - 1].mUnk_00_s - a->mUnk_1014[a->mUnk_4c78][m].mUnk_00_s;
-                    s32 v4 = a->mUnk_1014[a->mUnk_4c78][m - 1].mUnk_02_s - a->mUnk_1014[a->mUnk_4c78][m].mUnk_02_s;
+                    s32 v3 = line->mUnk_1014[line->mUnk_4c78][m - 1].mUnk_00_s -
+                             line->mUnk_1014[line->mUnk_4c78][m].mUnk_00_s;
+                    s32 v4 = line->mUnk_1014[line->mUnk_4c78][m - 1].mUnk_02_s -
+                             line->mUnk_1014[line->mUnk_4c78][m].mUnk_02_s;
                     s32 r = FX_Sqrt((v3 * v3 + v4 * v4) << 12);
-                    a->mUnk_1014[a->mUnk_4c78][m].mUnk_14 = r;
-                    t += r;
+                    line->mUnk_1014[line->mUnk_4c78][m].mUnk_14 = r;
+                    perimeter += r;
                 }
-                if (c > 0) {
-                    func_020232e0(a, s1, s2, t);
+                if (pointCount > 0) {
+                    func_020232e0(line, sumX, sumY, perimeter);
                 }
-                if (!AddLoopAroundCharacters(a, a->mUnk_1014[a->mUnk_4c78], k + 1)) {
-                    func_02020788(a);
+                if (!AddLoopAroundCharacters(line, line->mUnk_1014[line->mUnk_4c78], k + 1)) {
+                    func_02020788(line);
                 }
-                a->mUnk_4c78++;
-                if (a->mUnk_4c78 >= a->mUnk_4c7c) {
-                    a->mUnk_4c78 = 0;
+                line->mUnk_4c78++;
+                if (line->mUnk_4c78 >= line->mUnk_4c7c) {
+                    line->mUnk_4c78 = 0;
                 }
                 {
-                    s32 v7 = a->mUnk_0400[a->mUnk_1000].mUnk_00_s;
-                    s32 v8 = a->mUnk_0400[a->mUnk_1000].mUnk_02_s;
-                    s32 v9 = a->mUnk_0400[i].mUnk_00_s;
-                    s32 v10 = a->mUnk_0400[i].mUnk_02_s;
-                    s32 v = (s16) o1;
-                    s32 v11 = FX_Sqrt(((v9 - v7) * (v9 - v7) + (v10 - v8) * (v10 - v8)) << 12);
-                    s32 v12 = FX_Sqrt(((v - v7) * (v - v7) + (v - v8) * (v - v8)) << 12);
-                    s32 v13 = FX_Sqrt(((v9 - v) * (v9 - v) + (v10 - v) * (v10 - v)) << 12);
-                    if (v11 < 0x4000) {
-                        a->mUnk_0400[i].mUnk_00_s = a->mUnk_0400[a->mUnk_1000].mUnk_00_s;
-                        a->mUnk_0400[i].mUnk_02_s = a->mUnk_0400[a->mUnk_1000].mUnk_02_s;
-                        SetLineEdgePoints(a, a->mUnk_0400, i, 0x4000);
-                        a->mUnk_1000 = i;
-                    } else if (v12 < 0x4000 || v13 < 0x4000) {
-                        a->mUnk_0400[i + 1].mUnk_00_s = a->mUnk_0400[a->mUnk_1000].mUnk_00_s;
-                        a->mUnk_0400[i + 1].mUnk_02_s = a->mUnk_0400[a->mUnk_1000].mUnk_02_s;
-                        SetLineEdgePoints(a, a->mUnk_0400, i + 1, 0x4000);
-                        a->mUnk_1000 = i + 1;
+                    s32 v7 = line->mUnk_0400[line->mUnk_1000].mUnk_00_s;
+                    s32 v8 = line->mUnk_0400[line->mUnk_1000].mUnk_02_s;
+                    s32 v9 = line->mUnk_0400[i].mUnk_00_s;
+                    s32 v10 = line->mUnk_0400[i].mUnk_02_s;
+                    s32 crossCoord = (s16) crossX;
+                    s32 oldToEnd = FX_Sqrt(((v9 - v7) * (v9 - v7) + (v10 - v8) * (v10 - v8)) << 12);
+                    s32 crossToEnd =
+                        FX_Sqrt(((crossCoord - v7) * (crossCoord - v7) + (crossCoord - v8) * (crossCoord - v8)) << 12);
+                    s32 oldToCross = FX_Sqrt(
+                        ((v9 - crossCoord) * (v9 - crossCoord) + (v10 - crossCoord) * (v10 - crossCoord)) << 12);
+                    if (oldToEnd < 0x4000) {
+                        line->mUnk_0400[i].mUnk_00_s = line->mUnk_0400[line->mUnk_1000].mUnk_00_s;
+                        line->mUnk_0400[i].mUnk_02_s = line->mUnk_0400[line->mUnk_1000].mUnk_02_s;
+                        SetLineEdgePoints(line, line->mUnk_0400, i, 0x4000);
+                        line->mUnk_1000 = i;
+                    } else if (crossToEnd < 0x4000 || oldToCross < 0x4000) {
+                        line->mUnk_0400[i + 1].mUnk_00_s = line->mUnk_0400[line->mUnk_1000].mUnk_00_s;
+                        line->mUnk_0400[i + 1].mUnk_02_s = line->mUnk_0400[line->mUnk_1000].mUnk_02_s;
+                        SetLineEdgePoints(line, line->mUnk_0400, i + 1, 0x4000);
+                        line->mUnk_1000 = i + 1;
                     } else {
-                        a->mUnk_0400[i + 2].mUnk_00_s = a->mUnk_0400[a->mUnk_1000].mUnk_00_s;
-                        a->mUnk_0400[i + 2].mUnk_02_s = a->mUnk_0400[a->mUnk_1000].mUnk_02_s;
-                        a->mUnk_0400[i + 1].mUnk_00 = o1;
-                        a->mUnk_0400[i + 1].mUnk_02 = o2;
-                        SetLineEdgePoints(a, a->mUnk_0400, i + 1, 0x4000);
-                        SetLineEdgePoints(a, a->mUnk_0400, i + 2, 0x4000);
-                        a->mUnk_1000 = i + 2;
+                        line->mUnk_0400[i + 2].mUnk_00_s = line->mUnk_0400[line->mUnk_1000].mUnk_00_s;
+                        line->mUnk_0400[i + 2].mUnk_02_s = line->mUnk_0400[line->mUnk_1000].mUnk_02_s;
+                        line->mUnk_0400[i + 1].mUnk_00 = crossX;
+                        line->mUnk_0400[i + 1].mUnk_02 = crossY;
+                        SetLineEdgePoints(line, line->mUnk_0400, i + 1, 0x4000);
+                        SetLineEdgePoints(line, line->mUnk_0400, i + 2, 0x4000);
+                        line->mUnk_1000 = i + 2;
                     }
                 }
-                a->mUnk_1008 = 0;
-                a->mUnk_0400[0].mUnk_14 = 0;
-                for (m = 1; m <= a->mUnk_1000; m++) {
-                    s32 v3 = a->mUnk_0400[m - 1].mUnk_00_s - a->mUnk_0400[m].mUnk_00_s;
-                    s32 v4 = a->mUnk_0400[m - 1].mUnk_02_s - a->mUnk_0400[m].mUnk_02_s;
-                    a->mUnk_0400[m].mUnk_14 = FX_Sqrt((v3 * v3 + v4 * v4) << 12);
-                    a->mUnk_1008 += a->mUnk_0400[m].mUnk_14;
+                line->mUnk_1008 = 0;
+                line->mUnk_0400[0].mUnk_14 = 0;
+                for (m = 1; m <= line->mUnk_1000; m++) {
+                    s32 v3 = line->mUnk_0400[m - 1].mUnk_00_s - line->mUnk_0400[m].mUnk_00_s;
+                    s32 v4 = line->mUnk_0400[m - 1].mUnk_02_s - line->mUnk_0400[m].mUnk_02_s;
+                    line->mUnk_0400[m].mUnk_14 = FX_Sqrt((v3 * v3 + v4 * v4) << 12);
+                    line->mUnk_1008 += line->mUnk_0400[m].mUnk_14;
                 }
                 break;
             }
@@ -2382,7 +2393,7 @@ void UpdateCaptureLine(CaptureLine *line) {
     UpdateLinePoints(line, line->mUnk_4c84, line->mUnk_4c86, 0x4000);
     if (line->mUnk_4c80 != 0) {
         if (line->mUnk_1004 != line->mUnk_1000 && line->mUnk_1000 >= 0) {
-            func_02022808(line);
+            AddLineLoopAtCrossing(line);
             TrimLineToLimit(line);
         }
     }
@@ -2395,7 +2406,7 @@ void UpdateCaptureLine(CaptureLine *line) {
     hitCharacter = CollideLineWithCharacters(line);
     hitArea = CollideLineWithHitAreas(line);
     if (hitCharacter != 0 || hitArea != 0) {
-        func_020261d0(line);
+        BreakCaptureLine(line);
     }
     UpdateRepeatLoops(line);
     func_020254e8(line);
@@ -2415,9 +2426,9 @@ void UpdateCaptureLine(CaptureLine *line) {
     func_02023760(line);
     func_0202360c(line);
     func_02023168(line);
-    func_02022ffc(line);
-    func_02026ca8(line->mUnk_4dc0, 0x80);
-    func_02022f98(line);
+    UpdateLineTouch(line);
+    UpdateLineParticles(line->mUnk_4dc0, 0x80);
+    UpdateLineMosaic(line);
     UpdateFlyingEffects((FlyingEffectSet *) &line->mUnk_01f8);
     if (TryTakeArrivedEffect((FlyingEffectSet *) &line->mUnk_01f8) != 0) {
         func_02070808(data_020f4724, 5);
@@ -2509,6 +2520,6 @@ void CaptureLine::Draw() {
         mUnk_5888.Draw();
     }
     DrawFlashAndLine(this);
-    func_02026864(mUnk_4dc0, 0x80, mUnk_e2b8);
+    DrawLineParticles(mUnk_4dc0, 0x80, mUnk_e2b8);
     mUnk_0004.func_v1();
 }

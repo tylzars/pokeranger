@@ -116,14 +116,14 @@ void DrawPokemonDiscs(PokemonList *list) {
     reg_G3_LIGHT_VECTOR = 0x200;
     reg_G3_LIGHT_COLOR = 0x7fff;
     for (object = list->mFirst; object != NULL; object = object->mNext) {
-        func_01ffb280(object);
+        DrawPokemonDisc(object);
     }
 }
 
 void DrawPokemonShadows(PokemonList *list) {
     Pokemon *object;
     for (object = list->mFirst; object != NULL; object = object->mNext) {
-        func_01ffb1d4(object);
+        DrawPokemonShadow(object);
     }
 }
 

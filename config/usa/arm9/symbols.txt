@@ -1323,11 +1323,11 @@ _Z19IsSubScreenFadedOutPv kind:function(thumb,size=0x20) addr:0x02020430
 _Z20IsMainScreenFadedOutPv kind:function(thumb,size=0x20) addr:0x02020450
 _ZN8ModeFadeD2Ev kind:function(thumb,size=0x2) addr:0x02020470
 _ZN8ModeFadeC2Ev kind:function(thumb,size=0x2) addr:0x02020474
-_Z13func_02020478P11CaptureLine kind:function(arm,size=0xb4) addr:0x02020478
+_Z17StartLineBreakFgmP11CaptureLine kind:function(arm,size=0xb4) addr:0x02020478
 _Z13func_0202052cP11CaptureLine kind:function(arm,size=0x24) addr:0x0202052c
-_Z13func_02020550P11CaptureLine kind:function(arm,size=0x5c) addr:0x02020550
-_Z13func_020205acP11CaptureLineii kind:function(arm,size=0x1b8) addr:0x020205ac
-_Z13func_02020764P11CaptureLine kind:function(arm,size=0x24) addr:0x02020764
+_Z15StopLineDrawFgmP11CaptureLine kind:function(arm,size=0x5c) addr:0x02020550
+_Z17UpdateLineDrawFgmP11CaptureLineii kind:function(arm,size=0x1b8) addr:0x020205ac
+_Z19StartLineReleaseFgmP11CaptureLine kind:function(arm,size=0x24) addr:0x02020764
 _Z13func_02020788P11CaptureLine kind:function(arm,size=0x24) addr:0x02020788
 _Z23CollideLineWithHitAreasP11CaptureLine kind:function(arm,size=0x204) addr:0x020207ac
 _Z25CollideLineWithCharactersP11CaptureLine kind:function(arm,size=0x4ec) addr:0x020209b0
@@ -1354,9 +1354,9 @@ _Z17UpdateCaptureLineP11CaptureLine kind:function(arm,size=0x22c) addr:0x0202207
 _Z13func_020222a4v kind:function(thumb,size=0x2) addr:0x020222a4
 _Z18FinishLineCapturesP11CaptureLine kind:function(arm,size=0x2f8) addr:0x020222a8
 _Z15TrimLineToLimitP11CaptureLine kind:function(arm,size=0x268) addr:0x020225a0
-_Z13func_02022808P11CaptureLine kind:function(arm,size=0x790) addr:0x02022808
-_Z13func_02022f98P11CaptureLine kind:function(arm,size=0x64) addr:0x02022f98
-_Z13func_02022ffcP11CaptureLine kind:function(arm,size=0x164) addr:0x02022ffc
+_Z21AddLineLoopAtCrossingP11CaptureLine kind:function(arm,size=0x790) addr:0x02022808
+_Z16UpdateLineMosaicP11CaptureLine kind:function(arm,size=0x64) addr:0x02022f98
+_Z15UpdateLineTouchP11CaptureLine kind:function(arm,size=0x164) addr:0x02022ffc
 _ZN3Map8vfunc_38Ev kind:function(thumb,size=0x2) addr:0x02023160
 _ZN3Map8vfunc_37Ev kind:function(thumb,size=0x2) addr:0x02023164
 _Z13func_02023168P11CaptureLine kind:function(arm,size=0x178) addr:0x02023168
@@ -1387,19 +1387,19 @@ _Z13func_020254e8P11CaptureLine kind:function(arm,size=0x300) addr:0x020254e8
 _Z13func_020257e8P11Unk02024a4cP11Unk020655e0 kind:function(arm,size=0x70) addr:0x020257e8
 _Z13func_02025858P11CaptureLine kind:function(arm,size=0x1fc) addr:0x02025858
 _Z13func_02025a54P11CaptureLine kind:function(arm,size=0x168) addr:0x02025a54
-_Z13func_02025bbcP11CaptureLine kind:function(arm,size=0x460) addr:0x02025bbc
-_Z13func_0202601cP11CaptureLine kind:function(arm,size=0x1b4) addr:0x0202601c
-_Z13func_020261d0P11CaptureLine kind:function(arm,size=0x268) addr:0x020261d0
+_Z24SpawnBrokenLineParticlesP11CaptureLine kind:function(arm,size=0x460) addr:0x02025bbc
+_Z21SpawnLineHitParticlesP11CaptureLine kind:function(arm,size=0x1b4) addr:0x0202601c
+_Z16BreakCaptureLineP11CaptureLine kind:function(arm,size=0x268) addr:0x020261d0
 _ZN3Map8vfunc_60Ev kind:function(thumb,size=0x2) addr:0x02026438
 _ZN3Map8vfunc_70Ei kind:function(thumb,size=0x2) addr:0x0202643c
 _ZN3Map8vfunc_61Ev kind:function(thumb,size=0x2) addr:0x02026440
 _Z22AdvanceCaptureLineTypeP11CaptureLine kind:function(arm,size=0x114) addr:0x02026444
 _Z13func_02026558P11CaptureLine kind:function(arm,size=0x18) addr:0x02026558
-_Z13func_02026570P11CaptureLine kind:function(arm,size=0x58) addr:0x02026570
-_Z13func_020265c8P11CaptureLineP12Unk02022808Bii kind:function(arm,size=0x40) addr:0x020265c8
-_Z13func_02026608P11CaptureLineissssh kind:function(arm,size=0x25c) addr:0x02026608
-_Z13func_02026864P12Unk02022808Kii kind:function(arm,size=0x444) addr:0x02026864
-_Z13func_02026ca8P12Unk02022808Ki kind:function(arm,size=0x2b0) addr:0x02026ca8
+_Z21RefreshLineLoopDepthsP11CaptureLine kind:function(arm,size=0x58) addr:0x02026570
+_Z21RefreshLineEdgePointsP11CaptureLineP12Unk02022808Bii kind:function(arm,size=0x40) addr:0x020265c8
+_Z17SpawnLineParticleP11CaptureLineissssh kind:function(arm,size=0x25c) addr:0x02026608
+_Z17DrawLineParticlesP12Unk02022808Kii kind:function(arm,size=0x444) addr:0x02026864
+_Z19UpdateLineParticlesP12Unk02022808Ki kind:function(arm,size=0x2b0) addr:0x02026ca8
 _Z18GetLineLengthLimitP11CaptureLine kind:function(thumb,size=0x20) addr:0x02026f58
 _Z23RemoveAllLineCharactersP11CaptureLine kind:function(thumb,size=0x78) addr:0x02026f78
 _Z19RemoveLineCharacterP11CaptureLinePv kind:function(thumb,size=0x90) addr:0x02026ff0
@@ -2108,10 +2108,10 @@ _Z14GetAngleVectori kind:function(thumb,size=0x84) addr:0x020447c0
 _Z16GetFacingHeadingi kind:function(thumb,size=0x10) addr:0x02044844
 _Z25GetPokemonHeadingQuadranti kind:function(thumb,size=0x28) addr:0x02044854
 _Z11WrapRadiansi kind:function(thumb,size=0x40) addr:0x0204487c
-_Z13func_020448bci kind:function(thumb,size=0x1c) addr:0x020448bc
-_Z13func_020448d8iP7Pokemon kind:function(thumb,size=0x24) addr:0x020448d8
-_Z13func_020448fci kind:function(thumb,size=0x24) addr:0x020448fc
-_Z13func_02044920v kind:function(thumb,size=0x14) addr:0x02044920
+_Z19GetPartyMemberCounti kind:function(thumb,size=0x1c) addr:0x020448bc
+_Z20RemovePartyCharacteriP7Pokemon kind:function(thumb,size=0x24) addr:0x020448d8
+_Z13StartMapShakei kind:function(thumb,size=0x24) addr:0x020448fc
+_Z24GetFirstPartyStillFramesv kind:function(thumb,size=0x14) addr:0x02044920
 _Z17GetPlayerPositionv kind:function(thumb,size=0x14) addr:0x02044934
 _Z17GetLineTailMapPosP4Vec3 kind:function(thumb,size=0xac) addr:0x02044948
 _Z17GetLineHeadMapPosP4Vec3 kind:function(thumb,size=0xac) addr:0x020449f4
@@ -4801,30 +4801,30 @@ _Z14AddHeroineDemoPvP12Unk020a9b4cA kind:function(thumb,size=0xd6c) addr:0x020ac
 _Z13AddHayateDemoPvP12Unk020a9b4cA kind:function(thumb,size=0x1984) addr:0x020ad118
 _ZN6ComArc7func_v0EjP4Vec3 kind:function(thumb,size=0x1a4) addr:0x020aea9c
 _ZN9ComLinear7func_v0EjP4Vec3 kind:function(thumb,size=0x50) addr:0x020aec40
-_Z13func_020aec90P12Unk020aef18C kind:function(thumb,size=0x22) addr:0x020aec90
-_Z13func_020aecb4P12Unk020aef18Ci kind:function(thumb,size=0xc) addr:0x020aecb4
-_Z13func_020aecc0P12Unk020aef18C kind:function(thumb,size=0xc) addr:0x020aecc0
+_Z23IsDemoPenHandleFinishedP12Unk020aef18C kind:function(thumb,size=0x22) addr:0x020aec90
+_Z18StartDemoPenHandleP12Unk020aef18Ci kind:function(thumb,size=0xc) addr:0x020aecb4
+_Z19UpdateDemoPenHandleP12Unk020aef18C kind:function(thumb,size=0xc) addr:0x020aecc0
 _ZN7DemoPenD1Ev kind:function(thumb,size=0x14) addr:0x020aeccc
 _Z13func_020aece0P12Unk020a9b4cA kind:function(thumb,size=0xc) addr:0x020aece0
 _Z13func_020aecec12Unk020aef18DS_12Unk020aef18G kind:function(thumb,size=0x28) addr:0x020aecec
 _Z13func_020aed14P12Unk020a9b4cA kind:function(thumb,size=0xc) addr:0x020aed14
 _Z13func_020aed20P12Unk020a9b4cA kind:function(thumb,size=0x6) addr:0x020aed20
-_Z13func_020aed28P12Unk020aef18C kind:function(thumb,size=0x70) addr:0x020aed28
-_Z13func_020aed98P12Unk020aef18C kind:function(thumb,size=0xc0) addr:0x020aed98
+_Z21DestructDemoPenHandleP12Unk020aef18C kind:function(thumb,size=0x70) addr:0x020aed28
+_Z22ConstructDemoPenHandleP12Unk020aef18C kind:function(thumb,size=0xc0) addr:0x020aed98
 _Z13func_020aee58P12Unk020aef18DRKS_ kind:function(thumb,size=0x6) addr:0x020aee58
 _Z13func_020aee60RK12Unk020aef18Di kind:function(thumb,size=0x6) addr:0x020aee60
 _Z13func_020aee68P12Unk020a9b4cAj kind:function(thumb,size=0x12) addr:0x020aee68
 _Z13func_020aee7cP12Unk020aef18D kind:function(thumb,size=0x2) addr:0x020aee7c
 _Z13func_020aee80P12Unk020a9b4cA kind:function(thumb,size=0xa) addr:0x020aee80
 _ZN3HSN10HeapExpBufC1Ej kind:function(arm,size=0x8c) addr:0x020aee8c
-_Z13func_020aef18P4Vec3 kind:function(thumb,size=0xc) addr:0x020aef18
+_Z16InitDemoPenPointP4Vec3 kind:function(thumb,size=0xc) addr:0x020aef18
 _ZN7DemoPenC1Ev kind:function(thumb,size=0x5c) addr:0x020aef24
-_Z13func_020aef80P12Unk020aef18Bi kind:function(thumb,size=0x150) addr:0x020aef80
-_Z13func_020af0d0P12Unk020aef18B kind:function(thumb,size=0xe4) addr:0x020af0d0
+_Z18StartDemoPenScriptP13DemoPenScripti kind:function(thumb,size=0x150) addr:0x020aef80
+_Z19UpdateDemoPenScriptP13DemoPenScript kind:function(thumb,size=0xe4) addr:0x020af0d0
 _ZN7DemoPenD0Ev kind:function(thumb,size=0x1c) addr:0x020af1b4
 _ZN8ComDebug7func_v0EjP4Vec3 kind:function(thumb,size=0x14) addr:0x020af1d0
 _ZN7ComWait7func_v0EjP4Vec3 kind:function(thumb,size=0x12) addr:0x020af1e4
-_Z13func_020af1f8iii kind:function(thumb,size=0x24) addr:0x020af1f8
+_Z18ComputeLinearBlendiii kind:function(thumb,size=0x24) addr:0x020af1f8
 _ZN11Unk020af21cIP3ComE7func_t0Ev kind:function(thumb,size=0x26) addr:0x020af21c weak
 _ZN11Unk020af21cIP3ComE7func_t1EPS1_12Unk020a9b4cG kind:function(thumb,size=0x26) addr:0x020af244 weak
 _ZN11Unk020af21cIP3ComE7func_t2Ej kind:function(thumb,size=0x98) addr:0x020af26c weak
@@ -4836,11 +4836,11 @@ _ZN11Unk020af4c8ILb1EE7func_t9Ev kind:function(thumb,size=0x1c) addr:0x020af4c8 
 _ZN11Unk020af4e4IP3ComED1Ev kind:function(thumb,size=0x10) addr:0x020af4e4 weak
 _ZN11Unk020af4f4IP3ComED2Ev kind:function(thumb,size=0x26) addr:0x020af4f4 weak
 _ZN11Unk020af4f4IP3ComE7func_t7Ej12Unk020a9b4cG kind:function(thumb,size=0x3c) addr:0x020af51c weak
-_Z13func_020af558P12Unk020af558A kind:function(thumb,size=0x22) addr:0x020af558
-_Z13func_020af57cP12Unk020af558A kind:function(thumb,size=0x20) addr:0x020af57c
-_Z13func_020af59cP12Unk020af558A kind:function(thumb,size=0x2e) addr:0x020af59c
-_Z13func_020af5ccP12Unk020af558AP12Unk02003260Aj kind:function(thumb,size=0xbc) addr:0x020af5cc
-_Z13func_020af688P12Unk020af558A kind:function(thumb,size=0x378) addr:0x020af688
+_Z15StopEffectOrbitP12Unk020af558A kind:function(thumb,size=0x22) addr:0x020af558
+_Z25IsEffectOrbitPast60FramesP12Unk020af558A kind:function(thumb,size=0x20) addr:0x020af57c
+_Z21IsEffectOrbitFinishedP12Unk020af558A kind:function(thumb,size=0x2e) addr:0x020af59c
+_Z16StartEffectOrbitP12Unk020af558AP12Unk02003260Aj kind:function(thumb,size=0xbc) addr:0x020af5cc
+_Z17UpdateEffectOrbitP12Unk020af558A kind:function(thumb,size=0x378) addr:0x020af688
 _ZN12Unk020af558AD1Ev kind:function(thumb,size=0x14) addr:0x020afa00
 _ZN12Unk020af558AC1Ev kind:function(thumb,size=0x34) addr:0x020afa14
 _ZN4Item13func_020022a4Ev kind:function(thumb,size=0xc) addr:0x020afa48
@@ -4848,14 +4848,14 @@ _ZN4Item13func_020022ccEv kind:function(thumb,size=0xc) addr:0x020afa54
 _ZN4Item13func_020022f0Ev kind:function(thumb,size=0xc) addr:0x020afa60
 _ZN4Item13func_02002430Ev kind:function(thumb,size=0x2) addr:0x020afa6c
 _ZN4Item13func_020023fcEv kind:function(thumb,size=0xc) addr:0x020afa70
-_Z13func_020afa7cP12Unk020519ccG kind:function(thumb,size=0x2c) addr:0x020afa7c
-_Z13func_020afaa8P12Unk020519ccG kind:function(thumb,size=0x24) addr:0x020afaa8
+_Z15UpdateItemFlashP12Unk020519ccG kind:function(thumb,size=0x2c) addr:0x020afa7c
+_Z12DrawAllItemsP12Unk020519ccG kind:function(thumb,size=0x24) addr:0x020afaa8
 _Z13func_020afaccP12Unk020519ccG kind:function(thumb,size=0x28) addr:0x020afacc
-_Z13func_020afaf4P12Unk020519ccG kind:function(thumb,size=0x3c) addr:0x020afaf4
+_Z14UpdateAllItemsP12Unk020519ccG kind:function(thumb,size=0x3c) addr:0x020afaf4
 _ZN12Unk020519ccGD1Ev kind:function(thumb,size=0x1a) addr:0x020afb30
 _ZN12Unk020519ccGC1Ev kind:function(thumb,size=0x14) addr:0x020afb4c
-_Z13func_020afb60P4ItemP18UnkStruct_02007bc4 kind:function(thumb,size=0xd4) addr:0x020afb60
-_Z13func_020afc34P4ItemP18UnkStruct_02007bc4 kind:function(thumb,size=0xe0) addr:0x020afc34
+_Z10PickUpItemP4ItemP18UnkStruct_02007bc4 kind:function(thumb,size=0xd4) addr:0x020afb60
+_Z16GiveItemToPlayerP4ItemP18UnkStruct_02007bc4 kind:function(thumb,size=0xe0) addr:0x020afc34
 _ZN4Item8vfunc_14Ev kind:function(thumb,size=0x5c) addr:0x020afd14
 _ZN4Item13func_02003e88Ei kind:function(thumb,size=0x5c) addr:0x020afd70
 _ZN4Item8func_v70Eii kind:function(thumb,size=0xe) addr:0x020afdcc
@@ -4863,7 +4863,7 @@ _ZN4Item7func_v2EP10CollCommon kind:function(thumb,size=0x14) addr:0x020afddc
 _ZN4Item13func_0200455cEv kind:function(thumb,size=0x228) addr:0x020afdf0
 _ZN4Item13func_020045d4Ev kind:function(thumb,size=0x24) addr:0x020b0018
 _ZN4Item13func_020023b8Ev kind:function(thumb,size=0x210) addr:0x020b003c
-_Z13func_020b024cP4Item kind:function(thumb,size=0x18) addr:0x020b024c
+_Z22GetItemCollisionRadiusP4Item kind:function(thumb,size=0x18) addr:0x020b024c
 _ZN4ItemD0Ev kind:function(thumb,size=0x80) addr:0x020b0264
 _ZN4ItemD1Ev kind:function(thumb,size=0x80) addr:0x020b02e4
 _ZN4ItemC1EP12Unk02040018RP3MapP12Unk02003260A kind:function(thumb,size=0x3c0) addr:0x020b0364
@@ -6290,7 +6290,7 @@ data_020dd354 kind:data(any) addr:0x020dd354 local
 data_020dd754 kind:data(any) addr:0x020dd754 local
 data_020dd764 kind:data(any) addr:0x020dd764 local
 data_020dd784 kind:data(any) addr:0x020dd784 local
-data_020dd7cc kind:data(any) addr:0x020dd7cc
+gDiscAlphaCycle kind:data(any) addr:0x020dd7cc
 gPokemonObjDescNames kind:data(any) addr:0x020dd80c local
 gEffectWeights kind:data(any) addr:0x020dd88c local
 gMoveDirectionByKeys kind:data(any) addr:0x020dd8ac local
@@ -6352,7 +6352,7 @@ data_020df1c0 kind:data(any) addr:0x020df1c0
 data_020df1cc kind:data(any) addr:0x020df1cc
 gWindowPresets kind:data(any) addr:0x020df1d8
 data_020df228 kind:data(any) addr:0x020df228 local
-data_020df250 kind:data(any) addr:0x020df250 local
+gItemObjDescNames kind:data(any) addr:0x020df250 local
 data_020df260 kind:data(any) addr:0x020df260 local
 gSignatureKey kind:data(any) addr:0x020df4b8 local
 gCameraDefaultTarget kind:data(any) addr:0x020df538 local
@@ -6827,8 +6827,8 @@ _ZZN6Anchor20func_02027860_inlineEiEs_16 kind:data(any) addr:0x020e6414 weak
 @4843 kind:data(any) addr:0x020e6434 local
 @4844 kind:data(any) addr:0x020e6440 local
 @4154 kind:data(any) addr:0x020e6450 local
-data_020e6460 kind:data(any) addr:0x020e6460
-data_020e646c kind:data(any) addr:0x020e646c
+gObjHeights kind:data(any) addr:0x020e6460
+gObjWidths kind:data(any) addr:0x020e646c
 _ZTV7ObjBase kind:data(any) addr:0x020e6478
 data_020e6480 kind:data(any) addr:0x020e6480
 _ZTV3Obj kind:data(any) addr:0x020e6494
@@ -8383,9 +8383,9 @@ data_020ef4f0 kind:data(any) addr:0x020ef4f0
 data_020ef504 kind:data(any) addr:0x020ef504
 data_020ef510 kind:data(any) addr:0x020ef510
 data_020ef51c kind:data(any) addr:0x020ef51c
-data_020ef530 kind:data(any) addr:0x020ef530
-data_020ef54c kind:data(any) addr:0x020ef54c
-data_020ef55c kind:data(any) addr:0x020ef55c
+gAllocationFailureText kind:data(any) addr:0x020ef530
+gDemoPenStandDescName kind:data(any) addr:0x020ef54c
+gDemoPenDatName kind:data(any) addr:0x020ef55c
 _ZZ20func_020af4c8_inlinePKcEs kind:data(any) addr:0x020ef56c weak
 _ZTS4Item kind:data(any) addr:0x020ef578 weak
 @4698 kind:data(any) addr:0x020ef580 local
@@ -8714,8 +8714,8 @@ gMicrophoneHistory kind:bss addr:0x020f4fb0
 gStreamSound kind:bss addr:0x020f4fb4
 gWazaSound kind:bss addr:0x020f4fb8
 gTrialData kind:bss addr:0x020f4fbc
-data_020f4fc0 kind:bss addr:0x020f4fc0
-data_020f4fc4 kind:bss addr:0x020f4fc4
+gDemoPenDebugFrames kind:bss addr:0x020f4fc0
+gDemoPenScriptFrames kind:bss addr:0x020f4fc4
 data_020f4fc8 kind:bss addr:0x020f4fc8
 data_020f4fcc kind:bss addr:0x020f4fcc local
 data_020f4fd0 kind:bss addr:0x020f4fd0

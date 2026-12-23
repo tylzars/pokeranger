@@ -24,24 +24,24 @@ struct Unk020aef18G {
 
 class ComWait : public Com {
 public:
-    ComWait(s32 a, s32 b) : Com(a), mUnk_08(b) {}
+    ComWait(s32 a, s32 b) : Com(a), mPenState(b) {}
     virtual s32 func_v0(u32 a, Vec3 *b);
     static void *operator new(unsigned long a) {
         return ::operator new(a);
     }
 
-    /* 08 */ s32 mUnk_08;
+    /* 08 */ s32 mPenState;
 };
 
 class ComDebug : public Com {
 public:
-    ComDebug(s32 a, const char *const &b) : Com(a), mUnk_08(b) {}
+    ComDebug(s32 a, const char *const &b) : Com(a), mLabel(b) {}
     virtual s32 func_v0(u32 a, Vec3 *b);
     static void *operator new(unsigned long a) {
         return ::operator new(a);
     }
 
-    /* 08 */ const char *mUnk_08;
+    /* 08 */ const char *mLabel;
 };
 
 class DemoPen : public ObjBase {
@@ -49,86 +49,88 @@ public:
     DemoPen();
     virtual ~DemoPen();
 
-    /* 50 */ void *mUnk_50;
+    /* 50 */ void *mStandDesc;
 };
 
-void func_020aef18(Vec3 *a);
+void InitDemoPenPoint(Vec3 *point);
 
-struct Unk020aed98A : public Vec3 {
-    Unk020aed98A() {
-        func_020aef18(this);
+struct DemoPenPoint : public Vec3 {
+    DemoPenPoint() {
+        InitDemoPenPoint(this);
     }
 };
 
-class Unk020aef18B {
+// Plays a demonstration of pen input: runs its commands in order and moves the pen.
+class DemoPenScript {
 public:
-    inline Unk020aef18B();
+    inline DemoPenScript();
     static void *operator new(unsigned long a) {
         return ::operator new(a);
     }
 
-    /* 00 */ DemoPen mUnk_00;
-    /* 54 */ s32 mUnk_54;
-    /* 58 */ s32 mUnk_58;
-    /* 5c */ Unk020aed98A mUnk_5c;
-    /* 68 */ HSN::HeapExpBuf mUnk_68;
-    /* a0 */ Unk020a9b4cA mUnk_a0;
-    /* ac */ Unk020aef18D mUnk_ac;
+    /* 00 */ DemoPen mPen;
+    /* 54 */ s32 mScriptFrames;
+    /* 58 */ s32 mCommandFrames;
+    /* 5c */ DemoPenPoint mPoint;
+    /* 68 */ HSN::HeapExpBuf mHeap;
+    /* a0 */ Unk020a9b4cA mCommands;
+    /* ac */ Unk020aef18D mCurrentCommand;
 };
 
 class Unk020aef18E {
 public:
     Unk020aef18E(void *a) {
         HeapView *l = (HeapView *) a;
-        mUnk_00 = ExchangeWord(&gHeapMgr->mCurrentHeap, &l);
+        mSavedHeap = ExchangeWord(&gHeapMgr->mCurrentHeap, &l);
     }
     ~Unk020aef18E() {
-        HeapView *k = mUnk_00;
+        HeapView *k = mSavedHeap;
         ExchangeWord(&gHeapMgr->mCurrentHeap, &k);
     }
 
-    /* 00 */ HeapView *mUnk_00;
+    /* 00 */ HeapView *mSavedHeap;
 };
 
-struct Unk020af558B {
-    Unk020af558B() {
-        mUnk_00.mUnk_00 = 0;
-        mUnk_00.mUnk_04 = 0;
+struct EffectOrbitSlot {
+    EffectOrbitSlot() {
+        mEffect.mUnk_00 = 0;
+        mEffect.mUnk_04 = 0;
     }
 
     union {
-        /* 00 */ Unk0206a318C mUnk_00;
+        /* 00 */ Unk0206a318C mEffect;
         /* 00 */ Unk020655e0C mUnk_00_b;
     };
 };
 
-struct Unk020af558C : public CharacterHandle {
-    Unk020af558C() {
+struct EffectOrbitCharacterHandle : public CharacterHandle {
+    EffectOrbitCharacterHandle() {
         mCharacter = 0;
     }
 };
 
+// Effects that appear around a character one after another, circle it and close in on it.
 struct Unk020af558A {
     Unk020af558A();
     ~Unk020af558A();
 
-    /* 00 */ Unk020af558B mUnk_00[20];
-    /* a0 */ Unk020af558C mUnk_a0;
-    /* a8 */ HSN::FgmHandle mUnk_a8;
-    /* b8 */ u32 mUnk_b8;
-    /* bc */ s16 mUnk_bc;
-    /* be */ u16 mUnk_be;
-    /* c0 */ u32 mUnk_c0;
+    /* 00 */ EffectOrbitSlot mSlots[20];
+    /* a0 */ EffectOrbitCharacterHandle mCharacter;
+    /* a8 */ HSN::FgmHandle mFgm;
+    /* b8 */ u32 mOrbitFrames;
+    /* bc */ s16 mCount;
+    /* be */ u16 mAngleSpacing;
+    /* c0 */ u32 mSpiralEndFrame;
 };
 
 struct Unk020aef18C {
-    /* 00 */ Unk020aef18B *mUnk_00;
+    /* 00 */ DemoPenScript *mUnk_00;
 };
 
-void func_020aef80(Unk020aef18B *a, s32 b);
-void func_020af0d0(Unk020aef18B *a);
-s32 func_020af1f8(s32 a, s32 b, s32 c);
-void func_020af558(Unk020af558A *a);
-s32 func_020af57c(Unk020af558A *a);
-s32 func_020af59c(Unk020af558A *a);
-void func_020af5cc(Unk020af558A *a, Unk02003260A *b, u32 c);
+void StartDemoPenScript(DemoPenScript *script, s32 demoId);
+void UpdateDemoPenScript(DemoPenScript *script);
+s32 ComputeLinearBlend(s32 startValue, s32 endValue, s32 ratio);
+void StopEffectOrbit(Unk020af558A *orbit);
+BOOL IsEffectOrbitPast60Frames(Unk020af558A *orbit);
+BOOL IsEffectOrbitFinished(Unk020af558A *orbit);
+void StartEffectOrbit(Unk020af558A *orbit, Unk02003260A *character, u32 count);

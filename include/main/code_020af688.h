@@ -15,22 +15,22 @@ class UnkStruct_02007bc4;
 class Item;
 class UnkStruct_B;
 
-void func_020af688(Unk020af558A *a);
-void func_020afa7c(Unk020519ccG *a);
-void func_020afaa8(Unk020519ccG *a);
-void func_020afacc(Unk020519ccG *a);
-void func_020afaf4(Unk020519ccG *a);
-void func_020afb60(Item *a, UnkStruct_02007bc4 *b);
-void func_020afc34(Item *a, UnkStruct_02007bc4 *b);
-s32 func_020b024c(Item *a);
+void UpdateEffectOrbit(Unk020af558A *orbit);
+void UpdateItemFlash(Unk020519ccG *list);
+void DrawAllItems(Unk020519ccG *list);
+void func_020afacc(Unk020519ccG *list);
+void UpdateAllItems(Unk020519ccG *list);
+void PickUpItem(Item *item, UnkStruct_02007bc4 *player);
+void GiveItemToPlayer(Item *item, UnkStruct_02007bc4 *player);
+s32 GetItemCollisionRadius(Item *item);
 
 typedef struct Unk020f4fc8D {
-    /* 00 */ const char *mUnk_00;
+    /* 00 */ const char *mDataFileName;
     /* 04 */ s32 mUnk_04;
     /* 08 */ u8 pad_08[0x8];
-    /* 10 */ u8 mUnk_10;
-    /* 11 */ u8 mUnk_11;
-    /* 12 */ u8 mUnk_12;
-    /* 13 */ u8 mUnk_13;
-    /* 14 */ u8 mUnk_14;
+    /* 10 */ u8 mDepthMode;
+    /* 11 */ u8 mTouchShape;
+    /* 12 */ u8 mTouchWidth;
+    /* 13 */ u8 mTouchHeight;
+    /* 14 */ u8 mCollisionRadius;
 } Unk020f4fc8D;

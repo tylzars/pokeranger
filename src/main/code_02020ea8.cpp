@@ -75,7 +75,7 @@ void AddCharacterLoop(CaptureLine *line, s32 isDrawnLoop, Pokemon *character, s3
             character->SpawnCaptureFullEffect();
         }
         if (isDrawnLoop != 0) {
-            func_01ffa148(line, character);
+            SpawnLoopEffects(line, character);
         }
         value = character->mCaptureCount - 1;
         if (value < 99) {

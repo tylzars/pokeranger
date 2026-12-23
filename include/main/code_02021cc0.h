@@ -277,7 +277,7 @@ struct CaptureLine {
 };
 
 void func_020222a4();
-void func_02022808(CaptureLine *a);
+void AddLineLoopAtCrossing(CaptureLine *line);
 
 void UpdateCaptureLine(CaptureLine *line);
 void UpdateLinePoints(CaptureLine *line, s32 touchX, s32 touchY, s32 minDistance);
@@ -286,8 +286,8 @@ void DrawScreenFlash(CaptureLine *line);
 void TrimLineToLimit(CaptureLine *line);
 void FinishLineCaptures(CaptureLine *line);
 
-void func_02022ffc(CaptureLine *a);
-void func_02022f98(CaptureLine *a);
+void UpdateLineTouch(CaptureLine *line);
+void UpdateLineMosaic(CaptureLine *line);
 
 void func_02023634(CaptureLine *a, Unk02003260A *b, s32 c, Vec3 *d, s32 e, s32 f);
 void func_0202360c(CaptureLine *a);
@@ -325,17 +325,17 @@ void func_02024edc(CaptureLine *a);
 void func_02024d84(CaptureLine *a, Vec3 *b);
 void func_02024a4c(CaptureLine *a);
 
-void func_02025bbc(CaptureLine *a);
-void func_0202601c(CaptureLine *a);
-void func_020261d0(CaptureLine *a);
+void SpawnBrokenLineParticles(CaptureLine *line);
+void SpawnLineHitParticles(CaptureLine *line);
+void BreakCaptureLine(CaptureLine *line);
 
 void AdvanceCaptureLineType(CaptureLine *captureLine);
 
-void func_02026570(CaptureLine *a);
-void func_020265c8(CaptureLine *a, Unk02022808B *b, s32 c, s32 d);
-s32 func_02026608(CaptureLine *a, s32 b, s16 c, s16 d, s16 e, s16 f, u8 g);
-void func_02026864(Unk02022808K *a, s32 b, s32 c);
-void func_02026ca8(Unk02022808K *a, s32 b);
+void RefreshLineLoopDepths(CaptureLine *line);
+void RefreshLineEdgePoints(CaptureLine *line, Unk02022808B *points, s32 count, s32 halfWidth);
+s32 SpawnLineParticle(CaptureLine *line, s32 kind, s16 posX, s16 posY, s16 velocityX, s16 velocityY, u8 timer);
+void DrawLineParticles(Unk02022808K *particles, s32 count, s32 frame);
+void UpdateLineParticles(Unk02022808K *particles, s32 count);
 
 s32 GetLineLengthLimit(CaptureLine *line);
 void RemoveAllLineCharacters(CaptureLine *line);

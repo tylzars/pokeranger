@@ -201,10 +201,10 @@ void UpdateFollowPoint(Pokemon *object) {
     s32 player = object->func_020022f4();
     s32 member = object->func_020024ec();
     Vec3 *point = &object->mFollowPoint;
-    s32 count = func_020448bc(player);
+    s32 count = GetPartyMemberCount(player);
     s32 angle;
     s32 sine;
-    if (count < 3 || func_02044920() < 45 ||
+    if (count < 3 || GetFirstPartyStillFrames() < 45 ||
         ((object->mUnk_00->mUnk_1a68 != NULL) ? ((object->mUnk_00->mUnk_1a68->mUnk_15 != 0) ? (1) : (0)) : (0)) != 0) {
         object->mUnk_662 = 1;
         object->mFollowPointPicked = 0;

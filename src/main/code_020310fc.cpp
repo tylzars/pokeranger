@@ -283,7 +283,7 @@ void Pokemon::UpdateState28(Vec3 *velocity) {
             follower = StateFindNearestFollower();
             if (follower != NULL) {
                 follower->StartHopThenRemove();
-                func_020448d8(follower->func_020022f4(), follower);
+                RemovePartyCharacter(follower->func_020022f4(), follower);
             }
         }
     }

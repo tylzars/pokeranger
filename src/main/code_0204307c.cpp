@@ -581,12 +581,12 @@ int Pokemon::GetNearDistance() {
 }
 
 int Pokemon::GetFarDistance() {
-    s32 r = mKind;
-    if (r == 0) {
+    s32 kind = mKind;
+    if (kind == 0) {
         return mRecord->mUnk_2c->mUnk_19 << 9;
-    } else if (r == 1) {
+    } else if (kind == 1) {
         return mRecord->mUnk_34->mUnk_0e << 9;
-    } else if (r == 2) {
+    } else if (kind == 2) {
         return mRecord->mUnk_30->mUnk_1e << 9;
     }
     return 0;
@@ -659,7 +659,7 @@ int Pokemon::StartFollowerJumpSpin(Unk02003260A *target) {
 
 int Pokemon::DismissFollower(s32 unused) {
     if (mKind == 1) {
-        func_020448d8(func_020022f4(), this);
+        RemovePartyCharacter(func_020022f4(), this);
         SetCollisionEnabled(0);
         SetState(0x1f);
         return TRUE;

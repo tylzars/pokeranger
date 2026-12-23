@@ -7,95 +7,95 @@
 
 #pragma thumb off
 
-void func_02020788(CaptureLine *a) {
-    a->mUnk_0178[1].func_v2(0x2d);
+void func_02020788(CaptureLine *line) {
+    line->mUnk_0178[1].func_v2(0x2d);
 }
 
-void func_02020764(CaptureLine *a) {
-    a->mUnk_0178[1].func_v2(3);
+void StartLineReleaseFgm(CaptureLine *line) {
+    line->mUnk_0178[1].func_v2(3);
 }
 
-void func_020205ac(CaptureLine *a, s32 b, s32 c) {
-    s32 d;
-    s32 e;
-    s32 f;
-    switch (a->mUnk_e1f8) {
+void UpdateLineDrawFgm(CaptureLine *line, s32 penX, s32 penY) {
+    s32 travelX;
+    s32 travelY;
+    s32 travel;
+    switch (line->mUnk_e1f8) {
         case 16:
-            if (a->mUnk_0178[0].IsNotPlayingNumber(0x62) != 0) {
-                a->mUnk_0178[0].func_v4(10);
-                a->mUnk_0178[0].func_v2(0x62);
+            if (line->mUnk_0178[0].IsNotPlayingNumber(0x62) != 0) {
+                line->mUnk_0178[0].func_v4(10);
+                line->mUnk_0178[0].func_v2(0x62);
             }
             break;
 
         case 1:
-            if (a->mUnk_0178[0].IsNotPlayingNumber(0x6d) != 0) {
-                a->mUnk_0178[0].func_v4(10);
-                a->mUnk_0178[0].func_v2(0x6d);
+            if (line->mUnk_0178[0].IsNotPlayingNumber(0x6d) != 0) {
+                line->mUnk_0178[0].func_v4(10);
+                line->mUnk_0178[0].func_v2(0x6d);
             }
             break;
 
         default:
-            if (a->mUnk_0178[0].IsNotPlayingNumber(1) != 0) {
-                a->mUnk_0178[0].func_v4(10);
-                a->mUnk_0178[0].func_v2(1);
+            if (line->mUnk_0178[0].IsNotPlayingNumber(1) != 0) {
+                line->mUnk_0178[0].func_v4(10);
+                line->mUnk_0178[0].func_v2(1);
             }
             break;
     }
 
-    a->mUnk_0178[0].func_v10(b - 0x80);
-    d = a->mUnk_4c88 - b;
-    if (d < 0) {
-        d = -d;
+    line->mUnk_0178[0].func_v10(penX - 0x80);
+    travelX = line->mUnk_4c88 - penX;
+    if (travelX < 0) {
+        travelX = -travelX;
     }
-    e = a->mUnk_4c8c - c;
-    if (e < 0) {
-        e = -e;
+    travelY = line->mUnk_4c8c - penY;
+    if (travelY < 0) {
+        travelY = -travelY;
     }
-    f = (d + e) * 3 >> 1;
-    if (f > 30) {
-        f = 30;
+    travel = (travelX + travelY) * 3 >> 1;
+    if (travel > 30) {
+        travel = 30;
     }
-    a->mUnk_4c88 = b;
-    a->mUnk_4c8c = c;
-    a->mUnk_4c90 += f;
-    if (a->mUnk_4c90 > 0x3ff) {
-        a->mUnk_4c90 = 0x3ff;
+    line->mUnk_4c88 = penX;
+    line->mUnk_4c8c = penY;
+    line->mUnk_4c90 += travel;
+    if (line->mUnk_4c90 > 0x3ff) {
+        line->mUnk_4c90 = 0x3ff;
     }
-    a->mUnk_0178[0].func_v9(a->mUnk_4c90);
-    if (a->mUnk_4c90 > 0) {
-        a->mUnk_4c90 -= 15;
-        if (a->mUnk_4c90 < 0) {
-            a->mUnk_4c90 = 0;
+    line->mUnk_0178[0].func_v9(line->mUnk_4c90);
+    if (line->mUnk_4c90 > 0) {
+        line->mUnk_4c90 -= 15;
+        if (line->mUnk_4c90 < 0) {
+            line->mUnk_4c90 = 0;
         }
     }
 }
 
-void func_02020550(CaptureLine *a) {
-    a->mUnk_0178[0].func_v4(1);
-    a->mUnk_0178[0].func_v4(0x6d);
-    a->mUnk_0178[0].func_v4(0x62);
-    a->mUnk_0178[0].func_v4(10);
+void StopLineDrawFgm(CaptureLine *line) {
+    line->mUnk_0178[0].func_v4(1);
+    line->mUnk_0178[0].func_v4(0x6d);
+    line->mUnk_0178[0].func_v4(0x62);
+    line->mUnk_0178[0].func_v4(10);
 }
 
-void func_0202052c(CaptureLine *a) {
-    a->mUnk_0178[2].func_v4(10);
+void func_0202052c(CaptureLine *line) {
+    line->mUnk_0178[2].func_v4(10);
 }
 
-void func_02020478(CaptureLine *a) {
-    func_0202052c(a);
-    func_02020550(a);
-    if (a->mUnk_4c94 > 0) {
+void StartLineBreakFgm(CaptureLine *line) {
+    func_0202052c(line);
+    StopLineDrawFgm(line);
+    if (line->mUnk_4c94 > 0) {
         if (data_020f4724->mUnk_204 > 0) {
-            if (a->mUnk_4c94 <= 6) {
-                a->mUnk_0178[3].func_v2(0x3d);
+            if (line->mUnk_4c94 <= 6) {
+                line->mUnk_0178[3].func_v2(0x3d);
             } else {
-                a->mUnk_0178[3].func_v2(0x60);
+                line->mUnk_0178[3].func_v2(0x60);
             }
         } else {
-            HSN::FgmHandle t;
-            t.HSN::FgmHandle::func_v2(0x3e);
+            HSN::FgmHandle handle;
+            handle.HSN::FgmHandle::func_v2(0x3e);
         }
     } else {
-        a->mUnk_0178[1].func_v2(0x58);
+        line->mUnk_0178[1].func_v2(0x58);
     }
 }

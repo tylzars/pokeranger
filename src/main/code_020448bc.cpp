@@ -9,18 +9,18 @@
 
 #pragma thumb on
 
-s32 func_02044920() {
+s32 GetFirstPartyStillFrames() {
     return gGameData->mParties[0].mStillFrames;
 }
 
-void func_020448fc(s32 a) {
-    StartShakePattern(&gMapMgr->mUnk_6f2c->mUnk_1948, a);
+void StartMapShake(s32 pattern) {
+    StartShakePattern(&gMapMgr->mUnk_6f2c->mUnk_1948, pattern);
 }
 
-void func_020448d8(s32 a, Pokemon *b) {
-    RemoveMemberCharacter(&gGameData->mParties[a], (Unk02003260A *) b);
+void RemovePartyCharacter(s32 party, Pokemon *character) {
+    RemoveMemberCharacter(&gGameData->mParties[party], (Unk02003260A *) character);
 }
 
-s32 func_020448bc(s32 a) {
-    return gGameData->mParties[a].mMemberCount;
+s32 GetPartyMemberCount(s32 party) {
+    return gGameData->mParties[party].mMemberCount;
 }

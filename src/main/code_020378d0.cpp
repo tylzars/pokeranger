@@ -121,7 +121,7 @@ void Pokemon::UpdateRecordEffectState(Vec3 *move) {
                     }
                 }
                 if (mRecord->mUnk_28->mShakeLevel != 0) {
-                    func_020448fc(mRecord->mUnk_28->mShakeLevel);
+                    StartMapShake(mRecord->mUnk_28->mShakeLevel);
                 }
                 mStep = 11;
             }

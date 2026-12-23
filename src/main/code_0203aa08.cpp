@@ -555,7 +555,7 @@ int Pokemon::TryHoldOrEnterRest() {
         case 46:
         case 47:
         case 49:
-            if (func_02044920() > 300) {
+            if (GetFirstPartyStillFrames() > 300) {
                 break;
             }
             if (mState == 0) {

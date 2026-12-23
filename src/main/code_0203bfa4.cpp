@@ -131,7 +131,7 @@ BOOL UpdateFootstepShake(Pokemon *pokemon) {
             } else {
                 pokemon->mFgmHandle[0].func_v2(147);
             }
-            func_020448fc(1);
+            StartMapShake(1);
         }
         if (IsAnimEnding(&pokemon->mAnim, pokemon->mUnk_30) != 0) {
             pokemon->mUnk_6f6 = 0;

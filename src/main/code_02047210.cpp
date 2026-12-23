@@ -750,7 +750,7 @@ s32 Map::vfunc_3() {
     }
     UpdatePokemonList((PokemonList *) &mUnk_1924);
     AdvanceAllYakumono(&mUnk_19a0);
-    func_020afaf4(&mUnk_19a4);
+    UpdateAllItems(&mUnk_19a4);
     UpdateEffectMgr(&mUnk_19b0);
     UpdateHitAreas(&mUnk_0798);
     UpdateCollisions(&gCollisionList);
@@ -885,7 +885,7 @@ void Map::vfunc_7(UnkStruct_02053f40 *a) {
             DrawMapCharacters((CharacterHandle *) &mUnk_1920);
             DrawPokemonList((PokemonList *) &mUnk_1924);
             DrawAllYakumono(&mUnk_19a0);
-            func_020afaa8(&mUnk_19a4);
+            DrawAllItems(&mUnk_19a4);
             DrawAllEffects(&mUnk_19b0, 0x7fff);
             a->func_02053b44();
         }

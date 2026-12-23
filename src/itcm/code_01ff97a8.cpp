@@ -19,7 +19,7 @@
 
 #pragma thumb off
 
-static inline Vec3 func_01ff97a8_inline(Vec3 *p) {
+static inline Vec3 FloorVecToPixel(Vec3 *p) {
     Vec3 x;
     x.x = p->x & -0x200;
     x.y = p->y & -0x200;
@@ -31,7 +31,7 @@ struct Unk01ff97a8A : Vec3 {
     Unk01ff97a8A() {}
 };
 
-static inline Unk01ff97a8A func_01ff97a8_inline2(UnkStruct_02007bc4 *a) {
+static inline Unk01ff97a8A GetDrawOffset(UnkStruct_02007bc4 *a) {
     Unk01ff97a8A x;
     x.x = a->mUnk_670;
     x.y = a->mUnk_674;
@@ -39,53 +39,53 @@ static inline Unk01ff97a8A func_01ff97a8_inline2(UnkStruct_02007bc4 *a) {
     return x;
 }
 
-extern "C" void func_01ff97a8(UnkStruct_02007bc4 *a) {
-    Billboard *p;
-    Vec3 q;
-    Unk0206a318C s;
-    u8 c;
-    u16 n;
-    u16 n2, n3;
+extern "C" void func_01ff97a8(UnkStruct_02007bc4 *player) {
+    Billboard *secondBillboard;
+    Vec3 drawPos;
+    Unk0206a318C terrainEffect;
+    u8 blendStrength;
+    u16 blendColor;
+    u16 paletteWord, billboardColor;
     s32 b;
-    s32 d, g, h, i, j, k, l, m;
+    s32 mixWeight, g, mixedRed, i, j, k, l, m;
 
-    if (ShouldSkipUpdate(a) != 0) {
+    if (ShouldSkipUpdate(player) != 0) {
         return;
     }
-    if ((a->mUnk_418 & 0xe000) != 0) {
+    if ((player->mUnk_418 & 0xe000) != 0) {
         return;
     }
-    n2 = a->mUnk_40c;
-    a->mUnk_94.mUnk_0e = n2;
-    a->mUnk_8c |= 0x100;
-    p = a->mUnk_6e0;
-    if (p != 0) {
-        p->mUnk_8c.mUnk_0e = n2;
-        p->mUnk_84 |= 0x100;
+    paletteWord = player->mUnk_40c;
+    player->mUnk_94.mUnk_0e = paletteWord;
+    player->mUnk_8c |= 0x100;
+    secondBillboard = player->mUnk_6e0;
+    if (secondBillboard != NULL) {
+        secondBillboard->mUnk_8c.mUnk_0e = paletteWord;
+        secondBillboard->mUnk_84 |= 0x100;
     }
-    n3 = a->mUnk_40e;
-    SetBillboardColor(&a->mUnk_08, n3);
-    if (a->mUnk_6e0 != 0) {
-        SetBillboardColor(a->mUnk_6e0, n3);
+    billboardColor = player->mUnk_40e;
+    SetBillboardColor(&player->mUnk_08, billboardColor);
+    if (player->mUnk_6e0 != NULL) {
+        SetBillboardColor(player->mUnk_6e0, billboardColor);
     }
-    b = a->mUnk_702;
-    n = a->mUnk_410;
-    c = a->mUnk_412;
+    b = player->mUnk_702;
+    blendColor = player->mUnk_410;
+    blendStrength = player->mUnk_412;
     if (b != 0) {
-        d = (b << 14) / (b + c);
-        i = n & 0x1f;
-        k = (31 - i) * d;
-        g = (n & 0x3e0) >> 5;
-        l = (31 - g) * d;
-        j = (n & 0x7c00) >> 10;
-        m = (31 - j) * d;
-        h = i + (k >> 14);
+        mixWeight = (b << 14) / (b + blendStrength);
+        i = blendColor & 0x1f;
+        k = (31 - i) * mixWeight;
+        g = (blendColor & 0x3e0) >> 5;
+        l = (31 - g) * mixWeight;
+        j = (blendColor & 0x7c00) >> 10;
+        m = (31 - j) * mixWeight;
+        mixedRed = i + (k >> 14);
         i = g + (l >> 14);
         g = j + (m >> 14);
-        if (h > 31) {
-            h = 31;
-        } else if (h < 0) {
-            h = 0;
+        if (mixedRed > 31) {
+            mixedRed = 31;
+        } else if (mixedRed < 0) {
+            mixedRed = 0;
         }
         if (i > 31) {
             i = 31;
@@ -97,121 +97,121 @@ extern "C" void func_01ff97a8(UnkStruct_02007bc4 *a) {
         } else if (g < 0) {
             g = 0;
         }
-        n = h | (i << 5) | (g << 10);
-        if (c > b) {
-            c = c & 0xff;
+        blendColor = mixedRed | (i << 5) | (g << 10);
+        if (blendStrength > b) {
+            blendStrength = blendStrength & 0xff;
         } else {
-            c = b & 0xff;
+            blendStrength = b & 0xff;
         }
     }
-    a->mUnk_94.mUnk_10 = n;
-    a->mUnk_94.mUnk_0c = c;
-    a->mUnk_8c |= 0x100;
-    p = a->mUnk_6e0;
-    if (p != 0) {
-        p->mUnk_8c.mUnk_10 = n;
-        p->mUnk_8c.mUnk_0c = c;
-        p->mUnk_84 |= 0x100;
+    player->mUnk_94.mUnk_10 = blendColor;
+    player->mUnk_94.mUnk_0c = blendStrength;
+    player->mUnk_8c |= 0x100;
+    secondBillboard = player->mUnk_6e0;
+    if (secondBillboard != NULL) {
+        secondBillboard->mUnk_8c.mUnk_10 = blendColor;
+        secondBillboard->mUnk_8c.mUnk_0c = blendStrength;
+        secondBillboard->mUnk_84 |= 0x100;
     }
-    q = *a->vfunc_130();
-    if ((GetProbeNonFlowCollisionAt(&a->mUnk_2fc, a->vfunc_130()) & 8) != 0) {
-        if ((q.z / 0x1000 & 1) > 0) {
-            q.y += 0x400;
+    drawPos = *player->vfunc_130();
+    if ((GetProbeNonFlowCollisionAt(&player->mUnk_2fc, player->vfunc_130()) & 8) != 0) {
+        if ((drawPos.z / 0x1000 & 1) > 0) {
+            drawPos.y += 0x400;
         }
     }
-    AddToVec(&q, (Vec3 *) &(const Vec3 &) func_01ff97a8_inline2(a));
-    Vec3 w = q;
-    s32 u = func_02009ad8(a);
-    s32 e = 1;
-    s32 f = 0;
-    if (a->mUnk_750 == 3) {
-        e = f;
+    AddToVec(&drawPos, (Vec3 *) &(const Vec3 &) GetDrawOffset(player));
+    Vec3 secondPos = drawPos;
+    s32 drawAlpha = func_02009ad8(player);
+    s32 useDepth = 1;
+    s32 atFullHeight = 0;
+    if (player->mUnk_750 == 3) {
+        useDepth = atFullHeight;
     }
-    i = GetRampedTerrainHeight(&a->mUnk_2fc, &q);
-    j = GetProbeTerrainDepth(&a->mUnk_2fc, &q);
-    k = q.y >> 9;
+    i = GetRampedTerrainHeight(&player->mUnk_2fc, &drawPos);
+    j = GetProbeTerrainDepth(&player->mUnk_2fc, &drawPos);
+    k = drawPos.y >> 9;
     l = i - k;
     if (l > 0) {
-        a->mUnk_8c |= 2;
-        a->mUnk_8a = l;
-        a->mUnk_507 = 1;
-        if (IsAtFullTerrainHeight(&a->mUnk_2fc, &q) != 0) {
-            f = 1;
+        player->mUnk_8c |= 2;
+        player->mUnk_8a = l;
+        player->mUnk_507 = 1;
+        if (IsAtFullTerrainHeight(&player->mUnk_2fc, &drawPos) != 0) {
+            atFullHeight = 1;
         }
-    } else if (e != 0 && (m = j - k) > 0) {
-        a->mUnk_8c |= 2;
-        a->mUnk_8a = m;
-        q.y = -(m << 9);
-        a->mUnk_507 = 1;
+    } else if (useDepth != 0 && (m = j - k) > 0) {
+        player->mUnk_8c |= 2;
+        player->mUnk_8a = m;
+        drawPos.y = -(m << 9);
+        player->mUnk_507 = 1;
     } else {
-        a->mUnk_8c &= ~2;
-        l = a->mUnk_5f0;
+        player->mUnk_8c &= ~2;
+        l = player->mUnk_5f0;
         if (l == 7) {
-            a->mUnk_507 = 1;
+            player->mUnk_507 = 1;
         } else if (l == 45) {
-            a->mUnk_507 = 1;
+            player->mUnk_507 = 1;
         } else if (l == 29) {
-            if ((a->mUnk_604 & 6) != 0) {
-                a->mUnk_507 = 1;
+            if ((player->mUnk_604 & 6) != 0) {
+                player->mUnk_507 = 1;
             } else {
-                a->mUnk_507 = 0;
+                player->mUnk_507 = 0;
             }
         } else {
-            a->mUnk_507 = 0;
+            player->mUnk_507 = 0;
         }
     }
-    if (f != 0) {
-        if (IsEffectAlive(&a->mUnk_7e8) == 0) {
-            SpawnSurfaceEffect(&s, a, i, a->mUnk_750 != 0);
-            a->mUnk_7e8.mUnk_00 = s.mUnk_00;
-            a->mUnk_7e8.mUnk_04 = s.mUnk_04;
+    if (atFullHeight != 0) {
+        if (IsEffectAlive(&player->mUnk_7e8) == 0) {
+            SpawnSurfaceEffect(&terrainEffect, player, i, player->mUnk_750 != 0);
+            player->mUnk_7e8.mUnk_00 = terrainEffect.mUnk_00;
+            player->mUnk_7e8.mUnk_04 = terrainEffect.mUnk_04;
         }
     } else {
-        if (IsEffectAlive(&a->mUnk_7e8) != 0) {
-            StopEffect(&a->mUnk_7e8);
+        if (IsEffectAlive(&player->mUnk_7e8) != 0) {
+            StopEffect(&player->mUnk_7e8);
         }
     }
-    if (a->mUnk_750 != 0 && a->mUnk_6b8.mBillboard != 0) {
-        k = w.y >> 9;
+    if (player->mUnk_750 != 0 && player->mUnk_6b8.mBillboard != NULL) {
+        k = secondPos.y >> 9;
         l = i - k;
         if (l > 0) {
-            a->mUnk_6e0->mUnk_84 |= 2;
-            a->mUnk_6e0->mUnk_82 = l;
-            a->mUnk_507 = 1;
-        } else if (e != 0 && (j -= k) > 0) {
-            a->mUnk_6e0->mUnk_84 |= 2;
-            a->mUnk_6e0->mUnk_82 = j;
-            w.y = -(j << 9);
-            a->mUnk_507 = 1;
+            player->mUnk_6e0->mUnk_84 |= 2;
+            player->mUnk_6e0->mUnk_82 = l;
+            player->mUnk_507 = 1;
+        } else if (useDepth != 0 && (j -= k) > 0) {
+            player->mUnk_6e0->mUnk_84 |= 2;
+            player->mUnk_6e0->mUnk_82 = j;
+            secondPos.y = -(j << 9);
+            player->mUnk_507 = 1;
         } else {
-            a->mUnk_6e0->mUnk_84 &= ~2;
+            player->mUnk_6e0->mUnk_84 &= ~2;
         }
     }
-    b = GetShadowFullAlpha(&a->mUnk_4d4) * u >> 5;
+    b = GetShadowFullAlpha(&player->mUnk_4d4) * drawAlpha >> 5;
     if (b > 31) {
         b = 31;
     } else if (b < 0) {
         b = 0;
     }
-    a->mUnk_505 = b;
-    SetBillboardPosition(&a->mUnk_08, (Vec3 *) &(const Vec3 &) func_01ff97a8_inline(&q));
-    if (a->mUnk_614 != 0) {
+    player->mUnk_505 = b;
+    SetBillboardPosition(&player->mUnk_08, (Vec3 *) &(const Vec3 &) FloorVecToPixel(&drawPos));
+    if (player->mUnk_614 != 0) {
         reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcffd) | 2;
         G3X_SetToonTable(func_02005c60());
-        SetZSortPolygonAttr((ZSort *) &a->mUnk_08, 0, 2, 3, 21, u, 0);
+        SetZSortPolygonAttr((ZSort *) &player->mUnk_08, 0, 2, 3, 21, drawAlpha, 0);
     } else {
-        SetZSortPolygonAttr((ZSort *) &a->mUnk_08, 0, 0, 3, 21, u, 0);
+        SetZSortPolygonAttr((ZSort *) &player->mUnk_08, 0, 0, 3, 21, drawAlpha, 0);
     }
-    DrawOrAddZSort(&a->mUnk_08, q.z, 3);
-    if (a->mUnk_6e0 != 0) {
-        SetBillboardPosition(a->mUnk_6e0, (Vec3 *) &(const Vec3 &) func_01ff97a8_inline(&w));
-        if (a->mUnk_614 != 0) {
+    DrawOrAddZSort(&player->mUnk_08, drawPos.z, 3);
+    if (player->mUnk_6e0 != NULL) {
+        SetBillboardPosition(player->mUnk_6e0, (Vec3 *) &(const Vec3 &) FloorVecToPixel(&secondPos));
+        if (player->mUnk_614 != 0) {
             reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcffd) | 2;
             G3X_SetToonTable(func_02005c60());
-            SetZSortPolygonAttr(a->mUnk_6e0, 0, 2, 3, 21, u, 0);
+            SetZSortPolygonAttr(player->mUnk_6e0, 0, 2, 3, 21, drawAlpha, 0);
         } else {
-            SetZSortPolygonAttr(a->mUnk_6e0, 0, 0, 3, 21, u, 0);
+            SetZSortPolygonAttr(player->mUnk_6e0, 0, 0, 3, 21, drawAlpha, 0);
         }
-        DrawOrAddZSort(a->mUnk_6e0, a->vfunc_130()->z - 10, 3);
+        DrawOrAddZSort(player->mUnk_6e0, player->vfunc_130()->z - 10, 3);
     }
 }

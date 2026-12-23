@@ -6815,13 +6815,13 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 SetTurnControl(gCharacterMgr, p, 0x3244, 0x3244);
                 q = new Unk020af558A;
                 a->mUnk_620 = q;
-                func_020af5cc(a->mUnk_620, p, a->mUnk_61c);
+                StartEffectOrbit(a->mUnk_620, p, a->mUnk_61c);
                 a->mUnk_08 = 1;
                 break;
             }
             if (j == 1) {
-                func_020af688(a->mUnk_620);
-                if (func_020af57c(a->mUnk_620) == 0) {
+                UpdateEffectOrbit(a->mUnk_620);
+                if (IsEffectOrbitPast60Frames(a->mUnk_620) == 0) {
                     break;
                 }
                 p->func_02008308(1);
@@ -6829,8 +6829,8 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 break;
             }
             if (j == 2) {
-                func_020af688(a->mUnk_620);
-                if (func_020af59c(a->mUnk_620) == 0) {
+                UpdateEffectOrbit(a->mUnk_620);
+                if (IsEffectOrbitFinished(a->mUnk_620) == 0) {
                     break;
                 }
                 delete a->mUnk_620;

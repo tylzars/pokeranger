@@ -334,7 +334,7 @@ void Pokemon::UpdateShakeState(Vec3 *velocity) {
             break;
         case 2:
             mUnk_65f = 1;
-            func_020448fc(1);
+            StartMapShake(1);
             PlayWazaSound(gWazaSound, 0x202b);
             mStateTimer = 0;
             mStep = 3;
@@ -395,7 +395,7 @@ void Pokemon::UpdateDropShakeState(Vec3 *velocity) {
             velocity->y = *velocityY;
             if (velocity->y + vfunc_08()->y < 0) {
                 velocity->y = -vfunc_08()->y;
-                func_020448fc(1);
+                StartMapShake(1);
                 PlayWazaSound(gWazaSound, 0x202b);
                 SetAnimation(5);
                 mStep = 100;
@@ -405,7 +405,7 @@ void Pokemon::UpdateDropShakeState(Vec3 *velocity) {
             if (IsAnimEnding(&mAnim, mUnk_30) != 0) {
                 PlaySpeciesStreamSound();
                 SetAnimation(5);
-                func_020448fc(1);
+                StartMapShake(1);
                 PlayWazaSound(gWazaSound, 0x202b);
                 mStep = 100;
             }
@@ -427,7 +427,7 @@ void Pokemon::UpdateDropShakeState(Vec3 *velocity) {
                 SetState(2);
             } else {
                 if ((mUpdateFrames & 31) == 0) {
-                    func_020448fc(1);
+                    StartMapShake(1);
                 }
                 time = mStateTimer;
                 if (time == 0) {
@@ -666,7 +666,7 @@ void Pokemon::UpdateRandomEffectState(Vec3 *velocity) {
                 ApplyFall(velocity);
             } else {
                 PlayWazaSound(gWazaSound, 0x203f);
-                func_020448fc(1);
+                StartMapShake(1);
                 mStep = 2;
             }
             break;

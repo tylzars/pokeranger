@@ -125,13 +125,13 @@ void SetDemoPenEnabled(InputMgr *input, s32 enabled) {
         if (input->mDemoPenPlayer == NULL) {
             Unk020aef18C *player = input->mDemoPenBlock;
             if (player != NULL) {
-                player = func_020aed98(player);
+                player = ConstructDemoPenHandle(player);
             }
             input->mDemoPenPlayer = player;
         }
     } else {
         if (input->mDemoPenPlayer != NULL) {
-            func_020aed28(input->mDemoPenPlayer);
+            DestructDemoPenHandle(input->mDemoPenPlayer);
             input->mDemoPenPlayer = NULL;
         }
     }
@@ -139,13 +139,13 @@ void SetDemoPenEnabled(InputMgr *input, s32 enabled) {
 
 void StartDemoPen(InputMgr *input, s32 pathSet) {
     if (input->mUseDemoPen != 0) {
-        func_020aecb4(input->mDemoPenPlayer, pathSet);
+        StartDemoPenHandle(input->mDemoPenPlayer, pathSet);
     }
 }
 
 BOOL IsDemoPenFinished(InputMgr *input) {
     if (input->mUseDemoPen != 0) {
-        return func_020aec90(input->mDemoPenPlayer);
+        return IsDemoPenHandleFinished(input->mDemoPenPlayer);
     }
     return TRUE;
 }
@@ -153,7 +153,7 @@ BOOL IsDemoPenFinished(InputMgr *input) {
 void UpdateDemoPen(InputMgr *input) {
     if (input->mUseDemoPen != 0) {
         if (input->mDemoPenPaused == 0) {
-            func_020aecc0(input->mDemoPenPlayer);
+            UpdateDemoPenHandle(input->mDemoPenPlayer);
         }
     }
 }

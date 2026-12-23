@@ -14,7 +14,7 @@ void AdvanceObjAnim(Obj *obj) {
         if ((obj->mFlags & OBJ_FLAG_STREAM_CHARS) != 0) {
             u8 cell = obj->mAnim.mCellIndex;
             if ((obj->mFlags & OBJ_FLAG_CHARS_DIRTY) != 0 || obj->mUploadedCellIndex != cell) {
-                func_01ffaf24(obj, cell);
+                QueueObjFrameChars(obj, cell);
                 obj->mUploadedCellIndex = cell;
             }
         }
@@ -22,10 +22,11 @@ void AdvanceObjAnim(Obj *obj) {
     }
 }
 
+// With flag 0x40 VRAM holds just the current frame's tiles, packed in part order.
 void Obj::DrawObj() {
     if ((mFlags & OBJ_FLAG_STREAM_CHARS) != 0) {
-        func_01ffabfc(this);
+        DrawObjTileParts(this);
     } else {
-        func_01ffa804(this);
+        DrawObjAttrParts(this);
     }
 }
