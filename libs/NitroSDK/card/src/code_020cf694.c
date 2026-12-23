@@ -3,6 +3,7 @@
 #include "code_020cf668.h"
 #include "code_020c6950.h"
 #include "main/code_02000b44.h"
+#include "build_info.h"
 #include "code_020c61a4.h"
 #include "code_020c64f4.h"
 #include "code_020c6258.h"
@@ -18,7 +19,6 @@
 
 void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
 static CardCommandArg gCardCommandBlock __attribute__((aligned(32)));
-extern u8 BuildInfo[];
 
 s32 gCardEnabled;
 CARDiCommon gAccessState;
@@ -35,7 +35,7 @@ u32 IdentifyBackup(u32 a) {
     void (*d)(void *);
     void *e;
 
-    func_02000b44(BuildInfo + 0x24);
+    func_02000b44(BuildInfo.mBackup);
     if (a == 0) {
         OS_Terminate();
     }

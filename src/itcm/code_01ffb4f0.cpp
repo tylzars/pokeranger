@@ -487,3 +487,14 @@ extern "C" void AdvanceMapBgScroll(MapBg *mapBg) {
         func_020b6714(data_020f5008, 88, mapBg->mUnk_10.mUnk_04);
     }
 }
+
+#pragma explicit_zero_data on
+#pragma define_section ITCM_DATA ".text"                                                                               \
+                                 ".bss" abs32 RWX
+#pragma section ITCM_DATA begin
+
+Unk020c1404 gBg2Matrix = {0, 0, 0, 0};
+Unk020c1404 gBg3Matrix = {0, 0, 0, 0};
+
+#pragma section ITCM_DATA end
+#pragma explicit_zero_data off

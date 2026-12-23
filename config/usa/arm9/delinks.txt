@@ -38,6 +38,11 @@ src/main/code_02000b44.cpp:
     .text       start:0x02000b44 end:0x02000b4c
 
 // provisional: file name and boundaries
+libs/NitroSDK/init/src/build_info.c:
+    complete
+    .text       start:0x02000b4c end:0x02000b88
+
+// provisional: file name and boundaries
 src/main/code_02000b88.cpp:
     .text       start:0x02000b88 end:0x02000d88
 

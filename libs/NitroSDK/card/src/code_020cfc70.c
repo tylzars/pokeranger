@@ -3,6 +3,7 @@
 #include "code_020cf694.h"
 #include "card_removal_handling.h"
 #include "main/code_02000b44.h"
+#include "build_info.h"
 #include "code_020c6258.h"
 #include "code_020c615c.h"
 #include "code_020cff94.h"
@@ -12,7 +13,6 @@
 
 void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
 void DC_WaitWriteBufferEmpty(void);
-extern u8 BuildInfo[];
 
 s32 gCardThreadStack __attribute__((aligned(32)));
 RomStat gCardRomStat __attribute__((aligned(32)));
@@ -58,7 +58,7 @@ void func_020cfd64(void *v) {
     b = a->mReqType;
     c = a->mReqMode;
     d = a->mReqRetry;
-    func_02000b44(BuildInfo + 0x24);
+    func_02000b44(BuildInfo.mBackup);
     f = (u8 *) a + 0x100;
     e = 0x100;
     g = 9;
@@ -112,7 +112,7 @@ u32 func_020cfc70(u32 a, u32 b, u32 c, void (*d)(void *), void *e, u32 f, u32 g,
     CARDiCommon *const p = &gAccessState;
     u32 j;
 
-    func_02000b44(BuildInfo + 0x24);
+    func_02000b44(BuildInfo.mBackup);
     j = OS_DisableInterrupts();
     while ((p->mFlag & 4) != 0) {
         SleepThread(&p->mBusyQ);
