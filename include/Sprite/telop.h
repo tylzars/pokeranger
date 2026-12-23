@@ -2,7 +2,6 @@
 
 #include "types.h"
 #include "Sprite/billboard.h"
-#include "Camera/map_camera_class.h"
 #include "Sound/fgm_handle.h"
 
 struct DataFile;

@@ -1,7 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "Camera/map_camera_class.h"
 #include "Effect/effect_base.h"
 
 class TouchLine {

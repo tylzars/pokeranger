@@ -40,7 +40,6 @@ static inline void AddCopyToVec(Vec3 *vec, const Vec3 &value) {
     AddToVec(vec, copy);
 }
 
-#include "registers.h"
 #include "Math/sin_cos.h"
 
 void RotateVecZ(Vec3 *vec, s32 angle);

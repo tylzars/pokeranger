@@ -3,7 +3,6 @@
 #include "types.h"
 #include "Sound/fgm_handle.h"
 #include "fixed_divide_and_square_root.h"
-#include "Math/sin_cos.h"
 
 // mSceneryKind
 #define WARNING_SCENERY_LAND 0

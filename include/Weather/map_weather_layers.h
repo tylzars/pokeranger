@@ -1,9 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "Math/random.h"
 #include "Weather/map_weather_set.h"
-#include "Graphics/texture_vram.h"
 
 namespace HSN {
 class HeapExpBase;

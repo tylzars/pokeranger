@@ -1,7 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "Effect/effect_base.h"
 #include "Effect/polygon_effect.h"
 
 #define LINE_SCROLL_STATE_IDLE 0

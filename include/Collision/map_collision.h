@@ -3,8 +3,6 @@
 #include "types.h"
 #include "Collision/wall_moves.h"
 #include "Character/character_mgr.h"
-#include "Collision/map_coll_types.h"
-#include "Camera/map_camera.h"
 
 BOOL IsFlowLockedAt(MapColl &probe, Vec3 *pos);
 Vec3Result GetFlowPushAt(MapColl &probe, Vec3 *pos, BOOL applyAll);

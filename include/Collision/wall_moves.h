@@ -2,9 +2,7 @@
 
 #include "types.h"
 #include "Map/map_bg.h"
-#include "Message/text_printer.h"
 #include "Collision/map_coll_types.h"
-#include "identity_and_scale_matrices.h"
 
 struct HitNormal : Vec3 {
     HitNormal() {}

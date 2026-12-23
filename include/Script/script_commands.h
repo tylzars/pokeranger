@@ -1,13 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "Character/character_mgr.h"
-#include "Character/character_handle_struct.h"
-#include "Script/script_threads.h"
-#include "Math/sin_cos.h"
 #include "Script/map_point.h"
 #include "Yakumono/yakumono.h"
-#include "Message/message_window.h"
 #include "memory_copy_fill_and_search.h"
 
 class Character;
@@ -26,22 +21,9 @@ BOOL AddPokemonEntryOrReset(ScriptMgr *mgr, s32 characterId);
 BOOL AddSpeciesEntry(ScriptMgr *mgr, s32 species);
 void RequestListedCapture(ScriptMgr *mgr, s32 partyIndex, s32 captureMapId, s32 captureSeqId);
 
-#include "Character/spawns_from_character.h"
-
 void ReloadSoundForBaseSeq(s32 partyIndex, s32 seqId, s32 fadeFrames);
 
-#include "Character/character.h"
-#include "Effect/effect_emitter.h"
 #include "Save/game_data.h"
-#include "Weather/map_weather_layers.h"
-#include "Character/character_script_remove.h"
-#include "Camera/map_screen_shake.h"
-#include "Camera/map_camera.h"
-#include "Camera/map_camera_class.h"
-#include "Character/character_handle.h"
-#include "Sound/waza_sound.h"
-
-#include "Character/move_controls_and_palette_anim.h"
 
 // First opcode of the opcode table, and the opcode that runs a command named by the next byte
 #define SCRIPT_OPCODE_BASE 0x80
@@ -216,4 +198,3 @@ void StartPartyMapColorFade(s32 party, s32 color, s32 frames);
 s32 GetListYakumonoIndex(s32 listIndex);
 s32 GetSpeciesNo(s32 species);
 
-#include "Character/script_controls.h"

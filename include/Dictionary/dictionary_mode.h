@@ -3,10 +3,7 @@
 #include "types.h"
 
 #include "Menu/menu_screens.h"
-#include "Graphics/bg.h"
-#include "File/data_file_cache.h"
 #include "Message/msg_window_and_script.h"
-#include "Message/message_text_mgr.h"
 #include "Mode/mode_bank.h"
 #include "Mode/mode_mgr.h"
 #define DICTIONARY_ROW_COUNT 6

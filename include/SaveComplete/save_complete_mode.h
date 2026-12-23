@@ -5,9 +5,6 @@
 #include "Message/message_window.h"
 #include "Menu/menu_screens.h"
 #include "Message/message_window_show_close.h"
-#include "Sprite/billboard.h"
-#include "Character/character_mgr.h"
-#include "Message/message_text_mgr.h"
 #include "Mode/mode_bank.h"
 #include "Mode/mode_mgr.h"
 

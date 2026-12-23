@@ -5,7 +5,6 @@
 #include "Runtime/array_templates.h"
 #include "Memory/heap_swap.h"
 #include "Sprite/obj_base.h"
-#include "Mode/game_main_loop.h"
 
 // Pen state a demo command writes each frame
 #define DEMO_PEN_DOWN 0

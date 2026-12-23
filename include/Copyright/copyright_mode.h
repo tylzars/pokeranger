@@ -3,7 +3,6 @@
 #include "types.h"
 #include "Mode/mode_bank.h"
 #include "Mode/mode_mgr.h"
-#include "Message/text_printer.h"
 
 // Mode that fades through the four /title pictures in two pairs, then goes to the next mode
 class ModeCopyright : public Mode {

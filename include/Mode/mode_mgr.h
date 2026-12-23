@@ -2,23 +2,12 @@
 
 #include "types.h"
 #include "Sprite/obj_mgr.h"
-#include "Yakumono/yakumono_csv.h"
-#include "Sprite/obj_matrix.h"
-#include "Graphics/obj_chars_vram_mgr.h"
-#include "Graphics/obj_palette_vram_mgr.h"
-#include "Memory/region_allocator.h"
 #include "Memory/range_allocator.h"
 #include "Graphics/bg_handle.h"
-#include "Graphics/screen_fade.h"
-#include "Graphics/call_queue.h"
-#include "Sound/waza_sound.h"
 #include "Save/play_stats.h"
-#include "Save/game_data.h"
 #include "Player/player_data.h"
 #include "Sound/mode_sound_load.h"
 #include "Mission/mission_data.h"
-#include "vram_bank_assign_reset_and_disable.h"
-#include "registers.h"
 
 #define ARRIVAL_KIND_FALL 1
 // Telop numbers passed to StartScreenTelop

@@ -1,20 +1,13 @@
 #pragma once
 
 #include "types.h"
-#include "Character/character.h"
-#include "Effect/effect_handle.h"
-#include "Effect/effect_emitter.h"
 #include "Pokemon/pokemon_spawn_params.h"
 #include "Map/map_and_party_access.h"
 #include "Weather/map_weather_set.h"
-#include "Pokemon/pokemon.h"
-#include "Character/character_mgr.h"
 #include "Effect/jagged_beam_create_and_stops.h"
 #include "Pokemon/move_target_and_line_search.h"
-#include "Collision/map_coll_types.h"
 #include "Pokemon/pokemon_record.h"
 #include "Pokemon/carry_and_condition_starts.h"
-#include "Graphics/color_fade_class.h"
 #include "Map/map_bg.h"
 
 class Character;

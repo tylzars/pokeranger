@@ -4,18 +4,6 @@
 #include "Graphics/zsort_and_polygon_attr.h"
 #include "Mode/mode_bank.h"
 #include "Mode/mode_mgr.h"
-#include "Sprite/billboard.h"
-#include "Sound/fgm_handle.h"
-#include "Character/character_mgr.h"
-#include "Graphics/bg.h"
-#include "File/data_file_cache.h"
-#include "Message/message_text_mgr.h"
-#include "Memory/heap_exp.h"
-#include "Memory/new_and_delete.h"
-#include "Menu/hp_gauge.h"
-#include "Message/message_window.h"
-#include "Menu/menu_screens.h"
-#include "Camera/map_camera_class.h"
 
 class NameselectPlayer : public Billboard {
 public:

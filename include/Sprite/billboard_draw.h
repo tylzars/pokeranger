@@ -1,9 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "Sprite/billboard.h"
-#include "Graphics/palette_blend.h"
-#include "Graphics/color_fade_class.h"
 #include "Character/character_mgr.h"
 
 void QueueBillboardCellLoad(Billboard *billboard, u32 cell);

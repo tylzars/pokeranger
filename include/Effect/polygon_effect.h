@@ -1,14 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "Graphics/palette_blend.h"
-#include "Graphics/texture_vram.h"
 #include "Character/character.h"
-#include "Effect/effect_handle.h"
 #include "Character/character_handle.h"
-#include "Math/sin_cos.h"
-#include "Graphics/zsort_and_polygon_attr.h"
-#include "Character/character_handle_struct.h"
 
 struct PolygonEffectMgr;
 

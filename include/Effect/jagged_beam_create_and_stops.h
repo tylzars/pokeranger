@@ -1,14 +1,10 @@
 #pragma once
 
-#include "Effect/effect_csv_tables.h"
 #include "Effect/polygon_effect.h"
 #include "Character/character_handle.h"
-#include "Math/hardware_divide.h"
-#include "Effect/effect_emitter.h"
 #include "Effect/effect_control.h"
 
 class Character;
-
 
 BOOL StopLowPriorityEffect(EffectMgr *manager, u32 priority);
 void StopOwnerEffectsByIds(EffectMgr *manager, s32 id0, s32 id1, s32 id2, s32 id3, s32 id4, Character *owner);

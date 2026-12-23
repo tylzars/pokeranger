@@ -2,7 +2,6 @@
 
 #include "types.h"
 #include "Sprite/billboard.h"
-#include "Memory/new_and_delete.h"
 
 // One billboard taken from the shared pool, or none.
 class BillboardRef {

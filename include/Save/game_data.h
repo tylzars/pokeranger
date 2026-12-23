@@ -2,7 +2,6 @@
 
 #include "types.h"
 #include "Character/script_controls.h"
-#include "Map/stored_map_special.h"
 #include "Pokemon/pokemon_spawn_params.h"
 
 class Pokemon;
@@ -211,8 +210,6 @@ void ReleaseMemberCharacter(PartyMember *member);
 void SaveMemberState(PartyMember *member);
 void NopPartyMember(PartyMember *member);
 Character *SpawnMemberCharacter(PartyMember *member, Map *map);
-
-#include "Character/character_mgr.h"
 
 void ResetPartyMember(PartyMember *member);
 

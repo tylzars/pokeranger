@@ -2,21 +2,10 @@
 
 #include "types.h"
 #include "Character/character_mgr.h"
-#include "Memory/new_and_delete.h"
-#include "Effect/effect_sound_queue.h"
-#include "Graphics/texture_vram.h"
 #include "Effect/effect_base.h"
-#include "Effect/polygon_effect.h"
-#include "Camera/map_camera_class.h"
-#include "Map/map_spawn_mgr.h"
 #include "Effect/flying_effect.h"
 #include "Menu/menu_screens.h"
-#include "Math/vector_math.h"
-#include "Character/character.h"
-#include "Collision/hit_area.h"
 #include "Effect/effect_mgr_picked_effects.h"
-#include "Effect/effect_control.h"
-#include "Effect/effect_handle.h"
 
 struct CaptureLine;
 

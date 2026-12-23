@@ -1,7 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "Script/map_point_position.h"
 #include "Script/script_threads.h"
 
 void IncrementMapPointIndex(ScriptMgr *mgr);

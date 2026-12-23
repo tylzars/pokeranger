@@ -5,9 +5,6 @@
 
 void SetCurrentSoundArchive(NNSSndArc *sound, ...);
 
-#include "sound_channel_alarm_and_capture_locks.h"
-#include "sound_sequence_players.h"
-
 struct SoundMgr;
 
 void SetSoundHandlePan(SoundMgr *sound, NNSSndSeqPlayer **handle, s32 pan, ...);

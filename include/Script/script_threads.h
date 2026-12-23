@@ -2,8 +2,6 @@
 
 #include "types.h"
 #include "Map/map_spawn_mgr.h"
-#include "Character/character_handle_struct.h"
-#include "Sound/fgm_handle.h"
 #include "Message/text_printer.h"
 #include "Character/character_mgr.h"
 #include "Script/map_point_position.h"

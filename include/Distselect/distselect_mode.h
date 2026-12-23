@@ -18,19 +18,12 @@ public:
     /* 2ba */ u8 mFadeIn;
 };
 
-#include "Camera/camera.h"
-#include "Graphics/color_fade_class.h"
 #include "Player/player_data.h"
-#include "Save/game_data.h"
-#include "File/data_file_cache.h"
-#include "Graphics/zsort_and_polygon_attr.h"
 #include "Message/message_window.h"
 #include "Graphics/bg.h"
-#include "Message/message_text_mgr.h"
 #include "Menu/menu_screens.h"
 #include "Mode/mode_bank.h"
 #include "Mode/mode_mgr.h"
-#include "Sound/fgm_handle.h"
 
 void ModeDistselectVBlank();
 

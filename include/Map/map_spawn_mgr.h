@@ -2,7 +2,6 @@
 
 #include "types.h"
 #include "Sound/fgm_handle.h"
-#include "Character/character_handle_struct.h"
 #include "Map/gene_list_and_conditions.h"
 // an object spawn that overrides nothing
 #define OBJECT_SPAWN_NO_OVERRIDE 255

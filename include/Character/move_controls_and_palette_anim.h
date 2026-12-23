@@ -5,7 +5,6 @@
 #include "Map/map_spawn_mgr.h"
 #include "Character/character_script_remove.h"
 #include "Character/character_handle.h"
-#include "Character/character.h"
 
 // PaletteAnimCommand::mCode
 #define PALETTE_ANIM_OP_NOP 0

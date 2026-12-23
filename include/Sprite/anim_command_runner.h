@@ -1,7 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "Sprite/anim_player.h"
 #include "Sprite/billboard.h"
 
 void AdvanceAnim(AnimPlayer *player, ObjDescEntry *data, u32 *velocity, u32 *accel, BOOL stopAtEnd);

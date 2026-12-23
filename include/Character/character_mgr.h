@@ -4,23 +4,12 @@
 #include "Character/character_handle_struct.h"
 #include "Map/map_spawn_mgr.h"
 #include "fixed_vector_operations.h"
-#include "Math/random.h"
-#include "Graphics/palette_blend.h"
-#include "Graphics/texture_vram.h"
 #include "Runtime/array_runtime.h"
-#include "Graphics/color_fade_class.h"
-#include "Input/tp_target_mgr.h"
 #include "Sprite/billboard_animator.h"
-#include "Collision/map_coll_types.h"
-#include "Effect/effect_handle.h"
-#include "File/data_file_cache.h"
-#include "Character/character.h"
 #include "Player/player_pad.h"
 #include "Graphics/shadow_settings.h"
 #include "Character/character_handle.h"
 #include "Camera/map_camera.h"
-#include "Memory/new_and_delete.h"
-#include "Character/character_script_remove.h"
 
 struct OutlineColorPulse {
     /* 0x00 */ u16 mFirstColor;

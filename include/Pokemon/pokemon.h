@@ -3,10 +3,6 @@
 #include "types.h"
 #include "Runtime/hsn_templates.h"
 #include "Character/character_handle_struct.h"
-#include "Character/character.h"
-#include "Graphics/shadow_settings.h"
-#include "Map/map_spawn_mgr.h"
-#include "Effect/effect_handle.h"
 #include "Effect/polygon_effect.h"
 
 // species ids (rows of the Pokemon table); rows that share a file stem get a word for what sets that one apart

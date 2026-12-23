@@ -1,8 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "Character/character_mgr.h"
-#include "Math/vector_math.h"
 
 // Motion numbers of the player.
 #define PLAYER_MOTION_STAND 1

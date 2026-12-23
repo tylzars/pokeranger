@@ -55,7 +55,6 @@ StaffrollEnd *InitStaffrollEnd(StaffrollEnd *end);
 
 #include "Mode/mode_bank.h"
 #include "Mode/mode_mgr.h"
-#include "Memory/new_and_delete.h"
 
 class ModeStaffroll;
 

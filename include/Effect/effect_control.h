@@ -1,14 +1,10 @@
 #pragma once
 
 #include "types.h"
-#include "Effect/effect_emitter.h"
 #include "Collision/hit_area.h"
-#include "Character/character_handle_struct.h"
-#include "Memory/new_and_delete.h"
 #include "Effect/effect_base.h"
 #include "Effect/polygon_effect.h"
 #include "Effect/effect_color_anim.h"
-#include "Character/character.h"
 #include "Effect/effect_sound_queue.h"
 
 #define EFFECT_MOVE_STRAIGHT 1

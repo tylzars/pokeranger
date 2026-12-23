@@ -1,14 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "Character/character_mgr.h"
-#include "Character/spawns_from_character.h"
-#include "Mission/mission_condition.h"
 #include "Map/map_special.h"
 #include "Player/player_data.h"
-#include "Save/game_data.h"
-#include "Save/save_file_mgr.h"
-#include "Math/vector_math.h"
 
 struct MapSpawnSlot;
 struct CharacterSpawn;

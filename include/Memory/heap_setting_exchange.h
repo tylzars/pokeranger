@@ -2,7 +2,6 @@
 
 #include "types.h"
 #include "Memory/heap_exp.h"
-#include "Memory/heap_mgr.h"
 #include "Mode/game_main_loop.h"
 
 u8 ExchangeAlignment(u8 *dest, u8 *source);

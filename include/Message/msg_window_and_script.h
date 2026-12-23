@@ -4,10 +4,7 @@
 #include "Menu/hp_gauge.h"
 #include "Message/text_printer.h"
 #include "Menu/menu_screens.h"
-#include "Sprite/obj_base.h"
 #include "Character/character_mgr.h"
-#include "Message/message_text_reader.h"
-#include "Sound/fgm_handle.h"
 
 class MessageScript;
 class MsgWindowMgr;

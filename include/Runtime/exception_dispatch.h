@@ -6,7 +6,6 @@
 #include "Runtime/unwind_actions.h"
 #include "Runtime/array_runtime.h"
 #include "Runtime/unwind_info_lookup.h"
-#include "unwind_action_code_read.h"
 
 typedef struct ExceptionSpec {
     /* 00 */ u32 mTypeCount;

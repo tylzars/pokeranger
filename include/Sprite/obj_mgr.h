@@ -20,11 +20,7 @@ u32 *TakeStagingWords(u32 count);
 
 #include "Yakumono/yakumono_csv.h"
 #include "Sprite/obj_matrix.h"
-#include "Graphics/obj_chars_vram_mgr.h"
-#include "Graphics/obj_palette_vram_mgr.h"
-#include "Graphics/call_queue.h"
 #include "vram_bank_assign_reset_and_disable.h"
-#include "registers.h"
 
 class ObjPlttVramSubMgr;
 class ObjPlttVramMainMgr;

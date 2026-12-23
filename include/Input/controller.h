@@ -3,7 +3,6 @@
 #include "types.h"
 #include "touch_panel_calibration_and_sampling.h"
 #include "Mode/game.h"
-#include "Runtime/hsn_templates.h"
 
 // TouchSampler::mInvalidBits
 #define TOUCH_SAMPLER_INVALID_X 1

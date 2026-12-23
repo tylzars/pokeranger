@@ -6908,32 +6908,32 @@ data_020e6d08 kind:data(any) addr:0x020e6d08
 _ZTV9MapSnatch kind:data(any) addr:0x020e6d10
 data_020e6d18 kind:data(any) addr:0x020e6d18
 data_020e6e70 kind:data(any) addr:0x020e6e70
-@14136 kind:data(any) addr:0x020e6e78 local
-@14137 kind:data(any) addr:0x020e6e84 local
-@14138 kind:data(any) addr:0x020e6e90 local
-@14139 kind:data(any) addr:0x020e6e9c local
-@14141 kind:data(any) addr:0x020e6eac local
-@14142 kind:data(any) addr:0x020e6ebc local
-@14144 kind:data(any) addr:0x020e6ecc local
-@14145 kind:data(any) addr:0x020e6ed4 local
-@14147 kind:data(any) addr:0x020e6ee0 local
-@17120 kind:data(any) addr:0x020e6ee8 local
-@18634 kind:data(any) addr:0x020e6efc local
-@18635 kind:data(any) addr:0x020e6f0c local
-@18636 kind:data(any) addr:0x020e6f14 local
-@18637 kind:data(any) addr:0x020e6f24 local
-@18638 kind:data(any) addr:0x020e6f30 local
-@18639 kind:data(any) addr:0x020e6f3c local
-@18640 kind:data(any) addr:0x020e6f48 local
-@18641 kind:data(any) addr:0x020e6f54 local
-@18642 kind:data(any) addr:0x020e6f60 local
-@18643 kind:data(any) addr:0x020e6f6c local
-@18644 kind:data(any) addr:0x020e6f78 local
-@18645 kind:data(any) addr:0x020e6f84 local
-@18646 kind:data(any) addr:0x020e6f90 local
-@18647 kind:data(any) addr:0x020e6f9c local
-@18648 kind:data(any) addr:0x020e6fa8 local
-@18649 kind:data(any) addr:0x020e6fb0 local
+@14122 kind:data(any) addr:0x020e6e78 local
+@14123 kind:data(any) addr:0x020e6e84 local
+@14124 kind:data(any) addr:0x020e6e90 local
+@14125 kind:data(any) addr:0x020e6e9c local
+@14127 kind:data(any) addr:0x020e6eac local
+@14128 kind:data(any) addr:0x020e6ebc local
+@14130 kind:data(any) addr:0x020e6ecc local
+@14131 kind:data(any) addr:0x020e6ed4 local
+@14133 kind:data(any) addr:0x020e6ee0 local
+@17106 kind:data(any) addr:0x020e6ee8 local
+@18620 kind:data(any) addr:0x020e6efc local
+@18621 kind:data(any) addr:0x020e6f0c local
+@18622 kind:data(any) addr:0x020e6f14 local
+@18623 kind:data(any) addr:0x020e6f24 local
+@18624 kind:data(any) addr:0x020e6f30 local
+@18625 kind:data(any) addr:0x020e6f3c local
+@18626 kind:data(any) addr:0x020e6f48 local
+@18627 kind:data(any) addr:0x020e6f54 local
+@18628 kind:data(any) addr:0x020e6f60 local
+@18629 kind:data(any) addr:0x020e6f6c local
+@18630 kind:data(any) addr:0x020e6f78 local
+@18631 kind:data(any) addr:0x020e6f84 local
+@18632 kind:data(any) addr:0x020e6f90 local
+@18633 kind:data(any) addr:0x020e6f9c local
+@18634 kind:data(any) addr:0x020e6fa8 local
+@18635 kind:data(any) addr:0x020e6fb0 local
 _ZTV7MapBase kind:data(any) addr:0x020e6fb8 weak
 data_020e6fc0 kind:data(any) addr:0x020e6fc0
 _ZTS5MapBg kind:data(any) addr:0x020e6fc8 weak
@@ -8679,7 +8679,7 @@ gSegmentChainSlots kind:bss addr:0x020f39bc
 gTPTargetList kind:bss addr:0x020f44b4 local
 gCollisionList kind:bss addr:0x020f44b8
 gMapMgr kind:bss addr:0x020f44bc
-@8884 kind:bss addr:0x020f44c0 local
+@8870 kind:bss addr:0x020f44c0 local
 gBgAffineMgr kind:bss addr:0x020f44cc
 gGeneList kind:bss addr:0x020f44d0
 gMapFgmList kind:bss addr:0x020f44d4

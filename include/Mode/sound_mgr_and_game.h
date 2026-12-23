@@ -2,12 +2,10 @@
 
 #include "Input/controller.h"
 #include "types.h"
-#include "Runtime/hsn_templates.h"
 #include "Sound/sound_mgr.h"
 #include "Menu/menu_screens.h"
 #include "Input/input_mgr.h"
 #include "Mode/mode_mgr.h"
-#include "Graphics/vblank_interrupt.h"
 
 struct Game {
     Game();

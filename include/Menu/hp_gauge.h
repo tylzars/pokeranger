@@ -64,7 +64,6 @@ void SetHpGaugeParked(InfoHpGauge *view, BOOL parked);
 
 #include "Memory/two_end_heap.h"
 #include "Memory/heap_exp.h"
-#include "Sound/fgm_handle.h"
 
 // The HP and partner gauge shown by the menu.
 struct InfoHpGauge {

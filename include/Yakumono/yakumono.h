@@ -3,18 +3,14 @@
 #include "types.h"
 #include "Yakumono/map_object_records.h"
 #include "Graphics/shadow_settings.h"
-#include "Sprite/anim_channel_reset.h"
 #include "Graphics/color_fade_class.h"
 #include "Character/character_handle_struct.h"
 #include "Collision/map_coll_types.h"
 #include "Effect/effect_handle.h"
-#include "Effect/effect_emitter.h"
 #include "Character/character.h"
 #include "Script/script_threads.h"
 #include "Pokemon/segment_chain.h"
 #include "Map/map.h"
-#include "Pokemon/pokemon.h"
-#include "Map/map_spawn_mgr.h"
 #include "Graphics/shadow_quad_draw.h"
 
 class MapYakumonoList;

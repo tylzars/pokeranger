@@ -1,8 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "Player/player_motions.h"
-#include "Sprite/anim_command_runner.h"
 #include "Sprite/billboard_draw.h"
 #include "Player/player.h"
 

@@ -3,7 +3,6 @@
 #include "types.h"
 #include "Item/item_table.h"
 #include "Effect/effect_handle.h"
-#include "Character/character_handle_struct.h"
 #include "Sound/fgm_handle.h"
 
 // mDepthMode of an item description: where a lying item sorts.

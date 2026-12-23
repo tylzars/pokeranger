@@ -1,8 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "Message/text_printer.h"
-#include "Sound/fgm_handle.h"
 
 // Frames of one scenery, its intro included; the next scenery follows.
 #define TITLE_CYCLE_FRAMES 3180
@@ -61,7 +59,6 @@ struct TitleIntro {
     /* 1c */ TitleBillboard mStarC;
 };
 
-#include "registers.h"
 #include "Character/character_mgr.h"
 
 static inline void SetTitleTexParamWrap(TitleTexFormat format, s32 sizeS, s32 sizeT, u32 texOffset, u32 wrapBits) {

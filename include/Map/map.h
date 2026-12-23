@@ -18,18 +18,11 @@ typedef struct MissionPoint {
 } MissionPoint;
 
 #include "tick_counter_and_alarm_init.h"
-#include "Sprite/billboard.h"
 #include "Character/character_mgr.h"
 #include "Graphics/shadow_mgr_class.h"
-#include "Math/random.h"
 #include "Camera/map_camera_class.h"
-#include "Map/map_bg.h"
-#include "Effect/polygon_effect.h"
-#include "Memory/new_and_delete.h"
 #include "Effect/effect_color_anim.h"
-#include "Effect/effect_sequence.h"
 #include "Effect/effect_sound_queue.h"
-#include "Map/gene_list_and_conditions.h"
 
 class MapSnatch;
 
@@ -59,15 +52,9 @@ BOOL ShouldEndCapture(MapSnatch *mapSnatch);
 BOOL IsCaptureInLevelUp(MapSnatch *mapSnatch);
 BOOL RecordFreshCaptures(MapSnatch *mapSnatch);
 
-#include "Map/map_params.h"
 struct AreaTrigger;
-#include "Map/map_spawn_mgr.h"
-#include "Graphics/color_fade_class.h"
-#include "Effect/effect_file_store.h"
 #include "Weather/map_weather_set.h"
 #include "Weather/map_weather_layers.h"
-#include "Sound/fgm_handle.h"
-#include "Character/character.h"
 #include "Pokemon/pokemon.h"
 
 struct MapLoadParams;
@@ -78,8 +65,6 @@ class Map;
 class Pokemon;
 struct CaptureLine;
 struct SaveData;
-
-#include "Map/stored_map_special.h"
 
 struct MapFgmStep {
     /* 00 */ u16 mTimer;
@@ -745,8 +730,6 @@ Map *LoadCaptureMap(MapMgr *mapMgr, MapCreateParams *params);
 void ReleaseLoadedMap(MapMgr *mapMgr, Map *map);
 s32 GetMapSoundSeqId(MapMgr *mapMgr, s32 missionId, Map *map);
 
-#include "Collision/coll_common.h"
-
 struct GlobalCollisionList;
 extern GlobalCollisionList *gCollisionListPointer;
 
@@ -802,8 +785,6 @@ TerrainStepEffects GetMapTerrainStepEffects(Map *map, s32 terrain);
 s32 GetMapTerrainCaptureMapId(Map *map, s32 terrain);
 MapTerrainParams *FindMapTerrainParams(Map *map, u32 terrain);
 Vec3 ComputeMapRecordOrCenter(Map *map);
-
-#include "Collision/map_coll_types.h"
 
 struct MapCellOverride {
     /* 00 */ MapCellOverride *mPrev;

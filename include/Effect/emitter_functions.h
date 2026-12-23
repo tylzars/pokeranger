@@ -11,10 +11,6 @@ BOOL IsPointInCurrentView(Vec3 *point);
 
 BOOL IsPointInMapView(Map *map, Vec3 *point);
 
-#include "Effect/jagged_beam_create_and_stops.h"
-#include "Effect/effect_control.h"
-#include "Effect/effect_sound_queue.h"
-
 void PlayEmitterSound(EffectEmitter *emitter, EffectReqCsvRow *requestRow);
 
 BOOL IsBillboardEffectId(u32 effectId);

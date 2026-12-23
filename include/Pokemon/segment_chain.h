@@ -1,10 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "Sprite/billboard_animator.h"
 #include "Pokemon/pokemon.h"
-#include "Character/character_mgr.h"
-#include "Math/random.h"
 
 struct SegmentChainSlot {
     /* 000 */ void *mChain;

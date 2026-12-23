@@ -1,7 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "Character/character_handle_struct.h"
 #include "Effect/effect_mgr.h"
 #include "Effect/effect_sequence.h"
 #include "Effect/effect_csv_tables.h"

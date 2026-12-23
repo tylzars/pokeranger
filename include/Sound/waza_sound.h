@@ -3,8 +3,6 @@
 #include "types.h"
 #include "sound_archive_open_and_lookup.h"
 #include "sound_archive_data_loading.h"
-#include "sound_sequence_players.h"
-#include "sound_channel_alarm_and_capture_locks.h"
 
 // plays the sounds of the waza sound archive files on two players in turn
 struct WazaSound {

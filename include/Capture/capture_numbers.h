@@ -1,11 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "Sprite/billboard.h"
-#include "Effect/effect_sound_queue.h"
-#include "Pokemon/pokemon.h"
-#include "Graphics/zsort_and_polygon_attr.h"
-#include "Sprite/anim_player.h"
 #include "Pokemon/carry_and_condition_starts.h"
 #include "Graphics/vblank_interrupt.h"
 
