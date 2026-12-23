@@ -7,50 +7,50 @@
 #include "code_020bc990.h"
 
 // plays the sounds of the waza sound archive files on two players in turn
-struct Unk020a5c54 {
-    /* 000 */ s32 mUnk_00;
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ u8 *mUnk_08;
-    /* 00c */ void *mUnk_0c[2];
-    /* 014 */ NNSSndHeap *mUnk_14[2];
-    /* 01c */ u8 mUnk_1c[2][0x8c];
-    /* 134 */ NNSSndSeqPlayer *mUnk_134[2];
-    /* 13c */ s32 mUnk_13c[2];
-    /* 144 */ s32 mUnk_144[2];
-    /* 14c */ s32 mUnk_14c;
-    /* 150 */ u8 mUnk_150;
+struct WazaSound {
+    /* 000 */ s32 mLastSerial;
+    /* 004 */ s32 mNextPlayerIndex;
+    /* 008 */ u8 *mBankNos;
+    /* 00c */ void *mHeapBuffers[2];
+    /* 014 */ NNSSndHeap *mSoundHeaps[2];
+    /* 01c */ u8 mSoundArcs[2][0x8c];
+    /* 134 */ NNSSndSeqPlayer *mSeqPlayers[2];
+    /* 13c */ s32 mHeapStates[2];
+    /* 144 */ s32 mPlayingSerials[2];
+    /* 14c */ s32 mVolume;
+    /* 150 */ u8 mUseFullVolume;
 };
 
-s32 func_020a5c54(Unk020a5c54 *waza);
+s32 HasFreeWazaPlayer(WazaSound *waza);
 
-void func_020a5cac(Unk020a5c54 *waza, s32 fadeFrames);
+void StopAllWazaSounds(WazaSound *waza, s32 fadeFrames);
 
-void func_020a5ce0(Unk020a5c54 *waza, s32 serial);
+void StopWazaSound(WazaSound *waza, s32 serial);
 
-s32 func_020a5d28(Unk020a5c54 *waza, s32 soundId);
+s32 PlayWazaSound(WazaSound *waza, s32 soundId);
 
-s32 PlayWazaSoundEx(Unk020a5c54 *waza, u32 soundId, s32 volume);
+s32 PlayWazaSoundEx(WazaSound *waza, u32 soundId, s32 volume);
 
-struct Unk020a5c54;
+struct WazaSound;
 
-extern Unk020a5c54 *data_020f4fb8;
+extern WazaSound *gWazaSound;
 
-void InitWazaSoundPlayers(Unk020a5c54 *sounds);
-Unk020a5c54 *func_020a5e8c(Unk020a5c54 *waza);
-Unk020a5c54 *func_020a5ec8(Unk020a5c54 *waza);
+void InitWazaSoundPlayers(WazaSound *sounds);
+WazaSound *ReleaseWazaSound(WazaSound *waza);
+WazaSound *InitWazaSound(WazaSound *waza);
 
-typedef struct Unk020f4fb4 {
-    /* 00 */ void *mUnk_00;
-    /* 04 */ struct NNSSndHeap *mUnk_04;
-    /* 08 */ void *mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-} Unk020f4fb4;
+typedef struct StreamSound {
+    /* 00 */ void *mStrmPlayer;
+    /* 04 */ struct NNSSndHeap *mSoundHeap;
+    /* 08 */ void *mHeapBuffer;
+    /* 0c */ s32 mSetupStatus;
+    /* 10 */ s32 mNextPlayerIndex;
+    /* 14 */ s32 mVolume;
+} StreamSound;
 
-void func_020a5f3c(Unk020f4fb4 *stream, s32 volume);
-void func_020a5f58(Unk020f4fb4 *stream, s32 fadeFrames);
-BOOL IsStreamPlaying(Unk020f4fb4 *stream);
-void func_020a5fa8(Unk020f4fb4 *stream, s32 number, s32 isStreamNo);
+void SetStreamVolume(StreamSound *stream, s32 volume);
+void StopStream(StreamSound *stream, s32 fadeFrames);
+BOOL IsStreamPlaying(StreamSound *stream);
+void PlayStream(StreamSound *stream, s32 number, s32 isStreamNo);
 
 BOOL IsSpeciesTableLoaded();

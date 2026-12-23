@@ -325,7 +325,7 @@ void func_0201eec4(ModeBank *a) {
 inline ModeSoundLoad::~ModeSoundLoad() {}
 
 ModeMgr::ModeMgr() : mUnk_00064(NULL), mUnk_00068(0), mUnk_0006c(0) {
-    func_020a5ec8(&mUnk_0c850);
+    InitWazaSound(&mUnk_0c850);
     data_020f18b0 = &mUnk_0c9a4;
     func_0202c47c(&mUnk_0ce9c);
     LoadYakumonoCsv(&mUnk_0ceac);
@@ -363,7 +363,7 @@ ModeMgr::~ModeMgr() {
     ReleaseYakumonoCsv(&mUnk_0ceac);
     func_0202c454(&mUnk_0ce9c);
     data_020f18b0 = NULL;
-    func_020a5e8c(&mUnk_0c850);
+    ReleaseWazaSound(&mUnk_0c850);
 }
 
 void ModeMgr::func_0201e8d0() {

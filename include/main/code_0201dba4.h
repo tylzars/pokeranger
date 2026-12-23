@@ -56,7 +56,7 @@ class Unk0210b404B;
 class UnkStruct_020346f0;
 struct ModeBank;
 struct Unk020f4fbcB;
-struct Unk020f4fbcC;
+struct TrialGroup;
 struct Unk020f4fbcE;
 class Mode;
 class UnkStruct_0201f3d0;
@@ -92,7 +92,7 @@ typedef struct Unk020f4fbc {
     /* 08 */ void *mUnk_08;
     /* 0c */ Unk020f4fbcB *mUnk_0c;
     /* 10 */ Unk020f4fbcE *mUnk_10;
-    /* 14 */ Unk020f4fbcC *mUnk_14;
+    /* 14 */ TrialGroup *mUnk_14;
 } Unk020f4fbc;
 
 class ModeBase {
@@ -610,7 +610,7 @@ public:
     /* 00170 */ Unk0201c9c4 mUnk_00170;
     /* 01030 */ Unk0201cf54 mUnk_01030;
     /* 01360 */ Unk0201ecd4A mUnk_01360;
-    /* 0c850 */ Unk020a5c54 mUnk_0c850;
+    /* 0c850 */ WazaSound mUnk_0c850;
     /* 0c9a4 */ Unk0201a5c8 mUnk_0c9a4;
     /* 0ce6c */ u8 pad_0ce6c[0x30];
     /* 0ce9c */ Unk020f398c mUnk_0ce9c;

@@ -17,7 +17,7 @@ void UnkStruct_020346f0::func_0203526c(Vec3 *p) {
     switch (mStep) {
         case 0:
             func_02035630();
-            func_020a5d28(data_020f4fb8, 0x201a);
+            PlayWazaSound(gWazaSound, 0x201a);
             switch (vfunc_7()) {
                 case 28:
                 case 29:
@@ -89,7 +89,7 @@ void UnkStruct_020346f0::func_0203515c(Vec3 *p) {
         case 1:
             if (func_020020d4(&mUnk_2a8, mUnk_38)) {
                 if (mKind == 0 || mKind == 2) {
-                    func_020a5d28(data_020f4fb8, 0x2053);
+                    PlayWazaSound(gWazaSound, 0x2053);
                 }
                 Vec3 v;
                 Vec3 *r = vfunc_76();

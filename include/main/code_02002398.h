@@ -12,7 +12,7 @@
 struct Unk020065d0A;
 struct Unk02003260A;
 class Control;
-struct Unk0209b244B;
+struct ScriptThread;
 struct Unk02007048B;
 struct HitArea;
 class Unk02040018E;
@@ -217,7 +217,7 @@ public:
     /* 468 */ Unk02003260A *mUnk_468;
     /* 46c */ s32 mUnk_46c;
     /* 470 */ s32 mUnk_470;
-    /* 474 */ Unk0209b244B *mUnk_474;
+    /* 474 */ ScriptThread *mUnk_474;
     /* 478 */ u16 mUnk_478;
     /* 47a */ u8 pad_47a[0x2];
     /* 47c */ Unk020065d0A *mUnk_47c;

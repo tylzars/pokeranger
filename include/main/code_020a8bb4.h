@@ -4,28 +4,28 @@
 #include "main/code_02066774.h"
 #include "main/code_02066e28.h"
 
-struct Unk020a7828C;
+struct TrialCommand;
 struct Unk020f4fbc;
 class UnkStruct_0204774c;
-struct UnkStruct_020a7828;
+struct Trial;
 
-extern Unk020f4fbc *data_020f4fbc;
+extern Unk020f4fbc *gTrialData;
 
-u32 func_020a8bb4(UnkStruct_020a7828 *a, s32 b);
-void func_020a8bf0(UnkStruct_020a7828 *a);
-s32 func_020a8c6c(UnkStruct_020a7828 *a, UnkStruct_0204774c *b);
-void func_020a8cb4(UnkStruct_020a7828 *a, UnkStruct_0204774c *b, s32 c, s32 d);
-void func_020a8d10(UnkStruct_020a7828 *a, UnkStruct_0204774c *b, s32 c);
-void func_020a8d60(UnkStruct_020a7828 *a, UnkStruct_0204774c *b, s32 c, s32 d, s32 e, s32 f);
-void func_020a8df0(UnkStruct_020a7828 *a, UnkStruct_0204774c *b, s32 c);
-void func_020a8e64(UnkStruct_020a7828 *a);
-void func_020a9110(UnkStruct_020a7828 *a);
+u32 func_020a8bb4(Trial *a, s32 b);
+void func_020a8bf0(Trial *a);
+s32 func_020a8c6c(Trial *a, UnkStruct_0204774c *b);
+void func_020a8cb4(Trial *a, UnkStruct_0204774c *b, s32 c, s32 d);
+void func_020a8d10(Trial *a, UnkStruct_0204774c *b, s32 c);
+void func_020a8d60(Trial *a, UnkStruct_0204774c *b, s32 c, s32 d, s32 e, s32 f);
+void func_020a8df0(Trial *a, UnkStruct_0204774c *b, s32 c);
+void func_020a8e64(Trial *a);
+void func_020a9110(Trial *a);
 Unk020f4fbc *func_020a92b4(Unk020f4fbc *a);
 Unk020f4fbc *func_020a92d8(Unk020f4fbc *a);
 
 typedef struct Unk020f4fbcB {
     /* 00 */ u8 pad_00[0x4];
-    /* 04 */ Unk020a7828C *mUnk_04;
+    /* 04 */ TrialCommand *mUnk_04;
     /* 08 */ u8 pad_08[0x2];
     /* 0a */ u16 mUnk_0a;
     /* 0c */ s32 mUnk_0c;

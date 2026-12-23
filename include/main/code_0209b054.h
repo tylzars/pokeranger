@@ -2,9 +2,9 @@
 
 #include "types.h"
 
-struct Unk0209b1a4;
+struct ScriptMgr;
 
-Vec3 GetMapPointPosition(Unk0209b1a4 *mgr, s32 pointId);
+Vec3 GetMapPointPosition(ScriptMgr *mgr, s32 pointId);
 
 typedef struct MapPoint {
     /* 00 */ u16 mMapId;

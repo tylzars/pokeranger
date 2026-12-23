@@ -1092,7 +1092,7 @@ UnkStruct_020fb6cc::~UnkStruct_020fb6cc() {
     delete mUnk_00;
     func_020b6750(data_020f5008, 30);
     func_020b6750(data_020f5008, 31);
-    func_020a60cc(&mUnk_10, 10);
+    StopSharedStream(&mUnk_10, 10);
 }
 
 void UnkStruct_020fb6cc::func_ov001_020fad9c() {
@@ -1102,7 +1102,7 @@ void UnkStruct_020fb6cc::func_ov001_020fad9c() {
     s32 x;
     s32 y;
     if (mUnk_1c != 0) {
-        func_020a60ec(&mUnk_10, 0xe2, 1);
+        PlaySharedStream(&mUnk_10, 0xe2, 1);
         mUnk_1c = 0;
     }
     reg_GX_POWCNT;
@@ -1124,8 +1124,8 @@ void UnkStruct_020fb6cc::func_ov001_020fad9c() {
             }
         }
         if (r6 % 0xc6c < 0x12c && mUnk_08 % 0xc6c >= 0x12c) {
-            func_020a5c0c(data_020f4fb8, 0x7f);
-            func_020a5d28(data_020f4fb8, 0x2012);
+            func_020a5c0c(gWazaSound, 0x7f);
+            PlayWazaSound(gWazaSound, 0x2012);
         }
         if (r6 / 0xc6c != mUnk_08 / 0xc6c) {
             mUnk_00->~Unk020fb6ccB();
@@ -1146,12 +1146,12 @@ void UnkStruct_020fb6cc::func_ov001_020fad9c() {
         if ((r6 - 1) / 0xc6c != (mUnk_08 - 1) / 0xc6c) {
             mUnk_18 = 60;
         }
-        if (func_020a60dc(&mUnk_10) == 0 && (r6 - 1) % 0xc6c < 0x168 && (mUnk_08 - 1) % 0xc6c >= 0x168) {
+        if (IsSharedStreamPlaying(&mUnk_10) == 0 && (r6 - 1) % 0xc6c < 0x168 && (mUnk_08 - 1) % 0xc6c >= 0x168) {
             mUnk_1c = 1;
             mUnk_18 = 0;
             mUnk_14 = 0x7f;
         }
-    } else if (mUnk_0f == 0 && func_020a60dc(&mUnk_10) == 0 && mUnk_08 % 0xc6c > 13) {
+    } else if (mUnk_0f == 0 && IsSharedStreamPlaying(&mUnk_10) == 0 && mUnk_08 % 0xc6c > 13) {
         mUnk_1c = 1;
         mUnk_18 = 0;
         mUnk_14 = 0x7f;
@@ -1159,11 +1159,11 @@ void UnkStruct_020fb6cc::func_ov001_020fad9c() {
     if (mUnk_18 != 0) {
         mUnk_18 = mUnk_18 - 1;
         if (mUnk_18 == 0) {
-            func_020a60cc(&mUnk_10, 1);
+            StopSharedStream(&mUnk_10, 1);
         }
-        func_020a5f3c(data_020f4fb4, mUnk_14 * mUnk_18 / 60);
+        SetStreamVolume(gStreamSound, mUnk_14 * mUnk_18 / 60);
     } else {
-        func_020a5f3c(data_020f4fb4, mUnk_14);
+        SetStreamVolume(gStreamSound, mUnk_14);
     }
 }
 

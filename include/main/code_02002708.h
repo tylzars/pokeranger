@@ -23,10 +23,10 @@ public:
     /* 04 */ u8 mUnk_04;
 };
 
-struct Unk0209b1a4;
+struct ScriptMgr;
 
 class Control;
 
 void func_02002708(void *a, Unk02003260A *b);
 
-extern Unk0209b1a4 *data_020f475c;
+extern ScriptMgr *data_020f475c;

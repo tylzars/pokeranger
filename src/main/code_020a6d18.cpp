@@ -27,116 +27,116 @@
 
 #pragma thumb on
 
-void func_020a77a8(UnkStruct_020a7828 *trial) {
-    Unk020a7828C *command = trial->mUnk_014;
-    while (command->mUnk_00 != 6) {
-        if (command->mUnk_00 == 1) {
+void StartTrial(Trial *trial) {
+    TrialCommand *command = trial->mCommands;
+    while (command->mKind != 6) {
+        if (command->mKind == 1) {
             break;
         }
         command++;
     }
-    if (command->mUnk_02 == 1) {
+    if (command->mVariant == 1) {
         if (data_020f18c8->mUnk_08.func_0201e7cc(6) == 0) {
             data_020f18c8->mUnk_08.func_0201e6f0();
             data_020f18c8->mUnk_08.func_0201e584(6);
         }
         SkipTrialMapSetup(trial);
-    } else if (command->mUnk_02 == 2) {
+    } else if (command->mVariant == 2) {
         if (data_020f18c8->mUnk_08.func_0201e7cc(10) == 0) {
             data_020f18c8->mUnk_08.func_0201e6f0();
             data_020f18c8->mUnk_08.func_0201e584(10);
         }
-        func_020a7828(trial);
+        SetupTrialMap(trial);
     }
 }
 
-void func_020a7714(UnkStruct_020a7828 *trial) {
-    if (trial->mUnk_318 != NULL) {
-        func_020476d4(data_020f44bc, (Unk02003260C *) trial->mUnk_318);
-        trial->mUnk_318 = NULL;
+void ResetTrial(Trial *trial) {
+    if (trial->mMap != NULL) {
+        func_020476d4(data_020f44bc, (Unk02003260C *) trial->mMap);
+        trial->mMap = NULL;
     }
-    trial->mUnk_018 = trial->mUnk_014;
-    trial->mUnk_2eb = FALSE;
+    trial->mNextCommand = trial->mCommands;
+    trial->mUseTimer = FALSE;
     trial->mUnk_2ec = FALSE;
-    trial->mUnk_2ed = FALSE;
+    trial->mUseHp = FALSE;
     trial->mUnk_2ee = FALSE;
-    trial->mUnk_2ef = FALSE;
-    trial->mUnk_2f0 = FALSE;
-    trial->mUnk_2f1 = FALSE;
-    trial->mUnk_2f4 = FALSE;
-    trial->mUnk_324 = 0;
-    trial->mUnk_328 = 0;
-    trial->mUnk_330 = 0;
-    trial->mUnk_332 = FALSE;
-    trial->mUnk_336 = 0;
+    trial->mSucceeded = FALSE;
+    trial->mFailed = FALSE;
+    trial->mEndRequested = FALSE;
+    trial->mStartPending = FALSE;
+    trial->mStartEffectArg = 0;
+    trial->mStartTimer = 0;
+    trial->mHoldTimer = 0;
+    trial->mHeld = FALSE;
+    trial->mCommandTimer = 0;
 }
 
-s32 PickGroupEntries(UnkStruct_020a7828 *trial, Unk020f4fbcC *group, Unk020a7828D *picks, s32 count) {
+s32 PickGroupEntries(Trial *trial, TrialGroup *group, TrialSpawnPick *picks, s32 count) {
     u8 taken[32];
     s32 i;
     s32 j;
     s32 roll;
     s32 pickIndex;
     s32 weightLeft;
-    if (count >= group->mUnk_06) {
+    if (count >= group->mEntryCount) {
 // when every entry is asked for, take them all and draw the rest
-        for (i = 0; i < group->mUnk_06; i++) {
-            picks[i].mUnk_00 = group->mUnk_00[i].mUnk_02;
-            picks[i].mUnk_04 = group->mUnk_00[i].mUnk_0a;
-            picks[i].mUnk_08 = group->mUnk_00[i].mUnk_08;
+        for (i = 0; i < group->mEntryCount; i++) {
+            picks[i].mSpecies = group->mEntries[i].mSpecies;
+            picks[i].mUnk_04 = group->mEntries[i].mUnk_0a;
+            picks[i].mUnk_08 = group->mEntries[i].mUnk_08;
         }
-        PickGroupEntries(trial, group, picks + group->mUnk_06, count - group->mUnk_06);
+        PickGroupEntries(trial, group, picks + group->mEntryCount, count - group->mEntryCount);
     } else {
         for (i = 0; i < 32; i++) {
             taken[i] = 0;
         }
-        weightLeft = group->mUnk_04;
+        weightLeft = group->mTotalWeight;
         for (pickIndex = 0; pickIndex < count; pickIndex++) {
-            Unk020f4fbcD *entries;
-            roll = func_020b2bd4(&trial->mUnk_004, weightLeft);
-            entries = group->mUnk_00;
+            TrialGroupEntry *entries;
+            roll = func_020b2bd4(&trial->mRandom, weightLeft);
+            entries = group->mEntries;
             for (j = 0; roll > 0; j++) {
                 if (taken[j] == 0) {
-                    roll -= entries[j].mUnk_06;
+                    roll -= entries[j].mWeight;
                     if (roll <= 0) {
                         break;
                     }
                 }
             }
-            picks[pickIndex].mUnk_00 = entries[j].mUnk_02;
+            picks[pickIndex].mSpecies = entries[j].mSpecies;
             picks[pickIndex].mUnk_04 = entries[j].mUnk_0a;
             picks[pickIndex].mUnk_08 = entries[j].mUnk_08;
             taken[j] = 1;
-            weightLeft -= entries[j].mUnk_06;
+            weightLeft -= entries[j].mWeight;
         }
     }
     return count;
 }
 
-s32 PickUnusedGroupEntries(UnkStruct_020a7828 *trial, Unk020f4fbcC *group, Unk020a7828D *picks, s32 count) {
+s32 PickUnusedGroupEntries(Trial *trial, TrialGroup *group, TrialSpawnPick *picks, s32 count) {
     s32 unused[16];
-    Unk020f4fbcD *entries;
+    TrialGroupEntry *entries;
     s32 countOrRoll;
     s32 i;
     s32 j;
     s32 weightSum;
     s32 entryCount;
     s32 flagIndex;
-    if (trial->mUnk_418 != group) {
-        trial->mUnk_418 = group;
+    if (trial->mLastPickGroup != group) {
+        trial->mLastPickGroup = group;
         for (flagIndex = 0; flagIndex < 16; flagIndex++) {
-            trial->mUnk_41c[flagIndex] = 0;
+            trial->mUsedEntries[flagIndex] = 0;
         }
     }
-    entries = group->mUnk_00;
+    entries = group->mEntries;
     countOrRoll = 0;
     weightSum = 0;
     i = 0;
-    entryCount = group->mUnk_06;
+    entryCount = group->mEntryCount;
     for (; i < entryCount; i++) {
-        if (trial->mUnk_41c[i] == 0) {
+        if (trial->mUsedEntries[i] == 0) {
             unused[countOrRoll] = i;
-            weightSum += entries[i].mUnk_06;
+            weightSum += entries[i].mWeight;
             countOrRoll++;
         }
     }
@@ -146,10 +146,10 @@ s32 PickUnusedGroupEntries(UnkStruct_020a7828 *trial, Unk020f4fbcC *group, Unk02
     }
     if (count >= entryCount) {
         count = 0;
-        for (j = 0; j < group->mUnk_06; j++) {
-            if (trial->mUnk_41c[unused[j]] == 0) {
-                trial->mUnk_41c[unused[j]] = 1;
-                picks[count].mUnk_00 = entries[j].mUnk_02;
+        for (j = 0; j < group->mEntryCount; j++) {
+            if (trial->mUsedEntries[unused[j]] == 0) {
+                trial->mUsedEntries[unused[j]] = 1;
+                picks[count].mSpecies = entries[j].mSpecies;
                 picks[count].mUnk_04 = entries[j].mUnk_0a;
                 picks[count].mUnk_08 = entries[j].mUnk_08;
                 count++;
@@ -158,10 +158,10 @@ s32 PickUnusedGroupEntries(UnkStruct_020a7828 *trial, Unk020f4fbcC *group, Unk02
 
     } else {
         for (i = 0; i < count; i++) {
-            Unk020f4fbcD *entry;
-            countOrRoll = func_020b2bd4(&trial->mUnk_004, weightSum);
+            TrialGroupEntry *entry;
+            countOrRoll = func_020b2bd4(&trial->mRandom, weightSum);
             for (j = 0; countOrRoll > 0; j++) {
-                countOrRoll -= entries[unused[j]].mUnk_06;
+                countOrRoll -= entries[unused[j]].mWeight;
                 if (countOrRoll <= 0) {
                     break;
                 }
@@ -169,17 +169,17 @@ s32 PickUnusedGroupEntries(UnkStruct_020a7828 *trial, Unk020f4fbcC *group, Unk02
 
             entryCount = unused[j];
             entry = &entries[entryCount];
-            picks[i].mUnk_00 = entry->mUnk_02;
+            picks[i].mSpecies = entry->mSpecies;
             picks[i].mUnk_04 = entry->mUnk_0a;
             picks[i].mUnk_08 = entry->mUnk_08;
-            weightSum -= entry->mUnk_06;
-            trial->mUnk_41c[entryCount] = 1;
+            weightSum -= entry->mWeight;
+            trial->mUsedEntries[entryCount] = 1;
         }
     }
     return count;
 }
 
-s32 PickTrialSpawns(UnkStruct_020a7828 *trial, u16 variant, s32 spawnId, Unk020a7828D *picks, s32 count) {
+s32 PickTrialSpawns(Trial *trial, u16 variant, s32 spawnId, TrialSpawnPick *picks, s32 count) {
     s32 i;
     if (count > 32) {
         count = 32;
@@ -187,112 +187,113 @@ s32 PickTrialSpawns(UnkStruct_020a7828 *trial, u16 variant, s32 spawnId, Unk020a
 // 236 is the partner's species, other ids below 1000 are one species, from 1000 on a weighted group
     if (spawnId == 236) {
         for (i = 0; i < count; i++) {
-            picks[i].mUnk_00 = func_020194f4(data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[trial->mUnk_000]);
+            picks[i].mSpecies = func_020194f4(data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[trial->mPlayerIndex]);
             picks[i].mUnk_04 = 0;
             picks[i].mUnk_08 = 0;
         }
     } else if (spawnId < 1000) {
         for (i = 0; i < count; i++) {
-            picks[i].mUnk_00 = spawnId;
+            picks[i].mSpecies = spawnId;
             picks[i].mUnk_04 = 0;
             picks[i].mUnk_08 = 0;
         }
     } else if (variant == 35) {
-        PickUnusedGroupEntries(trial, data_020f4fbc->mUnk_14 + (spawnId - 1000), picks, count);
+        PickUnusedGroupEntries(trial, gTrialData->mUnk_14 + (spawnId - 1000), picks, count);
     } else {
-        PickGroupEntries(trial, data_020f4fbc->mUnk_14 + (spawnId - 1000), picks, count);
+        PickGroupEntries(trial, gTrialData->mUnk_14 + (spawnId - 1000), picks, count);
     }
     return count;
 }
 
-void UpdateTrialSpawns(UnkStruct_020a7828 *trial) {
-    Unk020a7828D pick;
-    Unk020a7828B params;
+void UpdateTrialSpawns(Trial *trial) {
+    TrialSpawnPick pick;
+    TrialMapParams params;
     s32 number;
     s32 n;
-    if (trial->mUnk_33c == NULL) {
+    if (trial->mSpawnGroup == NULL) {
         return;
     }
-    if (trial->mUnk_318->func_v77() == 0) {
+    if (trial->mMap->func_v77() == 0) {
         return;
     }
-    number = trial->mUnk_318->func_v41();
+    number = trial->mMap->func_v41();
     if (number == 0) {
-        trial->mUnk_340 = 0;
+        trial->mSpawnTimer = 0;
     }
-    if (number < trial->mUnk_338) {
-        if (trial->mUnk_340 != 0) {
-            trial->mUnk_340--;
+    if (number < trial->mSpawnLimit) {
+        if (trial->mSpawnTimer != 0) {
+            trial->mSpawnTimer--;
         } else {
-            Unk020f4fbcC *extraGroup;
-            trial->mUnk_340 = trial->mUnk_342;
-            extraGroup = trial->mUnk_360;
-            if (extraGroup != NULL && trial->mUnk_366 != 0 && (trial->mUnk_368 + 1) % trial->mUnk_364 == 0) {
+            TrialGroup *extraGroup;
+            trial->mSpawnTimer = trial->mSpawnInterval;
+            extraGroup = trial->mExtraGroup;
+            if (extraGroup != NULL && trial->mExtraRemaining != 0 &&
+                (trial->mSpawnCount + 1) % trial->mExtraInterval == 0) {
                 number = PickGroupEntries(trial, extraGroup, &pick, 1);
                 if (number > 0) {
-                    trial->mUnk_366--;
+                    trial->mExtraRemaining--;
                 }
             } else {
-                number = PickGroupEntries(trial, trial->mUnk_33c, &pick, 1);
+                number = PickGroupEntries(trial, trial->mSpawnGroup, &pick, 1);
             }
             if (number > 0) {
-                params.mUnk_02e = 0;
-                params.mUnk_030 = 0;
+                params.mSpawnCount = 0;
+                params.mSecondSpawnCount = 0;
                 params.mUnk_020[8] = 0;
                 params.mUnk_020[7] = 0;
                 params.mUnk_020[9] = 0;
                 params.mUnk_020[10] = 0;
-                params.mUnk_034[params.mUnk_02e].mUnk_00 = pick.mUnk_00;
-                params.mUnk_034[params.mUnk_02e].mUnk_18 = pick.mUnk_04;
-                params.mUnk_034[params.mUnk_02e].mUnk_1a = pick.mUnk_08 * 60;
-                params.mUnk_034[params.mUnk_02e].mUnk_04 = 0;
-                params.mUnk_034[params.mUnk_02e].mUnk_08 = func_020b2bb8(&trial->mUnk_004, 96) << 9;
-                params.mUnk_034[params.mUnk_02e].mUnk_0c = 0;
-                params.mUnk_034[params.mUnk_02e].mUnk_10 = func_020b2bb8(&trial->mUnk_004, 64) << 9;
-                params.mUnk_034[params.mUnk_02e].mUnk_14 = 0x3244;
-                params.mUnk_02e++;
-                trial->mUnk_318->func_v43(&params);
-                trial->mUnk_368 += params.mUnk_02e;
+                params.mSpawns[params.mSpawnCount].mSpecies = pick.mSpecies;
+                params.mSpawns[params.mSpawnCount].mUnk_18 = pick.mUnk_04;
+                params.mSpawns[params.mSpawnCount].mUnk_1a = pick.mUnk_08 * 60;
+                params.mSpawns[params.mSpawnCount].mUnk_04 = 0;
+                params.mSpawns[params.mSpawnCount].mPosX = func_020b2bb8(&trial->mRandom, 96) << 9;
+                params.mSpawns[params.mSpawnCount].mPosY = 0;
+                params.mSpawns[params.mSpawnCount].mPosZ = func_020b2bb8(&trial->mRandom, 64) << 9;
+                params.mSpawns[params.mSpawnCount].mUnk_14 = 0x3244;
+                params.mSpawnCount++;
+                trial->mMap->func_v43(&params);
+                trial->mSpawnCount += params.mSpawnCount;
             }
         }
     }
     if (trial->mUnk_344 != 0) {
         if (trial->mUnk_370 >= trial->mUnk_344) {
             trial->mUnk_370 -= trial->mUnk_344;
-            trial->mUnk_342 -= trial->mUnk_346;
-            if (trial->mUnk_342 < trial->mUnk_348) {
-                trial->mUnk_342 = trial->mUnk_348;
+            trial->mSpawnInterval -= trial->mIntervalCut;
+            if (trial->mSpawnInterval < trial->mMinSpawnInterval) {
+                trial->mSpawnInterval = trial->mMinSpawnInterval;
             }
         }
     }
 }
 
-void func_020a71a4(UnkStruct_020a7828 *trial, u16 kind, u16 variant, s32 arg1, s32 arg2, s32 arg3) {
-    Unk020a7828H condition;
+void AddTrialCondition(Trial *trial, u16 kind, u16 variant, s32 arg1, s32 arg2, s32 arg3) {
+    TrialCondition condition;
     s32 i;
-    condition.mUnk_04 = 0;
-    condition.mUnk_08.mUnk_00 = kind;
-    condition.mUnk_08.mUnk_02 = variant;
-    condition.mUnk_08.mUnk_04 = arg1;
-    condition.mUnk_08.mUnk_08 = arg2;
-    condition.mUnk_08.mUnk_0c = arg3;
-    u16 j = condition.mUnk_08.mUnk_00;
-    u16 k = condition.mUnk_08.mUnk_02;
+    condition.mAction = 0;
+    condition.mCommand.mKind = kind;
+    condition.mCommand.mVariant = variant;
+    condition.mCommand.mArg1 = arg1;
+    condition.mCommand.mArg2 = arg2;
+    condition.mCommand.mArg3 = arg3;
+    u16 j = condition.mCommand.mKind;
+    u16 k = condition.mCommand.mVariant;
     for (i = 0; i < 16; i++) {
-        if (trial->mUnk_42c[i].mUnk_00 == 1 && j == trial->mUnk_42c[i].mUnk_08.mUnk_00 &&
-            k == trial->mUnk_42c[i].mUnk_08.mUnk_02 &&
-            condition.mUnk_08.mUnk_04 == trial->mUnk_42c[i].mUnk_08.mUnk_04 &&
-            condition.mUnk_08.mUnk_08 == trial->mUnk_42c[i].mUnk_08.mUnk_08 &&
-            condition.mUnk_08.mUnk_0c == trial->mUnk_42c[i].mUnk_08.mUnk_0c) {
+        if (trial->mConditions[i].mUsed == 1 && j == trial->mConditions[i].mCommand.mKind &&
+            k == trial->mConditions[i].mCommand.mVariant &&
+            condition.mCommand.mArg1 == trial->mConditions[i].mCommand.mArg1 &&
+            condition.mCommand.mArg2 == trial->mConditions[i].mCommand.mArg2 &&
+            condition.mCommand.mArg3 == trial->mConditions[i].mCommand.mArg3) {
             return;
         }
     }
     for (i = 0; i < 16; i++) {
-        if (trial->mUnk_42c[i].mUnk_00 == 0) {
-            trial->mUnk_42c[i].mUnk_00 = TRUE;
-            trial->mUnk_42c[i].mUnk_01 = FALSE;
-            trial->mUnk_42c[i].mUnk_04 = condition.mUnk_04;
-            *(Unk020a7828J *) &trial->mUnk_42c[i].mUnk_08 = *(Unk020a7828J *) &condition.mUnk_08;
+        if (trial->mConditions[i].mUsed == 0) {
+            trial->mConditions[i].mUsed = TRUE;
+            trial->mConditions[i].mMet = FALSE;
+            trial->mConditions[i].mAction = condition.mAction;
+            *(TrialCommandView *) &trial->mConditions[i].mCommand = *(TrialCommandView *) &condition.mCommand;
             return;
         }
     }
@@ -304,9 +305,9 @@ static inline Unk020f398cB *func_020a6d18_inline(Unk020a6d18E i) {
     return &data_020f398c->mUnk_00[i];
 }
 
-BOOL UpdateTrialConditions(UnkStruct_020a7828 *trial) {
+BOOL UpdateTrialConditions(Trial *trial) {
     s32 newlyMet = FALSE;
-    Unk020a7828H *condition = trial->mUnk_42c;
+    TrialCondition *condition = trial->mConditions;
     s32 i;
     for (i = 0; i < 16; condition++, i++) {
         s32 negated;
@@ -319,168 +320,167 @@ BOOL UpdateTrialConditions(UnkStruct_020a7828 *trial) {
         s32 activeCount;
         s32 met;
         UnkStruct_020346f0 *character;
-        if (condition->mUnk_00 == 0 || condition->mUnk_01 != 0) {
+        if (condition->mUsed == 0 || condition->mMet != 0) {
             continue;
         }
 // kind 8 conditions are met when the test fails; the time and HP tests then compare with <=
-        negated = condition->mUnk_08.mUnk_00 == 8 ? 1 : 0;
-        switch (condition->mUnk_08.mUnk_02 - 39) {
+        negated = condition->mCommand.mKind == 8 ? 1 : 0;
+        switch (condition->mCommand.mVariant - 39) {
             case 0:
-                for (species = func_020a6d18_inline((Unk020a6d18E) condition->mUnk_08.mUnk_04)->mUnk_00->mUnk_22,
+                for (species = func_020a6d18_inline((Unk020a6d18E) condition->mCommand.mArg1)->mUnk_00->mUnk_22,
                     indexOrSpecies = 0;
                      indexOrSpecies < 32; indexOrSpecies++) {
-                    if (species == trial->mUnk_5b0[indexOrSpecies].mUnk_04 &&
-                        (negated ^ trial->mUnk_5b0[indexOrSpecies].mUnk_08) != 0) {
+                    if (species == trial->mRemovedRecords[indexOrSpecies].mSpeciesNo &&
+                        (negated ^ trial->mRemovedRecords[indexOrSpecies].mUnk_08) != 0) {
                         newlyMet = TRUE;
-                        condition->mUnk_01 = TRUE;
-                        condition->mUnk_04 = condition->mUnk_08.mUnk_08;
+                        condition->mMet = TRUE;
+                        condition->mAction = condition->mCommand.mArg2;
                         break;
                     }
                 }
                 break;
             case 1:
-                otherSpecies =
-                    data_020f398c->mUnk_00[func_020a8bb4(trial, condition->mUnk_08.mUnk_04)].mUnk_00->mUnk_22;
-                character = (UnkStruct_020346f0 *) *trial->mUnk_318->func_v10();
+                otherSpecies = data_020f398c->mUnk_00[func_020a8bb4(trial, condition->mCommand.mArg1)].mUnk_00->mUnk_22;
+                character = (UnkStruct_020346f0 *) *trial->mMap->func_v10();
                 for (; character != NULL; character = character->mUnk_490) {
                     if (character->mKind != 3 && otherSpecies == character->vfunc_7()) {
                         met = (character->mUnk_418 & 0x10) == 0 && character->mUnk_636 != 0 ? 1 : 0;
                         if ((negated ^ met) != 0) {
                             newlyMet = TRUE;
-                            condition->mUnk_01 = TRUE;
-                            condition->mUnk_04 = condition->mUnk_08.mUnk_08;
+                            condition->mMet = TRUE;
+                            condition->mAction = condition->mCommand.mArg2;
                             break;
                         }
                     }
                 }
                 break;
             case 2:
-                met = trial->mUnk_36c >= condition->mUnk_08.mUnk_04 ? 1 : 0;
+                met = trial->mUnk_36c >= condition->mCommand.mArg1 ? 1 : 0;
                 if ((negated ^ met) != 0) {
                     newlyMet = TRUE;
-                    condition->mUnk_01 = TRUE;
-                    condition->mUnk_04 = condition->mUnk_08.mUnk_08;
+                    condition->mMet = TRUE;
+                    condition->mAction = condition->mCommand.mArg2;
                 }
                 break;
             case 3:
                 count = 0;
-                character = (UnkStruct_020346f0 *) *trial->mUnk_318->func_v10();
+                character = (UnkStruct_020346f0 *) *trial->mMap->func_v10();
                 for (; character != NULL; character = character->mUnk_490) {
                     if (character->mKind != 3 && character->mUnk_636 != 0) {
                         count++;
                     }
                 }
-                met = count >= condition->mUnk_08.mUnk_04 ? 1 : 0;
+                met = count >= condition->mCommand.mArg1 ? 1 : 0;
                 if ((negated ^ met) != 0) {
                     newlyMet = TRUE;
-                    condition->mUnk_01 = TRUE;
-                    condition->mUnk_04 = condition->mUnk_08.mUnk_08;
+                    condition->mMet = TRUE;
+                    condition->mAction = condition->mCommand.mArg2;
                 }
                 break;
             case 4:
                 removedCount = 0;
-                removedSpecies = func_020a6d18_inline((Unk020a6d18E) condition->mUnk_08.mUnk_04)->mUnk_00->mUnk_22;
+                removedSpecies = func_020a6d18_inline((Unk020a6d18E) condition->mCommand.mArg1)->mUnk_00->mUnk_22;
                 for (indexOrSpecies = 0; indexOrSpecies < 32; indexOrSpecies++) {
-                    if (removedSpecies == trial->mUnk_5b0[indexOrSpecies].mUnk_04 &&
-                        trial->mUnk_5b0[indexOrSpecies].mUnk_08 != 0) {
+                    if (removedSpecies == trial->mRemovedRecords[indexOrSpecies].mSpeciesNo &&
+                        trial->mRemovedRecords[indexOrSpecies].mUnk_08 != 0) {
                         removedCount++;
                     }
                 }
-                met = removedCount >= condition->mUnk_08.mUnk_08 ? 1 : 0;
+                met = removedCount >= condition->mCommand.mArg2 ? 1 : 0;
                 if ((negated ^ met) != 0) {
                     newlyMet = TRUE;
-                    condition->mUnk_01 = TRUE;
-                    condition->mUnk_04 = condition->mUnk_08.mUnk_0c;
+                    condition->mMet = TRUE;
+                    condition->mAction = condition->mCommand.mArg3;
                 }
                 break;
             case 8:
                 count = 0;
-                character = (UnkStruct_020346f0 *) *trial->mUnk_318->func_v10();
+                character = (UnkStruct_020346f0 *) *trial->mMap->func_v10();
                 for (; character != NULL; character = character->mUnk_490) {
                     if (character->mKind != 3 && (character->mUnk_418 & 0x10) != 0) {
                         count++;
                     }
                 }
-                met = count >= condition->mUnk_08.mUnk_04 ? 1 : 0;
+                met = count >= condition->mCommand.mArg1 ? 1 : 0;
                 if ((negated ^ met) != 0) {
                     newlyMet = TRUE;
-                    condition->mUnk_01 = TRUE;
-                    condition->mUnk_04 = condition->mUnk_08.mUnk_08;
+                    condition->mMet = TRUE;
+                    condition->mAction = condition->mCommand.mArg2;
                 }
                 break;
             case 9:
                 activeCount = 0;
-                species = data_020f398c->mUnk_00[func_020a8bb4(trial, condition->mUnk_08.mUnk_04)].mUnk_00->mUnk_22;
-                character = (UnkStruct_020346f0 *) *trial->mUnk_318->func_v10();
+                species = data_020f398c->mUnk_00[func_020a8bb4(trial, condition->mCommand.mArg1)].mUnk_00->mUnk_22;
+                character = (UnkStruct_020346f0 *) *trial->mMap->func_v10();
                 for (; character != NULL; character = character->mUnk_490) {
                     if (character->mKind != 3 && (character->mUnk_418 & 0x10) != 0 && species == character->vfunc_7()) {
                         activeCount++;
                     }
                 }
-                met = activeCount >= condition->mUnk_08.mUnk_08 ? 1 : 0;
+                met = activeCount >= condition->mCommand.mArg2 ? 1 : 0;
                 if ((negated ^ met) != 0) {
                     newlyMet = TRUE;
-                    condition->mUnk_01 = TRUE;
-                    condition->mUnk_04 = condition->mUnk_08.mUnk_0c;
+                    condition->mMet = TRUE;
+                    condition->mAction = condition->mCommand.mArg3;
                 }
                 break;
             case 11:
                 count = 0;
-                for (character = trial->mUnk_318->mUnk_19a0; character != NULL; character = character->mUnk_488) {
+                for (character = trial->mMap->mUnk_19a0; character != NULL; character = character->mUnk_488) {
                     count++;
                 }
-                met = count >= condition->mUnk_08.mUnk_04 ? 1 : 0;
+                met = count >= condition->mCommand.mArg1 ? 1 : 0;
                 if ((negated ^ met) != 0) {
                     newlyMet = TRUE;
-                    condition->mUnk_01 = TRUE;
-                    condition->mUnk_04 = condition->mUnk_08.mUnk_08;
+                    condition->mMet = TRUE;
+                    condition->mAction = condition->mCommand.mArg2;
                 }
                 break;
             case 12:
                 count = 0;
-                for (character = trial->mUnk_318->mUnk_19a0; character != NULL; character = character->mUnk_488) {
+                for (character = trial->mMap->mUnk_19a0; character != NULL; character = character->mUnk_488) {
                     indexOrSpecies = character->vfunc_4();
-                    if (indexOrSpecies == func_020a8bb4(trial, condition->mUnk_08.mUnk_04)) {
+                    if (indexOrSpecies == func_020a8bb4(trial, condition->mCommand.mArg1)) {
                         count++;
                     }
                 }
-                met = count >= condition->mUnk_08.mUnk_08 ? 1 : 0;
+                met = count >= condition->mCommand.mArg2 ? 1 : 0;
                 if ((negated ^ met) != 0) {
                     newlyMet = TRUE;
-                    condition->mUnk_01 = TRUE;
-                    condition->mUnk_04 = condition->mUnk_08.mUnk_08;
+                    condition->mMet = TRUE;
+                    condition->mAction = condition->mCommand.mArg2;
                 }
                 break;
             case 13:
-                if (trial->mUnk_318->func_v40() == 0) {
+                if (trial->mMap->func_v40() == 0) {
                     if (negated == 0) {
-                        if (func_020a696c(trial) >= condition->mUnk_08.mUnk_04 * 60) {
+                        if (GetTrialTime(trial) >= condition->mCommand.mArg1 * 60) {
                             newlyMet = TRUE;
-                            condition->mUnk_01 = TRUE;
-                            condition->mUnk_04 = condition->mUnk_08.mUnk_08;
+                            condition->mMet = TRUE;
+                            condition->mAction = condition->mCommand.mArg2;
                         }
                     } else {
-                        if (func_020a696c(trial) <= condition->mUnk_08.mUnk_04 * 60) {
+                        if (GetTrialTime(trial) <= condition->mCommand.mArg1 * 60) {
                             newlyMet = TRUE;
-                            condition->mUnk_01 = TRUE;
-                            condition->mUnk_04 = condition->mUnk_08.mUnk_08;
+                            condition->mMet = TRUE;
+                            condition->mAction = condition->mCommand.mArg2;
                         }
                     }
                 }
                 break;
             case 14:
-                count = trial->mUnk_34a + data_020f4724->mUnk_204;
+                count = trial->mPendingHp + data_020f4724->mUnk_204;
                 if (negated == 0) {
-                    if (count >= condition->mUnk_08.mUnk_04) {
+                    if (count >= condition->mCommand.mArg1) {
                         newlyMet = TRUE;
-                        condition->mUnk_01 = TRUE;
-                        condition->mUnk_04 = condition->mUnk_08.mUnk_08;
+                        condition->mMet = TRUE;
+                        condition->mAction = condition->mCommand.mArg2;
                     }
                 } else {
-                    if (count <= condition->mUnk_08.mUnk_04) {
+                    if (count <= condition->mCommand.mArg1) {
                         newlyMet = TRUE;
-                        condition->mUnk_01 = TRUE;
-                        condition->mUnk_04 = condition->mUnk_08.mUnk_08;
+                        condition->mMet = TRUE;
+                        condition->mAction = condition->mCommand.mArg2;
                     }
                 }
                 break;
@@ -488,24 +488,24 @@ BOOL UpdateTrialConditions(UnkStruct_020a7828 *trial) {
                 met = func_02001850(data_020f1878);
                 if ((negated ^ met) != 0) {
                     newlyMet = TRUE;
-                    condition->mUnk_01 = TRUE;
-                    condition->mUnk_04 = condition->mUnk_08.mUnk_04;
+                    condition->mMet = TRUE;
+                    condition->mAction = condition->mCommand.mArg1;
                 }
                 break;
             case 20:
                 met = IsMessageWindowBusy(6) == 0 ? 1 : 0;
                 if ((negated ^ met) != 0) {
                     newlyMet = TRUE;
-                    condition->mUnk_01 = TRUE;
-                    condition->mUnk_04 = condition->mUnk_08.mUnk_04;
+                    condition->mMet = TRUE;
+                    condition->mAction = condition->mCommand.mArg1;
                 }
                 break;
             case 10:
-                met = func_020a8c6c(trial, trial->mUnk_318);
+                met = func_020a8c6c(trial, trial->mMap);
                 if ((negated ^ met) != 0) {
                     newlyMet = TRUE;
-                    condition->mUnk_01 = TRUE;
-                    condition->mUnk_04 = condition->mUnk_08.mUnk_04;
+                    condition->mMet = TRUE;
+                    condition->mAction = condition->mCommand.mArg1;
                 }
                 break;
         }

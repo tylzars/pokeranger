@@ -311,7 +311,7 @@ void ModeTravel::func_v119() {
             s32 d = c - 0x10e;
             s32 v;
             if (d == 60) {
-                func_020a60ec(&mUnk_170, 0xe3, 1);
+                PlaySharedStream(&mUnk_170, 0xe3, 1);
             }
             if (d <= 120) {
                 v = 0;

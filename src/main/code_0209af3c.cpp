@@ -5,7 +5,7 @@
 
 #pragma thumb on
 
-s32 func_0209b00c(Unk0209b1a4 *a, s32 b, s32 c, s32 d, s32 e) {
+s32 func_0209b00c(ScriptMgr *a, s32 b, s32 c, s32 d, s32 e) {
     s32 f;
     a->mUnk_30[a->mUnk_430].mX = b;
     a->mUnk_30[a->mUnk_430].mZ = c;
@@ -32,7 +32,7 @@ static inline MapMgr *func_0209af74_inline2(void) {
     return data_020f44bc;
 }
 
-s32 func_0209af74(Unk0209b1a4 *a, Vec3 b, s32 c, s32 d, s32 e, s32 f) {
+s32 func_0209af74(ScriptMgr *a, Vec3 b, s32 c, s32 d, s32 e, s32 f) {
     Vec3 v;
     Vec3 w;
     Unk02003260C *t;
@@ -47,7 +47,7 @@ s32 func_0209af74(Unk0209b1a4 *a, Vec3 b, s32 c, s32 d, s32 e, s32 f) {
     return func_0209b00c(a, c + (b.x - v.x >> 9), d + (z - v.z >> 9), e, f);
 }
 
-void func_0209af58(Unk0209b1a4 *a) {
+void func_0209af58(ScriptMgr *a) {
     s32 i;
     for (i = 0; i < 128; i++) {
         a->mUnk_30[i].mUnk_06 = 0;
@@ -55,7 +55,7 @@ void func_0209af58(Unk0209b1a4 *a) {
     a->mUnk_430 = 0;
 }
 
-void func_0209af3c(Unk0209b1a4 *a) {
+void func_0209af3c(ScriptMgr *a) {
     a->mUnk_430 = a->mUnk_430 + 1;
     if (a->mUnk_430 >= 128) {
         a->mUnk_430 = 0;

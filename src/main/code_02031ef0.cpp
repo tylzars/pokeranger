@@ -190,7 +190,7 @@ void UnkStruct_020346f0::func_02032e50(Vec3 *b) {
             }
             mVelocityY = 0x200;
             mFallAccel = ComputeFallAccel(this, 0x800);
-            func_020a5d28(data_020f4fb8, 0x204f);
+            PlayWazaSound(gWazaSound, 0x204f);
             mStep = 1;
             break;
         case 1:
@@ -262,8 +262,8 @@ void UnkStruct_020346f0::func_02032d78(Vec3 *b) {
             break;
         case 1:
             if (mUnk_61c == 0) {
-                if (func_020a5c54(data_020f4fb8) != 0) {
-                    func_020a5d28(data_020f4fb8, 0x2049);
+                if (HasFreeWazaPlayer(gWazaSound) != 0) {
+                    PlayWazaSound(gWazaSound, 0x2049);
                 }
                 c = vfunc_80();
                 d = data_020f44bc->mUnk_6f2c;
@@ -797,7 +797,7 @@ void UnkStruct_020346f0::func_02031ef0(Vec3 *b) {
             }
             break;
         case 10:
-            func_020a5d28(data_020f4fb8, 0x205a);
+            PlayWazaSound(gWazaSound, 0x205a);
             if (mKind != 0) {
                 if (func_02040868(this, &e, &c, &d) == 0) {
                     q = (Vec3 *) &mTargetX;

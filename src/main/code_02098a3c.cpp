@@ -877,7 +877,7 @@ void MessageWindow::func_02099404() {
                 break;
             case 0xff0d:
                 mUnk_88 = mUnk_88 + 1;
-                func_020a60ec((u8 *) this + 0x108, *mUnk_88, 0);
+                PlaySharedStream((u8 *) this + 0x108, *mUnk_88, 0);
                 break;
             case 11:
             case 0xff08:

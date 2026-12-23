@@ -5,8 +5,8 @@
 #pragma thumb on
 
 s32 PlayEffectSound(void *queue, s32 soundId) {
-    if (func_020a5c54(data_020f4fb8) != 0) {
-        return func_020a5d28(data_020f4fb8, soundId);
+    if (HasFreeWazaPlayer(gWazaSound) != 0) {
+        return PlayWazaSound(gWazaSound, soundId);
     }
     return 0;
 }

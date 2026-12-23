@@ -2,12 +2,12 @@
 
 #pragma thumb on
 
-void SkipTrialMapSetup(UnkStruct_020a7828 *trial) {
-    Unk020a7828C *command;
-    trial->mUnk_2ea = FALSE;
-    command = trial->mUnk_014;
-    while (command->mUnk_00 != 3) {
+void SkipTrialMapSetup(Trial *trial) {
+    TrialCommand *command;
+    trial->mHasMap = FALSE;
+    command = trial->mCommands;
+    while (command->mKind != 3) {
         command++;
     }
-    trial->mUnk_018 = command;
+    trial->mNextCommand = command;
 }

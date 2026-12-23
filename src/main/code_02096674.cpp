@@ -83,7 +83,7 @@ void func_02096890(UnkStruct_02096674 *a) {
             if (r1 != 0) {
                 func_02096d18(data_020f4744);
                 ((UnkStruct_020b7ac8 *) &a->mUnk_2430)->func_v2(34);
-                func_020a5ce0(data_020f4fb8, 0);
+                StopWazaSound(gWazaSound, 0);
                 a->mUnk_2424 = 0;
                 a->mUnk_2428 = 0;
                 a->mUnk_2408 = 2;

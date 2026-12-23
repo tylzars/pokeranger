@@ -536,7 +536,7 @@ struct Unk020fb90c {
     /* 41c */ s32 mUnk_41c;
     /* 420 */ u32 mUnk_420;
     /* 424 */ s32 mUnk_424;
-    /* 428 */ UnkStruct_020a7828 *mUnk_428;
+    /* 428 */ Trial *mUnk_428;
     /* 42c */ s32 mUnk_42c;
     /* 430 */ s32 mUnk_430;
     /* 434 */ Unk020fb90cF mUnk_434;
@@ -768,12 +768,12 @@ class Unk020519ccK;
 struct Unk02063384;
 struct Unk020f18b4;
 struct MenuMgr;
-struct Unk020f4fb4;
+struct StreamSound;
 struct Unk020f4fbc;
 struct UnkStruct_020f1878;
 class UnkStruct_020f18c8;
 
-Unk020f4fb4 *func_ov002_02105fa8();
+StreamSound *func_ov002_02105fa8();
 UnkStruct_020f18c8 *func_ov002_02105fb4();
 void func_ov002_02105ff8(Unk02003260A *a, s32 b);
 void func_ov002_02106038(Unk02003260C *a, u8 b);

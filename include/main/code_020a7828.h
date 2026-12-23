@@ -7,35 +7,35 @@
 #include "main/code_020b7ac8.h"
 
 struct Unk02003260A;
-struct Unk020f4fbcC;
+struct TrialGroup;
 class UnkStruct_020346f0;
 
-struct Unk020a7828B;
+struct TrialMapParams;
 
-struct Unk020a7828C {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
+struct TrialCommand {
+    /* 00 */ u16 mKind;
+    /* 02 */ u16 mVariant;
+    /* 04 */ s32 mArg1;
+    /* 08 */ s32 mArg2;
+    /* 0c */ s32 mArg3;
 };
 
-struct Unk020a7828J {
-    s32 mUnk_00[4];
+struct TrialCommandView {
+    s32 mWords[4];
 };
 
-struct Unk020a7828D {
-    /* 00 */ s32 mUnk_00;
+struct TrialSpawnPick {
+    /* 00 */ s32 mSpecies;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
 };
 
-struct Unk020a7828E {
-    /* 00 */ s32 mUnk_00;
+struct TrialSpawnEntry {
+    /* 00 */ s32 mSpecies;
     /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
+    /* 08 */ s32 mPosX;
+    /* 0c */ s32 mPosY;
+    /* 10 */ s32 mPosZ;
     /* 14 */ s32 mUnk_14;
     /* 18 */ u16 mUnk_18;
     /* 1a */ u16 mUnk_1a;
@@ -43,14 +43,14 @@ struct Unk020a7828E {
     /* 1d */ u8 pad_1d[0x3];
 };
 
-struct Unk020a7828F {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ u8 mUnk_04;
+struct TrialSecondSpawn {
+    /* 0 */ s32 mSpecies;
+    /* 4 */ u8 mIsPartner;
     /* 5 */ u8 pad_5;
     /* 6 */ s16 mUnk_06;
 };
 
-struct Unk020a7828B {
+struct TrialMapParams {
     /* 000 */ s32 mUnk_000;
     /* 004 */ s32 mUnk_004;
     /* 008 */ s32 mUnk_008;
@@ -59,13 +59,13 @@ struct Unk020a7828B {
     /* 014 */ u16 mUnk_014;
     /* 016 */ u8 pad_016[0x2];
     /* 018 */ s32 mUnk_018;
-    /* 01c */ s32 mUnk_01c;
+    /* 01c */ s32 mTime;
     /* 020 */ u8 mUnk_020[14];
-    /* 02e */ u16 mUnk_02e;
-    /* 030 */ u16 mUnk_030;
+    /* 02e */ u16 mSpawnCount;
+    /* 030 */ u16 mSecondSpawnCount;
     /* 032 */ u8 pad_032[0x2];
-    /* 034 */ Unk020a7828E mUnk_034[8];
-    /* 134 */ Unk020a7828F mUnk_134[32];
+    /* 034 */ TrialSpawnEntry mSpawns[8];
+    /* 134 */ TrialSecondSpawn mSecondSpawns[32];
 };
 
 class UnkStruct_0204774c {
@@ -113,7 +113,7 @@ public:
     virtual s32 func_v40();
     virtual s32 func_v41();
     virtual void func_v42();
-    virtual void func_v43(Unk020a7828B *a);
+    virtual void func_v43(TrialMapParams *a);
     virtual void func_v44();
     virtual void func_v45(s32 a);
     virtual void func_v46(s32 a);
@@ -164,13 +164,13 @@ public:
     /* 1a31 */ u8 mUnk_1a31;
 };
 
-struct Unk020a7828G {
-    /* 00 */ Unk02003260G mUnk_00;
-    /* 08 */ u8 mUnk_08;
-    /* 09 */ u8 mUnk_09;
+struct TrialCharacter {
+    /* 00 */ Unk02003260G mRef;
+    /* 08 */ u8 mLeaving;
+    /* 09 */ u8 mPinned;
     /* 0a */ u8 pad_0a[0x2];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
+    /* 0c */ s32 mPinX;
+    /* 10 */ s32 mPinZ;
 };
 
 struct Unk020fb90cD {
@@ -190,103 +190,103 @@ struct Unk020fb90cC {
     /* 0c */ Unk020fb90cD mUnk_0c;
 };
 
-struct Unk020a7828H {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
+struct TrialCondition {
+    /* 00 */ u8 mUsed;
+    /* 01 */ u8 mMet;
     /* 02 */ u8 pad_02[0x2];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ Unk020a7828C mUnk_08;
+    /* 04 */ s32 mAction;
+    /* 08 */ TrialCommand mCommand;
 };
 
-struct Unk020a7828I {
+struct TrialRemovedRecord {
     /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
+    /* 04 */ s32 mSpeciesNo;
     /* 08 */ u8 mUnk_08;
     /* 09 */ u8 pad_09[0x3];
 };
 
-struct UnkStruct_020a7828 {
-    UnkStruct_020a7828(Unk020fb90cC *a);
-    ~UnkStruct_020a7828();
+struct Trial {
+    Trial(Unk020fb90cC *a);
+    ~Trial();
 
-    /* 000 */ s32 mUnk_000;
-    /* 004 */ Unk020b2bfc mUnk_004;
-    /* 00c */ s32 mUnk_00c;
-    /* 010 */ s32 mUnk_010;
-    /* 014 */ Unk020a7828C *mUnk_014;
-    /* 018 */ Unk020a7828C *mUnk_018;
-    /* 01c */ DemoArrow mUnk_01c;
+    /* 000 */ s32 mPlayerIndex;
+    /* 004 */ Unk020b2bfc mRandom;
+    /* 00c */ s32 mTrialId;
+    /* 010 */ s32 mNextTrialId;
+    /* 014 */ TrialCommand *mCommands;
+    /* 018 */ TrialCommand *mNextCommand;
+    /* 01c */ DemoArrow mArrow;
     /* 2d8 */ s32 mUnk_2d8;
-    /* 2dc */ s32 mUnk_2dc;
+    /* 2dc */ s32 mSavedMapSeed;
     /* 2e0 */ s32 mUnk_2e0;
-    /* 2e4 */ u8 mUnk_2e4;
-    /* 2e5 */ u8 mUnk_2e5;
+    /* 2e4 */ u8 mKeepsStats;
+    /* 2e5 */ u8 mKeepsBestResults;
     /* 2e6 */ u8 mUnk_2e6;
-    /* 2e7 */ u8 mUnk_2e7;
-    /* 2e8 */ u8 mUnk_2e8;
-    /* 2e9 */ u8 mUnk_2e9;
-    /* 2ea */ u8 mUnk_2ea;
-    /* 2eb */ u8 mUnk_2eb;
+    /* 2e7 */ u8 mUseDemoPen;
+    /* 2e8 */ u8 mUsedDemoPen;
+    /* 2e9 */ u8 mUseEndEffect;
+    /* 2ea */ u8 mHasMap;
+    /* 2eb */ u8 mUseTimer;
     /* 2ec */ u8 mUnk_2ec;
-    /* 2ed */ u8 mUnk_2ed;
+    /* 2ed */ u8 mUseHp;
     /* 2ee */ u8 mUnk_2ee;
-    /* 2ef */ u8 mUnk_2ef;
-    /* 2f0 */ u8 mUnk_2f0;
-    /* 2f1 */ u8 mUnk_2f1;
-    /* 2f2 */ u8 mUnk_2f2;
-    /* 2f3 */ u8 mUnk_2f3;
-    /* 2f4 */ u8 mUnk_2f4;
+    /* 2ef */ u8 mSucceeded;
+    /* 2f0 */ u8 mFailed;
+    /* 2f1 */ u8 mEndRequested;
+    /* 2f2 */ u8 mMapActionRunning;
+    /* 2f3 */ u8 mStarted;
+    /* 2f4 */ u8 mStartPending;
     /* 2f5 */ u8 mUnk_2f5;
     /* 2f6 */ u8 mUnk_2f6;
-    /* 2f7 */ u8 mUnk_2f7;
-    /* 2f8 */ u8 mUnk_2f8;
+    /* 2f7 */ u8 mEnding;
+    /* 2f8 */ u8 mEndDone;
     /* 2f9 */ u8 pad_2f9[0x3];
-    /* 2fc */ s32 mUnk_2fc;
-    /* 300 */ s32 mUnk_300;
-    /* 304 */ s32 mUnk_304;
+    /* 2fc */ s32 mStartHp;
+    /* 300 */ s32 mStartTime;
+    /* 304 */ s32 mPlayFrames;
     /* 308 */ s32 mUnk_308;
-    /* 30c */ s16 mUnk_30c;
-    /* 30e */ s16 mUnk_30e;
-    /* 310 */ s32 mUnk_310;
-    /* 314 */ s32 mUnk_314;
-    /* 318 */ UnkStruct_0204774c *mUnk_318;
+    /* 30c */ s16 mEndTimer;
+    /* 30e */ s16 mEndEffectTimer;
+    /* 310 */ s32 mEndEffect;
+    /* 314 */ s32 mScore;
+    /* 318 */ UnkStruct_0204774c *mMap;
     /* 31c */ u8 pad_31c[0x8];
-    /* 324 */ u16 mUnk_324;
-    /* 326 */ u16 mUnk_326;
-    /* 328 */ u16 mUnk_328;
+    /* 324 */ u16 mStartEffectArg;
+    /* 326 */ u16 mStartEffectRunning;
+    /* 328 */ u16 mStartTimer;
     /* 32a */ u8 pad_32a[0x2];
-    /* 32c */ s32 mUnk_32c;
-    /* 330 */ u16 mUnk_330;
-    /* 332 */ u8 mUnk_332;
-    /* 333 */ u8 mUnk_333;
-    /* 334 */ u16 mUnk_334;
-    /* 336 */ u16 mUnk_336;
-    /* 338 */ u16 mUnk_338;
+    /* 32c */ s32 mStartEffect;
+    /* 330 */ u16 mHoldTimer;
+    /* 332 */ u8 mHeld;
+    /* 333 */ u8 mQuitState;
+    /* 334 */ u16 mQuitStateFrames;
+    /* 336 */ u16 mCommandTimer;
+    /* 338 */ u16 mSpawnLimit;
     /* 33a */ u8 pad_33a[0x2];
-    /* 33c */ Unk020f4fbcC *mUnk_33c;
-    /* 340 */ u16 mUnk_340;
-    /* 342 */ u16 mUnk_342;
+    /* 33c */ TrialGroup *mSpawnGroup;
+    /* 340 */ u16 mSpawnTimer;
+    /* 342 */ u16 mSpawnInterval;
     /* 344 */ u16 mUnk_344;
-    /* 346 */ u16 mUnk_346;
-    /* 348 */ u16 mUnk_348;
-    /* 34a */ s16 mUnk_34a;
-    /* 34c */ u8 mUnk_34c;
-    /* 34d */ u8 mUnk_34d;
+    /* 346 */ u16 mIntervalCut;
+    /* 348 */ u16 mMinSpawnInterval;
+    /* 34a */ s16 mPendingHp;
+    /* 34c */ u8 mHpTimer;
+    /* 34d */ u8 mHpEffectOn;
     /* 34e */ u8 pad_34e[0x2];
-    /* 350 */ UnkStruct_020b7ac8 mUnk_350;
-    /* 360 */ Unk020f4fbcC *mUnk_360;
-    /* 364 */ u16 mUnk_364;
-    /* 366 */ u16 mUnk_366;
-    /* 368 */ u32 mUnk_368;
+    /* 350 */ UnkStruct_020b7ac8 mSound;
+    /* 360 */ TrialGroup *mExtraGroup;
+    /* 364 */ u16 mExtraInterval;
+    /* 366 */ u16 mExtraRemaining;
+    /* 368 */ u32 mSpawnCount;
     /* 36c */ s32 mUnk_36c;
     /* 370 */ u32 mUnk_370;
-    /* 374 */ s32 mUnk_374;
-    /* 378 */ Unk020a7828G mUnk_378[8];
-    /* 418 */ Unk020f4fbcC *mUnk_418;
-    /* 41c */ u8 mUnk_41c[16];
-    /* 42c */ Unk020a7828H mUnk_42c[16];
-    /* 5ac */ s32 mUnk_5ac;
-    /* 5b0 */ Unk020a7828I mUnk_5b0[32];
+    /* 374 */ s32 mCharacterCount;
+    /* 378 */ TrialCharacter mCharacters[8];
+    /* 418 */ TrialGroup *mLastPickGroup;
+    /* 41c */ u8 mUsedEntries[16];
+    /* 42c */ TrialCondition mConditions[16];
+    /* 5ac */ s32 mRemovedIndex;
+    /* 5b0 */ TrialRemovedRecord mRemovedRecords[32];
 };
 
-void func_020a7828(UnkStruct_020a7828 *a);
+void SetupTrialMap(Trial *trial);

@@ -29,7 +29,7 @@ struct Unk02007048B;
 struct Unk020f18b4B;
 class Control;
 struct CachedDataFileRef;
-struct Unk0209b244B;
+struct ScriptThread;
 struct Unk0201c78c;
 
 class Unk02003260I {
@@ -666,7 +666,7 @@ struct Unk02003260A {
     /* 0x468 */ Control *mUnk_468;
     /* 0x46c */ s32 mUnk_46c;
     /* 0x470 */ s32 mUnk_470;
-    /* 0x474 */ Unk0209b244B *mUnk_474;
+    /* 0x474 */ ScriptThread *mUnk_474;
     /* 0x478 */ u16 mUnk_478;
     /* 0x47a */ u8 mUnk_47a[0x6];
     /* 0x480 */ Unk02003260G *mUnk_480;

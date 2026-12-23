@@ -56,7 +56,7 @@
 #pragma thumb on
 
 Unk020f4fb0 *data_020f4fb0;
-Unk020f4fb4 *data_020f4fb4;
+StreamSound *gStreamSound;
 
 static inline s32 func_020a56b8_inline(Unk020b2bfc *r, u32 n) {
     u32 a;
@@ -70,7 +70,7 @@ inline Control::~Control() {
     mUnk_04 = 0;
 }
 
-void func_020a5c0c(Unk020a5c54 *a, s32 b) {
+void func_020a5c0c(WazaSound *a, s32 b) {
     s32 i;
     if (b < 0) {
         b = 0;
@@ -78,10 +78,10 @@ void func_020a5c0c(Unk020a5c54 *a, s32 b) {
     if (b > 127) {
         b = 127;
     }
-    a->mUnk_14c = b;
+    a->mVolume = b;
     for (i = 0; i < 2; i++) {
-        NNS_SndArcSetCurrent((NNSSndArc *) a->mUnk_1c[i]);
-        NNS_SndPlayerSetVolume(&a->mUnk_134[i], b);
+        NNS_SndArcSetCurrent((NNSSndArc *) a->mSoundArcs[i]);
+        NNS_SndPlayerSetVolume(&a->mSeqPlayers[i], b);
     }
 }
 
@@ -95,7 +95,7 @@ void func_020a5b90(u32 a) {
             data_020f18c8->vfunc_84(a & 0xffff0fff, 0);
             break;
         case 0x2000:
-            func_020a5d28(data_020f4fb8, a & 0xffff0fff);
+            PlayWazaSound(gWazaSound, a & 0xffff0fff);
             break;
     }
 }

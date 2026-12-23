@@ -4,5 +4,5 @@
 #pragma thumb on
 
 void StopEffectSound(Unk0206fa4c *queue, s32 playingId, s32 unused) {
-    func_020a5ce0(data_020f4fb8, playingId);
+    StopWazaSound(gWazaSound, playingId);
 }

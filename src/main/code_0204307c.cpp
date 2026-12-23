@@ -297,7 +297,7 @@ void UnkStruct_020346f0::func_02044264(s32 b, s32 c) {
             } else {
                 mUnk_574[i].mUnk_04 = (s32) z;
             }
-            func_020a5d28(data_020f4fb8, 0x201b);
+            PlayWazaSound(gWazaSound, 0x201b);
             func_0203ff9c(&o, this, 0x129, &v, 0, 0, 0xffff);
         }
         mUnk_5f0--;
@@ -1143,7 +1143,7 @@ void UnkStruct_020346f0::func_02043198(u8 b) {
 void UnkStruct_020346f0::func_02043124() {
     s32 b;
     if ((mUnk_4a8 & 8) == 0) {
-        func_020a5d28(data_020f4fb8, 0x202f);
+        PlayWazaSound(gWazaSound, 0x202f);
     }
     SetAnimation(0);
     mUnk_4a8 |= 8;

@@ -261,7 +261,7 @@ void UnkStruct_020346f0::func_02033ff8(Vec3 *b) {
             if (mUnk_61c == 0) {
                 mUnk_61c = 10;
                 func_0207085c(data_020f4724);
-                func_020a5d28(data_020f4fb8, 0x2051);
+                PlayWazaSound(gWazaSound, 0x2051);
                 mUnk_714 = mUnk_714 + 0x168;
                 mUnk_710 = mUnk_710 - 1;
                 if (mUnk_710 <= 0) {
@@ -277,7 +277,7 @@ void UnkStruct_020346f0::func_02033ff8(Vec3 *b) {
             break;
         case 12:
             if (mUnk_61c == 0) {
-                func_020a5d28(data_020f4fb8, 0x204c);
+                PlayWazaSound(gWazaSound, 0x204c);
                 mStep = 13;
             }
             break;
@@ -427,7 +427,7 @@ void UnkStruct_020346f0::func_02033c78(Vec3 *b) {
                     p->func_02043418();
                 }
             }
-            func_020a5d28(data_020f4fb8, 0x2018);
+            PlayWazaSound(gWazaSound, 0x2018);
             if (data_020f44bc->mUnk_6f2c != 0) {
                 data_020f44bc->mUnk_6f2c->vfunc_63();
             }

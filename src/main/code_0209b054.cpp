@@ -9,7 +9,7 @@
 enum Unk0209b054C { Unk0209b054C_0 };
 #define MAP_POINT_ID_BASE 0x1000
 
-Vec3 GetMapPointPosition(Unk0209b1a4 *mgr, s32 pointId) {
+Vec3 GetMapPointPosition(ScriptMgr *mgr, s32 pointId) {
     Vec3 pos;
     Unk02003260C *map;
     MapMgr *mapMgr;

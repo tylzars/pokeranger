@@ -21,9 +21,9 @@ Unk020011fc::Unk020011fc() : mUnk_04(), mUnk_0c(), mUnk_cc() {
     }
     mUnk_00 = c;
     func_020b7e90(mUnk_00, (s32) "tycho.sad");
-    Unk020f4fb4 *d = (Unk020f4fb4 *) ::operator new(0x18);
+    StreamSound *d = (StreamSound *) ::operator new(0x18);
     if (d != 0) {
-        d = func_020a6084(d);
+        d = InitStreamSound(d);
     }
     mUnk_146d8 = d;
     data_020f18c8->mUnk_08.func_0201e754();

@@ -54,7 +54,7 @@ Unk0201c78c *func_0201c78c(Unk0201c78c *a, Unk0201c78c *b, Unk02014c24 *c) {
     }
     a->mUnk_10 = data_020f18b4->mUnk_134;
     if (a->mUnk_10 != 0) {
-        Unk0209b1a4 *t = (Unk0209b1a4 *) ::operator new(0x46c);
+        ScriptMgr *t = (ScriptMgr *) ::operator new(0x46c);
         if (t != 0) {
             s16 v = data_020f18b4->mUnk_000;
             if (v == -1) {
@@ -124,7 +124,7 @@ Unk0201c78c *func_0201c78c(Unk0201c78c *a, Unk0201c78c *b, Unk02014c24 *c) {
 }
 
 Unk0201c78c *func_0201c760(Unk0201c78c *a) {
-    Unk0209b1a4 *p;
+    ScriptMgr *p;
     data_020f18b8 = 0;
     p = a->mUnk_14;
     if (p != 0) {

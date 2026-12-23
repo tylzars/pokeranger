@@ -124,7 +124,7 @@ void UnkStruct_020346f0::UpdateGroundRestState(Vec3 *move) {
                     if (mUnk_625) {
                         func_020421ec();
                         mUnk_65d = 0;
-                        func_020a5d28(data_020f4fb8, 0x205c);
+                        PlayWazaSound(gWazaSound, 0x205c);
                     }
                     mStep = 1;
                     break;

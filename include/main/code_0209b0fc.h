@@ -9,33 +9,34 @@
 #include "main/code_02003260.h"
 #include "main/code_0209b054.h"
 
-struct Unk0209b118 {
-    /* 0x00 */ Unk0209b118 *mUnk_00;
-    /* 0x04 */ Unk0209b118 *mUnk_04;
+// a link of a circular list; a NodeList holds the first and last
+struct ListNode {
+    /* 0x00 */ ListNode *mPrev;
+    /* 0x04 */ ListNode *mNext;
 };
 
-struct Unk0209b118B {
-    /* 0x00 */ Unk0209b118 *mUnk_00;
-    /* 0x04 */ Unk0209b118 *mUnk_04;
-    /* 0x08 */ s32 mUnk_08;
+struct NodeList {
+    /* 0x00 */ ListNode *mFirst;
+    /* 0x04 */ ListNode *mLast;
+    /* 0x08 */ s32 mCount;
 };
 
-Unk0209b118 *RemoveListNode(void *mgr, Unk0209b118B *list, Unk0209b118 *node);
+ListNode *RemoveListNode(void *mgr, NodeList *list, ListNode *node);
 
-Unk0209b118 *func_0209b0fc(void *mgr, Unk0209b118B *list);
+ListNode *RemoveLastListNode(void *mgr, NodeList *list);
 
-struct Unk0209b1a4B {
-    /* 0x00 */ u32 mUnk_00;
-    /* 0x04 */ u8 mUnk_04[4];
+struct ScriptRecord {
+    /* 0x00 */ u32 mSize;
+    /* 0x04 */ u8 mCode[4];
 };
 
-struct Unk0209b1a4 : public Unk0209b118B {
-    /* 0x0c */ Unk0209b118B mUnk_0c;
-    /* 0x18 */ void *mUnk_18;
-    /* 0x1c */ Unk0209b1a4B **mUnk_1c;
-    /* 0x20 */ void *mUnk_20;
-    /* 0x24 */ s32 *mUnk_24;
-    /* 0x28 */ s32 mUnk_28;
+struct ScriptMgr : public NodeList {
+    /* 0x0c */ NodeList mFreeThreads;
+    /* 0x18 */ void *mScriptData;
+    /* 0x1c */ ScriptRecord **mScripts;
+    /* 0x20 */ void *mParamData;
+    /* 0x24 */ s32 *mParams;
+    /* 0x28 */ s32 mScriptCount;
     /* 0x2c */ s32 mUnk_2c;
     /* 0x30 */ MapPoint mUnk_30[0x80];
     /* 0x430 */ s32 mUnk_430;
@@ -49,13 +50,13 @@ struct Unk0209b1a4 : public Unk0209b118B {
     /* 0x46a */ u8 pad_46a[0x2];
 };
 
-void LinkListNodeAfter(void *mgr, Unk0209b118 *prevNode, Unk0209b118 *node);
-u32 GetScriptSize(Unk0209b1a4 *mgr, s32 scriptId);
-u8 *GetScriptCode(Unk0209b1a4 *mgr, s32 scriptId);
+void LinkListNodeAfter(void *mgr, ListNode *prevNode, ListNode *node);
+u32 GetScriptSize(ScriptMgr *mgr, s32 scriptId);
+u8 *GetScriptCode(ScriptMgr *mgr, s32 scriptId);
 
-Unk0209b118 *InsertListNode(void *mgr, Unk0209b118B *list, Unk0209b118 *leadNode, Unk0209b118 *trailNode);
+ListNode *InsertListNode(void *mgr, NodeList *list, ListNode *leadNode, ListNode *trailNode);
 
-Unk0209b118 *func_0209b108(void *mgr, Unk0209b118B *list, Unk0209b118 *node);
+ListNode *AppendListNode(void *mgr, NodeList *list, ListNode *node);
 
 struct ThreadOwnerRef : public Unk02003260G {
     ThreadOwnerRef() {
@@ -65,12 +66,12 @@ struct ThreadOwnerRef : public Unk02003260G {
 
 class MessageWindow;
 
-struct Unk0209b244B {
-    Unk0209b244B(Unk0209b1a4 *a, s32 b)
-        : mUnk_00(0), mUnk_04(0), mUnk_08(a), mUnk_15c(b), mUnk_160(0), mUnk_164(0), mUnk_168(0), mUnk_16c(0) {
+struct ScriptThread {
+    ScriptThread(ScriptMgr *a, s32 b)
+        : mPrev(0), mNext(0), mScriptMgr(a), mThreadNo(b), mPartyIndex(0), mUnk_164(0), mUnk_168(0), mUnk_16c(0) {
         mUnk_198 = 0;
         mUnk_19c = 0;
-        mUnk_190 = 0;
+        mMessageWindow = 0;
         mUnk_194 = 0xff;
     }
 
@@ -340,43 +341,43 @@ struct Unk0209b244B {
     s32 func_020a39e0(s32 b);
     s32 func_020a123c(s32 b);
 
-    /* 000 */ Unk0209b244B *mUnk_00;
-    /* 004 */ Unk0209b244B *mUnk_04;
-    /* 008 */ Unk0209b1a4 *mUnk_08;
-    /* 00c */ u32 mUnk_0c;
+    /* 000 */ ScriptThread *mPrev;
+    /* 004 */ ScriptThread *mNext;
+    /* 008 */ ScriptMgr *mScriptMgr;
+    /* 00c */ u32 mRunByMgr;
     /* 010 */ s32 mUnk_10;
-    /* 014 */ u8 *mUnk_14;
+    /* 014 */ u8 *mPc;
     /* 018 */ u8 pad_018[4];
-    /* 01c */ u8 *mUnk_1c;
-    /* 020 */ u32 mUnk_20;
-    /* 024 */ s32 mUnk_24;
-    /* 028 */ s32 mUnk_28;
+    /* 01c */ u8 *mCode;
+    /* 020 */ u32 mCodeSize;
+    /* 024 */ s32 mWaitTimer;
+    /* 028 */ s32 mStackTop;
     /* 02c */ s32 mUnk_2c;
-    /* 030 */ s32 mUnk_30;
+    /* 030 */ s32 mFrameBase;
     /* 034 */ s32 mUnk_34[20];
     /* 084 */ s32 mUnk_84[30];
     /* 0fc */ s32 mUnk_fc[16];
-    /* 13c */ s32 mUnk_13c;
+    /* 13c */ s32 mCallStackTop;
     /* 140 */ s32 mUnk_140[4];
-    /* 150 */ s32 mUnk_150;
-    /* 154 */ ThreadOwnerRef mUnk_154;
-    /* 15c */ s32 mUnk_15c;
-    /* 160 */ s32 mUnk_160;
+    /* 150 */ s32 mSwitchStackTop;
+    /* 154 */ ThreadOwnerRef mOwner;
+    /* 15c */ s32 mThreadNo;
+    /* 160 */ s32 mPartyIndex;
     /* 164 */ s32 mUnk_164;
     /* 168 */ s32 mUnk_168;
     /* 16c */ s32 mUnk_16c;
-    /* 170 */ MapFgmHandle mUnk_170;
-    /* 190 */ MessageWindow *mUnk_190;
+    /* 170 */ MapFgmHandle mMapFgm;
+    /* 190 */ MessageWindow *mMessageWindow;
     /* 194 */ u8 mUnk_194;
     /* 195 */ u8 pad_195[0x3];
     /* 198 */ s32 mUnk_198;
     /* 19c */ s32 mUnk_19c;
 };
 
-void func_0209b244(Unk0209b1a4 *mgr, Unk0209b244B *thread, s32 scriptId);
+void SetThreadScript(ScriptMgr *mgr, ScriptThread *thread, s32 scriptId);
 
-s32 func_0209b1dc(Unk0209b1a4 *mgr, s32 index);
-s32 func_0209b1e4(Unk0209b1a4 *mgr, s32 threadNo);
+s32 GetScriptParam(ScriptMgr *mgr, s32 index);
+s32 IsScriptThreadFinished(ScriptMgr *mgr, s32 threadNo);
 
-void func_0209b284(Unk0209b1a4 *mgr, Unk0209b118 *thread);
-Unk0209b244B *func_0209b2a4(Unk0209b1a4 *mgr, s32 scriptId, Unk02003260A *owner, u32 runByMgr);
+void StopScriptThread(ScriptMgr *mgr, ListNode *thread);
+ScriptThread *StartScriptThread(ScriptMgr *mgr, s32 scriptId, Unk02003260A *owner, u32 runByMgr);

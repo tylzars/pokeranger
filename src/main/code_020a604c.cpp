@@ -35,17 +35,17 @@
 
 #pragma thumb on
 
-BOOL ApplyTrialConditions(UnkStruct_020a7828 *trial) {
+BOOL ApplyTrialConditions(Trial *trial) {
 // one flag per met condition action: success, failure, skip, end
     s32 succeed = FALSE;
     s32 fail = FALSE;
     s32 skip = FALSE;
     s32 end = FALSE;
-    Unk020a7828H *condition;
+    TrialCondition *condition;
     s32 i;
-    for (condition = trial->mUnk_42c, i = 0; i < 16; condition++, i++) {
-        if (condition->mUnk_00 != 0 && condition->mUnk_01 != 0) {
-            s32 action = condition->mUnk_04;
+    for (condition = trial->mConditions, i = 0; i < 16; condition++, i++) {
+        if (condition->mUsed != 0 && condition->mMet != 0) {
+            s32 action = condition->mAction;
             if (action == 9) {
                 succeed = TRUE;
             } else if (action == 10) {
@@ -58,41 +58,41 @@ BOOL ApplyTrialConditions(UnkStruct_020a7828 *trial) {
         }
     }
     if (fail != 0) {
-        trial->mUnk_2f0 = TRUE;
+        trial->mFailed = TRUE;
         return TRUE;
     }
     if (succeed != 0) {
-        trial->mUnk_2ef = TRUE;
+        trial->mSucceeded = TRUE;
         return TRUE;
     }
     if (end != 0) {
-        trial->mUnk_2f1 = TRUE;
+        trial->mEndRequested = TRUE;
         return TRUE;
     }
     if (skip != 0) {
-        while (trial->mUnk_018->mUnk_00 != 9 && trial->mUnk_018->mUnk_00 != 6) {
-            trial->mUnk_018++;
+        while (trial->mNextCommand->mKind != 9 && trial->mNextCommand->mKind != 6) {
+            trial->mNextCommand++;
         }
-        if (trial->mUnk_018->mUnk_00 == 9) {
-            if (trial->mUnk_018->mUnk_02 == 14) {
+        if (trial->mNextCommand->mKind == 9) {
+            if (trial->mNextCommand->mVariant == 14) {
                 s32 j;
-                Unk020a7828H *slot;
-                for (slot = trial->mUnk_42c, j = 0; j < 16; slot++, j++) {
-                    if (slot->mUnk_00 != 0) {
-                        slot->mUnk_00 = FALSE;
+                TrialCondition *slot;
+                for (slot = trial->mConditions, j = 0; j < 16; slot++, j++) {
+                    if (slot->mUsed != 0) {
+                        slot->mUsed = FALSE;
                     }
                 }
-            } else if (trial->mUnk_018->mUnk_02 == 15) {
+            } else if (trial->mNextCommand->mVariant == 15) {
                 s32 j;
-                Unk020a7828H *slot;
-                for (slot = trial->mUnk_42c, j = 0; j < 16; slot++, j++) {
-                    if (slot->mUnk_00 != 0 && slot->mUnk_01 != 0) {
-                        slot->mUnk_00 = FALSE;
+                TrialCondition *slot;
+                for (slot = trial->mConditions, j = 0; j < 16; slot++, j++) {
+                    if (slot->mUsed != 0 && slot->mMet != 0) {
+                        slot->mUsed = FALSE;
                     }
                 }
             }
-            trial->mUnk_018++;
-            trial->mUnk_336 = 0;
+            trial->mNextCommand++;
+            trial->mCommandTimer = 0;
         }
         return FALSE;
     }
@@ -103,25 +103,25 @@ static inline s32 func_020a6084_inline(FSFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-void UpdateTrialCommands(UnkStruct_020a7828 *trial) {
-    Unk020a7828C *next;
-    if (trial->mUnk_336 != 0) {
-        trial->mUnk_336--;
+void UpdateTrialCommands(Trial *trial) {
+    TrialCommand *next;
+    if (trial->mCommandTimer != 0) {
+        trial->mCommandTimer--;
     } else {
-        while (trial->mUnk_336 == 0) {
-            next = ExecTrialCommand(trial, trial->mUnk_018);
-            if (trial->mUnk_018 == next) {
-                next = ExecTrialMapCommands(trial, trial->mUnk_018);
+        while (trial->mCommandTimer == 0) {
+            next = ExecTrialCommand(trial, trial->mNextCommand);
+            if (trial->mNextCommand == next) {
+                next = ExecTrialMapCommands(trial, trial->mNextCommand);
             }
-            if (trial->mUnk_018 == next) {
+            if (trial->mNextCommand == next) {
                 return;
             }
-            trial->mUnk_018 = next;
+            trial->mNextCommand = next;
         }
     }
 }
 
-s32 GetMetConditionKind(UnkStruct_020a7828 *trial) {
+s32 GetMetConditionKind(Trial *trial) {
     s32 i;
 // which special condition has been met, 0 for none
     for (i = 0; i < 16; i++) {
@@ -142,180 +142,180 @@ s32 GetMetConditionKind(UnkStruct_020a7828 *trial) {
     return 0;
 }
 
-BOOL IsTrialQuitAllowed(UnkStruct_020a7828 *trial) {
-    if (trial->mUnk_2e5 == 0) {
+BOOL IsTrialQuitAllowed(Trial *trial) {
+    if (trial->mKeepsBestResults == 0) {
         return FALSE;
     }
-    if (trial->mUnk_318 == NULL) {
+    if (trial->mMap == NULL) {
         return FALSE;
     }
-    if (trial->mUnk_318->func_v78() == 0) {
+    if (trial->mMap->func_v78() == 0) {
         return FALSE;
     }
-    if (trial->mUnk_2f2 != 0) {
+    if (trial->mMapActionRunning != 0) {
         return FALSE;
     }
-    if (trial->mUnk_2f7 != 0) {
+    if (trial->mEnding != 0) {
         return FALSE;
     }
-    if (trial->mUnk_32c == 0) {
+    if (trial->mStartEffect == 0) {
         return TRUE;
     }
     return FALSE;
 }
 
-s32 func_020a6afc(UnkStruct_020a7828 *trial) {
+s32 CanOpenQuitPrompt(Trial *trial) {
     if (IsTrialQuitAllowed(trial) == 0) {
         return FALSE;
     }
-    if (trial->mUnk_333 == 0) {
+    if (trial->mQuitState == 0) {
         return TRUE;
     }
     return FALSE;
 }
 
-BOOL UpdateTrialStart(UnkStruct_020a7828 *trial) {
+BOOL UpdateTrialStart(Trial *trial) {
 // plays the start effect if one is set; returns TRUE while it is running
     s32 started = FALSE;
-    if (trial->mUnk_2f4 != 0) {
-        if (trial->mUnk_32c != 0) {
+    if (trial->mStartPending != 0) {
+        if (trial->mStartEffect != 0) {
             func_020707c8(data_020f4724);
-            trial->mUnk_318->func_v52(1);
-            trial->mUnk_318->func_v54(1);
-            data_020f18c8->vfunc_92(trial->mUnk_32c, trial->mUnk_324);
-            trial->mUnk_326 = TRUE;
-            trial->mUnk_328 = 10;
+            trial->mMap->func_v52(1);
+            trial->mMap->func_v54(1);
+            data_020f18c8->vfunc_92(trial->mStartEffect, trial->mStartEffectArg);
+            trial->mStartEffectRunning = TRUE;
+            trial->mStartTimer = 10;
         } else {
-            trial->mUnk_326 = started;
+            trial->mStartEffectRunning = started;
             started = TRUE;
         }
-        trial->mUnk_2f4 = FALSE;
+        trial->mStartPending = FALSE;
     }
-    if (trial->mUnk_326 == TRUE) {
+    if (trial->mStartEffectRunning == TRUE) {
         if (data_020f18c8->vfunc_93() == 0) {
-            if (trial->mUnk_328 != 0) {
-                trial->mUnk_328--;
+            if (trial->mStartTimer != 0) {
+                trial->mStartTimer--;
             } else {
                 data_020f18c8->vfunc_92(0, 0);
-                trial->mUnk_32c = 0;
-                trial->mUnk_326 = FALSE;
+                trial->mStartEffect = 0;
+                trial->mStartEffectRunning = FALSE;
                 started = TRUE;
             }
         }
     }
-    if (started != 0 && trial->mUnk_2ea != 0) {
-        if (trial->mUnk_2eb != 0) {
-            trial->mUnk_318->func_v26(1);
+    if (started != 0 && trial->mHasMap != 0) {
+        if (trial->mUseTimer != 0) {
+            trial->mMap->func_v26(1);
         }
-        if (trial->mUnk_2f3 == 0) {
-            if (trial->mUnk_2ed != 0) {
+        if (trial->mStarted == 0) {
+            if (trial->mUseHp != 0) {
                 func_020707e8(data_020f4724);
             }
-            data_020f18c8->vfunc_42(trial->mUnk_000);
-            trial->mUnk_2f3 = TRUE;
+            data_020f18c8->vfunc_42(trial->mPlayerIndex);
+            trial->mStarted = TRUE;
         }
-        trial->mUnk_318->func_v33();
+        trial->mMap->func_v33();
     }
-    if (trial->mUnk_326 != 0 || trial->mUnk_328 != 0) {
+    if (trial->mStartEffectRunning != 0 || trial->mStartTimer != 0) {
         return TRUE;
     }
     return FALSE;
 }
 
-u8 func_020a699c(UnkStruct_020a7828 *trial) {
-    return trial->mUnk_2eb;
+u8 IsTrialTimed(Trial *trial) {
+    return trial->mUseTimer;
 }
 
-s32 func_020a696c(UnkStruct_020a7828 *trial) {
-    if (func_020a699c(trial) == 0) {
+s32 GetTrialTime(Trial *trial) {
+    if (IsTrialTimed(trial) == 0) {
         return 0;
     }
-    if (trial->mUnk_2ea != 0) {
-        return trial->mUnk_318->func_v29();
+    if (trial->mHasMap != 0) {
+        return trial->mMap->func_v29();
     }
     return 0;
 }
 
-s32 func_020a6954(UnkStruct_020a7828 *trial, s32 b) {
-    return trial->mUnk_318->func_v21(b);
+s32 func_020a6954(Trial *trial, s32 b) {
+    return trial->mMap->func_v21(b);
 }
 
-s32 func_020a693c(UnkStruct_020a7828 *trial) {
-    return trial->mUnk_318->func_v22();
+s32 func_020a693c(Trial *trial) {
+    return trial->mMap->func_v22();
 }
 
-void StartTrialSuccess(UnkStruct_020a7828 *trial) {
-    trial->mUnk_2f7 = TRUE;
-    trial->mUnk_30e = 0x78;
-    trial->mUnk_30c = 0x78;
-    if (trial->mUnk_2e9 != 0) {
+void StartTrialSuccess(Trial *trial) {
+    trial->mEnding = TRUE;
+    trial->mEndEffectTimer = 0x78;
+    trial->mEndTimer = 0x78;
+    if (trial->mUseEndEffect != 0) {
         if (GetMetConditionKind(trial) == 1) {
-            trial->mUnk_310 = 5;
+            trial->mEndEffect = 5;
         } else {
-            trial->mUnk_310 = 12;
+            trial->mEndEffect = 12;
             data_020f18c8->vfunc_84(0x91001, 0);
         }
     } else {
-        trial->mUnk_30e = 30;
-        trial->mUnk_30c = 30;
+        trial->mEndEffectTimer = 30;
+        trial->mEndTimer = 30;
     }
-    trial->mUnk_318->func_v79();
+    trial->mMap->func_v79();
     data_020f1878->mUnk_1c.mUnk_01 = 1;
     data_020f1878->mUnk_54.mUnk_01 = 1;
 }
 
-void StartTrialFailure(UnkStruct_020a7828 *trial) {
-    trial->mUnk_2f7 = TRUE;
-    trial->mUnk_30e = 0x78;
-    trial->mUnk_30c = 0x78;
-    if (trial->mUnk_2e9 != 0) {
+void StartTrialFailure(Trial *trial) {
+    trial->mEnding = TRUE;
+    trial->mEndEffectTimer = 0x78;
+    trial->mEndTimer = 0x78;
+    if (trial->mUseEndEffect != 0) {
         if (GetMetConditionKind(trial) == 1) {
-            trial->mUnk_310 = 10;
+            trial->mEndEffect = 10;
         } else {
-            trial->mUnk_310 = 11;
+            trial->mEndEffect = 11;
         }
     } else {
-        trial->mUnk_30e = 30;
-        trial->mUnk_30c = 30;
+        trial->mEndEffectTimer = 30;
+        trial->mEndTimer = 30;
     }
     if (GetMetConditionKind(trial) == 2) {
-        trial->mUnk_318->func_v44();
+        trial->mMap->func_v44();
     }
 }
 
-s32 UpdateTrialEnd(UnkStruct_020a7828 *trial) {
-    if (trial->mUnk_30e > 0) {
-        trial->mUnk_30e--;
-        if (trial->mUnk_30e == 0 && trial->mUnk_2e9 != 0) {
-            data_020f18c8->vfunc_92(trial->mUnk_310, 0);
+s32 UpdateTrialEnd(Trial *trial) {
+    if (trial->mEndEffectTimer > 0) {
+        trial->mEndEffectTimer--;
+        if (trial->mEndEffectTimer == 0 && trial->mUseEndEffect != 0) {
+            data_020f18c8->vfunc_92(trial->mEndEffect, 0);
         }
-    } else if (trial->mUnk_30c > 0) {
-        trial->mUnk_30c--;
-    } else if (trial->mUnk_2f8 == 0) {
+    } else if (trial->mEndTimer > 0) {
+        trial->mEndTimer--;
+    } else if (trial->mEndDone == 0) {
         if (data_020f18c8->vfunc_93() == 0) {
-            trial->mUnk_2f8 = TRUE;
+            trial->mEndDone = TRUE;
         }
     }
     return 0;
 }
 
-u8 UpdateQuitPrompt(UnkStruct_020a7828 *trial) {
+u8 UpdateQuitPrompt(Trial *trial) {
 // asks whether to quit; returns 1 to block commands, conditions and spawns, 2 to hold spawns and the frame count
     u8 result = 0;
-    switch (trial->mUnk_333) {
+    switch (trial->mQuitState) {
         case 0:
             return result;
         case 1:
             if (IsTrialQuitAllowed(trial) == 0) {
                 result = 0;
-                trial->mUnk_333 = 0;
+                trial->mQuitState = 0;
                 break;
             }
-            trial->mUnk_318->func_v79();
+            trial->mMap->func_v79();
             result = 1;
             data_020f1878->mUnk_54.mUnk_01 = 1;
-            trial->mUnk_334 = 0;
-            trial->mUnk_333 = 2;
+            trial->mQuitStateFrames = 0;
+            trial->mQuitState = 2;
             break;
         case 2:
             if (IsTrialQuitAllowed(trial) == 0) {
@@ -324,16 +324,16 @@ u8 UpdateQuitPrompt(UnkStruct_020a7828 *trial) {
                 result = 0;
                 state->mUnk_00 = result;
                 state->mUnk_01 = state->mUnk_00;
-                trial->mUnk_333 = result;
+                trial->mQuitState = result;
                 break;
             }
-            if (trial->mUnk_334++ > 10) {
+            if (trial->mQuitStateFrames++ > 10) {
                 MessageWindow *window = ShowMessageWithArgs(3, 0xda0015, 0, 0, 0, 0);
                 window->mUnk_f4 = 0;
                 window->mUnk_f6 = 0;
                 func_02070aac(data_020f4724, 7, 0x80, 0x60, 0);
                 func_0201ff94(data_020f18c8, 30);
-                trial->mUnk_333 = 3;
+                trial->mQuitState = 3;
                 result = 2;
             } else {
                 result = 1;
@@ -353,7 +353,7 @@ u8 UpdateQuitPrompt(UnkStruct_020a7828 *trial) {
                 result = 0;
                 state->mUnk_00 = result;
                 state->mUnk_01 = state->mUnk_00;
-                trial->mUnk_333 = result;
+                trial->mQuitState = result;
                 break;
             } else {
                 s32 choice;
@@ -364,19 +364,19 @@ u8 UpdateQuitPrompt(UnkStruct_020a7828 *trial) {
                 }
                 if (choice == 0) {
                     CloseMessageWindow(3);
-                    trial->mUnk_334 = 0;
-                    trial->mUnk_333 = 10;
+                    trial->mQuitStateFrames = 0;
+                    trial->mQuitState = 10;
                 } else if (choice == 1) {
                     CloseMessageWindow(3);
-                    trial->mUnk_334 = 0;
-                    trial->mUnk_333 = 20;
+                    trial->mQuitStateFrames = 0;
+                    trial->mQuitState = 20;
                 }
                 result = 2;
             }
             break;
         case 10:
-            if (trial->mUnk_334++ > 60) {
-                trial->mUnk_333 = 11;
+            if (trial->mQuitStateFrames++ > 60) {
+                trial->mQuitState = 11;
             }
             result = 2;
             break;
@@ -385,12 +385,12 @@ u8 UpdateQuitPrompt(UnkStruct_020a7828 *trial) {
             Unk02001af4 *state = &input->mUnk_54;
             state->mUnk_00 = result;
             state->mUnk_01 = state->mUnk_00;
-            trial->mUnk_2f1 = TRUE;
+            trial->mEndRequested = TRUE;
             result = 2;
             break;
         }
         case 20:
-            if (trial->mUnk_334++ > 60) {
+            if (trial->mQuitStateFrames++ > 60) {
                 Unk02001af4 *state;
                 UnkStruct_020f1878 *input;
                 func_0201ff94(data_020f18c8, 127);
@@ -398,7 +398,7 @@ u8 UpdateQuitPrompt(UnkStruct_020a7828 *trial) {
                 state = &input->mUnk_54;
                 state->mUnk_00 = 0;
                 state->mUnk_01 = state->mUnk_00;
-                trial->mUnk_333 = 0;
+                trial->mQuitState = 0;
             }
             result = 2;
             break;
@@ -406,7 +406,7 @@ u8 UpdateQuitPrompt(UnkStruct_020a7828 *trial) {
     return result;
 }
 
-s32 func_020a63b8(UnkStruct_020a7828 *trial) {
+s32 UpdateTrial(Trial *trial) {
     s32 busy = FALSE;
     s32 held = FALSE;
     s32 prompting = FALSE;
@@ -417,28 +417,28 @@ s32 func_020a63b8(UnkStruct_020a7828 *trial) {
         held = TRUE;
     }
     func_020a8bf0(trial);
-    if (trial->mUnk_2ef == 0 && trial->mUnk_2f0 == 0 && trial->mUnk_2f1 == 0 && prompting == 0) {
+    if (trial->mSucceeded == 0 && trial->mFailed == 0 && trial->mEndRequested == 0 && prompting == 0) {
         UpdateTrialCommands(trial);
     }
     if (prompting == 0) {
-        if (UpdateTrialConditions(trial) != 0 && ApplyTrialConditions(trial) != 0 && trial->mUnk_2ea != 0) {
-            trial->mUnk_318->func_v35();
+        if (UpdateTrialConditions(trial) != 0 && ApplyTrialConditions(trial) != 0 && trial->mHasMap != 0) {
+            trial->mMap->func_v35();
         }
-        if (trial->mUnk_2f8 == 0 && trial->mUnk_2f7 == 0) {
-            if (trial->mUnk_2ef != 0) {
+        if (trial->mEndDone == 0 && trial->mEnding == 0) {
+            if (trial->mSucceeded != 0) {
                 StartTrialSuccess(trial);
-            } else if (trial->mUnk_2f0 != 0) {
+            } else if (trial->mFailed != 0) {
                 StartTrialFailure(trial);
             }
         }
-        if (trial->mUnk_2f7 != 0) {
+        if (trial->mEnding != 0) {
             UpdateTrialEnd(trial);
         }
         if (UpdateTrialStart(trial) != 0) {
             busy = TRUE;
         }
     }
-    if (trial->mUnk_2ed == 0) {
+    if (trial->mUseHp == 0) {
         func_02070884(data_020f4724, 10);
         func_02070878(data_020f4724, 10);
         func_020707e8(data_020f4724);
@@ -446,34 +446,34 @@ s32 func_020a63b8(UnkStruct_020a7828 *trial) {
     if (IsMessageWindowClosed(6) == 0) {
         busy = TRUE;
     }
-    if (trial->mUnk_332 != 0) {
+    if (trial->mHeld != 0) {
         held = TRUE;
     }
-    if (trial->mUnk_330 != 0) {
-        trial->mUnk_330--;
+    if (trial->mHoldTimer != 0) {
+        trial->mHoldTimer--;
         held = TRUE;
     }
     if (held == 0 && prompting == 0) {
         UpdateTrialSpawns(trial);
     }
     if (held == 0) {
-        trial->mUnk_304++;
+        trial->mPlayFrames++;
     }
     RemoveInactiveCharacters(trial);
     UpdateHpRecovery(trial);
-    if (trial->mUnk_2e7 != 0) {
+    if (trial->mUseDemoPen != 0) {
         UnkStruct_020f1878 *input = data_020f1878;
         input->mUnk_b1 = (held != 0 || busy != 0) ? 1 : 0;
     }
-    func_02066a68(&trial->mUnk_01c);
+    func_02066a68(&trial->mArrow);
     func_020a8e64(trial);
-    if (trial->mUnk_2ef != 0 && trial->mUnk_2f8 != 0) {
+    if (trial->mSucceeded != 0 && trial->mEndDone != 0) {
         return 4;
     }
-    if (trial->mUnk_2f0 != 0 && trial->mUnk_2f8 != 0) {
+    if (trial->mFailed != 0 && trial->mEndDone != 0) {
         return 5;
     }
-    if (trial->mUnk_2f1 != 0) {
+    if (trial->mEndRequested != 0) {
         return 6;
     }
     if (held != 0) {
@@ -485,21 +485,21 @@ s32 func_020a63b8(UnkStruct_020a7828 *trial) {
     return 1;
 }
 
-void func_020a6364(UnkStruct_020a7828 *trial) {
-    if (trial->mUnk_318 != NULL) {
+void DrawTrialArrow(Trial *trial) {
+    if (trial->mMap != NULL) {
         UnkStruct_02053f40 *camera = data_020f44bc->mUnk_6f18;
         if (camera != NULL) {
-            if (camera->func_02053b5c((Map *) trial->mUnk_318) != 0) {
-                Vec3 *position = trial->mUnk_01c.vfunc_08();
-                DrawOrAddZSort(&trial->mUnk_01c, position->z, 3);
+            if (camera->func_02053b5c((Map *) trial->mMap) != 0) {
+                Vec3 *position = trial->mArrow.vfunc_08();
+                DrawOrAddZSort(&trial->mArrow, position->z, 3);
                 camera->func_02053b44();
             }
         }
     }
 }
 
-void RemoveInactiveCharacters(UnkStruct_020a7828 *trial) {
-    Unk02003260A *character = *trial->mUnk_318->func_v10();
+void RemoveInactiveCharacters(Trial *trial) {
+    Unk02003260A *character = *trial->mMap->func_v10();
     Unk02003260A *next;
 // records and deletes every character that is no longer active, except kind 3
     while (character != NULL) {
@@ -510,22 +510,22 @@ void RemoveInactiveCharacters(UnkStruct_020a7828 *trial) {
                 trial->mUnk_36c++;
                 trial->mUnk_308++;
                 trial->mUnk_370++;
-                if (trial->mUnk_2e5 != 0 && character->vfunc_44() == 7) {
+                if (trial->mKeepsBestResults != 0 && character->vfunc_44() == 7) {
                     s32 points = character->mUnk_728 - 1;
                     if (points > 0) {
                         if (points > 10) {
                             points = 10;
                         }
-                        trial->mUnk_34a += points;
+                        trial->mPendingHp += points;
                     }
                 }
             } else {
                 AddRemovedRecord(trial, character, 0);
             }
-            if (trial->mUnk_2e4 != 0) {
+            if (trial->mKeepsStats != 0) {
                 func_0201a3d8(data_020f18b0, 0x11000006, character->mUnk_71c);
             }
-            trial->mUnk_318->func_v81(character);
+            trial->mMap->func_v81(character);
             if (character != NULL) {
                 character->vfunc_04();
             }
@@ -534,82 +534,82 @@ void RemoveInactiveCharacters(UnkStruct_020a7828 *trial) {
     }
 }
 
-void func_020a6224(UnkStruct_020a7828 *trial) {
+void ClearRemovedRecords(Trial *trial) {
     s32 i;
-    trial->mUnk_5ac = 0;
+    trial->mRemovedIndex = 0;
     for (i = 0; i < 32; i++) {
-        trial->mUnk_5b0[i].mUnk_00 = 0;
-        trial->mUnk_5b0[i].mUnk_04 = 0;
+        trial->mRemovedRecords[i].mUnk_00 = 0;
+        trial->mRemovedRecords[i].mSpeciesNo = 0;
     }
 }
 
-void AddRemovedRecord(UnkStruct_020a7828 *trial, Unk02003260A *character, u8 flag) {
-    trial->mUnk_5b0[trial->mUnk_5ac].mUnk_00 = character->vfunc_10();
-    trial->mUnk_5b0[trial->mUnk_5ac].mUnk_04 = character->vfunc_1c();
-    trial->mUnk_5b0[trial->mUnk_5ac].mUnk_08 = flag;
-    trial->mUnk_5ac++;
-    if (trial->mUnk_5ac == 32) {
-        trial->mUnk_5ac = 0;
+void AddRemovedRecord(Trial *trial, Unk02003260A *character, u8 flag) {
+    trial->mRemovedRecords[trial->mRemovedIndex].mUnk_00 = character->vfunc_10();
+    trial->mRemovedRecords[trial->mRemovedIndex].mSpeciesNo = character->vfunc_1c();
+    trial->mRemovedRecords[trial->mRemovedIndex].mUnk_08 = flag;
+    trial->mRemovedIndex++;
+    if (trial->mRemovedIndex == 32) {
+        trial->mRemovedIndex = 0;
     }
 }
 
-void UpdateHpRecovery(UnkStruct_020a7828 *trial) {
+void UpdateHpRecovery(Trial *trial) {
     s32 changed = FALSE;
-    if (trial->mUnk_34a > 0) {
-        if (trial->mUnk_34c != 0) {
-            trial->mUnk_34c--;
+    if (trial->mPendingHp > 0) {
+        if (trial->mHpTimer != 0) {
+            trial->mHpTimer--;
         } else {
             MenuMgr *menu = data_020f4724;
             if (menu->mUnk_204 == menu->mUnk_0b4.mUnk_104) {
-                trial->mUnk_34a = 0;
-                trial->mUnk_34c = 0;
+                trial->mPendingHp = 0;
+                trial->mHpTimer = 0;
                 changed = TRUE;
             } else {
                 func_02070838(data_020f4724);
-                trial->mUnk_350.func_v2(0x3a);
-                trial->mUnk_34a--;
-                trial->mUnk_34c = 10;
+                trial->mSound.func_v2(0x3a);
+                trial->mPendingHp--;
+                trial->mHpTimer = 10;
                 changed = TRUE;
             }
         }
     }
     if (changed != 0) {
-        if (trial->mUnk_34a > 0) {
-            if (trial->mUnk_34d == 0) {
+        if (trial->mPendingHp > 0) {
+            if (trial->mHpEffectOn == 0) {
                 func_02062218(OFFSET_PTR(Unk02063384, data_020f4724, 0xb4), 1);
-                trial->mUnk_34d = TRUE;
+                trial->mHpEffectOn = TRUE;
             }
-        } else if (trial->mUnk_34d != 0) {
+        } else if (trial->mHpEffectOn != 0) {
             func_02062218(OFFSET_PTR(Unk02063384, data_020f4724, 0xb4), 0);
-            trial->mUnk_34d = FALSE;
+            trial->mHpEffectOn = FALSE;
         }
     }
 }
 
-UnkStruct_0204774c *func_020a60fc(UnkStruct_020a7828 *trial) {
-    return trial->mUnk_318;
+UnkStruct_0204774c *GetTrialMap(Trial *trial) {
+    return trial->mMap;
 }
 
-void func_020a60ec(void *owner, s32 number, s32 isStreamNo) {
-    func_020a5fa8(data_020f4fb4, number, isStreamNo);
+void PlaySharedStream(void *owner, s32 number, s32 isStreamNo) {
+    PlayStream(gStreamSound, number, isStreamNo);
 }
 
-s32 func_020a60dc(void *owner) {
-    return IsStreamPlaying(data_020f4fb4);
+s32 IsSharedStreamPlaying(void *owner) {
+    return IsStreamPlaying(gStreamSound);
 }
 
-void func_020a60cc(void *owner, s32 fadeFrames) {
-    func_020a5f58(data_020f4fb4, fadeFrames);
+void StopSharedStream(void *owner, s32 fadeFrames) {
+    StopStream(gStreamSound, fadeFrames);
 }
 
-Unk020f4fb4 *func_020a6084(Unk020f4fb4 *stream) {
+StreamSound *InitStreamSound(StreamSound *stream) {
     FSFile file;
     InitFile(&file);
-    data_020f4fb4 = stream;
-    stream->mUnk_0c = -1;
-    stream->mUnk_10 = 0;
-    stream->mUnk_14 = 0x7f;
-    stream->mUnk_04 = 0;
+    gStreamSound = stream;
+    stream->mSetupStatus = -1;
+    stream->mNextPlayerIndex = 0;
+    stream->mVolume = 0x7f;
+    stream->mSoundHeap = 0;
     InitStreamHeap(stream);
     if (func_020a6084_inline(&file) != 0) {
         FS_CloseFile(&file);
@@ -617,10 +617,10 @@ Unk020f4fb4 *func_020a6084(Unk020f4fb4 *stream) {
     return stream;
 }
 
-void InitStreamHeap(Unk020f4fb4 *stream) {
-    stream->mUnk_08 = func_020b20e8(0x20e0);
-    stream->mUnk_04 = NNS_SndHeapCreate((void *) (((u32) stream->mUnk_08 + 31) & ~31), 0x20c0);
-    InitStrmPlayers(10, stream->mUnk_04);
+void InitStreamHeap(StreamSound *stream) {
+    stream->mHeapBuffer = func_020b20e8(0x20e0);
+    stream->mSoundHeap = NNS_SndHeapCreate((void *) (((u32) stream->mHeapBuffer + 31) & ~31), 0x20c0);
+    InitStrmPlayers(10, stream->mSoundHeap);
     InitStrmHandle((NNSSndStrmPlayer **) stream);
-    stream->mUnk_0c = 0;
+    stream->mSetupStatus = 0;
 }

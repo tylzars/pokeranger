@@ -69,7 +69,7 @@ void UnkStruct_020346f0::func_020384c8(Vec3 *b) {
                     }
                     func_02042e3c(0);
                     func_020421ec();
-                    func_020a5d28(data_020f4fb8, 0x205c);
+                    PlayWazaSound(gWazaSound, 0x205c);
                 }
             } else if (mUnk_623 != 0) {
                 if (mUnk_4f8 != 0 && GetAnimation() != 13) {

@@ -543,7 +543,7 @@ void UnkStruct_020346f0::UpdateFollowerTargetState(Vec3 *step) {
                     UnkStruct_020346f0 *q = IsCharacterHandleValid(&mUnk_608) ? mUnk_608 : NULL;
                     UnkStruct_020f18c8 *o = data_020f18c8;
                     o->vfunc_31(vfunc_13(), this, q);
-                    func_020a5d28(data_020f4fb8, 0x2056);
+                    PlayWazaSound(gWazaSound, 0x2056);
                     (IsCharacterHandleValid(&mUnk_608) ? mUnk_608 : NULL)->func_02043bcc(0);
                     SetCharacterHandle((Unk02003260G *) &mUnk_608, 0);
                     func_02043a2c();

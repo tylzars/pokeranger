@@ -5385,7 +5385,7 @@ void MenuRangerTest::func_v29() {
     SetTextColors(&mUnk_20c4, 1, 3, 2);
     mUnk_20c4.mFlags &= ~2;
     Unk02085f24A i12 = (Unk02085f24A) *OFFSET_PTR(u8, this, 0x30);
-    p = GetKindText(gMessageTextMgr, 12, data_020f4fbc->mUnk_0c[i12].mUnk_18 != 0);
+    p = GetKindText(gMessageTextMgr, 12, gTrialData->mUnk_0c[i12].mUnk_18 != 0);
     SetTextStart(&mUnk_20c4, 0, 0);
     SetTextSpacing(&mUnk_20c4, 0, 3);
     ClearTextBuffer(&mUnk_20c4);
@@ -5395,7 +5395,7 @@ void MenuRangerTest::func_v29() {
     LoadBG1CharSub(mUnk_20c4.mPixels, 0x20, l1);
     SetTextBuffer(&mUnk_20c4, 15, 2, mUnk_0044);
     Unk02085f24A i13 = (Unk02085f24A) *OFFSET_PTR(u8, this, 0x30);
-    p = GetKindText(gMessageTextMgr, 13, data_020f4fbc->mUnk_0c[i13].mUnk_1c != 0);
+    p = GetKindText(gMessageTextMgr, 13, gTrialData->mUnk_0c[i13].mUnk_1c != 0);
     ClearTextBuffer(&mUnk_20c4);
     PrintText(&mUnk_20c4, p);
     DC_FlushRange(mUnk_20c4.mPixels, mUnk_20c4.mPixelsSize);
@@ -5403,14 +5403,14 @@ void MenuRangerTest::func_v29() {
     LoadBG1CharSub(mUnk_20c4.mPixels, 0x5e0, l2);
     SetTextBuffer(&mUnk_20c4, 15, 2, mUnk_0044);
     Unk02085f24A i14 = (Unk02085f24A) *OFFSET_PTR(u8, this, 0x30);
-    p = GetKindText(gMessageTextMgr, 14, data_020f4fbc->mUnk_0c[i14].mUnk_20 != 0);
+    p = GetKindText(gMessageTextMgr, 14, gTrialData->mUnk_0c[i14].mUnk_20 != 0);
     ClearTextBuffer(&mUnk_20c4);
     PrintText(&mUnk_20c4, p);
     DC_FlushRange(mUnk_20c4.mPixels, mUnk_20c4.mPixelsSize);
     LoadBG1CharSub(mUnk_20c4.mPixels, 0x9a0, mUnk_20c4.mPixelsSize);
     SetTextBuffer(&mUnk_20c4, 26, 10, mUnk_0044);
     Unk02085f24A i15 = (Unk02085f24A) *OFFSET_PTR(u8, this, 0x30);
-    p = GetKindText(gMessageTextMgr, 15, data_020f4fbc->mUnk_0c[i15].mUnk_24 != 0);
+    p = GetKindText(gMessageTextMgr, 15, gTrialData->mUnk_0c[i15].mUnk_24 != 0);
     ClearTextBuffer(&mUnk_20c4);
     PrintText(&mUnk_20c4, p);
     DC_FlushRange(mUnk_20c4.mPixels, mUnk_20c4.mPixelsSize);

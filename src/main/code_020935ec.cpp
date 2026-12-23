@@ -425,13 +425,13 @@ void func_020936cc(Yakumono *a, s32 b) {
     if (b < 200) {
         ((UnkStruct_020b7ac8 *) &a->mUnk_4d0)->func_v2(b);
     } else {
-        func_020a60ec(&a->mUnk_4f0, b, 1);
+        PlaySharedStream(&a->mUnk_4f0, b, 1);
     }
 }
 
 void func_02093698(Yakumono *a, s32 b) {
     ((UnkStruct_020b7ac8 *) &a->mUnk_4d0)->func_v4(b);
-    func_020a60cc(&a->mUnk_4f0, b);
+    StopSharedStream(&a->mUnk_4f0, b);
 }
 
 enum Unk020935ecA { Unk020935ecA_0 = 10000 };

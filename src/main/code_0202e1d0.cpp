@@ -50,7 +50,7 @@ void UnkStruct_020346f0::func_0202f58c(Vec3 *b) {
         case 0:
             SetAnimation(5);
             func_02042e7c();
-            func_020a5d28(data_020f4fb8, 0x2055);
+            PlayWazaSound(gWazaSound, 0x2055);
             mStep = 1;
             break;
         case 1:
@@ -84,7 +84,7 @@ void UnkStruct_020346f0::func_0202f58c(Vec3 *b) {
             if (mUnk_61c == 0) {
                 SetAnimation(11);
                 mUnk_65d = 0;
-                func_020a5d28(data_020f4fb8, 0x2054);
+                PlayWazaSound(gWazaSound, 0x2054);
                 mStep = 12;
             }
             break;
@@ -193,7 +193,7 @@ void UnkStruct_020346f0::func_0202f1f4(Vec3 *b) {
     u16 *p;
     switch (mStep) {
         case 0:
-            func_020a5d28(data_020f4fb8, 0x2057);
+            PlayWazaSound(gWazaSound, 0x2057);
             SetAnimation(5);
             func_02042e3c(0);
             func_02040fe0(0);
@@ -212,7 +212,7 @@ void UnkStruct_020346f0::func_0202f1f4(Vec3 *b) {
             break;
         case 2:
             if (AdvanceMove(b, GetRunSpeed()) != 0) {
-                func_020a5d28(data_020f4fb8, 0x2058);
+                PlayWazaSound(gWazaSound, 0x2058);
                 SetAnimation(11);
                 mUnk_65d = 0;
                 mStep = 3;
@@ -329,7 +329,7 @@ void UnkStruct_020346f0::func_0202eeec(Vec3 *b) {
         case 2:
             mUnk_65f = 1;
             func_020448fc(1);
-            func_020a5d28(data_020f4fb8, 0x202b);
+            PlayWazaSound(gWazaSound, 0x202b);
             mUnk_61c = 0;
             mStep = 3;
             return;
@@ -390,7 +390,7 @@ void UnkStruct_020346f0::func_0202ecc8(Vec3 *b) {
             if (b->y + vfunc_76()->y < 0) {
                 b->y = -vfunc_76()->y;
                 func_020448fc(1);
-                func_020a5d28(data_020f4fb8, 0x202b);
+                PlayWazaSound(gWazaSound, 0x202b);
                 SetAnimation(5);
                 mStep = 100;
             }
@@ -400,7 +400,7 @@ void UnkStruct_020346f0::func_0202ecc8(Vec3 *b) {
                 func_02042e7c();
                 SetAnimation(5);
                 func_020448fc(1);
-                func_020a5d28(data_020f4fb8, 0x202b);
+                PlayWazaSound(gWazaSound, 0x202b);
                 mStep = 100;
             }
             break;
@@ -659,7 +659,7 @@ void UnkStruct_020346f0::func_0202e630(Vec3 *b) {
             if (vfunc_76()->y > 0) {
                 ApplyFall(b);
             } else {
-                func_020a5d28(data_020f4fb8, 0x203f);
+                PlayWazaSound(gWazaSound, 0x203f);
                 func_020448fc(1);
                 mStep = 2;
             }

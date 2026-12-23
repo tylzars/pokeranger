@@ -2536,11 +2536,11 @@ void func_0204ce38(MapSnatch *a) {
         return;
     }
     if (a->mUnk_1b30 == 1) {
-        func_020a5f58(data_020f4fb4, 0);
-        func_020a5cac(data_020f4fb8, 0);
+        StopStream(gStreamSound, 0);
+        StopAllWazaSounds(gWazaSound, 0);
         data_020f1908 = 1;
         data_020f1904 = 0;
-        func_020a5d28(data_020f4fb8, 0x204b);
+        PlayWazaSound(gWazaSound, 0x204b);
         StartMainScreenFadeToWhite(data_020f18c8, 10);
         a->mUnk_1b30 = 2;
         a->mUnk_1b32 = 0;
@@ -2741,7 +2741,7 @@ s32 MapSnatch::vfunc_2() {
         case 3:
             mUnk_1b01 = 0;
             if (func_02020278(data_020f18c8) != 0) {
-                func_020a5f58(data_020f4fb4, 0);
+                StopStream(gStreamSound, 0);
                 data_020f1908 = 1;
                 data_020f1904 = 0;
                 mUnk_1ba4 = 0x60000;
@@ -2791,7 +2791,7 @@ s32 MapSnatch::vfunc_2() {
             if (p == 0 || p->func_02042ea4() != 0) {
                 mUnk_1ba2 = mUnk_1ba2 - 1;
                 if (mUnk_1ba2 < 0) {
-                    data_020f4fb8->mUnk_150 = 0;
+                    gWazaSound->mUseFullVolume = 0;
                     mUnk_1ba8 = 0;
                     mUnk_1ba2 = 10;
                     func_02020214(data_020f18c8, 10);
@@ -2832,7 +2832,7 @@ s32 MapSnatch::vfunc_2() {
             mUnk_1b01 = 0;
             if (func_020708b0(data_020f4724) == 0) {
                 q = mUnk_1cbc[mUnk_1cb0].mUnk_00;
-                data_020f4fb8->mUnk_150 = 1;
+                gWazaSound->mUseFullVolume = 1;
                 SetCharacterHandle(&mUnk_1ca8, (Unk02003260A *) q);
                 q->mUnk_418 &= ~0x200;
                 data_020f18c8->vfunc_77(mUnk_1af0, q, mUnk_1cbc[mUnk_1cb0].mUnk_10 != -1 ? 1 : 2);

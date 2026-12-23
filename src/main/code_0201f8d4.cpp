@@ -168,13 +168,13 @@ void func_0201ffbc(void *a) {
         r = 0;
     }
     if (data_020f1904 != 0) {
-        if (r != data_020f4fb8->mUnk_14c) {
-            func_020a5c0c(data_020f4fb8, r);
+        if (r != gWazaSound->mVolume) {
+            func_020a5c0c(gWazaSound, r);
         }
     }
     if (data_020f1908 != 0) {
-        if (r != (s32) data_020f4fb4->mUnk_14) {
-            func_020a5f3c(data_020f4fb4, r);
+        if (r != (s32) gStreamSound->mVolume) {
+            SetStreamVolume(gStreamSound, r);
         }
     }
 }

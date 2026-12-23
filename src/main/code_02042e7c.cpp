@@ -108,6 +108,6 @@ int UnkStruct_020346f0::func_02042ea4() {
 
 void UnkStruct_020346f0::func_02042e7c() {
     if (func_020043d8()) {
-        func_020a60ec(&mUnk_51c, vfunc_4(), 0);
+        PlaySharedStream(&mUnk_51c, vfunc_4(), 0);
     }
 }

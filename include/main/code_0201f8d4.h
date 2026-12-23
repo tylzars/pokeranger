@@ -18,7 +18,7 @@ struct Unk0202004c {
 void func_0202004c();
 
 struct Unk020b63a0C;
-struct Unk020f4fb4;
+struct StreamSound;
 class UnkStruct_020f18c8;
 
 struct Unk0201fb7c {
@@ -50,7 +50,7 @@ void func_0202017c(void *a, s32 b, s32 c);
 extern Unk020b63a0C data_020f1934;
 
 extern Unk0202004c data_020f194c[2];
-extern Unk020f4fb4 *data_020f4fb4;
+extern StreamSound *gStreamSound;
 extern u8 data_020f1900;
 extern u8 data_020f1904;
 extern u8 data_020f1908;

@@ -59,7 +59,7 @@ public:
     /* 6c */ s32 mUnk_6c;
 };
 
-struct Unk020a5c54;
+struct WazaSound;
 struct Unk020f4fb0;
 
 struct Unk020a5938 {
@@ -75,6 +75,6 @@ void func_020a5a50(Unk020f4fb0 *a);
 Unk020f4fb0 *func_020a5b24(Unk020f4fb0 *a);
 Unk020f4fb0 *func_020a5b44(Unk020f4fb0 *a);
 void func_020a5b90(u32 a);
-void func_020a5c0c(Unk020a5c54 *a, s32 b);
+void func_020a5c0c(WazaSound *a, s32 b);
 
 extern Unk020f4fb0 *data_020f4fb0;

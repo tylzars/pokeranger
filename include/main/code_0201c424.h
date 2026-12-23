@@ -3,7 +3,7 @@
 #include "types.h"
 
 struct Unk02014c24;
-struct Unk0209b1a4;
+struct ScriptMgr;
 struct Unk020f18b4B;
 
 struct Unk0201c78c {
@@ -14,7 +14,7 @@ struct Unk0201c78c {
     /* 0d */ u8 mUnk_0d;
     /* 0e */ u8 pad_0e[0x2];
     /* 10 */ Unk020f18b4B *mUnk_10;
-    /* 14 */ Unk0209b1a4 *mUnk_14;
+    /* 14 */ ScriptMgr *mUnk_14;
     /* 18 */ s32 mUnk_18;
     /* 1c */ s32 mUnk_1c;
     /* 20 */ s32 mUnk_20;
