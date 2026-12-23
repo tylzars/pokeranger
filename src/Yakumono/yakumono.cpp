@@ -58,7 +58,6 @@
 #include "Message/text_printer.h"
 #include "Collision/map_collision.h"
 #include "Mode/mode_mgr_classes.h"
-#include "Pokemon/pokemon_data_file_ref.h"
 #include "Collision/hit_area_class.h"
 
 static char gYakumonoStandObjDescName[] = "standObjDesc";

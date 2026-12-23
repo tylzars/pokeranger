@@ -6837,10 +6837,10 @@ _ZTV9BgMgrBase kind:data(any) addr:0x020e64f8 weak
 gBgMgrBaseVtable kind:data(any) addr:0x020e6500
 _ZTS9BgMgrBase kind:data(any) addr:0x020e6508 weak
 _ZTI9BgMgrBase kind:data(any) addr:0x020e6514 weak
-@7307 kind:data(any) addr:0x020e651c local
-@7308 kind:data(any) addr:0x020e6530 local
-@7309 kind:data(any) addr:0x020e6538 local
-@7310 kind:data(any) addr:0x020e6554 local
+@3701 kind:data(any) addr:0x020e651c local
+@3702 kind:data(any) addr:0x020e6530 local
+@3703 kind:data(any) addr:0x020e6538 local
+@3704 kind:data(any) addr:0x020e6554 local
 _ZTIN3HSN7ObjLinkI7PokemonEE kind:data(any) addr:0x020e6570 weak
 _ZTS7Pokemon kind:data(any) addr:0x020e6578 weak
 gFlyObjDescName kind:data(any) addr:0x020e6584 local
@@ -6880,7 +6880,7 @@ gAbilityTailName kind:data(any) addr:0x020e69e4 local
 gStandSebireName kind:data(any) addr:0x020e69f4 local
 gAbilitySebireName kind:data(any) addr:0x020e6a04 local
 gSegmentAnimNames kind:data(any) addr:0x020e6a14 local
-@8766 kind:data(any) addr:0x020e6a34 local
+@8711 kind:data(any) addr:0x020e6a34 local
 gHaganeilHitAreaDefs kind:data(any) addr:0x020e6a3c local
 _ZTI11TPTargetMgr kind:data(any) addr:0x020e6a74 weak
 _ZTS11TPTargetMgr kind:data(any) addr:0x020e6a7c weak

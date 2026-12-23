@@ -1,30 +1,10 @@
 #include "Pokemon/move_target_and_line_search.h"
 #include "Player/player_position.h"
-#include "Character/spawns_from_character.h"
 #include "Map/map_origin_get.h"
-#include "Pokemon/hit_rate.h"
-#include "Character/character.h"
-#include "types.h"
-#include "Pokemon/pokemon.h"
-#include "Math/map_random.h"
 #include "fixed_arctangent.h"
-#include "Sprite/billboard.h"
 #include "Yakumono/yakumono.h"
-#include "Pokemon/pokemon_speeds_and_rest_times.h"
-#include "Pokemon/pokemon_record_values.h"
-#include "Pokemon/pokemon_data_table.h"
-#include "Map/map_spawn_mgr_and_fgm_handles.h"
-#include "Map/map.h"
-#include "Map/spawn_slot.h"
-#include "Player/player_states_and_movement.h"
-#include "Pokemon/carry_and_condition_starts.h"
-#include "Map/map_screen_position.h"
-#include "Mode/mode_mgr_classes.h"
-#include "Graphics/screen_point.h"
-#include "Character/character_mgr.h"
-#include "Capture/line_end_map_positions.h"
 #include "Math/wrap_radians.h"
-#include "Math/sin_cos.h"
+#include "Pokemon/pokemon.h"
 
 Vec3 GetFocusPosition(Pokemon *object) {
     Vec3 position;
@@ -103,8 +83,6 @@ Vec3 PickOffViewPoint(Pokemon *actor) {
     }
     return point;
 }
-
-static inline s32 GetFocusHeading(Pokemon *pokemon);
 
 Vec3 GetPointPastFocus(Pokemon *pokemon) {
     s32 distance = pokemon->mRecord->mSize;

@@ -1,12 +1,5 @@
-#include "Pokemon/state_shrink_ring.h"
-#include "Pokemon/pokemon_state_set.h"
-#include "Pokemon/pokemon_hit.h"
-#include "Pokemon/pokemon_facing_and_animation.h"
-#include "Pokemon/pokemon_record_values.h"
-#include "Pokemon/carry_and_condition_starts.h"
-#include "Capture/capture_line_class.h"
-#include "Pokemon/state_captured.h"
-#include "Character/character_mgr.h"
+#include "types.h"
+#include "Pokemon/pokemon.h"
 #include "Map/map.h"
 
 #pragma thumb on

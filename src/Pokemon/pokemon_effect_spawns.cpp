@@ -1,19 +1,8 @@
 #include "Pokemon/pokemon_effect_spawns.h"
 #include "Map/map.h"
-#include "Pokemon/hit_rate.h"
 #include "Effect/effect_mgr_by_serial_and_owner.h"
-#include "Effect/effect_handle.h"
-#include "Math/vector_arithmetic.h"
-#include "Pokemon/pokemon_record_values.h"
-#include "Pokemon/carry_and_condition_starts.h"
-#include "Character/spawns_from_character.h"
-#include "Player/player_states_and_movement.h"
 #include "Collision/map_collision.h"
-#include "Effect/effect_stop_by_serial.h"
-#include "Pokemon/pokemon_state_set.h"
-#include "Pokemon/pokemon_position_and_distance.h"
-#include "Pokemon/pokemon_facing_and_animation.h"
-#include "Effect/effect_finish_find_by_id_owner.h"
+#include "Pokemon/pokemon.h"
 
 void Pokemon::StopRecordEffect() {
     GetNoInKind();

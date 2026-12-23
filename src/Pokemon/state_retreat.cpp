@@ -1,14 +1,10 @@
-#include "Pokemon/pokemon_facing_and_animation.h"
-#include "Pokemon/state_retreat.h"
-#include "Pokemon/states_attack_and_spawn.h"
-#include "Pokemon/pokemon_state_set.h"
-#include "Pokemon/carry_and_condition_starts.h"
+#include "types.h"
+#include "Pokemon/pokemon.h"
+#include "Pokemon/hit_rate.h"
+#include "Pokemon/pokemon_effect_spawns.h"
 #include "Player/player_position.h"
 #include "Character/spawns_from_character.h"
-#include "Pokemon/pokemon_movement.h"
-#include "types.h"
 #include "Math/wrap_radians.h"
-#include "Pokemon/pokemon.h"
 #include "Math/sin_cos.h"
 
 #pragma thumb on

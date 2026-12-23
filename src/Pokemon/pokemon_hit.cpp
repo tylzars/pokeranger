@@ -1,20 +1,8 @@
 #include "Pokemon/pokemon_hit.h"
-#include "Pokemon/hit_rate.h"
-#include "fixed_divide_and_square_root.h"
 #include "Save/game_data.h"
-#include "Pokemon/pokemon_state_set.h"
-#include "Pokemon/carry_and_condition_starts.h"
-#include "Collision/hit_area_class.h"
-#include "Effect/effect_emitter.h"
 #include "Collision/hit_area.h"
-#include "Math/vector_arithmetic.h"
-#include "Pokemon/hit_state_effects.h"
-#include "Effect/effect_control.h"
-#include "Effect/polygon_effect_spawn_and_list.h"
-#include "Pokemon/pokemon_effect_spawns.h"
-#include "Effect/effect_handle.h"
 #include "Effect/polygon_effect.h"
-#include "Effect/effect_stop_by_serial.h"
+#include "Pokemon/pokemon.h"
 
 // Percent rate for a hit type, 0 for none.
 u32 Pokemon::GetHitRate(u32 hitType) {

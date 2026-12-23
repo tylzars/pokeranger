@@ -1,8 +1,6 @@
-#include "Pokemon/pokemon_record_values.h"
-#include "Collision/coll_common.h"
 #include "types.h"
-#include "Pokemon/pokemon.h"
 #include "Pokemon/hit_rate.h"
+#include "Pokemon/pokemon.h"
 #include "Math/map_random.h"
 
 void Pokemon::SetCollisionEnabled(BOOL enable) {

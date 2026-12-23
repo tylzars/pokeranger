@@ -1,10 +1,5 @@
-#include "Pokemon/random_target_and_action.h"
-#include "Pokemon/pokemon_state_set.h"
+#include "types.h"
 #include "Pokemon/pokemon.h"
-#include "Character/spawns_from_character.h"
-#include "Pokemon/pokemon_record_values.h"
-#include "Math/map_random.h"
-#include "Pokemon/pokemon_hit.h"
 #include "Map/map.h"
 
 #pragma thumb on

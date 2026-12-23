@@ -1,11 +1,7 @@
-#include "Pokemon/state_run_halfway.h"
-#include "Pokemon/pokemon_movement.h"
-#include "Pokemon/pokemon_state_set.h"
+#include "types.h"
+#include "Pokemon/pokemon.h"
 #include "Pokemon/states_attack_and_spawn.h"
-#include "Pokemon/pokemon_facing_and_animation.h"
 #include "Player/player_position.h"
-#include "Pokemon/carry_and_condition_starts.h"
-#include "Math/vector_arithmetic.h"
 
 #pragma thumb on
 

@@ -1,12 +1,5 @@
-#include "Pokemon/state_captured_end.h"
-#include "Character/spawns_from_character.h"
-#include "Pokemon/hit_rate.h"
-#include "Math/map_random.h"
-#include "Pokemon/pokemon_facing_and_animation.h"
-#include "Pokemon/carry_and_condition_starts.h"
-#include "Pokemon/pokemon_state_set.h"
-#include "Pokemon/state_captured.h"
-#include "Pokemon/pokemon_record_values.h"
+#include "types.h"
+#include "Pokemon/pokemon.h"
 #include "Map/map.h"
 
 #pragma thumb on

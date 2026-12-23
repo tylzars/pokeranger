@@ -1,7 +1,5 @@
-#include "Pokemon/hit_state_effects.h"
-#include "Pokemon/pokemon_record_values.h"
-#include "Character/spawns_from_character.h"
-#include "Math/vector_arithmetic.h"
+#include "types.h"
+#include "Pokemon/pokemon.h"
 #include "Effect/effect_mgr_by_serial_and_owner.h"
 #include "Map/map.h"
 

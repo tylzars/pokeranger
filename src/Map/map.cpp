@@ -67,7 +67,6 @@
 #include "Math/random.h"
 #include "Pokemon/pokemon_effect_spawns.h"
 #include "Pokemon/carry_and_condition_starts.h"
-#include "Pokemon/states_hit_reactions.h"
 #include "Sound/stream_and_waza_sound.h"
 #include "Effect/flying_effect.h"
 #include "Collision/wall_moves_and_map_bg.h"

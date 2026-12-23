@@ -5,7 +5,9 @@
 #include "Pokemon/pokemon.h"
 #include "Capture/capture_line_edges_and_touch.h"
 #include "Sprite/capture_and_obj_draw.h"
-#include "Pokemon/state_captured.h"
+#include "Pokemon/pokemon_hit.h"
+#include "Pokemon/hit_rate.h"
+#include "Pokemon/carry_and_condition_starts.h"
 
 void AddRepeatLoops(CaptureLine *line, Pokemon *character, s32 loopCharacterCount);
 void UpdateRepeatLoops(CaptureLine *line);

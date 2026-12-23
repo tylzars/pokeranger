@@ -1,15 +1,12 @@
-#include "Pokemon/pokemon_facing_and_animation.h"
+#include "types.h"
 #include "Pokemon/pokemon.h"
-#include "Player/player_states_and_movement.h"
+#include "Pokemon/hit_rate.h"
 #include "Collision/map_collision.h"
 #include "Sound/sound_mgr.h"
-#include "Character/character.h"
-#include "Character/character_mgr.h"
 #include "Pokemon/carry_and_condition_starts.h"
 #include "fixed_arctangent.h"
 #include "Math/wrap_radians.h"
 #include "Player/player_position.h"
-#include "Pokemon/pokemon_record_values.h"
 
 void Pokemon::PlayLandingFgm() {
     u32 terrain = GetProbeTerrainAt(*this, GetPosition());

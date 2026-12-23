@@ -1,16 +1,7 @@
 #include "Pokemon/record_effect_spawn.h"
-#include "Pokemon/pokemon_facing_and_animation.h"
-#include "Pokemon/pokemon_position_and_distance.h"
-#include "Pokemon/carry_and_condition_starts.h"
 #include "Math/wrap_radians.h"
-#include "Math/map_random.h"
-#include "Character/spawns_from_character.h"
-#include "Weather/smoke_starts.h"
-#include "Pokemon/pokemon_hit.h"
-#include "Character/character.h"
-#include "types.h"
-#include "Pokemon/pokemon.h"
 #include "Map/map.h"
+#include "Pokemon/pokemon.h"
 
 static const EffectWeight gEffectWeights[8] = {
     {50, 15}, {52, 5}, {53, 5}, {74, 20}, {276, 20}, {75, 20}, {77, 15}, {0, 0},

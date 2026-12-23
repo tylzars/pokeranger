@@ -1,10 +1,6 @@
-#include "Pokemon/pokemon_scripted_actions.h"
-#include "Character/character_handle.h"
-#include "Message/message_window.h"
-#include "Pokemon/pokemon_position_and_distance.h"
-#include "Pokemon/pokemon_hit.h"
-#include "Pokemon/pokemon_state_set.h"
-#include "Pokemon/pokemon_record_values.h"
+#include "types.h"
+#include "Character/character_mgr.h"
+#include "Pokemon/pokemon.h"
 #include "Trial/trial.h"
 
 #pragma thumb on

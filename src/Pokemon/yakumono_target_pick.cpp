@@ -1,8 +1,5 @@
-#include "Pokemon/yakumono_target_pick.h"
-#include "Character/spawns_from_character.h"
-#include "Pokemon/pokemon_speeds_and_rest_times.h"
-#include "Pokemon/carry_and_condition_starts.h"
-#include "Map/map.h"
+#include "types.h"
+#include "Pokemon/pokemon.h"
 #include "Yakumono/yakumono.h"
 
 #pragma thumb on
