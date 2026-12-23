@@ -178,7 +178,7 @@ s32 UnkStruct_020a2fb4::func_020a375c(s32) {
     if (u != 0) {
         Unk02040018E *q = u->mUnk_2f8;
         if (q != 0) {
-            s32 r = func_0205687c(q->mUnk_04, x);
+            Unk02056854B *r = func_0205687c(q->mUnk_04, x);
             Vec3 w = func_02050244(q, r);
             s32 k = func_020501e4(q, r);
             u->vfunc_128(&w);

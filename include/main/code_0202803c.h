@@ -15,6 +15,8 @@ class LineFlash;
 #include "main/code_0204307c.h"
 #include "main/code_020b1064.h"
 
+class UnkStruct_02028da8;
+
 class CaptureEffect : public Billboard {
 public:
     CaptureEffect();
@@ -74,10 +76,6 @@ struct Unk0202817c {
     /* 0x4b8 */ Unk0202817cB *mUnk_4b8;
 };
 
-struct Unk02028d70 {
-    /* 0x00 */ u8 pad_00[0x30];
-};
-
 void func_0202803c(Unk02028004 *a);
 void func_02028064(Unk02028004 *a, Unk02027124C *b);
 void func_020280a4(Unk02028004 *a, Unk02027124C *b, u16 c);
@@ -104,5 +102,5 @@ s32 func_02028b14(Unk02028004 *a);
 s32 func_02028c7c(u32 a);
 void func_02028cd4(const char *a, void **b, Unk02007048B **c);
 void func_02028d54(Billboard *a);
-void func_02028d70(Unk02028d70 *a);
-void func_02028d8c(Unk02028d70 *a);
+void func_02028d70(UnkStruct_02028da8 *a);
+void func_02028d8c(UnkStruct_02028da8 *a);

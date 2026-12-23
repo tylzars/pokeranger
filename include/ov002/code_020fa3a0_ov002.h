@@ -1,5 +1,7 @@
 #pragma once
 
+struct Unk02056854B;
+
 #include "types.h"
 
 struct Unk02003260C;
@@ -315,7 +317,7 @@ struct Unk020fb90c {
     void func_ov002_020fb854(BOOL a);
     void func_ov002_020fb898(s32 a, Unk02003260A *b, u8 c);
     s32 func_ov002_020fdeb4();
-    s32 func_ov002_020fe284(s32 a, MapSnatch *b);
+    s32 func_ov002_020fe284(Unk02056854B *a, MapSnatch *b);
     s32 func_ov002_020fe4a4(s32 a);
     s32 func_ov002_020fe4c8(s32 a);
     s32 func_ov002_020fe4ec(s32 a);
@@ -816,15 +818,6 @@ Unk020194b0 *func_ov002_02106210(Unk020f18ac *a, s32 b);
 Unk020f18ac *func_ov002_02106230();
 void func_ov002_021065e0(Unk020fb90c *a, Unk020519ccB *b);
 
-struct Unk02108254A {
-    /* 00 */ u8 pad_00[0xa];
-    /* 0a */ u8 mUnk_0a;
-    /* 0b */ u8 mUnk_0b;
-    /* 0c */ u8 pad_0c[0x2];
-    /* 0e */ u8 mUnk_0e;
-    /* 0f */ u8 mUnk_0f;
-};
-
 s32 func_ov002_0210a5e8(s32 a, Unk02108820C *b, Unk02003260A *c);
 s32 func_ov002_0210a7d4(UnkStruct_02007bc4 *a);
 
@@ -1068,7 +1061,7 @@ public:
     s32 func_ov002_02108048(s32 b);
     s32 func_ov002_021080ac(s32 b, s32 c);
     void func_ov002_02108238();
-    s32 func_ov002_02108254(s32 b, s32 c, Unk02040018E *d, s32 e, s32 f);
+    s32 func_ov002_02108254(s32 b, Unk02056854B *c, Unk02040018E *d, s32 e, s32 f);
     void func_ov002_0210b4c0();
     void func_ov002_0210b4f8();
     void func_ov002_0210b530();

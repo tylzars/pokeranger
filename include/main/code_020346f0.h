@@ -46,6 +46,10 @@ struct Unk020346f0E {
 };
 
 struct PokemonList {
+    PokemonList(UnkStruct_020346f0 *a)
+        : mFirst(a), mUnk_04(0), mUpdateCount(0), mDiscLatch(0), mDiscHoldTimer(0), mPrevMemberCount(0),
+          mLastStaggerNumber(0), mOddStaggerCount(0), mEvenStaggerCount(0) {}
+
     /* 0x00 */ UnkStruct_020346f0 *mFirst;
     /* 0x04 */ s32 mUnk_04;
     /* 0x08 */ s32 mUpdateCount;
@@ -325,8 +329,7 @@ public:
 
 class UnkStruct_020346f0 {
 public:
-    virtual void vfunc_0();
-    virtual void vfunc_1();
+    virtual ~UnkStruct_020346f0();
     virtual int vfunc_2();
     virtual s32 vfunc_3();
     virtual int vfunc_4();
@@ -1095,6 +1098,18 @@ public:
     int func_020444f4();
     void func_02044504(u32 b);
     void func_0204462c(s32 b, s32 c, Vec3 *d);
+};
+
+class Unk020519ccK {
+public:
+    Unk020519ccK(UnkStruct_020346f0 *a) : mUnk_00(a) {}
+    ~Unk020519ccK() {
+        while (mUnk_00 != 0) {
+            delete mUnk_00;
+        }
+    }
+
+    /* 00 */ UnkStruct_020346f0 *mUnk_00;
 };
 
 extern UnkStruct_020f18c8 *data_020f18c8;

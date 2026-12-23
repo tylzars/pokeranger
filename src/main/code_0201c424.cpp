@@ -229,7 +229,7 @@ Unk02040018E *func_0201c46c(Unk0201c46c *a) {
     z.z = 0;
     if (e != 0) {
         for (i = 0; i < data_020f18ac->mUnk_56e2; i++) {
-            s32 q = z.x;
+            Unk02056854B *q = 0;
             s32 v = e->mUnk_0c[i];
             if (v != ~z.z) {
                 if (v == 0) {
@@ -240,7 +240,7 @@ Unk02040018E *func_0201c46c(Unk0201c46c *a) {
             if (q != 0) {
                 Vec3 u = func_02050244(r, q);
                 g = &data_020f18ac->mUnk_60dc[i];
-                func_02017bdc(g, &u, func_0201c66c(*(u8 *) (q + 10)));
+                func_02017bdc(g, &u, func_0201c66c(q->mUnk_0a));
             } else {
                 Vec3 w = func_0201bac8(r);
                 func_02017bdc(&data_020f18ac->mUnk_60dc[i], &w, z.y);

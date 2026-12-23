@@ -36,17 +36,17 @@ static inline s32 func_02028cd4_inline(FSFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-void func_02028d8c(Unk02028d70 *a) {
+void func_02028d8c(UnkStruct_02028da8 *a) {
     s32 i;
     for (i = 0; i < 4; i++) {
-        ((UnkStruct_02028ee4 *) &a[i])->func_02029078();
+        a->mUnk_00[i].func_02029078();
     }
 }
 
-void func_02028d70(Unk02028d70 *a) {
+void func_02028d70(UnkStruct_02028da8 *a) {
     s32 i;
     for (i = 0; i < 4; i++) {
-        ((UnkStruct_02028ee4 *) &a[i])->func_0202904c();
+        a->mUnk_00[i].func_0202904c();
     }
 }
 

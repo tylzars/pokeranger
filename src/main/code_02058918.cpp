@@ -339,7 +339,7 @@ void func_020594d8(Unk02059db8E *a, Unk020519ccB *b, Map *c) {
             }
         }
     }
-    for (o = *(Unk02003260A **) &c->mUnk_19a4; o != 0; o = o->mUnk_484) {
+    for (o = c->mUnk_19a4.mUnk_0000; o != 0; o = o->mUnk_484) {
         if (o->vfunc_28() == -1 && o->vfunc_08() == 6) {
             if (func_0205978c(a, b, i, 0, o) != 0) {
                 i++;

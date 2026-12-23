@@ -24,12 +24,12 @@ s32 func_0205689c(void *object, const char *name) {
     return 0;
 }
 
-s32 func_0205687c(void *object, s32 index) {
+Unk02056854B *func_0205687c(void *object, s32 index) {
     Unk0201b854G *table = *(Unk0201b854G **) ((u8 *) object + 0x350);
     if (table != NULL) {
         Unk02056854B *records = table->mUnk_14;
         if (records != NULL) {
-            return (s32) &records[index];
+            return &records[index];
         }
     }
     return 0;

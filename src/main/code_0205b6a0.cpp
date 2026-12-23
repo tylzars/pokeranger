@@ -1146,9 +1146,7 @@ UnkStruct_020346f0 *MapSpecialEnemybaseSensor::func_0205c7c8(UnkStruct_020346f0 
     if (q != 0 && b != q->mUnk_00) {
         q->mUnk_00 = b;
     }
-    if (a != 0) {
-        a->vfunc_1();
-    }
+    delete a;
     t = (UnkStruct_020346f0 *) ::new (func_020038b0(data_020f1884)) Yakumono(&s, mUnk_08);
     t->mUnk_478 = v1;
     func_02058c0c(k, (Unk02003260A *) t, s.mUnk_12);

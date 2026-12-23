@@ -87,6 +87,7 @@ public:
 #include "main/code_0205f2c4.h"
 #include "main/code_0205f778.h"
 #include "main/code_020b7ac8.h"
+#include "main/code_020346f0.h"
 
 struct Unk0204efa8A;
 struct Unk020655e0B;
@@ -98,8 +99,9 @@ struct Unk02048accH;
 class Map;
 class UnkStruct_020346f0;
 class UnkStruct_02053f40;
-struct PokemonList;
 struct CaptureLine;
+struct Unk02014c24;
+struct Unk02056854B;
 struct Unk02059db8E;
 struct Unk0205e7f4;
 
@@ -280,23 +282,6 @@ public:
     /* 0364 */ Unk0205e7f4 *mUnk_0364;
 };
 
-class Unk020519ccQ {
-public:
-    virtual ~Unk020519ccQ();
-};
-
-class Unk020519ccK {
-public:
-    Unk020519ccK(Unk020519ccQ *a) : mUnk_00(a) {}
-    ~Unk020519ccK() {
-        while (mUnk_00 != 0) {
-            delete mUnk_00;
-        }
-    }
-
-    /* 00 */ Unk020519ccQ *mUnk_00;
-};
-
 class Unk020519ccU : public Unk02058848A {
 public:
     Unk020519ccU(MapFgmHandle *a, s32 b) {
@@ -431,7 +416,7 @@ public:
     virtual void vfunc_8();
     virtual void vfunc_9();
     virtual PokemonList *vfunc_10();
-    virtual s32 *vfunc_11();
+    virtual PokemonList *vfunc_11();
     virtual s32 vfunc_12(UnkStruct_02053f40 *a, s32 b);
     virtual s32 vfunc_13(Vec3 *a);
     virtual void vfunc_14(Vec3 *a);
@@ -620,30 +605,6 @@ struct Unk02049e1cB {
     /* 14 */ s32 mUnk_14;
 };
 
-class Unk02049e1cE {
-public:
-    virtual void vfunc_0();
-    virtual void vfunc_1();
-    virtual void vfunc_2(s32 a);
-};
-
-class Unk02049e1cF {
-public:
-    virtual void vfunc_0();
-    virtual void vfunc_1();
-    virtual void vfunc_2();
-    virtual void vfunc_3();
-    virtual void vfunc_4();
-    virtual void vfunc_5();
-    virtual void vfunc_6();
-    virtual void vfunc_7();
-    virtual void vfunc_8();
-    virtual void vfunc_9();
-    virtual void vfunc_10();
-    virtual void vfunc_11();
-    virtual s32 vfunc_12();
-};
-
 class MapSnatch : public Map {
 public:
     static void *operator new(unsigned long a) {
@@ -658,7 +619,7 @@ public:
     virtual void vfunc_8();
     virtual void vfunc_9();
     virtual PokemonList *vfunc_10();
-    virtual s32 *vfunc_11();
+    virtual PokemonList *vfunc_11();
     virtual Vec3 *vfunc_17();
     virtual void vfunc_18(u8 a);
     virtual void vfunc_19(s32 a);
@@ -777,17 +738,8 @@ public:
     /* 1b36 */ u8 pad_1b36[0x2];
     /* 1b38 */ UnkStruct_020b7ac8 mUnk_1b38;
     /* 1b48 */ UnkStruct_02028da8 *mUnk_1b48;
-    /* 1b4c */ s32 mUnk_1b4c;
-    /* 1b50 */ s32 mUnk_1b50;
-    /* 1b54 */ s32 mUnk_1b54;
-    /* 1b58 */ u8 mUnk_1b58;
-    /* 1b59 */ u8 pad_1b59[0x3];
-    /* 1b5c */ s32 mUnk_1b5c;
-    /* 1b60 */ s32 mUnk_1b60;
-    /* 1b64 */ s32 mUnk_1b64;
-    /* 1b68 */ s32 mUnk_1b68;
-    /* 1b6c */ s32 mUnk_1b6c;
-    /* 1b70 */ Unk02049e1cF *mUnk_1b70;
+    /* 1b4c */ PokemonList mUnk_1b4c;
+    /* 1b70 */ UnkStruct_020346f0 *mUnk_1b70;
     /* 1b74 */ u8 mUnk_1b74;
     /* 1b75 */ u8 mUnk_1b75;
     /* 1b76 */ u8 mUnk_1b76;
@@ -978,7 +930,7 @@ struct Unk0204efa8A {
 Unk0204efa8A func_020479ac(s16 a, Map *b, Vec3 *c);
 void func_02047960(MapMgr *a);
 s32 func_0204790c(MapMgr *a, s32 b, s32 c);
-void func_02047900(MapMgr *a, u8 *b);
+void func_02047900(MapMgr *a, Unk02014c24 *b);
 Unk02003260C *func_02047814(MapMgr *a, Unk0204efa8A *b, Unk020519ccB *c);
 Unk02003260C *func_0204774c(MapMgr *a, Unk0204efa8A *b);
 void func_020476d4(MapMgr *a, Unk02003260C *b);
@@ -1001,19 +953,6 @@ extern Unk020f4584 data_020f44b8;
 
 #include "main/code_02053f70.h"
 
-struct Unk02050244A {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ s8 mUnk_08;
-    /* 09 */ s8 mUnk_09;
-};
-
-struct Unk0204fef8A {
-    /* 00 */ u8 pad_00[0xa];
-    /* 0a */ u8 mUnk_0a;
-};
-
 u16 func_0204ff1c(MapSnatch *a);
 void func_0204ff28(MapSnatch *a, u32 b, u32 c);
 u16 func_0204ff50(MapSnatch *a);
@@ -1023,8 +962,8 @@ s32 func_02050008(void *a, u32 b);
 s32 func_0205008c(void *a, u32 b);
 s32 func_02050110(void *a, u32 b);
 s32 func_0205017c(void *a, u32 b);
-s32 func_020501e4(void *a, s32 b);
-Vec3 func_02050244(void *a, s32 b);
+s32 func_020501e4(void *a, Unk02056854B *b);
+Vec3 func_02050244(void *a, Unk02056854B *b);
 s32 func_020502bc(Unk02040018E *a, s32 b);
 void func_02050318(Unk02040018E *a, s32 b, s32 c);
 Vec3 func_0205032c(Unk02040018E *a, s32 b);
