@@ -858,8 +858,8 @@ public:
     virtual s32 func_v13(s32 a, s32 b, s32 c);
     virtual s32 func_v14(s32 a, s32 b, const char *c, s32 d);
     virtual s32 func_v15(s32 a, s32 b, Pokemon *c, u8 d, u8 e);
-    virtual s32 func_v16(s32 a, s32 b, u8 c, u8 d);
-    virtual s32 func_v17(s32 a, s32 b, const char *c, s32 d);
+    virtual s32 RequestIndexedMapChange(s32 a, s32 b, u8 c, u8 d);
+    virtual s32 RequestMapChangeWithArrival(s32 a, s32 b, const char *c, s32 d);
     virtual s32 func_v18(s32 a, s32 b, u8 c);
     virtual s32 func_v19(s32 a, s32 b);
     virtual s32 func_v20(s32 a);

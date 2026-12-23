@@ -13,6 +13,7 @@
 #include "main/code_02002e00.h"
 #include "main/code_020b1218.h"
 #include "main/code_02004768.h"
+#include "main/code_0201dba4.h"
 
 #pragma thumb off
 
@@ -247,24 +248,24 @@ void UnkStruct_02007bc4::func_02008194() {
     }
 }
 
-s32 UnkStruct_02007bc4::func_0200818c() {
+s32 ModeBase::func_v51(s32 player, Vec3 *position, Unk0210b404B *character) {
     return 0;
 }
 
-s32 UnkStruct_02007bc4::func_02008160(s32 a, s32 b, s32 c) {
-    if (mUnk_64) {
-        return mUnk_64->vfunc_51(a, b, c);
+s32 ModeMgr::func_v51(s32 player, Vec3 *position, Unk0210b404B *character) {
+    if (mUnk_00064 != NULL) {
+        return mUnk_00064->func_v51(player, position, character);
     }
     return 0;
 }
 
-s32 UnkStruct_02007bc4::func_02008158() {
+s32 ModeBase::func_v52(s32 player, Vec3 *position, Unk0210b404B *character) {
     return 0;
 }
 
-s32 UnkStruct_02007bc4::func_0200812c(s32 a, s32 b, s32 c) {
-    if (mUnk_64) {
-        return mUnk_64->vfunc_52(a, b, c);
+s32 ModeMgr::func_v52(s32 player, Vec3 *position, Unk0210b404B *character) {
+    if (mUnk_00064 != NULL) {
+        return mUnk_00064->func_v52(player, position, character);
     }
     return 0;
 }

@@ -61,18 +61,10 @@
 #include "main/code_020b494c.h"
 #include "main/code_020346f0.h"
 #include "main/code_020296f4.h"
+#include "main/code_02000b88_a.h"
+#include "main/code_020e89dc.h"
 
 #pragma thumb off
-
-extern "C" void _ZN7ModeMgrD0Ev(ModeMgr *a);
-
-void func_0201f8c8(ModeMgr *a) {
-    a->ModeMgr::~ModeMgr();
-}
-
-void func_0201f8ac(ModeMgr *a) {
-    _ZN7ModeMgrD0Ev(a);
-}
 
 template <class F, class M> Mode *Factory<F, M>::func_v0() {
     return new M();
@@ -80,19 +72,19 @@ template <class F, class M> Mode *Factory<F, M>::func_v0() {
 
 #pragma thumb on
 
+FactoryModeTravel *data_020f18e0;
+FactoryModeCopyright *data_020f18e4;
+FactoryModeField *data_020f18f8;
+FactoryModeCommu *data_020f18d0;
+FactoryModeDistselect *data_020f18f0;
+FactoryModeWarning *data_020f18e8;
+FactoryModeLetter *data_020f18ec;
 FactoryModeTitle *data_020f18fc;
 FactoryModeNameselect *data_020f18f4;
-FactoryModeWarning *data_020f18e8;
-FactoryModeField *data_020f18f8;
-FactoryModeCopyright *data_020f18e4;
-FactoryModeLetter *data_020f18ec;
 FactoryModeCheckSystem *data_020f18d4;
-FactoryModeDictionary *data_020f18cc;
-FactoryModeStaffroll *data_020f18dc;
-FactoryModeDistselect *data_020f18f0;
 FactoryModeSaveComplete *data_020f18d8;
-FactoryModeTravel *data_020f18e0;
-FactoryModeCommu *data_020f18d0;
+FactoryModeStaffroll *data_020f18dc;
+FactoryModeDictionary *data_020f18cc;
 UnkStruct_020f18c8 *data_020f18c8;
 
 UnkStruct_0201f3d0 *func_0201f4d4(UnkStruct_0201f3d0 *a) {

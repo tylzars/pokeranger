@@ -33,6 +33,7 @@
 #include "main/code_02007bc4.h"
 #include "main/code_02001afc.h"
 #include "highest_bit.h"
+#include "main/code_020dc684.h"
 
 static const u16 gTravelShinePalette[2] = {0x7fff, 0x7fff};
 static const u8 gTravelShineTexels[128] = {

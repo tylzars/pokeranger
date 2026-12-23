@@ -67,10 +67,6 @@ public:
     virtual void vfunc_194();
     virtual s32 vfunc_198();
 
-    s32 func_0200812c(s32 a, s32 b, s32 c);
-    s32 func_02008158();
-    s32 func_02008160(s32 a, s32 b, s32 c);
-    s32 func_0200818c();
     void func_02008194();
     s32 func_0200820c(s32 param_1);
     void func_0200827c();
@@ -92,10 +88,6 @@ public:
     s32 func_02008918();
     s32 HoldInState12();
     s32 func_02008968(s32 a);
-    s32 RequestIndexedMapChange(s32 a, s32 b, s32 c, u8 d);
-    s32 NopModeBaseIndexedMapChange();
-    s32 RequestMapChangeWithArrival(s32 a, s32 b, s32 c, s32 d);
-    s32 NopModeBaseMapChangeWithArrival();
     s32 func_02008ac0();
     void CollideWithHitAreas();
     void func_02004204(s32 b);

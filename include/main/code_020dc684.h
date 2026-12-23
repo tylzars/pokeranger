@@ -1,9 +1,7 @@
 #pragma once
 
 #include "types.h"
-
-static const s32 data_02000b88_a[4] = {0xc00, -0xc00, -0x1000, 0x1000};
-
+#include "main/code_02000b88_a.h"
 #include "main/code_020e89dc.h"
 #include "main/code_020e3ec4.h"
 

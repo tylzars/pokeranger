@@ -2,6 +2,12 @@
 
 #include "types.h"
 
+class ModeFade {
+public:
+    ModeFade();
+    ~ModeFade();
+};
+
 void StartSubScreenFadeToWhite(void *mgr, s32 frames);
 
 void StartSubFadeToBlack(void *fade, s32 frames);
@@ -87,9 +93,3 @@ extern s32 data_020f1910;
 void StartScreenFade(void *fade, s32 screen, s32 state, s32 frames, s32 delay);
 
 void StartMainScreenFadeToWhite(void *mgr, s32 frames);
-
-class ModeFade {
-public:
-    ModeFade();
-    ~ModeFade();
-};

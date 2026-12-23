@@ -274,8 +274,8 @@ _ZN9ModeField8func_v21Ei kind:function(thumb,size=0x20) addr:0x02107774
 _ZN9ModeField8func_v20Ei kind:function(thumb,size=0x20) addr:0x02107794
 _ZN9ModeField8func_v19Eii kind:function(thumb,size=0x24) addr:0x021077b4
 _ZN9ModeField8func_v18Eiih kind:function(thumb,size=0x24) addr:0x021077d8
-_ZN9ModeField8func_v17EiiPKci kind:function(thumb,size=0x28) addr:0x021077fc
-_ZN9ModeField8func_v16Eiihh kind:function(thumb,size=0x30) addr:0x02107824
+_ZN9ModeField27RequestMapChangeWithArrivalEiiPKci kind:function(thumb,size=0x28) addr:0x021077fc
+_ZN9ModeField23RequestIndexedMapChangeEiihh kind:function(thumb,size=0x30) addr:0x02107824
 _ZN9ModeField8func_v15EiiP7Pokemonhh kind:function(thumb,size=0x2c) addr:0x02107854
 _ZN9ModeField8func_v14EiiPKci kind:function(thumb,size=0x28) addr:0x02107880
 _ZN9ModeField8func_v13Eiii kind:function(thumb,size=0x24) addr:0x021078a8
@@ -389,7 +389,7 @@ _ZThn52_N9ModeField9StartDragEi kind:function(thumb,size=0x1c) addr:0x0210c4a8 w
 _ZThn52_N9ModeFieldD1Ev kind:function(thumb,size=0x1c) addr:0x0210c4c4 weak
 gBlackColor kind:data(any) addr:0x0210c4e0 local
 gEncountWipeNames kind:data(any) addr:0x0210c4e4 local
-@14638 kind:data(any) addr:0x0210c4f0 local
+@14624 kind:data(any) addr:0x0210c4f0 local
 data_ov002_0210c520 kind:data(any) addr:0x0210c520 local
 data_ov002_0210c524 kind:data(any) addr:0x0210c524 local
 data_ov002_0210c528 kind:data(any) addr:0x0210c528 local
@@ -398,9 +398,9 @@ _ZTIN9ModeField15TPTargetHpgaugeE kind:data(any) addr:0x0210c538 weak
 _ZTI13ModeFieldInit kind:data(any) addr:0x0210c544 weak
 gStandObjDescName kind:data(any) addr:0x0210c550 local
 _ZTS13ModeFieldInit kind:data(any) addr:0x0210c560 weak
-@8064 kind:data(any) addr:0x0210c570 local
-@8065 kind:data(any) addr:0x0210c584 local
-@8066 kind:data(any) addr:0x0210c598 local
+@8050 kind:data(any) addr:0x0210c570 local
+@8051 kind:data(any) addr:0x0210c584 local
+@8052 kind:data(any) addr:0x0210c598 local
 _ZTSN9ModeField15TPTargetHpgaugeE kind:data(any) addr:0x0210c5ac weak
 _ZTI9ModeField kind:data(any) addr:0x0210c5cc weak
 _ZTVN9ModeField15TPTargetHpgaugeE kind:data(any) addr:0x0210c5ec
@@ -408,11 +408,11 @@ data_ov002_0210c5f4 kind:data(any) addr:0x0210c5f4
 _ZTV9ModeField kind:data(any) addr:0x0210c610
 data_ov002_0210c618 kind:data(any) addr:0x0210c618
 data_ov002_0210c834 kind:data(any) addr:0x0210c834
-@16350 kind:data(any) addr:0x0210c870 local
-@16351 kind:data(any) addr:0x0210c884 local
-@16352 kind:data(any) addr:0x0210c894 local
-@23304 kind:data(any) addr:0x0210c8a4 local
-@23305 kind:data(any) addr:0x0210c8a8 local
+@16336 kind:data(any) addr:0x0210c870 local
+@16337 kind:data(any) addr:0x0210c884 local
+@16338 kind:data(any) addr:0x0210c894 local
+@23290 kind:data(any) addr:0x0210c8a4 local
+@23291 kind:data(any) addr:0x0210c8a8 local
 _ZTV13ModeFieldInit kind:data(any) addr:0x0210c8ac weak
 data_ov002_0210c8b4 kind:data(any) addr:0x0210c8b4
 _ZZN11Unk020fb90c26func_ov002_020fe8b8_inlineEvEs kind:data(any) addr:0x0210ca94 weak

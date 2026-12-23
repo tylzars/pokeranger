@@ -478,7 +478,7 @@ void ModeField::func_v5(s32 b, s32 c) {
 void ModeField::func_v4(s32 b, u8 c) {
     u16 playerIndex = gGameData->mLocalPlayerIndex;
     func_v3();
-    func_v16(playerIndex, b, c, 0);
+    RequestIndexedMapChange(playerIndex, b, c, 0);
     ReleasePlayerMaps();
     gMissionData->mUnk_002 = -1;
     func_ov002_0210b854(playerIndex, b);
@@ -2994,7 +2994,7 @@ s32 ModeField::func_v15(s32 playerIndex, s32 b, Pokemon *c, u8 d, u8 e) {
     return 1;
 }
 
-s32 ModeField::func_v16(s32 playerIndex, s32 b, u8 c, u8 d) {
+s32 ModeField::RequestIndexedMapChange(s32 playerIndex, s32 b, u8 c, u8 d) {
     Unk020fb90c *player = mPlayers[playerIndex];
     if (player != 0) {
         return player->func_ov002_020fe880(b, c, d);
@@ -3002,7 +3002,7 @@ s32 ModeField::func_v16(s32 playerIndex, s32 b, u8 c, u8 d) {
     return 0;
 }
 
-s32 ModeField::func_v17(s32 playerIndex, s32 b, const char *c, s32 d) {
+s32 ModeField::RequestMapChangeWithArrival(s32 playerIndex, s32 b, const char *c, s32 d) {
     Unk020fb90c *player = mPlayers[playerIndex];
     if (player != 0) {
         return player->func_ov002_020fe81c(b, c, d);

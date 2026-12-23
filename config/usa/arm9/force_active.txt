@@ -80,3 +80,4 @@ _ZN18UnkStruct_02007bc413func_02008744EP4Vec3
 _ZN18UnkStruct_02007bc413func_02010718Ei
 _ZN18UnkStruct_02007bc49vfunc_14cEP7HitArea
 func_01ff97a8
+_ZN7ModeMgr13func_0201e8d0Ev

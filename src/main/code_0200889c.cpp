@@ -1,6 +1,7 @@
 #include "main/code_02058828.h"
 #include "main/code_0200889c.h"
 #include "main/code_0200f410.h"
+#include "main/code_0201dba4.h"
 #include "main/code_0201f8d4.h"
 #include "main/code_0200db4c.h"
 #include "main/code_02047210.h"
@@ -71,26 +72,26 @@ s32 UnkStruct_02007bc4::func_02008ac0() {
     return 1;
 }
 
-s32 UnkStruct_02007bc4::NopModeBaseMapChangeWithArrival() {
+s32 ModeBase::RequestMapChangeWithArrival(s32 playerIndex, s32 mapId, const char *recordName, s32 arrivalKind) {
     return 0;
 }
 
-s32 UnkStruct_02007bc4::RequestMapChangeWithArrival(s32 playerIndex, s32 mapId, s32 recordName, s32 arrivalKind) {
-    if (mUnk_64 == NULL) {
+s32 ModeMgr::RequestMapChangeWithArrival(s32 playerIndex, s32 mapId, const char *recordName, s32 arrivalKind) {
+    if (mUnk_00064 == NULL) {
         return 0;
     }
-    return mUnk_64->vfunc_17(playerIndex, mapId, recordName, arrivalKind);
+    return mUnk_00064->RequestMapChangeWithArrival(playerIndex, mapId, recordName, arrivalKind);
 }
 
-s32 UnkStruct_02007bc4::NopModeBaseIndexedMapChange() {
+s32 ModeBase::RequestIndexedMapChange(s32 playerIndex, s32 mapIndex, u8 recordIndex, u8 usesRecord) {
     return 0;
 }
 
-s32 UnkStruct_02007bc4::RequestIndexedMapChange(s32 playerIndex, s32 mapIndex, s32 recordIndex, u8 usesRecord) {
-    if (mUnk_64 == NULL) {
+s32 ModeMgr::RequestIndexedMapChange(s32 playerIndex, s32 mapIndex, u8 recordIndex, u8 usesRecord) {
+    if (mUnk_00064 == NULL) {
         return 0;
     }
-    return mUnk_64->vfunc_16(playerIndex, mapIndex, recordIndex, usesRecord);
+    return mUnk_00064->RequestIndexedMapChange(playerIndex, mapIndex, recordIndex, usesRecord);
 }
 
 s32 UnkStruct_02007bc4::func_02008968(s32 spawnId) {
