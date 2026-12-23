@@ -10106,7 +10106,7 @@ from:0x0205c172 kind:thumb_call to:0x0205dbbc module:main
 from:0x0205c1a4 kind:thumb_call to:0x0205c3f4 module:main
 from:0x0205c1e4 kind:load to:0x020f18ac module:main
 from:0x0205c1f4 kind:load to:0x020f18c8 module:main
-from:0x0205c1f8 kind:load to:0x020ddb54 module:main
+from:0x0205c1f8 kind:load to:0x020ddb4c add:0x8 module:main
 from:0x0205c20e kind:thumb_call_arm to:0x020b20b0 module:main
 from:0x0205c214 kind:thumb_call to:0x0205dbd4 module:main
 from:0x0205c21a kind:thumb_call_arm to:0x020b20cc module:main

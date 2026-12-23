@@ -1,3 +1,4 @@
+#include "main/code_020dc684.h"
 #include "main/code_0201c424.h"
 #include "main/code_0205b6a0.h"
 #include "main/code_0205a898.h"
@@ -78,11 +79,20 @@
 #define VARIABLE_KIRI_BLACK_SHOWN 0x100073
 #define VARIABLE_ENEMYBASE_SENSOR_STATE 0x1000f
 
-static const SunlightCell gSunlightCellsMap262[2] = {{0x1ca, 0xfd}, {0, 0}};
+static const DragonFireTiming gDragonFireTimingTable[9] = {
+    {0, 120, 120, 30, 60},   {30, 120, 120, 30, 60},  {60, 120, 120, 30, 60},
+    {110, 120, 120, 30, 60}, {140, 120, 120, 30, 60}, {170, 120, 120, 30, 60},
+    {220, 120, 120, 30, 60}, {250, 120, 120, 30, 60}, {280, 120, 120, 30, 60},
+};
 
 static const SunlightCell gSunlightCellsMap29[2] = {{0x474, 0x288}, {0, 0}};
 
 static const SunlightCell gSunlightCellsMap74[2] = {{0x80, 0xa4}, {0, 0}};
+
+static const SunlightCell gSunlightCellsMap262[2] = {{0x1ca, 0xfd}, {0, 0}};
+
+// The middle of the white mist on the tide map, from the map's origin.
+static const Vec3 gSeaTideKiriCenter = {0xd8c00, 0, 0x9d200};
 
 // The only row is all zero, so no tide point is built.
 static const SeaTidePointRow gSeaTidePointTable[1] = {{0, 0, 0, 0, 0}};
@@ -94,12 +104,6 @@ static const EnemybaseSensorRow gEnemybaseSensorTable[5] = {
     {0x4002, 1, {0}, 90, 150, 210, 0},
     {0x4003, 0, {0}, 30, 150, 210, 0},
     {0, 0, {0}, 0, 0, 0, 0},
-};
-
-static const DragonFireTiming gDragonFireTimingTable[9] = {
-    {0, 120, 120, 30, 60},   {30, 120, 120, 30, 60},  {60, 120, 120, 30, 60},
-    {110, 120, 120, 30, 60}, {140, 120, 120, 30, 60}, {170, 120, 120, 30, 60},
-    {220, 120, 120, 30, 60}, {250, 120, 120, 30, 60}, {280, 120, 120, 30, 60},
 };
 
 inline MapFgmHandle::MapFgmHandle() {
@@ -1084,6 +1088,12 @@ void MapSpecialForest2::UpdateWeather() {
     }
 }
 
+MapSpecialUnused::MapSpecialUnused(Map *map) : MapSpecial(map) {}
+
+MapSpecialUnused::~MapSpecialUnused() {}
+
+void MapSpecialUnused::NopMapSpecialUnused() {}
+
 MapSpecialEnemybaseSensor::MapSpecialEnemybaseSensor(Map *map) : MapSpecial(map) {
     s32 i;
     mTriggeredSpawnId = -1;
@@ -1420,7 +1430,7 @@ void MapSpecialSeaTide::UpdateWeather() {
         Map *map = mMap;
         Vec3 delta;
         delta = lookAt;
-        Vec3 offset = {0xd8c00, 0, 0x9d200};
+        Vec3 offset = gSeaTideKiriCenter;
         Vec3 origin;
         Vec3 originCopy = map->mOrigin;
         origin = originCopy;

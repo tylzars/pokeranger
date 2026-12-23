@@ -84,8 +84,8 @@ public:
     /* a5e */ u8 mKeyWaitPending;
     /* a5f */ u8 pad_a5f[0x1];
     /* a60 */ s32 mKeyDownFrames;
-    /* a64 */ void (*mUploadScreenMapFunc)(void *, s32, s32);
-    /* a68 */ void (*mUploadCharsFunc)(void *, s32, s32);
+    /* a64 */ void (*mUploadScreenMapFunc)(s32 source, s32 offset, s32 size);
+    /* a68 */ void (*mUploadCharsFunc)(s32 source, s32 offset, s32 size);
 };
 
 u32 GetMsgWindowFirstTile(MsgWindow *win);
@@ -222,7 +222,7 @@ public:
     /* 52c */ MsgWindow mWindow;
     /* f98 */ s32 mWindowKind;
     /* f9c */ u8 mBorderChars[0x120];
-    /* 10bc */ HeapBlock **mCharsBlock;
+    /* 10bc */ RegionBlock *mCharsBlock;
     /* 10c0 */ u8 pad_10c0[0x4];
     /* 10c4 */ s32 mBgNumber;
     /* 10c8 */ u8 mPalette[0x20];
@@ -246,3 +246,4 @@ void AddMsgWindow(MsgWindowMgr *mgr, MsgWindow *win);
 void UploadMsgWindows(MsgWindowMgr *mgr);
 void UpdateMsgWindows(MsgWindowMgr *mgr);
 void ReleaseMsgWindowVram(MsgWindowMgr *mgr);
+void InitMsgWindow(MsgWindowMgr *mgr, MsgWindow *win, s32 bgNumber, s32 width, s32 height, s32 hasBorder);

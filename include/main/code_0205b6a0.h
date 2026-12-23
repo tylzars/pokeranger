@@ -250,6 +250,14 @@ public:
     /* 86 */ u16 mFadeFrameCount;
 };
 
+// No map uses it.
+class MapSpecialUnused : public MapSpecial {
+public:
+    MapSpecialUnused(Map *a);
+    virtual ~MapSpecialUnused();
+    virtual void NopMapSpecialUnused();
+};
+
 class MapSpecialEnemybaseSensor : public MapSpecial {
 public:
     MapSpecialEnemybaseSensor(Map *a);

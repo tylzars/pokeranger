@@ -25,10 +25,14 @@
 #include "main/code_020b44a0.h"
 #include "main/code_02029e68.h"
 #include "main/code_0201cff4.h"
+#include "main/code_0209aaf8.h"
+#include "main/code_02053f70.h"
+#include "main/code_020b51f8.h"
+#include "main/code_0201c9a8.h"
+#include "main/code_02098a3c.h"
+#include "main/code_020dc684.h"
 
 MsgWindowMgr *gMsgWindowMgr;
-
-#include "main/code_020e89dc.h"
 
 KeyWaitObj::KeyWaitObj() : ObjBase(0, 0) {
     LoadDataFile("obj_next_msg.dat");
@@ -101,14 +105,15 @@ void UploadMsgWindow(MsgWindow *msgWindow) {
     if (msgWindow->mCharsPending != 0) {
         DC_FlushRange(msgWindow->mTextPrinter.mPixels, msgWindow->mTextPrinter.mPixelsSize);
         u32 *pixels = msgWindow->mTextPrinter.mPixels;
-        msgWindow->mUploadCharsFunc(pixels, GetMsgWindowCharsOffset(msgWindow), msgWindow->mTextPrinter.mPixelsSize);
+        msgWindow->mUploadCharsFunc((s32) pixels, GetMsgWindowCharsOffset(msgWindow),
+                                    msgWindow->mTextPrinter.mPixelsSize);
         msgWindow->mCharsPending = FALSE;
     }
     if (msgWindow->mScreenMapPending != 0) {
         s32 i;
         DC_FlushRange(msgWindow->mScreenMap, GetMsgWindowScreenMapSize(msgWindow));
         for (i = 0; i < msgWindow->mHeight; i++) {
-            msgWindow->mUploadScreenMapFunc(&msgWindow->mScreenMap[msgWindow->mWidth * i],
+            msgWindow->mUploadScreenMapFunc((s32) &msgWindow->mScreenMap[msgWindow->mWidth * i],
                                             i * 64 + GetMsgWindowScreenOffset(msgWindow), msgWindow->mWidth * 2);
         }
         msgWindow->mScreenMapPending = FALSE;
@@ -408,62 +413,114 @@ void LoadMsgWindowKind(MsgWindowMgr *mgr, s32 kind) {
 
 #pragma thumb off
 
-void QueueSubBg3ScreenUpload(s32 source, s32 offset, s32 size) {
+inline void QueueSubBg3ScreenUpload(s32 source, s32 offset, s32 size) {
     QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG3_SCREEN_MAP, source, offset, size);
 }
 
-void QueueSubBg2ScreenUpload(s32 source, s32 offset, s32 size) {
+inline void QueueSubBg2ScreenUpload(s32 source, s32 offset, s32 size) {
     QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG2_SCREEN_MAP, source, offset, size);
 }
 
-void QueueSubBg1ScreenUpload(s32 source, s32 offset, s32 size) {
+inline void QueueSubBg1ScreenUpload(s32 source, s32 offset, s32 size) {
     QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG1_SCREEN_MAP, source, offset, size);
 }
 
-void QueueSubBg0ScreenUpload(s32 source, s32 offset, s32 size) {
+inline void QueueSubBg0ScreenUpload(s32 source, s32 offset, s32 size) {
     QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG0_SCREEN_MAP, source, offset, size);
 }
 
-void QueueBg1ScreenUpload(s32 source, s32 offset, s32 size) {
+inline void QueueBg1ScreenUpload(s32 source, s32 offset, s32 size) {
     QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_BG1_SCREEN_MAP, source, offset, size);
 }
 
-void QueueBg0ScreenUpload(s32 source, s32 offset, s32 size) {
+inline void QueueBg0ScreenUpload(s32 source, s32 offset, s32 size) {
     QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_BG0_SCREEN_MAP, source, offset, size);
 }
 
-void QueueSubBg3CharsUpload(s32 source, s32 offset, s32 size) {
+inline void QueueSubBg3CharsUpload(s32 source, s32 offset, s32 size) {
     QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG3_CHARS, source, offset, size);
 }
 
-void QueueSubBg2CharsUpload(s32 source, s32 offset, s32 size) {
+inline void QueueSubBg2CharsUpload(s32 source, s32 offset, s32 size) {
     QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG2_CHARS, source, offset, size);
 }
 
-void QueueSubBg1CharsUpload(s32 source, s32 offset, s32 size) {
+inline void QueueSubBg1CharsUpload(s32 source, s32 offset, s32 size) {
     QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, source, offset, size);
 }
 
-void QueueSubBg0CharsUpload(s32 source, s32 offset, s32 size) {
+inline void QueueSubBg0CharsUpload(s32 source, s32 offset, s32 size) {
     QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG0_CHARS, source, offset, size);
 }
 
-void QueueBg1CharsUpload(s32 source, s32 offset, s32 size) {
+inline void QueueBg1CharsUpload(s32 source, s32 offset, s32 size) {
     QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_BG1_CHARS, source, offset, size);
 }
 
-void QueueBg0CharsUpload(s32 source, s32 offset, s32 size) {
+inline void QueueBg0CharsUpload(s32 source, s32 offset, s32 size) {
     QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_BG0_CHARS, source, offset, size);
 }
 
 #pragma thumb on
 
+// Sets up a window on a BG: its upload functions, font, text area and colors, and the VRAM of its text and border.
+void InitMsgWindow(MsgWindowMgr *mgr, MsgWindow *win, s32 bgNumber, s32 width, s32 height, s32 hasBorder) {
+    BgLoadFunc screenMapFuncs[8] = {
+        QueueBg0ScreenUpload,    QueueBg1ScreenUpload,    QueueBg2ScreenUpload,    QueueBg3ScreenUpload,
+        QueueSubBg0ScreenUpload, QueueSubBg1ScreenUpload, QueueSubBg2ScreenUpload, QueueSubBg3ScreenUpload,
+    };
+    BgLoadFunc charsFuncs[8] = {
+        QueueBg0CharsUpload,    QueueBg1CharsUpload,    QueueBg2CharsUpload,    QueueBg3CharsUpload,
+        QueueSubBg0CharsUpload, QueueSubBg1CharsUpload, QueueSubBg2CharsUpload, QueueSubBg3CharsUpload,
+    };
+    MessageColors borderedColors = {1, 2, 15};
+    MessageColors plainColors = {1, 2, 0};
+    MessageColors *colors;
+    if (mgr->mCharsBlock == NULL) {
+        mgr->mBgNumber = bgNumber;
+        mgr->mCharsBlock = AllocBgCharsBlock(bgNumber, 0x120);
+        mgr->mPaletteBlock = AllocInRange(gRangeAllocator, 0x20, IsMainScreenBg(bgNumber));
+        DC_FlushRange(mgr->mBorderChars, 0x120);
+        charsFuncs[bgNumber]((s32) mgr->mBorderChars, GetBlockOffset(mgr->mCharsBlock), 0x120);
+        DC_FlushRange(mgr->mPalette, 0x20);
+        QueueCallThreeArgs(gCallQueue,
+                           bgNumber < 4 ? QUEUED_CALL_UPLOAD_MAIN_BG_PALETTE : QUEUED_CALL_UPLOAD_SUB_BG_PALETTE,
+                           (s32) mgr->mPalette, (*mgr->mPaletteBlock)->mStart, 0x20);
+    }
+    win->mBgNumber = bgNumber;
+    win->mWidth = width;
+    win->mHeight = height;
+    win->mHasBorder = hasBorder;
+    win->mUploadScreenMapFunc = screenMapFuncs[bgNumber];
+    win->mUploadCharsFunc = charsFuncs[bgNumber];
+    win->mBorderTile = GetBlockOffset(mgr->mCharsBlock) >> 5;
+    win->mPaletteIndex = (*mgr->mPaletteBlock)->mStart >> 5;
+    // The border takes one cell on each side.
+    if (hasBorder != FALSE) {
+        win->mTextCol = 1;
+        win->mTextRow = 1;
+        win->mTextWidth = width - 2;
+        win->mTextHeight = height - 2;
+        colors = &borderedColors;
+    } else {
+        win->mTextCol = 0;
+        win->mTextRow = 0;
+        win->mTextWidth = width;
+        win->mTextHeight = height;
+        colors = &plainColors;
+    }
+    SetTextBuffer(&win->mTextPrinter, win->mTextWidth, win->mTextHeight, NULL);
+    SetTextFont(&win->mTextPrinter, FindOrLoadFont(&mgr->mFont.mFont, 0));
+    SetMsgWindowTextColors(win, colors->mTextColor, colors->mSecondColor, colors->mBackColor);
+    win->mCharsBlock = AllocBgCharsBlock(bgNumber, win->mTextPrinter.mPixelsSize);
+}
+
 void ReleaseMsgWindowVram(MsgWindowMgr *mgr) {
     if (mgr->mCharsBlock != NULL) {
         if (mgr->mBgNumber < 4) {
-            FreeMainRegionBlock(gRegionAllocator, mgr->mCharsBlock);
+            FreeMainRegionBlock(gRegionAllocator, &mgr->mCharsBlock->mNode);
         } else {
-            FreeSubRegionBlock(gRegionAllocator, mgr->mCharsBlock);
+            FreeSubRegionBlock(gRegionAllocator, &mgr->mCharsBlock->mNode);
         }
         mgr->mCharsBlock = NULL;
     }
