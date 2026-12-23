@@ -174,9 +174,9 @@ static inline Map *FindYakumonoMap(Yakumono *yakumono) {
     Vec3 *position = yakumono->vfunc_08();
     s32 i;
     for (i = 0; i < 4; i++) {
-        if (mapMgr->mUnk_6f1c[i] != 0) {
-            if (mapMgr->mUnk_6f1c[i]->vfunc_13(position) != 0) {
-                return mapMgr->mUnk_6f1c[i];
+        if (mapMgr->mMaps[i] != 0) {
+            if (mapMgr->mMaps[i]->ContainsPoint(position) != 0) {
+                return mapMgr->mMaps[i];
             }
         }
     }
@@ -209,7 +209,7 @@ void InitYakumonoSpawns(Yakumono *yakumono) {
                 if (spawn != 0 && spawn->mOption != 0) {
                     YakumonoSpawnTable *table = &spawn->mOption[i];
                     if (table->mEntryCount != 0 && (u32) table->mEntries > 0x2000000) {
-                        s32 roll = RandomBelow(&gMapMgr->mUnk_04, table->mTotalWeight);
+                        s32 roll = RandomBelow(&gMapMgr->mRandom, table->mTotalWeight);
                         YakumonoSpawnEntry *entry = table->mEntries;
                         for (k = 0; k < table->mEntryCount; entry++, k++) {
                             if (roll > entry->mWeight) {
@@ -235,7 +235,7 @@ void InitYakumonoSpawns(Yakumono *yakumono) {
                     Unk020f398cC *record = gPokemonDataTable->mEntries[yakumono->mUnk_5d4[i].mUnk_10].mRecord;
                     if (yakumono->MapAccess::mUnk_00 != 0) {
                         u16 speciesNo = record->mSpeciesNo;
-                        u8 *speciesCounts = yakumono->MapAccess::mUnk_00->mUnk_1a38;
+                        u8 *speciesCounts = yakumono->MapAccess::mUnk_00->mSpeciesCaptureCounts;
                         if (speciesCounts != 0) {
                             speciesCounts[speciesNo] &= 1;
                         }
@@ -363,8 +363,8 @@ void AdvanceYakumonoExtraSpawn(Yakumono *yakumono) {
                     billboard->mScale.y = scaleVec.y;
                     billboard->mScale.z = scaleVec.z;
                     Vec3 position = *yakumono->vfunc_08();
-                    position.x += NextRandomBelow(&gMapMgr->mUnk_04, 0x7fff) - 0x3fff;
-                    position.z += NextRandomBelow(&gMapMgr->mUnk_04, 0x7fff) - 0x3fff;
+                    position.x += NextRandomBelow(&gMapMgr->mRandom, 0x7fff) - 0x3fff;
+                    position.z += NextRandomBelow(&gMapMgr->mRandom, 0x7fff) - 0x3fff;
                     SetBillboardPosition(billboard, &position);
                     billboard->mPaletteRow = yakumono->mPaletteRow;
                 }
@@ -383,15 +383,15 @@ void AdvanceYakumonoExtras(Yakumono *yakumono) {
                 AdvanceBillboardAnim(billboard);
                 if (IsAnimEnding(&billboard->mAnim, billboard->Billboard::mData) != 0) {
                     Vec3 position = *yakumono->vfunc_08();
-                    position.x += NextRandomBelow(&gMapMgr->mUnk_04, 0x3fff) - 0x1fff;
-                    position.z += NextRandomBelow(&gMapMgr->mUnk_04, 0x3fff) - 0x1fff;
+                    position.x += NextRandomBelow(&gMapMgr->mRandom, 0x3fff) - 0x1fff;
+                    position.z += NextRandomBelow(&gMapMgr->mRandom, 0x3fff) - 0x1fff;
                     SetBillboardPosition(billboard, &position);
                 }
             }
         }
         if (IsAnimEnding(&yakumono->mAnim, yakumono->Billboard::mData) != 0) {
-            yakumono->mShakeX = NextRandomBelow(&gMapMgr->mUnk_04, 0x3fff) - 0x1fff;
-            yakumono->mShakeZ = NextRandomBelow(&gMapMgr->mUnk_04, 0x3fff) - 0x1fff;
+            yakumono->mShakeX = NextRandomBelow(&gMapMgr->mRandom, 0x3fff) - 0x1fff;
+            yakumono->mShakeZ = NextRandomBelow(&gMapMgr->mRandom, 0x3fff) - 0x1fff;
         }
     }
 }

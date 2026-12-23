@@ -240,9 +240,9 @@ BOOL GetScreenPointAhead(s32 partyIndex, Unk020346f0D *outPoint, s32 distance) {
     }
     aheadPos.z += distance * -gSinCosTable[(((snapped << 16) / 0x6488 & 0xffff) >> 4 << 1) + 1] >> 12;
     Unk020346f0D screenPoint =
-        MakeScreenPoint((aheadPos.x - map->mUnk_1a10.x - map->mUnk_19ec.x >> 9) + 128,
-                        (Unk02046638A) ((aheadPos.z - map->mUnk_1a10.z - map->mUnk_19ec.z >> 9) -
-                                        (aheadPos.y - map->mUnk_1a10.y - map->mUnk_19ec.y >> 9) + 96));
+        MakeScreenPoint((aheadPos.x - map->mLookAtInMap.x - map->mOrigin.x >> 9) + 128,
+                        (Unk02046638A) ((aheadPos.z - map->mLookAtInMap.z - map->mOrigin.z >> 9) -
+                                        (aheadPos.y - map->mLookAtInMap.y - map->mOrigin.y >> 9) + 96));
     *outPoint = screenPoint;
     outPoint->mUnk_04 -= 12;
     return TRUE;

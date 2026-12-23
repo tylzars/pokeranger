@@ -540,8 +540,8 @@ extern "C" s32 ComputeLineCrossPoint(s32 startX, s32 startY, s32 endX, s32 endY,
 
 static inline Vec3 GetParticleViewOrigin() {
     Vec3 u;
-    if (gMapMgr->mUnk_6f2c != NULL) {
-        return gMapMgr->mUnk_6f2c->mUnk_19ec;
+    if (gMapMgr->mCurrentMap != NULL) {
+        return gMapMgr->mCurrentMap->mOrigin;
     }
     u.z = 0;
     u.y = 0;

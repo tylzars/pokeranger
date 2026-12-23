@@ -51,7 +51,7 @@ void StartTrial(Trial *trial) {
 
 void ResetTrial(Trial *trial) {
     if (trial->mMap != NULL) {
-        func_020476d4(gMapMgr, (Map *) trial->mMap);
+        ReleaseLoadedMap(gMapMgr, (Map *) trial->mMap);
         trial->mMap = NULL;
     }
     trial->mNextCommand = trial->mCommands;

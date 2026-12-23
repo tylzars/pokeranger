@@ -22,8 +22,8 @@ static inline Map *FindCollMapAtPosition(Vec3 *pos) {
     MapMgr *mapMgr = gMapMgr;
     s32 i;
     for (i = 0; i < 4; i++) {
-        if (mapMgr->mUnk_6f1c[i] != NULL && mapMgr->mUnk_6f1c[i]->vfunc_13(pos) != 0) {
-            return mapMgr->mUnk_6f1c[i];
+        if (mapMgr->mMaps[i] != NULL && mapMgr->mMaps[i]->ContainsPoint(pos) != 0) {
+            return mapMgr->mMaps[i];
         }
     }
     return NULL;
@@ -40,13 +40,13 @@ u16 *FindBaseMapCell(Vec3 *pos) {
     if (map != NULL) {
         MapCellAttr cell = GetMapCellPos(map, pos);
         MapCollHeader *header;
-        header = map->mUnk_0350;
+        header = map->mCollHeader;
         if (header != NULL) {
             u16 *row = header->mCells + header->mWidth * cell.mTerrain;
             u16 value = row[cell.mCollision];
             u16 *cellPtr = row + cell.mCollision;
             if ((value & MAP_CELL_OVERRIDE) > 0) {
-                cellPtr = &map->mUnk_1ae8[value & MAP_CELL_OVERRIDE_INDEX].mUnk_10;
+                cellPtr = &map->mCellOverrides[value & MAP_CELL_OVERRIDE_INDEX].mUnk_10;
             }
             return cellPtr;
         }
@@ -59,13 +59,13 @@ static inline MapCellAttr *GetMapCellAttr(Map *map, Vec3 *pos) {
     MapCellAttr cell = GetMapCellPos(map, pos);
     MapCollHeader *header;
     MapCellAttr *attr;
-    header = map->mUnk_0350;
+    header = map->mCollHeader;
     if (header != NULL && cell.mCollision >= 0 && (u32) cell.mCollision < header->mWidth && cell.mTerrain >= 0 &&
         (u32) cell.mTerrain < header->mHeight) {
         u16 *row = header->mCells + header->mWidth * cell.mTerrain;
         u16 value = row[cell.mCollision];
         if ((value & MAP_CELL_OVERRIDE) > 0) {
-            attr = map->mUnk_1ae8[value & MAP_CELL_OVERRIDE_INDEX].mUnk_0c;
+            attr = map->mCellOverrides[value & MAP_CELL_OVERRIDE_INDEX].mUnk_0c;
         } else {
             attr = &header->mAttrs[value & MAP_CELL_ATTR_INDEX];
         }
@@ -135,7 +135,7 @@ s32 GetMapTerrainAt(Vec3 *pos) {
 }
 
 static inline s32 IsCellPosOverridden(Map *map, MapCellAttr *cell) {
-    MapCollHeader *header = map->mUnk_0350;
+    MapCollHeader *header = map->mCollHeader;
     if (header != NULL) {
         u16 *row = header->mCells + header->mWidth * cell->mTerrain;
         return (row[cell->mCollision] & MAP_CELL_OVERRIDE) > 0;
@@ -354,7 +354,7 @@ Vec3Result GetFlowPushAt(MapColl *probe, Vec3 *pos, s32 applyAll) {
     Vec3 basePush;
     SetVec(&push, 0, 0, 0);
     if (probe->mMap != NULL) {
-        MapSpecial *mapSpecial = probe->mMap->mUnk_1ae0;
+        MapSpecial *mapSpecial = probe->mMap->mSpecial;
         s32 mode;
         s32 attr;
         s32 kind;
@@ -366,7 +366,7 @@ Vec3Result GetFlowPushAt(MapColl *probe, Vec3 *pos, s32 applyAll) {
             mode = mapSpecial->GetBaseFlowMode();
         }
         if (applyAll != 0 || (mode == 1 && applyAll == 0) || mode == 3) {
-            mapSpecial = probe->mMap->mUnk_1ae0;
+            mapSpecial = probe->mMap->mSpecial;
             basePush = GetMapSpecialBaseFlow(mapSpecial, pos);
             AddToVec(&push, &basePush);
         }
@@ -376,7 +376,7 @@ Vec3Result GetFlowPushAt(MapColl *probe, Vec3 *pos, s32 applyAll) {
         attr = GetProbeFlowBits(probe, pos);
         kind = attr & 3;
         direction = attr & 0x30;
-        mapSpecial = probe->mMap->mUnk_1ae0;
+        mapSpecial = probe->mMap->mSpecial;
         if (mapSpecial == NULL) {
             mode = 0;
         } else {
@@ -386,7 +386,7 @@ Vec3Result GetFlowPushAt(MapColl *probe, Vec3 *pos, s32 applyAll) {
         } else {
             goto end;
         }
-        mapSpecial = probe->mMap->mUnk_1ae0;
+        mapSpecial = probe->mMap->mSpecial;
         if (mapSpecial == NULL) {
             value = 0;
         } else {
@@ -407,7 +407,7 @@ Vec3Result GetFlowPushAt(MapColl *probe, Vec3 *pos, s32 applyAll) {
         } else if (direction == FLOW_DIR_POS_X) {
             cellPush.x = value;
         }
-        mapSpecial = probe->mMap->mUnk_1ae0;
+        mapSpecial = probe->mMap->mSpecial;
         if (mapSpecial == NULL) {
             value = 0;
         } else {
@@ -450,7 +450,7 @@ s32 IsFlowLockedAt(MapColl *probe, Vec3 *pos) {
             map = FindCollMapAtPosition(pos);
         }
         if (map != NULL) {
-            MapSpecial *mapSpecial = map->mUnk_1ae0;
+            MapSpecial *mapSpecial = map->mSpecial;
             if (mapSpecial == NULL) {
                 locked = 0;
             } else {

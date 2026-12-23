@@ -9,7 +9,7 @@
 
 static inline s32 IsObjectPointNearScreen(Map *map, s32 offsetX, s32 offsetZ) {
     if (map != NULL) {
-        Vec3 point = map->mUnk_19ec;
+        Vec3 point = map->mOrigin;
         point.x += offsetX << 9;
         point.y = 0;
         point.z += offsetZ << 9;
@@ -19,7 +19,7 @@ static inline s32 IsObjectPointNearScreen(Map *map, s32 offsetX, s32 offsetZ) {
 }
 static inline s32 IsObjectNearPlayer(Map *map, MapObjectSpawn *spawn) {
     if (map != NULL) {
-        Vec3 point = map->mUnk_19ec;
+        Vec3 point = map->mOrigin;
         point.x += spawn->mX << 9;
         point.y = 0;
         point.z += spawn->mZ << 9;
@@ -29,7 +29,7 @@ static inline s32 IsObjectNearPlayer(Map *map, MapObjectSpawn *spawn) {
 }
 static inline s32 IsGeneListSpawnNearPlayer(Map *map, MapObjectSpawn *spawn) {
     if (map != NULL) {
-        Vec3 point = map->mUnk_19ec;
+        Vec3 point = map->mOrigin;
         point.x += spawn->mX << 9;
         point.y = 0;
         point.z += spawn->mZ << 9;

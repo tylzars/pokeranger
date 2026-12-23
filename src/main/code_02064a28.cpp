@@ -14,7 +14,7 @@
 
 #pragma thumb off
 
-Unk020f4584 *gCollisionListPointer;
+GlobalCollisionList *gCollisionListPointer;
 
 void RefreshCollisionShape(CollCommon *object) {
     BOOL changed;

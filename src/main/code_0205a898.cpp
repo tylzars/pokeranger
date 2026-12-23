@@ -57,14 +57,14 @@
 static const s32 gDirectionAngles[8] = {0, -3217, -6434, -9651, 12868, 9651, 6434, 3217};
 
 static inline Vec3 GetPlayerSpawnPosition(Map *map, s32 x, s32 z) {
-    Vec3 position = map->mUnk_19ec;
+    Vec3 position = map->mOrigin;
     position.x += x << 9;
     position.z += z << 9;
     return position;
 }
 
 static inline Vec3 GetSpawnPosition(Map *map, s32 x, s32 z) {
-    Vec3 position = map->mUnk_19ec;
+    Vec3 position = map->mOrigin;
     position.x += x << 9;
     position.z += z << 9;
     return position;
@@ -90,7 +90,7 @@ s32 GetAngleFromDegrees(s32 degrees) {
 // Disables the slot when the map rejects its position.
 s32 CheckSpawnSlotPosition(MapSpawnSlot *slot, Map *map, s32 x, s32 z) {
     Vec3 position = GetSpawnPosition(map, x, z);
-    if (map->vfunc_13(&position) == 0) {
+    if (map->ContainsPoint(&position) == 0) {
         slot->mEnabled = 0;
         return FALSE;
     }
@@ -402,7 +402,7 @@ Unk02003260A *SpawnYakumono(MapSpawnSlot *slot, s32 yakumonoId, s32 x, s32 z, Ma
     Unk02003260A *object;
     YakumonoObjectData *record;
     if (yakumonoId != 0) {
-        record = FindMapObjectData(gMapObjectRecords, map->mUnk_04, slotId);
+        record = FindMapObjectData(gMapObjectRecords, map->mMapId, slotId);
         if (record != NULL) {
             if (record->mUnk_04 == 5) {
                 return NULL;
@@ -416,7 +416,7 @@ Unk02003260A *SpawnYakumono(MapSpawnSlot *slot, s32 yakumonoId, s32 x, s32 z, Ma
         params.mUnk_04.x = position.x;
         params.mUnk_04.y = position.y;
         params.mUnk_04.z = position.z;
-        params.mUnk_10 = map->mUnk_04;
+        params.mUnk_10 = map->mMapId;
         params.mUnk_12 = slotId;
         object = (Unk02003260A *) new (TakeFreeCharacter(gCharacterMgr)) Yakumono(&params, map);
         SetCharacterHandle(&slot->mCharacter, object);
@@ -440,7 +440,7 @@ Unk02003260A *SpawnPokemon(MapSpawnSlot *slot, s32 pokemonId, s32 x, s32 z, s32 
     params.mUnk_18 = GetAngleFromDegrees(degrees);
     params.mUnk_1c = 0;
     params.mUnk_20 = 1;
-    params.mUnk_24 = map->mUnk_04;
+    params.mUnk_24 = map->mMapId;
     params.mUnk_26 = slotId;
     params.mUnk_28 = 1;
     params.mUnk_2c = 0;
@@ -452,8 +452,8 @@ Unk02003260A *SpawnPokemon(MapSpawnSlot *slot, s32 pokemonId, s32 x, s32 z, s32 
         ((Pokemon *) character)->SetState21WithAngle(GetDirectionAngle(direction));
     }
     index = character->vfunc_1c();
-    if (map->mUnk_1a38 != NULL) {
-        map->mUnk_1a38[index] = map->mUnk_1a38[index] & 1;
+    if (map->mSpeciesCaptureCounts != NULL) {
+        map->mSpeciesCaptureCounts[index] = map->mSpeciesCaptureCounts[index] & 1;
     }
     SetCharacterHandle(&slot->mCharacter, character);
     return character;
@@ -475,7 +475,7 @@ Unk02003260A *SpawnRaisedPokemon(MapSpawnSlot *slot, s32 pokemonId, s32 x, s32 z
     params.mUnk_18 = 0x3244;
     params.mUnk_1c = 0;
     params.mUnk_20 = 1;
-    params.mUnk_24 = map->mUnk_04;
+    params.mUnk_24 = map->mMapId;
     params.mUnk_26 = slotId;
     params.mUnk_28 = 1;
     params.mUnk_2c = 0;
@@ -487,8 +487,8 @@ Unk02003260A *SpawnRaisedPokemon(MapSpawnSlot *slot, s32 pokemonId, s32 x, s32 z
         ((Pokemon *) character)->SetState21WithBit7();
     }
     index = character->vfunc_1c();
-    if (map->mUnk_1a38 != NULL) {
-        map->mUnk_1a38[index] = map->mUnk_1a38[index] & 1;
+    if (map->mSpeciesCaptureCounts != NULL) {
+        map->mSpeciesCaptureCounts[index] = map->mSpeciesCaptureCounts[index] & 1;
     }
     SetCharacterHandle(&slot->mCharacter, character);
     return character;
@@ -509,7 +509,7 @@ Unk02003260A *SpawnState18Pokemon(MapSpawnSlot *slot, s32 pokemonId, s32 x, s32 
     params.mUnk_18 = 0x3244;
     params.mUnk_1c = 0;
     params.mUnk_20 = 1;
-    params.mUnk_24 = map->mUnk_04;
+    params.mUnk_24 = map->mMapId;
     params.mUnk_26 = slotId;
     params.mUnk_28 = 1;
     params.mUnk_2c = 0;
@@ -517,8 +517,8 @@ Unk02003260A *SpawnState18Pokemon(MapSpawnSlot *slot, s32 pokemonId, s32 x, s32 
     character = (Unk02003260A *) new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&params, map);
     ((Pokemon *) character)->StartState18WithAngle(GetDirectionAngle(direction));
     index = character->vfunc_1c();
-    if (map->mUnk_1a38 != NULL) {
-        map->mUnk_1a38[index] = map->mUnk_1a38[index] & 1;
+    if (map->mSpeciesCaptureCounts != NULL) {
+        map->mSpeciesCaptureCounts[index] = map->mSpeciesCaptureCounts[index] & 1;
     }
     SetCharacterHandle(&slot->mCharacter, character);
     return character;
@@ -536,7 +536,7 @@ Unk02003260A *SpawnItem(MapSpawnSlot *slot, s32 itemId, s32 x, s32 z, Map *map, 
     params.mUnk_04.x = position.x;
     params.mUnk_04.y = position.y;
     params.mUnk_04.z = position.z;
-    params.mUnk_10 = map->mUnk_04;
+    params.mUnk_10 = map->mMapId;
     params.mUnk_12 = slotId;
     item = (Unk02003260A *) new (TakeFreeCharacter(gCharacterMgr)) Item(&params, map, NULL);
     SetCharacterHandle(&slot->mCharacter, item);

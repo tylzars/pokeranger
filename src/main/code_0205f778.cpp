@@ -239,7 +239,7 @@ void DrawMapWeatherKomorebi(MapWeatherKomorebi *layer) {
         return;
     }
     if (layer->mLoaded == 0) {
-        LoadWipeTexture(&layer->mMap->mUnk_0374, &layer->mKomorebiDat, "wipe/komorebi.dat", 1);
+        LoadWipeTexture(&layer->mMap->mWeather, &layer->mKomorebiDat, "wipe/komorebi.dat", 1);
         layer->mLoaded = TRUE;
     }
     level = layer->mLevel;
@@ -406,11 +406,11 @@ void DrawMapWeatherKiri(MapWeatherKiri *kiri) {
         return;
     }
     if (kiri->mLoaded == 0) {
-        LoadWipeTexture(&kiri->mMap->mUnk_0374, &kiri->mKiriZentaiDat, "wipe/kiri_zentai.dat", 6);
-        LoadWipeTexture(&kiri->mMap->mUnk_0374, &kiri->mKiri3Dat, "wipe/kiri3.dat", 6);
+        LoadWipeTexture(&kiri->mMap->mWeather, &kiri->mKiriZentaiDat, "wipe/kiri_zentai.dat", 6);
+        LoadWipeTexture(&kiri->mMap->mWeather, &kiri->mKiri3Dat, "wipe/kiri3.dat", 6);
         kiri->mLoaded = TRUE;
     }
-    camera = gMapMgr->mUnk_6f18;
+    camera = gMapMgr->mMainCamera;
     if (camera == NULL) {
         return;
     }
@@ -603,7 +603,7 @@ void UpdateMapWeatherKiri3(MapWeatherKiri3 *kiri) {
         }
     }
     if (kiri->mFadeLevel > 0 && kiri->mLoaded == 0) {
-        LoadWipeTexture(&kiri->mMap->mUnk_0374, &kiri->mKiri3Dat, "wipe/kiri3.dat", 6);
+        LoadWipeTexture(&kiri->mMap->mWeather, &kiri->mKiri3Dat, "wipe/kiri3.dat", 6);
         kiri->mLoaded = TRUE;
     }
 }
@@ -638,7 +638,7 @@ void DrawKiriQuad(Map *map, Unk020b63a0 *texture, u32 color, s32 level, s32 maxA
     MapCamera *camera;
 
     if (level > 0) {
-        camera = gMapMgr->mUnk_6f18;
+        camera = gMapMgr->mMainCamera;
         if (camera != NULL) {
             Vec3 view = GetCameraLookAtInMap(camera, map);
             reg_G3_VIEWPORT = 0xbfff0000;
@@ -773,7 +773,7 @@ void UpdateMapWeatherPulseKiri(MapWeatherPulseKiri *kiri) {
     }
     if (kiri->mFadeLevel > 0) {
         if (kiri->mLoaded == 0) {
-            LoadWipeTexture(&kiri->mMap->mUnk_0374, &kiri->mKiri3Dat, "wipe/kiri3.dat", 6);
+            LoadWipeTexture(&kiri->mMap->mWeather, &kiri->mKiri3Dat, "wipe/kiri3.dat", 6);
             kiri->mLoaded = TRUE;
         }
         if (kiri->mFastScroll != 0) {
@@ -961,7 +961,7 @@ void MapWeatherSmoke::Update() {
         }
     }
     if (mFadeLevel > 0 && mLoaded == 0) {
-        LoadWipeTexture(&mMap->mUnk_0374, &mKiri3Dat, "wipe/kiri3.dat", 6);
+        LoadWipeTexture(&mMap->mWeather, &mKiri3Dat, "wipe/kiri3.dat", 6);
         mLoaded = TRUE;
     }
 }
@@ -1095,7 +1095,7 @@ void MapWeatherSmokeWhite::Update() {
     s32 delta;
 
     if (mHasPosition != 0) {
-        camera = gMapMgr->mUnk_6f18;
+        camera = gMapMgr->mMainCamera;
         if (camera != NULL) {
             const Vec3 &view = GetCameraLookAtInMap(camera, mMap);
             fromSmoke = view;
@@ -1206,8 +1206,8 @@ void UpdateMapWeatherKaze(MapWeatherKaze *kaze) {
         }
     }
     if (kaze->mState != MAP_WEATHER_FADE_OFF && kaze->mLoaded == 0) {
-        LoadWipeTexture(&kaze->mMap->mUnk_0374, &kaze->mKaze4Dat, "wipe/kaze4.dat", 6);
-        LoadWipeTexture(&kaze->mMap->mUnk_0374, &kaze->mKazeBgDat, "wipe/kaze_bg.dat", 6);
+        LoadWipeTexture(&kaze->mMap->mWeather, &kaze->mKaze4Dat, "wipe/kaze4.dat", 6);
+        LoadWipeTexture(&kaze->mMap->mWeather, &kaze->mKazeBgDat, "wipe/kaze_bg.dat", 6);
         kaze->mLoaded = TRUE;
     }
 }
@@ -1295,7 +1295,7 @@ void DrawMapWeatherKaze(MapWeatherKaze *kaze) {
     if (alpha <= 0) {
         return;
     }
-    camera = gMapMgr->mUnk_6f18;
+    camera = gMapMgr->mMainCamera;
     if (camera == NULL) {
         return;
     }
@@ -1423,7 +1423,7 @@ void UpdateMapWeatherSandstorm(MapWeatherSandstorm *layer) {
     }
     if (layer->mState != MAP_WEATHER_FADE_OFF && layer->mLoaded == 0) {
         layer->mLoaded = TRUE;
-        LoadWipeTexture(&layer->mMap->mUnk_0374, &layer->mSandstormDat, "wipe/sandstorm.dat", 6);
+        LoadWipeTexture(&layer->mMap->mWeather, &layer->mSandstormDat, "wipe/sandstorm.dat", 6);
     }
 }
 
@@ -1485,7 +1485,7 @@ void DrawMapWeatherSandstorm(MapWeatherSandstorm *sandstorm) {
     if (alpha <= 0) {
         return;
     }
-    camera = gMapMgr->mUnk_6f18;
+    camera = gMapMgr->mMainCamera;
     if (camera == NULL) {
         return;
     }
@@ -1600,7 +1600,7 @@ void DrawMapWeatherWCircle(MapWeatherWCircle *circle) {
     if (frame < WCIRCLE_WHITE_FRAME) {
         if (circle->mLoaded == 0) {
             circle->mLoaded = TRUE;
-            LoadWipeTexture(&circle->mMap->mUnk_0374, &circle->mWCircleDat, "wipe/w_circle.dat", 6);
+            LoadWipeTexture(&circle->mMap->mWeather, &circle->mWCircleDat, "wipe/w_circle.dat", 6);
         }
         level = 0x1000 - circle->mFrames * 0x88;
         SetupWCircleDraw(circle, 0x7fff);
@@ -1754,10 +1754,10 @@ void DrawMapWeatherKiriZentai(MapWeatherKiriZentai *kiri) {
         return;
     }
     if (kiri->mLoaded == 0) {
-        LoadWipeTexture(&kiri->mMap->mUnk_0374, &kiri->mKiriZentaiDat, "wipe/kiri_zentai.dat", 6);
+        LoadWipeTexture(&kiri->mMap->mWeather, &kiri->mKiriZentaiDat, "wipe/kiri_zentai.dat", 6);
         kiri->mLoaded = TRUE;
     }
-    camera = gMapMgr->mUnk_6f18;
+    camera = gMapMgr->mMainCamera;
     if (camera == NULL) {
         return;
     }
@@ -1903,7 +1903,7 @@ void DrawMapWeatherNoise(MapWeatherNoise *layer) {
 
     if (layer->mVisible != 0) {
         if (layer->mLoaded == 0) {
-            LoadWipeTexture(&layer->mMap->mUnk_0374, &layer->mNoiseDat, "wipe/noise.dat", 6);
+            LoadWipeTexture(&layer->mMap->mWeather, &layer->mNoiseDat, "wipe/noise.dat", 6);
             layer->mLoaded = TRUE;
         }
         reg_G3_VIEWPORT = 0xbfff0000;

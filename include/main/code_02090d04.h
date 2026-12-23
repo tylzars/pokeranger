@@ -13,10 +13,10 @@ struct Unk02090d04B {
     /* 0x48 */ u32 mUnk_48;
 };
 
-void DrawAllYakumonoShadows(Unk020519ccF *list);
-void DrawAllYakumono(Unk020519ccF *list);
-void AnimateAllYakumono(Unk020519ccF *list);
-void AdvanceAllYakumono(Unk020519ccF *list);
+void DrawAllYakumonoShadows(MapYakumonoList *list);
+void DrawAllYakumono(MapYakumonoList *list);
+void AnimateAllYakumono(MapYakumonoList *list);
+void AdvanceAllYakumono(MapYakumonoList *list);
 void ReleaseYakumonoAbility(Yakumono *yakumono);
 void FinishYakumonoAbility(Yakumono *yakumono, Character *user);
 BOOL IsYakumonoAbilityDone(Yakumono *yakumono);

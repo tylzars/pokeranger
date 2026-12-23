@@ -204,12 +204,12 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
             }
             break;
         case 35:
-            if (mUnk_00->vfunc_42() != 0) {
+            if (mUnk_00->IsCaptureActive() != 0) {
                 q = GetShapePosition();
-                Map *m = gMapMgr->mUnk_6f2c;
+                Map *m = gMapMgr->mCurrentMap;
                 if (m != 0) {
-                    if (m->mUnk_19e8 != 0) {
-                        SpawnYellowLineParticles(m->mUnk_19e8, q);
+                    if (m->mCaptureLine != 0) {
+                        SpawnYellowLineParticles(m->mCaptureLine, q);
                     }
                 }
             }
@@ -229,7 +229,7 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
             EndCapturedState();
             break;
         case 50: {
-            MapWeatherLayers *p = &mUnk_00->mUnk_0374;
+            MapWeatherLayers *p = &mUnk_00->mWeather;
             if (p->mPulseKiriOn != 0) {
                 SetMapWeatherPulseKiri(p, 0, 30);
             }

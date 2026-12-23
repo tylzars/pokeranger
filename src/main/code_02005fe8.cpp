@@ -345,7 +345,7 @@ void ControlRun::func_v2(Unk02003260A *owner) {
 }
 
 ControlWalkPoints::ControlWalkPoints(s32 a, s32 b, s32 c) : ControlMove(0, c), mPointIndex(a), mEndPointIndex(b) {
-    mTargetPosition = func_02047acc(gMapMgr, mPointIndex);
+    mTargetPosition = GetMapMgrPointPosition(gMapMgr, mPointIndex);
 }
 
 void ControlWalkPoints::func_v2(Unk02003260A *owner) {
@@ -363,7 +363,7 @@ void ControlWalkPoints::func_v2(Unk02003260A *owner) {
         } else {
             mPointIndex--;
         }
-        mTargetPosition = func_02047acc(gMapMgr, mPointIndex);
+        mTargetPosition = GetMapMgrPointPosition(gMapMgr, mPointIndex);
     }
     mMoveX = (s32) (((s64) mMoveX * 0x955 + 0x800) >> 12);
     mMoveY = (s32) (((s64) mMoveY * 0x955 + 0x800) >> 12);
@@ -371,7 +371,7 @@ void ControlWalkPoints::func_v2(Unk02003260A *owner) {
 
 ControlRunPoints::ControlRunPoints(s32 a, s32 b, s32 c, s32 d)
     : ControlMove(0, d), mRunSpeed(c), mPointIndex(a), mEndPointIndex(b) {
-    mTargetPosition = func_02047acc(gMapMgr, mPointIndex);
+    mTargetPosition = GetMapMgrPointPosition(gMapMgr, mPointIndex);
 }
 
 void ControlRunPoints::func_v2(Unk02003260A *owner) {
@@ -390,7 +390,7 @@ void ControlRunPoints::func_v2(Unk02003260A *owner) {
         } else {
             mPointIndex--;
         }
-        mTargetPosition = func_02047acc(gMapMgr, mPointIndex);
+        mTargetPosition = GetMapMgrPointPosition(gMapMgr, mPointIndex);
     }
     mMoveX = (s32) (((s64) mMoveX * 0x955 + 0x800) >> 12);
     mMoveY = (s32) (((s64) mMoveY * 0x955 + 0x800) >> 12);

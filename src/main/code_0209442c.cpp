@@ -82,15 +82,15 @@ char *gCharacterObjDescNames[8] = {gYakumonoStandObjDescName,   "stand_abilityOb
                                    gYakumonoHoverObjDescName,   "hover_standObjDesc"};
 
 MapObjectSpawnView *FindMapObjectSpawn(Map *map, s32 spawnId) {
-    if (map != 0 && map->mUnk_19e4 != 0) {
-        return (MapObjectSpawnView *) GetObjectSpawn(map->mUnk_19e4, spawnId);
+    if (map != 0 && map->mSpawnMgr != 0) {
+        return (MapObjectSpawnView *) GetObjectSpawn(map->mSpawnMgr, spawnId);
     }
     return 0;
 }
 
 s32 IsMapSpawnYakumono(Map *map, s32 spawnId) {
-    if (spawnId != -1 && map->mUnk_19e4 != 0) {
-        return IsYakumonoSpawn(map->mUnk_19e4, spawnId);
+    if (spawnId != -1 && map->mSpawnMgr != 0) {
+        return IsYakumonoSpawn(map->mSpawnMgr, spawnId);
     }
     return 0;
 }
@@ -136,7 +136,7 @@ Yakumono::Yakumono(Unk02040018R *b, Map *c)
         mScatterBillboards[i] = 0;
     }
     if (c != 0) {
-        Yakumono **h = &c->mUnk_19a0.mUnk_0000;
+        Yakumono **h = &c->mYakumonoList.mUnk_0000;
         mNext = *h;
         if (mNext != 0) {
             mNext->mPrev = this;
@@ -253,7 +253,7 @@ Yakumono::Yakumono(Unk02040018R *b, Map *c)
         }
     }
     if (IsInitSelfSpawning(this)) {
-        mAutoReactTimer = RandomBelow(&gMapMgr->mUnk_04, 300) + 300;
+        mAutoReactTimer = RandomBelow(&gMapMgr->mRandom, 300) + 300;
     }
     if (mListEntry != 0) {
         if (mListEntry->mYakumonoIndex == 0 && mListEntry->mInitCommands != 0) {
@@ -360,7 +360,7 @@ s32 Yakumono::IsPointInView(Vec3 *a, s32 b) {
             Vec3 v = *a;
             v.x += mDrawDesc->mViewOffsetX << 9;
             v.z -= mDrawDesc->mViewOffsetZ << 9;
-            return func_0204fe90(MapAccess::mUnk_00, &v, mDrawDesc->mViewExtentX, mDrawDesc->mViewExtentY);
+            return IsBoxInMapView(MapAccess::mUnk_00, &v, mDrawDesc->mViewExtentX, mDrawDesc->mViewExtentY);
         }
         return Character::IsPointInView(a, 0x9470);
     }

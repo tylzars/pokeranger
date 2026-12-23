@@ -118,8 +118,8 @@ inline MapFgmHandle::~MapFgmHandle() {
 inline MapSpecialLaplace::~MapSpecialLaplace() {}
 
 static inline s32 func_0205e488_inline(Map *map) {
-    if (map->mUnk_1a68 != NULL) {
-        if (map->mUnk_1a68->mUnk_0d != 0) {
+    if (map->mParams != NULL) {
+        if (map->mParams->mUnk_0d != 0) {
             return TRUE;
         }
         return FALSE;
@@ -129,7 +129,7 @@ static inline s32 func_0205e488_inline(Map *map) {
 
 MapSpecial *CreateMapSpecial(Map *map, Unk020519ccB *savedMap) {
     MapSpecial *mapSpecial = NULL;
-    switch (map->mUnk_04) {
+    switch (map->mMapId) {
         case 80:
             mapSpecial = new MapSpecialDragonWind(map);
             break;
@@ -176,7 +176,7 @@ MapSpecial *CreateMapSpecial(Map *map, Unk020519ccB *savedMap) {
             }
             break;
     }
-    if (mapSpecial != NULL && savedMap != NULL && savedMap->mUnk_1e48 != 0 && savedMap->mUnk_1e4c == map->mUnk_04) {
+    if (mapSpecial != NULL && savedMap != NULL && savedMap->mUnk_1e48 != 0 && savedMap->mUnk_1e4c == map->mMapId) {
         mapSpecial->RestoreState(&savedMap->mUnk_3060);
     }
     return mapSpecial;
@@ -194,9 +194,9 @@ MapSpecialFgmPoint::MapSpecialFgmPoint(Map *map, MapFgmPointParams *params, s32 
         mFgmHandles[i].SetVolume(0);
         param = &params[i];
         mFgmHandles[i].Play(param->mFgmId);
-        Vec3 originForX = map->mUnk_19ec;
+        Vec3 originForX = map->mOrigin;
         mPoints[i].mX = (param->mX << 9) + originForX.x;
-        Vec3 originForZ = map->mUnk_19ec;
+        Vec3 originForZ = map->mOrigin;
         mPoints[i].mZ = (param->mZ << 9) + originForZ.z;
         mPoints[i].mNearExtent = param->mNearExtent << 9;
         mPoints[i].mFarExtent = param->mFarExtent << 9;
@@ -229,8 +229,8 @@ void MapSpecialFgmPoint::SetVolumeScale(s32 scale) {
 void MapSpecialFgmPoint::Update() {
     s32 i;
     s32 stopped = GetVariable(gMissionState, VARIABLE_MAP_FGM_STOPPED) > 0 ? 1 : 0;
-    s32 listenerX = mMap->vfunc_15()->x;
-    s32 listenerZ = mMap->vfunc_15()->z;
+    s32 listenerX = mMap->GetLookAt()->x;
+    s32 listenerZ = mMap->GetLookAt()->z;
     Vec3 delta;
     s32 noFade;
     delta.z = 0;
@@ -297,8 +297,8 @@ MapSpecial::MapSpecial(Map *map)
     s32 i;
     Unk02003260P *record;
     Unk0205dbd4F mapId;
-    mapId = (Unk0205dbd4F) mMap->mUnk_04;
-    record = &gMapMgr->mUnk_6f38[mapId];
+    mapId = (Unk0205dbd4F) mMap->mMapId;
+    record = &gMapMgr->mMapParams[mapId];
     mBaseFlowX.x = mBaseFlowX.y = mBaseFlowX.z = 0;
     mBaseFlowSpeed = 0;
     mBaseFlowMode = 2;
@@ -343,11 +343,11 @@ MapSpecial::MapSpecial(Map *map)
             SetFlowKindSpeed(i, 0);
         }
     }
-    Unk02048accN *source = gMapMgr->mUnk_73bc;
+    Unk02048accN *source = gMapMgr->mMapEnvs;
     if (source != NULL) {
         MapFgmPointParams params[4];
         for (i = 0; source->mUnk_00 != 0; source++) {
-            if (source->mUnk_00 == mMap->mUnk_04) {
+            if (source->mUnk_00 == mMap->mMapId) {
                 params[i].mX = source->mUnk_04;
                 params[i].mZ = source->mUnk_06;
                 params[i].mFgmId = source->mUnk_08;
@@ -383,8 +383,8 @@ void MapSpecial::Update() {
 }
 
 void MapSpecial::ResetFlowKindSpeed(s32 kind) {
-    Unk0205dbd4F mapId = (Unk0205dbd4F) mMap->mUnk_04;
-    Unk02003260P *record = &gMapMgr->mUnk_6f38[mapId];
+    Unk0205dbd4F mapId = (Unk0205dbd4F) mMap->mMapId;
+    Unk02003260P *record = &gMapMgr->mMapParams[mapId];
     if (record != NULL) {
         SetFlowKindSpeed(kind, (record->mUnk_3c[kind].mUnk_00 << 9) / 60);
     }
@@ -461,9 +461,9 @@ void MapSpecial::StopScriptFgm(s32 fgmId, s32 fadeFrames) {
 
 void MapSpecial::UpdateScriptFgm() {
     if (mMap != NULL) {
-        s32 g = (s32) gMapMgr->mUnk_6f2c;
+        s32 g = (s32) gMapMgr->mCurrentMap;
         if (g == 0) {
-            mMap->vfunc_82();
+            mMap->BindFgmList();
         }
         if (mScriptFgms[0].mFgmId != 0) {
             MapFgmHandle *handle = &mScriptFgms[0].mFgmHandle;
@@ -472,7 +472,7 @@ void MapSpecial::UpdateScriptFgm() {
             }
         }
         if (g == 0) {
-            mMap->vfunc_83();
+            mMap->UnbindFgmList();
         }
     }
 }
@@ -516,7 +516,7 @@ void MapSpecialDragonWind::Update() {
     MapSpecial::Update();
     if (mPaused == 0 && mDisabled == 0) {
         blowing = FALSE;
-        weather = &mMap->mUnk_0374;
+        weather = &mMap->mWeather;
         mStateFrames = mStateFrames + 1;
         switch (mState) {
             case DRAGON_WIND_STATE_START:
@@ -566,24 +566,24 @@ void MapSpecialDragonWind::Update() {
                         case 0: {
                             Vec3 v;
                             SetVec(&v, 0, 0, 0x1000);
-                            if (mMap->mUnk_1ae0 != NULL) {
-                                mMap->mUnk_1ae0->SetBaseFlowDirection(&v);
+                            if (mMap->mSpecial != NULL) {
+                                mMap->mSpecial->SetBaseFlowDirection(&v);
                             }
                             break;
                         }
                         case 1: {
                             Vec3 v;
                             SetVec(&v, -0x1000, 0, 0);
-                            if (mMap->mUnk_1ae0 != NULL) {
-                                mMap->mUnk_1ae0->SetBaseFlowDirection(&v);
+                            if (mMap->mSpecial != NULL) {
+                                mMap->mSpecial->SetBaseFlowDirection(&v);
                             }
                             break;
                         }
                         case 2: {
                             Vec3 v;
                             SetVec(&v, 0, 0, -0x1000);
-                            if (mMap->mUnk_1ae0 != NULL) {
-                                mMap->mUnk_1ae0->SetBaseFlowDirection(&v);
+                            if (mMap->mSpecial != NULL) {
+                                mMap->mSpecial->SetBaseFlowDirection(&v);
                             }
                             break;
                         }
@@ -597,12 +597,12 @@ void MapSpecialDragonWind::Update() {
         }
         if (mWindLevel > 0) {
             s32 speed = ((s64) mWindLevel * 0x133 + 0x800) >> 12;
-            if (mMap->mUnk_1ae0 != NULL) {
-                mMap->mUnk_1ae0->SetBaseFlowSpeed(speed);
+            if (mMap->mSpecial != NULL) {
+                mMap->mSpecial->SetBaseFlowSpeed(speed);
             }
         } else {
-            if (mMap->mUnk_1ae0 != NULL) {
-                mMap->mUnk_1ae0->SetBaseFlowSpeed(0);
+            if (mMap->mSpecial != NULL) {
+                mMap->mSpecial->SetBaseFlowSpeed(0);
             }
         }
         if (blowing != 0) {
@@ -630,7 +630,7 @@ void MapSpecialDragonWind::Update() {
 
 void MapSpecialDragonWind::UpdateWeather() {
     if (mPaused == 0 && mDisabled == 0) {
-        MapCamera *camera = gMapMgr->mUnk_6f18;
+        MapCamera *camera = gMapMgr->mMainCamera;
         if (camera != NULL) {
             Vec3 flow;
             s32 localSpeed;
@@ -649,13 +649,13 @@ void MapSpecialDragonWind::UpdateWeather() {
             } else {
                 strength = DivideFixed(localSpeed * 30, baseSpeed) >> 12;
             }
-            mMap->mUnk_0374.mKaze.mStrength = (strength * mWindLevel) >> 12;
+            mMap->mWeather.mKaze.mStrength = (strength * mWindLevel) >> 12;
         }
     }
 }
 
 Vec3 MapSpecialDragonWind::GetBaseFlowVelocity(const Vec3 *position) {
-    Vec3 origin = mMap->mUnk_19ec;
+    Vec3 origin = mMap->mOrigin;
     Vec3 ramped;
     Vec3 still;
     Vec3 copy;
@@ -862,7 +862,7 @@ s32 ComputeSunlightLevel(Vec3 *position, SunlightSpot *spots, s32 count, Vec3 *o
 
 MapSpecialForestSunlight::MapSpecialForestSunlight(Map *map) : MapSpecial(map) {
     const SunlightCell *cells = NULL;
-    s32 mapId = mMap->mUnk_04;
+    s32 mapId = mMap->mMapId;
     s32 i;
     s32 first;
     s32 j;
@@ -883,7 +883,7 @@ MapSpecialForestSunlight::MapSpecialForestSunlight(Map *map) : MapSpecial(map) {
         i++;
         mSpotCount++;
     }
-    Vec3 origin = mMap->mUnk_19ec;
+    Vec3 origin = mMap->mOrigin;
     mSpots = (SunlightSpot *) AllocBlock(mSpotCount * 20);
     for (value = 0; value < mSpotCount; value++) {
         mSpots[value].mX = origin.x + (cells[value].mX << 9);
@@ -937,8 +937,8 @@ void MapSpecialForestSunlight::Update() {
 
 void MapSpecialForestSunlight::UpdateWeather() {
     if (mSunlightPaused == 0) {
-        MapCamera *camera = gMapMgr->mUnk_6f18;
-        MapWeatherLayers *weather = &mMap->mUnk_0374;
+        MapCamera *camera = gMapMgr->mMainCamera;
+        MapWeatherLayers *weather = &mMap->mWeather;
         if (camera != NULL && weather != NULL) {
             Vec3 lookAt = GetCameraLookAt(camera);
             Vec3 offset;
@@ -951,10 +951,10 @@ void MapSpecialForestSunlight::UpdateWeather() {
 
 MapSpecialMountain::MapSpecialMountain(Map *map) : MapSpecial(map) {
     if (GetVariable(gMissionState, VARIABLE_KIRI_WHITE_SHOWN) > 0) {
-        SetMapWeatherKiriWhiteVisible(&mMap->mUnk_0374, TRUE);
+        SetMapWeatherKiriWhiteVisible(&mMap->mWeather, TRUE);
         mState = KIRI_STATE_SHOWN;
     } else {
-        SetMapWeatherKiriWhiteVisible(&mMap->mUnk_0374, FALSE);
+        SetMapWeatherKiriWhiteVisible(&mMap->mWeather, FALSE);
         mState = KIRI_STATE_HIDDEN;
     }
 }
@@ -970,7 +970,7 @@ void MapSpecialMountain::ShowKiriWhite(s32 frames) {
             mFadeFrameCount = frames;
             mFadeFrames = 0;
         }
-        SetMapWeatherKiriWhiteVisible(&mMap->mUnk_0374, TRUE);
+        SetMapWeatherKiriWhiteVisible(&mMap->mWeather, TRUE);
         SetVariable(gMissionState, VARIABLE_KIRI_WHITE_SHOWN, 1);
     }
 }
@@ -979,7 +979,7 @@ void MapSpecialMountain::HideKiriWhite(s32 frames) {
     if (mState == KIRI_STATE_SHOWN) {
         if (frames == 0) {
             mState = KIRI_STATE_HIDDEN;
-            SetMapWeatherKiriWhiteVisible(&mMap->mUnk_0374, FALSE);
+            SetMapWeatherKiriWhiteVisible(&mMap->mWeather, FALSE);
         } else {
             mState = KIRI_STATE_HIDING;
             mFadeFrameCount = frames;
@@ -996,7 +996,7 @@ void MapSpecialMountain::Update() {
             if (mFadeFrames < mFadeFrameCount) {
                 mFadeFrames++;
             } else {
-                SetMapWeatherKiriWhiteVisible(&mMap->mUnk_0374, FALSE);
+                SetMapWeatherKiriWhiteVisible(&mMap->mWeather, FALSE);
                 mState = KIRI_STATE_HIDDEN;
             }
             break;
@@ -1011,9 +1011,9 @@ void MapSpecialMountain::Update() {
 }
 
 void MapSpecialMountain::UpdateWeather() {
-    if (gMapMgr->mUnk_6f18 != NULL) {
+    if (gMapMgr->mMainCamera != NULL) {
         s32 level;
-        GetCameraLookAt(gMapMgr->mUnk_6f18);
+        GetCameraLookAt(gMapMgr->mMainCamera);
         if (mState == KIRI_STATE_HIDDEN) {
             level = 0;
         } else if (mState == KIRI_STATE_HIDING) {
@@ -1023,16 +1023,16 @@ void MapSpecialMountain::UpdateWeather() {
         } else {
             level = 0x1000;
         }
-        SetMapWeatherKiriWhiteLevel(&mMap->mUnk_0374, ((s64) level * 0x1000 + 0x800) >> 12);
+        SetMapWeatherKiriWhiteLevel(&mMap->mWeather, ((s64) level * 0x1000 + 0x800) >> 12);
     }
 }
 
 MapSpecialForest2::MapSpecialForest2(Map *map) : MapSpecial(map) {
     if (GetVariable(gMissionState, VARIABLE_KIRI_BLACK_SHOWN) > 0) {
-        SetMapWeatherKiriBlackVisible(&mMap->mUnk_0374, TRUE);
+        SetMapWeatherKiriBlackVisible(&mMap->mWeather, TRUE);
         mState = KIRI_STATE_SHOWN;
     } else {
-        SetMapWeatherKiriBlackVisible(&mMap->mUnk_0374, FALSE);
+        SetMapWeatherKiriBlackVisible(&mMap->mWeather, FALSE);
         mState = KIRI_STATE_HIDDEN;
     }
 }
@@ -1048,7 +1048,7 @@ void MapSpecialForest2::ShowKiriBlack(s32 frames) {
             mFadeFrameCount = frames;
             mFadeFrames = 0;
         }
-        SetMapWeatherKiriBlackVisible(&mMap->mUnk_0374, TRUE);
+        SetMapWeatherKiriBlackVisible(&mMap->mWeather, TRUE);
         SetVariable(gMissionState, VARIABLE_KIRI_BLACK_SHOWN, 1);
     }
 }
@@ -1057,7 +1057,7 @@ void MapSpecialForest2::HideKiriBlack(s32 frames) {
     if (mState == KIRI_STATE_SHOWN) {
         if (frames == 0) {
             mState = KIRI_STATE_HIDDEN;
-            SetMapWeatherKiriBlackVisible(&mMap->mUnk_0374, FALSE);
+            SetMapWeatherKiriBlackVisible(&mMap->mWeather, FALSE);
         } else {
             mState = KIRI_STATE_HIDING;
             mFadeFrameCount = frames;
@@ -1074,7 +1074,7 @@ void MapSpecialForest2::Update() {
             if (mFadeFrames < mFadeFrameCount) {
                 mFadeFrames++;
             } else {
-                SetMapWeatherKiriBlackVisible(&mMap->mUnk_0374, FALSE);
+                SetMapWeatherKiriBlackVisible(&mMap->mWeather, FALSE);
                 mState = KIRI_STATE_HIDDEN;
             }
             break;
@@ -1089,9 +1089,9 @@ void MapSpecialForest2::Update() {
 }
 
 void MapSpecialForest2::UpdateWeather() {
-    if (gMapMgr->mUnk_6f18 != NULL) {
+    if (gMapMgr->mMainCamera != NULL) {
         s32 level;
-        GetCameraLookAt(gMapMgr->mUnk_6f18);
+        GetCameraLookAt(gMapMgr->mMainCamera);
         if (mState == KIRI_STATE_HIDDEN) {
             level = 0;
         } else if (mState == KIRI_STATE_HIDING) {
@@ -1101,7 +1101,7 @@ void MapSpecialForest2::UpdateWeather() {
         } else {
             level = 0x1000;
         }
-        SetMapWeatherKiriBlackLevel(&mMap->mUnk_0374, ((s64) level * 0x1000 + 0x800) >> 12);
+        SetMapWeatherKiriBlackLevel(&mMap->mWeather, ((s64) level * 0x1000 + 0x800) >> 12);
     }
 }
 
@@ -1151,7 +1151,7 @@ void MapSpecialEnemybaseSensor::RestoreState(Unk0205dbd4A *saved) {
 }
 
 Yakumono *MapSpecialEnemybaseSensor::RespawnSensor(Yakumono *object, s32 yakumonoId) {
-    MapSpawnMgr *spawnMgr = mMap->mUnk_19e4;
+    MapSpawnMgr *spawnMgr = mMap->mSpawnMgr;
     u16 characterId = object->mSpawnCharacterId;
     Unk02040018R spawn;
     Vec3 *position;
@@ -1162,7 +1162,7 @@ Yakumono *MapSpecialEnemybaseSensor::RespawnSensor(Yakumono *object, s32 yakumon
     spawn.mUnk_04.x = position->x;
     spawn.mUnk_04.y = position->y;
     spawn.mUnk_04.z = position->z;
-    spawn.mUnk_10 = mMap->mUnk_04;
+    spawn.mUnk_10 = mMap->mMapId;
     spawn.mUnk_12 = FindSpawnId(spawnMgr, (Unk02003260A *) object);
     objectData = FindMapObjectData(gMapObjectRecords, spawn.mUnk_10, spawn.mUnk_12);
     if (objectData != NULL && yakumonoId != objectData->mYakumonoId) {
@@ -1184,8 +1184,8 @@ void MapSpecialEnemybaseSensor::ApplySensorState(s32 sensor, s32 state) {
     MapSpawnMgr *spawnMgr;
     Yakumono *triggered;
     Yakumono *object;
-    spawnMgr = mMap->mUnk_19e4;
-    listHead = &mMap->mUnk_19a0.mUnk_0000;
+    spawnMgr = mMap->mSpawnMgr;
+    listHead = &mMap->mYakumonoList.mUnk_0000;
     triggered = NULL;
     if (mTriggeredSpawnId != -1) {
         triggered = (Yakumono *) GetSpawnedCharacter(spawnMgr, mTriggeredSpawnId);
@@ -1228,7 +1228,7 @@ void MapSpecialEnemybaseSensor::Update() {
     MapSpawnMgr *spawnMgr;
     MapSpecial::Update();
     triggered = NULL;
-    spawnMgr = mMap->mUnk_19e4;
+    spawnMgr = mMap->mSpawnMgr;
     if (mTriggeredSpawnId != -1) {
         triggered = (Yakumono *) GetSpawnedCharacter(spawnMgr, mTriggeredSpawnId);
     }
@@ -1270,7 +1270,7 @@ void MapSpecialEnemybaseSensor::Update() {
             found = FALSE;
             sameSensor = FALSE;
             Vec3 playerPos = gGameData->mParties[gGameData->mLocalPlayerIndex].mPosition;
-            Yakumono **listHead = &mMap->mUnk_19a0.mUnk_0000;
+            Yakumono **listHead = &mMap->mYakumonoList.mUnk_0000;
             s32 sensor = found;
             s32 playerZ = playerPos.z;
             for (; sensor < 4; sensor++) {
@@ -1384,9 +1384,9 @@ MapSpecialSeaTide::MapSpecialSeaTide(Map *map) {
             if (source->mSkippedInFreeMode == 0 || freeMode == 0) {
                 s32 x = source->mX;
                 if (x != 0 || source->mZ != 0) {
-                    Vec3 originForX = map->mUnk_19ec;
+                    Vec3 originForX = map->mOrigin;
                     mTidePoints[k].mX = (x << 9) + originForX.x;
-                    Vec3 originForZ = map->mUnk_19ec;
+                    Vec3 originForZ = map->mOrigin;
                     mTidePoints[k].mZ = (source->mZ << 9) + originForZ.z;
                     mTidePoints[k].mRowIndex = j;
                     k++;
@@ -1396,12 +1396,12 @@ MapSpecialSeaTide::MapSpecialSeaTide(Map *map) {
     } else {
         mTidePoints = NULL;
     }
-    if (freeMode != 0 && map->mUnk_1a2b != 0) {
-        mTideKind = RandomBelow(&gMapMgr->mUnk_04, 3);
+    if (freeMode != 0 && map->mIsCompe != 0) {
+        mTideKind = RandomBelow(&gMapMgr->mRandom, 3);
     } else {
         mTideKind = 1;
     }
-    SetMapWeatherKiriWhiteVisible(&mMap->mUnk_0374, TRUE);
+    SetMapWeatherKiriWhiteVisible(&mMap->mWeather, TRUE);
 }
 
 MapSpecialSeaTide::~MapSpecialSeaTide() {
@@ -1421,7 +1421,7 @@ void MapSpecialSeaTide::Update() {
             s32 point = FindTidePoint(&party->mPosition);
             if (point != -1) {
                 enum SeaTidePoint { Unk0205c1fcA_0 };
-                SeaTidePoint mapId = (SeaTidePoint) mMap->mUnk_04;
+                SeaTidePoint mapId = (SeaTidePoint) mMap->mMapId;
                 gModeMgr->vfunc_14(i, mapId, gSeaTidePointTable[mTidePoints[point].mRowIndex].mDestPointName, 0x68);
                 break;
             }
@@ -1430,14 +1430,14 @@ void MapSpecialSeaTide::Update() {
 }
 
 void MapSpecialSeaTide::UpdateWeather() {
-    if (gMapMgr->mUnk_6f18 != NULL) {
-        const Vec3 &lookAt = GetCameraLookAt(gMapMgr->mUnk_6f18);
+    if (gMapMgr->mMainCamera != NULL) {
+        const Vec3 &lookAt = GetCameraLookAt(gMapMgr->mMainCamera);
         Map *map = mMap;
         Vec3 delta;
         delta = lookAt;
         Vec3 offset = {0xd8c00, 0, 0x9d200};
         Vec3 origin;
-        Vec3 originCopy = map->mUnk_19ec;
+        Vec3 originCopy = map->mOrigin;
         origin = originCopy;
         Vec3 offsetCopy;
         s32 distance;
@@ -1459,14 +1459,14 @@ void MapSpecialSeaTide::UpdateWeather() {
                 level = 0;
             }
         }
-        SetMapWeatherKiriWhiteLevel(&mMap->mUnk_0374, level);
+        SetMapWeatherKiriWhiteLevel(&mMap->mWeather, level);
     }
 }
 
 Pokemon *SpawnOrMoveLaplace(Map *map, Vec3 *position) {
     Pokemon *laplace = NULL;
     Pokemon *object;
-    for (object = map->vfunc_10()->mFirst; object != NULL; object = object->mNext) {
+    for (object = map->GetPokemonList()->mFirst; object != NULL; object = object->mNext) {
         if (object->GetCharacterId() == 90) {
             laplace = object;
             break;
@@ -1483,7 +1483,7 @@ Pokemon *SpawnOrMoveLaplace(Map *map, Vec3 *position) {
         spawn.mUnk_18 = 0x3244;
         spawn.mUnk_1c = 0;
         spawn.mUnk_20 = 1;
-        spawn.mUnk_24 = map->mUnk_04;
+        spawn.mUnk_24 = map->mMapId;
         spawn.mUnk_26 = -1;
         spawn.mUnk_28 = 1;
         spawn.mUnk_2c = 0;
@@ -1501,7 +1501,7 @@ Pokemon *SpawnOrMoveLaplace(Map *map, Vec3 *position) {
 
 MapSpecialLaplace::MapSpecialLaplace(Map *a, s32 b) {
     if (GetPartyRideKind(&(*(GameData **) &gGameData)->mParties[gGameData->mLocalPlayerIndex]) != 3) {
-        Vec3 w = func_0205032c(a, b);
+        Vec3 w = GetMapCollEntryCenter(a, b);
         w.x += 0x6000;
         SpawnOrMoveLaplace(a, &w);
     }
@@ -1527,7 +1527,7 @@ Yakumono *SpawnZero1Yakumono(Map *map, Vec3 *position) {
 
 MapSpecialZero1::MapSpecialZero1(Map *map) : MapSpecial(map) {
     mYakumonoHandle.mCharacter = 0;
-    if (mMap->mUnk_04 == 100) {
+    if (mMap->mMapId == 100) {
         FindOrSpawnYakumono();
     }
 }
@@ -1545,18 +1545,18 @@ Unk02003260A *MapSpecialZero1::FindOrSpawnYakumono() {
     }
     if (func_0205bd74_inline()) {
         Vec3 place;
-        Vec3 origin = mMap->mUnk_19ec;
+        Vec3 origin = mMap->mOrigin;
         place.x = origin.x;
         place.y = origin.y;
         place.z = origin.z;
         Unk02003260A *object;
-        if (mMap->mUnk_04 == 100) {
+        if (mMap->mMapId == 100) {
             place.x += 0x44000;
             place.z += 0x75000;
-        } else if (mMap->mUnk_04 == 48) {
+        } else if (mMap->mMapId == 48) {
             place.x += 0x1f000;
             place.z += 0x49800;
-        } else if (mMap->mUnk_04 == 28) {
+        } else if (mMap->mMapId == 28) {
             place.x += 0x2e400;
             place.z += 0x12800;
         } else {
@@ -1652,7 +1652,7 @@ void MapSpecialScroll::StartPath(s32 rootIndex) {
 }
 
 void MapSpecialScroll::UpdatePathPosition() {
-    Vec3 point = mMap->mUnk_19ec;
+    Vec3 point = mMap->mOrigin;
     Vec3 pathPos = *ComputeScrollPathPosition(mPath);
     Vec3 focus;
     Vec3 originCopy;
@@ -1667,7 +1667,7 @@ void MapSpecialScroll::UpdatePathPosition() {
     focus.x = party->mPosition.x;
     focus.y = partyPos->y;
     focus.z = partyPos->z;
-    Vec3 origin = mMap->mUnk_19ec;
+    Vec3 origin = mMap->mOrigin;
     originCopy.x = origin.x;
     originCopy.y = origin.y;
     originCopy.z = origin.z;
@@ -1696,8 +1696,8 @@ MapSpecialSubmarine::MapSpecialSubmarine(Map *map, s32 rootIndex, s32 speed, u8 
     mKiriZentaiOn = kiriOn;
     mUnk_a0 = 0x1000;
     mEffectTimer = 0;
-    firstBg = map->mUnk_19dc;
-    secondBg = map->mUnk_19e0;
+    firstBg = map->mMapBg;
+    secondBg = map->mSecondMapBg;
     if (firstBg != NULL) {
         firstBg->mWaveAmplitude = 8;
         firstBg->mWaveFrequencyShift = 2;
@@ -1709,7 +1709,7 @@ MapSpecialSubmarine::MapSpecialSubmarine(Map *map, s32 rootIndex, s32 speed, u8 
         secondBg->mWaveSpeed = 1;
     }
     if (kiriOn != 0) {
-        MapWeatherSet *weather = &mMap->mUnk_0374;
+        MapWeatherSet *weather = &mMap->mWeather;
         weather->mKiriZentaiOn = TRUE;
         ShowMapWeatherKiriZentai(&weather->mKiriZentai);
     }
@@ -1726,7 +1726,7 @@ void MapSpecialSubmarine::RestoreState(Unk0205dbd4A *saved) {
     mKiriZentaiOn = *((u8 *) saved + 0x50);
     mUnk_a0 = saved->mUnk_54[0].mUnk_00;
     u8 kiriOn = mKiriZentaiOn;
-    MapWeatherSet *weather = &mMap->mUnk_0374;
+    MapWeatherSet *weather = &mMap->mWeather;
     weather->mKiriZentaiOn = kiriOn;
     if (kiriOn != 0) {
         ShowMapWeatherKiriZentai(&weather->mKiriZentai);
@@ -1744,17 +1744,17 @@ void MapSpecialSubmarine::Update() {
         if (mEffectTimer > 0) {
             mEffectTimer = mEffectTimer - 1;
         } else {
-            Vec3 *listener = mMap->vfunc_15();
+            Vec3 *listener = mMap->GetLookAt();
             s32 x;
             s32 y;
             position.x = listener->x;
             position.y = listener->y;
             position.z = listener->z;
-            x = RandomSigned(&gMapMgr->mUnk_04, 0x100);
-            y = RandomSigned(&gMapMgr->mUnk_04, 0xc0);
+            x = RandomSigned(&gMapMgr->mRandom, 0x100);
+            y = RandomSigned(&gMapMgr->mRandom, 0xc0);
             position.x += x << 9;
             position.z += y << 9;
-            SetEffectHandle(&effect, SpawnEffect(&mMap->mUnk_19b0, 0x143, 0, &position, 0, 0, 0xffff, 0, 0, 6));
+            SetEffectHandle(&effect, SpawnEffect(&mMap->mEffectMgr, 0x143, 0, &position, 0, 0, 0xffff, 0, 0, 6));
             mEffectTimer = 30;
         }
     }

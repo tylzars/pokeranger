@@ -320,7 +320,7 @@ Pokemon::Pokemon(Unk02040018S *spawn, Map *map)
     self->mUnk_728 = 0;
     self->mUnk_72c = 0;
     if (map != NULL) {
-        list = map->vfunc_10();
+        list = map->GetPokemonList();
         if (self->mList != NULL) {
             if (self->mPrev != NULL) {
                 self->mPrev->mNext = self->mNext;

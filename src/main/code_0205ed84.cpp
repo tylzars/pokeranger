@@ -43,7 +43,7 @@ void RebaseScrollPaths(ScrollPathSet *paths, Map *map) {
         return;
     }
     roots = paths->mRoots;
-    Vec3 origin = map->mUnk_19ec;
+    Vec3 origin = map->mOrigin;
     originY = origin.y;
     for (i = 0; roots[i] != NULL; i++) {
         RebaseScrollPathNode(roots[i], paths->mOriginX, paths->mOriginY, origin.x, originY);

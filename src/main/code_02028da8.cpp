@@ -159,7 +159,7 @@ void TimeBonusNumber::SetTimeBonusData(ObjDescEntry *data) {
 
 void TimeBonusNumber::StartTimeBonusNumber(Vec3 *pos, s32 value) {
     s32 i;
-    RandomState *random = &gMapMgr->mUnk_04;
+    RandomState *random = &gMapMgr->mRandom;
     if (value > 99) {
         value = 99;
     }

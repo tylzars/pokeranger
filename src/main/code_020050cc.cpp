@@ -21,7 +21,7 @@ void SetCondition8EffectHold(Unk02003260A *character, int enabled) {
             characterPosition = character->vfunc_130();
             position = *characterPosition;
             AddToVec(&position, &offset);
-            SetEffectHandle(&effectHandle, SpawnEffect(&character->mMap->mUnk_19b0, 0x7d, (Pokemon *) character,
+            SetEffectHandle(&effectHandle, SpawnEffect(&character->mMap->mEffectMgr, 0x7d, (Pokemon *) character,
                                                        &position, 0, 0, 0xffff, 0, 0, 6));
             character->mUnk_44c.mUnk_00 = effectHandle.mUnk_00;
             character->mUnk_44c.mUnk_04 = effectHandle.mUnk_04;

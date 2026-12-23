@@ -431,7 +431,7 @@ void ModeField::FillSaveData(SaveData *saveData) {
         saveData->mMapNameId = 0;
     } else {
         saveData->mScenarioNameId = 0;
-        saveData->mMapNameId = player->mMap->mUnk_1a68->mUnk_04;
+        saveData->mMapNameId = player->mMap->mParams->mUnk_04;
     }
     saveData->mSoundSeqs.mIsWritten = 1;
     saveData->mSoundSeqs.mSoundSeqId = mUnk_b980;
@@ -443,7 +443,7 @@ void ModeField::FillSaveData(SaveData *saveData) {
         SaveMissionState(mUnk_00d0, saveData);
     }
     CopyOutMapObjectRecords(&mMapObjectRecords, saveData);
-    func_02047900(&mMapMgr, saveData);
+    SaveMapRandomValue(&mMapMgr, saveData);
 }
 
 void ModeField::func_v2(s32 b, s32 c) {
@@ -857,7 +857,7 @@ FactoryBase *ModeField::UpdateMode() {
             } else {
                 Map *c = mPlayers[gGameData->mLocalPlayerIndex]->mMap;
                 Unk0210a8c0C m = *OFFSET_PTR(Unk0210a8c0C, c, 8);
-                s32 t = func_0204769c(gMapMgr, m, c);
+                s32 t = GetMapSoundSeqId(gMapMgr, m, c);
                 if (mUnk_00d0 != 0) {
                     s32 u = func_0201c43c(mUnk_00d0);
                     if (u == 0x270f) {
@@ -1042,11 +1042,11 @@ FactoryBase *ModeField::UpdateMode() {
         }
     }
     if (mUnk_b98d != 0 || e != 0) {
-        mMapMgr.func_020480bc();
+        mMapMgr.UpdateMapCamerasAndVolume();
     } else if (mUnk_b98e != 0 || f != 0) {
-        mMapMgr.func_020480cc();
+        mMapMgr.AnimateMapsOnly();
     } else {
-        mMapMgr.func_020480dc();
+        mMapMgr.UpdateAndAnimateMaps();
     }
     UpdateHpGaugeSlide();
     if (mState == MODE_FIELD_STATE_PLAY) {
@@ -1073,7 +1073,7 @@ void ModeField::DrawMode() {
     if (*playerSlot != 0) {
         (*playerSlot)->func_ov002_021000f0();
     }
-    mMapMgr.func_02047f58();
+    mMapMgr.DrawViewMap();
     if (*playerSlot != 0) {
         (*playerSlot)->Draw();
     }
@@ -1115,8 +1115,8 @@ BOOL IsTouchPathBlocked(s32 playerIndex, Unk020346f0D *touchPos, Unk02003260A *c
     s32 f;
     s32 h;
     s32 k;
-    if (mapMgr->mUnk_6f18 != 0) {
-        Vec3Result w = GetCameraLookAt(mapMgr->mUnk_6f18);
+    if (mapMgr->mMainCamera != 0) {
+        Vec3Result w = GetCameraLookAt(mapMgr->mMainCamera);
         Unk020ffd24A v1;
         Vec3 u;
         Vec3 g;
@@ -1124,8 +1124,8 @@ BOOL IsTouchPathBlocked(s32 playerIndex, Unk020346f0D *touchPos, Unk02003260A *c
         Vec3 g2;
         Vec3 t;
         for (i = 0; i < 4; i++) {
-            if (mapMgr->mUnk_6f1c[i] != 0 && mapMgr->mUnk_6f1c[i]->vfunc_13(&w) != 0) {
-                map = mapMgr->mUnk_6f1c[i];
+            if (mapMgr->mMaps[i] != 0 && mapMgr->mMaps[i]->ContainsPoint(&w) != 0) {
+                map = mapMgr->mMaps[i];
                 goto found;
             }
         }
@@ -1135,9 +1135,9 @@ BOOL IsTouchPathBlocked(s32 playerIndex, Unk020346f0D *touchPos, Unk02003260A *c
             if (character != 0) {
                 v = *character->vfunc_130();
             } else {
-                t.x = map->mUnk_19ec.x + (map->mUnk_1a10.x + ((touchPos->mUnk_00 - 0x80) << 9));
+                t.x = map->mOrigin.x + (map->mLookAtInMap.x + ((touchPos->mUnk_00 - 0x80) << 9));
                 t.y = 0;
-                t.z = map->mUnk_19ec.y + (map->mUnk_1a10.z + ((touchPos->mUnk_04 - 0x60) << 9));
+                t.z = map->mOrigin.y + (map->mLookAtInMap.z + ((touchPos->mUnk_04 - 0x60) << 9));
                 v1 = *(Unk020ffd24A *) &t;
                 v.x = v1.mUnk_00[0];
                 v.y = v1.mUnk_00[1];
@@ -1259,17 +1259,17 @@ static inline s32 func_ov002_02109f14_inlineD(s32 k) {
 
 static inline Vec3 func_ov002_02109f14_inlineE(Map *map, Unk020346f0D *touchPos) {
     Vec3 mapPos;
-    mapPos.x = map->mUnk_19ec.x + (map->mUnk_1a10.x + ((touchPos->mUnk_00 - 128) << 9));
+    mapPos.x = map->mOrigin.x + (map->mLookAtInMap.x + ((touchPos->mUnk_00 - 128) << 9));
     mapPos.y = 0;
-    mapPos.z = map->mUnk_19ec.y + (map->mUnk_1a10.z + ((touchPos->mUnk_04 - 96) << 9));
+    mapPos.z = map->mOrigin.y + (map->mLookAtInMap.z + ((touchPos->mUnk_04 - 96) << 9));
     return mapPos;
 }
 
 static inline Map *func_ov002_02109f14_inlineF(MapMgr *mapMgr) {
-    const Vec3 &v2 = GetCameraLookAt(mapMgr->mUnk_6f18);
+    const Vec3 &v2 = GetCameraLookAt(mapMgr->mMainCamera);
     for (s32 i = 0; i < 4; i++) {
-        if (mapMgr->mUnk_6f1c[i] != 0 && mapMgr->mUnk_6f1c[i]->vfunc_13(&v2) != 0) {
-            return mapMgr->mUnk_6f1c[i];
+        if (mapMgr->mMaps[i] != 0 && mapMgr->mMaps[i]->ContainsPoint(&v2) != 0) {
+            return mapMgr->mMaps[i];
         }
     }
     return 0;
@@ -1310,7 +1310,7 @@ s32 ModeField::StartTouchState1(s32 playerIndex, Unk020346f0D *touchPos, Unk0210
     t = 0;
     player = mPlayers[playerIndex];
     if (player->mMap != 0) {
-        s = player->mMap->mUnk_1a2d;
+        s = player->mMap->mDarkTintActive;
     } else {
         s = r;
     }
@@ -1348,7 +1348,7 @@ s32 ModeField::StartTouchState1(s32 playerIndex, Unk020346f0D *touchPos, Unk0210
                 if (IsPriorityAllowed(*this, *(&gGameData->mPlayerInputIndices + player->mPlayerIndex), 5) != 0 &&
                     s == 0) {
                     w = gMapMgr;
-                    if (w->mUnk_6f18 != 0) {
+                    if (w->mMainCamera != 0) {
                         f = func_ov002_02109f14_inlineF(w);
                         if (f != 0) {
                             Vec3 v4 = func_ov002_02109f14_inlineE(f, touchPos);
@@ -1584,7 +1584,7 @@ s32 ModeField::UpdateTouchState1(s32 playerIndex, Unk02108820B *touched) {
     result = 0;
     player = mPlayers[playerIndex];
     if (player->mMap != 0) {
-        s = player->mMap->mUnk_1a2d;
+        s = player->mMap->mDarkTintActive;
     } else {
         s = h;
     }
@@ -1935,7 +1935,7 @@ s32 ModeField::StartTouchState16(s32 playerIndex, Unk02108820B *touched) {
         touchedCharacter = touched != 0 ? touched->vfunc_0c() : 0;
         if (touchedCharacter == 0) {
             if (player->mCaptureMap != 0) {
-                player->mCaptureMap->vfunc_21(0);
+                player->mCaptureMap->PickPokemon(0);
                 result = 1;
             }
         } else {
@@ -2007,7 +2007,7 @@ s32 ModeField::StartTouchState9(s32 playerIndex, Unk02108820B *touched) {
     if (player != 0) {
         Unk02003260A *touchedCharacter = touched != 0 ? touched->vfunc_0c() : 0;
         if (touchedCharacter != 0) {
-            v = player->mPartyMap->vfunc_21((Pokemon *) touchedCharacter);
+            v = player->mPartyMap->PickPokemon((Pokemon *) touchedCharacter);
             if (v == 3 || v == 4) {
                 player->mFgmHandle.Play(0x22);
                 result = 1;
@@ -2315,7 +2315,7 @@ void func_ov002_02108994(s32 playerIndex, Vec3 pos, u8 c, u8 d) {
 }
 
 UnkStruct_02007bc4 *func_ov002_0210893c(Map *map) {
-    UnkStruct_02007bc4 *p = (UnkStruct_02007bc4 *) map->vfunc_10()->mFirst;
+    UnkStruct_02007bc4 *p = (UnkStruct_02007bc4 *) map->GetPokemonList()->mFirst;
     s32 k;
     while (p != 0) {
         s32 v = p->GetCharacterId();
@@ -2415,14 +2415,14 @@ s32 ModeField::PlacePartyOnMap(s32 playerIndex, MapRecord *c, Map *map, s32 e, s
     r = 0;
     k = 0;
     memberCount = gGameData->mParties[playerIndex].mMemberCount;
-    if (map->mUnk_1a2b != 0) {
+    if (map->mIsCompe != 0) {
         k = 1;
     }
-    Vec3 v = func_02050244(map, c);
-    SetPartyPosition(GetPlayerParty(playerIndex), &v, func_020501e4(map, c));
+    Vec3 v = GetMapRecordPosition(map, c);
+    SetPartyPosition(GetPlayerParty(playerIndex), &v, GetMapRecordHeading(map, c));
     ResetTrail(GetPlayerParty(playerIndex));
-    func_02047c6c(gMapMgr, playerIndex, map, k);
-    if (func_ov002_02108254_inline(map->mUnk_1a68) != 0 || func_ov002_02108254_inlineB(map->mUnk_1a68) != 0) {
+    SpawnMapPartyCharacters(gMapMgr, playerIndex, map, k);
+    if (func_ov002_02108254_inline(map->mParams) != 0 || func_ov002_02108254_inlineB(map->mParams) != 0) {
         for (memberIndex = 0; memberIndex < memberCount; memberIndex++) {
             if (IsPartnerMember(&gGameData->mParties[playerIndex], memberIndex) != 0) {
                 memberCharacter = GetMemberCharacter(&gGameData->mParties[playerIndex], memberIndex);
@@ -2553,15 +2553,15 @@ s32 ModeField::PlacePartyOnMap(s32 playerIndex, MapRecord *c, Map *map, s32 e, s
         } else {
             f = 0;
             if (GetPartyRideKind(&gGameData->mParties[playerIndex]) == 3) {
-                if (func_ov002_02108254_inlineB(map->mUnk_1a68) == 0) {
+                if (func_ov002_02108254_inlineB(map->mParams) == 0) {
                     f = 1;
                     func_ov002_02108994(playerIndex, v, 1, 1);
                 }
             }
         }
     }
-    if (c->mUnk_0f != 0 && map->mUnk_1ae0 != 0) {
-        map->mUnk_1ae0->FindOrSpawnYakumono();
+    if (c->mUnk_0f != 0 && map->mSpecial != 0) {
+        map->mSpecial->FindOrSpawnYakumono();
     }
     if (f == 0) {
         for (memberIndex = 0; memberIndex < memberCount; memberIndex++) {
@@ -2573,7 +2573,7 @@ s32 ModeField::PlacePartyOnMap(s32 playerIndex, MapRecord *c, Map *map, s32 e, s
             }
         }
     }
-    if (r == 0 && map->mUnk_1a2b != 0) {
+    if (r == 0 && map->mIsCompe != 0) {
         RecallFollowers(&gGameData->mParties[playerIndex], 0);
         r = 1;
     }
@@ -2594,7 +2594,7 @@ s32 ModeField::SetFreezeFlag4(s32 enable) {
             mFreezeFlags |= 4;
             SetAllWaitControls(gCharacterMgr, WAIT_CONTROLS_SKIP_CONTROLLED);
             if (mPlayers[0] != 0) {
-                MapSpecial *p = mPlayers[0]->mMap->mUnk_1ae0;
+                MapSpecial *p = mPlayers[0]->mMap->mSpecial;
                 if (p != 0) {
                     p->SetPaused(1);
                 }
@@ -2614,7 +2614,7 @@ s32 ModeField::SetFreezeFlag4(s32 enable) {
                 RemoveAllActionControls(gCharacterMgr);
             }
             if (mPlayers[0] != 0) {
-                MapSpecial *p = mPlayers[0]->mMap->mUnk_1ae0;
+                MapSpecial *p = mPlayers[0]->mMap->mSpecial;
                 if (p != 0) {
                     p->SetPaused(0);
                 }
@@ -2701,8 +2701,8 @@ BOOL ModeField::SetFreezeFlag16(s32 enable) {
             SetAllWaitControls(gCharacterMgr, WAIT_CONTROLS_SKIP_CONTROLLED);
             playerSlot = &mPlayers[0];
             if (*playerSlot != 0) {
-                (*playerSlot)->mMap->mUnk_0374.mUpdateDisabled = 1;
-                p = (*playerSlot)->mMap->mUnk_1ae0;
+                (*playerSlot)->mMap->mWeather.mUpdateDisabled = 1;
+                p = (*playerSlot)->mMap->mSpecial;
                 if (p != 0) {
                     p->SetPaused(1);
                 }
@@ -2716,8 +2716,8 @@ BOOL ModeField::SetFreezeFlag16(s32 enable) {
             }
             playerSlot = &mPlayers[0];
             if (*playerSlot != 0) {
-                (*playerSlot)->mMap->mUnk_0374.mUpdateDisabled = 0;
-                p = (*playerSlot)->mMap->mUnk_1ae0;
+                (*playerSlot)->mMap->mWeather.mUpdateDisabled = 0;
+                p = (*playerSlot)->mMap->mSpecial;
                 if (p != 0) {
                     p->SetPaused(0);
                 }
@@ -2734,7 +2734,7 @@ s32 ModeField::func_v76(s32 playerIndex, Pokemon *b) {
     FieldPlayer *player = mPlayers[playerIndex];
     if (player != 0) {
         if (player->mState == 16) {
-            if (player->mCaptureMap->vfunc_21(b) != 0) {
+            if (player->mCaptureMap->PickPokemon(b) != 0) {
                 return 1;
             }
             return 0;
@@ -2845,7 +2845,7 @@ void ModeField::func_v80(s32 playerIndex) {
     FieldPlayer *player = mPlayers[playerIndex];
     if (player != 0) {
         if (player->mState == 16) {
-            player->mCaptureMap->vfunc_22();
+            player->mCaptureMap->RequestLineupToggle();
         } else if (player->mState == 71) {
             func_020a693c(player->mTrial);
         }
@@ -2915,8 +2915,8 @@ CaptureRequest ModeField::MakeCaptureRequest(Vec3 *center, Pokemon *character) {
     s32 z;
     mapMgr = gMapMgr;
     for (mapIndex = 0; mapIndex < 4; mapIndex++) {
-        if (mapMgr->mUnk_6f1c[mapIndex] != 0 && mapMgr->mUnk_6f1c[mapIndex]->vfunc_13(center) != 0) {
-            map = *(&mapMgr->mUnk_6f1c[mapIndex]);
+        if (mapMgr->mMaps[mapIndex] != 0 && mapMgr->mMaps[mapIndex]->ContainsPoint(center) != 0) {
+            map = *(&mapMgr->mMaps[mapIndex]);
             goto found;
         }
     }
@@ -2960,7 +2960,7 @@ found:
         result.mPokemon.mUnk_00[0].mUnk_08 = (character->mCharacterFlags & 0x1000000) != 0 ? 1 : 0;
         foundCount++;
     }
-    other = (Pokemon *) map->vfunc_10()->mFirst;
+    other = (Pokemon *) map->GetPokemonList()->mFirst;
     while (other != 0) {
         if (other != character) {
             if (other->GetMemberIndex() == 255 && (other->mCharacterFlags & 0x80000) == 0) {
@@ -3281,7 +3281,7 @@ s32 ModeField::OpenPlayerNoteTapMenu(s32 playerIndex) {
         if (player != 0) {
             Map *q = player->mMap;
             if (q != 0) {
-                func_02070c4c(mMenuMgr, q->mUnk_04);
+                func_02070c4c(mMenuMgr, q->mMapId);
             }
         }
     }
@@ -3297,7 +3297,7 @@ s32 ModeField::CloseLocalMenu(s32 playerIndex) {
 
 s32 ModeField::OpenMenuMiniMap(s32 playerIndex, Map *map) {
     if (playerIndex == gGameData->mLocalPlayerIndex) {
-        func_02070c74(mMenuMgr, map->mUnk_04);
+        func_02070c74(mMenuMgr, map->mMapId);
     }
     return 1;
 }
@@ -3417,7 +3417,7 @@ s32 ModeField::GetCaptureTime(s32 playerIndex) {
     FieldPlayer *player = mPlayers[playerIndex];
     if (player != 0) {
         if (player->mCaptureMap != 0) {
-            return player->mCaptureMap->vfunc_29();
+            return player->mCaptureMap->GetClockFrames();
         }
         if (player->mTrial != 0) {
             return GetTrialTime(player->mTrial);
@@ -3430,7 +3430,7 @@ s32 ModeField::IsCaptureTimed(s32 playerIndex) {
     FieldPlayer *player = mPlayers[playerIndex];
     if (player != 0) {
         if (player->mCaptureMap != 0) {
-            return player->mCaptureMap->vfunc_25();
+            return player->mCaptureMap->HasTimeLimit();
         }
         if (player->mTrial != 0) {
             return IsTrialTimed(player->mTrial);
@@ -3557,7 +3557,7 @@ inline MapFgmHandle::~MapFgmHandle() {
 
 s32 FieldPlayer::ResetCameraToPlayer(s32 b) {
     if (mUnk_1cC != 0) {
-        s32 r = mUnk_1cC->vfunc_12(mUnk_20B, b);
+        s32 r = mUnk_1cC->TryMapFollowWithCamera(mUnk_20B, b);
         if (r != 0) {
             return r;
         }
@@ -3596,9 +3596,9 @@ FieldPlayer::FieldPlayer(s32 b, ModeField *c)
       mSoloMember(0), mSoloActionObject(0), mCompeScriptId(0), mMissionClearTelopRequested(0), mTelopRequested(0),
       mItemRequested(0), mEffectRequested(0), mEffects(0), mTelopStep(0), mMenuCloseScriptId(0),
       mCaptureBlockScriptId(0), mHealAmount(0), mHealTimer(0) {
-    mUnk_20B = gMapMgr->func_02047ee4(b);
+    mUnk_20B = gMapMgr->AllocCamera(b);
     if (b == gGameData->mLocalPlayerIndex) {
-        gMapMgr->mUnk_6f18 = mUnk_20B;
+        gMapMgr->mMainCamera = mUnk_20B;
     }
     mCleared = 0;
     mUnk_415 = 0;
@@ -3612,16 +3612,16 @@ FieldPlayer::FieldPlayer(s32 b, ModeField *c)
 
 FieldPlayer::~FieldPlayer() {
     if (mUnk_20B != 0) {
-        gMapMgr->func_02047e84(mUnk_20B);
+        gMapMgr->FreeCamera(mUnk_20B);
     }
     if (mSoloActionObject != 0) {
         delete mSoloActionObject;
     }
     if (mUnk_1cC != 0) {
-        func_020476d4(gMapMgr, mMap);
+        ReleaseLoadedMap(gMapMgr, mMap);
     }
     if (mCaptureMap != 0) {
-        func_020476d4(gMapMgr, mCaptureMap);
+        ReleaseLoadedMap(gMapMgr, mCaptureMap);
     }
     if (mTrial != 0) {
         delete mTrial;
@@ -3638,7 +3638,7 @@ CharacterJump::~CharacterJump() {}
 
 void FieldPlayer::StoreScriptFields(Unk020519ccB *saveData) {
     if (mUnk_1cC != 0) {
-        mUnk_1cC->func_02051260(saveData);
+        mUnk_1cC->SaveMapState(saveData);
     }
     saveData->mUnk_14e0 = 1;
     saveData->mUnk_14e4 = mIdleScriptTimer;
@@ -3699,19 +3699,19 @@ void LoadPlayerMap(FieldPlayer *fieldPlayer, Unk020519ccB *saveData) {
         mapParams.mUnk_0f = 0;
         mapParams.mUnk_0e = 0;
         mapParams.mUnk_10 = 0;
-        fieldPlayer->mMap = func_02047814(gMapMgr, (Unk0204efa8A *) &mapParams, saveData);
+        fieldPlayer->mMap = LoadFieldMap(gMapMgr, (Unk0204efa8A *) &mapParams, saveData);
     } else {
         fieldPlayer->mUnk_1cC = (MapSnatch *) CreateMissionMap(gMissionState);
-        AddStatEntry(gPlayStats, 0x41000000, fieldPlayer->mUnk_1cC->mUnk_1a68->mUnk_1c, 1);
+        AddStatEntry(gPlayStats, 0x41000000, fieldPlayer->mUnk_1cC->mParams->mUnk_1c, 1);
     }
     if (fieldPlayer->mModeField->mUnk_00d0->mMissionId != 0x1012) {
-        func_0204f5b4(fieldPlayer->mUnk_1cC);
+        LoadMapSoundGroup(fieldPlayer->mUnk_1cC);
     }
     MapSnatch *map = fieldPlayer->mUnk_1cC;
-    map->mUnk_1a1c = 1;
-    map->mUnk_1a20 = 60;
+    map->mFgmFadeState = 1;
+    map->mFgmFadeTimer = 60;
     fieldPlayer->ResetCameraToPlayer(0);
-    func_02047c6c(gMapMgr, fieldPlayer->mPlayerIndex, fieldPlayer->mMap, 0);
+    SpawnMapPartyCharacters(gMapMgr, fieldPlayer->mPlayerIndex, fieldPlayer->mMap, 0);
     fieldPlayer->mModeField->OpenMenuMiniMap(fieldPlayer->mPlayerIndex, fieldPlayer->mMap);
     SetDragEnabled(*fieldPlayer->mModeField, (&gGameData->mPlayerInputIndices)[fieldPlayer->mPlayerIndex], 1);
     fieldPlayer->LoadScriptFields(saveData);
@@ -3722,8 +3722,8 @@ void LoadPlayerMap(FieldPlayer *fieldPlayer, Unk020519ccB *saveData) {
 void FieldPlayer::ReleaseMap() {
     mCarriedPokemonId = 0;
     ResetTrail(&gGameData->mParties[mPlayerIndex]);
-    func_02047be0(gMapMgr, mPlayerIndex);
-    func_020476d4(gMapMgr, mMap);
+    ReleaseMapPartyCharacters(gMapMgr, mPlayerIndex);
+    ReleaseLoadedMap(gMapMgr, mMap);
     mUnk_1cC = 0;
     RemoveUnusedDataFiles(GetDataFileCache());
     FreeAllReleasedVramRefs(gTextureVramMgr);
@@ -3753,8 +3753,8 @@ void FieldPlayer::UpdateTelop() {
         mTelopStep = step + 1;
         gModeMgr->vfunc_85(30);
         map = mUnk_1cC;
-        map->mUnk_1a1c = 2;
-        map->mUnk_1a20 = 30;
+        map->mFgmFadeState = 2;
+        map->mFgmFadeTimer = 30;
     } else if (step < 30) {
         mTelopStep = step + 1;
     } else if (step == 30) {
@@ -3781,7 +3781,7 @@ void FieldPlayer::UpdateTelop() {
     } else {
         MapSnatch *map;
         mModeField->StartScreenTelop(0, 0);
-        func_0204ff28(mUnk_1cC, 0x7fff, 10);
+        StartMapExtraTint(mUnk_1cC, 0x7fff, 10);
         mModeField->SetFreezeFlag8(0, 0);
         mModeField->SetPlayerDragVisible((&gGameData->mPlayerInputIndices)[mPlayerIndex], 1);
         SetEnabledFlag16(1);
@@ -3789,11 +3789,11 @@ void FieldPlayer::UpdateTelop() {
         gModeMgr->mUnk_08.LoadKind0SoundGroup(3);
         gModeMgr->mUnk_08.LoadKind0SoundGroup(2);
         gModeMgr->mUnk_08.LoadKind1SoundGroup(6);
-        func_0204f5b4(mUnk_1cC);
+        LoadMapSoundGroup(mUnk_1cC);
         mModeField->SetBaseSoundSeq(mModeField->GetBaseSoundSeqId(), 120);
         map = mUnk_1cC;
-        map->mUnk_1a1c = 1;
-        map->mUnk_1a20 = 120;
+        map->mFgmFadeState = 1;
+        map->mFgmFadeTimer = 120;
         mTelopStep = 0;
     }
 }
@@ -3881,11 +3881,11 @@ void func_ov002_021061d0(Unk02003260A *character, u8 value) {
 }
 
 Unk020519ccH *Map::func_ov002_021061c4() {
-    return &mUnk_19b0;
+    return &mEffectMgr;
 }
 
-Unk020519ccF *Map::func_ov002_021061b8() {
-    return &mUnk_19a0;
+MapYakumonoList *Map::func_ov002_021061b8() {
+    return &mYakumonoList;
 }
 
 ModeField *FieldPlayer::func_ov002_021061b4() {
@@ -3901,14 +3901,14 @@ u8 Pokemon::func_ov002_0210619c() {
 }
 
 void Map::func_ov002_02106180(s32 b) {
-    if (mUnk_1ae0 != 0) {
-        mUnk_1ae0->SetSunlightPaused(b);
+    if (mSpecial != 0) {
+        mSpecial->SetSunlightPaused(b);
     }
 }
 
 void Map::func_ov002_02106164(s32 b) {
-    if (mUnk_1ae0 != 0) {
-        mUnk_1ae0->SetPaused(b);
+    if (mSpecial != 0) {
+        mSpecial->SetPaused(b);
     }
 }
 
@@ -3991,7 +3991,7 @@ s32 Unk020f18b4::GetMapMissionId(s32 missionId) {
 }
 
 u8 Map::func_ov002_0210605c() {
-    return mUnk_1a68->mUnk_1c;
+    return mParams->mUnk_1c;
 }
 
 MapMgr *GetMapMgr() {
@@ -4003,7 +4003,7 @@ MenuMgr *GetMenuMgr() {
 }
 
 void func_ov002_02106038(Map *character, u8 value) {
-    character->mUnk_0374.mLayersHidden = value;
+    character->mWeather.mLayersHidden = value;
 }
 
 ModeField *FieldPlayer::func_ov002_02106034() {
@@ -4011,7 +4011,7 @@ ModeField *FieldPlayer::func_ov002_02106034() {
 }
 
 Unk020519ccK *Map::func_ov002_02106028() {
-    return &mUnk_1920;
+    return &mCharacterList;
 }
 
 Pokemon *Unk020519ccK::func_ov002_02106024() {
@@ -4038,11 +4038,11 @@ Pokemon *Pokemon::func_ov002_02105fdc() {
     return mNext;
 }
 
-Unk020519ccG *Map::func_ov002_02105fd0() {
-    return &mUnk_19a4;
+MapItemList *Map::func_ov002_02105fd0() {
+    return &mItemList;
 }
 
-Unk02003260A *Unk020519ccG::func_ov002_02105fcc() {
+Unk02003260A *MapItemList::func_ov002_02105fcc() {
     return mUnk_0000;
 }
 
@@ -4078,7 +4078,7 @@ inline PlayerRecord *func_ov002_021001a4_inline4(GameData *gameData, s32 i) {
 }
 
 inline Unk02003260P *func_ov002_021001a4_inline5(MapMgr *mapMgr, s32 b) {
-    return &mapMgr->mUnk_6f38[b];
+    return &mapMgr->mMapParams[b];
 }
 
 inline s32 func_ov002_021001a4_inline6(Unk02003260P *a) {
@@ -4117,7 +4117,7 @@ inline void func_ov002_021001a4_inline11(MenuMgr *menuMgr, s32 b) {
 }
 
 inline Unk021001a4A func_ov002_021001a4_inline12(Map *p) {
-    return (Unk021001a4A) p->mUnk_04;
+    return (Unk021001a4A) p->mMapId;
 }
 
 inline Unk021001a4A func_ov002_021001a4_inline13(Unk020f398cC *a) {
@@ -4125,8 +4125,8 @@ inline Unk021001a4A func_ov002_021001a4_inline13(Unk020f398cC *a) {
 }
 
 inline void func_ov002_021001a4_inline14(Map *a, s32 b) {
-    a->mUnk_1a29 = b;
-    a->mUnk_1a33 = 0;
+    a->mMosaicShakeActive = b;
+    a->mMosaicShakeFrames = 0;
 }
 
 inline void func_ov002_021001a4_inline15(Unk02001af4 *a) {
@@ -4184,8 +4184,8 @@ inline s32 func_ov002_021001a4_inline21(CharacterHandle *a) {
 }
 
 inline void func_ov002_021001a4_inline22(Map *p, s32 b, s32 c) {
-    p->mUnk_1a1c = b;
-    p->mUnk_1a20 = c;
+    p->mFgmFadeState = b;
+    p->mFgmFadeTimer = c;
 }
 
 s32 func_ov002_021001a4(FieldPlayer *a) {
@@ -4231,11 +4231,11 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
         a->SetEnabledFlag16(0);
         a->mCaptureForced = 0;
         a->mCaptureRequested = a->mCaptureForced;
-        func_0204ff28(a->mUnk_1cC, 0x5294, 10);
+        StartMapExtraTint(a->mUnk_1cC, 0x5294, 10);
         a->mTelopStep = 1;
     }
     if (a->UpdateCompeTimer() != 0 && a->mMap != 0) {
-        a->mMap->vfunc_5();
+        a->mMap->AdvanceSpawnConditions();
     }
     switch (a->mState) {
         case 0:
@@ -4259,7 +4259,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 }
             }
             a->UpdateSelectionTimer();
-            a->mMap->vfunc_4();
+            a->mMap->UpdateSpawns();
             a->TryStartMemberAction();
             f = 0;
             if (a->mModeField->mFreezeFlags == 0 && IsMainScreenFadedIn(a->mModeField) != 0) {
@@ -4400,7 +4400,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             if (a->mNextMapId != 0 && IsCharacterHandleValid(&a->mUnk_88B) != 0 && a->mUnk_7f != 0) {
                 a->mTalkMessageId = 0;
                 SetCharacterHandle(&a->mUnk_b0B, 0);
-                SetMapArrowsHidden(a->mMap->mUnk_0364, 1);
+                SetMapArrowsHidden(a->mMap->mArrows, 1);
                 a->mModeField->SetFreezeFlag8(1, 1);
                 a->mModeField->SetPlayerDragVisible(((&gGameData->mPlayerInputIndices)[a->mPlayerIndex]), 0);
                 a->mModeField->CloseLocalMenu(a->mPlayerIndex);
@@ -4433,7 +4433,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 s32 d = 0;
                 a->mTalkMessageId = 0;
                 SetCharacterHandle(&a->mUnk_b0B, 0);
-                SetMapArrowsHidden(a->mMap->mUnk_0364, 1);
+                SetMapArrowsHidden(a->mMap->mArrows, 1);
                 a->mModeField->SetFreezeFlag8(1, 1);
                 a->mModeField->SetPlayerDragVisible(((&gGameData->mPlayerInputIndices)[a->mPlayerIndex]), 0);
                 a->mModeField->CloseLocalMenu(a->mPlayerIndex);
@@ -4453,7 +4453,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                         p = 0;
                     }
                     RemoveMemberCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex), p);
-                    if (func_0204790c(gMapMgr, a->mMap->mUnk_04, a->mNextMapId) == 0 &&
+                    if (AreMapsInSameGroup(gMapMgr, a->mMap->mMapId, a->mNextMapId) == 0 &&
                         CountRemovableMembers(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex)) != 0) {
                         u32 h;
                         for (h = 0; h < func_ov002_021001a4_inline(gGameData, a->mPlayerIndex)->mMemberCount; h++) {
@@ -4466,7 +4466,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                         }
                     }
                 }
-                if (func_0204790c(gMapMgr, a->mMap->mUnk_04, a->mNextMapId) == 0 &&
+                if (AreMapsInSameGroup(gMapMgr, a->mMap->mMapId, a->mNextMapId) == 0 &&
                     CountRemovableMembers(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex)) != 0) {
                     UnkStruct_02007bc4 *p;
                     a->mModeField->SetFreezeFlag8(1, 1);
@@ -4522,8 +4522,8 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                             } else {
                                 func_ov002_02108994(
                                     a->mPlayerIndex,
-                                    func_02050244(a->mMap, a->mMap->GetMapRecord(
-                                                               a->mMap->FindMapRecordIndex(a->mNextRecordName))),
+                                    GetMapRecordPosition(a->mMap, a->mMap->GetMapRecord(
+                                                                      a->mMap->FindMapRecordIndex(a->mNextRecordName))),
                                     1, 1);
                             }
                             a->mStep = 0;
@@ -4559,7 +4559,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                     StartFollowerRunsToPosition(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex), 0);
                 } else {
                     if (a->mUnk_80 != 0) {
-                        StartMapBgAnim(a->mMap->mUnk_19dc, a->mUnk_80);
+                        StartMapBgAnim(a->mMap->mMapBg, a->mUnk_80);
                     } else if (a->mExitKind == 2) {
                         Pokemon *p =
                             (Pokemon *) ((FieldPlayer *) a->mMap->func_ov002_021061b8())->func_ov002_021061b4();
@@ -4571,7 +4571,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                             p = p->func_ov002_021061a8();
                         }
                     }
-                    func_0204f6b0(a->mMap, a->mUnk_7e);
+                    StartMapSecondFgmSequence(a->mMap, a->mUnk_7e);
                 }
                 if (e != 0) {
                     a->mNextMapId = 0;
@@ -4589,7 +4589,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             }
             if (a->mNextMapIndex != 0) {
                 a->mStep = 20;
-                SetMapArrowsHidden(a->mMap->mUnk_0364, 1);
+                SetMapArrowsHidden(a->mMap->mArrows, 1);
                 a->mModeField->SetFreezeFlag8(1, 1);
                 a->mModeField->SetPlayerDragVisible(((&gGameData->mPlayerInputIndices)[a->mPlayerIndex]), 0);
                 a->mModeField->CloseLocalMenu(a->mPlayerIndex);
@@ -4705,13 +4705,13 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 if (h != 0) {
                     a->mModeField->SetFreezeFlag16(1);
                     a->mModeField->SetPlayerDragVisible(((&gGameData->mPlayerInputIndices)[a->mPlayerIndex]), 0);
-                    func_0204ff28(a->mUnk_1cC, 0x5294, 10);
+                    StartMapExtraTint(a->mUnk_1cC, 0x5294, 10);
                     func_ov002_021001a4_inline22(a->mMap, 2, 10);
                     a->ClearSelectionsIfIdle(0);
                     a->mCaptureForced = 0;
                     a->mCaptureRequested = a->mCaptureForced;
                     SetCharacterHandle(&a->mUnk_5f8B, 0);
-                    if (a->mMap->mUnk_1a2b != 0) {
+                    if (a->mMap->mIsCompe != 0) {
                         a->mModeField->RequestMenu(9, 0, 0, 0);
                         a->mState = 77;
                     } else {
@@ -4766,7 +4766,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 a->mState = 69;
                 break;
             }
-            if (g != 0 && a->mMap->mUnk_1a2b != 0 && a->HasQueuedScript() == 0 && a->mCompeTimer == 0 &&
+            if (g != 0 && a->mMap->mIsCompe != 0 && a->HasQueuedScript() == 0 && a->mCompeTimer == 0 &&
                 a->mCompeScriptId != 0) {
                 a->mCompeTimeUp = 1;
                 a->mModeField->StartScreenTelop(5, 0);
@@ -4821,8 +4821,8 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 UnkStruct_02007bc4 *p;
                 if (a->StartCapturePokemon() != 0) {
                     a->StartEncountWipe();
-                    if (a->mMap->mUnk_1ae0 != 0) {
-                        a->mMap->mUnk_1ae0->SetPaused(1);
+                    if (a->mMap->mSpecial != 0) {
+                        a->mMap->mSpecial->SetPaused(1);
                     }
                     a->mState = 14;
                     break;
@@ -4883,7 +4883,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             SetHp(func_ov002_021001a4_inline4(gGameData, a->mPlayerIndex), h);
             SetPartnerGauge(func_ov002_021001a4_inline4(gGameData, a->mPlayerIndex), i);
             SetPartnerGaugeFraction(func_ov002_021001a4_inline4(gGameData, a->mPlayerIndex), j);
-            if (h <= 0 || a->mCaptureMap->vfunc_32() != 0) {
+            if (h <= 0 || a->mCaptureMap->IsTimeUp() != 0) {
                 if (a->mModeField->mMenuMgr->mUnk_09c != 0) {
                     a->mModeField->mMenuMgr->mUnk_09c->SlideOutMenuIcon(18);
                 }
@@ -4893,7 +4893,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 if (a->mModeField->mMenuMgr->mUnk_09c != 0) {
                     a->mModeField->mMenuMgr->mUnk_09c->SlideOutMenuIcon(6);
                 }
-                a->mCaptureMap->vfunc_35();
+                a->mCaptureMap->StopCapture();
                 if (a->mModeField->mMenuMgr->mUnk_204 <= 0) {
                     SetReviveCount(
                         func_ov002_021001a4_inline4(gGameData, a->mPlayerIndex),
@@ -4903,7 +4903,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 }
                 if (func_ov002_021001a4_inline3(func_ov002_021001a4_inline4(gGameData, a->mPlayerIndex)) == 0) {
                     func_02070788(a->mModeField->mMenuMgr);
-                    a->mCaptureMap->vfunc_44();
+                    a->mCaptureMap->StartSlowMotion();
                     a->mState = 19;
                     a->mStep = 120;
                     break;
@@ -4920,15 +4920,15 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             }
             if (a->mEndRequested != 0) {
                 a->mModeField->StopCurrentSoundSeq(30);
-                a->mCaptureMap->vfunc_35();
-                func_0204f930(a->mCaptureMap, 1, 30);
+                a->mCaptureMap->StopCapture();
+                SetMapBlackCover(a->mCaptureMap, 1, 30);
                 func_ov002_021001a4_inline22(a->mCaptureMap, 2, 30);
                 a->mUnk_2bcB = 3;
                 a->mState = 27;
                 a->mStep = 31;
                 break;
             }
-            if (a->mCaptureMap->vfunc_36() != 0 && a->mCaptureMap->vfunc_24() != 0) {
+            if (a->mCaptureMap->IsCaptureFinished() != 0 && a->mCaptureMap->AreAllPokemonCaptured() != 0) {
                 if (a->mModeField->mMenuMgr->mUnk_09c != 0) {
                     a->mModeField->mMenuMgr->mUnk_09c->SlideOutMenuIcon(18);
                 }
@@ -4938,14 +4938,14 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 if (a->mModeField->mMenuMgr->mUnk_09c != 0) {
                     a->mModeField->mMenuMgr->mUnk_09c->SlideOutMenuIcon(6);
                 }
-                a->mCaptureMap->vfunc_26(0);
-                a->mCaptureMap->vfunc_35();
+                a->mCaptureMap->SetTimerEnabled(0);
+                a->mCaptureMap->StopCapture();
                 a->mUnk_2bcB = 0;
                 a->mState = 27;
                 a->mStep = 0;
                 break;
             }
-            if (a->mCaptureMap->vfunc_36() != 0 && a->mCaptureMap->vfunc_23() != 0) {
+            if (a->mCaptureMap->IsCaptureFinished() != 0 && a->mCaptureMap->IsOnlyKind3ActiveOnMap() != 0) {
                 if (a->mModeField->mMenuMgr->mUnk_09c != 0) {
                     a->mModeField->mMenuMgr->mUnk_09c->SlideOutMenuIcon(18);
                 }
@@ -4955,13 +4955,13 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 if (a->mModeField->mMenuMgr->mUnk_09c != 0) {
                     a->mModeField->mMenuMgr->mUnk_09c->SlideOutMenuIcon(6);
                 }
-                a->mCaptureMap->vfunc_35();
+                a->mCaptureMap->StopCapture();
                 a->mUnk_2bcB = 4;
                 a->mState = 27;
                 a->mStep = 0;
                 break;
             }
-            if (a->mCaptureMap->vfunc_36() == 0) {
+            if (a->mCaptureMap->IsCaptureFinished() == 0) {
                 break;
             }
             if (a->mModeField->mMenuMgr->mUnk_09c != 0) {
@@ -4974,7 +4974,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 a->mModeField->mMenuMgr->mUnk_09c->SlideOutMenuIcon(6);
             }
             a->mModeField->StopCurrentSoundSeq(30);
-            a->mCaptureMap->vfunc_35();
+            a->mCaptureMap->StopCapture();
             a->mUnk_2bcB = 5;
             a->mState = 18;
             a->mStep = 0;
@@ -4985,7 +4985,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 a->mStep = a->mStep - 1;
                 break;
             }
-            if (a->mCaptureMap->vfunc_36() == 0) {
+            if (a->mCaptureMap->IsCaptureFinished() == 0) {
                 break;
             }
             func_ov002_021001a4_inline2(&GetInputMgr()->mUnk_54, 1);
@@ -5130,7 +5130,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             gModeMgr->mUnk_08.LoadKind1SoundGroup(6);
             gModeMgr->vfunc_85(0);
             if (a->mMap != 0) {
-                func_0204f5b4(a->mMap);
+                LoadMapSoundGroup(a->mMap);
             }
             CombineMainVisiblePlanes((s32) a->mModeField, 4);
             a->mModeField->ClearHpGaugeHidden();
@@ -5184,7 +5184,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             if (GetPokemonCountOverLimit(a->mPlayerIndex) > 0) {
                 SetSubScreenFadeDelay(a->mModeField, 10);
                 SetMainScreenFadeDelay(a->mModeField, 10);
-                a->mMap->mUnk_1a22 = 3;
+                a->mMap->mFgmFadeDelayTimer = 3;
             }
             a->mState = 31;
             break;
@@ -5196,8 +5196,8 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             } else {
                 FadeInMainScreen(a->mModeField, 30);
             }
-            if (a->mMap->mUnk_1ae0 != 0) {
-                a->mMap->mUnk_1ae0->SetPaused(0);
+            if (a->mMap->mSpecial != 0) {
+                a->mMap->mSpecial->SetPaused(0);
             }
             p = GetPlayerCharacter(GetPartyAt(GetParties(GetGameData()), a->mPlayerIndex));
             if (p != 0) {
@@ -5251,7 +5251,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 GetPlayerCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex))->mProbe.mDisabled = 1;
             }
             if (a->mUnk_80 != 0) {
-                StartMapBgAnim(a->mMap->mUnk_19dc, a->mUnk_80);
+                StartMapBgAnim(a->mMap->mMapBg, a->mUnk_80);
             } else if (a->mExitKind == 2) {
                 Pokemon *p = (Pokemon *) ((FieldPlayer *) a->mMap->func_ov002_021061b8())->func_ov002_021061b4();
                 while (p != 0) {
@@ -5262,7 +5262,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                     p = p->func_ov002_021061a8();
                 }
             }
-            func_0204f6b0(a->mMap, a->mUnk_7e);
+            StartMapSecondFgmSequence(a->mMap, a->mUnk_7e);
             a->mState = 44;
             break;
         }
@@ -5281,14 +5281,14 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 }
                 i = a->mModeField->GetSoundSeqId();
                 {
-                    s32 j = func_0204769c(gMapMgr, g, 0);
+                    s32 j = GetMapSoundSeqId(gMapMgr, g, 0);
                     i = a->mModeField->mUnk_b988 == 0xffff0000 && i != j ? 1 : 0;
                 }
-                if (a->mMap->mUnk_1a2b != 0 && a->mCompeScriptId != 0) {
+                if (a->mMap->mIsCompe != 0 && a->mCompeScriptId != 0) {
                     i = 0;
                 }
                 {
-                    Unk02003260P *x = gMapMgr->mUnk_6f38;
+                    Unk02003260P *x = gMapMgr->mMapParams;
                     if (x[h].mUnk_1c != x[g].mUnk_1c) {
                         a->mArrivalDelay = 30;
                     } else {
@@ -5305,10 +5305,10 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                     } else if (a->mExitKind == 2) {
                         StartMainFadeToBlack(a->mModeField, 45);
                     } else {
-                        s32 j = gMapMgr->mUnk_6f38[h].mUnk_14 != 0 ? 1 : 0;
-                        s32 k = gMapMgr->mUnk_6f38[g].mUnk_13 != 0 ? 1 : 0;
-                        s32 l = gMapMgr->mUnk_6f38[g].mUnk_14 != 0 ? 1 : 0;
-                        if (gMapMgr->mUnk_6f38[h].mUnk_13 != 0) {
+                        s32 j = gMapMgr->mMapParams[h].mUnk_14 != 0 ? 1 : 0;
+                        s32 k = gMapMgr->mMapParams[g].mUnk_13 != 0 ? 1 : 0;
+                        s32 l = gMapMgr->mMapParams[g].mUnk_14 != 0 ? 1 : 0;
+                        if (gMapMgr->mMapParams[h].mUnk_13 != 0) {
                             if (k != 0) {
                                 StartMainScreenIrisFadeOut(a->mModeField, a->mPlayerIndex, 45);
                             } else {
@@ -5338,9 +5338,9 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 a->mCarriedPokemonId =
                     IsCharacterHandleValid(&a->mUnk_88B) != 0 ? GetCharacterHandleTypeId(&a->mUnk_88B) : 0;
                 ResetTrail(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex));
-                func_02047be0(gMapMgr, a->mPlayerIndex);
-                if (a->mCompeScriptId == 0 || a->mMap->mUnk_1a2b == 0 || h != g) {
-                    func_020476d4(gMapMgr, a->mMap);
+                ReleaseMapPartyCharacters(gMapMgr, a->mPlayerIndex);
+                if (a->mCompeScriptId == 0 || a->mMap->mIsCompe == 0 || h != g) {
+                    ReleaseLoadedMap(gMapMgr, a->mMap);
                     a->mMap = 0;
                 }
                 StopStream(gStreamSound, 0);
@@ -5388,7 +5388,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             if (a->mNextMapId != 0) {
                 v4.mUnk_00 = RemapMapId(a->mNextMapId);
                 if (a->mMap == 0) {
-                    a->mMap = func_02047814(gMapMgr, (Unk0204efa8A *) &v4, 0);
+                    a->mMap = LoadFieldMap(gMapMgr, (Unk0204efa8A *) &v4, 0);
                 }
                 if (a->mCarriedPokemonId != 0) {
                     a->mNextRecordIndex = a->mMap->LookupMapRecordIndex();
@@ -5399,20 +5399,21 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             } else if (a->mNextRecordIndex != -1) {
                 v4.mUnk_00 = RemapMapId(a->mUnk_9cB);
                 if (a->mMap == 0) {
-                    a->mMap = func_02047814(gMapMgr, (Unk0204efa8A *) &v4, 0);
+                    a->mMap = LoadFieldMap(gMapMgr, (Unk0204efa8A *) &v4, 0);
                 }
                 record = a->mMap->GetMapRecord(a->mNextRecordIndex);
             }
             if (a->mMap != 0) {
-                func_0204f5b4(a->mMap);
+                LoadMapSoundGroup(a->mMap);
             }
             g = a->mMap->func_ov002_0210605c();
             AddStatEntry(GetPlayStats(), 0x41000000, g, 1);
             a->mModeField->mUnk_b98c = 1;
-            a->mModeField->SetBaseSoundSeq(func_0204769c(gMapMgr, func_ov002_021001a4_inline12(a->mMap), a->mMap), 0);
+            a->mModeField->SetBaseSoundSeq(GetMapSoundSeqId(gMapMgr, func_ov002_021001a4_inline12(a->mMap), a->mMap),
+                                           0);
             if (a->mUsesArrivalRecord != 0) {
                 if (record->mUnk_14 != 0) {
-                    StartMapBgAnim(a->mMap->mUnk_19dc, record->mUnk_14);
+                    StartMapBgAnim(a->mMap->mMapBg, record->mUnk_14);
                 } else if (record->mUnk_0e == 2) {
                     Pokemon *p = (Pokemon *) ((FieldPlayer *) a->mMap->func_ov002_021061b8())->func_ov002_021061b4();
                     while (p != 0) {
@@ -5423,7 +5424,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                         p = p->func_ov002_021061a8();
                     }
                 }
-                func_0204f760(a->mMap, record->mUnk_10);
+                StartMapFgmSequence(a->mMap, record->mUnk_10);
             }
             a->mNextMapId = 0;
             SetCharacterHandle(&a->mUnk_88B, 0);
@@ -5461,12 +5462,12 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                     FadeInMainScreen(a->mModeField, 45);
                 } else {
                     if (func_ov002_021001a4_inline5(GetMapMgr(), a->mPrevMapId)->mUnk_14 != 0 &&
-                        func_ov002_021001a4_inline6(a->mMap->mUnk_1a68)) {
+                        func_ov002_021001a4_inline6(a->mMap->mParams)) {
                         StartMainScreenIrisFadeIn(a->mModeField, a->mPlayerIndex, -1);
                     } else if (func_ov002_021001a4_inline5(GetMapMgr(), a->mPrevMapId)->mUnk_14 == 0 &&
-                               func_ov002_021001a4_inline7(a->mMap->mUnk_1a68)) {
+                               func_ov002_021001a4_inline7(a->mMap->mParams)) {
                         StartMainScreenIrisFadeIn(a->mModeField, a->mPlayerIndex, -1);
-                    } else if (func_ov002_021001a4_inline8(a->mMap->mUnk_1a68)) {
+                    } else if (func_ov002_021001a4_inline8(a->mMap->mParams)) {
                         StartMainScreenIrisFadeIn(a->mModeField, a->mPlayerIndex, -1);
                     } else {
                         FadeInMainScreen(a->mModeField, 45);
@@ -5508,7 +5509,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 break;
             }
             if (func_ov002_021001a4_inline12(a->mMap) == 127) {
-                Vec3 v = func_02050244(a->mMap, a->mMap->GetMapRecord(a->mNextRecordIndex));
+                Vec3 v = GetMapRecordPosition(a->mMap, a->mMap->GetMapRecord(a->mNextRecordIndex));
                 UnkStruct_02007bc4 *q = GetMemberCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex), 0);
                 if (a->mNextRecordIndex == 2) {
                     v.x += 0xa0000;
@@ -5887,7 +5888,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                     a->mSoloActionObject = w;
                 }
                 StartCharacterApproach(&a->mUnk_5f8B, (s32) a->mSoloActionObject, 0);
-                func_0204fa44(a->mMap, 1, 0);
+                SetMapDim(a->mMap, 1, 0);
                 if (k == 30) {
                     if (IsCharacterHandleValid(&a->mUnk_5f8B) != 0) {
                         p = (UnkStruct_02007bc4 *) a->mUnk_5f8B.mCharacter;
@@ -5956,7 +5957,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             if (a->UpdateSoloAction() != 0) {
                 break;
             }
-            func_0204fa44(a->mMap, 0, 0);
+            SetMapDim(a->mMap, 0, 0);
             a->func_ov002_020fc014(0, 0, 0, 0, 0);
             func_ov002_02106038(a->mMap, 0);
             a->ResetCameraToPlayer(20);
@@ -6032,7 +6033,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             }
             RemoveActionControl(gCharacterMgr, q);
             q->vfunc_f8(p);
-            func_0204fa44(a->mMap, 1, 0);
+            SetMapDim(a->mMap, 1, 0);
             a->func_ov002_020fc014(1, 0, q, 0, 0);
             func_ov002_02106038(a->mMap, 1);
             a->mMap->func_ov002_02106180(1);
@@ -6072,7 +6073,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             }
             if (a->mModeField->IsPlayerMenuOpen(a->mPlayerIndex) == 0) {
                 a->mMenuOpenRequested = 0;
-                func_0204ff28(a->mUnk_1cC, 0x7fff, 10);
+                StartMapExtraTint(a->mUnk_1cC, 0x7fff, 10);
                 func_ov002_021001a4_inline22(a->mMap, 1, 10);
                 a->mModeField->SetFreezeFlag16(0);
                 a->mModeField->SetPlayerDragVisible(((&gGameData->mPlayerInputIndices)[a->mPlayerIndex]), 1);
@@ -6095,7 +6096,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             if (a->mMenuOpenRequested != 0) {
                 break;
             }
-            func_0204ff28(a->mUnk_1cC, 0x7fff, 10);
+            StartMapExtraTint(a->mUnk_1cC, 0x7fff, 10);
             func_ov002_021001a4_inline22(a->mMap, 1, 10);
             a->mModeField->ClosePlayerMenu(a->mPlayerIndex);
             a->mModeField->SetFreezeFlag16(0);
@@ -6235,7 +6236,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 if (a->PickRandomMember(&k, 1) != 0) {
                     RemoveMemberAt(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex), k);
                 }
-                a->mRemoveMemberTimer = RandomBelow(&gMapMgr->mUnk_04, 25) + 5;
+                a->mRemoveMemberTimer = RandomBelow(&gMapMgr->mRandom, 25) + 5;
                 break;
             }
             if (a->mStep > 0) {
@@ -6355,7 +6356,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                     } else {
                         FadeInMainScreen(a->mModeField, 1);
                         a->mMap->mUnk_1a28 = 1;
-                        func_0204ff28(a->mUnk_1cC, 0, 0);
+                        StartMapExtraTint(a->mUnk_1cC, 0, 0);
                         k = ShowMessageWithArgs(3, 0x12e0013, 0, 0, 0, 0);
                         k->mKeyWaitFgmNumber = 0;
                         k->mEndFgmNumber = 0;
@@ -6401,7 +6402,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                         a->mUnk_5e8B = 0;
                         FadeInMainScreen(a->mModeField, 1);
                         a->mMap->mUnk_1a28 = 1;
-                        func_0204ff28(a->mUnk_1cC, 0, 0);
+                        StartMapExtraTint(a->mUnk_1cC, 0, 0);
                         k = ShowMessageWithArgs(3, 0x12e0008, 0, 0, 0, 0);
                         k->mKeyWaitFgmNumber = 0;
                         k->mEndFgmNumber = 0;
@@ -6452,7 +6453,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                     RemoveMemberAt(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex), k);
                 }
             }
-            a->mRemoveMemberTimer = RandomBelow(&gMapMgr->mUnk_04, 25) + 5;
+            a->mRemoveMemberTimer = RandomBelow(&gMapMgr->mRandom, 25) + 5;
             break;
         }
         case 41:
@@ -6478,7 +6479,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                      q = (Pokemon *) q->func_ov002_02105fec()) {
                     func_ov002_02105ff8((Unk02003260A *) q, 0);
                 }
-                for (q = p->vfunc_10()->func_ov002_02105fe8(); q != 0; q = q->func_ov002_02105fdc()) {
+                for (q = p->GetPokemonList()->func_ov002_02105fe8(); q != 0; q = q->func_ov002_02105fdc()) {
                     func_ov002_02105ff8((Unk02003260A *) q, 0);
                 }
                 for (q = (Pokemon *) ((FieldPlayer *) p->func_ov002_021061b8())->func_ov002_021061b4(); q != 0;
@@ -6489,7 +6490,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                      q = (Pokemon *) q->func_ov002_02105fc0()) {
                     func_ov002_02105ff8((Unk02003260A *) q, 0);
                 }
-                func_0204f930(a->mMap, 1, 120);
+                SetMapBlackCover(a->mMap, 1, 120);
                 StartSubFadeToBlack(a->mModeField, 120);
                 break;
             }
@@ -6534,7 +6535,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                     }
                     {
                         UnkStruct_0204774c *p = GetTrialMap(a->mTrial);
-                        MapCamera *q = gMapMgr->mUnk_6f18;
+                        MapCamera *q = gMapMgr->mMainCamera;
                         Vec3 m;
                         SetVec(&m, 0x11000, 0, 0xc800);
                         func_ov002_021001a4_inline19(&m, p->mUnk_19ec);
@@ -6689,7 +6690,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             gModeMgr->mUnk_08.LoadKind1SoundGroup(6);
             gModeMgr->vfunc_85(0);
             if (a->mMap != 0) {
-                func_0204f5b4(a->mMap);
+                LoadMapSoundGroup(a->mMap);
             }
             if (a->mMap != 0) {
                 func_ov002_021001a4_inline22(a->mMap, 1, 30);
@@ -6744,7 +6745,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             func_02070788(a->mModeField->mMenuMgr);
             j = a->mCompeScore;
             k = a->mCompeCaptureCount;
-            l = a->mMap->mUnk_1a68->mUnk_1c;
+            l = a->mMap->mParams->mUnk_1c;
             switch (l) {
                 case 20:
                     SetStat(gPlayStats, 0x11200016, j);
@@ -6780,7 +6781,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                     break;
                 }
                 j = 0;
-                l = a->mMap->mUnk_1a68->mUnk_1c;
+                l = a->mMap->mParams->mUnk_1c;
                 switch (l) {
                     case 20:
                         j = 0xd90016;
@@ -6813,7 +6814,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                     break;
                 }
                 CloseMessageWindow(3);
-                func_0204ff28(a->mUnk_1cC, 0x7fff, 10);
+                StartMapExtraTint(a->mUnk_1cC, 0x7fff, 10);
                 func_ov002_021001a4_inline22(a->mMap, 1, 10);
                 a->mModeField->SetFreezeFlag16(0);
                 a->mModeField->SetPlayerDragVisible(((&gGameData->mPlayerInputIndices)[a->mPlayerIndex]), 1);
@@ -6830,7 +6831,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             a->mCompeStartRequested = 0;
             j = a->mCompeScore;
             k = a->mCompeCaptureCount;
-            l = a->mMap->mUnk_1a68->mUnk_1c;
+            l = a->mMap->mParams->mUnk_1c;
             switch (l) {
                 case 20:
                     SetStat(gPlayStats, 0x11200016, j);
@@ -7002,7 +7003,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             break;
         }
         case 38:
-            if (a->mMap->mUnk_1a29 == 0) {
+            if (a->mMap->mMosaicShakeActive == 0) {
                 break;
             }
             a->mModeField->SetFreezeFlag8(0, 0);
@@ -7098,7 +7099,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             if (a->mSaveKind == 0) {
                 gModeMgr->mUnk_08.UnloadSoundGroupsFromKind2();
                 if (a->mMap != 0) {
-                    func_0204f5b4(a->mMap);
+                    LoadMapSoundGroup(a->mMap);
                 }
                 a->mModeField->ModeBase::StartSoundSeqById(a->mUnk_64c, 120);
                 a->mModeField->SetFreezeFlag8(0, 0);
@@ -7112,7 +7113,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 a->mState = 2;
                 break;
             }
-            func_0204f930(a->mMap, 1, 60);
+            SetMapBlackCover(a->mMap, 1, 60);
             StartSubFadeToBlack(a->mModeField, 60);
             a->mStep = 0;
             a->mState = 87;
@@ -7131,7 +7132,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             }
             FadeInMainScreen(a->mModeField, 1);
             a->mMap->mUnk_1a28 = 1;
-            func_0204ff28(a->mUnk_1cC, 0, 0);
+            StartMapExtraTint(a->mUnk_1cC, 0, 0);
             k = ShowMessageWithArgs(3, 0x12e002d, 0, 0, 0, 0);
             k->mKeyWaitFgmNumber = 0;
             k->mEndFgmNumber = 0;
@@ -7142,7 +7143,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             MessageWindow *k;
             if (a->mStep == 0) {
                 func_ov002_021001a4_inline22(a->mMap, 2, 40);
-                func_0204f930(a->mMap, 1, 60);
+                SetMapBlackCover(a->mMap, 1, 60);
                 StartSubFadeToBlack(a->mModeField, 60);
                 a->mModeField->func_ov002_02106e98(1);
                 a->mModeField->StopCurrentSoundSeq(40);
@@ -7167,9 +7168,9 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             if (a->mStep == 0) {
                 FadeInMainScreen(a->mModeField, 1);
                 a->mMap->mUnk_1a28 = 1;
-                func_0204ff28(a->mUnk_1cC, 0, 0);
+                StartMapExtraTint(a->mUnk_1cC, 0, 0);
                 func_ov002_021001a4_inline22(a->mMap, 2, 40);
-                func_0204f930(a->mMap, 1, 60);
+                SetMapBlackCover(a->mMap, 1, 60);
                 StartSubFadeToBlack(a->mModeField, 60);
                 a->mModeField->func_ov002_02106e98(1);
                 a->mModeField->StopCurrentSoundSeq(40);
@@ -7266,7 +7267,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             if (j == 0) {
                 a->mModeField->StopCurrentSoundSeq(40);
                 a->mModeField->SetHpGaugeHideRequested(1);
-                func_0204f930(a->mMap, 1, 60);
+                SetMapBlackCover(a->mMap, 1, 60);
                 StartMainFadeToBlack(a->mModeField, 60);
                 StartSubFadeToBlack(a->mModeField, 60);
                 a->mStep = 1;
@@ -7394,10 +7395,10 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             a->mState = 8;
             break;
         case 8:
-            a->mPartyMap->vfunc_73();
+            a->mPartyMap->StartReleaseSelection();
             a->mState = 9;
         case 9:
-            if (a->mPartyMap->vfunc_74() == 0) {
+            if (a->mPartyMap->IsReleaseSelectionDone() == 0) {
                 break;
             }
             StartMainFadeToBlack(a->mModeField, 20);
@@ -7416,7 +7417,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             func_ov002_02105fb4();
             data_020f1908 = 1;
             gWazaVolumeFollowsFade = 1;
-            func_020476d4(gMapMgr, a->mPartyMap);
+            ReleaseLoadedMap(gMapMgr, a->mPartyMap);
             a->mPartyMap = 0;
             StopAllWazaSounds(gWazaSound, 0);
             StopStream(func_ov002_02105fa8(), 0);
@@ -7847,8 +7848,8 @@ void FieldPlayer::StartCapture() {
         mModeField->mMenuMgr->mUnk_208.mUnk_61 = 1;
     }
     mModeField->SetupCaptureMenuButtons(mPlayerIndex);
-    mCaptureMap->vfunc_26(1);
-    mCaptureMap->vfunc_33();
+    mCaptureMap->SetTimerEnabled(1);
+    mCaptureMap->StartCapture();
     s32 r4 = mCaptureOwner.mUnk_20;
     if (r4 != mModeField->GetSoundSeqId()) {
         gModeMgr->mUnk_08.UnloadSoundGroupsFromKind1();
@@ -7880,7 +7881,7 @@ s32 FieldPlayer::RecordNewPokemon() {
     mNewPokemonCount = 0;
     if (mCaptureOwner.mUnk_2d != 0) {
         Unk02049e1cG *entries;
-        s32 count = mCaptureMap->vfunc_80(&entries);
+        s32 count = mCaptureMap->GetCaptureRecords(&entries);
         s32 i;
         for (i = 0; i < count; i++) {
             s32 pokemonId = entries[i].mUnk_08;
@@ -7936,12 +7937,12 @@ void FieldPlayer::ApplyCaptureResult() {
         clearSlot->mCharacter = (Unk02003260A *) doomedCount;
         clearSlot++;
     } while (clearSlot != &doomed[24]);
-    mUnk_2c4 = mCaptureMap->vfunc_28();
-    mUnk_2c6 = mCaptureMap->vfunc_30();
+    mUnk_2c4 = mCaptureMap->GetTimeLimit();
+    mUnk_2c6 = mCaptureMap->GetTimeRemaining();
     mResultPlayerIndex = gGameData->mLocalPlayerIndex;
     mResultPokemonCount = mCaptureOwner.mPokemonCount;
-    mUnk_2c8 = mCaptureMap->vfunc_58();
-    capturedCount = mCaptureMap->vfunc_80(&capturedEntries);
+    mUnk_2c8 = mCaptureMap->GetMaxCapturedAtOnce();
+    capturedCount = mCaptureMap->GetCaptureRecords(&capturedEntries);
     for (i = 0; i < mCaptureOwner.mPokemonCount; i++) {
         captured = 0;
         for (j = 0; j < capturedCount; j++) {
@@ -7951,7 +7952,7 @@ void FieldPlayer::ApplyCaptureResult() {
             }
         }
 
-        pokemon = (Pokemon *) mCaptureMap->vfunc_71(i);
+        pokemon = (Pokemon *) mCaptureMap->GetTarget(i);
         pokemonId = mCaptureOwner.mPokemon.mUnk_00[i].mSpecies;
         if (pokemonId != 0) {
             speciesNo = gPokemonDataTable->mEntries[pokemonId].mRecord->mSpeciesNo;
@@ -7969,7 +7970,7 @@ void FieldPlayer::ApplyCaptureResult() {
                     mResults[i].mPokemonId = pokemonId;
                     mResults[i].mCaptured = 1;
                     SetCharacterHandle(&mResults[i].mUnk_08B, NULL);
-                    if (mMap->mUnk_1a2b != 0) {
+                    if (mMap->mIsCompe != 0) {
                         AddCompeScore(pokemonId);
                         removesCharacter = 1;
                     } else {
@@ -7993,12 +7994,12 @@ void FieldPlayer::ApplyCaptureResult() {
                             newMember.mSpecies = pokemonId;
                             newMember.mKind = 1;
                             newMember.mPokemonFlags = 0;
-                            newMember.mSpawnMapId = mMap->mUnk_04;
+                            newMember.mSpawnMapId = mMap->mMapId;
                             if (character != 0) {
                                 newMember.mPosition.mVec = *character->vfunc_130();
                                 newMember.mHeading = (s32) character->mRideAnimator.mDataTable;
                                 newMember.mSpawnId =
-                                    (mMap->mUnk_19e4 != 0) ? (FindSpawnId(mMap->mUnk_19e4, character)) : (-1);
+                                    (mMap->mSpawnMgr != 0) ? (FindSpawnId(mMap->mSpawnMgr, character)) : (-1);
                                 insertTag = character->mUnk_478;
                             } else {
                                 newMember.mPosition.mVec.x = mCaptureOwner.mPosX.x;
@@ -8022,7 +8023,7 @@ void FieldPlayer::ApplyCaptureResult() {
                     }
                 }
                 if (character != 0) {
-                    func_0204f818(mMap, character);
+                    CountMapSpeciesCapture(mMap, character);
                 }
             } else {
                 if (speciesNo == pokemon->GetNoInKind()) {
@@ -8052,8 +8053,8 @@ void FieldPlayer::ApplyCaptureResult() {
     }
 
     playStats = gPlayStats;
-    AddSignedStat64(playStats, 0x14000003, mCaptureMap->vfunc_69());
-    func_020476d4(gMapMgr, mCaptureMap);
+    AddSignedStat64(playStats, 0x14000003, mCaptureMap->GetTotalLineLength());
+    ReleaseLoadedMap(gMapMgr, mCaptureMap);
     mCaptureMap = 0;
     StopAllWazaSounds(gWazaSound, 0);
     StopStream(gStreamSound, 0);
@@ -8063,11 +8064,11 @@ void FieldPlayer::ApplyCaptureResult() {
     mModeField->SetMenuItem19Enabled(mPlayerIndex, 0);
     mModeField->SetMenuItem18Enabled(mPlayerIndex, 0);
     func_02070788(data_020f4724);
-    if (mMap->mUnk_1a2b == 0) {
+    if (mMap->mIsCompe == 0) {
         i = func_02013f6c(GetPlayerCharacter(&gGameData->mParties[mPlayerIndex]));
         for (k = 0; party = &gGameData->mParties[mPlayerIndex], k < party->mMemberCount; k++) {
             if (GetMemberCharacter(party, k) == 0) {
-                func_02047ce8(gMapMgr, mPlayerIndex, k, mMap);
+                SpawnMapPartyCharacter(gMapMgr, mPlayerIndex, k, mMap);
                 if (i != 0) {
                     RecallMember(&GetPartyOfPlayer(mPlayerIndex)->mMembers[k]);
                 }
@@ -8109,8 +8110,8 @@ void FieldPlayer::ApplyCaptureResult() {
     }
 
     map = mMap;
-    map->mUnk_1a1c = 1;
-    map->mUnk_1a20 = 30;
+    map->mFgmFadeState = 1;
+    map->mFgmFadeTimer = 30;
 }
 
 static inline void CopyOffsetVec(Vec3 *vec, const Vec3 *src) {
@@ -8125,7 +8126,7 @@ static inline void CopyOffsetVec(Vec3 *vec, const Vec3 *src) {
 Map *FieldPlayer::CreateCaptureMap() {
     Vec3 *k = &mCaptureOwner.mPosX;
     SetMenuStatus(&gGameData->mParties[mPlayerIndex]);
-    Unk0204efa8A mapParams = func_020479ac(mPlayerIndex, mUnk_1cC, k);
+    Unk0204efa8A mapParams = MakeCaptureMapParams(mPlayerIndex, mUnk_1cC, k);
     mapParams.mUnk_20 = IsCompeRunning();
     mapParams.mUnk_1c = mCaptureOwner.mUnk_04;
     mapParams.mUnk_18 = mCaptureOwner.mUnk_1c;
@@ -8196,9 +8197,9 @@ Map *FieldPlayer::CreateCaptureMap() {
                 if (unplacedCount == 0) {
                     offset.x = offset.y = offset.z = 0;
                 } else {
-                    offset.x = RandomSigned(&gMapMgr->mUnk_04, 96) << 9;
+                    offset.x = RandomSigned(&gMapMgr->mRandom, 96) << 9;
                     offset.y = 0;
-                    offset.z = RandomSigned(&gMapMgr->mUnk_04, 64) << 9;
+                    offset.z = RandomSigned(&gMapMgr->mRandom, 64) << 9;
                 }
                 unplacedCount++;
             }
@@ -8210,7 +8211,7 @@ Map *FieldPlayer::CreateCaptureMap() {
             mapParams.mUnk_34[i].mUnk_1c = mCaptureOwner.mPokemon.mUnk_00[i].mUnk_08;
         }
     }
-    return func_0204774c(gMapMgr, &mapParams);
+    return LoadCaptureMap(gMapMgr, &mapParams);
 }
 
 s32 FieldPlayer::RequestMemberAsk(u32 memberIndex, s32 enabled) {
@@ -8264,8 +8265,8 @@ s32 FieldPlayer::StartSoloAction(u32 memberIndex) {
 static inline Map *FindLoadedMap(MapMgr *mapMgr, s32 mapId) {
     s32 i;
     for (i = 0; i < 4; i++) {
-        Map *map = mapMgr->mUnk_6f1c[i];
-        if (map != 0 && mapId == map->mUnk_04) {
+        Map *map = mapMgr->mMaps[i];
+        if (map != 0 && mapId == map->mMapId) {
             return map;
         }
     }
@@ -8308,8 +8309,8 @@ s32 FieldPlayer::RequestMapChangeByEntry(s32 mapId, s32 recordIndex) {
         Map *map = FindLoadedMap(gMapMgr, mapId);
         if (map != 0) {
             Unk020519ccM *record = map->GetMapCollEntry(recordIndex);
-            StoreMapChange(this, record->mUnk_00, record->mUnk_04, func_0205032c(map, recordIndex), record->mUnk_08,
-                           record->mUnk_0b, record->mUnk_10, record->mUnk_0d);
+            StoreMapChange(this, record->mUnk_00, record->mUnk_04, GetMapCollEntryCenter(map, recordIndex),
+                           record->mUnk_08, record->mUnk_0b, record->mUnk_10, record->mUnk_0d);
         }
     }
     return 1;
@@ -8320,7 +8321,7 @@ s32 FieldPlayer::RequestMapChangeByName(s32 mapId, const char *recordName, s32 e
         u8 waitsScript;
         u32 scriptId;
         enum Unk020fe9e4B { Unk020fe9e4B_0 };
-        Unk020fe9e4B currentMapId = (Unk020fe9e4B) mUnk_1cC->mUnk_04;
+        Unk020fe9e4B currentMapId = (Unk020fe9e4B) mUnk_1cC->mMapId;
         if (func_0201ae9c(gMissionData, currentMapId, 0, &scriptId, &waitsScript)) {
             if (scriptId != 0) {
                 if (waitsScript != 0) {
@@ -8364,7 +8365,7 @@ s32 FieldPlayer::RequestMapChangeWithCharacter(s32 mapId, Pokemon *character, u8
         u8 waitsScript;
         u32 scriptId;
         enum Unk020fe8b8D { Unk020fe8b8D_0 };
-        Unk020fe8b8D currentMapId = (Unk020fe8b8D) mUnk_1cC->mUnk_04;
+        Unk020fe8b8D currentMapId = (Unk020fe8b8D) mUnk_1cC->mMapId;
         if (func_0201ae9c(gMissionData, currentMapId, 0, &scriptId, &waitsScript)) {
             if (scriptId != 0) {
                 if (waitsScript != 0) {
@@ -8379,7 +8380,7 @@ s32 FieldPlayer::RequestMapChangeWithCharacter(s32 mapId, Pokemon *character, u8
             }
         }
         if (setsFlag != 0) {
-            func_0204fa44(mUnk_1cC, 1, 0);
+            SetMapDim(mUnk_1cC, 1, 0);
             func_ov002_020fc014(1, 0, (Unk02003260A *) character, 0, 0);
         }
         mNextMapId = mapId;
@@ -8464,7 +8465,7 @@ s32 FieldPlayer::CancelCompe() {
 BOOL FieldPlayer::IsCompeRunning() {
     MapSnatch *map = mUnk_1cC;
     if (map != 0) {
-        if (map->mUnk_1a2b != 0 && mCompeScriptId != 0) {
+        if (map->mIsCompe != 0 && mCompeScriptId != 0) {
             return TRUE;
         }
         return FALSE;
@@ -8529,10 +8530,10 @@ void FieldPlayer::SetMenuBlocked(u8 blocked) {
 
 s32 FieldPlayer::func_ov002_020fe5dc() {
     if (mMenuOpenRequested != 0) {
-        func_0204ff28(mUnk_1cC, 0x7fff, 10);
+        StartMapExtraTint(mUnk_1cC, 0x7fff, 10);
         MapSnatch *map = mUnk_1cC;
-        map->mUnk_1a1c = 1;
-        map->mUnk_1a20 = 10;
+        map->mFgmFadeState = 1;
+        map->mFgmFadeTimer = 10;
     }
     return 1;
 }
@@ -8645,7 +8646,7 @@ s32 FieldPlayer::SpawnCarriedPokemon(MapRecord *recordIndex, MapSnatch *mapSnatc
             leader = GetPlayerCharacter(&gGameData->mParties[mPlayerIndex]);
         }
         Vec3 recordPos;
-        recordPos = func_02050244(mapSnatch, recordIndex);
+        recordPos = GetMapRecordPosition(mapSnatch, recordIndex);
         Vec3 spawnPos;
         spawnPos.x = recordPos.x;
         spawnPos.y = recordPos.y;
@@ -8655,9 +8656,9 @@ s32 FieldPlayer::SpawnCarriedPokemon(MapRecord *recordIndex, MapSnatch *mapSnatc
         startPos.x -= 0x14000;
         startPos.y += 0x10000;
         Vec3 mapMin;
-        CopyMapBounds(&mapMin, mapSnatch->mUnk_19ec);
+        CopyMapBounds(&mapMin, mapSnatch->mOrigin);
         Vec3 mapMax;
-        CopyMapBounds(&mapMax, mapSnatch->mUnk_19f8);
+        CopyMapBounds(&mapMax, mapSnatch->mSize);
         AddToVec(&mapMax, &mapMin);
         if (startPos.x <= mapMin.x) {
             startPos.x = mapMin.x + 0x200;
@@ -8699,7 +8700,7 @@ s32 FieldPlayer::SpawnCarriedPokemon(MapRecord *recordIndex, MapSnatch *mapSnatc
 }
 
 void MapSnatch::func_ov002_020fe244() {
-    Pokemon *character = vfunc_10()->mFirst;
+    Pokemon *character = GetPokemonList()->mFirst;
     while (character != 0) {
         if (character->GetMemberIndex() == 255) {
             character->vfunc_08();
@@ -8709,7 +8710,7 @@ void MapSnatch::func_ov002_020fe244() {
 }
 
 void MapSnatch::func_ov002_020fe204() {
-    Pokemon *character = vfunc_10()->mFirst;
+    Pokemon *character = GetPokemonList()->mFirst;
     while (character != 0) {
         if (character->GetMemberIndex() == 255) {
             character->vfunc_08();
@@ -8722,9 +8723,9 @@ enum Unk020fdeb4A { Unk020fdeb4A_0 };
 
 static inline ScreenPoint GetScreenPointOfPos(Vec3 *pos, MapSnatch *mapSnatch) {
     ScreenPoint screenPos;
-    Unk020fdeb4A y = (Unk020fdeb4A) (((pos->z - mapSnatch->mUnk_1a10.z - mapSnatch->mUnk_19ec.z) >> 9) -
-                                     ((pos->y - mapSnatch->mUnk_1a10.y - mapSnatch->mUnk_19ec.y) >> 9));
-    screenPos.mX = ((pos->x - mapSnatch->mUnk_1a10.x - mapSnatch->mUnk_19ec.x) >> 9) + 128;
+    Unk020fdeb4A y = (Unk020fdeb4A) (((pos->z - mapSnatch->mLookAtInMap.z - mapSnatch->mOrigin.z) >> 9) -
+                                     ((pos->y - mapSnatch->mLookAtInMap.y - mapSnatch->mOrigin.y) >> 9));
+    screenPos.mX = ((pos->x - mapSnatch->mLookAtInMap.x - mapSnatch->mOrigin.x) >> 9) + 128;
     screenPos.mY = y + 96;
     return screenPos;
 }
@@ -8735,11 +8736,11 @@ s32 FieldPlayer::UpdateSoloAction() {
     func_02007794(&mUnk_5f8B);
     if (actionCode == 17) {
         if (mStep == 0) {
-            func_0204ff28(mUnk_1cC, 0x7c1f, 30);
+            StartMapExtraTint(mUnk_1cC, 0x7c1f, 30);
         } else if (mStep == 60) {
             mUnk_1cC->func_ov002_020fe244();
         } else if (mStep == 90) {
-            func_0204fa44(mUnk_1cC, 1, 0);
+            SetMapDim(mUnk_1cC, 1, 0);
         } else if (mStep > 120) {
             return 0;
         }
@@ -8760,7 +8761,7 @@ s32 FieldPlayer::UpdateSoloAction() {
     } else if (actionCode == 29) {
         return 0;
     } else if (actionCode == 23) {
-        MapWeatherSet *weather = &mUnk_1cC->mUnk_0374;
+        MapWeatherSet *weather = &mUnk_1cC->mWeather;
         if (mStep == 0) {
             Vec3 *characterPos = GetCharacterHandlePosition(&mUnk_5f8B);
             MapSnatch *map = mUnk_1cC;
@@ -8769,8 +8770,8 @@ s32 FieldPlayer::UpdateSoloAction() {
             mStep++;
         } else if (mStep == 1 && IsMapWeatherWCircleWhite(&weather->mWCircle)) {
             PlayWazaSound(gWazaSound, 0x202e);
-            func_0204fb34(mUnk_1cC, 0, 0, 0xffff);
-            s32 mapId = mUnk_1cC->mUnk_04;
+            SetMapDarkTint(mUnk_1cC, 0, 0, 0xffff);
+            s32 mapId = mUnk_1cC->mMapId;
             if (mapId == 36) {
                 SetVariable(gMissionState, 0x100006, 0);
             } else if (mapId == 51) {
@@ -8790,7 +8791,7 @@ s32 FieldPlayer::UpdateSoloAction() {
         if (mStep == 60) {
             Vec3 playerPos = *GetPlayerCharacter(&gGameData->mParties[mPlayerIndex])->vfunc_130();
             Unk0206a318C effect;
-            SetEffectHandle(&effect, SpawnEffect(&mUnk_1cC->mUnk_19b0, 0x10c, 0, &playerPos, 0, 0, 0xffff, 0, 0, 6));
+            SetEffectHandle(&effect, SpawnEffect(&mUnk_1cC->mEffectMgr, 0x10c, 0, &playerPos, 0, 0, 0xffff, 0, 0, 6));
         } else if (mStep == 90) {
             GameData *gameData = gGameData;
             PlayerRecord *record = &gameData->mPlayerRecords[gameData->mPlayerRecordIndices[mPlayerIndex]];
@@ -8816,8 +8817,8 @@ s32 FieldPlayer::UpdateSoloAction() {
         if (value == 0) {
             value = 1;
         }
-        if (mUnk_1cC->mUnk_1ae0 != 0) {
-            mUnk_1cC->mUnk_1ae0->SpeedUpScroll(value);
+        if (mUnk_1cC->mSpecial != 0) {
+            mUnk_1cC->mSpecial->SpeedUpScroll(value);
         }
         return 0;
     }
@@ -8888,15 +8889,15 @@ Vec3 Map::FindRecordPosBelow(Vec3 *pos) {
     s32 distanceZ;
     result.z -= 0x10000;
     nearest = 0x7fffffff;
-    if (mUnk_0350 != 0) {
-        recordCount = mUnk_0350->mRecordCount;
+    if (mCollHeader != 0) {
+        recordCount = mCollHeader->mRecordCount;
     } else {
         recordCount = 0;
     }
     for (i = 1; i < recordCount; i++) {
         MapRecord *mapRecord = this->GetMapRecord(i);
         if (mapRecord->mUnk_0d != 0) {
-            Vec3 recordPos = func_02050244(this, mapRecord);
+            Vec3 recordPos = GetMapRecordPosition(this, mapRecord);
             distanceX = recordPos.x - pos->x;
             if (distanceX < 0) {
                 distanceX = -distanceX;
@@ -9086,11 +9087,11 @@ void FieldPlayer::UpdateHelpers() {
             mHelpFrames = 10;
         }
         mModeField->SetHpGaugeHideRequested(1);
-        if (mMap->mUnk_1ae0 != 0) {
-            mMap->mUnk_1ae0->SetSunlightPaused(1);
+        if (mMap->mSpecial != 0) {
+            mMap->mSpecial->SetSunlightPaused(1);
         }
-        if (mMap->mUnk_1ae0 != 0) {
-            mMap->mUnk_1ae0->SetPaused(1);
+        if (mMap->mSpecial != 0) {
+            mMap->mSpecial->SetPaused(1);
         }
         character = GetPlayerCharacter(&gGameData->mParties[mPlayerIndex]);
         if (character != 0) {
@@ -9171,7 +9172,7 @@ void FieldPlayer::UpdateHelpers() {
                         member = 0;
                     }
                     MoveCharacterNear(this, member, object);
-                    func_0204fa44(mMap, 1, 0);
+                    SetMapDim(mMap, 1, 0);
                     if (IsCharacterHandleValid(&mActionObject) != 0) {
                         object = mActionObject.mCharacter;
                     } else {
@@ -9200,7 +9201,7 @@ void FieldPlayer::UpdateHelpers() {
                         member = 0;
                     }
                     MoveCharacterTo(this, member, object);
-                    func_0204fa44(mMap, 1, 0);
+                    SetMapDim(mMap, 1, 0);
                     if (IsCharacterHandleValid(&mActionObject) != 0) {
                         object = mActionObject.mCharacter;
                     } else {
@@ -9233,7 +9234,7 @@ void FieldPlayer::UpdateHelpers() {
                         x = 0;
                     }
                     RemoveActionControl(gCharacterMgr, x);
-                    func_0204fa44(mMap, 1, 0);
+                    SetMapDim(mMap, 1, 0);
                     if (IsCharacterHandleValid(&mActionObject) != 0) {
                         x = mActionObject.mCharacter;
                     } else {
@@ -9253,11 +9254,11 @@ void FieldPlayer::UpdateHelpers() {
                 SetCharacterHandle(&mHelpers[i].mUnk_00, noCharacter);
             }
             mModeField->SetHpGaugeHideRequested(0);
-            if (mMap->mUnk_1ae0 != 0) {
-                mMap->mUnk_1ae0->SetSunlightPaused(0);
+            if (mMap->mSpecial != 0) {
+                mMap->mSpecial->SetSunlightPaused(0);
             }
-            if (mMap->mUnk_1ae0 != 0) {
-                mMap->mUnk_1ae0->SetPaused(0);
+            if (mMap->mSpecial != 0) {
+                mMap->mSpecial->SetPaused(0);
             }
             ClearSelections(0);
             mHelpFrames = 0;
@@ -9354,9 +9355,9 @@ void FieldPlayer::UpdateHelpers() {
     }
     if (mHelpState == FIELD_HELP_MESSAGE) {
         if (mHelpMessageId == 0 || IsMessageWindowBusy(5) == 0) {
-            func_0204fa44(mMap, 0, 0);
+            SetMapDim(mMap, 0, 0);
             func_ov002_020fc014(0, 0, 0, 0, 0);
-            mMap->mUnk_0374.mLayersHidden = 0;
+            mMap->mWeather.mLayersHidden = 0;
             if (mCameraMoved != 0) {
                 ResetCameraToPlayer(20);
             }
@@ -9447,9 +9448,9 @@ void FieldPlayer::UpdateHelpers() {
                 character->mUnk_60c = 0;
             }
             ResetTrail(&gGameData->mParties[mPlayerIndex]);
-            func_0204fa44(mMap, 0, 0);
+            SetMapDim(mMap, 0, 0);
             func_ov002_020fc014(0, 0, 0, 0, 0);
-            mMap->mUnk_0374.mLayersHidden = 0;
+            mMap->mWeather.mLayersHidden = 0;
             if (mCameraMoved != 0) {
                 ResetCameraToPlayer(20);
             }
@@ -9487,9 +9488,9 @@ void FieldPlayer::UpdateHelpers() {
                 character->mUnk_60c = 0;
             }
             ResetTrail(&gGameData->mParties[mPlayerIndex]);
-            func_0204fa44(mMap, 0, 0);
+            SetMapDim(mMap, 0, 0);
             func_ov002_020fc014(0, 0, 0, 0, 0);
-            mMap->mUnk_0374.mLayersHidden = 0;
+            mMap->mWeather.mLayersHidden = 0;
             if (mCameraMoved != 0) {
                 ResetCameraToPlayer(20);
             }
@@ -9611,14 +9612,14 @@ void FieldPlayer::UpdateHelpers() {
     if (mHelpState == FIELD_HELP_END) {
         SetCharacterHandle(&mModeField->mMessageCharacter, NULL);
         mModeField->SetHpGaugeHideRequested(0);
-        func_0204fa44(mMap, 0, 0);
+        SetMapDim(mMap, 0, 0);
         func_ov002_020fc014(0, 0, 0, 0, 0);
-        mMap->mUnk_0374.mLayersHidden = 0;
-        if (mMap->mUnk_1ae0 != 0) {
-            mMap->mUnk_1ae0->SetSunlightPaused(0);
+        mMap->mWeather.mLayersHidden = 0;
+        if (mMap->mSpecial != 0) {
+            mMap->mSpecial->SetSunlightPaused(0);
         }
-        if (mMap->mUnk_1ae0 != 0) {
-            mMap->mUnk_1ae0->SetPaused(0);
+        if (mMap->mSpecial != 0) {
+            mMap->mSpecial->SetPaused(0);
         }
         if (mCameraMoved != 0) {
             ResetCameraToPlayer(20);
@@ -9748,7 +9749,7 @@ s32 FieldPlayer::RequestRemoveMember(u32 memberIndex) {
             mRemoveMemberIndex = memberIndex;
             SetMainScreenFadeDelay(mModeField, 3);
             SetSubScreenFadeDelay(mModeField, 3);
-            mMap->mUnk_1a22 = 3;
+            mMap->mFgmFadeDelayTimer = 3;
         }
         party = &gGameData->mParties[mPlayerIndex];
         if (memberIndex < party->mMemberCount) {
@@ -9898,7 +9899,7 @@ s32 FieldPlayer::PickRandomMember(s32 *removedIndex, s32 c) {
             }
         }
         if (candidateCount > 0) {
-            s32 k = RandomBelow(&gMapMgr->mUnk_04, candidateCount);
+            s32 k = RandomBelow(&gMapMgr->mRandom, candidateCount);
             s32 memberIndex = candidates[k];
             if (TryRemoveMember(memberIndex, c) != 0) {
                 *removedIndex = memberIndex;
@@ -9961,12 +9962,12 @@ void FieldPlayer::func_ov002_020fc014(s32 set, Unk02003260A *keptObject, Unk0200
     Unk02003260A *character;
     if (set != 0) {
         gShadowMgr->mHidden = 1;
-        for (object = (Unk02003260A *) mMap->mUnk_1920.mUnk_00; object != 0; object = object->mNextCharacter) {
+        for (object = (Unk02003260A *) mMap->mCharacterList.mUnk_00; object != 0; object = object->mNextCharacter) {
             if (includesAllKinds != 0 || object->GetCharacterKind() == 2) {
                 SetCharacterHidden((Character *) object, 1);
             }
         }
-        for (character = (Unk02003260A *) mMap->vfunc_10()->mFirst; character != 0;
+        for (character = (Unk02003260A *) mMap->GetPokemonList()->mFirst; character != 0;
              character = (Unk02003260A *) character->mUnk_490) {
             if (character != keptCharacter) {
                 if (IsHelper(character) == 0) {
@@ -9974,27 +9975,27 @@ void FieldPlayer::func_ov002_020fc014(s32 set, Unk02003260A *keptObject, Unk0200
                 }
             }
         }
-        for (object = (Unk02003260A *) mMap->mUnk_19a0.mUnk_0000; object != 0; object = object->mUnk_488) {
+        for (object = (Unk02003260A *) mMap->mYakumonoList.mUnk_0000; object != 0; object = object->mUnk_488) {
             if (object != keptObject) {
                 SetCharacterHidden((Character *) object, 1);
             }
         }
-        for (object = mMap->mUnk_19a4.mUnk_0000; object != 0; object = object->mNextCharacter) {
+        for (object = mMap->mItemList.mUnk_0000; object != 0; object = object->mNextCharacter) {
             SetCharacterHidden((Character *) object, 1);
         }
     } else {
         gShadowMgr->mHidden = 0;
-        for (object = (Unk02003260A *) mMap->mUnk_1920.mUnk_00; object != 0; object = object->mNextCharacter) {
+        for (object = (Unk02003260A *) mMap->mCharacterList.mUnk_00; object != 0; object = object->mNextCharacter) {
             SetCharacterHidden((Character *) object, 0);
         }
-        for (character = (Unk02003260A *) mMap->vfunc_10()->mFirst; character != 0;
+        for (character = (Unk02003260A *) mMap->GetPokemonList()->mFirst; character != 0;
              character = (Unk02003260A *) character->mUnk_490) {
             character->mUnk_8c &= ~0x200;
         }
-        for (object = (Unk02003260A *) mMap->mUnk_19a0.mUnk_0000; object != 0; object = object->mUnk_488) {
+        for (object = (Unk02003260A *) mMap->mYakumonoList.mUnk_0000; object != 0; object = object->mUnk_488) {
             SetCharacterHidden((Character *) object, 0);
         }
-        for (object = mMap->mUnk_19a4.mUnk_0000; object != 0; object = object->mNextCharacter) {
+        for (object = mMap->mItemList.mUnk_0000; object != 0; object = object->mNextCharacter) {
             SetCharacterHidden((Character *) object, 0);
         }
     }
@@ -10018,13 +10019,13 @@ Unk02003260A *FieldPlayer::FindActionObject(s32 actionKind, s32 actionParam) {
     if (mMap == 0) {
         return 0;
     }
-    if (gMapMgr->mUnk_6f18 == 0) {
+    if (gMapMgr->mMainCamera == 0) {
         return 0;
     }
-    Vec3 origin = GetCameraLookAt(gMapMgr->mUnk_6f18);
+    Vec3 origin = GetCameraLookAt(gMapMgr->mMainCamera);
     nearestDistance = 0x7fffffff;
     nearest = 0;
-    object = (Unk02003260A *) mMap->mUnk_19a0.mUnk_0000;
+    object = (Unk02003260A *) mMap->mYakumonoList.mUnk_0000;
     originX = origin.x;
     originY = origin.y;
     originZ = origin.z;
@@ -10204,7 +10205,7 @@ void FieldPlayer::InitCompe(s32 mapId) {
     mCompeKnockedOut = 0;
     mCompeScore = 0;
     mCompeCaptureCount = 0;
-    switch (gMapMgr->mUnk_6f38[mapId].mUnk_1c) {
+    switch (gMapMgr->mMapParams[mapId].mUnk_1c) {
         case 20:
             mCompeTimer = 0x2a30;
             break;
@@ -10234,7 +10235,7 @@ s32 FieldPlayer::UpdateCompeTimer() {
     if (mEncountWipe != 0) {
         return 0;
     }
-    if (mMap != 0 && mMap->mUnk_1a2b != 0) {
+    if (mMap != 0 && mMap->mIsCompe != 0) {
         switch (mState) {
             case 1:
             case 2:
@@ -10394,7 +10395,7 @@ void FieldPlayer::RequestRecall() {
 
 void FieldPlayer::func_ov002_020fb74c() {
     if (mMap != NULL) {
-        Pokemon *object = mMap->vfunc_10()->mFirst;
+        Pokemon *object = mMap->GetPokemonList()->mFirst;
         while (object != NULL) {
             RequestStopFollowing(object);
             object = object->mNext;
@@ -10549,7 +10550,7 @@ void FieldPlayer::CreateTrial() {
             wipeParams.mUnk_0c = 0xe100d;
         }
         {
-            Vec3 *pos = mMap->vfunc_15();
+            Vec3 *pos = mMap->GetLookAt();
             wipeParams.mPosX = pos->x;
             wipeParams.mPosY = pos->y;
             wipeParams.mPosZ = pos->z;
@@ -10594,14 +10595,14 @@ void FieldPlayer::CreatePartyMap() {
     s32 memberCount;
     SetDeleteOnRelease(GetDataFileCache(), 1);
     Map *map = mMap;
-    map->mUnk_1a1c = 2;
-    map->mUnk_1a20 = 0;
+    map->mFgmFadeState = 2;
+    map->mFgmFadeTimer = 0;
     StopStream(gStreamSound, 0);
     data_020f1908 = 1;
     gWazaVolumeFollowsFade = 0;
     func_020707c8(mModeField->mMenuMgr);
     Vec3 pos = gGameData->mParties[mPlayerIndex].mPosition;
-    Unk0204efa8A mapParams = func_020479ac(mPlayerIndex, mMap, &pos);
+    Unk0204efa8A mapParams = MakeCaptureMapParams(mPlayerIndex, mMap, &pos);
     mapParams.mUnk_25 = 0;
     mapParams.mUnk_26 = 0;
     mapParams.mUnk_2c = 1;
@@ -10622,10 +10623,10 @@ void FieldPlayer::CreatePartyMap() {
             }
         }
     }
-    mPartyMap = func_0204774c(gMapMgr, &mapParams);
-    MapCamera *camera = gMapMgr->mUnk_6f18;
+    mPartyMap = LoadCaptureMap(gMapMgr, &mapParams);
+    MapCamera *camera = gMapMgr->mMainCamera;
     Vec3 cameraPos;
-    Vec3 mapOrigin = mPartyMap->mUnk_19ec;
+    Vec3 mapOrigin = mPartyMap->mOrigin;
     cameraPos.x = mapOrigin.x;
     cameraPos.y = mapOrigin.y;
     cameraPos.z = mapOrigin.z;
@@ -10638,7 +10639,7 @@ void FieldPlayer::CreatePartyMap() {
 
 s32 FieldPlayer::func_ov002_020fb128() {
     if (mPartyMap != NULL) {
-        return mPartyMap->vfunc_75();
+        return mPartyMap->GetReleaseCount();
     }
     return 0;
 }
@@ -10736,8 +10737,8 @@ EncountWipe::EncountWipe(EncountWipeParams *a)
         FS_CloseFile(&wipeFile);
     }
     Map *map = mMap;
-    map->mUnk_1a1c = 2;
-    map->mUnk_1a20 = 30;
+    map->mFgmFadeState = 2;
+    map->mFgmFadeTimer = 30;
 }
 
 EncountWipe::~EncountWipe() {
@@ -10747,9 +10748,9 @@ EncountWipe::~EncountWipe() {
     FreeBillboard(gBillboardPool, mBgBillboard);
     FreeBlock(mEncountFile);
     FreeBlock(mCaptureonFile);
-    func_0204f9b8(mMap, 0, 0);
+    SetMapWhiteCover(mMap, 0, 0);
     QueueCallOneArg(gCallQueue, 88, 2);
-    if (mMap->mUnk_1a68->mUnk_17 == 1) {
+    if (mMap->mParams->mUnk_17 == 1) {
         QueueCallOneArg(gCallQueue, 87, 1);
     }
 }
@@ -10763,7 +10764,7 @@ BOOL EncountWipe::IsDone() {
 
 // Runs one frame of the encount wipe.
 void EncountWipe::Update() {
-    MapCamera *camera = gMapMgr->mUnk_6f18;
+    MapCamera *camera = gMapMgr->mMainCamera;
     if (mWipeFrames == 0) {
         StartMainScreenFadeToWhite(gModeMgr, 5);
     } else if (mWipeFrames == 6) {
@@ -10776,10 +10777,10 @@ void EncountWipe::Update() {
     }
     if (mWipeFrames == 30) {
         Map *map = mMap;
-        func_0204f9b8(map, 1, 20);
+        SetMapWhiteCover(map, 1, 20);
         map = mMap;
-        map->mUnk_1a1c = 2;
-        map->mUnk_1a20 = 20;
+        map->mFgmFadeState = 2;
+        map->mFgmFadeTimer = 20;
         data_020f4724->mUnk_0b4.mSlideState = HP_GAUGE_SLIDE_OUT;
         if (data_020f4724->mUnk_208.mUnk_60 != -1) {
             data_020f4724->mUnk_208.mUnk_61 = 3;
@@ -10865,7 +10866,7 @@ void EncountWipe::Update() {
 
 void EncountWipe::Draw() {
     QueueCallOneArg(gCallQueue, 88, 2);
-    if (mMap->mUnk_1a68->mUnk_17 == 1) {
+    if (mMap->mParams->mUnk_17 == 1) {
         QueueCallOneArg(gCallQueue, 87, 2);
     }
     if (mCharBillboard != NULL) {

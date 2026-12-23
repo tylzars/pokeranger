@@ -69,7 +69,7 @@ void Pokemon::StartCapturedState() {
     SetCollisionEnabled(0);
     StopRecordEffect();
     StopEffects();
-    StopFollowEffectsByOwner(&mUnk_00->mUnk_19b0, this);
+    StopFollowEffectsByOwner(&mUnk_00->mEffectMgr, this);
     SetState(0x5c);
 }
 

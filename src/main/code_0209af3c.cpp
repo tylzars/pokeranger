@@ -21,8 +21,8 @@ static inline Map *FindMapById(s32 mapId, MapMgr *mapMgr) {
     s32 i;
     Map *map;
     for (i = 0; i < 4; i++) {
-        map = mapMgr->mUnk_6f1c[i];
-        if (map != 0 && mapId == map->mUnk_04) {
+        map = mapMgr->mMaps[i];
+        if (map != 0 && mapId == map->mMapId) {
             return map;
         }
     }
@@ -41,7 +41,7 @@ s32 PushMapPointAtPosition(ScriptMgr *mgr, Vec3 position, s32 offsetX, s32 offse
     SetVec(&mapOrigin, 0, 0, 0);
     map = FindMapById((s64) mapId, GetMapPointMapMgr());
     if (map != 0) {
-        Vec3 mapPos = map->mUnk_19ec;
+        Vec3 mapPos = map->mOrigin;
         originCopy = mapPos;
         CopyVec(&mapOrigin, &originCopy);
     }

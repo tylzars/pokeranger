@@ -2,8 +2,8 @@
 
 #pragma thumb on
 
-PokemonList *Map::vfunc_10() {
-    return (PokemonList *) &mUnk_1924;
+PokemonList *Map::GetPokemonList() {
+    return (PokemonList *) &mPokemonList;
 }
 
 #pragma thumb off

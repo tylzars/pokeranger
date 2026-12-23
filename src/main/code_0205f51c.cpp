@@ -36,7 +36,7 @@ void StartDarkGraySmoke(MapWeatherSet *view, Vec3 *position) {
     } else {
         view->mDarkGraySmoke.mHasPosition = FALSE;
     }
-    Unk02003260P *record = view->mMap->mUnk_1a68;
+    Unk02003260P *record = view->mMap->mParams;
     if (func_0205f5f4_inline(record)) {
         view->mDarkGraySmoke.mDrawsTint = FALSE;
     }

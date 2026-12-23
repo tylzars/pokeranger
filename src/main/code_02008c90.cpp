@@ -635,7 +635,7 @@ BOOL TryPassTriggersAndMapEntries(UnkStruct_02007bc4 *character, Vec3 *oldPos, V
                         if (mayChangeMap == 0) {
                             return FALSE;
                         }
-                        return gModeMgr->vfunc_13(character->mPartyIndex, map->mUnk_04, entryIndex);
+                        return gModeMgr->vfunc_13(character->mPartyIndex, map->mMapId, entryIndex);
                     }
                 }
             }
@@ -647,13 +647,13 @@ BOOL TryPassTriggersAndMapEntries(UnkStruct_02007bc4 *character, Vec3 *oldPos, V
                 if (entry->mUnk_08 == 0x69 || entry->mUnk_0b == 0x69) {
                     if (GetVariable(gMissionState, 0x100000) > 0) {
                         if (mayChangeMap != 0) {
-                            gModeMgr->vfunc_13(character->mPartyIndex, map->mUnk_04, entryIndex);
+                            gModeMgr->vfunc_13(character->mPartyIndex, map->mMapId, entryIndex);
                         }
                         return FALSE;
                     }
                 } else if (entry->mUnk_09 == 8) {
                     if (mayChangeMap != 0 || (mayChangeKind100 != 0 && entry->mUnk_08 == 100)) {
-                        return gModeMgr->vfunc_13(character->mPartyIndex, map->mUnk_04, entryIndex) != 0 ? TRUE : FALSE;
+                        return gModeMgr->vfunc_13(character->mPartyIndex, map->mMapId, entryIndex) != 0 ? TRUE : FALSE;
                     }
                     return FALSE;
                 }

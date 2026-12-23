@@ -265,9 +265,9 @@ void Pokemon::UpdateState69(Vec3 *move) {
                     PlayWazaSound(gWazaSound, 0x2049);
                 }
                 worldPos = GetShapePosition();
-                map = gMapMgr->mUnk_6f2c;
-                if (map != NULL && map->mUnk_19e8 != NULL) {
-                    SpawnCyanLineParticles(map->mUnk_19e8, worldPos);
+                map = gMapMgr->mCurrentMap;
+                if (map != NULL && map->mCaptureLine != NULL) {
+                    SpawnCyanLineParticles(map->mCaptureLine, worldPos);
                 }
                 mAnim.mFlags &= ~ANIM_FLAG_PAUSED;
                 SetSizedEffect14e(0);

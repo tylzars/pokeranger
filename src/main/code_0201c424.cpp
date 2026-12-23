@@ -224,7 +224,7 @@ Map *CreateMissionMap(MissionState *state) {
         params.mUnk_04 = number;
         params.mUnk_10 = 0;
     }
-    map = func_02047814(gMapMgr, (Unk0204efa8A *) &params, 0);
+    map = LoadFieldMap(gMapMgr, (Unk0204efa8A *) &params, 0);
     zero.x = 0;
     zero.y = 0;
     zero.z = 0;
@@ -239,7 +239,7 @@ Map *CreateMissionMap(MissionState *state) {
                 point = map->GetMapRecord(pointId);
             }
             if (point != 0) {
-                Vec3 startPosition = func_02050244(map, point);
+                Vec3 startPosition = GetMapRecordPosition(map, point);
                 party = &gGameData->mParties[player];
                 SetPartyPosition(party, &startPosition, DirectionToAngle(point->mUnk_0a));
             } else {

@@ -139,7 +139,7 @@ void Pokemon::UpdateHealState(Vec3 *velocity) {
         case 14:
             if (IsAnimEnding(&mAnim, mData) != 0) {
                 StopEffects();
-                StopAllEffectsByOwner(&mUnk_00->mUnk_19b0, (s32) this);
+                StopAllEffectsByOwner(&mUnk_00->mEffectMgr, (s32) this);
                 if (mAnimData11 != 0) {
                     SetAnimation(11);
                     mStep = 15;
@@ -185,8 +185,8 @@ void Pokemon::UpdateHealState(Vec3 *velocity) {
             AddHeadingStep(velocity, speed, mHeading);
             if (HasRisenOutOfView(this) != 0) {
                 gModeMgr->vfunc_79(0);
-                if (gMapMgr->mUnk_6f2c != NULL && gMapMgr->mUnk_6f2c->mUnk_19e8 != NULL) {
-                    SetLineType(gMapMgr->mUnk_6f2c->mUnk_19e8, 0, 0, 0);
+                if (gMapMgr->mCurrentMap != NULL && gMapMgr->mCurrentMap->mCaptureLine != NULL) {
+                    SetLineType(gMapMgr->mCurrentMap->mCaptureLine, 0, 0, 0);
                 }
                 SetState(2);
             }
@@ -218,7 +218,7 @@ s32 Pokemon::GetLineTypeHpCost() {
     return cost;
 }
 
-void Map::vfunc_62(Pokemon *a) {}
+void Map::StartHoldOthers(Pokemon *a) {}
 
 // State 112: spends HP and gives the line type a matching duration.
 void Pokemon::UpdateHpToLineTypeState(Vec3 *velocity) {
@@ -226,8 +226,8 @@ void Pokemon::UpdateHpToLineTypeState(Vec3 *velocity) {
     switch (mStep) {
         case 0: {
             mAnim.mStepsPerCall = 2;
-            if (gMapMgr->mUnk_6f2c != NULL) {
-                gMapMgr->mUnk_6f2c->vfunc_62(this);
+            if (gMapMgr->mCurrentMap != NULL) {
+                gMapMgr->mCurrentMap->StartHoldOthers(this);
             }
             const Vec3 &v = GetFocusPosition(this);
             mTarget.x = v.x;
@@ -272,8 +272,8 @@ void Pokemon::UpdateHpToLineTypeState(Vec3 *velocity) {
                     s32 extraValue = GetLineTypeExtraValue();
                     s32 duration = mUnk_714;
                     s32 lineType = GetLineType();
-                    if (gMapMgr->mUnk_6f2c != NULL && gMapMgr->mUnk_6f2c->mUnk_19e8 != NULL) {
-                        SetLineType(gMapMgr->mUnk_6f2c->mUnk_19e8, lineType, duration, extraValue);
+                    if (gMapMgr->mCurrentMap != NULL && gMapMgr->mCurrentMap->mCaptureLine != NULL) {
+                        SetLineType(gMapMgr->mCurrentMap->mCaptureLine, lineType, duration, extraValue);
                     }
                     mStep = 12;
                 }
@@ -314,8 +314,8 @@ void Pokemon::UpdateHpToLineTypeState(Vec3 *velocity) {
             velocity->y = velocity->y + 0x800;
             AddHeadingStep(velocity, speed, mHeading);
             if (HasRisenOutOfView(this) != 0) {
-                if (gMapMgr->mUnk_6f2c != NULL) {
-                    gMapMgr->mUnk_6f2c->vfunc_63();
+                if (gMapMgr->mCurrentMap != NULL) {
+                    gMapMgr->mCurrentMap->StopHoldOthers();
                 }
                 SetState(2);
             }
@@ -323,9 +323,9 @@ void Pokemon::UpdateHpToLineTypeState(Vec3 *velocity) {
     }
 }
 
-void Map::vfunc_64() {}
+void Map::StartWhiteFlash() {}
 
-void Map::vfunc_63() {}
+void Map::StopHoldOthers() {}
 
 // State 113: holds other characters of kind 2 until the state ends.
 void Pokemon::UpdateHoldOthersState(Vec3 *velocity) {
@@ -378,7 +378,7 @@ void Pokemon::UpdateHoldOthersState(Vec3 *velocity) {
         case 11:
             if (IsAnimEnding(&mAnim, mData) != 0) {
                 SetAnimation(0);
-                mUnk_00->vfunc_64();
+                mUnk_00->StartWhiteFlash();
                 mStep = 20;
             }
             break;
@@ -435,12 +435,12 @@ void Pokemon::UpdateHoldOthersState(Vec3 *velocity) {
                 }
             }
             PlayWazaSound(gWazaSound, 0x2018);
-            if (gMapMgr->mUnk_6f2c != NULL) {
-                gMapMgr->mUnk_6f2c->vfunc_63();
+            if (gMapMgr->mCurrentMap != NULL) {
+                gMapMgr->mCurrentMap->StopHoldOthers();
             }
             gModeMgr->vfunc_79(0);
-            if (gMapMgr->mUnk_6f2c != NULL && gMapMgr->mUnk_6f2c->mUnk_19e8 != NULL) {
-                SetLineType(gMapMgr->mUnk_6f2c->mUnk_19e8, 0, 0, 0);
+            if (gMapMgr->mCurrentMap != NULL && gMapMgr->mCurrentMap->mCaptureLine != NULL) {
+                SetLineType(gMapMgr->mCurrentMap->mCaptureLine, 0, 0, 0);
             }
             SetState(2);
             break;
@@ -644,7 +644,7 @@ void Pokemon::UpdateState60(Vec3 *velocity) {
         position.z = source->z;
         Unk0206a318C effectHandle;
         SetEffectHandle(&effectHandle,
-                        SpawnEffect(&gMapMgr->mUnk_6f2c->mUnk_19b0, 0xa5, 0, &position, 0, 0, 0xffff, 0, 0, 6));
+                        SpawnEffect(&gMapMgr->mCurrentMap->mEffectMgr, 0xa5, 0, &position, 0, 0, 0xffff, 0, 0, 6));
     }
 }
 

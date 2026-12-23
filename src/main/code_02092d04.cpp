@@ -184,7 +184,7 @@ void Yakumono::func_020023b8() {
                 func_02093704(newYakumono, mPlayerIndex);
             }
             s16 spawnId;
-            MapSpawnMgr *spawnManager = MapAccess::mUnk_00->mUnk_19e4;
+            MapSpawnMgr *spawnManager = MapAccess::mUnk_00->mSpawnMgr;
             if (mReaction->mSpawnsPokemon != 0) {
                 int i;
                 if (mState == YAKUMONO_STATE_REACTION_0) {

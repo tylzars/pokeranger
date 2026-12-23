@@ -7,7 +7,7 @@
 #pragma thumb on
 
 s32 MapData::FindMapRecordIndex(const char *name) {
-    MapCollHeader *table = mUnk_0350;
+    MapCollHeader *table = mCollHeader;
     if (table != NULL) {
         MapRecord *record = table->mRecords;
         if (record != NULL) {
@@ -27,7 +27,7 @@ s32 MapData::FindMapRecordIndex(const char *name) {
 }
 
 MapRecord *MapData::GetMapRecord(s32 index) {
-    MapCollHeader *table = mUnk_0350;
+    MapCollHeader *table = mCollHeader;
     if (table != NULL) {
         MapRecord *records = table->mRecords;
         if (records != NULL) {
@@ -39,7 +39,7 @@ MapRecord *MapData::GetMapRecord(s32 index) {
 
 // Fixed record index for four map values.
 s32 MapData::LookupMapRecordIndex() {
-    s32 value = mUnk_04;
+    s32 value = mMapId;
     if (value == 87) {
         return 11;
     }

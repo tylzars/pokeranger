@@ -68,8 +68,8 @@ s32 CheckMoveTriggers(MissionState *missionState, s32 playerIndex, Map *map, Vec
         }
     }
     if (missionState->mLoadedData != 0 && missionState->mLoadedData->mEventCount != 0) {
-        mapId = map->mUnk_04;
-        *(Unk02040480A *) &mapOrigin = *(Unk02040480A *) &map->mUnk_19ec;
+        mapId = map->mMapId;
+        *(Unk02040480A *) &mapOrigin = *(Unk02040480A *) &map->mOrigin;
         origin = &mapOrigin;
         trigger = missionState->mLoadedData->mEventList;
         for (i = 0; i < missionState->mLoadedData->mEventCount; i++, trigger++) {
@@ -112,8 +112,8 @@ s32 CheckTouchTriggers(MissionState *missionState, s32 playerIndex, Map *map, Ve
     Vec3 *origin;
     AreaTrigger *trigger;
 
-    mapId = map->mUnk_04;
-    Vec3 mapOrigin = map->mUnk_19ec;
+    mapId = map->mMapId;
+    Vec3 mapOrigin = map->mOrigin;
     origin = &mapOrigin;
     if (missionState->mLoadedData != 0 && missionState->mLoadedData->mEventCount != 0) {
         trigger = missionState->mLoadedData->mEventList;
@@ -126,9 +126,9 @@ s32 CheckTouchTriggers(MissionState *missionState, s32 playerIndex, Map *map, Ve
             }
         }
     }
-    count = map->mUnk_1a6c;
+    count = map->mEventCount;
     if (count > 0) {
-        trigger = (AreaTrigger *) map->mUnk_1a70;
+        trigger = (AreaTrigger *) map->mEvents;
         for (i = 0; i < count; i++, trigger++) {
             if (AreTriggerConditionsMet(missionState, trigger) && trigger->mKind == AREA_TRIGGER_TOUCH &&
                 trigger->mEventId != 0 && IsPointInTrigger(missionState, trigger, &mapOrigin, position) != 0) {
@@ -159,13 +159,13 @@ Vec3 FindStartPosition(Map *map) {
     s32 j;
     s32 n;
 
-    n = map->mUnk_0350 != 0 ? map->mUnk_0350->mRecordCount : 0;
+    n = map->mCollHeader != 0 ? map->mCollHeader->mRecordCount : 0;
     while (n > 1) {
-        result = func_02050244(map, map->GetMapRecord(1));
+        result = GetMapRecordPosition(map, map->GetMapRecord(1));
         return result;
     }
-    Vec3 areaOrigin = map->mUnk_19ec;
-    Vec3 areaSize = map->mUnk_19f8;
+    Vec3 areaOrigin = map->mOrigin;
+    Vec3 areaSize = map->mSize;
     Vec3 w1;
     Vec3 w2;
     offsetX = 0;

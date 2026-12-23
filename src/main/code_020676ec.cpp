@@ -72,9 +72,9 @@ void SpawnCurveBeamEffect(PolygonEffectRef *ref, PolygonEffectMgr *mgr, Vec3 *st
         effect->mUnk_40 = sixth < 0 ? -sixth : sixth;
         words = (s32 *) &effect->mParams;
         effect->mUseHitAreas = hitMask;
-        if (hitMask != 0 && gMapMgr->mUnk_6f2c != NULL) {
+        if (hitMask != 0 && gMapMgr->mCurrentMap != NULL) {
             for (index = 0; index < POLYGON_EFFECT_HIT_AREA_COUNT; index++) {
-                areas = &gMapMgr->mUnk_6f2c->mUnk_0798.mActiveList;
+                areas = &gMapMgr->mCurrentMap->mHitAreas.mActiveList;
                 (words + 30)[index] = AddHitArea(areas, owner, NULL, NULL, 0x1000, 0x1000, strength);
                 if ((words + 30)[index] != 0) {
                     area = FindHitArea(areas, (words + 30)[index]);
@@ -86,8 +86,8 @@ void SpawnCurveBeamEffect(PolygonEffectRef *ref, PolygonEffectMgr *mgr, Vec3 *st
             }
         }
         SetEffectHandle(&handle,
-                        SpawnEffect(&gMapMgr->mUnk_6f2c->mUnk_19b0, 0x105, owner, &effect->mAttachedEffectPosition, 0,
-                                    0, 0, hitMask, 0, EFFECT_END_ANIM_LOOPS));
+                        SpawnEffect(&gMapMgr->mCurrentMap->mEffectMgr, 0x105, owner, &effect->mAttachedEffectPosition,
+                                    0, 0, 0, hitMask, 0, EFFECT_END_ANIM_LOOPS));
         effect->mEffectHandle.mUnk_00 = handle.mUnk_00;
         effect->mEffectHandle.mUnk_04 = handle.mUnk_04;
         UpdatePolygonEffect(effect);

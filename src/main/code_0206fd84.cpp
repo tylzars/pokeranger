@@ -2769,10 +2769,10 @@ void UpdateMiniMap(MenuMiniMapBase *a) {
         SetObjParked(a->mMapIconObjs[0], IsCharacterShownOnMap(GetPlayerCharacter(gGameData->mParties)) == 0);
         n = 0;
         o = GetPlayerCharacter(gGameData->mParties)->mMap;
-        m = o->mUnk_0360;
+        m = o->mCollEntryCount;
         for (i = 1; i < m; i++) {
-            if (func_020502bc(o, i) != 0) {
-                b = func_0205032c(o, i);
+            if (IsMapCollEntryEnabled(o, i) != 0) {
+                b = GetMapCollEntryCenter(o, i);
                 u = b;
                 t[n].mUnk_00 = 3;
                 t[n].mUnk_04 = u.x >> 9;
@@ -2781,7 +2781,7 @@ void UpdateMiniMap(MenuMiniMapBase *a) {
             }
         }
 
-        for (l = o->vfunc_10()->mFirst; l != 0; l = l->mNext) {
+        for (l = o->GetPokemonList()->mFirst; l != 0; l = l->mNext) {
             e = l->GetMapIconKind();
             if (e == 3) {
                 t[n].mUnk_00 = 2;
@@ -2799,7 +2799,7 @@ void UpdateMiniMap(MenuMiniMapBase *a) {
             n++;
         }
 
-        for (yakumono = o->mUnk_19a0.mUnk_0000; yakumono != 0; yakumono = yakumono->mNext) {
+        for (yakumono = o->mYakumonoList.mUnk_0000; yakumono != 0; yakumono = yakumono->mNext) {
             e = yakumono->GetMapIconKind();
             if (e == 3) {
                 t[n].mUnk_00 = 2;
@@ -2966,7 +2966,7 @@ s32 GetMiniMapIconInput(MenuMiniMapBase *menu, s32 x, s32 y) {
 void MenuMiniMapBase::OpenMenuIconSet(s32 a) {
     if (a == 29) {
         func_020707c8(data_020f4724);
-        func_0208eb20(&mMenuIcons, gMapMgr->mUnk_6f38[mUnk_0014.mUnk_00].mUnk_1c);
+        func_0208eb20(&mMenuIcons, gMapMgr->mMapParams[mUnk_0014.mUnk_00].mUnk_1c);
         mState = 2;
         mChoice = -1;
     } else if (a == 15) {
@@ -3030,7 +3030,7 @@ void MenuMiniMapNormal::PrintSummary() {
     CompressibleFile f2;
 
     buf = (u16 *) AllocBlock(200);
-    rec = &gMapMgr->mUnk_6f38[mUnk_0014.mUnk_00];
+    rec = &gMapMgr->mMapParams[mUnk_0014.mUnk_00];
     w = GetKindText(gMessageTextMgr, 5, rec->mUnk_04);
     p = mTextPixels;
     SetTextBuffer(&mTextPrinter, 14, 2, p);
@@ -3378,7 +3378,7 @@ void MenuMiniMapCapture::PrintSummary() {
     CompressibleFile f2;
     u32 *a;
     buf = (u16 *) AllocBlock(200);
-    w = GetKindText(gMessageTextMgr, 5, (&gMapMgr->mUnk_6f38[mUnk_0014.mUnk_00])->mUnk_04);
+    w = GetKindText(gMessageTextMgr, 5, (&gMapMgr->mMapParams[mUnk_0014.mUnk_00])->mUnk_04);
     a = mTextPixels;
     p = a;
     SetTextBuffer(&mTextPrinter, 14, 2, p);
@@ -4411,7 +4411,7 @@ MenuNoteBase::MenuNoteBase(const Unk020737c8D &a) : MenuBase(a), mTextPrinter(),
             } else {
                 SetObjAnim(mMapIconObjs[i], 22);
             }
-            s32 k = gMapStatIconIndices[gMapMgr->mUnk_6f38[mUnk_0014.mUnk_00].mUnk_1c];
+            s32 k = gMapStatIconIndices[gMapMgr->mMapParams[mUnk_0014.mUnk_00].mUnk_1c];
             SetObjPosition(mMapIconObjs[i], gMapIconPositions[k].mX, gMapIconPositions[k].mY);
             SetObjParked(mMapIconObjs[i], 0);
         } else {
@@ -4458,7 +4458,7 @@ static inline BOOL IsNoteFileOpen(CompressibleFile *file) {
 
 void MenuNoteBase::PrintPlaceName() {
     const char *s;
-    Unk02003260P *p = &gMapMgr->mUnk_6f38[mUnk_0014.mUnk_00];
+    Unk02003260P *p = &gMapMgr->mMapParams[mUnk_0014.mUnk_00];
     CompressibleFile f;
     u32 n;
     const char *u;
@@ -8613,7 +8613,7 @@ static inline void QueueYakumonoTextChars(s32 pixels, u16 size, s32 dest) {
 }
 
 static inline Unk02003260P *GetYakumonoMapMgrRecord(s32 mapIndex) {
-    return &gMapMgr->mUnk_6f38[mapIndex];
+    return &gMapMgr->mMapParams[mapIndex];
 }
 
 void MenuFile::ReleaseBg() {

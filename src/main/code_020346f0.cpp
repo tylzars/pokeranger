@@ -487,10 +487,10 @@ void Pokemon::UpdateCenterEffectState(Vec3 *velocity) {
             if (HasRisenOutOfView(this)) {
                 if (mState == 109) {
                     gModeMgr->vfunc_79(0);
-                    Map *b = gMapMgr->mUnk_6f2c;
+                    Map *b = gMapMgr->mCurrentMap;
                     if (b) {
-                        if (b->mUnk_19e8) {
-                            SetLineType(b->mUnk_19e8, 0, 0, 0);
+                        if (b->mCaptureLine) {
+                            SetLineType(b->mCaptureLine, 0, 0, 0);
                         }
                     }
                 }

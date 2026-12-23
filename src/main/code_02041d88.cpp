@@ -14,11 +14,11 @@
 // Passes the fade level on to the ground effect.
 void Pokemon::SetGroundEffectLevel(int level) {
     if (IsLargeSize() != 0) {
-        SetEffectAlphaMaxByIdOwner(&mUnk_00->mUnk_19b0, 0xc1, this, level);
+        SetEffectAlphaMaxByIdOwner(&mUnk_00->mEffectMgr, 0xc1, this, level);
     } else if (IsSmallSize() != 0) {
-        SetEffectAlphaMaxByIdOwner(&mUnk_00->mUnk_19b0, 0xbf, this, level);
+        SetEffectAlphaMaxByIdOwner(&mUnk_00->mEffectMgr, 0xbf, this, level);
     } else {
-        SetEffectAlphaMaxByIdOwner(&mUnk_00->mUnk_19b0, 0xc0, this, level);
+        SetEffectAlphaMaxByIdOwner(&mUnk_00->mEffectMgr, 0xc0, this, level);
     }
 }
 

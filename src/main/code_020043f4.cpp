@@ -122,7 +122,7 @@ s32 Character::IsPointInView(Vec3 *position, s32 radius) {
             minCorner.y = center.y;
             minCorner.z = center.z - 0x3000;
         }
-        if (func_0204fe18(MapAccess::mUnk_00, &maxCorner, &minCorner) == 0) {
+        if (IsSpanInMapView(MapAccess::mUnk_00, &maxCorner, &minCorner) == 0) {
             return 0;
         }
     }

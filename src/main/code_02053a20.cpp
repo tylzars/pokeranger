@@ -65,8 +65,8 @@ Vec3Result GetCameraLookAtInMap(MapCamera *camera, Map *map) {
     Vec3 low;
     Vec3 high;
     if (map) {
-        CopyBoundsPoint(&low, map->mUnk_19ec);
-        CopyBoundsPoint(&high, map->mUnk_19f8);
+        CopyBoundsPoint(&low, map->mOrigin);
+        CopyBoundsPoint(&high, map->mSize);
         AddToVec(&high, &low);
         low.x += 0x10000;
         low.z += 0xc000;

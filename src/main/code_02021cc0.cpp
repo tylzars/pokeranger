@@ -217,7 +217,7 @@ CaptureLine::CaptureLine()
 static inline Vec3 GetMapViewOrigin(Map *map) {
     Vec3 zero;
     if (map) {
-        return map->mUnk_19ec;
+        return map->mOrigin;
     }
     zero.z = 0;
     zero.y = 0;
@@ -293,7 +293,7 @@ BOOL GetLineTailScreenPos(CaptureLine *line, s32 *screenPos) {
 Vec3 GetLineTouchMapPos(CaptureLine *line) {
     Vec3 origin;
     Vec3 touchPos;
-    origin = GetMapViewOrigin(gMapMgr->mUnk_6f2c);
+    origin = GetMapViewOrigin(gMapMgr->mCurrentMap);
     SetVec(&touchPos, origin.x + ((line->mTouchX + 8) << 9), 0, origin.z + ((line->mTouchY + 3) << 9));
     return touchPos;
 }
@@ -386,7 +386,7 @@ void SpawnYellowLineParticles(CaptureLine *line, Vec3 *mapPos) {
     s16 screenY;
     s32 zero = 0;
     s32 i;
-    origin = GetMapViewOrigin(gMapMgr->mUnk_6f2c);
+    origin = GetMapViewOrigin(gMapMgr->mCurrentMap);
     screenX = (s16) ((((mapPos->x - origin.x - 0x1000) >> 9) - 128) << 5);
     screenY = (s16) ((((mapPos->z - mapPos->y - origin.z - 0x600) >> 9) - 96) << 5);
     for (i = 0; i < 24; i++) {
@@ -394,7 +394,7 @@ void SpawnYellowLineParticles(CaptureLine *line, Vec3 *mapPos) {
         s32 velocityX;
         s32 velocityY;
         s32 yAngle;
-        RandomState *random = &gMapMgr->mUnk_04;
+        RandomState *random = &gMapMgr->mRandom;
         s32 xAngle = RandomBelow(random, 0x6488);
         RandomState *yRandom;
         if (xAngle >= 0) {
@@ -404,7 +404,7 @@ void SpawnYellowLineParticles(CaptureLine *line, Vec3 *mapPos) {
         }
         sine *= RandomBelow(random, 20) + 20;
         velocityX = (sine << 4) >> 16;
-        yRandom = &gMapMgr->mUnk_04;
+        yRandom = &gMapMgr->mRandom;
         yAngle = RandomBelow(yRandom, 0x6488);
         yAngle = (yAngle < 0) ? -yAngle : yAngle;
         velocityY = RandomBelow(yRandom, 20);
@@ -422,7 +422,7 @@ void SpawnCyanLineParticles(CaptureLine *line, Vec3 *mapPos) {
     s16 screenY;
     s32 zero = 0;
     s32 i;
-    origin = GetMapViewOrigin(gMapMgr->mUnk_6f2c);
+    origin = GetMapViewOrigin(gMapMgr->mCurrentMap);
     screenX = (s16) ((mapPos->x - origin.x - 0x1000 >> 9) - 128 << 5);
     screenY = (s16) ((mapPos->z - mapPos->y - origin.z - 0x600 >> 9) - 96 << 5);
     for (i = 0; i < 24; i++) {
@@ -430,7 +430,7 @@ void SpawnCyanLineParticles(CaptureLine *line, Vec3 *mapPos) {
         s16 velocityX;
         s32 velocityY;
         s32 yAngle;
-        RandomState *random = &gMapMgr->mUnk_04;
+        RandomState *random = &gMapMgr->mRandom;
         s32 xAngle = RandomBelow(random, 0x6488);
         RandomState *yRandom;
         if (xAngle >= 0) {
@@ -440,7 +440,7 @@ void SpawnCyanLineParticles(CaptureLine *line, Vec3 *mapPos) {
         }
         sine *= RandomBelow(random, 20) + 20;
         velocityX = (s16) (sine >> 12);
-        yRandom = &gMapMgr->mUnk_04;
+        yRandom = &gMapMgr->mRandom;
         yAngle = RandomSigned(yRandom, 0x1922);
         yAngle = (yAngle < 0) ? (-yAngle) : (yAngle);
         velocityY = RandomBelow(yRandom, 20);
@@ -822,10 +822,10 @@ s32 SpawnLineParticle(CaptureLine *line, s32 kind, s16 posX, s16 posY, s16 veloc
             break;
         case 10:
         case 11:
-            line->mParticles[i].mX += velocityX * RandomBelow(&gMapMgr->mUnk_04, 8);
-            line->mParticles[i].mY += velocityY * RandomBelow(&gMapMgr->mUnk_04, 8);
-            line->mParticles[i].mAngle = NextRandom(&gMapMgr->mUnk_04);
-            line->mParticles[i].mSize = RandomBelow(&gMapMgr->mUnk_04, 128) + 256;
+            line->mParticles[i].mX += velocityX * RandomBelow(&gMapMgr->mRandom, 8);
+            line->mParticles[i].mY += velocityY * RandomBelow(&gMapMgr->mRandom, 8);
+            line->mParticles[i].mAngle = NextRandom(&gMapMgr->mRandom);
+            line->mParticles[i].mSize = RandomBelow(&gMapMgr->mRandom, 128) + 256;
             if (kind == 10) {
                 line->mParticles[i].mColor = 0x3ff;
             } else {
@@ -894,11 +894,11 @@ void AdvanceCaptureLineType(CaptureLine *captureLine) {
 
 #pragma thumb on
 
-void Map::vfunc_61() {}
+void Map::ApplyLineHitPenalty() {}
 
-void Map::vfunc_70(s32 a) {}
+void Map::StartDamageEffect(s32 a) {}
 
-void Map::vfunc_60() {}
+void Map::ApplyLineBreakPenalty() {}
 
 #pragma thumb off
 
@@ -914,18 +914,18 @@ void BreakCaptureLine(CaptureLine *line) {
     SpawnLineHitParticles(line);
     if (line->mHitStrength != 0) {
         hitPos = line->mHitMapPos;
-        SetEffectHandle(&effect,
-                        SpawnEffect(&gMapMgr->mUnk_6f2c->mUnk_19b0, 0xbb, NULL, &hitPos, NULL, NULL, 0xffff, 0, 0, 6));
-        SetEffectHandle(&secondEffect,
-                        SpawnEffect(&gMapMgr->mUnk_6f2c->mUnk_19b0, 0xbc, NULL, &hitPos, NULL, NULL, 0xffff, 0, 0, 6));
+        SetEffectHandle(
+            &effect, SpawnEffect(&gMapMgr->mCurrentMap->mEffectMgr, 0xbb, NULL, &hitPos, NULL, NULL, 0xffff, 0, 0, 6));
+        SetEffectHandle(&secondEffect, SpawnEffect(&gMapMgr->mCurrentMap->mEffectMgr, 0xbc, NULL, &hitPos, NULL, NULL,
+                                                   0xffff, 0, 0, 6));
         for (i = 0; i < line->mHitStrength; i++) {
-            gMapMgr->mUnk_6f2c->vfunc_61();
+            gMapMgr->mCurrentMap->ApplyLineHitPenalty();
         }
-        if (gMapMgr->mUnk_6f2c != NULL) {
-            gMapMgr->mUnk_6f2c->vfunc_70(2);
+        if (gMapMgr->mCurrentMap != NULL) {
+            gMapMgr->mCurrentMap->StartDamageEffect(2);
         }
     } else {
-        gMapMgr->mUnk_6f2c->vfunc_60();
+        gMapMgr->mCurrentMap->ApplyLineBreakPenalty();
     }
     SpawnBrokenLineParticles(line);
     for (j = 0; j < 10; j++) {
@@ -974,7 +974,7 @@ void SpawnLineHitParticles(CaptureLine *line) {
         s16 velocityX;
         s32 speed;
         s32 velocityY;
-        RandomState *random = &gMapMgr->mUnk_04;
+        RandomState *random = &gMapMgr->mRandom;
         s32 angle = RandomBelow(random, 0x6488);
         RandomState *otherRandom;
         if (angle >= 0) {
@@ -984,7 +984,7 @@ void SpawnLineHitParticles(CaptureLine *line) {
         }
         velocity *= RandomBelow(random, 20) + 20;
         velocityX = (s16) (velocity >> 12);
-        otherRandom = &gMapMgr->mUnk_04;
+        otherRandom = &gMapMgr->mRandom;
         velocityY = RandomBelow(otherRandom, 0x6488);
         velocityY = (velocityY < 0) ? -velocityY : velocityY;
         speed = RandomBelow(otherRandom, 20);
@@ -1207,13 +1207,13 @@ void UpdateMizuLine(CaptureLine *line) {
             CopyVec(&line->mMizuVelocity, &direction);
         }
         if (line->mTouchPressed != FALSE) {
-            effectPos.y += GetEffectBaseHitExtent(&gMapMgr->mUnk_6f2c->mUnk_19b0, 0x156);
-            SetEffectHandle(&spawned, SpawnEffect(&gMapMgr->mUnk_6f2c->mUnk_19b0, 0x156, NULL, &effectPos, NULL, NULL,
-                                                  0xffff, 0x44, 0, 6));
+            effectPos.y += GetEffectBaseHitExtent(&gMapMgr->mCurrentMap->mEffectMgr, 0x156);
+            SetEffectHandle(&spawned, SpawnEffect(&gMapMgr->mCurrentMap->mEffectMgr, 0x156, NULL, &effectPos, NULL,
+                                                  NULL, 0xffff, 0x44, 0, 6));
             line->mMizuEffect.mUnk_00 = spawned.mUnk_00;
             line->mMizuEffect.mUnk_04 = spawned.mUnk_04;
             if (IsEffectAlive(&line->mMizuEffect)) {
-                SetEffectHitCallbackBySerial(&gMapMgr->mUnk_6f2c->mUnk_19b0, &line->mMizuEffect, BounceMizuEffect);
+                SetEffectHitCallbackBySerial(&gMapMgr->mCurrentMap->mEffectMgr, &line->mMizuEffect, BounceMizuEffect);
                 SetEffectUniformScale(&line->mMizuEffect, 0x4cc);
             }
         } else if (line->mTouchDown != FALSE) {
@@ -1251,9 +1251,9 @@ void SpawnMizuBurst(CaptureLine *line, Vec3 *pos, Vec3 *velocity) {
             SetLineEffectHandle(&line->mMizuEffect, NULL);
         } else {
             scale = GetEffectScaleX(&line->mMizuEffect);
-            StopEffectBySerial(&gMapMgr->mUnk_6f2c->mUnk_19b0, &line->mMizuEffect);
+            StopEffectBySerial(&gMapMgr->mCurrentMap->mEffectMgr, &line->mMizuEffect);
             SetLineEffectHandle(&line->mMizuEffect, NULL);
-            pos->y += GetEffectBaseHitExtent(&gMapMgr->mUnk_6f2c->mUnk_19b0, 0x157);
+            pos->y += GetEffectBaseHitExtent(&gMapMgr->mCurrentMap->mEffectMgr, 0x157);
             SpawnAgedEffect(&burst, line, 0x157, pos, line->mMizuBursts, 6, velocity, 0x44);
             if (IsEffectAlive(&burst)) {
                 SetEffectUniformScale(&burst, scale);
@@ -1306,8 +1306,8 @@ void UpdateIwaLine(CaptureLine *line) {
                         spawnPos.x = touchPos.x;
                         spawnPos.y = touchPos.y;
                         spawnPos.z = touchPos.z;
-                        spawnPos.y += GetEffectBaseHitExtent(&gMapMgr->mUnk_6f2c->mUnk_19b0, 0x86);
-                        SetEffectHandle(&spawned, SpawnEffect(&gMapMgr->mUnk_6f2c->mUnk_19b0, 0x86, NULL, &spawnPos,
+                        spawnPos.y += GetEffectBaseHitExtent(&gMapMgr->mCurrentMap->mEffectMgr, 0x86);
+                        SetEffectHandle(&spawned, SpawnEffect(&gMapMgr->mCurrentMap->mEffectMgr, 0x86, NULL, &spawnPos,
                                                               &line->mIwaVelocity, NULL, 0xffff, 4, 0, 6));
                         line->mIwaEffects[i].mUnk_00 = spawned.mUnk_00;
                         line->mIwaEffects[i].mUnk_04 = spawned.mUnk_04;
@@ -1368,8 +1368,8 @@ void UpdateMusiLine(CaptureLine *line) {
                         spawnPos.x = touchPos.x;
                         spawnPos.y = touchPos.y;
                         spawnPos.z = touchPos.z;
-                        spawnPos.y += GetEffectBaseHitExtent(&gMapMgr->mUnk_6f2c->mUnk_19b0, 0x85);
-                        SetEffectHandle(&spawned, SpawnEffect(&gMapMgr->mUnk_6f2c->mUnk_19b0, 0x85, NULL, &spawnPos,
+                        spawnPos.y += GetEffectBaseHitExtent(&gMapMgr->mCurrentMap->mEffectMgr, 0x85);
+                        SetEffectHandle(&spawned, SpawnEffect(&gMapMgr->mCurrentMap->mEffectMgr, 0x85, NULL, &spawnPos,
                                                               &line->mMusiVelocity, NULL, 0xffff, 4, 0, 6));
                         line->mMusiEffects[i].mUnk_00 = spawned.mUnk_00;
                         line->mMusiEffects[i].mUnk_04 = spawned.mUnk_04;
@@ -1395,8 +1395,8 @@ void SpawnGhostEffect(CaptureLine *line, Vec3 *pos) {
     spawnPos.z = pos->z;
     for (i = 0; i < 4; i++) {
         if (IsEffectAlive(&line->mGhostEffects[i].mEffect) == FALSE) {
-            spawnPos.y += GetEffectBaseHitExtent(&gMapMgr->mUnk_6f2c->mUnk_19b0, 0x87);
-            SetEffectHandle(&spawned, SpawnEffect(&gMapMgr->mUnk_6f2c->mUnk_19b0, 0x87, NULL, &spawnPos, NULL, NULL,
+            spawnPos.y += GetEffectBaseHitExtent(&gMapMgr->mCurrentMap->mEffectMgr, 0x87);
+            SetEffectHandle(&spawned, SpawnEffect(&gMapMgr->mCurrentMap->mEffectMgr, 0x87, NULL, &spawnPos, NULL, NULL,
                                                   0xffff, 4, 0, 6));
             line->mGhostEffects[i].mEffect.mUnk_00 = spawned.mUnk_00;
             line->mGhostEffects[i].mEffect.mUnk_04 = spawned.mUnk_04;
@@ -1436,8 +1436,8 @@ void UpdateGhostLine(CaptureLine *line) {
                     if (GetGhostWanderDistance(&line->mGhostEffects[i].mWanderPos, &pos) < 0x800) {
                         Vec3 origin;
                         origin = GetGhostViewOrigin();
-                        s32 x = RandomBelow(&gMapMgr->mUnk_04, 256);
-                        value = RandomBelow(&gMapMgr->mUnk_04, 192);
+                        s32 x = RandomBelow(&gMapMgr->mRandom, 256);
+                        value = RandomBelow(&gMapMgr->mRandom, 192);
                         SetVec(&wanderPos, origin.x + ((x + 8) << 9), 0, origin.z + ((value + 3) << 9));
                         CopyVec(&line->mGhostEffects[i].mWanderPos, &wanderPos);
                     }
@@ -1458,7 +1458,7 @@ void UpdateGhostLine(CaptureLine *line) {
             }
             if (expired != FALSE) {
                 if (IsEffectAlive(&line->mGhostEffects[i].mEffect)) {
-                    StopEffectBySerial(&gMapMgr->mUnk_6f2c->mUnk_19b0, &line->mGhostEffects[i].mEffect);
+                    StopEffectBySerial(&gMapMgr->mCurrentMap->mEffectMgr, &line->mGhostEffects[i].mEffect);
                 }
                 SetLineEffectHandle(&line->mGhostEffects[i].mEffect, NULL);
             }
@@ -1490,11 +1490,11 @@ void SpawnAgedEffect(Unk0206a318C *handle, CaptureLine *line, s32 effectId, Vec3
         }
     }
     if (i >= count && oldest >= 0) {
-        StopEffectBySerial(&gMapMgr->mUnk_6f2c->mUnk_19b0, &effects[oldest].mEffect);
+        StopEffectBySerial(&gMapMgr->mCurrentMap->mEffectMgr, &effects[oldest].mEffect);
         i = oldest;
     }
     if (i < count) {
-        SetEffectHandle(&spawned, SpawnEffect(&gMapMgr->mUnk_6f2c->mUnk_19b0, effectId, NULL, pos, direction, NULL,
+        SetEffectHandle(&spawned, SpawnEffect(&gMapMgr->mCurrentMap->mEffectMgr, effectId, NULL, pos, direction, NULL,
                                               0xffff, targetMask, 0, 6));
         handle->mUnk_00 = spawned.mUnk_00;
         handle->mUnk_04 = spawned.mUnk_04;
@@ -1579,7 +1579,7 @@ void UpdateDokuLine(CaptureLine *line) {
                 line->mLastEffectPos.y = y;
                 touchPos = GetLineTouchMapPos(line);
                 effectPos = touchPos;
-                effectPos.y += GetEffectBaseHitExtent(&gMapMgr->mUnk_6f2c->mUnk_19b0, 0x151);
+                effectPos.y += GetEffectBaseHitExtent(&gMapMgr->mCurrentMap->mEffectMgr, 0x151);
                 SpawnAgedEffect(&effect, line, 0x151, &effectPos, line->mDokuEffects, 8, NULL, 4);
             }
         }
@@ -1618,10 +1618,10 @@ void UpdateHikouLine(CaptureLine *line) {
                         length = 0x800;
                     }
                     ResizeVec(&direction, length);
-                    steered = FindFirstEffectByIdOwner(&gMapMgr->mUnk_6f2c->mUnk_19b0, 0x84, 0);
+                    steered = FindFirstEffectByIdOwner(&gMapMgr->mCurrentMap->mEffectMgr, 0x84, 0);
                     while (steered != NULL) {
                         SetEffectSteerDirection(steered, &direction, 0x1000U / (((u32) steered->mUnk_334 + 1) << 4));
-                        steered = FindNextEffectByIdOwner(&gMapMgr->mUnk_6f2c->mUnk_19b0, 0x84, 0);
+                        steered = FindNextEffectByIdOwner(&gMapMgr->mCurrentMap->mEffectMgr, 0x84, 0);
                     }
                     for (i = 0; i < 6; i++) {
                         if (IsEffectAlive(&line->mHikouEffects[i]) == FALSE) {
@@ -1630,9 +1630,9 @@ void UpdateHikouLine(CaptureLine *line) {
                             Unk0206a318C spawned;
                             touchPos = GetLineTouchMapPos(line);
                             spawnPos = touchPos;
-                            spawnPos.y += GetEffectBaseHitExtent(&gMapMgr->mUnk_6f2c->mUnk_19b0, 0x84);
-                            SetEffectHandle(&spawned, SpawnEffect(&gMapMgr->mUnk_6f2c->mUnk_19b0, 0x84, NULL, &spawnPos,
-                                                                  &direction, NULL, 0xffff, 4, 0, 6));
+                            spawnPos.y += GetEffectBaseHitExtent(&gMapMgr->mCurrentMap->mEffectMgr, 0x84);
+                            SetEffectHandle(&spawned, SpawnEffect(&gMapMgr->mCurrentMap->mEffectMgr, 0x84, NULL,
+                                                                  &spawnPos, &direction, NULL, 0xffff, 4, 0, 6));
                             line->mHikouEffects[i].mUnk_00 = spawned.mUnk_00;
                             line->mHikouEffects[i].mUnk_04 = spawned.mUnk_04;
                             break;
@@ -1722,7 +1722,7 @@ void UpdateKooriLine(CaptureLine *line) {
             Unk0206a318C effect;
             touchPos = GetLineTouchMapPos(line);
             effectPos = touchPos;
-            SetEffectHandle(&effect, SpawnEffect(&gMapMgr->mUnk_6f2c->mUnk_19b0, 0x15e, NULL, &effectPos, NULL, NULL,
+            SetEffectHandle(&effect, SpawnEffect(&gMapMgr->mCurrentMap->mEffectMgr, 0x15e, NULL, &effectPos, NULL, NULL,
                                                  0xffff, 0x44, 0, 6));
         }
         AdvanceCaptureLineType(line);
@@ -1751,13 +1751,13 @@ void UpdateKooriPoints(CaptureLine *line) {
                 if (deltaX * deltaX + deltaY * deltaY >= 0x900) {
                     Unk0206a318C effect;
                     s32 angle = FX_Atan2Idx(deltaX << 12, deltaY << 12);
-                    s32 angleIndex = (u16) (angle + RandomSigned(&gMapMgr->mUnk_04, 0x4000)) >> 4;
+                    s32 angleIndex = (u16) (angle + RandomSigned(&gMapMgr->mRandom, 0x4000)) >> 4;
                     line->mKooriPoints[i].mX += (s16) ((gSinCosTable[angleIndex * 2] * 16) >> 12);
                     line->mKooriPoints[i].mY += (s16) ((gSinCosTable[angleIndex * 2 + 1] * 16) >> 12);
                     SetVec(&effectPos, x + ((line->mKooriPoints[i].mX + 8) << 9), 0,
                            z + ((line->mKooriPoints[i].mY + 3) << 9));
-                    SetEffectHandle(&effect, SpawnEffect(&gMapMgr->mUnk_6f2c->mUnk_19b0, 0x8d, NULL, &effectPos, NULL,
-                                                         NULL, 0xffff, 4, 0, 6));
+                    SetEffectHandle(&effect, SpawnEffect(&gMapMgr->mCurrentMap->mEffectMgr, 0x8d, NULL, &effectPos,
+                                                         NULL, NULL, 0xffff, 4, 0, 6));
                     if (IsEffectAlive(&effect)) {
                         SetEffectUniformScale(&effect, GetEffectScaleX(&effect) >> 1);
                     }
@@ -1820,9 +1820,9 @@ enum Unk02023760B { Unk02023760B_0 };
 
 static inline EffectScreenPoint MapVecToScreenPoint(Map *map, Vec3 *pos) {
     EffectScreenPoint point;
-    Unk02023760B screenY = (Unk02023760B) (((pos->z - map->mUnk_1a10.z - map->mUnk_19ec.z) >> 9) -
-                                           ((pos->y - map->mUnk_1a10.y - map->mUnk_19ec.y) >> 9));
-    s32 screenX = (pos->x - map->mUnk_1a10.x - map->mUnk_19ec.x) >> 9;
+    Unk02023760B screenY = (Unk02023760B) (((pos->z - map->mLookAtInMap.z - map->mOrigin.z) >> 9) -
+                                           ((pos->y - map->mLookAtInMap.y - map->mOrigin.y) >> 9));
+    s32 screenX = (pos->x - map->mLookAtInMap.x - map->mOrigin.x) >> 9;
     point.mX = screenX + 128;
     point.mY = (s32) screenY + 96;
     return point;
@@ -1866,7 +1866,7 @@ void UpdateLineTypeEffects(CaptureLine *line) {
         }
         Vec3 pos = *effectPos;
         Vec3 scale;
-        EffectScreenPoint screenPoint = MapVecToScreenPointOrZeroX(gMapMgr->mUnk_6f2c, &pos);
+        EffectScreenPoint screenPoint = MapVecToScreenPointOrZeroX(gMapMgr->mCurrentMap, &pos);
         state = line->mTypeEffects[i].mState;
         angle = line->mTypeEffects[i].mAngle;
         velocityY = line->mTypeEffects[i].mVelocityY;
@@ -1877,7 +1877,7 @@ void UpdateLineTypeEffects(CaptureLine *line) {
         switch (state) {
             case 0: {
                 s32 baseAngle = (screenPoint.mX < 0x80) ? -0x1922 : 0x1922;
-                angle = baseAngle + RandomSigned(&gMapMgr->mUnk_04, 0x648);
+                angle = baseAngle + RandomSigned(&gMapMgr->mRandom, 0x648);
                 velocityY = 0x1000;
                 state = 1;
             }
@@ -1935,7 +1935,7 @@ void UpdateLineTypeEffects(CaptureLine *line) {
                         SetLineType(line, type, line->mTypeEffects[i].mDuration, 0);
                         IsCharacterHandleValid(&line->mTypeEffects[i].mUnk_18);
                     }
-                    StopEffectBySerial(&gMapMgr->mUnk_6f2c->mUnk_19b0, &line->mTypeEffects[i].mEffect);
+                    StopEffectBySerial(&gMapMgr->mCurrentMap->mEffectMgr, &line->mTypeEffects[i].mEffect);
                     SetTypeEffectHandle(&line->mTypeEffects[i].mEffect, NULL);
                 }
                 break;
@@ -1958,7 +1958,7 @@ void func_02023634(CaptureLine *a, Unk02003260A *b, s32 c, Vec3 *d, s32 e, s32 f
     s32 i;
     for (i = 0; i < 4; i++) {
         if (IsEffectAlive(&a->mTypeEffects[i].mEffect) == 0) {
-            SetEffectHandle(&t, SpawnEffect(&gMapMgr->mUnk_6f2c->mUnk_19b0, c, 0, &v, 0, 0, 0xffff, 0, 0, 6));
+            SetEffectHandle(&t, SpawnEffect(&gMapMgr->mCurrentMap->mEffectMgr, c, 0, &v, 0, 0, 0xffff, 0, 0, 6));
             if (IsEffectAlive(&t) != 0) {
                 a->mTypeEffects[i].mEffect.mUnk_00 = t.mUnk_00;
                 a->mTypeEffects[i].mEffect.mUnk_04 = t.mUnk_04;
@@ -2007,20 +2007,22 @@ void func_020232e0(CaptureLine *a, s32 b, s32 c, s32 d) {
     switch (a->mType) {
         case 9:
             if (d > 0x100000) {
-                SetEffectHandle(&t1, SpawnEffect(&gMapMgr->mUnk_6f2c->mUnk_19b0, 0x160, 0, &v1, 0, 0, 0xffff, 4, 0, 6));
+                SetEffectHandle(&t1,
+                                SpawnEffect(&gMapMgr->mCurrentMap->mEffectMgr, 0x160, 0, &v1, 0, 0, 0xffff, 4, 0, 6));
             } else {
-                SetEffectHandle(&t2, SpawnEffect(&gMapMgr->mUnk_6f2c->mUnk_19b0, 0x89, 0, &v1, 0, 0, 0xffff, 4, 0, 6));
+                SetEffectHandle(&t2,
+                                SpawnEffect(&gMapMgr->mCurrentMap->mEffectMgr, 0x89, 0, &v1, 0, 0, 0xffff, 4, 0, 6));
             }
             break;
         case 11:
-            SetEffectHandle(&t3, SpawnEffect(&gMapMgr->mUnk_6f2c->mUnk_19b0, 0x8b, 0, &v1, 0, 0, 0xffff, 4, 0, 6));
+            SetEffectHandle(&t3, SpawnEffect(&gMapMgr->mCurrentMap->mEffectMgr, 0x8b, 0, &v1, 0, 0, 0xffff, 4, 0, 6));
             break;
         case 13:
-            RequestEffectFinishByIdOwner(&gMapMgr->mUnk_6f2c->mUnk_19b0, 0x8d, 0);
+            RequestEffectFinishByIdOwner(&gMapMgr->mCurrentMap->mEffectMgr, 0x8d, 0);
             for (i = 0; i < 10; i++) {
                 a->mKooriPoints[i].mPresent = 0;
             }
-            SetEffectHandle(&t4, SpawnEffect(&gMapMgr->mUnk_6f2c->mUnk_19b0, 0x8d, 0, &v1, 0, 0, 0xffff, 4, 0, 6));
+            SetEffectHandle(&t4, SpawnEffect(&gMapMgr->mCurrentMap->mEffectMgr, 0x8d, 0, &v1, 0, 0, 0xffff, 4, 0, 6));
             SpawnKooriPoints(a, b, c);
             break;
         case 7:
@@ -2057,9 +2059,9 @@ void func_02023168(CaptureLine *a) {
 
 #pragma thumb on
 
-void Map::vfunc_37() {}
+void Map::StartLineDrawing() {}
 
-void Map::vfunc_38() {}
+void Map::StopLineDrawing() {}
 
 #pragma thumb off
 
@@ -2067,9 +2069,9 @@ void UpdateLineTouch(CaptureLine *line) {
     if (line->mTouchDown != 0) {
         if (line->mTouchPressed != 0) {
             StartLinePressOrEmptyLoopFgm(line);
-            Map *pressMap = gMapMgr->mUnk_6f2c;
+            Map *pressMap = gMapMgr->mCurrentMap;
             if (pressMap != NULL) {
-                pressMap->vfunc_37();
+                pressMap->StartLineDrawing();
             }
             line->mPrevTouchX = line->mTouchX;
             line->mPrevTouchY = line->mTouchY;
@@ -2079,9 +2081,9 @@ void UpdateLineTouch(CaptureLine *line) {
             UpdateLineDrawFgm(line, line->mTouchX, line->mTouchY);
         }
     } else if (line->mTouchReleased != 0) {
-        Map *releaseMap = gMapMgr->mUnk_6f2c;
+        Map *releaseMap = gMapMgr->mCurrentMap;
         if (releaseMap != NULL) {
-            releaseMap->vfunc_38();
+            releaseMap->StopLineDrawing();
         }
         if (line->mLineDropped != 0) {
             StartLineReleaseFgm(line);
@@ -2334,7 +2336,7 @@ void FinishLineCaptures(CaptureLine *line) {
                 character->IsIgnoringHits() == 0) {
                 looped[loopedCount] = character;
                 loopedCount++;
-                character->SetCaptureRoll(RandomBelow(&gMapMgr->mUnk_04, rollRange));
+                character->SetCaptureRoll(RandomBelow(&gMapMgr->mRandom, rollRange));
                 if (line->mNeedsAllAtOnce != 0) {
                     if (character->IsCaptureRollWon() == 0) {
                         failed = one;
@@ -2348,7 +2350,7 @@ void FinishLineCaptures(CaptureLine *line) {
     }
     if (line->mNeedsAllAtOnce != 0) {
         neededCount = 0;
-        other = gMapMgr->mUnk_6f2c->vfunc_10()->mFirst;
+        other = gMapMgr->mCurrentMap->GetPokemonList()->mFirst;
         while (other != 0) {
             if ((other->mCharacterFlags & 0x10) && other->mKind == 2) {
                 neededCount++;
@@ -2389,7 +2391,7 @@ void FinishLineCaptures(CaptureLine *line) {
             character = looped[index];
             if (character->IsCaptureRollWon() != 0) {
                 character->mUnk_72c = capturedCount;
-                gMapMgr->mUnk_6f2c->vfunc_50((Unk02003260A *) character, capturedCount);
+                gMapMgr->mCurrentMap->AddCapture((Unk02003260A *) character, capturedCount);
             }
         }
     }

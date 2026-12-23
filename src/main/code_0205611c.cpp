@@ -26,37 +26,37 @@
 GeneList *gGeneList;
 
 s32 GetTerrainSpeedScale(Map **map, s32 terrain) {
-    return func_0205008c(*map, terrain);
+    return GetMapTerrainSpeedScale(*map, terrain);
 }
 
 s32 GetTerrainAccelScale(Map **map, s32 terrain) {
-    return func_02050008(*map, terrain);
+    return GetMapTerrainAccelScale(*map, terrain);
 }
 
 s32 GetTerrainDecelScale(Map **map, s32 terrain) {
-    return func_0204ff84(*map, terrain);
+    return GetMapTerrainDecelScale(*map, terrain);
 }
 
 u32 GetMapTintColor0(Map **map) {
     if (*map != NULL) {
-        return func_0204ff1c(*map);
+        return GetMapDarkTintColor(*map);
     }
     return 0x7fff;
 }
 
 u32 GetMapTintColor3(Map **map) {
     if (*map != NULL) {
-        return func_0204ff50(*map);
+        return GetMapExtraTintColor(*map);
     }
     return 0x7fff;
 }
 
 Vec3 GetMapRecordOrCenter(Map **map, s32 unused) {
-    return func_0204fd64(*map);
+    return ComputeMapRecordOrCenter(*map);
 }
 
 s32 GetTerrainStepFgm(Map **map, u32 mask) {
-    return func_0204fca8(*map, mask);
+    return GetMapTerrainStepFgm(*map, mask);
 }
 
 static inline BOOL IsGeneListFileOpen(CompressibleFile *file) {
@@ -200,22 +200,22 @@ void AdvanceGeneConditions(GeneConditions *geneState, Map *map) {
                 }
             }
             if (row->mTideCondition == 1) {
-                MapSpecial *o = map->mUnk_1ae0;
+                MapSpecial *o = map->mSpecial;
                 if ((o != NULL ? o->IsTideKind2() : 0) == 0) {
                     met = 0;
                 }
             } else if (row->mTideCondition == 2) {
-                MapSpecial *o = map->mUnk_1ae0;
+                MapSpecial *o = map->mSpecial;
                 if ((o != NULL ? o->IsTideKind1() : 0) == 0) {
                     met = 0;
                 }
             } else if (row->mTideCondition == 3) {
-                MapSpecial *o = map->mUnk_1ae0;
+                MapSpecial *o = map->mSpecial;
                 if ((o != NULL ? o->IsTideKind0() : 0) == 0) {
                     met = 0;
                 }
             }
-            if (row->mUnk_0c != 0 && map->mUnk_1a2b == 0) {
+            if (row->mUnk_0c != 0 && map->mIsCompe == 0) {
                 met = 0;
             }
             if (row->mRequiredIndex != 0 && geneState->mEntries[row->mRequiredIndex].mInEffect == 0) {

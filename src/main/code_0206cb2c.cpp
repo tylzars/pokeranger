@@ -248,7 +248,7 @@ s32 IsEffectInViewOrCull(EffectControl *effect) {
     if (effect->mUnk_33b_6 != 0) {
         return TRUE;
     }
-    Map *view = gMapMgr->mUnk_6f30;
+    Map *view = gMapMgr->mViewMap;
     if (IsPointInMapView(view, effect->vfunc_08()) != 0) {
         return TRUE;
     }

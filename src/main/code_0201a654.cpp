@@ -146,7 +146,7 @@ s32 FindYakuScriptId(Unk020f18b4 *data, Unk02003260A *character) {
             if (entry->mScriptId == 0) {
                 continue;
             }
-            mapId = character->mMap != 0 ? character->mMap->mUnk_04 : noMapId;
+            mapId = character->mMap != 0 ? character->mMap->mMapId : noMapId;
             if (entry->mMapId != 0 && entry->mMapId != mapId) {
                 continue;
             }
@@ -203,7 +203,7 @@ s32 FindYakuMessageId(Unk020f18b4 *data, Character *character) {
             if (entry->mMessageId == 0) {
                 continue;
             }
-            mapId = character->MapAccess::mUnk_00 != 0 ? character->MapAccess::mUnk_00->mUnk_04 : noMapId;
+            mapId = character->MapAccess::mUnk_00 != 0 ? character->MapAccess::mUnk_00->mMapId : noMapId;
             if (entry->mMapId != 0 && entry->mMapId != mapId) {
                 continue;
             }
@@ -259,7 +259,7 @@ s32 FindYakuQueuedScriptId(Unk020f18b4 *data, Character *character) {
             if (entry->mQueuedScriptId == 0) {
                 continue;
             }
-            mapId = character->MapAccess::mUnk_00 != 0 ? character->MapAccess::mUnk_00->mUnk_04 : noMapId;
+            mapId = character->MapAccess::mUnk_00 != 0 ? character->MapAccess::mUnk_00->mMapId : noMapId;
             if (entry->mMapId != 0 && entry->mMapId != mapId) {
                 continue;
             }
@@ -315,7 +315,7 @@ s32 FindYakuHelpDoneScriptId(Unk020f18b4 *data, Yakumono *yakumono) {
             if (entry->mHelpDoneScriptId == 0) {
                 continue;
             }
-            mapId = yakumono->MapAccess::mUnk_00 != 0 ? yakumono->MapAccess::mUnk_00->mUnk_04 : noMapId;
+            mapId = yakumono->MapAccess::mUnk_00 != 0 ? yakumono->MapAccess::mUnk_00->mMapId : noMapId;
             if (entry->mMapId != 0 && entry->mMapId != mapId) {
                 continue;
             }

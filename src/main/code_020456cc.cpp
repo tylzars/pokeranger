@@ -12,8 +12,8 @@
 SegmentChain::~SegmentChain() {
     HitAreaList *hitAreas;
     u32 i;
-    if (gMapMgr != NULL && gMapMgr->mUnk_6f2c != NULL &&
-        (hitAreas = &gMapMgr->mUnk_6f2c->mUnk_0798.mActiveList) != NULL) {
+    if (gMapMgr != NULL && gMapMgr->mCurrentMap != NULL &&
+        (hitAreas = &gMapMgr->mCurrentMap->mHitAreas.mActiveList) != NULL) {
         for (i = 0; i < 32; i++) {
             if (mHitAreaIds[i] != 0) {
                 RequestHitAreaRemovalBySerial(hitAreas, mHitAreaIds[i]);

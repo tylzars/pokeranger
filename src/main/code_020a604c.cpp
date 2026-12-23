@@ -487,7 +487,7 @@ s32 UpdateTrial(Trial *trial) {
 
 void DrawTrialArrow(Trial *trial) {
     if (trial->mMap != NULL) {
-        MapCamera *camera = gMapMgr->mUnk_6f18;
+        MapCamera *camera = gMapMgr->mMainCamera;
         if (camera != NULL) {
             if (camera->SetupMapView((Map *) trial->mMap) != 0) {
                 Vec3 *position = trial->mArrow.vfunc_08();

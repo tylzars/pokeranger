@@ -306,7 +306,7 @@ void Player::func_v2(CollCommon *other) {
         if (self->mMap == NULL) {
             return;
         }
-        Unk02003260P *mapRecord = self->mMap->mUnk_1a68;
+        Unk02003260P *mapRecord = self->mMap->mParams;
         s32 isHitIgnored;
         if (mapRecord) {
             isHitIgnored = mapRecord->mUnk_10 != 0;

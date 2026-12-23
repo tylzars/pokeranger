@@ -2,5 +2,5 @@
 #include "main/code_02047210.h"
 
 Vec3 GetMapOrigin(Map **map) {
-    return (*map)->mUnk_19ec;
+    return (*map)->mOrigin;
 }

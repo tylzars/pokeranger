@@ -306,7 +306,7 @@ void SetupTrialMap(Trial *trial) {
     if (trial->mStartTime != -1) {
         params.mTime = trial->mStartTime;
     }
-    trial->mMap = (UnkStruct_0204774c *) func_0204774c(gMapMgr, (Unk0204efa8A *) &params);
+    trial->mMap = (UnkStruct_0204774c *) LoadCaptureMap(gMapMgr, (Unk0204efa8A *) &params);
     trial->mMap->func_v46(lineParam);
     trial->mCharacterCount = params.mSpawnCount;
     j = 0;

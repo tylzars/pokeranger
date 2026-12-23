@@ -39,8 +39,8 @@ BOOL RestoreYakumonoCells(Yakumono *yakumono) {
             mapMgr = gMapMgr;
             position = yakumono->vfunc_08();
             for (i = 0; i < 4; i++) {
-                if (mapMgr->mUnk_6f1c[i] != NULL && mapMgr->mUnk_6f1c[i]->vfunc_13(position) != 0) {
-                    map = mapMgr->mUnk_6f1c[i];
+                if (mapMgr->mMaps[i] != NULL && mapMgr->mMaps[i]->ContainsPoint(position) != 0) {
+                    map = mapMgr->mMaps[i];
                     goto found;
                 }
             }
@@ -52,7 +52,7 @@ BOOL RestoreYakumonoCells(Yakumono *yakumono) {
             cell.mTerrain = cellOverride->mUnk_0a;
             RestoreMapCell(&yakumono->MapColl::mDisabled, map, &cell, cellOverride);
         }
-        func_0204fbb4(yakumono->MapAccess::mUnk_00, (Unk0204fc00B *) yakumono->mCellOverrides);
+        FreeMapCellOverrides(yakumono->MapAccess::mUnk_00, (Unk0204fc00B *) yakumono->mCellOverrides);
         yakumono->mCellOverrides = NULL;
         return TRUE;
     }
@@ -138,18 +138,18 @@ void ReleaseYakumonoAbility(Yakumono *yakumono) {
     }
 }
 
-Unk020519ccF::Unk020519ccF() {
+MapYakumonoList::MapYakumonoList() {
     mUnk_0000 = NULL;
 }
 
-Unk020519ccF::~Unk020519ccF() {
+MapYakumonoList::~MapYakumonoList() {
     Yakumono *p;
     while ((p = mUnk_0000) != NULL) {
         delete p;
     }
 }
 
-void AdvanceAllYakumono(Unk020519ccF *list) {
+void AdvanceAllYakumono(MapYakumonoList *list) {
     Yakumono *yakumono;
     for (yakumono = list->mUnk_0000; yakumono != NULL; yakumono = yakumono->mNext) {
         yakumono->func_020023b8();
@@ -159,21 +159,21 @@ void AdvanceAllYakumono(Unk020519ccF *list) {
     }
 }
 
-void AnimateAllYakumono(Unk020519ccF *list) {
+void AnimateAllYakumono(MapYakumonoList *list) {
     Yakumono *yakumono;
     for (yakumono = list->mUnk_0000; yakumono != NULL; yakumono = yakumono->mNext) {
         yakumono->UpdateAnim();
     }
 }
 
-void DrawAllYakumono(Unk020519ccF *list) {
+void DrawAllYakumono(MapYakumonoList *list) {
     Yakumono *yakumono;
     for (yakumono = list->mUnk_0000; yakumono != NULL; yakumono = yakumono->mNext) {
         yakumono->DrawCharacter();
     }
 }
 
-void DrawAllYakumonoShadows(Unk020519ccF *list) {
+void DrawAllYakumonoShadows(MapYakumonoList *list) {
     Yakumono *yakumono;
     for (yakumono = list->mUnk_0000; yakumono != NULL; yakumono = yakumono->mNext) {
         DrawYakumonoShadow(yakumono);

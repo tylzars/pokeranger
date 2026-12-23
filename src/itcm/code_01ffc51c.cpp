@@ -34,7 +34,7 @@
 #pragma thumb off
 
 static inline void ClampCellToMap(MapColl *probe, s32 *x, s32 *z) {
-    MapCollHeader *header = probe->mMap->mUnk_0350;
+    MapCollHeader *header = probe->mMap->mCollHeader;
     if (header != NULL) {
         if (*x < 0) {
             *x = 0;
@@ -51,12 +51,12 @@ static inline void ClampCellToMap(MapColl *probe, s32 *x, s32 *z) {
 
 static inline MapCellAttr *GetProbeCellAttr(MapColl *probe, s32 x, s32 z) {
     Map *map = probe->mMap;
-    MapCollHeader *header = map->mUnk_0350;
+    MapCollHeader *header = map->mCollHeader;
     if (header != NULL && x >= 0 && x < header->mWidth && z >= 0 && z < header->mHeight) {
         u16 *cells = header->mCells + header->mWidth * z;
         u16 cell = cells[x];
         if ((cell & MAP_CELL_OVERRIDE) > 0) {
-            return map->mUnk_1ae8[cell & MAP_CELL_OVERRIDE_INDEX].mUnk_0c;
+            return map->mCellOverrides[cell & MAP_CELL_OVERRIDE_INDEX].mUnk_0c;
         }
         return &header->mAttrs[cell & MAP_CELL_ATTR_INDEX];
     }
@@ -181,7 +181,7 @@ extern "C" s32 SweepProbeAgainstWalls(MapColl *probe, Vec3 *start, Vec3 *target)
         return FALSE;
     }
     radius = probe->mRadius;
-    Vec3 origin = probe->mMap->mUnk_19ec;
+    Vec3 origin = probe->mMap->mOrigin;
     s32 bounds[4];
     startLocal.mX = start->x - origin.x;
     startLocal.mZ = start->z - origin.z;

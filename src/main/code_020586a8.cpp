@@ -8,11 +8,11 @@
 
 s32 SetProbeMap(MapColl *probe, Map *map) {
     probe->mMap = map;
-    return probe->mMap->mUnk_0350 != NULL;
+    return probe->mMap->mCollHeader != NULL;
 }
 
 BOOL SetProbeCurrentMap(MapColl *probe) {
-    return SetProbeMap(probe, gMapMgr->mUnk_6f2c);
+    return SetProbeMap(probe, gMapMgr->mCurrentMap);
 }
 
 void NopMapCollProbe(MapColl *probe) {}
@@ -43,13 +43,13 @@ MapCellAttr GetMaskedCellAttr(MapColl *probe, s32 column, s32 row) {
     MapCellAttr none;
     Map *map = probe->mMap;
     if (map != NULL) {
-        MapCollHeader *header = map->mUnk_0350;
+        MapCollHeader *header = map->mCollHeader;
         MapCellAttr *attr;
         if (header != NULL && column >= 0 && (u32) column < header->mWidth && row >= 0 && (u32) row < header->mHeight) {
             u16 *cellRow = header->mCells + header->mWidth * row;
             u16 value = cellRow[column];
             if ((value & MAP_CELL_OVERRIDE) > 0) {
-                attr = map->mUnk_1ae8[value & MAP_CELL_OVERRIDE_INDEX].mUnk_0c;
+                attr = map->mCellOverrides[value & MAP_CELL_OVERRIDE_INDEX].mUnk_0c;
             } else {
                 attr = &header->mAttrs[value & MAP_CELL_ATTR_INDEX];
             }

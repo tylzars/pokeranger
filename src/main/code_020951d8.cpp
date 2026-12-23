@@ -61,7 +61,7 @@ void SpawnYakumonoEffect(YakumonoCommandRunner *commands, Yakumono *yakumono, u3
     offset.x += commands->mEffectOffsetX << 9;
     offset.y += commands->mEffectOffsetY << 9;
     if (yakumono->MapAccess::mUnk_00 != 0) {
-        SetEffectHandle(&handle, SpawnEffect(&yakumono->MapAccess::mUnk_00->mUnk_19b0, effectId, (Pokemon *) yakumono,
+        SetEffectHandle(&handle, SpawnEffect(&yakumono->MapAccess::mUnk_00->mEffectMgr, effectId, (Pokemon *) yakumono,
                                              &position, 0, &offset, 0xffff, 16, 0, 6));
         if (IsEffectAlive(&handle)) {
             commands->mEffectIndex = commands->mEffectIndex + 1;
@@ -148,12 +148,12 @@ void ExecYakumonoCommands(YakumonoCommandRunner *commands, AnimChannel *channel,
             case 6:
                 commands->mOffsetX =
                     channel->mCommand->mArg1 +
-                    RandomBelow(&gMapMgr->mUnk_04, channel->mCommand->mArg2 - channel->mCommand->mArg1 + 1);
+                    RandomBelow(&gMapMgr->mRandom, channel->mCommand->mArg2 - channel->mCommand->mArg1 + 1);
                 break;
             case 7:
                 commands->mOffsetY =
                     channel->mCommand->mArg1 +
-                    RandomBelow(&gMapMgr->mUnk_04, channel->mCommand->mArg2 - channel->mCommand->mArg1 + 1);
+                    RandomBelow(&gMapMgr->mRandom, channel->mCommand->mArg2 - channel->mCommand->mArg1 + 1);
                 break;
             case 8:
                 commands->mOffsetX = commands->mOffsetX + channel->mCommand->mArg1;
@@ -197,12 +197,12 @@ void ExecYakumonoCommands(YakumonoCommandRunner *commands, AnimChannel *channel,
             case 15:
                 commands->mEffectOffsetX =
                     channel->mCommand->mArg1 +
-                    RandomBelow(&gMapMgr->mUnk_04, channel->mCommand->mArg2 - channel->mCommand->mArg1 + 1);
+                    RandomBelow(&gMapMgr->mRandom, channel->mCommand->mArg2 - channel->mCommand->mArg1 + 1);
                 break;
             case 16:
                 commands->mEffectOffsetY =
                     channel->mCommand->mArg1 +
-                    RandomBelow(&gMapMgr->mUnk_04, channel->mCommand->mArg2 - channel->mCommand->mArg1 + 1);
+                    RandomBelow(&gMapMgr->mRandom, channel->mCommand->mArg2 - channel->mCommand->mArg1 + 1);
                 break;
             case 17:
                 SpawnYakumonoEffect(commands, yakumono, channel->mCommand->mArg1);

@@ -62,7 +62,7 @@ void UnkStruct_02007bc4::UpdateHoldTimer() {
 
 // Spawns the two step effects of the terrain, thrown back from the heading.
 void SpawnStepEffects(Map *map, Vec3 *position, s32 heading) {
-    TerrainStepEffects effects = func_0204fcc8(map, GetMapTerrainAt(position));
+    TerrainStepEffects effects = GetMapTerrainStepEffects(map, GetMapTerrainAt(position));
     if (effects.mFirstEffectId != 0 || effects.mSecondEffectId != 0) {
         Vec3 start = *position;
         Vec3 velocity;
@@ -72,11 +72,11 @@ void SpawnStepEffects(Map *map, Vec3 *position, s32 heading) {
         Unk0206a318C second;
         ScaleVec(&velocity, -256);
         if (effects.mFirstEffectId != 0) {
-            SetEffectHandle(
-                &first, SpawnEffect(&map->mUnk_19b0, effects.mFirstEffectId, 0, &start, &velocity, 0, 0xffff, 0, 0, 6));
+            SetEffectHandle(&first, SpawnEffect(&map->mEffectMgr, effects.mFirstEffectId, 0, &start, &velocity, 0,
+                                                0xffff, 0, 0, 6));
         }
         if (effects.mSecondEffectId != 0) {
-            SetEffectHandle(&second, SpawnEffect(&map->mUnk_19b0, effects.mSecondEffectId, 0, &start, &velocity, 0,
+            SetEffectHandle(&second, SpawnEffect(&map->mEffectMgr, effects.mSecondEffectId, 0, &start, &velocity, 0,
                                                  0xffff, 0, 0, 6));
         }
     }
@@ -89,8 +89,8 @@ void SpawnSurfaceEffect(Unk0206a318C *handle, UnkStruct_02007bc4 *character, s32
     Map *map = character->mMap;
     Vec3 offset;
     SetVec(&offset, 0, height << 9, 1);
-    SetEffectHandle(handle, SpawnEffect(&map->mUnk_19b0, func_0204fc68(map, isRiding), (Pokemon *) character, 0, 0,
-                                        &offset, 0xffff, 0, 0, 6));
+    SetEffectHandle(handle, SpawnEffect(&map->mEffectMgr, GetMapSurfaceEffectId(map, isRiding), (Pokemon *) character,
+                                        0, 0, &offset, 0xffff, 0, 0, 6));
 }
 
 // Heading of the camera movement since the stored look-at position; FALSE when there is none.

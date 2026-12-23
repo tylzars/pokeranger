@@ -99,10 +99,10 @@ void PlayerPad::func_v2(Unk02003260A *a) {
         map = p->mMap;
         if (map != NULL) {
             Vec3 *r = p->vfunc_130();
-            screenY = r->z - map->mUnk_1a10.z - map->mUnk_19ec.z >> 9;
-            screenX = r->y - map->mUnk_1a10.y - map->mUnk_19ec.y >> 9;
+            screenY = r->z - map->mLookAtInMap.z - map->mOrigin.z >> 9;
+            screenX = r->y - map->mLookAtInMap.y - map->mOrigin.y >> 9;
             screenY = screenY - screenX;
-            screenX = (r->x - map->mUnk_1a10.x - map->mUnk_19ec.x >> 9) + 0x80;
+            screenX = (r->x - map->mLookAtInMap.x - map->mOrigin.x >> 9) + 0x80;
             screenPos.mUnk_00 = screenX;
             screenPosPtr = (Unk0201233cB *) (&screenPos);
             screenY = screenY + 0x60;

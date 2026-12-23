@@ -389,9 +389,9 @@ static inline Map *FindMapAtPosition(Vec3 *position) {
 
     mapMgr = gMapMgr;
     for (i = 0; i < 4; i++) {
-        if (mapMgr->mUnk_6f1c[i] != NULL) {
-            if (mapMgr->mUnk_6f1c[i]->vfunc_13(position) != 0) {
-                return mapMgr->mUnk_6f1c[i];
+        if (mapMgr->mMaps[i] != NULL) {
+            if (mapMgr->mMaps[i]->ContainsPoint(position) != 0) {
+                return mapMgr->mMaps[i];
             }
         }
     }
@@ -409,7 +409,7 @@ s32 SpawnKind2Character(CharacterMgr *mgr, u32 characterId, Vec3 *position) {
         spawnId = 0;
         if (characterId >= 0x4000) {
             spawnId = (u16) characterId;
-            characterId = func_0204ff5c(map, characterId);
+            characterId = FindMapSpawnTypeId(map, characterId);
         }
         if (characterId != 0) {
             params.mUnk_04 = 2;

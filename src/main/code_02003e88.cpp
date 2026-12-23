@@ -75,7 +75,7 @@ s32 Character::TryStartTalkOrScript(s32 playerIndex) {
     }
     map = MapAccess::mUnk_00;
     if (map != NULL) {
-        spawns = map->mUnk_19e4;
+        spawns = map->mSpawnMgr;
         if (spawns != NULL) {
             scriptId = GetCharacterTalkScriptId(spawns, (Unk02003260A *) this);
             talkScriptId = GetCharacterTalkMessageId(spawns, (Unk02003260A *) this);
@@ -88,7 +88,7 @@ s32 Character::TryStartTalkOrScript(s32 playerIndex) {
                 return 1;
             }
         }
-        mapScript = func_0204f5ec(map, (Unk02003260A *) this);
+        mapScript = FindMapYakumonoMessage(map, (Unk02003260A *) this);
         if (mapScript != 0) {
             gModeMgr->vfunc_30(playerIndex, mapScript, this);
             return 1;

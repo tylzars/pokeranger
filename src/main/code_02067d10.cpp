@@ -14,9 +14,9 @@ void RemovePolygonEffect(Unk02068fa4 *effect) {
     if (effect->mKind != POLYGON_EFFECT_CURVE_BEAM) {
         if (effect->mKind == POLYGON_EFFECT_JAGGED_BEAM) {
             if (effect->mParams.mUseHitAreas != 0) {
-                if (gMapMgr->mUnk_6f2c != NULL) {
+                if (gMapMgr->mCurrentMap != NULL) {
                     for (i = 0; i < POLYGON_EFFECT_HIT_AREA_COUNT; i++) {
-                        RequestHitAreaRemovalBySerial(&gMapMgr->mUnk_6f2c->mUnk_0798.mActiveList,
+                        RequestHitAreaRemovalBySerial(&gMapMgr->mCurrentMap->mHitAreas.mActiveList,
                                                       effect->mParams.mHitAreaIds[i]);
                     }
                 }
@@ -24,10 +24,10 @@ void RemovePolygonEffect(Unk02068fa4 *effect) {
         }
     } else {
         if (effect->mUseHitAreas != 0) {
-            if (gMapMgr->mUnk_6f2c != NULL) {
+            if (gMapMgr->mCurrentMap != NULL) {
                 for (i = 0; i < POLYGON_EFFECT_HIT_AREA_COUNT; i++) {
                     if (effect->mHitAreaIds[i] != 0) {
-                        RequestHitAreaRemovalBySerial(&gMapMgr->mUnk_6f2c->mUnk_0798.mActiveList,
+                        RequestHitAreaRemovalBySerial(&gMapMgr->mCurrentMap->mHitAreas.mActiveList,
                                                       effect->mHitAreaIds[i]);
                     }
                 }

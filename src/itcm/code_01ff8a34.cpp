@@ -111,7 +111,7 @@ Vec3 ComputeCharacterNextPos(Unk02003260A *character) {
         ResizeVec(&velocity, speed);
     }
     if (character->mRideKind == 4) {
-        mapParam = (character->mMap)->mUnk_1a68;
+        mapParam = (character->mMap)->mParams;
         mapParamFlag = mapParam != NULL ? mapParam->mUnk_16 != 0 : FALSE;
         if (mapParamFlag != 0) {
             camera = gModeMgr->vfunc_94(character->mPartyIndex);

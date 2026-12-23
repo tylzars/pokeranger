@@ -10,9 +10,9 @@ static inline Vec3 GetMapPosAtScreen(Map *field, s32 *screenPos) {
     Vec3 zero;
     Vec3 mapPos;
     if (field != NULL) {
-        mapPos.x = field->mUnk_19ec.x + (field->mUnk_1a10.x + ((screenPos[0] - 128) << 9));
+        mapPos.x = field->mOrigin.x + (field->mLookAtInMap.x + ((screenPos[0] - 128) << 9));
         mapPos.y = 0;
-        mapPos.z = field->mUnk_19ec.y + (field->mUnk_1a10.z + ((screenPos[1] - 96) << 9));
+        mapPos.z = field->mOrigin.y + (field->mLookAtInMap.z + ((screenPos[1] - 96) << 9));
         return mapPos;
     }
     zero.z = 0;
@@ -23,11 +23,11 @@ static inline Vec3 GetMapPosAtScreen(Map *field, s32 *screenPos) {
 
 BOOL GetLineHeadMapPos(Vec3 *outPos) {
     MapMgr *map = gMapMgr;
-    Map *field = map->mUnk_6f2c;
+    Map *field = map->mCurrentMap;
     s32 screenPos[2];
     Vec3 mapPos;
-    if (field != NULL && field->mUnk_19e8 != NULL && GetLineHeadScreenPos(field->mUnk_19e8, screenPos) != 0) {
-        mapPos = GetMapPosAtScreen(map->mUnk_6f2c, screenPos);
+    if (field != NULL && field->mCaptureLine != NULL && GetLineHeadScreenPos(field->mCaptureLine, screenPos) != 0) {
+        mapPos = GetMapPosAtScreen(map->mCurrentMap, screenPos);
         outPos->x = mapPos.x;
         outPos->y = mapPos.y;
         outPos->z = mapPos.z;
@@ -38,11 +38,11 @@ BOOL GetLineHeadMapPos(Vec3 *outPos) {
 
 BOOL GetLineTailMapPos(Vec3 *outPos) {
     MapMgr *map = gMapMgr;
-    Map *field = map->mUnk_6f2c;
+    Map *field = map->mCurrentMap;
     s32 screenPos[2];
     Vec3 mapPos;
-    if (field != NULL && field->mUnk_19e8 != NULL && GetLineTailScreenPos(field->mUnk_19e8, screenPos) != 0) {
-        mapPos = GetMapPosAtScreen(map->mUnk_6f2c, screenPos);
+    if (field != NULL && field->mCaptureLine != NULL && GetLineTailScreenPos(field->mCaptureLine, screenPos) != 0) {
+        mapPos = GetMapPosAtScreen(map->mCurrentMap, screenPos);
         outPos->x = mapPos.x;
         outPos->y = mapPos.y;
         outPos->z = mapPos.z;

@@ -118,7 +118,7 @@ s32 Yakumono::func_0200231c() {
 s32 Yakumono::GetReactionValue(s32 listId) {
     YakumonoReaction *reaction;
     if (MapAccess::mUnk_00 != NULL) {
-        switch (func_020589d4(MapAccess::mUnk_00->mUnk_19e4, mSpawnId)) {
+        switch (func_020589d4(MapAccess::mUnk_00->mSpawnMgr, mSpawnId)) {
             case 0:
                 return 4;
             case 1:
@@ -461,9 +461,9 @@ BOOL OverrideYakumonoCells(Yakumono *yakumono) {
             Vec3 *position = yakumono->vfunc_08();
             s32 i;
             for (i = 0; i < 4; i++) {
-                if (mapMgr->mUnk_6f1c[i] != NULL) {
-                    if (mapMgr->mUnk_6f1c[i]->vfunc_13(position) != 0) {
-                        map = mapMgr->mUnk_6f1c[i];
+                if (mapMgr->mMaps[i] != NULL) {
+                    if (mapMgr->mMaps[i]->ContainsPoint(position) != 0) {
+                        map = mapMgr->mMaps[i];
                         goto found;
                     }
                 }
@@ -486,8 +486,8 @@ BOOL OverrideYakumonoCells(Yakumono *yakumono) {
             maxCellX = (center.x + (yakumono->mListEntry->mCellRectMaxX << 9)) / 0x1000;
             minCellZ = (center.z - (yakumono->mListEntry->mCellRectMinZ << 9)) / 0x1000;
             maxCellZ = (center.z - (yakumono->mListEntry->mCellRectMaxZ << 9)) / 0x1000;
-            yakumono->mCellOverrides =
-                func_0204fc00(yakumono->MapAccess::mUnk_00, (maxCellZ - minCellZ + 1) * (maxCellX - minCellX + 1));
+            yakumono->mCellOverrides = AllocMapCellOverrides(yakumono->MapAccess::mUnk_00,
+                                                             (maxCellZ - minCellZ + 1) * (maxCellX - minCellX + 1));
             cellOverride = yakumono->mCellOverrides;
             for (cellZ = minCellZ; cellZ <= maxCellZ; cellZ++) {
                 for (cellX = minCellX; cellX <= maxCellX; cellX++) {

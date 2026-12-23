@@ -100,7 +100,7 @@ static const ShakeStep *gShakePatternTable[10] = {
     0, gShakePattern1Steps, gShakePattern2Steps, gShakePattern3Steps, gShakePattern4Steps,
 };
 
-Unk020519ccE::Unk020519ccE() {
+MapScreenShake::MapScreenShake() {
     mUnk_0034.z = 0;
     mUnk_0034.y = mUnk_0034.z;
     mUnk_0034.x = mUnk_0034.y;
@@ -110,7 +110,7 @@ Unk020519ccE::Unk020519ccE() {
     ResetScreenShake(this);
 }
 
-void ResetScreenShake(Unk020519ccE *shake) {
+void ResetScreenShake(MapScreenShake *shake) {
     shake->mRandomShakeEnabled = 0;
     shake->mRandomShakeTimer = 0;
     shake->mRandomExtent = 0;
@@ -136,7 +136,7 @@ void ResetScreenShake(Unk020519ccE *shake) {
     shake->mUnk_0054 = 0;
 }
 
-void UpdateScreenShake(Unk020519ccE *shake) {
+void UpdateScreenShake(MapScreenShake *shake) {
     Vec3 patternOffset;
     Vec3 noPatternOffset;
     Vec3 pull;
@@ -155,23 +155,23 @@ void UpdateScreenShake(Unk020519ccE *shake) {
             s32 jitter;
             if (shake->mRandomOffset.x > 0) {
                 s32 halfExtent = shake->mRandomExtent / 2;
-                s32 roll = RandomBelow(&gMapMgr->mUnk_04, 0x1000);
+                s32 roll = RandomBelow(&gMapMgr->mRandom, 0x1000);
                 jitter = MUL_FIXED12_ROUNDED(-roll, halfExtent);
             } else {
                 s32 halfExtent = shake->mRandomExtent / 2;
-                s32 roll = RandomBelow(&gMapMgr->mUnk_04, 0x1000);
+                s32 roll = RandomBelow(&gMapMgr->mRandom, 0x1000);
                 jitter = MUL_FIXED12_ROUNDED(roll, halfExtent);
             }
             shake->mRandomOffset.x = jitter;
         }
         {
             s32 extent = shake->mRandomExtent;
-            s32 roll = RandomBelow(&gMapMgr->mUnk_04, 0x1000);
+            s32 roll = RandomBelow(&gMapMgr->mRandom, 0x1000);
             shake->mRandomOffset.y = MUL_FIXED12_ROUNDED(roll, extent) - shake->mRandomExtent / 2;
         }
         {
             s32 extent = shake->mRandomExtent;
-            s32 roll = RandomBelow(&gMapMgr->mUnk_04, 0x1000);
+            s32 roll = RandomBelow(&gMapMgr->mRandom, 0x1000);
             shake->mRandomOffset.z = MUL_FIXED12_ROUNDED(roll, extent) - shake->mRandomExtent / 2;
         }
         shake->mRandomExtent = shake->mRandomExtent + shake->mExtentPerFrame;
@@ -185,7 +185,7 @@ void UpdateScreenShake(Unk020519ccE *shake) {
         shake->mRandomExtent = 0;
     }
     Vec3 *offset = &shake->mRandomOffset;
-    view = gMapMgr->mUnk_6f18;
+    view = gMapMgr->mMainCamera;
     if (view != 0) {
         view->mOffsetX.x = offset->x;
         view->mOffsetX.y = offset->y;
@@ -214,7 +214,7 @@ void UpdateScreenShake(Unk020519ccE *shake) {
         }
         SetVec(&patternOffset, shake->mPatternOffsetX << 9, 0, shake->mPatternOffsetZ << 9);
         AddToVec(&patternOffset, &shake->mUnk_0034);
-        view = gMapMgr->mUnk_6f18;
+        view = gMapMgr->mMainCamera;
         if (view != 0) {
             view->mOffsetX.x = patternOffset.x;
             view->mOffsetX.y = patternOffset.y;
@@ -226,7 +226,7 @@ void UpdateScreenShake(Unk020519ccE *shake) {
     } else {
         SetVec(&noPatternOffset, 0, 0, 0);
         AddToVec(&noPatternOffset, &shake->mUnk_0034);
-        view = gMapMgr->mUnk_6f18;
+        view = gMapMgr->mMainCamera;
         if (view != 0) {
             view->mOffsetX.x = noPatternOffset.x;
             view->mOffsetX.y = noPatternOffset.y;

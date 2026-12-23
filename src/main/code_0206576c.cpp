@@ -6,6 +6,6 @@ void StartShakePattern2(ScreenShake *shake) {
     StartShakePattern(shake, 2);
 }
 
-void StartShakePattern3(Unk020519ccE *shake) {
+void StartShakePattern3(MapScreenShake *shake) {
     StartShakePattern(shake, 3);
 }

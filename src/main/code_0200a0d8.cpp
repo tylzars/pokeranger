@@ -97,7 +97,7 @@ static inline Vec3 *ScalePlayerVecValue(const PlayerVec3 &vector, s32 scale) {
 }
 
 static inline Vec3 GetTidePointOrSame(Map *map, const Vec3 &position) {
-    MapSpecial *special = map->mUnk_1ae0;
+    MapSpecial *special = map->mSpecial;
     return special == NULL ? position : special->GetTidePoint((Vec3 *) &position);
 }
 
@@ -596,12 +596,12 @@ void UnkStruct_02007bc4::UpdateCurrentState() {
             if (mRideKind == 4) {
                 if (IsAtScreenEdgeOrHit() != 0) {
                     EnterState28();
-                    MapSpecial *special = mMap->mUnk_1ae0;
+                    MapSpecial *special = mMap->mSpecial;
                     if (special != NULL) {
                         special->SlowDownScroll(1);
                     }
                 } else {
-                    Unk02003260P *link = mMap->mUnk_1a68;
+                    Unk02003260P *link = mMap->mParams;
                     BOOL linkActive;
                     if (link != NULL) {
                         linkActive = link->mUnk_16 != 0 ? TRUE : FALSE;
@@ -649,7 +649,7 @@ void UnkStruct_02007bc4::UpdateCurrentState() {
                 if (IsAtScreenEdgeOrHit() != 0) {
                     EnterState28();
                 } else {
-                    Unk02003260P *link = mMap->mUnk_1a68;
+                    Unk02003260P *link = mMap->mParams;
                     BOOL linkActive;
                     if (link != NULL) {
                         linkActive = link->mUnk_16 != 0 ? TRUE : FALSE;

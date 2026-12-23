@@ -26,7 +26,7 @@ void UnkStruct_02007bc4::CollideWithHitAreas() {
     if (mNoHitTimer != 0) {
         return;
     }
-    HitAreaList *hitAreas = &gMapMgr->mUnk_6f2c->mUnk_0798.mActiveList;
+    HitAreaList *hitAreas = &gMapMgr->mCurrentMap->mHitAreas.mActiveList;
     if (hitAreas == NULL) {
         return;
     }
@@ -98,7 +98,7 @@ s32 UnkStruct_02007bc4::RequestSpawnMapChange(s32 spawnId) {
     Map *map = mMap;
     s32 requested = 0;
     if (spawnId != -1) {
-        MapChangeSpawnView *spawn = (MapChangeSpawnView *) GetObjectSpawn(map->mUnk_19e4, spawnId);
+        MapChangeSpawnView *spawn = (MapChangeSpawnView *) GetObjectSpawn(map->mSpawnMgr, spawnId);
         if (spawn != NULL) {
             MapChangeOption *option = spawn->mOption;
             if (option != NULL && option->mMapId != 0 && option->mRecordName != 0) {
@@ -107,7 +107,7 @@ s32 UnkStruct_02007bc4::RequestSpawnMapChange(s32 spawnId) {
         }
     }
     if (requested == 0) {
-        requested = gModeMgr->vfunc_16(mPartyIndex, map->mUnk_04, 1, 0);
+        requested = gModeMgr->vfunc_16(mPartyIndex, map->mMapId, 1, 0);
     }
     if (requested != 0) {
         StartMainFadeToBlack(gModeMgr, 10);

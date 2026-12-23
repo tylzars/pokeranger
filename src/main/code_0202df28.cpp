@@ -101,8 +101,8 @@ s32 CollidePokemonWithHitAreas(Pokemon *pokemon) {
     count = 0;
     noOwner = NULL;
     notOwner = 0;
-    if (&gMapMgr->mUnk_6f2c->mUnk_0798.mActiveList != NULL) {
-        for (area = gMapMgr->mUnk_6f2c->mUnk_0798.mActiveList.mHead; area != NULL; area = GetNextHitArea(area)) {
+    if (&gMapMgr->mCurrentMap->mHitAreas.mActiveList != NULL) {
+        for (area = gMapMgr->mCurrentMap->mHitAreas.mActiveList.mHead; area != NULL; area = GetNextHitArea(area)) {
             if ((area->mFlags & 1) != 0) {
                 isOwner = (((IsCharacterHandleValid(&area->mOwner) != 0) ? ((Pokemon *) area->mOwner.mCharacter)
                                                                          : (noOwner)) == pokemon)

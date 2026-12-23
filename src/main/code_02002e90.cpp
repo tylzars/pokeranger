@@ -75,9 +75,9 @@ static inline Map *FindPokemonSpawnMap(Vec3 *point) {
 
     mapMgr = gMapMgr;
     for (i = 0; i < 4; i++) {
-        if (mapMgr->mUnk_6f1c[i] != NULL) {
-            if (mapMgr->mUnk_6f1c[i]->vfunc_13(point) != 0) {
-                return mapMgr->mUnk_6f1c[i];
+        if (mapMgr->mMaps[i] != NULL) {
+            if (mapMgr->mMaps[i]->ContainsPoint(point) != 0) {
+                return mapMgr->mMaps[i];
             }
         }
     }
@@ -95,7 +95,7 @@ s32 SpawnPokemonAtPoint(CharacterMgr *mgr, u32 characterId, Vec3 *point) {
         tag = 0;
         if (characterId >= 0x4000) {
             tag = (u16) characterId;
-            characterId = func_0204ff5c(map, characterId);
+            characterId = FindMapSpawnTypeId(map, characterId);
         }
         if (characterId != 0) {
             init.mUnk_00 = characterId;
@@ -126,9 +126,9 @@ static inline Map *FindYakumonoSpawnMap(Vec3 *point) {
 
     mapMgr = gMapMgr;
     for (i = 0; i < 4; i++) {
-        if (mapMgr->mUnk_6f1c[i] != NULL) {
-            if (mapMgr->mUnk_6f1c[i]->vfunc_13(point) != 0) {
-                return mapMgr->mUnk_6f1c[i];
+        if (mapMgr->mMaps[i] != NULL) {
+            if (mapMgr->mMaps[i]->ContainsPoint(point) != 0) {
+                return mapMgr->mMaps[i];
             }
         }
     }
@@ -147,7 +147,7 @@ s32 SpawnYakumonoAtPoint(CharacterMgr *mgr, u32 characterId, Vec3 *point) {
         tag = 0;
         if (characterId >= 0x4000) {
             tag = (u16) characterId;
-            characterId = func_0204ff5c(map, characterId);
+            characterId = FindMapSpawnTypeId(map, characterId);
         }
         if (characterId != 0) {
             init.mUnk_00 = characterId;
@@ -166,11 +166,11 @@ s32 SpawnYakumonoAtPoint(CharacterMgr *mgr, u32 characterId, Vec3 *point) {
     return -1;
 }
 
-s32 Map::vfunc_13(const Vec3 *a) {
+s32 Map::ContainsPoint(const Vec3 *a) {
     Vec3 v = *a;
-    v.x -= mUnk_19ec.x;
-    v.z -= mUnk_19ec.z;
-    if (v.x >= 0 && v.x <= mUnk_19f8.x && v.z >= 0 && v.z <= mUnk_19f8.z) {
+    v.x -= mOrigin.x;
+    v.z -= mOrigin.z;
+    if (v.x >= 0 && v.x <= mSize.x && v.z >= 0 && v.z <= mSize.z) {
         return TRUE;
     }
     return FALSE;
@@ -182,9 +182,9 @@ static inline Map *FindItemSpawnMap(Vec3 *point) {
 
     mapMgr = gMapMgr;
     for (i = 0; i < 4; i++) {
-        if (mapMgr->mUnk_6f1c[i] != NULL) {
-            if (mapMgr->mUnk_6f1c[i]->vfunc_13(point) != 0) {
-                return mapMgr->mUnk_6f1c[i];
+        if (mapMgr->mMaps[i] != NULL) {
+            if (mapMgr->mMaps[i]->ContainsPoint(point) != 0) {
+                return mapMgr->mMaps[i];
             }
         }
     }
@@ -202,7 +202,7 @@ s32 SpawnItemAtPoint(CharacterMgr *mgr, u32 characterId, Vec3 *point) {
         tag = 0;
         if (characterId >= 0x4000) {
             tag = (u16) characterId;
-            characterId = func_0204ff5c(map, characterId);
+            characterId = FindMapSpawnTypeId(map, characterId);
         }
         if (characterId != 0) {
             init.mUnk_00 = characterId;

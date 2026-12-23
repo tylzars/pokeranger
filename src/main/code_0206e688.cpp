@@ -8,5 +8,5 @@ int IsPointInCurrentView(Vec3 *point) {
     if (gMapMgr == NULL) {
         return TRUE;
     }
-    return IsPointInMapView(gMapMgr->mUnk_6f2c, point);
+    return IsPointInMapView(gMapMgr->mCurrentMap, point);
 }

@@ -253,13 +253,13 @@ void ScriptControlRandomDir::func_v2(Unk02003260A *ownerAddress) {
             mTargetHeading = heading;
             mFirstPick = FALSE;
         } else {
-            s32 randomHeading = RandomSigned(&gMapMgr->mUnk_04, 4) * 0xc91;
+            s32 randomHeading = RandomSigned(&gMapMgr->mRandom, 4) * 0xc91;
             mStartPending = 1;
             mDone = 0;
             mAtTargetFrames = 0;
             mTargetHeading = randomHeading;
         }
-        mPickTimer = RandomBelow(&gMapMgr->mUnk_04, 0x4b0) + 0x258;
+        mPickTimer = RandomBelow(&gMapMgr->mRandom, 0x4b0) + 0x258;
     }
     if (mDone == 0) {
         ControlTurn::func_v2(ownerAddress);
@@ -298,7 +298,7 @@ void ScriptControlRandomWalk::func_v2(Unk02003260A *ownerAddress) {
         mHomeX = position->x;
         mHomeY = position->y;
         mHomeZ = position->z;
-        mPickTimer = RandomBelow(&gMapMgr->mUnk_04, 0x12c) + 0x12c;
+        mPickTimer = RandomBelow(&gMapMgr->mRandom, 0x12c) + 0x12c;
         mTargetPosition.x = mHomeX;
         mTargetPosition.y = mHomeY;
         mTargetPosition.z = mHomeZ;
@@ -310,7 +310,7 @@ void ScriptControlRandomWalk::func_v2(Unk02003260A *ownerAddress) {
     } else {
         s32 range;
         u32 span;
-        mPickTimer = RandomBelow(&gMapMgr->mUnk_04, 0x12c) + 0x12c;
+        mPickTimer = RandomBelow(&gMapMgr->mRandom, 0x12c) + 0x12c;
         range = 0x4000;
         if (character->GetCharacterKind() == 2) {
             s32 i = character->GetCharacterId();
@@ -327,8 +327,8 @@ void ScriptControlRandomWalk::func_v2(Unk02003260A *ownerAddress) {
         mTargetPosition.y = mHomeY;
         mTargetPosition.z = mHomeZ;
         span = range * 2 - 1;
-        mTargetPosition.x += func_020a56b8_inline(&gMapMgr->mUnk_04, span) - (range = range - 1u);
-        mTargetPosition.z += func_020a56b8_inline(&gMapMgr->mUnk_04, span) - range;
+        mTargetPosition.x += func_020a56b8_inline(&gMapMgr->mRandom, span) - (range = range - 1u);
+        mTargetPosition.z += func_020a56b8_inline(&gMapMgr->mRandom, span) - range;
         mDone = 0;
     }
     ControlWalk::func_v2(ownerAddress);

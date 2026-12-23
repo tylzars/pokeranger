@@ -111,7 +111,7 @@ void Pokemon::SpawnRecordEffect(Unk0206a318C *handle, int value, Vec3 *offset, V
     switch (mState) {
         case 12:
         case 13: {
-            MapWeatherSet *receiver = &mUnk_00->mUnk_0374;
+            MapWeatherSet *receiver = &mUnk_00->mWeather;
             if (receiver != NULL) {
                 switch (value) {
                     case 51:

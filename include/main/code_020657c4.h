@@ -10,5 +10,5 @@ struct ShakeStep {
     /* 02 */ s16 mZ;
 };
 
-void UpdateScreenShake(Unk020519ccE *shake);
-void ResetScreenShake(Unk020519ccE *shake);
+void UpdateScreenShake(MapScreenShake *shake);
+void ResetScreenShake(MapScreenShake *shake);

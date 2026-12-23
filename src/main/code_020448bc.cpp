@@ -14,7 +14,7 @@ s32 GetFirstPartyStillFrames() {
 }
 
 void StartMapShake(s32 pattern) {
-    StartShakePattern(&gMapMgr->mUnk_6f2c->mUnk_1948, pattern);
+    StartShakePattern(&gMapMgr->mCurrentMap->mScreenShake, pattern);
 }
 
 void RemovePartyCharacter(s32 party, Pokemon *character) {

@@ -26,11 +26,11 @@ void UpdateSegmentHitAreas(SegmentChain *chain) {
         HitArea *area;
         distance += areaDef->mSpacing;
         SegmentChain *indexedChain = (SegmentChain *) ((u8 *) chain + i * 4);
-        area = FindHitArea(&gMapMgr->mUnk_6f2c->mUnk_0798.mActiveList, indexedChain->mHitAreaIds[0]);
+        area = FindHitArea(&gMapMgr->mCurrentMap->mHitAreas.mActiveList, indexedChain->mHitAreaIds[0]);
         if (area == 0) {
-            indexedChain->mHitAreaIds[0] = AddHitArea(&gMapMgr->mUnk_6f2c->mUnk_0798.mActiveList, chain->mOwner, 0, 0,
+            indexedChain->mHitAreaIds[0] = AddHitArea(&gMapMgr->mCurrentMap->mHitAreas.mActiveList, chain->mOwner, 0, 0,
                                                       areaDef->mExtent, 0x1000, strength);
-            area = FindHitArea(&gMapMgr->mUnk_6f2c->mUnk_0798.mActiveList, indexedChain->mHitAreaIds[0]);
+            area = FindHitArea(&gMapMgr->mCurrentMap->mHitAreas.mActiveList, indexedChain->mHitAreaIds[0]);
         }
         if (area != 0) {
             if ((chain->mFlags & 0x10) != 0 && capturable != 0) {

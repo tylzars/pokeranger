@@ -37,7 +37,7 @@ void DecrementActionEffectTimer(Pokemon *object) {
 
 void StopActionEffect(Pokemon *object) {
     if (object->GetIdleAction() == 9) {
-        StopEffectByIdOwner(&object->mUnk_00->mUnk_19b0, object->GetIdleActionValue(), (s32) object);
+        StopEffectByIdOwner(&object->mUnk_00->mEffectMgr, object->GetIdleActionValue(), (s32) object);
     }
     object->mUnk_680 = 0;
 }
@@ -134,7 +134,7 @@ int UpdateTimersAndFollow(Pokemon *object) {
         object->mUnk_6f5 = 1;
     }
     if (object->mKind == 2) {
-        if (object->mUnk_00->vfunc_42() != 0) {
+        if (object->mUnk_00->IsCaptureActive() != 0) {
             if (object->mTimeLimitTimer != 0) {
                 object->mTimeLimitTimer--;
             }
@@ -205,7 +205,7 @@ void UpdateFollowPoint(Pokemon *object) {
     s32 angle;
     s32 sine;
     if (count < 3 || GetFirstPartyStillFrames() < 45 ||
-        ((object->mUnk_00->mUnk_1a68 != NULL) ? ((object->mUnk_00->mUnk_1a68->mUnk_15 != 0) ? (1) : (0)) : (0)) != 0) {
+        ((object->mUnk_00->mParams != NULL) ? ((object->mUnk_00->mParams->mUnk_15 != 0) ? (1) : (0)) : (0)) != 0) {
         object->mUnk_662 = 1;
         object->mFollowPointPicked = 0;
         object->mUnk_664 = 0;

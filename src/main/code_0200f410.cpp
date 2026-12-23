@@ -203,7 +203,7 @@ s32 func_02014038(UnkStruct_02007bc4 *a) {
     Unk02003260P *record;
     s32 isBlocked;
     if (a->mMap != NULL) {
-        record = a->mMap->mUnk_1a68;
+        record = a->mMap->mParams;
         if (record != NULL) {
             isBlocked = record->mUnk_10 != 0;
         } else {
@@ -222,7 +222,7 @@ s32 func_02013fdc(UnkStruct_02007bc4 *a) {
     Unk02003260P *record;
     s32 isBlocked;
     if (a->mMap != NULL) {
-        record = a->mMap->mUnk_1a68;
+        record = a->mMap->mParams;
         if (record != NULL) {
             isBlocked = record->mUnk_10 != 0;
         } else {
@@ -240,7 +240,7 @@ s32 func_02013fdc(UnkStruct_02007bc4 *a) {
 s32 func_02013f80(UnkStruct_02007bc4 *character) {
     Unk02003260P *record;
     if (character->mMap != NULL) {
-        record = character->mMap->mUnk_1a68;
+        record = character->mMap->mParams;
         if ((record != NULL ? record->mUnk_10 != 0 : 0) != 0) {
             return 0;
         }
@@ -410,7 +410,7 @@ Player::Player(Unk02003260D *spawn, Map *map)
     a->mUnk_7e8.mUnk_04 = 0;
     a->mCameraLookAtSet = 0;
     if (map != NULL) {
-        CharacterHandle *g = (CharacterHandle *) &map->mUnk_1920;
+        CharacterHandle *g = (CharacterHandle *) &map->mCharacterList;
         if (a->mUnk_480 != NULL) {
             if (a->mUnk_488 != NULL) {
                 a->mUnk_488->mNextCharacter = a->mNextCharacter;
@@ -454,7 +454,7 @@ Player::Player(Unk02003260D *spawn, Map *map)
             if (map == NULL) {
                 goto else_h;
             }
-            n = map->mUnk_1a68;
+            n = map->mParams;
             if (n != NULL && n->mUnk_16 != 0) {
                 h = 1;
             }
@@ -550,8 +550,8 @@ Player::Player(Unk02003260D *spawn, Map *map)
             a->mUnk_404 = 2;
         }
         const void *path = a->mUnk_550->mUnk_00;
-        if (map != NULL && map->mUnk_04 != 45 && map->mUnk_04 != 100 && map->mUnk_04 != 127 && map->mUnk_04 != 0x102 &&
-            map->mUnk_04 != 0x103 && map->mUnk_04 != 0x109 && map->mUnk_04 != 37 && map->mUnk_04 != 203) {
+        if (map != NULL && map->mMapId != 45 && map->mMapId != 100 && map->mMapId != 127 && map->mMapId != 0x102 &&
+            map->mMapId != 0x103 && map->mMapId != 0x109 && map->mMapId != 37 && map->mMapId != 203) {
             if (characterIndex == 0) {
                 path = "player/hero_noride";
             } else if (characterIndex == 2) {
@@ -859,7 +859,7 @@ void UnkStruct_02007bc4::ResetOccasionalMotionTimer(s32 motion) {
         mUnk_688 = 0;
     } else {
         mUnk_688 =
-            mPlayerParams->mUnk_c8 + RandomBelow(&gMapMgr->mUnk_04, mPlayerParams->mUnk_ca - mPlayerParams->mUnk_c8);
+            mPlayerParams->mUnk_c8 + RandomBelow(&gMapMgr->mRandom, mPlayerParams->mUnk_ca - mPlayerParams->mUnk_c8);
     }
     mUnk_684 = 0;
 }
@@ -1530,7 +1530,7 @@ BOOL UnkStruct_02007bc4::TryUseLadder() {
 }
 
 BOOL UnkStruct_02007bc4::TryEnterState63() {
-    if (mMap != NULL && mMap->mUnk_04 == 61 && mTerrainEnabled != 0 && (mState == 1 || ((u32) (mState - 3) <= 3)) &&
+    if (mMap != NULL && mMap->mMapId == 61 && mTerrainEnabled != 0 && (mState == 1 || ((u32) (mState - 3) <= 3)) &&
         func_020117bc() != 0) {
         EnterState63();
         return TRUE;
@@ -1578,7 +1578,7 @@ void UnkStruct_02007bc4::SetStatusValues(Unk02003260E status) {
 }
 
 void UnkStruct_02007bc4::func_02010ba4() {
-    u16 b = RandomBelow(&gMapMgr->mUnk_04, 360) + 600;
+    u16 b = RandomBelow(&gMapMgr->mRandom, 360) + 600;
     if (mCondition4Timer < b) {
         mCondition4Timer = b;
     }
@@ -1586,12 +1586,12 @@ void UnkStruct_02007bc4::func_02010ba4() {
 }
 
 void UnkStruct_02007bc4::func_02010b58() {
-    mInputRotationTimer = RandomBelow(&gMapMgr->mUnk_04, 360) + 120;
-    mUnk_6e6 = RandomBelow(&gMapMgr->mUnk_04, 3);
+    mInputRotationTimer = RandomBelow(&gMapMgr->mRandom, 360) + 120;
+    mUnk_6e6 = RandomBelow(&gMapMgr->mRandom, 3);
 }
 
 void UnkStruct_02007bc4::StartSlowTimer() {
-    u16 b = RandomBelow(&gMapMgr->mUnk_04, 1200) + 1200;
+    u16 b = RandomBelow(&gMapMgr->mRandom, 1200) + 1200;
     if (mSlowTimer < b) {
         mSlowTimer = b;
     }
@@ -1743,7 +1743,7 @@ s32 UnkStruct_02007bc4::func_020105f4(s32 b) {
     }
     if (mKind != 1 && mKind == 2) {
         if (mSpawnId != -1) {
-            d = mMap->mUnk_19e4;
+            d = mMap->mSpawnMgr;
             if (d != NULL) {
                 e = GetSpawnTalkScriptId(d, mSpawnId);
                 f = GetSpawnTalkMessageId(d, mSpawnId);

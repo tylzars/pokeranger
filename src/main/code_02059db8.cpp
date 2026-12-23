@@ -10,7 +10,7 @@
 
 static inline s32 IsCharacterPointNearScreen(Map *map, s32 offsetX, s32 offsetZ) {
     if (map != NULL) {
-        Vec3 point = map->mUnk_19ec;
+        Vec3 point = map->mOrigin;
         point.x += offsetX << 9;
         point.y = 0;
         point.z += offsetZ << 9;
@@ -20,7 +20,7 @@ static inline s32 IsCharacterPointNearScreen(Map *map, s32 offsetX, s32 offsetZ)
 }
 static inline s32 IsCharacterPointNearPlayer(Map *map, s32 offsetX, s32 offsetZ) {
     if (map != NULL) {
-        Vec3 point = map->mUnk_19ec;
+        Vec3 point = map->mOrigin;
         point.x += offsetX << 9;
         point.y = 0;
         point.z += offsetZ << 9;

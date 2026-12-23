@@ -4,5 +4,5 @@
 #pragma thumb on
 
 Vec3 GetMapSize(Map **map) {
-    return (*map)->mUnk_19f8;
+    return (*map)->mSize;
 }

@@ -347,7 +347,7 @@ Unk020519ccH::Unk020519ccH(s32 effectCount, s32 emitterCount, s32 fileCacheSize,
         ((Unk0206e77c *) ((u8 *) mEmitters + byteOffset))->mEffectId = 0;
     }
     if (gMapMgr != 0) {
-        mRandom = &gMapMgr->mUnk_04;
+        mRandom = &gMapMgr->mRandom;
     } else {
         mRandom = new Unk02048accH();
     }

@@ -207,7 +207,7 @@ int Pokemon::TryKind2Reaction(int turnToPlayer) {
     Vec3 targetPos;
     s32 angle;
     s32 distance;
-    if (mUnk_00->vfunc_42() == 0) {
+    if (mUnk_00->IsCaptureActive() == 0) {
         return FALSE;
     }
     if (IsFlyingOrGrounded(this) == 0) {

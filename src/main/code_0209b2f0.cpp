@@ -432,13 +432,13 @@ void StartPartyMapColorFade(s32 party, s32 color, s32 frames) {
     Unk02003260A *leader = GetMemberCharacter(&gGameData->mParties[party], 0);
     switch (color) {
         case 0:
-            func_0204fad4(leader->mMap, 0, frames, 0);
+            SetMapGrayTint(leader->mMap, 0, frames, 0);
             break;
         case 1:
-            func_0204fad4(leader->mMap, 0, frames, 0xffff);
+            SetMapGrayTint(leader->mMap, 0, frames, 0xffff);
             break;
         case 2:
-            func_0204fad4(leader->mMap, 1, frames, 0xffff);
+            SetMapGrayTint(leader->mMap, 1, frames, 0xffff);
             break;
     }
 }
@@ -1172,7 +1172,7 @@ s32 ScriptThread::ScriptWalkPoints(s32) {
             s32 i;
             for (i = first; last == 0; i++) {
                 Vec3 point;
-                point = func_02047acc(gMapMgr, i);
+                point = GetMapMgrPointPosition(gMapMgr, i);
                 if (point.x == 0 && point.z == 0) {
                     last = i - 1;
                 }
@@ -1194,7 +1194,7 @@ s32 ScriptThread::ScriptRunPoints(s32) {
             s32 i;
             for (i = first; last == 0; i++) {
                 Vec3 point;
-                point = func_02047acc(gMapMgr, i);
+                point = GetMapMgrPointPosition(gMapMgr, i);
                 if (point.x == 0 && point.z == 0) {
                     last = i - 1;
                 }
@@ -1402,9 +1402,9 @@ s32 ScriptThread::ScriptIsCharacterOnScreen(s32) {
     if (character != 0 && (character->mCharacterFlags & 0xe000) == 0) {
         Map *map = character->mMap;
         Vec3 *position = character->vfunc_130();
-        SetFlagIfOnScreen(MakeScreenPixel((Unk020a3c78B) (((position->z - map->mUnk_1a10.z - map->mUnk_19ec.z) >> 9) -
-                                                          ((position->y - map->mUnk_1a10.y - map->mUnk_19ec.y) >> 9)),
-                                          ((position->x - map->mUnk_1a10.x - map->mUnk_19ec.x) >> 9)),
+        SetFlagIfOnScreen(MakeScreenPixel((Unk020a3c78B) (((position->z - map->mLookAtInMap.z - map->mOrigin.z) >> 9) -
+                                                          ((position->y - map->mLookAtInMap.y - map->mOrigin.y) >> 9)),
+                                          ((position->x - map->mLookAtInMap.x - map->mOrigin.x) >> 9)),
                           isOnScreen);
     }
     mStack[++mStackTop] = isOnScreen;
@@ -1425,7 +1425,7 @@ s32 ScriptThread::ScriptSetCharacterEffect(s32) {
     if (character != NULL) {
         Map *map = character->mMap;
         if (map != NULL) {
-            Unk020519ccH *effects = &map->mUnk_19b0;
+            Unk020519ccH *effects = &map->mEffectMgr;
             if (effectNumber != 0) {
                 if (pointId != -1) {
                     Vec3 point = GetMapPointPosition(gScriptMgr, pointId);
@@ -1568,8 +1568,8 @@ s32 ScriptThread::ScriptPlaceCharacterAtRecord(s32) {
         Map *map = character->mMap;
         if (map != NULL) {
             MapRecord *record = map->GetMapRecord(recordIndex);
-            Vec3 position = func_02050244(map, record);
-            s32 heading = func_020501e4(map, record);
+            Vec3 position = GetMapRecordPosition(map, record);
+            s32 heading = GetMapRecordHeading(map, record);
             character->vfunc_128(&position);
             character->vfunc_134(heading);
         }
@@ -1968,7 +1968,7 @@ s32 ScriptThread::ScriptStartShakePattern(s32) {
     Unk02003260A *player = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
     Map *map = player->mMap;
     if (map != NULL) {
-        StartShakePattern(&map->mUnk_1948, patternId);
+        StartShakePattern(&map->mScreenShake, patternId);
     }
     return 3;
 }
@@ -1977,7 +1977,7 @@ s32 ScriptThread::ScriptStopShakePattern(s32) {
     Unk02003260A *player = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
     Map *map = player->mMap;
     if (map != NULL) {
-        StartShakePattern(&map->mUnk_1948, 0);
+        StartShakePattern(&map->mScreenShake, 0);
     }
     return 3;
 }
@@ -1987,7 +1987,7 @@ s32 ScriptThread::ScriptIsScreenShaking(s32) {
     Unk02003260A *player = GetMemberCharacter(&gGameData->mParties[mPartyIndex], shaking);
     Map *map = player->mMap;
     if (map != NULL) {
-        ScreenShake *shake = &map->mUnk_1948;
+        ScreenShake *shake = &map->mScreenShake;
         if (shake->mRandomShakeEnabled != 0 || shake->mPatternId != 0) {
             shaking = 1;
         }
@@ -1997,7 +1997,7 @@ s32 ScriptThread::ScriptIsScreenShaking(s32) {
 }
 
 s32 ScriptThread::ScriptForceCharacterSpawns(s32) {
-    func_02047960(gMapMgr);
+    ForceMapSpawns(gMapMgr);
     return 3;
 }
 
@@ -2404,7 +2404,7 @@ s32 ScriptThread::ScriptSetDirectionUnchecked(s32) {
 s32 ScriptThread::ScriptStartShakePattern2(s32) {
     Map *map = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mMap;
     if (map != NULL) {
-        StartShakePattern2(&map->mUnk_1948);
+        StartShakePattern2(&map->mScreenShake);
     }
     return 3;
 }
@@ -2412,7 +2412,7 @@ s32 ScriptThread::ScriptStartShakePattern2(s32) {
 s32 ScriptThread::ScriptWaitScreenShake(s32) {
     Map *map = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mMap;
     if (map != NULL) {
-        ScreenShake *shake = &map->mUnk_1948;
+        ScreenShake *shake = &map->mScreenShake;
         if (shake->mRandomShakeEnabled != 0 || shake->mPatternId != 0) {
             return 1;
         }
@@ -2625,7 +2625,7 @@ s32 ScriptThread::ScriptFindNearbyYakumono(s32) {
 
 s32 ScriptThread::ScriptGetPlayerMapId(s32) {
     Unk02003260A *player = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
-    s32 mapId = player->mMap->mUnk_04;
+    s32 mapId = player->mMap->mMapId;
     mStack[++mStackTop] = mapId;
     return 3;
 }
@@ -2633,14 +2633,14 @@ s32 ScriptThread::ScriptGetPlayerMapId(s32) {
 s32 ScriptThread::ScriptShowMapWeatherKiri3(s32) {
     s32 frames = mStack[mStackTop--];
     Unk02003260A *player = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
-    SetMapWeatherKiri3(&player->mMap->mUnk_0374, TRUE, frames);
+    SetMapWeatherKiri3(&player->mMap->mWeather, TRUE, frames);
     return 3;
 }
 
 s32 ScriptThread::ScriptHideMapWeatherKiri3(s32) {
     s32 frames = mStack[mStackTop--];
     Unk02003260A *player = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
-    SetMapWeatherKiri3(&player->mMap->mUnk_0374, FALSE, frames);
+    SetMapWeatherKiri3(&player->mMap->mWeather, FALSE, frames);
     return 3;
 }
 
@@ -2726,7 +2726,7 @@ s32 ScriptThread::ScriptSpawnEffect(s32) {
             Vec3 position = GetMapPointPosition(gScriptMgr, pointId);
             Unk0206a318C effect;
             SetEffectHandle(
-                &effect, SpawnEffect(&map->mUnk_19b0, effectId, NULL, &position, NULL, NULL, (u16) duration, 0, 0, 6));
+                &effect, SpawnEffect(&map->mEffectMgr, effectId, NULL, &position, NULL, NULL, (u16) duration, 0, 0, 6));
         }
     }
     return 3;
@@ -2742,8 +2742,8 @@ s32 ScriptThread::ScriptSpawnAnimLoopEffect(s32) {
         if (map != NULL) {
             Vec3 position = GetMapPointPosition(gScriptMgr, pointId);
             Unk0206a318C effect;
-            SetEffectHandle(&effect, SpawnEffect(&map->mUnk_19b0, effectId, NULL, &position, NULL, NULL, (u16) loops, 0,
-                                                 0, EFFECT_END_ANIM_LOOPS));
+            SetEffectHandle(&effect, SpawnEffect(&map->mEffectMgr, effectId, NULL, &position, NULL, NULL, (u16) loops,
+                                                 0, 0, EFFECT_END_ANIM_LOOPS));
         }
     }
     return 3;
@@ -2866,7 +2866,7 @@ s32 ScriptThread::ScriptPushMapPoint(s32) {
     s32 cellY = mStack[mStackTop--];
     s32 cellX = mStack[mStackTop--];
     mStack[++mStackTop] = PushMapPoint(
-        gScriptMgr, cellX, cellY, GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mMap->mUnk_04, mStack[74]);
+        gScriptMgr, cellX, cellY, GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mMap->mMapId, mStack[74]);
     return 3;
 }
 
@@ -2876,7 +2876,7 @@ s32 ScriptThread::ScriptPushOffsetMapPoint(s32) {
     Vec3 base = GetMapPointPosition(gScriptMgr, mStack[mStackTop--]);
     mStack[++mStackTop] =
         PushMapPointAtPosition(gScriptMgr, base, offsetX, offsetY,
-                               GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mMap->mUnk_04, mStack[74]);
+                               GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mMap->mMapId, mStack[74]);
     return 3;
 }
 
@@ -2888,7 +2888,7 @@ s32 ScriptThread::ScriptPushCharacterOffsetPoint(s32) {
         Vec3 position = *character->vfunc_130();
         if (character->mMap != NULL) {
             mStack[++mStackTop] =
-                PushMapPointAtPosition(gScriptMgr, position, offsetX, offsetY, character->mMap->mUnk_04, mStack[74]);
+                PushMapPointAtPosition(gScriptMgr, position, offsetX, offsetY, character->mMap->mMapId, mStack[74]);
         } else {
             mStack[++mStackTop] = 0;
         }
@@ -2900,14 +2900,14 @@ s32 ScriptThread::ScriptPushCharacterOffsetPoint(s32) {
 
 s32 ScriptThread::ScriptGetMapPointX(s32) {
     Vec3 point = GetMapPointPosition(gScriptMgr, mStack[mStackTop--]);
-    Vec3 origin = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mMap->mUnk_19ec;
+    Vec3 origin = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mMap->mOrigin;
     mStack[++mStackTop] = (point.x - origin.x) >> 9;
     return 3;
 }
 
 s32 ScriptThread::ScriptGetMapPointY(s32) {
     Vec3 point = GetMapPointPosition(gScriptMgr, mStack[mStackTop--]);
-    Vec3 origin = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mMap->mUnk_19ec;
+    Vec3 origin = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mMap->mOrigin;
     mStack[++mStackTop] = (point.y - origin.y) >> 9;
     return 3;
 }
@@ -3016,7 +3016,7 @@ s32 ScriptThread::ScriptSetCharacterId(s32) {
 
 s32 ScriptThread::ScriptRandomBelow(s32) {
     s32 limit = mStack[mStackTop--];
-    mStack[++mStackTop] = RandomBelow(&gMapMgr->mUnk_04, limit);
+    mStack[++mStackTop] = RandomBelow(&gMapMgr->mRandom, limit);
     return 3;
 }
 
@@ -3722,7 +3722,7 @@ s32 ScriptThread::func_0209e674(s32 isResumed) {
             break;
         case 12:
             if (gScriptMgr->mUnk_2c == 0) {
-                gScriptMgr->mUnk_2c = RandomBelow(&gMapMgr->mUnk_04, 0x00010000);
+                gScriptMgr->mUnk_2c = RandomBelow(&gMapMgr->mRandom, 0x00010000);
             }
             {
                 s32 v = gScriptMgr->mUnk_2c;
@@ -4130,54 +4130,54 @@ s32 ScriptThread::ScriptExecMap(s32) {
     Map *map = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mMap;
     switch (command) {
         case 0:
-            func_0204f90c(map, mStack[mStackTop--]);
+            StartMapAnimByIndex(map, mStack[mStackTop--]);
             mStack[++mStackTop] = 0;
             break;
         case 1:
-            func_0204f8cc(map, mStack[mStackTop--]);
+            StopMapAnimByIndex(map, mStack[mStackTop--]);
             mStack[++mStackTop] = 0;
             break;
         case 2: {
             s32 x = mStack[mStackTop--];
-            if (map->mUnk_1ae0 != NULL) {
-                map->mUnk_1ae0->ResetFlowKindSpeed(x);
+            if (map->mSpecial != NULL) {
+                map->mSpecial->ResetFlowKindSpeed(x);
             }
             mStack[++mStackTop] = 0;
             break;
         }
         case 3: {
             s32 x = mStack[mStackTop--];
-            s32 y = map->mUnk_1ae0 != NULL ? map->mUnk_1ae0->GetFlowKindSpeed(x) : 0;
+            s32 y = map->mSpecial != NULL ? map->mSpecial->GetFlowKindSpeed(x) : 0;
             if (y < 0) {
                 y = -y;
             }
-            if (map->mUnk_1ae0 != NULL) {
-                map->mUnk_1ae0->ResetFlowKindSpeed(y);
+            if (map->mSpecial != NULL) {
+                map->mSpecial->ResetFlowKindSpeed(y);
             }
             mStack[++mStackTop] = 0;
             break;
         }
         case 4: {
             s32 x = mStack[mStackTop--];
-            s32 y = map->mUnk_1ae0 != NULL ? map->mUnk_1ae0->GetFlowKindSpeed(x) : 0;
+            s32 y = map->mSpecial != NULL ? map->mSpecial->GetFlowKindSpeed(x) : 0;
             if (y < 0) {
                 y = -y;
             }
-            if (map->mUnk_1ae0 != NULL) {
-                map->mUnk_1ae0->ResetFlowKindSpeed(y);
+            if (map->mSpecial != NULL) {
+                map->mSpecial->ResetFlowKindSpeed(y);
             }
-            s32 z = -(map->mUnk_1ae0 != NULL ? map->mUnk_1ae0->GetFlowKindSpeed(x) : 0);
-            if (map->mUnk_1ae0 != NULL) {
-                map->mUnk_1ae0->SetFlowKindSpeed(x, z);
+            s32 z = -(map->mSpecial != NULL ? map->mSpecial->GetFlowKindSpeed(x) : 0);
+            if (map->mSpecial != NULL) {
+                map->mSpecial->SetFlowKindSpeed(x, z);
             }
             mStack[++mStackTop] = 0;
             break;
         }
         case 5: {
             s32 x = mStack[mStackTop--];
-            s32 z = -(map->mUnk_1ae0 != NULL ? map->mUnk_1ae0->GetFlowKindSpeed(x) : 0);
-            if (map->mUnk_1ae0 != NULL) {
-                map->mUnk_1ae0->SetFlowKindSpeed(x, z);
+            s32 z = -(map->mSpecial != NULL ? map->mSpecial->GetFlowKindSpeed(x) : 0);
+            if (map->mSpecial != NULL) {
+                map->mSpecial->SetFlowKindSpeed(x, z);
             }
             mStack[++mStackTop] = 0;
             break;
@@ -4185,38 +4185,38 @@ s32 ScriptThread::ScriptExecMap(s32) {
         case 24: {
             s32 x = mStack[mStackTop--];
             s32 y = mStack[mStackTop--];
-            if (map->mUnk_1ae0 != NULL) {
-                map->mUnk_1ae0->SetFlowKindSpeed(y, (x << 9) / 60);
+            if (map->mSpecial != NULL) {
+                map->mSpecial->SetFlowKindSpeed(y, (x << 9) / 60);
             }
             break;
         }
         case 6: {
             s32 x = mStack[mStackTop--];
-            map->mUnk_1a1c = 2;
-            map->mUnk_1a20 = x;
+            map->mFgmFadeState = 2;
+            map->mFgmFadeTimer = x;
             StartMainScreenIrisFadeOut(gModeMgr, mPartyIndex, x);
             mStack[++mStackTop] = 0;
             break;
         }
         case 7: {
             s32 x = mStack[mStackTop--];
-            map->mUnk_1a1c = 1;
-            map->mUnk_1a20 = x;
+            map->mFgmFadeState = 1;
+            map->mFgmFadeTimer = x;
             StartMainScreenIrisFadeIn(gModeMgr, mPartyIndex, x);
             mStack[++mStackTop] = 0;
             break;
         }
         case 8:
-            map->mUnk_1a1c = 1;
-            map->mUnk_1a20 = 30;
+            map->mFgmFadeState = 1;
+            map->mFgmFadeTimer = 30;
             StartMainScreenWipeFadeOut(gModeMgr, 0);
             mStack[++mStackTop] = 0;
             break;
         case 9: {
             s32 x = mStack[mStackTop--];
             s32 y = x != 0 ? 1 : 0;
-            if (map->mUnk_1ae0 != NULL) {
-                map->mUnk_1ae0->SetDisabled(y);
+            if (map->mSpecial != NULL) {
+                map->mSpecial->SetDisabled(y);
             }
             mStack[++mStackTop] = 0;
             break;
@@ -4225,12 +4225,12 @@ s32 ScriptThread::ScriptExecMap(s32) {
             s32 x = mStack[mStackTop--];
             s32 i = mStackTop--;
             s32 isOn = x != 0 ? 1 : 0;
-            func_02050318(map, mStack[i], isOn);
+            SetMapCollEntryEnabled(map, mStack[i], isOn);
             mStack[++mStackTop] = 0;
             break;
         }
         case 11:
-            mStack[++mStackTop] = func_020502bc(map, mStack[mStackTop--]);
+            mStack[++mStackTop] = IsMapCollEntryEnabled(map, mStack[mStackTop--]);
             break;
         case 12: {
             s32 x = mStack[mStackTop--];
@@ -4249,17 +4249,17 @@ s32 ScriptThread::ScriptExecMap(s32) {
             break;
         case 15: {
             s32 x = mStack[mStackTop--];
-            func_0204fb34(map, x != 0 ? 1 : 0, 0, 0xffff);
+            SetMapDarkTint(map, x != 0 ? 1 : 0, 0, 0xffff);
             mStack[++mStackTop] = 0;
             break;
         }
         case 16: {
-            u8 x = map->mUnk_1a2d;
+            u8 x = map->mDarkTintActive;
             mStack[++mStackTop] = x;
             break;
         }
         case 17:
-            mStack[++mStackTop] = func_0204f810(map, mStack[mStackTop--]);
+            mStack[++mStackTop] = NopMapScriptQuery(map, mStack[mStackTop--]);
             break;
         case 18: {
             s32 x = mStack[mStackTop--];
@@ -4290,13 +4290,13 @@ s32 ScriptThread::ScriptExecMap(s32) {
             s32 x = mStack[mStackTop--];
             switch (mStack[mStackTop--]) {
                 case 0:
-                    if (map->mUnk_1ae0 != NULL) {
-                        map->mUnk_1ae0->ShowKiriWhite(x);
+                    if (map->mSpecial != NULL) {
+                        map->mSpecial->ShowKiriWhite(x);
                     }
                     break;
                 case 1:
-                    if (map->mUnk_1ae0 != NULL) {
-                        map->mUnk_1ae0->ShowKiriBlack(x);
+                    if (map->mSpecial != NULL) {
+                        map->mSpecial->ShowKiriBlack(x);
                     }
                     break;
             }
@@ -4307,13 +4307,13 @@ s32 ScriptThread::ScriptExecMap(s32) {
             s32 x = mStack[mStackTop--];
             switch (mStack[mStackTop--]) {
                 case 0:
-                    if (map->mUnk_1ae0 != NULL) {
-                        map->mUnk_1ae0->HideKiriWhite(x);
+                    if (map->mSpecial != NULL) {
+                        map->mSpecial->HideKiriWhite(x);
                     }
                     break;
                 case 1:
-                    if (map->mUnk_1ae0 != NULL) {
-                        map->mUnk_1ae0->HideKiriBlack(x);
+                    if (map->mSpecial != NULL) {
+                        map->mSpecial->HideKiriBlack(x);
                     }
                     break;
             }
@@ -4330,14 +4330,14 @@ s32 ScriptThread::ScriptExecMap(s32) {
             s32 x = mStack[mStackTop--];
             s32 y = mStack[mStackTop--];
             if (y == 1) {
-                func_0204f930(map, 1, x);
-                map->mUnk_1a1c = 2;
-                map->mUnk_1a20 = x;
+                SetMapBlackCover(map, 1, x);
+                map->mFgmFadeState = 2;
+                map->mFgmFadeTimer = x;
                 StartSubFadeToBlack(gModeMgr, x);
             } else {
-                func_0204f930(map, 0, x);
-                map->mUnk_1a1c = 1;
-                map->mUnk_1a20 = x;
+                SetMapBlackCover(map, 0, x);
+                map->mFgmFadeState = 1;
+                map->mFgmFadeTimer = x;
                 FadeInSubScreen(gModeMgr, x);
             }
             mStack[++mStackTop] = 0;
@@ -4581,7 +4581,7 @@ void ReloadSoundForBaseSeq(s32 partyIndex, s32 seqId, s32 fadeFrames) {
     gModeMgr->mUnk_08.LoadKind0SoundGroup(3);
     gModeMgr->mUnk_08.LoadKind0SoundGroup(2);
     gModeMgr->mUnk_08.LoadKind1SoundGroup(6);
-    func_0204f5b4(GetMemberCharacter(&gGameData->mParties[partyIndex], 0)->mMap);
+    LoadMapSoundGroup(GetMemberCharacter(&gGameData->mParties[partyIndex], 0)->mMap);
     gModeMgr->vfunc_83(seqId, fadeFrames);
 }
 
@@ -4694,15 +4694,15 @@ s32 ScriptThread::ScriptExecSound(s32) {
                 x = 0;
             }
             Map *map = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mMap;
-            func_020503b4(map, x != 100 ? x * 40 : 0x1000);
+            SetMapFgmPointVolumeScale(map, x != 100 ? x * 40 : 0x1000);
             mStack[++mStackTop] = 0;
             break;
         }
         case 13: {
             s32 x = mStack[mStackTop--];
             Map *map = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mMap;
-            if (map->mUnk_1ae0 != NULL) {
-                map->mUnk_1ae0->AddScriptFgm(x);
+            if (map->mSpecial != NULL) {
+                map->mSpecial->AddScriptFgm(x);
             }
             mStack[++mStackTop] = 0;
             break;
@@ -4711,8 +4711,8 @@ s32 ScriptThread::ScriptExecSound(s32) {
             s32 x = mStack[mStackTop--];
             Map *map = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mMap;
             s32 y = mStack[mStackTop--];
-            if (map->mUnk_1ae0 != NULL) {
-                map->mUnk_1ae0->StopScriptFgm(x, y);
+            if (map->mSpecial != NULL) {
+                map->mSpecial->StopScriptFgm(x, y);
             }
             mStack[++mStackTop] = 0;
             break;
@@ -4982,13 +4982,14 @@ s32 ScriptThread::ScriptExecCompe(s32) {
             break;
         }
         case 2:
-            if (map->mUnk_1a38 != NULL) {
+            if (map->mSpeciesCaptureCounts != NULL) {
                 for (i = 0; i < 214; i++) {
-                    map->mUnk_1a38[i] = map->mUnk_1a38 != NULL ? ((map->mUnk_1a38[i] & 1) > 0 ? 1 : 0) : 0;
+                    map->mSpeciesCaptureCounts[i] =
+                        map->mSpeciesCaptureCounts != NULL ? ((map->mSpeciesCaptureCounts[i] & 1) > 0 ? 1 : 0) : 0;
                 }
             }
             for (i = 0; i < 214; i++) {
-                u8 *t = map->mUnk_1a38;
+                u8 *t = map->mSpeciesCaptureCounts;
                 s32 f = t != NULL ? ((t[i] & 1) > 0 ? 1 : 0) : 0;
                 if (f != 0) {
                     count++;
@@ -5000,7 +5001,7 @@ s32 ScriptThread::ScriptExecCompe(s32) {
             u8 *t2 = (u8 *) AllocBlock(214);
             func_020d342c(t2, count, 214);
             for (i = 0; i < 214; i++) {
-                s32 f = map->mUnk_1a38 != NULL ? ((map->mUnk_1a38[i] & 1) > 0 ? 1 : 0) : 0;
+                s32 f = map->mSpeciesCaptureCounts != NULL ? ((map->mSpeciesCaptureCounts[i] & 1) > 0 ? 1 : 0) : 0;
                 if (f != 0) {
                     t2[i] = 1;
                     count++;
@@ -5008,7 +5009,7 @@ s32 ScriptThread::ScriptExecCompe(s32) {
             }
             for (i = 0; i < 214; i++) {
                 if (t2[i] != 0) {
-                    s32 f = map->mUnk_1a38 != NULL ? (map->mUnk_1a38[i] >> 1) : 0;
+                    s32 f = map->mSpeciesCaptureCounts != NULL ? (map->mSpeciesCaptureCounts[i] >> 1) : 0;
                     if (f != 0) {
                         count--;
                     }
@@ -5180,7 +5181,7 @@ s32 ScriptThread::ScriptProcessCharacter(s32) {
                 character->mCharacterFlags |= 0x80000;
                 character->mUnk_478 = oldValue;
                 if (request.mUnk_26 != -1) {
-                    MapSpawnMgr *spawner = leader->mMap->mUnk_19e4;
+                    MapSpawnMgr *spawner = leader->mMap->mSpawnMgr;
                     if (spawner != NULL) {
                         SetSpawnSlotCharacter(spawner, character, character->GetSpawnId());
                     }
@@ -5226,7 +5227,7 @@ s32 ScriptThread::ScriptPushMidpoint(s32) {
     s32 mapId;
     s32 command;
     command = mStack[mStackTop--];
-    mapId = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mMap->mUnk_04;
+    mapId = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mMap->mMapId;
     switch (command) {
         case 0: {
             Vec3 *firstPosition = FindCharacter(gCharacterMgr, mStack[mStackTop--])->vfunc_130();

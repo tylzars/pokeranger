@@ -73,7 +73,7 @@ void BuildMapArrows(MapArrows *arrows) {
         return;
     }
     Map *map = arrows->mMap;
-    Vec3 origin = map->mUnk_19ec;
+    Vec3 origin = map->mOrigin;
     source = (MapArrowSource *) map->mUnk_0354;
     arrows->mArrows = (MapArrow *) AllocBlock(count * 28);
     arrow = arrows->mArrows;

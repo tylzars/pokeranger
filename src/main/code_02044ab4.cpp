@@ -4,5 +4,5 @@
 #pragma thumb on
 
 u32 MapRandomBelow(s32 bound) {
-    return RandomBelow(&gMapMgr->mUnk_04, bound);
+    return RandomBelow(&gMapMgr->mRandom, bound);
 }

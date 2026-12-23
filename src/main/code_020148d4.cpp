@@ -1325,7 +1325,7 @@ UnkStruct_02007bc4 *SpawnMemberCharacter(PartyMember *member, Map *map) {
         character = (UnkStruct_02007bc4 *) new (TakeFreeCharacter(gCharacterMgr))
             Player((Unk02003260D *) &member->mData.mRecord, map);
         if (member->mData.mRecord.mUnk_00B.mPlayerKind == 2 && member->mData.mRecord.mUnk_00B.mIds.mSpawnId != -1) {
-            spawns = map->mUnk_19e4;
+            spawns = map->mSpawnMgr;
             if (spawns != NULL) {
                 Unk02003260A *oldCharacter = GetSpawnedCharacter(spawns, member->mData.mRecord.mUnk_00B.mIds.mSpawnId);
                 if (oldCharacter != NULL) {
@@ -1340,9 +1340,9 @@ UnkStruct_02007bc4 *SpawnMemberCharacter(PartyMember *member, Map *map) {
         MapSpawnMgr *spawns;
         character = (UnkStruct_02007bc4 *) new (TakeFreeCharacter(gCharacterMgr))
             Pokemon((Unk02040018S *) &member->mData.mRecord, map);
-        if (member->mData.mRecord.mPokemon.mSpawnMapId == map->mUnk_04 &&
+        if (member->mData.mRecord.mPokemon.mSpawnMapId == map->mMapId &&
             member->mData.mRecord.mPokemon.mSpawnId != -1) {
-            spawns = map->mUnk_19e4;
+            spawns = map->mSpawnMgr;
             if (spawns != NULL) {
                 Unk02003260A *oldCharacter = GetSpawnedCharacter(spawns, member->mData.mRecord.mPokemon.mSpawnId);
                 if (oldCharacter != NULL) {
@@ -1878,7 +1878,7 @@ s32 AddPlayerCharacter(Party *party, Unk02003260A *character, s32 index) {
     MapSpawnMgr *spawnMgr;
     s32 kind = character->GetCharacterKind();
     if (kind != 1 && kind == 2) {
-        spawnMgr = character->mMap->mUnk_19e4;
+        spawnMgr = character->mMap->mSpawnMgr;
         entry.mPlayerKind = 2;
         entry.mRideKind = 0;
         __clear(zeroes, 12);
@@ -2764,7 +2764,7 @@ void UpdateFollowSpacing(Party *party) {
                 if (map) {
                     s32 radius = character->mUnk_3ec + 8;
                     s32 margin = -radius;
-                    if (func_0204fe90(map, character->vfunc_130(), margin, margin) == 0) {
+                    if (IsBoxInMapView(map, character->vfunc_130(), margin, margin) == 0) {
                         offscreenIndex = i;
                         offscreenRadius = radius;
                     }

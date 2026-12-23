@@ -60,7 +60,7 @@ static inline s32 func_020b0838_inline(CompressibleFile *f) {
 
 enum Unk020b0364A { Unk020b0364A_0 };
 Item::Item(Unk02040018R *spawn, Map *map, Unk02003260A *collector) : Character(map) {
-    Unk020519ccG *list;
+    MapItemList *list;
     ItemTable *table;
     ItemParam *entry;
     Unk020f4fc8D *data;
@@ -84,7 +84,7 @@ Item::Item(Unk02040018R *spawn, Map *map, Unk02003260A *collector) : Character(m
     mRiseVelocity = 0;
     mRiseOffset = 0;
     if (map != NULL) {
-        list = &(map)->mUnk_19a4;
+        list = &(map)->mItemList;
         mNext = list->mUnk_0000;
         if (mNext != NULL) {
             mNext->mUnk_488 = (Unk02003260A *) this;
@@ -235,7 +235,7 @@ void Item::func_020023b8() {
     s32 divisor;
     s32 touchable;
     if (mMadeForCollector == 0 && MapAccess::mUnk_00 != 0) {
-        if (MapAccess::mUnk_00->mUnk_1a2d != 0) {
+        if (MapAccess::mUnk_00->mDarkTintActive != 0) {
             mFlags &= ~COLLISION_FLAG_ENABLED;
         } else {
             touchable = GetItemCollisionRadius(this) > 0 ? 1 : 0;
@@ -333,7 +333,7 @@ void Item::DrawCharacter() {
     s32 mixedGreen;
     s32 mixedBlue;
     u16 listColor;
-    Unk020519ccG *list;
+    MapItemList *list;
     flags = mCharacterFlags;
     if ((flags & 3) == 0) {
         return;
@@ -350,7 +350,7 @@ void Item::DrawCharacter() {
     if (mParam != NULL && mParam->mUnk_12 == 1) {
         color = mTintColor;
         blend = mTintAlpha;
-        if (mFlashes != 0 && (MapAccess::mUnk_00 != 0 ? MapAccess::mUnk_00->mUnk_1a2d : 0) == 0) {
+        if (mFlashes != 0 && (MapAccess::mUnk_00 != 0 ? MapAccess::mUnk_00->mDarkTintActive : 0) == 0) {
             list = mList;
             listBlend = list->mUnk_0006;
             mixWeight = (listBlend << 14) / (listBlend + blend);
@@ -495,14 +495,14 @@ void PickUpItem(Item *item, UnkStruct_02007bc4 *player) {
     }
 }
 
-Unk020519ccG::Unk020519ccG() {
+MapItemList::MapItemList() {
     mUnk_0000 = NULL;
     mUnk_0004 = 0x7fff;
     mUnk_0006 = 0;
     mUnk_0008 = 0;
 }
 
-Unk020519ccG::~Unk020519ccG() {
+MapItemList::~MapItemList() {
     while (mUnk_0000 != NULL) {
         if (mUnk_0000 != NULL) {
             mUnk_0000->vfunc_04();
@@ -510,7 +510,7 @@ Unk020519ccG::~Unk020519ccG() {
     }
 }
 
-void UpdateAllItems(Unk020519ccG *list) {
+void UpdateAllItems(MapItemList *list) {
     Unk02003260A *item;
     for (item = list->mUnk_0000; item != NULL; item = item->mNextCharacter) {
         item->vfunc_ac();
@@ -520,7 +520,7 @@ void UpdateAllItems(Unk020519ccG *list) {
     }
 }
 
-void func_020afacc(Unk020519ccG *list) {
+void func_020afacc(MapItemList *list) {
     Unk02003260A *item;
     UpdateItemFlash(list);
     for (item = list->mUnk_0000; item != NULL; item = item->mNextCharacter) {
@@ -528,7 +528,7 @@ void func_020afacc(Unk020519ccG *list) {
     }
 }
 
-void DrawAllItems(Unk020519ccG *list) {
+void DrawAllItems(MapItemList *list) {
     Unk02003260A *item;
     for (item = list->mUnk_0000; item != NULL; item = item->mNextCharacter) {
         item->vfunc_118();
@@ -536,7 +536,7 @@ void DrawAllItems(Unk020519ccG *list) {
 }
 
 // Turns the item flash on for 3 frames after every 301 frames off.
-void UpdateItemFlash(Unk020519ccG *list) {
+void UpdateItemFlash(MapItemList *list) {
     if (list->mUnk_0008 > 0) {
         list->mUnk_0008--;
         return;
@@ -600,11 +600,11 @@ void UpdateEffectOrbit(Unk020af558A *orbit) {
     for (i = 0; i < orbit->mCount; i++) {
         effect = &orbit->mSlots[i].mUnk_00_b;
         if (IsEffectAlive(effect) != 0 && frame >= 0) {
-            effectObj = FindFirstEffectBySerial(&GetCharacterHandleMap(&orbit->mCharacter)->mUnk_19b0, effect);
+            effectObj = FindFirstEffectBySerial(&GetCharacterHandleMap(&orbit->mCharacter)->mEffectMgr, effect);
             if (effectObj == NULL) {
                 continue;
             }
-            source = GetCharacterHandleMap(&orbit->mCharacter)->vfunc_15();
+            source = GetCharacterHandleMap(&orbit->mCharacter)->GetLookAt();
             position.x = source->x;
             position.y = source->y;
             position.z = source->z;
@@ -703,7 +703,7 @@ void StartEffectOrbit(Unk020af558A *orbit, Unk02003260A *character, u32 count) {
     alphaMax = 0;
     viewCullAgain = 0;
     for (; i < count; i++) {
-        spawned = SpawnEffect(&GetCharacterHandleMap(&orbit->mCharacter)->mUnk_19b0, 0x132, NULL, NULL, NULL, NULL,
+        spawned = SpawnEffect(&GetCharacterHandleMap(&orbit->mCharacter)->mEffectMgr, 0x132, NULL, NULL, NULL, NULL,
                               0xffff, spawnArg, spawnArg, 6);
         SetEffectHandle(&effect, spawned);
         slot = &orbit->mSlots[i];

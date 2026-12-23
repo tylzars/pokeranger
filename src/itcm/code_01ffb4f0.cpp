@@ -72,15 +72,15 @@ struct BgAnimSlotSetup {
 
 static inline Map *FindProbeMapContaining(MapMgr *mapMgr, Vec3 *point) {
     for (s32 i = 0; i < 4; i++) {
-        if (mapMgr->mUnk_6f1c[i] != NULL && mapMgr->mUnk_6f1c[i]->vfunc_13(point) != 0) {
-            return mapMgr->mUnk_6f1c[i];
+        if (mapMgr->mMaps[i] != NULL && mapMgr->mMaps[i]->ContainsPoint(point) != 0) {
+            return mapMgr->mMaps[i];
         }
     }
     return NULL;
 }
 
 static inline Vec3 GetProbeMapOrigin(Map *map) {
-    return map->mUnk_19ec;
+    return map->mOrigin;
 }
 
 extern "C" s32 IsProbeFreeAt(MapColl *probe, Vec3 *position, s32 radius) {
@@ -114,7 +114,7 @@ extern "C" s32 IsProbeFreeAt(MapColl *probe, Vec3 *position, s32 radius) {
     cell[0] = localPos[0] >> 12;
     cell[1] = localPos[1] >> 12;
     s32 outside = FALSE;
-    MapCollHeader *header = map->mUnk_0350;
+    MapCollHeader *header = map->mCollHeader;
     if (header != NULL) {
         if (cell[0] < 0) {
             cell[0] = 0;

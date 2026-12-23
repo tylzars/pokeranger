@@ -25,10 +25,10 @@ void Pokemon::SetSizedEffect158(int enable) {
             SpawnPlainEffect(&middleHandle, this, 0x159, &spawnPos, 0, 0, 0xffff);
         }
     } else if (IsLargeSize()) {
-        StopEffectFamilyByOwner(&mUnk_00->mUnk_19b0, 0x15a, (s32) this);
+        StopEffectFamilyByOwner(&mUnk_00->mEffectMgr, 0x15a, (s32) this);
     } else if (IsSmallSize()) {
-        StopEffectFamilyByOwner(&mUnk_00->mUnk_19b0, 0x158, (s32) this);
+        StopEffectFamilyByOwner(&mUnk_00->mEffectMgr, 0x158, (s32) this);
     } else {
-        StopEffectFamilyByOwner(&mUnk_00->mUnk_19b0, 0x159, (s32) this);
+        StopEffectFamilyByOwner(&mUnk_00->mEffectMgr, 0x159, (s32) this);
     }
 }

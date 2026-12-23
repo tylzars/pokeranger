@@ -385,7 +385,7 @@ int IsFlyingOrGrounded(Pokemon *a) {
     return 0;
 }
 
-u32 Map::vfunc_30() {
+u32 Map::GetTimeRemaining() {
     return 0;
 }
 
@@ -405,7 +405,7 @@ int ShouldLeaveMap(Pokemon *a) {
     if (gModeMgr->vfunc_65(0) != 0) {
         return 0;
     }
-    if (a->mUnk_00->vfunc_30() < 60) {
+    if (a->mUnk_00->GetTimeRemaining() < 60) {
         return 1;
     }
     if (a->mTimeLimitTimer == 0) {
@@ -470,7 +470,7 @@ Unk02040018G *SpawnYakumonoFromCharacter(Pokemon *character, int yakumonoId, Vec
     params.mUnk_12 = character->GetSpawnId();
     Unk02040018G *yakumono =
         (Unk02040018G *) new (TakeFreeCharacter(gCharacterMgr)) Yakumono(&params, character->mUnk_00);
-    SetSpawnSlotCharacter(character->mUnk_00->mUnk_19e4, (Unk02003260A *) yakumono, character->mSpawnId);
+    SetSpawnSlotCharacter(character->mUnk_00->mSpawnMgr, (Unk02003260A *) yakumono, character->mSpawnId);
     yakumono->mUnk_478 = character->mSpawnCharacterId;
     return yakumono;
 }
@@ -498,7 +498,7 @@ void SpawnCharacterEffect(Unk0206a318C *handle, Pokemon *character, u32 effectId
     if (effectId - 0x19c <= 1) {
         u = 4;
     }
-    EffectEmitter *r = SpawnEffect(&character->mUnk_00->mUnk_19b0, effectId, character, position, direction, offset,
+    EffectEmitter *r = SpawnEffect(&character->mUnk_00->mEffectMgr, effectId, character, position, direction, offset,
                                    duration, u, character->mEffectStrength, EFFECT_END_ANIM_LOOPS);
     SetEffectHandle(handle, r);
     SetEffectViewCull(handle, 0);

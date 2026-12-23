@@ -115,9 +115,9 @@ void UpdateCurveBeamEffect(Unk02068fa4_H *effect) {
     VEC_Add(&point, &params->mStart, &point);
     SetEffectPos(&effect->mEffectHandle, &point);
     hitParams = (Unk02068fa4_G *) &effect->mElapsedFrames;
-    if (hitParams->mUseHitAreas != 0 && gMapMgr->mUnk_6f2c != NULL) {
+    if (hitParams->mUseHitAreas != 0 && gMapMgr->mCurrentMap != NULL) {
         for (i = 0; i < POLYGON_EFFECT_HIT_AREA_COUNT; i++) {
-            HitArea *area = FindHitArea(&gMapMgr->mUnk_6f2c->mUnk_0798.mActiveList, hitParams->mHitAreaIds[i]);
+            HitArea *area = FindHitArea(&gMapMgr->mCurrentMap->mHitAreas.mActiveList, hitParams->mHitAreaIds[i]);
             if (area != NULL) {
                 area->mFlags |= 1;
                 VEC_Subtract(&point, &params->mStart, &areaPosition);
@@ -134,7 +134,7 @@ void UpdateCurveBeamEffect(Unk02068fa4_H *effect) {
 void UpdateParticleEffect(Unk02068fa4_F *effect) {
     Unk02068fa4_C *params = &effect->mParams;
     s32 i;
-    RandomState *random = &gMapMgr->mUnk_04;
+    RandomState *random = &gMapMgr->mRandom;
     s32 sway;
     s32 fall;
 
@@ -184,7 +184,7 @@ void TurnJaggedBeam(Unk02068fa4 *effect) {
 
 void UpdateJaggedBeamEffect(Unk02068fa4 *effect) {
     JaggedBeamParams *params = &effect->mParams;
-    RandomState *random = &gMapMgr->mUnk_04;
+    RandomState *random = &gMapMgr->mRandom;
     u16 framesRemaining;
     s32 distance;
     s32 i;
@@ -215,10 +215,10 @@ void UpdateJaggedBeamEffect(Unk02068fa4 *effect) {
         }
     }
     TurnJaggedBeam(effect);
-    if (params->mUseHitAreas != 0 && gMapMgr->mUnk_6f2c != NULL) {
+    if (params->mUseHitAreas != 0 && gMapMgr->mCurrentMap != NULL) {
         distance = (params->mElapsedFrames & 7) << 12;
         for (i = 0; i < POLYGON_EFFECT_HIT_AREA_COUNT; i++) {
-            HitArea *area = FindHitArea(&gMapMgr->mUnk_6f2c->mUnk_0798.mActiveList, params->mHitAreaIds[i]);
+            HitArea *area = FindHitArea(&gMapMgr->mCurrentMap->mHitAreas.mActiveList, params->mHitAreaIds[i]);
             if (area != NULL) {
                 if (distance >= params->mLength) {
                     area->mFlags &= ~1;

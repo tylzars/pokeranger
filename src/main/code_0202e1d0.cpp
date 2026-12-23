@@ -453,7 +453,7 @@ void Pokemon::UpdatePulseKiriOnState(Vec3 *velocity) {
             break;
         case 1:
             if (IsAnimEnding(&mAnim, mData) != 0) {
-                weather = &mUnk_00->mUnk_0374;
+                weather = &mUnk_00->mWeather;
                 if (weather->mPulseKiriOn == 0) {
                     SetMapWeatherPulseKiri(weather, 1, 60);
                 }
@@ -487,7 +487,7 @@ void Pokemon::UpdatePulseKiriOffState(Vec3 *velocity) {
             break;
         case 1:
             if (AdvanceMove(velocity, GetWalkSpeed()) != 0) {
-                SetMapWeatherPulseKiri(&mUnk_00->mUnk_0374, 0, 60);
+                SetMapWeatherPulseKiri(&mUnk_00->mWeather, 0, 60);
                 SetAnimation(3);
                 mStateTimer = 0;
                 mUnk_61e = 2;
@@ -830,7 +830,7 @@ void Pokemon::UpdateAimedEffectState(Vec3 *velocity) {
                         effectId = 405;
                         break;
                 }
-                StopAllEffectsByOwner(&mUnk_00->mUnk_19b0, (s32) this);
+                StopAllEffectsByOwner(&mUnk_00->mEffectMgr, (s32) this);
             } else {
                 switch (MapRandomBelow(3)) {
                     case 0:

@@ -14,7 +14,7 @@ u16 Pokemon::PickKind2IdleState() {
     if (mState == 0) {
         chance = 100;
         noActionTimer = 0;
-    } else if (mUnk_00->vfunc_42() == 0) {
+    } else if (mUnk_00->IsCaptureActive() == 0) {
         chance = 0;
     }
     switch (GetIdleAction()) {

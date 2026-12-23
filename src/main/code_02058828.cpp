@@ -56,7 +56,7 @@ MapSpawnMgr *ConstructMapSpawnMgr(MapSpawnMgr *mgr, Map *map, MapObjectSpawnList
     }
     mgr->mUnk_25c = mgr->mObjectSpawnCount;
     mgr->mObjectSlotCount = mgr->mObjectSpawnCount + 32;
-    if (map != NULL && map->mUnk_04 == 29) {
+    if (map != NULL && map->mMapId == 29) {
         Unk020f18b4 *missionData = gMissionData;
         if (missionData != NULL) {
             s32 missionId = missionData->mMissionId;
@@ -77,7 +77,7 @@ MapSpawnMgr *ConstructMapSpawnMgr(MapSpawnMgr *mgr, Map *map, MapObjectSpawnList
     if (saved != NULL && saved->mUnk_1e48 != 0) {
         mgr->mUnk_00 = saved->mUnk_1e58;
     } else {
-        mgr->mUnk_00 = gMapMgr->mUnk_04.mValue;
+        mgr->mUnk_00 = gMapMgr->mRandom.mValue;
     }
     {
         GeneList *geneList = gGeneList;
@@ -121,13 +121,13 @@ MapSpawnMgr *ConstructMapSpawnMgr(MapSpawnMgr *mgr, Map *map, MapObjectSpawnList
     mgr->mCharacterSlotCount = 0;
     for (j = 0; j < mgr->mPlayerSpawnCount; j++) {
         s32 mapId = mgr->mPlayerSpawns[j].mMapId;
-        if (mapId == map->mUnk_04) {
+        if (mapId == map->mMapId) {
             mgr->mCharacterSlotCount++;
         }
     }
     for (j = 0; j < mgr->mCharacterSpawnCount; j++) {
         s32 mapId = mgr->mCharacterSpawns[j].mMapId;
-        if (mapId == map->mUnk_04) {
+        if (mapId == map->mMapId) {
             mgr->mCharacterSlotCount++;
         }
     }
@@ -139,7 +139,7 @@ MapSpawnMgr *ConstructMapSpawnMgr(MapSpawnMgr *mgr, Map *map, MapObjectSpawnList
             charSlotIndex = 0;
             for (j = 0; j < mgr->mPlayerSpawnCount; j++) {
                 s32 mapId = mgr->mPlayerSpawns[j].mMapId;
-                if (mapId == map->mUnk_04) {
+                if (mapId == map->mMapId) {
                     if (&mgr->mCharacterSlots[charSlotIndex] != NULL) {
                         InitPlayerSpawnSlot(&mgr->mCharacterSlots[charSlotIndex], mgr, &mgr->mPlayerSpawns[j], map,
                                             j + SPAWN_ID_CHARACTER_BASE);
@@ -151,7 +151,7 @@ MapSpawnMgr *ConstructMapSpawnMgr(MapSpawnMgr *mgr, Map *map, MapObjectSpawnList
             charSlotIndex = 0;
             for (j = 0; j < mgr->mCharacterSpawnCount; j++) {
                 s32 mapId = mgr->mCharacterSpawns[j].mMapId;
-                if (mapId == map->mUnk_04) {
+                if (mapId == map->mMapId) {
                     if (&mgr->mCharacterSlots[charSlotIndex] != NULL) {
                         InitCharacterSpawnSlot(&mgr->mCharacterSlots[charSlotIndex], mgr, &mgr->mCharacterSpawns[j],
                                                map, j + SPAWN_ID_CHARACTER_BASE);
@@ -161,7 +161,7 @@ MapSpawnMgr *ConstructMapSpawnMgr(MapSpawnMgr *mgr, Map *map, MapObjectSpawnList
             }
         }
     }
-    if (saved != NULL && saved->mUnk_1e48 != 0 && saved->mUnk_1e4c == map->mUnk_04) {
+    if (saved != NULL && saved->mUnk_1e48 != 0 && saved->mUnk_1e4c == map->mMapId) {
         RestoreMapCharacters(mgr, saved, map);
     }
     return mgr;
@@ -311,7 +311,7 @@ void SaveMapCharacters(MapSpawnMgr *mgr, Unk020519ccB *saved, Map *map) {
             }
         }
     }
-    for (character = (Unk02003260A *) map->mUnk_1920.mUnk_00; character != NULL;
+    for (character = (Unk02003260A *) map->mCharacterList.mUnk_00; character != NULL;
          character = character->mNextCharacter) {
         if (character->GetSpawnId() == -1 && character->GetCharacterKind() == 2) {
             if (TrySaveCharacter(mgr, saved, count, NULL, character) != 0) {
@@ -319,7 +319,7 @@ void SaveMapCharacters(MapSpawnMgr *mgr, Unk020519ccB *saved, Map *map) {
             }
         }
     }
-    for (character = (Unk02003260A *) map->mUnk_1924.mUnk_00; character != NULL;
+    for (character = (Unk02003260A *) map->mPokemonList.mUnk_00; character != NULL;
          character = (Unk02003260A *) character->mUnk_490) {
         if (character->GetSpawnId() == -1) {
             if (character->GetCharacterKind() == 3) {
@@ -335,14 +335,14 @@ void SaveMapCharacters(MapSpawnMgr *mgr, Unk020519ccB *saved, Map *map) {
             }
         }
     }
-    for (character = *(Unk02003260A **) &map->mUnk_19a0; character != NULL; character = character->mUnk_488) {
+    for (character = *(Unk02003260A **) &map->mYakumonoList; character != NULL; character = character->mUnk_488) {
         if (character->GetSpawnId() == -1 && character->GetCharacterKind() == 5) {
             if (TrySaveCharacter(mgr, saved, count, NULL, character) != 0) {
                 count++;
             }
         }
     }
-    for (character = map->mUnk_19a4.mUnk_0000; character != NULL; character = character->mNextCharacter) {
+    for (character = map->mItemList.mUnk_0000; character != NULL; character = character->mNextCharacter) {
         if (character->GetSpawnId() == -1 && character->GetCharacterKind() == 6) {
             if (TrySaveCharacter(mgr, saved, count, NULL, character) != 0) {
                 count++;
@@ -404,7 +404,7 @@ void RestoreSlotCharacter(MapSpawnSlot *slot, Unk020519ccB *saved, u32 entryInde
 
 Unk02003260A *CreateSavedCharacter(MapSpawnMgr *mgr, Unk020519ccB *saved, u32 entryIndex, Map *map, s32 spawnId) {
     Unk02003260A *character;
-    s32 mapId = spawnId != -1 ? map->mUnk_04 : 0;
+    s32 mapId = spawnId != -1 ? map->mMapId : 0;
     if (saved->mUnk_1e60[entryIndex].mUnk_18 == 2) {
         Unk02003260D params;
         params.mUnk_04 = 2;

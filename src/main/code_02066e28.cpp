@@ -94,7 +94,7 @@ void SpawnParticleEffect(PolygonEffectRef *ref, PolygonEffectMgr *mgr, Unk020032
     PolygonEffect *effect;
     s32 index;
     Unk02066ea4D *view;
-    RandomState *random = &gMapMgr->mUnk_04;
+    RandomState *random = &gMapMgr->mRandom;
     effect = FindFreePolygonEffect(mgr->mEffects);
     if (effect != NULL) {
         gLastPolygonEffectId++;
@@ -193,10 +193,10 @@ void SpawnJaggedBeamEffect(PolygonEffectRef *ref, PolygonEffectMgr *mgr, Vec3 *p
         params->mStartZ = position->z;
         params->mWidthScale = widthScale;
         params->mHeadingPerFrame = 0;
-        if (hitMask != 0 && gMapMgr->mUnk_6f2c != NULL) {
+        if (hitMask != 0 && gMapMgr->mCurrentMap != NULL) {
             mask = hitMask;
             for (index = 0; index < POLYGON_EFFECT_HIT_AREA_COUNT; index++) {
-                HitAreaList *areas = &gMapMgr->mUnk_6f2c->mUnk_0798.mActiveList;
+                HitAreaList *areas = &gMapMgr->mCurrentMap->mHitAreas.mActiveList;
                 params->mHitAreaIds[index] =
                     AddHitArea(areas, (Pokemon *) owner, noVector, noVector, extent, 0x1000, strength);
                 HitArea *area = FindHitArea(areas, params->mHitAreaIds[index]);

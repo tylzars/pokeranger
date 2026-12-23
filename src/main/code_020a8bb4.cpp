@@ -124,11 +124,11 @@ Trial::Trial(Unk020fb90cC *params) : mRandom(7), mArrow(), mSound() {
     mKeepsBestResults = gTrialData->mTable[(s32) bestResultsIndex].mKeepsBestResults != 0 ? 1 : 0;
     Unk020a8f84D statsIndex = (Unk020a8f84D) params->mUnk_04;
     mKeepsStats = gTrialData->mTable[(s32) statsIndex].mKeepsStats != 0 ? 1 : 0;
-    mSavedMapSeed = gMapMgr->mUnk_04.mValue;
+    mSavedMapSeed = gMapMgr->mRandom.mValue;
     Unk020a8f84E i3 = (Unk020a8f84E) params->mUnk_04;
     if (gTrialData->mTable[(s32) i3].mUseFixedSeed != 0) {
         MapMgr *g = gMapMgr;
-        RandomState *t = &g->mUnk_04;
+        RandomState *t = &g->mRandom;
         t->mValue = 15;
         t->mSeed = t->mValue;
     }
@@ -139,12 +139,12 @@ Trial::~Trial() {
     MapMgr *g = gMapMgr;
     RandomState *t;
     Unk02048accH *a;
-    t = &g->mUnk_04;
+    t = &g->mRandom;
     a = (Unk02048accH *) t;
     t->mValue = mSavedMapSeed;
     a->mSeed = t->mValue;
     if (mMap != NULL) {
-        func_020476d4(gMapMgr, (Map *) mMap);
+        ReleaseLoadedMap(gMapMgr, (Map *) mMap);
     }
     ResetTrial(this);
     gModeMgr->vfunc_92(0, 0);

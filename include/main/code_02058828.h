@@ -21,7 +21,7 @@ struct Unk02040018R;
 struct ObjDescEntry;
 class Map;
 struct Unk020519ccB;
-class Unk020519ccG;
+class MapItemList;
 struct MapSpawnSlot;
 struct MapObjectSpawn;
 struct MapSpawnMgr;
@@ -77,7 +77,7 @@ public:
     virtual s32 TryTouch(s32 a, s32 b);
     virtual void func_v2(CollCommon *b);
 
-    /* 480 */ Unk020519ccG *mList;
+    /* 480 */ MapItemList *mList;
     /* 484 */ Unk02003260A *mNext;
     /* 488 */ Unk02003260A *mPrev;
     /* 48c */ s32 mItemId;

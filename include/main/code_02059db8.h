@@ -193,9 +193,9 @@ static inline s32 IsNearAnyPlayerOuterWrapper(const Vec3 *pos) {
 
 static inline MapScreenPoint MapToScreenPoint(Map *map, s32 x, s32 y, s32 z) {
     MapScreenPoint point;
-    s32 screenY = (z - map->mUnk_1a10.z - map->mUnk_19ec.z) >> 9;
-    screenY -= (y - map->mUnk_1a10.y - map->mUnk_19ec.y) >> 9;
-    point.mX = ((x - map->mUnk_1a10.x - map->mUnk_19ec.x) >> 9) + 128;
+    s32 screenY = (z - map->mLookAtInMap.z - map->mOrigin.z) >> 9;
+    screenY -= (y - map->mLookAtInMap.y - map->mOrigin.y) >> 9;
+    point.mX = ((x - map->mLookAtInMap.x - map->mOrigin.x) >> 9) + 128;
     point.mY = screenY + 96;
     return point;
 }

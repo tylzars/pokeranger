@@ -155,8 +155,8 @@ void DrawLineLoops(CaptureLine *line) {
 
 static inline Vec3 GetLoopViewOrigin() {
     Vec3 zero;
-    if (gMapMgr->mUnk_6f2c != 0) {
-        return gMapMgr->mUnk_6f2c->mUnk_19ec;
+    if (gMapMgr->mCurrentMap != 0) {
+        return gMapMgr->mCurrentMap->mOrigin;
     }
     zero.z = 0;
     zero.y = 0;
@@ -175,7 +175,7 @@ s32 AddLoopAroundCharacters(CaptureLine *line, LinePoint *points, s32 pointCount
     LinePoint *point;
     viewOrigin = GetLoopViewOrigin();
     insideCount = 0;
-    for (character = ((const MapMgr *) gMapMgr)->mUnk_6f2c->vfunc_10()->mFirst; character != 0;
+    for (character = ((const MapMgr *) gMapMgr)->mCurrentMap->GetPokemonList()->mFirst; character != 0;
          character = character->mNext) {
         if ((character->mCharacterFlags & 16) != 0 && (character->mFlags & COLLISION_FLAG_ENABLED) != 0 &&
             character->mCaptureStarted == 0 && character->mCaptureOrder == 0 && character->IsCapturableNow() != 0) {

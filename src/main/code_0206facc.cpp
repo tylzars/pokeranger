@@ -76,7 +76,7 @@ void UnkStruct_0206fb6c::func_0206fb6c(void *a, Vec3 *b, Vec3 *c) {
     mUnk_14 = 0;
     mUnk_18 = 0;
     func_0206fb58();
-    g = &gMapMgr->mUnk_04;
+    g = &gMapMgr->mRandom;
     e = NextRandom(g);
     f = RandomBelow(g, 24) + 16;
     mUnk_08 = (s32) (((s64) f * gSinCosTable[(e >> 4) * 2 + 1] + 0x800) >> 12);
@@ -102,7 +102,7 @@ UnkStruct_0206facc::UnkStruct_0206facc() : mUnk_00(0), mUnk_04(0) {}
 UnkStruct_0206facc::~UnkStruct_0206facc() {}
 
 void UnkStruct_0206facc::func_0206facc(Vec3 *a, Vec3 *b) {
-    mUnk_08[mUnk_00].func_0206fb6c(&gMapMgr->mUnk_6f2c->mUnk_19b0, a, b);
+    mUnk_08[mUnk_00].func_0206fb6c(&gMapMgr->mCurrentMap->mEffectMgr, a, b);
     mUnk_00 = mUnk_00 + 1;
     if (mUnk_00 >= 8) {
         mUnk_00 = 0;

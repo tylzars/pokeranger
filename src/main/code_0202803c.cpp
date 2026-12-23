@@ -109,14 +109,14 @@ s32 GetNumberOffsetY(CaptureNumberMgr *mgr) {
 }
 
 static inline Vec3 GetNumberMapOrigin(Map *p) {
-    return p->mUnk_19ec;
+    return p->mOrigin;
 }
 
 void GetNumberPosition(CaptureNumberMgr *mgr, Vec3 *outPos, Pokemon *character) {
     Vec3 mapOrigin;
     Vec3 *worldPos;
     if (character) {
-        mapOrigin = GetNumberMapOrigin(gMapMgr->mUnk_6f30);
+        mapOrigin = GetNumberMapOrigin(gMapMgr->mViewMap);
         worldPos = character->vfunc_08();
         outPos->x = worldPos->x;
         outPos->y = worldPos->y;
@@ -430,7 +430,7 @@ void DrawCaptureNumbers(CaptureNumberMgr *mgr) {
             if ((flags & CAPTURE_NUMBER_OK) != 0) {
                 DrawNumberBillboard(&mgr->mNumbers[i].mOkBillboard);
             } else if ((flags & CAPTURE_NUMBER_MARKED) != 0) {
-                if (gMapMgr->mUnk_6f30->mUnk_1a2b == 0 && mgr->mNumbers[i].mValue != 0) {
+                if (gMapMgr->mViewMap->mIsCompe == 0 && mgr->mNumbers[i].mValue != 0) {
                     DrawCaptureDigits(mgr, &mgr->mNumbers[i], TRUE);
                 }
             } else if (mgr->mNumbers[i].mValue != 0) {
