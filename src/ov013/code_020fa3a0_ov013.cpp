@@ -1605,7 +1605,7 @@ BOOL UnkStruct_021048b0::Update(u16 *text, s32 scrollY, s32 scrollX) {
                     } else {
                         mTextChanged = 1;
                     }
-                    mUnk_00.Play(34);
+                    mFgmHandle.Play(34);
                     return TRUE;
                 } else if (y == 3) {
                     mKeyCursor->Place(9, 195, 158 - (y + 1) * 15, 0x400, 15);
@@ -1619,7 +1619,7 @@ BOOL UnkStruct_021048b0::Update(u16 *text, s32 scrollY, s32 scrollX) {
                         }
                         text[mPos] = 0;
                     }
-                    mUnk_00.Play(32);
+                    mFgmHandle.Play(32);
                     return FALSE;
                 }
             }
@@ -1634,7 +1634,7 @@ BOOL UnkStruct_021048b0::Update(u16 *text, s32 scrollY, s32 scrollX) {
                         mPos = mPos + 1;
                     }
                 }
-                mUnk_00.Play(34);
+                mFgmHandle.Play(34);
                 mTextChanged = 1;
             }
         }
@@ -1827,7 +1827,7 @@ ModeCommu::ModeCommu()
     mSubScrollState = 0;
     mSubBlend = -1;
     mSubBlendEnd = 0;
-    mUnk_bd6c = COMMU_STATE_TOP_MENU;
+    mState = COMMU_STATE_TOP_MENU;
     mPrevState = COMMU_STATE_TOP_MENU;
     mStep = 0;
     mPeerStep = 0;
@@ -1915,12 +1915,12 @@ ModeCommu::ModeCommu()
     mDataSize = GetCartridgeDataSize();
     if (mDataSize != 0) {
         mDataBuffer = (u8 *) AllocBlock(mDataSize);
-        mUnk_bd6c = COMMU_STATE_CARTRIDGE_READ;
+        mState = COMMU_STATE_CARTRIDGE_READ;
         mPrevState = COMMU_STATE_CARTRIDGE_READ;
     } else {
         mWirelessWork = AllocBlock(GetWirelessWorkSize());
-        mReceiveBuffer = new Unk020fa440B;
-        mSendBuffer = new Unk020fa440B;
+        mReceiveBuffer = new PeerPlayerInfo;
+        mSendBuffer = new PeerPlayerInfo;
         mBeaconWork = AllocBlock(GetCommuBeaconWorkSize(1));
         mDataBuffer = (u8 *) AllocBlock(0xf000);
         if (IsStampDated(gGameData) != 0) {
@@ -2139,7 +2139,7 @@ FactoryBase *ModeCommu::UpdateMode() {
             mNextSeqId = 0xffff0000;
         }
     }
-    switch (mUnk_bd6c) {
+    switch (mState) {
         case COMMU_STATE_TOP_MENU:
             r = UpdateTopMenuState(touchX, touchY);
             break;
@@ -2852,7 +2852,7 @@ void ModeCommu::ReleaseRnet9UpObj() {
 }
 
 void ModeCommu::PrintBackButtonText(u32 textId) {
-    SetTextBuffer(&mTextPrinter, 8, 2, mUnk_1238 + 0xd00);
+    SetTextBuffer(&mTextPrinter, 8, 2, mTextBuffer + 0xd00);
     SetTextFont(&mTextPrinter, LoadCommuFont()->mFont);
     SetTextColors(&mTextPrinter, 1, 2, 0);
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
@@ -2866,9 +2866,9 @@ void ModeCommu::PrintBackButtonText(u32 textId) {
 
 void ModeCommu::PrintMenuButtonText(u32 index, u16 *text, s32 oneLine) {
     if (oneLine != 0 && index != 0) {
-        SetTextBuffer(&mTextPrinter, 25, 2, mUnk_1238 + 0x10c0 + (index - 1) * 400);
+        SetTextBuffer(&mTextPrinter, 25, 2, mTextBuffer + 0x10c0 + (index - 1) * 400);
     } else {
-        SetTextBuffer(&mTextPrinter, 25, 4, mUnk_1238 + 0xda0 + index * 800);
+        SetTextBuffer(&mTextPrinter, 25, 4, mTextBuffer + 0xda0 + index * 800);
     }
     SetTextFont(&mTextPrinter, LoadCommuFont()->mFont);
     SetTextColors(&mTextPrinter, 2, 3, 1);
@@ -2884,7 +2884,7 @@ void ModeCommu::PrintMenuButtonText(u32 index, u16 *text, s32 oneLine) {
 }
 
 void ModeCommu::PrintListButtonText(u32 index, u16 *text) {
-    SetTextBuffer(&mTextPrinter, 19, 2, mUnk_1238 + 0xda0 + index * 0x130);
+    SetTextBuffer(&mTextPrinter, 19, 2, mTextBuffer + 0xda0 + index * 0x130);
     SetTextFont(&mTextPrinter, LoadCommuFont()->mFont);
     SetTextColors(&mTextPrinter, 2, 4, 1);
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
@@ -2898,7 +2898,7 @@ void ModeCommu::PrintListButtonText(u32 index, u16 *text) {
 }
 
 void ModeCommu::PrintConfirmButtonText(u32 textId) {
-    SetTextBuffer(&mTextPrinter, 10, 2, mUnk_1238 + 0xda0);
+    SetTextBuffer(&mTextPrinter, 10, 2, mTextBuffer + 0xda0);
     SetTextFont(&mTextPrinter, LoadCommuFont()->mFont);
     SetTextColors(&mTextPrinter, 2, 3, 0);
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
@@ -2911,7 +2911,7 @@ void ModeCommu::PrintConfirmButtonText(u32 textId) {
 }
 
 void ModeCommu::PrintStartButtonText() {
-    SetTextBuffer(&mTextPrinter, 8, 4, mUnk_1238 + 0xda0);
+    SetTextBuffer(&mTextPrinter, 8, 4, mTextBuffer + 0xda0);
     SetTextFont(&mTextPrinter, LoadCommuFont()->mFont);
     SetTextColors(&mTextPrinter, 2, 3, 0);
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
@@ -2924,7 +2924,7 @@ void ModeCommu::PrintStartButtonText() {
 }
 
 void ModeCommu::PrintDayCountText() {
-    SetTextBuffer(&mTextPrinter, 14, 2, mUnk_1238 + 0xda0);
+    SetTextBuffer(&mTextPrinter, 14, 2, mTextBuffer + 0xda0);
     SetTextFont(&mTextPrinter, LoadCommuFont()->mFont);
     SetTextColors(&mTextPrinter, 1, 2, 0);
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
@@ -2935,7 +2935,7 @@ void ModeCommu::PrintDayCountText() {
     QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) mTextPrinter.mPixels,
                       mDayCountObj->mCharsVram->mBlock->mStart, mTextPrinter.mPixelsSize);
     gMessageTextMgr->mNumber1 = mDayCount;
-    SetTextBuffer(&mTextPrinter, 7, 2, mUnk_1238 + 0xe80);
+    SetTextBuffer(&mTextPrinter, 7, 2, mTextBuffer + 0xe80);
     SetTextFont(&mTextPrinter, LoadCommuFont()->mFont);
     if (mDayCount < 100) {
         SetTextColors(&mTextPrinter, 11, 14, 0);
@@ -2952,7 +2952,7 @@ void ModeCommu::PrintDayCountText() {
 }
 
 void ModeCommu::PrintYesNoText() {
-    SetTextBuffer(&mTextPrinter, 5, 2, mUnk_1238 + 0xda0);
+    SetTextBuffer(&mTextPrinter, 5, 2, mTextBuffer + 0xda0);
     SetTextFont(&mTextPrinter, LoadCommuFont()->mFont);
     SetTextColors(&mTextPrinter, 2, 3, 0);
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
@@ -2964,7 +2964,7 @@ void ModeCommu::PrintYesNoText() {
         gCallQueue, 150, (s32) GX_LoadOBJ, (s32) mTextPrinter.mPixels,
         mPromptButtons.mUnk_48[func_0208eac8(&mPromptButtons, 0x23)]->mUnk_0c24.mCharsVram->mBlock->mStart + 0x380,
         mTextPrinter.mPixelsSize);
-    SetTextBuffer(&mTextPrinter, 5, 2, mUnk_1238 + 0xdf0);
+    SetTextBuffer(&mTextPrinter, 5, 2, mTextBuffer + 0xdf0);
     SetTextFont(&mTextPrinter, LoadCommuFont()->mFont);
     SetTextColors(&mTextPrinter, 2, 3, 0);
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
@@ -2983,7 +2983,7 @@ void ModeCommu::PrintPasswordText(u16 *text) {
     u16 letter[2];
     s32 i;
     if (mPasswordKeys != 0) {
-        SetTextBuffer(&mTextPrinter, 20, 2, mUnk_1238 + 0xda0);
+        SetTextBuffer(&mTextPrinter, 20, 2, mTextBuffer + 0xda0);
         SetTextFont(&mTextPrinter, LoadCommuFont()->mFont);
         SetTextColors(&mTextPrinter, 5, 6, 0);
         mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
@@ -3010,7 +3010,7 @@ void ModeCommu::PrintPasswordText(u16 *text) {
 
 void ModeCommu::PrintMessageText(u16 *text) {
     u32 *pixels;
-    SetTextBuffer(&mTextPrinter, 24, 8, mUnk_1238);
+    SetTextBuffer(&mTextPrinter, 24, 8, mTextBuffer);
     SetTextFont(&mTextPrinter, LoadCommuFont()->mFont);
     SetTextColors(&mTextPrinter, 1, 2, 3);
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
@@ -3025,7 +3025,7 @@ void ModeCommu::PrintMessageText(u16 *text) {
 
 void ModeCommu::PrintStatusText(u16 *text) {
     u32 *pixels;
-    SetTextBuffer(&mTextPrinter, 22, 10, mUnk_1238);
+    SetTextBuffer(&mTextPrinter, 22, 10, mTextBuffer);
     SetTextFont(&mTextPrinter, LoadCommuFont()->mFont);
     SetTextColors(&mTextPrinter, 1, 2, 3);
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
@@ -3040,20 +3040,20 @@ void ModeCommu::PrintStatusText(u16 *text) {
 
 void ModeCommu::PrintPeerInfoText(s32 peer) {
     u32 *pixels;
-    SetTextBuffer(&mTextPrinter, 28, 6, mUnk_1238);
+    SetTextBuffer(&mTextPrinter, 28, 6, mTextBuffer);
     SetTextFont(&mTextPrinter, LoadCommuFont()->mFont);
     SetTextColors(&mTextPrinter, 5, 6, 1);
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextStart(&mTextPrinter, 8, 0);
     SetTextSpacing(&mTextPrinter, 0, 0);
     ClearTextBuffer(&mTextPrinter);
-    gMessageTextMgr->mText1 = mReceiveBuffer->mUnk_18;
+    gMessageTextMgr->mText1 = mReceiveBuffer->mIdText;
     gMessageTextMgr->mText2 = BuildPeerIdText(GetReadyPeerId(peer));
     PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 0x11, 0xd5003a));
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     pixels = mTextPrinter.mPixels;
     LoadBG1Char(pixels, GetBlockOffset(GetBgCharsBlock(&mMainBg1)) + 0x40, mTextPrinter.mPixelsSize);
-    SetTextBuffer(&mTextPrinter, 24, 2, mUnk_1238);
+    SetTextBuffer(&mTextPrinter, 24, 2, mTextBuffer);
     SetTextStart(&mTextPrinter, 0, 0);
     SetTextSpacing(&mTextPrinter, 0, 0);
     SetTextColors(&mTextPrinter, 1, 2, 3);
@@ -3066,7 +3066,7 @@ void ModeCommu::PrintPeerInfoText(s32 peer) {
 
 void ModeCommu::PrintTitleText(u16 *text) {
     u32 *pixels;
-    SetTextBuffer(&mTextPrinter, 12, 2, mUnk_1238);
+    SetTextBuffer(&mTextPrinter, 12, 2, mTextBuffer);
     SetTextFont(&mTextPrinter, LoadCommuFont()->mFont);
     SetTextColors(&mTextPrinter, 2, 14, 10);
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
@@ -3081,7 +3081,7 @@ void ModeCommu::PrintTitleText(u16 *text) {
 
 void ModeCommu::PrintGuideText(u16 *text) {
     u32 *pixels;
-    SetTextBuffer(&mTextPrinter, 25, 4, mUnk_1238);
+    SetTextBuffer(&mTextPrinter, 25, 4, mTextBuffer);
     SetTextFont(&mTextPrinter, LoadCommuFont()->mFont);
     SetTextColors(&mTextPrinter, 2, 3, 1);
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
@@ -3098,7 +3098,7 @@ void ModeCommu::PrintDeliveryDetail(s32 deliveryIndex) {
     s32 deliveryId;
     if (deliveryIndex >= 0 && deliveryIndex < DELIVERY_MISSION_COUNT) {
         deliveryId = deliveryIndex + DELIVERY_MISSION_FIRST_ID;
-        SetTextBuffer(&mTextPrinter, 23, 2, mUnk_1238);
+        SetTextBuffer(&mTextPrinter, 23, 2, mTextBuffer);
         SetTextFont(&mTextPrinter, LoadCommuFont()->mFont);
         SetTextColors(&mTextPrinter, 2, 3, 0);
         mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
@@ -3108,13 +3108,13 @@ void ModeCommu::PrintDeliveryDetail(s32 deliveryIndex) {
         PrintText(&mTextPrinter, GetDeliveryMissionTitle(gGameData, deliveryId));
         DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
         LoadBG0CharSub(mTextPrinter.mPixels, 32, mTextPrinter.mPixelsSize);
-        SetTextBuffer(&mTextPrinter, 15, 2, mUnk_1238);
+        SetTextBuffer(&mTextPrinter, 15, 2, mTextBuffer);
         SetTextColors(&mTextPrinter, 2, 4, 0);
         ClearTextBuffer(&mTextPrinter);
         PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 5, GetDeliveryMissionPlaceId(gGameData, deliveryId)));
         DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
         LoadBG0CharSub(mTextPrinter.mPixels, 0x5e0, mTextPrinter.mPixelsSize);
-        SetTextBuffer(&mTextPrinter, 15, 2, mUnk_1238);
+        SetTextBuffer(&mTextPrinter, 15, 2, mTextBuffer);
         SetTextColors(&mTextPrinter, 2, 4, 0);
         ClearTextBuffer(&mTextPrinter);
         PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 0x11, 0xd50003));
@@ -3122,7 +3122,7 @@ void ModeCommu::PrintDeliveryDetail(s32 deliveryIndex) {
         PrintText(&mTextPrinter, GetDeliveryMissionClient(gGameData, deliveryId));
         DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
         LoadBG0CharSub(mTextPrinter.mPixels, 0x9a0, mTextPrinter.mPixelsSize);
-        SetTextBuffer(&mTextPrinter, 26, 10, mUnk_1238);
+        SetTextBuffer(&mTextPrinter, 26, 10, mTextBuffer);
         SetTextColors(&mTextPrinter, 1, 5, 0);
         ClearTextBuffer(&mTextPrinter);
         PrintText(&mTextPrinter, GetDeliveryMissionText(gGameData, deliveryId));
@@ -3132,7 +3132,7 @@ void ModeCommu::PrintDeliveryDetail(s32 deliveryIndex) {
 }
 
 void ModeCommu::PrintTitleAndBody(s32 pairIndex, s32 number) {
-    SetTextBuffer(&mTextPrinter, 26, 3, mUnk_1238);
+    SetTextBuffer(&mTextPrinter, 26, 3, mTextBuffer);
     SetTextFont(&mTextPrinter, LoadCommuFont()->mFont);
     SetTextColors(&mTextPrinter, 1, 2, 0);
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
@@ -3143,7 +3143,7 @@ void ModeCommu::PrintTitleAndBody(s32 pairIndex, s32 number) {
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     LoadBG0CharSub(mTextPrinter.mPixels, 32, mTextPrinter.mPixelsSize);
     gMessageTextMgr->mNumber1 = number;
-    SetTextBuffer(&mTextPrinter, 26, 16, mUnk_1238);
+    SetTextBuffer(&mTextPrinter, 26, 16, mTextBuffer);
     SetTextColors(&mTextPrinter, 3, 4, 0);
     SetTextStart(&mTextPrinter, 0, 0);
     SetTextSpacing(&mTextPrinter, 0, 0);
@@ -3154,7 +3154,7 @@ void ModeCommu::PrintTitleAndBody(s32 pairIndex, s32 number) {
 }
 
 void ModeCommu::PrintPeerSendText(s32 peer) {
-    SetTextBuffer(&mTextPrinter, 26, 3, mUnk_1238);
+    SetTextBuffer(&mTextPrinter, 26, 3, mTextBuffer);
     SetTextFont(&mTextPrinter, LoadCommuFont()->mFont);
     SetTextColors(&mTextPrinter, 1, 2, 0);
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
@@ -3164,23 +3164,23 @@ void ModeCommu::PrintPeerSendText(s32 peer) {
     PrintTextCentered(&mTextPrinter, GetKindText(gMessageTextMgr, 0x11, 0xd5003f));
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     LoadBG0CharSub(mTextPrinter.mPixels, 32, mTextPrinter.mPixelsSize);
-    SetTextBuffer(&mTextPrinter, 28, 6, mUnk_1238);
+    SetTextBuffer(&mTextPrinter, 28, 6, mTextBuffer);
     SetTextStart(&mTextPrinter, 0, 0);
     SetTextSpacing(&mTextPrinter, 0, 0);
     SetTextColors(&mTextPrinter, 3, 4, 0);
     ClearTextBuffer(&mTextPrinter);
-    gMessageTextMgr->mText1 = mReceiveBuffer->mUnk_18;
+    gMessageTextMgr->mText1 = mReceiveBuffer->mIdText;
     gMessageTextMgr->mText2 = BuildPeerIdText(GetReadyPeerId(peer));
     PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 0x11, 0xd50040));
     mTextPrinter.mPenX = 100;
-    PrintText(&mTextPrinter, mReceiveBuffer->mUnk_18);
+    PrintText(&mTextPrinter, mReceiveBuffer->mIdText);
     PrintTextNewline(&mTextPrinter);
     PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 0x11, 0xd5004c));
     mTextPrinter.mPenX = 100;
     PrintText(&mTextPrinter, BuildPeerIdText(GetReadyPeerId(peer)));
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     LoadBG0CharSub(mTextPrinter.mPixels, 0x9e0, mTextPrinter.mPixelsSize);
-    SetTextBuffer(&mTextPrinter, 28, 4, mUnk_1238);
+    SetTextBuffer(&mTextPrinter, 28, 4, mTextBuffer);
     SetTextStart(&mTextPrinter, 0, 0);
     SetTextSpacing(&mTextPrinter, 0, 0);
     ClearTextBuffer(&mTextPrinter);
@@ -3193,7 +3193,7 @@ void ModeCommu::PrintPeerSendText(s32 peer) {
 }
 
 void ModeCommu::PrintPasswordTitle() {
-    SetTextBuffer(&mTextPrinter, 26, 3, mUnk_1238);
+    SetTextBuffer(&mTextPrinter, 26, 3, mTextBuffer);
     SetTextFont(&mTextPrinter, LoadCommuFont()->mFont);
     SetTextColors(&mTextPrinter, 1, 2, 0);
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
@@ -3370,7 +3370,7 @@ FactoryBase *ModeCommu::UpdateTopMenuState(s32 touchX, s32 touchY) {
                         if ((GetHeldKeys(&gInputMgr->mInput) & 0x520) == 0x520) {
                             SetPasswordUnlocked(gGameData, 1);
                             mPasswordUnlocked = 1;
-                            mUnk_009c.Play(0x86);
+                            mStateFgmHandle.Play(0x86);
                             PrintGuideText(GetKindText(gMessageTextMgr, 17, 0x00d50028));
                             LoadMainBg1(gMenuRnet1DatName, 0, 7);
                             PrintMessageText(GetKindText(gMessageTextMgr, 17, 0x00d50053));
@@ -3385,13 +3385,13 @@ FactoryBase *ModeCommu::UpdateTopMenuState(s32 touchX, s32 touchY) {
                 if (mEntryIndex == 0 && mHasAnyDelivery == 0) {
                     if (mTimer == 0) {
                         PrintGuideText(GetKindText(gMessageTextMgr, 17, 0x00d50047));
-                        mUnk_008c.Play(0x20);
+                        mFgmHandle.Play(0x20);
                         mTimer = 90;
                     }
                 } else {
                     func_0208df44(mMenuButtons[mEntryIndex], 0, 2, 2, 0, 0);
                     mStep = 8;
-                    mUnk_008c.Play(29);
+                    mFgmHandle.Play(29);
                     if (mEntryIndex == 1) {
                         mCommuChars.SetAllStates(CHAR_STATE_LEAVE);
                         mSubBlendEnd = 16;
@@ -3403,7 +3403,7 @@ FactoryBase *ModeCommu::UpdateTopMenuState(s32 touchX, s32 touchY) {
             } else if (IsBackPressed(touchX, touchY)) {
                 func_0208df44(mBackButton, 0, 2, 1, 0, 0);
                 mStep = 10;
-                mUnk_008c.Play(0x20);
+                mFgmHandle.Play(0x20);
             }
             break;
         case 8:
@@ -3538,7 +3538,7 @@ FactoryBase *ModeCommu::UpdateTopMenuState(s32 touchX, s32 touchY) {
             break;
         case 16:
             if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
-                mUnk_008c.Play(0x20);
+                mFgmHandle.Play(0x20);
                 reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1d00;
                 for (i = 0; i < 2; i++) {
                     if (mMenuButtons[i] != 0) {
@@ -3566,7 +3566,7 @@ FactoryBase *ModeCommu::UpdateTopMenuState(s32 touchX, s32 touchY) {
             break;
         }
     }
-    UpdateMessageWindows(&mUnk_6210);
+    UpdateMessageWindows(&mWindowMgr);
     return 0;
 }
 
@@ -3654,7 +3654,7 @@ FactoryBase *ModeCommu::UpdateDeliveryListState(s32 touchX, s32 touchY) {
                     UnkStruct_0208e818 *p;
                     s32 r = (mScroll + mEntryIndex) % 5;
                     func_0208df44(mListButtons[r], 0, 2, 2, 0, 0);
-                    mUnk_008c.Play(0x23);
+                    mFgmHandle.Play(0x23);
                     PrintDeliveryDetail(mDeliveryIndices[mScroll + mEntryIndex]);
                     ShowCharacterObj(mDeliveryIndices[mScroll + mEntryIndex]);
                     mHaishinIcon->mUnk_0e4c = 3;
@@ -3665,13 +3665,13 @@ FactoryBase *ModeCommu::UpdateDeliveryListState(s32 touchX, s32 touchY) {
                     mStep = 8;
                 } else if (mTimer == 0) {
                     PrintGuideText(GetKindText(gMessageTextMgr, 17, 0x00d50048));
-                    mUnk_008c.Play(0x20);
+                    mFgmHandle.Play(0x20);
                     mTimer = 90;
                 }
             } else if (IsBackPressed(touchX, touchY)) {
                 func_0208df44(mBackButton, 0, 2, 1, 0, 0);
                 mStep = 10;
-                mUnk_008c.Play(0x20);
+                mFgmHandle.Play(0x20);
             }
             break;
         case 8: {
@@ -3765,7 +3765,7 @@ FactoryBase *ModeCommu::UpdateBeaconSearchState(s32 touchX, s32 touchY) {
                 SetErrorState(0);
                 StopBeaconDownload();
             } else {
-                mUnk_009c.Play(0x85);
+                mStateFgmHandle.Play(0x85);
                 PrintGuideText(GetKindText(gMessageTextMgr, 0x11, 0xd50006));
                 PrintBackButtonText(0xd50016);
                 SetObjPosition(mAntennaIcon, 0xf0, 0xb4);
@@ -3785,7 +3785,7 @@ FactoryBase *ModeCommu::UpdateBeaconSearchState(s32 touchX, s32 touchY) {
             if (IsBackPressed(touchX, touchY)) {
                 func_0208df44(mBackButton, 0, 2, 1, 0, 0);
                 mStep = 10;
-                mUnk_008c.Play(0x20);
+                mFgmHandle.Play(0x20);
             } else if (mTimer == 0) {
                 if (mBeaconStatus == BEACON_STATUS_FOUND || mBeaconStatus == BEACON_STATUS_DONE) {
                     if (GetBeaconInfoChunk()) {
@@ -3793,12 +3793,12 @@ FactoryBase *ModeCommu::UpdateBeaconSearchState(s32 touchX, s32 touchY) {
                         mCommuChars.SetAllStates(CHAR_STATE_MITSUKETA);
                         mMachines.Lower(0);
                         mTimer = 60;
-                        mUnk_009c.Play(0x86);
+                        mStateFgmHandle.Play(0x86);
                     }
                 } else if (mBeaconStatus == BEACON_STATUS_FAILED) {
                     SetErrorState(0);
                     mAntennaIcon->SetVisible(0);
-                    mUnk_009c.Stop(0);
+                    mStateFgmHandle.Stop(0);
                     StopBeaconDownload();
                 }
             } else if ((s8) mCommuChars.mCommuChars[0]->mUnk_2e8 == CHAR_DESC_JUNBI &&
@@ -3823,7 +3823,7 @@ FactoryBase *ModeCommu::UpdateBeaconSearchState(s32 touchX, s32 touchY) {
                     StartMainFadeToBlack(this, 60);
                     StartSubFadeToBlack(this, 60);
                     StopCurrentSoundSeq(60);
-                    mUnk_009c.Stop(0);
+                    mStateFgmHandle.Stop(0);
                     mStep = 21;
                     mAntennaIcon->SetVisible(0);
                     StopBeaconDownload();
@@ -3844,12 +3844,12 @@ FactoryBase *ModeCommu::UpdateBeaconSearchState(s32 touchX, s32 touchY) {
 }
 
 FactoryBase *ModeCommu::UpdateBeaconInfoState(s32 touchX, s32 touchY) {
-    Unk02108400C *info = GetBeaconInfoChunk();
+    BeaconInfoChunk *info = GetBeaconInfoChunk();
     switch (mStep) {
         case 0:
             mStep = 4;
             LoadMainBg1(gMenuRnet1DatName, 0, 7);
-            PrintMessageText(info->mUnk_2c);
+            PrintMessageText(info->mDeliveryText);
             PrintGuideText(GetKindText(gMessageTextMgr, 17, 0x00d50008));
             reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1f00;
             InitConfirmButton(0x00d50018, 0x80, 0x68, 0);
@@ -3858,7 +3858,7 @@ FactoryBase *ModeCommu::UpdateBeaconInfoState(s32 touchX, s32 touchY) {
             if (func_0208e8e8(&mPromptButtons) == 0) {
                 LoadMainBg1(gMenuRnet1DatName, 0, 7);
                 if (info != 0) {
-                    PrintMessageText(info->mUnk_2c);
+                    PrintMessageText(info->mDeliveryText);
                 }
                 func_0208e020(mConfirmButton, 0);
                 reg_GX_DISPCNT = reg_GX_DISPCNT & 0xffff1fff;
@@ -3870,11 +3870,11 @@ FactoryBase *ModeCommu::UpdateBeaconInfoState(s32 touchX, s32 touchY) {
             if (IsBackPressed(touchX, touchY)) {
                 func_0208df44(mBackButton, 0, 2, 1, 0, 0);
                 mStep = 10;
-                mUnk_008c.Play(0x20);
+                mFgmHandle.Play(0x20);
             } else if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
                 if (IsPointInTouchArea(mConfirmButton, touchX, touchY)) {
                     func_0208df44(mConfirmButton, 0, 2, 1, 0, 0);
-                    mUnk_008c.Play(29);
+                    mFgmHandle.Play(29);
                     mStep = 5;
                 }
             }
@@ -3882,8 +3882,8 @@ FactoryBase *ModeCommu::UpdateBeaconInfoState(s32 touchX, s32 touchY) {
         case 5:
             if (mConfirmButton->mPressTimer == 0) {
                 func_0208e020(mConfirmButton, 1);
-                if (IsDeliveryMissionUnlocked(gGameData,
-                                              ParseDeliveryIndex(info->mUnk_04) + DELIVERY_MISSION_FIRST_ID)) {
+                if (IsDeliveryMissionUnlocked(gGameData, ParseDeliveryIndex(info->mDeliveryNumberText) +
+                                                             DELIVERY_MISSION_FIRST_ID)) {
                     LoadMainBg1(gMenuRnet1DatName, 0, 7);
                     PrintMessageText(GetKindText(gMessageTextMgr, 17, 0x00d50013));
                     ShowTextWindow(1, 24, 49, 232, 134);
@@ -3963,7 +3963,7 @@ FactoryBase *ModeCommu::UpdateDownloadState(s32 touchX, s32 touchY) {
             mCommuChars.SetAllStates(CHAR_STATE_BIRIBIRI);
             mGaugeLevel = 0;
             mTimer = 15;
-            mUnk_009c.Play(0x87);
+            mStateFgmHandle.Play(0x87);
             break;
         case 3:
             if (func_0208e8e8(&mPromptButtons) == 0) {
@@ -3975,7 +3975,7 @@ FactoryBase *ModeCommu::UpdateDownloadState(s32 touchX, s32 touchY) {
             if (IsBackPressed(touchX, touchY)) {
                 func_0208df44(mBackButton, 0, 2, 1, 0, 0);
                 mStep = 10;
-                mUnk_008c.Play(0x20);
+                mFgmHandle.Play(0x20);
             } else {
                 s32 level = GetReceivedChunkCount() * 7 / GetDownloadChunkCount();
                 if (mTimer != 0) {
@@ -3995,14 +3995,14 @@ FactoryBase *ModeCommu::UpdateDownloadState(s32 touchX, s32 touchY) {
                         StopBeaconDownload();
                         SetState(COMMU_STATE_DELIVERY_SAVE);
                     } else {
-                        mUnk_009c.Stop(0);
+                        mStateFgmHandle.Stop(0);
                         StopBeaconDownload();
                         SetErrorState(1);
                     }
                 } else if (mBeaconStatus == BEACON_STATUS_FAILED || mDownloadTimer == 0) {
                     SetErrorState(0);
                     mAntennaIcon->SetVisible(0);
-                    mUnk_009c.Stop(0);
+                    mStateFgmHandle.Stop(0);
                     StopBeaconDownload();
                 } else if (level < 7 && GetBeaconLinkLevel() <= 1) {
                     SetState(COMMU_STATE_WEAK_LINK);
@@ -4022,7 +4022,7 @@ FactoryBase *ModeCommu::UpdateDownloadState(s32 touchX, s32 touchY) {
                 if (mAnswer == PROMPT_ANSWER_YES) {
                     StartMainFadeToBlack(this, 60);
                     StartSubFadeToBlack(this, 60);
-                    mUnk_009c.Stop(0);
+                    mStateFgmHandle.Stop(0);
                     StopCurrentSoundSeq(60);
                     mStep = 21;
                     mAntennaIcon->SetVisible(0);
@@ -4108,11 +4108,11 @@ FactoryBase *ModeCommu::UpdateCartridgeReadState(s32 touchX, s32 touchY) {
             if (IsBackPressed(touchX, touchY)) {
                 func_0208df44(mBackButton, 0, 2, 1, 0, 0);
                 mStep = 10;
-                mUnk_008c.Play(0x20);
+                mFgmHandle.Play(0x20);
             } else if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
                 if (IsPointInTouchArea(mConfirmButton, touchX, touchY)) {
                     func_0208df44(mConfirmButton, 0, 2, 1, 0, 0);
-                    mUnk_008c.Play(29);
+                    mFgmHandle.Play(29);
                     mStep = 5;
                 }
             }
@@ -4195,7 +4195,7 @@ FactoryBase *ModeCommu::UpdateCartridgeGaugeState(s32 touchX, s32 touchY) {
             mCommuChars.SetAllStates(CHAR_STATE_BIRIBIRI);
             mGaugeLevel = 0;
             mTimer = 15;
-            mUnk_009c.Play(0x87);
+            mStateFgmHandle.Play(0x87);
             break;
         case 3:
             if (func_0208e8e8(&mPromptButtons) == 0) {
@@ -4262,7 +4262,7 @@ static inline void SetDeliverySaveWindow0Planes(s32 planes, BOOL useEffect) {
 FactoryBase *ModeCommu::UpdateDeliverySaveState(s32 b, s32 c) {
     switch (mStep) {
         case 0:
-            mUnk_008c.Play(0x88);
+            mFgmHandle.Play(0x88);
             mCommuChars.SetAllStates(CHAR_STATE_YATTA);
             mMachines.SetMachineDesc(0);
             mMachines.mHyouji.SetDescAndLevel(1, 0);
@@ -4360,7 +4360,7 @@ FactoryBase *ModeCommu::UpdateDeliverySaveState(s32 b, s32 c) {
         case 21:
             break;
     }
-    UpdateMessageWindows(&mUnk_6210);
+    UpdateMessageWindows(&mWindowMgr);
     return 0;
 }
 
@@ -4386,7 +4386,7 @@ FactoryBase *ModeCommu::UpdateWeakLinkState(s32 b, s32 c) {
                     mWeakLinkIcon->SetVisible(0);
                     HideTextWindow();
                     mAntennaIcon->SetVisible(0);
-                    mUnk_009c.Stop(0);
+                    mStateFgmHandle.Stop(0);
                     StopBeaconDownload();
                     SetErrorState(0);
                 }
@@ -4426,10 +4426,10 @@ FactoryBase *ModeCommu::UpdateErrorState(s32 b, s32 c) {
             }
             if (IsBackPressed(b, c)) {
                 func_0208df44(mBackButton, 0, 2, 1, 0, 0);
-                mUnk_008c.Play(0x20);
+                mFgmHandle.Play(0x20);
                 mStep = 10;
             } else if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
-                mUnk_008c.Play(0x20);
+                mFgmHandle.Play(0x20);
                 mStep = 10;
             }
             break;
@@ -4481,7 +4481,7 @@ FactoryBase *ModeCommu::UpdateSaveErrorState(s32 b, s32 c) {
         case 4:
             break;
     }
-    UpdateMessageWindows(&mUnk_6210);
+    UpdateMessageWindows(&mWindowMgr);
     return 0;
 }
 
@@ -4543,13 +4543,13 @@ FactoryBase *ModeCommu::UpdateEggReportState(s32 b, s32 c) {
                 mMainScrollState = SCROLL_STATE_OUT;
                 mSubScrollState = SCROLL_STATE_OUT;
                 mStep = 11;
-                mUnk_008c.Play(0x20);
+                mFgmHandle.Play(0x20);
             } else if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
                 mEggs.SetAllStates(8);
                 mMainScrollState = SCROLL_STATE_OUT;
                 mSubScrollState = SCROLL_STATE_OUT;
                 mStep = 9;
-                mUnk_008c.Play(0x1d);
+                mFgmHandle.Play(0x1d);
             }
             break;
         case 9:
@@ -4606,13 +4606,13 @@ FactoryBase *ModeCommu::UpdatePeerSearchState(s32 b, s32 c) {
                     mMainScrollState = SCROLL_STATE_OUT;
                     mSubScrollState = SCROLL_STATE_OUT;
                     mStep = 10;
-                    mUnk_008c.Play(0x20);
+                    mFgmHandle.Play(0x20);
                 } else if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
                     if (IsPointInTouchArea(mStartButton, b, c)) {
                         func_0208df44(mStartButton, 0, 2, 1, 0, 0);
                         mSubScrollState = SCROLL_STATE_OUT;
                         mStep = 5;
-                        mUnk_008c.Play(29);
+                        mFgmHandle.Play(29);
                     }
                 }
             }
@@ -4636,7 +4636,7 @@ FactoryBase *ModeCommu::UpdatePeerSearchState(s32 b, s32 c) {
                 PrintTitleAndBody(10, 0);
                 mSubScrollState = SCROLL_STATE_IN;
                 mStep = 7;
-                mUnk_009c.Play(0x85);
+                mStateFgmHandle.Play(0x85);
                 mTimer = 0xe10;
                 mPeerStep = 1;
                 SetupWireless();
@@ -4654,7 +4654,7 @@ FactoryBase *ModeCommu::UpdatePeerSearchState(s32 b, s32 c) {
                     mMainScrollState = SCROLL_STATE_OUT;
                     mSubScrollState = SCROLL_STATE_OUT;
                     mStep = 10;
-                    mUnk_008c.Play(0x20);
+                    mFgmHandle.Play(0x20);
                     if (mWirelessRunning != 0) {
                         RequestWirelessEnd();
                     }
@@ -4667,7 +4667,7 @@ FactoryBase *ModeCommu::UpdatePeerSearchState(s32 b, s32 c) {
                             StartReadyReceive();
                             PrintStatusText(GetKindText(gMessageTextMgr, 17, 0x00d50032));
                             PrintTitleAndBody(11, 0);
-                            mUnk_008c.Play(0x86);
+                            mFgmHandle.Play(0x86);
                             mTimer = 0x1c20;
                             mPeerStep = 4;
                         } else {
@@ -4677,7 +4677,7 @@ FactoryBase *ModeCommu::UpdatePeerSearchState(s32 b, s32 c) {
                                 PrintStatusText(GetKindText(gMessageTextMgr, 17, 0x00d50033));
                                 mPeerStep = 6;
                                 mTimer = 60;
-                                mUnk_009c.Stop(0);
+                                mStateFgmHandle.Stop(0);
                                 if (mWirelessRunning != 0) {
                                     RequestWirelessEnd();
                                 }
@@ -4691,12 +4691,12 @@ FactoryBase *ModeCommu::UpdatePeerSearchState(s32 b, s32 c) {
                             PrintStatusText(GetKindText(gMessageTextMgr, 17, 0x00d50034));
                             mPeerStep = 7;
                             mTimer = 60;
-                            mUnk_009c.Stop(0);
+                            mStateFgmHandle.Stop(0);
                             if (mWirelessRunning != 0) {
                                 RequestWirelessEnd();
                             }
                         } else if (CountReadyPeers()) {
-                            mUnk_008c.Play(0x39);
+                            mFgmHandle.Play(0x39);
                             PrintStatusText(GetKindText(gMessageTextMgr, 17, 0x00d5004b));
                             mTimer = 30;
                             mPeerStep = 5;
@@ -4708,7 +4708,7 @@ FactoryBase *ModeCommu::UpdatePeerSearchState(s32 b, s32 c) {
                                 mTimer -= 1;
                             } else if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
                                 s32 r;
-                                mUnk_008c.Play(29);
+                                mFgmHandle.Play(29);
                                 r = CountReadyPeers();
                                 if (r == 1) {
                                     mPeerCount = 0;
@@ -4726,7 +4726,7 @@ FactoryBase *ModeCommu::UpdatePeerSearchState(s32 b, s32 c) {
                             PrintStatusText(GetKindText(gMessageTextMgr, 17, 0x00d50034));
                             mPeerStep = 7;
                             mTimer = 60;
-                            mUnk_009c.Stop(0);
+                            mStateFgmHandle.Stop(0);
                             if (mWirelessRunning != 0) {
                                 RequestWirelessEnd();
                             }
@@ -4740,7 +4740,7 @@ FactoryBase *ModeCommu::UpdatePeerSearchState(s32 b, s32 c) {
                             mMainScrollState = SCROLL_STATE_OUT;
                             mSubScrollState = SCROLL_STATE_OUT;
                             mStep = 10;
-                            mUnk_008c.Play(0x20);
+                            mFgmHandle.Play(0x20);
                         }
                         break;
                 }
@@ -4765,7 +4765,7 @@ FactoryBase *ModeCommu::UpdatePeerSearchState(s32 b, s32 c) {
             }
             break;
         case 10:
-            mUnk_009c.Stop(0);
+            mStateFgmHandle.Stop(0);
             mStep = 11;
             break;
         case 11:
@@ -4843,12 +4843,12 @@ FactoryBase *ModeCommu::UpdatePeerListState(s32 b, s32 c) {
                 DisconnectOtherPeers(mPeerIds[mPeerCount]);
                 func_0208df44(mListButtons[(mScroll + mEntryIndex) % 5], 0, 2, 2, 0, 0);
                 mStep = 5;
-                mUnk_008c.Play(0x23);
+                mFgmHandle.Play(0x23);
             } else if (IsBackPressed(b, c)) {
                 func_0208df44(mBackButton, 0, 2, f, 0, 0);
                 mSubScrollState = f;
                 mStep = 10;
-                mUnk_008c.Play(0x20);
+                mFgmHandle.Play(0x20);
             }
             break;
         case 5:
@@ -4957,14 +4957,14 @@ FactoryBase *ModeCommu::UpdatePeerListState(s32 b, s32 c) {
                     mTimer--;
                 } else if (IsBackPressed(b, c)) {
                     func_0208df44(mBackButton, 0, 2, f, 0, 0);
-                    mUnk_008c.Play(0x20);
+                    mFgmHandle.Play(0x20);
                     mMainScrollState = f;
                     if (mSubScrollX != 0x100) {
                         mSubScrollState = f;
                     }
                     mStep = 11;
                 } else if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
-                    mUnk_008c.Play(0x20);
+                    mFgmHandle.Play(0x20);
                     mMainScrollState = f;
                     if (mSubScrollX != 0x100) {
                         mSubScrollState = f;
@@ -5041,12 +5041,12 @@ FactoryBase *ModeCommu::UpdatePeerConfirmState(s32 touchX, s32 touchY) {
             } else if (IsBackPressed(touchX, touchY)) {
                 func_0208df44(mBackButton, 0, 2, 1, 0, 0);
                 mStep = 10;
-                mUnk_008c.Play(0x20);
+                mFgmHandle.Play(0x20);
             } else if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
                 if (IsPointInTouchArea(mConfirmButton, touchX, touchY)) {
                     func_0208df44(mConfirmButton, 0, 2, 1, 0, 0);
                     mStep = 5;
-                    mUnk_008c.Play(0x1d);
+                    mFgmHandle.Play(0x1d);
                 }
             }
             break;
@@ -5103,14 +5103,14 @@ FactoryBase *ModeCommu::UpdatePeerConfirmState(s32 touchX, s32 touchY) {
                     mTimer--;
                 } else if (IsBackPressed(touchX, touchY)) {
                     func_0208df44(mBackButton, 0, 2, 1, 0, 0);
-                    mUnk_008c.Play(0x20);
+                    mFgmHandle.Play(0x20);
                     mMainScrollState = SCROLL_STATE_OUT;
                     if (mSubScrollX != 0x100) {
                         mSubScrollState = SCROLL_STATE_OUT;
                     }
                     mStep = 21;
                 } else if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
-                    mUnk_008c.Play(0x20);
+                    mFgmHandle.Play(0x20);
                     mMainScrollState = SCROLL_STATE_OUT;
                     if (mSubScrollX != 0x100) {
                         mSubScrollState = SCROLL_STATE_OUT;
@@ -5230,17 +5230,17 @@ FactoryBase *ModeCommu::UpdatePeerSendState(s32 touchX, s32 touchY) {
         case 1:
             if (mMainScrollState == 0) {
                 if (--mTimer == 0) {
-                    mUnk_009c.Play(0x85);
+                    mStateFgmHandle.Play(0x85);
                     zero = 0;
                     MIi_CpuClear16(zero, mSendBuffer, 4);
                     idNumber = gGameData->mRandomPlayerId;
                     record = &gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]];
                     name = record->mName;
                     for (i = 0; name[i] != 0; i++) {
-                        mSendBuffer->mUnk_00[i] = name[i];
+                        mSendBuffer->mName[i] = name[i];
                     }
                     for (i = 0; i < 8; i++) {
-                        mSendBuffer->mUnk_18[7 - i] = idNumber % 10 + 48;
+                        mSendBuffer->mIdText[7 - i] = idNumber % 10 + 48;
                         idNumber = idNumber / 10;
                     }
                     StartTransferSend(mSendBuffer, 4, 1);
@@ -5251,7 +5251,7 @@ FactoryBase *ModeCommu::UpdatePeerSendState(s32 touchX, s32 touchY) {
             break;
         case 4:
             if (IsTransferSendDone()) {
-                mUnk_009c.Stop(0);
+                mStateFgmHandle.Stop(0);
                 mEggs.SetAllStates(7);
                 PrintBackButtonText(0xd50015);
                 SetStampSent(gGameData);
@@ -5261,7 +5261,7 @@ FactoryBase *ModeCommu::UpdatePeerSendState(s32 touchX, s32 touchY) {
                     if (mWirelessRunning != 0) {
                         RequestWirelessEnd();
                     }
-                    mUnk_009c.Stop(0);
+                    mStateFgmHandle.Stop(0);
                     mStep = 18;
                     mMainScrollState = SCROLL_STATE_OUT;
                     mEggs.SetAllStates(8);
@@ -5313,7 +5313,7 @@ FactoryBase *ModeCommu::UpdatePeerSendState(s32 touchX, s32 touchY) {
                     case 3:
                     case 4:
                     case 5:
-                        mUnk_009c.Stop(0);
+                        mStateFgmHandle.Stop(0);
                         SetSaveErrorState();
                         break;
                     default:
@@ -5327,7 +5327,7 @@ FactoryBase *ModeCommu::UpdatePeerSendState(s32 touchX, s32 touchY) {
                 }
             } else {
                 if (--mTimer == 0) {
-                    mUnk_009c.Stop(0);
+                    mStateFgmHandle.Stop(0);
                     if (mWirelessRunning != 0) {
                         RequestWirelessEnd();
                     }
@@ -5364,13 +5364,13 @@ FactoryBase *ModeCommu::UpdatePeerSendState(s32 touchX, s32 touchY) {
                     }
                 } else {
                     if (IsBackPressed(touchX, touchY)) {
-                        mUnk_008c.Play(0x20);
+                        mFgmHandle.Play(0x20);
                         func_0208df44(mBackButton, 0, 2, 1, 0, 0);
                         mMainScrollState = SCROLL_STATE_OUT;
                         mSubScrollState = SCROLL_STATE_OUT;
                         mStep = 11;
                     } else if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
-                        mUnk_008c.Play(0x20);
+                        mFgmHandle.Play(0x20);
                         mMainScrollState = SCROLL_STATE_OUT;
                         mSubScrollState = SCROLL_STATE_OUT;
                         mStep = 11;
@@ -5390,14 +5390,14 @@ FactoryBase *ModeCommu::UpdatePeerSendState(s32 touchX, s32 touchY) {
                     }
                 } else {
                     if (IsBackPressed(touchX, touchY)) {
-                        mUnk_008c.Play(0x20);
+                        mFgmHandle.Play(0x20);
                         func_0208df44(mBackButton, 0, 2, 1, 0, 0);
                         StartMainFadeToBlack(this, 60);
                         StartSubFadeToBlack(this, 60);
                         StopCurrentSoundSeq(60);
                         mStep = 21;
                     } else if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
-                        mUnk_008c.Play(0x20);
+                        mFgmHandle.Play(0x20);
                         StartMainFadeToBlack(this, 60);
                         StartSubFadeToBlack(this, 60);
                         StopCurrentSoundSeq(60);
@@ -5471,7 +5471,7 @@ FactoryBase *ModeCommu::UpdatePasswordEntryState(s32 touchX, s32 touchY) {
                 mMainScrollState = SCROLL_STATE_OUT;
                 mSubScrollState = SCROLL_STATE_OUT;
                 mStep = 11;
-                mUnk_008c.Play(0x20);
+                mFgmHandle.Play(0x20);
             } else {
                 if (done != 0) {
                     mPasswordKeys->mEnabled = 0;
@@ -5496,7 +5496,7 @@ FactoryBase *ModeCommu::UpdatePasswordEntryState(s32 touchX, s32 touchY) {
                 mMainScrollState = SCROLL_STATE_OUT;
                 mSubScrollState = SCROLL_STATE_OUT;
                 mStep = 11;
-                mUnk_008c.Play(0x20);
+                mFgmHandle.Play(0x20);
             } else if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
                 y = 0;
                 MIi_CpuClear16(y, mPassword, 26);
@@ -5567,7 +5567,7 @@ FactoryBase *ModeCommu::UpdatePasswordAcceptState(s32 b, s32 c) {
                 if (--mTimer == 0) {
                     mMachines.SetMachineDesc(1);
                     PrintGuideText(GetKindText(gMessageTextMgr, 17, 0x00d50009));
-                    mUnk_009c.Play(0x87);
+                    mStateFgmHandle.Play(0x87);
                     mTimer = 0;
                     mStep = 4;
                 }
@@ -5599,8 +5599,8 @@ FactoryBase *ModeCommu::UpdatePasswordSaveState(s32 b, s32 c) {
     }
     switch (mStep) {
         case 0:
-            mUnk_009c.Stop(0);
-            mUnk_008c.Play(0x88);
+            mStateFgmHandle.Stop(0);
+            mFgmHandle.Play(0x88);
             mCommuChars.SetAllStates(CHAR_STATE_YATTA);
             mMachines.SetMachineDesc(0);
             mMachines.mHyouji.SetDescAndLevel(1, 0);
@@ -5677,13 +5677,13 @@ FactoryBase *ModeCommu::UpdatePasswordSaveState(s32 b, s32 c) {
         case 21:
             break;
     }
-    UpdateMessageWindows(&mUnk_6210);
+    UpdateMessageWindows(&mWindowMgr);
     return 0;
 }
 
 void ModeCommu::SetState(u8 state) {
-    mPrevState = mUnk_bd6c;
-    mUnk_bd6c = state;
+    mPrevState = mState;
+    mState = state;
     mStep = 0;
     mEntryIndex = -1;
     mTimer = 0;
@@ -5761,13 +5761,13 @@ BOOL ModeCommu::UpdatePrompt() {
         switch (r) {
             case 14:
             case 35:
-                mUnk_008c.Play(33);
+                mFgmHandle.Play(33);
                 func_0208e938(&mPromptButtons, (u8) r, 6, 6, 2, 10, 5);
                 mAnswer = PROMPT_ANSWER_YES;
                 return TRUE;
             case 15:
             case 36:
-                mUnk_008c.Play(32);
+                mFgmHandle.Play(32);
                 func_0208e938(&mPromptButtons, (u8) r, 6, 6, 2, 10, 5);
                 mAnswer = PROMPT_ANSWER_NO;
                 return TRUE;
@@ -5886,7 +5886,7 @@ void ModeCommu::UpdateList(s32 touchX, s32 touchY, u16 **names) {
         }
         mListMoving = 1;
         if (mScrollBar.mUnk_18 != 0) {
-            mUnk_008c.Play(0x25);
+            mFgmHandle.Play(0x25);
         }
     } else {
         mEntryIndex = GetTouchedListButton(touchX, touchY);

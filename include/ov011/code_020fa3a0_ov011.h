@@ -74,7 +74,7 @@ public:
     /* 078 */ TravelTitleLoadedBillboard mTitleMainStar;
     /* 08c */ TravelTitleUploadedBillboard mShine;
     /* 0a0 */ TravelTitleLoadedBillboard mPokemonA;
-    /* 0b4 */ DataFileCache mUnk_0b4;
+    /* 0b4 */ DataFileCache mDataFileCache;
     /* 0bc */ ObjBase mPlayerObj;
     /* 10c */ ObjBase mSparkObj;
     /* 15c */ u32 mElapsedFrames;

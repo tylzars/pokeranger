@@ -1680,7 +1680,7 @@ u32 GetBeaconDownloadWorkSize() {
     return 0x1300;
 }
 
-Unk02108400C *GetBeaconInfoChunk() {
+BeaconInfoChunk *GetBeaconInfoChunk() {
     if (gBeaconDownload->mHasInfoChunk != 0) {
         return &gBeaconDownload->mInfoChunk;
     }

@@ -77,14 +77,14 @@ public:
     /* 00ac */ SaveData mSaveData;
     /* 3180 */ BgMgr mBgMgr;
     /* 31d0 */ FontHolder mFont;
-    /* 31d4 */ ModeMessageArgs mUnk_31d4;
+    /* 31d4 */ ModeMessageArgs mMessageArgs;
     /* 3200 */ MessageTextMgr mMessages;
     /* 3230 */ MessageWindowMgr mWindowMgr;
     /* 329c */ MessageWindow *mMessageWindow;
     /* 32a0 */ u8 mScreenMap[0x800];
     /* 3aa0 */ void *mCharmakeBackFile;
     /* 3aa4 */ Bg mCharmakeBackBg;
-    /* 3acc */ BillboardPool mUnk_3acc;
+    /* 3acc */ BillboardPool mBillboardPool;
     /* 90d4 */ DistselectPlayer mHeroIcon;
     /* 93c4 */ DistselectPlayer mHeroineIcon;
     /* 96b4 */ UnkStruct_0208eebc mPromptButtons;

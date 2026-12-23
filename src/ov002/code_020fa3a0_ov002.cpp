@@ -574,10 +574,11 @@ ModeFieldInit::ModeFieldInit() {
 }
 
 ModeField::ModeField()
-    : mUnk_00d0(0), mUnk_b974(0), mUnk_b980(-0x10000), mUnk_b984(-0x10000), mUnk_b988(-0x10000), mUnk_b98c(0),
-      mUnk_b98d(0), mUnk_b98e(0), mExitRequested(0), mMessagesDisabled(0), mTouchDragDisabled(0), mMenuSaveEnabled(1),
-      mHpGaugeHidden(0), mHpGaugeHideRequested(0), mUnk_b99d(0), mHpGaugeShowRequested(0), mHpGaugeEnabled(0),
-      mHpGaugeShowNowRequested(0), mHpGaugeShowTimer(0), mFreezeFlags(0), mSaveData(0), mTelop(0) {
+    : mMissionState(0), mMenuOpenMode(0), mCurrentSoundSeqId(-0x10000), mBaseSoundSeqId(-0x10000),
+      mOverrideSoundSeqId(-0x10000), mHoldBaseSoundSeq(0), mMapFrozen(0), mMapUpdateFrozen(0), mExitRequested(0),
+      mMessagesDisabled(0), mTouchDragDisabled(0), mMenuSaveEnabled(1), mHpGaugeHidden(0), mHpGaugeHideRequested(0),
+      mUnk_b99d(0), mHpGaugeShowRequested(0), mHpGaugeEnabled(0), mHpGaugeShowNowRequested(0), mHpGaugeShowTimer(0),
+      mFreezeFlags(0), mSaveData(0), mTelop(0) {
     s32 *q = &gGameData->mUnk_7448;
     q[0] = q[6];
     q[1] = q[7];
@@ -596,7 +597,7 @@ ModeField::ModeField()
 ModeField::~ModeField() {
     MissionState *p;
     delete mMenuMgr;
-    p = mUnk_00d0;
+    p = mMissionState;
     if (p != 0) {
         if (p != 0) {
             ReleaseMissionState(p);
@@ -637,13 +638,13 @@ void ModeField::FillSaveData(SaveData *saveData) {
         saveData->mMapNameId = player->mMap->mParams->mNameTextIndex;
     }
     saveData->mSoundSeqs.mIsWritten = 1;
-    saveData->mSoundSeqs.mSoundSeqId = mUnk_b980;
-    saveData->mSoundSeqs.mBaseSoundSeqId = mUnk_b984;
-    saveData->mSoundSeqs.mOverrideSoundSeqId = mUnk_b988;
+    saveData->mSoundSeqs.mSoundSeqId = mCurrentSoundSeqId;
+    saveData->mSoundSeqs.mBaseSoundSeqId = mBaseSoundSeqId;
+    saveData->mSoundSeqs.mOverrideSoundSeqId = mOverrideSoundSeqId;
     saveData->mSoundSeqs.mMenuSaveEnabled = mMenuSaveEnabled;
     mPlayers[0]->StoreScriptFields(saveData);
-    if (mUnk_00d0 != 0) {
-        SaveMissionState(mUnk_00d0, saveData);
+    if (mMissionState != 0) {
+        SaveMissionState(mMissionState, saveData);
     }
     CopyOutMapObjectRecords(&mMapObjectRecords, saveData);
     SaveMapRandomValue(&mMapMgr, saveData);
@@ -699,7 +700,7 @@ void ModeField::FinishMission() {
         v = 0;
     }
     playerIndex = gGameData->mLocalPlayerIndex;
-    mUnk_b988 = -0x10000;
+    mOverrideSoundSeqId = -0x10000;
     ResetPlayerValues(playerIndex);
     record = &gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[playerIndex]];
     if (v > 0x1000) {
@@ -904,25 +905,25 @@ void SaveDataView::ResetForNextMission(s32 missionId) {
     if (mIsPartyWritten != 0) {
         count = mMemberCount;
         for (; count > i; i++) {
-            if (mMembers[i].mUnk_00 != 0) {
-                if (mMembers[i].mUnk_04.mUnk_00[1] == 1) {
+            if (mMembers[i].mIsPlayer != 0) {
+                if (mMembers[i].mMemberWords.mWords[1] == 1) {
                     continue;
                 }
             }
-            if (mMembers[i].mUnk_3a == 0xff00) {
+            if (mMembers[i].mCharacterId == 0xff00) {
                 continue;
             }
-            if (mMembers[i].mUnk_00 == 0) {
+            if (mMembers[i].mIsPlayer == 0) {
                 continue;
             }
             j = i;
             k = count - 1;
             for (; j < k; j++) {
-                mMembers[j].mUnk_00 = mMembers[j + 1].mUnk_00;
+                mMembers[j].mIsPlayer = mMembers[j + 1].mIsPlayer;
                 mMembers[j].mRecalled = mMembers[j + 1].mRecalled;
-                mMembers[j].mUnk_04 = mMembers[j + 1].mUnk_04;
-                mMembers[j].mUnk_38 = mMembers[j + 1].mUnk_38;
-                mMembers[j].mUnk_3a = mMembers[j + 1].mUnk_3a;
+                mMembers[j].mMemberWords = mMembers[j + 1].mMemberWords;
+                mMembers[j].mTalkScriptId = mMembers[j + 1].mTalkScriptId;
+                mMembers[j].mCharacterId = mMembers[j + 1].mCharacterId;
                 mMembers[j].mUnk_3c = mMembers[j + 1].mUnk_3c;
             }
             count--;
@@ -945,7 +946,7 @@ void SaveDataView::ResetForNextMission(s32 missionId) {
         mVariables[i] = 0;
     }
     for (j = 0; j < 32; j++) {
-        mUnk_15c4[j] = 0;
+        mPlayerVariables[j] = 0;
     }
 }
 
@@ -1007,7 +1008,7 @@ FactoryBase *ModeField::UpdateMode() {
         saveData = GetSaveData(gGameData);
         g = gGameData;
         g->mPlayerRecords[g->mPlayerRecordIndices[g->mLocalPlayerIndex]].mVariables[202] = 0;
-        p = mUnk_00d0;
+        p = mMissionState;
         if (p != 0) {
             if (p != 0) {
                 ReleaseMissionState(p);
@@ -1021,9 +1022,9 @@ FactoryBase *ModeField::UpdateMode() {
         DetachAllPartiesFromSpawns();
         r6 = 0;
         if (saveData->mSoundSeqs.mIsWritten != 0) {
-            mUnk_b980 = saveData->mSoundSeqs.mUnk_raw[1];
-            mUnk_b984 = saveData->mSoundSeqs.mUnk_raw[2];
-            mUnk_b988 = saveData->mSoundSeqs.mUnk_raw[3];
+            mCurrentSoundSeqId = saveData->mSoundSeqs.mUnk_raw[1];
+            mBaseSoundSeqId = saveData->mSoundSeqs.mUnk_raw[2];
+            mOverrideSoundSeqId = saveData->mSoundSeqs.mUnk_raw[3];
             r6 = 1;
             mMenuSaveEnabled = saveData->mSoundSeqs.mMenuSaveEnabled;
         }
@@ -1046,7 +1047,7 @@ FactoryBase *ModeField::UpdateMode() {
             if (p != 0) {
                 p = InitMissionState(p, (MissionState *) &l, saveData);
             }
-            mUnk_00d0 = p;
+            mMissionState = p;
             CopyInMapObjectRecords(&mMapObjectRecords, saveData);
             ApplyPlayerSaveData(saveData);
             if (saveData->mSoundSeqs.mIsWritten != 0) {
@@ -1058,20 +1059,20 @@ FactoryBase *ModeField::UpdateMode() {
             SetMenuStatus(gGameData->mParties);
             ResetSaveData(gGameData);
             if (r6 != 0) {
-                StartSoundSeqById(mUnk_b980, 0);
+                StartSoundSeqById(mCurrentSoundSeqId, 0);
             } else {
                 Map *c = mPlayers[gGameData->mLocalPlayerIndex]->mMap;
                 Unk0210a8c0C m = (Unk0210a8c0C) c->mMapId;
                 s32 t = GetMapSoundSeqId(gMapMgr, m, c);
-                if (mUnk_00d0 != 0) {
-                    s32 u = func_0201c43c(mUnk_00d0);
+                if (mMissionState != 0) {
+                    s32 u = func_0201c43c(mMissionState);
                     if (u == 0x270f) {
                         t = 0x11000;
                     } else if (u != 0) {
                         t = u;
                     }
                 }
-                if (l.mUnk_00[0] != 0x1012) {
+                if (l.mWords[0] != 0x1012) {
                     SetBaseSoundSeq(t, 0);
                 }
             }
@@ -1101,7 +1102,7 @@ FactoryBase *ModeField::UpdateMode() {
         ResetPlayerValues(gGameData->mLocalPlayerIndex);
         g = gGameData;
         g->mPlayerRecords[g->mPlayerRecordIndices[g->mLocalPlayerIndex]].mVariables[202] = 1;
-        p = mUnk_00d0;
+        p = mMissionState;
         if (p != 0) {
             if (p != 0) {
                 ReleaseMissionState(p);
@@ -1122,7 +1123,7 @@ FactoryBase *ModeField::UpdateMode() {
         if (p != 0) {
             p = InitMissionState(p, (MissionState *) &l, 0);
         }
-        mUnk_00d0 = p;
+        mMissionState = p;
         x = gMissionState;
         x->mUnk_18 = a;
         x->mUnk_1c = b;
@@ -1136,7 +1137,7 @@ FactoryBase *ModeField::UpdateMode() {
         mState = MODE_FIELD_STATE_PLAY;
     }
     if (mState == MODE_FIELD_STATE_PLAY) {
-        UpdateMissionScripts(mUnk_00d0);
+        UpdateMissionScripts(mMissionState);
         if (mExitRequested != 0) {
             if (mState != MODE_FIELD_STATE_FADE_OUT) {
                 StartMainFadeToBlack(this, 30);
@@ -1246,9 +1247,9 @@ FactoryBase *ModeField::UpdateMode() {
             f = 1;
         }
     }
-    if (mUnk_b98d != 0 || e != 0) {
+    if (mMapFrozen != 0 || e != 0) {
         mMapMgr.UpdateMapCamerasAndVolume();
-    } else if (mUnk_b98e != 0 || f != 0) {
+    } else if (mMapUpdateFrozen != 0 || f != 0) {
         mMapMgr.AnimateMapsOnly();
     } else {
         mMapMgr.UpdateAndAnimateMaps();
@@ -1302,9 +1303,9 @@ BOOL IsAllowedCharacter(Character *character) {
 }
 
 static inline void CopyWordsToVec(Vec3 *dest, const Unk020ffd24A &words) {
-    dest->x = words.mUnk_00[0];
-    dest->y = words.mUnk_00[1];
-    dest->z = words.mUnk_00[2];
+    dest->x = words.mWords[0];
+    dest->y = words.mWords[1];
+    dest->z = words.mWords[2];
 }
 
 // TRUE when a wall lies between the player and the touched point or character.
@@ -1344,9 +1345,9 @@ BOOL IsTouchPathBlocked(s32 playerIndex, Unk020346f0D *touchPos, Character *char
                 touchMapPos.y = 0;
                 touchMapPos.z = map->mOrigin.y + (map->mLookAtInMap.z + ((touchPos->mY - 0x60) << 9));
                 targetWords = *(Unk020ffd24A *) &touchMapPos;
-                targetPos.x = targetWords.mUnk_00[0];
-                targetPos.y = targetWords.mUnk_00[1];
-                targetPos.z = targetWords.mUnk_00[2];
+                targetPos.x = targetWords.mWords[0];
+                targetPos.y = targetWords.mWords[1];
+                targetPos.z = targetWords.mWords[2];
             }
             playerPos = *(Unk020ffd24A *) GetPlayerCharacter(&gGameData->mParties[playerIndex])->GetPosition();
             toTarget = targetPos;
@@ -3070,7 +3071,7 @@ void ModeField::RequestCaptureEnd(s32 playerIndex) {
 }
 
 void ModeField::SetOverrideSoundSeq(s32 a, s32 b) {
-    mUnk_b988 = a;
+    mOverrideSoundSeqId = a;
     if (a != 0xffff0000) {
         ModeField::StartSoundSeqById(a, b);
     } else {
@@ -3079,25 +3080,25 @@ void ModeField::SetOverrideSoundSeq(s32 a, s32 b) {
 }
 
 void ModeField::SetBaseSoundSeq(s32 a, s32 b) {
-    mUnk_b984 = a;
-    if (mUnk_b98c == 0) {
-        if (mUnk_b988 != 0xffff0000) {
-            a = mUnk_b988;
+    mBaseSoundSeqId = a;
+    if (mHoldBaseSoundSeq == 0) {
+        if (mOverrideSoundSeqId != 0xffff0000) {
+            a = mOverrideSoundSeqId;
         }
         ModeField::StartSoundSeqById(a, b);
     }
 }
 
 void ModeField::StartSoundSeqById(s32 a, s32 b) {
-    if (mUnk_b980 != a || gModeMgr->IsModeSoundSeqPlaying() == 0) {
-        mUnk_b980 = a;
+    if (mCurrentSoundSeqId != a || gModeMgr->IsModeSoundSeqPlaying() == 0) {
+        mCurrentSoundSeqId = a;
         ModeBase::StartSoundSeqById(a, b);
     }
 }
 
 void ModeField::StopCurrentSoundSeq(s32 a) {
     ModeBase::StopCurrentSoundSeq(a);
-    mUnk_b980 = 0xffff0000;
+    mCurrentSoundSeqId = 0xffff0000;
 }
 
 CaptureRequest ModeField::MakeCaptureRequest(const Vec3 *center, Character *character) {
@@ -3584,7 +3585,7 @@ void ModeField::OpenPlayerMenu(u8 playerIndex, s32 c) {
             if (c != 0) {
                 RequestMenu(11, 0, 0, 0);
             } else {
-                RequestMenu(10, 0, 0, mUnk_b974 == 1);
+                RequestMenu(10, 0, 0, mMenuOpenMode == 1);
             }
         } else {
             if (c != 0) {
@@ -3905,7 +3906,7 @@ void LoadPlayerMap(FieldPlayer *fieldPlayer, SaveData *saveData) {
         fieldPlayer->mMap = CreateMissionMap(gMissionState);
         AddStatEntry(gPlayStats, 0x41000000, fieldPlayer->mUnk_1cC->mParams->mStatIndex, 1);
     }
-    if (fieldPlayer->mModeField->mUnk_00d0->mMissionId != 0x1012) {
+    if (fieldPlayer->mModeField->mMissionState->mMissionId != 0x1012) {
         LoadMapSoundGroup(fieldPlayer->mUnk_1cC);
     }
     MapSnatch *map = fieldPlayer->mUnk_1cC;
@@ -5472,7 +5473,7 @@ s32 UpdateFieldPlayer(FieldPlayer *a) {
                 i = a->mModeField->GetSoundSeqId();
                 {
                     s32 j = GetMapSoundSeqId(gMapMgr, g, NULL);
-                    i = a->mModeField->mUnk_b988 == 0xffff0000 && i != j ? 1 : 0;
+                    i = a->mModeField->mOverrideSoundSeqId == 0xffff0000 && i != j ? 1 : 0;
                 }
                 if (a->mMap->mIsCompe != 0 && a->mCompeScriptId != 0) {
                     i = 0;
@@ -5599,7 +5600,7 @@ s32 UpdateFieldPlayer(FieldPlayer *a) {
             }
             g = a->mMap->GetMapStatIndex();
             AddStatEntry(GetPlayStats(), 0x41000000, g, 1);
-            a->mModeField->mUnk_b98c = 1;
+            a->mModeField->mHoldBaseSoundSeq = 1;
             a->mModeField->SetBaseSoundSeq(GetMapSoundSeqId(gMapMgr, GetFieldMapId(a->mMap), a->mMap), 0);
             if (a->mUsesArrivalRecord != 0) {
                 if (record->mBgAnimScript != NULL) {
@@ -5730,8 +5731,8 @@ s32 UpdateFieldPlayer(FieldPlayer *a) {
         }
         case FIELD_PLAYER_STATE_MAP_ARRIVE_WAIT: {
             Player *p;
-            if (a->mModeField->mUnk_b98c != 0 && GetMainScreenFadeRemaining(a->mModeField) < 15) {
-                a->mModeField->mUnk_b98c = 0;
+            if (a->mModeField->mHoldBaseSoundSeq != 0 && GetMainScreenFadeRemaining(a->mModeField) < 15) {
+                a->mModeField->mHoldBaseSoundSeq = 0;
                 if (a->IsTelopDone() != 0) {
                     a->mModeField->SetBaseSoundSeq(a->mModeField->GetBaseSoundSeqId(), 0);
                 }
@@ -6900,7 +6901,7 @@ s32 UpdateFieldPlayer(FieldPlayer *a) {
             if (a->mModeField->IsScreenTelopDone() != 0) {
                 break;
             }
-            a->mModeField->mUnk_b98c = 0;
+            a->mModeField->mHoldBaseSoundSeq = 0;
             a->mModeField->SetBaseSoundSeq(a->mModeField->GetBaseSoundSeqId(), 0);
             a->mModeField->SetFreezeFlag8(0, 0);
             a->mModeField->StartScreenTelop(TELOP_ID_NONE, 0);
@@ -7207,7 +7208,7 @@ s32 UpdateFieldPlayer(FieldPlayer *a) {
                 SetVariable(gMissionState, 0x1000d7, 0);
             }
             gModeMgr->UnloadSoundGroupsFromKind2();
-            a->mSavedSoundSeqId = a->mModeField->mUnk_b980;
+            a->mSavedSoundSeqId = a->mModeField->mCurrentSoundSeqId;
             a->mModeField->ModeBase::StartSoundSeqById(0x31104f, 0);
             a->mModeField->SetFreezeFlag8(1, 1);
             a->mModeField->SetPlayerDragVisible(gGameData->mPlayerInputIndices[a->mPlayerIndex], 0);
@@ -7916,7 +7917,7 @@ void FieldPlayer::EndCapturePokemon(s32 b) {
 }
 
 void FieldPlayer::StartEncountWipe() {
-    Unk020ff9c8K k;
+    EncountHeapSettings k;
     EncountWipeParams wipeParams;
     EncountWipe *wipe;
     HSN::HeapExpBase *heap;
@@ -7937,7 +7938,7 @@ void FieldPlayer::StartEncountWipe() {
     }
     wipeParams.mMap = mMap;
     wipeParams.mCaptureMap = mCaptureMap;
-    wipeParams.mUnk_0c = mCaptureOwner.mCaptureSeqId;
+    wipeParams.mSoundSeqId = mCaptureOwner.mCaptureSeqId;
     wipeParams.mPosX = mCaptureOwner.mPosX.x;
     wipeParams.mPosY = mCaptureOwner.mPosX.y;
     wipeParams.mPosZ = mCaptureOwner.mPosX.z;
@@ -7963,15 +7964,15 @@ void FieldPlayer::StartEncountWipe() {
     } else {
         wipeParams.mTextId = 0x012e004a;
     }
-    k.mUnk_00 = 0;
+    k.mAllocFromLow = 0;
     heap = gHeapMgr->mCurrentHeap;
-    k.mUnk_04 = heap;
-    k.mUnk_01 = 4;
-    k.mUnk_08 = ExchangeFirstByte(&heap->mAlignment, &k.mUnk_01);
-    k.mUnk_09 = ExchangeSecondByte(&heap->mAllocFromLow, &k.mUnk_00);
+    k.mHeap = heap;
+    k.mAlignment = 4;
+    k.mSavedAlignment = ExchangeFirstByte(&heap->mAlignment, &k.mAlignment);
+    k.mSavedAllocFromLow = ExchangeSecondByte(&heap->mAllocFromLow, &k.mAllocFromLow);
     wipe = new EncountWipe(&wipeParams);
-    k.mUnk_04->mAllocFromLow = k.mUnk_09;
-    k.mUnk_04->mAlignment = k.mUnk_08;
+    k.mHeap->mAllocFromLow = k.mSavedAllocFromLow;
+    k.mHeap->mAlignment = k.mSavedAlignment;
     mEncountWipe = wipe;
     for (i = 0; i < mCaptureOwner.mPokemonCount; i++) {
         Character *x;
@@ -10686,7 +10687,7 @@ void CharacterJump::Update() {
 
 // Creates the requested trial, with its wipe or a fade.
 void FieldPlayer::CreateTrial() {
-    Unk0210b9d8D heapState;
+    TrialHeapSettings heapState;
     EncountWipeParams wipeParams;
     s32 entryOffset = mTrialParams.mTrialId;
     s32 r7;
@@ -10723,9 +10724,9 @@ void FieldPlayer::CreateTrial() {
         wipeParams.mMap = mMap;
         wipeParams.mCaptureMap = GetTrialMap(mTrial);
         if (r4 != -65536) {
-            wipeParams.mUnk_0c = r4;
+            wipeParams.mSoundSeqId = r4;
         } else {
-            wipeParams.mUnk_0c = 0xe100d;
+            wipeParams.mSoundSeqId = 0xe100d;
         }
         {
             Vec3 *pos = mMap->GetLookAt();
@@ -10745,15 +10746,15 @@ void FieldPlayer::CreateTrial() {
             }
         }
         wipeParams.mTextId = gTrialData->mTable[entryOffset].mEncountTextId;
-        heapState.mUnk_00 = 0;
+        heapState.mAllocFromLow = 0;
         HSN::HeapExpBase *heap = gHeapMgr->mCurrentHeap;
-        heapState.mUnk_04 = heap;
-        heapState.mUnk_01 = 4;
-        heapState.mUnk_08 = ExchangeFirstByte(&heap->mAlignment, &heapState.mUnk_01);
-        heapState.mUnk_09 = ExchangeSecondByte(&heap->mAllocFromLow, &heapState.mUnk_00);
+        heapState.mHeap = heap;
+        heapState.mAlignment = 4;
+        heapState.mSavedAlignment = ExchangeFirstByte(&heap->mAlignment, &heapState.mAlignment);
+        heapState.mSavedAllocFromLow = ExchangeSecondByte(&heap->mAllocFromLow, &heapState.mAllocFromLow);
         wipe = new EncountWipe(&wipeParams);
-        heapState.mUnk_04->mAllocFromLow = heapState.mUnk_09;
-        heapState.mUnk_04->mAlignment = heapState.mUnk_08;
+        heapState.mHeap->mAllocFromLow = heapState.mSavedAllocFromLow;
+        heapState.mHeap->mAlignment = heapState.mSavedAlignment;
         mEncountWipe = wipe;
     } else {
         mTrialSoundSeqId = r4;
@@ -10847,7 +10848,7 @@ EncountWipe::EncountWipe(EncountWipeParams *a)
     mCaptureMap->mUpdateDisabled = 1;
     const char *wipePath = "wipe/captureon.dat";
     paths = gEncountWipeNames;
-    name = paths.mUnk_00[mKind];
+    name = paths.mNames[mKind];
     mCamera.mProjectionMode = CAMERA_PROJECTION_ORTHO;
     mCamera.mAspectOrTop = 125;
     mCamera.mBottom = -6019;
@@ -11020,7 +11021,7 @@ void EncountWipe::Update() {
         gModeMgr->LoadKind1SoundGroup(10);
         gModeMgr->StopCurrentSoundSeq(0);
         SetVolumeLimit(gModeMgr, 127);
-        gModeMgr->StartSoundSeqById(mUnk_0c, 0);
+        gModeMgr->StartSoundSeqById(mSoundSeqId, 0);
     }
     if (IsDone() == 0) {
         if (mWipeFrames >= 30 && mWipeFrames <= 155) {
@@ -11208,7 +11209,7 @@ void ModeField::SetTouchDragDisabled(bool disabled) {
 }
 
 void ModeField::SetMenuOpenMode(s32 a) {
-    mUnk_b974 = a;
+    mMenuOpenMode = a;
 }
 
 void ModeField::RequestStaffroll(s32 playerIndex) {
@@ -11226,11 +11227,11 @@ void ModeField::RequestHelpDone(s32 playerIndex) {
 }
 
 s32 ModeField::GetBaseSoundSeqId() {
-    return mUnk_b984;
+    return mBaseSoundSeqId;
 }
 
 s32 ModeField::GetSoundSeqId() {
-    return mUnk_b980;
+    return mCurrentSoundSeqId;
 }
 
 void ModeField::SetCaptureBlockScript(s32 playerIndex, s32 b) {
@@ -11349,15 +11350,15 @@ BOOL ModeField::IsIdle(s32 playerIndex) {
 }
 
 void ModeField::UnfreezeMap() {
-    mUnk_b98d = mUnk_b98e = 0;
+    mMapFrozen = mMapUpdateFrozen = 0;
 }
 
 void ModeField::FreezeMapUpdate() {
-    mUnk_b98d = 0;
-    mUnk_b98e = 1;
+    mMapFrozen = 0;
+    mMapUpdateFrozen = 1;
 }
 
 void ModeField::FreezeMap() {
-    mUnk_b98d = 1;
-    mUnk_b98e = 0;
+    mMapFrozen = 1;
+    mMapUpdateFrozen = 0;
 }

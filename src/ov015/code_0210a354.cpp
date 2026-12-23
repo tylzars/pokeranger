@@ -91,7 +91,7 @@ void SetWirelessFinished(u32 finished) {
 }
 
 u8 *GetRoleTableArea() {
-    return GetWirelessControl()->mUnk_90;
+    return GetWirelessControl()->mRoleTableArea;
 }
 
 ParentTable *GetParentTable() {
@@ -107,7 +107,7 @@ void ClearChildTable() {
 }
 
 WirelessTransfer *GetTransfer() {
-    return &GetWirelessControl()->mUnk_254;
+    return &GetWirelessControl()->mTransfer;
 }
 
 void ClearTransferMode() {

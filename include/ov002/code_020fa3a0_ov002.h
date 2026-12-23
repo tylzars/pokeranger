@@ -30,20 +30,20 @@ void RunPlayerTo(s32 playerIndex, Vec3 *pos);
 void TurnPlayerTo(s32 playerIndex, Character *character);
 
 struct Unk0210a8c0B {
-    /* 00 */ s32 mUnk_00[4];
+    /* 00 */ s32 mWords[4];
 };
 
 struct Unk0210b130C {
-    /* 00 */ s32 mUnk_00[13];
+    /* 00 */ s32 mWords[13];
 };
 
 struct Unk0210b130B {
-    /* 00 */ u8 mUnk_00;
+    /* 00 */ u8 mIsPlayer;
     /* 01 */ u8 mRecalled;
     /* 02 */ u8 pad_02[0x2];
-    /* 04 */ Unk0210b130C mUnk_04;
-    /* 38 */ s16 mUnk_38;
-    /* 3a */ u16 mUnk_3a;
+    /* 04 */ Unk0210b130C mMemberWords;
+    /* 38 */ s16 mTalkScriptId;
+    /* 3a */ u16 mCharacterId;
     /* 3c */ s32 mUnk_3c;
 };
 
@@ -73,7 +73,7 @@ struct SaveDataView {
     /* 153c */ s32 mRestartScriptId;
     /* 1540 */ s32 mRestartMessageId;
     /* 1544 */ s32 mVariables[32];
-    /* 15c4 */ s32 mUnk_15c4[32];
+    /* 15c4 */ s32 mPlayerVariables[32];
     /* 1644 */ u8 mHasMapObjectRecords;
     /* 1645 */ u8 pad_1645[0x803];
     /* 1e48 */ u8 mIsMapStateWritten;
@@ -93,16 +93,16 @@ class HeapExpBase;
 }
 
 struct EncountWipeNames {
-    /* 00 */ const char *mUnk_00[3];
+    /* 00 */ const char *mNames[3];
 };
 
-struct Unk0210b9d8D {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
+struct TrialHeapSettings {
+    /* 00 */ u8 mAllocFromLow;
+    /* 01 */ u8 mAlignment;
     /* 02 */ u8 pad_02[0x2];
-    /* 04 */ HSN::HeapExpBase *mUnk_04;
-    /* 08 */ u8 mUnk_08;
-    /* 09 */ u8 mUnk_09;
+    /* 04 */ HSN::HeapExpBase *mHeap;
+    /* 08 */ u8 mSavedAlignment;
+    /* 09 */ u8 mSavedAllocFromLow;
 };
 
 inline ClearedCharacterHandle::ClearedCharacterHandle() {
@@ -132,7 +132,7 @@ struct EncountWipeParams {
     /* 00 */ s32 mKind;
     /* 04 */ Map *mMap;
     /* 08 */ Map *mCaptureMap;
-    /* 0c */ s32 mUnk_0c;
+    /* 0c */ s32 mSoundSeqId;
     /* 10 */ s32 mPosX;
     /* 14 */ s32 mPosY;
     /* 18 */ s32 mPosZ;
@@ -511,17 +511,17 @@ void MakeRoomInParty(s32 playerIndex);
 #include "main/code_020148d4.h"
 #include "main/code_020b20b0.h"
 
-struct Unk020ff9c8K {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
+struct EncountHeapSettings {
+    /* 00 */ u8 mAllocFromLow;
+    /* 01 */ u8 mAlignment;
     /* 02 */ u8 pad_02[0x2];
-    /* 04 */ HSN::HeapExpBase *mUnk_04;
-    /* 08 */ u8 mUnk_08;
-    /* 09 */ u8 mUnk_09;
+    /* 04 */ HSN::HeapExpBase *mHeap;
+    /* 08 */ u8 mSavedAlignment;
+    /* 09 */ u8 mSavedAllocFromLow;
 };
 
 struct Unk020ffd24A {
-    /* 00 */ s32 mUnk_00[3];
+    /* 00 */ s32 mWords[3];
 };
 
 class Unk0210b9d8C;
@@ -783,7 +783,7 @@ public:
     s32 StartTouchState1(s32 b, Unk020346f0D *c, TPTarget *d);
 
     /* 00c8 */ DataFileCache mDataFileCache;
-    /* 00d0 */ MissionState *mUnk_00d0;
+    /* 00d0 */ MissionState *mMissionState;
     /* 00d4 */ PlayerData mPlayerData;
     /* 00e4 */ MapObjectRecordView mMapObjectRecords;
     /* 00f4 */ u8 pad_00f4[0x7f0];
@@ -794,15 +794,15 @@ public:
     /* b2f0 */ MessageTextMgr mMessages;
     /* b320 */ MessageWindowMgr mWindowMgr;
     /* b38c */ Telop mTelop;
-    /* b974 */ s32 mUnk_b974;
+    /* b974 */ s32 mMenuOpenMode;
     /* b978 */ s32 mReloadPlayer;
     /* b97c */ s32 mReloadMapId;
-    /* b980 */ s32 mUnk_b980;
-    /* b984 */ s32 mUnk_b984;
-    /* b988 */ s32 mUnk_b988;
-    /* b98c */ u8 mUnk_b98c;
-    /* b98d */ u8 mUnk_b98d;
-    /* b98e */ u8 mUnk_b98e;
+    /* b980 */ s32 mCurrentSoundSeqId;
+    /* b984 */ s32 mBaseSoundSeqId;
+    /* b988 */ s32 mOverrideSoundSeqId;
+    /* b98c */ u8 mHoldBaseSoundSeq;
+    /* b98d */ u8 mMapFrozen;
+    /* b98e */ u8 mMapUpdateFrozen;
     /* b98f */ u8 mExitRequested;
     /* b990 */ ClearedCharacterHandle mMessageCharacter;
     /* b998 */ u8 mMessagesDisabled;

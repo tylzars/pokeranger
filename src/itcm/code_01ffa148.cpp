@@ -96,7 +96,7 @@ extern "C" void DrawPokemonDisc(Pokemon *pokemon) {
 }
 
 struct Unk01ffb1d4A {
-    s32 mUnk_00[3];
+    s32 mWords[3];
 };
 extern "C" void DrawPokemonShadow(Pokemon *pokemon) {
     Vec3 position;

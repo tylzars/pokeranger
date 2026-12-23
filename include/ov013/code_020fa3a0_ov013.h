@@ -191,9 +191,9 @@ public:
 
 struct Unk0210922c;
 
-struct Unk020fa440B {
-    /* 00 */ u16 mUnk_00[12];
-    /* 18 */ u16 mUnk_18[12];
+struct PeerPlayerInfo {
+    /* 00 */ u16 mName[12];
+    /* 18 */ u16 mIdText[12];
 };
 
 struct Unk0210922c {
@@ -245,7 +245,7 @@ public:
     BOOL Update(u16 *a, s32 b, s32 c);
     void Reset();
 
-    /* 00 */ HSN::FgmHandle mUnk_00;
+    /* 00 */ HSN::FgmHandle mFgmHandle;
     /* 10 */ CommuSetString::CommuCursor *mKeyCursor;
     /* 14 */ CommuSetString::CommuCursorSub *mPosCursor;
     /* 18 */ CommuSetString::CommuCursorSub *mPosObj;
@@ -512,21 +512,21 @@ public:
 
     /* 0034 */ DataFileCache mDataFileCache;
     /* 003c */ BgMgr mBgMgr;
-    /* 008c */ HSN::FgmHandle mUnk_008c;
-    /* 009c */ HSN::FgmHandle mUnk_009c;
+    /* 008c */ HSN::FgmHandle mFgmHandle;
+    /* 009c */ HSN::FgmHandle mStateFgmHandle;
     /* 00ac */ ZSortCamera mBillboardCamera;
     /* 010c */ ZSortCamera mEffectCamera;
     /* 016c */ EffectCsvTables mEffectCsvTables;
-    /* 0198 */ EffectColorAnimMgr mUnk_0198;
+    /* 0198 */ EffectColorAnimMgr mEffectColorAnimMgr;
     /* 01ac */ EffectSequenceMgr mEffectSequenceMgr;
-    /* 0294 */ EffectSoundQueue mUnk_0294;
-    /* 02a0 */ PolygonEffectMgr mUnk_02a0;
+    /* 0294 */ EffectSoundQueue mEffectSoundQueue;
+    /* 02a0 */ PolygonEffectMgr mPolygonEffectMgr;
     /* 1228 */ PlayerData mPlayerData;
-    /* 1238 */ u32 mUnk_1238[0x13e0];
+    /* 1238 */ u32 mTextBuffer[0x13e0];
     /* 61b8 */ TextPrinter mTextPrinter;
-    /* 61dc */ FontHolder mUnk_61dc;
+    /* 61dc */ FontHolder mFont;
     /* 61e0 */ MessageTextMgr mMessages;
-    /* 6210 */ MessageWindowMgr mUnk_6210;
+    /* 6210 */ MessageWindowMgr mWindowMgr;
     /* 627c */ MessageWindow *mMessageWindow;
     /* 6280 */ u16 mPeerIdTexts[5][12];
     /* 62f8 */ u8 pad_62f8[0x108];
@@ -599,8 +599,8 @@ public:
     /* bc50 */ u8 mCartridgeReadOk;
     /* bc51 */ u8 pad_bc51[0x3];
     /* bc54 */ void *mWirelessWork;
-    /* bc58 */ Unk020fa440B *mReceiveBuffer;
-    /* bc5c */ Unk020fa440B *mSendBuffer;
+    /* bc58 */ PeerPlayerInfo *mReceiveBuffer;
+    /* bc5c */ PeerPlayerInfo *mSendBuffer;
 // ready peers when more than one, else 0; on the peer list, the picked row
     /* bc60 */ s32 mPeerCount;
     /* bc64 */ u8 mWirelessRunning;
@@ -621,7 +621,7 @@ public:
     /* bd69 */ u8 mSubScrollState;
     /* bd6a */ s8 mSubBlend;
     /* bd6b */ s8 mSubBlendEnd;
-    /* bd6c */ u8 mUnk_bd6c;
+    /* bd6c */ u8 mState;
     /* bd6d */ u8 mPrevState;
     /* bd6e */ u8 mStep;
     /* bd6f */ u8 mPeerStep;
