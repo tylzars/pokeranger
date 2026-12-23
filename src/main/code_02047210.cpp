@@ -3090,7 +3090,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
             mIsPlayingState = 0;
             g = GetLevelRowForExperience(GetMapPlayerRecord(mPlayerIndex));
             x = GetMapPlayerRecord(mPlayerIndex);
-            x->mLevel = g->mUnk_00;
+            x->mLevel = g->mLevel;
             RefreshLevelStats(x);
             SyncStatusVariables(x);
             SetHp(GetMapPlayerRecord(mPlayerIndex), data_020f4724->mUnk_204);

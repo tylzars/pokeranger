@@ -188,12 +188,12 @@ void InitSaveData(SaveData *save) {
     s32 tick = OS_GetTick();
     save->mMapRandomValue = tick | 1;
     for (i = 0; i < 0x41; i++) {
-        save->mMissionRecords.mRecords[i].mUnk_00 = 0;
-        save->mMissionRecords.mRecords[i].mUnk_01 = 0;
+        save->mMissionRecords.mRecords[i].mStatus = 0;
+        save->mMissionRecords.mRecords[i].mIsCompleted = 0;
         save->mMissionRecords.mRecords[i].mUnk_04 = 0x14996ff;
     }
     save->mParty.mIsWritten = 0;
-    save->mUnk_14e0.mUnk_00 = 0;
+    save->mUnk_14e0.mIsWritten = 0;
     save->mMissionState.mIsWritten = 0;
     save->mMapObjectRecords.mHasRecords = 0;
     save->mMapState.mIsWritten = 0;
@@ -215,7 +215,7 @@ void ApplySaveData(GameData *game, SaveData *save) {
     game->mPlayerCount = 1;
     LoadPlayerRecord(game->mPlayerRecords, save);
     if (save->mMissionState.mIsWritten != 0) {
-        gMissionData->mUnk_002 = save->mMissionState.mMissionId;
+        gMissionData->mRequestedId = save->mMissionState.mMissionId;
         game->mNextMissionId = save->mMissionState.mMissionId;
         game->mNextMissionInfoIndex = save->mMissionState.mMissionInfoIndex;
         game->mNextMapId = save->mMissionState.mMapId;
@@ -267,8 +267,8 @@ void LoadPlayerRecord(PlayerRecord *record, SaveData *save) {
         record->mDictionaryStates[i] = save->mDictionaryStates.mStates[i];
     }
     for (i = 0; i < 0x41; i++) {
-        record->mMissionRecords[i].mStatus = save->mMissionRecords.mRecords[i].mUnk_00;
-        record->mMissionRecords[i].mIsCompleted = save->mMissionRecords.mRecords[i].mUnk_01;
+        record->mMissionRecords[i].mStatus = save->mMissionRecords.mRecords[i].mStatus;
+        record->mMissionRecords[i].mIsCompleted = save->mMissionRecords.mRecords[i].mIsCompleted;
         record->mMissionRecords[i].mUnk_04 = save->mMissionRecords.mRecords[i].mUnk_04;
     }
     record->mRank = save->mRank;
@@ -323,8 +323,8 @@ void SavePlayerRecord(PlayerRecord *record, SaveData *save) {
         save->mDictionaryStates.mStates[i] = record->mDictionaryStates[i];
     }
     for (i = 0; i < 0x41; i++) {
-        save->mMissionRecords.mRecords[i].mUnk_00 = record->mMissionRecords[i].mStatus;
-        save->mMissionRecords.mRecords[i].mUnk_01 = record->mMissionRecords[i].mIsCompleted;
+        save->mMissionRecords.mRecords[i].mStatus = record->mMissionRecords[i].mStatus;
+        save->mMissionRecords.mRecords[i].mIsCompleted = record->mMissionRecords[i].mIsCompleted;
         save->mMissionRecords.mRecords[i].mUnk_04 = record->mMissionRecords[i].mUnk_04;
     }
     save->mRank = record->mRank;
@@ -814,7 +814,7 @@ s32 func_02018fcc(PlayerRecord *record) {
                     index = 0;
                 }
                 ScenarioListEntry *row = gMissionData->mScenarioList + index;
-                u8 *flagByte = &row->mUnk_20;
+                u8 *flagByte = &row->mFirstNonFreeFlag;
                 isEligible = *flagByte != 0 ? 1 : 0;
             }
             if (isEligible != 0) {
@@ -1063,12 +1063,12 @@ void SetupStartMembers(Party *party, s32 withPartner) {
     party->mMembers[0].mData.mRecord.mUnk_00B.mPlayerKind = 1;
     party->mMembers[0].mData.mRecord.mUnk_00B.mRideKind = 0;
     __clear(zeroes, 12);
-    party->mMembers[0].mData.mRecord.mUnk_00B.mUnk_0c.mUnk_00[0] = zeroes[0];
-    party->mMembers[0].mData.mRecord.mUnk_00B.mUnk_0c.mUnk_00[1] = zeroes[1];
-    party->mMembers[0].mData.mRecord.mUnk_00B.mUnk_0c.mUnk_00[2] = zeroes[2];
-    party->mMembers[0].mData.mRecord.mUnk_00B.mUnk_0c.mUnk_00[3] = zeroes[3];
-    party->mMembers[0].mData.mRecord.mUnk_00B.mUnk_0c.mUnk_00[4] = zeroes[4];
-    party->mMembers[0].mData.mRecord.mUnk_00B.mUnk_0c.mUnk_00[5] = zeroes[5];
+    party->mMembers[0].mData.mRecord.mUnk_00B.mStatusValues.mValues[0] = zeroes[0];
+    party->mMembers[0].mData.mRecord.mUnk_00B.mStatusValues.mValues[1] = zeroes[1];
+    party->mMembers[0].mData.mRecord.mUnk_00B.mStatusValues.mValues[2] = zeroes[2];
+    party->mMembers[0].mData.mRecord.mUnk_00B.mStatusValues.mValues[3] = zeroes[3];
+    party->mMembers[0].mData.mRecord.mUnk_00B.mStatusValues.mValues[4] = zeroes[4];
+    party->mMembers[0].mData.mRecord.mUnk_00B.mStatusValues.mValues[5] = zeroes[5];
     party->mMembers[0].mData.mRecord.mUnk_00B.mPlayerIndex = party->mPlayerIndex;
     party->mMembers[0].mData.mRecord.mUnk_00B.mPosition.mVec.x = party->mPosition.x;
     party->mMembers[0].mData.mRecord.mUnk_00B.mPosition.mVec.y = party->mPosition.y;
@@ -1123,7 +1123,7 @@ void SaveParty(Party *party, SaveData *save) {
             save->mParty.mUnk_rows[i].mPlayerIndex = party->mMembers[i].mData.mRecord.mUnk_00B.mPlayerIndex;
             save->mParty.mUnk_rows[i].mKind = party->mMembers[i].mData.mRecord.mUnk_00B.mPlayerKind;
             save->mParty.mUnk_rows[i].mRideKind = party->mMembers[i].mData.mRecord.mUnk_00B.mRideKind;
-            save->mParty.mUnk_rows[i].mStatusValues = party->mMembers[i].mData.mRecord.mUnk_00B.mUnk_0c;
+            save->mParty.mUnk_rows[i].mStatusValues = party->mMembers[i].mData.mRecord.mUnk_00B.mStatusValues;
             save->mParty.mUnk_rows[i].mPlayerPosition = party->mMembers[i].mData.mRecord.mUnk_00B.mPosition;
             save->mParty.mUnk_rows[i].mPlayerHeading = party->mMembers[i].mData.mRecord.mUnk_00B.mHeading;
             Unk020184c8A x = (Unk020184c8A) party->mMembers[i].mData.mRecord.mUnk_00B.mIds.mPlayerType;
@@ -1177,7 +1177,7 @@ void CopyPartyFromSaveData(Party *party, SaveData *save) {
             party->mMembers[i].mData.mRecord.mUnk_00B.mPlayerIndex = save->mParty.mUnk_rows[i].mPlayerIndex;
             party->mMembers[i].mData.mRecord.mUnk_00B.mPlayerKind = save->mParty.mUnk_rows[i].mKind;
             party->mMembers[i].mData.mRecord.mUnk_00B.mRideKind = save->mParty.mUnk_rows[i].mRideKind;
-            party->mMembers[i].mData.mRecord.mUnk_00B.mUnk_0c = save->mParty.mUnk_rows[i].mStatusValues;
+            party->mMembers[i].mData.mRecord.mUnk_00B.mStatusValues = save->mParty.mUnk_rows[i].mStatusValues;
             party->mMembers[i].mData.mRecord.mUnk_00B.mPosition = save->mParty.mUnk_rows[i].mPlayerPosition;
             party->mMembers[i].mData.mRecord.mUnk_00B.mHeading = save->mParty.mUnk_rows[i].mPlayerHeading;
             Unk020182c8A x = (Unk020182c8A) save->mParty.mUnk_rows[i].mPlayerType;
@@ -1235,19 +1235,19 @@ void SetupStartAtMission1010(GameData *game) {
     ClearItemObtained(game->mPlayerRecords + game->mLocalPlayerIndex, 12);
     InitParty(&game->mParties[0], 0);
     SetupStartMembers(&game->mParties[game->mLocalPlayerIndex], FALSE);
-    gMissionData->mUnk_002 = 0x1010;
+    gMissionData->mRequestedId = 0x1010;
     gModeMgr->mUnk_08.ResetSoundGroups();
     gModeMgr->mUnk_08.LoadKind0SoundGroup(3);
     gModeMgr->mUnk_08.LoadKind0SoundGroup(2);
     gModeMgr->mUnk_08.LoadKind1SoundGroup(6);
     gModeMgr->mUnk_08.LoadKind2SoundGroup(32);
-    nextMission.mUnk_08 = 0;
+    nextMission.mMapId = 0;
     nextMission.mUnk_0d = 0;
-    nextMission.mUnk_0c = 0;
+    nextMission.mIsFreeMode = 0;
     game->mNextMissionId = 0x1010;
     game->mNextMissionInfoIndex = 0;
-    game->mNextMapId = nextMission.mUnk_08;
-    game->mNextIsFreeMode = nextMission.mUnk_0c;
+    game->mNextMapId = nextMission.mMapId;
+    game->mNextIsFreeMode = nextMission.mIsFreeMode;
     game->mUnk_7429 = nextMission.mUnk_0d;
 }
 
@@ -1256,14 +1256,14 @@ void SetupStartAtMission1011(GameData *game) {
     ClearItemObtained(game->mPlayerRecords + game->mLocalPlayerIndex, 12);
     InitParty(&game->mParties[0], 0);
     SetupStartMembers(&game->mParties[game->mLocalPlayerIndex], TRUE);
-    gMissionData->mUnk_002 = 0x1011;
-    nextMission.mUnk_08 = 0;
+    gMissionData->mRequestedId = 0x1011;
+    nextMission.mMapId = 0;
     nextMission.mUnk_0d = 0;
-    nextMission.mUnk_0c = 0;
+    nextMission.mIsFreeMode = 0;
     game->mNextMissionId = 0x1011;
     game->mNextMissionInfoIndex = 0;
-    game->mNextMapId = nextMission.mUnk_08;
-    game->mNextIsFreeMode = nextMission.mUnk_0c;
+    game->mNextMapId = nextMission.mMapId;
+    game->mNextIsFreeMode = nextMission.mIsFreeMode;
     game->mUnk_7429 = nextMission.mUnk_0d;
 }
 
@@ -1272,14 +1272,14 @@ void SetupStartAtMission1012(GameData *game) {
     ClearItemObtained(game->mPlayerRecords + game->mLocalPlayerIndex, 12);
     InitParty(&game->mParties[0], 0);
     SetupStartMembers(&game->mParties[game->mLocalPlayerIndex], TRUE);
-    gMissionData->mUnk_002 = 0x1012;
-    nextMission.mUnk_08 = 0;
+    gMissionData->mRequestedId = 0x1012;
+    nextMission.mMapId = 0;
     nextMission.mUnk_0d = 0;
-    nextMission.mUnk_0c = 0;
+    nextMission.mIsFreeMode = 0;
     game->mNextMissionId = 0x1012;
     game->mNextMissionInfoIndex = 0;
-    game->mNextMapId = nextMission.mUnk_08;
-    game->mNextIsFreeMode = nextMission.mUnk_0c;
+    game->mNextMapId = nextMission.mMapId;
+    game->mNextIsFreeMode = nextMission.mIsFreeMode;
     game->mUnk_7429 = nextMission.mUnk_0d;
 }
 
@@ -1393,12 +1393,12 @@ void SaveMemberState(PartyMember *member) {
                 member->mData.mRecord.mUnk_00B.mHeading = character->vfunc_138();
                 member->mData.mRecord.mUnk_00B.mRideKind = character->mRideKind;
                 copy = *(Unk020175a8B *) &character->mSleepStatus;
-                member->mData.mRecord.mUnk_00B.mUnk_0c.mUnk_00[0] = copy.mUnk_00[0];
-                member->mData.mRecord.mUnk_00B.mUnk_0c.mUnk_00[1] = copy.mUnk_00[1];
-                member->mData.mRecord.mUnk_00B.mUnk_0c.mUnk_00[2] = copy.mUnk_00[2];
-                member->mData.mRecord.mUnk_00B.mUnk_0c.mUnk_00[3] = copy.mUnk_00[3];
-                member->mData.mRecord.mUnk_00B.mUnk_0c.mUnk_00[4] = copy.mUnk_00[4];
-                member->mData.mRecord.mUnk_00B.mUnk_0c.mUnk_00[5] = copy.mUnk_00[5];
+                member->mData.mRecord.mUnk_00B.mStatusValues.mValues[0] = copy.mValues[0];
+                member->mData.mRecord.mUnk_00B.mStatusValues.mValues[1] = copy.mValues[1];
+                member->mData.mRecord.mUnk_00B.mStatusValues.mValues[2] = copy.mValues[2];
+                member->mData.mRecord.mUnk_00B.mStatusValues.mValues[3] = copy.mValues[3];
+                member->mData.mRecord.mUnk_00B.mStatusValues.mValues[4] = copy.mValues[4];
+                member->mData.mRecord.mUnk_00B.mStatusValues.mValues[5] = copy.mValues[5];
             } else if (member->mKind == 1) {
                 Vec3 *position = character->vfunc_130();
                 member->mData.mRecord.mPokemon.mPosition.mVec.x = position->x;
@@ -1821,7 +1821,7 @@ s32 Party::InsertPlayerMember(PlayerMemberRecord *source, u16 tag, s32 index) {
     mMembers[index].mData.mRecord.mUnk_00B.mPlayerIndex = source->mPlayerIndex;
     mMembers[index].mData.mRecord.mUnk_00B.mPlayerKind = source->mPlayerKind;
     mMembers[index].mData.mRecord.mUnk_00B.mRideKind = source->mRideKind;
-    mMembers[index].mData.mRecord.mUnk_00B.mUnk_0c = source->mUnk_0c;
+    mMembers[index].mData.mRecord.mUnk_00B.mStatusValues = source->mStatusValues;
     mMembers[index].mData.mRecord.mUnk_00B.mPosition = source->mPosition;
     {
         Unk020175a8E e;
@@ -1884,12 +1884,12 @@ s32 AddPlayerCharacter(Party *party, Unk02003260A *character, s32 index) {
         entry.mPlayerKind = 2;
         entry.mRideKind = 0;
         __clear(zeroes, 12);
-        entry.mUnk_0c.mUnk_00[0] = zeroes[0];
-        entry.mUnk_0c.mUnk_00[1] = zeroes[1];
-        entry.mUnk_0c.mUnk_00[2] = zeroes[2];
-        entry.mUnk_0c.mUnk_00[3] = zeroes[3];
-        entry.mUnk_0c.mUnk_00[4] = zeroes[4];
-        entry.mUnk_0c.mUnk_00[5] = zeroes[5];
+        entry.mStatusValues.mValues[0] = zeroes[0];
+        entry.mStatusValues.mValues[1] = zeroes[1];
+        entry.mStatusValues.mValues[2] = zeroes[2];
+        entry.mStatusValues.mValues[3] = zeroes[3];
+        entry.mStatusValues.mValues[4] = zeroes[4];
+        entry.mStatusValues.mValues[5] = zeroes[5];
         entry.mPlayerIndex = party->mPlayerIndex;
         entry.mIds.mUnk_00s[0] = character->GetCharacterId();
         typeId = character->GetCharacterId();
@@ -3413,7 +3413,7 @@ void GameData::SetupForMission(s32 missionId) {
     save->mMissionState = current->mMissionState;
     save->mMapObjectRecords = current->mMapObjectRecords;
     save->mMapState = current->mMapState;
-    save->mUnk_14e0.mUnk_00 = 0;
+    save->mUnk_14e0.mIsWritten = 0;
     save->mSoundSeqs.mIsWritten = 0;
     save->mMapObjectRecords.mHasRecords = 0;
     save->mMapState.mIsWritten = 0;
@@ -3430,17 +3430,17 @@ void GameData::SetupForMission(s32 missionId) {
     save->mParty.mUnk_058 = 0;
     save->mParty.mFirstPlayerKind = 1;
     save->mParty.mFirstRideKind = 0;
-    __clear(blank.mUnk_0c, 12);
-    save->mParty.mFirstSleepStatus = blank.mUnk_0c[0];
-    save->mParty.mUnk_02e = blank.mUnk_0c[1];
-    save->mParty.mUnk_030 = blank.mUnk_0c[2];
-    save->mParty.mFirstCondition4Timer = blank.mUnk_0c[3];
-    save->mParty.mFirstSlowTimer = blank.mUnk_0c[4];
-    save->mParty.mFirstStatusFlags = blank.mUnk_0c[5];
+    __clear(blank.mStatusValues, 12);
+    save->mParty.mFirstSleepStatus = blank.mStatusValues[0];
+    save->mParty.mUnk_02e = blank.mStatusValues[1];
+    save->mParty.mUnk_030 = blank.mStatusValues[2];
+    save->mParty.mFirstCondition4Timer = blank.mStatusValues[3];
+    save->mParty.mFirstSlowTimer = blank.mStatusValues[4];
+    save->mParty.mFirstStatusFlags = blank.mStatusValues[5];
     save->mParty.mFirstPlayerIndex = 0;
-    save->mParty.mFirstPositionX = blank.mUnk_00;
-    save->mParty.mFirstPositionY = blank.mUnk_04;
-    save->mParty.mFirstPositionZ = blank.mUnk_08;
+    save->mParty.mFirstPositionX = blank.mPositionX;
+    save->mParty.mFirstPositionY = blank.mPositionY;
+    save->mParty.mFirstPositionZ = blank.mPositionZ;
     save->mParty.mFirstHeading = 0;
     save->mParty.mFirstPlayerType = save->mPlayerKind == 0 ? 1 : 2;
     save->mParty.mMemberCount++;
@@ -3462,9 +3462,9 @@ void GameData::SetupForMission(s32 missionId) {
     }
     save->mParty.mSecondKind = 1;
     save->mParty.mSecondPokemonFlags = 0;
-    save->mParty.mSecondPositionX = blank.mUnk_00;
-    save->mParty.mSecondPositionY = blank.mUnk_04;
-    save->mParty.mSecondPositionZ = blank.mUnk_08;
+    save->mParty.mSecondPositionX = blank.mPositionX;
+    save->mParty.mSecondPositionY = blank.mPositionY;
+    save->mParty.mSecondPositionZ = blank.mPositionZ;
     save->mParty.mSecondHeading = 0;
     save->mParty.mUnk_07c = 0;
     save->mParty.mUnk_080 = 0;
@@ -3488,7 +3488,7 @@ void GameData::SetupForMission(s32 missionId) {
         save->mMissionState.mVariables[i] = j;
     }
     for (j = 0; j < 32; j++) {
-        save->mMissionState.mUnk_a8[j] = 0;
+        save->mMissionState.mPlayerVariables[j] = 0;
     }
     ApplySaveData(this, save);
     ::operator delete(save);
@@ -3534,14 +3534,14 @@ void CopyProgressToSaveData(GameData *game, SaveData *save) {
         save->mDictionaryStates.mStates[j] = built->mDictionaryStates.mStates[j];
     }
     save->mPlayStats.mIsWritten = built->mPlayStats.mIsWritten;
-    save->mPlayStats.mUnk_004 = built->mPlayStats.mUnk_004;
-    save->mPlayStats.mUnk_0b0 = built->mPlayStats.mUnk_0b0;
+    save->mPlayStats.mStatValues = built->mPlayStats.mStatValues;
+    save->mPlayStats.mAssistStats = built->mPlayStats.mAssistStats;
     save->mPlayStats.mZukanStats = built->mPlayStats.mZukanStats;
-    save->mPlayStats.mUnk_454 = built->mPlayStats.mUnk_454;
+    save->mPlayStats.mMapStats = built->mPlayStats.mMapStats;
     save->mPlayStats.mUnk_4c8 = built->mPlayStats.mUnk_4c8;
     for (i = 0; i < 65; i++) {
-        save->mMissionRecords.mRecords[i].mUnk_00 = built->mMissionRecords.mRecords[i].mUnk_00;
-        save->mMissionRecords.mRecords[i].mUnk_01 = built->mMissionRecords.mRecords[i].mUnk_01;
+        save->mMissionRecords.mRecords[i].mStatus = built->mMissionRecords.mRecords[i].mStatus;
+        save->mMissionRecords.mRecords[i].mIsCompleted = built->mMissionRecords.mRecords[i].mIsCompleted;
         save->mMissionRecords.mRecords[i].mUnk_04 = built->mMissionRecords.mRecords[i].mUnk_04;
     }
     ::operator delete(built);

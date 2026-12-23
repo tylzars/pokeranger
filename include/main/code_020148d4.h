@@ -100,10 +100,10 @@ struct PokemonMemberRecord {
 };
 
 struct Unk020175a8B {
-    /* 0x00 */ u16 mUnk_00[6];
+    /* 0x00 */ u16 mValues[6];
 };
 
-struct Unk020175a8C {
+struct PlayerMemberIds {
     union {
         /* 0x00 */ s32 mPlayerType;
         /* 0x00 */ s16 mUnk_00s[2];
@@ -116,10 +116,10 @@ struct PlayerMemberRecord {
     /* 0x02 */ u8 pad_02[0x2];
     /* 0x04 */ s32 mPlayerKind;
     /* 0x08 */ s32 mRideKind;
-    /* 0x0c */ Unk020175a8B mUnk_0c;
+    /* 0x0c */ Unk020175a8B mStatusValues;
     /* 0x18 */ MemberPosition mPosition;
     /* 0x24 */ s32 mHeading;
-    /* 0x28 */ Unk020175a8C mIds;
+    /* 0x28 */ PlayerMemberIds mIds;
 };
 
 union MemberRecord {
@@ -252,10 +252,10 @@ struct TuningValues {
 struct Unk0201800cD {
     Unk0201800cD() {}
     ~Unk0201800cD() {}
-    /* 0x00 */ s32 mUnk_00;
-    /* 0x04 */ s32 mUnk_04;
-    /* 0x08 */ s32 mUnk_08;
-    /* 0x0c */ u8 mUnk_0c;
+    /* 0x00 */ s32 mMissionId;
+    /* 0x04 */ s32 mMissionInfoIndex;
+    /* 0x08 */ s32 mMapId;
+    /* 0x0c */ u8 mIsFreeMode;
     /* 0x0d */ u8 mUnk_0d;
 };
 
@@ -388,20 +388,20 @@ struct StoredDictionaryStates {
     /* 0x00 */ u8 mStates[0x90];
 };
 
-struct Unk02014c24H {
-    /* 0x00 */ u32 mUnk_00[0x2b];
+struct StoredStatValues {
+    /* 0x00 */ u32 mWords[0x2b];
 };
 
-struct Unk02014c24I {
-    /* 0x00 */ u32 mUnk_00[0x13];
+struct StoredAssistStats {
+    /* 0x00 */ u32 mValues[0x13];
 };
 
 struct StoredZukanStats {
-    /* 0x00 */ u32 mUnk_00[0xd6];
+    /* 0x00 */ u32 mValues[0xd6];
 };
 
-struct Unk02014c24K {
-    /* 0x00 */ u32 mUnk_00[0x1d];
+struct StoredMapStats {
+    /* 0x00 */ u32 mValues[0x1d];
 };
 
 struct Unk02014c24L {
@@ -414,25 +414,25 @@ struct StoredPlayStats {
         struct {
             /* 0x000 */ u8 mIsWritten;
             /* 0x001 */ u8 pad_001[0x3];
-            /* 0x004 */ Unk02014c24H mUnk_004;
-            /* 0x0b0 */ Unk02014c24I mUnk_0b0;
+            /* 0x004 */ StoredStatValues mStatValues;
+            /* 0x0b0 */ StoredAssistStats mAssistStats;
             /* 0x0fc */ StoredZukanStats mZukanStats;
-            /* 0x454 */ Unk02014c24K mUnk_454;
+            /* 0x454 */ StoredMapStats mMapStats;
             /* 0x4c8 */ Unk02014c24L mUnk_4c8;
             /* 0x4f9 */ u8 pad_4f9[0x3];
         };
     };
 };
 
-struct Unk02014c24N {
-    /* 0x0 */ u8 mUnk_00;
-    /* 0x1 */ u8 mUnk_01;
+struct StoredMissionRecord {
+    /* 0x0 */ u8 mStatus;
+    /* 0x1 */ u8 mIsCompleted;
     /* 0x2 */ u8 pad_2[0x2];
     /* 0x4 */ u32 mUnk_04;
 };
 
 struct StoredMissionRecords {
-    /* 0x000 */ Unk02014c24N mRecords[65];
+    /* 0x000 */ StoredMissionRecord mRecords[65];
 };
 
 struct StoredPartyMember {
@@ -542,11 +542,11 @@ struct StoredParty {
     };
 };
 
-struct Unk02014c24Q {
+struct StoredScriptFields {
     union {
         u32 mUnk_raw[0xb];
         struct {
-            /* 0x00 */ u8 mUnk_00;
+            /* 0x00 */ u8 mIsWritten;
         };
     };
 };
@@ -556,7 +556,7 @@ struct StoredSoundSeqs {
         u32 mUnk_raw[4];
         struct {
             /* 0x00 */ u8 mIsWritten;
-            /* 0x01 */ u8 mUnk_01;
+            /* 0x01 */ u8 mMenuSaveEnabled;
             /* 0x02 */ u8 pad_02[0x2];
             /* 0x04 */ s32 mSoundSeqId;
             /* 0x08 */ s32 mBaseSoundSeqId;
@@ -583,7 +583,7 @@ struct StoredMissionState {
             /* 0x20 */ u32 mRestartScriptId;
             /* 0x24 */ u32 mRestartMessageId;
             /* 0x28 */ u32 mVariables[32];
-            /* 0xa8 */ u32 mUnk_a8[32];
+            /* 0xa8 */ u32 mPlayerVariables[32];
         };
     };
 };
@@ -594,7 +594,7 @@ struct StoredMapObjectRecords {
         struct {
             /* 0x000 */ u8 mHasRecords;
             /* 0x001 */ u8 pad_001[0x3];
-            /* 0x004 */ CopiedMapObjectRecord mUnk_004[128];
+            /* 0x004 */ CopiedMapObjectRecord mRecords[128];
         };
     };
 };
@@ -641,7 +641,7 @@ struct SaveData {
     /* 0x0cb8 */ u32 mMapRandomValue;
     /* 0x0cbc */ StoredMissionRecords mMissionRecords;
     /* 0x0ec4 */ StoredParty mParty;
-    /* 0x14e0 */ Unk02014c24Q mUnk_14e0;
+    /* 0x14e0 */ StoredScriptFields mUnk_14e0;
     /* 0x150c */ StoredSoundSeqs mSoundSeqs;
     /* 0x151c */ StoredMissionState mMissionState;
     /* 0x1644 */ StoredMapObjectRecords mMapObjectRecords;
@@ -649,15 +649,15 @@ struct SaveData {
 };
 
 struct Unk02014de0A {
-    /* 0x00 */ u32 mUnk_00;
-    /* 0x04 */ u32 mUnk_04;
-    /* 0x08 */ u32 mUnk_08;
-    /* 0x0c */ u16 mUnk_0c[6];
+    /* 0x00 */ u32 mPositionX;
+    /* 0x04 */ u32 mPositionY;
+    /* 0x08 */ u32 mPositionZ;
+    /* 0x0c */ u16 mStatusValues[6];
 };
 
 struct Unk02014908 {
     /* 0x00 */ u8 pad_00[0x6];
-    /* 0x06 */ u16 mUnk_06;
+    /* 0x06 */ u16 mLineLength;
 };
 
 struct DeliveryMissionFile {
@@ -668,7 +668,7 @@ struct DeliveryMissionFile {
 };
 
 typedef struct LevelRow {
-    /* 00 */ u16 mUnk_00;
+    /* 00 */ u16 mLevel;
     /* 02 */ u16 mHpMax;
     /* 04 */ u8 pad_04[0x2];
     /* 06 */ u16 mLineLength;
@@ -809,7 +809,7 @@ void NopRecordYakumonoSeen(PlayerRecord *record, s32 yakumonoId);
 
 struct Unk02019218 {
     /* 0x000 */ u8 pad_000[0x635];
-    /* 0x635 */ u8 mUnk_635[1];
+    /* 0x635 */ u8 mZukanStates[1];
 };
 
 extern PlayStats *gPlayStats;

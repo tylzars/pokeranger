@@ -85,7 +85,7 @@ Obj::Obj(Obj &a) {
     if (a.mMatrixIndex == -1) {
         mMatrixIndex = -1;
     } else {
-        ReadObjMatrix(&GetObjMgr(this)->mUnk_0008[a.mMatrixIndex], t);
+        ReadObjMatrix(&GetObjMgr(this)->mOamBuffer[a.mMatrixIndex], t);
         SetObjMatrix(this, t);
     }
     mUnk_2c = a.mUnk_2c;

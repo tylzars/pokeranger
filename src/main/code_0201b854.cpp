@@ -50,17 +50,17 @@ s32 CheckMoveTriggers(MissionState *missionState, s32 playerIndex, Map *map, Vec
     AreaTrigger *trigger;
 
     if (missionState->mMoveEventId > 0) {
-        offset = missionState->mUnk_34;
+        offset = missionState->mMoveStartPosition;
         position = *newPos;
         SubtractFromVec(&offset, &position);
-        if (missionState->mUnk_30 == 0) {
+        if (missionState->mMoveEventDistance == 0) {
             if (oldPos->x != newPos->x || oldPos->z != newPos->z) {
                 if (fire != 0) {
                     gModeMgr->vfunc_112(playerIndex, missionState->mMoveEventId, 0, 0);
                 }
                 return TRUE;
             }
-        } else if (GetVecLengthXZ(&offset) >> 9 > missionState->mUnk_30) {
+        } else if (GetVecLengthXZ(&offset) >> 9 > missionState->mMoveEventDistance) {
             if (fire != 0) {
                 gModeMgr->vfunc_112(playerIndex, missionState->mMoveEventId, 0, 0);
             }
@@ -225,7 +225,7 @@ void ClearMissionVariables(MissionData *missionData) {
         missionData->mVariables[i] = 0;
     }
     for (i = 0; i < 32; i++) {
-        missionData->mUnk_084[i] = 0;
+        missionData->mPlayerVariables[i] = 0;
     }
 }
 
@@ -235,7 +235,7 @@ void CopyMissionVariablesFromSaveData(MissionData *missionData, SaveData *save) 
         missionData->mVariables[i] = save->mMissionState.mVariables[i];
     }
     for (i = 0; i < 32; i++) {
-        missionData->mUnk_084[i] = save->mMissionState.mUnk_a8[i];
+        missionData->mPlayerVariables[i] = save->mMissionState.mPlayerVariables[i];
     }
 }
 
@@ -260,11 +260,11 @@ MissionData *InitMissionData(MissionData *missionData) {
     missionData->mScenarioFile = NULL;
     missionData->mScenarioList = NULL;
     missionData->mMissionMax = 0x41;
-    missionData->mUnk_14c = NULL;
-    missionData->mUnk_150 = NULL;
-    missionData->mUnk_154 = NULL;
-    missionData->mUnk_158 = 0;
-    missionData->mUnk_15c = 0;
+    missionData->mScriptData = NULL;
+    missionData->mParamData = NULL;
+    missionData->mMessages = NULL;
+    missionData->mScriptDataSize = 0;
+    missionData->mParamDataSize = 0;
     missionData->mUnk_160 = 0;
     gMissionData = (Unk020f18b4 *) missionData;
     InitFile(&f);

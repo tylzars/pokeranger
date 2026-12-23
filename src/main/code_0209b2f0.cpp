@@ -3688,7 +3688,7 @@ s32 ScriptThread::func_0209e674(s32 isResumed) {
                 if (t < 0) {
                     t = 0;
                 }
-                v = gMissionData->mScenarioList[t].mUnk_2a;
+                v = gMissionData->mScenarioList[t].mMapMissionId;
             }
             mStack[++mStackTop] = v;
             break;
@@ -4448,10 +4448,10 @@ s32 ScriptThread::ScriptExecPlayer(s32 isWaiting) {
             s32 y = mStack[mStackTop--];
             MissionState *moveEvent = gMissionState;
             moveEvent->mMoveEventId = x;
-            moveEvent->mUnk_34.x = position.x;
-            moveEvent->mUnk_34.y = position.y;
-            moveEvent->mUnk_34.z = position.z;
-            moveEvent->mUnk_30 = y;
+            moveEvent->mMoveStartPosition.x = position.x;
+            moveEvent->mMoveStartPosition.y = position.y;
+            moveEvent->mMoveStartPosition.z = position.z;
+            moveEvent->mMoveEventDistance = y;
             mStack[++mStackTop] = 0;
             break;
         }
@@ -5497,14 +5497,14 @@ ScriptMgr *InitScriptMgr(ScriptMgr *a, s32 b, s32 c) {
                 FS_CloseFile(&f);
             }
         } else {
-            const void *data = gMissionData->mUnk_14c;
-            u32 size = gMissionData->mUnk_158;
+            const void *data = gMissionData->mScriptData;
+            u32 size = gMissionData->mScriptDataSize;
             ClearDataFile(&k);
             LoadDataFileData(&k, data, size);
             a->mScripts = (ScriptRecord **) FindDataFileEntry(&k, "table");
             a->mScriptCount = *(s32 *) a->mScripts;
-            data = gMissionData->mUnk_150;
-            size = gMissionData->mUnk_15c;
+            data = gMissionData->mParamData;
+            size = gMissionData->mParamDataSize;
             ClearDataFile(&l);
             LoadDataFileData(&l, data, size);
             a->mParams = (s32 *) FindDataFileEntry(&l, "paramlist");

@@ -43,11 +43,11 @@ s32 func_0201b088(MissionData *data) {
                 }
                 entry = view->mScenarioList + scenarioIndex;
                 func_020d59ac(data->mFilePath, data_020e5224);
-                func_020d5918(data->mFilePath, entry->mUnk_2c);
+                func_020d5918(data->mFilePath, entry->mFileStem);
                 func_020d59ac(data->mScriptFilePath, "mission/script_");
-                func_020d5918(data->mScriptFilePath, entry->mUnk_2c);
+                func_020d5918(data->mScriptFilePath, entry->mFileStem);
                 func_020d59ac(data->mParamFilePath, "mission/param_");
-                func_020d5918(data->mParamFilePath, entry->mUnk_2c);
+                func_020d5918(data->mParamFilePath, entry->mFileStem);
             } else {
                 view = gMissionData;
                 scenarioIndex = data->mMissionId - 0x1000;
@@ -56,7 +56,7 @@ s32 func_0201b088(MissionData *data) {
                 }
                 entry = view->mScenarioList + scenarioIndex;
                 func_020d59ac(data->mFilePath, data_020e5224);
-                func_020d5918(data->mFilePath, entry->mUnk_2c);
+                func_020d5918(data->mFilePath, entry->mFileStem);
             }
         }
         return LoadMissionFile(data);
@@ -412,18 +412,18 @@ void ClearStoredPlayStats(StoredPlayStats *stored) {
 void SavePlayStats(PlayStats *stats, SaveData *save) {
     RefreshAllTotalStats(stats);
     save->mPlayStats.mIsWritten = 1;
-    MI_CpuCopy8(stats, &save->mPlayStats.mUnk_004, 0xac);
-    MI_CpuCopy8(stats->mUnk_ac, &save->mPlayStats.mUnk_0b0, 0x4c);
+    MI_CpuCopy8(stats, &save->mPlayStats.mStatValues, 0xac);
+    MI_CpuCopy8(stats->mAssistStats, &save->mPlayStats.mAssistStats, 0x4c);
     MI_CpuCopy8(stats->mZukanStats, &save->mPlayStats.mZukanStats, 0x358);
-    MI_CpuCopy8(stats->mUnk_450, &save->mPlayStats.mUnk_454, 0x74);
+    MI_CpuCopy8(stats->mMapStats, &save->mPlayStats.mMapStats, 0x74);
     MI_CpuCopy8(stats->mUnk_4c4, &save->mPlayStats.mUnk_4c8, 0x31);
 }
 
 void LoadPlayStats(PlayStats *stats, SaveData *save) {
-    MI_CpuCopy8(&save->mPlayStats.mUnk_004, stats, 0xac);
-    MI_CpuCopy8(&save->mPlayStats.mUnk_0b0, stats->mUnk_ac, 0x4c);
+    MI_CpuCopy8(&save->mPlayStats.mStatValues, stats, 0xac);
+    MI_CpuCopy8(&save->mPlayStats.mAssistStats, stats->mAssistStats, 0x4c);
     MI_CpuCopy8(&save->mPlayStats.mZukanStats, stats->mZukanStats, 0x358);
-    MI_CpuCopy8(&save->mPlayStats.mUnk_454, stats->mUnk_450, 0x74);
+    MI_CpuCopy8(&save->mPlayStats.mMapStats, stats->mMapStats, 0x74);
     MI_CpuCopy8(&save->mPlayStats.mUnk_4c8, stats->mUnk_4c4, 0x31);
     RefreshAllTotalStats(stats);
 }

@@ -312,16 +312,16 @@ void QueueDisableVramBanks(ModeBank *bank) {
 inline ModeSoundLoad::~ModeSoundLoad() {}
 
 ModeMgr::ModeMgr() : mCurrentMode(NULL), mCurrentFactory(NULL), mNextFactory(NULL) {
-    InitWazaSound(&mUnk_0c850);
-    gPlayStats = &mUnk_0c9a4;
-    LoadPokemonDataTable(&mUnk_0ce9c);
+    InitWazaSound(&mWazaSound);
+    gPlayStats = &mPlayStats;
+    LoadPokemonDataTable(&mPokemonDataTable);
     LoadYakumonoCsv(&mYakumonoCsv);
-    InitItemTable(&mUnk_0cec0);
-    LoadTrialData(&mUnk_0ced4);
-    InitLineScroll(&mUnk_0ceec);
-    InitMicrophoneHistory(&mUnk_0cf14);
-    mUnk_0cf64.Init();
-    InitMissionData(&mUnk_143e0);
+    InitItemTable(&mItemTable);
+    LoadTrialData(&mTrialData);
+    InitLineScroll(&mLineScrollMgr);
+    InitMicrophoneHistory(&mMicrophoneHistory);
+    mGameData.Init();
+    InitMissionData(&mMissionData);
     mResetEnabled = 1;
     mSleepEnabled = 1;
     mPauseTimer = 0;
@@ -341,16 +341,16 @@ ModeMgr::~ModeMgr() {
         delete mCurrentMode;
     }
     gModeMgr = NULL;
-    ReleaseMissionData(&mUnk_143e0);
-    mUnk_0cf64.Release();
-    ReleaseMicrophoneHistory(&mUnk_0cf14);
+    ReleaseMissionData(&mMissionData);
+    mGameData.Release();
+    ReleaseMicrophoneHistory(&mMicrophoneHistory);
     gLineScrollMgr = NULL;
-    ReleaseTrialData(&mUnk_0ced4);
-    ReleaseItemTable(&mUnk_0cec0);
+    ReleaseTrialData(&mTrialData);
+    ReleaseItemTable(&mItemTable);
     ReleaseYakumonoCsv(&mYakumonoCsv);
-    ReleasePokemonDataTable(&mUnk_0ce9c);
+    ReleasePokemonDataTable(&mPokemonDataTable);
     gPlayStats = NULL;
-    ReleaseWazaSound(&mUnk_0c850);
+    ReleaseWazaSound(&mWazaSound);
 }
 
 // One frame: switches modes if requested, then updates the mode and the objects.
@@ -401,8 +401,8 @@ void ModeMgr::Update() {
     DrawAllObjs(&mObjMgrs.mObjMainMgr);
     DrawAllObjs(&mObjMgrs.mObjSubMgr);
     UpdateScreenFadesAndVolume(this);
-    UpdateMicrophoneHistory(&mUnk_0cf14);
-    UpdateLineScrolls(&mUnk_0ceec);
+    UpdateMicrophoneHistory(&mMicrophoneHistory);
+    UpdateLineScrolls(&mLineScrollMgr);
 }
 
 s32 ModeMgr::SetPlayerDragVisible(s32 player, u8 visible) {
@@ -668,15 +668,15 @@ void ModeBase::RequestMission(s32 missionId, s32 arg) {
     if (missionId >= DELIVERY_MISSION_FIRST_ID && missionId <= DELIVERY_MISSION_LAST_ID) {
         gGameData->SetupForMission(missionId);
     }
-    gMissionData->mUnk_002 = missionId;
-    request.mUnk_08 = 0;
+    gMissionData->mRequestedId = missionId;
+    request.mMapId = 0;
     request.mUnk_0d = 0;
-    request.mUnk_0c = 0;
+    request.mIsFreeMode = 0;
     game = gGameData;
     game->mNextMissionId = missionId;
     game->mNextMissionInfoIndex = arg;
-    game->mNextMapId = request.mUnk_08;
-    game->mNextIsFreeMode = request.mUnk_0c;
+    game->mNextMapId = request.mMapId;
+    game->mNextIsFreeMode = request.mIsFreeMode;
     game->mUnk_7429 = request.mUnk_0d;
 }
 

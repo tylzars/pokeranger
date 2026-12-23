@@ -232,7 +232,7 @@ u8 *ReadBufferedMessageText(MessageTextReader *reader, s32 textId, s32 fileId) {
                 if (g < 0) {
                     g = 0;
                 }
-                fileId = missionData->mScenarioList[g].mUnk_2a;
+                fileId = missionData->mScenarioList[g].mMapMissionId;
             }
         }
     }

@@ -65,8 +65,8 @@ void QueueDisableVramBanks(ModeBank *bank);
 
 struct Unk0201e330 {
     /* 00 */ u8 pad_00[0x8];
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u8 mUnk_0c;
+    /* 08 */ s32 mMapId;
+    /* 0c */ u8 mIsFreeMode;
     /* 0d */ u8 mUnk_0d;
     /* 0e */ u8 pad_0e[0x2];
 };
@@ -523,17 +523,17 @@ public:
     /* 00170 */ RegionAllocator mRegionAllocator;
     /* 01030 */ RangeAllocator mRangeAllocator;
     /* 01360 */ ObjMgrPair mObjMgrs;
-    /* 0c850 */ WazaSound mUnk_0c850;
-    /* 0c9a4 */ PlayStats mUnk_0c9a4;
+    /* 0c850 */ WazaSound mWazaSound;
+    /* 0c9a4 */ PlayStats mPlayStats;
     /* 0ce6c */ u8 pad_0ce6c[0x30];
-    /* 0ce9c */ PokemonDataTable mUnk_0ce9c;
+    /* 0ce9c */ PokemonDataTable mPokemonDataTable;
     /* 0ceac */ YakumonoCsv mYakumonoCsv;
-    /* 0cec0 */ ItemTable mUnk_0cec0;
-    /* 0ced4 */ TrialData mUnk_0ced4;
-    /* 0ceec */ LineScrollMgr mUnk_0ceec;
-    /* 0cf14 */ MicrophoneHistory mUnk_0cf14;
-    /* 0cf64 */ GameData mUnk_0cf64;
-    /* 143e0 */ MissionData mUnk_143e0;
+    /* 0cec0 */ ItemTable mItemTable;
+    /* 0ced4 */ TrialData mTrialData;
+    /* 0ceec */ LineScrollMgr mLineScrollMgr;
+    /* 0cf14 */ MicrophoneHistory mMicrophoneHistory;
+    /* 0cf64 */ GameData mGameData;
+    /* 143e0 */ MissionData mMissionData;
     /* 145c8 */ u8 pad_145c8[0x3c];
     /* 14604 */ u8 mResetEnabled;
     /* 14605 */ u8 mSleepEnabled;

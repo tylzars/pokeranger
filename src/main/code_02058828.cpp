@@ -65,7 +65,7 @@ MapSpawnMgr *ConstructMapSpawnMgr(MapSpawnMgr *mgr, Map *map, MapObjectSpawnList
                 if (scenarioIndex < 0) {
                     scenarioIndex = 0;
                 }
-                missionId = missionData->mScenarioList[scenarioIndex].mUnk_2a;
+                missionId = missionData->mScenarioList[scenarioIndex].mMapMissionId;
             }
             if (missionId == 100) {
                 for (i = 0; i < objectSpawns->mCount - 46; i++) {

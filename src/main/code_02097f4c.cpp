@@ -682,7 +682,7 @@ u32 ReadMessageText(MessageArgs *args, u32 textId, u16 *dest) {
         u32 index = textId & 0xffff;
         u16 offset;
         u16 *offsets;
-        loaded = (TextFile *) gMissionData->mUnk_154;
+        loaded = (TextFile *) gMissionData->mMessages;
         offsets = loaded->mOffsets;
         offset = offsets[index];
         size = (offsets[index + 1] - offset) << 2;

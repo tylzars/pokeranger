@@ -712,7 +712,7 @@ MapSpecialDragonFire::MapSpecialDragonFire(Map *map, const DragonFireEntry *entr
         if (recordIndex < 0) {
             recordIndex = 0;
         }
-        missionId = mission->mScenarioList[recordIndex].mUnk_2a;
+        missionId = mission->mScenarioList[recordIndex].mMapMissionId;
     }
     if (missionId < 1) {
         SetDisabled(FALSE);

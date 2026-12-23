@@ -374,7 +374,7 @@ extern "C" void DrawObjAttrParts(Obj *obj) {
         x = 0;
         y = x;
         if (obj->mMatrixIndex != -1) {
-            matrix = &GetObjMgr(obj)->mUnk_0008[obj->mMatrixIndex];
+            matrix = &GetObjMgr(obj)->mOamBuffer[obj->mMatrixIndex];
             elementX = matrix->mEntries[0].mMatrixElement << 4;
             elementY = matrix->mEntries[3].mMatrixElement << 4;
             if ((part->mAttr0 & 0x80) != 0) {

@@ -105,15 +105,15 @@ void DrawAllObjs(ObjMgrBase *mgr) {
     u32 i = mgr->mEntryCount;
     if (prevCount != i) {
         for (; i < 128; i++) {
-            mgr->mUnk_0008[0].mEntries[i].mY = 0xc0;
+            mgr->mOamBuffer[0].mEntries[i].mY = 0xc0;
         }
     }
-    DC_FlushRange(&mgr->mUnk_0008, 0x400);
-    mgr->QueueOamLoad((s32) mgr->mUnk_0008, 0x400);
+    DC_FlushRange(&mgr->mOamBuffer, 0x400);
+    mgr->QueueOamLoad((s32) mgr->mOamBuffer, 0x400);
 }
 
 ObjEntry *TakeOamEntry(ObjMgrBase *mgr) {
-    ObjEntry *entry = &mgr->mUnk_0008[0].mEntries[mgr->mEntryCount];
+    ObjEntry *entry = &mgr->mOamBuffer[0].mEntries[mgr->mEntryCount];
     mgr->mEntryCount = mgr->mEntryCount + 1;
     return entry;
 }

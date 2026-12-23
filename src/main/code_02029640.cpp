@@ -10,7 +10,7 @@ void SetObjMatrix(Obj *obj, s32 *values) {
     if (obj->mMatrixIndex == -1) {
         obj->mMatrixIndex = AllocBit(&mgr->mUsedMatrixMask);
     }
-    matrix = &mgr->mUnk_0008[obj->mMatrixIndex];
+    matrix = &mgr->mOamBuffer[obj->mMatrixIndex];
     matrix->mEntries[0].mMatrixElement = values[0] >> 4;
     matrix->mEntries[1].mMatrixElement = values[1] >> 4;
     matrix->mEntries[2].mMatrixElement = values[2] >> 4;

@@ -59,7 +59,7 @@ public:
     virtual void QueueOamLoad(s32 a, s32 b) = 0;
 
     /* 0004 */ u32 mEntryCount;
-    /* 0008 */ ObjMatrix mUnk_0008[32];
+    /* 0008 */ ObjMatrix mOamBuffer[32];
     /* 0408 */ Obj *mObjHead;
     /* 040c */ Obj *mParkedObjHead;
     /* 0410 */ Obj *mObjTail;

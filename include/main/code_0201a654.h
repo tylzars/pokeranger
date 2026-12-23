@@ -13,22 +13,22 @@ struct Unk020f18b4B;
 class Character;
 
 struct ScenarioListEntry {
-    /* 0x00 */ u8 mUnk_00[32];
-    /* 0x20 */ u8 mUnk_20;
-    /* 0x21 */ u8 mUnk_21;
+    /* 0x00 */ u8 mName[32];
+    /* 0x20 */ u8 mFirstNonFreeFlag;
+    /* 0x21 */ u8 mSecondNonFreeFlag;
     /* 0x22 */ u16 mUnk_22;
-    /* 0x24 */ u32 mUnk_24;
+    /* 0x24 */ u32 mScenarioNameId;
     /* 0x28 */ u16 mUnk_28;
-    /* 0x2a */ u16 mUnk_2a;
-    /* 0x2c */ char mUnk_2c[32];
-    /* 0x4c */ u16 mUnk_4c;
+    /* 0x2a */ u16 mMapMissionId;
+    /* 0x2c */ char mFileStem[32];
+    /* 0x4c */ u16 mMissionInfoIndex;
     /* 0x4e */ u16 mUnk_4e;
-    /* 0x50 */ u32 mUnk_50;
-    /* 0x54 */ u32 mUnk_54;
-    /* 0x58 */ u32 mUnk_58;
-    /* 0x5c */ u16 mUnk_5c;
+    /* 0x50 */ u32 mTitleId;
+    /* 0x54 */ u32 mTextId;
+    /* 0x58 */ u32 mPlaceId;
+    /* 0x5c */ u16 mClientCharacterIndex;
     /* 0x5e */ u16 mUnk_5e;
-    /* 0x60 */ u32 mUnk_60;
+    /* 0x60 */ u32 mClientId;
 };
 
 struct YakuMessageEntry {
@@ -71,20 +71,20 @@ typedef struct Unk020f18b4 {
     s32 IsMissionNonFreeBySecondFlag();
     s32 IsMissionNonFreeByIdOrFirstFlag();
     /* 000 */ s16 mMissionId;
-    /* 002 */ s16 mUnk_002;
-    /* 004 */ u32 mUnk_004[1];
+    /* 002 */ s16 mRequestedId;
+    /* 004 */ u32 mVariables[1];
     /* 008 */ u8 pad_008[0x7c];
-    /* 084 */ u32 mUnk_084[1][32];
+    /* 084 */ u32 mPlayerVariables[1][32];
     /* 104 */ u8 pad_104[0x30];
     /* 134 */ Unk020f18b4B *mLoadedData;
     /* 138 */ u8 pad_138[0xc];
     /* 144 */ ScenarioListEntry *mScenarioList;
     /* 148 */ u8 pad_148[0x4];
-    /* 14c */ void *mUnk_14c;
-    /* 150 */ void *mUnk_150;
-    /* 154 */ void *mUnk_154;
-    /* 158 */ u32 mUnk_158;
-    /* 15c */ u32 mUnk_15c;
+    /* 14c */ void *mScriptData;
+    /* 150 */ void *mParamData;
+    /* 154 */ void *mMessages;
+    /* 158 */ u32 mScriptDataSize;
+    /* 15c */ u32 mParamDataSize;
 } Unk020f18b4;
 
 void CopyDeliveriesToScenarioList(Unk020f18b4 *data);

@@ -59,11 +59,11 @@ s32 LoadMissionFile(MissionData *missionData) {
             ReadFileData(&file, missionData->mMissionFile, 0);
             DC_FlushRange(missionData->mMissionFile, size);
             bytes = missionData->mMissionFile;
-            missionData->mUnk_14c = NULL;
-            missionData->mUnk_150 = NULL;
-            missionData->mUnk_154 = NULL;
-            missionData->mUnk_158 = 0;
-            missionData->mUnk_15c = 0;
+            missionData->mScriptData = NULL;
+            missionData->mParamData = NULL;
+            missionData->mMessages = NULL;
+            missionData->mScriptDataSize = 0;
+            missionData->mParamDataSize = 0;
             result = loaded;
         } else {
             result = 2;
@@ -120,12 +120,12 @@ s32 LoadMissionFile(MissionData *missionData) {
         }
         if (loaded != 0) {
             offsets = (u32 *) missionData->mMissionFile;
-            missionData->mUnk_14c = missionData->mMissionFile + offsets[0];
-            missionData->mUnk_150 = missionData->mMissionFile + offsets[2];
+            missionData->mScriptData = missionData->mMissionFile + offsets[0];
+            missionData->mParamData = missionData->mMissionFile + offsets[2];
             bytes = missionData->mMissionFile + offsets[4];
-            missionData->mUnk_154 = missionData->mMissionFile + offsets[6];
-            missionData->mUnk_158 = offsets[1];
-            missionData->mUnk_15c = offsets[3];
+            missionData->mMessages = missionData->mMissionFile + offsets[6];
+            missionData->mScriptDataSize = offsets[1];
+            missionData->mParamDataSize = offsets[3];
             size = offsets[5];
         }
     }
@@ -200,15 +200,15 @@ s32 LoadMissionFile(MissionData *missionData) {
                         w->mPokemonId = zero0;
                         w->mYakumonoId = zero0;
                         w->mItemId = zero0;
-                        w->mUnk_08 = zero0;
+                        w->mCharacterId = zero0;
                         w->mMapId = x->mMapId;
                         w->mX = x->mX;
                         w->mZ = x->mZ;
                         w->mDirectionDegrees = x->mDirectionDegrees;
                         w->mFlags = zero0;
-                        w->mUnk_14 = x->mUnk_14;
-                        w->mUnk_18 = zero0;
-                        w->mUnk_24 = zero0;
+                        w->mTalkMessageId = x->mTalkMessageId;
+                        w->mAltTalkMessageId = zero0;
+                        w->mTalkScriptId = zero0;
                         w->mScriptId = x->mScriptId;
                         for (j1 = zero0; j1 < 4; j1++) {
                             w->mConditionWords[j1][0] = x->mConditionWords[j1][0];
@@ -233,15 +233,15 @@ s32 LoadMissionFile(MissionData *missionData) {
                         w->mPokemonId = x->mPokemonId;
                         w->mYakumonoId = x->mYakumonoId;
                         w->mItemId = x->mItemId;
-                        w->mUnk_08 = x->mUnk_08;
+                        w->mCharacterId = x->mCharacterId;
                         w->mMapId = x->mMapId;
                         w->mX = x->mX;
                         w->mZ = x->mZ;
                         w->mDirectionDegrees = x->mDirectionDegrees;
                         w->mFlags = x->mFlags;
-                        w->mUnk_14 = x->mUnk_14;
-                        w->mUnk_18 = zero1;
-                        w->mUnk_24 = x->mUnk_18;
+                        w->mTalkMessageId = x->mTalkMessageId;
+                        w->mAltTalkMessageId = zero1;
+                        w->mTalkScriptId = x->mTalkScriptId;
                         w->mScriptId = x->mScriptId;
                         for (j2 = zero1; j2 < 4; j2++) {
                             w->mConditionWords[j2][0] = x->mConditionWords[j2][0];
@@ -266,17 +266,17 @@ s32 LoadMissionFile(MissionData *missionData) {
                         w->mPokemonId = x->mPokemonId;
                         w->mYakumonoId = x->mYakumonoId;
                         w->mItemId = x->mItemId;
-                        w->mUnk_08 = x->mUnk_08;
+                        w->mCharacterId = x->mCharacterId;
                         w->mMapId = x->mMapId;
                         w->mX = x->mX;
                         w->mZ = x->mZ;
                         w->mDirectionDegrees = x->mDirectionDegrees;
                         w->mFlags = x->mFlags;
-                        w->mUnk_14 = x->mUnk_14;
-                        w->mUnk_18 = x->mUnk_18;
+                        w->mTalkMessageId = x->mTalkMessageId;
+                        w->mAltTalkMessageId = x->mAltTalkMessageId;
                         w->mUnk_1c = zero2;
                         w->mUnk_20 = zero2;
-                        w->mUnk_24 = x->mUnk_1c;
+                        w->mTalkScriptId = x->mTalkScriptId;
                         w->mScriptId = x->mScriptId;
                         for (j3 = zero2; j3 < 4; j3++) {
                             w->mConditionWords[j3][0] = x->mConditionWords[j3][0];

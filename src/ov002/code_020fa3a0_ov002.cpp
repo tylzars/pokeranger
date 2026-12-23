@@ -424,7 +424,7 @@ void ModeField::FillSaveData(SaveData *saveData) {
         if (i < 0) {
             i = 0;
         }
-        v = d->mScenarioList[i].mUnk_24;
+        v = d->mScenarioList[i].mScenarioNameId;
     }
     if (v > 0) {
         saveData->mScenarioNameId = v;
@@ -437,7 +437,7 @@ void ModeField::FillSaveData(SaveData *saveData) {
     saveData->mSoundSeqs.mSoundSeqId = mUnk_b980;
     saveData->mSoundSeqs.mBaseSoundSeqId = mUnk_b984;
     saveData->mSoundSeqs.mOverrideSoundSeqId = mUnk_b988;
-    saveData->mSoundSeqs.mUnk_01 = mMenuSaveEnabled;
+    saveData->mSoundSeqs.mMenuSaveEnabled = mMenuSaveEnabled;
     mPlayers[0]->StoreScriptFields((Unk020519ccB *) saveData);
     if (mUnk_00d0 != 0) {
         SaveMissionState(mUnk_00d0, saveData);
@@ -449,7 +449,7 @@ void ModeField::FillSaveData(SaveData *saveData) {
 void ModeField::RequestMission(s32 missionId, s32 missionInfoIndex) {
     Unk0210b870B request;
     GameData *gameData;
-    gMissionData->mUnk_002 = missionId;
+    gMissionData->mRequestedId = missionId;
     new (&request) Unk0210b870B;
     request.mUnk_08 = 0;
     request.mUnk_0d = 0;
@@ -519,7 +519,7 @@ void ModeField::FinishMissionAndChangeMap(s32 b, u8 c) {
     FinishMission();
     RequestIndexedMapChange(playerIndex, b, c, 0);
     ReleasePlayerMaps();
-    gMissionData->mUnk_002 = -1;
+    gMissionData->mRequestedId = -1;
     RequestMissionReload(playerIndex, b);
 }
 
@@ -760,7 +760,7 @@ static inline s32 IsNonFreeByIdOrFirstFlag(Unk020f18b4 *missionData) {
                 i = 0;
             }
             ScenarioListEntry *entry = missionData->mScenarioList + i;
-            result = entry->mUnk_20 != 0;
+            result = entry->mFirstNonFreeFlag != 0;
         }
     }
     return result;
@@ -775,7 +775,7 @@ static inline s32 IsNonFreeBySecondFlag(const Unk020f18b4 *missionData) {
             i = 0;
         }
         ScenarioListEntry *entry = missionData->mScenarioList + i;
-        result = entry->mUnk_21 != 0;
+        result = entry->mSecondNonFreeFlag != 0;
     }
     return result;
 }
@@ -822,7 +822,7 @@ FactoryBase *ModeField::UpdateMode() {
             mUnk_b984 = saveData->mSoundSeqs.mUnk_raw[2];
             mUnk_b988 = saveData->mSoundSeqs.mUnk_raw[3];
             r6 = 1;
-            mMenuSaveEnabled = saveData->mSoundSeqs.mUnk_01;
+            mMenuSaveEnabled = saveData->mSoundSeqs.mMenuSaveEnabled;
         }
         CreatePlayers();
         ResetPlayerValues(gGameData->mLocalPlayerIndex);
@@ -3681,7 +3681,7 @@ inline s32 GetScenarioMapMissionId(const Unk020f18b4 *missionData, s32 missionId
     if (k < 0) {
         k = 0;
     }
-    return missionData->mScenarioList[k].mUnk_2a;
+    return missionData->mScenarioList[k].mMapMissionId;
 }
 
 inline s32 GetCurrentMapMissionId(const Unk020f18b4 *missionData) {
@@ -3696,13 +3696,13 @@ void LoadPlayerMap(FieldPlayer *fieldPlayer, Unk020519ccB *saveData) {
     if (saveData != 0 && saveData->mUnk_1e48 != 0) {
         Unk0201c46cA mapParams;
         mapParams.mMapId = saveData->mUnk_1e4c;
-        mapParams.mUnk_04 = GetCurrentMapMissionId(gMissionData);
-        mapParams.mUnk_08 = 2;
+        mapParams.mMapMissionId = GetCurrentMapMissionId(gMissionData);
+        mapParams.mUpdateMode = 2;
         mapParams.mReusesLoadedMap = 0;
         mapParams.mIsFreeMode = gMissionState->mIsFreeMode;
-        mapParams.mUnk_0f = 0;
+        mapParams.mIsCompe = 0;
         mapParams.mUnk_0e = 0;
-        mapParams.mUnk_10 = 0;
+        mapParams.mUsesCommonEntry = 0;
         fieldPlayer->mMap = LoadFieldMap(gMapMgr, (Unk0204efa8A *) &mapParams, saveData);
     } else {
         fieldPlayer->mUnk_1cC = (MapSnatch *) CreateMissionMap(gMissionState);
@@ -3956,7 +3956,7 @@ s32 Unk020f18b4::IsMissionNonFreeByIdOrFirstFlag() {
             if (missionId < 0) {
                 missionId = 0;
             }
-            if (mScenarioList[missionId].mUnk_20 != 0) {
+            if (mScenarioList[missionId].mFirstNonFreeFlag != 0) {
                 result = 1;
             } else {
                 result = 0;
@@ -3974,7 +3974,7 @@ s32 Unk020f18b4::IsMissionNonFreeBySecondFlag() {
         if (missionId < 0) {
             missionId = 0;
         }
-        if (mScenarioList[missionId].mUnk_21 != 0) {
+        if (mScenarioList[missionId].mSecondNonFreeFlag != 0) {
             result = 1;
         } else {
             result = 0;
@@ -3992,7 +3992,7 @@ s32 Unk020f18b4::GetMapMissionId(s32 missionId) {
     if (k < 0) {
         k = 0;
     }
-    return mScenarioList[k].mUnk_2a;
+    return mScenarioList[k].mMapMissionId;
 }
 
 u8 Map::GetMapStatIndex() {

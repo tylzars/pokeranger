@@ -333,7 +333,7 @@ MenuFileSelect::MenuFileSelect(const Unk020737c8D &a, s32 b)
     }
     g = GetSaveData(gGameData);
     mRankIconCount = g->mRank;
-    mPlaySeconds = *(u64 *) &g->mPlayStats.mUnk_004 / 60;
+    mPlaySeconds = *(u64 *) &g->mPlayStats.mStatValues / 60;
     MI_CpuFill8(&mPlayerName, 0, 0x38);
     for (i = 0; i < 27; i++) {
         if (i < 16) {

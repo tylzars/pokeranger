@@ -21,20 +21,20 @@ struct MissionState {
     /* 24 */ s32 mRestartScriptId;
     /* 28 */ s32 mRestartMessageId;
     /* 2c */ s32 mMoveEventId;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ Vec3 mUnk_34;
+    /* 30 */ s32 mMoveEventDistance;
+    /* 34 */ Vec3 mMoveStartPosition;
 };
 
 struct Unk0201c46cA {
     /* 00 */ s32 mMapId;
-    /* 04 */ u16 mUnk_04;
+    /* 04 */ u16 mMapMissionId;
     /* 06 */ u8 pad_06[0x2];
-    /* 08 */ s32 mUnk_08;
+    /* 08 */ s32 mUpdateMode;
     /* 0c */ u8 mReusesLoadedMap;
     /* 0d */ u8 mIsFreeMode;
     /* 0e */ u8 mUnk_0e;
-    /* 0f */ u8 mUnk_0f;
-    /* 10 */ u8 mUnk_10;
+    /* 0f */ u8 mIsCompe;
+    /* 10 */ u8 mUsesCommonEntry;
 };
 
 class Map;

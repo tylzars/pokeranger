@@ -17,11 +17,11 @@ void SetVariable(void *missionState, u32 variableId, u32 value) {
         return;
     }
     if (scope == VARIABLE_SCOPE_MISSION) {
-        gMissionData->mUnk_004[index & 0xffff] = value;
+        gMissionData->mVariables[index & 0xffff] = value;
     } else if (scope == VARIABLE_SCOPE_PLAYER) {
-        gMissionData->mUnk_084[0][index & 0xffff] = value;
+        gMissionData->mPlayerVariables[0][index & 0xffff] = value;
     } else if (scope == VARIABLE_SCOPE_FIRST_PLAYER) {
-        gMissionData->mUnk_084[0][index & 0xffff] = value;
+        gMissionData->mPlayerVariables[0][index & 0xffff] = value;
     } else if (scope == 0x00080000) {
         Unk0201c324A offset = (Unk0201c324A) ((index & 0xffff) * 4);
         *(u32 *) ((s32) offset + (u32) gMissionData + 0x84) = value;
@@ -44,13 +44,13 @@ s32 GetVariable(void *missionState, u32 variableId) {
         return 0;
     }
     if (scope == VARIABLE_SCOPE_MISSION) {
-        return gMissionData->mUnk_004[index & 0xffff];
+        return gMissionData->mVariables[index & 0xffff];
     }
     if (scope == VARIABLE_SCOPE_PLAYER) {
-        return gMissionData->mUnk_084[gGameData->mLocalPlayerIndex][index & 0xffff];
+        return gMissionData->mPlayerVariables[gGameData->mLocalPlayerIndex][index & 0xffff];
     }
     if (scope == VARIABLE_SCOPE_FIRST_PLAYER) {
-        return gMissionData->mUnk_084[0][index & 0xffff];
+        return gMissionData->mPlayerVariables[0][index & 0xffff];
     }
     if (scope == 0x00080000) {
         return 0;

@@ -14,13 +14,13 @@ u32 GetStatEntry(PlayStats *stats, u32 statId, u32 entry) {
     u32 index = statId & STAT_INDEX_MASK;
     u32 type = statId & STAT_TYPE_MASK;
     if (type == STAT_TYPE_2) {
-        return (&stats->mUnk_ac[entry])[index];
+        return (&stats->mAssistStats[entry])[index];
     }
     if (type == STAT_TYPE_ZUKAN) {
         return (&stats->mZukanStats[entry])[index];
     }
     if (type == STAT_TYPE_4) {
-        return (&stats->mUnk_450[entry])[index];
+        return (&stats->mMapStats[entry])[index];
     }
     return 0;
 }

@@ -50,8 +50,8 @@ MissionState *InitMissionState(MissionState *state, MissionState *request, SaveD
             t = 0;
         }
         e = d->mScenarioList + t;
-        state->mMissionInfoIndex = e->mUnk_4c;
-        state->mIsFreeMode = e->mUnk_20 == 0 && e->mUnk_21 == 0;
+        state->mMissionInfoIndex = e->mMissionInfoIndex;
+        state->mIsFreeMode = e->mFirstNonFreeFlag == 0 && e->mSecondNonFreeFlag == 0;
     }
     state->mLoadedData = gMissionData->mLoadedData;
     if (state->mLoadedData != 0) {
@@ -151,10 +151,10 @@ void SaveMissionState(MissionState *state, SaveData *save) {
     save->mMissionState.mRestartScriptId = state->mRestartScriptId;
     save->mMissionState.mRestartMessageId = state->mRestartMessageId;
     for (i = 0; i < 32; i++) {
-        save->mMissionState.mVariables[i] = gMissionData->mUnk_004[i & 0xffff];
+        save->mMissionState.mVariables[i] = gMissionData->mVariables[i & 0xffff];
     }
     for (i = 0; i < 32; i++) {
-        save->mMissionState.mUnk_a8[i] = gMissionData->mUnk_084[0][i & 0xffff];
+        save->mMissionState.mPlayerVariables[i] = gMissionData->mPlayerVariables[0][i & 0xffff];
     }
 }
 
@@ -202,14 +202,14 @@ Map *CreateMissionMap(MissionState *state) {
     } else {
         params.mMapId = 0x1d;
     }
-    params.mUnk_08 = 2;
+    params.mUpdateMode = 2;
     params.mReusesLoadedMap = 1;
     params.mIsFreeMode = state->mIsFreeMode;
-    params.mUnk_0f = 0;
+    params.mIsCompe = 0;
     if (state->mUnk_0d != 0) {
         params.mUnk_0e = 1;
-        params.mUnk_04 = state->mMissionId;
-        params.mUnk_10 = state->mMissionId == 0;
+        params.mMapMissionId = state->mMissionId;
+        params.mUsesCommonEntry = state->mMissionId == 0;
     } else {
         s32 number;
         params.mUnk_0e = 0;
@@ -219,10 +219,10 @@ Map *CreateMissionMap(MissionState *state) {
             if (number < 0) {
                 number = 0;
             }
-            number = gMissionData->mScenarioList[number].mUnk_2a;
+            number = gMissionData->mScenarioList[number].mMapMissionId;
         }
-        params.mUnk_04 = number;
-        params.mUnk_10 = 0;
+        params.mMapMissionId = number;
+        params.mUsesCommonEntry = 0;
     }
     map = LoadFieldMap(gMapMgr, (Unk0204efa8A *) &params, 0);
     zero.x = 0;
